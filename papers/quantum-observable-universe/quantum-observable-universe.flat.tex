@@ -341,7 +341,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/824bdb8ecfa7102b0b34315fdadcf1a687e79c75}{\texttt{824bdb8ec}})}
+\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/e2bcbffe3cc4b33b0716089794ab81ca4dd2d0f1}{\texttt{e2bcbffe3}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/824bdb8ecfa7102b0b34315fdadcf1a687e79c75}{\texttt{824bdb8ec}})}
+{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/e2bcbffe3cc4b33b0716089794ab81ca4dd2d0f1}{\texttt{e2bcbffe3}})}
 \end{center}
 
 \vspace{0.8em}
@@ -5594,10 +5594,10 @@ So $o$ is a coordinate on $\mathbb{G}_m$ for the \textbf{hyperbolic formal group
 
 \textbf{Proof.} Each identity is a rational-function identity in $q$ cleared of denominators under the stated hypotheses; for (1), $1 +\allowbreak{} o(q)o(q') =\allowbreak{} 2(q^2q'^2+\allowbreak{}1)/((q^2+\allowbreak{}1)(q'^2+\allowbreak{}1))$. $\square$
 
-The bar-odd $o$ is a group-like coordinate, whereas $[n]_q$ is bar-even and has no single-valued addition law. The factor $z = q(1+o)/2$ is a group-like factor $q$ times a one-sided weight $(1+o)/2$; at $q = 1$ the weight is $1/2$. Reading the one-sided weak-vertex factor as the Doppler factor of the rapidity $\ln q$ is a separate geometric interpretation, not established here.
+Its group-like reading is in \hyperref[rem:hyperbolic-coordinate-o-reading]{a remark}.
 \end{definition}
 
-\begin{definition}[{Quantum Planck Constant}]
+\phantomsection\label{rem:hyperbolic-coordinate-o-reading}\begin{definition}[{Quantum Planck Constant}]
   \label{def:quantum-planck-constant}
   \blockannot[compiled]{def:quantum-planck-constant}{QOU.quantumPlanckConstant}{quantum-observable-universe/dynamics-of-the-vacuum/quantum-planck-constant.md}
   \uses{def:q-step, def:aether-parameter}
@@ -20580,37 +20580,10 @@ The normaliser $[3]_q!/q^3 =\allowbreak{} 1 +\allowbreak{} 2q^{-2} +\allowbreak{
   \;=\; P_{\mathfrak{S}_3}(q^{-2}).
 \]
 
-For $w \in S_3$ write $\sigma_w$ for its positive braid lift in $H_3(q)$. The Schur elements $c_\chi$ are the constants in the decomposition $\tau = \sum_\chi \chi / c_\chi$ of the symmetrising trace $\tau(\sigma_w) = \delta_{w,1}$. They are
-
-\[
-  c_{\mathrm{triv}} = q^3\,[3]_q!, \qquad c_{\mathrm{sign}} = [3]_q!/q^3, \qquad c_{\mathrm{refl}} = [3]_q .
-\]
-
-So $F_{\mathrm{Bor}}(q) =\allowbreak{} \vert \mathrm{tr}_M(\beta_{\mathrm{Bor}}, q)\vert \cdot c_{\mathrm{sign}}(q)$. The same constant appears in $x_-^2 = c_{\mathrm{sign}}\,x_-$ for the unnormalised $q$-antisymmetriser $x_-\allowbreak{} = \sum_{w \in S_3} (-q)^{-\ell(w)}\,\sigma_w$. The relation $x_-^2 = c_{\mathrm{sign}}\,x_-$ is the standard quasi-idempotent identity for the sign block.
-
-The normaliser is asserted, not derived. Every normaliser $q^k [3]_q!$ equals $\vert S_3\vert  = 6$ at $q = 1$, so the \refterm{classical-limit-functor}{classical limit} does not fix $k$. For $q > 1$, $q^k [3]_q!$ is the Schur element of a linear character only for $k = 3$ (trivial) or $k = -3$ (sign), and it is invariant under $q \mapsto q^{-1}$ only for $k = 0$. The observable uses $k = -3$. Two candidate algebraic routes do not produce it:
-
-\begin{itemize}
-  \item Let $z = q^3/(q^2+1)$ be the Markov parameter, $\mathrm{tr}_M(\sigma_i) = z$. The Jones–Markov normalisation of a writhe-zero three-strand closure is $[2]_q^2$, since $z \cdot \mathrm{tr}_M(\sigma_i^{-1}) =\allowbreak{} [2]_q^{-2}$.
-  \item The braid word of the Borromean rings is $V^3 = (\sigma_0 \sigma_1^{-1})^3$. It has writhe zero and is a pure braid, so every framing correction is $1$.
-\end{itemize}
-
-At $z = q^3/(q^2+1)$, the sign block weight is $y_{(1^3)} = 0$, while this normaliser is that block's Schur element. That tension is open. The Markov weight of the trivial partition is $y_{(3)} = (q^4+1)/(q^2+1)^2$, so $q^3/[3]_q!$ is not $y_{(3)}$. Relabelling the root $q \mapsto -q^{-1}$ swaps the trivial and sign characters, and only in that relabelled frame is $q^3/[3]_q!$ attached to the trivial partition.
-
-A modified-trace reading of the factor $q^{-3}$, as a derivative in an integral, bar-invariant coordinate, is recorded with its negative result in \href{proton-normaliser-kl-coordinate.md}{the Kazhdan–Lusztig coordinate conjecture}; it does not derive the normaliser.
-
-Every coefficient of $F_{\mathrm{Bor}}$ in the variable $h = q - q^{-1}$ is an exact rational number:
-
-\[
-  F_{\mathrm{Bor}}(h)
-  \;=\; 6 \;-\; 9h \;+\; \tfrac{19}{2}h^2 \;-\; \tfrac{57}{8}h^3
-        \;-\; \tfrac{1}{2}h^4 \;+\; \tfrac{649}{128}h^5 \;-\; 7h^6 \;+\; \cdots
-\]
-
-The observable attaches two structural integers: $2 = \dim V_{(2,1)}$ (the dimension of the standard irreducible representation of $\mathfrak{S}_3$) and $12 =\allowbreak{} 2 \cdot 6 =\allowbreak{} \dim V_{(2,1)} \cdot \vert \mathfrak{S}_3\vert$ (the classical limit $P_{\mathfrak{S}_3}(1) =\allowbreak{} \vert \mathfrak{S}_3\vert$ scaled by $\dim V_{(2,1)}$). These integers carry no archimedean information and are available over any base ring.
+The normaliser is a Schur element and is asserted, not derived (\hyperref[rem:f-bor-borromean-observable-normaliser]{the normaliser}).
 \end{definition}
 
-\begin{conjecture}[{The Borromean normaliser $q^{-3}$ as a derivative in an integral, bar-invariant coordinate}]
+\phantomsection\label{rem:f-bor-borromean-observable-normaliser}\begin{conjecture}[{The Borromean normaliser $q^{-3}$ as a derivative in an integral, bar-invariant coordinate}]
   \label{conj:proton-normaliser-kl-coordinate}
   \blockannot[drafted]{conj:proton-normaliser-kl-coordinate}{}{quantum-observable-universe/braids-and-knots/proton-normaliser-kl-coordinate.md}
   \uses{def:f-bor-borromean-observable, def:bar-involution}
@@ -30249,6 +30222,98 @@ Euler characteristic zero pins down the orders of $a$ and $ab$, and each survivi
 \end{itemize}
 
 Each case is a generating vector of one of the kinds excluded by \hyperref[lem:s5-no-euclidean-generating-vector]{the Euclidean lemma}, so none occurs. Hence $V + F \ne E$. $\square$
+\end{proof}
+
+\begin{proposition}[{Spanning trees of the Bring map and of its dual}]
+  \label{prop:bring-spanning-tree-counts}
+  \blockannot[compiled]{prop:bring-spanning-tree-counts}{QOU.Brings.SpanningTreeCount.bring_spanningTrees}{quantum-observable-universe/brings-surface/bring-spanning-tree-counts.md}
+\emph{Let $\Gamma$ be the vertex graph of the regular map $\{5,4\}$ on Bring's surface (30 vertices, each of degree 4, 60 edges), and $\Gamma^*$ the graph of the dual map $\{4,5\}$ (24 pentagons, two pentagons adjacent when they share an edge). Write $\tau(G)$ for the number of spanning trees of a graph $G$, that is, subgraphs that are trees and contain every vertex. Then}
+
+\[
+  \tau(\Gamma) = 2^{25}\, 3^{4}\, 5^{3}\, 7^{4}, \qquad \tau(\Gamma^*) = 2^{25}\, 3^{4}\, 5^{7}, \qquad 5^4\,\tau(\Gamma) = 7^4\,\tau(\Gamma^*).
+\]
+
+Spanning trees of a map and of its dual are tied together by the tree–cotree decomposition: on a surface of genus $g$, the complement of a spanning tree of $\Gamma$ contains a spanning tree of $\Gamma^*$ together with $2g$ further edges (see \hyperref[rem:bring-tree-cotree]{the tree-cotree remark}). On the sphere the two counts would be equal; on Bring's genus-4 surface they differ, by exactly the factor $(7/5)^4$. The count of spanning trees is also the determinant of the reduced Laplacian (Kirchhoff), which is how it is computed here [@biggs1993, Ch. 6].
+\end{proposition}
+
+\begin{proof}[{Proof of the spanning-tree counts of the Bring map and its dual}]
+  \label{prf:bring-spanning-tree-counts}
+  \blockannot[drafted]{prf:bring-spanning-tree-counts}{}{quantum-observable-universe/brings-surface/bring-spanning-tree-counts-proof.md}
+  \uses{prop:bring-spanning-tree-counts}
+The proof turns a count of trees into a determinant and then evaluates the determinant exactly by elimination, without eigenvalues.
+
+\emph{From trees to a determinant.} For a finite simple graph $G$ with Laplacian $L = D - A$ (degree matrix minus adjacency matrix), Kirchhoff's matrix-tree theorem says that deleting the row and column of any one vertex leaves a matrix $L_0$ with $\det L_0 = \tau(G)$ [@biggs1993, Ch. 6]. The theorem holds over any commutative ring, and it is used here over $\mathbb{Z}$. So $\tau(\Gamma)$ is the determinant of a $29 \times 29$ integer matrix, and $\tau(\Gamma^*)$ that of a $23 \times 23$ one. For $\Gamma^*$ the Laplacian is the face Laplacian of the Bring map, $5$ on the diagonal and $-1$ for each pair of pentagons sharing an edge.
+
+\emph{Evaluating the determinants.} Find an upper triangular integer matrix $P$ such that $L_0P$ is lower triangular. Then $\det L_0 \cdot \det P = \det(L_0 P)$, and both $\det P$ and $\det(L_0P)$ are products of diagonal entries. One such $P$ is recorded for each graph. Checking that $L_0P$ is lower triangular, and reading off the two diagonal products, are finite computations with integers; $\det P$ is non-zero, so it can be cancelled. The results are $\det L_0 = 2^{25}3^4 5^3 7^4$ for $\Gamma$ and $2^{25}3^4 5^7$ for $\Gamma^*$.
+
+\emph{The ratio.} Dividing the two values gives $\tau(\Gamma)/\tau(\Gamma^*) =\allowbreak{} 7^4/5^4$, that is, $5^4\tau(\Gamma) = 7^4\tau(\Gamma^*)$. $\square$
+\end{proof}
+
+\begin{lemma}[{Minimal polynomial and spectrum of the Bring face Laplacian}]
+  \label{lem:bring-face-laplacian-spectrum}
+  \blockannot[compiled]{lem:bring-face-laplacian-spectrum}{QOU.Brings.DualLaplacianSpectrum.dual_min_poly}{quantum-observable-universe/brings-surface/bring-face-laplacian-spectrum.md}
+  \uses{prop:bring-spanning-tree-counts}
+\emph{Let $\Delta_2$ be the face Laplacian of the regular map $\{5,4\}$ on Bring's surface: the $24 \times 24$ integer matrix indexed by the pentagons, with $5$ on the diagonal and $-1$ for each pair of pentagons that share an edge. Then $\Delta_2$ is symmetric, and}
+
+\[
+  \Delta_2\,(\Delta_2 - 4)(\Delta_2 - 6)(\Delta_2 - 10)(\Delta_2^2 - 10\,\Delta_2 + 20) = 0,
+\]
+
+\emph{while each of the five products obtained by omitting one factor is non-zero. Moreover $\operatorname{tr}\Delta_2^k =\allowbreak{} 24, 120, 720, 4800, 34560$ for $k = 0, 1, 2, 3, 4$. If $m_0, m_4, m_6, m_{10}$ and $m$ are rational numbers satisfying the five equations}
+
+\[
+  m_0 + m_4 + m_6 + m_{10} + 2m = 24, \qquad 4^k m_4 + 6^k m_6 + 10^k m_{10} + p_k\, m = \operatorname{tr}\Delta_2^k \quad (k = 1, 2, 3, 4),
+\]
+
+\emph{where $p_k =\allowbreak{} (5 +\allowbreak{} \sqrt{5})^k +\allowbreak{} (5 -\allowbreak{} \sqrt{5})^k$, so $p_1, \dots, p_4 = 10, 60, 400, 2800$, then $m_0 = 1$, $m_4 = m_6 = 5$, $m_{10} = 1$ and $m = 6$.}
+
+$\Delta_2$ is the graph Laplacian of the dual map $\{4,5\}$. Since it is real symmetric, it is diagonalisable over $\mathbb{R}$, and its eigenvalues are the roots $0, 4, 6, 10, 5 \pm \sqrt 5$ of the displayed polynomial. The characteristic polynomial has rational coefficients, so the two conjugates $5 \pm \sqrt 5$ have the same multiplicity, and counting multiplicities against the traces gives exactly the five equations above. The spectrum is therefore $\{0^1, 4^5, 6^5, 10^1, (5 -\allowbreak{} \sqrt{5})^6, (5 +\allowbreak{} \sqrt{5})^6\}$. The simple eigenvalue $0$ says the dual graph is connected, and by the matrix-tree theorem [@biggs1993, Ch. 6] the product of the non-zero eigenvalues divided by $24$, namely $4^5\,6^5\,10\,(20)^6/24 =\allowbreak{} 2^{25}3^4 5^7$, recovers the spanning-tree count of \hyperref[prop:bring-spanning-tree-counts]{the dual graph}.
+\end{lemma}
+
+\begin{proof}[{Proof of the minimal polynomial and spectrum of the Bring face Laplacian}]
+  \label{prf:bring-face-laplacian-spectrum}
+  \blockannot[drafted]{prf:bring-face-laplacian-spectrum}{}{quantum-observable-universe/brings-surface/bring-face-laplacian-spectrum-proof.md}
+  \uses{lem:bring-face-laplacian-spectrum}
+Every claim is an exact identity between integer matrices or a small linear system, so the proof is computation; what follows explains why these particular computations determine the spectrum.
+
+\emph{Symmetry and the minimal polynomial.} Two pentagons share an edge or not, symmetrically, so $\Delta_2$ equals its transpose; this is checked entrywise. The product $\Delta_2(\Delta_2 -\allowbreak{} 4)(\Delta_2 -\allowbreak{} 6)(\Delta_2 -\allowbreak{} 10)(\Delta_2^2 -\allowbreak{} 10\Delta_2 +\allowbreak{} 20)$ is a product of integer matrices and is computed exactly; it is the zero matrix. Each of the five shorter products, with one factor left out, is computed the same way and has a non-zero entry. Its five factors are distinct and irreducible over $\mathbb{Q}$, so any proper monic divisor divides one of the five shorter products. So the displayed polynomial is the minimal polynomial of $\Delta_2$, and every one of its roots, $0, 4, 6, 10$ and $5 \pm \sqrt 5$, is an eigenvalue.
+
+\emph{Traces.} The traces of $\Delta_2^0, \dots, \Delta_2^4$ are read off from the exact integer powers: $24, 120, 720, 4800, 34560$.
+
+\emph{Multiplicities.} The power sums $p_k$ of $5 \pm \sqrt5$ satisfy $p_0 = 2$, $p_1 = 10$ and $p_{k+2} = 10\,p_{k+1} - 20\,p_k$, the recurrence of $x^2 - 10x + 20$. This gives $p_2 = 60$, $p_3 = 400$, $p_4 = 2800$. The five equations in the statement are then linear in $m_0, m_4, m_6, m_{10}, m$. Linear elimination over $\mathbb{Q}$ reduces them to a triangular system with non-zero pivots, so they have exactly one solution, $m_0 = 1$, $m_4 = 5$, $m_6 = 5$, $m_{10} = 1$, $m = 6$. As a check, $1 + 5 + 5 + 1 + 12 = 24$ and $4 \cdot 5 +\allowbreak{} 6 \cdot 5 +\allowbreak{} 10 +\allowbreak{} 10 \cdot 6 =\allowbreak{} 120$. $\square$
+\end{proof}
+
+\begin{proposition}[{The Bring vertex graph is Ramanujan}]
+  \label{prop:bring-vertex-graph-ramanujan}
+  \blockannot[compiled]{prop:bring-vertex-graph-ramanujan}{QOU.Brings.GraphRamanujan.ramanujan}{quantum-observable-universe/brings-surface/bring-vertex-graph-ramanujan.md}
+\emph{Let $A$ be the adjacency matrix of the vertex graph $\Gamma$ of the regular map $\{5,4\}$ on Bring's surface ($30$ vertices, $4$-regular), and let $J$ be the $30 \times 30$ all-ones matrix. Then:}
+
+\begin{enumerate}
+  \item \emph{$(A -\allowbreak{} 2)\,A\,(A +\allowbreak{} 1)(A +\allowbreak{} 2)(A +\allowbreak{} 3) =\allowbreak{} 56\,J$.}
+  \item \emph{If $v \in \mathbb{R}^{30}$ is a non-zero eigenvector of $A$ with eigenvalue $\mu$ and $\sum_i v_i = 0$, then $\mu \in \{2, 0, -1, -2, -3\}$. In particular $\mu^2 \le 9 < 12 = (2\sqrt{3})^2$.}
+  \item \emph{Every eigenvector of $A$ with eigenvalue $4$ is constant.}
+  \item \emph{For such a $\mu$ as in (2), every complex root $u$ of $1 - \mu u + 3u^2$ satisfies $\vert u\vert ^2 = 1/3$.}
+\end{enumerate}
+
+A connected $(q+1)$-regular graph is \emph{Ramanujan} when every eigenvalue other than $\pm(q+1)$ has absolute value at most $2\sqrt{q}$ [@lubotzky-phillips-sarnak1988]. Here $q = 3$, so (2) and (3) say that $\Gamma$ is connected and Ramanujan, with room to spare: the bound $2\sqrt 3 \approx 3.46$ is met by $\vert \mu\vert  \le 3$. By the Ihara–Bass formula [@ihara1966; @bass1992], the reciprocal of the Ihara zeta function of a $4$-regular graph is $(1 -\allowbreak{} u^2)^{\vert E\vert - \vert V\vert } \det(I -\allowbreak{} Au +\allowbreak{} 3u^2 I)$. So each eigenvalue $\mu$ contributes a factor $1 - \mu u + 3u^2$, and (4) is the graph analogue of the Riemann hypothesis: the zeros coming from the non-trivial spectrum lie on the circle $\vert u\vert  = 3^{-1/2}$. The Ihara–Bass formula itself is cited here, not proved.
+\end{proposition}
+
+\begin{proof}[{Proof that the Bring vertex graph is Ramanujan}]
+  \label{prf:bring-vertex-graph-ramanujan}
+  \blockannot[drafted]{prf:bring-vertex-graph-ramanujan}{}{quantum-observable-universe/brings-surface/bring-vertex-graph-ramanujan-proof.md}
+  \uses{prop:bring-vertex-graph-ramanujan}
+One polynomial identity in $A$ does all the work. It pins every eigenvalue to a root of a known polynomial, and the root-location statement is then a two-line computation with a real quadratic.
+
+\emph{The identity.} Put $Q(t) =\allowbreak{} (t -\allowbreak{} 2)\,t\,(t +\allowbreak{} 1)(t +\allowbreak{} 2)(t +\allowbreak{} 3)$. The matrix $A$ has integer entries, and $Q(A)$ is computed exactly as a product of five integer matrices; every entry comes out equal to $56$. This is (1). The constant is forced: $\Gamma$ is $4$-regular, so $A$ fixes the all-ones vector $\mathbf 1$ up to the factor $4$, and $Q(4) =\allowbreak{} 2 \cdot 4 \cdot 5 \cdot 6 \cdot 7 =\allowbreak{} 1680 =\allowbreak{} 56 \cdot 30$. So $Q(A) = Q(4) \cdot \tfrac{1}{30}J$, where $\tfrac1{30}J$ is the projection onto constant vectors.
+
+\emph{Eigenvalues.} Let $Av = \mu v$ with $v \ne 0$. Applying (1) to $v$ gives $Q(\mu)\,v = 56\,J v$, that is, $Q(\mu)\,v_i = 56 \sum_j v_j$ for every $i$.
+
+\begin{itemize}
+  \item If $\sum_j v_j = 0$, choose $i$ with $v_i \ne 0$. Then $Q(\mu) = 0$, so $\mu$ is one of the roots $2, 0, -1, -2, -3$. Each of these has square at most $9$, and $9 < 12$. This is (2).
+  \item If $\mu = 4$, then $Q(4)\,v_i = 56\sum_j v_j$ for all $i$, so all $v_i$ are equal to $56 \sum_j v_j / 1680$. This is (3). An eigenvector for $4$ is constant, so the graph is connected (the indicator vector of a component would be a non-constant eigenvector for $4$).
+\end{itemize}
+
+\emph{Roots of the Ihara factor.} Let $\mu$ be real with $\mu^2 < 12$, and let $u = x + iy$ satisfy $1 - \mu u + 3u^2 = 0$. The imaginary part of the equation is $y\,(6x - \mu) = 0$. If $y = 0$, the real quadratic $1 - \mu x + 3x^2$ would have a real root, which needs discriminant $\mu^2 - 12 \ge 0$; this is excluded. So $y \ne 0$ and $6x = \mu$. The real part is $1 - \mu x + 3(x^2 - y^2) = 0$. Substituting $\mu = 6x$ gives $1 - 3x^2 - 3y^2 = 0$, that is, $x^2 + y^2 = 1/3$. Combined with (2), which gives $\mu^2 \le 9 < 12$, this proves (4). $\square$
 \end{proof}
 
 \begin{proposition}[{The reflecting quotients of Bring's surface}]
@@ -41141,13 +41206,13 @@ where:
   \item and the dagger $(-)^\dagger$ signals the \hyperref[def:frobenius-pairing]{Frobenius pairing}.
 \end{itemize}
 
-The kinematic viscosity $\nu_q =\allowbreak{} \frac{1}{2}(1 -\allowbreak{} q^{-1}) =\allowbreak{} \hbar_q/2$ is measured in units with $c_q = 1$. It is not an independent constant. Take the viscosity to be Nelson's diffusion constant $D = \hbar/(2m)$, and read the \hyperref[rem:schrodinger-jet-coaction]{$q$-Schrödinger equation} in the chart of the \hyperref[ex:q-connection]{$q$-connection}. There one step advances the Reeb phase by $\hbar_q$ and reaches the adjacent fibre with weight $q^{-1}$, so light crosses one edge per step, at $c_q = 1/(q-1)$ edges per unit of Reeb phase. In that chart $\nu = \hbar_q c_q^2/2$, which is $\hbar_q/2$ in units with $c_q = 1$. The factor $\tfrac12$ is Nelson's $D\,m/\hbar = \tfrac12$, which holds in every normalisation; the factor $\hbar_q$ is fixed by the chart.
+The kinematic viscosity $\nu_q =\allowbreak{} \frac{1}{2}(1 -\allowbreak{} q^{-1}) =\allowbreak{} \hbar_q/2$ is measured in units with $c_q = 1$. It is not an independent constant. (\hyperref[rem:q-navier-stokes-viscosity]{Why $\nu_q = \hbar_q/2$}.)
 
 \textbf{Incompressibility.}
 The constraint $\delta_q v = 0$ ($v \in \ker(\delta_q\vert _{\Omega^1})$) stands in for the classical $\nabla \cdot v = 0$. The \hyperref[def:quantum-observable-universe]{observability condition} $\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A)) =\allowbreak{} 0$ prevents trivial gauge modes from fulfilling this constraint.
 \end{definition}
 
-\phantomsection\label{rem:q-ns-properties}\phantomsection\label{rem:q-navier-stokes-archimedean}\begin{proposition}[{Energy and circulation on a finite $2$-complex}]
+\phantomsection\label{rem:q-navier-stokes-viscosity}\phantomsection\label{rem:q-ns-properties}\phantomsection\label{rem:q-navier-stokes-archimedean}\begin{proposition}[{Energy and circulation on a finite $2$-complex}]
   \label{prop:discrete-energy-circulation}
   \blockannot[compiled]{prop:discrete-energy-circulation}{QOU.FluidDynamics.DEC.Complex2.discrete_energy_circulation}{quantum-observable-universe/mechanics-of-the-aether/discrete-energy-circulation.md}
 Let $C^0 \xrightarrow{d_0} C^1 \xrightarrow{d_1} C^2$ be the cochain complex of a finite oriented $2$-complex over a commutative ring $R$, with the pairing $\langle x, y\rangle =\allowbreak{} \sum_i x_i y_i$ on each $C^k$ and transposes $d_k^{\mathsf T}$. Let $\Delta_1 =\allowbreak{} d_0 d_0^{\mathsf{T}} +\allowbreak{} d_1^{\mathsf{T}} d_1$. Suppose a velocity $v \in C^1$ with rate of change $\dot v$ obeys the discrete Navier--Stokes equation
@@ -44327,6 +44392,9 @@ Three facts fix what the definition changes and what it leaves alone.
 \end{enumerate}
 \end{definition}
 
+\phantomsection\label{prose:pd-photon-mode-norm-intro}
+Why an oscillator appears among the photon's definitions: each mode of the electromagnetic field behaves as a harmonic oscillator, and the vacuum of a mode still has a spread in its field strength. Effects such as the Lamb shift come from adding up that spread over all modes. The next proposition proves the spread of one mode, the vacuum average of $Q^2$, equals $1/(2\omega)$, using only algebra over a commutative ring, and shows how it combines with three other factors into Bethe's prefactor $2\alpha/(3\pi)$. That the photon's modes have the mode density used there is a separate premise, which the proposition says it does not prove.
+
 \begin{proposition}[{The mode norm $1/(2\omega)$ is the vacuum variance of an oscillator, over any ring}]
   \label{prop:photon-mode-norm}
   \blockannot[compiled]{prop:photon-mode-norm}{QOU.StandardModel.PhotonModeNorm.two_omega_vacuum_variance}{quantum-observable-universe/particles-defined/photon-mode-norm.md}
@@ -45065,13 +45133,13 @@ As a framed braid word the neutrino is the closure of $\sigma_0 \in B_2$: the un
 The unknot dictates the neutrino's physical properties:
 
 \begin{itemize}
-  \item \textbf{Electrical neutrality:} $Q(\nu) = 0$. The charge lives on the module, not on the word (\hyperref[rem:lepton-word-gauge-ledger]{what a lepton word carries}), so neutrality is not read off the empty word. On the Standard Model content of one generation without a right-handed neutrino, the gravitational anomaly equals $Q(\nu)$, so anomaly freedom gives $Q(\nu) = 0$. On the even half of $\Lambda(V \oplus W^*)$, which includes the right-handed neutrino, every anomaly cancels for every hypercharge scale, so there the anomaly does not force $Q(\nu) = 0$. On $5 = C \oplus V$ a Higgs doublet leaves the photon massless only if one of its members is neutral, which holds exactly when one lepton is neutral (\hyperref[prop:neutral-lepton-fixes-charges]{neutral lepton}).
+  \item \textbf{Electrical neutrality:} $Q(\nu) = 0$. The charge lives on the module, not on the word (\hyperref[rem:lepton-word-gauge-ledger]{what a lepton word carries}), so neutrality is not read off the empty word. Anomaly cancellation and the Higgs doublet fix it (\hyperref[rem:neutrino-neutrality]{why the neutrino is neutral}).
   \item \textbf{Trivial braiding:} The $R$-matrix acts as the identity on the unknot. Neutrinos therefore evade the crossing-energy interactions responsible for Coulomb repulsion.
   \item \textbf{No tree-level mass:} Measured relative to the vacuum loop (\hyperref[def:mass-identity]{mass identity}), the unknot has mass $1$ in both framings, so its energy reading vanishes identically in $q$. A nonzero neutrino mass therefore cannot come from the word itself: it needs a second-order term, such as the dimension-five Weinberg operator $(LH)^2$, whose scale is a separate input.
 \end{itemize}
 \end{definition}
 
-\begin{definition}[{Antineutrino as mirror unknot $T_{1,0}^{\sigma}$}]
+\phantomsection\label{rem:neutrino-neutrality}\begin{definition}[{Antineutrino as mirror unknot $T_{1,0}^{\sigma}$}]
   \label{def:antineutrino-knot}
   \blockannot[compiled]{def:antineutrino-knot}{QOU.StandardModel.Particles.antineutrinoWord}{quantum-observable-universe/particles-defined/antineutrino-knot.md}
   \uses{conj:helicity-conservation}
@@ -45122,7 +45190,7 @@ A $\beta^-$ transition inserts the $T_{3,5}$ braid at the converting $\mathfrak{
 
 The arrow is a reduction, not an equality of links: the closure of a braid on three strands has at most three components, fewer than the products on the right, so the emitted lepton needs strand creation, a coevaluation, beyond the inserted braid.
 
-This separation is structural rather than notational. The nucleon carrier word $V^3 = (\sigma_1\sigma_2^{-1})^3$ is the amphichiral three-strand Borromean state (hyperbolic volume $2V_{\mathrm{oct}}$, zero writhe), whereas the weak vertex word $\beta_{T_{3,5}} =\allowbreak{} (\sigma_1\sigma_2)^5$ is a chiral Sector-2 operator factoring through the electron word $e^- = \sigma_0\sigma_1\sigma_0$. The two words are neither conjugate in $B_3$ up to any central full twist nor trace-equivalent on the $I = \tfrac{1}{2}$ nucleon representation, where $\det\bigl(V^3 -\allowbreak{} \Delta^{2k}\beta_{T_{3,5}}\bigr) =\allowbreak{} q^4 -\allowbreak{} q^2 +\allowbreak{} 3 -\allowbreak{} q^{-2} +\allowbreak{} q^{-4} >\allowbreak{} 0$ for every $k \in \mathbb{N}$ and every real unit $q$. Weak decay therefore cannot live inside the three-strand amphichiral two-photon electromagnetic sector; lepton emission requires Sector-2 coevaluation $\operatorname{coev}_V : \mathbf{1} \to\allowbreak{} V \otimes V^*$ coupled to the linking-number-$3$ electron-around-nucleon morphism (with Markov ratio $r_{\mathrm{loop}}$).
+The weak vertex is not a word of the nucleon sector (\hyperref[rem:beta-decay-skein-separation]{why}).
 
 A $\beta^+$ transition is the mirror operation. It inserts the conjugate $T_{3,5}^{\sigma}$ braid with $q \leftrightarrow q^{-1}$:
 
@@ -45137,7 +45205,7 @@ A $\beta^+$ transition is the mirror operation. It inserts the conjugate $T_{3,5
 \]
 \end{definition}
 
-\begin{definition}[{Sector mass (u/d-refined labelled trace)}]
+\phantomsection\label{rem:beta-decay-skein-separation}\begin{definition}[{Sector mass (u/d-refined labelled trace)}]
   \label{def:sector-labelled-mass}
   \blockannot[compiled]{def:sector-labelled-mass}{QOU.QBeta.FlavourC1LabelledTrace.refinedLabelledMass}{quantum-observable-universe/particles-defined/sector-labelled-mass.md}
   \uses{def:mass-identity, def:labelled-mass-trace, sec:introduction-named-choices, def:beta-decay-skein}
@@ -45475,7 +45543,7 @@ The closing remarks after the statement (the limit of ratios, the per-generation
 \label{sec:particles-defined-quarks-gluons}
 \sectionannot{sec:particles-defined-quarks-gluons}
 \phantomsection\label{prose:pd-quarks-guide}
-Quarks are the particles inside protons, neutrons and the other hadrons. They come in \emph{flavours} (up, down, strange and three heavier ones), carry fractional electric charge, and are never seen alone: they are always bound in groups. In this paper a quark is one strand of the Borromean braid, whose closure is three rings no two of which are linked but which cannot be pulled apart. A quark carries three data: a weight ($+1$ for up-type, $-1$ for down-type), a crossing orientation, and a generation. The up and down quarks are the first generation; the strange quark is the down-type quark of the second.
+Quarks are the particles inside protons, neutrons and the other hadrons. They come in \emph{flavours} (up, down, strange and three heavier ones), carry fractional electric charge, and are never seen alone: they are always bound in groups. In this paper a quark is one strand of the Borromean braid, whose closure is three rings no two of which are linked but which cannot be pulled apart. A quark carries three data. Its weight is the weak isospin $T_3 = +\tfrac12$ for the up-type quarks (up, charm, top), which have electric charge $+\tfrac23$, and $T_3 = -\tfrac12$ for the down-type quarks (down, strange, bottom), of charge $-\tfrac13$. Its crossing is positive for every quark; reversing every crossing gives the antiquark. Its generation is that of the charged lepton it descends from. The definitions below also place each strand in a \refterm{color-tube-fibers}{colour tube}, the three roots of a cubic attached to \hyperref[def:brings-surface]{Bring's surface}, one root for each colour. Bring's surface is the curve of genus four cut out by the first three power sums of five coordinates. The up and down quarks are the first generation; the strange quark is the down-type quark of the second.
 
 \begin{definition}[{Quark}]
   \label{def:quark}
@@ -45532,7 +45600,7 @@ The \textbf{\defterm{strange-quark}{strange quark}} $\mathfrak{s}$ is the \hyper
 \end{definition}
 
 \phantomsection\label{prose:pd-gluon-guide}
-Gluons carry the strong force between quarks, as photons carry the electromagnetic one. Unlike photons they also carry the strong charge, called \emph{colour}, and there are eight of them, the gluon octet. Here the eight gluons are the eigen-endomorphisms of one block of the four-strand Hecke algebra under its Jucys--Murphy elements: six move between the three standard tableaux of shape $(3,1)$ and two are traceless diagonal.
+Gluons carry the strong force between quarks, as photons carry the electromagnetic one. Unlike photons they also carry the strong charge, called \emph{colour}, and there are eight of them, the gluon octet. Here the three colours are the three basis vectors of a three-dimensional piece of the four-strand Hecke algebra: its $(3,1)$ block, which has one basis vector for each of the three ways to fill the shape $(3,1)$ with the numbers $1$ to $4$. A gluon is a map of that piece to itself with trace zero which the algebra's diagonal (Jucys--Murphy) elements only rescale. Six such maps move one colour to another and two are diagonal: $3 \times 3 - 1 = 8$, the count of \hyperref[chap:sm-qcd]{QCD}.
 
 \begin{definition}[{Gluon}]
   \label{def:gluon}
@@ -46268,9 +46336,28 @@ In the language of representation theory, a charge is a label of an irreducible 
 \label{sec:sm-fc-this-paper}
 \sectionannot{sec:sm-fc-this-paper}
 \phantomsection\label{prose:sm-fc-this-paper}
-\textbf{In this paper.} The groups above are not assumed. A quantum universe is a braided category with an aether object, and the groups appear only after the transcription functor $\tau$ writes processes down as modules (Volume I). The two-dimensional fibre $V$ is the weak doublet; the \hyperref[def:quantum-gauge-group]{quantum gauge group} $\mathrm{SU}_q(2)$ is reconstructed from $\tau$; the three-dimensional $(3,1)$ block of the four-strand Hecke algebra $H_4(q)$ plays the colour triplet, and its gluons are an octet. The carriers are particle words of \hyperref[chap:particles-defined]{Particles}: the \hyperref[def:photon]{photon}, the \hyperref[def:w-boson]{W} and \hyperref[def:z-boson]{Z} bosons, and the \hyperref[def:gluon]{gluons}.
+\textbf{In this paper.} The groups above are not assumed. A \hyperref[def:quantum-universe]{quantum universe} is a braided category, a setting in which processes compose like braids, together with an \refterm{aether} object, the paper's model of the vacuum. The groups appear only after the \hyperref[def:quantum-universe-model]{transcription functor} $\tau$ writes processes down as modules, much as a representation turns symmetries into matrices (Volume I). The two-dimensional fibre $V$ is the weak doublet; the \hyperref[def:quantum-gauge-group]{quantum gauge group} $\mathrm{SU}_q(2)$ is reconstructed from $\tau$; the three-dimensional $(3,1)$ block of the four-strand Hecke algebra $H_4(q)$ plays the colour triplet, and its gluons are an octet. The carriers are particle words of \hyperref[chap:particles-defined]{Particles}: the \hyperref[def:photon]{photon}, the \hyperref[def:w-boson]{W} and \hyperref[def:z-boson]{Z} bosons, and the \hyperref[def:gluon]{gluons}.
 
 \textbf{Derived or conditional.} The rank-two fibre, and with it $\dim \mathfrak{su}(2) = 3$, is derived from the observability and chirality axioms (\hyperref[prop:transcription-fibre-rank-two]{rank two from a Noetherian vacuum algebra}); the identification of the $W$ and $Z$ words with the weak bosons is conditional on the electroweak torus-link identification. The status of each Standard Model term is recorded row by row in the Standard Model parameter ledger of the introduction.
+
+\section{Further reading}
+\label{sec:sm-fc-further-reading}
+\sectionannot{sec:sm-fc-further-reading}
+\phantomsection\label{prose:sm-fc-reading}
+\textbf{Further reading.} All free:
+
+\begin{itemize}
+  \item David Tong, \emph{The Standard Model}, Cambridge lecture notes \cite{tong-sm-lectures}: \href{https://www.damtp.cam.ac.uk/user/tong/standardmodel.html}{contents and chapter PDFs}; \href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf}{Symmetries}.
+  \item Markus Klute, MIT 8.701 video lectures \cite{klute2020-mit-8701}: \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/}{course page}; \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-1--fermions-bosons-and-fields/}{Fermions, Bosons, and Fields}, \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-2--symmetries/}{Symmetries}.
+  \item Fernando Quevedo and Andreas Schachner, \emph{Cambridge Lectures on the Standard Model} \cite{quevedo-schachner2024}: \href{https://arxiv.org/abs/2409.09211}{arXiv.09211}.
+  \item Leonard Susskind, \emph{New Revolutions in Particle Physics: The Standard Model} \cite{susskind2010-sm-lectures}: \href{https://cosmolearning.org/courses/particle-physics-the-standard-model-416/video-lectures}{video lectures}, with little mathematics beyond algebra.
+\end{itemize}
+
+\section{A beyond-the-Standard-Model threshold theorem}
+\label{sec:sm-fc-beyond-sm}
+\sectionannot{sec:sm-fc-beyond-sm}
+\phantomsection\label{prose:sm-fc-beyond-sm-intro}
+This section is not needed for the rest of the guide and can be skipped on a first reading. It records one research result that uses the charges above: how the three gauge couplings run with energy when a second Higgs doublet is added, and what that does to the weak mixing angle. The result is an algebraic identity about the one-loop running, stated over a commutative ring; its comparison with measured values is in Volume III.
 
 \begin{theorem}[{Coupled three-stage beyond-Standard-Model gauge, Yukawa, and dimension-five Weinberg-operator threshold algebra and opposite-sign neutral-atomic decay rearrangement dichotomy}]
   \label{thm:coupled-qou-beyond-sm-predictive-system}
@@ -46326,19 +46413,6 @@ r_{\mathrm{par}}^7 - r_{\mathrm{dau}}^7 - r_{\mathrm{he}}^7 = r_{\mathrm{dau}}^6
 
 $r_{\mathrm{par}}^6 -\allowbreak{} r_{\mathrm{dau}}^6 -\allowbreak{} r_{\mathrm{he}}^6 =\allowbreak{} 2 r_{\mathrm{dau}}^3 r_{\mathrm{he}}^3$, and $r_{\mathrm{par}}^5 -\allowbreak{} r_{\mathrm{dau}}^5 -\allowbreak{} r_{\mathrm{he}}^5 =\allowbreak{} (r_{\mathrm{par}}^2 -\allowbreak{} r_{\mathrm{dau}}^2)r_{\mathrm{dau}}^3 +\allowbreak{} (r_{\mathrm{par}}^2 -\allowbreak{} r_{\mathrm{he}}^2)r_{\mathrm{he}}^3$, establishing the decomposition of $F(r_{\mathrm{par}}) -\allowbreak{} F(r_{\mathrm{dau}}) -\allowbreak{} F(r_{\mathrm{he}})$. Over a strict linearly ordered commutative ring, $z^2 -\allowbreak{} ((z -\allowbreak{} 2)^2 +\allowbreak{} 4) =\allowbreak{} 4(z -\allowbreak{} 2) >\allowbreak{} 0$ and $z^3 -\allowbreak{} ((z -\allowbreak{} 2)^3 +\allowbreak{} 8) =\allowbreak{} 6z(z -\allowbreak{} 2) >\allowbreak{} 0$ hold for $z > 2$. From $r_{\mathrm{par}}^3 -\allowbreak{} r_{\mathrm{dau}}^3 =\allowbreak{} r_{\mathrm{he}}^3 >\allowbreak{} 0$ and $r_{\mathrm{dau}}^3 -\allowbreak{} r_{\mathrm{par}}^3 =\allowbreak{} (r_{\mathrm{dau}} -\allowbreak{} r_{\mathrm{par}})(r_{\mathrm{dau}}^2 +\allowbreak{} r_{\mathrm{dau}} r_{\mathrm{par}} +\allowbreak{} r_{\mathrm{par}}^2)$ with $r_{\mathrm{dau}}^2 +\allowbreak{} r_{\mathrm{dau}} r_{\mathrm{par}} +\allowbreak{} r_{\mathrm{par}}^2 >\allowbreak{} 0$, one obtains $r_{\mathrm{dau}} < r_{\mathrm{par}}$ and symmetrically $r_{\mathrm{he}} < r_{\mathrm{par}}$; the summands of $F(r_{\mathrm{par}}) -\allowbreak{} F(r_{\mathrm{dau}}) -\allowbreak{} F(r_{\mathrm{he}})$ are not all non-negative as they stand, since the $r^6$ part contributes $-2c_{\mathrm{den}}\,r_{\mathrm{dau}}^3 r_{\mathrm{he}}^3 <\allowbreak{} 0$. Grouping it with the term $2c_{\mathrm{num}} \cdot 2 r_{\mathrm{par}} r_{\mathrm{dau}}^3 r_{\mathrm{he}}^3$ of the $r^7$ part gives the decomposition displayed in the statement, whose middle coefficient $2(2 r_{\mathrm{par}} c_{\mathrm{num}} -\allowbreak{} c_{\mathrm{den}})$ is non-negative by the hypothesis $c_{\mathrm{den}} \le\allowbreak{} 2 r_{\mathrm{par}} c_{\mathrm{num}}$ (which holds when $r_{\mathrm{par}} \ge 1$ and $c_{\mathrm{den}} \le\allowbreak{} 2 c_{\mathrm{num}}$). In that decomposition every summand is non-negative, by $r_{\mathrm{dau}}, r_{\mathrm{he}} <\allowbreak{} r_{\mathrm{par}}$ and $c_{\mathrm{ds}} \ge 0$, and the $2 c_{\mathrm{num}}$ term is strictly positive, proving $F(r_{\mathrm{dau}}) +\allowbreak{} F(r_{\mathrm{he}}) <\allowbreak{} F(r_{\mathrm{par}})$ and $Q_\alpha^{\mathrm{atom}} <\allowbreak{} Q_\alpha^{\mathrm{nuc}}$. Finally, for $1 \le r_0 < r_1$, setting $S_6 =\allowbreak{} \sum_{j=0}^5 r_1^{5-j} r_0^j >\allowbreak{} 0$ and $S_5 =\allowbreak{} \sum_{j=0}^4 r_1^{4-j} r_0^j >\allowbreak{} 0$ gives $(r_1^7 -\allowbreak{} r_0^7) -\allowbreak{} (r_1^6 -\allowbreak{} r_0^6) =\allowbreak{} (r_1 -\allowbreak{} r_0)((r_1 -\allowbreak{} 1)S_6 +\allowbreak{} r_0^6) >\allowbreak{} 0$, whence $F(r_1) -\allowbreak{} F(r_0) =\allowbreak{} E_h\bigl((2 c_{\mathrm{num}} -\allowbreak{} c_{\mathrm{den}})(r_1^7 -\allowbreak{} r_0^7) +\allowbreak{} c_{\mathrm{den}}((r_1^7 -\allowbreak{} r_0^7) -\allowbreak{} (r_1^6 -\allowbreak{} r_0^6)) +\allowbreak{} 2 c_{\mathrm{ds}}(r_1 -\allowbreak{} r_0)S_5\bigr) >\allowbreak{} 0$ and $Q_{\beta^-}^{\mathrm{nuc}} <\allowbreak{} Q_{\beta^-}^{\mathrm{atom}}$. $\square$
 \end{proof}
-
-\section{Further reading}
-\label{sec:sm-fc-further-reading}
-\sectionannot{sec:sm-fc-further-reading}
-\phantomsection\label{prose:sm-fc-reading}
-\textbf{Further reading.} All free:
-
-\begin{itemize}
-  \item David Tong, \emph{The Standard Model}, Cambridge lecture notes \cite{tong-sm-lectures}: \href{https://www.damtp.cam.ac.uk/user/tong/standardmodel.html}{contents and chapter PDFs}; \href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf}{Symmetries}.
-  \item Markus Klute, MIT 8.701 video lectures \cite{klute2020-mit-8701}: \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/}{course page}; \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-1--fermions-bosons-and-fields/}{Fermions, Bosons, and Fields}, \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-2--symmetries/}{Symmetries}.
-  \item Fernando Quevedo and Andreas Schachner, \emph{Cambridge Lectures on the Standard Model} \cite{quevedo-schachner2024}: \href{https://arxiv.org/abs/2409.09211}{arXiv.09211}.
-  \item Leonard Susskind, \emph{New Revolutions in Particle Physics: The Standard Model} \cite{susskind2010-sm-lectures}: \href{https://cosmolearning.org/courses/particle-physics-the-standard-model-416/video-lectures}{video lectures}, with little mathematics beyond algebra.
-\end{itemize}
  \clearpage
 \chapter{QED}
 \label{chap:sm-qed}
@@ -46375,7 +46449,7 @@ Charged particles interact by emitting and absorbing photons. The photon has no 
 \label{sec:sm-qed-this-paper}
 \sectionannot{sec:sm-qed-this-paper}
 \phantomsection\label{prose:sm-qed-this-paper}
-\textbf{In this paper.} The \hyperref[def:electron-knot]{electron} is a three-strand braid word, the \hyperref[def:photon]{photon} is a conjugacy class in the three-strand Hecke algebra, and an \hyperref[def:antiparticle]{antiparticle} is the mirror word with dual strand weights. The paper defines the \hyperref[def:coulomb-charge]{Coulomb charge} of a braid word as half its writhe, the count of positive crossings minus negative ones. The name is a candidate, not an identification: the same definition shows that the half-writhe governs the symmetric (strong) channel of the crossing energy, and that a Coulomb force between charges needs inputs the braids alone do not supply. In the antiparticle definition, charge is read from the strand weights.
+\textbf{In this paper.} The \hyperref[def:electron-knot]{electron} is a three-strand braid word, the \hyperref[def:photon]{photon} is a conjugacy class in the three-strand Hecke algebra, and an \hyperref[def:antiparticle]{antiparticle} is the mirror word with dual strand weights. The paper defines the \hyperref[def:coulomb-charge]{Coulomb charge} of a braid word as half its writhe, where the writhe is the number of positive crossings minus the number of negative ones. The name is a candidate, not an identification. For the electron word $\sigma_0\sigma_1\sigma_0$ it is $\tfrac32$, not $-1$. The same definition shows that the half-writhe governs the symmetric (strong) channel of the crossing energy, and that a Coulomb force between charges needs inputs the braids alone do not supply. The electric charge used in the antiparticle definition is read from the strand weights instead.
 
 \textbf{Derived or conditional.} The charge definitions and the photon class are definitions in Volume I and Chapter \emph{Particles}; the numerical value of the fine-structure constant is a comparison with experiment and lives in Volume III.
 
@@ -46404,7 +46478,7 @@ Quantum chromodynamics (QCD) is the theory of the strong force, which holds quar
 \label{sec:sm-qcd-colour}
 \sectionannot{sec:sm-qcd-colour}
 \phantomsection\label{prose:sm-qcd-colour}
-\textbf{Colour and gluons.} Each quark comes in three colours. The symmetry that rotates the three colours into each other is $\mathrm{SU}(3)$, and making it local, as in QED, forces carriers to exist: the gluons. There are eight, one for each independent way to change or compare colours ($3 \times 3 = 9$, less the one colourless combination). Unlike the photon, a gluon carries colour, so gluons attract each other and three gluons can meet at a vertex.
+\textbf{Colour and gluons.} Each quark comes in three colours. The symmetry that rotates the three colours into each other is $\mathrm{SU}(3)$, and making it local, as in QED, forces carriers to exist: the gluons. There are eight, one for each independent way to change or compare colours ($3 \times 3 = 9$, less the one colourless combination). Unlike the photon, a gluon carries colour, so gluons interact with each other: three or four gluons can meet at a vertex.
 
 \emph{Further reading:} \cite[Ch.~5]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-5--qcd/}{Chapter 5: QCD}); \cite[Ch.~3]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel3.pdf}{chapter PDF}).
 
@@ -46412,7 +46486,7 @@ Quantum chromodynamics (QCD) is the theory of the strong force, which holds quar
 \label{sec:sm-qcd-confinement}
 \sectionannot{sec:sm-qcd-confinement}
 \phantomsection\label{prose:sm-qcd-confinement}
-\textbf{Confinement.} Because gluons attract each other, the field between two quarks does not spread out like the electric field; it forms a narrow tube whose energy grows with length. Pulling two quarks apart costs ever more energy, until the tube snaps and a new quark–antiquark pair forms at the break. So quarks are never seen alone. Only colourless combinations are free particles:
+\textbf{Confinement.} Because gluons interact with each other, the field between two quarks does not spread out like the electric field; it forms a narrow tube whose energy grows with length. Pulling two quarks apart costs ever more energy, until the tube snaps and a new quark–antiquark pair forms at the break. So quarks are never seen alone. Only colourless combinations are free particles:
 
 \begin{itemize}
   \item a quark and an antiquark of the opposite colour: a \emph{meson}, such as the pion;
@@ -46430,7 +46504,7 @@ At very short distances the opposite happens: the force weakens, and quarks insi
 \label{sec:sm-qcd-this-paper}
 \sectionannot{sec:sm-qcd-this-paper}
 \phantomsection\label{prose:sm-qcd-this-paper}
-\textbf{In this paper.} A \hyperref[def:quark]{quark} is a strand of the three-strand colour block, and a \hyperref[def:gluon]{gluon} is a traceless endomorphism of the $(3,1)$ block of the four-strand Hecke algebra that is an eigenvector for the Jucys–Murphy elements, six off-diagonal and two diagonal, the gluon octet. Hadrons are closed braids: a \hyperref[def:categorical-meson]{meson} is the Hopf link of a quark and an antiquark, and a \hyperref[def:borromean-baryon]{Borromean baryon} joins three strands so that no two are linked but the three cannot be separated, the braid picture of confinement. Building larger objects from smaller ones (quarks into nucleons, nucleons into nuclei) is organised by levels in the \hyperref[def:confinement-category]{confinement category}, with each object a \hyperref[def:confined-particle]{confined particle}.
+\textbf{In this paper.} A \hyperref[def:quark]{quark} is a strand of the Borromean braid $(\sigma_0\sigma_1^{-1})^3$, carrying a weight and a generation, and a \hyperref[def:gluon]{gluon} is a traceless endomorphism of the $(3,1)$ block of the four-strand Hecke algebra that is an eigenvector for the Jucys–Murphy elements, six off-diagonal and two diagonal, the gluon octet. Hadrons are closed braids: a \hyperref[def:categorical-meson]{meson} is the Hopf link of a quark and an antiquark, and a \hyperref[def:borromean-baryon]{Borromean baryon} joins three strands so that no two are linked but the three cannot be separated, the braid picture of confinement. Building larger objects from smaller ones (quarks into nucleons, nucleons into nuclei) is organised by levels in the \hyperref[def:confinement-category]{confinement category}, with each object a \hyperref[def:confined-particle]{confined particle}.
 
 \textbf{Derived or conditional.} The colour block, the gluon count and the hadron words are definitions and results of Volume I and Chapter \emph{Particles}; the strength of the strong coupling at a given energy is conditional.
 
@@ -46486,7 +46560,7 @@ The weak force is the one that changes what a particle is: it turns a down quark
 \phantomsection\label{prose:sm-wk-this-paper}
 \textbf{In this paper.} The weak doublet is the two-dimensional fibre $V$ of Volume I. The \hyperref[def:w-boson]{W} and \hyperref[def:z-boson]{Z} bosons, the \hyperref[def:higgs-field]{Higgs field} and the \hyperref[def:higgs-boson]{Higgs boson} are words of Chapter \emph{Particles}. Handedness is a property of how strands cross, so a mirror image is the mirror braid word.
 
-\textbf{Derived or conditional.} The rank of the fibre is derived; the identification of the $W$ and $Z$ words with the weak bosons, and the masses they carry, are conditional, as recorded in the Standard Model ledger of the introduction.
+\textbf{Derived or conditional.} The rank of the fibre is derived from the observability and chirality axioms (\hyperref[prop:transcription-fibre-rank-two]{rank two from a Noetherian vacuum algebra}); the identification of the $W$ and $Z$ words with the weak bosons, and the masses they carry, are conditional, as recorded in the Standard Model ledger of the introduction.
 
 \section{Further reading}
 \label{sec:sm-wk-further-reading}
@@ -46550,13 +46624,13 @@ in the normalisation used in this paper (some texts write $Q = T_3 + Y/2$ and do
   \sum Y^3 = \tfrac{6}{216} - \tfrac{24}{27} + \tfrac{3}{27} - \tfrac{2}{8} + 1 = \tfrac{1 - 32 + 4 - 9 + 36}{36} = 0 .
 \]
 
-Both sums vanish, and changing any one value, say $Y_{e_R}$, breaks the second. The Standard Model needs these balances for consistency but takes the charges as input. This is also why the proton and electron charges cancel exactly, so that atoms are neutral.
+Both sums vanish, and changing any one value, say $Y_{e_R}$, breaks both. The Standard Model needs these balances for consistency but takes the charges as input. The same balances tie the quark charges to the lepton charges, which is how the proton's charge comes out exactly opposite to the electron's, so that atoms are neutral.
 
 \section{In this paper}
 \label{sec:sm-og-this-paper}
 \sectionannot{sec:sm-og-this-paper}
 \phantomsection\label{prose:sm-og-this-paper}
-\textbf{In this paper.} The sixteen states are the even part of the exterior algebra on five strands, $\Lambda^0 \oplus\allowbreak{} \Lambda^2 \oplus\allowbreak{} \Lambda^4$ of $5 = W \oplus V$ (three colour strands and the two-dimensional fibre), with $1 + 10 + 5$ states (\hyperref[prop:even-strand-generation]{even-strand generation}). The hypercharges are not inputs: the balance conditions reduce to a Fermat cubic whose rational solutions are exactly the values above and the vector-like ones (\hyperref[prop:hypercharge-fermat-cubic]{Fermat cubic}), and the neutral right-handed neutrino fixes the scale (\hyperref[prop:neutral-lepton-fixes-charges]{neutral lepton fixes charges}).
+\textbf{In this paper.} The sixteen states are the even part of the exterior algebra on five strands, $\Lambda^0 \oplus\allowbreak{} \Lambda^2 \oplus\allowbreak{} \Lambda^4$ of $5 = C \oplus V$ (three colour strands and the two-dimensional fibre), with $1 + 10 + 5$ states, the representations $\mathbf{1}$, $\mathbf{10}$ and $\bar{\mathbf{5}}$ of $\mathrm{SU}(5)$ (\hyperref[prop:even-strand-generation]{even-strand generation}). The hypercharges are not inputs: the balance conditions reduce to a Fermat cubic whose rational solutions are exactly the values above and the vector-like ones (\hyperref[prop:hypercharge-fermat-cubic]{Fermat cubic}), and the neutral right-handed neutrino fixes the scale (\hyperref[prop:neutral-lepton-fixes-charges]{neutral lepton fixes charges}).
 
 \textbf{Derived or conditional.} The sixteen states and all six hypercharges are derived over any commutative ring, on the named choices recorded in the N-table of the introduction. The value of the coupling $g_1$ is conditional.
 
@@ -47676,25 +47750,12 @@ See \hyperref[tbl:atomic-braid-table1-data]{Table 1}.
   \item \emph{\refterm{electron-knot}{Electron} insertion: greedily insert each of $Z$ electrons at the position minimizing $\Phi_1$.}
 \end{enumerate}
 
-\textbf{Combinatorial complexity of clause 1.} Clause 1 quantifies over all $\binom{A}{Z}$ distinct nucleon arrangements, so its full enumeration grows exponentially in $A$ ($\binom{12}{6} = 924$ for ${}^{12}\mathrm{C}$, whereas $\binom{40}{20} \approx\allowbreak{} 1.4 \times 10^{11}$ for ${}^{40}\mathrm{Ca}$). Clause 2 is greedy and therefore polynomial in $Z$, whereas clause 1 is not. No heuristic polynomial restriction is substituted into the definition itself; any computation evaluating a ground-state ordering for $A \gtrsim 14$ restricts the search space of clause 1 and specifies the chosen restriction explicitly.
-
-\emph{The greedy insertion produces \textbf{ep pairs}: each electron sits immediately before its \refterm{categorical-proton}{proton}. The $\mathfrak{n}e = \mathrm{id}$ crossing means electrons pass through neutrons without generating Hecke generators.}
-
-\emph{The atomic braid carries the electron shell: the three electronic rows of
-Table 1 — $\mathfrak{p}e$, $\mathfrak{n}e$, $ee$ — are part of the definition,
-not an optional dressing. It is therefore a different object from the
-electron-free nuclear core $\mathcal{B}_K \in H_{3A}(q)$, which places three
-quark strands on each nucleon and carries no electron content
-(\hyperref[prose:notation-collisions]{notation register}). The two are not two
-conventions for one braid: $H_{A+Z}(q)$ cannot contain a word on $3A$ strands
-at any $A$, since $A + Z < 3A$ whenever $Z \geq 1$. The symbol $\mathcal{A}$
-denotes the atom defined here; an element of $H_{3A}(q)$ is written
-$\mathcal{B}_K$.}
+\emph{Clause 1 is exponential in $A$, and the atomic braid, which carries the electron shell, differs from the nuclear core $\mathcal{B}_K$ (\hyperref[rem:atomic-braid-scope]{scope}).}
 
 \emph{For hydrogen ($A = 1$): the bare $[e, \mathfrak{p}]$ braid is LP-unstable. The $\mathfrak{p}e$ crossing uses the $\mathcal{B}_3$-dressed eigenvalues $(q^5, -q^{-5})$ instead of the bare $(q^{-1}, -q)$.}
 \end{definition}
 
-\begin{table}[htbp]
+\phantomsection\label{rem:atomic-braid-scope}\begin{table}[htbp]
   \centering
   \caption{Pairwise nucleon and electron crossing generators in the atomic braid $H_{A+Z}(q)$}
   \label{tbl:atomic-braid-table1-data}
@@ -48169,18 +48230,10 @@ weak & $\mathfrak{Q}_\beta$, bar-skew channel $P_{\mathrm{skew}}^{\beta}$ & odd 
 \end{tabular}
 \end{adjustbox}
 
-The taxonomy is a total assignment, and it is proved that weak is the unique bar-odd-assigned sector, that strong is the unique bar-even one, and that the electromagnetic sector is exactly the one carrying no pure-parity assignment — which is itself a theorem, not an omission, as follows.
-
-At the \emph{coupling} level the electromagnetic cell is now derived. The quantum integer $[n]_q$ is bar-even — invariant under $q \mapsto q^{-1}$ — so in the bare coupling $C(q) = q\,[9]_q[10]_q$ only the exponential prefactor moves under the \refterm{bar-involution}{bar involution}, giving the exact decomposition
-
-\[
-  C(q) \pm C(q^{-1}) \;=\; (q \pm q^{-1})\,[9]_q[10]_q .
-\]
-
-The bar-even part of the electromagnetic coupling is the cosh-channel (strong-side) multiple and the bar-odd part the sinh-channel (weak-side) multiple of one invariant factor $B = [9]_q[10]_q$: the electromagnetic coupling is the full exponential mix $e^{\lambda} B$ with $\lambda = \ln q$, sitting at the intertwiner point between the two pure channels rather than in either. At the \refterm{aether} anchor the odd-to-even ratio is $\tanh(\ln q_0) \approx 0.10396$ exactly for the bare coupling, and $\approx 0.10356$ for the Chern–Simons-dressed value, whose tower is not bar-covariant in a single parity ($\hbar_q^2 \mapsto q^2 \hbar_q^2$). The observable level follows: $\alpha = C^{-1}$ carries the conjugate exponential $e^{-\lambda}$ (odd-to-even ratio $-\tanh\ln q_0$), and the Hartree scale $\alpha^2$ the doubled $e^{-2\lambda}$ (ratio $-\tanh 2\ln q_0 \approx -0.2057$). Moreover, under the nondegeneracy that holds at the real anchor ($q^2 \neq \pm 1$, $B \neq 0$), the coupling is provably \emph{neither} bar-even \emph{nor} bar-odd — the electromagnetic cell is not unassigned but \textbf{provably admits no pure-parity assignment}, in exact contrast to binding (pure even) and $\mathfrak{Q}_\beta$ (pure odd). All of this is proved over any field.
+The taxonomy is a total assignment, and it is proved that weak is the unique bar-odd-assigned sector, that strong is the unique bar-even one, and that the electromagnetic sector is exactly the one carrying no pure-parity assignment — which is itself a theorem, not an omission (\hyperref[rem:interaction-sector-em-parity]{no pure parity}).
 \end{definition}
 
-\begin{definition}[{Fusion process}]
+\phantomsection\label{rem:interaction-sector-em-parity}\begin{definition}[{Fusion process}]
   \label{def:fusion-process}
   \blockannot[compiled]{def:fusion-process}{QOU.Interactions.FusionProcessBlock.Process.isRearrangement}{quantum-observable-universe/knots-particles-confinement/fusion-process.md}
   \uses{def:atom-word}
@@ -51674,16 +51727,10 @@ with closures the positive and the negative Hopf link.
 
 The lepton channel of the product is its coefficient on $\sigma_0\sigma_1\sigma_0$, which is $\varphi_{01}\psi_0 +\allowbreak{} \varphi_1\psi_{01}$: it needs the vertex term $\sigma_0\sigma_1^{-1}$ of one photon and a single-crossing term of the other. A single crossing $\sigma_i$ is a term of a photon, not a photon, and two bare photons fuse to $\gamma(0)\gamma(0) = \mathbf{1}$.
 
-The product lives in $H_3(q)$, which carries no strand weights. The coefficient $\varphi_{01}\psi_0 +\allowbreak{} \varphi_1\psi_{01}$ is the amplitude of the electron's word. The positron's word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ is not a standard normal-form basis element of $H_3(q)$. It is the top element of the mirror basis $\{\mathbf 1, \sigma_0^{-1}, \sigma_1^{-1}, \sigma_0^{-1}\sigma_1^{-1}, \sigma_1^{-1}\sigma_0^{-1}, \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}\}$, the crossing reversal of the standard basis, and in that basis its coefficient in the product is
-
-\[
-  A_{e^+}(\varphi, \psi) = \varphi_{01}\psi_0 + \varphi_1\psi_{01} = A_{e^-}(\varphi, \psi).
-\]
-
-The reason is that the mirror basis is unitriangular over the standard basis: each crossing-reversed word is its standard word plus a combination of shorter ones \cite{kazhdan-lusztig1979}, and $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} =\allowbreak{} \sigma_0\sigma_1\sigma_0 -\allowbreak{} h(\sigma_0\sigma_1 +\allowbreak{} \sigma_1\sigma_0) +\allowbreak{} h^2(\sigma_0 +\allowbreak{} \sigma_1) -\allowbreak{} h(1 +\allowbreak{} h^2)\mathbf{1}$ with $h = q - q^{-1}$. So the coordinate on the positron's word in the mirror basis and the coordinate on the electron's word in the standard basis are one linear functional on $H_3(q)$, and the product supplies the two words with equal amplitude. The Hecke product cannot distinguish the lepton channel from the antilepton channel. Which strand carries $\lambda$ and which $-\lambda$ is weight data outside the Hecke product, and charge conservation in $\gamma\gamma \to e^-e^+$ is the weight statement $\lambda + (-\lambda) = 0$.
+In the mirror basis the positron's word has the same amplitude as the electron's (\hyperref[rem:breit-wheeler-positron-amplitude]{positron amplitude}).
 \end{definition}
 
-\phantomsection\label{rem:quark-antiquark-production-reduction}\phantomsection\label{rem:derived-atom-normal-form}\phantomsection\label{rem:hadron-interpretation}\phantomsection\label{rem:hadron-operations}\phantomsection\label{rem:knot-factorization}\phantomsection\label{rem:hadron-fibre-embedding-remark}\phantomsection\label{rem:knot-particle-generation-consequences}\phantomsection\label{rem:knot-particle-generation-interpretation}\phantomsection\label{rem:knot-particle-correspondence-hadron-reading}\phantomsection\label{rem:binding-knots-visual-inventory}\begin{table}[htbp]
+\phantomsection\label{rem:breit-wheeler-positron-amplitude}\phantomsection\label{rem:quark-antiquark-production-reduction}\phantomsection\label{rem:derived-atom-normal-form}\phantomsection\label{rem:hadron-interpretation}\phantomsection\label{rem:hadron-operations}\phantomsection\label{rem:knot-factorization}\phantomsection\label{rem:hadron-fibre-embedding-remark}\phantomsection\label{rem:knot-particle-generation-consequences}\phantomsection\label{rem:knot-particle-generation-interpretation}\phantomsection\label{rem:knot-particle-correspondence-hadron-reading}\phantomsection\label{rem:binding-knots-visual-inventory}\begin{table}[htbp]
   \centering
   \caption{Census-assigned binding knots and links for light nuclei}
   \label{tbl:binding-knots-visual-inventory-table2-data}
@@ -51956,7 +52003,10 @@ and reading off the coefficient of $v \otimes v \otimes f$, which is $0$ in $w \
 \textbf{Item 2.} A fully faithful monoidal functor to a symmetric monoidal category pulls the symmetry back, which item 1 forbids. For $q = 1$ the exchange $x \otimes y \mapsto y \otimes x$ commutes with $E_i \otimes 1 + 1 \otimes E_i$ and $F_i \otimes 1 + 1 \otimes F_i$, so the modules of a Lie algebra form a symmetric monoidal category. $\square$
 \end{proof}
 
-\phantomsection\label{rem:q-deformation-weight-lattice}\phantomsection\label{rem:flavor-charge-assignments}\section{The meson octet via tensor decomposition}
+\phantomsection\label{rem:q-deformation-weight-lattice}\phantomsection\label{prose:eightfold-two-hypercharges}
+\textbf{Two hypercharges.} The eightfold way and the electroweak theory use the same letters for different charges. In this chapter $I_3$ is \emph{strong isospin}, which tells up from down inside a flavour multiplet, and the hypercharge is the \emph{flavour hypercharge} $Y_s = B + S$, baryon number plus strangeness, so that $(Y_s(u), Y_s(d), Y_s(s)) =\allowbreak{} (\tfrac13, \tfrac13, -\tfrac23)$; the charge is $Q = I_3 + Y_s/2$, the Gell-Mann--Nishijima relation. In \hyperref[chap:sm-one-generation]{One Generation} $T_3$ is \emph{weak isospin} and $Y$ is \emph{weak hypercharge}, with $Q = T_3 + Y$. For the left-handed up and down quarks the two pairs agree, $I_3 = T_3$ and $Y_s/2 = Y = \tfrac16$. They differ elsewhere: the strange quark has $I_3 = 0$ but its left-handed part has $T_3 = -\tfrac12$, and every right-handed quark has $T_3 = 0$. The next remark is about the flavour hypercharge $Y_s$, not the weak one.
+
+\phantomsection\label{rem:flavor-charge-assignments}\section{The meson octet via tensor decomposition}
 \label{sec:meson-octet}
 \sectionannot{sec:meson-octet}
 \phantomsection\label{prose:meson-octet-intro}
@@ -51965,6 +52015,8 @@ The weight lattice of the previous section places single quark states. The first
 \hyperref[prop:meson-octet-decomposition]{The octet proposition} finds every invariant submodule of $V \otimes V^{*}$ for $U_q(\mathfrak{sl}_N)$ when the quantum dimension $[N]_q$ is invertible: $V \otimes V^{*}$ is the sum of the image of coevaluation and the kernel of evaluation, of ranks $1$ and $N^2 - 1$, and over a field both are irreducible; at $N = 3$ this is $\mathbf{3} \otimes \bar{\mathbf{3}} =\allowbreak{} \mathbf{8} \oplus\allowbreak{} \mathbf{1}$. Its use for flavour is conditional on $N = 3$. \hyperref[rem:meson-octet-naming]{The naming remark} reads the two summands as the meson octet and the flavour singlet. \hyperref[rem:meson-mass-splitting]{The mass-splitting remark} shows that the Gell-Mann–Okubo combination vanishes identically for every first-order octet breaking, so reproducing it is evidence for nothing; \hyperref[rem:vector-meson-nonet]{the vector-nonet remark} identifies singlet–octet mixing as the first content-bearing target. \hyperref[thm:strange-fusion-pair-selection-and-dashen-shift]{The strange-fusion theorem} proves the fusion identities that single out the pair $(3, 4)$ in the two-row ladder and the algebraic form of the Dashen electromagnetic shift, and \hyperref[rem:strange-fusion-pair-selection-and-dashen-shift-comparison]{its comparison} separates what is forced in the kaon-to-pion ratio from the structural choices; the comparison with measured masses belongs to Volume III.
 
 The section ends with an exclusion. \hyperref[prop:strange-down-ratio-no-word]{The strange-to-down proposition} shows that no single braid word gives the quark-scale ratio $2[3][4] - 1$ that the kaon-to-pion routes require, because word masses at $q = 1$ have only the prime factors $2$ and $3$. \hyperref[rem:strange-down-ratio-subword-scope]{Its scope remark} shows that the subword-sum rule fails in the same way.
+
+Two boundaries of the mass-formula picture are recorded beside the splitting. \hyperref[rem:meson-octet-traceless-split-scope]{The traceless-split remark} shows that the octet–singlet split holds when $3$ is invertible. \hyperref[prop:octet-mass-formula-second-order]{The second-order proposition} shows that once quadratic breaking terms are allowed, every octet spectrum is attained, so the Gell-Mann–Okubo relations stop being predictions while the decuplet's equal second differences still hold.
 
 \begin{proposition}[{The meson octet via $\mathbf{3} \otimes \bar{\mathbf{3}}$}]
   \label{prop:meson-octet-decomposition}
@@ -52074,9 +52126,9 @@ to QOU depends on resolving how the three-dimensional flavor space
 arises from the multi-fibre groupoid or octonionic stabilization.
 \end{proposition}
 
-\begin{proof}[{Proof of the meson octet via $\mathbf{3} \otimes \bar{\mathbf{3}}$}]
+\begin{proof}[{Proof (Lean verified): Proof of the meson octet via $\mathbf{3} \otimes \bar{\mathbf{3}}$}]
   \label{prf:meson-octet-decomposition}
-  \blockannot[drafted]{prf:meson-octet-decomposition}{}{quantum-observable-universe/eightfold-way/meson-octet-decomposition-proof.md}
+  \blockannot[compiled]{prf:meson-octet-decomposition}{QOU.Eightfold.TraceSplitting.proj_idem}{quantum-observable-universe/eightfold-way/meson-octet-decomposition-proof.md}
   \uses{prop:meson-octet-decomposition, prop:a2-from-three-strands}
 A meson state is an element of $V \otimes V^*$, which is the same as
 a linear map $V \to V$. Every such map is a multiple of the identity plus a
@@ -52191,7 +52243,58 @@ $M = I \cdot \ker e \oplus J c$. Over a field the only ideals are $0$ and $R$, s
 The particle names in the table are a dictionary, not part of the proof. $\square$
 \end{proof}
 
-\phantomsection\label{rem:meson-octet-naming}\phantomsection\label{rem:meson-mass-splitting}\phantomsection\label{rem:vector-meson-nonet}\begin{theorem}[{Strange $(3, 4)$ two-row fusion characterization, ladder coincidence locus, and cleared Dashen electromagnetic shift}]
+\phantomsection\label{rem:meson-octet-traceless-split-scope}\phantomsection\label{rem:meson-octet-naming}\phantomsection\label{rem:meson-mass-splitting}\begin{proposition}[{At second order the octet mass formulas constrain nothing}]
+  \label{prop:octet-mass-formula-second-order}
+  \blockannot[compiled]{prop:octet-mass-formula-second-order}{QOU.Eightfold.GellMannOkuboSecondOrder.gmo_second_order}{quantum-observable-universe/eightfold-way/octet-mass-formula-second-order.md}
+  \uses{rem:meson-mass-splitting, rem:decuplet-equal-spacing}
+\emph{Extend the octet mass ansatz $m = a + bY + c\,d$, with $d = I(I+1) - Y^2/4$, by the three terms
+quadratic in the breaking, $eY^2 + f d^2 + g\,Yd$. Then:}
+
+\begin{enumerate}
+  \item \emph{The meson Gell-Mann–Okubo combination is $4e - 3f$ times a fixed constant, and the baryon one is the
+same multiple of $4e - 3f$. Neither depends on $g$.}
+  \item \emph{The two second differences of the decuplet are each $\tfrac12(4e + 9f + 6g)$, so they stay equal to each other.}
+  \item \emph{These two constraints are independent: some coefficients give zero Gell-Mann–Okubo deviation and a nonzero
+decuplet deviation, and others give the reverse.}
+  \item \emph{Over a field of characteristic $0$, $g$ is absorbed exactly by the lower-order coefficients, on the octet and on the
+decuplet.}
+  \item \emph{Over a field of characteristic $0$, any three meson-octet masses $(m_\pi, m_\eta, m_K)$ and any four baryon-octet masses
+$(m_N, m_\Lambda, m_\Sigma, m_\Xi)$ are attained. So each Gell-Mann–Okubo combination takes every value.}
+\end{enumerate}
+
+So at second order neither octet relation is a prediction: the structure space spans every octet spectrum. On the decuplet
+the equality of its two second differences still holds, since there $I = 1 + Y/2$ and every term restricts to a
+quadratic in $Y$.
+
+The statement concerns the standard $(I, Y)$ ansatz as given. It derives no value of $e$, $f$ or $g$, and it says
+nothing about whether the framework produces such a term. Only a derivation of those coefficients could make the
+octet masses predictions.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified): Proof that the second-order octet formulas are vacuous}]
+  \label{prf:octet-mass-formula-second-order}
+  \blockannot[compiled]{prf:octet-mass-formula-second-order}{QOU.Eightfold.GellMannOkuboSecondOrder.meson_octet_second_order_surjective}{quantum-observable-universe/eightfold-way/octet-mass-formula-second-order-proof.md}
+  \uses{prop:octet-mass-formula-second-order}
+Multiply every mass by $16$ and write $4d = 4I(I+1) - Y^2$, so that no denominator appears; the scaling is uniform
+and cancels from every combination. Each state's $(4d, Y)$ is read off its isospin and hypercharge: $(8, 0)$ for the pion,
+$(0, 0)$ for the eta, $(2, \pm1)$ for the kaons, and along the decuplet $4d = 8 + 6Y$.
+
+Parts 1 and 2 are polynomial identities in the coefficients (\texttt{gmo\_\allowbreak{}second\_\allowbreak{}order}, \texttt{gmo\_\allowbreak{}baryon\_\allowbreak{}second\_\allowbreak{}order},
+\texttt{decuplet\_\allowbreak{}second\_\allowbreak{}order}, \texttt{decuplet\_\allowbreak{}second\_\allowbreak{}differences\_\allowbreak{}equal}); the $g$ term is odd in $Y$ and cancels in the kaon average
+(\texttt{gmo\_\allowbreak{}blind\_\allowbreak{}to\_\allowbreak{}Yd}). Part 3 is two integer witnesses, $(e, f, g) = (3, 4, 0)$ and $(3, -4, 4)$
+(\texttt{gmo\_\allowbreak{}zero\_\allowbreak{}decuplet\_\allowbreak{}nonzero}, \texttt{decuplet\_\allowbreak{}zero\_\allowbreak{}gmo\_\allowbreak{}nonzero}). For part 4, $Y \cdot 4d = 2Y$ on every octet state, so
+$b \mapsto b + g/2$ removes $g$; on the decuplet $Y \cdot 4d = 8Y + 6Y^2$, so $b \mapsto b + 2g$, $e \mapsto e + 3g/2$
+removes it (\texttt{meson\_\allowbreak{}octet\_\allowbreak{}g\_\allowbreak{}absorbed}, \texttt{decuplet\_\allowbreak{}g\_\allowbreak{}absorbed}).
+
+For part 5 the coefficients are written explicitly. For targets $p, h, k$ take $b = c = g = 0$,
+$a = h/16$, $f = (p - h)/64$ and $e = (k - h)/16 - (p - h)/256$; these reproduce the pion, eta and both kaons
+(\texttt{meson\_\allowbreak{}octet\_\allowbreak{}second\_\allowbreak{}order\_\allowbreak{}surjective}). The baryon octet has a fourth independent mass because $N$ and $\Xi$ are not
+charge-conjugate, and the odd coefficient $b$ supplies the matching fourth parameter
+(\texttt{baryon\_\allowbreak{}octet\_\allowbreak{}second\_\allowbreak{}order\_\allowbreak{}surjective}). Surjectivity of each combination follows (\texttt{gmo\_\allowbreak{}combination\_\allowbreak{}surjective},
+\texttt{gmo\_\allowbreak{}baryon\_\allowbreak{}surjective}).
+\end{proof}
+
+\phantomsection\label{rem:vector-meson-nonet}\begin{theorem}[{Strange $(3, 4)$ two-row fusion characterization, ladder coincidence locus, and cleared Dashen electromagnetic shift}]
   \label{thm:strange-fusion-pair-selection-and-dashen-shift}
   \blockannot[compiled]{thm:strange-fusion-pair-selection-and-dashen-shift}{QOU.EightfoldWay.StrangeFusionPairSelectionAndDashenShift.strange_fusion_pair_selection_and_dashen_shift_package}{quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift.md}
   \uses{def:categorical-meson, prop:meson-octet-decomposition}
@@ -53910,9 +54013,9 @@ order $(q_0 - q_0^{-1})^3$ without closing the quantitative $77\;\mathrm{MeV}$
 scale.
 \end{proposition}
 
-\begin{proof}[{Proof of the baryon octet decomposition and its weight degeneracy}]
+\begin{proof}[{Proof (Lean verified): Proof of the baryon octet decomposition and its weight degeneracy}]
   \label{prf:baryon-octet-decomposition}
-  \blockannot[drafted]{prf:baryon-octet-decomposition}{}{quantum-observable-universe/eightfold-way/baryon-octet-decomposition-proof.md}
+  \blockannot[compiled]{prf:baryon-octet-decomposition}{QOU.Eightfold.OctetWeightDegeneracy.octet_degeneracy_only_at_origin}{quantum-observable-universe/eightfold-way/baryon-octet-decomposition-proof.md}
   \uses{prop:baryon-octet-decomposition, prop:schur-weyl-eightfold}
 The octet is the mixed block of $V^{\otimes 3}$. Its weights are
 fixed by subtraction: whatever weight occurs in $V^{\otimes 3}$ and is not
@@ -96749,12 +96852,12 @@ where $s$ is the Schwinger proper-time variable of the one-loop determinant and 
 
 The \textbf{canonical unit} is $\varsigma = 1$: in the logarithmic coordinate the measure of one e-fold $[s, e\,s]$ is exactly $\varsigma$, and with $k_B = 1$ (entropy in nats) the unit is denominated in nats per proper-time e-fold. Downstream consumers reference this result for the per-loop measure normalization; under the canonical unit and the per-channel $\tfrac12$ split, the working per-channel coefficient is $\tfrac12 \cdot \frac{1}{4\pi} =\allowbreak{} \frac{1}{8\pi}$. The value $\frac{1}{8\pi}$ rests on the harmonic count of Bring's surface, $\frac{1}{\pi b_1}$ with $b_1 = 2 - \chi = 8$ read off the $(2,4,5)$ tiling. The heat-kernel factor $\frac{1}{4\pi}$ explains the same number without entering it: the Gaussian mass splits as $4\pi t = 2\pi \cdot 2t$, the length of the angle circle times the radial integral. The two routes agree because $g = 4 = 2 \cdot 2$.
 
-\textbf{Conjectural backing of canonicity.} Defining $\mu_1$ names a construction; the \emph{canonicity} of the choice $\varsigma = 1$ is not proved. It is conditionally forced by the computational-time identification \hyperref[conj:schwinger-measure-computational-time]{Computational-time identification: the binding Borel variable is the loop proper time}, through the moment identity $n \cdot N(n) = n!$ for the binding normalizer $N(n)$, and, separately, by the framework premises P1 (\refterm{aether} scale-freedom) and P2 (proper time as computational time) stated there. Unconditionally it remains a unit convention of the same species the framework canonizes elsewhere for discrete time steps. Empirical support is exact rather than numerical: the unit-measure moment identity holds at orders $1$ through $6$, and a pin-invariance falsifier eliminates every intrinsic per-step rival unit.
+The canonicity of $\varsigma = 1$ is not proved (\hyperref[rem:schwinger-measure-unit-canonicity]{conjectural backing}).
 
 \textbf{Notation.} The unit is written $\varsigma$ (varsigma). The notation register reserves plain $c$ for color, with $c_q$ and $c_k$ also taken, so this paper uses $\varsigma$.
 \end{definition}
 
-\section{Swampland correspondences and alternative Euler-characteristic geometries}
+\phantomsection\label{rem:schwinger-measure-unit-canonicity}\section{Swampland correspondences and alternative Euler-characteristic geometries}
 \label{sec:swampland-connections}
 \sectionannot{sec:swampland-connections}
 \phantomsection\label{sec:swampland-connections-intro}
