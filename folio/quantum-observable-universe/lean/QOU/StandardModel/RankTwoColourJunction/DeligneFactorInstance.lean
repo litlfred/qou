@@ -1,10 +1,9 @@
 import QOU.StandardModel.RankTwoProductFormGlue
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactor
 import Mathlib.LinearAlgebra.DirectSum.Finsupp
-import Mathlib.Tactic.FieldSimp
 
 /-!
-# The Deligne-factor property for the intended gauge families
+# Transport for the Deligne-factor property of the intended gauge families
 
 Bean `qou-ijqk`, last link. `RankTwoColourIsDeligneFactor` is stated on tensor products of
 modules; `RankTwoProductFormGlue.gauge_crossing_product_form` is stated on function spaces
@@ -19,15 +18,9 @@ modules; `RankTwoProductFormGlue.gauge_crossing_product_form` is stated on funct
   become the placements `E12`, `E23` of the model.
 * `flavourGauge q qi`, `colourGauge p pi`: the `gl₂` generators `K ⊗ K`, `ΔE` and the `gl₃`
   generators `L₀`, `L₁`, `ΔE₁`, `ΔE₂`, carried to the tensor-product spaces.
-* `deligneFactor_intended`: over a field, with the hypotheses of
-  `gauge_crossing_product_form`, the class holds for these two families. The scalar is `1`; the
-  coefficient matrix `c₁ c₄ = c₂ c₃` of the glue lemma has rank at most one, so it factors as
-  `xᵢ yⱼ` over a field (`rank_one_factor`).
 
-Stated here over a field. `RankOneSplit.deligneFactor_intended_of_domain` proves the same over
-every domain: a general rank-one `2 × 2` matrix splits as a column times a row only over a
-pre-Schreier domain, but the braid relation forces this crossing into a form that always splits.
-Invertibility of `S` is not used.
+Everything here is over a commutative ring. The class itself is proved for the two families over
+every integral domain in `RankOneSplit.deligneFactor_intended_of_domain`.
 
 -- Ref: [jimbo1986] Jimbo (1986), Lett. Math. Phys. 11, 247-252
 -/
@@ -79,22 +72,6 @@ theorem otens_expand {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α] 
   funext a b
   simp only [ktens, kerOf_add, kerOf_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   ring
-
-/-- A `2 × 2` matrix of rank at most one over a field is a column times a row. -/
-theorem rank_one_factor {K : Type*} [Field K] {c₁ c₂ c₃ c₄ : K} (h : c₁ * c₄ = c₂ * c₃) :
-    ∃ x₁ x₂ y₁ y₂ : K, c₁ = x₁ * y₁ ∧ c₂ = x₁ * y₂ ∧ c₃ = x₂ * y₁ ∧ c₄ = x₂ * y₂ := by
-  by_cases h1 : c₁ = 0
-  · by_cases h2 : c₂ = 0
-    · exact ⟨0, 1, c₃, c₄, by simp [h1], by simp [h2], by ring, by ring⟩
-    · have h3 : c₃ = 0 := by
-        rw [h1, zero_mul] at h
-        exact (mul_eq_zero.mp h.symm).resolve_left h2
-      refine ⟨1, c₄ / c₂, 0, c₂, by simp [h1], by ring, by simp [h3], ?_⟩
-      exact (div_mul_cancel₀ c₄ h2).symm
-  · refine ⟨1, c₃ / c₁, c₁, c₂, by ring, by ring, ?_, ?_⟩
-    · exact (div_mul_cancel₀ c₃ h1).symm
-    · rw [div_mul_eq_mul_div, eq_div_iff h1]
-      linear_combination h
 
 end Generic
 
@@ -292,55 +269,6 @@ noncomputable def flavourGauge (q qi : R) : Fin 2 → Module.End R (Fibre R ⊗[
 noncomputable def colourGauge (p pi : R) : Fin 4 → Module.End R (Colour R ⊗[R] Colour R) :=
   ![(eW R).conj.symm (mL p 0), (eW R).conj.symm (mL p 1), (eW R).conj.symm (mE₁ p pi),
     (eW R).conj.symm (mE₂ p pi)]
-
-/-- **Colour is a Deligne factor, for the intended gauge families.** Over a field, with `q`, `p`
-invertible, not `±1`, `q² + 1`, `p² + 1` nonzero and `q ≠ q⁻¹`, `p ≠ p⁻¹`, every braided crossing
-on two quark strands that commutes with the `gl₂` generators on flavour and the `gl₃` generators
-on colour is a product crossing `X ⊗ Y` (scalar `1`). Invertibility of `S` is not needed. -/
-theorem deligneFactor_intended {K : Type*} [Field K] {q qi p pi : K}
-    (hq : q * qi = 1) (hq1 : q - 1 ≠ 0) (hq2 : q + 1 ≠ 0) (hq3 : q ^ 2 + 1 ≠ 0)
-    (hp : p * pi = 1) (hp1 : p - 1 ≠ 0) (hp2 : p + 1 ≠ 0) (hp3 : p ^ 2 + 1 ≠ 0)
-    (hτ : q - qi ≠ 0) (hπ : p - pi ≠ 0) :
-    RankTwoColourIsDeligneFactor K (Colour K) (flavourGauge q qi) (colourGauge p pi) where
-  product_form S _ hYB hf hc := by
-    have hid : (eW K).conj (LinearMap.id) = 1 := LinearEquiv.conj_id _
-    have hid' : (eV K).conj (LinearMap.id) = 1 := LinearEquiv.conj_id _
-    have hSf : ∀ X ∈ ({mK q, mE q qi} : Set (Module.End K (VV → K))),
-        (e2 K).conj S * otens X 1 = otens X 1 * (e2 K).conj S := by
-      have h : ∀ i, (e2 K).conj S * otens ((eV K).conj (flavourGauge q qi i)) 1 =
-          otens ((eV K).conj (flavourGauge q qi i)) 1 * (e2 K).conj S := by
-        intro i
-        have := congrArg (e2 K).conj (hf i)
-        rwa [conj_mul (e2 K), conj_mul (e2 K), conj_e2_productCrossing, hid] at this
-      rintro X (rfl | rfl)
-      · simpa [flavourGauge] using h 0
-      · simpa [flavourGauge] using h 1
-    have hSc : ∀ Y ∈ ({mL p 0, mL p 1, mE₁ p pi, mE₂ p pi} : Set (Module.End K (WW → K))),
-        (e2 K).conj S * otens 1 Y = otens 1 Y * (e2 K).conj S := by
-      have h : ∀ j, (e2 K).conj S * otens 1 ((eW K).conj (colourGauge p pi j)) =
-          otens 1 ((eW K).conj (colourGauge p pi j)) * (e2 K).conj S := by
-        intro j
-        have := congrArg (e2 K).conj (hc j)
-        rwa [conj_mul (e2 K), conj_mul (e2 K), conj_e2_productCrossing, hid'] at this
-      rintro Y (rfl | rfl | rfl | rfl)
-      · simpa [colourGauge] using h 0
-      · simpa [colourGauge] using h 1
-      · simpa [colourGauge] using h 2
-      · simpa [colourGauge] using h 3
-    have hbr : E12 ((e2 K).conj S) * E23 ((e2 K).conj S) * E12 ((e2 K).conj S) =
-        E23 ((e2 K).conj S) * E12 ((e2 K).conj S) * E23 ((e2 K).conj S) := by
-      have := congrArg (e3 K).conj hYB
-      simp only [conj_mul, conj_e3_rTensor, conj_e3_lTensor] at this
-      exact this
-    obtain ⟨c₁, c₂, c₃, c₄, hS, hcc⟩ := gauge_crossing_product_form hq hq1 hq2 hq3 hp hp1 hp2
-      hp3 hτ hπ ((e2 K).conj S) hSf hSc hbr
-    obtain ⟨x₁, x₂, y₁, y₂, h₁, h₂, h₃, h₄⟩ := rank_one_factor hcc
-    refine ⟨1, (eV K).conj.symm (x₁ • 1 + x₂ • mG q qi),
-      (eW K).conj.symm (y₁ • 1 + y₂ • mH p pi), ?_⟩
-    rw [Units.val_one, one_smul]
-    apply (e2 K).conj.injective
-    rw [conj_e2_productCrossing, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply,
-      otens_expand, hS, h₁, h₂, h₃, h₄]
 
 end Intended
 

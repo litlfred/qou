@@ -20,9 +20,9 @@ splitting**
 with the traceless part of dimension `n² − 1` (the octet at `n = 3`) and the scalar part of
 dimension `1` (the singlet). That splitting is what `𝟖 ⊕ 𝟏` names, and it is a real statement:
 it asserts existence **and uniqueness** of the decomposition, both of which can fail — over a
-field of characteristic dividing `n` the scalar matrices are themselves traceless, the two
-summands intersect, and the splitting does not exist. The hypothesis `(n : K) ≠ 0` below is
-exactly that obstruction, and it is why this is not a triviality.
+nonzero ring in which `n = 0` the scalar matrices are themselves traceless, the two summands
+intersect, and the splitting does not exist. The hypothesis below is that `n` has an inverse `ν`
+in the commutative ring `R`, and it is why this is not a triviality.
 
 Proved here, for a general `n` (the octet is `n = 3`):
 
@@ -30,12 +30,13 @@ Proved here, for a general `n` (the octet is `n = 3`):
 * `trace_tracelessPart` — the first summand really is traceless;
 * `scalar_coeff_unique` — the scalar coefficient is *forced*, so the splitting is unique;
 * `traceless_scalar_disjoint` — the two summands meet only in `0`, i.e. the sum is direct;
+* `trace_one_of_eq_zero` — where `n = 0` in `R` the identity matrix is itself traceless;
 * `meson_split_dims` — the dimension bookkeeping `n² = (n² − 1) + 1` **stated as a
   consequence**, not as the content.
 
 ## Honest scope
 
-This is the decomposition as **vector spaces**. The `SU(3)`-equivariance of the split — that
+This is the decomposition as **modules**. The `SU(3)`-equivariance of the split — that
 the traceless part is the *adjoint representation* and the scalar part the *trivial* one, rather
 than merely a complement of the right dimension — is **not** formalised here. Formalising that
 needs the representation theory of `SU(3)`, which Mathlib does not currently carry in usable
@@ -49,56 +50,58 @@ namespace QOU.EightfoldWay.MesonOctetTracelessSplit
 
 open Matrix
 
-variable {n : ℕ} {K : Type*} [Field K]
+variable {n : ℕ} {R : Type*} [CommRing R]
 
-/-- The scalar coefficient extracted from a matrix: `tr M / n`. -/
-def scalarCoeff (M : Matrix (Fin n) (Fin n) K) : K :=
-  Matrix.trace M / (n : K)
+/-- The scalar coefficient extracted from a matrix: `tr M · ν`, where `ν` is the inverse of `n`. -/
+def scalarCoeff (ν : R) (M : Matrix (Fin n) (Fin n) R) : R :=
+  Matrix.trace M * ν
 
 /-- The traceless part: `M` minus its scalar part. -/
-def tracelessPart (M : Matrix (Fin n) (Fin n) K) : Matrix (Fin n) (Fin n) K :=
-  M - (scalarCoeff M) • (1 : Matrix (Fin n) (Fin n) K)
+def tracelessPart (ν : R) (M : Matrix (Fin n) (Fin n) R) : Matrix (Fin n) (Fin n) R :=
+  M - (scalarCoeff ν M) • (1 : Matrix (Fin n) (Fin n) R)
 
 /-- **The splitting exists.**  Every endomorphism is traceless-part plus scalar-part. -/
-theorem traceless_add_scalar (M : Matrix (Fin n) (Fin n) K) :
-    M = tracelessPart M + (scalarCoeff M) • (1 : Matrix (Fin n) (Fin n) K) := by
+theorem traceless_add_scalar (ν : R) (M : Matrix (Fin n) (Fin n) R) :
+    M = tracelessPart ν M + (scalarCoeff ν M) • (1 : Matrix (Fin n) (Fin n) R) := by
   unfold tracelessPart
   abel
 
-/-- **The first summand is genuinely traceless** — this is where `(n : K) ≠ 0` is needed.
-Over a field whose characteristic divides `n` the scalar matrices are themselves traceless and
+/-- **The first summand is genuinely traceless** — this is where the inverse of `n` is needed.
+Over a nonzero ring in which `n = 0` the scalar matrices are themselves traceless and
 no such splitting exists; the hypothesis is the real content, not bookkeeping. -/
-theorem trace_tracelessPart (hn : (n : K) ≠ 0) (M : Matrix (Fin n) (Fin n) K) :
-    Matrix.trace (tracelessPart M) = 0 := by
+theorem trace_tracelessPart (ν : R) (hn : (n : R) * ν = 1) (M : Matrix (Fin n) (Fin n) R) :
+    Matrix.trace (tracelessPart ν M) = 0 := by
   unfold tracelessPart scalarCoeff
   rw [Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin,
     smul_eq_mul]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-M.trace) * (mul_inv_cancel₀ hn)
+  linear_combination (-M.trace) * hn
 
 /-- **The scalar coefficient is forced.**  If `M` splits as a traceless matrix plus `c • 1`,
-then `c` is necessarily `tr M / n`.  Together with `traceless_add_scalar` this makes the
+then `c` is necessarily `tr M · ν`.  Together with `traceless_add_scalar` this makes the
 decomposition *unique*, which is what `⊕` asserts. -/
-theorem scalar_coeff_unique (hn : (n : K) ≠ 0) (M A : Matrix (Fin n) (Fin n) K) (c : K)
-    (hA : Matrix.trace A = 0) (hsplit : M = A + c • (1 : Matrix (Fin n) (Fin n) K)) :
-    c = scalarCoeff M := by
+theorem scalar_coeff_unique (ν : R) (hn : (n : R) * ν = 1) (M A : Matrix (Fin n) (Fin n) R) (c : R)
+    (hA : Matrix.trace A = 0) (hsplit : M = A + c • (1 : Matrix (Fin n) (Fin n) R)) :
+    c = scalarCoeff ν M := by
   unfold scalarCoeff
-  have h : Matrix.trace M = c * (n : K) := by
+  have h : Matrix.trace M = c * (n : R) := by
     rw [hsplit, Matrix.trace_add, hA, Matrix.trace_smul, Matrix.trace_one,
       Fintype.card_fin, smul_eq_mul, zero_add]
   rw [h]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-c) * (mul_inv_cancel₀ hn)
+  linear_combination (-c) * hn
 
 /-- **The sum is direct.**  A matrix that is both traceless and scalar is `0`.  This is the
 `⊕` in `𝟖 ⊕ 𝟏`: the octet and the singlet share nothing. -/
-theorem traceless_scalar_disjoint (hn : (n : K) ≠ 0) (c : K)
-    (h : Matrix.trace ((c • (1 : Matrix (Fin n) (Fin n) K))) = 0) :
-    c • (1 : Matrix (Fin n) (Fin n) K) = 0 := by
+theorem traceless_scalar_disjoint (ν : R) (hn : (n : R) * ν = 1) (c : R)
+    (h : Matrix.trace ((c • (1 : Matrix (Fin n) (Fin n) R))) = 0) :
+    c • (1 : Matrix (Fin n) (Fin n) R) = 0 := by
   rw [Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin, smul_eq_mul] at h
-  rcases mul_eq_zero.mp h with hc | hcn
-  · rw [hc, zero_smul]
-  · exact absurd hcn hn
+  have hc : c = 0 := by linear_combination ν * h - c * hn
+  rw [hc, zero_smul]
+
+/-- **Where `n = 0` the summands meet.**  The identity matrix is scalar and traceless. -/
+theorem trace_one_of_eq_zero (hn : (n : R) = 0) :
+    Matrix.trace (1 : Matrix (Fin n) (Fin n) R) = 0 := by
+  rw [Matrix.trace_one, Fintype.card_fin, hn]
 
 /-! ### The dimension bookkeeping, as a consequence -/
 

@@ -2855,11 +2855,6 @@
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/StandardModel/HeckeTypeColourExclusion.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring sweep final batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (6 errors; first: failed to synthesize Inv F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "QOU/StandardModel/HiggsSplitLinkBond.lean": {
    "field-class": 2,
    "pr": "#11896 (base-ring sweep final batch)",
@@ -2874,11 +2869,6 @@
    "field-class": 1,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (24 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/StandardModel/RankTwoColourJunction/DeligneFactorInstance.lean": {
-   "field-class": 2,
-   "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
-   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] rank_one_factor (c₁c₄ = c₂c₃ → c = x ⊗ y) and deligneFactor_intended: a rank-one 2×2 matrix splits as column × row only when the ideal of its entries is principal; false over ℤ[√−5]."
   },
   "QOU/StandardModel/TransferMatrixLie.lean": {
    "field-class": 1,

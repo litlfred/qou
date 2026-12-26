@@ -4464,6 +4464,7 @@ import QOU.Nuclear.OptionELevelAcceptanceTest
 import QOU.Nuclear.OrientationProjector
 import QOU.Nuclear.OrientedCyclePortUse
 import QOU.Nuclear.OtsukaMonopoleTensor
+import QOU.Nuclear.PairClassEnergyRing
 import QOU.Nuclear.PairClosure27
 import QOU.Nuclear.PairReadoutTensorReduction
 import QOU.Nuclear.PairingSeesCommutator
