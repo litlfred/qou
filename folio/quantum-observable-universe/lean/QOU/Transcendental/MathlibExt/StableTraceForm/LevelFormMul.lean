@@ -24,9 +24,7 @@ theorem levelForm_mul {N p : ℕ} (l : Dual ℝ (∀ i, 𝕜 i))
         levelForm φ hφ N p l (homologyMap ℚ (MonoidHom.snd _ _) p x) := by
   refine traceClass_prod _ _ _ (finite_levelEmbedding φ hφ N) _ (finite_levelEmbedding φ hφ N) _
     (starConvex_realPoints _) (starConvex_realPoints _) (blockHom (evenOddEquiv N))
-    (formTrace_blockHom (evenOddEquiv N) l) (fun g => realPoints_ext fun i => ?_) p x
-  rw [matrixAt_levelEmbedding, matrixAt_blockHom, matrixAt_levelEmbedding,
-    matrixAt_levelEmbedding, levelMatrix_mul, ← Matrix.submatrix_map, Matrix.fromBlocks_map]
-  simp
+    (formTrace_blockHom (evenOddEquiv N) l) (fun g => ?_) p x
+  exact toRealPoints_eq_blockHom φ (evenOddEquiv N) (levelGLEquiv_mul_blockVec g)
 
 end MathlibExt.BorelRegulator

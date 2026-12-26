@@ -34,10 +34,13 @@ theorem borelRegulator_bijective {m : ℕ} (hm : m ≠ 0) :
   rw [show 2 * (m + 1) - 1 = 2 * m + 1 by omega] at h₂
   have := h₂.1
   refine ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank ?_).2 h₁, h₁⟩
-  classical
+  let _ := Fintype.ofFinite {w : InfinitePlace K // w.IsReal}
+  let _ := Fintype.ofFinite {w : InfinitePlace K // w.IsComplex}
   rw [finrank_baseChange, h₂.2, finrank_signedPart, ← ComplexHoms.realCount_eq R K,
     ← ComplexHoms.pairCount_eq R K, (ComplexHoms.counts_eq_places _ inferInstance).1,
-    (ComplexHoms.counts_eq_places _ inferInstance).2, NumberField.InfinitePlace.nrRealPlaces,
-    NumberField.InfinitePlace.nrComplexPlaces]
+    (ComplexHoms.counts_eq_places _ inferInstance).2]
+  have h (α : Type) (i j : Fintype α) : @Fintype.card α i = @Fintype.card α j := by
+    rw [Subsingleton.elim i j]
+  exact congrArg₂ _ (h _ _ _) (h _ _ _)
 
 end IsNumberOrder

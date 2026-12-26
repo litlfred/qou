@@ -30,13 +30,10 @@ theorem levelForm_succ {N p : ℕ} (hp : 2 ≤ p) (l : Dual ℝ (∀ i, 𝕜 i))
       levelForm φ hφ N p l x := by
   refine traceClass_stable _ _ _ (finite_levelEmbedding φ hφ N) _ (starConvex_realPoints _)
     (starConvex_realPoints (Fin 1)) (blockHom finSumFinEquiv) (formTrace_blockHom finSumFinEquiv l)
-    (fun a b => realPoints_ext fun i => ?_) (fun g => realPoints_ext fun i => ?_) hp x
-  · rw [map_mul, map_mul]
-    ext j k
-    rw [Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_one, Fin.sum_univ_one, mul_comm,
-      Subsingleton.elim j 0, Subsingleton.elim k 0]
-  · rw [matrixAt_levelEmbedding, matrixAt_blockHom, matrixAt_levelEmbedding,
-      levelMatrix_inclusion (M := 1), map_one, ← Matrix.submatrix_map, Matrix.fromBlocks_map]
-    simp
+    commute_fin_one (fun g => ?_) hp x
+  refine (toRealPoints_eq_blockHom φ finSumFinEquiv (g₂ := 1)
+    (levelGLEquiv_inclusion_blockVec (M := 1) _ g)).trans ?_
+  rw [map_one]
+  rfl
 
 end MathlibExt.BorelRegulator

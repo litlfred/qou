@@ -20,19 +20,18 @@ omit [IsNumberOrder R] [NumberField K] in
 theorem levelEmbedding_placeHom {N : ℕ} (γ : (IntegralEnd.integral R K (Fin N)).units) :
     levelEmbedding (placeHom R K) N ((levelGLEquiv R N).symm
       (IntegralEnd.unitsEquiv (IsFractionRing.injective R K) γ)) = realEmbedding K N γ := by
-  refine Units.ext (realPoints_ext fun i => ?_)
-  refine (matrixAt_toRealPoints _ _ i).trans (Eq.trans ?_ (matrixAt_toRealPoints _ _ i).symm)
-  ext k j
-  rw [Matrix.map_apply, Matrix.map_apply, LinearMap.toMatrix'_apply, LinearMap.toMatrix'_apply]
-  refine congrArg (placeEmbedding K i) ?_
+  refine Units.ext (funext fun i => ContinuousLinearMap.coe_injective
+    ((EuclideanSpace.basisFun (Fin N) (PlaceField i)).toBasis.ext fun j => ?_))
+  have h₁ := DiscreteLinearGroup.extend_vec (placeHom R K) i ((levelGLEquiv R N ((levelGLEquiv R N).symm
+    (IntegralEnd.unitsEquiv (IsFractionRing.injective R K) γ))).val) (Pi.single j 1)
+  have h₂ := DiscreteLinearGroup.extend_vec (placeEmbedding K) i (γ : GLK K (Fin N)).val (Pi.single j 1)
+  rw [DiscreteLinearGroup.vec_single] at h₁ h₂
+  refine h₁.trans (Eq.trans (PiLp.ext fun k => congrArg (placeEmbedding K i) ?_) h₂.symm)
   have h := congrFun (IntegralEnd.incl_restrict (IsFractionRing.injective R K)
     ((IntegralEnd.integral R K (Fin N)).unitsEquivUnitsType γ).1 (Pi.single j 1)) k
-  have h₁ : IntegralEnd.incl R K (Fin N) (Pi.single j 1) = Pi.single j 1 := by
+  have h₃ : IntegralEnd.incl R K (Fin N) (Pi.single j 1) = Pi.single j 1 := by
     rw [← Pi.basisFun_apply, IntegralEnd.incl_basis, Pi.basisFun_apply]
-  rw [h₁] at h
-  have h₂ (S : Type) [CommRing S] : (fun l => if l = j then (1 : S) else 0) = Pi.single j 1 :=
-    funext fun l => (Pi.single_apply j 1 l).symm
-  rw [h₂, h₂]
+  rw [h₃] at h
   refine (congrArg (fun u : LinearMap.GeneralLinearGroup R (Fin N → R) =>
     algebraMap R K ((u : (Fin N → R) →ₗ[R] Fin N → R) (Pi.single j 1) k))
     ((levelGLEquiv R N).apply_symm_apply _)).trans h

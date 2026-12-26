@@ -5,7 +5,7 @@ import QOU.Transcendental.MathlibExt.StableTraceForm.StableFormMul
 
 Let `R` be a commutative ring with homomorphisms `φ i : R → 𝕜 i` to the real or the complex numbers, finite
 in number, such that `R` is discrete in their product. A linear form `l` on `∏ 𝕜 i` gives a trace on
-matrices, and so a linear form on `H_p(GL_N(R); ℚ)`. If `R` has a finite stable range, these agree for
+operators, and so a linear form on `H_p(GL_N(R); ℚ)`. If `R` has a finite stable range, these agree for
 large `N` and define a linear form on `H_p(GL(R); ℚ)`.
 
 * `BorelRegulator.stableForm`: this linear form.

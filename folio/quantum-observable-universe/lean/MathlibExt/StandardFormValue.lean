@@ -1,15 +1,11 @@
 import MathlibExt.StandardForm
-import Mathlib.Data.Matrix.Block
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.ConjTranspose
-import Mathlib.LinearAlgebra.Matrix.Reindex
 
 /-!
 # Values of the standard form on anticommuting elements
 
 * `StandardForm.IsSpinFamily`: a family of anticommuting self-adjoint elements with square `1`.
-* `StandardForm.exists_isSpinFamily`: symmetric matrices of size `2 ^ n` that form such a family with
-  `n` members, over any commutative ring.
+* `StandardForm.IsSpinFamily.double`: a family with `n` members in `A` gives one with `n + 1` members in
+  a ring that contains `A × A` and an element that exchanges the two factors.
 * `StandardForm.IsSpinFamily.standardForm_cons`: with `2 m` members, the standard form of degree
   `2 m + 1` takes the value `(-1)^m (2m+1)! ω` on self-adjoint elements, if `star ω = (-1)^m ω`.
 -/
@@ -118,38 +114,38 @@ theorem standardForm_cons {m : ℕ} {v : Fin (2 * m) → A} (h : IsSpinFamily v)
 
 end IsSpinFamily
 
-open Matrix
-
-/-- Anticommuting symmetric matrices exist in every number. -/
-theorem exists_isSpinFamily (k : Type*) [CommRing k] [StarRing k] (n : ℕ) :
-    ∃ v : Fin n → Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) k, IsSpinFamily v := by
-  induction n with
-  | zero => exact ⟨Fin.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩
-  | succ n ih =>
-    obtain ⟨v, h⟩ := ih
-    let e : Fin (2 ^ n) ⊕ Fin (2 ^ n) ≃ Fin (2 ^ (n + 1)) :=
-      finSumFinEquiv.trans (finCongr (by rw [pow_succ, mul_two]))
-    let w : Fin (n + 1) → Matrix (Fin (2 ^ n) ⊕ Fin (2 ^ n)) (Fin (2 ^ n) ⊕ Fin (2 ^ n)) k :=
-      Fin.cons (fromBlocks 1 0 0 (-1)) fun i => fromBlocks 0 (v i) (v i) 0
-    have hw : IsSpinFamily w := by
-      refine ⟨Fin.cases ?_ fun i => ?_, Fin.cases ?_ fun i => ?_, Fin.cases (Fin.cases ?_ fun j => ?_)
-        fun i => Fin.cases ?_ fun j => ?_⟩
-      · simp [w, star_eq_conjTranspose, fromBlocks_conjTranspose]
-      · have := h.1 i
-        rw [star_eq_conjTranspose] at this
-        simp [w, star_eq_conjTranspose, fromBlocks_conjTranspose, this]
-      · simp [w, fromBlocks_multiply]
-      · simp [w, fromBlocks_multiply, h.2]
-      · exact fun h => (h rfl).elim
-      · simp [w, fromBlocks_multiply, fromBlocks_neg]
-      · simp [w, fromBlocks_multiply, fromBlocks_neg]
-      · intro hij
-        simp [w, fromBlocks_multiply, fromBlocks_neg, h.3 i j fun e => hij (congrArg _ e)]
-    let φ := reindexAlgEquiv ℤ k e
-    refine ⟨fun i => φ (w i), fun i => ?_, fun i => ?_, fun i j hij => ?_⟩
-    · exact (conjTranspose_submatrix (w i) e.symm e.symm).trans
-        (congrArg (submatrix · e.symm e.symm) (hw.1 i))
-    · rw [← map_mul, hw.2, map_one]
-    · rw [← map_mul, ← map_mul, ← map_neg, hw.3 i j hij]
+/-- **Doubling a family.** Let `β` embed `A × A` in `B` and let `s` be a self-adjoint element with square
+`1` that exchanges the two factors. A family `v` in `A` with `n` members gives the family
+`β(1, -1), β(vᵢ, vᵢ) s` in `B` with `n + 1` members. -/
+theorem IsSpinFamily.double {A B : Type*} [Ring A] [StarRing A] [Ring B] [StarRing B] {n : ℕ}
+    {v : Fin n → A} (h : IsSpinFamily v) (β : A × A →+* B) (hβ : ∀ x, star (β x) = β (star x)) {s : B}
+    (hs : star s = s) (hs₂ : s * s = 1) (hsβ : ∀ a b, s * β (a, b) = β (b, a) * s) :
+    IsSpinFamily (Fin.cons (β (1, -1)) fun i => β (v i, v i) * s : Fin (n + 1) → B) := by
+  have h₁ (a b c d : A) : β (a, b) * s * (β (c, d) * s) = β (a * d, b * c) := by
+    rw [mul_assoc, ← mul_assoc s, hsβ, mul_assoc (β (d, c)), hs₂, mul_one, ← map_mul]
+    rfl
+  have h₂ (i : Fin n) : β (1, -1) * (β (v i, v i) * s) = -(β (v i, v i) * s * β (1, -1)) := by
+    rw [mul_assoc (β (v i, v i)), hsβ, ← mul_assoc, ← mul_assoc, ← map_mul, ← map_mul, ← neg_mul,
+      ← map_neg]
+    simp
+  refine ⟨Fin.cases ?_ fun i => ?_, Fin.cases ?_ fun i => ?_, Fin.cases (Fin.cases ?_ fun j => ?_)
+    fun i => Fin.cases ?_ fun j => ?_⟩
+  · refine (hβ _).trans (congrArg β (Prod.ext (star_one _) ?_))
+    exact (star_neg _).trans (congrArg _ (star_one _))
+  · change star (β (v i, v i) * s) = β (v i, v i) * s
+    rw [star_mul, hs, hβ, ← hsβ]
+    exact congrArg (s * β ·) (Prod.ext (h.1 i) (h.1 i))
+  · refine (map_mul β _ _).symm.trans ((congrArg β ?_).trans (map_one β))
+    exact Prod.ext (one_mul 1) ((neg_mul_neg _ _).trans (one_mul 1))
+  · refine (h₁ _ _ _ _).trans ((congrArg β ?_).trans (map_one β))
+    exact Prod.ext (h.2 i) (h.2 i)
+  · exact fun h => (h rfl).elim
+  · exact fun _ => h₂ j
+  · exact fun _ => (neg_eq_iff_eq_neg.2 (h₂ i)).symm
+  · intro hij
+    refine (h₁ _ _ _ _).trans (Eq.trans ?_ (congrArg Neg.neg (h₁ _ _ _ _)).symm)
+    have := h.3 i j fun e => hij (congrArg _ e)
+    rw [← map_neg]
+    exact congrArg β (Prod.ext this this)
 
 end StandardForm

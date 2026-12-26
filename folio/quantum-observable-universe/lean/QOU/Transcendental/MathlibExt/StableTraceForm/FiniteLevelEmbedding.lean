@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.StableTraceForm.MatrixAtLevelEmbedding
+import QOU.Transcendental.MathlibExt.StableTraceForm.CommuteFinOne
 
 /-!
 # The trace forms on the homology of `GL(R)`, step 2 of 10: `finite_levelEmbedding`
