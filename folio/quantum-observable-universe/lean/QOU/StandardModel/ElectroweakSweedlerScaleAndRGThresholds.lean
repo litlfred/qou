@@ -537,12 +537,12 @@ structure SMMultiplet (K : Type*) where
   s2_su2_per_su3 : K
   hypercharge : K
 
-section FieldCharZero
+section SMData
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [Invertible (2 : K)] [Invertible (3 : K)] [Invertible (5 : K)]
 
 /-- Canonical `U(1)₁` quadratic Casimir `(3 / 5) · Y²` (`Q = T₃ + Y`) and Dynkin index on a multiplet. -/
-def c2U1 (m : SMMultiplet K) : K := (3 / 5 : K) * m.hypercharge ^ 2
+def c2U1 (m : SMMultiplet K) : K := 3 * ⅟(5 : K) * m.hypercharge ^ 2
 def s2U1 (m : SMMultiplet K) : K := m.dim3 * m.dim2 * c2U1 m
 def s2SU2 (m : SMMultiplet K) : K := m.dim3 * m.s2_su2_per_su3
 def s2SU3 (m : SMMultiplet K) : K := m.dim2 * m.s2_su3_per_su2
@@ -550,14 +550,14 @@ def s2SU3 (m : SMMultiplet K) : K := m.dim2 * m.s2_su3_per_su2
 /-- The five chiral Weyl multiplets of one Standard Model fermion generation:
 `Q_L = (3, 2, +1/6)`, `u_R^c = (3̄, 1, -2/3)`, `d_R^c = (3̄, 1, +1/3)`, `L_L = (1, 2, -1/2)`,
 `e_R^c = (1, 1, +1)`. -/
-def smQL : SMMultiplet K := ⟨3, 2, 4 / 3, 3 / 4, 1 / 2, 1 / 2, 1 / 6⟩
-def smURc : SMMultiplet K := ⟨3, 1, 4 / 3, 0, 1 / 2, 0, -(2 / 3)⟩
-def smDRc : SMMultiplet K := ⟨3, 1, 4 / 3, 0, 1 / 2, 0, 1 / 3⟩
-def smLL : SMMultiplet K := ⟨1, 2, 0, 3 / 4, 0, 1 / 2, -(1 / 2)⟩
+def smQL : SMMultiplet K := ⟨3, 2, 4 * ⅟(3 : K), 3 * ⅟(2 : K) ^ 2, ⅟(2 : K), ⅟(2 : K), ⅟(2 : K) * ⅟(3 : K)⟩
+def smURc : SMMultiplet K := ⟨3, 1, 4 * ⅟(3 : K), 0, ⅟(2 : K), 0, -(2 * ⅟(3 : K))⟩
+def smDRc : SMMultiplet K := ⟨3, 1, 4 * ⅟(3 : K), 0, ⅟(2 : K), 0, ⅟(3 : K)⟩
+def smLL : SMMultiplet K := ⟨1, 2, 0, 3 * ⅟(2 : K) ^ 2, 0, ⅟(2 : K), -⅟(2 : K)⟩
 def smERc : SMMultiplet K := ⟨1, 1, 0, 0, 0, 0, 1⟩
 
 /-- The complex Higgs scalar doublet `H = (1, 2, +1/2)`. -/
-def smHiggs : SMMultiplet K := ⟨1, 2, 0, 3 / 4, 0, 1 / 2, 1 / 2⟩
+def smHiggs : SMMultiplet K := ⟨1, 2, 0, 3 * ⅟(2 : K) ^ 2, 0, ⅟(2 : K), ⅟(2 : K)⟩
 
 def smGenFermions : List (SMMultiplet K) := [smQL, smURc, smDRc, smLL, smERc]
 
@@ -571,55 +571,90 @@ theorem sm_gen_dynkin_universal :
     (smGenFermions (K := K)).foldr (fun m acc => s2SU3 m + acc) 0 = 2 := by
   simp only [smGenFermions, smQL, smURc, smDRc, smLL, smERc, s2U1, s2SU2, s2SU3, c2U1,
     List.foldr]
-  refine ⟨by ring, by ring, by ring⟩
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize ⅟(2 : K) = a at e2 ⊢
+  generalize ⅟(3 : K) = b at e3 ⊢
+  generalize ⅟(5 : K) = c at e5 ⊢
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination (3*c*(2*a + 1)*(3*b^2 + 1)/2) * e2 + (11*c*(3*b + 1)/2) * e3 + (2) * e5
+  · linear_combination (2) * e2
+  · linear_combination (2) * e2
 
 /-- 1-loop gauge beta coefficients `(b₁, b₂, b₃)` as functions of `(N_gen, N_H)` derived from
 `-(11 / 3) C_A + (2 / 3) ∑_Weyl S₂ + (1 / 3) ∑_scalar S₂` (convention `d(α_i⁻¹)/d(ln μ) = -b_i/(2π)`). -/
 def smBeta1 (nGen nH : K) : K :=
-  -(11 / 3 : K) * 0 +
-  (2 / 3 : K) * nGen * ((smGenFermions (K := K)).foldr (fun m acc => s2U1 m + acc) 0) +
-  (1 / 3 : K) * nH * s2U1 (smHiggs (K := K))
+  -(11 * ⅟(3 : K)) * 0 +
+  (2 * ⅟(3 : K)) * nGen * ((smGenFermions (K := K)).foldr (fun m acc => s2U1 m + acc) 0) +
+  ⅟(3 : K) * nH * s2U1 (smHiggs (K := K))
 
 def smBeta2 (nGen nH : K) : K :=
-  -(11 / 3 : K) * 2 +
-  (2 / 3 : K) * nGen * ((smGenFermions (K := K)).foldr (fun m acc => s2SU2 m + acc) 0) +
-  (1 / 3 : K) * nH * s2SU2 (smHiggs (K := K))
+  -(11 * ⅟(3 : K)) * 2 +
+  (2 * ⅟(3 : K)) * nGen * ((smGenFermions (K := K)).foldr (fun m acc => s2SU2 m + acc) 0) +
+  ⅟(3 : K) * nH * s2SU2 (smHiggs (K := K))
 
 def smBeta3 (nGen nH : K) : K :=
-  -(11 / 3 : K) * 3 +
-  (2 / 3 : K) * nGen * ((smGenFermions (K := K)).foldr (fun m acc => s2SU3 m + acc) 0) +
-  (1 / 3 : K) * nH * s2SU3 (smHiggs (K := K))
+  -(11 * ⅟(3 : K)) * 3 +
+  (2 * ⅟(3 : K)) * nGen * ((smGenFermions (K := K)).foldr (fun m acc => s2SU3 m + acc) 0) +
+  ⅟(3 : K) * nH * s2SU3 (smHiggs (K := K))
 
 /-- **Generation-independence of 1-loop differences `b_i - b_j`:**
 For arbitrary `(nGen, nH)`, `nGen` cancels identically out of `b₁ - b₂`, `b₂ - b₃`, and `b₃ - b₁`;
 only pure-gauge Casimirs and the Higgs doublet `nH` contribute to differential 1-loop running. -/
 theorem sm_oneLoop_differences_independent_of_nGen (nGen nH : K) :
-    smBeta1 nGen nH - smBeta2 nGen nH = (22 / 3 : K) - (1 / 15 : K) * nH ∧
-    smBeta2 nGen nH - smBeta3 nGen nH = (11 / 3 : K) + (1 / 6 : K) * nH ∧
-    smBeta3 nGen nH - smBeta1 nGen nH = -11 - (1 / 10 : K) * nH := by
+    smBeta1 nGen nH - smBeta2 nGen nH = 22 * ⅟(3 : K) - ⅟(3 : K) * ⅟(5 : K) * nH ∧
+    smBeta2 nGen nH - smBeta3 nGen nH = 11 * ⅟(3 : K) + ⅟(2 : K) * ⅟(3 : K) * nH ∧
+    smBeta3 nGen nH - smBeta1 nGen nH = -11 - ⅟(2 : K) * ⅟(5 : K) * nH := by
   unfold smBeta1 smBeta2 smBeta3
   rw [sm_gen_dynkin_universal.1, sm_gen_dynkin_universal.2.1, sm_gen_dynkin_universal.2.2]
   simp only [smHiggs, s2U1, s2SU2, s2SU3, c2U1]
-  exact ⟨by ring, by ring, by ring⟩
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize ⅟(2 : K) = a at e2 ⊢
+  generalize ⅟(3 : K) = b at e3 ⊢
+  generalize ⅟(5 : K) = c at e5 ⊢
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination (b*nH*(6*a*c + 3*c - 1)/2) * e2 + (nH*(5*c - 1)/6) * e3 + (nH/6) * e5
+  · ring
+  · linear_combination (-c*nH*(6*a*b + 3*b - 1)/2) * e2 + (-(c*nH + 22)/2) * e3
 
 /-- **Exact Standard Model 1-loop beta triple at `(N_gen, N_H) = (3, 1)`:**
 `(b₁, b₂, b₃) = (41 / 10, -19 / 6, -7)`, electromagnetic slope `(5 / 3) b₁ + b₂ = 11 / 3`, and
 Weinberg slope difference `b₁ - b₂ = 109 / 15`. -/
 theorem sm_oneLoop_betas_three_gen :
-    smBeta1 (3 : K) 1 = 41 / 10 ∧
-    smBeta2 (3 : K) 1 = -(19 / 6) ∧
+    smBeta1 (3 : K) 1 = 41 * ⅟(2 : K) * ⅟(5 : K) ∧
+    smBeta2 (3 : K) 1 = -(19 * ⅟(2 : K) * ⅟(3 : K)) ∧
     smBeta3 (3 : K) 1 = -7 ∧
-    (5 / 3 : K) * smBeta1 (3 : K) 1 + smBeta2 (3 : K) 1 = 11 / 3 ∧
-    smBeta1 (3 : K) 1 - smBeta2 (3 : K) 1 = 109 / 15 := by
+    5 * ⅟(3 : K) * smBeta1 (3 : K) 1 + smBeta2 (3 : K) 1 = 11 * ⅟(3 : K) ∧
+    smBeta1 (3 : K) 1 - smBeta2 (3 : K) 1 = 109 * ⅟(3 : K) * ⅟(5 : K) := by
   unfold smBeta1 smBeta2 smBeta3
   rw [sm_gen_dynkin_universal.1, sm_gen_dynkin_universal.2.1, sm_gen_dynkin_universal.2.2]
   simp only [smHiggs, s2U1, s2SU2, s2SU3, c2U1]
-  refine ⟨by ring, by ring, by ring, by ring, by ring⟩
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize ⅟(2 : K) = a at e2 ⊢
+  generalize ⅟(3 : K) = b at e3 ⊢
+  generalize ⅟(5 : K) = c at e5 ⊢
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · linear_combination (c*(6*a*b + 3*b - 41)/2) * e2 + ((c + 8)/2) * e3 + (-4) * e5
+  · linear_combination (10*b) * e2
+  · linear_combination (-7) * e3
+  · linear_combination (b*(30*a*b*c + 15*b*c + 1)/2) * e2 + ((15*b*c + 120*b + 5*c - 1)/6) * e3
+      + (1/6) * e5
+  · linear_combination (b*(6*a*c + 3*c - 1)/2) * e2 + (-43*(5*c - 1)/6) * e3 + (-43/6) * e5
+
+noncomputable local instance invertibleFiveReal : Invertible (5 : ℝ) :=
+  invertibleOfNonzero (by norm_num)
 
 /-- Consistency bridge with `EwVevGaps.oneLoopB0`: `smBeta2 3 1 = EwVevGaps.oneLoopB0 2 6 (1/2)`. -/
 theorem smBeta2_eq_ewVevGaps_oneLoopB0 :
     smBeta2 (3 : ℝ) 1 = QOU.StandardModel.EwVevGaps.oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2) := by
   rw [sm_oneLoop_betas_three_gen.2.1, QOU.StandardModel.EwVevGaps.b0_su2_sm]
+  simp only [invOf_eq_inv]
+  norm_num
 
 /-- General Machacek–Vaughn 2-loop gauge-matter rational matrix entry `b_{ij}(nGen, nH)` (`i, j ∈ Fin 3`):
 `- (34 / 3) C₂(G_i)² δ_{ij} + nGen ∑_f S₂^(i)(f) ((10 / 3) C₂(G_i) δ_{ij} + 2 C₂^(j)(f))
@@ -646,37 +681,54 @@ def smKron : ℕ → ℕ → K
   | _, _ => 0
 
 def smTwoLoopTerm (i j : ℕ) (m : SMMultiplet K) : K :=
-  multipletS2 i m * ((10 / 3 : K) * smC2Adjoint i * smKron i j + 2 * multipletC2 j m)
+  multipletS2 i m * ((10 * ⅟(3 : K)) * smC2Adjoint i * smKron i j + 2 * multipletC2 j m)
 
 def smTwoLoopBeta (nGen nH : K) (i j : ℕ) : K :=
-  (-(34 / 3 : K)) * (smC2Adjoint i) ^ 2 * smKron i j +
+  (-(34 * ⅟(3 : K))) * (smC2Adjoint i) ^ 2 * smKron i j +
     nGen * (smTwoLoopTerm i j (smQL (K := K)) +
       smTwoLoopTerm i j (smURc (K := K)) +
       smTwoLoopTerm i j (smDRc (K := K)) +
       smTwoLoopTerm i j (smLL (K := K)) +
       smTwoLoopTerm i j (smERc (K := K))) +
     nH * (multipletS2 i (smHiggs (K := K)) *
-      ((2 / 3 : K) * smC2Adjoint i * smKron i j + 4 * multipletC2 j (smHiggs (K := K))))
+      ((2 * ⅟(3 : K)) * smC2Adjoint i * smKron i j + 4 * multipletC2 j (smHiggs (K := K))))
 
 /-- **Exact 2-loop Machacek–Vaughn rational matrix `b_{ij}` of the Standard Model (`N_gen = 3, N_H = 1`):**
 Derived directly from the Casimir/Dynkin data of `(Q_L, u_R^c, d_R^c, L_L, e_R^c, H)`:
 `[[199/50, 27/10, 44/5], [9/10, 35/6, 12], [11/10, 9/2, -26]]`. -/
 theorem sm_twoLoop_matrix_three_gen :
-    smTwoLoopBeta (3 : K) 1 0 0 = 199 / 50 ∧
-    smTwoLoopBeta (3 : K) 1 0 1 = 27 / 10 ∧
-    smTwoLoopBeta (3 : K) 1 0 2 = 44 / 5 ∧
-    smTwoLoopBeta (3 : K) 1 1 0 = 9 / 10 ∧
-    smTwoLoopBeta (3 : K) 1 1 1 = 35 / 6 ∧
+    smTwoLoopBeta (3 : K) 1 0 0 = 199 * ⅟(2 : K) * ⅟(5 : K) ^ 2 ∧
+    smTwoLoopBeta (3 : K) 1 0 1 = 27 * ⅟(2 : K) * ⅟(5 : K) ∧
+    smTwoLoopBeta (3 : K) 1 0 2 = 44 * ⅟(5 : K) ∧
+    smTwoLoopBeta (3 : K) 1 1 0 = 9 * ⅟(2 : K) * ⅟(5 : K) ∧
+    smTwoLoopBeta (3 : K) 1 1 1 = 35 * ⅟(2 : K) * ⅟(3 : K) ∧
     smTwoLoopBeta (3 : K) 1 1 2 = 12 ∧
-    smTwoLoopBeta (3 : K) 1 2 0 = 11 / 10 ∧
-    smTwoLoopBeta (3 : K) 1 2 1 = 9 / 2 ∧
+    smTwoLoopBeta (3 : K) 1 2 0 = 11 * ⅟(2 : K) * ⅟(5 : K) ∧
+    smTwoLoopBeta (3 : K) 1 2 1 = 9 * ⅟(2 : K) ∧
     smTwoLoopBeta (3 : K) 1 2 2 = -26 := by
   dsimp only [smTwoLoopBeta, smTwoLoopTerm, smC2Adjoint, smKron, smQL, smURc, smDRc, smLL, smERc,
     smHiggs, multipletS2, multipletC2, s2U1, s2SU2, s2SU3, c2U1]
-  refine ⟨by ring, by ring, by ring, by ring, by ring, by ring, by ring, by ring, ?_⟩
-  ring
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize ⅟(2 : K) = a at e2 ⊢
+  generalize ⅟(3 : K) = b at e3 ⊢
+  generalize ⅟(5 : K) = c at e5 ⊢
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · linear_combination (c^2*(648*a^3*b^4 + 360*a^3 + 324*a^2*b^4 + 180*a^2 + 162*a*b^4 + 90*a
+      + 81*b^4 - 353)/4) * e2 + (137*c^2*(3*b + 1)*(9*b^2 + 1)/4) * e3
+  · linear_combination (9*c*(72*a^3*b^2 + 40*a^3 + 36*a^2*b^2 + 20*a^2 + 18*a*b^2 + 10*a
+      + 9*b^2 - 1)/4) * e2 + (9*c*(3*b + 1)/4) * e3
+  · linear_combination (108*b^3*c*(2*a + 1)) * e2 + (44*c*(9*b^2 + 3*b + 1)) * e3
+  · linear_combination (3*c*(36*a^2*b^2 + 20*a^2 + 18*a*b^2 + 10*a + 9*b^2 - 1)/4) * e2
+      + (3*c*(3*b + 1)/4) * e3
+  · linear_combination ((84*a^2 + 42*a + 209*b + 21)/2) * e2 + (-21/2) * e3
+  · linear_combination (36*b) * e2 + (12) * e3
+  · linear_combination (c*(36*a^2*b^2 + 18*a*b^2 + 99*b^2 - 11)/2) * e2 + (11*c*(3*b + 1)/2) * e3
+  · linear_combination (9*a*(2*a + 1)) * e2
+  · linear_combination (228*b) * e2 + (-26) * e3
 
-end FieldCharZero
+end SMData
 
 end SMBetaFunctions
 
@@ -687,6 +739,9 @@ section WeinbergAndRGThresholds
 section AlgebraicIdentities
 
 variable {K : Type*} [Field K] [CharZero K]
+
+noncomputable local instance invertibleFiveOfCharZero : Invertible (5 : K) :=
+  invertibleOfNonzero (by norm_num)
 
 /-- Inverse electromagnetic coupling `(5 / 3) α₁⁻¹ + α₂⁻¹` in canonical `SU(5)` / `F = V₂ ⊕ W₃*`
 normalization (`α_Y⁻¹ = (5 / 3) α₁⁻¹`). -/
@@ -715,9 +770,9 @@ theorem weinberg_universal_shift_from_three_eighths (invA1 invA2 : K)
   linear_combination (-3 / 8 : K) * mul_inv_cancel₀ hEM
 
 /-- 1-loop evolved inverse couplings `α_i⁻¹(t) = α_i⁻¹(0) + b_i · t` (`t = ln(μ_UV / μ) / (2π)`). -/
-def runOneLoop1 (invA1_0 t : K) : K := invA1_0 + smBeta1 (3 : K) 1 * t
-def runOneLoop2 (invA2_0 t : K) : K := invA2_0 + smBeta2 (3 : K) 1 * t
-def runOneLoop3 (invA3_0 t : K) : K := invA3_0 + smBeta3 (3 : K) 1 * t
+noncomputable def runOneLoop1 (invA1_0 t : K) : K := invA1_0 + smBeta1 (3 : K) 1 * t
+noncomputable def runOneLoop2 (invA2_0 t : K) : K := invA2_0 + smBeta2 (3 : K) 1 * t
+noncomputable def runOneLoop3 (invA3_0 t : K) : K := invA3_0 + smBeta3 (3 : K) 1 * t
 
 /-- **Georgi–Quinn–Weinberg 1-loop running identity from `sin²θ_W⁰ = 3 / 8`:**
 Starting from `α₁⁻¹(0) = α₂⁻¹(0) = invAUV`, for every RG log-step `t = ln(μ_UV / μ) / (2π)` with
@@ -732,6 +787,7 @@ theorem georgi_quinn_weinberg_oneLoop_identity (invAUV t : K)
       (3 / 8 : K) - (109 / 24 : K) * t /
         invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) := by
   have hb := sm_oneLoop_betas_three_gen (K := K)
+  simp only [invOf_eq_inv] at hb
   have hem_eq : invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) =
       (8 / 3 : K) * invAUV + (11 / 3 : K) * t := by
     unfold invAlphaEMOf runOneLoop1 runOneLoop2
@@ -754,6 +810,7 @@ theorem strong_coupling_oneLoop_from_unification (invAUV t : K) :
       (3 / 8 : K) * invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) -
         (67 / 8 : K) * t := by
   have hb := sm_oneLoop_betas_three_gen (K := K)
+  simp only [invOf_eq_inv] at hb
   unfold runOneLoop3 runOneLoop1 runOneLoop2 invAlphaEMOf
   rw [hb.1, hb.2.1, hb.2.2.1]
   ring
@@ -772,6 +829,7 @@ theorem smTriangleInv_oneLoop_rg_invariant (invA1_0 invA2_0 invA3_0 t : K) :
     smTriangleInv invA1_0 invA2_0 invA3_0 =
       69 * invAlphaEMOf invA1_0 invA2_0 - 402 * invA2_0 + 218 * invA3_0 := by
   have hb := sm_oneLoop_betas_three_gen (K := K)
+  simp only [invOf_eq_inv] at hb
   refine ⟨?_, ?_⟩
   · unfold smTriangleInv runOneLoop1 runOneLoop2 runOneLoop3
     rw [hb.1, hb.2.1, hb.2.2.1]
@@ -787,6 +845,7 @@ theorem sm_oneLoop_unification_iff_triangle_zero (invA1 invA2 invA3 : K) :
       runOneLoop2 invA2 t = runOneLoop3 invA3 t) ↔
       smTriangleInv invA1 invA2 invA3 = 0 := by
   have hb := sm_oneLoop_betas_three_gen (K := K)
+  simp only [invOf_eq_inv] at hb
   constructor
   · rintro ⟨t, h12, h23⟩
     have hinv := (smTriangleInv_oneLoop_rg_invariant invA1 invA2 invA3 t).1
@@ -808,6 +867,9 @@ end AlgebraicIdentities
 section OrderedThresholdBounds
 
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+
+noncomputable local instance invertibleFiveOfOrdered : Invertible (5 : F) :=
+  invertibleOfNonzero (by norm_num)
 
 /-- **Honest minimal-SM single-step `α_s(M_Z)` bound:**
 Whenever `23862 α_EM⁻¹ > 2834000` (that is `α_EM⁻¹ > 2834000 / 23862 ≈ 118.8`, a threshold derived
