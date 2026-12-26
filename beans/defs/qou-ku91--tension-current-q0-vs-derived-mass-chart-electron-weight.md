@@ -50,3 +50,4 @@ Stays open: the residue reading does not settle the slope in the proton pin.
 - Not a value reading: this mass is a second, additive kind. def:mass-identity gives the muon word a ratio of at most 1 for q ≥ 1, so it cannot supply the volume.
 - Proton pin: the same slope would carry over only if the proton contains two copies of that dressed connector state. Nothing derives that, nor the factor F_Bor or the offset 12.
 Missing: a reason for the slope inside the proton law itself.
+- Follow-up on the proton side: PR #19856, . It reports that the pole carries over to the proton word, but the factor 2·F_Bor does not.
