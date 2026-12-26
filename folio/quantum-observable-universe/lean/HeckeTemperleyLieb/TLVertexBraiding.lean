@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.TLPathFrobenius
 import HeckeTemperleyLieb.TLGluedTypeD
 import MathlibExt.CategoryTheory.Monoidal.BraidedVertex
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The braiding on the fusion channels of `V_i ⊗ V_i`
 

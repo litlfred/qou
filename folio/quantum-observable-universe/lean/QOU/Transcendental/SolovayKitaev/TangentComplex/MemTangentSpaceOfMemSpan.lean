@@ -18,7 +18,7 @@ open Complex
 variable {𝓡 : Type*} [CStarAlgebra 𝓡] [Nontrivial 𝓡] {K : Subgroup (unitary 𝓡)}
 
 /-- The complex span of the tangent directions. -/
-def cspan (K : Subgroup (unitary 𝓡)) : Submodule ℂ 𝓡 :=
+noncomputable def cspan (K : Subgroup (unitary 𝓡)) : Submodule ℂ 𝓡 :=
   Submodule.span ℂ ((tangentSpace K : Submodule ℝ 𝓡) : Set 𝓡)
 
 /-- A skew element of the complex span is a tangent direction. -/

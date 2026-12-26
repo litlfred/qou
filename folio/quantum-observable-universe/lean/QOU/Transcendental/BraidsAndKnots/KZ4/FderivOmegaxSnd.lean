@@ -23,7 +23,7 @@ theorem fderiv_Ωx_snd {p : ℝ × ℝ} (hp : p ∈ Δ) :
     have := ((hasDerivAt_const p.2 ((p.1)⁻¹ • t.t12)).add this).add
       (hasDerivAt_const p.2 ((p.1 - 1)⁻¹ • t.t24))
     convert this using 1
-    simp [div_eq_mul_inv]
+    all_goals first | (funext y; rfl) | simp [div_eq_mul_inv]
   exact h1'.unique h2
 
 end Smooth

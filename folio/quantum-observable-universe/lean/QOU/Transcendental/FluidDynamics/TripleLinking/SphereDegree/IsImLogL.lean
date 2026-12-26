@@ -28,6 +28,6 @@ lemma isIm_logL {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 1 f) (h1 : ∀ x, ‖f 
   have hd := hf.differentiable one_ne_zero x
   have := pDer_const_eq (fun y => star_mul_self_of_norm (h1 y)) i x
   rw [pDer_mul (differentiableAt_star hd) hd, pDer_star hd] at this
-  exact isIm_of_star (isRegular_of_ne_zero two_ne_zero) this
+  exact isIm_of_star (IsRegular.of_ne_zero two_ne_zero) this
 
 end QOU.TripleLinking

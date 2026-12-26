@@ -351,9 +351,7 @@ theorem isGen_toepS : IsGen toepS where
     have hi : star shiftR * shiftR = 1 := by rw [star_shiftR, shiftL_mul_shiftR]
     have h1 : StarAlgebra.adjoin ℂ {shiftR} ≤ monAlg hi := StarAlgebra.adjoin_le (by
       rintro _ rfl
-      exact Submodule.subset_span ⟨(1, 0), by
-        show shiftR ^ 1 * star shiftR ^ 0 = shiftR
-        rw [pow_one, pow_zero, mul_one]⟩)
+      exact Submodule.subset_span ⟨(1, 0), by simp only [pow_one, pow_zero, mul_one]⟩)
     intro x
     rw [Metric.mem_closure_iff]
     intro ε hε

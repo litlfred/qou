@@ -38,7 +38,7 @@ theorem vol_lt_regularOctahedron {x : Pt} (hx : GA x) (hx' : Positive x) (t : Fi
       ((strictConcaveOn_tetVolLine (lineTerm_sum hp t) (lineTerm_tan hp hx t) hne).subset
         (segment_subset hp' hx' t) (convex_Icc 0 1))
       (fun i _ _ => lineTerm_concaveOn hp hx hp' hx' i)
-    simpa [line, lineTerm] using this
+    exact this
   have hd := deriv_line_zero hx hx'
   have hsl := hstrict.slope_lt_deriv ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ zero_lt_one
     hd.differentiableAt

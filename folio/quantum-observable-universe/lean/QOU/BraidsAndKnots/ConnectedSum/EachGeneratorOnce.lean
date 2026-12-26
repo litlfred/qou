@@ -21,7 +21,7 @@ open QOU.BraidKnot QOU.Knot.BraidClosure GenBraid
 theorem deltaEquiv_closureLink_append_comm {n : ℕ} (u v : BraidWord n) :
     DeltaEquiv (closureLink (u ++ v)) (closureLink (v ++ u)) := by
   induction u generalizing v with
-  | nil => simpa using Relation.EqvGen.refl _
+  | nil => simp only [List.nil_append, List.append_nil]; exact Relation.EqvGen.refl _
   | cons c u ih =>
     have h1 := deltaEquiv_closureLink_conj c (u ++ v)
     have h2 := ih (v ++ [c])

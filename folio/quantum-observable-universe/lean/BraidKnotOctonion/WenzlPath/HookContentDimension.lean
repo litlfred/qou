@@ -65,7 +65,7 @@ theorem prod_content_mul {μ : YoungDiagram} {k : ℕ} (hk : μ.colLen 0 ≤ k) 
   have hget : ∀ i < k, t.getD i 0 = μ.rowLen i := fun i hi => by
     rw [List.getD_eq_getElem _ _ (by omega)]; simp [ht]
   have hs : List.Pairwise (· ≥ ·) t := by
-    rw [ht, List.Pairwise, List.pairwise_map]
+    rw [ht, List.pairwise_map]
     exact List.pairwise_lt_range.imp fun h => μ.rowLen_anti _ _ h.le
   have hcol : ∀ i < k, ∀ j < μ.rowLen i, QOU.BraidKnot.IdentityI.colLen t j = μ.colLen j := by
     intro i hi j hj

@@ -179,7 +179,7 @@ theorem placed_presentation {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC :
     obtain ⟨h5, h6⟩ := hlab y k k' hk hk'
     refine ⟨h5, ?_⟩
     generalize ((k.1.1, 1) : Fin n × H) = a, ((k'.1.1, lab y k k') : Fin n × H) = b at h6 ⊢
-    refine Relation.EqvGen.mono ?_ h6
+    refine Relation.EqvGen.mono ?_ _ _ h6
     rintro a b ⟨f, ⟨t, ht, h7, h8⟩, rfl⟩
     exact ⟨f, ⟨t, ht, near y hy _ h7, near y hy _ h8⟩, rfl⟩
   -- `ℍ³` is simply connected

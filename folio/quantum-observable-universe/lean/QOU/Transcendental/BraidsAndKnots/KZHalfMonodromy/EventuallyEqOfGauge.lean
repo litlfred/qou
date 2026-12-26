@@ -59,6 +59,7 @@ theorem eventuallyEq_of_gauge {A : R}
     have := ((hasDerivAt_pow (m + 1) z).smul hgz.differentiableAt.hasDerivAt)
     simp only [sub_zero]
     convert this.deriv using 2
+    all_goals try (funext y; simp; done)
   -- the reduced equation, off 0
   set E : ℂ → R := fun z =>
     ((m + 1 : ℕ) : ℂ) • g z + z • deriv g z + g z * A - M z * g z with hEdef
