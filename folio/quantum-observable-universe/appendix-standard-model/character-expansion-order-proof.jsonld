@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-character-expansion-order",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:character-expansion-order",
+  "kind": "proof",
+  "title": "Proof of in the full character expansion the string tension survives: the order is 8·Rt·Rx, reached only by the flat disc in the fundamental",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-character-expansion-order"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourCharacterExpansionOrder.leading_terms_are_flat_fundamental",
+  "text": "character-expansion-order-proof.md",
+  "provenance": "authored"
+}

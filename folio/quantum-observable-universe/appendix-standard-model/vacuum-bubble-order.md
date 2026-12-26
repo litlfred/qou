@@ -1,0 +1,5 @@
+*Over a commutative ring, let $Z_W, Z$ be formal power series in $s$ with constant term of $Z$ equal to $1$. Suppose $Z_W$ has no terms below order $m$ and $Z - 1$ none below order $b$. Then every coefficient of $Z_W/Z$ below order $m + b$ equals the corresponding coefficient of $Z_W$. If moreover $b \ge 1$ and the order-$m$ coefficient of $Z_W$ is nonzero, then $Z_W/Z$ has order exactly $m$ with the same leading coefficient.*
+
+On a finite lattice $\langle W\rangle = Z_W/Z$, where $Z_W$ sums all coloured surfaces bounded by the loop, bubbles included, and $Z$ sums closed coloured surfaces; $Z$ is invertible because of the empty surface. With $m$ the minimal-surface order ($8R_tR_x$ in twist units) and $b \ge 1$ the order of the cheapest closed surface, the lowest-order term of $\langle W\rangle$ is the minimal-surface term with no bubble correction.
+
+> **Scope.** That disconnected bubbles cancel to every order, uniformly in the volume, and that the series has a nonzero radius of convergence, are the cluster expansion [@osterwalder-seiler1978]; they are not proved here.

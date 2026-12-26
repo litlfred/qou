@@ -1,0 +1,1 @@
+Adding $1$ to each $l_i$ leaves the three $G$ factors unchanged and raises $l_2 + 2l_3$ by $3$ (`weylNum_column`). Part 2 multiplies by $t^{-3}$ (`balanced_column`); part 3 subtracts (`raw_column_ne`). Part 4 evaluates the trace on the three degree-three elements (`deg3_sym`, `deg3_alt`, `deg3_hook`). $\square$

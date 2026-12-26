@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-vacuum-bubble-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vacuum-bubble-order",
+  "kind": "proposition",
+  "title": "Vacuum bubbles do not touch the leading order of the Wilson-loop expectation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-strong-coupling-series-order"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vacuum-bubble-order"
+  ],
+  "cites": [
+    "references/osterwalder-seiler1978"
+  ],
+  "tags": [
+    "confinement",
+    "wilson-loop",
+    "area-law",
+    "power-series",
+    "vacuum-bubbles"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourVacuumBubbleOrder.coeff_div_eq_low",
+  "text": "vacuum-bubble-order.md",
+  "provenance": "authored"
+}

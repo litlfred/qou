@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-area-law-trace-inputs",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-area-law-trace-inputs",
+  "kind": "proposition",
+  "title": "Every input of the leading-order area law comes from the paper's sl₃ trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-haar-link-integral-premise",
+    "papers/quantum-observable-universe/blocks/prop-plaquette-weight-twist-vs-qdim"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-area-law-trace-inputs"
+  ],
+  "tags": [
+    "confinement",
+    "wilson-loop",
+    "area-law",
+    "quantum-dimension",
+    "markov-trace"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourAreaLawTraceInputs.balanced_antifund",
+  "text": "colour-area-law-trace-inputs.md",
+  "provenance": "authored"
+}

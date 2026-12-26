@@ -1,0 +1,1 @@
+If $f$ vanishes below $a$ and $g$ below $b$, then $fg$ vanishes below $a + b$ (`coeff_mul_eq_zero_of_lt`). The inverse of $Z$ satisfies $Z^{-1} - 1 = -(Z - 1)Z^{-1}$, so it too vanishes below $b$ (`coeff_inv_sub_one`). Then $Z_W Z^{-1} - Z_W = Z_W(Z^{-1} - 1)$ vanishes below $m + b$ (`coeff_div_eq_low`); with $b \ge 1$ this includes order $m$ (`order_div`). $\square$

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-haar-balanced-all-degrees",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-haar-balanced-all-degrees",
+  "kind": "proposition",
+  "title": "The balanced trace weight is unchanged by adding a column in every degree, while the raw weight is not",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-haar-link-integral-premise"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-haar-balanced-all-degrees"
+  ],
+  "tags": [
+    "confinement",
+    "wilson-loop",
+    "area-law",
+    "quantum-dimension",
+    "weyl-character"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourHaarBalancedAllDegrees.balanced_column",
+  "text": "colour-haar-balanced-all-degrees.md",
+  "provenance": "authored"
+}

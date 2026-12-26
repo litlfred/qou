@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-string-tension-u-adic-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:string-tension-u-adic-order",
+  "kind": "proposition",
+  "title": "The string tension is an integer u-adic order: one per plaquette, eight in twist units for the fundamental",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-screening-triality"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-string-tension-u-adic-order"
+  ],
+  "tags": [
+    "confinement",
+    "wilson-loop",
+    "area-law",
+    "string-tension",
+    "valuation"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourStringTensionValuation.uadic_string_tension_eq_one",
+  "text": "string-tension-u-adic-order.md",
+  "provenance": "authored"
+}

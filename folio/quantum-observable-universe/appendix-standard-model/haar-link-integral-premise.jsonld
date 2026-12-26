@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-haar-link-integral-premise",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:haar-link-integral-premise",
+  "kind": "proposition",
+  "title": "The link integral for coloured surfaces, as a named premise: Haar invariance forces channels along a chain, and the balanced trace is consistent where the raw one is not",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twist-weight-full-twist-content"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-haar-link-integral-premise"
+  ],
+  "tags": [
+    "confinement",
+    "wilson-loop",
+    "area-law",
+    "haar-state",
+    "named-premise"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourHaarLinkGluing.chain_constant",
+  "text": "haar-link-integral-premise.md",
+  "provenance": "authored"
+}

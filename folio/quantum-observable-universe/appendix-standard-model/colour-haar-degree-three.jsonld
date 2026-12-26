@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-haar-degree-three",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-haar-degree-three",
+  "kind": "proposition",
+  "title": "The degree-three Haar projector of O_q(SL₃) from the three-strand q-antisymmetriser",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-haar-link-integral-premise"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-haar-degree-three"
+  ],
+  "tags": [
+    "confinement",
+    "wilson-loop",
+    "area-law",
+    "haar-state",
+    "hecke-algebra",
+    "q-antisymmetriser"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourHaarDegreeThree.haarProj_idem",
+  "text": "colour-haar-degree-three.md",
+  "provenance": "authored"
+}

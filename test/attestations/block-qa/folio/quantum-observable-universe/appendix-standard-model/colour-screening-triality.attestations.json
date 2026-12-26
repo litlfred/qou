@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/colour-screening-triality",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/colour-screening-triality"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9f87fd75d523",
+          "ts": "7d3c990bfcdb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0758454cffe36190965e5db4249569df45030763",
+        "evidence": "Independent review agent compared statement and proof narrative with the cited Lean theorems in QOU.StandardModel (2026-12-26); all findings fixed (factors stated, hypotheses added, overclaims removed); every ref checked with #check."
+      }
+    ]
+  }
+}
