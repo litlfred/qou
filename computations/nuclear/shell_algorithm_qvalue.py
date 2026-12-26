@@ -19,10 +19,18 @@ import json
 from pathlib import Path
 
 from mpmath import log, mp, mpf
+from qou_substrate.constants import M_E_MEV_STR, q_muon_at
+from qou_substrate.precision import set_compute_dps
 
-mp.dps = 50
-Q0 = mpf("1.109978595642739")  # muon-pin q0 of the worked examples
-M_E_MEV = mpf("0.51099895000")
+# Every quantity below is a closed form: R_bare and Delta_shell are log_q of
+# rational functions of q, W is the Lean closed form, and q0 is the muon-pin
+# closed form q = 1/(1 - sqrt(Vol(4_1)/(m_mu/m_e))), evaluated certified by
+# qou_substrate. The only numerics is rendering them at q0, at the substrate's
+# canonical compute precision (2026-12-26: replaces a local 50-dps cut, a
+# 16-digit q0 literal and the CODATA-2018 m_e literal 0.51099895000).
+set_compute_dps()
+Q0 = q_muon_at()  # muon-pin q0 of the worked examples
+M_E_MEV = mpf(M_E_MEV_STR)  # CODATA 2022
 MAGIC = [0, 2, 8, 20, 28, 50, 82, 126]
 AME_Q_MEV = {  # Table A.3 (tbl:master-atlas-decays), AME2020 column
     3: "0.01859202", 14: "0.1564765", 60: "2.8228058",
@@ -97,7 +105,7 @@ def main() -> None:
         })
     taus = {n: [mp.nstr(tau(n, q), 6), mp.nstr(log(tau(n, q)) / lq, 5)] for n in (4, 5, 7, 8)}
     out = {
-        "q0": str(Q0), "z": mp.nstr(q**3 / (q**2 + 1), 12), "log_q_W": mp.nstr(lw, 6),
+        "q0": mp.nstr(Q0, 40), "z": mp.nstr(q**3 / (q**2 + 1), 12), "log_q_W": mp.nstr(lw, 6),
         "hbar_q_me_over_3_MeV": mp.nstr(conv, 8), "tau_log_q": taus, "rows": rows,
     }
     path = Path(__file__).with_name("shell-algorithm-qvalue.witness.json")

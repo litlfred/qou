@@ -74,11 +74,29 @@ def Δ (q : K) : Matrix (Fin 3) (Fin 3) K := A0 q * A1 q * A0 q
 
 theorem letter_intertwine (q : K) (hq : q ≠ 0) (l : Letter) :
     letterMat q true l * Δ q = Δ q * letterMat q false l := by
+  have e := mul_inv_cancel₀ hq
   obtain ⟨g, inv⟩ := l
-  cases g <;> cases inv <;>
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [letterMat, Δ, A0, A1, B0, B1, Matrix.mul_apply, Fin.sum_univ_three] <;>
-      (try field_simp) <;> (try ring_nf) <;> (try simp)
+  cases g <;> cases inv <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+    simp [letterMat, Δ, A0, A1, B0, B1, Matrix.mul_apply, Fin.sum_univ_three, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · ring
+  · ring
+  · ring
+  · linear_combination (-q*(q - q⁻¹)) * e
+  · ring
+  · ring
+  · ring
+  · ring
+  · linear_combination (-q*(q - q⁻¹)) * e
+  · ring
+  · ring
+  · ring
+  · linear_combination (q*(q - q⁻¹)) * e
+  · ring
+  · ring
+  · ring
+  · ring
+  · linear_combination (q*(q - q⁻¹)) * e
 
 /-- `ρ₂(w)·Δ = Δ·ρ₁(w)` for every braid word. -/
 theorem intertwine (q : K) (hq : q ≠ 0) (w : List Letter) :

@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import QOU.Confinement.FlavourRoundTrip
 import QOU.MassTheory.NeutronFourStrand
 import Mathlib.LinearAlgebra.Matrix.Trace
@@ -74,11 +75,14 @@ theorem weakAt_s3 : weakAt q (s3 q) = !![q⁻¹, 0, 0; 0, -q⁻¹, 0; 0, 0, q⁻
   have h2 : q + q⁻¹ ≠ 0 := by
     intro h
     apply hn
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
+    have : q * (q + q⁻¹) = q ^ 2 + 1 := by linear_combination mul_inv_cancel₀ hq
     rw [← this, h, mul_zero]
   unfold weakAt letterPL s3
   ext i j
-  fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
+  have eS := mul_inv_cancel₀ h2
+  fin_cases i <;> fin_cases j <;> simp
+  all_goals first
+    | linear_combination (-(q - q⁻¹)) * eS
 
 /-- The label-B round trip through the weak vertex of `σ₃` is `4(q⁴+1)/(q⁴+q²+1)²`. -/
 theorem roundTrip_B_weak :
@@ -87,16 +91,28 @@ theorem roundTrip_B_weak :
   rw [weakAt_s3 hq hn hD]
   unfold roundTrip Ja Jb
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp
-  ring
+  all_goals try have e := mul_inv_cancel₀ hq
+  all_goals try have en := mul_inv_cancel₀ hn
+  all_goals try have eD := mul_inv_cancel₀ hD
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at *
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at *
+  all_goals try generalize (q ^ 4 + q ^ 2 + 1)⁻¹ = D at *
+  · linear_combination (4*D^2*(q^4 + 1)*(q*q⁻¹ + 1)) * e
 
 /-- It is the bare-letter value times `(2/(q²+1))²`. -/
 theorem roundTrip_B_weak_ratio :
     roundTrip (Ja q) (weakAt q (s3 q)) (Jb q) (weakAt q (s3 q)) =
       (2 / (q ^ 2 + 1)) ^ 2 * roundTrip (Ja q) (s3 q) (Jb q) (s3 q) := by
   rw [roundTrip_B_weak hq hn hD, roundTrip_B hq hn hD]
-  field_simp
-  ring
+  all_goals try have e := mul_inv_cancel₀ hq
+  all_goals try have en := mul_inv_cancel₀ hn
+  all_goals try have eD := mul_inv_cancel₀ hD
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at *
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at *
+  all_goals try generalize (q ^ 4 + q ^ 2 + 1)⁻¹ = D at *
+  · linear_combination (-4*D^2*(q^4 + 1)*(q^2*T + T + 1)) * en
 
 end Weak
 
@@ -131,7 +147,14 @@ theorem J4_NP_block (q : K) (hq : q ≠ 0) : toBlocks₁₂ (J4blk q) = J4NP q :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [J4NP, NeutronFourStrand.E, NeutronFourStrand.Et, B₁, B₂, A₁, A₂, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    first | done | ring1 | (field_simp <;> ring1)
+    first | done | ring1 | skip
+  all_goals try have e := mul_inv_cancel₀ hq
+  · linear_combination (-1) * e
+  · linear_combination (-q) * e
+  · linear_combination (-q) * e
+  · linear_combination (-q) * e
+  · linear_combination (-q) * e
+  · linear_combination (-q^2) * e
 
 /-- The `N`/`P` label does not commute with `J₄` (for `q² ≠ 1`): the `J₄` eigenlines are not the
 `n`, `p` lines. -/
@@ -179,7 +202,11 @@ theorem eN_idem : eN q * eN q = eN q := by
   unfold eN
   rw [Matrix.smul_mul, Matrix.mul_smul, MN_sq, smul_smul, smul_smul]
   congr 1
-  field_simp
+  all_goals try have eD := mul_inv_cancel₀ hD
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at *
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at *
+  all_goals try generalize (q ^ 4 + q ^ 2 + 1)⁻¹ = D at *
+  · linear_combination (D) * eD
 
 /-- `eN` has trace `1` (rank one). -/
 theorem eN_trace : trace (eN q) = 1 := by

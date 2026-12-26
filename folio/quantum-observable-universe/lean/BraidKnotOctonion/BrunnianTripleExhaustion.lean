@@ -167,47 +167,36 @@ theorem pairDependent_weight_not_a_count (w c₁ c₂ c₃ : ℝ) (v₁ v₂ v�
 
 /-! ## 2. The exhaustion -/
 
-/-- **No carrier reproduces the measured `b₃`** — and the Brunnian hypothesis is
-not even needed. `b₃/b₂ = M − 3` is an *integer* for any integer `M`, while
-`rMeasured` lies strictly between `0` and `1`, so no integer works at all. Stated
-without `3 ≤ M` because the proof does not use it; `brunnian_sum_ge_three` is what
-makes the *gap* bound below sharp, not what makes this true. -/
-theorem no_carrier_reproduces_b3 (M : ℤ) :
-    (M : ℚ) - 3 ≠ rMeasured := by
+/-- **No carrier reproduces a ratio strictly between `0` and `1`** — and the Brunnian
+hypothesis is not even needed. `b₃/b₂ = M − 3` is an *integer* for any integer `M`. The measured
+ratio, `≈ 0.6411`, is such a value; that comparison is made in the header. Stated without `3 ≤ M`
+because the proof does not use it. -/
+theorem no_carrier_reproduces_b3 {r : ℚ} (h0 : 0 < r) (h1 : r < 1) (M : ℤ) :
+    (M : ℚ) - 3 ≠ r := by
   intro hEq
-  obtain ⟨hlo, hhi⟩ := rMeasured_mem_gap
-  rw [← hEq] at hlo hhi
+  rw [← hEq] at h0 h1
   have h3 : (3 : ℚ) < (M : ℚ) := by linarith
   have h4 : (M : ℚ) < 4 := by linarith
   have h3' : (3 : ℤ) < M := by exact_mod_cast h3
   have h4' : M < (4 : ℤ) := by exact_mod_cast h4
   omega
 
-/-- **And it misses by at least `532229/1483044 ≈ 0.35888` — 55.98 % of the
-measured value.** The bound is attained at `M = 4`. -/
-theorem carrier_gap_bounded_below (M : ℤ) (hM : 3 ≤ M) :
-    532229 / 1483044 ≤ |(M : ℚ) - 3 - rMeasured| := by
-  obtain ⟨hlo, hhi⟩ := rMeasured_mem_gap
-  have hr1 : rMeasured < 1 := by unfold rMeasured; norm_num
+/-- **And it misses by at least the distance to the nearer of `0` and `1`.** -/
+theorem carrier_gap_bounded_below {r : ℚ} (h0 : 0 < r) (h1 : r < 1) (M : ℤ) :
+    min r (1 - r) ≤ |(M : ℚ) - 3 - r| := by
   rcases le_or_gt M 3 with h | h
-  · have hM3 : M = 3 := le_antisymm h hM
-    subst hM3
-    rw [abs_of_nonpos (by norm_num; linarith)]
-    unfold rMeasured at hhi ⊢
-    norm_num
+  · have hm : (M : ℚ) ≤ 3 := by exact_mod_cast h
+    rw [abs_of_nonpos (by linarith)]
+    exact (min_le_left _ _).trans (by linarith)
   · have hm : (4 : ℚ) ≤ (M : ℚ) := by exact_mod_cast h
     rw [abs_of_nonneg (by linarith)]
-    unfold rMeasured at hr1 ⊢
-    linarith
+    exact (min_le_right _ _).trans (by linarith)
 
-/-- **`c ≤ 12` was never a restriction.** `b₃/b₂ = M − 3` increases with `M`, so
-every carrier beyond `M = 4` is strictly further from the measured value than
-`M = 4` is. The exhaustion above therefore covers **every** crossing number, and
-no larger search exists to run. -/
-theorem gap_increases_beyond_four (M : ℤ) (hM : 5 ≤ M) :
-    |(4 : ℚ) - 3 - rMeasured| < |(M : ℚ) - 3 - rMeasured| := by
-  obtain ⟨_, hhi⟩ := rMeasured_mem_gap
-  have hr1 : rMeasured < 1 := by unfold rMeasured; norm_num
+/-- **`c ≤ 12` was never a restriction.** `b₃/b₂ = M − 3` increases with `M`, so for a target
+`r < 1` every carrier beyond `M = 4` is strictly further from `r` than `M = 4` is. The exhaustion
+above therefore covers **every** crossing number, and no larger search exists to run. -/
+theorem gap_increases_beyond_four {r : ℚ} (h1 : r < 1) (M : ℤ) (hM : 5 ≤ M) :
+    |(4 : ℚ) - 3 - r| < |(M : ℚ) - 3 - r| := by
   have hm : (5 : ℚ) ≤ (M : ℚ) := by exact_mod_cast hM
   rw [abs_of_nonneg (by linarith), abs_of_nonneg (by linarith)]
   linarith

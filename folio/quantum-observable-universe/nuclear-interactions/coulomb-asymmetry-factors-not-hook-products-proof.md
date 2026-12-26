@@ -1,0 +1,5 @@
+*Item 1.* The balanced quantum integers satisfy $(q - q^{-1})[n]_q = q^n - q^{-n}$. This is the first identity for $n = 6$. Also $[2]_q[7]_q = (q + q^{-1})[7]_q = [8]_q + [6]_q$ by the recurrence $[n+2]_q = (q + q^{-1})[n+1]_q - [n]_q$.
+
+*Item 2.* An equality of Laurent polynomials survives setting $q = 1$, where $[n]_q$ becomes $n$ and a hook product becomes the integer $\prod_x h(x) \geq 1$. The value $C(1)$ is $0$, which is not such a product.
+
+For $S$ the value is $S(1) = 3 \cdot 2 \cdot 7 = 42$. If all hook lengths of $\lambda$ are at most $6$, their product is not divisible by the prime $7$, so it is not $42$. Otherwise some cell has hook length $a + b + 1 \geq 7$, with arm $a$ and leg $b$. The cells in its arm have hook lengths at least $1, 2, \dots, a$ from the outer end inwards, and those in its leg at least $1, \dots, b$. So the product over this one hook is already at least $(a + b + 1)\,a!\,b!$. For $a + b \geq 6$ this is at least $7 \cdot 3! \cdot 3! = 252 > 42$. Hence $42$ is never reached.
