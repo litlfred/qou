@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T04:13:13Z
-updated_at: 2026-12-26T22:00:03Z
+updated_at: 2026-12-26T22:02:16Z
 parent: qou-k4oq
 ---
 
@@ -324,3 +324,5 @@ Full map: /mnt/project-files/milestone-drain-2026-12-22/round5/hecke-presentatio
 - Found here, not on the plan: the record class IwahoriHeckeAlgebra in lean/HeckeTemperleyLieb/Mathlib/HeckeAlgebra.lean (1 consumer, no isomorphism), to be ported and binned like the IwahoriHeckeAPI record. TwoHecke, RevZeroHecke, InvPolyHecke and HeckeTL are other algebras and out of scope.
 - The C/D convention is a Markov-trace weight, not a property of any presentation.
 - Proposal: keep the ruled pair, with C as the single type-A presentation. No new choice is needed from the owner unless they want one name.
+
+2026-12-26: PR #20162 ready: H^{>λ} (σ-presentation) = sum of seminormal blocks with transposed shape lex-above λ. Next: brick 4.
