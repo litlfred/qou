@@ -30,14 +30,14 @@ theorem logDeriv_mul_left (k : SL2C) {g : (Fin 3 → ℝ) → SL2C} {y : Fin 3 �
 
 /-- **The pole.** The field `W` compares the section `s`, which turns around the curve, with a section `σ` that is smooth there. -/
 theorem exists_poleChart {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) (hodd : ∀ t, ψ (-t) = -ψ t) {k : SL2C} (hk : IsUnitary k)
-    {s : (Fin 3 → ℝ) → SL2C} {Λ : Set (Fin 3 → ℝ)} {E : ℝ → SL2C} {x₀ : ℝ} (C : TurnChart s Λ E x₀)
+    {s : (Fin 3 → ℝ) → SL2C} {Λ₀ Λ : Set (Fin 3 → ℝ)} {E : ℝ → SL2C} {x₀ : ℝ} (C : TurnChart s Λ₀ E x₀)
     (hsb : ∀ p ∈ upperHalfSpace, s p • origin = p) (hs : ∀ p ∈ upperHalfSpace \ Λ, ∃ β, IsLift s p β) {O : Set (Fin 3 → ℝ)} (hO : IsOpen O)
-    (hE0 : C.Ψ ![x₀, 0, 0] ∈ O) {σ : (Fin 3 → ℝ) → SL2C} (hσ : ∀ i j, ContDiffOn ℝ 2 (fun q => σ q i j) O) (hσb : ∀ p ∈ O, σ p • origin = p)
+    (hE0 : C.Ψ ![x₀, 0, 0] ∈ O) (hΛ : ∀ p ∈ O, p ∈ Λ ↔ p ∈ Λ₀) {σ : (Fin 3 → ℝ) → SL2C} (hσ : ∀ i j, ContDiffOn ℝ 2 (fun q => σ q i j) O) (hσb : ∀ p ∈ O, σ p • origin = p)
     {W : (Fin 3 → ℝ) → Fin 3 → ℂ} (hW : ∀ p ∈ O, p ∈ upperHalfSpace \ Λ → ∀ β, IsLift s p β → ∀ᶠ q in 𝓝 p, W q = poleField ψ k β σ q)
     (hE : ∀ i j, Continuous fun x => E x i j) {G : ℝ → SL2C} (hG : ∀ i j, Continuous fun x => G x i j)
     (hGE : ∀ x, E x • origin ∈ O → SameFrame (G x) (k * ((σ (E x • origin))⁻¹ * E x))) :
     Nonempty (PoleChart W Λ (fun x => E x • origin) (pathResidue ψ E G) x₀) := by
-  obtain ⟨C, hCO⟩ := C.restr hO hE0
+  obtain ⟨C, hCO⟩ := C.restr hO hE0 hΛ
   let Ψ := C.Ψ
   let b := C.b
   let τ : (Fin 3 → ℝ) → SL2C := fun y => σ (Ψ y)

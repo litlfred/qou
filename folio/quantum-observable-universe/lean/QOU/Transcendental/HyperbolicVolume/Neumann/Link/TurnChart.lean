@@ -33,9 +33,9 @@ structure TurnChart (s : (Fin 3 → ℝ) → SL2C) (Λ : Set (Fin 3 → ℝ)) (E
   curve : ∀ x, ![x, 0, 0] ∈ Ψ.source → SameFrame (b ![x, 0, 0]) (E x)
   turn : ∀ y ∈ Ψ.source, axisSq y ≠ 0 → ∃ u : Circle, (u : ℂ) ^ 2 * ‖axisCoord y‖ = axisCoord y ∧ SameFrame (s (Ψ y)) (b y * rotation u)
 
-/-- The restriction of the chart to a smaller open set. -/
-theorem TurnChart.restr {s : (Fin 3 → ℝ) → SL2C} {Λ : Set (Fin 3 → ℝ)} {E : ℝ → SL2C} {x₀ : ℝ} (C : TurnChart s Λ E x₀) {O : Set (Fin 3 → ℝ)}
-    (hO : IsOpen O) (h : C.Ψ ![x₀, 0, 0] ∈ O) : ∃ C' : TurnChart s Λ E x₀, ∀ y ∈ C'.Ψ.source, C'.Ψ y ∈ O := by
+/-- The restriction of the chart to a smaller open set, in which `Λ` may change to a set that is the same there. -/
+theorem TurnChart.restr {s : (Fin 3 → ℝ) → SL2C} {Λ Λ' : Set (Fin 3 → ℝ)} {E : ℝ → SL2C} {x₀ : ℝ} (C : TurnChart s Λ E x₀) {O : Set (Fin 3 → ℝ)}
+    (hO : IsOpen O) (h : C.Ψ ![x₀, 0, 0] ∈ O) (hΛ : ∀ p ∈ O, p ∈ Λ' ↔ p ∈ Λ) : ∃ C' : TurnChart s Λ' E x₀, ∀ y ∈ C'.Ψ.source, C'.Ψ y ∈ O := by
   have h1 : IsOpen (C.Ψ.source ∩ C.Ψ ⁻¹' O) := C.Ψ.isOpen_inter_preimage hO
   have h2 : (C.Ψ.restrOpen _ h1).source ⊆ C.Ψ.source := fun y hy => hy.1
   exact ⟨{ Ψ := C.Ψ.restrOpen _ h1
@@ -43,7 +43,7 @@ theorem TurnChart.restr {s : (Fin 3 → ℝ) → SL2C} {Λ : Set (Fin 3 → ℝ)
            smooth := C.smooth.mono h2
            det_pos := fun y hy => C.det_pos y (h2 hy)
            target := fun p hp => C.target hp.1
-           axis := fun y hy => C.axis y (h2 hy)
+           axis := fun y hy => (hΛ _ hy.2.2).trans (C.axis y (h2 hy))
            b := C.b
            b_smooth := fun i j => (C.b_smooth i j).mono h2
            base := fun y hy => C.base y (h2 hy)
