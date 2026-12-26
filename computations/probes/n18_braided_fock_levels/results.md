@@ -62,3 +62,28 @@ braiding does not give it.
   ℓ ≥ 3 is their Main Theorem 2.34 (arXiv:math/0504155). The degree-3 dimensions (0 and 3) are new
   here as computed numbers, not claimed as new mathematics.
 - No measured value enters. Nothing is wired.
+
+## Toward every depth: a reduction, and what blocks a proof
+
+Not a proof. Let V = M(λ) with λ generic (λ = −1 here), and V* its graded dual. Degree by degree and
+weight by weight, Λ³_σ V = T³ / (S²_σ ⊗ V + V ⊗ S²_σ) is dual to the annihilator
+(S²_σ ⊗ V + V ⊗ S²_σ)^⊥ = Λ²_σ V* ⊗ V* ∩ V* ⊗ Λ²_σ V*, because the pairing of the components of
+V ⊗ V with those of V* ⊗ V* is diagonal in j. So Λ³_σ = 0 exactly when this intersection is zero.
+
+The intersection is a submodule of a module whose weights are bounded on one side and whose weight
+spaces are finite, so if it is nonzero it contains an extremal (singular) vector. At the weight
+3λ − 2n, the extremal vectors of V^{⊗3} form a space of dimension n + 1 (generic λ: the triple tensor
+product is ⊕_{j,i ≥ 0} of Verma modules of weight 3λ − 2j − 2i). Coupling the first two factors first,
+the extremal vectors of Λ²_σ ⊗ V are the basis vectors whose first coupling j is odd: ⌊(n+1)/2⌋ of
+them. Coupling the last two first, the extremal vectors of V ⊗ Λ²_σ are those with odd j′, again
+⌊(n+1)/2⌋. The two bases are related by the q-6j (q-Racah) recoupling matrix R_n of Verma modules.
+So the intersection at weight 3λ − 2n is zero exactly when the block of R_n with rows j′ even and
+columns j odd has full column rank ⌊(n+1)/2⌋. For odd n the two subspaces have complementary
+dimensions, so they must be exactly transverse.
+
+This probe checks that rank condition, in effect, for every n ≤ 12 at q = 2 and q = 3. A proof at
+every depth needs that full-rank statement for every n, for these blocks of the Verma q-Racah
+matrix. I did not find it in closed form in the literature checked so far (Berenstein–Zwicknagl prove
+their vanishing for finite V_ℓ by a different, case-based argument), and I have not proved it. That
+is what blocks a proof at every depth. The analogous count explains why the finite modules V₀, V₁, V₂
+escape: there the triple products have too few components for the two subspaces to meet the bound.
