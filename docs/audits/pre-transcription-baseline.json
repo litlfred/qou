@@ -1150,9 +1150,6 @@
   "QOU/Core/FunctorialQOUModelsAndNaturality.lean": {
    "stage": 4
   },
-  "QOU/Core/GammaGammaIsospinChannel.lean": {
-   "stage": 3
-  },
   "QOU/Core/GammaGammaVertexEigenvalues.lean": {
    "stage": 4
   },
@@ -2214,9 +2211,6 @@
   },
   "QOU/MassTheory/GammaGammaFrobeniusSelection.lean": {
    "stage": 4
-  },
-  "QOU/MassTheory/GammaGammaIsospinChannel.lean": {
-   "stage": 3
   },
   "QOU/MassTheory/GammaGammaNucleonThreshold.lean": {
    "stage": 4
