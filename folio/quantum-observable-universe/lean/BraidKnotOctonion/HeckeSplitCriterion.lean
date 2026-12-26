@@ -1,6 +1,9 @@
 import BraidKnotOctonion.HeckeCellDatum
 import BraidKnotOctonion.Sl3AltIwahori
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # When the Hecke algebra of the symmetric group splits (Mathas, Corollary 3.40)
 
