@@ -153,6 +153,48 @@ the muon are `r − 1 ≡ 0 or 3 (mod 5)`: 3, 5, 8, 10, 13, 15, … Neither 6 no
 also fails, since zero-framed surgery on the Hopf link is the 3-sphere, with a nonzero invariant. In addition this reading needs
 `q` at a root of unity, while the law has `q` real. Other gauge groups were not tested.
 
+## Result 6: no general principle tested forces a subtraction at `q = 1`
+
+Written down before computing: [`PREREGISTRATION.md`](../../computations/probes/proton_subtraction_principles/PREREGISTRATION.md);
+[`subtraction.py`](../../computations/probes/proton_subtraction_principles/subtraction.py), [output](../../computations/probes/proton_subtraction_principles/subtraction.out.txt). The companion question, why the
+multiple is `2·θ(1)`, is treated elsewhere (audit 2026-12-25). A principle has to subtract an integer free of
+`v = Vol(4₁)`, keep the pole, and leave the muon law `v/ħ²` and the leptons without a constant.
+
+| Principle | What it subtracts from the proton | What it does to the muon | Verdict |
+|---|---|---|---|
+| A. Normalise against the unlinked state, `tr V³ → tr V³ − 1` | the whole pole; the rest vanishes at `q = 1` | — | fails |
+| B. Augmentation ideal, `C(q) → C(q) − C(1)` | `12 v/ħ²` | removes it entirely | fails |
+| C1. Mass zero in the classical limit | pole and constant, all multiples of `v` | removes the pole | fails |
+| C2. Remove only the constant term at `q = 1` | `58 v`, `34 v` or `45 v` in the coordinate `ħ`, `q − 1` or `log q` | `0`, `v`, `5v/12` | fails |
+| D1. Remove zero modes, kernel the regular representation of S₃ | 6, times a multiplicity | constant 0, but see below | not forced |
+| D2. Index with boundary: half the kernel | 3, times a multiplicity | as D1 | not forced |
+| D with kernel trivial, ℂ³, (ℂ²)^⊗3 or (ℂ³)^⊗3 | 1, 3, 8, 27 | a constant for the leptons, and mostly for the muon | fails |
+| E. A mass per closed component, or per component less one | 3κ, 2κ | a constant for the leptons | fails |
+
+**A, B and C fail for one reason.** They act on the pole term, so what they subtract is a multiple of `v`.
+`twelve_eq_zero_of_rule` in `ProtonConstantNoGo` already proves that such a rule gives no constant. The value the
+principles do see at `q = 1` is a 12, as the coefficient of `v/ħ²` in B, and not as a separate constant.
+
+**D has the right form.** Removing zero modes subtracts an integer that does not depend on the volume, and its sign is
+forced to be negative. By result 5 the kernel must be a multiple of the regular representation. But it is not forced, and it
+does not fit the laws as they stand:
+
+1. *One operator cannot give both laws.* Let the word act on the fibre of a trivial bundle, by a constant matrix that
+   commutes with the operator. The pole and the constant are then both multiplied by the same character, so
+   each mass is `χ(β)(v/ħ² − 1)`. The proton has this form when its handle is taken at `q = 1`: there the law reads
+   `12 v/ħ² − 12 = 12 (v/ħ² − 1)`. The muon does not: `χ = 1` gives `v/ħ² − 1`, and `χ = 0` gives no mass. The same
+   argument excludes every rule that subtracts a fixed amount per unit of pole.
+2. A nontrivial flat line bundle has no zero modes, and would leave the muon without a constant. That assigns a bundle to each
+   particle, which is a choice and not a principle.
+3. *The powers do not match.* A heat trace in dimension `d` starts with `Vol/(4πt)^{d/2}`. A 3-dimensional volume goes
+   with `t^{−3/2}`, so `ħ^{−2}` would need `t ∝ ħ^{4/3}`. With `t = ħ²` the volume would have to be an area, and a
+   closed surface has no `1/ħ` term, while the proton expands as `v(12/ħ² − 36/ħ + 58 + …) − 12`.
+4. No operator with this heat trace is on record. The one heat trace in the corpus, on the graph of Bring's map
+   (`BringHeatTrace`), has a one-dimensional kernel.
+
+**So the subtraction at `q = 1` is not derived.** What a derivation has to explain is now more precise: why the 12 units of
+the proton each lose one electron mass, while the single unit of the muon does not.
+
 ## The scored candidates
 
 Preregistered: 14 constant-free formulas, no free parameter, pass at 1 ppm, at the q₀ from the fine-structure
@@ -217,5 +259,10 @@ these colours. It is not a lead.
   [On the Witten–Reshetikhin–Turaev invariants of torus bundles](https://arxiv.org/abs/1206.2552). Haar projection by
   the Kirby colour: `kirby-moves-chain-surgery` on main. Trace weights as Plancherel weights:
   [audit 2026-12-19](2026-12-19-contact-weight-as-trace-weight.md).
+- Heat-trace expansion, zero modes and the constant term: Vassilevich,
+  [Heat kernel expansion: user's manual](https://arxiv.org/abs/hep-th/0306138); Polterovich,
+  [Heat invariants of Riemannian manifolds](https://arxiv.org/abs/math/9905073).
+- Earlier subtractions, all negative: the vacuum ring, the framing term, the one-loop term and the fibre integers
+  (PRs #15450 and #19227).
 - A web search for a derived closed formula for the ratio returned only self-published numerical proposals
   (Zenodo, personal sites). None was used.

@@ -1,0 +1,15 @@
+Linear principles, coefficients of v
+  A  pole term after rho -> rho - 1: value at q = 1 is 0
+  B  subtracted from the proton: 12 v/hbar^2 ; from the muon: 1 v/hbar^2 (all of it)
+  C  coordinate hbar  : muon principal part and constant [1, 0, 0], proton [12, -36, 58]
+  C  coordinate q - 1 : muon principal part and constant [1, 2, 1], proton [12, -12, 34]
+  C  coordinate log q : muon principal part and constant [1, 1, 5/12], proton [12, -24, 45]
+
+Affine principles: characters at (identity, 3-cycle, transposition) = (proton, V^2, leptons)
+  trivial          D1 [-1, -1, -1]  D2 ['-1/2', '-1/2', '-1/2']  muon and leptons free of a constant: no
+  permutation C^3  D1 [-3, 0, -1]  D2 ['-3/2', '0', '-1/2']  muon and leptons free of a constant: no
+  (C^2)^3          D1 [-8, -2, -4]  D2 ['-4', '-1', '-2']  muon and leptons free of a constant: no
+  (C^3)^3          D1 [-27, -3, -9]  D2 ['-27/2', '-3/2', '-9/2']  muon and leptons free of a constant: no
+  regular          D1 [-6, 0, 0]  D2 ['-3', '0', '0']  muon and leptons free of a constant: yes
+  E  c             per kappa [-3, -1, -2]  muon and leptons free of a constant: no
+  E  c - 1         per kappa [-2, 0, -1]  muon and leptons free of a constant: no
