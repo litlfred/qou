@@ -24,7 +24,16 @@ the results.
 
 ## Done when
 
-- [ ] Proposition 2.1: values in W, and the reduction (1-z^p)^{-1} li_n(z)
-- [ ] Corollary 2.2: roots of unity
-- [ ] W = the Witt vectors as an instance
+- [x] Proposition 2.1: values in W, and the reduction (1-z^p)^{-1} li_n(z)
+- [x] Corollary 2.2: roots of unity
+- [x] W = the Witt vectors as an instance
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+## Proved 2026-12-26
+
+`besser_proposition_2_1`, `besser_corollary_2_2` in `QOU/Transcendental/MathlibExt/PadicPolylog/`, 25 new files, commit 15dd2a001c
+(local branch `claude/besser-padic-polylog`, patch in the project folder `cited-results/patches/`). The values lie in any
+complete ultrametric normed commutative Q_p-algebra; W is the ring of Witt vectors of any perfect field of characteristic p.
+Coleman's formula is proved from the two defining properties by the Mahler basis, and `exists_isColemanPolylog` shows that
+a function with these properties exists for n >= 1. For p = 2 the source's step "the order of alpha is prime to p" fails for
+alpha = -zeta; the corollary is stated for odd p, and for every p when alpha^(p^r) = alpha. Pull request: needs the owner's answer.
