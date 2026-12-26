@@ -1,0 +1,48 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/oq-su2-haar-functional",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/oq-su2-haar-functional"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b7475dea285d",
+          "ts": "4f05361c4562",
+          "lean": "31790e776f0f",
+          "lean_statement": "6e71ef1d7b2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "073ea6a537045246cf2b868df50cb844759ba6cd",
+        "evidence": "Statement (i)-(iii) match haar_functional_statement (OqSU2HaarStatements.lean): hq on qSqNum units, haarState_one, haarState_zeta_pow with Ring.inverse, haarState_torus (torusScaleAlgHom u v), haarState_modular with modularAut = torusScale(q^-2,1). Proof follows OqSU2HaarState route: mA/mB/mG/mD, monoQuad, monoRep_torus via D_{u,v}, rA..rD + IsModularMoments recursion. Context: biinvariance correctly marked as separate (haarState_biinvariant); cross-link prop:haar-modular-automorphism-pivotal resolves and states sigma = L_chi(q^-1) o R_chi(q^-1).",
+        "notes": "Non-blocking: (1) the statement calls pi the 'left regular action' but its formulas appear only in the proof; consider stating the four model operators in the statement or saying 'the action obtained by rewriting into ordered monomials'. (2) 'the modular relation that remark records' has no antecedent; say 'the modular relation recorded in the remark of that proposition'. Lean toolchain absent in this container: OqSU2HaarStatements.lean not compiled by reviewer (no .olean yet)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "b7475dea285d",
+          "ts": "4f05361c4562",
+          "lean": "31790e776f0f",
+          "lean_statement": "6e71ef1d7b2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "073ea6a537045246cf2b868df50cb844759ba6cd",
+        "evidence": "Checked by hand: model operators from alpha delta^n = delta^(n-1)+q^(2n-1)delta^(n-1)beta gamma and delta alpha^n = alpha^(n-1)+q^(1-2n)...; beta,gamma q^(-a) from beta alpha=q^-1 alpha beta, beta delta^n=q^n delta^n beta. D_{u,v} intertwining on beta. r_alpha e(-1,b,b)=q^(-2b)(e(0,b,b)+q^-1 e(0,b+1,b+1)), delta case with q^2 r_delta gives identical recursion; lambda_b=(-q)^b/[b+1] satisfies it (both sides (-q)^b/([b+1][b+2])). Subalgebra closure argument correct. q not a root of unity => [k+1]_{q^2} != 0 correct."
+      }
+    ]
+  }
+}
