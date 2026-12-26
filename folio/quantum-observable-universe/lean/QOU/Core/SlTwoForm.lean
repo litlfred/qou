@@ -10,6 +10,7 @@ An element of `sl₂` is `x = (h, e, f)`, for the trace-free matrix with the row
 three coordinates to `SL₂`, and let `A i` be the element `s⁻¹ ∂ᵢs` of `sl₂`. The pullback of the invariant form `h ∧ e ∧ f` is
 `tri (A 0) (A 1) (A 2)`.
 
+* `left_comm`: the Maurer–Cartan equation. `left_mul_inv`: the logarithmic derivative of `s u⁻¹`.
 * `tri_add`: for a product `s r`, with `B i = ∂ᵢr r⁻¹`, the form is `tri` of `A i + B i`, up to conjugation by `r`. It is the sum of the
   forms of `s` and of `r`, up to a divergence. `A` and `B` satisfy the Maurer–Cartan equations.
 * `tri_conj`: the form is invariant under conjugation.
@@ -41,10 +42,66 @@ def br (a b : Fin 3 → R) : Fin 3 → R :=
 theorem tr_br (a b c : Fin 3 → R) : tr a (br b c) = 2 * tri a b c := by
   simp only [tr, br, tri, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]; ring
 
+/-- `g⁻¹ x` for `g` with the rows `a, b` and `c, d`, and a matrix with the entries `x`, `y`, `z`, `w`: the entries `h, e, f`. -/
+def left (a b c d x y z w : R) : Fin 3 → R := ![d * x - b * z, d * y - b * w, a * z - c * x]
+
+/-- `x = g (g⁻¹ x)` for a tangent matrix `x`, in entries. -/
+theorem eq_mul_left {a b c d x y z w : R} (h : a * d - b * c = 1) (t : a * w + d * x - b * z - c * y = 0) :
+    x = a * (d * x - b * z) + b * (a * z - c * x) ∧ y = a * (d * y - b * w) - b * (d * x - b * z) ∧
+      z = c * (d * x - b * z) + d * (a * z - c * x) ∧ w = c * (d * y - b * w) - d * (d * x - b * z) :=
+  ⟨by linear_combination -x * h, by linear_combination -y * h + b * t, by linear_combination -z * h, by linear_combination -w * h + d * t⟩
+
+/-- **The Maurer–Cartan equation.** Let `g` have the entries `a, b, c, d` with `ad - bc = 1`. Let `x, y, z, w` be the derivatives of the
+entries in one direction, and `x', y', z', w'` the ones in another direction. Both are tangent to `ad - bc = 1`. The left-hand side is what
+remains of `∂'(g⁻¹ ∂g) - ∂(g⁻¹ ∂'g)` when the second derivatives cancel. -/
+theorem left_comm {a b c d x y z w x' y' z' w' : R} (h : a * d - b * c = 1) (t : a * w + d * x - b * z - c * y = 0)
+    (t' : a * w' + d * x' - b * z' - c * y' = 0) :
+    (![w' * x - y' * z - (w * x' - y * z'), w' * y - y' * w - (w * y' - y * w'), x' * z - z' * x - (x * z' - z * x')] : Fin 3 → R) =
+      br (left a b c d x y z w) (left a b c d x' y' z' w') := by
+  obtain ⟨h1, h2, h3, h4⟩ := eq_mul_left h t
+  obtain ⟨h1', h2', h3', h4'⟩ := eq_mul_left h t'
+  simp only [left, br, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  generalize d * x - b * z = p at *
+  generalize d * y - b * w = q at *
+  generalize a * z - c * x = r at *
+  generalize d * x' - b * z' = p' at *
+  generalize d * y' - b * w' = q' at *
+  generalize a * z' - c * x' = r' at *
+  subst h1 h2 h3 h4 h1' h2' h3' h4'
+  funext i
+  fin_cases i <;> simp
+  · linear_combination (q * r' - r * q') * h
+  · linear_combination 2 * (p * q' - q * p') * h
+  · linear_combination 2 * (r * p' - p * r') * h
+
 /-- `r⁻¹ x r`, where `r` has the rows `a, b` and `c, d`, and `ad - bc = 1`. -/
 def conj (a b c d : R) (x : Fin 3 → R) : Fin 3 → R :=
   ![(a * d + b * c) * x 0 + c * d * x 1 - a * b * x 2, 2 * b * d * x 0 + d ^ 2 * x 1 - b ^ 2 * x 2,
     -(2 * a * c * x 0) - c ^ 2 * x 1 + a ^ 2 * x 2]
+
+/-- **The logarithmic derivative of `g v⁻¹`** is that of `g` minus that of `v`, conjugated by `v⁻¹`. Here `g` has the entries `a, b, c, d`
+and the derivative `x, y, z, w`, and `v` has the entries `a', b', c', d'` and the derivative `x', y', z', w'`. -/
+theorem left_mul_inv {a b c d x y z w a' b' c' d' x' y' z' w' : R} (h : a * d - b * c = 1) (t : a * w + d * x - b * z - c * y = 0)
+    (h' : a' * d' - b' * c' = 1) (t' : a' * w' + d' * x' - b' * z' - c' * y' = 0) :
+    left (a * d' - b * c') (b * a' - a * b') (c * d' - d * c') (d * a' - c * b')
+      (x * d' + a * w' - (y * c' + b * z')) (y * a' + b * x' - (x * b' + a * y')) (z * d' + c * w' - (w * c' + d * z'))
+      (w * a' + d * x' - (z * b' + c * y')) = conj d' (-b') (-c') a' (left a b c d x y z w - left a' b' c' d' x' y' z' w') := by
+  obtain ⟨h1, h2, h3, h4⟩ := eq_mul_left h t
+  obtain ⟨h1', h2', h3', h4'⟩ := eq_mul_left h' t'
+  simp only [left, conj, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+    Matrix.tail_cons]
+  generalize d * x - b * z = p at *
+  generalize d * y - b * w = q at *
+  generalize a * z - c * x = r at *
+  generalize d' * x' - b' * z' = p' at *
+  generalize d' * y' - b' * w' = q' at *
+  generalize a' * z' - c' * x' = r' at *
+  subst h1 h2 h3 h4 h1' h2' h3' h4'
+  funext i
+  fin_cases i <;> simp
+  · linear_combination ((d' * a' + b' * c') * (p - p') - c' * a' * (q - q') + d' * b' * (r - r')) * h
+  · linear_combination (-(2 * b' * a' * (p - p')) + a' ^ 2 * (q - q') - b' ^ 2 * (r - r')) * h
+  · linear_combination (2 * d' * c' * (p - p') - c' ^ 2 * (q - q') + d' ^ 2 * (r - r')) * h
 
 /-- **The 3-form is invariant under conjugation.** -/
 theorem tri_conj {a b c d : R} (h : a * d - b * c = 1) (x y z : Fin 3 → R) :

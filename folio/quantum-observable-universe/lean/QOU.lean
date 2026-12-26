@@ -7428,10 +7428,12 @@ import QOU.Transcendental.HyperbolicVolume.Moebius.TSmulH
 import QOU.Transcendental.HyperbolicVolume.Neumann.FrameField
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContinuousSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.DensityComp
+import QOU.Transcendental.HyperbolicVolume.Neumann.DensityMulInv
 import QOU.Transcendental.HyperbolicVolume.Neumann.DensitySmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.IntegralDomain
 import QOU.Transcendental.HyperbolicVolume.Neumann.LinkComplementDense
 import QOU.Transcendental.HyperbolicVolume.Neumann.LinkNull
+import QOU.Transcendental.HyperbolicVolume.Neumann.MaurerCartan
 import QOU.Transcendental.HyperbolicVolume.Neumann.PoincareExtJacobian
 import QOU.Transcendental.HyperbolicVolume.Neumann.OfChernSimonsPart
 import QOU.Transcendental.HyperbolicVolume.Neumann.RealPart
