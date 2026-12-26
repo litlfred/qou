@@ -31,7 +31,7 @@ lemma exists_angle_comm {f v : E3 → ℍ[ℝ]} (cf : Continuous f) (pf : IsPer 
       Quaternion.imJ_smul, Quaternion.imK_smul, Quaternion.re_one, Quaternion.imI_one, Quaternion.imJ_one, Quaternion.imK_one, g0, smul_eq_mul] at e
     linear_combination -e - (-(v x * f x).re) ^ 2 * g
   obtain ⟨a, ψ, cψ, pψ, hψ⟩ := exists_angle (Quaternion.continuous_re.comp hv.cont) (Quaternion.continuous_re.comp (hv.cont.mul cf)).neg
-    (fun x i => by simp only [Function.comp, hv.per x i]) (fun x i => by simp only [Function.comp, hv.per x i, pf x i]) n
+    (fun x i => by simp only [Function.comp_apply, hv.per x i]) (fun x i => by simp only [Pi.neg_apply, Function.comp_apply, Pi.mul_apply, hv.per x i, pf x i]) n
   exact ⟨a, ψ, cψ, pψ, fun x => by rw [← (hψ x).1, ← (hψ x).2]; exact (uf x).eq_circ (hc x)⟩
 
 end QOU.TripleLinking

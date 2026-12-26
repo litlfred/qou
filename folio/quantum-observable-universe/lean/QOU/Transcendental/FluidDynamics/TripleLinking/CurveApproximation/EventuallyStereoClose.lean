@@ -33,7 +33,7 @@ lemma eventually_stereo_close {γ : ℝ → S3} (h : S3.ClosedCurve 1 γ) {p : S
   have ho : IsOpen {x : E4 | 1 - inner ℝ p.v x ≠ 0} := isOpen_ne_fun (by fun_prop) continuous_const
   have hK : IsCompact ((fun s => (γ s).v) '' Icc (0 : ℝ) 1) := isCompact_Icc.image_of_continuousOn h.cont
   have ne : ∀ {x : S3}, x ≠ p ↔ 1 - inner ℝ p.v x.v ≠ 0 := fun {x} => by
-    rw [sub_ne_zero, ne_comm (a := (1 : ℝ)), not_iff_not, inner_eq_one_iff_of_norm_one p.norm_v x.norm_v]
+    rw [sub_ne_zero, ne_comm (a := (1 : ℝ)), not_iff_not, inner_eq_one_iff_of_norm_eq_one p.norm_v x.norm_v]
     exact ⟨fun h => by rw [h], fun h => S3.ext h.symm⟩
   have hs : (fun s => (γ s).v) '' Icc (0 : ℝ) 1 ⊆ {x | 1 - inner ℝ p.v x ≠ 0} := by
     rintro _ ⟨s, hs, rfl⟩; exact ne.1 (hp s hs)
