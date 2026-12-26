@@ -116,3 +116,6 @@ Session: https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 ## 2026-12-22 slice merged, claim released
 PR #17502 is on main: finite LP duality holds exactly when the primal is feasible and bounded below.
 Still open: gerbes, Carleman, q-Borel and conic SDP duality.
+
+## 2026-12-26 follow-up to #17502 (not a claim)
+For the operator-selection LP the "bounded below" hypothesis is automatic (`x ≥ -M` and `Σx = n` give a box), so the class is inhabited exactly when the primal is feasible: `nonempty_hasFiniteLPDuality_iff_feasible`, sorry-free, standard axioms. Branch `claude/operator-lp-strong-duality-2026-12-26` (46226d0560), thread "Prove TL normal forms are a basis"; PR waits on the owner's card.
