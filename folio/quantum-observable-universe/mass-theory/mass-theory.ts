@@ -270,10 +270,8 @@ export default chapter({
       blocks: [
         "mass-algebraic-bifiltration-adelic-intro",
         "lusztig-vs-hermitian-bar",
-        "lusztig-vs-hermitian-bar-significance",
         "lusztig-vs-hermitian-bar-proof",
         "q-zero-complex-extension",
-        "q-zero-complex-extension-significance",
         "q-zero-complex-extension-proof",
         "cellular-depth-filtration",
         "cellular-depth-filtration-proof",
