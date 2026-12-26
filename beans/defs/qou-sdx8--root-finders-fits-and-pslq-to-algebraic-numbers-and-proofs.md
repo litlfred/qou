@@ -24,3 +24,5 @@ Measured on main 63191e01e9: 381 python files, rootfind 479, fit 165, identify 1
 
 ## 2026-12-26 claim: the remainder after the 8 slices
 Claimed by thread "Prove the n = 2 Koszul dual ranks" (coordinator pick). Measured on main 4a695cb33f: 23 python files left, rootfind 6, fit 4, identify 21 (a_operator, alpha PSLQ, audits/chunk_s_li3_zeta5, habiro, meson, probes, qbeta). Plan: exact roots where the polynomial is explicit, exact normal equations for fits, prove or label each PSLQ identification, exclusions with reasons otherwise. One PR, values checked unchanged.
+
+- 2026-12-26 11:54Z owner tap "Admit them, open PR": PR litlfred/qou#19808 lists the last 23 files with per-file reasons; rootfind/fit/identify clusters at zero. Close this bean when it merges.
