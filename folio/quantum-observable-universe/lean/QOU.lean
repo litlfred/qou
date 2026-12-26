@@ -2475,6 +2475,7 @@ import QOU.Core.EdgeShareTraceAlgebra
 import QOU.Core.EdgeShareUncappedCapped
 import QOU.Core.EdgeShift
 import QOU.Core.EdgeWedge
+import QOU.Core.EigenphaseCarrierClassicalLimit
 import QOU.Core.EisensteinShape
 import QOU.Core.Elaboration
 import QOU.Core.ElectricalFoldingRebound
