@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/oq-su2-q-laplacian-eigenbasis",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/oq-su2-q-laplacian-eigenbasis"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b691d52240b3",
+          "ts": "36b1dec3a936",
+          "lean": "283cd88ba07c",
+          "lean_statement": "18d8c5274132"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `q_ns_component_lap` (`lap_mono_zeta_pow`, `cdiag_injective`, `lap_compPoly`, `compPoly_span`), `q_ns_component_lap_quadrants` (`lap_ag_zeta_pow`, `lap_db_zeta_pow`, `lap_dg_zeta_pow`), `q_ns_component_haar_biorth` (`haar_lap_transpose`), `q_ns_peter_weyl_haar_complete` (`lap_peterWeylVec`, `torus_peterWeylVec`, `haarState_peterWeylVec_eq_zero_of_ne_dual`, `haarState_peterWeylVec_dual_ne_zero`, `peterWeylBasis`, `peterWeylBasis_repr_apply`), `q_ns_block_pairing_nondegenerate`, `q_ns_block_self_adjoint` (`lap_block_self_adjoint`, `blockPoly_orthogonal`, `blockPoly_norm_ne_zero`, the last sentence)."
+      }
+    ]
+  }
+}
