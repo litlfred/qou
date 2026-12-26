@@ -183,8 +183,22 @@ theorem foldr_eq_sum {α : Type*} (f : α → ℕ) (l : List α) :
   | nil => rfl
   | cons a l ih => rw [List.foldr_cons, ih]; exact (Fin.sum_univ_succ (fun i => f ((a :: l).get i))).symm
 
-/-- **The charge of the flux field is at most `-2`.** -/
-theorem charge_le : (wilsonKernel V 2 (3 / 2)).charge Real.sign u ≤ -2 := by
+omit hu [FiniteDimensional ℂ V] in
+/-- A dominant family can be indexed by `Fin n`. -/
+theorem reindex {ι : Type*} [Fintype ι] {n : ℕ} (A : Field V 2 →ₗ[ℂ] Field V 2) (w : ι → Field V 2)
+    (hn : Fintype.card ι = n)
+    (h : ∀ a, ∑ c, ‖inner ℂ (w a) (A (w c))‖ < 2 * (inner ℂ (w a) (A (w a))).re) :
+    ∃ w : Fin n → Field V 2, ∀ a,
+      ∑ c, ‖inner ℂ (w a) (A (w c))‖ < 2 * (inner ℂ (w a) (A (w a))).re := by
+  let f : Fin n ≃ ι := (Fintype.equivFinOfCardEq hn).symm
+  refine ⟨w ∘ f, fun a => ?_⟩
+  have h1 := h (f a)
+  rwa [← f.sum_comp] at h1
+
+/-- **A strictly diagonally dominant family of `98` fields for the flux field.** -/
+theorem exists_dominant : ∃ w : Fin 98 → Field V 2, ∀ a,
+    ∑ c, ‖inner ℂ (w a) ((wilsonKernel V 2 (3 / 2)).op u (w c))‖ <
+      2 * (inner ℂ (w a) ((wilsonKernel V 2 (3 / 2)).op u (w a))).re := by
   let ι := Σ k : Fin 3, Fin (tab k).length
   let w : ι → Field V 2 := fun a => vecField b a.1 ((tab a.1).get a.2).1
   have hr : ∀ a : ι, (∀ p ∈ ((tab a.1).get a.2).1, p.1 < 64) ∧ ∀ i, i < 64 →
@@ -199,8 +213,8 @@ theorem charge_le : (wilsonKernel V 2 (3 / 2)).charge Real.sign u ≤ -2 := by
       rw [op_vecField hu hi _ _ (hr c).1, (hr c).2 i hi]
   have hcard : Fintype.card ι = 98 := by
     rw [Fintype.card_sigma, Fin.sum_univ_three]; simp only [Fintype.card_fin]; rfl
-  have h3 : finrank ℂ V = 3 := by simpa using finrank_eq_card_basis b.toBasis
-  have h := SpectralAsymmetry.asym_sign_le ((wilsonKernel V 2 (3 / 2)).isSymmetric u) w fun a => by
+  have h : ∀ a, ∑ c, ‖inner ℂ (w a) ((wilsonKernel V 2 (3 / 2)).op u (w c))‖ <
+      2 * (inner ℂ (w a) ((wilsonKernel V 2 (3 / 2)).op u (w a))).re := fun a => by
     simp only [hG]
     obtain ⟨k, a⟩ := a
     rw [Fintype.sum_sigma, sum_eq_single k (fun k' _ hk => sum_eq_zero fun c _ => by
@@ -219,8 +233,22 @@ theorem charge_le : (wilsonKernel V 2 (3 / 2)).charge Real.sign u ≤ -2 := by
           rw [norm_div, Complex.norm_ofNat]
           exact div_le_div_of_nonneg_right (norm_toC_le _) (by norm_num)
       _ < _ := by rw [← sum_div, ← Nat.cast_sum]; linarith
-  refine h.trans (le_of_eq ?_)
-  rw [finrank_field, h3, hcard]
+  exact reindex _ w hcard h
+
+omit hu in
+/-- Such a family forces the charge to be at most `-2`, for any links. -/
+theorem charge_le_of_dominant (h3 : finrank ℂ V = 3) {w : Fin 98 → Field V 2} (hw : ∀ a,
+    ∑ c, ‖inner ℂ (w a) ((wilsonKernel V 2 (3 / 2)).op u (w c))‖ <
+      2 * (inner ℂ (w a) ((wilsonKernel V 2 (3 / 2)).op u (w a))).re) :
+    (wilsonKernel V 2 (3 / 2)).charge Real.sign u ≤ -2 := by
+  refine (SpectralAsymmetry.asym_sign_le ((wilsonKernel V 2 (3 / 2)).isSymmetric u) w hw).trans
+    (le_of_eq ?_)
+  rw [finrank_field, h3, Fintype.card_fin]
   norm_num
+
+/-- **The charge of the flux field is at most `-2`.** -/
+theorem charge_le : (wilsonKernel V 2 (3 / 2)).charge Real.sign u ≤ -2 := by
+  obtain ⟨w, hw⟩ := exists_dominant hu
+  exact charge_le_of_dominant (by simpa using finrank_eq_card_basis b.toBasis) hw
 
 end QOU.StandardModel.FluxFieldCharge

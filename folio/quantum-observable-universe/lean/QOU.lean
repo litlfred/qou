@@ -5482,6 +5482,7 @@ import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeakRunningAndTauLifetimeBridge
+import QOU.StandardModel.WeightAxisExchange
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
 import QOU.StandardModel.WeinbergExponentStep
 import QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio
@@ -5491,6 +5492,7 @@ import QOU.StandardModel.WeinbergRotationAndTreeLevelGIM
 import QOU.StandardModel.WeinbergSumRulesAndDGMLYPionSplittingBridge
 import QOU.StandardModel.WeinbergTable37cRgAndGoldstoneOrbit
 import QOU.StandardModel.WeinbergTomozawaPiNAndPiPiScatteringBridge
+import QOU.StandardModel.WilsonAxisExchange
 import QOU.StandardModel.WittenVenezianoU1AAndTopologicalSusceptibilityBridge
 import QOU.StandardModel.WritheChargeLeavesNoHypercharge
 import QOU.StandardModel.WritheIndependenceCriterion
@@ -6742,6 +6744,7 @@ import QOU.Transcendental.Confinement.LinkKernelLimit
 import QOU.Transcendental.Confinement.MostowRigidityReal
 import QOU.Transcendental.Confinement.OperatorPositiveTrace
 import QOU.Transcendental.Confinement.PhaseBoundariesFinite
+import QOU.Transcendental.Confinement.RelabelMeanZero
 import QOU.Transcendental.Confinement.SU3FluxFieldCharge
 import QOU.Transcendental.Confinement.SU3OverlapSusceptibility
 import QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal
@@ -6767,6 +6770,8 @@ import QOU.Transcendental.Confinement.SU3Clustering
 import QOU.Transcendental.Confinement.SU3GibbsState
 import QOU.Transcendental.Confinement.SU3InfiniteVolume
 import QOU.Transcendental.Confinement.SU3InfiniteVolumeAreaLaw
+import QOU.Transcendental.Confinement.SU3OverlapMeanZero
+import QOU.Transcendental.Confinement.SU3OverlapSecondMoment
 import QOU.Transcendental.Confinement.SU3Susceptibility
 import QOU.Transcendental.Confinement.SU3SusceptibilityExact
 import QOU.Transcendental.Confinement.SU3SusceptibilityUpper
@@ -6775,6 +6780,7 @@ import QOU.Transcendental.Confinement.SU3UnitaryDesign
 import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
 import QOU.Transcendental.Confinement.SU3WilsonAreaLawExplicit
 import QOU.Transcendental.Confinement.SU3WilsonRatio
+import QOU.Transcendental.Confinement.SecondMomentPositive
 import QOU.Transcendental.Confinement.TorusChargeExact
 import QOU.Transcendental.Confinement.TorusChargeMean
 import QOU.Transcendental.Confinement.WeakChiralityRootLabelReal
