@@ -27,9 +27,9 @@ commutative ring `R`, and are `Module.End`s:
 where `B = hashimoto`, `J = flip`, `A = adj`, `D = deg`, whenever `c` is a non-zero-divisor; this
 always holds in `R[u]` (`ihara_bass_polynomial`). The proof also gives
 `det(1 − uJ) · det(1 + uJ) = c^|E|`. When the reversal has no fixed points, `det(1 + uJ)` is
-`c^{|E|/2}` (one factor `1 − u²` per undirected edge), which turns the identity into Bass's form
-`Z(u)⁻¹ = (1 − u²)^{|E|/2 − |V|} det(1 − uA + u²(D − 1))`; that last evaluation is not formalised
-here.
+`c^{|E|/2}`, one factor `1 − u²` per undirected edge (`det_one_add_smul_flip`), which gives Bass's
+form `c^|V| det(1 − uB) = c^{|E|/2} det(c − uA + u²D)` (`ihara_bass_free`), i.e.
+`Z(u)⁻¹ = (1 − u²)^{|E|/2 − |V|} det(1 − uA + u²(D − 1))` once `c` may be inverted.
 
 ## Proof
 
@@ -176,6 +176,48 @@ theorem ihara_bass (u : R) (hc : IsRegular (1 - u ^ 2)) :
   linear_combination (c ^ Fintype.card V) * hlhs + hWA -
     LinearMap.det (c • (1 : Module.End R (V → R)) - u • G.adj R + u ^ 2 • G.deg R) * hdet3
 
+omit [Fintype V] [DecidableEq V] in
+/-- When the reversal has no fixed points, `det(1 + u J) = (1 − u²)^(|E|/2)`, and `|E|` is even:
+there is one factor `1 − u²` for each undirected edge. -/
+theorem det_one_add_smul_flip (hfix : ∀ e, G.rev e ≠ e) (u : R) :
+    2 * (Fintype.card E / 2) = Fintype.card E ∧
+      LinearMap.det (1 + u • G.flip R) = (1 - u ^ 2) ^ (Fintype.card E / 2) := by
+  classical
+  let idx : E → ℕ := fun e => (Fintype.equivFin E e : ℕ)
+  have hidx : ∀ e e', idx e = idx e' → e = e' := fun e e' h =>
+    (Fintype.equivFin E).injective (Fin.ext h)
+  let O := {e : E // idx e < idx (G.rev e)}
+  have hlt : ∀ e, ¬ idx e < idx (G.rev e) → idx (G.rev e) < idx (G.rev (G.rev e)) := by
+    intro e he
+    rw [G.rev_rev]
+    rcases lt_or_eq_of_le (not_lt.mp he) with h | h
+    · exact h
+    · exact absurd (hidx _ _ h) (hfix e)
+  let σ : O ⊕ O ≃ E :=
+    { toFun := Sum.elim (fun o => o.1) (fun o => G.rev o.1)
+      invFun := fun e => if h : idx e < idx (G.rev e) then Sum.inl ⟨e, h⟩
+        else Sum.inr ⟨G.rev e, hlt e h⟩
+      left_inv := by
+        rintro (⟨e, he⟩ | ⟨e, he⟩)
+        · simp [he]
+        · have : ¬ idx (G.rev e) < idx e := not_lt.mpr he.le
+          simp [this, G.rev_rev]
+      right_inv := by
+        intro e
+        by_cases h : idx e < idx (G.rev e)
+        · simp [h]
+        · simp [h, G.rev_rev] }
+  have hσ : ∀ x, G.rev (σ x) = σ x.swap := by
+    rintro (⟨e, he⟩ | ⟨e, he⟩)
+    · rfl
+    · exact G.rev_rev e
+  have hcard : Fintype.card E = 2 * Fintype.card O := by
+    rw [← Fintype.card_congr σ, Fintype.card_sum, two_mul]
+  have hhalf : Fintype.card E / 2 = Fintype.card O := by omega
+  refine ⟨by omega, ?_⟩
+  rw [hhalf]
+  exact det_one_add_smul_funLeft_swap u G.rev σ hσ
+
 omit [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] in
 /-- `1 − X²` is a non-zero-divisor in `R[X]` for every commutative ring `R`: up to the unit `−1`
 it is the monic `X² − 1`. -/
@@ -197,6 +239,18 @@ theorem ihara_bass_polynomial :
           (Polynomial.X : Polynomial R) • G.adj (Polynomial R) +
           (Polynomial.X ^ 2 : Polynomial R) • G.deg (Polynomial R)) :=
   G.ihara_bass Polynomial.X isRegular_one_sub_X_sq
+
+/-- **Ihara–Bass, Bass's form**, in `R[u]`: for a graph whose reversal has no fixed points,
+`(1 − u²)^|V| det(1 − uB) = (1 − u²)^(|E|/2) det((1 − u²) − uA + u²D)`. -/
+theorem ihara_bass_free (hfix : ∀ e, G.rev e ≠ e) :
+    (1 - Polynomial.X ^ 2 : Polynomial R) ^ Fintype.card V *
+        LinearMap.det (1 - (Polynomial.X : Polynomial R) • G.hashimoto (Polynomial R)) =
+      (1 - Polynomial.X ^ 2 : Polynomial R) ^ (Fintype.card E / 2) *
+        LinearMap.det ((1 - Polynomial.X ^ 2 : Polynomial R) •
+            (1 : Module.End (Polynomial R) (V → Polynomial R)) -
+          (Polynomial.X : Polynomial R) • G.adj (Polynomial R) +
+          (Polynomial.X ^ 2 : Polynomial R) • G.deg (Polynomial R)) := by
+  rw [G.ihara_bass_polynomial, (G.det_one_add_smul_flip hfix Polynomial.X).2]
 
 end Graph
 

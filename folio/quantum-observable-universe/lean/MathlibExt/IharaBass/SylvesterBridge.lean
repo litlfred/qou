@@ -38,4 +38,27 @@ theorem det_smul_one (c : R) :
   rw [← LinearMap.det_toMatrix', map_smul, LinearMap.toMatrix'_one, Matrix.det_smul,
     Matrix.det_one, mul_one]
 
+/-- An involution that swaps the two halves of `O ⊕ O` (transported to `E` by `σ`) has
+`det(1 + u J) = (1 − u²)^|O|`: in the split basis `1 + uJ` is the block map `[[1, u], [u, 1]]`,
+the product of a unipotent lower block map and the upper block map `[[1, u], [0, 1 − u²]]`. -/
+theorem det_one_add_smul_funLeft_swap {O E : Type*} [Fintype O] [DecidableEq O] [Fintype E]
+    [DecidableEq E] (u : R) (rev : E → E) (σ : O ⊕ O ≃ E) (h : ∀ x, rev (σ x) = σ x.swap) :
+    LinearMap.det (1 + u • LinearMap.funLeft R R rev : Module.End R (E → R)) =
+      (1 - u ^ 2) ^ Fintype.card O := by
+  rw [← LinearMap.det_toMatrix', ← Matrix.det_reindex_self σ.symm]
+  have hM : Matrix.reindex σ.symm σ.symm
+      (LinearMap.toMatrix' (1 + u • LinearMap.funLeft R R rev : Module.End R (E → R))) =
+      Matrix.fromBlocks 1 0 (u • 1) 1 * Matrix.fromBlocks 1 (u • 1) 0 ((1 - u ^ 2) • 1) := by
+    rw [Matrix.fromBlocks_multiply]
+    ext a b
+    simp only [Matrix.reindex_apply, Equiv.symm_symm, Matrix.submatrix_apply,
+      LinearMap.toMatrix'_apply, LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply,
+      LinearMap.funLeft_apply, Pi.add_apply, Pi.smul_apply, h, smul_eq_mul]
+    rcases a with a | a <;> rcases b with b | b <;>
+      simp [Matrix.one_apply, σ.injective.eq_iff] <;>
+      split_ifs <;> ring
+  rw [hM, Matrix.det_mul, Matrix.det_fromBlocks_zero₁₂, Matrix.det_fromBlocks_zero₂₁,
+    Matrix.det_smul, Matrix.det_one]
+  simp
+
 end IharaBass
