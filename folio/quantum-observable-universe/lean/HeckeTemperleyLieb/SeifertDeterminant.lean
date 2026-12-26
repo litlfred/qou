@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.JonesArf
 import HeckeTemperleyLieb.BurauConway
 import Mathlib.Algebra.Polynomial.Laurent
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Alexander polynomial of a closed braid from its Seifert form
 
@@ -174,8 +177,14 @@ variable {m n : ℕ} (s : Rˣ) (col : Fin n → Fin m) (neg : Fin n → Bool)
 /-- The operator of an array of coefficients. -/
 def arrayMap {X Y : Type*} [Fintype Y] (a : X → Y → R) : Sp R Y →ₗ[R] Sp R X where
   toFun f := fun x => ∑ y, a x y * f y
-  map_add' f g := by funext x; simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
-  map_smul' c f := by ext x; simp [Finset.mul_sum, mul_left_comm]
+  map_add' f g := by
+    funext x
+    show ∑ y, a x y * (f y + g y) = (∑ y, a x y * f y) + ∑ y, a x y * g y
+    simp only [mul_add, Finset.sum_add_distrib]
+  map_smul' c f := by
+    funext x
+    show ∑ y, a x y * (c * f y) = c * ∑ y, a x y * f y
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by ring
 
 theorem arrayMap_apply {X Y : Type*} [Fintype Y] (a : X → Y → R) (f : Sp R Y) (x : X) : arrayMap a f x = ∑ y, a x y * f y := rfl
 
@@ -190,8 +199,15 @@ theorem bandMap_apply (x : Sp R (Fin m)) (j : Fin n) : bandMap col R x j = x (co
 /-- The transpose of `C`: the sums over the letters `σ_i^{±1}`. -/
 def bandSum (R : Type*) [CommRing R] : Sp R (Fin n) →ₗ[R] Sp R (Fin m) where
   toFun y := fun i => ∑ j, if col j = i then y j else 0
-  map_add' f g := by ext i; simp only [Sp.add_apply, ← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun _ _ => by split_ifs <;> simp
-  map_smul' c f := by ext i; simp [Finset.mul_sum]
+  map_add' f g := by
+    funext i
+    show (∑ j, if col j = i then f j + g j else 0) =
+      (∑ j, if col j = i then f j else 0) + ∑ j, if col j = i then g j else 0
+    rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun _ _ => by split_ifs <;> simp
+  map_smul' c f := by
+    funext i
+    show (∑ j, if col j = i then c * f j else 0) = c * ∑ j, if col j = i then f j else 0
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by split_ifs <;> simp
 
 theorem bandSum_apply (y : Sp R (Fin n)) (i : Fin m) : bandSum col R y i = ∑ j, if col j = i then y j else 0 := rfl
 
@@ -256,15 +272,15 @@ theorem exists_elim {n : ℕ} : ∀ (col : Fin n → Fin m) (neg : Fin n → Boo
     let S' : Sp R (Fin m) →ₗ[R] Sp R (Fin (n + 1)) :=
       { toFun f := Fin.cons (α := fun _ => R) (d * triFun s (col 0) (ρ f)) (S f)
         map_add' f g := by
-          ext j
+          refine Sp.ext fun j => ?_
           induction j using Fin.cases with
-          | zero => simp [mul_add]
-          | succ j => simp
+          | zero => erw [Sp.add_apply]; simp [mul_add]
+          | succ j => show S (f + g) j = S f j + S g j; rw [map_add]; rfl
         map_smul' c f := by
-          ext j
+          refine Sp.ext fun j => ?_
           induction j using Fin.cases with
-          | zero => simp [mul_left_comm]
-          | succ j => simp }
+          | zero => erw [Sp.smul_apply]; simp [mul_left_comm]
+          | succ j => show S (c • f) j = c * S f j; rw [map_smul]; rfl }
     have s0 : ∀ f, S' f 0 = d * triFun s (col 0) (ρ f) := fun f => rfl
     have s1 : ∀ f j, S' f (Fin.succ j) = S f j := fun f j => rfl
     have h1' : ∀ f j, ∑ k, upCoeff s (Fin.tail col) (Fin.tail neg) j k * S f k = triFun s (col j.succ) f := fun f j =>
@@ -453,7 +469,8 @@ theorem IsConway.map (hD : IsConway s D) {S : Type*} [CommRing S] (φ : R →+* 
     IsConway (Units.map φ.toMonoidHom s) (fun c => φ (D c)) where
   skein m β γ i := by
     have := congrArg φ (hD.skein m β γ i)
-    simpa only [map_sub, _root_.map_mul, ← _root_.map_inv, Units.coe_map] using this
+    simp only [map_sub, _root_.map_mul, ← _root_.map_inv, Units.coe_map] at this ⊢
+    exact this
   unknot := by rw [hD.unknot, map_one]
   stab m b := by rw [hD.stab, map_zero]
 
