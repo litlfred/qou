@@ -140,7 +140,8 @@ theorem chi_block_antipode_pairing (q : ℝ) (hq : 0 < q) :
     chi_block_111 q = q⁻¹ ^ 4 * chi_block_3 q := by
   unfold chi_block_111 chi_block_3
   have hq_ne : q ≠ 0 := ne_of_gt hq
-  field_simp [hq_ne]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- **Theorem (q²−1 factor in all three blocks).** Every per-block
 character $\chi_\lambda(\Delta_{T_\beta})$ factors as $(q^2 - 1)$
@@ -172,14 +173,16 @@ theorem chi_blocks_have_q2_minus_1_factor (q : ℝ) (hq : 0 < q) :
     ?_, ?_, ?_⟩
   · unfold chi_block_3
     have hq_ne : q ≠ 0 := ne_of_gt hq
-    field_simp [hq_ne]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   · unfold chi_block_21
     have hq_ne : q ≠ 0 := ne_of_gt hq
-    field_simp [hq_ne]
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   · unfold chi_block_111
     have hq_ne : q ≠ 0 := ne_of_gt hq
-    field_simp [hq_ne]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
 
 /-! ## Extensions (added after the per-block χ_λ theorems above)
 
@@ -513,7 +516,9 @@ theorem chi_block_21_canonical_has_q2_minus_1_factor (q : ℝ) (hq : q ≠ 0) :
     chi_block_21_canonical q = (q^2 - 1) *
       ((2*q^16 - 5*q^14 + 7*q^12 - 10*q^10 + 10*q^8 - 10*q^6
          + 7*q^4 - 5*q^2 + 2) / (4 * q^9)) := by
-  unfold chi_block_21_canonical chi_block_21_P; field_simp; ring
+  unfold chi_block_21_canonical chi_block_21_P
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- **The exact relation between the two frames**: canonical $\cdot\,q^6 =
 -P(q)\cdot$ published. With `chi_block_21_P_at_one` this is the whole content of

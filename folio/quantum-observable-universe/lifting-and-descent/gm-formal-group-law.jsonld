@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gm-formal-group-law",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gm-formal-group-law",
+  "kind": "proposition",
+  "title": "The multiplicative formal group law and its points",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-aether-parameter-formal-group"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gm-formal-group-law"
+  ],
+  "tags": [
+    "formal-group",
+    "multiplicative-group",
+    "power-series"
+  ],
+  "leanRef": "qou:FormalGroups.multiplicativePt_iso",
+  "text": "gm-formal-group-law.md",
+  "provenance": "authored"
+}

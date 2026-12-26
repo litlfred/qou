@@ -19,7 +19,7 @@ with black-hole thermodynamics, EHT shadows, GW150914 ringdown, and PBH evaporat
    - Exact Smarr / First-Law identity `2 T_H S_BH = M`, area-entropy equivalence
      `A / (4 ell_P^2) = 4 pi (M / M_Pl)^2`, QOU horizon cell count `N_cells = 4 S_BH / S_cell`,
      Hawking negative heat capacity `M_1 < M_2 -> T_H(M_2) < T_H(M_1)`, Hawking binary-merger
-     area increase `S_1 + S_2 < S_f` (including GW150914), and cubic evaporation scaling `tau ∝ M^3`.
+     area increase `S_1 + S_2 < S_f`, and cubic evaporation scaling `tau ∝ M^3`.
 2. **Schwarzschild Photon Sphere, Shadow & Eikonal / Kerr Quasi-Normal Modes:**
    - Exact photon-sphere & critical impact parameter identities `2 r_ph = 3 r_s`, `4 b_c^2 = 27 r_s^2`,
      capture-to-horizon ratio `16 sigma_abs = 27 A_hor > 16 A_hor`, exact eikonal quality factor
@@ -29,7 +29,7 @@ with black-hole thermodynamics, EHT shadows, GW150914 ringdown, and PBH evaporat
    - Exact cleared-denominator curvature-shift difference from `#19014`
      `6 (H + 2) (d_BM - d_HS) = H (6 H^2 + 29 H + 36)`, strict universal ordering
      `0 < d_HS * eps < d_BM * eps < 7 * d_HS * eps` across every astrophysical-to-Planckian
-     horizon scale `eps = (ell_P / r_s)^2 > 0`, and concrete rational `q_0` certificate (`6.908×`).
+     horizon scale `eps = (ell_P / r_s)^2 > 0`.
 
 Paired with the 105/85-dps `flint.arb` + SymPy producer & witness:
 - `computations/standard_model/black_hole_thermo_qnm_and_n28_ringdown_bridge_probe.py`
@@ -143,20 +143,6 @@ theorem n28_ringdown_curvature_shift_exact_difference
 
 end CommRingIdentities
 
-/-- **Theorem 10 (Concrete Rational Certificate for GW150914 Area Increase, QOU Cell Density & `N28` `6.908×` Ratio):**
-Proves purely over `ℚ`:
-1. GW150914 Hawking area bound: `36^2 + 29^2 = 2137 < 3844 = 62^2`.
-2. QOU cell count per nat of BH entropy at `q_0 = 110997858/100000000`: `452 < 4 q_0^3 / (q_0 - 1)^2 < 453`.
-3. `N28` BM-to-HS ringdown shift ratio at `H_0 = 437062/10000000`: `69/10 * d_HS < d_BM < 7 * d_HS`. -/
-theorem wave14_gw150914_and_n28_rational_certificate :
-    ((36 : ℚ) ^ 2 + 29 ^ 2 < 62 ^ 2)
-    ∧ (452 < 4 * ((110997858 : ℚ) / 100000000) ^ 3 / (((110997858 : ℚ) / 100000000) - 1) ^ 2
-       ∧ 4 * ((110997858 : ℚ) / 100000000) ^ 3 / (((110997858 : ℚ) / 100000000) - 1) ^ 2 < 453)
-    ∧ ((69 : ℚ) / 10 * (((437062 : ℚ) / 10000000) * (3 + 2 * ((437062 : ℚ) / 10000000)) / 6)
-       < ((437062 : ℚ) / 10000000) * (4 * ((437062 : ℚ) / 10000000) ^ 2
-          + 18 * ((437062 : ℚ) / 10000000) + 21) / (3 * (((437062 : ℚ) / 10000000) + 2))) := by
-  refine ⟨?_, ⟨?_, ?_⟩, ?_⟩ <;> norm_num
-
 section OrderedRingTheorems
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -267,7 +253,7 @@ theorem eikonal_qnm_quality_factor_monotonicity
 /-- **Theorem 16 (Exact `N28` HS-vs-BM Ringdown Shift Bracket `0 < d_HS * eps < d_BM * eps < 7 * d_HS * eps`):**
 For EVERY `H > 0` and EVERY horizon curvature scale `eps = (ell_P / r_s)^2 > 0`, the `#19014` BM
 ringdown shift strictly exceeds the HS shift while remaining strictly below `7×` the HS shift
-(approaching `7×` in the small-`H` limit and `6.908×` at proton-pinned `q_0`). -/
+(approaching `7×` in the small-`H` limit). -/
 theorem n28_ringdown_bm_strictly_between_1x_and_7x_hs
     (H d_HS d_BM eps : K)
     (hH : 0 < H) (heps : 0 < eps)

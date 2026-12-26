@@ -3,7 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowTermModel
-import QOU.Transcendental.BraidKnotOctonion.KashaevWindowModelSum
+import QOU.Transcendental.BraidKnotOctonion.KashaevWindowModelSumScaled
 
 /-!
 # The Kashaev window sum to order `1/N`
@@ -16,7 +16,8 @@ and on a window `[k₀ − W, k₀ + W]` where each term satisfies the saddle ex
      ≤ A·( ∑_window e^{−a d_k²}·b_k + (window model error) )`,
 
 where `b_k = 2e·E_b(k) + (2/9)|R₁+R₂|³ + |R₁||R₂| + R₂²/2` at `d_k` (`abs_kashaevProd_sub_model_term_le`)
-and the window model error is the right side of `abs_window_model_sum_sub_le`. Since
+and the window model error is the right side of `abs_window_model_sum_sub_le_scaled` (Euler–Maclaurin
+constant `fourOneD4Const ε = O(ε²)`). Since
 `√(π/a) = 3^{−1/4}√N`, `A·√(π/a) = 3^{−1/4} N^{3/2} e^{N·Vol/2π}` is the leading term and
 `(11√3/108)·π/N` is `ω₁/N`.
 
@@ -32,14 +33,10 @@ noncomputable def fourOneTermErr (ε d Eb : ℝ) : ℝ :=
   Real.exp 1 * (2 * Eb) + 2 / 9 * |fourOneR1 ε d + fourOneR2 ε d| ^ 3
     + |fourOneR1 ε d| * |fourOneR2 ε d| + fourOneR2 ε d ^ 2 / 2
 
-/-- The window model error of `abs_window_model_sum_sub_le`. -/
+/-- The window model error of `abs_window_model_sum_sub_le_scaled`. -/
 noncomputable def fourOneWindowModelErr (ε c : ℝ) (k₀ W : ℕ) : ℝ :=
-  ((2 * W : ℕ) : ℝ)
-      * gaussUnifConst (Real.sqrt 3 * ε) (gaussDIter (Real.sqrt 3 * ε) (fourOneModelPoly ε) 4)
-      / 720
-    + (gaussHalfConst (Real.sqrt 3 * ε) (fourOneModelPoly ε) / 2
-        + gaussHalfConst (Real.sqrt 3 * ε)
-            (gaussDIter (Real.sqrt 3 * ε) (fourOneModelPoly ε) 1) / 12)
+  ((2 * W : ℕ) : ℝ) * fourOneD4Const ε / 720
+    + (fourOneM0 ε / 2 + fourOneM1 ε / 12)
       * (Real.exp (-(Real.sqrt 3 * ε) * (((k₀ - W : ℕ) : ℝ) - c) ^ 2 / 2)
         + Real.exp (-(Real.sqrt 3 * ε) * (((k₀ - W : ℕ) : ℝ) - c + (2 * W : ℕ)) ^ 2 / 2))
     + ∑ i ∈ Finset.range 7, |fourOneModelCoeff ε i|
@@ -84,7 +81,7 @@ theorem abs_window_kashaev_sub_oneOverN_le {N k₀ W : ℕ} (hN : 4 ≤ N) (hW :
     rw [hA, hg]
     calc _ ≤ _ := h
       _ = _ := by ring
-  have hsum := abs_window_model_sum_sub_le (c := 5 * N / 6) hε hW hα hβ
+  have hsum := abs_window_model_sum_sub_le_scaled (c := 5 * N / 6) hε hW hα hβ
   have hsplit : (∑ k ∈ Finset.Icc (k₀ - W) (k₀ + W), kashaevProd N k)
         - A * (Real.sqrt (π / (Real.sqrt 3 * (π / N))) * (1 + 11 * Real.sqrt 3 / 108 * (π / N)))
       = (∑ k ∈ Finset.Icc (k₀ - W) (k₀ + W), (kashaevProd N k - A * g k))

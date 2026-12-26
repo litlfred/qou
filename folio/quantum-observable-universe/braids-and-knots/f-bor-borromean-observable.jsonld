@@ -17,10 +17,6 @@
     "papers/quantum-observable-universe/blocks/prop-borromean-markov-trace-closed-form",
     "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge"
   ],
-  "cites": [
-    "references/chlouveraki2016-hdr",
-    "references/wenzl1988c"
-  ],
   "tags": [
     "borromean",
     "categorical-observable",

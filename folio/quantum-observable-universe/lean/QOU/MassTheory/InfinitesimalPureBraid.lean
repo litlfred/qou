@@ -309,12 +309,15 @@ theorem arnold {a b c : Fin n} (hab : z a ≠ z b) (hac : z a ≠ z c) (hbc : z 
     (omegaAt z u a b * omegaAt z v a c - omegaAt z v a b * omegaAt z u a c)
       - (omegaAt z u a b * omegaAt z v b c - omegaAt z v a b * omegaAt z u b c)
       + (omegaAt z u a c * omegaAt z v b c - omegaAt z v a c * omegaAt z u b c) = 0 := by
-  have h1 : z a - z b ≠ 0 := sub_ne_zero.2 hab
-  have h2 : z a - z c ≠ 0 := sub_ne_zero.2 hac
-  have h3 : z b - z c ≠ 0 := sub_ne_zero.2 hbc
+  have e1 : (z a - z b) * (z a - z b)⁻¹ = 1 := mul_inv_cancel₀ (sub_ne_zero.2 hab)
+  have e2 : (z a - z c) * (z a - z c)⁻¹ = 1 := mul_inv_cancel₀ (sub_ne_zero.2 hac)
+  have e3 : (z b - z c) * (z b - z c)⁻¹ = 1 := mul_inv_cancel₀ (sub_ne_zero.2 hbc)
   unfold omegaAt
-  field_simp
-  ring
+  simp only [div_eq_mul_inv]
+  generalize (z a - z b)⁻¹ = pab at e1 ⊢
+  generalize (z a - z c)⁻¹ = r at e2 ⊢
+  generalize (z b - z c)⁻¹ = s at e3 ⊢
+  linear_combination (-r*s*u a*v b + r*s*u a*v c + r*s*u b*v a - r*s*u b*v c - r*s*u c*v a + r*s*u c*v b) * e1 + (pab*s*u a*v b - pab*s*u a*v c - pab*s*u b*v a + pab*s*u b*v c + pab*s*u c*v a - pab*s*u c*v b) * e2 + (-pab*r*u a*v b + pab*r*u a*v c + pab*r*u b*v a - pab*r*u b*v c - pab*r*u c*v a + pab*r*u c*v b) * e3
 
 /-- The `S₃`-orbit of a triple summand: the three-point curvature. -/
 def orbit (a b c : Fin n) : A :=
@@ -522,10 +525,11 @@ theorem pole_two {a b s₁ s₂ s₃ : k} {K₀ K₁ K₂ : A} (hab : a ≠ b) (
     have hb : b - s ≠ 0 := sub_ne_zero.2 (Ne.symm hsb)
     have := congrArg (fun x => ((a - s) * (b - s)) • x) e
     simp only [smul_add, smul_smul, smul_zero] at this
-    rw [← this]
-    congr 2
-    · field_simp
-    · field_simp
+    have c1 : (a - s) * (b - s) * (a - s)⁻¹ = b - s := by
+      linear_combination (b - s) * mul_inv_cancel₀ ha
+    have c2 : (a - s) * (b - s) * (b - s)⁻¹ = a - s := by
+      linear_combination (a - s) * mul_inv_cancel₀ hb
+    rwa [c1, c2] at this
   have q1 := q _ h1a h1b e1
   have q2 := q _ h2a h2b e2
   have q3 := q _ h3a h3b e3
@@ -613,10 +617,9 @@ theorem first_residue [CharZero k] [DecidableEq k] {M : Fin n → Fin n → A}
     rw [resid_update z him, resid_update z hjm, ← sub_eq_zero] at h
     have hαβ : (z i - s)⁻¹ * (z j - s)⁻¹ =
         (z j - z i)⁻¹ * (z i - s)⁻¹ - (z j - z i)⁻¹ * (z j - s)⁻¹ := by
-      have h1 : z i - s ≠ 0 := sub_ne_zero.2 (hne i)
-      have h2 : z j - s ≠ 0 := sub_ne_zero.2 (hne j)
-      have h3 : z j - z i ≠ 0 := sub_ne_zero.2 zij.symm
-      field_simp; ring
+      linear_combination (-((z j - z i)⁻¹ * (z j - s)⁻¹)) * mul_inv_cancel₀ (sub_ne_zero.2 (hne i))
+        + ((z j - z i)⁻¹ * (z i - s)⁻¹) * mul_inv_cancel₀ (sub_ne_zero.2 (hne j))
+        - ((z i - s)⁻¹ * (z j - s)⁻¹) * mul_inv_cancel₀ (sub_ne_zero.2 zij.symm)
     rw [← h]
     simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, smul_smul, smul_add, smul_sub,
       hαβ, mul_comm (z j - s)⁻¹ (z i - s)⁻¹]

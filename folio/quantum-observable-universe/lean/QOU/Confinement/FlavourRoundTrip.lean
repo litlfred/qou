@@ -60,16 +60,16 @@ theorem roundTrip_A :
     roundTrip Lu (s2 q) Ld (s2 q) = (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
   unfold roundTrip Lu Ld s2
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q ^ 2 + 1)⁻¹^2*(q^4 + 1)) * (mul_inv_cancel₀ hq)
 
 /-- Label A, returning through `σ₂⁻¹`: the same value. -/
 theorem roundTrip_A_inv :
     roundTrip Lu (s2 q) Ld (s2i q) = (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
   unfold roundTrip Lu Ld s2 s2i
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q ^ 2 + 1)⁻¹^2*(q^4 + 1)) * (mul_inv_cancel₀ hq)
 
 end A
 
@@ -84,8 +84,9 @@ theorem roundTrip_B :
       (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2 := by
   unfold roundTrip Ja Jb s3
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q ^ 4 + q ^ 2 + 1)⁻¹^2*(q^4 + 1)*(2*q^2 + q*q⁻¹
+      + 1)) * (mul_inv_cancel₀ hq)
 
 /-- Label B, returning through `σ₃⁻¹`: the same value. -/
 theorem roundTrip_B_inv :
@@ -93,8 +94,9 @@ theorem roundTrip_B_inv :
       (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2 := by
   unfold roundTrip Ja Jb s3 s3i
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q ^ 4 + q ^ 2 + 1)⁻¹^2*(q^4 + 1)*(2*q^2 + q*q⁻¹
+      + 1)) * (mul_inv_cancel₀ hq)
 
 /-- Label B through the strand-4 `γγ` vertex `V₁ = σ₂σ₃⁻¹` and back through
 `V₁⁻¹ = σ₃σ₂⁻¹`: the same value as through the bare letter. -/
@@ -103,8 +105,16 @@ theorem roundTrip_B_gg :
       (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2 := by
   unfold roundTrip Ja Jb s2 s3i s3 s2i
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(q ^ 4 + q ^ 2 + 1)⁻¹^2*(q^4 + 1)*(q^11*q⁻¹^3*(q ^ 2 + 1)⁻¹^2
+      + q^10*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^10*(q ^ 2 + 1)⁻¹^2 + 4*q^9*q⁻¹^3*(q ^ 2
+      + 1)⁻¹^2 - q^9*q⁻¹*(q ^ 2 + 1)⁻¹^2 + 3*q^8*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 + q^8*(q ^ 2 + 1)⁻¹^2
+      + 6*q^7*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹^3 + 4*q^7*q⁻¹*(q ^ 2 + 1)⁻¹^2 + 7*q^6*q⁻¹^2*(q ^ 2
+      + 1)⁻¹^2 - q^6*q⁻¹^2 + 4*q^5*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - 2*q^5*q⁻¹^3 - q^5*q⁻¹*(q ^ 2
+      + 1)⁻¹^2 - q^5*q⁻¹ - 2*q^4*q⁻¹^2 - q^4 - q^3*q⁻¹^3 + q^3*q⁻¹*(q ^ 2 + 1)⁻¹^2 - 2*q^3*q⁻¹
+      + 2*q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^2*q⁻¹^2 - 2*q^2 + q*q⁻¹^3*(q ^ 2
+      + 1)⁻¹^2 - q*q⁻¹ - 1)) * (mul_inv_cancel₀ hq) + (q^4*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹^2*(q^2
+      + 1)^2*(q^4 + 1)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ hn)
 
 end B
 

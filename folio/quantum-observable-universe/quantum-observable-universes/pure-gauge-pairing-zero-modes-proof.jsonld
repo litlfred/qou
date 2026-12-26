@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-pure-gauge-pairing-zero-modes",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pure-gauge-pairing-zero-modes",
+  "kind": "proof",
+  "title": "Proof: invariant directions, and the coevaluation killing the mate generators",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pure-gauge-pairing-zero-modes"
+  ],
+  "text": "pure-gauge-pairing-zero-modes-proof.md",
+  "provenance": "authored"
+}
