@@ -90,7 +90,7 @@ theorem exists_pow_mod_blind (hf : ClassFn f) (hc : OnClasses f)
   let F : B3 →* B3 ⧸ blind f := QuotientGroup.mk' (blind f)
   let G : B3 →* B3 ⧸ blind f := (zpowersHom _ (F σ0)).comp E
   have hs : F σ0 = F σ1 := by
-    have hv : F V = 1 := (QuotientGroup.eq_one_iff V).mpr (V_mem_blind f hc)
+    have hv : F V = 1 := (QuotientGroup.eq_one_iff V).mpr (V_mem_blind hf hc)
     simpa [V, mul_inv_eq_one] using hv
   have hFG : F = G := by
     refine PresentedGroup.ext fun x => ?_
@@ -108,7 +108,7 @@ theorem class_rule_expSum (hf : ClassFn f) (hc : OnClasses f)
     (E : B3 →* Multiplicative ℤ) (h0 : E σ0 = Multiplicative.ofAdd 1)
     (h1 : E σ1 = Multiplicative.ofAdd 1) {x y : B3} (h : E x = E y) : f x = f y := by
   have hq : (QuotientGroup.mk x : B3 ⧸ blind f) = QuotientGroup.mk y := by
-    rw [exists_pow_mod_blind f hc E h0 h1 x, exists_pow_mod_blind f hc E h0 h1 y, h]
+    rw [exists_pow_mod_blind hf hc E h0 h1 x, exists_pow_mod_blind hf hc E h0 h1 y, h]
   have hk := QuotientGroup.eq.mp hq x
   rw [mul_inv_cancel_left] at hk
   exact hk.symm
