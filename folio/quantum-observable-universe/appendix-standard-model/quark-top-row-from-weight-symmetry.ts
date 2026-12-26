@@ -35,5 +35,13 @@ export default proposition({
       body:
         "Item 3 narrowed: flavour_counts_equal only counts pairs in Fin n x Fin 2, so that the flavour-resolved quarks are these pairs (each generation strand carrying the whole fibre V) is now stated as the taken carrier, with item 1 as the reason it holds both weight lines. Proof rewritten to explain the mechanism (E raises v- to v+, so a generation with the bottom weight carries the top weight) instead of listing the Lean steps. Review sm3 (disagree, list-like).",
     },
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body:
+        "Item 4 generalised to per-generation dual weights x_k, x_k^-1 (owner card 2026-12-26, decision " +
+        "cmsg_01CLiYvjTLE97k3bqmy2GDQM1uHMv7qCcTpoAKP3aw8ppu): det_square_three_generations_of_generation_weights; " +
+        "det_square_three_generations is kept as its shared-weight case x_k = q.",
+    },
   ],
 });

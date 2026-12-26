@@ -71,7 +71,9 @@ theorem young_eq_2 (q : K) (hq : 1 < q) : young 1 q = (q * dY q)⁻¹ • QP_2 q
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   simp only [young, QP_2, Matrix.cons_val, smul_smul]
-  congr 1; field_simp
+  congr 1
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(dY q)⁻¹) * (mul_inv_cancel₀ hq0)
   all_goals ring
 
 omit [QOU.Core.EuclideanSqrt K] in
@@ -86,7 +88,9 @@ theorem youngInv_eq_2 (q : K) (hq : 1 < q) :
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   have e : (q * dY q)⁻¹ * (dY q * (q ^ 2 - 1)) = q - q⁻¹ := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q + (dY q)*q⁻¹*(dY q)⁻¹ - q⁻¹) * (mul_inv_cancel₀ hq0)
+        + (q*q⁻¹*(q - q⁻¹)) * (mul_inv_cancel₀ hY)
     all_goals ring
   rw [youngInv, young_eq_2 q hq, QI_2, QP_2, smul_sub, smul_smul, smul_smul, e]
 
@@ -101,7 +105,9 @@ theorem young_eq_3 (q : K) (hq : 1 < q) : young 2 q = (q * dY q)⁻¹ • QP_3 q
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   simp only [young, QP_3, Matrix.cons_val, smul_smul]
-  congr 1; field_simp
+  congr 1
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(dY q)⁻¹) * (mul_inv_cancel₀ hq0)
   all_goals ring
 
 omit [QOU.Core.EuclideanSqrt K] in
@@ -116,7 +122,9 @@ theorem youngInv_eq_3 (q : K) (hq : 1 < q) :
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   have e : (q * dY q)⁻¹ * (dY q * (q ^ 2 - 1)) = q - q⁻¹ := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q + (dY q)*q⁻¹*(dY q)⁻¹ - q⁻¹) * (mul_inv_cancel₀ hq0)
+        + (q*q⁻¹*(q - q⁻¹)) * (mul_inv_cancel₀ hY)
     all_goals ring
   rw [youngInv, young_eq_3 q hq, QI_3, QP_3, smul_sub, smul_smul, smul_smul, e]
 
@@ -131,7 +139,9 @@ theorem young_eq_4 (q : K) (hq : 1 < q) : young 3 q = (q * dY q)⁻¹ • QP_4 q
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   simp only [young, QP_4, Matrix.cons_val, smul_smul]
-  congr 1; field_simp
+  congr 1
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(dY q)⁻¹) * (mul_inv_cancel₀ hq0)
   all_goals ring
 
 omit [QOU.Core.EuclideanSqrt K] in
@@ -146,7 +156,9 @@ theorem youngInv_eq_4 (q : K) (hq : 1 < q) :
   have hq0 : q ≠ 0 := by positivity
   have hY := dY_ne_zero q hq
   have e : (q * dY q)⁻¹ * (dY q * (q ^ 2 - 1)) = q - q⁻¹ := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q + (dY q)*q⁻¹*(dY q)⁻¹ - q⁻¹) * (mul_inv_cancel₀ hq0)
+        + (q*q⁻¹*(q - q⁻¹)) * (mul_inv_cancel₀ hY)
     all_goals ring
   rw [youngInv, young_eq_4 q hq, QI_4, QP_4, smul_sub, smul_smul, smul_smul, e]
 
@@ -166,7 +178,9 @@ theorem youngBond_eq (q : K) (hq : 1 < q) : youngBond q = (dB q)⁻¹ • bondP 
   rw [bondProdP, smul_smul]
   congr 1
   rw [show gB q = (q * dY q) ^ 4 * (dB q)⁻¹ by rw [← gB_mul_dB q, mul_inv_cancel_right₀ hdB]]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((dB q)⁻¹*(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + 1)) * (mul_inv_cancel₀ hq0)
+      + (q^4*q⁻¹^4*(dB q)⁻¹*((dY q)*(dY q)⁻¹ + 1)*((dY q)^2*(dY q)⁻¹^2 + 1)) * (mul_inv_cancel₀ hY)
   all_goals ring
 
 set_option maxHeartbeats 8000000 in
