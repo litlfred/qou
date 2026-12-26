@@ -5043,6 +5043,7 @@ import QOU.StandardModel.F11YukawaCkmCrossSectorBridge
 import QOU.StandardModel.F15F16BringH5YukawaAndJucysMurphyUniqueness
 import QOU.StandardModel.F15F16QuarkYukawaHierarchyAndH5PartitionBridge
 import QOU.StandardModel.F18FcncMesonMixingAndLfvSuppressionBridge
+import QOU.StandardModel.F18HiggsDoubletCount
 import QOU.StandardModel.F18N63HeavyDoubletDecouplingAndPalatiniXiBridge
 import QOU.StandardModel.F18NonCircularFlatEftSelectionBridge
 import QOU.StandardModel.F18SMCompletenessAndNeutralKnotKernelBridge
@@ -5120,6 +5121,7 @@ import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.GeorgiJarlskogTextureExact
 import QOU.StandardModel.GmoNonetEpsilonSize
+import QOU.StandardModel.GmoNonetRungCurvature
 import QOU.StandardModel.GmoNonetSusceptibilityPremise
 import QOU.StandardModel.HQEBAndCHadronLifetimeHierarchyBridge
 import QOU.StandardModel.HadronBondMassTowerAndDiracSquareBridges
