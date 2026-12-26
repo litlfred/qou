@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-26T16:06:20Z
+updated_at: 2026-12-26T16:21:02Z
 parent: qou-swrm
 ---
 
@@ -783,3 +783,5 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 
 
 2026-12-26 16:08Z heartbeat. The 12-24 08:40Z check was cut off and ran 2 days late. 1,565 open; stabilization tree 135 (167 at 12-24 06:35Z); 23 open cited-result beans (51). No new ready PRs from the other swarm. No refill: per the coordinator's 12-24 07:43Z rule, first-principles chain threads get free places first, and the owner's merge window ended 12-24 15:59Z. Checks are now daily.
+
+2026-12-26 16:25Z, lane R5-N4: 18778 merged; 20035 (citation keys) with the merge steward; SU(2) corrections (issue 18647) next.
