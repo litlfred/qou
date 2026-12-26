@@ -74,6 +74,24 @@
         "reviewed_tree": "767c59bdd0a50fd6a16b750e9602ce7396b5e473",
         "evidence": "Read statement .md (a)-(g), proof .md, and lean.ref QOU.FluidDynamics.RelationalQuantumPressureGradient.relational_quantum_pressure_gradient_and_burau_spiroid (RelationalQuantumPressureGradient.lean L550-679, sorry-free, CommRing K, ordered L only in (g)). Bundle conjuncts map one-to-one: (a) weightRatio self/inv/cocycle/smul/boxProd/qp expansion, osmoticCochain identities, exp bridge; (b) qpGrad coboundary, smul, walk telescope, closed walk; (c) stationary force balance; (d) boxProd left/right, starMesh via qpGradOn; (e) Laplacian reciprocity, qp reciprocity, zero monopole; (f) quadratic skein, B2*B2inv=I, braid relation, explicit V, det 1, Cayley-Hamilton, V(1,1)^3=1, trace, trace shift = -t(1-ti)^2; (g) both discriminant factorisations, Arnold cat map, elliptic/hyperbolic inequalities. Narrative proof explains each step with the same hypotheses (unit inverses, t*ti=1, symmetry of kappa, ordered-ring signs).",
         "notes": "Re-review after half-power rewrite (849d449c8c): only the setup prose changed, q^{1/2} -> s with s^2=q; sympy confirms (T-s)(T+s^{-1}) = (T-q^{1/2})(T+q^{-1/2}) and t = s^2 = q under s^2=q. Statement, proof and Lean unchanged. The (f) remark 'at t=q, tr V = 1-[2]_q = Q_0' is interpretive; Lean proves the general trace identity. Notation note: proof part (g) locally rebinds s := t + t^{-1}, which now collides with the setup's s (s^2=q); not a logical error but worth a follow-up rename. Lean not rebuilt locally (file unchanged by this branch)."
+      },
+      {
+        "field_hash": {
+          "md": "0e61b9141165",
+          "ts": "f15f278e2f63",
+          "lean": "9cf6ddb6ca70",
+          "lean_statement": "c3662236c2de"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-urename-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "49ce1e35621e1b49fa6c3c2c2bc5fc7a851b3b92",
+        "severity": "minor",
+        "evidence": "Read statement .md (setup + (a)-(g)), proof .md/.ts and lean.ref QOU.FluidDynamics.RelationalQuantumPressureGradient.relational_quantum_pressure_gradient_and_burau_spiroid (RelationalQuantumPressureGradient.lean L550-675; sorry-free, CommRing K, ordered L only in (g)). Mathematics and Lean match: every conjunct of (a)-(g) is stated with the same hypotheses (unit inverses, t*ti=1, kappa symmetry, kappa_vv=0/D_v unit/(Delta a)_v=0, strict ordered ring) and proved non-vacuously by the named lemmas; the narrative explains each step. sympy: (1-u)^2-4=(u+1)(u-3), (1+u)^2-4=(u+3)(u-1), V=B1(t)B2^{-1}(ti)=[[1-t,-ti],[1,-ti]], tr V(-t,-ti)=1+(t+ti), both discriminant factorisations in (t,ti), V(-1,-1)=[[2,1],[1,1]] all check; the ordered-ring sign steps (2<=u<3 => u+1>0, u-3<0; 1<u => u+3>0, u-1>0) are right.",
+        "notes": "FAIL on notation consistency (the criterion's own requirement), not on the mathematics. (1) The rename in fd63a7121e trades one clash for another: the proof's part (g) now writes u = t + t^{-1}, but u is already bound in this block as the second amplitude u : W -> K of the product amplitude a (x) u in statement (a) and (d), proof (a) (u_{A'} u_{A'}^{-1} = 1) and proof (d) (Q_{X'}(u)), and in the Lean (u : W -> K in weightRatio_boxProd_*, qpGrad_boxProd_*). Fix: use a letter not used anywhere in the block, e.g. w (zero occurrences in statement and proof), or keep t + t^{-1} written out as the Lean does. (2) Minor: the (f) sentence 'At t = q, tr V(q,q^{-1}) = 1 - [2]_q is the boundary quantum pressure Q_0 ... = -q hbar_q^2 is Q_bulk' has no step in the narrative proof and no Lean counterpart beyond a docstring; one sentence substituting t = q, [2]_q = q + q^{-1}, hbar_q = 1 - q^{-1} into the proved identities and citing prop:discrete-quantum-pressure (f) would close it. (3) Minor: Lean docstrings (L28, L385) still write q_{1/2} where the .md now uses s with s^2 = q. Lean file unchanged on this branch; not rebuilt locally."
       }
     ]
   }
