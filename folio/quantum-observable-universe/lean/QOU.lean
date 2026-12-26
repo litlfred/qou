@@ -4687,7 +4687,6 @@ import QOU.Observations.CoulombSturmian
 import QOU.Observations.CoulombSturmianMatrix
 import QOU.Observations.CrossingChainTangentNumbers
 import QOU.Observations.CrossingEnergyBarSplit
-import QOU.Observations.DiophantineBirthday
 import QOU.Observations.DiophantineBirthdayScope
 import QOU.Observations.DiophantineBirthdayTrajectory
 import QOU.Observations.DividedPowerExpLog
@@ -11223,7 +11222,6 @@ import QOU.Transcendental.Observations.CoulombSpectrum.AtomNonneg
 import QOU.Transcendental.Observations.CoulombSpectrum.HasSumLevel
 import QOU.Transcendental.Observations.CrossingDiscriminantThetaFree
 import QOU.Transcendental.Observations.DeBroglieBoostedReebPhase
-import QOU.Transcendental.Observations.DiophantineBirthdayReal
 import QOU.Transcendental.Observations.DiophantineBirthdayTrajectory
 import QOU.Transcendental.Observations.DipoleStates
 import QOU.Transcendental.Observations.DipoleStates.DipL2Norm

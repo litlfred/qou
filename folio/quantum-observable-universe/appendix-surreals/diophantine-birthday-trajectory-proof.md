@@ -1,6 +1,16 @@
-The theorem makes four claims about three candidate criteria: that a criterion depending only on the birthday cannot separate algebraic from transcendental reals; that the approximation criterion $\mathrm{LiouvilleWith}\ p$ is compatible with the ambiguity of trajectories and does separate; that long runs in the sign expansion force a Liouville exponent; and that with Roth's theorem the criterion at order $3$ separates the two classes. They are taken in turn.
+The theorem makes four claims about three candidate criteria: that a criterion depending only on the birthday cannot separate algebraic from transcendental reals; that the approximation criterion $\mathrm{LiouvilleWith}\ p$ is compatible with the ambiguity of trajectories and does separate; that long runs in the sign expansion force a Liouville exponent; and that with Roth's theorem the criterion at order $3$ separates the two classes. It also bounds the birthdays of dyadic approximants. These are taken in turn.
 
 *Birthday criteria collapse.* If two reals $a, b$ have equal birthday, then every predicate $P$ on ordinals gives $P(\mathrm{birthday}(a)) \Leftrightarrow P(\mathrm{birthday}(b))$, by rewriting one side into the other. In Conway's surreals every real that is not a dyadic rational is born on day $\omega$ ([theorem on sign expansions](#thm:conway-gonshor-sign-expansion)), so $\sqrt{2}$ and $\pi$ have the same birthday and no birthday predicate tells them apart. The six birthday axioms alone give only $\mathrm{birthday} \le \omega$ on reals; the equality comes from Conway's construction.
+
+*Birthdays of dyadic approximants.* Halving a grid of dyadics costs one day. An odd multiple of $2^{-(k+1)}$ is the simplest number between its two neighbours in the grid $2^{-k}\mathbb{Z}$,
+
+$$
+  \frac{2c+1}{2^{k+1}} \;=\; \left\{\, \frac{c}{2^k} \;\middle|\; \frac{c+1}{2^k} \,\right\} ,
+$$
+
+so it is born at the latest one day after the later of them. The integers in $[-j, j]$ are born by day $j$. By induction every $a/2^k$ with $|a| \le j\,2^k$ is born by day $j+k$. If $|\alpha| \le j$, a nearest multiple $a/2^k$ of $2^{-k}$ satisfies $|a| \le j\,2^k + \tfrac12$, hence $|a| \le j\,2^k$, and the bound applies.
+
+For the exact day, let $a$ be odd and $j < a/2^k < j+1$. The bound with $j+1$ gives day $j+k+1$ at the latest. Conversely, for $k = 1$ the number $j + \tfrac12$ lies to the right of $j$ and is not $j+1$, the simplest number to the right of $j$, so it is born after day $j+1$. For $k \ge 2$, one of the two neighbours of $a/2^k$ in the coarser grid is an odd multiple $b$ of $2^{-(k-1)}$, born on day $j+k$ by induction. Both numbers lie between the two neighbours of $b$ in the grid $2^{-(k-2)}\mathbb{Z}$, and $b$ is the simplest number there. So $a/2^k$ is born after $b$, on day $j+k+1$ at the earliest.
 
 *The trajectory criterion survives its invariance.* Changing finitely many signs of a sign expansion moves the real by a dyadic rational, so a criterion read from the tail of the trajectory must be invariant under rational shifts. $\mathrm{LiouvilleWith}\ p$ is: if $|x - m/n| < C n^{-p}$ then $|(x + r) - m'/n'| < C' n'^{-p}$ with $r = u/v$, $n' = nv$, $m' = mv + un$, and the constant changes by the fixed factor $v^{p}$. Unlike the birthday, it is not constant on irrationals: the Liouville number $\sum_n 2^{-n!}$ satisfies it for every $p$, while the algebraic irrational $\sqrt{2}$ fails it for $p = 3$ by Liouville's bound $|\sqrt{2} - m/n| \ge c/n^2$; moreover $\mathrm{LiouvilleWith}\ p$ with $p > 1$ forces irrationality.
 
