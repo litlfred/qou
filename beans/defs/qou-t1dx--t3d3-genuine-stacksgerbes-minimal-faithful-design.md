@@ -73,3 +73,12 @@ Claimed after qou-skn4 (branch claude/banded-gerbe-giraud-2026-12-26 adds Giraud
   `torsors_isPrestack` (morphisms glue).
 - OPEN: object descent (IsStack second half), then IsGerbe. Needs fibres in universe ≥ max u v w'.
 - Owner math-PR card: cmsg_011bkBLBMGfXd4kzKFRJBWKu6VZz1w3MQ37EsRCrmhWdiY (no PR yet).
+
+## 2026-12-26 — object descent done (PR #19790, head 3a28937f52)
+
+`MathlibExt/FibredGerbe/TorsorDescent.lean` proves `torsors_isStack` (for 𝒩 a sheaf of groups,
+the 𝒩-torsors form a stack: the glued torsor of descent sections, its maps to each piece,
+and their compatibility with the gluing data) and `torsors_isGerbe` (stack, locally nonempty
+via the trivial torsor lifted by `Torsor.uliftT`, locally connected). Sorry-free; axioms
+propext, Classical.choice, Quot.sound. KG check PASS. Remaining: strangler rerun result,
+then merge on the owner's tap via the merge steward. Bean stays in-progress until merge.
