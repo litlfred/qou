@@ -5,7 +5,7 @@ title: 'GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)'
 status: in-progress
 type: task
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-24T02:07:21Z
+updated_at: 2026-12-26T12:25:00Z
 parent: qou-v2om
 ---
 
@@ -72,3 +72,6 @@ Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmet
 2026-12-24, owner ruling 07:09:53Z: bond energies are net, so they do not give the pair attraction that pairing needs; no pairing strength derived.
 
 2026-12-24: net bonds mean 3.50 MeV more attraction per pair; lambda/2 at A=208 is 0.50 (p), 0.45 (n) against 0.706 if sharing a site is free; with sharing forbidden the A1g pair still has no gap, T2g 1.9 MeV.
+
+## 2026-12-26 claimed (thread "Diagonalise the ΔN=2 deformed oscillator")
+Re-claimed after more than 48 h quiet (last update 2026-12-24 02:07Z; the swarm holding it is stopped). Question taken: production's pairing has one constant left, the average gap Δ̄ = 3 w_tet/√A, since G is renormalised from Δ̄ inside the LN window. Is that term derivable, or already supplied by the like-bond network (issue #18788: about 71 % of ⁴He's term may be counted twice)? First step: measure the odd-even staggering the production binding gives with the explicit term removed, model-internal only, and compare it with 3 w_tet/√A. Preregistered before any number; no measured value enters the comparison.
