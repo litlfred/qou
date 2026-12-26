@@ -264,3 +264,26 @@ tested: production's β, from the FCC-cluster inertia, is tuned together with th
 correction is flat near the producer's β (gain ≤ 0.018 ħω), so neither the shape nor the amplitude of the
 light shell term is being fixed by this replacement. The macroscopic-cost variant (subtracting db_def) is
 still untested.
+
+## Addendum: reading H, deformation term as a cost, 2026-12-26
+
+Preregistration `computations/probes/beta_light_shell_full_levels/PREREGISTRATION_H.md` (pushed before the
+run, commit 317c74a30a). Probe `beta_light_shell_full_levels_h_probe.py`, witness
+`beta-light-shell-full-levels-h.witness.json`. Probe only; nothing wired. Scope (a).
+
+Same numerics as A1, so the same validity result: V1 7.6·10⁻¹⁴ ħω passes, V2 1.43·10⁻⁴ ħω misses its
+10⁻⁴ limit at β = 0.6, and **this run is void by its own rule**. Indicative scores (main set):
+
+| reading | Q median | Q rms | proton-magic mean \|r\| | O→F mean r | binding median |
+|---|---|---|---|---|---|
+| production | 11.750 % | 1.101 MeV | 1.647 MeV | +5.71 MeV | 0.568 % |
+| H: F with db_def as a cost where Z or N ≤ 28 | 12.636 % | 1.339 MeV | 1.643 MeV | −0.69 MeV | 0.710 % |
+
+H fails the pass test. All three predictions held (H1 V2 misses, H2 fails, H3 binding worse than G's
+0.631 %). The oxygen chain overshoots to −0.7 MeV and light binding is the worst of the four readings.
+
+**Close of this line.** Readings L, D, F, G and H all fail. The full deformed levels move the oxygen offset
+across the whole range (+5.7 production, +3.7 F, +1.5 G, −0.7 H) by changing only how the deformation term
+enters, while the Q median stays at 12.5–12.7 % against production's 11.75 % and light binding gets worse in
+every variant. So the shell table alone is not the lever. A further step would need a derived deformation
+model (β and its energy together), which is outside this probe-only scope.
