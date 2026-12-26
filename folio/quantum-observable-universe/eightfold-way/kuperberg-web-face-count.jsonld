@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-kuperberg-web-face-count",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kuperberg-web-face-count",
+  "kind": "proposition",
+  "title": "Face counting for $A_2$ webs: a closed planar web has a reducible face",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-kuperberg-a2-spider-coend-and-qcd-scale-bridge"
+  ],
+  "cites": [
+    "references/kuperberg1996"
+  ],
+  "tags": [
+    "eightfold-way",
+    "color-algebra",
+    "kuperberg-spiders"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.KuperbergWebFaceCount.closed_planar_bipartite_web_has_reducible_face",
+  "text": "kuperberg-web-face-count.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-projector-conjugacy-blind",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-projector-conjugacy-blind",
+  "kind": "proposition",
+  "title": "A trace cannot separate a strand-interface conjugate from the generator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-flavour-colour-object-gates-blind"
+  ],
+  "tags": [
+    "eightfold-way",
+    "colour",
+    "hecke",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.ColourWeightObstructionsThreeGenAndSu3Fibre.h3_nonmonotone_conjugate_same_trace_and_two_plane",
+  "text": "colour-projector-conjugacy-blind.md",
+  "provenance": "authored"
+}

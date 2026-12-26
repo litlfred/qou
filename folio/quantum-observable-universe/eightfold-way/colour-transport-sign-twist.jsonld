@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-transport-sign-twist",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-transport-sign-twist",
+  "kind": "proposition",
+  "title": "A colour singlet carried with the strand sign-twists the flavour braiding",
+  "cites": [
+    "references/jimbo1986",
+    "references/greenberg1964",
+    "references/han-nambu1965",
+    "references/tits1969",
+    "references/geckpfeiffer2000"
+  ],
+  "tags": [
+    "eightfold-way",
+    "colour",
+    "hecke",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.ColourTransportSignTwist.not_conj_flavour_twist",
+  "text": "colour-transport-sign-twist.md",
+  "provenance": "authored"
+}

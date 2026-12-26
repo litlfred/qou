@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-gauge-ansatz-nesting",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:gauge-ansatz-nesting",
+  "kind": "remark",
+  "title": "The scalar gauge ansatz is a special case of the torus ansatz",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-obstruction-class-scope"
+  ],
+  "tags": [
+    "eightfold-way",
+    "obstruction",
+    "ptolemy",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.Eightfold.isCoboundary_torus_of_scalar",
+  "text": "gauge-ansatz-nesting.md",
+  "provenance": "authored"
+}

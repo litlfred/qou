@@ -3,7 +3,7 @@ $2$-coboundaries for the trivial representation on $\mathbb Z/3$ (`Z2_eq_cocycle
 standard one. These two equalities are stated for $\Gamma$ in `Type`, which covers the fundamental group of a $3$-manifold.
 
 Three steps are not formalised. The Ptolemy obstruction lives in the relative group $H^2(M, \partial M; \mathbb Z/3)$, not in
-$H^2(\Gamma; \mu_3)$. That negating the cocycle acts on the Ptolemy variety as $u \mapsto u^2$ is checked by computation, not in Lean.
+$H^2(\Gamma; \mu_3)$. For Ptolemy systems written as signed sums of monomials with $\mu_3$ coefficients, Lean proves that a ring endomorphism $\sigma$ with $\sigma(u) = u^2$ and $u^3 = 1$ carries each solution of the $c$-twisted system to a solution of the $(-c)$-twisted system (`isSolution_negSystem`), and that for a ring automorphism $\sigma$ one system has an $R$-point if and only if the other does (`exists_isSolution_negSystem_iff`); that snappy's equations have this shape is checked by computation, not in Lean.
 No instance of the hypothesis class is built for representations of a particular knot group. And the statement says
 nothing about whether a representation in a non-trivial class exists for a given manifold, which is a separate
 computational question.
