@@ -204,18 +204,18 @@ theorem extState_nonneg (φ : States H) (x : Env hb) : 0 ≤ extState hb φ (sta
 theorem _root_.BostConnes.Enveloping.form_eq {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A]
     [StarModule ℂ A] (j : H →+* A) (hj : ∀ a, j (star a) = star (j a)) (f : A →ₗ[ℂ] ℂ) {φ : H →ₗ[ℚ] ℂ}
     (h : ∀ a, f (j a) = φ a) (u v : H →₀ ℂ) :
-    f (star (Finsupp.linearCombination ℂ j u) * Finsupp.linearCombination ℂ j v) = Enveloping.form φ u v := by
+    f (star (Finsupp.linearCombination ℂ j u) * Finsupp.linearCombination ℂ j v) = MathlibExt.GNS.form φ u v := by
   induction u using Finsupp.induction_linear with
-  | zero => rw [map_zero, star_zero, zero_mul, map_zero, form_zero_left]
-  | add u u' hu hu' => rw [map_add, star_add, add_mul, map_add, hu, hu', form_add_left]
+  | zero => rw [map_zero, star_zero, zero_mul, map_zero, MathlibExt.GNS.form_zero_left]
+  | add u u' hu hu' => rw [map_add, star_add, add_mul, map_add, hu, hu', MathlibExt.GNS.form_add_left]
   | single x c =>
-    rw [Enveloping.form, Finsupp.sum_single_index (by rw [map_zero, zero_mul]), Finsupp.linearCombination_single]
+    rw [MathlibExt.GNS.form, Finsupp.sum_single_index (by rw [map_zero, zero_mul]), Finsupp.linearCombination_single]
     induction v using Finsupp.induction_linear with
     | zero => rw [map_zero, mul_zero, map_zero, map_zero, mul_zero]
     | add v v' hv hv' => rw [map_add, mul_add, map_add, hv, hv', map_add, mul_add]
     | single y d =>
       rw [Finsupp.linearCombination_single, star_smul, smul_mul_smul_comm, ← hj, ← map_mul, map_smul, h,
-        pair, Finsupp.linearCombination_single, smul_eq_mul, smul_eq_mul, mul_assoc]
+        MathlibExt.GNS.pair, Finsupp.linearCombination_single, smul_eq_mul, smul_eq_mul, mul_assoc]
       rfl
 
 section Rep
@@ -277,10 +277,10 @@ theorem norm_lin_le (w : H →₀ ℂ) : ‖Finsupp.linearCombination ℂ π w�
   have hη1 : ‖η‖ = 1 := by
     rw [hη, norm_smul, Complex.norm_real, norm_inv, norm_norm, inv_mul_cancel₀ hξ']
   let φ : States H := ⟨vecState π η, isStateOn_vecState π hπ hη1⟩
-  have h1 : vec η (star (Finsupp.linearCombination ℂ π w) * Finsupp.linearCombination ℂ π w) = Enveloping.form φ.1 w w :=
+  have h1 : vec η (star (Finsupp.linearCombination ℂ π w) * Finsupp.linearCombination ℂ π w) = MathlibExt.GNS.form φ.1 w w :=
     form_eq π hπ (vec η) (fun a => rfl) w w
   have h2 : vec (cyc φ : Hil H) (star (lin hb w : Hil H →L[ℂ] Hil H) * (lin hb w : Hil H →L[ℂ] Hil H)) =
-      Enveloping.form φ.1 w w :=
+      MathlibExt.GNS.form φ.1 w w :=
     form_eq (ι hb) (ι_star hb) (extState hb φ).toLinearMap (extState_ι hb φ) w w
   rw [vec_star_mul] at h1 h2
   have h3 : ‖Finsupp.linearCombination ℂ π w η‖ ^ 2 =
