@@ -645,7 +645,6 @@ export default chapter({
         "atomic-q-reeb-mirror-comparison",
         "type-b-muon-equipartition-discharge-comparison",
         "muon-n5-connector-and-frechet-comparison",
-        "meson-kaon-pion-hecke-seifert-comparison-exponent",
         "binding-error-amplification-comparison",
         "tower-pair-equality-fixed-level-comparison",
       ],
