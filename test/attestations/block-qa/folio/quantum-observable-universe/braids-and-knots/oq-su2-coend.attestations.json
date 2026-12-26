@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/oq-su2-coend",
+    "path": "folio/quantum-observable-universe/braids-and-knots/oq-su2-coend"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ffec2375c250",
+          "ts": "02d641436069"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T09:32:41.473402Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "OqSU2FRTCoend.lean: coendEquiv (164) Coend(fundData) =~ OqSU2 R q and coendEquiv_comul (174) coproducts agree; intertwines_fund_iff is the 8-equations step. I rechecked the eight cup/cap equations by hand (u^{x2} applied to omega gives M_a0 M_b1 - q M_a1 M_b0 = omega_ab; cap gives M_0a M_1b - q M_1a M_0b = omega_ab) and that they reduce to the seven O_q(SU(2)) relations incl. delta alpha - q^-1 beta gamma = 1. Proof explains (coproduct descends, relations, inverse maps). Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

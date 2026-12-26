@@ -36,7 +36,7 @@ aether deformation parameter $[2]_q \ge 2$; over $\mathbb{C}$, however, $q^{2} =
 weights undefined. The recursion is therefore an identity of the *real* tower, and the
 qualification travels with it.
 
-**What it buys**
+**Gain**
 
 Three facts the framework uses separately are the same fact.
 

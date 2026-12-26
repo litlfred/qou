@@ -271,7 +271,8 @@ theorem cluster_residue (h2 : (2 : K) ≠ 0) {M : Fin n → Fin n → A} (hM : �
     rw [smul_smul, smul_smul, mul_inv, div_eq_mul_inv]
     by_cases hpq : w p - w q = 0
     · simp [hpq]
-    · field_simp
+    · congr 1
+      linear_combination (w p * (w p - w q)⁻¹) * mul_inv_cancel₀ hε
   · refine Finset.sum_congr rfl fun q _ => ?_
     rw [smul_smul, smul_smul, smul_smul]; ring_nf
 

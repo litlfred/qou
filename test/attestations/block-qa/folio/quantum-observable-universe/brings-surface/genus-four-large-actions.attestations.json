@@ -1,0 +1,80 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/genus-four-large-actions",
+    "path": "folio/quantum-observable-universe/brings-surface/genus-four-large-actions"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3ac5db114092",
+          "ts": "3ce6b73e994b",
+          "lean": "4fabd647ce4d",
+          "lean_statement": "807862cb3b58"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "297700befb75d1ef116b55f59af945ea957b5483",
+        "evidence": "Statement (i)-(iii) match genus_four_large_action_statement; proof follows genus_four_branchedRH_ge_120_classification. Context paragraph cites broughton1991 for a genus-4 fact it does not contain.",
+        "notes": "Sentence 'by Broughton's classification of actions in genus 4 [@broughton1991] no group acts with signature (0; 2,3,7) or (0; 2,3,8), so S5 of order 120 is the largest automorphism group in genus 4' is miscited: Broughton 1991 classifies genus 2 and 3 only. The fact is true (Wiman 1895; Kimura 2003). Fix: cite Kimura 2003, J. Algebra, DOI 10.1016/S0021-8693(03)00138-8 (genus-4 classification), optionally Wiman 1895 for the maximum 120; add reference JSON, update .ts cites and the authorNote 'cited to Broughton'."
+      },
+      {
+        "field_hash": {
+          "md": "6e20a127aa97",
+          "ts": "dbc5435a1ad3",
+          "lean": "4fabd647ce4d",
+          "lean_statement": "807862cb3b58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "297700befb75d1ef116b55f59af945ea957b5483",
+        "evidence": "(i)-(iii) match genus_four_large_action_statement (set equality of periods, bring_surface.genus=4, |S5|=120, surjective vonDyck245ToS5 with a,b -> A,S where sigma/alpha are right mult by S/A, BranchedRH 120 4 0 [2,4,5], 237 abelian-trivial); non-existence of 252/144 actions explicitly cited to kimura2003 and marked not proved; proof follows Lean route"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "3ac5db114092",
+          "ts": "3ce6b73e994b",
+          "lean": "4fabd647ce4d",
+          "lean_statement": "807862cb3b58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "297700befb75d1ef116b55f59af945ea957b5483",
+        "evidence": "Checked N(r-6)=36r, 84r<=720 so r<=8, N=252/144; non-(2,3) case N<=120 with equality forcing (2,4,5); Bring map 30-60+24=-6; RH check 248=248; abelian (2,3,7) argument correct. Darts=S5, sigma/alpha = right mult by S/A, so A,S are edge reversal and vertex rotation."
+      },
+      {
+        "field_hash": {
+          "md": "6e20a127aa97",
+          "ts": "dbc5435a1ad3",
+          "lean": "4fabd647ce4d",
+          "lean_statement": "807862cb3b58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "297700befb75d1ef116b55f59af945ea957b5483",
+        "evidence": "Step 2a bound N<=12(g-1)=36; N delta=6pqr; (2,3,r): 84r<=720 so r<=8, N=252/144; else part (v) gives N<=120 and equality forces (2,4,5); 30-60+24=-6; 248=248; abelian (2,3,7) argument correct"
+      }
+    ]
+  }
+}

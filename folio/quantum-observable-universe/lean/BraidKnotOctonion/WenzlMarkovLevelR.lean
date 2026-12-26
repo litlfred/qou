@@ -86,8 +86,8 @@ theorem markov_wenzlWeight_two (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.No
   have hz : (q ^ 2 : K) ^ 2 / (q * levelBracket 2 (q ^ 2)) = q ^ 3 / (q ^ 2 + 1) := by
     have h12 : (1 : K) + q ^ 2 ≠ 0 := by rw [add_comm]; exact hq21
     rw [levelBracket_two]
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q^3*(q ^ 2 + 1)⁻¹) * (mul_inv_cancel₀ hq)
   have hmain := markov_wenzlWeight q hq hq2 hgen (r := 2) (by norm_num) y
   rw [hz] at hmain
   simpa only [wenzlWeight_two_eq_ocneanuWeight q hq hq21] using hmain

@@ -352,6 +352,8 @@ export default chapter({
         "collision-augmented-dirichlet-numerics",
         "collision-fusion-bond-gaps",
         "collision-fusion-bond-gaps-proof",
+        "tait-cap-upper-bound",
+        "tait-cap-upper-bound-proof",
       ],
     }),
 
@@ -443,6 +445,8 @@ export default chapter({
         "categorical-hadrons-intro",
         "lepton-number-categorical",
         "gluon-stabiliser-ledger",
+        "gluon-candidate-trace-order",
+        "gluon-candidate-trace-order-proof",
         "categorical-neutron-properties",
         "half-writhe-not-electric-charge",
         "meson-scale-independence",

@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-th229-coupled-drift-ratios",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:th229-coupled-drift-ratios",
+  "kind": "prose",
+  "title": "Coupled electromagnetic and strong-force drift ratios for the Thorium-229 optical nuclear clock",
+  "text": "th229-coupled-drift-ratios.md",
+  "provenance": "authored"
+}
