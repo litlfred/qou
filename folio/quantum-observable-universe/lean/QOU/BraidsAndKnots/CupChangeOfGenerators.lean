@@ -17,7 +17,7 @@ on Mathlib's free algebra with no rewriting system and no word order. Two facts:
 namespace QOU.BraidsAndKnots.CupChangeOfGenerators
 
 open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov
-  QOU.GrobnerShirshov.Quadratic QOU.GrobnerShirshov.HomogeneousGrading
+  QOU.GrobnerShirshov.Quadratic MathlibExt.GrobnerShirshov.HomogeneousGrading
   QOU.BraidsAndKnots.VacuumRingCupHilbert QOU.BraidsAndKnots.CupAlgebraHilbertInstance QOU.BraidsAndKnots.CupCongruence Finset
 
 variable {n : ℕ} {k : Type*} [Field k]
@@ -70,7 +70,8 @@ theorem sysRels_cupData :
 include hu in
 /-- **The rewriting system computes the Hilbert function.** -/
 theorem finrank_degPart_eq_hilb (d : ℕ) :
-    Module.finrank k (degPart (cupData ord E a b u hlead).sys d) = hilb E d := by
+    degRank (cupData ord E a b u hlead).sys d = hilb E d := by
+  rw [degRank]
   have hI : (systemIdeal (cupData ord E a b u hlead).sys).map
       (freeAlgEquivMA (G := Fin n) (k := k)).toLinearMap = cupIdeal E := by
     rw [systemIdeal_map, sysRels_cupData ord E a b u hu hlead, cupIdeal,
@@ -223,7 +224,7 @@ theorem cupHilbert_hilb [IsAlgClosed k] [DecidableEq k]
       omega
   have key := cupHilbert ord (coef B') 0 1 u hlead (by simp)
   have heq : (fun d => (hilb (coef B) d : ℤ)) =
-      fun d => (Module.finrank k (degPart (cupData ord (coef B') 0 1 u hlead).sys d) : ℤ) :=
+      fun d => (degRank (cupData ord (coef B') 0 1 u hlead).sys d : ℤ) :=
     funext fun d => by rw [finrank_degPart_eq_hilb ord (coef B') 0 1 u rfl hlead, hd]
   rw [heq]
   exact key
