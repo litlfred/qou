@@ -55,19 +55,20 @@ open QOU.Mathlib (StandardYoungTableau)
 
 section JointEigenbasisLagrange
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Scalar Lagrange interpolation factor over a finite spectrum `C`, normalized at `target` and
-evaluated at `evalAt`. -/
-def lagrangeFactor [DecidableEq K] (C : Finset K) (target evalAt : K) : K :=
-  ∏ x ∈ C.erase target, (target - x)⁻¹ * (evalAt - x)
+evaluated at `evalAt`, over a commutative ring: `∏_{x ∈ C, x ≠ target} (target − x)⁻¹ (evalAt − x)`
+with `Ring.inverse`.  Over a field it is the usual factor. -/
+noncomputable def lagrangeFactor [DecidableEq K] (C : Finset K) (target evalAt : K) : K :=
+  ∏ x ∈ C.erase target, Ring.inverse (target - x) * (evalAt - x)
 
-theorem lagrangeFactor_self [DecidableEq K] {C : Finset K} {target : K} :
+theorem lagrangeFactor_self_of_isUnit [DecidableEq K] {C : Finset K} {target : K}
+    (hu : ∀ x ∈ C, x ≠ target → IsUnit (target - x)) :
     lagrangeFactor C target target = 1 := by
   unfold lagrangeFactor
   refine Finset.prod_eq_one (fun x hx => ?_)
-  have hne : target - x ≠ 0 := sub_ne_zero.mpr (Ne.symm (Finset.mem_erase.mp hx).1)
-  exact inv_mul_cancel₀ hne
+  exact Ring.inverse_mul_cancel _ (hu x (Finset.mem_erase.mp hx).2 (Finset.mem_erase.mp hx).1)
 
 theorem lagrangeFactor_eq_zero_of_ne [DecidableEq K] {C : Finset K} {target evalAt : K}
     (heval : evalAt ∈ C) (hne : evalAt ≠ target) :
@@ -77,15 +78,16 @@ theorem lagrangeFactor_eq_zero_of_ne [DecidableEq K] {C : Finset K} {target eval
   rw [sub_self, mul_zero]
 
 /-- Joint-eigenvalue scalar Lagrange projector `∏_k lagrangeFactor C (c T k) (c T' k)`. -/
-def lagrangeProjScalar [DecidableEq K] {ι κ : Type*} [Fintype κ]
+noncomputable def lagrangeProjScalar [DecidableEq K] {ι κ : Type*} [Fintype κ]
     (C : Finset K) (c : ι → κ → K) (T T' : ι) : K :=
   ∏ k : κ, lagrangeFactor C (c T k) (c T' k)
 
-theorem lagrangeProjScalar_self [DecidableEq K] {ι κ : Type*} [Fintype κ]
-    (C : Finset K) (c : ι → κ → K) (T : ι) :
+theorem lagrangeProjScalar_self_of_isUnit [DecidableEq K] {ι κ : Type*} [Fintype κ]
+    (C : Finset K) (c : ι → κ → K) (T : ι)
+    (hu : ∀ k : κ, ∀ x ∈ C, x ≠ c T k → IsUnit (c T k - x)) :
     lagrangeProjScalar C c T T = 1 := by
   unfold lagrangeProjScalar
-  exact Finset.prod_eq_one (fun _ _ => lagrangeFactor_self)
+  exact Finset.prod_eq_one (fun k _ => lagrangeFactor_self_of_isUnit (hu k))
 
 theorem lagrangeProjScalar_eq_zero_of_sep [DecidableEq K] {ι κ : Type*} [Fintype κ]
     (C : Finset K) (c : ι → κ → K) {T T' : ι}
@@ -96,31 +98,33 @@ theorem lagrangeProjScalar_eq_zero_of_sep [DecidableEq K] {ι κ : Type*} [Finty
   refine Finset.prod_eq_zero (Finset.mem_univ k) ?_
   exact lagrangeFactor_eq_zero_of_ne (hc' k) (Ne.symm hne)
 
-/-- Under joint eigenvalue separation, `lagrangeProjScalar` evaluates to the Kronecker delta on
-all pairs `(T, T')`. -/
-theorem lagrangeProjScalar_eq_ite [DecidableEq K] {ι κ : Type*} [DecidableEq ι] [Fintype κ]
-    (C : Finset K) (c : ι → κ → K)
+/-- Under joint eigenvalue separation and unit differences on the spectrum, `lagrangeProjScalar`
+is the Kronecker delta. -/
+theorem lagrangeProjScalar_eq_ite_of_isUnit [DecidableEq K] {ι κ : Type*} [DecidableEq ι]
+    [Fintype κ] (C : Finset K) (c : ι → κ → K)
+    (hCu : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → IsUnit (x - y))
     (hc : ∀ (T : ι) (k : κ), c T k ∈ C)
     (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : κ, c T k ≠ c T' k)
     (T T' : ι) :
     lagrangeProjScalar C c T T' = if T = T' then 1 else 0 := by
   by_cases h : T = T'
   · subst h
-    rw [if_pos rfl, lagrangeProjScalar_self]
+    rw [if_pos rfl, lagrangeProjScalar_self_of_isUnit C c T
+      (fun k x hx hne => hCu _ (hc T k) x hx (Ne.symm hne))]
   · rw [if_neg h]
     exact lagrangeProjScalar_eq_zero_of_sep C c (hc T') (hsep T T' h)
 
 /-- Single-coordinate operator Lagrange factor in `Module.End K V` over an explicit spectrum list
-`C : List K`. -/
-def lagrangeEndFactor [DecidableEq K]
+`C : List K`, over a commutative ring. -/
+noncomputable def lagrangeEndFactor [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V]
     (C : List K) (Jk : Module.End K V) (target : K) : Module.End K V :=
   ((C.filter (fun x => x ≠ target)).map
-    (fun x => (target - x)⁻¹ • (Jk - algebraMap K (Module.End K V) x))).prod
+    (fun x => Ring.inverse (target - x) • (Jk - algebraMap K (Module.End K V) x))).prod
 
 /-- Multi-variable Lagrange projector in `Module.End K V` built as an ordered product over
 `k : Fin m` of the single-coordinate Lagrange factors of `J k`. -/
-def lagrangeEndProj [DecidableEq K]
+noncomputable def lagrangeEndProj [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V] {ι : Type*} {m : ℕ}
     (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K) (T : ι) :
     Module.End K V :=
@@ -140,27 +144,28 @@ theorem list_prod_end_apply_eigenvector
       ih (fun x hx => heig x (List.mem_cons_of_mem a hx)),
       map_smul, heig a List.mem_cons_self, smul_smul, List.map_cons, List.prod_cons, mul_comm]
 
-theorem lagrangeEndFactor_apply_eigenvector [DecidableEq K]
+theorem lagrangeEndFactor_apply_eigenvector_ring [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V]
     (C : List K) (Jk : Module.End K V) (target eig : K) (v : V)
     (heig : Jk v = eig • v) :
     lagrangeEndFactor C Jk target v =
-      (((C.filter (fun x => x ≠ target)).map (fun x => (target - x)⁻¹ * (eig - x))).prod) • v := by
+      (((C.filter (fun x => x ≠ target)).map
+        (fun x => Ring.inverse (target - x) * (eig - x))).prod) • v := by
   unfold lagrangeEndFactor
   refine list_prod_end_apply_eigenvector (C.filter (fun x => x ≠ target))
-    (fun x => (target - x)⁻¹ • (Jk - algebraMap K (Module.End K V) x))
-    (fun x => (target - x)⁻¹ * (eig - x)) v (fun x _ => ?_)
+    (fun x => Ring.inverse (target - x) • (Jk - algebraMap K (Module.End K V) x))
+    (fun x => Ring.inverse (target - x) * (eig - x)) v (fun x _ => ?_)
   simp only [LinearMap.smul_apply, LinearMap.sub_apply, Module.algebraMap_end_apply, heig,
      ← sub_smul, smul_smul]
 
-/-- **Eigenbasis evaluation of `lagrangeEndProj`.** On any joint eigenvector `v T'` with
-`J k (v T') = c T' k • v T'`, `lagrangeEndProj` acts as the Kronecker delta `δ_{T, T'}` whenever
-distinct indices carry distinct eigenvalue tuples in `C`. -/
-theorem lagrangeEndProj_apply_eigenvector [DecidableEq K]
+/-- **Eigenbasis evaluation of `lagrangeEndProj`**, over a commutative ring whose spectrum `C`
+has unit differences. -/
+theorem lagrangeEndProj_apply_eigenvector_of_isUnit [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V] {ι : Type*} [DecidableEq ι] {m : ℕ}
     (C : List K) (Jk : Fin m → Module.End K V) (c : ι → Fin m → K)
     (v : ι → V)
     (heig : ∀ (k : Fin m) (T' : ι), Jk k (v T') = c T' k • v T')
+    (hCu : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → IsUnit (x - y))
     (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
     (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k)
     (T T' : ι) :
@@ -169,28 +174,29 @@ theorem lagrangeEndProj_apply_eigenvector [DecidableEq K]
   rw [list_prod_end_apply_eigenvector (List.finRange m)
     (fun k => lagrangeEndFactor C (Jk k) (c T k))
     (fun k => ((C.filter (fun x => x ≠ c T k)).map
-      (fun x => (c T k - x)⁻¹ * (c T' k - x))).prod)
+      (fun x => Ring.inverse (c T k - x) * (c T' k - x))).prod)
     (v T')
-    (fun k _ => lagrangeEndFactor_apply_eigenvector C (Jk k) (c T k) (c T' k) (v T') (heig k T'))]
+    (fun k _ => lagrangeEndFactor_apply_eigenvector_ring C (Jk k) (c T k) (c T' k) (v T')
+      (heig k T'))]
   by_cases hTT : T = T'
   · subst hTT
     rw [if_pos rfl]
     suffices h1 : ((List.finRange m).map (fun k =>
         ((C.filter (fun x => x ≠ c T k)).map
-          (fun x => (c T k - x)⁻¹ * (c T k - x))).prod)).prod = 1 by
+          (fun x => Ring.inverse (c T k - x) * (c T k - x))).prod)).prod = 1 by
       rw [h1, one_smul]
     refine List.prod_eq_one (fun s hs => ?_)
     obtain ⟨k, -, rfl⟩ := List.mem_map.mp hs
     refine List.prod_eq_one (fun r hr => ?_)
     obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hr
     rw [List.mem_filter] at hx
-    have hne : c T k - x ≠ 0 := sub_ne_zero.mpr (Ne.symm (of_decide_eq_true hx.2))
-    exact inv_mul_cancel₀ hne
+    exact Ring.inverse_mul_cancel _
+      (hCu _ (hc T k) x hx.1 (Ne.symm (of_decide_eq_true hx.2)))
   · rw [if_neg hTT]
     obtain ⟨k, hkne⟩ := hsep T T' hTT
     suffices h0 : ((List.finRange m).map (fun j =>
         ((C.filter (fun x => x ≠ c T j)).map
-          (fun x => (c T j - x)⁻¹ * (c T' j - x))).prod)).prod = 0 by
+          (fun x => Ring.inverse (c T j - x) * (c T' j - x))).prod)).prod = 0 by
       rw [h0, zero_smul]
     refine List.prod_eq_zero (List.mem_map.mpr ⟨k, List.mem_finRange k, ?_⟩)
     refine List.prod_eq_zero (List.mem_map.mpr ⟨c T' k, ?_, ?_⟩)
@@ -200,26 +206,27 @@ theorem lagrangeEndProj_apply_eigenvector [DecidableEq K]
 
 /-- Shape-summed Murphy–Lagrange operator `e_λ = ∑_{shapeOf T = λ} lagrangeEndProj C J c T`
 in `Module.End K V`. -/
-def shapeCentralEnd [DecidableEq K]
+noncomputable def shapeCentralEnd [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V]
     {ι Λ : Type*} [Fintype ι] [DecidableEq Λ] {m : ℕ}
     (shapeOf : ι → Λ) (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
     (lam : Λ) : Module.End K V :=
   ∑ T ∈ Finset.univ.filter (fun T => shapeOf T = lam), lagrangeEndProj C J c T
 
-theorem shapeCentralEnd_apply_eigenvector [DecidableEq K]
+theorem shapeCentralEnd_apply_eigenvector_of_isUnit [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V]
     {ι Λ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq Λ] {m : ℕ}
     (shapeOf : ι → Λ) (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
     (v : ι → V)
     (heig : ∀ (k : Fin m) (T' : ι), J k (v T') = c T' k • v T')
+    (hCu : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → IsUnit (x - y))
     (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
     (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k)
     (lam : Λ) (T' : ι) :
     shapeCentralEnd shapeOf C J c lam (v T') = if shapeOf T' = lam then v T' else 0 := by
   unfold shapeCentralEnd
   rw [LinearMap.sum_apply]
-  simp_rw [lagrangeEndProj_apply_eigenvector C J c v heig hc hsep _ T']
+  simp_rw [lagrangeEndProj_apply_eigenvector_of_isUnit C J c v heig hCu hc hsep _ T']
   by_cases hsh : shapeOf T' = lam
   · rw [if_pos hsh]
     have hmem : T' ∈ Finset.univ.filter (fun T => shapeOf T = lam) :=
@@ -233,43 +240,45 @@ theorem shapeCentralEnd_apply_eigenvector [DecidableEq K]
     refine if_neg (fun hEq => hsh ?_)
     rw [← hEq, hTlam]
 
-/-- **Cross-check 1 (Sum-to-identity on a joint eigenbasis):**
-`∑_λ shapeCentralEnd ... λ = 1` in `Module.End K V`. -/
-theorem shapeCentralEnd_sum_eq_one [DecidableEq K]
+/-- **Sum-to-identity on a joint eigenbasis**, over a commutative ring. -/
+theorem shapeCentralEnd_sum_eq_one_of_isUnit [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V]
     {ι Λ : Type*} [Fintype ι] [DecidableEq ι] [Fintype Λ] [DecidableEq Λ] {m : ℕ}
     (b : Module.Basis ι K V)
     (shapeOf : ι → Λ) (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
     (heig : ∀ (k : Fin m) (T' : ι), J k (b T') = c T' k • b T')
+    (hCu : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → IsUnit (x - y))
     (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
     (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k) :
     (∑ lam : Λ, shapeCentralEnd shapeOf C J c lam) = 1 := by
   refine b.ext (fun T' => ?_)
   rw [LinearMap.sum_apply, Module.End.one_apply]
-  simp_rw [shapeCentralEnd_apply_eigenvector shapeOf C J c b heig hc hsep _ T']
+  simp_rw [shapeCentralEnd_apply_eigenvector_of_isUnit shapeOf C J c b heig hCu hc hsep _ T']
   rw [Finset.sum_eq_single (shapeOf T')
     (fun lam _ hne => if_neg (Ne.symm hne))
     (fun hnot => absurd (Finset.mem_univ (shapeOf T')) hnot), if_pos rfl]
 
-/-! ### Unconditional Univariate Murphy–Lagrange Quotient-Algebra Interpolation over `[Field K]` -/
+/-! ### Univariate Murphy–Lagrange quotient-algebra interpolation over a commutative ring
+
+The nodes `a : ι → K` have unit pairwise differences (`hau`); over a field this is injectivity. -/
 
 /-- Nodal polynomial `∏_j (X - C a_j)` in `K[X]`. -/
 noncomputable def murphyNodalPoly {ι : Type*} [Fintype ι] (a : ι → K) : Polynomial K :=
   ∏ j : ι, (Polynomial.X - Polynomial.C (a j))
 
 /-- Univariate Lagrange interpolation polynomial
-    `L_i(X) = ∏_{j ≠ i} (a_i - a_j)⁻¹ · (X - a_j)` in `K[X]`. -/
+    `L_i(X) = ∏_{j ≠ i} (a_i - a_j)⁻¹ · (X - a_j)` in `K[X]`, with `Ring.inverse`. -/
 noncomputable def murphyLagrangePoly {ι : Type*} [Fintype ι] [DecidableEq ι]
     (a : ι → K) (i : ι) : Polynomial K :=
   ∏ j ∈ Finset.univ.erase i,
-    Polynomial.C ((a i - a j)⁻¹) * (Polynomial.X - Polynomial.C (a j))
+    Polynomial.C (Ring.inverse (a i - a j)) * (Polynomial.X - Polynomial.C (a j))
 
-/-- Semisimple univariate spectral quotient algebra `K[X] ⧸ Ideal.span {∏_j (X - C a_j)}`. -/
+/-- Univariate spectral quotient algebra `K[X] ⧸ Ideal.span {∏_j (X - C a_j)}`. -/
 abbrev MurphySpectrumQuot {ι : Type*} [Fintype ι] (a : ι → K) :=
   Polynomial K ⧸ Ideal.span ({murphyNodalPoly a} : Set (Polynomial K))
 
 /-- Canonical `K`-algebra quotient projection `K[X] →ₐ[K] MurphySpectrumQuot a`. -/
-def murphyQuotMk {ι : Type*} [Fintype ι] (a : ι → K) :
+noncomputable def murphyQuotMk {ι : Type*} [Fintype ι] (a : ι → K) :
     Polynomial K →ₐ[K] MurphySpectrumQuot a :=
   Ideal.Quotient.mkₐ K (Ideal.span ({murphyNodalPoly a} : Set (Polynomial K)))
 
@@ -278,10 +287,9 @@ noncomputable def murphyQuotIdem {ι : Type*} [Fintype ι] [DecidableEq ι]
     (a : ι → K) (i : ι) : MurphySpectrumQuot a :=
   murphyQuotMk a (murphyLagrangePoly a i)
 
-/-- **Property 1 (Kronecker evaluation `L_i(a_j) = δ_{ij}`):** for pairwise distinct `a : ι → K`,
-    `murphyLagrangePoly a i` evaluates to `1` at `a i` and `0` at `a j` (`j ≠ i`). -/
-theorem murphyLagrangePoly_eval {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {a : ι → K} (ha : Function.Injective a) (i j : ι) :
+/-- **Kronecker evaluation `L_i(a_j) = δ_{ij}`** for nodes with unit differences. -/
+theorem murphyLagrangePoly_eval_of_isUnit {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {a : ι → K} (hau : ∀ i j, i ≠ j → IsUnit (a i - a j)) (i j : ι) :
     (murphyLagrangePoly a i).eval (a j) = if i = j then 1 else 0 := by
   unfold murphyLagrangePoly
   rw [Polynomial.eval_prod]
@@ -290,15 +298,15 @@ theorem murphyLagrangePoly_eval {ι : Type*} [Fintype ι] [DecidableEq ι]
     rw [if_pos rfl]
     refine Finset.prod_eq_one (fun k hk => ?_)
     simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_sub, Polynomial.eval_X]
-    exact inv_mul_cancel₀ (sub_ne_zero.mpr (fun heq => (Finset.mem_erase.mp hk).1 (ha heq).symm))
+    exact Ring.inverse_mul_cancel _ (hau i k (Ne.symm (Finset.mem_erase.mp hk).1))
   · rw [if_neg hij]
     refine Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨Ne.symm hij, Finset.mem_univ j⟩) ?_
     simp
 
-/-- Root-product divisibility over `[Field K]`: any polynomial vanishing at pairwise distinct
-    nodes `{a j | j ∈ s}` is divisible by `∏_{j ∈ s} (X - C a_j)`. -/
-theorem nodalFinset_dvd_of_eval_eq_zero {ι : Type*} [DecidableEq ι]
-    {a : ι → K} (ha : Function.Injective a) :
+/-- Root-product divisibility over a commutative ring: a polynomial vanishing at nodes
+`{a j | j ∈ s}` with unit differences is divisible by `∏_{j ∈ s} (X - C a_j)`. -/
+theorem nodalFinset_dvd_of_eval_eq_zero_of_isUnit {ι : Type*} [DecidableEq ι]
+    {a : ι → K} (hau : ∀ i j, i ≠ j → IsUnit (a i - a j)) :
     ∀ (s : Finset ι) {P : Polynomial K},
       (∀ j ∈ s, P.eval (a j) = 0) →
       (∏ j ∈ s, (Polynomial.X - Polynomial.C (a j))) ∣ P := by
@@ -312,23 +320,23 @@ theorem nodalFinset_dvd_of_eval_eq_zero {ι : Type*} [DecidableEq ι]
     obtain ⟨R, hR⟩ := ih (fun j hj => hP j (Finset.mem_insert_of_mem hj))
     have hj₀_eval : P.eval (a j₀) = 0 := hP j₀ (Finset.mem_insert_self j₀ t)
     rw [hR, Polynomial.eval_mul, Polynomial.eval_prod] at hj₀_eval
-    have hprod_ne : (∏ j ∈ t, (Polynomial.X - Polynomial.C (a j)).eval (a j₀)) ≠ 0 := by
-      refine Finset.prod_ne_zero_iff.mpr (fun j hj => ?_)
+    have hprod_u : IsUnit (∏ j ∈ t, (Polynomial.X - Polynomial.C (a j)).eval (a j₀)) := by
+      refine IsUnit.prod_iff.mpr (fun j hj => ?_)
       simp only [Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
-      exact sub_ne_zero.mpr (fun heq => hj₀ (ha heq ▸ hj))
-    have hR0 : R.eval (a j₀) = 0 := (mul_eq_zero.mp hj₀_eval).resolve_left hprod_ne
+      exact hau j₀ j (fun h => hj₀ (h ▸ hj))
+    have hR0 : R.eval (a j₀) = 0 := (hprod_u.mul_right_eq_zero).mp hj₀_eval
     obtain ⟨Q, hQ⟩ := Polynomial.dvd_iff_isRoot.mpr hR0
     rw [Finset.prod_insert hj₀, hR, hQ]
     exact ⟨Q, by ring⟩
 
-/-- Two polynomials in `K[X]` that take equal values at all pairwise distinct nodes `a j`
-    project to the same element in `MurphySpectrumQuot a`. -/
-theorem murphyQuotMk_eq_of_eval_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {a : ι → K} (ha : Function.Injective a) {P Q : Polynomial K}
+/-- Two polynomials that agree at all nodes (unit differences) project to the same element of
+`MurphySpectrumQuot a`. -/
+theorem murphyQuotMk_eq_of_eval_eq_of_isUnit {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {a : ι → K} (hau : ∀ i j, i ≠ j → IsUnit (a i - a j)) {P Q : Polynomial K}
     (heval : ∀ j : ι, P.eval (a j) = Q.eval (a j)) :
     murphyQuotMk a P = murphyQuotMk a Q := by
   have hdvd : murphyNodalPoly a ∣ P - Q := by
-    apply nodalFinset_dvd_of_eval_eq_zero ha Finset.univ
+    apply nodalFinset_dvd_of_eval_eq_zero_of_isUnit hau Finset.univ
     intro j _
     simp [Polynomial.eval_sub, heval j]
   have hmem : P - Q ∈ Ideal.span ({murphyNodalPoly a} : Set (Polynomial K)) :=
@@ -340,20 +348,24 @@ theorem murphyQuotMk_eq_of_eval_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [map_sub] at hzero
   exact sub_eq_zero.mp hzero
 
-/-- **Property 2a (Exact polynomial completeness `∑_i L_i(X) = 1` in `K[X]`):**
-    for any nonempty finite index type `ι` and pairwise distinct `a : ι → K`,
-    `∑ i : ι, murphyLagrangePoly a i = 1` in `Polynomial K`. -/
-theorem murphyLagrangePoly_sum_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
-    {a : ι → K} (ha : Function.Injective a) :
+/-- **Exact polynomial completeness `∑_i L_i(X) = 1` in `K[X]`**, over a commutative ring with
+unit node differences. -/
+theorem murphyLagrangePoly_sum_eq_one_of_isUnit {ι : Type*} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] {a : ι → K} (hau : ∀ i j, i ≠ j → IsUnit (a i - a j)) :
     (∑ i : ι, murphyLagrangePoly a i) = 1 := by
   set D : Polynomial K := (∑ i : ι, murphyLagrangePoly a i) - 1
   have hD_eval : ∀ j ∈ (Finset.univ : Finset ι), D.eval (a j) = 0 := by
     intro j _
     simp only [D, Polynomial.eval_sub, Polynomial.eval_finset_sum, Polynomial.eval_one,
-      murphyLagrangePoly_eval ha]
+      murphyLagrangePoly_eval_of_isUnit hau]
     rw [Finset.sum_ite_eq' Finset.univ j (fun _ => (1 : K))]
     simp
-  have hdvd : murphyNodalPoly a ∣ D := nodalFinset_dvd_of_eval_eq_zero ha Finset.univ hD_eval
+  obtain ⟨Q, hQ⟩ : murphyNodalPoly a ∣ D :=
+    nodalFinset_dvd_of_eval_eq_zero_of_isUnit hau Finset.univ hD_eval
+  have hmonic : (murphyNodalPoly a).Monic :=
+    Polynomial.monic_prod_of_monic _ _ (fun j _ => Polynomial.monic_X_sub_C (a j))
+  rcases subsingleton_or_nontrivial K with hK | hK
+  · exact Subsingleton.elim _ _
   have hnodal_deg : (murphyNodalPoly a).natDegree = Fintype.card ι := by
     unfold murphyNodalPoly
     rw [Polynomial.natDegree_prod_of_monic _ _ (fun j _ => Polynomial.monic_X_sub_C (a j))]
@@ -362,23 +374,18 @@ theorem murphyLagrangePoly_sum_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι]
     intro i
     unfold murphyLagrangePoly
     have h1 : ∀ j ∈ Finset.univ.erase i,
-        (Polynomial.C ((a i - a j)⁻¹) * (Polynomial.X - Polynomial.C (a j))).natDegree ≤ 1 := by
+        (Polynomial.C (Ring.inverse (a i - a j)) *
+          (Polynomial.X - Polynomial.C (a j))).natDegree ≤ 1 := by
       intro j _
-      calc (Polynomial.C ((a i - a j)⁻¹) * (Polynomial.X - Polynomial.C (a j))).natDegree
-          ≤ (Polynomial.C ((a i - a j)⁻¹)).natDegree +
+      calc (Polynomial.C (Ring.inverse (a i - a j)) *
+            (Polynomial.X - Polynomial.C (a j))).natDegree
+          ≤ (Polynomial.C (Ring.inverse (a i - a j))).natDegree +
             (Polynomial.X - Polynomial.C (a j)).natDegree := Polynomial.natDegree_mul_le
         _ = 0 + 1 := by rw [Polynomial.natDegree_C, Polynomial.natDegree_X_sub_C]
         _ = 1 := zero_add 1
-    have hprod_le : (∏ j ∈ Finset.univ.erase i,
-          Polynomial.C ((a i - a j)⁻¹) * (Polynomial.X - Polynomial.C (a j))).natDegree ≤
-        ∑ j ∈ Finset.univ.erase i,
-          (Polynomial.C ((a i - a j)⁻¹) * (Polynomial.X - Polynomial.C (a j))).natDegree :=
-      Polynomial.natDegree_prod_le (Finset.univ.erase i)
-        (fun j => Polynomial.C ((a i - a j)⁻¹) * (Polynomial.X - Polynomial.C (a j)))
-    have hsum1 : (∑ j ∈ Finset.univ.erase i,
-          (Polynomial.C ((a i - a j)⁻¹) * (Polynomial.X - Polynomial.C (a j))).natDegree) ≤
-        ∑ _j ∈ Finset.univ.erase i, 1 :=
-      Finset.sum_le_sum h1
+    have hprod_le := Polynomial.natDegree_prod_le (Finset.univ.erase i)
+        (fun j => Polynomial.C (Ring.inverse (a i - a j)) * (Polynomial.X - Polynomial.C (a j)))
+    have hsum1 := Finset.sum_le_sum h1
     have hcard_eq : (∑ _j ∈ Finset.univ.erase i, 1) = Fintype.card ι - 1 := by
       rw [Finset.sum_const, smul_eq_mul, mul_one,
         Finset.card_erase_of_mem (Finset.mem_univ i), Finset.card_univ]
@@ -392,104 +399,102 @@ theorem murphyLagrangePoly_sum_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι]
       _ ≤ Fintype.card ι - 1 := max_le hsum_deg (by simp)
   by_contra hne
   have hD0 : D ≠ 0 := sub_ne_zero.mpr hne
-  have hle_dvd : (murphyNodalPoly a).natDegree ≤ D.natDegree :=
-    Polynomial.natDegree_le_of_dvd hdvd hD0
+  have hQ0 : Q ≠ 0 := by rintro rfl; exact hD0 (by rw [hQ, mul_zero])
+  have hdeg := hmonic.natDegree_mul' hQ0
+  rw [← hQ, hnodal_deg] at hdeg
   have hcard_pos : 0 < Fintype.card ι := Fintype.card_pos
   omega
 
-/-- **Property 2b (Quotient completeness `∑_i e_i = 1`):** holds for every `[Fintype ι]`. -/
-theorem murphyQuotIdem_sum_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {a : ι → K} (ha : Function.Injective a) :
+/-- **Quotient completeness `∑_i e_i = 1`**, over a commutative ring. -/
+theorem murphyQuotIdem_sum_eq_one_of_isUnit {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {a : ι → K} (hau : ∀ i j, i ≠ j → IsUnit (a i - a j)) :
     (∑ i : ι, murphyQuotIdem a i) = 1 := by
   unfold murphyQuotIdem
   rw [← map_sum, ← map_one (murphyQuotMk a)]
-  refine murphyQuotMk_eq_of_eval_eq ha (fun j => ?_)
-  simp only [Polynomial.eval_finset_sum, Polynomial.eval_one, murphyLagrangePoly_eval ha]
+  refine murphyQuotMk_eq_of_eval_eq_of_isUnit hau (fun j => ?_)
+  simp only [Polynomial.eval_finset_sum, Polynomial.eval_one,
+    murphyLagrangePoly_eval_of_isUnit hau]
   rw [Finset.sum_ite_eq' Finset.univ j (fun _ => (1 : K))]
   simp
 
-/-- **Property 3 (Idempotency `e_i² = e_i`)** in `K[X] ⧸ Ideal.span {∏_j (X - C a_j)}`. -/
-theorem murphyQuotIdem_sq {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {a : ι → K} (ha : Function.Injective a) (i : ι) :
+/-- **Idempotency `e_i² = e_i`**, over a commutative ring. -/
+theorem murphyQuotIdem_sq_of_isUnit {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {a : ι → K} (hau : ∀ i j, i ≠ j → IsUnit (a i - a j)) (i : ι) :
     murphyQuotIdem a i ^ 2 = murphyQuotIdem a i := by
   unfold murphyQuotIdem
   rw [← map_pow]
-  refine murphyQuotMk_eq_of_eval_eq ha (fun j => ?_)
-  rw [Polynomial.eval_pow, murphyLagrangePoly_eval ha]
+  refine murphyQuotMk_eq_of_eval_eq_of_isUnit hau (fun j => ?_)
+  rw [Polynomial.eval_pow, murphyLagrangePoly_eval_of_isUnit hau]
   by_cases hij : i = j <;> simp [hij]
 
-/-- **Property 4 (Mutual orthogonality `e_i * e_j = 0` for `i ≠ j`)** in
-    `K[X] ⧸ Ideal.span {∏_k (X - C a_k)}`. -/
-theorem murphyQuotIdem_mul_of_ne {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {a : ι → K} (ha : Function.Injective a) {i j : ι} (hij : i ≠ j) :
+/-- **Mutual orthogonality `e_i * e_j = 0` for `i ≠ j`**, over a commutative ring. -/
+theorem murphyQuotIdem_mul_of_ne_of_isUnit {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {a : ι → K} (hau : ∀ i j, i ≠ j → IsUnit (a i - a j)) {i j : ι} (hij : i ≠ j) :
     murphyQuotIdem a i * murphyQuotIdem a j = 0 := by
   unfold murphyQuotIdem
   rw [← map_mul, ← map_zero (murphyQuotMk a)]
-  refine murphyQuotMk_eq_of_eval_eq ha (fun k => ?_)
+  refine murphyQuotMk_eq_of_eval_eq_of_isUnit hau (fun k => ?_)
   rw [Polynomial.eval_mul, Polynomial.eval_zero,
-    murphyLagrangePoly_eval ha i k, murphyLagrangePoly_eval ha j k]
+    murphyLagrangePoly_eval_of_isUnit hau i k, murphyLagrangePoly_eval_of_isUnit hau j k]
   by_cases hik : i = k
   · subst hik
     simp [hij.symm]
   · simp [hik]
 
-/-- **Property 5 (Eigenvalue reproduction `X * e_i = a_i • e_i`)** in
-    `K[X] ⧸ Ideal.span {∏_j (X - C a_j)}`. -/
-theorem murphyQuotIdem_X_mul {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {a : ι → K} (ha : Function.Injective a) (i : ι) :
+/-- **Eigenvalue reproduction `X * e_i = a_i • e_i`**, over a commutative ring. -/
+theorem murphyQuotIdem_X_mul_of_isUnit {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {a : ι → K} (hau : ∀ i j, i ≠ j → IsUnit (a i - a j)) (i : ι) :
     murphyQuotMk a Polynomial.X * murphyQuotIdem a i = a i • murphyQuotIdem a i := by
   unfold murphyQuotIdem
   rw [← map_mul, ← map_smul, Polynomial.smul_eq_C_mul]
-  refine murphyQuotMk_eq_of_eval_eq ha (fun j => ?_)
+  refine murphyQuotMk_eq_of_eval_eq_of_isUnit hau (fun j => ?_)
   simp only [Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_C,
-    murphyLagrangePoly_eval ha i j]
+    murphyLagrangePoly_eval_of_isUnit hau i j]
   by_cases hij : i = j
   · subst hij; simp
   · simp [hij]
 
-/-- **Cross-check 2 (Mutual orthogonality on a joint eigenbasis):**
-`e_λ * e_μ = δ_{λ,μ} e_λ` in `Module.End K V`. -/
-theorem shapeCentralEnd_mul [DecidableEq K]
+/-- **Mutual orthogonality on a joint eigenbasis**, over a commutative ring. -/
+theorem shapeCentralEnd_mul_of_isUnit [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V]
     {ι Λ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq Λ] {m : ℕ}
     (b : Module.Basis ι K V)
     (shapeOf : ι → Λ) (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
     (heig : ∀ (k : Fin m) (T' : ι), J k (b T') = c T' k • b T')
+    (hCu : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → IsUnit (x - y))
     (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
     (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k)
     (lam mu : Λ) :
     shapeCentralEnd shapeOf C J c lam * shapeCentralEnd shapeOf C J c mu =
       if lam = mu then shapeCentralEnd shapeOf C J c lam else 0 := by
+  have hA := shapeCentralEnd_apply_eigenvector_of_isUnit shapeOf C J c b heig hCu hc hsep
   refine b.ext (fun T' => ?_)
-  rw [Module.End.mul_apply,
-    shapeCentralEnd_apply_eigenvector shapeOf C J c b heig hc hsep mu T']
+  rw [Module.End.mul_apply, hA mu T']
   by_cases hlm : lam = mu
   · subst hlm
-    rw [if_pos rfl, shapeCentralEnd_apply_eigenvector shapeOf C J c b heig hc hsep lam T']
+    rw [if_pos rfl, hA lam T']
     by_cases hT : shapeOf T' = lam
-    · rw [if_pos hT,
-        shapeCentralEnd_apply_eigenvector shapeOf C J c b heig hc hsep lam T', if_pos hT]
+    · rw [if_pos hT, hA lam T', if_pos hT]
     · rw [if_neg hT, map_zero]
   · rw [if_neg hlm, LinearMap.zero_apply]
     by_cases hT : shapeOf T' = mu
-    · rw [if_pos hT,
-        shapeCentralEnd_apply_eigenvector shapeOf C J c b heig hc hsep lam T',
-        if_neg (fun h => hlm (h.symm.trans hT))]
+    · rw [if_pos hT, hA lam T', if_neg (fun h => hlm (h.symm.trans hT))]
     · rw [if_neg hT, map_zero]
 
-/-- **Idempotency (`e_λ * e_λ = e_λ`):** diagonal specialization of `shapeCentralEnd_mul`. -/
-theorem shapeCentralEnd_idem [DecidableEq K]
+/-- **Idempotency `e_λ * e_λ = e_λ`**, over a commutative ring. -/
+theorem shapeCentralEnd_idem_of_isUnit [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V]
     {ι Λ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq Λ] {m : ℕ}
     (b : Module.Basis ι K V)
     (shapeOf : ι → Λ) (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
     (heig : ∀ (k : Fin m) (T' : ι), J k (b T') = c T' k • b T')
+    (hCu : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → IsUnit (x - y))
     (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
     (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k)
     (lam : Λ) :
     shapeCentralEnd shapeOf C J c lam * shapeCentralEnd shapeOf C J c lam =
       shapeCentralEnd shapeOf C J c lam := by
-  rw [shapeCentralEnd_mul b shapeOf C J c heig hc hsep lam lam, if_pos rfl]
+  rw [shapeCentralEnd_mul_of_isUnit b shapeOf C J c heig hCu hc hsep lam lam, if_pos rfl]
 
 end JointEigenbasisLagrange
 
@@ -516,10 +521,19 @@ theorem qContent_mul_transpose_eq_one {R : Type*} [CommRing R] (i j : ℤ) (q : 
   have h0 : (2 * (j - i) + 2 * (i - j) : ℤ) = 0 := by ring
   rw [h0, zpow_zero, Units.val_one]
 
-/-- **Term-by-term bar covariance of `lagrangeFactor`.** For any ring involution `barK : K →+* K`
-fixing the finite spectrum `C` setwise (`∀ x ∈ C, barK x ∈ C`), applying `barK` to
-`lagrangeFactor C target evalAt` equals `lagrangeFactor C (barK target) (barK evalAt)`. -/
-theorem map_lagrangeFactor_bar {K : Type*} [Field K] [DecidableEq K]
+/-- An involutive ring endomorphism commutes with `Ring.inverse`. -/
+theorem map_ringInverse_of_involutive {K : Type*} [CommRing K] (barK : K →+* K)
+    (hbar_inv : Function.Involutive barK) (x : K) :
+    barK (Ring.inverse x) = Ring.inverse (barK x) := by
+  by_cases hx : IsUnit x
+  · symm
+    refine GenericParameter.inverse_eq_of_mul_eq_one ?_
+    rw [← map_mul, Ring.mul_inverse_cancel x hx, map_one]
+  · have hbx : ¬ IsUnit (barK x) := fun h => hx (by simpa [hbar_inv x] using h.map barK)
+    rw [Ring.inverse_non_unit x hx, Ring.inverse_non_unit _ hbx, map_zero]
+
+/-- **Term-by-term bar covariance of `lagrangeFactor`**, over a commutative ring. -/
+theorem map_lagrangeFactor_bar_ring {K : Type*} [CommRing K] [DecidableEq K]
     (barK : K →+* K) (hbar_inv : Function.Involutive barK)
     {C : Finset K} (hC : ∀ x ∈ C, barK x ∈ C) (target evalAt : K) :
     barK (lagrangeFactor C target evalAt) =
@@ -539,13 +553,10 @@ theorem map_lagrangeFactor_bar {K : Type*} [Field K] [DecidableEq K]
     apply hy.1
     rw [← hEq, hbar_inv y]
   · intro x _
-    rw [map_mul, map_inv₀, map_sub, map_sub]
+    rw [map_mul, map_ringInverse_of_involutive barK hbar_inv, map_sub, map_sub]
 
-/-- **Cross-check 3 & 4 (Content-inversion / transpose pairing on `shapeCentralEnd`):**
-Replacing the content family `c` by the inverted/transposed family `c ∘ conjTab` (where
-`conjTab : ι ≃ ι` intertwines `shapeOf` with `conjShape : Λ ≃ Λ`) maps `shapeCentralEnd` at `λ`
-to `shapeCentralEnd` at `conjShape λ`. -/
-theorem shapeCentralEnd_comp_conjTab {K : Type*} [Field K] [DecidableEq K]
+/-- **Content-inversion / transpose pairing on `shapeCentralEnd`**, over a commutative ring. -/
+theorem shapeCentralEnd_comp_conjTab_ring {K : Type*} [CommRing K] [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V]
     {ι Λ : Type*} [Fintype ι] [DecidableEq Λ] {m : ℕ}
     (shapeOf : ι → Λ) (conjShape : Λ ≃ Λ) (conjTab : ι ≃ ι)
@@ -569,11 +580,8 @@ theorem shapeCentralEnd_comp_conjTab {K : Type*} [Field K] [DecidableEq K]
   · intro T _
     rfl
 
-/-- **Transpose conjugation on the joint eigenbasis (`#`-involution):**
-Let `tauV : V ≃ₗ[K] V` permute the joint eigenbasis by tableau transposition
-`tauV (b T) = b (conjTab T)` with `conjTab` and `conjShape` involutive. Conjugating
-`shapeCentralEnd ... lam` by `tauV` yields `shapeCentralEnd ... (conjShape lam)`. -/
-theorem conj_shapeCentralEnd_eq_transpose {K : Type*} [Field K] [DecidableEq K]
+/-- **Transpose conjugation on the joint eigenbasis**, over a commutative ring. -/
+theorem conj_shapeCentralEnd_eq_transpose_of_isUnit {K : Type*} [CommRing K] [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V]
     {ι Λ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq Λ] {m : ℕ}
     (b : Module.Basis ι K V)
@@ -583,6 +591,7 @@ theorem conj_shapeCentralEnd_eq_transpose {K : Type*} [Field K] [DecidableEq K]
     (hsh : ∀ T : ι, shapeOf (conjTab T) = conjShape (shapeOf T))
     (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
     (heig : ∀ (k : Fin m) (T' : ι), J k (b T') = c T' k • b T')
+    (hCu : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → IsUnit (x - y))
     (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
     (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k)
     (tauV : V ≃ₗ[K] V) (htau : ∀ T : ι, tauV (b T) = b (conjTab T))
@@ -593,10 +602,9 @@ theorem conj_shapeCentralEnd_eq_transpose {K : Type*} [Field K] [DecidableEq K]
   have hsymm : tauV.symm (b T') = b (conjTab T') := by
     apply tauV.injective
     rw [tauV.apply_symm_apply, htau, hTabInv T']
+  have hA := shapeCentralEnd_apply_eigenvector_of_isUnit shapeOf C J c b heig hCu hc hsep
   rw [Module.End.mul_apply, Module.End.mul_apply, LinearEquiv.coe_toLinearMap,
-    LinearEquiv.coe_toLinearMap, hsymm,
-    shapeCentralEnd_apply_eigenvector shapeOf C J c b heig hc hsep lam (conjTab T'),
-    shapeCentralEnd_apply_eigenvector shapeOf C J c b heig hc hsep (conjShape lam) T']
+    LinearEquiv.coe_toLinearMap, hsymm, hA lam (conjTab T'), hA (conjShape lam) T']
   have hiff : shapeOf (conjTab T') = lam ↔ shapeOf T' = conjShape lam := by
     rw [hsh T']
     constructor
@@ -606,9 +614,8 @@ theorem conj_shapeCentralEnd_eq_transpose {K : Type*} [Field K] [DecidableEq K]
   · rw [if_pos (hiff.mpr h), if_pos h, htau, hTabInv T']
   · rw [if_neg (mt hiff.mp h), if_neg h, map_zero]
 
-/-- **Self-conjugate invariance (`λ = λ'`):** when `conjShape lam = lam`, transpose conjugation
-fixes `shapeCentralEnd ... lam`. -/
-theorem conj_shapeCentralEnd_self_conjugate {K : Type*} [Field K] [DecidableEq K]
+/-- **Self-conjugate invariance**, over a commutative ring. -/
+theorem conj_shapeCentralEnd_self_conjugate_of_isUnit {K : Type*} [CommRing K] [DecidableEq K]
     {V : Type*} [AddCommGroup V] [Module K V]
     {ι Λ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq Λ] {m : ℕ}
     (b : Module.Basis ι K V)
@@ -618,14 +625,15 @@ theorem conj_shapeCentralEnd_self_conjugate {K : Type*} [Field K] [DecidableEq K
     (hsh : ∀ T : ι, shapeOf (conjTab T) = conjShape (shapeOf T))
     (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
     (heig : ∀ (k : Fin m) (T' : ι), J k (b T') = c T' k • b T')
+    (hCu : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → IsUnit (x - y))
     (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
     (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k)
     (tauV : V ≃ₗ[K] V) (htau : ∀ T : ι, tauV (b T) = b (conjTab T))
     {lam : Λ} (hself : conjShape lam = lam) :
     tauV.toLinearMap * shapeCentralEnd shapeOf C J c lam * tauV.symm.toLinearMap =
       shapeCentralEnd shapeOf C J c lam := by
-  rw [conj_shapeCentralEnd_eq_transpose b shapeOf conjShape conjTab hTabInv hShapeInv hsh
-    C J c heig hc hsep tauV htau lam, hself]
+  rw [conj_shapeCentralEnd_eq_transpose_of_isUnit b shapeOf conjShape conjTab hTabInv hShapeInv
+    hsh C J c heig hCu hc hsep tauV htau lam, hself]
 
 end TransposeAndBarPairing
 
@@ -1196,6 +1204,232 @@ theorem h3QContent_separates (q : Kˣ) (hq4 : (q : K) ^ 4 ≠ 1) (hq6 : (q : K) 
   · exact ⟨1, Ne.symm hq2_ne_inv⟩
   · exact ⟨2, hqinv4_ne_2⟩
   · exact absurd rfl hne
+
+/-! ### Field forms of Parts 1–2
+
+Over a field every nonzero difference is a unit, so each statement below is the ring lemma of
+the same name with `_of_isUnit` / `_ring`, specialised. -/
+
+private theorem isUnit_sub_of_ne' {x y : K} (h : x ≠ y) :
+    IsUnit (x - y) := (sub_ne_zero.mpr h).isUnit
+
+theorem lagrangeFactor_self [DecidableEq K] {C : Finset K} {target : K} :
+    lagrangeFactor C target target = 1 :=
+  lagrangeFactor_self_of_isUnit (fun _ _ hne => isUnit_sub_of_ne' (Ne.symm hne))
+
+theorem lagrangeProjScalar_self [DecidableEq K] {ι κ : Type*} [Fintype κ]
+    (C : Finset K) (c : ι → κ → K) (T : ι) :
+    lagrangeProjScalar C c T T = 1 :=
+  lagrangeProjScalar_self_of_isUnit C c T (fun _ _ _ hne => isUnit_sub_of_ne' (Ne.symm hne))
+
+/-- Under joint eigenvalue separation, `lagrangeProjScalar` evaluates to the Kronecker delta on
+all pairs `(T, T')`. -/
+theorem lagrangeProjScalar_eq_ite [DecidableEq K] {ι κ : Type*} [DecidableEq ι] [Fintype κ]
+    (C : Finset K) (c : ι → κ → K)
+    (hc : ∀ (T : ι) (k : κ), c T k ∈ C)
+    (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : κ, c T k ≠ c T' k)
+    (T T' : ι) :
+    lagrangeProjScalar C c T T' = if T = T' then 1 else 0 :=
+  lagrangeProjScalar_eq_ite_of_isUnit C c (fun _ _ _ _ h => isUnit_sub_of_ne' h) hc hsep T T'
+
+theorem lagrangeEndFactor_apply_eigenvector [DecidableEq K]
+    {V : Type*} [AddCommGroup V] [Module K V]
+    (C : List K) (Jk : Module.End K V) (target eig : K) (v : V)
+    (heig : Jk v = eig • v) :
+    lagrangeEndFactor C Jk target v =
+      (((C.filter (fun x => x ≠ target)).map (fun x => (target - x)⁻¹ * (eig - x))).prod) • v := by
+  simpa only [Ring.inverse_eq_inv'] using
+    lagrangeEndFactor_apply_eigenvector_ring C Jk target eig v heig
+
+/-- **Eigenbasis evaluation of `lagrangeEndProj`.** On any joint eigenvector `v T'` with
+`J k (v T') = c T' k • v T'`, `lagrangeEndProj` acts as the Kronecker delta `δ_{T, T'}` whenever
+distinct indices carry distinct eigenvalue tuples in `C`. -/
+theorem lagrangeEndProj_apply_eigenvector [DecidableEq K]
+    {V : Type*} [AddCommGroup V] [Module K V] {ι : Type*} [DecidableEq ι] {m : ℕ}
+    (C : List K) (Jk : Fin m → Module.End K V) (c : ι → Fin m → K)
+    (v : ι → V)
+    (heig : ∀ (k : Fin m) (T' : ι), Jk k (v T') = c T' k • v T')
+    (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
+    (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k)
+    (T T' : ι) :
+    lagrangeEndProj C Jk c T (v T') = if T = T' then v T' else 0 :=
+  lagrangeEndProj_apply_eigenvector_of_isUnit C Jk c v heig
+    (fun _ _ _ _ h => isUnit_sub_of_ne' h) hc hsep T T'
+
+theorem shapeCentralEnd_apply_eigenvector [DecidableEq K]
+    {V : Type*} [AddCommGroup V] [Module K V]
+    {ι Λ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq Λ] {m : ℕ}
+    (shapeOf : ι → Λ) (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
+    (v : ι → V)
+    (heig : ∀ (k : Fin m) (T' : ι), J k (v T') = c T' k • v T')
+    (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
+    (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k)
+    (lam : Λ) (T' : ι) :
+    shapeCentralEnd shapeOf C J c lam (v T') = if shapeOf T' = lam then v T' else 0 :=
+  shapeCentralEnd_apply_eigenvector_of_isUnit shapeOf C J c v heig
+    (fun _ _ _ _ h => isUnit_sub_of_ne' h) hc hsep lam T'
+
+/-- **Cross-check 1 (Sum-to-identity on a joint eigenbasis):**
+`∑_λ shapeCentralEnd ... λ = 1` in `Module.End K V`. -/
+theorem shapeCentralEnd_sum_eq_one [DecidableEq K]
+    {V : Type*} [AddCommGroup V] [Module K V]
+    {ι Λ : Type*} [Fintype ι] [DecidableEq ι] [Fintype Λ] [DecidableEq Λ] {m : ℕ}
+    (b : Module.Basis ι K V)
+    (shapeOf : ι → Λ) (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
+    (heig : ∀ (k : Fin m) (T' : ι), J k (b T') = c T' k • b T')
+    (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
+    (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k) :
+    (∑ lam : Λ, shapeCentralEnd shapeOf C J c lam) = 1 :=
+  shapeCentralEnd_sum_eq_one_of_isUnit b shapeOf C J c heig
+    (fun _ _ _ _ h => isUnit_sub_of_ne' h) hc hsep
+
+private theorem hau_of_injective {ι : Type*} {a : ι → K}
+    (ha : Function.Injective a) : ∀ i j, i ≠ j → IsUnit (a i - a j) :=
+  fun _ _ h => isUnit_sub_of_ne' (ha.ne h)
+
+/-- **Property 1 (Kronecker evaluation `L_i(a_j) = δ_{ij}`):** for pairwise distinct `a : ι → K`,
+    `murphyLagrangePoly a i` evaluates to `1` at `a i` and `0` at `a j` (`j ≠ i`). -/
+theorem murphyLagrangePoly_eval {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {a : ι → K} (ha : Function.Injective a) (i j : ι) :
+    (murphyLagrangePoly a i).eval (a j) = if i = j then 1 else 0 :=
+  murphyLagrangePoly_eval_of_isUnit (hau_of_injective ha) i j
+
+/-- Root-product divisibility over a field: any polynomial vanishing at pairwise distinct
+    nodes `{a j | j ∈ s}` is divisible by `∏_{j ∈ s} (X - C a_j)`. -/
+theorem nodalFinset_dvd_of_eval_eq_zero {ι : Type*} [DecidableEq ι]
+    {a : ι → K} (ha : Function.Injective a) :
+    ∀ (s : Finset ι) {P : Polynomial K},
+      (∀ j ∈ s, P.eval (a j) = 0) →
+      (∏ j ∈ s, (Polynomial.X - Polynomial.C (a j))) ∣ P :=
+  nodalFinset_dvd_of_eval_eq_zero_of_isUnit (hau_of_injective ha)
+
+/-- Two polynomials in `K[X]` that take equal values at all pairwise distinct nodes `a j`
+    project to the same element in `MurphySpectrumQuot a`. -/
+theorem murphyQuotMk_eq_of_eval_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {a : ι → K} (ha : Function.Injective a) {P Q : Polynomial K}
+    (heval : ∀ j : ι, P.eval (a j) = Q.eval (a j)) :
+    murphyQuotMk a P = murphyQuotMk a Q :=
+  murphyQuotMk_eq_of_eval_eq_of_isUnit (hau_of_injective ha) heval
+
+/-- **Property 2a (Exact polynomial completeness `∑_i L_i(X) = 1` in `K[X]`).** -/
+theorem murphyLagrangePoly_sum_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {a : ι → K} (ha : Function.Injective a) :
+    (∑ i : ι, murphyLagrangePoly a i) = 1 :=
+  murphyLagrangePoly_sum_eq_one_of_isUnit (hau_of_injective ha)
+
+/-- **Property 2b (Quotient completeness `∑_i e_i = 1`):** holds for every `[Fintype ι]`. -/
+theorem murphyQuotIdem_sum_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {a : ι → K} (ha : Function.Injective a) :
+    (∑ i : ι, murphyQuotIdem a i) = 1 :=
+  murphyQuotIdem_sum_eq_one_of_isUnit (hau_of_injective ha)
+
+/-- **Property 3 (Idempotency `e_i² = e_i`).** -/
+theorem murphyQuotIdem_sq {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {a : ι → K} (ha : Function.Injective a) (i : ι) :
+    murphyQuotIdem a i ^ 2 = murphyQuotIdem a i :=
+  murphyQuotIdem_sq_of_isUnit (hau_of_injective ha) i
+
+/-- **Property 4 (Mutual orthogonality `e_i * e_j = 0` for `i ≠ j`).** -/
+theorem murphyQuotIdem_mul_of_ne {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {a : ι → K} (ha : Function.Injective a) {i j : ι} (hij : i ≠ j) :
+    murphyQuotIdem a i * murphyQuotIdem a j = 0 :=
+  murphyQuotIdem_mul_of_ne_of_isUnit (hau_of_injective ha) hij
+
+/-- **Property 5 (Eigenvalue reproduction `X * e_i = a_i • e_i`).** -/
+theorem murphyQuotIdem_X_mul {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {a : ι → K} (ha : Function.Injective a) (i : ι) :
+    murphyQuotMk a Polynomial.X * murphyQuotIdem a i = a i • murphyQuotIdem a i :=
+  murphyQuotIdem_X_mul_of_isUnit (hau_of_injective ha) i
+
+/-- **Cross-check 2 (Mutual orthogonality on a joint eigenbasis):**
+`e_λ * e_μ = δ_{λ,μ} e_λ` in `Module.End K V`. -/
+theorem shapeCentralEnd_mul [DecidableEq K]
+    {V : Type*} [AddCommGroup V] [Module K V]
+    {ι Λ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq Λ] {m : ℕ}
+    (b : Module.Basis ι K V)
+    (shapeOf : ι → Λ) (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
+    (heig : ∀ (k : Fin m) (T' : ι), J k (b T') = c T' k • b T')
+    (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
+    (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k)
+    (lam mu : Λ) :
+    shapeCentralEnd shapeOf C J c lam * shapeCentralEnd shapeOf C J c mu =
+      if lam = mu then shapeCentralEnd shapeOf C J c lam else 0 :=
+  shapeCentralEnd_mul_of_isUnit b shapeOf C J c heig (fun _ _ _ _ h => isUnit_sub_of_ne' h)
+    hc hsep lam mu
+
+/-- **Idempotency (`e_λ * e_λ = e_λ`):** diagonal specialization of `shapeCentralEnd_mul`. -/
+theorem shapeCentralEnd_idem [DecidableEq K]
+    {V : Type*} [AddCommGroup V] [Module K V]
+    {ι Λ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq Λ] {m : ℕ}
+    (b : Module.Basis ι K V)
+    (shapeOf : ι → Λ) (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
+    (heig : ∀ (k : Fin m) (T' : ι), J k (b T') = c T' k • b T')
+    (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
+    (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k)
+    (lam : Λ) :
+    shapeCentralEnd shapeOf C J c lam * shapeCentralEnd shapeOf C J c lam =
+      shapeCentralEnd shapeOf C J c lam :=
+  shapeCentralEnd_idem_of_isUnit b shapeOf C J c heig (fun _ _ _ _ h => isUnit_sub_of_ne' h)
+    hc hsep lam
+
+/-- **Term-by-term bar covariance of `lagrangeFactor`.** -/
+theorem map_lagrangeFactor_bar [DecidableEq K]
+    (barK : K →+* K) (hbar_inv : Function.Involutive barK)
+    {C : Finset K} (hC : ∀ x ∈ C, barK x ∈ C) (target evalAt : K) :
+    barK (lagrangeFactor C target evalAt) =
+      lagrangeFactor C (barK target) (barK evalAt) :=
+  map_lagrangeFactor_bar_ring barK hbar_inv hC target evalAt
+
+/-- **Cross-check 3 & 4 (Content-inversion / transpose pairing on `shapeCentralEnd`).** -/
+theorem shapeCentralEnd_comp_conjTab [DecidableEq K]
+    {V : Type*} [AddCommGroup V] [Module K V]
+    {ι Λ : Type*} [Fintype ι] [DecidableEq Λ] {m : ℕ}
+    (shapeOf : ι → Λ) (conjShape : Λ ≃ Λ) (conjTab : ι ≃ ι)
+    (hsh : ∀ T : ι, shapeOf (conjTab T) = conjShape (shapeOf T))
+    (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K) (lam : Λ) :
+    shapeCentralEnd shapeOf C J (fun T => c (conjTab T)) lam =
+      shapeCentralEnd shapeOf C J c (conjShape lam) :=
+  shapeCentralEnd_comp_conjTab_ring shapeOf conjShape conjTab hsh C J c lam
+
+/-- **Transpose conjugation on the joint eigenbasis (`#`-involution).** -/
+theorem conj_shapeCentralEnd_eq_transpose [DecidableEq K]
+    {V : Type*} [AddCommGroup V] [Module K V]
+    {ι Λ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq Λ] {m : ℕ}
+    (b : Module.Basis ι K V)
+    (shapeOf : ι → Λ) (conjShape : Λ ≃ Λ) (conjTab : ι ≃ ι)
+    (hTabInv : Function.Involutive conjTab)
+    (hShapeInv : Function.Involutive conjShape)
+    (hsh : ∀ T : ι, shapeOf (conjTab T) = conjShape (shapeOf T))
+    (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
+    (heig : ∀ (k : Fin m) (T' : ι), J k (b T') = c T' k • b T')
+    (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
+    (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k)
+    (tauV : V ≃ₗ[K] V) (htau : ∀ T : ι, tauV (b T) = b (conjTab T))
+    (lam : Λ) :
+    tauV.toLinearMap * shapeCentralEnd shapeOf C J c lam * tauV.symm.toLinearMap =
+      shapeCentralEnd shapeOf C J c (conjShape lam) :=
+  conj_shapeCentralEnd_eq_transpose_of_isUnit b shapeOf conjShape conjTab hTabInv hShapeInv hsh
+    C J c heig (fun _ _ _ _ h => isUnit_sub_of_ne' h) hc hsep tauV htau lam
+
+/-- **Self-conjugate invariance (`λ = λ'`).** -/
+theorem conj_shapeCentralEnd_self_conjugate [DecidableEq K]
+    {V : Type*} [AddCommGroup V] [Module K V]
+    {ι Λ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq Λ] {m : ℕ}
+    (b : Module.Basis ι K V)
+    (shapeOf : ι → Λ) (conjShape : Λ ≃ Λ) (conjTab : ι ≃ ι)
+    (hTabInv : Function.Involutive conjTab)
+    (hShapeInv : Function.Involutive conjShape)
+    (hsh : ∀ T : ι, shapeOf (conjTab T) = conjShape (shapeOf T))
+    (C : List K) (J : Fin m → Module.End K V) (c : ι → Fin m → K)
+    (heig : ∀ (k : Fin m) (T' : ι), J k (b T') = c T' k • b T')
+    (hc : ∀ (T' : ι) (k : Fin m), c T' k ∈ C)
+    (hsep : ∀ T T' : ι, T ≠ T' → ∃ k : Fin m, c T k ≠ c T' k)
+    (tauV : V ≃ₗ[K] V) (htau : ∀ T : ι, tauV (b T) = b (conjTab T))
+    {lam : Λ} (hself : conjShape lam = lam) :
+    tauV.toLinearMap * shapeCentralEnd shapeOf C J c lam * tauV.symm.toLinearMap =
+      shapeCentralEnd shapeOf C J c lam :=
+  conj_shapeCentralEnd_self_conjugate_of_isUnit b shapeOf conjShape conjTab hTabInv hShapeInv
+    hsh C J c heig (fun _ _ _ _ h => isUnit_sub_of_ne' h) hc hsep tauV htau hself
 
 end ConcreteH2AndH3
 
