@@ -78,7 +78,7 @@ theorem inverse_insertion (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (h1 : |q| ≠ 
     weakVertex q⁻¹ (flip q σ) - flip q σ = (q - q⁻¹) • rightLine q σ := by
   rw [weakVertex_inverse_letter hq hq2 h1 hs]
   have e := WeakVertexLeftProjector.weakVertex_sub_letter hq hq2 hs
-  have f : flip q σ = σ - (q - q⁻¹) • (1 : A) := rfl
+  have f : flip q σ = σ - (q - q⁻¹) • (1 : A) := by rw [Helicity.flip, Ring.inverse_eq_inv']
   have g : leftLine q σ = 1 - rightLine q σ :=
     eq_sub_of_add_eq (leftLine_add_rightLine hq2)
   rw [f, sub_sub_eq_add_sub, ← sub_add_eq_add_sub, e, g]

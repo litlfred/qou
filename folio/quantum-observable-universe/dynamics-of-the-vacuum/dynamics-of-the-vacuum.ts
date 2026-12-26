@@ -31,6 +31,10 @@ export default chapter({
         "hyperbolic-coordinate-o-reading",
         "quantum-planck-constant",
         "q-step",
+        "jackson-q-calculus-geometric-grid",
+        "jackson-q-calculus-geometric-grid-proof",
+        "quantum-integer-growth-bounds",
+        "quantum-integer-growth-bounds-proof",
       ],
     }),
 

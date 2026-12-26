@@ -158,8 +158,7 @@ theorem finrank_of_isRational {x : F} (hx : IsRational k x) {p q : k[X]} (hpq : 
     congr 2 <;> ext a <;> simp [RatFunc.algebraMap_C]
   have hroot : aeval x P = 0 := by
     rw [hP, map_sub, map_mul, aeval_C, aeval_map_algebraMap, aeval_map_algebraMap, hU]
-    field_simp
-    ring
+    rw [div_mul_cancel₀ _ hqx, sub_self]
   have hirr := irreducible_sub_mul hpq hd
   have hint : IsIntegral (RatFunc k) x :=
     (show IsAlgebraic (RatFunc k) x from ⟨P, hirr.ne_zero, hroot⟩).isIntegral

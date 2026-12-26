@@ -69,22 +69,25 @@ structure ObjectData where
 dimension is what remains of the seven imaginary directions after the stabilised
 real line is removed, halved.
 
-`FSType.complex` is the Günaydin–Gürsey input (bean `qou-8pl3`, gap (i)) — a
-citation here, not a derivation. -/
+`FSType.complex` and the triality class `1` are inputs taken from
+Günaydin–Gürsey (bean `qou-8pl3`, gap (i)): citations here, not derivations. -/
 def colourTripleData : ObjectData :=
   { dim := (7 - 1) / 2, fs := .complex, tri := triality 1 0 }
 
 /-- The flavour triple, as the `SU(3)` fundamental with Dynkin label `(1,0)`,
 dimension by the Weyl formula `(a+1)(b+1)(a+b+2)/2`.
 
-Here `FSType.complex` **is** derived: triality `1 ≠ 0`, so the fundamental is not
-self-dual (`fundamental_not_selfDual`), hence complex type. -/
+The Frobenius–Schur type and the triality class are set here as inputs, the
+standard data of the `(1,0)` fundamental (its triality `1 ≠ 0` is why it is not
+self-dual, `fundamental_not_selfDual`, but that lemma is not used to build this
+record). -/
 def flavourTripleData : ObjectData :=
   { dim := (1 + 1) * (0 + 1) * (1 + 0 + 2) / 2, fs := .complex, tri := triality 1 0 }
 
-/-- The two triples carry **identical** object-level data. The dimensions arrive
-by genuinely different routes — `(7-1)/2` from the octonion decomposition,
-`2·1·3/2` from the Weyl dimension formula — and agree at 3. -/
+/-- The two triples carry **identical** object-level data. Only the dimensions are
+computed, by different routes — `(7-1)/2` from the octonion decomposition,
+`2·1·3/2` from the Weyl dimension formula — and agree at 3; the type and triality
+agree because they are input with the same values. -/
 theorem colour_eq_flavour_data : colourTripleData = flavourTripleData := by decide
 
 /-- **The class exclusion.** A gate is a verdict-valued function of what it can
@@ -175,5 +178,17 @@ theorem separation_requires_the_channel :
         gate (colourTripleData, colourChannel)
           ≠ gate (flavourTripleData, flavourDecupletChannel)) :=
   ⟨no_object_gate_separates, some_channel_gate_separates⟩
+
+/-- **`prop:flavour-colour-object-gates-blind`, bundled.** No gate reading only the
+object data separates the two triples; a gate that also reads the Young channel
+does, and the colour channel differs from both the decuplet and the octet
+flavour channel. -/
+theorem flavour_colour_object_gates_blind :
+    ((∀ gate : ObjectData → Bool, gate colourTripleData = gate flavourTripleData)
+      ∧ (∃ gate : ObjectData × Channel3 → Bool,
+          gate (colourTripleData, colourChannel)
+            ≠ gate (flavourTripleData, flavourDecupletChannel)))
+    ∧ (colourChannel ≠ flavourDecupletChannel ∧ colourChannel ≠ flavourOctetChannel) :=
+  ⟨separation_requires_the_channel, colourChannel_ne_flavourChannels⟩
 
 end QOU.Eightfold.FlavourColourDiscriminator
