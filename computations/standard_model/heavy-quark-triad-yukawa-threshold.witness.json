@@ -1,0 +1,191 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T09:47:50.334283+00:00",
+  "commitSha": "ca6ed1d1f215afdac20a7be8ff0d76dc2a8e3a09",
+  "assertions": [
+    {
+      "name": "sympy_all_seven_lean_theorems_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HeavyQuarkTriadAndYukawaThresholdBridge exact SymPy ring checks (7/7 theorems)"
+    },
+    {
+      "name": "pure_algebraic_f11_jm_and_yt_residuals",
+      "computed": "7.1436711955142186388e-102",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "c_10=9+h^2(h^2+6), e_3^2=q^4 c_10 e_1^2, y_t^2 v^2=2 m_t^2"
+    },
+    {
+      "name": "structural_ordering_hierarchy_renormalon_and_quark_koide_obstructions",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorems 1-7: 9<c_10, ms<mc<mb<mt, mb/mtau>2, yt^2<2<4pi, R2(t)<R2(b)<R2(c), Q_cbt scheme flip, Q_dsb>2/3, Q_uct>4/5"
+    },
+    {
+      "name": "dual_engine_mpmath_vs_flint_arb_agreement",
+      "computed": "1.0547654549510530693e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "105-dps mpmath vs 115-dps flint.arb across all 34 derived heavy-quark & Koide quantities"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii",
+      "computed": "1.3644921062443415151e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-88",
+      "source": "Rigorous python-flint Arb ball radii across all 34 derived heavy-quark quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 113,
+  "computation": "heavy-quark-triad-yukawa-threshold",
+  "scriptFile": "heavy_quark_triad_yukawa_threshold_probe.py",
+  "scriptHash": "121447d8503f",
+  "scriptCommitSha": "ca6ed1d1f215afdac20a7be8ff0d76dc2a8e3a09",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 60,
+    "guard_digits": 45,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/heavy_quark_triad_yukawa_threshold_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/heavy_quark_triad_yukawa_threshold_probe.py"
+  },
+  "description": "Zero-fit dual 115-dps python-flint + 105-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.MassTheory.HeavyQuarkTriadAndYukawaThresholdBridge: F11 c_10=[3]_q^2 charm lift & Bring H_5(q) JM lock, 2L QCD mass anomalous dimension & b-tau RG amplification, top-Yukawa Jacobian & perturbative IR band, 1L/2L GBGS MS-bar->Pole conversion & t->b->c renormalon degradation, and quark Koide-analog obstructions (0 measurement-based gates, selected='none', fake_retirements=0).",
+  "data": {
+    "protocol": {
+      "working_dps_mpmath": 105,
+      "working_dps_flint_arb": 115,
+      "output_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_assertions": 0,
+      "sympy_total_defects": 0,
+      "sympy_per_theorem": {
+        "thm1_f11_c10_and_h5_jm_lock_defects": 0,
+        "thm2_qcd_anomalous_dim_positivity_defects": 0,
+        "thm3_pendleton_ross_hill_gap_defects": 0,
+        "thm4_msbar_pole_2l_shift_defects": 0,
+        "thm5_universal_5x_gap_and_4over5_defects": 0,
+        "thm6_georgi_jarlskog_down_koide_defects": 0,
+        "thm7_flavour_blind_scale_invariance_defects": 0
+      },
+      "global_max_algebraic_residual": "7.1436711955142186388e-102",
+      "global_max_dual_mp_vs_arb_rel_diff": "1.0547654549510530693e-104",
+      "global_max_flint_arb_radius": "1.3644921062443415151e-113"
+    },
+    "pillar1_heavy_quark_locks_and_hierarchy": {
+      "verdict": "STRICT_HEAVY_QUARK_HIERARCHY_AND_F11_C10_CHARM_LIFT_VERIFIED",
+      "q_dim_3_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "c10_eq_q3_sq_85dps": "9.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+      "f11_charm_lift_over_classical9_pct_85dps": "2.934972042882447048471695429680997344451802921518408698102029103278845398101601353092",
+      "jm_e1_85dps": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "jm_e2_85dps": "0.5179532498183459375471101827762736396207805095131552131206164135350417518304223629966",
+      "jm_e3_85dps": "0.8701980267491080179993308838982099140984948076439580951324782810992489267217005096322",
+      "m_b_over_m_tau_85dps": "2.305364116119516495995607137785201447141714020553724430764092582770094378746810747208",
+      "m_t_over_m_b_85dps": "39.8901715632836868415183899435553238900283835230762300071113826339359289914352611612",
+      "m_b_over_m_c_85dps": "3.211202683786667105229180117538181312653906586688249462637136421004886604247291837667",
+      "m_c_over_m_s_85dps": "13.3107450660147798683592574965311334371413165382533998152906033357719886325423048118",
+      "y_t_mt_85dps": "0.9385937853919568169913891317529410511236975112762317189499558457462149622755849651852",
+      "y_t_sq_mt_85dps": "0.8809582939764026899866306215457345640927664572338027268889206526485658139272816471276"
+    },
+    "pillar2_qcd_msbar_pole_and_renormalon_hierarchy": {
+      "verdict": "STRICT_T_TO_B_TO_C_RENORMALON_DEGRADATION_AND_POLE_POSITIVITY_VERIFIED",
+      "gbgs_K2_nl5_top_85dps": "8.236561701073600491796124156847221850312127701477506722871377689290486926828100190325",
+      "gbgs_K2_nl4_bot_85dps": "9.277928612245231526175818101284785802273999890768661757672119321302711639184722703825",
+      "gbgs_K2_nl3_chm_85dps": "10.31929552341686256055551204572234975423587208005981679247286095331493635154134521733",
+      "R2L_pole_over_msbar_top_85dps": "1.055693407392702035879065517622866416753541951213719906694865115496519511947496122528",
+      "R2L_pole_over_msbar_bot_85dps": "1.141992208444650866835806071603694616975365091101336833622958413956685266341432356522",
+      "R2L_pole_over_msbar_chm_85dps": "1.299981425465959654929254595921785830664952093924786341212067127411489248214247506609",
+      "ratio_2L_over_1L_top_85dps": "0.2127630951531673832236786690719057463937327526370482038515624650345189430148213600211",
+      "ratio_2L_over_1L_bot_85dps": "0.4955068483252839153888534791136979986184612251586490457783998381061023165970084363283",
+      "ratio_2L_over_1L_chm_85dps": "0.911124835642469393125483951972296018787681612561136106602311119474847081721310294811",
+      "gamma_m_2L_top_85dps": "0.2044621358590226139781266415520494660991109026873506134793865143493058112970828273368",
+      "gamma_m_2L_bot_85dps": "0.5811965313878713294866304888723690771027978202593971520060314216241321642574129118741",
+      "gamma_m_2L_chm_85dps": "1.311679443278148355406750699403787272390528192939512159305292881491590850008582525664",
+      "m_t_pole_2L_GeV_85dps": "172.5135389188203245833455365143230937975788706374171441384161906827241867852887365861",
+      "m_b_pole_2L_GeV_85dps": "4.678241223358502971863354707239026965702563643550667023914215389386890745045506771652",
+      "m_c_pole_2L_GeV_85dps": "1.658398512655138668629135104626071927629460693619072283712827379830606377906244974165"
+    },
+    "pillar3_quark_koide_analog_obstructions": {
+      "verdict": "NAIVE_QUARK_KOIDE_UNIVERSALITY_ALGEBRAICALLY_EXCLUDED_IN_ALL_THREE_TRIADS",
+      "Q_cbt_common_MZ_85dps": "0.7142726642770410368620175774954444609820780297084648374621198108452000147859416187106",
+      "Q_cbt_self_scale_MSbar_F11_85dps": "0.6645585450876667786144850631000993154485129623547069230556718395945961166432721134217",
+      "Q_cbt_self_scale_MSbar_cl9_85dps": "0.6654482976284338884484497339736872453865731390972231507623297750592821735209397456904",
+      "Q_cbt_2L_pole_85dps": "0.6502051317138346810457836122697007083331381750848832212238119635990605030296022624835",
+      "Q_dsb_GJ_common_scale_85dps": "0.7454247515900250171415542423358993873774032458229854851498328257930367350333786514712",
+      "Q_dsb_low_energy_85dps": "0.7300587409010352514506778134498884461968622897018517400126564325947449058097806993288",
+      "Q_uct_geometric_up_85dps": "0.8387913270675070560594177816559724047316327663710082396815007366988443550739053618954"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: PDG 2024 and FLAG 2024 quark mass benchmarks enter strictly as post-derivation comparison targets; zero measured literals enter any derivation or pass/fail assertion.",
+      "sources": {
+        "PDG_2024_heavy_and_light_quarks": {
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)",
+          "role": "Post-derivation experimental comparison target only",
+          "m_t_pole_GeV": "172.57",
+          "m_t_pole_sigma_GeV": "0.29",
+          "m_t_msbar_GeV": "162.5",
+          "m_t_msbar_sigma_GeV": "1.5",
+          "m_b_msbar_GeV": "4.183",
+          "m_b_msbar_sigma_GeV": "0.007",
+          "m_c_msbar_GeV": "1.2730",
+          "m_c_msbar_sigma_GeV": "0.0046",
+          "m_s_2GeV_MeV": "93.5",
+          "m_s_2GeV_sigma_MeV": "0.8"
+        },
+        "FLAG_2024_lattice_quark_masses": {
+          "citation": "Y. Aoki et al. (Flavour Lattice Averaging Group, FLAG 2024), arXiv:2411.04268 (2024): N_f = 2+1+1 lattice averages for m_b(m_b), m_c(m_c), m_s(2 GeV)",
+          "role": "Post-derivation lattice-QCD comparison reference only",
+          "m_b_msbar_GeV": "4.195",
+          "m_b_msbar_sigma_GeV": "0.014",
+          "m_c_msbar_GeV": "1.278",
+          "m_c_msbar_sigma_GeV": "0.006",
+          "m_s_2GeV_MeV": "93.44",
+          "m_s_2GeV_sigma_MeV": "0.68"
+        },
+        "GBGS_1990_and_CKS_1998": {
+          "citation": "N. Gray, D. J. Broadhurst, W. Grafe, K. Schilcher, Z. Phys. C 48, 673 (1990); K. G. Chetyrkin, B. A. Kniehl, M. Steinhauser, Nucl. Phys. B 510, 61 (1998)",
+          "role": "Exact perturbative 2-loop MS-bar->Pole conversion and flavor-threshold decoupling formulas"
+        },
+        "Georgi_Jarlskog_1979_and_Pendleton_Ross_1981": {
+          "citation": "H. Georgi, C. Jarlskog, Phys. Lett. B 86, 297 (1979); B. Pendleton, G. G. Ross, Phys. Lett. B 98, 291 (1981)",
+          "role": "Exact mathematical definitions of B-L Clebsch unification and top IR quasi-fixed point"
+        }
+      },
+      "diagnostic_post_derivation_comparisons": {
+        "m_t_pole_2L_pull_PDG2024_sigma": "-0.1946933834",
+        "m_t_msbar_pull_PDG2024_sigma": "0.6083585826",
+        "m_b_k7_pull_PDG2024_sigma": "-12.34836853",
+        "m_b_k7_pull_FLAG2024_sigma": "-7.031327124",
+        "m_c_k7_F11_pull_PDG2024_sigma": "0.588998054",
+        "m_c_k7_F11_pull_FLAG2024_sigma": "-0.3817681586",
+        "m_c_k7_cl9_pull_PDG2024_sigma": "-5.234586632",
+        "m_s_k7_2GeV_pull_PDG2024_sigma": "2.925712199"
+      }
+    }
+  }
+}
