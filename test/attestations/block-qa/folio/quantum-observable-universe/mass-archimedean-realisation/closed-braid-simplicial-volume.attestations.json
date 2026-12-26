@@ -38,6 +38,21 @@
         "reviewed_at": "2026-12-26T19:14:27.650017Z",
         "reviewed_sha": "3198ef199c80c91fda8227adb7183a6110252357",
         "evidence": "Independent review; I did not write the block or its Lean. Built the 1,440 files behind QOU.LinkCarrier.volume_values from source at 3198ef199c8: no error, no sorry; axioms propext, Classical.choice, Quot.sound only. The STATEMENT matches the Lean: definitions, part 1 (volume is a function on closed braids up to Markov moves, braidVol_markov), parts 2 to 4 clause by clause; not vacuous (the Borromean value 8G/v3 is positive); it claims no more than is proved. The PROOF FAILS in the paragraph The base points. It says the simplices that keep both moving points are carried by the group from one crossing to the next and cancel since w is closed. In Lean (K_mem_of_moving, Z_mem, used in vol_region) the four such simplices cancel in pairs inside one crossing, by the translation by the inverse of the meridian b, for every colouring, and closedness is not used. Closedness is used for other terms, those in which a or b is left out: they telescope along the braid (d_Z, S_congr), and the text never mentions them. The change of the fixed point p (vol_point, K_of_const: simplices with two fixed points do not depend on the region and cancel at each crossing) is not explained either. Minor, Step 4: of the two simplices of a crossing that cancel, one cancels with the next crossing and one with the previous (IsTwist.sum_K), not both with the next. Steps 1, 2, 3, 5 and the rest of Step 4 follow the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "e119dbd2afe5",
+          "ts": "ff662b6588f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:confinement-thread-independent",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T21:28:53.103211Z",
+        "reviewed_sha": "78cc1096dd169d537df78312d5c9a60089683b86",
+        "evidence": "Second reading, after the fix of the narrative proof (closed-braid-simplicial-volume-proof.md, sha256 1b739820067d). Both defects of my fail of the same day are gone. The base points: the text now says that when r changes, the simplices with both moving points cancel in pairs at each crossing by the translation by the inverse of b (K_mem_of_moving, vol_region); that when p changes, the simplices with both fixed points do not depend on the region and cancel at each crossing (K_of_const, vol_point); and that the simplices with a or b left out telescope along the braid and vanish since w is closed (d_Z, S_congr). Step 4: one simplex cancels with the next crossing and one with the previous (IsTwist.sum_K). Nothing else in the block or in its Lean changed since 3198ef199c8, where I built QOU.LinkCarrier.volume_values with all its imports: no sorry, axioms propext, Classical.choice, Quot.sound only. The statement matches the Lean, is not vacuous and claims no more than is proved."
       }
     ]
   }
