@@ -137,7 +137,12 @@ theorem jet_qint (k : ℕ) (hk : 0 < k) :
   refine ⟨e0, ?_⟩
   simp only [J, Prod.mk.injEq, κ1, κ2, κ3, κ4, e0, e1, e2, e3, e4, sum_range_cast,
     sum_range_cast_sq, sum_range_cast_cube, sum_range_cast_four]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> field_simp <;> ring
+  have ek : (k : ℚ) * (k : ℚ)⁻¹ = 1 := mul_inv_cancel₀ hk'
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [div_eq_mul_inv]
+  · linear_combination (((k : ℚ) - 1) / 2) * ek
+  · linear_combination (-((k : ℚ) - 1) * (3 * (k : ℚ) ^ 2 * (k : ℚ)⁻¹ - 3 * (k : ℚ) * (k : ℚ)⁻¹ - (k : ℚ) - 1) / 12) * ek
+  · linear_combination ((k : ℚ) ^ 2 * (k : ℚ)⁻¹ * ((k : ℚ) - 1) ^ 2 * ((k : ℚ) * (k : ℚ)⁻¹ - (k : ℚ)⁻¹ - 1) / 4) * ek
+  · linear_combination (-((k : ℚ) - 1) * (45 * (k : ℚ) ^ 6 * (k : ℚ)⁻¹ ^ 3 - 135 * (k : ℚ) ^ 5 * (k : ℚ)⁻¹ ^ 3 - 75 * (k : ℚ) ^ 5 * (k : ℚ)⁻¹ ^ 2 + 135 * (k : ℚ) ^ 4 * (k : ℚ)⁻¹ ^ 3 + 165 * (k : ℚ) ^ 4 * (k : ℚ)⁻¹ ^ 2 + 25 * (k : ℚ) ^ 4 * (k : ℚ)⁻¹ - 45 * (k : ℚ) ^ 3 * (k : ℚ)⁻¹ ^ 3 - 105 * (k : ℚ) ^ 3 * (k : ℚ)⁻¹ ^ 2 - 35 * (k : ℚ) ^ 3 * (k : ℚ)⁻¹ + (k : ℚ) ^ 3 + 15 * (k : ℚ) ^ 2 * (k : ℚ)⁻¹ ^ 2 + 5 * (k : ℚ) ^ 2 * (k : ℚ)⁻¹ + (k : ℚ) ^ 2 + 5 * (k : ℚ) * (k : ℚ)⁻¹ + (k : ℚ) + 1) / 120) * ek
 
 lemma map_qint (k : ℕ) : (qint k).map (Int.castRingHom ℚ) = qintQ k := by
   simp [qint, qintQ, Polynomial.map_sum]
@@ -219,6 +224,9 @@ theorem κ2_cleared_tail {E P : ℚ[X]} (hE : E = (X - 1) ^ 2 * P) (c : ℚ)
   have hP : m0 P ≠ 0 := by intro h; apply h2; rw [e2, h]; ring
   have hc : m1 P = (c - 1) * m0 P := by rw [e3, e2] at h3; linarith
   unfold κ2
-  rw [e4, e3, e2, hc] <;> field_simp <;> ring
+  rw [e4, e3, e2, hc]
+  have ev : m0 P * (m0 P)⁻¹ = 1 := mul_inv_cancel₀ hP
+  simp only [div_eq_mul_inv, mul_inv]
+  linear_combination (-2 * (6 * m0 P * (m0 P)⁻¹ * c ^ 2 - 12 * m0 P * (m0 P)⁻¹ * c + 6 * m0 P * (m0 P)⁻¹ + 1)) * ev
 
 end QOU.Mass.CyclotomicJets

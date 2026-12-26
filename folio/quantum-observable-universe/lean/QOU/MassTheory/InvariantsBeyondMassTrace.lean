@@ -570,7 +570,10 @@ theorem mass3_spin_split (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (w : Word
     rw [← zpow_add₀ hq]; ring_nf
   simp only [mass3, y3, y21]
   rw [← hz]
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have ew : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ h2
+  linear_combination ((q ^ (-2 * writhe w))*(3*(q ^ writhe w)*(q)^5*((q ^ 2 + 1)⁻¹)^2 + 3*(q ^ writhe w)*(q)^4*((q ^ 2 + 1)⁻¹)^2*(q⁻¹) + (q ^ writhe w)*(q)^3*((q ^ 2 + 1)⁻¹)^2*(q⁻¹)^2 + 3*(q ^ writhe w)*(q)^3*((q ^ 2 + 1)⁻¹)^2 + (q ^ writhe w)*(q)^2*((q ^ 2 + 1)⁻¹)^2*(q⁻¹) - (q ^ writhe w)*(q)*((q ^ 2 + 1)⁻¹)^2*(q⁻¹)^2 + 2*(q ^ writhe w)*(q)*((q ^ 2 + 1)⁻¹)^2 - (q ^ writhe w)*(q)*((q ^ 2 + 1)⁻¹)*(q⁻¹)^2 - (q ^ writhe w)*(q)*((q ^ 2 + 1)⁻¹) - (q ^ writhe w)*(q) + 2*(q ^ writhe w)*((q ^ 2 + 1)⁻¹)^2*(q⁻¹) - (q ^ writhe w)*((q ^ 2 + 1)⁻¹)*(q⁻¹) - (q ^ writhe w)*(q⁻¹) + 3*(q)^3*((q ^ 2 + 1)⁻¹)^2*((evalM q w).trace) + 3*(q)^2*((q ^ 2 + 1)⁻¹)^2*((evalM q w).trace)*(q⁻¹) + (q)*((q ^ 2 + 1)⁻¹)^2*((evalM q w).trace)*(q⁻¹)^2 + 2*(q)*((q ^ 2 + 1)⁻¹)^2*((evalM q w).trace) - (q)*((q ^ 2 + 1)⁻¹)*((evalM q w).trace) + ((q ^ 2 + 1)⁻¹)^2*((evalM q w).trace)*(q⁻¹))) * e + ((q ^ (-2 * writhe w))*((q ^ writhe w)*(q)^5*((q ^ 2 + 1)⁻¹) + 2*(q ^ writhe w)*(q)^3*((q ^ 2 + 1)⁻¹) + (q ^ writhe w)*(q)^3 + 2*(q ^ writhe w)*(q)*((q ^ 2 + 1)⁻¹) + (q ^ writhe w)*(q) + (q ^ writhe w)*((q ^ 2 + 1)⁻¹)*(q⁻¹)^3 + 2*(q ^ writhe w)*((q ^ 2 + 1)⁻¹)*(q⁻¹) + (q ^ writhe w)*(q⁻¹)^3 + (q ^ writhe w)*(q⁻¹) + (q)^3*((q ^ 2 + 1)⁻¹)*((evalM q w).trace) + 2*(q)*((q ^ 2 + 1)⁻¹)*((evalM q w).trace) + (q)*((evalM q w).trace) + ((q ^ 2 + 1)⁻¹)*((evalM q w).trace)*(q⁻¹) + ((evalM q w).trace)*(q⁻¹))) * ew
 
 /-- Words with the same writhe have the same spin-`3/2` part; the electron (`σ₁σ₂σ₁`, `w = 3`)
 and the muon (`σ₁⁴σ₂⁻¹`, `w = 3`) differ only in the spin-`1/2` channel. -/
