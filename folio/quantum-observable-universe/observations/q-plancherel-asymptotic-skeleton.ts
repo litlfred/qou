@@ -5,10 +5,6 @@ export default conjecture({
   renamedFrom: ["prop:q-plancherel-asymptotic-skeleton"],
   title:
     "Asymptotic skeleton of the q-Plancherel measure $\\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space",
-  lean: {
-    ref: "qou:QOU.Observations.QPlancherelAsymptoticSkeleton",
-    validation: "not_checked",
-  },
   cites: [
     "vershik-kerov1977",
     "biane1998",
@@ -26,8 +22,9 @@ export default conjecture({
     "thoma-simplex",
     "partly-established",
   ],
-  uses: ["prop:wedderburn-weight-canonical", "prop:algebraic-gns-embedding", "prop:molien-weight-probability"],
+  uses: ["prop:wedderburn-weight-canonical", "prop:algebraic-gns-embedding", "prop:molien-weight-probability", "prop:q-plancherel-identities", "thm:q-plancherel-row-law"],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "The conjugation symmetry and the fake-degree form, checked here by computer for n ≤ 9, are proved for every n in prop:q-plancherel-identities. The law of large numbers of clause 2, cited here from Féray–Méliot, is proved with a rate in thm:q-plancherel-row-law; the Gaussian fluctuations stay cited. The two Lean modules this block pointed at (`QOU.Observations.QPlancherelAsymptoticSkeleton`, `QOU.Transcendental.QPlancherelSqrtBridge`) proved only that a sequence with an assumed bound tends to 0; the bound occurs in no source. They are in the Recycle Bin." },
     { kind: "note", date: "2026-12-23", body: "Construction history and process wording removed from the prose (bean qsb4). Former heading: \"Which weight this is, and why it changed\". Former sentences: \"So this proposition is not being restated over a new object; it is being restated over the existing fake-degree measure\"; \"each verified independently over all partitions of n ≤ 10 in the same probe. Without them the identity would be an agreement at 96 sample points; with them it is a derivation.\"; \"that family is still in production. Restating this block does not migrate …\". The two hook/content identities are Macdonald, Symmetric Functions and Hall Polynomials, I.1, Examples 2 and 3." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Molien fake-degree weight is that of `QOU.MathlibExt.MolienFakeDegreeGeneralN.molienSum`; exact-rational verification for $n = 1,\\dots,9$ ([`probes/molien_feray_meliot_bridge_probe.py`](../../../computations/probes/molien_feray_meliot_bridge_probe.py)); `molienSum_eq_qFactorial` (Lean) says $\\sum_\\lambda f^\\lambda q^{-\\kappa_\\lambda}\\dim_q(\\lambda) = [n]_q!$, and" },
     {
@@ -43,7 +40,7 @@ export default conjecture({
       kind: "note",
       date: "2026-11-27",
       body:
-        "**Base-ring note superseded (bean qou-e1uf, epic qou-dk7p).** The Lean module " +
+        "(Superseded 2026-12-26.) **Base-ring note superseded (bean qou-e1uf, epic qou-dk7p).** The Lean module " +
         "`lean/QOU/Observations/QPlancherelAsymptoticSkeleton.lean` no longer uses " +
         "`Real.sqrt`: the majorant is carried squared, $v_n^2 (n-3) \\le 1$, over any " +
         "Archimedean ordered field, and the conclusion is located-cut convergence " +
@@ -55,7 +52,7 @@ export default conjecture({
       kind: "note",
       date: "2026-08-07",
       body:
-        "**§7c base-ring note (archimedean specialisation).** " +
+        "(Superseded 2026-12-26.) **§7c base-ring note (archimedean specialisation).** " +
         "The Lean module " +
         "`lean/QOU/Observations/QPlancherelAsymptoticSkeleton.lean` uses " +
         "`Real.sqrt`. These are real-analytic constructs with no " +
