@@ -993,8 +993,13 @@ fundamental chiral generation:
 2. `fissionCoupling_ne_zero`: nonzero 3-body transition vertex `g₃ ≠ 0` on `(3, 3, 3)`, and
 3. `fundamentalGen_iff_zero_threeKnotWidth`: a genus-`≤ 4` odd torus winding defines an independent
    asymptotic chiral generation if and only if its 3-body odd-knot fission width vanishes
-   (encoding Fock-space compositeness / continuum dissolution of `σ₁⁹ ∈ ℤ[h][σ₁³]`). -/
-class CompositeT29DecayExclusionHypothesis (K : Type*) [Field K] [LinearOrder K]
+   (encoding Fock-space compositeness / continuum dissolution of `σ₁⁹ ∈ ℤ[h][σ₁³]`).
+
+    **Base ring (Carl's card, Dec 26 21:58Z).**  Stated over a strictly ordered commutative ring;
+    the body uses no field operation (`threeBodyThresholdWidth` is division-free), so over an
+    ordered field it is exactly the former field class, and over rings it is a STRONGER
+    conjecture.  `compositeT29DecayExclusionHypothesis_iff_fieldForm` unfolds its content. -/
+class CompositeT29DecayExclusionHypothesis (K : Type*) [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] where
   energyMap : ℕ → K
   fissionCoupling : K
@@ -1013,6 +1018,73 @@ class CompositeT29DecayExclusionHypothesis (K : Type*) [Field K] [LinearOrder K]
     else 0
   fundamentalGen_iff_zero_threeKnotWidth :
     ∀ n ∈ admissibleOddTorusSet, fundamentalGenPred n ↔ threeKnotWidth n = 0
+
+/-- **Content of `CompositeT29DecayExclusionHypothesis`**, unfolded: an instance exists exactly
+when there are an energy map, a nonzero fission coupling and a positive phase-space factor with
+`3 E(3) < E(9)` and a generation predicate that holds on the admissible windings exactly where the
+3-body width vanishes.  Over an ordered field this is the former field statement verbatim. -/
+theorem compositeT29DecayExclusionHypothesis_iff_fieldForm (K : Type*) [CommRing K]
+    [LinearOrder K] [IsStrictOrderedRing K] :
+    Nonempty (CompositeT29DecayExclusionHypothesis K) ↔
+      ∃ (E : ℕ → K) (g ph : K) (P : ℕ → Prop),
+        3 * E 3 < E 9 ∧ g ≠ 0 ∧ 0 < ph ∧
+        ∀ n ∈ admissibleOddTorusSet, P n ↔
+          (if (threeOddKnotChannels n).Nonempty then threeBodyThresholdWidth g ph (E 3) (E n)
+            else 0) = 0 := by
+  constructor
+  · rintro ⟨ctx⟩
+    refine ⟨ctx.energyMap, ctx.fissionCoupling, ctx.phaseSpaceFactor, ctx.fundamentalGenPred,
+      ctx.energy_t29_superadditive, ctx.fissionCoupling_ne_zero, ctx.phaseSpaceFactor_pos,
+      fun n hn => ?_⟩
+    rw [ctx.fundamentalGen_iff_zero_threeKnotWidth n hn, ctx.threeKnotWidth_def]
+  · rintro ⟨E, g, ph, P, hE, hg, hph, hP⟩
+    exact ⟨⟨E, g, ph, P, hE, hg, hph, fun n => if (threeOddKnotChannels n).Nonempty then
+      threeBodyThresholdWidth g ph (E 3) (E n) else 0, fun _ => rfl, hP⟩⟩
+
+/-- **Conditional 3-Generation Stability Theorem (`qou-618l`):** under
+`CompositeT29DecayExclusionHypothesis`, `n ∈ {3, 5, 7}` have `threeKnotWidth n = 0` (surviving as
+stable generations), while `n = 9` has `0 < threeKnotWidth 9` (excluded), leaving exactly `{3, 5, 7}`. -/
+theorem surviving_generations_eq_three_five_seven_of_hypothesis {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    [ctx : CompositeT29DecayExclusionHypothesis K] :
+    ctx.threeKnotWidth 3 = 0 ∧
+    ctx.threeKnotWidth 5 = 0 ∧
+    ctx.threeKnotWidth 7 = 0 ∧
+    0 < ctx.threeKnotWidth 9 ∧
+    (ctx.fundamentalGenPred 3 ∧ ctx.fundamentalGenPred 5 ∧
+      ctx.fundamentalGenPred 7 ∧ ¬ ctx.fundamentalGenPred 9) := by
+  have hch := threeOddKnotChannels_bring_window
+  have hw3 : ctx.threeKnotWidth 3 = 0 := by rw [ctx.threeKnotWidth_def, hch.1]; simp
+  have hw5 : ctx.threeKnotWidth 5 = 0 := by rw [ctx.threeKnotWidth_def, hch.2.1]; simp
+  have hw7 : ctx.threeKnotWidth 7 = 0 := by rw [ctx.threeKnotWidth_def, hch.2.2.1]; simp
+  have hne9 : (threeOddKnotChannels 9).Nonempty := by
+    rw [hch.2.2.2.1]; exact Finset.singleton_nonempty _
+  have hw9_pos : 0 < ctx.threeKnotWidth 9 := by
+    rw [ctx.threeKnotWidth_def, if_pos hne9]
+    have hg := ctx.fissionCoupling_ne_zero
+    have hφ := ctx.phaseSpaceFactor_pos
+    have hQ : 0 < ctx.energyMap 9 - 3 * ctx.energyMap 3 := sub_pos.mpr ctx.energy_t29_superadditive
+    unfold threeBodyThresholdWidth
+    positivity
+  have hadm : (3 : ℕ) ∈ admissibleOddTorusSet ∧ (5 : ℕ) ∈ admissibleOddTorusSet ∧
+      (7 : ℕ) ∈ admissibleOddTorusSet ∧ (9 : ℕ) ∈ admissibleOddTorusSet := by
+    rw [admissibleOddTorusSet_eq.1]; decide
+  refine ⟨hw3, hw5, hw7, hw9_pos, ?_, ?_, ?_, ?_⟩
+  · exact (ctx.fundamentalGen_iff_zero_threeKnotWidth 3 hadm.1).mpr hw3
+  · exact (ctx.fundamentalGen_iff_zero_threeKnotWidth 5 hadm.2.1).mpr hw5
+  · exact (ctx.fundamentalGen_iff_zero_threeKnotWidth 7 hadm.2.2.1).mpr hw7
+  · intro h9
+    have hz := (ctx.fundamentalGen_iff_zero_threeKnotWidth 9 hadm.2.2.2).mp h9
+    linarith
+
+/-- **Refutation of `CompositeT29DecayExclusionHypothesis` on Bounded/Subadditive Towers:**
+Any model whose single-braid energy satisfies `E(9) ≤ 3 · E(3)` (including the bounded
+colour-fidelity slot tower `ProtonTowerBound`) contradicts `energy_t29_superadditive`. Together
+with the corpus transition to the `N5` Whitehead connector ladder (`MuonN5ConnectorAndFrechet`),
+this formally retires `CompositeT29DecayExclusionHypothesis`. -/
+theorem not_compositeT29DecayExclusion_of_subadditive {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (ctx : CompositeT29DecayExclusionHypothesis K)
+    (hsub : ctx.energyMap 9 ≤ 3 * ctx.energyMap 3) : False :=
+  not_lt_of_ge hsub ctx.energy_t29_superadditive
 
 /-! ### Field forms (corollaries of the ring forms). -/
 
@@ -1233,48 +1305,6 @@ theorem resolvent_second_sheet_above_threshold [LinearOrder K] [IsStrictOrderedR
   letI : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
   have h := resolvent_second_sheet_above_thresholdR (Δ9 := Δ9) hg hφ hopen
   simpa only [resolventInvDenomSq_eq_R, div_eq_mul_inv, invOf_eq_inv] using h
-
-/-- **Conditional 3-Generation Stability Theorem (`qou-618l`):** under
-`CompositeT29DecayExclusionHypothesis`, `n ∈ {3, 5, 7}` have `threeKnotWidth n = 0` (surviving as
-stable generations), while `n = 9` has `0 < threeKnotWidth 9` (excluded), leaving exactly `{3, 5, 7}`. -/
-theorem surviving_generations_eq_three_five_seven_of_hypothesis [LinearOrder K] [IsStrictOrderedRing K]
-    [ctx : CompositeT29DecayExclusionHypothesis K] :
-    ctx.threeKnotWidth 3 = 0 ∧
-    ctx.threeKnotWidth 5 = 0 ∧
-    ctx.threeKnotWidth 7 = 0 ∧
-    0 < ctx.threeKnotWidth 9 ∧
-    (ctx.fundamentalGenPred 3 ∧ ctx.fundamentalGenPred 5 ∧
-      ctx.fundamentalGenPred 7 ∧ ¬ ctx.fundamentalGenPred 9) := by
-  have hch := threeOddKnotChannels_bring_window
-  have hw3 : ctx.threeKnotWidth 3 = 0 := by rw [ctx.threeKnotWidth_def, hch.1]; simp
-  have hw5 : ctx.threeKnotWidth 5 = 0 := by rw [ctx.threeKnotWidth_def, hch.2.1]; simp
-  have hw7 : ctx.threeKnotWidth 7 = 0 := by rw [ctx.threeKnotWidth_def, hch.2.2.1]; simp
-  have hne9 : (threeOddKnotChannels 9).Nonempty := by
-    rw [hch.2.2.2.1]; exact Finset.singleton_nonempty _
-  have hw9_pos : 0 < ctx.threeKnotWidth 9 := by
-    rw [ctx.threeKnotWidth_def, if_pos hne9]
-    exact (resolvent_second_sheet_above_threshold ctx.fissionCoupling_ne_zero
-      ctx.phaseSpaceFactor_pos ctx.energy_t29_superadditive (Δ9 := 0)).1
-  have hadm : (3 : ℕ) ∈ admissibleOddTorusSet ∧ (5 : ℕ) ∈ admissibleOddTorusSet ∧
-      (7 : ℕ) ∈ admissibleOddTorusSet ∧ (9 : ℕ) ∈ admissibleOddTorusSet := by
-    rw [admissibleOddTorusSet_eq.1]; decide
-  refine ⟨hw3, hw5, hw7, hw9_pos, ?_, ?_, ?_, ?_⟩
-  · exact (ctx.fundamentalGen_iff_zero_threeKnotWidth 3 hadm.1).mpr hw3
-  · exact (ctx.fundamentalGen_iff_zero_threeKnotWidth 5 hadm.2.1).mpr hw5
-  · exact (ctx.fundamentalGen_iff_zero_threeKnotWidth 7 hadm.2.2.1).mpr hw7
-  · intro h9
-    have hz := (ctx.fundamentalGen_iff_zero_threeKnotWidth 9 hadm.2.2.2).mp h9
-    linarith
-
-/-- **Refutation of `CompositeT29DecayExclusionHypothesis` on Bounded/Subadditive Towers:**
-Any model whose single-braid energy satisfies `E(9) ≤ 3 · E(3)` (including the bounded
-colour-fidelity slot tower `ProtonTowerBound`) contradicts `energy_t29_superadditive`. Together
-with the corpus transition to the `N5` Whitehead connector ladder (`MuonN5ConnectorAndFrechet`),
-this formally retires `CompositeT29DecayExclusionHypothesis`. -/
-theorem not_compositeT29DecayExclusion_of_subadditive [LinearOrder K] [IsStrictOrderedRing K]
-    (ctx : CompositeT29DecayExclusionHypothesis K)
-    (hsub : ctx.energyMap 9 ≤ 3 * ctx.energyMap 3) : False :=
-  not_lt_of_ge hsub ctx.energy_t29_superadditive
 
 end FieldForm
 
