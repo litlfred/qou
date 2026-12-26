@@ -2,14 +2,14 @@
 # qou-oiz3
 $schema: bean/1.0.0
 title: excise float64 from the UIC resolvent cone (mu_lambda, s_*) -- owner directive 2026-09-12
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-12T20:47:33Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-26T14:15:00Z
 parent: qou-9nnz
 ---
 
@@ -615,3 +615,9 @@ Not re-measured this round (needs its own detector run or a full re-run); stays 
 
 ## 2026-12-19 12:30Z re-measure (thread "Find what fixes the CKM CP sign")
 I checked hecke_core_legacy.py on origin/main. All nine 2026-09-12 sites are mpf now. The float64 that remains is the transfer-matrix Phi_1 path: `_phi1_from_ordering` (math.log over float64 h, z at :883), `_off_22` (math.sqrt at :1100), `_chain_M22`, `compute_phi1_full`, `atom_mass` and `q_value_beta`. None of these has a live consumer outside the file. The probes use `hecke_core_symbolic._phi1_from_ordering_sym`. `atom_mass` and `_step_chain_22` appear only as a local variable name and in a docstring. So excising that float64 moves no witness or dashboard number. I made no change.
+
+## 2026-12-26 — claimed (thread "Finish mixing and electroweak PRs", coordinator ask)
+Moving the remaining float64 Φ₁ transfer-matrix path in hecke_core_legacy.py to mpf: `_crossing_coeff`,
+`_phi1_from_ordering`, the A=2 branch of `_phi1_nuclear`, `_M22_S1/S2/S3` + `_off_22`, `_chain_M22`,
+`q_value_beta` (E_CROSS_MP). Precision increase only; checked against the exact mirror
+`hecke_core_symbolic.compute_phi1_full_sym`. Branch claude/uic-phi1-mpf-2026-12-26.
