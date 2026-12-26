@@ -159,7 +159,8 @@ theorem edge_roots_mul {q t s : K} (hq : q ≠ 0) (ht : q ^ 2 * t ^ 2 = q - 1)
 theorem detA_at_infty {q u : K} (hu : u ≠ 0) (h : q ^ 2 - u ≠ 0) :
     detA q u⁻¹ = -(q - 1) * u / (q ^ 2 - u) := by
   unfold detA
-  have hden : q ^ 2 * u⁻¹ - 1 = (q ^ 2 - u) / u := by field_simp
+  have hden : q ^ 2 * u⁻¹ - 1 = (q ^ 2 - u) / u := by
+    rw [div_eq_mul_inv]; linear_combination mul_inv_cancel₀ hu
   rw [hden, div_div_eq_mul_div]
 
 /-- **The `∞`-end check.**  After factoring out the simple zero, `det A`'s
