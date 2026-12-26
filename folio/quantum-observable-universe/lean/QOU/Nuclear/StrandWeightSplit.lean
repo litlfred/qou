@@ -3,6 +3,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The per-quark split μ_d − μ_u from the strand weight (prereg Addendum 10)
@@ -44,15 +45,15 @@ end Generic
 /-- `q² + q⁻² − (q + q⁻¹) = (s − 2)(s + 1)` with `s = q + q⁻¹`. -/
 theorem factor_sub_identity (q : ℝ) (hq : q ≠ 0) :
     q ^ 2 + q⁻¹ ^ 2 - (q + q⁻¹) = ((q + q⁻¹) - 2) * ((q + q⁻¹) + 1) := by
-  field_simp
-  ring
+  linear_combination (-2 : ℝ) * mul_inv_cancel₀ hq
 
 /-- For real `q > 0`, `q ≠ 1`, the pair-Skein factor `(q² + q⁻²)/(q + q⁻¹)` is not `1`. -/
 theorem pairSkein_factor_ne_one (q : ℝ) (hq : 0 < q) (h1 : q ≠ 1) :
     (q ^ 2 + q⁻¹ ^ 2) / (q + q⁻¹) ≠ 1 := by
   have hs : 0 < q + q⁻¹ := by positivity
   have hgap : 0 < (q + q⁻¹) - 2 := by
-    have : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by field_simp; ring
+    have : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by
+      rw [eq_div_iff hq.ne']; linear_combination mul_inv_cancel₀ hq.ne'
     rw [this]
     have : 0 < (q - 1) ^ 2 := by
       have : q - 1 ≠ 0 := sub_ne_zero.mpr h1
@@ -159,7 +160,7 @@ theorem borromean_np (α β γ δ μu μd : R) :
 channel, eigenvalue `−q⁻¹`). So the step that defines `E₀` leaves every trace value fixed. -/
 theorem reduction_step_preserves_channels (q : R) (hq : q ≠ 0) :
     q ^ 2 = (q - q⁻¹) * q + 1 ∧ q⁻¹ ^ 2 = (q - q⁻¹) * (-q⁻¹) + 1 := by
-  constructor <;> field_simp <;> ring
+  constructor <;> linear_combination mul_inv_cancel₀ hq
 
 end BraidCrossings
 

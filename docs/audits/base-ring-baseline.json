@@ -1368,16 +1368,14 @@
    "field-class": 1
   },
   "QOU/Nuclear/ColourReconnectionStokesAssembly.lean": {
-   "field-class": 4,
-   "field-tactic": 4
+   "field-class": 4
   },
   "QOU/Nuclear/CoshHolonomyAndGPMTBaseBridge.lean": {
    "field-class": 1,
    "field-tactic": 2
   },
   "QOU/Nuclear/CoulombNeedsZRemoval.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/Nuclear/CrossingWeightAffine.lean": {
    "field-class": 1,
@@ -1569,8 +1567,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/StrandWeightSplit.lean": {
-   "field-class": 3,
-   "field-tactic": 3
+   "field-class": 3
   },
   "QOU/Nuclear/SweedlerWeakDegreeCount.lean": {
    "field-class": 1,
@@ -1601,8 +1598,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/WeightSpaceNucleon.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/Nuclear/WeylSymmetricPairNotCoulomb.lean": {
    "field-class": 1,
