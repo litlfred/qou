@@ -29,3 +29,5 @@ Left, found on the way:
 - `computations/qbeta/qstar_anchor_interval_convention_probe.py` still compares against the old q* and fails 3 assertions on main.
 
 2026-12-24: PR #18494 is merged. Left: the two items found on the way (above).
+
+2026-12-26: both leftovers corrected, issue #20030. Script: PR #20032 (open). Lean: branch `claude/qstar-lean-direction`, head 29e657ebfe1b, no PR yet; it compiles with propext, Classical.choice, Quot.sound only, and the strangler, KG and paper checks pass. Owner card posted for both; the merge steward holds #20032 for it.
