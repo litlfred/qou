@@ -84,6 +84,8 @@ export default chapter({
         "octonion-algebra",
         "color-su3-from-g2",
         "color-su3-from-g2-proof",
+        "complexified-octonion-ladder-operators",
+        "complexified-octonion-ladder-operators-proof",
         "sl-n-color-framing",
         "sl-n-color-framing-proof",
         "sl-n-color-frame-scope",
