@@ -1,5 +1,6 @@
 ---
 # qou-regz
+$schema: bean/1.0.0
 title: 'Formalise the Dimofte–Garoufalidis one-loop invariant of 4_1: twice the invariant squares to −3 (|2τ| = √3)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-tcnr
+$schema: bean/1.0.0
 title: 'Settle conj:decay-energy-scale: C3: the nucleon mass-split scale'
 status: todo
 type: task

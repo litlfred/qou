@@ -1,5 +1,6 @@
 ---
 # qou-4rhd
+$schema: bean/1.0.0
 title: 'GAP: one-loop β₀ is derived only up to the cited 11 and only at n_f = 6'
 status: todo
 type: task

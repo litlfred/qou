@@ -1,5 +1,6 @@
 ---
 # qou-fu12
+$schema: bean/1.0.0
 title: 'Fulman math/0305423 Theorem 1.2: Berry-Esseen bound for Kerov central limit theorem under Plancherel measure'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-m3ad
+$schema: bean/1.0.0
 title: 'M3: H_Ad is the dtMin projection (R1 is dtMax) -- not a re-description; but support is ONE data point and rival H_floor survives'
 status: todo
 type: task

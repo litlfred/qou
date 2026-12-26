@@ -1,5 +1,6 @@
 ---
 # qou-t3d1
+$schema: bean/1.0.0
 title: 'Drain the 15844 admit: split PhaseBoundaryMinorZeros (matrix-use 2, per-theorem 3)'
 status: completed
 type: task

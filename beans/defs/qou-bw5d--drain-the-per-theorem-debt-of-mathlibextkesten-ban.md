@@ -1,5 +1,6 @@
 ---
 # qou-bw5d
+$schema: bean/1.0.0
 title: Drain the per-theorem debt of MathlibExt/Kesten (Banica 38, SUq2 29, CompactQuantumGroup 21)
 status: in-progress
 type: task

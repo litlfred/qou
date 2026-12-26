@@ -1,5 +1,6 @@
 ---
 # qou-vp34
+$schema: bean/1.0.0
 title: 'van der Put math/0612592 Theorem 3.4: the irreducible q-difference modules over C({z})'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-dr17
+$schema: bean/1.0.0
 title: Drain the 130 units of per-theorem strangler debt admitted with PR 17877
 status: in-progress
 type: task

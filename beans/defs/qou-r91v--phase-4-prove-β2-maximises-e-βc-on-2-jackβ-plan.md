@@ -1,5 +1,6 @@
 ---
 # qou-r91v
+$schema: bean/1.0.0
 title: 'Phase 4: prove β=2 maximises E_β[C₂] on [2,∞) (Jack/β-Plancherel concentration or lit match)'
 status: todo
 type: task

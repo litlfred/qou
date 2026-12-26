@@ -1,5 +1,6 @@
 ---
 # qou-dtrs
+$schema: bean/1.0.0
 title: 'Drain result-completeness: observations chapter (2026-12-07, second worker)'
 status: in-progress
 type: epic

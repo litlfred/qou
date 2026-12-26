@@ -1,5 +1,6 @@
 ---
 # qou-zqp4
+$schema: bean/1.0.0
 title: 'Issue #10155: Topology infrastructure for the generation count (PL braid closures, surfaces, annuli)'
 status: todo
 type: task

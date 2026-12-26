@@ -1,5 +1,6 @@
 ---
 # qou-bs21
+$schema: bean/1.0.0
 title: 'Besser math/0006051 Proposition 2.1 and Corollary 2.2: p-adic polylogarithms reduce to finite polylogarithms'
 status: in-progress
 type: task

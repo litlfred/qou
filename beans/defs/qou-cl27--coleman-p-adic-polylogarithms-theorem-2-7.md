@@ -1,5 +1,6 @@
 ---
 # qou-cl27
+$schema: bean/1.0.0
 title: 'Besser-de Jeu Theorem 2.7 (Coleman): existence and uniqueness of the p-adic polylogarithms on P1(C_p) minus 1 and infinity'
 status: in-progress
 type: task

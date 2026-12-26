@@ -1,5 +1,6 @@
 ---
 # qou-dr25
+$schema: bean/1.0.0
 title: 'Four producers fail their own assertions on main after input drift (2 SM f29, heavy-isotope p-shell, phi_k reproduction)'
 status: in-progress
 type: bug

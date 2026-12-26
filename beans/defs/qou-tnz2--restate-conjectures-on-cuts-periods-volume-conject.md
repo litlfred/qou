@@ -1,5 +1,6 @@
 ---
 # qou-tnz2
+$schema: bean/1.0.0
 title: Restate conjectures on cuts (periods, volume conjecture, RH, Kontsevich–Zagier, …)
 status: in-progress
 type: task
@@ -23,3 +24,6 @@ Umbrella over conjecture families. The hyperbolic family (qou-tnz6) is narrowed 
 
 ## 2026-12-26 21:35Z claimed
 Claimed by 'Work the backlog, lane 3 of 3' (restart after litlfred 21:15Z).
+
+## 2026-12-26 claimed: lane 3
+Claimed by 'Work the backlog, lane 3 of 3' (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), branch claude/lane3-tnz2-1798320926. Surveyed on main: the volume conjecture for 4₁, the GKZ period transcendence statements (π, Vol(4₁), Vol(Borromean), CDT) and the Grothendieck period conjecture forms are already on cuts in Core. Not yet on cuts: the odd zeta values (π, ζ(3), ζ(5), … algebraically independent), the braid and double-shuffle period conjectures (stated with real MZVs in Transcendental/Zeta/BraidPeriodRealisation.lean), Rohrlich–Lang (Transcendental/Zeta/GammaRohrlichLang.lean) and RH. First piece: the odd zeta values, in QOU/Core/ZetaPeriodConjectureCuts.lean, with a bridge.

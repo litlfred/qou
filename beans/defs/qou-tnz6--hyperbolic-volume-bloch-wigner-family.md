@@ -1,5 +1,6 @@
 ---
 # qou-tnz6
+$schema: bean/1.0.0
 title: Hyperbolic volume / Bloch–Wigner family
 status: in-progress
 type: task

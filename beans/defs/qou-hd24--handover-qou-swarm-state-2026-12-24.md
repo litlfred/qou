@@ -1,5 +1,6 @@
 ---
 # qou-hd24
+$schema: bean/1.0.0
 title: 'Handover: QOU swarm state 2026-12-24 (Antigravity 10-worker accuracy & derivation swarm)'
 status: in-progress
 type: task

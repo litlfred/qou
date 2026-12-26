@@ -1,5 +1,6 @@
 ---
 # qou-arko
+$schema: bean/1.0.0
 title: Prove Halverson-Ram Theorem 2.4 for every r (Ariki-Koike algebra of G(r,1,n)) and the Ariki-Koike basis over every commutative ring
 status: in-progress
 type: task

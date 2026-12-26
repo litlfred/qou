@@ -1,5 +1,6 @@
 ---
 # qou-tz14
+$schema: bean/1.0.0
 title: 'SM probes: tautological "zero_fitted_parameters" assertion turns the tautological-assertion ratchet red'
 status: completed
 type: bug

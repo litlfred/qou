@@ -1,5 +1,6 @@
 ---
 # qou-8w53
+$schema: bean/1.0.0
 title: 'GAP: d = 4 for the gauge field is chosen; Bring''s 4 and the vacuum-algebra 4 are different formulas'
 status: todo
 type: task

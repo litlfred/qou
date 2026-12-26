@@ -1,5 +1,6 @@
 ---
 # qou-fgmt
+$schema: bean/1.0.0
 title: 'Futer–Guéritaud 2.5 and 1.2 with the metric itself on both sides'
 status: in-progress
 type: task

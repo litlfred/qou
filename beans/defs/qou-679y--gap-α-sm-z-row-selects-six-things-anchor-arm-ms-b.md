@@ -1,5 +1,6 @@
 ---
 # qou-679y
+$schema: bean/1.0.0
 title: 'GAP: α_s(M_Z) row selects six things (anchor arm, MS-bar reading, n_f=3, τ-based thresholds, Koide τ, 2L/4L midpoint)'
 status: todo
 type: task

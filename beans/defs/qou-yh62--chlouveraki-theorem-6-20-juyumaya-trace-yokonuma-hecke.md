@@ -1,5 +1,6 @@
 ---
 # qou-yh62
+$schema: bean/1.0.0
 title: 'Chlouveraki HDR Theorem 6.20: the unique Markov trace on the Yokonuma-Hecke algebras'
 status: completed
 type: task
