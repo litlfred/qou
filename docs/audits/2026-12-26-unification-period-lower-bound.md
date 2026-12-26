@@ -26,6 +26,10 @@ at main's own alpha_EM arms and alpha_s bracket 0.1150-0.1167.
 - Without P-col the electroweak-only one-loop period from the W/Z sin2 is 4.043-4.081 (N_H=1, contains [2]^2) or 4.080-4.119
   (N_H=2, contains [4]). That is too coarse to decide, and it is not a selection.
 
+- Scope: one loop; stages are the SM or the left-right model; every coupling of the top stage meets at M_U; continuous matching.
+  An SU(4)_C stage (the corpus uses a scale M_4C elsewhere) is not covered. N_chi and N_Delta count D-parity pairs.
+- The ceiling 68 is a check over the five listed contents (67, 68, 46, 48, 56), made in the witness, not a Lean theorem.
+
 ## 2. M_R and M_U as outputs
 Inputs alpha_EM, alpha_s, and s2 = 0.2312497 (Conditional on conj:wz-carrier-fibre-surface-mass). Three linear equations, three unknowns.
 Main already did this with alpha_U in place of s2 (audit 2026-12-12); this is the second, independent inversion.

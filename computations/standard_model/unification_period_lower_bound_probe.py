@@ -90,7 +90,7 @@ def main():
     wb.add_data("periods", rows)
     wb.add_data("doublets_needed_for_quantum_genus", show(lhs / periods["quantum_genus"] - 66, 20))
     wb.add_data("selected", "none")
-    wb.add_caveat("One loop, and only if alpha_s meets the other two couplings at M_U.")
+    wb.add_caveat("One loop; SM or left-right stages only; every coupling of the top stage meets at M_U. SU(4)_C is not covered.")
     wb.add_caveat("alpha_s(M_Z) comes from the Selected row (dressed infrared anchor).")
     print("bound", show(bound, 12), {k: v["period"][:8] for k, v in rows.items()})
     print("witness ->", wb.save())

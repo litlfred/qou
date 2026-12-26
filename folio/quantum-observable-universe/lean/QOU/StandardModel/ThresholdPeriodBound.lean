@@ -14,7 +14,9 @@ import Mathlib.Tactic.Ring
 
 One-loop running from a common inverse coupling `uU` through finitely many stages `s`, with slopes
 `b₁ b₂ b₃` and logs `L s = ln(μ_high/μ_low)/2π`. No measured value enters; every quantity is an
-arbitrary ring element. The common `uU` for all three couplings is a premise.
+arbitrary ring element. The common `uU` for all three couplings is a
+premise. In a left-right stage `u1` is `(3/5) α_R⁻¹ + (2/5) α_BL⁻¹`, so there all four couplings meet at `uU`
+and match continuously at `M_R`. An `SU(4)_C` stage is not covered.
 
 * `colour_period_identity`: `3 α_EM⁻¹ - 8 α_s⁻¹ = Σ C_s L_s`, `C_s = 5 b₁ + 3 b₂ - 8 b₃`.
 * `period_lower_bound`, `period_excluded`: if every `C_s ≤ K`, then `3 α_EM⁻¹ - 8 α_s⁻¹ ≤ K Σ L_s`,
@@ -54,7 +56,8 @@ theorem colour_period_identity {ι : Type*} (S : Finset ι) (uU uEM u1 u2 u3 : R
 theorem sm_colour_slope (nH : R) :
     5 * (120 + 3 * nH) + 3 * (-100 + 5 * nH) - 8 * (-210) = 30 * (66 + nH) := by ring
 
-/-- Left-right model, three generations: `C = 44 + 2 N_Φ + 2 N_χ + 10 N_Δ`. -/
+/-- Left-right model, three generations: `C = 44 + 2 N_Φ + 2 N_χ + 10 N_Δ`. Here `N_χ` and `N_Δ` count
+`D`-parity pairs (`χ_L + χ_R`, `Δ_L + Δ_R`). -/
 theorem lr_colour_slope (p c d : R) :
     5 * (-12 + 6 * p + 9 * c + 48 * d) + 3 * (-100 + 10 * p + 5 * c + 20 * d) - 8 * (-210)
       = 30 * (44 + 2 * p + 2 * c + 10 * d) := by ring
