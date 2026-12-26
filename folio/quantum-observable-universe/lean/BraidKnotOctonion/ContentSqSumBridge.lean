@@ -34,9 +34,9 @@ open YoungDiagram Finset
 
 /-- **The cell-indexed and row-list-indexed content-square sums agree.** -/
 theorem contentSqSum_ofRowLens (L : List ℕ) (hsort : L.Sorted (· ≥ ·)) :
-    JucysMurphy.contentSqSum (ofRowLens L hsort)
+    JucysMurphy.contentSqSum (ofRowLens L (List.Pairwise.sortedGE hsort))
       = IdentityI.sumSqContents L := by
-  rw [JucysMurphy.contentSqSum, Schensted.cells_biUnion L hsort,
+  rw [JucysMurphy.contentSqSum, Schensted.cells_biUnion L (List.Pairwise.sortedGE hsort),
     Finset.sum_biUnion (Schensted.rows_pairwiseDisjoint _ L.length)]
   show ∑ i ∈ Finset.range L.length, _
       = ∑ i ∈ Finset.range L.length,
@@ -48,7 +48,7 @@ theorem contentSqSum_ofRowLens (L : List ℕ) (hsort : L.Sorted (· ≥ ·)) :
 
 /-- Subtracting the row-list content-square sum from the cell-indexed content-square sum cancels to zero (`qou-ircb`). -/
 theorem contentSqSum_ofRowLens_sub_eq_zero (L : List ℕ) (hsort : L.Sorted (· ≥ ·)) :
-    JucysMurphy.contentSqSum (ofRowLens L hsort) - IdentityI.sumSqContents L = 0 := by
+    JucysMurphy.contentSqSum (ofRowLens L (List.Pairwise.sortedGE hsort)) - IdentityI.sumSqContents L = 0 := by
   rw [contentSqSum_ofRowLens L hsort, sub_self]
 
 end QOU.BraidKnot.ContentSqSumBridge
