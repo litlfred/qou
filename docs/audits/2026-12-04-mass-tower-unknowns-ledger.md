@@ -1088,3 +1088,31 @@ exclusion algebra of the Verma slot M(−1) allows at most two occupied levels (
 that model is positive too, so the premise is not supplied. With a scalar flip the subset basis and the
 joint factor follow over any commutative ring (Lean on branch `claude/n18-skew-exterior-levels-lean`,
 waiting on the owner's card). No count change: N18 and N20 stay open, now with one shared premise named.
+
+## U-mb, many-body coupler: re-measured, and literature (2026-12-26)
+
+Bean qou-nyo9, claimed by this thread. On main, three routes now fail to supply the three- and
+four-nucleon cell terms: the Turaev–Viro sum with the ruled bond label (`octahedral_edge_label`: zero
+cell energy), the exact cup–cap trace (`literal_cells_a4`: under 0.5 MeV), and the tower cell cumulants
+(`computations/probes/tower_cell_cumulants/`, 2026-12-24: wrong-sign three-nucleon cells, a four-nucleon
+cell a tenth of the data's). Piece-local cost fixes 3H/2H = 2 and 4He/2H = 3 by construction
+(`AmeBindingNotPairwise`), and the closed chain web is sub-additive (PR 11613).
+
+**Literature.** In the effective field theory of short-range two-body forces, the three-body system
+cannot be renormalised with two-body input alone. A three-body contact term with its own parameter is
+required at leading order, and it is not fixed by two-body data (P. F. Bedaque, H.-W. Hammer and
+U. van Kolck, "Renormalization of the three-body system with short-range interactions", Phys. Rev. Lett.
+82 (1999) 463, doi:10.1103/PhysRevLett.82.463, arXiv:nucl-th/9809025). The topological reading of
+three-body binding without two-body binding as Brunnian structure is N. A. Baas, "New states of matter
+suggested by new topological structures" (arXiv:1012.2698), and Baas, Fedorov, Jensen, Riisager and
+others, "Higher-order Brunnian structures and possible physical realizations" (arXiv:1205.0746). These
+give context, not a weight.
+
+**Reading.** This matches what the corpus found. A many-body coupler is an independent input in the
+standard theory as well, so the U-mb datum is a premise to name, not a missing derivation from the bond
+weights. No candidate weight is proposed here, and none is fitted. A premise for it would be an owner
+decision.
+
+**U-mb premise, not adopted (2026-12-26).** The exact form, cell locality plus covariance by cell type, is
+in `docs/audits/2026-12-26-many-body-coupler-premise.md`. Carl chose "Don't add it, record it" (owner
+card, 14:15Z). U-mb stays an open unknown and the register count is unchanged.

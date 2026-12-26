@@ -1387,6 +1387,7 @@ import MathlibExt.QuantumKoszul.RigidComplex
 import MathlibExt.QuantumKoszul.Transfer
 import MathlibExt.QuantumKoszul.TwistedRegular
 import MathlibExt.QuantumKoszul.VanDenBergh
+import MathlibExt.QuantumPlaneIrreducible
 import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.QuantumSL2.BraidedFibre
 import MathlibExt.QuantumSL2.Coaction
@@ -1529,6 +1530,7 @@ import MathlibExt.Sl2SymSquareSpinOne
 import MathlibExt.Sl2WeightBound
 import MathlibExt.SlicePerturbation
 import MathlibExt.SlotFockTrace
+import MathlibExt.SlotLevelSkewExterior
 import MathlibExt.SmallCentredSimplex
 import MathlibExt.SmallChainsRetraction
 import MathlibExt.SmallSingularChains
@@ -2392,6 +2394,7 @@ import QOU.Core.ClassicalRankCommRing
 import QOU.Core.ClassicalRankTypeD
 import QOU.Core.ClosedPolygon
 import QOU.Core.ClosureNormalisationDefectAlgebra
+import QOU.Core.ColourCondensationEquivalence
 import QOU.Core.ColourFidelityRealAlgebra
 import QOU.Core.ComplexCutDomains
 import QOU.Core.ComplexDilogDomains
@@ -3750,9 +3753,13 @@ import QOU.MassTheory.MuonConditional.TorsionChart
 import QOU.MassTheory.MuonConeBlochMass
 import QOU.MassTheory.MuonFigureEightAndYeClosureBridge
 import QOU.MassTheory.MuonGapBorelPadeAndHVPSchemeBridge
+import QOU.MassTheory.MuonDressingDichotomy
+import QOU.MassTheory.MuonElectronUnit
 import QOU.MassTheory.MuonLawWeightGrading
 import QOU.MassTheory.MuonLeptonRelation
 import QOU.MassTheory.MuonPoleFromVacuumRing
+import QOU.MassTheory.MuonUnitRule
+import QOU.MassTheory.MuonVolumeFromAdditivity
 import QOU.MassTheory.MuonVolumeResidue
 import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
@@ -4756,6 +4763,7 @@ import QOU.PreTranscription.T0ChiralityPullback
 import QOU.PreTranscription.T0EvaluationPresheaf
 import QOU.PreTranscription.T0EvaluationUnique
 import QOU.PreTranscription.T0EventMultisetPresheaf
+import QOU.PreTranscription.T0FiniteOrbitPower
 import QOU.PreTranscription.T0LabelledClosurePurity
 import QOU.PreTranscription.T0RingFree
 import QOU.PreTranscription.T0TraceGluing
@@ -4920,6 +4928,7 @@ import QOU.StandardModel.ColourAreaLawTraceInputs
 import QOU.StandardModel.ColourBridge
 import QOU.StandardModel.ColourCharacterExpansionOrder
 import QOU.StandardModel.ColourContentMesonProbe
+import QOU.StandardModel.ColourDeterminantCrossing
 import QOU.StandardModel.ColourHaarBalancedAllDegrees
 import QOU.StandardModel.ColourHaarDegreeThree
 import QOU.StandardModel.ColourHaarLinkGluing
@@ -5151,6 +5160,8 @@ import QOU.StandardModel.LongBaselineNeutrinoCPBridge
 import QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube
 import QOU.StandardModel.LowQ2HadronicF3Box
 import QOU.StandardModel.MagneticCupTraceWeight
+import QOU.StandardModel.MajoranaPairDeterminant
+import QOU.StandardModel.NeutralChargeExtension
 import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.MatterPairChannelClasses
 import QOU.StandardModel.MirrorInvariantNeutron
@@ -5331,6 +5342,8 @@ import QOU.StandardModel.RankTwoColourJunction.BlockBraidAlgebra
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactor
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactorDegenerate
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactorInstance
+import QOU.StandardModel.RankTwoColourJunction.NineProductCrossings
+import QOU.StandardModel.RankTwoColourJunction.RankOneSplit
 import QOU.StandardModel.RankTwoProductForm
 import QOU.StandardModel.RankTwoProductFormGlue
 import QOU.StandardModel.RankTwoProductFormModel
@@ -12999,3 +13012,8 @@ import TwistedFrobeniusHopf.frobenius_relation
 
 
 import QOU.MassTheory.ChargedLeptonTriadKoideAndTauBridge
+import QOU.MassTheory.LeptonEquipartitionIndependence
+import QOU.MassTheory.Backing.KoideHecke
+import QOU.MassTheory.Backing.KoideRationalNoGo
+import QOU.MassTheory.ThirdLepton
+import QOU.Transcendental.MassTheory.LeptonEquipartitionIndependenceReal
