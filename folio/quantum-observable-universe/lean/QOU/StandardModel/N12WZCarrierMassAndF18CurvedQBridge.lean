@@ -70,12 +70,6 @@ section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 private lemma sq_pos_of_ne_zero {x : R} (hx : x ≠ 0) : 0 < x ^ 2 := by
   rcases lt_trichotomy x 0 with hlt | rfl | hgt
   · have h1 : x ^ 2 = (-x) * (-x) := by ring
@@ -288,7 +282,7 @@ theorem n12_custodial_rho_and_sirlin_shift_closure {R : Type*}
         _ = wzNumZ h * mZ - wzDenW h * mZ := by rw [hmass]
         _ = (wzNumZ h - wzDenW h) * mZ := by ring
     have hpos : 0 < wzNumZ h * (mZ - mW) := by rw [hmul]; exact mul_pos hdiff_pos hmZ
-    have hsub := pos_of_mul_pos_left hnum_pos hpos
+    have hsub := pos_of_mul_pos_right hpos hnum_pos.le
     linarith
   have hrho : mW ^ 2 = mZ ^ 2 * cW ^ 2 := by
     calc mW ^ 2 = (mZ * cW) ^ 2 := by rw [hcW]
@@ -301,12 +295,12 @@ theorem n12_custodial_rho_and_sirlin_shift_closure {R : Type*}
       _ = mZ ^ 2 - mZ ^ 2 * cW ^ 2 := by ring
       _ = mZ ^ 2 - mW ^ 2 := by rw [← hrho]
   have hs2W_pos : 0 < s2W := by
-    apply pos_of_mul_pos_left hmZ2_pos
+    refine pos_of_mul_pos_right ?_ hmZ2_pos.le
     rw [hs2W_eq]
     have hfac : mZ ^ 2 - mW ^ 2 = (mZ - mW) * (mZ + mW) := by ring
     rw [hfac]; exact mul_pos (by linarith) (by linarith)
   have hs2W_lt1 : s2W < 1 := by
-    have hcw_pos : 0 < cW := pos_of_mul_pos_left hmZ (by rw [hcW]; exact hmW)
+    have hcw_pos : 0 < cW := pos_of_mul_pos_right (by rw [hcW]; exact hmW) hmZ.le
     have hcw2_pos : 0 < cW ^ 2 := pow_pos_of_pos hcw_pos 2
     linarith
   have hcleared_s2 : wzNumZ h ^ 2 * s2W = wzNumZ h ^ 2 - wzDenW h ^ 2 := by
@@ -328,7 +322,7 @@ theorem n12_custodial_rho_and_sirlin_shift_closure {R : Type*}
         _ = (mW_tree - mW) * (mW_tree + mW) := by ring
     have hpos : 0 < mZ ^ 2 * (s2W - s2_tree) := by
       rw [hdiff]; exact mul_pos (by linarith) (by linarith)
-    have hsub := pos_of_mul_pos_left hmZ2_pos hpos
+    have hsub := pos_of_mul_pos_right hpos hmZ2_pos.le
     linarith
   exact ⟨⟨hden_pos, hnum_gt⟩, ⟨hmW_lt, hs2W_pos, hs2W_lt1⟩, ⟨hrho, hcleared_s2⟩, hsirlin⟩
 
@@ -500,7 +494,7 @@ theorem n12_gq_weinberg_uv_ceiling_window {R : Type*}
       have e3 : pairDen 1 4 h ^ 2 * pairDen 2 4 h ^ 2 = pairDen 2 4 h ^ 2 * pairDen 1 4 h ^ 2 := by ring
       linarith
     have h4 : 0 < pairDen 2 4 h ^ 2 * (5 * pairNum 1 4 h ^ 2 - 8 * pairDen 1 4 h ^ 2) := by linarith
-    have h5 := pos_of_mul_pos_left (pow_pos_of_pos h24_den_pos 2) h4
+    have h5 := pos_of_mul_pos_right h4 (le_of_lt (pow_pos_of_pos h24_den_pos 2))
     linarith
   -- 3. Canonical (2, 3): 4 * pairNum 2 3 < 5 * pairDen 2 3 (since 5 * 5^2 = 125 < 128 = 8 * 4^2)
   have h23_den_eq : pairDen 2 3 h = 4 * (1 + 3 * x + x ^ 2) := by
@@ -728,9 +722,9 @@ theorem f18_h2_nfc_delta_f2_and_sweedler_rung_separation {R : Type*}
     calc -zu * zd = -(zu * zd) := by ring
       _ = -(-1) := by rw [hnfc]
       _ = 1 := by ring
-  have hMH1_pos : 0 < MH1 := pos_of_mul_pos_left hs0 (by rw [hMH1]; exact hMZ)
+  have hMH1_pos : 0 < MH1 := pos_of_mul_pos_right (by rw [hMH1]; exact hMZ) hs0.le
   have hs0_sq : 0 < s0 ^ 2 := pow_pos_of_pos hs0 2
-  have hMH2_pos : 0 < MH2 := pos_of_mul_pos_left hs0_sq (by rw [hMH2]; exact hMZ)
+  have hMH2_pos : 0 < MH2 := pos_of_mul_pos_right (by rw [hMH2]; exact hMZ) hs0_sq.le
   have hrel : s0 * MH2 = MH1 := by
     have hmul : s0 * (s0 * MH2 - MH1) = 0 := by
       calc s0 * (s0 * MH2 - MH1) = s0 ^ 2 * MH2 - s0 * MH1 := by ring

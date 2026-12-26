@@ -79,12 +79,6 @@ private lemma inv_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) 
     linarith
   · linarith
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 private lemma eq_zero_of_pos_mul_eq_zero {a x : R} (ha : 0 < a) (hax : a * x = 0) : x = 0 := by
   rcases lt_trichotomy x 0 with hlt | rfl | hgt
   · have h1 : a * x < 0 := mul_neg_of_pos_of_neg ha hlt
@@ -400,7 +394,7 @@ theorem f7_heat_kernel_propagator_positivity_and_schur_normalization
       _ = (1 - qi ^ 2 * x) * x - (1 - x) * (qi ^ 2 * x) := by rw [hP1_x, hPq_x]
       _ = (1 - qi ^ 2) * x := by ring
   have hP_pos : 0 < P1 - Pq :=
-    pos_of_mul_pos_left (mul_pos h1mx h1mqx) (by rw [hprop_eq]; exact mul_pos (by linarith) hx0)
+    pos_of_mul_pos_right (by rw [hprop_eq]; exact mul_pos (by linarith) hx0) (le_of_lt (mul_pos h1mx h1mqx))
   have hqi2k_pos : 0 < qi ^ (2 * k) := pow_pos hqipos (2 * k)
   have hqi2k_lt1 : qi ^ (2 * k) < 1 := pow_lt_one₀ (le_of_lt hqipos) hqilt1 (by omega)
   have hmono : 1 - qi ^ (2 * k) < 1 - qi ^ (2 * (k + 1)) := by
@@ -430,7 +424,7 @@ theorem f7_heat_kernel_propagator_positivity_and_schur_normalization
     have h64 : 0 < 64 * pi_R ^ 2 := by
       have : 64 * pi_R ^ 2 = (8 * pi_R) * (8 * pi_R) := by ring
       rw [this]; exact mul_pos (by linarith) (by linarith)
-    exact pos_of_mul_pos_left h64 (by rw [hc2]; exact mul_pos (by linarith) hDelta)
+    exact pos_of_mul_pos_right (by rw [hc2]; exact mul_pos (by linarith) hDelta) h64.le
   exact ⟨hP_pos, ⟨by linarith, by linarith, hmono, mode_bernoulli_le qi hqipos hqilt1 k⟩,
          ⟨by linarith, by linarith⟩, ⟨hschur1, hschur2, hc2_pos⟩⟩
 
@@ -491,7 +485,7 @@ theorem n70_analytic_convergence_radius_and_f2_even_ceiling_lock
           = (1 - (q - qi) * q ^ n) * F_n - (1 - (q - qi) * q ^ n) := by ring
         _ = 1 - (1 - (q - qi) * q ^ n) := by rw [hFn]
         _ = (q - qi) * q ^ n := by ring
-    have hpos := pos_of_mul_pos_left hDn (by rw [hdiff]; exact hlam_pos)
+    have hpos := pos_of_mul_pos_right (by rw [hdiff]; exact hlam_pos) hDn.le
     linarith
   exact ⟨hZ, hZp, hFn_gt1⟩
 

@@ -107,16 +107,6 @@ namespace QOU.StandardModel.N20NonCircularLevelAlgebraBridge
 
 /-! ## §0. Constructive Ordered-Ring Helpers -/
 
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb
-  · exact hb
-  · exfalso
-    have hle : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb (le_of_lt ha)
-    rw [mul_zero] at hle
-    exact not_lt_of_ge hle hab
-
 private lemma pow_le_pow_of_le_one
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {r : R} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
@@ -367,14 +357,14 @@ theorem boson_pole_free_on_physical_fidelity_domain
       0 < 1 - qi ∧ 1 - qi ≤ 1 - qi ^ (2 * m + 1) ∧
       1 - qi ^ (2 * m + 1) ≤ 1 - x * qi ^ (2 * m + 1)) ∧
     (∀ (M : ℕ) (x : S), 0 ≤ x → x ≤ 1 → 0 < slotBosDenom qi x M) := by
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos (a := q) (by linarith) (by linarith)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (a := q) (by linarith) (by linarith)
   have hqi_lt1 : qi < 1 := by nlinarith
   have hh_sq : 0 < (q - qi) ^ 2 := by nlinarith
   have hd2 : 2 < q + qi := by
     have hsq : 0 < (q - 1) ^ 2 := by nlinarith
     have hid : q * (q + qi - 2) = (q - 1) ^ 2 := by linear_combination hq
     have hq_pos : 0 < q := by linarith
-    have := pos_of_pos_mul_pos hq_pos (by linarith : 0 < q * (q + qi - 2))
+    have := pos_of_mul_pos_right (by linarith : 0 < q * (q + qi - 2)) hq_pos.le
     linarith
   have hd3 : 3 < q ^ 2 + 1 + qi ^ 2 := by
     have hid : q ^ 2 + 1 + qi ^ 2 - 3 = (q - qi) ^ 2 := by linear_combination 2 * hq
@@ -411,7 +401,7 @@ theorem boson_hits_pole_beyond_unit_fidelity
     (1 - q ^ (2 * m + 1) * qi ^ (2 * m + 1) = 0) ∧
     (∀ x : S, q ^ (2 * m + 1) < x → 1 - x * qi ^ (2 * m + 1) < 0) ∧
     (∀ x : S, 0 ≤ x → 1 ≤ 1 + x * qi ^ (2 * m + 1)) := by
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos (a := q) (by linarith) (by linarith)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (a := q) (by linarith) (by linarith)
   have hq_pow_gt1 : 1 < q ^ (2 * m + 1) := by
     have hge : ∀ k : ℕ, 1 < q ^ (k + 1) := by
       intro k

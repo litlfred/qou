@@ -6,6 +6,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import QOU.Core.QStep
+import QOU.Core.RingInverse
 
 /-!
 # Eigenvalues of the γγ vertex `σ₀σ₁⁻¹` on the `(2,1)` block of `H₃(q)`
@@ -45,10 +46,6 @@ open Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- `Ring.inverse a = b` from `a * b = 1`. -/
-lemma inverse_eq_of_mul_eq_one {a b : R} (h : a * b = 1) : Ring.inverse a = b := by
-  simpa using Ring.inverse_unit (Units.mkOfMulEqOne a b h)
-
 /-- `h = q − q⁻¹`. -/
 def hq (q : Rˣ) : R := QStep.stepTwo (q : R) ((q⁻¹ : Rˣ) : R)
 noncomputable def aq (q : Rˣ) : R := hq q * Ring.inverse (1 - (q : R) ^ 4)
@@ -71,7 +68,7 @@ lemma aq'_eq (h4 : IsUnit (1 - (q : R) ^ 4)) : aq' q = -(q : R) ^ 4 * aq q := by
     Ring.mul_inverse_cancel _ h4
   have hj : Ring.inverse (1 - ((q⁻¹ : Rˣ) : R) ^ 4) =
       -(q : R) ^ 4 * Ring.inverse (1 - (q : R) ^ 4) := by
-    apply inverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     linear_combination (Ring.inverse (1 - (q : R) ^ 4) *
       (1 + (q : R) * ((q⁻¹ : Rˣ) : R)) * (1 + ((q : R) * ((q⁻¹ : Rˣ) : R)) ^ 2)) * hqq + hi
   unfold aq aq'

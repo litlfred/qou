@@ -62,16 +62,6 @@ namespace QOU.StandardModel.F4F1HiggsQuarticEffectiveActionBridge
 
 /-! ## Constructive Ordered-Ring Helpers -/
 
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb
-  · exact hb
-  · exfalso
-    have hle : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb (le_of_lt ha)
-    rw [mul_zero] at hle
-    exact not_lt_of_ge hle hab
-
 private lemma nonneg_of_pos_mul_nonneg
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {a b : R} (ha : 0 < a) (hab : 0 ≤ a * b) : 0 ≤ b := by
@@ -143,7 +133,7 @@ theorem custodial_portal_copositivity_dichotomy
   · intro hne
     have hsq : 0 < lamHS ^ 2 := sq_pos_of_ne_zero hne
     have hmul : 0 < 4 * lamS * (lam1 - lamEff) := by linear_combination hmatch + hsq
-    have hdiff := pos_of_pos_mul_pos h4S hmul
+    have hdiff := pos_of_mul_pos_right hmul h4S.le
     linarith
   · constructor
     · intro heff
@@ -151,7 +141,7 @@ theorem custodial_portal_copositivity_dichotomy
       linarith
     · intro hlt
       have hmul : 0 < 4 * lamS * lamEff := by linarith
-      exact pos_of_pos_mul_pos h4S hmul
+      exact pos_of_mul_pos_right hmul h4S.le
   · intro heff h s
     have hsq1 : 0 ≤ (2 * lamS * s ^ 2 + lamHS * h ^ 2) ^ 2 := sq_nonneg _
     have hh4 : 0 ≤ h ^ 4 := by
@@ -400,10 +390,10 @@ theorem f1_sigma_minus1_vs_plus1_vev_and_gf_ordering
   have hvPos_sq : 0 < (nvTree * (1 + dloop) * mp) ^ 2 := pow_pos hvPos_pos 2
   have hgfPos_pos : 0 < gfPos := by
     have hmul : s2 * (nvTree * (1 + dloop) * mp) ^ 2 * gfPos = 1 := by linear_combination hPos
-    exact pos_of_pos_mul_pos (mul_pos hs2 hvPos_sq) (by rw [hmul]; exact zero_lt_one)
+    exact pos_of_mul_pos_right (by rw [hmul]; exact zero_lt_one) (le_of_lt (mul_pos hs2 hvPos_sq))
   have hgfTree_pos : 0 < gfTree := by
     have hmul : s2 * (nvTree * mp) ^ 2 * gfTree = 1 := by linear_combination hTree
-    exact pos_of_pos_mul_pos (mul_pos hs2 hvTree_sq) (by rw [hmul]; exact zero_lt_one)
+    exact pos_of_mul_pos_right (by rw [hmul]; exact zero_lt_one) (le_of_lt (mul_pos hs2 hvTree_sq))
   have hvTree_lt_Pos : (nvTree * mp) ^ 2 < (nvTree * (1 + dloop) * mp) ^ 2 := by
     have h1 : (nvTree * (1 + dloop) * mp) ^ 2 - (nvTree * mp) ^ 2 =
         (nvTree * mp) ^ 2 * dloop * (2 + dloop) := by ring
@@ -423,7 +413,7 @@ theorem f1_sigma_minus1_vs_plus1_vev_and_gf_ordering
       linear_combination hTree - hPos
     have hrhs : 0 < s2 * gfPos * ((nvTree * (1 + dloop) * mp) ^ 2 - (nvTree * mp) ^ 2) :=
       mul_pos (mul_pos hs2 hgfPos_pos) (by linarith)
-    have hsub := pos_of_pos_mul_pos (mul_pos hs2 hvTree_sq) (by rw [hmul]; exact hrhs)
+    have hsub := pos_of_mul_pos_right (by rw [hmul]; exact hrhs) (le_of_lt (mul_pos hs2 hvTree_sq))
     linarith
   have hgf_lt2 : gfTree < gfNeg := by
     have hmul :
@@ -432,7 +422,7 @@ theorem f1_sigma_minus1_vs_plus1_vev_and_gf_ordering
       linear_combination hNeg - hTree
     have hrhs : 0 < s2 * gfTree * ((nvTree * mp) ^ 2 - (nvTree * (1 - dloop) * mp) ^ 2) :=
       mul_pos (mul_pos hs2 hgfTree_pos) (by linarith)
-    have hsub := pos_of_pos_mul_pos (mul_pos hs2 hvNeg_sq) (by rw [hmul]; exact hrhs)
+    have hsub := pos_of_mul_pos_right (by rw [hmul]; exact hrhs) (le_of_lt (mul_pos hs2 hvNeg_sq))
     linarith
   exact ⟨hnvNeg_pos, hlt1, hlt2, hdiff, hgfPos_pos, hgf_lt1, hgf_lt2⟩
 

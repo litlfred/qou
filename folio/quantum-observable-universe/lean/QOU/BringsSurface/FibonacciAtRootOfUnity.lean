@@ -3,6 +3,7 @@ import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.Data.Rat.Lemmas
+import QOU.Core.RingInverse
 
 /-!
 # Where the Fibonacci pentagon solution sits relative to the associator tower
@@ -112,12 +113,6 @@ theorem no_golden_powerSeries_rat (A : ℚ⟦X⟧) : A ^ 2 + A ≠ 1 := by
 
 variable {K : Type*} [CommRing K] [IsDomain K]
 
-/-- If `a b = 1` then `Ring.inverse a = b` (over a field, `a⁻¹ = b`). -/
-private theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b := by
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
-    _ = (Ring.inverse a * a) * b := by ring
-    _ = b := by rw [Ring.inverse_mul_cancel _ (isUnit_of_mul_eq_one _ _ h), one_mul]
-
 /-- Quantum dimension of spin `1`, `[3]_q = q⁻² + 1 + q²`, written in `ζ = q²`. -/
 noncomputable def qdim3 (ζ : K) : K := Ring.inverse ζ + 1 + ζ
 
@@ -136,7 +131,7 @@ theorem cyclo_five {ζ : K} (h : IsPrimitiveRoot ζ 5) : 1 + ζ + ζ ^ 2 + ζ ^ 
 
 /-- At a primitive fifth root, `ζ⁻¹ = ζ⁴`. -/
 theorem inverse_eq_pow_four {ζ : K} (h : IsPrimitiveRoot ζ 5) : Ring.inverse ζ = ζ ^ 4 :=
-  inverse_eq_of_mul_eq_one (by rw [← pow_succ']; exact h.pow_eq_one)
+  QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by rw [← pow_succ']; exact h.pow_eq_one)
 
 /-- **Spin 2 is negligible** at a primitive fifth root: `[5] = 0`. -/
 theorem qdim5_eq_zero {ζ : K} (h : IsPrimitiveRoot ζ 5) : qdim5 ζ = 0 := by
@@ -161,7 +156,7 @@ theorem qdim3_ne_zero {ζ : K} (h : IsPrimitiveRoot ζ 5) : qdim3 ζ ≠ 0 := by
 theorem qdim3_inv {ζ : K} (h : IsPrimitiveRoot ζ 5) : Ring.inverse (qdim3 ζ) = ζ + ζ ^ 4 := by
   -- `[3] ([3] − 1) = [3]² − [3] = 1`
   have hd : qdim3 ζ * (qdim3 ζ - 1) = 1 := by linear_combination qdim3_golden h
-  rw [inverse_eq_of_mul_eq_one hd]
+  rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hd]
   unfold qdim3
   rw [inverse_eq_pow_four h]; ring
 
@@ -201,7 +196,7 @@ theorem qdim3_galois_pair {ζ : K} (h : IsPrimitiveRoot ζ 5) :
   have hc := cyclo_five h
   have h5 : ζ ^ 5 = 1 := h.pow_eq_one
   have hinv2 : Ring.inverse (ζ ^ 2) = ζ ^ 3 :=
-    inverse_eq_of_mul_eq_one (by rw [← pow_add]; exact h5)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by rw [← pow_add]; exact h5)
   unfold qdim3
   rw [inverse_eq_pow_four h, hinv2]
   constructor

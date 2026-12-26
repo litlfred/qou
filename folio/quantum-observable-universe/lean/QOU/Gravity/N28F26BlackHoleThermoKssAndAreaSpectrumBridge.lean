@@ -114,22 +114,13 @@ private lemma pos_mul_cancel_left {K : Type*} [CommRing K] [LinearOrder K] [IsSt
   · exact heq
   · exfalso; exact ne_of_gt (mul_lt_mul_of_pos_left hgt ha) h
 
-/-- Positivity of `b` from `0 < a` and `0 < a * b`. -/
-private lemma pos_of_mul_pos_left {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {a b : K} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases le_or_gt b 0 with hle | hgt
-  · exfalso
-    have hmul : a * b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact not_lt_of_ge hmul hab
-  · exact hgt
-
 /-- Strict positivity of `|Q| = q + qi - 2` for `1 < q`. -/
 private lemma bulkGap_pos_of_gt_one {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {q qi : K} (hq : q * qi = 1) (hq1 : 1 < q) : 0 < bulkGap q qi := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
   have hmul : q * bulkGap q qi = (q - 1) ^ 2 := by unfold bulkGap; linear_combination hq
   have hsq : 0 < (q - 1) ^ 2 := sq_pos_of_pos (sub_pos.mpr hq1)
-  exact pos_of_mul_pos_left hq0 (by rw [hmul]; exact hsq)
+  exact pos_of_mul_pos_right (by rw [hmul]; exact hsq) hq0.le
 
 /-- Strict positivity of `h = q - qi` for `1 < q`. -/
 private lemma hSkein_pos_of_gt_one {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -137,7 +128,7 @@ private lemma hSkein_pos_of_gt_one {K : Type*} [CommRing K] [LinearOrder K] [IsS
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
   have hmul : q * hSkein q qi = q ^ 2 - 1 := by unfold hSkein; linear_combination -hq
   have hpos : 0 < q ^ 2 - 1 := by nlinarith only [hq1]
-  exact pos_of_mul_pos_left hq0 (by rw [hmul]; exact hpos)
+  exact pos_of_mul_pos_right (by rw [hmul]; exact hpos) hq0.le
 
 /-- Exact `N32` bar-evenness of `qNat q qi n` for every `n : ℕ`. -/
 private lemma qNat_bar_even {R : Type*} [CommRing R] (q qi : R) :
@@ -497,7 +488,7 @@ theorem kerr_extremal_bound_penrose_efficiency_and_area_theorem
         rcases lt_or_eq_of_le hle with h | heq
         · linarith
         · exfalso; have := hdiff_eq.mp (by linarith); linarith
-      exact pos_of_mul_pos_left h2horpos (by rw [hkap]; exact hdiff_pos)
+      exact pos_of_mul_pos_right (by rw [hkap]; exact hdiff_pos) h2horpos.le
   have hTK_pos : 0 < T_K ↔ a < M_g := by
     constructor
     · intro htpos
@@ -505,7 +496,7 @@ theorem kerr_extremal_bound_penrose_efficiency_and_area_theorem
       exact hkap_pos.mp hkpos
     · intro hlt
       have hkpos : 0 < kappa := hkap_pos.mpr hlt
-      exact pos_of_mul_pos_left h2pipos (by rw [hTK]; exact hkpos)
+      exact pos_of_mul_pos_right (by rw [hTK]; exact hkpos) h2pipos.le
   have hkn := kerr_newman_smarr_christodoulou_and_gn_free_ratios
     (G_N := G_N) (M := M) (Q_e := 0) (J := J) (S_K := S_K) (T_K := T_K)
     (Phi_H := 0) (chi := 0) (M_irr := M_irr) hsum (by simpa using hprod) hAK hkap hOm (by simp)
@@ -770,7 +761,7 @@ theorem kss_viscosity_hierarchy_and_horizon_membrane_saturation
     have hmul : (4 * pi) * (eta_F * s_H - eta_H * s_F) = (c_fluid - 1) * (s_F * s_H) := by
       linear_combination s_H * hfluid - s_F * hmem
     have hpos : 0 < (c_fluid - 1) * (s_F * s_H) := mul_pos (by linarith) (mul_pos hsF hsH)
-    have hdiff : 0 < eta_F * s_H - eta_H * s_F := pos_of_mul_pos_left h4pipos (by rw [hmul]; exact hpos)
+    have hdiff : 0 < eta_F * s_H - eta_H * s_F := pos_of_mul_pos_right (by rw [hmul]; exact hpos) h4pipos.le
     linarith
   exact ⟨by linarith, hgtF, hcross, by linear_combination lami * hmem⟩
 

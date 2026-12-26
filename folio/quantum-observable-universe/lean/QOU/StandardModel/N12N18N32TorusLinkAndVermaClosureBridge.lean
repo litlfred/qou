@@ -84,12 +84,6 @@ section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_pos_mul_pos {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb
-  · exact hb
-  · have hle : a * b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hb
-    exact False.elim (not_lt_of_ge hle hab)
-
 private lemma pow_pos_of_pos {r : R} (hr : 0 < r) : ∀ k : ℕ, 0 < r ^ k
   | 0 => by simp
   | k + 1 => by rw [pow_succ]; exact mul_pos (pow_pos_of_pos hr k) hr
@@ -125,7 +119,7 @@ private lemma pow_strict_mono_of_one_lt {r : R} (hr : 1 < r) {a b : ℕ} (hab : 
   exact h1
 
 private lemma inv_pos_of_pos {q qi : R} (hq : q * qi = 1) (hq0 : 0 < q) : 0 < qi :=
-  pos_of_pos_mul_pos hq0 (by rw [hq]; exact zero_lt_one)
+  pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
 
 private lemma inv_lt_one_iff_one_lt {q qi : R} (hq : q * qi = 1) (hq0 : 0 < q) :
     qi < 1 ↔ 1 < q := by
@@ -683,7 +677,7 @@ theorem n32_six_way_chirality_convergence_lock
       have hmul : q * (q - qi) = q ^ 2 - 1 := by linear_combination -hq
       have hpos : 0 < q ^ 2 - 1 := by rw [← hmul]; exact mul_pos hq0 hh
       have hfac : (q - 1) * (q + 1) = q ^ 2 - 1 := by ring
-      have hq1 : 0 < q - 1 := pos_of_pos_mul_pos (a := q + 1) (by linarith) (by linarith)
+      have hq1 : 0 < q - 1 := pos_of_mul_pos_right (a := q + 1) (by linarith) (by linarith)
       linarith
   have h13 : 1 < q ↔ qi < 1 := (inv_lt_one_iff_one_lt hq hq0).symm
   have h14 : 1 < q ↔ ∀ m : ℕ, qi ^ (2 * (m + 1) + 1) < qi ^ (2 * m + 1) := by
@@ -701,12 +695,12 @@ theorem n32_six_way_chirality_convergence_lock
       have hqi2 : qi ^ 2 < 1 := by
         have hfac : qi * (1 - qi ^ 2) = qi - qi ^ 3 := by ring
         have hpos : 0 < qi * (1 - qi ^ 2) := by rw [hfac]; linarith
-        have := pos_of_pos_mul_pos hqi0 hpos
+        have := pos_of_mul_pos_right hpos hqi0.le
         linarith
       have hqi1 : qi < 1 := by
         have hfac : (1 + qi) * (1 - qi) = 1 - qi ^ 2 := by ring
         have hpos : 0 < (1 + qi) * (1 - qi) := by rw [hfac]; linarith
-        have := pos_of_pos_mul_pos (a := 1 + qi) (by linarith) hpos
+        have := pos_of_mul_pos_right (a := 1 + qi) hpos (by linarith)
         linarith
       exact h13.2 hqi1
   have h15 : 1 < q ↔ ∀ M : ℕ, 1 ≤ M → vermaPosSum qi M < (M : S) := by
@@ -781,7 +775,7 @@ theorem n18_n32_convergence_ceiling_and_passivity
       exact pow_lt_one_of_pos_lt_one hqi0 hqi1 k
     have hsq_pos : 0 < (q ^ M - qi ^ M) ^ 2 := by nlinarith
     have hmul_pos : 0 < (q - qi) * (vermaMirSum q M - vermaPosSum qi M) := by linarith
-    have hdiff := pos_of_pos_mul_pos hh_pos hmul_pos
+    have hdiff := pos_of_mul_pos_right hmul_pos hh_pos.le
     linarith
   have hprod_ge1 : ∀ (M : ℕ) (x : S), 0 ≤ x → 1 ≤ vermaEulerProd qi x M := by
     intro M x hx

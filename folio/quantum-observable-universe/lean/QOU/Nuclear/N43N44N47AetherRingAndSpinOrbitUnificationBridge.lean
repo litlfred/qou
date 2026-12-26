@@ -113,12 +113,6 @@ section ConstructiveHelpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_pos_mul_pos {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have hnp : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    linarith
-  · exact hpos
-
 private lemma eq_of_pos_mul_eq {a x y : R} (ha : 0 < a) (h : a * x = a * y) : x = y := by
   rcases lt_trichotomy x y with hlt | rfl | hgt
   · have := mul_lt_mul_of_pos_left hlt ha

@@ -5,6 +5,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import QOU.Core.QStep
+import QOU.Core.RingInverse
 
 /-!
 # Pion words from the typed crossing operator: closed forms, mirror = bar, and the forced C-average
@@ -35,9 +36,6 @@ Results (generic commutative ring `K`, `q` and the denominators units, §7c):
 namespace QOU.EightfoldWay.PionTypedCrossing
 
 variable {K : Type*} [CommRing K]
-
-private theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Kˣ)
 
 /-- Multiplication in `H₂(q)` on pairs `(a, b) = a + b σ`, with `σ² = 1 + h σ`. -/
 def mul (h : K) (x y : K × K) : K × K :=
@@ -85,7 +83,7 @@ theorem piZero_scalar (q : K) (h2 : IsUnit (2 : K)) :
     mul (hq q) (mixed q) (mixed q) = (1 + hq q ^ 2 * Ring.inverse 4, 0) := by
   have e2 := Ring.mul_inverse_cancel _ h2
   have hi4 : Ring.inverse (4 : K) = Ring.inverse 2 ^ 2 :=
-    inverse_eq_of_mul_eq_one (by linear_combination (2 * Ring.inverse (2 : K) + 1) * e2)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination (2 * Ring.inverse (2 : K) + 1) * e2)
   simp only [mul, mixed, Prod.mk.injEq, hi4]
   constructor
   · ring
@@ -96,7 +94,7 @@ theorem tr_piZero (q : K) (z : K) (hq0 : IsUnit q) (h2 : IsUnit (2 : K)) :
   have e1 := Ring.mul_inverse_cancel _ hq0
   have e2 := Ring.mul_inverse_cancel _ h2
   have hi4 : Ring.inverse (4 : K) = Ring.inverse 2 ^ 2 :=
-    inverse_eq_of_mul_eq_one (by linear_combination (2 * Ring.inverse (2 : K) + 1) * e2)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination (2 * Ring.inverse (2 : K) + 1) * e2)
   rw [piZero_scalar q h2]
   simp only [tr, hq, QStep.stepTwo, Ring.mul_inverse_rev, ← Ring.inverse_pow, hi4]
   linear_combination (-(Ring.inverse 2)^2*(Ring.inverse q)*q^3 - 2*(Ring.inverse 2)^2*(Ring.inverse q)*q - (Ring.inverse 2)^2*q^2 - 4*(Ring.inverse 2)^2) * e1 +
@@ -104,7 +102,7 @@ theorem tr_piZero (q : K) (z : K) (hq0 : IsUnit q) (h2 : IsUnit (2 : K)) :
 
 /-- `(q⁻¹)⁻¹ = q` for a unit `q`. -/
 theorem inverse_inverse (q : K) (hq0 : IsUnit q) : Ring.inverse (Ring.inverse q) = q :=
-  inverse_eq_of_mul_eq_one (by rw [mul_comm]; exact Ring.mul_inverse_cancel _ hq0)
+  QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by rw [mul_comm]; exact Ring.mul_inverse_cancel _ hq0)
 
 /-- Bar acts on `z_D` as `z_D(q⁻¹) = z_D(q) − h`. -/
 theorem zD_inv (q : K) (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
@@ -112,7 +110,7 @@ theorem zD_inv (q : K) (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
   have e1 := Ring.mul_inverse_cancel _ hq0
   have eA := Ring.mul_inverse_cancel _ hq2
   have hi : Ring.inverse (Ring.inverse q ^ 2 + 1) = q ^ 2 * Ring.inverse (q ^ 2 + 1) :=
-    inverse_eq_of_mul_eq_one <| by
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one <| by
       linear_combination ((Ring.inverse q)*(Ring.inverse (q ^ 2 + 1))*q + (Ring.inverse (q ^ 2 +
           1))) * e1 + (1) * eA
   simp only [zD, hq, QStep.stepTwo, hi]
@@ -175,7 +173,7 @@ theorem C_average_bar_invariant (q : K) (hq0 : IsUnit q) :
   by_cases h2 : IsUnit (2 : K)
   · have e2 := Ring.mul_inverse_cancel _ h2
     have hi : Ring.inverse (Ring.inverse q ^ 2) = q ^ 2 :=
-      inverse_eq_of_mul_eq_one (by linear_combination (q * Ring.inverse q + 1) * e1)
+      QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination (q * Ring.inverse q + 1) * e1)
     simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow, hi]
     linear_combination ((Ring.inverse 2)*(Ring.inverse q)^3*q +
         (Ring.inverse 2)*(Ring.inverse q)^2 - (Ring.inverse 2)*(Ring.inverse q)*q^3 - (Ring.inverse 2)*q^2) * e1

@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.Core.RingInverse
 
 set_option autoImplicit false
 
@@ -33,9 +34,6 @@ namespace QOU.Observations.E0BraidClassUnit
 and `w ≠ 0` reads `IsUnit w`. Over `ℚ`, `x² + 1` and `x⁴ + 1` are automatically units. -/
 
 variable {K : Type*} [CommRing K]
-
-private theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Kˣ)
 
 /-- Class mass of the Hopf link is independent of the braid representative. -/
 theorem hopf_class_mass_indep (a h z : K) (ha : IsUnit a) (hz : IsUnit z)
@@ -77,7 +75,7 @@ theorem split_parts (x : K) (hx : IsUnit x) (hA : IsUnit (x ^ 2 + 1)) :
   have ex := Ring.mul_inverse_cancel _ hx
   have eA := Ring.mul_inverse_cancel _ hA
   have hi : Ring.inverse (x ^ 3 * Ring.inverse (x ^ 2 + 1)) = (x ^ 2 + 1) * Ring.inverse x ^ 3 :=
-    inverse_eq_of_mul_eq_one <| by
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one <| by
       linear_combination ((Ring.inverse x)^2*(Ring.inverse (x ^ 2 + 1))*x^4 +
           (Ring.inverse x)^2*(Ring.inverse (x ^ 2 + 1))*x^2 + (Ring.inverse x)*(Ring.inverse (x ^ 2 +
           1))*x^3 + (Ring.inverse x)*(Ring.inverse (x ^ 2 + 1))*x + (Ring.inverse (x ^ 2 + 1))*x^2 +
@@ -101,7 +99,7 @@ theorem rewrite_fraction_eq (x : K) (hx : IsUnit x) (hA : IsUnit (x ^ 2 + 1))
   have eB := Ring.mul_inverse_cancel _ hB
   have hi : Ring.inverse ((x ^ 6 + x ^ 4 + x ^ 2 + 1) * Ring.inverse (x ^ 6)) =
       x ^ 6 * Ring.inverse (x ^ 2 + 1) * Ring.inverse (x ^ 4 + 1) :=
-    inverse_eq_of_mul_eq_one <| by
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one <| by
       rw [← Ring.inverse_pow]
       linear_combination ((Ring.inverse x)^5*(Ring.inverse (x ^ 2 + 1))*(Ring.inverse (x ^ 4 +
           1))*x^11 + (Ring.inverse x)^5*(Ring.inverse (x ^ 2 + 1))*(Ring.inverse (x ^ 4 + 1))*x^9 +

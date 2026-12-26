@@ -1,4 +1,5 @@
 import QOU.Nuclear.FlavourWeightSplit
+import QOU.Core.RingInverse
 
 /-!
 # The `K`-twisted weight-space trace is the stationary exclusion measure at `ρ_D`
@@ -71,12 +72,6 @@ section Generic
 
 variable {R : Type*} [CommRing R]
 
-/-- `Ring.inverse a = b` from `a * b = 1`. -/
-private theorem inverse_eq_of_mul_eq_one {a b : R} (h : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
-    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
-
 /-- The stationary density forced by the Markov property: `ρ_D = q²/(1+q²)`. -/
 noncomputable def rhoD (q : R) : R := q ^ 2 * Ring.inverse (1 + q ^ 2)
 
@@ -86,7 +81,7 @@ private theorem inv_qd2_cube (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) 
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ (add_comm (q ^ 2) 1 ▸ hq2)
   unfold qd2
-  apply inverse_eq_of_mul_eq_one
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
   · linear_combination (-q^8*Ring.inverse q^2*Ring.inverse (1
       + q ^ 2)^3 - q^7*Ring.inverse q*Ring.inverse (1
       + q ^ 2)^3 - 3*q^6*Ring.inverse q^2*Ring.inverse (1 + q ^ 2)^3 - q^6*Ring.inverse (1
@@ -317,7 +312,7 @@ private theorem inv_qd2 (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ (add_comm (q ^ 2) 1 ▸ hq2)
   unfold qd2
-  apply inverse_eq_of_mul_eq_one
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
   · linear_combination (-q^2*Ring.inverse (1 + q ^ 2) + 1) * e + (q*Ring.inverse q) * e2
 
 private theorem siteLaw_eq_aux (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (b : Bool) :

@@ -323,7 +323,7 @@ theorem exists_hom_of_place (P : Place F k) (G : FiveTermFunction k A) :
       (by linear_combination y * eX) (by linear_combination (1 - x) * eB)
     have e4 : (1 - Ring.inverse x) * Ring.inverse (1 - Ring.inverse y) =
         y * Ring.inverse x * ((1 - x) * Ring.inverse (1 - y)) := by
-      rw [inverse_eq (show (1 - Ring.inverse y) * (-(y * Ring.inverse (1 - y))) = 1 by
+      rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (show (1 - Ring.inverse y) * (-(y * Ring.inverse (1 - y))) = 1 by
         linear_combination Ring.inverse (1 - y) * Ring.mul_inverse_cancel y hy + eB)]
       linear_combination (y * Ring.inverse (1 - y)) * eX
     rw [SetLike.mem_coe, AddMonoidHom.mem_ker, fiveRel, map_add, map_sub, map_add, map_sub,

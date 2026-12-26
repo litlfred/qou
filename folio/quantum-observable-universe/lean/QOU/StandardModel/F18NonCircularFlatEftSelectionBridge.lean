@@ -125,12 +125,6 @@ section Section1CircularityExposureAndNonCircularNH
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 /-- **Theorem 1 (Formal Proof of Old `F18` Triangle Circularity):**
 For EVERY target `N_0` in any strictly ordered commutative ring `R`:
 1. `W(1) = (115, -333, 218)` (recovering the exact old `TriangleThresholdChargeClassification` weights);
@@ -174,7 +168,7 @@ theorem f18_noncircular_exterior_lambda5_unique_higgs_slot
     0 < (q - p) ^ 2 ∧
     q ^ 2 ≠ p ^ 2 := by
   have hq_pos : 0 < q := by linarith
-  have hp_pos : 0 < p := pos_of_mul_pos_left hq_pos (by rw [hqp]; norm_num)
+  have hp_pos : 0 < p := pos_of_mul_pos_right (by rw [hqp]; norm_num) hq_pos.le
   have hh_pos : 0 < q - p := by
     have hmul : q * (q - p) = (q - 1) * (q + 1) := by
       calc
@@ -183,7 +177,7 @@ theorem f18_noncircular_exterior_lambda5_unique_higgs_slot
         _ = (q - 1) * (q + 1) := by ring
     have hpos : 0 < q * (q - p) := by
       rw [hmul]; exact mul_pos (by linarith) (by linarith)
-    exact pos_of_mul_pos_left hq_pos hpos
+    exact pos_of_mul_pos_right hpos hq_pos.le
   have hh2 : 0 < (q - p) ^ 2 := by rw [sq]; exact mul_pos hh_pos hh_pos
   have hq2ne : q ^ 2 ≠ p ^ 2 := by
     have hdiff : q ^ 2 - p ^ 2 = (q - p) * (q + p) := by ring

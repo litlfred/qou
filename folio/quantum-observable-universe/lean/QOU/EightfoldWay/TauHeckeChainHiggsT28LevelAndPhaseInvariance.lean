@@ -62,17 +62,6 @@ Way (`qou-8lxd`) derivation-gap beans (`qou-se9w`, `qou-pvu4`, `qou-pgzo`, `qou-
 
 namespace QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance
 
-/-- Constructive helper: deduce `0 < b` from `0 < a` and `0 < a * b` in a strict ordered ring. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hmul_le
-    exact not_lt_of_ge hmul_le hab
-
 /-! ## Section 1: `qou-se9w` & `qou-pvu4` — Muon-Anchored Chain & `H_2` Bend Exclusions -/
 
 /-- **Division-Free Muon-Anchored Hecke-Energy Chain (`qou-se9w`).**
@@ -143,10 +132,10 @@ theorem h2_lepton_character_bend_lt_25_over_21
       21 * (q ^ 5 - qi ^ 5) ^ 2 < 25 * (q ^ 3 - qi ^ 3) * (q ^ 7 - qi ^ 7) := by
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hqi_lt1 : qi < 1 := by
     have hsub : q * (1 - qi) = q - 1 := by linear_combination -hq
-    have hpos : 0 < 1 - qi := pos_of_pos_mul_pos hq_pos (by rw [hsub]; linarith)
+    have hpos : 0 < 1 - qi := pos_of_mul_pos_right (by rw [hsub]; linarith) hq_pos.le
     exact sub_pos.mp hpos
   have hh_pos : 0 < q - qi := by linarith
   have hpow_gt1 : ∀ n : Nat, 1 < q ^ (n + 1) := by
@@ -168,10 +157,10 @@ theorem h2_lepton_character_bend_lt_25_over_21
       _ = 1 := by rw [hq]; norm_num
   have hqi2_lt1 : qi ^ 2 < 1 := by
     have hs : q ^ 2 * (1 - qi ^ 2) = q ^ 2 - 1 := by linear_combination -hq2_qi2
-    exact sub_pos.mp (pos_of_pos_mul_pos (lt_trans h1 hq2_gt1) (by rw [hs]; linarith))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [hs]; linarith) (le_of_lt (lt_trans h1 hq2_gt1)))
   have hqi3_lt1 : qi ^ 3 < 1 := by
     have hs : q ^ 3 * (1 - qi ^ 3) = q ^ 3 - 1 := by linear_combination -hq3_qi3
-    exact sub_pos.mp (pos_of_pos_mul_pos (lt_trans h1 hq3_gt1) (by rw [hs]; linarith))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [hs]; linarith) (le_of_lt (lt_trans h1 hq3_gt1)))
   have hchi3_pos : 0 < q ^ 3 - qi ^ 3 := by linarith
   have hdiff53 : (q ^ 5 - qi ^ 5) - (q ^ 3 - qi ^ 3) =
       (q ^ 2 - 1) * q ^ 3 + (1 - qi ^ 2) * qi ^ 3 := by ring
@@ -298,7 +287,7 @@ theorem higgs_quartic_and_trace_ratio_underdetermined
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
   have hqi_lt1 : qi < 1 := by
     have hsub : q * (1 - qi) = q - 1 := by linear_combination -hq
-    exact sub_pos.mp (pos_of_pos_mul_pos hq_pos (by rw [hsub]; linarith))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [hsub]; linarith) hq_pos.le)
   have hh2_pos : 0 < (q - qi) ^ 2 := pow_pos (by linarith) 2
   have hgauge : (g2Sq + g1Sq) * mWSq = g2Sq * mZSq := by
     have hfour : 4 * ((g2Sq + g1Sq) * mWSq - g2Sq * mZSq) = 0 := by

@@ -14,13 +14,9 @@
 -/
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import QOU.Core.RingInverse
 
 namespace QOU.DiscussionReview
-
-/-- `Ring.inverse a = b` as soon as `a * b = 1`. -/
-theorem inverse_eq_of_mul_eq_one {K : Type*} [CommRing K] {a b : K} (h : a * b = 1) :
-    Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Kˣ)
 
 /-- `E_osc / E₀ = 1/ℏ_q` identically, with `ℏ_q = 1 − q⁻¹`. -/
 theorem eOsc_div_eZero {K : Type*} [CommRing K] (m q : K) (hm : IsUnit m) (hq : IsUnit q)
@@ -31,9 +27,9 @@ theorem eOsc_div_eZero {K : Type*} [CommRing K] (m q : K) (hm : IsUnit m) (hq : 
   have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   have h2 : (q - 1) * Ring.inverse (q - 1) = 1 := Ring.mul_inverse_cancel _ hq1
   have hA : Ring.inverse (1 - Ring.inverse q) = q * Ring.inverse (q - 1) :=
-    inverse_eq_of_mul_eq_one (by linear_combination h2 - Ring.inverse (q - 1) * h1)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination h2 - Ring.inverse (q - 1) * h1)
   have hB : Ring.inverse (m * Ring.inverse (q * (q - 1))) = Ring.inverse m * (q * (q - 1)) := by
-    apply inverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     rw [Ring.mul_inverse_rev]
     linear_combination (q^2*(Ring.inverse (q - 1))*(Ring.inverse q) - q*(Ring.inverse (q - 1))*(Ring.inverse q)) * h0 + (q*(Ring.inverse (q - 1)) - (Ring.inverse (q - 1))) * h1 + (1) * h2
   rw [hA, hB, ← Ring.inverse_pow]

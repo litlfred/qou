@@ -71,16 +71,6 @@ namespace QOU.StandardModel.N5N26KoideEquipartitionAndMassDirectionBridge
 
 /-! ## Constructive Ordered-Ring Helpers -/
 
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb
-  · exact hb
-  · exfalso
-    have hle : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb (le_of_lt ha)
-    rw [mul_zero] at hle
-    exact not_lt_of_ge hle hab
-
 private lemma lt_of_sq_lt_sq_nonneg
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {a b : R} (ha : 0 ≤ a) (hb : 0 ≤ b) (hsq : a ^ 2 < b ^ 2) : a < b := by
@@ -361,7 +351,7 @@ theorem borromean_delta_np_pos_on_patch
     0 < borromeanDeltaNP q qi ∧
     0 < tracedVolDiff q := by
   have hq0 : 0 < q := lt_trans zero_lt_one h1
-  have hqi0 : 0 < qi := pos_of_pos_mul_pos hq0 (by rw [hq]; exact zero_lt_one)
+  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
   -- `25 * (q^2 - 1) = (5q - 5)(5q + 5) ≤ 1 * 11 = 11`
   have h5q_sub_nonneg : (0 : R) ≤ 5 * q - 5 := by linarith
   have h5q_sub_le : 5 * q - 5 ≤ 1 := by linarith
@@ -403,17 +393,17 @@ theorem borromean_delta_np_pos_on_patch
             (25 * (q ^ 2 - 1)) ^ 4 * (625 * (q ^ 4 + q ^ 2 + 1)) := by ring
       have hnum : (11 : R) ^ 4 * 2821 = 41302261 := by norm_num
       linarith
-    exact pos_of_pos_mul_pos (by norm_num : (0 : R) < 244140625) hbig
+    exact pos_of_mul_pos_right hbig (le_of_lt (by norm_num : (0 : R) < 244140625))
   have hq6_pos : 0 < q ^ 6 := pow_pos hq0 6
   have hid := (borromean_core_and_delta_identities hq).2.1
   have hcore_pos : 0 < borromeanCore q qi :=
-    pos_of_pos_mul_pos hq6_pos (by rw [hid]; exact hcleared_pos)
+    pos_of_mul_pos_right (by rw [hid]; exact hcleared_pos) hq6_pos.le
   have hh_pos : 0 < q - qi := by
     have hmul : q * (q - qi) = q ^ 2 - 1 := by linear_combination -hq
     have hq2_gt1 : 0 < q ^ 2 - 1 := by
       have : (1 : R) ^ 2 < q ^ 2 := sq_lt_sq_of_lt_nonneg (by norm_num) h1
       linarith
-    exact pos_of_pos_mul_pos hq0 (by rw [hmul]; exact hq2_gt1)
+    exact pos_of_mul_pos_right (by rw [hmul]; exact hq2_gt1) hq0.le
   have hdelta_pos : 0 < borromeanDeltaNP q qi := mul_pos hh_pos hcore_pos
   have htv_pos : 0 < tracedVolDiff q := by
     unfold tracedVolDiff
@@ -440,7 +430,7 @@ theorem borromean_delta_np_neg_on_mirror_patch
   have hqi_sym : qi * q = 1 := by rw [mul_comm]; exact hq
   have hqi_gt1 : 1 < qi := by
     have hmul : q * (qi - 1) = 1 - q := by linear_combination hq
-    have : 0 < qi - 1 := pos_of_pos_mul_pos hq0 (by rw [hmul]; linarith)
+    have : 0 < qi - 1 := pos_of_mul_pos_right (by rw [hmul]; linarith) hq0.le
     linarith
   have h5qi_le6 : 5 * qi ≤ 6 := by
     have hmul : q * (6 - 5 * qi) = 6 * q - 5 := by linear_combination -5 * hq
@@ -480,7 +470,7 @@ theorem n25_fidelity_inversion_iff
     have : 0 < Rn * Rp * (xp - xn) := mul_pos hprod (by linarith)
     linarith
   · intro hlt
-    have : 0 < xp - xn := pos_of_pos_mul_pos hprod (by rw [hid]; linarith)
+    have : 0 < xp - xn := pos_of_mul_pos_right (by rw [hid]; linarith) hprod.le
     linarith
 
 /-- **`N18` + `N24` Vacuum-Passive Excitation Functional:**
@@ -523,8 +513,8 @@ theorem n26_n18_passivity_mass_direction_sign_lock
     (E.energy P.xp < E.energy P.xn ↔ 1 < P.q) := by
   have hRn0 : 0 < P.Rn := lt_of_lt_of_le zero_lt_one P.hRn_ge1
   have hRp0 : 0 < P.Rp := lt_of_lt_of_le zero_lt_one P.hRp_ge1
-  have hxn0 : 0 < P.xn := pos_of_pos_mul_pos hRn0 (by rw [P.hxn]; exact zero_lt_one)
-  have hxp0 : 0 < P.xp := pos_of_pos_mul_pos hRp0 (by rw [P.hxp]; exact zero_lt_one)
+  have hxn0 : 0 < P.xn := pos_of_mul_pos_right (by rw [P.hxn]; exact zero_lt_one) hRn0.le
+  have hxp0 : 0 < P.xp := pos_of_mul_pos_right (by rw [P.hxp]; exact zero_lt_one) hRp0.le
   have hxn_le1 : P.xn ≤ 1 := by
     have hmul : P.Rn * (1 - P.xn) = P.Rn - 1 := by linear_combination -P.hxn
     rcases lt_or_ge (1 - P.xn) 0 with hneg | hnn
@@ -548,7 +538,7 @@ theorem n26_n18_passivity_mass_direction_sign_lock
     have hdel : 0 < borromeanDeltaNP P.q P.qi :=
       (borromean_delta_np_pos_on_patch P.hq h1 h65).2.1
     have hdiff : 0 < P.Rn - P.Rp :=
-      pos_of_pos_mul_pos P.hc_pos (by rw [P.monotone_complexity_map]; exact hdel)
+      pos_of_mul_pos_right (by rw [P.monotone_complexity_map]; exact hdel) (le_of_lt P.hc_pos)
     have hlt_x : P.xn < P.xp :=
       (n25_fidelity_inversion_iff hRn0 hRp0 P.hxn P.hxp).2.mpr (by linarith)
     exact ⟨hE_xp_nn, E.strict_antitone hxn0 hlt_x hxp_le1⟩
@@ -557,10 +547,10 @@ theorem n26_n18_passivity_mass_direction_sign_lock
     have hdel : borromeanDeltaNP P.q P.qi < 0 :=
       (borromean_delta_np_neg_on_mirror_patch P.hq h56 h1).2.1
     have hdiff : 0 < P.Rp - P.Rn :=
-      pos_of_pos_mul_pos P.hc_pos (by
+      pos_of_mul_pos_right (by
         have : P.c * (P.Rp - P.Rn) = -borromeanDeltaNP P.q P.qi := by
           linear_combination -P.monotone_complexity_map
-        linarith)
+        linarith) (le_of_lt P.hc_pos)
     have hlt_x : P.xp < P.xn :=
       (n25_fidelity_inversion_iff hRp0 hRn0 P.hxp P.hxn).2.mpr (by linarith)
     exact ⟨hE_xn_nn, E.strict_antitone hxp0 hlt_x hxn_le1⟩
@@ -585,7 +575,7 @@ theorem n26_anti_monotone_countermodel_obstruction
     (hanti : c * (xn - xp) = borromeanDeltaNP q qi) :
     0 < borromeanDeltaNP q qi ∧ E.energy xn < E.energy xp := by
   have hdel := (borromean_delta_np_pos_on_patch hq h1 h65).2.1
-  have hdx : 0 < xn - xp := pos_of_pos_mul_pos hc (by rw [hanti]; exact hdel)
+  have hdx : 0 < xn - xp := pos_of_mul_pos_right (by rw [hanti]; exact hdel) hc.le
   exact ⟨hdel, E.strict_antitone hxp0 (by linarith) hxn_le1⟩
 
 /-- **Honest Obstruction 2 (Electromagnetic Cottingham Margin Necessity for `β⁻` Decay):**

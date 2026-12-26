@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import HeckeTemperleyLieb.MarkovNormalisation
 import QOU.Core.QStep
+import QOU.Core.RingInverse
 
 /-!
 # The bond rule and the mirror cancellation (convention D)
@@ -98,12 +99,6 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- If `a * b = 1` then `Ring.inverse a = b`. -/
-theorem inverse_eq_of_mul_eq_one {a b : R} (h : a * b = 1) : Ring.inverse a = b := by
-  have hu : IsUnit a := isUnit_of_mul_eq_one a b h
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
-    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a hu, one_mul]
-
 /-- The convention-D Markov parameter `z = q³ (q²+1)⁻¹`, over any commutative ring.
 
 `Ring.inverse` is total, so this is defined for every `q`; it is the Markov parameter
@@ -159,9 +154,9 @@ theorem markovZ_inv {q : R} (hq0 : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
   have h1 : q * qi = 1 := Ring.mul_inverse_cancel q hq0
   have hw : (q ^ 2 + 1) * w = 1 := Ring.mul_inverse_cancel _ h2
   have hbar : Ring.inverse (qi ^ 2 + 1) = q ^ 2 * w :=
-    inverse_eq_of_mul_eq_one (by linear_combination w * (q * qi + 1) * h1 + hw)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination w * (q * qi + 1) * h1 + hw)
   have hprod : Ring.inverse (q * (q ^ 2 + 1)) = qi * w :=
-    inverse_eq_of_mul_eq_one (by linear_combination w * (q ^ 2 + 1) * h1 + hw)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination w * (q ^ 2 + 1) * h1 + hw)
   rw [markovZ, hbar, hprod]
   linear_combination qi * w * (q * qi + 1) * h1
 
@@ -179,7 +174,7 @@ theorem markovZ_sub_h {q : R} (hq0 : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
   have h1 : q * qi = 1 := Ring.mul_inverse_cancel q hq0
   have hw : (q ^ 2 + 1) * w = 1 := Ring.mul_inverse_cancel _ h2
   have hbar : Ring.inverse (qi ^ 2 + 1) = q ^ 2 * w :=
-    inverse_eq_of_mul_eq_one (by linear_combination w * (q * qi + 1) * h1 + hw)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination w * (q * qi + 1) * h1 + hw)
   rw [markovZ, markovZ, hbar, hq, QStep.stepTwo]
   linear_combination (q - qi) * hw + (q * w - qi * w * (qi * q + 1)) * h1
 
@@ -212,7 +207,7 @@ theorem twelve_mul_dIface {q : R} (h6 : IsUnit (6 : R)) :
   have i2 : (2 : R) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ hu2
   have i3 : (3 : R) * Ring.inverse 3 = 1 := Ring.mul_inverse_cancel _ hu3
   have h4 : Ring.inverse (4 : R) = Ring.inverse 2 * Ring.inverse 2 :=
-    inverse_eq_of_mul_eq_one (by linear_combination (2 * Ring.inverse (2 : R) + 1) * i2)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination (2 * Ring.inverse (2 : R) + 1) * i2)
   rw [dIface, dIfaceTwelve, flavorSplit, h4]
   linear_combination
     (-(hq q)) * (6 - (q - 1) ^ 2 * (1 - Ring.inverse q ^ 4) * (1 + 2 * Ring.inverse (2 : R))

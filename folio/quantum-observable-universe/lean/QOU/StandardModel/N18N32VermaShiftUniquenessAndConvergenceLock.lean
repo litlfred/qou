@@ -295,12 +295,6 @@ private lemma mul_left_cancel_of_pos {a x y : R} (ha : 0 < a) (hxy : a * x = a *
   · have := mul_lt_mul_of_pos_left hgt ha
     exact False.elim (ne_of_gt this hxy)
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 /-- Constructive Bernoulli inequality over every strictly ordered commutative ring:
 for `1 < q` and every `k : ℕ`, `1 + k * (q - 1) ≤ q^k`. -/
 theorem bernoulli_pow_ge_linear {q : R} (hq1 : 1 < q) :
@@ -331,7 +325,7 @@ theorem qInt_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q)
     exact hlt
   have hdiff : 0 < q ^ k - qi ^ k := by linarith
   rw [← h_mul_qInt_eq q qi hinv k] at hdiff
-  exact pos_of_mul_pos_left hh hdiff
+  exact pos_of_mul_pos_right hdiff hh.le
 
 /-! ## §2. Theorem 1 — `N18` Single-Step Verma Shift-Invariance Uniqueness -/
 
@@ -442,7 +436,7 @@ theorem n18_verma_euler_product_recurrence_unique
           rw [hrecA (m + 1) (Nat.succ_pos m)]
           simp only [Nat.add_sub_cancel]
           exact mul_pos hqpos ih
-        exact pos_of_mul_pos_left hden hprod
+        exact pos_of_mul_pos_right hprod hden.le
   have ha1 : (q - qi) * a 1 = 1 := by
     apply mul_left_cancel_of_pos hqpos
     have h1 := hrecA 1 (by decide)
@@ -492,7 +486,7 @@ theorem n18_shift_invariance_eliminates_non_verma_alternatives
   have hdelta_gt2 : 2 < q + qi := by
     have hsq : 0 < (q - 1) ^ 2 := sq_pos_of_pos (sub_pos.mpr hq1)
     have hmul : q * (q + qi - 2) = (q - 1) ^ 2 := by linear_combination hinv
-    have hpos : 0 < q + qi - 2 := pos_of_mul_pos_left hqpos (by rw [hmul]; exact hsq)
+    have hpos : 0 < q + qi - 2 := pos_of_mul_pos_right (by rw [hmul]; exact hsq) hqpos.le
     linarith
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · -- (1)

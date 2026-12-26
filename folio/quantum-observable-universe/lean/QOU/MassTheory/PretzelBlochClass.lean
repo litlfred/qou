@@ -71,8 +71,8 @@ theorem five_term_of {x y x' y' w w' a b c : F} (hx : x * x' = 1) (hy : y * y' =
     ⟨isUnit_of_mul_eq_one _ _ hx, hx1, isUnit_of_mul_eq_one _ _ hy,
       isUnit_of_mul_eq_one _ _ hw, hxy⟩
   have h5 := three_eq_two adm
-  rw [inverse_eq_of_mul_eq_one hx, inverse_eq_of_mul_eq_one hy,
-    inverse_eq_of_mul_eq_one hw, inverse_eq_of_mul_eq_one hw', ha, hb, hc] at h5
+  rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hx, QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hy,
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hw, QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hw', ha, hb, hc] at h5
   exact h5
 
 /-- **The pretzel class** `2[−w] + [w²]`, read off the dilogarithm terms

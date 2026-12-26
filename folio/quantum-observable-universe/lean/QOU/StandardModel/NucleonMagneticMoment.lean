@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.Core.RingInverse
 
 /-!
 # Constituent nucleon magnetic moments and the shared spin-isospin matrix element
@@ -41,9 +42,6 @@ namespace QOU.StandardModel.NucleonMagneticMoment
 
 variable {R : Type*} [CommRing R]
 
-private theorem inverse_eq_of_mul_eq_one {a b : R} (h : a * b = 1) : Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Rˣ)
-
 /-- Constituent proton moment at spin sum `S` and spin-isospin element `G`
 (`x / n` read as `x * Ring.inverse n`, the quotient over a field). -/
 noncomputable def muP (S G : R) : R := S * Ring.inverse 6 + G * Ring.inverse 2
@@ -71,7 +69,7 @@ theorem ratio_eq (G : R) (h6 : IsUnit (6 : R)) (h : IsUnit (1 - 3 * G)) :
   obtain ⟨e2, e3, e6⟩ := two_three_mul_inverse h6
   have eu := Ring.mul_inverse_cancel _ h
   have hi : Ring.inverse (muN (1 : R) G) = 6 * Ring.inverse (1 - 3 * G) := by
-    apply inverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     unfold muN
     linear_combination Ring.inverse (1 - 3 * G) * e6 - 3 * G * Ring.inverse (1 - 3 * G) * e2 + eu
   rw [hi]
@@ -82,7 +80,7 @@ theorem ratio_classical (h6 : IsUnit (6 : R)) :
     ratioOf (5 * Ring.inverse 3 : R) = -3 * Ring.inverse 2 := by
   obtain ⟨e2, e3, e6⟩ := two_three_mul_inverse h6
   have hi : Ring.inverse (1 - 3 * (5 * Ring.inverse 3) : R) = -Ring.inverse 2 ^ 2 := by
-    apply inverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     linear_combination 5 * Ring.inverse (2 : R) ^ 2 * e3 + (2 * Ring.inverse (2 : R) + 1) * e2
   unfold ratioOf
   rw [hi]
@@ -95,7 +93,7 @@ theorem G_of_ratio (G : R) (h6 : IsUnit (6 : R)) (h : IsUnit (1 - 3 * G)) :
   obtain ⟨e2, e3, e6⟩ := two_three_mul_inverse h6
   have eu := Ring.mul_inverse_cancel _ h
   have hi : Ring.inverse (3 * (ratioOf G + 1)) = (1 - 3 * G) * Ring.inverse 6 := by
-    apply inverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     unfold ratioOf
     linear_combination e6 + 3 * Ring.inverse (6 : R) * (1 + 3 * G) * eu
   rw [hi]
@@ -120,7 +118,7 @@ theorem both_close_iff (d r a : R) (h6 : IsUnit (6 : R)) (hr : IsUnit (r + 1)) :
       linear_combination e2 - (r - 1) * Ring.inverse (2 : R) * ((r + 1) * Ring.inverse (r + 1)) * e3 - (r - 1) * Ring.inverse (2 : R) * ev
     refine ⟨(r - 1) * Ring.inverse (3 * (r + 1)), isUnit_of_mul_eq_one _ _ hmul, ?_, ?_⟩
     · unfold ratioOf
-      rw [inverse_eq_of_mul_eq_one hmul, Ring.mul_inverse_rev]
+      rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hmul, Ring.mul_inverse_rev]
       linear_combination r * e2 + (r - 1) * Ring.inverse (2 : R) * ((r + 1) * Ring.inverse (r + 1)) * e3 + (r - 1) * Ring.inverse (2 : R) * ev
     · unfold gA; rw [ha]; ring
 
@@ -161,7 +159,7 @@ theorem ratio_eq_q (q G : R) (h6 : IsUnit (6 : R)) (h : IsUnit (1 - 3 * q * q * 
   obtain ⟨e2, e3, e6⟩ := two_three_mul_inverse h6
   have eu := Ring.mul_inverse_cancel _ h
   have hi : Ring.inverse (muN (1 : R) (q * q * G)) = 6 * Ring.inverse (1 - 3 * q * q * G) := by
-    apply inverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     unfold muN
     linear_combination Ring.inverse (1 - 3 * q * q * G) * e6
       - 3 * q * q * G * Ring.inverse (1 - 3 * q * q * G) * e2 + eu
@@ -181,7 +179,7 @@ theorem G_of_ratioQ (q G : R) (h6 : IsUnit (6 : R)) (h : IsUnit (1 - 3 * q * q *
   set w := Ring.inverse (1 + q * q)
   set i3 := Ring.inverse (3 : R)
   have hinv : Ring.inverse (3 * (1 + q * q * ratioOfQ q G)) = (1 - 3 * q * q * G) * w * i3 := by
-    apply inverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     unfold ratioOfQ
     linear_combination (w * ((1 - 3 * q * q * G) + q * q * (1 + 3 * G) *
       ((1 - 3 * q * q * G) * ui))) * e3 + w * q * q * (1 + 3 * G) * eu + ew

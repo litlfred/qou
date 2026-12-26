@@ -8,6 +8,7 @@ import QOU.Nuclear.WeakVertexTwoTerm
 import QOU.MassTheory.EmCouplingBringZeroMode
 import QOU.MassTheory.BringSchwingerNormalizationDerivation
 import Mathlib.Data.Real.Basic
+import QOU.Core.RingInverse
 
 /-!
 # Unconditional `[10]_q` `T(3,5)` Linchpin, Cartan-Commutant Inner Derivation, and `2 ln t = -α_EM(q)` Hadron-Line Bridge
@@ -338,13 +339,6 @@ theorem isUnit_of_isUnit_sub_ringInverse {q : R} (hsub : IsUnit (q - Ring.invers
   rw [Ring.inverse_non_unit q h, sub_zero] at hsub
   exact h hsub
 
-/-- If `a * b = 1` then `Ring.inverse a = b`. -/
-theorem ringInverse_eq_of_mul_eq_one {a b : R} (hab : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b hab
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [hab, mul_one]
-    _ = (Ring.inverse a * a) * b := by ring
-    _ = b := by rw [Ring.inverse_mul_cancel a ha, one_mul]
-
 /-- `(q − q⁻¹) [n]_q = qⁿ − q⁻ⁿ` over a commutative ring, for `q − q⁻¹` a unit. -/
 theorem mul_qIntBal_eq_sub (q : R) (hsub : IsUnit (q - Ring.inverse q)) (n : ℕ) :
     (q - Ring.inverse q) * qIntBal q n = q ^ n - Ring.inverse q ^ n := by
@@ -482,7 +476,7 @@ theorem t35_weighted_trace_eq_binomial_iff (w3 w21 w111 : R) (h2 : IsUnit (2 : R
   · intro hall
     set h := Ring.inverse (2 : R) with hh
     have h2h : (2 : R) * h = 1 := Ring.mul_inverse_cancel 2 h2
-    have hinvh : Ring.inverse h = 2 := ringInverse_eq_of_mul_eq_one (by rw [mul_comm, h2h])
+    have hinvh : Ring.inverse h = 2 := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by rw [mul_comm, h2h])
     have hab : (2 : R) ^ 10 * h ^ 10 = 1 := by rw [← mul_pow, h2h, one_pow]
     have E1 := hall 1 isUnit_one
     rw [t35WeightedTrace_eq 1 w3 w21 w111 isUnit_one, Ring.inverse_one] at E1

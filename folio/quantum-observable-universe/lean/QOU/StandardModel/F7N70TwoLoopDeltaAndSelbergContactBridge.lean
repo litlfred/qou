@@ -116,12 +116,6 @@ private lemma inv_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) 
     linarith
   · linarith
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 private lemma eq_zero_of_pos_mul_eq_zero {a x : R} (ha : 0 < a) (hax : a * x = 0) : x = 0 := by
   rcases lt_trichotomy x 0 with hlt | rfl | hgt
   · have h1 : a * x < 0 := mul_neg_of_pos_of_neg ha hlt
@@ -141,7 +135,7 @@ private lemma lt_of_pos_mul_lt_left {a x y : R} (ha : 0 < a) (h : a * x < a * y)
   have hpos : 0 < a * (y - x) := by
     calc a * (y - x) = a * y - a * x := by ring
       _ > 0 := sub_pos.mpr h
-  have hyx : 0 < y - x := pos_of_mul_pos_left ha hpos
+  have hyx : 0 < y - x := pos_of_mul_pos_right hpos ha.le
   linarith
 
 private lemma pow_lt_one_of_pos_lt_one {a : R} (h0 : 0 < a) (h1 : a < 1) :
@@ -522,10 +516,10 @@ theorem n70_minus_one_rung_unique_monomial_fugacity_and_power_trap
         nlinarith
       have h3 : (111 : R) ^ 3 < (100 : R) ^ 3 + (100 : R) ^ 3 := by norm_num
       have hpos_sc : 0 < (100 : R) ^ 3 * (1 + q - q ^ 3) := by linarith
-      exact pos_of_mul_pos_left (by norm_num : (0 : R) < (100 : R) ^ 3) hpos_sc
+      exact pos_of_mul_pos_right hpos_sc (le_of_lt (by norm_num : (0 : R) < (100 : R) ^ 3))
     have hprod : 0 < q ^ 3 * (bringDenomZ q qi 0 - qi ^ 3) := by
       rw [hq3_mul]; exact mul_pos (sub_pos.mpr hq1) hpoly_pos
-    have hdiff := pos_of_mul_pos_left (pow_pos hq0 3) hprod
+    have hdiff := pos_of_mul_pos_right hprod (le_of_lt (pow_pos hq0 3))
     linarith
   have hD0_not_pow : ∀ p : ℕ, bringDenomZ q qi 0 ≠ qi ^ p := by
     intro p heq
@@ -559,10 +553,10 @@ theorem n70_minus_one_rung_unique_monomial_fugacity_and_power_trap
       have h2 : (100 : R) ^ 2 < (100 : R) * (100 * q) := by linarith
       have h3 : (111 : R) ^ 2 < (100 : R) ^ 2 + (100 : R) ^ 2 := by norm_num
       have hpos_sc : 0 < (100 : R) ^ 2 * (1 + q - q ^ 2) := by linarith
-      exact pos_of_mul_pos_left (by norm_num : (0 : R) < (100 : R) ^ 2) hpos_sc
+      exact pos_of_mul_pos_right hpos_sc (le_of_lt (by norm_num : (0 : R) < (100 : R) ^ 2))
     have hprod : 0 < q ^ 3 * (qi - bringDenomZ q qi (-2)) := by
       rw [hq3_mul]; exact mul_pos (sub_pos.mpr hq1) hpoly_pos
-    have hdiff := pos_of_mul_pos_left (pow_pos hq0 3) hprod
+    have hdiff := pos_of_mul_pos_right hprod (le_of_lt (pow_pos hq0 3))
     linarith
   have hDm2_not_pow : ∀ p : ℕ, bringDenomZ q qi (-2) ≠ qi ^ p := by
     intro p heq
@@ -635,7 +629,7 @@ theorem n70_rational_contact_coupling_exclusion
     · rintro ⟨hnorm, hlt⟩
       have hppos : (0 : R) < (p : R) := by
         have hmul : 0 < (q - qi) * (p : R) := by linarith
-        exact pos_of_mul_pos_left hhpos hmul
+        exact pos_of_mul_pos_right hmul hhpos.le
       have hsq : (q - qi) ^ 2 * ((p : R) ^ 2 - (d : R) ^ 2) = 0 := by linarith
       have hdiff0 : (p : R) ^ 2 - (d : R) ^ 2 = 0 :=
         eq_zero_of_pos_mul_eq_zero (pow_pos hhpos 2) hsq
@@ -666,7 +660,7 @@ theorem n70_rational_contact_coupling_exclusion
     · intro hlt
       have hprod : 0 < ((q - qi) * laurentPow q qi n) *
           (((p2 * (d1 : ℤ) - p1 * (d2 : ℤ) : ℤ) : R)) := by linarith
-      have hR := pos_of_mul_pos_left hcoeff_pos hprod
+      have hR := pos_of_mul_pos_right hprod hcoeff_pos.le
       have hz : (0 : ℤ) < p2 * (d1 : ℤ) - p1 * (d2 : ℤ) := by exact_mod_cast hR
       omega
 
@@ -1330,13 +1324,13 @@ theorem f7_cleared_delta_inversion_uniqueness_and_sign_threshold
           have : 64 * piR ^ 2 * (H * h ^ 2 - c2) = q2 * (8 * piR * h ^ 2 - delta1) := by linarith
           have hpos := mul_pos h64 (sub_pos.mpr hlt)
           linarith
-        have h2 := pos_of_mul_pos_left hq2 h1
+        have h2 := pos_of_mul_pos_right h1 hq2.le
         linarith
       · intro hlt
         have h1 : 0 < 64 * piR ^ 2 * (H * h ^ 2 - c2) := by
           have hpos := mul_pos hq2 (sub_pos.mpr hlt)
           linarith
-        have h2 := pos_of_mul_pos_left h64 h1
+        have h2 := pos_of_mul_pos_right h1 h64.le
         linarith
     · constructor
       · intro heq
@@ -1350,12 +1344,12 @@ theorem f7_cleared_delta_inversion_uniqueness_and_sign_threshold
       · intro hgt
         have h1 : 0 < q2 * (delta1 - 8 * piR * h ^ 2) := by
           rw [← hident]; exact mul_pos h64 hgt
-        have h2 := pos_of_mul_pos_left hq2 h1
+        have h2 := pos_of_mul_pos_right h1 hq2.le
         linarith
       · intro hgt
         have h1 : 0 < 64 * piR ^ 2 * (c2 - H * h ^ 2) := by
           rw [hident]; exact mul_pos hq2 (sub_pos.mpr hgt)
-        exact pos_of_mul_pos_left h64 h1
+        exact pos_of_mul_pos_right h1 h64.le
   refine ⟨?_, hsign, ?_⟩
   · intro h1 h2
     unfold clearedDeltaLockPoly at h1 h2
@@ -1508,7 +1502,7 @@ theorem f7_rational_contact_multiplier_exclusion_and_13point_ladder
       · intro hlt
         have hpos : 0 < (q2 * DeltaB3) * ((p2 * (d1 : ℤ) - p1 * (d2 : ℤ) : ℤ) : R) := by
           rw [← hrearr]; exact mul_pos hLcoeff (sub_pos.mpr hlt)
-        have hR := pos_of_mul_pos_left hqD hpos
+        have hR := pos_of_mul_pos_right hpos hqD.le
         have hz : (0 : ℤ) < p2 * (d1 : ℤ) - p1 * (d2 : ℤ) := by exact_mod_cast hR
         omega
       · intro hlt
@@ -1516,7 +1510,7 @@ theorem f7_rational_contact_multiplier_exclusion_and_13point_ladder
         have hR : (0 : R) < ((p2 * (d1 : ℤ) - p1 * (d2 : ℤ) : ℤ) : R) := by exact_mod_cast hz
         have hpos : 0 < (64 * piR ^ 2 * (d1 : R) * (d2 : R) * formCSecant T0 H A1 A2) * (A2 - A1) := by
           rw [hrearr]; exact mul_pos hqD hR
-        have hdiff := pos_of_mul_pos_left hLcoeff hpos
+        have hdiff := pos_of_mul_pos_right hpos hLcoeff.le
         linarith
     have hiff_eq : A1 = A2 ↔ p1 * (d2 : ℤ) = p2 * (d1 : ℤ) := by
       constructor
@@ -1676,8 +1670,7 @@ theorem f7_n70_conditional_master_and_int_nonvacuity
       _ = (8 * P.piR * P.H) * P.DeltaB3 := by rw [h8H]
       _ = 8 * P.piR * (P.H * P.DeltaB3) := by ring
   have hc2_pos : 0 < P.c2 :=
-    pos_of_mul_pos_left (mul_pos (by norm_num : (0 : R) < 64) (pow_pos hpi 2))
-      (by rw [h64c2]; exact mul_pos hq2 hD3)
+    pos_of_mul_pos_right (by rw [h64c2]; exact mul_pos hq2 hD3) (le_of_lt (mul_pos (by norm_num : (0 : R) < 64) (pow_pos hpi 2)))
   have hSelb : 4 * P.Z_m1 * P.F_m1 = 4 * P.Z_m1 + P.neg_Zp_m1 := by
     linear_combination P.selberg_n_minus_one_lock
   have hrat := (f7_rational_contact_multiplier_exclusion_and_13point_ladder

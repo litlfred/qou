@@ -182,11 +182,6 @@ section OrderedHelpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · exact False.elim (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle) hax)
-  · exact hpos
-
 private lemma pow_pos_of_pos {a : R} (ha : 0 < a) : ∀ n : ℕ, 0 < a ^ n
   | 0 => by simp
   | k + 1 => by
@@ -222,8 +217,8 @@ private lemma sum_recip_strict_mono {q1 qi1 q2 qi2 : R}
     q1 ^ (k + 1) + qi1 ^ (k + 1) < q2 ^ (k + 1) + qi2 ^ (k + 1) := by
   have hq1_pos : (0 : R) < q1 := by linarith
   have hq2_pos : (0 : R) < q2 := by linarith
-  have hqi1_pos : 0 < qi1 := pos_of_mul_pos_left hq1_pos (by rw [h1]; norm_num)
-  have hqi2_pos : 0 < qi2 := pos_of_mul_pos_left hq2_pos (by rw [h2]; norm_num)
+  have hqi1_pos : 0 < qi1 := pos_of_mul_pos_right (by rw [h1]; norm_num) hq1_pos.le
+  have hqi2_pos : 0 < qi2 := pos_of_mul_pos_right (by rw [h2]; norm_num) hq2_pos.le
   have ha : q1 ^ (k + 1) < q2 ^ (k + 1) := pow_lt_pow_of_lt hq1_pos hlt k
   have hq1k_gt1 : 1 < q1 ^ (k + 1) := pow_gt_one_of_gt_one hq1 k
   have hq2k_gt1 : 1 < q2 ^ (k + 1) := pow_gt_one_of_gt_one (by linarith) k
@@ -438,7 +433,7 @@ theorem nonlinear_opposite_monotonicity_alpha_tree_vs_muon
     (Rmu2 < Rmu1) := by
   have hq1_pos : (0 : R) < q1 := by linarith
   have hq2_pos : (0 : R) < q2 := by linarith
-  have hqi1_pos : 0 < qi1 := pos_of_mul_pos_left hq1_pos (by rw [h1]; norm_num)
+  have hqi1_pos : 0 < qi1 := pos_of_mul_pos_right (by rw [h1]; norm_num) hq1_pos.le
   have hp1 := qInt_even_odd_power_sums q1 qi1 h1
   have hp2 := qInt_even_odd_power_sums q2 qi2 h2
   have hs0 : q1 + qi1 < q2 + qi2 := by simpa using sum_recip_strict_mono h1 h2 hq1 hlt 0
@@ -516,7 +511,7 @@ theorem nonlinear_opposite_monotonicity_alpha_tree_vs_muon
     have hdiff_pos : 0 < ((q1 - 1) ^ 2 * (q2 - 1) ^ 2) * (Rmu1 - Rmu2) := by
       rw [hmul_eq]
       exact mul_pos hquad_pos hV
-    have hsub := pos_of_mul_pos_left hden_pos hdiff_pos
+    have hsub := pos_of_mul_pos_right hdiff_pos hden_pos.le
     linarith
   exact ⟨hT_lt, hquad_eq, hquad_pos, hRmu_lt⟩
 
@@ -628,9 +623,9 @@ theorem thomson_limit_vp_vanishing_and_uehling_threshold_hierarchy
   have hme2 : 0 < me ^ 2 := pow_pos_of_pos hme 2
   have hmmu2 : 0 < mmu ^ 2 := pow_pos_of_pos hmmu_pos 2
   have hmtau2 : 0 < mtau ^ 2 := pow_pos_of_pos hmtau_pos 2
-  have httau_pos : 0 < tau_tau := pos_of_mul_pos_left hmtau2 (by rw [httau]; exact hQ2)
-  have htmu_pos : 0 < tau_mu := pos_of_mul_pos_left hmmu2 (by rw [htmu]; exact hQ2)
-  have hte_pos : 0 < tau_e := pos_of_mul_pos_left hme2 (by rw [hte]; exact hQ2)
+  have httau_pos : 0 < tau_tau := pos_of_mul_pos_right (by rw [httau]; exact hQ2) hmtau2.le
+  have htmu_pos : 0 < tau_mu := pos_of_mul_pos_right (by rw [htmu]; exact hQ2) hmmu2.le
+  have hte_pos : 0 < tau_e := pos_of_mul_pos_right (by rw [hte]; exact hQ2) hme2.le
   have htau_tm : tau_tau < tau_mu := by
     have hsq : mmu ^ 2 < mtau ^ 2 := pow_lt_pow_of_lt hmmu_pos hmutau 1
     have hprod : mmu ^ 2 * (tau_mu - tau_tau) = (mtau ^ 2 - mmu ^ 2) * tau_tau := by
@@ -638,7 +633,7 @@ theorem thomson_limit_vp_vanishing_and_uehling_threshold_hierarchy
         mmu ^ 2 * (tau_mu - tau_tau) = mmu ^ 2 * tau_mu - mmu ^ 2 * tau_tau := by ring
         _ = mtau ^ 2 * tau_tau - mmu ^ 2 * tau_tau := by rw [htmu, ← httau]
         _ = (mtau ^ 2 - mmu ^ 2) * tau_tau := by ring
-    have hpos := pos_of_mul_pos_left hmmu2 (by rw [hprod]; exact mul_pos (by linarith) httau_pos)
+    have hpos := pos_of_mul_pos_right (by rw [hprod]; exact mul_pos (by linarith) httau_pos) hmmu2.le
     linarith
   have htau_me : tau_mu < tau_e := by
     have hsq : me ^ 2 < mmu ^ 2 := pow_lt_pow_of_lt hme hemu 1
@@ -647,7 +642,7 @@ theorem thomson_limit_vp_vanishing_and_uehling_threshold_hierarchy
         me ^ 2 * (tau_e - tau_mu) = me ^ 2 * tau_e - me ^ 2 * tau_mu := by ring
         _ = mmu ^ 2 * tau_mu - me ^ 2 * tau_mu := by rw [hte, ← htmu]
         _ = (mmu ^ 2 - me ^ 2) * tau_mu := by ring
-    have hpos := pos_of_mul_pos_left hme2 (by rw [hprod]; exact mul_pos (by linarith) htmu_pos)
+    have hpos := pos_of_mul_pos_right (by rw [hprod]; exact mul_pos (by linarith) htmu_pos) hme2.le
     linarith
   have hpi_pos : 0 < pi_val := by linarith
   have hainv_pos : 0 < ainv := by linarith
@@ -662,14 +657,14 @@ theorem thomson_limit_vp_vanishing_and_uehling_threshold_hierarchy
       mul_lt_mul_of_pos_right hden_ub (by norm_num)
     have h2 : 420 * pi_val * ainv * 1500 < 420 * pi_val * ainv * Pi001_ppb := by linarith
     have h3 : 0 < 420 * pi_val * ainv * (Pi001_ppb - 1500) := by linarith
-    have h4 := pos_of_mul_pos_left hden_pos h3
+    have h4 := pos_of_mul_pos_right h3 hden_pos.le
     linarith
   have hPi1_gt : 130000 < Pi1_ppb := by
     have h1 : 420 * pi_val * ainv * 130000 < 182600 * 130000 :=
       mul_lt_mul_of_pos_right hden_ub (by norm_num)
     have h2 : 420 * pi_val * ainv * 130000 < 420 * pi_val * ainv * Pi1_ppb := by linarith
     have h3 : 0 < 420 * pi_val * ainv * (Pi1_ppb - 130000) := by linarith
-    have h4 := pos_of_mul_pos_left hden_pos h3
+    have h4 := pos_of_mul_pos_right h3 hden_pos.le
     linarith
   exact ⟨hu0, ⟨hu1, hu12⟩, ⟨httau_pos, htau_tm, htau_me⟩, ⟨hPi001_gt, hPi1_gt⟩⟩
 

@@ -82,15 +82,9 @@ section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_pos_mul_pos {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb
-  · exact hb
-  · have hle : a * b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hb
-    exact False.elim (not_lt_of_ge hle hab)
-
 private lemma lt_of_pos_mul_lt {a b c : R} (ha : 0 < a) (h : a * b < a * c) : b < c := by
   have hpos : 0 < a * (c - b) := by linarith
-  have hcb := pos_of_pos_mul_pos ha hpos
+  have hcb := pos_of_mul_pos_right hpos ha.le
   linarith
 
 private lemma pow4_mono_of_nonneg {a b : R} (ha : 0 ≤ a) (hab : a ≤ b) : a ^ 4 ≤ b ^ 4 := by
@@ -212,7 +206,7 @@ theorem f6_bring_qdim_uv_candidate_hierarchy
     ((53 : S) < 60 ∧ (60 : S) < 120) := by
   dsimp only
   have hq0 : (0 : S) < q := by linarith
-  have hqi0 : (0 : S) < qi := pos_of_pos_mul_pos hq0 (by rw [hq]; exact zero_lt_one)
+  have hqi0 : (0 : S) < qi := pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
   have hq_gt1 : (1 : S) < q := by linarith
   -- Sharp bounds on qi from 11099/10000 <= q <= 111/100: 100/111 <= qi <= 10000/11099
   have hqi_lo : (100 : S) ≤ 111 * qi := by
@@ -381,11 +375,11 @@ theorem f6_d5_strict_hierarchy_and_di_window
   have hMR_pos : 0 < MR := by
     have hmul : 0 < MR * lamMed := by rw [hd5]; exact mul_pos hc5_pos hvR2_pos
     have h1 : 0 < lamMed * MR := by rw [mul_comm]; exact hmul
-    exact pos_of_pos_mul_pos hlam_pos h1
+    exact pos_of_mul_pos_right h1 hlam_pos.le
   have hmNu_pos : 0 < mNu := by
     have hmul : 0 < MR * mNu := by
       rw [mul_comm, hTypeI]; exact mul_pos hy2_pos hv2_pos
-    exact pos_of_pos_mul_pos hMR_pos hmul
+    exact pos_of_mul_pos_right hmul hMR_pos.le
   have hdouble : mNu * (c5 * vR ^ 2) = yNu ^ 2 * v ^ 2 * lamMed := by
     have hmul := (f6_d5_two_channel_uv_matching_and_double_seesaw
       mNu MR v vR lamMed c5 yNu 0 0 0 hTypeI hd5).2.2
@@ -462,7 +456,7 @@ theorem f6_n70_rung15_mediator_shift
     (hc5_0 : 0 < c5) (hc5_1 : c5 ≤ 1)
     (hstep : w * lam15 = lam14) (hd5 : MR * lam15 = c5 * lam14 ^ 2) :
     MR = c5 * w * lam14 ∧ 0 < MR ∧ MR < lam14 ∧ lam14 < lam15 := by
-  have hlam15 : 0 < lam15 := pos_of_pos_mul_pos hw0 (by rw [hstep]; exact hlam14)
+  have hlam15 : 0 < lam15 := pos_of_mul_pos_right (by rw [hstep]; exact hlam14) hw0.le
   have hprod : lam15 * MR = lam15 * (c5 * w * lam14) := by
     calc
       lam15 * MR = MR * lam15 := by ring

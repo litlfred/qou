@@ -11,6 +11,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import QOU.Core.RingInverse
 
 /-!
 # Light-Nuclei `V³` Bond Deficit Closed Form & Proton-`q₀` `0.0021 · E` Cap (`qou-7g4i`)
@@ -417,12 +418,6 @@ theorem v3BondDeficit_convD_commRing {R : Type*} [CommRing R]
   unfold QOU.BraidsAndKnots.IsBorromeanMarkovTrace
     QOU.BraidsAndKnots.trM_borromean_den QOU.BraidsAndKnots.trM_borromean_num
   exact hc1
-
-/-- `Ring.inverse a = b` from `a * b = 1` in a commutative ring. -/
-private theorem inverse_eq_of_mul_eq_one {F : Type*} [CommRing F] {a b : F} (h : a * b = 1) :
-    Ring.inverse a = b := by
-  have := Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Fˣ)
-  simpa using this
 
 /-- **Unconditional Closed Form of `1 - r₂` (`qou-7g4i`, `[CommRing F]`, §7c):**
 At `z_D = q³ / (q² + 1)` and `h = q - q⁻¹`, the normalized Markov ratio

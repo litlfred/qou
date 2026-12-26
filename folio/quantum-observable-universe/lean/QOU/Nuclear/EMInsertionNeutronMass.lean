@@ -1,5 +1,6 @@
 import QOU.BraidsAndKnots.NucleonWeightSpaceQTrace
 import QOU.Nuclear.FlavourWeightSplit
+import QOU.Core.RingInverse
 
 /-!
 # The raw all-pairs charge insertion as a candidate electromagnetic term in `Q_β` (conjecture)
@@ -35,17 +36,11 @@ open QOU.QBeta.FlavourWeightSplit
 
 variable {R : Type*} [CommRing R]
 
-/-- `Ring.inverse a = b` from `a * b = 1`. -/
-private theorem inverse_eq_of_mul_eq_one {a b : R} (h : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
-    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
-
 private theorem inv_qdim_cube (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     Ring.inverse ((q + Ring.inverse q) ^ 3) = q ^ 3 * Ring.inverse (q ^ 2 + 1) ^ 3 := by
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ hq2
-  apply inverse_eq_of_mul_eq_one
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
   · linear_combination (-q^8*Ring.inverse q^2*Ring.inverse (q ^ 2
       + 1)^3 - q^7*Ring.inverse q*Ring.inverse (q ^ 2
       + 1)^3 - 3*q^6*Ring.inverse q^2*Ring.inverse (q ^ 2 + 1)^3 - q^6*Ring.inverse (q ^ 2
@@ -59,7 +54,7 @@ private theorem inv_denom (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     Ring.inverse (q ^ 4 * (q ^ 2 + 1) ^ 3) = Ring.inverse q ^ 4 * Ring.inverse (q ^ 2 + 1) ^ 3 := by
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ hq2
-  apply inverse_eq_of_mul_eq_one
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
   · linear_combination ((q*Ring.inverse q + 1)*(q^2*Ring.inverse q^2 + 1)) * e
       + (q^4*Ring.inverse q^4*(q^4*Ring.inverse (q ^ 2 + 1)^2 + 2*q^2*Ring.inverse (q ^ 2 + 1)^2
       + q^2*Ring.inverse (q ^ 2 + 1) + Ring.inverse (q ^ 2 + 1)^2 + Ring.inverse (q ^ 2 + 1)
