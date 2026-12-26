@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-masbaum-twist-coefficients",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:masbaum-twist-coefficients",
+  "kind": "proof",
+  "title": "Proof: Masbaum's twist coefficients solve the node evaluation system, uniquely",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-masbaum-twist-coefficients"
+  ],
+  "text": "masbaum-twist-coefficients-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-neutron-excess-raises-q-sensitivity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:neutron-excess-raises-q-sensitivity",
+  "kind": "proposition",
+  "title": "Neutron excess raises the sensitivity of the asymmetry energy to q",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-beta-stability",
+    "papers/quantum-observable-universe/blocks/prop-coulomb-asymmetry-factors-not-hook-products"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-neutron-excess-raises-q-sensitivity"
+  ],
+  "tags": [
+    "nuclear",
+    "beta-decay",
+    "separation-energy",
+    "q-dependence"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.rprocess_qbeta_and_s2n_neutron_excess_q_sensitivity",
+  "text": "neutron-excess-raises-q-sensitivity.md",
+  "provenance": "authored"
+}

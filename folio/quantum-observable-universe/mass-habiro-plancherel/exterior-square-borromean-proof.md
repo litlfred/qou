@@ -23,24 +23,3 @@ Steps 1–4 hold over any commutative domain of characteristic 0, with the one d
 **Step 5: the labels.** Write $M^{\mu}$ for the space spanned by the tabloids of shape $\mu$ and $S^{\mu} \subseteq M^{\mu}$ for the Specht module, spanned by the polytabloids $e_t = \sum_{\pi} \operatorname{sgn}(\pi)\,\{\pi t\}$, the sum running over the permutations that preserve the columns of $t$. For the hook $(9,1)$ a tabloid is fixed by the one label $x$ in its second row, so $\{t\} \mapsto \delta_x$ identifies $M^{(9,1)}$ with $\mathbb{C}^{10}$, equivariantly. If $a$ and $b$ fill the first column of $t$, then $e_t \mapsto \delta_b - \delta_a$. So $S^{(9,1)}$ lands in $V_{\mathrm{std}}$, injectively, and its image is a nonzero stable subspace of an irreducible, hence all of $V_{\mathrm{std}}$.
 
 For $(8,1,1)$ a tabloid is fixed by the labels $b$ and $c$ of its second and third rows; send it to $\delta_b \wedge \delta_c$. This map is equivariant, and a polytabloid with first column $a, b, c$ goes to the triangle flow $t_{abc}$. Two facts give this without listing the column permutations. First, the transposition $(a\,c)$ preserves the columns and fixes $b$, so the terms of the signed sum cancel in pairs at every vertex, and the image is divergence-free. Second, a column-preserving permutation that fixes $b$ and $c$ is the identity, so the $(b,c)$ entry of the image is $1 - (-1) = 2 \neq 0$. The image of $S^{(8,1,1)}$ is then a nonzero stable subspace of $\Lambda^2 V_{\mathrm{std}}$, hence all of it. The kernel on $S^{(8,1,1)}$ is a stable subspace that misses $e_t$; because a Specht module is irreducible in characteristic 0 \cite{james1984representation}, the kernel is $0$. Both arguments hold for every hook $(n-1,1)$ and $(n-2,1,1)$ over a field of characteristic 0, the case $k = 1, 2$ of \cite[Ex. 4.6]{fulton-harris1991}. $\square$
-
-**Remarks (not part of the proof).**
-
-**Corollary (Borromean interpretation).**
-*The integer $45$ in the $\alpha_{EM}$ formula
-([alpha-em-categorical-trace](#rem:alpha-em-categorical-trace))
-counts unordered pairs of the $10$ strands in $V_{\mathrm{nat}}$.
-This is the **dimension of the strand-pair coupling representation**
-— precisely the algebraic shadow of the Borromean linking
-([borromean-baryon-interpretation](#rem:borromean-baryon-interpretation))
-where each pair of three strands forms a Borromean cycle.*
-
-**Origin of $V_{\mathrm{nat}}^{10}$.**
-
-The :refterm[atomic braid]{#atomic-braid} for a 4-nucleon system (e.g. $^4$He) lives on $3 \cdot 4 = 12$
-strands; for a 3-nucleon system on $9$.  The "10" comes from the
-**combined leptonic + baryonic strand structure**: 9 quark strands
-(3 nucleons $\times$ 3 quarks) + 1 lepton strand $\to$ 10 total.
-The pair-count $\binom{10}{2} = 45$ then enumerates all
-strand-strand couplings, including **lepton-quark crossings** which
-mediate the EM coupling.

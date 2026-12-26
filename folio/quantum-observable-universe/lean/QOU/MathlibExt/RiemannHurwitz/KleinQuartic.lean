@@ -133,13 +133,22 @@ theorem _root_.RiemannRoch.IsKlein.exists_quartic {u v : E} (h : IsKlein k u v) 
   -- the inverse of the circulant matrix
   have e1 : (a ^ 2 - b) * (x / z) + (1 - a * b) * (y / z) + (b ^ 2 - a) =
       (a ^ 3 + b ^ 3 + 1 - 3 * a * b) * (v / z) := by
-    field_simp; rw [hx, hy, hz]; ring
+    have P : (a ^ 2 - b) * x + (1 - a * b) * y + (b ^ 2 - a) * z =
+        (a ^ 3 + b ^ 3 + 1 - 3 * a * b) * v := by rw [hx, hy, hz]; ring
+    simp only [div_eq_mul_inv]
+    linear_combination z⁻¹ * P - (b ^ 2 - a) * mul_inv_cancel₀ hz0
   have e2 : (b ^ 2 - a) * (x / z) + (a ^ 2 - b) * (y / z) + (1 - a * b) =
       (a ^ 3 + b ^ 3 + 1 - 3 * a * b) * (u / z) := by
-    field_simp; rw [hx, hy, hz]; ring
+    have P : (b ^ 2 - a) * x + (a ^ 2 - b) * y + (1 - a * b) * z =
+        (a ^ 3 + b ^ 3 + 1 - 3 * a * b) * u := by rw [hx, hy, hz]; ring
+    simp only [div_eq_mul_inv]
+    linear_combination z⁻¹ * P - (1 - a * b) * mul_inv_cancel₀ hz0
   have e3 : (1 - a * b) * (x / z) + (b ^ 2 - a) * (y / z) + (a ^ 2 - b) =
       (a ^ 3 + b ^ 3 + 1 - 3 * a * b) * (1 / z) := by
-    field_simp; rw [hx, hy, hz]; ring
+    have P : (1 - a * b) * x + (b ^ 2 - a) * y + (a ^ 2 - b) * z =
+        a ^ 3 + b ^ 3 + 1 - 3 * a * b := by rw [hx, hy, hz]; ring
+    simp only [div_eq_mul_inv, one_mul]
+    linear_combination z⁻¹ * P - (a ^ 2 - b) * mul_inv_cancel₀ hz0
   have m1 : a ^ 2 - b ∈ K := sub_mem (pow_mem ma 2) mb
   have m2 : b ^ 2 - a ∈ K := sub_mem (pow_mem mb 2) ma
   have m3 : 1 - a * b ∈ K := sub_mem (one_mem K) (mul_mem ma mb)
@@ -158,10 +167,10 @@ theorem _root_.RiemannRoch.IsKlein.exists_quartic {u v : E} (h : IsKlein k u v) 
   have n3 : 1 / z ∈ K :=
     hdiv (add_mem (add_mem (mul_mem m3 mx) (mul_mem m2 my)) m1) e3
   have hv : v ∈ K := by
-    have : v = v / z / (1 / z) := by field_simp
+    have : v = v / z / (1 / z) := by rw [one_div, div_div, mul_inv_cancel₀ hz0, div_one]
     rw [this]; exact div_mem n1 n3
   have hu : u ∈ K := by
-    have : u = u / z / (1 / z) := by field_simp
+    have : u = u / z / (1 / z) := by rw [one_div, div_div, mul_inv_cancel₀ hz0, div_one]
     rw [this]; exact div_mem n2 n3
   have htop : K = ⊤ := by
     rw [eq_top_iff, ← h.gen, adjoin_le_iff]
@@ -173,8 +182,11 @@ theorem _root_.RiemannRoch.IsKlein.exists_quartic {u v : E} (h : IsKlein k u v) 
   have hrel : (x / z) ^ 4 + (y / z) ^ 4 + 1 + algebraMap k E t *
       ((x / z) ^ 2 * (y / z) ^ 2 + (y / z) ^ 2 + (x / z) ^ 2) = 0 := by
     rw [htE]
-    field_simp
-    linear_combination hq
+    clear_value x y z
+    simp only [div_eq_mul_inv]
+    have e := mul_inv_cancel₀ hz0
+    linear_combination z⁻¹ ^ 4 * hq - ((z * z⁻¹ + 1) * ((z * z⁻¹) ^ 2 + 1)
+      + 3 * (W + W ^ 2 + W ^ 4) * (x ^ 2 + y ^ 2) * z⁻¹ ^ 2 * (z * z⁻¹ + 1)) * e
   have hne : ∀ c s r : k, (3 * (w + w ^ 2 + w ^ 4) - c) * s + (1 + w + w ^ 2 + w ^ 3 + w ^ 4 +
       w ^ 5 + w ^ 6) * r = 1 → t ≠ c := fun c s r hc h1 => by
     rw [hw0, zero_mul, add_zero, ← ht, h1, sub_self, zero_mul] at hc

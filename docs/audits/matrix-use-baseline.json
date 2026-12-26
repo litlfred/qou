@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 23041,
-  "literal": 1643
+  "type": 21912,
+  "literal": 1590
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -1733,22 +1733,6 @@
    "type": 79,
    "literal": 4
   },
-  "lean/QOU/Core/HeckeBlockTLHecke32.lean": {
-   "type": 249,
-   "literal": 10
-  },
-  "lean/QOU/Core/HeckeBlockTLHecke33.lean": {
-   "type": 304,
-   "literal": 12
-  },
-  "lean/QOU/Core/HeckeBlockTLHecke41.lean": {
-   "type": 177,
-   "literal": 10
-  },
-  "lean/QOU/Core/HeckeBlockTLHecke51.lean": {
-   "type": 304,
-   "literal": 12
-  },
   "lean/QOU/Core/HeckeDiracCovarianceObstructions.lean": {
    "type": 5
   },
@@ -2867,10 +2851,6 @@
   "lean/QOU/StandardModel/KoideSingletDoubletEquipartition.lean": {
    "type": 57,
    "literal": 7
-  },
-  "lean/QOU/StandardModel/LeptonFramedGNSAndStrainOrder.lean": {
-   "type": 95,
-   "literal": 9
   },
   "lean/QOU/StandardModel/LowCrossingThreeBraidTauSelection.lean": {
    "type": 8,

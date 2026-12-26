@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-weak-isospin-sign-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:weak-isospin-sign-scope",
+  "kind": "remark",
+  "title": "The weak-isospin sign is independent of the generation label; what is checked and what is assumed",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic"
+  ],
+  "tags": [
+    "standard-model",
+    "weak-isospin",
+    "hypercharge",
+    "generations",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.LightQuarkSplitWeakIsospinAndBruhatPsl27.weakIsospin_orthogonal_to_generation_grading",
+  "text": "weak-isospin-sign-scope.md",
+  "provenance": "authored"
+}
