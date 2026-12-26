@@ -168,6 +168,8 @@ export default chapter({
         "heavy-quark-yukawa-boundary-locks",
         "heavy-quark-q-clebsch-quantum-trace",
         "chiral-light-quark-mass-laws",
+        "chiral-mass-laws-content",
+        "chiral-mass-laws-content-proof",
         "neutron-lifetime-weak-bridge",
         "nine-strand-saddle-factorises",
         "nine-strand-hopf-quantum",

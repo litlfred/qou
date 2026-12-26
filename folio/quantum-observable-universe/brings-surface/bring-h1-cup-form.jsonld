@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bring-h1-cup-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-h1-cup-form",
+  "kind": "proposition",
+  "title": "The cup form on the first cohomology of the Bring map in characteristic two",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-h1-mod-two"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-h1-cup-form"
+  ],
+  "cites": [
+    "references/hatcher2002"
+  ],
+  "tags": [
+    "brings-surface",
+    "regular-map",
+    "cup-product",
+    "intersection-form",
+    "characteristic-two"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.BringH1Cup.cupZ_periods",
+  "text": "bring-h1-cup-form.md",
+  "provenance": "authored"
+}
