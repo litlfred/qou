@@ -11,21 +11,25 @@ import Mathlib.Tactic.Ring
 set_option autoImplicit false
 
 /-!
-# Non-Circular Muon–Proton `+211.206 ppb` Gap, Figure-Eight `4_1` A-Polynomial/Torsion, & `y_e(q)` Closure Bridge
+# Muon–Proton Relation: Figure-Eight `4_1` A-Polynomial/Torsion, & `y_e(q)` Closure Bridge
 
 Pure Stage-`T2` constructive formalization over `[CommRing R]` and
 `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (`0 sorry`, `0` custom axioms,
 `0 [Field]`, `0 ℝ`/`ℂ`/`ℚ`, `0 Matrix`, `0 Classical`, `0 by_contra`, `0` global premise
-instances, `fake_retirements = 0`) addressing Owner Directive `#43` (directly following PR `#19675`'s
-localization of the `+211.206 ppb` tension to the figure-eight muon readout):
+instances, `fake_retirements = 0`) addressing Owner Directive `#43` (following PR `#19675`).
+
+No measured value enters this module. The comparison of these terms with the measured
+muon/electron ratio is made outside the proofs, in
+`docs/audits/2026-12-26-muon-figure-eight-ye-closure-audit.md` and
+`docs/audits/2026-12-26-muon-nonperturbative-sectors.md`.
 
 ## Pillar 1 — Exact `q_p ↔ q_μ ↔ q_α` Elasticity Jacobian & Custodial `y_e(q)` VEV-Cancellation No-Go
 1. **Theorem 1 (`ye_ymu_vev_cancellation_and_elasticity_jacobian`):**
    - Exact cleared Yukawa scaling `y_e² N_v² R_p² = 2` and `y_μ = R_μ y_e` (`y_μ² N_v² R_p² = 2 R_μ²`).
    - **Universal `σ = -1` Custodial VEV Cancellation No-Go:** Any universal VEV rescaling
      `v_weak ↦ s v_weak` (`s * si = 1`, `y_e' = si y_e`, `y_μ' = si y_μ`) leaves `y_μ / y_e = R_μ`
-     strictly invariant (`y_μ' = R_μ y_e'` and `y_μ' y_e = y_μ y_e'`). Closing the `+211.206 ppb`
-     gap via Yukawas requires a flavor-non-universal `μ`-vs-`e` shift `ε_μ - ε_e = -211.206 ppb`.
+     strictly invariant (`y_μ' = R_μ y_e'` and `y_μ' y_e = y_μ y_e'`). Changing `m_μ/m_e`
+     via Yukawas requires a flavor-non-universal shift `ε_μ - ε_e ≠ 0`.
    - Exact cleared Yukawa elasticities `E_{y_e} = -(E_{N_v} + E_p)`, `E_{y_μ} = E_μ + E_{y_e}`,
      `E_{y_μ} - E_{y_e} = E_μ` (independent of `E_{N_v}` and `E_p`), and the `3 × 3` `(q_p, q_μ, q_α)`
      elasticity Jacobian locks `E_p δ_α = E_α δ_p`, `E_μ δ_p = E_p δ_μ`, `E_μ δ_α = E_α δ_μ`.
@@ -34,7 +38,7 @@ localization of the `+211.206 ppb` tension to the figure-eight muon readout):
    proves strictly `0 < E_{y_e}`, `E_{y_μ} < E_{y_e}`, `δ_p < δ_μ < 0 < δ_α`, and `δ_p δ_α < 0`
    (proving any single-parameter `q`-shift breaks the `(q_α, q_p)` lock with opposite signs!).
 
-## Pillar 2 — Exact Figure-Eight `4_1` A-Polynomial, Jones `V_{4_1}` Lock, Real-Root Obstruction, & 2-Loop Cusp No-Go
+## Pillar 2 — Exact Figure-Eight `4_1` A-Polynomial, Jones `V_{4_1}` Lock, Real-Root Obstruction, & 2-Loop Cusp Scale
 3. **Theorem 3 (`fig8_a_polynomial_jones_lock_and_discriminant`):**
    For the canonical non-abelian figure-eight knot A-polynomial
    `A_{4_1}(M, L) = M⁴ + (-M⁸ + M⁶ + 2 M⁴ + M² - 1) L + M⁴ L²` with `M · Mi = 1`, `L · Li = 1`,
@@ -53,16 +57,13 @@ localization of the `+211.206 ppb` tension to the figure-eight muon readout):
      `Q < 1` (covering the entire physical range `1 < q < (3 + √5)/2 ≈ 2.618`, including `q_0`),
      `Δ_L(M) < 0` strictly and `∀ L : R, 0 < A_{4_1}(M, L)` — **NO real longitude `L`** solves
      `A_{4_1}(M, L) = 0`!
-   - **Cusp-Deformation & 2-Loop Torsion Scale Exclusion:** On `11 < 10 q`, `1/100 < Q` and
-     `V_{4_1}(q) - 1 = Q (Q + 3) > 3/100 > 100,000 · ε_μ`; meanwhile the exact 2-loop DGLZ cusp
+   - **Cusp-Deformation & 2-Loop Torsion Scale:** On `11 < 10 q`, `1/100 < Q` and
+     `V_{4_1}(q) - 1 = Q (Q + 3) > 3/110`; meanwhile the exact 2-loop DGLZ cusp
      invariant `15552 · |S_2|² = 121` (`|S_2| = 11 / (72 √3)`) obeys `8/100 < |S_2| < 9/100`,
-     forcing `|S_2| ħ_q² / Vol(4_1) > 1,500 · ε_μ` (`2,020×` too large at `q_0`).
+     forcing `|S_2| ħ_q² / Vol(4_1) > 386/10⁶`.
 
-## Pillar 3 — Exhaustive Zero-Fit Mechanism Classification & Honest `§3b-cond` Boundary
-5. **Theorem 5 (`zero_fit_muon_gap_mechanism_classification_bounds`):**
-   Strict ordered-ring exclusion across all perturbative QED/EW, HVP, DGLZ loop, A-polynomial cusp,
-   hyperbolic instanton, and Dedekind `S`-dual channels (`selected = "none"`, `fake_retirements = 0`).
-6. **Zero-Instance Premise `MuonFigureEightAndYeOpenPremise`, Master Capstone & Constructive `ℤ` Non-Vacuity.**
+## Pillar 3 — `§3b-cond` Boundary
+5. **Zero-Instance Premise `MuonFigureEightAndYeOpenPremise`, Master Capstone & Constructive `ℤ` Non-Vacuity.**
 -/
 
 namespace QOU.MassTheory.MuonFigureEightAndYeClosureBridge
@@ -184,7 +185,7 @@ theorem three_way_jacobian_overdetermination_and_ye_sign_lock
 
 end Pillar1ElasticityAndYe
 
-/-! ## §2. Pillar 2 — Figure-Eight `4_1` A-Polynomial, Jones `V_{4_1}` Lock, & 2-Loop Cusp No-Go -/
+/-! ## §2. Pillar 2 — Figure-Eight `4_1` A-Polynomial, Jones `V_{4_1}` Lock, & 2-Loop Cusp Scale -/
 
 section Pillar2FigureEightAPolynomial
 
@@ -300,22 +301,20 @@ theorem fig8_a_polynomial_jones_lock_and_discriminant
   refine ⟨⟨by unfold fig8APoly; ring, by unfold fig8APoly; ring⟩,
     ⟨hlock, hjones⟩, ⟨hdisc, hQh⟩, hsq⟩
 
-/-- **Theorem 4 (`A_{4_1}(M, L)` Real-Root Obstruction, Cusp-Departure Scale, & 2-Loop Torsion Exclusion):**
+/-- **Theorem 4 (`A_{4_1}(M, L)` Real-Root Obstruction, Cusp-Departure Scale, & 2-Loop Torsion Scale):**
 Over ANY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `M * Mi = 1`, `1 < M`,
 `q = M²`, `qi = Mi²`, `Q = q + qi - 2`:
 1. **Real-Root Obstruction (`0 < Q < 1`):** `fig8APolyDisc M < 0` strictly and
    `∀ L : R, 0 < fig8APoly M L` (NO real longitude `L` lies on `A_{4_1}(M, L) = 0` for `1 < q < (3+√5)/2`!).
-2. **A-Polynomial Cusp-Departure Scale (`11 < 10 * q`, `10^9 * eps_mu < 212`):**
-   `1 < 110 * Q`, `3 < 110 * (jones41 q qi - 1)`, and `100000 * eps_mu < jones41 q qi - 1`
-   (`> 10^5 ×` too large for `eps_mu`!).
-3. **2-Loop DGLZ Cusp Torsion Exclusion (`15552 * s2_abs² = 121`, `99/1000 < hb`, `V < 203/100`):**
-   `8 < 100 * s2_abs`, `100 * s2_abs < 9`, and `1500 * eps_mu < d_s2` (where `V * d_s2 = s2_abs * hb²`). -/
+2. **A-Polynomial Cusp-Departure Scale (`11 < 10 * q`):**
+   `1 < 110 * Q` and `3 < 110 * (jones41 q qi - 1)`.
+3. **2-Loop DGLZ Cusp Torsion Scale (`15552 * s2_abs² = 121`, `99/1000 < hb`, `V < 203/100`):**
+   `8 < 100 * s2_abs`, `100 * s2_abs < 9`, and `386 < 1000000 * d_s2` (where `V * d_s2 = s2_abs * hb²`). -/
 theorem fig8_a_polynomial_no_real_longitude_and_2loop_cusp_obstruction
     [LinearOrder R] [IsStrictOrderedRing R]
-    {M Mi eps_mu s2_abs hb V d_s2 : R}
+    {M Mi s2_abs hb V d_s2 : R}
     (hM : M * Mi = 1) (hM1 : 1 < M) (hQ_lt1 : bulkGapQ (M ^ 2) (Mi ^ 2) < 1)
     (hq_lo : 11 < 10 * M ^ 2)
-    (heps_pos : 0 < eps_mu) (heps_hi : 1000000000 * eps_mu < 212)
     (hs2_pos : 0 < s2_abs) (hs2_sq : 15552 * s2_abs ^ 2 = 121)
     (hhb_lo : 99 < 1000 * hb)
     (hV_pos : 0 < V) (hV_hi : 100 * V < 203)
@@ -324,8 +323,8 @@ theorem fig8_a_polynomial_no_real_longitude_and_2loop_cusp_obstruction
     let qi := Mi ^ 2
     let Q := bulkGapQ q qi
     (fig8APolyDisc M < 0 ∧ ∀ L : R, 0 < fig8APoly M L) ∧
-    (1 < 110 * Q ∧ 100000 * eps_mu < jones41 q qi - 1) ∧
-    (8 < 100 * s2_abs ∧ 100 * s2_abs < 9 ∧ 1500 * eps_mu < d_s2) := by
+    (1 < 110 * Q ∧ 3 < 110 * (jones41 q qi - 1)) ∧
+    (8 < 100 * s2_abs ∧ 100 * s2_abs < 9 ∧ 386 < 1000000 * d_s2) := by
   intro q qi Q
   obtain ⟨hMi_pos, hMi_lt1, _⟩ := inv_unit_bounds hM hM1
   have hM_pos : 0 < M := lt_trans zero_lt_one hM1
@@ -369,7 +368,7 @@ theorem fig8_a_polynomial_no_real_longitude_and_2loop_cusp_obstruction
     have hsub : 0 < 110 * Q - 1 := pos_of_mul_pos_left (by linarith) hpos
     linarith
   have hjones_eq := (fig8_a_polynomial_jones_lock_and_discriminant hM (one_mul (1 : R))).2.1.2
-  have hcusp_gt : 100000 * eps_mu < jones41 q qi - 1 := by
+  have hcusp_gt : 3 < 110 * (jones41 q qi - 1) := by
     rw [hjones_eq]
     have hq3_gt : 3 * Q < Q * (Q + 3) := by
       have : Q * (Q + 3) - 3 * Q = Q ^ 2 := by ring
@@ -398,7 +397,7 @@ theorem fig8_a_polynomial_no_real_longitude_and_2loop_cusp_obstruction
         linarith
       have h1 : 15552 * (100 * s2_abs) ^ 2 = 1210000 := by linear_combination 10000 * hs2_sq
       linarith
-  have hds2_gt : 1500 * eps_mu < d_s2 := by
+  have hds2_gt : 386 < 1000000 * d_s2 := by
     have hhb2 : 9801 < 1000000 * hb ^ 2 := by
       have : 99 * 99 < (1000 * hb) * (1000 * hb) :=
         mul_lt_mul hhb_lo (le_of_lt hhb_lo) (by norm_num) (by linarith)
@@ -407,13 +406,8 @@ theorem fig8_a_polynomial_no_real_longitude_and_2loop_cusp_obstruction
       have : 8 * 9801 < (100 * s2_abs) * (1000000 * hb ^ 2) :=
         mul_lt_mul hs2_lo (le_of_lt hhb2) (by norm_num) (by linarith)
       linarith
-    have hV_eps : 100000000 * (V * (1500 * eps_mu)) < 78408 := by
-      have h1 : 1000000000 * (1500 * eps_mu) < 318000 := by linarith
-      have h2 : (100 * V) * (1000000000 * (1500 * eps_mu)) < 203 * 318000 :=
-        mul_lt_mul hV_hi (le_of_lt h1) (by linarith) (by norm_num)
-      linarith
-    have hsub : 0 < V * (d_s2 - 1500 * eps_mu) := by
-      have hid : V * (d_s2 - 1500 * eps_mu) = V * d_s2 - V * (1500 * eps_mu) := by ring
+    have hsub : 0 < V * (1000000 * d_s2 - 386) := by
+      have hid : V * (1000000 * d_s2 - 386) = 1000000 * (V * d_s2) - 386 * V := by ring
       rw [hid, hd_s2]; linarith
     have := pos_of_mul_pos_left hV_pos hsub
     linarith
@@ -421,43 +415,14 @@ theorem fig8_a_polynomial_no_real_longitude_and_2loop_cusp_obstruction
 
 end Pillar2FigureEightAPolynomial
 
-/-! ## §3. Pillar 3 — Zero-Fit Mechanism Classification & Honest `§3b-cond` Boundary -/
+/-! ## §3. Pillar 3 — Honest `§3b-cond` Boundary -/
 
 section Pillar3ClassificationAndBoundary
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Theorem 5 (Complete Zero-Fit Mechanism Exclusion Bounds Around `eps_mu ∈ (211/10^9, 212/10^9)`):**
-Certifies simultaneously over ANY strictly ordered commutative ring that EVERY perturbative QED/EW,
-HVP, DGLZ loop (`S_2, S_4, S_6`), hyperbolic instanton (`e^{-Vol/ħ_q}`), and pure Dedekind
-`S`-dual (`e^{-π²/(6 ln q_0)}`) channel is strictly separated from `eps_mu` (either wrong sign,
-too small, or too large). -/
-theorem zero_fit_muon_gap_mechanism_classification_bounds
-    (eps_mu d_s4 d_s6 d_ew d_recoil d_hyp d_ded d_sqed_net d_ksrf_net d_pdg_net : R)
-    (heps_lo : 211 < 1000000000 * eps_mu) (heps_hi : 1000000000 * eps_mu < 212)
-    (hs4 : 1524 < 1000000000 * d_s4)
-    (hs6 : 1000000000 * d_s6 < 21)
-    (hew : 1000000000 * d_ew < 2)
-    (hrec_pos : 0 < d_recoil) (hrec_hi : 1000000000 * d_recoil < 70)
-    (hhyp : 1000000000 * d_hyp < 2)
-    (hded : 1000000000 * d_ded < 143)
-    (hsqed : 1000000000 * d_sqed_net < 15)
-    (hksrf : 349 < 1000000000 * d_ksrf_net)
-    (hpdg : 413 < 1000000000 * d_pdg_net) :
-    (7 * eps_mu < d_s4) ∧
-    (10 * d_s6 < eps_mu) ∧
-    (100 * d_ew < eps_mu) ∧
-    (0 < d_recoil ∧ 3 * d_recoil < eps_mu) ∧
-    (100 * d_hyp < eps_mu) ∧
-    (14 * d_ded < 10 * eps_mu) ∧
-    (14 * d_sqed_net < eps_mu) ∧
-    (16 * eps_mu < 10 * d_ksrf_net) ∧
-    (19 * eps_mu < 10 * d_pdg_net) := by
-  exact ⟨by linarith, by linarith, by linarith, ⟨hrec_pos, by linarith⟩,
-    by linarith, by linarith, by linarith, by linarith, by linarith⟩
-
-/-- Honest zero-instance `§3b-cond` premise structure isolating the remaining microscopic derivation
-obligation for the localized `+211.206 ppb` figure-eight muon readout residual and exact `y_e(q)`
+/-- Honest zero-instance `§3b-cond` premise structure collecting the scales used by the figure-eight
+muon readout and the exact `y_e(q)` relation
 (`selected = "none"`, `fake_retirements = 0`, zero global instances). -/
 structure MuonFigureEightAndYeOpenPremise
     (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] where
@@ -468,7 +433,6 @@ structure MuonFigureEightAndYeOpenPremise
   dq : R
   M : R
   Mi : R
-  eps_mu : R
   s2_abs : R
   hb : R
   V : R
@@ -483,8 +447,6 @@ structure MuonFigureEightAndYeOpenPremise
   hM_gt1 : 1 < M
   hQ_lt1 : bulkGapQ (M ^ 2) (Mi ^ 2) < 1
   hq_lo : 11 < 10 * M ^ 2
-  heps_pos : 0 < eps_mu
-  heps_hi : 1000000000 * eps_mu < 212
   hs2_pos : 0 < s2_abs
   hs2_sq : 15552 * s2_abs ^ 2 = 121
   hhb_lo : 99 < 1000 * hb
@@ -492,29 +454,29 @@ structure MuonFigureEightAndYeOpenPremise
   hV_hi : 100 * V < 203
   hd_s2 : V * d_s2 = s2_abs * hb ^ 2
 
-/-- **Theorem 6 (Master Muon Figure-Eight & `y_e(q)` Non-Circular Closure Capstone):**
+/-- **Theorem 5 (Master Muon Figure-Eight & `y_e(q)` Capstone):**
 Unifies under `MuonFigureEightAndYeOpenPremise R`:
 1. Opposite-sign dual break (`δ_p < δ_μ < 0 < δ_α`, `δ_p δ_α < 0`) and positive `E_{y_e} > 0`;
 2. Figure-eight A-polynomial real-root obstruction (`Δ_L(M) < 0`, `∀ L, 0 < A_{4_1}(M, L)`)
-   and cusp-departure exclusion (`100,000 ε_μ < V_{4_1}(q) - 1`);
-3. 2-loop DGLZ cusp torsion exclusion (`1,500 ε_μ < d_{S_2}`). -/
+   and cusp-departure scale (`3 < 110 (V_{4_1}(q) - 1)`);
+3. 2-loop DGLZ cusp torsion scale (`386 < 10⁶ d_{S_2}`). -/
 theorem muon_figure_eight_and_ye_master_capstone
     (P : MuonFigureEightAndYeOpenPremise R) :
     (0 < -(P.ENv + P.Ep) ∧ P.Ep * P.dq < P.Emu * P.dq ∧
       (P.Ep * P.dq) * (P.Ea * P.dq) < 0) ∧
     (fig8APolyDisc P.M < 0 ∧ (∀ L : R, 0 < fig8APoly P.M L) ∧
-      100000 * P.eps_mu < jones41 (P.M ^ 2) (P.Mi ^ 2) - 1) ∧
-    (1500 * P.eps_mu < P.d_s2) := by
+      3 < 110 * (jones41 (P.M ^ 2) (P.Mi ^ 2) - 1)) ∧
+    (386 < 1000000 * P.d_s2) := by
   have ht2 := three_way_jacobian_overdetermination_and_ye_sign_lock
     P.Ep P.Emu P.Ea P.ENv P.dq P.hEp_lt P.hEmu_neg P.hENv_pos P.hENv_lt P.hEa_pos P.hdq_pos
   have ht4 := fig8_a_polynomial_no_real_longitude_and_2loop_cusp_obstruction
-    P.hM_inv P.hM_gt1 P.hQ_lt1 P.hq_lo P.heps_pos P.heps_hi
+    P.hM_inv P.hM_gt1 P.hQ_lt1 P.hq_lo
     P.hs2_pos P.hs2_sq P.hhb_lo P.hV_pos P.hV_hi P.hd_s2
   exact ⟨⟨ht2.1.1, ht2.2.1, ht2.2.2.2.2⟩, ⟨ht4.1.1, ht4.1.2, ht4.2.1.2⟩, ht4.2.2.2.2⟩
 
-/-- **Theorem 7 (Constructive `ℤ` Non-Vacuity & Exact A-Polynomial Cusp Certificate):**
+/-- **Theorem 6 (Constructive `ℤ` Non-Vacuity & Exact A-Polynomial Cusp Certificate):**
 Certifies over `ℤ` the complete hyperbolic cusp double root `fig8APoly 1 (-1) = 0`,
-`fig8APolyDisc 1 = 0`, `jones41 1 1 = 1`, and the `ℤ`-separation bounds. -/
+`fig8APolyDisc 1 = 0`, `jones41 1 1 = 1`, and `bulkGapQ 1 1 = 0`. -/
 theorem nonvacuous_muon_figure_eight_and_ye_int :
     fig8APoly (1 : ℤ) (-1) = 0 ∧
     fig8APolyDisc (1 : ℤ) = 0 ∧

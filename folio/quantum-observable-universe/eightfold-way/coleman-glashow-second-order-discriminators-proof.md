@@ -1,0 +1,5 @@
+Item 1 is a ring identity: $(c - a) - (b - a) - (c - b) = 0$.
+
+For item 2, write the six charged masses from their contents $uud$, $udd$, $uus$, $dds$, $uss$, $dss$. In $\mathrm{CG}$ each one-body term and each two-body term $V(x, y)$ occurs with total coefficient zero, so only the three-body terms survive. They give $\kappa_3\,(w_u^2w_d - w_uw_d^2 - w_u^2w_s + w_d^2w_s + w_uw_s^2 - w_dw_s^2)$, and this polynomial equals $-(w_d - w_u)(w_s - w_u)(w_s - w_d)$. Under $0 < \kappa_3$ and $w_u < w_d < w_s$ each factor is positive, so $\mathrm{CG} < 0$.
+
+For item 3, substitute the three values: $\Delta_\Xi - \Delta_N = \kappa_I(d^2 - 2)$ and $\mathrm{CG} = 2\kappa_I d - \kappa_I - \kappa_I(d^2 - 1) = -\kappa_I d(d - 2)$, since the three copies of $\alpha$ cancel. Eliminating $\kappa_I$ gives the parameter-free relation. For $1 < q$, $q q^{-1} = 1$ gives $q^{-1} > 0$ and $d - 2 = q^{-1}(q - 1)^2 > 0$, so $d > 2$ and $d^2 > 4$. If $\Delta_N < \Delta_\Xi$ then $\kappa_I(d^2 - 2) > 0$ forces $\kappa_I > 0$, and so $\mathrm{CG} = -\kappa_I d(d-2) < 0$. Item 4 is the same elimination with the two-step rungs, using $h^2 = d^2 - 4$. $\square$

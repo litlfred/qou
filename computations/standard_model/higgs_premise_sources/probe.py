@@ -4,6 +4,7 @@ Exact sympy identities; mpmath 60 dps for the one comparison (EM tree), which us
 import json, os
 import sympy as sp
 from mpmath import mp, mpf
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 
 q = sp.symbols("q", positive=True)
 qi = 1 / q
@@ -44,5 +45,5 @@ with mp.workdps(60):
         "rule_consistent_within_1e-4": bool(abs((em_with_rule - ainv) / ainv) < mpf("1e-4")),
     }
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "probe.out.json")
-json.dump(out, open(path, "w"), indent=1, sort_keys=True)
+json.dump(out, open(path, "w"), indent=1, sort_keys=True, default=_mpf_strict_json_default)
 print(json.dumps(out, indent=1))

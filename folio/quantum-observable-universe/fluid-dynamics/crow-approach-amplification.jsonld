@@ -12,7 +12,7 @@
   ],
   "label": "rem:crow-approach-amplification",
   "kind": "remark",
-  "title": "Crow amplification during the pair approach is a bounded power law $(d_0^2/V_{1,0})^{s^*/3}$",
+  "title": "Crow amplification during the pair approach is a bounded power law $(d_0^2/V_{1,0})^{s^*/4}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-townsend-biot-savart-strain",
     "papers/quantum-observable-universe/blocks/rem-hyperbolic-overlap-saturation"
