@@ -3775,6 +3775,7 @@ import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.ProtonConstantNoGo
 import QOU.MassTheory.ProtonFreeEndToEndMassLadderBridge
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
+import QOU.MassTheory.ProtonTwelveAndMuonGapTopDownBridge
 import QOU.MassTheory.ProtonTwelveOrigin
 import QOU.MassTheory.ProtonTwelveYukawaTraceless
 import QOU.MassTheory.QBetaProxyHReduction
