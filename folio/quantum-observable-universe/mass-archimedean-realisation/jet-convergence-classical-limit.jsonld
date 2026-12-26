@@ -30,7 +30,7 @@
     "jet-filtration",
     "fitted-input"
   ],
-  "leanRef": "qou:BraidKnotOctonion.jet_convergence_classical_limit",
+  "leanRef": "qou:QOU.BraidKnot.jet_convergence_classical_limit",
   "text": "jet-convergence-classical-limit.md",
   "provenance": "authored"
 }

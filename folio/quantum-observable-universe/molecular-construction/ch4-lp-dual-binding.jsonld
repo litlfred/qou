@@ -24,7 +24,7 @@
     "tetrahedral",
     "S4-symmetry"
   ],
-  "leanRef": "qou:QOU.Observations.ch4_lp_dual_binding",
+  "leanRef": "qou:QOU.Molecular.ch4_lp_dual_binding",
   "text": "ch4-lp-dual-binding.md",
   "provenance": "authored"
 }

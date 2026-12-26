@@ -26,7 +26,7 @@ export default proposition({
     "reeb-flow",
     "vertical",
   ],
-  lean: { ref: "qou:QOU.BraidsAndKnots.FermionBosonKnotLink.t2_knot_iff_odd_link_iff_even",
+  lean: { ref: "qou:t2_knot_iff_odd_link_iff_even",
     validation: "not_checked",
   },
   uses: ["def:borromean-baryon"],

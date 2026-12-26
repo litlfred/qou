@@ -5,7 +5,7 @@ export default remark({
   renamedFrom: ["prop:compound-beta-shell-calibration"],
   title:
     "Compound β-decay calibration across magic shells",
-  lean: { ref: "qou:QOU.BraidsAndKnots.CompoundBetaShellCalibration",
+  lean: { ref: "qou:QOU.BraidKnot.CompoundBetaShellCalibration",
     validation: "leanok",
   },
   uses: [

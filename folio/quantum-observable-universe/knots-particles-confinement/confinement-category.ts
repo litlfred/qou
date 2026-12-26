@@ -4,7 +4,7 @@ export default definition({
   label: "def:confinement-category",
   defines: ["confinement-category"],
   title: "The confinement category $\\mathbf{Conf}$",
-  lean: { ref: "qou:QOU.BraidsAndKnots.ConfinementCategory",
+  lean: { ref: "qou:QOU.BraidKnot.ConfinementCategory",
     validation: "not_checked",
   },
   tags: [

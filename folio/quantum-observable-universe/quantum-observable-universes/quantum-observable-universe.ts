@@ -5,7 +5,7 @@ export default definition({
   defines: ["quantum-observable-universe"],
   title: "Quantum Observable Universe",
   tags: ["quantum", "observable", "category-theory"],
-  lean: { ref: "qou:QOU.Core.QuantumObservableUniverse",
+  lean: { ref: "qou:QOU.QuantumObservableUniverse",
     validation: "not_checked",
   },
   // def:rigid-monoidal-category + def:snake-identity added 2026-08-14:

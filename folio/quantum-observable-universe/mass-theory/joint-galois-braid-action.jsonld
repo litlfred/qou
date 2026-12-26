@@ -29,7 +29,7 @@
     "graded-mikusinski",
     "open-problem"
   ],
-  "leanRef": "qou:BraidKnotOctonion.JointGaloisBraidAction",
+  "leanRef": "qou:QOU.BraidKnot.JointGaloisBraidAction",
   "text": "joint-galois-braid-action.md",
   "provenance": "authored"
 }

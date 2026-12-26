@@ -25,7 +25,7 @@
   "defines": [
     "q-momentum"
   ],
-  "leanRef": "qou:QOU.MassTheory.QMomentum",
+  "leanRef": "qou:QOU.Archimedean.QMomentum",
   "text": "q-momentum.md",
   "leanSource": "q-momentum.lean",
   "provenance": "authored"

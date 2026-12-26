@@ -23,7 +23,7 @@
     "reeb-flow",
     "archimedean"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.quantum_dilogarithm",
+  "leanRef": "qou:QOU.Torsion.quantum_dilogarithm",
   "text": "quantum-dilogarithm.md",
   "leanSource": "quantum-dilogarithm.lean",
   "provenance": "authored"

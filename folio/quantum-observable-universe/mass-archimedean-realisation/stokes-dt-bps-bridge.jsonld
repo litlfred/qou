@@ -42,7 +42,7 @@
     "axiom-class",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Nuclear.StokesDTBPSBridge",
+  "leanRef": "qou:QOU.QBeta.StokesDTBPSBridge",
   "text": "stokes-dt-bps-bridge.md",
   "provenance": "authored"
 }

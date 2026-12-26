@@ -27,7 +27,7 @@
     "coulomb",
     "antisymmetric"
   ],
-  "leanRef": "qou:BraidKnotOctonion.pair_cancellation",
+  "leanRef": "qou:QOU.Braiding.pair_cancellation",
   "text": "crossing-energy-pair-cancellation.md",
   "provenance": "authored"
 }

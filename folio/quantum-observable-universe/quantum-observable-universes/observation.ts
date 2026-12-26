@@ -5,7 +5,7 @@ export default definition({
   defines: ["observation"],
   title: "Observation",
   tags: ["observation", "quantum"],
-  lean: { ref: "qou:QOU.Core.Intent",
+  lean: { ref: "qou:QOU.Intent",
     validation: "leanok",
   },
   uses: [

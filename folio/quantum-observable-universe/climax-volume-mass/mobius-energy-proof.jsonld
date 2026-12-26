@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-mobius-energy",
     "papers/quantum-observable-universe/blocks/lem-mobius-energy-frobenius-kernel"
   ],
-  "leanRef": "qou:QOU.MassTheory.MobiusEnergy",
+  "leanRef": "qou:QOU.MobiusEnergy",
   "text": "mobius-energy-proof.md",
   "provenance": "authored"
 }

@@ -5,7 +5,7 @@ export default identification({
   renamedFrom: ["conj:flavor-split-substrate-mass"],
   title: "The nucleon mass split equals the aether flavor-split formula",
   lean: {
-    ref: "qou:QOU.EightfoldWay.FlavorSplitSubstrateMass",
+    ref: "qou:QOU.FlavorDressing.FlavorSplitSubstrateMass",
     validation: "not_checked",
   },
   tags: ["flavor-split", "u-d-splitting", "fitted-ansatz", "conjecture"],

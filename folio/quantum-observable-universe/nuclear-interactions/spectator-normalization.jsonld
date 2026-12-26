@@ -25,7 +25,7 @@
   "defines": [
     "spectator-normalization"
   ],
-  "leanRef": "qou:QOU.Confinement.SpectatorNormalization",
+  "leanRef": "qou:QOU.ParticleInteractions.SpectatorNormalization",
   "text": "spectator-normalization.md",
   "leanSource": "spectator-normalization.lean",
   "provenance": "authored"

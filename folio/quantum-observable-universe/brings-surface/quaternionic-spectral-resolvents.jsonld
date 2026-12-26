@@ -25,7 +25,7 @@
   "defines": [
     "quaternionic-spectral-resolvents"
   ],
-  "leanRef": "qou:QOU.StandardModel.QuaternionicSpectralResolvents",
+  "leanRef": "qou:QOU.QuaternionicSpectralResolvents",
   "text": "quaternionic-spectral-resolvents.md",
   "provenance": "authored"
 }

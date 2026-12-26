@@ -6,7 +6,7 @@ export default conjecture({
   title:
     "$E_\\infty$-page identifications with the six mass-formula terms",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.e_infinity_identifications",
+    ref: "qou:QOU.BraidKnot.e_infinity_identifications",
     validation: "leanok",
   },
   uses: [

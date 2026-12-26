@@ -36,7 +36,7 @@
     "numerical-witness",
     "50-digit-precision"
   ],
-  "leanRef": "qou:BraidKnotOctonion.BringFigureEightDepth2Witness",
+  "leanRef": "qou:QOU.BraidKnot.BringFigureEightDepth2Witness",
   "text": "bring-figure-eight-depth-2-witness.md",
   "provenance": "authored"
 }
