@@ -3384,7 +3384,6 @@ import QOU.LiftingDescent.ccg_cosimplicial_identities
 import QOU.LiftingDescent.ccg_crossed_module_structure
 import QOU.LiftingDescent.descended_level_zero
 import QOU.LiftingDescent.descent_cocycle_deviation
-import QOU.LiftingDescent.neutron_proton_splitting
 import QOU.LiftingDescent.tm_descended_is_holonomy
 import QOU.LiftingDescent.tm_eigenspace_decomp
 import QOU.LiftingDescent.tm_transient_localisation

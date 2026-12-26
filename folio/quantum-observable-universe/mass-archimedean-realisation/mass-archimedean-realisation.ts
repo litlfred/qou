@@ -660,7 +660,6 @@ export default chapter({
       label: "sec:mass-physical-face",
       blocks: [
         "mass-physical-face-intro",
-        "neutron-proton-splitting",
         "flavor-split-habiro-derivation",
         "borromean-baryon-mass-formula",
         "delta-skein-substrate-identity",
