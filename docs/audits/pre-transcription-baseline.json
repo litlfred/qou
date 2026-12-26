@@ -67,6 +67,9 @@
   "QOU/BraidsAndKnots/CupChangeOfGenerators.lean": {
    "stage": 4
   },
+  "QOU/BraidsAndKnots/CupCongruence.lean": {
+   "stage": 3
+  },
   "QOU/BraidsAndKnots/DeltaLambdaSignRule.lean": {
    "stage": 4
   },

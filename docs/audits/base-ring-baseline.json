@@ -690,8 +690,7 @@
    "field-class": 1
   },
   "MathlibExt/Polylogarithm.lean": {
-   "field-class": 9,
-   "field-tactic": 2
+   "field-class": 9
   },
   "MathlibExt/QuadraticIrrationalBadlyApproximable.lean": {
    "field-class": 1
@@ -722,8 +721,7 @@
    "field-tactic": 1
   },
   "MathlibExt/RothOperatorFamily.lean": {
-   "field-class": 9,
-   "field-tactic": 1
+   "field-class": 9
   },
   "MathlibExt/RothRationalIndex.lean": {
    "field-tactic": 2
@@ -923,24 +921,21 @@
    "field-class": 4
   },
   "QOU/Confinement/ConventionDLineWeights.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Confinement/DecayGammaGammaFourStrand.lean": {
    "field-class": 4,
-   "field-tactic": 3
+   "field-tactic": 1
   },
   "QOU/Confinement/DeltaSIsWeakVertexSum.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Confinement/FlavourDoubletFourStrands.lean": {
    "field-class": 1,
    "field-tactic": 1
   },
   "QOU/Confinement/FlavourDoubletOnLeftLine.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/Confinement/FlavourRoundTrip.lean": {
    "field-class": 1
@@ -952,12 +947,6 @@
   "QOU/Confinement/GammaGammaFourStrandMixedTrace.lean": {
    "field-class": 1,
    "field-tactic": 1
-  },
-  "QOU/Confinement/GammaGammaFourStrandPureBound.lean": {
-   "field-tactic": 5
-  },
-  "QOU/Confinement/GramMatrixH3Symbolic.lean": {
-   "field-tactic": 5
   },
   "QOU/Confinement/HelicityCommonSource.lean": {
    "field-class": 2
@@ -990,8 +979,7 @@
    "field-class": 2
   },
   "QOU/Confinement/WeakChiralityRootLabel.lean": {
-   "field-class": 4,
-   "field-tactic": 1
+   "field-class": 4
   },
   "QOU/Confinement/WeakScaleFactorisation.lean": {
    "field-class": 1
@@ -1003,8 +991,7 @@
    "field-class": 1
   },
   "QOU/Confinement/WeakVertexMidpoint.lean": {
-   "field-class": 2,
-   "field-tactic": 2
+   "field-class": 2
   },
   "QOU/Confinement/YukawaVacuumPairing.lean": {
    "field-class": 2
@@ -1013,15 +1000,13 @@
    "field-class": 1
   },
   "QOU/Confinement/qbeta_counit_vs_trace.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/Confinement/silver_ratio_beta_decay_null.lean": {
    "field-class": 1
   },
   "QOU/Confinement/transfer_matrix_identities.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Core/CategoricalHamiltonianLegendre.lean": {
    "field-class": 9
@@ -1045,18 +1030,13 @@
    "field-class": 1
   },
   "QOU/Core/TarskiSign.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/Core/TarskiSignKashaev.lean": {
    "field-class": 3
   },
   "QOU/Core/WeakSpectralCompleteness.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
-  "QOU/Core/WenzlBridgeConcrete.lean": {
-   "field-tactic": 9
+   "field-class": 1
   },
   "QOU/Core/fai_projector_coadjoint_orbit.lean": {
    "field-class": 2
@@ -1122,11 +1102,7 @@
    "field-class": 1
   },
   "QOU/LiftingDescent/ChenMultiplicativeIntegralBridge.lean": {
-   "field-class": 6,
-   "field-tactic": 5
-  },
-  "QOU/LiftingDescent/MassGap.lean": {
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/MassTheory/AdditiveConnectionMixedResidueZero.lean": {
    "field-class": 1
@@ -1360,16 +1336,14 @@
    "field-class": 1
   },
   "QOU/Nuclear/ColourReconnectionStokesAssembly.lean": {
-   "field-class": 4,
-   "field-tactic": 4
+   "field-class": 4
   },
   "QOU/Nuclear/CoshHolonomyAndGPMTBaseBridge.lean": {
    "field-class": 1,
    "field-tactic": 2
   },
   "QOU/Nuclear/CoulombNeedsZRemoval.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/Nuclear/CrossingWeightAffine.lean": {
    "field-class": 1,
@@ -1477,8 +1451,7 @@
    "field-tactic": 3
   },
   "QOU/Nuclear/NeutralExchangeSplit.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/Nuclear/NeutronHeavierSign.lean": {
    "field-class": 1
@@ -1488,7 +1461,7 @@
   },
   "QOU/Nuclear/NucleonSplitFourStrand.lean": {
    "field-class": 1,
-   "field-tactic": 3
+   "field-tactic": 1
   },
   "QOU/Nuclear/NucleonSplitV3Diagonal.lean": {
    "field-class": 1
@@ -1497,26 +1470,20 @@
    "field-class": 1
   },
   "QOU/Nuclear/OneSidedLeptonFactor.lean": {
-   "field-class": 1,
-   "field-tactic": 2
-  },
-  "QOU/Nuclear/OneSidedNonlinearMaps.lean": {
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/OneSidedReading.lean": {
    "field-class": 1
   },
   "QOU/Nuclear/OptionELevelAcceptanceTest.lean": {
-   "field-class": 3,
-   "field-tactic": 2
+   "field-class": 3
   },
   "QOU/Nuclear/PairCreationExclusions.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/Nuclear/PairMonodromySymmetry.lean": {
    "field-class": 1,
-   "field-tactic": 5
+   "field-tactic": 1
   },
   "QOU/Nuclear/PairReadoutTensorReduction.lean": {
    "field-class": 3
@@ -1525,29 +1492,25 @@
    "field-class": 4
   },
   "QOU/Nuclear/PhibSaddleA1Formal.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/PhotonVertexEigenphase.lean": {
-   "field-class": 4
+   "field-class": 2
   },
   "QOU/Nuclear/QBetaErrorBudget.lean": {
    "field-class": 2
   },
   "QOU/Nuclear/QBetaZeta4ResidueRefutation.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/QDimNormalisation.lean": {
    "field-class": 3
   },
   "QOU/Nuclear/SU4FourRowHankelNormalization.lean": {
-   "field-class": 2,
-   "field-tactic": 3
+   "field-class": 2
   },
   "QOU/Nuclear/SilverRatioCounitExclusion.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/StokesAmplitudeE.lean": {
    "field-class": 3
@@ -1556,27 +1519,22 @@
    "field-class": 1
   },
   "QOU/Nuclear/StrandWeightSplit.lean": {
-   "field-class": 3,
-   "field-tactic": 3
+   "field-class": 3
   },
   "QOU/Nuclear/SweedlerWeakDegreeCount.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/TetrahedralFluxRingAndMajoranaCluster.lean": {
    "field-class": 5
   },
   "QOU/Nuclear/ThomaeJacksonCoulombAndAlphaTunneling.lean": {
-   "field-class": 5,
-   "field-tactic": 1
+   "field-class": 5
   },
   "QOU/Nuclear/ToroidalHarmonicsBasis.lean": {
-   "field-class": 3,
-   "field-tactic": 1
+   "field-class": 3
   },
   "QOU/Nuclear/TowerFibreLaplacian.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/TwelveQuarkWignerPauliBinding.lean": {
    "field-class": 7
@@ -1588,12 +1546,10 @@
    "field-class": 1
   },
   "QOU/Nuclear/WeightSpaceNucleon.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/Nuclear/WeylSymmetricPairNotCoulomb.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Observations/BarParityRankOne.lean": {
    "field-class": 1
@@ -1629,8 +1585,7 @@
    "field-class": 2
   },
   "QOU/Observations/centered_hecke_variance_positive.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/StandardModel/BringGenerationSplitAndCKMTexture.lean": {
    "field-class": 2
