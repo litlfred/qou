@@ -86,6 +86,40 @@ given. Against them:
 | N18: mass is additive over independent parts and is read through a logarithm | The ratios 1.128 and 1.157 in section 0b read the mass as the trace itself. They say nothing about the mass tower of N18 |
 | N40: the kaon-to-pion ratio `([3][4])^{1/2}` | A fitted row, so it is not used as an input |
 
+## 0d. Generations as full twists
+
+litlfred, 2026-12-24, on a card: *"Full twists, as for leptons"*. The word of the kaon stays `σ_0²` (2026-12-14), so the twists are a
+label. **Assumption of this section:** a strand of generation `g` makes `g` full twists with a partner strand (the partner counts
+2, 4, 6), and the mass reads the label by closing the partner. Lean: `QOU/EightfoldWay/GenerationFullTwist.lean`, sorry-free. Write
+`M_g = tr(σ_0^(2g))`, the trace of the lepton ladder.
+
+| Result | Lean |
+|---|---|
+| The label multiplies the trace of every word by the same factor `M_g`. It does not see the rest of the hadron. Proved for a label on the last strand | `tr_label` |
+| A meson with labels `a`, `b` has trace `M_a M_1 M_b` | `meson_label` |
+| Twisting the kaon's word itself, against the ruling, gives the same kaon-to-pion ratio `M_2 : M_1` | `word_or_label` |
+| `M_2 = (h² + 2) M_1 - 1`, so the ratio is below `h² + 2` | `M_two`, `ratio_lt` |
+| Down to strange changes all hadrons by the same factor | `one_factor` |
+| The clasp `σ_1^{n_1} σ_2^{-n_2} σ_1 σ_2^{-1}` of `rem:meson-mass-splitting` already carries the counts 2, 4, 6 as full twists, but it closes to a knot. By the reasoning of `def:categorical-meson` it is not a two-constituent closure, so it is an invariant of the flavour pair and not a meson word | `clasp_transitive` |
+
+**What this settles.** The label has an action with no free number. It does not give the masses, for either way the paper reads a mass:
+
+1. *Mass as the trace.* The kaon-to-pion ratio is `1.157` at `q₀` and below `h² + 2 ≈ 2.04`. Measured: 3.54.
+2. *Mass as a logarithm of the trace* (N18, or `-q ∂_q log`). The label then adds a fixed amount, the same for every hadron.
+
+Independently of `q₀`, the first reading makes the ratio, and the second the difference, the same for every pair that differs by
+down to strange. Measured (PDG, rounded):
+
+| Pair | Ratio | Difference (MeV) |
+|---|---|---|
+| `K⁺`, `π⁺` | 3.54 | 354 |
+| `Σ⁺`, `p` | 1.27 | 251 |
+| `D_s⁺`, `D⁺` | 1.05 | 99 |
+
+Neither column is constant. This holds for any label that acts on its own strand by a factor, whatever the factor is. So under these
+two readings the generation has to be seen through the crossings of the quark with the other constituents, or the mass has to be read
+by another operator. The paper does not yet give either one, and none is added here.
+
 ## Literature
 
 - Gell-Mann, Oakes, Renner 1968: the squared meson mass is linear in the quark masses at leading order.
