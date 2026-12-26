@@ -38,3 +38,7 @@ Correction 2026-11-22T22:00:00Z: the reset note above lists "photon norm 1" amon
 
 ## 2026-12-22, re-measured on main (thread "Make the conjecture carriers honest statements", via the drain manager)
 The carrier is now an honest class with no instance and no code-level sorry, so the "instance := sorry" this bean describes no longer exists. The file path above is stale: carriers moved (for example He4DemandClosure is now in QOU/Confinement/NuclearOperatorRegimes.lean, and QCollatz is in the collatz_* files under QOU/Observations). What remains is the open research conjecture itself, which moves forward only through a genuine derivation.
+
+## 2026-12-26 — carrier retired
+
+The owner chose to retire conj:diophantine-birthday, false as stated (card tap 23:21:47Z, "Retire it, add the bound"). PR #20278 moves the block and `DiophantineBirthday.lean` to fsh-guts/retired-blocks/diophantine-birthday. Scrap this bean when it merges.
