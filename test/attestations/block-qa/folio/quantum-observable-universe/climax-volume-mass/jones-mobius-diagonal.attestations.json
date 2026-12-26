@@ -74,6 +74,36 @@
       },
       {
         "field_hash": {
+          "md": "62a46c177e54",
+          "ts": "b895c54243d5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:06:37.046588Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "lean/BraidKnotOctonion/JonesMobiusDiagonal.lean compiles (exit 0, no sorry); markov_eq_mobius_contact proves only trM = twoPointReg - mobiusEnergy from class fields contact_is_markov+renormalization (rearrangement). Statement .md last para asserts strictness ('converse map loses the off-diagonal fusion content') which is neither in the Lean nor proved in -proof.md (only an informal 'does not determine' remark). J_K normalisation is cited to thm:jones-markov-trace (ok). Needs case (3): move strictness sentence to a remark. Prior fail (fresh-referee-2026-12-25) stands."
+      },
+      {
+        "field_hash": {
+          "md": "62a46c177e54",
+          "ts": "b895c54243d5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T09:32:41.637263Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Re-confirming with overlay compile: JonesMobiusDiagonal.lean exit 0, verdict unchanged (strictness clause unproved; see previous entry)."
+      },
+      {
+        "field_hash": {
           "md": "da3713ee2839",
           "ts": "df66ca3b68e5",
           "lean": "4bfe0f876d23",

@@ -56,6 +56,22 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "e5d3aa8b9f0c",
+          "ts": "0188cbe7452d",
+          "lean": "5d421dfbb5cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:13:36.269681Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Stale cause 5a316b76e34: weight-relation cite rozansky1995,rozansky1997 -> jones1987,wenzl1988; math unchanged. Checked against lean/QOU/MassTheory/MuonN5ConnectorAndFrechet.lean muon_n5_connector_and_frechet_package: ArtinB3Target (σ0,σ1, braid_rel) = the group hypothesis; electronBraid/muonBraid/tauBraid/pseudoAnosovV/figureEightBraid=V²/borromeanCoreBraid=V³/connectors :86-112 match the stated words; item 1 five conjuncts match; item 2: q unit, q-1 unit (u_qm1, hu), DualJet hMuJet, hPinJet, hz = stated hypotheses; six conclusions match (M_μC_p = r+K, h²+4, the three jet identities, trM cleared). Proof md explains the inverse braid relation, induction on powers, jet components and the elimination of dq. Compiled lean-direct; #print axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }

@@ -85,87 +85,50 @@ namespace GPMTThreeRowCumulantBridge
 open QOU.BraidsAndKnots.NucleonIdempotentModifiedTrace
 open QOU.MassTheory.ThreeRowExtensiveCumulant
 
-/-! ## Section 1: Strict Negativity & Quantum-Integer Identity of GPMT `dMod111` -/
 
-section GPMTModifiedDimensionSign
+/-! ## Section 1: Strict negativity of GPMT `dMod111` over an ordered ring -/
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+section GPMTModifiedDimensionSignR
 
-/-- For any `q : R`, `q^2 + 1` is strictly positive in a strict ordered field. -/
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- For any `q : R`, `q^2 + 1` is strictly positive in a strict ordered ring. -/
 theorem sq_add_one_pos (q : R) : 0 < q ^ 2 + 1 := by
   positivity
 
-/-- For any `q : R`, `q^4 + q^2 + 1` is strictly positive in a strict ordered field. -/
+/-- For any `q : R`, `q^4 + q^2 + 1` is strictly positive in a strict ordered ring. -/
 theorem pow_four_add_sq_add_one_pos (q : R) : 0 < q ^ 4 + q ^ 2 + 1 := by
   have hq4 : 0 ≤ q ^ 4 := by positivity
   have hq2 : 0 ≤ q ^ 2 := by positivity
   linarith
 
-/-- **Root Ordering Theorem (`z_D < q` for all `q > 0`)**:
-The Convention-D Markov root `z_D = q^3 / (q^2 + 1)` lies strictly below the
-symmetric `(3)` Markov root `z = q` for all `q > 0`, with exact gap
-`zD q - q = -q / (q^2 + 1) < 0`. This root ordering is the structural origin
-of the negative sign of the GPMT modified quantum dimension `d_D(S^{(1^3)})`. -/
-theorem zD_sub_self_eq (q : R) :
-    zD q - q = -q / (q ^ 2 + 1) := by
-  have hq2 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
+/-- The ring inverse of a positive unit is positive. -/
+theorem ringInverse_pos_of_isUnit {u : R} (hu : IsUnit u) (h : 0 < u) : 0 < Ring.inverse u :=
+  pos_of_mul_pos_right (by rw [Ring.mul_inverse_cancel u hu]; exact one_pos) h.le
+
+/-- Ring form of the root gap `z_D − q = −q (q^2 + 1)⁻¹`. -/
+theorem zD_sub_self_eqR (q : R) (hq2 : IsUnit (q ^ 2 + 1)) :
+    zD q - q = -q * Ring.inverse (q ^ 2 + 1) := by
+  have hv := Ring.mul_inverse_cancel _ hq2
   unfold zD
-  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  rw [div_sub' hq2]
-  ring
+  linear_combination q * hv
 
-/-- For all `q > 0`, `zD q - q < 0` (`zD q < q`). -/
-theorem zD_sub_self_neg_of_pos (q : R) (hq : 0 < q) :
+/-- Ring form of `z_D < q` for `q > 0`. -/
+theorem zD_sub_self_neg_of_posR (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1)) :
     zD q - q < 0 := by
-  rw [zD_sub_self_eq q, neg_div]
-  exact neg_neg_of_pos (div_pos hq (sq_add_one_pos q))
+  rw [zD_sub_self_eqR q hq2, neg_mul]
+  exact neg_neg_of_pos (mul_pos hq (ringInverse_pos_of_isUnit hq2 (sq_add_one_pos q)))
 
-/-- **Strict Negativity of the GPMT Modified Quantum Dimension `d_D(S^{(1^3)})`**:
-For every `q > 0` in a linear ordered field `R`,
-`dMod111 q = -q^3 / ((q^2 + 1)(q^4 + q^2 + 1)) < 0`. -/
-theorem dMod111_neg_of_pos (q : R) (hq : 0 < q) :
-    dMod111 q < 0 := by
+/-- Ring form of `dMod111 q < 0` for `q > 0`. -/
+theorem dMod111_neg_of_posR (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) : dMod111 q < 0 := by
   unfold dMod111
-  simp only [Ring.inverse_eq_inv']
-  exact mul_neg_of_neg_of_pos (neg_neg_of_pos (pow_pos hq 3))
-    (mul_pos (inv_pos.2 (sq_add_one_pos q)) (inv_pos.2 (pow_four_add_sq_add_one_pos q)))
+  rw [neg_mul]
+  exact neg_neg_of_pos (mul_pos (pow_pos hq 3) (mul_pos
+    (ringInverse_pos_of_isUnit hq2 (sq_add_one_pos q))
+    (ringInverse_pos_of_isUnit hq421 (pow_four_add_sq_add_one_pos q))))
 
-/-- Symmetric quantum integer `[2]_q = q + q⁻¹`. -/
-def qInt2 (q : R) : R := q + q⁻¹
-
-/-- Symmetric quantum integer `[3]_q = q^2 + 1 + q^{-2}`. -/
-def qInt3 (q : R) : R := q ^ 2 + 1 + q⁻¹ ^ 2
-
-/-- For all `q > 0`, the symmetric quantum integers `[2]_q` and `[3]_q` are strictly positive. -/
-theorem qInt2_pos_of_pos (q : R) (hq : 0 < q) : 0 < qInt2 q := by
-  unfold qInt2
-  positivity
-
-/-- For all `q > 0`, `[3]_q = q^2 + 1 + q^{-2} > 0`. -/
-theorem qInt3_pos_of_pos (q : R) (hq : 0 < q) : 0 < qInt3 q := by
-  unfold qInt3
-  positivity
-
-/-- **Quantum-Integer Reciprocal Form of `dMod111`**:
-For every `q ≠ 0`, the GPMT modified quantum dimension of the killed `(1^3)` sector
-equals `-1 / ([2]_q [3]_q)`. Thus `-dMod111 q = 1 / ([2]_q [3]_q) > 0` is the positive
-reciprocal of the symmetric quantum-integer product `[2]_q [3]_q`, while the minus sign
-comes strictly from the orientation of the simple zero `(z - z_D)` relative to `(z - q)`. -/
-theorem dMod111_eq_neg_inv_qInt2_mul_qInt3 (q : R) (hq : q ≠ 0) :
-    dMod111 q = -1 / (qInt2 q * qInt3 q) := by
-  have hq2 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
-  have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt (pow_four_add_sq_add_one_pos q)
-  unfold dMod111 qInt2 qInt3
-  simp only [Ring.inverse_eq_inv']
-  have e := mul_inv_cancel₀ hq
-  have hfac2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
-    rw [div_eq_mul_inv]; linear_combination (-q) * e
-  have hfac3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by
-    rw [div_eq_mul_inv]; linear_combination (-(q ^ 2 + 1) * (q * q⁻¹ + 1)) * e
-  rw [hfac2, hfac3, div_mul_div_comm, div_div_eq_mul_div, div_eq_mul_inv, mul_inv]
-  ring
-
-end GPMTModifiedDimensionSign
+end GPMTModifiedDimensionSignR
 
 /-! ## Section 2: GPMT-Weighted `≥ 3`-Row Cumulants & Sign-Window Inversion -/
 
@@ -252,45 +215,36 @@ theorem simplex_gpmt_cumulants_real (q : ℝ) :
 
 end GPMTWeightedThreeRowCumulants
 
-/-! ## Section 2b: Signs of the GPMT-weighted cumulants over ordered fields -/
 
-section GPMTWeightedThreeRowCumulantSigns
+/-! ## Section 2b: Signs of the GPMT-weighted cumulants over ordered rings -/
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+section GPMTWeightedThreeRowCumulantSignsR
 
-/-- **GPMT 3-Row Cumulant Sign-Window Inversion Theorem**:
-For all `q > 0`, weighting the killed `≥ 3`-row stratum by its canonical GPMT modified
-quantum dimension `dMod111 q` preserves the exact 2-body deuteron zero (`mu2GPMT q = 0`)
-and **inverts** the unweighted `(-, +)` sign pattern (`forward_sign_window_opposite`)
-into the physical `(+, -)` nuclear binding sign window:
-`0 < mu3GPMT q` (3-body attraction) and `mu4GPMT q < 0` (4-body saturation), with
-`mu4GPMT q = -2 * mu3GPMT q`. -/
-theorem gpmt_threeRow_cumulant_signs
-    (q : R) (hq : 0 < q) :
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- Ring form of `gpmt_threeRow_cumulant_signs` (units `q^2 + 1`, `q^4 + q^2 + 1`). -/
+theorem gpmt_threeRow_cumulant_signsR
+    (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1)) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     mu2GPMT q = 0 ∧
     (0 < mu3GPMT q ∧ mu4GPMT q < 0) ∧
     mu4GPMT q = -2 * mu3GPMT q := by
   rcases muGPMT_closed_forms q with ⟨h2, h3, h4⟩
-  have hd : dMod111 q < 0 := dMod111_neg_of_pos q hq
+  have hd : dMod111 q < 0 := dMod111_neg_of_posR q hq hq2 hq421
   refine ⟨h2, ⟨?_, ?_⟩, ?_⟩
   · linarith
   · linarith
   · linarith
 
-/-- Concrete values and strict positivity of the GPMT-renormalized extensive cluster
-binding at `A = 2, 3, 4` for all `q > 0`:
-* `BextGPMT q 2 = 0` (deuteron carries zero `≥ 3`-row cluster content),
-* `BextGPMT q 3 = -dMod111 q > 0` (`A = 3` triton/helium-3 core is strictly attractive),
-* `BextGPMT q 4 = -6 * dMod111 q = 6 * BextGPMT q 3 > 0` (`A = 4` alpha-particle core). -/
-theorem BextGPMT_values_and_pos
-    (q : R) (hq : 0 < q) :
+/-- Ring form of `BextGPMT_values_and_pos` (units `q^2 + 1`, `q^4 + q^2 + 1`). -/
+theorem BextGPMT_values_and_posR
+    (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1)) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     BextGPMT q 2 = 0 ∧
     BextGPMT q 3 = -dMod111 q ∧
     BextGPMT q 4 = -6 * dMod111 q ∧
     0 < BextGPMT q 3 ∧
     0 < BextGPMT q 4 ∧
     BextGPMT q 4 = 6 * BextGPMT q 3 := by
-  have hd : dMod111 q < 0 := dMod111_neg_of_pos q hq
+  have hd : dMod111 q < 0 := dMod111_neg_of_posR q hq hq2 hq421
   have h2 : BextGPMT q 2 = 0 := by
     rw [BextGPMT_eq_dMod111_mul_Bext, Bext_two]
     simp
@@ -304,7 +258,107 @@ theorem BextGPMT_values_and_pos
     ring
   refine ⟨h2, h3, h4, by linarith, by linarith, by linarith⟩
 
-end GPMTWeightedThreeRowCumulantSigns
+end GPMTWeightedThreeRowCumulantSignsR
+
+/-! ## Section 4: Ordered-field forms: quantum-integer identity of `dMod111` and sign corollaries -/
+
+section GPMTModifiedDimensionSign
+
+variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- **Root Ordering Theorem (`z_D < q` for all `q > 0`)**:
+The Convention-D Markov root `z_D = q^3 / (q^2 + 1)` lies strictly below the
+symmetric `(3)` Markov root `z = q` for all `q > 0`, with exact gap
+`zD q - q = -q / (q^2 + 1) < 0`. This root ordering is the structural origin
+of the negative sign of the GPMT modified quantum dimension `d_D(S^{(1^3)})`. -/
+theorem zD_sub_self_eq (q : R) :
+    zD q - q = -q / (q ^ 2 + 1) := by
+  have hq2 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
+  unfold zD
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
+  rw [div_sub' hq2]
+  ring
+
+/-- For all `q > 0`, `zD q - q < 0` (`zD q < q`). -/
+theorem zD_sub_self_neg_of_pos (q : R) (hq : 0 < q) :
+    zD q - q < 0 :=
+  zD_sub_self_neg_of_posR q hq (isUnit_iff_ne_zero.mpr (sq_add_one_pos q).ne')
+
+/-- **Strict Negativity of the GPMT Modified Quantum Dimension `d_D(S^{(1^3)})`**:
+For every `q > 0` in a linear ordered field `R`,
+`dMod111 q = -q^3 / ((q^2 + 1)(q^4 + q^2 + 1)) < 0`. -/
+theorem dMod111_neg_of_pos (q : R) (hq : 0 < q) :
+    dMod111 q < 0 :=
+  dMod111_neg_of_posR q hq (isUnit_iff_ne_zero.mpr (sq_add_one_pos q).ne')
+    (isUnit_iff_ne_zero.mpr (pow_four_add_sq_add_one_pos q).ne')
+
+/-- Symmetric quantum integer `[2]_q = q + q⁻¹`. -/
+def qInt2 (q : R) : R := q + q⁻¹
+
+/-- Symmetric quantum integer `[3]_q = q^2 + 1 + q^{-2}`. -/
+def qInt3 (q : R) : R := q ^ 2 + 1 + q⁻¹ ^ 2
+
+/-- For all `q > 0`, the symmetric quantum integers `[2]_q` and `[3]_q` are strictly positive. -/
+theorem qInt2_pos_of_pos (q : R) (hq : 0 < q) : 0 < qInt2 q := by
+  unfold qInt2
+  positivity
+
+/-- For all `q > 0`, `[3]_q = q^2 + 1 + q^{-2} > 0`. -/
+theorem qInt3_pos_of_pos (q : R) (hq : 0 < q) : 0 < qInt3 q := by
+  unfold qInt3
+  positivity
+
+/-- **Quantum-Integer Reciprocal Form of `dMod111`**:
+For every `q ≠ 0`, the GPMT modified quantum dimension of the killed `(1^3)` sector
+equals `-1 / ([2]_q [3]_q)`. Thus `-dMod111 q = 1 / ([2]_q [3]_q) > 0` is the positive
+reciprocal of the symmetric quantum-integer product `[2]_q [3]_q`, while the minus sign
+comes strictly from the orientation of the simple zero `(z - z_D)` relative to `(z - q)`. -/
+theorem dMod111_eq_neg_inv_qInt2_mul_qInt3 (q : R) (hq : q ≠ 0) :
+    dMod111 q = -1 / (qInt2 q * qInt3 q) := by
+  have hq2 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
+  have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt (pow_four_add_sq_add_one_pos q)
+  unfold dMod111 qInt2 qInt3
+  simp only [Ring.inverse_eq_inv']
+  have e := mul_inv_cancel₀ hq
+  have hfac2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [div_eq_mul_inv]; linear_combination (-q) * e
+  have hfac3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by
+    rw [div_eq_mul_inv]; linear_combination (-(q ^ 2 + 1) * (q * q⁻¹ + 1)) * e
+  rw [hfac2, hfac3, div_mul_div_comm, div_div_eq_mul_div, div_eq_mul_inv, mul_inv]
+  ring
+
+/-- **GPMT 3-Row Cumulant Sign-Window Inversion Theorem**:
+For all `q > 0`, weighting the killed `≥ 3`-row stratum by its canonical GPMT modified
+quantum dimension `dMod111 q` preserves the exact 2-body deuteron zero (`mu2GPMT q = 0`)
+and **inverts** the unweighted `(-, +)` sign pattern (`forward_sign_window_opposite`)
+into the physical `(+, -)` nuclear binding sign window:
+`0 < mu3GPMT q` (3-body attraction) and `mu4GPMT q < 0` (4-body saturation), with
+`mu4GPMT q = -2 * mu3GPMT q`. -/
+theorem gpmt_threeRow_cumulant_signs
+    (q : R) (hq : 0 < q) :
+    mu2GPMT q = 0 ∧
+    (0 < mu3GPMT q ∧ mu4GPMT q < 0) ∧
+    mu4GPMT q = -2 * mu3GPMT q :=
+  gpmt_threeRow_cumulant_signsR q hq (isUnit_iff_ne_zero.mpr (sq_add_one_pos q).ne')
+    (isUnit_iff_ne_zero.mpr (pow_four_add_sq_add_one_pos q).ne')
+
+/-- Concrete values and strict positivity of the GPMT-renormalized extensive cluster
+binding at `A = 2, 3, 4` for all `q > 0`:
+* `BextGPMT q 2 = 0` (deuteron carries zero `≥ 3`-row cluster content),
+* `BextGPMT q 3 = -dMod111 q > 0` (`A = 3` triton/helium-3 core is strictly attractive),
+* `BextGPMT q 4 = -6 * dMod111 q = 6 * BextGPMT q 3 > 0` (`A = 4` alpha-particle core). -/
+theorem BextGPMT_values_and_pos
+    (q : R) (hq : 0 < q) :
+    BextGPMT q 2 = 0 ∧
+    BextGPMT q 3 = -dMod111 q ∧
+    BextGPMT q 4 = -6 * dMod111 q ∧
+    0 < BextGPMT q 3 ∧
+    0 < BextGPMT q 4 ∧
+    BextGPMT q 4 = 6 * BextGPMT q 3 :=
+  BextGPMT_values_and_posR q hq (isUnit_iff_ne_zero.mpr (sq_add_one_pos q).ne')
+    (isUnit_iff_ne_zero.mpr (pow_four_add_sq_add_one_pos q).ne')
+
+end GPMTModifiedDimensionSign
 
 /-! ## Section 3: Two-Term `A = 3` Mirror Binding Theorem (`³H` vs `³He`) -/
 

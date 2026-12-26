@@ -14,7 +14,11 @@
   "kind": "proposition",
   "title": "No object-level gate separates the colour triple from the flavour triple",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-su2-level-four-conformal-embedding"
+    "papers/quantum-observable-universe/blocks/prop-su2-level-four-conformal-embedding",
+    "papers/quantum-observable-universe/blocks/prop-su2-level-four-local-modules"
+  ],
+  "cites": [
+    "references/gunaydin-gursey1973"
   ],
   "tags": [
     "eightfold-way",
@@ -22,7 +26,7 @@
     "flavour",
     "discriminator"
   ],
-  "leanRef": "qou:QOU.Eightfold.FlavourColourDiscriminator.no_object_gate_separates",
+  "leanRef": "qou:QOU.Eightfold.FlavourColourDiscriminator.flavour_colour_object_gates_blind",
   "text": "flavour-colour-object-gates-blind.md",
   "provenance": "authored"
 }

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/matrix-coefficient-coproducts",
+    "path": "folio/quantum-observable-universe/braids-and-knots/matrix-coefficient-coproducts"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "87c8d3bd2377",
+          "ts": "5f1287976710"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:13:48.765339Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Mathematics checked against QOU/LiftingDescent/MatrixCoefficientCoproducts.lean (OqSU2Rel relations match the md's seven relations; IsMatrixCoproduct.unique in MathlibExt/MatrixCoefficientBialgebra.lean:159 is the general uniqueness; three cases oqSU2_coprod_unique, sweedler_comul_unique + sweedler_isMatrixCounit, addComul_unique). Proof explains uniqueness and the entry-by-entry checks. But lean.ref names only oqSU2_coprod_unique (case 1); the general uniqueness claim and cases 2-3 are not stated by the referenced declaration. Needs a bundle theorem. Compiled exit 0; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

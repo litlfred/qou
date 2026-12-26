@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lambda-sigma-diquark-commutant-and-borromean-ratio",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lambda-sigma-diquark-commutant-and-borromean-ratio",
+  "kind": "proposition",
+  "title": "The diquark projectors span the commutant of σ₁, and the Borromean splitting is a fixed multiple of the one-crossing splitting",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/prf-baryon-octet-decomposition"
+  ],
+  "cites": [
+    "references/jimbo1986"
+  ],
+  "tags": [
+    "eightfold-way",
+    "baryon",
+    "hecke-algebra",
+    "lambda-sigma"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis.commutant_h2_iff_unique_diquark_projector_comb",
+  "text": "lambda-sigma-diquark-commutant-and-borromean-ratio.md",
+  "provenance": "authored"
+}

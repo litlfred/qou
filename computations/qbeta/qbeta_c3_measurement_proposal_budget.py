@@ -9,25 +9,36 @@ c_3 claim is gated by one experimental number, amplified by one factor:
     c_3 = (Q_beta^exp / Q_N2(q) - 1) / u(q)^3
     =>  dc_3/dQ_beta = 1 / (Q_N2 u^3)  ~  2.07e6 per MeV
 
-so sigma(c_3) = sigma(Q_beta) * 2.07e6. At the present sigma(Q_beta) = 0.61 eV
-that is +/-1.262 against |c_3| ~ 2.02 — a 62%-uncertain target, which is why the
-"agrees to 0.48%" headline was worth 0.03 sigma.
+so sigma(c_3) = sigma(Q_beta) * 2.07e6. At the present CODATA-2022
+sigma(Q_beta) = 0.38 eV that is +/-0.786 against |c_3| ~ 1.76 — a 45%-uncertain
+target. The assertion `sigma_c3_exceeds_half_of_abs_c3` is therefore now FALSE,
+and the witness records that failure (it is in the failed-assertion baseline).
+
+Dated note (2026-12-25, bean qou-gq09, owner card "Record false, fix stale
+prose"): this probe was written on 2026-08-24 against the AME-2020 direct value
+Q_beta = 0.78233341(61) MeV, when sigma(c_3) was +/-1.262 against |c_3| ~ 2.02
+(62 %, so ">1/2" held). The CAL-2 proxy Q_beta moved to CODATA 2022,
+0.78233355931(38) MeV (#8572, owner rulings 2026-11-20 and 2026-12-22), and the
+numbers below now follow it. The assertion is kept as written, not loosened.
 
 THIS PROBE ANSWERS "WHICH MEASUREMENT, AND BY HOW MUCH". Two things make the ask
 concrete rather than a bare factor:
 
   1. **Q_beta is reachable two ways**, and the corpus carries both. The direct
-     CAL-3 value has sigma = 0.61 eV; the mass-difference route
+     CAL-3 value has sigma = 0.38 eV (CODATA 2022); the mass-difference route
      Q_beta = m_n - m_p - m_e gives sqrt(s_n^2 + s_p^2 + s_e^2) = 0.561 eV from
      the committed CODATA-2022 validation masses.
 
-     **DO NOT read that as a free 9% improvement.** The quadrature sum assumes
+     Since the CODATA-2022 update the direct route is the smaller of the two,
+     so the caveat below matters only for orientation. (On the 2026-08-24
+     AME-2020 sigma of 0.61 eV it read: **DO NOT read that as a free 9%
+     improvement.**) The quadrature sum assumes
      the three inputs are INDEPENDENT, and they are not: AME2020 is a global
      least-squares adjustment in which m_n, m_p and the neutron Q-value are
      correlated outputs of the same fit. Without the covariance — which this
      repository does not carry — the mass-difference sigma is a LOWER BOUND, not
      a measurement of the route's true precision. All factors below are therefore
-     quoted against the DIRECT sigma = 0.61 eV, which needs no covariance to be
+     quoted against the DIRECT sigma = 0.38 eV, which needs no covariance to be
      meaningful. The mass-difference number is reported for orientation only.
 
   2. **The variance budget is lopsided.** sigma(m_n) = 0.48 eV against
@@ -206,8 +217,12 @@ def main() -> int:
         print(f"  {label:<34}{mp.nstr(need * MEV_TO_EV, 4):>8} eV "
               f"{mp.nstr(f_d, 4):>7}x {mp.nstr(f_n, 4):>7}x {mp.nstr(f_p, 4):>7}x")
     print(f"\n  sigma(m_p) = {mp.nstr(s_p * MEV_TO_EV, 4)} eV exceeds every target,")
-    print("  so: DIRECT route = one measurement improved ~26x;")
-    print("      MASS-DIFF route = two measurements improved ~20x and ~12x.")
+    _fd = max(mp.mpf(pm["factor_direct_Qbeta"]) for pm in per_meas)
+    _fn = max(mp.mpf(pm["factor_m_n"]) for pm in per_meas)
+    _fp = max(mp.mpf(pm["factor_m_p"]) for pm in per_meas)
+    print(f"  so: DIRECT route = one measurement improved ~{int(mp.nint(_fd))}x;")
+    print(f"      MASS-DIFF route = two measurements improved ~{int(mp.nint(_fn))}x"
+          f" and ~{int(mp.nint(_fp))}x.")
     print("  Which is the cheaper programme is a domain question, not one this")
     print("  repository can answer — but the choice is now stated in the form an")
     print("  experimentalist works in.")
@@ -250,8 +265,10 @@ def main() -> int:
         "description": (
             "Option D: the c_3 front's deliverable as a measurement budget. Every c_3 "
             "claim is gated by sigma(Q_beta) amplified by dc_3/dQ_beta = 1/(Q_N2 u^3) "
-            "~ 2.07e6 per MeV, giving sigma(c_3) = +/-1.26 against |c_3| ~ 2.02 — a "
-            "62%-uncertain target. Makes the ask concrete two ways: (1) Q_beta is "
+            "~ 2.07e6 per MeV, giving sigma(c_3) = +/-0.79 against |c_3| ~ 1.76 — a "
+            "45%-uncertain target on the CODATA-2022 Q_beta (it was +/-1.26 against "
+            "~2.02, 62 %, on the AME-2020 value used when this probe was written on "
+            "2026-08-24; the '>1/2' assertion is now recorded false). Makes the ask concrete two ways: (1) Q_beta is "
             "reachable both directly (CAL-3) and as m_n - m_p - m_e, and this probe "
             "computes both sigmas from committed values so the cheaper route is "
             "visible; (2) the mass-difference variance is dominated by the NEUTRON "

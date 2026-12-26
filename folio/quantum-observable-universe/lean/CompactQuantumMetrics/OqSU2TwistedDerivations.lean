@@ -126,8 +126,7 @@ theorem twistedDerivation_offDiag_forces (φ : OqSU2 K q →ₗ[K] K)
   apply Units.ext
   have hq0 : (q : K) ≠ 0 := q.ne_zero
   simp only [Units.val_inv_eq_inv_val]
-  field_simp
-  linear_combination -hqu
+  linear_combination (-((q : K))⁻¹) * hqu - (u : K) * mul_inv_cancel₀ hq0
 
 /-- **Haar is fixed by its modular automorphism**, `h ∘ σ = h`, for `q² ≠ 1`. -/
 theorem haarState_modularAut (hq : (q : K) ^ 2 ≠ 1) (x : OqSU2 K q) :
@@ -237,8 +236,7 @@ theorem twistedDerivation_cartan_unique (hpiv : u ≠ q⁻¹) (h1 : (u : K) ≠ 
     apply Units.ext
     have hq0 : (q : K) ≠ 0 := q.ne_zero
     simp only [Units.val_inv_eq_inv_val]
-    field_simp
-    linear_combination -h
+    linear_combination (-((q : K))⁻¹) * h - (u : K) * mul_inv_cancel₀ hq0
   have hb0 : φ (β q) = 0 := (mul_eq_zero.mp hb).resolve_left hqu
   have hg0 : φ (γ q) = 0 := (mul_eq_zero.mp hg).resolve_left hqu
   have h1' : (1 - (u : K)) ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
@@ -248,15 +246,15 @@ theorem twistedDerivation_cartan_unique (hpiv : u ≠ q⁻¹) (h1 : (u : K) ≠ 
     simp only [LinearMap.smul_apply, LinearMap.sub_apply, AlgHom.toLinearMap_apply, map_mul,
       smul_eq_mul]
     ring
-  · simp [counit, diagCharAlgHom]; field_simp
+  · simp [counit, diagCharAlgHom]; rw [div_mul_cancel₀ _ h1']
   · simp [counit, diagCharAlgHom, hb0]
   · simp [counit, diagCharAlgHom, hg0]
   · rw [hd]
     simp only [LinearMap.smul_apply, LinearMap.sub_apply, AlgHom.toLinearMap_apply,
       smul_eq_mul, counit, diagCharAlgHom, liftQuadruple_delta, Units.val_one,
       Units.val_inv_eq_inv_val]
-    field_simp
-    ring
+    linear_combination (φ (α q) * (u : K)⁻¹) * mul_inv_cancel₀ h1'
+      + (φ (α q) * (1 - (u : K))⁻¹) * mul_inv_cancel₀ hu0
 
 end cartanField
 

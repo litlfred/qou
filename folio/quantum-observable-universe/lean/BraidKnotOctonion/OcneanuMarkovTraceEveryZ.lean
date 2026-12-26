@@ -177,8 +177,25 @@ theorem ocneanuCell_wenzlZ (q : K) (hq : q ≠ 0) {r : ℕ} (hB : levelBracket r
     rw [hz, hz', div_zero, div_zero, zero_div]
   · have hz' : (1 : K) - q ^ (2 * h) ≠ 0 := fun e => hz (by linear_combination -e)
     unfold wenzlZ
-    field_simp
-    linear_combination q ^ (2 * i) * q * (1 - q ^ (2 * h)) * hlev
+    have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+    have eL : levelBracket r (q ^ 2) * (levelBracket r (q ^ 2))⁻¹ = 1 := mul_inv_cancel₀ hB
+    have ea : q ^ (2 * i) * (q ^ (2 * i))⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hq)
+    have ez : (q ^ (2 * h) - 1) * (q ^ (2 * h) - 1)⁻¹ = 1 := mul_inv_cancel₀ hz
+    have ey : (1 - q ^ (2 * h)) * (1 - q ^ (2 * h))⁻¹ = 1 := mul_inv_cancel₀ hz'
+    simp only [div_eq_mul_inv, mul_inv, ← pow_mul] at hlev ⊢
+    rw [pow_succ q (2 * j), show q ^ (2 * (r + j)) = q ^ (2 * r) * q ^ (2 * j) by ring]
+    generalize (q ^ (2 * i))⁻¹ = ia at ea ⊢
+    generalize (q ^ (2 * h) - 1)⁻¹ = iz at ez ⊢
+    generalize (1 - q ^ (2 * h))⁻¹ = iy at ey ⊢
+    generalize (levelBracket r (q ^ 2))⁻¹ = iL at eL ⊢
+    generalize q⁻¹ = v at ev ⊢
+    generalize q ^ (2 * i) = a at ea ⊢
+    generalize q ^ (2 * j) = b
+    generalize q ^ (2 * r) = c at hlev ⊢
+    generalize q ^ (2 * h) = H at ez ey ⊢
+    generalize levelBracket r (q ^ 2) = L at eL hlev ⊢
+    linear_combination (-a*b*iL*ia*iy + a*iL*iz*q*v - b*iL*iz*q*v) * hlev
+      + (-L*a*b*iL*ia*iy*q^2 + L*a*b*iL*ia*iy - a*b*iL*ia*iy + a*iL*iy - a*iz*q^2 + a*iz) * ev + (-a*iz*q^3*v + a*iz*q*v) * eL + (-L*b*iL*iz*q^3*v + L*b*iL*iz*q*v + a*iL*iy*q*v + a*iL*iz*q*v - b*iL*iz*q*v) * ea + (-L*a*b*iL*ia*iy*q^3*v + L*a*b*iL*ia*iy*q*v + a^2*iL*ia*iy*q*v - a*b*iL*ia*iy*q*v) * ez + (-L*a*b*iL*ia*iz*q^3*v + L*a*b*iL*ia*iz*q*v + a^2*iL*ia*iz*q*v - a*b*iL*ia*iz*q*v) * ey
 
 /-- **The bridge, off convention D.** At `z = z_r` the Ocneanu weight is the level-`r` Wenzl
 weight, for every Young diagram. The case `r = 2` is `wenzlWeight_two_eq_ocneanuWeight`. -/
