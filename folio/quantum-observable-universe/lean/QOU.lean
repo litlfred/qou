@@ -2500,6 +2500,7 @@ import QOU.Core.IdempotentFunctionalCalculus
 import QOU.Core.QPochhammerPartialFractions
 import QOU.Core.ToddAhatHalfDensity
 import QOU.Core.KenyonDiracLaplacian
+import QOU.Core.IdealizerNoetherLadder
 import QOU.Core.HermFormBoundary
 import QOU.Core.HiggsVacuumResidual
 import QOU.Core.HomogeneousLawvereEudoxusSurreal
