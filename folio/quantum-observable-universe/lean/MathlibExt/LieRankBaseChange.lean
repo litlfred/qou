@@ -49,8 +49,7 @@ theorem natTrailingDegree_map_of_injective {S T : Type*} [Semiring S] [Semiring 
 /-- **The rank of a Lie algebra is unchanged by an injective base change.** -/
 theorem rank_baseChange [Nontrivial R] [Nontrivial A] (hinj : Function.Injective (algebraMap R A)) :
     rank A (A ⊗[R] L) = rank R L := by
-  classical
-  let b := Module.Free.chooseBasis R L
+  let b := Module.finBasis R L
   rw [rank_eq_natTrailingDegree (b := Algebra.TensorProduct.basis A b),
     rank_eq_natTrailingDegree (b := b), ← ad_baseChange_eq,
     LinearMap.polyCharpoly_baseChange]
