@@ -54,17 +54,15 @@ noncomputable section
 
 namespace QOU.QuarkState.QBetaLabelBDecayChannel
 
-open Matrix QOU.QuarkState.FlavourDoubletFour QOU.QuarkState.FlavourRoundTrip
+set_option linter.unusedSimpArgs false
 
-/-- Entrywise check of a `3 × 3` matrix identity: `grind` closes each entry. -/
-local macro "mat3" : tactic =>
-  `(tactic| ((try simp only [Matrix.mul_fin_three, Matrix.one_fin_three, Matrix.smul_of,
-      Matrix.smul_vec3, Matrix.of_sub_of, Matrix.of_add_of]) <;> ext i j <;>
-    fin_cases i <;> fin_cases j <;> (try simp) <;> grind))
+open QOU.QuarkState.FlavourDoubletFour QOU.QuarkState.FlavourRoundTrip
 
 /-! ## O2: the weak vertex at site 3 -/
 
 section Weak
+
+open QOU.QuarkState.FlavourDoubletFour.KernelKit
 
 variable {K : Type*} [CommRing K]
 variable {q : K} (hq : IsUnit q) (hn : IsUnit (q ^ 2 + 1)) (hD : IsUnit (q ^ 4 + q ^ 2 + 1))
@@ -72,15 +70,15 @@ include hq hn hD
 
 /-- The weak vertex of `σ₃` is diagonal: `diag(q⁻¹, −q⁻¹, q⁻¹)`. -/
 theorem weakAt_s3 :
-    weakAt q (s3 q) = !![Ring.inverse q, 0, 0; 0, -Ring.inverse q, 0; 0, 0, Ring.inverse q] := by
+    weakAt q (s3 q) = kop ![![Ring.inverse q, 0, 0], ![0, -Ring.inverse q, 0], ![0, 0, Ring.inverse q]] := by
   have e := Ring.mul_inverse_cancel q hq
   have h2 : IsUnit (q + Ring.inverse q) := by
     rw [show q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q by linear_combination -q * e]
     exact hn.mul hq.ringInverse
   have eS := Ring.mul_inverse_cancel _ h2
   unfold weakAt letterPL s3
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp <;> grind
+  refine ext_ent fun i j => ?_
+  fin_cases i <;> fin_cases j <;> simp [ent_mul, ent_kop, ent_add, ent_sub, ent_smul, ent_neg, ent_one, ent_zero] <;> grind
 
 /-- The label-B round trip through the weak vertex of `σ₃` is `4(q⁴+1)/(q⁴+q²+1)²`. -/
 theorem roundTrip_B_weak :
@@ -90,7 +88,7 @@ theorem roundTrip_B_weak :
   have e := Ring.mul_inverse_cancel q hq
   have en := Ring.mul_inverse_cancel _ hn
   unfold roundTrip Ja Jb
-  simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [trace_fin_three, ent_mul, ent_kop, ent_add, ent_sub, ent_smul, ent_neg, ent_one, ent_zero, Fin.sum_univ_three]
   grind
 
 /-- It is the bare-letter value times `(2/(q²+1))²`. -/
@@ -110,6 +108,15 @@ section Block
 /-! The block lives on `NeutronFourStrand`, whose letters are defined over a field. -/
 
 variable {K : Type*} [Field K]
+
+open Matrix
+
+/-- Entrywise check of a `3 × 3` matrix identity: `grind` closes each entry. -/
+local macro "mat3" : tactic =>
+  `(tactic| ((try simp only [Matrix.mul_fin_three, Matrix.one_fin_three, Matrix.smul_of,
+      Matrix.smul_vec3, Matrix.of_sub_of, Matrix.of_add_of]) <;> ext i j <;>
+    fin_cases i <;> fin_cases j <;> (try simp) <;> grind))
+
 
 open QOU.MassTheory QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 
