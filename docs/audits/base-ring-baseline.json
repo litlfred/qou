@@ -900,7 +900,7 @@
    "field-class": 1
   },
   "QOU/Confinement/ConePointChiralityBit.lean": {
-   "field-class": 4
+   "field-class": 1
   },
   "QOU/Confinement/ConventionDLineWeights.lean": {
    "field-class": 1
@@ -917,7 +917,7 @@
    "field-tactic": 1
   },
   "QOU/Confinement/FlavourDoubletOnLeftLine.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Confinement/FlavourRoundTrip.lean": {
    "field-class": 1
@@ -961,7 +961,7 @@
    "field-class": 2
   },
   "QOU/Confinement/WeakChiralityRootLabel.lean": {
-   "field-class": 4
+   "field-class": 3
   },
   "QOU/Confinement/WeakScaleFactorisation.lean": {
    "field-class": 1
