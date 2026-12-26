@@ -1,0 +1,36 @@
+mass ratio from the rebuild 206.7682834; CODATA 2022 206.7682827; difference +6.5e-07
+rebuild criterion met: True
+theory at the model ratio 4463301849 Hz; missing +916 Hz = 9.1 sigma (53 Hz measured, 85 Hz theory)
+
+contribution                       Hz    change needed
+Fermi energy                  +4453838064.0   +2.06e-05 %
+muon anomaly                     +5192821.6   +0.0176 %
+Dirac, a^2                        +356201.0   +0.257 %
+radiative, one loop free         +5178761.9   +0.0177 %
+radiative, a(Za)                  -429036.2   -0.213 %
+radiative, a(Za)^2                 -32078.9   -2.85 %
+radiative, a(Za)^3                   -519.9   -176 %
+radiative, two loop                 -7514.1   -12.2 %
+radiative, three loop                 +66.0   +1.39e+03 %
+recoil, Za                        -800303.6   -0.114 %
+recoil, (Za)^2                      +9047.3   +10.1 %
+recoil, (Za)^3                       -180.7   -507 %
+radiative recoil, a^2               -3861.1   -23.7 %
+radiative recoil, a^3                +209.4   +437 %
+weak                                  -65.0   -1.41e+03 %
+hadronic                             +237.7   +385 %
+
+uncomputed or uncertain orders: size of coefficient 1 in Hz, coefficient needed
+  (Za)^3 m/M /pi, constant 40(10) in recoil                  2.664       +344
+  a^2(Za) m/M /pi, constant -40(10) in radiative recoil      2.664       +344
+  a^3 m/M /pi^3, constant 68.5                               0.270      +3392
+  (Za)^4 m/M                                                 0.061     +14990
+  a(Za)^3                                                   12.630        +72
+  a^2(Za)^2 /pi^2, constant 10(2.5)                          1.280       +716
+  a^3(Za) /pi^2                                              1.280       +716
+
+inputs: relative shift needed, and in units of the published error
+  alpha +1.03e-07  (641 x its 1.6e-10)
+  Rydberg +2.05e-07  (186496 x its 1.1e-12)
+  muon anomaly +2.05e-07 absolute  (500 x 4.1e-10)
+  measured frequency -916 Hz  (17 x 53 Hz)
