@@ -1,12 +1,13 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Order
 
 /-!
 # The Hecke crossing as a stochastic tick (route B* for `ν_q`, bean `qou-jvlg`)
@@ -18,135 +19,260 @@ Corpus convention: `σ² = (q − q⁻¹)σ + 1`. On a two-site exclusion bond, 
 stochastic normalisation `T = σ/q` hops right with probability `1` and left with
 probability `q⁻²` (Alcaraz–Rittenberg realisation; record only, not read).
 
-This file proves the pure algebra:
+This file proves the pure algebra, over any commutative ring `K`:
 
 * `sigma1_braid_one`, `sigma1_braid_two`: `σ₁σ₂σ₁ = σ₂σ₁σ₂` for `σ = q·T` in the
   one-particle and two-particle sectors of three sites (the zero- and
   three-particle sectors are scalar `q`).
 * `bond_quadratic`: the bond block of `σ = q·T` satisfies the corpus quadratic
   relation.
-* `bond_det_neg`: the bond block of `T` has determinant `−q⁻² < 0`. A `2×2`
-  stochastic matrix with negative determinant is not `exp(tG)` of any generator
-  (Kingman 1962; not formalised here), so `T` is an intrinsically discrete tick.
+* `bond_det_neg`: over an ordered ring the bond block of `T` has determinant
+  `−q⁻² < 0`. A `2×2` stochastic matrix with negative determinant is not `exp(tG)`
+  of any generator (Kingman 1962; not formalised here), so `T` is an intrinsically
+  discrete tick.
+* `exchangeStep`: the same step for sites whose states lie in any linearly ordered
+  set `Ω`, acting on functions of the state, with any `p ∈ K` in place of `q⁻²`.
+  `exchangeStep_quadratic`, `exchangeStep_braid`, `exchangeStep_add_swap` and
+  `exchangeStep_comp_monotone` are the Hecke relation, the braid relation on three
+  sites, the direction-independent part, and the projection along a monotone map
+  of states. `exchangeStep_eq_bondT` identifies the two-state case with `bondT`.
 * `gap_bgk_R2`, `gap_poisson_R1`: the transport numbers `tanh(ln q)/2` and
   `1/(q²+1)` differ from the targets `ℏ_q/2` and `1/(2q)` by
-  `±(q−1)²/(2q(q²+1))`, which is non-zero for `q ≠ 1`.
+  `±(q−1)²/(2q(q²+1))`, whenever `2`, `q` and `q²+1` are units. The gap is zero
+  only if `(q−1)² = 0` (`gap_eq_zero_iff`).
 
 Nothing here selects `ν_q = ℏ_q/2`; the gaps are reported as found (anti-fit).
 
-Base ring (§7c): the braid, quadratic and determinant identities hold over any
-field `K`; only the sign statements need an ordered field. No `ℝ`.
+Base ring (§7c): a commutative ring with the units named in each statement; only
+`bond_det_neg` needs an order.
 -/
 
 namespace QOU.FluidDynamics.HeckeStochasticTick
 
 open Matrix
 
-variable {K : Type*} [Field K] {q : K}
+variable {K : Type*} [CommRing K]
 
 /-- `σ₁ = q·T₁` on the one-particle sector of three sites (basis: particle at
 site 1, 2, 3; column = from, row = to). -/
-noncomputable def s1one (q : K) : Matrix (Fin 3) (Fin 3) K :=
-  !![0, q⁻¹, 0; q, q - q⁻¹, 0; 0, 0, q]
+def s1one (q : Kˣ) : Matrix (Fin 3) (Fin 3) K :=
+  !![0, ↑q⁻¹, 0; ↑q, q - ↑q⁻¹, 0; 0, 0, ↑q]
 
 /-- `σ₂ = q·T₂` on the one-particle sector. -/
-noncomputable def s2one (q : K) : Matrix (Fin 3) (Fin 3) K :=
-  !![q, 0, 0; 0, 0, q⁻¹; 0, q, q - q⁻¹]
+def s2one (q : Kˣ) : Matrix (Fin 3) (Fin 3) K :=
+  !![↑q, 0, 0; 0, 0, ↑q⁻¹; 0, ↑q, q - ↑q⁻¹]
 
 /-- `σ₁` on the two-particle sector (basis: hole at site 1, 2, 3). -/
-noncomputable def s1two (q : K) : Matrix (Fin 3) (Fin 3) K :=
-  !![q - q⁻¹, q, 0; q⁻¹, 0, 0; 0, 0, q]
+def s1two (q : Kˣ) : Matrix (Fin 3) (Fin 3) K :=
+  !![q - ↑q⁻¹, ↑q, 0; ↑q⁻¹, 0, 0; 0, 0, ↑q]
 
 /-- `σ₂` on the two-particle sector. -/
-noncomputable def s2two (q : K) : Matrix (Fin 3) (Fin 3) K :=
-  !![q, 0, 0; 0, q - q⁻¹, q; 0, q⁻¹, 0]
+def s2two (q : Kˣ) : Matrix (Fin 3) (Fin 3) K :=
+  !![↑q, 0, 0; 0, q - ↑q⁻¹, ↑q; 0, ↑q⁻¹, 0]
 
-theorem sigma1_braid_one (hq : q ≠ 0) :
+theorem sigma1_braid_one (q : Kˣ) :
     s1one q * s2one q * s1one q = s2one q * s1one q * s2one q := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [s1one, s2one, Matrix.mul_apply, Fin.sum_univ_succ] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
-      <;> ring1
+    simp [s1one, s2one, Matrix.mul_apply, Fin.sum_univ_succ] <;> ring1
 
-theorem sigma1_braid_two (hq : q ≠ 0) :
+theorem sigma1_braid_two (q : Kˣ) :
     s1two q * s2two q * s1two q = s2two q * s1two q * s2two q := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [s1two, s2two, Matrix.mul_apply, Fin.sum_univ_succ] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
-      <;> ring1
+    simp [s1two, s2two, Matrix.mul_apply, Fin.sum_univ_succ] <;> ring1
 
 /-- The stochastic bond block `T` (basis `10`, `01`; column = from). -/
-noncomputable def bondT (q : K) : Matrix (Fin 2) (Fin 2) K :=
-  !![0, q⁻¹ ^ 2; 1, 1 - q⁻¹ ^ 2]
+def bondT (q : Kˣ) : Matrix (Fin 2) (Fin 2) K :=
+  !![0, (↑q⁻¹ : K) ^ 2; 1, 1 - (↑q⁻¹ : K) ^ 2]
 
-theorem bondT_col_sums (q : K) :
+theorem bondT_col_sums (q : Kˣ) :
     (bondT q 0 0 + bondT q 1 0 = 1) ∧ (bondT q 0 1 + bondT q 1 1 = 1) := by
   simp [bondT]
 
 /-- `σ = q·T` on the bond block satisfies `σ² = (q − q⁻¹)σ + 1`. -/
-theorem bond_quadratic (hq : q ≠ 0) :
-    (q • bondT q) * (q • bondT q) = (q - q⁻¹) • (q • bondT q) + 1 := by
-  have e1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  have e2 : q ^ 2 * (q ^ 2)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero 2 hq)
+theorem bond_quadratic (q : Kˣ) :
+    ((q : K) • bondT q) * ((q : K) • bondT q) =
+      ((q : K) - ↑q⁻¹) • ((q : K) • bondT q) + 1 := by
+  have e : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have e2 : (q : K) ^ 2 * (↑q⁻¹ : K) ^ 2 = 1 := by rw [← mul_pow, e, one_pow]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [bondT, Matrix.mul_apply, Fin.sum_univ_succ]
+    simp only [bondT, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, Matrix.add_apply,
+      Matrix.one_apply, smul_eq_mul, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue,
+      if_true, zero_ne_one, one_ne_zero, if_false]
   · linear_combination e2
-  · linear_combination (q ^ 2)⁻¹ * e1 - (q ^ 2)⁻¹ * e2
-  · left; linear_combination (-q⁻¹) * e2 + q * (q ^ 2)⁻¹ * e1
-  · linear_combination (1 - (q ^ 2)⁻¹) * e1 + (q ^ 2)⁻¹ * e2
+  · linear_combination (↑q⁻¹ : K) ^ 2 * (e - e2)
+  · linear_combination e - e2
+  · linear_combination (1 - (↑q⁻¹ : K) ^ 2) * (e - e2) + e2
 
-theorem bond_det (q : K) : (bondT q).det = -(q⁻¹ ^ 2) := by
+theorem bond_det (q : Kˣ) : (bondT q).det = -((↑q⁻¹ : K) ^ 2) := by
   simp [bondT, Matrix.det_fin_two]
 
-section Ordered
+theorem bond_det_neg [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ) :
+    (bondT q).det < 0 := by
+  rw [bond_det q, neg_lt_zero]
+  exact sq_pos_of_ne_zero (q⁻¹).ne_zero
 
-variable [LinearOrder K] [IsStrictOrderedRing K]
+/-! ### Any linearly ordered set of states -/
 
-theorem bond_det_neg (hq : q ≠ 0) : (bondT q).det < 0 := by
-  rw [bond_det q]
-  have : 0 < q⁻¹ ^ 2 := by positivity
-  linarith
+section States
+
+variable {Ω Ω' : Type*} [LinearOrder Ω] [LinearOrder Ω']
+
+/-- One exchange step on two neighbouring sites with states in `Ω`, on functions of the
+state: `(T f)(a, b)` is the mean of `f` after one step from `(a, b)`. The two states are
+exchanged with weight `1` if the larger is on the left and with weight `p` if it is on the
+right; equal states stay. -/
+def exchangeStep (p : K) (f : Ω → Ω → K) (a b : Ω) : K :=
+  if b < a then f b a else if a < b then p * f b a + (1 - p) * f a b else f a b
+
+theorem exchangeStep_const (p c : K) :
+    exchangeStep p (fun _ _ : Ω => c) = fun _ _ => c := by
+  funext a b
+  simp only [exchangeStep]
+  split_ifs <;> ring
+
+/-- `T² = (1 − p)T + p`. -/
+theorem exchangeStep_sq (p : K) (f : Ω → Ω → K) (a b : Ω) :
+    exchangeStep p (exchangeStep p f) a b = (1 - p) * exchangeStep p f a b + p * f a b := by
+  rcases lt_trichotomy a b with h | rfl | h
+  · simp only [exchangeStep, h, h.not_gt, if_true, if_false]; ring
+  · simp only [exchangeStep, lt_irrefl, if_false]; ring
+  · simp only [exchangeStep, h, h.not_gt, if_true, if_false]; ring
+
+/-- `σ = q·T` with `p = q⁻²` satisfies `σ² = (q − q⁻¹)σ + 1`. -/
+theorem exchangeStep_quadratic (q : Kˣ) (f : Ω → Ω → K) (a b : Ω) :
+    (q : K) * exchangeStep ((↑q⁻¹ : K) ^ 2)
+        (fun c d => (q : K) * exchangeStep ((↑q⁻¹ : K) ^ 2) f c d) a b =
+      ((q : K) - ↑q⁻¹) * ((q : K) * exchangeStep ((↑q⁻¹ : K) ^ 2) f a b) + f a b := by
+  have e : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hl : exchangeStep ((↑q⁻¹ : K) ^ 2)
+      (fun c d => (q : K) * exchangeStep ((↑q⁻¹ : K) ^ 2) f c d) a b =
+      (q : K) * exchangeStep ((↑q⁻¹ : K) ^ 2) (exchangeStep ((↑q⁻¹ : K) ^ 2) f) a b := by
+    simp only [exchangeStep]
+    split_ifs <;> ring
+  rw [hl, exchangeStep_sq]
+  linear_combination (exchangeStep ((↑q⁻¹ : K) ^ 2) f a b * (1 - (q : K) * ↑q⁻¹ - 1) +
+    f a b * ((q : K) * ↑q⁻¹ + 1)) * e
+
+/-- The braid relation on three sites, for every `p` and every ordered set of states. -/
+theorem exchangeStep_braid (p : K) (f : Ω → Ω → Ω → K) (a b c : Ω) :
+    let T₁ : (Ω → Ω → Ω → K) → Ω → Ω → Ω → K :=
+      fun g a b c => exchangeStep p (fun x y => g x y c) a b
+    let T₂ : (Ω → Ω → Ω → K) → Ω → Ω → Ω → K := fun g a => exchangeStep p (g a)
+    T₁ (T₂ (T₁ f)) a b c = T₂ (T₁ (T₂ f)) a b c := by
+  intro T₁ T₂
+  simp only [T₁, T₂]
+  rcases lt_trichotomy a b with h | h | h <;> rcases lt_trichotomy b c with h' | h' | h' <;>
+    rcases lt_trichotomy a c with h'' | h'' | h'' <;>
+    first
+    | (exfalso; order)
+    | (try subst h
+       try subst h'
+       simp only [exchangeStep, *, lt_irrefl, not_lt_of_gt, if_true, if_false] <;> ring1)
+
+/-- The part of the step that does not see the direction: `T + P T P = (1 − p) + (1 + p) P`
+for the exchange `P` of the two sites. -/
+theorem exchangeStep_add_swap (p : K) (f : Ω → Ω → K) (a b : Ω) :
+    exchangeStep p f a b + exchangeStep p (fun x y => f y x) b a =
+      (1 - p) * f a b + (1 + p) * f b a := by
+  rcases lt_trichotomy a b with h | rfl | h
+  · simp only [exchangeStep, h, h.not_gt, if_true, if_false]; ring
+  · simp only [exchangeStep, lt_irrefl, if_false]; ring
+  · simp only [exchangeStep, h, h.not_gt, if_true, if_false]; ring
+
+/-- A monotone map of states carries the step to the step. The threshold maps
+`a ↦ 1` if `s ≤ a` and `a ↦ 0` otherwise are the case `Ω' = {0, 1}`. -/
+theorem exchangeStep_comp_monotone (p : K) {π : Ω → Ω'} (hπ : Monotone π) (f : Ω' → Ω' → K)
+    (a b : Ω) :
+    exchangeStep p (fun x y => f (π x) (π y)) a b = exchangeStep p f (π a) (π b) := by
+  rcases lt_trichotomy a b with h | rfl | h
+  · rcases (hπ h.le).lt_or_eq with h' | h'
+    · simp only [exchangeStep, h, h.not_gt, h', h'.not_gt, if_true, if_false]
+    · simp only [exchangeStep, h, h.not_gt, h', lt_irrefl, if_true, if_false]; ring
+  · simp only [exchangeStep, lt_irrefl, if_false]
+  · rcases (hπ h.le).lt_or_eq with h' | h'
+    · simp only [exchangeStep, h, h', if_true]
+    · simp only [exchangeStep, h, h', lt_irrefl, if_true, if_false]
+
+/-- The threshold map at `s` is monotone. -/
+theorem threshold_monotone (s : Ω) :
+    Monotone (fun a : Ω => if s ≤ a then (1 : Fin 2) else 0) := by
+  intro a b h
+  by_cases ha : s ≤ a
+  · simp only [ha, ha.trans h, if_true, le_refl]
+  · simp only [ha, if_false, Fin.zero_le]
+
+/-- With the two states `0` (empty) and `1` (one particle), the step on the two states with
+one particle is the bond block: column `0` starts with the particle on the left. -/
+theorem exchangeStep_eq_bondT (q : Kˣ) (f : Fin 2 → Fin 2 → K) :
+    exchangeStep ((↑q⁻¹ : K) ^ 2) f 1 0 = bondT q 0 0 * f 1 0 + bondT q 1 0 * f 0 1 ∧
+      exchangeStep ((↑q⁻¹ : K) ^ 2) f 0 1 = bondT q 0 1 * f 1 0 + bondT q 1 1 * f 0 1 := by
+  simp [exchangeStep, bondT]
+
+end States
+
+/-! ### The gap to the target value -/
 
 /-- R2 under the lattice-BGK reading: relaxation factor `λ = −q⁻²`,
 `1/(1−λ) − ½ = (q²−1)/(2(q²+1))`. -/
-theorem bgk_R2 (hq : q ≠ 0) :
-    1 / (1 - (-(q⁻¹ ^ 2))) - 1 / 2 = (q ^ 2 - 1) / (2 * (q ^ 2 + 1)) := by
-  have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
-  have e : (1 : K) - -(q⁻¹ ^ 2) = (q ^ 2 + 1) / q ^ 2 := by
-    rw [eq_div_iff (pow_ne_zero 2 hq)]; linear_combination (q * q⁻¹ + 1) * mul_inv_cancel₀ hq
-  rw [e, one_div_div, div_sub_div _ _ h1 h2,
-    div_eq_div_iff (mul_ne_zero h1 h2) (mul_ne_zero h2 h1)]
-  ring
+theorem bgk_R2 (q : Kˣ) (h2 : IsUnit (2 : K)) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
+    Ring.inverse (1 - (-((↑q⁻¹ : K) ^ 2))) - Ring.inverse 2 =
+      ((q : K) ^ 2 - 1) * Ring.inverse (2 * ((q : K) ^ 2 + 1)) := by
+  obtain ⟨t, ht⟩ := h2
+  obtain ⟨u, hu⟩ := h1
+  have e : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hv : (1 : K) - -((↑q⁻¹ : K) ^ 2) = ↑(u * q⁻¹ ^ 2) := by
+    rw [Units.val_mul, hu, Units.val_pow_eq_pow_val]
+    linear_combination (-(q : K) * ↑q⁻¹ - 1) * e
+  have ht' : (2 : K) * ↑t⁻¹ = 1 := by rw [← ht, Units.mul_inv]
+  have hu' : ((q : K) ^ 2 + 1) * ↑u⁻¹ = 1 := by rw [← hu, Units.mul_inv]
+  rw [hv, ← hu, ← ht, ← Units.val_mul, Ring.inverse_unit, Ring.inverse_unit, Ring.inverse_unit,
+    mul_inv, mul_inv, inv_pow, inv_inv, Units.val_mul, Units.val_mul, Units.val_pow_eq_pow_val]
+  linear_combination (-(↑u⁻¹ : K) * (q : K) ^ 2) * ht' + (↑t⁻¹ : K) * hu'
 
 /-- Gap of the R2/BGK transport number to `ℏ_q/2 = (q−1)/(2q)`. -/
-theorem gap_bgk_R2 (hq : q ≠ 0) :
-    (q ^ 2 - 1) / (2 * (q ^ 2 + 1)) - (q - 1) / (2 * q)
-      = (q - 1) ^ 2 / (2 * q * (q ^ 2 + 1)) := by
-  have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
-  rw [div_sub_div _ _ (mul_ne_zero h2 h1) (mul_ne_zero h2 hq),
-    div_eq_div_iff (mul_ne_zero (mul_ne_zero h2 h1) (mul_ne_zero h2 hq))
-      (mul_ne_zero (mul_ne_zero h2 hq) h1)]
-  ring
+theorem gap_bgk_R2 (q : Kˣ) (h2 : IsUnit (2 : K)) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
+    ((q : K) ^ 2 - 1) * Ring.inverse (2 * ((q : K) ^ 2 + 1)) -
+        ((q : K) - 1) * Ring.inverse (2 * (q : K)) =
+      ((q : K) - 1) ^ 2 * Ring.inverse (2 * (q : K) * ((q : K) ^ 2 + 1)) := by
+  obtain ⟨t, ht⟩ := h2
+  obtain ⟨u, hu⟩ := h1
+  have e : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hu' : ((q : K) ^ 2 + 1) * ↑u⁻¹ = 1 := by rw [← hu, Units.mul_inv]
+  rw [← hu, ← ht, ← Units.val_mul, ← Units.val_mul, ← Units.val_mul, Ring.inverse_unit,
+    Ring.inverse_unit, Ring.inverse_unit, mul_inv, mul_inv, mul_inv, mul_inv]
+  simp only [Units.val_mul]
+  linear_combination (-((q : K) ^ 2 - 1) * ↑t⁻¹ * ↑u⁻¹) * e +
+    (((q : K) - 1) * ↑t⁻¹ * ↑q⁻¹) * hu'
 
 /-- Gap of the R1/Poisson transport number `1/(q²+1)` to `1/(2q)`. -/
-theorem gap_poisson_R1 (hq : q ≠ 0) :
-    1 / (q ^ 2 + 1) - 1 / (2 * q) = -((q - 1) ^ 2 / (2 * q * (q ^ 2 + 1))) := by
-  have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have h2 : (2 : K) ≠ 0 := two_ne_zero
-  rw [neg_div', div_sub_div _ _ h1 (mul_ne_zero h2 hq),
-    div_eq_div_iff (mul_ne_zero h1 (mul_ne_zero h2 hq)) (mul_ne_zero (mul_ne_zero h2 hq) h1)]
-  ring
+theorem gap_poisson_R1 (q : Kˣ) (h2 : IsUnit (2 : K)) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
+    Ring.inverse ((q : K) ^ 2 + 1) - Ring.inverse (2 * (q : K)) =
+      -(((q : K) - 1) ^ 2 * Ring.inverse (2 * (q : K) * ((q : K) ^ 2 + 1))) := by
+  obtain ⟨t, ht⟩ := h2
+  obtain ⟨u, hu⟩ := h1
+  have e : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have ht' : (2 : K) * ↑t⁻¹ = 1 := by rw [← ht, Units.mul_inv]
+  have hu' : ((q : K) ^ 2 + 1) * ↑u⁻¹ = 1 := by rw [← hu, Units.mul_inv]
+  rw [← hu, ← ht, ← Units.val_mul, ← Units.val_mul, Ring.inverse_unit,
+    Ring.inverse_unit, Ring.inverse_unit, mul_inv, mul_inv, mul_inv]
+  simp only [Units.val_mul]
+  linear_combination (-(↑u⁻¹ : K)) * ht' - (2 * ↑t⁻¹ * ↑u⁻¹ : K) * e + (↑t⁻¹ * ↑q⁻¹ : K) * hu'
 
-/-- The gap is non-zero away from the classical point. -/
-theorem gap_ne_zero (hq : 0 < q) (h1 : q ≠ 1) :
-    (q - 1) ^ 2 / (2 * q * (q ^ 2 + 1)) ≠ 0 := by
-  have hn : (q - 1) ^ 2 ≠ 0 := pow_ne_zero 2 (sub_ne_zero.mpr h1)
-  have hd : 2 * q * (q ^ 2 + 1) ≠ 0 := by positivity
-  exact div_ne_zero hn hd
+/-- The gap is zero exactly when `(q − 1)² = 0`. -/
+theorem gap_eq_zero_iff (q : Kˣ) (h2 : IsUnit (2 : K)) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
+    ((q : K) - 1) ^ 2 * Ring.inverse (2 * (q : K) * ((q : K) ^ 2 + 1)) = 0 ↔
+      ((q : K) - 1) ^ 2 = 0 :=
+  ((h2.mul q.isUnit).mul h1).ringInverse.mul_left_eq_zero
 
-end Ordered
+/-- In a reduced ring, for example in a field, the gap is non-zero away from the classical
+point. -/
+theorem gap_ne_zero [IsReduced K] (q : Kˣ) (h2 : IsUnit (2 : K))
+    (h1 : IsUnit ((q : K) ^ 2 + 1)) (hq : (q : K) ≠ 1) :
+    ((q : K) - 1) ^ 2 * Ring.inverse (2 * (q : K) * ((q : K) ^ 2 + 1)) ≠ 0 := fun h =>
+  hq (sub_eq_zero.1 (IsNilpotent.eq_zero ⟨2, (gap_eq_zero_iff q h2 h1).1 h⟩))
 
 end QOU.FluidDynamics.HeckeStochasticTick

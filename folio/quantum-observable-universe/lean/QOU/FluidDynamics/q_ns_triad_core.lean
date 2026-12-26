@@ -1,7 +1,8 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
@@ -15,7 +16,9 @@ systems with Kraichnan detailed conservation (`TriadCoeff`), the Galerkin
 transfer, its energy conservation and its finite reach, and the non-vacuity
 witness `kraichnan`.
 
-Everything here is over a generic `Field K`. There is no `ℝ` and no analysis.
+Everything here is over a generic commutative ring `K`. The weights of the witness
+`kraichnan` are units, and total conservation needs only that `3` is not a zero
+divisor; three times the total is zero in every commutative ring. There is no `ℝ` and no analysis.
 The Galerkin dynamics over `ℝ` and the Part A truncation bound live in
 `QOU.Transcendental.FluidDynamics.q_ns_modal_triad`, which imports this file.
 They were split on 2026-11-27 so that the algebraic triad files
@@ -62,7 +65,7 @@ theorem FusionTriad.swap {a b c : ℕ} (h : FusionTriad a b c) :
 /-- A quadratic modal nonlinearity on fusion triads that conserves the weighted
     energy `∑ wₙ aₙ²` triad by triad. `C n p r` is the coupling of the pair
     `(p, r)` into mode `n`. -/
-structure TriadCoeff (K : Type*) [Field K] where
+structure TriadCoeff (K : Type*) [CommRing K] where
   /-- Parseval weights of the energy. -/
   w : ℕ → K
   /-- Coupling coefficients. -/
@@ -74,17 +77,16 @@ structure TriadCoeff (K : Type*) [Field K] where
   /-- Detailed (triad-wise) energy conservation. -/
   conserve : ∀ n p r, w n * C n p r + w p * C p r n + w r * C r n p = 0
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The Galerkin transfer into mode `n` on the finite mode set `S`. -/
 def transfer (T : TriadCoeff K) (S : Finset ℕ) (a : ℕ → K) (n : ℕ) : K :=
   ∑ p ∈ S, ∑ r ∈ S, T.C n p r * a p * a r
 
-/-- **Galerkin energy conservation.** On every finite mode set, the nonlinear
-    transfer does no work on the weighted energy. -/
-theorem galerkin_energy_conservation (T : TriadCoeff K) (S : Finset ℕ)
-    (a : ℕ → K) (h3 : (3 : K) ≠ 0) :
-    ∑ n ∈ S, T.w n * a n * transfer T S a n = 0 := by
+/-- Three times the work of the nonlinear transfer on the weighted energy is zero, in every
+    commutative ring. -/
+theorem three_mul_galerkin_energy (T : TriadCoeff K) (S : Finset ℕ) (a : ℕ → K) :
+    3 * ∑ n ∈ S, T.w n * a n * transfer T S a n = 0 := by
   set X := ∑ n ∈ S, ∑ p ∈ S, ∑ r ∈ S, T.w n * T.C n p r * a n * a p * a r
     with hX
   have hL : ∑ n ∈ S, T.w n * a n * transfer T S a n = X := by
@@ -118,9 +120,14 @@ theorem galerkin_energy_conservation (T : TriadCoeff K) (S : Finset ℕ)
             sum_congr rfl fun r _ => ?_
           ring
       _ = 0 := by simp [T.conserve]
-  have : (3 : K) * X = 0 := by rw [← hsum]; ring
-  rw [hL]
-  exact (mul_eq_zero.mp this).resolve_left h3
+  rw [hL, ← hsum]; ring
+
+/-- **Galerkin energy conservation.** On every finite mode set, the nonlinear
+    transfer does no work on the weighted energy, if `3` is not a zero divisor. -/
+theorem galerkin_energy_conservation (T : TriadCoeff K) (S : Finset ℕ)
+    (a : ℕ → K) (h3 : (3 : K) ∈ nonZeroDivisors K) :
+    ∑ n ∈ S, T.w n * a n * transfer T S a n = 0 :=
+  (mul_left_mem_nonZeroDivisors_eq_zero_iff h3).1 (three_mul_galerkin_energy T S a)
 
 /-- **Support growth.** Data on modes `≤ m` feed only modes `≤ 2m`: reaching
     mode `N` from data on modes `≤ m` takes at least `log₂ (N/m)` triad steps. -/
@@ -141,9 +148,9 @@ theorem transfer_eq_zero_of_gt (T : TriadCoeff K) (S : Finset ℕ) (a : ℕ → 
 
 /-- Kraichnan-type coefficients `Cₙₚᵣ = (fₚ + fᵣ − 2fₙ)/wₙ` on fusion triads.
     A non-vacuity witness, **not** the q-NS coefficient system. -/
-noncomputable def kraichnan (w f : ℕ → K) (hw : ∀ n, w n ≠ 0) : TriadCoeff K where
-  w := w
-  C n p r := if FusionTriad n p r then (f p + f r - 2 * f n) / w n else 0
+noncomputable def kraichnan (w : ℕ → Kˣ) (f : ℕ → K) : TriadCoeff K where
+  w n := w n
+  C n p r := if FusionTriad n p r then ↑(w n)⁻¹ * (f p + f r - 2 * f n) else 0
   supp n p r h := by simp [h]
   symm n p r := by
     by_cases h : FusionTriad n p r
@@ -153,8 +160,7 @@ noncomputable def kraichnan (w f : ℕ → K) (hw : ∀ n, w n ≠ 0) : TriadCoe
   conserve n p r := by
     by_cases h : FusionTriad n p r
     · rw [if_pos h, if_pos h.rotate, if_pos h.rotate.rotate,
-        mul_div_cancel₀ _ (hw n), mul_div_cancel₀ _ (hw p),
-        mul_div_cancel₀ _ (hw r)]
+        Units.mul_inv_cancel_left, Units.mul_inv_cancel_left, Units.mul_inv_cancel_left]
       ring
     · have h1 : ¬ FusionTriad p r n := fun h' => h h'.rotate.rotate
       have h2 : ¬ FusionTriad r n p := fun h' => h h'.rotate
@@ -163,7 +169,7 @@ noncomputable def kraichnan (w f : ℕ → K) (hw : ∀ n, w n ≠ 0) : TriadCoe
 /-- The witness is not the zero nonlinearity: with `w ≡ 1`, `f = id`, the pair
     `(1, 1)` (two spin-½ modes) couples into mode `0` with coefficient `2`. -/
 theorem kraichnan_ne_zero :
-    (kraichnan (K := ℚ) (fun _ => 1) (fun n => (n : ℚ)) (fun _ => one_ne_zero)).C 0 1 1
+    (kraichnan (K := ℚ) (fun _ => 1) (fun n => (n : ℚ))).C 0 1 1
       = 2 := by
   have h : FusionTriad 0 1 1 := ⟨by norm_num, by norm_num, by norm_num, ⟨1, rfl⟩⟩
   simp only [kraichnan, if_pos h]
