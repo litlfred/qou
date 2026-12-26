@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-transpositions-satisfy-infinitesimal-pure-braid",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:transpositions-satisfy-infinitesimal-pure-braid",
+  "kind": "proof",
+  "title": "Proof of transpositions in the group algebra of the symmetric group satisfy the infinitesimal pure braid relations for every number of strands",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-transpositions-satisfy-infinitesimal-pure-braid"
+  ],
+  "leanRef": "qou:QOU.QFTMath.InfPureBraid.swap_conj",
+  "text": "transpositions-satisfy-infinitesimal-pure-braid-proof.md",
+  "provenance": "authored"
+}

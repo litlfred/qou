@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/three-strand-pure-lk-zero-trichotomy",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/three-strand-pure-lk-zero-trichotomy"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "74800a5a87fe",
+          "ts": "2ece911ddee8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4c11d2f0052af7e0123d12199e3dd451683ba17d",
+        "evidence": "Independent review agent checked statement, conventions and proof narrative against the cited Lean theorems; 20 findings fixed (normal form generator, converse kernel inclusion, slice roles, containment wording, unformalised steps marked)."
+      }
+    ]
+  }
+}
