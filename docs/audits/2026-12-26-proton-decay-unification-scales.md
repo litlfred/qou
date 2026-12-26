@@ -3,7 +3,7 @@ Date 2026-12-26. Follow-up to `2026-12-26-unification-period-lower-bound.md` and
 Nothing is wired or selected, and no accuracy row changes. A chain that is allowed is not thereby chosen.
 
 - Probe: `computations/standard_model/proton_lifetime_unification_scales_probe.py` and its witness. It reproduces the one-loop cells of
-  `proton_lifetime_derived_couplings_probe.py` to 1e-29.
+  `proton_lifetime_derived_couplings_probe.py` to 1e-37. Every two-loop solution is enclosed in a ball proved to hold exactly one root (Krawczyk test).
 - Bound: Super-Kamiokande 2020, tau(p -> e+ pi0) > 2.4e34 yr. It is used only for the comparison.
 - Cases, normalisation and rules were written down before the run. The M_U ranges were already known, so the test is not blind.
 

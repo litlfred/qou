@@ -11,7 +11,7 @@ Date 2026-12-26. Follow-up to `2026-12-26-unification-period-lower-bound.md` (be
 
 ## 1. Not a gauge stage: M_4C^2 = M_Z M_R
 SU(4)_C contains U(1)_BL, so a gauge stage needs M_4C >= M_R. The geometric mean puts M_4C below M_R. Main already proves the
-contradiction (`QouQk25KR14F19ReconciliationBridge`). So the pair k_4C = 7, k_R = 14 cannot name this stage.
+contradiction for 0 < M_Z < M_R (`qou_qk25_gauge_patisalam_geometric_mean_contradiction` in `QouQk25KR14F19ReconciliationBridge`). So the pair k_4C = 7, k_R = 14 cannot name this stage.
 
 ## 2. The four periods still fail (one loop)
 C = 44 + 2N_Phi + 4N_Delta - 2N_Sigma - 4N_A (N_A counts real (15,1,1)); chi pairs drop out. All contents here have C <= 50 < 68, so the
@@ -56,4 +56,5 @@ Heavy-state matching constants, three loops, and contents without D parity. Prot
 - The reviewer held s2 fixed, without the +- 0.000143.
 - Found and fixed: the paper remark contradicted its own premise and omitted the matching at M_4C, the meeting of the Pati-Salam couplings at M_U
   and D parity; "complex" was missing for (15,2,2); the input box and the absence of Yukawa couplings were not stated.
-- Not reviewed: the corrected wording, and the citation in section 1.
+- Second read of the corrected wording and of the section 1 citation, same reviewer, after the merge of #20135: no errors. Its two suggestions, naming all the premises
+  in a Lean docstring and citing the theorem by name, are applied.
