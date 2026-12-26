@@ -1,0 +1,405 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T08:42:26.329748+00:00",
+  "commitSha": "28b0ac566b48fc7d23e0d5624a29ce4fed7454f1",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_polynomial_locks_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70TwoLoopDeltaAndSelbergContactBridge exact SymPy ring checks"
+    },
+    {
+      "name": "dual_flint_105dps_vs_mpmath_95dps_all_observables_below_1e_minus_88",
+      "computed": "2.6715878304107082344e-89",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-88",
+      "source": "105-dps flint.arb vs 95-dps mpmath across q_0, N70 rungs, polylogs & 13 Cardano roots"
+    },
+    {
+      "name": "all_cleared_polynomial_doubling_selberg_and_cardano_residuals_below_1e_minus_88",
+      "computed": "1.902506555000665961e-90",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-88",
+      "source": "Genus-4 discrepancy, Bose-Fermi doubling, Selberg-polylog lock & 13 Cardano cubics"
+    },
+    {
+      "name": "sec1_bring_genus4_uniqueness_and_n70_m1_power_traps_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70TwoLoopDeltaAndSelbergContactBridge Theorems 1-2"
+    },
+    {
+      "name": "sec2_universal_lambda_m1_wall_and_14point_spectral_contact_strict_chain",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70TwoLoopDeltaAndSelbergContactBridge Theorems 4-5"
+    },
+    {
+      "name": "sec4_net_alpha_sq_sign_stability_and_13point_rational_contact_ladder_with_gap_bounds",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70TwoLoopDeltaAndSelbergContactBridge Theorems 7-8"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 294,
+  "computation": "f7-n70-twoloop-delta-selberg-contact",
+  "scriptFile": "f7_n70_twoloop_delta_selberg_contact_probe.py",
+  "scriptHash": "907db08165e6",
+  "scriptCommitSha": "28b0ac566b48fc7d23e0d5624a29ce4fed7454f1",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 60,
+    "guard_digits": 35,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f7_n70_twoloop_delta_selberg_contact_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f7_n70_twoloop_delta_selberg_contact_probe.py"
+  },
+  "description": "Zero-fit, zero-quadrature 105-dps python-flint (flint.arb) + 95-dps mpmath (85-dps output) & exact SymPy witness certifying F7N70TwoLoopDeltaAndSelbergContactBridge.lean: Bring genus-4 Betti-vs-heat-kernel uniqueness, N70 rung n=-1 monomial fugacity & neighboring-rung power traps, exact Bose-Fermi doubling & universal lambda_{-1} wall across all 14 spectral contact levels, Bring n=-1 Selberg-polylogarithm factorization, cleared F7 delta inversion & net-alpha^2 stability, and the 13-point rational contact-multiplier Cardano ladder.",
+  "data": {
+    "lean_companion": "QOU.StandardModel.F7N70TwoLoopDeltaAndSelbergContactBridge",
+    "anti_fit_contract": {
+      "fitted_parameters": 0,
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "numerical_quadrature_calls": 0,
+      "iterative_root_finders": 0,
+      "measurement_based_assertions": 0,
+      "sympy_defects": {
+        "sec1_genus4_betti_hk_discrepancy_defect": 0,
+        "sec1_n70_all_int_shift_and_m1_monomial_defect": 0,
+        "sec2_bose_fermi_propagator_and_doubling_defect": 0,
+        "sec3_selberg_polylog_factorization_defect": 0,
+        "sec4_delta_inversion_cumulant_and_secant_defect": 0
+      },
+      "working_dps_flint": 105,
+      "working_dps_mpmath": 95,
+      "output_dps": 85,
+      "global_max_cleared_residual": "1.902506555000665961e-90",
+      "global_max_flint_vs_mpmath_rel_diff": "2.6715878304107082344e-89"
+    },
+    "sec1_genus4_coherence_and_n70_rungs": {
+      "q0_proton_pin_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "D_minus1_q0_m2_85dps": "0.81165375436575805813221482214175212491853253779650630755266387068800625083814485403",
+      "lambda_minus1_85dps": "0.18834624563424194186778517785824787508146746220349369244733612931199374916185514597",
+      "genus_scan_g1_to_g8": {
+        "g_1": {
+          "betti_sq_over_hk_schur": "0.25",
+          "discrepancy_4pi2_g_gm4": "-118.4352528130723034260139"
+        },
+        "g_2": {
+          "betti_sq_over_hk_schur": "0.5",
+          "discrepancy_4pi2_g_gm4": "-157.9136704174297379013519"
+        },
+        "g_3": {
+          "betti_sq_over_hk_schur": "0.75",
+          "discrepancy_4pi2_g_gm4": "-118.4352528130723034260139"
+        },
+        "g_4": {
+          "betti_sq_over_hk_schur": "1.0",
+          "discrepancy_4pi2_g_gm4": "0.0"
+        },
+        "g_5": {
+          "betti_sq_over_hk_schur": "1.25",
+          "discrepancy_4pi2_g_gm4": "197.3920880217871723766898"
+        },
+        "g_6": {
+          "betti_sq_over_hk_schur": "1.5",
+          "discrepancy_4pi2_g_gm4": "473.7410112522892137040556"
+        },
+        "g_7": {
+          "betti_sq_over_hk_schur": "1.75",
+          "discrepancy_4pi2_g_gm4": "829.0467696915061239820972"
+        },
+        "g_8": {
+          "betti_sq_over_hk_schur": "2.0",
+          "discrepancy_4pi2_g_gm4": "1263.309363339437903210815"
+        }
+      },
+      "n70_selected_rungs": {
+        "n_-3": {
+          "D_n": "0.8471280626102722598790889123984873769249",
+          "F_n": "1.180459064145131080818092975212703205165"
+        },
+        "n_-2": {
+          "D_n": "0.8303154235936921818805298986140124907492",
+          "F_n": "1.204361585470609694490595334068710270101"
+        },
+        "n_-1": {
+          "D_n": "0.8116537543657580581322148221417521249185",
+          "F_n": "1.23205245416676393126980451353563618485"
+        },
+        "n_0": {
+          "D_n": "0.7909397012043606845691537868703250561402",
+          "F_n": "1.264318883572671903896983071804335246469"
+        },
+        "n_1": {
+          "D_n": "0.7679475458332360687301954864643638151503",
+          "F_n": "1.302172271304003056418629407174583807549"
+        },
+        "n_14": {
+          "D_n": "0.09910131337311712177105867182116544494791",
+          "F_n": "10.09068362429257793387256681988381246027"
+        },
+        "n_15": {
+          "D_n": "0.00002175261531219702737975709525863530379503",
+          "F_n": "45971.48368818367117296314579653699847455"
+        },
+        "n_16": {
+          "D_n": "-0.1099544378142654391502529881450647213769",
+          "F_n": "-9.094676121114780973424050526282588990139"
+        }
+      },
+      "power_trap_n0_qi3_lt_D0_lt_qi2": {
+        "qi_cubed": "0.731233707549433674041352781095",
+        "D_0": "0.79093970120436068456915378687",
+        "qi_squared": "0.811653754365758058132214822142"
+      },
+      "power_trap_nm2_qi2_lt_Dm2_lt_qi": {
+        "qi_squared": "0.811653754365758058132214822142",
+        "D_minus2": "0.830315423593692181880529898614",
+        "qi": "0.900918283955741492160822882481"
+      }
+    },
+    "sec2_bose_fermi_doubling_and_spectral_contact_chain_85dps": {
+      "Delta_B3_q0": "0.275736886236308582822653582537284329719256560345375864786632731456698712710627178041",
+      "Delta_F3_q0": "0.1572786021005459712373758817190034599862265219965043393751233520289395464596076053776",
+      "Delta_B3_q0_sq": "0.4738331365430504463411108032731234789321201533954861016460375177110366650040782906534",
+      "ratio_F3_over_B3": "0.5703937701166213495652759",
+      "doubling_identity_resid": "1.8726705418768793309e-96",
+      "spectral_candidates_ordered_ladder": {
+        "zero_FormB": {
+          "delta_85dps": "0.0",
+          "alpha_inv_0_85dps": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+          "shift_from_canonical_ppb": "-0.341113638362"
+        },
+        "SUSY_B3_minus_F3": {
+          "delta_85dps": "0.1184582841357626115852777008182808697330300383488715254115093794277591662510195726633",
+          "alpha_inv_0_85dps": "137.0359991470327904574548672353181992896654283456383569119997947006992651039699197434",
+          "shift_from_canonical_ppb": "-0.194569094166"
+        },
+        "half_B3": {
+          "delta_85dps": "0.1378684431181542914113267912686421648596282801726879323933163657283493563553135890205",
+          "alpha_inv_0_85dps": "137.0359991503233365604944003532775981921513579959368420859259927872332739537309754322",
+          "shift_from_canonical_ppb": "-0.170556819123"
+        },
+        "Fermi_F3": {
+          "delta_85dps": "0.1572786021005459712373758817190034599862265219965043393751233520289395464596076053776",
+          "alpha_inv_0_85dps": "137.0359991536138826632178801516723537605988662746629078668119595977910000028879904517",
+          "shift_from_canonical_ppb": "-0.146544544081"
+        },
+        "fundamental_lam_m1": {
+          "delta_85dps": "0.18834624563424194186778517785824787508146746220349369244733612931199374916185514597",
+          "alpha_inv_0_85dps": "137.0359991588806871974093596070472417942938466610370426809903570820546723110273773523",
+          "shift_from_canonical_ppb": "-0.108110814507"
+        },
+        "Bose_B5": {
+          "delta_85dps": "0.2018885728003194819471537874305151852988846386958357804354940679028600352808801906688",
+          "alpha_inv_0_85dps": "137.0359991611764773508070701464678426031107339142366201712911426327898221045513780614",
+          "shift_from_canonical_ppb": "-0.0913576243436"
+        },
+        "Bose_B4": {
+          "delta_85dps": "0.2202195429334114306523466106583200348749262455234762522081750491409172217976492089917",
+          "alpha_inv_0_85dps": "137.0359991642840718000002994764653012163171189844109049712263145484855928730950540874",
+          "shift_from_canonical_ppb": "-0.0686804120204"
+        },
+        "canonical_F7_Bose_B3": {
+          "delta_85dps": "0.275736886236308582822653582537284329719256560345375864786632731456698712710627178041",
+          "alpha_inv_0_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+          "shift_from_canonical_ppb": "0.0"
+        },
+        "Bernoulli_lam_m1_zeta2": {
+          "delta_85dps": "0.3098171558067286110216027319595850546481181142254158456831344429264244113408208107685",
+          "alpha_inv_0_85dps": "137.0359991794732866822553274956387324897354267330345928343085210857691847287216978649",
+          "shift_from_canonical_ppb": "0.0421606441535"
+        },
+        "three_halves_B3": {
+          "delta_85dps": "0.4136053293544628742339803738059264945788848405180637971799490971850480690659407670614",
+          "alpha_inv_0_85dps": "137.0359991970681847933019861101073891273306725570640758259967977101168125217109178429",
+          "shift_from_canonical_ppb": "0.170556819006"
+        },
+        "Bose_plus_Fermi_B3_plus_F3": {
+          "delta_85dps": "0.4330154883368545540600294642562877897054830823418802041617560834856382591702347834186",
+          "alpha_inv_0_85dps": "137.0359992003587308915356748597318766158315709547875763452581533502741385416128463811",
+          "shift_from_canonical_ppb": "0.194569094015"
+        },
+        "Bose_B2": {
+          "delta_85dps": "0.5464348682835872211886032588666949786149558801661088699964692476455777342486753219487",
+          "alpha_inv_0_85dps": "137.0359992195863785560250598218240697457162881135159793106041998459032607983202724573",
+          "shift_from_canonical_ppb": "0.334880018009"
+        },
+        "two_Bose_2_B3": {
+          "delta_85dps": "0.5514737724726171656453071650745686594385131206907517295732654629133974254212543560819",
+          "alpha_inv_0_85dps": "137.0359992204406088857878720671905368326765073677878549908556783862850230790655328135",
+          "shift_from_canonical_ppb": "0.341113637896"
+        },
+        "undeformed_zeta3": {
+          "delta_85dps": "1.202056903159594285399738161511449990764986292340498881792271555341838205786313090186",
+          "alpha_inv_0_85dps": "137.0359993307320175958928274986219564927489020562659709315387166513239120413272836876",
+          "shift_from_canonical_ppb": "1.14594893209"
+        }
+      }
+    },
+    "sec3_selberg_polylog_factorization": {
+      "N_cutoff_tested": 20,
+      "Z_minus1_at_1_85dps": "0.4339934823782399076937235472132485074346545902850241846575536670092719573718172076258",
+      "Zp_minus1_at_1_85dps": "-0.4028370107130031441917197831487974938630886477904730107645191583299133433229056562437",
+      "cleared_factorization_resid": "9.3633527093843966543e-97"
+    },
+    "sec4_delta_inversion_sign_stability_and_13point_rational_ladder_85dps": {
+      "T0_tree_plus_0L": "137.0354154443717780890712837556048309776426080407346353285272734992304113487452385885",
+      "H_1L_q2_over_8pi": "0.08001104409611067251844601903266572969791087465415831677002825843628939307164115139892",
+      "c2_F7_canonical": "0.0008778189359769490700997887611234390756786888459647882634035885538881188133040197709809",
+      "alpha_inv_0_F7_canonical": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "eight_pi_h0_sq_sign_threshold": "1.0984568291362769579011805516",
+      "net_alpha_sq_coeff_c2_minus_H_h2": "-0.00261916044219247635020484607151",
+      "cleared_delta_lock_rel_resid": "4.5300028626702479225e-92",
+      "rational_13point_contact_ladder": {
+        "neg_1": {
+          "p_over_d": "-1/1",
+          "role": "wrong-sign contact",
+          "alpha_inv_0_85dps": "137.0359990802060640916934866830420606842626915357543964050852324467672673784096117624",
+          "shift_from_canonical_ppb": "-0.682227277189"
+        },
+        "0_FormB": {
+          "p_over_d": "0/1",
+          "role": "Form B (no connected two-loop Bloch defect)",
+          "alpha_inv_0_85dps": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+          "shift_from_canonical_ppb": "-0.341113638362"
+        },
+        "1_over_4": {
+          "p_over_d": "1/4",
+          "role": "1/g^2 = 1/16 ratio",
+          "alpha_inv_0_85dps": "137.0359991386371244923267093426935556922952593122749654898933552113698194726243524115",
+          "shift_from_canonical_ppb": "-0.255835228728"
+        },
+        "1_over_2": {
+          "p_over_d": "1/2",
+          "role": "1/b_1 = 1/8 ratio (1/(128 pi^2))",
+          "alpha_inv_0_85dps": "137.0359991503233365604944003532775981921513579959368420859259927872332739537309754322",
+          "shift_from_canonical_ppb": "-0.170556819123"
+        },
+        "2_over_3": {
+          "p_over_d": "2/3",
+          "role": "g/|chi| = 4/6 or g=6 ratio (1/(96 pi^2))",
+          "alpha_inv_0_85dps": "137.0359991581141446037249066756021398677759513004618515637637351400343847381778285479",
+          "shift_from_canonical_ppb": "-0.113704546069"
+        },
+        "3_over_4": {
+          "p_over_d": "3/4",
+          "role": "Bring a_5 = 3/4 ratio",
+          "alpha_inv_0_85dps": "137.0359991620095486246757735317415685164671104952294168734505268490685911344672465719",
+          "shift_from_canonical_ppb": "-0.0852784095468"
+        },
+        "4_over_5": {
+          "p_over_d": "4/5",
+          "role": "genus g=5 ratio (1/(80 pi^2))",
+          "alpha_inv_0_85dps": "137.035999164346791037033690027894064136269054362926293474575023216334963770393175958",
+          "shift_from_canonical_ppb": "-0.0682227276351"
+        },
+        "1_canonical_Bring_g4": {
+          "p_over_d": "1/1",
+          "role": "CANONICAL Bring Sigma_4 g=4 (1/(64 pi^2))",
+          "alpha_inv_0_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+          "shift_from_canonical_ppb": "0.0"
+        },
+        "4_over_3": {
+          "p_over_d": "4/3",
+          "role": "Klein quartic g=3 ratio (1/(48 pi^2))",
+          "alpha_inv_0_85dps": "137.0359991892773767589299638432966333170089386239821785380083149226739826325183998011",
+          "shift_from_canonical_ppb": "0.113704546017"
+        },
+        "3_over_2": {
+          "p_over_d": "3/2",
+          "role": "3/2 contact ratio",
+          "alpha_inv_0_85dps": "137.0359991970681847933019861101073891273306725570640758259967977101168125217109178429",
+          "shift_from_canonical_ppb": "0.170556819006"
+        },
+        "2_genus2": {
+          "p_over_d": "2/1",
+          "role": "genus g=2 ratio (1/(32 pi^2))",
+          "alpha_inv_0_85dps": "137.0359992204406088857878720671905368326765073677878549908556783862850230790655328135",
+          "shift_from_canonical_ppb": "0.341113637896"
+        },
+        "3_triple": {
+          "p_over_d": "3/1",
+          "role": "3/(64 pi^2) QED rival",
+          "alpha_inv_0_85dps": "137.0359992671854570229238302814707066486019812510466063948867848467202859289012336182",
+          "shift_from_canonical_ppb": "0.682227275328"
+        },
+        "4_torus_g1": {
+          "p_over_d": "4/1",
+          "role": "torus g=1 ratio (1/(16 pi^2))",
+          "alpha_inv_0_85dps": "137.0359993139303050962787037529392012704037097458361858398157922391672896792068041485",
+          "shift_from_canonical_ppb": "1.02334091229"
+        }
+      }
+    },
+    "honest_derivation_status": {
+      "proved_stage_t2_narrowings": "1. Unique Bring genus g=4 lock: (2 pi g)^2 = (4 pi)^2 g iff g = 4 (excluding g <= 3 and g >= 5). 2. Unique N70 rung n = -1 monomial fugacity lock D_n = qi^2 iff n = -1, neighboring-rung power traps (qi^3 < D_0 < qi^2, qi^2 < D_{-2} < qi), and rational coupling exclusion p/d = 1. 3. Exact Bose-Fermi doubling 4(Delta_{B3} - Delta_{F3}) = Delta_{B3}(q^2) and Universal lambda_{-1} Wall Delta_{s,2N}^{(-)} < lambda_{-1} < Delta_{s,2N}^{(+)} separating canonical Delta_{B3} from all 13 alternative spectral/Bose/Fermi/SUSY contact candidates over every strictly ordered commutative ring. 4. Exact Bring n = -1 Selberg-polylogarithm cleared factorization of every mode of Delta_{B3}. 5. Exact cleared F7 delta inversion, algebraic uniqueness, net-alpha^2 stability (delta < 1 < 8 pi h^2), and strict 13-point rational contact-multiplier exclusion ladder with quantitative secant gap bounds.",
+      "remaining_open_analytic_frontiers": "1. N70: analytic non-perturbative construction of the q-deformed Reeb-twisted Fay-Szego kernel on Bring's genus-4 surface Sigma_4 realizing the n = -1 Selberg contour residue. 2. F7: full continuum 2-loop QED Feynman-diagram derivation showing the connected surface cumulant identifies delta = Delta_{B3}(q) at 1/(64 pi^2). Zero fake retirements."
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative published fine-structure constant measurements strictly isolated from all probe assertions and derivation inputs.",
+      "sources": {
+        "CODATA_2022": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell & B. N. Taylor (CODATA 2022), Rev. Mod. Phys. / NIST SP 959 (2024)",
+          "alpha_em_inv_0": {
+            "value": "137.035999177",
+            "uncertainty": "0.000000021"
+          }
+        },
+        "Fan_2023_Penning_g_minus_2": {
+          "citation": "X. Fan, T. G. Myers, B. A. D. Sukra & G. Gabrielse, Phys. Rev. Lett. 130, 071801 (2023)",
+          "alpha_em_inv_0": {
+            "value": "137.035999166",
+            "uncertainty": "0.000000015"
+          }
+        },
+        "Morel_2020_Rb_recoil": {
+          "citation": "L. Morel, Z. Yao, P. Clade & S. Guellati-Khelifa, Nature 588, 61-65 (2020)",
+          "alpha_em_inv_0": {
+            "value": "137.035999206",
+            "uncertainty": "0.000000011"
+          }
+        },
+        "Parker_2018_Cs_recoil": {
+          "citation": "R. H. Parker, C. Yu, W. Zhong, B. Estey & H. Mueller, Science 360, 191-195 (2018)",
+          "alpha_em_inv_0": {
+            "value": "137.035999046",
+            "uncertainty": "0.000000027"
+          }
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

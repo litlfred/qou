@@ -119,12 +119,19 @@ theorem blocks_sum (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
 theorem wAL_eps_eq_factor (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     (tpL q (word1 q wAL) (word3 q wAL) (word2 q wAL) - tnL q (word1 q wAL) (word3 q wAL) (word2 q wAL))
       / (q + q⁻¹) ^ 4 = cAdj q * epsV3 q := by
-  rw [wAL_eps q hq h2]; unfold cAdj epsV3; field_simp; ring
+  rw [wAL_eps q hq h2]; unfold cAdj epsV3
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · ring
 
 theorem wL_eps_eq_blocks (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     (tpL q (word1 q wL) (word3 q wL) (word2 q wL) - tnL q (word1 q wL) (word3 q wL) (word2 q wL))
       / (q + q⁻¹) ^ 4 = cSym q * epsV3Sym q + cStd q * epsV3Std q := by
-  rw [wL_eps q hq h2]; unfold cSym epsV3Sym cStd epsV3Std; field_simp; ring
+  rw [wL_eps q hq h2]; unfold cSym epsV3Sym cStd epsV3Std
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (q^2*q⁻¹^6*(q ^ 2 + 1)⁻¹^4*(q - 1)*(q + 1)*(q^8 + 1)*(q*q⁻¹ + 1)) * eq0
 
 end Capture
 
