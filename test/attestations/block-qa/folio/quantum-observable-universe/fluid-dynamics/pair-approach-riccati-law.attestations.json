@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `pair_phase1_riccati` (`d2_mul_Om_invariant`, `Om_closed_form`, `one_div_Om_sub`, `Om_mono`, `discrete_riccati_lower`, `Om_hits_every_level`, `overlap_at_small_separation`), `surreal_enstrophy_finite_modes.overlap_race_strict`. Lean states (d) for W = V^2 with the time rescaled so that r = 1, which also covers a circulation that varies in time."
+      },
+      {
+        "field_hash": {
+          "md": "921e4f3fe5ac",
+          "ts": "b06ba2af409a",
+          "lean": "5f5d3ba04aa7",
+          "lean_statement": "87b13722c650"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f584d1a0a030437f290f97c09dd4d955158cbf93",
+        "evidence": "Part (d) restated for the stretching rate 2 alpha and compared with Lean pair_phase1_riccati.overlap_at_small_separation (x^2 <= V0*d0sq gives x <= Om V0 d0sq 1 (d0sq - x)). Parts (a) to (c) unchanged: Om_closed_form, d2_mul_Om_invariant, one_div_Om_sub, discrete_riccati_lower, Om_hits_every_level."
       }
     ]
   }
