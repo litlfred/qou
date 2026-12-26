@@ -10,7 +10,7 @@ $$
 
 establishing $M \circ Q_u = M$ and hence $\bigl(M \circ (Q_u - \mathrm{id})\bigr)(x) = M(Q_u(x)) - M(x) = 0$ identically. Note that Markov move I invariance of knot link closures is precisely this conjugation invariance, explaining why trace invariants preserve knot type at the exact price of discarding conjugation-sensitive witness coordinates.
 
-**Clause 3 (Census factorisation and decision blindness).** For any map $b \colon \mathbb{N} \to \alpha$, equal census $c(\varphi) = c(\psi)$ immediately implies $b(c(\varphi)) = b(c(\psi))$ by congruence. On $\mathrm{Fin}\,2 \to \{0, 1\}$, the predicates $\varphi = (1, 0)$ and $\psi = (0, 1)$ satisfy $\varphi \neq \psi$ at index $0$ while sharing identical census $c(\varphi) = 1 = c(\psi)$, forcing $F(\varphi) = F(\psi)$ for every census-factoring functional $F$; conversely, $\varphi_0 = (0, 0)$ and $\varphi_2 = (1, 1)$ have $c(\varphi_0) = 0 \neq 2 = c(\varphi_2)$.
+**Clause 3 (Census factorisation and decision blindness).** For any map $b \colon \mathbb{N} \to \alpha$, equal census $c(p) = c(q)$ immediately implies $b(c(p)) = b(c(q))$ by congruence. On $\mathrm{Fin}\,2 \to \{0, 1\}$, the predicates $p = (1, 0)$ and $q = (0, 1)$ satisfy $p \neq q$ at index $0$ while sharing identical census $c(p) = 1 = c(q)$, forcing $F(p) = F(q)$ for every census-factoring functional $F$; conversely, $p_0 = (0, 0)$ and $p_2 = (1, 1)$ have $c(p_0) = 0 \neq 2 = c(p_2)$.
 
 **Clause 4 (Inner-derivation trace annihilation).** Expanding in the non-commutative ring $A$ gives
 
