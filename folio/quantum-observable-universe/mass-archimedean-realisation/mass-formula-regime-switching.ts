@@ -22,6 +22,7 @@ export default conjecture({
     "chirality",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "The Lean definition takes the three binding prescriptions as arguments; the AME tables it used to hold are in fsh-guts (retired-lean/q0-windows-main-2026-12-26)." },
     { kind: "status", date: "2026-12-07", body: "Open conjecture; the work to prove, refute or narrow it is tracked by bean qou-dnoz." },
     {
       kind: "deprecated",
