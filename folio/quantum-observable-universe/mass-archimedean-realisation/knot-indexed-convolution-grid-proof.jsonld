@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid",
     "papers/quantum-observable-universe/blocks/def-hq-bi-filtration",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace"
   ],
   "cites": [

@@ -31,9 +31,11 @@ namespace QOU.MathlibExt.PL
 
 namespace AngRead
 
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
 open Bridge
 
-variable {m M j : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → ℝ × ℝ}
+variable {m M j : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → 𝕜 × 𝕜}
 
 /-- The sector of the original braid that sector `k` of the rotated braid is. -/
 def sh (M j k : ℕ) : ℕ := if k + j < M then k + j else k + j - M

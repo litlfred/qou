@@ -8,4 +8,4 @@ The degree is one higher than for torsors. The isomorphisms between two given li
 
 *Item 2.* Induction on $n$ gives $\kappa_n \neq 0$ for every $n$, and by item 1 no $x_n$ lifts. $\square$
 
-*The case of groups.* A central extension of groups $1 \to B \to E \to G \to 1$ and a homomorphism $\varphi \colon H \to G$ are the case of one object. A set-theoretic section of $E \to G$ plays the part of the local lifts, its failure to be multiplicative along $\varphi$ is a $2$-cocycle of $H$ with values in $B$, and $\varphi$ lifts to $E$ exactly when its class in $H^2(H, B)$ vanishes. The argument is given with the [Quantum lifting condition](#def:yekutieli-lifting-condition).
+*The case of groups.* A central extension of groups $1 \to B \to E \to G \to 1$ and a homomorphism $\varphi \colon H \to G$ are the case of one object. A set-theoretic section of $E \to G$ plays the part of the local lifts, its failure to be multiplicative along $\varphi$ is a $2$-cocycle of $H$ with values in $B$, and $\varphi$ lifts to $E$ exactly when its class in $H^2(H, B)$ vanishes. The argument is given with the [Quantum lifting condition](#rem:yekutieli-lifting-condition-cases).

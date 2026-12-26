@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cone-sum-figure-eight-volume",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cone-sum-figure-eight-volume",
+  "kind": "proposition",
+  "title": "The figure-eight volume as a double Jackson sum over a cone",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-volume-below-five-two"
+  ],
+  "cites": [
+    "references/riley1972",
+    "references/zagier-dilogarithm"
+  ],
+  "tags": [
+    "jackson-derivative",
+    "figure-eight",
+    "bloch-wigner",
+    "archimedean"
+  ],
+  "leanRef": "qou:QOU.MassTheory.ConeSumFigureEight.cone_sum_figure_eight_volume",
+  "text": "cone-sum-figure-eight-volume.md",
+  "leanSource": "cone-sum-figure-eight-volume.lean",
+  "provenance": "authored"
+}

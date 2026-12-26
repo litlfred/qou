@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/graded-dualizing-complexes",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/graded-dualizing-complexes"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-24T04:05:33Z",
+        "reviewed_sha": "08350780ed559fdeb37f75af0e1fc0c3baa4f037",
+        "field_hash": {
+          "md": "85ace18d1c8f",
+          "ts": "06858cd941c1"
+        },
+        "result": "pass",
+        "evidence": "Only the closing remark on item 6 changed since the reading at 98d8cfbf09. It is correct: over a field with L_n = 0 for n < 0, a complex X as in item 6 has bounded cohomology, finite-dimensional in each internal degree and zero in small internal degrees; conversely such an X is isomorphic to a bounded complex that is zero in small internal degrees, by truncation in both degrees, its terms are vector spaces, and each F_n is homotopy equivalent to its cohomology. Items 1 to 6 agree with BiCpx.IsDualizing, IsRigid, BiCpx.IsAuslander, BiCpx.IsMacaulayLeft, IsBalancedDualizing and IsPerfect."
+      }
+    ]
+  }
+}

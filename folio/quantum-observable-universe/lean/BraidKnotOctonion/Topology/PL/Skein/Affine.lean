@@ -42,7 +42,7 @@ variable {L K : PolygonalLink ℝ (Fin 3 → ℝ)} {g : (Fin 3 → ℝ) → Fin 
 
 lemma edgeSystem_moved (hg : AffMap g) (hi : Function.Injective g)
     (L : PolygonalLink ℝ (Fin 3 → ℝ)) :
-    EdgeSystem (fun e : L.dedges => g e.1.1) (fun e : L.dedges => g e.1.2) := by
+    EdgeSystem ℝ (fun e : L.dedges => g e.1.1) (fun e : L.dedges => g e.1.2) := by
   have h := L.edgeSystem
   refine ⟨fun i j u v hu hv e => h.inj i j u v hu hv ?_, fun i => ?_, fun i => ?_⟩
   · rw [← hg, ← hg] at e; exact hi e

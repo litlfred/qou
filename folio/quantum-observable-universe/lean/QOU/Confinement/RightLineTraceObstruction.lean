@@ -66,34 +66,34 @@ theorem S1_letter (hq : q ≠ 0) : IsLetter q (S1 q) := by
   unfold IsLetter S1
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · simp
-    all_goals first | ring1 | (field_simp; ring1) | (left; ring1) | (left; field_simp; ring1) | simp [hq]
+    all_goals first | ring1 | linear_combination mul_inv_cancel₀ hq | (left; ring1) | simp [hq]
   · ext i j
     fin_cases i <;> fin_cases j <;> simp
-    all_goals first | ring1 | (field_simp; ring1) | (left; ring1) | (left; field_simp; ring1) | simp [hq]
+    all_goals first | ring1 | linear_combination mul_inv_cancel₀ hq | (left; ring1) | simp [hq]
   · simp
-    all_goals first | ring1 | (field_simp; ring1) | (left; ring1) | (left; field_simp; ring1) | simp [hq]
+    all_goals first | ring1 | linear_combination mul_inv_cancel₀ hq | (left; ring1) | simp [hq]
 
 theorem S2_letter (hq : q ≠ 0) : IsLetter q (S2 q) := by
   unfold IsLetter S2
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · simp
-    all_goals first | ring1 | (field_simp; ring1) | (left; ring1) | (left; field_simp; ring1) | simp [hq]
+    all_goals first | ring1 | linear_combination mul_inv_cancel₀ hq | (left; ring1) | simp [hq]
   · ext i j
     fin_cases i <;> fin_cases j <;> simp
-    all_goals first | ring1 | (field_simp; ring1) | (left; ring1) | (left; field_simp; ring1) | simp [hq]
+    all_goals first | ring1 | linear_combination mul_inv_cancel₀ hq | (left; ring1) | simp [hq]
   · simp
-    all_goals first | ring1 | (field_simp; ring1) | (left; ring1) | (left; field_simp; ring1) | simp [hq]
+    all_goals first | ring1 | linear_combination mul_inv_cancel₀ hq | (left; ring1) | simp [hq]
 
 theorem braid_rel (hq : q ≠ 0) : S1 q * S2 q * S1 q = S2 q * S1 q * S2 q := by
   unfold S1 S2
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · simp
-    all_goals first | ring1 | (field_simp; ring1) | (left; ring1) | (left; field_simp; ring1) | simp [hq]
+    all_goals first | ring1 | linear_combination mul_inv_cancel₀ hq | (left; ring1) | simp [hq]
   · ext i j
     fin_cases i <;> fin_cases j <;> simp
-    all_goals first | ring1 | (field_simp; ring1) | (left; ring1) | (left; field_simp; ring1) | simp [hq]
+    all_goals first | ring1 | linear_combination mul_inv_cancel₀ hq | (left; ring1) | simp [hq]
   · simp
-    all_goals first | ring1 | (field_simp; ring1) | (left; ring1) | (left; field_simp; ring1) | simp [hq]
+    all_goals first | ring1 | linear_combination mul_inv_cancel₀ hq | (left; ring1) | simp [hq]
 
 /-- The block-weighted trace. -/
 def tau (y3 y21 y111 : K) (x : Blk K) : K := y3 * x.1 + y21 * trace x.2.1 + y111 * x.2.2
@@ -104,15 +104,15 @@ noncomputable def PR (q : K) : Blk K := (0, !![0, 0; -(q + q⁻¹)⁻¹, 1], 1)
 theorem Pm_S1 (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) : Pm q (S1 q) = PR q := by
   have h' : q ^ 2 + 1 ≠ 0 := by
     intro h; apply hq2
-    rw [show q + q⁻¹ = q⁻¹ * (q ^ 2 + 1) by field_simp, h, mul_zero]
+    rw [show q + q⁻¹ = q⁻¹ * (q ^ 2 + 1) by linear_combination (-q) * mul_inv_cancel₀ hq, h, mul_zero]
   unfold Pm S1 PR
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · simp
   · ext i j
     fin_cases i <;> fin_cases j <;> simp
-    all_goals field_simp
+    all_goals exact inv_mul_cancel₀ hq2
   · simp
-    field_simp
+    exact inv_mul_cancel₀ hq2
 
 /-- **Sufficiency.** With `y₂₁ = y₁₁₁ = 0`, every `x·P_R` has trace zero. -/
 theorem trace_kills_right_of (y3 : K) (x : Blk K) :
@@ -137,10 +137,11 @@ theorem weights_zero_of_kills_right (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0)
   have hy : y111 = -y21 := by linear_combination h1
   rw [hy] at h2
   have hq2' : q ^ 2 + 1 ≠ 0 := by
-    intro h; apply hq2; field_simp; linear_combination h
+    intro h; apply hq2; linear_combination q⁻¹ * h - q * mul_inv_cancel₀ hq
   have key : y21 * (q ^ 4 + q ^ 2 + 1) = 0 := by
-    field_simp at h2
-    linear_combination h2
+    linear_combination (q ^ 3 + q) * h2
+      - (q + q⁻¹)⁻¹ * y21 * (q ^ 3 + q ^ 2 * q⁻¹ + 2 * q + q⁻¹) * mul_inv_cancel₀ hq
+      + y21 * (q ^ 3 * q⁻¹ + q * q⁻¹ - 1) * mul_inv_cancel₀ hq2
   have : y21 = 0 := by
     rcases mul_eq_zero.mp key with h | h
     · exact h
@@ -188,7 +189,8 @@ theorem S1_mul_S2 (hq : q ≠ 0) :
   · simp; ring
   · ext i j
     fin_cases i <;> fin_cases j <;> simp
-    all_goals first | ring1 | (field_simp; ring1) | field_simp
+    all_goals first | ring1 | linear_combination mul_inv_cancel₀ hq | linear_combination q⁻¹ * mul_inv_cancel₀ hq |
+      linear_combination 2 * mul_inv_cancel₀ hq | (left; ring1) | simp [hq]
   · simp; ring
 
 /-- **The full twist** `(σ₁σ₂)³` is `q⁶` on the trivial block, the identity on `(2,1)`,
@@ -200,7 +202,8 @@ theorem twist (hq : q ≠ 0) :
   · simp; ring
   · ext i j
     fin_cases i <;> fin_cases j <;> simp [pow_succ]
-    all_goals first | ring1 | (field_simp; ring1) | (left; ring1) | (field_simp; left; ring1) | field_simp
+    all_goals first | ring1 | linear_combination mul_inv_cancel₀ hq | linear_combination q⁻¹ * mul_inv_cancel₀ hq |
+      linear_combination 2 * mul_inv_cancel₀ hq | (left; ring1) | simp [hq]
   · simp; ring
 
 /-- **Periodicity.** Under any trace with `y₁₁₁ = 0` (convention D among them), the

@@ -12,7 +12,7 @@ For vectors `u`, `w` of `k^N` let `D(u, w)` be the derivation of `k[x_{pq}]` wit
 `Ω((u, w), (u', w')) = ⟨w', u⟩ - ⟨w, u'⟩` and `D(v, v')` is the polarisation of `D`
 (`lie_quadDer`). So the electrical Lie algebra on `m ≤ 2N` generators acts by derivations
 (`action`), with the formulas (4) and (5) of the paper (`action_gen_odd`, `action_gen_even`): this
-is Proposition 4.9, where `N = n + 1` and `m = 2n`.
+is Proposition 4.9, where `N = n + 1` and `m = 2n` (`proposition_4_9`).
 
 ## References
 
@@ -193,8 +193,7 @@ theorem form_isAlt : (-form k N).IsAlt := fun v => by
 
 /-- **Lam–Pylyavskyy, Proposition 4.9.** The electrical Lie algebra on `m ≤ 2N` generators acts by
 derivations on the polynomials in the entries of a symmetric `N × N` matrix, over any commutative
-ring. The paper has `N = n + 1` and `m = 2n`.
-Ref: [lam-pylyavskyy2015] Proposition 4.9. Cited result: arxiv-1103.3475v3#proposition:4.9 -/
+ring. The paper has `N = n + 1` and `m = 2n` (`proposition_4_9` states it as a theorem). -/
 def action {m : ℕ} (hm : m ≤ 2 * N) :
     ElectricalLie k m →ₗ⁅k⁆ Derivation k (SymPoly k N) (SymPoly k N) :=
   ElectricalLie.lift (isQuadratic_quadDer.isElectrical form_isAlt (isPath_actVec hm))
@@ -250,6 +249,30 @@ theorem action_lie {m : ℕ} (hm : m ≤ 2 * N) (a : Fin N) (ha : 2 * (a : ℕ) 
   simp only [show (2 * (a : ℕ) + 1) / 2 = a by omega, Nat.mul_div_cancel_left _ two_pos, ell_inl,
     ell_delta, Pi.sub_apply]
   ring
+
+/-- **Lam–Pylyavskyy, Proposition 4.9.** Over any commutative ring, the electrical Lie algebra
+`el_{2n}` acts by derivations on the polynomials in the entries `x_{pq} = x_{qp}` of a symmetric
+matrix of size `n + 1`, and there is exactly one action with the formulas of the paper: for
+`a = i - 1`, the generator `e_{2i-1}` acts by `x_{pq} ↦ -x_{ip} x_{iq}` and the generator `e_{2i}` by
+`x_{pq} ↦ (δ_{pi} - δ_{p,i+1}) (δ_{qi} - δ_{q,i+1})`.
+Ref: [lam-pylyavskyy2015] Proposition 4.9. Cited result: arxiv-1103.3475v3#proposition:4.9 -/
+theorem proposition_4_9 (n : ℕ) :
+    ∃! f : ElectricalLie k (2 * n) →ₗ⁅k⁆ Derivation k (SymPoly k (n + 1)) (SymPoly k (n + 1)),
+      ∀ (a : Fin n) (p q : Fin (n + 1)),
+        f (ElectricalLie.gen k ⟨2 * a, by omega⟩) (X s(p, q))
+            = -(X s(a.castSucc, p) * X s(a.castSucc, q)) ∧
+          f (ElectricalLie.gen k ⟨2 * a + 1, by omega⟩) (X s(p, q))
+            = C ((delta k (n + 1) a p - delta k (n + 1) (a + 1) p)
+                * (delta k (n + 1) a q - delta k (n + 1) (a + 1) q)) := by
+  have hm : 2 * n ≤ 2 * (n + 1) := by omega
+  refine ⟨action hm, fun a p q => ⟨action_gen_even hm a.castSucc (by simp) p q,
+    action_gen_odd hm a (by omega) p q⟩, fun f hf => ElectricalLie.hom_ext fun i => ?_⟩
+  refine der_ext fun p q => ?_
+  obtain ⟨i, hi⟩ := i
+  obtain ⟨a, rfl | rfl⟩ := Nat.even_or_odd' i
+  · exact (hf ⟨a, by omega⟩ p q).1.trans
+      (action_gen_even hm (⟨a, by omega⟩ : Fin n).castSucc (by simp; omega) p q).symm
+  · exact (hf ⟨a, by omega⟩ p q).2.trans (action_gen_odd hm a hi p q).symm
 
 end
 

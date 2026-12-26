@@ -95,7 +95,7 @@ theorem markovParamCoeff_recursion (n : ℕ) :
       + (2 * (n : ℚ) + 1) * markovParamCoeff n = 0 := by
   have hpos : (0 : ℚ) < 4 * ((n : ℚ) + 2) := by positivity
   simp only [markovParamCoeff]
-  field_simp [hpos.ne']
+  rw [mul_div_cancel₀ _ hpos.ne']
   ring
 
 end QOU.BraidKnot

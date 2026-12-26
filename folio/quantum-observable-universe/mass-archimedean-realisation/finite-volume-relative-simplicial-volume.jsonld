@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-finite-volume-relative-simplicial-volume",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:finite-volume-relative-simplicial-volume",
+  "kind": "theorem",
+  "title": "Hyperbolic 3-manifolds of finite volume that are not compact: cusps, and the relative simplicial volume (Gromov, Thurston)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-cusped-ideal-simplicial-norm",
+    "papers/quantum-observable-universe/blocks/prop-straight-volume-fundamental-cycle"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-finite-volume-relative-simplicial-volume"
+  ],
+  "cites": [
+    "references/thurston1978",
+    "references/gromov1982",
+    "references/culler1986"
+  ],
+  "tags": [
+    "simplicial-volume",
+    "hyperbolic-volume",
+    "cusps",
+    "thick-thin-decomposition",
+    "amenable-groups",
+    "regular-ideal-tetrahedron"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.exists_relative_simplicialVolume_of_finite",
+  "text": "finite-volume-relative-simplicial-volume.md",
+  "provenance": "authored"
+}

@@ -30,10 +30,9 @@ open Set PolygonalLink MvPolynomial Topology
 
 variable {m : ℕ}
 
-section
-variable (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (d : ℕ → ℝ × ℝ) (D : Fin (m + 1) → ℕ → ℝ × ℝ)
-
-/-! ## General position of the data -/
+section general
+variable (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) {𝕜 : Type*} [CommRing 𝕜]
+  (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜)
 
 /-- **Data in general position.** -/
 structure InGeneral : Prop where
@@ -43,6 +42,13 @@ structure InGeneral : Prop where
   pairs : ∀ k, k < M → ∀ p q p' q', p ≠ q → p' ≠ q' → p ≠ p' → p ≠ q' →
     ((D p k).1 - (D q k).1) * ((angDataNext M σ D p' k).1 - (angDataNext M σ D q' k).1) -
       ((angDataNext M σ D p k).1 - (angDataNext M σ D q k).1) * ((D p' k).1 - (D q' k).1) ≠ 0
+
+end general
+
+section
+variable (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (d : ℕ → ℝ × ℝ) (D : Fin (m + 1) → ℕ → ℝ × ℝ)
+
+/-! ## General position of the data -/
 
 /-- The place of the data after half-plane `k`. -/
 def nextPos (hM : 0 < M) (p : Fin (m + 1)) (k : Fin M) : Fin (m + 1) × Fin M :=
@@ -150,7 +156,8 @@ theorem exists_general (hM : 3 ≤ M) (x₀ : Coord m M → ℝ) {ε : ℝ} (hε
     simpa [P₃] using this
 
 /-- Data in general position are slab-distinct. -/
-lemma InGeneral.slabDistinct (h : InGeneral M σ D) : SlabDistinct M σ D := by
+lemma InGeneral.slabDistinct {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+    {D : Fin (m + 1) → ℕ → 𝕜 × 𝕜} (h : InGeneral M σ D) : SlabDistinct M σ D := by
   intro k hk t _ p p' e
   by_contra hne
   refine h.height k hk p p' hne ?_

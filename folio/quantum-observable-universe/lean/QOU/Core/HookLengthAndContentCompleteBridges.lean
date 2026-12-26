@@ -41,12 +41,10 @@ Completes the unification and cross-module bridging of Young-diagram cell statis
    symmetry `TwoFiltrationBridge.hookLength μ.transpose c.swap = TwoFiltrationBridge.hookLength μ c`
    and `QOU.BraidKnot.gbDepth μ.transpose = QOU.BraidKnot.gbDepth μ`.
 
-3. **§3 — Division-Free `[CommRing R]` Realizations of `TwoFiltrationBridge.SeminormalEigenvalue`:**
-   Constructs explicit, unconditional `SeminormalEigenvalue R` structures for both:
-   - additive `S_n` Jucys–Murphy content eigenvalues `c ↦ (c : R)` over `[Ring R] [CharZero R]`;
-   - multiplicative `H_n(q)` Jucys–Murphy content eigenvalues `c ↦ ((q ^ (2 * c) : Rˣ) : R)` over any
-     strict ordered commutative ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with
-     `1 < (q : R)` (`0` `[Field]` binders), proving `#{q^{2 c(□)} : □ ∈ μ} = gbDepth μ`.
+3. **§3 — Counting Jucys–Murphy eigenvalues:** `#{f(c(□)) : □ ∈ μ} = gbDepth μ` for `f` the cast to a
+   ring of characteristic zero (the symmetric group) and for `f(c) = q^{2c}` over a strictly ordered
+   commutative ring with `1 < q` (the Hecke algebra). The form at every generic `q`, with the
+   eigenvalues of the actual Jucys–Murphy elements, is in `BraidKnotOctonion.GbDepthJucysMurphy`.
 
 -- Ref: [macdonald1995] I. G. Macdonald, Symmetric Functions and Hall Polynomials, 2nd ed., Oxford (1995), §I.1.
 -- Ref: [murphy1995] G. E. Murphy, J. Algebra 173 (1995), 97–121.
@@ -210,14 +208,14 @@ theorem gbDepth_transpose (μ : YoungDiagram) :
     exact Finset.le_sup
       (f := fun d => QOU.BraidKnot.TwoFiltrationBridge.hookLength μ.transpose d) hswap
 
-/-! ## §3. Division-Free `[CommRing R]` Realizations of `TwoFiltrationBridge.SeminormalEigenvalue` -/
+/-! ## §3. Counting Jucys–Murphy eigenvalues -/
 
-/-- Additive `S_n` Jucys–Murphy content-eigenvalue realization `c ↦ (c : R)` of
-`QOU.BraidKnot.SeminormalEigenvalue R` over any `[Ring R] [CharZero R]`. -/
-def seminormalEigenvalueAdd (R : Type*) [Ring R] [CharZero R] :
-    QOU.BraidKnot.SeminormalEigenvalue R where
-  eigenOfContent := fun c => (c : R)
-  eigenOfContent_injective := Int.cast_injective
+/-- For the symmetric group the Jucys–Murphy eigenvalues are the contents, read in any ring of
+characteristic zero; there are `gbDepth μ` of them on the block `μ`. -/
+theorem card_additive_jm_eigenvalues_eq_gbDepth (R : Type*) [Ring R] [CharZero R] [DecidableEq R]
+    (μ : YoungDiagram) (h : μ.cells.Nonempty) :
+    (μ.cells.image fun c => ((content c : ℤ) : R)).card = QOU.BraidKnot.gbDepth μ :=
+  QOU.BraidKnot.card_image_content_comp Int.cast_injective μ h
 
 /-- Strict monotonicity of integer-exponent unit powers `n ↦ ((u ^ n : Rˣ) : R)` when `1 < u`
 over any strict ordered commutative ring (`0` `[Field]` binders). -/
@@ -250,19 +248,6 @@ theorem units_zpow_strictMono {R : Type*} [CommRing R] [LinearOrder R] [IsStrict
   rw [hstep]
   exact lt_mul_of_one_lt_right (hupos n) hu
 
-/-- Multiplicative `H_n(q)` Jucys–Murphy content-eigenvalue realization
-`c ↦ ((q ^ (2 * c) : Rˣ) : R)` of `QOU.BraidKnot.SeminormalEigenvalue R` over any strict ordered
-commutative ring with `1 < q` (`0` `[Field]` binders). -/
-def seminormalEigenvalueMul {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q : Rˣ) (hq : 1 < (q : R)) :
-    QOU.BraidKnot.SeminormalEigenvalue R where
-  eigenOfContent := fun c => (((q ^ (2 * c) : Rˣ) : R))
-  eigenOfContent_injective := by
-    have hsm : StrictMono (fun c : ℤ => (((q ^ (2 * c) : Rˣ) : R))) := by
-      intro a b hab
-      exact units_zpow_strictMono q hq (by omega)
-    exact hsm.injective
-
 /-- **Unconditional `[CommRing R]` cardinality identity for multiplicative JM eigenvalues (`0bt9`):**
 for every nonempty `μ : YoungDiagram` and unit `q : Rˣ` with `1 < q`, the number of distinct
 `q^{2 c(□)}` eigenvalues across `μ` equals `gbDepth μ`. -/
@@ -271,7 +256,8 @@ theorem card_multiplicative_jm_eigenvalues_eq_gbDepth
     (q : Rˣ) (hq : 1 < (q : R)) (μ : YoungDiagram) (h : μ.cells.Nonempty) :
     (μ.cells.image (fun c => (((q ^ (2 * content c) : Rˣ) : R)))).card =
       QOU.BraidKnot.gbDepth μ := by
-  letI : QOU.BraidKnot.SeminormalEigenvalue R := seminormalEigenvalueMul q hq
-  exact QOU.BraidKnot.gbDepth_eq_card_eigen (K := R) μ h
+  have hsm : StrictMono (fun c : ℤ => (((q ^ (2 * c) : Rˣ) : R))) := fun a b hab =>
+    units_zpow_strictMono q hq (by omega)
+  exact QOU.BraidKnot.card_image_content_comp hsm.injective μ h
 
 end QOU.MathlibExt.YoungDiagramCells

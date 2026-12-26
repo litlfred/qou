@@ -42,6 +42,22 @@
         "reviewed_at": "2026-12-08T00:27:51.195Z",
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "evidence": "kenyon-angle-divided-powers.lean:91-136 covers preamble (sig1*sig2inv = Vmat, Vmat_trace = -(qi^2*phi12 q), -(1+(q-qi)^2) = same, det = 1), item 1 (lam*mu=1, (lam-mu)^2 = t^2-4), item 2 (lamInt_spec), item 3 (lam^n[n+1] = qInt(lam^2)(n+1), lam^triShift n * qFactBal = qFact(lam^2), X.dp 1^n = (lam^triShift n * qFactBal) . X.dp n in every QDividedPowerFamily, lamInt 2 n = n, qBinom 1 = choose), item 4 (cayley_cleared; phi12_not_isUnit_ground proved here via Z/13 at q=2), item 5 (t = 3-(q+qi)^2, V^2+1 = tV, t=0 iff phi12=0 iff V^2=-1, Z/13, char 3, char 2), item 6 (phi12 > 0 over any strict ordered ring, more general than ordered field). Over CommRing, no field; sorry-free. Narrative proof explains each step (recursions, Cramer/Cayley-Hamilton (1,2) entry, unit-preserving map to Z/13)."
+      },
+      {
+        "field_hash": {
+          "md": "88594bf323ca",
+          "ts": "d49933dd874b",
+          "lean": "5f44fea8c590"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T01:53:58.018Z",
+        "reviewed_sha": "dfed577d1c454461fdbb18d4018d66b113922d32",
+        "notes": "RT-3 pass 30 fix (owner card 2026-12-23 01:49Z): wording corrected (basis named, t = 2 quotient, circle-bundle section); the Lean statement is unchanged and matches."
       }
     ]
   }

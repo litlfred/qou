@@ -32,6 +32,9 @@ side that may be pushed outwards.
 * `arc₃_pathInj`, `arc₅_pathInj`, `arc₃_avoid`, `arc₅_avoid` : both arcs are simple and stay off
   the strip `l ≤ x < r`, `z < T` (at `x = l` only the height `0` is excluded).
 
+Scalars: any ordered commutative ring for the arcs and the systems. Only `deltaEquiv_arc₃_arc₅`,
+which uses midpoints, is stated over `ℝ`.
+
 No `sorry`, no axiom, no empirical input.
 -/
 
@@ -39,51 +42,55 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
+section ring
+
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
 /-- The half-open pieces of the path `w 0, …, w M` are jointly injective. -/
-def PathInj (M : ℕ) (w : ℕ → ℝ × ℝ) : Prop :=
-  ∀ j < M, ∀ j' < M, ∀ u ∈ Ico (0 : ℝ) 1, ∀ u' ∈ Ico (0 : ℝ) 1,
+def PathInj (M : ℕ) (w : ℕ → 𝕜 × 𝕜) : Prop :=
+  ∀ j < M, ∀ j' < M, ∀ u ∈ Ico (0 : 𝕜) 1, ∀ u' ∈ Ico (0 : 𝕜) 1,
     (1 - u) • w j + u • w (j + 1) = (1 - u') • w j' + u' • w (j' + 1) → j = j' ∧ u = u'
 
 /-- The point `(w.1, y, w.2)`. -/
-def arcPt (y : ℝ) (w : ℝ × ℝ) : Fin 3 → ℝ := ![w.1, y, w.2]
+def arcPt (y : 𝕜) (w : 𝕜 × 𝕜) : Fin 3 → 𝕜 := ![w.1, y, w.2]
 
 /-- The linear functional `x - y`. -/
-noncomputable def subYX : (Fin 3 → ℝ) →ₗ[ℝ] ℝ :=
-  (LinearMap.proj 0 : (Fin 3 → ℝ) →ₗ[ℝ] ℝ) - (LinearMap.proj 1 : (Fin 3 → ℝ) →ₗ[ℝ] ℝ)
+noncomputable def subYX : (Fin 3 → 𝕜) →ₗ[𝕜] 𝕜 :=
+  (LinearMap.proj 0 : (Fin 3 → 𝕜) →ₗ[𝕜] 𝕜) - (LinearMap.proj 1 : (Fin 3 → 𝕜) →ₗ[𝕜] 𝕜)
 
-@[simp] lemma arcPt_zero (y : ℝ) (w : ℝ × ℝ) : arcPt y w 0 = w.1 := rfl
-@[simp] lemma arcPt_one (y : ℝ) (w : ℝ × ℝ) : arcPt y w 1 = y := rfl
-@[simp] lemma arcPt_two (y : ℝ) (w : ℝ × ℝ) : arcPt y w 2 = w.2 := rfl
+@[simp] lemma arcPt_zero (y : 𝕜) (w : 𝕜 × 𝕜) : arcPt y w 0 = w.1 := rfl
+@[simp] lemma arcPt_one (y : 𝕜) (w : 𝕜 × 𝕜) : arcPt y w 1 = y := rfl
+@[simp] lemma arcPt_two (y : 𝕜) (w : 𝕜 × 𝕜) : arcPt y w 2 = w.2 := rfl
 
 variable {S Q : Type*}
 
 /-- Starts of the pieces of the arcs. -/
-def arcS (y : Q → ℝ) (M : ℕ) (a : Q → ℕ → ℝ × ℝ) (i : Q × Fin M) : Fin 3 → ℝ :=
+def arcS (y : Q → 𝕜) (M : ℕ) (a : Q → ℕ → 𝕜 × 𝕜) (i : Q × Fin M) : Fin 3 → 𝕜 :=
   arcPt (y i.1) (a i.1 i.2)
 
 /-- Ends of the pieces of the arcs. -/
-def arcT (y : Q → ℝ) (M : ℕ) (a : Q → ℕ → ℝ × ℝ) (i : Q × Fin M) : Fin 3 → ℝ :=
+def arcT (y : Q → 𝕜) (M : ℕ) (a : Q → ℕ → 𝕜 × 𝕜) (i : Q × Fin M) : Fin 3 → 𝕜 :=
   arcPt (y i.1) (a i.1 (i.2 + 1))
 
-lemma arcPt_lerp (y : ℝ) (w w' : ℝ × ℝ) (u : ℝ) :
+lemma arcPt_lerp (y : 𝕜) (w w' : 𝕜 × 𝕜) (u : 𝕜) :
     (1 - u) • arcPt y w + u • arcPt y w' = arcPt y ((1 - u) • w + u • w') := by
   ext i; fin_cases i <;> simp [arcPt]; ring
 
 /-- **Strands and arcs that join up and do not meet form an edge system.** The arc of `q` is the
 path `w q 0, …, w q M`. -/
-theorem edgeSystem_strandsArcs {s t : S → Fin 3 → ℝ} {M : ℕ} (hM : 0 < M)
-    {w : Q → ℕ → Fin 3 → ℝ}
-    (hS : ∀ (i j : S) (u u' : ℝ), u ∈ Ico (0 : ℝ) 1 → u' ∈ Ico (0 : ℝ) 1 →
+theorem edgeSystem_strandsArcs {s t : S → Fin 3 → 𝕜} {M : ℕ} (hM : 0 < M)
+    {w : Q → ℕ → Fin 3 → 𝕜}
+    (hS : ∀ (i j : S) (u u' : 𝕜), u ∈ Ico (0 : 𝕜) 1 → u' ∈ Ico (0 : 𝕜) 1 →
       (1 - u) • s i + u • t i = (1 - u') • s j + u' • t j → i = j ∧ u = u')
-    (hW : ∀ q q', ∀ j < M, ∀ j' < M, ∀ u ∈ Ico (0 : ℝ) 1, ∀ u' ∈ Ico (0 : ℝ) 1,
+    (hW : ∀ q q', ∀ j < M, ∀ j' < M, ∀ u ∈ Ico (0 : 𝕜) 1, ∀ u' ∈ Ico (0 : 𝕜) 1,
       (1 - u) • w q j + u • w q (j + 1) = (1 - u') • w q' j' + u' • w q' (j' + 1) →
         q = q' ∧ j = j' ∧ u = u')
-    (hA : ∀ i, ∀ u ∈ Ico (0 : ℝ) 1, ∀ q, ∀ j < M, ∀ u' ∈ Ico (0 : ℝ) 1,
+    (hA : ∀ i, ∀ u ∈ Ico (0 : 𝕜) 1, ∀ q, ∀ j < M, ∀ u' ∈ Ico (0 : 𝕜) 1,
       (1 - u) • s i + u • t i ≠ (1 - u') • w q j + u' • w q (j + 1))
     (he : ∀ i, (∃ j, s j = t i) ∨ ∃ q, w q 0 = t i)
     (hst : ∀ i, (∃ j, t j = s i) ∨ ∃ q, w q M = s i)
     (ha : ∀ q, ∃ j, s j = w q M) (ha' : ∀ q, ∃ j, t j = w q 0) :
-    EdgeSystem (Sum.elim s fun i : Q × Fin M => w i.1 i.2)
+    EdgeSystem 𝕜 (Sum.elim s fun i : Q × Fin M => w i.1 i.2)
       (Sum.elim t fun i : Q × Fin M => w i.1 (i.2 + 1)) := by
   refine ⟨?_, ?_, ?_⟩
   · rintro (i | ⟨q, k⟩) (j | ⟨q', k'⟩) u u' hu hu' h
@@ -118,18 +125,18 @@ theorem edgeSystem_strandsArcs {s t : S → Fin 3 → ℝ} {M : ℕ} (hM : 0 < M
 
 /-- **Strands closed by arcs in different parallel planes form an edge system**, when each arc
 is a simple path in its plane that stays off the strands. -/
-theorem edgeSystem_stripArcs {s t : S → Fin 3 → ℝ} {y : Q → ℝ} {M : ℕ} (hM : 0 < M)
-    {a : Q → ℕ → ℝ × ℝ}
-    (hS : ∀ (i j : S) (u u' : ℝ), u ∈ Ico (0 : ℝ) 1 → u' ∈ Ico (0 : ℝ) 1 →
+theorem edgeSystem_stripArcs {s t : S → Fin 3 → 𝕜} {y : Q → 𝕜} {M : ℕ} (hM : 0 < M)
+    {a : Q → ℕ → 𝕜 × 𝕜}
+    (hS : ∀ (i j : S) (u u' : 𝕜), u ∈ Ico (0 : 𝕜) 1 → u' ∈ Ico (0 : 𝕜) 1 →
       (1 - u) • s i + u • t i = (1 - u') • s j + u' • t j → i = j ∧ u = u')
     (hy : Function.Injective y) (hP : ∀ q, PathInj M (a q))
-    (hA : ∀ i, ∀ u ∈ Ico (0 : ℝ) 1, ∀ q, ((1 - u) • s i + u • t i) 1 = y q →
-      ∀ j < M, ∀ u' ∈ Ico (0 : ℝ) 1, (1 - u') • a q j + u' • a q (j + 1) ≠
+    (hA : ∀ i, ∀ u ∈ Ico (0 : 𝕜) 1, ∀ q, ((1 - u) • s i + u • t i) 1 = y q →
+      ∀ j < M, ∀ u' ∈ Ico (0 : 𝕜) 1, (1 - u') • a q j + u' • a q (j + 1) ≠
         (((1 - u) • s i + u • t i) 0, ((1 - u) • s i + u • t i) 2))
     (he : ∀ i, (∃ j, s j = t i) ∨ ∃ q, arcPt (y q) (a q 0) = t i)
     (hst : ∀ i, (∃ j, t j = s i) ∨ ∃ q, arcPt (y q) (a q M) = s i)
     (ha : ∀ q, ∃ j, s j = arcPt (y q) (a q M)) (ha' : ∀ q, ∃ j, t j = arcPt (y q) (a q 0)) :
-    EdgeSystem (Sum.elim s (arcS y M a)) (Sum.elim t (arcT y M a)) := by
+    EdgeSystem 𝕜 (Sum.elim s (arcS y M a)) (Sum.elim t (arcT y M a)) := by
   refine edgeSystem_strandsArcs (w := fun q j => arcPt (y q) (a q j)) hM hS ?_ ?_ he hst ha ha'
   · intro q q' j hj j' hj' u hu u' hu' h
     rw [arcPt_lerp, arcPt_lerp] at h
@@ -144,7 +151,7 @@ theorem edgeSystem_stripArcs {s t : S → Fin 3 → ℝ} {y : Q → ℝ} {M : �
 /-! ## The two arcs -/
 
 /-- The rectangle from `(r, 0)` up to height `T`, across, and down to `(l, 0)`. -/
-def arc₃ (l r T : ℝ) : ℕ → ℝ × ℝ
+def arc₃ (l r T : 𝕜) : ℕ → 𝕜 × 𝕜
   | 0 => (r, 0)
   | 1 => (r, T)
   | 2 => (l, T)
@@ -152,7 +159,7 @@ def arc₃ (l r T : ℝ) : ℕ → ℝ × ℝ
 
 /-- The arc from `(r, 0)` to `(l, 0)` over the height `T`, with corners `(r + δ, α)` and
 `(l - δ', α')`. -/
-def arc₅ (l r T δ α δ' α' : ℝ) : ℕ → ℝ × ℝ
+def arc₅ (l r T δ α δ' α' : 𝕜) : ℕ → 𝕜 × 𝕜
   | 0 => (r, 0)
   | 1 => (r + δ, α)
   | 2 => (r + δ, T)
@@ -161,7 +168,7 @@ def arc₅ (l r T δ α δ' α' : ℝ) : ℕ → ℝ × ℝ
   | _ => (l, 0)
 
 /-- The conditions under which `arc₅` is simple and stays off the strip. -/
-structure ArcOK (l r T δ α δ' α' : ℝ) : Prop where
+structure ArcOK (l r T δ α δ' α' : 𝕜) : Prop where
   lr : l < r
   δ0 : 0 ≤ δ
   α0 : 0 ≤ α
@@ -172,7 +179,7 @@ structure ArcOK (l r T δ α δ' α' : ℝ) : Prop where
   αT' : α' < T
   pos' : 0 < δ' ∨ 0 < α'
 
-variable {l r T δ α δ' α' : ℝ}
+variable {l r T δ α δ' α' : 𝕜}
 
 theorem arc₃_pathInj (hlr : l < r) (hT : 0 < T) : PathInj 3 (arc₃ l r T) := by
   rintro j hj j' hj' u ⟨hu0, hu1⟩ u' ⟨hu0', hu1'⟩ h
@@ -191,8 +198,8 @@ theorem arc₃_pathInj (hlr : l < r) (hT : 0 < T) : PathInj 3 (arc₃ l r T) := 
     | (exfalso; nlinarith [mul_pos (sub_pos.2 hu1) (sub_pos.2 hlr), mul_pos (sub_pos.2 hu1) hT,
         mul_pos (sub_pos.2 hu1') (sub_pos.2 hlr), mul_pos (sub_pos.2 hu1') hT])
 
-theorem arc₃_avoid (hlr : l < r) (hT : 0 < T) {j : ℕ} (hj : j < 3) {u : ℝ}
-    (hu : u ∈ Ico (0 : ℝ) 1) {x z : ℝ} (hx : l ≤ x) (hx' : x < r) (hz : z < T)
+theorem arc₃_avoid (hlr : l < r) (hT : 0 < T) {j : ℕ} (hj : j < 3) {u : 𝕜}
+    (hu : u ∈ Ico (0 : 𝕜) 1) {x z : 𝕜} (hx : l ≤ x) (hx' : x < r) (hz : z < T)
     (h0 : x = l → z = 0) : (1 - u) • arc₃ l r T j + u • arc₃ l r T (j + 1) ≠ (x, z) := by
   obtain ⟨hu0, hu1⟩ := hu
   intro h
@@ -206,7 +213,7 @@ theorem arc₃_avoid (hlr : l < r) (hT : 0 < T) {j : ℕ} (hj : j < 3) {u : ℝ}
     rcases h2 with h2 | h2 <;> linarith
 
 /-- Coordinates of the points of `arc₅`. -/
-lemma arc₅_lerp (j : ℕ) (hj : j < 5) (u : ℝ) :
+lemma arc₅_lerp (j : ℕ) (hj : j < 5) (u : 𝕜) :
     (1 - u) • arc₅ l r T δ α δ' α' j + u • arc₅ l r T δ α δ' α' (j + 1) =
       match j with
       | 0 => (r + u * δ, u * α)
@@ -254,7 +261,7 @@ theorem arc₅_pathInj (h : ArcOK l r T δ α δ' α') : PathInj 5 (arc₅ l r T
     ⟨mul_pos (sub_pos.2 hu1) h, mul_pos (sub_pos.2 hu1') h⟩
   have c4 : 0 < α' → 0 < (1 - u) * α' ∧ 0 < (1 - u') * α' := fun h =>
     ⟨mul_pos (sub_pos.2 hu1) h, mul_pos (sub_pos.2 hu1') h⟩
-  have cancel : ∀ {x : ℝ}, 0 < x → u * x = u' * x → u = u' := fun hx h =>
+  have cancel : ∀ {x : 𝕜}, 0 < x → u * x = u' * x → u = u' := fun hx h =>
     mul_right_cancel₀ hx.ne' h
   interval_cases j <;> interval_cases j' <;> simp only at h1 h2
   all_goals first
@@ -279,8 +286,8 @@ theorem arc₅_pathInj (h : ArcOK l r T δ α δ' α') : PathInj 5 (arc₅ l r T
           · have := c3 hp'; linarith
           · have := c4 hp'; linarith))
 
-theorem arc₅_avoid (h : ArcOK l r T δ α δ' α') {j : ℕ} (hj : j < 5) {u : ℝ}
-    (hu : u ∈ Ico (0 : ℝ) 1) {x z : ℝ} (hx : l ≤ x) (hx' : x < r) (hz : z < T)
+theorem arc₅_avoid (h : ArcOK l r T δ α δ' α') {j : ℕ} (hj : j < 5) {u : 𝕜}
+    (hu : u ∈ Ico (0 : 𝕜) 1) {x z : 𝕜} (hx : l ≤ x) (hx' : x < r) (hz : z < T)
     (h0 : x = l → z = 0) :
     (1 - u) • arc₅ l r T δ α δ' α' j + u • arc₅ l r T δ α δ' α' (j + 1) ≠ (x, z) := by
   obtain ⟨hlr, hδ, hα, hαT, hp, hδ', hα', hαT', hp'⟩ := h
@@ -307,6 +314,10 @@ theorem arc₅_avoid (h : ArcOK l r T δ α δ' α') {j : ℕ} (hj : j < 5) {u :
 
 /-! ## From one arc to the other -/
 
+end ring
+
+variable {S Q : Type*}
+
 /-- The points of `arc₃` with the midpoints of its vertical sides inserted, side by side. -/
 noncomputable def midChain (l r T : ℝ) : ℕ → ℕ → ℝ × ℝ
   | 0, 0 => (r, 0)
@@ -321,7 +332,7 @@ noncomputable def midChain (l r T : ℝ) : ℕ → ℕ → ℝ × ℝ
 /-- **Inserting the midpoints of the vertical sides** turns the arcs `arc₃` into the arcs
 `arc₅` with corners on the sides. -/
 theorem deltaEquiv_arc₃_arc₅ {s t : S → Fin 3 → ℝ} {y l r : Q → ℝ} {T : ℝ} (hT : 0 < T)
-    (h : EdgeSystem (Sum.elim s (arcS y 3 fun q => arc₃ (l q) (r q) T))
+    (h : EdgeSystem ℝ (Sum.elim s (arcS y 3 fun q => arc₃ (l q) (r q) T))
       (Sum.elim t (arcT y 3 fun q => arc₃ (l q) (r q) T)))
     {L L' : PolygonalLink ℝ (Fin 3 → ℝ)}
     (hL : L.dedges = edgeSet (Sum.elim s (arcS y 3 fun q => arc₃ (l q) (r q) T))

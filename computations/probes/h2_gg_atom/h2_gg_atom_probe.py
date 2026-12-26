@@ -16,8 +16,6 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
-mp.mp.dps = max(mp.mp.dps, 40)  # the h2_one_rule base works at 40 dps; stated here so this
-                                # probe does not rely on an import side effect two modules away
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "h2_one_rule"))
@@ -57,12 +55,8 @@ def h2_rows(block_fn, lo):
             w1, _ = kct.atom("pe", False)
             w2, _ = kct.atom(atom2, False)
             x = w1 + kct.shift(w2, 6)
-            prefix = {}
-            for lam in two_row(N):
-                dim = kct.cols(list(lam))[1]
-                I = [[ONE if i == j else ZERO for j in range(dim)] for i in range(dim)]
-                prefix[lam] = kct.right_apply(I, x, list(lam))
-            dx = {lam: [prefix[lam][i][i] for i in range(len(prefix[lam]))] for lam in prefix}
+            prefix = base.build_prefix(x, N)
+            dx = base.prefix_diag(prefix)
             trx = mp.fsum(y(l) * mp.fsum(dx[l]) for l in two_row(N))
             rows = []
             for k in (0, 1, 2, 3):
@@ -89,6 +83,11 @@ def vm(m):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = []
 
     def check(name, ok, src):

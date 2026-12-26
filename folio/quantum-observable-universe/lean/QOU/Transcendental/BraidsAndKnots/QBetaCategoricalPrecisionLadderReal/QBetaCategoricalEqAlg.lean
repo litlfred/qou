@@ -44,6 +44,7 @@ theorem Q_beta_categorical_eq_alg (q m_e : ℝ) :
   unfold Q_beta_categorical Q_beta_categorical_alg
     N2_factor N3_factor N4_factor N5_factor
     N2_factor_alg N3_factor_alg N4_factor_alg N5_factor_alg jonesHopfClassicalLimit
+  rw [Ring.inverse_eq_inv']
   ring
 
 end QOU.BraidKnot

@@ -194,9 +194,46 @@ def balanced_moments_ref(rv, kmax: int):
     return out
 
 
+try:
+    import flint as _flint
+except ImportError:  # pragma: no cover
+    _flint = None
+
+
 def qd_jacobi(ms, K):
     """Monic Jacobi data from moments via the quotient-difference
     algorithm (Rutishauser; Gautschi). Field-agnostic."""
+    use_fmpq = _flint is not None and isinstance(ms[0], Fr)
+    use_arb = _flint is not None and not use_fmpq and isinstance(ms[0], mpf)
+    if use_fmpq:
+        ms = [_flint.fmpq(m.numerator, m.denominator) for m in ms]
+    elif use_arb:
+        wdps = mp.dps + 30
+        with _flint.ctx.workdps(wdps):
+            ms_a = [_flint.arb(mp.nstr(m, wdps)) for m in ms]
+            N = len(ms_a) - 1
+            qc = [ms_a[n + 1] / ms_a[n] for n in range(N)]
+            ec = [_flint.arb(0)] * N
+            q0 = [qc[0]]
+            e0 = []
+            for _k in range(1, K):
+                en = [qc[n + 1] - qc[n] + ec[n + 1] for n in range(len(qc) - 1)]
+                qn = [qc[n + 1] * en[n + 1] / en[n] for n in range(len(en) - 1)]
+                e0.append(en[0])
+                if qn:
+                    q0.append(qn[0])
+                qc, ec = qn, en
+                if not qc:
+                    break
+            al_a = [q0[0]] + [q0[k] + e0[k - 1] for k in range(1, len(q0))]
+            be_a = [q0[k - 1] * e0[k - 1]
+                    for k in range(1, min(len(q0), len(e0)) + 1)]
+            if all(x.is_finite() for x in al_a) and all(x.is_finite() for x in be_a):
+                sdps = mp.dps + 12
+                return (
+                    [mpf(x.str(sdps, radius=False)) for x in al_a],
+                    [mpf(x.str(sdps, radius=False)) for x in be_a],
+                )
     N = len(ms) - 1
     qc = [ms[n + 1] / ms[n] for n in range(N)]
     ec = [ms[0] * 0] * N
@@ -214,6 +251,9 @@ def qd_jacobi(ms, K):
     al = [q0[0]] + [q0[k] + e0[k - 1] for k in range(1, len(q0))]
     be = [q0[k - 1] * e0[k - 1]
           for k in range(1, min(len(q0), len(e0)) + 1)]
+    if use_fmpq:
+        al = [Fr(int(x.p), int(x.q)) for x in al]
+        be = [Fr(int(x.p), int(x.q)) for x in be]
     return al, be
 
 
@@ -243,7 +283,58 @@ def monic_p_at_zero(al, be, K):
     return P0
 
 
-def sym_trunc_eig(al_f, be_f, N, tshift=None):
+def sym_trunc_eig(al_f, be_f, N, tshift=None, need_weights=True):
+    if _flint is not None:
+        wdps = mp.dps + 24
+        with _flint.ctx.workdps(wdps):
+            M = _flint.arb_mat(N, N)
+            for i in range(N):
+                di = _flint.arb(mp.nstr(al_f[i], wdps))
+                if i == N - 1 and tshift is not None:
+                    di = di + _flint.arb(mp.nstr(tshift, wdps))
+                M[i, i] = di
+                if i + 1 < N:
+                    off = _flint.arb(mp.nstr(be_f[i], wdps)).sqrt()
+                    M[i, i + 1] = off
+                    M[i + 1, i] = off
+            if need_weights:
+                vals, vecs = M.eig(right=True, algorithm="approx")
+                pairs = []
+                ok_fl = True
+                for j in range(N):
+                    lr = vals[j].real
+                    if not lr.is_finite():
+                        ok_fl = False
+                        break
+                    v0 = vecs[0, j].real
+                    n2 = _flint.arb(0)
+                    for k in range(N):
+                        vk = vecs[k, j].real
+                        n2 = n2 + vk * vk
+                    wj = (v0 * v0) / n2
+                    if not wj.is_finite():
+                        ok_fl = False
+                        break
+                    pairs.append((
+                        mpf(lr.str(mp.dps + 12, radius=False)),
+                        mpf(wj.str(mp.dps + 12, radius=False)),
+                    ))
+                if ok_fl:
+                    pairs.sort(key=lambda p: p[0])
+                    return [p[0] for p in pairs], [p[1] for p in pairs]
+            else:
+                vals = M.eig(right=False, algorithm="approx")
+                ok_fl = True
+                lams = []
+                for j in range(N):
+                    lr = vals[j].real
+                    if not lr.is_finite():
+                        ok_fl = False
+                        break
+                    lams.append(mpf(lr.str(mp.dps + 12, radius=False)))
+                if ok_fl:
+                    lams.sort()
+                    return lams, None
     A = mp.zeros(N)
     for i in range(N):
         A[i, i] = al_f[i]
@@ -303,24 +394,80 @@ def sw_beta(qt, n):
     return qt ** (4 * n - 3) - qt ** (3 * n - 3)
 
 
+_ARAM_ARB_CACHE: dict = {}
+
+
+def _aram_arb_ratios(w_str: str, wdps: int, need: int):
+    key = (w_str, wdps)
+    entry = _ARAM_ARB_CACHE.get(key)
+    with _flint.ctx.workdps(wdps):
+        if entry is None:
+            wa = _flint.arb(w_str)
+            entry = [wa, wa * wa, _flint.arb(1), wa, []]  # w, w2, w^n, w^{2n+1}, ratios
+            _ARAM_ARB_CACHE[key] = entry
+        wa, w2, wn, w2n1, ratios = entry
+        while len(ratios) < need:
+            wn = wn * wa
+            ratios.append(-w2n1 / (_flint.arb(1) - wn))
+            w2n1 = w2n1 * w2
+        entry[2] = wn
+        entry[3] = w2n1
+        return ratios
+
+
 def a_ramanujan(w, z, tol_exp):
     """A_w(z) = sum_n w^{n^2} (-z)^n / (w;w)_n (Ramanujan entire
     function), incremental terms; stops when |term| < 10^-tol_exp *
     max|term|. Returns (value, max_term_magnitude)."""
+    if _flint is not None:
+        wdps = mp.dps + 30
+        w_str = mp.nstr(w, wdps)
+        with _flint.ctx.workdps(wdps):
+            za = _flint.arb(mp.nstr(z, wdps))
+            tol_a = _flint.arb(10) ** (-tol_exp)
+            one = _flint.arb(1)
+            term = one
+            s = one
+            mx = one
+            n = 0
+            ratios = _aram_arb_ratios(w_str, wdps, 64)
+            while True:
+                if n >= len(ratios):
+                    ratios = _aram_arb_ratios(w_str, wdps, len(ratios) * 2)
+                term = term * ratios[n] * za
+                n += 1
+                s = s + term
+                a = abs(term)
+                if a > mx:
+                    mx = a
+                if n > 8 and a < mx * tol_a:
+                    break
+                if n > 4000:
+                    raise RuntimeError("A_w series did not converge")
+            if s.is_finite() and mx.is_finite() and (not (0 in s)):
+                sdps = mp.dps + 12
+                return (
+                    mpf(s.str(sdps, radius=False)),
+                    mpf(mx.str(sdps, radius=False)),
+                )
     term = mpf(1)
     s = mpf(1)
     mx = mpf(1)
     n = 0
     w2n1 = w                      # w^{2n+1}
+    wn = mpf(1)
+    w2 = w * w
+    tol_m = mpf(10) ** (-tol_exp)
     while True:
         n += 1
-        term = term * w2n1 * (-z) / (1 - w ** n)
+        wn = wn * w
+        term = term * w2n1 * (-z) / (1 - wn)
         s += term
         a = abs(term)
         if a > mx:
             mx = a
-        w2n1 = w2n1 * w * w
-        if n > 8 and a < mx * mpf(10) ** (-tol_exp):
+        w2n1 = w2n1 * w2
+        if n > 8 and a < mx * tol_m:
             break
         if n > 4000:
             raise RuntimeError("A_w series did not converge")
@@ -433,137 +580,140 @@ def block_u1_sw_closed_form(wb: WitnessBuilder):
 
 def block_u2_d_equals_ramanujan(wb: WitnessBuilder):
     _ok: list[bool] = []
-    mp.dps = 220
-    qt = mpf(36) / 25
-    pt = 1 / qt
-    Lq = mlog(qt)
-    KK = 150
-    alf = [sw_alpha(qt, n) for n in range(KK)]
-    bef = [sw_beta(qt, n) for n in range(1, KK)]
-    # (a) exact q-difference equation of A_w, coefficient-wise, k <= 25
-    wsym, zsym = sp.symbols("wsym zsym", positive=True)
-    kmax = 25
-    poch = [sp.Integer(1)]
-    for n in range(1, kmax + 2):
-        poch.append(sp.simplify(poch[-1] * (1 - wsym ** n)))
-    a_coef = [wsym ** (n * n) * (-1) ** n / poch[n]
-              for n in range(kmax + 2)]
-    for n in range(kmax + 1):
-        # z^n coefficient of A(z) - A(wz) + wz A(w^2 z) must vanish:
-        # c_n - c_n w^n + c_{n-1} w^{2n-1} = 0
-        lhs = a_coef[n] - a_coef[n] * wsym ** n
-        if n >= 1:
-            lhs = lhs + a_coef[n - 1] * wsym ** (2 * n - 1)
-        _ok.append(bool(sp.simplify(lhs) == 0))
-        assert _ok[-1], ('qdiff', n)
-    # (b) D(z) = c0 z A_pt(z): orthonormal series vs Ramanujan function
-    Dn = [mpf(1)]
-    for b in bef:
-        Dn.append(Dn[-1] * b)
-    sq = [msqrt(d) for d in Dn]
+    with mp.workdps(220):
+        qt = mpf(36) / 25
+        pt = 1 / qt
+        Lq = mlog(qt)
+        KK = 150
+        alf = [sw_alpha(qt, n) for n in range(KK)]
+        bef = [sw_beta(qt, n) for n in range(1, KK)]
+        # (a) exact q-difference equation of A_w, coefficient-wise, k <= 25
+        wsym, zsym = sp.symbols("wsym zsym", positive=True)
+        kmax = 25
+        poch = [sp.Poly(1, wsym)]
+        for n in range(1, kmax + 2):
+            poch.append(poch[-1] * sp.Poly(1 - wsym ** n, wsym))
+        a_num = [sp.Poly(wsym ** (n * n) * (-1) ** n, wsym)
+                 for n in range(kmax + 2)]
+        for n in range(kmax + 1):
+            # z^n coefficient of A(z) - A(wz) + wz A(w^2 z) must vanish:
+            # c_n - c_n w^n + c_{n-1} w^{2n-1} = 0  (cleared by exact poch[n])
+            lhs = a_num[n] * sp.Poly(1 - wsym ** n, wsym)
+            if n >= 1:
+                q_exact, rem = poch[n].div(poch[n - 1])
+                assert rem.is_zero
+                lhs = lhs + a_num[n - 1] * sp.Poly(wsym ** (2 * n - 1), wsym) * q_exact
+            _ok.append(bool(lhs.is_zero))
+            assert _ok[-1], ('qdiff', n)
+        # (b) D(z) = c0 z A_pt(z): orthonormal series vs Ramanujan function
+        Dn = [mpf(1)]
+        for b in bef:
+            Dn.append(Dn[-1] * b)
+        sq = [msqrt(d) for d in Dn]
 
-    def p_orth_all(x):
-        vals = []
-        Pm, Pn = mpf(0), mpf(1)
-        for n in range(KK):
-            vals.append(Pn / sq[n])
-            Pnext = (x - alf[n]) * Pn - (bef[n - 1] * Pm if n > 0 else 0)
-            Pm, Pn = Pn, Pnext
-        return vals
+        def p_orth_all(x):
+            vals = []
+            Pm, Pn = mpf(0), mpf(1)
+            for n in range(KK):
+                vals.append(Pn / sq[n])
+                Pnext = (x - alf[n]) * Pn - (bef[n - 1] * Pm if n > 0 else 0)
+                Pm, Pn = Pn, Pnext
+            return vals
 
-    p0v = p_orth_all(mpf(0))
-    c0 = mp.fsum(x * x for x in p0v)
+        p0v = p_orth_all(mpf(0))
+        c0 = mp.fsum(x * x for x in p0v)
 
-    def Dfun(x):
-        pv = p_orth_all(x)
-        return x * mp.fsum(p0v[k] * pv[k] for k in range(KK))
+        def Dfun(x):
+            pv = p_orth_all(x)
+            return x * mp.fsum(p0v[k] * pv[k] for k in range(KK))
 
-    samples = [mpf(s) for s in
-               ("0.37", "-0.8", "1.9", "-3.3", "5.7", "13.1", "-20",
-                "41")]
-    ratios = [Dfun(z) / (z * a_ramanujan(pt, z, 80)[0]) for z in samples]
-    spread = max(abs(rr / c0 - 1) for rr in ratios)
-    _ok.append(bool(spread < mpf('1e-18')))
-    assert _ok[-1], spread
-    prog("U2", f"D(z) = c0 z A_pt(z): ratio constancy {mp.nstr(spread, 3)}"
-               f" over {len(samples)} sign-spread samples; c0 = "
-               f"{mp.nstr(c0, 10)}")
+        samples = [mpf(s) for s in
+                   ("0.37", "-0.8", "1.9", "-3.3", "5.7", "13.1", "-20",
+                    "41")]
+        ratios = [Dfun(z) / (z * a_ramanujan(pt, z, 80)[0]) for z in samples]
+        spread = max(abs(rr / c0 - 1) for rr in ratios)
+        _ok.append(bool(spread < mpf('1e-18')))
+        assert _ok[-1], spread
+        prog("U2", f"D(z) = c0 z A_pt(z): ratio constancy {mp.nstr(spread, 3)}"
+                   f" over {len(samples)} sign-spread samples; c0 = "
+                   f"{mp.nstr(c0, 10)}")
     # (c) supports: Krein (Radau@0) = zeros(A_pt); Friedrichs
     # (plain truncation) = zeros(A_pt)/qtilde
-    mp.dps = 120
-    alf120 = [+a for a in alf]
-    bef120 = [+b for b in bef]
-    P0 = monic_p_at_zero(alf, bef, KK)
-    N = 56
-    tsh = +(P0[N] / P0[N - 1])
-    lamK, wK = sym_trunc_eig(alf120, bef120, N, tshift=tsh)
-    _ok.append(bool(abs(lamK[0]) < mpf('1e-80')))
-    assert _ok[-1]
-    lamF, _ = sym_trunc_eig(alf120, bef120, N)
-    zeta = a_zeros(qt, 12)
-    relK = max(abs(lamK[j + 1] / zeta[j] - 1) for j in range(8))
-    relF = max(abs(lamF[j] * qt / zeta[j] - 1) for j in range(8))
-    _ok.append(bool(relK < mpf('1e-6')))
-    assert _ok[-1], relK
-    _ok.append(bool(relF < mpf('1e-6')))
-    assert _ok[-1], relF
+    with mp.workdps(120):
+        alf120 = [+a for a in alf]
+        bef120 = [+b for b in bef]
+        P0 = monic_p_at_zero(alf, bef, KK)
+        N = 56
+        tsh = +(P0[N] / P0[N - 1])
+        lamK, wK = sym_trunc_eig(alf120, bef120, N, tshift=tsh, need_weights=False)
+        _ok.append(bool(abs(lamK[0]) < mpf('1e-80')))
+        assert _ok[-1]
+        lamF, _ = sym_trunc_eig(alf120, bef120, N, need_weights=False)
+        zeta = a_zeros(qt, 12)
+        relK = max(abs(lamK[j + 1] / zeta[j] - 1) for j in range(8))
+        relF = max(abs(lamF[j] * qt / zeta[j] - 1) for j in range(8))
+        _ok.append(bool(relK < mpf('1e-6')))
+        assert _ok[-1], relK
+        _ok.append(bool(relF < mpf('1e-6')))
+        assert _ok[-1], relF
     # (d) class: signed distance of log_qt zeta_n to nearest integer
     # (raise dps for the deep zeros: max series term ~ exp(n^2 L))
-    mp.dps = int(float(Lq) * (60 * 60 + 60) / 2.302) + 140
-    zeta60 = a_zeros(qt, 60)
-    lg = [mlog(z) / Lq for z in zeta60]
-    nearest = [mp.nint(x) for x in lg]
-    devs = [lg[i] - nearest[i] for i in range(len(lg))]
-    # parity: Krein nearest integers ODD (and hence Friedrichs, one
-    # qtilde-step down, EVEN) in the asymptotic tail
-    par = [int(nearest[i]) % 2 for i in range(20, 60)]
-    _ok.append(bool(all((x == 1 for x in par))))
-    assert _ok[-1], 'Krein tail parity odd'
-    # rate ~ pt and extrapolation to 0
-    tail = devs[20:60]
-    rats = [tail[i + 1] / tail[i] for i in range(len(tail) - 1)]
-    rate_err = max(abs(x - pt) for x in rats[-10:])
-    _ok.append(bool(rate_err < mpf('5e-3')))
-    assert _ok[-1], rate_err
-    a2, r2, unc = extrapolate(tail, pt)
-    _ok.append(bool(abs(devs[-1]) < mpf('1e-8')))
-    assert _ok[-1], devs[-1]
-    _ok.append(bool(abs(a2) < mpf('1e-12')))
-    assert _ok[-1], a2
-    wb.add_assertion(
-        "u2_sw_nevanlinna_d_is_ramanujan_a", computed=all(_ok), expected=True,
-        tolerance=1e-18,
-        source="r = 6/5 pure SW: (a) the q-difference equation "
-               "A_w(z) = A_w(wz) - wz A_w(w^2 z) verified symbolically "
-               "coefficient-wise (k <= 25, exact); (b) the "
-               "orthonormal-series Nevanlinna function D(z) = "
-               "z sum p_n(0) p_n(z) equals c0 * z * A_pt(z) with "
-               f"c0 = sum p_n(0)^2 = {mp.nstr(c0, 8)} — ratio constant "
-               f"over sign-spread samples to {mp.nstr(spread, 3)} "
-               "(< 1e-18; series depth 150, dps 220); (c) the Krein "
-               "(Radau@0) truncation atoms match zeros(A_pt) and the "
-               "Friedrichs truncation atoms match zeros(A_pt)/qtilde, "
-               f"rel < 1e-6 (measured {mp.nstr(relK, 3)} / "
-               f"{mp.nstr(relF, 3)}, window j <= 8, N = 56) — the "
-               "Friedrichs support is EXACTLY the Krein support shifted "
-               "one qtilde-step (the U1 S-map); (d) signed lattice "
-               "deviation of log_qt zeros -> 0 at measured rate pt "
-               f"(max tail rate error {mp.nstr(rate_err, 3)}), raw "
-               f"|dev_60| = {mp.nstr(abs(devs[-1]), 3)}, Aitken^2 = "
-               f"{mp.nstr(a2, 3)} (< 1e-12), Krein tail lattice "
-               "integers ODD => Friedrichs EVEN: the pure-SW extremal "
-               "class is the INTEGER qtilde-lattice class phi_SW = 0, "
-               "split odd/even between K and F")
-    wb.add_data("u2_sw_ramanujan", {
-        "c0": mp.nstr(c0, 12),
-        "ratio_spread": mp.nstr(spread, 3),
-        "zeros_low": [mp.nstr(z, 12) for z in zeta[:8]],
-        "krein_vs_zeros_rel": mp.nstr(relK, 3),
-        "friedrichs_vs_zeros_over_qt_rel": mp.nstr(relF, 3),
-        "dev_tail_last": mp.nstr(devs[-1], 3),
-        "aitken2_richardson2_unc": [mp.nstr(a2, 3), mp.nstr(r2, 3),
-                                    mp.nstr(unc, 3)],
-    })
+    deep_dps = int(float(Lq) * (60 * 60 + 60) / 2.302) + 140
+    with mp.workdps(deep_dps):
+        zeta60 = a_zeros(qt, 60)
+        lg = [mlog(z) / Lq for z in zeta60]
+        nearest = [mp.nint(x) for x in lg]
+        devs = [lg[i] - nearest[i] for i in range(len(lg))]
+        # parity: Krein nearest integers ODD (and hence Friedrichs, one
+        # qtilde-step down, EVEN) in the asymptotic tail
+        par = [int(nearest[i]) % 2 for i in range(20, 60)]
+        _ok.append(bool(all((x == 1 for x in par))))
+        assert _ok[-1], 'Krein tail parity odd'
+        # rate ~ pt and extrapolation to 0
+        tail = devs[20:60]
+        rats = [tail[i + 1] / tail[i] for i in range(len(tail) - 1)]
+        rate_err = max(abs(x - pt) for x in rats[-10:])
+        _ok.append(bool(rate_err < mpf('5e-3')))
+        assert _ok[-1], rate_err
+        a2, r2, unc = extrapolate(tail, pt)
+        _ok.append(bool(abs(devs[-1]) < mpf('1e-8')))
+        assert _ok[-1], devs[-1]
+        _ok.append(bool(abs(a2) < mpf('1e-12')))
+        assert _ok[-1], a2
+        wb.add_assertion(
+            "u2_sw_nevanlinna_d_is_ramanujan_a", computed=all(_ok), expected=True,
+            tolerance=1e-18,
+            source="r = 6/5 pure SW: (a) the q-difference equation "
+                   "A_w(z) = A_w(wz) - wz A_w(w^2 z) verified symbolically "
+                   "coefficient-wise (k <= 25, exact); (b) the "
+                   "orthonormal-series Nevanlinna function D(z) = "
+                   "z sum p_n(0) p_n(z) equals c0 * z * A_pt(z) with "
+                   f"c0 = sum p_n(0)^2 = {mp.nstr(c0, 8)} — ratio constant "
+                   f"over sign-spread samples to {mp.nstr(spread, 3)} "
+                   "(< 1e-18; series depth 150, dps 220); (c) the Krein "
+                   "(Radau@0) truncation atoms match zeros(A_pt) and the "
+                   "Friedrichs truncation atoms match zeros(A_pt)/qtilde, "
+                   f"rel < 1e-6 (measured {mp.nstr(relK, 3)} / "
+                   f"{mp.nstr(relF, 3)}, window j <= 8, N = 56) — the "
+                   "Friedrichs support is EXACTLY the Krein support shifted "
+                   "one qtilde-step (the U1 S-map); (d) signed lattice "
+                   "deviation of log_qt zeros -> 0 at measured rate pt "
+                   f"(max tail rate error {mp.nstr(rate_err, 3)}), raw "
+                   f"|dev_60| = {mp.nstr(abs(devs[-1]), 3)}, Aitken^2 = "
+                   f"{mp.nstr(a2, 3)} (< 1e-12), Krein tail lattice "
+                   "integers ODD => Friedrichs EVEN: the pure-SW extremal "
+                   "class is the INTEGER qtilde-lattice class phi_SW = 0, "
+                   "split odd/even between K and F")
+        wb.add_data("u2_sw_ramanujan", {
+            "c0": mp.nstr(c0, 12),
+            "ratio_spread": mp.nstr(spread, 3),
+            "zeros_low": [mp.nstr(z, 12) for z in zeta[:8]],
+            "krein_vs_zeros_rel": mp.nstr(relK, 3),
+            "friedrichs_vs_zeros_over_qt_rel": mp.nstr(relF, 3),
+            "dev_tail_last": mp.nstr(devs[-1], 3),
+            "aitken2_richardson2_unc": [mp.nstr(a2, 3), mp.nstr(r2, 3),
+                                        mp.nstr(unc, 3)],
+        })
 
 
 # ---------------------------------------------------------------- U3
@@ -585,137 +735,137 @@ def block_u3_transfer_and_k_ladder(wb: WitnessBuilder):
     prog("U3", "exact transfer factorization m_k = G_k E^k (p;p)_k "
                "verified (k <= 12)")
     # (b) certified qd at r = 6/5, K = 96
-    mp.dps = 800
-    r = mpf(6) / 5
     K = 96
-    ms = balanced_moments(r, 2 * K + 2)
-    al, be = qd_jacobi(ms, K)
-    _ok.append(bool(all((b > 0 for b in be))))
-    assert _ok[-1]
-    worst = max(abs(pow00(al, be, n) / ms[n] - 1) for n in range(1, 25))
-    _ok.append(bool(worst < mpf('1e-600')))
-    assert _ok[-1], worst
-    re_ = Fr(6, 5)
-    ale, bee = qd_jacobi(balanced_moments(re_, 2 * 16 + 2), 16)
-    xworst = mpf(0)
-    for k in range(16):
-        ev = mpf(ale[k].numerator) / mpf(ale[k].denominator)
-        xworst = max(xworst, abs(al[k] / ev - 1))
-    _ok.append(bool(xworst < mpf('1e-700')))
-    assert _ok[-1], xworst
-    # (c) Jacobi data -> E-scaled SW closed forms at rate pt
-    qt = r * r
-    pt = 1 / qt
-    q = r ** 4
-    p = 1 / q
-    E = 1 / (1 - p)
-    ra = [al[n] / (E * sw_alpha(qt, n)) - 1 for n in range(K)]
-    rb = [be[n - 1] / (E * E * sw_beta(qt, n)) - 1
-          for n in range(1, K)]
-    _ok.append(bool(abs(ra[40]) < mpf('1e-6') and abs(rb[39]) < mpf('1e-6')))
-    assert _ok[-1]
-    rr = [ra[n + 1] / ra[n] for n in range(20, 41)]
-    _ok.append(bool(max((abs(x - pt) for x in rr)) < mpf('2e-2')))
-    assert _ok[-1], 'alpha ratio rate'
-    prog("U3", f"balanced Jacobi -> E-scaled SW: |dev(40)| = "
-               f"{mp.nstr(abs(ra[40]), 3)}, rate = pt confirmed")
-    # (d) K-ladder of Friedrichs classes at r = 6/5
-    mp.dps = 120
-    Lq = mlog(qt)
-    phi1 = frac1(mlog(E) / Lq)
-    alf = [+a for a in al]
-    bef = [+b for b in be]
-    lam_ref, _ = sym_trunc_eig(alf, bef, 96)
-    lam84, _ = sym_trunc_eig(alf, bef, 84)
-    jmax = -1
-    for j in range(84):
-        if abs(lam_ref[j] / lam84[j] - 1) < mpf("1e-8"):
-            jmax = j
-        else:
-            break
-    _ok.append(bool(jmax >= 34))
-    assert _ok[-1], jmax
-    ladder = {}
-    for N in (48, 64, 80, 96):
-        lamN = lam_ref if N == 96 else sym_trunc_eig(alf, bef, N)[0]
-        jN = min(jmax, int(0.42 * N)) if N < 96 else jmax
-        devs = [signed_dev(mlog(lamN[j]) / Lq, phi1)
-                for j in range(3, jN + 1)]
-        a1 = aitken_level(devs)
-        ladder[N] = (abs(a1[-1]), devs)
-    devsq = [ladder[N][0] for N in (48, 64, 80, 96)]
-    _ok.append(bool(all((devsq[i + 1] < devsq[i] for i in range(3)))))
-    assert _ok[-1], devsq
-    devs96 = ladder[96][1]
-    rats = [devs96[i + 1] / devs96[i] for i in range(len(devs96) - 1)]
-    _ok.append(bool(max((abs(x - pt) for x in rats[-8:])) < mpf('5e-3')))
-    assert _ok[-1]
-    a2, r2, unc = extrapolate(devs96, pt)
-    _ok.append(bool(abs(a2) < mpf('1e-8')))
-    assert _ok[-1], a2
-    # (e) Krein classes at N = 96 -> same class
-    mp.dps = 800
-    P0 = monic_p_at_zero(al, be, K)
-    tsh = P0[96] / P0[95]
-    mp.dps = 120
-    lamKr, wKr = sym_trunc_eig(alf, bef, 96, tshift=+tsh)
-    _ok.append(bool(abs(lamKr[0]) < mpf('1e-60')))
-    assert _ok[-1]
-    lamKr84, _ = sym_trunc_eig(alf, bef, 84,
-                               tshift=+(P0[84] / P0[83]))
-    jK = -1
-    for j in range(1, 84):
-        if abs(lamKr[j] / lamKr84[j] - 1) < mpf("1e-8"):
-            jK = j
-        else:
-            break
-    devsK = [signed_dev(mlog(lamKr[j]) / Lq, phi1)
-             for j in range(3, jK + 1)]
-    a2K, r2K, uncK = extrapolate(devsK, pt)
-    _ok.append(bool(abs(a2K) < mpf('1e-6')))
-    assert _ok[-1], a2K
-    # (f) mod-2 complementarity relative to the E-scaled lattice
-    psiF = [mlog(lam_ref[j] / E) / Lq for j in range(jmax - 5, jmax + 1)]
-    psiK = [mlog(lamKr[j] / E) / Lq for j in range(jK - 5, jK + 1)]
-    parF = {int(mp.nint(x)) % 2 for x in psiF}
-    parK = {int(mp.nint(x)) % 2 for x in psiK}
-    _ok.append(bool(len(parF) == 1 and len(parK) == 1 and (parF != parK)))
-    assert _ok[-1], (parF, parK)
-    wb.add_assertion(
-        "u3_transfer_exact_and_k_ladder_promotion", computed=all(_ok),
-        expected=True, tolerance=1e-8,
-        source="TRANSFER, exact moment level: m_k = G_k E^k (p;p)_k "
-               "symbolically exact (k <= 12) — the balanced family is "
-               "the E-scaled SW family times the geometrically-"
-               "convergent Jackson correction; correspondingly the "
-               "balanced Jacobi data converge to the E-scaled SW "
-               "closed forms at measured rate pt (r = 6/5, dev(40) "
-               f"~ {mp.nstr(abs(ra[40]), 2)}). K-ladder at r = 6/5 "
-               "(qd certified < 1e-600 + exact-Q cross < 1e-700): "
-               "|Aitken(class) - phi_1| strictly decreasing over "
-               f"K = 48/64/80/96 ({', '.join(mp.nstr(x, 3) for x in devsq)}) "
-               f"— the parent's 1.0e-4 (K = 48) promoted to Aitken^2 = "
-               f"{mp.nstr(abs(a2), 3)} (< 1e-8; Richardson^2 "
-               f"{mp.nstr(abs(r2), 3)}, cross-extrapolant unc "
-               f"{mp.nstr(unc, 3)}); Krein class same to Aitken^2 "
-               f"{mp.nstr(abs(a2K), 3)} (< 1e-6); drift rate = pt to "
-               "5e-3; mod-2 lattice parities of F and K (relative to "
-               "the E-scaled qtilde-grid) are constant and OPPOSITE — "
-               "F and K are the two complementary q-sublattices of the "
-               "ONE u = 1 grid, now at 1e-8-tier alignment")
-    wb.add_data("u3_transfer_k_ladder", {
-        "phi1": mp.nstr(phi1, 12),
-        "qd_repro": mp.nstr(worst, 3),
-        "jacobi_dev40_alpha": mp.nstr(ra[40], 3),
-        "k_ladder_abs_aitken_dev": {str(N): mp.nstr(ladder[N][0], 3)
-                                    for N in (48, 64, 80, 96)},
-        "aitken2_richardson2_unc_F": [mp.nstr(a2, 3), mp.nstr(r2, 3),
-                                      mp.nstr(unc, 3)],
-        "aitken2_richardson2_unc_K": [mp.nstr(a2K, 3), mp.nstr(r2K, 3),
-                                      mp.nstr(uncK, 3)],
-        "windows": {"F_jmax_1e-8": jmax, "K_jmax_1e-8": jK},
-        "mod2_parity": {"F": sorted(parF), "K": sorted(parK)},
-    })
+    with mp.workdps(800):
+        r = mpf(6) / 5
+        ms = balanced_moments(r, 2 * K + 2)
+        al, be = qd_jacobi(ms, K)
+        _ok.append(bool(all((b > 0 for b in be))))
+        assert _ok[-1]
+        worst = max(abs(pow00(al, be, n) / ms[n] - 1) for n in range(1, 25))
+        _ok.append(bool(worst < mpf('1e-600')))
+        assert _ok[-1], worst
+        re_ = Fr(6, 5)
+        ale, bee = qd_jacobi(balanced_moments(re_, 2 * 16 + 2), 16)
+        xworst = mpf(0)
+        for k in range(16):
+            ev = mpf(ale[k].numerator) / mpf(ale[k].denominator)
+            xworst = max(xworst, abs(al[k] / ev - 1))
+        _ok.append(bool(xworst < mpf('1e-700')))
+        assert _ok[-1], xworst
+        # (c) Jacobi data -> E-scaled SW closed forms at rate pt
+        qt = r * r
+        pt = 1 / qt
+        q = r ** 4
+        p = 1 / q
+        E = 1 / (1 - p)
+        ra = [al[n] / (E * sw_alpha(qt, n)) - 1 for n in range(K)]
+        rb = [be[n - 1] / (E * E * sw_beta(qt, n)) - 1
+              for n in range(1, K)]
+        _ok.append(bool(abs(ra[40]) < mpf('1e-6') and abs(rb[39]) < mpf('1e-6')))
+        assert _ok[-1]
+        rr = [ra[n + 1] / ra[n] for n in range(20, 41)]
+        _ok.append(bool(max((abs(x - pt) for x in rr)) < mpf('2e-2')))
+        assert _ok[-1], 'alpha ratio rate'
+        prog("U3", f"balanced Jacobi -> E-scaled SW: |dev(40)| = "
+                   f"{mp.nstr(abs(ra[40]), 3)}, rate = pt confirmed")
+        # (e prep) Krein P0 at 800 dps
+        P0 = monic_p_at_zero(al, be, K)
+        tsh = P0[96] / P0[95]
+        tsh84 = P0[84] / P0[83]
+    # (d)-(f) K-ladder of Friedrichs & Krein classes at r = 6/5
+    with mp.workdps(120):
+        Lq = mlog(qt)
+        phi1 = frac1(mlog(E) / Lq)
+        alf = [+a for a in al]
+        bef = [+b for b in be]
+        lam_ref, _ = sym_trunc_eig(alf, bef, 96, need_weights=False)
+        lam84, _ = sym_trunc_eig(alf, bef, 84, need_weights=False)
+        jmax = -1
+        for j in range(84):
+            if abs(lam_ref[j] / lam84[j] - 1) < mpf("1e-8"):
+                jmax = j
+            else:
+                break
+        _ok.append(bool(jmax >= 34))
+        assert _ok[-1], jmax
+        ladder = {}
+        for N in (48, 64, 80, 96):
+            lamN = lam_ref if N == 96 else sym_trunc_eig(alf, bef, N, need_weights=False)[0]
+            jN = min(jmax, int(0.42 * N)) if N < 96 else jmax
+            devs = [signed_dev(mlog(lamN[j]) / Lq, phi1)
+                    for j in range(3, jN + 1)]
+            a1 = aitken_level(devs)
+            ladder[N] = (abs(a1[-1]), devs)
+        devsq = [ladder[N][0] for N in (48, 64, 80, 96)]
+        _ok.append(bool(all((devsq[i + 1] < devsq[i] for i in range(3)))))
+        assert _ok[-1], devsq
+        devs96 = ladder[96][1]
+        rats = [devs96[i + 1] / devs96[i] for i in range(len(devs96) - 1)]
+        _ok.append(bool(max((abs(x - pt) for x in rats[-8:])) < mpf('5e-3')))
+        assert _ok[-1]
+        a2, r2, unc = extrapolate(devs96, pt)
+        _ok.append(bool(abs(a2) < mpf('1e-8')))
+        assert _ok[-1], a2
+        # (e) Krein classes at N = 96 -> same class
+        lamKr, _ = sym_trunc_eig(alf, bef, 96, tshift=+tsh, need_weights=False)
+        _ok.append(bool(abs(lamKr[0]) < mpf('1e-60')))
+        assert _ok[-1]
+        lamKr84, _ = sym_trunc_eig(alf, bef, 84,
+                                   tshift=+tsh84, need_weights=False)
+        jK = -1
+        for j in range(1, 84):
+            if abs(lamKr[j] / lamKr84[j] - 1) < mpf("1e-8"):
+                jK = j
+            else:
+                break
+        devsK = [signed_dev(mlog(lamKr[j]) / Lq, phi1)
+                 for j in range(3, jK + 1)]
+        a2K, r2K, uncK = extrapolate(devsK, pt)
+        _ok.append(bool(abs(a2K) < mpf('1e-6')))
+        assert _ok[-1], a2K
+        # (f) mod-2 complementarity relative to the E-scaled lattice
+        psiF = [mlog(lam_ref[j] / E) / Lq for j in range(jmax - 5, jmax + 1)]
+        psiK = [mlog(lamKr[j] / E) / Lq for j in range(jK - 5, jK + 1)]
+        parF = {int(mp.nint(x)) % 2 for x in psiF}
+        parK = {int(mp.nint(x)) % 2 for x in psiK}
+        _ok.append(bool(len(parF) == 1 and len(parK) == 1 and (parF != parK)))
+        assert _ok[-1], (parF, parK)
+        wb.add_assertion(
+            "u3_transfer_exact_and_k_ladder_promotion", computed=all(_ok),
+            expected=True, tolerance=1e-8,
+            source="TRANSFER, exact moment level: m_k = G_k E^k (p;p)_k "
+                   "symbolically exact (k <= 12) — the balanced family is "
+                   "the E-scaled SW family times the geometrically-"
+                   "convergent Jackson correction; correspondingly the "
+                   "balanced Jacobi data converge to the E-scaled SW "
+                   "closed forms at measured rate pt (r = 6/5, dev(40) "
+                   f"~ {mp.nstr(abs(ra[40]), 2)}). K-ladder at r = 6/5 "
+                   "(qd certified < 1e-600 + exact-Q cross < 1e-700): "
+                   "|Aitken(class) - phi_1| strictly decreasing over "
+                   f"K = 48/64/80/96 ({', '.join(mp.nstr(x, 3) for x in devsq)}) "
+                   f"— the parent's 1.0e-4 (K = 48) promoted to Aitken^2 = "
+                   f"{mp.nstr(abs(a2), 3)} (< 1e-8; Richardson^2 "
+                   f"{mp.nstr(abs(r2), 3)}, cross-extrapolant unc "
+                   f"{mp.nstr(unc, 3)}); Krein class same to Aitken^2 "
+                   f"{mp.nstr(abs(a2K), 3)} (< 1e-6); drift rate = pt to "
+                   "5e-3; mod-2 lattice parities of F and K (relative to "
+                   "the E-scaled qtilde-grid) are constant and OPPOSITE — "
+                   "F and K are the two complementary q-sublattices of the "
+                   "ONE u = 1 grid, now at 1e-8-tier alignment")
+        wb.add_data("u3_transfer_k_ladder", {
+            "phi1": mp.nstr(phi1, 12),
+            "qd_repro": mp.nstr(worst, 3),
+            "jacobi_dev40_alpha": mp.nstr(ra[40], 3),
+            "k_ladder_abs_aitken_dev": {str(N): mp.nstr(ladder[N][0], 3)
+                                        for N in (48, 64, 80, 96)},
+            "aitken2_richardson2_unc_F": [mp.nstr(a2, 3), mp.nstr(r2, 3),
+                                          mp.nstr(unc, 3)],
+            "aitken2_richardson2_unc_K": [mp.nstr(a2K, 3), mp.nstr(r2K, 3),
+                                          mp.nstr(uncK, 3)],
+            "windows": {"F_jmax_1e-8": jmax, "K_jmax_1e-8": jK},
+            "mod2_parity": {"F": sorted(parF), "K": sorted(parK)},
+        })
     return phi1
 
 
@@ -744,68 +894,69 @@ RUNGS = [
 def rung_study(qstr, K, qd_dps, eig_dps, ctol, sw_leg=True):
     """One ladder rung: certified qd + truncation class study +
     SW-side A-zero class study. Returns a result dict."""
-    mp.dps = qd_dps
-    q = mpf(qstr)
-    r = q ** mpf("0.25")
-    ms = balanced_moments(r, 2 * K + 2)
-    al, be = qd_jacobi(ms, K)
-    assert all(b > 0 for b in be), qstr
-    worst = max(abs(pow00(al, be, n) / ms[n] - 1) for n in range(1, 21))
-    assert worst < mpf(10) ** (-int(qd_dps * 0.6)), (qstr, worst)
-    qt = r * r
-    pt = 1 / qt
-    Lq = mlog(qt)
-    E = 1 / (1 - 1 / q)
-    phi1 = frac1(mlog(E) / Lq)
-    mp.dps = eig_dps
-    alf = [+a for a in al]
-    bef = [+b for b in be]
-    lamN, _ = sym_trunc_eig(alf, bef, K)
-    lamM, _ = sym_trunc_eig(alf, bef, K - 12)
-    for j in range(K - 12):
-        assert lamN[j] < lamM[j], (qstr, j, "min-max monotone")
-    jmax = -1
-    for j in range(K - 12):
-        if abs(lamN[j] / lamM[j] - 1) < mpf(ctol):
-            jmax = j
-        else:
-            break
-    assert jmax >= 20, (qstr, jmax)
-    devs = [signed_dev(mlog(lamN[j]) / Lq, +phi1)
-            for j in range(3, jmax + 1)]
-    rats = [devs[i + 1] / devs[i] for i in range(len(devs) - 1)]
-    rate_err = max(abs(x - pt) for x in rats[-8:])
-    a2, r2, unc = extrapolate(devs, pt)
-    # stability: extrapolants from the window shortened by 6
-    a2b, r2b, _ = extrapolate(devs[:-6], pt)
-    unc = max(unc, abs(a2 - a2b))
-    res = {
-        "q": qstr, "K": K, "jmax": jmax,
-        "qd_repro": mp.nstr(worst, 3),
-        "phi1": mp.nstr(phi1, 10),
-        "rate_err": mp.nstr(rate_err, 3),
-        "raw_dev_at_jmax": mp.nstr(devs[-1], 3),
-        "aitken2": mp.nstr(a2, 3), "richardson2": mp.nstr(r2, 3),
-        "unc": mp.nstr(unc, 3),
-        "_a2": a2, "_unc": unc, "_raw": devs[-1],
-    }
-    if sw_leg:
-        # SW side at this q, truncation-free (A_pt zeros); pick n so
-        # the raw lattice deviation reaches ~1e-4 (pt^n <= 1e-4)
-        n_sw = min(140, max(30, int(mp.ceil(mlog(mpf("1e-4")) /
-                                            mlog(pt)))))
-        mp.dps = max(140, int(float(Lq) * (n_sw * n_sw + n_sw) /
-                              2.302) + 120)
-        zeros = a_zeros(+qt, n_sw)
-        lg = [mlog(z) / mlog(+qt) for z in zeros]
-        devs_sw = [x - mp.nint(x) for x in lg][10:]
-        a2s, r2s, uncs = extrapolate(devs_sw, +pt)
-        par_sw = {int(mp.nint(x)) % 2 for x in lg[-8:]}
-        res.update({
-            "sw_n_zeros": n_sw, "sw_aitken2": mp.nstr(a2s, 3),
-            "sw_unc": mp.nstr(uncs, 3), "sw_parity": sorted(par_sw),
-            "_a2s": a2s,
-        })
+    with mp.workdps(qd_dps):
+        q = mpf(qstr)
+        r = q ** mpf("0.25")
+        ms = balanced_moments(r, 2 * K + 2)
+        al, be = qd_jacobi(ms, K)
+        assert all(b > 0 for b in be), qstr
+        worst = max(abs(pow00(al, be, n) / ms[n] - 1) for n in range(1, 21))
+        assert worst < mpf(10) ** (-int(qd_dps * 0.6)), (qstr, worst)
+        qt = r * r
+        pt = 1 / qt
+        Lq = mlog(qt)
+        E = 1 / (1 - 1 / q)
+        phi1 = frac1(mlog(E) / Lq)
+    with mp.workdps(eig_dps):
+        alf = [+a for a in al]
+        bef = [+b for b in be]
+        lamN, _ = sym_trunc_eig(alf, bef, K, need_weights=False)
+        lamM, _ = sym_trunc_eig(alf, bef, K - 12, need_weights=False)
+        for j in range(K - 12):
+            assert lamN[j] < lamM[j], (qstr, j, "min-max monotone")
+        jmax = -1
+        for j in range(K - 12):
+            if abs(lamN[j] / lamM[j] - 1) < mpf(ctol):
+                jmax = j
+            else:
+                break
+        assert jmax >= 20, (qstr, jmax)
+        devs = [signed_dev(mlog(lamN[j]) / Lq, +phi1)
+                for j in range(3, jmax + 1)]
+        rats = [devs[i + 1] / devs[i] for i in range(len(devs) - 1)]
+        rate_err = max(abs(x - pt) for x in rats[-8:])
+        a2, r2, unc = extrapolate(devs, pt)
+        # stability: extrapolants from the window shortened by 6
+        a2b, r2b, _ = extrapolate(devs[:-6], pt)
+        unc = max(unc, abs(a2 - a2b))
+        res = {
+            "q": qstr, "K": K, "jmax": jmax,
+            "qd_repro": mp.nstr(worst, 3),
+            "phi1": mp.nstr(phi1, 10),
+            "rate_err": mp.nstr(rate_err, 3),
+            "raw_dev_at_jmax": mp.nstr(devs[-1], 3),
+            "aitken2": mp.nstr(a2, 3), "richardson2": mp.nstr(r2, 3),
+            "unc": mp.nstr(unc, 3),
+            "_a2": a2, "_unc": unc, "_raw": devs[-1],
+        }
+        if sw_leg:
+            # SW side at this q, truncation-free (A_pt zeros); pick n so
+            # the raw lattice deviation reaches ~1e-4 (pt^n <= 1e-4)
+            n_sw = min(140, max(30, int(mp.ceil(mlog(mpf("1e-4")) /
+                                                mlog(pt)))))
+            sw_dps = max(140, int(float(Lq) * (n_sw * n_sw + n_sw) /
+                                  2.302) + 120)
+            with mp.workdps(sw_dps):
+                zeros = a_zeros(+qt, n_sw)
+                lg = [mlog(z) / mlog(+qt) for z in zeros]
+                devs_sw = [x - mp.nint(x) for x in lg][10:]
+                a2s, r2s, uncs = extrapolate(devs_sw, +pt)
+                par_sw = {int(mp.nint(x)) % 2 for x in lg[-8:]}
+                res.update({
+                    "sw_n_zeros": n_sw, "sw_aitken2": mp.nstr(a2s, 3),
+                    "sw_unc": mp.nstr(uncs, 3), "sw_parity": sorted(par_sw),
+                    "_a2s": a2s,
+                })
     return res
 
 
@@ -893,134 +1044,134 @@ def block_u5_pins(wb: WitnessBuilder):
     _ok: list[bool] = []
     out = {}
     # (a) SW core at the muon pin, truncation-free via A_pt zeros
-    mp.dps = 380
-    q0 = mpf(Q0_MUON_STR)
-    qt = msqrt(q0)
-    pt = 1 / qt
-    Lq = mlog(qt)
-    n_sw = 100
-    zeros = a_zeros(qt, n_sw)
-    lg = [mlog(z) / Lq for z in zeros]
-    devs_full = [x - mp.nint(x) for x in lg]
-    devs = devs_full[30:]
-    rats = [devs[i + 1] / devs[i] for i in range(len(devs) - 1)]
-    rate_err = max(abs(x - pt) for x in rats[-15:])
-    a2, r2, unc = extrapolate(devs, pt)
-    par = {int(mp.nint(x)) % 2 for x in lg[-10:]}
-    _ok.append(bool(par == {1}))
-    assert _ok[-1], par
-    _ok.append(bool(rate_err < mpf('2e-2')))
-    assert _ok[-1], rate_err
-    _ok.append(bool(abs(a2) < mpf('1e-4')))
-    assert _ok[-1], a2
-    spacing = [(lg[i + 1] - lg[i]) for i in range(len(lg) - 6,
-                                                 len(lg) - 1)]
-    out["muon_sw"] = {
-        "n_zeros": n_sw, "raw_dev_last": mp.nstr(devs[-1], 3),
-        "rate_err_vs_pt": mp.nstr(rate_err, 3),
-        "aitken2": mp.nstr(a2, 3), "richardson2": mp.nstr(r2, 3),
-        "unc": mp.nstr(unc, 3),
-        "tail_spacing_qt_steps": [mp.nstr(s, 8) for s in spacing],
-        "parity": sorted(par),
-    }
-    prog("U5", f"muon-pin SW core: class-0 Aitken^2 {mp.nstr(a2, 3)} "
-               f"(unc {mp.nstr(unc, 3)}), odd lattice, spacing -> 2")
+    with mp.workdps(380):
+        q0 = mpf(Q0_MUON_STR)
+        qt = msqrt(q0)
+        pt = 1 / qt
+        Lq = mlog(qt)
+        n_sw = 100
+        zeros = a_zeros(qt, n_sw)
+        lg = [mlog(z) / Lq for z in zeros]
+        devs_full = [x - mp.nint(x) for x in lg]
+        devs = devs_full[30:]
+        rats = [devs[i + 1] / devs[i] for i in range(len(devs) - 1)]
+        rate_err = max(abs(x - pt) for x in rats[-15:])
+        a2, r2, unc = extrapolate(devs, pt)
+        par = {int(mp.nint(x)) % 2 for x in lg[-10:]}
+        _ok.append(bool(par == {1}))
+        assert _ok[-1], par
+        _ok.append(bool(rate_err < mpf('2e-2')))
+        assert _ok[-1], rate_err
+        _ok.append(bool(abs(a2) < mpf('1e-4')))
+        assert _ok[-1], a2
+        spacing = [(lg[i + 1] - lg[i]) for i in range(len(lg) - 6,
+                                                     len(lg) - 1)]
+        out["muon_sw"] = {
+            "n_zeros": n_sw, "raw_dev_last": mp.nstr(devs[-1], 3),
+            "rate_err_vs_pt": mp.nstr(rate_err, 3),
+            "aitken2": mp.nstr(a2, 3), "richardson2": mp.nstr(r2, 3),
+            "unc": mp.nstr(unc, 3),
+            "tail_spacing_qt_steps": [mp.nstr(s, 8) for s in spacing],
+            "parity": sorted(par),
+        }
+        prog("U5", f"muon-pin SW core: class-0 Aitken^2 {mp.nstr(a2, 3)} "
+                   f"(unc {mp.nstr(unc, 3)}), odd lattice, spacing -> 2")
     # proton pin spot check (q0 differs at 1.3e-8): the zero-lattice
     # deviations must coincide with the muon pin's INDEX-BY-INDEX at
     # ~1e-8 scale (raw comparison — extrapolating a few dozen
     # pre-asymptotic points is not meaningful and is not attempted)
-    mp.dps = 200
-    qtp = msqrt(mpf(Q0_PROTON_STR))
-    zp = a_zeros(qtp, 32)
-    lgp = [mlog(z) / mlog(qtp) for z in zp]
-    devp_full = [x - mp.nint(x) for x in lgp]
-    max_pin_diff = max(abs(devp_full[n] - devs_full[n])
-                       for n in range(5, 32))
-    # sensitivity scale: dev depends on q0 through log_qt, so
-    # |d dev| ~ O(dq0 / L^2) = 1.28e-8 / 0.0522^2 ~ 4.7e-6; bound at
-    # twice that scale (measured 1.7e-6, comfortably inside; 10^5x
-    # below the 0.5 half-step class scale)
-    _ok.append(bool(max_pin_diff < mpf('1e-5')))
-    assert _ok[-1], max_pin_diff
-    out["proton_sw_spot"] = {
-        "n_zeros": 32,
-        "max_raw_dev_diff_vs_muon": mp.nstr(max_pin_diff, 3)}
+    with mp.workdps(200):
+        qtp = msqrt(mpf(Q0_PROTON_STR))
+        zp = a_zeros(qtp, 32)
+        lgp = [mlog(z) / mlog(qtp) for z in zp]
+        devp_full = [x - mp.nint(x) for x in lgp]
+        max_pin_diff = max(abs(devp_full[n] - devs_full[n])
+                           for n in range(5, 32))
+        # sensitivity scale: dev depends on q0 through log_qt, so
+        # |d dev| ~ O(dq0 / L^2) = 1.28e-8 / 0.0522^2 ~ 4.7e-6; bound at
+        # twice that scale (measured 1.7e-6, comfortably inside; 10^5x
+        # below the 0.5 half-step class scale)
+        _ok.append(bool(max_pin_diff < mpf('1e-5')))
+        assert _ok[-1], max_pin_diff
+        out["proton_sw_spot"] = {
+            "n_zeros": 32,
+            "max_raw_dev_diff_vs_muon": mp.nstr(max_pin_diff, 3)}
     # (b) balanced at the muon pin: certified qd; Jacobi data ->
     # E-scaled SW closed forms (measured, geometric)
-    mp.dps = 1400
-    r = q0 ** mpf("0.25")
-    K = 96
-    ms = balanced_moments(r, 2 * K + 2)
-    al, be = qd_jacobi(ms, K)
-    _ok.append(bool(all((b > 0 for b in be))))
-    assert _ok[-1]
-    worst = max(abs(pow00(al, be, n) / ms[n] - 1) for n in range(1, 15))
-    _ok.append(bool(worst < mpf('1e-800')))
-    assert _ok[-1], worst
-    qtb = r * r
-    E = 1 / (1 - 1 / (r ** 4))
-    ra = [al[n] / (E * sw_alpha(qtb, n)) - 1 for n in range(K)]
-    dev40, dev65, dev90 = abs(ra[40]), abs(ra[65]), abs(ra[90])
-    _ok.append(bool(dev90 < dev65 < dev40))
-    assert _ok[-1], 'geometric decay of Jacobi deviation'
-    g1 = (dev65 / dev40) ** (mpf(1) / 25)
-    g2 = (dev90 / dev65) ** (mpf(1) / 25)
-    ptb = 1 / qtb
-    # per-step decay rate vs pt: reported; loose sanity band only (the
-    # pin sits deep in the pre-asymptotic window)
-    _ok.append(bool(mpf('0.85') < g1 < 1 and mpf('0.85') < g2 < 1))
-    assert _ok[-1], (g1, g2)
-    out["muon_balanced_jacobi"] = {
-        "qd_repro": mp.nstr(worst, 3),
-        "alpha_dev_n40_n65_n90": [mp.nstr(x, 3)
-                                  for x in (dev40, dev65, dev90)],
-        "per_step_decay_vs_pt": [mp.nstr(g1, 6), mp.nstr(g2, 6),
-                                 mp.nstr(ptb, 6)],
-    }
+    with mp.workdps(1400):
+        r = q0 ** mpf("0.25")
+        K = 96
+        ms = balanced_moments(r, 2 * K + 2)
+        al, be = qd_jacobi(ms, K)
+        _ok.append(bool(all((b > 0 for b in be))))
+        assert _ok[-1]
+        worst = max(abs(pow00(al, be, n) / ms[n] - 1) for n in range(1, 15))
+        _ok.append(bool(worst < mpf('1e-800')))
+        assert _ok[-1], worst
+        qtb = r * r
+        E = 1 / (1 - 1 / (r ** 4))
+        ra = [al[n] / (E * sw_alpha(qtb, n)) - 1 for n in range(K)]
+        dev40, dev65, dev90 = abs(ra[40]), abs(ra[65]), abs(ra[90])
+        _ok.append(bool(dev90 < dev65 < dev40))
+        assert _ok[-1], 'geometric decay of Jacobi deviation'
+        g1 = (dev65 / dev40) ** (mpf(1) / 25)
+        g2 = (dev90 / dev65) ** (mpf(1) / 25)
+        ptb = 1 / qtb
+        # per-step decay rate vs pt: reported; loose sanity band only (the
+        # pin sits deep in the pre-asymptotic window)
+        _ok.append(bool(mpf('0.85') < g1 < 1 and mpf('0.85') < g2 < 1))
+        assert _ok[-1], (g1, g2)
+        out["muon_balanced_jacobi"] = {
+            "qd_repro": mp.nstr(worst, 3),
+            "alpha_dev_n40_n65_n90": [mp.nstr(x, 3)
+                                      for x in (dev40, dev65, dev90)],
+            "per_step_decay_vs_pt": [mp.nstr(g1, 6), mp.nstr(g2, 6),
+                                     mp.nstr(ptb, 6)],
+        }
     # (c) honest pre-asymptotic truncation report + N-requirement model
-    mp.dps = 60
-    alf = [+a for a in al]
-    bef = [+b for b in be]
-    lam96, _ = sym_trunc_eig(alf, bef, 96)
-    lam84, _ = sym_trunc_eig(alf, bef, 84)
-    for j in range(40):
-        _ok.append(bool(lam96[j] < lam84[j]))
-        assert _ok[-1], 'min-max monotone at pin'
-    reldiffs = [abs(lam96[j] / lam84[j] - 1) for j in range(0, 40, 8)]
-    # eps_lambda(j, N) ~ C_lam pt^(N-j) with N = 84 (the coarser of
-    # the pair dominates the difference): extract C_lam on the j-grid
-    Clam = [reldiffs[i] / (ptb ** (84 - 8 * i)) for i in range(5)]
-    Clam_mid = sorted(Clam)[2]
-    # class-drift constant at the pin, SW-side proxy (truncation-free)
-    Cdr = abs(devs[-1] / (pt ** (n_sw - 1)))
-    # required j for Aitken^2 class error ~ Cdr^3-ish pt^{3j} < 1e-4 is
-    # dominated in practice by the raw-window requirement; report the
-    # standard pair: j*(raw 1e-3), j*(Aitken^2 1e-4 ~ pt^{2j})
-    j_raw = int(mp.ceil(mlog(mpf("1e-3") / Cdr) / mlog(pt)))
-    j_a2 = int(mp.ceil(mlog(mpf("1e-4") / (Cdr * Cdr)) /
-                       (2 * mlog(pt))))
-    j_need = min(j_raw, j_a2)
-    N_need = int(j_need + mp.ceil(mlog(Clam_mid / mpf("1e-6")) /
-                                  mlog(qtb)))
-    out["muon_balanced_truncation"] = {
-        "lambda0_N84_N96": [mp.nstr(lam84[0], 8), mp.nstr(lam96[0], 8)],
-        "per_j_rel_diff_j0_8_16_24_32": [mp.nstr(x, 3)
-                                         for x in reldiffs],
-        "C_lambda_mid": mp.nstr(Clam_mid, 3),
-        "C_drift_sw_proxy": mp.nstr(Cdr, 3),
-        "j_needed_raw_1e-3": j_raw, "j_needed_aitken2_1e-4": j_a2,
-        "N_needed_estimate": N_need,
-        "verdict": "PRE-ASYMPTOTIC at K = 96: lambda_j still drifting "
-                   "at 1e-2..1e-3 relative (per-j Cauchy 84 vs 96); "
-                   "NO balanced-side class claim at the pins. The "
-                   "N-requirement model (both scales geometric in pt) "
-                   f"puts a certified 1e-4-tier class readout at "
-                   f"N ~ {N_need} (qd dps >~ 2500, eigsy cost "
-                   "O(N^3) — outside this probe's budget). The SW-CORE "
-                   "class-0 statement at the pins is certified "
-                   "truncation-free in (a); only the balanced "
-                   "transfer-layer readout remains numeric-blocked.",
-    }
+    with mp.workdps(60):
+        alf = [+a for a in al]
+        bef = [+b for b in be]
+        lam96, _ = sym_trunc_eig(alf, bef, 96, need_weights=False)
+        lam84, _ = sym_trunc_eig(alf, bef, 84, need_weights=False)
+        for j in range(40):
+            _ok.append(bool(lam96[j] < lam84[j]))
+            assert _ok[-1], 'min-max monotone at pin'
+        reldiffs = [abs(lam96[j] / lam84[j] - 1) for j in range(0, 40, 8)]
+        # eps_lambda(j, N) ~ C_lam pt^(N-j) with N = 84 (the coarser of
+        # the pair dominates the difference): extract C_lam on the j-grid
+        Clam = [reldiffs[i] / (ptb ** (84 - 8 * i)) for i in range(5)]
+        Clam_mid = sorted(Clam)[2]
+        # class-drift constant at the pin, SW-side proxy (truncation-free)
+        Cdr = abs(devs[-1] / (pt ** (n_sw - 1)))
+        # required j for Aitken^2 class error ~ Cdr^3-ish pt^{3j} < 1e-4 is
+        # dominated in practice by the raw-window requirement; report the
+        # standard pair: j*(raw 1e-3), j*(Aitken^2 1e-4 ~ pt^{2j})
+        j_raw = int(mp.ceil(mlog(mpf("1e-3") / Cdr) / mlog(pt)))
+        j_a2 = int(mp.ceil(mlog(mpf("1e-4") / (Cdr * Cdr)) /
+                           (2 * mlog(pt))))
+        j_need = min(j_raw, j_a2)
+        N_need = int(j_need + mp.ceil(mlog(Clam_mid / mpf("1e-6")) /
+                                      mlog(qtb)))
+        out["muon_balanced_truncation"] = {
+            "lambda0_N84_N96": [mp.nstr(lam84[0], 8), mp.nstr(lam96[0], 8)],
+            "per_j_rel_diff_j0_8_16_24_32": [mp.nstr(x, 3)
+                                             for x in reldiffs],
+            "C_lambda_mid": mp.nstr(Clam_mid, 3),
+            "C_drift_sw_proxy": mp.nstr(Cdr, 3),
+            "j_needed_raw_1e-3": j_raw, "j_needed_aitken2_1e-4": j_a2,
+            "N_needed_estimate": N_need,
+            "verdict": "PRE-ASYMPTOTIC at K = 96: lambda_j still drifting "
+                       "at 1e-2..1e-3 relative (per-j Cauchy 84 vs 96); "
+                       "NO balanced-side class claim at the pins. The "
+                       "N-requirement model (both scales geometric in pt) "
+                       f"puts a certified 1e-4-tier class readout at "
+                       f"N ~ {N_need} (qd dps >~ 2500, eigsy cost "
+                       "O(N^3) — outside this probe's budget). The SW-CORE "
+                       "class-0 statement at the pins is certified "
+                       "truncation-free in (a); only the balanced "
+                       "transfer-layer readout remains numeric-blocked.",
+        }
     wb.add_assertion(
         "u5_pins_sw_core_certified_balanced_preasymptotic",
         computed=all(_ok), expected=True, tolerance=1e-5,
@@ -1045,7 +1196,7 @@ def block_u5_pins(wb: WitnessBuilder):
 # ------------------------------------------------------------------ main
 
 def main() -> int:
-    set_compute_dps(60)
+    set_compute_dps()
     wb = WitnessBuilder("ksel2id-u1-promotion",
                         engine="sympy+mpmath+fractions")
     wb.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed

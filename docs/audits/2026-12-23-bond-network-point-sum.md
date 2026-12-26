@@ -4,6 +4,8 @@
 marked Lean are proved. Nothing is wired and no paper block changes. Preregistration, committed before
 any code ran: `computations/probes/bond_network_loop_gas/PREREGISTRATION.md`.
 
+**Continued in** `2026-12-23-bond-network-limit-and-weight.md`: general cells, `q₀`, and the bond weight.
+
 ## Question
 Can the bond weight and the cell terms (triangle, tetrahedron) of the strong part be derived from the
 ruled bond `e = q − σ`, and is that enough for heavy nuclei?

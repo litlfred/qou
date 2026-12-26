@@ -110,7 +110,8 @@ theorem jones_eq_sum_characters {R : Type*} [CommRing R] [Nontrivial R] (q : Rˣ
   refine ⟨fun n ν => _, hw,
     ⟨stateSum q, isJones_stateSum q (JonesMarkovTrace.isUnit_two (q : R) (↑q⁻¹ : R)
       (Units.mul_inv q) hq)⟩, fun V hV m β => ?_⟩
-  rw [jones_eq_trace hV hq T β, ht]
+  rw [jones_eq_trace hV (JonesMarkovTrace.isUnit_two (q : R) (↑q⁻¹ : R) (Units.mul_inv q) hq)
+    (isUnit_sub_inv hq).mem_nonZeroDivisors T β, ht]
 
 /-- **`prop:knot-particle-correspondence`.** There are `⌊n/2⌋ + 1` two-row partitions of `n`. For
 `n = m + 2` strands the link types of braid closures are infinitely many, so no map from the two-row

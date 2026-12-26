@@ -140,4 +140,4 @@ $\iota \colon q \mapsto q^{-1}$. No $F$ has been derived. A PSLQ search on
 the basis $\{[2]_q, [4]_q, [6]_q, [8]_q, q^k, h^k,
 \mathrm{tr}_{\rm pure}\}$ would be an integer-relation fit against the
 measured value, not a derivation; the same holds for any expression of
-$G_F = 1/(\sqrt{2}\,N_v^2 E_\times^2 \mu_0^2)$ built on such a fit.
+$G_F = 1/(\sqrt{2}\,N_v^2 E_\times^2 \mu_\times^2)$, with $\mu_\times = m_e/(3E_\times)$, built on such a fit.

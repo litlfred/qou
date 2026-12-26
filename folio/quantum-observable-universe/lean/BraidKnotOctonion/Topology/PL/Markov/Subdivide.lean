@@ -55,12 +55,6 @@ lemma end_mem_vset {a b : Fin 3 → ℝ} (h : (a, b) ∈ L.dedges) : b ∈ vset 
   obtain ⟨⟨f, hf⟩, h'⟩ := L.edgeSystem.ends ⟨_, h⟩
   exact ⟨f, hf, h'⟩
 
-/-- Two edges with the same start are equal. -/
-lemma dedges_fst_unique {a b b' : Fin 3 → ℝ} (h : (a, b) ∈ L.dedges) (h' : (a, b') ∈ L.dedges) :
-    b = b' :=
-  congrArg (fun x : L.dedges => x.1.2)
-    (L.edgeSystem.start_injective (a₁ := ⟨_, h⟩) (a₂ := ⟨_, h'⟩) rfl)
-
 lemma pt_right {a b : Fin 3 → ℝ} {κ τ : ℝ} (h : κ < 1) :
     pt a b τ = pt (pt a b κ) b ((τ - κ) / (1 - κ)) := by
   have e : (τ - κ) / (1 - κ) * (1 - κ) = τ - κ := div_mul_cancel₀ _ (by linarith)

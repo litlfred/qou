@@ -12,9 +12,10 @@
   ],
   "label": "rem:mtower-q-base-product-form",
   "kind": "remark",
-  "title": "The product form of $-\\mathrm{Li}_2^q(-x)$ and the readings of $h$ and $z$",
+  "title": "Readings of the product form, of $h$ and of $z$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mtower-q-base",
+    "papers/quantum-observable-universe/blocks/prop-mtower-product-form",
     "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-mtower-q-base",

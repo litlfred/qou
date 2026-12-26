@@ -1,5 +1,5 @@
 ---
-description: "Convert abstract `holds : Prop` / `claim : Prop` placeholder Lean stubs into typed sub-claim contexts with manuscript-semantic field names. Three escalation levels: hand-craft per-block (highest fi..."
+description: "qou overlay of the folio-assistant-sci `lean-substantive-pass` skill: convert abstract `holds : Prop` placeholder stubs into typed sub-claim contexts. Holds only the anti-laundering guard, qou's fi..."
 argument-hint: "[what to run it on]"
 generated: cat-harness-tools/scripts/gen-skill-commands.ts
 ---

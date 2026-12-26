@@ -157,3 +157,87 @@ predicted, f(j) nonincreasing does not.
   A^4 = q, minus three double braidings of orbit and spin in the same unit." Given this, the ladder
   is a theorem to first order (`magicGaps_iff`, with ln q0 between ω/11 and ω/9). What is
   conjectured is then only the energy itself.
+
+# Third round: which premises are missing
+
+Probe: `round3_probe.py`, addendum 6 of the preregistration, output `run3.out.txt`. Lean:
+`QOU/MassTheory/ShellLadderPremises.lean` (no `sorry`, standard axioms). **The magic numbers are
+still not derived.** Three questions were open; each now has a stated missing premise.
+
+## 1. Why a level has this energy
+
+- Shell, orbital and spin-orbit terms of degree at most two give four free coefficients, and the
+  levels of the first shells determine all four (`quadLevel_injective`).
+- The shell and orbital terms share one coefficient exactly when the spinless energy of the
+  stretched levels l = N is linear in N (`stretched_linear_iff`). That is the property the u_q(3)
+  oscillator has to first order.
+- The shared term is a quotient of twists. With the three axes orthonormal, the ribbon twist of
+  gl_3 on N quanta has exponent N(N+2) and that of the rotations has exponent l(l+1). The quotient
+  is N(N+1) - l(l+1), plus one unit per quantum (`casimir_quotient`; the twist eigenvalues are the
+  standard theory, the exponents are in Lean).
+
+**Missing premise:** that the energy of a nucleon level is the logarithm of a ribbon twist, for
+number of quanta relative to rotation. The axioms define the energy of a braid, and I found no
+corpus statement that assigns one to a level (N, l, j).
+
+## 2. Why k = 3
+
+- One double braiding gives k = 1, which fails for every shell energy
+  (`single_winding_no_ladder`).
+- The three strands of a nucleon do not give k = 3. The double braiding is natural, so a composite
+  projected to spin 1/2 winds exactly as one spin-1/2 strand does (`monodromy_natural`, in any
+  braided monoidal category).
+- k is the distance between degenerate partners: (l, l+1/2) and (l+n, l+n-1/2) have equal orbital
+  energy exactly when k = n (`partner_iff`). Exact pseudospin symmetry is n = 2, so it gives k = 2.
+  k = 3 would need partners three units of l apart, and I know of no such symmetry.
+- At ω = 40 t only k = 3 gives the ladder (`strength_not_determined`), so the form of the energy
+  does not imply k.
+
+**Missing premise:** an integer, the number of times the spin strand winds round the orbital
+strand. The one symmetry known to fix it gives 2, not 3. With k = 2 the ladder holds up to 126, but
+false closures appear at the larger cut-offs unless t/ω < 1/32 (second round).
+
+## 3. What fixes t/ω
+
+- For **every** real spin-orbit strength C the ladder forces 28 t < ω and
+  8C + 12 t < ω < 8C + 20 t (`ladder_window`). This closes the gap left in the second round, where
+  only integer C/t was tested.
+- So whole twists fail with a unit shell spacing: an orbital term of a ≥ 1 units T, with
+  ω ≤ 28 T, gives no ladder at any C (`whole_twists_no_ladder`). For ω = 1 and T = ln q this is
+  every q with ln q ≥ 1/28.
+- If the shell spacing is itself made of twists, each quantum must carry more than 27 extra framing
+  twists (`framing_per_quantum`). The framing is a free integer (`FramingIsAChoice`).
+
+**Missing premise:** a shell spacing measured in the same unit as the twist. The ribbon data have
+no spacing of their own beyond a free framing.
+
+## The quarter-twist lead is weaker than it looked
+
+Taking T = (ln q)/n with 1.10 < q < 1.12, the first-order interval is met for some q by (n, k) =
+(4, 3), (4, 2) and (3, 2), and for all such q by none. So a quarter twist with k = 3 is one of
+three possibilities, not a distinguished one. It is not evidence for either number.
+
+## Predictions against outcomes
+
+| | predicted | found |
+|---|---|---|
+| Y1 b = 1, any real C/t | one region, ω/t > 25 | ω/t from 28 to 52, C/t from 18/11 to 4; a solution at each quarter step from 7/4 to 15/4. Connectedness not tested |
+| Y2 shell coefficient b free | no positive lower bound on ω/t | **wrong at the values tested**: ω/t ≤ 0 is impossible. b must be positive (b = 0 fails), and b = 3 allows ω/t near 10 |
+| Y3 whole units of ln q, ω = 1 | impossible | impossible, now in Lean |
+| Y4 is (4, 3) singled out | no; (3, 2) also passes | no; (3, 2) and (4, 2) also pass |
+
+The bounds in Y1 and Y2 are exact rational brackets of width below 10^-4, not proofs. The Lean
+theorem proves 28, 8C + 12 and 8C + 20 as bounds. That they are sharp is seen in the probe, and
+proved only at C = 2t and 3t.
+
+## Literature
+
+- Raychev and coauthors, [nucl-th/9709034](https://arxiv.org/abs/nucl-th/9709034): the strength of the
+  spin-orbit term is a free constant.
+- Micu and Stancu, [nucl-th/0006081](https://arxiv.org/abs/nucl-th/0006081): a q-analogue of the
+  spin-orbit coupling built from the universal R-matrix. The strength is again free, and no magic
+  numbers are stated.
+- Bahri, Draayer and Moszkowski, Phys. Rev. Lett. 68 (1992) 2133: for an oscillator, pseudospin is
+  exact at one ratio of the orbit-orbit and spin-orbit strengths. Read as an
+  [abstract](https://repository.lsu.edu/physics_astronomy_pubs/1973) only.
+- The two arXiv papers were read through extracted summaries, not in full.

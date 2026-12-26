@@ -39,7 +39,7 @@ theorem vol_idealTet_infty_flat {u1 u2 u3 : ℂ} (h12 : u1 ≠ u2)
     simp only [sub_re, sub_im, hzr, hzi] at hκ ⊢
     linear_combination c * hκ
   refine measure_mono_null hsub ?_
-  rw [H3.vol, H3.measurableEmbedding_coords.comap_apply]
+  rw [H3.vol, H3.isOpenEmbedding_coords.measurableEmbedding.comap_apply]
   have hM : H3.coords '' {p : H3 | cross (u2 - u1) (p.z - u1) = 0} ⊆
       {w : ℂ | cross (u2 - u1) (w - u1) = 0} ×ˢ (univ : Set ℝ) := by
     rintro _ ⟨p, hp, rfl⟩; exact ⟨hp, trivial⟩

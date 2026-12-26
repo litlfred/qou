@@ -19,21 +19,13 @@ namespace MathlibExt.GaussLinking
 
 local infixl:74 " ⨯₃ " => crossProduct
 
-/-- `|r + |r| N|² = 2 |r| (|r| + N · r)`. -/
-lemma nrm_add_sq {N : E3} (hN : N ⬝ᵥ N = 1) (r : E3) :
-    nrm (r + nrm r • N) ^ 2 = 2 * nrm r * (nrm r + N ⬝ᵥ r) := by
-  rw [nrm_sq, add_dotProduct, dotProduct_add, dotProduct_add, smul_dotProduct, dotProduct_smul,
-    smul_dotProduct, dotProduct_smul, hN, ← nrm_sq, dotProduct_comm r N]
-  simp only [smul_eq_mul]
-  ring
-
 /-- A point off the domain `U N` lies on the ray `-ℝ≥0 N`. -/
 lemma eq_ray_of_notMem {N r : E3} (hN : N ⬝ᵥ N = 1) (h : r ∉ U N) : r = -(nrm r • N) := by
   have h1 : nrm r + N ⬝ᵥ r ≤ 0 := not_lt.1 h
   by_contra hne
   have h2 := pow_pos (nrm_pos_of_ne (fun e => hne (eq_neg_of_add_eq_zero_left e) :
     r + nrm r • N ≠ 0)) 2
-  rw [nrm_add_sq hN] at h2
+  rw [nrm_sq, Monopole.add_smul_sq hN (nrm_sq r)] at h2
   nlinarith [nrm_nonneg r]
 
 lemma trans_eq_zero {N M r : E3} (hN : N ⬝ᵥ N = 1) (h : r ∉ U N) : trans N M r = 0 := by
@@ -132,15 +124,7 @@ lemma sign_ratio {N M r γ' η' : E3} (hN : N ⬝ᵥ N = 1) (hM : M ⬝ᵥ M = 1
       (dtrans N M r γ').re * (dtrans N M r (-η')).im =
       (1 - (N ⬝ᵥ M) ^ 2) * N ⬝ᵥ (γ' ⨯₃ η') := by
     rw [hre, hre, him, him]
-    simp only [cross_apply, dotProduct, Fin.sum_univ_three, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, Pi.neg_apply] at *
-    generalize N 0 = n0 at *; generalize N 1 = n1 at *; generalize N 2 = n2 at *
-    generalize M 0 = m0 at *; generalize M 1 = m1 at *; generalize M 2 = m2 at *
-    generalize γ' 0 = g0 at *; generalize γ' 1 = g1 at *; generalize γ' 2 = g2 at *
-    generalize η' 0 = e0 at *; generalize η' 1 = e1 at *; generalize η' 2 = e2 at *
-    linear_combination (-(m0*n0 + m1*n1 + m2*n2)*(e0*g1*m2 - e0*g2*m1 - e1*g0*m2 + e1*g2*m0 +
-      e2*g0*m1 - e2*g1*m0)) * hN + (-e0*g1*n2 + e0*g2*n1 + e1*g0*n2 - e1*g2*n0 - e2*g0*n1 +
-      e2*g1*n0) * hM
+    exact Monopole.crossing_key hN hM γ' η'
   have hpos : 0 < 1 - (N ⬝ᵥ M) ^ 2 := by nlinarith
   have hne : dtrans N M r (-η') ≠ 0 := fun h0 => by
     rw [h0, Complex.zero_re, Complex.zero_im, mul_zero, mul_zero, sub_zero] at key

@@ -1,10 +1,10 @@
 /-
-# The single `Φ_q` (μ₀) is one of four first-order terms of the octahedral 4-dilogarithm product
+# The single `Φ_q` (μ_×) is one of four first-order terms of the octahedral 4-dilogarithm product
 
 `2509.02354` (McPhail-Snyder–Reshetikhin): the holonomy R-matrix of quantum `sl₂` at a root of
 unity factorizes into a product of **four** quantum dilogarithms — the four ideal tetrahedra of the
 crossing's ideal octahedron. The QOU currently uses a **single** Faddeev `Φ_q` per crossing; the
-counit scale `μ₀ = m_e/(3(q−q⁻¹)/2)` is that single-tetrahedron *first-order* phase, and the
+counit scale `μ_× = m_e/(3(q−q⁻¹)/2)` is that single-tetrahedron *first-order* phase, and the
 deuteron −9% is (hypothesis) the other three tetrahedra.
 
 This file formalises the exact algebraic backbone of that statement, purely as a ring identity
@@ -27,7 +27,7 @@ variable {R : Type*} [CommRing R]
 dilogarithm perturbations `(1 + aᵢ)`, one per ideal tetrahedron of the crossing's octahedron. -/
 def fourDilog (a b c d : R) : R := (1 + a) * (1 + b) * (1 + c) * (1 + d)
 
-/-- The **single-dilogarithm (μ₀) truncation**: the QOU keeps one tetrahedron, `1 + a`. -/
+/-- The **single-dilogarithm (μ_×) truncation**: the QOU keeps one tetrahedron, `1 + a`. -/
 def singleDilog (a : R) : R := 1 + a
 
 /-- **Exact expansion of the four-factor product** into elementary-symmetric orders. The
@@ -41,7 +41,7 @@ theorem fourDilog_expand (a b c d : R) :
           + a*b*c*d := by
   unfold fourDilog; ring
 
-/-- **μ₀ is one of the four first-order terms.** The four-factor holonomy minus the single-dilog
+/-- **μ_× is one of the four first-order terms.** The four-factor holonomy minus the single-dilog
 truncation `(1 + a)` is exactly the *other three* first-order tetrahedron terms `(b + c + d)` plus
 all the higher-order (cross / Magnus) corrections. So `singleDilog a` captures `a` — one of four —
 at first order, and the remainder is the octahedral completion. -/
@@ -55,7 +55,7 @@ theorem fourDilog_sub_single (a b c d : R) :
 
 /-- **First-order agreement, quantified.** If the three missing tetrahedra vanish (`b = c = d = 0`)
 the four-factor holonomy collapses to the single dilog `1 + a` exactly — the single-`Φ_q` model is
-the `b = c = d = 0` restriction of the octahedron, confirming `μ₀` is precisely the one-tetrahedron
+the `b = c = d = 0` restriction of the octahedron, confirming `μ_×` is precisely the one-tetrahedron
 truncation. -/
 @[simp] theorem fourDilog_single_restrict (a : R) :
     fourDilog a 0 0 0 = singleDilog a := by

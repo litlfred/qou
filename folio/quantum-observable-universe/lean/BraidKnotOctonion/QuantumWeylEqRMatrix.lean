@@ -22,7 +22,7 @@ of the first column generate everything under `F` and `D`: modulo `D`, the opera
 `x₁₁^{a+1} x₂₁^b x₁₂^c x₂₂^d` to `[a+b+1]` times a power of `q` times the next monomial. So the two
 sides agree, by induction on the degree `c + d` in the second column. ∎
 
--- Ref: [toledanolaredo2002] Theorem 6.5; [lusztig1993] 5.2.1.
+-- Ref: [toledano-laredo2000] Theorem 6.5; [lusztig1993] 5.2.1.
 -/
 
 namespace QOU.Mass.QuantumSl2

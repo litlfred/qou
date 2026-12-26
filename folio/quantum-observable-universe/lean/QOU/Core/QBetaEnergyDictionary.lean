@@ -71,12 +71,13 @@ theorem energyOf_unique {K : Type*} [CommRing K]
 
 /-- **Order-reversing**: over an ordered field at `0 < β`, an order-reflecting/preserving `logMap`
 makes a larger Frobenius weight correspond to a lower energy. -/
-theorem energyOf_le_iff {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem energyOf_le_iff {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {logMap : K → K} {β y₁ y₂ : K}
-    (hβ : 0 < β) (hmono : logMap y₂ ≤ logMap y₁ ↔ y₂ ≤ y₁) :
+    (hβ : 0 < β) (hu : IsUnit β) (hmono : logMap y₂ ≤ logMap y₁ ↔ y₂ ≤ y₁) :
     energyOfWith logMap β y₁ ≤ energyOfWith logMap β y₂ ↔ y₂ ≤ y₁ := by
-  rw [energyOfWith_eq_div, energyOfWith_eq_div]
-  rw [div_le_div_iff_of_pos_right hβ, neg_le_neg_iff, hmono]
+  have hi : 0 < Ring.inverse β :=
+    (pos_iff_pos_of_mul_pos (by rw [Ring.mul_inverse_cancel β hu]; exact one_pos)).mp hβ
+  rw [energyOfWith, energyOfWith, mul_le_mul_iff_left₀ hi, neg_le_neg_iff, hmono]
 
 /-- **Partition function = Frobenius sum**: summing Boltzmann weights of read-off energies over
 blocks `s` recovers the Frobenius weighted sum `∑ d_λ y_λ`. -/

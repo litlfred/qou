@@ -96,6 +96,24 @@ theorem eq_zero_of_cup_of_sorted {S : Finset (Fin n)} {f : V R n 2}
       rw [cup_eq_zero_apply (hf k hk) h1 h0, ih (swapAt k c) (by
         have := posSum_swapAt h1 h0; omega), mul_zero]
 
+/-- The coordinates of a vector of `range P` at the sorted colourings. -/
+def resSorted {S : Finset (Fin n)} (P : Module.End R (V R n 2)) :
+    LinearMap.range P →ₗ[R] ({c : ColorConfig n 2 // Sorted S c} → R) where
+  toFun v c := (v : V R n 2) c.1
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+/-- If every cup in `S` kills `P` on the left, a vector of `range P` is determined by its
+coordinates at the sorted colourings. -/
+theorem resSorted_injective {S : Finset (Fin n)} (P : Module.End R (V R n 2))
+    (hP : ∀ k ∈ S, cup q qi k * P = 0) : Function.Injective (resSorted (S := S) P) := by
+  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+  rintro ⟨v, w, rfl⟩ hv
+  have : P w = 0 := eq_zero_of_cup_of_sorted (S := S)
+    (fun k hk => by rw [← Module.End.mul_apply, hP k hk, LinearMap.zero_apply])
+    (fun c hc => congrFun hv ⟨c, hc⟩)
+  exact Subtype.ext this
+
 /-- **The rank bound.** An endomorphism that every cup in `S` kills on the left has range of
 dimension at most the number of sorted colourings. Over any nontrivial commutative ring; the zero
 ring is left out because `Module.finrank` there follows Mathlib's cardinal convention rather than
@@ -103,17 +121,7 @@ counting independent vectors. -/
 theorem finrank_range_le_card_sorted [Nontrivial R] {S : Finset (Fin n)} (P : Module.End R (V R n 2))
     (hP : ∀ k ∈ S, cup q qi k * P = 0) :
     Module.finrank R (LinearMap.range P) ≤ Fintype.card {c : ColorConfig n 2 // Sorted S c} := by
-  let res : LinearMap.range P →ₗ[R] ({c : ColorConfig n 2 // Sorted S c} → R) :=
-    { toFun := fun v c => (v : V R n 2) c.1
-      map_add' := fun v w => rfl
-      map_smul' := fun r v => rfl }
-  have hinj : Function.Injective res := by
-    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-    rintro ⟨v, w, rfl⟩ hv
-    have : P w = 0 := eq_zero_of_cup_of_sorted (S := S)
-      (fun k hk => by rw [← Module.End.mul_apply, hP k hk, LinearMap.zero_apply])
-      (fun c hc => congrFun hv ⟨c, hc⟩)
-    exact Subtype.ext this
+  have hinj := resSorted_injective P hP
   calc Module.finrank R (LinearMap.range P)
       ≤ Module.finrank R ({c : ColorConfig n 2 // Sorted S c} → R) :=
         LinearMap.finrank_le_finrank_of_injective hinj

@@ -298,7 +298,7 @@ theorem mutualIntegrand_smul (L L' : LinkEmbedding M n) (c : ℝ) (hc : 0 < c)
     L'.mutualIntegrand i j s t = c⁻¹ ^ 2 * L.mutualIntegrand i j s t := by
   unfold mutualIntegrand
   rw [hscale, mul_pow]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
 
 /-- **`LinkEmbedding` is inhabitable**, exhibited rather than asserted.
 
@@ -513,13 +513,18 @@ theorem qRepulsionKernel_unbounded_near_pole (q : ℝ) (hq : q > 1) (B : ℝ) :
       mul_le_mul_of_nonneg_right he2 (by positivity)
     have h3 : quantumTwo q / (M * (2 * hbarQ q + 1)) * (2 * hbarQ q + 1)
         = quantumTwo q / M := by
-      field_simp
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (-(quantumTwo q)*M⁻¹*(2*(hbarQ q)*(2 * hbarQ q + 1)⁻¹ + (2 * hbarQ q
+          + 1)⁻¹ - 1)) * (mul_inv_cancel₀ (left_ne_zero_of_mul hwpos.ne'))
+          + ((quantumTwo q)*M*M⁻¹^2) * (mul_inv_cancel₀ (right_ne_zero_of_mul hwpos.ne'))
     linarith
   have hge : quantumTwo q / (quantumTwo q / M)
       ≤ quantumTwo q / ((hbarQ q + e) ^ 2 - hbarQ q ^ 2) :=
     div_le_div_of_nonneg_left hc.le hden_pos hden_le
   have hcancel : quantumTwo q / (quantumTwo q / M) = M := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((max B 1) + 1) * (mul_inv_cancel₀ hc.ne')
+        + ((quantumTwo q)*(quantumTwo q)⁻¹ - 1) * hM
   unfold qRepulsionKernel
   linarith
 

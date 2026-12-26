@@ -103,7 +103,9 @@ theorem tr_heckeRep (z : K) (U : MarkovTraceFamily K 1 1 z) (m : ℕ) (b : Braid
 
 /-- **Jones 1985, Theorem 15, on closed braids.** With `(−2) · z = 1`, the normalised Markov trace
 `(−2)^m · tr_m` at `q = 1` of a braid on `m + 1` strands is `(−2)^{p − 1}`, where `p` is the number
-of components of its closure. In particular it depends only on the closure. -/
+of components of its closure. In particular it depends only on the closure.
+
+Cited result: s0273-0979-1985-15304-2#theorem:15 -/
 theorem jones_one_close (z : K) (hz : (-2 : K) * z = 1) (U : MarkovTraceFamily K 1 1 z)
     (a : AnyBraid) :
     (-2 : K) ^ a.1 * U.tr a.1 (heckeRep (1 : K) 1 one_mul_one a.1 a.2 : Hecke K 1 1 a.1)

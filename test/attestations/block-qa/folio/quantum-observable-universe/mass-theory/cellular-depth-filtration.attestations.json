@@ -113,6 +113,22 @@
         "reviewed_sha": "b9b285292a19fec47df4b6549736359715f5ff14",
         "evidence": "QOU.MassCore.CellularDepth (cellular-depth-filtration.lean): items 1-4 proved over any CommRing (F_mono, mul_mem_F, one_mem_F_iff, map_F_eq, map_F_stable_iff, aDepth_transpose, maxHookDepth_transpose, hash_eigenvectors including Z = Z^+ + Z^- direct sum under Invertible 2, and conditional parity transfer lemmas); dimension counting sentence moved outside italic statement.",
         "notes": "Independent takeover review after \\operatorname -> \\mathrm KaTeX render fix; statement, proof, and sorry-free Lean agree."
+      },
+      {
+        "field_hash": {
+          "md": "a43a291f83aa",
+          "ts": "4defd755aa21",
+          "lean": "b5f568b6f5f9",
+          "lean_statement": "03d73a998a4d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f5fb5a77c7ce41c4ac562a92f6379a6471d57bf2",
+        "evidence": "Statement against cellular_depth_filtration: #(e_lambda) = e_lambda' is proved in HashBlockIdempotent.lean by the eigenvalue q[-c] of the hash of the Jucys-Murphy element, as in the text. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed; its fixes are applied and the changed passages were read again against the Lean."
       }
     ]
   }

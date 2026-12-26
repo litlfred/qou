@@ -1,4 +1,5 @@
 import QOU.MassTheory.BorromeanNormalForm
+import MathlibExt.QuantumCasimir.TripletOctet
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -86,5 +87,37 @@ theorem a2_from_three_strands {R : Type u} [CommRing R] (q : Rˣ) :
       (-1 : R) * ((q : R) - ↑q⁻¹) = (↑q⁻¹ : R) - (q : R) ∧
       ((1 : Rˣ) : R) + ↑(1 : Rˣ)⁻¹ = 2) :=
   ⟨hecke_braid_model q, by decide, roots_A2, quantum_killing_A2 q⟩
+
+open QuantumWeight QuantumWeight.A2 in
+/-- **The `A₂` data of three strands, with the weight lattice.** In addition to `a2_from_three_strands`:
+
+* the entry `−1` of the Cartan matrix is `−(ζ + ζ⁻¹)` for every root `ζ` of `ζ² − ζ + 1`, as for `ζ = e^{iπ/3}`;
+* the simple roots have scalar product `−1`, and the reflection `s_i` exchanges the strands `i` and `i + 1`;
+* the triplet has strand coordinates `(1,0), (0,1), (−1,−1)` and `(I₃, Y) = (½, ⅓), (−½, ⅓), (0, −⅔)`, and is an
+  equilateral triangle for the Killing form;
+* the six roots are a regular hexagon;
+* in the octet, the kernel of the evaluation `𝟑 ⊗ 𝟑̄ → R` of the quantum group, the weight `0` has multiplicity `2`,
+  the six roots have multiplicity `1`, and there are no other weights. -/
+theorem a2_weights {R : Type u} [CommRing R] (q : Rˣ) :
+    (∀ ζ : R, ζ ^ 2 - ζ + 1 = 0 → ∃ z : Rˣ, (z : R) = ζ ∧ -((z : R) + ((z⁻¹ : Rˣ) : R)) = (cartan 0 1 : ℤ)) ∧
+    (kill3 (root (QWt.cartanA 2) 0) (root (QWt.cartanA 2) 1) = 3 * (-1) ∧
+      ∀ i c, QWt.reflect (QWt.cartanA 2) i (tripletWt c) = tripletWt (Equiv.swap i.castSucc i.succ c)) ∧
+    ((strand (tripletWt 0) = (1, 0) ∧ strand (tripletWt 1) = (0, 1) ∧ strand (tripletWt 2) = (-1, -1)) ∧
+      (isospin2 (tripletWt 0) = 1 ∧ hyper3 (tripletWt 0) = 1) ∧
+      (isospin2 (tripletWt 1) = -1 ∧ hyper3 (tripletWt 1) = 1) ∧
+      (isospin2 (tripletWt 2) = 0 ∧ hyper3 (tripletWt 2) = -2)) ∧
+    ((∀ b c, b ≠ c → kill3 (tripletWt b - tripletWt c) (tripletWt b - tripletWt c) = 3 * 2) ∧
+      ∑ c, tripletWt c = 0) ∧
+    (∀ k, kill3 (hexagon k) (hexagon k) = 3 * 2 ∧ kill3 (hexagon k) (hexagon (k + 1)) = 3 * 1 ∧
+      hexagon k + hexagon (k + 2) = hexagon (k + 1)) ∧
+    ∀ [TensorClosed q (QWt.cartanA 2) fun _ => 1] (μ : Fin 2 → ℤ),
+      Nonempty (LinearMap.range ((octet q).P μ) ≃ₗ[R] (Fin (octetMult μ) → R)) :=
+  ⟨fun _ h => cartan_entry_eq_cos h, ⟨simple_roots.2.2, reflect_tripletWt⟩, triplet_isospin_hypercharge,
+    triplet_equilateral, roots_hexagon.1, fun μ => octet_multiplicity q μ⟩
+
+/-- **`prop:a2-from-three-strands`**: `a2_from_three_strands` together with `a2_weights`. -/
+theorem a2_root_system {R : Type u} [CommRing R] (q : Rˣ) :
+    type_of% (a2_from_three_strands q) ∧ type_of% (a2_weights q) :=
+  ⟨a2_from_three_strands q, a2_weights q⟩
 
 end QOU.Eightfold.A2

@@ -28,7 +28,9 @@ namespace QOU.MathlibExt.PL
 
 namespace AngRead
 
-variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → ℝ × ℝ}
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
+variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → 𝕜 × 𝕜}
 
 section relabel
 
@@ -85,14 +87,14 @@ end relabel
 
 section scale
 
-variable (c : ℕ → ℝ) (hc : ∀ k, k < M → 0 < c k)
+variable (c : ℕ → 𝕜) (hc : ∀ k, k < M → 0 < c k)
 
 /-- The data rescaled on each half-plane. -/
-def scaleD (c : ℕ → ℝ) (D : Fin (m + 1) → ℕ → ℝ × ℝ) (p : Fin (m + 1)) (k : ℕ) : ℝ × ℝ :=
+def scaleD (c : ℕ → 𝕜) (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜) (p : Fin (m + 1)) (k : ℕ) : 𝕜 × 𝕜 :=
   c k • D p k
 
 /-- The scale on the half-plane after sector `k`. -/
-def cNext (M : ℕ) (c : ℕ → ℝ) (k : ℕ) : ℝ := if k + 1 < M then c (k + 1) else c 0
+def cNext (M : ℕ) (c : ℕ → 𝕜) (k : ℕ) : 𝕜 := if k + 1 < M then c (k + 1) else c 0
 
 lemma next_scale (p : Fin (m + 1)) (k : ℕ) :
     angDataNext M σ (scaleD c D) p k = cNext M c k • angDataNext M σ D p k := by
@@ -135,7 +137,7 @@ lemma innerOver_scale {k : ℕ} (hk : k < M) (p q : Fin (m + 1)) :
   simp only [scaleD, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, det2]
   congr 1
   apply propext
-  have e : ∀ a b x y : ℝ, (c k * a - c k * b) * (cNext M c k * x - cNext M c k * y) -
+  have e : ∀ a b x y : 𝕜, (c k * a - c k * b) * (cNext M c k * x - cNext M c k * y) -
       0 = c k * cNext M c k * ((a - b) * (x - y)) := fun _ _ _ _ => by ring
   constructor <;> intro h
   · have := mul_pos h1 h2

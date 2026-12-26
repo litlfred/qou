@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-strands-are-planar",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:strands-are-planar",
+  "kind": "proof",
+  "title": "Proof that every map between fundamental strands is planar",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-strands-are-planar",
+    "papers/quantum-observable-universe/blocks/thm-fusion-from-simple-fundamental-object",
+    "papers/quantum-observable-universe/blocks/thm-vacuum-ring-sqrt-q"
+  ],
+  "text": "strands-are-planar-proof.md",
+  "provenance": "authored"
+}

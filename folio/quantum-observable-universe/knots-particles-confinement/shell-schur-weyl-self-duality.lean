@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 import BraidKnotOctonion.ExplicitCentralIdempotentCentreBasis
+import BraidKnotOctonion.HashBlockIdempotent
 import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Algebra.Algebra.Hom
@@ -25,6 +26,10 @@ with `h = q − qi`; when `q·qi = 1` this is `σ_i ↦ −σ_i⁻¹`.
   involution `τ`, then `Σ x_λ e_λ` is fixed iff `x_λ = x_{τ λ}`;
 * `hash_centralIdem`: `#e_λ = e_{λ*}` for the central idempotents at generic `q`, from
   `CentralIdempotentInvolution.IsHash.map_centralIdem`;
+* `hash_blockIdem`, `linearIndependent_blockIdem`: `#e_λ = e_{λ*}` and the linear independence of the
+  `e_λ` over any commutative ring in which `q` and `1 + q² + ⋯ + q^{2(k-1)}`, `1 ≤ k ≤ n`, are units;
+* `blockIdem_eq_centralIdem`: over a field, for `q` not a root of unity, these `e_λ` are the explicit
+  Murphy–Lagrange idempotents `centralIdem`;
 * `shell_schur_weyl_self_duality`: the statement of the block. Nothing is assumed.
 -- Ref: [mathas1999] Iwahori–Hecke algebras and Schur algebras, Ch. 3
 -- Ref: [dipper-james1986]
@@ -171,26 +176,89 @@ theorem linearIndependent_centralIdem : LinearIndependent K (centralIdem q n) :=
   · subst h; exact centralIdem_idem q hq0 hq2 n lam
   · exact centralIdem_orth q hq0 hq2 n h
 
+end Main
+
+section Ring
+open QOU.SchurWeyl QOU.SchurWeyl.UniformSplitting QOU.SchurWeyl.HashBlock QOU.Mathlib
+  QOU.BraidKnot.ExplicitCentralIdempotentGeneral QOU.BraidKnot.CentralIdempotentInvolution
+
+variable {R : Type*} [CommRing R] {q : Rˣ} {m : ℕ}
+
+theorem hash_eq : ShellSchurWeylSelfDuality.hash R (q : R) ((q⁻¹ : Rˣ) : R) m = HashBlock.hash q m := by
+  apply Hecke.hom_ext
+  intro i
+  rw [hash_σ, HashBlock.hash_σ, Hecke.σInv, Algebra.algebraMap_eq_smul_one, neg_sub]
+
+/-- **`#e_λ = e_{λ*}`** over a commutative ring. -/
+theorem hash_blockIdem (h : QIntUnits q (m + 1)) (lam : Nat.Partition (m + 1)) :
+    ShellSchurWeylSelfDuality.hash R (q : R) ((q⁻¹ : Rˣ) : R) m (blockIdem h lam)
+      = blockIdem h (conjPart m lam) := by
+  rw [hash_eq]; exact HashBlock.hash_blockIdem h lam
+
+theorem linearIndependent_blockIdem (h : QIntUnits q (m + 1)) :
+    LinearIndependent R (blockIdem h) := by
+  have h1 := (blockBasis h).linearIndependent.map' (Subalgebra.val _).toLinearMap
+    (LinearMap.ker_eq_bot.2 Subtype.val_injective)
+  exact (funext fun lam => congrArg Subtype.val (blockBasis_apply h lam) :
+    (Subalgebra.val _).toLinearMap ∘ (blockBasis h) = blockIdem h) ▸ h1
+
+/-! ### Over a field, the block idempotents are the explicit central idempotents -/
+
+section Explicit
+open QOU.SchurWeyl.JMProjector QOU.SchurWeyl.SeminormalRep QOU.SchurWeyl.HeckeSeparable
+  QOU.BraidKnot.SeminormalGeneral QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis
+
+variable {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
+  (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
+
+/-- **The block idempotents are the explicit central idempotents**, over a field and for `q` not a
+root of unity. -/
+theorem blockIdem_eq_centralIdem (lam : Nat.Partition (n + 1)) :
+    blockIdem (qIntUnits_of_notRootOfUnity q hq0 hq2 (n + 1)) lam = centralIdem q n lam := by
+  set h := qIntUnits_of_notRootOfUnity q hq0 hq2 (n + 1)
+  have hz : ∀ nu mu, mu ≠ nu → rep h (partitionShape mu) (centralIdem q n nu) = 0 := fun nu mu hne => by
+    rw [centralIdem, map_sum]
+    exact Finset.sum_eq_zero fun T _ => rep_proj_of_ne q hq0 hq2 n hne T
+  refine ext_rep h fun mu => ?_
+  rw [rep_blockIdem]
+  split_ifs with hm
+  · subst hm
+    have e := congrArg (rep h (partitionShape mu)) (sum_centralIdem q hq0 hq2 n)
+    rw [map_sum, Finset.sum_eq_single mu (fun nu _ hn => hz nu mu hn.symm)
+      (fun hS => absurd (Finset.mem_univ mu) hS)] at e
+    exact (e.trans (map_one _)).symm
+  · exact (hz lam mu hm).symm
+
+end Explicit
+
 /-- **`prop:shell-schur-weyl-self-duality`.**
 
 1. Over any commutative ring, `σ_i ↦ (q − qi) − σ_i` defines an algebra endomorphism `#` of
    `H_n(q)` with `# ∘ # = id`.
-2. Over a field, for `q ≠ 0` not a root of unity, `#` sends the central idempotent `e_λ` to
-   `e_{λ*}`, and `#(Σ x_λ e_λ) = Σ x_λ e_λ ↔ ∀ λ, x_λ = x_{λ*}`. -/
+2. Over a commutative ring in which `q` and `1 + q² + ⋯ + q^{2(k-1)}`, `1 ≤ k ≤ n`, are units, let
+   `e_λ` act as `1` on the block `λ` and as `0` on the others. Then `#(e_λ) = e_{λ*}`, and
+   `#(Σ x_λ e_λ) = Σ x_λ e_λ ↔ ∀ λ, x_λ = x_{λ*}`.
+3. Over a field, for `q ≠ 0` not a root of unity, the hypothesis of 2 holds and the `e_λ` are the
+   central idempotents given by the explicit formula `centralIdem`. -/
 theorem shell_schur_weyl_self_duality :
     (∀ (R : Type*) [CommRing R] (q qi : R) (n : ℕ),
       (∀ i, hash R q qi n (Hecke.σ R q qi n i) = algebraMap R _ (q - qi) - Hecke.σ R q qi n i) ∧
       (hash R q qi n).comp (hash R q qi n) = AlgHom.id R _) ∧
-    (∀ (K : Type*) [Field K] (q : K), q ≠ 0 → GenericParameter.NotRootOfUnity q → ∀ n : ℕ,
-      (∀ lam, hash K q q⁻¹ n (centralIdem q n lam) = centralIdem q n (conjPart n lam)) ∧
-      ∀ x : Nat.Partition (n + 1) → K,
-        hash K q q⁻¹ n (∑ lam, x lam • centralIdem q n lam) = ∑ lam, x lam • centralIdem q n lam
-          ↔ ∀ lam, x lam = x (conjPart n lam)) :=
+    (∀ (R : Type*) [CommRing R] (q : Rˣ) (m : ℕ) (h : QIntUnits q (m + 1)),
+      (∀ lam mu, rep h (partitionShape mu) (blockIdem h lam) = if mu = lam then 1 else 0) ∧
+      (∀ lam, hash R (q : R) ((q⁻¹ : Rˣ) : R) m (blockIdem h lam) = blockIdem h (conjPart m lam)) ∧
+      ∀ x : Nat.Partition (m + 1) → R,
+        hash R (q : R) ((q⁻¹ : Rˣ) : R) m (∑ lam, x lam • blockIdem h lam)
+            = ∑ lam, x lam • blockIdem h lam ↔ ∀ lam, x lam = x (conjPart m lam)) ∧
+    (∀ (K : Type*) [Field K] (q : K) (hq0 : q ≠ 0), GenericParameter.NotRootOfUnity q → ∀ n : ℕ,
+      ∃ h : QIntUnits (Units.mk0 q hq0) (n + 1), ∀ lam, blockIdem h lam = centralIdem q n lam) :=
   ⟨fun R _ q qi n => ⟨hash_σ R q qi n, hash_hash R q qi n⟩,
-    fun K _ q hq0 hq2 n => ⟨hash_centralIdem q hq0 hq2 n, fun x =>
-      fixed_iff_coeff_symm (hash K q q⁻¹ n) _ (linearIndependent_centralIdem q hq0 hq2 n)
-        ⟨conjPart n, conjPart n, conjPart_conjPart n, conjPart_conjPart n⟩
-        (conjPart_conjPart n) (hash_centralIdem q hq0 hq2 n) x⟩⟩
+    fun _ _ _ m h => ⟨rep_blockIdem h, hash_blockIdem h, fun x =>
+      fixed_iff_coeff_symm _ _ (linearIndependent_blockIdem h)
+        ⟨conjPart m, conjPart m, conjPart_conjPart m, conjPart_conjPart m⟩
+        (conjPart_conjPart m) (hash_blockIdem h) x⟩,
+    fun _ _ q hq0 hq2 n =>
+      ⟨QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis.qIntUnits_of_notRootOfUnity q hq0 hq2 (n + 1), blockIdem_eq_centralIdem q hq0 hq2 n⟩⟩
 
-end Main
+end Ring
 end QOU.BraidKnot.ShellSchurWeylSelfDuality

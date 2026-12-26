@@ -49,9 +49,10 @@ coefficients $c_2, \ldots, c_{10}$ show the simple-pole signature at
 $\rho = u_0$ (table below). The ratio $c_{k+1}/c_k$ approaches
 $1/u_0 \approx 117.4$ by $k = 10$. The normalised magnitudes
 $c_k\,u_0^k$ for $k \in \{8, 9, 10\}$ agree at
-$\approx 2.118 \times 10^{-13}$ with $0.02\,\%$ spread. A log-slope fit
-of $\ln(c_k u_0^k)$ against $\ln k$ gives $\beta \approx 0.999$, close
-to the simple-pole value $\beta = 1$.
+$\approx 2.118 \times 10^{-13}$ with $0.02\,\%$ spread. A fit of
+$c_k u_0^k \propto k^{\beta - 1}$, that is of the slope $\beta - 1$ of
+$\ln(c_k u_0^k)$ against $\ln k$, gives $\beta \approx 0.999$, close
+to the simple-pole value $\beta = 1$ (slope $0$).
 
 These are finite-window measurements, and they do not determine the
 pole. For any rational $h$, the series $g(u) + u^{11} h(u)$ has the

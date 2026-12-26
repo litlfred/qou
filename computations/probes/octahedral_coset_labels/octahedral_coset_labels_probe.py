@@ -15,7 +15,7 @@ import mpmath as mp
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 set_compute_dps(60)
 from q_parameter import q_at
-Q = mp.mpf(str(q_at()))
+Q = q_at(mp.mp.dps)
 
 def qn(n):  # symmetric q-number [n]
     return (Q**n - Q**-n) / (Q - 1 / Q)

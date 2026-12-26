@@ -296,6 +296,6 @@ bun run pipeline/qa-sweep.ts \
       was either auto-mechanically reduced OR escalated via
       §4e author-ask (never silently passed)
 - [ ] `paper-commentary-audit.ts` exits 0 on every changed chapter
-      (advisory `commentary-open-status` / `commentary-witness-ref` hits
+      (advisory `commentary-open-status` / `commentary-derivation-status` / `commentary-witness-ref` hits
       adjudicated, not ignored)
 - [ ] Slot I invariants check pass before any own-branch commit

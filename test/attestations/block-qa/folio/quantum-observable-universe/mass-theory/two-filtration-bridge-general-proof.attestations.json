@@ -229,6 +229,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "S↔P: Step 1 is false for the Kazhdan–Lusztig bar involution. The prf claims \"bar(e_λ) = e_{λ'}\" (prf:8-9). Exact counterexample in H_2 (balanced convention, σ⁻¹ = σ − h): e_(2) = (σ + q⁻¹)/(q + q⁻¹). Under bar (q ↦ q⁻¹, σ ↦ σ⁻¹) it maps to (σ − h + q)/(q⁻¹ + q) = (σ + q⁻¹)/(q + q⁻¹) = e_(2), not e_(1,1) (sympy difference 0). The bar involution fixes every e_λ; the involution that transposes λ is the Goldman/sign-type σ ↦ −σ⁻¹ (or its composite with bar), which the prf does not name. Steps 2-3 are heuristic pairings with no definition of \"pairing with a depth-n grouplike\" (prf:31-57; \"non-by definition\" at prf:36, 49 is garbled). d_II is defined only through conj:two-filtration-bridge (md:9-10), so the \"theorem-level\" claim for all partitions (md:3-4, ts tag \"theorem-level\") rests on a conjecture plus a false step.",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: other"
+      },
+      {
+        "field_hash": {
+          "md": "e9783b335eab",
+          "ts": "c1ab8f857b44"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The argument now uses the Goldman involution for transposition, says that bar fixes every idempotent, and lists what is not proved.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

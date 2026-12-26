@@ -19,6 +19,8 @@ noncomputable def monodromy (t q : ℂ) : ℂ := monodromyAlg qPochInf jacobiThe
 
 theorem monodromy_eq (t q : ℂ) :
     monodromy t q = qPochInf (q * t) q * qPochInf t⁻¹ q * qPochInf q q / jacobiTheta t q :=
-  monodromyAlg_eq qPochInf jacobiTheta t q
+  by
+  simp only [monodromy, monodromyAlg, f0Alg, g1Alg, Ring.inverse_eq_inv']
+  rw [← div_eq_mul_inv, ← div_eq_mul_inv, div_div_eq_mul_div, mul_assoc]
 
 end QOU.QCalculus.GaroufalidisWheelerPochhammerModule

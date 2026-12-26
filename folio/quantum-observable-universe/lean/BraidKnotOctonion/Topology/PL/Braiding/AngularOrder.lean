@@ -28,7 +28,9 @@ namespace QOU.MathlibExt.PL
 
 namespace AngRead
 
-variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D D' : Fin (m + 1) → ℕ → ℝ × ℝ}
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
+variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D D' : Fin (m + 1) → ℕ → 𝕜 × 𝕜}
 
 section order
 

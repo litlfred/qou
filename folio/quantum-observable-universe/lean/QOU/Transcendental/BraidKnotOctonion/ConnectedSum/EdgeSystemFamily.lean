@@ -37,7 +37,7 @@ namespace EdgeSystem
 /-- **The links at the ends of a continuous family of edge systems are Δ-equivalent.** -/
 theorem deltaEquiv_of_family [Finite I] (s t : unitInterval → I → E)
     (hs : ∀ i, Continuous fun x => s x i) (ht : ∀ i, Continuous fun x => t x i)
-    (h : ∀ x, EdgeSystem (s x) (t x)) {L L' : PolygonalLink ℝ E}
+    (h : ∀ x, EdgeSystem ℝ (s x) (t x)) {L L' : PolygonalLink ℝ E}
     (hL : L.dedges = edgeSet (s 0) (t 0)) (hL' : L'.dedges = edgeSet (s 1) (t 1)) :
     DeltaEquiv L L' := by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin I
@@ -66,7 +66,7 @@ theorem deltaEquiv_of_family [Finite I] (s t : unitInterval → I → E)
   set τ : Equiv.Perm (Fin n) := e.symm.trans ((σ 0).trans e)
   have hτ : ∀ x i, t x (e.symm i) = s x (e.symm (τ i)) := fun x i => by
     rw [hσ x, hconst]; simp [τ]
-  have hc : ∀ x, CycInj (s x ∘ e.symm) τ := fun x i j u u' hu hu' he => by
+  have hc : ∀ x, CycInj ℝ (s x ∘ e.symm) τ := fun x i j u u' hu hu' he => by
     obtain ⟨h1, h2⟩ := (h x).inj (e.symm i) (e.symm j) u u' hu hu' (by rw [hτ, hτ]; exact he)
     exact ⟨e.symm.injective h1, h2⟩
   have hset : ∀ x, edgeSet (s x ∘ e.symm) ((s x ∘ e.symm) ∘ τ) = edgeSet (s x) (t x) := by

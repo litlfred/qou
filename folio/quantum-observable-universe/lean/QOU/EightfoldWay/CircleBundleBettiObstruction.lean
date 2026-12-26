@@ -11,7 +11,7 @@ arena":
 * `def:reeb-bundle` (`mass-theory/reeb-bundle.md`) — the link of the exceptional
   divisor of a blow-up: a circle bundle over `𝒮_p ≅ ℂP¹ ≅ S²`, i.e. the Hopf
   fibration, i.e. the coset projection `SU(2) → SU(2)/U(1)`;
-* `rem:brings-qou-4tuple` (`brings-surface/brings-qou-4tuple.md`, item 1) — the
+* `rem:brings-qou-4tuple` (`q-geometry/brings-qou-4tuple.md`, item 1) — the
   QOU's own CR manifold `M_S = {(p,η) ∈ T*S : |η| = 1}`, the unit circle bundle
   over Bring's surface, carrying the contact form `Θ = λ|_{M_S}` restricted from
   the Liouville form.  This is the manifold on which `Θ ∧ dΘ` — the natural

@@ -38,7 +38,7 @@ surgery-and-modular corroboration witness
      `keystone_lr_amplitude_level7.py`.
 
 3. **§3 — Exact `Σ(2,3,5) = S³ / 2I` Icosahedral Root Slice (`ℓ = 5`, `k = 3`, `IsPrimitiveRoot ζ 10`):**
-   - `sigma235_icosahedral_modular_identities`: over any `[CommRing R] [IsDomain R]` holding a
+   - `sigma235_icosahedral_modular_identities`: over any `[CommRing R]` holding a
      primitive `10`-th root `ζ : Rˣ`:
      * `qInt ζ 5 = 0` (exact affine-`Ê₈` / `2I` mark-5 truncation `[5]_ζ = 0`);
      * `qInt ζ 4 = 1` and `qInt ζ 3 = qInt ζ 2` (palindrome symmetry `[5 - a]_ζ = [a]_ζ`);
@@ -154,7 +154,7 @@ end ChebyshevMarkBridge
 
 section Sigma235IcosahedralSlice
 
-/-- **Exact `Σ(2,3,5)` Modular & Golden-Ratio Truncation Identities (`0 sorry`, `[CommRing R] [IsDomain R]`):**
+/-- **Exact `Σ(2,3,5)` Modular & Golden-Ratio Truncation Identities (`0 sorry`, `[CommRing R]`):**
 For any primitive `10`-th root of unity `ζ : Rˣ` (`ℓ = 5`, `k = 3`):
 1. `qInt ζ 5 = 0` (the affine-`Ê₈` / binary-icosahedral `2I` mark-5 truncation `[5]_ζ = 0`);
 2. `qInt ζ 4 = 1` and `qInt ζ 3 = qInt ζ 2` (palindrome folding `[5 - a]_ζ = [a]_ζ` across the `4` simples);
@@ -162,16 +162,16 @@ For any primitive `10`-th root of unity `ζ : Rˣ` (`ℓ = 5`, `k = 3`):
 4. `∑ j : Fin 4, ((sMatrix ζ 3) 0 j) ^ 2 = 4 + 2 * qInt ζ 2` and
    `(qDelta ζ) ^ 2 * (4 + 2 * qInt ζ 2) = -10` (exact cleared global dimension of `#4365`). -/
 theorem sigma235_icosahedral_modular_identities
-    {R : Type*} [CommRing R] [IsDomain R] {ζ : Rˣ}
-    (hζ : IsPrimitiveRoot ζ 10) :
+    {R : Type*} [CommRing R] {ζ : Rˣ}
+    (hζ : MathlibExt.RegularRoot ζ 10) :
     qIntBal ζ 5 = 0 ∧
     qIntBal ζ 4 = 1 ∧
     qIntBal ζ 3 = qIntBal ζ 2 ∧
     (qIntBal ζ 2) ^ 2 = qIntBal ζ 2 + 1 ∧
     (∑ j : Fin 4, (sMatrix ζ 3 0 j) ^ 2 = 4 + 2 * qIntBal ζ 2) ∧
     (qDelta ζ) ^ 2 * (4 + 2 * qIntBal ζ 2) = -10 := by
-  have hζ10 : IsPrimitiveRoot ζ (2 * (3 + 2)) := hζ
-  have hδ_ne : qDelta ζ ≠ 0 := qDelta_ne_zero 3 hζ10
+  have hζ10 : MathlibExt.RegularRoot ζ (2 * (3 + 2)) := hζ
+  have hδ := qDelta_regular 3 hζ10
   have hζ5_u : ζ ^ 5 = -1 := pow_half_eq_neg_one (ℓ := 5) (by norm_num) hζ
   have hζ5 : (ζ : R) ^ 5 = -1 := by
     have hval := congrArg Units.val hζ5_u
@@ -180,11 +180,11 @@ theorem sigma235_icosahedral_modular_identities
   have hq5 : qIntBal ζ 5 = 0 := by
     have h0 : tildeS ζ 5 1 = 0 := tildeS_half_left (ℓ := 5) (by norm_num) hζ 1
     rw [tildeS_eq_qDelta_mul_qInt, mul_one] at h0
-    exact (mul_eq_zero.mp h0).resolve_left hδ_ne
+    exact cancel_regular hδ (h0.trans (mul_zero _).symm)
   -- Palindrome helper: tildeS ζ (5 - a) 1 = tildeS ζ a 1 for a ≤ 5!
   have hpal : ∀ a : ℕ, a ≤ 5 → qIntBal ζ (5 - a) = qIntBal ζ a := by
     intro a ha
-    apply mul_left_cancel₀ hδ_ne
+    apply cancel_regular hδ
     rw [qDelta_mul_qInt, qDelta_mul_qInt, Nat.cast_sub ha]
     have hm5 : ((ζ ^ (5 : ℤ) : Rˣ) : R) = -1 := by
       rw [show (5 : ℤ) = ((5 : ℕ) : ℤ) by rfl, zpow_natCast, hζ5_u]
@@ -236,8 +236,8 @@ theorem sigma235_zmod11_witness :
     qIntBal two11 5 = 0 ∧
     (qIntBal two11 2) ^ 2 = qIntBal two11 2 + 1 ∧
     (sMatrix two11 3).det ≠ 0 := by
-  have h := sigma235_icosahedral_modular_identities two11_isPrimitiveRoot_ten
-  exact ⟨h.1, h.2.2.2.1, sMatrix_det_ne_zero 3 two11_isPrimitiveRoot_ten⟩
+  have h := sigma235_icosahedral_modular_identities two11_isPrimitiveRoot_ten.regularRoot
+  exact ⟨h.1, h.2.2.2.1, nonZeroDivisors.ne_zero (sMatrix_det_regular 3 two11_isPrimitiveRoot_ten.regularRoot)⟩
 
 end Sigma235IcosahedralSlice
 

@@ -50,6 +50,9 @@ algebraic input is hidden in them. The mathematics is not open; the bridge to it
   `Φ` here lives in the two-generator free algebra `F2` and must be primitive and homogeneous;
   and his cohomology is that of `A^P`, not of the `U4` presentation used by `AssocU4`.
   Formalising that comparison is the open work.
+* The two steps themselves, for `expHalfTrunc` in every degree, are proved in `AllLevels.lean`
+  (`pentagonLiftVanishes_expHalfTrunc`, `furushoGroupStep_expHalfTrunc`) through the KZ associator
+  over `ℂ`. Only the algebraic proof described above is still missing.
 * **Correction (audit §17s, 2026-12-04).** The third difference is not only a formalisation
   gap. Bar-Natan proves `H⁴_Harr = 0` for his `A^P`, whose diagrams need not be horizontal. For
   horizontal chords (`A^P_hor`, the setting of `U4`) he states the same vanishing as his

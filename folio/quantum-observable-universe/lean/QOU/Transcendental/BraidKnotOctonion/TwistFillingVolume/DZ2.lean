@@ -20,12 +20,13 @@ open QOU.Archimedean QOU.Core.WhiteheadDeformationCurve BlochWignerLobachevsky
 
 theorem D_z₂ (z : ℂ) (h1 : z - 1 ≠ 0) (h2 : 2 - z ≠ 0) :
     BlochWigner_lob (z₂ z) = BlochWigner_lob (z - 1) := by
-  have hz2 : z₂ z ≠ 0 := by unfold z₂; exact one_div_ne_zero h2
+  have hz : z₂ z = 1 / (2 - z) := by rw [z₂, Ring.inverse_eq_inv', one_div]
+  have hz2 : z₂ z ≠ 0 := by rw [hz]; exact one_div_ne_zero h2
   have hz21 : z₂ z ≠ 1 := by
-    unfold z₂; intro h
+    rw [hz]; intro h
     rw [div_eq_one_iff_eq h2] at h
     apply h1; linear_combination h
-  have e : 1 - 1 / z₂ z = z - 1 := by unfold z₂; rw [one_div_one_div]; ring
+  have e : 1 - 1 / z₂ z = z - 1 := by rw [hz, one_div_one_div]; ring
   rw [← BlochWigner_lob_mobius_cycle (z₂ z) hz2 hz21, e]
 
 end QOU.Transcendental.TwistFillingVolume

@@ -40,9 +40,17 @@ import json
 import os
 import subprocess
 
+import sys as _sys
+from pathlib import Path as _Path
+
 import mpmath as mp
 
-mp.mp.dps = 60
+if str(_Path(__file__).resolve().parent.parent) not in _sys.path:
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()
 
 # Exact ladder — priors (#3606/#3628) + this branch (kappa5 ID, C6 derivation).
 # stored as (numerator, denominator, has_sqrt3) of the p/q * [sqrt3] * pi^n form.

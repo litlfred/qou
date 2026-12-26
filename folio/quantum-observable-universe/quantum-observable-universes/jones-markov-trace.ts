@@ -3,10 +3,10 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:jones-markov-trace",
   proofs: ["prf:jones-markov-trace"],
-  lean: { ref: "qou:QOU.SchurWeyl.JonesPolynomialClosure.jones_markov_trace_closure_complex",
+  lean: { ref: "qou:QOU.SchurWeyl.JonesMarkovCommRing.jones_markov_trace_commRing",
     validation: "leanok",
   },
-  title: "Uniqueness and Schur–Weyl blocks of the Markov trace over C (Jones, 1987)",
+  title: "Uniqueness and Schur–Weyl blocks of the Markov trace over a commutative ring (after Jones, 1987)",
   tags: ["hecke-algebra", "markov-trace", "jones-polynomial", "external-proof", "key-result"],
   cites: [
     "jones1987",
@@ -24,6 +24,12 @@ export default theorem({
     "prop:braiding-eigenvalue-extraction",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body:
+        "Restated over a commutative ring instead of $\\mathbb{C}$ (owner, 2026-12-23: \"If a proof is over a field, reprove COMMRING r\"). `lean.ref` is `jones_markov_trace_commRing` (`lean/BraidKnotOctonion/JonesMarkovCommRing.lean`). Each part has its own hypothesis: the block weights need $s_2, \\dots, s_n$ units (`markov_trace_blocks`, `MarkovBlockWeights.lean`), the quotient $\\mathrm{TL}_n(q)$ needs $s_3, \\dots, s_{n+1}$ no zero divisors (`rad_iff_toTL`, `MarkovRadicalTL.lean`), and the Jones polynomial needs $q - q^{-1}$ no zero divisor (`jones_eq_trace`). The last one is needed: at $q = q^{-1}$ the skein relation does not fix the value on a split union. Axioms `propext`, `Classical.choice`, `Quot.sound` only. This supersedes the hypotheses in the notes below.",
+    },
     {
       kind: "status",
       date: "2026-12-22",

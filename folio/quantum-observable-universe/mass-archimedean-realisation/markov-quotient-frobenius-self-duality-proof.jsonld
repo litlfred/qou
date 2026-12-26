@@ -16,7 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-quotient-frobenius-self-duality",
     "papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel",
-    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-gram-determinant",
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers"
   ],
   "text": "markov-quotient-frobenius-self-duality-proof.md",
   "provenance": "authored"

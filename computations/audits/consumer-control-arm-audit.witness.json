@@ -387,5 +387,7 @@
       "witness_frame": "M"
     }
   ],
-  "status": "audit"
+  "status": "audit",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "compares literals in source files with stored witness values; the q0 digits are search patterns and quoted values, not inputs"
 }

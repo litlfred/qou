@@ -18,6 +18,6 @@ export default remark({
     "def:birthday-grading",
   ],
   authorNotes: [
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): It refines the Jones polynomial ([Jones polynomial birthday refinement](#conj:jones-birthday)) and places knot complexity on a transfinite scale." },
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): It refines the Jones polynomial ([birthday grading of a tableau sum](#prop:tableau-birthday-grading); 2026-12-24: the grading has one degree, so it is not a strict refinement) and places knot complexity on a transfinite scale." },
   ],
 });

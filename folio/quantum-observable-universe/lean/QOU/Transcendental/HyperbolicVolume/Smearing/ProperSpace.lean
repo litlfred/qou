@@ -22,7 +22,8 @@ instance instProperSpaceH3 : ProperSpace H3 := ⟨fun q C => by
   have hK : IsCompact (H3.coords ⁻¹' K) := by
     refine (H3.isOpenEmbedding_coords.isInducing.isCompact_preimage_iff ?_).2
       ((isCompact_closedBall _ _).prod isCompact_Icc)
-    rw [H3.range_coords]
+    rw [show range H3.coords = {x : ℂ × ℝ | 0 < x.2} from
+      Subset.antisymm (range_subset_iff.2 H3.pos) fun x h => ⟨⟨x.1, x.2, h⟩, rfl⟩]
     exact fun x hx => (div_pos q.pos hc).trans_le hx.2.1
   refine hK.of_isClosed_subset Metric.isClosed_closedBall fun p hp => ?_
   have h1 := near (Metric.mem_closedBall.1 hp)

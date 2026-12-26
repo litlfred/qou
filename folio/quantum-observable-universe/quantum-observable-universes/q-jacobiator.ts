@@ -13,6 +13,7 @@ export default proposition({
     { mime: "image/svg+xml", url: "rendered/q-jacobiator-0.svg", blockIndex: 0, hash: "1aac21e2c547" },
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The Darboux witness is over any commutative ring with q ≠ 1 a unit, where it was over an integral domain: the Jacobiator is nonzero exactly when p(1 − p) ≠ 0, p = q⁻¹ (darboux_jac_ne_zero_iff). Owner 2026-12-23: 'If a proof is over a field, reprove COMMRING r'." },
     {
       kind: "note",
       date: "2026-12-08",

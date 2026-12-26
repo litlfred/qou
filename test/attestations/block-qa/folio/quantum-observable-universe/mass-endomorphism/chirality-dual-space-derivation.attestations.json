@@ -107,6 +107,40 @@
           "id": "agent:independent-review-ade06825",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "eb3ce6bb80b7",
+          "ts": "be3678ec70b7",
+          "lean": "60d8af485faf",
+          "lean_statement": "89a2dcc914e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nnct-link-rereview",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T11:07:38.214Z",
+        "reviewed_sha": "4963e88493d326facef6c70e88d32f4f4fed25f4",
+        "notes": "Re-reviewed after qou-nnct added one prose link on a 'pending' line to the remark/conjecture that explains the gap; statement, proof and Lean unchanged, narrative-Lean agreement holds as before."
+      },
+      {
+        "field_hash": {
+          "md": "660c36c47f74",
+          "ts": "834c4c1d7f09",
+          "lean": "60d8af485faf",
+          "lean_statement": "89a2dcc914e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane1-chirality-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "bb36b87087dbcd3340c2fe8baad680adf3ce61ee",
+        "evidence": "statement, proof and Lean unchanged since the 2026-12-16 pass",
+        "notes": "Re-reviewed after one prose sentence after the statement changed: the pending link to the binned conjecture now cites prop:chirality-self-pairing-values. Statement, proof and Lean unchanged; agreement holds as before."
       }
     ],
     "milnor-amalgamated-flow": [

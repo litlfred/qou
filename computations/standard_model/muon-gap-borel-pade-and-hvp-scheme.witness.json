@@ -1,0 +1,343 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:53:58.235678+00:00",
+  "commitSha": "4946ad03e303672a3a2e38f22559befc6a36826b",
+  "assertions": [
+    {
+      "name": "sympy_all_7_scheme_catalan_and_pade_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Thomson on-shell = MS-bar decoupled ratio identity, scale-split 3*Delta L, Catalan log series, g_1^{dec} expansion, and [1/1] Pade matching all exact (0 defects)."
+    },
+    {
+      "name": "partA_exact_dglz_s2_to_s12_parity_and_imaginary_borel_poles",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact S_2..S_12 parity verified; [2/2] Pade leading imaginary-axis Borel pole = +- i*4.0644502 vs 2*Vol(4_1) = 4.0597664 (0.115% match); zero real-axis poles."
+    },
+    {
+      "name": "partA_borel_laplace_tail_convergence_and_wrong_sign_obstruction",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Borel-Laplace tail S_4..S_12 at hbar_q = +1504.6724 ppb ([2/2]-[1/1] diff = 0.00050702 ppb; wrong sign, 7.12x target); full S_2..S_12 = -425090.119 ppb."
+    },
+    {
+      "name": "partA_stokes_action_and_dedekind_sdual_instanton_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Actions: pi^2/6=1.64493 < Vol=2.02988 < 2*Vol=4.05977; instantons: exp(-2Vol/hb)=1.6042e-9 ppb < exp(-Vol/hb)=1.26656 ppb < Dedekind exp(-pi^2/(6 ln q))=142.3432 ppb < eps_mu=211.2059 ppb."
+    },
+    {
+      "name": "partB_thomson_scheme_identity_hadronic_spectrum_and_combined_budget_exclusion",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Thomson OS == MS-bar decoupled (no factor-of-2 bug; scale-split = +49104.43 ppb). HVP spectrum: ChPT=-59.7901, sQED(<=1.8)=-72.5504, sQED(inf)=-84.3365, KSRF(GT)=-414.329, KSRF(hb)=-421.054, PDG(GS)=-484.618 ppb. Combined (+70.59 ppb non-had): sQED=-13.749, KSRF(hb)=-350.467 (-6.26 sigma), PDG(GS)=-414.03 (-9.117 sigma) ppb."
+    },
+    {
+      "name": "global_dual_flint_mpmath_agreement_below_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max |flint.arb(400-bit) - mpmath(115-dps)| = 6.65955938112e-112; max HVP ball rad = [9.29955e-102 +/- 3.20e-108]; max Borel-Laplace rad = [1.59733e-98 +/- 1.75e-104]."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 158,
+  "computation": "muon-gap-borel-pade-and-hvp-scheme",
+  "scriptFile": "muon_gap_borel_pade_and_hvp_scheme_probe.py",
+  "scriptHash": "4c0cd5c14379",
+  "scriptCommitSha": "4946ad03e303672a3a2e38f22559befc6a36826b",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/muon_gap_borel_pade_and_hvp_scheme_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/muon_gap_borel_pade_and_hvp_scheme_probe.py"
+  },
+  "description": "Certified 115/85-dps dual FLINT (400-bit + acb.integral) + mpmath + exact SymPy Part 2 audit of the muon-proton +211.206 ppb gap: (Part A) exact Q(sqrt(-3)) DGLZ 4_1 S_2..S_12, [1/1]/[2/2]/[3/2] Borel-Pade poles at +-2i*Vol(4_1), real-axis Borel-Laplace resummation, and Stokes vs Dedekind S-dual instanton hierarchy; (Part B) exact Thomson on-shell vs MS-bar decoupled HVP scheme identity, scalar-QED (Catalan-binomial s->inf) vs ChPT vs QOU KSRF vs PDG GS spectrum, and complete non-universal on-shell budget.",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 400,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0
+  },
+  "data": {
+    "anti_fit_and_honest_verdict": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "lean_module": "QOU.MassTheory.MuonGapBorelPadeAndHVPSchemeBridge",
+      "upstream_f29_substrate_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+      "boundary_premise_type": "MuonGapBorelHVPSchemeBoundary (§3b-cond, zero global Lean instances)",
+      "honest_verdict": "BOTH_FOLLOWUP_MECHANISMS_RIGOROUSLY_CERTIFIED_ZERO_FIT_CLOSURE_STILL_OPEN: (Part A) Exact Q(sqrt(-3)) derivation of S_2..S_12 proves all leading Borel-Pade poles sit strictly on the IMAGINARY Borel axis at t = +- i * 4.064 vs +- 2 i Vol(4_1) = +- i * 4.0598 (conjugate flat connection, Garoufalidis-Gu-Marino 2020), with ZERO poles on R_+. Hence the even-loop DGLZ series is Borel-summable on R_+ with zero real-axis ambiguity: full [2/2] Borel-Laplace = -425090.12 ppb (hbar_q) / -471233.81 ppb (ln q), and the resummed tail beyond S_2 converges to +1504.6724 ppb (hbar_q, [2/2]-[1/1] diff = 0.00051 ppb) / +1847.9165 ppb (ln q) — WRONG SIGN and 7.1x-8.7x too large. The 4_1 Stokes jump exp(-2 Vol/hbar_q) = 1.60e-9 ppb and trivial instanton exp(-Vol/hbar_q) = 1.27 ppb are dwarfed by Dedekind S-dual exp(-pi^2/(6 ln q_0)) = 142.34 ppb (112x larger, yet still 1.48x below 211.21 ppb and modular in origin). (Part B) There is NO missing factor of 2 in HVP: exact Stage-T2 algebra proves that Thomson on-shell charge renormalization Pi_HVP^OS(0) = 0 at fixed common-scale UV Yukawa ratio gives the EXACT SAME mass-ratio kernel g_1^{dec}(s/m_mu^2) - g_1^{dec}(s/m_e^2) as MS-bar decoupling (while individual-scale splitting adds a wrong-sign +49104 ppb running-alpha shift). Bare scalar-QED pi+pi- (F_pi=1) gives -72.55 ppb (<=1.8 GeV) / -84.34 ppb (s->inf, exact Catalan-binomial series), ChPT gives -59.79 ppb, QOU KSRF VMD gives -414.33 / -421.05 ppb, and PDG GS gives -484.62 ppb. Combining with the finite non-hadronic on-shell sum (+70.59 ppb) gives -13.75 ppb (sQED, 15.4x too small), -343.74 / -350.46 ppb (QOU KSRF, 6.0-6.3 sigma off), and -414.03 ppb (PDG GS, 9.1 sigma off)."
+    },
+    "precision_config": {
+      "work_dps": 115,
+      "out_dps": 85,
+      "flint_prec_bits": 400,
+      "max_flint_mpmath_diff": "6.65955938112e-112",
+      "hvp_acb_integral_max_rad": "[9.2995532e-102 +/- 1.50e-111]",
+      "borel_laplace_max_rad": "[1.5973317e-98 +/- 4.93e-106]",
+      "duration_ms": 13189
+    },
+    "sympy_stage_t2_verification": {
+      "defects": {
+        "thomson_onshell_eq_msbar_decoupled_ratio": "0",
+        "scale_split_difference_eq_3_delta_L": "0",
+        "catalan_log_series_up_to_t5": "0",
+        "g1_dec_asymptotic_series_up_to_t3": "0",
+        "pade_11_coeff_0": "0",
+        "pade_11_coeff_1": "0",
+        "pade_11_coeff_2": "0"
+      },
+      "all_symbolic_zero_defects": true
+    },
+    "part_a_dglz_s2_to_s12_borel_pade_and_stokes": {
+      "even_loop_terms_S2_to_S12": [
+        {
+          "loop_n": 2,
+          "S_n_over_i_sqrt3_exact": "11/216",
+          "shift_at_hbar_q_ppb": "-426594.791738",
+          "shift_at_ln_q_ppb": "-473081.723716"
+        },
+        {
+          "loop_n": 4,
+          "S_n_over_i_sqrt3_exact": "-1081/174960",
+          "shift_at_hbar_q_ppb": "1524.30485535",
+          "shift_at_ln_q_ppb": "1874.61926692"
+        },
+        {
+          "loop_n": 6,
+          "S_n_over_i_sqrt3_exact": "110011/22044960",
+          "shift_at_hbar_q_ppb": "-20.1440826864",
+          "shift_at_ln_q_ppb": "-27.4732071262"
+        },
+        {
+          "loop_n": 8,
+          "S_n_over_i_sqrt3_exact": "-32729683/3401222400",
+          "shift_at_hbar_q_ppb": "0.533878635348",
+          "shift_at_ln_q_ppb": "0.807467457243"
+        },
+        {
+          "loop_n": 10,
+          "S_n_over_i_sqrt3_exact": "860118209659/25456108930560",
+          "shift_at_hbar_q_ppb": "-0.0236610167908",
+          "shift_at_ln_q_ppb": "-0.0396859254302"
+        },
+        {
+          "loop_n": 12,
+          "S_n_over_i_sqrt3_exact": "-3963323494126429/21059144660736000",
+          "shift_at_hbar_q_ppb": "0.00158133284398",
+          "shift_at_ln_q_ppb": "0.00294135213739"
+        }
+      ],
+      "odd_loop_terms_S3_to_S11_killed_by_parity": [
+        {
+          "loop_n": 3,
+          "S_n_exact": "-1/54",
+          "imaginary_channel_projection": "0 (killed identically by amphicheiral parity)"
+        },
+        {
+          "loop_n": 5,
+          "S_n_exact": "49/5832",
+          "imaginary_channel_projection": "0 (killed identically by amphicheiral parity)"
+        },
+        {
+          "loop_n": 7,
+          "S_n_exact": "-51973/4723920",
+          "imaginary_channel_projection": "0 (killed identically by amphicheiral parity)"
+        },
+        {
+          "loop_n": 9,
+          "S_n_exact": "69709147/2380855680",
+          "imaginary_channel_projection": "0 (killed identically by amphicheiral parity)"
+        },
+        {
+          "loop_n": 11,
+          "S_n_exact": "-12046806673/91833004800",
+          "imaginary_channel_projection": "0 (killed identically by amphicheiral parity)"
+        }
+      ],
+      "borel_pade_imaginary_axis_poles": {
+        "two_Vol_4_1_exact_85dps": "4.059766425638614500084810217098081143766757230121199168069956427106389905032976088546",
+        "full_1_1_pole_t": "3.85452339837",
+        "full_2_2_poles_t": [
+          "4.0644501649",
+          "5.18448702303"
+        ],
+        "full_3_2_poles_t": [
+          "4.05145458055",
+          "5.41808160971"
+        ],
+        "tail_1_1_pole_t": "3.94430637766",
+        "tail_2_2_poles_t": [
+          "4.05145458055",
+          "5.41808160971"
+        ],
+        "full_2_2_Q_coeffs": [
+          "1.0",
+          "0.0977374804266",
+          "0.00225208516914"
+        ],
+        "tail_2_2_Q_coeffs": [
+          "1.0",
+          "0.0949875878478",
+          "0.00207532905498"
+        ]
+      },
+      "borel_laplace_resummation_ppb": {
+        "at_hbar_q_full_2_2_ppb": "-425090.11930072",
+        "at_hbar_q_tail_2_2_ppb": "1504.6724390153",
+        "at_hbar_q_tail_1_1_ppb": "1504.6719319933",
+        "at_hbar_q_tail_22_minus_11_ppb": "0.00050702205",
+        "at_ln_q_full_2_2_ppb": "-471233.80720665",
+        "at_ln_q_tail_2_2_ppb": "1847.9165122682",
+        "at_ln_q_tail_1_1_ppb": "1847.9156755292",
+        "at_ln_q_tail_22_minus_11_ppb": "0.000836739"
+      },
+      "stokes_vs_dedekind_instantons": {
+        "action_dedekind_pi2_over_6_85dps": "1.644934066848226436472415166646025189218949901206798437735558229370007470403200873834",
+        "action_Vol_4_1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+        "action_2Vol_4_1_85dps": "4.059766425638614500084810217098081143766757230121199168069956427106389905032976088546",
+        "stokes_2Vol_hbar_q_ppb": "1.60417639137e-9",
+        "trivial_Vol_hbar_q_ppb": "1.26656085182",
+        "dedekind_Sdual_ln_q_ppb": "142.343167269",
+        "ratio_dedekind_over_Vol_instanton": "112.38557",
+        "ratio_eps_mu_over_dedekind": "1.4837794"
+      }
+    },
+    "part_b_hvp_scheme_identity_and_combined_budget": {
+      "scheme_audit": {
+        "thomson_onshell_eq_msbar_decoupled_for_ratio": true,
+        "no_missing_factor_of_2": true,
+        "electron_to_muon_hvp_suppression_at_m_rho": "9.46870713041e-5",
+        "scale_split_running_alpha_shift_KSRF_hb_ppb": "49104.4279897",
+        "scale_split_running_alpha_shift_KSRF_GT_ppb": "49235.0495288",
+        "scale_split_running_alpha_shift_PDG_GS_ppb": "53128.4123446",
+        "Delta_alpha_had_2pi_KSRF_hb": "0.00264336102668",
+        "Delta_alpha_had_2pi_PDG_GS": "0.00285997781362"
+      },
+      "hadronic_model_spectrum_2pi_ppb": {
+        "chpt_linear_le_600MeV_ppb": "-59.7900562778",
+        "bare_scalar_qed_le_1800MeV_ppb": "-72.5504412425",
+        "bare_scalar_qed_s_to_inf_ppb": "-84.336483673",
+        "bare_scalar_qed_s_to_inf_85dps": "-0.00000008433648367301681923818967359448595412487782873487648199205426604716421333275972312604",
+        "qou_ksrf_GT_cav_GS_le_1800MeV_ppb": "-414.328938915",
+        "qou_ksrf_hbar_q_GS_le_1800MeV_ppb": "-421.054345547",
+        "pdg2024_pure_GS_le_1800MeV_ppb": "-484.617596398",
+        "vmd_enhancement_KSRF_over_sQED_1800": "5.8036083"
+      },
+      "complete_non_universal_onshell_budget_ppb": {
+        "needed_target_ppb": "-211.205864459",
+        "2L_QED_e_recoil_ppb": "64.1974432196",
+        "2L_QED_heavy_tau_ppb": "-9.60261619631",
+        "3L_QED_Bekavac_ppb": "14.8262430172",
+        "1L_EW_unit_ppb": "1.16611866115",
+        "non_hadronic_subtotal_ppb": "70.5871887017",
+        "combined_bare_sQED_inf_ppb": "-13.7492949714",
+        "combined_bare_sQED_inf_pull_sigma": "8.8756",
+        "combined_QOU_KSRF_GT_ppb": "-343.741750214",
+        "combined_QOU_KSRF_GT_pull_sigma": "-5.95744",
+        "combined_QOU_KSRF_hb_ppb": "-350.467156845",
+        "combined_QOU_KSRF_hb_pull_sigma": "-6.25974",
+        "combined_PDG2024_GS_ppb": "-414.030407696",
+        "combined_PDG2024_GS_pull_sigma": "-9.11689"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Published CODATA 2022, PDG 2024, DGLZ (2009), Garoufalidis-Gu-Marino (2020), and Bekavac et al. (2007) benchmarks isolated strictly for post-derivation comparison and zero-fit diagnostic auditing (selected = none, fake_retirements = 0).",
+      "datasets": {
+        "codata_2022_fundamental_constants": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+          "m_mu_over_m_e": "206.7682827",
+          "m_mu_over_m_e_unc": "0.0000046",
+          "alpha_em_inv": "137.035999177",
+          "alpha_em_inv_unc": "0.000000021",
+          "m_e_mev": "0.51099895069"
+        },
+        "pdg_2024_hadron_and_electroweak_parameters": {
+          "citation": "S. Navas et al. (Particle Data Group, PDG 2024), Phys. Rev. D 110 (2024) 030001",
+          "m_pi_charged_mev": "139.57039",
+          "m_rho_mev": "775.26",
+          "gamma_rho_mev": "149.1",
+          "m_tau_mev": "1776.93",
+          "G_F_mev_inv2": "1.1663788e-11"
+        },
+        "dglz_2009_and_ggm_2020_resurgent_figure_eight": {
+          "citation": "T. Dimofte, S. Gukov, J. Lenells, and D. Zagier, CNTP 3 (2009) 363-443, arXiv:0903.2472; S. Garoufalidis, J. Gu, and M. Marino, Commun. Math. Phys. 386 (2021) 469, arXiv:2007.10190",
+          "conjugate_flat_connection_borel_singularity": "t_* = +- 2 * i * Vol(4_1) = +- 4.0597664... * i",
+          "trivial_connection_action": "Vol(4_1) = 2 * Cl_2(pi/3) = 2.0298832..."
+        },
+        "bekavac_2007_and_gray_1990_qed_pole_mass": {
+          "citation": "N. Gray, D. J. Broadhurst, W. Grafe, and K. Schilcher, Z. Phys. C 48 (1990) 673; S. Bekavac, A. Grozin, D. Seidel, and M. Steinhauser, JHEP 10 (2007) 006, arXiv:0708.1729",
+          "two_loop_zFM_eq15_role": "Exact 2-loop QED heavy-light fermion pole-to-MSbar shift."
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "note": "Published CODATA 2022, PDG 2024, DGLZ (2009), Garoufalidis-Gu-Marino (2020), and Bekavac et al. (2007) benchmarks isolated strictly for post-derivation comparison and zero-fit diagnostic auditing (selected = none, fake_retirements = 0).",
+    "datasets": {
+      "codata_2022_fundamental_constants": {
+        "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+        "m_mu_over_m_e": "206.7682827",
+        "m_mu_over_m_e_unc": "0.0000046",
+        "alpha_em_inv": "137.035999177",
+        "alpha_em_inv_unc": "0.000000021",
+        "m_e_mev": "0.51099895069"
+      },
+      "pdg_2024_hadron_and_electroweak_parameters": {
+        "citation": "S. Navas et al. (Particle Data Group, PDG 2024), Phys. Rev. D 110 (2024) 030001",
+        "m_pi_charged_mev": "139.57039",
+        "m_rho_mev": "775.26",
+        "gamma_rho_mev": "149.1",
+        "m_tau_mev": "1776.93",
+        "G_F_mev_inv2": "1.1663788e-11"
+      },
+      "dglz_2009_and_ggm_2020_resurgent_figure_eight": {
+        "citation": "T. Dimofte, S. Gukov, J. Lenells, and D. Zagier, CNTP 3 (2009) 363-443, arXiv:0903.2472; S. Garoufalidis, J. Gu, and M. Marino, Commun. Math. Phys. 386 (2021) 469, arXiv:2007.10190",
+        "conjugate_flat_connection_borel_singularity": "t_* = +- 2 * i * Vol(4_1) = +- 4.0597664... * i",
+        "trivial_connection_action": "Vol(4_1) = 2 * Cl_2(pi/3) = 2.0298832..."
+      },
+      "bekavac_2007_and_gray_1990_qed_pole_mass": {
+        "citation": "N. Gray, D. J. Broadhurst, W. Grafe, and K. Schilcher, Z. Phys. C 48 (1990) 673; S. Bekavac, A. Grozin, D. Seidel, and M. Steinhauser, JHEP 10 (2007) 006, arXiv:0708.1729",
+        "two_loop_zFM_eq15_role": "Exact 2-loop QED heavy-light fermion pole-to-MSbar shift."
+      }
+    }
+  }
+}

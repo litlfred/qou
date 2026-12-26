@@ -15,7 +15,9 @@ set_option autoImplicit false
 namespace VanDerPutReversat
 
 /-- **van der Put–Reversat, Prop. 1.3 (2)**: `Res E(c z^{t/n})` is irreducible, has slope `t/n`
-with a cyclic vector, and its only endomorphisms are the constants. -/
+with a cyclic vector, and its only endomorphisms are the constants.
+
+Cited result: afst-2007-6-16-3-665-0#proposition:1.3 -/
 theorem prop1_3_part2 : Prop1_3_part2 := by
   intro q hq hq1 n hn t hg p c hp hc hpq
   have hu : ∀ m : ℤ, m ≠ 0 → (Units.mk0 q hq) ^ m ≠ 1 := by

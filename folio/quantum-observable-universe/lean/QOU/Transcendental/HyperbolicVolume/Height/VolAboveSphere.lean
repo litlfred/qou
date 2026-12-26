@@ -23,7 +23,7 @@ theorem vol_above_sphere (o : ℂ) (R : ℝ) {S : Set ℂ} (hS : S ⊆ Metric.sp
     H3.vol (above o R S) = 0 := by
   apply measure_mono_null (t := H3.coords ⁻¹' (Metric.sphere o R ×ˢ univ))
   · intro p hp; exact ⟨hS hp.1, trivial⟩
-  rw [H3.vol, H3.measurableEmbedding_coords.comap_apply]
+  rw [H3.vol, H3.isOpenEmbedding_coords.measurableEmbedding.comap_apply]
   apply measure_mono_null (image_preimage_subset _ _)
   rw [H3.coordVol]
   apply withDensity_absolutelyContinuous

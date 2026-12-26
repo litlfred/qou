@@ -13,7 +13,7 @@ Archimedean step: T2 change of variables for the stereographic chart
 
 open MeasureTheory Filter Topology Set
 open scoped NNReal ENNReal RealInnerProductSpace Pointwise
-open QOU.FluidDynamics.KhesinHelicityR3 MathlibExt.AsymptoticLinking
+open QOU.FluidDynamics.KhesinHelicityR3 MathlibExt.AsymptoticLinking MathlibExt.Stereographic
 
 namespace MathlibExt.ArnoldSphere
 
@@ -49,13 +49,6 @@ lemma Dcone_apply (y v : Fin 4 → ℝ) (i : Fin 4) :
     Dcone y v i = y 0 * Dsph (tl y) (tl v) i + v 0 * sph (tl y) i := by
   rw [← fderiv_sph]; rfl
 
-lemma det_eq_vol4 (L : (Fin 4 → ℝ) →ₗ[ℝ] Fin 4 → ℝ) (a b c d : Eu4)
-    (ha : ∀ i, L (Pi.single 0 1) i = a i) (hb : ∀ i, L (Pi.single 1 1) i = b i)
-    (hc : ∀ i, L (Pi.single 2 1) i = c i) (hd : ∀ i, L (Pi.single 3 1) i = d i) :
-    LinearMap.det L = vol4 a b c d := by
-  rw [det_eq_alt4, vol4_eq]
-  simp only [alt4, AlternatingMap.coe_mk, MultilinearMap.coe_mk, ha, hb, hc, hd]
-
 lemma det_cone (y : Fin 4 → ℝ) : (Dcone y).det = 8 * y 0 ^ 3 * h1 (tl y) ^ 3 := by
   have t0 : tl (Pi.single 0 1) = 0 := by ext j; fin_cases j <;> simp [tl]
   have t1 : tl (Pi.single 1 1) = e 0 := by ext j; fin_cases j <;> simp [tl, e]
@@ -63,27 +56,26 @@ lemma det_cone (y : Fin 4 → ℝ) : (Dcone y).det = 8 * y 0 ^ 3 * h1 (tl y) ^ 3
   have t3 : tl (Pi.single 3 1) = e 2 := by ext j; fin_cases j <;> simp [tl, e]
   have hz : ∀ (x : E3) (i : Fin 4), Dsph x 0 i = 0 := fun x i => by
     rw [← fderiv_sph, map_zero]; rfl
-  have key := vol4_sph (tl y) (e 0) (e 1) (e 2)
-  have hdet := det_eq_vol4 (Dcone y).toLinearMap (sph (tl y)) (y 0 • Dsph (tl y) (e 0))
-    (y 0 • Dsph (tl y) (e 1)) (y 0 • Dsph (tl y) (e 2))
-    (fun i => by
-      change Dcone y (Pi.single 0 1) i = _
-      rw [Dcone_apply, t0, hz]; simp)
-    (fun i => by
-      change Dcone y (Pi.single 1 1) i = _
-      rw [Dcone_apply, t1]; simp)
-    (fun i => by
-      change Dcone y (Pi.single 2 1) i = _
-      rw [Dcone_apply, t2]; simp)
-    (fun i => by
-      change Dcone y (Pi.single 3 1) i = _
-      rw [Dcone_apply, t3]; simp)
+  have key := alt4_sphR (h1_mul (tl y)) (e 0) (e 1) (e 2)
   have hu : (e 0 : E3) ⬝ᵥ crossProduct (e 1) (e 2) = 1 := by
     simp [dotProduct, cross_apply, e, Pi.single_apply]
   rw [hu] at key
-  rw [ContinuousLinearMap.det, hdet]
-  rw [vol4_eq] at key ⊢
-  simp only [PiLp.smul_apply, smul_eq_mul]
+  have hv : (fun i => (Dcone y).toLinearMap (Pi.single i 1)) = ![WithLp.ofLp (sph (tl y)),
+      y 0 • WithLp.ofLp (Dsph (tl y) (e 0)), y 0 • WithLp.ofLp (Dsph (tl y) (e 1)),
+      y 0 • WithLp.ofLp (Dsph (tl y) (e 2))] := by
+    funext i j
+    change Dcone y (Pi.single i 1) j = _
+    fin_cases i
+    · rw [Dcone_apply]; simp [t0, hz]
+    · rw [Dcone_apply]; simp [t1]
+    · rw [Dcone_apply]; simp [t2]
+    · rw [Dcone_apply]; simp [t3]
+  replace hv : (fun i => (Dcone y).toLinearMap (Pi.single i 1)) = ![sphR (h1 (tl y)) (tl y),
+      y 0 • dsphR (h1 (tl y)) (tl y) (e 0), y 0 • dsphR (h1 (tl y)) (tl y) (e 1),
+      y 0 • dsphR (h1 (tl y)) (tl y) (e 2)] := hv
+  rw [ContinuousLinearMap.det, det_eq_alt4, hv]
+  rw [alt4_eq] at key ⊢
+  simp only [Pi.smul_apply, smul_eq_mul]
   linear_combination (y 0 ^ 3) * key
 
 lemma cone_eq (y : Fin 4 → ℝ) : WithLp.toLp 2 (cone y) = y 0 • sph (tl y) := rfl

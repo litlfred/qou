@@ -28,7 +28,7 @@ with `D_l` the degree in `x_l`, and the exchange `τ` of the two factors, Luszti
 the factor `X_{ij}` of that theorem is `E_{ij} ⊗ E_{ji}`, and the product of the quantum Weyl elements
 of the single columns is `τ q^{Σ D_l ⊗ D_l} (−q)^D`. ∎
 
--- Ref: [toledanolaredo2002] Theorem 6.5.
+-- Ref: [toledano-laredo2000] Theorem 6.5.
 -/
 
 namespace QOU.Mass.QuantumSl2.Alg

@@ -46,7 +46,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from markov_trace_for_knot import trM_torus_2_k_mpf  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 
 set_compute_dps()
 
@@ -105,7 +105,7 @@ def trM_in_h(k: int, q: mpf) -> dict:
     HT = H.T
     try:
         coeffs = mp.lu_solve(HT * H, HT * R)
-        return {f"c_{j}": float(coeffs[j, 0]) for j in range(n_coeffs)}
+        return {f"c_{j}": coeffs[j, 0] for j in range(n_coeffs)}
     except Exception as e:
         return {"error": str(e)}
 
@@ -129,7 +129,7 @@ def torus_link_props(k: int) -> dict:
         "is_knot": n_components == 1,
         "braid_word": f"σ_1^{k}",
         "hyperbolic": False,  # T(p, q) is Seifert-fibered, not hyperbolic
-        "Vol_complement": 0.0,
+        "Vol_complement": 0,
     }
 
 
@@ -155,6 +155,7 @@ def main() -> None:
 
     targets = [2, 3, 4, 5, 6, 7, 8, 9]
     results = []
+    higgs_h_exp_mp: dict = {}
 
     for k in targets:
         props = torus_link_props(k)
@@ -165,6 +166,8 @@ def main() -> None:
 
         # h-expansion
         h_exp = trM_in_h(k, Q_0)
+        if k == 8:
+            higgs_h_exp_mp = h_exp
 
         print(f"\nT(2,{k}) — {sm_assign}")
         print(f"  n_components = {props['n_components']}, genus = {props['genus']}, hyperbolic = {props['hyperbolic']}")
@@ -174,15 +177,19 @@ def main() -> None:
             if not cn.startswith("c_"):
                 continue
             n = int(cn[2:])
-            marker = "  ← non-trivial" if abs(val) > 1e-10 else "  ≈ 0"
-            print(f"    {cn} (h^{n}): {val:+.6f}{marker}")
+            marker = "  ← non-trivial" if abs(val) > mpf("1e-10") else "  ≈ 0"
+            print(f"    {cn} (h^{n}): {float(val):+.6f}{marker}")
 
+        h_exp_json = {
+            cn: (fmt(val) if cn.startswith("c_") else val)
+            for cn, val in h_exp.items()
+        }
         results.append({
             "k": k,
             "sm_particle": sm_assign,
             "properties": props,
-            "tr_M_at_q0": float(tr_at_q0),
-            "h_expansion": h_exp,
+            "tr_M_at_q0": fmt(tr_at_q0),
+            "h_expansion": h_exp_json,
         })
 
     # Compare Higgs T(2,8) h-structure to Borromean's structural pattern
@@ -191,17 +198,16 @@ def main() -> None:
     print("=" * 75)
     print("Borromean (PR #1081):  tr_M ~ 1 + 0·h² − (3/4)·h⁴ − (1/16)·h⁶ + ...")
     print("                        ↑ h² cancellation; h⁴ first non-trivial")
-    higgs_h_exp = next(r for r in results if r["k"] == 8)["h_expansion"]
-    higgs_c0 = higgs_h_exp.get("c_0", 0)
-    higgs_c2 = higgs_h_exp.get("c_2", 0)
-    higgs_c4 = higgs_h_exp.get("c_4", 0)
-    higgs_c6 = higgs_h_exp.get("c_6", 0)
-    print(f"Higgs T(2,8):            tr_M ~ {higgs_c0:+.4f} + {higgs_c2:+.4f}·h² + "
-          f"{higgs_c4:+.4f}·h⁴ + {higgs_c6:+.4f}·h⁶ + ...")
-    if abs(higgs_c2) < 1e-6:
+    higgs_c0 = higgs_h_exp_mp.get("c_0", mpf(0))
+    higgs_c2 = higgs_h_exp_mp.get("c_2", mpf(0))
+    higgs_c4 = higgs_h_exp_mp.get("c_4", mpf(0))
+    higgs_c6 = higgs_h_exp_mp.get("c_6", mpf(0))
+    print(f"Higgs T(2,8):            tr_M ~ {float(higgs_c0):+.4f} + {float(higgs_c2):+.4f}·h² + "
+          f"{float(higgs_c4):+.4f}·h⁴ + {float(higgs_c6):+.4f}·h⁶ + ...")
+    if abs(higgs_c2) < mpf("1e-6"):
         print("                          → h² cancellation (analogous to Borromean!)")
     else:
-        print(f"                          → h² coefficient is NON-ZERO ({higgs_c2:+.4f})")
+        print(f"                          → h² coefficient is NON-ZERO ({float(higgs_c2):+.4f})")
         print("                            (different structure from Borromean)")
 
     # CRITICAL: torus knots are NOT hyperbolic; VolDensity fails
@@ -242,12 +248,12 @@ def main() -> None:
             "borromean_h2_cancellation": True,
             "borromean_first_nontrivial_h_order": 4,
             "higgs_T28_h_expansion": {
-                "c_0": higgs_c0,
-                "c_2": higgs_c2,
-                "c_4": higgs_c4,
-                "c_6": higgs_c6,
+                "c_0": fmt(higgs_c0),
+                "c_2": fmt(higgs_c2),
+                "c_4": fmt(higgs_c4),
+                "c_6": fmt(higgs_c6),
             },
-            "higgs_T28_h2_cancellation": bool(abs(higgs_c2) < 1e-6),
+            "higgs_T28_h2_cancellation": bool(abs(higgs_c2) < mpf("1e-6")),
         },
         "critical_finding": (
             "Torus knots are NOT hyperbolic. Vol(T(2,k)) = 0 for all k. "

@@ -10,7 +10,7 @@ step NEVER fixes (`ℓ(t u) ≠ ℓ(u)`). This file proves, from that bare
 
 * **`mulStep_quadratic`** — the Hecke quadratic `σ² = h·σ + 1` as an
   operator identity on the function module `W → R`;
-* **`channel_plus` / `channel_minus`** — over a field with `q ≠ 0` and
+* **`channel_plus` / `channel_minus`** — for a unit `q` of a commutative ring and
   `h = q − q⁻¹`, the e₊/e₋ channel eigen-pair: `Mv + q⁻¹·v` is a
   `q`-eigendirection and `Mv − q·v` a `(−q⁻¹)`-eigendirection — exactly
   the symmetric/antisymmetric channel objects the archimedean τ-functor
@@ -104,20 +104,20 @@ theorem mulStep_quadratic (D : DescentStructure W) (h : R) (v : W → R) :
 
 section Channels
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- **The e₊ channel at every rank**: for `h = q − q⁻¹`, the vector
 `Mv + q⁻¹·v` is a `q`-eigendirection of the generator action — the
 symmetric channel. Pure algebra from the quadratic. -/
-theorem channel_plus (D : DescentStructure W) (q : F) (hq : q ≠ 0) (v : W → F) :
-    mulStep D (q - q⁻¹) (mulStep D (q - q⁻¹) v + q⁻¹ • v)
-      = q • (mulStep D (q - q⁻¹) v + q⁻¹ • v) := by
+theorem channel_plus (D : DescentStructure W) (q : Fˣ) (v : W → F) :
+    mulStep D ((q : F) - (↑q⁻¹ : F)) (mulStep D ((q : F) - (↑q⁻¹ : F)) v + (↑q⁻¹ : F) • v)
+      = (q : F) • (mulStep D ((q : F) - (↑q⁻¹ : F)) v + (↑q⁻¹ : F) • v) := by
   rw [mulStep_add, mulStep_smul, mulStep_quadratic]
   funext u
-  have hinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have hinv : (q : F) * (↑q⁻¹ : F) = 1 := q.mul_inv
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-  have hexp : q * (mulStep D (q - q⁻¹) v u + q⁻¹ * v u)
-      = q * mulStep D (q - q⁻¹) v u + q * q⁻¹ * v u := by ring
+  have hexp : (q : F) * (mulStep D ((q : F) - (↑q⁻¹ : F)) v u + (↑q⁻¹ : F) * v u)
+      = (q : F) * mulStep D ((q : F) - (↑q⁻¹ : F)) v u + (q : F) * (↑q⁻¹ : F) * v u := by ring
   rw [hexp, hinv, one_mul]
   ring
 
@@ -125,20 +125,20 @@ theorem channel_plus (D : DescentStructure W) (q : F) (hq : q ≠ 0) (v : W → 
 `Mv − q·v` is a `(−q⁻¹)`-eigendirection — the antisymmetric channel.
 Together with `channel_plus`, the channel pair the archimedean τ-functor
 must send to `(H^{1,0}, H^{0,1})` now exists at every rank. -/
-theorem channel_minus (D : DescentStructure W) (q : F) (hq : q ≠ 0) (v : W → F) :
-    mulStep D (q - q⁻¹) (mulStep D (q - q⁻¹) v - q • v)
-      = (-q⁻¹) • (mulStep D (q - q⁻¹) v - q • v) := by
-  have hsub : mulStep D (q - q⁻¹) v - q • v
-      = mulStep D (q - q⁻¹) v + (-q) • v := by
+theorem channel_minus (D : DescentStructure W) (q : Fˣ) (v : W → F) :
+    mulStep D ((q : F) - (↑q⁻¹ : F)) (mulStep D ((q : F) - (↑q⁻¹ : F)) v - (q : F) • v)
+      = (-(↑q⁻¹ : F)) • (mulStep D ((q : F) - (↑q⁻¹ : F)) v - (q : F) • v) := by
+  have hsub : mulStep D ((q : F) - (↑q⁻¹ : F)) v - (q : F) • v
+      = mulStep D ((q : F) - (↑q⁻¹ : F)) v + (-(q : F)) • v := by
     funext u
     simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     ring
   rw [hsub, mulStep_add, mulStep_smul, mulStep_quadratic]
   funext u
-  have hinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
-  have hexp : -q⁻¹ * (mulStep D (q - q⁻¹) v u + -q * v u)
-      = -q⁻¹ * mulStep D (q - q⁻¹) v u + q * q⁻¹ * v u := by ring
+  have hinv : (q : F) * (↑q⁻¹ : F) = 1 := q.mul_inv
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  have hexp : -(↑q⁻¹ : F) * (mulStep D ((q : F) - (↑q⁻¹ : F)) v u + -(q : F) * v u)
+      = -(↑q⁻¹ : F) * mulStep D ((q : F) - (↑q⁻¹ : F)) v u + (q : F) * (↑q⁻¹ : F) * v u := by ring
   rw [hexp, hinv, one_mul]
   ring
 

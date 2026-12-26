@@ -1381,6 +1381,23 @@
         "severity": "minor",
         "evidence": "Re-read at d8c74f6949d (d8c74f69). .md unchanged. lean.ref resolves to lean/QOU/frobenius_relation.lean. FrobeniusCopairingData carries eps : A ->l R, gamma : A ⊗ A and the snake identity on an R-algebra (CommRing R, Ring A); frobeniusComul := (mu ⊗ id) ∘ assoc^-1 ∘ (- ⊗ gamma). frobenius_relation states (mu ⊗ id) ∘ assoc^-1 ∘ (id ⊗ Delta) = Delta ∘ mu as linear maps A ⊗ A -> A ⊗ A and proves it by TensorProduct.ext' and induction on gamma with mul_assoc. Not a projection, not True. lean-direct exit 0; #print axioms [propext, Quot.sound]. The proof is the narrative proof's associativity computation verbatim.",
         "notes": "Same two scope gaps as proof-narrative-lean-equiv: concrete algebra instead of a monoidal category, transpose identification cited."
+      },
+      {
+        "field_hash": {
+          "md": "777c0736b53f",
+          "ts": "64ed599e9abc"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The Lean theorem is the displayed relation in a monoidal category, with associativity as the only hypothesis.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-citation-misuse": [

@@ -660,6 +660,24 @@
         "severity": "major",
         "evidence": "Re-read at b7fc183094e: ced00016 fixes the 2026-10-11 authorNote (axiom discharged the theorem only until 2026-11-21). .md unchanged; Lean wigner_coefficient is the unfolding of qFactorial 5, sorry-free.",
         "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      },
+      {
+        "field_hash": {
+          "md": "41872abe56da",
+          "ts": "24d8a661ceaa",
+          "lean": "10101bb81770"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The Lean theorem is the expansion of [5]_q! m_e, which is what the statement displays.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-citation-misuse": [

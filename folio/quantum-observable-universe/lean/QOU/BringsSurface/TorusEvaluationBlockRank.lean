@@ -12,7 +12,7 @@ file is NOT edited here.
 `r = 2` rows and two `r = 3` rows the matrix is block-diagonal, `4 × 2` and `2 × 3`, so its rank
 is at most `2 + 2 = 4 < 5`.
 
-This module proves that bound for **every** matrix with that support pattern, over any field:
+This module proves that bound for **every** matrix with that support pattern, over any commutative ring:
 the values of the characters (hence `q`) play no role. The support hypothesis — a knot closed on
 `r` strands has zero coefficient on the irreducibles of the other algebra — is the modelling input
 and is stated as a hypothesis.
@@ -20,7 +20,7 @@ and is stated as a hypothesis.
 Row index: `Fin 4 ⊕ Fin 2` (the `r = 2` knots, then the `r = 3` knots).
 Column index: `Fin 2 ⊕ Fin 3` (the irreducibles of `H₂(q)`, then those of `H₃(q)`).
 
-Generic `[Field R]`; no `ℝ`. Reference: `rem:torus-evaluation-block-rank`,
+Generic `[CommRing R]`; no `ℝ`. Reference: `rem:torus-evaluation-block-rank`,
 `prf:genus-from-hecke-completeness` ([leitner2026]).
 -/
 import Mathlib.Data.Matrix.Block
@@ -32,12 +32,14 @@ namespace QOU.BringsSurface.TorusEvaluationBlockRank
 
 open Matrix
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- A block-diagonal matrix with a `4 × 2` and a `2 × 3` block has rank at most `2 + 2`: it
 factors through `R^{2+2}` as `fromBlocks A 0 0 1 * fromBlocks 1 0 0 B`. -/
 theorem rank_fromBlocks_le (A : Matrix (Fin 4) (Fin 2) R) (B : Matrix (Fin 2) (Fin 3) R) :
     (fromBlocks A 0 0 B).rank ≤ 4 := by
+  cases subsingleton_or_nontrivial R
+  · simp [rank, Module.finrank_subsingleton]
   have hfac : fromBlocks A 0 0 B
       = fromBlocks A (0 : Matrix (Fin 4) (Fin 2) R) (0 : Matrix (Fin 2) (Fin 2) R) 1
         * fromBlocks (1 : Matrix (Fin 2) (Fin 2) R) (0 : Matrix (Fin 2) (Fin 3) R)

@@ -1,8 +1,8 @@
 *Let a three-cluster arrangement carry pairwise linking numbers
 $(\ell_{12},\ell_{13},\ell_{23})\in\mathbb{Z}^3$, and let
 $\Delta = \gcd(\ell_{12},\ell_{13},\ell_{23})$. The Milnor triple-linking
-residue $\bar\mu$ is a well-defined invariant only in $\mathbb{Z}/\Delta\mathbb{Z}$
-[`milnor1954`]. Then:*
+residue $\bar\mu$ of three components is
+[defined exactly in $\mathbb{Z}/\Delta\mathbb{Z}$](#prop:milnor-triple-number). Then:*
 
 1. *(**Hopf-spectator gate closed**) if some pairwise linking is a unit
    $|\ell_{ij}| = 1$, then $\Delta = 1$, so $\mathbb{Z}/\Delta\mathbb{Z}$ is a

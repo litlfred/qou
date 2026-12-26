@@ -229,6 +229,25 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": ".md:10-11 `there exists a Q(q0)-element Ô(q0) ∈ Z[q0^{±1/2}]` for every observable — proof.md:3-44 never establishes it (only dimensional/precision/naturality arguments for the choice of three); .md:28 `E_0 = m_e/(q0(q0−1))` has 1/(q0−1) ∉ Z[q^{±1/2}]; CAL-2 pin uses Vol(4₁) (proof.md:27); proof.md:18-24 CODATA/PDG precision figures; :42-44 forbidden clauses `editorial`",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: exposition"
+      },
+      {
+        "field_hash": {
+          "md": "9012ca3ad5eb",
+          "ts": "e0015fa12343"
+        },
+        "result": "fail",
+        "notes": "[qsb4 triage] The statement asks for elements of Z[q^(1/2), q^(-1/2)], but m_e/(q(q-1)) and the binding scale m_e*8G, both used in the paper, are not of that form.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        },
+        "severity": "major",
+        "evidence": "The statement asks for elements of Z[q^(1/2), q^(-1/2)], but m_e/(q(q-1)) and the binding scale m_e*8G, both used in the paper, are not of that form."
       }
     ],
     "da-lean-narrative-divergence": [

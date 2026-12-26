@@ -305,7 +305,10 @@ def main() -> int:
                      source="Pade poles within 10% of iota~*2pi*i/xi with "
                             "order-trend toward it (re-scopes the earlier "
                             "double-scaling negative)")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "a-omega residue first-number structural calculation; no q0 parameter dependence",
+    })
     return 0 if ok else 1
 
 

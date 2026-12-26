@@ -136,7 +136,8 @@ def eps : K := q / (q ^ 2 + 1)
 
 include hq in
 theorem delta_mul_eps (hq21 : q ^ 2 + 1 ≠ 0) : (q + q⁻¹) * eps q = 1 := by
-  rw [eps]; field_simp
+  rw [eps, div_eq_mul_inv]
+  linear_combination (q ^ 2 + 1)⁻¹ * mul_inv_cancel₀ hq + mul_inv_cancel₀ hq21
 
 include hq in
 theorem eps_ne_zero (hq21 : q ^ 2 + 1 ≠ 0) : eps q ≠ 0 := div_ne_zero hq hq21
@@ -152,7 +153,7 @@ noncomputable def rep : TL →ₐ[K] Mat := tlRep (R := K) q q⁻¹ 2 (mul_inv_c
 
 /-- `π ∘ θ`, the Temperley–Lieb quotient map `σ_i ↦ q − e_i`. -/
 noncomputable def P : Hecke K q q⁻¹ 2 →ₐ[K] TL :=
-  (skeinToTL hq 2 (δ := q + q⁻¹) (by field_simp)).comp (theta q hq 2)
+  (skeinToTL hq 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)).comp (theta q hq 2)
 
 theorem jimbo_eq_rep_P (y : Hecke K q q⁻¹ 2) : jimbo q hq 2 y = rep q hq (P q hq y) := by
   rw [jimbo_eq_tlRep_comp q hq 2]; rfl
@@ -182,7 +183,8 @@ theorem jimboTrace_tlE (hq21 : q ^ 2 + 1 ≠ 0) :
       jimboTrace q hq 2 (tlE q 2 1 * tlE q 2 0) = eps q * eps q := by
   let T := jimboMarkov q hq hq21
   have hT : ∀ n x, jimboTrace q hq n x = T.tr n x := fun _ _ => rfl
-  have hz : q - q ^ 3 / (q ^ 2 + 1) = eps q := by rw [eps]; field_simp; ring
+  have hz : q - q ^ 3 / (q ^ 2 + 1) = eps q := by
+    rw [eps, div_eq_mul_inv, div_eq_mul_inv]; linear_combination -q * mul_inv_cancel₀ hq21
   have hσ1 : T.tr 2 (Hecke.σ K q q⁻¹ 2 (Fin.last 1)) = q ^ 3 / (q ^ 2 + 1) := by
     have h := T.tr_markov 1 1
     rwa [map_one, one_mul, T.tr_one, mul_one] at h
@@ -290,11 +292,13 @@ theorem eq_zero_of_tv (hq21 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) (h
   have hε0 : ε ≠ 0 := eps_ne_zero q hq hq21
   have hA : ε ^ 2 - 1 ≠ 0 := by
     have : ε ^ 2 - 1 = -(q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
-      rw [hε, eps]; field_simp; ring
+      rw [hε, eps, div_eq_mul_inv, div_eq_mul_inv, ← inv_pow]
+      linear_combination ((q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ hq21
     rw [this]; exact div_ne_zero (neg_ne_zero.mpr h3) (pow_ne_zero _ hq21)
   have hB : 2 * ε ^ 2 - 1 ≠ 0 := by
     have : 2 * ε ^ 2 - 1 = -(q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
-      rw [hε, eps]; field_simp; ring
+      rw [hε, eps, div_eq_mul_inv, div_eq_mul_inv, ← inv_pow]
+      linear_combination ((q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ hq21
     rw [this]; exact div_ne_zero (neg_ne_zero.mpr h4) (pow_ne_zero _ hq21)
   have hD : ε ^ 4 * (ε ^ 2 - 1) * (2 * ε ^ 2 - 1) ≠ 0 :=
     mul_ne_zero (mul_ne_zero (pow_ne_zero _ hε0) hA) hB
@@ -334,7 +338,7 @@ local notation "TL" => TLFin K (q + q⁻¹) 2
 local notation "ee" => e K (q + q⁻¹) (adjFin (n := 2))
 
 theorem mem_tlKernelPulled_iff_P (x : Hecke K q q⁻¹ 2) :
-    theta q hq 2 x ∈ tlKernelPulled hq 2 (δ := q + q⁻¹) (by field_simp) ↔ P q hq x = 0 := by
+    theta q hq 2 x ∈ tlKernelPulled hq 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq) ↔ P q hq x = 0 := by
   rw [tlKernelPulled, TwoSidedIdeal.mem_ker]; rfl
 
 /-- **`θ(ker π) ⊆ rad`, for every `q ≠ 0`.** -/
@@ -387,7 +391,7 @@ theorem jwT_mul_e (i : Fin 2) : jwT q * ee i = 0 := by
   fin_cases i <;>
   · simp only [jwT, add_mul, sub_mul, smul_mul_assoc, one_mul, mul_assoc, e_sq', e010', e101',
       mul_smul_comm, smul_add, smul_smul, Fin.zero_eta, Fin.mk_one]
-    match_scalars <;> field_simp <;> ring
+    match_scalars <;> first | ring1 | linear_combination (-2 : K) * mul_inv_cancel₀ hq
 
 include hq in
 theorem jwT_mul (t : TL) : ∃ c : K, jwT q * t = c • jwT q := by
@@ -410,9 +414,9 @@ theorem jimboTrace_jw (hq21 : q ^ 2 + 1 ≠ 0) :
   obtain ⟨h0, h1, h01, h10⟩ := jimboTrace_tlE q hq hq21
   have h1' : jimboTrace q hq 2 1 = 1 := (jimboMarkov q hq hq21).tr_one 2
   rw [jw, map_add, map_add, map_sub, map_smul, map_smul, map_add, h0, h1, h01, h10]
-  simp only [smul_eq_mul, h1', eps]
-  field_simp
-  ring
+  simp only [smul_eq_mul, h1', eps, div_eq_mul_inv, mul_inv, ← inv_pow]
+  linear_combination (-(q ^ 2 + 1)⁻¹^2*(q^7*q⁻¹ + q^6 + q^5*q⁻¹ + q^4 + q^3*q⁻¹ + 3*q^2 - q*q⁻¹ + 1)) * mul_inv_cancel₀ hq
+    + (-(q ^ 2 + 1)⁻¹*q^4 - (q ^ 2 + 1)⁻¹*q^2*q⁻¹^2 + 2*(q ^ 2 + 1)⁻¹*q*q⁻¹ - (q ^ 2 + 1)⁻¹*q⁻¹^2 - (q ^ 2 + 1)⁻¹ - q^2 - q⁻¹^2 - 1) * mul_inv_cancel₀ hq21
 
 /-- **`ρ(w) ≠ 0` for every `q ≠ 0`**: its `|001⟩,|100⟩` entry is `1`. -/
 theorem jimbo_jw_apply : jimbo q hq 2 (jw q) ![0, 0, 1] ![1, 0, 0] = 1 := by
@@ -434,7 +438,7 @@ include hq in
 theorem exists_rad_not_tlKernel (hq21 : q ^ 2 + 1 ≠ 0)
     (h : (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + 1) = 0) :
     (∀ y, jimboTrace q hq 2 (jw q * y) = 0) ∧
-      theta q hq 2 (jw q) ∉ tlKernelPulled hq 2 (δ := q + q⁻¹) (by field_simp) := by
+      theta q hq 2 (jw q) ∉ tlKernelPulled hq 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq) := by
   refine ⟨fun y => ?_, fun hx => P_jw_ne_zero q hq ((mem_tlKernelPulled_iff_P q hq _).mp hx)⟩
   obtain ⟨c, hc⟩ := jwT_mul q hq (P q hq y)
   rw [← tv_P q hq, map_mul, P_jw, hc, map_smul, ← P_jw q hq, tv_P q hq, jimboTrace_jw q hq hq21, h, zero_div,
@@ -446,7 +450,7 @@ the Jimbo trace form on `H₃` equals `θ(ker π)` iff `q⁴ + q² + 1 ≠ 0` an
 i.e. iff `[3]_q ≠ 0` and `[4]_q ≠ 0`. -/
 theorem rad_eq_tlKernel_iff (hq21 : q ^ 2 + 1 ≠ 0) :
     (∀ x : Hecke K q q⁻¹ 2, (∀ y, jimboTrace q hq 2 (x * y) = 0) ↔
-        theta q hq 2 x ∈ tlKernelPulled hq 2 (δ := q + q⁻¹) (by field_simp)) ↔
+        theta q hq 2 x ∈ tlKernelPulled hq 2 (δ := q + q⁻¹) (by linear_combination mul_inv_cancel₀ hq)) ↔
       (q ^ 4 + q ^ 2 + 1 ≠ 0 ∧ q ^ 4 + 1 ≠ 0) := by
   constructor
   · intro hall

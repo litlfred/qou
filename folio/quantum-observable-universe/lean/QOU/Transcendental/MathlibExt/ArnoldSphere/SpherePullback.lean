@@ -14,7 +14,7 @@ Archimedean step: T2 the exterior derivative commutes with pull-back
 
 open Filter Topology Set
 open scoped NNReal RealInnerProductSpace
-open QOU.FluidDynamics.KhesinHelicityR3 MathlibExt.AsymptoticLinking
+open QOU.FluidDynamics.KhesinHelicityR3 MathlibExt.AsymptoticLinking MathlibExt.Stereographic
 
 namespace MathlibExt.ArnoldSphere
 
@@ -25,40 +25,17 @@ noncomputable def pull (a : Eu4 → Eu4) (x : E3) : E3 := fun i => ⟪a (sph x),
 
 /-- The derivative of the stereographic projection. -/
 noncomputable def Dster (p d : Eu4) : E3 :=
-  (1 - p 3)⁻¹ • ![d 0, d 1, d 2] + ((1 - p 3)⁻¹ ^ 2 * d 3) • ![p 0, p 1, p 2]
+  dsterR (1 - p 3)⁻¹ (WithLp.ofLp p) (WithLp.ofLp d)
 
 /-- The field `ξ` in the chart. -/
 noncomputable def vel (ξ : Eu4 → Eu4) (x : E3) : E3 := Dster (sph x) (ξ (sph x))
 
 lemma Dsph_Dster {x : E3} {d : Eu4} (hd : ⟪sph x, d⟫ = 0) : Dsph x (Dster (sph x) d) = d := by
-  have h := h1_pos x
-  have h2 := h1_mul x
-  rw [inner_eq4, sph_0, sph_1, sph_2, sph_3] at hd
-  have e0 : (1 - sph x 3)⁻¹ = (2 * h1 x)⁻¹ := by rw [sph_3]; congr 1; ring
-  have c : ∀ (i : Fin 3) (di pi : ℝ), di = ![d 0, d 1, d 2] i → pi = ![sph x 0, sph x 1, sph x 2] i →
-      Dster (sph x) d i = (2 * h1 x)⁻¹ * di + (2 * h1 x)⁻¹ ^ 2 * d 3 * pi := by
-    intro i di pi h1' h2'
-    rw [h1', h2', Dster, e0]; rfl
-  have c0 : Dster (sph x) d 0 = (2 * h1 x)⁻¹ * (d 0 + d 3 * x 0) := by
-    rw [c 0 (d 0) (sph x 0) rfl rfl, sph_0]; field_simp
-  have c1 : Dster (sph x) d 1 = (2 * h1 x)⁻¹ * (d 1 + d 3 * x 1) := by
-    rw [c 1 (d 1) (sph x 1) rfl rfl, sph_1]; field_simp
-  have c2 : Dster (sph x) d 2 = (2 * h1 x)⁻¹ * (d 2 + d 3 * x 2) := by
-    rw [c 2 (d 2) (sph x 2) rfl rfl, sph_2]; field_simp
-  have cd : x ⬝ᵥ Dster (sph x) d = d 3 * (2 * h1 x)⁻¹ ^ 2 := by
-    rw [dotProduct, Fin.sum_univ_three, c0, c1, c2]
-    field_simp
-    linear_combination hd + (2 * d 3) * h2
-  ext i
-  fin_cases i
-  · change Dsph x _ 0 = d 0
-    rw [Dsph_0, cd, c0]; field_simp; ring
-  · change Dsph x _ 1 = d 1
-    rw [Dsph_1, cd, c1]; field_simp; ring
-  · change Dsph x _ 2 = d 2
-    rw [Dsph_2, cd, c2]; field_simp; ring
-  · change Dsph x _ 3 = d 3
-    rw [Dsph_3, cd]; field_simp; ring
+  rw [inner_eq_dot] at hd
+  have e : 1 - sph x 3 = 2 * h1 x := by change 1 - (1 - 2 * h1 x) = _; ring
+  refine congrArg (WithLp.toLp 2) (dsphR_dsterR (h1_mul x) ?_ hd)
+  rw [e]
+  exact inv_mul_cancel₀ (mul_pos two_pos (h1_pos x)).ne'
 
 lemma contDiff_pull (ha : ContDiff ℝ 2 a) : ContDiff ℝ 2 (pull a) := by
   refine contDiff_pi.2 fun i => ?_
@@ -110,9 +87,12 @@ theorem curl_pull (ha : ContDiff ℝ 2 a) (x : E3) :
   have key : ∀ u v : E3, curl (pull a) x ⬝ᵥ crossProduct u v =
       8 * h1 x ^ 3 * ρ (sph x) * (vel ξ x ⬝ᵥ crossProduct u v) := by
     intro u v
+    have ho : ∀ w, ⟪sph x, Dsph x w⟫ = 0 := fun w => by
+      rw [inner_eq_dot]; exact dot_sphR_dsphR (h1_mul x) w
+    have hv : vol4 (sph x) (Dsph x (vel ξ x)) (Dsph x u) (Dsph x v) = _ :=
+      (vol4_eq _ _ _ _).trans (alt4_sphR (h1_mul x) (vel ξ x) u v)
     rw [← dForm_eq_curl_dot_cross hd, dForm_pull ha,
-      ← h.eq (sph x) _ _ (norm_sph x) (inner_sph_Dsph x u) (inner_sph_Dsph x v), ← Dsph_vel h x,
-      vol4_sph]
+      ← h.eq (sph x) _ _ (norm_sph x) (ho u) (ho v), ← Dsph_vel h x, hv]
     ring
   have k0 := key (e 1) (e 2)
   have k1 := key (e 2) (e 0)
@@ -133,7 +113,9 @@ lemma norm_Dsph (x u : E3) : ‖Dsph x u‖ = 2 * h1 x * nrm u := by
   have h := h1_pos x
   have h2 := nrm_nonneg u
   refine (pow_left_inj₀ (norm_nonneg _) (by positivity) two_ne_zero).1 ?_
-  rw [← real_inner_self_eq_norm_sq, inner_Dsph, ← nrm_sq]; ring
+  rw [← real_inner_self_eq_norm_sq, inner_eq_dot]
+  refine (dot_dsphR (h1_mul x) u u).trans ?_
+  rw [← nrm_sq]; ring
 
 /-- `|pull a| ≤ C (1 + |x|²)⁻¹`. -/
 lemma norm_pull_le {M : ℝ} (hM : ∀ x, ‖x‖ = 1 → ‖a x‖ ≤ M) (x : E3) :

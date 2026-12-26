@@ -75,7 +75,7 @@ noncomputable def wedderburnReal (h : ℝ) : H2A ℝ h ≃ₐ[ℝ] ℝ × ℝ :=
     rank-2 slice of Wenzl semisimplicity, proved rather than cited. -/
 theorem isSemisimpleRing_H2A_real (h : ℝ) : IsSemisimpleRing (H2A ℝ h) :=
   isSemisimpleRing_of_roots _ _
-    (realRootPlus_root h) (realRootMinus_root h) (realRoots_ne h)
+    (realRootPlus_root h) (realRootMinus_root h) (sub_ne_zero.mpr (realRoots_ne h)).isUnit
 
 end H2A
 end QOU.Machinery.H3

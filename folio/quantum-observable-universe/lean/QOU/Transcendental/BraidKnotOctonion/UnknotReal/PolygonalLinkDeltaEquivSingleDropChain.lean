@@ -24,22 +24,22 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
 theorem PolygonalLink.deltaEquiv_single_dropChain (l : List E) (hl : 3 ≤ l.length) (f : ℕ → E) :
     ∀ (k : ℕ), (∀ j < k, f j ∈ segment ℝ (if j = 0 then l[l.length - 1]'(by omega) else f (j - 1))
-      (l[0]'(by omega))) → ∀ (hs : (Polygon.ofList (l ++ List.ofFn fun j : Fin k => f j)
-      (by simp; omega)).IsSimple), ∃ h : (Polygon.ofList l hl).IsSimple,
+      (l[0]'(by omega))) → ∀ (hs : (Polygon.ofList ℝ (l ++ List.ofFn fun j : Fin k => f j)
+      (by simp; omega)).IsSimple), ∃ h : (Polygon.ofList ℝ l hl).IsSimple,
         DeltaEquiv (PolygonalLink.single _ hs) (PolygonalLink.single _ h) := by
   intro k
   induction k with
   | zero =>
     intro _ hs
     have e : l ++ List.ofFn (fun j : Fin 0 => f j) = l := by simp
-    refine ⟨(Polygon.ofList_congr _ e) ▸ hs, ?_⟩
+    refine ⟨(Polygon.ofList_congr (𝕜 := ℝ) _ e) ▸ hs, ?_⟩
     rw [PolygonalLink.single_congr (Polygon.ofList_congr _ e) hs]
     exact Relation.EqvGen.refl _
   | succ k ih =>
     intro hf hs
     have hlen : 3 ≤ (l ++ List.ofFn fun j : Fin k => f j).length := by simp; omega
-    set M := Polygon.ofList (l ++ List.ofFn fun j : Fin k => f j) hlen
-    have e : M.subdivideLast (f k) = Polygon.ofList (l ++ List.ofFn fun j : Fin (k + 1) => f j)
+    set M := Polygon.ofList ℝ (l ++ List.ofFn fun j : Fin k => f j) hlen
+    have e : M.subdivideLast (f k) = Polygon.ofList ℝ (l ++ List.ofFn fun j : Fin (k + 1) => f j)
         (by simp; omega) := by
       have el : (l ++ List.ofFn fun j : Fin k => f j) ++ [f k] =
           l ++ List.ofFn fun j : Fin (k + 1) => f j := by

@@ -1,0 +1,30 @@
+import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Main.Defs
+
+/-!
+# DeTurck–Gluck, Theorem 2, on the 3-sphere: assembly: `D_sub`
+
+Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Main`.
+
+Archimedean step: T3 `D_sub`
+
+-- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2.
+-/
+
+set_option autoImplicit false
+
+open MeasureTheory Set Real Topology Filter
+open QOU.FluidDynamics.DeTurckGluck (cross)
+
+namespace QOU.FluidDynamics
+
+namespace S3
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+lemma D_sub {V W : S3 → E} (hV : CDiff 1 V) (hW : CDiff 1 W) (y : S3) (a : Fin 3) :
+    D (fun y => V y - W y) y (bas a) = D V y (bas a) - D W y (bas a) :=
+  ((hV.sub hW).hasDerivAt_mul_flow a y).unique ((hV.hasDerivAt_mul_flow a y).sub (hW.hasDerivAt_mul_flow a y))
+
+end S3
+
+end QOU.FluidDynamics

@@ -24,6 +24,9 @@ open Finset Equiv MathlibExt.PermutationLengthOverlap MathlibExt.CharacterSecond
 open QOU.BraidKnot QOU.BraidKnot.Specht QOU.BraidKnot.SpechtClassification
 open QOU.BraidKnot.GelfandZetlinTrace
 
+/-- **Biane, Theorem 1** (moments concentrate), from Theorem 2.
+
+Cited result: arxiv-math-0006111v2#theorem:1 -/
 theorem bianeTheorem1 : BianeTheorem1 := by
   intro c n hc
   obtain ⟨K, hK⟩ := bianeTheorem2 c n hc

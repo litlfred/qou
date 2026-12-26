@@ -77,7 +77,7 @@ open QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincare.PlacedIdealGlui
 open QOU.Archimedean.IdealPoincareFaceStep
 
 /-- **Every point of a developed tetrahedron has a local star in `ℍ³`.** -/
-theorem placed_tet_star {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Conditions)
+theorem placed_tet_star {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.EdgeConditions)
     (j : TetIdx D.toGluing D.pair 0) (y : Fin 3 → ℝ) (hy : y ∈ tetTile D.stdForms D.g 1 j) :
     ∃ St : Finset (TetIdx D.toGluing D.pair 0), ∃ U : Set (Fin 3 → ℝ), IsOpen U ∧ y ∈ U ∧
       (∀ k ∈ St, y ∈ tetTile D.stdForms D.g 1 k) ∧
@@ -89,14 +89,10 @@ theorem placed_tet_star {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.C
       (∀ k ∈ St, tetRel D.stdForms D.g 1 y j k) := by
   have hwf := hC.wellFormed
   have hpp := hC.pair_partner
-  obtain ⟨⟨ψ, hψ0, hpvψ⟩, hform, hdet⟩ := D.placed_link_data hC
+  obtain ⟨hpv0, hform, hdet⟩ := D.placed_vertex_data hC
   have hpv : ∀ i k x, x ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (D.pair i k) (D.vtx (i, x)) =
       d • D.vtx ((D.partner i k).1, D.perm i k x) := fun i k x hx => by
-    obtain ⟨d, hd, h1, -⟩ := hpvψ i k x hx; exact ⟨d, hd, h1⟩
-  have hpv' : ∀ i k x, x ≠ k → ∃ d : ℂ, linSL (D.pair i k) (D.vtx (i, x)) =
-      d • D.vtx ((D.partner i k).1, D.perm i k x) ∧
-        d ^ 2 * ψ ((D.partner i k).1, D.perm i k x) = ψ (i, x) := fun i k x hx => by
-    obtain ⟨d, -, h1, h2⟩ := hpvψ i k x hx; exact ⟨d, h1, h2⟩
+    obtain ⟨d, hd, h1, -⟩ := hpv0 i k x hx; exact ⟨d, hd, h1⟩
   have hβ : ∀ i k, Horiz (D.stdForms i k).β := fun i k => horiz_tetForms_β _ _ _ k
   have hfs : FaceStep D.toGluing D.pair D.stdForms D.g := fun i k p hp =>
     faceStep_of_conditions D hC i k hp
@@ -173,7 +169,7 @@ theorem placed_tet_star {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.C
   set ι : LinkIdx D.toGluing D.pair c₀ → TetIdx D.toGluing D.pair 0 := cuspTet hr' with hι
   have hinf : ∀ k : LinkIdx D.toGluing D.pair c₀, ∃ μ : ℂ, μ ≠ 0 ∧
       linSL (g₀ * k.1.2) (D.vtx (k.1.1.1, k.1.1.2)) = (μ, 0) :=
-    fun k => link_cusp_inf D.vtx g₀ ψ hψ0 hpv' hμ₀ hg₀ k
+    fun k => link_cusp_inf D.vtx g₀ hpv hμ₀ hg₀ k
   have hframe : ∀ k : LinkIdx D.toGluing D.pair c₀,
       G₀ * (ι k).1.2 * D.g (ι k).1.1 = g₀ * k.1.2 * D.g k.1.1.1 := by
     intro k; simp [hι, cuspTet, hg₀def, mul_assoc]

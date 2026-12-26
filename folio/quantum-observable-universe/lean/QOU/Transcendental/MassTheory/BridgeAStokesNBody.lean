@@ -50,7 +50,8 @@ named analytic assumption, and proves the rest.
    integral in Lean and the packaging of analytic transport as an algebraic
    `FundamentalSolution`.
 2. **`ColourTubeBraided`.** The strand monodromy on colour ⊗ flavour is `Ř_colour ⊗ B` with
-   `B` the flavour monodromy (`conj:colour-tube-monodromy-braided`, bean `qou-et5f`).
+   `B` the flavour monodromy. For colour alone the strand monodromy is `Ř`
+   (`prop:colour-tube-monodromy-braided`); the factor `B` is assumed.
 3. P1–P3 themselves (as in `LagrangianKZIdentification`), and, for the gauge statement only,
    Deligne full faithfulness and a KZ `FundamentalSolution` with the KZ monodromy (unchanged
    from `BridgeADeligneKZ`).
@@ -87,7 +88,7 @@ variable {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [Module K M]
 
 /-- **Named assumption: the colour tube is braided.** The strand monodromies `T₁, T₂` on
 colour ⊗ flavour are `Ř_colour ⊗ B₁` and `Ř_colour ⊗ B₂`, with `B_i` the flavour monodromy
-(`conj:colour-tube-monodromy-braided`, bean `qou-et5f`). A hypothesis, not a theorem. -/
+(for colour alone this is `prop:colour-tube-monodromy-braided`). A hypothesis, not a theorem. -/
 def ColourTubeBraided (q : K) (B₁ B₂ : M →ₗ[K] M) (T₁ T₂ : St M → St M) : Prop :=
   T₁ = X12 q B₁ ∧ T₂ = X23 q B₂
 

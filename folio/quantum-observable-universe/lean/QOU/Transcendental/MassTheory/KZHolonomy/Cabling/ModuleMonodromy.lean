@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.GenFundOfMem
+import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.KzIntertwine
 import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.GhostBlock
 import BraidKnotOctonion.ModuleResidues
 
@@ -12,7 +12,7 @@ Let `e, f` be the operators of a weight module `ρ` of `𝔰𝔩₂` on `V = ℂ
 * **`clusterKZ_pt`**: put an `𝔰𝔩₂`-map `J_a : V → M = (V₁ ⊕ V₀)^{⊗(k+1)}` at each point `a`. Then `⊗_a J_a` intertwines the
   monodromy on `V^{⊗(m+1)}` with the one on `M^{⊗(m+1)}`, and the generator `σ_j` exchanges `J_j` and `J_{j+1}`.
 
-*Proof.* `⊗_a J_a` intertwines the residues (`pt_casT`, `sum_casR`), hence the transports (`genFundOf_mem`). ∎
+*Proof.* `⊗_a J_a` intertwines the residues (`pt_casT`, `sum_casR`), hence the monodromies (`kz_intertwine`). ∎
 
 -- Ref: [kassel1995] Ch. XIX.
 -- Ref: [kohno1987] T. Kohno, Ann. Inst. Fourier 37 (1987).
@@ -42,30 +42,11 @@ theorem clusterKZ_pt (J : Fin (m + 1) → (Tensor ℂ D 1 →ₗ[ℂ] Tensor ℂ
     (hE : ∀ a, J a ∘ₗ ρ.E 0 = tot (k + 1) 0 1 ∘ₗ J a) (hF : ∀ a, J a ∘ₗ ρ.F 0 = tot (k + 1) 1 0 ∘ₗ J a) (κ : ℂ) (j : Fin m) :
     endOf ℂ 3 (len m k + 1) (clusterKZ 2 m k (⅟2 : ℂ) κ (σ j) : (MatN 3 (len m k))ˣ) ∘ₗ pt one (blockSites m k) J =
       pt one (blockSites m k) (fun a => J (adjSwap j a)) ∘ₗ endOf ℂ D (m + 1) (moduleKZ ρ κ m (σ j) : (MatN D m)ˣ) := by
-  let L := pt one (blockSites m k) J
-  let S : Subalgebra ℂ (MatN D m × MatN 3 (len m k)) :=
-    { carrier := {x | L ∘ₗ endOf ℂ D (m + 1) x.1 = endOf ℂ 3 (len m k + 1) x.2 ∘ₗ L}
-      mul_mem' := fun {x y} hx hy => by
-        change L ∘ₗ endOf ℂ D (m + 1) (x.1 * y.1) = endOf ℂ 3 (len m k + 1) (x.2 * y.2) ∘ₗ L
-        rw [map_mul, map_mul]
-        change (L ∘ₗ endOf ℂ D (m + 1) x.1) ∘ₗ endOf ℂ D (m + 1) y.1 = endOf ℂ 3 (len m k + 1) x.2 ∘ₗ (endOf ℂ 3 (len m k + 1) y.2 ∘ₗ L)
-        rw [hx, ← hy]; rfl
-      add_mem' := fun {_ _} hx hy => by
-        change L ∘ₗ endOf ℂ D (m + 1) (_ + _) = endOf ℂ 3 (len m k + 1) (_ + _) ∘ₗ L
-        rw [map_add, map_add, LinearMap.comp_add, LinearMap.add_comp]; exact congrArg₂ _ hx hy
-      algebraMap_mem' := fun c => by
-        change L ∘ₗ endOf ℂ D (m + 1) (algebraMap ℂ _ c) = endOf ℂ 3 (len m k + 1) (algebraMap ℂ _ c) ∘ₗ L
-        rw [AlgEquiv.commutes, AlgEquiv.commutes]
-        exact LinearMap.ext fun x => map_smul L c x }
-  have hJ : L ∘ₗ endOf ℂ D (m + 1) (genFundOf (modRes_fourT ρ) κ j 1) = endOf ℂ 3 (len m k + 1)
-      (genFundOf (blockSum_fourT (pairRes_fourT (d := 2) (m := m) (k := k) (⅟2 : ℂ))) κ j 1) ∘ₗ L := by
-    refine genFundOf_mem (S := S) (Submodule.closed_of_finiteDimensional (Subalgebra.toSubmodule S)) (modRes_fourT ρ)
-      (blockSum_fourT (pairRes_fourT (⅟2 : ℂ))) (fun a b hab => ?_) κ j
-    change L ∘ₗ endOf ℂ D (m + 1) (modRes ρ m a b) = endOf ℂ 3 (len m k + 1) (blockSum (pairRes 2 m k (⅟2 : ℂ)) a b) ∘ₗ L
-    rw [endOf_blockSum hab, modRes, AlgEquiv.apply_symm_apply, casR_eq _ _ _ hab, cartan]
+  refine kz_intertwine (modRes_fourT ρ) (blockSum_fourT (pairRes_fourT (⅟2 : ℂ))) (modRes_equivariant ρ)
+    (blockSum_equivariant (pairRes_equivariant (⅟2 : ℂ))) (fun a b hab => ?_) κ j ?_
+  · rw [endOf_blockSum hab, modRes, AlgEquiv.apply_symm_apply, casR_eq _ _ _ hab, cartan]
     exact pt_casT (isSplit_one _) (isSplit_blockSites m k) J (disj_one hab) _ hE hF
-  rw [clusterKZ, moduleKZ, kzBraidRepOf_σ, kzBraidRepOf_σ, map_mul, map_mul]
-  refine Eq.trans (congrArg (· ∘ₗ L) (congrArg (· * _) (endOf_perm _))) (Eq.trans ?_ (congrArg (_ ∘ₗ ·) (congrArg (· * _) (endOf_perm _).symm)))
-  exact comp_square hJ (permE_pt_one _ (Equiv.symm_swap _ _) J)
+  · rw [endOf_perm]
+    exact (congrArg (· ∘ₗ _) (endOf_perm _)).trans (permE_pt_one _ (Equiv.symm_swap _ _) J)
 
 end KZHolonomy.Cabling

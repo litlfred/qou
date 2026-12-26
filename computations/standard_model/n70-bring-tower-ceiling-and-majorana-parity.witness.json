@@ -1,0 +1,509 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T15:39:28.340037+00:00",
+  "commitSha": "e8087f8dd56b618004eaf67538e90b0697b94034",
+  "assertions": [
+    {
+      "name": "sympy_sweedler_factorization_and_low_rung_polynomials",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy verified D_k = 1 - w*q^(k-1) for k=1..20 and exact k=1,2,3 root polynomials (sqrt(2), rho, sqrt(phi))"
+    },
+    {
+      "name": "low_rung_roots_match_sqrt2_plastic_rho_sqrt_phi_108dps",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "115-dps roots match sqrt(2), plastic constant rho (q^3-q-1=0), and sqrt(phi) to < 1e-108"
+    },
+    {
+      "name": "critical_roots_k1_to_k20_strict_monotonic_descent",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Verified q_crit(1) > q_crit(2) > ... > q_crit(20) > 1 strictly across all 20 rungs"
+    },
+    {
+      "name": "proton_q0_exact_sandwich_qcrit15_gt_q0_gt_qcrit16",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "q_crit(15) = 1.10997956351843 > q_0 = 1.10997858275138 > q_crit(16) = 1.10550108569099 (unconditional n_max = 15)"
+    },
+    {
+      "name": "nuclear_magic_chamber_and_knife_edge_root_brackets",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact brackets: k<=13 spans full (1.10417, 1.11793) chamber; k=14 spans 78.24% (+4465.98 ppm); k=15 sits +0.883591 ppm above q_0 (5054.35x narrower than k=14)"
+    },
+    {
+      "name": "majorana_bilinear_bar_parity_dichotomy_sympy_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy verified: bilinear doubling forces even k_R = 2m with bar-sign +1, while M_R^2 is bar-even for ALL k=1..20 and Majorana phase s=-1 absorbs odd bar-sign flips"
+    },
+    {
+      "name": "optionA_all_five_rungs_12_to_16_monotone_and_gauge_consistent",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 5 rungs k_R in {12..16} satisfy L_UV > 0 (M_Z < M_R < M_4C = M_U) with strictly decreasing L_UV and L_tot"
+    },
+    {
+      "name": "seesaw_per_rung_w0_scaling_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Type-I per-rung scaling ratio equals w_0 = 0.232052454167 (1/w_0 = 4.3093705x per rung)"
+    },
+    {
+      "name": "dual_flint_mpmath_115dps_agreement_lt_1e_105",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max FLINT arb vs mpmath relative diff across all 20 roots & D_k = 1.93399303814e-109 < 1e-105"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 2403,
+  "computation": "n70-bring-tower-ceiling-and-majorana-parity",
+  "scriptFile": "n70_bring_tower_ceiling_and_majorana_parity_probe.py",
+  "scriptHash": "b6bcc59b4d4c",
+  "scriptCommitSha": "e8087f8dd56b618004eaf67538e90b0697b94034",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n70_bring_tower_ceiling_and_majorana_parity_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n70_bring_tower_ceiling_and_majorana_parity_probe.py"
+  },
+  "parameters": {
+    "lean_module": "QOU.StandardModel.N70BringTowerCeilingAndMajoranaParityBridge",
+    "target_root": "N70",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "measurement_pass_fail_gates": 0,
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "work_dps": 115,
+    "flint_dps": 115,
+    "out_dps": 85
+  },
+  "data": {
+    "honest_structural_verdict": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "measurement_pass_fail_gates": 0,
+      "unconditional_n70_ceiling_at_q0": 15,
+      "majorana_bilinear_doubling_verdict": "Bilinear half-rung factorization (M_R * M_Z = A_R^2, A_R * w^m = M_Z) from Delta(B-L) = 2 is a gauge-consistent replacement for withdrawn F19 that forces even k_R = 2m (yielding maximal even pole-safe rung k_R = 14); HOWEVER, CPT / M_R^2 bar-invariance alone does NOT exclude odd k_R = 15 because w^(2k) is bar-even for ALL k and Majorana phase N_R -> i N_R absorbs the odd sign flip. Thus bilinear doubling, the N70 index map k_R -> n, and maximal termination remain explicitly conditional under N70MajoranaOptionAPremise."
+    },
+    "bring_critical_root_tower_k1_to_k20": [
+      {
+        "k": 1,
+        "parity": "odd",
+        "q_crit_mpmath": "1.414213562373095048801688724209698078569671875376948073176679737990732478462107038850",
+        "q_crit_flint": "1.414213562373095048801688724209698078569671875376948073176679737990732478462107038850",
+        "D_k_at_q0_mpmath": "0.7679475458332360687301954864643638151503185770830001985167130738327159704692069516661",
+        "D_k_at_q0_flint": "0.7679475458332360687301954864643638151503185770830001985167130738327159704692069516661",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "274090.85576010477710"
+      },
+      {
+        "k": 2,
+        "parity": "even",
+        "q_crit_mpmath": "1.324717957244746025960908854478097340734404056901733364534015050302827851245547594055",
+        "q_crit_flint": "1.324717957244746025960908854478097340734404056901733364534015050302827851245547594055",
+        "D_k_at_q0_mpmath": "0.7424267457999956196249450657014078791634016011008108594669067660779694193674521756497",
+        "D_k_at_q0_flint": "0.7424267457999956196249450657014078791634016011008108594669067660779694193674521756497",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "193462.62876629191763"
+      },
+      {
+        "k": 3,
+        "parity": "odd",
+        "q_crit_mpmath": "1.272019649514068964252422461737491491715608041840096248616640382539297575536068011830",
+        "q_crit_flint": "1.272019649514068964252422461737491491715608041840096248616640382539297575536068011830",
+        "D_k_at_q0_mpmath": "0.7140992043484179937226943307593625452289009134038445883626705126322422777003706853374",
+        "D_k_at_q0_flint": "0.7140992043484179937226943307593625452289009134038445883626705126322422777003706853374",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "145985.75979819875350"
+      },
+      {
+        "k": 4,
+        "parity": "even",
+        "q_crit_mpmath": "1.236505703391499024337574800976146782681042943546114967766173841707261435618466906579",
+        "q_crit_flint": "1.236505703391499024337574800976146782681042943546114967766173841707261435618466906579",
+        "D_k_at_q0_mpmath": "0.6826562400351648678878147105748244519496584776693655882891787881875755951207481310990",
+        "D_k_at_q0_flint": "0.6826562400351648678878147105748244519496584776693655882891787881875755951207481310990",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "113990.59640095638383"
+      },
+      {
+        "k": 5,
+        "parity": "odd",
+        "q_crit_mpmath": "1.210607794406085932770653151943001482328408234341491607978089730754092405076880571064",
+        "q_crit_flint": "1.210607794406085932770653151943001482328408234341491607978089730754092405076880571064",
+        "D_k_at_q0_mpmath": "0.6477552230692379195477792988780637255222857018691971179881381324357928251087218533643",
+        "D_k_at_q0_flint": "0.6477552230692379195477792988780637255222857018691971179881381324357928251087218533643",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "90658.696679776043149"
+      },
+      {
+        "k": 6,
+        "parity": "even",
+        "q_crit_mpmath": "1.190712707081797421453398760194497339360123408534999020241671550094497836826444076062",
+        "q_crit_flint": "1.190712707081797421453398760194497339360123408534999020241671550094497836826444076062",
+        "D_k_at_q0_mpmath": "0.6090158417208164288000908036821978239606306318629094585702352997238698040546640255250",
+        "D_k_at_q0_flint": "0.6090158417208164288000908036821978239606306318629094585702352997238698040546640255250",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "72734.848748428412891"
+      },
+      {
+        "k": 7,
+        "parity": "odd",
+        "q_crit_mpmath": "1.174852147760565706356427800841087418006875307935287233135159394296925620751856109280",
+        "q_crit_flint": "1.174852147760565706356427800841087418006875307935287233135159394296925620751856109280",
+        "D_k_at_q0_mpmath": "0.5660159581150302669184668253858943317157456249159959165672071854138258839797822740189",
+        "D_k_at_q0_flint": "0.5660159581150302669184668253858943317157456249159959165672071854138258839797822740189",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "58445.780862166096048"
+      },
+      {
+        "k": 8,
+        "parity": "even",
+        "q_crit_mpmath": "1.161852054782111101796787384696882450002520553566465729563356011554240617947539352269",
+        "q_crit_flint": "1.161852054782111101796787384696882450002520553566465729563356011554240617947539352269",
+        "D_k_at_q0_mpmath": "0.5182870082518054086878160116709135163606293562031691057196271752866810552682836750142",
+        "D_k_at_q0_flint": "0.5182870082518054086878160116709135163606293562031691057196271752866810552682836750142",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "46733.759404751689454"
+      },
+      {
+        "k": 9,
+        "parity": "odd",
+        "q_crit_mpmath": "1.150963925257758035680601218461375863666954681616185157345921044703266002656673490735",
+        "q_crit_flint": "1.150963925257758035680601218461375863666954681616185157345921044703266002656673490735",
+        "D_k_at_q0_mpmath": "0.4653088961264113697080750143265799753348041778395663710988625890907082746765172564127",
+        "D_k_at_q0_flint": "0.4653088961264113697080750143265799753348041778395663710988625890907082746765172564127",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "36924.444438183681284"
+      },
+      {
+        "k": 10,
+        "parity": "even",
+        "q_crit_mpmath": "1.141685578998050349848575580810968896802959186517485686165273329106134554179144299847",
+        "q_crit_flint": "1.141685578998050349848575580810968896802959186517485686165273329106134554179144299847",
+        "D_k_at_q0_mpmath": "0.4065043263126227514566288054770658187341191116602503736017365169774619311093010980491",
+        "D_k_at_q0_flint": "0.4065043263126227514566288054770658187341191116602503736017365169774619311093010980491",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "28565.412647940660383"
+      },
+      {
+        "k": 11,
+        "parity": "odd",
+        "q_crit_mpmath": "1.133666191277374809191219710353137916921754642744477737202175683847958057134587945210",
+        "q_crit_flint": "1.133666191277374809191219710353137916921754642744477737202175683847958057134587945210",
+        "D_k_at_q0_mpmath": "0.3412325132514090317653840447803150309603231545215304477439355656714325404268326439857",
+        "D_k_at_q0_flint": "0.3412325132514090317653840447803150309603231545215304477439355656714325404268326439857",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "21340.599624253907108"
+      },
+      {
+        "k": 12,
+        "parity": "even",
+        "q_crit_mpmath": "1.126652483532138271010193116286551095517903990023908726816179590113958225032592414096",
+        "q_crit_flint": "1.126652483532138271010193116286551095517903990023908726816179590113958225032592414096",
+        "D_k_at_q0_mpmath": "0.2687821986961099603726434877833234871308580199186931057505530630263663547396108015181",
+        "D_k_at_q0_flint": "0.2687821986961099603726434877833234871308580199186931057505530630263663547396108015181",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "15021.822078248312195"
+      },
+      {
+        "k": 13,
+        "parity": "odd",
+        "q_crit_mpmath": "1.120456545822659979878216507248406496060358991347155082097074792599969899287647778677",
+        "q_crit_flint": "1.120456545822659979878216507248406496060358991347155082097074792599969899287647778677",
+        "D_k_at_q0_mpmath": "0.1883639012261273606613814847548350948942301284884725752543613083489060731232060843403",
+        "D_k_at_q0_flint": "0.1883639012261273606613814847548350948942301284884725752543613083489060731232060843403",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "9439.7885095284625706"
+      },
+      {
+        "k": 14,
+        "parity": "even",
+        "q_crit_mpmath": "1.114935722614829722265916276854011759749537912889067802459448429540355108702346945282",
+        "q_crit_flint": "1.114935722614829722265916276854011759749537912889067802459448429540355108702346945282",
+        "D_k_at_q0_mpmath": "0.09910131337311712177105867182116544494791085121324221333395956086071448291518475507463",
+        "D_k_at_q0_flint": "0.09910131337311712177105867182116544494791085121324221333395956086071448291518475507463",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "4465.9779391069949165"
+      },
+      {
+        "k": 15,
+        "parity": "odd",
+        "q_crit_mpmath": "1.109979563518433566268820721643076361118178573117356327250688260144041137699769862730",
+        "q_crit_flint": "1.109979563518433566268820721643076361118178573117356327250688260144041137699769862730",
+        "D_k_at_q0_mpmath": "0.00002175261531219702737975709525863530379502659344039224234770192948473181675906059419134",
+        "D_k_at_q0_flint": "2.175261531219702737975709525863530379502659344039224234770192948473181675906059419134e-5",
+        "pole_safe_at_q0": true,
+        "margin_above_q0_ppm": "0.88359097013167759926"
+      },
+      {
+        "k": 16,
+        "parity": "even",
+        "q_crit_mpmath": "1.105501085690987018804786133487479140773406432851904821744205284458151811720488250001",
+        "q_crit_flint": "1.105501085690987018804786133487479140773406432851904821744205284458151811720488250001",
+        "D_k_at_q0_mpmath": "-0.1099544378142654391502529881450647213768981272101549395930556507263740784304800607422",
+        "D_k_at_q0_flint": "-0.1099544378142654391502529881450647213768981272101549395930556507263740784304800607422",
+        "pole_safe_at_q0": false,
+        "margin_above_q0_ppm": "-4033.8589680668492194"
+      },
+      {
+        "k": 17,
+        "parity": "odd",
+        "q_crit_mpmath": "1.101430761809220541144503056329928901450505441352202934795320370862384969044040565007",
+        "q_crit_flint": "1.101430761809220541144503056329928901450505441352202934795320370862384969044040565007",
+        "D_k_at_q0_mpmath": "-0.2320256538036839933944449168941740733861106823979230470607807026259640339043820548927",
+        "D_k_at_q0_flint": "-0.2320256538036839933944449168941740733861106823979230470607807026259640339043820548927",
+        "pole_safe_at_q0": false,
+        "margin_above_q0_ppm": "-7700.8881747719767004"
+      },
+      {
+        "k": 18,
+        "parity": "even",
+        "q_crit_mpmath": "1.097712284161207420080954837918720943125488456159082958311318287592420670989090404562",
+        "q_crit_flint": "1.097712284161207420080954837918720943125488456159082958311318287592420670989090404562",
+        "D_k_at_q0_mpmath": "-0.3675220891223564960927295384162958175992722357013701343889600528612938951745558318200",
+        "D_k_at_q0_flint": "-0.3675220891223564960927295384162958175992722357013701343889600528612938951745558318200",
+        "pole_safe_at_q0": false,
+        "margin_above_q0_ppm": "-11050.932676347739466"
+      },
+      {
+        "k": 19,
+        "parity": "odd",
+        "q_crit_mpmath": "1.094299517294822155900038277316731684924152503285889122506388733750309881737809668454",
+        "q_crit_flint": "1.094299517294822155900038277316731684924152503285889122506388733750309881737809668454",
+        "D_k_at_q0_mpmath": "-0.5179202303652407397556991770354559716067976529059269876290464616011844164157081046194",
+        "D_k_at_q0_flint": "-0.5179202303652407397556991770354559716067976529059269876290464616011844164157081046194",
+        "pole_safe_at_q0": false,
+        "margin_above_q0_ppm": "-14125.556745152564986"
+      },
+      {
+        "k": 20,
+        "parity": "even",
+        "q_crit_mpmath": "1.091154264863667804642781583780955336742308050296969515948725557399742146411696686706",
+        "q_crit_flint": "1.091154264863667804642781583780955336742308050296969515948725557399742146411696686706",
+        "D_k_at_q0_mpmath": "-0.6848589460304593869542289806407885603650871047754092342738602157431501675904455565060",
+        "D_k_at_q0_flint": "-0.6848589460304593869542289806407885603650871047754092342738602157431501675904455565060",
+        "pole_safe_at_q0": false,
+        "margin_above_q0_ppm": "-16959.172168035767080"
+      }
+    ],
+    "magic_chamber_and_calibration_stability": {
+      "nuclear_magic_chamber_7of7_interval": [
+        "1.10417",
+        "1.11793"
+      ],
+      "max_k_globally_pole_safe_across_full_magic_chamber": 13,
+      "k14_chamber_positive_fraction_percent": "78.23926319",
+      "k15_chamber_positive_fraction_percent": "42.22066510",
+      "k14_upper_margin_above_q0_ppm": "4465.97793910699",
+      "k15_upper_margin_above_q0_ppm": "0.883590970131678",
+      "k14_over_k15_margin_ratio": "5054.34990858",
+      "q_p_to_q_mu_shift_ppb": "11.614",
+      "k15_upper_margin_ppb": "883.590970132",
+      "k15_margin_over_q_mu_shift_ratio": "76.07981489"
+    },
+    "optionA_diagnostic_scan_kR_12_to_16": [
+      {
+        "k_R": 12,
+        "parity": "even",
+        "n70_pole_safe_at_q0": true,
+        "optionA_M_U_gt_M_R_consistent": true,
+        "log10_M_R_GeV": "9.57290179542",
+        "log10_M_U_GeV_1loop_1110": "18.0954924901",
+        "M_U_over_M_R_ratio": "333112319.635",
+        "alpha_s_MZ_1loop_1110_diag": "0.170165717357",
+        "u_U_1loop_1110_diag": "47.2687580687",
+        "naive_mt2_over_MR_typeI_eV_diag": "7962.12154149",
+        "naive_mt2_over_MNR_d5_eV_diag": "34311.7316732",
+        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "0.433011818492",
+        "optionA_E871_quartic_suppression_vs_M7": "6.00674868446e+46"
+      },
+      {
+        "k_R": 13,
+        "parity": "odd",
+        "n70_pole_safe_at_q0": true,
+        "optionA_M_U_gt_M_R_consistent": true,
+        "log10_M_R_GeV": "10.2073156296",
+        "log10_M_U_GeV_1loop_1110": "17.1582902351",
+        "M_U_over_M_R_ratio": "8932532.51050",
+        "alpha_s_MZ_1loop_1110_diag": "0.135406277517",
+        "u_U_1loop_1110_diag": "46.3731345466",
+        "naive_mt2_over_MR_typeI_eV_diag": "1847.62984408",
+        "naive_mt2_over_MNR_d5_eV_diag": "7962.12154149",
+        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "0.898890244428",
+        "optionA_E871_quartic_suppression_vs_M7": "1.07110104225e+43"
+      },
+      {
+        "k_R": 14,
+        "parity": "even",
+        "n70_pole_safe_at_q0": true,
+        "optionA_M_U_gt_M_R_consistent": true,
+        "log10_M_R_GeV": "10.8417294637",
+        "log10_M_U_GeV_1loop_1110": "16.2210879801",
+        "M_U_over_M_R_ratio": "239529.228875",
+        "alpha_s_MZ_1loop_1110_diag": "0.112438641812",
+        "u_U_1loop_1110_diag": "45.4775110244",
+        "naive_mt2_over_MR_typeI_eV_diag": "428.747039710",
+        "naive_mt2_over_MNR_d5_eV_diag": "1847.62984408",
+        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "1.86600835594",
+        "optionA_E871_quartic_suppression_vs_M7": "1.90994746570e+39"
+      },
+      {
+        "k_R": 15,
+        "parity": "odd",
+        "n70_pole_safe_at_q0": true,
+        "optionA_M_U_gt_M_R_consistent": true,
+        "log10_M_R_GeV": "11.4761432979",
+        "log10_M_U_GeV_1loop_1110": "15.2838857251",
+        "M_U_over_M_R_ratio": "6423.06662955",
+        "alpha_s_MZ_1loop_1110_diag": "0.0961326119125",
+        "u_U_1loop_1110_diag": "44.5818875023",
+        "naive_mt2_over_MR_typeI_eV_diag": "99.4918027814",
+        "naive_mt2_over_MNR_d5_eV_diag": "428.747039710",
+        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "3.87365110037",
+        "optionA_E871_quartic_suppression_vs_M7": "3.40574714977e+35"
+      },
+      {
+        "k_R": 16,
+        "parity": "even",
+        "n70_pole_safe_at_q0": false,
+        "optionA_M_U_gt_M_R_consistent": true,
+        "log10_M_R_GeV": "12.1105571321",
+        "log10_M_U_GeV_1loop_1110": "14.3466834701",
+        "M_U_over_M_R_ratio": "172.236954635",
+        "alpha_s_MZ_1loop_1110_diag": "0.0839570304043",
+        "u_U_1loop_1110_diag": "43.6862639801",
+        "naive_mt2_over_MR_typeI_eV_diag": "23.0873170049",
+        "naive_mt2_over_MNR_d5_eV_diag": "99.4918027814",
+        "m_D_GeV_for_NuFIT60_0p05013eV_diag": "8.04132135832",
+        "optionA_E871_quartic_suppression_vs_M7": "6.07300140788e+31"
+      }
+    ],
+    "sympy_exact_checks": {
+      "sweedler_factorization_k_1_to_20": true,
+      "low_rung_polynomials_k1_k2_k3": true,
+      "magic_chamber_D13_111793_pos": true,
+      "magic_chamber_D14_root_in_111493_111494": true,
+      "knife_edge_D15_root_in_1109979_1109980": true,
+      "magic_chamber_D16_root_in_110550_110551": true,
+      "majorana_even_bar_sign_plus1": true,
+      "majorana_odd_phase_absorption_exact": true,
+      "majorana_mass_squared_bar_even_all_k_1_to_20": true
+    },
+    "flint_vs_mpmath_crosscheck": {
+      "work_dps": 115,
+      "flint_dps": 115,
+      "out_dps": 85,
+      "max_flint_vs_mpmath_rel_diff": "1.93399303814e-109",
+      "elapsed_ms": 27821
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 & #19239 §4 (explicit published citations on every experimental benchmark; zero measurement-based pass/fail gates; diagnostic comparisons only)",
+      "benchmarks": {
+        "M_Z_GeV": {
+          "value": "91.1876",
+          "uncertainty": "0.0021",
+          "unit": "GeV",
+          "citation": "PDG 2024 / LEP Z-boson mass"
+        },
+        "inv_alpha_EM_MZ_MSbar": {
+          "value": "127.951",
+          "uncertainty": "0.009",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 (Electroweak Model Review, MS-bar at M_Z)"
+        },
+        "sin2_theta_W_MZ_MSbar": {
+          "value": "0.23122",
+          "uncertainty": "0.00004",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 (Electroweak Model Review, MS-bar at M_Z)"
+        },
+        "alpha_s_MZ": {
+          "value": "0.1180",
+          "uncertainty": "0.0009",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 (QCD world average at M_Z)"
+        },
+        "m_t_pole_GeV": {
+          "value": "172.57",
+          "uncertainty": "0.29",
+          "unit": "GeV",
+          "citation": "PDG 2024 (Top Quark mass world average)"
+        },
+        "NuFIT60_dm31_sq_NO_eV2": {
+          "value": "2.513e-3",
+          "uncertainty": "0.021e-3",
+          "unit": "eV^2",
+          "citation": "NuFIT 6.0 (Esteban et al., JHEP 12 (2024) 216, IC24 w/ SK-atm, Normal Ordering; sqrt(dm31^2) = 0.05013 eV)"
+        },
+        "Planck_DESI_sum_m_nu_upper_bound_eV": {
+          "value": "0.12",
+          "uncertainty": "95% CL upper limit",
+          "unit": "eV",
+          "citation": "Planck Collaboration 2018 (A&A 641, A6 (2020)); DESI 2024 BAO"
+        },
+        "SuperK_tau_p_e_pi0_lower_bound_yr": {
+          "value": "2.4e34",
+          "uncertainty": "90% CL lower limit",
+          "unit": "yr",
+          "citation": "Super-Kamiokande Collaboration (Takenaka et al., Phys. Rev. D 102, 112011 (2020))"
+        },
+        "m_p_over_m_e_CODATA2022": {
+          "value": "1836.152673426",
+          "uncertainty": "0.000000032",
+          "unit": "dimensionless",
+          "citation": "CODATA 2022 (Tiesinga et al., Rev. Mod. Phys. 2024)"
+        },
+        "m_mu_over_m_e_CODATA2022": {
+          "value": "206.7682827",
+          "uncertainty": "0.0000046",
+          "unit": "dimensionless",
+          "citation": "CODATA 2022 (Tiesinga et al., Rev. Mod. Phys. 2024)"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

@@ -272,7 +272,10 @@ def main() -> int:
                      computed=1.0 if dt_spectrum == [3, 4] else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="5₂ leading Stokes factorization carries {3,4}")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "5_2 cross-knot {3,4} structural distinguisher on knot invariants; no q0 evaluation",
+    })
     return 0
 
 

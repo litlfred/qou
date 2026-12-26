@@ -16,9 +16,9 @@ specialised to `ℝ` only for the two statements that need an ordering.
 No empirical input. Nothing here depends on the numerical value of `q₀`.
 -/
 import Mathlib.Algebra.Ring.Defs
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -43,15 +43,16 @@ theorem weierstrassR27_factor (z : R) :
 
 /-- **The two presentations agree.**  The `s`-polynomial of
 `rem:golden-ratio-degeneration` equals `s³` times the `z`-polynomial of
-`t-duality-elliptic.md`, once `z` is replaced by `s - s⁻¹`.  Needs a field
-(the substitution inverts `s`), so this is the one statement here that is
-not over a bare `CommRing`. -/
-theorem s_form_eq_z_form {K : Type*} [Field K] (s : K) (hs : s ≠ 0) :
-    5 * (s ^ 2 + s - 1) * (4 * s ^ 4 - s ^ 3 - 4 * s ^ 2 + s + 4)
-      = s ^ 3 * weierstrassR27 (s - s⁻¹) := by
+`t-duality-elliptic.md`, once `z` is replaced by `s - s⁻¹`.  The substitution
+inverts `s`, so `s` is a unit of the ring. -/
+theorem s_form_eq_z_form (s : Rˣ) :
+    5 * ((s : R) ^ 2 + s - 1) * (4 * s ^ 4 - s ^ 3 - 4 * s ^ 2 + s + 4)
+      = s ^ 3 * weierstrassR27 ((s : R) - ↑s⁻¹) := by
+  have h : (s : R) * ↑s⁻¹ = 1 := s.mul_inv
   unfold weierstrassR27
-  field_simp
-  ring
+  generalize ((s⁻¹ : Rˣ) : R) = t at *
+  linear_combination (5 * (12 * (s : R) ^ 4 + 6 * s ^ 3 + 3 * s ^ 2 - (12 * s ^ 2 + 3 * s) * (1 + s * t)
+    + 4 * (1 + s * t + (s * t) ^ 2))) * h
 
 /-- `z = s - s⁻¹` is **invariant** under `s ↦ -s⁻¹`. -/
 theorem z_invariant_neg_inv (s s' : R) : (-s') - (-s) = s - s' := by ring

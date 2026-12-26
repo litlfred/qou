@@ -77,6 +77,7 @@ noncomputable def pbwBasisUEA (B : Module.Basis A k L) :
     Module.Basis (Sorted A) k (UniversalEnvelopingAlgebra k L) :=
   (pbwBasis B).map (equivUEA B).toLinearEquiv
 
+/-- Cited result: leitner2005-thesis#corollary:3.2.2 (the basis of non-decreasing words) -/
 theorem pbwBasisUEA_apply (B : Module.Basis A k L) (w : Sorted A) :
     pbwBasisUEA B w = (w.1.map fun a => ιU (B a)).prod := by
   rw [pbwBasisUEA, Module.Basis.map_apply, cor_3_2_2, AlgEquiv.toLinearEquiv_apply, map_list_prod,
@@ -150,7 +151,9 @@ theorem pbwEquivSymmetric_apply (B : Module.Basis A k L) (w : Sorted A) :
 
 /-- **PBW, symmetric-algebra form** (Leitner–Pawloski, Corollary 9; [leitner2005] Cor. 3.2.2).
 For a Lie algebra `L` over a commutative ring `k` that is free as a `k`-module, on a basis of any
-size, the universal enveloping algebra is isomorphic as a `k`-module to the symmetric algebra. -/
+size, the universal enveloping algebra is isomorphic as a `k`-module to the symmetric algebra.
+
+Cited result: leitner2005-thesis#corollary:3.2.2 (the isomorphism with the symmetric algebra) -/
 theorem nonempty_equiv_symmetric [Module.Free k L] :
     Nonempty (UniversalEnvelopingAlgebra k L ≃ₗ[k] SymmetricAlgebra k L) := by
   let I := Module.Free.ChooseBasisIndex k L

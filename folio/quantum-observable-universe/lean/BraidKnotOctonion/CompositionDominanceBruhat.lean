@@ -182,7 +182,8 @@ theorem bruhatLe_to_dominates (c : Composition (n + 1)) {s t : Perm (Fin (n + 1)
 
 /-- **Mathas' Proposition 3.7 (Dipper–James), for any composition.** Let `c` be a composition
 of `n + 1` and let `s`, `t` be row-standard `c`-tableaux, given by their permutations
-`d(s)`, `d(t)`. Then `s ⊵ t` if and only if `d(s) ≤ d(t)` in the Bruhat order. -/
+`d(s)`, `d(t)`. Then `s ⊵ t` if and only if `d(s) ≤ d(t)` in the Bruhat order.
+Cited result: hecke-alg#proposition:3.7 -/
 -- Ref: [dipper-james1986]; [mathas1999] Proposition 3.7.
 theorem dominates_iff_bruhatLe (c : Composition (n + 1)) {s t : Perm (Fin (n + 1))}
     (hs : IsRowStandard c s) (_ht : IsRowStandard c t) :

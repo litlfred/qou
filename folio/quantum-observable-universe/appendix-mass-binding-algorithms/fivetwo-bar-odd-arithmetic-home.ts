@@ -4,7 +4,7 @@ export default remark({
   label: "rem:fivetwo-bar-odd-arithmetic-home",
   interprets: "prop:fivetwo-trace-field",
   title:
-    "The bar-odd channel of $5_2$ is confined to the $\\sqrt{-23}$ line, and chirality is why the question is asked on $5_2$ rather than $4_1$",
+    "The bar-odd channel of $5_2$ is confined to $\\mathbb{Q}(\\xi_3)\\cdot\\sqrt{-23}$, and chirality is why the question is asked on $5_2$ rather than $4_1$",
   tags: [
     "five-two",
     "bar-odd",
@@ -13,8 +13,13 @@ export default remark({
     "amphichiral",
     "trace-field",
   ],
-  uses: ["prop:fivetwo-trace-field", "prop:fivetwo-saddle-sum-rule"],
+  uses: ["prop:fivetwo-trace-field", "prop:fivetwo-cubic-field", "prop:fivetwo-saddle-sum-rule"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "Issue #18309: the location statement is corrected. The earlier text put every bar-odd datum on the line Q·√−23; for a rational polynomial P the difference P(ξ_1) − P(ξ̄_1) lies in Q(ξ_3)·√−23, and it is a rational multiple of √−23 only when it is 0 (`prop:fivetwo-cubic-field`, items 5 and 6, both proved in Lean). Earlier notes below that say 'line' are superseded by this one.",
+    },
     {
       kind: "refined-framing",
       body: "The corpus previously recorded the bar-odd channel's arithmetic home as Q(√−7), inferred from det(5_2) = 7; that identification was retracted.",

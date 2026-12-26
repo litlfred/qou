@@ -172,10 +172,9 @@ theorem mass_binding_share_prefactor [a : BindingEndomorphismAnalogy] :
     a.m_pred / (a.lw / a.hbar_q_sq) = a.m_e * a.Vol_B3
     ∧ a.B_pred / a.delta_tr = a.m_e * a.Vol_Kbind := by
   refine ⟨?_, ?_⟩
-  · rw [a.mass_shape]
-    field_simp [a.hbar_q_sq_ne, a.lw_ne] <;> ring
-  · rw [a.binding_shape]
-    field_simp [a.delta_tr_ne] <;> ring
+  · rw [a.mass_shape, div_eq_iff (div_ne_zero a.lw_ne a.hbar_q_sq_ne)]
+    ring
+  · rw [a.binding_shape, mul_div_cancel_right₀ _ a.delta_tr_ne]
 
 /-- Deuteron specialization: when the binding link has Borromean
     volume (Vol(K_bind) = Vol(𝓑_3)), the two endomorphisms share the

@@ -6,7 +6,7 @@ export default proof({
   uses: [
     "prop:fusion-rule-semisimple",
     "def:quantum-gauge-group",
-    "prop:quantum-schur-weyl-duality",
+    "prop:temperley-lieb-comodule-maps",
     "prop:transcription-fibre-rank-two",
   ],
   authorNotes: [

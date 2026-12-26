@@ -146,15 +146,15 @@ theorem qIntBal_eq_twist_canonical (q : F) (n : ℕ) (hq : q ≠ 0) (hq2 : q ^ 2
 
 /-- **The canonical form is bar-even** — the property that forces it. -/
 theorem qIntBal_bar_even_canonical (q : F) (n : ℕ) :
-    qIntBal q⁻¹ n = qIntBal q n :=
-  QOU.Mass.QIntegerBarParity.qIntBal_bar_even q n
+    qIntBal q⁻¹ n = qIntBal q n := by
+  simpa only [Ring.inverse_eq_inv'] using QOU.Mass.QIntegerBarParity.qIntBal_bar_even q n
 
 /-- **The geometric form is bar-COVARIANT, not invariant** — weight `−(n−1)`.
 This is the separating fact: it is why a geometric `[n]` cannot carry a bar-even
 quantity. -/
 theorem qIntGeo_bar_covariant (q : F) (n : ℕ) (hq : q ≠ 0) :
     qIntGeo q⁻¹ n = q⁻¹ ^ (n - 1) * qIntGeo q n :=
-  QOU.Mass.QIntegerBarParity.qIntPoly_bar_covariant q n hq
+  QOU.Mass.QIntegerBarParity.qIntPoly_bar_covariant (mul_inv_cancel₀ hq) n
 
 end Bridge
 
@@ -355,8 +355,7 @@ theorem qIntBalClSing_eq_qIntBalCl {q : F} (h0 : q ≠ 0) (hm : q ≠ -1) (n : �
       intro h
       have hqq : q = q⁻¹ := by linear_combination h
       have hsq : q * q = 1 := by
-        field_simp at hqq
-        linear_combination hqq
+        linear_combination q * hqq + mul_inv_cancel₀ h0
       have hfac : (q - 1) * (q + 1) = 0 := by ring_nf; linear_combination hsq
       rcases mul_eq_zero.mp hfac with h' | h'
       · exact h1 (by linear_combination h')
@@ -404,6 +403,20 @@ theorem qIntBal_three (q : F) (hq : q ≠ 0)
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (q - q⁻¹) * (mul_inv_cancel₀ hq)
 
+/-- `[2]_q = q + q⁻¹` over any commutative ring in which `q - q⁻¹` is a unit. -/
+theorem qIntBal_two_of_isUnit {A : Type*} [CommRing A] (q : A)
+    (h : IsUnit (q - Ring.inverse q)) : qIntBal q 2 = q + Ring.inverse q := by
+  show (q ^ 2 - Ring.inverse q ^ 2) * Ring.inverse (q - Ring.inverse q) = _
+  linear_combination (q + Ring.inverse q) * Ring.mul_inverse_cancel _ h
+
+/-- `[3]_q = q² + 1 + q⁻²` over any commutative ring in which `q` and `q - q⁻¹` are units. -/
+theorem qIntBal_three_of_isUnit {A : Type*} [CommRing A] (q : A) (hq : IsUnit q)
+    (h : IsUnit (q - Ring.inverse q)) :
+    qIntBal q 3 = q ^ 2 + 1 + Ring.inverse q ^ 2 := by
+  show (q ^ 3 - Ring.inverse q ^ 3) * Ring.inverse (q - Ring.inverse q) = _
+  linear_combination (q ^ 2 + 1 + Ring.inverse q ^ 2) * Ring.mul_inverse_cancel _ h
+    + (q - Ring.inverse q) * Ring.inverse (q - Ring.inverse q) * Ring.mul_inverse_cancel _ hq
+
 /-- **Closed form of the guarded geometric bracket.**
 
 `qIntGeo` is the `Finset.sum`, but every guarded-geometric site in the corpus
@@ -428,7 +441,7 @@ already carries `[3]_q!` in two load-bearing places — the Borromean observable
 `F_Bor = |tr_M(β_Bor)| · [3]_q! / q³`, and the q-Schur Markov weight of the
 trivial partition, `y_{(3)}(q) := q³ / [3]_q!`.  A bracket product written out
 long-hand hides that identification. -/
-noncomputable def qFactBal (q : F) (n : ℕ) : F :=
+noncomputable def qFactBal {R : Type*} [CommRing R] (q : R) (n : ℕ) : R :=
   ∏ i ∈ Finset.range n, qIntBal q (i + 1)
 
 /-- `[1]_q = 1` — away from the singular locus, where it is `0/0`.

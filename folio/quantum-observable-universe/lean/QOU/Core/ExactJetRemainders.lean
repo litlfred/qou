@@ -63,15 +63,19 @@ theorem widthLength_jet (t q f : R) (hq : q = 1 + t)
   subst hq
   linear_combination 25 * hf
 
-/-- The trace of the photon vertex, `1 - (q² + q⁻²)`, is exactly `-1 - h²`. -/
-theorem vertexTrace_exact (q qi : R) (hq : q * qi = 1) :
-    1 - (q ^ 2 + qi ^ 2) = -1 - (q - qi) ^ 2 := by
-  linear_combination -2 * hq
+/-- The trace of the photon vertex, `1 - (q² + q⁻²) = 1 - (δ² - 2)`, is exactly `-1 - h²`.
+Stated on the vacuum ring: `δ = [2]` and any `h` with `h² = δ² - 4`, which `δ = q + q⁻¹`,
+`h = q - q⁻¹` satisfy; no chiral root is needed. -/
+theorem vertexTrace_exact (δ h : R) (hh : h ^ 2 = δ ^ 2 - 4) :
+    1 - (δ ^ 2 - 2) = -1 - h ^ 2 := by
+  linear_combination hh
 
-/-- The bar-even singlet correction `4[3]/(3[2]²)` is exactly `1 + h²/(3[2]²)`. -/
-theorem singletCorrection_exact (q qi : R) (hq : q * qi = 1) :
-    4 * (q ^ 2 + 1 + qi ^ 2) = 3 * (q + qi) ^ 2 + (q - qi) ^ 2 := by
-  linear_combination -4 * hq
+/-- The bar-even singlet correction `4[3]/(3[2]²)` is exactly `1 + h²/(3[2]²)`: with
+`[3] = δ² - 1`, `4[3] = 3δ² + h²`. Stated on the vacuum ring, for `δ = [2]` and any `h` with
+`h² = δ² - 4`; no chiral root is needed. -/
+theorem singletCorrection_exact (δ h : R) (hh : h ^ 2 = δ ^ 2 - 4) :
+    4 * (δ ^ 2 - 1) = 3 * δ ^ 2 + h ^ 2 := by
+  linear_combination -hh
 
 /-- The balanced `q`-integer `[m] = ∑_{i<m} q^{m-1-i} q^{-i}`. -/
 def bal (q qi : R) (m : ℕ) : R := ∑ i ∈ range m, q ^ i * qi ^ (m - 1 - i)

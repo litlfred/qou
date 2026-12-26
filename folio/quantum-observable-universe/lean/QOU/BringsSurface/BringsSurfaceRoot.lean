@@ -115,18 +115,6 @@ def observedValue (ct : ColorTubeCoordinates) : ℂ := ct.z
 
 /-! ## §4  Chiral Elliptic Curve -/
 
-/-- **Proposition**: the chiral fibre of Bring's surface is an elliptic
-    curve (genus 1).
-
-    LaTeX: `\label{prop:chiral-elliptic}` -/
--- Ref: [atiyah1988] Atiyah, "Topological quantum field theories," Publ. IHES 68 (1988)
-structure ChiralEllipticCurve where
-  /-- The chiral fibre carrier. -/
-  carrier : Type*
-  /-- The elliptic curve has genus 1. -/
-  genus : ℕ := 1
-  /-- The j-invariant of the elliptic curve. -/
-  j_invariant : ℂ
 
 /-! ## §5  Briggs–Klein Affine Chart -/
 

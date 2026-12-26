@@ -51,11 +51,12 @@ from mpmath import mp  # noqa: E402
 from pyhecke import gram as _pg_gram  # noqa: E402
 from pyhecke.lp_dual_solver import solve_operator_selection_lp  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 WORK_DPS = 110
 OUT_DPS = 85
-mp.dps = WORK_DPS
+set_compute_dps(WORK_DPS)
 
 _RADICAL_TOL = mp.mpf("1e-70")
 NF_BASIS_NAMES = ["γ", "σ₀", "σ₁", "L₊", "L₋", "e⁻"]
@@ -81,7 +82,7 @@ def _repo_sha() -> str:
 
 def _proton_q0_mp() -> mp.mpf:
     """Read high-precision proton-pinned `q_0` (`>= 85` dps via `qou-values-cli` when built)."""
-    mp.dps = WORK_DPS
+    set_compute_dps(WORK_DPS)
     cargo_target = os.environ.get("CARGO_TARGET_DIR", "/tmp/qou-shared-cargo-target")
     for cand in (
         Path(cargo_target) / "release" / "qou-values-cli",
@@ -139,7 +140,7 @@ def toffoli_reverse_flip(q: Any) -> mp.mpf:
 
 def gram_matrix_canonical(q: Any) -> list[list[mp.mpf]]:
     """Exact $6 \\times 6$ convention-D Markov-Gram matrix `G_{ij} = tr_M(b_i b_j)` at `WORK_DPS`."""
-    mp.dps = WORK_DPS
+    set_compute_dps(WORK_DPS)
     qv = mp.mpf(q)
     raw = _pg_gram.gram_matrix_mp(q=qv, dps=WORK_DPS)
     return [[mp.mpf(x) for x in row] for row in raw]
@@ -192,7 +193,7 @@ def _serialize(obj: Any) -> Any:
 
 def _cone_threshold_qc() -> mp.mpf:
     """Compute the unique positive root `q_c` of `q^10 + q^6 - q^4 + q^2 - 1 = 0` via Newton at `WORK_DPS`."""
-    mp.dps = WORK_DPS
+    set_compute_dps(WORK_DPS)
     x = mp.mpf("0.894480292910614763779004984173")
     for _ in range(12):
         f_val = x**10 + x**6 - x**4 + x**2 - 1
@@ -202,7 +203,7 @@ def _cone_threshold_qc() -> mp.mpf:
 
 
 def main() -> int:
-    mp.dps = WORK_DPS
+    set_compute_dps(WORK_DPS)
     out_path = _HERE / "toffoli-lp-stability.witness.json"
 
     phi = (mp.mpf(1) + mp.sqrt(mp.mpf(5))) / mp.mpf(2)

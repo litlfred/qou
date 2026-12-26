@@ -184,6 +184,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "(S↔P column of prop:isotope-knot-equivalence row) The ref `IsotopeKnot.equivalence` is not declared in the sibling, so it resolves to the library file, which is a self-assuming class (`claim_reflexivity/symmetry/transitivity` fields returned). The sibling `.lean` has a genuine refl/symm/trans of `isIsotope` (Z and proton block equal) under other names, and the sidecar hashes that one. Narrative: `def:isotope-knot` requires N₁ ≠ N₂, so as defined the relation is irreflexive and the proof's reflexivity step contradicts the definition. The proof also says classes are \"parameterised by the neutron block\", but the class invariant is the proton block"
+      },
+      {
+        "field_hash": {
+          "md": "fc82f86585ca",
+          "ts": "90f71ffcfc30"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The relation is a kernel relation of the proton-block function, and the proof says exactly that.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

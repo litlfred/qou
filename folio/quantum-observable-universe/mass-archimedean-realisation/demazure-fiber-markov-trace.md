@@ -4,7 +4,7 @@ $$
   \pi_i f \;=\; \frac{x_i f - x_{i+1}\, s_i(f)}{x_i - x_{i+1}} .
 $$
 
-*This does not depend on the reduced word. Let $D_w(\lambda) = \pi_w(x^\lambda)$ be the Demazure character; it is the character of the Demazure module of $w$ in the irreducible $\mathrm{GL}_n$-module of highest weight $\lambda$ \cite{kashiwara1990-duke}. Define the Demazure-fiber functional via principal specialisation $x_i \mapsto q^{i-1}$:*
+*This does not depend on the reduced word. Let $D_w(\lambda) = \pi_w(x^\lambda)$ be the Demazure character. Define the Demazure-fiber functional via principal specialisation $x_i \mapsto q^{i-1}$:*
 
 $$
   \boxed{\;
@@ -22,4 +22,4 @@ $$
   T^{\mathrm{Dem}}(\lambda;\, w_0) \;=\; y_\lambda .
 $$
 
-*Its values at $w < w_0$, read as $q$-weighted shares of $V(\lambda)$, are described in [the Demazure-fiber share](#rem:demazure-fiber-share).*
+*Its values at $w < w_0$, read as $q$-weighted shares of the tableaux of shape $\lambda$, are described in [the Demazure-fiber share](#rem:demazure-fiber-share).*

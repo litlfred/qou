@@ -39,7 +39,7 @@ It is fixed, not fitted.  The concrete `(2,1)` matrix `S1` was built by hand in
 * `seminormalParam_add_neg` — `a(d) + a(-d) = q - q⁻¹`, i.e. the two diagonal entries of
   a size-`2` block are `a(d)` and `a(-d)`, matching `seminormalBlock`'s trace.  This is
   what makes the block *symmetric under exchanging the two tableaux of the orbit*.
-* `S1_eq_seminormalParam` — the anchor: `S1 q = seminormalBlock q (seminormalParam q (-2))`.
+* `S1_eq_seminormalParam` — the anchor: `S1 q q⁻¹ = seminormalBlock q q⁻¹ (seminormalParam q (-2))`.
 
 ## Scope
 

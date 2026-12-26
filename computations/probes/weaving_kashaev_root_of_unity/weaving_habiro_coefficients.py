@@ -34,7 +34,8 @@ from pathlib import Path
 import mpmath as mp
 import numpy as np
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(50, mp.mp.dps))
 HERE = Path(__file__).resolve().parent
 LIM = 2 ** 62
 CONV = (True, True, False, 1, 1, 1)

@@ -241,6 +241,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Lean `gravity_spectral_prefactor` is a tautology: `tailSpectralRatio U` is defined as `α/(8 m_e)`, and the theorem `α = m_e·8·tailSpectralRatio U` follows by `field_simp`. The limit expression for G_q and the identification α = m_e·8·Catalan are absent; the second is taken as hypothesis `h` in `tailSpectralRatio_eq_of_borromean`. Checked: 8G = 7.32772 = Vol(Borromean complement) (two regular ideal octahedra, 4G each) ✓. **prf contradicts the statement's own scope.** The statement uses G for Catalan's constant and says \"no comparison against a measured gravitational coupling is offered … relation to Newton's constant is open\". The prf then says \"α = m_e·8G by the Planck-unit convention\", and Corollaries 1–2 say \"the gravitational constant G is not an independent parameter\" and \"at q₀ the universal residue must reproduce the empirical Newton constant\". So the prf reads G as Newton's …"
+      },
+      {
+        "field_hash": {
+          "md": "50192325c9fb",
+          "ts": "66bb0202f7af"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The argument separates the unconditional definition of G_q from the conditional value, and marks the second as resting on the named conjecture.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

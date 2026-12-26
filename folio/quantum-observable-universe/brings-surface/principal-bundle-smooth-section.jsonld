@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-principal-bundle-smooth-section",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:principal-bundle-smooth-section",
+  "kind": "proposition",
+  "title": "A topologically trivial smooth principal bundle is smoothly trivial",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-principal-bundle-smooth-section"
+  ],
+  "tags": [
+    "principal-bundle",
+    "smoothing",
+    "lie-group",
+    "classical"
+  ],
+  "leanRef": "qou:PrincipalBundle.smooth_section_and_trivialisation",
+  "text": "principal-bundle-smooth-section.md",
+  "provenance": "authored"
+}

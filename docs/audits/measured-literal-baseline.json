@@ -1,0 +1,764 @@
+{
+  "schema": "qou-measured-literal-audit/v1",
+  "policy": "Class-A measured inputs (FLOW/MIX/SELECT) per file. Drain-only: a new file, a grown count or a rules/registry change needs --write --admit \"<reason>\".",
+  "rules_sha256": "51b060d403c73c27216f9c251e5c914a5611e8c73fa767660698124841023818",
+  "total_files": 216,
+  "totals": {
+    "EVADE": 1,
+    "FLOW": 373,
+    "MIX": 1059,
+    "SELECT": 2
+  },
+  "files": {
+    "computations/nuclear/alpha_bcs_30subshell.py": {
+      "MIX": 3
+    },
+    "computations/nuclear/alpha_spectrum_preformation_probe.py": {
+      "FLOW": 2,
+      "MIX": 3
+    },
+    "computations/nuclear/asymmetric_fission_sn132_pinning_and_fm258_probe.py": {
+      "MIX": 9
+    },
+    "computations/nuclear/bcs_alpha_preformation_probe.py": {
+      "FLOW": 2,
+      "MIX": 2
+    },
+    "computations/nuclear/blocked_quasiparticle_qbeta_probe.py": {
+      "FLOW": 2,
+      "MIX": 6
+    },
+    "computations/nuclear/boguta_bodmer_unified_rmf_probe.py": {
+      "FLOW": 11,
+      "MIX": 2
+    },
+    "computations/nuclear/buchdahl_kepler_spin_and_i_love_q_probe.py": {
+      "FLOW": 7,
+      "MIX": 2
+    },
+    "computations/nuclear/c2_qbeta_blocked_nilsson_orbital_probe.py": {
+      "FLOW": 2,
+      "MIX": 6
+    },
+    "computations/nuclear/c3_otsuka_tensor_monopole_heavy_probe.py": {
+      "FLOW": 2,
+      "MIX": 7
+    },
+    "computations/nuclear/canted_isovector_rmf_2548_binding_collapse_probe.py": {
+      "FLOW": 1,
+      "MIX": 3
+    },
+    "computations/nuclear/davies_nix_droplet_qalpha_slope_probe.py": {
+      "MIX": 4
+    },
+    "computations/nuclear/deuteron_triton_coupled_tensor_probe.py": {
+      "FLOW": 4,
+      "MIX": 13
+    },
+    "computations/nuclear/direct_urca_and_neutron_star_crust_core_probe.py": {
+      "FLOW": 2,
+      "MIX": 4
+    },
+    "computations/nuclear/dn2m_stage4_deformed_pairing_probe.py": {
+      "FLOW": 4,
+      "MIX": 6
+    },
+    "computations/nuclear/dn2m_stage6fifth_finite_size_coulomb_probe.py": {
+      "FLOW": 5,
+      "MIX": 7
+    },
+    "computations/nuclear/dn2m_stage6fourth_proton_l2_decomposition_probe.py": {
+      "FLOW": 3,
+      "MIX": 4
+    },
+    "computations/nuclear/dn2m_stage8_bin_d_table.py": {
+      "FLOW": 3,
+      "MIX": 4
+    },
+    "computations/nuclear/dn2m_stage8_species_d_scored_probe.py": {
+      "FLOW": 4,
+      "MIX": 6
+    },
+    "computations/nuclear/double_lambda_xi_hypernuclei_and_octet_ns_probe.py": {
+      "FLOW": 4,
+      "MIX": 2
+    },
+    "computations/nuclear/drip_lines_and_rprocess_waiting_points_probe.py": {
+      "FLOW": 1,
+      "MIX": 4
+    },
+    "computations/nuclear/fission_barriers_and_fissility_limit_probe.py": {
+      "FLOW": 1,
+      "MIX": 3
+    },
+    "computations/nuclear/fujita_miyazawa_3n_and_bbn_qvalues_probe.py": {
+      "FLOW": 3,
+      "MIX": 16
+    },
+    "computations/nuclear/gamow_teller_ikeda_and_solar_capture_probe.py": {
+      "MIX": 2
+    },
+    "computations/nuclear/giant_resonances_and_dipole_polarizability_probe.py": {
+      "FLOW": 1,
+      "MIX": 6
+    },
+    "computations/nuclear/giant_resonances_isgqr_ivgdr_and_trk_probe.py": {
+      "MIX": 6
+    },
+    "computations/nuclear/halo_borromean_nuclei_and_soft_e1_probe.py": {
+      "MIX": 4
+    },
+    "computations/nuclear/isgmr_breathing_mode_and_incompressibility_probe.py": {
+      "FLOW": 1,
+      "MIX": 6
+    },
+    "computations/nuclear/isobaric_analog_imme_nolen_schiffer_probe.py": {
+      "MIX": 1
+    },
+    "computations/nuclear/isobaric_qbeta_wigner_tfs_probe.py": {
+      "FLOW": 1,
+      "MIX": 8
+    },
+    "computations/nuclear/lambda_hypernuclei_and_hyperon_puzzle_probe.py": {
+      "FLOW": 4,
+      "MIX": 2
+    },
+    "computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py": {
+      "FLOW": 2,
+      "MIX": 6
+    },
+    "computations/nuclear/m1_scissors_mode_and_enders_sum_rule_probe.py": {
+      "FLOW": 2,
+      "MIX": 6
+    },
+    "computations/nuclear/n47_fcc_two_pion_and_touching_bag_probe.py": {
+      "MIX": 1
+    },
+    "computations/nuclear/n52_strutinsky_aref_sensitivity_and_elimination_probe.py": {
+      "MIX": 2
+    },
+    "computations/nuclear/neutron_skin_and_pygmy_dipole_resonance_probe.py": {
+      "FLOW": 3,
+      "MIX": 2
+    },
+    "computations/nuclear/neutron_star_f_mode_asteroseismology_and_fpeak_probe.py": {
+      "FLOW": 6,
+      "MIX": 9
+    },
+    "computations/nuclear/neutron_star_rmf_eos_tov_probe.py": {
+      "FLOW": 10,
+      "MIX": 3
+    },
+    "computations/nuclear/nilsson_oddodd_qbeta_and_translead_qalpha_probe.py": {
+      "MIX": 3
+    },
+    "computations/nuclear/ntable_tier2_n44_fcc_cluster_n47_f4_probe.py": {
+      "FLOW": 1,
+      "MIX": 3
+    },
+    "computations/nuclear/ntable_wave4_n43_d3_yukawa_dirac_spinorbit_probe.py": {
+      "MIX": 1
+    },
+    "computations/nuclear/ntable_wave4c_reeb_bond_d3_profile_n43_probe.py": {
+      "MIX": 1
+    },
+    "computations/nuclear/nuclear_pairing_odd_even_staggering_and_bcs_gap_probe.py": {
+      "MIX": 2
+    },
+    "computations/nuclear/nuclear_rotational_bands_and_bcs_cranking_probe.py": {
+      "FLOW": 2,
+      "MIX": 6
+    },
+    "computations/nuclear/nuclear_wave12_alpha_decay_wkb_gamow_probe.py": {
+      "FLOW": 6,
+      "MIX": 3
+    },
+    "computations/nuclear/nuclear_wave16_bohr_wheeler_fissility_probe.py": {
+      "FLOW": 4,
+      "MIX": 2
+    },
+    "computations/nuclear/nuclear_wave17_cluster_radioactivity_probe.py": {
+      "FLOW": 5,
+      "MIX": 11
+    },
+    "computations/nuclear/nuclear_wave18_proton_and_two_proton_radioactivity_probe.py": {
+      "FLOW": 1,
+      "MIX": 9
+    },
+    "computations/nuclear/nuclear_wave19_superallowed_fermi_beta_probe.py": {
+      "MIX": 5
+    },
+    "computations/nuclear/nuclear_wave20_mirror_beta_decays_probe.py": {
+      "MIX": 7
+    },
+    "computations/nuclear/otsuka_monopole_tensor_pf_probe.py": {
+      "MIX": 4
+    },
+    "computations/nuclear/qou_qhd1_rmf_alpha_masses.py": {
+      "FLOW": 1,
+      "MIX": 2
+    },
+    "computations/nuclear/rmf_magic_numbers_n43_probe.py": {
+      "FLOW": 1,
+      "MIX": 2
+    },
+    "computations/nuclear/shared_alpha_octupole_and_gm_spin_qbeta_probe.py": {
+      "FLOW": 1,
+      "MIX": 7
+    },
+    "computations/nuclear/she_alpha_chains_and_separation_probe.py": {
+      "FLOW": 5,
+      "MIX": 3
+    },
+    "computations/nuclear/simplicial_regime_topological_splice_probe.py": {
+      "FLOW": 1,
+      "MIX": 6
+    },
+    "computations/nuclear/surface_symmetry_skin_and_alpha_quartet_probe.py": {
+      "FLOW": 3,
+      "MIX": 6
+    },
+    "computations/nuclear/triton_axial_mec_and_zerofit_h2o_lvap_probe.py": {
+      "MIX": 11
+    },
+    "computations/nuclear/two_sided_blocked_qbeta_probe.py": {
+      "FLOW": 2,
+      "MIX": 6
+    },
+    "computations/nuclear/unified_2548_nuclide_topological_atlas_weld_probe.py": {
+      "FLOW": 3,
+      "MIX": 6
+    },
+    "computations/nuclear/unified_bstarstar_joint_probe.py": {
+      "MIX": 9
+    },
+    "computations/nuclear/wave2_cm_recoil_bohr_wheeler_2548_probe.py": {
+      "FLOW": 1,
+      "MIX": 3
+    },
+    "computations/nuclear/wave3_quadrupole_be2_rotational_probe.py": {
+      "FLOW": 1,
+      "MIX": 3
+    },
+    "computations/standard_model/abj_anomaly_wzw_two_photon_decays_probe.py": {
+      "MIX": 6
+    },
+    "computations/standard_model/apv_cesium_moller_and_weak_running_probe.py": {
+      "FLOW": 4,
+      "MIX": 7
+    },
+    "computations/standard_model/b_meson_sin2beta_and_unitarity_triangle_bridge_probe.py": {
+      "FLOW": 2
+    },
+    "computations/standard_model/b_mixing_and_rare_decay_fcnc_bridge_probe.py": {
+      "MIX": 5
+    },
+    "computations/standard_model/b_to_d_dstar_lfu_ratios_and_vub_vcb_probe.py": {
+      "FLOW": 8,
+      "MIX": 9
+    },
+    "computations/standard_model/baryon_magnetic_moments_and_coleman_glashow_bridge_probe.py": {
+      "FLOW": 1
+    },
+    "computations/standard_model/bbn_freezeout_deuterium_bottleneck_and_helium4_probe.py": {
+      "FLOW": 4
+    },
+    "computations/standard_model/bbn_primordial_helium_bridge_probe.py": {
+      "MIX": 12
+    },
+    "computations/standard_model/bec_fermi_gas_pauli_landau_and_lorenz_probe.py": {
+      "FLOW": 2,
+      "MIX": 1
+    },
+    "computations/standard_model/bjorken_polarized_and_gdh_spin_sum_rules_probe.py": {
+      "FLOW": 4,
+      "MIX": 6
+    },
+    "computations/standard_model/black_hole_thermo_qnm_and_n28_ringdown_bridge_probe.py": {
+      "MIX": 13
+    },
+    "computations/standard_model/blackbody_stefan_boltzmann_wien_and_cmb_probe.py": {
+      "MIX": 19
+    },
+    "computations/standard_model/bound_state_qed_positronium_lamb_bridge_probe.py": {
+      "FLOW": 1,
+      "MIX": 11
+    },
+    "computations/standard_model/cevns_and_solar_msw_resonance_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/chandrasekhar_limit_and_polytrope_stability_bridge_probe.py": {
+      "MIX": 8
+    },
+    "computations/standard_model/charm_d0_mixing_double_gim_and_uspin_cp_probe.py": {
+      "FLOW": 2,
+      "MIX": 3
+    },
+    "computations/standard_model/ckm_full_3gen_jarlskog_probe.py": {
+      "FLOW": 2
+    },
+    "computations/standard_model/ckm_row_unitarity_w_two_and_d_semileptonic_probe.py": {
+      "FLOW": 5,
+      "MIX": 2
+    },
+    "computations/standard_model/cosmology_relic_neutrino_and_recombination_bridge_probe.py": {
+      "FLOW": 2,
+      "MIX": 12
+    },
+    "computations/standard_model/coupled_qou_beyond_sm_predictive_probe.py": {
+      "FLOW": 3,
+      "MIX": 5
+    },
+    "computations/standard_model/decuplet_strong_decays_and_su3_cg_bridge_probe.py": {
+      "FLOW": 6,
+      "MIX": 4
+    },
+    "computations/standard_model/delta_omega_kstar_decays_bridge_probe.py": {
+      "FLOW": 3,
+      "MIX": 12
+    },
+    "computations/standard_model/dirac_large_numbers_eddington_and_dicke_probe.py": {
+      "MIX": 1
+    },
+    "computations/standard_model/dis_sum_rules_and_crewther_bridge_probe.py": {
+      "MIX": 1
+    },
+    "computations/standard_model/double_beta_phase_space_bridge_probe.py": {
+      "MIX": 4
+    },
+    "computations/standard_model/doubly_heavy_baryons_bc_tetraquarks_bridge_probe.py": {
+      "MIX": 10
+    },
+    "computations/standard_model/eddington_luminosity_and_stellar_mass_bounds_bridge_probe.py": {
+      "MIX": 8
+    },
+    "computations/standard_model/ee_mumu_gamma_z_interference_and_z_lineshape_probe.py": {
+      "MIX": 9
+    },
+    "computations/standard_model/electroweak_f1_f4_f5_custodial_bridge_probe.py": {
+      "FLOW": 5,
+      "MIX": 2
+    },
+    "computations/standard_model/electroweak_f6_f7_running_bridge_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/electroweak_precision_mw_and_zwidth_bridge_probe.py": {
+      "MIX": 14
+    },
+    "computations/standard_model/electroweak_sphaleron_and_baryogenesis_bridge_probe.py": {
+      "MIX": 4
+    },
+    "computations/standard_model/electroweak_unitarity_triangle_probe.py": {
+      "MIX": 2
+    },
+    "computations/standard_model/electroweak_vev_custodial_closure_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/euler_heisenberg_schwinger_and_klein_nishina_probe.py": {
+      "MIX": 1
+    },
+    "computations/standard_model/f11_premise_a_and_ye_bridge_probe.py": {
+      "MIX": 1
+    },
+    "computations/standard_model/f11_premise_b_bar_even_yukawa_probe.py": {
+      "MIX": 2
+    },
+    "computations/standard_model/f18_sm_completeness_and_neutral_knot_kernel_probe.py": {
+      "FLOW": 1,
+      "MIX": 4
+    },
+    "computations/standard_model/f1_f4_custodial_effective_action_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/f1_f4_f2_f6_custodial_and_sweedler_attack_probe.py": {
+      "MIX": 4
+    },
+    "computations/standard_model/f20_borromean_pion_cloud_and_recoil_bridge_probe.py": {
+      "SELECT": 1
+    },
+    "computations/standard_model/f26_gravitational_coupling_fefferman_bridge_probe.py": {
+      "MIX": 5
+    },
+    "computations/standard_model/f27_cosmic_epoch_separation_bridge_probe.py": {
+      "MIX": 12
+    },
+    "computations/standard_model/f2_f4_f6_twoloop_unification_and_portal_probe.py": {
+      "FLOW": 10,
+      "MIX": 2
+    },
+    "computations/standard_model/f2_f6_bring_ceiling_and_doublet_seesaw_probe.py": {
+      "MIX": 16
+    },
+    "computations/standard_model/f2_lr_rung_uniqueness_and_scale_id_probe.py": {
+      "FLOW": 4,
+      "MIX": 4
+    },
+    "computations/standard_model/f3_bring_doublet_mean_selection_probe.py": {
+      "FLOW": 1,
+      "MIX": 2
+    },
+    "computations/standard_model/f3_f6_n70_seesaw_mediator_probe.py": {
+      "FLOW": 1,
+      "MIX": 8
+    },
+    "computations/standard_model/f4_f1_higgs_quartic_effective_action_probe.py": {
+      "MIX": 4
+    },
+    "computations/standard_model/f6_f10_leptogenesis_and_mbb_bridge_probe.py": {
+      "EVADE": 1,
+      "MIX": 2
+    },
+    "computations/standard_model/f9_final_ribbon_bit_and_strong_cp_probe.py": {
+      "MIX": 1
+    },
+    "computations/standard_model/few_nucleon_pion_mec_and_f20_probe.py": {
+      "MIX": 8
+    },
+    "computations/standard_model/ftable_master_frontier_probe.py": {
+      "FLOW": 1
+    },
+    "computations/standard_model/gmor_condensate_gmo_octet_and_banks_casher_probe.py": {
+      "MIX": 4
+    },
+    "computations/standard_model/gr_lensing_einstein_ring_shapiro_and_mercury_probe.py": {
+      "MIX": 11
+    },
+    "computations/standard_model/gr_precision_pulsar_and_n28_bounds_bridge_probe.py": {
+      "MIX": 11
+    },
+    "computations/standard_model/gzk_cutoff_synchrotron_ic_and_hillas_probe.py": {
+      "MIX": 10
+    },
+    "computations/standard_model/hadron_octet_decuplet_spectrum_bridge_probe.py": {
+      "MIX": 1
+    },
+    "computations/standard_model/heavy_baryon_hqet_rlambdac_bridge_probe.py": {
+      "FLOW": 7,
+      "MIX": 6
+    },
+    "computations/standard_model/heavy_meson_leptonic_hqet_bridge_probe.py": {
+      "FLOW": 14,
+      "MIX": 5
+    },
+    "computations/standard_model/higgs_branching_ratios_and_loop_interference_probe.py": {
+      "MIX": 7
+    },
+    "computations/standard_model/higgs_quartic_plancherel_rg_probe.py": {
+      "FLOW": 7,
+      "MIX": 1
+    },
+    "computations/standard_model/hqe_b_and_c_hadron_lifetime_hierarchy_probe.py": {
+      "MIX": 12
+    },
+    "computations/standard_model/hydrogen_fine_structure_lamb_shift_and_21cm_hyperfine_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/hyperon_kl3_cabibbo_bridge_probe.py": {
+      "FLOW": 4
+    },
+    "computations/standard_model/inflation_starobinsky_higgs_and_bicep_keck_bridge_probe.py": {
+      "MIX": 7
+    },
+    "computations/standard_model/jeans_collapse_virial_and_spherical_tophat_probe.py": {
+      "MIX": 15
+    },
+    "computations/standard_model/kaon_decays_vector_meson_ksrf_probe.py": {
+      "MIX": 7
+    },
+    "computations/standard_model/kaon_epsprime_delta_i_half_and_vus_bridge_probe.py": {
+      "FLOW": 4,
+      "MIX": 6
+    },
+    "computations/standard_model/kl_mumu_unitarity_and_gim_fcnc_bridge_probe.py": {
+      "FLOW": 2,
+      "MIX": 5
+    },
+    "computations/standard_model/lee_quigg_thacker_unitarity_and_ee_ww_probe.py": {
+      "MIX": 4
+    },
+    "computations/standard_model/lepton_gminus2_and_top_width_bridge_probe.py": {
+      "MIX": 8
+    },
+    "computations/standard_model/leptonic_tau_mu_universality_and_lifetime_probe.py": {
+      "MIX": 6
+    },
+    "computations/standard_model/long_baseline_neutrino_cp_bridge_probe.py": {
+      "FLOW": 8,
+      "MIX": 8
+    },
+    "computations/standard_model/mucap_and_radiative_neutron_decay_bridge_probe.py": {
+      "FLOW": 2
+    },
+    "computations/standard_model/muon_lepton_radiative_bridge_probe.py": {
+      "FLOW": 2,
+      "MIX": 6
+    },
+    "computations/standard_model/muonium_positronium_hfs_and_hydrogen_1s2s_probe.py": {
+      "FLOW": 1,
+      "MIX": 4
+    },
+    "computations/standard_model/n12_partition_uniqueness_and_parity_probe.py": {
+      "FLOW": 1
+    },
+    "computations/standard_model/n20_f5_koszul_totality_and_weinberg_period_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/n26_electron_word_and_koide_phase_bridge_probe.py": {
+      "MIX": 1
+    },
+    "computations/standard_model/n28_4d_palatini_and_f26_instanton_probe.py": {
+      "FLOW": 1
+    },
+    "computations/standard_model/n28_full_bicovariant_exhaustion_palatini_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/n40_kaon_pion_gmor_and_proton_twelve_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/n5_koide_qed_running_scale_probe.py": {
+      "FLOW": 6,
+      "MIX": 7
+    },
+    "computations/standard_model/n5_n26_koide_equipartition_and_mass_direction_probe.py": {
+      "FLOW": 4,
+      "MIX": 3
+    },
+    "computations/standard_model/n64_bulk_gap_universality_and_thermal_hub_probe.py": {
+      "MIX": 2
+    },
+    "computations/standard_model/neutrino_msw_and_majorana_bridge_probe.py": {
+      "FLOW": 4,
+      "MIX": 5
+    },
+    "computations/standard_model/neutrino_scattering_cevns_and_ibd_bridge_probe.py": {
+      "FLOW": 1,
+      "MIX": 1
+    },
+    "computations/standard_model/neutron_beta_correlations_and_fierz_bridge_probe.py": {
+      "FLOW": 2,
+      "MIX": 2
+    },
+    "computations/standard_model/neutron_lifetime_pathway_a_closure_probe.py": {
+      "FLOW": 1
+    },
+    "computations/standard_model/ntable_tier1_n5_lepton_cutoff_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/ntable_tier2_n12_boson_swap_audit_probe.py": {
+      "MIX": 4
+    },
+    "computations/standard_model/ntable_tier2_n26_borromean_orientation_probe.py": {
+      "MIX": 1
+    },
+    "computations/standard_model/ntable_wave3_n5_n26_np_trace_mass_sign_lock_probe.py": {
+      "MIX": 8
+    },
+    "computations/standard_model/ntable_wave7_bring_n70_and_n47_variational_probe.py": {
+      "MIX": 7
+    },
+    "computations/standard_model/nucleon_cloudy_bag_radii_probe.py": {
+      "MIX": 5
+    },
+    "computations/standard_model/nucleon_polarizabilities_sigma_piN_gp_probe.py": {
+      "MIX": 20
+    },
+    "computations/standard_model/nucleon_two_body_pion_cloud_moments_probe.py": {
+      "MIX": 1
+    },
+    "computations/standard_model/peskin_takeuchi_stu_oblique_and_4th_gen_probe.py": {
+      "FLOW": 2,
+      "MIX": 4
+    },
+    "computations/standard_model/pion_anomaly_decays_scattering_probe.py": {
+      "MIX": 11
+    },
+    "computations/standard_model/pion_kaon_form_factors_and_amu_hvp_pipi_bridge_probe.py": {
+      "FLOW": 9,
+      "MIX": 2
+    },
+    "computations/standard_model/proton_decay_and_seesaw_scale_bridge_probe.py": {
+      "FLOW": 1,
+      "MIX": 3
+    },
+    "computations/standard_model/pseudoscalar_hlbl_and_muon_g2_bridge_probe.py": {
+      "FLOW": 1,
+      "MIX": 5
+    },
+    "computations/standard_model/pseudoscalar_leptonic_helicity_suppression_probe.py": {
+      "FLOW": 7,
+      "MIX": 13,
+      "SELECT": 1
+    },
+    "computations/standard_model/qcd_axion_mass_theta_potential_and_ksvz_dfsz_probe.py": {
+      "MIX": 11
+    },
+    "computations/standard_model/qcd_running_alpha_s_and_r_ratio_bridge_probe.py": {
+      "MIX": 8
+    },
+    "computations/standard_model/qou_hadronic_dispersion_and_analytical_sirlin_mw_probe.py": {
+      "MIX": 6
+    },
+    "computations/standard_model/qou_heavy_light_decay_constants_and_bag_factors_probe.py": {
+      "MIX": 9
+    },
+    "computations/standard_model/qou_inner_radiative_correction_delta_rv_probe.py": {
+      "FLOW": 3,
+      "MIX": 1
+    },
+    "computations/standard_model/qou_substrate_boundstate_qed_and_crossing_bridge_probe.py": {
+      "MIX": 6
+    },
+    "computations/standard_model/qou_substrate_chiral_anomaly_and_michel_bridge_probe.py": {
+      "FLOW": 2,
+      "MIX": 10
+    },
+    "computations/standard_model/qou_substrate_electroweak_continuum_bridge_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/qou_substrate_gr_inflation_cosmology_bridge_probe.py": {
+      "FLOW": 2
+    },
+    "computations/standard_model/qou_substrate_hadronic_qcd_continuum_bridge_probe.py": {
+      "FLOW": 1,
+      "MIX": 2
+    },
+    "computations/standard_model/qou_substrate_metrology_and_chiral_continuum_bridge_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/qou_substrate_multiscale_and_sz_continuum_bridge_probe.py": {
+      "MIX": 2
+    },
+    "computations/standard_model/qou_substrate_qcd_higgs_apv_continuum_bridge_probe.py": {
+      "MIX": 1
+    },
+    "computations/standard_model/qou_substrate_qcd_sumrules_and_axion_bridge_probe.py": {
+      "MIX": 2
+    },
+    "computations/standard_model/qou_substrate_rare_kaon_and_recombination_bridge_probe.py": {
+      "MIX": 1
+    },
+    "computations/standard_model/qou_substrate_stellar_freezeout_and_atomic_bridge_probe.py": {
+      "MIX": 2
+    },
+    "computations/standard_model/qou_substrate_thermo_and_qed_vacuum_bridge_probe.py": {
+      "MIX": 5
+    },
+    "computations/standard_model/quantum_metrology_and_alpha_recoil_bridge_probe.py": {
+      "MIX": 5
+    },
+    "computations/standard_model/quarkonium_radiative_leptonic_decays_bridge_probe.py": {
+      "FLOW": 8,
+      "MIX": 10
+    },
+    "computations/standard_model/quarkonium_spectroscopy_and_leptonic_width_bridge_probe.py": {
+      "FLOW": 2,
+      "MIX": 3
+    },
+    "computations/standard_model/radiative_pion_decay_and_michel_parameters_bridge_probe.py": {
+      "FLOW": 1,
+      "MIX": 1
+    },
+    "computations/standard_model/rare_bs_mumu_and_b_to_xs_gamma_fcnc_probe.py": {
+      "FLOW": 5,
+      "MIX": 6
+    },
+    "computations/standard_model/rare_kaon_golden_modes_and_grossman_nir_probe.py": {
+      "FLOW": 1,
+      "MIX": 2
+    },
+    "computations/standard_model/rare_kaon_kpinunu_and_bsgamma_bridge_probe.py": {
+      "MIX": 5
+    },
+    "computations/standard_model/running_qed_alpha_mz_and_leptonic_vp_probe.py": {
+      "FLOW": 4
+    },
+    "computations/standard_model/saha_recombination_peebles_and_silk_damping_probe.py": {
+      "FLOW": 3,
+      "MIX": 5
+    },
+    "computations/standard_model/sin2_thetaw_kappa_hat_dgg.py": {
+      "FLOW": 1,
+      "MIX": 1
+    },
+    "computations/standard_model/sirlin_delta_r_veltman_top_screening_and_mw_probe.py": {
+      "FLOW": 3,
+      "MIX": 6
+    },
+    "computations/standard_model/sm_row36_thetabar_n47_probe.py": {
+      "MIX": 2
+    },
+    "computations/standard_model/stellar_fusion_gamow_peak_and_hoyle_bridge_probe.py": {
+      "FLOW": 2,
+      "MIX": 3
+    },
+    "computations/standard_model/strong_coupling_upward_rg_probe.py": {
+      "FLOW": 3
+    },
+    "computations/standard_model/strong_cp_and_eta_prime_anomaly_bridge_probe.py": {
+      "MIX": 4
+    },
+    "computations/standard_model/strong_cp_su3_audit.py": {
+      "FLOW": 6,
+      "MIX": 9
+    },
+    "computations/standard_model/sunyaev_zeldovich_and_cmb_distortions_probe.py": {
+      "MIX": 15
+    },
+    "computations/standard_model/superallowed_ft_and_solar_pp_bridge_probe.py": {
+      "FLOW": 12,
+      "MIX": 2
+    },
+    "computations/standard_model/thermal_freeze_out_and_strong_cp_cosmology_bridge_probe.py": {
+      "FLOW": 6,
+      "MIX": 9
+    },
+    "computations/standard_model/top_helicity_and_w_boson_decays_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/top_width_goldstone_equivalence_and_no_toponium_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/topdown_symbolic_proton_mass_ratio_probe.py": {
+      "MIX": 5
+    },
+    "computations/standard_model/tritium_and_mirror_beta_gt_bridge_probe.py": {
+      "FLOW": 3,
+      "MIX": 2
+    },
+    "computations/standard_model/vacuum_aether_ew_eightfold_higgs_gj_probe.py": {
+      "MIX": 1
+    },
+    "computations/standard_model/vector_meson_leptonic_radiative_and_ksrf_probe.py": {
+      "FLOW": 2,
+      "MIX": 7
+    },
+    "computations/standard_model/weak_running_and_tau_lifetime_bridge_probe.py": {
+      "FLOW": 3,
+      "MIX": 5
+    },
+    "computations/standard_model/weinberg_sum_rules_and_dgmly_pion_splitting_probe.py": {
+      "FLOW": 2,
+      "MIX": 7
+    },
+    "computations/standard_model/weinberg_table37c_rg_and_321_audit_probe.py": {
+      "MIX": 5
+    },
+    "computations/standard_model/weinberg_two_stage_chiral_threshold_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/witten_veneziano_u1a_and_topological_susceptibility_probe.py": {
+      "MIX": 3
+    },
+    "computations/standard_model/ye_lr_twoloop_and_yb_yt_origin_probe.py": {
+      "FLOW": 2,
+      "MIX": 6
+    },
+    "computations/standard_model/ye_tau_patisalam_closure_probe.py": {
+      "FLOW": 2,
+      "MIX": 5
+    },
+    "computations/standard_model/zpole_asymmetries_sin2theta_eff_probe.py": {
+      "MIX": 1
+    }
+  }
+}

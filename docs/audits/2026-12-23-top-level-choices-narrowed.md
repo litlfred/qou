@@ -49,13 +49,19 @@ Owner card tap 13:52:22Z 2026-12-23, option "Proofs, wording and N70". No row is
 - N70: Braden and Northover, arXiv:1206.6004 (Bring's curve; no torus-knot residues found there).
 - N18, N20, N28, N34, N43: no source was found that states the results in this form.
 
+## Placement on 2026-12-26
+
+The table of named choices was rewritten between 24 and 26 December. The sentences of this audit were added to the current rows and nothing written since was removed. N20, N43 and N69 stay reopened, the counts are those of main, and N70 is left as it stands there: its row was rewritten after the tap that made it a definition.
+
 ## N18 for energies read from the trace (added 2026-12-24)
+
+Scope: the independence concerns the definitions of a quantum universe, a quantum observable universe and a flavoured one. The named choices, calibrations and rulings count as given. N18 is one of them, and it supplies additivity and the logarithm.
 
 Owner card tap 08:08:15Z 2026-12-24, option "Add theorem and narrow N18". Lean: `QOU/PreTranscription/T2TraceEnergyRule.lean`, block `thm:trace-energy-rule`, over any commutative ring; the clause on copies of one particle is stated in the paper over a domain, and `no_additive_rule` has it with regular elements instead.
 
 | Condition on the energy | What it leaves | Lean |
 |---|---|---|
-| none beyond the axioms | every polynomial in the mass | `rule_is_polynomial`, `two_rules` |
+| none beyond the three definitions | every polynomial in the mass | `rule_is_polynomial`, `two_rules` |
 | additive on copies of one particle | zero | `no_additive_rule`, `no_additive_rule_electron` |
 | additive, using the logarithmic derivative | `c v`, one free `c` | `first_order_additive_rule` |
 | logarithm against logarithmic derivative | never proportional for a mass other than 1 | `log_ne_logDeriv` |

@@ -85,7 +85,7 @@ class WignerAxiom (k : Type*) [CommRing k]
   /-- (W2b) and it is not zero — the base curve is not a torus. -/
   euler_ne_zero : euler ≠ 0
 
-variable {k : Type*} [Field k]
+variable {k : Type*} [CommRing k]
   {Obs : Type*} [AddCommGroup Obs] [Module k Obs]
   {H : Type*} [AddCommGroup H] [Module k H]
   (realise : Obs →ₗ[k] H) (euler : H)
@@ -100,6 +100,16 @@ theorem WignerAxiom.exists_generator [WignerAxiom k Obs H realise euler] :
   rintro rfl
   rw [map_zero] at hw
   exact WignerAxiom.euler_ne_zero (realise := realise) (euler := euler) hw.symm
+
+section Field
+
+/-! Below, "every class is a multiple of any nonzero one" needs a field: over `k = ℤ` with
+`Obs = ℤ` the class `1` is not a multiple of `2`. -/
+
+variable {k : Type*} [Field k]
+  {Obs : Type*} [AddCommGroup Obs] [Module k Obs]
+  {H : Type*} [AddCommGroup H] [Module k H]
+  (realise : Obs →ₗ[k] H) (euler : H)
 
 /-- Under (W1) every obstruction class is a scalar multiple of any non-zero one:
 the obstruction is "a single scalar". -/
@@ -121,5 +131,7 @@ theorem WignerAxiom.pairing_of_generator [WignerAxiom k Obs H realise euler]
   refine ⟨w, hw0, by rw [hw, hχ], fun v => ?_⟩
   obtain ⟨c, hc⟩ := WignerAxiom.eq_smul_of_ne_zero realise euler hw0 v
   exact ⟨c, by rw [← hc, map_smul, map_smul, smul_eq_mul, hw, hχ]⟩
+
+end Field
 
 end QOU.AlgebraicSubstrate

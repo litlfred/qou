@@ -5,10 +5,15 @@ export default proposition({
   renamedFrom: ["conj:quantum-weyl-colour-swap-is-lusztig"],
   title: "The explicit colour swap is Lusztig's quantum Weyl element",
   proofs: ["prf:quantum-weyl-colour-swap-is-lusztig"],
-  lean: { ref: "qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig" },
+  lean: { ref: "qou:QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_is_lusztig" },
   uses: ["prop:quantum-weyl-colour-swap"],
   cites: ["lusztig1993"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "The two steps that were argued only in words are now proved: the integral divided powers are the unique solutions of [a]_v!·D = E^a over ℤ[v, v⁻¹] and specialise uniquely to every unit q of every commutative ring, and Lusztig's sum is taken over all a, b, c, the terms of index at least 4 vanishing. The formula on V itself is proved too. Lean: `Tw_is_lusztig`, `swap_eq_sum` in BraidKnotOctonion/QuantumWeylLusztigDividedPowers.lean. Axioms: propext, Classical.choice, Quot.sound.",
+    },
     {
       kind: "status",
       date: "2026-12-15",

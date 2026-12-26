@@ -65,32 +65,36 @@ label; the `Complex.cosh` forms are in
 
 section GmModerator
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Bar-even part of `x ∈ G_m`: `(x + x⁻¹)/2`, the cosh channel. -/
-def barEvenPart (x : K) : K := (x + x⁻¹) / 2
+noncomputable def barEvenPart (x : K) : K := (x + Ring.inverse x) * Ring.inverse 2
 
 /-- Bar-odd part of `x ∈ G_m`: `(x − x⁻¹)/2`, the sinh channel. -/
-def barOddPart (x : K) : K := (x - x⁻¹) / 2
+noncomputable def barOddPart (x : K) : K := (x - Ring.inverse x) * Ring.inverse 2
+
+/-- If `ζ² = -1` then `ζ⁻¹ = -ζ`. -/
+theorem inverse_of_sq_eq_neg_one {ζ : K} (hζ : ζ ^ 2 = -1) : Ring.inverse ζ = -ζ := by
+  have h : ζ * -ζ = 1 := by linear_combination -hζ
+  rw [← one_mul (Ring.inverse ζ), eq_comm,
+    Ring.eq_mul_inverse_iff_mul_eq _ _ _ (isUnit_of_mul_eq_one _ _ h), mul_comm, h]
 
 /-- **`Re 𝔙 ↦ i·Im-channel`, on `G_m`.**  Multiplying by `ζ` with `ζ² = −1`
 sends the bar-even part to `ζ ×` the bar-odd part. -/
 theorem barEvenPart_zeta4_mul {ζ x : K} (hζ : ζ ^ 2 = -1) :
     barEvenPart (ζ * x) = ζ * barOddPart x := by
-  have hinv : ζ⁻¹ = -ζ :=
-    inv_eq_of_mul_eq_one_right (by linear_combination -hζ)
+  have hinv := inverse_of_sq_eq_neg_one hζ
   unfold barEvenPart barOddPart
-  rw [mul_inv, hinv]
+  rw [Ring.mul_inverse_rev, hinv]
   ring
 
 /-- **`Im 𝔙 ↦ i·Re-channel`, on `G_m`.**  The same multiplication sends the
 bar-odd part to `ζ ×` the bar-even part. -/
 theorem barOddPart_zeta4_mul {ζ x : K} (hζ : ζ ^ 2 = -1) :
     barOddPart (ζ * x) = ζ * barEvenPart x := by
-  have hinv : ζ⁻¹ = -ζ :=
-    inv_eq_of_mul_eq_one_right (by linear_combination -hζ)
+  have hinv := inverse_of_sq_eq_neg_one hζ
   unfold barEvenPart barOddPart
-  rw [mul_inv, hinv]
+  rw [Ring.mul_inverse_rev, hinv]
   ring
 
 end GmModerator

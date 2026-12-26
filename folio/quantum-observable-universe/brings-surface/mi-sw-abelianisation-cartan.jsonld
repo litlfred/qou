@@ -29,7 +29,7 @@
     "exceptional-divisor",
     "spectral-curve"
   ],
-  "leanRef": "qou:QOU.ArchimedeanUniverse.CartanSplit.mi_sw_cartan_weight_split",
+  "leanRef": "qou:SU2Sphere.connection_split",
   "text": "mi-sw-abelianisation-cartan.md",
   "leanSource": "mi-sw-abelianisation-cartan.lean",
   "provenance": "authored"

@@ -59,7 +59,7 @@ except Exception:
 
 try:
     from q_parameter import q_at
-    Q0 = str(q_at())
+    Q0 = mp.nstr(q_at(85), 85) if HAVE_MP else str(q_at(85))
 except Exception as _exc:  # pragma: no cover - fail loudly, never substitute
         # Was: Q0 = 1.1099780333553254 — a value that is NEITHER pin, sitting
         # 506 ppb from muon and 495 ppb from proton, i.e. ~44x the ~11.5 ppb

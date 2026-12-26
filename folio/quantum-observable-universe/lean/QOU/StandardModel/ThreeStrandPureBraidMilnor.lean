@@ -15,9 +15,9 @@ linking number zero. Audit: `docs/audits/2026-12-07-n-table-held-reductions.md` 
 
 * **Artin representation.** `σᵢ` acts on the free group `F₃ = ⟨x₀, x₁, x₂⟩` by
   `xᵢ ↦ xᵢ xᵢ₊₁ xᵢ⁻¹`, `xᵢ₊₁ ↦ xᵢ`, and `σᵢ⁻¹` by `xᵢ ↦ xᵢ₊₁`, `xᵢ₊₁ ↦ xᵢ₊₁⁻¹ xᵢ xᵢ₊₁`
-  (`act`, with exact free reduction `red`). The representation is faithful (Artin 1925;
-  Birman 1974, ch. 1, Artin's theorem), so a word that fixes every `xⱼ` is the identity braid, whose closure is
-  the three-component unlink (split).
+  (`act`, with exact free reduction `red`). The representation is faithful (Artin's
+  theorem, proved as `artinRep_injective`), so a word that fixes every `xⱼ` is the identity braid
+  (`BraidWordEquality.isTrivial_iff`), whose closure is the three-component unlink (split).
 * **Longitudes.** For a pure braid, `β(xⱼ) = λⱼ xⱼ λⱼ⁻¹`. The reduced form of a conjugate of `xⱼ`
   is `λ xⱼ λ⁻¹` with `xⱼ` in the middle, so `longitude` reads `λⱼ` off the reduced word, and returns
   `none` exactly when `xⱼ` is not sent to a conjugate of itself (the braid is not pure).

@@ -1,227 +1,257 @@
 import MathlibExt.Sl2Classification
+import MathlibExt.WeightProjections
+import Mathlib.Algebra.Group.ForwardDiff
+import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.Eigenspace.Basic
+import Mathlib.Data.Int.Interval
 
 /-!
-# The weight decomposition of a finite-dimensional `𝔰𝔩₂`-module
+# The weight decomposition of an `𝔰𝔩₂`-module over a commutative ring
 
-Let `K` be a field of characteristic zero. On every finite-dimensional `𝔰𝔩₂`-module over `K`, the operator `h` is
-diagonalisable and its eigenvalues are integers (`iSup_weight_eq_top`). `K` need not be algebraically closed.
+Let `K` be a commutative ring that contains `ℚ`, and let `e, f, h` be elements of a `K`-algebra with `[e, f] = h`,
+`[h, e] = 2e`, `[h, f] = −2f`.
 
-*Proof.* Let `S` be the sum of the eigenspaces of `h` for integers. It is stable, so if `S ≠ W` the quotient `W/S` has a
-highest-weight vector of some weight `N ∈ ℕ` (`exists_highest_weight`). Lift it to `u ∉ S`. Then `e u ∈ S`, and after a
-correction in `S`, `s = (h − N) u` has weight `N`. It follows that `e u` has weight `N + 2` and `e s = 0`. A polynomial in
-the Casimir kills `e u` and multiplies `s` by a scalar `c ≠ 0`, because the Casimir separates the weight `N` from the
-weights `N + 2, N + 4, …` (`exists_killer`). It carries `u` to a vector `x` with `e x = 0` and `(h − N) x = c s`. Now
-`0 = e^M f^M x = M! ∏_{i<M} (h − i) x` for large `M`, and this forces `c s = 0` (`eq_zero_of_hPoly`). So `u` is an
-eigenvector of `h`, and `u ∈ S`: a contradiction. ∎
+* `aeval_nod_eq_zero`: if `e^N = 0 = f^N`, then `∏_{|w| ≤ N} (h − w) = 0`. So `h` is diagonalisable with integer
+  eigenvalues. No module, and no finiteness, is involved.
+* `isNilpotent_of_monic`: if `h` is a root of a monic polynomial, then `e` is nilpotent.
+* `Rep.iSup_weight_eq_top`: on every finitely generated `K`-module with an `𝔰𝔩₂`-action, `h` is diagonalisable with
+  integer eigenvalues. For a field this is the classical theorem.
+
+*Proof.* Put `C = 4ef + (h − 1)² = 4fe + (h + 1)²`. It commutes with `e, f, h`, and by induction
+`4^N e^N f^N = ∏_{j<N} (C − (h − 1 − 2j)²)` and `4^N f^N e^N = ∏_{i<N} (C − (h + 1 + 2i)²)`. So both products are `0`. This is
+now a statement on two elements `C, h` of a commutative ring `S` in which the positive integers are units. Let `P = ∏ (h − w)`. If `P ≠ 0`, take a maximal
+ideal `𝔪` that contains the annihilator of `P`. It contains a factor `A_j = C − (h − 1 − 2j)²` and a factor
+`B_i = C − (h + 1 + 2i)²`. Since `A_j − B_i = 4 (i + j + 1)(h − (j − i))`, we have `h ≡ j − i`. A second factor `A_{j'}` in
+`𝔪` would give `h ≡ 1 + j + j'`, so `1 + j' + i ∈ 𝔪`, which is impossible, as this is a unit. The same holds for the
+`B`'s. So there are `s, t ∉ 𝔪` with `s A_j = 0 = t B_i`. Then `s t (h − (j − i)) = 0`, so `s t` annihilates `P` and is in
+`𝔪`: a contradiction.
+
+For the nilpotency, let `g = h/2` be a root of the monic polynomial `p` of degree `n`. From `g e = e (g + 1)` we get
+`e^j p(g + j) = p(g) e^j = 0`, so `e^n p(g + j) = 0` for `j ≤ n`. The `n`-th difference of `p` is `n!`, so `n! e^n = 0`. ∎
+
+`ℚ ⊆ K` is needed: over `𝔽_p` the operator `h` has the `p` eigenvalues of `ℤ/p` only, and it need not be diagonalisable.
 
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Thm V.4.4, V.4.6.
 -/
 
 set_option autoImplicit false
 
+open Polynomial
+
 namespace Sl2Mod
+
+/-- **The commutative algebra of the weights.** -/
+theorem prod_sub_eq_zero {S : Type*} [CommRing S] (hu : ∀ n : ℕ, IsUnit ((n + 1 : ℕ) : S)) {C h : S} {N : ℕ}
+    (hA : ∏ j ∈ Finset.range N, (C - (h - 1 - 2 * (j : S)) ^ 2) = 0) (hB : ∏ i ∈ Finset.range N, (C - (h + 1 + 2 * (i : S)) ^ 2) = 0) :
+    ∏ w ∈ Finset.Icc (-(N : ℤ)) N, (h - (w : S)) = 0 := by
+  by_contra hP
+  set P := ∏ w ∈ Finset.Icc (-(N : ℤ)) N, (h - (w : S)) with hPd
+  have hne : Ideal.span {P} ≠ ⊥ := fun h => hP (Ideal.span_singleton_eq_bot.1 h)
+  have h1 : (Submodule.annihilator (Ideal.span {P})) ≠ ⊤ := fun h => hne (Submodule.annihilator_eq_top_iff.1 h)
+  obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal _ h1
+  have hpr := hm.isPrime
+  have unit : ∀ n : ℕ, ((n + 1 : ℕ) : S) ∉ m := fun n hn => hpr.ne_top (Ideal.eq_top_of_isUnit_mem _ hn (hu n))
+  have cancel : ∀ (n : ℕ) (x : S), ((n + 1 : ℕ) : S) * x ∈ m → x ∈ m := fun n x hx => (hpr.mem_or_mem hx).resolve_left (unit n)
+  obtain ⟨j, hj, hAj⟩ := (hpr.prod_mem_iff).1 (hA ▸ m.zero_mem)
+  obtain ⟨i, hi, hBi⟩ := (hpr.prod_mem_iff).1 (hB ▸ m.zero_mem)
+  have hij : h - ((j : S) - i) ∈ m := cancel 3 _ (cancel (i + j) _ (by
+    have := m.sub_mem hAj hBi
+    convert this using 1; push_cast; ring))
+  have hs : ∏ a ∈ (Finset.range N).erase j, (C - (h - 1 - 2 * (a : S)) ^ 2) ∉ m := fun hc => by
+    obtain ⟨a, ha, haA⟩ := (hpr.prod_mem_iff).1 hc
+    have hd := m.sub_mem haA hAj
+    have h3 : ((j : S) - a) * (h - 1 - j - a) ∈ m := cancel 3 _ (by convert m.neg_mem hd using 1; push_cast; ring)
+    rcases hpr.mem_or_mem h3 with h4 | h4
+    · rcases lt_or_gt_of_ne (Finset.ne_of_mem_erase ha) with h5 | h5
+      · obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_lt h5
+        exact unit c (by convert h4 using 1; push_cast; ring)
+      · obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_lt h5
+        exact unit c (by convert m.neg_mem h4 using 1; push_cast; ring)
+    · exact unit (a + i) (by convert m.sub_mem hij h4 using 1; push_cast; ring)
+  have ht : ∏ a ∈ (Finset.range N).erase i, (C - (h + 1 + 2 * (a : S)) ^ 2) ∉ m := fun hc => by
+    obtain ⟨a, ha, haA⟩ := (hpr.prod_mem_iff).1 hc
+    have hd := m.sub_mem haA hBi
+    have h3 : ((i : S) - a) * (h + 1 + i + a) ∈ m := cancel 3 _ (by convert hd using 1; push_cast; ring)
+    rcases hpr.mem_or_mem h3 with h4 | h4
+    · rcases lt_or_gt_of_ne (Finset.ne_of_mem_erase ha) with h5 | h5
+      · obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_lt h5
+        exact unit c (by convert h4 using 1; push_cast; ring)
+      · obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_lt h5
+        exact unit c (by convert m.neg_mem h4 using 1; push_cast; ring)
+    · exact unit (a + j) (by convert m.sub_mem h4 hij using 1; push_cast; ring)
+  set s := ∏ a ∈ (Finset.range N).erase j, (C - (h - 1 - 2 * (a : S)) ^ 2)
+  set t := ∏ a ∈ (Finset.range N).erase i, (C - (h + 1 + 2 * (a : S)) ^ 2)
+  have hsA : (C - (h - 1 - 2 * (j : S)) ^ 2) * s = 0 := (Finset.mul_prod_erase _ _ hj).trans hA
+  have htB : (C - (h + 1 + 2 * (i : S)) ^ 2) * t = 0 := (Finset.mul_prod_erase _ _ hi).trans hB
+  have hst : ((3 + 1 : ℕ) : S) * ((i + j + 1 : ℕ) : S) * (s * t) * (h - ((j : S) - i)) = 0 := by
+    push_cast; linear_combination t * hsA - s * htB
+  have hdvd : h - ((j : S) - i) ∣ P := by
+    have := Finset.dvd_prod_of_mem (fun w : ℤ => h - (w : S)) (a := (j : ℤ) - i) (s := Finset.Icc (-(N : ℤ)) N) (by
+      rw [Finset.mem_range] at hi hj; rw [Finset.mem_Icc]; omega)
+    simpa using this
+  have h5 : ((3 + 1 : ℕ) : S) * ((i + j + 1 : ℕ) : S) * (s * t) ∈ m := hle (by
+    refine (Submodule.mem_annihilator_span_singleton P _).2 ?_
+    obtain ⟨c, hc⟩ := hdvd
+    rw [smul_eq_mul, hc, ← mul_assoc, hst, zero_mul])
+  rw [mul_assoc] at h5
+  exact (hpr.mem_or_mem (cancel _ _ (cancel _ _ h5))).elim hs ht
+
+section Algebra
+
+variable {K 𝓔 : Type*} [CommRing K] [Ring 𝓔] [Algebra K 𝓔] {e f h : 𝓔}
+
+/-- `4^k x^k y^k = ∏_{j<k} (C − (h − 2j)²)`, if `4xy = C − h²`, if `C` commutes with `y`, and `h y = y (h − 2)`. -/
+theorem map_prod_eq {S : Type*} [CommRing S] (v : S →+* 𝓔) {C h : S} {x y : 𝓔} (hx : v (C - h ^ 2) = 4 • (x * y))
+    (hC : SemiconjBy y (v C) (v C)) (hh : SemiconjBy y (v (h - 2)) (v h)) (k : ℕ) :
+    v (∏ j ∈ Finset.range k, (C - (h - 2 * (j : S)) ^ 2)) = 4 ^ k • (x ^ k * y ^ k) := by
+  have h1 : ∀ k : ℕ, SemiconjBy (y ^ k) (v (h - 2 * (k : S))) (v h) := fun k => by
+    induction k with
+    | zero => simp [SemiconjBy]
+    | succ k ih =>
+      rw [pow_succ']
+      refine SemiconjBy.mul_left hh ?_
+      have h2 : SemiconjBy (y ^ k) (v 2) (v 2) := by rw [map_ofNat]; exact Commute.ofNat_right _ 2
+      have := ih.sub_right h2
+      rw [← map_sub, ← map_sub] at this
+      convert this using 2; push_cast; ring
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have h3 : SemiconjBy (y ^ k) (v (C - (h - 2 * (k : S)) ^ 2)) (v (C - h ^ 2)) := by
+      rw [map_sub, map_sub, map_pow, map_pow]
+      exact SemiconjBy.sub_right (Commute.pow_left (a := y) (b := v C) hC k) ((h1 k).pow_right 2)
+    rw [Finset.prod_range_succ, map_mul, ih, smul_mul_assoc, mul_assoc, h3.eq, hx, smul_mul_assoc, mul_smul_comm, smul_smul, ← pow_succ,
+      pow_succ x, pow_succ' y, mul_assoc (x ^ k), mul_assoc x]
+
+/-- **`h` is diagonalisable with integer eigenvalues** as soon as `e` and `f` are nilpotent. -/
+theorem aeval_nod_eq_zero (hu : ∀ n : ℕ, IsUnit ((n + 1 : ℕ) : K)) (ef : e * f - f * e = h) (he : SemiconjBy e (h + 2) h) (hf : SemiconjBy f (h - 2) h)
+    {N : ℕ} (heN : e ^ N = 0) (hfN : f ^ N = 0) : aeval h (WeightProjections.nod K (Finset.Icc (-(N : ℤ)) N)) = 0 := by
+  let C := 4 • (e * f) + (h - 1) ^ 2
+  have hC : C = 4 • (f * e) + (h + 1) ^ 2 := by
+    change 4 • (e * f) + (h - 1) ^ 2 = _
+    rw [show e * f = f * e + h by rw [← ef]; abel]; noncomm_ring
+  have one : ∀ x : 𝓔, SemiconjBy x 1 1 := fun x => SemiconjBy.one_right x
+  have he1 : SemiconjBy e (h + 1) (h - 1) := by
+    have := he.sub_right (one e); rwa [add_sub_assoc, show (2 : 𝓔) - 1 = 1 by norm_num] at this
+  have hf1 : SemiconjBy f (h - 1) (h + 1) := by
+    have := hf.add_right (one f); rwa [sub_add, show (2 : 𝓔) - 1 = 1 by norm_num] at this
+  have hCe : SemiconjBy e C C := by
+    have h1 : SemiconjBy e (4 • (f * e)) (4 • (e * f)) := by
+      change e * _ = _ * e; rw [mul_smul_comm, smul_mul_assoc, mul_assoc]
+    have := h1.add_right (he1.pow_right 2)
+    rwa [← hC] at this
+  have hCf : SemiconjBy f C C := by
+    have h1 : SemiconjBy f (4 • (e * f)) (4 • (f * e)) := by
+      change f * _ = _ * f; rw [mul_smul_comm, smul_mul_assoc, mul_assoc]
+    have := h1.add_right (hf1.pow_right 2)
+    rwa [← hC] at this
+  have hCh : C * h = h * C := by
+    rw [← ef, mul_sub, sub_mul, ← mul_assoc, ← mul_assoc, ← hCe.eq, ← hCf.eq, mul_assoc e, mul_assoc f, ← hCf.eq, ← hCe.eq, ← mul_assoc, ← mul_assoc]
+  letI : CommRing (Algebra.adjoin K {C, h}) := Algebra.adjoinCommRingOfComm K (by
+    rintro a (rfl | rfl) b (rfl | rfl) <;> first | rfl | exact hCh | exact hCh.symm)
+  let v : Algebra.adjoin K {C, h} →+* 𝓔 := (Algebra.adjoin K {C, h}).val.toRingHom
+  let c : Algebra.adjoin K {C, h} := ⟨C, Algebra.subset_adjoin (Or.inl rfl)⟩
+  let t : Algebra.adjoin K {C, h} := ⟨h, Algebra.subset_adjoin (Or.inr rfl)⟩
+  have hv : Function.Injective v := Subtype.val_injective
+  have hc : v c = C := rfl
+  have ht : v t = h := rfl
+  have hA := map_prod_eq v (C := c) (h := t - 1) (x := e) (y := f) (by
+    rw [map_sub, map_pow, map_sub, map_one, hc, ht]; exact add_sub_cancel_right _ _) hCf (by
+    have := hf.sub_right (one f)
+    rw [map_sub, map_sub, map_one, map_ofNat, ht]; convert this using 1; noncomm_ring) N
+  have hB := map_prod_eq v (C := c) (h := -(t + 1)) (x := f) (y := e) (by
+    rw [map_sub, map_pow, map_neg, map_add, map_one, hc, ht, neg_sq, hC]; exact add_sub_cancel_right _ _) hCe (by
+    have := (he.add_right (one e)).neg_right
+    rw [map_sub, map_neg, map_add, map_one, map_ofNat, ht]; convert this using 1; noncomm_ring) N
+  rw [hfN, mul_zero, smul_zero] at hA
+  rw [heN, mul_zero, smul_zero] at hB
+  have hP := prod_sub_eq_zero (C := c) (h := t) (N := N) (fun n => by simpa using (hu n).map (algebraMap K (Algebra.adjoin K {C, h})))
+    (hv (hA.trans (map_zero v).symm)) (by
+      refine Eq.trans (Finset.prod_congr rfl fun i _ => ?_) (hv (hB.trans (map_zero v).symm))
+      ring)
+  have h2 : aeval t (WeightProjections.nod K (Finset.Icc (-(N : ℤ)) N)) = 0 := by
+    refine Eq.trans ?_ hP
+    rw [WeightProjections.nod, map_prod]
+    refine Finset.prod_congr rfl fun w _ => ?_
+    rw [map_sub, aeval_X, aeval_C, map_intCast]
+  exact (Polynomial.aeval_algHom_apply (Algebra.adjoin K {C, h}).val t _).trans ((congrArg v h2).trans (map_zero v))
+
+/-- If `g e = e (g + 1)` and `g` is a root of a monic polynomial of degree `n` with `n!` a unit, then `eⁿ = 0`. -/
+theorem pow_eq_zero_of_monic {g : 𝓔} (he : SemiconjBy e (g + 1) g) {p : K[X]} (hp : p.Monic) (h0 : aeval g p = 0)
+    (hu : IsUnit (p.natDegree.factorial : K)) : e ^ p.natDegree = 0 := by
+  have h1 : ∀ j : ℕ, SemiconjBy (e ^ j) (g + j) g := fun j => by
+    induction j with
+    | zero => simp [SemiconjBy]
+    | succ j ih =>
+      rw [pow_succ']
+      refine SemiconjBy.mul_left he ?_
+      have := ih.add_right (SemiconjBy.one_right (e ^ j))
+      rwa [add_assoc, ← Nat.cast_succ] at this
+  have h2 : ∀ (j : ℕ) (F : K[X]), SemiconjBy (e ^ j) (aeval (g + j) F) (aeval g F) := fun j F => by
+    induction F using Polynomial.induction_on' with
+    | add F G hF hG => rw [map_add, map_add]; exact hF.add_right hG
+    | monomial n a =>
+      rw [aeval_monomial, aeval_monomial]
+      exact SemiconjBy.mul_right (Algebra.commutes a (e ^ j)).symm ((h1 j).pow_right n)
+  have h3 : ∀ j ∈ Finset.range (p.natDegree + 1), e ^ p.natDegree * aeval (g + j) p = 0 := fun j hj => by
+    have hj' := Nat.lt_succ_iff.1 (Finset.mem_range.1 hj)
+    rw [← Nat.sub_add_cancel hj', pow_add, mul_assoc, (h2 j p).eq, h0, zero_mul, mul_zero]
+  have h4 : (p.map C).natDegree = p.natDegree := natDegree_map_eq_of_injective C_injective p
+  have h5 := congrFun (Polynomial.fwdDiff_iter_degree_eq_factorial (p.map C)) X
+  rw [h4, fwdDiff_iter_eq_sum_shift] at h5
+  have h6 := congrArg (fun F => e ^ p.natDegree * aeval g F) h5
+  beta_reduce at h6
+  rw [map_sum, Finset.mul_sum, Finset.sum_eq_zero fun j hj => ?_, (hp.map C).leadingCoeff, one_smul] at h6
+  · have h7 : e ^ p.natDegree * algebraMap K 𝓔 (p.natDegree.factorial : K) = 0 := by
+      rw [h6]; simp
+    rw [← Algebra.commutes, ← Algebra.smul_def] at h7
+    exact (hu.smul_eq_zero).1 h7
+  · rw [map_zsmul, mul_smul_comm, eval_map, ← comp, aeval_comp]
+    have : aeval g (X + j • (1 : K[X])) = g + j := by simp
+    rw [this, h3 j hj, smul_zero]
+
+end Algebra
 
 namespace Rep
 
-variable {K : Type*} [Field K] {W : Type*} [AddCommGroup W] [Module K W] (ρ : Rep K W)
+variable {K W : Type*} [CommRing K] [AddCommGroup W] [Module K W] (ρ : Rep K W)
 
-/-- The quotient by a stable subspace. -/
-def quot (S : Submodule K W) (hS : ρ.Stable S) : Rep K (W ⧸ S) where
-  e := S.mapQ S ρ.e fun x hx => (hS x hx).1
-  f := S.mapQ S ρ.f fun x hx => (hS x hx).2.1
-  h := S.mapQ S ρ.h fun x hx => (hS x hx).2.2
-  ef := Submodule.linearMap_qext _ (LinearMap.ext fun x => congrArg S.mkQ (LinearMap.congr_fun ρ.ef x))
-  he := Submodule.linearMap_qext _ (LinearMap.ext fun x => congrArg S.mkQ (LinearMap.congr_fun ρ.he x))
-  hf := Submodule.linearMap_qext _ (LinearMap.ext fun x => congrArg S.mkQ (LinearMap.congr_fun ρ.hf x))
+theorem semiconj_e : SemiconjBy ρ.e (ρ.h + 2) ρ.h := by
+  have := ρ.he
+  change _ * _ = _ * _
+  rw [mul_add, sub_eq_iff_eq_add.1 this, add_comm, Algebra.smul_def, map_ofNat, mul_two, two_mul]
 
-/-- The Casimir `4 f e + h² + 2 h`. -/
-def casimir : Module.End K W := (4 : K) • (ρ.f * ρ.e) + ρ.h * ρ.h + (2 : K) • ρ.h
+theorem semiconj_f : SemiconjBy ρ.f (ρ.h - 2) ρ.h := by
+  have := ρ.hf
+  change _ * _ = _ * _
+  rw [mul_sub, sub_eq_iff_eq_add.1 this, Algebra.smul_def, map_ofNat, mul_two, two_mul]; abel
 
-theorem casimir_h (x : W) : ρ.casimir (ρ.h x) = ρ.h (ρ.casimir x) := by
-  change (4 : K) • ρ.f (ρ.e (ρ.h x)) + ρ.h (ρ.h (ρ.h x)) + (2 : K) • ρ.h (ρ.h x) =
-    ρ.h ((4 : K) • ρ.f (ρ.e x) + ρ.h (ρ.h x) + (2 : K) • ρ.h x)
-  rw [map_add, map_add, map_smul, map_smul, ρ.hf_apply, ρ.he_apply, map_add, map_smul]
-  module
+theorem isNilpotent_e_of_finite [Module.Finite K W] [Algebra ℚ K] : IsNilpotent ρ.e := by
+  have hu : ∀ n : ℕ, n ≠ 0 → IsUnit ((n : ℕ) : K) := fun n hn => by
+    simpa using (Nat.cast_ne_zero.2 hn).isUnit.map (algebraMap ℚ K)
+  obtain ⟨c, hc⟩ := (hu 2 two_ne_zero).exists_left_inv
+  obtain ⟨p, hp, h0⟩ := LinearMap.exists_monic_and_aeval_eq_zero K (c • ρ.h)
+  refine ⟨_, pow_eq_zero_of_monic (g := c • ρ.h) ?_ hp h0 (hu _ (Nat.factorial_ne_zero _))⟩
+  have h1 : c • (2 : Module.End K W) = 1 := by
+    rw [show (2 : Module.End K W) = (2 : K) • 1 by rw [Algebra.smul_def, map_ofNat, mul_one], smul_smul]
+    exact (congrArg (· • (1 : Module.End K W)) hc).trans (one_smul K _)
+  change _ * _ = _ * _
+  rw [← h1, ← smul_add, mul_smul_comm, ρ.semiconj_e.eq, smul_mul_assoc]
 
-theorem casimir_e (x : W) : ρ.casimir (ρ.e x) = ρ.e (ρ.casimir x) := by
-  change (4 : K) • ρ.f (ρ.e (ρ.e x)) + ρ.h (ρ.h (ρ.e x)) + (2 : K) • ρ.h (ρ.e x) =
-    ρ.e ((4 : K) • ρ.f (ρ.e x) + ρ.h (ρ.h x) + (2 : K) • ρ.h x)
-  have e1 : ∀ y, ρ.e (ρ.h y) = ρ.h (ρ.e y) - (2 : K) • ρ.e y := fun y => by rw [ρ.he_apply]; abel
-  rw [map_add, map_add, map_smul, map_smul, ρ.ef_apply, e1, e1, map_sub, map_smul]
-  module
+theorem isNilpotent_f_of_finite [Module.Finite K W] [Algebra ℚ K] : IsNilpotent ρ.f := ρ.symm.isNilpotent_e_of_finite
 
-theorem casimir_highest {w : W} {μ : K} (he : ρ.e w = 0) (hh : ρ.h w = μ • w) :
-    ρ.casimir w = (μ * μ + 2 * μ) • w := by
-  change (4 : K) • ρ.f (ρ.e w) + ρ.h (ρ.h w) + (2 : K) • ρ.h w = _
-  rw [he, map_zero, hh, map_smul, hh]
-  module
-
-/-- `S`: the sum of the eigenspaces of `h` for integer eigenvalues. -/
-def intSpan : Submodule K W := ⨆ μ : ℤ, Module.End.eigenspace ρ.h (μ : K)
-
-theorem mem_intSpan {x : W} {μ : ℤ} (h : ρ.h x = (μ : K) • x) : x ∈ ρ.intSpan :=
-  Submodule.mem_iSup_of_mem μ (Module.End.mem_eigenspace_iff.2 h)
+/-- On a finitely generated module, a product of factors `h − w` with distinct integers `w` is `0`. -/
+theorem exists_aeval_nod [Module.Finite K W] [Algebra ℚ K] : ∃ N : ℕ, aeval ρ.h (WeightProjections.nod K (Finset.Icc (-(N : ℤ)) N)) = 0 := by
+  obtain ⟨n, hn⟩ := ρ.isNilpotent_e_of_finite
+  obtain ⟨k, hk⟩ := ρ.isNilpotent_f_of_finite
+  refine ⟨n + k, aeval_nod_eq_zero (fun n => ?_) ρ.ef ρ.semiconj_e ρ.semiconj_f (by rw [pow_add, hn, zero_mul]) (by rw [pow_add, hk, mul_zero])⟩
+  simpa using (Nat.cast_ne_zero.2 n.succ_ne_zero).isUnit.map (algebraMap ℚ K)
 
 theorem e_weight {x : W} {μ : K} (h : ρ.h x = μ • x) : ρ.h (ρ.e x) = (μ + 2) • ρ.e x := by
   rw [ρ.he_apply, h, map_smul]; module
 
 theorem f_weight {x : W} {μ : K} (h : ρ.h x = μ • x) : ρ.h (ρ.f x) = (μ - 2) • ρ.f x := by
   rw [ρ.hf_apply, h, map_smul]; module
-
-theorem stable_intSpan : ρ.Stable ρ.intSpan := fun x hx => by
-  refine Submodule.iSup_induction (fun μ : ℤ => Module.End.eigenspace ρ.h (μ : K))
-    (motive := fun x => ρ.e x ∈ ρ.intSpan ∧ ρ.f x ∈ ρ.intSpan ∧ ρ.h x ∈ ρ.intSpan) hx (fun μ y hy => ?_) ?_
-    fun y z hy hz => ?_
-  · have h := Module.End.mem_eigenspace_iff.1 hy
-    refine ⟨ρ.mem_intSpan (μ := μ + 2) ?_, ρ.mem_intSpan (μ := μ - 2) ?_, ?_⟩
-    · rw [ρ.e_weight h]; push_cast; rfl
-    · rw [ρ.f_weight h]; push_cast; rfl
-    · rw [h]; exact Submodule.smul_mem _ _ (ρ.mem_intSpan h)
-  · simp only [map_zero, Submodule.zero_mem, and_self]
-  · simp only [map_add]
-    exact ⟨Submodule.add_mem _ hy.1 hz.1, Submodule.add_mem _ hy.2.1 hz.2.1, Submodule.add_mem _ hy.2.2 hz.2.2⟩
-
-section Char0
-
-variable [CharZero K]
-
-/-- On `S`, every vector is `s + (h − N) z` with `s` of weight `N`. -/
-theorem exists_correction (N : ℤ) {y : W} (hy : y ∈ ρ.intSpan) :
-    ∃ z ∈ ρ.intSpan, ∃ s, ρ.h s = (N : K) • s ∧ y = s + (ρ.h z - (N : K) • z) := by
-  refine Submodule.iSup_induction (fun μ : ℤ => Module.End.eigenspace ρ.h (μ : K))
-    (motive := fun y => ∃ z ∈ ρ.intSpan, ∃ s, ρ.h s = (N : K) • s ∧ y = s + (ρ.h z - (N : K) • z)) hy
-    (fun μ y hy => ?_) ⟨0, Submodule.zero_mem _, 0, by simp, by simp⟩ ?_
-  · have h := Module.End.mem_eigenspace_iff.1 hy
-    by_cases hμ : μ = N
-    · subst hμ; exact ⟨0, Submodule.zero_mem _, y, h, by simp⟩
-    · have hne : (μ : K) - N ≠ 0 := sub_ne_zero.2 fun e => hμ (Int.cast_injective e)
-      refine ⟨((μ : K) - N)⁻¹ • y, Submodule.smul_mem _ _ (ρ.mem_intSpan h), 0, by simp, ?_⟩
-      rw [zero_add, map_smul, h, smul_comm (N : K), ← smul_sub, ← sub_smul, smul_smul, inv_mul_cancel₀ hne, one_smul]
-  · rintro y y' ⟨z, hz, s, hs, rfl⟩ ⟨z', hz', s', hs', rfl⟩
-    exact ⟨z + z', Submodule.add_mem _ hz hz', s + s', by rw [map_add, hs, hs', smul_add],
-      by rw [map_add, smul_add]; abel⟩
-
-/-- On `S`, the generalised eigenvectors of `h` are eigenvectors. -/
-theorem weight_of_sq {c : ℤ} {y : W} (hy : y ∈ ρ.intSpan)
-    (h2 : ρ.h (ρ.h y - (c : K) • y) = (c : K) • (ρ.h y - (c : K) • y)) : ρ.h y = (c : K) • y := by
-  obtain ⟨s, hs, t, ht, rfl⟩ : ∃ s, ρ.h s = (c : K) • s ∧
-      ∃ t ∈ ⨆ μ : ℤ, ⨆ _ : μ ≠ c, Module.End.genEigenspace ρ.h (μ : K) 2, y = s + t := by
-    refine Submodule.iSup_induction (fun μ : ℤ => Module.End.eigenspace ρ.h (μ : K))
-      (motive := fun y => ∃ s, ρ.h s = (c : K) • s ∧
-        ∃ t ∈ ⨆ μ : ℤ, ⨆ _ : μ ≠ c, Module.End.genEigenspace ρ.h (μ : K) 2, y = s + t) hy
-      (fun μ y hy => ?_) ⟨0, by simp, 0, Submodule.zero_mem _, by simp⟩ ?_
-    · by_cases hμ : μ = c
-      · subst hμ; exact ⟨y, Module.End.mem_eigenspace_iff.1 hy, 0, Submodule.zero_mem _, (add_zero y).symm⟩
-      · exact ⟨0, by simp, y, Submodule.mem_iSup_of_mem μ (Submodule.mem_iSup_of_mem hμ
-          ((Module.End.genEigenspace ρ.h (μ : K)).monotone (by norm_num : (1 : ℕ∞) ≤ 2) hy)), (zero_add y).symm⟩
-    · rintro y y' ⟨s, hs, t, ht, rfl⟩ ⟨s', hs', t', ht', rfl⟩
-      exact ⟨s + s', by rw [map_add, hs, hs', smul_add], t + t', Submodule.add_mem _ ht ht', by abel⟩
-  have hind : iSupIndep fun μ : ℤ => Module.End.genEigenspace ρ.h (μ : K) 2 :=
-    (ρ.h.independent_genEigenspace 2).comp Int.cast_injective
-  have ht2 : t ∈ Module.End.genEigenspace ρ.h (c : K) 2 := by
-    refine Module.End.mem_genEigenspace_nat (k := 2) |>.2 ?_
-    rw [LinearMap.mem_ker, pow_two]
-    change ρ.h (ρ.h t - (c : K) • t) - (c : K) • (ρ.h t - (c : K) • t) = 0
-    rw [map_add, hs, smul_add, add_sub_add_left_eq_sub] at h2
-    rw [h2, sub_self]
-  have h0 : t = 0 := Submodule.disjoint_def.1 (hind c) t ht2 ht
-  rw [h0, add_zero, hs]
-
-/-- **A polynomial in the Casimir** that kills `v`, of weight `N + 2j`, `j ≥ 1`, but not the highest weight `N`. -/
-theorem exists_killer (N : ℕ) : ∀ (n j : ℕ) (v : W), 1 ≤ j → ρ.h v = ((N + 2 * j : ℕ) : K) • v → (ρ.e ^ n) v = 0 →
-    ∃ T : Module.End K W, (∀ x, T (ρ.e x) = ρ.e (T x)) ∧ (∀ x, T (ρ.h x) = ρ.h (T x)) ∧ T v = 0 ∧
-      ∃ c : K, c ≠ 0 ∧ ∀ s, ρ.e s = 0 → ρ.h s = (N : K) • s → T s = c • s
-  | 0, _, v, _, _, h0 => ⟨1, fun _ => rfl, fun _ => rfl, h0, 1, one_ne_zero, fun s _ _ => (one_smul K s).symm⟩
-  | n + 1, j, v, hj, hv, h0 => by
-    obtain ⟨T, he, hh, hTv, c, hc, hTs⟩ := exists_killer N n (j + 1) (ρ.e v) (by omega)
-      (by rw [ρ.e_weight hv]; push_cast; ring_nf) (by rw [← Module.End.mul_apply, ← pow_succ]; exact h0)
-    let c' : K := ((N + 2 * j : ℕ) : K) * ((N + 2 * j : ℕ) : K) + 2 * ((N + 2 * j : ℕ) : K)
-    have hne : ((N : K) * N + 2 * N) - c' ≠ 0 := by
-      have : c' - ((N : K) * N + 2 * N) = ((4 * j * (N + j + 1) : ℕ) : K) := by
-        change ((N + 2 * j : ℕ) : K) * _ + _ - _ = _
-        push_cast; ring
-      rw [← neg_sub, this, neg_ne_zero, Nat.cast_ne_zero]
-      positivity
-    refine ⟨(ρ.casimir - c' • 1) * T, fun x => ?_, fun x => ?_, ?_, ((N : K) * N + 2 * N - c') * c, mul_ne_zero hne hc,
-      fun s hs hs' => ?_⟩
-    · change ρ.casimir (T (ρ.e x)) - c' • T (ρ.e x) = ρ.e (ρ.casimir (T x) - c' • T x)
-      rw [he, casimir_e, map_sub, map_smul]
-    · change ρ.casimir (T (ρ.h x)) - c' • T (ρ.h x) = ρ.h (ρ.casimir (T x) - c' • T x)
-      rw [hh, casimir_h, map_sub, map_smul]
-    · change ρ.casimir (T v) - c' • T v = 0
-      rw [ρ.casimir_highest (μ := ((N + 2 * j : ℕ) : K)) (by rw [← he, hTv]) (by rw [← hh, hv, map_smul]), sub_self]
-    · change ρ.casimir (T s) - c' • T s = _
-      rw [hTs s hs hs', map_smul, ρ.casimir_highest hs hs']
-      module
-
-omit [CharZero K] in
-theorem hPoly_weight {s : W} {N : K} (h : ρ.h s = N • s) : ∀ r, ρ.hPoly r s = (∏ i ∈ Finset.range r, (N - i)) • s
-  | 0 => by simp [hPoly]
-  | r + 1 => by
-    rw [hPoly, Module.End.mul_apply, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, h, ← sub_smul,
-      map_smul, hPoly_weight h r, smul_smul, Finset.prod_range_succ, mul_comm]
-
-/-- If `(h − N) x = s` has weight `N` and `∏_{i<r} (h − i) x = 0`, then `s = 0`. -/
-theorem eq_zero_of_hPoly {N : ℕ} : ∀ (r : ℕ) (x s : W), ρ.h x = (N : K) • x + s → ρ.h s = (N : K) • s →
-    ρ.hPoly r x = 0 → s = 0
-  | 0, x, s, hx, _, h0 => by
-    have : x = 0 := h0
-    rwa [this, map_zero, smul_zero, zero_add, eq_comm] at hx
-  | r + 1, x, s, hx, hs, h0 => by
-    rw [hPoly, Module.End.mul_apply, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply] at h0
-    by_cases hr : r = N
-    · subst hr
-      rw [hx, add_sub_cancel_left, ρ.hPoly_weight hs] at h0
-      refine (smul_eq_zero.1 h0).resolve_left (Finset.prod_ne_zero_iff.2 fun i hi => sub_ne_zero.2 fun e => ?_)
-      exact (Finset.mem_range.1 hi).ne' (Nat.cast_injective e)
-    · have hne : (N : K) - r ≠ 0 := sub_ne_zero.2 fun e => hr (Nat.cast_injective e).symm
-      have h1 := eq_zero_of_hPoly r (ρ.h x - (r : K) • x) (((N : K) - r) • s) (by
-        rw [map_sub, map_smul, hx, map_add, map_smul, hx, hs]; module) (by rw [map_smul, hs, smul_comm]) h0
-      exact (smul_eq_zero.1 h1).resolve_left hne
-
-/-- **`h` is diagonalisable with integer eigenvalues** on every finite-dimensional `𝔰𝔩₂`-module. -/
-theorem iSup_weight_eq_top [FiniteDimensional K W] : ⨆ μ : ℤ, Module.End.eigenspace ρ.h (μ : K) = ⊤ := by
-  change ρ.intSpan = ⊤
-  by_contra hS
-  have hnt : Nontrivial (W ⧸ ρ.intSpan) := Submodule.Quotient.nontrivial_of_lt_top _ (lt_top_iff_ne_top.2 hS)
-  obtain ⟨wb, N, hw0, hwe, hwh⟩ := (ρ.quot _ ρ.stable_intSpan).exists_highest_weight
-  obtain ⟨u₀, rfl⟩ := ρ.intSpan.mkQ_surjective wb
-  have hu₀ : u₀ ∉ ρ.intSpan := fun h => hw0 ((Submodule.Quotient.mk_eq_zero _).2 h)
-  have heu₀ : ρ.e u₀ ∈ ρ.intSpan := (Submodule.Quotient.mk_eq_zero _).1 hwe
-  have hhu₀ : ρ.h u₀ - (N : K) • u₀ ∈ ρ.intSpan := (Submodule.Quotient.eq _).1 hwh
-  -- correct the lift
-  obtain ⟨z, hz, s, hs, hzs⟩ := ρ.exists_correction N hhu₀
-  rw [Int.cast_natCast] at hs hzs
-  let u := u₀ - z
-  have hu : u ∉ ρ.intSpan := fun h => hu₀ (by simpa [u] using Submodule.add_mem _ h hz)
-  have heu : ρ.e u ∈ ρ.intSpan := by
-    rw [map_sub]; exact Submodule.sub_mem _ heu₀ (ρ.stable_intSpan z hz).1
-  have hhu : ρ.h u = (N : K) • u + s := by
-    change ρ.h (u₀ - z) = (N : K) • (u₀ - z) + s
-    rw [map_sub, smul_sub]
-    linear_combination (norm := module) hzs
-  -- `e u` has weight `N + 2` and `e s = 0`
-  have h1 : ρ.h (ρ.e u) - ((N : K) + 2) • ρ.e u = ρ.e s := by
-    rw [ρ.he_apply, hhu, map_add, map_smul]; module
-  have h2 : ρ.h (ρ.e u) = ((N + 2 : ℤ) : K) • ρ.e u := by
-    refine ρ.weight_of_sq heu ?_
-    push_cast
-    rw [h1, ρ.e_weight hs]
-  have hes : ρ.e s = 0 := by rw [← h1, h2]; push_cast; exact sub_self _
-  -- kill `e u`
-  obtain ⟨n, hn⟩ := ρ.isNilpotent_e
-  obtain ⟨T, hTe, hTh, hTv, c, hc, hTs⟩ := ρ.exists_killer N n 1 (ρ.e u) le_rfl
-    (by rw [h2]; push_cast; ring_nf) (by rw [hn]; rfl)
-  obtain ⟨M, hM⟩ := ρ.isNilpotent_f
-  have h3 := ρ.e_pow_f_pow M (T u) (by rw [← hTe, hTv])
-  rw [hM, LinearMap.zero_apply, map_zero, eq_comm, smul_eq_zero] at h3
-  have h4 := ρ.eq_zero_of_hPoly M (T u) (c • s) (by rw [← hTh, hhu, map_add, map_smul, hTs s hes hs])
-    (by rw [map_smul, hs, smul_comm]) (h3.resolve_left (Nat.cast_ne_zero.2 M.factorial_ne_zero))
-  rw [(smul_eq_zero.1 h4).resolve_left hc, add_zero] at hhu
-  exact hu (ρ.mem_intSpan (μ := N) (by rw [hhu, Int.cast_natCast]))
-
-end Char0
 
 end Rep
 

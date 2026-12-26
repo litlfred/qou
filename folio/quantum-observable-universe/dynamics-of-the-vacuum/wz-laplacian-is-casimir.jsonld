@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-covariant-q-laplacian",
     "papers/quantum-observable-universe/blocks/prop-wz-eps-laplacian-vanishes",
+    "papers/quantum-observable-universe/blocks/prop-quantum-plane-invariant-form",
     "papers/quantum-observable-universe/blocks/prop-q-casimir-from-dilatation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-covariant-q-laplacian",

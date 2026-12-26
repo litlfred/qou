@@ -11,11 +11,11 @@ export default proposition({
     "def:quantum-observable-universe",
     "thm:su2-emergence",
     "prop:spin-labels",
+    "prop:rank-two-fibre-jimbo-braiding",
     "def:electrical-network",
     "prop:kron-groebner-elimination",
   ],
   cites: [
-    "kassel1995",
     "weyl1923",
     "temperley-lieb1971",
     "maxwell1873treatise2",
@@ -32,6 +32,7 @@ export default proposition({
     "temperley-lieb",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The cited input (Jimbo's braiding and the adjoint complement, from \\cite{kassel1995}) is proved in prop:rank-two-fibre-jimbo-braiding. That the fibre is the two-dimensional U_q(sl2)-module stays a hypothesis of the setting. Bean qou-rk2f." },
     { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): the loop rule of \\cite{temperley-lieb1971} (proved on 2026-12-23, `temperley_lieb_loop_rule`) | This identification is taken from those sources; its Lean statement is pending;" },
     {
       kind: "status",

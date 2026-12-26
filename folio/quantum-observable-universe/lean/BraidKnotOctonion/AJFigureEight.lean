@@ -23,10 +23,10 @@ classical A-polynomial
   (Ref: [nguyen-tran-2021], strong AJ for 4₁) as content-bearing fields.
   **Every field is now machine-checked sorry-free**: the operator data,
   the q=1 specialization to the classical A-polynomial (meridian-squared
-  convention), nontriviality (char 0), unit nondegeneracy, and the
+  convention), nontriviality (`6` a unit), unit nondegeneracy, and the
   general-`N` annihilation — proved in
   `QOU.BraidKnot.AJFigureEightAnnihilation` by the division-free
-  qZeilberger certificate telescope (valid at every `q ≠ 0`, roots of
+  qZeilberger certificate telescope (valid at every unit `q`, roots of
   unity included), which also hosts the instance.  This file holds the
   statement layer, the explicit operator, and the pointwise results.
 * The derived theorems genuinely *derive* (∃-packaging, bar transport via
@@ -37,9 +37,11 @@ classical A-polynomial
 
 ## Base ring (§7c)
 
-Generic `{K : Type*} [Field K]` throughout (inverses needed); no `ℝ`, no
-ordering, no archimedean constructs.  The q→1 specialization is evaluation
-at `1 : K` — algebraic, not a limit.
+Generic `{K : Type*} [CommRing K]` throughout, with `q` a unit and
+`Ring.inverse` for the inverses; no `ℝ`, no ordering, no archimedean
+constructs.  The q→1 specialization is evaluation at `1 : K` — algebraic, not
+a limit.  Nontriviality asks that `6` be a unit: over `ℤ`, where `±1` are the
+only units, the top coefficient vanishes at every `m` when `q = 1`.
 -/
 
 namespace QOU.BraidKnot.AJFigureEight
@@ -47,13 +49,13 @@ namespace QOU.BraidKnot.AJFigureEight
 open Finset
 open QOU.BraidKnot.HabiroNewtonLadder
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- An (inhomogeneous) q-difference operator acting on color towers:
     `order`, coefficient functions `coeff j q m` of the deformation
     parameter `q` and the multiplication variable `m = q^N`, and an
     inhomogeneous part `rhs q m` (`0` for a homogeneous operator). -/
-structure QDifferenceOperator (K : Type*) [Field K] where
+structure QDifferenceOperator (K : Type*) [CommRing K] where
   /-- The order (L̂-degree) of the operator. -/
   order : ℕ
   /-- Coefficient of the `j`-th shift, as a function of `(q, m)`. -/
@@ -90,23 +92,23 @@ def aPolyFigureEight (L M : K) : K :=
     instance not fabricated).**  Carries, as content-bearing fields, the
     statement proved in the literature (Ref: [nguyen-tran-2021]): an
     explicit order-2 inhomogeneous q-difference operator annihilates the
-    colored Jones tower of `4₁` for every `q ≠ 0`, and its homogeneous part
+    colored Jones tower of `4₁` for every unit `q`, and its homogeneous part
     evaluated at `q = 1` equals the classical A-polynomial up to a nonzero
     unit factor `unit m`.  The sorry-free instance (explicit operator, all
     fields proved — general-`N` annihilation included) lives in
     `QOU.BraidKnot.AJFigureEightAnnihilation`; the empirical
     reconstruction is
     `computations/aj_figure_eight_operator_construct_verify.py`. -/
-class StrongAJFigureEight (K : Type*) [Field K] where
+class StrongAJFigureEight (K : Type*) [CommRing K] where
   /-- The annihilating operator (explicit in the literature). -/
   op : QDifferenceOperator K
   /-- The inhomogeneous presentation has order 2. -/
   order_eq : op.order = 2
-  /-- Non-trivial at every `q ≠ 0`. -/
-  nontrivial : ∀ q : K, q ≠ 0 → NontrivialAt op q
+  /-- Non-trivial at every unit `q`. -/
+  nontrivial : ∀ q : K, IsUnit q → NontrivialAt op q
   /-- Annihilates the (concrete, Lean-defined) colored Jones tower of `4₁`
-      at every `q ≠ 0`. -/
-  annihilates : ∀ q : K, q ≠ 0 →
+      at every unit `q`. -/
+  annihilates : ∀ q : K, IsUnit q →
     Annihilates op q (coloredJones41 q)
   /-- The strong-AJ unit factor relating the `q = 1` specialization to the
       classical A-polynomial.  For the actual operator it is
@@ -116,23 +118,23 @@ class StrongAJFigureEight (K : Type*) [Field K] where
   unit : K → K
   /-- The unit factor is not identically zero (the classical limit is not
       the zero polynomial). -/
-  unit_nondegenerate : ∃ m : K, m ≠ 0 ∧ unit m ≠ 0
+  unit_nondegenerate : ∃ m : K, IsUnit m ∧ unit m ≠ 0
   /-- **Specialization (the AJ content), meridian-squared convention**:
       at `q = 1`, with `m = M²` (the multiplication variable is the
       square of the meridian eigenvalue — the convention the corpus-side
       verification `aj_figure_eight_operator_construct_verify.py`
       identified; the naive `m = M` map does not match), the homogeneous
       part equals `unit M · A_{4₁}(L, M)`. -/
-  specializes : ∀ L M : K, M ≠ 0 →
+  specializes : ∀ L M : K, IsUnit M →
     op.coeff 2 1 (M ^ 2) * L ^ 2 + op.coeff 1 1 (M ^ 2) * L
         + op.coeff 0 1 (M ^ 2)
       = unit M * aPolyFigureEight L M
 
 /-- **Derived (conditional on the literature class): the figure-eight
-    colored Jones tower is q-holonomic at every `q ≠ 0`.**  Genuinely
+    colored Jones tower is q-holonomic at every unit `q`.**  Genuinely
     derived ∃-packaging of the class data (§3b-cond non-degenerate). -/
 theorem coloredJones41_qholonomic [inst : StrongAJFigureEight K]
-    {q : K} (hq : q ≠ 0) :
+    {q : K} (hq : IsUnit q) :
     IsQHolonomic q (coloredJones41 q) :=
   ⟨inst.op, inst.nontrivial q hq, inst.annihilates q hq⟩
 
@@ -144,9 +146,9 @@ theorem coloredJones41_qholonomic [inst : StrongAJFigureEight K]
     object.  This is the operator-level face of the amphichirality of
     `4₁`. -/
 theorem annihilates_bar_transport (op : QDifferenceOperator K)
-    {q : K} (hq : q ≠ 0)
-    (h : Annihilates op q⁻¹ (coloredJones41 q⁻¹)) :
-    Annihilates op q⁻¹ (coloredJones41 q) := by
+    {q : K} (hq : IsUnit q)
+    (h : Annihilates op (Ring.inverse q) (coloredJones41 (Ring.inverse q))) :
+    Annihilates op (Ring.inverse q) (coloredJones41 q) := by
   intro N
   have hN := h N
   simpa only [coloredJones41_bar_symmetric hq] using hN
@@ -155,11 +157,11 @@ theorem annihilates_bar_transport (op : QDifferenceOperator K)
     involution** — the tower is q-holonomic at `q⁻¹` with the SAME tower
     values as at `q`. -/
 theorem coloredJones41_qholonomic_bar [inst : StrongAJFigureEight K]
-    {q : K} (hq : q ≠ 0) :
-    IsQHolonomic q⁻¹ (coloredJones41 q) :=
-  ⟨inst.op, inst.nontrivial q⁻¹ (inv_ne_zero hq),
+    {q : K} (hq : IsUnit q) :
+    IsQHolonomic (Ring.inverse q) (coloredJones41 q) :=
+  ⟨inst.op, inst.nontrivial _ hq.ringInverse,
     annihilates_bar_transport inst.op hq
-      (inst.annihilates q⁻¹ (inv_ne_zero hq))⟩
+      (inst.annihilates _ hq.ringInverse)⟩
 
 /-- Sanity: the classical A-polynomial reference is the stated explicit
     polynomial (definitional anchor for reviewers diffing against CCGLS). -/
@@ -179,145 +181,111 @@ exact symbolic annihilation for `N = 1..12` and by the `q → 1`
 specialization to the classical A-polynomial. -/
 
 /-- Coefficient functions of the explicit 4₁ annihilator (`j, q, m`). -/
-def feCoeff : ℕ → K → K → K
-  | 0, q, m => (m - 1) * (m ^ 2 * q ^ 3 - 1) / m ^ 6
+noncomputable def feCoeff : ℕ → K → K → K
+  | 0, q, m => (m - 1) * (m ^ 2 * q ^ 3 - 1) * Ring.inverse (m ^ 6)
   | 1, q, m => -((m * q - 1) ^ 2 * (m * q + 1)
       * (m ^ 4 * q ^ 4 - m ^ 3 * q ^ 3 - m ^ 2 * q ^ 3 - m ^ 2 * q - m * q + 1))
-      / (m ^ 8 * q ^ 2)
-  | 2, q, m => (m * q ^ 2 - 1) * (m ^ 2 * q - 1) / m ^ 6
+      * Ring.inverse (m ^ 8 * q ^ 2)
+  | 2, q, m => (m * q ^ 2 - 1) * (m ^ 2 * q - 1) * Ring.inverse (m ^ 6)
   | _ + 3, _, _ => 0
 
 /-- Inhomogeneous part of the explicit 4₁ annihilator. -/
-def feRhs (q m : K) : K :=
-  (m * q + 1) * (m ^ 2 * q - 1) * (m ^ 2 * q ^ 3 - 1) / (m ^ 7 * q)
+noncomputable def feRhs (q m : K) : K :=
+  (m * q + 1) * (m ^ 2 * q - 1) * (m ^ 2 * q ^ 3 - 1) * Ring.inverse (m ^ 7 * q)
 
 /-- The explicit annihilator of the 4₁ tower, as a `QDifferenceOperator`. -/
-def figureEightOperator : QDifferenceOperator K where
+noncomputable def figureEightOperator : QDifferenceOperator K where
   order := 2
   coeff := feCoeff
   rhs := feRhs
 
 /-- The strong-AJ unit factor of the `q = 1` specialization:
     `(M⁶ − M⁴ − M² + 1)/M¹⁶ = (M²−1)²(M²+1)/M¹⁶`. -/
-def feUnit (M : K) : K := (M ^ 6 - M ^ 4 - M ^ 2 + 1) / M ^ 16
+noncomputable def feUnit (M : K) : K := (M ^ 6 - M ^ 4 - M ^ 2 + 1) * Ring.inverse (M ^ 16)
 
 /-- **Specialization, proved**: at `q = 1` under the meridian-squared
     convention the homogeneous part of the explicit operator equals
     `feUnit M · A_{4₁}(L, M)`. -/
-theorem figureEightOperator_specializes (L M : K) (hM : M ≠ 0) :
+theorem figureEightOperator_specializes (L M : K) (hM : IsUnit M) :
     (figureEightOperator (K := K)).coeff 2 1 (M ^ 2) * L ^ 2
         + (figureEightOperator (K := K)).coeff 1 1 (M ^ 2) * L
         + (figureEightOperator (K := K)).coeff 0 1 (M ^ 2)
       = feUnit M * aPolyFigureEight L M := by
   show feCoeff 2 1 (M ^ 2) * L ^ 2 + feCoeff 1 1 (M ^ 2) * L
       + feCoeff 0 1 (M ^ 2) = feUnit M * aPolyFigureEight L M
-  simp only [feCoeff, feUnit, aPolyFigureEight]
-  field_simp
-  ring
+  have e : M ^ 4 * Ring.inverse M ^ 4 = 1 := by
+    rw [← mul_pow, Ring.mul_inverse_cancel M hM, one_pow]
+  simp only [feCoeff, feUnit, aPolyFigureEight, one_pow, mul_one, ← pow_mul, ← Ring.inverse_pow]
+  linear_combination -(M ^ 6 - M ^ 4 - M ^ 2 + 1) * Ring.inverse M ^ 12 * (L ^ 2 + 1) * e
 
-/-- The unit factor is not identically zero (witness `M = 2`). -/
-theorem feUnit_nondegenerate [CharZero K] :
-    ∃ m : K, m ≠ 0 ∧ feUnit (K := K) m ≠ 0 := by
-  refine ⟨2, by norm_num, ?_⟩
-  simp only [feUnit]
-  rw [div_ne_zero_iff]
-  norm_num
+/-- The unit factor is not identically zero (witness `M = 2`, value `45/2¹⁶`). -/
+theorem feUnit_nondegenerate (h2 : IsUnit (2 : K)) (h45 : (45 : K) ≠ 0) :
+    ∃ m : K, IsUnit m ∧ feUnit (K := K) m ≠ 0 := by
+  refine ⟨2, h2, fun h => h45 ?_⟩
+  have h' := (h2.pow 16).ringInverse.mul_left_eq_zero.mp h
+  linear_combination h'
 
-/-- **Nontriviality, proved** (char 0): for every `q ≠ 0` the top
+/-- **Nontriviality, proved** (`6` a unit): for every unit `q` the top
     coefficient is nonzero somewhere — witness `m = −1/q²` generically,
     `m = −2/q²` when `q³ = 1`. -/
-theorem figureEightOperator_nontrivial [CharZero K] {q : K} (hq : q ≠ 0) :
-    NontrivialAt (figureEightOperator (K := K)) q := by
-  have hq2 : q ^ 2 ≠ 0 := pow_ne_zero _ hq
-  have hq3 : q ^ 3 ≠ 0 := pow_ne_zero _ hq
+theorem figureEightOperator_nontrivial [Nontrivial K] (h6 : IsUnit (6 : K)) {q : K}
+    (hq : IsUnit q) : NontrivialAt (figureEightOperator (K := K)) q := by
+  have h2 : IsUnit (2 : K) := isUnit_of_dvd_unit ⟨3, by norm_num⟩ h6
+  have h3 : IsUnit (3 : K) := isUnit_of_dvd_unit ⟨2, by norm_num⟩ h6
+  have e := Ring.mul_inverse_cancel q hq
+  have hp := hq.ringInverse
+  set p := Ring.inverse q
+  have e3 : q ^ 3 * p ^ 3 = 1 := by rw [← mul_pow, e, one_pow]
   by_cases h1 : q ^ 3 = 1
-  · refine ⟨-2 / q ^ 2, ?_⟩
-    show feCoeff 2 q (-2 / q ^ 2) ≠ 0
-    have hm : (-2 : K) / q ^ 2 ≠ 0 := by
-      exact div_ne_zero (by norm_num) hq2
-    have hA : (-2 : K) / q ^ 2 * q ^ 2 - 1 = -3 := by
-      rw [div_mul_cancel₀ _ hq2]; ring
-    have hB : ((-2 : K) / q ^ 2) ^ 2 * q - 1 = 3 := by
-      have : ((-2 : K) / q ^ 2) ^ 2 * q = 4 / q ^ 3 := by
-        field_simp
-        ring
-      rw [this, h1]; norm_num
+  · refine ⟨-2 * p ^ 2, ?_⟩
+    show feCoeff 2 q (-2 * p ^ 2) ≠ 0
+    have hm : IsUnit (-2 * p ^ 2) := h2.neg.mul (hp.pow 2)
+    have hp3 : p ^ 3 = 1 := by linear_combination e3 - p ^ 3 * h1
+    have hA : -2 * p ^ 2 * q ^ 2 - 1 = -3 := by linear_combination -2 * (q * p + 1) * e
+    have hB : (-2 * p ^ 2) ^ 2 * q - 1 = 3 := by linear_combination 4 * p ^ 3 * e + 4 * hp3
     simp only [feCoeff]
-    rw [div_ne_zero_iff]
-    constructor
-    · rw [hA, hB]; norm_num
-    · exact pow_ne_zero _ hm
-  · refine ⟨-1 / q ^ 2, ?_⟩
-    show feCoeff 2 q (-1 / q ^ 2) ≠ 0
-    have hm : (-1 : K) / q ^ 2 ≠ 0 := by
-      exact div_ne_zero (by norm_num) hq2
-    have hA : (-1 : K) / q ^ 2 * q ^ 2 - 1 = -2 := by
-      rw [div_mul_cancel₀ _ hq2]; ring
-    have hB : ((-1 : K) / q ^ 2) ^ 2 * q - 1 ≠ 0 := by
-      have hval : ((-1 : K) / q ^ 2) ^ 2 * q = 1 / q ^ 3 := by
-        field_simp
-      rw [hval, sub_ne_zero]
-      intro h
-      apply h1
-      field_simp at h
-      all_goals first
-        | exact h
-        | exact h.symm
+    rw [hA, hB]
+    exact ((h3.neg.mul h3).mul (hm.pow 6).ringInverse).ne_zero
+  · refine ⟨-p ^ 2, ?_⟩
+    show feCoeff 2 q (-p ^ 2) ≠ 0
+    have hm : IsUnit (-p ^ 2) := (hp.pow 2).neg
+    have hA : -p ^ 2 * q ^ 2 - 1 = -2 := by linear_combination -(q * p + 1) * e
+    have hB : (-p ^ 2) ^ 2 * q - 1 = p ^ 3 - 1 := by linear_combination p ^ 3 * e
     simp only [feCoeff]
-    rw [div_ne_zero_iff]
-    exact ⟨mul_ne_zero (by rw [hA]; norm_num) hB, pow_ne_zero _ hm⟩
-
-/-- **Concrete-color annihilation, proved for N = 1**: the transcribed
-    operator annihilates the tower at its base color — machine-checked
-    (the general-`N` statement is the literature theorem carried by the
-    class instance below; `N = 1..12` are verified symbolically in the
-    witness). -/
-theorem figureEightOperator_annihilates_one {q : K} (hq : q ≠ 0) :
-    ∑ j ∈ Finset.range (2 + 1),
-        (figureEightOperator (K := K)).coeff j q (q ^ 1)
-          * coloredJones41 q (1 + j)
-      = (figureEightOperator (K := K)).rhs q (q ^ 1) := by
-  show ∑ j ∈ Finset.range 3, feCoeff j q (q ^ 1) * coloredJones41 q (1 + j)
-      = feRhs q (q ^ 1)
-  have h2 : q ^ 2 ≠ 0 := pow_ne_zero _ hq
-  have h3 : q ^ 3 ≠ 0 := pow_ne_zero _ hq
-  have h4 : q ^ 4 ≠ 0 := pow_ne_zero _ hq
-  have h5 : q ^ 5 ≠ 0 := pow_ne_zero _ hq
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, feCoeff, feRhs,
-    coloredJones41, habiroTerm, Finset.prod_range_succ, Finset.prod_range_zero]
-  field_simp
-  ring
+    rw [hA, hB]
+    intro h
+    have h' := h2.neg.mul_right_eq_zero.mp ((hm.pow 6).ringInverse.mul_left_eq_zero.mp h)
+    exact h1 (by linear_combination e3 - q ^ 3 * h')
 
 /-- The 4₁ qZeilberger certificate, factored form (poles at `y = x, qx`):
     `Cert(q,x,y) = −y(qx+1)(qx²−1)(q³x²−1)(1−x)(1−qx)/(q·x⁷·(y−x)(y−qx))`.
     Computed and verified corpus-side
     (`computations/aj_figure_eight_certificate.py`). -/
-def feCert (q x y : K) : K :=
+noncomputable def feCert (q x y : K) : K :=
   -(y * (q * x + 1) * (q * x ^ 2 - 1) * (q ^ 3 * x ^ 2 - 1)
       * (1 - x) * (1 - q * x))
-    / (q * x ^ 7 * (y - x) * (y - q * x))
+    * Ring.inverse (q * x ^ 7 * (y - x) * (y - q * x))
 
 /-- **Boundary identity, proved (fraction form)**: the operator's
     inhomogeneous part is the certificate's boundary value,
     `rhs(q,x) = −Cert(q,x,1)` — the content is the cancellation of the
     `(1−x)(1−qx)` factors, hence the hypotheses. -/
-theorem feCert_boundary (q x : K) (hq : q ≠ 0) (hx : x ≠ 0)
-    (h1x : x ≠ 1) (hqx : q * x ≠ 1) :
+theorem feCert_boundary (q x : K) (hq : IsUnit q) (hx : IsUnit x)
+    (h1x : IsUnit (1 - x)) (hqx : IsUnit (1 - q * x)) :
     feRhs q x = -feCert q x 1 := by
-  have h1 : (1 : K) - x ≠ 0 := sub_ne_zero.mpr (Ne.symm h1x)
-  have h2 : (1 : K) - q * x ≠ 0 := sub_ne_zero.mpr (Ne.symm hqx)
-  have hd1 : x ^ 7 * q ≠ 0 := mul_ne_zero (pow_ne_zero _ hx) hq
-  have hd2 : q * x ^ 7 * ((1 : K) - x) * (1 - q * x) ≠ 0 :=
-    mul_ne_zero (mul_ne_zero (mul_ne_zero hq (pow_ne_zero _ hx)) h1) h2
-  simp only [feRhs, feCert, neg_div, neg_neg]
-  rw [div_eq_div_iff hd1 hd2]
-  ring
+  have hu : IsUnit ((1 - x) * (1 - q * x)) := h1x.mul hqx
+  have hd : q * x ^ 7 * (1 - x) * (1 - q * x) = x ^ 7 * q * ((1 - x) * (1 - q * x)) := by ring
+  have e := Ring.mul_inverse_cancel _ hu
+  simp only [feRhs, feCert]
+  rw [hd, Ring.mul_inverse_rev (x ^ 7 * q)]
+  linear_combination -(x * q + 1) * (x ^ 2 * q - 1) * (x ^ 2 * q ^ 3 - 1)
+    * Ring.inverse (x ^ 7 * q) * e
 
 /-!
 The sorry-free instance `StrongAJFigureEight K` lives in
 `QOU.BraidKnot.AJFigureEightAnnihilation`, where the general-`N`
 annihilation is **proved** (`figureEightOperator_annihilates`) via the
-division-free qZeilberger certificate telescope — valid at every `q ≠ 0`,
+division-free qZeilberger certificate telescope — valid at every unit `q`,
 roots of unity included.  A cited-`sorry` instance formerly lived here;
 it is superseded.
 -/

@@ -71,8 +71,8 @@ theorem isoFamily (h : s.IsIso t σ) : UTorus q t.form fun v => gen q s.form (re
 /-- **The map of an isomorphism of seeds**: it sends `X_{σ i}` to `X_i`. -/
 noncomputable def isoHom (h : s.IsIso t σ) : SeedField q t →ₐ[K] SeedField q s :=
   fieldHom (torusHom (isoFamily q h).isTorus)
-    (torusHom_injective _ ((gen_linearIndependent q s).comp (relabel σ)
-      (Finsupp.mapDomain_injective σ.symm.injective)))
+    (isUnit_of_injective _ (torusHom_injective _ ((gen_linearIndependent q s).comp (relabel σ)
+      (Finsupp.mapDomain_injective σ.symm.injective))))
 
 theorem isoHom_coord (h : s.IsIso t σ) (i : I) :
     isoHom q h (coord q t (σ i)) = coord q s i := by
@@ -86,12 +86,12 @@ section Star
 /-- The opposite ring, with the scalars acting through the involution of `K`. -/
 def OpTwist (F : Type*) : Type _ := Fᵐᵒᵖ
 
-noncomputable instance (F : Type*) [DivisionRing F] : DivisionRing (OpTwist F) :=
-  inferInstanceAs (DivisionRing Fᵐᵒᵖ)
+instance (F : Type*) [Ring F] : Ring (OpTwist F) :=
+  inferInstanceAs (Ring Fᵐᵒᵖ)
 
 variable [StarRing K]
 
-noncomputable instance (F : Type*) [DivisionRing F] [Algebra K F] : Algebra K (OpTwist F) :=
+noncomputable instance (F : Type*) [Ring F] [Algebra K F] : Algebra K (OpTwist F) :=
   ((algebraMap K Fᵐᵒᵖ).comp (starRingEnd K) : K →+* OpTwist F).toAlgebra' fun a x => by
     exact Algebra.commutes (R := K) (A := Fᵐᵒᵖ) _ _
 
@@ -105,7 +105,7 @@ def ofOp {F : Type*} (x : OpTwist F) : F := MulOpposite.unop x
 
 section
 
-variable {F : Type*} [DivisionRing F] [Algebra K F]
+variable {F : Type*} [Ring F] [Algebra K F]
 
 omit [IsDomain K] in
 theorem toOp_smul (a : K) (x : F) : toOp (a • x) = star a • (toOp x : OpTwist F) := by
@@ -149,7 +149,13 @@ theorem starFamily_linearIndependent (q : Kˣ) (s : QSeed F) :
 /-- The star structure as a homomorphism to the opposite ring. -/
 noncomputable def starHom (hq : star (q : K) = ((q⁻¹ : Kˣ) : K)) (s : QSeed F) :
     SeedField q s →ₐ[K] OpTwist (SeedField q s) :=
-  fieldHom (torusHom (starFamily hq s)) (torusHom_injective _ (starFamily_linearIndependent q s))
+  fieldHom (torusHom (starFamily hq s)) fun t => by
+    have h := (map_ne_zero_iff _ (torusHom_injective (starFamily hq s)
+      (starFamily_linearIndependent q s))).2
+      (nonZeroDivisors.coe_ne_zero t)
+    have h' : (ofOp (torusHom (starFamily hq s) t) : SeedField q s) ≠ 0 := fun h0 =>
+      h (MulOpposite.unop_injective h0)
+    exact (isUnit_iff_ne_zero.2 h').op
 
 /-- **The involution of the skew field of a seed**: the antiautomorphism over the involution of
 `K` that fixes all `X_v`. -/

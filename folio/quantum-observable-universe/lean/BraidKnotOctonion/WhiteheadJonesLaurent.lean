@@ -80,10 +80,13 @@ theorem vdvWhiteheadLinkJones_eq_laurent {s : ℂ} (hs : s ≠ 0) {N : ℕ}
   congr 2
   refine sum_congr rfl fun k _ => ?_
   congr 1
-  rw [clasp_prod_eq fun j hj => by
+  have hden : ∏ j ∈ range n, (1 - s ^ (2 * ((j : ℤ) + 1))) ≠ 0 := prod_ne_zero_iff.2 fun j hj => by
     have := hroot (j + 1) (by omega) (by have := mem_range.mp hj; omega)
     push_cast at this
-    exact this]
+    exact this
+  have key := clasp_prod_eq (Units.mk0 s hs) N n k
+  simp only [Units.val_zpow_eq_zpow_val, Units.val_mk0] at key
+  rw [prod_div_distrib, key, mul_div_cancel_left₀ _ hden]
   congr 1
   rw [evalL, LaurentPolynomial.eval₂_toLaurent, Polynomial.eval₂_comp]
   simp [Units.val_mk0]

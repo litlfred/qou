@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.Transcendental.HyperbolicVolume.ConjH
 import QOU.Transcendental.HyperbolicVolume.Moebius
 import QOU.Core.HyperbolicVolume.Reflection
 
@@ -27,9 +28,6 @@ noncomputable section
 namespace QOU.HyperbolicVolume
 
 open Complex QOU.FluidDynamics
-
-/-- The reflection `(z, t) ↦ (z̄, t)`. -/
-def conjH (p : H3) : H3 := ⟨starRingEnd ℂ p.z, p.t, p.pos⟩
 
 /-- **Three points and their mirror images are congruent under `SL₂(ℂ)`.** -/
 theorem exists_smulH_conjH (q : Fin 3 → H3) :

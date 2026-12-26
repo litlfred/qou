@@ -126,20 +126,28 @@ section Cumulant
 
 open QOU.SchurWeyl QOU.SchurWeyl.Hecke QOU.SchurWeyl.MTowerF2
 
-/-- **Item (2).** The grouped two-slot cumulant vanishes under the Markov weights. -/
-theorem two_slot_cumulant (q : ℝ) (hq : q ≠ 0) (z a b c d : ℝ) :
-    markovTrace3 q hq (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
-        ((a • (1 : Hecke ℝ q q⁻¹ 2) + b • σ ℝ q q⁻¹ 2 0) * (c • 1 + d • σ ℝ q q⁻¹ 2 1))
-      = markovTrace3 q hq (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
-          (a • (1 : Hecke ℝ q q⁻¹ 2) + b • σ ℝ q q⁻¹ 2 0) *
-        markovTrace3 q hq (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
-          (c • (1 : Hecke ℝ q q⁻¹ 2) + d • σ ℝ q q⁻¹ 2 1) := by
-  have hr : markovTrace3 q hq (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
-      (c • (1 : Hecke ℝ q q⁻¹ 2) + d • σ ℝ q q⁻¹ 2 1) = c + d * z := by
-    rw [markovTrace3_add, markovTrace3_smul, markovTrace3_smul, markovWeights_markov_σ1,
-      markovWeights_one]
+/-- **Item (2).** The grouped two-slot cumulant vanishes under the Markov weights, over any commutative
+ring in which `q`, `q² + 1` and `q⁴ + q² + 1` are units. -/
+theorem two_slot_cumulant {R : Type*} [CommRing R] (q qi : R)
+    (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) (z a b c d : R) :
+    markovTrace3 q qi hq h2 (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
+        ((a • (1 : Hecke R q qi 2) + b • σ R q qi 2 0) * (c • 1 + d • σ R q qi 2 1))
+      = markovTrace3 q qi hq h2 (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
+          (a • (1 : Hecke R q qi 2) + b • σ R q qi 2 0) *
+        markovTrace3 q qi hq h2 (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
+          (c • (1 : Hecke R q qi 2) + d • σ R q qi 2 1) := by
+  have hr : markovTrace3 q qi hq h2 (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
+      (c • (1 : Hecke R q qi 2) + d • σ R q qi 2 1) = c + d * z := by
+    rw [markovTrace3_add, markovTrace3_smul, markovTrace3_smul,
+      markovWeights_markov_σ1 q qi hq h2 h3, markovWeights_one q qi hq h2 h3]
     ring
-  rw [markovWeights_two_slot_factor q hq z a b c d, hr]
+  rw [markovWeights_two_slot_factor q qi hq h2 h3 z a b c d, hr]
+
+theorem isUnit_sq_add_one (q : ℝ) : IsUnit (q ^ 2 + 1) :=
+  isUnit_iff_ne_zero.mpr (by positivity)
+
+theorem isUnit_pow_four_add (q : ℝ) : IsUnit (q ^ 4 + q ^ 2 + 1) :=
+  isUnit_iff_ne_zero.mpr (by positivity)
 
 end Cumulant
 
@@ -184,11 +192,14 @@ theorem mtower_markov_moves {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A] [S
       ∀ g : ℝ → ℝ, (∀ t, g t = g (Ring.inverse t)) →
         g (ratioPos q * Ring.inverse (qInt4 q)) = g (ratioNeg q * Ring.inverse (qInt4 q))) ∧
     (∀ (hq' : q ≠ 0) (z a b c d : ℝ),
-      markovTrace3 q hq' (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
+      markovTrace3 q q⁻¹ (mul_inv_cancel₀ hq') (isUnit_sq_add_one q)
+            (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
           ((a • (1 : Hecke ℝ q q⁻¹ 2) + b • σ ℝ q q⁻¹ 2 0) * (c • 1 + d • σ ℝ q q⁻¹ 2 1))
-        = markovTrace3 q hq' (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
+        = markovTrace3 q q⁻¹ (mul_inv_cancel₀ hq') (isUnit_sq_add_one q)
+            (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
             (a • (1 : Hecke ℝ q q⁻¹ 2) + b • σ ℝ q q⁻¹ 2 0) *
-          markovTrace3 q hq' (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
+          markovTrace3 q q⁻¹ (mul_inv_cancel₀ hq') (isUnit_sq_add_one q)
+            (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
             (c • (1 : Hecke ℝ q q⁻¹ 2) + d • σ ℝ q q⁻¹ 2 1)) ∧
     ((∀ (g : ℝ → ℝ) (V : List ℝ),
       TowerUrsellConnected.pairSum (fun x y => g (x * y)) V
@@ -211,6 +222,7 @@ theorem mtower_markov_moves {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A] [S
   refine ⟨fun k hk => ⟨hP1 hz k hk, hN1 hzb0 k hk⟩, by rw [hP2 hz hNx, hpos],
     by rw [hN2 hzb0 hNx, hneg], ?_⟩
   exact (convD_closed_forms q hq).imp_right fun h => h.imp_right fun h => h.imp_right
-    fun h => h.imp_right fun h => ⟨h, two_slot_cumulant q, ursell_regrouping⟩
+    fun h => h.imp_right fun h => ⟨h, fun hq' => two_slot_cumulant q q⁻¹ (mul_inv_cancel₀ hq')
+      (isUnit_sq_add_one q) (isUnit_pow_four_add q), ursell_regrouping⟩
 
 end QOU.MassTheory.Backing.MtowerMarkovMoves

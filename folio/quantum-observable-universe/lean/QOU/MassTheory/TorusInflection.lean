@@ -23,8 +23,8 @@ vector `acc q r c s = ((q² r - 4(1-r))c, (q² r - 4(1-r))s, 0)`:
 * `cross_vel_acc` — `vel × acc = (q² r - 4(1-r)) • (q r s, -q r c, -2(1-r)(c²+s²))`
   over any commutative ring `K`.
 * `inflection_iff` — for `0 < q`, `r < 1`, and `c² + s² = 1` in any
-  `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`,
-  `vel × acc = 0 ↔ r = 4 / (q² + 4)`.
+  `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`,
+  `vel × acc = 0 ↔ (q² + 4) r = 4`.
 * `inflection_radius_three_five_seven` — at `q = 3, 5, 7`, `4 / (q² + 4)`
   evaluates to `4/13, 4/29, 4/53`.
 
@@ -63,32 +63,28 @@ theorem cross_vel_acc (q r c s : K) :
 
 end CommRing
 
-section OrderedField
+section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **The inflection radius.** Over any linearly ordered field `K`, for `0 < q`,
-`r < 1`, and `c² + s² = 1`, `vel × acc = 0` iff `r = 4 / (q² + 4)`. -/
+`r < 1`, and `c² + s² = 1`, `vel × acc = 0` iff `(q² + 4) r = 4`, that is
+`r = 4 / (q² + 4)` in a field. -/
 theorem inflection_iff (q r c s : K) (hq : 0 < q) (hr : r < 1)
     (hcs : c ^ 2 + s ^ 2 = 1) :
-    crossProduct (vel q r c s) (acc q r c s) = 0 ↔ r = 4 / (q ^ 2 + 4) := by
+    crossProduct (vel q r c s) (acc q r c s) = 0 ↔ (q ^ 2 + 4) * r = 4 := by
   rw [cross_vel_acc]
-  have hq4 : q ^ 2 + 4 ≠ 0 := by positivity
   constructor
   · intro h
     have h2 : (q ^ 2 * r - 4 * (1 - r)) * (-2 * (1 - r) * (c ^ 2 + s ^ 2)) = 0 := by
       simpa using congrFun h 2
     rw [hcs] at h2
     rcases mul_eq_zero.1 h2 with h0 | h0
-    · field_simp
-      linear_combination h0
+    · linear_combination h0
     · exfalso
       linarith
   · intro h
-    have h0 : q ^ 2 * r - 4 * (1 - r) = 0 := by
-      rw [h]
-      field_simp
-      ring
+    have h0 : q ^ 2 * r - 4 * (1 - r) = 0 := by linear_combination h
     rw [h0, zero_smul]
 
 /-- Inflection radii `4/13`, `4/29`, `4/53` for `q = 3, 5, 7` over `ℚ`. -/
@@ -97,6 +93,6 @@ theorem inflection_radius_three_five_seven :
       (4 : ℚ) / (7 ^ 2 + 4) = 4 / 53 := by
   norm_num
 
-end OrderedField
+end Ordered
 
 end QOU.Mass.TorusInflection

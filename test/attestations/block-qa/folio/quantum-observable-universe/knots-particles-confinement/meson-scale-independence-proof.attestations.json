@@ -184,6 +184,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "(S↔P column of prop:meson-scale-independence row) Lean defines `hopfComplementVolume := 0` and `borromeanComplementVolume := 7.32772`, then proves `0 = 0 ∧ 0 < 7.33 ∧ m·0·x = 0`: claimed values taken as definitions, and a tautology. The statement is a non-derivability claim, which is not encoded. The proof is a non sequitur: one invariant (Vol) vanishing does not show m_π cannot be derived from (m_e, q₀). The Lean docstring says the Hopf complement is \"a solid torus\"; it is T²×I (the proof is right, the Lean docstring is wrong). The χ^(2,1) ratio 1/(h²+1) is unchecked because the K word is not specified"
+      },
+      {
+        "field_hash": {
+          "md": "e930ceaef2e0",
+          "ts": "198edffb43f1"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The statement is now that ratio conditions are invariant under a common rescaling, and the proof shows it with c = 2.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

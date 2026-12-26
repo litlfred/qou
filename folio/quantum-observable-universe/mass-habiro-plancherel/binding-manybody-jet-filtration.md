@@ -34,7 +34,7 @@ $\rho_F = 2$, which lands $^{4}\mathrm{He}$ within $+5.87\%$. The conjecture
 asserts that these are the $n=2$ and $n=4$ members of one filtration, with the
 $n=3$ term the genuine three-body contribution (not reducible to pairwise sums).
 
-**What the two anchors do and do not pin.** Read with the weight $w_n$ of the
+**Reach of the two anchors.** Read with the weight $w_n$ of the
 scope note below, the unknowns through $A=4$ are $w_2,w_3,w_4$ — three — against
 two anchor equations, so **one free parameter survives and the $n=3$ term is not
 determined**. The $n=2$ anchor fixes $w_2$; the $n=4$ anchor is a single equation
@@ -88,7 +88,7 @@ supplies a *derived target* for $R(q,x)$ but does not determine it — the bindi
 deviation and the $Q_\beta$ $c_k$ ladder share the Habiro *ring*, not the same
 element.
 
-**How much is undetermined, exactly, and why no scalar $R(q,x)$ can supply it.**
+**The undetermined part, and the failure of a scalar $R(q,x)$.**
 "Does not determine it" is now a count rather than a caution. With $R$ an
 unconstrained formal power series the shift relation determines exactly one
 kernel coefficient per body order, and conversely: for any body sequence with

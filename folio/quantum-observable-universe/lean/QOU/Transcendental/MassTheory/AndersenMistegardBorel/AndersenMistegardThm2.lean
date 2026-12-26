@@ -49,7 +49,9 @@ open Complex Complex.LineResidue
 
 variable {n : ℕ}
 
-/-- **Andersen–Mistegård, Theorem 2**, for every Seifert fibered homology sphere with the surgery sum as its invariant. -/
+/-- **Andersen–Mistegård, Theorem 2**, for every Seifert fibered homology sphere with the surgery sum as its invariant.
+
+Cited result: arxiv-1811.05376v4#theorem:2 -/
 theorem andersenMistegardThm2 (hn : 3 ≤ n) (p : Fin n → ℕ) (h2 : ∀ j, 2 ≤ p j)
     (hc : Pairwise fun i j => Nat.Coprime (p i) (p j)) : AndersenMistegardThm2 (seifertSphere hn p h2 hc) := by
   intro hN

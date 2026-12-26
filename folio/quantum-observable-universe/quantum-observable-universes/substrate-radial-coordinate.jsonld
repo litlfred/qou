@@ -12,7 +12,7 @@
   ],
   "label": "prop:aether-radial-coordinate",
   "kind": "proposition",
-  "title": "Aether parameter as the radial coordinate",
+  "title": "Aether deformation parameter as the radial coordinate",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-contact-affine-chart",
     "papers/quantum-observable-universe/blocks/def-fermion-boson-decomposition",

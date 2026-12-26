@@ -4,7 +4,8 @@
 Unknown R(u) = sum_{k=-K..K} c_k u^k (u = q^z), exact Gaussian elimination over Z[q,X,Y2..Y6]
 (X = q^j, Yi = q^{ji}) with python-flint. Output: c_{+-1} = 0 and c_{-2}, c_0, c_2 with
 16, 32, 16 monomials over a monomial denominator. These coefficients are copied into
-QOU/MassTheory/RacahSchultenGordonProof.lean, where Lean checks the identity itself;
+QOU/MassTheory/RacahSchultenGordonProof.lean, where Lean checked the identity itself (retired
+2026-12-23 to the Recycle Bin: `MathlibExt.QuantumSixJ.racahSum_three_term` is a shorter proof);
 this script is only how they were found. Run: python3 q_zeilberger_certificate.py 2
 """
 import flint, time, sys

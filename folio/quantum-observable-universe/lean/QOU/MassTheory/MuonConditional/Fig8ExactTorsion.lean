@@ -79,7 +79,8 @@ commuting with the meridian), while the meridian has trace `+2` in `ρ⁺` and `
 
 *Cited, not proved here:*
 * that the Wada quotient `det Φ(∂r/∂x) / det(Φ(z) − 1)` is the Reidemeister torsion of the
-  exterior: M. Wada, *Twisted Alexander polynomial for finitely presentable groups*,
+  exterior (its algebraic half, that the quotient is the reciprocal of the torsion of the
+  presentation complex, is proved in `Fig8WadaKitano`): M. Wada, *Twisted Alexander polynomial for finitely presentable groups*,
   Topology 33 (1994) 241–256, doi:10.1016/0040-9383(94)90013-2; T. Kitano, *Twisted Alexander
   polynomial and Reidemeister torsion*, Pacific J. Math. 174 (1996) 431–442,
   doi:10.2140/pjm.1996.174.431;

@@ -18,7 +18,7 @@ Divide by $d_l$, multiply by $S_{lm}$ and sum over $l$. The first relation of it
 
 **Two sums over fusion.** Turning a strand around gives $N_{lj}^{\,m} = N_{mj}^{\,l}$, because $\mathbf{V}_j$ is its own dual. The dimensions multiply by the fusion rules, so $\sum_l d_l N_{lj}^{\,m} = d_j d_m$. The twist on $\mathbf{V}_i \otimes \mathbf{V}_j$ is the square of the braiding times $\theta_i \theta_j$. Its trace gives $\theta_i \theta_j S_{ij} = \sum_l N_{ij}^{\,l}\, \theta_l d_l$.
 
-**The square of $S$.** By the first sum, the element $\sum_l d_l [\mathbf{V}_l]$ of the fusion ring is multiplied by $d_j$ when it is multiplied by $[\mathbf{V}_j]$. A character $\chi_m$ with $\chi_m(\mathbf{V}_j) \neq d_j$ for some $j$ must therefore vanish on it. Since $S$ is invertible, this is every $m$ except $0$, so $\sum_l d_l S_{lm} = D^2 \delta_{m0}$. Then
+**The square of $S$.** By the first sum, the element $\sum_l d_l [\mathbf{V}_l]$ of the fusion ring is multiplied by $d_j$ when it is multiplied by $[\mathbf{V}_j]$. So $\bigl(\chi_m(\mathbf{V}_1) - d_1\bigr)\,\chi_m\bigl(\sum_l d_l [\mathbf{V}_l]\bigr) = 0$ for every character $\chi_m$. For $m \neq 0$ the first factor is a unit: it is $v_m - v_0$ in the notation of [the modular category](#prop:observable-mtc-modular), and $q^{b} + q^{-b} - q^{a} - q^{-a} = q^{a}(q^{b-a} - 1)(1 - q^{-(a+b)})$ with $a = m + 1$, $b = 1$ is a product of factors $1 - q^{k}$ with $2N \nmid k$, each a unit. Over a ring a factor that is only non-zero would not do. So $\chi_m$ vanishes on the element for every $m \neq 0$, and $\sum_l d_l S_{lm} = D^2 \delta_{m0}$. Then
 
 $$
   \sum_l S_{il} S_{lj} = \sum_m N_{ij}^{\,m} \sum_l d_l S_{lm} = D^2 N_{ij}^{\,0} = D^2 \delta_{ij} .

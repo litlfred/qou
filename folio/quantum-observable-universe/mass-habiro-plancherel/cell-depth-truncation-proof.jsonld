@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of the cell-depth truncation statements",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-cell-depth-truncation"
+    "papers/quantum-observable-universe/blocks/prop-cell-depth-truncation",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "text": "cell-depth-truncation-proof.md",
   "provenance": "authored"

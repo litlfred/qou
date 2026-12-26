@@ -18,14 +18,15 @@ Temperley–Lieb element (`TLRectFibreFull.rhoM_full`).
 
 ## Main statement
 
-* `cupCapAlg_bijective_of_model`: over a domain, with `δ` a unit, if `F` and `R` are injective,
-  `F(End(X ⊗ X)) ⊆ R(TL₂(δ))`, and the cup-cap is not a scalar, then `cupCapAlg` is bijective.
+* `cupCapAlg_bijective_of_model`: over a commutative ring, with `δ` a unit, if `F` and `R` are
+  injective, `F(End(X ⊗ X)) ⊆ R(TL₂(δ))`, and no nonzero idempotent multiple of the cup-cap is a
+  scalar (over a domain: the cup-cap is not a scalar), then `cupCapAlg` is bijective.
 
 The cup-cap need not go to the model's generator `e`. `F(ev ≫ coev) = R(s)` with `s² = δ s`
-forces `s = e`, or `s = δ − e` (the other idempotent direction). Both span the same plane with
-`1`, which is all the argument uses (`sq_coord_cases`).
+forces the coefficient `β` of `e` in `s` to satisfy `β² = 1` (over a domain: `s = e`, or
+`s = δ − e`, the other idempotent direction). So `s` and `e` span the same plane with `1`, which is all the argument uses (`sq_coord_cases`).
 
-Ring-first: `K` a commutative domain, `δ⁻¹` carried as `c` with `c * δ = 1`. No field, no
+Ring-first: `K` any commutative ring, `δ⁻¹` carried as `c` with `c * δ = 1`. No field, no
 division. No measured value enters. No `sorry`, no axiom.
 -/
 
@@ -67,24 +68,19 @@ theorem tl2_coord_sq (α β : K) :
     smul_smul]
   module
 
-/-- **The square-zero-or-idempotent directions.** Over a domain with `δ ≠ 0`, if `s = α + β e`
-satisfies `s² = δ s` and `β ≠ 0`, then `β² = 1` (so `s = e` or `s = δ − e`). -/
-theorem sq_coord_cases [IsDomain K] (hδ0 : δ ≠ 0) {α β : K} (hβ : β ≠ 0)
-    (h1 : α * α = δ * α) (h2 : 2 * α * β + β * β * δ = δ * β) : β * β = 1 := by
-  have hα : α * (α - δ) = 0 := by linear_combination h1
-  rcases mul_eq_zero.mp hα with ha | ha
-  · subst ha
-    have : δ * β * (β - 1) = 0 := by linear_combination h2
-    have hb : β - 1 = 0 :=
-      (mul_eq_zero.mp this).resolve_left (mul_ne_zero hδ0 hβ)
-    rw [sub_eq_zero.mp hb, mul_one]
-  · have hαδ : α = δ := sub_eq_zero.mp ha
-    subst hαδ
-    have : α * β * (β + 1) = 0 := by linear_combination h2
-    have hb : β + 1 = 0 :=
-      (mul_eq_zero.mp this).resolve_left (mul_ne_zero hδ0 hβ)
-    have : β = -1 := by linear_combination hb
-    rw [this]; ring
+/-- **The directions with `s² = δ s`.** Let `c δ = 1` and let `s = α + β e` satisfy `s² = δ s`.
+Then `1 − β²` is idempotent and annihilates `β`. So if no nonzero idempotent annihilates `β`,
+then `β² = 1` (over a domain: `s = e` or `s = δ − e`). -/
+theorem sq_coord_cases {c α β : K} (hc : c * δ = 1)
+    (h1 : α * α = δ * α) (h2 : 2 * α * β + β * β * δ = δ * β) :
+    (1 - β * β) * (1 - β * β) = 1 - β * β ∧ (1 - β * β) * β = 0 := by
+  have hc1 : (c * α) * (c * α) = c * α := by linear_combination c * c * h1 + c * α * hc
+  have hc2 : β * β = (1 - 2 * (c * α)) * β := by
+    linear_combination c * h2 + (β - β * β) * hc
+  have hu : (1 - 2 * (c * α)) * (1 - 2 * (c * α)) = 1 := by linear_combination 4 * hc1
+  have h0 : (1 - β * β) * β = 0 := by
+    linear_combination (-(β + (1 - 2 * (c * α)))) * hc2 - β * hu
+  exact ⟨by linear_combination (-β) * h0, h0⟩
 
 end Coord
 
@@ -92,22 +88,22 @@ end Coord
 
 section Model
 
-variable {K : Type*} [CommRing K] [IsDomain K]
+variable {K : Type*} [CommRing K]
 variable {C : Type*} [Category C] [Preadditive C] [Linear K C] [MonoidalCategory C]
 variable {X : C} (ev : X ⊗ X ⟶ 𝟙_ C) (coev : 𝟙_ C ⟶ X ⊗ X) {δ : K}
 variable {B : Type*} [Ring B] [Algebra K B]
 
 /-- **`End(X ⊗ X)` is free on `{1, ev ≫ coev}`.** Let `F : End(X ⊗ X) → B` and
-`R : TL₂(δ) → B` be injective `K`-algebra maps with `F(End(X ⊗ X)) ⊆ R(TL₂(δ))`, let `δ` be a unit
-and the cup-cap not a scalar. Then `cupCapAlg` is bijective. -/
+`R : TL₂(δ) → B` be injective `K`-algebra maps with `F(End(X ⊗ X)) ⊆ R(TL₂(δ))`, let `δ` be a unit.
+Suppose that `r • (ev ≫ coev)` is a scalar for no idempotent `r ≠ 0` of `K` (over a domain: the
+cup-cap is not a scalar). Then `cupCapAlg` is bijective. -/
 theorem cupCapAlg_bijective_of_model (hloop : coev ≫ ev = δ • 𝟙 (𝟙_ C)) (c : K)
     (hc : c * δ = 1) (F : End (X ⊗ X) →ₐ[K] B) (hF : Function.Injective F)
     (R : TL2 (R := K) δ →ₐ[K] B) (hR : Function.Injective R)
     (hrange : ∀ f : End (X ⊗ X), ∃ u, R u = F f)
-    (hns : ∀ a : K, cupCap ev coev ≠ algebraMap K _ a) :
+    (hns : ∀ r a : K, r * r = r → r • cupCap ev coev = algebraMap K _ a → r = 0) :
     Function.Bijective (cupCapAlg ev coev hloop) := by
   have hnzd := nzd_of_mul_eq_one hc
-  have hδ0 : δ ≠ 0 := fun h => by simp [h] at hc
   -- the image of the cup-cap in the model
   obtain ⟨s, hs⟩ := hrange (cupCap ev coev)
   obtain ⟨α, β, rfl⟩ := tl2_exists_coord δ s
@@ -118,13 +114,11 @@ theorem cupCapAlg_bijective_of_model (hloop : coev ≫ ev = δ • 𝟙 (𝟙_ C
       hs, Algebra.smul_def]
   rw [tl2_coord_sq, smul_add, smul_smul, smul_smul] at hss
   obtain ⟨h1, h2⟩ := tl2_coord_inj hnzd hss
-  have hβ : β ≠ 0 := by
-    intro hb
-    apply hns α
-    apply hF
-    rw [← hs, hb, zero_smul, add_zero, map_smul, map_one, AlgHom.commutes,
-      Algebra.algebraMap_eq_smul_one]
-  have hββ : β * β = 1 := sq_coord_cases hδ0 hβ h1 (by linear_combination h2)
+  obtain ⟨hi, h0⟩ := sq_coord_cases (α := α) (β := β) hc h1 (by linear_combination h2)
+  have hββ : β * β = 1 := by
+    refine (sub_eq_zero.mp (hns (1 - β * β) ((1 - β * β) * α) hi (hF ?_))).symm
+    rw [map_smul, ← hs, ← map_smul, smul_add, smul_smul, smul_smul, h0, zero_smul, add_zero,
+      map_smul, map_one, AlgHom.commutes, Algebra.algebraMap_eq_smul_one]
   -- `F ∘ cupCapAlg` in coordinates
   have key : ∀ a b : K, F (cupCapAlg ev coev hloop (a • 1 + b • tl2e δ)) =
       R ((a + b * α) • 1 + (b * β) • tl2e δ) := by
@@ -159,7 +153,7 @@ theorem nonempty_fusion_of_model (hloop : coev ≫ ev = δ • 𝟙 (𝟙_ C)) (
     (hc : c * δ = 1) (F : End (X ⊗ X) →ₐ[K] B) (hF : Function.Injective F)
     (R : TL2 (R := K) δ →ₐ[K] B) (hR : Function.Injective R)
     (hrange : ∀ f : End (X ⊗ X), ∃ u, R u = F f)
-    (hns : ∀ a : K, cupCap ev coev ≠ algebraMap K _ a) :
+    (hns : ∀ r a : K, r * r = r → r • cupCap ev coev = algebraMap K _ a → r = 0) :
     Nonempty (End (X ⊗ X) ≃ₐ[K] K × K) :=
   ⟨fusionSplit ev coev hloop
     (cupCapAlg_bijective_of_model ev coev hloop c hc F hF R hR hrange hns) c hc⟩

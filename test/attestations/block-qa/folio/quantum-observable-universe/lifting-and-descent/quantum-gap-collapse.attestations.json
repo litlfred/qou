@@ -200,6 +200,19 @@
         "reviewed_at": "2026-12-11T19:53:13.158Z",
         "reviewed_sha": "41cbba6f0dcd37da4c397e8414cb34ab34827ce8",
         "evidence": "quantum-gap-collapse.lean:177 quantum_gap_collapse compiled (std axioms): item 1 planck->0 and item 4 reebPeriod->atTop on nhdsWithin 1 (Ioi 1), item 2 jacksonDeriv of every real polynomial at z!=0 on 𝓝[≠]1; matches the new .md directions (1,4 from above, 2 punctured). Item 3 = braiding_monodromy_collapse (axioms propext, Quot.sound) from clause 3 of the classical limit functor, as proof.md Item 3 explains. Proof.md steps (continuity of hbar, inverse through positives, slope of f between z and qz, [n]_q) are the Lean steps. Serre-duality identification excluded from the theorem and in the remark."
+      },
+      {
+        "field_hash": {
+          "md": "1bdac51b69a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "notes": "Only the closing paragraph of the statement changed: it no longer expects the aether algebra to specialise to the canonical ring, and refers to prop:aether-classical-limit-canonical-ring. Items 1 to 4 and their Lean proof are unchanged from the review of 2026-12-11.",
+        "reviewed_tree": "67c40341f70d5685ee71a4e61a6fcd530e6bd01c"
       }
     ],
     "proof-rater-strategy-clarity": [

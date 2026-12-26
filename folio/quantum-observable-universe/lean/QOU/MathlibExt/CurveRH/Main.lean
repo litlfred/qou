@@ -1,12 +1,12 @@
 import QOU.MathlibExt.CurveRH.OneField
 import QOU.MathlibExt.CurveRH.BringZeta
-import QOU.MathlibExt.WeilLowerBound.NoDec
+import QOU.MathlibExt.WeilLowerBound.Main
 
 /-!
 # The Riemann hypothesis for curves over finite fields, with the lower bound proved
 
 `oneFieldLowerBound`: the input `OneFieldLowerBound` of `CurveRH.OneField` follows from
-`lowerBound_nd`, the lower bound on rational places, which needs no decidability of places.
+`lowerBound`, the lower bound on rational places.
 
 * `curveRH`: **every function field over a finite field satisfies the Riemann hypothesis**.
 * `isWeilZeta`: the Weil datum of every genus-4 function field.
@@ -45,12 +45,12 @@ theorem placeCount_one {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k F]
   push_cast
   rfl
 
-/-- **The lower bound over one field**, from `lowerBound_nd`. -/
+/-- **The lower bound over one field**, from `lowerBound`. -/
 theorem oneFieldLowerBound : OneFieldLowerBound.{u} := by
   intro K _ _ F _ _ _ _ _ _ _ _ _ E _ _ _ _ _ _ _ _ _ _ _ _ hk hP q₀ hq hq₀
   obtain ⟨P₀, hP₀⟩ := hP
   rw [placeCount_one]
-  exact lowerBound_nd hk P₀ hP₀ q₀ hq hq₀
+  exact lowerBound hk P₀ hP₀ q₀ hq hq₀
 
 variable {k : Type*} [Field k] [Finite k] {F : Type u} [Field F] [Algebra k F] [Algebra k[X] F]
   [Algebra (RatFunc k) F] [IsScalarTower k[X] (RatFunc k) F] [IsScalarTower k k[X] F]

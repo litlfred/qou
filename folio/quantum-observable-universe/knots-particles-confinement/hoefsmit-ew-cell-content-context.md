@@ -31,7 +31,7 @@ This modifies pattern multiplicities, impacts bar-self-duality, gives the Higgs-
 
 **Resolution of the dimension-collapse issue**
 
-On the $20$ standard tableaux of size $6$ on which $\sigma_1, \sigma_3, \sigma_5$ all act diagonally, the six EW patterns $W, Z, H, WZ, WH, ZH$ occur with tableau multiplicities $2, 1, 3, 3, 1, 2$, and the two non-EW patterns, the vacuum $(s,s,s)$ and the fully broken $(a,a,a)$, with multiplicity $4$ each. These are counts of tableaux, not ranks. The six EW patterns sit alongside the two non-EW patterns, resolving the dimension-collapse issue of the $H_2(q)$-only completeness sum.
+On the $20$ standard tableaux of size $6$ on which $\sigma_1, \sigma_3, \sigma_5$ all act diagonally, the six EW patterns $W, Z, H, WZ, WH, ZH$ occur with tableau multiplicities $2, 1, 3, 3, 1, 2$, and the two non-EW patterns, the vacuum $(s,s,s)$ and the fully broken $(a,a,a)$, with multiplicity $4$ each, by item 5 of the theorem. These are counts of tableaux, not ranks. The six EW patterns sit alongside the two non-EW patterns, resolving the dimension-collapse issue of the $H_2(q)$-only completeness sum.
 
 **The Plancherel weight is a degenerate special case**
 

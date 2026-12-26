@@ -75,14 +75,14 @@ theorem markovStabFactor_merge {R : Type*} [CommRing R] (Nq : R) {m n : ℕ}
     intensive isotopy invariant is by definition `n`-independent; the
     stabilisation factor is not, so normalising it away removes exactly this
     `n`-dependent (extensive) piece — the term the corpus has been hunting. -/
-theorem markovStabFactor_not_intensive {R : Type*} [Field R] (Nq : R)
-    (hNq1 : Nq ≠ 1) (hNq0 : Nq ≠ 0) {n : ℕ} (hn : 1 ≤ n) :
+theorem markovStabFactor_not_intensive {R : Type*} [CommRing R] (Nq : R)
+    (hNq1 : Nq ≠ 1) (hNq0 : Nq ∈ nonZeroDivisors R) {n : ℕ} (hn : 1 ≤ n) :
     markovStabFactor Nq (n + 1) ≠ markovStabFactor Nq n := by
   rw [markovStabFactor_succ Nq hn]
   intro hc
-  have hpos : markovStabFactor Nq n ≠ 0 := pow_ne_zero _ hNq0
-  have h1 : markovStabFactor Nq n * Nq = markovStabFactor Nq n * 1 := by rw [mul_one]; exact hc
-  exact hNq1 (mul_left_cancel₀ hpos h1)
+  have hpos : markovStabFactor Nq n ∈ nonZeroDivisors R := pow_mem hNq0 _
+  have h1 : markovStabFactor Nq n * (Nq - 1) = 0 := by linear_combination hc
+  exact hNq1 (sub_eq_zero.mp ((mul_left_mem_nonZeroDivisors_eq_zero_iff hpos).mp h1))
 
 /-- **Closed form of the accumulated log-exponent.** Over `A` strands the
     stabilisation exponent is `A - 1`, an affine function of `A` with unit slope:

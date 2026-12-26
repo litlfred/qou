@@ -1,4 +1,4 @@
-*The :refterm[aether parameter]{#aether-parameter} $q$ admits a complex extension
+*The :refterm[aether deformation parameter]{#aether-parameter} $q$ admits a complex extension
 ([complex base-ring polymorphism of the pre-archimedean aether](../mass-theory/q-zero-complex-extension.md)).
 The current QOU framework's observables (categorical masses
 $\mathfrak{m}_{q,\mathcal{K}} = |\mathrm{tr}_M|$ and per-braid
@@ -95,7 +95,7 @@ $\mathcal{W}(1) = 1/4$. So the missing object is **not** the rate.
 
 This re-scopes candidate (iii) rather than discharging it, and it re-scopes it
 *against* the candidate. Every factor above is real for real $q$: a modulus
-squared, $[2]_q = q + q^{-1}$, a trace ratio, and $Q^5$. The framework therefore
+squared, $[2]_q = q + q^{-1}$, a squared matrix element, and $Q^5$. The framework therefore
 produces a decay width with **no $\mathrm{Im}\,q$ anywhere** — the same posture
 the mass formula takes. What (iii) needs is not a width the framework lacks but
 a reason a width should require $\mathrm{Im}\,q$ when the framework's own does
@@ -103,11 +103,10 @@ not: this shows that the framework's construction needs no
 $\mathrm{Im}\,q$, not that no construction does.
 
 What the rate formula genuinely lacks is its **scale**, not its shape. The
-weak-scale crossing count $N_v$ in $v = N_v\,\mathfrak{E}_\times\,\mu_0$ is
+weak-scale crossing count $N_v$ in $v = N_v\,m_e/3$ is
 undetermined, so $G_F$ enters numerically from experiment;
 [the Fermi-relation block](../predicted-spectra/hadron-half-life-fermi.md)
-lists it as open computation 1. Since $m_e = 3\mathfrak{E}_\times\mu_0$, both
-$\mathfrak{E}_\times$ and $\mu_0$ cancel and
+lists it as open computation 1. Its value
 $N_v = 3v/m_e = 1445519.51 \pm 0.37$ is $q$-independent — carrying no anchor and
 no Markov-parameter convention.
 
@@ -199,8 +198,8 @@ present; the third is not.
   opposite of an absence — the rate formula is manifestly real at real $q$, so
   it exhibits a width needing no $\mathrm{Im}\,q$. Separately, the reciprocal
   mechanism $\Gamma = \hbar/\mathfrak{Q}_\beta$ misses $\Gamma_n$ by $24.02$
-  orders of magnitude, and the rate's overall scale is imported pending the
-  weak-scale crossing count $N_v$.
+  orders of magnitude, and the rate's overall scale is imported, because
+  the weak-scale crossing count $N_v$ has not been derived.
 
 The framework's mass formula explicitly **projects away** Im(q)
 content via $|\cdot|$, so no mass observable can detect Im(q)

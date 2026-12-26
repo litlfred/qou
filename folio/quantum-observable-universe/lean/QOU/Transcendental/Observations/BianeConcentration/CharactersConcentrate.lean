@@ -25,6 +25,9 @@ namespace QOU.Observations.BianeConcentration
 open Finset Equiv MathlibExt.PermutationLengthOverlap MathlibExt.CharacterSecondMoment
 open QOU.BraidKnot QOU.BraidKnot.Specht QOU.BraidKnot.SpechtClassification
 
+/-- **Biane, Theorem 2** (characters concentrate).
+
+Cited result: arxiv-math-0006111v2#theorem:2 -/
 theorem bianeTheorem2 : BianeTheorem2 := by
   intro c n hc
   -- the constants

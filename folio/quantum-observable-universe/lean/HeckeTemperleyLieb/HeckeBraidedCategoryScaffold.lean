@@ -48,11 +48,11 @@ that τ's domain requires. **No instance for general n** — Mathlib has no `H_n
 for n≥3, so this is the OPEN source-category infrastructure (F1/F2). PRIMARY: its
 signature binds no other conjecture class. Concrete slices are proved at n=2
 (`heckeQuadratic_h2` below) and n=3 (`QOU.Machinery.H3.mulσ₀_hecke`). -/
-class HeckeBraidedPresentation (R : Type*) [Field R] (q : R) (H : Type*)
+class HeckeBraidedPresentation (R : Type*) [CommRing R] (q : Rˣ) (H : Type*)
     [Ring H] [Algebra R H] (σ : ℕ → H) : Prop where
   /-- Hecke quadratic relation `σᵢ² = (q − q⁻¹)·σᵢ + 1` (Skein / R-matrix
   eigenvalue equation). -/
-  hecke_quadratic : ∀ i, σ i * σ i = (q - q⁻¹) • σ i + 1
+  hecke_quadratic : ∀ i, σ i * σ i = (q - (↑q⁻¹ : R)) • σ i + 1
   /-- Braid relation `σᵢ σᵢ₊₁ σᵢ = σᵢ₊₁ σᵢ σᵢ₊₁` — the Yang–Baxter / hexagon
   shadow (the braiding datum F2). -/
   braid_adjacent : ∀ i, σ i * σ (i + 1) * σ i = σ (i + 1) * σ i * σ (i + 1)
@@ -64,18 +64,18 @@ with eigenvalues `q, −q⁻¹` (diagonal) satisfies the Hecke quadratic
 `σ² = (q − q⁻¹)·σ + 1`. Realizes the `hecke_quadratic` field content at n=2 (the
 single-generator case), complementing the n=3 operator identity
 `QOU.Machinery.H3.mulσ₀_hecke`. -/
-theorem heckeQuadratic_h2 {R : Type*} [Field R] (q : R) (hq : q ≠ 0) :
-    let σ : Matrix (Fin 2) (Fin 2) R := Matrix.of ![![q, 0], ![0, -q⁻¹]]
-    σ * σ = (q - q⁻¹) • σ + 1 := by
+theorem heckeQuadratic_h2 {R : Type*} [CommRing R] (q : Rˣ) :
+    let σ : Matrix (Fin 2) (Fin 2) R := Matrix.of ![![q, 0], ![0, -(↑q⁻¹ : R)]]
+    σ * σ = (q - (↑q⁻¹ : R)) • σ + 1 := by
   intro σ
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [σ, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
       Matrix.cons_val_zero, Matrix.cons_val_one]
   · -- (0,0): q·q = (q − q⁻¹)·q + 1, using q⁻¹·q = 1
-    rw [sub_mul, inv_mul_cancel₀ hq]; ring
+    rw [sub_mul, q.inv_mul]; ring
   · -- (1,1): q⁻¹·q⁻¹ = −((q − q⁻¹)·q⁻¹) + 1, using q·q⁻¹ = 1
-    rw [sub_mul, mul_inv_cancel₀ hq]; ring
+    rw [sub_mul, q.mul_inv]; ring
 
 /-! ## Tier 2 — general-n Markov stabilization (§3b DEPENDENT conjecture, OPEN) -/
 
@@ -93,7 +93,7 @@ equation). Base cases n=2,3 are the concrete Markov reductions
 (`QOU.Machinery.H3.trM_markov_σ₁`); general `n` is OPEN — **no instance**.
 DEPENDENT: it binds `HeckeBraidedPresentation`, so the dependency is visible in
 the type (never smuggled as an unconditional assertion). -/
-class MarkovStabilization (R : Type*) [Field R] (q : R)
+class MarkovStabilization (R : Type*) [CommRing R] (q : Rˣ)
     (Hn Hn1 : Type*) [Ring Hn] [Ring Hn1] [Algebra R Hn] [Algebra R Hn1]
     (σn : ℕ → Hn) (σn1 : ℕ → Hn1)
     [HeckeBraidedPresentation R q Hn σn] [HeckeBraidedPresentation R q Hn1 σn1]

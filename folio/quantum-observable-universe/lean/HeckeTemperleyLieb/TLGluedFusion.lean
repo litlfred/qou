@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
-import HeckeTemperleyLieb.TLGluedModular
+import HeckeTemperleyLieb.TLGluedFusionRoot
 import MathlibExt.RibbonModularRelations
 import MathlibExt.StablyFreeRankOne
 
@@ -19,10 +19,8 @@ With the hypotheses and the objects `V_0, …, V_k` of `isModularFamily`, over a
 * `sum_fusionN_mul`: the entries of the `S`-matrix, and so the dimensions, multiply by this rule;
 * `verlinde_formula`: `-2 (k + 2) N_{ij}^m = (A² - A⁻²)² Σ_l S_{li} S_{lj} S_{lm} / [l + 1]`.
 
-The proof is an induction on `j`. The morphisms `V_l ⟶ V_i ⊗ V_{j+1} ⊗ V` are computed in two ways:
-by splitting `V_{j+1} ⊗ V`, and by moving `V` to the left and splitting `V_l ⊗ V`. This gives
-`Hom (V_l, V_i ⊗ V_{j+2}) × R^m ≃ R^{n}` with `m ≤ 1`, and one free summand cancels over any
-commutative ring (`Module.nonempty_equiv_fin_of_prod_equiv`).
+The fusion rules need neither the order of `A` nor a unit `2 (k + 2)`: they are proved in
+`TLGluedFusionRoot`.
 
 -- Ref: [turaev1994] Turaev, Quantum Invariants of Knots and 3-Manifolds, de Gruyter 1994, II.4, XII
 -- Ref: [verlinde1988] Verlinde, Nucl. Phys. B 300 (1988)
@@ -37,13 +35,6 @@ open QOU.HeckeTemperleyLieb.TLGlued QOU.HeckeTemperleyLieb.TLGluedTensor
 open QOU.HeckeTemperleyLieb.TLGluedMonoidal QOU.HeckeTemperleyLieb.TLZigzag
 open _root_.MathlibExt _root_.MathlibExt.RibbonTrace
 
-/-- The truncated Clebsch–Gordan multiplicity of `V_l` in `V_i ⊗ V_j` at level `k`. -/
-def fusionN (k i j l : ℕ) : ℕ :=
-  if l ≤ i + j ∧ i ≤ j + l ∧ j ≤ i + l ∧ i + j + l ≤ 2 * k ∧ (i + j + l) % 2 = 0 then 1 else 0
-
-theorem fusionN_le_one (k i j l : ℕ) : fusionN k i j l ≤ 1 := by
-  unfold fusionN; split_ifs <;> omega
-
 section
 
 variable {K : Type*} [CommRing K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1} {k : ℕ}
@@ -54,32 +45,8 @@ include hA hδ hι
 /-- `Hom (V_l, V_a)` is `K` for `l = a ≤ k` and `0` otherwise. -/
 theorem nonempty_hom_obj (h0 : qint δ (k + 2) = 0) (hz : (-A ^ 2) ^ (k + 2) = -1)
     (hℓ : IsUnit (2 * ((k : K) + 2))) (l a : ℕ) (hl : l ≤ k + 1) (ha : a ≤ k + 1) :
-    Nonempty ((obj T hε hU l hl ⟶ obj T hε hU a ha) ≃ₗ[K] (Fin (fusionN k a 0 l) → K)) := by
-  letI := braidedCategory (T := T) (hε := hε) hA hδ hι
-  letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
-  have hzero : (∀ f : obj T hε hU l hl ⟶ obj T hε hU a ha, f = 0) → fusionN k a 0 l = 0 →
-      Nonempty ((obj T hε hU l hl ⟶ obj T hε hU a ha) ≃ₗ[K] (Fin (fusionN k a 0 l) → K)) := by
-    intro h hn
-    haveI := subsingleton_of_forall_eq _ h
-    rw [hn]
-    exact ⟨LinearEquiv.ofSubsingleton _ _⟩
-  rcases Nat.lt_or_ge k l with hlk | hlk
-  · obtain rfl : l = k + 1 := by omega
-    refine hzero (fun f => ?_) (by unfold fusionN; split_ifs <;> omega)
-    rw [← Category.id_comp f, id_obj_last hU h0, Limits.zero_comp]
-  rcases Nat.lt_or_ge k a with hak | hak
-  · obtain rfl : a = k + 1 := by omega
-    refine hzero (fun f => ?_) (by unfold fusionN; split_ifs <;> omega)
-    rw [← Category.comp_id f, id_obj_last hU h0, Limits.comp_zero]
-  have hM := isModularFamily (T := T) (hε := hε) hU hA hδ hι h0 hz hℓ
-  by_cases hla : l = a
-  · subst hla
-    have hn : fusionN k l 0 l = 1 := by unfold fusionN; split_ifs <;> omega
-    rw [hn]
-    exact ⟨(LinearEquiv.ofBijective (LinearMap.toSpanSingleton K _ (𝟙 (obj T hε hU l hl)))
-      (end_obj hU l hlk)).symm ≪≫ₗ (LinearEquiv.funUnique (Fin 1) K K).symm⟩
-  · exact hzero (hM.hom_eq_zero (i := ⟨l, by omega⟩) (j := ⟨a, by omega⟩)
-      fun h => hla (congrArg Fin.val h)) (by unfold fusionN; split_ifs <;> omega)
+    Nonempty ((obj T hε hU l hl ⟶ obj T hε hU a ha) ≃ₗ[K] (Fin (fusionN k a 0 l) → K)) :=
+  free_hom_obj hU h0 l a hl ha
 
 /-- **Morphism modules of the fusion products**: `Hom (V_l, V_i ⊗ V_j)` is free of rank
 `N_{ij}^l`. -/
@@ -87,89 +54,16 @@ theorem nonempty_hom_obj_tensor (h0 : qint δ (k + 2) = 0) (hz : (-A ^ 2) ^ (k +
     (hℓ : IsUnit (2 * ((k : K) + 2))) (i : ℕ) (hi : i ≤ k) :
     ∀ (j : ℕ) (hj : j ≤ k + 1) (l : ℕ) (hl : l ≤ k + 1),
       Nonempty ((obj T hε hU l hl ⟶ obj T hε hU i (by omega) ⊗ obj T hε hU j hj) ≃ₗ[K]
-        (Fin (fusionN k i j l) → K)) := by
-  have hD := nonempty_hom_obj (T := T) (hε := hε) hU hA hδ hι h0 hz hℓ
-  intro j
-  induction j using Nat.twoStepInduction with
-  | zero =>
-    intro hj l hl
-    obtain ⟨e⟩ := hD l i hl (by omega)
-    exact ⟨homCongrLinear (Iso.refl _) (ρ_ (obj T hε hU i (by omega))) ≪≫ₗ e⟩
-  | one =>
-    intro hj l hl
-    rw [obj_one]
-    rcases i with _ | m
-    · obtain ⟨e⟩ := hD l 1 hl hj
-      rw [obj_one] at e
-      have hn : fusionN k 0 1 l = fusionN k 1 0 l := by unfold fusionN; split_ifs <;> omega
-      rw [hn]
-      exact ⟨homCongrLinear (Iso.refl _) (λ_ (strand T hε)) ≪≫ₗ e⟩
-    · obtain ⟨s⟩ := (isSplit_obj (T := T) (hε := hε) hU m (by omega)).homEquivRight K
-        (obj T hε hU l hl)
-      obtain ⟨e₁⟩ := hD l (m + 2) hl (by omega)
-      obtain ⟨e₂⟩ := hD l m hl (by omega)
-      exact Module.nonempty_equiv_fin_of_prod_equiv (m := 0) (by omega) (fusionN_le_one _ _ _ _)
-        (by unfold fusionN; split_ifs <;> omega)
-        (LinearEquiv.prodUnique ≪≫ₗ s ≪≫ₗ LinearEquiv.prodCongr e₁ e₂)
-  | more j ih0 ih1 =>
-    intro hj l hl
-    rcases Nat.lt_or_ge k l with hlk | hlk
-    · obtain rfl : l = k + 1 := by omega
-      haveI : Subsingleton (obj T hε hU (k + 1) hl ⟶
-          obj T hε hU i (by omega) ⊗ obj T hε hU (j + 2) hj) :=
-        subsingleton_of_forall_eq 0 fun f => by
-          rw [← Category.id_comp f, id_obj_last hU h0, Limits.zero_comp]
-      have hn : fusionN k i (j + 2) (k + 1) = 0 := by unfold fusionN; split_ifs <;> omega
-      rw [hn]
-      exact ⟨LinearEquiv.ofSubsingleton _ _⟩
-    set Z := obj T hε hU i (by omega) ⊗ obj T hε hU (j + 1) (by omega) with hZ
-    -- split the last strand off the second factor
-    have hs := (isSplit_obj (T := T) (hε := hε) hU j hj).whiskerLeft
-      (obj T hε hU i (by omega))
-    obtain ⟨s⟩ := hs.homEquivRight K (obj T hε hU l hl)
-    obtain ⟨e₀⟩ := ih0 (by omega) l hl
-    -- move the strand to the source
-    let t : (obj T hε hU l hl ⟶ obj T hε hU i (by omega) ⊗ obj T hε hU (j + 1) (by omega) ⊗
-        strand T hε) ≃ₗ[K] (obj T hε hU l hl ⊗ strand T hε ⟶ Z) :=
-      homCongrLinear (Iso.refl _) (α_ _ _ _).symm ≪≫ₗ
-        (tensorRightHomLinearEquiv K (obj T hε hU l hl) (strand T hε) (strand T hε) Z).symm
-    let c := (LinearEquiv.prodCongr (LinearEquiv.refl K _) e₀.symm) ≪≫ₗ s.symm ≪≫ₗ t
-    rcases l with _ | m
-    · obtain ⟨e₁⟩ := ih1 (by omega) 1 (by omega)
-      rw [obj_one] at e₁
-      exact Module.nonempty_equiv_fin_of_prod_equiv (b := 0) (fusionN_le_one _ _ _ _)
-        (fusionN_le_one _ _ _ _) (by unfold fusionN; split_ifs <;> omega)
-        (c ≪≫ₗ homCongrLinear (λ_ (strand T hε)) (Iso.refl _) ≪≫ₗ e₁ ≪≫ₗ LinearEquiv.prodUnique.symm)
-    · obtain ⟨u⟩ := (isSplit_obj (T := T) (hε := hε) hU m (by omega)).homEquivLeft K Z
-      obtain ⟨e₁⟩ := ih1 (by omega) (m + 2) (by omega)
-      obtain ⟨e₂⟩ := ih1 (by omega) m (by omega)
-      exact Module.nonempty_equiv_fin_of_prod_equiv (fusionN_le_one _ _ _ _)
-        (fusionN_le_one _ _ _ _) (by unfold fusionN; split_ifs <;> omega)
-        (c ≪≫ₗ u ≪≫ₗ LinearEquiv.prodCongr e₁ e₂)
+        (Fin (fusionN k i j l) → K)) :=
+  free_hom_obj_tensor hU h0 i hi
 
 /-- **Fusion rules of the Temperley–Lieb modular category**: `V_i ⊗ V_j` is the direct sum of the
 `V_l` with `|i - j| ≤ l ≤ min (i + j) (2 k - i - j)` and `i + j + l` even, each once. -/
 theorem isSumOf_obj_tensor (h0 : qint δ (k + 2) = 0) (hz : (-A ^ 2) ^ (k + 2) = -1)
     (hℓ : IsUnit (2 * ((k : K) + 2))) (i j : Fin (k + 1)) :
     IsSumOf (fun l : Fin (k + 1) => obj T hε hU l (by omega))
-      (obj T hε hU i (by omega) ⊗ obj T hε hU j (by omega)) fun l => fusionN k i j l := by
-  letI := braidedCategory (T := T) (hε := hε) hA hδ hι
-  letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
-  have hM := isModularFamily (T := T) (hε := hε) hU hA hδ hι h0 hz hℓ
-  rcases subsingleton_or_nontrivial K with hK | hK
-  · -- over the zero ring every object is zero
-    have hall : ∀ {X Y : TLMonObj T hε} (f g : X ⟶ Y), f = g := fun f g =>
-      (Module.subsingleton K _).elim f g
-    exact ⟨fun _ _ => 0, fun _ _ => 0, fun _ _ _ => hall _ _, hall _ _⟩
-  have e := fun l : Fin (k + 1) => nonempty_hom_obj_tensor (T := T) (hε := hε) hU hA hδ hι h0 hz hℓ
-    i (by omega) j (by omega) l (by omega)
-  haveI : ∀ l : Fin (k + 1), Module.Free K (obj T hε hU l (by omega) ⟶
-      obj T hε hU i (by omega) ⊗ obj T hε hU j (by omega)) := fun l =>
-    let ⟨e⟩ := e l; Module.Free.of_equiv e.symm
-  have := (hM.isSumOf_finrank (obj T hε hU i (Fin.isLt _).le ⊗ obj T hε hU j (Fin.isLt _).le)).1
-  convert this using 2 with l
-  obtain ⟨e⟩ := e l
-  rw [e.finrank_eq, Module.finrank_fin_fun]
+      (obj T hε hU i (by omega) ⊗ obj T hε hU j (by omega)) fun l => fusionN k i j l :=
+  isSumOf_obj_tensor_root hU h0 i j
 
 /-- The twist of `V_i`. -/
 theorem twist_obj (hU : ∀ j ≤ k, IsUnit (qint δ (j + 1))) (i : ℕ) (hi : i ≤ k) :

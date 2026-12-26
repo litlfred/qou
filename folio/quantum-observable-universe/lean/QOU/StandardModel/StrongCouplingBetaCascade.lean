@@ -177,8 +177,10 @@ compression; and (4) the baryon `[3]_q` colour-junction cell and Type-B reflecti
 cleared dressed-scale quotient `Λ [3]_q² = (q² + 2) m_p`.
 
 The Archimedean step of item (3) (`Φ' (u) = u / (u + r)`) is
-`qcdTwoLoopExactPotential_hasDerivAt`; the integrated identity and the Lambert-`W₋₁` inversion
-are cited (Gardi–Grunberg–Karliner 1998), not stated in Lean. -/
+`qcdTwoLoopExactPotential_hasDerivAt`; the integrated identity
+(`qcdTwoLoopExactPotential_integrated_mu`) and the Lambert-`W₋₁` inversion
+(`qcdTwoLoop_lambert`, `qcdTwoLoop_branch_unique`), cited to Gardi–Grunberg–Karliner 1998,
+are proved in the same T3 file. -/
 theorem strong_coupling_beta_cascade_master
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q qi mp mu Lam L_IR L_c L_b L_Z u1 dL du Nf as_lo as_hi pi_sq : R)

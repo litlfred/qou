@@ -107,8 +107,8 @@ namespace Polygon
 variable (Q : Polygon ℝ (Fin 3 → ℝ))
 
 lemma sample_v (S : Finset ℝ) (h : 3 ≤ (Q.sampleVerts S).length)
-    (i : Fin ((ofList (Q.sampleVerts S) h).n + 1)) :
-    (ofList (Q.sampleVerts S) h).v i =
+    (i : Fin ((ofList ℝ (Q.sampleVerts S) h).n + 1)) :
+    (ofList ℝ (Q.sampleVerts S) h).v i =
       Q.param (S.orderEmbOfFin rfl ⟨i.val, by
         have := i.isLt; simp only [ofList_n, length_sampleVerts] at this h; omega⟩) := by
   rw [ofList_v]
@@ -280,7 +280,7 @@ lemma refTimes_ray (hL : L.IsBraided) (m : Fin L.k) (t : ℝ) (ht : t ∈ refTim
 
 /-- The refined component. -/
 noncomputable def refComp (m : Fin L.k) : Polygon ℝ (Fin 3 → ℝ) :=
-  Polygon.ofList ((L.comp m).sampleVerts (refTimes L m))
+  Polygon.ofList ℝ ((L.comp m).sampleVerts (refTimes L m))
     (by rw [Polygon.length_sampleVerts]; exact (L.comp m).three_le_card (refTimes_vertex L m))
 
 lemma refComp_n (m : Fin L.k) : (refComp L m).n + 1 = (refTimes L m).card := by

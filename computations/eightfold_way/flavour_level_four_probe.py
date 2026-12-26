@@ -101,6 +101,7 @@ def main():
         "producer": "computations/eightfold_way/flavour_level_four_probe.py",
         "preregistration": "computations/eightfold_way/PREREGISTRATION_flavour_level_four.md",
         "q0Anchor": "independent",
+        "q0AnchorReason": "exact Fraction and sympy rational arithmetic for level-four flavour fusion; no q0 evaluation",
         "arithmetic": "exact: Fraction and sympy rationals",
         "fitted_parameters": 0,
         "dynkin_indices_3dim": {k: str(v) for k, v in idx.items()},

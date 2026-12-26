@@ -41,10 +41,9 @@ open QOU.BraidKnot.SytSmallShapeCountsLarger
 namespace QOU.BraidKnot
 
 /-! §7c base ring. The whole table is Hecke seminormal-form algebra:
-`sigmaOneCharacter` is already generic over `[Field R]`, and
-`sigmaOneCharacter_eq_card_mul` additionally wants `(2 : R) ≠ 0` — the same
-characteristic condition the `meson-em-sinh-closed-form` port needed. -/
-variable {R : Type*} [Field R] [CharZero R]
+`sigmaOneCharacter` and `sigmaOneCharacter_eq_card_mul` hold over
+any `[CommRing R]`, for any `q`. -/
+variable {R : Type*} [CommRing R]
 
 /-- The four self-conjugate partition labels recorded in the table. -/
 inductive SelfConjugatePartition
@@ -92,7 +91,7 @@ theorem card_rowClass_shapeOf (lam : SelfConjugatePartition) :
     `|R_row| = |R_col|` (`sigmaOneCharacter_eq_card_mul`) and the per-shape counts
     `|R_row| = c_λ`. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/symbolic-character-table.md
-theorem symbolic_character_table (q h : R) (hq : q ≠ 0) (lam : SelfConjugatePartition) :
+theorem symbolic_character_table (q h : R) (lam : SelfConjugatePartition) :
     chiSigma q h lam = (cCoefficient lam : R) * h := by
   have hsc : (shapeOf lam).transpose = shapeOf lam := by
     cases lam
@@ -107,9 +106,9 @@ theorem symbolic_character_table (q h : R) (hq : q ≠ 0) (lam : SelfConjugatePa
     · exact card_ge_two_mu321
     · exact card_ge_two_mu4111
   simp only [chiSigma]
-  rw [sigmaOneCharacter_eq_card_mul hsc hge q h hq two_ne_zero]
+  rw [sigmaOneCharacter_eq_card_mul hsc hge q h]
   have hc : ((rowClass (shapeOf lam)).card : R) = (cCoefficient lam : R) := by
-    exact_mod_cast card_rowClass_shapeOf lam
+    rw [← card_rowClass_shapeOf lam, Int.cast_natCast]
   rw [hc]
 
 /-! ## Concrete `[3,1,1]` pair/triple characters (sorry-free algebra)
@@ -127,7 +126,6 @@ def chi311_farPair (h : R) : R := h ^ 2 - 2
 /-- Manuscript triple character: `χ_{[3,1,1]}(σᵢσ_{i+1}σ_{i+2}) = −h`. -/
 def chi311_triple (h : R) : R := -h
 
-omit [CharZero R] in
 /-- **Commutation defect**: the adjacent-pair and far-commuting-pair characters of
     `[3,1,1]` differ by exactly `2` — the braid-relation contribution lost when the
     generators commute. -/
@@ -136,7 +134,6 @@ theorem chi311_pair_commutation_defect (h : R) :
   unfold chi311_adjacentPair chi311_farPair
   ring
 
-omit [CharZero R] in
 /-- **Adjacent-pair character is the square of the triple character**:
     `χ(σᵢσ_{i+1}) = χ(σᵢσ_{i+1}σ_{i+2})²` (both `h²`). -/
 theorem chi311_adjacent_eq_triple_sq (h : R) :

@@ -245,6 +245,23 @@
         "reviewed_sha": "5f209b510c5b50294fd755d263c17c75d49be3ed",
         "severity": "major",
         "evidence": "Relies on CODATA free-particle masses, E_0=0.7823 MeV, and alpha=m_e*8G from binding-scale-catalan (whose proof does not establish the identification). Empirical constants inside a formal proof; the per-term 'physical scale' reading is not derived."
+      },
+      {
+        "field_hash": {
+          "md": "95f2155d4df5",
+          "ts": "04302ff3fd17"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The text calls itself an argument and not a proof, states that the scale assignment is assumed, and keeps measured inputs under a comparison heading.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

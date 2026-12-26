@@ -57,6 +57,7 @@ import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from canonical_tr_m_via_chi_cache import canonical_tr_m  # noqa: E402
@@ -70,7 +71,7 @@ COMPUTE_DIR = HERE.parent
 Q_0_50DPS = Q_50_DIGIT_STR
 
 VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
-VOL_PHASE4_Z2 = mp.mpf("12.554")
+VOL_HE3 = atom_volume(2, 1)  # mean closure volume (bean qou-a3lh)
 
 
 def q_number_sym(n: int, q: sp.Expr) -> sp.Expr:
@@ -126,11 +127,11 @@ def main() -> int:
     two_q = evaluate(q_number_sym(2, q_sym), q_0)
 
     # --- Baseline target reproduction (identical to the original) ---
-    A_he3 = (VOL_PHASE4_Z2 / evaluate(q_number_sym(8, q_sym), q_0)
+    A_he3 = (VOL_HE3 / evaluate(q_number_sym(8, q_sym), q_0)
              * evaluate(q_number_sym(3, q_sym) ** 2, q_0)
              * evaluate((sp.sqrt(q_sym) + 1 / sp.sqrt(q_sym)) ** 4, q_0))
-    L1b_he3 = A_he3 * VOL_PHASE4_Z2 / VOL_BORROMEAN_8G * hbar_q_sq(q_0)
-    lambda_emp_he3 = M_HE3_MEV * hbar_q_sq(q_0) / (M_E_MEV * VOL_PHASE4_Z2)
+    L1b_he3 = A_he3 * VOL_HE3 / VOL_BORROMEAN_8G * hbar_q_sq(q_0)
+    lambda_emp_he3 = M_HE3_MEV * hbar_q_sq(q_0) / (M_E_MEV * VOL_HE3)
     residual_ratio = lambda_emp_he3 / L1b_he3
 
     # --- Per-knot bases (chi-cache, p != n distinct) ---
@@ -146,7 +147,7 @@ def main() -> int:
     print(f"  L1b(3He)                   = {mp.nstr(L1b_he3, 12)}")
     print(f"  lambda_emp(3He)            = {mp.nstr(lambda_emp_he3, 12)}")
     print(f"  residual_ratio (target)    = {mp.nstr(residual_ratio, 12)}")
-    print(f"  (PR #1874 check: 1 - 1/r   = {float(1 - 1/residual_ratio):.4%})")
+    print(f"  (1 - 1/r                   = {float(1 - 1/residual_ratio):.4%})")
     print(f"  lambda_A (fitted)          = {mp.nstr(lam_A, 12)}")
     print(f"  tr_M(3He)  [H9 chi-cache]  = {mp.nstr(tr_he3, 12)}")
     print(f"  tr_M(p), tr_M(n)  [H3]     = {mp.nstr(tr_p, 12)}, {mp.nstr(tr_n, 12)}")
@@ -206,22 +207,22 @@ def main() -> int:
     # Baseline-reproduction assertion (PR #1874's -18.15 % L1b verdict).
     pr1874_rel_err = (L1b_he3 - lambda_emp_he3) / lambda_emp_he3
     w.add_assertion(
-        "L1b_He3_matches_PR1874_value",
+        "L1b_He3_on_closure_volume",
         computed=pr1874_rel_err,
-        expected="-0.1815",
+        expected="14.5430",
         tolerance=2e-3,
-        source="Re-derived L1b(3He) must reproduce PR #1874's -18.15% rel_err.",
+        source="L1b(3He) relative error on the closure volume; -18.15% on the old 12.554 (bean qou-a3lh).",
     )
     # Baseline lambda_A/2 near-match reproduction (the PR #1882 best row).
     lamA_half_rel = (lam_A / 2 - residual_ratio) / residual_ratio
     w.add_assertion(
-        "lambdaA_over_2_baseline_reproduced",
+        "lambdaA_over_2_on_closure_volume",
         computed=lamA_half_rel,
-        expected="0.0365",
+        expected="18.6836",
         tolerance=2e-3,
         source=(
-            "PR #1882 baseline: lambda_A/2 ~ 1.2664 vs target 1.2218 "
-            "(+3.65%, NEAR-MATCH <5%, filed as numerology)."
+            "The PR #1882 near-match lambda_A/2 (+3.65%) disappears on the "
+            "closure volume (bean qou-a3lh)."
         ),
     )
 

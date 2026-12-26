@@ -225,7 +225,7 @@ def main() -> int:
     w.add_parameter("pair_gen_not_wired",
                     "pass (STRUCTURAL declaration, not measured: pair-gen is reported "
                     "as a residual column only)")
-    out = w.save()
+    out = w.save(extra={"q0Anchor": "muon", "q0AnchorReason": "reads LO proton and neutron masses from canonical_mass facade (muon-anchored)"})
     print(f"\n  witness -> {out}")
     return 0
 

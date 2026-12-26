@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fusion-rule-semisimple",
     "papers/quantum-observable-universe/blocks/def-quantum-gauge-group",
-    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
+    "papers/quantum-observable-universe/blocks/prop-temperley-lieb-comodule-maps",
     "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
   ],
   "text": "fusion-rule-semisimple-proof.md",

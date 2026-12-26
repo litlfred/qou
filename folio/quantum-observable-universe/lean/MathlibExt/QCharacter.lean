@@ -16,7 +16,7 @@ Concretely `e_{q,c}` is a theta quotient (Sauloy); constructing it requires anal
 multiplier is `q`-invariant (elliptic). That ellipticity is exactly why `P`'s entries are
 theta quotients rather than complex constants.
 
-Results (generic `CommRing`, then `Field` for the ratio):
+Results (generic `CommRing`; ratios are stated by cross-multiplication):
 - `IsQChar.mul` — q-characters multiply: `e_{q,c}·e_{q,d} = e_{q,cd}`.
 - `isQChar_one` — the constant `1` is `e_{q,1}`.
 - `c1_det_character` — for the C1 exponents (`λ₊·λ₋ = q−1 = det A(0)`), the product of their
@@ -26,11 +26,11 @@ Results (generic `CommRing`, then `Field` for the ratio):
 
 **Scope.** The q-character algebra + the elliptic-ratio fact. The analytic construction of
 `e_{q,c}` (theta) and the ∞ slope-½ Stokes multipliers are NOT here — beaned (`qou-xufp`).
-§7c: generic `CommRing`; `Field` only for the ratio. Sorry-free. No fit; nothing wired.
+§7c: generic `CommRing`. Sorry-free. No fit; nothing wired.
 
 -- Ref: [leitner2026] library/equations-aux-q-differences/Equations_aux_q-differences.pdf (DRSZ, q-characters e_{q,c})
 -/
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.Ring
 
 namespace QCharacter
@@ -64,14 +64,13 @@ theorem c1_det_character {q lp lm : R} {ep em : R → R}
   rwa [hdet] at h
 
 /-- **The ellipticity source (why the Birkhoff matrix is theta-valued).** If `f` and `g` are
-two q-characters with the *same* nonzero multiplier `c`, their ratio `f/g` is `q`-invariant
-(elliptic). The connection matrix `P = (X^∞)⁻¹X^0` compares two solutions with matching
-exponents, so its entries are such ratios — elliptic, hence theta quotients, not constants. -/
-theorem IsQChar.ratio_qInvariant {K : Type*} [Field K] {q c : K} {f g : K → K}
-    (hf : IsQChar q c f) (hg : IsQChar q c g) (hc : c ≠ 0) :
-    QInvariant q (fun x => f x / g x) := by
-  intro x
-  show f (q * x) / g (q * x) = f x / g x
-  rw [hf x, hg x, mul_div_mul_left _ _ hc]
+two q-characters with the *same* multiplier, the ratio `f : g` is `q`-invariant (elliptic),
+stated without division as `f(qx)·g(x) = f(x)·g(qx)`. The connection matrix
+`P = (X^∞)⁻¹X^0` compares two solutions with matching exponents, so its entries are such
+ratios — elliptic, hence theta quotients, not constants. -/
+theorem IsQChar.ratio_qInvariant {q c : R} {f g : R → R}
+    (hf : IsQChar q c f) (hg : IsQChar q c g) (x : R) :
+    f (q * x) * g x = f x * g (q * x) := by
+  rw [hf x, hg x]; ring
 
 end QCharacter

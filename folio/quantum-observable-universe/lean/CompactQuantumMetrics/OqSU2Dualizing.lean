@@ -1,6 +1,7 @@
 import CompactQuantumMetrics.OqSU2Regular
 import MathlibExt.QuantumKoszul.Duality
-import MathlibExt.QuantumKoszul.ProjectiveDimension
+import MathlibExt.QuantumKoszul.InjectiveDimension
+import MathlibExt.QuantumKoszul.RigidComplex
 
 /-!
 # The Koszul data of `O_q(SU(2))`
@@ -12,13 +13,13 @@ automorphism `ν (α, β, γ, δ) = (q² α, β, γ, q⁻² δ)`.
 
 set_option autoImplicit false
 
-open MulOpposite MathlibExt.QuantumKoszul TensorProduct CategoryTheory
+open MulOpposite MathlibExt.QuantumKoszul TensorProduct CategoryTheory Abelian
 
 noncomputable section
 
 namespace QOU.AlgebraicSubstrate.OqSU2
 
-universe u
+universe u w w₁ w₂
 
 variable {R : Type u} [CommRing R] (q : Rˣ)
 
@@ -63,5 +64,32 @@ theorem projectiveDimension_right (M : Type u) [AddCommGroup M] [Module R M] [Mo
     HasProjectiveDimensionLT (ModuleCat.of (OqSU2 R q)ᵐᵒᵖ M) 4 :=
   projectiveDimension_of_hopf (AlgEquiv.opComm (qInvOpAlgEquiv q)).symm (qTriple q⁻¹) (rightRegular q⁻¹ 1)
     (generatesLeft q⁻¹)
+
+/-- A left module has finite injective dimension if and only if it does over `R`. -/
+theorem injectiveDimension_left_iff (W : Type u) [AddCommGroup W] [Module R W] [Module (OqSU2 R q) W]
+    [IsScalarTower R (OqSU2 R q) W] :
+    (∃ n, HasInjectiveDimensionLT (ModuleCat.of (OqSU2 R q) W) n) ↔ ∃ n, HasInjectiveDimensionLT (ModuleCat.of R W) n :=
+  haveI := Module.Free.of_basis (pbwBasis q)
+  injectiveDimension_hopf_iff AlgEquiv.refl (qTriple q) (rightRegular q 1) (generatesLeft q) W
+
+/-- A right module has finite injective dimension if and only if it does over `R`. -/
+theorem injectiveDimension_right_iff (W : Type u) [AddCommGroup W] [Module R W] [Module (OqSU2 R q)ᵐᵒᵖ W]
+    [IsScalarTower R (OqSU2 R q)ᵐᵒᵖ W] :
+    (∃ n, HasInjectiveDimensionLT (ModuleCat.of (OqSU2 R q)ᵐᵒᵖ W) n) ↔
+      ∃ n, HasInjectiveDimensionLT (ModuleCat.of R W) n :=
+  haveI := Module.Free.of_basis (pbwBasis q⁻¹)
+  injectiveDimension_hopf_iff (AlgEquiv.opComm (qInvOpAlgEquiv q)).symm (qTriple q⁻¹) (rightRegular q⁻¹ 1)
+    (generatesLeft q⁻¹) W
+
+/-- **The bimodule `Canon ν` in degree `-3` is a rigid dualizing complex for `O_q(SU(2))` if and only if
+`O_q(SU(2))` has finite injective dimension as an `R`-module.** -/
+theorem canon_isRigidDualizing_iff [HasExt.{w} (ModuleCat.{u} (OqSU2 R q ⊗[R] (OqSU2 R q)ᵐᵒᵖ))]
+    [HasExt.{w₁} (ModuleCat.{u} (OqSU2 R q))] [HasExt.{w₂} (ModuleCat.{u} (OqSU2 R q)ᵐᵒᵖ)] :
+    IsRigidDualizing R (OqSU2 R q) (Canon (R := R) (nuAlgEquiv q)) 3 ↔
+      ∃ n, HasInjectiveDimensionLT (ModuleCat.of R (OqSU2 R q)) n := by
+  refine ⟨fun h => (injectiveDimension_left_iff q (Canon (R := R) (nuAlgEquiv q))).1 h.injective_left, fun h => ?_⟩
+  exact canon_isRigidDualizing ((injectiveDimension_left_iff q (Canon (R := R) (nuAlgEquiv q))).2 h)
+    ((injectiveDimension_right_iff q (Canon (R := R) (nuAlgEquiv q))).2 h)
+    (canon_rigid (env_resolved q) (twisting q) (isCoAntipode q) (env_leftRegular q))
 
 end QOU.AlgebraicSubstrate.OqSU2

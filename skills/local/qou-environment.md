@@ -93,6 +93,18 @@ The `lean_build` tool warns if the local clone is >7 days stale and
 offers `update_local_mathlib: true` to fetch the latest commits.
 Shell scripts use `scripts/lib/lean-env.sh` for the same logic.
 
+### Remote VM Cold-Pickup Clone & Swarm Bootstrap
+
+On a fresh remote VM, **never** run a bare `gh repo clone litlfred/qou` (which fetches `7+ GB` of historical `cat/folio-assistant-sci/lake-cache/*` orphan branches). Clone `main` single-branch and run the idempotent bootstrap script once on `main`:
+
+```bash
+gh repo clone litlfred/qou /home/antigravity/litlfred/qou -- --single-branch --branch main
+cd /home/antigravity/litlfred/qou
+bash scripts/swarm-vm-bootstrap.sh --workers 10 --wt-root /home/antigravity/wt
+```
+
+`scripts/swarm-vm-bootstrap.sh` mounts `cat-harness`/`folio-assistant` via `.github/mount-from-lock.sh`, installs `bun` dependencies, restores the base Mathlib + QOU oleans (`scripts/lean-cache-restore.sh`), excludes the 6 platform mounts in `.git/info/exclude`, seeds worker worktrees with `0`-byte symlinked caches + `cp -aln` hardlinked QOU oleans, and pre-warms `/tmp/strangler-ratchet-base-*` once on `main`.
+
 #### Manual fallback when auto-detection fails (cache 403 / LSP timeout)
 
 In sandboxed cloud environments the auto-detection sometimes does not

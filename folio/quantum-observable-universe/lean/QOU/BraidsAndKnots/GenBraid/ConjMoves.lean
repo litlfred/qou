@@ -17,6 +17,8 @@ families, and the chain of Δ-equivalences.
 
 * `GenBraid.distinct_lift`, `GenBraid.distinct_swap`, `GenBraid.distinct_lower` — along each
   family the strands never meet.
+* `GenBraid.conj_genClosure` — conjugation, with the correspondence of the closing arcs: the arc at
+  a level goes to the arc at the level that the crossing exchanges it with.
 * `GenBraid.deltaEquiv_closureLink_conj` — **the closure of `c :: w` is Δ-equivalent to the
   closure of `w ++ [c]`.**
 
@@ -349,9 +351,16 @@ lemma distinct_of_relabel {K : ℕ} {P : Fin n → Fin (K + 1) → ℝ × ℝ} (
   have := h j u hu (σ.symm p) (σ.symm p') (by simpa [LevelClosure.lerpYZ] using e)
   simpa using congrArg σ this
 
-/-- **Conjugation: the closure of `c :: w` is Δ-equivalent to the closure of `w ++ [c]`.** -/
-theorem deltaEquiv_closureLink_conj :
-    DeltaEquiv (closureLink (c :: w)) (closureLink (w ++ [c])) := by
+/-- **Conjugation**, for the closures of the words as generic braids: the closing arc at level `r`
+of `c :: w` corresponds to the one at level `τ r` of `w ++ [c]`, for `τ` the transposition of
+`c`. -/
+theorem conj_genClosure :
+    DeltaEquiv ((geomBraid (c :: w)).genClosure (geomBraid_distinct _))
+        ((geomBraid (w ++ [c])).genClosure (geomBraid_distinct _)) ∧
+      ∀ r, HostEquiv ((geomBraid (c :: w)).genClosure (geomBraid_distinct _))
+        ((geomBraid (c :: w)).closeS r) ((geomBraid (c :: w)).closeT r)
+        ((geomBraid (w ++ [c])).genClosure (geomBraid_distinct _))
+        ((geomBraid (w ++ [c])).closeS (τ r)) ((geomBraid (w ++ [c])).closeT (τ r)) := by
   have hK : 0 < 2 * w.length + 4 := by omega
   have hA : (braidA c w).Distinct := by
     have := distinct_lift c w (t := 0) ⟨le_rfl, zero_le_one⟩
@@ -360,9 +369,8 @@ theorem deltaEquiv_closureLink_conj :
     have := distinct_lower c w (t := 1) ⟨zero_le_one, le_rfl⟩
     rw [mixP_one] at this; exact distinct_of_relabel τ this
   -- the padded braids
-  have d1 : DeltaEquiv (closureLink (c :: w)) ((braidA c w).genClosure hA) := by
-    rw [closureLink_eq_genClosure]
-    refine deltaEquiv_stutter_all' (geomBraid (c :: w)) (geomBraid_distinct _)
+  have d1 : StrandEquiv (geomBraid_distinct (c :: w)) hA := by
+    refine strandEquiv_stutter' (geomBraid (c :: w)) (geomBraid_distinct _) (by simp)
       (2 * (c :: w).length) le_rfl 2 (by simp; ring) _ hA (fun p i => ?_) rfl
     show wordPos _ _ _ = wordPos _ _ _
     congr 1
@@ -370,10 +378,9 @@ theorem deltaEquiv_closureLink_conj :
     simp only [Fin.coe_cast, List.length_cons]
     have := i.isLt
     split_ifs <;> omega
-  have d5 : DeltaEquiv ((braidB c w).genClosure hB) (closureLink (w ++ [c])) := by
-    rw [closureLink_eq_genClosure]
-    refine Relation.EqvGen.symm _ _ (deltaEquiv_stutter_all' (geomBraid (w ++ [c]))
-      (geomBraid_distinct _) 0 (Nat.zero_le _) 2 (by simp; ring) _ hB (fun p i => ?_) rfl)
+  have d5 : StrandEquiv hB (geomBraid_distinct (w ++ [c])) := by
+    refine StrandEquiv.symm (strandEquiv_stutter' (geomBraid (w ++ [c]))
+      (geomBraid_distinct _) (by simp) 0 (Nat.zero_le _) 2 (by simp; ring) _ hB (fun p i => ?_) rfl)
     show wordPos _ _ _ = wordPos _ _ _
     congr 1
     rw [stutIdx_val]
@@ -398,27 +405,40 @@ theorem deltaEquiv_closureLink_conj :
   obtain ⟨LD, hLD⟩ := (LevelClosure.edgeSystem hK (xs_strictMono w) (xs_zero w) e₁ h0D hlD
     (posD_fst c w) hlvτ (by simpa using arcSep_swap c 1 ⟨zero_le_one, le_rfl⟩)
     (by simpa using distinct_swap c w (t := 1) ⟨zero_le_one, le_rfl⟩)).exists_link
-  have d2 : DeltaEquiv ((braidA c w).genClosure hA) LC :=
-    LevelClosure.deltaEquiv_mix hK (xs_strictMono w) (xs_zero w) e₁ (braidA c w).pos_zero h0C
-      (braidA c w).pos_last hlC hy0 (posC_fst c w) hlv hlv
-      (fun t _ => arcSep_const lvl_injective _ _ t) (fun t ht => distinct_lift c w ht)
-      (genClosure_dedges_level _ hA) hLC
-  have d3 : DeltaEquiv LC LD :=
-    LevelClosure.deltaEquiv_mix hK (xs_strictMono w) (xs_zero w) e₁ h0C h0D hlC hlD
-      (posC_fst c w) (posD_fst c w) hlv hlvτ (fun t ht => arcSep_swap c t ht)
-      (fun t ht => distinct_swap c w ht) hLC hLD
   have hlB : ∀ p, (braidB c w).pos (τ p) (Fin.last _) = (-lvl (τ (e₁ p)), 0) :=
     fun p => B_v4 c w p _ (by simp)
-  have d4 : DeltaEquiv LD ((braidB c w).genClosure hB) := by
-    refine LevelClosure.deltaEquiv_mix (lam₁ := fun r => lvl (τ r)) (ζ₁ := fun _ => 0) hK
-      (xs_strictMono w) (xs_zero w) e₁ h0D (fun p => B_vs c w p 0 (by simp)) hlD hlB
-      (posD_fst c w) hyB hlvτ hlvτ
-      (fun t _ => arcSep_const (fun r r' h => (crossingSwap c).injective (lvl_injective h)) _ _ t)
-      (fun t ht => distinct_lower c w ht) hLD ?_
+  have hLB : ((braidB c w).genClosure hB).dedges =
+      edgeSet (lS (xs w) (fun p => (braidB c w).pos (τ p)) (fun r => lvl (τ r)) fun _ => 0)
+        (lT (xs w) (fun p => (braidB c w).pos (τ p)) (fun r => lvl (τ r)) fun _ => 0) := by
     rw [genClosure_dedges_level _ hB]
     exact (edgeSet_relabel (x := xs w) (P := (braidB c w).pos) (lam := lvl)
       (ζ := fun _ => 0) τ).symm
-  exact (((d1.trans _ _ _ d2).trans _ _ _ d3).trans _ _ _ d4).trans _ _ _ d5
+  have m2 := LevelClosure.mix hK (xs_strictMono w) (xs_zero w) e₁ (braidA c w).pos_zero h0C
+    (braidA c w).pos_last hlC hy0 (posC_fst c w) hlv hlv
+    (fun t _ => arcSep_const lvl_injective _ _ t) (fun t ht => distinct_lift c w ht)
+    (genClosure_dedges_level _ hA) hLC
+  have m3 := LevelClosure.mix hK (xs_strictMono w) (xs_zero w) e₁ h0C h0D hlC hlD
+    (posC_fst c w) (posD_fst c w) hlv hlvτ (fun t ht => arcSep_swap c t ht)
+    (fun t ht => distinct_swap c w ht) hLC hLD
+  have m4 := LevelClosure.mix (lam₁ := fun r => lvl (τ r)) (ζ₁ := fun _ => 0) hK
+    (xs_strictMono w) (xs_zero w) e₁ h0D (fun p => B_vs c w p 0 (by simp)) hlD hlB
+    (posD_fst c w) hyB hlvτ hlvτ
+    (fun t _ => arcSep_const (fun r r' h => (crossingSwap c).injective (lvl_injective h)) _ _ t)
+    (fun t ht => distinct_lower c w ht) hLD hLB
+  refine ⟨(((d1.1.trans _ _ _ m2.1).trans _ _ _ m3.1).trans _ _ _ m4.1).trans _ _ _ d5.1,
+    fun r => (d1.2 r).trans (.trans ?_ (d5.2 (τ r)))⟩
+  have h := (m2.2 r).trans ((m3.2 r).trans (m4.2 r))
+  convert h using 1
+  · exact closeS_level _ r
+  · exact closeT_level _ r
+  · exact closeS_level _ (τ r)
+  · exact closeT_level _ (τ r)
+
+/-- **Conjugation: the closure of `c :: w` is Δ-equivalent to the closure of `w ++ [c]`.** -/
+theorem deltaEquiv_closureLink_conj :
+    DeltaEquiv (closureLink (c :: w)) (closureLink (w ++ [c])) := by
+  rw [closureLink_eq_genClosure, closureLink_eq_genClosure]
+  exact (conj_genClosure c w).1
 
 end GenBraid
 

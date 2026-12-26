@@ -14,8 +14,8 @@ weights of the hooks, with `q⁻¹` in place of `q` at the negative steps.
 * `eq_sum_tableaux`: if `∏ p̃_{ℓ_i}(x; q) = ∑_γ X_γ s_γ(x)`, then `X_γ = ∑_Γ wt(Γ)`.
 
 For the values `X_γ` of the irreducible characters of the algebra `H^r_{m,n}(q)` the hypothesis of `eq_sum_tableaux`
-is the Frobenius formula (2.6) of the source, and the conclusion is Theorem 3.5. The formula (2.6) is not
-proved here.
+is the Frobenius formula (2.6) of the source, and the conclusion is Theorem 3.5. The formula (2.6) is proved in
+`MixedTensor.Frobenius`.
 
 -- Ref: [halverson1995] T. Halverson, *A q-rational Murnaghan–Nakayama rule*, J. Combin. Theory Ser. A
 -- 71 (1995), 1–18, Theorem 3.5.

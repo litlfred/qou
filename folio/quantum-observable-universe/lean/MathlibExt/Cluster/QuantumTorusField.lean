@@ -159,34 +159,43 @@ theorem gen_val (v : Λ) : (gen q ω v : QField q ω) = incl q ω (QTorus.basis 
 
 theorem gen_uTorus : UTorus q ω (gen q ω) := unitOf_uTorus _
 
-variable {q ω} {D : Type*} [DivisionRing D] [Algebra K D]
+variable {q ω} {D : Type*} [Ring D] [Algebra K D]
 
-/-- The images of the nonzero elements under an injective homomorphism. -/
-noncomputable def fracUnits (f : QTorus q ω →ₐ[K] D) (hf : Function.Injective f) :
+/-- The images of the nonzero elements under a homomorphism that maps them to units. -/
+noncomputable def fracUnits (f : QTorus q ω →ₐ[K] D)
+    (hf : ∀ s : nonZeroDivisors (QTorus q ω), IsUnit (f s)) :
     nonZeroDivisors (QTorus q ω) →* Dˣ :=
   Units.liftRight ((f : QTorus q ω →* D).comp (nonZeroDivisors (QTorus q ω)).subtype)
-    (fun s => Units.mk0 (f s) ((map_ne_zero_iff f hf).2 (nonZeroDivisors.coe_ne_zero s)))
-    fun _ => rfl
+    (fun s => (hf s).unit) fun _ => rfl
 
-/-- An injective homomorphism to a division ring extends to the fractions. -/
-noncomputable def fieldHom (f : QTorus q ω →ₐ[K] D) (hf : Function.Injective f) :
-    QField q ω →ₐ[K] D :=
+/-- A homomorphism to any ring that maps the nonzero elements to units extends to the fractions. -/
+noncomputable def fieldHom (f : QTorus q ω →ₐ[K] D)
+    (hf : ∀ s : nonZeroDivisors (QTorus q ω), IsUnit (f s)) : QField q ω →ₐ[K] D :=
   { (OreLocalization.universalHom (f : QTorus q ω →+* D) (fracUnits f hf) fun _ => rfl :
       OreLocalization (nonZeroDivisors (QTorus q ω)) (QTorus q ω) →+* D) with
     commutes' := fun a => (OreLocalization.universalHom_commutes (f : QTorus q ω →+* D)
       (fracUnits f hf) (fun _ => rfl) (r := algebraMap K _ a)).trans (f.commutes a) }
 
-theorem fieldHom_incl (f : QTorus q ω →ₐ[K] D) (hf : Function.Injective f) (t : QTorus q ω) :
+theorem fieldHom_incl (f : QTorus q ω →ₐ[K] D)
+    (hf : ∀ s : nonZeroDivisors (QTorus q ω), IsUnit (f s)) (t : QTorus q ω) :
     fieldHom f hf (incl q ω t) = f t :=
   OreLocalization.universalHom_commutes (f : QTorus q ω →+* D) (fracUnits f hf) fun _ => rfl
 
-/-- Homomorphisms from the skew field are determined by the images of the generators. -/
+omit [DecidableEq Λ] [UniqueSums Λ] in
+/-- An injective homomorphism to a skew field of fractions maps the nonzero elements to units. -/
+theorem isUnit_of_injective {Λ' : Type*} [AddCommGroup Λ'] [DecidableEq Λ'] [UniqueSums Λ']
+    {ω' : Λ' →+ Λ' →+ ℤ} (f : QTorus q ω →ₐ[K] QField q ω') (hf : Function.Injective f)
+    (s : nonZeroDivisors (QTorus q ω)) : IsUnit (f s) :=
+  isUnit_iff_ne_zero.2 ((map_ne_zero_iff f hf).2 (nonZeroDivisors.coe_ne_zero s))
+
+/-- Homomorphisms from the skew field to any ring are determined by the images of the
+generators. -/
 theorem hom_ext {φ ψ : QField q ω →ₐ[K] D}
     (h : ∀ v, φ (gen q ω v) = ψ (gen q ω v)) : φ = ψ := by
   have h1 : φ.comp (incl q ω) = ψ.comp (incl q ω) :=
     AlgHom.toLinearMap_injective ((QTorus.basis q ω).ext h)
-  have hf : Function.Injective (ψ.comp (incl q ω)) :=
-    (RingHom.injective (ψ : QField q ω →+* D)).comp (incl_injective q ω)
+  have hf : ∀ s : nonZeroDivisors (QTorus q ω), IsUnit (ψ.comp (incl q ω) s) := fun s =>
+    (isUnit_of_injective (incl q ω) (incl_injective q ω) s).map ψ
   have e : ∀ χ : QField q ω →ₐ[K] D, χ.comp (incl q ω) = ψ.comp (incl q ω) →
       (χ : QField q ω →+* D) = (OreLocalization.universalHom
         ((ψ.comp (incl q ω) : QTorus q ω →ₐ[K] D) : QTorus q ω →+* D) (fracUnits _ hf)

@@ -14,4 +14,12 @@ The added term is shorter than $h$, so $k$ never vanishes. On the circle $|\tild
 
 *Gluing.* Multiply $s_-$ by this extension, read on the lower hemisphere through its projection to the disc. The new section over the lower hemisphere agrees with $s_+$ on the equator, so the two together are a continuous section $s$ over the sphere.
 
-*Trivialisation.* The map $(x, g) \mapsto g \cdot s(x)$ is continuous. Its inverse sends $p$ to $\pi(p)$ and the group element carrying $s(\pi(p))$ to $p$. That element is unique because the action is free, and it depends continuously on $p$ by the definition of a principal bundle. $\square$
+*Trivialisation.* The map $(x, g) \mapsto g \cdot s(x)$ is continuous. Its inverse sends $p$ to $\pi(p)$ and the group element carrying $s(\pi(p))$ to $p$. That element is unique because the action is free, and it depends continuously on $p$ by the definition of a principal bundle.
+
+*The smooth case.* Let $\pi : P \to M$ be of class $C^n$. It is a principal bundle in the topological sense: near a pair $(p, p')$ of points of one fibre, the element carrying $p$ to $p'$ is $\kappa(p')\,\kappa(p)^{-1}$, which is continuous. By the first part it has a continuous global section. By [the smoothing proposition](#prop:principal-bundle-smooth-section) it then has a $C^n$ section, which gives the $C^n$ trivialisation.
+
+*The group $\mathrm{SU}(2)$.* Let $u \in \mathrm{SU}(2)$ have first row $(a, b)$. The relations $u u^\dagger = 1$ and $\det u = 1$ give $|a|^2 + |b|^2 = 1$ and force the second row to be $(-\bar b, \bar a)$. Conversely, every unit vector $(a, b)$ is the first row of such a matrix. So the first row is a homeomorphism from $\mathrm{SU}(2)$ to the unit sphere of $\mathbb{C}^2$, and $\mathrm{SU}(2)$ takes its smooth structure from that sphere. In these coordinates the product is
+$$
+(a, b)\,(a', b') = (a a' - b\,\overline{b'},\; a b' + b\,\overline{a'}),
+$$
+and the inverse of $(a, b)$ is $(\bar a, -b)$. Both are restrictions of real polynomial maps, so they are smooth, and $\mathrm{SU}(2)$ is a Lie group. The real dimension of $\mathbb{C}^2$ is $4 > 2$. $\square$

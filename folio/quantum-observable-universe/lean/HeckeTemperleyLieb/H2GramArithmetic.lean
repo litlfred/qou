@@ -30,7 +30,7 @@ namespace QOU.Hecke
 
 open QOU.MathlibExt
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- `[2]_q = 1 + q` (sorry-free). -/
 theorem qInt_two (q : K) : qIntGeo q 2 = 1 + q := by
@@ -50,15 +50,15 @@ theorem h2_disc_eq_qInt_two_sq (q : K) :
 /-- **`H_2` Gram-determinant criterion (sorry-free).**  The Gram
     determinant `det = (q+1)² = [2]_q²` is nonzero iff `[2]_q! ≠ 0` iff
     `q ≠ -1` — the `n = 2` instance of Wenzl's semisimplicity criterion. -/
-theorem h2_gram_det_ne_zero_iff (q : K) :
+theorem h2_gram_det_ne_zero_iff [IsReduced K] (q : K) :
     qIntGeo q 2 ^ 2 ≠ 0 ↔ qFactorial q 2 ≠ 0 := by
-  rw [qInt_two, qFactorial_two, pow_ne_zero_iff (by norm_num : 2 ≠ 0)]
+  rw [qInt_two, qFactorial_two, ne_eq, IsReduced.pow_eq_zero_iff two_ne_zero]
 
 /-- The criterion in bare-parameter form: `H_2(q)` is semisimple iff
     `q ≠ -1` (sorry-free). -/
-theorem h2_gram_det_ne_zero_iff_q_ne_neg_one (q : K) :
+theorem h2_gram_det_ne_zero_iff_q_ne_neg_one [IsReduced K] (q : K) :
     qIntGeo q 2 ^ 2 ≠ 0 ↔ q ≠ -1 := by
-  rw [qInt_two, pow_ne_zero_iff (by norm_num : 2 ≠ 0), ne_eq, ne_eq,
+  rw [qInt_two, ne_eq, IsReduced.pow_eq_zero_iff two_ne_zero, ne_eq,
     not_iff_not]
   constructor
   · exact fun h => eq_neg_of_add_eq_zero_right h
@@ -84,7 +84,7 @@ theorem h2GramMatrix_det (q : K) : (h2GramMatrix q).det = qIntGeo q 2 ^ 2 := by
 /-- **`H_2` semisimple ⟺ nonzero Gram determinant ⟺ `[2]_q! ≠ 0`
     (sorry-free).**  Ties the concrete matrix determinant to Wenzl's
     criterion at `n = 2`. -/
-theorem h2GramMatrix_det_ne_zero_iff (q : K) :
+theorem h2GramMatrix_det_ne_zero_iff [IsReduced K] (q : K) :
     (h2GramMatrix q).det ≠ 0 ↔ qFactorial q 2 ≠ 0 := by
   rw [h2GramMatrix_det, h2_gram_det_ne_zero_iff]
 

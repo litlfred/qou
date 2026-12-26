@@ -42,7 +42,7 @@ theorem isSemisimpleRing_iwahoriHecke_sq {K : Type*} [Field K] [CharZero K] (q :
     (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
     IsSemisimpleRing (IwahoriHecke K (q ^ 2) n) :=
   have _ := isSemisimpleRing_hecke_generic q hq0 hq2 n
-  (skeinIwahoriEquiv q hq0 n).toRingEquiv.isSemisimpleRing
+  (skeinIwahoriEquiv (mul_inv_cancel₀ hq0) n).toRingEquiv.isSemisimpleRing
 
 /-- **The same, at an Iwahori parameter `Q` that is given as a square.**  The shape a caller
 holding `Q` wants, once it can exhibit a square root. -/

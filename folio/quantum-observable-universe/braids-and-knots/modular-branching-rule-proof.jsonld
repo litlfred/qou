@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-modular-branching-rule",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:modular-branching-rule",
+  "kind": "proof",
+  "title": "Proof of the modular branching rule for the simple Hecke modules",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-modular-branching-rule",
+    "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted",
+    "papers/quantum-observable-universe/blocks/prop-restricted-partitions-crystal",
+    "papers/quantum-observable-universe/blocks/prop-murphy-basis"
+  ],
+  "leanVerified": true,
+  "text": "modular-branching-rule-proof.md",
+  "provenance": "authored"
+}

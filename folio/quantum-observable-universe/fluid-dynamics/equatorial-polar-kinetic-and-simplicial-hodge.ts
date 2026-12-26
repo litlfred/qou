@@ -15,7 +15,7 @@ export default theorem({
   ],
   cites: [
     "podles1987",
-    "woronowicz1987",
+    "woronowicz1987-twisted-su2",
     "woronowicz1989",
     "madelung1927",
     "eckmann1944",
@@ -35,6 +35,7 @@ export default theorem({
     "edge-share",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The kinetic cube ratio over any commutative ring in which $2$, $3$, $m_p$ and $m_\\pi$ are not zero divisors, where it was over an integral domain of characteristic zero. Owner 2026-12-23: 'If a proof is over a field, reprove COMMRING r'." },
     { kind: "note", date: "2026-12-11", body: "Owner card 2026-12-11, verbatim \"Extend the Dec 7 rule to all\": the cited Lean is restated symbolic in q (and in the masses); its q0-window, decimal-q0 and measured-mass enclosures are retired to fsh-guts (retired-lean/q0-windows-2026-12-11). The evaluation at q_0 stays in prose (Evaluation at q0), with no Lean." },
     {
       kind: "status",

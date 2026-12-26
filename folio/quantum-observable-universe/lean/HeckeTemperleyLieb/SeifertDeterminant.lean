@@ -229,29 +229,29 @@ theorem alex_add_shear : arrayMap (alexCoeff s col neg) + bandMap col R ∘ₗ s
 theorem ent_arrayMap (a : Fin n → Fin n → R) (j k : Fin n) : ent (arrayMap a : Op R (Fin n)) j k = a j k := by
   simp [ent, arrayMap_apply, Sp.single_apply]
 
-theorem det_up : (arrayMap (upCoeff s col neg) : Op R (Fin n)).det = ↑(s ^ Multiplicative.toAdd (writhe m (wordBraid col neg))) := by
+theorem det_up : (arrayMap (upCoeff s col neg) : Op R (Fin n)).det = ↑(s ^ Multiplicative.toAdd (writhe m (arrayBraid col neg))) := by
   rw [Op.det_upper _ fun j k h => by rw [ent_arrayMap, upCoeff, if_neg h.ne', if_neg h.not_gt]]
   simp only [ent_arrayMap, upCoeff, if_true]
   induction n with
-  | zero => rw [wordBraid, List.ofFn_zero, List.prod_nil, _root_.map_one, toAdd_one, zpow_zero]; simp
+  | zero => rw [arrayBraid, List.ofFn_zero, List.prod_nil, _root_.map_one, toAdd_one, zpow_zero]; simp
   | succ n ih =>
-    rw [Fin.prod_univ_succ, wordBraid_succ, _root_.map_mul, toAdd_mul, zpow_add, Units.val_mul, ← ih]
+    rw [Fin.prod_univ_succ, arrayBraid_succ, _root_.map_mul, toAdd_mul, zpow_add, Units.val_mul, ← ih]
     congr 1
     split_ifs <;> simp [writhe_σ]
 
 /-- **Elimination of the letters.** -/
 theorem exists_elim {n : ℕ} : ∀ (col : Fin n → Fin m) (neg : Fin n → Bool), ∃ S : Sp R (Fin m) →ₗ[R] Sp R (Fin n),
     arrayMap (upCoeff s col neg) ∘ₗ S = bandMap col R ∘ₗ triA s m
-      ∧ bandSum col R ∘ₗ S = (1 - (redBurau s m (wordBraid col neg) : Op R (Fin m)) : Op R (Fin m)) := by
+      ∧ bandSum col R ∘ₗ S = (1 - (redBurau s m (arrayBraid col neg) : Op R (Fin m)) : Op R (Fin m)) := by
   induction n with
   | zero =>
     intro col neg
     refine ⟨0, LinearMap.ext fun f => Sp.ext fun j => j.elim0, ?_⟩
-    rw [wordBraid, List.ofFn_zero, List.prod_nil, _root_.map_one, Units.val_one, sub_self, LinearMap.comp_zero]
+    rw [arrayBraid, List.ofFn_zero, List.prod_nil, _root_.map_one, Units.val_one, sub_self, LinearMap.comp_zero]
   | succ n ih =>
     intro col neg
     obtain ⟨S, h1, h2⟩ := ih (Fin.tail col) (Fin.tail neg)
-    set ρ := (redBurau s m (wordBraid (Fin.tail col) (Fin.tail neg)) : Op R (Fin m)) with hρ
+    set ρ := (redBurau s m (arrayBraid (Fin.tail col) (Fin.tail neg)) : Op R (Fin m)) with hρ
     let d : R := if neg 0 then (s : R) else ↑s⁻¹
     let S' : Sp R (Fin m) →ₗ[R] Sp R (Fin (n + 1)) :=
       { toFun f := Fin.cons (α := fun _ => R) (d * triFun s (col 0) (ρ f)) (S f)
@@ -293,7 +293,7 @@ theorem exists_elim {n : ℕ} : ∀ (col : Fin n → Fin m) (neg : Fin n → Boo
         simp only [upCoeff, Fin.succ_inj, Fin.succ_lt_succ_iff]; rfl
     · rw [LinearMap.comp_apply, bandSum_apply, Fin.sum_univ_succ, s0]
       simp only [s1]
-      rw [h2', LinearMap.sub_apply, Sp.sub_apply, Module.End.one_apply, wordBraid_succ, _root_.map_mul, Units.val_mul, Module.End.mul_apply, ← hρ]
+      rw [h2', LinearMap.sub_apply, Sp.sub_apply, Module.End.one_apply, arrayBraid_succ, _root_.map_mul, Units.val_mul, Module.End.mul_apply, ← hρ]
       have e : (redBurau s m (if neg 0 then (σ (col 0))⁻¹ else σ (col 0)) : Op R (Fin m)) = 1 - d • redRank s (col 0) := by
         simp only [d]; split_ifs
         · exact redBurau_σ_inv s _
@@ -304,10 +304,10 @@ theorem exists_elim {n : ℕ} : ∀ (col : Fin n → Fin m) (neg : Fin n → Boo
       split_ifs <;> ring
 
 /-- **The bordered Seifert determinant and the reduced Burau operator.** -/
-theorem bord_det : (seifertBord s col neg).det * (triA s m).det = redDet s (wordBraid col neg) := by
+theorem bord_det : (seifertBord s col neg).det * (triA s m).det = redDet s (arrayBraid col neg) := by
   obtain ⟨S, h1, h2⟩ := exists_elim s col neg
   have h : seifertBord s col neg * blk 1 (shearMap s col) 0 1 * blk (triA s m) 0 (-S) 1
-      = blk ((redBurau s m (wordBraid col neg) : Op R (Fin m)) - 1) (bandSum col R) 0 (arrayMap (upCoeff s col neg)) := by
+      = blk ((redBurau s m (arrayBraid col neg) : Op R (Fin m)) - 1) (bandSum col R) 0 (arrayMap (upCoeff s col neg)) := by
     rw [seifertBord, blk_mul, blk_mul]
     congr 1
     · rw [LinearMap.comp_neg]
@@ -342,7 +342,7 @@ theorem det_eq_zero_of_coord {m n : ℕ} (T : Module.End R (Sp R (Fin (m + 1)) �
   rw [h1, map_mul, det_blk_diag, LinearMap.det_conj, det_blk_diag]; simp
 
 theorem Increasing.exists_word_bord {m k : ℕ} {w : Braid m} (hw : Increasing m k w) : ∃ (n : ℕ) (col : Fin n → Fin m) (neg : Fin n → Bool),
-    wordBraid col neg = w ∧ ∀ {R : Type*} [CommRing R] (s : Rˣ), (seifertBord s col neg).det = if k = m then (-1) ^ m else 0 := by
+    arrayBraid col neg = w ∧ ∀ {R : Type*} [CommRing R] (s : Rˣ), (seifertBord s col neg).det = if k = m then (-1) ^ m else 0 := by
   induction hw with
   | one =>
     refine ⟨0, Fin.elim0, Fin.elim0, rfl, fun {R} _ s => ?_⟩
@@ -351,7 +351,7 @@ theorem Increasing.exists_word_bord {m k : ℕ} {w : Braid m} (hw : Increasing m
   | @stab m k w h ih =>
     obtain ⟨n, col, neg, rfl, hd⟩ := ih
     refine ⟨n, fun j => (col j).castSucc, neg, ?_, fun s => ?_⟩
-    · rw [wordBraid, wordBraid, map_list_prod, List.map_ofFn]
+    · rw [arrayBraid, arrayBraid, map_list_prod, List.map_ofFn]
       congr 2; funext j
       simp only [Function.comp]
       split_ifs <;> simp [stab_σ]
@@ -361,7 +361,7 @@ theorem Increasing.exists_word_bord {m k : ℕ} {w : Braid m} (hw : Increasing m
   | @top m k w h ih =>
     obtain ⟨n, col, neg, rfl, hd⟩ := ih
     refine ⟨n + 1, Fin.snoc (fun j => (col j).castSucc) (Fin.last m), Fin.snoc neg false, ?_, fun {R} _ s => ?_⟩
-    · rw [wordBraid, wordBraid, List.ofFn_succ', List.prod_concat, map_list_prod, List.map_ofFn]
+    · rw [arrayBraid, arrayBraid, List.ofFn_succ', List.prod_concat, map_list_prod, List.map_ofFn]
       simp only [Fin.snoc_last, Fin.snoc_castSucc]
       congr 2
       congr 1; funext j
@@ -485,7 +485,7 @@ open LaurentPolynomial in
 theorem exists_isConway_of_hom {K : Type*} [CommRing K] [IsDomain K] {φ : ℤ[T;T⁻¹] →+* K} (hφ : Function.Injective φ) {q : Kˣ}
     (hq : Units.map φ.toMonoidHom sqrtT = q) {zinv : K} (hz : ((q : K) - ↑q⁻¹) * zinv = 1) :
     ∃ D : BraidClosure → ℤ[T;T⁻¹], IsConway sqrtT D ∧
-    ∀ {m n : ℕ} (col : Fin n → Fin m) (neg : Fin n → Bool), (seifertBord sqrtT col neg).det = (-1) ^ m * D (close ⟨m, wordBraid col neg⟩) := by
+    ∀ {m n : ℕ} (col : Fin n → Fin m) (neg : Fin n → Bool), (seifertBord sqrtT col neg).det = (-1) ^ m * D (close ⟨m, arrayBraid col neg⟩) := by
   have q1 : φ ↑sqrtT = q := congrArg Units.val hq
   have q2 : φ ↑sqrtT⁻¹ = ↑q⁻¹ := congrArg Units.val ((map_inv (Units.map φ.toMonoidHom) sqrtT).trans (by rw [hq]))
   have hs : ∀ m : ℕ, ((-1 : K) ^ m) * (-1) ^ m = 1 := fun m => by rw [← mul_pow, neg_one_mul, neg_neg, one_pow]
@@ -495,14 +495,14 @@ theorem exists_isConway_of_hom {K : Type*} [CommRing K] [IsDomain K] {φ : ℤ[T
     refine Op.map_det φ fun i j => ?_
     simp only [ent_triA, triCoeff, map_add, apply_ite φ, map_zero, q1, q2]))
   have h1 : ∀ {m n : ℕ} (col : Fin n → Fin m) (neg : Fin n → Bool),
-      φ ((-1) ^ m * (seifertBord sqrtT col neg).det) = P (close ⟨m, wordBraid col neg⟩) := fun {m n} col neg => by
+      φ ((-1) ^ m * (seifertBord sqrtT col neg).det) = P (close ⟨m, arrayBraid col neg⟩) := fun {m n} col neg => by
     rw [map_mul, seifertBord_map, hq]
     have h2 := bord_det q col neg
     rw [redDet_eq hP] at h2
     have h3 := hs m
     refine mul_right_cancel₀ (hA m) ?_
     rw [mul_assoc, h2, map_pow, map_neg, map_one]
-    linear_combination (triA q m).det * P (close ⟨m, wordBraid col neg⟩) * h3
+    linear_combination (triA q m).det * P (close ⟨m, arrayBraid col neg⟩) * h3
   have h2 : ∀ c, ∃ x, φ x = P c := fun c => by
     induction c using Quot.ind with
     | mk p =>
@@ -520,7 +520,7 @@ theorem exists_isConway_of_hom {K : Type*} [CommRing K] [IsDomain K] {φ : ℤ[T
 
 open LaurentPolynomial in
 theorem exists_isConway_laurent : ∃ D : BraidClosure → ℤ[T;T⁻¹], IsConway sqrtT D ∧
-    ∀ {m n : ℕ} (col : Fin n → Fin m) (neg : Fin n → Bool), (seifertBord sqrtT col neg).det = (-1) ^ m * D (close ⟨m, wordBraid col neg⟩) := by
+    ∀ {m n : ℕ} (col : Fin n → Fin m) (neg : Fin n → Bool), (seifertBord sqrtT col neg).det = (-1) ^ m * D (close ⟨m, arrayBraid col neg⟩) := by
   have hφ : Function.Injective (algebraMap ℤ[T;T⁻¹] (FractionRing ℤ[T;T⁻¹])) := IsFractionRing.injective _ _
   refine exists_isConway_of_hom hφ rfl (mul_inv_cancel₀ fun h => nonZeroDivisors.ne_zero sqrtT_sub_inv_mem (hφ ?_))
   rw [map_zero, map_sub, ← h]; rfl
@@ -538,7 +538,7 @@ open LaurentPolynomial in
 /-- **Seifert's theorem for closed braids**: the bordered determinant of `s⁻¹ θ − s θᵀ`, with `θ` the Seifert form of the surface of a
 braid word, is `(−1)^m` times the Conway polynomial at `z = s − s⁻¹`, over every commutative ring and for every braid word. -/
 theorem seifert_det {s : Rˣ} {D : BraidClosure → R} (hD : IsConway s D) {m n : ℕ} (col : Fin n → Fin m) (neg : Fin n → Bool) :
-    (seifertBord s col neg).det = (-1) ^ m * D (close ⟨m, wordBraid col neg⟩) := by
+    (seifertBord s col neg).det = (-1) ^ m * D (close ⟨m, arrayBraid col neg⟩) := by
   obtain ⟨E, hE, h1⟩ := exists_isConway_laurent
   have hs : Units.map (eval₂ (Int.castRingHom R) s).toMonoidHom sqrtT = s := by ext; simp [sqrtT]
   have h := hE.map (eval₂ (Int.castRingHom R) s)
@@ -559,7 +559,7 @@ theorem seifert_det_basis {s : Rˣ} {D : BraidClosure → R} (hD : IsConway s D)
     (e : Fin m ⊕ κ ≃ Fin n) (q : Sp R (Fin m) →ₗ[R] Sp R (Fin n)) (z : Sp R κ →ₗ[R] Sp R (Fin n))
     (hq : ∀ f, bandSum col R (q f) = f) (hz : ∀ f, IsCycle col (z f)) (hdet : ((splitSum R e).toLinearMap ∘ₗ q.coprod z).det ^ 2 = 1) :
     (arrayMap fun k l : κ => (↑s⁻¹ : R) * seifert col neg (z (Sp.single k)) (z (Sp.single l))
-      - (s : R) * seifert col neg (z (Sp.single l)) (z (Sp.single k)) : Op R κ).det = D (close ⟨m, wordBraid col neg⟩) := by
+      - (s : R) * seifert col neg (z (Sp.single l)) (z (Sp.single k)) : Op R κ).det = D (close ⟨m, arrayBraid col neg⟩) := by
   let N : Op R (Fin n) := arrayMap (alexCoeff s col neg)
   let P : Op R (Fin n) := q.coprod z ∘ₗ (splitSum R e).toLinearMap
   have hP : P.det ^ 2 = 1 := by
@@ -649,8 +649,8 @@ theorem seifert_det_basis {s : Rˣ} {D : BraidClosure → R} (hD : IsConway s D)
     · rw [show Module.finrank R (Sp R (Fin m)) = m from Module.finrank_fin_fun R]
   rw [h5, sub_zero, hfr, seifert_det hD] at h4
   rw [← h3]
-  linear_combination -(-1) ^ m * h4 + D (close ⟨m, wordBraid col neg⟩) * hP * ((-1) ^ m * (-1) ^ m)
-    + (D (close ⟨m, wordBraid col neg⟩) - (prK ∘ₗ G ∘ₗ inK : Op R κ).det) * h8
+  linear_combination -(-1) ^ m * h4 + D (close ⟨m, arrayBraid col neg⟩) * hP * ((-1) ^ m * (-1) ^ m)
+    + (D (close ⟨m, arrayBraid col neg⟩) - (prK ∘ₗ G ∘ₗ inK : Op R κ).det) * h8
 
 /-- If every generator occurs in the word, so for every knot, the homology has a basis as in `seifert_det_basis`, with integer coefficients. -/
 theorem exists_homology_basis {col : Fin n → Fin m} (hc : Function.Surjective col) :

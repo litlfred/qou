@@ -50,6 +50,7 @@ export default remark({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Flavour hypercharge Y renamed Y_s = B + S in prose and in QOU/EightfoldWay/DecupletEqualSpacing.lean (docstrings Y_s, binders Ys); statements unchanged." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): This is a\ntheorem, machine-checked in\n`QOU/EightfoldWay/DecupletEqualSpacing.lean`: the three\n\n(`octet_casimir_not_function_of_hypercharge`, derived from the octet weight\ndata rather than asserted)" },
   ],
 });

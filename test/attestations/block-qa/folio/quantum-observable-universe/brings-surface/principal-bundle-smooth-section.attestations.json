@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/principal-bundle-smooth-section",
+    "path": "folio/quantum-observable-universe/brings-surface/principal-bundle-smooth-section"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "961c7b306241",
+          "ts": "ca5bb52b27ca",
+          "lean": "f1ecbff17295",
+          "lean_statement": "5378a0d24bb9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e5d072cb73ac14e93e4f4bbe85dd1498ff455c90",
+        "evidence": "Independent reading 2026-12-23 and author's reading: smooth_section_and_trivialisation states both parts under the same hypotheses; IsSmoothPrincipalBundle is the usual definition; the order of neighbourhoods in the narrative is that of exists_local and exists_compact, the exhaustion that of exists_twisted."
+      }
+    ]
+  }
+}

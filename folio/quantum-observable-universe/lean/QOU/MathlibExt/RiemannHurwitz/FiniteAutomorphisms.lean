@@ -164,8 +164,10 @@ theorem finite_autEquiv (hW : genus k E + 1 < (weierstrassSet k E (genus k E)).n
 
 /-- **Curves whose automorphism group is transitive on `g³ - g` Weierstrass points.**
 
-Cited result: s40879-023-00706-0#theorem:3.4 (part; missing: that the meromorphic functions on a
-compact Riemann surface form such a function field) -/
+Cited result: s40879-023-00706-0#theorem:3.4 (part; missing: the statement for a
+compact Riemann surface. For a surface that is embedded in a projective space the meromorphic
+functions form such a function field, `RiemannSurfaceField.IsEmbedding.field_and_points`; that every
+compact Riemann surface has such an embedding is not proved) -/
 theorem transitive_aut (hg : 3 ≤ genus k E)
     (hcard : (weierstrassSet k E (genus k E)).ncard = genus k E ^ 3 - genus k E)
     (htrans : ∀ ν ∈ weierstrassSet k E (genus k E), ∀ ν' ∈ weierstrassSet k E (genus k E),

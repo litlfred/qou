@@ -28,32 +28,32 @@ namespace QOU.SchurWeyl.MTowerF2
 
 open Hecke
 
-variable (q : ℝ)
+variable {R : Type*} [CommRing R] (q qi : R)
 
-local notation3 "t₀" => σ ℝ q q⁻¹ 2 0
-local notation3 "t₁" => σ ℝ q q⁻¹ 2 1
+local notation3 "t₀" => σ R q qi 2 0
+local notation3 "t₁" => σ R q qi 2 1
 
 /-- `markovTrace3` is additive. -/
-theorem markovTrace3_add (hq : q ≠ 0) (w₀ w₁ w₂ : ℝ) (x y : Hecke ℝ q q⁻¹ 2) :
-    markovTrace3 q hq w₀ w₁ w₂ (x + y)
-      = markovTrace3 q hq w₀ w₁ w₂ x + markovTrace3 q hq w₀ w₁ w₂ y := by
-  simp only [markovTrace3, map_add, Matrix.trace_add]
+theorem markovTrace3_add (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1)) (w₀ w₁ w₂ : R) (x y : Hecke R q qi 2) :
+    markovTrace3 q qi hq h2 w₀ w₁ w₂ (x + y)
+      = markovTrace3 q qi hq h2 w₀ w₁ w₂ x + markovTrace3 q qi hq h2 w₀ w₁ w₂ y := by
+  simp only [markovTrace3, map_add]
   ring
 
-/-- `markovTrace3` is `ℝ`-homogeneous. -/
-theorem markovTrace3_smul (hq : q ≠ 0) (w₀ w₁ w₂ c : ℝ) (x : Hecke ℝ q q⁻¹ 2) :
-    markovTrace3 q hq w₀ w₁ w₂ (c • x) = c * markovTrace3 q hq w₀ w₁ w₂ x := by
-  simp only [markovTrace3, map_smul, Matrix.trace_smul, smul_eq_mul]
+/-- `markovTrace3` is `R`-homogeneous. -/
+theorem markovTrace3_smul (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1)) (w₀ w₁ w₂ c : R) (x : Hecke R q qi 2) :
+    markovTrace3 q qi hq h2 w₀ w₁ w₂ (c • x) = c * markovTrace3 q qi hq h2 w₀ w₁ w₂ x := by
+  simp only [markovTrace3, map_smul, smul_eq_mul]
   ring
 
 /-- Expanding the slot product `(a + bσ₀)(c + dσ₁)` under the trace. -/
-theorem markovTrace3_two_slot_expand (hq : q ≠ 0) (w₀ w₁ w₂ a b c d : ℝ) :
-    markovTrace3 q hq w₀ w₁ w₂ ((a • (1 : Hecke ℝ q q⁻¹ 2) + b • t₀) * (c • 1 + d • t₁))
-      = a * c * markovTrace3 q hq w₀ w₁ w₂ 1 + a * d * markovTrace3 q hq w₀ w₁ w₂ t₁
-        + b * c * markovTrace3 q hq w₀ w₁ w₂ t₀
-        + b * d * markovTrace3 q hq w₀ w₁ w₂ (t₀ * t₁) := by
-  have e : (a • (1 : Hecke ℝ q q⁻¹ 2) + b • t₀) * (c • 1 + d • t₁)
-      = (a * c) • (1 : Hecke ℝ q q⁻¹ 2) + (a * d) • t₁ + (b * c) • t₀
+theorem markovTrace3_two_slot_expand (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1)) (w₀ w₁ w₂ a b c d : R) :
+    markovTrace3 q qi hq h2 w₀ w₁ w₂ ((a • (1 : Hecke R q qi 2) + b • t₀) * (c • 1 + d • t₁))
+      = a * c * markovTrace3 q qi hq h2 w₀ w₁ w₂ 1 + a * d * markovTrace3 q qi hq h2 w₀ w₁ w₂ t₁
+        + b * c * markovTrace3 q qi hq h2 w₀ w₁ w₂ t₀
+        + b * d * markovTrace3 q qi hq h2 w₀ w₁ w₂ (t₀ * t₁) := by
+  have e : (a • (1 : Hecke R q qi 2) + b • t₀) * (c • 1 + d • t₁)
+      = (a * c) • (1 : Hecke R q qi 2) + (a * d) • t₁ + (b * c) • t₀
         + (b * d) • (t₀ * t₁) := by
     simp only [add_mul, mul_add, smul_mul_smul_comm, one_mul, mul_one]
     abel
@@ -62,13 +62,13 @@ theorem markovTrace3_two_slot_expand (hq : q ≠ 0) (w₀ w₁ w₂ a b c d : �
 
 /-- **Two-slot covariance, any weights.** For `X₀ = a + bσ₀` and `X₁ = c + dσ₁`,
 `tr(X₀X₁) − tr(X₀)tr(X₁) = b·d·(tr(σ₀σ₁) − tr(σ₀)tr(σ₁))` when `tr 1 = 1`. -/
-theorem markovTrace3_two_slot_cov (hq : q ≠ 0) (w₀ w₁ w₂ a b c d : ℝ)
-    (hnorm : markovTrace3 q hq w₀ w₁ w₂ 1 = 1) :
-    markovTrace3 q hq w₀ w₁ w₂ ((a • (1 : Hecke ℝ q q⁻¹ 2) + b • t₀) * (c • 1 + d • t₁))
-      - markovTrace3 q hq w₀ w₁ w₂ (a • (1 : Hecke ℝ q q⁻¹ 2) + b • t₀)
-        * markovTrace3 q hq w₀ w₁ w₂ (c • (1 : Hecke ℝ q q⁻¹ 2) + d • t₁)
-      = b * d * (markovTrace3 q hq w₀ w₁ w₂ (t₀ * t₁)
-          - markovTrace3 q hq w₀ w₁ w₂ t₀ * markovTrace3 q hq w₀ w₁ w₂ t₁) := by
+theorem markovTrace3_two_slot_cov (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1)) (w₀ w₁ w₂ a b c d : R)
+    (hnorm : markovTrace3 q qi hq h2 w₀ w₁ w₂ 1 = 1) :
+    markovTrace3 q qi hq h2 w₀ w₁ w₂ ((a • (1 : Hecke R q qi 2) + b • t₀) * (c • 1 + d • t₁))
+      - markovTrace3 q qi hq h2 w₀ w₁ w₂ (a • (1 : Hecke R q qi 2) + b • t₀)
+        * markovTrace3 q qi hq h2 w₀ w₁ w₂ (c • (1 : Hecke R q qi 2) + d • t₁)
+      = b * d * (markovTrace3 q qi hq h2 w₀ w₁ w₂ (t₀ * t₁)
+          - markovTrace3 q qi hq h2 w₀ w₁ w₂ t₀ * markovTrace3 q qi hq h2 w₀ w₁ w₂ t₁) := by
   rw [markovTrace3_two_slot_expand]
   simp only [markovTrace3_add, markovTrace3_smul, hnorm]
   ring
@@ -76,24 +76,26 @@ theorem markovTrace3_two_slot_cov (hq : q ≠ 0) (w₀ w₁ w₂ a b c d : ℝ)
 /-- **Two-slot factorisation under the Ocneanu (Markov) trace.** For the
 canonical weights and any Markov parameter `z`,
 `tr((a + bσ₀)(c + dσ₁)) = tr(a + bσ₀) · (c + d·z)`. -/
-theorem markovWeights_two_slot_factor (hq : q ≠ 0) (z a b c d : ℝ) :
-    markovTrace3 q hq (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
-        ((a • (1 : Hecke ℝ q q⁻¹ 2) + b • t₀) * (c • 1 + d • t₁))
-      = markovTrace3 q hq (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
-          (a • (1 : Hecke ℝ q q⁻¹ 2) + b • t₀) * (c + d * z) := by
+theorem markovWeights_two_slot_factor (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) (z a b c d : R) :
+    markovTrace3 q qi hq h2 (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
+        ((a • (1 : Hecke R q qi 2) + b • t₀) * (c • 1 + d • t₁))
+      = markovTrace3 q qi hq h2 (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
+          (a • (1 : Hecke R q qi 2) + b • t₀) * (c + d * z) := by
   rw [markovTrace3_two_slot_expand]
   simp only [markovTrace3_add, markovTrace3_smul]
-  rw [markovWeights_markov_σ0σ1, markovWeights_markov_σ1, markovWeights_one,
-    markovWeights_σ0]
+  rw [markovWeights_markov_σ0σ1 q qi hq h2 h3, markovWeights_markov_σ1 q qi hq h2 h3,
+    markovWeights_one q qi hq h2 h3, markovWeights_σ0 q qi hq h2 h3]
   ring
 
 /-- The second slot's trace is `c + d·z`, so the factorisation above is
 `tr(X₀X₁) = tr(X₀)·tr(X₁)`: the connected two-slot covariance vanishes. -/
-theorem markovWeights_slot1 (hq : q ≠ 0) (z c d : ℝ) :
-    markovTrace3 q hq (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
-        (c • (1 : Hecke ℝ q q⁻¹ 2) + d • t₁) = c + d * z := by
+theorem markovWeights_slot1 (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) (z c d : R) :
+    markovTrace3 q qi hq h2 (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
+        (c • (1 : Hecke R q qi 2) + d • t₁) = c + d * z := by
   simp only [markovTrace3_add, markovTrace3_smul]
-  rw [markovWeights_markov_σ1, markovWeights_one]
+  rw [markovWeights_markov_σ1 q qi hq h2 h3, markovWeights_one q qi hq h2 h3]
   ring
 
 end QOU.SchurWeyl.MTowerF2

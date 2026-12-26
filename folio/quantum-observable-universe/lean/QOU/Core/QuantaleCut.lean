@@ -105,7 +105,7 @@ end Ordered
 
 section Dedekind
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- A two-sided Dedekind cut as a Lawvere cut: `a` approximates at resolution `ε` when
 `a` is a lower probe and `a + ε` an upper probe. -/

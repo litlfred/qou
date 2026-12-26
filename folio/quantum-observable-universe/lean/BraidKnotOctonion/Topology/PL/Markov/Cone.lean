@@ -59,7 +59,7 @@ lemma mem_base (hu : pl a b x u = 0) (hv : pl a b x v = 0) (hc : pl a b x c ≠ 
 
 /-- A point of `[u, c]` in the triangle `v, w, c`, when `u, v, w` are not on a line and `c` is not in
 their plane. -/
-lemma mem_edge (hF : Frame u v w) (hu : pl a b x u = 0) (hv : pl a b x v = 0)
+lemma mem_edge (hF : Frame ℝ u v w) (hu : pl a b x u = 0) (hv : pl a b x v = 0)
     (hw : pl a b x w = 0) (hc : pl a b x c ≠ 0) (hz : z ∈ convexHull ℝ {v, w, c})
     (hz' : z ∈ segment ℝ u c) : z = c := by
   obtain ⟨α, β, γ, h1, h2, h3, h4, rfl⟩ := mem_tri.1 hz
@@ -108,7 +108,7 @@ lemma Sees.throw (hs : Sees L a b x c) (h : IsDelta L L' a b x) (h0 : turn a b <
     fun e he hne => ⟨fun _ hz => h.meet he hne (tri_ab (hs.ab e he hne hz)) hz.2, trivial⟩
 
 /-- **The first new edge turns negatively.** -/
-theorem cls_cone_left (hL : NoFlat L) (h : IsDelta L L' a b x) (hF : Frame a b x)
+theorem cls_cone_left (hL : NoFlat L) (h : IsDelta L L' a b x) (hF : Frame ℝ a b x)
     (hs : Sees L a b x c) (h0 : turn a b < 0) (h1 : turn a x < 0) (h2 : turn x b ≠ 0)
     (k1 : 0 < turn a c) (k2 : 0 < turn c x) (k3 : 0 < turn c b) : Cls L L' := by
   have nL' := noFlat_delta h hL h1.ne h2
@@ -177,7 +177,7 @@ theorem cls_cone_left (hL : NoFlat L) (h : IsDelta L L' a b x) (hF : Frame a b x
   · exact cls_all_good n₁ hδ k3 k2 h2
 
 /-- **Only the second new edge turns negatively.** -/
-theorem cls_cone_right (hL : NoFlat L) (h : IsDelta L L' a b x) (hF : Frame a b x)
+theorem cls_cone_right (hL : NoFlat L) (h : IsDelta L L' a b x) (hF : Frame ℝ a b x)
     (hs : Sees L a b x c) (h0 : turn a b < 0) (h1 : 0 < turn a x) (h2 : turn x b < 0)
     (k1 : 0 < turn a c) (k2 : 0 < turn x c) (k3 : 0 < turn c b) : Cls L L' := by
   have nL' := noFlat_delta h hL h1.ne' h2.ne
@@ -517,7 +517,7 @@ lemma ball_hull {ε : ℝ} (ha : dist a p < ε) (hb : dist b p < ε) (hx : dist 
 /-- **Two links related by a Δ-move have the same closed braid**, when no edge has turn `0` and the
 triangle is not parallel to the axis. -/
 theorem cls_delta (hL : NoFlat L) (hL' : NoFlat L') (h : IsDelta L L' a₀ b₀ x₀)
-    (hF₀ : Frame a₀ b₀ x₀) (hA : area a₀ b₀ x₀ ≠ 0) : Cls L L' := by
+    (hF₀ : Frame ℝ a₀ b₀ x₀) (hA : area a₀ b₀ x₀ ≠ 0) : Cls L L' := by
   set T := convexHull ℝ {a₀, b₀, x₀} with hT
   have hTc : Convex ℝ T := convex_convexHull ℝ _
   have flat_of : ∀ {M}, Inside (L.dedges \ {(a₀, b₀)}) T M → NoFlat M := fun h e he => (h e he).1

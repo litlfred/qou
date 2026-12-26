@@ -275,15 +275,12 @@ theorem moduleAug_deltaOp (x : A) (v : B ⊗[R] M) :
     rw [Finset.sum_congr rfl h1, ← Finset.smul_sum, ← Finset.sum_smul, ← map_sum,
       sum_mul_antipode_eq_algebraMap_counit, AlgEquiv.commutes, algebraMap_smul, moduleAug_tmul, smul_comm]
 
-include e in
-/-- **Projective dimension at most `3`** for the modules over an algebra isomorphic to `A` that are projective over
-`R`. -/
-theorem projectiveDimension_of_hopf [DecidableEq M] [Module.Projective R M] (h : QTriple q b c a) (hr : RightRegular l b c a)
-    (hg : GeneratesLeft l b c a) : HasProjectiveDimensionLT (ModuleCat.of B M) 4 := by
+/-- The image of the first differential is the kernel of `y ⊗ m ↦ y m`, for every module. -/
+theorem koszul_exact₀ (hg : GeneratesLeft l b c a) (v : B ⊗[R] M) :
+    moduleAug (R := R) B M v = 0 ↔ ∃ w, o₁ l (deltaOp e b) (deltaOp e c) (deltaOp e a) w = v := by
   have hsub : ∀ v : B ⊗[R] M, shiftOp (deltaOp e a) l v = deltaOp e (a - algebraMap R A l) v := fun v => by
     rw [shiftOp_apply, map_sub, LinearMap.sub_apply, deltaOp_algebraMap]
-  refine projectiveDimension_lt_four (V := B ⊗[R] M) (deltaOp_regular e h hr) (moduleAug B M)
-    (fun m => ⟨1 ⊗ₜ m, by rw [moduleAug_tmul, one_smul]⟩) fun v => ⟨fun hv => ?_, ?_⟩
+  refine ⟨fun hv => ?_, ?_⟩
   · have key : ∀ t : A ⊗[R] M, ∃ w, o₁ l (deltaOp e b) (deltaOp e c) (deltaOp e a) w =
         roll M e t - (1 : B) ⊗ₜ moduleAug B M (roll M e t) := fun t => by
       induction t with
@@ -304,5 +301,16 @@ theorem projectiveDimension_of_hopf [DecidableEq M] [Module.Projective R M] (h :
   · rintro ⟨w, rfl⟩
     rw [o₁_apply, hsub, map_add, map_add, moduleAug_deltaOp, moduleAug_deltaOp, moduleAug_deltaOp, map_sub, hg.hb, hg.hc,
       hg.ha, Bialgebra.counit_algebraMap, sub_self, zero_smul, zero_smul, zero_smul, add_zero, add_zero]
+
+theorem moduleAug_surjective : Function.Surjective (moduleAug (R := R) B M) := fun m =>
+  ⟨1 ⊗ₜ m, by rw [moduleAug_tmul, one_smul]⟩
+
+include e in
+/-- **Projective dimension at most `3`** for the modules over an algebra isomorphic to `A` that are projective over
+`R`. -/
+theorem projectiveDimension_of_hopf [DecidableEq M] [Module.Projective R M] (h : QTriple q b c a) (hr : RightRegular l b c a)
+    (hg : GeneratesLeft l b c a) : HasProjectiveDimensionLT (ModuleCat.of B M) 4 :=
+  projectiveDimension_lt_four (V := B ⊗[R] M) (deltaOp_regular e h hr) (moduleAug B M) moduleAug_surjective
+    (koszul_exact₀ e hg)
 
 end MathlibExt.QuantumKoszul

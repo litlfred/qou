@@ -27,8 +27,9 @@ matrices (`C` is `polEnd`, an endomorphism of `R⁴`):
   is `Im τ > 0`.
 
 The value of `τ₀` is transcendental and is not used here (it is checked at 80 digits by
-`computations/alpha_em_b2_bring_period_matrix_probe.py`). Not formalised: that the `S₅`-fixed
-locus of `𝔥₄` is exactly `{τC}`.
+`computations/alpha_em_b2_bring_period_matrix_probe.py`). That the `S₅`-symmetric period
+matrices are exactly `{τC : Im τ > 0}`, in an explicit integer symplectic basis, is
+`MathlibExt.BringPeriodMatrixLine`.
 
 -- Ref: [riera-rodriguez-1992] Riera, Rodríguez, The period matrix of Bring's curve, Pacific J.
 --   Math. 154 (1992) 179–200, Theorems 1–2.

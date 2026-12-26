@@ -22,14 +22,14 @@ This file records two specialisations of that general formula.
 * **Full twist** (`fixCount_full_twist`). When `p = (n + 1) k`, `d = n + 1` and `e = 1`: every
   state is fixed and `fix(j) = C(n + 1, j)`.
 
-Over a generic field `R`, with `q ≠ 0`. Sorry-free.
+Over any commutative ring `R`, with `q` a unit. Sorry-free.
 
 -- Ref: [rosso-jones1993] Rosso–Jones, *J. Knot Theory Ramifications* 2 (1993)
 -/
 
 namespace QOU.Archimedean.RossoJonesGeneral
 
-variable {R : Type*} [Field R] {q : R}
+variable {R : Type*} [CommRing R] {q : R}
 
 theorem fixCount_zero (n p : ℕ) : fixCount n p 0 = 1 := by
   simp [fixCount]
@@ -48,8 +48,8 @@ theorem fixCount_full_twist (n k j : ℕ) : fixCount n ((n + 1) * k) j = (n + 1)
 
 /-- **The coprime case of `T_gam_pow`**: for `gcd(n + 1, p) = 1` and `0 < m < n + 1`, only the
 `j = 0` terms survive, giving `T_m(γ^p) = q^{np} − (q^n q^{−2})^p`. -/
-theorem T_gam_mid_of_torusLink (hq : q ≠ 0) (n p : ℕ) (hcop : Nat.Coprime (n + 1) p) :
-    ∀ m, 0 < m → m < n + 1 → T (gam q n ^ p) m = q ^ (n * p) - (q ^ n * q⁻¹ ^ 2) ^ p := by
+theorem T_gam_mid_of_torusLink (hq : IsUnit q) (n p : ℕ) (hcop : Nat.Coprime (n + 1) p) :
+    ∀ m, 0 < m → m < n + 1 → T (gam q n ^ p) m = q ^ (n * p) - (q ^ n * Ring.inverse q ^ 2) ^ p := by
   intro m hm0 hm1
   rw [T_gam_pow hq]
   have hA : ∑ j ∈ Finset.range (m + 1), rhoTr q n p j = q ^ (n * p) := by
@@ -60,7 +60,7 @@ theorem T_gam_mid_of_torusLink (hq : q ≠ 0) (n p : ℕ) (hcop : Nat.Coprime (n
         (by simp at hj; omega)]
       simp
     · intro h; exact absurd (Finset.mem_range.mpr (Nat.succ_pos m)) h
-  have hB : ∑ j ∈ Finset.range m, rho'Tr q n p j = (q ^ n * q⁻¹ ^ 2) ^ p := by
+  have hB : ∑ j ∈ Finset.range m, rho'Tr q n p j = (q ^ n * Ring.inverse q ^ 2) ^ p := by
     rw [Finset.sum_eq_single 0]
     · simp [rho'Tr, fixCount_zero]
     · intro j hj hj0
@@ -71,14 +71,14 @@ theorem T_gam_mid_of_torusLink (hq : q ≠ 0) (n p : ℕ) (hcop : Nat.Coprime (n
   rw [hA, hB]
 
 /-- **`MiddleWeightTraces` for `gcd(n + 1, p) = 1`, re-derived from the torus-link formula.** -/
-theorem middleWeightTraces_of_torusLink (hq : q ≠ 0) (n p : ℕ) (hcop : Nat.Coprime (n + 1) p) :
+theorem middleWeightTraces_of_torusLink (hq : IsUnit q) (n p : ℕ) (hcop : Nat.Coprime (n + 1) p) :
     MiddleWeightTraces q n p := by
   intro m hm0 hm1
   rw [T_gam_mid_of_torusLink hq n p hcop m hm0 hm1, mul_pow, ← pow_mul, ← pow_mul]
-  have h2 : q ^ (2 * p) * q⁻¹ ^ (2 * p) = 1 := by
-    rw [← mul_pow, mul_inv_cancel₀ hq, one_pow]
-  calc q ^ (2 * p) * (q ^ (n * p) - q ^ (n * p) * q⁻¹ ^ (2 * p))
-      = q ^ (2 * p) * q ^ (n * p) - q ^ (n * p) * (q ^ (2 * p) * q⁻¹ ^ (2 * p)) := by ring
+  have h2 : q ^ (2 * p) * Ring.inverse q ^ (2 * p) = 1 := by
+    rw [← mul_pow, Ring.mul_inverse_cancel q hq, one_pow]
+  calc q ^ (2 * p) * (q ^ (n * p) - q ^ (n * p) * Ring.inverse q ^ (2 * p))
+      = q ^ (2 * p) * q ^ (n * p) - q ^ (n * p) * (q ^ (2 * p) * Ring.inverse q ^ (2 * p)) := by ring
     _ = q ^ (p * (n + 2)) - q ^ (p * n) := by
       rw [h2, mul_one, ← pow_add, mul_comm n p, show 2 * p + p * n = p * (n + 2) by ring]
 

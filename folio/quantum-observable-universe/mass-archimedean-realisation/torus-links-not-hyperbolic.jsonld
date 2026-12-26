@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-torus-links-not-hyperbolic",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:torus-links-not-hyperbolic",
+  "kind": "proposition",
+  "title": "Torus links are not hyperbolic",
+  "tags": [
+    "torus-link",
+    "hyperbolic-volume",
+    "circle-action",
+    "trefoil",
+    "archimedean"
+  ],
+  "leanRef": "qou:QOU.TorusLinks.torus_links_not_hyperbolic",
+  "text": "torus-links-not-hyperbolic.md",
+  "leanSource": "torus-links-not-hyperbolic.lean",
+  "provenance": "authored"
+}

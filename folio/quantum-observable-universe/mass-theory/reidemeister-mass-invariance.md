@@ -2,10 +2,12 @@
 The topological mass formula is a knot invariant (R-I, R-II,
 R-III).  The binding energy of linked particles is an
 embedding invariant (R-II, R-III but not R-I).  Shell
-transitions are R-I moves on the embedding. *(The three
-Reidemeister invariances follow from the hyperbolic-volume
-invariant and the embedding structure; the shell-transition
-R-I reading is the conjectural part.)*
+transitions are R-I moves on the embedding. *(Bare-mass invariance holds because the hyperbolic volume and the
+framing-corrected Markov trace are invariants of the knot or link type. The
+shell-transition R-I reading is the conjectural part. The cited Lean,
+`identity_preserved_by_shell_transition`, proves only bare-mass R-I
+invariance on a (writhe, crossing number) record, under the class
+`ReidemeisterMassInvariance`.)*
 
 **The three Reidemeister moves.**
 
@@ -21,23 +23,20 @@ of three local moves:
 
 **Topological mass: invariant under all three.**
 
-On a hyperbolic knot complement, the topological mass carrier divides the complement volume by $\hbar_q^2$,
+The [topological mass formula](#conj:topological-mass-formula), a conjecture that no result in this paper derives, assigns a hyperbolic knot $K$ the mass
 
 $$
-  \frac{m_{\mathrm{top}}(K)}{m_e} =
-  \frac{\mathrm{Vol}(S^3 \setminus K)}{\hbar_q^2},
+  \mathfrak{m}(K) = \frac{\mathrm{Vol}(S^3 \setminus K)}{\hbar_q^2} .
 $$
 
-anchored on the figure-eight complement $\mathrm{Vol}(4_1)/\hbar_q^2$ and dressed on the Borromean nucleon by the dimensionless Markov-trace observable $F_{\mathrm{Bor}}(q)$, while scale-cancelling relative binding ratios weight hyperbolic piece volumes by the per-block Markov-trace density $\mathrm{Vol}(S^3 \setminus K)\,\rho(K)$.
-
-Both the hyperbolic volume $\mathrm{Vol}(S^3 \setminus K)$ and the normalised Markov trace of a braid closure are **topological invariants** of the knot or link type — neither depends on the chosen planar diagram. Since Reidemeister's theorem states that two diagrams represent the same knot or link if and only if they are related by a finite sequence of R-I, R-II, and R-III moves:
+Both the hyperbolic volume $\mathrm{Vol}(S^3 \setminus K)$ and the framing-corrected Markov trace of a braid closure are **topological invariants** of the knot or link type — neither depends on the chosen planar diagram. Since Reidemeister's theorem states that two diagrams represent the same knot or link if and only if they are related by a finite sequence of R-I, R-II, and R-III moves:
 
 $$
   m_{\mathrm{bare}}
    \text{ is invariant under R-I, R-II, R-III.}
 $$
 
-The :refterm[electron]{#electron-knot} mass $\mathfrak{m}_e \approx 0.511$ MeV (setting the overall mass scale, since torus closures have zero hyperbolic volume) does not change when the electron is excited. The :refterm[proton]{#categorical-proton} mass $\mathfrak{m}_{\mathfrak{p}} \approx 938$ MeV (from $\mathrm{Vol}(4_1)/\hbar_q^2$ dressed by the Borromean trace observable $F_{\mathrm{Bor}}(q)$) does not change when the atom is ionised. Mass is a property of the **knot or link type**, not the diagram.
+The :refterm[electron]{#electron-knot} mass $\mathfrak{m}_e \approx 0.511$ MeV (setting the overall mass scale, since torus closures have zero hyperbolic volume) is a property of the class, so in the conjectural shell reading it does not change when the electron is excited. The :refterm[proton]{#categorical-proton} mass does not change when the atom is ionised. Mass is a property of the **knot or link type**, not the diagram.
 
 **Binding energy: invariant under R-II and R-III only.**
 
@@ -53,20 +52,21 @@ $$
 $$
 
 where the sum runs over the crossings of the **embedding** of
-one particle's knot inside the other's Seifert surface.
+one particle's knot inside the other's Seifert surface; this crossing
+sum agrees with the crossing energy on homogeneous words. The
+invariance checks below are for the crossing energy itself: an inserted
+cancelling pair raises the crossing sum by $q - q^{-1}$ but leaves the
+crossing energy unchanged.
 
 - **R-III** (strand slide): rearranges crossings without
   changing their number or signs.  The crossing energy sum
   is invariant. $\checkmark$
 
-- **R-II** (poke): adds two crossings of opposite sign.  Their
-  contributions to the crossing energy are $+q \cdot \epsilon$
-  and $-q^{-1} \cdot \epsilon$.  In the Skein resolution, the
-  pair resolves to $(q - q^{-1}) \cdot \epsilon \cdot L_0$,
-  where $L_0$ is the smoothed state.  For a virtual pair
-  (the two crossings are adjacent), $L_0$ is the original
-  link and the contributions cancel to leading order.  The
-  binding energy is invariant. $\checkmark$
+- **R-II** (poke): adds two crossings of opposite sign.  The
+  [crossing energy](#def:crossing-energy) is built from the writhe $w$
+  and the HOMFLY degree $d$, which do not change when a cancelling pair
+  $\sigma_i\sigma_i^{-1}$ is inserted, so the binding energy is
+  invariant. $\checkmark$
 
 - **R-I** (curl): adds a single crossing.  This changes the
   writhe by $\pm 1$ and adds a crossing energy contribution
@@ -80,12 +80,12 @@ $$
 
 **Shell transitions are R-I moves.**
 
+In the backup reading, where the electron is the trefoil $\sigma_0^3 \in B_2$ (closing to $T_{2,3}$), this works as follows; the count has not been re-derived for the primary electron word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the two-component Hopf link.
 When a :refterm[photon]{#photon} is absorbed by the hydrogen atom, the electron
 trefoil $T_{2,3}$ undergoes a **Reidemeister I move** within its
-Hopf link to the proton: a curl is added to the trefoil diagram
+Hopf link to the proton: curls are added to the trefoil diagram
 at the :refterm[exceptional divisor]{#exceptional-divisor}.  The writhe changes from $w$ to
-$w + 2$ (a pair of R-I moves adding two curls to preserve the
-knot type's minimal crossing structure):
+$w + 2$ (a pair of R-I moves):
 
 $$
   n \to n + 1
@@ -95,9 +95,10 @@ $$
   \text{two R-I moves on the embedding.}
 $$
 
-The bare mass $\mathfrak{m}_e$ is unchanged (R-I is a knot invariant).
-The binding energy $E_n = -13.6/n^2$ eV changes (R-I is NOT
-an embedding invariant).  The difference $\Delta E = E_{n+1} - E_n$ is the photon energy.
+The bare mass $\mathfrak{m}_e$ is unchanged (it is a knot or link
+invariant, so R-I leaves it fixed). The binding energy $E_n$ changes
+(the crossing energy changes under R-I).  In this conjectural reading
+the difference $\Delta E = E_{n+1} - E_n$ is the photon energy.
 
 **Summary.**
 
@@ -107,10 +108,9 @@ an embedding invariant).  The difference $\Delta E = E_{n+1} - E_n$ is the photo
 | Binding energy | $\times$ | $\checkmark$ | $\checkmark$ | Bound state energy (embedding) |
 | Shell number $n$ | $\times$ | $\checkmark$ | $\checkmark$ | Writhe level of embedding |
 | Knot type | $\checkmark$ | $\checkmark$ | $\checkmark$ | Which particle it is |
-| Writhe $w$ | $\times$ | $\checkmark$ | $\times^*$ | Diagram-dependent |
+| Writhe $w$ | $\times$ | $\checkmark$ | $\checkmark$ | Diagram-dependent |
 
-${}^*$R-III preserves writhe but is not the only invariance
-of writhe; writhe is a regular isotopy invariant (R-II +
+Writhe is a regular isotopy invariant (R-II +
 R-III), not a knot invariant (R-I + R-II + R-III).
 
 **Physical consequence.**
@@ -124,6 +124,6 @@ between identity and state is precisely one Reidemeister move:
 R-I.
 
 This is why an excited hydrogen atom is still hydrogen: the
-electron is still a trefoil (knot type unchanged by R-I).  But
+electron, in the backup reading, is still a trefoil (knot type unchanged by R-I).  But
 it is in a different state: the trefoil's writhe is different
 (embedding changed by R-I), and the binding energy differs.

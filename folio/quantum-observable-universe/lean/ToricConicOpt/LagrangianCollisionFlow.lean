@@ -7,9 +7,9 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 
 /-!
-# Lagrangian Collision Flow Over Ordered Fields
+# Lagrangian Collision Flow Over Ordered Rings
 
-Pure ordered-field core of the Lagrangian dual function `g(μ) = min_i (c i − μ ⬝ x i)` for a
+Core, over a linearly ordered commutative ring, of the Lagrangian dual function `g(μ) = min_i (c i − μ ⬝ x i)` for a
 finite candidate set `ι`:
 
 * `dual_concave` — `g` is concave (a minimum of affine functions).
@@ -29,7 +29,7 @@ set_option autoImplicit false
 
 namespace QOU.Optimization.LagrangianCollisionFlow
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {ι : Type*} [Fintype ι] [Nonempty ι] {m : ℕ}
 
 /-- The Lagrangian dual function `g(μ) = min_i (c i − μ ⬝ x i)`. -/

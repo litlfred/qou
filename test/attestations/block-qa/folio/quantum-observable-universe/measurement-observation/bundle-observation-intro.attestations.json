@@ -120,6 +120,23 @@
           "agent_date": "2026-07-08"
         },
         "evidence": "Asserts the false numerological/energetic claim from 'sorting-color-energy' that crossings 'pay the Hecke-eigenvalue cost'. This violates the framework's strict ban on unauthorised dimensionful assignments."
+      },
+      {
+        "field_hash": {
+          "md": "d3d6145c9b47",
+          "ts": "d0f75b913501"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The quoted energy sentence is no longer in the text.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-vacuous": [
@@ -401,6 +418,23 @@
           "agent_date": "2026-07-08"
         },
         "evidence": "Asserts the false numerological/energetic claim from 'sorting-color-energy' that crossings 'pay the Hecke-eigenvalue cost'. This violates the framework's strict ban on unauthorised dimensionful assignments."
+      },
+      {
+        "field_hash": {
+          "md": "d3d6145c9b47",
+          "ts": "d0f75b913501"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The quoted energy sentence is no longer in the text.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-reproducibility": [

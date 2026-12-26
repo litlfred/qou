@@ -51,7 +51,7 @@ export default proposition({
         "or any archimedean input, so the specialisation was gratuitous and " +
         "has been removed: `HeckeExpansion`, `knotFactor` and " +
         "`knot_factor_spectral_form` are now generic over " +
-        "`{R : Type*} [Field R]`. The change propagates to " +
+        "`{R : Type*} [CommRing R]`. The change propagates to " +
         "[`cor:knot-factor-amphicheiral`](knot-factor-amphicheiral.md), " +
         "whose 2026-08-07 §7c note attributed its own $\\mathbb{R}$ to this " +
         "file and is superseded there.",
@@ -60,20 +60,14 @@ export default proposition({
       kind: "note",
       date: "2026-08-09",
       body:
-        "**§7c base-ring-minimal adjudication: the field is essential.** " +
-        "With the block now on the algebraic side, the advisory flags the " +
-        "`[Field R]` binders (`KnotFactorSpectralDerivation.lean` L42/49/64). " +
-        "Adjudged **no change — not a Laurent identity**: the Gram pairing " +
-        "is *normalised* by $\\chi_\\lambda(\\mathbf{1})^2 = " +
-        "(\\dim_q V_\\lambda)^2$, and $\\dim_q V_\\lambda$ is a Laurent " +
-        "polynomial in $q$, not a unit of $\\mathbb{Z}[q^{\\pm 1}]$, so the " +
-        "quotient genuinely leaves the Laurent ring for its fraction field " +
-        "$\\mathbb{Q}(q)$. A `Units`/$R^\\times$ restatement would assert " +
-        "invertibility of every $\\dim_q V_\\lambda$, which is false over " +
-        "$\\mathbb{Z}[q^{\\pm 1}]$; `[Field R]` is the weakest §7c class " +
-        "admitting the construction. Net effect of the de-specialisation: " +
-        "one critical `wall-side-correct` failure retired, one warn-level " +
-        "advisory accepted with this adjudication.",
+        "**§7c base ring: any commutative ring (2026-12-23).** The pairing " +
+        "is normalised by $\\chi_\\lambda(\\mathbf{1})^2 = d_\\lambda^2$, and " +
+        "$d_\\lambda = \\dim V_\\lambda$ is an integer, not a unit of " +
+        "$\\mathbb{Z}[q^{\\pm 1}]$. The quotient is written with " +
+        "`Ring.inverse`, which is the inverse wherever $d_\\lambda$ is a " +
+        "unit, so $\\mathbb{Z}[1/n!][q^{\\pm 1}]$ is enough and no fraction " +
+        "field is needed. Only the normalisation `knotFactor_of_trivial` " +
+        "asks that the $d_\\lambda$ be units.",
     },
   ],
 });

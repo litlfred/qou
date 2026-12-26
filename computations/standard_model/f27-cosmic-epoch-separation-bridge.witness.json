@@ -1,0 +1,517 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:17:08.871240+00:00",
+  "commitSha": "3fafb29825b44fc9f934125559bd7c2ff89c1037",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All Stage-T2 polynomial identities & cleared Taylor integer margins verified exact in SymPy."
+    },
+    {
+      "name": "pillar1_relic_neutrino_ratio_brackets_and_flint_cert",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "T_nu/T_gamma = 0.7137658555036082, (4/11)^(4/3) = 0.2595512201831302, max_diff = 2.53794183732e-116."
+    },
+    {
+      "name": "pillar2_sz_null_certified_cut_and_lean_bracket",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "x0 = 3.830016096309075 strictly certified in flint.arb ball cut of half-width 1e-105; diff = 3.04553020478e-115."
+    },
+    {
+      "name": "pillar2_sz_frequency_linear_T_scaling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "nu0 = 217.505804782 GHz at Fixsen 2009 T0; linear scaling err = 2.53794183732e-116."
+    },
+    {
+      "name": "pillar3_bbn_yp_ceiling_monotonicity_and_etaB_scaling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Y_p monotone & bounded; eta_B (+1,-3,0,0) scaling err = 1.26897091866e-116."
+    },
+    {
+      "name": "pillar4_lcdm_zeq_scaling_and_virial_h_invariance",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1+z_eq = 3439.36381503, virial cubic res = 0.0, h-inv err = 6.34485459329e-117."
+    },
+    {
+      "name": "pillar5_friedmann_cosmic_clock_strict_monotonicity_and_invariance",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict decrease of (T, rho_r, rho_m, H) across a in {1/2, 1, 2} with invariant (T_nu/T_gamma, x0, eta_B); max inv err = 0.0."
+    },
+    {
+      "name": "five_probe_f27_audit_zero_remaining_empirical_fits",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 5 cosmology probes present & passing with 0 remaining empirical fitting formulas."
+    },
+    {
+      "name": "global_dual_flint_mpmath_agreement_below_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max |flint.arb(400-bit) - mpmath(115-dps)| = 1.3625471488e-107."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 120,
+  "computation": "f27-cosmic-epoch-separation-bridge",
+  "scriptFile": "f27_cosmic_epoch_separation_bridge_probe.py",
+  "scriptHash": "6d4e0d42032a",
+  "scriptCommitSha": "3fafb29825b44fc9f934125559bd7c2ff89c1037",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f27_cosmic_epoch_separation_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f27_cosmic_epoch_separation_bridge_probe.py"
+  },
+  "description": "Complete F27 cosmic-epoch separation & dimensionless QOU cosmology bridge: certifies epoch-free QOU invariants (T_nu/T_gamma = (4/11)^(1/3), thermal-SZ null x0 = 3.830016..., BBN freeze-out & Y_p ceiling), exact flat-LCDM scaling laws across all 5 cosmology probes, and Friedmann cosmic-clock monotonicity certifying F27 as an honest irreducible cosmic-epoch boundary.",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 400,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "anti_fit_and_boundary_declaration": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "lean_module": "QOU.StandardModel.F27CosmicEpochSeparationBridge",
+      "boundary_premise_type": "F27CosmicEpochBoundaryPremise (§3b-cond, zero global Lean instances)",
+      "f27_honest_classification": "IRREDUCIBLE_COSMIC_EPOCH_AND_INITIAL_ABUNDANCE_BOUNDARY: T_CMB0 and H_0 act as strictly monotonic Friedmann cosmic clocks along a fixed QOU microphysical trajectory; omega_b and omega_m encode cosmological initial abundances. Zero empirical fits remain in any F27 probe; these four inputs are honestly preserved as explicit external epoch boundaries and NEVER fake-derived."
+    },
+    "precision_config": {
+      "work_dps": 115,
+      "out_dps": 85,
+      "flint_prec_bits": 400,
+      "max_flint_mpmath_diff": "1.3625471488e-107"
+    },
+    "sympy_stage_t2_verification": {
+      "sz_convexity_identity_defect": "0",
+      "t14_lower_margin_gt_zero": true,
+      "t14_upper_margin_gt_zero": true,
+      "tnu_low_cube_margin": 62979,
+      "tnu_high_cube_margin": 105728,
+      "r4_low_cube_margin": 1627573461,
+      "r4_high_cube_margin": 1330216000,
+      "bbn_monotonicity_defect": "0",
+      "clock_sq_defect": "0",
+      "clock_cu_defect": "0",
+      "clock_4_defect": "0",
+      "all_symbolic_zero_defects": true
+    },
+    "qou_microphysics_anchors_loaded": {
+      "alpha_inv_formC_QOU": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "sigma_T_QOU_m2": "6.652458705364380140722819676142452394995985712353670933509310930625952452450134728003e-29",
+      "E_I_H_QOU_eV": "13.59828726428329045705625374611153454757097123423226227318886016651264870452861989949",
+      "bbn_primary_arm_name": "codata_pdg_SM_benchmark_N3",
+      "bbn_Y_p_primary_arm": "0.24419210172416990019"
+    },
+    "pillar1_epoch_free_relic_neutrinos": {
+      "T_nu_over_T_gamma": "0.7137658555036081706718999917626612475907965475890380669156267520845831470677187564632",
+      "T_nu_over_T_gamma_fourth_r4": "0.2595512201831302438806909060955131809421078354869229334238642734853029625700795478048",
+      "rho_nu_over_rho_gamma_Neff3": "0.6813219529807168901868136285007220999730330681531727002376437178989202767464588129876",
+      "total_radiation_factor_Neff3": "1.681321952980716890186813628500722099973033068153172700237643717898920276746458812988",
+      "T_nu0_at_fixsen_2009_K": "1.945354563857973997002849989549297977083764174522971470617202400271489675670126116365",
+      "exponents_T_H_omb_omm_G": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flint_mp_max_diff": "1.26897091866e-115"
+    },
+    "pillar2_epoch_free_thermal_sz_null": {
+      "x0_dimensionless_null": "3.830016096309074962706006122009631301146725137571857972227494693282712475252634619559",
+      "lean_bracket": "[383/100, 3831/1000]",
+      "certified_cut_half_width": "1.0e-105",
+      "cut_lower_residual_positive_in_arb": true,
+      "cut_upper_residual_negative_in_arb": true,
+      "nu0_at_fixsen_2009_GHz": "217.5058047819764005594278910844973758597068718910535323835626223325760502617381177041",
+      "x0_exponents_T_H_omb_omm_G": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nu0_exponents_T_H_omb_omm_G": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nu0_linear_scaling_err": "2.53794183732e-116",
+      "flint_mp_diff_x0": "3.04553020478e-115",
+      "flint_mp_diff_nu0": "0.0"
+    },
+    "pillar3_bbn_microphysics_vs_etaB": {
+      "n_gamma0_m_minus_3": "410717806.1233267795913602167900672965834040906748642720534717014698789691169136450981",
+      "n_gamma0_cm_minus_3": "410.7178061233267795913602167900672965834040906748642720534717014698789691169136450981",
+      "rho_crit_over_h2_kg_m_minus_3": "0.000000000000000000000000018783416169331675368419365369399205724155634016307561362234109094295474365125046639",
+      "eta_B_proton_mass_norm": "0.0000000006116447438249365354670889129843396262070269589647150768960537230165241829117093236028",
+      "eta_B_x1e10": "6.116447438249365354670889129843396262070269589647150768960537230165241829117093236028",
+      "eta_B_exponents_omb_T_omm_H": [
+        1,
+        -3,
+        0,
+        0
+      ],
+      "eta_B_scaling_err": "1.26897091866e-116",
+      "Y_p_at_r_0p135": "0.2378854625550660792951541850220264317180616740088105726872246696035242290748898678414",
+      "Y_p_at_r_0p142": "0.2486865148861646234676007005253940455341506129597197898423817863397548161120840630473",
+      "Y_p_monotonicity_defect": "3.96553412081e-117",
+      "flint_mp_diff_etaB": "5.90910631538e-125"
+    },
+    "pillar4_lcdm_epoch_scaling_matrix": {
+      "omega_gamma_h2": "0.00002472902741721362261030427108917830579562339207046064097177492680623283925046248596425",
+      "omega_r_h2_Neff3": "0.00004157745667242330123410230815470923890213798165922657871708469576021500165595921301178",
+      "one_plus_z_eq_Neff3": "3439.363815027346294448496120954010632260279411161342448939563642190492605479598180143",
+      "R_b0_present_baryon_loading": "678.4536939904621624173268355971043011393694727899982460004877364893417663988271534934",
+      "virial_cubic_eta_at_planck_Om": "0.2339018278463759093014118571770827476142562113724804780997995335404129596380693066368",
+      "virial_cubic_residual": "0.0",
+      "virial_h_invariance_err": "6.34485459329e-117",
+      "zeq_power_law_err": "1.58621364832e-116",
+      "scaling_exponents_table": {
+        "omega_r": {
+          "T_CMB0": 4,
+          "H0": 0,
+          "omega_b": 0,
+          "omega_m": 0,
+          "G_N": 1
+        },
+        "1_plus_z_eq": {
+          "T_CMB0": -4,
+          "H0": 0,
+          "omega_b": 0,
+          "omega_m": 1,
+          "G_N": -1
+        },
+        "R_b_at_fixed_z": {
+          "T_CMB0": -4,
+          "H0": 0,
+          "omega_b": 1,
+          "omega_m": 0,
+          "G_N": 0
+        },
+        "M_Jeans": {
+          "c_s": 3,
+          "rho": "-1/2",
+          "G_N": "-3/2"
+        },
+        "virial_eta_cubic": {
+          "T_CMB0": 0,
+          "H0_at_fixed_Om": 0,
+          "omega_b": 0,
+          "Om_m": "exact cubic",
+          "G_N": 0
+        },
+        "k_Silk_sq": {
+          "alpha_QOU": 2,
+          "m_e_QOU": -2,
+          "omega_b": 1,
+          "H_rec": 1
+        }
+      },
+      "flint_mp_max_diff": "1.29942622071e-113"
+    },
+    "pillar5_friedmann_cosmic_clock_three_epochs": {
+      "strict_monotonicity_verified": true,
+      "max_invariant_drift_across_epochs": "0.0",
+      "max_flint_mp_diff": "9.74569665529e-114",
+      "epochs": {
+        "past_a_half": {
+          "scale_factor_a": "1/2",
+          "T_gamma_K": "5.45096",
+          "T_nu_K": "3.890709127715947994005699979098595954167528349045942941234404800542979351340252232731",
+          "T_nu_over_T_gamma": "0.7137658555036081706718999917626612475907965475890380669156267520845831470677187564632",
+          "Omega_r_over_a4": "0.00146613427030227561745385901663234095462315370241742100858029095131117382744255043316",
+          "Omega_m_over_a3": "2.521284578624584605142151082424495460982504048160414351081296088376842829819285605475",
+          "H_km_s_Mpc": "120.6383281486479465841440678891896542406731351269480868601127861849736892446581699383",
+          "eta_B": "0.0000000006116447438249365354670889129843396262070269589647150768960537230165241829117093236028",
+          "sz_null_x0_invariant": "3.830016096309074962706006122009631301146725137571857972227494693282712475252634619559",
+          "ratio_nu_invariance_err": "0.0",
+          "eta_B_invariance_err": "0.0"
+        },
+        "present_a_one": {
+          "scale_factor_a": "1/1",
+          "T_gamma_K": "2.72548",
+          "T_nu_K": "1.945354563857973997002849989549297977083764174522971470617202400271489675670126116365",
+          "T_nu_over_T_gamma": "0.7137658555036081706718999917626612475907965475890380669156267520845831470677187564632",
+          "Omega_r_over_a4": "0.00009163339189389222609086618853952130966394710640108881303626818445694836421515940207248",
+          "Omega_m_over_a3": "0.3151605723280730756427688853030619326228130060200517938851620110471053537274107006844",
+          "H_km_s_Mpc": "67.36",
+          "eta_B": "0.0000000006116447438249365354670889129843396262070269589647150768960537230165241829117093236028",
+          "sz_null_x0_invariant": "3.830016096309074962706006122009631301146725137571857972227494693282712475252634619559",
+          "ratio_nu_invariance_err": "0.0",
+          "eta_B_invariance_err": "0.0"
+        },
+        "future_a_two": {
+          "scale_factor_a": "2/1",
+          "T_gamma_K": "1.36274",
+          "T_nu_K": "0.9726772819289869985014249947746489885418820872614857353086012001357448378350630581827",
+          "T_nu_over_T_gamma": "0.7137658555036081706718999917626612475907965475890380669156267520845831470677187564632",
+          "Omega_r_over_a4": "0.00000572708699336826413067913678372008185399669415006805081476676152855927276344746262953",
+          "Omega_m_over_a3": "0.03939507154100913445534611066288274157785162575250647423564525138088816921592633758555",
+          "H_km_s_Mpc": "57.3212858486591875193352149195789817249900187584845626866088746760342601562717288935",
+          "eta_B": "0.0000000006116447438249365354670889129843396262070269589647150768960537230165241829117093236028",
+          "sz_null_x0_invariant": "3.830016096309074962706006122009631301146725137571857972227494693282712475252634619559",
+          "ratio_nu_invariance_err": "0.0",
+          "eta_B_invariance_err": "0.0"
+        }
+      }
+    },
+    "five_probe_f27_repository_audit": {
+      "total_audited_probes": 5,
+      "all_probes_and_witnesses_present_and_passing": true,
+      "total_empirical_fits_remaining": 0,
+      "ratchet_baseline_f27_file_count": 2,
+      "probes": [
+        {
+          "probe": "computations/standard_model/jeans_collapse_virial_and_spherical_tophat_probe.py",
+          "witness": "computations/standard_model/jeans-collapse-virial-and-spherical-tophat-bridge.witness.json",
+          "probe_exists": true,
+          "witness_exists": true,
+          "witness_all_passed": true,
+          "ratchet_tags": [
+            "F26",
+            "F27"
+          ],
+          "empirical_fits_remaining": 0,
+          "eliminated_fits": "Exact spherical-collapse virial cubic replaced polynomial virial fit (#19127)",
+          "honest_f27_inputs": [
+            "matter_fraction_Om",
+            "H0",
+            "cmb_monopole_K"
+          ],
+          "honest_f26_inputs": [
+            "newton_G"
+          ]
+        },
+        {
+          "probe": "computations/standard_model/saha_recombination_peebles_and_silk_damping_probe.py",
+          "witness": "computations/standard_model/saha-recombination-peebles-and-silk-damping-bridge.witness.json",
+          "probe_exists": true,
+          "witness_exists": true,
+          "witness_all_passed": true,
+          "ratchet_tags": [
+            "F26",
+            "F27"
+          ],
+          "empirical_fits_remaining": 0,
+          "eliminated_fits": "Exact 3-level recombination ODE + QED Case-B Kramers-Milne replaced empirical fits (#19127)",
+          "honest_f27_inputs": [
+            "cmb_monopole_K",
+            "H0",
+            "baryon_density_param",
+            "total_matter_density_param"
+          ],
+          "honest_f26_inputs": [
+            "newton_G"
+          ]
+        },
+        {
+          "probe": "computations/standard_model/blackbody_stefan_boltzmann_wien_and_cmb_probe.py",
+          "witness": "computations/standard_model/blackbody-stefan-boltzmann-wien-and-cmb-bridge.witness.json",
+          "probe_exists": true,
+          "witness_exists": true,
+          "witness_all_passed": true,
+          "ratchet_tags": [],
+          "empirical_fits_remaining": 0,
+          "eliminated_fits": "Pure analytic radiation laws, Wien roots, and entropy-per-photon; zero empirical fits",
+          "honest_f27_inputs": [
+            "cmb_monopole_K"
+          ],
+          "honest_f26_inputs": []
+        },
+        {
+          "probe": "computations/standard_model/bbn_primordial_helium_bridge_probe.py",
+          "witness": "computations/standard_model/bbn-primordial-helium-bridge.witness.json",
+          "probe_exists": true,
+          "witness_exists": true,
+          "witness_all_passed": true,
+          "ratchet_tags": [],
+          "empirical_fits_remaining": 0,
+          "eliminated_fits": "Zero-fit QOU (Delta m_np, tau_n, G_F, B_d, N_nu=3) + 2-ODE Boltzmann/NSE solver",
+          "honest_f27_inputs": [
+            "eta_B (from baryon_density_param / cmb_monopole_K^3)"
+          ],
+          "honest_f26_inputs": [
+            "M_Pl (from newton_G)"
+          ]
+        },
+        {
+          "probe": "computations/standard_model/thermal_freeze_out_and_strong_cp_cosmology_bridge_probe.py",
+          "witness": "computations/standard_model/thermal-freeze-out-and-strong-cp-cosmology-bridge.witness.json",
+          "probe_exists": true,
+          "witness_exists": true,
+          "witness_all_passed": true,
+          "ratchet_tags": [],
+          "empirical_fits_remaining": 0,
+          "eliminated_fits": "Zero-fit QOU G_F, Strong-CP theta_bar=0, Sigma m_nu; exact freeze-out inequalities",
+          "honest_f27_inputs": [
+            "cdm_density_param"
+          ],
+          "honest_f26_inputs": [
+            "M_Pl (from newton_G)"
+          ]
+        }
+      ]
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Published COBE/FIRAS, Planck 2018, PDG 2024 BBN, and ACT/SPT thermal-SZ measurements isolated strictly for post-derivation comparison and epoch-sensitivity certification.",
+      "datasets": {
+        "cobe_firas_fixsen_2009": {
+          "citation": "D. J. Fixsen, The Temperature of the Cosmic Microwave Background, Astrophys. J. 707 (2009) 916-920 (COBE/FIRAS recalibration)",
+          "cmb_monopole_K": "2.72548",
+          "cmb_monopole_unc_K": "0.00057"
+        },
+        "planck_2018_cosmology": {
+          "citation": "N. Aghanim et al. (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. 641 (2020) A6 (TT,TE,EE+lowE+lensing base flat-LCDM)",
+          "H0_km_s_Mpc": "67.36",
+          "H0_unc_km_s_Mpc": "0.54",
+          "baryon_density_param": "0.02237",
+          "baryon_density_unc": "0.00015",
+          "cdm_density_param": "0.1200",
+          "cdm_density_unc": "0.0012",
+          "total_matter_density_param": "0.1430",
+          "total_matter_density_unc": "0.0011",
+          "matter_fraction_Om": "0.3153",
+          "matter_fraction_Om_unc": "0.0073",
+          "N_eff_measured": "2.99",
+          "N_eff_unc": "0.17",
+          "z_eq_planck": "3402",
+          "z_eq_unc": "26",
+          "z_star_planck": "1089.92",
+          "z_star_unc": "0.25"
+        },
+        "pdg_2024_bbn": {
+          "citation": "B. D. Fields, P. Molaro, and S. Sarkar, Big-Bang Nucleosynthesis, in S. Navas et al. (PDG 2024), Phys. Rev. D 110 (2024) 030001",
+          "Y_p_observed": "0.245",
+          "Y_p_unc": "0.003",
+          "eta10_planck_bbn": "6.143",
+          "eta10_unc": "0.190",
+          "D_over_H_x1e5_observed": "2.547",
+          "D_over_H_x1e5_unc": "0.025"
+        },
+        "act_spt_planck_thermal_sz": {
+          "citation": "Planck Collaboration XXII (2016), Astron. Astrophys. 594, A22; M. Hilton et al. (ACT DR5), Astrophys. J. Suppl. 253 (2021) 3; L. E. Bleem et al. (SPT-SZ), Astrophys. J. Suppl. 216 (2015) 27",
+          "thermal_sz_null_band_GHz": "217.5",
+          "thermal_sz_null_band_note": "Non-relativistic thermal-SZ crossover observed cleanly at the 217 GHz Planck/ACT/SPT channel (exact non-relativistic null 217.506 GHz at 2.72548 K)."
+        },
+        "si_2019_and_codata_2022": {
+          "citation": "BIPM SI 2019 exact defining constants (h, c, k_B, e); E. Tiesinga et al. (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002 (external gravitational constant G and proton/electron mass benchmarks)",
+          "h_J_s": "6.62607015e-34",
+          "c_m_s": "299792458",
+          "k_B_J_K": "1.380649e-23",
+          "e_C": "1.602176634e-19",
+          "newton_G_m3_kg_s2": "6.67430e-11",
+          "Mpc_m": "3.0856775814913673e22",
+          "m_p_kg": "1.67262192595e-27"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "note": "Published COBE/FIRAS, Planck 2018, PDG 2024 BBN, and ACT/SPT thermal-SZ measurements isolated strictly for post-derivation comparison and epoch-sensitivity certification.",
+    "datasets": {
+      "cobe_firas_fixsen_2009": {
+        "citation": "D. J. Fixsen, The Temperature of the Cosmic Microwave Background, Astrophys. J. 707 (2009) 916-920 (COBE/FIRAS recalibration)",
+        "cmb_monopole_K": "2.72548",
+        "cmb_monopole_unc_K": "0.00057"
+      },
+      "planck_2018_cosmology": {
+        "citation": "N. Aghanim et al. (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. 641 (2020) A6 (TT,TE,EE+lowE+lensing base flat-LCDM)",
+        "H0_km_s_Mpc": "67.36",
+        "H0_unc_km_s_Mpc": "0.54",
+        "baryon_density_param": "0.02237",
+        "baryon_density_unc": "0.00015",
+        "cdm_density_param": "0.1200",
+        "cdm_density_unc": "0.0012",
+        "total_matter_density_param": "0.1430",
+        "total_matter_density_unc": "0.0011",
+        "matter_fraction_Om": "0.3153",
+        "matter_fraction_Om_unc": "0.0073",
+        "N_eff_measured": "2.99",
+        "N_eff_unc": "0.17",
+        "z_eq_planck": "3402",
+        "z_eq_unc": "26",
+        "z_star_planck": "1089.92",
+        "z_star_unc": "0.25"
+      },
+      "pdg_2024_bbn": {
+        "citation": "B. D. Fields, P. Molaro, and S. Sarkar, Big-Bang Nucleosynthesis, in S. Navas et al. (PDG 2024), Phys. Rev. D 110 (2024) 030001",
+        "Y_p_observed": "0.245",
+        "Y_p_unc": "0.003",
+        "eta10_planck_bbn": "6.143",
+        "eta10_unc": "0.190",
+        "D_over_H_x1e5_observed": "2.547",
+        "D_over_H_x1e5_unc": "0.025"
+      },
+      "act_spt_planck_thermal_sz": {
+        "citation": "Planck Collaboration XXII (2016), Astron. Astrophys. 594, A22; M. Hilton et al. (ACT DR5), Astrophys. J. Suppl. 253 (2021) 3; L. E. Bleem et al. (SPT-SZ), Astrophys. J. Suppl. 216 (2015) 27",
+        "thermal_sz_null_band_GHz": "217.5",
+        "thermal_sz_null_band_note": "Non-relativistic thermal-SZ crossover observed cleanly at the 217 GHz Planck/ACT/SPT channel (exact non-relativistic null 217.506 GHz at 2.72548 K)."
+      },
+      "si_2019_and_codata_2022": {
+        "citation": "BIPM SI 2019 exact defining constants (h, c, k_B, e); E. Tiesinga et al. (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002 (external gravitational constant G and proton/electron mass benchmarks)",
+        "h_J_s": "6.62607015e-34",
+        "c_m_s": "299792458",
+        "k_B_J_K": "1.380649e-23",
+        "e_C": "1.602176634e-19",
+        "newton_G_m3_kg_s2": "6.67430e-11",
+        "Mpc_m": "3.0856775814913673e22",
+        "m_p_kg": "1.67262192595e-27"
+      }
+    }
+  }
+}

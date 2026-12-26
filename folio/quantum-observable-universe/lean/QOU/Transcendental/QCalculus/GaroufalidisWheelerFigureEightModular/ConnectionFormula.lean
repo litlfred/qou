@@ -48,10 +48,10 @@ theorem GWTheorem17a_iff_monodromy :
   · exact monodromyLaw_T2 z u τ
   · have h1 : jfac (S * T * S) τ = τ - 1 := by simp [jfac, hmul, S, T]; ring
     have h2 : actT (S * T * S) τ = -τ / (τ - 1) := by
-      simp [actT, jfac, hmul, S, T, sub_eq_add_neg]
+      simp [actT, nfac, jfac, hmul, S, T, sub_eq_add_neg]
     exact law _ z u τ (by rwa [h1]) (by rw [h1, h2]; exact hG.2.1)
   · have h1 : jfac (T * S * T) τ = τ + 1 := by simp [jfac, hmul, S, T]
-    have h2 : actT (T * S * T) τ = τ / (τ + 1) := by simp [actT, jfac, hmul, S, T]
+    have h2 : actT (T * S * T) τ = τ / (τ + 1) := by simp [actT, nfac, jfac, hmul, S, T]
     exact law _ z u τ (by rwa [h1]) (by rw [h1, h2]; exact hG.1)
 
 

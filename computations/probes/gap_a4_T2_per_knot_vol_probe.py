@@ -14,7 +14,7 @@ For each light atom K ∈ {p, n, D, T, ³He, ⁴He}, computes:
 under THREE Vol conventions side-by-side:
 
   A — Phase-4 SnapPy JSJ values (current L1 convention):
-        p/n = 8·G (Borromean); D/T = 12.776 (Z=1); ³He/⁴He = 12.554 (Z=2)
+        p/n = 8·G (Borromean); atoms = mean closure volume (bean qou-a3lh)
   B — Model B small-knot values
         (`build_six_term_substrate_model_b.py:MODEL_B_BRAID_REGISTRY`):
         p/n = 8·G (Borromean); D = 4.401 (Vol(6_2)); T = 8.286 (Vol(8_11));
@@ -46,6 +46,7 @@ import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from closed_form_tau_M import compute_tau_M_nucleon_H3, closed_form_tau_M  # noqa: E402
@@ -81,8 +82,6 @@ from knot_volumes import vol_at  # noqa: E402
 VOL_8_11 = vol_at("8_11", mp.mp.dps)
 
 # Phase-4 SnapPy JSJ values (from `2026-05-19-delta-lambda-phase4-z4N-closure.md`):
-VOL_PHASE4_Z1 = mp.mpf("12.776")
-VOL_PHASE4_Z2 = mp.mpf("12.554")
 
 
 def hbar_q_sq(q_0: mp.mpf) -> mp.mpf:
@@ -106,22 +105,22 @@ LIGHT_SERIES = [
         "C_uniform_borromean": VOL_BORROMEAN_8G,
     }),
     ("D", 1, 1, M_D_MEV, {
-        "A_phase4_jsj": VOL_PHASE4_Z1,
+        "A_phase4_jsj": atom_volume(1, 1),
         "B_model_b_small_knot": VOL_6_2,
         "C_uniform_borromean": VOL_BORROMEAN_8G,
     }),
     ("T", 1, 2, M_T_MEV, {
-        "A_phase4_jsj": VOL_PHASE4_Z1,
+        "A_phase4_jsj": atom_volume(1, 2),
         "B_model_b_small_knot": VOL_8_11,
         "C_uniform_borromean": VOL_BORROMEAN_8G,
     }),
     ("3He", 2, 1, M_HE3_MEV, {
-        "A_phase4_jsj": VOL_PHASE4_Z2,
+        "A_phase4_jsj": atom_volume(2, 1),
         "B_model_b_small_knot": VOL_BORROMEAN_8G,  # Model B uses L6a4 for ³He
         "C_uniform_borromean": VOL_BORROMEAN_8G,
     }),
     ("4He", 2, 2, M_HE4_MEV, {
-        "A_phase4_jsj": VOL_PHASE4_Z2,
+        "A_phase4_jsj": atom_volume(2, 2),
         "B_model_b_small_knot": 4 * VOL_BORROMEAN_8G,  # magic-A L6a4_x4
         "C_uniform_borromean": VOL_BORROMEAN_8G,
     }),

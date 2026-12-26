@@ -43,14 +43,15 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
-variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E F : Type*} [AddCommGroup E] [Module 𝕜 E] [AddCommGroup F] [Module 𝕜 F]
 
 namespace Polygon
 
-variable (f : E ≃ᵃ[ℝ] F) (P : Polygon ℝ E)
+variable (f : E ≃ᵃ[𝕜] F) (P : Polygon 𝕜 E)
 
 /-- **The image of a polygon** under an affine equivalence. -/
-def map : Polygon ℝ F where
+def map : Polygon 𝕜 F where
   n := P.n
   two_le := P.two_le
   v := f ∘ P.v
@@ -63,7 +64,7 @@ lemma map_next (i : Fin (P.n + 1)) : (P.map f).next i = P.next i := rfl
 
 theorem edge_map (i : Fin (P.n + 1)) : (P.map f).edge i = f '' P.edge i := by
   simp only [edge, map_v, map_next]
-  exact (image_segment ℝ f.toAffineMap _ _).symm
+  exact (image_segment 𝕜 f.toAffineMap _ _).symm
 
 theorem carrier_map : (P.map f).carrier = f '' P.carrier := by
   simp only [carrier, edge_map, image_iUnion]
@@ -90,10 +91,10 @@ end Polygon
 
 namespace PolygonalLink
 
-variable (f : E ≃ᵃ[ℝ] F) (L : PolygonalLink ℝ E)
+variable (f : E ≃ᵃ[𝕜] F) (L : PolygonalLink 𝕜 E)
 
 /-- **The image of a polygonal link** under an affine equivalence. -/
-def map : PolygonalLink ℝ F where
+def map : PolygonalLink 𝕜 F where
   k := L.k
   comp i := (L.comp i).map f
   simple i := (L.comp i).isSimple_map f (L.simple i)
@@ -111,7 +112,7 @@ theorem carrier_map : (L.map f).carrier = f '' L.carrier := by
 end PolygonalLink
 
 /-- **A move is carried to a move** by an affine equivalence. -/
-theorem Move.map (f : E ≃ᵃ[ℝ] F) {L L' : PolygonalLink ℝ E} (h : Move L L') :
+theorem Move.map (f : E ≃ᵃ[𝕜] F) {L L' : PolygonalLink 𝕜 E} (h : Move L L') :
     Move (L.map f) (L'.map f) := by
   cases h with
   | relabel e r h =>
@@ -124,18 +125,18 @@ theorem Move.map (f : E ≃ᵃ[ℝ] F) {L L' : PolygonalLink ℝ E} (h : Move L 
       rw [hother i hi]
     · show (L'.comp (e m)).map f = ((L.comp m).map f).subdivideLast (f c)
       rw [hm, Polygon.map_subdivideLast]
-    · have hT : convexHull ℝ {((L.map f).comp m).v (Fin.last _), ((L.map f).comp m).v 0, f c} =
-          f '' convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} := by
+    · have hT : convexHull 𝕜 {((L.map f).comp m).v (Fin.last _), ((L.map f).comp m).v 0, f c} =
+          f '' convexHull 𝕜 {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} := by
         have := AffineMap.image_convexHull f.toAffineMap
           {(L.comp m).v (Fin.last _), (L.comp m).v 0, c}
         simp only [AffineEquiv.coe_toAffineMap, image_insert_eq, image_singleton] at this
         rw [this]
         rfl
       rw [hT, PolygonalLink.carrier_map, ← image_inter f.injective, htri]
-      exact (image_segment ℝ f.toAffineMap _ _)
+      exact (image_segment 𝕜 f.toAffineMap _ _)
 
 /-- **Δ-equivalence is equivariant under affine equivalences.** -/
-theorem DeltaEquiv.map (f : E ≃ᵃ[ℝ] F) {L L' : PolygonalLink ℝ E} (h : DeltaEquiv L L') :
+theorem DeltaEquiv.map (f : E ≃ᵃ[𝕜] F) {L L' : PolygonalLink 𝕜 E} (h : DeltaEquiv L L') :
     DeltaEquiv (L.map f) (L'.map f) := by
   induction h with
   | rel _ _ h => exact Relation.EqvGen.rel _ _ (h.map f)
@@ -143,13 +144,13 @@ theorem DeltaEquiv.map (f : E ≃ᵃ[ℝ] F) {L L' : PolygonalLink ℝ E} (h : D
   | symm _ _ _ ih => exact Relation.EqvGen.symm _ _ ih
   | trans _ _ _ _ _ ih₁ ih₂ => exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
 
-lemma Polygon.map_symm_map (f : E ≃ᵃ[ℝ] F) (P : Polygon ℝ E) : (P.map f).map f.symm = P := by
+lemma Polygon.map_symm_map (f : E ≃ᵃ[𝕜] F) (P : Polygon 𝕜 E) : (P.map f).map f.symm = P := by
   cases P
   simp only [Polygon.map, Polygon.mk.injEq, heq_eq_eq, true_and]
   funext i
   simp
 
-lemma PolygonalLink.map_symm_map (f : E ≃ᵃ[ℝ] F) (L : PolygonalLink ℝ E) :
+lemma PolygonalLink.map_symm_map (f : E ≃ᵃ[𝕜] F) (L : PolygonalLink 𝕜 E) :
     (L.map f).map f.symm = L := by
   cases L
   simp only [PolygonalLink.map, PolygonalLink.mk.injEq, heq_eq_eq, true_and]
@@ -157,7 +158,7 @@ lemma PolygonalLink.map_symm_map (f : E ≃ᵃ[ℝ] F) (L : PolygonalLink ℝ E)
   exact Polygon.map_symm_map f _
 
 /-- **Δ-equivalence is reflected by affine equivalences.** -/
-theorem DeltaEquiv.map_iff (f : E ≃ᵃ[ℝ] F) {L L' : PolygonalLink ℝ E} :
+theorem DeltaEquiv.map_iff (f : E ≃ᵃ[𝕜] F) {L L' : PolygonalLink 𝕜 E} :
     DeltaEquiv (L.map f) (L'.map f) ↔ DeltaEquiv L L' := by
   refine ⟨fun h => ?_, DeltaEquiv.map f⟩
   have := h.map f.symm

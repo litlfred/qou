@@ -18,7 +18,7 @@ The closure of a braid word `w` is Δ-equivalent to the angular closed braid obt
 1. the closure is the closure of its generic braid, and adding one still piece at the end and
    stretching the breakpoints to `x j = c j` gives `bentBraid w 0 c` (`deltaEquiv_stutter_all'`);
 2. moving each crossing off its breakpoint, `ε` from `0` to `1 / 4`, is a straight-line family of
-   level closures (`LevelClosure.deltaEquiv_mix`) whose strands never meet
+   level closures (`LevelClosure.mix`) whose strands never meet
    (`bentBraid_distinct`);
 3. the strands of `bentBraid w (1 / 4) c` stay at `y ≥ -n > -c / 2`, so the bending family of
    `Bridge` applies (`Bridge.genClosure_deltaEquiv_angS`).
@@ -90,9 +90,9 @@ theorem deltaEquiv_bentBraid {c : ℝ} (hc : 0 < c) :
     linear_combination h
   have hlv : ∀ r : Fin n, 0 < lvl r := fun r => by linarith [one_le_lvl r]
   refine Relation.EqvGen.trans _ _ _ d1 ?_
-  exact LevelClosure.deltaEquiv_mix hK B₀.x_strictMono B₀.x_zero B₀.perm B₀.pos_zero B₁.pos_zero
+  exact (LevelClosure.mix hK B₀.x_strictMono B₀.x_zero B₀.perm B₀.pos_zero B₁.pos_zero
     B₀.pos_last B₁.pos_last B₀.pos_fst_le B₁.pos_fst_le hlv hlv hsep hD
-    (GenBraid.genClosure_dedges_level _ _) (GenBraid.genClosure_dedges_level _ _)
+    (GenBraid.genClosure_dedges_level _ _) (GenBraid.genClosure_dedges_level _ _)).1
 
 /-- The moved picture stays at `y ≥ -n` at the breakpoints. -/
 lemma pertYZ_fst_ge {ε : ℝ} (hε : ε ∈ Icc (0 : ℝ) (1 / 4)) (s : ℕ) (q : Fin n) (b : ℕ) :

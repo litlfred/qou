@@ -21,7 +21,7 @@ carries `E_ij` to `E_kl`. Put
 No exponential is taken here and no denominator occurs, so the ring is arbitrary. The units
 `exp(x_ij)` of a representation are `QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.ExpMul`.
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), §2 (Tits extension).
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), §2 (Tits extension).
 -/
 
 namespace QOU.BraidsAndKnots.CasimirFlatness

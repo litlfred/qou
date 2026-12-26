@@ -244,6 +244,23 @@
         "reviewed_at": "2026-11-21T08:18:22.459Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: the trailing witness filename line removed; the CODATA-2018 muon pin at proof.md:21 and the sub-percent empirical claim remain. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: derived-mass-formula-light-isotopes.md:26-27 'reproduces the atomic masses of all isotopes from p through ⁷Li to sub-percent accuracy'; proof.md:21 'q₀ = 1.1099785955541805… (the CODATA-2018 muon pin)'"
+      },
+      {
+        "field_hash": {
+          "md": "dc7dc1d4dc96",
+          "ts": "8525f280749c"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The block is now a definition with a remark on the source of each term; the fitted-pin sentence and the accuracy claim are gone.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

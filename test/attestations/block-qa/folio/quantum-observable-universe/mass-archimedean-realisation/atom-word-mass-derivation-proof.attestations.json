@@ -250,6 +250,44 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "S↔L: atom-knot-mass-derivation.lean:183-185 `MassIdentity cert := B_pred ≥ 0 ∧ |B_pred − B_AME| ≤ B_AME/4` is a 25% empirical tolerance vs AME, not M = ν·[tr_M + tower + tr_M(C)] / B = m_e·M (md:4,10); class fields pred_nonneg/residual_bound (l.237-241) are the two conjuncts of the conclusion (self-assuming), IsPipelineDerived abstract; Yekutieli/E2 hyps are `Nonempty`/`2=2` (l.88,104). S↔P: proof concludes single-term `B = m_e·ν·tr_M(T_w)` (prf:95) — the retired shorthand — and never addresses tower(T_w) or tr_M(C_dim_q) of md:4; statement md:15 asserts \"ten AME-validated atoms ... proved to satisfy the identity\" (empirical, via ℝ literals); proof l.112-116 substitutes SnapPy volumes for ²H/³H/³He.",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
+      },
+      {
+        "field_hash": {
+          "md": "f682396e6efb",
+          "ts": "4f67b07ea468",
+          "lean": "016a1cdbcc56"
+        },
+        "result": "fail",
+        "notes": "[qsb4 triage] The argument ends with B = m_e*nu*tr_M(T_w), without the tower and co-Casimir terms of the statement. The volume conjecture concerns coloured Jones polynomials at roots of unity, so it gives no equality with the volume at q_0.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        },
+        "severity": "major",
+        "evidence": "The argument ends with B = m_e*nu*tr_M(T_w), without the tower and co-Casimir terms of the statement. The volume conjecture concerns coloured Jones polynomials at roots of unity, so it gives no equality with the volume at q_0."
+      },
+      {
+        "field_hash": {
+          "md": "9236af36a2da",
+          "ts": "a0876e9ad480",
+          "lean": "016a1cdbcc56"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The argument now claims only the trace term, says that the other two terms are not derived, and draws no equality from the volume conjecture.",
+        "reviewed_at": "2026-12-23T17:38:00.000Z",
+        "reviewed_sha": "b87672c0f9bbfdc8597d008e0446709ba28f6bfb",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

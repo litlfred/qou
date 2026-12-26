@@ -36,16 +36,18 @@ namespace QOU.MathlibExt.PL
 
 namespace AngRead
 
-variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → ℝ × ℝ}
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
+variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → 𝕜 × 𝕜}
 
 /-- The data of strand `p` at the place `t` of sector `i`. -/
-def secAt (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → ℝ × ℝ) (p : Fin (m + 1))
-    (i : ℕ) (t : ℝ) : ℝ × ℝ :=
+def secAt (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜) (p : Fin (m + 1))
+    (i : ℕ) (t : 𝕜) : 𝕜 × 𝕜 :=
   (1 - t) • D p i + t • angDataNext M σ D p i
 
 /-- **The data of the cut braid**: half-plane `N i + j` is the place `c j` of sector `i`. -/
-def cutDat (M N : ℕ) (c : ℕ → ℝ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → ℝ × ℝ)
-    (p : Fin (m + 1)) (k : ℕ) : ℝ × ℝ :=
+def cutDat (M N : ℕ) (c : ℕ → 𝕜) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜)
+    (p : Fin (m + 1)) (k : ℕ) : 𝕜 × 𝕜 :=
   secAt M σ D p (k / N) (c (k % N))
 
 lemma secAt_zero (p : Fin (m + 1)) (i : ℕ) : secAt M σ D p i 0 = D p i := by simp [secAt]
@@ -53,7 +55,7 @@ lemma secAt_zero (p : Fin (m + 1)) (i : ℕ) : secAt M σ D p i 0 = D p i := by 
 lemma secAt_one (p : Fin (m + 1)) (i : ℕ) : secAt M σ D p i 1 = angDataNext M σ D p i := by
   simp [secAt]
 
-lemma secAt_fst_sub (p q : Fin (m + 1)) (i : ℕ) (t : ℝ) :
+lemma secAt_fst_sub (p q : Fin (m + 1)) (i : ℕ) (t : 𝕜) :
     (secAt M σ D p i t).1 - (secAt M σ D q i t).1 =
       (1 - t) * ((D p i).1 - (D q i).1) +
         t * ((angDataNext M σ D p i).1 - (angDataNext M σ D q i).1) := by
@@ -61,7 +63,7 @@ lemma secAt_fst_sub (p q : Fin (m + 1)) (i : ℕ) (t : ℝ) :
 
 section cut
 
-variable {N : ℕ} {c : ℕ → ℝ} (hN : 1 ≤ N) (hc0 : c 0 = 0) (hcN : c N = 1)
+variable {N : ℕ} {c : ℕ → 𝕜} (hN : 1 ≤ N) (hc0 : c 0 = 0) (hcN : c N = 1)
   (hmono : ∀ a b, a < b → b ≤ N → c a < c b)
 
 lemma cutDat_block (p : Fin (m + 1)) (i j : ℕ) (hj : j < N) :
@@ -106,12 +108,12 @@ lemma swaps_cut (i j : ℕ) (hi : i < M) (hj : j < N) (p q : Fin (m + 1)) :
 
 /-- An affine function positive at `a` and negative at `b > a` in `[0, 1]` is positive at `0`
 and negative at `1`. -/
-lemma aff_sign {f0 f1 a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ 1)
+lemma aff_sign {f0 f1 a b : 𝕜} (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ 1)
     (h1 : 0 < (1 - a) * f0 + a * f1) (h2 : (1 - b) * f0 + b * f1 < 0) : 0 < f0 ∧ f1 < 0 := by
   have hd : f1 < f0 := by nlinarith
   constructor
   · nlinarith [mul_le_mul_of_nonneg_left hd.le ha]
-  · nlinarith [mul_le_mul_of_nonneg_left hd.le (by linarith : (0 : ℝ) ≤ 1 - b)]
+  · nlinarith [mul_le_mul_of_nonneg_left hd.le (by linarith : (0 : 𝕜) ≤ 1 - b)]
 
 include hN hc0 hcN hmono in
 lemma swaps_of_cut {i j : ℕ} (hi : i < M) (hj : j < N) {p q : Fin (m + 1)}
@@ -166,7 +168,7 @@ lemma exists_cut_swaps {i : ℕ} (hi : i < M) {p q : Fin (m + 1)}
     · exact e'
 
 /-- An affine function decreasing from `a` to `b` is no larger at `s ≥ t`. -/
-lemma aff_anti {f0 f1 t s : ℝ} (hd : f1 < f0) (hts : t ≤ s) :
+lemma aff_anti {f0 f1 t s : 𝕜} (hd : f1 < f0) (hts : t ≤ s) :
     (1 - s) * f0 + s * f1 ≤ (1 - t) * f0 + t * f1 := by nlinarith
 
 include hN hc0 hcN hmono in
@@ -221,7 +223,7 @@ lemma rank_cut (hG : Generic M σ D) {i j : ℕ} (hi : i < M) (hj : j < N) {p q 
       · exact absurd (hG.next_inj hi f).symm hrp
       · exact absurd (hG.one i hi _ _ _ _ hs ⟨e1, f⟩).1 (Ne.symm hrp)
     simp only [e1, iff_true]
-    nlinarith [mul_le_mul_of_nonneg_left e1.le (by linarith : (0 : ℝ) ≤ 1 - c j),
+    nlinarith [mul_le_mul_of_nonneg_left e1.le (by linarith : (0 : 𝕜) ≤ 1 - c j),
       mul_le_mul_of_nonneg_left hB.le hc1]
   · exact absurd (hG.inj i hi _ _ e1).symm hrp
   · have hB : (angDataNext M σ D r i).1 < (angDataNext M σ D p i).1 := by
@@ -230,7 +232,7 @@ lemma rank_cut (hG : Generic M σ D) {i j : ℕ} (hi : i < M) (hj : j < N) {p q 
       · exact absurd (hG.next_inj hi f) hrp
       · exact absurd (hG.one i hi _ _ _ _ hs ⟨e1, f⟩).2 (Ne.symm hrq)
     simp only [lt_asymm e1, iff_false, not_lt]
-    nlinarith [mul_le_mul_of_nonneg_left e1.le (by linarith : (0 : ℝ) ≤ 1 - c j),
+    nlinarith [mul_le_mul_of_nonneg_left e1.le (by linarith : (0 : 𝕜) ≤ 1 - c j),
       mul_le_mul_of_nonneg_left hB.le hc1]
 
 include hN hc0 hcN hmono in
@@ -242,7 +244,7 @@ lemma innerOver_cut {i j : ℕ} (hi : i < M) (hj : j < N) (p q : Fin (m + 1)) :
     cut_next hN hc0 hcN q hi hj]
   apply decide_eq_decide.2
   have hv := hmono j (j + 1) (by omega) (by omega)
-  have e : ∀ a b : ℝ × ℝ, det2 a b = a.1 * b.2 - a.2 * b.1 := fun _ _ => rfl
+  have e : ∀ a b : 𝕜 × 𝕜, det2 a b = a.1 * b.2 - a.2 * b.1 := fun _ _ => rfl
   simp only [e, secAt, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
   have hv' : 0 < c (j + 1) - c j := sub_pos.2 hv
   constructor

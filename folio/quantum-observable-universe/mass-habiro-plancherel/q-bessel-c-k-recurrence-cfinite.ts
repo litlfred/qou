@@ -15,6 +15,7 @@ export default remark({
     status: "verified",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "Bean qsb4: Step 4 asserted that the ladder kernel is a q-Bessel object without a constant-coefficient recurrence, in a remark offered in support of a conjecture that asserts such a recurrence. \"Never C-finite\" was asserted without proof; Step 4 now proves it, and the remark says that the two hypotheses exclude each other." },
     {
       kind: "status",
       body: "Wires up the Lean proof of the first-order c_k recursion to the compute that checks its q-holonomic structure against the #1839 canonical values."

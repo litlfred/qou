@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-trace-energy-rule",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:trace-energy-rule",
+  "kind": "proof",
+  "title": "Proof of the rules for an additive energy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-trace-energy-rule"
+  ],
+  "text": "trace-energy-rule-proof.md",
+  "provenance": "authored"
+}

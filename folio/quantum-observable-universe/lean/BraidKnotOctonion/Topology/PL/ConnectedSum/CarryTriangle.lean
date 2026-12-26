@@ -85,7 +85,7 @@ theorem Carries.triangle (h : Carries M M₁ N a b z) (hN : N \ {(a, b)} = {(b, 
     · exact not_mem_far hab rfl lb lw lc' rfl kb kw hz (.inr rfl) g
     · exact not_mem_far hab rfl kb kc' kw rfl lb lc' hz (.inl rfl) (swap w c' a ▸ g)
   obtain ⟨δ, hδ, hd⟩ := exists_ball_point hZ hzZ
-  obtain ⟨n, s, t, p, q, K, K₁, hT, hP, hb, hK, eK, hK₁, eK₁⟩ := h δ hδ
+  obtain ⟨n, s, t, p, q, K, hT, hP, hb, hK, eK, K₁, hK₁, eK₁⟩ := h δ hδ
   have D : ∀ i, Disjoint (segment ℝ (s i) (t i)) Z := fun i => hd.mono_left (hb i)
   have d1 : ∀ i, Disjoint (segment ℝ (s i) (t i)) (convexHull ℝ {w, b, c}) := fun i =>
     (D i).mono_right (subset_union_left.trans subset_union_left)

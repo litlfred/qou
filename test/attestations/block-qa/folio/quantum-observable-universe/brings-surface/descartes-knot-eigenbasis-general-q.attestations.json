@@ -23,6 +23,24 @@
         "reviewed_sha": "48da8eb332ba366ee509e835b50cb9e621785977",
         "evidence": "R11 at 48da8eb332. Conjecture checked for honesty: tracking qou-qy9v (bean exists, status todo). Over a field with q not a root of unity: [k]_{q^2}!=0 and 1+q^2!=0 (q^4!=1), so H_n(q) is split semisimple and the q-Schur-Weyl decomposition with two-row shapes and s_lambda(1,q^2)=q^{2 lambda2}[lambda1-lambda2+1]_{q^2}!=0 holds (Jimbo 1986; Du-Parshall-Scott for the double centraliser) - true as stated, correctly a conjecture only because it is not formalised. Part (2) sketch is correct: K1K2^{-1} has eigenvalues q^{2a-n}, distinct, K1 = polynomial in it by interpolation. The authorNote accurately says which library lemmas need an ordered field (mult_eq_bot_iff, uqImage_eq_centralizer_ordered) and which do not."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5b18507e344a",
+          "ts": "96499d7e902b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T15:01:27.000Z",
+        "reviewed_sha": "be0757f81fe1710073c087eb76c27a9f77f72d41",
+        "evidence": "Read statement, narrative proof, BraidKnotOctonion/TensorTowerTrace.lean and TensorTowerGeneral.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. TwoRow.knot_eigenbasis_general: commutative ring, q and q^(2k) - 1 units for 1 <= k <= n + 1. Item 1 the isotypic isomorphism for H_n and U_q(sl2), M = bot iff more than two rows for nontrivial R; item 2 adjoin_gl_eq_sl, exists_act_mult, exists_weight_basis; item 3 qtr_markov, markovFamily, markovTrace_unique, qtr_eq_sum; item 4 weight_isUnit, weight_eq_zero, character_one; item 5 directLimit_eq_sum_proj. The two field corollaries at the end are the specialisation to units = nonzero elements."
+      }
     ]
   }
 }

@@ -19,7 +19,7 @@ Pure algebraic and discrete-exterior-calculus formalisation (`0 sorry`, `0` `ℝ
 generic `[CommRing R]` and `[Field K]` throughout) of the two steps connecting non-abelian
 quantum-network transport to continuum Maxwell electrodynamics:
 
-## Wing (i): Projecting `SU_q(2) × H_4(q)` Onto the Abelian `Q_EM = T_3 + Y / 2` Cartan Line
+## Wing (i): Projecting `SU_q(2) × H_4(q)` Onto the Abelian `Q_EM = T_3 + Y` Cartan Line
 * `weakT3Mat`, `trace_weakT3Mat`, `weakT3Mat_sq`: weak isospin `T_3 = (1/2) diag(1, -1)` on the
   two-dimensional `(2,2)` doublet carrier `K²`, satisfying `tr(T_3) = 0` and `T_3² = (1/4) I_2`.
 * `SMChannel`, `GenWeyl`, `qemChannel`, `qem_values_and_anomaly_neutrality`: one-generation
@@ -69,7 +69,7 @@ namespace MathlibExt.Electrical
 
 open Finset Matrix
 
-/-! ## §1. Wing (i): `SU_q(2) × H_4` Cartan Projection Onto `Q_EM = T_3 + Y / 2` -/
+/-! ## §1. Wing (i): `SU_q(2) × H_4` Cartan Projection Onto `Q_EM = T_3 + Y` -/
 
 section CartanProjection
 
@@ -182,20 +182,20 @@ def t3Channel {K : Type*} [Field K] : SMChannel → K
   | .uR  => 0
   | .dR  => 0
 
-/-- Weak hypercharge `Y` on `(4,0)` across the 7 Standard Model channels:
-`(-1, -1, -2, 1/3, 1/3, 4/3, -2/3)`. -/
+/-- Weak hypercharge `Y` (normalisation `Q = T_3 + Y`, `Y_H = 1/2`) on `(4,0)` across the 7
+Standard Model channels: `(-1/2, -1/2, -1, 1/6, 1/6, 2/3, -1/3)`. -/
 def hyperchargeChannel {K : Type*} [Field K] : SMChannel → K
-  | .nuL => -1
-  | .eL  => -1
-  | .eR  => -2
-  | .uL  => 1 / 3
-  | .dL  => 1 / 3
-  | .uR  => 4 / 3
-  | .dR  => -(2 / 3)
+  | .nuL => -(1 / 2)
+  | .eL  => -(1 / 2)
+  | .eR  => -1
+  | .uL  => 1 / 6
+  | .dL  => 1 / 6
+  | .uR  => 2 / 3
+  | .dR  => -(1 / 3)
 
-/-- Gell-Mann–Nishijima Cartan combination `Q_EM := T_3 + (1/2) Y` on `SMChannel`. -/
+/-- Electroweak Cartan combination `Q_EM := T_3 + Y` on `SMChannel`. -/
 def qemChannel {K : Type*} [Field K] (c : SMChannel) : K :=
-  t3Channel c + (1 / 2 : K) * hyperchargeChannel c
+  t3Channel c + hyperchargeChannel c
 
 /-- Weak isospin `T_3` lifted to the 15-state generation carrier `GenWeyl`. -/
 def t3Gen {K : Type*} [Field K] (f : GenWeyl) : K := t3Channel f.channel
@@ -203,7 +203,7 @@ def t3Gen {K : Type*} [Field K] (f : GenWeyl) : K := t3Channel f.channel
 /-- Weak hypercharge `Y` lifted to the 15-state generation carrier `GenWeyl`. -/
 def hyperchargeGen {K : Type*} [Field K] (f : GenWeyl) : K := hyperchargeChannel f.channel
 
-/-- Electromagnetic charge `Q_EM = T_3 + (1/2) Y` lifted to `GenWeyl`. -/
+/-- Electromagnetic charge `Q_EM = T_3 + Y` lifted to `GenWeyl`. -/
 def qemGen {K : Type*} [Field K] (f : GenWeyl) : K := qemChannel f.channel
 
 /-- Helper expanding a sum over `GenWeyl` via `genWeylEquiv`. -/
@@ -221,7 +221,7 @@ theorem sum_genWeyl {M : Type*} [AddCommMonoid M] (g : GenWeyl → M) :
 /-- **Gell-Mann–Nishijima Charge Readout, Anomaly Neutrality, & `3/8` Multiplet Ratio
 (`qem_values_and_anomaly_neutrality`).**
 Over any field `K` with `char K ≠ 2, 3`:
-1. `Q_EM = T_3 + Y/2` evaluates on `(ν_L, e_L, e_R, u_L, d_L, u_R, d_R)` to
+1. `Q_EM = T_3 + Y` evaluates on `(ν_L, e_L, e_R, u_L, d_L, u_R, d_R)` to
    `(0, -1, -1, 2/3, -1/3, 2/3, -1/3)`.
 2. Exact 1-generation Kirchhoff charge neutrality `Tr_gen(Q_EM) = 0` and Cartan trace
    orthogonality `Tr_gen(T_3 · Y) = 0`.
@@ -252,29 +252,32 @@ theorem qem_values_and_anomaly_neutrality {K : Type*} [Field K]
   have h16 : (16 : K) ≠ 0 := by
     rw [show (16 : K) = 2 * 8 by norm_num]
     exact mul_ne_zero h2 h8
+  have h6 : (6 : K) ≠ 0 := by
+    rw [show (6 : K) = 2 * 3 by norm_num]
+    exact mul_ne_zero h2 h3
   have hT3sq : (∑ f : GenWeyl, (t3Gen (K := K) f) ^ 2) = 2 := by
     simp only [sum_genWeyl, t3Gen, GenWeyl.channel, t3Channel]
     field_simp [h2]; norm_num
   have hQsq : (∑ f : GenWeyl, (qemGen (K := K) f) ^ 2) = 16 / 3 := by
     simp only [sum_genWeyl, qemGen, GenWeyl.channel, qemChannel, t3Channel, hyperchargeChannel]
-    field_simp [h2, h3]; norm_num
+    field_simp [h2, h3, h6]; norm_num
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, hT3sq, hQsq, ?_⟩
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2]; norm_num
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2]; norm_num
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2]; norm_num
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3]; norm_num
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3]; norm_num
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3]; norm_num
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3]; norm_num
+  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
+  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
+  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
+  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
+  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
+  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
+  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
   · simp only [sum_genWeyl, qemGen, GenWeyl.channel, qemChannel, t3Channel, hyperchargeChannel]
-    field_simp [h2, h3]; norm_num
+    field_simp [h2, h3, h6]; norm_num
   · simp only [sum_genWeyl, t3Gen, hyperchargeGen, GenWeyl.channel, t3Channel, hyperchargeChannel]
-    field_simp [h2, h3]; norm_num
+    field_simp [h2, h3, h6]; norm_num
   · simp only [sum_genWeyl, t3Gen, hyperchargeGen, GenWeyl.channel, t3Channel, hyperchargeChannel]
-    field_simp [h2, h3]; norm_num
+    field_simp [h2, h3, h6]; norm_num
   · simp only [sum_genWeyl, hyperchargeGen, GenWeyl.channel, hyperchargeChannel,
       SMChannel.chiralitySign]
-    field_simp [h3]; norm_num
+    field_simp [h2, h3, h6]; norm_num
   · rw [hT3sq, hQsq]
     field_simp [h3, h8, h16]
     norm_num

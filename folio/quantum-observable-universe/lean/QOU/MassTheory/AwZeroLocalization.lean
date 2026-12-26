@@ -48,8 +48,8 @@ NOT proved here, and not claimed: the Jacobi triple product identification of
 the theta limit, the Rouché/argument-principle steps, the value of `n₀(w)`, or
 the asymptotics themselves.  Nothing in this module is wired to production.
 
-Base ring (§7c): the four algebraic items are generic `[Field K]` (the
-q-shift/reflection content is rational).  Only the two order statements —
+Base ring (§7c): the four algebraic items hold over any `[CommRing K]` (the
+q-shift/reflection content asks only that the inverted elements be units).  Only the two order statements —
 strict convexity of the Newton polygon and the antitone factor — are
 archimedean and live over `ℝ`.
 
@@ -65,6 +65,7 @@ import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity.Basic
 import Mathlib.Tactic.Ring
 
@@ -72,7 +73,7 @@ namespace QOU.Archimedean.AwZeroLocalization
 
 open Finset
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ## 1.  Recentring: why index `n` owns the point `z = w^{1−2n}` -/
 
@@ -84,11 +85,11 @@ theorem recentring_exponent (m n : ℤ) :
     m ^ 2 + (1 - 2 * n) * m = (n - n ^ 2) + (m - n) * (m - n + 1) := by
   ring
 
-/-- The field-level form of `recentring_exponent`. -/
-theorem recentring_zpow {w : K} (hw : w ≠ 0) (m n : ℤ) :
+/-- The multiplicative form of `recentring_exponent`, in any group. -/
+theorem recentring_zpow {G : Type*} [Group G] (w : G) (m n : ℤ) :
     w ^ (m ^ 2 + (1 - 2 * n) * m)
       = w ^ (n - n ^ 2) * w ^ ((m - n) * (m - n + 1)) := by
-  rw [← zpow_add₀ hw, recentring_exponent]
+  rw [← zpow_add, recentring_exponent]
 
 /-! ## 2.  The tropical (Newton-polygon) ratio -/
 
@@ -144,22 +145,20 @@ theorem tropRoot_lt_succ {w : ℝ} (hw0 : 0 < w) (hw1 : w < 1) (n : ℕ) :
 /-- `1 − x⁻¹ = −x⁻¹ (1 − x)`.  Applied with `x = w^{2i} u` this is the exact
 cancellation that collapses the even-`j` defect ratio to `w^{−s(s+1)}|u|^{−s}`,
 keeping the theta cancellation in the Rouché comparison. -/
-theorem one_sub_inv {x : K} (hx : x ≠ 0) : 1 - x⁻¹ = -x⁻¹ * (1 - x) := by
-  field_simp
-  ring
+theorem one_sub_inv {x : K} (hx : IsUnit x) :
+    1 - Ring.inverse x = -Ring.inverse x * (1 - x) := by
+  linear_combination -Ring.inverse_mul_cancel x hx
 
 /-- Product form of the reflection identity: the finite telescoping used to
 evaluate the even-`j` ratio in closed form. -/
-theorem prod_one_sub_inv (x : ℕ → K) (hx : ∀ i, x i ≠ 0) (s : ℕ) :
-    (∏ i ∈ range s, (1 - (x i)⁻¹))
-      = (-1) ^ s * (∏ i ∈ range s, x i)⁻¹ * ∏ i ∈ range s, (1 - x i) := by
+theorem prod_one_sub_inv (x : ℕ → K) (hx : ∀ i, IsUnit (x i)) (s : ℕ) :
+    (∏ i ∈ range s, (1 - Ring.inverse (x i)))
+      = (-1) ^ s * Ring.inverse (∏ i ∈ range s, x i) * ∏ i ∈ range s, (1 - x i) := by
   induction s with
   | zero => simp
   | succ s ih =>
-      have hne : (∏ i ∈ range s, x i) ≠ 0 := prod_ne_zero_iff.2 fun i _ => hx i
       rw [prod_range_succ, ih, prod_range_succ (f := x), prod_range_succ (f := fun i => 1 - x i),
-        one_sub_inv (hx s)]
-      field_simp
+        one_sub_inv (hx s), Ring.mul_inverse_rev]
       ring
 
 /-! ## 5.  The antitone Ω-factor (archimedean) — the grid-free majorant -/

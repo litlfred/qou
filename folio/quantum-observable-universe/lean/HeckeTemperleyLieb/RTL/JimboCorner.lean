@@ -1,34 +1,33 @@
 import HeckeTemperleyLieb.RTL.JimboTLKernel
 import HeckeTemperleyLieb.RTL.JonesWenzlBlocks
 import MathlibExt.IdemOrder
+import MathlibExt.IndependentDet
 import Mathlib.LinearAlgebra.Dimension.Finite
 
 /-!
 # An idempotent that the in-block cups kill, with enough independent vectors, is the block Jones–Wenzl projector
 
-On `(R²)^{⊗(n+1)}`, `n + 1 = nb (k + 1)` sites in `nb` blocks of `k + 1`, over any integral domain
-`R`, let `P` be the product of the Jones–Wenzl projectors of the blocks (`RTL.JW.pBlocks`) for
+On `(R²)^{⊗(n+1)}`, `n + 1 = nb (k + 1)` sites in `nb` blocks of `k + 1`, over any commutative
+ring `R`, let `P` be the product of the Jones–Wenzl projectors of the blocks (`RTL.JW.pBlocks`) for
 Jimbo's Temperley–Lieb generators `cupTL q qi` (`q qi = 1`, with `q^j − qi^j` a unit for
 `1 ≤ j ≤ k + 1`). **`eq_pBlocks`**: an idempotent `E` that the in-block cups kill on both sides,
 whose range contains as many linearly independent vectors as there are colourings sorted in
 every block, is `P`.
 
-The comparison is **`eq_of_le_of_linearIndependent`**, which holds for any finitely generated
-module without zero divisors over a commutative ring: if `P E = E = E P`, `range E` holds `r` independent vectors and
-`range P` has rank at most `r`, then `E = P`. Otherwise `D = P − E` is a nonzero idempotent with
-`D E = 0`; a vector `d = D w ≠ 0` and the `r` vectors are independent (apply `D`: it fixes `d` and
-kills the rest, and `a d = 0` forces `a = 0`), so `range P` would hold `r + 1` of them.
+The comparison is **`eq_of_le_of_injective`**, for a module `M` over a commutative ring on which the
+regular elements act injectively (any free module): if `P E = E = E P`, `range E` holds `r`
+independent vectors and `range P` embeds in `R^r`, then `E = P`. The determinant of the `r` vectors
+in `R^r` is not a zero divisor (McCoy; `MathlibExt.IndependentDet`), and it multiplies every `d` in
+`range P` into their span. `D = P − E` kills that span, so it kills `d`.
 
-Here `P E = E = E P` (`le_pBlocks`), the cups kill `P` (`kill_pBlocks`), and `rank P` is at most
-the number of sorted colourings (`finrank_range_le_card_sorted`).
+Here `P E = E = E P` (`le_pBlocks`), the cups kill `P` (`kill_pBlocks`), and `range P` embeds in
+the functions on the sorted colourings (`resSorted_injective`). The ring may have zero divisors:
+over `R = ℤ/6` on `R²`, `P = diag(1, 3)` and `E = diag(1, 0)` satisfy `P E = E = E P` and `(1, 0)` is
+independent in `range E`; `range P ≅ R ⊕ 3R` has `finrank` `1`, but it does not embed in `R^1`. So
+the hypothesis on `range P` is an embedding and not a rank.
 
-Without zero divisors in the module the comparison fails: over `R = ℤ/6` on `R²`, take
-`P = diag(1, 3)` and `E = diag(1, 0)`. Both are idempotent with `P E = E = E P`, `(1, 0)` is an
-independent vector in `range E`, and `range P ≅ R ⊕ 3R` has rank `1`; yet `E ≠ P`, because the
-extra vector `(0, 3)` is killed by `2`. Finite generation is needed too, or `finrank` is `0`. For
-`eq_pBlocks` the integral domain is what this proof uses, through the comparison; it is not
-known to be necessary (over a product of fields the result holds factor by factor). No
-characteristic hypothesis and no trace is used.
+`eq_of_le_of_linearIndependent` is the form with a rank, for a finitely generated module without
+zero divisors. No characteristic hypothesis and no trace is used.
 -/
 
 set_option autoImplicit false
@@ -97,8 +96,31 @@ theorem eq_of_le_of_linearIndependent {R M : Type*} [CommRing R] [AddCommGroup M
   simp only [Fintype.card_option, Fintype.card_fin] at this
   omega
 
-/-- **The block Jones–Wenzl projector is the only such idempotent.** -/
-theorem eq_pBlocks {R : Type*} [CommRing R] [IsDomain R] {q qi : R} (hqi : q * qi = 1)
+/-- **Comparing idempotents by independent vectors**, over any commutative ring. -/
+theorem eq_of_le_of_injective {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    (hM : ∀ a ∈ nonZeroDivisors R, ∀ m : M, a • m = 0 → m = 0) {E P : Module.End R M}
+    (hE : IsIdempotentElem E) (hP : IsIdempotentElem P) (hPE : P * E = E) (hEP : E * P = E)
+    {r : ℕ} (v : Fin r → M) (hv : ∀ i, v i ∈ LinearMap.range E) (hli : LinearIndependent R v)
+    (j : LinearMap.range P →ₗ[R] (Fin r → R)) (hj : Function.Injective j) : E = P := by
+  have hfix : ∀ i, E (v i) = v i := fun i => by
+    obtain ⟨y, hy⟩ := hv i
+    rw [← hy, ← Module.End.mul_apply, hE.eq]
+  have hmem : ∀ i, v i ∈ LinearMap.range P := fun i =>
+    ⟨v i, by conv_lhs => rw [← hfix i, ← Module.End.mul_apply, hPE, hfix i]⟩
+  have hPfix : ∀ i, P (v i) = v i := fun i => by
+    conv_lhs => rw [← hfix i, ← Module.End.mul_apply, hPE, hfix i]
+  let v' : Fin r → LinearMap.range P := fun i => ⟨v i, hmem i⟩
+  have hv' : LinearIndependent R v' := LinearIndependent.of_comp (LinearMap.range P).subtype hli
+  have h := MathlibExt.IndependentDet.eq_zero_of_independent hM j hj v' hv'
+    ((P - E) ∘ₗ (LinearMap.range P).subtype) (fun i => by simp [v', hfix, hPfix])
+  refine LinearMap.ext fun w => ?_
+  have h1 := LinearMap.congr_fun h ⟨P w, w, rfl⟩
+  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearMap.sub_apply,
+    LinearMap.zero_apply, ← Module.End.mul_apply, hP.eq, hEP] at h1
+  exact (sub_eq_zero.mp h1).symm
+
+/-- **The block Jones–Wenzl projector is the only such idempotent**, over any commutative ring. -/
+theorem eq_pBlocks {R : Type*} [CommRing R] {q qi : R} (hqi : q * qi = 1)
     {k nb : ℕ} (hn : nb * (k + 1) = n + 1) (hq : ∀ j ≤ k, IsUnit (q ^ (j + 1) - qi ^ (j + 1)))
     {E : Module.End R (V R n 2)} (hE : IsIdempotentElem E)
     (hl : KillsLeft (cupTL q qi) k nb E) (hr : KillsRight (cupTL q qi) k nb E)
@@ -113,10 +135,8 @@ theorem eq_pBlocks {R : Type*} [CommRing R] [IsDomain R] {q qi : R} (hqi : q * q
   have hP := isIdempotentElem_pBlocks hTL hΔ hM
   obtain ⟨hPE, hEP⟩ := le_pBlocks (δ := q + qi) hl hr
   obtain ⟨hkl, -⟩ := kill_pBlocks hTL hΔ nb hM
-  -- rank P ≤ #sorted
-  have hPr : Module.finrank R (LinearMap.range P) ≤
-      Fintype.card {c : ColorConfig n 2 // Sorted (inBlockGens n k) c} := by
-    refine finrank_range_le_card_sorted (q := q) (qi := qi) P fun g hg => ?_
+  -- the cups in the blocks kill `P`
+  have hcup : ∀ g ∈ inBlockGens n k, cup q qi g * P = 0 := fun g hg => by
     obtain ⟨hdec, h1, h2⟩ := inBlockGens_decomp hg
     have ha : (g.val + 1) / (k + 1) < nb := by
       have := g.isLt
@@ -124,6 +144,18 @@ theorem eq_pBlocks {R : Type*} [CommRing R] [IsDomain R] {q qi : R} (hqi : q * q
     have := hkl _ ha _ h1 h2
     rw [← hdec, show cupTL (n := n) q qi (g.val + 1) = cup q qi g from cupTL_succ g] at this
     exact this
-  exact eq_of_le_of_linearIndependent hE hP hPE hEP v hv hli (hPr.trans hrank)
+  -- extend a family on the sorted colourings by zero to `Fin r`
+  let ι : {c : ColorConfig n 2 // Sorted (inBlockGens n k) c} ↪ Fin r :=
+    (Fintype.equivFin _).toEmbedding.trans (Fin.castLEEmb hrank)
+  let j : LinearMap.range P →ₗ[R] (Fin r → R) :=
+    (Function.ExtendByZero.linearMap R ι) ∘ₗ resSorted P
+  have hj : Function.Injective j := fun a b hab => by
+    refine resSorted_injective P hcup (funext fun c => ?_)
+    have := congrFun hab (ι c)
+    simpa [j, Function.ExtendByZero.linearMap, ι.injective.extend_apply] using this
+  refine eq_of_le_of_injective (fun a ha m hm => funext fun c => ?_) hE hP hPE hEP v hv hli j hj
+  exact (mem_nonZeroDivisors_iff_right.mp ha) _ (by
+    have := congrFun hm c
+    simpa [mul_comm] using this)
 
 end HeckeTemperleyLieb.Sl3JimboTower

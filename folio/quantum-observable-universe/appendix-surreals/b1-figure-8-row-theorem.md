@@ -12,4 +12,4 @@ $$
   \lim_{q \to 1} \operatorname{Im}\, \operatorname{tr}_q\bigl(e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6)\bigr) = 2\,\mathrm{Cl}_2(\pi/3) .
 $$
 
-The right-hand side is the hyperbolic volume $\mathrm{Vol}(4_1)$ of the figure-eight knot complement \cite{thurston1978, milnor1982}.
+The right-hand side is the hyperbolic volume $\mathrm{Vol}(4_1)$ of the figure-eight knot complement \cite{thurston1978, milnor1982}. Since $\mathrm{Li}_2^q(\zeta_6)$ is a scalar, the second identity follows from the first at once, and the limit reduces to $\lim_{q \to 1} \operatorname{Im} \mathrm{Li}_2^q(\zeta_6) = \operatorname{Im} \mathrm{Li}_2(\zeta_6) = \mathrm{Cl}_2(\pi/3)$, because $[n]_q \to n$. The Temperley--Lieb content of the proposition is the value $2$ of the trace.

@@ -27,10 +27,12 @@ No `sorry`, no axiom, no empirical input.
 
 namespace QOU.MathlibExt.PL.AngRead
 
-variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D D' : Fin (m + 1) → ℕ → ℝ × ℝ}
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
+variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D D' : Fin (m + 1) → ℕ → 𝕜 × 𝕜}
 
 /-- **The same swaps, met in the same order, with the same letters, give the same word.** -/
-theorem word_cut_eq_of_comb {N N' : ℕ} {c c' : ℕ → ℝ} (hN : 1 ≤ N) (hc0 : c 0 = 0)
+theorem word_cut_eq_of_comb {N N' : ℕ} {c c' : ℕ → 𝕜} (hN : 1 ≤ N) (hc0 : c 0 = 0)
     (hcN : c N = 1) (hmono : ∀ a b, a < b → b ≤ N → c a < c b)
     (hG : Generic (M * N) σ (cutDat M N c σ D)) (hN' : 1 ≤ N') (hc0' : c' 0 = 0)
     (hcN' : c' N' = 1) (hmono' : ∀ a b, a < b → b ≤ N' → c' a < c' b)

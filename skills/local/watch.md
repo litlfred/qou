@@ -276,7 +276,7 @@ Stop when the branch ships (PR merged, or you switch branches):
   check `cat .lake/packages/mathlib/lean-toolchain` aligns with our
   branch's `lean-toolchain` before continuing the Lean build.
 - **Schema migrations**: if `folio/schema/` changed, run
-  `cd content && bun run migrate-lean-refs` and `bun run validate`
+  `bun run scripts/run-validate.ts folio/quantum-observable-universe`
   before continuing.
 - **Routine review-cycle commits** (Gemini/Copilot fixes on unrelated
   PRs):  almost always Q1 = no overlap = skip with one-liner.

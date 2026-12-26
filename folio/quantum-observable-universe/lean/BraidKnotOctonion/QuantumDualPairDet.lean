@@ -17,7 +17,7 @@ Lemma 6.1 and Lemma 6.3 without the sums over `q`-binomials.
 
 All statements hold over any commutative ring with a unit `q`.
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), §6, Lemmas 6.1 and 6.3.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), §6, Lemmas 6.1 and 6.3.
 -/
 
 namespace QOU.Mass.QuantumSl2.Alg.Osc

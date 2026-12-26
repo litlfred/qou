@@ -1,5 +1,5 @@
 ---
-description: "Make in-flight work trackable by others in real time — open a PR from the first commit, push small coherent increments continuously (never hoard uncommitted work), keep a live status checklist in t..."
+description: "qou overlay of the cat-harness `continual-progress` skill: open the pull request at the first commit, push small steps and keep its checklist current. Holds only qou's links and its exception for m..."
 argument-hint: "[what to run it on]"
 generated: cat-harness-tools/scripts/gen-skill-commands.ts
 ---

@@ -33,42 +33,43 @@ theorem StableRange.two_of_span {R : Type*} [CommRing R]
     obtain ⟨u, v, huv⟩ := Ideal.mem_span_pair.1 ((Ideal.eq_top_iff_one _).1 ht)
     exact ⟨0, t, u, v, by linear_combination huv⟩
 
-/-- Dedekind domains have stable range `2`. -/
-theorem stableRange_two_of_isDedekindDomain (R : Type*) [CommRing R] [IsDedekindDomain R] :
-    StableRange 2 R := by
+/-- A commutative ring in which each nonzero element lies in finitely many maximal ideals has stable
+range `2`. -/
+theorem stableRange_two_of_finite_maximal (R : Type*) [CommRing R]
+    (hR : ∀ a : R, a ≠ 0 → {P : Ideal R | P.IsMaximal ∧ a ∈ P}.Finite) : StableRange 2 R := by
   refine .two_of_span fun a b c ha habc => ?_
-  have ha' : Ideal.span {a} ≠ ⊥ := by simpa using ha
-  let S : Set (Ideal R) := {P | P ∈ UniqueFactorizationMonoid.normalizedFactors (Ideal.span {a})}
-  have hfin : Finite S := Multiset.finite_toSet _
-  have hS : ∀ P, P ∈ S ↔ P.IsPrime ∧ a ∈ P := fun P => by
-    refine (Ideal.mem_normalizedFactors_iff ha').trans (and_congr_right fun _ => ?_)
-    exact Ideal.span_singleton_le_iff_mem _
-  have hmax : ∀ P ∈ S, P.IsMaximal := fun P hP => ((hS P).1 hP).1.isMaximal fun h => by
-    have := ((hS P).1 hP).2
-    rw [h] at this
-    exact ha (by simpa using this)
+  let S : Set (Ideal R) := {P | P.IsMaximal ∧ a ∈ P}
+  have hfin : Finite S := hR a ha
   have hloc : ∀ P : S, ∃ t : R, b + c * t ∉ (P : Ideal R) := by
     intro P
     by_contra hcon
     push_neg at hcon
     have h0 : b ∈ (P : Ideal R) := by simpa using hcon 0
     have h1 : c ∈ (P : Ideal R) := by simpa using sub_mem (hcon 1) h0
-    refine (hmax P P.2).ne_top (top_le_iff.1 (habc ▸ Ideal.span_le.2 ?_))
+    refine P.2.1.ne_top (top_le_iff.1 (habc ▸ Ideal.span_le.2 ?_))
     rintro x (rfl | rfl | rfl)
-    exacts [((hS P).1 P.2).2, h0, h1]
+    exacts [P.2.2, h0, h1]
   choose r hr using hloc
   obtain ⟨t, ht⟩ := Ideal.exists_forall_sub_mem_ideal (I := fun P : S => (P : Ideal R))
     (fun P Q hPQ => Ideal.isCoprime_iff_sup_eq.2
-      ((hmax P P.2).coprime_of_ne (hmax Q Q.2) fun h => hPQ (Subtype.ext h))) r
+      (P.2.1.coprime_of_ne Q.2.1 fun h => hPQ (Subtype.ext h))) r
   refine ⟨t, ?_⟩
   by_contra hne
   obtain ⟨P, hP, hle⟩ := Ideal.exists_le_maximal _ hne
-  have haP : a ∈ P := hle (Ideal.subset_span (by simp))
-  have hPS : P ∈ S := (hS P).2 ⟨hP.isPrime, haP⟩
+  have hPS : P ∈ S := ⟨hP, hle (Ideal.subset_span (by simp))⟩
   refine hr ⟨P, hPS⟩ ?_
   have h1 : b + c * t ∈ P := hle (Ideal.subset_span (by simp))
   have h2 := sub_mem h1 (P.mul_mem_left c (ht ⟨P, hPS⟩))
   rwa [show b + c * t - c * (t - r ⟨P, hPS⟩) = b + c * r ⟨P, hPS⟩ by ring] at h2
+
+/-- Dedekind domains have stable range `2`. -/
+theorem stableRange_two_of_isDedekindDomain (R : Type*) [CommRing R] [IsDedekindDomain R] :
+    StableRange 2 R := by
+  refine stableRange_two_of_finite_maximal R fun a ha => ?_
+  have ha' : Ideal.span {a} ≠ ⊥ := by simpa using ha
+  refine (Multiset.finite_toSet (UniqueFactorizationMonoid.normalizedFactors (Ideal.span {a}))).subset
+    fun P hP => (Ideal.mem_normalizedFactors_iff ha').2 ⟨hP.1.isPrime, ?_⟩
+  exact (Ideal.span_singleton_le_iff_mem _).2 hP.2
 
 namespace KTheory
 

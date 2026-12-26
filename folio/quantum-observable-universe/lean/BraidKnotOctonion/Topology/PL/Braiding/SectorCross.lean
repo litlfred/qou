@@ -46,10 +46,13 @@ namespace Sec
 
 open Set Filter Topology Finset
 
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜]
+  [OrderTopology 𝕜]
+
 variable {m : ℕ}
 
 /-- **A sector that moves one strand** `p`. -/
-structure Mv (A B : ℝ → Fin (m + 1) → ℝ × ℝ) (p : Fin (m + 1)) : Prop where
+structure Mv (A B : 𝕜 → Fin (m + 1) → 𝕜 × 𝕜) (p : Fin (m + 1)) : Prop where
   cA : ∀ q z, ContinuousAt (fun s => A s q) z
   cB : ∀ q z, ContinuousAt (fun s => B s q) z
   fixA : ∀ s q, q ≠ p → A s q = A 0 q
@@ -57,27 +60,27 @@ structure Mv (A B : ℝ → Fin (m + 1) → ℝ × ℝ) (p : Fin (m + 1)) : Prop
   endfix : (∀ s, A s = A 0) ∨ (∀ s, B s = B 0)
   aff : ∀ s (x y : Pr m), pq (A s) (B s) x y = (1 - s) * pq (A 0) (B 0) x y + s * pq (A 1) (B 1) x y
   gen0 : Gen (A 0) (B 0)
-  col : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, ∀ q r,
+  col : ∀ s ∈ Icc (0 : 𝕜) 1, ∀ t ∈ Icc (0 : 𝕜) 1, ∀ q r,
     pt (A s) (B s) q t = pt (A s) (B s) r t → q = r
 
-variable {A B : ℝ → Fin (m + 1) → ℝ × ℝ} {p : Fin (m + 1)}
+variable {A B : 𝕜 → Fin (m + 1) → 𝕜 × 𝕜} {p : Fin (m + 1)}
 
 namespace Mv
 
-lemma dd_fixA (h : Mv A B p) (s : ℝ) {x : Pr m} (h1 : x.1 ≠ p) (h2 : x.2 ≠ p) :
+lemma dd_fixA (h : Mv A B p) (s : 𝕜) {x : Pr m} (h1 : x.1 ≠ p) (h2 : x.2 ≠ p) :
     dd (A s) x = dd (A 0) x := by unfold dd; rw [h.fixA s _ h1, h.fixA s _ h2]
 
-lemma dd_fixB (h : Mv A B p) (s : ℝ) {x : Pr m} (h1 : x.1 ≠ p) (h2 : x.2 ≠ p) :
+lemma dd_fixB (h : Mv A B p) (s : 𝕜) {x : Pr m} (h1 : x.1 ≠ p) (h2 : x.2 ≠ p) :
     dd (B s) x = dd (B 0) x := by unfold dd; rw [h.fixB s _ h1, h.fixB s _ h2]
 
-lemma hend (h : Mv A B p) (z : ℝ) (q r : Fin (m + 1)) (hqr : q ≠ r) :
+lemma hend (h : Mv A B p) (z : 𝕜) (q r : Fin (m + 1)) (hqr : q ≠ r) :
     dd (A z) (q, r) ≠ 0 ∨ dd (B z) (q, r) ≠ 0 := by
   rcases h.endfix with hA | hB
   · left; rw [hA z]; exact h.gen0.startA q r hqr
   · right; rw [hB z]; exact h.gen0.startB q r hqr
 
 /-- Swaps not involving `p` are met at distinct places. -/
-lemma hfix (h : Mv A B p) (z v : ℝ) (e f : Pr m) (he : SW (A z) (B z) e)
+lemma hfix (h : Mv A B p) (z v : 𝕜) (e f : Pr m) (he : SW (A z) (B z) e)
     (hev : mt (A z) (B z) e = v) (hf : SW (A z) (B z) f) (hfv : mt (A z) (B z) f = v)
     (e1 : e.1 ≠ p) (e2 : e.2 ≠ p) (f1 : f.1 ≠ p) (f2 : f.2 ≠ p) : e = f := by
   have se : SW (A 0) (B 0) e := by
@@ -92,24 +95,26 @@ lemma hfix (h : Mv A B p) (z v : ℝ) (e f : Pr m) (he : SW (A z) (B z) e)
   rw [← a, ← b, hev, hfv]
 
 /-- **`pq` vanishing at `z` changes sign there.** -/
-lemma flip (h : Mv A B p) {z : ℝ} {x y : Pr m} (hz : pq (A z) (B z) x y = 0) (s : ℝ) :
+lemma flip (h : Mv A B p) {z : 𝕜} {x y : Pr m} (hz : pq (A z) (B z) x y = 0) (s : 𝕜) :
     pq (A s) (B s) x y * z = pq (A 0) (B 0) x y * (z - s) := by
   have e1 := h.aff s x y
   have e2 := h.aff z x y
   rw [hz] at e2
   rw [e1]; linear_combination (-s) * e2
 
-lemma cAt (h : Mv A B p) (z : ℝ) : (∀ q, ContinuousAt (fun s => A s q) z) ∧
+lemma cAt (h : Mv A B p) (z : 𝕜) : (∀ q, ContinuousAt (fun s => A s q) z) ∧
     ∀ q, ContinuousAt (fun s => B s q) z :=
   ⟨fun q => h.cA q z, fun q => h.cB q z⟩
 
 end Mv
 
-lemma pq_anti {A B : Fin (m + 1) → ℝ × ℝ} (x y : Pr m) : pq A B y x = - pq A B x y := by
+omit [TopologicalSpace 𝕜] [OrderTopology 𝕜] in
+lemma pq_anti {A B : Fin (m + 1) → 𝕜 × 𝕜} (x y : Pr m) : pq A B y x = - pq A B x y := by
   unfold pq; ring
 
+omit [TopologicalSpace 𝕜] [OrderTopology 𝕜] in
 /-- Two members of a list ordered strictly by a key are in one order or the other. -/
-lemma pw_mem {α : Type*} {f : α → ℝ} :
+lemma pw_mem {α : Type*} {f : α → 𝕜} :
     ∀ {l : List α}, l.Pairwise (fun a b => f a < f b) → ∀ {a b : α}, a ∈ l → b ∈ l → a ≠ b →
       f a < f b ∨ f b < f a
   | [], _, _, _, ha, _, _ => absurd ha (by simp)
@@ -121,7 +126,8 @@ lemma pw_mem {α : Type*} {f : α → ℝ} :
     · exact Or.inr (h.1 a ha')
     · exact pw_mem h.2 ha' hb' hab
 
-lemma ltr_eq_of {A B : Fin (m + 1) → ℝ × ℝ} {x : Pr m} (h : SW A B x) {n : ℕ} {o : Bool}
+omit [TopologicalSpace 𝕜] [OrderTopology 𝕜] in
+lemma ltr_eq_of {A B : Fin (m + 1) → 𝕜 × 𝕜} {x : Pr m} (h : SW A B x) {n : ℕ} {o : Bool}
     (hr : rkF A B x = n) (ho : ov A B x = o) (hn : n < m) : ltr A B x = some (⟨n, hn⟩, o) := by
   rw [ltr_of_SW h]; simp only [hr, ho]
 
@@ -136,14 +142,14 @@ lemma card_filter_le_one {P : Fin (m + 1) → Prop} [DecidablePred P] {w : Fin (
     exact fun r _ hr => hw (h r hr ▸ hr)
 
 /-- What holds near a wall `z`, for the swaps met near `v`. -/
-def NearG (A B : ℝ → Fin (m + 1) → ℝ × ℝ) (z v s : ℝ) : Prop :=
+def NearG (A B : 𝕜 → Fin (m + 1) → 𝕜 × 𝕜) (z v s : 𝕜) : Prop :=
   (∀ g, SW (A z) (B z) g → SW (A s) (B s) g) ∧
   (∀ g, SW (A s) (B s) g → mt (A z) (B z) g = v → SW (A z) (B z) g) ∧
   (∀ g, SW (A z) (B z) g → ov (A s) (B s) g = ov (A z) (B z) g) ∧
   (∀ g, rkF (A s) (B s) g = (univ.filter fun r => 0 < pq (A z) (B z) g (r, g.2)).card +
       (univ.filter fun r => pq (A z) (B z) g (r, g.2) = 0 ∧ 0 < pq (A s) (B s) g (r, g.2)).card)
 
-lemma ev_nearG (h : Mv A B p) {z v : ℝ} (hz0 : 0 < z) (hz1 : z < 1) (hv0 : 0 < v) (hv1 : v < 1) :
+lemma ev_nearG (h : Mv A B p) {z v : 𝕜} (hz0 : 0 < z) (hz1 : z < 1) (hv0 : 0 < v) (hv1 : v < 1) :
     ∀ᶠ s in 𝓝 z, NearG A B z v s := by
   obtain ⟨hA, hB⟩ := h.cAt z
   have hcol := h.col z ⟨hz0.le, hz1.le⟩
@@ -167,7 +173,7 @@ lemma ev_nearG (h : Mv A B p) {z v : ℝ} (hz0 : 0 < z) (hz1 : z < 1) (hv0 : 0 <
     · filter_upwards [ev_ov hA hB (det_ne_of_col hcol hg)] with s hs _ using hs
     · exact Eventually.of_forall fun _ h' => absurd h' hg
 
-lemma NearG.ltr {z v s : ℝ} (hs : NearG A B z v s) {g : Pr m} (hg : SW (A z) (B z) g)
+lemma NearG.ltr {z v s : 𝕜} (hs : NearG A B z v s) {g : Pr m} (hg : SW (A z) (B z) g)
     (hI : Iso (A z) (B z) (mt (A z) (B z) g) g) : ltr (A s) (B s) g = ltr (A z) (B z) g := by
   refine ltr_congr (hs.1 g hg) hg ?_ (hs.2.2.1 g hg)
   rw [hs.2.2.2 g]
@@ -181,7 +187,7 @@ lemma NearG.ltr {z v s : ℝ} (hs : NearG A B z v s) {g : Pr m} (hg : SW (A z) (
   · rw [pq_snd (A := A s) (B := B s) g r (Or.inr h2)] at hr; exact lt_irrefl _ hr.2
   exact hI r h1 h2 hpos
 
-lemma NearG.mem {z v s : ℝ} (hs : NearG A B z v s) (g : Pr m) :
+lemma NearG.mem {z v s : 𝕜} (hs : NearG A B z v s) (g : Pr m) :
     (SW (A s) (B s) g ∧ mt (A z) (B z) g = v) ↔ (SW (A z) (B z) g ∧ mt (A z) (B z) g = v) :=
   ⟨fun h => ⟨hs.2.1 g h.1 h.2, h.2⟩, fun h => ⟨hs.1 g h.1, h.2⟩⟩
 
@@ -193,7 +199,7 @@ lemma wordRel_pair {i j : Fin m} {b c : Bool} (h : i.val + 2 ≤ j.val ∨ j.val
   · exact (Relation.EqvGen.rel _ _ (by simpa using WordStep.comm [] [] j i c b h)).symm
 
 /-- The number of strands outside a swap near a wall, with one more strand at its point. -/
-lemma NearG.rk_third {z v s : ℝ} (hs : NearG A B z v s) {e : Pr m} {c : Fin (m + 1)}
+lemma NearG.rk_third {z v s : 𝕜} (hs : NearG A B z v s) {e : Pr m} {c : Fin (m + 1)}
     (honly : ∀ r, pq (A z) (B z) e (r, e.2) = 0 → r ≠ e.1 → r ≠ e.2 → r = c)
     (hc : pq (A z) (B z) e (c, e.2) = 0) :
     rkF (A s) (B s) e = rkF (A z) (B z) e + if 0 < pq (A s) (B s) e (c, e.2) then 1 else 0 := by
@@ -208,8 +214,9 @@ lemma NearG.rk_third {z v s : ℝ} (hs : NearG A B z v s) {e : Pr m} {c : Fin (m
     · rw [pq_snd (A := A s) (B := B s) e r (Or.inr h2)] at hr; exact absurd hr.2 (lt_irrefl _)
     exact honly r hr.1 h1 h2
 
+set_option maxHeartbeats 400000 in
 /-- **The swaps met near one place read related words on the two sides of a wall.** -/
-theorem group_cross (h : Mv A B p) {z v : ℝ} (hz0 : 0 < z) (hz1 : z < 1) (hv0 : 0 < v)
+theorem group_cross (h : Mv A B p) {z v : 𝕜} (hz0 : 0 < z) (hz1 : z < 1) (hv0 : 0 < v)
     (hv1 : v < 1) :
     ∀ᶠ x in 𝓝[<] z, ∀ᶠ y in 𝓝[>] z, ∀ lx ly : List (Pr m),
       lx.Pairwise (fun a b => mt (A x) (B x) a < mt (A x) (B x) b) →

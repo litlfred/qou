@@ -15,7 +15,8 @@
   "title": "Proof of the finiteness of the torus-knot generator set",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
-    "papers/quantum-observable-universe/blocks/def-knot-particle-generation"
+    "papers/quantum-observable-universe/blocks/def-knot-particle-generation",
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"
   ],
   "tags": [
     "torus-knot",

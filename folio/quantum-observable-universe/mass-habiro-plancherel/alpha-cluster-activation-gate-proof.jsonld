@@ -14,10 +14,8 @@
   "kind": "proof",
   "title": "Proof of the alpha-cluster activation gate",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-alpha-cluster-activation-gate"
-  ],
-  "cites": [
-    "references/milnor1954"
+    "papers/quantum-observable-universe/blocks/prop-alpha-cluster-activation-gate",
+    "papers/quantum-observable-universe/blocks/prop-milnor-triple-number"
   ],
   "text": "alpha-cluster-activation-gate-proof.md",
   "provenance": "authored"

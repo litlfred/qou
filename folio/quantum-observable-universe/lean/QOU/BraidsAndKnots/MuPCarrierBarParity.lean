@@ -38,8 +38,8 @@ Positive half: `hbarGen_pow_two_mul_eq_wGen_pow` (`ℏ_q^{2j}·q^j = w^j`) with
 `hbarGen_monomial_six_one_not_bar_even` shows the `(k,m) = (6,1)` pattern — the
 shape of `MmuR9V9Closure.delta_R9` — is not bar-even.
 
-Nothing here is archimedean, so everything is stated over a generic
-`{K : Type*} [Field K]` (AGENTS.md §7c).
+Nothing here is archimedean, so everything is stated for a unit `q` of any commutative
+ring, with `Ring.inverse q` for `q⁻¹`; in a field the two agree (`Ring.inverse_eq_inv'`).
 
 ## What this file does NOT claim
 
@@ -51,17 +51,21 @@ precondition, which is **argued** in the corpus, not proved (AGENTS.md
 `q ↦ q⁻¹`.
 -/
 import Mathlib.Tactic
-import QOU.Core.QStep
 
 namespace QOU.BraidKnot.MuPCarrier
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Substrate `ℏ_q = 1 − q⁻¹`, over a generic field. Agrees with the production
+/-- Inverting a unit twice gives it back. -/
+theorem inverse_inverse {q : K} (hq : IsUnit q) : Ring.inverse (Ring.inverse q) = q := by
+  obtain ⟨u, rfl⟩ := hq
+  simp
+
+/-- Substrate `ℏ_q = 1 − q⁻¹`. Agrees with the production
 `QOU.BraidKnot.hbarQ` on `ℝ` (see `MuPCarrierOrderWindow.hbarGen_eq_hbarQ`). -/
-def hbarQ (q : K) : K := QStep.stepBwd q⁻¹
-/-- `w := [2]_q − 2 = q + q⁻¹ − 2`, over a generic field. -/
-def wGen (q : K) : K := q + q⁻¹ - 2
+noncomputable def hbarQ (q : K) : K := 1 - Ring.inverse q
+/-- `w := [2]_q − 2 = q + q⁻¹ − 2`. -/
+noncomputable def wGen (q : K) : K := q + Ring.inverse q - 2
 
 /-- **The bar involution does not fix `ℏ_q`.** Applying `q ↦ q⁻¹` multiplies it
 by `−q`:
@@ -69,28 +73,28 @@ by `−q`:
   `ℏ_{q⁻¹} = −q · ℏ_q`.
 
 This single identity drives the whole selection rule below. -/
-theorem hbarGen_bar (q : K) (hq : q ≠ 0) : hbarQ q⁻¹ = -q * hbarQ q := by
+theorem hbarGen_bar (q : K) (hq : IsUnit q) : hbarQ (Ring.inverse q) = -q * hbarQ q := by
+  have e := Ring.mul_inverse_cancel _ hq
   unfold hbarQ
-  rw [inv_inv]
-  field_simp
-  ring
+  rw [inverse_inverse hq]
+  linear_combination -e
 
 /-- `w` is bar-invariant: `w_{q⁻¹} = w_q`. -/
-theorem wGen_bar (q : K) : wGen q⁻¹ = wGen q := by
+theorem wGen_bar (q : K) (hq : IsUnit q) : wGen (Ring.inverse q) = wGen q := by
   unfold wGen
-  rw [inv_inv]
+  rw [inverse_inverse hq]
   ring
 
 /-- `w` is the `q`-dressed square of the substrate: `w_q = q · ℏ_q²`. -/
-theorem wGen_eq_q_mul_hbarGen_sq (q : K) (hq : q ≠ 0) :
+theorem wGen_eq_q_mul_hbarGen_sq (q : K) (hq : IsUnit q) :
     wGen q = q * hbarQ q ^ 2 := by
+  have e := Ring.mul_inverse_cancel _ hq
   unfold wGen hbarQ
-  field_simp
-  ring
+  linear_combination (2 - Ring.inverse q) * e
 
 /-- **Selection rule, positive half.** The monomial `ℏ_q^{2j} · q^{j}` — the only
 `(k, m)` pattern with `k = 2m` — *is* the `j`-th power of `w`. -/
-theorem hbarGen_pow_two_mul_eq_wGen_pow (q : K) (hq : q ≠ 0) (j : ℕ) :
+theorem hbarGen_pow_two_mul_eq_wGen_pow (q : K) (hq : IsUnit q) (j : ℕ) :
     hbarQ q ^ (2 * j) * q ^ j = wGen q ^ j := by
   rw [wGen_eq_q_mul_hbarGen_sq q hq, mul_pow, pow_mul]
   ring
@@ -100,10 +104,10 @@ theorem hbarGen_pow_two_mul_eq_wGen_pow (q : K) (hq : q ≠ 0) (j : ℕ) :
   `ℏ_{q⁻¹}^{2j} · (q⁻¹)^j = ℏ_q^{2j} · q^j`.
 
 So the bar-even part of the `ℏ_q`-monomial family is exactly the `w`-tower. -/
-theorem hbarGen_monomial_bar_even (q : K) (hq : q ≠ 0) (j : ℕ) :
-    hbarQ q⁻¹ ^ (2 * j) * (q⁻¹) ^ j = hbarQ q ^ (2 * j) * q ^ j := by
-  rw [hbarGen_pow_two_mul_eq_wGen_pow q⁻¹ (inv_ne_zero hq) j,
-    hbarGen_pow_two_mul_eq_wGen_pow q hq j, wGen_bar]
+theorem hbarGen_monomial_bar_even (q : K) (hq : IsUnit q) (j : ℕ) :
+    hbarQ (Ring.inverse q) ^ (2 * j) * Ring.inverse q ^ j = hbarQ q ^ (2 * j) * q ^ j := by
+  rw [hbarGen_pow_two_mul_eq_wGen_pow _ hq.ringInverse j,
+    hbarGen_pow_two_mul_eq_wGen_pow q hq j, wGen_bar q hq]
 
 /-- **Selection rule, negative half (witness form).** A monomial whose `q`-power
 is *not* half its `ℏ_q`-power is not bar-even. Exhibited on the exponent pattern
@@ -111,7 +115,7 @@ is *not* half its `ℏ_q`-power is not bar-even. Exhibited on the exponent patte
 `ℏ_2⁶·2 = 1/32` while `ℏ_{1/2}⁶·(1/2) = 1/2`. -/
 theorem hbarGen_monomial_six_one_not_bar_even :
     hbarQ ((2 : ℚ)⁻¹) ^ 6 * (2 : ℚ)⁻¹ ≠ hbarQ (2 : ℚ) ^ 6 * (2 : ℚ) := by
-  unfold hbarQ
+  simp only [hbarQ, Ring.inverse_eq_inv']
   norm_num
 
 /-- **The bar-even repair of the `(6,1)` pattern is `q³`, not `q`.**
@@ -120,12 +124,9 @@ The `ℏ_q⁶` prefactor is bar-even only when dressed by `q³`, and `ℏ_q⁶·
 So the nearest bar-even relative of the R9 rung lives in the `w`-tower at
 `j = 3`. (The probe then shows that tower admits no order with a small-height
 coefficient: `t/w³ = 0.16211 < 1/5` and `t/w⁴ = 14.877 > 5`.) -/
-theorem hbarGen_six_bar_even_dressing (q : K) (hq : q ≠ 0) :
+theorem hbarGen_six_bar_even_dressing (q : K) (hq : IsUnit q) :
     hbarQ q ^ 6 * q ^ 3 = wGen q ^ 3 :=
   hbarGen_pow_two_mul_eq_wGen_pow q hq 3
 
--- Verification (2026-08-08, `scripts/lean-verify.sh`, exit 0, 0 sorries):
--- `#print axioms` on every declaration above returns exactly
--- `[propext, Classical.choice, Quot.sound]` — no `sorryAx`.
 
 end QOU.BraidKnot.MuPCarrier

@@ -15,7 +15,8 @@ normalisation `G_avg = 12 · G_comb`, the Poisson equation reads `G_avg(0) − G
 **The conjecture.** `FccDiscretePoissonCoulombClass` (no instance) says the ³He–³H Coulomb
 difference is one nearest-neighbour pair charge on the FCC grid, measured by the lattice Green
 function with no smearing factor: `e_3he = scale · G_avg(1,1,0)`. The `scale` is a free symbol here
-(in the probe it is `α · m_π · 2π/3`, the grid step being `λ̄_π`); no number enters a proof.
+(in the probe it is `(2π/3) · α ħc / a` with coordinate unit `a = 3 λ̄_π / (2√2)`, the unit at which
+the nearest neighbour lies at `(3/2) λ̄_π`; `QOU.Nuclear.LatticeStepLength.step_of_spacing`); no number enters a proof.
 
 Results (all over any commutative ring, sorry-free):
 
@@ -27,8 +28,8 @@ Results (all over any commutative ring, sorry-free):
   `3 · scale · e_W = scale_W · q⁻² · e_P`. The two readings are one lattice fact at two lengths.
 * `fccDiscretePoissonCoulomb_trivialModel`: a non-degenerate rational model (consistency).
 
-Not claimed: that the Coulomb energy of a nucleus is a lattice Green function sum, or that the grid
-step is `λ̄_π`. Both are the conjecture.
+Not claimed: that the Coulomb energy of a nucleus is a lattice Green function sum, or that the
+nearest-neighbour spacing is `(3/2) λ̄_π`. Both are the conjecture.
 -/
 
 namespace QOU.Nuclear.FccDiscretePoissonCoulomb

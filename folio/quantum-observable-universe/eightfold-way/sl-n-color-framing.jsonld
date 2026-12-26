@@ -17,10 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2"
   ],
   "cites": [
-    "references/kassel1995",
     "references/jimbo1986"
   ],
-  "leanRef": "qou:QOU.Braiding.SlNFraming.forced_framing_eq_inv",
+  "leanRef": "qou:QOU.Braiding.SlNFraming.slN_colour_framing",
   "text": "sl-n-color-framing.md",
   "provenance": "authored"
 }

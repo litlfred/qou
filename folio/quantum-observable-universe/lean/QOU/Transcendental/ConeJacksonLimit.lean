@@ -20,7 +20,8 @@ This module holds the one limit. Over `ℝ`, with `0 ≤ p < 1` and `F` continuo
 * the sums of `θ_p² F = Δ_p² F / ħ_q²` over the squares `[0,N)²` of the cone tend to
   `F 1 / ħ_q²`.
 
-No measured value. That `F 1 = Vol(4₁)` for the Bloch–Wigner volume function is cited.
+No measured value. That the Bloch–Wigner volume function is such an `F`, with `F 1 = Vol(4₁)`, is
+`ConeJacksonLimit/FigureEightConeSum.lean`.
 -/
 
 namespace QOU.MassTheory.ConeJacksonLimit

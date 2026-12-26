@@ -161,17 +161,17 @@ endomorphism ring would take `braidingEnd_hecke_quadratic_field` as its
 The remaining `far_commute` field (F1) and the H_∞ tower are NOT supplied. -/
 
 section Field
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- **Packaged `hecke_quadratic` field content** (unconditional, every rank):
 for `h = q − q⁻¹`, the endomorphism family `i ↦ braidingEnd (D i) (q − q⁻¹)`
 satisfies `σ i * σ i = (q − q⁻¹) • σ i + 1` — literally the
 `HeckeBraidedPresentation.hecke_quadratic` field with `H := Module.End F (W → F)`. -/
 theorem braidingEnd_hecke_quadratic_field
-    (D : ℕ → DescentStructure W) (q : F) (i : ℕ) :
-    braidingEnd (D i) (q - q⁻¹) * braidingEnd (D i) (q - q⁻¹)
-      = (q - q⁻¹) • braidingEnd (D i) (q - q⁻¹) + 1 :=
-  braidingEnd_quadratic (D i) (q - q⁻¹)
+    (D : ℕ → DescentStructure W) (q : Fˣ) (i : ℕ) :
+    braidingEnd (D i) (q - (↑q⁻¹ : F)) * braidingEnd (D i) (q - (↑q⁻¹ : F))
+      = (q - (↑q⁻¹ : F)) • braidingEnd (D i) (q - (↑q⁻¹ : F)) + 1 :=
+  braidingEnd_quadratic (D i) (q - (↑q⁻¹ : F))
 
 end Field
 

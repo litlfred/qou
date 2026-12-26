@@ -14,12 +14,12 @@
   "kind": "proposition",
   "title": "The figure-eight Kashaev invariant is the value at $\\zeta_N$ of one Habiro element, and $\\langle 4_1 \\rangle_N \\ge 1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-habiro-ring"
+    "papers/quantum-observable-universe/blocks/def-habiro-ring",
+    "papers/quantum-observable-universe/blocks/thm-coloured-jones-twist-knots"
   ],
   "cites": [
     "references/kashaev1997",
-    "references/murakami-murakami2001",
-    "references/habiro2008"
+    "references/murakami-murakami2001"
   ],
   "tags": [
     "kashaev",

@@ -1,0 +1,465 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:49:41.419361+00:00",
+  "commitSha": "9b3f408bca875cfc797cf151cdece19bf52c3399",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_12_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 12 Stage-T2 polynomial identities (N40 bulk-gap/CG, 6-term q-analogue gaps, N_tet=12, D-frame 12=4*3) verified exact in SymPy."
+    },
+    {
+      "name": "n40_p34_fusion_bracket_and_flint_cert",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "P34(q0) = 12.508665870091, sqrt(P34) = 3.5367592327003, CG res = 0.0."
+    },
+    {
+      "name": "n40_vs_qou_stage3f_gmor_strict_separation_dichotomy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "rho_N40 = 24.017332 vs QOU Stage-3F 27.1965 (gap 3.17917); needed Delta_M = -0.11275 < -0.10."
+    },
+    {
+      "name": "proton_twelve_six_term_qanalog_nogo_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "2F_Bor(8.93828) < 2[3]!/q^3(8.95115) < 12 < 4[3](12.1748) < 2[3]!(12.2412) < [3][4](12.5087)."
+    },
+    {
+      "name": "proton_pin_sweep_strict_monotonicity_and_cut_certification",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 9 integer roots n in {8..16} certified in 400-bit flint.arb cuts; q(n) strictly decreasing, m_mu(n) strictly increasing, 1/alpha(n) strictly decreasing."
+    },
+    {
+      "name": "proton_twelve_unique_isolation_in_alpha_and_muon",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "n=12 isolation: 7481037.1x in Form-C 1/alpha, 2232.36x in m_mu/m_e."
+    },
+    {
+      "name": "dual_anchor_cstar_alpha_integer_twelve_vs_muon_residual",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "c*(alpha) = 11.9999998664 +/- 8.646e-7 (0.155 sigma from 12); c*(muon) = 11.9995522354 (9.49 sigma muon-pin tension)."
+    },
+    {
+      "name": "upstream_corpus_continuity_nogo_dframe_and_stage4_present",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Verified continuity with ProtonConstantNoGo (#18355), proton-identity-integer-12 (#18780), d-frame (#15450/#15492), and all 4 Stage-4 T1-T4 modules (#18881/#18888/#18899/#18904)."
+    },
+    {
+      "name": "stage4_topdown_y_junction_branch2_excess_and_rg_sensitivity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "E_gluon B1=2.9571 < B2=3.08445 (+4.307%); 1L desert Lambda_QCD ratio = 0.010408 (open T5-T6 matching)."
+    },
+    {
+      "name": "global_dual_flint_mpmath_agreement_below_1e_98",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max |flint.arb(400-bit) - mpmath(115-dps)| across all observables & sweeps = 1.62614417795e-105."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 63,
+  "computation": "n40-kaon-pion-gmor-and-proton-twelve",
+  "scriptFile": "n40_kaon_pion_gmor_and_proton_twelve_probe.py",
+  "scriptHash": "de06d3f201bb",
+  "scriptCommitSha": "9b3f408bca875cfc797cf151cdece19bf52c3399",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n40_kaon_pion_gmor_and_proton_twelve_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n40_kaon_pion_gmor_and_proton_twelve_probe.py"
+  },
+  "description": "Certified 85-dps dual FLINT (400-bit) + mpmath (115-dps) + SymPy honest structural audit of N40 kaon-pion pair (3,4) vs pure-QOU Stage-3F GMOR/ChPT and the Table 3.6a proton integer 12 (unifying PR #18355 ProtonConstantNoGo, PR #18780 q-analogue no-go, PR #15450/#15492 d-frame 12=4*3, and dual-anchor c*(alpha)=11.99999987 vs c*(muon)=11.999552).",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 400,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "anti_fit_and_honest_verdict": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "lean_module": "QOU.StandardModel.N40KaonPionGMORAndProtonTwelveBridge",
+      "boundary_premise_types": [
+        "N40SelectedKaonPairPremise (§3b-cond, zero global Lean instances)",
+        "ProtonTwelveCalibrationPremise (§3b-cond, zero global Lean instances)"
+      ],
+      "n40_honest_verdict": "SELECTED_COINCIDENCE_SUPERSEDED_BY_QOU_GMOR: Although [3]_q[4]_q = [6]_q+[4]_q+[2]_q is an exact U_q(sl_2) Clebsch-Gordan fusion (V_2 x V_3) with classical limit 12, its square root 3.53676 matches EM-shifted charged m_{K+-}/m_{pi+-} (-0.0102%) while missing pure-QCD neutral m_{K0}/m_{pi0} by -4.07% and implying LO GMOR m_s/m_hat = 24.02 (-12.4% vs FLAG 2024). QOU's own zero-fit Stage-3F quark-mass ratio (27.1965, -0.82% vs FLAG) plus LO GMOR (+1.85% vs pure-QCD) / NLO ChPT (-0.42%) supersedes N40 as the derived physics.",
+      "proton_twelve_honest_verdict": "EXACT_INTEGER_TO_11_PPB_ON_ALPHA_BUT_STILL_FIT_PENDING_MICROSCOPIC_DERIVATION: Extends PR #18780 (ruling out all 5 q-deformations algebraically for all q > 1) and PR #18355 (ProtonConstantNoGo.lean: zero-volume readout forces c = 0). On Form-C 1/alpha, c*(alpha) = 11.99999987 +/- 0.00000086 matches exact integer 12 to 0.155 sigma (11 ppb) with a 7.49e6x isolation gap vs n=11,13 — proving the 37 ppm / 9.5 sigma muon tension (c*(muon) = 11.999552) resides in the held muon-pin relation, NOT a non-integer shift of 12. Nevertheless, 12 stays honestly labelled Fit/Selected until a state-sum or assembly law derives why the Borromean axis manifold otet12_00009 (N_tet=12) carries -12 m_e while the figure-eight complement 4_1 (2 regular tetrahedra) carries 0."
+    },
+    "precision_config": {
+      "work_dps": 115,
+      "out_dps": 85,
+      "flint_prec_bits": 400,
+      "max_flint_mpmath_diff": "1.62614417795e-105",
+      "duration_ms": 4001
+    },
+    "sympy_stage_t2_verification": {
+      "defects": {
+        "bulk_gap_identity": "0",
+        "qInt3_bulk_gap": "0",
+        "qInt4_bulk_gap": "0",
+        "p34_factorization": "0",
+        "clebsch_gordan_fusion_V2_x_V3": "0",
+        "p34_deg10_cleared_poly": "0",
+        "qanalog_4q3_minus_12": "0",
+        "qanalog_2q3f_minus_4q3": "0",
+        "qanalog_p34_minus_2q3f": "0",
+        "qanalog_12_minus_2q3f_over_q3": "0",
+        "d_frame_interface_12_identity": "0",
+        "otet12_regular_tet_rewrite": "0"
+      },
+      "all_symbolic_zero_defects": true
+    },
+    "upstream_corpus_continuity": {
+      "ms_over_mhat_QOU_stage3F": "27.19649982580000000000000000000000000000000000000000000000000000000000000000000000000",
+      "fK_over_fpi_QOU_18968": "1.166341521072404543491936457350316434431771196448160817917342338443911481735607080192",
+      "f_pi_QOU_MeV": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "d_frame_denominator_content": 12,
+      "d_frame_numerator_content": 1,
+      "d_frame_colour_blind_ratio": 6,
+      "proton_constant_nogo_lean_exists": true,
+      "proton_twelve_audit_doc_exists": true,
+      "stage4_topdown_modules_present": {
+        "T1_plaquette_decoupling_18881": true,
+        "T3_T6_spectral_action_18888": true,
+        "T1_square_holonomy_18899": true,
+        "T2_T4_proton_spectral_18904": true
+      },
+      "all_four_stage4_modules_present": true
+    },
+    "part_a_n40_vs_qou_gmor_chpt": {
+      "qInt3_q0": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "qInt4_q0": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+      "P34_q0": "12.50866587009051554637631594583811577986947207947874535470915163561924674137570094757",
+      "sqrt_P34_N40": "3.536759232700257693126162328068780064650390230417311120480072876811095908141140791434",
+      "clebsch_gordan_residual": "0.0",
+      "N40_implied_LO_ms_over_mhat": "24.01733174018103109275263189167623155973894415895749070941830327123849348275140189514",
+      "QOU_stage3F_ms_over_mhat": "27.1964998258",
+      "QOU_GMOR_LO_mK_over_mpi": "3.754763629431285518720730209957750535087117406555475029052770861117451003945488583682",
+      "QOU_GMOR_NLO_ChPT_mK_over_mpi": "3.671229619178348261327888341173426238909353642567682623323578683492685986163793272139",
+      "Delta_M_needed_from_QOU_LO_to_N40": "-0.112750451484",
+      "comparison_diagnostics_pct": {
+        "N40_vs_PDG_charged_mK_mpi_pct": "-0.0101553355583",
+        "N40_vs_PDG_neutral_mK_mpi_pct": "-4.06553641291",
+        "N40_vs_PDG_isoavg_mK_mpi_pct": "-2.04589291463",
+        "N40_LO_ms_mhat_vs_FLAG_pct": "-12.4094393137",
+        "N40_LO_ms_mhat_vs_QOU_stage3F_pct": "-11.689622216",
+        "QOU_stage3F_ms_mhat_vs_FLAG_pct": "-0.815099103574",
+        "QOU_GMOR_LO_vs_PDG_neutral_pct": "1.84782479829",
+        "QOU_GMOR_NLO_vs_PDG_neutral_pct": "-0.418032145207"
+      },
+      "flint_mp_diff_P34": "4.06070693971e-114",
+      "flint_mp_diff_sqrt_P34": "6.09106040956e-115"
+    },
+    "part_b_proton_twelve_qanalog_nogo_extending_18780": {
+      "strict_ordering_verified": true,
+      "candidates_at_q0_85dps": {
+        "D_2_F_Bor_q0": "8.938277471535045058778150261705022255983948194972940641903034360998560141847432760877",
+        "C_2_q3fac_over_q3": "8.951147755480134892057381212728862268848798983637267511454680844133420682801050475709",
+        "A_exact_integer_12": "12",
+        "E_4_qInt3_q0": "12.17482483413008795760807734270955323907285584285402443614380318742116112147575160946",
+        "B_2_q3fac_q0": "12.24115855583012692302612153437638611850713765414103186839766458332645239931956580817",
+        "F_N40_qInt3_qInt4_q0": "12.50866587009051554637631594583811577986947207947874535470915163561924674137570094757"
+      },
+      "flint_mp_max_diff": "4.26374228669e-114"
+    },
+    "part_c_dual_anchor_cstar_alpha_vs_muon": {
+      "q_alpha_formC_pin_85dps": "1.109978582755227083715307630253310658135366756504501997688633814951843061323906800021",
+      "c_star_at_formC_alpha_pin_85dps": "11.99999986640457204010980857203000499576105762386710878229678654883841745171316113681",
+      "c_star_alpha_codata_unc": "8.64597814184e-7",
+      "twelve_minus_c_star_alpha": "1.3359542796e-7",
+      "c_star_alpha_pull_from_12_sigma": "0.15451742506",
+      "q_mu_held_pin_85dps": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159",
+      "c_star_at_muon_pin_85dps": "11.99955223541989846348076812489695041929299019307778030901541818716658819669425313308",
+      "c_star_muon_codata_unc": "4.71647645705e-5",
+      "twelve_minus_c_star_muon": "0.000447764580102",
+      "c_star_muon_pull_from_12_sigma": "9.49362483156",
+      "flint_mp_diff_cstar_alpha": "6.30242020577e-111",
+      "flint_mp_diff_cstar_muon": "1.53291686974e-112"
+    },
+    "part_d_proton_integer_sweep_8_to_16": {
+      "all_nine_arb_cuts_certified": true,
+      "q0_strictly_decreasing_in_n": true,
+      "m_mu_strictly_increasing_in_n": true,
+      "alpha_inv_strictly_decreasing_in_n": true,
+      "n12_isolation_ratio_alpha_vs_11": "7489540.025",
+      "n12_isolation_ratio_alpha_vs_13": "7481037.07319",
+      "n12_isolation_ratio_muon_vs_11": "2232.35918683",
+      "n12_isolation_ratio_muon_vs_13": "2234.27368618",
+      "flint_mp_max_diff": "1.62614417795e-105",
+      "rows": [
+        {
+          "n_integer": 8,
+          "q0_n_85dps": "1.110093928716027421095605947381458116599888353909027481136479690473075875650655084059",
+          "arb_cut_certified": true,
+          "m_mu_over_m_e_85dps": "206.3781747352468133644229142576603576189356645439425766447040738195027510315546894993",
+          "m_mu_rel_err_ppm": "-1886.69151603",
+          "m_mu_pull_sigma": "-84806.0792942",
+          "alpha_inv_formC_85dps": "137.1333754621044916011917187888175531619081353665449674112992212273337284470842083384",
+          "alpha_inv_rel_err_ppb": "710589.083812",
+          "alpha_inv_pull_sigma": "4636965.95736",
+          "M_W_plancherel_GeV_85dps": "80.33734176838152635280413961604144373871150101655059545434079435802312480133223858399",
+          "M_W_diff_MeV": "-31.8582316185",
+          "M_W_pull_sigma": "-2.39535576079"
+        },
+        {
+          "n_integer": 9,
+          "q0_n_85dps": "1.110065057668224245875723674887269548431605471597177603540451602230036158903686791722",
+          "arb_cut_certified": true,
+          "m_mu_over_m_e_85dps": "206.4757182551649514978743643747623614224172012988755418605463401710427604135766162572",
+          "m_mu_rel_err_ppm": "-1414.9386986",
+          "m_mu_pull_sigma": "-63600.9662685",
+          "alpha_inv_formC_85dps": "137.1089898264873506274726679429023235466822165318725383079518945629646625621037242951",
+          "alpha_inv_rel_err_ppb": "532638.503209",
+          "alpha_inv_pull_sigma": "3475745.21368",
+          "M_W_plancherel_GeV_85dps": "80.34189080940143305892899659710920940525634034642018541024362078167963765176769153855",
+          "M_W_diff_MeV": "-27.3091905986",
+          "M_W_pull_sigma": "-2.0533226014"
+        },
+        {
+          "n_integer": 10,
+          "q0_n_85dps": "1.110036209678723282811424926224747127521054137823830337709854140876623007814330533194",
+          "arb_cut_certified": true,
+          "m_mu_over_m_e_85dps": "206.573258032419742768137608539683863109799566898023184346650459777383806201735321899",
+          "m_mu_rel_err_ppm": "-943.203981934",
+          "m_mu_pull_sigma": "-42396.6668653",
+          "alpha_inv_formC_85dps": "137.084631931844510682183805984032351566094250787872577717104490594033726150142040673",
+          "alpha_inv_rel_err_ppb": "354890.358275",
+          "alpha_inv_pull_sigma": "2315845.46879",
+          "M_W_plancherel_GeV_85dps": "80.34643590521043308608424373769899291759719103332460654800416586451528591041808654972",
+          "M_W_diff_MeV": "-22.7640947896",
+          "M_W_pull_sigma": "-1.7115860744"
+        },
+        {
+          "n_integer": 11,
+          "q0_n_85dps": "1.110007384716698290592662792060181490767619995553848825278753174776905465132393365445",
+          "arb_cut_certified": true,
+          "m_mu_over_m_e_85dps": "206.6707940699457906813557555458450318773941191250271214356174489078889642530693664522",
+          "m_mu_rel_err_ppm": "-471.487351837",
+          "m_mu_pull_sigma": "-21193.1804466",
+          "alpha_inv_formC_85dps": "137.0603017302166229918883305697837079102226290412166703885240874267397056107631831965",
+          "alpha_inv_rel_err_ppb": "177344.299035",
+          "alpha_inv_pull_sigma": "1157264.43889",
+          "M_W_plancherel_GeV_85dps": "80.35097706104460853783509425754059983912226785183233540122269183239934562573040355354",
+          "M_W_diff_MeV": "-18.2229389554",
+          "M_W_pull_sigma": "-1.37014578612"
+        },
+        {
+          "n_integer": 12,
+          "q0_n_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "arb_cut_certified": true,
+          "m_mu_over_m_e_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+          "m_mu_rel_err_ppm": "0.211205864459",
+          "m_mu_pull_sigma": "9.49362475876",
+          "alpha_inv_formC_85dps": "137.035999173755134075588982038351173996486152140171493508957705383780596421269843484",
+          "alpha_inv_rel_err_ppb": "-0.0236789306744",
+          "alpha_inv_pull_sigma": "-0.154517424972",
+          "M_W_plancherel_GeV_85dps": "80.35551428213063946007510380799568432047071489344383954450762092455491898947678712807",
+          "M_W_diff_MeV": "-13.6857178694",
+          "M_W_pull_sigma": "-1.02900134356"
+        },
+        {
+          "n_integer": 13,
+          "q0_n_85dps": "1.109949803752060012581448835658115481668592285568416688521486947110813347791565814883",
+          "arb_cut_certified": true,
+          "m_mu_over_m_e_85dps": "206.8658549375310350630287352279985830872094127083718658747091897940203113598224473379",
+          "m_mu_rel_err_ppm": "471.891705328",
+          "m_mu_pull_sigma": "21211.355985",
+          "alpha_inv_formC_85dps": "137.0117242147219661062705519288626723979606040851466644342254328733591790341000519743",
+          "alpha_inv_rel_err_ppb": "-177142.958229",
+          "alpha_inv_pull_sigma": "-1155950.58467",
+          "M_W_plancherel_GeV_85dps": "80.36004757368582519346732119877978181956949124807229806582823488279571259088407509409",
+          "M_W_diff_MeV": "-9.15242631417",
+          "M_W_pull_sigma": "-0.688152354449"
+        },
+        {
+          "n_integer": 14,
+          "q0_n_85dps": "1.109921047688082585864499223536740946463184859602279652474030929370135143036464272398",
+          "arb_cut_certified": true,
+          "m_mu_over_m_e_85dps": "206.9633797734404237460729342493765852552882292558407878767072246759799604963116287295",
+          "m_mu_rel_err_ppm": "943.554160691",
+          "m_mu_pull_sigma": "42412.4072697",
+          "alpha_inv_formC_85dps": "136.9874768054891983766609107333622628276570793891346309371667418179509704060781733306",
+          "alpha_inv_rel_err_ppb": "-354084.852172",
+          "alpha_inv_pull_sigma": "-2310589.11956",
+          "M_W_plancherel_GeV_85dps": "80.36457694091810566711301967907730904597607996137136086806764347269999815442959513363",
+          "M_W_diff_MeV": "-4.62305908189",
+          "M_W_pull_sigma": "-0.34759842721"
+        },
+        {
+          "n_integer": 15,
+          "q0_n_85dps": "1.109892314528852570810326351319529603534395228856292782031008551293975117400069368413",
+          "arb_cut_certified": true,
+          "m_mu_over_m_e_85dps": "207.0609008813214671980275517092672861745910461294261706055732048930059671192040106412",
+          "m_mu_rel_err_ppm": "1415.19858607",
+          "m_mu_pull_sigma": "63612.6481134",
+          "alpha_inv_formC_85dps": "136.9632568985387498647715789319636805224200251511624129822437536344503368750480985039",
+          "alpha_inv_rel_err_ppb": "-530826.052265",
+          "alpha_inv_pull_sigma": "-3463918.02196",
+          "M_W_plancherel_GeV_85dps": "80.36910238902608263363838764741868791179434816690098636619719449120451234593405359288",
+          "M_W_diff_MeV": "-0.0976109739174",
+          "M_W_pull_sigma": "-0.00733917097123"
+        },
+        {
+          "n_integer": 16,
+          "q0_n_85dps": "1.109863604243831235800338250744579316817324688759199528031834258283360850893637378298",
+          "arb_cut_certified": true,
+          "m_mu_over_m_e_85dps": "207.1584182640897952177575061404218827161029682434284967393388639281078911979867061134",
+          "m_mu_rel_err_ppm": "1886.82499557",
+          "m_mu_pull_sigma": "84812.07915",
+          "alpha_inv_formC_85dps": "136.9390644464620628947992041012984402631336692894107540155833452880664181371902984822",
+          "alpha_inv_rel_err_ppb": "-707366.904464",
+          "alpha_inv_pull_sigma": "-4615939.54943",
+          "M_W_plancherel_GeV_85dps": "80.3736239231990408458888474227370139481685327903236895951015300312662473417380067386",
+          "M_W_diff_MeV": "4.42392319904",
+          "M_W_pull_sigma": "0.332625804439"
+        }
+      ]
+    },
+    "part_e_stage4_t1_t4_topdown_proton_diagnostic": {
+      "status": "DIAGNOSTIC_ONLY_Q0_UNCHANGED",
+      "electron_gluon_energy": "0",
+      "y_junction_branch1_E_gluon_85dps": "2.957098914616683358563152937109194452014079843057992767292449004724429416234593758207",
+      "y_junction_branch2_E_gluon_85dps": "3.084448896310743527204639382609298773010877334326497567288296994000461004689401140581",
+      "branch2_minus_branch1_excess_85dps": "0.1273499816940601686414864455001043209967974912685047999958479892760315884548073823743",
+      "branch2_relative_enhancement_pct": "4.30658511505",
+      "y_junction_quantum_casimir_ratio_q3_over_3": "1.014568736177507329800673111892462769922737986904502036345316932285096760122979300788",
+      "one_loop_desert_delta_ln_Lambda_QCD": "-4.56517193996",
+      "one_loop_desert_Lambda_QCD_ratio": "0.0104080894864",
+      "flint_mp_diff_y_junction": "4.46677763368e-114",
+      "open_stage4_t5_t6_requirements_before_replacing_q0": [
+        "1. Non-perturbative derivation of chiral-limit coefficient c_p = m_p^{chiral}/Lambda_QCD and sigma_piN directly from QOU's discrete N28/Y-junction Wilson action (currently O(1) lattice QCD benchmark).",
+        "2. Multi-threshold UV matching of alpha_s(M_Z) from bare SU(5) alpha_s = (8/3) alpha_EM through QOU's intermediate H_2 and Pati-Salam thresholds (1-loop single-scale minimal-SM desert lands at alpha_s(M_Z) in [0.0663, 0.0761], suppressing Lambda_QCD by ~97x due to exponential RG sensitivity)."
+      ]
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Published CODATA 2022, PDG 2024, and FLAG 2024 experimental/lattice benchmarks isolated strictly for post-derivation comparison, integer-sweep diagnostics, and honest N40/proton-12 audit.",
+      "datasets": {
+        "codata_2022_fundamental_constants": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+          "m_p_over_m_e": "1836.152673426",
+          "m_p_over_m_e_unc": "0.000000032",
+          "m_mu_over_m_e": "206.7682827",
+          "m_mu_over_m_e_unc": "0.0000046",
+          "alpha_em_inv": "137.035999177",
+          "alpha_em_inv_unc": "0.000000021"
+        },
+        "pdg_2024_mesons_and_electroweak": {
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110 (2024) 030001",
+          "m_K_charged_MeV": "493.677",
+          "m_K_charged_unc_MeV": "0.015",
+          "m_K_neutral_MeV": "497.611",
+          "m_K_neutral_unc_MeV": "0.013",
+          "m_pi_charged_MeV": "139.57039",
+          "m_pi_charged_unc_MeV": "0.00018",
+          "m_pi_neutral_MeV": "134.9768",
+          "m_pi_neutral_unc_MeV": "0.0005",
+          "M_Z_GeV": "91.1880",
+          "M_Z_unc_GeV": "0.0020",
+          "M_W_GeV": "80.3692",
+          "M_W_unc_GeV": "0.0133"
+        },
+        "flag_2024_lattice_qcd": {
+          "citation": "Y. Aoki et al. (FLAG Collaboration), FLAG Review 2024, arXiv:2411.04268 (Nf = 2+1+1 light quark mass ratio and decay constant ratio)",
+          "ms_over_mud_2GeV": "27.42",
+          "ms_over_mud_unc": "0.12",
+          "fK_over_fpi_FLAG": "1.1932",
+          "fK_over_fpi_unc": "0.0021",
+          "nlo_chpt_pure_qcd_Delta_M_ref": "-0.044",
+          "nlo_chpt_pure_qcd_Delta_M_note": "Canonical pure-QCD 1-loop SU(3) ChPT correction Delta_M ~ -0.044 (NLO SU(3) ChPT / FLAG 2024) connecting LO GMOR (m_s + m_hat)/(2 m_hat) to pure-QCD M_K^2/M_pi^2."
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "note": "Published CODATA 2022, PDG 2024, and FLAG 2024 experimental/lattice benchmarks isolated strictly for post-derivation comparison, integer-sweep diagnostics, and honest N40/proton-12 audit.",
+    "datasets": {
+      "codata_2022_fundamental_constants": {
+        "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+        "m_p_over_m_e": "1836.152673426",
+        "m_p_over_m_e_unc": "0.000000032",
+        "m_mu_over_m_e": "206.7682827",
+        "m_mu_over_m_e_unc": "0.0000046",
+        "alpha_em_inv": "137.035999177",
+        "alpha_em_inv_unc": "0.000000021"
+      },
+      "pdg_2024_mesons_and_electroweak": {
+        "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110 (2024) 030001",
+        "m_K_charged_MeV": "493.677",
+        "m_K_charged_unc_MeV": "0.015",
+        "m_K_neutral_MeV": "497.611",
+        "m_K_neutral_unc_MeV": "0.013",
+        "m_pi_charged_MeV": "139.57039",
+        "m_pi_charged_unc_MeV": "0.00018",
+        "m_pi_neutral_MeV": "134.9768",
+        "m_pi_neutral_unc_MeV": "0.0005",
+        "M_Z_GeV": "91.1880",
+        "M_Z_unc_GeV": "0.0020",
+        "M_W_GeV": "80.3692",
+        "M_W_unc_GeV": "0.0133"
+      },
+      "flag_2024_lattice_qcd": {
+        "citation": "Y. Aoki et al. (FLAG Collaboration), FLAG Review 2024, arXiv:2411.04268 (Nf = 2+1+1 light quark mass ratio and decay constant ratio)",
+        "ms_over_mud_2GeV": "27.42",
+        "ms_over_mud_unc": "0.12",
+        "fK_over_fpi_FLAG": "1.1932",
+        "fK_over_fpi_unc": "0.0021",
+        "nlo_chpt_pure_qcd_Delta_M_ref": "-0.044",
+        "nlo_chpt_pure_qcd_Delta_M_note": "Canonical pure-QCD 1-loop SU(3) ChPT correction Delta_M ~ -0.044 (NLO SU(3) ChPT / FLAG 2024) connecting LO GMOR (m_s + m_hat)/(2 m_hat) to pure-QCD M_K^2/M_pi^2."
+      }
+    }
+  }
+}

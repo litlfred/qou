@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Algebra.Hom
-import Mathlib.Algebra.GroupWithZero.Basic
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
@@ -60,29 +60,29 @@ theorem qnum_reflect (u v : R) (huv : u * v = 1) (r : ℕ) (hr : u ^ (2 * r) = 1
   linear_combination (-(u ^ k)) * hv + (v ^ m - u ^ m) * h1
 end Tower
 
-section Domain
-variable {R : Type*} [CommRing R] [IsDomain R]
+section Regular
+variable {R : Type*} [CommRing R]
 
-/-- With `q ≠ q⁻¹` and `q^{2r} = 1`: `[r]_q = 0`. -/
-theorem qint_root (u v : R) (huv : u * v = 1) (hne : u ≠ v) (r : ℕ) (hr : u ^ (2 * r) = 1) :
+/-- With `q - q⁻¹` not a zero divisor and `q^{2r} = 1`: `[r]_q = 0`. -/
+theorem qint_root (u v : R) (huv : u * v = 1) (hne : u - v ∈ nonZeroDivisors R) (r : ℕ) (hr : u ^ (2 * r) = 1) :
     qint u v r = 0 := by
   have h := qnum_root u v huv r hr
   rw [qnum_eq] at h
-  exact (mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr hne)
+  exact mem_nonZeroDivisors_iff_right.1 hne _ (by rw [mul_comm, h])
 
-theorem qint_sq_add (u v : R) (huv : u * v = 1) (hne : u ≠ v) (r : ℕ) (hr : u ^ (2 * r) = 1)
+theorem qint_sq_add (u v : R) (huv : u * v = 1) (hne : u - v ∈ nonZeroDivisors R) (r : ℕ) (hr : u ^ (2 * r) = 1)
     (k : ℕ) : qint u v (k + r) ^ 2 = qint u v k ^ 2 := by
   have h := qnum_add u v huv r hr k
   rw [qnum_eq, qnum_eq] at h
   have h2 : (u - v) ^ 2 * (qint u v (k + r) ^ 2 - qint u v k ^ 2) = 0 := by
     linear_combination ((u - v) * qint u v (k + r) + u ^ r * ((u - v) * qint u v k)) * h
       + ((u - v) * qint u v k) ^ 2 * hr
-  have := (mul_eq_zero.mp h2).resolve_left (pow_ne_zero 2 (sub_ne_zero.mpr hne))
+  have := mem_nonZeroDivisors_iff_right.1 (pow_mem hne 2) _ (by rw [mul_comm, h2])
   exact sub_eq_zero.mp this
 
-/-- **Truncation of the spectral tower.** At `q^{2r} = 1` with `q ≠ q⁻¹`, every value
+/-- **Truncation of the spectral tower.** At `q^{2r} = 1` with `q - q⁻¹` not a zero divisor, every value
 `[k]_q²` already occurs among `[0]_q², …, [r-1]_q²`. (The vanishing `[r]_q = 0` is `qint_root`.) -/
-theorem q_laplacian_spectral_tower (u v : R) (huv : u * v = 1) (hne : u ≠ v) (r : ℕ)
+theorem q_laplacian_spectral_tower (u v : R) (huv : u * v = 1) (hne : u - v ∈ nonZeroDivisors R) (r : ℕ)
     (hr0 : 0 < r) (hr : u ^ (2 * r) = 1) (k : ℕ) :
     ∃ j < r, qint u v k ^ 2 = qint u v j ^ 2 := by
   refine ⟨k % r, Nat.mod_lt _ hr0, ?_⟩
@@ -90,7 +90,7 @@ theorem q_laplacian_spectral_tower (u v : R) (huv : u * v = 1) (hne : u ≠ v) (
   induction k / r with
   | zero => simp
   | succ n ih => rw [Nat.mul_succ, ← add_assoc, qint_sq_add u v huv hne r hr, ih]
-end Domain
+end Regular
 
 section Realisation
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
@@ -112,44 +112,47 @@ theorem monomial_eigen (σ τ : S →ₐ[R] S) (u v : R) (z : S)
 end Realisation
 
 section Statement
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R : Type*} [CommRing R]
 
-omit [IsDomain R] in
-/-- At a primitive `2r`-th root of unity `q`, the `q`-integers `[1]_q, …, [r-1]_q` are nonzero:
-`[k]_q = 0` would give `q^k = q^{-k}`, hence `q^{2k} = 1`, which the order `2r` of `q` forbids
-for `0 < k < r`. -/
-theorem qint_ne_zero_of_primitive (u v : R) (huv : u * v = 1) (r : ℕ)
-    (hprim : IsPrimitiveRoot u (2 * r)) (k : ℕ) (hk0 : 0 < k) (hkr : k < r) :
-    qint u v k ≠ 0 := by
-  intro h
-  have hnum : qnum u v k = 0 := by rw [qnum_eq, h, mul_zero]
-  have hvk : v ^ k = u ^ k := (sub_eq_zero.mp hnum).symm
-  have h2k : u ^ (2 * k) = 1 := by
-    rw [two_mul, pow_add]
-    nth_rewrite 2 [← hvk]
-    exact pow_inv_pow u v huv k
-  have hdvd := hprim.dvd_of_pow_eq_one _ h2k
-  have hle := Nat.le_of_dvd (by omega) hdvd
-  omega
+/-- If `q^{2k} - 1` is not a zero divisor, neither is the `q`-integer `[k]_q`: it divides
+`q^k - q^{-k} = q^{-k}(q^{2k} - 1)`. -/
+theorem qint_regular (u v : R) (huv : u * v = 1) (k : ℕ)
+    (hreg : u ^ (2 * k) - 1 ∈ nonZeroDivisors R) : qint u v k ∈ nonZeroDivisors R := by
+  rw [mem_nonZeroDivisors_iff_right] at hreg ⊢
+  intro x hx
+  refine hreg x ?_
+  have h1 := pow_inv_pow u v huv k
+  have h2 := qnum_eq u v k
+  rw [qnum] at h2
+  have e : u ^ (2 * k) = u ^ k * u ^ k := by rw [two_mul, pow_add]
+  rw [e]
+  linear_combination (u ^ k * (u - v)) * hx + (x * u ^ k) * h2 + x * h1
 
-omit [IsDomain R] in
-/-- A primitive `2r`-th root of unity with `r ≥ 2` satisfies `q ≠ q⁻¹`. -/
-theorem ne_inv_of_primitive (u v : R) (huv : u * v = 1) (r : ℕ) (hr2 : 2 ≤ r)
-    (hprim : IsPrimitiveRoot u (2 * r)) : u ≠ v := by
-  intro h
-  have h2 : u ^ 2 = 1 := by rw [sq]; nth_rewrite 2 [h]; exact huv
-  have hdvd := hprim.dvd_of_pow_eq_one _ h2
-  have := Nat.le_of_dvd (by norm_num) hdvd
-  omega
+theorem sub_inv_regular (u v : R) (huv : u * v = 1)
+    (hreg : u ^ (2 * 1) - 1 ∈ nonZeroDivisors R) : u - v ∈ nonZeroDivisors R := by
+  rw [mem_nonZeroDivisors_iff_right] at hreg ⊢
+  exact fun x hx => hreg x (by linear_combination u * hx + x * huv)
 
-/-- **Bundled statement of `prop:q-laplacian-spectral-tower`.** With `q = u`, `q⁻¹ = v`:
-the operator `σ − τ` (that is `(q − q⁻¹) z D_q`) acts on `z^k` by `q^k − q^{-k} = (q − q⁻¹)[k]_q`
-and its square by the square of that; and if `q` is a primitive `2r`-th root of unity in an
-integral domain, `r ≥ 2`, then `[r]_q = 0`, every `[k]_q²` equals some `[j]_q²` with `j < r`,
-`[1]_q, …, [r-1]_q` are nonzero, and the nonzero values of the tower are exactly
-`[1]_q², …, [r-1]_q²`. -/
-theorem q_laplacian_spectral_tower_statement (u v : R) (huv : u * v = 1) (r : ℕ) (hr2 : 2 ≤ r)
+/-- In a domain a primitive `2r`-th root of unity satisfies the hypotheses of
+`q_laplacian_spectral_tower_statement`. -/
+theorem regular_of_primitive [NoZeroDivisors R] (u : R) (r : ℕ)
     (hprim : IsPrimitiveRoot u (2 * r)) :
+    u ^ (2 * r) = 1 ∧ ∀ k, 0 < k → k < r → u ^ (2 * k) - 1 ∈ nonZeroDivisors R := by
+  refine ⟨hprim.pow_eq_one, fun k h0 hk => ?_⟩
+  have hne : u ^ (2 * k) - 1 ≠ 0 :=
+    sub_ne_zero.2 (hprim.pow_ne_one_of_pos_of_lt (by omega) (by omega))
+  rw [mem_nonZeroDivisors_iff_right]
+  exact fun x hx => (mul_eq_zero.1 hx).resolve_right hne
+
+/-- **Bundled statement of `prop:q-laplacian-spectral-tower`**, over any nonzero commutative ring.
+With `q = u`, `q⁻¹ = v`: the operator `σ − τ` (that is `(q − q⁻¹) z D_q`) acts on `z^k` by
+`q^k − q^{-k} = (q − q⁻¹)[k]_q` and its square by the square of that; and if `q^{2r} = 1`, `r ≥ 2`,
+and `q^{2k} - 1` is not a zero divisor for `0 < k < r`, then `[r]_q = 0`, every `[k]_q²` equals some
+`[j]_q²` with `j < r`, `[1]_q, …, [r-1]_q` are not zero divisors, and the nonzero values of the
+tower are exactly `[1]_q², …, [r-1]_q²`. -/
+theorem q_laplacian_spectral_tower_statement [Nontrivial R] (u v : R) (huv : u * v = 1) (r : ℕ)
+    (hr2 : 2 ≤ r) (hr : u ^ (2 * r) = 1)
+    (hreg : ∀ k, 0 < k → k < r → u ^ (2 * k) - 1 ∈ nonZeroDivisors R) :
     (∀ {S : Type*} [CommRing S] [Algebra R S] (σ τ : S →ₐ[R] S) (z : S),
       σ z = u • z → τ z = v • z → ∀ k : ℕ,
         σ (z ^ k) - τ (z ^ k) = ((u - v) * qint u v k) • z ^ k ∧
@@ -157,13 +160,12 @@ theorem q_laplacian_spectral_tower_statement (u v : R) (huv : u * v = 1) (r : �
           = ((u - v) * qint u v k) ^ 2 • z ^ k) ∧
     qint u v r = 0 ∧
     (∀ k : ℕ, ∃ j < r, qint u v k ^ 2 = qint u v j ^ 2) ∧
-    (∀ k : ℕ, 0 < k → k < r → qint u v k ≠ 0) ∧
+    (∀ k : ℕ, 0 < k → k < r → qint u v k ∈ nonZeroDivisors R) ∧
     {x : R | ∃ k : ℕ, x = qint u v k ^ 2 ∧ x ≠ 0} =
       {x : R | ∃ j : ℕ, 0 < j ∧ j < r ∧ x = qint u v j ^ 2} := by
-  have hne := ne_inv_of_primitive u v huv r hr2 hprim
-  have hr : u ^ (2 * r) = 1 := hprim.pow_eq_one
+  have hne := sub_inv_regular u v huv (hreg 1 one_pos (by omega))
   have hr0 : 0 < r := by omega
-  have hnz := qint_ne_zero_of_primitive u v huv r hprim
+  have hnz := fun k h0 hk => qint_regular u v huv k (hreg k h0 hk)
   refine ⟨fun σ τ z hσ hτ k => ?_, qint_root u v huv hne r hr,
     q_laplacian_spectral_tower u v huv hne r hr0 hr, hnz, ?_⟩
   · rw [← qnum_eq]
@@ -176,7 +178,7 @@ theorem q_laplacian_spectral_tower_statement (u v : R) (huv : u * v = 1) (r : �
       rw [hkj, hj0]
       simp [qint]
     · rintro ⟨j, hj0, hjr, rfl⟩
-      exact ⟨j, rfl, pow_ne_zero 2 (hnz j hj0 hjr)⟩
+      exact ⟨j, rfl, nonZeroDivisors.ne_zero (pow_mem (hnz j hj0 hjr) 2)⟩
 end Statement
 
 end QOU.QLaplacianSpectralTower

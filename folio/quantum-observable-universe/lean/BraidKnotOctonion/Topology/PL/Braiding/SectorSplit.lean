@@ -35,11 +35,13 @@ namespace Sec
 
 open Set Filter Topology Finset
 
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
 variable {m : ℕ}
 
 /-- **A list ordered by a key is its groups, key by key.** -/
-lemma eq_flatMap_groups {α : Type*} (κ : α → ℝ) :
-    ∀ (V : List ℝ) (l : List α), l.Pairwise (fun a b => κ a ≤ κ b) → V.Pairwise (· < ·) →
+lemma eq_flatMap_groups {α : Type*} (κ : α → 𝕜) :
+    ∀ (V : List 𝕜) (l : List α), l.Pairwise (fun a b => κ a ≤ κ b) → V.Pairwise (· < ·) →
       (∀ a ∈ l, κ a ∈ V) → l = V.flatMap fun v => l.filter fun a => κ a = v
   | [], l, _, _, hV => by
     rw [List.flatMap_nil, List.eq_nil_iff_forall_not_mem]
@@ -97,19 +99,21 @@ lemma eq_flatMap_groups {α : Type*} (κ : α → ℝ) :
     · simp [h, hwv]
     · simp [h]
 
-variable {A B : ℝ → Fin (m + 1) → ℝ × ℝ} {p : Fin (m + 1)}
+variable [TopologicalSpace 𝕜] [OrderTopology 𝕜]
+
+variable {A B : 𝕜 → Fin (m + 1) → 𝕜 × 𝕜} {p : Fin (m + 1)}
 
 /-- **The pairs that can swap near `z`**: swaps at `z`, and pairs tied at one end at `z`. -/
-def Rel (A B : ℝ → Fin (m + 1) → ℝ × ℝ) (z : ℝ) (g : Pr m) : Prop :=
+def Rel (A B : 𝕜 → Fin (m + 1) → 𝕜 × 𝕜) (z : 𝕜) (g : Pr m) : Prop :=
   SW (A z) (B z) g ∨ (0 < dd (A z) g ∧ dd (B z) g = 0) ∨ (dd (A z) g = 0 ∧ dd (B z) g < 0)
 
-lemma Rel.den {z : ℝ} {g : Pr m} (h : Rel A B z g) : dd (A z) g - dd (B z) g ≠ 0 := by
+lemma Rel.den {z : 𝕜} {g : Pr m} (h : Rel A B z g) : dd (A z) g - dd (B z) g ≠ 0 := by
   rcases h with h | h | h
   · exact h.den_pos.ne'
   · rw [h.2, sub_zero]; exact h.1.ne'
   · rw [h.1, zero_sub]; exact neg_ne_zero.2 h.2.ne
 
-lemma Rel.mt_mem {z : ℝ} {g : Pr m} (h : Rel A B z g) :
+lemma Rel.mt_mem {z : 𝕜} {g : Pr m} (h : Rel A B z g) :
     (SW (A z) (B z) g ∧ 0 < mt (A z) (B z) g ∧ mt (A z) (B z) g < 1) ∨
       mt (A z) (B z) g = 1 ∨ mt (A z) (B z) g = 0 := by
   rcases h with h | h | h
@@ -118,7 +122,7 @@ lemma Rel.mt_mem {z : ℝ} {g : Pr m} (h : Rel A B z g) :
   · right; right; unfold mt; rw [h.1, zero_div]
 
 /-- **Near `z`, a pair that swaps is one that can.** -/
-lemma ev_rel (h : Mv A B p) (z : ℝ) : ∀ᶠ s in 𝓝 z, ∀ g, SW (A s) (B s) g → Rel A B z g := by
+lemma ev_rel (h : Mv A B p) (z : 𝕜) : ∀ᶠ s in 𝓝 z, ∀ g, SW (A s) (B s) g → Rel A B z g := by
   obtain ⟨hA, hB⟩ := h.cAt z
   rw [eventually_all]
   intro g
@@ -141,7 +145,7 @@ lemma ev_rel (h : Mv A B p) (z : ℝ) : ∀ᶠ s in 𝓝 z, ∀ g, SW (A s) (B s
   filter_upwards [ev_not_SW hA hB h1 h2 hz] with s hs hsw using absurd hsw hs
 
 /-- **Near `z`, pairs met in one order at `z` are met in that order.** -/
-lemma ev_order (h : Mv A B p) (z : ℝ) : ∀ᶠ s in 𝓝 z, ∀ e f, Rel A B z e → Rel A B z f →
+lemma ev_order (h : Mv A B p) (z : 𝕜) : ∀ᶠ s in 𝓝 z, ∀ e f, Rel A B z e → Rel A B z f →
     mt (A z) (B z) e < mt (A z) (B z) f → mt (A s) (B s) e < mt (A s) (B s) f := by
   obtain ⟨hA, hB⟩ := h.cAt z
   rw [eventually_all]; intro e
@@ -158,15 +162,15 @@ lemma ev_order (h : Mv A B p) (z : ℝ) : ∀ᶠ s in 𝓝 z, ∀ e f, Rel A B z
   filter_upwards [ev_mt_lt hA hB he.den hf.den hlt] with s hs _ _ _ using hs
 
 /-- **The places inside the sector where swaps are met at `z`**, in order. -/
-noncomputable def vals (A B : ℝ → Fin (m + 1) → ℝ × ℝ) (z : ℝ) : List ℝ :=
+noncomputable def vals (A B : 𝕜 → Fin (m + 1) → 𝕜 × 𝕜) (z : 𝕜) : List 𝕜 :=
   ((Finset.univ.filter fun g : Pr m => SW (A z) (B z) g).image (mt (A z) (B z))).sort (· ≤ ·)
 
-lemma mem_vals {z v : ℝ} : v ∈ vals A B z ↔ ∃ g, SW (A z) (B z) g ∧ mt (A z) (B z) g = v := by
+lemma mem_vals {z v : 𝕜} : v ∈ vals A B z ↔ ∃ g, SW (A z) (B z) g ∧ mt (A z) (B z) g = v := by
   unfold vals
   rw [Finset.mem_sort, Finset.mem_image]
   simp
 
-lemma vals_sorted (z : ℝ) : (vals A B z).Pairwise (· < ·) := by
+lemma vals_sorted (z : 𝕜) : (vals A B z).Pairwise (· < ·) := by
   have := Finset.sort_sorted_lt (((Finset.univ.filter fun g : Pr m => SW (A z) (B z) g).image
     (mt (A z) (B z))))
   unfold vals
@@ -174,7 +178,7 @@ lemma vals_sorted (z : ℝ) : (vals A B z).Pairwise (· < ·) := by
 
 /-- **Near a wall, the swaps are read group by group**: those met at the start at `z`, then those
 met at each place inside, then those met at the end. -/
-theorem split_near (h : Mv A B p) (z : ℝ) : ∀ᶠ s in 𝓝 z, ∀ l : List (Pr m), IsEv (A s) (B s) l →
+theorem split_near (h : Mv A B p) (z : 𝕜) : ∀ᶠ s in 𝓝 z, ∀ l : List (Pr m), IsEv (A s) (B s) l →
     l = l.filter (fun g => mt (A z) (B z) g = 0) ++
       (vals A B z).flatMap (fun v => l.filter fun g => mt (A z) (B z) g = v) ++
         l.filter (fun g => mt (A z) (B z) g = 1) := by

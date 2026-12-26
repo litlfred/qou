@@ -13,10 +13,10 @@ pair carry the letter `b` and the second the letter `b⋆`. Sorting the word by 
 `C ε' ε (i l) (i k)` for every inversion `k < l`, `i l < i k`. This file regroups the product of
 these factors by pairs of pairs (`inversion_prod_eq`). With
 
-* `C ⋆ ⋆ * C 1 1 = 1`, `C ⋆ 1 * C 1 ⋆ = 1` and `C 1 1 * C ⋆ 1 = T`,
+* `C ⋆ ⋆ * C 1 1 = 1` and `C ⋆ 1 * C 1 ⋆ = 1`,
 
-a crossing contributes `C ⋆ 1` at the two labels, a nesting contributes `C ⋆ ⋆ * C ⋆ 1` or `T`
-according to the order of the labels, and two disjoint pairs contribute `1`.
+a crossing contributes `C ⋆ 1` at the two labels, a nesting contributes `C ⋆ ⋆ * C ⋆ 1` or
+`C 1 1 * C ⋆ 1` according to the order of the labels, and two disjoint pairs contribute `1`.
 
 -- Ref: [blitvic2012-clt] §3, eq. (28) and Fig. 5 (arXiv:1205.4003v1, pp. 8–10)
 -/
@@ -75,23 +75,23 @@ def inv (C : Bool → Bool → ℕ → ℕ → R) (k l : Fin m) (i i' : ℕ) (e 
   if k < l ∧ i' < i then C e' e i' i else 1
 
 /-- The weight of two pairs `{w, z}`, `{w', z'}` with `w < w'` and labels `i ≠ i'`. -/
-def weight (C : Bool → Bool → ℕ → ℕ → R) (T : R) (z w' z' : Fin m) (i i' : ℕ) : R :=
+def weight (C : Bool → Bool → ℕ → ℕ → R) (z w' z' : Fin m) (i i' : ℕ) : R :=
   if z < w' then 1
   else if z < z' then C true false (min i i') (max i i')
-  else if i < i' then C true true i i' * C true false i i' else T
+  else if i < i' then C true true i i' * C true false i i'
+  else C false false i' i * C true false i' i
 
 /-- The eight inversion factors between two pairs multiply to `weight`. -/
-theorem eight_factors (C : Bool → Bool → ℕ → ℕ → R) (T : R)
+theorem eight_factors (C : Bool → Bool → ℕ → ℕ → R)
     (h1 : ∀ i j, i < j → C true true i j * C false false i j = 1)
     (h2 : ∀ i j, i < j → C true false i j * C false true i j = 1)
-    (h3 : ∀ i j, i < j → C false false i j * C true false i j = T)
     {w z w' z' : Fin m} (hw' : w' < z') (hww : w < w') (hzw : z ≠ w') (hzz : z ≠ z')
     {i i' : ℕ} (hi : i ≠ i') :
     (inv C w w' i i' false false * inv C w z' i i' false true
         * (inv C z w' i i' true false * inv C z z' i i' true true))
       * (inv C w' w i' i false false * inv C w' z i' i false true
         * (inv C z' w i' i true false * inv C z' z i' i true true))
-      = weight C T z w' z' i i' := by
+      = weight C z w' z' i i' := by
   have a1 : ¬ w' < w := lt_asymm hww
   have a2 : w < z' := hww.trans hw'
   have a3 : ¬ z' < w := lt_asymm a2
@@ -107,7 +107,6 @@ theorem eight_factors (C : Bool → Bool → ℕ → ℕ → R) (T : R)
   · have h' := lt_asymm h
     have e1 := h1 i' i h
     have e2 := h2 i' i h
-    have e3 := h3 i' i h
     rcases lt_or_gt_of_ne hzw with b | b
     · have b1 : z < z' := b.trans hw'
       simp only [h, h', hww, a2, b, b1, and_self, and_false, if_true, if_false, mul_one]
@@ -121,19 +120,17 @@ theorem eight_factors (C : Bool → Bool → ℕ → ℕ → R) (T : R)
           _ = _ := by rw [e1, one_mul]
       · simp only [h, h', hww, a2, lt_asymm b, lt_asymm d, and_self, and_false, false_and, if_true,
           if_false, mul_one]
-        exact e3
 
 /-- **The product of all inversion factors, grouped by pairs of pairs.** -/
-theorem inversion_prod_eq (C : Bool → Bool → ℕ → ℕ → R) (T : R)
+theorem inversion_prod_eq (C : Bool → Bool → ℕ → ℕ → R)
     (h1 : ∀ i j, i < j → C true true i j * C false false i j = 1)
     (h2 : ∀ i j, i < j → C true false i j * C false true i j = 1)
-    (h3 : ∀ i j, i < j → C false false i j * C true false i j = T)
     {V : Fin m → Fin m} (hV : ∀ k, V k ≠ k ∧ V (V k) = k) (i : Fin m → ℕ) (e : Fin m → Bool)
     (hi : ∀ k l, i l = i k ↔ l = k ∨ l = V k)
     (he : ∀ w, w < V w → e w = false ∧ e (V w) = true) :
     (∏ k, ∏ l, if k < l ∧ i l < i k then C (e l) (e k) (i l) (i k) else 1)
       = ∏ w ∈ openers V, ∏ w' ∈ openers V,
-          if w < w' then weight C T (V w) w' (V w') (i w) (i w') else 1 := by
+          if w < w' then weight C (V w) w' (V w') (i w) (i w') else 1 := by
   have hiV (w : Fin m) : i (V w) = i w := (hi w (V w)).2 (Or.inr rfl)
   let H : Fin m → Fin m → R := fun w w' =>
     inv C w w' (i w) (i w') false false * inv C w (V w') (i w) (i w') false true
@@ -160,7 +157,7 @@ theorem inversion_prod_eq (C : Bool → Bool → ℕ → ℕ → R) (T : R)
       rw [(hV w).2] at hw'
       exact lt_asymm hw hw'
     have n2 : V w ≠ V w' := fun h => hlt.ne (by rw [← (hV w).2, h, (hV w').2])
-    refine eight_factors C T h1 h2 h3 hw' hlt n1 n2 fun h => ?_
+    refine eight_factors C h1 h2 hw' hlt n1 n2 fun h => ?_
     rcases (hi w w').1 h.symm with h | h
     · exact hlt.ne' h
     · exact n1 h.symm

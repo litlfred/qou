@@ -234,7 +234,9 @@ theorem ehrhartTheorem (d : ℕ) : EhrhartTheorem d := fun S hS => by
   exact ⟨p, hd, h⟩
 
 /-- **Ehrhart–Macdonald reciprocity**: at `-t` the Ehrhart polynomial counts the interior lattice
-points of the `t`-fold dilate, up to the sign `(-1) ^ d`. -/
+points of the `t`-fold dilate, up to the sign `(-1) ^ d`.
+
+Cited result: beck-robins2015#theorem:4.1 -/
 theorem ehrhartMacdonaldReciprocity (d : ℕ) : EhrhartMacdonaldReciprocity d :=
   fun S p hS hp => by
     obtain ⟨p', -, h1, h2⟩ := exists_count S hS

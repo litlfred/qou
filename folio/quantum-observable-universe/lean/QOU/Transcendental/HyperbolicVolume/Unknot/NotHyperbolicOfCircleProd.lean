@@ -20,7 +20,8 @@ namespace QOU.HyperbolicVolume
 /-- `H³` is contractible. -/
 instance : ContractibleSpace H3 := by
   have h1 : Convex ℝ (range H3.coords) := by
-    rw [H3.range_coords]
+    rw [show range H3.coords = {x : ℂ × ℝ | 0 < x.2} from
+      Subset.antisymm (range_subset_iff.2 H3.pos) fun x h => ⟨⟨x.1, x.2, h⟩, rfl⟩]
     exact (convex_Ioi (0 : ℝ)).linear_preimage (LinearMap.snd ℝ ℂ ℝ)
   haveI := h1.contractibleSpace ⟨_, ⟨⟨0, 1, one_pos⟩, rfl⟩⟩
   exact H3.isOpenEmbedding_coords.toIsEmbedding.toHomeomorph.contractibleSpace

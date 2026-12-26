@@ -1,4 +1,4 @@
-Let $R$ be an integral domain of characteristic zero and $H$ a non-zero $R$-algebra without $R$-torsion that has a ring homomorphism $\varepsilon \colon H \to \mathbb{Q}$. Consider the maps $f \colon H \to H$ that satisfy the five-term relation
+Let $R$ be a commutative ring and $H$ an $R$-algebra that has a ring homomorphism $\varepsilon \colon H \to \mathbb{Q}$. Consider the maps $f \colon H \to H$ that satisfy the five-term relation
 
 $$
 f(y) + f(x) = f(xy) + f\!\left(\tfrac{x(1-y)}{1-xy}\right)

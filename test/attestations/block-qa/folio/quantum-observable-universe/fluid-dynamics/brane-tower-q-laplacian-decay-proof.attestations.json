@@ -291,6 +291,23 @@
         "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
         "severity": "major",
         "evidence": "[full review 2026-11-21] Fixed since the last review: the direct eigenvalue bound no longer absorbs the constant C, and the check 1/(1-hbar^2) <= q^-2/(1-q^-2) is correct (it reduces to f(x)=2x^3-x^4+x^2-1 > 0 on [1/1.2, 1], which holds). Still open: (1) Step 5 bounds a general state rho using only the leading-mode eigenvalue lambda_1, but the higher eigenvalues lambda_k <= C q^(2k) grow, so the bound does not follow for a general rho. (2) The decay is still called 'exponential damping' although what is derived is a geometric bound in the level index. (3) The q* used in Step 4 is never computed. (4) The claim that three jet levels suffice for sub-ppm accuracy is not checked anywhere."
+      },
+      {
+        "field_hash": {
+          "md": "d0757ebd0f4b",
+          "ts": "8c292d3d965a"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The proof is now mode by mode in the eigenbasis (x/(1+x) against x, Parseval), so no leading-mode bound is used for a general state.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

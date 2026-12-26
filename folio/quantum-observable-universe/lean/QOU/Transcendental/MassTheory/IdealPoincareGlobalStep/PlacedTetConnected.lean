@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedTetShare
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedTetStar
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.DevelopedSpace
 
@@ -17,7 +18,7 @@ hypothesis of the covering theorem `bijective_of_uniform_sections` for `ℍ³`.
   (`QOU.Core.CuspPrism.hemiFace_pos_high`), where the chimney is a copy of the convex link
   triangle; so the chimney is connected, and so is its image under the Poincaré extension
   (`continuousOn_poincareExt`).
-* **A tile meets the tile across each face.** Put a vertex `m` of the face at `∞`. The two
+* **A tile meets the tile across each face** (`placed_tet_share`). Put a vertex `m` of the face at `∞`. The two
   tiles are chimneys over link triangles sharing a side (`linkTile_cross_eq`); high above the
   midpoint of that side (`QOU.Core.CuspFrame.mid_mem_tri`) is a point of both, glued there by
   the face crossing.
@@ -58,20 +59,16 @@ open QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincare.PlacedIdealGlui
 /-- **The developed tetrahedra are closed and connected, and they glue to a connected,
 nonempty space.** This holds for any topology on the tile indices (it is used with the discrete
 one). -/
-theorem placed_tet_connected {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Conditions)
+theorem placed_tet_connected {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.EdgeConditions)
     [TopologicalSpace (TetIdx D.toGluing D.pair 0)] :
     (∀ j, IsClosed (D.devTile j) ∧ IsPreconnected (D.devTile j)) ∧
       PreconnectedSpace (Developed D.devTile D.devRel) ∧ Nonempty (Developed D.devTile D.devRel) := by
   have hwf := hC.wellFormed
   have hpp := hC.pair_partner
-  obtain ⟨⟨ψ, hψ0, hpvψ⟩, hform, hdet⟩ := D.placed_link_data hC
+  obtain ⟨hpv0, hform, hdet⟩ := D.placed_vertex_data hC
   have hpv : ∀ i k x, x ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (D.pair i k) (D.vtx (i, x)) =
       d • D.vtx ((D.partner i k).1, D.perm i k x) := fun i k x hx => by
-    obtain ⟨d, hd, h1, -⟩ := hpvψ i k x hx; exact ⟨d, hd, h1⟩
-  have hpv' : ∀ i k x, x ≠ k → ∃ d : ℂ, linSL (D.pair i k) (D.vtx (i, x)) =
-      d • D.vtx ((D.partner i k).1, D.perm i k x) ∧
-        d ^ 2 * ψ ((D.partner i k).1, D.perm i k x) = ψ (i, x) := fun i k x hx => by
-    obtain ⟨d, -, h1, h2⟩ := hpvψ i k x hx; exact ⟨d, h1, h2⟩
+    obtain ⟨d, hd, h1, -⟩ := hpv0 i k x hx; exact ⟨d, hd, h1⟩
   have hβ : ∀ i k, Horiz (D.stdForms i k).β := fun i k => horiz_tetForms_β _ _ _ k
   have hfs : FaceStep D.toGluing D.pair D.stdForms D.g := fun i k p hp =>
     faceStep_of_conditions D hC i k hp
@@ -207,23 +204,6 @@ theorem placed_tet_connected {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC 
       refine ⟨by show 0 < up z t 2; rw [hup2]; exact ht.1, by rw [hup0]; exact hy.2.1, ht.2⟩
     · refine hS.union (up z T) ⟨z, hy.2.1, rfl⟩ ⟨T, ⟨by linarith, (hhigh _ (by rw [hup2])).le⟩, rfl⟩
         (hR z)
-  -- a height above a hemisphere
-  have exists_high : ∀ B : HermForm ℝ, Horiz B.β → 0 < B.A →
-      ∃ T : ℝ, 0 < T ∧ ∀ p : Fin 3 → ℝ, T ≤ p 2 → 0 < B.eval (emb p) := by
-    intro B hBβ hBA
-    set X := B.β.re ^ 2 + B.β.imI ^ 2 - B.A * B.D
-    set T : ℝ := max 1 (X / B.A ^ 2 + 1)
-    have hT1 : 1 ≤ T := le_max_left _ _
-    have hA2 : 0 < B.A ^ 2 := by positivity
-    have hTX : X < B.A ^ 2 * T ^ 2 := by
-      have h1 : X / B.A ^ 2 + 1 ≤ T := le_max_right _ _
-      have h2 : T ≤ T ^ 2 := by nlinarith
-      have h3 : X / B.A ^ 2 < T ^ 2 := by linarith
-      calc X = B.A ^ 2 * (X / B.A ^ 2) := by rw [mul_div_cancel₀ _ hA2.ne']
-        _ < B.A ^ 2 * T ^ 2 := mul_lt_mul_of_pos_left h3 hA2
-    refine ⟨T, by linarith, fun p hp => hemiFace_pos_high B hBβ hBA (lt_of_lt_of_le hTX ?_)⟩
-    have : T ^ 2 ≤ p 2 ^ 2 := pow_le_pow_left₀ (by linarith) hp 2
-    exact mul_le_mul_of_nonneg_left this (sq_nonneg _)
   -- **each tile, with its vertex `0` at `∞`, is a chimney**
   have tileC : ∀ j : TetIdx D.toGluing D.pair 0, ∃ G : SL2C, ∃ a b c : ℂ, ∃ B : HermForm ℝ,
       Horiz B.β ∧ 0 < B.A ∧ ∀ p, p ∈ upperHalf →
@@ -268,94 +248,7 @@ theorem placed_tet_connected {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC 
     rw [e]
     exact (chimPre a b c B hBβ hBA).image _ ((continuousOn_poincareExt G⁻¹).mono fun p hp => hp.1)
   -- **a tile meets the tile across each face**
-  have share : ∀ (j : TetIdx D.toGluing D.pair 0) (k : Fin 4), ∃ y,
-      y ∈ tetTile D.stdForms D.g 1 j ∧ y ∈ tetTile D.stdForms D.g 1 (tetCross j k) := by
-    rintro ⟨⟨i, h⟩, hr⟩ k
-    set m : Fin 4 := k + 1 with hm
-    have hk : k ≠ m := by rw [hm]; simp
-    obtain ⟨G₀, μ₀, hμ₀, hG₀⟩ := exists_linSL_inf (hlin0 h i m)
-    set g₀ : SL2C := G₀ * h with hg₀def
-    have hg₀ : linSL g₀ (D.vtx (i, m)) = (μ₀, 0) := by rw [hg₀def, linSL_mul, hG₀]
-    set c₀ : Fin n × Fin 4 := (i, m) with hc₀
-    have hr' : Reach D.toGluing D.pair 0 c₀.1 h := hr
-    set ι : LinkIdx D.toGluing D.pair c₀ → TetIdx D.toGluing D.pair 0 := cuspTet hr' with hι
-    have hinf : ∀ L : LinkIdx D.toGluing D.pair c₀, ∃ μ : ℂ, μ ≠ 0 ∧
-        linSL (g₀ * L.1.2) (D.vtx (L.1.1.1, L.1.1.2)) = (μ, 0) :=
-      fun L => link_cusp_inf D.vtx g₀ ψ hψ0 hpv' hμ₀ hg₀ L
-    have hframe : ∀ L : LinkIdx D.toGluing D.pair c₀,
-        G₀ * (ι L).1.2 * D.g (ι L).1.1 = g₀ * L.1.2 * D.g L.1.1.1 := by
-      intro L; simp [hι, cuspTet, hg₀def, mul_assoc]
-    have hor : ∀ L : LinkIdx D.toGluing D.pair c₀, LinkOriented D.vtx g₀ L := by
-      intro L
-      obtain ⟨μ, hμ, hμL⟩ := hinf L
-      exact (frame _ _ _ μ hμ hμL).1
-    -- a point high over a link tile is in its chimney
-    have high : ∀ L : LinkIdx D.toGluing D.pair c₀, ∃ T : ℝ, 0 < T ∧ ∀ p : Fin 3 → ℝ,
-        T ≤ p 2 → (⟨p 0, p 1⟩ : ℂ) ∈ linkTile D.vtx g₀ L →
-          p ∈ tetTile D.stdForms D.g G₀ (ι L) := by
-      intro L
-      obtain ⟨μ, hμ, hμL⟩ := hinf L
-      have hc := (frame _ _ _ μ hμ hμL).2
-      obtain ⟨hBβ, hBA, -⟩ := placed_bottom_face D hC L.1.1.1 (g₀ * L.1.2) hμL
-        (pullSL (D.stdForms L.1.1.1 L.1.1.2) (g₀ * L.1.2 * D.g L.1.1.1)⁻¹) rfl
-      obtain ⟨T, hT, hTB⟩ := exists_high _ hBβ hBA
-      refine ⟨T, hT, fun p hp hz => ?_⟩
-      simp only [tetTile, Set.mem_setOf_eq, hframe L]
-      refine ⟨lt_of_lt_of_le hT hp, fun f => ?_⟩
-      by_cases hf : f = L.1.1.2
-      · subst hf; exact (hTB p hp).le
-      · exact ((hc p).1.2 hz) f hf
-    set base : LinkIdx D.toGluing D.pair c₀ := ⟨(c₀, 1), CuspReach.base⟩ with hbase_def
-    have hkb : k ≠ base.1.1.2 := hk
-    set L1 := linkCross base k hkb
-    have hbase : ι base = ⟨(i, h), hr⟩ := by
-      apply Subtype.ext; simp [hι, hbase_def, cuspTet, hc₀]
-    have hL1 : ι L1 = tetCross ⟨(i, h), hr⟩ k := by
-      rw [← hbase, hι, cuspTet_linkCross]
-    -- the midpoint of the shared side
-    set sa := linkVertex D.vtx g₀ base (linkEdge base.1.1.2 k).1
-    set sb := linkVertex D.vtx g₀ base (linkEdge base.1.1.2 k).2
-    set z : ℂ := (sa + sb) / 2 with hz
-    have h2z : 2 * z = sa + sb := by rw [hz]; ring
-    have hz0 : z ∈ linkTile D.vtx g₀ base := by
-      rw [linkTile_eq_edge D.vtx g₀ base k hkb]
-      exact mid_mem_tri (linkOriented_edge D.vtx g₀ (hor base) k hkb) h2z
-    have hz1 : z ∈ linkTile D.vtx g₀ L1 := by
-      rw [linkTile_cross_eq D.vtx g₀ hwf base k hkb (hpv base.1.1.1 k)]
-      refine mid_mem_tri ?_ (by rw [h2z, add_comm])
-      have hwf' := hwf
-      obtain ⟨-, -, hopp, hinv, -⟩ := hwf'
-      have hk' : (D.partner base.1.1.1 k).2 ≠ L1.1.1.2 := by
-        rw [← hopp]
-        intro e
-        apply hkb
-        have h2 := congrArg (D.perm (D.partner base.1.1.1 k).1 (D.partner base.1.1.1 k).2) e
-        change D.perm _ _ (D.perm base.1.1.1 k k) = D.perm _ _ (D.perm base.1.1.1 k base.1.1.2) at h2
-        rwa [hinv, hinv] at h2
-      have hh := linkOriented_edge D.vtx g₀ (hor L1) _ hk'
-      obtain ⟨e1, e2⟩ := linkCross_edge D.vtx g₀ hwf base k hkb (hpv base.1.1.1 k)
-      rw [e1, e2] at hh
-      rw [hopp]
-      exact hh
-    obtain ⟨T0, hT0, hh0⟩ := high base
-    obtain ⟨T1, hT1, hh1⟩ := high L1
-    set P : Fin 3 → ℝ := ![z.re, z.im, max T0 T1] with hP
-    have hPz : (⟨P 0, P 1⟩ : ℂ) = z := by simp [hP]
-    have hP2 : P 2 = max T0 T1 := by simp [hP]
-    have hPu : P ∈ upperHalf := by
-      show 0 < P 2; rw [hP2]; exact lt_of_lt_of_le hT0 (le_max_left _ _)
-    have hP0 := hh0 P (by rw [hP2]; exact le_max_left _ _) (by rw [hPz]; exact hz0)
-    have hP1 := hh1 P (by rw [hP2]; exact le_max_right _ _) (by rw [hPz]; exact hz1)
-    rw [hbase] at hP0
-    rw [hL1] at hP1
-    set y := poincareExt (G₀⁻¹ : SL2C) P
-    have hyu : y ∈ upperHalf := poincareExt_mapsTo (G₀⁻¹).2 hPu
-    have back : ∀ t : TetIdx D.toGluing D.pair 0, P ∈ tetTile D.stdForms D.g G₀ t →
-        y ∈ tetTile D.stdForms D.g 1 t := by
-      intro t ht
-      rw [mem_tetTile_poincareExt hβ G₀ 1 t hyu, mul_one, poincareExt_apply_inv G₀ hPu]
-      exact ht
-    exact ⟨y, back _ hP0, back _ hP1⟩
+  have share := placed_tet_share D hC
   -- the tiles in `ℍ³`
   have hdevPre : ∀ j, IsPreconnected (D.devTile j) := by
     intro j

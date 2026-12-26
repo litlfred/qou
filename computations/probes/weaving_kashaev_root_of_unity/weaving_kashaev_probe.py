@@ -10,7 +10,7 @@ computations/probes/weaving_link_rmatrix_state_sum_vs_borromean_tower_probe.py
 (conv (True, True, False, 1, 1, 1)); that probe checks it against the corpus
 Habiro tower for 4_1 exactly (n = 1, 2, 3).
 
-Arithmetic: mpmath complex, mp.dps = 60. NOT exact; verdicts carry margins.
+Arithmetic: mpmath complex, 60 dps. NOT exact; verdicts carry margins.
 No float anywhere in the computation.
 
 Run: python3 -u computations/probes/weaving_kashaev_root_of_unity/weaving_kashaev_probe.py [Nmax]
@@ -31,7 +31,8 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 HERE = Path(__file__).resolve().parent
 
 # Volumes: SnapPy high-precision (numerical, not certified), computed 2026-11-27,

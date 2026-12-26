@@ -30,9 +30,9 @@ theorem PolygonalLink.IsDelta.induction_small_good {R : PolygonalLink ℝ (Fin 3
     (flat : ∀ L L' a b x, GoodInside N T L → GoodInside N T L' → a ∈ T → b ∈ T → x ∈ openSegment ℝ a b →
       IsDelta L L' a b x → R L L')
     (small : ∀ p ∈ T, ∃ U ∈ 𝓝 p, ∀ L L' a b x, GoodInside N T L → GoodInside N T L' →
-      a ∈ T → b ∈ T → x ∈ T → a ∈ U → b ∈ U → x ∈ U → Frame a b x → IsDelta L L' a b x → R L L')
+      a ∈ T → b ∈ T → x ∈ T → a ∈ U → b ∈ U → x ∈ U → Frame ℝ a b x → IsDelta L L' a b x → R L L')
     {L L' : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : GoodInside N T L) (hL' : GoodInside N T L')
-    (ha : a ∈ T) (hb : b ∈ T) (hx : x ∈ T) (hF : Frame a b x) (h : IsDelta L L' a b x) :
+    (ha : a ∈ T) (hb : b ∈ T) (hx : x ∈ T) (hF : Frame ℝ a b x) (h : IsDelta L L' a b x) :
     R L L' := by
   -- one neighbourhood contains every small triangle
   choose! U hU hsmall using small
@@ -43,7 +43,7 @@ theorem PolygonalLink.IsDelta.induction_small_good {R : PolygonalLink ℝ (Fin 3
   have hη0 : 0 < η := by positivity
   have main : ∀ k : ℕ, ∀ (a b x : Fin 3 → ℝ) (L L' : PolygonalLink ℝ (Fin 3 → ℝ)),
       sides a b x ≤ (8 / 7) ^ k * η → GoodInside N T L → GoodInside N T L' → a ∈ T → b ∈ T → x ∈ T →
-      Frame a b x → IsDelta L L' a b x → R L L' := by
+      Frame ℝ a b x → IsDelta L L' a b x → R L L' := by
     intro k
     induction k with
     | zero =>

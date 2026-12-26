@@ -296,10 +296,11 @@ theorem semion_rigid_powerSeries (h2 : (2 : R) ≠ 0) (κ : PowerSeries R) (hκ 
     linear_combination k0 * this - 2 * hk
   exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_right hne)
 
-/-- **Level three, simple current.** At a primitive tenth root `q` (`k = 3`), `[4] = 1`: the
+omit [IsDomain R] in
+/-- **Level three, simple current.** Over any commutative ring, at a regular tenth root `q` (`k = 3`), `[4] = 1`: the
 object `f_3` is invertible, and `f_2 = f_3 ⊗ f_1` (`τ` times the semion). This is the
 factorisation of the `k = 3` quotient into the Fibonacci part and the semion part. -/
-theorem level_three_simple_current {q : Rˣ} (hq : IsPrimitiveRoot q 10) :
+theorem level_three_simple_current {q : Rˣ} (hq : MathlibExt.RegularRoot q 10) :
     QOU.HeckeTemperleyLieb.TLRootOfUnity.qIntBal q 4 = 1 :=
   QOU.HeckeTemperleyLieb.TLFrobeniusPerron.qIntBal_simple_current 3 hq
 

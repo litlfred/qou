@@ -29,7 +29,7 @@ where:
 - `wenzlClosedForm λ t` — the closed-form expression for `y_λ`, written out
   as a product over the cells of `λ`
 - `JonesMarkovCoefficient_eq_wenzl` — the one genuine external input
-  (Wenzl 1988 Lemma 3.2), identifying the abstract `y_λ` with that product
+  (Wenzl 1988 Theorem 3.6), identifying the abstract `y_λ` with that product
 
 Everything except the last item is now computed. Until 2026-08-08 the middle
 three were opaque `axiom`s, which left the identification an equation between
@@ -173,7 +173,7 @@ theorem cellHookLength_corner {n : ℕ} (lam : Nat.Partition n) :
   simp [cellHookLength]
 
 /-- **Wenzl closed form** for the Jones-Markov coefficient `y_λ(q)`
-    (Wenzl 1988 Lemma 3.2):
+    (Wenzl 1988 Theorem 3.6):
 
         y_λ(t) = z(t)^{n-1} · ∏_{(i,j) ∈ λ} [h_{(i,j)}^λ]⁻¹ · t^{2·|λ|·c_{(i,j)}^λ}   (q = t²)
 
@@ -187,7 +187,7 @@ theorem cellHookLength_corner {n : ℕ} (lam : Nat.Partition n) :
     a correction of mine. Making it an explicit definition is what turns the
     identification below into a checkable claim; verifying the convention
     against the source is the remaining task in bean `qou-t7zg`. -/
--- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Lemma 3.2 (closed form for y_λ(q))
+-- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Theorem 3.6 (closed form for y_λ(q))
 noncomputable def wenzlClosedForm {n : ℕ} (lam : Nat.Partition n) (t : K) : K :=
   markovZ t ^ (n - 1) *
     (List.range (partsList lam).length).foldl
@@ -212,7 +212,7 @@ noncomputable def wenzlClosedForm {n : ℕ} (lam : Nat.Partition n) (t : K) : K 
 /-! ## Identification with the abstract Jones-Markov coefficient
 
 `QOU.HeckeAlgebra.MarkovTrace.JonesMarkovCoefficient` is now **defined** to be
-`wenzlClosedForm`, so the Wenzl 1988 Lemma 3.2 identification is definitional
+`wenzlClosedForm`, so the Wenzl 1988 Theorem 3.6 identification is definitional
 rather than an axiom. It is recorded as a `rfl` theorem at the definition site
 (`MarkovTrace.jonesMarkovCoefficient_eq_wenzlClosedForm`) rather than here,
 because `MarkovTrace` imports this module and not the other way round.

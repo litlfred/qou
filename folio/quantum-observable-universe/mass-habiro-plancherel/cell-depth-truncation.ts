@@ -7,11 +7,11 @@ export default proposition({
   lean: {
     ref: "qou:QOU.MassCore.CellDepthTruncation.cell_depth_truncation",
   },
-  uses: ["prop:cellular-depth-filtration"],
+  uses: ["prop:cellular-depth-filtration", "prop:hecke-semisimple-criterion"],
   cites: ["kazhdan-lusztig1979"],
   tags: ["phi-q", "truncation", "gb-depth", "a-function", "trace", "kazhdan-lusztig"],
   authorNotes: [
-    { kind: "status", date: "2026-12-22", body: "The Lean reference is the full statement, items 1-5. Items 1-4 are proved on H_n(q) itself, over any commutative ring with generic q and unit block separation, by the ring Wedderburn splitting (QOU/MassTheory/Backing/CellDepthTruncationHecke.lean); no Kazhdan-Lusztig cell theory is used. The statement's field hypothesis is characteristic 0 with q not a root of unity, where both ring hypotheses hold (notRootOfUnity_iff_genericUnits, contentPowSum_separates). Earlier only abstract weighted strata were formalised." },
+    { kind: "status", date: "2026-12-23", body: "The Lean reference is the full statement, items 1-5, over commutative rings. Items 1-4 are proved on H_n(q) itself whenever q and 1 + q^2 + ... + q^(2(k-1)), 2 <= k <= n, are units, by the splitting of prop:hecke-semisimple-criterion; item 5 over any commutative ring. No Kazhdan-Lusztig cell theory is used." },
     {
       kind: "status",
       date: "2026-11-16",

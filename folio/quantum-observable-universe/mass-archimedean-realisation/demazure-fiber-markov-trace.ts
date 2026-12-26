@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The sentence that cited D_w(lambda) as the character of the Demazure module is gone from the statement: it is now prop:demazure-character-formula, with a proof." },
     {
       kind: "status",
       date: "2026-12-22",
@@ -72,7 +73,7 @@ export default proposition({
   },
   uses: ["prop:macdonald-hook-telescope"],
   proofs: ["prf:demazure-fiber-markov-trace"],
-  cites: ["kashiwara1990-duke", "lecouvey2007", "macdonald1995"],
+  cites: ["lecouvey2007", "macdonald1995"],
   tags: [
     "demazure",
     "markov-trace",

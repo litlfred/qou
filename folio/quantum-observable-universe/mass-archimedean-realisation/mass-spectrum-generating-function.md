@@ -1,4 +1,4 @@
-The polynomial $P_K(q) \in \mathbb{Z}[q^{\pm 1/2}]$ is a graded Euler characteristic, not a macroscopic mass scalar. The two link via a functorial composition that evaluates the generating function at the :refterm[aether parameter]{#aether-parameter} $q_0$.
+The polynomial $P_K(q) \in \mathbb{Z}[q^{\pm 1/2}]$ is a graded Euler characteristic, not a macroscopic mass scalar. The two link via a functorial composition that evaluates the generating function at the :refterm[aether deformation parameter]{#aether-parameter} $q_0$.
 
 Each term $c_d q^d$ of $P_K(q)$ parses as a mass component. The exponent $d$ measures the graded Hecke energy, tracking the internal topological tension. The coefficient $c_d$ counts the microstate degeneracy, tallying the orthogonal Hom-channels at that energy. The full polynomial constitutes the partition function over the internal homological slices.
 

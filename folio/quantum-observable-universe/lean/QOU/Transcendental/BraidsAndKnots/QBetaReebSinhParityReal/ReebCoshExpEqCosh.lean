@@ -18,7 +18,8 @@ namespace QOU.BraidKnot
 
 theorem reebCosh_exp_eq_cosh (k : ℤ) (η : ℝ) :
     reebCosh k (Real.exp η) = Real.cosh ((k : ℝ) * η) := by
-  unfold reebCosh
+  rw [reebCosh, Ring.inverse_eq_inv', ← div_eq_mul_inv,
+    QOU.QInteger.ringZpow_eq_zpow, QOU.QInteger.ringZpow_eq_zpow]
   rw [Real.cosh_eq, exp_zpow_eq, exp_zpow_eq]
   push_cast
   ring_nf

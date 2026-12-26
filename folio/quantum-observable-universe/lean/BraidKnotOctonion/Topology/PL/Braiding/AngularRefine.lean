@@ -35,11 +35,13 @@ namespace QOU.MathlibExt.PL
 
 namespace AngRead
 
-variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → ℝ × ℝ}
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
+variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → 𝕜 × 𝕜}
 
 section transport
 
-variable {M' : ℕ} {σ' : Equiv.Perm (Fin (m + 1))} {D' : Fin (m + 1) → ℕ → ℝ × ℝ} {k k₂ : ℕ}
+variable {M' : ℕ} {σ' : Equiv.Perm (Fin (m + 1))} {D' : Fin (m + 1) → ℕ → 𝕜 × 𝕜} {k k₂ : ℕ}
   (hA : ∀ p, D' p k = D p k₂) (hB : ∀ p, angDataNext M' σ' D' p k = angDataNext M σ D p k₂)
 include hA hB
 
@@ -71,18 +73,18 @@ end transport
 
 /-- **The data with a half-plane inserted** after half-plane `k₀`, at the parameter `t` of
 sector `k₀`. -/
-def insD (M k₀ : ℕ) (t : ℝ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → ℝ × ℝ)
-    (p : Fin (m + 1)) (k : ℕ) : ℝ × ℝ :=
+def insD (M k₀ : ℕ) (t : 𝕜) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜)
+    (p : Fin (m + 1)) (k : ℕ) : 𝕜 × 𝕜 :=
   if k ≤ k₀ then D p k
   else if k = k₀ + 1 then (1 - t) • D p k₀ + t • angDataNext M σ D p k₀ else D p (k - 1)
 
 section insert
 
-variable {k₀ : ℕ} {t : ℝ}
+variable {k₀ : ℕ} {t : 𝕜}
 
 /-- The data on the inserted half-plane. -/
-abbrev midD (M k₀ : ℕ) (t : ℝ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → ℝ × ℝ)
-    (p : Fin (m + 1)) : ℝ × ℝ :=
+abbrev midD (M k₀ : ℕ) (t : 𝕜) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜)
+    (p : Fin (m + 1)) : 𝕜 × 𝕜 :=
   (1 - t) • D p k₀ + t • angDataNext M σ D p k₀
 
 lemma ins_le (p : Fin (m + 1)) {k : ℕ} (hk : k ≤ k₀) : insD M k₀ t σ D p k = D p k := by
@@ -141,7 +143,7 @@ lemma swaps_of_ins_k₀ (ht0 : 0 < t) (ht1 : t < 1) {p q : Fin (m + 1)}
   rw [swaps_ins_k₀ hk₀, mid_fst, mid_fst] at h
   refine ⟨h.1, ?_⟩
   by_contra hc; push_neg at hc
-  nlinarith [mul_le_mul_of_nonneg_left (le_of_lt h.1) (by linarith : (0 : ℝ) ≤ 1 - t),
+  nlinarith [mul_le_mul_of_nonneg_left (le_of_lt h.1) (by linarith : (0 : 𝕜) ≤ 1 - t),
     mul_le_mul_of_nonneg_left hc ht0.le]
 
 lemma swaps_of_ins_mid (ht0 : 0 < t) (ht1 : t < 1) {p q : Fin (m + 1)}
@@ -149,7 +151,7 @@ lemma swaps_of_ins_mid (ht0 : 0 < t) (ht1 : t < 1) {p q : Fin (m + 1)}
   rw [swaps_ins_mid hk₀, mid_fst, mid_fst] at h
   refine ⟨?_, h.2⟩
   by_contra hc; push_neg at hc
-  nlinarith [mul_le_mul_of_nonneg_left hc (by linarith : (0 : ℝ) ≤ 1 - t),
+  nlinarith [mul_le_mul_of_nonneg_left hc (by linarith : (0 : 𝕜) ≤ 1 - t),
     mul_le_mul_of_nonneg_left (le_of_lt h.2) ht0.le]
 
 lemma ins_swaps_cases (hC : ∀ p q, (midD M k₀ t σ D p).1 = (midD M k₀ t σ D q).1 → p = q)
@@ -225,7 +227,7 @@ lemma rank_ins_mid {p q : Fin (m + 1)} (h : Swaps (M + 1) σ (insD M k₀ t σ D
       · exact absurd (hG.next_inj hk₀ f).symm hrp
       · exact absurd (hG.one k₀ hk₀ _ _ _ _ hs ⟨e, f⟩).1 (Ne.symm hrp)
     simp only [e, iff_true]
-    nlinarith [mul_le_mul_of_nonneg_left e.le (by linarith : (0 : ℝ) ≤ 1 - t),
+    nlinarith [mul_le_mul_of_nonneg_left e.le (by linarith : (0 : 𝕜) ≤ 1 - t),
       mul_lt_mul_of_pos_left hB ht0]
   · exact absurd (hG.inj k₀ hk₀ _ _ e).symm hrp
   · -- `p` does not swap outwards past `r`, so `r` stays inside
@@ -235,7 +237,7 @@ lemma rank_ins_mid {p q : Fin (m + 1)} (h : Swaps (M + 1) σ (insD M k₀ t σ D
       · exact absurd (hG.next_inj hk₀ f) hrp
       · exact absurd (hG.one k₀ hk₀ _ _ _ _ hs ⟨e, f⟩).2 (Ne.symm hrq)
     simp only [lt_asymm e, iff_false, not_lt]
-    nlinarith [mul_le_mul_of_nonneg_left e.le (by linarith : (0 : ℝ) ≤ 1 - t),
+    nlinarith [mul_le_mul_of_nonneg_left e.le (by linarith : (0 : 𝕜) ≤ 1 - t),
       mul_lt_mul_of_pos_left hB ht0]
 
 omit hk₀ in
@@ -245,7 +247,7 @@ lemma innerOver_ins_k₀ (hk₀ : k₀ < M) (p q : Fin (m + 1)) :
   unfold innerOver
   rw [ins_le p le_rfl, ins_le q le_rfl, next_ins_k₀ hk₀, next_ins_k₀ hk₀]
   apply decide_eq_decide.2
-  have e : ∀ a b : ℝ × ℝ, det2 a b = a.1 * b.2 - a.2 * b.1 := fun _ _ => rfl
+  have e : ∀ a b : 𝕜 × 𝕜, det2 a b = a.1 * b.2 - a.2 * b.1 := fun _ _ => rfl
   simp only [e, midD, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
   constructor
   · intro h; nlinarith
@@ -258,9 +260,9 @@ lemma innerOver_ins_mid (hk₀ : k₀ < M) (p q : Fin (m + 1)) :
   unfold innerOver
   rw [ins_mid, ins_mid, next_ins_mid hk₀, next_ins_mid hk₀]
   apply decide_eq_decide.2
-  have e : ∀ a b : ℝ × ℝ, det2 a b = a.1 * b.2 - a.2 * b.1 := fun _ _ => rfl
+  have e : ∀ a b : 𝕜 × 𝕜, det2 a b = a.1 * b.2 - a.2 * b.1 := fun _ _ => rfl
   simp only [e, midD, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
-  have h1 : (0 : ℝ) < 1 - t := by linarith
+  have h1 : (0 : 𝕜) < 1 - t := by linarith
   constructor
   · intro h; nlinarith
   · intro h; nlinarith

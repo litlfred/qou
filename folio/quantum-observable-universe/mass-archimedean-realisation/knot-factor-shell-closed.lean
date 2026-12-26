@@ -43,20 +43,22 @@ theorem SignedBraidWord.expSum_mirror (w : SignedBraidWord) : w.mirror.expSum = 
 
 /-- Character of a braid word on the one-dimensional trivial representation
     of `H_n(q)`, where each `T_i` acts by `q`: the scalar `q^{expSum}`. -/
-def trivialChar {R : Type*} [Field R] (q : R) (w : SignedBraidWord) : R := q ^ w.expSum
+def trivialChar {R : Type*} [CommRing R] (q : Rˣ) (w : SignedBraidWord) : R :=
+  ((q ^ w.expSum : Rˣ) : R)
 
 /-- A braid word and its mirror act on the trivial representation by inverse
     scalars. -/
-theorem trivialChar_mul_mirror {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
+theorem trivialChar_mul_mirror {R : Type*} [CommRing R] (q : Rˣ)
     (w : SignedBraidWord) : trivialChar q w * trivialChar q w.mirror = 1 := by
   unfold trivialChar
-  rw [SignedBraidWord.expSum_mirror, ← zpow_add₀ hq, add_neg_cancel, zpow_zero]
+  rw [SignedBraidWord.expSum_mirror, ← Units.val_mul, ← zpow_add, add_neg_cancel, zpow_zero,
+    Units.val_one]
 
 /-- **Equilibrium hypothesis (E).**  The trivial partition occurs in the
     expansion, and every other partition that carries nonzero weight has a
     vanishing character product `χ_λ(β) χ_λ(β*)`.  Blocks of weight zero are
     unconstrained. -/
-structure MarkovEquilibrium {R : Type*} [Field R] {n : ℕ}
+structure MarkovEquilibrium {R : Type*} [CommRing R] {n : ℕ}
     (β β_mirror : HeckeExpansion R n)
     (trivialPartition : List ℕ) : Prop where
   trivial_in : trivialPartition ∈ β.partitions
@@ -71,8 +73,8 @@ structure MarkovEquilibrium {R : Type*} [Field R] {n : ℕ}
     equals the trivial-block weight `w_{(n)}`. -/
 -- Ref: [leitner2026] Ch. Braids and Knots, §Knot factor / shell-closed
 theorem knot_factor_shell_closed
-    {R : Type*} [Field R] {n : ℕ} (β β_mirror : HeckeExpansion R n)
-    (w : SignedBraidWord) {q : R} (hq : q ≠ 0)
+    {R : Type*} [CommRing R] {n : ℕ} (β β_mirror : HeckeExpansion R n)
+    (w : SignedBraidWord) (q : Rˣ)
     (eq : MarkovEquilibrium β β_mirror [n])
     (hc : β.c [n] = trivialChar q w)
     (hc_mirror : β_mirror.c [n] = trivialChar q w.mirror)
@@ -80,7 +82,7 @@ theorem knot_factor_shell_closed
     knotFactor n β β_mirror = β.weight [n] := by
   unfold knotFactor
   rw [Finset.sum_eq_single [n]]
-  · rw [hc, hc_mirror, trivialChar_mul_mirror hq, hdim]
+  · rw [hc, hc_mirror, trivialChar_mul_mirror q, hdim]
     simp
   · intro μ hμ_in hμ_ne
     by_cases hw : β.weight μ = 0

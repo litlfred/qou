@@ -19,7 +19,9 @@ theorem stepAngle_lt (hq : 1 < q) (k : ℕ) : stepAngle q (k + 2) < stepAngle q 
   have hq0 : q ≠ 0 := by positivity
   apply Real.arctan_strictMono
   apply Real.sqrt_lt_sqrt (stepRatio_pos hq (k + 1)).le
-  have g := step_decrease_gap q hq0 (by
+  have g := step_decrease_gap q hq0.isUnit (by
+    rw [Ring.inverse_eq_inv']
+    refine IsUnit.mk0 _ ?_
     have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
     linarith) (k + 1)
   have p1 := qIntBal_pos hq k

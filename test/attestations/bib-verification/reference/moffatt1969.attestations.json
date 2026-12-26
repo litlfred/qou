@@ -13,7 +13,7 @@
         "id": "moffatt1969",
         "source": {
           "kind": "upload",
-          "file": "library/moffatt1969-jfm-knottedness/moffatt1969-jfm-knottedness.pdf"
+          "file": "litlfred/qou-private@2ee7131ba6d0:library/moffatt1969-jfm-knottedness/moffatt1969-jfm-knottedness.pdf"
         },
         "status": "verified-clean",
         "verified_at": "2026-11-28T12:33:00Z",
@@ -21,7 +21,7 @@
           "kind": "agent",
           "model": "claude-opus-4-7"
         },
-        "note": "Verified via Crossref REST API (DOI 10.1017/S0022112069000991) and tracked extraction library/moffatt1969-jfm-knottedness.",
+        "note": "Verified via Crossref REST API (DOI 10.1017/S0022112069000991) and tracked extraction library/moffatt1969-jfm-knottedness. | UPDATE 2026-12-24: library/moffatt1969-jfm-knottedness/moffatt1969-jfm-knottedness.pdf is not on main. The file is at litlfred/qou-private@2ee7131ba6d0:library/moffatt1969-jfm-knottedness/moffatt1969-jfm-knottedness.pdf (SHA-256 279a07cbcbd5); its title page matches this reference. The contents were not re-read.",
         "relevance": {
           "verdict": "core",
           "rationale": "Foundational hydrodynamic theorem proving inviscid conservation of helicity H = int u . omega dV and identifying H for thin vortex filaments with circulation-weighted Gauss linking numbers.",

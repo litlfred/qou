@@ -77,26 +77,39 @@ def kashaevFigureEight (c : R) (N : ℕ) : R :=
 
 end Ring
 
-/-- The Dickson identity `C_j(q + q⁻¹) = q^j + q^{-j}`. -/
-theorem dicksonC_add_inv {F : Type*} [Field F] {q : F} (hq : q ≠ 0) (j : ℕ) :
-    dicksonC (q + q⁻¹) j = q ^ j + q⁻¹ ^ j := by
+/-- Division-free Dickson identity `C_j(q + qi) = q^j + qi^j` over any `[CommRing S]`
+whenever `q * qi = 1`. -/
+theorem dicksonC_add_of_mul_eq_one {S : Type*} [CommRing S] {q qi : S}
+    (hqi : q * qi = 1) (j : ℕ) :
+    dicksonC (q + qi) j = q ^ j + qi ^ j := by
   induction j using Nat.strong_induction_on with
   | _ j ih =>
     match j, ih with
-    | 0, _ => norm_num [dicksonC]
+    | 0, _ => simp [dicksonC]; ring
     | 1, _ => simp [dicksonC]
-    | j + 2, ih =>
-      rw [dicksonC_add_two, ih (j + 1) (by omega), ih j (by omega)]
-      have h : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-      linear_combination (q ^ j + q⁻¹ ^ j) * h
+    | m + 2, ih =>
+      rw [dicksonC_add_two, ih (m + 1) (by omega), ih m (by omega)]
+      linear_combination (q ^ m + qi ^ m) * hqi
+
+/-- Division-free Kashaev norm factor `(1 - q^j)(1 - qi^j) = 2 - C_j(q + qi)` over any
+`[CommRing S]` whenever `q * qi = 1`. -/
+theorem kashaev_factor_of_mul_eq_one {S : Type*} [CommRing S] {q qi : S}
+    (hqi : q * qi = 1) (j : ℕ) :
+    (1 - q ^ j) * (1 - qi ^ j) = 2 - dicksonC (q + qi) j := by
+  rw [dicksonC_add_of_mul_eq_one hqi]
+  have hp : q ^ j * qi ^ j = 1 := by rw [← mul_pow, hqi, one_pow]
+  linear_combination hp
+
+/-- The Dickson identity `C_j(q + q⁻¹) = q^j + q^{-j}` at a nonzero point of a field. -/
+theorem dicksonC_add_inv {F : Type*} [Field F] {q : F} (hq : q ≠ 0) (j : ℕ) :
+    dicksonC (q + q⁻¹) j = q ^ j + q⁻¹ ^ j :=
+  dicksonC_add_of_mul_eq_one (mul_inv_cancel₀ hq) j
 
 /-- Each Kashaev factor is a norm: `(1 - q^j)(1 - q^{-j}) = 2 - C_j(q + q⁻¹)`.
 So `kashaevFigureEight (q + q⁻¹) N = ∑_{k<N} (q;q)_k (q⁻¹;q⁻¹)_k`. -/
 theorem kashaev_factor {F : Type*} [Field F] {q : F} (hq : q ≠ 0) (j : ℕ) :
-    (1 - q ^ j) * (1 - q⁻¹ ^ j) = 2 - dicksonC (q + q⁻¹) j := by
-  rw [dicksonC_add_inv hq]
-  have : q ^ j * q⁻¹ ^ j = 1 := by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow]
-  linear_combination this
+    (1 - q ^ j) * (1 - q⁻¹ ^ j) = 2 - dicksonC (q + q⁻¹) j :=
+  kashaev_factor_of_mul_eq_one (mul_inv_cancel₀ hq) j
 
 /-! ### Exact values modulo the minimal polynomial -/
 

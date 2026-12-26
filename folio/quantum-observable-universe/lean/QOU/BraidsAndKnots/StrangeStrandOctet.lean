@@ -1,7 +1,8 @@
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Order.Hom.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
@@ -32,7 +33,7 @@ the third flavour is `e₃ = s`.
    checked by exact computation in the accompanying probe, not yet in Lean.
 3. `reflection_diag_iff`: for a diagonal boundary matrix `K = diag(a, b, c)` on the first strand,
    the constant reflection equation `Ř K₁ Ř K₁ = K₁ Ř K₁ Ř` holds iff
-   `b (a - b) = 0`, `c (a - c) = 0` and `c (b - c) = 0` (for `q ≠ 0`, `q² ≠ 1`).
+   `b (a - b) = 0`, `c (a - c) = 0` and `c (b - c) = 0` (when `q - q⁻¹` is not a zero divisor; over a field, `q ≠ 0` and `q² ≠ 1`).
 4. `strange_entry_forced`: if the wall treats `u` and `d` alike (`a = b`) and is not a
    scalar (`c ≠ a`), then `c = 0`. The reflection equation forces the boundary to annihilate `s`.
 
@@ -42,15 +43,15 @@ No numerical value enters.
 namespace QOU.BraidsAndKnots.StrangeStrandOctet
 
 open Matrix
-open scoped Kronecker
+open scoped Kronecker nonZeroDivisors
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The level-`n` Jimbo braiding on `Cⁿ ⊗ Cⁿ`, as a matrix indexed by (output, input). -/
-def jimbo (n : ℕ) (q : R) : Matrix (Fin n × Fin n) (Fin n × Fin n) R :=
+noncomputable def jimbo (n : ℕ) (q : R) : Matrix (Fin n × Fin n) (Fin n × Fin n) R :=
   fun x y =>
     if y.1 = y.2 then (if x = y then q else 0)
-    else (if x = (y.2, y.1) then 1 else 0) + (if y.2 < y.1 ∧ x = y then q - q⁻¹ else 0)
+    else (if x = (y.2, y.1) then 1 else 0) + (if y.2 < y.1 ∧ x = y then q - Ring.inverse q else 0)
 
 /-- **Flavour sets are preserved.** A nonzero entry of `Ř` from `eᵢ ⊗ eⱼ` lands on `eᵢ ⊗ eⱼ`
 or on `eⱼ ⊗ eᵢ`. -/
@@ -112,11 +113,11 @@ def wall (a b c : R) : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) R :=
   Matrix.diagonal fun p => ![a, b, c] p.1
 
 /-- The defect `Ř K₁ Ř K₁ - K₁ Ř K₁ Ř` of the constant reflection equation. -/
-def reflectionDefect (q a b c : R) : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) R :=
+noncomputable def reflectionDefect (q a b c : R) : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) R :=
   jimbo 3 q * wall a b c * jimbo 3 q * wall a b c - wall a b c * jimbo 3 q * wall a b c * jimbo 3 q
 
 /-- The middle product `Ř K₁ Ř`. -/
-def sandwich (q a b c : R) : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) R :=
+noncomputable def sandwich (q a b c : R) : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) R :=
   jimbo 3 q * wall a b c * jimbo 3 q
 
 theorem sandwich_apply (q a b c : R) (x y : Fin 3 × Fin 3) :
@@ -159,16 +160,31 @@ theorem sandwich_ne_zero (q a b c : R) (x y : Fin 3 × Fin 3) (h : sandwich q a 
   · exact hxy.2 (by rw [hx, hz])
   · exact hxy.1 (by rw [hx, hz])
 
-/-- **Diagonal walls.** For `q ≠ 0` and `q² ≠ 1`, `diag(a, b, c)` solves the constant reflection
-equation iff `b (a - b) = 0`, `c (a - c) = 0` and `c (b - c) = 0`. -/
-theorem reflection_diag_iff (q a b c : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
+/-- The three products force the reflection equation, with no hypothesis on `q`. -/
+theorem reflectionDefect_eq_zero (q a b c : R) (h1 : b * (a - b) = 0) (h2 : c * (a - c) = 0)
+    (h3 : c * (b - c) = 0) : reflectionDefect q a b c = 0 := by
+  ext x y
+  rw [Matrix.zero_apply, reflectionDefect_apply]
+  by_cases hs : sandwich q a b c x y = 0
+  · rw [hs, mul_zero]
+  rcases sandwich_ne_zero q a b c x y hs with rfl | rfl
+  · rw [sub_self, zero_mul]
+  · obtain ⟨i, j⟩ := y
+    rw [sandwich_apply]
+    fin_cases i <;> fin_cases j <;>
+      simp [jimbo, Fintype.sum_prod_type, Fin.sum_univ_three] <;>
+      first
+      | linear_combination (q - Ring.inverse q) * h1
+      | linear_combination -(q - Ring.inverse q) * h1
+      | linear_combination (q - Ring.inverse q) * h2
+      | linear_combination -(q - Ring.inverse q) * h2
+      | linear_combination (q - Ring.inverse q) * h3
+      | linear_combination -(q - Ring.inverse q) * h3
+
+/-- **Diagonal walls.** Over any commutative ring in which `q - q⁻¹` is not a zero divisor,
+`diag(a, b, c)` solves the constant reflection equation iff `b (a - b) = 0`, `c (a - c) = 0` and `c (b - c) = 0`. -/
+theorem reflection_diag_iff (q a b c : R) (hh : q - Ring.inverse q ∈ R⁰) :
     reflectionDefect q a b c = 0 ↔ b * (a - b) = 0 ∧ c * (a - c) = 0 ∧ c * (b - c) = 0 := by
-  have hh : q - q⁻¹ ≠ 0 := by
-    intro h
-    apply hq2
-    have : q * (q - q⁻¹) = 0 := by rw [h, mul_zero]
-    field_simp at this
-    linear_combination this
   constructor
   · intro h
     have e1 := congrFun (congrFun h (1, 0)) (0, 1)
@@ -176,59 +192,22 @@ theorem reflection_diag_iff (q a b c : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     have e3 := congrFun (congrFun h (2, 1)) (1, 2)
     rw [Matrix.zero_apply, reflectionDefect_apply, sandwich_apply] at e1 e2 e3
     simp [jimbo] at e1 e2 e3
-    refine ⟨?_, ?_, ?_⟩
-    · rcases e1 with e | e | e
-      · rw [e, mul_zero]
-      · exact absurd e hh
-      · rw [e, zero_mul]
-    · rcases e2 with e | e | e
-      · rw [e, mul_zero]
-      · exact absurd e hh
-      · rw [e, zero_mul]
-    · rcases e3 with e | e | e
-      · rw [e, mul_zero]
-      · exact absurd e hh
-      · rw [e, zero_mul]
+    refine ⟨?_, ?_, ?_⟩ <;> refine (mul_left_mem_nonZeroDivisors_eq_zero_iff hh).mp ?_
+    · linear_combination e1
+    · linear_combination e2
+    · linear_combination e3
   · rintro ⟨h1, h2, h3⟩
-    have g1 : b = 0 ∨ a = b := by
-      rcases mul_eq_zero.mp h1 with e | e
-      · exact Or.inl e
-      · exact Or.inr (sub_eq_zero.mp e)
-    have g2 : c = 0 ∨ a = c := by
-      rcases mul_eq_zero.mp h2 with e | e
-      · exact Or.inl e
-      · exact Or.inr (sub_eq_zero.mp e)
-    have g3 : c = 0 ∨ b = c := by
-      rcases mul_eq_zero.mp h3 with e | e
-      · exact Or.inl e
-      · exact Or.inr (sub_eq_zero.mp e)
-    ext x y
-    rw [Matrix.zero_apply, reflectionDefect_apply]
-    by_cases hs : sandwich q a b c x y = 0
-    · rw [hs, mul_zero]
-    rcases sandwich_ne_zero q a b c x y hs with rfl | rfl
-    · rw [sub_self, zero_mul]
-    · obtain ⟨i, j⟩ := y
-      rw [sandwich_apply]
-      fin_cases i <;> fin_cases j <;>
-        simp [jimbo, Fintype.sum_prod_type, Fin.sum_univ_three] <;>
-        first
-        | (rcases g1 with e | e <;> simp [e])
-        | (rcases g2 with e | e <;> simp [e])
-        | (rcases g3 with e | e <;> simp [e])
+    exact reflectionDefect_eq_zero q a b c h1 h2 h3
 
 /-- **The strange entry is forced.** A diagonal wall that treats `u` and `d` alike
-(`a = b`) and is not a scalar (`c ≠ a`) solves the reflection equation only if `c = 0`. -/
-theorem strange_entry_forced (q a c : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
-    (hca : c ≠ a) (h : reflectionDefect q a a c = 0) : c = 0 := by
-  obtain ⟨-, h2, -⟩ := (reflection_diag_iff q a a c hq hq2).mp h
-  rcases mul_eq_zero.mp h2 with h | h
-  · exact h
-  · exact absurd (sub_eq_zero.mp h).symm hca
+(`a = b`) and is not a scalar (`a - c` is not a zero divisor; over a field, `c ≠ a`) solves the
+reflection equation only if `c = 0`. -/
+theorem strange_entry_forced (q a c : R) (hh : q - Ring.inverse q ∈ R⁰)
+    (hca : a - c ∈ R⁰) (h : reflectionDefect q a a c = 0) : c = 0 :=
+  (mul_right_mem_nonZeroDivisors_eq_zero_iff hca).mp ((reflection_diag_iff q a a c hh).mp h).2.1
 
 /-- The isospin-respecting wall `diag(a, a, 0)` does solve the reflection equation. -/
-theorem ud_projector_wall_solves (q a : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
-    reflectionDefect q a a 0 = 0 :=
-  (reflection_diag_iff q a a 0 hq hq2).mpr ⟨by ring, by ring, by ring⟩
+theorem ud_projector_wall_solves (q a : R) : reflectionDefect q a a 0 = 0 :=
+  reflectionDefect_eq_zero q a a 0 (by ring) (by ring) (by ring)
 
 end QOU.BraidsAndKnots.StrangeStrandOctet

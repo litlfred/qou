@@ -1,6 +1,5 @@
 import MathlibExt.Electrical.CitedStarTriangle
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
@@ -30,7 +29,8 @@ Three exact statements relating Kennelly's star–triangle (Y–Δ) move to dual
    smoothing weights goes from `A/A⁻¹` to its reciprocal: this is the same `c ↦ 1/c` as in item 1,
    and for weights that are powers of `A` it is the bar involution `A ↦ A⁻¹`.
 
-All statements are rational identities over a generic field (§7c). No physical input.
+All statements are over a commutative ring (§7c): `x⁻¹` is `Ring.inverse x`, and each element that
+is inverted is assumed to be a unit. No physical input.
 
 ## References
 
@@ -44,32 +44,60 @@ All statements are rational identities over a generic field (§7c). No physical 
 
 namespace MathlibExt.Electrical.StarTriangleDuality
 
-open MathlibExt.Electrical.Cited
+open MathlibExt.Electrical.Cited QOU.Core.RingInverse
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ## 1. Kennelly's maps under `c ↦ 1/c` -/
 
-/-- **Δ→Y is Y→Δ conjugated by inversion.** For nonzero star conductances `(a,b,c)` with
-`a + b + c ≠ 0`, applying Kennelly's Δ→Y formula to the reciprocals `(1/a, 1/b, 1/c)` returns the
-reciprocals of the Y→Δ triangle `(bc/S, ac/S, ab/S)`, in the same order (leg at a corner ↔ the
+/-- **Δ→Y is Y→Δ conjugated by inversion.** For unit star conductances `(a,b,c)` with
+`a + b + c` a unit, applying Kennelly's Δ→Y formula to the reciprocals `(1/a, 1/b, 1/c)` returns
+the reciprocals of the Y→Δ triangle `(bc/S, ac/S, ab/S)`, in the same order (leg at a corner ↔ the
 side opposite it). -/
-theorem kennelly_deltaY_inv (a b c : K) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
-    (hs : a + b + c ≠ 0) :
-    kennellyDeltaY a⁻¹ b⁻¹ c⁻¹ =
-      ((kennellyYDelta a b c).1⁻¹, (kennellyYDelta a b c).2.1⁻¹, (kennellyYDelta a b c).2.2⁻¹) := by
-  simp only [kennellyDeltaY, kennellyYDelta, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+theorem kennelly_deltaY_inv (a b c : K) (ha : IsUnit a) (hb : IsUnit b) (hc : IsUnit c)
+    (hs : IsUnit (a + b + c)) :
+    kennellyDeltaY (Ring.inverse a) (Ring.inverse b) (Ring.inverse c) =
+      (Ring.inverse (kennellyYDelta a b c).1, Ring.inverse (kennellyYDelta a b c).2.1,
+        Ring.inverse (kennellyYDelta a b c).2.2) := by
+  have ea := Ring.mul_inverse_cancel a ha
+  have eb := Ring.mul_inverse_cancel b hb
+  have ec := Ring.mul_inverse_cancel c hc
+  have es := Ring.mul_inverse_cancel _ hs
+  simp only [kennellyDeltaY, kennellyYDelta]
+  generalize Ring.inverse a = ia at ea ⊢
+  generalize Ring.inverse b = ib at eb ⊢
+  generalize Ring.inverse c = ic at ec ⊢
+  generalize Ring.inverse (a + b + c) = i at es ⊢
+  rw [inverse_eq_of_mul_eq_one (b := (a + b + c) * (ib * ic)) (a := b * c * i) (by grind),
+    inverse_eq_of_mul_eq_one (b := (a + b + c) * (ia * ic)) (a := a * c * i) (by grind),
+    inverse_eq_of_mul_eq_one (b := (a + b + c) * (ia * ib)) (a := a * b * i) (by grind),
+    inverse_eq_of_mul_eq_one (b := a) (a := ia) (by grind),
+    inverse_eq_of_mul_eq_one (b := b) (a := ib) (by grind),
+    inverse_eq_of_mul_eq_one (b := c) (a := ic) (by grind)]
+  simp only [Prod.mk.injEq]
+  refine ⟨?_, ?_, ?_⟩ <;> grind
 
 /-- The same, read the other way: Y→Δ on reciprocals is the reciprocal of Δ→Y. -/
-theorem kennelly_yDelta_inv (A B C : K) (hA : A ≠ 0) (hB : B ≠ 0) (hC : C ≠ 0)
-    (hP : A * B + A * C + B * C ≠ 0) :
-    kennellyYDelta A⁻¹ B⁻¹ C⁻¹ =
-      ((kennellyDeltaY A B C).1⁻¹, (kennellyDeltaY A B C).2.1⁻¹, (kennellyDeltaY A B C).2.2⁻¹) := by
-  have hS : A⁻¹ + B⁻¹ + C⁻¹ = (A * B + A * C + B * C) / (A * B * C) := by
-    field_simp; ring
-  simp only [kennellyDeltaY, kennellyYDelta, Prod.mk.injEq, hS]
-  refine ⟨?_, ?_, ?_⟩ <;> field_simp
+theorem kennelly_yDelta_inv (A B C : K) (hA : IsUnit A) (hB : IsUnit B) (hC : IsUnit C)
+    (hP : IsUnit (A * B + A * C + B * C)) :
+    kennellyYDelta (Ring.inverse A) (Ring.inverse B) (Ring.inverse C) =
+      (Ring.inverse (kennellyDeltaY A B C).1, Ring.inverse (kennellyDeltaY A B C).2.1,
+        Ring.inverse (kennellyDeltaY A B C).2.2) := by
+  have ea := Ring.mul_inverse_cancel A hA
+  have eb := Ring.mul_inverse_cancel B hB
+  have ec := Ring.mul_inverse_cancel C hC
+  obtain ⟨i, eP⟩ := hP.exists_right_inv
+  simp only [kennellyDeltaY, kennellyYDelta]
+  generalize Ring.inverse A = ia at ea ⊢
+  generalize Ring.inverse B = ib at eb ⊢
+  generalize Ring.inverse C = ic at ec ⊢
+  generalize hPP : A * B + A * C + B * C = P at eP ⊢
+  rw [inverse_eq_of_mul_eq_one (b := A * B * C * i) (a := ia + ib + ic) (by grind),
+    inverse_eq_of_mul_eq_one (b := A * i) (a := P * ia) (by grind),
+    inverse_eq_of_mul_eq_one (b := B * i) (a := P * ib) (by grind),
+    inverse_eq_of_mul_eq_one (b := C * i) (a := P * ic) (by grind)]
+  simp only [Prod.mk.injEq]
+  refine ⟨?_, ?_, ?_⟩ <;> grind
 
 /-! ## 2. The tetrahedron `K₄` is self-dual, edge ↔ opposite edge -/
 
@@ -84,14 +112,21 @@ def k4Reduced (w01 w02 w03 w12 w13 w23 : K) : Matrix (Fin 3) (Fin 3) K :=
 conductance of its opposite edge (`01 ↔ 23`, `02 ↔ 13`, `03 ↔ 12`). The spanning-tree count of
 the dual network, times the product of all six conductances, is the spanning-tree count of the
 original network. -/
-theorem k4_dual_tree_count (e01 e02 e03 e12 e13 e23 : K) (h01 : e01 ≠ 0) (h02 : e02 ≠ 0)
-    (h03 : e03 ≠ 0) (h12 : e12 ≠ 0) (h13 : e13 ≠ 0) (h23 : e23 ≠ 0) :
-    (k4Reduced e23⁻¹ e13⁻¹ e12⁻¹ e03⁻¹ e02⁻¹ e01⁻¹).det * (e01 * e02 * e03 * e12 * e13 * e23) =
+theorem k4_dual_tree_count (e01 e02 e03 e12 e13 e23 : K) (h01 : IsUnit e01)
+    (h02 : IsUnit e02) (h03 : IsUnit e03) (h12 : IsUnit e12) (h13 : IsUnit e13)
+    (h23 : IsUnit e23) :
+    (k4Reduced (Ring.inverse e23) (Ring.inverse e13) (Ring.inverse e12) (Ring.inverse e03)
+        (Ring.inverse e02) (Ring.inverse e01)).det * (e01 * e02 * e03 * e12 * e13 * e23) =
       (k4Reduced e01 e02 e03 e12 e13 e23).det := by
   rw [Matrix.det_fin_three, Matrix.det_fin_three]
+  have h1 := Ring.mul_inverse_cancel _ h01
+  have h2 := Ring.mul_inverse_cancel _ h02
+  have h3 := Ring.mul_inverse_cancel _ h03
+  have h4 := Ring.mul_inverse_cancel _ h12
+  have h5 := Ring.mul_inverse_cancel _ h13
+  have h6 := Ring.mul_inverse_cancel _ h23
   simp [k4Reduced]
-  field_simp
-  ring
+  grind
 
 /-! ## 3. The quarter-turned crossing is the inverse crossing -/
 
@@ -101,33 +136,38 @@ variable {R : Type*} [Ring R] [Algebra K R]
 
 /-- **Product of a crossing and its quarter turn.** With `e * e = d • e`,
 `(A + A⁻¹ e)(A⁻¹ + A e) = 1 + (A² + A⁻² + d) e`. -/
-theorem rotated_mul (A d : K) (hA : A ≠ 0) (e : R) (he : e * e = d • e) :
-    (algebraMap K R A + A⁻¹ • e) * (algebraMap K R A⁻¹ + A • e) =
-      1 + (A ^ 2 + A⁻¹ ^ 2 + d) • e := by
-  have h1 : algebraMap K R A * algebraMap K R A⁻¹ = 1 := by
-    rw [← map_mul, mul_inv_cancel₀ hA, map_one]
+theorem rotated_mul (A d : K) (hA : IsUnit A) (e : R) (he : e * e = d • e) :
+    (algebraMap K R A + Ring.inverse A • e) * (algebraMap K R (Ring.inverse A) + A • e) =
+      1 + (A ^ 2 + Ring.inverse A ^ 2 + d) • e := by
+  have h1 : algebraMap K R A * algebraMap K R (Ring.inverse A) = 1 := by
+    rw [← map_mul, Ring.mul_inverse_cancel A hA, map_one]
   have hl : ∀ (c : K) (x : R), algebraMap K R c * x = c • x := fun c x =>
     (Algebra.smul_def c x).symm
   have hr : ∀ (c : K) (x : R), x * algebraMap K R c = c • x := fun c x => by
     rw [← Algebra.commutes, Algebra.smul_def]
   rw [add_mul, mul_add, mul_add, h1, hl, smul_mul_assoc, hr, smul_mul_assoc, mul_smul_comm, he,
-    smul_smul, smul_smul, smul_smul, smul_smul, inv_mul_cancel₀ hA, one_mul, add_smul, add_smul,
+    smul_smul, smul_smul, smul_smul, smul_smul, Ring.inverse_mul_cancel A hA, one_mul, add_smul, add_smul,
     sq, sq]
   abel
 
 /-- **The quarter turn of `σ` is `σ⁻¹` at the Kauffman loop value.** If `d = −A² − A⁻²`, then
 `(A + A⁻¹ e)(A⁻¹ + A e) = 1`. -/
-theorem rotated_is_inverse (A : K) (hA : A ≠ 0) (e : R)
-    (he : e * e = (-A ^ 2 - A⁻¹ ^ 2) • e) :
-    (algebraMap K R A + A⁻¹ • e) * (algebraMap K R A⁻¹ + A • e) = 1 := by
+theorem rotated_is_inverse (A : K) (hA : IsUnit A) (e : R)
+    (he : e * e = (-A ^ 2 - Ring.inverse A ^ 2) • e) :
+    (algebraMap K R A + Ring.inverse A • e) * (algebraMap K R (Ring.inverse A) + A • e) = 1 := by
   rw [rotated_mul A _ hA e he]
-  have : A ^ 2 + A⁻¹ ^ 2 + (-A ^ 2 - A⁻¹ ^ 2) = 0 := by ring
+  have : A ^ 2 + Ring.inverse A ^ 2 + (-A ^ 2 - Ring.inverse A ^ 2) = 0 := by ring
   rw [this, zero_smul, add_zero]
 
 /-- The quarter turn swaps the two smoothing weights, so their ratio goes to its reciprocal:
-`(A / A⁻¹)⁻¹ = A⁻¹ / A`. This is the `c ↦ 1/c` of item 1. -/
-theorem rotated_weight_ratio (A : K) : (A / A⁻¹)⁻¹ = A⁻¹ / A := by
-  rw [inv_div]
+`(A / A⁻¹)⁻¹ = A⁻¹ / A`, that is `(A · A)⁻¹ = A⁻¹ · A⁻¹`, for a unit `A`. This is the `c ↦ 1/c` of
+item 1. -/
+theorem rotated_weight_ratio (A : K) (hA : IsUnit A) :
+    Ring.inverse (A * Ring.inverse (Ring.inverse A)) = Ring.inverse A * Ring.inverse A := by
+  have h := Ring.mul_inverse_cancel A hA
+  generalize Ring.inverse A = i at h ⊢
+  rw [inverse_eq_of_mul_eq_one (b := A) (a := i) (by grind)]
+  exact inverse_eq_of_mul_eq_one (by grind)
 
 end Rotation
 
@@ -171,7 +211,7 @@ So the duality of the braid relation is carried by the index shift, not by `t �
 theorem kksR_not_inv_equivariant :
     kksR ((2 : ℚ)⁻¹, (3 : ℚ)⁻¹, (5 : ℚ)⁻¹) ≠
       ((kksR ((2 : ℚ), 3, 5)).1⁻¹, (kksR ((2 : ℚ), 3, 5)).2.1⁻¹, (kksR ((2 : ℚ), 3, 5)).2.2⁻¹) := by
-  simp only [kksR, ne_eq, Prod.mk.injEq]
+  simp only [kksR, ne_eq, Prod.mk.injEq, Ring.inverse_eq_inv']
   norm_num
 
 end MathlibExt.Electrical.StarTriangleDuality

@@ -28,9 +28,9 @@ downstream is **proved**:
   (`interp_two_step_at_neg_one`, `interp_odd_vanishes_at_neg_one`) — the proved parity
   split of `BindingQHermiteOscillator` lifts through the interpolation;
 * **non-vacuity** — an explicit constructive zero-coefficient model `demoA`/`demoB`/`demoD`
-  inhabits the class over any field (`demo_family`), so the axiomatisation is consistent.
+  inhabits the class over any commutative ring (`demo_family`), so the axiomatisation is consistent.
 
-Ground ring: a generic field `K` (§7c — fibre-level / q-formal; no archimedean
+Ground ring: a generic commutative ring `K` (§7c — fibre-level / q-formal; no archimedean
 evaluation, no `ℝ`). The index `ν` ranges over `K`, with the integer lattice embedded by
 `Nat.cast`.
 
@@ -42,7 +42,7 @@ namespace QOU.Mass.QWeberInterpolation
 
 open _root_.BindingQHermiteOscillator
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **The q-Weber interpolating family, as a class.** `D ν` is the member of the family at
 continuous index `ν : K`; `E`/`O` are the even/odd channel towers; `A`/`B` are the
@@ -139,7 +139,7 @@ def demoD (E O : ℕ → K) : K → ℕ → K :=
   fun ν m => demoA ν * E m + demoB ν * O m
 
 /-- **Non-vacuity.** The demo model inhabits `QWeberFamily` for any pair of towers over
-any field, so the class is consistent (not an empty axiomatisation). Deliberately a
+any commutative ring, so the class is consistent (not an empty axiomatisation). Deliberately a
 `theorem`, not a global `instance`: exporting a default instance of a `Prop` class
 would pollute downstream typeclass search (use `haveI := demo_family E O` locally if
 the instance is wanted). -/

@@ -36,8 +36,7 @@ commutative ring in which `q`, the `1 − q^m` with `m ≠ 0`, and the differenc
 blocks are units. The Wedderburn isomorphism there is the seminormal form, not the double
 centralizer.
 
-Base ring: the structure is over a commutative ring, the consequences over a field `K` (§7c:
-algebraic, no archimedean input).
+Base ring: a generic commutative ring `K` (§7c — algebraic, no archimedean input).
 
 LaTeX label: `prop:hecke-wedderburn-markov`
 References: Jimbo (1986) `[jimbo1986]`, Hoefsmit (1974) `[hoefsmit1974]`,
@@ -70,7 +69,7 @@ structure HeckeWedderburnData
   /-- The Markov trace is the weighted character sum `tr_M = ∑_λ w_λ χ_λ`. -/
   markov_eq : ∀ h, markov h = ∑ l, weight l * ((iso h) l).trace
 
-variable {K : Type*} [Field K] {Part : Type*} [Fintype Part]
+variable {K : Type*} [CommRing K] {Part : Type*} [Fintype Part]
   {H : Type*} [Ring H] [Algebra K H]
 
 /-- **Partition function at the identity = `∑_λ d_λ w_λ`.**  The Markov

@@ -34,7 +34,7 @@ open QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincare.PlacedIdealGlui
 
 /-- **Every point of the developed cusp link of a placed ideal gluing is a star.** -/
 theorem placed_link_star {n : ℕ} [NeZero n] (D : PlacedIdealGluing n)
-    (hC : D.Conditions) {c₀ : Fin n × Fin 4} (g₀ : SL2C) {μ₀ : ℂ} (hμ₀ : μ₀ ≠ 0)
+    (hC : D.EdgeConditions) {c₀ : Fin n × Fin 4} (g₀ : SL2C) {μ₀ : ℂ} (hμ₀ : μ₀ ≠ 0)
     (hg₀ : linSL g₀ (D.vtx c₀) = (μ₀, 0)) (j : LinkIdx D.toGluing D.pair c₀) (y : ℂ)
     (hy : y ∈ linkTile D.vtx g₀ j) :
     ∃ St : Finset (LinkIdx D.toGluing D.pair c₀), ∃ U : Set ℂ, IsOpen U ∧ y ∈ U ∧
@@ -44,23 +44,15 @@ theorem placed_link_star {n : ℕ} [NeZero n] (D : PlacedIdealGluing n)
       (∀ k ∈ St, ∀ z ∈ U, z ∈ linkTile D.vtx g₀ k → ∀ k', linkRel D.vtx g₀ z k k' → k' ∈ St) ∧
       (∀ k ∈ St, linkRel D.vtx g₀ y j k) := by
   have hwf := hC.wellFormed
-  obtain ⟨⟨ψ, hψ0, hpvψ⟩, hform, -⟩ := D.placed_link_data hC
+  obtain ⟨hpv0, hform, -⟩ := D.placed_vertex_data hC
   have hpv : ∀ i k x, x ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (D.pair i k) (D.vtx (i, x)) =
       d • D.vtx ((D.partner i k).1, D.perm i k x) := fun i k x hx => by
-    obtain ⟨d, hd, h1, -⟩ := hpvψ i k x hx; exact ⟨d, hd, h1⟩
-  have hpv' : ∀ i k x, x ≠ k → ∃ d : ℂ, linSL (D.pair i k) (D.vtx (i, x)) =
-      d • D.vtx ((D.partner i k).1, D.perm i k x) ∧
-        d ^ 2 * ψ ((D.partner i k).1, D.perm i k x) = ψ (i, x) := fun i k x hx => by
-    obtain ⟨d, -, h1, h2⟩ := hpvψ i k x hx; exact ⟨d, h1, h2⟩
+    obtain ⟨d, hd, h1, -⟩ := hpv0 i k x hx; exact ⟨d, hd, h1⟩
   -- every developed cusp vertex is at `∞`
   have hinf : ∀ k : LinkIdx D.toGluing D.pair c₀, ∃ μ : ℂ, μ ≠ 0 ∧
       linSL (g₀ * k.1.2) (D.vtx (k.1.1.1, k.1.1.2)) = (μ, 0) := by
     intro k
-    obtain ⟨κ, hκ, hψκ⟩ := cuspReach_vertex D.vtx ψ hψ0 hpv' k.2
-    have hκ0 : κ ≠ 0 := by
-      rintro rfl
-      rw [zero_pow two_ne_zero, zero_mul] at hψκ
-      exact hψ0 _ hψκ
+    obtain ⟨κ, hκ0, hκ⟩ := cuspReach_vertex_ne D.vtx hpv k.2
     refine ⟨κ * μ₀, mul_ne_zero hκ0 hμ₀, ?_⟩
     change linSL (g₀ * k.1.2) (D.vtx k.1.1) = _
     rw [linSL_mul, hκ, linSL_smul, hg₀]

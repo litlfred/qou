@@ -1,12 +1,14 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:photon-stopping-depth",
-  lean: { ref: "qou:QOU.PhotonStoppingDepth.PhotonStoppingDepthConj" },
+export default proposition({
+  label: "prop:photon-stopping-depth",
+  lean: { ref: "qou:QOU.PhotonStoppingDepth.photon_filtration_exact" },
   title: "The photon stopping depth is $\\lfloor n^2/4 \\rfloor$",
   uses: ["prop:photon-filtration-depth-bounds", "prop:photon-stopping-depth-upper-bound"],
-  tags: ["photon", "hecke-algebra", "filtration", "open-problem", "conjectural-framing"],
+  cites: ["iwahori1964"],
+  tags: ["photon", "hecke-algebra", "filtration", "sliding-photon"],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Proved for every n, over every nontrivial commutative ring (issue #18301): label conj:photon-stopping-depth -> prop:photon-stopping-depth. Lean: `photon_filtration_exact` in the sibling `.lean`, from `QOU/StandardModel/PhotonStoppingDepth.lean` (`photonSpace_pow_eq`, `photon_stopping_depth`) and `HeckeTemperleyLieb/PhotonBlockLength.lean`. No condition on q, so the earlier root-of-unity hypothesis is not needed. Agrees with the exact computation at n = 5: four permutations have beta = 6, so rank F_1^5 = 116. Bean qou-80x0." },
     { kind: "status", date: "2026-12-15", body: "Upper half proved for every n (`prop:photon-stopping-depth-upper-bound`, Lean `QOU.PhotonStoppingDepth.photonSpace_pow_eq_top` on presentation C); the open part is the lower half. The named Prop is restated by transport on presentation C as `QOU.PhotonStoppingDepth.PhotonStoppingDepthConj` (hypothesis `q * qi = 1`), with `conj_iff_lower`; the old `QOU.Hecke.IwahoriHecke` statement is retired to fsh-guts (owner card 2026-12-15, transport option A). L(5) = 6 is exact over Q(q): the probe `computations/probes/photon_stopping_depth_exact/` (preregistered) certifies F_6 = H_5 by an exact integer determinant and dim F_5 = 116 by four q-independent coordinate functionals, the T_w-coefficients of w = 53412, 53421, 54312, 54321 (one-line notation), which vanish identically on all 19,608 words of length at most 5. Bean qou-80x0." },
     { kind: "status", date: "2026-12-08", body: "Open conjecture; tracked by bean qou-80x0 (exact L(n) beyond n = 6, Lean lower bound)." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: OK (reasonable), UNFORMALIZED. Both proved bounds are n²/4 + O(n), gap ≈ n/4; computed equality n = 3..6; n = 2 holds (F₁ = H₂). L(n) is independent of the Hecke normalisation (F₁ is scale invariant). Now stated as `QOU.StandardModel.PhotonStoppingDepthConjecture.PhotonStoppingDepthConj` (named Prop over the qou Hecke algebra, no instance); the .md carries the matching \"Lean statement.\" paragraph.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },

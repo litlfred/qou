@@ -137,7 +137,8 @@ theorem tri_dirichlet_eq_ladder (n : ℕ) (q a b d : K) (ha : 0 < a) (hb : 0 ≤
       have := congrArg (fun x => (x.1 : ℕ)) h
       simp [keep] at this; exact this
     rw [if_neg hne, if_neg hkl]
-    split_ifs <;> field_simp <;> ring
+    split_ifs <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-1) * (mul_inv_cancel₀ ha0))
 
 /-- With critical weights `b = x`, `d = y`, `a = (1 − xy)/(x + y)`, the matching condition
 `2(b + d) = m² a` is `2(x + y)² = m²(1 − xy)`. -/
@@ -145,8 +146,8 @@ theorem tri_matches_iff (m2 x y : K) (hxy : 0 < x + y) :
     2 * (x + y) = m2 * ((1 - x * y) / (x + y)) ↔ 2 * (x + y) ^ 2 = m2 * (1 - x * y) := by
   have h : x + y ≠ 0 := hxy.ne'
   constructor
-  · intro e; field_simp at e; linear_combination e
-  · intro e; field_simp; linear_combination e
+  · intro e; rw [mul_div_assoc', eq_div_iff h] at e; linear_combination e
+  · intro e; rw [mul_div_assoc', eq_div_iff h]; linear_combination e
 
 /-! ### P2 — the matching curve -/
 
@@ -242,6 +243,8 @@ theorem colour_ladder_massive_kenyon_chain (q : K) (hq : 1 < q) :
   have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
   have hqi0 : 0 < q⁻¹ := inv_pos.mpr hq0'
   have hq1 : q - q⁻¹ ≠ 0 := by intro h; linarith
+  have hu : IsUnit q := hq0.isUnit
+  have hu1 : IsUnit (q - Ring.inverse q) := by rw [Ring.inverse_eq_inv']; exact hq1.isUnit
   have h2 : (2 : K) ≠ 0 := two_ne_zero
   have hQ : 1 < q ^ 2 := one_lt_pow₀ hq (by norm_num)
   have hQ1 : q ^ 2 + 1 ≠ 0 := by positivity
@@ -252,7 +255,7 @@ theorem colour_ladder_massive_kenyon_chain (q : K) (hq : 1 < q) :
     rw [this]; exact mul_pos (pow_pos (sub_pos.mpr hq) 2) hqi0
   have hpos : ∀ k : ℕ, 0 < qIntBal q (k + 1) := by
     intro k
-    unfold qIntBal
+    rw [qIntBal_eq_div]
     apply div_pos
     · have h1 : 1 < q ^ (k + 1) := one_lt_pow₀ hq (by omega)
       have h2' : q⁻¹ ^ (k + 1) < 1 := pow_lt_one₀ hqi0.le hqi (by omega)
@@ -277,27 +280,55 @@ theorem colour_ladder_massive_kenyon_chain (q : K) (hq : 1 < q) :
     intro k
     rw [div_eq_div_iff (hpos k).ne' (hQn _ (by omega))]
     apply mul_right_cancel₀ (mul_ne_zero hs (pow_ne_zero (k + 1) hq0))
-    have a := qIntBal_Qform q hq0 hq1 k
-    have b := qIntBal_Qform q hq0 hq1 (k + 1)
+    have a := qIntBal_Qform q hu hu1 k
+    have b := qIntBal_Qform q hu hu1 (k + 1)
     linear_combination ((q ^ k) ^ 2 * q ^ 4 + (q ^ k) ^ 2 * q ^ 3 * q⁻¹ - q ^ 2 - q * q⁻¹) * a
       + (-(q ^ k) ^ 2 * q ^ 2 - (q ^ k) ^ 2 + q ^ 2 + 1) * b
       + ((q ^ k) ^ 4 * q ^ 3 - (q ^ k) ^ 2 * q ^ 3 - (q ^ k) ^ 2 * q + q) * hinv
-  refine ⟨⟨⟨ladder_eq_laplacian_add_mass q, mass_sq q hq0, hmass⟩,
-      fun k => green_row_off q hq0 hq1 k,
-      fun a b => green_row_diag q hq0 hq1 a b (hpos (a + b + 1)).ne',
-      green_infinite_centre q hq1, fun x => green_infinite_tail q hq0 x⟩,
-    fun k => ⟨coupling_sq_eq_tan_sq q k hq0 hq1 h2 hQ1 (hQn _ (by omega)) (hQn _ (by omega)),
-      diag_eq_sin_sq q k hq0 hq1 h2 hQ1 (hQn _ (by omega)),
-      tan_sq_half (q ^ 2) k h2 hQ1 (hQn _ (by omega)) (hQn _ (by omega)), diagQ k⟩,
-    fun k => ⟨coupling_sq_rate (q ^ 2) k (by positivity) (hQn _ (by omega)),
-      diag_rate (q ^ 2) k (by positivity) (hQn _ (by omega)),
-      cos_rate (q ^ 2) k hQ1 (hQn _ (by omega)), rate _ (by omega), rate _ (by omega)⟩,
+  refine ⟨⟨⟨by ring, by
+        simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using mass_sq q hu, hmass⟩,
+      fun k => by
+        simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using
+          green_row_off q hu k,
+      fun a b => by
+        simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using
+          green_row_diag q hu hu1 a b (hpos (a + b + 1)).ne'.isUnit,
+      by
+        simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using
+          green_infinite_centre q hu1,
+      fun x => by
+        simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using
+          green_infinite_tail q hu x⟩,
+    fun k => ⟨by
+        simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using
+          coupling_sq_eq_tan_sq q k hu hu1 h2.isUnit hQ1.isUnit (hQn _ (by omega)).isUnit
+            (hQn _ (by omega)).isUnit,
+      by
+        simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using
+          diag_eq_sin_sq q k hu hu1 h2.isUnit hQ1.isUnit (hQn _ (by omega)).isUnit,
+      by
+        simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using
+          tan_sq_half (q ^ 2) k h2.isUnit hQ1.isUnit (hQn _ (by omega)).isUnit
+            (hQn _ (by omega)).isUnit, diagQ k⟩,
+    fun k => ⟨by
+        simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using
+          coupling_sq_rate (q ^ 2) k (hu.pow 2) (hQn _ (by omega)).isUnit,
+      by
+        simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using
+          diag_rate (q ^ 2) k (hu.pow 2) (hQn _ (by omega)).isUnit,
+      by
+        simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using
+          cos_rate (q ^ 2) k hQ1.isUnit (hQn _ (by omega)).isUnit,
+      rate _ (by omega), rate _ (by omega)⟩,
     ?_, ?_, ?_, ?_, ?_, fun n N => colour_ladder_ne_lapM q hq0' n N,
     fun N S a ha => lapM_partial_row_sum N S ha, hpos,
-    fun k => ⟨flat_strip_gap q hq0 k, step_decrease_gap q hq0 hq1 k, step_limit_gap q hq0 k,
-      fun hk => one_add_tan_sq_step q hq0 hq1 k (by
-        obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
-        exact (hpos j).ne')⟩,
+    fun k => ⟨flat_strip_gap q hu k, step_decrease_gap q hu hu1 k, by
+        simpa only [Ring.inverse_eq_inv', inv_pow] using step_limit_gap q k,
+      fun hk => by
+        have hk0 : IsUnit (qIntBal q k) := by
+          obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+          exact (hpos j).ne'.isUnit
+        simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using one_add_tan_sq_step q hu k hk0⟩,
     fun n a b d ha hb hd hm k l => tri_dirichlet_eq_ladder n q a b d ha hb hd hm k l,
     fun m2 x y hxy => tri_matches_iff m2 x y hxy, ?_,
     fun m2 x => tri_curve_square m2 x, fun m2 x => tri_curve_mirror m2 x⟩

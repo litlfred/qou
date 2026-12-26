@@ -1,0 +1,6 @@
+This constructs the algebras in the two exceptional rows of the [list of separable algebras](#prop:separable-algebras-level-k). Let $R$ be a commutative ring and let $k = 10$ or $k = 28$. Let $q, \iota \in R$ with $q$ invertible and $\iota^2 = -1$, and take the Temperley–Lieb category with the loop value $\delta = q^2 + q^{-2}$. Suppose that the quantum integers $[1], \dots, [k+1]$ and the number $2(k+2)$ are invertible, that $[k+2] = 0$, and that $(-q^2)^{k+2} = -1$. In a field these conditions hold when $-q^2$ is a primitive root of unity of order $2(k+2)$ and $2(k+2) \neq 0$. Let $V_0, \dots, V_k$ be the images of the Jones–Wenzl idempotents.
+
+1. **Type $E_6$.** At level $k = 10$ the direct sum $V_0 \oplus V_6$ exists in the category and has the structure of a commutative separable algebra.
+2. **Type $E_8$.** At level $k = 28$ the direct sum $V_0 \oplus V_{10} \oplus V_{18} \oplus V_{28}$ exists in the category and has the structure of a commutative separable algebra.
+
+Over the complex numbers this is a theorem of Kirillov and Ostrik \cite{kirillov-ostrik2002}. The multiplication used here comes from the closed paths on the Dynkin diagram of the same name that start and end at the tip of its longest arm.

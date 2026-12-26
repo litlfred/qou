@@ -17,13 +17,18 @@ export default proposition({
     "partition",
   ],
   lean: {
-    ref: "qou:QOU.SchurWeyl.MarkovWeights.wedderburn_trace_identity",
+    ref: "qou:QOU.SchurWeyl.MarkovWeights.wedderburn_trace_identity_ring",
     validation: "leanok",
   },
   uses: ["prop:three-parameters-wedderburn", "prop:hecke-semisimple-criterion"],
   proofs: ["prf:wedderburn-trace-identity"],
   cites: ["wenzl1988", "jones1987"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "Clause (2) no longer asks that every $1 - q^m$ be a unit (owner, 2026-12-23: \"If a proof is over a field, reprove COMMRING r\"): $[2]_q$ and the sums $1 + q^2 + \\cdots + q^{2(k-1)}$, $k \\le n$, are enough, so $q$ may be a root of unity of large order. `lean.ref` is `wedderburn_trace_identity_ring` (`BraidKnotOctonion/WedderburnTraceIdentityRing.lean`). Axioms: propext, Classical.choice, Quot.sound.",
+    },
     {
       kind: "status",
       date: "2026-12-22",

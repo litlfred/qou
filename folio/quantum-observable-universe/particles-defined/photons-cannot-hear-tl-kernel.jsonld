@@ -31,7 +31,7 @@
     "vacuum-ring",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.PhotonInaudibleTL.trace_factors_through_TL",
+  "leanRef": "qou:QOU.PhotonInaudibleTL.photons_hear_exactly_TL",
   "text": "photons-cannot-hear-tl-kernel.md",
   "provenance": "authored"
 }

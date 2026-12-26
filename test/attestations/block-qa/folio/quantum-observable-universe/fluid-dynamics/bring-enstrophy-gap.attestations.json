@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/bring-enstrophy-gap",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/bring-enstrophy-gap"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c7f2f3701877",
+          "ts": "3290255a5e92",
+          "lean": "82918ded35f1",
+          "lean_statement": "88345c54333c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "18656b0029f76fbc2d6a89ca773ede05b6bb62c0",
+        "evidence": "QOU.Brings.EnstrophyGap.bring_enstrophy_gap: conjunct 1 = part 1 inequality (bring_gap), conjunct 2 = equality attained by a non-zero mean-zero eigenvector (gap_attained), conjunct 3 = part 2 decay under vdot = -d0 p - nu Delta1 v (bring_enstrophy_decay); hypotheses s >= 0, s^2 = 5, nu >= 0 match 'ordered commutative ring containing sqrt5' and 'nu >= 0'.",
+        "notes": "Read statement, proof and Lean side by side; the narrative proof follows the Lean route (shifted_poly, gap_form, gapA/gapB)."
+      }
+    ]
+  }
+}

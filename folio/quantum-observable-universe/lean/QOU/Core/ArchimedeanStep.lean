@@ -16,7 +16,7 @@ The split is the adelic one.
   `AdicCut`, e.g. the Habiro tower `((q;q)_n)`). Its locatedness is free:
   `AdicCut.stage_sub_mem`, no analysis and no axiom.
 * **The real place: one located cut.** A ring map `real : R →+* K` into an
-  ordered field realises the stages; the only analytic input is one explicit
+  ordered commutative ring realises the stages; the only analytic input is one explicit
   tail bound `|real sₘ − real sₙ| ≤ rate n` with `rate → 0`. From it the cut of
   the realised stages is located (`AdelicStep.located`), with no `[Coev]`.
 
@@ -37,12 +37,12 @@ namespace QOU.Core.ArchimedeanStep
 open QOU.Core.LawvereCut QOU.Core.CutLimit
 
 variable {R : Type*} [CommRing R]
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- One transcendental quantity in adelic form: a q-tower over `R` (the finite
-places, algebraic), its realisation in an ordered field `K` (the real place),
+places, algebraic), its realisation in an ordered commutative ring `K` (the real place),
 and one explicit tail bound there (the single archimedean input). -/
-structure AdelicStep (R : Type*) [CommRing R] (K : Type*) [Field K] [LinearOrder K]
+structure AdelicStep (R : Type*) [CommRing R] (K : Type*) [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] where
   /-- The algebraic tower: stages agreeing modulo decreasing ideals. -/
   tower : AdicCut R
@@ -84,19 +84,20 @@ theorem withinResolution (S : AdelicStep R K) (n : ℕ) :
 
 /-- **The real place is located.** The one archimedean input (the tail rate)
 makes the real-place cut located, with no `[Coev]` instance. -/
-theorem located (S : AdelicStep R K) : S.realCut.Located := by
+theorem located [DenselyOrdered K] (S : AdelicStep R K) : S.realCut.Located := by
   intro ε hε
-  obtain ⟨n, hn⟩ := S.rate_small (ε / 2) (half_pos hε)
+  obtain ⟨δ, hδ, hδε⟩ := exists_pos_add_self_lt hε
+  obtain ⟨n, hn⟩ := S.rate_small δ hδ
   exact (S.withinResolution n).mono (by linarith)
 
 /-- Any value the real-place cut contains is its limit, in the sense of
 `CutLimit.ConvergesTo`. -/
-theorem convergesTo (S : AdelicStep R K) {L : K} (hL : S.realCut.Contains L) :
+theorem convergesTo [DenselyOrdered K] (S : AdelicStep R K) {L : K} (hL : S.realCut.Contains L) :
     ConvergesTo S.realStage L :=
   ⟨S.located, hL⟩
 
 /-- The real place determines at most one value. -/
-theorem eq_of_contains (S : AdelicStep R K) {x y : K} (hx : S.realCut.Contains x)
+theorem eq_of_contains [DenselyOrdered K] (S : AdelicStep R K) {x y : K} (hx : S.realCut.Contains x)
     (hy : S.realCut.Contains y) : x = y :=
   S.located.eq_of_contains hx hy
 

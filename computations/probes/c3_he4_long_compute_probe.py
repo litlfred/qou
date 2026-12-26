@@ -76,7 +76,8 @@ def main() -> int:
     def log(m):
         print(f"  [{time.time()-t0:7.1f}s] {m}", flush=True)
 
-    mp.mp.dps = 30
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(30, mp.mp.dps))
     P = 5
     log(f"4He (Z=2, N=2, n=12) at P = {P} — committed P_OF is 3; P = 4 took 295 s")
     log("expect the [8,4] and [7,5] blocks to dominate")

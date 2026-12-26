@@ -381,8 +381,14 @@ theorem suN_w2_not_forced (hΔ : delta N ≠ 0) (t : ℚ) :
       a1 * t / (b1 * a2 - a1 * b2) * (dTaylor N).1,
     b1 * t / (b1 * a2 - a1 * b2), -(a1 * t / (b1 * a2 - a1 * b2)), ?_, ?_, ?_⟩
   · ring
-  · field_simp; ring
-  · field_simp; ring
+  · ring
+  · apply mul_right_cancel₀ hd
+    calc (b1 * t / (b1 * a2 - a1 * b2) * a2 + -(a1 * t / (b1 * a2 - a1 * b2)) * b2) *
+            (b1 * a2 - a1 * b2)
+        = (b1 * t / (b1 * a2 - a1 * b2) * (b1 * a2 - a1 * b2)) * a2
+            - (a1 * t / (b1 * a2 - a1 * b2) * (b1 * a2 - a1 * b2)) * b2 := by ring
+      _ = (b1 * t) * a2 - (a1 * t) * b2 := by rw [div_mul_cancel₀ _ hd, div_mul_cancel₀ _ hd]
+      _ = t * (b1 * a2 - a1 * b2) := by ring
 
 end SUN
 

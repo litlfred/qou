@@ -60,7 +60,7 @@ namespace QOU.Archimedean.SWCoreJacobi
 open QOU.Mass.QDifferenceConfluentObstruction (qint)
 open QOU.Archimedean.BalancedCarrierJacobi (qRise qRise_succ choose_two_succ)
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ## The SW moment sequence and its Jacobi data -/
 

@@ -35,7 +35,7 @@ lemma turn_pt_right (c s t : Fin 3 → ℝ) (μ : ℝ) :
   simp only [turn, pt, Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
 
 /-- A point of `[s, c]` in the triangle `pt μ, t, c` is `c`. -/
-lemma Frame.corner_left (hF : Frame s t c) (h0 : 0 < μ) (hz : z ∈ convexHull ℝ {pt s t μ, t, c})
+lemma Frame.corner_left (hF : Frame ℝ s t c) (h0 : 0 < μ) (hz : z ∈ convexHull ℝ {pt s t μ, t, c})
     (hz' : z ∈ segment ℝ s c) : z = c := by
   obtain ⟨α, β, γ, h1, h2, h3, h4, rfl⟩ := mem_tri.1 hz
   obtain ⟨α', β', a1, a2, a3, a4⟩ := hz'
@@ -50,7 +50,7 @@ lemma Frame.corner_left (hF : Frame s t c) (h0 : 0 < μ) (hz : z ∈ convexHull 
   rw [show γ = 1 by linarith]; module
 
 /-- A point of `[c, t]` in the triangle `s, pt μ, c` is `c`. -/
-lemma Frame.corner_right (hF : Frame s t c) (h1 : μ < 1) (hz : z ∈ convexHull ℝ {s, pt s t μ, c})
+lemma Frame.corner_right (hF : Frame ℝ s t c) (h1 : μ < 1) (hz : z ∈ convexHull ℝ {s, pt s t μ, c})
     (hz' : z ∈ segment ℝ c t) : z = c := by
   obtain ⟨α, β, γ, g1, h2, h3, h4, rfl⟩ := mem_tri.1 hz
   obtain ⟨α', β', a1, a2, a3, a4⟩ := hz'
@@ -67,14 +67,14 @@ lemma Frame.corner_right (hF : Frame s t c) (h1 : μ < 1) (hz : z ∈ convexHull
 lemma pt_of_seg (h : z ∈ segment ℝ s t) : ∃ x, 0 ≤ x ∧ x ≤ 1 ∧ z = pt s t x := eq_line h
 
 /-- The point `pt x` of `[s, c]` is `s`. -/
-lemma Frame.line_left (hF : Frame s t c) (h : pt s t κ ∈ segment ℝ s c) : κ = 0 := by
+lemma Frame.line_left (hF : Frame ℝ s t c) (h : pt s t κ ∈ segment ℝ s c) : κ = 0 := by
   obtain ⟨α, β, a1, a2, a3, a4⟩ := h
   rw [pt_eq] at a4
   exact (hF.bary_unique (α := α) (β := 0) (γ := β) (α' := 1 - κ) (β' := κ) (γ' := 0) (by linarith)
     (by ring) (by rw [← sub_eq_zero] at a4 ⊢; rw [← a4]; module)).2.1.symm
 
 /-- The point `pt x` of `[c, t]` is `t`. -/
-lemma Frame.line_right (hF : Frame s t c) (h : pt s t κ ∈ segment ℝ c t) : κ = 1 := by
+lemma Frame.line_right (hF : Frame ℝ s t c) (h : pt s t κ ∈ segment ℝ c t) : κ = 1 := by
   obtain ⟨α, β, a1, a2, a3, a4⟩ := h
   rw [pt_eq] at a4
   have := (hF.bary_unique (α := 0) (β := β) (γ := α) (α' := 1 - κ) (β' := κ) (γ' := 0)
@@ -94,7 +94,7 @@ structure Single (R : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ))) (s t c : Fin 3 �
   ct : 0 < turn c t
   off : ∀ f ∈ R, convexHull ℝ {s, t, c} ∩ segment ℝ f.1 f.2 ⊆ {s, t}
 
-lemma Single.frame (h : Single R s t c) : Frame s t c := frame_of_throw h.bad h.sc h.ct
+lemma Single.frame (h : Single R s t c) : Frame ℝ s t c := frame_of_throw h.bad h.sc h.ct
 
 lemma Single.sc_not_mem (h : Single R s t c) : (s, c) ∉ R := fun h' => by
   rcases h.off _ h' ⟨hull₃, right_mem_segment ℝ _ _⟩ with e | e

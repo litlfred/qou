@@ -20,19 +20,20 @@ open scoped Manifold
 
 namespace QOU.Transcendental.LiftingDescent
 
-/-- A continuous logarithm of a `Cⁿ` function is `Cⁿ`. -/
-theorem contMDiffAt_of_exp_eq {F H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ F H} [TopologicalSpace M] [ChartedSpace H M]
+/-- A continuous logarithm of a `Cⁿ` function is `Cⁿ`, over `ℝ` and over `ℂ`. -/
+theorem contMDiffAt_of_exp_eq {𝕜 F H M : Type*} [NontriviallyNormedField 𝕜]
+    [NormedAlgebra 𝕜 ℂ] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+    [TopologicalSpace H] {I : ModelWithCorners 𝕜 F H} [TopologicalSpace M] [ChartedSpace H M]
     {n : WithTop ℕ∞} {L f : M → ℂ} {x : M} (hL : ContinuousAt L x)
-    (hf : ContMDiffAt I 𝓘(ℝ, ℂ) n f x) (h : ∀ᶠ y in 𝓝 x, Complex.exp (L y) = f y) :
-    ContMDiffAt I 𝓘(ℝ, ℂ) n L x := by
+    (hf : ContMDiffAt I 𝓘(𝕜, ℂ) n f x) (h : ∀ᶠ y in 𝓝 x, Complex.exp (L y) = f y) :
+    ContMDiffAt I 𝓘(𝕜, ℂ) n L x := by
   have hx : Complex.exp (L x) = f x := h.self_of_nhds
   have h0 : f x ≠ 0 := hx ▸ Complex.exp_ne_zero _
-  have hlog : ContDiffAt ℝ n (fun z : ℂ => L x + Complex.log (z / f x)) (f x) := by
-    refine contDiffAt_const.add (ContDiffAt.comp (𝕜 := ℝ) (f x)
+  have hlog : ContDiffAt 𝕜 n (fun z : ℂ => L x + Complex.log (z / f x)) (f x) := by
+    refine contDiffAt_const.add (ContDiffAt.comp (𝕜 := 𝕜) (f x)
       (g := Complex.log) (f := fun z => z / f x) ?_ (contDiffAt_id.div_const _))
     rw [show (fun z : ℂ => z / f x) (f x) = 1 from div_self h0]
-    exact (Complex.contDiffAt_log Complex.one_mem_slitPlane).restrict_scalars ℝ
+    exact (Complex.contDiffAt_log Complex.one_mem_slitPlane).restrict_scalars 𝕜
   refine (hlog.contMDiffAt.comp x hf).congr_of_eventuallyEq ?_
   have him : ∀ᶠ y in 𝓝 x, |(L y - L x).im| < Real.pi := by
     have hc : ContinuousAt (fun y => |(L y - L x).im|) x :=

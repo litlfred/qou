@@ -60,7 +60,7 @@ theorem placed_fundamental_domain {n : ℕ} [NeZero n] (D : PlacedIdealGluing n)
   have hpp := hC.pair_partner
   have hβ : ∀ i k, Horiz (D.stdForms i k).β := fun i k => horiz_tetForms_β _ _ _ k
   have hfs : FaceStep D.toGluing D.pair D.stdForms D.g := fun i k p hp =>
-    faceStep_of_conditions D hC i k hp
+    faceStep_of_conditions D hC.toEdgeConditions i k hp
   have hreach : ∀ i h, D.Reach 0 i h ↔ h ∈ D.pairGroup := fun i h =>
     reach_iff_mem_closure hwf hpp hC.consistent hC.connected i h
   have hcp : ∀ x : ℝ, circlePoint 1 x =

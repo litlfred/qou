@@ -229,7 +229,7 @@ document)
   # preload every `:val` reached the page raw: italic letters inside math, or a
   # red KaTeX error (owner, 2026-12-15: "need QA to check for these rendering
   # errros"; QA criterion render-value-resolves).
-  bun run --preload ./scripts/preload-registry.ts "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters --bibliography-url ../folio-assistant-core/bibliography/references/ "${INDICES[@]}" "${LEAN_INDEX[@]}" --out "$DIR"
+  bun --smol run --preload ./scripts/preload-registry.ts "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters --bibliography-url ../folio-assistant-core/bibliography/references/ "${INDICES[@]}" "${LEAN_INDEX[@]}" --out "$DIR"
   ;;
 landing)
   python3 -I scripts/site-extras.py --landing-source "$DIR"

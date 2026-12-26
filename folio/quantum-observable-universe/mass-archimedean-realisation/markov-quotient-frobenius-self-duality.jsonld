@@ -15,7 +15,7 @@
   "title": "The Markov quotient $H_{n+1}(q)/\\mathrm{rad}\\,\\tau \\cong TL_{n+1}(q+q^{-1})$ is a Frobenius algebra, self-dual through $a \\mapsto \\tau(a\\,\\cdot\\,)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel",
-    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-markov-quotient-frobenius-self-duality"

@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "substrate"))
 sys.path.insert(0, str(HERE))
 from q_parameter import Q_MP as Q0  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from codata_constants import (  # noqa: E402
     M_E_MEV,
     AME_B_DEUTERON_MEV_VALIDATION,
@@ -94,9 +94,9 @@ B = {"D": mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)),
 
 
 def main() -> int:
-    print(f"  q₀={float(q):.6f}  m_e={float(M_E):.6f} MeV")
+    print(f"  q₀={mp.nstr(q, 7)}  m_e={mp.nstr(M_E, 7)} MeV")
     aD = {n: a_D(n) for n in range(2, 5)}
-    print(f"  a_D^(n): " + "  ".join(f"a_D^({n})={float(aD[n]):.4f}" for n in aD) + "\n")
+    print(f"  a_D^(n): " + "  ".join(f"a_D^({n})={mp.nstr(aD[n], 5)}" for n in aD) + "\n")
 
     # ── Extract UNIVERSAL (K-independent) weights from the anchors ─────────────
     #   D  (A=2): B_D = m_e·a_D^(2)·w2                       ⇒ w2
@@ -112,15 +112,15 @@ def main() -> int:
     w4 = (B["4He"] / M_E - aD[2] * w2 - aD[3] * w3_avg) / aD[4]
 
     print("  Universal-weight extraction (hypothesis: w_n is K-independent):")
-    print(f"     w2 (from D)          = {float(w2):8.4f}")
-    print(f"     w3 (from ³H)         = {float(w3_T):8.4f}")
-    print(f"     w3 (from ³He)        = {float(w3_He):8.4f}   ← MIRROR PARTNER")
-    print(f"     w4 (⁴He, sym-avg w3) = {float(w4):8.4f}   ← CONDITIONAL "
+    print(f"     w2 (from D)          = {mp.nstr(w2, 6)}")
+    print(f"     w3 (from ³H)         = {mp.nstr(w3_T, 6)}")
+    print(f"     w3 (from ³He)        = {mp.nstr(w3_He, 6)}   ← MIRROR PARTNER")
+    print(f"     w4 (⁴He, sym-avg w3) = {mp.nstr(w4, 6)}   ← CONDITIONAL "
           f"(universality already refuted at A=3; shown for completeness)\n")
 
     # ── The decisive discriminant: the mirror split ───────────────────────────
     split = abs(w3_T - w3_He) / ((w3_T + w3_He) / 2)
-    print(f"  MIRROR SPLIT  |w3(³H) − w3(³He)| / mean = {float(split)*100:.1f}%")
+    print(f"  MIRROR SPLIT  |w3(³H) − w3(³He)| / mean = {mp.nstr(split * 100, 3)}%")
     universal = split < mp.mpf("0.02")
     print(f"     universal-scalar w_n holds (split < 2%)?  {bool(universal)}\n")
 
@@ -128,7 +128,7 @@ def main() -> int:
     print("  Weight ratios (single-kernel test, mirror-symmetric w3):")
     r32 = w3_avg / w2
     r43 = w4 / w3_avg
-    print(f"     w3/w2 = {float(r32):.3f}   w4/w3 = {float(r43):.3f}")
+    print(f"     w3/w2 = {mp.nstr(r32, 4)}   w4/w3 = {mp.nstr(r43, 4)}")
     print(f"     (a q-Bessel/geometric kernel would give a smooth ratio law;")
     print(f"      the isospin split above already breaks a single scalar kernel)\n")
 
@@ -136,7 +136,7 @@ def main() -> int:
     if not universal:
         print("  • UNIVERSAL SCALAR KERNEL R(q,x) is REFUTED by the mirror pair:")
         print(f"    ³H and ³He (same A=3, same body orders) need DIFFERENT w3 ")
-        print(f"    ({float(w3_T):.2f} vs {float(w3_He):.2f}, {float(split)*100:.1f}% split).")
+        print(f"    ({mp.nstr(w3_T, 4)} vs {mp.nstr(w3_He, 4)}, {mp.nstr(split * 100, 3)}% split).")
         print("    ⇒ w_n(K) carries ISOSPIN (Z−N / T₃) structure, not just body order.")
         print("  • This is CONSISTENT with the IMME degree-2 T₃ form found on main")
         print("    (2026-06-29-delta-lambda-imme-askey): the weight is w_n(A,T₃),")
@@ -156,14 +156,14 @@ def main() -> int:
                 "kernel R(q,x) and shows w_n(K) carries isospin (T₃) structure (IMME "
                 "degree-2). Points closure to option 1 (per-sub-link hyperbolic volume). "
                 "No fit, no production wiring.")
-            wb.add_data("a_D", {str(n): float(aD[n]) for n in aD})
-            wb.add_data("weights", {"w2": float(w2), "w3_T": float(w3_T),
-                                    "w3_He": float(w3_He), "w4": float(w4)})
-            wb.add_data("mirror_split_frac", float(split))
+            wb.add_data("a_D", {str(n): fmt(aD[n]) for n in aD})
+            wb.add_data("weights", {"w2": fmt(w2), "w3_T": fmt(w3_T),
+                                    "w3_He": fmt(w3_He), "w4": fmt(w4)})
+            wb.add_data("mirror_split_frac", fmt(split))
             wb.add_assertion(
                 name="universal_scalar_wn_kernel_refuted_by_mirror_split",
                 computed=str(int(not universal)), expected="1", tolerance=0,
-                source=(f"³H/³He mirror split in extracted w3 = {float(split)*100:.1f}% "
+                source=(f"³H/³He mirror split in extracted w3 = {mp.nstr(split * 100, 3)}% "
                         "(> 2%) ⇒ no universal scalar kernel; w_n(K) is isospin-dependent "
                         "(IMME T₃), closure ⇒ option 1 (per-sub-link hyperbolic volume)."))
             out = wb.save()

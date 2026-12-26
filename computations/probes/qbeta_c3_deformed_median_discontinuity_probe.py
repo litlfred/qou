@@ -145,7 +145,7 @@ def main() -> int:
     # The Borel pole ξ₀ (root of the [2/2] denominator). The lateral discontinuity
     # of the Laplace across the ray THROUGH ξ₀ is 2πi·Res_{ξ₀}(B)·(1/x)e^{−ξ₀/x}.
     den = qq[::-1]
-    poles = mp.polyroots(den)
+    poles = [_w1, _w2]  # exact quadratic roots of Q(xi) = qq[0] + qq[1]*xi + qq[2]*xi^2
     xi0 = min(poles, key=lambda z: abs(z))     # nearest Borel singularity
     # residue of B = p/qq at simple root ξ₀:  p(ξ₀)/qq'(ξ₀)
     dq = [den[i] * (len(den) - 1 - i) for i in range(len(den) - 1)]  # derivative coeffs
@@ -220,7 +220,10 @@ def main() -> int:
                  "(BarOddLadderShape); geometric origin (Im 𝔙_q→N_odd) is the open "
                  "capstone — not a resummation, not a fixed knot's CS. No c_k; no fit."
                  if ok else "INCONCLUSIVE — an assertion failed; inspect output."))
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates C3 deformed median discontinuity at canonical proton anchor q_at(50)",
+    })
     print(f"\n  assertions passed: {ok}")
     print("  witness -> computations/probes/qbeta-c3-deformed-median-discontinuity.witness.json")
     return 0 if ok else 1

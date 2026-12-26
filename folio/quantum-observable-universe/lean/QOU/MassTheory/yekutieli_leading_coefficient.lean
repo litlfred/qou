@@ -63,16 +63,11 @@ division are required, so the manuscript's own ground ring
 a direct instance.  The monic-Chebyshev machinery needs only
 `[CommRing S] [Nontrivial S]`.
 
-`[IsDomain R]` is required — and is genuinely load-bearing, not decorative
-— by exactly two things: the product non-vanishing
-`yekutieliObstructionData_kappaRaw_ne_zero` (`mul_ne_zero`) and the
-leading-coefficient extraction `leadingCoeff_C_mul_monicCheb`
-(`Polynomial.leadingCoeff_mul`, which needs `NoZeroDivisors`).  Over a
-`CommRing` with zero divisors the non-vanishing is false: in `R = ZMod 6`
-take `q = 5` (a unit, `q⁻¹ = 5`, `q ≠ 1`), `weight = 3 ≠ 0`,
-`wedge = 1 ≠ 0`; then `κ_raw = 5·2·3·1 = 30 = 0`.  `ℤ[q, q⁻¹]` and every
-field are domains, so nothing downstream is lost.  Mirrors
-`dq-squared.lean`.
+No domain is required. The leading coefficient of `c · (monic)` is `c` over every commutative ring.
+Only the non-vanishing needs a hypothesis: `weight` and `1 - q` are not zero divisors
+(`kappaRaw_ne_zero_of_regular`); over a domain this is `weight ≠ 0` and `q ≠ 1`. Without it the
+non-vanishing is false: in `R = ZMod 6` take `q = 5` (a unit, `q⁻¹ = 5`, `q ≠ 1`),
+`weight = 3 ≠ 0`, `wedge = 1 ≠ 0`; then `κ_raw = 5·2·3·1 = 30 = 0`. Mirrors `dq-squared.lean`.
 -/
 
 open Polynomial
@@ -110,6 +105,19 @@ variable {R : Type*} [CommRing R]
 -- Ref: [leitner2026] quantum-observable-universe/brings-surface/yekutieli-leading-coefficient-proof.md
 def YekutieliObstructionData.kappaRaw (d : YekutieliObstructionData R) : R :=
   ((d.q⁻¹ : Rˣ) : R) * (1 - ((d.q⁻¹ : Rˣ) : R)) * d.weight * d.wedge
+
+/-- **The raw obstruction does not vanish**, over any commutative ring in which `1 - q` and the
+weight are not zero divisors: `κ_raw = q⁻¹(1 − q⁻¹) w ν` with `ν ≠ 0`, and
+`1 − q⁻¹ = −q⁻¹(1 − q)`. -/
+theorem kappaRaw_ne_zero_of_regular (d : YekutieliObstructionData R)
+    (hq : 1 - (d.q : R) ∈ nonZeroDivisors R) (hw : d.weight ∈ nonZeroDivisors R) :
+    d.kappaRaw ≠ 0 := by
+  intro h
+  have h1 : d.wedge * ((1 - (d.q : R)) * d.weight) = 0 := by
+    unfold YekutieliObstructionData.kappaRaw at h
+    linear_combination -(d.q : R) ^ 2 * h + d.wedge * d.weight *
+      ((d.q : R) - (d.q : R) * ((d.q⁻¹ : Rˣ) : R) - 1) * d.q.mul_inv
+  exact d.wedge_ne_zero ((mem_nonZeroDivisors_iff_right.mp (mul_mem hq hw)) _ h1)
 
 /-- **Raw obstruction non-vanishing (sorry-free).**
 
@@ -179,19 +187,20 @@ noncomputable def leadingChebyshev (S : Type*) [CommRing S] (p : ℕ) : S :=
 
 /-- **`c_{(p−1)/2} = 1`** — the genus-filtration basis is monic.  Discharges
     the former `chebyshev_top_eq_one` axiom sorry-free. -/
-theorem leadingChebyshev_eq_one (S : Type*) [CommRing S] [Nontrivial S]
-    (p : ℕ) : leadingChebyshev S p = 1 :=
-  (monicCheb_monic S ((p - 1) / 2)).1
+theorem leadingChebyshev_eq_one (S : Type*) [CommRing S]
+    (p : ℕ) : leadingChebyshev S p = 1 := by
+  nontriviality S
+  exact (monicCheb_monic S ((p - 1) / 2)).1
 
 /-- **Genus-coordinate extraction (sorry-free).**  The leading coefficient of
     `scale · (monic basis)` is the scale itself — the genus-filtration
     coordinate reads off the scale from a monic expansion.  This is the
     proved bridge that turns the polynomial Stokes expansion below into the
     scalar identity `obstruction = κ_raw`. -/
-theorem leadingCoeff_C_mul_monicCheb [IsDomain R] (c : R) (n : ℕ) :
+theorem leadingCoeff_C_mul_monicCheb (c : R) (n : ℕ) :
     (Polynomial.C c * monicCheb R n).leadingCoeff = c := by
-  rw [leadingCoeff_mul, leadingCoeff_C, (monicCheb_monic R n).1.leadingCoeff,
-    mul_one]
+  nontriviality R
+  rw [leadingCoeff_mul_monic (monicCheb_monic R n).1, leadingCoeff_C]
 
 /-- **Yekutieli non-abelian Stokes normalisation (§3b-cond class).**
 
@@ -241,7 +250,7 @@ noncomputable def obstructionCoord (d : YekutieliObstructionData R) (p : ℕ)
     genus coordinate is the raw `d_q²` curvature, obtained from the polynomial
     `stokes_expansion` by the leading-coefficient extraction.  (Was the
     axiom `stokes_identity` in the earlier revision.) -/
-theorem obstructionCoord_eq_kappaRaw [IsDomain R]
+theorem obstructionCoord_eq_kappaRaw
     (d : YekutieliObstructionData R) (p : ℕ)
     [nrm : YekutieliStokesNormalisation R d p] :
     obstructionCoord d p = d.kappaRaw := by
@@ -259,7 +268,7 @@ theorem obstructionCoord_eq_kappaRaw [IsDomain R]
     block's `lean.ref`. -/
 -- Ref: [yekutieli2015] https://doi.org/10.1142/9537
 -- Ref: [leitner2026] quantum-observable-universe/brings-surface/yekutieli-leading-coefficient.md
-theorem yekutieli_leading_coefficient [IsDomain R]
+theorem yekutieli_leading_coefficient
     (d : YekutieliObstructionData R)
     (p : ℕ) (_hp_odd : Odd p) (_hq_ne : d.q ≠ 1)
     [nrm : YekutieliStokesNormalisation R d p] :
@@ -304,19 +313,19 @@ noncomputable def genusCoord (d : YekutieliObstructionData R) (p : ℕ)
 
 /-- **Yekutieli leading coefficient** ([`lem:yekutieli-leading-coefficient`]),
     as stated: under the Stokes expansion alone, (1) the genus coordinate is
-    `κ_raw` and is nonzero for `q ≠ 1`; (2) if moreover `κ_raw = 1`, it equals
+    `κ_raw`, and it is nonzero when `1 - q` and the weight are not zero divisors; (2) if moreover `κ_raw = 1`, it equals
     the leading Chebyshev coefficient `1`. Unlike `yekutieli_leading_coefficient`,
     item (1) does not assume the normalisation. -/
 -- Ref: [leitner2026] brings-surface/yekutieli-leading-coefficient.md
-theorem yekutieli_leading_coefficient_of_stokes [IsDomain R]
-    (d : YekutieliObstructionData R) (p : ℕ) (hq : d.q ≠ 1)
-    [e : YekutieliStokesExpansion R d p] :
-    (genusCoord d p = d.kappaRaw ∧ genusCoord d p ≠ 0) ∧
+theorem yekutieli_leading_coefficient_of_stokes
+    (d : YekutieliObstructionData R) (p : ℕ) [e : YekutieliStokesExpansion R d p] :
+    (genusCoord d p = d.kappaRaw ∧
+      (1 - (d.q : R) ∈ nonZeroDivisors R → d.weight ∈ nonZeroDivisors R → genusCoord d p ≠ 0)) ∧
     (d.kappaRaw = 1 → genusCoord d p = leadingChebyshev R p ∧ genusCoord d p = 1) := by
   have hκ : genusCoord d p = d.kappaRaw := by
     unfold genusCoord
     rw [e.stokes_expansion, leadingCoeff_C_mul_monicCheb]
-  refine ⟨⟨hκ, hκ ▸ yekutieliObstructionData_kappaRaw_ne_zero d hq⟩, fun h1 => ?_⟩
+  refine ⟨⟨hκ, fun hq hw => hκ ▸ kappaRaw_ne_zero_of_regular d hq hw⟩, fun h1 => ?_⟩
   have : genusCoord d p = 1 := hκ.trans h1
   exact ⟨this.trans (leadingChebyshev_eq_one R p).symm, this⟩
 

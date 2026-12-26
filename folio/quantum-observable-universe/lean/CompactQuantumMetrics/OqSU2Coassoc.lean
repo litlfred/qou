@@ -22,7 +22,7 @@ proof (`QOU/FluidDynamics/q_ns_haar_coproduct_invariance.lean`) needs. Everythin
 
 No empirical value enters any proof.
 
--- Ref: [woronowicz1987]
+-- Ref: [woronowicz1987-twisted-su2]
 -/
 
 namespace QOU.AlgebraicSubstrate.OqSU2

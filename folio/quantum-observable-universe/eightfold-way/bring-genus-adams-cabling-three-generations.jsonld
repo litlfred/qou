@@ -15,7 +15,8 @@
   "title": "Bring genus-$4$ Seifert ceiling, Chebyshev--Adams trace cabling semigroup $V_a \\circ V_b = V_{ab}$, Seifert satellite Alexander factorisation of $T(2, 9)$, and derivation of $N_{\\mathrm{gen}} = 3$ cabling-indecomposable generations",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
-    "papers/quantum-observable-universe/blocks/rem-dictionary-flavor-layer"
+    "papers/quantum-observable-universe/blocks/rem-dictionary-flavor-layer",
+    "papers/quantum-observable-universe/blocks/prop-torus-link-t2n-genus"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-bring-genus-adams-cabling-three-generations"

@@ -9,7 +9,8 @@ Numerically at high precision first (mpmath, 60 dps) to locate a solution; exact
 separate step. Calibrated on 4_1, whose answer is already known exactly.
 """
 import json, sys, re, mpmath as mp, snappy, sympy as sp
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 
 name = sys.argv[1] if len(sys.argv) > 1 else '4_1'
 kcls = int(sys.argv[2]) if len(sys.argv) > 2 else 0

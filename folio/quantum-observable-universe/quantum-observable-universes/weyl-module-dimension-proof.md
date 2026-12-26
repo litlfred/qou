@@ -55,4 +55,14 @@ $$
   K_\lambda = \prod_{i=1}^{N} \frac{\beta_i!}{(N - i)!\, \prod_t h(i, t)}
   = \prod_{i=1}^{N} \prod_{t=1}^{\lambda_i} \frac{N + t - i}{h(i,t)},
 $$
-and $t - i$ is the content of the box in row $i$ and column $t$. $\square$
+and $t - i$ is the content of the box in row $i$ and column $t$.
+
+*Step 7: commutative rings.* Write $[k]_q = q^{k-1} + q^{k-3} + \cdots + q^{1-k}$ and $[-k]_q = -[k]_q$. The hypothesis of (ii) says that $[k]_q$ is a unit for $1 \le |k| \le n$. The matrix units exist over $R$ by [the seminormal splitting](#prop:hecke-semisimple-criterion), and $a(\delta) = q^{\delta}/[\delta]_q$. Step 1 divides by nothing. Step 2 divides only by
+$$
+  q - a(\delta) = \frac{q\,[\delta]_q - q^{\delta}}{[\delta]_q} = \frac{[\delta - 1]_q}{[\delta]_q}
+$$
+for $\delta < 0$. Two contents in a diagram with $n$ boxes differ by at most $n - 1$, so $1 \le |\delta| \le n - 1$ and $|\delta - 1| \le n$, and this is a unit. Hence, over $R$ as well, reading off the values $x_T(w)$ at the pairs of step 3 is an injective map $M_\lambda \to R^{K_\lambda}$ on $M_\lambda = E^\lambda_{bb} V^{\otimes n}$. Take the direct sum of these maps over all $\lambda$, each repeated $f^\lambda$ times:
+$$
+  V^{\otimes n} \cong \bigoplus_\lambda M_\lambda^{f^\lambda} \longrightarrow \bigoplus_\lambda \bigl(R^{K_\lambda}\bigr)^{f^\lambda} .
+$$
+Both sides are free of rank $N^n$, by the count in step 5. The hypotheses pass to the field $R/\mathfrak{m}$ for every maximal ideal $\mathfrak{m}$, and the map reduces to the same map there. It is injective between spaces of equal finite dimension, so it is bijective. A map between free modules of finite rank $N^n$ that is bijective modulo every maximal ideal has a determinant outside every maximal ideal, that is, a unit, and is bijective. So each of its summands $M_\lambda \to R^{K_\lambda}$ is bijective, and $M_\lambda$ is free of rank $K_\lambda$. $\square$

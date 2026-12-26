@@ -15,7 +15,7 @@
   "title": "The two-row Markov parameter is the ribbon twist of the Hecke crossing",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-exclusion-forces-convention-d",
-    "papers/quantum-observable-universe/blocks/conj-vacuum-ring-sqrt-q",
+    "papers/quantum-observable-universe/blocks/thm-vacuum-ring-sqrt-q",
     "papers/quantum-observable-universe/blocks/prop-temperley-lieb-sum-open-xxz-chain"
   ],
   "cites": [

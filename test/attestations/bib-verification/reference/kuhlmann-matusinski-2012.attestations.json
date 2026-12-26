@@ -19,12 +19,11 @@
         },
         "fixes_applied": 0,
         "fix_commit": "(this commit)",
-        "note": "Kuhlmann-Matusinski surreal exp-log equivalence. Fits Surreal Numbers appendix. Cited in calculus-up-to-epsilon.ts (cites array).",
+        "note": "Kuhlmann-Matusinski surreal exp-log equivalence. Fits Surreal Numbers appendix. Cited in calculus-up-to-epsilon.ts (cites array). | UPDATE 2026-12-24: library/arxiv-1203.4538v1/1203.4538v1.pdf is not on main. The file is at litlfred/qou-private@2ee7131ba6d0:library/arxiv-1203.4538v1/1203.4538v1.pdf (SHA-256 5e44909e355c, the hash recorded at the relevance review); its title page matches this reference. The contents were not re-read.",
         "source": {
           "kind": "upload",
-          "file": "library/arxiv-1203.4538v1/1203.4538v1.pdf"
+          "file": "litlfred/qou-private@2ee7131ba6d0:library/arxiv-1203.4538v1/1203.4538v1.pdf"
         },
-        "local_pdf": "library/arxiv-1203.4538v1/1203.4538v1.pdf",
         "relevance": {
           "verdict": "supporting",
           "rationale": "Identity confirmed from the document's own cover (arXiv:1203.4538v1 [math.AC], exponential-logarithmic equivalence classes of surreal numbers, two authors) and matches the seeded key. Single citation site: folio/quantum-observable-universe/appendix-surreals/calculus-up-to-epsilon.ts:19, inside the `cites:` array. NOT load-bearing: the sibling calculus-up-to-epsilon.md never mentions exponential or logarithmic equivalence classes anywhere. Its five numbered sections are the Jackson q-derivative as native d/dx, the Berarducci-Mantova derivation and its right inverse, limits-as-evaluations at omega, formal power series, and the Loeb hyperfinite measure \u2014 the surreal results it actually consumes are Gonshor's exp/log and Berarducci-Mantova's derivation, both of which the prose names explicitly and neither of which is this document. The document's own main result (a recursive and sign-sequence description of the representatives of minimal length of the exponential equivalence classes) has no consumer in the block. Verdict supporting rather than tangential: it is genuinely part of the surreal exp/log literature the appendix sits in, and per the AGENTS.md surreal-narrowing ledger this whole area is Language-tier, so a background cite is appropriate \u2014 it is simply not doing work.",

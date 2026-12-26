@@ -11,7 +11,7 @@ Over any ordered field `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` (`0` 
 * `le_qint`, `qint_ne_zero`: Chebyshev numbers satisfy `k ≤ [k]`, so `[k] ≠ 0` for every `k ≥ 1`.
 * `nondegenerate_jones`: every Markov trace `T : MarkovTower δ δ⁻¹` has a nondegenerate trace
   form at every level (`TemperleyLiebMarkov.nondegenerate_iff`).
-* `spinRepQ_injective`: the `U_q(sl₂)` spin-chain representation `spinRepQ q hq.ne' hδ n` of
+* `spinRepQ_injective`: the `U_q(sl₂)` spin-chain representation `spinRepQ (mul_inv_cancel₀ hq.ne') hδ n` of
   `TL_{n+1}(δ)` on `(K²)^{⊗(n+1)}` is **injective** over every ordered field `K`.
 
 The real spectral measure and Berry–Esseen corollaries (`exists_ann_TLFin`,
@@ -35,7 +35,8 @@ protected theorem two_le_delta {q δ : K} (hq : 0 < q) (hδ : δ = q + q⁻¹) :
   have hmul : 2 * q ≤ q ^ 2 + 1 := by linarith
   have hdiv : 2 ≤ (q ^ 2 + 1) / q := (le_div_iff₀ hq).mpr hmul
   have heq : (q ^ 2 + 1) / q = q + q⁻¹ := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q) * (mul_inv_cancel₀ hq.ne')
   rwa [hδ, ← heq]
 
 protected theorem delta_ne_zero {q δ : K} (hq : 0 < q) (hδ : δ = q + q⁻¹) : δ ≠ 0 := by
@@ -76,10 +77,11 @@ theorem nondegenerate_jones {q : K} (hq : 0 < q) {δ : K} (hδ : δ = q + q⁻¹
 /-- **The `U_q(sl₂)` spin-chain representation `spinRepQ` of `TL_{n+1}(δ)` is faithful**
 over any ordered field `K` at `q > 0`, `δ = q + q⁻¹`. -/
 theorem spinRepQ_injective {q : K} (hq : 0 < q) {δ : K} (hδ : δ = q + q⁻¹) (n : ℕ) :
-    Function.Injective (spinRepQ q hq.ne' hδ n) := by
+    Function.Injective (spinRepQ (mul_inv_cancel₀ hq.ne') hδ n) := by
   rw [injective_iff_map_eq_zero]
   intro x hx
-  set T := spinMarkovTower q hq.ne' hδ (QCltMarkovJonesFaithful.delta_ne_zero hq hδ)
+  set T := spinMarkovTower (mul_inv_cancel₀ hq.ne') hδ
+    (mul_inv_cancel₀ (QCltMarkovJonesFaithful.delta_ne_zero hq hδ))
   refine nondegenerate_jones hq hδ T n x fun y => ?_
   simp only [T, spinMarkovTower, LinearMap.smul_apply, LinearMap.comp_apply,
     AlgHom.toLinearMap_apply, map_mul, hx, zero_mul, map_zero, smul_zero]

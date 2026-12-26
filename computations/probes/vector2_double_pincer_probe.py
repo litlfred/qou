@@ -279,7 +279,10 @@ def main() -> int:
                "S-matrix 1/√5 normalization (same algebraic number, NOT an object-"
                "level identity — anti-numerology gate).",
     )
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "algebraic double-pincer structural probe; no q0 parameter dependence",
+    })
     print("\nwitness saved; all assertions passed.")
     return 0
 

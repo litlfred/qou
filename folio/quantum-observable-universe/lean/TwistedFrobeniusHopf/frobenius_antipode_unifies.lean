@@ -115,21 +115,19 @@ theorem KLBarInvolution.sym_fixed {R : Type*} [CommRing R] {H : Type*} [Ring H] 
   rw [map_add, B.barH_invol, add_comm]
 
 /-- **Convention-D Markov trace under crossing inversion (`σᵢ⁻¹ = σᵢ - h`):**
-    `tr_{M,q}(σᵢ⁻¹) = z_D(q) - (q - q⁻¹) = z_D(q⁻¹) = q⁻⁴ z_D(q)`, NOT `z_D(q)`. -/
-theorem markovZ_inv_crossing_eq_bar {K : Type*} [Field K] (q : K)
-    (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) = (q⁻¹) ^ 3 / ((q⁻¹) ^ 2 + 1) ∧
-      q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) = (q⁻¹) ^ 4 * (q ^ 3 / (q ^ 2 + 1)) := by
-  have h1q2 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hqi2 : (q⁻¹) ^ 2 + 1 ≠ 0 := by
-    intro h0
-    apply hq2
-    have hmul : q ^ 2 * ((q⁻¹) ^ 2 + 1) = 0 := by rw [h0, mul_zero]
-    have hexp : q ^ 2 * ((q⁻¹) ^ 2 + 1) = 1 + q ^ 2 := by field_simp
-    rw [hexp, add_comm] at hmul
-    exact hmul
+    `tr_{M,q}(σᵢ⁻¹) = z_D(q) - (q - q⁻¹) = z_D(q⁻¹) = q⁻⁴ z_D(q)`, NOT `z_D(q)`.
+    Here `z = z_D(q)` and `z' = z_D(q⁻¹)` are given by `(q²+1)·z = q³` and `(q⁻²+1)·z' = q⁻³`. -/
+theorem markovZ_inv_crossing_eq_bar {R : Type*} [CommRing R] (q : Rˣ) {z z' : R}
+    (hq2 : (q : R) ^ 2 + 1 ∈ nonZeroDivisors R)
+    (hz : ((q : R) ^ 2 + 1) * z = q ^ 3) (hz' : ((↑q⁻¹ : R) ^ 2 + 1) * z' = (↑q⁻¹ : R) ^ 3) :
+    z - ((q : R) - ↑q⁻¹) = z' ∧ z - ((q : R) - ↑q⁻¹) = (↑q⁻¹ : R) ^ 4 * z := by
+  have h := q.mul_inv
   constructor
-  · field_simp; ring
-  · field_simp; ring
+  · rw [← sub_eq_zero, ← mul_left_mem_nonZeroDivisors_eq_zero_iff hq2]
+    linear_combination hz - (q : R) ^ 2 * hz'
+      + ((q : R) * ↑q⁻¹ + 1) * z' * h - (↑q⁻¹ : R) * ((q : R) * ↑q⁻¹ + 1) * h + q * h
+  · rw [← sub_eq_zero, ← mul_left_mem_nonZeroDivisors_eq_zero_iff hq2]
+    linear_combination (1 - (↑q⁻¹ : R) ^ 4) * hz + q * h
+      - (↑q⁻¹ : R) * (((q : R) * ↑q⁻¹) ^ 2 + q * ↑q⁻¹ + 1) * h
 
 end QOU.BraidKnot

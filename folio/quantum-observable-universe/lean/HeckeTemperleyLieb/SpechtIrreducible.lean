@@ -1168,7 +1168,8 @@ theorem specht_form_nondegenerate {k : Type} [Field k] [CharZero k] (μ : YoungD
     rw [hgram]
     exact RankMinor.det_gram_map_ne_zero_of_linearIndependent' (k := k) Mz hrows
   -- 5. invertible Gram ⇒ the radical is trivial
-  exact GramNondegenerate.inf_orthogonalBilin_eq_bot _ _ _ hspan hdet
+  exact GramNondegenerate.inf_orthogonalBilin_eq_bot _ _ _ hspan
+    (mem_nonZeroDivisors_of_ne_zero hdet)
 
 /-! ### 4.4-bis. The orthogonal decomposition `M^μ = S^μ ⊕ (S^μ)ᗮ`
 

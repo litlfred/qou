@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Ring.Basic
 
 /-!
 # QOU.Shared.WedderburnBlockDecomposition — shared context for Wedderburn-block claims
@@ -15,18 +15,18 @@ Per `local/lean-substantive-pass`, ~15 blocks share this shape
 isotypic projection content).
 
 **Base ring (§7c).** The Wedderburn-block data are rational functions
-of `q` over the coefficient field (`ℚ(q)`, generically): the `q`-deformed
+of `q` over the coefficient ring (`ℤ[q]`, generically): the `q`-deformed
 dimension `dim_q(λ)`, the classical Plancherel weight `w_λ = d_λ²/n!`,
 and the `q`-deformed weight `w̃_λ = dim_q(λ)²/[n]_q!` are all algebraic.
-The context is therefore parameterised over a **generic field**
-`(R : Type*) [Field R]` rather than specialised to `ℝ`; the
+The context is therefore parameterised over a **generic commutative ring**
+`(R : Type*) [CommRing R]` rather than specialised to `ℝ`; the
 substrate→archimedean evaluation at `q₀ ∈ ℝ` happens at the
 instantiation site `(R := ℝ)`, never in this shared shape.
 
 **Usage**:
 
 ```lean
-class MyWedderburnClaim (R : Type*) [Field R]
+class MyWedderburnClaim (R : Type*) [CommRing R]
     extends QOU.Shared.WedderburnBlockDecompositionContext R where
   claim_partition_specific :
     w_tilde my_partition = 3 / 14
@@ -39,8 +39,8 @@ namespace QOU.Shared
 
 /-- Shared context for any block whose claim involves Wedderburn-
     block decomposition of a semisimple algebra `A`, over a generic
-    coefficient field `R` (§7c). -/
-class WedderburnBlockDecompositionContext (R : Type*) [Field R] where
+    coefficient ring `R` (§7c). -/
+class WedderburnBlockDecompositionContext (R : Type*) [CommRing R] where
   /-- The strand count `n`. -/
   n : ℕ
   /-- Partition / Young-diagram indexing for irreps. -/

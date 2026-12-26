@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-16T06:09:55.081668+00:00",
-  "commitSha": "b7f304f42ac6a9d506bcbc5b7d92ea5fa1fec7ab",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T17:08:24.574774+00:00",
+  "commitSha": "81aeb8821efaf47d7fa3f77e96becdd17887276a",
   "assertions": [
     {
       "name": "every_production_letter_template_has_e_in_unit_interval",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 37,
   "computation": "relative-reeb-datum-trace-angle",
   "scriptFile": "relative_reeb_datum_trace_angle_probe.py",
-  "scriptHash": "12df6cb08860",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "fac071e2376c",
+  "scriptCommitSha": "81aeb8821efaf47d7fa3f77e96becdd17887276a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -67,10 +67,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -79,6 +82,7 @@
     "reproduce": "python3 -u computations/probes/relative_reeb_datum_trace_angle_probe.py"
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0_anchor_reason": "committed proton-pinned witnesses only; q0 enters through the committed string",
   "description": "PROBE (beans qou-jfx8, qou-1x56): candidate relative-Reeb data on committed words. Every production letter is (1−e)σ + eσ⁻¹ with e ∈ [0,1] (pp 0, pn ½−δ/4, nn 1; uu 0, ud ½, dd 1); the trace-level candidate θ = arccos(tr(atom)/tr(free)) is defined for D/T/3He/4He because the bond product lies in (0,1); the block-level ratio candidate is not uniformly definable. Nothing selected; the class leaves lightCone as data.",
   "weight_family": "markov_y_lambda_convention_D",
@@ -114,15 +118,15 @@
   "per_nucleus": {
     "d": {
       "chi_witness": {
-        "computedAt": "2026-09-07T11:36:23.937707+00:00",
-        "commitSha": "6e9557d5cebd"
+        "computedAt": "2026-11-21T12:55:43.751315+00:00",
+        "commitSha": "2cf8025d65f4"
       },
       "bond_chain_kinds": [
         "pn"
       ],
-      "tr_light_cone_ratio": "0.50822978937673896257799579765589360389830839091657",
+      "tr_light_cone_ratio": "0.50822978937673896257799579765589360389830839091656",
       "bond_product": "0.50822978937673896257799579765589360389830839091657",
-      "abs_dev": "2.7965e-51",
+      "abs_dev": "3.9774e-51",
       "theta_trace_rad": "1.037668251064572343456012390003125876045",
       "theta_trace_deg": "59.4540113207214862765466377497",
       "two_row_blocks": [
@@ -149,16 +153,16 @@
     },
     "t": {
       "chi_witness": {
-        "computedAt": "2026-09-07T11:38:54.012979+00:00",
-        "commitSha": "6e9557d5cebd"
+        "computedAt": "2026-11-21T12:55:45.043868+00:00",
+        "commitSha": "2cf8025d65f4"
       },
       "bond_chain_kinds": [
         "pn",
         "nn"
       ],
-      "tr_light_cone_ratio": "0.20513564044864976892685000166038351176091031419586",
+      "tr_light_cone_ratio": "0.20513564044864976892685000166038351176091031419587",
       "bond_product": "0.20513564044864976892685000166038351176091031419587",
-      "abs_dev": "8.8347e-51",
+      "abs_dev": "1.7588e-51",
       "theta_trace_rad": "1.364194033829283787317479105770111961929",
       "theta_trace_deg": "78.1625605753450086098355068865",
       "two_row_blocks": [
@@ -188,16 +192,16 @@
     },
     "3he": {
       "chi_witness": {
-        "computedAt": "2026-09-07T11:38:55.460990+00:00",
-        "commitSha": "6e9557d5cebd"
+        "computedAt": "2026-11-21T12:55:46.252103+00:00",
+        "commitSha": "2cf8025d65f4"
       },
       "bond_chain_kinds": [
         "pp",
         "pn"
       ],
-      "tr_light_cone_ratio": "0.31138631207259565241288839663309982228956162859607",
+      "tr_light_cone_ratio": "0.31138631207259565241288839663309982228956162859606",
       "bond_product": "0.31138631207259565241288839663309982228956162859607",
-      "abs_dev": "5.2255e-51",
+      "abs_dev": "1.1197e-50",
       "theta_trace_rad": "1.254144801703720657208937843065074301895",
       "theta_trace_deg": "71.8572040358947278268948549172",
       "two_row_blocks": [
@@ -227,8 +231,8 @@
     },
     "4he": {
       "chi_witness": {
-        "computedAt": "2026-09-07T13:10:05.078278+00:00",
-        "commitSha": "a4fcf64a10d5"
+        "computedAt": "2026-11-21T13:43:19.263772+00:00",
+        "commitSha": "dc60cf674c89"
       },
       "bond_chain_kinds": [
         "pp",
@@ -237,7 +241,7 @@
       ],
       "tr_light_cone_ratio": "0.12568415289526626941387850586668409901893672284695",
       "bond_product": "0.12568415289526626941387850586668409901893672284696",
-      "abs_dev": "6.4837e-51",
+      "abs_dev": "9.9177e-51",
       "theta_trace_rad": "1.444778904313502425749141434904862475099",
       "theta_trace_deg": "82.7797335466990950806960264395",
       "two_row_blocks": [

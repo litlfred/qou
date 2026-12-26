@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:wenzl-bridge-jimbo-model",
-  title: "The Wenzl bridge for the Jimbo model $V = K^d$: the Markov trace is unique and equals the Wenzl trace",
+  title: "The Wenzl bridge for the Jimbo model $V = R^d$: the Markov trace is unique and equals the Wenzl trace",
   lean: {
     ref: "qou:QOU.MassTheory.WenzlBridgeJimboModel.wenzl_bridge_jimbo_model",
   },
@@ -10,6 +10,7 @@ export default proposition({
   cites: ["jimbo1986", "wenzl1988"],
   tags: ["wenzl-bridge", "markov-trace", "uniqueness", "schur-weyl-duality", "jimbo-r-matrix"],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Restated over a commutative ring (bean qou-aq30). Existence and uniqueness ask only that $q$ and $[d]_{q^2}$ are units, so roots of unity are allowed there; the Wenzl weights need every $1 - q^m$ to be a unit." },
     {
       kind: "note",
       date: "2026-12-19",

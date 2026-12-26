@@ -32,10 +32,12 @@ namespace Sec
 
 open Set Finset
 
-variable {m : ℕ} {A B : Fin (m + 1) → ℝ × ℝ}
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
+variable {m : ℕ} {A B : Fin (m + 1) → 𝕜 × 𝕜}
 
 /-- A half-plane with renamed strands. -/
-def rl (τ : Equiv.Perm (Fin (m + 1))) (A : Fin (m + 1) → ℝ × ℝ) : Fin (m + 1) → ℝ × ℝ :=
+def rl (τ : Equiv.Perm (Fin (m + 1))) (A : Fin (m + 1) → 𝕜 × 𝕜) : Fin (m + 1) → 𝕜 × 𝕜 :=
   fun q => A (τ q)
 
 /-- A renamed pair. -/
@@ -43,14 +45,14 @@ def rp (τ : Equiv.Perm (Fin (m + 1))) (x : Pr m) : Pr m := (τ x.1, τ x.2)
 
 variable (τ : Equiv.Perm (Fin (m + 1)))
 
-lemma rl_symm (B : Fin (m + 1) → ℝ × ℝ) : rl τ.symm (rl τ B) = B := by
+lemma rl_symm (B : Fin (m + 1) → 𝕜 × 𝕜) : rl τ.symm (rl τ B) = B := by
   funext q; simp [rl]
 
 lemma rp_rp_symm (x : Pr m) : rp τ (rp τ.symm x) = x := by simp [rp]
 
 lemma rp_symm_rp (x : Pr m) : rp τ.symm (rp τ x) = x := by simp [rp]
 
-lemma rk_rl (t : ℝ) (q : Fin (m + 1)) : rk (rl τ A) (rl τ B) t q = rk A B t (τ q) := by
+lemma rk_rl (t : 𝕜) (q : Fin (m + 1)) : rk (rl τ A) (rl τ B) t q = rk A B t (τ q) := by
   unfold rk
   rw [← Finset.card_map τ.toEmbedding]
   congr 1

@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.BraidsAndKnots.GenBraid.Linear
+import QOU.BraidsAndKnots.GenBraid.StrandEquiv
 import BraidKnotOctonion.BraidClosure
 
 set_option autoImplicit false
@@ -140,20 +140,16 @@ lemma slabBraid_distinct (B : GenBraid n K) (a L : ℕ) (hL : a + L ≤ K)
     (hB : B.Distinct) (hS : SlabDistinct L S) : (B.slabBraid a L hL S h0 hl hf).Distinct :=
   (distinct_iff _).2 (slabPos_distinct B a L hL S h0 hl hB hS)
 
-/-- **Two slab replacements joined by slabs whose strands never meet have Δ-equivalent
-closures.** -/
-theorem deltaEquiv_slab (B : GenBraid n K) (hB : B.Distinct) (a L : ℕ) (hL : a + L ≤ K)
+/-- The strands never meet on the way between two slab replacements. -/
+lemma slab_linear (B : GenBraid n K) (hB : B.Distinct) (a L : ℕ) (hL : a + L ≤ K)
     (S S' : Fin n → ℕ → ℝ × ℝ) (h0 : ∀ p, S p 0 = B.pos p ⟨a, by omega⟩)
     (hl : ∀ p, S p L = B.pos p ⟨a + L, by omega⟩) (hf : ∀ p k, k ≤ L → (S p k).1 ≤ -1)
     (h0' : ∀ p, S' p 0 = B.pos p ⟨a, by omega⟩)
     (hl' : ∀ p, S' p L = B.pos p ⟨a + L, by omega⟩) (hf' : ∀ p k, k ≤ L → (S' p k).1 ≤ -1)
     (hS : ∀ s ∈ Icc (0 : ℝ) 1, SlabDistinct L fun p k => (1 - s) • S p k + s • S' p k)
-    (h₀ : (B.slabBraid a L hL S h0 hl hf).Distinct)
-    (h₁ : (B.slabBraid a L hL S' h0' hl' hf').Distinct) :
-    DeltaEquiv ((B.slabBraid a L hL S h0 hl hf).genClosure h₀)
-      ((B.slabBraid a L hL S' h0' hl' hf').genClosure h₁) := by
-  refine deltaEquiv_of_linear (B.slabBraid a L hL S h0 hl hf) (B.slabBraid a L hL S' h0' hl' hf')
-    rfl (fun s hs => ?_) h₀ h₁
+    {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
+    DistinctPos fun p i => (1 - s) • (B.slabBraid a L hL S h0 hl hf).pos p i +
+      s • (B.slabBraid a L hL S' h0' hl' hf').pos p i := by
   have e : (fun p i => (1 - s) • (B.slabBraid a L hL S h0 hl hf).pos p i +
       s • (B.slabBraid a L hL S' h0' hl' hf').pos p i) =
       slabPos B a L (fun p k => (1 - s) • S p k + s • S' p k) := by
@@ -166,6 +162,38 @@ theorem deltaEquiv_slab (B : GenBraid n K) (hB : B.Distinct) (a L : ℕ) (hL : a
   refine slabPos_distinct B a L hL _ (fun p => ?_) (fun p => ?_) hB (hS s hs)
   · rw [h0, h0', ← add_smul]; simp
   · rw [hl, hl', ← add_smul]; simp
+
+/-- **Two slab replacements joined by slabs whose strands never meet have Δ-equivalent
+closures.** -/
+theorem deltaEquiv_slab (B : GenBraid n K) (hB : B.Distinct) (a L : ℕ) (hL : a + L ≤ K)
+    (S S' : Fin n → ℕ → ℝ × ℝ) (h0 : ∀ p, S p 0 = B.pos p ⟨a, by omega⟩)
+    (hl : ∀ p, S p L = B.pos p ⟨a + L, by omega⟩) (hf : ∀ p k, k ≤ L → (S p k).1 ≤ -1)
+    (h0' : ∀ p, S' p 0 = B.pos p ⟨a, by omega⟩)
+    (hl' : ∀ p, S' p L = B.pos p ⟨a + L, by omega⟩) (hf' : ∀ p k, k ≤ L → (S' p k).1 ≤ -1)
+    (hS : ∀ s ∈ Icc (0 : ℝ) 1, SlabDistinct L fun p k => (1 - s) • S p k + s • S' p k)
+    (h₀ : (B.slabBraid a L hL S h0 hl hf).Distinct)
+    (h₁ : (B.slabBraid a L hL S' h0' hl' hf').Distinct) :
+    DeltaEquiv ((B.slabBraid a L hL S h0 hl hf).genClosure h₀)
+      ((B.slabBraid a L hL S' h0' hl' hf').genClosure h₁) :=
+  deltaEquiv_of_linear (B.slabBraid a L hL S h0 hl hf)
+    (B.slabBraid a L hL S' h0' hl' hf') rfl
+    (fun _ hs => slab_linear B hB a L hL S S' h0 hl hf h0' hl' hf' hS hs) h₀ h₁
+
+/-- **Two slab replacements joined by slabs whose strands never meet: the closing arcs stay as
+they are.** -/
+theorem strandEquiv_slab (hK : 0 < K) (B : GenBraid n K) (hB : B.Distinct) (a L : ℕ)
+    (hL : a + L ≤ K)
+    (S S' : Fin n → ℕ → ℝ × ℝ) (h0 : ∀ p, S p 0 = B.pos p ⟨a, by omega⟩)
+    (hl : ∀ p, S p L = B.pos p ⟨a + L, by omega⟩) (hf : ∀ p k, k ≤ L → (S p k).1 ≤ -1)
+    (h0' : ∀ p, S' p 0 = B.pos p ⟨a, by omega⟩)
+    (hl' : ∀ p, S' p L = B.pos p ⟨a + L, by omega⟩) (hf' : ∀ p k, k ≤ L → (S' p k).1 ≤ -1)
+    (hS : ∀ s ∈ Icc (0 : ℝ) 1, SlabDistinct L fun p k => (1 - s) • S p k + s • S' p k)
+    (h₀ : (B.slabBraid a L hL S h0 hl hf).Distinct)
+    (h₁ : (B.slabBraid a L hL S' h0' hl' hf').Distinct) :
+    StrandEquiv h₀ h₁ :=
+  strandEquiv_of_linear hK (B.slabBraid a L hL S h0 hl hf)
+    (B.slabBraid a L hL S' h0' hl' hf') rfl
+    (fun _ hs => slab_linear B hB a L hL S S' h0 hl hf h0' hl' hf' hS hs) h₀ h₁
 
 /-! ## Pairs of strands -/
 

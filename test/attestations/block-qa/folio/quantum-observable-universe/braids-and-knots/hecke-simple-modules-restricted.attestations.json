@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/hecke-simple-modules-restricted",
+    "path": "folio/quantum-observable-universe/braids-and-knots/hecke-simple-modules-restricted"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "659be9cfa0a0",
+          "ts": "519d472447bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T12:04:31.000Z",
+        "reviewed_sha": "f1dc54db75f141409bce929e801483caba71091f",
+        "evidence": "Read statement, narrative proof and BraidKnotOctonion/MurphyRestricted.lean, MurphySimpleAnyRing.lean, MurphyWordVector.lean and HeckeTemperleyLieb/RowWords*.lean side by side.",
+        "notes": "Reviewed by the agent that wrote the block. Item 1 is gram_eq_zero, item 2 exists_isUnit_gram, item 3 simple_classification, item 4 simple_classification_anyRing; the remark on e is restricted_iff. n in the text is n+1 in Lean. The proof paragraphs follow RowWords.rep, rep_xComp_single, rep_idealAbove, gw_mul_kappa, pair_eq_zero (headPair_eq), gather_eval, isUnit_value, scalarAnn_isMaximal. Satisfiable: R = C, q = -1, n = 4, partition (2,1,1)."
+      }
+    ]
+  }
+}

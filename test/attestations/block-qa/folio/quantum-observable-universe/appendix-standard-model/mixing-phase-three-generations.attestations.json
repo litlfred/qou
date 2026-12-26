@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/mixing-phase-three-generations",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/mixing-phase-three-generations"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "437d265d4073",
+          "ts": "acfb10d17811",
+          "lean": "398891d6a3b1",
+          "lean_statement": "723908573324"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "48e0055064117b37c45edaa6994acab9df7d973a",
+        "evidence": "Independent reading (project file lane2-reading-2026-12-23/mixing-phase/review.md): the three items match the three conjuncts of mixing_phase_three_generations; quartet V i j k l is Q_{ik;jl}; the proof follows quartet_rephase, quartet_selfAdjoint_of_card_le_two, exists_not_rephasable and exists_rephasing."
+      }
+    ]
+  }
+}

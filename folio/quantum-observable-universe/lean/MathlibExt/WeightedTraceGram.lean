@@ -65,7 +65,7 @@ open LinearMap Matrix BigOperators
 
 section Weighted
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
 
@@ -186,7 +186,7 @@ Schur element is nonzero* — [geckpfeiffer2000] Thm 7.2.6.
 
 **It is not yet an instance of that class**, and must not be made one: see the module
 docstring for the two algebra-specific facts still missing. -/
-theorem weightedGram_det_ne_zero_iff (c : ι → K) [∀ i, Nonempty (J i)] :
+theorem weightedGram_det_ne_zero_iff [IsDomain K] (c : ι → K) [∀ i, Nonempty (J i)] :
     (weightedGram (J := J) c).det ≠ 0 ↔ ∀ i, c i ≠ 0 := by
   rw [weightedGram_det (J := J), Finset.prod_ne_zero_iff]
   simp only [Finset.mem_univ, forall_const]
@@ -204,7 +204,6 @@ theorem weightedGram_det_ne_zero_iff (c : ι → K) [∀ i, Nonempty (J i)] :
 So `MathlibExt.regTraceGram_pi_matrix_det` is the weight-`d` specialisation of
 `weightedGram_det`, not an independent result. -/
 theorem weightedTrace_card_eq_regTraceForm
-    [∀ i, FiniteDimensional K (Matrix (J i) (J i) K)]
     (x : ∀ i, Matrix (J i) (J i) K) :
     weightedTrace (fun i => (Fintype.card (J i) : K)) x
       = regTraceForm K (∀ i, Matrix (J i) (J i) K) x 1 := by

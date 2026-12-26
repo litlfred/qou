@@ -163,7 +163,10 @@ def main() -> int:
     wb.add_assertion("c2_entropy_blocked",
                      computed="1" if entropy_blocked else "0", expected="1", tolerance="0.5",
                      source="c2 known to ~1 sig fig (residual pin+sigma limited) => PSLQ hopeless")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates two-loop alpha_EM structure at canonical proton anchor q_at(85)",
+    })
 
     print(f"\n  RESULT: resummation ruled out; c₂ entropy-blocked ⇒ structural EmFermionLoop needed")
     return 0

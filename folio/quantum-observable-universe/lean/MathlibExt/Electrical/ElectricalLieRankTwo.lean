@@ -2,6 +2,7 @@ import MathlibExt.Electrical.ElectricalLieCartan
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.LinearAlgebra.StdBasis
+import Mathlib.RingTheory.Ideal.Quotient.Basic
 import Mathlib.RingTheory.FiniteType
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
@@ -10,8 +11,8 @@ import Mathlib.Tactic.LinearCombination
 # Electrical Lie algebras of types `B₂` and `G₂` (Lam–Pylyavskyy, Lemmas 5.4 and 5.5)
 
 * Type `B₂`: the electrical Lie algebra is free of rank `4` over every commutative ring
-  (`ElectricalB2.basis`), and it is isomorphic to `gl₂` when `2` is invertible
-  (`ElectricalB2.equivGl2`).
+  (`ElectricalB2.basis`), and it is isomorphic to `gl₂` exactly when `2` is invertible
+  (`ElectricalB2.lemma_5_4`, `ElectricalB2.nonempty_equiv_gl2_iff`).
 * Type `G₂`: the electrical Lie algebra is free of rank `6` over every commutative ring in which `2`
   is invertible (`ElectricalG2.basis`).
 
@@ -239,8 +240,7 @@ theorem modelToEnd_bijective (hu : IsUnit (2 : R)) :
     · linear_combination (f (0, 1)).2 * p.2 * hc
 
 /-- **Lam–Pylyavskyy, Lemma 5.4.** The electrical Lie algebra of type `B₂` is isomorphic to `gl₂`,
-over any commutative ring in which `2` is invertible.
-Ref: [lam-pylyavskyy2015] Lemma 5.4. Cited result: arxiv-1103.3475v3#lemma:5.4 -/
+over any commutative ring in which `2` is invertible (`lemma_5_4` states it as a theorem). -/
 def equivGl2 (hu : IsUnit (2 : R)) : ElectricalB2 R ≃ₗ⁅R⁆ Module.End R (R × R) :=
   (equivModel R).trans (LieEquiv.ofBijective modelToEnd (modelToEnd_bijective hu))
 
@@ -252,6 +252,77 @@ theorem equivGl2_gen (hu : IsUnit (2 : R)) (p : R × R) :
     fun i => congrArg modelToEnd (ElectricalLieCartan.lift_gen (ModelB2.isElectricalCartan_gen R) i)
   rw [h, h, modelToEnd_apply, modelToEnd_apply]
   constructor <;> simp [ModelB2.gen, ModelB2.basis_apply]
+
+/-- **Lam–Pylyavskyy, Lemma 5.4.** The electrical Lie algebra of type `B₂` is isomorphic to `gl₂`,
+over any commutative ring in which `2` is invertible (the paper has the real numbers), by an
+isomorphism that takes the two generators to the operators `(p, q) ↦ (p + q, q)` and
+`(p, q) ↦ (0, p)` of the paper.
+Ref: [lam-pylyavskyy2015] Lemma 5.4. Cited result: arxiv-1103.3475v3#lemma:5.4 -/
+theorem lemma_5_4 (hu : IsUnit (2 : R)) :
+    ∃ e : ElectricalB2 R ≃ₗ⁅R⁆ Module.End R (R × R), ∀ p : R × R,
+      e (ElectricalLieCartan.gen R cartanB2 0) p = (p.1 + p.2, p.2) ∧
+        e (ElectricalLieCartan.gen R cartanB2 1) p = (0, p.1) :=
+  ⟨equivGl2 hu, equivGl2_gen hu⟩
+
+/-- A homomorphism from `gl₂` to a commutative algebra, with the zero bracket, is a multiple of the
+trace: it is `φ(E₁₁)` times the trace. -/
+theorem gl2_hom_apply {S : Type*} [CommRing S] [Algebra R S] (φ : Module.End R (R × R) →ₗ⁅R⁆ S)
+    (T : Module.End R (R × R)) :
+    φ T = ((T (1, 0)).1 + (T (0, 1)).2) •
+      φ ((LinearMap.inl R R R).comp (LinearMap.fst R R R)) := by
+  have hz : ∀ A B, φ ⁅A, B⁆ = 0 := fun A B => by
+    rw [LieHom.map_lie, Ring.lie_def, mul_comm, sub_self]
+  have h12 := hz ((LinearMap.inl R R R).comp (LinearMap.fst R R R))
+    ((LinearMap.inl R R R).comp (LinearMap.snd R R R))
+  have h21 := hz ((LinearMap.inr R R R).comp (LinearMap.fst R R R))
+    ((LinearMap.inl R R R).comp (LinearMap.fst R R R))
+  have h22 := hz ((LinearMap.inr R R R).comp (LinearMap.fst R R R))
+    ((LinearMap.inl R R R).comp (LinearMap.snd R R R))
+  have hT : T = ((T (1, 0)).1 + (T (0, 1)).2) • (LinearMap.inl R R R).comp (LinearMap.fst R R R)
+      + (T (0, 1)).1 • ⁅(LinearMap.inl R R R).comp (LinearMap.fst R R R),
+          (LinearMap.inl R R R).comp (LinearMap.snd R R R)⁆
+      + (T (1, 0)).2 • ⁅(LinearMap.inr R R R).comp (LinearMap.fst R R R),
+          (LinearMap.inl R R R).comp (LinearMap.fst R R R)⁆
+      + (T (0, 1)).2 • ⁅(LinearMap.inr R R R).comp (LinearMap.fst R R R),
+          (LinearMap.inl R R R).comp (LinearMap.snd R R R)⁆ := by
+    ext <;> simp [Ring.lie_def]
+  conv_lhs => rw [hT]
+  rw [LieHom.map_add, LieHom.map_add, LieHom.map_add, LieHom.map_smul, LieHom.map_smul,
+    LieHom.map_smul, LieHom.map_smul, h12, h21, h22]
+  simp
+
+/-- Lemma 5.4 needs `2` to be invertible: the electrical Lie algebra of type `B₂` over a commutative
+ring `R` is isomorphic to `gl₂(R)` exactly when `2` is invertible in `R`. If `2` is not invertible,
+the relations have no linear part over `S = R/2R`, so the generators can go to any two elements of
+`S` with the zero bracket, while a homomorphism from `gl₂` to `S` is a multiple of the trace. -/
+theorem nonempty_equiv_gl2_iff :
+    Nonempty (ElectricalB2 R ≃ₗ⁅R⁆ Module.End R (R × R)) ↔ IsUnit (2 : R) := by
+  refine ⟨fun ⟨e⟩ => ?_, fun hu => ⟨equivGl2 hu⟩⟩
+  by_contra hu
+  let S := R ⧸ Ideal.span {(2 : R)}
+  have hS : Nontrivial S := Ideal.Quotient.nontrivial
+    fun h => hu (Ideal.span_singleton_eq_top.mp h)
+  have h2 : (2 : S) = 0 :=
+    (Ideal.Quotient.eq_zero_iff_mem (a := (2 : R))).mpr (Ideal.mem_span_singleton_self 2)
+  have hx : ∀ x : Fin 2 → S, IsElectricalCartan cartanB2 x := fun x => by
+    rw [isElectricalCartan_cartanB2]
+    simp [Ring.lie_def, mul_comm, h2]
+  let φ : (Fin 2 → S) → Module.End R (R × R) →ₗ⁅R⁆ S := fun x =>
+    (ElectricalLieCartan.lift (R := R) (hx x)).comp e.symm.toLieHom
+  have hφ : ∀ x i, φ x (e (ElectricalLieCartan.gen R cartanB2 i)) = x i := fun x i => by
+    simp [φ]
+  let t : Fin 2 → R := fun i => ((e (ElectricalLieCartan.gen R cartanB2 i) (1, 0)).1
+    + (e (ElectricalLieCartan.gen R cartanB2 i) (0, 1)).2)
+  have key : ∀ x i, x i = t i • φ x ((LinearMap.inl R R R).comp (LinearMap.fst R R R)) :=
+    fun x i => (hφ x i).symm.trans (gl2_hom_apply _ _)
+  obtain ⟨c, hc⟩ : ∃ c : (Fin 2 → S) → S, ∀ x i, x i = algebraMap R S (t i) * c x :=
+    ⟨_, fun x i => (key x i).trans (Algebra.smul_def _ _)⟩
+  have a0 : (1 : S) = _ := hc ![1, 0] 0
+  have a1 : (0 : S) = _ := hc ![1, 0] 1
+  have b1 : (1 : S) = _ := hc ![0, 1] 1
+  refine one_ne_zero (α := S) ?_
+  linear_combination a0 + algebraMap R S (t 0) * c ![1, 0] * b1
+    - algebraMap R S (t 0) * c ![0, 1] * a1
 
 end ElectricalB2
 

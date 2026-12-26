@@ -37,32 +37,34 @@ namespace QOU.MathlibExt.PL
 
 namespace AngRead
 
-variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → ℝ × ℝ}
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
+variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → 𝕜 × 𝕜}
 
 /-- The place of sector `i` where the `Y` of strands `p` and `q` are equal. -/
-noncomputable def meet (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → ℝ × ℝ)
-    (i : ℕ) (p q : Fin (m + 1)) : ℝ :=
+noncomputable def meet (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜)
+    (i : ℕ) (p q : Fin (m + 1)) : 𝕜 :=
   ((D p i).1 - (D q i).1) /
     (((D p i).1 - (D q i).1) - ((angDataNext M σ D p i).1 - (angDataNext M σ D q i).1))
 
 /-- The number of strands inside strand `p` at the place `t` of sector `i`. -/
-noncomputable def rankAt (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → ℝ × ℝ)
-    (i : ℕ) (t : ℝ) (p : Fin (m + 1)) : ℕ :=
+noncomputable def rankAt (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜)
+    (i : ℕ) (t : 𝕜) (p : Fin (m + 1)) : ℕ :=
   (Finset.univ.filter fun r => (secAt M σ D p i t).1 < (secAt M σ D r i t).1).card
 
 /-- **The difference of the `Y` is a multiple of the distance to the place of the meeting.** -/
-lemma sub_eq_meet (i : ℕ) (p q : Fin (m + 1)) (t : ℝ)
+lemma sub_eq_meet (i : ℕ) (p q : Fin (m + 1)) (t : 𝕜)
     (h : ((D p i).1 - (D q i).1) - ((angDataNext M σ D p i).1 - (angDataNext M σ D q i).1) ≠ 0) :
     (secAt M σ D p i t).1 - (secAt M σ D q i t).1 =
       (((D p i).1 - (D q i).1) - ((angDataNext M σ D p i).1 - (angDataNext M σ D q i).1)) *
         (meet M σ D i p q - t) := by
   have hx := mul_div_cancel₀ ((D p i).1 - (D q i).1) h
   rw [secAt_fst_sub, meet]
-  linear_combination (-1 : ℝ) * hx
+  linear_combination (-1 : 𝕜) * hx
 
 /-- An affine function with the same strict sign at the ends of an interval has it inside. -/
-lemma aff_between {f : ℝ → ℝ} (hf : ∀ s t u : ℝ, f ((1 - u) * s + u * t) = (1 - u) * f s + u * f t)
-    {a b τ : ℝ} (h1 : a < τ) (h2 : τ < b) : (0 < f a → 0 < f b → 0 < f τ) ∧
+lemma aff_between {f : 𝕜 → 𝕜} (hf : ∀ s t u : 𝕜, f ((1 - u) * s + u * t) = (1 - u) * f s + u * f t)
+    {a b τ : 𝕜} (h1 : a < τ) (h2 : τ < b) : (0 < f a → 0 < f b → 0 < f τ) ∧
       (f a < 0 → f b < 0 → f τ < 0) := by
   set u := (τ - a) / (b - a)
   have hu0 : 0 < u := div_pos (by linarith) (by linarith)
@@ -75,7 +77,7 @@ lemma aff_between {f : ℝ → ℝ} (hf : ∀ s t u : ℝ, f ((1 - u) * s + u * 
   exact ⟨fun ha hb => by nlinarith, fun ha hb => by nlinarith⟩
 
 /-- Two lists ordered strictly by a key, with the same members, are equal. -/
-lemma eq_of_pairwise_key {α : Type*} (f : α → ℝ) :
+lemma eq_of_pairwise_key {α : Type*} (f : α → 𝕜) :
     ∀ {l₁ l₂ : List α}, l₁.Pairwise (fun x y => f x < f y) → l₂.Pairwise (fun x y => f x < f y) →
       (∀ x, x ∈ l₁ ↔ x ∈ l₂) → l₁ = l₂
   | [], [], _, _, _ => rfl
@@ -108,7 +110,7 @@ lemma eq_of_pairwise_key {α : Type*} (f : α → ℝ) :
       · exact absurd e (hx2 hx)
       · exact e
 
-lemma secAt_aff (p r : Fin (m + 1)) (i : ℕ) (s t u : ℝ) :
+lemma secAt_aff (p r : Fin (m + 1)) (i : ℕ) (s t u : 𝕜) :
     (secAt M σ D p i ((1 - u) * s + u * t)).1 - (secAt M σ D r i ((1 - u) * s + u * t)).1 =
       (1 - u) * ((secAt M σ D p i s).1 - (secAt M σ D r i s).1) +
         u * ((secAt M σ D p i t).1 - (secAt M σ D r i t).1) := by
@@ -116,12 +118,12 @@ lemma secAt_aff (p r : Fin (m + 1)) (i : ℕ) (s t u : ℝ) :
 
 section cut
 
-variable {N : ℕ} {c : ℕ → ℝ} (hN : 1 ≤ N) (hc0 : c 0 = 0) (hcN : c N = 1)
+variable {N : ℕ} {c : ℕ → 𝕜} (hN : 1 ≤ N) (hc0 : c 0 = 0) (hcN : c N = 1)
   (hmono : ∀ a b, a < b → b ≤ N → c a < c b) (hG : Generic (M * N) σ (cutDat M N c σ D))
 
 /-- **The swap read in a new sector**, if any. -/
-noncomputable def cutEvent (M N : ℕ) (c : ℕ → ℝ) (σ : Equiv.Perm (Fin (m + 1)))
-    (D : Fin (m + 1) → ℕ → ℝ × ℝ) (i j : ℕ) : Option (Fin (m + 1) × Fin (m + 1)) :=
+noncomputable def cutEvent (M N : ℕ) (c : ℕ → 𝕜) (σ : Equiv.Perm (Fin (m + 1)))
+    (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜) (i j : ℕ) : Option (Fin (m + 1) × Fin (m + 1)) :=
   if h : ∃ x : Fin (m + 1) × Fin (m + 1), Swaps (M * N) σ (cutDat M N c σ D) (N * i + j) x.1 x.2
   then some h.choose else none
 
@@ -170,8 +172,8 @@ lemma meet_mem {i j : ℕ} (hi : i < M) (hj : j < N) {p q : Fin (m + 1)}
     nlinarith
 
 /-- The swaps read in sector `i`, new sector by new sector. -/
-noncomputable def evList (M N : ℕ) (c : ℕ → ℝ) (σ : Equiv.Perm (Fin (m + 1)))
-    (D : Fin (m + 1) → ℕ → ℝ × ℝ) (i : ℕ) : List (Fin (m + 1) × Fin (m + 1)) :=
+noncomputable def evList (M N : ℕ) (c : ℕ → 𝕜) (σ : Equiv.Perm (Fin (m + 1)))
+    (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜) (i : ℕ) : List (Fin (m + 1) × Fin (m + 1)) :=
   (List.range N).filterMap (cutEvent M N c σ D i)
 
 include hN hc0 hcN hmono hG in
@@ -267,7 +269,7 @@ lemma rank_cut_meet {i j : ℕ} (hi : i < M) (hj : j < N) {p q : Fin (m + 1)}
     simp only at this; linarith
 
 /-- **The letter of a swap**: the strands inside the inner strand where it is met, and its sign. -/
-noncomputable def evLetter (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → ℝ × ℝ)
+noncomputable def evLetter (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜)
     (i : ℕ) (x : Fin (m + 1) × Fin (m + 1)) : Option (Fin m × Bool) :=
   if h : rankAt M σ D i (meet M σ D i x.1 x.2) x.1 < m then
     some (⟨_, h⟩, innerOver M σ D i x.1 x.2) else none
@@ -298,7 +300,7 @@ lemma sector_word_cut {i : ℕ} (hi : i < M) :
 end cut
 
 /-- **Any two cuts read the swaps of a sector in the same order.** -/
-theorem cut_events_eq {N N' : ℕ} {c c' : ℕ → ℝ} (hN : 1 ≤ N) (hc0 : c 0 = 0) (hcN : c N = 1)
+theorem cut_events_eq {N N' : ℕ} {c c' : ℕ → 𝕜} (hN : 1 ≤ N) (hc0 : c 0 = 0) (hcN : c N = 1)
     (hmono : ∀ a b, a < b → b ≤ N → c a < c b) (hG : Generic (M * N) σ (cutDat M N c σ D))
     (hN' : 1 ≤ N') (hc0' : c' 0 = 0) (hcN' : c' N' = 1)
     (hmono' : ∀ a b, a < b → b ≤ N' → c' a < c' b) (hG' : Generic (M * N') σ (cutDat M N' c' σ D))
@@ -313,10 +315,11 @@ end QOU.MathlibExt.PL
 
 namespace QOU.MathlibExt.PL.AngRead
 
-variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → ℝ × ℝ}
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → 𝕜 × 𝕜}
 
 /-- **Any two cuts read the same word.** -/
-theorem word_cut_eq {N N' : ℕ} {c c' : ℕ → ℝ} (hN : 1 ≤ N) (hc0 : c 0 = 0) (hcN : c N = 1)
+theorem word_cut_eq {N N' : ℕ} {c c' : ℕ → 𝕜} (hN : 1 ≤ N) (hc0 : c 0 = 0) (hcN : c N = 1)
     (hmono : ∀ a b, a < b → b ≤ N → c a < c b) (hG : Generic (M * N) σ (cutDat M N c σ D))
     (hN' : 1 ≤ N') (hc0' : c' 0 = 0) (hcN' : c' N' = 1)
     (hmono' : ∀ a b, a < b → b ≤ N' → c' a < c' b) (hG' : Generic (M * N') σ (cutDat M N' c' σ D)) :

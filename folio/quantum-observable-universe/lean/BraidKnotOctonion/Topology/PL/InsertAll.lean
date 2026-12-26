@@ -26,14 +26,15 @@ open Set
 
 namespace PolygonalLink
 
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
 /-- **A collinear corner on the closing edge of every component.** -/
-theorem deltaEquiv_insertAll (L : PolygonalLink ℝ E) (c : Fin L.k → E)
-    (hc : ∀ i, c i ∈ openSegment ℝ ((L.comp i).v (Fin.last _)) ((L.comp i).v 0)) :
-    ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧ ∃ hk : L.k = L'.k,
+theorem deltaEquiv_insertAll [NoZeroSMulDivisors 𝕜 E] (L : PolygonalLink 𝕜 E) (c : Fin L.k → E)
+    (hc : ∀ i, c i ∈ openSegment 𝕜 ((L.comp i).v (Fin.last _)) ((L.comp i).v 0)) :
+    ∃ L' : PolygonalLink 𝕜 E, DeltaEquiv L L' ∧ ∃ hk : L.k = L'.k,
       ∀ i, L'.comp (Fin.cast hk i) = (L.comp i).subdivideLast (c i) := by
-  have key : ∀ S : Finset (Fin L.k), ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
+  have key : ∀ S : Finset (Fin L.k), ∃ L' : PolygonalLink 𝕜 E, DeltaEquiv L L' ∧
       ∃ hk : L.k = L'.k, ∀ i, L'.comp (Fin.cast hk i) =
         if i ∈ S then (L.comp i).subdivideLast (c i) else L.comp i := by
     intro S
@@ -41,7 +42,7 @@ theorem deltaEquiv_insertAll (L : PolygonalLink ℝ E) (c : Fin L.k → E)
     | empty => exact ⟨L, Relation.EqvGen.refl _, rfl, fun i => by simp⟩
     | insert a S ha ih =>
       obtain ⟨L', hd, hk, hc'⟩ := ih
-      have hca : c a ∈ openSegment ℝ ((L'.comp (Fin.cast hk a)).v (Fin.last _))
+      have hca : c a ∈ openSegment 𝕜 ((L'.comp (Fin.cast hk a)).v (Fin.last _))
           ((L'.comp (Fin.cast hk a)).v 0) := by
         rw [hc', if_neg ha]; exact hc a
       refine ⟨L'.insertCollinear (Fin.cast hk a) (c a) hca,

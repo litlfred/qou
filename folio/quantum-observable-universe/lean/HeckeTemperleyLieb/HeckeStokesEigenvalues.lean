@@ -1,6 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.Mass.HeckeStokesEigenvalues — Hecke monodromy eigenvalues and the `[2]_q` origin of τ
@@ -31,44 +31,43 @@ Stokes/Hecke eigenvalues, which is bar-even — whereas their **sum** `λ₊ + �
 linear coefficient of the monodromy quadratic) is bar-odd. So τ's bar-evenness is inherited from the
 quantum dimension (the eigenvalue gap), not from the eigenvalue sum.
 
-Ground ring: a generic field (the identities are fibre-level / q-formal, no `ℝ` ordering needed),
+Ground ring: a generic commutative ring with `q p = 1` (the identities are fibre-level / q-formal, no `ℝ` ordering needed),
 matching the §7c base-ring discipline and `TauQuantumIntegerForm`.
 -/
 
 namespace QOU.Mass.HeckeStokes
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **The monodromy quadratic factors into the two Hecke eigenvalues.**
 The characteristic polynomial `X² − (q − q⁻¹)X − 1` of the exchange monodromy factors as `(X − q)(X + q⁻¹)`:
 roots `λ₊ = q` (symmetric channel `L₊`) and `λ₋ = −q⁻¹` (antisymmetric channel `L₋`). -/
-theorem stokes_curvature_factors (q : K) (hq : q ≠ 0) (X : K) :
-    X ^ 2 - (q - q⁻¹) * X - 1 = (X - q) * (X + q⁻¹) := by
-  field_simp
-  ring
+theorem stokes_curvature_factors {q p : K} (hqp : q * p = 1) (X : K) :
+    X ^ 2 - (q - p) * X - 1 = (X - q) * (X + p) := by
+  linear_combination hqp
 
 /-- The two Hecke eigenvalues have **product `−1`** (`λ₊ · λ₋`, the Hecke-generator determinant). -/
-theorem stokes_eigenvalues_prod (q : K) (hq : q ≠ 0) :
-    q * (-q⁻¹) = -1 := by
-  rw [mul_neg, mul_inv_cancel₀ hq]
+theorem stokes_eigenvalues_prod {q p : K} (hqp : q * p = 1) :
+    q * (-p) = -1 := by
+  rw [mul_neg, hqp]
 
 /-- Their **sum is the linear coefficient `q − q⁻¹` of the monodromy quadratic** (`λ₊ + λ₋`), which is **bar-odd**. -/
-theorem stokes_eigenvalues_sum (q : K) :
-    q + (-q⁻¹) = q - q⁻¹ := by
+theorem stokes_eigenvalues_sum (q p : K) :
+    q + (-p) = q - p := by
   ring
 
 /-- **The quantum dimension `[2]_q = q + q⁻¹` is the eigenvalue gap `λ₊ − λ₋`.**
 `q − (−q⁻¹) = q + q⁻¹`. This bar-even combination — not the bar-odd sum above — is what `τ`
 is built from (`TauQuantumIntegerForm`), which is why `τ` is bar-even. -/
-theorem quantum_dim_is_eigenvalue_gap (q : K) :
-    q - (-q⁻¹) = q + q⁻¹ := by
+theorem quantum_dim_is_eigenvalue_gap (q p : K) :
+    q - (-p) = q + p := by
   ring
 
 /-- **`[2]_q` is bar-even:** `[2]_{q⁻¹} = [2]_q`, i.e. `q⁻¹ + (q⁻¹)⁻¹ = q + q⁻¹`.
 (The eigenvalue gap is invariant under the Hecke bar-involution `q ↦ q⁻¹`; the linear
 coefficient `q − q⁻¹` is not.) -/
-theorem quantum_dim_bar_even (q : K) :
-    q⁻¹ + (q⁻¹)⁻¹ = q + q⁻¹ := by
+theorem quantum_dim_bar_even (q : Kˣ) :
+    ((q⁻¹ : Kˣ) : K) + ((q⁻¹)⁻¹ : Kˣ) = q + (q⁻¹ : Kˣ) := by
   rw [inv_inv, add_comm]
 
 end QOU.Mass.HeckeStokes

@@ -580,7 +580,9 @@ theorem isQHolonomic_normValue (h : NR s) {si : K} (hsi : s * si = 1) (D : Bundl
   rw [normValue, thetaUOf, ← zpow_neg, ← zpow_mul, coe_sUnit_zpow, zpowOf_eq]
   congr 2; ring
 
-/-- **The coloured Jones function normalised to `1` at the unknot is q-holonomic.** -/
+/-- **The coloured Jones function normalised to `1` at the unknot is q-holonomic.**
+
+Cited result: 0309214v3#theorem:1 -/
 theorem isQHolonomic_reduced (h : NR s) {si : K} (hsi : s * si = 1) (D : Bundled.{u}) (κ : ℤ) :
     IsQHolonomic K (s ^ κ) fun d : ℕ =>
       Ring.inverse (qintOf (s ^ 2) (si ^ 2) (d + 1)) *

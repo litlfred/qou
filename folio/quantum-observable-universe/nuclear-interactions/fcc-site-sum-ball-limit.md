@@ -1,5 +1,6 @@
-Let $\Lambda = \{x \in \mathbb{Z}^3 : x_1 + x_2 + x_3 \text{ even}\}$ be the face-centred cubic lattice with nearest-neighbour distance $\sqrt2$, and let $x_1, x_2, \dots$ list its points in order of non-decreasing $|x|$, ties in any order. Put a unit point charge on each of the first $A$ sites, let $S_A = \sum_{1 \le i < j \le A} 1/|x_i - x_j|$ be their Coulomb energy, and let $\rho_A$ be the radius of the ball whose volume is $A$ cells, $\tfrac{4\pi}{3}\rho_A^3 = 2A$. Then there is a constant $K$ with
-$$\Bigl|\,S_A - \tfrac35\,\frac{A^2}{\rho_A}\Bigr| \le K A \qquad (A \ge 2).$$
+Let $\Lambda = \{x \in \mathbb{Z}^3 : x_1 + x_2 + x_3 \text{ even}\}$ be the face-centred cubic lattice with nearest-neighbour distance $\sqrt2$, and let $x_1, x_2, \dots$ list its points in order of non-decreasing $|x|$, ties in any order. Put a unit point charge on each of the first $A$ sites, let $S_A = \sum_{1 \le i < j \le A} 1/|x_i - x_j|$ be their Coulomb energy, and let $\rho_A$ be the radius of the ball whose volume is $A$ cells, $\tfrac{4\pi}{3}\rho_A^3 = 2A$. Then
+$$\Bigl|\,S_A - \tfrac35\,\frac{A^2}{\rho_A}\Bigr| \le K A \quad (A \ge 2), \qquad K = 442 \cdot 2^{20} + 370\,\pi .$$
+This $K$ is what the cell-by-cell comparison gives. It is far from sharp: the direct sums below suggest a constant near $1.15$.
 Consequently, at the ruled spacing $d = \tfrac32\bar\lambda_\pi$, the coefficient $c_E(A)$ of the uniform ball with the same Coulomb energy, $\tfrac35 Z(Z-1)\,\alpha\hbar c/(c_E\,\bar\lambda_\pi A^{1/3})$, satisfies
 $$c_E(A) \to c_{\mathrm{fcc}} = \tfrac32\Bigl(\frac{3}{4\pi\sqrt2}\Bigr)^{1/3}, \qquad \frac{c_E(A)}{c_{\mathrm{fcc}}} - 1 = O\bigl(A^{-2/3}\bigr).$$
 

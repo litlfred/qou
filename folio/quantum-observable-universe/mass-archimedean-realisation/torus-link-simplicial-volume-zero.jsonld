@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-torus-link-simplicial-volume-zero",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:torus-link-simplicial-volume-zero",
+  "kind": "proposition",
+  "title": "Every torus link has simplicial volume zero",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-simplicial-volume"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-torus-link-simplicial-volume-zero"
+  ],
+  "cites": [
+    "references/gromov1982"
+  ],
+  "tags": [
+    "simplicial-volume",
+    "torus-link",
+    "closed-braid"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.volume_torus",
+  "text": "torus-link-simplicial-volume-zero.md",
+  "provenance": "authored"
+}

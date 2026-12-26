@@ -17,7 +17,7 @@ strands) and `B` (one strand) be `R`-algebras, `e ∈ A` a cup–cap with `e * e
 * `convention_d_of_markov` — for a trace `t₁` on `B` with `t₁ 1 = 1`, the Markov value
   `z = t₁ (P σ) / δ` (stated without division as `z * δ = t₁ (P σ)`) satisfies `z * δ = q²`:
   convention D.
-* `curl_rescaled` — if `u * u = q` with `u * ui = 1` (the unit of `conj:vacuum-ring-sqrt-q`), the
+* `curl_rescaled` — if `u * u = q` with `u * ui = 1` (the unit of `thm:vacuum-ring-sqrt-q`), the
   rescaled crossing `ui • σ` has curl `u ^ 3 • 1`: the `U_q(sl₂)` normalisation of the twist needs
   `u`, the Hecke normalisation does not.
 

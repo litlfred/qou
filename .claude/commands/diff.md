@@ -1,5 +1,5 @@
 ---
-description: "Show per-block content changes with viewer links, changelog, and undo impact analysis"
+description: "qou overlay of the folio-assistant-core `diff` skill: show what changed, block by block, with viewer links, changelog and undo impact. Holds only qou's folder, server command and links."
 argument-hint: "[what to run it on]"
 generated: cat-harness-tools/scripts/gen-skill-commands.ts
 ---

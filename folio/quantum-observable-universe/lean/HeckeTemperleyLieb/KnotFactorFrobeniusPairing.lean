@@ -37,7 +37,7 @@ LaTeX label: `conj:knot-factor-frobenius-pairing`
 
 namespace QOU.BraidKnot
 
-open MathlibExt QOU.Hecke.KnotFactor
+open _root_.MathlibExt QOU.Hecke.KnotFactor
 
 /-- **Knot-factor Frobenius pairing on a `K`-algebra `A`.**  A cyclic linear
     trace `markovTrace`, a pairing trace `pairingTrace`, and a central element
@@ -69,13 +69,13 @@ theorem markov_trace_factors {K : Type*} [CommRing K] {A : Type*} [Ring A] [Alge
     inst.markovTrace x = inst.pairingTrace (x * inst.knotFactor) :=
   inst.factorisation_holds x
 
-/-- **The factorisation holds in `H_n(q)`** for every trace `t`, every `q ≠ 0`
+/-- **The factorisation holds in `H_n(q)`** for every trace `t`, every unit `q`
     and every splitting, with the pairing given by the symmetrizing trace `τ`.
     A `def`, not a global instance: the trace `t` is data the caller supplies. -/
-noncomputable def ofHecke {K : Type*} [Field K] {q : K} {n : ℕ}
+noncomputable def ofHecke {K : Type*} [CommRing K] {q : K} {n : ℕ}
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
-    (hq : q ≠ 0)
+    (hq : IsUnit q)
     (E : QOU.Hecke.IwahoriHecke K q n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
     (a : ∀ i, J i) (t : QOU.Hecke.IwahoriHecke K q n →ₗ[K] K)
     (ht : ∀ x y, t (x * y) = t (y * x)) :

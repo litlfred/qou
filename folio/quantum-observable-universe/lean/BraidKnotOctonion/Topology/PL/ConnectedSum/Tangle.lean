@@ -23,6 +23,9 @@ the edges of the arc, and the two rests `(a, p)` and `(q, b)` of the edge (`insE
 * `IsTangle.map` : an injective affine map carries such an arc to such an arc.
 * `IsTangle.reverse`, `Placed.reverse` : so does reversing the direction.
 
+Scalars: `ℝ`. The argument needs that every number between `γ` and `δ` is a convex combination of
+the two, which is division: over `ℤ[1/2]` the number `1/2` is not in the segment from `0` to `3`.
+
 No `sorry`, no axiom, no empirical input.
 -/
 
@@ -66,7 +69,7 @@ variable {n : ℕ}
 /-- **An arc from `p` to `q` on one side of a plane.** With the edge `(q, p)` it is an edge system,
 and it touches the plane only in `p` and `q`. -/
 structure IsTangle (s t : Fin n → E) (p q : E) : Prop where
-  sys : EdgeSystem (fun o : Option (Fin n) => o.elim q s) (fun o => o.elim p t)
+  sys : EdgeSystem ℝ (fun o : Option (Fin n) => o.elim q s) (fun o => o.elim p t)
   plane : ∃ (φ : E →ₗ[ℝ] ℝ) (c : ℝ), φ p = c ∧ φ q = c ∧
     ∀ i, ∀ x ∈ segment ℝ (s i) (t i), φ x ≤ c ∧ (φ x = c → x = p ∨ x = q)
 
@@ -136,10 +139,10 @@ def insT (th : J → E) (b : E) (t : Fin n → E) (p : E) : J ⊕ (Fin n ⊕ Boo
 
 /-- **The arc on the edge `(a, b)` of a host system that it meets nowhere else is a system.** -/
 theorem edgeSystem_ins (h : IsTangle s t p q)
-    (H : EdgeSystem (fun o : Option J => o.elim a sh) (fun o => o.elim b th))
+    (H : EdgeSystem ℝ (fun o : Option J => o.elim a sh) (fun o => o.elim b th))
     (hP : Placed a b p q)
     (hd : ∀ j i, Disjoint (segment ℝ (sh j) (th j)) (segment ℝ (s i) (t i))) :
-    EdgeSystem (insS sh a s q) (insT th b t p) := by
+    EdgeSystem ℝ (insS sh a s q) (insT th b t p) := by
   have hab : a ≠ b := H.ne none
   have hL : ∀ {i : Fin n} {γ : ℝ}, lineMap a b γ ∈ segment ℝ (s i) (t i) →
       lineMap a b γ = p ∨ lineMap a b γ = q := fun hx => h.line hP hx

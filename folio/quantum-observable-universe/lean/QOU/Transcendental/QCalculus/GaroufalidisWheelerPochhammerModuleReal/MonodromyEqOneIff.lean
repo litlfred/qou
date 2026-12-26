@@ -19,6 +19,7 @@ open MathlibExt.QPochhammerTheta Complex
 theorem monodromy_eq_one_iff {t q : ℂ} (hθ : jacobiTheta t q ≠ 0) :
     monodromy t q = 1 ↔
       jacobiTheta t q = qPochInf (q * t) q * qPochInf t⁻¹ q * qPochInf q q :=
-  monodromyAlg_eq_one_iff qPochInf jacobiTheta hθ
+  by
+  rw [monodromy_eq, div_eq_one_iff_eq hθ, eq_comm]
 
 end QOU.QCalculus.GaroufalidisWheelerPochhammerModule

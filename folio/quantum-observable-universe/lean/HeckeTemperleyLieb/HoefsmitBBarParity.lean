@@ -26,56 +26,79 @@
 -- `−1 ≠ −q^{−4}`) still holds, but the "parity-split ladder" mechanism does
 -- not — `u` carries no per-rung sign.
 --
--- Statements are over `ℝ` (the substrate parameter `q`); they use no
--- `Real.sqrt` — we work with `b²` and `u²`, so they are field identities
--- (positivity only discharges the `q²+1 > 0` denominators).
+-- Statements are over a commutative ring `R` in which `q` and `q² + 1` are units
+-- (over an ordered field the second is automatic).  They use no square root: we
+-- work with `b²` and `u²`.
 
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+import QOU.Core.RingInverse
+import Mathlib.Tactic.LinearCombination
 import MathlibExt.QStep
 
 namespace QOU.QBeta
 
+open QOU.Core.RingInverse
+
+variable {R : Type*} [CommRing R]
+
 /-- The square of the canonical Hoefsmit ladder base,
 `b² = (q⁴ + q² + 1)/(q² + 1)²`. -/
-noncomputable def hoefsmitBSq (q : ℝ) : ℝ := (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2
+noncomputable def hoefsmitBSq (q : R) : R :=
+  (q ^ 4 + q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2
+
+/-- `q⁻² + 1 = q⁻²·(q² + 1)`: the denominator at `q⁻¹` is a unit when the one at `q` is, and
+its inverse is `q²` times the inverse of `q² + 1`. -/
+theorem inverse_sq_add_one (q : R) (hq : IsUnit q) (h1 : IsUnit (q ^ 2 + 1)) :
+    Ring.inverse (Ring.inverse q ^ 2 + 1) = q ^ 2 * Ring.inverse (q ^ 2 + 1) := by
+  apply inverse_eq_of_mul_eq_one
+  have e := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ h1
+  linear_combination e1 + Ring.inverse (q ^ 2 + 1) * (q * Ring.inverse q + 1) * e
 
 /-- `b²` written through the Hecke parameter `h = q − q⁻¹`:
 `b² = (h² + 3)/(h² + 4)` (the form used by the mainstream `c_k` probes).
 This makes bar-evenness manifest, since `h²` is bar-even. -/
-theorem hoefsmitBSq_eq_h (q : ℝ) (hq : q ≠ 0) :
-    hoefsmitBSq q = ((q - q⁻¹) ^ 2 + 3) / ((q - q⁻¹) ^ 2 + 4) := by
+theorem hoefsmitBSq_eq_h (q : R) (hq : IsUnit q) (h1 : IsUnit (q ^ 2 + 1)) :
+    hoefsmitBSq q
+      = ((q - Ring.inverse q) ^ 2 + 3) * Ring.inverse ((q - Ring.inverse q) ^ 2 + 4) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ h1
+  have hi : Ring.inverse ((q - Ring.inverse q) ^ 2 + 4)
+      = (q * Ring.inverse (q ^ 2 + 1)) ^ 2 := by
+    apply inverse_eq_of_mul_eq_one
+    generalize Ring.inverse (q ^ 2 + 1) = w at *
+    generalize Ring.inverse q = u at *
+    grind
   unfold hoefsmitBSq
-  have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have hden : (q - q⁻¹) ^ 2 + 4 ≠ 0 := by positivity
-  field_simp
-  ring
+  rw [hi]
+  clear hi
+  generalize Ring.inverse (q ^ 2 + 1) = w at *
+  generalize Ring.inverse q = u at *
+  grind
 
 /-- **`b²` is bar-even**: `b²(q⁻¹) = b²(q)`. The Hoefsmit ladder base is
 invariant under the bar involution `q ↦ q⁻¹`. -/
-theorem hoefsmitBSq_bar_even (q : ℝ) (hq : q ≠ 0) :
-    hoefsmitBSq q⁻¹ = hoefsmitBSq q := by
+theorem hoefsmitBSq_bar_even (q : R) (hq : IsUnit q) (h1 : IsUnit (q ^ 2 + 1)) :
+    hoefsmitBSq (Ring.inverse q) = hoefsmitBSq q := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold hoefsmitBSq
-  have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have h2 : (q⁻¹) ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  rw [inverse_sq_add_one q hq h1]
+  generalize Ring.inverse (q ^ 2 + 1) = w at *
+  generalize Ring.inverse q = u at *
+  grind
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-noncomputable def hbarQ (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
+noncomputable def hbarQ (q : R) : R := QStep.stepBwd (Ring.inverse q)
 
 /-- `ℏ_q` is **bar-odd-covariant**: `ℏ_q(q⁻¹) = −q·ℏ_q(q)`. -/
-theorem hbarQ_bar_odd_covariant (q : ℝ) (hq : q ≠ 0) :
-    hbarQ q⁻¹ = -q * hbarQ q := by
-  unfold hbarQ
-  field_simp
-  ring
+theorem hbarQ_bar_odd_covariant (q : R) (hq : IsUnit q) :
+    hbarQ (Ring.inverse q) = -q * hbarQ q := by
+  unfold hbarQ QStep.stepBwd
+  rw [inverse_inverse_of_isUnit hq]
+  linear_combination -Ring.mul_inverse_cancel q hq
 
 /-- The squared Q_β expansion variable `u² = b²·(ℏ_q²)²`.  (Working with the
-square avoids `Real.sqrt`, keeping everything a field identity.) -/
-noncomputable def uSq (q : ℝ) : ℝ := hoefsmitBSq q * (hbarQ q ^ 2) ^ 2
+square avoids a square root, keeping everything a ring identity.) -/
+noncomputable def uSq (q : R) : R := hoefsmitBSq q * (hbarQ q ^ 2) ^ 2
 
 /-- **The corrected ladder covariance**: `u²(q⁻¹) = q⁴·u²(q)`, i.e.
 `u ↦ +q²·u` under the bar involution — `u` is bar-EVEN-covariant.
@@ -84,10 +107,10 @@ This is the load-bearing correction: the criterion-2b prune asserted
 `u ↦ −q²·u` (bar-odd-covariant) from a non-canonical `b`; the canonical
 `b` (bar-even) gives `+q²` with **no sign**, so the bar-even-kernel law on
 the coefficients is `c_k(q⁻¹) = q^{−2k}·c_k(q)` with no `(−1)^k`. -/
-theorem uSq_bar_covariance (q : ℝ) (hq : q ≠ 0) :
-    uSq q⁻¹ = q ^ 4 * uSq q := by
+theorem uSq_bar_covariance (q : R) (hq : IsUnit q) (h1 : IsUnit (q ^ 2 + 1)) :
+    uSq (Ring.inverse q) = q ^ 4 * uSq q := by
   unfold uSq
-  rw [hoefsmitBSq_bar_even q hq, hbarQ_bar_odd_covariant q hq]
+  rw [hoefsmitBSq_bar_even q hq h1, hbarQ_bar_odd_covariant q hq]
   ring
 
 end QOU.QBeta

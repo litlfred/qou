@@ -280,7 +280,10 @@ def _run_main() -> int:
                             "0.0210i) — different double-scaling limits; "
                             "part-2 redirect to the Kashaev limit of the "
                             "block factorization")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates deformed saddle exact bridge at canonical proton anchor q_at(50)",
+    })
     return 0 if ok else 1
 
 

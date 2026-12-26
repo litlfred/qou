@@ -61,7 +61,7 @@ lemma Good.braided (h : Good R) (e : L.dedges = R) : L.IsBraided := by
   rw [isBraided_iff, e]; exact h
 
 /-- **A Δ-move, on the level of sets of edges.** -/
-theorem exists_step (hL : L.dedges = insert (a, b) R) (hR : (a, b) ∉ R) (hF : Frame a b c)
+theorem exists_step (hL : L.dedges = insert (a, b) R) (hR : (a, b) ∉ R) (hF : Frame ℝ a b c)
     (hT : ∀ e ∈ R, convexHull ℝ {a, b, c} ∩ segment ℝ e.1 e.2 ⊆ segment ℝ a b) :
     ∃ L', IsDelta L L' a b c ∧ L'.dedges = R ∪ {(a, c), (c, b)} := by
   obtain ⟨L', h⟩ := exists_isDelta_of_frame (L := L) (by rw [hL]; exact mem_insert _ _) hF
@@ -99,7 +99,7 @@ lemma hull_pt (ha : a ∈ convexHull ℝ {u, v, m}) (hb : b ∈ convexHull ℝ {
 namespace Frame
 
 /-- The points of `[a, b]` in the triangle `a, pt κ, c`. -/
-lemma le_of_mem (h : Frame a b c) (h0 : 0 ≤ κ) (hz : pt a b μ ∈ convexHull ℝ {a, pt a b κ, c}) :
+lemma le_of_mem (h : Frame ℝ a b c) (h0 : 0 ≤ κ) (hz : pt a b μ ∈ convexHull ℝ {a, pt a b κ, c}) :
     μ ≤ κ := by
   obtain ⟨α, β, γ, h1, h2, h3, h4, h5⟩ := mem_tri.1 hz
   rw [pt_eq, pt_eq] at h5
@@ -108,7 +108,7 @@ lemma le_of_mem (h : Frame a b c) (h0 : 0 ≤ κ) (hz : pt a b μ ∈ convexHull
   nlinarith [this.2.1]
 
 /-- The points of `[a, b]` in the triangle `pt κ, b, c`. -/
-lemma ge_of_mem (h : Frame a b c) (h0 : κ ≤ 1) (hz : pt a b μ ∈ convexHull ℝ {pt a b κ, b, c}) :
+lemma ge_of_mem (h : Frame ℝ a b c) (h0 : κ ≤ 1) (hz : pt a b μ ∈ convexHull ℝ {pt a b κ, b, c}) :
     κ ≤ μ := by
   obtain ⟨α, β, γ, h1, h2, h3, h4, h5⟩ := mem_tri.1 hz
   rw [pt_eq, pt_eq] at h5
@@ -116,19 +116,19 @@ lemma ge_of_mem (h : Frame a b c) (h0 : κ ≤ 1) (hz : pt a b μ ∈ convexHull
     (γ' := 0) (by linear_combination h4) (by ring) (by rw [← sub_eq_zero] at h5 ⊢; rw [← h5]; module)
   nlinarith [this.1]
 
-lemma not_mem_line (h : Frame a b c) (κ : ℝ) : c ≠ pt a b κ := by
+lemma not_mem_line (h : Frame ℝ a b c) (κ : ℝ) : c ≠ pt a b κ := by
   intro e
   rw [pt_eq] at e
   have := h.bary_unique (α := 0) (β := 0) (γ := 1) (α' := 1 - κ) (β' := κ) (γ' := 0) (by ring)
     (by ring) (by rw [← sub_eq_zero] at e ⊢; rw [← e]; module)
   exact one_ne_zero this.2.2
 
-lemma left (h : Frame a b c) (hκ : κ ≠ 0) : Frame a (pt a b κ) c := by
+lemma left (h : Frame ℝ a b c) (hκ : κ ≠ 0) : Frame ℝ a (pt a b κ) c := by
   intro x y e
   have := h (x * κ) y (by rw [← e]; unfold pt; module)
   exact ⟨(mul_eq_zero.1 this.1).resolve_right hκ, this.2⟩
 
-lemma right (h : Frame a b c) (hκ : κ ≠ 1) : Frame (pt a b κ) b c := by
+lemma right (h : Frame ℝ a b c) (hκ : κ ≠ 1) : Frame ℝ (pt a b κ) b c := by
   intro x y e
   have := h (x * (1 - κ) - y * κ) y (by rw [← e]; unfold pt; module)
   have hy := this.2
@@ -163,7 +163,7 @@ lemma fan_line (hab : turn a b < 0) : ∀ {l κ}, κ ≤ 1 → FanOK b (pt a b �
       exact ⟨by linarith [this.1], this.2⟩
 
 /-- The first triangle of a fan meets the line of the edge at most up to its base. -/
-lemma tri_le {x : ℝ} (_ : turn a b < 0) (hμ : 0 < μ) (hF : Frame a (pt a b μ) c)
+lemma tri_le {x : ℝ} (_ : turn a b < 0) (hμ : 0 < μ) (hF : Frame ℝ a (pt a b μ) c)
     (hx : pt a b x ∈ convexHull ℝ {a, pt a b μ, c}) : x ≤ μ := by
   have e : pt a b x = a + (x / μ) • (pt a b μ - a) := by
     have : x / μ * μ = x := div_mul_cancel₀ _ hμ.ne'
@@ -176,7 +176,7 @@ lemma tri_le {x : ℝ} (_ : turn a b < 0) (hμ : 0 < μ) (hF : Frame a (pt a b �
 
 /-- **The second new edge turns negatively and is thrown by a fan.** -/
 theorem stab_right : ∀ {l m}, L.dedges = insert (u, v) R → (u, v) ∉ R → Good R →
-    0 < turn u v → 0 < turn u m → turn m v < 0 → Frame m v u →
+    0 < turn u v → 0 < turn u m → turn m v < 0 → Frame ℝ m v u →
     (∀ e ∈ R, convexHull ℝ {m, v, u} ∩ segment ℝ e.1 e.2 ⊆ {u, v}) → FanOK v m l →
     (∀ e ∈ R, FanOff (segment ℝ e.1 e.2) m l) →
     fanSet m l ∩ convexHull ℝ {m, v, u} ⊆ segment ℝ m v →
@@ -199,7 +199,7 @@ theorem stab_right : ∀ {l m}, L.dedges = insert (u, v) R → (u, v) ∉ R → 
         ∃ M' : PolygonalLink ℝ (Fin 3 → ℝ),
           M'.dedges = insert (u, m) R₁ ∪ {(m, c), (c, pt m v μ)} ∧ Mk L₁ M' := by
       intro L₁ R₁ h1 h2 h3 h4 h5 h6
-      have hF1 : Frame u (pt m v μ) m := ((hF.left hμ0').rot).swap.rot.rot
+      have hF1 : Frame ℝ u (pt m v μ) m := ((hF.left hμ0').rot).swap.rot.rot
       obtain ⟨N, hN, eN⟩ := exists_step h1 h2 hF1 (fun e he => (h5 e he).trans (by
         rintro z (rfl | rfl)
         · exact left_mem_segment ℝ _ _
@@ -304,7 +304,7 @@ theorem stab_right : ∀ {l m}, L.dedges = insert (u, v) R → (u, v) ∉ R → 
 
 /-- **The first new edge turns negatively and is thrown by a fan.** -/
 theorem stab_left : ∀ {l u} {L : PolygonalLink ℝ (Fin 3 → ℝ)} {R}, L.dedges = insert (u, v) R →
-    (u, v) ∉ R → Good R → 0 < turn u v → turn u m < 0 → 0 < turn m v → Frame u m v →
+    (u, v) ∉ R → Good R → 0 < turn u v → turn u m < 0 → 0 < turn m v → Frame ℝ u m v →
     (∀ e ∈ R, convexHull ℝ {u, m, v} ∩ segment ℝ e.1 e.2 ⊆ {u, v}) → FanOK m u l →
     (∀ e ∈ R, FanOff (segment ℝ e.1 e.2) u l) →
     fanSet u l ∩ convexHull ℝ {u, m, v} ⊆ segment ℝ u m →

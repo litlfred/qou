@@ -1,0 +1,43 @@
+Y1 b = 1, real kappa
+   least ω/t: bracket width 6.0e-06, near 28, 28, 28
+   minus the greatest ω/t: bracket width 6.0e-05, near -52, -52, -52
+   least kappa: bracket width 3.0e-07, near 18/11, 18/11, 18/11
+   minus the greatest kappa: bracket width 3.0e-07, near -4, -4, -4
+   kappa = 5/4: none
+   kappa = 3/2: none
+   kappa = 7/4: least ω/t: bracket width 6.0e-06, near 28, 28, 28
+   kappa = 7/4: minus the greatest ω/t: bracket width 6.0e-05, near -131/4, -131/4, -131/4
+   kappa = 2: least ω/t: bracket width 6.0e-06, near 28, 28, 28
+   kappa = 2: minus the greatest ω/t: bracket width 6.0e-05, near -36, -36, -36
+   kappa = 9/4: least ω/t: bracket width 6.0e-06, near 30, 30, 30
+   kappa = 9/4: minus the greatest ω/t: bracket width 6.0e-05, near -38, -38, -38
+   kappa = 5/2: least ω/t: bracket width 6.0e-06, near 32, 32, 32
+   kappa = 5/2: minus the greatest ω/t: bracket width 6.0e-05, near -40, -40, -40
+   kappa = 11/4: least ω/t: bracket width 6.0e-06, near 34, 34, 34
+   kappa = 11/4: minus the greatest ω/t: bracket width 6.0e-05, near -42, -42, -42
+   kappa = 3: least ω/t: bracket width 6.0e-06, near 36, 36, 36
+   kappa = 3: minus the greatest ω/t: bracket width 6.0e-05, near -44, -44, -44
+   kappa = 13/4: least ω/t: bracket width 6.0e-06, near 38, 38, 38
+   kappa = 13/4: minus the greatest ω/t: bracket width 6.0e-05, near -46, -46, -46
+   kappa = 7/2: least ω/t: bracket width 6.0e-06, near 40, 40, 40
+   kappa = 7/2: minus the greatest ω/t: bracket width 6.0e-05, near -48, -48, -48
+   kappa = 15/4: least ω/t: bracket width 6.0e-06, near 42, 42, 42
+   kappa = 15/4: minus the greatest ω/t: bracket width 6.0e-05, near -50, -50, -50
+   kappa = 4: none
+Y2 b real
+   ω/t <= 25: sat
+   ω/t <= 0: unsat
+   ω/t <= -100: unsat
+   ω/t <= -1000: unsat
+   least b: bracket width 1.2e-05, near 0, 0, 0
+   b = 0: unsat
+   b = 1/2: sat
+   b = 1/2: least ω/t: bracket width 6.6e-05, near 34, 34, 34
+   b = 2: sat
+   b = 2: least ω/t: bracket width 6.6e-05, near 16, 16, 16
+   b = 3: sat
+   b = 3: least ω/t: bracket width 6.6e-05, near 10, 10, 10
+Y4 r = 1/n, first-order interval
+   n = 3, k = 2: some q in the interval
+   n = 4, k = 2: some q in the interval
+   n = 4, k = 3: some q in the interval

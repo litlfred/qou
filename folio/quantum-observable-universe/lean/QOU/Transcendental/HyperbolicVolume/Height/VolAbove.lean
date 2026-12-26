@@ -42,7 +42,8 @@ theorem vol_above {o : ℂ} {R : ℝ} {S : Set ℂ} (hS : MeasurableSet S)
       ((measurable_fst hS).inter (measurableSet_le (f := fun _ : ℂ × ℝ => R ^ 2)
         (g := fun x : ℂ × ℝ => ‖x.1 - o‖ ^ 2 + x.2 ^ 2) measurable_const
         ((by fun_prop : Continuous fun x : ℂ × ℝ => ‖x.1 - o‖ ^ 2 + x.2 ^ 2).measurable)))
-  rw [H3.vol, H3.measurableEmbedding_coords.comap_apply, hE, H3.coordVol, withDensity_apply _ hEm,
+  rw [H3.vol, H3.isOpenEmbedding_coords.measurableEmbedding.comap_apply,
+    hE, H3.coordVol, withDensity_apply _ hEm,
     ← lintegral_indicator hEm]
   have hdens : Measurable fun x : ℂ × ℝ => ENNReal.ofReal ((x.2 ^ 3)⁻¹) := by fun_prop
   rw [lintegral_prod _ (hdens.indicator hEm).aemeasurable, ← lintegral_indicator hS]

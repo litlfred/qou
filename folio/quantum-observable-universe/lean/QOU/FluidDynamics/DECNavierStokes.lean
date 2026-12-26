@@ -221,6 +221,24 @@ theorem discrete_energy_circulation (v vdot B : E → R) (p : V → R) (ν : R)
     fun h hc hcc => C.harmonic_circulation v vdot B h p ν hNS hc hcc,
     fun hcl => by simpa [dotProduct] using C.total_circulation_zero hcl v⟩
 
+/-- **Enstrophy equality** for the full semi-discrete system, given an
+    enstrophy-skew advection `⟨ω, d₁ B⟩ = 0` (two-dimensional transport):
+    `⟨ω, ω̇⟩ = −ν |d₁ᵀ ω|²`. -/
+theorem enstrophy_equality_of_enstrophy_skew (v vdot B : E → R) (p : V → R) (ν : R)
+    (hNS : vdot = -B - C.d0 *ᵥ p - ν • (C.lap1 *ᵥ v))
+    (hens : C.vort v ⬝ᵥ C.vort B = 0) :
+    C.vort v ⬝ᵥ C.vort vdot = -ν * ((C.d1ᵀ *ᵥ C.vort v) ⬝ᵥ (C.d1ᵀ *ᵥ C.vort v)) := by
+  rw [C.vorticity_equation v vdot B p ν hNS, dotProduct_sub, dotProduct_neg, hens,
+    dotProduct_smul, C.lap2_form, smul_eq_mul]
+  ring
+
+/-- **Non-vacuity of the skew hypotheses.** A gradient advection `B = d₀ φ`
+    does no work on a divergence-free velocity and creates no vorticity. -/
+theorem gradient_advection_skew (v : E → R) (φ : V → R) (hinc : C.divg v = 0) :
+    v ⬝ᵥ (C.d0 *ᵥ φ) = 0 ∧ C.vort v ⬝ᵥ C.vort (C.d0 *ᵥ φ) = 0 := by
+  refine ⟨C.pressure_orth_of_divFree v φ hinc, ?_⟩
+  simp [vort, mulVec_mulVec, C.dd]
+
 end Complex2
 
 end Algebraic
@@ -263,23 +281,38 @@ theorem enstrophy_decay_of_spectral_gap (gap ν : K) (hν : 0 ≤ ν)
   rw [C.enstrophy_equality_stokes v vdot p ν hNS, ← hq]
   nlinarith [mul_le_mul_of_nonneg_left hg hν]
 
+/-- Enstrophy is nonincreasing pointwise for `ν ≥ 0`. -/
+theorem enstrophy_nonincreasing_of_enstrophy_skew (v vdot B : E → K) (p : V → K)
+    (ν : K) (hν : 0 ≤ ν)
+    (hNS : vdot = -B - C.d0 *ᵥ p - ν • (C.lap1 *ᵥ v))
+    (hens : C.vort v ⬝ᵥ C.vort B = 0) :
+    C.vort v ⬝ᵥ C.vort vdot ≤ 0 := by
+  rw [C.enstrophy_equality_of_enstrophy_skew v vdot B p ν hNS hens]
+  have := dotProduct_self_nonneg' (C.d1ᵀ *ᵥ C.vort v)
+  nlinarith
+
 end Complex2
 
 end Ordered
 
 section Viscosity
 
-/-- Substrate grain `ℏ_q = 1 − q⁻¹` (`def:aether-parameter`). -/
-def hbarQ {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
+/-! Everything in this section is over a commutative ring: `qi` is an inverse of `q`
+(`q * qi = 1`) and `u` an inverse of `2` (`2 * u = 1`), so no division and no field is used. -/
+
+/-- Substrate grain `ℏ_q = 1 − q⁻¹` (`def:aether-parameter`), written with the inverse `qi`. -/
+def hbarQ {K : Type*} [CommRing K] (qi : K) : K := QStep.stepBwd qi
 /-- The q-NS kinematic viscosity as *introduced* in `def:q-navier-stokes`:
-`ν_q = ½(1 − q⁻¹)`. This file does not derive it. -/
-def nuQ {K : Type*} [Field K] (q : K) : K := (1 - q⁻¹) / 2
+`ν_q = ½(1 − q⁻¹)`, written with the inverses `qi` of `q` and `u` of `2`. This file does not
+derive it. -/
+def nuQ {K : Type*} [CommRing K] (qi u : K) : K := (1 - qi) * u
 
-theorem nuQ_eq_half_hbarQ {K : Type*} [Field K] (q : K) : nuQ q = hbarQ q / 2 := rfl
+theorem nuQ_eq_half_hbarQ {K : Type*} [CommRing K] (qi u : K) : nuQ qi u = hbarQ qi * u := rfl
 
-theorem nuQ_eq {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
-    nuQ q = (q - 1) / (2 * q) := by
-  unfold nuQ; field_simp
+/-- `ν_q = (q − 1)/(2q)`, cleared of denominators: `2 q ν_q = q − 1`. -/
+theorem nuQ_eq {K : Type*} [CommRing K] (q qi u : K) (hq : q * qi = 1) (hu : 2 * u = 1) :
+    2 * q * nuQ qi u = q - 1 := by
+  unfold nuQ; linear_combination (q - 1) * hu - u * 2 * hq
 
 /-- **Nelson consistency.** The quantum pressure of `def:q-navier-stokes` is
 `Q_q = −½ ℏ_q² Δ√ρ/√ρ`, i.e. Madelung's `−(ℏ²/2m) Δ√ρ/√ρ` at `m = 1`. Nelson's
@@ -287,28 +320,45 @@ diffusion constant at that mass is `D = ℏ_q/(2m) = ℏ_q/2 = ν_q`, and the
 Madelung coefficient is `2D²`. So `ν_q` is the *same* number as the Nelson
 diffusion constant the corpus's `Q_q` already fixes. This is consistency of one
 parameter between two terms, not a derivation that `D` acts as a viscosity: in
-Nelson's theory `D` drives an osmotic term of an inviscid fluid. -/
-theorem nelson_consistency {K : Type*} [Field K] (q : K) (h2 : (2 : K) ≠ 0) :
-    hbarQ q ^ 2 / 2 = 2 * nuQ q ^ 2 := by
-  unfold hbarQ nuQ; field_simp
+Nelson's theory `D` drives an osmotic term of an inviscid fluid. Here `½` is the
+inverse `u` of `2`. -/
+theorem nelson_consistency {K : Type*} [CommRing K] (qi u : K) (hu : 2 * u = 1) :
+    hbarQ qi ^ 2 * u = 2 * nuQ qi u ^ 2 := by
+  show (1 - qi) ^ 2 * u = 2 * ((1 - qi) * u) ^ 2
+  linear_combination -((1 - qi) ^ 2 * u) * hu
 
 /-- In the substrate layer `ν_q` is `O(q − 1)`: for `q = 1 + ε`, `ε ≥ 0`,
 `ν_q ≤ ε/2`. Under the Bredberg–Keeler–Lysov–Strominger scaling
 (`v ~ ε`, `∂ᵢ ~ ε`, `∂ₜ ~ ε²`, arXiv:1101.2451 §3) the advective terms are
 `O(ε³)` and the viscous term is `ν·O(ε³)`; with `ε := q − 1` the viscous term is
-`O(ε⁴)`, so the leading order is incompressible **Euler**, not Navier–Stokes. -/
-theorem nuQ_one_add_le {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (ε : K) (hε : 0 ≤ ε) : nuQ (1 + ε) ≤ ε / 2 := by
-  have h1 : (0 : K) < 1 + ε := by linarith
-  rw [nuQ_eq (1 + ε) h1.ne', div_le_div_iff₀ (by positivity) (by norm_num)]
-  nlinarith
+`O(ε⁴)`, so the leading order is incompressible **Euler**, not Navier–Stokes.
+Over an ordered commutative ring, with `qi` the inverse of `1 + ε` and `u` that of `2`. -/
+theorem nuQ_one_add_le {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (ε qi u : K) (hε : 0 ≤ ε) (hqi : (1 + ε) * qi = 1) (hu : 2 * u = 1) :
+    nuQ qi u ≤ ε * u := by
+  unfold nuQ
+  have hu0 : 0 < u := by
+    by_contra h
+    have : 2 * u ≤ 0 := by nlinarith
+    linarith
+  have hqi0 : 0 < qi := by
+    by_contra h
+    have : (1 + ε) * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith) (by linarith)
+    linarith
+  have h1 : 1 - qi = ε * qi := by linear_combination -hqi
+  have hqi1 : qi ≤ 1 := by nlinarith
+  have h2 : ε * qi ≤ ε := mul_le_of_le_one_right hε hqi1
+  rw [h1]
+  exact mul_le_mul_of_nonneg_right h2 hu0.le
 
 /-- Physical layer (`def:qns-unit-layers`): `ν_phys = c_q ν_q = 1/(2q)` with
-`c_q = 1/(q − 1)`. It tends to `½`, so in that layer the viscosity is `O(1)` in
-`q − 1`, which is the shape Bredberg et al. need (`ν = r_c` fixed). -/
-theorem nuPhys_eq {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) :
-    (q - 1)⁻¹ * nuQ q = 1 / (2 * q) := by
-  rw [nuQ_eq q hq]; field_simp
+`c_q = 1/(q − 1)`, cleared of denominators: `c_q ν_q · 2q = 1` when `c_q (q − 1) = 1`. It tends
+to `½`, so in that layer the viscosity is `O(1)` in `q − 1`, which is the shape Bredberg et al.
+need (`ν = r_c` fixed). -/
+theorem nuPhys_eq {K : Type*} [CommRing K] (q qi u c : K) (hq : q * qi = 1) (hu : 2 * u = 1)
+    (hc : c * (q - 1) = 1) : c * nuQ qi u * (2 * q) = 1 := by
+  have := nuQ_eq q qi u hq hu
+  linear_combination c * this + hc
 
 end Viscosity
 

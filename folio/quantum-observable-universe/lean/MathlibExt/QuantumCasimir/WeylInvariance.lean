@@ -3,7 +3,7 @@ import MathlibExt.QuantumCasimir.AllTypes
 /-!
 # Weyl-group invariance of weight multiplicities, and the whole theorem
 
-* `finrank_reflection`: in a finite-dimensional weight module the weights `μ` and `s_i μ = μ − μ_i α_i` have the same
+* `finrank_reflection`: in a finitely generated weight module over a commutative ring in which the quantum integers are units, the weights `μ` and `s_i μ = μ − μ_i α_i` have the same
   multiplicity.
 * `finType_G2`: the Cartan matrix of type `G₂` is of finite type.
 * `quantum_weight_multiplicities`: classification, complete reducibility, classical weight multiplicities,
@@ -35,18 +35,18 @@ lemma reflect_reflect (ha : ∀ i, a i i = 2) (i : I) (μ : I → ℤ) :
 
 section
 
-variable {L : Type u} [Field L] {q : Lˣ} {M : Type*} [AddCommGroup M] [Module L M]
-  [FiniteDimensional L M] (ρ : QWt q a d (Module.End L M)) {ht : (I → ℤ) →+ ℤ}
+variable {R : Type u} [CommRing R] [Nontrivial R] {q : Rˣ} {M : Type*} [AddCommGroup M] [Module R M]
+  [Module.Finite R M] (ρ : QWt q a d (Module.End R M)) {ht : (I → ℤ) →+ ℤ}
   (hht : ∀ i, 0 < ht (root a i)) (ha : ∀ i, a i i = 2)
-  (hU : ∀ i (m : ℤ), m ≠ 0 → qIntZ (q ^ d i) m ≠ 0)
+  (hU : ∀ i (m : ℤ), m ≠ 0 → IsUnit (qIntZ (q ^ d i) m : R))
 include hht ha hU
 
 lemma finrank_le_reflection (i : I) (μ : I → ℤ) :
-    Module.finrank L (LinearMap.range (ρ.P μ))
-      ≤ Module.finrank L (LinearMap.range (ρ.P (reflect a i μ))) := by
+    Module.finrank R (LinearMap.range (ρ.P μ))
+      ≤ Module.finrank R (LinearMap.range (ρ.P (reflect a i μ))) := by
   obtain ⟨N, hN⟩ := ρ.toPre.exists_bound hht
-  have hw : WordForm.wd L (List.replicate N i) ∈ WordForm.Len L I N := by
-    simpa using WordForm.wd_len (A := L) (List.replicate N i)
+  have hw : WordForm.wd R (List.replicate N i) ∈ WordForm.Len R I N := by
+    simpa using WordForm.wd_len (A := R) (List.replicate N i)
   have hF : ρ.F i ^ N = 0 := by
     have h := (hN N le_rfl _ hw).1
     rwa [QPre.fw_wd, List.map_replicate, List.prod_replicate] at h
@@ -68,9 +68,10 @@ lemma finrank_le_reflection (i : I) (μ : I → ℤ) :
     rw [if_pos rfl, Module.End.mul_apply, LinearMap.smul_apply, hz, LinearMap.sub_apply,
       sub_eq_iff_eq_add, add_comm] at h1
     exact h1
-  have hU' : ∀ m : ℤ, m ≠ 0 → IsUnit (qIntZ (q ^ d i) m : L) := fun m hm => (hU i m hm).isUnit
+  have hU' : ∀ m : ℤ, m ≠ 0 → IsUnit (qIntZ (q ^ d i) m : R) := hU i
+  haveI : Module.Finite R (LinearMap.range (ρ.P (reflect a i μ))) := Module.Finite.range _
   -- a power of `F_i` or `E_i` is injective on the weight space, and changes `μ` to `s_i μ`
-  suffices h : ∃ S : Module.End L M, S * ρ.P μ = ρ.P (reflect a i μ) * S ∧
+  suffices h : ∃ S : Module.End R M, S * ρ.P μ = ρ.P (reflect a i μ) * S ∧
       ∀ z, ρ.P μ z = z → S z = 0 → z = 0 by
     obtain ⟨S, h1, h2⟩ := h
     have h3 : ∀ z ∈ LinearMap.range (ρ.P μ), S z ∈ LinearMap.range (ρ.P (reflect a i μ)) := by
@@ -95,8 +96,8 @@ lemma finrank_le_reflection (i : I) (μ : I → ℤ) :
 
 /-- **Weyl-group invariance of the weight multiplicities.** -/
 theorem finrank_reflection (i : I) (μ : I → ℤ) :
-    Module.finrank L (LinearMap.range (ρ.P (reflect a i μ)))
-      = Module.finrank L (LinearMap.range (ρ.P μ)) := by
+    Module.finrank R (LinearMap.range (ρ.P (reflect a i μ)))
+      = Module.finrank R (LinearMap.range (ρ.P μ)) := by
   refine le_antisymm ?_ (finrank_le_reflection ρ hht ha hU i μ)
   have h := finrank_le_reflection ρ hht ha hU i (reflect a i μ)
   rwa [reflect_reflect ha] at h
@@ -173,7 +174,7 @@ theorem quantum_weight_multiplicities {I : Type} [DecidableEq I] [Fintype I] {a 
   · intro V N _ _ _ _ lam ρ σ v w hv hv0 hw hw0 μ
     exact QWt.finrank_all h hoff hr hv hv0 hw hw0 μ
   · intro V _ _ _ ρ i μ
-    exact QWt.finrank_reflection ρ hht h.diag (fun i _ hm => QWt.qIntZ_ne_zero_all h hr i hm) i μ
+    exact QWt.finrank_reflection ρ hht h.diag (fun i _ hm => (QWt.qIntZ_ne_zero_all h hr i hm).isUnit) i μ
   · intro V₁ V₂ N₁ N₂ _ _ _ _ _ _ _ _ lam₁ lam₂ ρ₁ ρ₂ σ₁ σ₂ v₁ v₂ w₁ w₂ hv₁ hv₂ hw₁ hw₂ h1 h2 h3 h4 ν
     exact QWt.tensor_rule_all h hoff hr hv₁ hv₂ hw₁ hw₂ h1 h2 h3 h4 ν
 

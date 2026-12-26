@@ -1,0 +1,3 @@
+This remark records properties of the modes of the [vertex operator algebra](#def:vertex-operator).
+
+Negative powers are polynomials in $\sigma_n$, since $\sigma_n^{-1} = \sigma_n - (q - q^{-1})$, so a mode with $m < 0$ is a combination of the modes with $m \geq 0$. Each mode is a right $H_n$-module map, and nothing makes it commute with left multiplication by $H_n$. The Hecke relation gives $a_{m+2} = (q - q^{-1})\, a_{m+1} + a_m$, so every mode is a combination of the two channel modes $a_0$ and $a_1$. The Markov trace of the insertion is the trace of its mode at the vacuum, $\mathrm{tr}_M\bigl(a\,\sigma_n^{m}\bigr) = \mathrm{tr}_n\bigl(a_m(1)\bigr)$; the scalar $\mathrm{tr}_M\bigl(\check{R}_{(a)} z^m\bigr)$ is a trace and not itself an operator.

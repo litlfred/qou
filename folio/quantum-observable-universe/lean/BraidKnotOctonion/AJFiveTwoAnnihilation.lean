@@ -1,4 +1,5 @@
 import BraidKnotOctonion.AJFigureEight
+import MathlibExt.UnitSpecialization
 import QCalculus.HabiroTailStar
 
 /-!
@@ -62,12 +63,14 @@ A linear recursion fixes its formal solutions only up to a factor `c(ħ)` that
 does not depend on the colour, so it cannot pin the Ohtsuki coefficients `κ_i`
 of `⟨5₂⟩_N`; those are the normalisation of the formal solution at `u = 0`. The
 recursion is the input for the `u`-dependence; `κ_i` need the saddle-point
-(formal Gaussian) expansion. The equality of Masbaum's formula with the coloured
-Jones polynomial is cited, not proved.
+(formal Gaussian) expansion. That the tower is the coloured Jones polynomial of the
+diagram of `5₂` is `eval_cj_fiveTwo`, with `coloredJones52_eq_sum`, in `QOU/MassTheory/TwistKnotColouredJonesExamples`.
 
 ## Base ring (§7c)
 
-`{K : Type*} [Field K]`; hypothesis `q ≠ 0` only. No `ℝ`, `ℂ`, ordering or limit.
+`fiveTwoOperator_annihilates` holds at every unit `q` of every commutative ring. The telescope
+clears denominators in a field, and the identity moves to the ring by
+`LaurentAtUnit.atUnit_eq_of_field`. No `ℝ`, `ℂ`, ordering or limit.
 
 -- Ref: [masbaum2003] Masbaum, Skein-theoretical derivation of some formulas of Habiro, Algebr. Geom. Topol. 3 (2003) 537-556.
 -- Ref: [garoufalidis-sun2010] Garoufalidis, Sun, The non-commutative A-polynomial of twist knots, J. Knot Theory Ramifications 19 (2010) 1571-1595.
@@ -158,7 +161,7 @@ end Inner
 
 section Tower
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- `h_n = q^n u_n`, the `5₂` cyclotomic coefficient in Masbaum's normalisation. -/
 def masbaumH (q : K) (n : ℕ) : K := q ^ n * masbaumU q n
@@ -176,25 +179,31 @@ theorem masbaumH_one (q : K) : masbaumH q 1 = q * (1 + q ^ 2) := by
   simp [masbaumH, masbaumU, twistS, Finset.sum_range_succ, gaussBinom_self]
 
 /-- The colour product `∏_{j=1}^{n} (1 − y q^j)(1 − y⁻¹ q^j) = (yq;q)_n (y⁻¹q;q)_n`. -/
-def colourQ (q y : K) (n : ℕ) : K :=
-  ∏ j ∈ range n, ((1 - y * q ^ (j + 1)) * (1 - y⁻¹ * q ^ (j + 1)))
+noncomputable def colourQ (q y : K) (n : ℕ) : K :=
+  ∏ j ∈ range n, ((1 - y * q ^ (j + 1)) * (1 - Ring.inverse y * q ^ (j + 1)))
 
 theorem colourQ_succ (q y : K) (n : ℕ) :
-    colourQ q y (n + 1) = colourQ q y n * ((1 - y * q ^ (n + 1)) * (1 - y⁻¹ * q ^ (n + 1))) := by
+    colourQ q y (n + 1) = colourQ q y n * ((1 - y * q ^ (n + 1)) * (1 - Ring.inverse y * q ^ (n + 1))) := by
   unfold colourQ; rw [Finset.prod_range_succ]
 
 /-- `colourQ q (q^M) n = 0` once `n ≥ M ≥ 1`: the `j = M` factor is `1 − q^{−M} q^M`. -/
-theorem colourQ_pow_eq_zero {q : K} (hq : q ≠ 0) {M n : ℕ} (hM : 1 ≤ M) (hn : M ≤ n) :
+theorem colourQ_pow_eq_zero {q : K} (hq : IsUnit q) {M n : ℕ} (hM : 1 ≤ M) (hn : M ≤ n) :
     colourQ q (q ^ M) n = 0 := by
   unfold colourQ
   refine Finset.prod_eq_zero (i := M - 1) (Finset.mem_range.mpr (by omega)) ?_
   have h1 : M - 1 + 1 = M := by omega
-  rw [h1, inv_mul_cancel₀ (pow_ne_zero _ hq), sub_self, mul_zero]
+  rw [h1, Ring.inverse_mul_cancel _ (hq.pow M), sub_self, mul_zero]
 
 /-- **The coloured Jones tower of `5₂`** (Masbaum's cyclotomic form, `J_1 = 1`):
 `J_N = ∑_{n<N} h_n (q^{N+1};q)_n (q^{1−N};q)_n`. -/
-def coloredJones52 (q : K) (N : ℕ) : K :=
+noncomputable def coloredJones52 (q : K) (N : ℕ) : K :=
   ∑ n ∈ range N, masbaumH q n * colourQ q (q ^ N) n
+
+/-- The tower with `q⁻¹ ^ N` in place of `(q ^ N)⁻¹`. -/
+theorem coloredJones52_eq_sum (q : K) (N : ℕ) :
+    coloredJones52 q N = ∑ n ∈ range N, q ^ n * masbaumU q n
+      * ∏ j ∈ range n, ((1 - q ^ N * q ^ (j + 1)) * (1 - Ring.inverse q ^ N * q ^ (j + 1))) := by
+  simp only [coloredJones52, masbaumH, colourQ, Ring.inverse_pow]
 
 /-! ## The operator -/
 
@@ -222,7 +231,7 @@ def fiveTwoOperator : QDifferenceOperator K where
   rhs := fiveTwoRhs
 
 /-- The top coefficient is `1` at `m = 0`, so the operator is nontrivial at every `q`. -/
-theorem fiveTwoOperator_nontrivial (q : K) : NontrivialAt (fiveTwoOperator (K := K)) q :=
+theorem fiveTwoOperator_nontrivial [Nontrivial K] (q : K) : NontrivialAt (fiveTwoOperator (K := K)) q :=
   ⟨0, by simp [fiveTwoOperator, fiveTwoCoeff]⟩
 
 /-- The A-polynomial of `5₂` (CCGLS, up to `L ↔ L⁻¹`). -/
@@ -238,6 +247,12 @@ theorem fiveTwoOperator_specializes (L M : K) :
       = -((M - 1) ^ 3 * (M + 1) ^ 3 * (M ^ 2 + 1) ^ 2) * aPolyFiveTwo L M := by
   simp only [fiveTwoCoeff, aPolyFiveTwo]
   ring
+
+end Tower
+
+section Tower
+
+variable {K : Type*} [Field K]
 
 /-! ## The certificate -/
 
@@ -293,36 +308,36 @@ theorem colourQ_core0 (q x : K) (m : ℕ) :
     colourQ q x (m + 3) = (1 - x * q) * (1 - x * q ^ 2) * (1 - x * q ^ 3) * coreP q x m
       * coreM q x m * ((1 - x⁻¹ * q ^ (m + 1)) * (1 - x⁻¹ * q ^ (m + 2)) * (1 - x⁻¹ * q ^ (m + 3))) := by
   induction m with
-  | zero => simp [colourQ, coreP, coreM, Finset.prod_range_succ]; ring
+  | zero => simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]; ring
   | succ m ih =>
-    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, ih, coreP_succ, coreM_succ]
+    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, Ring.inverse_eq_inv', ih, coreP_succ, coreM_succ]
     ring
 
 theorem colourQ_core1 {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
     colourQ q (q * x) (m + 3) = (1 - x * q ^ 2) * (1 - x * q ^ 3) * (1 - x⁻¹) * coreP q x m
       * coreM q x m * ((1 - x * q ^ (m + 4)) * (1 - x⁻¹ * q ^ (m + 1)) * (1 - x⁻¹ * q ^ (m + 2))) := by
   induction m with
-  | zero => simp [colourQ, coreP, coreM, Finset.prod_range_succ]; field_simp
+  | zero => simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]; field_simp
   | succ m ih =>
-    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, ih, coreP_succ, coreM_succ]
+    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, Ring.inverse_eq_inv', ih, coreP_succ, coreM_succ]
     field_simp; ring
 
 theorem colourQ_core2 {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
     colourQ q (q ^ 2 * x) (m + 3) = (1 - x * q ^ 3) * (1 - x⁻¹ / q) * (1 - x⁻¹) * coreP q x m
       * coreM q x m * ((1 - x * q ^ (m + 4)) * (1 - x * q ^ (m + 5)) * (1 - x⁻¹ * q ^ (m + 1))) := by
   induction m with
-  | zero => simp [colourQ, coreP, coreM, Finset.prod_range_succ]; field_simp
+  | zero => simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]; field_simp
   | succ m ih =>
-    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, ih, coreP_succ, coreM_succ]
+    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, Ring.inverse_eq_inv', ih, coreP_succ, coreM_succ]
     field_simp; ring
 
 theorem colourQ_core3 {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
     colourQ q (q ^ 3 * x) (m + 3) = (1 - x⁻¹ / q ^ 2) * (1 - x⁻¹ / q) * (1 - x⁻¹) * coreP q x m
       * coreM q x m * ((1 - x * q ^ (m + 4)) * (1 - x * q ^ (m + 5)) * (1 - x * q ^ (m + 6))) := by
   induction m with
-  | zero => simp [colourQ, coreP, coreM, Finset.prod_range_succ]; field_simp
+  | zero => simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]; field_simp
   | succ m ih =>
-    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, ih, coreP_succ, coreM_succ]
+    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, Ring.inverse_eq_inv', ih, coreP_succ, coreM_succ]
     field_simp; ring
 
 theorem certR_core {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
@@ -336,7 +351,7 @@ theorem certR_core {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
     ring
 
 /-- The four colour shifts weighted by the operator — the summand of the telescope. -/
-def fiveTwoSummand (q x : K) (n : ℕ) : K :=
+noncomputable def fiveTwoSummand (q x : K) (n : ℕ) : K :=
   fiveTwoCoeff 0 q x * (masbaumH q n * colourQ q x n)
     + fiveTwoCoeff 1 q x * (masbaumH q n * colourQ q (q * x) n)
     + fiveTwoCoeff 2 q x * (masbaumH q n * colourQ q (q ^ 2 * x) n)
@@ -367,7 +382,7 @@ theorem local_step_low {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (n : ℕ) (hn : n
   generalize masbaumH q n = h0
   generalize masbaumH q (n + 1) = h1
   interval_cases n <;>
-  · simp only [colourQ, certR, Finset.prod_range_succ, Finset.prod_range_zero, fiveTwoCoeff, certW,
+  · simp only [colourQ, Ring.inverse_eq_inv', certR, Finset.prod_range_succ, Finset.prod_range_zero, fiveTwoCoeff, certW,
       mul_inv, one_mul, pow_zero, zero_add, mul_one, pow_one]
     field_simp
     ring
@@ -389,14 +404,14 @@ theorem coloredJones52_eq_extended {q : K} (hq : q ≠ 0) {M L : ℕ} (hM : 1 �
   rw [Finset.sum_range_add]
   have : ∀ k ∈ range d, masbaumH q (M + k) * colourQ q (q ^ M) (M + k) = 0 := by
     intro k _
-    rw [colourQ_pow_eq_zero hq hM (by omega), mul_zero]
+    rw [colourQ_pow_eq_zero hq.isUnit hM (by omega), mul_zero]
   rw [Finset.sum_eq_zero this, add_zero]
 
 /-- **The `5₂` coloured Jones tower satisfies the order-3 recursion at every `q ≠ 0`**,
 roots of unity included, for every colour `N ≥ 0`:
 
     ∑_{j=0}^{3} a_j(q, q^N) · J_{N+j}(q) = rhs(q, q^N). -/
-theorem fiveTwoOperator_annihilates {q : K} (hq : q ≠ 0) :
+theorem fiveTwoOperator_annihilates_field {q : K} (hq : q ≠ 0) :
     Annihilates (fiveTwoOperator (K := K)) q (coloredJones52 q) := by
   intro N
   show ∑ j ∈ range (3 + 1), fiveTwoCoeff j q (q ^ N) * coloredJones52 q (N + j)
@@ -429,10 +444,65 @@ theorem fiveTwoOperator_annihilates {q : K} (hq : q ≠ 0) :
     certG_zero hq hx]
   ring
 
-/-- `coloredJones52` is q-holonomic at every `q ≠ 0`, with an explicit witness. -/
-theorem coloredJones52_qholonomic {q : K} (hq : q ≠ 0) : IsQHolonomic q (coloredJones52 q) :=
+end Tower
+
+/-! ## From the field to every commutative ring -/
+
+section Ring
+
+open LaurentPolynomial LaurentAtUnit
+
+variable {A B : Type*} [CommRing A] [CommRing B]
+
+theorem map_masbaumH (f : A →+* B) (q : A) (n : ℕ) : f (masbaumH q n) = masbaumH (f q) n := by
+  induction n using Nat.twoStepInduction with
+  | zero => simp [masbaumH_zero]
+  | one => simp [masbaumH_one]
+  | more n h0 h1 => simp only [masbaumH_rec, map_sub, map_mul, map_add, map_pow, map_one, h0, h1]
+
+theorem map_coloredJones52 (f : A →+* B) {q : A} (hq : IsUnit q) (N : ℕ) :
+    f (coloredJones52 q N) = coloredJones52 (f q) N := by
+  simp only [coloredJones52, colourQ, map_sum, map_mul, map_prod, map_sub, map_one, map_pow,
+    map_masbaumH, map_ringInverse f (hq.pow N)]
+
+theorem map_fiveTwoCoeff (f : A →+* B) (q m : A) (j : ℕ) :
+    f (fiveTwoCoeff j q m) = fiveTwoCoeff j (f q) (f m) := by
+  match j with
+  | 0 | 1 | 2 | 3 =>
+    simp only [fiveTwoCoeff, map_mul, map_neg, map_sub, map_add, map_pow, map_one, map_ofNat]
+  | _ + 4 => simp only [fiveTwoCoeff, map_zero]
+
+theorem map_fiveTwoRhs (f : A →+* B) (q m : A) : f (fiveTwoRhs q m) = fiveTwoRhs (f q) (f m) := by
+  simp only [fiveTwoRhs, map_mul, map_neg, map_sub, map_add, map_pow, map_one]
+
+theorem map_fiveTwo_sum (f : A →+* B) {q : A} (hq : IsUnit q) (N : ℕ) :
+    f (∑ j ∈ range (3 + 1), fiveTwoCoeff j q (q ^ N) * coloredJones52 q (N + j))
+      = ∑ j ∈ range (3 + 1), fiveTwoCoeff j (f q) (f q ^ N) * coloredJones52 (f q) (N + j) := by
+  simp only [map_sum, map_mul, map_fiveTwoCoeff, map_coloredJones52 f hq, map_pow]
+
+/-- **The explicit order-3 operator annihilates the coloured Jones tower of `5₂` at every unit
+`q` of every commutative ring**, roots of unity included. -/
+theorem fiveTwoOperator_annihilates {q : A} (hq : IsUnit q) :
+    Annihilates (fiveTwoOperator (K := A)) q (coloredJones52 q) := by
+  obtain ⟨u, rfl⟩ := hq
+  intro N
+  show ∑ j ∈ range (3 + 1), fiveTwoCoeff j (u : A) ((u : A) ^ N) * coloredJones52 (u : A) (N + j)
+    = fiveTwoRhs (u : A) ((u : A) ^ N)
+  have key := atUnit_eq_of_field
+    (x := ∑ j ∈ range (3 + 1),
+      fiveTwoCoeff j (T 1 : ℤ[T;T⁻¹]) (T 1 ^ N) * coloredJones52 (T 1) (N + j))
+    (y := fiveTwoRhs (T 1) (T 1 ^ N))
+    (by
+      rw [map_fiveTwo_sum _ isUnit_T_one, map_fiveTwoRhs, map_pow]
+      exact fiveTwoOperator_annihilates_field genericQ_ne_zero N) u
+  rwa [map_fiveTwo_sum _ isUnit_T_one, map_fiveTwoRhs, map_pow, atUnit_T] at key
+
+/-- `coloredJones52` is q-holonomic at every unit `q` of a nontrivial commutative ring, with an
+explicit witness. -/
+theorem coloredJones52_qholonomic [Nontrivial A] {q : A} (hq : IsUnit q) :
+    IsQHolonomic q (coloredJones52 q) :=
   ⟨fiveTwoOperator, fiveTwoOperator_nontrivial q, fiveTwoOperator_annihilates hq⟩
 
-end Tower
+end Ring
 
 end QOU.BraidKnot.AJFiveTwo

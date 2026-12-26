@@ -7,6 +7,7 @@ export default proof({
     "prop:knot-indexed-convolution-grid",
     "def:hq-bi-filtration",
     "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
     "prop:full-pole-structure-mass-trace",
   ],
   cites: ["jones1987"],

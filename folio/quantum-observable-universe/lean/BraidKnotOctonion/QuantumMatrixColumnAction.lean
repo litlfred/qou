@@ -17,7 +17,7 @@ that of quantum matrices with two rows. The generators `E_p = E_{p,p+1}`, `F_p =
 the rows, so it commutes with `Δ(X)`; and `T = τ R (−q)^D` by `weylOp_eq_columnR`, where `(−q)^D` also
 commutes with `Δ(X)`.
 
--- Ref: [toledanolaredo2002] §5–6.
+-- Ref: [toledano-laredo2000] §5–6.
 -/
 
 namespace QOU.Mass.QuantumSl2.Alg
@@ -694,23 +694,23 @@ noncomputable def colActFop (q qi : R) (n p : ℕ) : Module.End R (Fock R n ⊗[
     opT _ _ (rootVec q qi qi n (p + 1) p ⊗ₜ[R] colK qi q n p)
 
 /-- The exchange of the rows. -/
-noncomputable abbrev flip (R : Type u) [CommRing R] (n : ℕ) :
+noncomputable abbrev rowFlip (R : Type u) [CommRing R] (n : ℕ) :
     Fock R n ⊗[R] Fock R n ≃ₗ[R] Fock R n ⊗[R] Fock R n :=
   TensorProduct.comm R (Fock R n) (Fock R n)
 
 lemma flip_colActE (p : ℕ) (w : Fock R n ⊗[R] Fock R n) :
-    flip R n (colActEop q qi n p w) = colActE q qi n p (flip R n w) := by
+    rowFlip R n (colActEop q qi n p w) = colActE q qi n p (rowFlip R n w) := by
   induction w with
   | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add, hx, hy]
-  | tmul x y => exact (map_add (flip R n) _ _).trans rfl
+  | tmul x y => exact (map_add (rowFlip R n) _ _).trans rfl
 
 lemma flip_colActF (p : ℕ) (w : Fock R n ⊗[R] Fock R n) :
-    flip R n (colActFop q qi n p w) = colActF q qi n p (flip R n w) := by
+    rowFlip R n (colActFop q qi n p w) = colActF q qi n p (rowFlip R n w) := by
   induction w with
   | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add, hx, hy]
-  | tmul x y => exact (map_add (flip R n) _ _).trans rfl
+  | tmul x y => exact (map_add (rowFlip R n) _ _).trans rfl
 
 section Intertwine
 
@@ -727,11 +727,11 @@ lemma columnR_comm {c : Module.End R (Fock R n ⊗[R] Fock R n)}
     (hc : c (rowMon R a b) = α • rowMon R a₁ b₁ + β • rowMon R a₂ b₂)
     (h1 : α ≠ 0 → ∑ l, a₁ l = ∑ l, a l ∧ ∑ l, b₁ l = ∑ l, b l)
     (h2 : β ≠ 0 → ∑ l, a₂ l = ∑ l, a l ∧ ∑ l, b₂ l = ∑ l, b l) :
-    flip R n (columnR s si K n (c (rowMon R a b))) = c (flip R n (columnR s si K n (rowMon R a b))) := by
+    rowFlip R n (columnR s si K n (c (rowMon R a b))) = c (rowFlip R n (columnR s si K n (rowMon R a b))) := by
   have hv : ∀ {γ : R} {a' b' : Fin (n + 1) → ℕ},
       (γ ≠ 0 → ∑ l, a' l = ∑ l, a l ∧ ∑ l, b' l = ∑ l, b l) →
       weylOp (rowRepn hsi hu' hu n) K (((∑ l, a l : ℕ) : ℤ) - (∑ l, b l : ℕ)) (γ • rowMon R a' b') =
-        (-s ^ 2) ^ (∑ l, a l) • flip R n (columnR s si K n (γ • rowMon R a' b')) := by
+        (-s ^ 2) ^ (∑ l, a l) • rowFlip R n (columnR s si K n (γ • rowMon R a' b')) := by
     intro γ a' b' h
     by_cases h0 : γ = 0
     · rw [h0, zero_smul]; simp only [map_zero, smul_zero]
@@ -747,8 +747,8 @@ lemma columnR_comm {c : Module.End R (Fock R n ⊗[R] Fock R n)}
   rw [one_smul] at h4
   have h5 := (hv h1).symm
   have h6 := (hv h2).symm
-  have h7 : (-s ^ 2) ^ (∑ l, a l) • flip R n (columnR s si K n (c (rowMon R a b))) =
-      (-s ^ 2) ^ (∑ l, a l) • c (flip R n (columnR s si K n (rowMon R a b))) := by
+  have h7 : (-s ^ 2) ^ (∑ l, a l) • rowFlip R n (columnR s si K n (c (rowMon R a b))) =
+      (-s ^ 2) ^ (∑ l, a l) • c (rowFlip R n (columnR s si K n (rowMon R a b))) := by
     rw [← map_smul c, ← h4, h3, hc, map_add, map_add, map_add, smul_add, h5, h6]
   have hs : IsUnit ((-s ^ 2) ^ (∑ l, a l)) :=
     ((isUnit_iff_exists_inv.2 ⟨si, hsi⟩).pow 2).neg.pow _
@@ -764,7 +764,7 @@ theorem columnR_colActE {p : ℕ} (hp : p + 1 < n + 1) (a b : Fin (n + 1) → �
     (hK : ∑ l, a l + ∑ l, b l < K) :
     columnR s si K n (colActE (s ^ 2) (si ^ 2) n p (rowMon R a b)) =
       colActEop (s ^ 2) (si ^ 2) n p (columnR s si K n (rowMon R a b)) := by
-  refine (flip R n).injective ?_
+  refine (rowFlip R n).injective ?_
   rw [flip_colActE]
   exact columnR_comm hsi hu' hu (rowE_colActE hp) (rowF_colActE hp) a b hK
     (colActE_rowMon p a b) (fun h => ⟨sum_move (by omega) hp h, rfl⟩)
@@ -775,7 +775,7 @@ theorem columnR_colActF {p : ℕ} (hp : p + 1 < n + 1) (a b : Fin (n + 1) → �
     (hK : ∑ l, a l + ∑ l, b l < K) :
     columnR s si K n (colActF (s ^ 2) (si ^ 2) n p (rowMon R a b)) =
       colActFop (s ^ 2) (si ^ 2) n p (columnR s si K n (rowMon R a b)) := by
-  refine (flip R n).injective ?_
+  refine (rowFlip R n).injective ?_
   rw [flip_colActF]
   exact columnR_comm hsi hu' hu (rowE_colActF hp) (rowF_colActF hp) a b hK
     (colActF_rowMon p a b) (fun h => ⟨sum_move (s := s) (si := si) (c := (1 : R)) hp (by omega) (by rwa [mul_one]), rfl⟩)

@@ -27,8 +27,10 @@ theorem csMargin_rho_eq {π : ℝ} (hπ : 0 < π) :
     have hden : (Real.sqrt (3 * (8 / (9 * π ^ 2)))) ^ 2 = 3 * (8 / (9 * π ^ 2)) :=
       Real.sq_sqrt hrad
     have h6 : (Real.sqrt 6) ^ 2 = 6 := Real.sq_sqrt (by norm_num)
-    rw [div_pow, hden, csMargin_rhoSq_eq π hπ', div_pow, mul_pow, h6]
-    norm_num
+    have h := csMargin_rhoSq_eq (A := 8 / (5 * π)) (V := 8 / (9 * π ^ 2)) (isUnit_iff_ne_zero.2 hπ')
+      (by field_simp) (by field_simp)
+    rw [div_pow, hden, div_pow (2 * _), mul_pow, h6, div_eq_div_iff (by positivity) (by norm_num)]
+    linear_combination h
   calc (8 / (5 * π)) / Real.sqrt (3 * (8 / (9 * π ^ 2)))
       = Real.sqrt (((8 / (5 * π)) / Real.sqrt (3 * (8 / (9 * π ^ 2)))) ^ 2) :=
         (Real.sqrt_sq hlhs).symm

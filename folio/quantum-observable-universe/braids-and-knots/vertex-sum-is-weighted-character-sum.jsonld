@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-vertex-sum-is-weighted-character-sum",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vertex-sum-is-weighted-character-sum",
+  "kind": "proposition",
+  "title": "On three strands the vertex-model sum, the weighted character sum and the Markov trace agree",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vertex-sum-is-weighted-character-sum"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "markov-trace",
+    "vertex-model",
+    "character",
+    "schur-weyl"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.partition_unification_H3_sl3_twentyseven_state",
+  "text": "vertex-sum-is-weighted-character-sum.md",
+  "provenance": "authored"
+}

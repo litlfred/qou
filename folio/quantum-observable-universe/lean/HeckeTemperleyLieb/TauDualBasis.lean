@@ -53,12 +53,12 @@ namespace QOU.Hecke.TwBasis
 
 open QOU.Hecke.SymmetricCoxeter
 
-variable (K : Type*) [Field K] (q : K) (n : ℕ)
+variable (K : Type*) [CommRing K] (q : K) (n : ℕ)
 
 /-- **The `τ`-dual of `T_w`**: `q^{-ℓ(w)} · T_{w⁻¹}`. -/
 noncomputable def TwDual (w : Equiv.Perm (Fin (n + 1))) :
     QOU.Hecke.IwahoriHecke K q n :=
-  (q ^ (permCoxeterSystem n).length w)⁻¹ • Tw K q n w⁻¹
+  Ring.inverse (q ^ (permCoxeterSystem n).length w) • Tw K q n w⁻¹
 
 /-- The **off-diagonal** half of duality, with no hypothesis on `q`. -/
 theorem TwDual_apply_ne {v w : Equiv.Perm (Fin (n + 1))} (h : v ≠ w) :
@@ -68,21 +68,21 @@ theorem TwDual_apply_ne {v w : Equiv.Perm (Fin (n + 1))} (h : v ≠ w) :
 
 /-- **`τ(T_v · T^∨_w) = δ_{v,w}`** — the dual-basis property.
 
-    Only the diagonal case uses `q ≠ 0`, to cancel `q^{-ℓ(w)}` against
+    Only the diagonal case uses that `q` is a unit, to cancel `q^{-ℓ(w)}` against
     `q^{ℓ(w)}`; the vanishing off the diagonal is unconditional
     (`TwDual_apply_ne`). -/
-theorem tau_Tw_mul_TwDual (hq : q ≠ 0) (v w : Equiv.Perm (Fin (n + 1))) :
+theorem tau_Tw_mul_TwDual (hq : IsUnit q) (v w : Equiv.Perm (Fin (n + 1))) :
     tau K q n (Tw K q n v * TwDual K q n w) = if v = w then 1 else 0 := by
   by_cases h : v = w
   · subst h
     rw [TwDual, mul_smul_comm, map_smul, tau_Tw_mul_Tw, smul_eq_mul, if_pos rfl,
       if_pos rfl]
-    exact inv_mul_cancel₀ (pow_ne_zero _ hq)
+    exact Ring.inverse_mul_cancel _ (hq.pow _)
   · rw [if_neg h]
     exact TwDual_apply_ne K q n h
 
 /-- The mirror statement, from `tau_mul_comm`. -/
-theorem tau_TwDual_mul_Tw (hq : q ≠ 0) (v w : Equiv.Perm (Fin (n + 1))) :
+theorem tau_TwDual_mul_Tw (hq : IsUnit q) (v w : Equiv.Perm (Fin (n + 1))) :
     tau K q n (TwDual K q n w * Tw K q n v) = if v = w then 1 else 0 := by
   rw [tau_mul_comm, tau_Tw_mul_TwDual K q n hq]
 
@@ -95,24 +95,27 @@ duality then buys is that the `T_w`-coordinates of any element are *values of
 
 /-- **The dual family is a basis.**  `Basis.reindex` along `w ↦ w⁻¹` (an
     involution, so its own inverse) followed by `Basis.unitsSMul`. -/
-noncomputable def TwDualBasis (hq : q ≠ 0) :
+noncomputable def TwDualBasis (hq : IsUnit q) :
     Module.Basis (Equiv.Perm (Fin (n + 1))) K (QOU.Hecke.IwahoriHecke K q n) :=
   ((basisTwOfField K q n).reindex (Equiv.inv (Equiv.Perm (Fin (n + 1))))).unitsSMul
-    fun w => (Units.mk0 (q ^ (permCoxeterSystem n).length w) (pow_ne_zero _ hq))⁻¹
+    fun w => (hq.unit ^ (permCoxeterSystem n).length w)⁻¹
 
-@[simp] theorem coe_TwDualBasis (hq : q ≠ 0) :
+@[simp] theorem coe_TwDualBasis (hq : IsUnit q) :
     ⇑(TwDualBasis K q n hq) = TwDual K q n := by
   funext w
   rw [TwDualBasis, Module.Basis.unitsSMul_apply, Module.Basis.reindex_apply,
     coe_basisTwOfField, TwDual]
-  simp [Units.smul_def]
+  have h : q ^ (permCoxeterSystem n).length w
+      = ((hq.unit ^ (permCoxeterSystem n).length w : Kˣ) : K) := by simp
+  rw [h, Ring.inverse_unit, Units.smul_def]
+  rfl
 
 /-- **Coordinates are values of `τ`**: the `T_w`-coordinate of `y` is
     `τ(y · T^∨_w)`.
 
     This is the practical content of duality — it turns "what is the coefficient
     of `T_w` in `y`" into a single evaluation of the trace. -/
-theorem repr_eq_tau_mul_TwDual (hq : q ≠ 0) (y : QOU.Hecke.IwahoriHecke K q n)
+theorem repr_eq_tau_mul_TwDual (hq : IsUnit q) (y : QOU.Hecke.IwahoriHecke K q n)
     (w : Equiv.Perm (Fin (n + 1))) :
     (basisTwOfField K q n).repr y w = tau K q n (y * TwDual K q n w) := by
   classical
@@ -130,14 +133,14 @@ theorem repr_eq_tau_mul_TwDual (hq : q ≠ 0) (y : QOU.Hecke.IwahoriHecke K q n)
 
 /-- **The expansion.**  Every element is its `τ`-coordinates against the dual
     family, on the `T_w` basis. -/
-theorem sum_tau_mul_TwDual_smul_Tw (hq : q ≠ 0) (y : QOU.Hecke.IwahoriHecke K q n) :
+theorem sum_tau_mul_TwDual_smul_Tw (hq : IsUnit q) (y : QOU.Hecke.IwahoriHecke K q n) :
     ∑ w, tau K q n (y * TwDual K q n w) • Tw K q n w = y := by
   conv_rhs => rw [← Module.Basis.sum_repr (basisTwOfField K q n) y]
   exact Finset.sum_congr rfl fun w _ => by
     rw [repr_eq_tau_mul_TwDual K q n hq, coe_basisTwOfField]
 
 /-- The dual-side coordinates: expanding on `T^∨` reads off `τ(T_w · y)`. -/
-theorem TwDualBasis_repr (hq : q ≠ 0) (y : QOU.Hecke.IwahoriHecke K q n)
+theorem TwDualBasis_repr (hq : IsUnit q) (y : QOU.Hecke.IwahoriHecke K q n)
     (w : Equiv.Perm (Fin (n + 1))) :
     (TwDualBasis K q n hq).repr y w = tau K q n (Tw K q n w * y) := by
   classical
@@ -152,7 +155,7 @@ theorem TwDualBasis_repr (hq : q ≠ 0) (y : QOU.Hecke.IwahoriHecke K q n)
     exact absurd (Finset.mem_univ w) h
 
 /-- The **mirror expansion**, on the dual family. -/
-theorem sum_tau_Tw_mul_smul_TwDual (hq : q ≠ 0) (y : QOU.Hecke.IwahoriHecke K q n) :
+theorem sum_tau_Tw_mul_smul_TwDual (hq : IsUnit q) (y : QOU.Hecke.IwahoriHecke K q n) :
     ∑ w, tau K q n (Tw K q n w * y) • TwDual K q n w = y := by
   conv_rhs => rw [← Module.Basis.sum_repr (TwDualBasis K q n hq) y]
   exact Finset.sum_congr rfl fun w _ => by
@@ -175,7 +178,7 @@ noncomputable def casimir : QOU.Hecke.IwahoriHecke K q n :=
     `τ(a T_w T^∨_v)` on the left and `τ(T_w T^∨_v a)` on the right; those agree
     by `tau_mul_comm`, which is exactly where the *trace* property is spent.
     Without it the two double sums would be different objects. -/
-theorem mul_casimir_comm (hq : q ≠ 0) (a : QOU.Hecke.IwahoriHecke K q n) :
+theorem mul_casimir_comm (hq : IsUnit q) (a : QOU.Hecke.IwahoriHecke K q n) :
     a * casimir K q n = casimir K q n * a := by
   classical
   have hL : a * casimir K q n
@@ -212,7 +215,7 @@ theorem mul_casimir_comm (hq : q ≠ 0) (a : QOU.Hecke.IwahoriHecke K q n) :
     Casimir in the matrix-unit basis of a product of matrix algebras — say
     something about `casimir` itself, once the matrix units are transported
     along a splitting. -/
-theorem casimir_eq_of_dual_pair (hq : q ≠ 0) {κ : Type*} [Fintype κ]
+theorem casimir_eq_of_dual_pair (hq : IsUnit q) {κ : Type*} [Fintype κ]
     (d d' : κ → QOU.Hecke.IwahoriHecke K q n)
     (hd : ∀ y : QOU.Hecke.IwahoriHecke K q n,
       ∑ p, tau K q n (d p * y) • d' p = y) :

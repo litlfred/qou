@@ -15,7 +15,8 @@
   "title": "State-sum and string-net constructions apply only at a root of unity",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-root-of-unity-truncation",
-    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-quantum-six-j-identities"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-root-of-unity-truncation",
   "cites": [

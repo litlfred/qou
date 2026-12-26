@@ -156,7 +156,8 @@ theorem neutral_lepton_pair_strictlyInterior {K : Type*} [Field K] [LinearOrder 
     [IsStrictOrderedRing K] {q : K} (hq : 0 < q) (y : H3Block → K) :
     StrictlyInterior (h3Chars q) y (electronWord ++ positronWord) := by
   have h1 : 1 + stepTwo q q⁻¹ ^ 2 ≠ 0 := by positivity
-  have hstd := (electron_positron_eq_two_photon_all_blocks hq.ne' h1).1
+  have hstd := (electron_positron_eq_two_photon_all_blocks (isUnit_iff_ne_zero.mpr hq.ne')
+      (by rw [Ring.inverse_eq_inv']; exact isUnit_iff_ne_zero.mpr h1)).1
   intro l _
   cases l with
   | triv =>
@@ -319,20 +320,28 @@ theorem gamma_gamma_endpoint_selection_full
     exact ⟨isUnit_iff_ne_zero.mpr (by linarith), hx0, by linarith⟩
   · intro q hq a b c a' b' c' l h ht hs
     have h2 : q ^ 2 - q + 1 ≠ 0 := by nlinarith [sq_nonneg (q - 1)]
-    exact QOU.MassTheory.ElectronNotTwoPhoton.electron_not_two_photon q a b c a' b' c' l hq.ne'
-      (by positivity) h2 (by positivity) h ht hs
+    have h1 : q ^ 2 + 1 ≠ 0 := by positivity
+    have h3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+    exact QOU.MassTheory.ElectronNotTwoPhoton.electron_not_two_photon q a b c a' b' c' l
+      (isUnit_iff_ne_zero.mpr hq.ne') (mem_nonZeroDivisors_of_ne_zero h1)
+      (mem_nonZeroDivisors_of_ne_zero h2) (mem_nonZeroDivisors_of_ne_zero h3) h ht
+      (by rw [hs, Ring.inverse_eq_inv', inv_pow, div_eq_mul_inv])
   · intro q hq hq1
-    have hm : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-    have hp : q + 1 ≠ 0 := by positivity
-    have h4 : q ^ 4 + 1 ≠ 0 := by positivity
-    have h6 : q ^ 4 - q ^ 2 + 1 ≠ 0 := by nlinarith [sq_nonneg (q ^ 2 - 1), sq_nonneg q]
+    have hm : IsUnit (q - 1) := isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr hq1)
+    have hp : IsUnit (q + 1) := isUnit_iff_ne_zero.mpr (by positivity)
+    have h4 : IsUnit (q ^ 4 + 1) := isUnit_iff_ne_zero.mpr (by positivity)
+    have h6 : IsUnit (q ^ 4 - q ^ 2 + 1) :=
+      isUnit_iff_ne_zero.mpr (by nlinarith [sq_nonneg (q ^ 2 - 1), sq_nonneg q])
+    have hu : IsUnit q := isUnit_iff_ne_zero.mpr hq.ne'
     open QOU.MassTheory.ElectronTwoPhotonTL in
-    exact ⟨a₁ q, b₁ q, c₁ q, a₂ q, b₂ q, c₂ q, lam q, lam_ne_zero q hq.ne' hm hp h6,
-      electron_two_photon_block q hq.ne' hm hp h4 h6, electron_two_photon_triv q hm hp h4 h6⟩
+    exact ⟨a₁ q, b₁ q, c₁ q, a₂ q, b₂ q, c₂ q, lam q, (isUnit_lam q hu hm hp h6).ne_zero,
+      electron_two_photon_block q hu hm hp h4 h6, electron_two_photon_triv q hm hp h4 h6⟩
   · intro q hq
     have h1 : 1 + stepTwo q q⁻¹ ^ 2 ≠ 0 := by positivity
     exact ⟨neutral_lepton_pair_strictlyInterior hq,
-      electron_positron_eq_two_photon_all_blocks hq.ne' h1⟩
+      by simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using
+        electron_positron_eq_two_photon_all_blocks (isUnit_iff_ne_zero.mpr hq.ne')
+          (by rw [Ring.inverse_eq_inv']; exact isUnit_iff_ne_zero.mpr h1)⟩
   · intro R A _ _ _ q qinv σ₀ σ₁ hσ₀ b hb
     obtain ⟨e1, e2, e3, e4, e5, e6⟩ := two_photon_neutral_ring q qinv σ₀ σ₁ hσ₀ b hb
     exact ⟨e1, e2, e3, e4, fun u => by rw [Units.mul_inv, e5], e6,

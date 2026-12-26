@@ -12,7 +12,7 @@
   ],
   "label": "thm:rigid-dualizing-examples",
   "kind": "theorem",
-  "title": "Two rigid dualizing complexes",
+  "title": "Two rigid dualizing complexes over a commutative ring",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex",
     "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-oq-su2",

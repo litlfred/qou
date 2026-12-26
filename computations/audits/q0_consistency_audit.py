@@ -208,6 +208,11 @@ def main() -> int:
         # chain: the "category error to chain" that tool's own legend warns
         # about. Bean qou-akdup / dgpc.
         "auditOnly": True,
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "scans source files for stale q0 literals; the q0 digits are search "
+            "patterns and quoted lines, not inputs"
+        ),
         "scriptFile": "computations/audits/q0_consistency_audit.py",
         "description": (
             "Scans compute scripts for stale pre-habiro q₀ literals "

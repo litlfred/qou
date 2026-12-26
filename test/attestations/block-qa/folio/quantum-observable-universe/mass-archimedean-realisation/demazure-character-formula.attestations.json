@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/demazure-character-formula",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/demazure-character-formula"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "adf79597fdfc",
+          "ts": "45a8953aa22b",
+          "lean": "d2843aa66980",
+          "lean_statement": "b77b5395c3f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c41f05ec73f2a9e0c2cea6d1ef9790325bb769e3",
+        "evidence": "Items 1 to 3 are the three parts of demazure_character: bijective restriction to std w ks, weight components and free weight parts of rank the coefficient of demPerm (and of demChar for a partition), and the linear-form criterion over an infinite domain. Proof steps match the modules Cell, Independent, Exchange, Straighten, Count, Spanning, Integral, Character. The last sentence of item 3 (field case) is the usual restatement of the linear-form criterion."
+      }
+    ]
+  }
+}

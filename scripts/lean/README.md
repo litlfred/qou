@@ -39,9 +39,9 @@ export LEAN_NUM_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 \
   - [`../lean-duplicate-fqn-audit.py`](../lean-duplicate-fqn-audit.py) — Detects colliding fully-qualified declaration names across modules.
 - **Vacuity & Soundness Detectors (backing [`../../folio/pipeline/lean-vacuity-axiom-audit.ts`](../../folio/pipeline/lean-vacuity-axiom-audit.ts)):**
   - [`../lib/lean_decl_scan.py`](../lib/lean_decl_scan.py) — Shared comment-blanking & bracket-aware declaration span scanner.
-  - [`../lean-borrowed-name-audit.py`](../lean-borrowed-name-audit.py) — Flags `no-import-wrapper` (`Int`/`Bool` fake Lean).
-  - [`../lean-definition-collapsed-audit.py`](../lean-definition-collapsed-audit.py) — Flags `sub-zero-tautology` (`X - X = 0`) and open-claim collapses.
-  - [`../lean-self-assuming-audit.py`](../lean-self-assuming-audit.py) & [`../lean-vacuous-theorem-scan.py`](../lean-vacuous-theorem-scan.py) — Self-assuming projection and `: True` detectors.
+  - [`lean-local-definition-audits.py`](../../folio-assistant-sci/scripts/lean-local-definition-audits.py) (science layer) — `borrowed-name`, `definition-collapsed` and `zero-placeholder`: theorems that hold by the file's own definitions.
+  - [`lean-shape-audits.py`](../../folio-assistant-sci/scripts/lean-shape-audits.py), [`lean-restatement-audits.py`](../../folio-assistant-sci/scripts/lean-restatement-audits.py), [`lean-assertion-audits.py`](../../folio-assistant-sci/scripts/lean-assertion-audits.py), [`lean-name-audits.py`](../../folio-assistant-sci/scripts/lean-name-audits.py) (science layer) — the other text audits; `python3 scripts/lean-qa.py --list` names each.
+  - [`../lean-self-assuming-audit.py`](../lean-self-assuming-audit.py) — Self-assuming projections; its candidate list feeds three probes here.
   - [`../lean-carrier-inhabited-check.py`](../lean-carrier-inhabited-check.py) & [`../lean-context-class-inhabitation-probe.py`](../lean-context-class-inhabitation-probe.py) — Checks §3b-cond context classes for vacuity or refutability.
 - **Cache Seeding & Gap Filling (Maintainer / Cache-Refresh Only):**
   - [`../build-missing-oleans.py`](../build-missing-oleans.py) — Bottom-up `lean`-direct builder for out-of-cache Mathlib modules.

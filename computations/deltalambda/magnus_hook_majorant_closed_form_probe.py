@@ -47,7 +47,8 @@ sys.path.insert(0, os.path.dirname(_HERE))  # computations/
 
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 140  # pin explicitly (do not rely on an imported side effect)
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(140, mp.mp.dps))  # pin explicitly (do not rely on an imported side effect)
 
 import he4_magnus_omega2_sign_sparse_probe as base  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402

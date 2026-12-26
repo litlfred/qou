@@ -1,0 +1,313 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:48:53.197741+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WeakRunningAndTauLifetimeBridge (exact SymPy ring verification)"
+    },
+    {
+      "name": "michel_poly_factorization_exact_xe",
+      "computed": "0e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "WeakRunningAndTauLifetimeBridge.michel_poly_factorization"
+    },
+    {
+      "name": "michel_poly_unit_interval_bounds_muon_and_tau",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WeakRunningAndTauLifetimeBridge.michel_poly_positive_below_eighth"
+    },
+    {
+      "name": "muon_quartic_vev_scaling_exact",
+      "computed": "0e-98",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "WeakRunningAndTauLifetimeBridge.muon_lifetime_vev_quartic_scaling"
+    },
+    {
+      "name": "kinoshita_sirlin_1L_qed_reduces_muon_width",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WeakRunningAndTauLifetimeBridge.kinoshita_sirlin_reduces_muon_width"
+    },
+    {
+      "name": "van_ritbergen_stuart_2L_qed_positive_counterterm",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateElectroweakContinuumBridge.qed_1loop_2loop_alternating_envelope (2-loop QED sign hierarchy)"
+    },
+    {
+      "name": "tau_mu_over_e_phase_space_ratio_in_unit_interval",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact Michel phase-space universality ratio F(m_mu^2/m_tau^2)/F(m_e^2/m_tau^2)"
+    },
+    {
+      "name": "alpha_s_2loop_rge_residual_at_mtau",
+      "computed": "0e-88",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Exact 2-loop nf=3 MSbar QCD RGE from QOU alpha_s(2 GeV) to m_tau"
+    },
+    {
+      "name": "bnp_fopt_series_strictly_positive_and_monotone",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WeakRunningAndTauLifetimeBridge.tau_hadronic_ratio_fopt_monotone_in_alphas"
+    },
+    {
+      "name": "tau_branching_unitarity_sum_one_exact",
+      "computed": "0e-89",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "WeakRunningAndTauLifetimeBridge.tau_branching_unitarity_and_ordering"
+    },
+    {
+      "name": "tau_lifetime_strictly_decreases_with_rtau",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WeakRunningAndTauLifetimeBridge.tau_lifetime_decreases_with_rtau"
+    },
+    {
+      "name": "ckm_first_row_unitarity_near_one",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU Bring-curve CKM witness (#18921) first-row unitarity"
+    },
+    {
+      "name": "weinberg_fixed_points_ordered_above_s2_MZ",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WeakRunningAndTauLifetimeBridge.weinberg_running_fixed_points_exact"
+    },
+    {
+      "name": "weinberg_threshold_running_strictly_increases_to_ir",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WeakRunningAndTauLifetimeBridge.weinberg_running_strictly_increases_toward_ir"
+    },
+    {
+      "name": "weinberg_analytic_1L_matches_efh2018_to_6e_minus_5",
+      "computed": "4.681686718785543294490825150915197623285330095239741176426973315488389587809378793877e-5",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "6e-5",
+      "source": "1-loop analytic threshold sum (with QOU SVZ-VMD da_had5) vs Erler-Ferro-Hernandez (2018, JHEP 03, 196)"
+    },
+    {
+      "name": "weak_charge_nucleus_quark_decomposition_exact",
+      "computed": "0e-99",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "WeakRunningAndTauLifetimeBridge.weak_charge_nucleus_quark_decomposition"
+    },
+    {
+      "name": "weak_charge_proton_electron_mirror_exact",
+      "computed": "0e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "WeakRunningAndTauLifetimeBridge.weak_charge_proton_electron_mirror"
+    },
+    {
+      "name": "weak_charge_proton_suppressed_by_ir_running",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WeakRunningAndTauLifetimeBridge.weak_charge_proton_decreases_with_s2"
+    },
+    {
+      "name": "weak_charge_cs133_in_physical_negative_window",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WeakRunningAndTauLifetimeBridge.weak_charge_cs133_bounds"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 11,
+  "computation": "weak-running-and-tau-lifetime-bridge",
+  "scriptFile": "weak_running_and_tau_lifetime_bridge_probe.py",
+  "scriptHash": "a7f712f02f7e",
+  "scriptCommitSha": "931364313badc56e6c631a08d53fa4888374dd02",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/weak_running_and_tau_lifetime_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/weak_running_and_tau_lifetime_bridge_probe.py"
+  },
+  "description": "105-dps flint.arb (85-dps output) + exact SymPy verification of WeakRunningAndTauLifetimeBridge.lean: zero-fit muon lifetime tau_mu, tau leptonic/hadronic widths (R_tau, tau_tau), low-energy sin^2(theta_W)(Q^2) running, and weak charges Q_W(p), Q_W(133Cs), Q_W(e) atop promoted sigma=-1 v_weak and Form C 1/alpha.",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.WeakRunningAndTauLifetimeBridge",
+    "qou_substrate_electroweak_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
+      "strangler_lane": "F29-Wave-5-Electroweak-Continuum-Substrate-Bridges",
+      "pillars_used": [
+        "Pillar1_Fermi_VA_EW_Radiative",
+        "Pillar4_ZPole_Neutral_Current"
+      ]
+    },
+    "sympy_stage_t2_defects": {
+      "michel_poly_factorization_defect": 0,
+      "michel_poly_complement_defect": 0,
+      "weinberg_convex_identity_defect": 0,
+      "weak_charge_nucleus_quark_defect": 0,
+      "weinberg_fixed_points_defect": 0
+    },
+    "qou_zero_fit_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "v_weak_sigma_minus1_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+      "G_F_sigma_minus1_GeV_inv2": "1.166378768165449885628306539236065163919796382496677638006352223419393997024011372472e-5",
+      "alpha_inv_formC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "sin2_thetaW_MSbar_MZ": "0.2312471578664886739376013054297275995461621323463200000000000000000000000000000000000",
+      "M_W_qou_plancherel_GeV": "80.35516179928516799172637338248439776660695882591349149941596628744949040273735002324",
+      "alpha_s_2gev": "0.2965662063845860684188761898032980504538878277279584402801007017878853492008973237089",
+      "alpha_s_mtau_2loop_nf3": "0.3151358720520261639976137458635245426108367941880856048367826339602372389891614051763",
+      "V_ud_pure_q0": "0.9754276956241666454250882343393717330704751295284124157737213528303155016227903915075",
+      "V_us_pure_q0": "0.2202964016240495242341986795351431527791489500477723233224588784465993524969766264616",
+      "V_ud_sq_plus_V_us_sq": "0.9999896939591764197338865335857727581476341514523692380339712725996680435863456529196"
+    },
+    "muon_lifetime_85dps": {
+      "x_e": "2.339010430224918045376099031170336685152181651547039228950309962182495891198783452436e-5",
+      "michel_F_xe": "0.9998129491713221977297459641555237648984674329345622501356222818096801237903862989329",
+      "alpha_inv_mmu": "135.9576504252779546003907473987702829680675079839777092969677089781725555676852388278",
+      "delta_q1_kinoshita_sirlin": "-0.004237186584709052610651309216979539733296677630398580831868315319986548223534667806561",
+      "q2_van_ritbergen_stuart": "6.742679334032586441087052859453602568695384528826040969414240818694972870860984123497",
+      "delta_q2_vrs": "3.672374557778806080685035713531324998867699533446754476095080573232020280197450771777e-5",
+      "delta_W_propagator": "1.037364898972728536273809191411116291598230980895820654993693395170736817834086064207e-6",
+      "tau_mu_arm1_closed_form_us": "2.196982662361599773174349176282047136410709377801630422444878835553001188530855524604",
+      "tau_mu_arm2_vrs2000_mass_us": "2.196981219536357470341292474051924142241093411021034566205322527640811356736611760677"
+    },
+    "tau_lifetime_and_rtau_85dps": {
+      "r_mu_over_e_phase_space": "0.9725627072932615139510142941227251357155665619341260890534066485448818024852478906705",
+      "Gamma_tau_to_e_GeV": "4.032181797432240003236190609719854668727490909186357830631566669392649134820233256297e-13",
+      "Gamma_tau_to_mu_GeV": "3.921549645209308725061779043944815320662966191830984985407564715991776769933750399610e-13",
+      "delta_pert_3L_BNP": "0.1792705597382519805063909621532847324896309960654829629010009136185296531936308458260",
+      "delta_pert_4L_BCK": "0.1921372150160835910369389984307154570331366573701413339754065387269125608381723586102",
+      "delta_ope_np_ms": "-0.01580501517679091542056004864322563597612691085763716349474937074117986672439975538146",
+      "arm1_3L_pert": {
+        "R_tau": "3.608297770289999682889501207187692078877688500156422335243310941596235365325931049587",
+        "tau_tau_fs": "292.4990752238614455961842472804483171475232313683811246518831791143415943702891410646",
+        "B_e_pct": "17.91838380509094064140943542282324870510010648232860983794787280712513579952091143672",
+        "B_mu_pct": "17.42675186379897797362178229147422043190864197916855987065315102606409515921054926328",
+        "B_had_pct": "64.65486433111008138496878228570253086299125153850283029139897616681076904126853930000"
+      },
+      "arm2_4L_pert": {
+        "R_tau": "3.647633432072825044754351648886420256878938592157771812948046311556162163840509108829",
+        "tau_tau_fs": "290.4518789322222800299032296335166986786394022325212383049508553052539037246690011354",
+        "B_e_pct": "17.79297332695566830387419569065334031320615537935334919511006615803081866270640860650",
+        "B_mu_pct": "17.30478230966079513016302128794905877114427082488922349023275038399032246043482232561",
+        "B_had_pct": "64.90224436338353656596278302139760091564957379575742731465718345797885887685876906789"
+      },
+      "arm3_4L_plus_ope": {
+        "R_tau": "3.599314679604355778673003048377939545621924290015129746756941742938746828936667912958",
+        "tau_tau_fs": "292.9706480054846831226836048304319008155860806546624834984424346986843291566022435837",
+        "B_e_pct": "17.94727217708559571278729392251561427462208308862969342106463861548258057180582382868",
+        "B_mu_pct": "17.45484761707539454707904320264423152960980492910874252502895774559426902641294676320",
+        "B_had_pct": "64.59788020583900974013366287484015419576811198226156405390640363892315040178122940812"
+      }
+    },
+    "weinberg_running_and_weak_charges_85dps": {
+      "Delta_alpha_lep_MZ": "0.03142086699896820572584191955000160384513131142558520598762458085156503455708166132053",
+      "Delta_s2_lep": "0.0005892305585297065440627156955976069548186106958913694455189358841192519537232412590711",
+      "Delta_s2_had5": "0.006773952574282438022992376052893241068948536003156233142716794382725864150398664952990",
+      "Delta_s2_total_analytic": "0.007363183132812144567055091748490848023767146699047602588235730266845116104121906212061",
+      "sin2_thetaW_0_analytic": "0.2386103409993008185046563971782184475699292790453676025882357302668451161041219062121",
+      "sin2_thetaW_0_EFH2018": "0.2386571578664886739376013054297275995461621323463200000000000000000000000000000000000",
+      "sin2_thetaW_016GeV_E158": "0.2384676625984304802104705480798055110538725052900020672992049611242491933995031015377",
+      "Q_W_proton_tree_MZ": "0.07501136853404530424959477828108960181535147061472000000000000000000000000000000000000",
+      "Q_W_proton_tree_0": "0.04555863600279672598137441128712620972028288381852958964705707893261953558351237515176",
+      "Q_W_proton_1loop_ERM": "0.07120733794347848791874267716623709923240666203533526328853472489234708589092998794810",
+      "Q_W_Cs133_tree_0": "-75.49427501984618007102440737920805846538444138998087256941186065870592554290681936665",
+      "Q_W_Cs133_1loop_ERM": "-73.31373641310868316446915275585695954221763358805656051913059013092091027599885066285",
+      "Q_W_electron_tree_0": "-0.04555863600279672598137441128712620972028288381852958964705707893261953558351237515176",
+      "Q_W_electron_tree_016GeV": "-0.04612934960627807915811780768077795578450997883999173080318015550300322640198759384902"
+    },
+    "comparison_boundary_experimental": {
+      "note": "Experimental targets recorded for transparent zero-fit comparison ONLY; never asserted.",
+      "muon_lifetime_MuLan2011_us": {
+        "exp": "2.1969811(22)",
+        "pull_arm1_sigma": "0.710164363533",
+        "pull_arm2_sigma": "0.0543347079411",
+        "rel_arm2_ppb": "54.4093699624"
+      },
+      "tau_PDG2024": {
+        "r_mu_over_e_exp": "0.9759(31)",
+        "r_mu_over_e_pull_sigma": "-1.07654603443",
+        "R_tau_exp": "3.6355(81)",
+        "R_tau_pull_4L_pert_sigma": "1.49795457689",
+        "tau_tau_exp_fs": "290.3(5)",
+        "tau_tau_pull_4L_pert_sigma": "0.303757864445",
+        "B_e_exp_pct": "17.82(4)"
+      },
+      "low_energy_weak_charges_PDG2024": {
+        "sin2_thetaW_0_PDG2024": "0.23863(16)",
+        "sin2_thetaW_0_pull_sigma": "-0.122868754370",
+        "Q_W_proton_Qweak2018": "0.0719(45)",
+        "Q_W_proton_pull_sigma": "-0.153924901449",
+        "Q_W_Cs133_APV_PDG2024": "-72.82(42)",
+        "Q_W_Cs133_pull_sigma": "-1.17556288835",
+        "Q_W_electron_SLAC_E158": "-0.0403(53)",
+        "Q_W_electron_tree_pull_sigma": "-1.09987728420",
+        "sin2_thetaW_E158": "0.2397(13)",
+        "sin2_thetaW_E158_pull_sigma": "-0.947951847361"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

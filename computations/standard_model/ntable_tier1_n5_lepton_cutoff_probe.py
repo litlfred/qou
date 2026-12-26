@@ -585,6 +585,37 @@ def main() -> int:
             )
         for key, val in payload.items():
             wb.add_data(key, val)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": (
+                    "Owner Ruling #23: The 3-generation charged-lepton count (e, mu, tau) and "
+                    "CODATA 2022 proton-pinned q_0 patch are strictly post-derivation comparison "
+                    "benchmarks; the Seifert ribbon genus & Adams cabling cutoff g in {1, 2, 3} "
+                    "is derived purely algebraically with zero fitted parameters."
+                ),
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    "charged_lepton_generations": {
+                        "dataset": "PDG 2024",
+                        "citation": (
+                            "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+                            "Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001"
+                        ),
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "proton_anchor_metrology": {
+                        "dataset": "CODATA 2022",
+                        "citation": (
+                            "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical "
+                            "Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002"
+                        ),
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
+        )
         out_path = Path(wb.save({"q0Anchor": "proton", "q0Value": q0_85_str}))
         out_path.chmod(0o644)
         print(f"Wrote witness: {out_path.relative_to(_ROOT)}")

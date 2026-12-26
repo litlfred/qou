@@ -237,7 +237,7 @@ E_C6H6 = molecule_energy([(6,6)]*6 + [(1,0)]*6, c6h6_bonds)
 molecules = [
     ("H₂",   E_H2,   _NI.D0_H2_EV),
     ("CO",    E_CO,   _NI.D0_CO_EV),
-    ("CO₂",  E_CO2,  16.56),
+    ("CO₂",  E_CO2,  Decimal("16.56")),
     ("CH₄",  E_CH4,  17.9),
     ("C₆H₆", E_C6H6, 57.4),
 ]
@@ -266,10 +266,10 @@ for bname, data in bond_results.items():
 w.add_data("molecules", [{"name": n, "pred_eV": mp.nstr(p, 25), "obs_eV": str(o)}
                           for n, p, o in molecules])
 # Tolerance 30% of the observed value, carried as an exact decimal string
-# (obs is a short decimal literal, so Decimal(repr(obs)) * 0.3 is exact;
+# (obs is a short decimal literal, so Decimal(str(obs)) * 0.3 is exact;
 # obs*0.3 in float64 printed as e.g. 4.967999999999999, qou-hytc).
 for name, pred, obs in molecules:
     w.add_assertion(name, computed=f"{Decimal(mp.nstr(pred, 15)):.1f}", expected=str(obs),
-                    tolerance=str(Decimal(repr(obs)) * Decimal("0.3")), unit="eV")
+                    tolerance=str(Decimal(str(obs)) * Decimal("0.3")), unit="eV")
 w.save()
 print("\nDone.")

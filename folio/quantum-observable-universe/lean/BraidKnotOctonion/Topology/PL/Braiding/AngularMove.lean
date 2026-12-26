@@ -35,16 +35,18 @@ namespace AngRead
 
 open Set Sec
 
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
 variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))}
 
 /-- Half-plane `i` of the data. -/
-def hp (D : Fin (m + 1) → ℕ → ℝ × ℝ) (i : ℕ) : Fin (m + 1) → ℝ × ℝ := fun q => D q i
+def hp (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜) (i : ℕ) : Fin (m + 1) → 𝕜 × 𝕜 := fun q => D q i
 
 /-- The half-plane after sector `i`. -/
-def hpN (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → ℝ × ℝ) (i : ℕ) :
-    Fin (m + 1) → ℝ × ℝ := fun q => angDataNext M σ D q i
+def hpN (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜) (i : ℕ) :
+    Fin (m + 1) → 𝕜 × 𝕜 := fun q => angDataNext M σ D q i
 
-variable {D : Fin (m + 1) → ℕ → ℝ × ℝ}
+variable {D : Fin (m + 1) → ℕ → 𝕜 × 𝕜}
 
 lemma hpN_of_lt {i : ℕ} (h : i + 1 < M) : hpN M σ D i = hp D (i + 1) := by
   funext q; simp [hpN, hp, angDataNext, h]
@@ -71,7 +73,7 @@ lemma gen_of (hG : InGeneral M σ D) {i : ℕ} (hi : i < M) : Gen (hp D i) (hpN 
 
 section cut
 
-variable {N : ℕ} {c : ℕ → ℝ} (hN : 1 ≤ N) (hc0 : c 0 = 0) (hcN : c N = 1)
+variable {N : ℕ} {c : ℕ → 𝕜} (hN : 1 ≤ N) (hc0 : c 0 = 0) (hcN : c N = 1)
   (hmono : ∀ a b, a < b → b ≤ N → c a < c b) (hG : Generic (M * N) σ (cutDat M N c σ D))
 
 include hN hc0 hcN hmono hG in
@@ -111,22 +113,22 @@ lemma flatMap_range_ends {α : Type*} (f : ℕ → List α) (n : ℕ) :
 
 section move
 
-variable {D₀ D₁ : Fin (m + 1) → ℕ → ℝ × ℝ}
+variable {D₀ D₁ : Fin (m + 1) → ℕ → 𝕜 × 𝕜}
 
 /-- The data on the segment from `D₀` to `D₁`. -/
-def Ds (D₀ D₁ : Fin (m + 1) → ℕ → ℝ × ℝ) (s : ℝ) : Fin (m + 1) → ℕ → ℝ × ℝ :=
+def Ds (D₀ D₁ : Fin (m + 1) → ℕ → 𝕜 × 𝕜) (s : 𝕜) : Fin (m + 1) → ℕ → 𝕜 × 𝕜 :=
   fun q j => (1 - s) • D₀ q j + s • D₁ q j
 
 variable {p : Fin (m + 1)} {k : ℕ}
 
-lemma Ds_unch (hD : ∀ q j, (q ≠ p ∨ j ≠ k) → D₁ q j = D₀ q j) (s : ℝ) (q : Fin (m + 1)) (j : ℕ)
+lemma Ds_unch (hD : ∀ q j, (q ≠ p ∨ j ≠ k) → D₁ q j = D₀ q j) (s : 𝕜) (q : Fin (m + 1)) (j : ℕ)
     (h : q ≠ p ∨ j ≠ k) : Ds D₀ D₁ s q j = D₀ q j := by
   simp only [Ds, hD q j h, ← add_smul, sub_add_cancel, one_smul]
 
 lemma hp_unch (hD : ∀ q j, (q ≠ p ∨ j ≠ k) → D₁ q j = D₀ q j) {i : ℕ} (hi : i ≠ k) :
     hp D₁ i = hp D₀ i := funext fun q => hD q i (Or.inr hi)
 
-lemma next_unch {D' : Fin (m + 1) → ℕ → ℝ × ℝ}
+lemma next_unch {D' : Fin (m + 1) → ℕ → 𝕜 × 𝕜}
     (hD' : ∀ q j, (q ≠ p ∨ j ≠ k) → D' q j = D₀ q j) {i : ℕ}
     (h1 : i + 1 < M → i + 1 ≠ k) (h2 : ¬ i + 1 < M → k ≠ 0) (q : Fin (m + 1)) :
     angDataNext M σ D' q i = angDataNext M σ D₀ q i := by
@@ -139,13 +141,13 @@ lemma hpN_unch (hD : ∀ q j, (q ≠ p ∨ j ≠ k) → D₁ q j = D₀ q j) {i 
     (h1 : i + 1 < M → i + 1 ≠ k) (h2 : ¬ i + 1 < M → k ≠ 0) :
     hpN M σ D₁ i = hpN M σ D₀ i := funext fun q => next_unch hD h1 h2 q
 
-variable {N N' : ℕ} {c c' : ℕ → ℝ}
+variable {N N' : ℕ} {c c' : ℕ → 𝕜}
 
 /-- **Moving one vertex**: the words read at the two ends of a move of one vertex are, after a
 rotation, related by braid relations. -/
 theorem move_vertex_rel (hM : 2 ≤ M) (hk : k < M)
     (hD : ∀ q j, (q ≠ p ∨ j ≠ k) → D₁ q j = D₀ q j)
-    (hS : ∀ s ∈ Icc (0 : ℝ) 1, SlabDistinct M σ (Ds D₀ D₁ s))
+    (hS : ∀ s ∈ Icc (0 : 𝕜) 1, SlabDistinct M σ (Ds D₀ D₁ s))
     (h₀ : InGeneral M σ D₀) (h₁ : InGeneral M σ D₁)
     (hN : 1 ≤ N) (hc0 : c 0 = 0) (hcN : c N = 1) (hmono : ∀ a b, a < b → b ≤ N → c a < c b)
     (hG : Generic (M * N) σ (cutDat M N c σ D₀))

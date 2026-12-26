@@ -1,5 +1,5 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
@@ -16,7 +16,7 @@ sends `δ_n` to `δ_n − n = 1/δ_n`.
 
 **Transcendental boundary (owner ruling 2026-11-27, bean `qou-dk7p`).** This
 file carries `δ` as a parameter with its defining relation `δ² = n·δ + 1`,
-`0 < δ`, over any ordered field, and uses no `Real.sqrt`. The explicit real
+`0 < δ`, over any ordered commutative ring (the root `δ` is a unit there, with inverse `δ − n`), and uses no `Real.sqrt`. The explicit real
 root `metallic n = (n + √(n²+4))/2` and its named instances live behind the
 boundary in `QOU.Transcendental.BringsSurface.MetallicHierarchyReal`.
 
@@ -26,18 +26,18 @@ docs/audits/2026-06-08-metallic-q-hierarchy-proof.md (rigorous hand proof).
 
 namespace QOU.AlgebraicSubstrate
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Metallic characterization.** For `q > 0` and a positive root `δ` of
+/-- **Metallic characterization.** For a unit `q > 0` and a positive root `δ` of
 `x² − n·x − 1`, the Hecke scalar `q − q⁻¹` equals `n` iff `q = δ`. -/
-theorem metallicRoot_iff_hecke_scalar {n q δ : K} (hq : 0 < q)
+theorem metallicRoot_iff_hecke_scalar {n q δ : K} (hu : IsUnit q) (hq : 0 < q)
     (hδ : δ ^ 2 = n * δ + 1) (hδpos : 0 < δ) :
-    q - q⁻¹ = n ↔ q = δ := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
+    q - Ring.inverse q = n ↔ q = δ := by
+  have e := Ring.mul_inverse_cancel q hu
   constructor
   · intro h
     have hquad : q ^ 2 - n * q - 1 = 0 := by
-      field_simp at h; linear_combination h
+      linear_combination q * h + e
     -- (q − δ)(q + δ − n) = 0, and q + δ − n > 0 because δ(δ − n) = 1 > 0
     have hfac : (q - δ) * (q + δ - n) = 0 := by linear_combination hquad - hδ
     have hδn : n < δ := by nlinarith
@@ -46,25 +46,23 @@ theorem metallicRoot_iff_hecke_scalar {n q δ : K} (hq : 0 < q)
     · exfalso; linarith
   · intro h
     subst h
-    field_simp
-    linear_combination hδ
+    linear_combination Ring.inverse q * hδ - (q - n) * e
 
-omit [IsStrictOrderedRing K] in
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- **Bar-involution pairing.** `δ⁻¹ = δ − n`. -/
-theorem metallicRoot_inv {n δ : K} (hδ : δ ^ 2 = n * δ + 1) (hδpos : 0 < δ) :
-    δ⁻¹ = δ - n := by
-  have h0 : δ ≠ 0 := ne_of_gt hδpos
-  field_simp
-  linear_combination -hδ
+theorem metallicRoot_inv {n δ : K} (hδ : δ ^ 2 = n * δ + 1) : Ring.inverse δ = δ - n := by
+  have h : δ * (δ - n) = 1 := by linear_combination hδ
+  have e := Ring.mul_inverse_cancel δ (isUnit_of_mul_eq_one _ _ h)
+  linear_combination (δ - n) * e - Ring.inverse δ * h
 
-omit [IsStrictOrderedRing K] in
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- **Quantum dimension at a metallic ratio.** `[2]_δ = δ + δ⁻¹ = 2δ − n`, and its
 square is `n² + 4`. On the unit circle this scalar is `2cos θ ∈ [−2,2]`; on the
 real-metallic ladder its square is `n² + 4 ≥ 4`, so only `n = 0` meets the
 root-of-unity range. -/
-theorem metallicRoot_two_q {n δ : K} (hδ : δ ^ 2 = n * δ + 1) (hδpos : 0 < δ) :
-    δ + δ⁻¹ = 2 * δ - n ∧ (δ + δ⁻¹) ^ 2 = n ^ 2 + 4 := by
-  rw [metallicRoot_inv hδ hδpos]
+theorem metallicRoot_two_q {n δ : K} (hδ : δ ^ 2 = n * δ + 1) :
+    δ + Ring.inverse δ = 2 * δ - n ∧ (δ + Ring.inverse δ) ^ 2 = n ^ 2 + 4 := by
+  rw [metallicRoot_inv hδ]
   refine ⟨by ring, ?_⟩
   linear_combination 4 * hδ
 

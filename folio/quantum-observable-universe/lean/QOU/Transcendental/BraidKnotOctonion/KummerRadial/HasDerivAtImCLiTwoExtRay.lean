@@ -30,7 +30,7 @@ theorem hasDerivAt_im_cLiTwoExt_ray (hφ0 : 0 < φ) (hφ1 : φ < π) (hr : 0 < r
     HasDerivAt (fun s : ℝ => (QOU.MathlibExt.cLiTwoExt (ray φ s)).im)
       (tetAngle₂ (ray φ r) / r) r := by
   have hz := ray_im hφ0 hφ1 hr
-  have hz0 : ray φ r ≠ 0 := IdealTet.ne_zero_of_im_pos hz
+  have hz0 : ray φ r ≠ 0 := QOU.Core.PositiveImaginaryPart.ne_zero_of_map_pos Complex.imAddGroupHom hz
   have hmem : ray φ r ∈ QOU.MathlibExt.notCut :=
     QOU.MathlibExt.mem_notCut_iff.mpr (Or.inl (ne_of_gt hz))
   have hinner : HasDerivAt (fun s : ℝ => ray φ s) (Complex.exp ((φ : ℂ) * Complex.I)) r := by

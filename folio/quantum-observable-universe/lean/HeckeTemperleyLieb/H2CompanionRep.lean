@@ -33,7 +33,7 @@ namespace QOU.Hecke
 
 open Matrix QOU.MathlibExt
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **Left multiplication by `σ` on `H_2(q)`** in the basis `{1, σ}`: the
     companion matrix of `X² - (q-1)X - q`.  Column `0` is `σ·1 = σ`
@@ -80,7 +80,7 @@ theorem h2GramFromRep_det (q : K) : (h2GramFromRep q).det = qIntGeo q 2 ^ 2 := b
 /-- **`H_2` semisimple ⟺ nonzero regular-Gram determinant ⟺ `[2]_q! ≠ 0`
     (sorry-free).**  Wenzl's criterion at `n = 2`, from the regular
     representation. -/
-theorem h2GramFromRep_det_ne_zero_iff (q : K) :
+theorem h2GramFromRep_det_ne_zero_iff [IsReduced K] (q : K) :
     (h2GramFromRep q).det ≠ 0 ↔ qFactorial q 2 ≠ 0 := by
   rw [h2GramFromRep_det, h2_gram_det_ne_zero_iff]
 

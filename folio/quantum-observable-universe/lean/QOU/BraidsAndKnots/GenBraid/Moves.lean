@@ -197,16 +197,20 @@ lemma wordPos_rII (c : BraidCrossing n) (q : Fin n) {k : ℕ} (hk : k ≤ 4) :
         wordPos_two_four, mid_flip, mid_other c h1 h2, swap_other c h1 h2, swap_flip, pairSt,
         constSt, h1, h2]
 
-/-- **The second Reidemeister move.** The closures of `u ++ [c, c⁻¹] ++ v` and `u ++ v` are
-Δ-equivalent. -/
-theorem closureLink_rII (u v : BraidWord n) (c : BraidCrossing n) :
-    DeltaEquiv (closureLink (u ++ [c, flip c] ++ v)) (closureLink (u ++ v)) := by
+/-- **The second Reidemeister move**, for the closures of the words as generic braids; the closing
+arcs stay as they are when `u ++ v` is not empty. -/
+theorem rII_genClosure (u v : BraidWord n) (c : BraidCrossing n) :
+    DeltaEquiv ((geomBraid (u ++ v)).genClosure (geomBraid_distinct _))
+        ((geomBraid (u ++ [c, flip c] ++ v)).genClosure (geomBraid_distinct _)) ∧
+      (u ++ v ≠ [] → StrandEquiv (geomBraid_distinct (u ++ v))
+        (geomBraid_distinct (u ++ [c, flip c] ++ v))) := by
   rw [List.append_assoc]
   -- the braids
   have hs2 : ([c, flip c] : BraidWord n).length = 2 := rfl
   have hW : (u ++ ([c, flip c] ++ v)).length = u.length + v.length + 2 := by simp; omega
   have hUV : (u ++ v).length = u.length + v.length := by simp
   have hL : 2 * u.length + 4 ≤ 2 * (u ++ ([c, flip c] ++ v)).length := by omega
+  have hK : 0 < 2 * (u ++ ([c, flip c] ++ v)).length := by omega
   have hb : 2 * u.length ≤ 2 * (u ++ v).length := by omega
   set W := u ++ ([c, flip c] ++ v) with hWdef
   set B := geomBraid W
@@ -258,15 +262,15 @@ theorem closureLink_rII (u v : BraidWord n) (c : BraidCrossing n) :
     ((slabDistinct_left S23).comp (endPerm u))
   have hF3 : F3.Distinct := slabBraid_distinct _ _ _ _ _ _ _ _ hB
     ((slabDistinct_right S23).comp (endPerm u))
-  have e01 := deltaEquiv_slab B hB _ 4 hL _ _ _ _ _ _ _ _
+  have e01 := strandEquiv_slab hK B hB _ 4 hL _ _ _ _ _ _ _ _
     (fun s hs => (S01 s hs).comp (endPerm u)) hF0 hF1
-  have e12 := deltaEquiv_slab B hB _ 4 hL _ _ _ _ _ _ _ _
+  have e12 := strandEquiv_slab hK B hB _ 4 hL _ _ _ _ _ _ _ _
     (fun s hs => (S12 s hs).comp (endPerm u)) hF1 hF2
-  have e23 := deltaEquiv_slab B hB _ 4 hL _ _ _ _ _ _ _ _
+  have e23 := strandEquiv_slab hK B hB _ 4 hL _ _ _ _ _ _ _ _
     (fun s hs => (S23 s hs).comp (endPerm u)) hF2 hF3
   -- the last slab is the word picture
-  have e3B : DeltaEquiv (F3.genClosure hF3) (B.genClosure hB) := by
-    refine deltaEquiv_of_pos_eq F3 B (funext fun p => funext fun i => ?_) rfl hF3 hB
+  have e3B : StrandEquiv hF3 hB := by
+    refine strandEquiv_of_pos_eq hK F3 B (funext fun p => funext fun i => ?_) rfl hF3 hB
     change slabPos B (2 * u.length) 4
       (fun p k => pairSt g (rA3 ε) (rB3 ε) constSt (endPerm u p) k) p i = B.pos p i
     by_cases hi : 2 * u.length ≤ i.val ∧ i.val ≤ 2 * u.length + 4
@@ -276,38 +280,47 @@ theorem closureLink_rII (u v : BraidWord n) (c : BraidCrossing n) :
       exact this.symm
     · exact slabPos_out B _ 4 hL _ (st0 _ _ rfl rfl) (st4 _ _ rfl rfl) p (by omega)
   -- the straight slab is the braid of `u ++ v` with a repeated breakpoint
-  have eS : DeltaEquiv (G0.genClosure hG0) (F0.genClosure hF0) := by
-    refine deltaEquiv_stutter_all' G0 hG0 _ hb 4 (by omega) F0 hF0 (fun p i => ?_) ?_
-    · change slabPos B (2 * u.length) 4
-        (fun p k => pairSt g rA0 rB0 constSt (endPerm u p) k) p i = G0.pos p _
-      rw [geomBraid_pos (u ++ v), stutIdx_val, Fin.coe_cast]
-      by_cases h1 : i.val ≤ 2 * u.length
-      · rw [if_pos h1, slabPos_out B _ 4 hL _ (st0 _ _ rfl rfl) (st4 _ _ rfl rfl) p (Or.inl h1),
+  have hpos : ∀ p i, F0.pos p i =
+      G0.pos p (stutIdx (2 * u.length) hb 4 (Fin.cast (by omega) i)) := fun p i => by
+    change slabPos B (2 * u.length) 4
+      (fun p k => pairSt g rA0 rB0 constSt (endPerm u p) k) p i = G0.pos p _
+    rw [geomBraid_pos (u ++ v), stutIdx_val, Fin.coe_cast]
+    by_cases h1 : i.val ≤ 2 * u.length
+    · rw [if_pos h1, slabPos_out B _ 4 hL _ (st0 _ _ rfl rfl) (st4 _ _ rfl rfl) p (Or.inl h1),
+        geomBraid_pos]
+      exact wordPos_append_le u _ v p h1
+    · rw [if_neg h1]
+      by_cases h2 : i.val ≤ 2 * u.length + 4
+      · rw [if_pos h2, slabPos_in B _ 4 _ p (by omega) h2]
+        have hr0 : ∀ k, rA0 k = (0, 0) := fun k => by
+          simp only [rA0, st5]; split_ifs <;> rfl
+        have hr1 : ∀ k, rB0 k = (1, 0) := fun k => by
+          simp only [rB0, st5]; split_ifs <;> rfl
+        rw [pairSt_std g _ _ (hr0 _) (hr1 _), wordPos_even _ _ (by omega),
+          show 2 * u.length / 2 = u.length by omega, prefixPerm_append_le u v le_rfl]
+        rfl
+      · rw [if_neg h2, slabPos_out B _ 4 hL _ (st0 _ _ rfl rfl) (st4 _ _ rfl rfl) p (by omega),
           geomBraid_pos]
-        exact wordPos_append_le u _ v p h1
-      · rw [if_neg h1]
-        by_cases h2 : i.val ≤ 2 * u.length + 4
-        · rw [if_pos h2, slabPos_in B _ 4 _ p (by omega) h2]
-          have hr0 : ∀ k, rA0 k = (0, 0) := fun k => by
-            simp only [rA0, st5]; split_ifs <;> rfl
-          have hr1 : ∀ k, rB0 k = (1, 0) := fun k => by
-            simp only [rB0, st5]; split_ifs <;> rfl
-          rw [pairSt_std g _ _ (hr0 _) (hr1 _), wordPos_even _ _ (by omega),
-            show 2 * u.length / 2 = u.length by omega, prefixPerm_append_le u v le_rfl]
-          rfl
-        · rw [if_neg h2, slabPos_out B _ 4 hL _ (st0 _ _ rfl rfl) (st4 _ _ rfl rfl) p (by omega),
-            geomBraid_pos]
-          have := wordPos_suffix u [c, flip c] v p (i.val - 2 * u.length - 4)
-          rw [hs2, endPerm_rII, one_mul,
-            show 2 * u.length + 2 * 2 + (i.val - 2 * u.length - 4) = i.val by omega] at this
-          rw [this, show i.val - 4 = 2 * u.length + (i.val - 2 * u.length - 4) by omega,
-            wordPos_suffix0]
-    · show endPerm W = endPerm (u ++ v)
-      rw [hWdef, endPerm_append, endPerm_append, endPerm_rII, endPerm_append, mul_one]
-  have chain := Relation.EqvGen.trans _ _ _ eS (Relation.EqvGen.trans _ _ _ e01
-    (Relation.EqvGen.trans _ _ _ e12 (Relation.EqvGen.trans _ _ _ e23 e3B)))
+        have := wordPos_suffix u [c, flip c] v p (i.val - 2 * u.length - 4)
+        rw [hs2, endPerm_rII, one_mul,
+          show 2 * u.length + 2 * 2 + (i.val - 2 * u.length - 4) = i.val by omega] at this
+        rw [this, show i.val - 4 = 2 * u.length + (i.val - 2 * u.length - 4) by omega,
+          wordPos_suffix0]
+  have hperm : F0.perm = G0.perm := by
+    show endPerm W = endPerm (u ++ v)
+    rw [hWdef, endPerm_append, endPerm_append, endPerm_rII, endPerm_append, mul_one]
+  have chain := e01.trans (e12.trans (e23.trans e3B))
+  exact ⟨Relation.EqvGen.trans _ _ _
+    (deltaEquiv_stutter_all' G0 hG0 _ hb 4 (by omega) F0 hF0 hpos hperm) chain.1, fun h =>
+    (strandEquiv_stutter' G0 hG0 (by have := List.length_pos_iff.2 h; omega) _ hb 4 (by omega) F0
+      hF0 hpos hperm).trans chain⟩
+
+/-- **The second Reidemeister move.** The closures of `u ++ [c, c⁻¹] ++ v` and `u ++ v` are
+Δ-equivalent. -/
+theorem closureLink_rII (u v : BraidWord n) (c : BraidCrossing n) :
+    DeltaEquiv (closureLink (u ++ [c, flip c] ++ v)) (closureLink (u ++ v)) := by
   rw [closureLink_eq_genClosure, closureLink_eq_genClosure]
-  exact Relation.EqvGen.symm _ _ chain
+  exact Relation.EqvGen.symm _ _ (rII_genClosure u v c).1
 
 /-! ## Far commutation -/
 

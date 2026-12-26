@@ -122,16 +122,8 @@ include h
 
 /-- Over a local ring the modules `V l ⟶ X` are free of finite rank. -/
 theorem free_hom [IsLocalRing R] (X : C) (l : I) :
-    Module.Finite R (V l ⟶ X) ∧ Module.Free R (V l ⟶ X) := by
-  obtain ⟨J, _, β, w, hβ⟩ := h.exists_dual_basis X l
-  haveI : Module.Finite R (V l ⟶ X) :=
-    Module.Finite.of_surjective (Fintype.linearCombination R w) fun f =>
-      ⟨β f, by rw [Fintype.linearCombination_apply]; exact (hβ f).symm⟩
-  haveI : Module.Projective R (V l ⟶ X) :=
-    Module.Projective.of_split β (Fintype.linearCombination R w) (LinearMap.ext fun f => by
-      show Fintype.linearCombination R w (β f) = f
-      rw [Fintype.linearCombination_apply]; exact (hβ f).symm)
-  exact ⟨inferInstance, Module.free_of_flat_of_isLocalRing⟩
+    Module.Finite R (V l ⟶ X) ∧ Module.Free R (V l ⟶ X) :=
+  free_hom_of_dominates h.simple (fun _ _ hlm f => h.hom_eq_zero hlm f) (h.dominates X) l
 
 /-- **Semisimplicity over a local ring**: every object is a finite direct sum of members of the
 family. -/

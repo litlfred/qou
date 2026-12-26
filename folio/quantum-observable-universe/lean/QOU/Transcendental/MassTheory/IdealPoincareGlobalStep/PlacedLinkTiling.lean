@@ -60,7 +60,7 @@ theorem placed_link_tiling {n : ℕ} [NeZero n] (D : PlacedIdealGluing n)
   -- every tile is positively oriented
   have hor : ∀ k : LinkIdx D.toGluing D.pair c₀, LinkOriented D.vtx g₀ k := by
     intro k
-    obtain ⟨μ, hμ0, hμ⟩ := link_cusp_inf D.vtx g₀ ψ hψ0 hpv' hμ₀ hg₀ k
+    obtain ⟨μ, hμ0, hμ⟩ := link_cusp_inf D.vtx g₀ hpv hμ₀ hg₀ k
     obtain ⟨κ, hκ, hvk⟩ := hform k.1.1.1
     unfold LinkOriented linkVertex
     simp only [hvk] at hμ ⊢
@@ -88,7 +88,7 @@ theorem placed_link_tiling {n : ℕ} [NeZero n] (D : PlacedIdealGluing n)
   haveI : DiscreteTopology J := ⟨rfl⟩
   set τ := linkTile D.vtx g₀ with hτdef
   set R := linkRel D.vtx g₀ with hRdef
-  have hstar := placed_link_star D hC g₀ hμ₀ hg₀
+  have hstar := placed_link_star D hC.toEdgeConditions g₀ hμ₀ hg₀
   -- the cusp group acts on the tiles and, by translations, on the plane
   let Γ := cuspGroup hwf hpp c₀
   have hupper : ∀ t : Γ, g₀ * (t : SL2C) * g₀⁻¹ ∈ upperSL := fun t => by

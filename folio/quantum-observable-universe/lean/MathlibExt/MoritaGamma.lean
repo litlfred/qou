@@ -26,7 +26,8 @@ limit `ℤ_p = lim ZMod (p^e)`.
   `gaussSum_sq` this applies to `gaussSum χ ψ` for the quadratic character.
 * The general Gross–Koblitz formula (Gross–Koblitz 1979) is proved in
   `QOU.Transcendental.MathlibExt.GrossKoblitz.GaussSumEqOfNormed`
-  (`MoritaGamma.gaussSum_eq_of_normed`, over complete ultrametric fields), through Dwork's
+  (`MoritaGamma.gaussSum_eq_of_normed`, over complete ultrametric fields), and over every integral
+  domain over `ℤ_p` in `QOU.Transcendental.MathlibExt.GrossKoblitz` (`MoritaGamma.gaussSum_eq`), through Dwork's
   exponential; it needs `p`-adic analysis, so it lives behind the transcendental boundary.
 
 Link to the finite level: `HeckeTemperleyLieb/TLGaussSumModulus.lean` proves the norm identity

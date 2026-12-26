@@ -357,36 +357,34 @@ section TL
 
 open QOU.HeckeTemperleyLieb.TLRootOfUnity
 
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R : Type*} [CommRing R]
 
-omit [IsDomain R] in
 /-- `ζ⁻¹ − ζ = −(ζ − ζ⁻¹)`. -/
 theorem qDelta_inv (ζ : Rˣ) : qDelta ζ⁻¹ = -qDelta ζ := by
   unfold qDelta; rw [inv_inv]; ring
 
 /-- The balanced quantum integers are symmetric under `ζ ↦ ζ⁻¹`. -/
-theorem qIntBal_inv {ζ : Rˣ} (hδ : qDelta ζ ≠ 0) (n : ℕ) : qIntBal ζ⁻¹ n = qIntBal ζ n := by
+theorem qIntBal_inv {ζ : Rˣ} (hδ : qDelta ζ ∈ nonZeroDivisors R) (n : ℕ) : qIntBal ζ⁻¹ n = qIntBal ζ n := by
   have h1 := qDelta_mul_qInt ζ⁻¹ n
   have h2 := qDelta_mul_qInt ζ n
   rw [qDelta_inv, inv_zpow', inv_zpow', neg_neg] at h1
-  apply mul_left_cancel₀ hδ
+  apply cancel_regular hδ
   linear_combination -h1 - h2
 
-/-- Over a domain, a matrix with nonzero determinant is left-cancellable. -/
-theorem mul_left_cancel_of_det_ne_zero {n : Type*} [Fintype n] [DecidableEq n]
-    {A : Matrix n n R} (hA : A.det ≠ 0) (X Y : Matrix n n R) (h : A * X = A * Y) : X = Y := by
+/-- A matrix whose determinant is not a zero divisor is left-cancellable. -/
+theorem mul_left_cancel_of_det_regular {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n R} (hA : A.det ∈ nonZeroDivisors R) (X Y : Matrix n n R) (h : A * X = A * Y) : X = Y := by
   have h2 : A.det • X = A.det • Y := by
     rw [← Matrix.one_mul X, ← Matrix.one_mul Y, ← Matrix.smul_mul, ← Matrix.smul_mul,
       ← Matrix.adjugate_mul, Matrix.mul_assoc, Matrix.mul_assoc, h]
   ext i j
   have := congrFun (congrFun h2 i) j
   simp only [Matrix.smul_apply, smul_eq_mul] at this
-  exact mul_left_cancel₀ hA this
+  exact cancel_regular hA this
 
 /-- The normalised twist `θ_j = ω^{(j+1)² − 1}` (so `θ_vac = 1`; `T = ω⁻¹·tMatrix`). -/
 def tlTheta (ω : Rˣ) {k : ℕ} (j : Fin (k + 1)) : Rˣ := ω ^ (((j.val : ℤ) + 1) ^ 2 - 1)
 
-omit [IsDomain R] in
 theorem tlTheta_diag (ω : Rˣ) (k : ℕ) :
     (diagonal fun j : Fin (k + 1) => ((tlTheta ω j : Rˣ) : R)) =
       ((ω⁻¹ : Rˣ) : R) • tMatrix ω k := by
@@ -395,7 +393,6 @@ theorem tlTheta_diag (ω : Rˣ) (k : ℕ) :
   simp only [Pi.smul_apply, smul_eq_mul]
   rw [← Units.val_mul, ← zpow_neg_one, ← zpow_add]; congr 2
 
-omit [IsDomain R] in
 theorem tlTheta_inv_diag (ω : Rˣ) (k : ℕ) :
     (diagonal fun j : Fin (k + 1) => (((tlTheta ω j)⁻¹ : Rˣ) : R)) =
       (ω : R) • tMatrix ω⁻¹ k := by
@@ -406,17 +403,17 @@ theorem tlTheta_inv_diag (ω : Rˣ) (k : ℕ) :
   conv_lhs => rw [show -(((j.val : ℤ) + 1) ^ 2 - 1) = 1 + -(((j.val : ℕ) : ℤ) + 1) ^ 2 by ring]
   rw [zpow_add, zpow_one]; push_cast; ring_nf
 
-omit [IsDomain R] in
 theorem smul_mul_pow_three {k : ℕ} (S T : Matrix (Fin (k + 1)) (Fin (k + 1)) R) (u : R) :
     (S * (u • T)) ^ 3 = u ^ 3 • (S * T) ^ 3 := by
   rw [Matrix.mul_smul, smul_pow]
 
 /-- **The SU(2)_k / Temperley–Lieb modular data is a `ModularSurgeryDatum`**, for every level `k`,
-over every domain with a primitive `4(k+2)`-th root of unity `ω` (`ζ = ω²`):
+over every commutative ring with a regular root of unity `ω` of order `4(k+2)` (`ζ = ω²`; in a domain,
+a primitive one):
 `S = sMatrix ζ k`, `θ_j = ω^{(j+1)²−1}`, `κ₊ = ζ − ζ⁻¹`, `p₊ = −G(ω)·ω⁻³`,
 `κ₋ = ζ⁻¹ − ζ`, `p₋ = −G(ω⁻¹)·ω³`, `κ₀ = (ζ − ζ⁻¹)²`, `c = −2(k+2)`. All relations are
 `hkmt`'s theorems; nothing is assumed. -/
-noncomputable def tlDatum (ω : Rˣ) (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2))) :
+noncomputable def tlDatum (ω : Rˣ) (k : ℕ) (hω : MathlibExt.RegularRoot ω (4 * (k + 2))) :
     ModularSurgeryDatum (Fin (k + 1)) R where
   S := sMatrix (ω ^ 2) k
   θ := tlTheta ω
@@ -432,21 +429,21 @@ noncomputable def tlDatum (ω : Rˣ) (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k
     rw [tlTheta_diag, smul_mul_pow_three, smul_comm, sMatrix_tMatrix_cube k hω, smul_smul,
       mul_comm]
   modular_neg := by
-    have hω' : IsPrimitiveRoot ω⁻¹ (4 * (k + 2)) := hω.inv
-    have hδ := qDelta_ne_zero k (isPrimitiveRoot_sq k hω)
+    have hω' : MathlibExt.RegularRoot ω⁻¹ (4 * (k + 2)) := hω.inv
+    have hδ := qDelta_regular k (regularRoot_sq k hω)
     have hS : sMatrix (ω⁻¹ ^ 2) k = sMatrix (ω ^ 2) k := by
       ext i j; simp only [sMatrix]; rw [inv_pow, qIntBal_inv hδ]
     have h := sMatrix_tMatrix_cube k hω'
     rw [hS, inv_pow] at h
     rw [tlTheta_inv_diag, smul_mul_pow_three, smul_comm, h, smul_smul, mul_comm]
-  S_sq := sMatrix_mul_self k (isPrimitiveRoot_sq k hω)
-  S_cancel := mul_left_cancel_of_det_ne_zero (sMatrix_det_ne_zero k (isPrimitiveRoot_sq k hω))
+  S_sq := sMatrix_mul_self k (regularRoot_sq k hω)
+  S_cancel := mul_left_cancel_of_det_regular (sMatrix_det_regular k (regularRoot_sq k hω))
 
 /-- A concrete instance over `𝔽₁₇` (`ω = 2`, a primitive `8`-th root, level `k = 0`): the
 hypotheses of `ModularSurgeryDatum` are jointly satisfiable. -/
 noncomputable def tlDatum_zmod17 : ModularSurgeryDatum (Fin 1) (ZMod 17) :=
-  tlDatum two17 0 (by
-    rw [← IsPrimitiveRoot.coe_units_iff]; exact two_isPrimitiveRoot_eight_zmod17)
+  tlDatum two17 0 (IsPrimitiveRoot.regularRoot (by
+    rw [← IsPrimitiveRoot.coe_units_iff]; exact two_isPrimitiveRoot_eight_zmod17))
 
 end TL
 

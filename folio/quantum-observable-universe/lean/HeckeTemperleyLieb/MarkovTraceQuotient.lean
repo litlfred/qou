@@ -258,7 +258,7 @@ theorem quotMk_apply (a : A) :
 
 end AlgebraQuot
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A]
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 variable (tau : A →ₗ[R] R) (hcyc : ∀ x y : A, tau (x * y) = tau (y * x))
 
 /-- **The braided presentation descends to the quotient.**
@@ -284,7 +284,7 @@ above is kept as the record of what this file did not do; read it as naming an o
 question, not a live blocker. Bean `qou-s7z2`.
 -/
 theorem heckeBraidedPresentationOfRank_quot
-    (q : R) (n : ℕ) (σ : ℕ → A)
+    (q : Rˣ) (n : ℕ) (σ : ℕ → A)
     [inst : QOU.Machinery.HeckeTower.HeckeBraidedPresentationOfRank q n A σ] :
     QOU.Machinery.HeckeTower.HeckeBraidedPresentationOfRank q n
       (TraceQuot tau hcyc) (fun i => quotMk tau hcyc (σ i)) where

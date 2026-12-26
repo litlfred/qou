@@ -42,14 +42,16 @@ passes over. A sector without a swap reads nothing.
   rank**: the outer strand has the next rank.
 * `AngRead.letter_of_swaps`, `AngRead.letter_of_not` — the letter of a sector.
 
-Ring arithmetic and the order of `ℝ`. No `sorry`, no axiom, no empirical input.
+Ring arithmetic and the order of `𝕜`. No `sorry`, no axiom, no empirical input.
 -/
 
 namespace QOU.MathlibExt.PL
 
 namespace AngRead
 
-variable {m : ℕ} (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → ℝ × ℝ)
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
+variable {m : ℕ} (M : ℕ) (σ : Equiv.Perm (Fin (m + 1))) (D : Fin (m + 1) → ℕ → 𝕜 × 𝕜)
 
 /-- **The rank** of strand `p` on half-plane `k`: the number of strands strictly inside it. -/
 noncomputable def rank (k : ℕ) (p : Fin (m + 1)) : ℕ :=

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-closed-braid-alexander",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:closed-braid-alexander",
+  "kind": "proof",
+  "title": "Proof of Morton's formula for a closed coloured braid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-alexander"
+  ],
+  "text": "closed-braid-alexander-proof.md",
+  "provenance": "authored"
+}

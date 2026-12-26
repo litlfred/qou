@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T18:39:22Z",
+        "reviewed_sha": "d0f0b166d95ae03b463a9ded7ce6d4b79031ad5e",
+        "field_hash": {
+          "md": "d1785ca38e61",
+          "ts": "3b544bdf7eff",
+          "proof_md": "4cf15b808c17"
+        },
+        "result": "pass",
+        "evidence": "PASS. Statement, narrative proof and Lean agree. NonPlanar.lean, its imports and the block compile at this commit with default options; axioms: propext, Classical.choice, Quot.sound. PROOF: relations (1) and (2), the K factor q^{m+n-2N}, the shift for F, the scalars a_{n,i} and a_{m,i}, the identity a_{n,N-1-j} = a_{m,j} from (3), the nonvanishing of F^N t_n for n >= N, the weights -(2N+1) and 1, and the exponents 4(N+1) and 3(N+1) were rederived. The map was also computed over finite fields for N = 1,...,4: nonzero and commuting with K, E and F. PARAGRAPH AFTER THE ITEMS: right, for maps that commute with K, E and F. l + 1 = 2(N+1); N is even in item 2 because i = (N+1)/2 <= N for odd N; 3(N+1) = m + n + 2; in both items the condition for j = N + 1 is the only one that fails (for odd j <= N, q^j - 1 divides q^{2j} - 1). SCOPE: the proposition does not show that the theorem on tau(f) is sharp, and for q^{N+1} = -1, which includes the first example q^2 = -1, this map cannot do so. Step 1 of the theorem shows that tau(f) commutes with D_0 as well, and the map of item 1 raises the number of factors e_0 by N + 1, so it commutes with D_0 only if q^{N+1} = 1 (confirmed by computation). The sentence in substrate-parameter-intro.md, 'these conditions cannot be weakened', should therefore be limited to maps that commute with the three operators. POSSIBLE EXTENSION, computed only: with F^(N+1) the divided power, Psi = F^(N+1) Phi - Phi F^(N+1) commutes with K, E, F and D_0 and not with F^(N+1), so it is not planar (N = 1, 2, 3; q of order 4, 3, 6, 8)."
+      }
+    ]
+  }
+}

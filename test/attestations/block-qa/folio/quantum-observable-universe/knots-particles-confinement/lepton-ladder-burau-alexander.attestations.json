@@ -57,6 +57,23 @@
         "reviewed_at": "2026-12-14T21:14:42.748Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Changes: line 29 'Its Lean statement is pending' became 'it is cited' (H5 remains a named hypothesis, Morton's formula); line 33 a raw label became a linked phrase. Statement still lists H5 as a hypothesis, matching QOU.BringsSurface.LeptonColouredBurau.tabulated_delta_of_burau (lean/QOU/BringsSurface/LeptonColouredBurau.lean), which takes it as a hypothesis. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "e53d650fc2b6",
+          "ts": "b4e88b03831e",
+          "lean": "8043f4975d58"
+        },
+        "result": "pass",
+        "evidence": "Read against LeptonAlexander.ladder_alexander: the minors over every commutative ring, and the Alexander polynomials over A[t1^±1] for A a domain and t2 != 1. The proof follows burau_ladder, burauMinor_ladder, burauMinor_e, dvd_iff and delta_of_minor. Artin's theorem and the Markov moves are named as background outside the proof.",
+        "notes": "The mathematics was read independently by the spectral-unit thread (pass); this entry was recorded by the author after applying its wording fixes.",
+        "reviewed_at": "2026-12-23T10:04:07.000Z",
+        "reviewed_sha": "0015284bf3107690f88a3ba73be8ffa7e72d835a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-23",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

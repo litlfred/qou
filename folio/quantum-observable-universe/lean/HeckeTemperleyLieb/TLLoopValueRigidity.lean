@@ -80,9 +80,8 @@ end Poly
 
 section Domain
 
-variable {K : Type*} [CommRing K] [IsDomain K]
+variable {K : Type*} [CommRing K]
 
-omit [IsDomain K] in
 /-- `U_n(ζ + ζ⁻¹) = [n]`. -/
 theorem eval_U (ζ : Kˣ) : ∀ n : ℕ, (U n : K[X]).eval ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) = qIntBal ζ n
   | 0 => by simp [U]
@@ -91,7 +90,6 @@ theorem eval_U (ζ : Kˣ) : ∀ n : ℕ, (U n : K[X]).eval ((ζ : K) + ((ζ⁻¹
     rw [U_add_two, eval_sub, eval_mul, eval_X, eval_U ζ (n + 1), eval_U ζ n, ← qIntBal_two]
     linear_combination -(qIntBal_fusion ζ n)
 
-omit [IsDomain K] in
 /-- `V_n(ζ + ζ⁻¹) = ζⁿ + ζ⁻ⁿ`. -/
 theorem eval_V (ζ : Kˣ) : ∀ n : ℕ, (V n : K[X]).eval ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) =
     (ζ : K) ^ n + ((ζ⁻¹ : Kˣ) : K) ^ n
@@ -104,7 +102,7 @@ theorem eval_V (ζ : Kˣ) : ∀ n : ℕ, (V n : K[X]).eval ((ζ : K) + ((ζ⁻¹
 
 /-- **The derivative of the boundary polynomial at the loop value is the global dimension.** -/
 theorem boundary_derivative_eq_globalDim {ζ : Kˣ} (k : ℕ)
-    (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) :
+    (hζ : MathlibExt.RegularRoot ζ (2 * (k + 2))) :
     (derivative (U (k + 2) : K[X])).eval ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) =
       ∑ j ∈ range (k + 1), qIntBal ζ (j + 1) ^ 2 := by
   set d : K := (ζ : K) + ((ζ⁻¹ : Kˣ) : K) with hd
@@ -121,18 +119,17 @@ theorem boundary_derivative_eq_globalDim {ζ : Kˣ} (k : ℕ)
   have hq : qDelta ζ ^ 2 = d ^ 2 - 4 := by
     unfold qDelta; rw [hd]; linear_combination (-4 : K) * huv
   rw [hq] at hg
-  have hne : d ^ 2 - 4 ≠ 0 := by rw [← hq]; exact pow_ne_zero 2 (qDelta_ne_zero k hζ)
-  apply mul_left_cancel₀ hne
+  have hne : d ^ 2 - 4 ∈ nonZeroDivisors K := by rw [← hq]; exact pow_mem (qDelta_regular k hζ) 2
+  apply cancel_regular hne
   rw [hg]
   push_cast at hid
   linear_combination hid
 
-omit [IsDomain K] in
-/-- **A simple root has no formal deformation.** Over an integral domain, if `P(A) = 0` for a power series
-`A` and `P'(A(0)) ≠ 0`, then `A` is the constant `A(0)`. -/
-theorem simple_root_rigid {K : Type*} [CommRing K] [IsDomain K] (P : K[X]) (A : PowerSeries K)
+/-- **A simple root has no formal deformation.** If `P(A) = 0` for a power series `A` and `P'(A(0))`
+is not a zero divisor, then `A` is the constant `A(0)`. -/
+theorem simple_root_rigid {K : Type*} [CommRing K] (P : K[X]) (A : PowerSeries K)
     (hA : (P.map PowerSeries.C).eval A = 0)
-    (hs : (derivative P).eval (PowerSeries.constantCoeff A) ≠ 0) :
+    (hs : (derivative P).eval (PowerSeries.constantCoeff A) ∈ nonZeroDivisors K) :
     A = PowerSeries.C (PowerSeries.constantCoeff A) := by
   set a := PowerSeries.constantCoeff A with ha
   set D := A - PowerSeries.C a with hD
@@ -146,28 +143,28 @@ theorem simple_root_rigid {K : Type*} [CommRing K] [IsDomain K] (P : K[X]) (A : 
     map_zero, zero_add, derivative_map, eval_map, eval₂_at_apply] at hc
   have hfac : D * (PowerSeries.C ((derivative P).eval a) + c * D) = 0 := by
     linear_combination -hc
-  have hne : PowerSeries.C ((derivative P).eval a) + c * D ≠ 0 := by
-    intro h0
-    have := congrArg PowerSeries.constantCoeff h0
-    rw [map_add, map_mul, hD0, mul_zero, add_zero, PowerSeries.constantCoeff_C, map_zero] at this
-    exact hs this
-  have : D = 0 := (mul_eq_zero.mp hfac).resolve_right hne
+  have hne : PowerSeries.C ((derivative P).eval a) + c * D ∈ nonZeroDivisors (PowerSeries K) := by
+    refine MvPowerSeries.mem_nonZeroDivisors_of_constantCoeff ?_
+    show PowerSeries.constantCoeff _ ∈ _
+    rwa [map_add, map_mul, hD0, mul_zero, add_zero, PowerSeries.constantCoeff_C]
+  have : D = 0 := mem_nonZeroDivisors_iff_right.1 hne _ hfac
   exact sub_eq_zero.mp this
 
-/-- **The loop value is rigid at every fusion level.** If `2(k+2) ≠ 0` in `K`, every power
+/-- **The loop value is rigid at every fusion level.** Every power
 series `δ(ħ)` with `[k+2]_{δ(ħ)} = 0` (as `U_{k+2}(δ(ħ)) = 0`) whose value at `ħ = 0` is
-`ζ + ζ⁻¹` is constant. The nondegeneracy used is `dim 𝒞 ≠ 0`. -/
-theorem loopValue_rigid {ζ : Kˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2)))
-    (hchar : (2 * ((k : K) + 2)) ≠ 0) (δ : PowerSeries K)
+`ζ + ζ⁻¹` is constant. The nondegeneracy used is that `dim 𝒞` is not a zero
+divisor, which holds because `2(k+2)` is not one. -/
+theorem loopValue_rigid {ζ : Kˣ} (k : ℕ) (hζ : MathlibExt.RegularRoot ζ (2 * (k + 2)))
+    (δ : PowerSeries K)
     (hδ : ((U (k + 2) : K[X]).map PowerSeries.C).eval δ = 0)
     (h0 : PowerSeries.constantCoeff δ = (ζ : K) + ((ζ⁻¹ : Kˣ) : K)) :
     δ = PowerSeries.C ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) := by
-  have hdim : (∑ j ∈ range (k + 1), qIntBal ζ (j + 1) ^ 2) ≠ 0 := by
-    intro h
-    have := (globalDim_mul_eq k hζ).2.2
-    rw [h, mul_zero] at this
-    exact hchar this.symm
-  have hs : (derivative (U (k + 2) : K[X])).eval (PowerSeries.constantCoeff δ) ≠ 0 := by
+  have hdim : (∑ j ∈ range (k + 1), qIntBal ζ (j + 1) ^ 2) ∈ nonZeroDivisors K := by
+    have h := natCast_two_ell_regular k hζ
+    rw [← (globalDim_mul_eq k hζ).2.2] at h
+    exact (mul_mem_nonZeroDivisors.1 h).2
+  have hs : (derivative (U (k + 2) : K[X])).eval (PowerSeries.constantCoeff δ) ∈
+      nonZeroDivisors K := by
     rw [h0, boundary_derivative_eq_globalDim k hζ]; exact hdim
   rw [simple_root_rigid _ δ hδ hs, h0]
 

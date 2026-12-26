@@ -22,6 +22,8 @@ variable {μ : Measure ℝ} {N D A : ℝ}
 /-- **Féray–Méliot–Nikeghbali, Corollary 30**, proved with the constant `76.36` of the source
 and only a finite moment generating function near `0`.
 
+Cited result: arxiv-1705.10485v2#corollary:30
+
 -- Ref: [feray-meliot-nikeghbali2019] Corollary 30, §4.1 -/
 theorem fmnCorollary30 : FMNCorollary30 := by
   intro μ _ N D A hN hD hA h hcent hvar hcum a

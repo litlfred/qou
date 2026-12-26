@@ -13,7 +13,7 @@ be **non-classical (q-difference)**. This file pins the natural candidate for th
 q-shift `z ↦ q·z` / Jackson q-derivative produces the **quantum integer** `[n]_q`,
 not the classical integer `n`.
 
-Concretely (over any `CommRing`, then `Field` to name `[n]_q`):
+Concretely (over any `CommRing`):
 
 - `qShift q f = fun z ↦ f (q·z)` — the base q-dilation.
 - **`jackson_monomial_numerator`**: `(q·z)^n − z^n = [n]_q · (q−1) · z^n`. Dividing by
@@ -30,7 +30,7 @@ beaned (`qou-d8de`); the ramification-symbol extraction (`qou-xufp` / W2) and th
 anti-fit `symbol = C1` comparison (`qou-ailp` / W3) likewise. This file asserts **no**
 identification with C1 and defines **no** conjecture-class doing so — that would be the
 laundering the anti-fit gate forbids. It only records a proved, standard, non-circular
-ingredient. §7c: core identity over generic `CommRing`; `[n]_q` naming over `Field`.
+ingredient. §7c: core identity over generic `CommRing`.
 Sorry-free. No fit; nothing wired.
 
 -- Ref: [leitner2026] docs/audits/2026-07-20-zgeometric-prolongation-symbol-scoping.md (W1/G1)
@@ -73,17 +73,17 @@ theorem jackson_monomial_numerator_commRing {R : Type*} [CommRing R] (q z : R) (
   rw [hgeom]
   ring
 
-/-- **The Jackson q-derivative names the quantum integer `[n]_q`** (over a `Field`,
-reusing the corpus `QOU.MathlibExt.qInt`): `(q·z)^n − z^n = [n]_q · (q−1) · z^n`. Contrast the classical
+/-- **The Jackson q-derivative names the quantum integer `[n]_q`** (reusing
+the corpus `QOU.MathlibExt.qInt`): `(q·z)^n − z^n = [n]_q · (q−1) · z^n`. Contrast the classical
 `d/dz (z^n) = n·z^{n−1}` (`n` is q-free); here the coefficient is `[n]_q`, so the base
 operator is genuinely non-classical — the mechanism the C1 kernel needs. -/
-theorem jackson_monomial_numerator {K : Type*} [Field K] (q z : K) (n : ℕ) :
+theorem jackson_monomial_numerator {K : Type*} [CommRing K] (q z : K) (n : ℕ) :
     (q * z) ^ n - z ^ n = QOU.MathlibExt.qIntGeo q n * (q - 1) * z ^ n := by
   simpa [QOU.MathlibExt.qIntGeo] using jackson_monomial_numerator_commRing q z n
 
 /-- **q→1 degeneration:** `[n]_1 = n`. The candidate q-difference base operator recovers
 the classical integer coefficient in the classical limit, so `D_q → d/dz` as `q → 1`. -/
-@[simp] theorem qInt_one_eq_natCast {K : Type*} [Field K] (n : ℕ) :
+@[simp] theorem qInt_one_eq_natCast {K : Type*} [CommRing K] (n : ℕ) :
     QOU.MathlibExt.qIntGeo (1 : K) n = (n : K) := by
   simp [QOU.MathlibExt.qIntGeo, Finset.sum_const, Finset.card_range]
 

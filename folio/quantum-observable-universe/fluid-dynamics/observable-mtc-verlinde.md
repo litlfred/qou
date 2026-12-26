@@ -23,4 +23,4 @@ $$
 
 *This is $2^g$ for $N = 3$ and $2^{g-1}(2^g + 1)$ for $N = 4$. For $g = 4$ the values at $N = 3, 4, 5, 6$ are $16$, $136$, $800$ and $3611$.*
 
-*Items 2 to 4 hold for every modular category over a field, with the multiplicities, dimensions, twists and Hopf links of its simple objects. In general the dual $\mathbf{V}_{j^*}$ takes the place of $\mathbf{V}_j$ in one slot: the first sum in item 3 is $D^2$ when $i = j^*$ and $0$ otherwise, the second has $S_{l j^*}$ on the left, and item 2 has $S_{l m^*}$.*
+*Items 2 to 4 hold for every modular category over a field, with the multiplicities, dimensions, twists and Hopf links of its simple objects. In general the dual $\mathbf{V}_{j^*}$ takes the place of $\mathbf{V}_j$ in one slot: the first sum in item 3 is $D^2$ when $i = j^*$ and $0$ otherwise, the second has $S_{l j^*}$ on the left, item 2 has $S_{l m^*}$, and item 4 counts $\mathrm{Hom}\bigl(\mathbf{1}, \bigotimes_{k} (\mathbf{V}_{i_k} \otimes \mathbf{V}_{i_k^*})\bigr)$. With $\mathbf{V}_{i_k} \otimes \mathbf{V}_{i_k}$ the count differs: in the pointed $\mathbb{Z}/3$ modular category at $g = 1$ it is $1$, while the formula gives $3$.*

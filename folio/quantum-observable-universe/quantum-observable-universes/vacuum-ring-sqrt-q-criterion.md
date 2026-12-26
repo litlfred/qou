@@ -6,4 +6,4 @@ Let $k$ be the [vacuum ring](#cor:vacuum-ring), a commutative ring with loop val
 4. At the Kauffman loop value $\delta = -A^2 - A^{-2}$, the element $-A^2$ satisfies the aether relation, and $\delta + 2 = -(A - A^{-1})^2$, $\delta - 2 = -(A + A^{-1})^2$.
 5. At $A = 2$ over $k = \mathbb{Q}$, so $\delta = -17/4$, the aether ring has no square root of $q$.
 
-Item 2 turns the [square-root conjecture](#conj:vacuum-ring-sqrt-q) into a condition on the vacuum ring alone, over any commutative ring.
+Item 2 is a condition on the vacuum ring alone, over any commutative ring. A braiding that is a multiple of $c_q$ [supplies a square root](#thm:vacuum-ring-sqrt-q) of its parameter $q$ when the object has a cup and a cap. There $q + q^{-1}$ is minus the loop value of the cup and the cap, so the criterion applies with $\delta = q + q^{-1}$ and not with that loop value.

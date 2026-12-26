@@ -12,7 +12,7 @@
   ],
   "label": "conj:beta-transfer-matrix-per-quark-scale",
   "kind": "conjecture",
-  "title": "Per-quark Habiro step scale $3c = \\hbar_q m_e$ of the bare monotone transfer-matrix beta shift",
+  "title": "Step scale $3c = \\hbar_q m_e$ of the bare monotone transfer-matrix beta shift, one step per crossing of the electron word",
   "tags": [
     "beta-decay",
     "transfer-matrix",

@@ -448,8 +448,11 @@ theorem hom_obj_eq_zero (hd : IsUnit (A ^ 2 - Ring.inverse A ^ 2)) (m : ℕ) (hm
   exact ⟨hom_eq_zero_of_openHopf h1 h2 hu,
     hom_eq_zero_of_openHopf h2 h1 (by rw [← neg_sub]; exact hu.neg)⟩
 
-/-- **Each `V_i` is isomorphic to its dual.** -/
-theorem nonempty_dual (hd : IsUnit (A ^ 2 - Ring.inverse A ^ 2)) :
+/-- **Each `V_i` is isomorphic to its dual**, if there are no morphisms between `V_{m+2}` and
+`V_m`. -/
+theorem nonempty_dual_of_hom (hz : ∀ (m : ℕ) (hm : m + 2 ≤ k),
+    (∀ f : obj T hε hU (m + 2) (by omega) ⟶ obj T hε hU m (by omega), f = 0) ∧
+      ∀ f : obj T hε hU m (by omega) ⟶ obj T hε hU (m + 2) (by omega), f = 0) :
     ∀ (i : ℕ) (hi : i ≤ k), Nonempty (obj T hε hU i (by omega) ≅ (obj T hε hU i (by omega))ᘁ) := by
   letI := braidedCategory (T := T) (hε := hε) hA hδ hι
   have hs : strand T hε ≅ (strand T hε)ᘁ := rightDualIso strandPairing HasRightDual.exact
@@ -463,7 +466,7 @@ theorem nonempty_dual (hd : IsUnit (A ^ 2 - Ring.inverse A ^ 2)) :
     intro hi
     obtain ⟨e0⟩ := ih0 (by omega)
     obtain ⟨e1⟩ := ih1 (by omega)
-    have hz := hom_obj_eq_zero (T := T) (hε := hε) hU hA hδ hι hd m hi
+    have hz := hz m hi
     have h := isSplit_obj (T := T) (hε := hε) hU m (by omega)
     have h' : IsSplit (obj T hε hU (m + 1) (by omega) ⊗ strand T hε)
         ((obj T hε hU (m + 2) (by omega))ᘁ) ((obj T hε hU m (by omega))ᘁ) :=
@@ -474,6 +477,11 @@ theorem nonempty_dual (hd : IsUnit (A ^ 2 - Ring.inverse A ^ 2)) :
       rw [← Category.comp_id f, ← e0.inv_hom_id, ← Category.assoc, this, Limits.zero_comp]
     · have := dual_hom_eq_zero hz.2 (f ≫ e0.hom)
       rw [← Category.comp_id f, ← e0.hom_inv_id, ← Category.assoc, this, Limits.zero_comp]
+
+/-- **Each `V_i` is isomorphic to its dual.** -/
+theorem nonempty_dual (hd : IsUnit (A ^ 2 - Ring.inverse A ^ 2)) (i : ℕ) (hi : i ≤ k) :
+    Nonempty (obj T hε hU i (by omega) ≅ (obj T hε hU i (by omega))ᘁ) :=
+  nonempty_dual_of_hom hU hA hδ hι (hom_obj_eq_zero hU hA hδ hι hd) i hi
 
 /-- **The Temperley–Lieb ribbon category is modular**, over any commutative ring in which
 `[1], …, [k + 1]` and `2 (k + 2)` are units, `[k + 2] = 0` and `(-A²)^{k+2} = -1`. -/

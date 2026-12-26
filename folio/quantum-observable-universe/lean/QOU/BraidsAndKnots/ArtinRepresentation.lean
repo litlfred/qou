@@ -26,7 +26,7 @@ same normal subgroup (`normalClosure_fixRels`), and conjugate braids give isomor
 (`linkGroupAlgConj`): this is the algebraic half of the statement that the group of the closure
 of `β` is `⟨x | β(xᵢ) = xᵢ⟩`. The topological half (Wirtinger, van Kampen) is not here.
 
-Faithfulness of `artinRep` (Artin 1925) is bean `qou-ar3f`, and is not proved here.
+`artinRep` is injective for every `n` (Artin 1925): `artinRep_injective` in `ArtinFaithful.lean`.
 
 -- Ref: [artin1925] E. Artin, *Theorie der Zöpfe*, Abh. Math. Sem. Hamburg 4 (1925) 47–72.
 -/

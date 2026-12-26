@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-sl-n-color-framing",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sl-n-color-framing",
+  "kind": "proof",
+  "title": "Proof of the $\\mathrm{SU}(N)$ framing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sl-n-color-framing"
+  ],
+  "text": "sl-n-color-framing-proof.md",
+  "provenance": "authored"
+}

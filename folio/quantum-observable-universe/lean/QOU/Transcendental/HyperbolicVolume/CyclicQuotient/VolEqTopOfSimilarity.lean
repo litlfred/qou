@@ -33,8 +33,10 @@ theorem vol_eq_top_of_similarity {k : H3 ≃ᵢ H3} (hk : ∀ A : Set H3, H3.vol
     | zero => intro A; congr 1; exact image_id A
     | succ n ih => intro A; rw [zpow_add_one, IsometryEquiv.coe_mul, image_comp, ih, hk]
     | pred n ih => intro A; rw [zpow_sub_one, IsometryEquiv.coe_mul, image_comp, ih, h1]
-  have measurable_z : Measurable H3.z := measurable_fst.comp H3.measurableEmbedding_coords.measurable
-  have measurable_t : Measurable H3.t := measurable_snd.comp H3.measurableEmbedding_coords.measurable
+  have measurable_z : Measurable H3.z :=
+    measurable_fst.comp H3.isOpenEmbedding_coords.measurableEmbedding.measurable
+  have measurable_t : Measurable H3.t :=
+    measurable_snd.comp H3.isOpenEmbedding_coords.measurableEmbedding.measurable
   have key : ∀ S : Set H3, MeasurableSet S → H3.vol S = ⊤ →
       (∀ i j : ℤ, i < j → Disjoint ((k ^ i) '' S) ((k ^ j) '' S)) → H3.vol F = ⊤ := by
     intro S hS hS' hd

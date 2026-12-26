@@ -339,7 +339,7 @@ lemma leaves_of_bot (h : ∃ M : ℝ, ∀ d₁, d₁ < M → Clear O a b d₁ p)
   exact ⟨M - 1, M, by linarith, fun d hd => hM d hd.2⟩
 
 /-- **A triangle that meets the edge at most in one corner leaves heights clear.** -/
-theorem leaves_triangle (h0 : turn a b ≠ 0) (hF : Frame a' b' x)
+theorem leaves_triangle (h0 : turn a b ≠ 0) (hF : Frame ℝ a' b' x)
     (h : ∀ p ∈ segment ℝ a b, p ∈ convexHull ℝ {a', b', x} →
       (p = a' ∨ p = b') ∧ convexHull ℝ {a', b', x} ∩ segment ℝ a b ⊆ {p}) :
     Leaves (convexHull ℝ {a', b', x}) a b := by
@@ -347,7 +347,7 @@ theorem leaves_triangle (h0 : turn a b ≠ 0) (hF : Frame a' b' x)
   have hcomp := (Set.toFinite {a', b', x}).isCompact_convexHull
   by_cases hpT : p ∈ convexHull ℝ {a', b', x}
   · obtain ⟨h1, h2⟩ := h p hp hpT
-    obtain ⟨u₁, u₂, hF', e⟩ : ∃ u₁ u₂, Frame p u₁ u₂ ∧
+    obtain ⟨u₁, u₂, hF', e⟩ : ∃ u₁ u₂, Frame ℝ p u₁ u₂ ∧
         convexHull ℝ {a', b', x} = convexHull ℝ {p, u₁, u₂} := by
       rcases h1 with rfl | rfl
       · exact ⟨b', x, hF, rfl⟩

@@ -1,12 +1,13 @@
-import QOU.MathlibExt.WeilLowerBound.FrobeniusPower
+import QOU.MathlibExt.WeilLowerBound.FrobeniusElements
 
 /-!
-# Summing Frobenius counts over a Galois group
+# Summing Frobenius counts over a finite group
 
-`k` is a finite field with `q` elements and `G` a finite group acting on the `k`-algebra `B`
-with invariants `A`. For `σ ∈ G` the twisted count `∑ [B ⧸ Q : k]`, over the maximal ideals `Q`
-at which `σ` is a Frobenius, summed over all `σ ∈ G`, is `|G|` times the number of maximal ideals
-of `A` with residue field `k` (`sum_twisted_eq`). This is exact: ramification costs nothing.
+`G` is a finite group acting on a commutative ring `B` with invariants `A`. For `σ ∈ G` add up
+the residue degrees of the maximal ideals `Q` of `B` at which `σ` is an arithmetic Frobenius, over
+a finite set `Ps` of maximal ideals of `A` with finite residue rings. Summed over all `σ ∈ G`
+this is `|G| · |Ps|` (`sum_twisted_eq`). It is exact: ramification costs nothing. No base field
+is involved, and the residue rings of the ideals in `Ps` may have different sizes.
 -/
 
 set_option autoImplicit false
@@ -16,9 +17,7 @@ open scoped Pointwise
 
 namespace GaloisCount
 
-variable {k : Type*} [Field k] [Fintype k]
-variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [Algebra k A] [Algebra k B]
-  [IsScalarTower k A B]
+variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 variable {G : Type*} [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
   [Finite G] [Algebra.IsInvariant A B G]
 
@@ -44,27 +43,26 @@ theorem card_stabilizer_smul (g : G) (Q : Ideal B) :
   rw [MulAction.stabilizer_smul_eq_stabilizer_map_conj]
   exact Subgroup.card_map_of_injective (MulAut.conj g).injective
 
-/-- **Over one maximal ideal with residue field `k`**, the Frobenius counts weighted by residue
-degree add up to `|G|`. -/
-theorem sum_primesOver (P : Ideal A) [P.IsMaximal] (hcard : Nat.card (A ⧸ P) = Fintype.card k)
+/-- **Over one maximal ideal with finite residue field**, the Frobenius counts weighted by
+residue degree add up to `|G|`. -/
+theorem sum_primesOver (P : Ideal A) [P.IsMaximal] [Finite (A ⧸ P)]
     (T : Finset (Ideal B)) (hT : ∀ Q, Q ∈ T ↔ Q ∈ P.primesOver B) (hne : T.Nonempty) :
-    ∑ Q ∈ T, Nat.card {σ : G | IsFrobAt k σ Q} * Module.finrank k (B ⧸ Q) = Nat.card G := by
-  haveI : Finite (A ⧸ P) := Nat.finite_of_card_ne_zero (by rw [hcard]; exact Fintype.card_ne_zero)
+    ∑ Q ∈ T, Nat.card {σ : G | IsArithFrobAt A σ Q} *
+      Module.finrank (A ⧸ Q.under A) (B ⧸ Q) = Nat.card G := by
   obtain ⟨Q₀, hQ₀⟩ := hne
   have hQ₀' := (hT Q₀).1 hQ₀
   haveI := hQ₀'.1
   haveI := hQ₀'.2
   have horb := Algebra.IsInvariant.orbit_eq_primesOver A B G P Q₀
-  have hterm : ∀ Q ∈ T, Nat.card {σ : G | IsFrobAt k σ Q} * Module.finrank k (B ⧸ Q) =
+  have hterm : ∀ Q ∈ T, Nat.card {σ : G | IsArithFrobAt A σ Q} * Module.finrank (A ⧸ Q.under A) (B ⧸ Q) =
       Nat.card (MulAction.stabilizer G Q₀) := by
     intro Q hQ
     have hQ' := (hT Q).1 hQ
     obtain ⟨hm, hf⟩ := maximal_finite_of_mem_primesOver G P hQ'
     haveI := hm
     haveI := hf
-    haveI := hQ'.2
-    have hu : Q.under A = P := (Ideal.over_def Q P).symm
-    rw [card_isFrobAt_mul_finrank Q (by rw [hu]; exact hcard)]
+    haveI := under_isMaximal (A := A) G Q
+    rw [card_frob_mul_finrank G Q]
     rw [← horb] at hQ'
     obtain ⟨g, rfl⟩ := hQ'
     exact card_stabilizer_smul g Q₀
@@ -77,43 +75,36 @@ theorem sum_primesOver (P : Ideal A) [P.IsMaximal] (hcard : Nat.card (A ⧸ P) =
   rw [hTc, ← MulAction.index_stabilizer, mul_comm]
   exact Subgroup.card_mul_index _
 
-/-- A maximal ideal at which some `σ` is a Frobenius lies over a maximal ideal with residue
-field `k`. -/
-theorem under_of_isFrobAt {σ : G} {Q : Ideal B} [Q.IsMaximal] (h : IsFrobAt k σ Q) :
-    (Q.under A).IsMaximal ∧ Nat.card (A ⧸ Q.under A) = Fintype.card k := by
-  haveI := Algebra.IsInvariant.isIntegral A B G
-  haveI : (Q.under A).IsMaximal := Ideal.IsMaximal.under A Q
-  exact ⟨inferInstance, card_under_of_isFrobAt h⟩
-
-/-- **Summing twisted counts over the group.** `Ps` is the (finite) set of maximal ideals of `A`
-with residue field `k`, `W` the maximal ideals of `B` over them, and every `P ∈ Ps` has some
-ideal of `W` over it. For `σ ∈ G` let `T σ` be the ideals of `W` at which `σ` is a Frobenius.
-Then `∑_{σ ∈ G} ∑_{Q ∈ T σ} [B ⧸ Q : k] = |G| · |Ps|`. -/
+/-- **Summing twisted counts over the group.** `Ps` is a finite set of maximal ideals of `A` with
+finite residue rings, `W` the maximal ideals of `B` over them, and every `P ∈ Ps` has some ideal
+of `W` over it. For `σ ∈ G` let `T σ` be the ideals of `W` at which `σ` is a Frobenius. The
+residue degrees `[B ⧸ Q : A ⧸ P]` of all `Q ∈ T σ`, summed over `σ ∈ G`, add up to
+`|G| · |Ps|`. -/
 theorem sum_twisted_eq [Fintype G] (Ps : Finset (Ideal A)) (W : Finset (Ideal B))
-    (hPs : ∀ P, P ∈ Ps ↔ P.IsMaximal ∧ Nat.card (A ⧸ P) = Fintype.card k)
+    (hPs : ∀ P ∈ Ps, P.IsMaximal ∧ Finite (A ⧸ P))
     (hW : ∀ Q, Q ∈ W ↔ Q.IsMaximal ∧ Q.under A ∈ Ps)
     (hne : ∀ P ∈ Ps, ∃ Q ∈ W, Q.under A = P) (T : G → Finset (Ideal B))
-    (hT : ∀ σ Q, Q ∈ T σ ↔ Q ∈ W ∧ IsFrobAt k σ Q) :
-    ∑ σ : G, ∑ Q ∈ T σ, Module.finrank k (B ⧸ Q) = Nat.card G * Ps.card := by
+    (hT : ∀ σ Q, Q ∈ T σ ↔ Q ∈ W ∧ IsArithFrobAt A σ Q) :
+    ∑ σ : G, ∑ Q ∈ T σ, Module.finrank (A ⧸ Q.under A) (B ⧸ Q) = Nat.card G * Ps.card := by
   haveI := Algebra.IsInvariant.isIntegral A B G
-  let S : Ideal B → Finset G := fun Q => (Set.toFinite {σ : G | IsFrobAt k σ Q}).toFinset
-  have h1 : ∑ σ : G, ∑ Q ∈ T σ, Module.finrank k (B ⧸ Q) =
-      ∑ Q ∈ W, ∑ σ ∈ S Q, Module.finrank k (B ⧸ Q) := by
+  let S : Ideal B → Finset G := fun Q => (Set.toFinite {σ : G | IsArithFrobAt A σ Q}).toFinset
+  have h1 : ∑ σ : G, ∑ Q ∈ T σ, Module.finrank (A ⧸ Q.under A) (B ⧸ Q) =
+      ∑ Q ∈ W, ∑ σ ∈ S Q, Module.finrank (A ⧸ Q.under A) (B ⧸ Q) := by
     refine Finset.sum_comm' fun σ Q => ?_
     rw [hT, Set.Finite.mem_toFinset]
     simp only [Finset.mem_univ, true_and, Set.mem_setOf_eq]
     exact and_comm
-  have h2 : ∀ Q ∈ W, ∑ σ ∈ S Q, Module.finrank k (B ⧸ Q) =
-      Nat.card {σ : G | IsFrobAt k σ Q} * Module.finrank k (B ⧸ Q) := by
+  have h2 : ∀ Q ∈ W, ∑ σ ∈ S Q, Module.finrank (A ⧸ Q.under A) (B ⧸ Q) =
+      Nat.card {σ : G | IsArithFrobAt A σ Q} * Module.finrank (A ⧸ Q.under A) (B ⧸ Q) := by
     intro Q _
     rw [Finset.sum_const, smul_eq_mul, ← Set.ncard_eq_toFinset_card, Nat.card_coe_set_eq]
   rw [h1, Finset.sum_congr rfl h2]
   let U : Ideal A → Finset (Ideal B) := fun P =>
     (W.finite_toSet.subset (fun Q (hQ : Q ∈ {Q | Q ∈ W ∧ Q.under A = P}) => hQ.1)).toFinset
-  have h3 : ∑ Q ∈ W, Nat.card {σ : G | IsFrobAt k σ Q} * Module.finrank k (B ⧸ Q) =
-      ∑ P ∈ Ps, ∑ Q ∈ U P, Nat.card {σ : G | IsFrobAt k σ Q} * Module.finrank k (B ⧸ Q) := by
+  have h3 : ∑ Q ∈ W, Nat.card {σ : G | IsArithFrobAt A σ Q} * Module.finrank (A ⧸ Q.under A) (B ⧸ Q) =
+      ∑ P ∈ Ps, ∑ Q ∈ U P, Nat.card {σ : G | IsArithFrobAt A σ Q} * Module.finrank (A ⧸ Q.under A) (B ⧸ Q) := by
     rw [Finset.sum_comm' (s := Ps) (t := U) (t' := W) (s' := fun Q => {Q.under A})
-      (f := fun _ Q => Nat.card {σ : G | IsFrobAt k σ Q} * Module.finrank k (B ⧸ Q))]
+      (f := fun _ Q => Nat.card {σ : G | IsArithFrobAt A σ Q} * Module.finrank (A ⧸ Q.under A) (B ⧸ Q))]
     · simp only [Finset.sum_singleton]
     · intro P Q
       rw [Set.Finite.mem_toFinset, Finset.mem_singleton]
@@ -121,9 +112,10 @@ theorem sum_twisted_eq [Fintype G] (Ps : Finset (Ideal A)) (W : Finset (Ideal B)
       · rintro ⟨hP, hQ, rfl⟩; exact ⟨rfl, hQ⟩
       · rintro ⟨rfl, hQ⟩; exact ⟨((hW Q).1 hQ).2, hQ, rfl⟩
   rw [h3, Finset.sum_congr rfl fun P hP => ?_, Finset.sum_const, smul_eq_mul, mul_comm]
-  obtain ⟨hPm, hPc⟩ := (hPs P).1 hP
+  obtain ⟨hPm, hPc⟩ := hPs P hP
   haveI := hPm
-  refine sum_primesOver P hPc _ (fun Q => ?_) ?_
+  haveI := hPc
+  refine sum_primesOver P _ (fun Q => ?_) ?_
   · rw [Set.Finite.mem_toFinset]
     change Q ∈ W ∧ Q.under A = P ↔ _
     rw [hW]

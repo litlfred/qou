@@ -15,11 +15,11 @@
   "title": "Proof of knot eigenbasis completeness at a general parameter",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-descartes-knot-eigenbasis-general-q",
-    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
+    "papers/quantum-observable-universe/blocks/cor-descartes-knot-eigenbasis",
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.QuantumGL.knot_eigenbasis_general",
+  "leanRef": "qou:QOU.SchurWeyl.TwoRow.knot_eigenbasis_general",
   "leanVerified": true,
   "text": "descartes-knot-eigenbasis-general-q-proof.md",
   "provenance": "authored"

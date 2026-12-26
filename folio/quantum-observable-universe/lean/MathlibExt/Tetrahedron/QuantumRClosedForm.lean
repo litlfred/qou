@@ -138,7 +138,9 @@ theorem col_apply (a b c i j k : ℕ) : col q i j k (a, b, c) = entry q a b c i 
       · rw [term, qBinom_of_lt _ h, mul_zero, zero_mul, zero_mul]
   · simp [hc]
 
-/-- **The tetrahedron equation (2.40) of Kuniba and Okado for the quantum 3D R.** -/
+/-- **The tetrahedron equation (2.40) of Kuniba and Okado for the quantum 3D R.**
+
+Cited result: arxiv-1208.1586v4#equation:2.40 -/
 theorem quantumTetrahedron :
     KunibaOkado.KOQuantumTetrahedron fun p r s => ⇑(slotR (K := K) q p r s) :=
   tetrahedron q

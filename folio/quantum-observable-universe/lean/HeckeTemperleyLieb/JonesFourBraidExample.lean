@@ -19,7 +19,8 @@ quadruples (`Z10`), and holds in every commutative ring with such an `s`.
 A corrected form follows from the bound of `HeckeTemperleyLieb.BurauUnitary`: if `|Δ(e^{2πi/5})| > 8`, the link is not the closure
 of a 4-braid (`ne_four_braid_of_norm`).
 
-Cited result: s0273-0979-1985-15304-2#corollary:24 (false as printed)
+The printed corollary (s0273-0979-1985-15304-2, Corollary 24) is false; the corrected form is the theorem
+`ne_four_braid_of_norm`.
 -/
 
 namespace QOU.LinkCarrier
@@ -188,7 +189,9 @@ theorem corollary_24_counterexample {s : ℂˣ} (hs : (s : ℂ) ^ 4 - (s : ℂ) 
   rw [conway_fourBraid hs hD, hsum]; push_cast; ring
 
 /-- **A corrected form of Corollary 24.** If the Alexander polynomial of a link at `t = e^{2πi/5}` has absolute value more than `8`,
-the link is not the closure of a 4-braid. -/
+the link is not the closure of a 4-braid. The printed bound is `6.5`, and `corollary_24_counterexample` shows that it is too small.
+
+Cited result: s0273-0979-1985-15304-2#corollary:24 -/
 theorem ne_four_braid_of_norm {s : ℂˣ} (hs : (s : ℂ) ^ 4 - (s : ℂ) ^ 3 + (s : ℂ) ^ 2 - s + 1 = 0) (hre : 0 < (s : ℂ).re)
     {D : BraidClosure → ℂ} (hD : IsConway s D) {c : BraidClosure} (h : 8 < ‖D c‖) (b : Braid 3) : c ≠ close ⟨3, b⟩ := by
   rintro rfl

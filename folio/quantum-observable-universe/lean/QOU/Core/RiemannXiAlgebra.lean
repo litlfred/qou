@@ -35,6 +35,23 @@ theorem riemannXi_eq {s : ℂ} (hs0 : s ≠ 0) (hs1 : s ≠ 1) :
 theorem riemannXi_zero : riemannXi 0 = 1 / 2 := by simp [riemannXi]
 theorem riemannXi_one : riemannXi 1 = 1 / 2 := by simp [riemannXi]
 
+/-- The functional equation `ξ(1 - s) = ξ(s)`. -/
+theorem riemannXi_one_sub (s : ℂ) : riemannXi (1 - s) = riemannXi s := by
+  rw [riemannXi, riemannXi, completedRiemannZeta₀_one_sub]; ring
+
+/-- A nontrivial zero of `ζ` is a zero of `ξ`. -/
+theorem riemannXi_eq_zero_of_zeta {s : ℂ} (hz : riemannZeta s = 0)
+    (ht : ¬∃ n : ℕ, s = -2 * (n + 1)) (h1 : s ≠ 1) : riemannXi s = 0 := by
+  have h0 : s ≠ 0 := by rintro rfl; rw [riemannZeta_zero] at hz; norm_num at hz
+  have hG : Gammaℝ s ≠ 0 := by
+    rw [Ne, Gammaℝ_eq_zero_iff]
+    rintro ⟨n, hn⟩
+    rcases n with _ | n
+    · exact h0 (by simpa using hn)
+    · exact ht ⟨n, by rw [hn]; push_cast; ring⟩
+  rw [riemannZeta_def_of_ne_zero h0, div_eq_zero_iff, or_iff_left hG] at hz
+  rw [riemannXi_eq h0 h1, hz, mul_zero, zero_div]
+
 /-- On the critical line, `1 - conj ρ = ρ`. -/
 lemma one_sub_conj_of_re_half {ρ : ℂ} (h : ρ.re = 1 / 2) : 1 - conj ρ = ρ := by
   apply Complex.ext <;> simp [h]; norm_num

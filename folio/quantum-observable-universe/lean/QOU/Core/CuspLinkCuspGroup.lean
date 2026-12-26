@@ -52,6 +52,32 @@ theorem linkCross_smul {t : SL2C} (ht : CuspReach G pair c₀ c₀ t) (j : LinkI
   apply Subtype.ext
   simp [linkIdxSMul, linkCross, mul_assoc]
 
+/-- **The cusp vertex of every developed tile is at `∞`.** -/
+theorem link_cusp_inf
+    (hpv : ∀ i k m, m ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (pair i k) (W (i, m)) =
+      d • W ((G.partner i k).1, G.perm i k m))
+    {μ₀ : ℂ} (hμ₀ : μ₀ ≠ 0) (hg₀ : linSL g₀ (W c₀) = (μ₀, 0)) (k : LinkIdx G pair c₀) :
+    ∃ μ : ℂ, μ ≠ 0 ∧ linSL (g₀ * k.1.2) (W (k.1.1.1, k.1.1.2)) = (μ, 0) := by
+  obtain ⟨κ, hκ0, hκ⟩ := cuspReach_vertex_ne W hpv k.2
+  refine ⟨κ * μ₀, mul_ne_zero hκ0 hμ₀, ?_⟩
+  change linSL (g₀ * k.1.2) (W k.1.1) = _
+  rw [linSL_mul, hκ, linSL_smul, hg₀]
+  simp
+
+/-- Every other vertex of a developed tile is finite. -/
+theorem linkVertex_snd_ne
+    (hpv : ∀ i k m, m ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (pair i k) (W (i, m)) =
+      d • W ((G.partner i k).1, G.perm i k m))
+    {μ₀ : ℂ} (hμ₀ : μ₀ ≠ 0) (hg₀ : linSL g₀ (W c₀) = (μ₀, 0))
+    (hdet : ∀ i a b, a ≠ b → vdet (W (i, a)) (W (i, b)) ≠ 0)
+    (j : LinkIdx G pair c₀) (k : Fin 4) (hk : k ≠ j.1.1.2) :
+    (linSL (g₀ * j.1.2) (W (j.1.1.1, k))).2 ≠ 0 := by
+  obtain ⟨μ, hμ, hm⟩ := link_cusp_inf W g₀ hpv hμ₀ hg₀ j
+  intro h0
+  apply hdet j.1.1.1 j.1.1.2 k (Ne.symm hk)
+  rw [← vdet_linSL (g₀ * j.1.2), hm]
+  simp [vdet, h0]
+
 section cusp
 
 variable (ψ : Fin n × Fin 4 → ℂ) (hψ : ∀ c, ψ c ≠ 0)
@@ -59,20 +85,6 @@ variable (ψ : Fin n × Fin 4 → ℂ) (hψ : ∀ c, ψ c ≠ 0)
     d • W ((G.partner i k).1, G.perm i k m) ∧
       d ^ 2 * ψ ((G.partner i k).1, G.perm i k m) = ψ (i, m))
   {μ₀ : ℂ} (hμ₀ : μ₀ ≠ 0) (hg₀ : linSL g₀ (W c₀) = (μ₀, 0))
-
-include hψ hpv hμ₀ hg₀ in
-/-- **The cusp vertex of every developed tile is at `∞`.** -/
-theorem link_cusp_inf (k : LinkIdx G pair c₀) :
-    ∃ μ : ℂ, μ ≠ 0 ∧ linSL (g₀ * k.1.2) (W (k.1.1.1, k.1.1.2)) = (μ, 0) := by
-  obtain ⟨κ, hκ, hψκ⟩ := cuspReach_vertex W ψ hψ hpv k.2
-  have hκ0 : κ ≠ 0 := by
-    rintro rfl
-    rw [zero_pow two_ne_zero, zero_mul] at hψκ
-    exact hψ _ hψκ
-  refine ⟨κ * μ₀, mul_ne_zero hκ0 hμ₀, ?_⟩
-  change linSL (g₀ * k.1.2) (W k.1.1) = _
-  rw [linSL_mul, hκ, linSL_smul, hg₀]
-  simp
 
 include hψ hpv hμ₀ hg₀ in
 /-- **A closed walk is a translation seen from the cusp**: `g₀ t g₀⁻¹ = [[ε, b], [0, ε]]`
@@ -119,17 +131,6 @@ theorem conj_smul_eq {t : SL2C} (ht : CuspReach G pair c₀ c₀ t)
   rw [upperSL.smul_eq_add _ hε h00 h11, cuspShift, h00]
 
 include hψ hpv hμ₀ hg₀ in
-/-- Every other vertex of a developed tile is finite. -/
-theorem linkVertex_snd_ne (hdet : ∀ i a b, a ≠ b → vdet (W (i, a)) (W (i, b)) ≠ 0)
-    (j : LinkIdx G pair c₀) (k : Fin 4) (hk : k ≠ j.1.1.2) :
-    (linSL (g₀ * j.1.2) (W (j.1.1.1, k))).2 ≠ 0 := by
-  obtain ⟨μ, hμ, hm⟩ := link_cusp_inf W g₀ ψ hψ hpv hμ₀ hg₀ j
-  intro h0
-  apply hdet j.1.1.1 j.1.1.2 k (Ne.symm hk)
-  rw [← vdet_linSL (g₀ * j.1.2), hm]
-  simp [vdet, h0]
-
-include hψ hpv hμ₀ hg₀ in
 /-- **A closed walk translates the vertices of every tile.** -/
 theorem linkVertex_smul_add (hdet : ∀ i a b, a ≠ b → vdet (W (i, a)) (W (i, b)) ≠ 0)
     {t : SL2C} (ht : CuspReach G pair c₀ c₀ t) (j : LinkIdx G pair c₀) (k : Fin 4)
@@ -137,7 +138,13 @@ theorem linkVertex_smul_add (hdet : ∀ i a b, a ≠ b → vdet (W (i, a)) (W (i
     linkVertex W g₀ (linkIdxSMul ht j) k = linkVertex W g₀ j k + cuspShift g₀ t := by
   obtain ⟨ε, -, h10, -, -⟩ := cusp_conj W g₀ ψ hψ hpv hμ₀ hg₀ ht
   have hu : g₀ * t * g₀⁻¹ ∈ upperSL := h10
-  rw [linkVertex_smul W g₀ ht hu j k (linkVertex_snd_ne W g₀ ψ hψ hpv hμ₀ hg₀ hdet j k hk),
+  have hpv1 : ∀ i k m, m ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (pair i k) (W (i, m)) =
+      d • W ((G.partner i k).1, G.perm i k m) := fun i k m hm => by
+    obtain ⟨d, h1, h2⟩ := hpv i k m hm
+    refine ⟨d, ?_, h1⟩
+    rintro rfl
+    exact hψ (i, m) (by rw [← h2]; ring)
+  rw [linkVertex_smul W g₀ ht hu j k (linkVertex_snd_ne W g₀ hpv1 hμ₀ hg₀ hdet j k hk),
     conj_smul_eq W g₀ ψ hψ hpv hμ₀ hg₀ ht hu]
 
 include hψ hpv hμ₀ hg₀ in

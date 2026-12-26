@@ -12,9 +12,9 @@
   ],
   "label": "prop:cellular-depth-filtration",
   "kind": "proposition",
-  "title": "Cell-depth filtration of $Z(H_n(q))$: GB-depth as Lusztig's $a$-function, a filtration by ideals that the Goldman involution carries to the $n(\\lambda)$-filtration; conditional parity transfer",
+  "title": "Cell-depth filtration of $Z(H_n(q))$: GB-depth $a(\\lambda)=\\sum_i\\binom{\\lambda_i}{2}$, a filtration by ideals that the Goldman involution carries to the $n(\\lambda)$-filtration; conditional parity transfer",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-shell-schur-weyl-self-duality"
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "cites": [
     "references/kazhdan-lusztig1979",
@@ -30,7 +30,7 @@
     "centre",
     "goldman-involution"
   ],
-  "leanRef": "qou:QOU.MassCore.CellularDepth.map_mem_F_comp",
+  "leanRef": "qou:QOU.MassCore.CellularDepth.cellular_depth_filtration",
   "text": "cellular-depth-filtration.md",
   "leanSource": "cellular-depth-filtration.lean",
   "provenance": "authored"

@@ -1,6 +1,6 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
@@ -73,41 +73,31 @@ end CommRing
 
 section Field
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **Rigidity.** If `q`-independent traces are boost-covariant at two cone speeds with
-`c₁² ≠ c₂²`, then `A = C = 0`: the datum is degenerate. -/
-theorem covariant_at_two_speeds_trivial {A B C c₁ c₂ : K} (hc : c₁ ^ 2 ≠ c₂ ^ 2)
+`c₁² - c₂²` not a zero divisor, then `A = C = 0`: the datum is degenerate. -/
+theorem covariant_at_two_speeds_trivial {A B C c₁ c₂ : K} (hc : c₁ ^ 2 - c₂ ^ 2 ∈ nonZeroDivisors K)
     (h₁ : ∃ k : K, ∀ ΩR ΩH : K, tracedSq A B C ΩR ΩH = k * (c₁ ^ 2 * ΩR ^ 2 - ΩH ^ 2))
     (h₂ : ∃ k : K, ∀ ΩR ΩH : K, tracedSq A B C ΩR ΩH = k * (c₂ ^ 2 * ΩR ^ 2 - ΩH ^ 2)) :
     A = 0 ∧ C = 0 := by
   obtain ⟨-, hA₁⟩ := (covariant_iff' A B C c₁).mp h₁
   obtain ⟨-, hA₂⟩ := (covariant_iff' A B C c₂).mp h₂
   have hC : (c₁ ^ 2 - c₂ ^ 2) * C = 0 := by linear_combination hA₁ - hA₂
-  have hC0 : C = 0 := by
-    rcases mul_eq_zero.mp hC with h | h
-    · exact absurd (sub_eq_zero.mp h) hc
-    · exact h
+  have hC0 : C = 0 := (mul_left_mem_nonZeroDivisors_eq_zero_iff hc).mp hC
   exact ⟨by rw [hA₁, hC0]; ring, hC0⟩
 
-/-- For the categorical cone speed `c_q = 1/(q - 1)`, distinct `q₁, q₂ > 1` give `c₁² ≠ c₂²`.
-Stated over an ordered field. -/
-theorem lightconeSpeed_sq_injective {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L]
-    {q₁ q₂ : L} (h₁ : 1 < q₁) (h₂ : 1 < q₂) (hne : q₁ ≠ q₂) :
-    (1 / (q₁ - 1)) ^ 2 ≠ (1 / (q₂ - 1)) ^ 2 := by
-  have p₁ : 0 < q₁ - 1 := sub_pos.mpr h₁
-  have p₂ : 0 < q₂ - 1 := sub_pos.mpr h₂
+/-- For the categorical cone speed `c_q = 1/(q - 1)`, that is `c_q (q - 1) = 1`, distinct
+`q₁, q₂ > 1` give `c₁² ≠ c₂²`. Stated over an ordered commutative ring. -/
+theorem lightconeSpeed_sq_injective {L : Type*} [CommRing L] [LinearOrder L]
+    [IsStrictOrderedRing L] {q₁ q₂ c₁ c₂ : L} (h₁ : 1 < q₁) (h₂ : 1 < q₂) (hne : q₁ ≠ q₂)
+    (hc₁ : c₁ * (q₁ - 1) = 1) (hc₂ : c₂ * (q₂ - 1) = 1) : c₁ ^ 2 ≠ c₂ ^ 2 := by
   intro h
-  have hpos₁ : 0 < 1 / (q₁ - 1) := by positivity
-  have hpos₂ : 0 < 1 / (q₂ - 1) := by positivity
-  have heq : 1 / (q₁ - 1) = 1 / (q₂ - 1) := by
-    have := (sq_eq_sq₀ hpos₁.le hpos₂.le).mp h
-    exact this
-  apply hne
-  have : q₁ - 1 = q₂ - 1 := by
-    have := congrArg (fun x => 1 / x) heq
-    simpa [one_div, inv_inv] using this
-  linarith
+  have hpos₁ : 0 < c₁ := (pos_iff_pos_of_mul_pos (hc₁.symm ▸ one_pos)).2 (sub_pos.2 h₁)
+  have hpos₂ : 0 < c₂ := (pos_iff_pos_of_mul_pos (hc₂.symm ▸ one_pos)).2 (sub_pos.2 h₂)
+  have heq : c₁ = c₂ := (sq_eq_sq₀ hpos₁.le hpos₂.le).mp h
+  exact hne (by linear_combination (q₂ - 1) * hc₁ - (q₁ - 1) * hc₂
+    - (q₁ - 1) * (q₂ - 1) * heq)
 
 end Field
 
