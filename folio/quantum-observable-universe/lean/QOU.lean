@@ -4329,7 +4329,9 @@ import QOU.Nuclear.ModularLevelWeight
 import QOU.Nuclear.ModularRayDiagonalPrune
 import QOU.Nuclear.MonodromyTraceInvariance
 import QOU.Nuclear.N43N44N47AetherRingAndSpinOrbitUnificationBridge
+import QOU.Nuclear.N43N47F26DenseMatterRmfAndNeutronStarBridge
 import QOU.Nuclear.N43N47MicroscopicSigmaOmegaAndHe5Bridge
+import QOU.Nuclear.N43N47WignerCuspDeformationAndUnbindingBridge
 import QOU.Nuclear.N43RmfKenyonReebSpinOrbitBridge
 import QOU.Nuclear.N44AndN69AlgebraicClosures
 import QOU.Nuclear.N44SingletRingAndBraidCubicBridge
@@ -4440,6 +4442,7 @@ import QOU.Nuclear.ProjectorBridgeTraces
 import QOU.Nuclear.ProtonAndTwoProtonDripLineRadioactivityBridge
 import QOU.Nuclear.ProtonBorromeanAssembly
 import QOU.Nuclear.ProtonPlaquetteDecoupling
+import QOU.Nuclear.ProtonRadiusAndBaryonOctetDecupletBridge
 import QOU.Nuclear.ProtonSpectralActionBridge
 import QOU.Nuclear.QBesselBarCovariance
 import QOU.Nuclear.QBesselQuadraticActionTerm
@@ -12951,4 +12954,6 @@ import TwistedFrobeniusHopf.TangentHopfNoIntegral
 import TwistedFrobeniusHopf.TwistedAmbidextrousAdjunction
 import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
+
+import QOU.MassTheory.ChargedLeptonTriadKoideAndTauBridge
 import QOU.StandardModel.ElectroweakVacuumStabilityAndH2PortalBridge
