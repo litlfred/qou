@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-knot-convolution-log-additive",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:knot-convolution-log-additive",
+  "kind": "proposition",
+  "title": "Unipotent knot convolution operators: the logarithm is additive under connected sum, and the figure-eight operator is the exponential of its logarithm",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gm-formal-logarithm",
+    "papers/quantum-observable-universe/blocks/prop-gm-formal-exponential",
+    "papers/quantum-observable-universe/blocks/prop-coloured-jones-q-holonomic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-knot-convolution-log-additive"
+  ],
+  "cites": [
+    "references/habiro2000",
+    "references/masbaum2003"
+  ],
+  "tags": [
+    "coloured-jones",
+    "convolution-operator",
+    "formal-logarithm",
+    "formal-exponential",
+    "connected-sum",
+    "figure-eight-knot",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.Observations.KnotConvolutionOperator.logOp_connSum",
+  "text": "knot-convolution-log-additive.md",
+  "provenance": "authored"
+}

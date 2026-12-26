@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-knot-convolution-log-additive",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:knot-convolution-log-additive",
+  "kind": "proof",
+  "title": "Proof: unipotent knot convolution operators, logarithm and exponential",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-knot-convolution-log-additive",
+    "papers/quantum-observable-universe/blocks/prop-gm-formal-logarithm",
+    "papers/quantum-observable-universe/blocks/prop-gm-formal-exponential"
+  ],
+  "text": "knot-convolution-log-additive-proof.md",
+  "provenance": "authored"
+}

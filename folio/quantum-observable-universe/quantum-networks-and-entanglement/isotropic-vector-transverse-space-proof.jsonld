@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-isotropic-vector-transverse-space",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:isotropic-vector-transverse-space",
+  "kind": "proof",
+  "title": "Proof: the transverse space of an isotropic vector",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-isotropic-vector-transverse-space"
+  ],
+  "text": "isotropic-vector-transverse-space-proof.md",
+  "provenance": "authored"
+}

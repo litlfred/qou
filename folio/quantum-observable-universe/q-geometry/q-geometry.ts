@@ -159,6 +159,8 @@ export default chapter({
         "kummer-bloch-wigner-identity",
         "rivin-concavity-one-tetrahedron",
         "rivin-concavity-one-tetrahedron-proof",
+        "angle-structure-vertex-criterion",
+        "angle-structure-vertex-criterion-proof",
         "ideal-sines-five-two-saddle-collision-intro",
         "ideal-tetrahedron-relabelling-invariance",
         "ideal-tetrahedron-relabelling-invariance-proof",

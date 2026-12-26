@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-writhe-zero-of-mirror-conjugate",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:writhe-zero-of-mirror-conjugate",
+  "kind": "proposition",
+  "title": "A braid conjugate to its mirror image has writhe zero",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-braid-group"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-writhe-zero-of-mirror-conjugate"
+  ],
+  "cites": [
+    "references/artin1925",
+    "references/kassel2008"
+  ],
+  "tags": [
+    "braid-group",
+    "writhe",
+    "mirror",
+    "conjugacy-invariant",
+    "achirality"
+  ],
+  "leanRef": "qou:QOU.Molecular.H2BondMirror.writhe_eq_zero_of_conj_mirror",
+  "text": "writhe-zero-of-mirror-conjugate.md",
+  "provenance": "authored"
+}

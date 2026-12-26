@@ -98,6 +98,8 @@ export default chapter({
         "maxwell-emergence-cartan-hodge-intro",
         "reeb-hodge-continuum-maxwell-limit",
         "reeb-hodge-continuum-maxwell-limit-proof",
+        "isotropic-vector-transverse-space",
+        "isotropic-vector-transverse-space-proof",
         "electrical-network-constructive-strata",
         "electrical-network-constructive-strata-proof",
       ],

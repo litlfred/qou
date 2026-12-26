@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-angle-structure-vertex-criterion",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:angle-structure-vertex-criterion",
+  "kind": "proposition",
+  "title": "Edge angles with a full turn around every vertex exist exactly when the vertex criterion holds",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ordered-ring-farkas"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-angle-structure-vertex-criterion"
+  ],
+  "cites": [
+    "references/rivin2003",
+    "references/farkas1902",
+    "references/schrijver1986theory"
+  ],
+  "tags": [
+    "angle-structures",
+    "farkas-lemma",
+    "ordered-ring",
+    "linear-programming",
+    "integer-weights",
+    "rivin"
+  ],
+  "leanRef": "qou:QOU.Optimization.exists_angleStructure_iff",
+  "text": "angle-structure-vertex-criterion.md",
+  "provenance": "authored"
+}

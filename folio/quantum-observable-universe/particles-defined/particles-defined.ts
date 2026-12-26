@@ -119,6 +119,8 @@ export default chapter({
         "lepton-continuant-recurrence-proof",
         "lepton-connector-monodromy",
         "lepton-connector-monodromy-proof",
+        "b3-sigma0-sigma1-inverse-reversible",
+        "b3-sigma0-sigma1-inverse-reversible-proof",
         "muon-lepton-relation-pre-archimedean",
         "muon-lepton-relation-pre-archimedean-proof",
         "muon-cone-bloch-mass",
