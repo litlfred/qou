@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-26T16:21:02Z
+updated_at: 2026-12-26T17:09:06Z
 parent: qou-swrm
 ---
 
@@ -787,3 +787,5 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 2026-12-26 16:25Z, lane R5-N4: 18778 merged; 20035 (citation keys) with the merge steward; SU(2) corrections (issue 18647) next.
 
 2026-12-26 (thread Prove cited quantum-group results in Lean): PRs 18738, 18774, 18784, 18816, 18838 are on main since 24 December. Ready with all repository checks passed, not pushed, waiting for the owner's card: Fulman 1.2 (qou-fu12), Besser 2.1 and 2.2 (qou-bs21). A second card asks about three wrong citations in paper text (Ram, Wenzl, Fulman's rate). Next candidate, not claimed: Coleman's theorem, s0025-5718-07-02027-3#theorem:2.7.
+
+2026-12-26 17:35Z, lane R5-N4: site publish on main fails since 12-25 14:16Z at check:l1-complete. Fix ready: cat-harness-tools branch claude/project-thread-8unp5j (183a511390) and lane-R5-N4-pending/l1fix.bundle for qou (two referenced.json records, private-store.json); then re-pin tools. Card open: cmsg_01H9cBvdoT3vcjHkS7QAyTqgJXJDoZMqrDPUxkQMXyigm1.
