@@ -239,12 +239,71 @@ def restrictHom {S : C} (f : S ⟶ T) : Hom f (P.restrict f) P where
   map_res _ _ _ _ _ := rfl
   map_smul _ _ _ := rfl
 
+/-- The element of `𝒩(U)` carrying `a` to `b`. -/
+noncomputable def quot {U : C} {s : U ⟶ T} (a b : P.Fib s) : 𝒩.obj (op U) :=
+  (P.regular a b).exists.choose
+
+theorem quot_smul {U : C} {s : U ⟶ T} (a b : P.Fib s) : P.smul (P.quot a b) a = b :=
+  (P.regular a b).exists.choose_spec
+
+theorem quot_eq {U : C} {s : U ⟶ T} {a b : P.Fib s} {n : 𝒩.obj (op U)} (h : P.smul n a = b) :
+    P.quot a b = n :=
+  (P.regular a b).unique (P.quot_smul a b) h
+
+theorem quot_res {U V : C} (h : V ⟶ U) {s : U ⟶ T} {s' : V ⟶ T} (e : h ≫ s = s')
+    (a b : P.Fib s) : P.quot (P.res h e a) (P.res h e b) = 𝒩.map h.op (P.quot a b) :=
+  P.quot_eq (by rw [← P.res_smul, P.quot_smul])
+
+theorem quot_smul_right {U : C} {s : U ⟶ T} (a b : P.Fib s) (m : 𝒩.obj (op U)) :
+    P.quot a (P.smul m b) = m * P.quot a b :=
+  P.quot_eq (by rw [P.mul_smul, P.quot_smul])
+
+/-- The isomorphism `x|_V ≅ y|_V` carrying a section `p` of `x` to a section `q` of `y`. -/
+noncomputable def homOfSections (x y : Torsor.{t} J 𝒩 T) {V : C} (g : V ⟶ T) (p : x.Fib g)
+    (q : y.Fib g) : Hom g (x.restrict g) y where
+  map s w := y.smul (x.quot (x.res s rfl p) w) (y.res s rfl q)
+  map_res k s s' e w := by
+    have hp : x.res s' rfl p = (x.restrict g).res k e (x.res s rfl p) := by
+      show _ = x.res k _ (x.res s rfl p)
+      rw [x.res_res]; exact x.res_congr e.symm _ _ _
+    have hq : y.res s' rfl q = y.res k (by rw [← e, Category.assoc]) (y.res s rfl q) := by
+      rw [y.res_res]; exact y.res_congr e.symm _ _ _
+    rw [hp, hq, y.res_smul]
+    show y.smul (x.quot (x.res k _ _) (x.res k _ _)) _ = _
+    rw [x.quot_res]
+  map_smul s n w := by
+    show y.smul (x.quot _ (x.smul n w)) _ = _
+    rw [x.quot_smul_right, y.mul_smul]
+
+variable (J 𝒩) in
+/-- **The trivial torsor** over `T`: every fibre is `𝒩(U)`, acted on by left multiplication. -/
+def trivial (h𝒩 : Presheaf.IsSheaf J (𝒩 ⋙ forget GrpCat)) (T : C) : Torsor.{w} J 𝒩 T where
+  Fib {U} _ := 𝒩.obj (op U)
+  res h _ _ _ n := 𝒩.map h.op n
+  res_id _ n := by simp
+  res_res h k _ _ _ _ _ n := by simp
+  smul m n := m * n
+  one_smul n := one_mul n
+  mul_smul m n a := mul_assoc m n a
+  res_smul h _ _ _ m n := map_mul _ m n
+  regular a b := ⟨b * a⁻¹, by simp, fun m hm => by rw [← hm]; simp⟩
+  locally {U} _ := ⟨⊤, J.top_mem U, fun _ _ _ => ⟨1⟩⟩
+  glue {U} _ R hR b hb := by
+    have H := (isSheaf_iff_isSheaf_of_type J (𝒩 ⋙ forget GrpCat)).mp h𝒩 R hR
+    have hc : Presieve.FamilyOfElements.Compatible (P := 𝒩 ⋙ forget GrpCat)
+        (fun _ g hg => b g hg) := by
+      rw [Presieve.compatible_iff_sieveCompatible]
+      intro V V' g k hg
+      exact (hb g hg k (R.downward_closed hg k)).symm
+    obtain ⟨a, ha, hu⟩ := H _ hc
+    exact ⟨a, fun _ g hg => ha g hg, fun a' ha' => hu a' fun _ g hg => ha' g hg⟩
+
 end Torsor
 
 variable (J) (𝒩 : Cᵒᵖ ⥤ GrpCat.{w})
 
 /-- **The fibred groupoid of `𝒩`-torsors.** -/
-def torsors : FibredGroupoid C where
+def torsors : FibredGroupoid.{max u v w (t + 1), max u v t} C where
   Obj T := Torsor.{t} J 𝒩 T
   Hom f x y := Torsor.Hom f x y
   id x := Torsor.Hom.id x
@@ -262,5 +321,23 @@ def torsors : FibredGroupoid C where
     rw [c.map_res, w.res_res, w.res_res]
   pull f y := ⟨y.restrict f, ⟨y.restrictHom f⟩⟩
   lift := @fun _ _ _ _ _ _ e _ _ _ b c => Torsor.Hom.lift e b c
+
+/-- **Any two torsors are locally isomorphic.** -/
+theorem torsors_locallyConnected {T : C} (x y : (torsors.{t} J 𝒩).Obj T) :
+    ∃ R ∈ J T, ∀ ⦃V : C⦄ (g : V ⟶ T), R g →
+      ∃ z : (torsors.{t} J 𝒩).Obj V, Nonempty ((torsors.{t} J 𝒩).Hom g z x) ∧
+        Nonempty ((torsors.{t} J 𝒩).Hom g z y) := by
+  obtain ⟨R₁, h₁, H₁⟩ := Torsor.locally x (𝟙 T)
+  obtain ⟨R₂, h₂, H₂⟩ := Torsor.locally y (𝟙 T)
+  refine ⟨R₁ ⊓ R₂, J.intersection_covering h₁ h₂, fun V g hg => ?_⟩
+  obtain ⟨p⟩ := H₁ g hg.1
+  obtain ⟨q⟩ := H₂ g hg.2
+  exact ⟨Torsor.restrict x g, ⟨Torsor.restrictHom x g⟩,
+    ⟨Torsor.homOfSections x y g (x.res (𝟙 V) (by simp) p) (y.res (𝟙 V) (by simp) q)⟩⟩
+
+/-- **Torsors exist locally**: the trivial torsor, when `𝒩` is a sheaf of groups. -/
+theorem torsors_locallyNonempty (h𝒩 : Presheaf.IsSheaf J (𝒩 ⋙ forget GrpCat)) (T : C) :
+    ∃ R ∈ J T, ∀ ⦃V : C⦄ (g : V ⟶ T), R g → Nonempty ((torsors.{w} J 𝒩).Obj V) :=
+  ⟨⊤, J.top_mem T, fun V _ _ => ⟨Torsor.trivial J 𝒩 h𝒩 V⟩⟩
 
 end MathlibExt.FibredGerbe
