@@ -25,7 +25,7 @@
     "integrality",
     "chen-signature"
   ],
-  "leanRef": "qou:QOU.Torsion.ChenMultiplicativeIntegralBridge.IsShuffleGroupLike.eq_zero_of_int",
+  "leanRef": "qou:QOU.Torsion.ChenMultiplicativeIntegralBridge.integral_shuffle_character_trivial",
   "text": "integral-shuffle-character-trivial.md",
   "provenance": "authored"
 }

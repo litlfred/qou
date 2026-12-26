@@ -9,4 +9,6 @@ for all $u, v$. Define the DP Chen product $(F \star_{\mathrm{DP}} G)(w) = \sum_
 2. If $\widetilde{S}$ and $\widetilde{T}$ are DP group-like, so is $\widetilde{S} \star_{\mathrm{DP}} \widetilde{T}$.
 3. Hence the divided-power signature of every piecewise linear path, defined as the DP Chen product of the segment signatures $P_{x_1}, \dots, P_{x_N}$, is DP group-like.
 
-Over a field of characteristic $0$, dividing by $|w|!$ recovers [the Chen signatures](#prop:chen-signature-group-like). Here no division occurs.
+4. If $R$ is a $\mathbb{Q}$-algebra (for example a field of characteristic $0$), the divided-power signature of a piecewise linear path is $|w|!\,S(w)$, where $S$ is its signature in [the Chen signatures](#prop:chen-signature-group-like). So dividing by $|w|!$ recovers the Chen signature.
+
+Parts 1 to 3 use no division.

@@ -85,4 +85,43 @@ theorem casC_fundamental (m : R) :
 
 end
 
+/-- **Bundle for `prop:uqsl3-colour-casimir`** (parts 1–3): (1) under the defining relations
+`UqSl3Rel`, `X = casX` is twisted-central (eight identities); (2) for every companion `M` of the
+opposite weights (`TwistCompanion`), `X M` commutes with all eight generators; (3) on the colour
+triple, `X · M` with `M = m (q² e₁₁ + e₂₂ + e₃₃)` is the scalar `m (q² + qi² + qi⁴)`. -/
+theorem colour_casimir :
+    (∀ (A' : Type*) [Ring A'] [Algebra R A'] (q qi : R) (E1 E2 F1 F2 K1 K2 K1i K2i : A'),
+      UqSl3Rel q qi E1 E2 F1 F2 K1 K2 K1i K2i →
+      let X := casX q qi E1 E2 F1 F2 K1 K2 K1i K2i
+      X * E1 = (qi ^ 2) • (E1 * X) ∧
+      X * E2 = E2 * X ∧
+      X * F1 = (q ^ 2) • (F1 * X) ∧
+      X * F2 = F2 * X ∧
+      X * K1 = K1 * X ∧
+      X * K2 = K2 * X ∧
+      X * K1i = K1i * X ∧
+      X * K2i = K2i * X) ∧
+    (∀ (A' : Type*) [Ring A'] [Algebra R A'] (q qi : R) (E1 E2 F1 F2 K1 K2 K1i K2i M : A'),
+      UqSl3Rel q qi E1 E2 F1 F2 K1 K2 K1i K2i →
+      TwistCompanion q qi E1 E2 F1 F2 K1 K2 K1i K2i M →
+      let X := casX q qi E1 E2 F1 F2 K1 K2 K1i K2i
+      X * M * E1 = E1 * (X * M) ∧
+      X * M * E2 = E2 * (X * M) ∧
+      X * M * F1 = F1 * (X * M) ∧
+      X * M * F2 = F2 * (X * M) ∧
+      X * M * K1 = K1 * (X * M) ∧
+      X * M * K2 = K2 * (X * M) ∧
+      X * M * K1i = K1i * (X * M) ∧
+      X * M * K2i = K2i * (X * M)) ∧
+    (∀ q qi : R, q * qi = 1 → ∀ m : R,
+      casX q qi (E1 U) (E2 U) (F1 U) (F2 U) (K1 U q qi) (K2 U q qi) (K1 U qi q) (K2 U qi q)
+        * fundM U q m = (m * (q ^ 2 + qi ^ 2 + qi ^ 4)) • (1 : A)) :=
+  ⟨fun _ _ _ _ _ _ _ _ _ _ _ _ _ r =>
+    ⟨casX_E1 r, casX_E2 r, casX_F1 r, casX_F2 r, casX_K1 r, casX_K2 r, casX_K1i r, casX_K2i r⟩,
+   fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ r hM =>
+    ⟨casC_comm_E1 r hM, casC_comm_E2 r hM, casC_comm_F1 r hM,
+     casC_comm_F2 r hM, casC_comm_K1 r hM, casC_comm_K2 r hM, casC_comm_K1i r hM,
+     casC_comm_K2i r hM⟩,
+   fun q qi h m => casC_fundamental U q qi h m⟩
+
 end QOU.EightfoldWay.UqSl3Casimir

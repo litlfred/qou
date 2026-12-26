@@ -26,7 +26,7 @@
     "partition-of-unity",
     "brane-tower"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.tangent_map_bijective",
+  "leanRef": "qou:QOU.LiftingDescent.tangent_torsor_lift",
   "text": "tangent-torsor-lift.md",
   "provenance": "authored"
 }

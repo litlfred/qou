@@ -22,7 +22,7 @@
     "quantum-group",
     "casimir"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.UqSl3Casimir.casC_fundamental",
+  "leanRef": "qou:QOU.EightfoldWay.UqSl3Casimir.colour_casimir",
   "text": "uqsl3-colour-casimir.md",
   "provenance": "authored"
 }

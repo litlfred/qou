@@ -21,6 +21,8 @@ coordinates `S̃(w) = |w|! · S(w)`, over any commutative ring `R`, with no divi
 * `IsShuffleGroupLikeDP.chenSigMulDP`: DP group-likeness is closed under concatenation.
 * `isShuffleGroupLikeDP_piecewiseLinearDP`: so every piecewise-linear path signature is
   DP group-like.
+* `piecewiseLinearSigDP_eq_factorial_mul`: over a `ℚ`-algebra the DP signature is `|w|!` times
+  the Chen signature `piecewiseLinearSig`.
 
 **Method (corpus divided powers).** `hurwitzLift S̃ w = C (S̃ w) · γ_{|w|}` puts the word length
 into the divided-power basis `γ_n = u^{[n]}` of the Hurwitz ring
@@ -188,8 +190,8 @@ theorem IsShuffleGroupLikeDP.chenSigMulDP {S₂ S₁ : List α → R}
     ((hurwitzLift_isShuffleGroupLike_iff S₁).mpr h₁)
 
 /-- Divided-power Chen signature of a piecewise-linear path `[x₁, …, x_N]`, over any
-commutative ring: the DP Chen product of its segments `wordProd xᵢ`. (Its agreement with `|w|!`
-times `piecewiseLinearSig` over a `ℚ`-algebra is not proved here.) -/
+commutative ring: the DP Chen product of its segments `wordProd xᵢ`. Over a `ℚ`-algebra it is
+`|w|!` times `piecewiseLinearSig` (`piecewiseLinearSigDP_eq_factorial_mul`). -/
 def piecewiseLinearSigDP : List (α → R) → (List α → R)
   | [] => chenSigOne
   | x :: xs => chenSigMulDP (piecewiseLinearSigDP xs) (wordProd x)
@@ -201,17 +203,46 @@ theorem isShuffleGroupLikeDP_piecewiseLinearDP (xs : List (α → R)) :
   | nil => exact isShuffleGroupLikeDP_one
   | cons x xs ih => exact ih.chenSigMulDP (isShuffleGroupLikeDP_wordProd x)
 
+/-- **The DP Chen product scales by `|w|!`.** If `F = |·|! · f` and `G = |·|! · g` on every word,
+then `F ⋆_DP G = |·|! · (f ⋆ g)`: the term `C(n, k) · k! f · (n - k)! g` is `n! · f g`. -/
+theorem chenSigMulDP_factorial (F G f g : List α → R)
+    (hF : ∀ w, F w = (w.length.factorial : R) * f w)
+    (hG : ∀ w, G w = (w.length.factorial : R) * g w) (w : List α) :
+    chenSigMulDP F G w = (w.length.factorial : R) * chenSigMul f g w := by
+  unfold chenSigMulDP chenSigMul
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k hk => ?_
+  have hk' : k ≤ w.length := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+  rw [hF, hG, List.length_take, List.length_drop, min_eq_left hk',
+    ← Nat.choose_mul_factorial_mul_factorial hk']
+  push_cast
+  ring
+
+/-- **The DP signature is `|w|!` times the Chen signature, over a `ℚ`-algebra.** Dividing the
+divided-power signature of a piecewise linear path by `|w|!` recovers `piecewiseLinearSig`. -/
+theorem piecewiseLinearSigDP_eq_factorial_mul [Algebra ℚ R] (xs : List (α → R)) (w : List α) :
+    piecewiseLinearSigDP xs w = (w.length.factorial : R) * piecewiseLinearSig xs w := by
+  induction xs generalizing w with
+  | nil => cases w <;> simp [piecewiseLinearSigDP, piecewiseLinearSig, chenSigOne]
+  | cons x xs ih =>
+    rw [piecewiseLinearSigDP, piecewiseLinearSig]
+    refine chenSigMulDP_factorial _ _ _ _ ih (fun v => ?_) w
+    rw [segmentSig, mul_left_comm, Ring.mul_inverse_cancel _ (isUnit_factorial_cast _), mul_one]
+
 /-- **`prop:chen-signature-divided-powers`, items 1–3, over any commutative ring.** (1) every
 segment `wordProd x` is DP group-like; (2) DP group-likeness is closed under the DP Chen product;
 (3) the DP signature of a piecewise linear path, the DP Chen product of its segments, is DP
-group-like. -/
+group-like; and, over a `ℚ`-algebra, the DP signature is `|w|!` times the Chen signature
+`piecewiseLinearSig`, so dividing by `|w|!` recovers it. -/
 theorem chen_signature_divided_powers :
     (∀ x : α → R, IsShuffleGroupLikeDP (wordProd x)) ∧
     (∀ S T : List α → R, IsShuffleGroupLikeDP S → IsShuffleGroupLikeDP T →
       IsShuffleGroupLikeDP (chenSigMulDP S T)) ∧
-    (∀ xs : List (α → R), IsShuffleGroupLikeDP (piecewiseLinearSigDP xs)) :=
+    (∀ xs : List (α → R), IsShuffleGroupLikeDP (piecewiseLinearSigDP xs)) ∧
+    (∀ [Algebra ℚ R] (xs : List (α → R)) (w : List α),
+      piecewiseLinearSigDP xs w = (w.length.factorial : R) * piecewiseLinearSig xs w) :=
   ⟨isShuffleGroupLikeDP_wordProd, fun _ _ hS hT => hS.chenSigMulDP hT,
-    isShuffleGroupLikeDP_piecewiseLinearDP⟩
+    isShuffleGroupLikeDP_piecewiseLinearDP, fun xs w => piecewiseLinearSigDP_eq_factorial_mul xs w⟩
 
 end ChenDividedPower
 

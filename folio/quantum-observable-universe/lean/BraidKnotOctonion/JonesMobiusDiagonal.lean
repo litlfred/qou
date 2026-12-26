@@ -71,8 +71,7 @@ variable {R : Type*} [AddCommGroup R] [JonesMobiusDiagonal R]
     self-energy subtracted by the Möbius renormalization:
     `tr_M(ρ(β_K)) = twoPointReg − E_cat`, so
     `J_K = q^{-2e} [2]_q^{n-1} (twoPointReg − E_cat)`.  The fundamental Jones data therefore embeds
-    into the Möbius two-point data as its contact / diagonal term; the converse
-    map loses the off-diagonal fusion content `Δ(e_λ) = Σ N^λ_{μν} e_μ ⊗ e_ν`. -/
+    into the Möbius two-point data as its contact / diagonal term. -/
 -- Ref: [freedman1994], [leitner2026] climax-volume-mass/jones-mobius-diagonal
 theorem markov_eq_mobius_contact :
     (markovTrace : R) = twoPointReg - mobiusEnergy := by
