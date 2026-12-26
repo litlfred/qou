@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:14:50.362808+00:00",
-  "commitSha": "8df51ca85c8d849c434964d4d062294e9e2b59cb",
+  "computedAt": "2026-12-26T14:12:07.182555+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "All 10 SymPy exact Stage-T2 quarkonium algebraic identities have zero defect",
@@ -305,7 +305,7 @@
       "max_arb_ball_radius": "7.25698e-97",
       "max_stage_t2_algebraic_residual": "0"
     },
-    "elapsed_ms": 124,
+    "elapsed_ms": 113,
     "f29_wave16_discrete_substrate_provenance": {
       "lean_module": "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge",
       "substrate_witness": "computations/standard_model/qou-substrate-weak-coherence-and-decuplet-bridge.witness.json",

@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:14:51.421574+00:00",
-  "commitSha": "8df51ca85c8d849c434964d4d062294e9e2b59cb",
+  "computedAt": "2026-12-26T14:12:10.869190+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "sympy_stage_t2_identities_zero_residual",
@@ -433,7 +433,7 @@
     "precision_summary": {
       "max_flint_arb_rad": "2.02619e-112",
       "max_flint_vs_mpmath_diff_115dps": "3.688735223e-105",
-      "elapsed_ms": 243
+      "elapsed_ms": 173
     }
   },
   "q0Anchor": "proton",

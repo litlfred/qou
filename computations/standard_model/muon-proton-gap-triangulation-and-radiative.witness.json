@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:16:20.760835+00:00",
-  "commitSha": "8df51ca85c8d849c434964d4d062294e9e2b59cb",
+  "computedAt": "2026-12-26T14:11:34.382363+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "sympy_all_14_stage_t2_and_bekavac_identities_zero_defects",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 12,
   "computation": "muon-proton-gap-triangulation-and-radiative",
   "scriptFile": "muon_proton_gap_triangulation_and_radiative_probe.py",
   "scriptHash": "3e5cca08c9bd",
@@ -107,7 +107,7 @@
       "flint_prec_bits": 400,
       "max_flint_mpmath_diff": "1.47437519889e-110",
       "hvp_acb_integral_max_rad": "[2.3091734e-102 +/- 3.40e-110]",
-      "duration_ms": 881
+      "duration_ms": 763
     },
     "sympy_stage_t2_verification": {
       "defects": {

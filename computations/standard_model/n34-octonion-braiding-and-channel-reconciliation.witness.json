@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:14:29.150779+00:00",
-  "commitSha": "8df51ca85c8d849c434964d4d062294e9e2b59cb",
+  "computedAt": "2026-12-26T14:11:38.991717+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "sympy_all_21_exact_identities_zero_defect",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 15,
   "computation": "n34-octonion-braiding-and-channel-reconciliation",
   "scriptFile": "n34_octonion_braiding_and_channel_reconciliation_probe.py",
   "scriptHash": "c454b0d50d5e",
@@ -308,7 +308,7 @@
         "detail": "max_rad=2.5489061071236e-114"
       }
     ],
-    "elapsed_ms": 469
+    "elapsed_ms": 494
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

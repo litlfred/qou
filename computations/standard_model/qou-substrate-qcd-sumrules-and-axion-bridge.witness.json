@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T18:01:52.745684+00:00",
-  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+  "computedAt": "2026-12-26T14:07:50.891193+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 11,
   "computation": "qou-substrate-qcd-sumrules-and-axion-bridge",
   "scriptFile": "qou_substrate_qcd_sumrules_and_axion_bridge_probe.py",
   "scriptHash": "1fe74cfb648c",
-  "scriptCommitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
+  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 85,
@@ -99,7 +99,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "lean_module": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge",
-      "elapsed_ms": 124
+      "elapsed_ms": 105
     },
     "symbolic_verification": {
       "p1_conformal_o1_cancellation": 0,

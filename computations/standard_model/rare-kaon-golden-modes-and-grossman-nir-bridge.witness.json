@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:02:30.462848+00:00",
-  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
+  "computedAt": "2026-12-26T14:11:06.043099+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "stage_t2_sympy_identities_exact",
@@ -132,7 +132,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 11,
   "computation": "rare-kaon-golden-modes-and-grossman-nir-bridge",
   "scriptFile": "rare_kaon_golden_modes_and_grossman_nir_probe.py",
   "scriptHash": "c268c253e908",
@@ -162,7 +162,7 @@
     "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
     "x_t_qou": "4.1475578850219023225419296464401911",
     "X0_xt_qou": "1.4921850143469388485146097000739774",
-    "sin2_thetaW_MSbar_DGG": "0.23124715786648867393760130542972760",
+    "sin2_thetaW_MSbar_DGG": "0.23124971008890521976083452614018196",
     "R_GN_grossman_nir": "4.325755150624888390282000",
     "N_nu_SM": 3,
     "fitted_parameters": 0,

@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:07:47.914624+00:00",
-  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
+  "computedAt": "2026-12-26T14:08:44.374439+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "gtgr_ias_su4_restoration_monotonic_and_sub_1sigma_median",
@@ -41,7 +41,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "gamow-teller-ikeda-and-solar-capture",
   "scriptFile": "gamow_teller_ikeda_and_solar_capture_probe.py",
   "scriptHash": "e48abb3afca2",
@@ -377,7 +377,7 @@
       "mpmath_vs_flint_P_ee_8B_diff": "1.66026779899e-86",
       "mpmath_vs_flint_208Pb_NGK_diff_MeV": "5.24617243062e-89",
       "mpmath_vs_flint_Q_GT_90Zr_surf_diff": "8.05228469216e-87",
-      "elapsed_ms": 30
+      "elapsed_ms": 32
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-18T16:37:36.054234+00:00",
-  "commitSha": "b656707b810ea25c771426ab5467191e90bc13e7",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-26T14:07:38.179905+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "transcription_check_dgg_eq44",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 329,
+  "durationMs": 352,
   "computation": "sin2-thetaw-kappa-hat-dgg",
   "scriptFile": "sin2_thetaw_kappa_hat_dgg.py",
   "scriptHash": "48e1158cde08",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "947ae055157a8a7832057e57118d5681c9178310",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 50,
@@ -35,14 +35,11 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -68,12 +65,12 @@
     },
     "inputs": {
       "MW_GeV": {
-        "value": "80.239672339884815726013146084096847990481336402081",
+        "value": "80.239672397422243315977978755644389984342112557259",
         "status": "QOU",
         "source": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"
       },
       "MZ_GeV": {
-        "value": "91.056541753184183783266009724697173191753544927252",
+        "value": "91.056541818478059305639126617452092723216890986270",
         "status": "QOU",
         "source": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"
       },
@@ -83,27 +80,27 @@
         "source": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"
       },
       "inv_alpha_0": {
-        "value": "137.03599927134113411512158892534845853544355739250",
+        "value": "137.03599912695091242017270049642000673995567550572",
         "status": "QOU Form B",
         "source": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"
       },
       "mt_pole_GeV": {
-        "value": "172.51353881262142239866979189489438420620394409906",
+        "value": "172.51353891882032458334553651432309379757887063742",
         "status": "QOU top row arm y_t(M_R) = g_U, N_H = 2 (row is Selected)",
         "source": "computations/standard_model/heavy-quark-unification-rg.witness.json"
       },
       "mH_pole_GeV": {
-        "value": "125.12572377242585387403257204725313609470708006348",
+        "value": "125.12540454127422490010599583036882311297654013299",
         "status": "QOU 2-loop H3-mean pole (the only QOU pole-mass Higgs value)",
         "source": "computations/standard_model/higgs-quartic-plancherel-rg.witness.json"
       },
       "alpha_s_MZ": {
-        "value": "0.11794750873697426928810934625257395971009959395086",
+        "value": "0.11765781696003365496488695616950306883821921686780",
         "status": "QOU 2L-4L bracket midpoint; its row is Selected (measured charm and bottom masses enter as thresholds)",
         "source": "computations/standard_model/strong-coupling-upward-rg-audit.witness.json"
       },
       "mb_msbar_GeV": {
-        "value": "4.0965614204282831453988586163343518697618862677022",
+        "value": "4.0965614202658056886637210311257764033843364976532",
         "status": "QOU m_b(m_b), Pati-Salam k = 7 threshold arm",
         "source": "computations/standard_model/heavy-quark-unification-rg.witness.json"
       },
@@ -117,29 +114,29 @@
         "status": "EXTERNAL, used only to rescale the DGG eq. (43) alpha-hat fit to QOU alpha(0)"
       },
       "inv_alpha_hat_ND_MZ": {
-        "value": "128.08741369595480799982704033570602929289321672151",
+        "value": "128.08741922258192722771143132903227351412685142552",
         "status": "derived (DGG eq. 43 fit at the inputs above)"
       }
     },
     "result": {
-      "s2hat_Z_MSbar_decoupled": "0.23124715786648867393760130542972759954616213234632",
-      "s2hat_ND": "0.23144978262427057268610977722802126442729659964317",
-      "kappa_hat_Z": "1.0347831706205334763033490857014137551752149651492",
-      "kappa_hat_ND": "1.0356898744747050637217271802733447028849195818059",
-      "Y_total": "0.010271079212243735145825197352719078145904539982715",
-      "Y1": "0.012109007541977996661697782629349026904311733899651",
-      "Y1_bosonic": "0.0032241199816078631840165217809192436128531452589937",
-      "Y1_fermionic": "0.0088848875603701334776812608484297832914585886406578",
-      "Y_higher_order": "-0.0018379283297342615158725852766299487584071939169366",
-      "top_decoupling_shift": "-0.00020262475778189874850847179829366488113446729685159"
+      "s2hat_Z_MSbar_decoupled": "0.23124971008890521976083452614018196488639811650091",
+      "s2hat_ND": "0.23145233124047623493137918544030158337097680619330",
+      "kappa_hat_Z": "1.0347945912876183745976277650120407085308892212078",
+      "kappa_hat_ND": "1.0357012790047426293540429392563427998197990483380",
+      "Y_total": "0.010274361286869054142070582904950751250948064822440",
+      "Y1": "0.012108936270240754056290367577179559875044280848143",
+      "Y1_bosonic": "0.0032241767846871284631228385880597402279773108536342",
+      "Y1_fermionic": "0.0088847594855536255931675289891198196470669699945093",
+      "Y_higher_order": "-0.0018345749833716999142197846722288086240962160257031",
+      "top_decoupling_shift": "-0.00020262115157101517054465930011961848457868969238910"
     },
     "theory_error_budget_preregistered": {
-      "a_fit_accuracy": "0.0000059818198666234060685859973537769878758038963236729",
-      "b_missing_orders_10pct_Yho": "0.00014271990922665905054148110592266935108682273222750",
-      "c_alpha_alpha_s_in_decoupling": "0.0000076073151500081047148281364998202850848526616009291",
+      "a_fit_accuracy": "0.0000059837313287776527525380535129872270835640512362687",
+      "b_missing_orders_10pct_Yho": "0.00014245951317055193544484425515484377350417957901315",
+      "c_alpha_alpha_s_in_decoupling": "0.0000075884957066386719510799342401992596167445010683740",
       "d_transcription": "0.00000051560659941069308423695653039153896602277145950390",
-      "total": "0.00014304856431484878185178842588260784815975319349153",
-      "parametric_external_delta_alpha_had_1sigma": "0.00000057991480497701810785404428237681365421764875095636"
+      "total": "0.00014278784629883835091638835495319963047937964512105",
+      "parametric_external_delta_alpha_had_1sigma": "0.00000057991193639376976623530988115366916866916081067230"
     },
     "port_notes": {
       "source": "kappa_dgg.py / kappa_route.py (preregistered 2026-12-18, mpmath 30 dps)",
@@ -152,55 +149,55 @@
       "abs_diff": "0.00000051560659941069308423695653039153896602277145950390"
     },
     "sensitivities_shift_of_s2hat_Z": {
-      "delta_alpha_had_plus_1sigma_external": "0.00000057991480497701810785404428237681365421764875095636",
-      "alpha_s_qou_band_low_0p11730": "0.0000057018929531963928646053384381577264715587185536789",
-      "alpha_s_qou_band_high_0p11859": "-0.0000056577019467015797057855366638036664237944583973000",
-      "m_t_plus_1_GeV": "0.000083321796849942500687771912218610843710072525847408",
-      "m_b_4p8_pole": "-0.0000030029054508098052587612914932670024255725377709163",
-      "mu_91p1876": "0.0000074680410423403199016375264444403285970506895173196",
-      "higher_orders_dropped_pure_one_loop": "0.0013984000013709829517425957404951066455447036674607"
+      "delta_alpha_had_plus_1sigma_external": "0.00000057991193639376976623530988115366916866916081067230",
+      "alpha_s_qou_band_low_0p11730": "0.0000031508990073485051840570490997371442282670104238046",
+      "alpha_s_qou_band_high_0p11859": "-0.0000082086959643322165573354761479380083711732274663524",
+      "m_t_plus_1_GeV": "0.000083320825335932419671510136572880268549441542958992",
+      "m_b_4p8_pole": "-0.0000030028885690391942721209381917207392315555922237362",
+      "mu_91p1876": "0.0000074680332962020127578495350466063686226740510131515",
+      "higher_orders_dropped_pure_one_loop": "0.0013958490142105929807627003734137463771424603673506"
     },
     "comparison_boundary": {
       "pdg_s2hat_Z": "0.23122000000000000000000000000000000000000000000000",
       "pdg_s2hat_Z_unc": "0.000040000000000000000000000000000000000000000000000000",
       "source": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json comparison_boundary_inputs",
-      "diff": "0.000027157866488673937601305429727599546162132346318704",
-      "rel": "0.00011745466001502438197952352619842377892108098918218",
-      "pull_sigma_pdg_only": "0.67894666221684844003263574318998865405330865796761",
-      "pull_sigma_pdg_theory_parametric": "0.18283575182061302659173522884655255985606813586915"
+      "diff": "0.000029710088905219760834526140181964886398116500908910",
+      "rel": "0.00012849272945774483537118821979917345557528112148132",
+      "pull_sigma_pdg_only": "0.74275222263049402086315350454912215995291252272274",
+      "pull_sigma_pdg_theory_parametric": "0.20035681605787623193796697158984810766614570680249"
     },
     "upstream_witness_hashes": [
       {
         "path": "weinberg-two-stage-chiral-threshold.witness.json",
-        "sha256": "8edc05ff4608ab37aecc36f0fa58f43dc7f9c263aeba75f63dd0376b8f86913f",
-        "size_bytes": 306897,
-        "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
-        "scriptCommitSha": "bb585ff3c4a07dfb456c97e90ed9d9ec2ec82197",
-        "computedAt": "2026-12-16T21:46:34.535059+00:00"
+        "sha256": "2e31c20d0e92e9b8c66d738e90448bfbd625429c10e400012866099727e3a9e5",
+        "size_bytes": 306819,
+        "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+        "scriptCommitSha": "364642bd5ac00e2bc273d5068d21136ccdeb319a",
+        "computedAt": "2026-12-19T12:01:32.061691+00:00"
       },
       {
         "path": "heavy-quark-unification-rg.witness.json",
-        "sha256": "2f8b9769f6ec0514529da15401ccee2277b233e63b2fcfcaf8c277d1d319dac1",
-        "size_bytes": 92646,
-        "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
-        "scriptCommitSha": "471e3815215a84a521019bbafa8383185b32ac1f",
-        "computedAt": "2026-12-16T21:47:09.696132+00:00"
+        "sha256": "2230970f9f6a96f56697eae264953525fcd50c75d8773a56e01fa4d4fb333b7f",
+        "size_bytes": 254049,
+        "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
+        "scriptCommitSha": "6d9dd3e0ae5cdb47bd432f0e662cf6cb806a93fc",
+        "computedAt": "2026-12-26T14:07:22.617198+00:00"
       },
       {
         "path": "higgs-quartic-plancherel-rg.witness.json",
-        "sha256": "2ec463a87cbf8724a9f99bc6ca9b1d8d435625fe4c2b60854e149598746fc6e3",
-        "size_bytes": 17787,
-        "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
-        "scriptCommitSha": "ff4bc8d963aa77b8de3935168950f66336eb1d6d",
-        "computedAt": "2026-12-16T21:46:52.210871+00:00"
+        "sha256": "31946feee0c27f70cf08cd7fe74a1f5e8f7f60e27bf58253221be259fdc73527",
+        "size_bytes": 21129,
+        "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
+        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+        "computedAt": "2026-12-25T17:28:59.683453+00:00"
       },
       {
         "path": "strong-coupling-upward-rg-audit.witness.json",
-        "sha256": "66584a86b572ee719621409739637bde8e2cb57d27afa1b6f3f790ccdb5ec3fc",
-        "size_bytes": 16262,
-        "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
-        "scriptCommitSha": "62ebfad0637103a725cb83e001ea4c7917d5f106",
-        "computedAt": "2026-12-16T21:46:37.219004+00:00"
+        "sha256": "3c48ca268836cb3606f0dbdf11cf174a261dd2514e215962a1e912b148c4c2e7",
+        "size_bytes": 24245,
+        "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+        "computedAt": "2026-12-25T18:01:49.826606+00:00"
       }
     ]
   },

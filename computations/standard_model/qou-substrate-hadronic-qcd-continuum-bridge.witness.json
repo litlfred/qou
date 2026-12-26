@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:08:04.063621+00:00",
-  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
+  "computedAt": "2026-12-26T14:09:24.681339+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_12_polynomial_defects_zero",
@@ -109,7 +109,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
-      "elapsed_ms": 178
+      "elapsed_ms": 141
     },
     "symbolic_verification": {
       "p1_quark_trace_cancels_pion": 0,

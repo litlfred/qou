@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:13:42.980749+00:00",
-  "commitSha": "8df51ca85c8d849c434964d4d062294e9e2b59cb",
+  "computedAt": "2026-12-26T14:08:01.267332+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "Stage-T2 CKS 2L/3L O(a^4) matching invertibility exact algebraic residual",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 7,
   "computation": "qcd-running-alpha-s-and-r-ratio-bridge",
   "scriptFile": "qcd_running_alpha_s_and_r_ratio_bridge_probe.py",
   "scriptHash": "9484277faa5b",
-  "scriptCommitSha": "5ddc59949559464949e6fedff8ba1e1181a1839b",
+  "scriptCommitSha": "73c7674050329dd78f572c01b8b1c51b0feaaa1e",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -443,7 +443,7 @@
       "max_cks_invertibility_residual": "7.14367119551e-102",
       "diagnostic_rk4_200steps_err_MZ_to_mb": "1.18821034748e-12"
     },
-    "elapsed_ms": 6662
+    "elapsed_ms": 5094
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

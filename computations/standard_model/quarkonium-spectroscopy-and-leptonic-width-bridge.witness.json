@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:08:06.007793+00:00",
-  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
+  "computedAt": "2026-12-26T14:09:26.598149+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "Stage-T2 1P Thomas-precession and 1S variational cubic virial exact residuals",
@@ -306,7 +306,7 @@
       "variational_1S_cubic_virial_residual": "1.9900341e-104",
       "max_basis_N18_virial_residual": "6.00070557558e-12"
     },
-    "elapsed_ms": 1394,
+    "elapsed_ms": 1325,
     "f29_wave4_discrete_substrate_provenance": {
       "witness": "computations/standard_model/qou-substrate-hadronic-qcd-continuum-bridge.witness.json",
       "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",

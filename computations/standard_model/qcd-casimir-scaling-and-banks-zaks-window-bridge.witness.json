@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-26T13:14:46.422372+00:00",
-  "commitSha": "8df51ca85c8d849c434964d4d062294e9e2b59cb",
+  "computedAt": "2026-12-26T14:12:01.766800+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "su3_casimir_9_over_4_matches_bali_delphi_opal_within_0p25sigma",
@@ -78,7 +78,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 11,
   "computation": "qcd-casimir-scaling-and-banks-zaks-window-bridge",
   "scriptFile": "qcd_casimir_scaling_and_banks_zaks_window_probe.py",
   "scriptHash": "a463e7c580bf",
@@ -598,6 +598,6 @@
     "mpmath_work_dps": 105,
     "max_rel_diff": "4.47183340929e-105"
   },
-  "elapsed_ms": 294,
+  "elapsed_ms": 201,
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
