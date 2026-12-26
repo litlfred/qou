@@ -107,6 +107,22 @@
         },
         "reviewed_tree": "cb9a60631055743d3e6bfc3064cdfe9cb5fe7f0d",
         "evidence": "Cold review at 0ad7d504e2. The rewording matches the owner ruling (sigma_0^8 = doublet word, h = its A+ part; def:higgs-boson as restated in PR 19931) and items 1-4, the proof and electron_higgs_conjugation are unchanged, so no claim is widened. FAIL on notation: the statement now names the Higgs boson h in the same sentence that sets h = q - q^-1 ('... the Higgs boson h is its bar-even part A+), all in H_3(q) with h = q - q^-1'), so h means two things in one statement. Fix: drop the symbol, e.g. '(the Higgs boson is its bar-even part A+)'. Non-blocking: the Lean docstrings in ParticleSPolyRelations.lean (lines 13, 116, 248) still call sigma_0^8 the Higgs boson; comment-only update to 'Higgs doublet word' would keep narrative and Lean names aligned."
+      },
+      {
+        "field_hash": {
+          "md": "874ae3c297a0",
+          "ts": "e8eb3b986ddc",
+          "lean": "dd272ed32816",
+          "lean_statement": "0f7762092e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-generations-thread-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "f014ac65cc371fc973f976d1199bcf53fd6f8fda",
+        "evidence": "Re-review at 4f1b8bff8a. The boson symbol is dropped, so h means only q - q^-1. The statement matches the owner ruling (sigma_0^8 = doublet word, boson = its A+ part; def:higgs-boson per PR 19931) and widens no claim. Items 1-4 and the proof are unchanged and match electron_higgs_conjugation. The Lean docstrings (lines 13, 116, 248) now say doublet word; comment only, no theorem change."
       }
     ]
   }
