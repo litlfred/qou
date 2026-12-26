@@ -10,6 +10,7 @@ import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Algebra.Module.Opposite
 import Mathlib.Tactic.NoncommRing
 import Mathlib.RingTheory.TensorProduct.Maps
+import Mathlib.Tactic.LinearCombination
 
 -- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false

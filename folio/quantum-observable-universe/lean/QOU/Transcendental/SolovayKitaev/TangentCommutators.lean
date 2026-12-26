@@ -41,7 +41,7 @@ theorem exists_commutators_of_tangent {K : Subgroup (unitary 𝓡)} {M : ℕ} (P
     have := norm_sub_le A (star A); linarith
   have hAX : ‖A - X‖ ≤ δ ^ 3 := by
     have h5 : A - X = (-(1 / 2) : ℝ) • (A * star A) := by
-      have h6 : (u : 𝓡) * star (u : 𝓡) = 1 := unitary.mul_star_self_of_mem u.2
+      have h6 : (u : 𝓡) * star (u : 𝓡) = 1 := Unitary.mul_star_self_of_mem u.2
       have h7 : A * star A = -(A + star A) := by
         rw [hA, star_sub, star_one, sub_mul, mul_sub, h6]; noncomm_ring
       rw [h7, hX]; module

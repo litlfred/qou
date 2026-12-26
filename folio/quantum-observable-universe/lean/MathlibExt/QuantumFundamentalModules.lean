@@ -349,7 +349,7 @@ lemma tensor_primitive {I : Type*} [DecidableEq I] [Fintype I] {a : I → I → 
     have h2 : Φ (ρ.P μ ⊗ₜ σ.P ν) (v ⊗ₜ w) = v ⊗ₜ w := by
       change ρ.P μ v ⊗ₜ σ.P ν w = _
       rw [hv, hw]
-    dsimp only at h1
+    try dsimp only at h1
     rw [map_mul, Module.End.mul_apply, h2] at h1
     exact h1
   · intro i
@@ -406,7 +406,7 @@ theorem exists_highest {n : ℕ} (lam : Fin n → ℕ) :
           push_neg at h5
           exact fundVec_ne_zero _ ((Module.forall_dual_apply_eq_zero_iff K _).mp h5)
         have h6 := congrArg (fun t => TensorProduct.rid K V (ψ.lTensor V t)) h4
-        dsimp only at h6
+        try dsimp only at h6
         rw [LinearMap.lTensor_tmul, TensorProduct.rid_tmul, map_zero, map_zero, smul_eq_zero] at h6
         exact h6.elim hψ hv0
       · have h7 : (fun i => (lam i : ℤ)) = (fun i => ((Function.update lam j (lam j - 1) i : ℕ) : ℤ))

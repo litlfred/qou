@@ -285,7 +285,7 @@ lemma letter_cut {i j : ℕ} (hi : i < M) (hj : j < N) :
     have h := (cutEvent_eq_some hN hG hi hj x).1 hx
     have hr := rank_cut_meet hN hc0 hcN hmono hG hi hj h
     have hlt : rankAt M σ D i (meet M σ D i x.1 x.2) x.1 < m := hr ▸ rank_lt h
-    rw [letter_of_swaps hG hk h, Option.some_bind, evLetter, dif_pos hlt,
+    rw [letter_of_swaps hG hk h, Option.bind_some, evLetter, dif_pos hlt,
       innerOver_cut hN hc0 hcN hmono hi hj]
     simp only [hr]
 

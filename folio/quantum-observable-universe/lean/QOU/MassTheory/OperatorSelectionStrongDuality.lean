@@ -48,7 +48,7 @@ theorem mem_genCone {a : ι → E} {c : E} :
   rw [genCone, Submodule.mem_span_range_iff_exists_fun]
   constructor
   · rintro ⟨w, rfl⟩
-    exact ⟨fun i => w i, fun i => (w i).2, by simp []; rfl⟩
+    exact ⟨fun i => w i, fun i => (w i).2, by simp []⟩
   · rintro ⟨u, hu, rfl⟩
     exact ⟨fun i => ⟨u i, hu i⟩, rfl⟩
 

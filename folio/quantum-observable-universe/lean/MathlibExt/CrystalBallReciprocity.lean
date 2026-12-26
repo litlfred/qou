@@ -773,7 +773,7 @@ theorem coordination_numbers [Module.Free ℤ M] [Module.Finite ℤ M] {d : ℕ}
       ¬ InBall {v | IsMinimal B v} (r - 1) u}.ncard : ℚ) = σ.eval (r : ℚ) := fun r hr => by
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hr
     have h2 := (h (k + 1) hr).2.2
-    simpa only [hopen] using h2
+    simpa only [hopen, Nat.add_sub_cancel] using h2
   have hfin : ∀ r : ℕ, 1 ≤ r → {u | InBall {v | IsMinimal B v} r u}.Finite := fun r _ => by
     let e : M ≃+ (Fin (d + 1) → ℤ) := (Module.finBasisOfFinrankEq ℤ M hd).equivFun.toAddEquiv
     have h0 := finite_isMinimal e hB hpos

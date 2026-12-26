@@ -65,11 +65,13 @@ theorem IsJones.map (h : IsJones s V) {S : Type*} [CommRing S] (φ : R →+* S) 
     IsJones (Units.map φ.toMonoidHom s) (fun c => φ (V c)) where
   skein m β γ i := by
     have := congrArg φ (h.skein m β γ i)
-    simpa only [map_sub, _root_.map_mul, ← _root_.map_inv, ← _root_.map_pow, Units.coe_map] using this
+    simp only [map_sub, _root_.map_mul, ← _root_.map_inv, ← _root_.map_pow, Units.coe_map] at this ⊢
+    exact this
   unknot := by rw [h.unknot, map_one]
   stab m b := by
     have := congrArg φ (h.stab m b)
-    simpa only [map_neg, map_add, _root_.map_mul, ← _root_.map_inv, Units.coe_map] using this
+    simp only [map_neg, map_add, _root_.map_mul, ← _root_.map_inv, Units.coe_map] at this ⊢
+    exact this
 
 end
 
@@ -79,7 +81,7 @@ noncomputable def sqrtT : ℤ[T;T⁻¹]ˣ := ⟨T 1, T (-1), by rw [← T_add]; 
 theorem sqrtT_sub_inv_mem : (sqrtT : ℤ[T;T⁻¹]) - ↑sqrtT⁻¹ ∈ nonZeroDivisors ℤ[T;T⁻¹] := by
   refine mem_nonZeroDivisors_of_ne_zero fun h => ?_
   have h1 : (Finsupp.single (1 : ℤ) (1 : ℤ)) 1 = (Finsupp.single (-1 : ℤ) (1 : ℤ)) 1 :=
-    congrArg (fun p : ℤ[T;T⁻¹] => p 1) (sub_eq_zero.1 h)
+    congrArg (fun p : ℤ[T;T⁻¹] => p.coeff 1) (sub_eq_zero.1 h)
   rw [Finsupp.single_eq_same, Finsupp.single_eq_of_ne (by decide)] at h1
   exact one_ne_zero h1
 

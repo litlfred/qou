@@ -184,7 +184,7 @@ theorem lowerOp_apply_swap {R : Type*} [CommRing R] {d n : ℕ} (q qi : R) (i j 
       QuantumGL.siteOp (n := n) X w a b = ∑ s, QuantumGL.siteTerm X w s a b := by
     intro X w a b
     show (∑ s, QuantumGL.siteTerm X w s) a b = _
-    rw [Finset.sum_apply, Finset.sum_apply]
+    rw [Matrix.sum_apply]
   rw [QuantumGL.lowerOp, QuantumGL.raiseOp, hs, hs]
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [siteTerm_apply_swap]
@@ -198,7 +198,11 @@ theorem dot_lowerEnd (q qi : K) {n : ℕ} (i j : Fin d) (u v : Tensor K d n) :
     u ⬝ᵥ lowerEnd q qi n i j v = raiseEnd q qi n i j u ⬝ᵥ v := by
   have hent : ∀ a b, QuantumGL.lowerOp (n := n) q qi i j a b = QuantumGL.raiseOp q qi i j b a :=
     lowerOp_apply_swap q qi i j
-  simp only [dotProduct, lowerEnd, raiseEnd, endOf_apply, hent, Finset.mul_sum, Finset.sum_mul]
+  have hl : ∀ (w : Tensor K d n) a,
+      lowerEnd q qi n i j w a = ∑ b, QuantumGL.lowerOp q qi i j a b * w b := fun _ _ => rfl
+  have hr : ∀ (w : Tensor K d n) a,
+      raiseEnd q qi n i j w a = ∑ b, QuantumGL.raiseOp q qi i j a b * w b := fun _ _ => rfl
+  simp only [dotProduct, hl, hr, hent, Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
 
@@ -278,7 +282,7 @@ theorem eq_sum_weightEnd {m : ℕ} (v : Tensor L d (m + 1)) :
     v = ∑ μ ∈ QuantumGL.occWeights d m, weightEnd μ v := by
   have h := congrArg (fun f : Module.End L (Tensor L d (m + 1)) => f v)
     (sum_weightEnd_eq_one (R := L) (d := d) (n := m + 1))
-  simp only [FunLike.coe_sum, Finset.sum_apply, Module.End.one_apply] at h
+  simp only [LinearMap.sum_apply, Module.End.one_apply] at h
   exact h.symm
 
 /-- **F2, with the weight located.** A nonzero invariant subspace contains a nonzero
@@ -369,7 +373,7 @@ theorem apply_hwAll_eq_zero {q qi : L} {m : ℕ} {Y Y' : commutant (uqGens (d :=
   intro v hv
   refine Submodule.iSup_induction (motive := fun v => (Y.1 - Y'.1) v = 0)
     (fun μ => hwSpaceOf q qi m μ) hv (fun μ w hw => ?_)
-    (map_zero _) (fun x y hx hy => by simp only at hx hy ⊢; rw [map_add, hx, hy, add_zero])
+    (map_zero _) (fun x y hx hy => by (try simp only at hx hy ⊢); rw [map_add, hx, hy, add_zero])
   simp only [LinearMap.sub_apply, sub_eq_zero]
   by_cases hμ : μ ∈ QuantumGL.occWeights d m
   · exact congrArg Subtype.val (LinearMap.congr_fun (congrFun hY ⟨μ, hμ⟩) ⟨w, hw⟩)

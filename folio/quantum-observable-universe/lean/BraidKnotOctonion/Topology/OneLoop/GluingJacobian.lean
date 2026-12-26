@@ -241,7 +241,7 @@ theorem exists_det_gluingJac (h : w.Mixed one p) (hk : w.diagram.IsKnot)
       have e1 : D (u : A) = ∑ j, (c j • ((x j.1 : A) • d j)) (u : A) := by
         have := congrFun (map_sum (Derivation.coeFnAddMonoidHom (R := k) (A := A) (M := A))
           (fun j => c j • ((x j.1 : A) • d j)) univ) (u : A)
-        rwa [sum_apply] at this
+        rwa [Finset.sum_apply] at this
       simp only [logD, e1, Derivation.smul_apply, smul_eq_mul, sum_mul, mul_assoc]
     have hDx : ∀ l : Seg one p, logD D (x l.1) = c l := fun l => by
       rw [hD, sum_eq_single l]

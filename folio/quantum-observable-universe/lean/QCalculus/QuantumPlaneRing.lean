@@ -4,6 +4,8 @@ import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.Abel
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The completed quantum plane as a ring, and the adjoint action of the quantum exponentials
 
@@ -141,15 +143,17 @@ instance : AddCommGroup (QPlane q) := inferInstanceAs (AddCommGroup (ℕ × ℕ 
 
 /-- The completed quantum plane is a ring under the normal-ordered product. -/
 instance : Ring (QPlane q) where
-  __ := inferInstanceAs (AddCommGroup (QPlane q))
+  __ := (inferInstance : AddCommGroup (QPlane q))
   mul := qmul q
   one := mono (0, 0) 1
   mul_assoc := qmul_assoc q
   one_mul f := by
     funext ⟨k, n⟩
+    change qmul q (mono (0, 0) 1) f (k, n) = f (k, n)
     simpa using mono_qmul q 0 0 1 f k n
   mul_one f := by
     funext ⟨k, n⟩
+    change qmul q f (mono (0, 0) 1) (k, n) = f (k, n)
     simpa using qmul_mono_right q 0 0 1 f k n
   left_distrib := qmul_add q
   right_distrib := add_qmul q
@@ -282,7 +286,7 @@ theorem b_mul_zero (f : QPlane q) (n : ℕ) : (b q * f) (0, n) = 0 := by
 theorem b_mul_succ (f : QPlane q) (k n : ℕ) : (b q * f) (k + 1, n) = f (k, n) := by
   have := mono_qmul q 1 0 1 f k n
   rw [add_comm 1 k, zero_add] at this
-  simpa using this
+  simpa [mul_def, b, a, gen_a, gen_b] using this
 
 theorem a_mul_zero (f : QPlane q) (k : ℕ) : (a q * f) (k, 0) = 0 := by
   simp [mul_def, a, qmul, gen_a, mono]
@@ -290,19 +294,19 @@ theorem a_mul_zero (f : QPlane q) (k : ℕ) : (a q * f) (k, 0) = 0 := by
 theorem a_mul_succ (f : QPlane q) (k n : ℕ) : (a q * f) (k, n + 1) = q ^ k * f (k, n) := by
   have := mono_qmul q 0 1 1 f k n
   rw [add_comm 1 n, zero_add] at this
-  simpa using this
+  simpa [mul_def, b, a, gen_a, gen_b] using this
 
 theorem mul_b_zero (f : QPlane q) (n : ℕ) : (f * b q) (0, n) = 0 := by
   simp [mul_def, b, qmul, gen_b, mono]
 
 theorem mul_b_succ (f : QPlane q) (k n : ℕ) : (f * b q) (k + 1, n) = q ^ n * f (k, n) := by
-  simpa using qmul_mono_right q 1 0 1 f k n
+  simpa [mul_def, b, a, gen_a, gen_b] using qmul_mono_right q 1 0 1 f k n
 
 theorem mul_a_zero (f : QPlane q) (k : ℕ) : (f * a q) (k, 0) = 0 := by
   simp [mul_def, a, qmul, gen_a, mono]
 
 theorem mul_a_succ (f : QPlane q) (k n : ℕ) : (f * a q) (k, n + 1) = f (k, n) := by
-  simpa using qmul_mono_right q 0 1 1 f k n
+  simpa [mul_def, b, a, gen_a, gen_b] using qmul_mono_right q 0 1 1 f k n
 
 /-- `1/(q;q)_n = (1 - q^{n+1})/(q;q)_{n+1}`. -/
 theorem inverse_poch_succ (hq : ∀ i : ℕ, IsUnit (1 - q ^ (i + 1))) (n : ℕ) :

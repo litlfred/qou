@@ -356,10 +356,10 @@ theorem total_eq (l : Rows) (i : ZMod e) {n : ℕ} (hn : l.len n = 0) {N : ℤ}
     have h3 : ∑ x ∈ Ico (-(n : ℤ)) N, (if l.maya.bead (x + 1) then u x else 0) =
         ∑ x ∈ Ico (1 - (n : ℤ)) (N + 1), if l.maya.bead x then u (x - 1) else 0 :=
       sum_nbij' (· + 1) (· - 1)
-        (fun x hx => by rw [mem_Ico] at hx; exact mem_Ico.2 (by dsimp only; omega))
-        (fun x hx => by rw [mem_Ico] at hx; exact mem_Ico.2 (by dsimp only; omega))
+        (fun x hx => by rw [mem_Ico] at hx; exact mem_Ico.2 (by omega))
+        (fun x hx => by rw [mem_Ico] at hx; exact mem_Ico.2 (by omega))
         (fun x _ => by ring) (fun x _ => by ring)
-        (fun x _ => by dsimp only; rw [add_sub_cancel_right])
+        (fun x _ => by rw [add_sub_cancel_right])
     have h4 : Ico (1 - (n : ℤ)) (N + 1) = insert N (Ico (1 - (n : ℤ)) N) := by
       ext x; simp only [mem_insert, mem_Ico]; omega
     have h5 : Ico (-(n : ℤ)) N = insert (-(n : ℤ)) (Ico (1 - (n : ℤ)) N) := by

@@ -296,7 +296,7 @@ lemma card_liftFinset {x : SimplexCategory} (σ : SS X x) :
     (liftFinset p hp hfin σ).card = Set.ncard (⇑p ⁻¹' {toMap σ (vertex x)}) := by
   have h := liftSet_bijOn p hp σ (vertex x)
   rw [liftFinset, ← Set.ncard_eq_toFinset_card _ (liftSet_finite p hp hfin σ), ← h.image_eq,
-    Set.ncard_image_of_injOn h.injOn]
+    Set.InjOn.ncard_image h.injOn]
 
 variable (R) in
 /-- The transfer on one simplex: the sum of its lifts. -/

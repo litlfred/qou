@@ -59,17 +59,17 @@ theorem word_twist {Ψ : Bool → ℝ → Pillowcase ℝ ≃ Pillowcase ℝ} (h�
         cases b
         · constructor
           · rintro ⟨m, n, e⟩
-            obtain ⟨e1, e2⟩ := Prod.mk.inj_iff.1 (show (x, x + y) = ((m : ℝ), (n : ℝ)) from e)
+            obtain ⟨e1, e2⟩ := Prod.mk_inj.1 (show (x, x + y) = ((m : ℝ), (n : ℝ)) from e)
             exact ⟨m, n - m, Prod.ext e1 (by push_cast; linarith)⟩
           · rintro ⟨m, n, e⟩
-            obtain ⟨e1, e2⟩ := Prod.mk.inj_iff.1 e
+            obtain ⟨e1, e2⟩ := Prod.mk_inj.1 e
             exact ⟨m, m + n, Prod.ext e1 (by push_cast; change x + y = _; rw [e1, e2])⟩
         · constructor
           · rintro ⟨m, n, e⟩
-            obtain ⟨e1, e2⟩ := Prod.mk.inj_iff.1 (show (x + y, y) = ((m : ℝ), (n : ℝ)) from e)
+            obtain ⟨e1, e2⟩ := Prod.mk_inj.1 (show (x + y, y) = ((m : ℝ), (n : ℝ)) from e)
             exact ⟨m - n, n, Prod.ext (by push_cast; linarith) e2⟩
           · rintro ⟨m, n, e⟩
-            obtain ⟨e1, e2⟩ := Prod.mk.inj_iff.1 e
+            obtain ⟨e1, e2⟩ := Prod.mk_inj.1 e
             exact ⟨m + n, n, Prod.ext (by push_cast; change x + y = _; rw [e1, e2]) e2⟩)
     have hTΨ : ∀ z, Ψ b t z = T z := by rintro ⟨x⟩; exact (hf x).trans (hT x).symm
     refine ⟨fun z => by rw [hTΨ]; exact hc z, fun k z z' => ?_⟩

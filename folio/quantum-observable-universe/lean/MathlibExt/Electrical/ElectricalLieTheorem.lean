@@ -19,6 +19,8 @@ one more relation, it is any commutative ring.
   Theorem 3.1 and Lemma 3.2. [lam-pylyavskyy2015]
 -/
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 namespace MathlibExt.Electrical
 
 open ExpBraid

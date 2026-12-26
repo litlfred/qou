@@ -69,7 +69,7 @@ theorem mem_hooks {γ δ : Fin N → ℤ} {k : ℕ} :
   · rintro ⟨-, ⟨h1, -⟩, h2⟩
     refine Fintype.mem_piFinset.mpr fun j => mem_Icc.mpr ⟨h1 j, ?_⟩
     have := single_le_sum (f := fun j => δ j - γ j) (fun i _ => sub_nonneg.mpr (h1 i)) (mem_univ j)
-    simp only at this
+    (try simp only at this)
     omega
 
 /-! ## The weights of the rows -/

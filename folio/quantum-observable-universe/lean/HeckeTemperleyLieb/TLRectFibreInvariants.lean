@@ -52,7 +52,7 @@ theorem isComod_map {A B : Type*} [Ring A] [Algebra K A] [Ring B] [Algebra K B] 
   rw [isComod_iff] at *
   intro w w'
   have := congrArg φ (hF w w')
-  simp only [map_sum, map_smul, map_tpow] at this
+  simp only [map_sum, map_smul, map_tpow φ M] at this
   exact this
 
 /-! ## The two points -/

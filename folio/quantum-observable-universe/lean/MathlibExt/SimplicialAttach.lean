@@ -26,7 +26,7 @@ namespace SSet
 
 /-- The map to the point. -/
 def toPoint (K : SSet.{u}) : K ⟶ Δ[0] where
-  app m _ := stdSimplex.const 0 0 m
+  app m := TypeCat.ofHom fun _ => stdSimplex.const 0 0 m
 
 variable {k : Type u} [Ring k] {F' K' F K : SSet.{u}} {m n l : ℕ}
 

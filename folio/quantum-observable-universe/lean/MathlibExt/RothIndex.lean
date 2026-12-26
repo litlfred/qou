@@ -254,7 +254,7 @@ theorem index_add_ge (d : σ → ℕ) (α : σ → R) (P Q : MvPolynomial σ R) 
     min (index d α P) (index d α Q) ≤ index d α (P + Q) := by
   rw [le_index_iff]
   intro i hi
-  rw [translate_add, mem_support_iff, coeff_add] at hi
+  rw [translate_add, mem_support_iff, MvPolynomial.coeff_add] at hi
   by_cases hP : (translate α P).coeff i = 0
   · rw [hP, zero_add] at hi
     exact le_trans (min_le_right _ _) (Finset.inf_le (mem_support_iff.mpr hi))

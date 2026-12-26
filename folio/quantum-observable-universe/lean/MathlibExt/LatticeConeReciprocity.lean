@@ -404,10 +404,10 @@ variable {R : Type*} [CommRing R] [IsDomain R] {φ : AddMonoidAlgebra ℤ A →+
 
 /-- A value may be computed with any denominator. -/
 theorem value_mul_eq {f : A → ℤ} {ρ : R} (h : HasValue φ f ρ) {D N : AddMonoidAlgebra ℤ A}
-    (hN : act D f = fun x => N x) : ρ * φ D = φ N := by
+    (hN : act D f = fun x => N.coeff x) : ρ * φ D = φ N := by
   obtain ⟨D', N', hD', hf', hρ'⟩ := h
   have h1 : D' * N = D * N' := by
-    refine Finsupp.ext fun x => ?_
+    refine AddMonoidAlgebra.ext (Finsupp.ext fun x => ?_)
     rw [← congrFun (act_coe D' N) x, ← congrFun (act_coe D N') x, ← hN, ← hf', ← act_mul,
       ← act_mul, mul_comm]
   have h2 := congrArg φ h1

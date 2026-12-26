@@ -39,7 +39,7 @@ theorem finite_vec_le (N : ℕ) (r : ℝ) :
 omit [NumberField K] in
 theorem normAtPlace_sum_le {ι' : Type*} (w : InfinitePlace K) (s : Finset ι')
     (f : ι' → mixedSpace K) : normAtPlace w (∑ i ∈ s, f i) ≤ ∑ i ∈ s, normAtPlace w (f i) :=
-  Finset.le_sum_of_subadditive (normAtPlace w) (map_zero _) (normAtPlace_add_le w) s f
+  Finset.le_sum_of_subadditive (normAtPlace w) (map_zero _).le (normAtPlace_add_le w) s f
 
 
 theorem normAtPlace_pos_of_isUnit {e : mixedSpace K} (he : IsUnit e) (w : InfinitePlace K) :

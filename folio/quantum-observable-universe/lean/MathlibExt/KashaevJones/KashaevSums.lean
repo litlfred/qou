@@ -120,7 +120,7 @@ theorem kashaev_sum (c z k j : ℤ) {g p : ℕ} (hN : g + p + 1 = N) :
       rw [← sum_shift (N := N) (f := fun d : ℤ => zp r (-4 * k * (c + v) + 4 * d * j) *
         kashaevCoef r N (c + v) (c + g + 1 + N * z) c d) ?_ (c + g + 1)]
       intro d
-      dsimp only
+      try dsimp only
       rw [coef_add_d hr, show -4 * k * (c + v) + 4 * (d + N) * j = -4 * k * (c + v) + 4 * d * j + 4 * N * j by ring,
         zp_period hr]
     · intro a

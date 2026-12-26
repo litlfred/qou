@@ -141,7 +141,7 @@ noncomputable def ramX (m : ℕ) : MvPolynomial (Fin N) K :=
   ramPoly (MvPolynomial.C q) (MvPolynomial.C qi) (m + 1) MvPolynomial.X
 
 /-- The span of the products `∏_i q̃_{μ_i}` with `|μ| = d`. -/
-def ramSpan (d : ℤ) : Submodule K (MvPolynomial (Fin N) K) :=
+noncomputable def ramSpan (d : ℤ) : Submodule K (MvPolynomial (Fin N) K) :=
   Submodule.span K {p | ∃ l : List ℕ, (size l : ℤ) = d ∧ p = (l.map (ramX q qi N)).prod}
 
 variable {q qi N}

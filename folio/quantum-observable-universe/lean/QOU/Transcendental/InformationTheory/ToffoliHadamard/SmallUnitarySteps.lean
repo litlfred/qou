@@ -99,15 +99,15 @@ noncomputable def transportHom (m : ℕ) :
       refine (ContinuousLinearMap.norm_map_iff_adjoint_comp_self (transport A.1)).1 fun v => ?_
       change ‖(realify m).symm (A.1 (realify m v))‖ = ‖v‖
       rw [LinearIsometryEquiv.norm_map,
-        (ContinuousLinearMap.norm_map_iff_adjoint_comp_self A.1).2 (unitary.mem_iff.1 A.2).1,
+        (ContinuousLinearMap.norm_map_iff_adjoint_comp_self A.1).2 (Unitary.mem_iff.1 A.2).1,
         LinearIsometryEquiv.norm_map]
     have h2 : transport A.1 * transport (star A.1) = 1 := by
-      rw [← hmul, (unitary.mem_iff.1 A.2).2, hone]
+      rw [← hmul, (Unitary.mem_iff.1 A.2).2, hone]
     have h3 : star (transport A.1) = transport (star A.1) := by
       calc star (transport A.1) = star (transport A.1) * (transport A.1 * transport (star A.1)) := by
             rw [h2, mul_one]
         _ = _ := by rw [← mul_assoc, h1, one_mul]
-    exact unitary.mem_iff.2 ⟨h1, by rw [h3, h2]⟩⟩
+    exact Unitary.mem_iff.2 ⟨h1, by rw [h3, h2]⟩⟩
   map_one' := Subtype.ext (by ext1 v; exact (realify m).symm_apply_apply v)
   map_mul' A B := Subtype.ext (by
     ext1 v
@@ -154,7 +154,7 @@ theorem exists_near_one_list {m : ℕ} {V : ComplexGate ℝ m} (hV : V.IsUnitary
       have h2 : complexOp V v = cvec (applyComplexGate V fun y => ((v y).re, (v y).im)) := by
         funext x; exact complexOp_apply (fun y => ((v y).re, (v y).im)) x
       rw [h2, norm_sq_cvec, hV, ← norm_sq_cvec]; rfl
-    refine unitary.mem_iff.2 ⟨h1, ?_⟩
+    refine Unitary.mem_iff.2 ⟨h1, ?_⟩
     have h2 : (star (complexOp V)).toLinearMap * (complexOp V).toLinearMap = 1 :=
       congrArg ContinuousLinearMap.toLinearMap h1
     have h3 := LinearMap.mul_eq_one_comm.1 h2

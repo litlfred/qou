@@ -135,7 +135,7 @@ theorem φEnd_injective (hι : Function.Injective ι) : Function.Injective (φEn
 theorem φEnd_neg_one : φEnd ι (-1) = -1 := by
   apply Units.ext
   change ψEnd ι (mapQ ι cE ((-1 : SQ) : QE)) = -1
-  rw [unitary.coe_neg, OneMemClass.coe_one]
+  rw [Unitary.coe_neg, OneMemClass.coe_one]
   simp only [map_neg, map_one]
 
 /-- **The cover data in `(Module.End K (Fin 2 → K))ˣ`**: `Γ₀` of index `4` in `Γ₁`, its sign

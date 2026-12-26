@@ -25,7 +25,7 @@ theorem mem_tangentSpace_of_tendsto [FiniteDimensional ℝ 𝓡] {K : Subgroup (
     (hX : Tendsto (fun j => (ε j)⁻¹ • ((y j : 𝓡) - 1)) atTop (𝓝 X)) : X ∈ tangentSpace K := by
   have hinv : ∀ j, ((y j)⁻¹ : unitary 𝓡).1 - 1 = -(((y j)⁻¹ : unitary 𝓡).1 * ((y j : 𝓡) - 1)) := by
     intro j
-    have h : ((y j)⁻¹ : unitary 𝓡).1 * (y j : 𝓡) = 1 := unitary.star_mul_self_of_mem (y j).2
+    have h : ((y j)⁻¹ : unitary 𝓡).1 * (y j : 𝓡) = 1 := Unitary.star_mul_self_of_mem (y j).2
     rw [mul_sub, h, mul_one]; abel
   have hy1 : Tendsto (fun j => ((y j)⁻¹ : unitary 𝓡).1) atTop (𝓝 1) := by
     rw [tendsto_iff_norm_sub_tendsto_zero]

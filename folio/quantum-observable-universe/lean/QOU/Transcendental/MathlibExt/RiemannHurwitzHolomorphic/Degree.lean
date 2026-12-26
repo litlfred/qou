@@ -74,7 +74,7 @@ theorem degree_near {S Y : Type*} [TopologicalSpace S] [ChartedSpace ℂ S] [Top
         (α x).symm.injOn (h.target x hx w (by rw [hw]; exact h.near y' hy'))
           (h.target x hx w' (by rw [hw']; exact h.near y' hy')) e
       have hcard : (t x).ncard = mult π x := by
-        rw [ht, ncard_image_of_injOn hinj, hroots he hc]
+        rw [ht, Set.InjOn.ncard_image hinj, hroots he hc]
       have hfin : (t x).Finite := finite_of_ncard_ne_zero (by rwa [hcard])
       refine ⟨hfin, ?_⟩
       have h1 : ∀ z ∈ t x, mult π z = 1 := fun z hz => h.one x hx z hz.1 fun e => hc (by

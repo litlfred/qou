@@ -6,6 +6,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Abel
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Twisted group algebras `R_F[G]`
 
@@ -213,8 +215,8 @@ theorem mul_def (a b : TwistedGroupAlgebra F) :
   rw [mul_def, of, of, Finsupp.sum_single_index, Finsupp.sum_single_index] <;> simp
 
 noncomputable instance : NonUnitalNonAssocRing (TwistedGroupAlgebra F) :=
-  { inferInstanceAs (AddCommGroup (TwistedGroupAlgebra F)),
-    inferInstanceAs (Mul (TwistedGroupAlgebra F)) with
+  { (inferInstance : AddCommGroup (TwistedGroupAlgebra F)),
+    (inferInstance : Mul (TwistedGroupAlgebra F)) with
     left_distrib := fun a b c => by
       simp only [mul_def]
       rw [← Finsupp.sum_add]
@@ -229,15 +231,15 @@ noncomputable instance : NonUnitalNonAssocRing (TwistedGroupAlgebra F) :=
     zero_mul := fun a => by rw [mul_def]; exact Finsupp.sum_zero_index
     mul_zero := fun a => by
       rw [mul_def]
-      exact (Finsupp.sum_congr fun x _ => Finsupp.sum_zero_index).trans Finsupp.sum_zero }
+      exact Finset.sum_eq_zero fun x _ => Finsupp.sum_zero_index }
 
 noncomputable instance : One (TwistedGroupAlgebra F) := ⟨of F 1 1⟩
 
 theorem one_def : (1 : TwistedGroupAlgebra F) = of F 1 1 := rfl
 
 noncomputable instance : NonAssocRing (TwistedGroupAlgebra F) :=
-  { inferInstanceAs (NonUnitalNonAssocRing (TwistedGroupAlgebra F)),
-    inferInstanceAs (One (TwistedGroupAlgebra F)) with
+  { (inferInstance : NonUnitalNonAssocRing (TwistedGroupAlgebra F)),
+    (inferInstance : One (TwistedGroupAlgebra F)) with
     one_mul := fun a => by
       induction a using induction_linear with
       | zero => exact mul_zero _

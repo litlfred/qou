@@ -291,9 +291,8 @@ theorem subset_of_rep {s u t : Finset V} (hs : AffineIndependent ℚ ((↑) : s 
 def complex (hS : ∀ v ∈ S, v ∈ (convexHull ℚ (S : Set V)).extremePoints ℚ) (hℓ : UniqueMin S ℓ) :
     Geometry.SimplicialComplex ℚ V where
   faces := {s | Good S ℓ s}
-  empty_notMem := fun h => not_nonempty_empty h.nonempty
+  isRelLowerSet_faces := fun _ hs => ⟨hs.nonempty, fun _ ht hne => hs.mono ht hne⟩
   indep := fun hs => affineIndependent_of_good hS hℓ hs
-  down_closed := fun hs ht hne => hs.mono ht (nonempty_iff_ne_empty.2 hne)
   inter_subset_convexHull := by
     rintro s t hs ht p ⟨hps, hpt⟩
     obtain ⟨s', hs', a, ha⟩ := exists_rep hps
@@ -334,7 +333,7 @@ omit [DecidableEq V] in
 theorem subset_of_mem (hK : K.vertices = S) {s : Finset V} (hs : s ∈ K.faces) : s ⊆ S :=
   fun v hv => by
     have h : v ∈ K.vertices :=
-      K.down_closed hs (singleton_subset_iff.2 hv) (singleton_ne_empty v)
+      K.down_closed hs (singleton_subset_iff.2 hv) (singleton_nonempty v)
     rw [hK] at h; exact h
 
 omit [DecidableEq V] in
@@ -352,7 +351,7 @@ theorem exists_mem_min (hK : K.vertices = S) (hmin : ContainsMin S ℓ K) {F : S
 theorem good_of_mem (hspace : K.space = convexHull ℚ (S : Set V)) (hK : K.vertices = S)
     (hmin : ContainsMin S ℓ K) {s : Finset V} (hs : s ∈ K.faces) : Good S ℓ s := by
   refine ⟨K.nonempty_of_mem_faces hs, subset_of_mem hK hs, fun t ht hne => ?_⟩
-  have htK : t ∈ K.faces := K.down_closed hs ht hne.ne_empty
+  have htK : t ∈ K.faces := K.down_closed hs ht hne
   have htS := subset_of_mem hK htK
   have hF := isFace_cl_of_subset htS
   obtain ⟨m, hm⟩ := exists_isMin (ℓ := ℓ) hF ((coe_nonempty.2 hne).mono (subset_cl S _))
@@ -377,7 +376,7 @@ theorem good_of_mem (hspace : K.space = convexHull ℚ (S : Set V)) (hK : K.vert
     ⟨c, 1 - c, hc0, hc1, by ring, by rw [add_comm]; exact hpy⟩
   obtain ⟨t₁, ht₁, hyt⟩ := Geometry.SimplicialComplex.mem_space_iff.1 (hspace ▸ hy)
   obtain ⟨t₂, ht₂, b, hb⟩ := exists_rep hyt
-  have ht₂K := K.down_closed ht₁ ht₂ hb.nonempty.ne_empty
+  have ht₂K := K.down_closed ht₁ ht₂ hb.nonempty
   obtain ⟨t₃, ht₃, h23, h3F, hm3⟩ := exists_mem_min hK hmin hF hm ht₂K
     ((hF.mem_iff (subset_of_mem hK ht₂K) hb).1 hyF)
   obtain ⟨b', hb'⟩ := hb.add_weight (x := m) hc1 (sub_lt_self 1 hc0)
@@ -406,7 +405,7 @@ theorem existsUnique_triangulation
   rw [← h1] at hpK
   obtain ⟨t, ht, hpt⟩ := Geometry.SimplicialComplex.mem_space_iff.1 hpK
   obtain ⟨t', ht', b, hb⟩ := exists_rep hpt
-  have ht'K := K.down_closed ht ht' hb.nonempty.ne_empty
+  have ht'K := K.down_closed ht ht' hb.nonempty
   obtain ⟨rfl, -⟩ := rep_unique hS hℓ _ s t' _ b _ rfl hs (good_of_mem h1 h2 h3 ht'K) hp hb
   exact ht'K
 

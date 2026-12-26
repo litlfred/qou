@@ -81,7 +81,7 @@ instance instHasCommutantSqrt : HasCommutantSqrt FinHilb where
   exists_sqrt {Y Z} f := by
     obtain ⟨hent, htoCLM, hcomp, hdag, -, -⟩ := matrix_operator_bridge
     set a : H Y →L[ℂ] H Y := (ContinuousLinearMap.adjoint (toCLM f)).comp (toCLM f)
-    have ha : 0 ≤ a := (ContinuousLinearMap.nonneg_iff_isPositive a).2
+    have ha : 0 ≤ a := ContinuousLinearMap.nonneg_iff_isPositive.2
       (ContinuousLinearMap.isPositive_adjoint_comp_self _)
     have hs := (CFC.sqrt_nonneg a).isSelfAdjoint
     have hfa : toCLM (f ≫ dag f) = a := by rw [hcomp, hdag]

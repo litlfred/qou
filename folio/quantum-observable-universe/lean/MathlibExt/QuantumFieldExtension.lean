@@ -82,7 +82,7 @@ lemma isSimple_baseChange {V : Type*} [AddCommGroup V] [Module K V]
   have hEy : ∀ i, τ.E i y = 0 := fun i => by
     rw [← hcomm]
     refine (congrArg (fun t => TensorProduct.lid K V (ℓ.rTensor V t)) (hEw i)).trans ?_
-    dsimp only
+    try dsimp only
     rw [map_zero, map_zero]
   have h1 := (hs _ (stable_span τ hPy hEy)).resolve_left fun h =>
     hℓ ((Submodule.mem_bot K).mp (h ▸ Submodule.subset_span ⟨[], rfl⟩))

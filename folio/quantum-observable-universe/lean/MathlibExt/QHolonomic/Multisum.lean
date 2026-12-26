@@ -86,7 +86,7 @@ theorem IsProper.sum_isQHolonomic {s : K} (hs : s ≠ 0) {r : ℕ} {f : (Fin (r 
   have hP : P ≠ 0 := by
     intro h0
     refine hc (funext fun j₀ => ?_)
-    have h1 := congrArg (fun Q => (((fun p => p.coeff (e j₀)) Q).coeff (j₀.2 0 : ℕ)).coeff
+    have h1 := congrArg (fun Q => (((fun (p : MvPolynomial (Fin r) (Polynomial (Polynomial K))) => p.coeff (e j₀)) Q).coeff (j₀.2 0 : ℕ)).coeff
       (j₀.1 : ℕ)) h0
     simp only [P, MvPolynomial.coeff_sum, Polynomial.finset_sum_coeff, MvPolynomial.coeff_zero,
       Polynomial.coeff_zero, MvPolynomial.coeff_monomial] at h1
@@ -105,10 +105,12 @@ theorem IsProper.sum_isQHolonomic {s : K} (hs : s ≠ 0) {r : ℕ} {f : (Fin (r 
   obtain ⟨p, hp, h0⟩ := exists_ne_zero_of_annihilates_mv (isLocal_opAct s κ) r hP
     (F := fun k n => f (Fin.cons n k)) hfin (by
       funext x
-      rw [map_sum, AddMonoidHom.finset_sum_apply, Finset.sum_apply, Pi.zero_apply,
+      rw [map_sum]
+      erw [AddMonoidHom.finset_sum_apply]
+      rw [Finset.sum_apply, Pi.zero_apply,
         ← hrel (Fin.cons x.2 x.1)]
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [actMv_monomial, opAct_monomial]
+      erw [actMv_monomial]; rw [opAct_monomial]
       refine congrArg _ (congrArg f (funext fun i => ?_))
       refine Fin.cases ?_ (fun i => ?_) i
       · simp

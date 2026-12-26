@@ -13,7 +13,7 @@ namespace ConvergentSeries
 open PowerSeries Filter Topology
 
 /-- Restriction to a smaller disc. -/
-def res {r r' : ℝ} (hr : 0 ≤ r) (hr' : 0 ≤ r') (h : r' ≤ r) : Conv r hr →ₐ[ℂ] Conv r' hr' := Subalgebra.inclusion fun _ hp =>
+noncomputable def res {r r' : ℝ} (hr : 0 ≤ r) (hr' : 0 ≤ r') (h : r' ≤ r) : Conv r hr →ₐ[ℂ] Conv r' hr' := Subalgebra.inclusion fun _ hp =>
   Summable.of_nonneg_of_le (fun _ => by positivity) (fun n => mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr' h n) (norm_nonneg _)) hp
 
 theorem exists_isUnit {r : ℝ} (hr : 0 < r) (p : Conv r hr.le) (h0 : coeff 0 p.1 ≠ 0) : ∃ (r' : ℝ) (hr' : 0 < r') (h : r' ≤ r),
@@ -38,7 +38,7 @@ theorem exists_isUnit {r : ℝ} (hr : 0 < r) (p : Conv r hr.le) (h0 : coeff 0 p.
       mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ht.le (min_le_right _ _) n) (norm_nonneg _)⟩
   refine IsUnit.of_mul_eq_one (a := _) q (sub_eq_zero.1 (eq_zero_of_frequently ht _ (Eventually.frequently ?_)))
   have h1 : ∀ᶠ κ in 𝓝 (0 : ℂ), (∑' n, coeff n p.1 * κ ^ n) ≠ 0 := hf.continuousAt.eventually_ne hf0
-  filter_upwards [nhdsWithin_le_nhds h1, nhdsWithin_le_nhds (EMetric.ball_mem_nhds (0 : ℂ) hQ.r_pos)] with κ h2 h3 hκ
+  filter_upwards [nhdsWithin_le_nhds h1, nhdsWithin_le_nhds (Metric.eball_mem_nhds (0 : ℂ) hQ.r_pos)] with κ h2 h3 hκ
   have h4 : ev ht.le hκ q = (∑' n, coeff n p.1 * κ ^ n)⁻¹ := ev_eq hκ q (by
     have h5 := hQ.hasSum h3
     rw [zero_add] at h5

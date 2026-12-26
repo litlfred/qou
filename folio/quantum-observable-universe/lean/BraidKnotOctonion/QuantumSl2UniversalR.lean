@@ -163,7 +163,6 @@ noncomputable def flipHat : Hat2 hsi →ₐ[R] Hat2 hsi :=
       Algebra.TensorProduct.comm R Y'.A X'.A (c.1 (Y', X'))
     rw [← c.2 _ _ _ _ ψ φ]
     induction c.1 (Y, X) with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul a b => simp
 
@@ -176,7 +175,6 @@ noncomputable def hatLeg12 : Hat2 hsi →ₐ[R] Hat3 hsi :=
       l12 (c.1 (X', Y'))
     rw [← c.2 _ _ _ _ φ ψ]
     induction c.1 (X, Y) with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul a b => simp [l12_tmul]
 
@@ -189,7 +187,6 @@ noncomputable def hatLeg13 : Hat2 hsi →ₐ[R] Hat3 hsi :=
       l13 (c.1 (X', Z'))
     rw [← c.2 _ _ _ _ φ χ]
     induction c.1 (X, Z) with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul a b => simp [l13_tmul]
 
@@ -202,7 +199,6 @@ noncomputable def hatLeg23 : Hat2 hsi →ₐ[R] Hat3 hsi :=
       l23 (c.1 (Y', Z'))
     rw [← c.2 _ _ _ _ ψ χ]
     induction c.1 (Y, Z) with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul a b => simp [l23_tmul]
 
@@ -227,11 +223,9 @@ noncomputable def comulRight : Hat2 hsi →ₐ[R] Hat3 hsi :=
             (Algebra.TensorProduct.map φ.f (Algebra.TensorProduct.map ψ.f χ.f) t) := by
       intro t
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, ha, hb]
       | tmul a t =>
         induction t with
-        | zero => simp
         | add b c hb hc => simp only [TensorProduct.tmul_add, map_add, hb, hc]
         | tmul b c => simp
     exact key _

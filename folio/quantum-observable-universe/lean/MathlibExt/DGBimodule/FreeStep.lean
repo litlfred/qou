@@ -156,7 +156,7 @@ theorem IsSummand.exists_generators [IsNoetherianRing S] (hS : IsGradedAlg 𝒮)
     rw [Finsupp.single_apply, Pi.single_apply]
     by_cases h : i = k
     · subst h; rw [if_pos rfl, if_pos rfl]; exact TensorProduct.lift.tmul (R := R) _ _
-    · rw [if_neg h, if_neg (Ne.symm h), map_zero]
+    · rw [if_neg h, if_neg (Ne.symm h)]; exact map_zero _
   have hεl : ∀ (a : S) z, ε (a • z) = a • ε z := fun a z =>
     LinearMap.congr_fun (frI_ext (f := ε ∘ₗ Algebra.lsmul R R _ a) (g := Algebra.lsmul R R _ a ∘ₗ ε) fun i x y => by
       change ε (a • x • y • bas R S T i) = a • ε (x • y • bas R S T i)

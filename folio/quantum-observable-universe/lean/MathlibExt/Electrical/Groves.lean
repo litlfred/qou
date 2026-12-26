@@ -1,5 +1,6 @@
 import MathlibExt.Electrical.AllMinors
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting
+import Mathlib.Combinatorics.SimpleGraph.Walks.Counting
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 
 /-!
 # Groves and their node partitions
@@ -98,7 +99,7 @@ theorem forest_isAcyclic (hf : Leads A f) : (forest A f).IsAcyclic := by
       rw [Function.iterate_succ_apply]
       simpa [MatrixTree.step, hxr, F, hx] using hn
   have hT := MatrixTree.isTree_graph (f := F) hstep
-  refine hT.IsAcyclic.anti ?_
+  refine hT.isAcyclic.anti ?_
   rw [← SimpleGraph.edgeSet_subset_edgeSet, edgeSet_forest hf, MatrixTree.edgeSet_graph hstep]
   rintro _ ⟨x, hx, rfl⟩
   exact ⟨⟨x, fun h => hx (h ▸ hr)⟩, by simp [F, hx]⟩
@@ -172,12 +173,12 @@ theorem exists_forest_eq {F : SimpleGraph V} (hF : F.IsAcyclic) {ρ : V → V}
   by_contra hn
   have hb := SimpleGraph.isAcyclic_iff_forall_adj_isBridge.1 hF hxy
   rw [SimpleGraph.isBridge_iff] at hb
-  refine hb.2 (SimpleGraph.Reachable.mono (G := forest A f) ?_ ?_)
+  refine hb (SimpleGraph.Reachable.mono (G := forest A f) ?_ ?_)
   · intro p q hpq
-    rw [SimpleGraph.sdiff_adj]
+    rw [SimpleGraph.deleteEdges_adj]
     refine ⟨hle hpq, fun h => hn ?_⟩
-    rw [SimpleGraph.fromEdgeSet_adj, Set.mem_singleton_iff] at h
-    rcases Sym2.eq_iff.1 h.1 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    rw [Set.mem_singleton_iff] at h
+    rcases Sym2.eq_iff.1 h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · exact hpq
     · exact hpq.symm
   · rw [forest_reachable_iff hf]

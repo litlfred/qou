@@ -95,8 +95,8 @@ theorem exists_iso [IsAlgClosed K] [DecidableEq K] [Module.Finite (KhatR K) M] [
   refine ⟨n, hn, t, c, hg, fun k => ?_⟩
   refine iso_of_family D hirr hq hn hg (hp n hn) (fun N => V (N + k)) (fun N m => ?_)
     (fun N => ?_) ⟨N0 - k, by simpa using hN0⟩
-  · simp only; rw [← hV]; congr 1; ring
-  · simp only
+  · (try simp only); rw [← hV]; congr 1; ring
+  · (try simp only)
     rw [hΦ, show N + k + t = N + t + k by ring]
     congr 3
     rw [mul_assoc, ← zpow_add, add_comm k]

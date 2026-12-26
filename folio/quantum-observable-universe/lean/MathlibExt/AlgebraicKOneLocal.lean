@@ -103,8 +103,8 @@ theorem mapUnits_elem {i j : ℕ} (h : i ≠ j) (c : R) :
 theorem mapUnits_mem_levelGL {N : ℕ} {g : (StableEnd R)ˣ} (hg : g ∈ levelGL R N) :
     mapUnits f g ∈ levelGL S N := by
   constructor
-  · simpa only [map_mul, map_sub, map_one, mapEnd_proj] using congrArg (mapEnd f) hg.1
-  · simpa only [map_mul, map_sub, map_one, mapEnd_proj] using congrArg (mapEnd f) hg.2
+  · simpa only [map_mul, map_sub, map_one, mapEnd_proj, mapUnits_val] using congrArg (mapEnd f) hg.1
+  · simpa only [map_mul, map_sub, map_one, mapEnd_proj, mapUnits_val] using congrArg (mapEnd f) hg.2
 
 theorem mapUnits_mem_stableGL {g : (StableEnd R)ˣ} (hg : g ∈ stableGL R) :
     mapUnits f g ∈ stableGL S := by
@@ -214,7 +214,9 @@ theorem diagUnit_mem_congruenceE (i : ℕ) {u : Rˣ} (hu : f u = 1) :
     (le_sup_right : _ ≤ congruenceE f) (Subgroup.subset_closure ⟨u, hu, rfl⟩)
   rcases eq_or_ne i 0 with rfl | h
   · exact h0
-  · simpa using mul_mem ((le_sup_left : _ ≤ congruenceE f) (diagUnit_mul_inv_mem h u)) h0
+  · have h1 := mul_mem ((le_sup_left : _ ≤ congruenceE f) (diagUnit_mul_inv_mem h u)) h0
+    simp only [inv_mul_cancel_right] at h1
+    exact h1
 
 /-- The factorisation of a `2 × 2` block matrix `1 + x` whose lower right block `1 + q x q` has the
 inverse `d`, in any ring. -/

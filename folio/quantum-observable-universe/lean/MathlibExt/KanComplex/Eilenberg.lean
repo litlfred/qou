@@ -35,10 +35,10 @@ theorem map_pt (x : X _⦋0⦌) {m n : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) : X.map f.
   rfl
 
 theorem app_pt (g : X ⟶ Y) (x : X _⦋0⦌) (n : ℕ) : g.app _ (pt x n) = pt (g.app _ x) n :=
-  congrFun (g.naturality _) x
+  ConcreteCategory.congr_hom (g.naturality _) x
 
 theorem app_δ (g : X ⟶ Y) {n : ℕ} (i : Fin (n + 2)) (z : X _⦋n + 1⦌) :
-    g.app _ (X.δ i z) = Y.δ i (g.app _ z) := congrFun (g.naturality _) z
+    g.app _ (X.δ i z) = Y.δ i (g.app _ z) := ConcreteCategory.congr_hom (g.naturality _) z
 
 namespace Sphere
 

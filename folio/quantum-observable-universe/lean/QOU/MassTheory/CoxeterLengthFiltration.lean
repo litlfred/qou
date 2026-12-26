@@ -28,18 +28,20 @@ variable (R : Type*) [CommRing R]
 
 /-- `F_k`: the elements of `R[W]` supported on group elements of length at most `k`. -/
 noncomputable def lengthFiltration (k : ℕ) : Submodule R (MonoidAlgebra R W) :=
-  Finsupp.supported R R {w | cs.length w ≤ k}
+  (Finsupp.supported R R {w | cs.length w ≤ k}).comap (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 variable {cs R}
 
 theorem mem_lengthFiltration {k : ℕ} {f : MonoidAlgebra R W} :
-    f ∈ lengthFiltration cs R k ↔ ∀ w ∈ f.support, cs.length w ≤ k := by
-  rw [lengthFiltration, Finsupp.mem_supported]
+    f ∈ lengthFiltration cs R k ↔ ∀ w ∈ f.coeff.support, cs.length w ≤ k := by
+  rw [lengthFiltration, Submodule.mem_comap]
+  change f.coeff ∈ _ ↔ _
+  rw [Finsupp.mem_supported]
   exact ⟨fun h w hw => h (Finset.mem_coe.mpr hw), fun h w hw => h w (Finset.mem_coe.mp hw)⟩
 
 theorem lengthFiltration_mono {j k : ℕ} (h : j ≤ k) :
     lengthFiltration cs R j ≤ lengthFiltration cs R k :=
-  Finsupp.supported_mono fun _ hw => le_trans hw h
+  Submodule.comap_mono (Finsupp.supported_mono fun _ hw => le_trans hw h)
 
 theorem single_mem_lengthFiltration (w : W) (r : R) :
     single w r ∈ lengthFiltration cs R (cs.length w) := by
@@ -55,17 +57,16 @@ theorem one_mem_lengthFiltration_zero : (1 : MonoidAlgebra R W) ∈ lengthFiltra
 theorem mul_mem_lengthFiltration {a b : ℕ} {f g : MonoidAlgebra R W}
     (hf : f ∈ lengthFiltration cs R a) (hg : g ∈ lengthFiltration cs R b) :
     f * g ∈ lengthFiltration cs R (a + b) := by
-  rw [mem_lengthFiltration] at hf hg
-  rw [MonoidAlgebra.mul_def]
-  refine Submodule.sum_mem _ fun u hu => Submodule.sum_mem _ fun v hv => ?_
-  exact lengthFiltration_mono
-    (le_trans (cs.length_mul_le u v) (add_le_add (hf u hu) (hg v hv)))
-    (single_mem_lengthFiltration (u * v) (f u * g v))
+  classical
+  rw [mem_lengthFiltration] at hf hg ⊢
+  intro w hw
+  obtain ⟨u, hu, v, hv, rfl⟩ := Finset.mem_mul.mp (MonoidAlgebra.support_coeff_mul_subset f g hw)
+  exact le_trans (cs.length_mul_le u v) (add_le_add (hf u hu) (hg v hv))
 
 /-- Exhaustive: every element lies in some `F_k`. -/
 theorem exists_mem_lengthFiltration (f : MonoidAlgebra R W) :
     ∃ k, f ∈ lengthFiltration cs R k := by
-  refine ⟨f.support.sup cs.length, ?_⟩
+  refine ⟨f.coeff.support.sup cs.length, ?_⟩
   rw [mem_lengthFiltration]
   intro w hw
   exact Finset.le_sup (f := cs.length) hw
@@ -77,14 +78,14 @@ theorem iSup_lengthFiltration : ⨆ k, lengthFiltration cs R k = ⊤ := by
 
 /-- `F_0` is the line spanned by the identity: only `w = 1` has length `0`. -/
 theorem mem_lengthFiltration_zero {f : MonoidAlgebra R W} :
-    f ∈ lengthFiltration cs R 0 ↔ ∀ w ∈ f.support, w = 1 := by
+    f ∈ lengthFiltration cs R 0 ↔ ∀ w ∈ f.coeff.support, w = 1 := by
   rw [mem_lengthFiltration]
   simp [cs.length_eq_zero_iff]
 
 variable (cs R) in
 /-- The length-`k` stratum: elements supported on group elements of length exactly `k`. -/
 noncomputable def lengthStratum (k : ℕ) : Submodule R (MonoidAlgebra R W) :=
-  Finsupp.supported R R {w | cs.length w = k}
+  (Finsupp.supported R R {w | cs.length w = k}).comap (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 /-- **The graded pieces are the length strata.** `F_(k+1) = F_k ⊕ S_(k+1)`: the
 filtration grows at step `k + 1` by exactly the span of the basis elements of
@@ -93,15 +94,18 @@ length `k + 1`, and the two summands meet only in `0`. This is the statement of
 at `q = 1`. -/
 theorem lengthFiltration_succ (k : ℕ) :
     lengthFiltration cs R (k + 1) = lengthFiltration cs R k ⊔ lengthStratum cs R (k + 1) := by
-  rw [lengthFiltration, lengthFiltration, lengthStratum, ← Finsupp.supported_union]
-  congr 1
+  simp only [lengthFiltration, lengthStratum, LinearEquiv.coe_toLinearMap,
+    Submodule.comap_equiv_eq_map_symm, ← Submodule.map_sup, ← Finsupp.supported_union]
+  congr 2
   ext w
   simp only [Set.mem_setOf_eq, Set.mem_union]
   omega
 
 theorem disjoint_lengthFiltration_stratum (k : ℕ) :
     Disjoint (lengthFiltration cs R k) (lengthStratum cs R (k + 1)) := by
-  rw [lengthFiltration, lengthStratum]
+  simp only [lengthFiltration, lengthStratum, LinearEquiv.coe_toLinearMap,
+    Submodule.comap_equiv_eq_map_symm]
+  refine Submodule.disjoint_map (LinearEquiv.injective _) ?_
   apply Finsupp.disjoint_supported_supported
   rw [Set.disjoint_left]
   intro w h1 h2
@@ -113,7 +117,9 @@ particular the filtration does not collapse above degree `0`, unlike the
 ideal-power reading. -/
 theorem single_mem_lengthStratum (w : W) (r : R) :
     single w r ∈ lengthStratum cs R (cs.length w) := by
-  rw [lengthStratum, Finsupp.mem_supported]
+  rw [lengthStratum, Submodule.mem_comap]
+  change Finsupp.single w r ∈ _
+  rw [Finsupp.mem_supported]
   intro v hv
   rw [Finset.mem_coe] at hv
   rw [Finset.mem_singleton.mp (Finsupp.support_single_subset hv)]
@@ -161,15 +167,15 @@ theorem reflIdem_depth (i : B) (ε : K) (hε : ε ≠ 0) (h2 : (2 : K) ≠ 0) :
       rwa [hs1] at this
   · intro h
     rw [mem_lengthFiltration] at h
-    have hcoef : (reflIdem (cs.simple i) ε : MonoidAlgebra K W) (cs.simple i) =
+    have hcoef : (reflIdem (cs.simple i) ε : MonoidAlgebra K W).coeff (cs.simple i) =
         (2 : K)⁻¹ * ε := by
       unfold reflIdem
       rw [MonoidAlgebra.one_def]
-      change ((2 : K)⁻¹ • (Finsupp.single (1 : W) (1 : K) + Finsupp.single (cs.simple i) ε))
-        (cs.simple i) = (2 : K)⁻¹ * ε
+      change ((2 : K)⁻¹ • (Finsupp.single (1 : W) (1 : K) + Finsupp.single (cs.simple i) ε) :
+        W →₀ K) (cs.simple i) = (2 : K)⁻¹ * ε
       rw [Finsupp.smul_apply, Finsupp.add_apply, Finsupp.single_eq_of_ne hne,
         Finsupp.single_eq_same, zero_add, smul_eq_mul]
-    have hmem : cs.simple i ∈ (reflIdem (cs.simple i) ε).support := by
+    have hmem : cs.simple i ∈ (reflIdem (cs.simple i) ε).coeff.support := by
       rw [Finsupp.mem_support_iff, hcoef]
       exact mul_ne_zero (inv_ne_zero h2) hε
     have := h _ hmem

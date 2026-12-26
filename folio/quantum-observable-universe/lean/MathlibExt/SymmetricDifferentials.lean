@@ -41,8 +41,8 @@ theorem exists_of_X_pow_mul {σ S : Type*} [DecidableEq σ] [CommRing S] {i j : 
     rw [monomial_one_dvd_iff_modMonomial_eq_zero]
     ext e
     by_cases he : Finsupp.single j n ≤ e
-    · rw [coeff_modMonomial_of_le _ he, coeff_zero]
-    · rw [coeff_modMonomial_of_not_le _ he, coeff_zero]
+    · rw [coeff_modMonomial_of_le _ he, MvPolynomial.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
+    · rw [coeff_modMonomial_of_not_le _ he, MvPolynomial.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
       have h1 := congrArg ((fun p => p.coeff (e + Finsupp.single i m))) h
       rw [X_pow_eq_monomial, X_pow_eq_monomial, mul_comm, coeff_mul_monomial, mul_one,
         coeff_monomial_mul', if_neg] at h1

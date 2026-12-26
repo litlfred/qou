@@ -158,8 +158,8 @@ theorem eq_of_value_iff : (∀ φ ψ : R[T;T⁻¹], (∀ n : ℕ, value (q ^ n) 
       obtain ⟨b, hb⟩ := h2
       have h3 : a * ((q : R) ^ (k * (2 * n)) - 1) = 0 := by rw [hb, ← mul_assoc, ha, zero_mul]
       linear_combination h3
-    have h2 := congrArg (fun p : R[T;T⁻¹] => p ((2 * n : ℕ) : ℤ)) h1
-    change a • (T ((2 * n : ℕ) : ℤ) : R[T;T⁻¹]) _ = a • (T 0 : R[T;T⁻¹]) _ at h2
+    have h2 := congrArg (fun p : R[T;T⁻¹] => p.coeff ((2 * n : ℕ) : ℤ)) h1
+    change a • (T ((2 * n : ℕ) : ℤ) : R[T;T⁻¹]).coeff _ = a • (T 0 : R[T;T⁻¹]).coeff _ at h2
     rwa [LaurentPolynomial.T_apply, LaurentPolynomial.T_apply, if_pos rfl, if_neg (by omega), smul_eq_mul, mul_one,
       smul_zero] at h2
   · intro hq φ ψ h

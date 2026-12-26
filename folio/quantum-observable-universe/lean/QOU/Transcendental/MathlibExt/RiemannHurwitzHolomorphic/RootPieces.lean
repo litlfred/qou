@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
+import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.RingTheory.RootsOfUnity.Complex
 
@@ -87,8 +87,8 @@ theorem pow_preimage_pieces {C : Set ℂ} (hC : Convex ℝ C) (hCo : IsOpen C) (
   have hfin : ({w : ℂ | w ^ e = 1}).Finite := by
     refine (Polynomial.nthRootsFinset e (1 : ℂ)).finite_toSet.subset fun w hw => ?_
     simpa [Polynomial.mem_nthRootsFinset (Nat.pos_of_ne_zero he)] using hw
-  refine ⟨κ, inferInstance, O, fun ζ => ?_, fun ζ ζ' h => ?_, fun ζ => ?_, ?_, fun h => absurd h h0,
-    fun _ => by simpa [κ] using Complex.card_rootsOfUnity e⟩
+  refine ⟨κ, Fintype.ofFinite _, O, fun ζ => ?_, fun ζ ζ' h => ?_, fun ζ => ?_, ?_, fun h => absurd h h0,
+    fun _ => by rw [Fintype.card_eq_nat_card]; exact Complex.card_rootsOfUnity e⟩
   · -- open, because the other values form a finite set
     have hcl : IsClosed ({w : ℂ | w ^ e = 1} \ {((ζ : ℂˣ) : ℂ)}) := (hfin.subset diff_subset).isClosed
     have := hq.isOpen_inter_preimage hDo hcl.isOpen_compl

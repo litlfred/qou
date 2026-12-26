@@ -147,13 +147,16 @@ theorem pow_three_swap {G : Type*} [Group G] (x y : G) (h : (y * x) ^ 3 = 1) :
 theorem s_mul_self (n : ℕ) (i : Fin n) : s n i * s n i = 1 := by
   simp [s, Equiv.swap_mul_self]
 
+theorem coxeterA_apply (n : ℕ) (i j : Fin n) : CoxeterMatrix.A n i j =
+    if i = j then 1 else (if (j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j then 3 else 2) := rfl
+
 /-- **The adjacent transpositions satisfy the type-`CoxeterMatrix.A` Coxeter relations.** -/
 theorem s_rel (n : ℕ) (i j : Fin n) : (s n i * s n j) ^ (CoxeterMatrix.A n i j) = 1 := by
   by_cases hij : i = j
   · subst hij
-    simp [CoxeterMatrix.A, s_mul_self]
+    simp [s_mul_self]
   · have hAd : CoxeterMatrix.A n i j = if (j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j then 3 else 2 := by
-      (try simp [CoxeterMatrix.A, hij])
+      rw [coxeterA_apply, if_neg hij]
     by_cases hadj : (j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j
     · rw [hAd, if_pos hadj]
       rcases hadj with h | h
@@ -212,7 +215,7 @@ the induction itself is not done — see the header. -/
     inclusion `Fin n ↪ Fin (n+1)` preserves them. -/
 theorem An_castSucc (n : ℕ) (i j : Fin n) :
     CoxeterMatrix.A (n + 1) i.castSucc j.castSucc = CoxeterMatrix.A n i j := by
-  (try simp only [CoxeterMatrix.A, Matrix.of_apply])
+  rw [coxeterA_apply, coxeterA_apply]
   by_cases h : i = j
   · subst h; simp
   · have h' : i.castSucc ≠ j.castSucc := by simpa [Fin.ext_iff] using h
@@ -255,7 +258,7 @@ theorem gen_mul_self (j : ℕ) : gen N j * gen N j = 1 := by
 
 theorem An_val (i j : Fin N) :
     CoxeterMatrix.A N i j = if (i:ℕ) = j then 1 else (if (j:ℕ) + 1 = i ∨ (i:ℕ) + 1 = j then 3 else 2) := by
-  (try simp only [CoxeterMatrix.A, Matrix.of_apply, Fin.ext_iff])
+  rw [coxeterA_apply]; simp only [Fin.ext_iff]
 
 /-- Two elements of order ≤ 2 whose product squares to 1 commute. -/
 theorem comm_of_sq_one {G : Type*} [Group G] {a b : G}

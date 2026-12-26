@@ -15,6 +15,6 @@ open MeasureTheory Set
 open scoped ENNReal
 
 @[simp] theorem vseg_height (a b t : ℝ) : (vseg a b t) 2 = heightProfile a b t := by
-  simp [vseg, EuclideanSpace.single_apply]
+  simp [vseg, PiLp.single_apply]
 
 end QOU.Archimedean

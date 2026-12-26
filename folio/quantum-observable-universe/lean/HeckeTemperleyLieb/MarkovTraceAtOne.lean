@@ -155,7 +155,7 @@ noncomputable def wt (n : ℕ) (π : Perm (Fin (n + 1))) : K := z ^ ((n + 1) - c
 
 /-- The linear functional `∑ x̂(π) z ^ ((n+1) − c(π))` on the group algebra. -/
 noncomputable def tf (n : ℕ) : MonoidAlgebra K (Perm (Fin (n + 1))) →ₗ[K] K :=
-  Finsupp.linearCombination K (wt z n)
+  (Finsupp.linearCombination K (wt z n)).comp (MonoidAlgebra.coeffLinearEquiv K).toLinearMap
 
 theorem tf_single (n : ℕ) (π : Perm (Fin (n + 1))) (r : K) :
     tf z n (MonoidAlgebra.single π r) = r * wt z n π := by
@@ -168,7 +168,7 @@ theorem tf_mul_comm (n : ℕ) (a b : MonoidAlgebra K (Perm (Fin (n + 1)))) :
   | zero => simp
   | add a a' ha ha' => rw [add_mul, mul_add, map_add, map_add, ha, ha']
   | single π r =>
-    induction b using Finsupp.induction_linear with
+    induction b using MonoidAlgebra.induction_linear with
     | zero => simp
     | add b b' hb hb' => rw [mul_add, add_mul, map_add, map_add, hb, hb']
     | single ρ s =>
@@ -188,7 +188,7 @@ theorem tf_mapDomain_ext (n : ℕ) (f : MonoidAlgebra K (Perm (Fin (n + 1)))) :
   | single π r =>
     change tf z (n + 1) (MonoidAlgebra.mapDomainAlgHom K K (extHom n) (MonoidAlgebra.single π r))
       = tf z n (MonoidAlgebra.single π r)
-    rw [MonoidAlgebra.mapDomainAlgHom_apply, Finsupp.mapDomain_single, tf_single, tf_single]
+    rw [MonoidAlgebra.mapDomainAlgHom_apply, MonoidAlgebra.mapDomain_single, tf_single, tf_single]
     congr 1
     simp only [wt, cycleCount_extHom]
     congr 1
@@ -200,7 +200,7 @@ theorem toPerm_heckeIncl (n : ℕ) :
   apply Hecke.hom_ext
   intro i
   simp only [AlgHom.comp_apply, heckeIncl_σ, toPerm_σ, MonoidAlgebra.mapDomainAlgHom_apply,
-    MonoidAlgebra.of_apply, Finsupp.mapDomain_single]
+    MonoidAlgebra.of_apply, MonoidAlgebra.mapDomain_single]
   rw [extHom_genPerm]
 
 theorem tf_mul_top (n : ℕ) (f : MonoidAlgebra K (Perm (Fin (n + 1)))) :
@@ -213,7 +213,7 @@ theorem tf_mul_top (n : ℕ) (f : MonoidAlgebra K (Perm (Fin (n + 1)))) :
   | single π r =>
     change tf z (n + 1) (MonoidAlgebra.mapDomainAlgHom K K (extHom n) (MonoidAlgebra.single π r)
         * MonoidAlgebra.of K _ (genPerm (Fin.last n))) = z * tf z n (MonoidAlgebra.single π r)
-    rw [MonoidAlgebra.mapDomainAlgHom_apply, Finsupp.mapDomain_single,
+    rw [MonoidAlgebra.mapDomainAlgHom_apply, MonoidAlgebra.mapDomain_single,
       MonoidAlgebra.of_apply, MonoidAlgebra.single_mul_single, mul_one, tf_single, tf_single]
     simp only [wt, cycleCount_extHom_mul_top]
     have hle : cycleCount π ≤ n + 1 := by

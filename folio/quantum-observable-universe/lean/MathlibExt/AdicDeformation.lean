@@ -280,7 +280,7 @@ theorem isUnit_of_sub_one_mem {x : A} (hx : x - 1 ∈ fil 𝔞 A 1) : IsUnit x :
   set t : A := 1 - x with ht
   have htm : t ∈ fil 𝔞 A 1 := by rw [ht, ← neg_sub]; exact neg_mem hx
   obtain ⟨z, hz⟩ := H.exists_lim (fun n => ∑ m ∈ Finset.range (n + 1), t ^ m) fun n => by
-    dsimp only
+    try dsimp only
     rw [Finset.sum_range_succ _ (n + 1), add_sub_cancel_left]
     (try exact fil_pow htm (n + 1))
   have e1 : x = 1 - t := by rw [ht, sub_sub_cancel]
