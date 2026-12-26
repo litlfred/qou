@@ -33,7 +33,7 @@ for par in (1, -1):
 PK_M = np.array([p[0] for p in INP["pair_list"]])
 PK_DB = np.array(INP["pk_db"])
 # Only particle numbers whose window lies inside the spectrum are meaningful; the scored domain is M >= 49 (A1).
-OK = PK_M >= 2 * dho._LN_MW
+OK = PK_M >= 2  # stage 21: windows wider than the spectrum are clipped inside pairing_corrections
 
 
 def row(args):
