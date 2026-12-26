@@ -31,8 +31,9 @@ def main():
         for k in bands:
             out["rows"][k] = {a: {"n": len(v), "mean_abs_pct": float(mp.fsum(abs(x) for x in v) / len(v)), "median_signed_pct": float(median(v))} for a, v in E[k].items()}
         p = out["rows"]
-        from decimal import Decimal
-        ref = {"QL-H": float(Decimal("2.5823316344700507")), "QL-L2": float(Decimal("2.086974985243188"))}
+        # The quartet-weight rows this test compares against, read from their witness (not retyped).
+        _qw = json.load(open(os.path.join(H, "quartet-weight-rows.witness.json")))["rows"]["all"]
+        ref = {"QL-H": _qw["H4"]["mean_abs_pct"], "QL-L2": _qw["L4"]["mean_abs_pct"]}
         out["pred1"] = (mp.mpf(1) / 2 - Delta) / (mp.mpf(1) / 2) < mp.mpf("0.001")
         out["pred2"] = {a: abs(p["all"][a]["mean_abs_pct"] - ref[a]) <= 1 and all(abs(p[k][a]["median_signed_pct"]) <= 3 for k in ("41-60", "61-100", "101-150", "151-300")) for a in ref}
         from qou_substrate.constants import q_at as _q_at_stamp
