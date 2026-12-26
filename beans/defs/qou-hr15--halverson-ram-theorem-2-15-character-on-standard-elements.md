@@ -2,7 +2,7 @@
 # qou-hr15
 $schema: bean/1.0.0
 title: 'Halverson–Ram Theorem 2.15: the character on the standard elements'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -18,3 +18,5 @@ Follow-up to qou-arko (issue 20122, PR 20192). Cited: `9511222v1#theorem:2.15`. 
 - [ ] The theorem compiles without `sorry` or new axioms.
 - [ ] The checks pass.
 - [ ] An agent other than the author reads the statement against the source and signs here.
+
+Claimed by "Prove cited information and knot results in Lean", 2026-12-26.

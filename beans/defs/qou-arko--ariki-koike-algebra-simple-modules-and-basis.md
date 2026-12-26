@@ -54,4 +54,4 @@ The statements of `EndBlockModules.lean` at 7901ed06d13faad3eb1658577ce0c8db7328
 Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
 
 ## Pull request (2026-12-26)
-The owner approved it on a card ("Open it, merge when checks pass"). PR 20192, head 1a7ae4e1a4210ccfbe99ccbcb7631644335541e1, which adds the missing import. At that head all 124 modules of the import closure compile from the committed files, the 519 theorems of the new and changed modules use the three standard axioms only, and the four merge checks pass. Handed to the merge steward.
+The owner approved it on a card ("Open it, merge when checks pass"). PR 20192, head 1a7ae4e1a4210ccfbe99ccbcb7631644335541e1, which adds the missing import. At that head all 124 modules of the import closure compile from the committed files, the 519 theorems of the new and changed modules use the three standard axioms only, and the four merge checks pass. Labelled ready-to-merge, with the approval in the description.
