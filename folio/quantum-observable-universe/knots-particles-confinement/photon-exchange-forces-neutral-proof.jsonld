@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-photon-exchange-forces-neutral",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:photon-exchange-forces-neutral",
+  "kind": "proof",
+  "title": "Proof that photon exchange forces neutrality",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-photon-exchange-forces-neutral"
+  ],
+  "leanRef": "qou:QOU.TwoPhotonExchange.concrete_neutral_photons_factor_borromean",
+  "text": "photon-exchange-forces-neutral-proof.md",
+  "provenance": "authored"
+}

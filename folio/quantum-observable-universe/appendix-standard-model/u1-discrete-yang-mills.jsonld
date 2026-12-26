@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-u1-discrete-yang-mills",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:u1-discrete-yang-mills",
+  "kind": "proposition",
+  "title": "The discrete abelian field strength satisfies the Bianchi identity, and the Yang–Mills functional is gauge invariant and nonnegative",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon"
+  ],
+  "tags": [
+    "gauge-theory",
+    "u1",
+    "yang-mills",
+    "cochains"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Sm36YangMillsU1.ymAction_gauge",
+  "text": "u1-discrete-yang-mills.md",
+  "provenance": "authored"
+}

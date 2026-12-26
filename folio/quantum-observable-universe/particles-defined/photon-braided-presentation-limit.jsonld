@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-photon-braided-presentation-limit",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-braided-presentation-limit",
+  "kind": "remark",
+  "title": "Two-photon relations as a braiding eigenspace: a scalar braiding cannot supply them",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-photon-stopping-depth"
+  ],
+  "tags": [
+    "photon",
+    "braided-algebra",
+    "two-photon",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.PhotonBraided.scalar_not_presentation",
+  "text": "photon-braided-presentation-limit.md",
+  "provenance": "authored"
+}

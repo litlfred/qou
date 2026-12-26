@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-em-exponent-cartan-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:em-exponent-cartan-form",
+  "kind": "proposition",
+  "title": "The electromagnetic exponent is the charge-line part of the Cartan factor, and equal block parameters give a = 3/4",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-em-coupling-fixed-point",
+    "papers/quantum-observable-universe/blocks/prop-joint-volume-form-charges"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-em-exponent-cartan-form"
+  ],
+  "tags": [
+    "electromagnetism",
+    "em-exponent",
+    "cartan-form",
+    "weinberg-angle",
+    "named-choice"
+  ],
+  "leanRef": "qou:QOU.StandardModel.EmExponentFromBraidParameters.four_a_eq_three_iff",
+  "text": "em-exponent-cartan-form.md",
+  "provenance": "authored"
+}

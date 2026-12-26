@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-photon-base-change",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-base-change",
+  "kind": "remark",
+  "title": "The photon is natural in the algebra and the ring, with universal colour weights",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon"
+  ],
+  "tags": [
+    "photon",
+    "base-change",
+    "universal-property"
+  ],
+  "leanRef": "qou:QOU.Photon.photon_baseChange",
+  "text": "photon-base-change.md",
+  "provenance": "authored"
+}

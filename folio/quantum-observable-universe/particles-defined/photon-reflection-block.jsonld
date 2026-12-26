@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-reflection-block",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-reflection-block",
+  "kind": "proposition",
+  "title": "A two-dimensional reflection block of H3 makes the vertex powers independent and forces the Borromean photon weights",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-photon-response-determines-q",
+    "papers/quantum-observable-universe/blocks/prop-two-photon-exponent-three"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-reflection-block"
+  ],
+  "tags": [
+    "photon",
+    "markov-trace",
+    "representation",
+    "borromean"
+  ],
+  "leanRef": "qou:QOU.PhotonAssertions.borromean_weights_forced_of_rep",
+  "text": "photon-reflection-block.md",
+  "provenance": "authored"
+}

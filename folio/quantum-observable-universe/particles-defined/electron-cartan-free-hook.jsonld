@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-electron-cartan-free-hook",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:electron-cartan-free-hook",
+  "kind": "proposition",
+  "title": "On the hook block the electron inverts the photon vertex, is trace-blind to it, and is the only particle word with that property",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-electron-higgs-conjugation",
+    "papers/quantum-observable-universe/blocks/prop-photon-cartan-split",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-photon-polarization"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-electron-cartan-free-hook"
+  ],
+  "cites": [
+    "references/kassel2008"
+  ],
+  "tags": [
+    "electron",
+    "photon",
+    "hecke-algebra",
+    "hook-block",
+    "trace"
+  ],
+  "leanRef": "qou:QOU.StandardModel.PhotonElectronDuality.IsBlock.cartan_free_iff",
+  "text": "electron-cartan-free-hook.md",
+  "provenance": "authored"
+}

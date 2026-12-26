@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-two-photon-exponent-three",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-photon-exponent-three",
+  "kind": "proposition",
+  "title": "Two neutral photons can multiply to a power of the vertex only at the cube",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-photon-pair-cubic",
+    "papers/quantum-observable-universe/blocks/prop-photon-vertex-minimal-neutral",
+    "papers/quantum-observable-universe/blocks/prop-photon-reflection-block"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-two-photon-exponent-three"
+  ],
+  "tags": [
+    "photon",
+    "two-photon",
+    "vertex-cube",
+    "borromean"
+  ],
+  "leanRef": "qou:QOU.TwoPhotonExponent.k3_iff",
+  "text": "two-photon-exponent-three.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-vertex-minimal-neutral",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-vertex-minimal-neutral",
+  "kind": "proposition",
+  "title": "The photon vertex is the shortest neutral word, and the two-photon factorisation of the vertex cube fixes the weights",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-photon-vertex-class",
+    "papers/quantum-observable-universe/blocks/prop-photon-pair-cubic",
+    "papers/quantum-observable-universe/blocks/prop-two-photon-exponent-three",
+    "papers/quantum-observable-universe/blocks/prop-borromean-photon-factorisations"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-vertex-minimal-neutral"
+  ],
+  "tags": [
+    "photon",
+    "u1-neutral",
+    "vertex",
+    "named-choice"
+  ],
+  "leanRef": "qou:QOU.PhotonSupportAndMinimalNeutral.neutral_two_letter",
+  "text": "photon-vertex-minimal-neutral.md",
+  "provenance": "authored"
+}
