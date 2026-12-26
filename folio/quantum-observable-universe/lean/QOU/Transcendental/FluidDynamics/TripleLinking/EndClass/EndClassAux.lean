@@ -36,7 +36,7 @@ lemma end_class_aux {D : (E3 → ℍ[ℝ]) → ℤ} (hD : IsDegree D) {i j : Fin
   have ej : ∀ t : ℝ, (Pi.single j (t + 1) : E3) = Pi.single j t + Pi.single j 1 := fun t => Pi.single_add _ _ _
   obtain ⟨v, cv, pv, hv⟩ := exists_frame_loop (g := g) (cf.comp (continuous_pi fun k => by
     rcases eq_or_ne k j with rfl | h
-    · simpa using continuous_id
+    · simpa using continuous_id'
     · simpa [h] using continuous_const : Continuous fun t : ℝ => (Pi.single j t : E3))) (fun t => uf _) fun t => by
     show f _ = f _; rw [ej, pf]
   have fg : ∀ x : E3, f (zeroAt i x) = g (x j) := fun x => by

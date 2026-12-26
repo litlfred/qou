@@ -18,6 +18,8 @@ Archimedean step: T3 `PlacesDecomposition.exists_add_eq`
 
 namespace MathlibExt.PlacesDecomposition
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open SmoothVectors EquivariantDecomposition CasimirDecomposition StarDecomposition LieCohomology
   PositiveTrace
 open MeasureTheory
