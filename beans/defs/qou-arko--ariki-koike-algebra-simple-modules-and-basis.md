@@ -36,3 +36,11 @@ Remarks, none of them an error in Lean:
 3. Theorem 2.15 is in the plan above but not in this commit.
 
 Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
+
+## Second reading of the restatement over commutative rings (2026-12-26, thread "Prove cited formal-group results in Lean"), signed
+Read at c15edd1fb5c2df560af14c7eed016a2a9a5ff891. It changes `EndBlockModules.lean`, `SimpleModules.lean` and `Basis.lean`; all three compile, no `sorry`, and the 497 theorems of `ArikiKoike` and `EndBlockModules` use the three standard axioms only. The rest of the reading above stands.
+- **Every commutative ring.** For A isomorphic to a finite product of `End_R(W i)` with `W i ≠ 0` free of finite rank: `W i ⊗ N` is simple when N is (`isSimpleModule_block`), i and N are determined by it (`block_eq_of_iso`, `iso_of_block_iso`), and every simple A-module is one of these (`exists_iso_block`). `isSimpleModule_tensor`, `tensor_iso`, `exists_iso_tensor` are this for the Ariki-Koike algebra under `Sep`. The R-module structure that `exists_iso_tensor` asks for on M is no restriction: it is the one through `algebraMap`.
+- **Theorem 2.4.** `V S s` still has the action (2.3) by definition (`smul_V` is `rfl`). `[IsSimpleModule R R]` for a commutative ring says exactly that R is a field, and Lean finds it for every `Field K`, so the statement is the paper's. It cannot be dropped in part 1: `I • V` is a submodule for each ideal I. `V_not_iso` needs only R ≠ 0.
+- **`sep_of_injective`** closes remark 1 above: `Sep` holds for parameters algebraically independent over ℤ in every ring whose nonzero elements are units, which includes ℂ(u, q).
+
+Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
