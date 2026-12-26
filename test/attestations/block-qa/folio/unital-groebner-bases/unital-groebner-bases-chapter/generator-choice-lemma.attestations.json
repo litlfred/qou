@@ -20,6 +20,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "8a34e17fb79f",
+          "ts": "ed3763533ca0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-gc",
+          "version": "v1"
+        },
+        "reviewed_tree": "338170d529b2cd769d235c57038a1e359d1053ab",
+        "evidence": "Statement matches UGB.UnitalGroebner.GeneratorChoice.generator_choice (Lean takes lambda' nonzero; the proof gives a unit multiple); proof note (d) follows the Lean",
+        "notes": "provedIn removed under owner ruling 2026-12-24"
       }
     ],
     "voice-statement-no-interpretation": [

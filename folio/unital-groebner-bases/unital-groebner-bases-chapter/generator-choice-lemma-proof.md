@@ -67,3 +67,21 @@ printed. With $S$ as defined above, collecting the terms in
 $u_{k_1} \cdot g_{\gamma_{k_1}} \cdot v_{k_1}$ gives
 $\lambda_{k_1} + \lambda_{k_2} c_{k_2}/c_{k_1}$; the argument that follows does
 not depend on this coefficient. **Settled 2026-11-29 (delegated by the author):** The coefficient is corrected to $\lambda_{k_1} + \lambda_{k_2} c_{k_2}/c_{k_1}$.
+(d) The minimal representation is not needed. Put $y := u \cdot h \cdot v$
+and $\alpha := \LM(y)$. Since $I$ is a two sided ideal, $y \in I$, and
+$y \ne 0$ because $\lambda\,\LT(y) = \LT(f) \ne 0$. Write
+$y = \sum_{k \in K} \lambda_k u_k \cdot g_{\gamma_k} \cdot v_k$ as in
+Equation 1, with $\LM(u_k \cdot g_{\gamma_k} \cdot v_k) \le \alpha$ for
+every $k$. Compare the coefficients of the basis element $\alpha$ on both
+sides. A term whose leading monomial is below $\alpha$ has coefficient $0$
+there, so
+$\sum_{k \in T} \lambda_k\,\LC(u_k \cdot g_{\gamma_k} \cdot v_k) = \LC(y) \ne 0$,
+with $T$ as above. Hence $T$ is not empty. For $k \in T$ the coefficient
+$c_k := \LC(u_k \cdot g_{\gamma_k} \cdot v_k)$ is a unit, because
+$\mathcal{G}$ is unital, and
+$$
+\LT(f) = \lambda\,\LC(y)\,\alpha = \lambda\,\LC(y)\,c_k^{-1}\,\LT(u_k \cdot g_{\gamma_k} \cdot v_k).
+$$
+So the divisor $g_{\gamma_k}$, with $u_k, v_k$ and the nonzero coefficient
+$\lambda\,\LC(y)\,c_k^{-1}$, does what $h$ did.
+
