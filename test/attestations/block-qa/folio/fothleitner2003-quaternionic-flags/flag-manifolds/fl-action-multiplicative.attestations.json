@@ -24,6 +24,22 @@
         "reviewed_at": "2026-12-22T22:46:44.316Z",
         "reviewed_sha": "9ca613379100683457e0e617b237a41b05b7e792",
         "notes": "Fresh review 2026-12-22 found the identity correct for all n and matching prop_5_4, and asked for the sentence on the descent part of Prop 5.1; it is added."
+      },
+      {
+        "field_hash": {
+          "md": "dd80c5c3f086",
+          "ts": "fc203f974f6e",
+          "lean": "4400694224fb",
+          "lean_statement": "19d345beb288"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reader-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "9a398bbbdb025f0cd4d86b3c8efefee0467adbef",
+        "evidence": "prop_5_4_sp proves for every n that there is exactly one aleph with aleph(o·h) = p_* kappa(h) and that aleph(y·g) = (beta_g)_* aleph(y) + (beta_y)_* kappa(g), with actual derivatives (mfderiv): Definition 5.2 for the right action of erratum E5.1. Narrative and Lean use the same three facts (dAct_comp_dOrb, dOrb_comp_dL, kappaField_mul); multiplicativity is not assumed. The statement is read with errata E5.1 (right action) and E5.4 (aleph is a 4-vector field, not quatrisson for n >= 3); the theorem is pointwise."
       }
     ]
   }
