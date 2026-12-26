@@ -63,7 +63,9 @@ theorem seminormalParam_node_form (q : K) (hq : q ≠ 0) (xa xb : K) (hxb : xb �
 `(q − q⁻¹)·Q/(Q − 1) = q`. -/
 theorem seminormalParam_one' (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 - 1 ≠ 0) :
     (q - q⁻¹) * q ^ 2 / (q ^ 2 - 1) = q := by
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*(q^2*(q ^ 2 - 1)⁻¹ - 1)) * (mul_inv_cancel₀ hq)
+      + (q^2*q⁻¹) * (mul_inv_cancel₀ hq2)
 
 /-! ## The content-to-β dictionary
 

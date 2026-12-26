@@ -8,7 +8,7 @@
  "files": {
   "BraidKnotOctonion/AJFigureEightAnnihilation.lean": {
    "field-class": 1,
-   "field-tactic": 7
+   "field-tactic": 5
   },
   "BraidKnotOctonion/AJTrefoil.lean": {
    "field-class": 2
@@ -44,7 +44,7 @@
   },
   "BraidKnotOctonion/BorromeanLevelTrace.lean": {
    "field-class": 1,
-   "field-tactic": 3
+   "field-tactic": 2
   },
   "BraidKnotOctonion/BraidGroupNStrand.lean": {
    "field-class": 1
@@ -70,8 +70,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/CoCasimirMarkovDescentForcesZD.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/CoCasimirTau0NotDescend.lean": {
    "field-class": 1
@@ -155,7 +154,7 @@
   },
   "BraidKnotOctonion/HydrogenCaptureWeightSpace.lean": {
    "field-class": 1,
-   "field-tactic": 6
+   "field-tactic": 5
   },
   "BraidKnotOctonion/IdentityBWedderburn.lean": {
    "field-class": 1
@@ -215,7 +214,7 @@
   },
   "BraidKnotOctonion/Model/GLnCrossCheck.lean": {
    "field-class": 1,
-   "field-tactic": 2
+   "field-tactic": 1
   },
   "BraidKnotOctonion/MolienBalancedForm.lean": {
    "field-class": 1,
@@ -244,9 +243,6 @@
   "BraidKnotOctonion/OcneanuTraceFaithful.lean": {
    "field-class": 1
   },
-  "BraidKnotOctonion/PLBarycentric.lean": {
-   "field-tactic": 2
-  },
   "BraidKnotOctonion/PLConeMap.lean": {
    "field-class": 4
   },
@@ -254,7 +250,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/PLSlice.lean": {
-   "field-tactic": 4
+   "field-tactic": 3
   },
   "BraidKnotOctonion/PieceASpechtCharacter.lean": {
    "field-class": 1
@@ -317,7 +313,7 @@
    "field-class": 3
   },
   "BraidKnotOctonion/SYTHookGNW.lean": {
-   "field-tactic": 2
+   "field-tactic": 1
   },
   "BraidKnotOctonion/SchurPrincipalBetaForm.lean": {
    "field-class": 1,
@@ -341,7 +337,7 @@
   },
   "BraidKnotOctonion/SeminormalNodeForm.lean": {
    "field-class": 1,
-   "field-tactic": 2
+   "field-tactic": 1
   },
   "BraidKnotOctonion/SeminormalRange.lean": {
    "field-class": 3
@@ -406,7 +402,7 @@
   },
   "BraidKnotOctonion/UnitModulusEigenvalue.lean": {
    "field-class": 1,
-   "field-tactic": 5
+   "field-tactic": 4
   },
   "BraidKnotOctonion/WLambdaMTCLocalizationObligation.lean": {
    "field-class": 2
@@ -415,8 +411,7 @@
    "field-class": 3
   },
   "BraidKnotOctonion/WenzlMarkovLevelR.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/WenzlMarkovTraceInstance.lean": {
    "field-class": 1
