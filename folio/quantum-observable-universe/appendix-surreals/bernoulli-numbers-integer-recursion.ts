@@ -3,11 +3,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bernoulli-numbers-integer-recursion",
   title: "An integer recursion for the Bernoulli numbers",
-  lean: { ref: "qou:QOU.QBeta.ToddDilogExpansion.dyadicToddInt_eq_dyadicCayleyKummer_bernoulli'" },
+  lean: { ref: "qou:QOU.QBeta.ToddDilogExpansion.dyadicToddInt_eq_dyadicCayleyKummer" },
   proofs: ["prf:bernoulli-numbers-integer-recursion"],
   uses: ["thm:divided-power-generating-functions"],
   tags: ["bernoulli-numbers", "todd-series", "integrality"],
   authorNotes: [
-    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-v1a8, Todd cluster). Lean, sorry-free: `ToddDilogExpansion.dyadicToddInt_eq_dyadicCayleyKummer_bernoulli'`, with `dyadicToddInt_succ` (recursion), `dyadicToddDiff_mul_one_add_exp_neg_two` (generating function), `dyadicCayleyKummer_bernoulli'_mem_int` and `bernoulli'_eq_dyadicToddInt_div`. In the same file `bernoulli'_isToddSeq` proves for all n that the numbers B'_n solve the Todd recursion of item 4 of thm:divided-power-generating-functions. The relation with the tangent numbers is a remark and is not in Lean." },
+    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-v1a8, Todd cluster). Lean, sorry-free: `ToddDilogExpansion.dyadicToddInt_eq_dyadicCayleyKummer`, with `dyadicToddInt_succ` (recursion), `dyadicToddDiff_mul_one_add_exp_neg_two` (generating function), `dyadicCayleyKummer_bernoulli'_mem_int` and `bernoulli'_eq_dyadicToddInt_div`. In the same file `bernoulli'_isToddSeq` proves for all n that the numbers B'_n solve the Todd recursion of item 4 of thm:divided-power-generating-functions. The relation with the tangent numbers is a remark and is not in Lean." },
   ],
 });

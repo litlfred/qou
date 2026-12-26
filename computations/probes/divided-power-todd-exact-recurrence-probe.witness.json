@@ -20,7 +20,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "mismatch count",
-      "source": "ToddDilogExpansion.dyadicToddInt_eq_dyadicCayleyKummer_bernoulli' & bernoulli'_isToddSeq through n = 60"
+      "source": "ToddDilogExpansion.dyadicToddInt_eq_dyadicCayleyKummer & bernoulli'_isToddSeq through n = 60"
     },
     {
       "name": "todd_dp_at_proton_q0_sub_1e60_rel_err",
