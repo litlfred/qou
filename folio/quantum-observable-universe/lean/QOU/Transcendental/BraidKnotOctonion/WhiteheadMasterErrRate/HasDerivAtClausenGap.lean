@@ -25,7 +25,8 @@ theorem hasDerivAt_clausenGap {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
   have h3 : HasDerivAt (fun x : ℝ => x * Real.log x) (Real.log θ + 1) θ := by
     have := (hasDerivAt_id θ).mul (Real.hasDerivAt_log h0.ne')
     simp only [id, one_mul] at this
-    convert this using 1; field_simp
+    convert this using 1
+    all_goals first | (funext x; rfl) | field_simp
   have h4 := QOU.Knot.hasDerivAt_clausen h0 h2
   have := (h1.sub h3).sub h4
   unfold clausenGap

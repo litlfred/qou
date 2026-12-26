@@ -30,7 +30,10 @@ lemma norm_nrmQ_sub_le {q u : ℍ[ℝ]} (h : q ≠ 0) (hu : ‖u‖ = 1) : ‖nr
     rw [e, norm_smul, Real.norm_eq_abs]
     nth_rw 2 [← abs_of_nonneg (norm_nonneg q)]
     rw [← abs_mul, sub_mul, inv_mul_cancel₀ h0, one_mul]
-  have h2 : |1 - ‖q‖| ≤ ‖q - u‖ := by rw [← hu, norm_sub_rev]; exact abs_norm_sub_norm_le u q
+  have h2 : |1 - ‖q‖| ≤ ‖q - u‖ := by
+    have h := abs_norm_sub_norm_le u q
+    rw [hu] at h
+    rwa [norm_sub_rev]
   calc _ = ‖(nrmQ q - q) + (q - u)‖ := by congr 1; abel
     _ ≤ _ := norm_add_le _ _
     _ ≤ _ := by rw [h1]; linarith

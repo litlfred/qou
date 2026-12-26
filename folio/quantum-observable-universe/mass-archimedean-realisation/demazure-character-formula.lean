@@ -25,11 +25,11 @@ theorem demazure_character {n : ℕ} (w : Perm (Fin (n + 1))) :
       (Nontrivial R → ∀ ν : Fin (n + 1) →₀ ℕ,
         Module.Free R ↥(demazureModule R ks w ⊓ weightPart R ks ν) ∧
         (Module.finrank R ↥(demazureModule R ks w ⊓ weightPart R ks ν) : ℤ) =
-          coeff ν (demPerm w (ks.map fun k => colMon (col 1 k)).prod))) ∧
+          (demPerm w (ks.map fun k => colMon (col 1 k)).prod).coeff ν)) ∧
     (∀ (R : Type u) [CommRing R] [Nontrivial R] (μ : YoungDiagram), μ.colLen 0 ≤ n + 1 →
       ∀ ν : Fin (n + 1) →₀ ℕ,
         (Module.finrank R ↥(demazureModule R (cols μ) w ⊓ weightPart R (cols μ) ν) : ℤ) =
-          coeff ν (demChar w μ)) ∧
+          (demChar w μ).coeff ν) ∧
     ∀ (R : Type u) [CommRing R] [IsDomain R] [Infinite R] (ks : List ℕ)
       (f : (Shape n ks → R) →ₗ[R] R), (∀ v ∈ demazureModule R ks w, f v = 0) ↔
         ∀ b, Upper b → f (fun T => seqMinor T.1 (point b w)) = 0 := by

@@ -33,7 +33,7 @@ open QOU.BraidKnot QOU.LinkCarrier
 open QOU.MathlibExt.Braid (BraidGroup)
 
 /-- The number of components of a link class. -/
-def LinkClass.card : LinkClass → ℕ :=
+noncomputable def LinkClass.card : LinkClass → ℕ :=
   Quotient.lift (fun L => L.k) fun _ _ h => DeltaEquiv.card_eq h
 
 @[simp] theorem LinkClass.card_mk (L : PolygonalLink ℝ (Fin 3 → ℝ)) :

@@ -35,7 +35,7 @@ lemma hasFDerivAt_moll [CompleteSpace F] {f : E3 → F} (h : IsPer f) (hf : Cont
   have hφ : Continuous ((bmp n).normed volume : E3 → ℝ) := (bmp n).continuous_normed
   rw [moll_eq, show moll f n = fun x => ∫ t, (bmp n).normed volume t • f (x - t) from funext (moll_eq f n)]
   refine hasFDerivAt_integral_of_dominated_of_fderiv_le (𝕜 := ℝ) (F := fun y t => (bmp n).normed volume t • f (y - t))
-    (F' := fun y t => (bmp n).normed volume t • fderiv ℝ f (y - t)) (bound := fun t => (bmp n).normed volume t * C) one_pos
+    (F' := fun y t => (bmp n).normed volume t • fderiv ℝ f (y - t)) (bound := fun t => (bmp n).normed volume t * C) (Metric.ball_mem_nhds x one_pos)
     (Eventually.of_forall fun y => (hφ.smul (hf.continuous.comp (continuous_const.sub continuous_id))).aestronglyMeasurable) ?_
     (hφ.smul (hc'.comp (continuous_const.sub continuous_id))).aestronglyMeasurable (Eventually.of_forall fun t y _ => ?_)
     ((bmp n).integrable_normed.mul_const C) (Eventually.of_forall fun t y _ => ?_)

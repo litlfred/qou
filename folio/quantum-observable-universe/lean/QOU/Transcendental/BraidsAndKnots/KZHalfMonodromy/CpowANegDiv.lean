@@ -18,11 +18,14 @@ variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
 
 theorem cpowA_neg_div (A : R) {z : ℂ} (hz : 0 < z.im) :
     cpowA A (-z / (1 - z)) =
-      cpowA (-A) (1 - z) * (cpowA A z * NormedSpace.exp ℂ ((-(Real.pi * Complex.I)) • A)) := by
+      cpowA (-A) (1 - z) * (cpowA A z * NormedSpace.exp ((-(Real.pi * Complex.I)) • A)) := by
   have hc : ∀ a b : ℂ, Commute (a • A) (b • A) := fun a b =>
     ((Commute.refl A).smul_left a).smul_right b
   unfold cpowA
-  rw [← NormedSpace.exp_add_of_commute (hc _ _), ← NormedSpace.exp_add_of_commute]
+  have hb : ∀ x : R, x ∈ Metric.eball (0 : R) (NormedSpace.expSeries ℂ R).radius := fun x => by
+    rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _
+  rw [← NormedSpace.exp_add_of_commute_of_mem_ball (𝕂 := ℂ) (hc _ _) (hb _) (hb _),
+    ← NormedSpace.exp_add_of_commute_of_mem_ball (𝕂 := ℂ) _ (hb _) (hb _)]
   · rw [log_neg_div hz]; congr 1
     simp only [smul_neg, sub_smul, neg_smul]; abel
   · rw [smul_neg, ← neg_smul]; exact (hc _ _).add_right (hc _ _)

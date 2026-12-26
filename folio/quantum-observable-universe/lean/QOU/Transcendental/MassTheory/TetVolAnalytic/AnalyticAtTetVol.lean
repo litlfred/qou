@@ -23,19 +23,19 @@ theorem analyticAt_tetVol {p : ℝ × ℝ} (hp : p ∈ tetSimplex) :
     have hf : AnalyticAt ℝ (fun r : ℝ × ℝ => r.1) p := analyticAt_fst
     have := AnalyticAt.comp (g := Lob) (f := fun r : ℝ × ℝ => r.1) (x := p)
       (analyticAt_Lob (tetSimplex_fst_mem_Ioo hp).1 (tetSimplex_fst_mem_Ioo hp).2) hf
-    simpa [Function.comp] using this
+    exact this
   have h2 : AnalyticAt ℝ (fun r : ℝ × ℝ => Lob r.2) p := by
     have hf : AnalyticAt ℝ (fun r : ℝ × ℝ => r.2) p := analyticAt_snd
     have := AnalyticAt.comp (g := Lob) (f := fun r : ℝ × ℝ => r.2) (x := p)
       (analyticAt_Lob (tetSimplex_snd_mem_Ioo hp).1 (tetSimplex_snd_mem_Ioo hp).2) hf
-    simpa [Function.comp] using this
+    exact this
   have h3 : AnalyticAt ℝ (fun r : ℝ × ℝ => Lob (Real.pi - r.1 - r.2)) p := by
     have hf : AnalyticAt ℝ (fun r : ℝ × ℝ => Real.pi - r.1 - r.2) p :=
       (analyticAt_const.sub analyticAt_fst).sub analyticAt_snd
     have := AnalyticAt.comp (g := Lob)
       (f := fun r : ℝ × ℝ => Real.pi - r.1 - r.2) (x := p)
       (analyticAt_Lob (tetSimplex_third_mem_Ioo hp).1 (tetSimplex_third_mem_Ioo hp).2) hf
-    simpa [Function.comp] using this
-  simpa [tetVol] using (h1.add h2).add h3
+    exact this
+  exact (h1.add h2).add h3
 
 end QOU.Archimedean

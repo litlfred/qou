@@ -23,7 +23,7 @@ theorem fderiv_Ωy_fst {p : ℝ × ℝ} (hp : p ∈ Δ) :
     have := ((hasDerivAt_const p.1 ((p.2)⁻¹ • t.t13)).add this).add
       (hasDerivAt_const p.1 ((p.2 - 1)⁻¹ • t.t34))
     convert this using 1
-    simp [div_eq_mul_inv]
+    all_goals first | (funext y; rfl) | simp [div_eq_mul_inv]
   exact h1'.unique h2
 
 end Smooth

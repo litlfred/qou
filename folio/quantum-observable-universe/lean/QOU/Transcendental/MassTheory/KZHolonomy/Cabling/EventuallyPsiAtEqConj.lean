@@ -74,7 +74,7 @@ theorem eventually_psiAt_eq_conj (hΩ : General.FourT Ω) (hP : General.Equivari
       rwa [nhdsWithin_eq_nhds.2 (Ioi_mem_nhds he)] at h1
     have d1 := hasDerivAt_psiAt_cfg hΩ hP κ h2 μ.perm
     have d0 : HasDerivAt (fun e : ℝ => Y e) (deriv Y e) e := by
-      simpa using HasDerivAt.scomp e h3.differentiableAt.hasDerivAt
+      simpa [Function.comp_def] using HasDerivAt.scomp e h3.differentiableAt.hasDerivAt
         (Complex.ofRealCLM.hasDerivAt (x := e))
     have d2 := d0.mul
       (hasDerivAt_psiAt_cfg hΩ hP κ h2 (1 : Equiv.Perm (Fin N)))

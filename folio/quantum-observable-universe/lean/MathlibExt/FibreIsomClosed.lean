@@ -60,7 +60,7 @@ theorem exists_extend_point {R : Type*} [CommRing R] (hR : IsField R) (hr : HasR
   let I := Ideal.span {a | a ∈ D ∧ p a = 0}
   let π : L →ₐ[R] L ⧸ I := Ideal.Quotient.mkₐ R I
   let A := Algebra.adjoin R (π '' T)
-  haveI : Nontrivial (L ⧸ I) := Ideal.Quotient.nontrivial fun h => hI ((Ideal.eq_top_iff_one _).1 h)
+  haveI : Nontrivial (L ⧸ I) := Ideal.Quotient.nontrivial_iff.2 fun h => hI ((Ideal.eq_top_iff_one _).1 h)
   haveI : Algebra.FiniteType R A :=
     (Subalgebra.fg_iff_finiteType _).1 (Subalgebra.fg_def.2 ⟨_, hT.image _, rfl⟩)
   obtain ⟨g⟩ := exists_point hR hr (A := A)
