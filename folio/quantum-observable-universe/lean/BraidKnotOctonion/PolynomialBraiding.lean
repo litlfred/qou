@@ -514,7 +514,7 @@ theorem cable_top (hq : q = s ^ 2) (j : Fin m) (α : Fin (m + 1) → Fin D) (r t
   refine (cable_word hθ ((k + 1) * j) k (fun i => if i < t then lt n n else Fin.last (n + 1))
     (fun i => if i < r then lt n 0 else Fin.last (n + 1)) k (blockCrossing_lt j) (fun i' _ i _ => ?_) _ (fun c hc => ?_)).trans
     (congrArg _ ?_)
-  · dsimp only
+  · (try dsimp only)
     split_ifs
     · exact Or.inr (Or.inr (by rw [Fin.le_def]; simp [lt]))
     all_goals simp
@@ -558,7 +558,7 @@ theorem cable_E (j : Fin m) (α : Fin (m + 1) → Fin D) {p : ℕ} (hp : p + 1 <
       (grp (fun _ => (1 : R)) 0 (k + 1) : Module.End R _) ∘ₗ symW (s ^ 2) (si ^ 2) mon := by rw [grp_one]; rfl
   have hZ := congrArg₂ (· + ·) (pt_tmul (isSplit_one (m + 1)) (isSplit_blockSites m k) (fun _ => symW (s ^ 2) (si ^ 2) mon) hd1 hd2 e1 e2)
     (pt_tmul (isSplit_one (m + 1)) (isSplit_blockSites m k) (fun _ => symW (s ^ 2) (si ^ 2) mon) hd1 hd2 e0 e1)
-  dsimp only at hZ
+  (try dsimp only at hZ)
   rw [← LinearMap.comp_add, ← LinearMap.add_comp, ← map_add, ← map_add] at hZ
   refine step mon j α hd1 hd2 _ hZ ?_ ?_ hx
   · rw [pairHom_skew]
@@ -584,7 +584,7 @@ theorem cable_F (j : Fin m) (α : Fin (m + 1) → Fin D) {p : ℕ} (hp : p + 1 <
       (grp (fun _ => (1 : R)) 0 (k + 1) : Module.End R _) ∘ₗ symW (s ^ 2) (si ^ 2) mon := by rw [grp_one]; rfl
   have hZ := congrArg₂ (· + ·) (pt_tmul (isSplit_one (m + 1)) (isSplit_blockSites m k) (fun _ => symW (s ^ 2) (si ^ 2) mon) hd1 hd2 e1 e0)
     (pt_tmul (isSplit_one (m + 1)) (isSplit_blockSites m k) (fun _ => symW (s ^ 2) (si ^ 2) mon) hd1 hd2 e2 e1)
-  dsimp only at hZ
+  (try dsimp only at hZ)
   rw [← LinearMap.comp_add, ← LinearMap.add_comp, ← map_add, ← map_add] at hZ
   refine step mon j α hd1 hd2 _ hZ ?_ ?_ hx
   · rw [pairHom_skew]
