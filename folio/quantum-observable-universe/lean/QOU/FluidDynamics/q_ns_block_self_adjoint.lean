@@ -223,7 +223,15 @@ theorem fieldMinus_fieldPlus_zeta_pow_betaDelta_pow (r n : ℕ) :
     have hr := jk_inv_mul_pow q r
     have hk := jk_inv_mul_pow q k
     simp only [Units.val_inv_eq_inv_val] at hr hk
-    match_scalars <;> simp only [← hr, ← hk] <;> field_simp <;> ring
+    have e : (q : K) * (q : K)⁻¹ = 1 := mul_inv_cancel₀ hq0
+    have e2 : ((q : K) * q) ^ (2 * r + 1) = ((q : K) * q) ^ r * ((q : K) * q) ^ r * ((q : K) * q) := by
+      ring
+    have e1 : ((q : K) * q) ^ (r + 1) = ((q : K) * q) ^ r * ((q : K) * q) := pow_succ _ _
+    match_scalars <;> simp only [← hr, ← hk]
+    · simp only [e2, e1]
+      linear_combination (-(jk ((q : K)⁻¹ * (q : K)⁻¹) (k + 1))*(jk ((q : K)⁻¹ * (q : K)⁻¹) (r + 1))*(((q : K) * q) ^ r)^2*((q : K))) * e
+    · simp only [e2, e1]
+      linear_combination (-(jk ((q : K)⁻¹ * (q : K)⁻¹) (k + 2))*(jk ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K)⁻¹ * (q : K)⁻¹)) (r + 1))*(((q : K) * q) ^ r)^2*(((q : K))^2 + ((q : K))*((q : K)⁻¹) + 1)) * e
 
 theorem fieldMinus_fieldPlus_ev_betaDelta_pow (r : ℕ) (P : K[X]) :
     fieldMinus q (fieldPlus q (ev q P * (β q * δ q) ^ (r + 1))) =
