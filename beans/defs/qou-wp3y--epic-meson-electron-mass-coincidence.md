@@ -2,14 +2,14 @@
 # qou-wp3y
 $schema: bean/1.0.0
 title: 'EPIC: Meson/electron mass coincidence'
-status: in-progress
+status: completed
 type: epic
 priority: high
 tags:
     - sm-8fold-open
     - stability
 created_at: 2026-12-04T15:55:00Z
-updated_at: 2026-12-22T09:31:10Z
+updated_at: 2026-12-26T22:20:00Z
 parent: qou-0uga
 ---
 
@@ -27,3 +27,4 @@ Rules: no empirical values in formal proofs; no fitting; literature first; axiom
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-0uga.
+- 2026-12-26 (hub, closing): settled as a named conditional on Carl's tap (card cmsg_01CLiYvjTLE97k3bqmy2GDQMFUQ4MnkcrctYE8qYCXJewS). #11362 (N30, ColourSingletChannelRule) and #15663 (V⊗V* label) are on main: meson/e, W/μ and Z/τ are all separated. No open work is left in this epic. Closed as completed.

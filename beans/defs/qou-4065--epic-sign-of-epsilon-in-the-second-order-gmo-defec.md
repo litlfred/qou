@@ -2,14 +2,14 @@
 # qou-4065
 $schema: bean/1.0.0
 title: 'EPIC: Sign of epsilon in the second-order GMO defect'
-status: in-progress
+status: completed
 type: epic
 priority: high
 tags:
     - sm-8fold-open
     - stability
 created_at: 2026-12-04T15:55:00Z
-updated_at: 2026-12-22T09:31:10Z
+updated_at: 2026-12-26T22:20:00Z
 parent: qou-0uga
 ---
 
@@ -34,3 +34,4 @@ Rules: no empirical values in formal proofs; no fitting; literature first; axiom
   (3) The ladder is q ↔ q⁻¹ symmetric, so this sign does not use the deck bit (sign bit left as registered).
   (4) The size depends on the step: ratio Δ²/Δ¹ at r = 0 is d − 2 (unit step) vs h² (two-step), unequal for every q > 1. Main proves both laws and no content block adopts either, so the size of ε is a free input until the step is fixed. No measured value used. Literature: in chiral perturbation theory the GMO violation beyond leading order also needs low-energy constants (Gasser–Leutwyler, Nucl. Phys. B250 (1985) 465).
   Note: the BARYON Murphy-operator defect (MurphyOctetQDeformedGmo) is first order in δ with a (q² − 1)² factor, not of ε-form; its sign is the deck bit (see PR #19403).
+- 2026-12-26 (hub, closing): the sign is on main (#11307, #19403; rung-law sign derived per S1). The size is now its own conditional row: #19845 (nonet reduction: x² = 2q⁻²/(q²+1) from the pivotal cup–cap; GMO values have sum 2δ−3A(2+x²) and product −4δ(2δ−3A(1−x²))) and #20037 (owner tap card cmsg_01CLiYvjTLE97k3bqmy2GDQMQE5rKaKCzYVkS6LAaj1PuL: χ_YM as named premise WittenVenezianoSingletPremise). Remaining size work is moved to bean qou-esz1. Closed as completed.
