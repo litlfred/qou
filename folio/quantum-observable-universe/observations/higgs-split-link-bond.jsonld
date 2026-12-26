@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-higgs-split-link-bond",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:higgs-split-link-bond",
+  "kind": "remark",
+  "title": "The free strand of the split Higgs-lead word carries one forced Brunnian bond",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-higgs-knot-candidate-tests"
+  ],
+  "cites": [
+    "references/barnatan1995",
+    "references/birman1974"
+  ],
+  "tags": [
+    "higgs",
+    "split-link",
+    "brunnian",
+    "braid-word"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsSplitLinkBond.fig8Split_mutual",
+  "text": "higgs-split-link-bond.md",
+  "provenance": "authored"
+}

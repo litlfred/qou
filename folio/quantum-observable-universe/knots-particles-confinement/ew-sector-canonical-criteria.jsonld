@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ew-sector-canonical-criteria",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ew-sector-canonical-criteria",
+  "kind": "proposition",
+  "title": "Canonical tests of the electroweak sector assignment: traces are blind to slot position, and only Riemann–Hurwitz singles out the top carrier",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet",
+    "papers/quantum-observable-universe/blocks/prop-ew-carrier-bar-parts"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ew-sector-canonical-criteria"
+  ],
+  "tags": [
+    "electroweak",
+    "named-choice",
+    "n12",
+    "riemann-hurwitz",
+    "braid-group"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ElectroweakSectorCanonicalCriteriaN12.trace_slot_symmetric_13",
+  "text": "ew-sector-canonical-criteria.md",
+  "provenance": "authored"
+}

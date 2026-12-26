@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ew-vev-hypotheses-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ew-vev-hypotheses-decomposition",
+  "kind": "proposition",
+  "title": "The electroweak vev fixed point splits into named inputs, and no single zero-mode rule serves both couplings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ident-electroweak-vev-fixed-point",
+    "papers/quantum-observable-universe/blocks/prop-ew-vev-custodial-closure"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ew-vev-hypotheses-decomposition"
+  ],
+  "tags": [
+    "electroweak",
+    "higgs-vev",
+    "fixed-point",
+    "zero-mode",
+    "bring-surface"
+  ],
+  "leanRef": "qou:QOU.StandardModel.EwVevDecomposition.ewVevHypothesesP_imp_class",
+  "text": "ew-vev-hypotheses-decomposition.md",
+  "provenance": "authored"
+}

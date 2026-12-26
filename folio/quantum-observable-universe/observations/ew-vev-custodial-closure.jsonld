@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ew-vev-custodial-closure",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ew-vev-custodial-closure",
+  "kind": "proposition",
+  "title": "The custodial bidoublet closure gives the vev loop sign minus one and a unique fixed point",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ident-electroweak-vev-fixed-point",
+    "papers/quantum-observable-universe/blocks/prop-vev-doublet-loop-closures"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ew-vev-custodial-closure"
+  ],
+  "cites": [
+    "references/sikivie-susskind-voloshin-zakharov1980",
+    "references/pati-salam1974",
+    "references/furey-hughes2022"
+  ],
+  "tags": [
+    "electroweak",
+    "higgs-vev",
+    "custodial-symmetry",
+    "loop-sign"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ElectroweakVevCustodialClosure.custodial_em_dichotomy",
+  "text": "ew-vev-custodial-closure.md",
+  "provenance": "authored"
+}
