@@ -781,6 +781,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "shcherbak1988" },
   { id: "podles1995" },
   { id: "kirillov-ostrik2002" },
+  { id: "fuchs-schellekens-schweigert1996" },
+  { id: "blichfeldt1917" },
   { id: "yang2015icosahedron" },
   { id: "caradot2018" },
 
@@ -3016,6 +3018,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kawarabayashi-suzuki1966" },
   { id: "riazuddin-fayyazuddin1966" },
   { id: "golterman-peris2000" },
+  { id: "chodos-jaffe-johnson-thorn-weisskopf1974" },
+  { id: "degrand-jaffe-johnson-kiskis1975" },
+  { id: "bernotas-simonis2012" },
   { id: "kaplan-manohar1986" },
   { id: "dashen1969" },
 
@@ -3860,6 +3865,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "foster1924" },
   // ── Classical piecewise-linear knot theory (Reidemeister 1932; 2026-12-01) ──
   { id: "reidemeister1932" },
+  { id: "alexander1924" },
   // ── Quantum Teichmüller & tetrahedral edge q-Weyl algebras (2026-12-01) ──
   { id: "kashaev1998" },
   { id: "chekhov-fock1999" },
@@ -4816,6 +4822,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "abbott2018-gw170817" },
   { id: "sneden2008-rprocess" },
   { id: "kimura2003" },
+  { id: "schur1911" },
+  { id: "atlas1985" },
+  { id: "ree1958" },
   { id: "atiyah1971" },
   { id: "johnson1980" },
 ];

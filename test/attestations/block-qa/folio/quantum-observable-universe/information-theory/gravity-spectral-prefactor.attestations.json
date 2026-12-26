@@ -291,6 +291,22 @@
         "severity": "major",
         "evidence": "Re-review after the block was made conditional on conj:binding-scale-catalan (now in uses[]). The conditional clause 'α = m_e·8G ⇒ G_q = G' matches QOU.Observations.tailSpectralRatio_eq_of_borromean (hypothesis h : α = m_e·8·c), but the block's linked Lean ref is gravity_spectral_prefactor, which is still the unfolding α = m_e·8·(α/(8m_e)) of its own definition. Neither theorem encodes 8G = Vol(𝓑₃) or the limiting-ratio formula for G_q. The uses[] half of the previous finding is resolved; the tautology half stands (pre-existing).",
         "notes": "Title still reads 'Catalan's G as the universal-residue prefactor' unconditionally (minor)."
+      },
+      {
+        "field_hash": {
+          "md": "eb53ac990bcf",
+          "ts": "d412403545ec",
+          "lean": "70343dc77bba",
+          "lean_statement": "5392e07a6770"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R18-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "fafa21b73001d84a48c3ac9dc25ceb55b6ddc5b6",
+        "evidence": "gravity-spectral-prefactor.md: link to the retired conj replaced by an explicit definition of alpha as the constant in m^{>=4}=alpha*sum Phi_k; new paragraph 'The tail identity this presupposes' accurately states prop:plancherel-term-7-rescaling (alpha forced to 1/W, fails on one-signed arguments, n>=5) and invents no replacement; alpha = m_e*8G unchanged. Lean gravity-spectral-prefactor.lean unchanged: alpha is a free structure field, gravity_spectral_prefactor is the unfolding G_q=alpha/(8 m_e), consistent with the caveat. .ts caveat authorNote honest, uses[] updated. Conjecture block, Lean not a proof of the conditional (stated as such)."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -12,10 +12,10 @@ $$
 1. *$(1 \otimes P)\,\rho_{\mathfrak p}(x) = \rho_{\mathfrak n}(x)\,(1 \otimes P)$.*
 2. *For every colour matrix $M \in \mathrm{Mat}_m(R)$,*
    $\operatorname{tr}\bigl((M \otimes 1)\,\rho_{\mathfrak n}(x)\bigr) = \operatorname{tr}\bigl((M \otimes 1)\,\rho_{\mathfrak p}(x)\bigr)$.
-3. *With the flavour weights $K_{\mathfrak p} = q$ on $W_{\mathfrak p}$ and $K_{\mathfrak n} = q^{-1}$ on $W_{\mathfrak n}$, any colour weight $K_c$, and $\tau_{\bullet}(x) = \operatorname{tr}\bigl((K_c \otimes K_{\bullet})\,\rho_{\bullet}(x)\bigr)$,*
+3. *With the flavour weights $K_{\mathfrak p} = q^{-1}$ on $W_{\mathfrak p}$ and $K_{\mathfrak n} = q$ on $W_{\mathfrak n}$, any colour weight $K_c$, and $\tau_{\bullet}(x) = \operatorname{tr}\bigl((K_c \otimes K_{\bullet})\,\rho_{\bullet}(x)\bigr)$,*
 
 $$
-  q^2\,\tau_{\mathfrak n}(x) = \tau_{\mathfrak p}(x).
+  \tau_{\mathfrak n}(x) = q^2\,\tau_{\mathfrak p}(x).
 $$
 
 So the colour factor, the colour braiding and the colour insertion enter the two nucleons through one common factor. The neutron and the proton differ only by the flavour weight $q^{\pm 1}$, exactly as they do without colour. This covers the colour singlets and any other colour subspace, since $m$ and the $C_i$ are arbitrary.
