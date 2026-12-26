@@ -39,6 +39,7 @@ out either.
 -- Ref: [boyd-vandenberghe-2004] §5.5.2
 -/
 import CompactQuantumMetrics.SDPRankEquality
+import Mathlib.Data.Real.StarOrdered
 
 set_option autoImplicit false
 
@@ -52,26 +53,13 @@ open Matrix QOU.MathlibExt.SDP QOU.MathlibExt.SDPRealUniqueness
 `StarOrderedRing ℝ` instance, so these are proved by hand. -/
 
 /-- The identity matrix is positive-definite over `ℝ`. -/
-theorem posdef_one (n : ℕ) : (1 : Matrix (Fin n) (Fin n) ℝ).PosDef := by
-  constructor
-  · simp [Matrix.IsHermitian]
-  · intro x hx
-    have ⟨i, hi⟩ : ∃ i, x i ≠ 0 := by
-      by_contra h; push_neg at h; exact hx (funext h)
-    simp only [Matrix.one_mulVec, dotProduct, Pi.star_apply, star_trivial]
-    exact Finset.sum_pos' (fun j _ => mul_self_nonneg _)
-      ⟨i, Finset.mem_univ i, mul_self_pos.mpr hi⟩
+theorem posdef_one (n : ℕ) : (1 : Matrix (Fin n) (Fin n) ℝ).PosDef :=
+  Matrix.PosDef.one
 
 /-- A real diagonal matrix with non-negative entries is PSD. -/
 theorem psd_diag {n : ℕ} (w : Fin n → ℝ) (hw : ∀ i, 0 ≤ w i) :
-    (Matrix.diagonal w).PosSemidef := by
-  constructor
-  · exact Matrix.isHermitian_diagonal_iff.mpr (fun i => star_trivial _)
-  · intro x
-    simp only [dotProduct, Matrix.mulVec_diagonal, Pi.star_apply, star_trivial]
-    refine Finset.sum_nonneg fun i _ => ?_
-    have h : x i * (w i * x i) = w i * (x i * x i) := by ring
-    rw [h]; exact mul_nonneg (hw i) (mul_self_nonneg _)
+    (Matrix.diagonal w).PosSemidef :=
+  Matrix.posSemidef_diagonal_iff.mpr hw
 
 /-- The zero matrix is PSD over `ℝ`. -/
 theorem psd_zero (n : ℕ) : (0 : Matrix (Fin n) (Fin n) ℝ).PosSemidef := by

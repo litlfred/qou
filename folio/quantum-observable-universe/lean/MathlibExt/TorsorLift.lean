@@ -107,9 +107,9 @@ def twistedSectionMap {T : C} (x : TwistedSection e T) : TwistedSection g T wher
 
 /-- The morphism of glued torsors induced by `π`. -/
 def twistedMapOf : twistedPresheaf e ⟶ twistedPresheaf g where
-  app T x := twistedSectionMap π hπ he x
+  app T := TypeCat.ofHom fun x => twistedSectionMap π hπ he x
   naturality T T' f := by
-    funext x
+    ext x
     refine TwistedSection.ext ?_; funext i V h a
     rfl
 
