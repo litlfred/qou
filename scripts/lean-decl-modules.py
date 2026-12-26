@@ -36,7 +36,7 @@ PACKAGES = ["quantum-observable-universe", "unital-groebner-bases", "leitner2005
 DECL = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe|nonrec)\s+)*"
     r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque|axiom|example)\s+"
-    r"(?:\([^)]*\)\s*)?([^\s:({\[]+)"
+    r"(?:\([^)]*\)\s*)?([^\s:({\[]+?)(?=\.\{|[\s:({\[]|$)"
 )
 NS = re.compile(r"^\s*namespace\s+(\S+)")
 SEC = re.compile(r"^\s*(?:noncomputable\s+)?section\b(?:\s+(\S+))?")
