@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ew-carrier-vacuum-multiplicity-two",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ew-carrier-vacuum-multiplicity-two",
+  "kind": "proposition",
+  "title": "The carrier object V1 ⊗ V3 ⊗ V5 ⊗ V7 has a two-dimensional space of vacuum morphisms",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ew-carrier-vacuum-multiplicity-two"
+  ],
+  "tags": [
+    "electroweak",
+    "temperley-lieb",
+    "jones-wenzl",
+    "vacuum-channel"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ElectroweakVacuumHom.carrier_vacuum_bijective",
+  "text": "ew-carrier-vacuum-multiplicity-two.md",
+  "provenance": "authored"
+}

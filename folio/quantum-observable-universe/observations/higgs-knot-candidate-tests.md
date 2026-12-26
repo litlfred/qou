@@ -1,0 +1,9 @@
+*Read three-strand braid words with the linking sum $\operatorname{linkSum} = 2\,\mathrm{lk}$ and the antiparticle map that reverses every crossing.*
+
+1. *(Self-conjugacy.) If a word and its antiparticle have the same linking sum, the linking sum is $0$. The words $\sigma_0^8\sigma_1$ for $T(2,8)$ and $\sigma_0^6\sigma_1$ for $T(2,6)$ fail this; $(\sigma_0\sigma_1^{-1})^2$ for $4_1$ passes.*
+2. *(Components.) The closures of the $T(2,8)$ and $T(2,6)$ words have two components and the $4_1$ word has one. So neither $T(2,8)$ nor $4_1$ is both two-component and of linking sum $0$.*
+3. *(Literal $S_5$ equivariance.) Every element of $S_5$ has order dividing $60$, so none has order $8$, the order of the monodromy of the Milnor fibre of $z^2 + w^8$. The figure-eight monodromy $\begin{pmatrix}2&1\\1&1\end{pmatrix}$ on $H_1$ of the fibre has infinite order.*
+
+The Higgs boson is neutral and its own antiparticle, so its word should pass part 1; it is a boson, and [the knot–link statistics rule](#prop:fermion-boson-knot-link) reads bosons as two-component. Part 2 shows that no candidate on the table passes both: $T(2,8)$ of [the Higgs conjecture](#conj:higgs-t28) is a boson but not self-conjugate, $4_1$ passes the self-conjugacy test (it is amphichiral [@rolfsen]) but reads as a fermion. A word passing both needs two components and $\mathrm{lk} = 0$, a necessary condition for a third candidate, not a proposal. Part 3 tests the premise that a carrier's monodromy extends to an automorphism of Bring's surface, $\operatorname{Aut}(\Sigma_4) = S_5$: read literally it excludes both readings [@milnor1968; @rolfsen], so it cannot tell them apart; either the $S_5$ reading is not literal for bosons or it does not apply to them.
+
+> **Scope.** The physics premises are qualitative (self-conjugate, boson). Both readings stay open. No measured value.

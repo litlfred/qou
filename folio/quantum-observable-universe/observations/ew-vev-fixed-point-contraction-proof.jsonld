@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-ew-vev-fixed-point-contraction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ew-vev-fixed-point-contraction",
+  "kind": "proof",
+  "title": "Proof that the electroweak vev fixed point is a contraction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ew-vev-fixed-point-contraction"
+  ],
+  "leanRef": "qou:QOU.StandardModel.VevResolventContraction.F_lipschitz",
+  "text": "ew-vev-fixed-point-contraction-proof.md",
+  "provenance": "authored"
+}

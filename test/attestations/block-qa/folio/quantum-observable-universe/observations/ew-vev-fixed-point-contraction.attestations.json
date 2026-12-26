@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/ew-vev-fixed-point-contraction",
+    "path": "folio/quantum-observable-universe/observations/ew-vev-fixed-point-contraction"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bbe718770df7",
+          "ts": "6234ed8ee118"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b98740cea08f58e007bd72a0e97ac9c38b9370d4",
+        "evidence": "Independent review agent compared statement and proof narrative with the cited Lean theorems (2026-12-26, cluster C); all defects fixed; refs checked with #check."
+      }
+    ]
+  }
+}

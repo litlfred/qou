@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-higgs-knot-candidate-tests",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:higgs-knot-candidate-tests",
+  "kind": "proposition",
+  "title": "Two structural tests of the Higgs knot readings point in opposite directions, and the literal S5 test excludes both",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-higgs-t28",
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-higgs-knot-candidate-tests"
+  ],
+  "cites": [
+    "references/rolfsen",
+    "references/milnor1968",
+    "references/birman1974"
+  ],
+  "tags": [
+    "higgs",
+    "knot",
+    "self-conjugacy",
+    "figure-eight",
+    "torus-link",
+    "bring-surface"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsSelfConjugacyTest.no_torus_or_fig8_passes_both",
+  "text": "higgs-knot-candidate-tests.md",
+  "provenance": "authored"
+}

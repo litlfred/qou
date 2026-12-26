@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-higgs-vacuum-count-unbounded",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:higgs-vacuum-count-unbounded",
+  "kind": "remark",
+  "title": "The bidoublet vacuum does not fix the number of Higgs objects",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-higgs-bidoublet-vacuum"
+  ],
+  "tags": [
+    "higgs",
+    "vacuum",
+    "exact-pairing",
+    "rigid-category"
+  ],
+  "leanRef": "qou:QOU.StandardModel.VertexGraphHiggsCount.family_vacua_ne_zero",
+  "text": "higgs-vacuum-count-unbounded.md",
+  "provenance": "authored"
+}
