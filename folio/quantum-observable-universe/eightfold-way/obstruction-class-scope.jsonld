@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-obstruction-class-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:obstruction-class-scope",
+  "kind": "remark",
+  "title": "What the obstruction argument leaves to computation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-obstruction-class-forces-complex-type"
+  ],
+  "tags": [
+    "eightfold-way",
+    "obstruction",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.Eightfold.ObstructionH2.Z2_eq_cocycles₂",
+  "text": "obstruction-class-scope.md",
+  "provenance": "authored"
+}
