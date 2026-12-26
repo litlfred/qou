@@ -24,14 +24,6 @@ namespace BostConnes
 open Per
 open scoped ComplexOrder ComplexConjugate
 
-theorem exists_coprime_factors {b c : ℕ} (hb : 0 < b) (hc : 0 < c) :
-    ∃ g b' c' : ℕ, 0 < g ∧ 0 < b' ∧ 0 < c' ∧ b = g * b' ∧ c = g * c' ∧ Nat.Coprime b' c' := by
-  obtain ⟨b', c', h, h1, h2⟩ := Nat.exists_coprime b c
-  refine ⟨Nat.gcd b c, b', c', Nat.gcd_pos_of_pos_left _ hb, ?_, ?_, by rw [mul_comm]; exact h1,
-    by rw [mul_comm]; exact h2, h⟩
-  · exact Nat.pos_of_ne_zero (by rintro rfl; omega)
-  · exact Nat.pos_of_ne_zero (by rintro rfl; omega)
-
 /-- Pairs of coprime positive integers. -/
 abbrev RedPair : Type := {p : ℕ × ℕ // 0 < p.1 ∧ 0 < p.2 ∧ Nat.Coprime p.1 p.2}
 

@@ -15,7 +15,7 @@ downstream consumers, and cross-prime coherence are recorded in
 the per-cell $\mathrm{Frob}_p$ data appears in
 [the accompanying example](#ex:qou-motivic-galois-instance-per-cell).
 
-**Why this is stated as a conjecture.** The formula above
+**Conjectural status.** The formula above
 specifies $\mathrm{Frob}_p$ in $\mathbb{Z}[\zeta_{2p}]$, one prime at a
 time. What [Motivic Galois character $\chi^{\mathrm{mot}}_A$ of the Frobenius--Hopf aether](#def:motivic-galois-character)
 asks for is a single $\mathrm{frobenius\_at} \colon \mathrm{Primes} \to

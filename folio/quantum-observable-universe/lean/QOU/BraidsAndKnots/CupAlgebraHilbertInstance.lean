@@ -1,6 +1,6 @@
 import QOU.BraidsAndKnots.CupOneRelationBasis
 import QOU.BraidsAndKnots.CupNormalWordEnum
-import QOU.GrobnerShirshov.HomogeneousGrading
+import MathlibExt.GrobnerShirshov.HomogeneousGrading
 
 /-!
 # The Hilbert identity of the cup algebra: an instance of `CupHilbert` at every rank
@@ -14,7 +14,7 @@ the rule's relation is `E_ab⁻¹` times the cup).
 * One rule with `a ≠ b` has no self-overlap, so the words with no factor `a b` are a basis of the
   quotient (`CupOneRelationBasis.normalFormBasis_one`, the corpus diamond lemma).
 * The rule is homogeneous of degree two, so the words of length `d` with no factor `a b` are a
-  basis of the degree-`d` piece (`HomogeneousGrading.exists_degPart_basis`).
+  basis of the degree-`d` piece, whose rank `degRank` they count (`HomogeneousGrading.degRank_eq_card`).
 * Those words number `cnt d` (`CupNormalWordEnum.card_normalWords`), and `cnt` satisfies the
   recursion of `1/(1 − n t + t²)` (`CupNormalWordCount.cnt_cupHilbert`).
 
@@ -27,7 +27,7 @@ term, which is a condition on the order of the generators, not on `n`.
 namespace QOU.BraidsAndKnots.CupAlgebraHilbertInstance
 
 open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Quadratic
-  QOU.GrobnerShirshov.HomogeneousGrading QOU.BraidsAndKnots.VacuumRingCupHilbert
+  MathlibExt.GrobnerShirshov.HomogeneousGrading QOU.BraidsAndKnots.VacuumRingCupHilbert
   QOU.BraidsAndKnots.CupNormalWordEnum Finset
 
 variable {n : ℕ} {k : Type*} [CommRing k] (ord : AdmissibleOrder (Fin n))
@@ -138,12 +138,11 @@ theorem normalFormMonomial_iff (m : Monomial (Fin n)) :
 variable [DecidableEq k]
 
 /-- **The degree-`d` piece of the cup algebra has rank `cnt d`.** -/
-theorem finrank_degPart (hab : a ≠ b) (d : ℕ) :
-    (Module.finrank k (degPart (cupData ord E a b u hlead).sys d) : ℤ) =
-      CupNormalWordCount.cnt a b d := by
-  obtain ⟨B⟩ := exists_degPart_basis (homogeneous ord E a b u hlead)
-    (CupOneRelationBasis.normalFormBasis_one (cupData ord E a b u hlead) hab rfl) d
-  rw [Module.finrank_eq_nat_card_basis B, ← card_normalWords a b d]
+theorem degRank_cupData (hab : a ≠ b) (d : ℕ) :
+    (degRank (cupData ord E a b u hlead).sys d : ℤ) = CupNormalWordCount.cnt a b d := by
+  rw [degRank_eq_card (homogeneous ord E a b u hlead)
+    (CupOneRelationBasis.normalFormBasis_one (cupData ord E a b u hlead) hab rfl) d,
+    ← card_normalWords a b d]
   norm_cast
   rw [← Nat.card_eq_finsetCard]
   refine Nat.card_congr
@@ -157,12 +156,9 @@ theorem finrank_degPart (hab : a ≠ b) (d : ℕ) :
 /-- **The Koszulity hypothesis holds**: the graded ranks of the cup algebra satisfy the
 recursion of `1/(1 − n t + t²)`. -/
 theorem cupHilbert (hab : a ≠ b) :
-    CupHilbert (n : ℤ)
-      (fun d => (Module.finrank k (degPart (cupData ord E a b u hlead).sys d) : ℤ)) := by
-  have h : (fun d => (Module.finrank k (degPart (cupData ord E a b u hlead).sys d) : ℤ)) =
-      CupNormalWordCount.cnt a b :=
-    funext (finrank_degPart ord E a b u hlead hab)
-  rw [h]
+    CupHilbert (n : ℤ) (fun d => (degRank (cupData ord E a b u hlead).sys d : ℤ)) := by
+  rw [show (fun d => (degRank (cupData ord E a b u hlead).sys d : ℤ)) = CupNormalWordCount.cnt a b
+    from funext (degRank_cupData ord E a b u hlead hab)]
   exact CupNormalWordCount.cnt_cupHilbert a b hab
 
 end QOU.BraidsAndKnots.CupAlgebraHilbertInstance
