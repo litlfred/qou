@@ -746,3 +746,47 @@ reference sums therefore do not cancel, and the mismatch grows with the window. 
 uniform ladder. Möller–Nix eq. (24) instead integrates the Strutinsky-smoothed density over the window for both G and
 the smooth reference. Whether that version has a window limit is the next preregistered question. The ±10 window stays
 in production; nothing here is adopted.
+
+## Stage 22: a density-following reference (outcome P)
+
+Preregistered in `PREREGISTRATION_dn2m_stage22_ln_smooth_reference.md` (commit 303fde6f3c, before any number). The
+reference levels are the quantiles e_j of the smoothed doublet-counting function, Ñ(e_j) = j + ½. Ñ uses the same
+Gaussian and width as g̃. G is renormalised on them by 1/G = ½ Σ_j 1/√((e_j − λ̃)² + Δ̄²). On a flat spectrum this is
+exactly the uniform ladder (checked: |e_j − ε_j| < 4e-14 on a 400-level ladder, δP ≈ 1e-13). The switch is
+DN2M_LN_REF=quantile. LN at its fixed point, stage-21 clipping. Witnesses `dn2m-stage20-ln-fp[-mwXX]-q.witness.json`.
+
+Medians (%):
+
+| arm | observable | mw 10 | mw 16 | mw 24 | mw 32 | mw 40 | mw 48 | mw 98 |
+|---|---|---|---|---|---|---|---|---|
+| production | B 2548 | 0.557 | 0.558 | 0.558 | 0.559 | 0.558 | 0.558 | 0.558 |
+| production | Q_α 1051 | 17.933 | 18.031 | 18.179 | 18.292 | 18.337 | 18.323 | 18.289 |
+| production | Q_α A < 150 | 31.684 | 30.753 | 30.675 | 30.754 | 30.796 | 30.821 | 30.854 |
+| production | Q_β 1009 two-mass | 11.953 | 11.987 | 11.972 | 11.976 | 11.991 | 12.003 | 11.981 |
+| production | Q_β, 452 domain | 13.882 | 14.262 | 14.352 | 14.329 | 14.304 | 14.292 | 14.293 |
+| c1bP | B 2548 | 0.571 | 0.576 | 0.578 | 0.579 | 0.579 | 0.580 | 0.581 |
+| c1bP | Q_α 1051 | 19.900 | 19.793 | 19.760 | 19.656 | 19.618 | 19.569 | 19.600 |
+| c1bP | Q_α A < 150 | 26.535 | 26.821 | 25.950 | 25.666 | 25.966 | 25.905 | 25.556 |
+| c1bP | Q_β 1009 two-mass | 11.520 | 11.482 | 11.328 | 11.320 | 11.347 | 11.319 | 11.222 |
+| c1bP | Q_β, 452 domain | 13.163 | 13.048 | 12.512 | 12.581 | 12.618 | 12.324 | 12.353 |
+
+Median change of c1bP's δP between successive windows (M ≥ 48, Δ̄ units), against stage 21's uniform ladder:
+
+| step | stage 21 (uniform) | stage 22 (quantile) | 95th pct (22) | max (22) |
+|---|---|---|---|---|
+| 10 → 16 | 0.039 | 0.045 | 0.241 | 0.728 |
+| 16 → 24 | 0.037 | 0.019 | 0.079 | 0.310 |
+| 24 → 32 | 0.034 | 0.012 | 0.058 | 0.193 |
+| 32 → 40 | 0.035 | 0.009 | 0.039 | 0.087 |
+| 40 → 48 | 0.040 | 0.006 | 0.016 | 0.076 |
+| 48 → 98 | 0.154 | 0.016 | 0.061 | 0.107 |
+
+**Reading: outcome (P), partial.** For every step from mw 16 on, the δP change is at most half of stage 21's at the
+same step. It is a quarter to a tenth from 24 on, and the 48 → 98 jump falls from 0.154 to 0.016 Δ̄. The first step
+(10 → 16) does not shrink. So the density-variation diagnosis is supported: a reference that follows the smoothed
+density removes most of the drift. (L) is not met. The 48 → 98 median δP change is 0.016 Δ̄ (> 0.01), and medians
+still move by more than 0.01 points between 40, 48 and 98 (c1bP Q_β domain 12.62, 12.32, 12.35; production Q_α
+18.34, 18.32, 18.29). Production's Q_α median rises from 17.93 to 18.34 % over mw 10–40, about as much as in stage 21,
+before levelling. Nothing is adopted. The ±10 window stays the named constant in production. The quantile reference
+also changes c1bP at mw 10 (B 0.559 → 0.571 %, Q_β domain 13.48 → 13.16 %). These are reported only: by the
+preregistration, the miss against data plays no part in choosing between the references.

@@ -354,6 +354,29 @@ _LN_TOL_DEN = 1e-65
 _LN_FP = os.environ.get("DN2M_LN_FP", "") == "1"
 _LN_FP_TOL = 1e-12
 _LN_FP_CAP = 20000
+# Stage 22 (PREREGISTRATION_dn2m_stage22_ln_smooth_reference.md): DN2M_LN_REF=quantile replaces the uniform ladder by
+# the quantiles of the smoothed doublet-counting function (same Gaussian and width as g_tilde) and renormalises G on it.
+_LN_REF_Q = os.environ.get("DN2M_LN_REF", "") == "quantile"
+
+
+def ln_quantile_levels(eps_all: np.ndarray, j_max: int, width: float) -> np.ndarray:
+    """e_j with N(e_j) = j + 1/2, N(e) = sum_k (1 + erf((e - eps_k)/width))/2, for j = 0..j_max-1."""
+    tgt = np.arange(j_max) + 0.5
+    lo = np.full(j_max, float(eps_all.min()) - 40.0 * width)
+    hi = np.full(j_max, float(eps_all.max()) + 40.0 * width)
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        n = 0.5 * (1.0 + erf((mid[:, None] - eps_all[None, :]) / width)).sum(axis=1)
+        below = n < tgt
+        lo, hi = np.where(below, mid, lo), np.where(below, hi, mid)
+        if np.max(hi - lo) < 1e-15 * max(1.0, float(np.max(np.abs(mid)))):
+            break
+    return 0.5 * (lo + hi)
+
+
+def ln_strength_ref(eps_ref: np.ndarray, dbar: np.ndarray) -> np.ndarray:
+    """G from 1/G = 1/2 sum_j 1/sqrt(eps_ref_j^2 + dbar^2) on the reference spectrum (eps_ref relative to lambda)."""
+    return 1.0 / (0.5 * (1.0 / np.sqrt(eps_ref[None, :] ** 2 + dbar[:, None] ** 2)).sum(axis=1))
 
 
 def ln_strength(eps_all: np.ndarray, ef_mid: np.ndarray, width: float, dbar: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -431,10 +454,15 @@ def ln_discrete(eps_w: np.ndarray, n_occ: int, ef_mid: np.ndarray, g: np.ndarray
             "resid_l2": resid_l2, "steps": steps_used}
 
 
-def ln_uniform(d_t: np.ndarray, k: int, n_occ: int, g: np.ndarray, dbar: np.ndarray) -> dict[str, np.ndarray]:
-    """Production's uniform Strutinsky ladder LN (8 damped steps) at spacing d_t; adds its correlation energy."""
+def ln_uniform(d_t: np.ndarray, k: int, n_occ: int, g: np.ndarray, dbar: np.ndarray,
+               eps_ref: np.ndarray | None = None) -> dict[str, np.ndarray]:
+    """Production's uniform Strutinsky ladder LN (8 damped steps) at spacing d_t; adds its correlation energy.
+    Stage 22: eps_ref (k reference energies relative to lambda) replaces the ladder when given."""
     b = d_t.shape[0]
-    eps = (np.arange(k) - n_occ + 0.5)[None, :] * d_t[:, None]
+    if eps_ref is None:
+        eps = (np.arange(k) - n_occ + 0.5)[None, :] * d_t[:, None]
+    else:
+        eps = np.broadcast_to(eps_ref, (b, k)).copy()
     dc = dbar.copy()
     l2 = g / 8.0
     v2 = np.zeros((b, k))
@@ -482,11 +510,12 @@ def pairing_corrections(levels: np.ndarray, m_even: np.ndarray, dbar: np.ndarray
     """delta P = -(E_corr(discrete) - E_corr(uniform ladder)) per (M even, dbar), levels/dbar in hw0 units."""
     e = np.sort(levels)
     jf_all = m_even // 2
-    if (jf_all - _LN_MW).min() < 0 or (jf_all + _LN_MW).max() > e.shape[0]:
+    if _LN_REF_Q or (jf_all - _LN_MW).min() < 0 or (jf_all + _LN_MW).max() > e.shape[0]:
         # Stage 21 (PREREGISTRATION_dn2m_stage21_ln_window.md): a window wider than the spectrum on either side is
         # clipped at the ends, as production's spherical table does; rows are grouped by particle number.
         out = {k_: np.zeros(m_even.shape) for k_ in ("dP", "e_corr", "e_corr_unif", "resid", "delta", "G", "resid_l2")}
         out["steps"] = np.zeros(m_even.shape, dtype=int)
+        q_lv = ln_quantile_levels(e, min(e.shape[0], int(jf_all.max()) + _LN_MW), width) if _LN_REF_Q else None
         for m_val in np.unique(m_even):
             sel = m_even == m_val
             jf = int(m_val) // 2
@@ -494,8 +523,12 @@ def pairing_corrections(levels: np.ndarray, m_even: np.ndarray, dbar: np.ndarray
             eps_w = np.broadcast_to(e[lo:hi], (int(sel.sum()), hi - lo)).copy()
             ef_mid = np.full(int(sel.sum()), 0.5 * (e[jf - 1] + e[jf]))
             g, d_t = ln_strength(e, ef_mid, width, dbar[sel])
+            eps_ref = None
+            if _LN_REF_Q:
+                eps_ref = q_lv[lo:hi] - 0.5 * (q_lv[jf - 1] + q_lv[jf])
+                g = ln_strength_ref(eps_ref, dbar[sel])
             dis = ln_discrete(eps_w, jf - lo, ef_mid, g, dbar[sel])
-            uni = ln_uniform(d_t, hi - lo, jf - lo, g, dbar[sel])
+            uni = ln_uniform(d_t, hi - lo, jf - lo, g, dbar[sel], eps_ref)
             out["dP"][sel] = -(dis["e_corr"] - uni["e_corr"])
             out["e_corr"][sel], out["e_corr_unif"][sel] = dis["e_corr"], uni["e_corr"]
             out["resid"][sel], out["delta"][sel], out["G"][sel] = dis["resid"], dis["delta"], g

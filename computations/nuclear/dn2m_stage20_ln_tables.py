@@ -79,7 +79,7 @@ if __name__ == "__main__":
     out["ln_resid_l2_max_M49"] = max(r[3] for r in res)
     out["ln_steps_max_M49"] = max(r[4] for r in res)
     out["ln_nonconverged_M49"] = sum(r[5] for r in res)
-    out["ln_arm"] = {"fp": dho._LN_FP, "mw": dho._LN_MW}
+    out["ln_arm"] = {"fp": dho._LN_FP, "mw": dho._LN_MW, **({"ref": "quantile"} if dho._LN_REF_Q else {})}
     (DST / f"set-{KEY}.json").write_text(json.dumps(out))
     print("done", DST, out["ln_arm"], out["ln_resid_max"], out["ln_resid_l2_max_M49"], out["ln_steps_max_M49"],
           out["ln_nonconverged_M49"], flush=True)
