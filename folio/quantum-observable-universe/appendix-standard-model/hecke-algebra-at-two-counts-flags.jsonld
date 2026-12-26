@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hecke-algebra-at-two-counts-flags",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-algebra-at-two-counts-flags",
+  "kind": "proposition",
+  "title": "At parameter 2 the three-strand Hecke algebra counts the flags of the Fano plane",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-algebra-at-two-counts-flags"
+  ],
+  "cites": [
+    "references/iwahori1964"
+  ],
+  "tags": [
+    "standard-model",
+    "hecke-algebra",
+    "bruhat-decomposition",
+    "finite-group",
+    "fano-plane"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.LightQuarkSplitWeakIsospinAndBruhatPsl27.s3_bruhat_poincare_and_gl3_order_identity",
+  "text": "hecke-algebra-at-two-counts-flags.md",
+  "provenance": "authored"
+}

@@ -242,6 +242,8 @@ export default chapter({
         "haar-modular-automorphism-pivotal-proof",
         "oq-su2-haar-functional",
         "oq-su2-haar-functional-proof",
+        "oq-su2-haar-bi-invariance",
+        "oq-su2-haar-bi-invariance-proof",
         "oq-su2-cosemisimple-averaging",
         "oq-su2-cosemisimple-averaging-proof",
         "oq-su2-haar-positive",

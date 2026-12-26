@@ -794,6 +794,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "freedman1994" },
 
   // ── Birman 1974 ───────────────────────────────────────────────
+  { id: "bellingeri2004" },
   { id: "birman1974" },
 
   // ── Kassel 1995 ───────────────────────────────────────────────
@@ -1656,6 +1657,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "townsend1951" },
 
   { id: "saffman1992" },
+  { id: "temam1977" },
 
   { id: "crow1970" },
 
@@ -4281,6 +4283,10 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-18: alpha_s prior art (thread 'Attack the alpha_s conditional').
   { id: "gross-wilczek1973" },
   { id: "politzer1973" },
+  { id: "creutz1980" },
+  { id: "migdal1975" },
+  { id: "rusakov1990" },
+  { id: "fukuma-hosono-kawai1994" },
   { id: "jones1974" },
   { id: "gardi-grunberg-karliner1998" },
   { id: "vanritbergen-vermaseren-larin1997" },
@@ -4798,6 +4804,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "abel2020-nedm" },
   { id: "ayres2021-n2edm" },
   { id: "takenaka2020-superk" },
+  { id: "mescia-smith2007" },
   { id: "aker2022-katrin" },
   { id: "adhikari2021-prex2" },
   { id: "adhikari2022-crex" },

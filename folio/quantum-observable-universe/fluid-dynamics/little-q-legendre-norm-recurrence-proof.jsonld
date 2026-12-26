@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-little-q-legendre-norm-recurrence",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:little-q-legendre-norm-recurrence",
+  "kind": "proof",
+  "title": "Proof: Haar norms, recurrence and raising coupling of the little q-Legendre modes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-little-q-legendre-norm-recurrence",
+    "papers/quantum-observable-universe/blocks/prop-weight-block-ladder-q-laplacian"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.QLegendreNorm.H_eq_prod",
+  "text": "little-q-legendre-norm-recurrence-proof.md",
+  "provenance": "authored"
+}

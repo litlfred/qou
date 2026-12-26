@@ -146,8 +146,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json", "§3.3a, §4 (two-stage Left-Right Weinberg running sin^2 theta_W(M_Z): one-loop spread 0.22485-0.24442 over the 16 admissible (M_R, M_U) rows, selected = none)"),
     ("computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json", "§3.3a (MS-bar sin^2 theta_W(M_Z) from on-shell M_W/M_Z + full-SM kappa-hat, DGG 2015; conditional on conj:wz-carrier-fibre-surface-mass)"),
     ("computations/standard_model/strong-cp-su3-audit.witness.json", "§3.3a, §4 (nearest-neighbor skew-Cayley SU(3) Strong-CP theta_bar_tree = 0, |delta theta_bar_loop| = 2.25e-16, conditional)"),
-    ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running, published arm dressed_pure_q0_thresholds: alpha_s(M_Z) 2L/4L midpoint = 0.11586 & alpha_s(m_tau) = 0.3149, no measured threshold, selected)"),
-    ("computations/standard_model/higgs-quartic-plancherel-rg.witness.json", "§3.1a, §4 (spin-1 Plancherel Higgs mass 124.90-125.25 GeV +0.43 sigma 1L midpoint / 125.13 GeV -0.68 sigma 2L H_3, conditional)"),
+    ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running, published arm dressed_pure_q0_thresholds: alpha_s(M_Z) 2L/4L bracket; midpoint = 0.11586 & alpha_s(m_tau) = 0.3149, no measured threshold, selected)"),
+    ("computations/standard_model/higgs-quartic-plancherel-rg.witness.json", "§3.1a, §4 (spin-1 Plancherel Higgs mass 124.90-125.25 GeV +0.43 sigma 1L midpoint / 125.12 GeV -0.69 sigma 2L H_3, conditional)"),
     ("computations/standard_model/heavy-quark-unification-rg.witness.json", "§3.1a, §4 (Pendleton-Ross 2L GBGS m_t^pole = 172.5135 GeV -0.033% -0.19 sigma & Georgi-Jarlskog m_c = 1.2757 GeV +0.21%, m_b = 4.0966 GeV -2.07%, conditional)"),
     ("computations/standard_model/ckm-full-3gen-jarlskog.witness.json", "§3.4a, §4 (common-2 GeV 3-gen skew-Cayley CKM, one framing (unframed arm) for all four: |V_ub| -3.41 sigma, |V_cb| +0.09 sigma, delta_CKM 64.18 deg, J_CP -1.65 sigma, selected)"),
     ("computations/standard_model/seesaw-pmns-weinberg-lock.witness.json", "§3.1a, §4 (Weinberg-locked M_R^(k=14) Type-I seesaw +0.80% & Bring-A_4 PMNS theta_13 = 8.48 deg -0.36 sigma, sin^2 theta_12 = 0.2978 -0.85 sigma, conditional)"),
@@ -2779,6 +2779,31 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$y_t(\\Lambda_{{\\mathrm{{EWB}}}})=g_U$ `{_fmt_fixed(_m(top_arms_all['yt_Lambda_EWB_eq_gU']['mt_pole_1loop_yuk_gbgs2_gev']), 2)}`, "
         f"two-stage from $\\Lambda_{{\\mathrm{{EWB}}}}$ `{_fmt_fixed(_m(top_arms_all['yt_MR_eq_two_stage_from_gU_Lambda_EWB']['mt_pole_1loop_yuk_gbgs2_gev']), 2)} GeV`"
     )
+    # Left-right stage family (owner card 2026-12-25, "Producer PR, k_R free, no arm picked"): implements P2 as
+    # restated in PR #15476 (b-tau at M_U = Lambda_EWB, G_3221 running to M_R(k_R), SM below); k_R free (F2)
+    # over {12..16}; GJ arms and Yukawa conventions listed, selected = none. Values only, no PDG comparison.
+    lr_fam = hqur["lr_stage_bottom_tau_at_MU_family"]["bracket_k_R_12_16"]["Y_SM"]
+
+    def _lr_br(br: Any, places: int) -> str:
+        if br is None:
+            return "no converged result"
+        return f"[{_fmt_fixed(_m(br[0]), places)},\\;{_fmt_fixed(_m(br[1]), places)}]"
+
+    _lr_gj = lr_fam["gj_arms"]
+    lr_clause = (
+        "left–right stage implementing the restated P2 ($y_b = y_\\tau$, Georgi–Jarlskog and the premise-B charm lock at "
+        "$M_U = \\Lambda_{\\mathrm{EWB}}$, $G_{3221}$ running to $M_R(k_R)$ with $b_{B-L} = 7$, SM below; $k_R \\in \\{12,\\dots,16\\}$ free, F2; "
+        "left–right Yukawa convention $Y_{\\mathrm{SM}}$, $Y_{\\mathrm{BD}}$ in the witness; `selected = none`): "
+        f"$\\overline{{m}}_b(\\overline{{m}}_b) \\in {_lr_br(lr_fam['mb_msbar_mb_gev'], 3)}\\;\\mathrm{{GeV}}$; "
+        f"$\\overline{{m}}_c(\\overline{{m}}_c)$ GJ classical $3$: ${_lr_br(_lr_gj['GJ_classical_3']['mc_msbar_mc_gev'], 3)}$, "
+        f"norm $[3]_q$: ${_lr_br(_lr_gj['GJ_norm_qdim3']['mc_msbar_mc_gev'], 3)}$, "
+        f"$-q^{{-4}}[3]_q$: ${_lr_br(_lr_gj['GJ_minus_q_minus4_qdim3']['mc_msbar_mc_gev'], 3)}$, "
+        f"$-q^{{+4}}[3]_q$: ${_lr_br(_lr_gj['GJ_minus_q_plus4_qdim3']['mc_msbar_mc_gev'], 3)}\\;\\mathrm{{GeV}}$; "
+        f"$\\overline{{m}}_s(2\\;\\mathrm{{GeV}})$ (same order) ${_lr_br(_lr_gj['GJ_classical_3']['ms_msbar_2gev_mev'], 1)}$, "
+        f"${_lr_br(_lr_gj['GJ_norm_qdim3']['ms_msbar_2gev_mev'], 1)}$, ${_lr_br(_lr_gj['GJ_minus_q_minus4_qdim3']['ms_msbar_2gev_mev'], 1)}$, "
+        f"${_lr_br(_lr_gj['GJ_minus_q_plus4_qdim3']['ms_msbar_2gev_mev'], 1)}\\;\\mathrm{{MeV}}$; "
+        "the $k \\in [6, 8]$ values earlier in this cell are legacy arms (SM-only running, no left–right stage)"
+    )
     mc_arm = gj_k7["charm_arms"]["c10_eq_qDim3_sq"]
     mc_pred = _m(mc_arm["mc_msbar_mc_gev"])
     mc_rel = _m(mc_arm["mc_rel_pct_vs_pdg"]) / HUNDRED
@@ -2860,7 +2885,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$\\overline{{m}}_d(2\\;\\mathrm{{GeV}}) \\in [{_fmt_fixed(_m(gj_k6['md_msbar_2gev_mev']), 3)},\\;{_fmt_fixed(_m(gj_k8['md_msbar_2gev_mev']), 3)}]\\;\\mathrm{{MeV}}$; "
             f"at $k = 7$ with the $[3]_{{q_0}}^2$ $\\mathbf{{10}}\\times\\mathbf{{10}}$ lock: $\\overline{{m}}_c = {_fmt_fixed(mc_pred, 4)}\\;\\mathrm{{GeV}}$, **`+0.59σ`**; "
             f"$\\overline{{m}}_b(\\overline{{m}}_b) = {_fmt_fixed(mb_pred, 4)}\\;\\mathrm{{GeV}}$, `{_fmt_fixed(mb_rel_pct, 2, signed=True)}%` vs `4.183 GeV`; "
-            f"$\\overline{{m}}_s(2\\;\\mathrm{{GeV}}) = {_fmt_fixed(ms_pred, 2)}\\;\\mathrm{{MeV}}$, `{_fmt_fixed(ms_rel_pct, 2, signed=True)}%`); "
+            f"$\\overline{{m}}_s(2\\;\\mathrm{{GeV}}) = {_fmt_fixed(ms_pred, 2)}\\;\\mathrm{{MeV}}$, `{_fmt_fixed(ms_rel_pct, 2, signed=True)}%`; "
+            f"{lr_clause}); "
             f"agreement {_ag(None, mc_pull)} |"
         ),
         (
@@ -3181,7 +3207,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`H-burning limit ~0.08 M_☉` to `~150 M_☉` | `—` | "
             f"`0e-109` (Salpeter closure) | `0` | `—` | No | "
             f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.EddingtonLuminosityAndStellarMassBoundsBridge`, [witness](computations/standard_model/eddington-luminosity-and-stellar-mass-bounds-bridge.witness.json)): "
-            f"links QOU $\\sigma_T$ and $G_N$ via exact `960` quartic ratio to $M_{{\\mathrm{{Ch}}}}(\\mathrm{{C/O}}) = {_fmt_fixed(_m(eddl['pillar2_eddington_quartic_and_ch_bridge_85dps']['M_Ch_CO_Msun']), 3)}\\,M_\\odot$ and `{_fmt_fixed(_m(eddl['pillar3_kumar_hbmm_and_ccr_window_85dps']['stellar_existence_window_span_ratio']), 0)}x` stellar existence window |"
+            f"links QOU $\\sigma_T$ and the measured $G_N$ via exact `960` quartic ratio to $M_{{\\mathrm{{Ch}}}}(\\mathrm{{C/O}}) = {_fmt_fixed(_m(eddl['pillar2_eddington_quartic_and_ch_bridge_85dps']['M_Ch_CO_Msun']), 3)}\\,M_\\odot$ and `{_fmt_fixed(_m(eddl['pillar3_kumar_hbmm_and_ccr_window_85dps']['stellar_existence_window_span_ratio']), 0)}x` stellar existence window |"
         ),
         (
             f"| $e^+e^- \\to \\mu^+\\mu^-$ $\\gamma$–$Z$ forward–backward asymmetry (`6` colliders) & LEP-1 $Z$ lineshape | "
@@ -3429,7 +3455,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_ppq((_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_theta_eff_l']) - mpf('0.23153')) / mpf('0.23153'))}` | "
             f"**`{_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_eff_l_pull_world_sigma']), 3, signed=True)}σ`** | No | "
             f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.ZPoleAsymmetriesAndSin2ThetaEffBridge`, [witness](computations/standard_model/zpole-asymmetries-sin2theta-eff-bridge.witness.json)): "
-            f"zero-fit QOU DGG $\\overline{{\\mathrm{{MS}}}}$ + Gambino–Sirlin closure (F22 retired) hits LEP/SLD world-average $\\sin^2\\theta_{{\\mathrm{{eff}}}}^\\ell$ to **`{_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_eff_l_pull_world_sigma']), 3, signed=True)}σ`** with exact $Zb\\bar b$ top-Yukawa vertex shift; "
+            f"zero-fit QOU DGG $\\overline{{\\mathrm{{MS}}}}$ + Gambino–Sirlin closure hits LEP/SLD world-average $\\sin^2\\theta_{{\\mathrm{{eff}}}}^\\ell$ to **`{_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_eff_l_pull_world_sigma']), 3, signed=True)}σ`** with exact $Zb\\bar b$ top-Yukawa vertex shift; "
             f"agreement {_ag(None, _m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_eff_l_pull_world_sigma']))} |"
         ),
         (
@@ -3950,6 +3976,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     as_mid_pull = _m(sc_dr["perturbative_2loop_4loop_bracket_midpoint_at_MZ"]["pull_sigma_vs_pdg"])
     as_4l = _m(sc_dr["closed_form_4loop_cks_rundec_msbar"]["cks_3loop_matching_at_MZ"]["alpha_s_MZ"])
     as_tau = _m(sc_dr["closed_form_4loop_cks_rundec_msbar"]["nf4_cks_at_mtau"]["alpha_s_mtau"])
+    # Owner card 2026-12-26 13:11Z (cmsg_01CLiYvjTLE97k3bqmy2GDQM8vdCgyQ5ViywpuwaR9XYrd, "Report the
+    # bracket"): the row reports the 2L-4L bracket, not its midpoint (selection S6 removed).
+    as_exp_b = _m(scur["comparison_boundary"]["pdg2024_alpha_s_MZ"])
+    as_unc_b = _m(scur["comparison_boundary"]["pdg2024_alpha_s_MZ_unc"])
+    as_2l_rel = (as_2l - as_exp_b) / as_exp_b
+    as_4l_rel = (as_4l - as_exp_b) / as_exp_b
+    as_2l_pull = (as_2l - as_exp_b) / as_unc_b
+    as_4l_pull = (as_4l - as_exp_b) / as_unc_b
+    as_mz_gev = _m(scur["qou_ir_and_electroweak_scales_proton_pin"]["M_Z_sirlin_derived_mev"]) / 1000
     as_tau_pull = _m(sc_dr["closed_form_4loop_cks_rundec_msbar"]["nf4_cks_at_mtau"]["pull_sigma_vs_pdg"])
     as_exp = _m(scur["comparison_boundary"]["pdg2024_alpha_s_MZ"])
     as_unc = _m(scur["comparison_boundary"]["pdg2024_alpha_s_MZ_unc"])
@@ -3973,7 +4008,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"The earlier single value `0.231142` at $(M_R^{{(k=14)}}, \\Lambda_{{\\mathrm{{EWB}}}})$ was the closest of the {len(s2w_2st_all)} to the measured value and is withdrawn as a selection; $k=14$ is itself fitted, named choice F2); "
             f"stated as conditional on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md) (`0` external $\\alpha_{{\\mathrm{{EM}}}}(M_Z)$). "
             f"Eliminating $M_U$ with QOU's own $\\alpha_s(M_Z)$ ([B-test](folio/quantum-observable-universe/appendix-standard-model/btest-weinberg-unification-scale-free.md)) gives, for this content, "
-            f"$\\sin^2\\theta_W = \\tfrac14 + (\\alpha_s^{{-1}} - 5L_R)/(3\\alpha_{{\\mathrm{{EM}}}}^{{-1}})$ with $L_R = \\ln(M_R/M_Z)/2\\pi$: `{_fmt_fixed(s2w_btest_k14, 4)}` at $k_R=14$ ($\\alpha_s(M_Z) = {_fmt_fixed(_as_mid_bt, 5)}$, the strong-coupling row below), and `{_fmt_fixed(s2w_btest_rung, 4, signed=True)}` per rung of $k_R$, so the rung, which no proved statement fixes, decides the value |"        ),
+            f"$\\sin^2\\theta_W = \\tfrac14 + (\\alpha_s^{{-1}} - 5L_R)/(3\\alpha_{{\\mathrm{{EM}}}}^{{-1}})$ with $L_R = \\ln(M_R/M_Z)/2\\pi$: `{_fmt_fixed(s2w_btest_k14, 4)}` at $k_R=14$ ($\\alpha_s(M_Z) = {_fmt_fixed(_as_mid_bt, 5)}$, the midpoint of the strong-coupling bracket below), and `{_fmt_fixed(s2w_btest_rung, 4, signed=True)}` per rung of $k_R$, so the rung, which no proved statement fixes, decides the value |"        ),
         (
             # Owner card 2026-12-18 15:49:59Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMFkdFeDykJdmCo2PLX7YhGb), option
             # "Promote, record t28 negative": the kappa-hat row, Conditional on three named premises.
@@ -3987,10 +4022,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"Other inputs are QOU rows: $M_t$ (top row, `{_fmt_sci(kh_mt_sens, 1)}` per GeV), $\\alpha_s(M_Z)$ (the dressed 2L/4L midpoint with measured charm and bottom thresholds, read by the $\\hat\\kappa$ producer; the strong-coupling row below now publishes the pure-$q_0$-threshold arm), $m_H$, $m_b$ |"
         ),
         (
-            f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG) | `{_fmt_fixed(as_mid, 6)}` | "
-            f"`{_fmt_fixed(as_exp, 4)} ± {_fmt_fixed(as_unc, 4)}` | `{_fmt_rel_human(as_mid_rel)}` | "
-            f"`{_fmt_ppq(as_mid_rel)}` | **`{_fmt_fixed(as_mid_pull, 2, signed=True)}σ`** | "
-            f"**[Selected]({gl_rel})** (one arm, fixed structurally and not by its miss: the reflection-dressed anchor, which the module identifies as $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}}$, a reading, with the pure-$q_0$ thresholds $m_\\tau(q_0)$ and $[3]_{{q_0}} m_\\tau(q_0)$, so no measured quark mass enters; the value shown is the 2L/4L midpoint): [`prop:exact-two-loop-qcd-upward-compression`](folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.md) "
+            f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG) | `{_fmt_fixed(as_2l, 6)} – {_fmt_fixed(as_4l, 6)}` (2L – 4L) | "
+            f"`{_fmt_fixed(as_exp, 4)} ± {_fmt_fixed(as_unc, 4)}` | `{_fmt_rel_human(as_2l_rel)}` to `{_fmt_rel_human(as_4l_rel)}` | "
+            f"`{_fmt_ppq(as_2l_rel)}` to `{_fmt_ppq(as_4l_rel)}` | **`{_fmt_fixed(as_2l_pull, 2, signed=True)}σ`** to **`{_fmt_fixed(as_4l_pull, 2, signed=True)}σ`** | "
+            f"**[Selected]({gl_rel})** (Selected; the free choices that remain are (S1) the reflection-dressed anchor, the bare $m_p/[3]_{{q_0}}$ being the other arm, (S2) its reading as $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}}$, and (S4) the thresholds $m_\\tau(q_0)$ and $[3]_{{q_0}} m_\\tau(q_0)$ for charm and bottom; also selected are $n_f = 3$ at the anchor (S3) and $m_\\tau(q_0)$ from the Koide relation (S5), for which no derived τ-word mass exists; no measured quark mass enters; the value shown is the two-loop to four-loop bracket at the derived $M_Z(q_0) = {_fmt_fixed(as_mz_gev, 4)}\\;\\mathrm{{GeV}}$, and no single value is selected): [`prop:exact-two-loop-qcd-upward-compression`](folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.md) "
             f"(Type-B gluon-reflection $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}} = 327.34\\;\\mathrm{{MeV}}$, $4.83\\times$ upward Fréchet compression: 2L–4L bracket `{_fmt_fixed(as_2l, 5)}–{_fmt_fixed(as_4l, 5)}`, $\\alpha_s(m_\\tau) = {_fmt_fixed(as_tau, 4)}$, **`{_fmt_fixed(as_tau_pull, 3, signed=True)}σ`** vs `0.325 ± 0.015`) |"
         ),
         (
@@ -6527,7 +6562,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _EXTERNAL_F_TAGS: dict[str, tuple[str, ...]] = {
         # F22 (14->0), F23 (13->0), F24 (3->0), F25 (11->0), F28 (1->0), & F29 (64->0) COMPLETELY RETIRED (6 / 9 Strangler F-IDs at 0)!
         # All 63/63 baseline + 12 bonus F29 continuum probes now have machine-checked sorry-free ring-first Lean 4 discrete-substrate derivations (19 QOUSubstrate*.lean modules in QOU.lean) + passing 0-float witnesses.
-        # F26: External CODATA G_N & IAU GM_sun instead of QOU G_N (honest structural boundary pending conj:gravitational-coupling-fefferman)
+        # F26: External CODATA G_N & IAU GM_sun. The paper derives no value of Newton's constant
+        # (def:gravitational-constant, prop:gravitational-coupling-scale). Which of the two reaches
+        # each row's headline numbers is said in _MEASURED_INPUT_LABELS (owner tap 2026-12-26 12:56Z).
         "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F26",),
         "gr-precision-pulsar-and-n28-bounds-bridge.witness.json": ("F26",),
         "black-hole-thermo-qnm-and-n28-ringdown-bridge.witness.json": ("F26",),
@@ -6535,7 +6572,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "eddington-luminosity-and-stellar-mass-bounds-bridge.witness.json": ("F26",),
         "gw-chirp-mass-peters-mathews-and-tidal-bridge.witness.json": ("F26",),
         "inflation-starobinsky-higgs-and-bicep-keck-bridge.witness.json": ("F26",),
-        "stellar-fusion-gamow-peak-and-hoyle-bridge.witness.json": ("F26",),
         # F27: External COBE/Planck cosmic epoch boundary inputs (all empirical cosmology fits eliminated via exact virial cubic & QED Peebles ODE)
         "cosmology-relic-neutrino-and-recombination-bridge.witness.json": ("F26", "F27"),
         "blackbody-stefan-boltzmann-wien-and-cmb-bridge.witness.json": ("F27",),
@@ -6570,6 +6606,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "vector-meson-leptonic-radiative-and-ksrf-bridge.witness.json": ("F30",),
         "heavy-baryon-hqet-rlambdac-bridge.witness.json": ("F30",),
         "quarkonium-radiative-leptonic-decays-bridge.witness.json": ("F30",),
+        # Owner tap 2026-12-26 12:44Z ("Label rows, reopen F22/F30", decision
+        # cmsg_01CLiYvjTLE97k3bqmy2GDQM1qn5BgjzzzV54huMnUrLMf): rows whose published numbers read the PDG
+        # M_Z anchor from another probe's witness (found by scripts/measured-input-ratchet.py, which follows
+        # witness files; worklist /mnt/project-files/measured-input-triage-2026-12-26/witness-worklist.md).
+        "hadronic-tau-decay-rtau-bridge.witness.json": ("F22",),
+        "drell-yan-color-duality-and-callan-gross-dis-bridge.witness.json": ("F22",),
     }
     # Measured inputs that no External-input row declares (or that a row declares only in part).
     # Each published row that uses one says so, by the owner tap of 2026-12-25 17:27Z ("Tag
@@ -6582,7 +6624,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "isgmr-breathing-mode-and-incompressibility-bridge.witness.json": "uses CODATA α",
         "neutron-skin-and-pygmy-dipole-resonance-bridge.witness.json": "uses CODATA α",
         "nuclear-wave12-alpha-decay-wkb-gamow.witness.json": "at measured Q_α (AME2020)",
-        "chandrasekhar-limit-and-polytrope-stability-bridge.witness.json": "uses CODATA m_u in M_Ch and CODATA m_n in the OV scale",
+        "chandrasekhar-limit-and-polytrope-stability-bridge.witness.json": "M_Ch and the OV mass use measured G; uses CODATA m_u in M_Ch and CODATA m_n in the OV scale",
         "delta-omega-kstar-decays-bridge.witness.json": "uses PDG m_ρ, m_K*, m_K, m_π",
         "doubly-heavy-baryons-bc-tetraquarks-bridge.witness.json": "Karliner–Rosner relations evaluated on PDG 2024 hadron masses",
         "electroweak-f6-f7-running-bridge.witness.json": "F6 scales run from PDG couplings",
@@ -6604,6 +6646,19 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "top-helicity-and-w-boson-decays-bridge.witness.json": "uses PDG m_b pole",
         "vector-meson-leptonic-radiative-and-ksrf-bridge.witness.json": "uses PDG m_ρ; the GMO angle is a relation among measured masses",
         "strong-cp-su3-audit.witness.json": "δθ̄_loop uses PDG m_τ as the m_b seed",
+        # Owner tap 2026-12-26 12:44Z (see the F22 entries above): NuFIT read through a witness.
+        "cevns-and-solar-msw-resonance-bridge.witness.json": "the solar MSW arm uses NuFIT 6.0 mixing angles and Δm² (via the neutrino-msw witness)",
+        "neutrinoless-double-beta-and-majorana-bounds-bridge.witness.json": "uses NuFIT 6.0 mixing angles and Δm²₂₁, Δm²₃₁ (via the neutrino-msw witness)",
+        # Owner tap 2026-12-26 12:56Z: say which rows use measured G. Read off by shifting G by one
+        # part in 10^6 at fixed GM_sun and re-running the producers.
+        "gr-precision-pulsar-and-n28-bounds-bridge.witness.json": "deflection, pulsar decay and area ratio use the measured solar GM and do not depend on G; the N28 suppression uses measured G",
+        "black-hole-thermo-qnm-and-n28-ringdown-bridge.witness.json": "ringdown and shadow values use the measured solar GM and do not depend on G",
+        "gw-chirp-mass-peters-mathews-and-tidal-bridge.witness.json": "chirp times and orbital decay use the measured solar GM and do not depend on G",
+        "inflation-starobinsky-higgs-and-bicep-keck-bridge.witness.json": "n_s and r do not depend on G; the scales in GeV use measured G",
+        "eddington-luminosity-and-stellar-mass-bounds-bridge.witness.json": "stellar masses use measured G; the 960 ratio does not depend on it",
+        "cosmology-relic-neutrino-and-recombination-bridge.witness.json": "r_s, θ_* and Ω_ν h² use measured G",
+        "neutron-star-rmf-eos-tov-gw170817.witness.json": "masses and radii use measured G",
+        "stellar-fusion-gamow-peak-and-hoyle-bridge.witness.json": "uses the measured solar luminosity, solar-model minor-branch fluxes and core temperature; does not use G",
     }
     _FIT_F_IDS: set[str] = set()  # All empirical external fits in F22, F23 (CLN), F24 (NR), F27 (BN/HS) eliminated!
     _EXT_INPUT_F_IDS = {"F22", "F23", "F24", "F25", "F26", "F27", "F28", "F30"}

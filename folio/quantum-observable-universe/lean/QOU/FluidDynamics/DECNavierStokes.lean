@@ -221,6 +221,24 @@ theorem discrete_energy_circulation (v vdot B : E → R) (p : V → R) (ν : R)
     fun h hc hcc => C.harmonic_circulation v vdot B h p ν hNS hc hcc,
     fun hcl => by simpa [dotProduct] using C.total_circulation_zero hcl v⟩
 
+/-- **Enstrophy equality** for the full semi-discrete system, given an
+    enstrophy-skew advection `⟨ω, d₁ B⟩ = 0` (two-dimensional transport):
+    `⟨ω, ω̇⟩ = −ν |d₁ᵀ ω|²`. -/
+theorem enstrophy_equality_of_enstrophy_skew (v vdot B : E → R) (p : V → R) (ν : R)
+    (hNS : vdot = -B - C.d0 *ᵥ p - ν • (C.lap1 *ᵥ v))
+    (hens : C.vort v ⬝ᵥ C.vort B = 0) :
+    C.vort v ⬝ᵥ C.vort vdot = -ν * ((C.d1ᵀ *ᵥ C.vort v) ⬝ᵥ (C.d1ᵀ *ᵥ C.vort v)) := by
+  rw [C.vorticity_equation v vdot B p ν hNS, dotProduct_sub, dotProduct_neg, hens,
+    dotProduct_smul, C.lap2_form, smul_eq_mul]
+  ring
+
+/-- **Non-vacuity of the skew hypotheses.** A gradient advection `B = d₀ φ`
+    does no work on a divergence-free velocity and creates no vorticity. -/
+theorem gradient_advection_skew (v : E → R) (φ : V → R) (hinc : C.divg v = 0) :
+    v ⬝ᵥ (C.d0 *ᵥ φ) = 0 ∧ C.vort v ⬝ᵥ C.vort (C.d0 *ᵥ φ) = 0 := by
+  refine ⟨C.pressure_orth_of_divFree v φ hinc, ?_⟩
+  simp [vort, mulVec_mulVec, C.dd]
+
 end Complex2
 
 end Algebraic
@@ -262,6 +280,16 @@ theorem enstrophy_decay_of_spectral_gap (gap ν : K) (hν : 0 ≤ ν)
   have hq := C.lap2_form (C.vort v)
   rw [C.enstrophy_equality_stokes v vdot p ν hNS, ← hq]
   nlinarith [mul_le_mul_of_nonneg_left hg hν]
+
+/-- Enstrophy is nonincreasing pointwise for `ν ≥ 0`. -/
+theorem enstrophy_nonincreasing_of_enstrophy_skew (v vdot B : E → K) (p : V → K)
+    (ν : K) (hν : 0 ≤ ν)
+    (hNS : vdot = -B - C.d0 *ᵥ p - ν • (C.lap1 *ᵥ v))
+    (hens : C.vort v ⬝ᵥ C.vort B = 0) :
+    C.vort v ⬝ᵥ C.vort vdot ≤ 0 := by
+  rw [C.enstrophy_equality_of_enstrophy_skew v vdot B p ν hNS hens]
+  have := dotProduct_self_nonneg' (C.d1ᵀ *ᵥ C.vort v)
+  nlinarith
 
 end Complex2
 
