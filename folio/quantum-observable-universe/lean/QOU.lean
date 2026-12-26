@@ -10217,6 +10217,8 @@ import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.EventuallyDerivNeZer
 import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.EventuallySource
 import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.ExistsDescent
 import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.ExistsFactor
+import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.ExistsIsCanonicalQuotient
+import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.ExistsProjection
 import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.ExistsPullback
 import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.ExistsQuotientSurface
 import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.FixesIff

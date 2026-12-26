@@ -22,9 +22,9 @@ namespace RiemannSurfaceQuotient
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [T2Space X] [ConnectedSpace X] [IsManifold 𝓘(ℂ) 1 X]
 
-/-- An automorphism of the field that moves the orders like the map `φ` is `f ↦ f ∘ φ⁻¹`. -/
+/-- An automorphism of the field that moves the orders like the map `φ` fixes exactly the functions `f` with `f ∘ φ = f`. -/
 theorem fixes_iff (φ : biholo X) (e : MeroFun X ≃ₐ[ℂ] MeroFun X) (h : ∀ p f, MeroFun.ordAt (φ • p) (e f) = MeroFun.ordAt p f)
-    {f : X → ℂ} (hf : ∀ p, MeroAt f p) : e (MeroFun.ofMap f hf) = MeroFun.ofMap f hf ↔ ∀ p, (fun x => f (φ • x)) =ᶠ[𝓝[≠] p] f := by
+    (f : MeroFun X) : e f = f ↔ MeroFun.pull (biholoHomeo φ) φ.2.1 f = f := by
   have h1 : ∀ g, MeroFun.pull (biholoHomeo φ) φ.2.1 (e g) = g := fun g => by
     refine eq_of_hasValue fun q c hc => ?_
     have h2 := (hasValue_pull (biholoHomeo φ) φ.2.1).1 hc
@@ -32,9 +32,6 @@ theorem fixes_iff (φ : biholo X) (e : MeroFun X ≃ₐ[ℂ] MeroFun X) (h : ∀
       rw [← h (φ⁻¹ • q) f, smul_inv_smul]
     have h4 := (hasValue_map (e := (e : MeroFun X →ₐ[ℂ] MeroFun X)) h3).1 h2
     rwa [show φ⁻¹ • (biholoHomeo φ q) = q from inv_smul_smul φ q] at h4
-  have h5 : MeroFun.pull (biholoHomeo φ) φ.2.1 (MeroFun.ofMap f hf) = MeroFun.ofMap f hf ↔ ∀ p, (fun x => f (φ • x)) =ᶠ[𝓝[≠] p] f := by
-    rw [MeroFun.pull_ofMap, MeroFun.ofMap_eq]; rfl
-  rw [← h5]
   refine ⟨fun h6 => ?_, fun h6 => ?_⟩
   · conv_lhs => rw [← h6]
     exact h1 _
