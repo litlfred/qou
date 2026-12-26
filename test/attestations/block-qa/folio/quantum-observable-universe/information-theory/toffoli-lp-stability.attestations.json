@@ -227,6 +227,22 @@
         "reviewed_at": "2026-12-18T14:36:50.547638Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Stale only through 1dcbf0c1248: .md diff since the r4 pass (b74384d35bf) is one word (substrate -> aether side), proof diff drops a forward pointer; ToffoliLPStabilityRows.lean / ToffoliTransferAmplitudes.lean unchanged since. Re-read statement against toffoli_lp_stability_statement (ToffoliLPStabilityRows.lean:611): item 1 closed forms/signs/zeros/defect = conjuncts (c),(d); item 2 = toffoli_P77_at_one; item 3 v_rad in ker G for q != 0 = conjunct 10; item 4 t=(0,0,1,h,0,0), all-8-orderings positivity for q>1 (conjunct 11), rows 0-5 closed forms and signs (b),(e), strictMono, q_c in (1/2,9/10) unique with feasibility iff q>=q_c, non-monomial clause, P76 factorisation and P76*h<=0 (f), curve relation (g); degree-2 relation (h) checked by hand: Lean sum is 8(Gt)_5, so 9*8(Gt)_5 = 2(-16+5M00^2-...) gives -4/9, 5/36, -20/3, -10/9, 5/18, -28/9, 20/3, 38/9, 20/9, 5/36 as in the .md. Rebuilt from worktree source with lean-direct, rc=0; #print axioms = propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "6866a417c093",
+          "ts": "4476a06d903f",
+          "lean": "b53ad9c10870",
+          "lean_statement": "6eeca393c860"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R14-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "e8e1581d2a9c5918583e61ca13407466f50f6626",
+        "evidence": "Lean is faithful: toffoli-lp-stability.lean:1100 toffoli_lp_stability_markov_statement (compiled, axioms propext/Classical.choice/Quot.sound; type_of% expands to the full old bundle in the stored type, checked with #check) = old bundle + gramMatrixZH_eq_ocneanuTrace (tr_M(b_i b_j) for normalizedOcneanuTrace d=2 on Hecke R q qi 2, derived from Hecke relations + normalisation/cyclicity/Markov theorems via OcneanuTraceThreeStrand.lean, not assumed) + heckeStarGram_eq (wordRev = reversed word) + S·8t>0 for q>1 (item 5). No q0 or measured value in Lean; no new Matrix/!![/field_simp. REVIEWER FIX (hence fail, needs re-review): the new sentence defined b_i for i=1..6 but gave G_11=ħz+1, G_34, G_55, which are the 0-indexed entries (1-indexed G_11 = tr(1) = 1). Added 'indexing rows and columns from 0, as for the rows of G t below' (toffoli-lp-stability.md:1). No other change."
       }
     ],
     "proof-statement-integrity": [
