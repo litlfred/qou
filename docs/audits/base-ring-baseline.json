@@ -1498,7 +1498,7 @@
    "field-class": 2
   },
   "QOU/Nuclear/QBetaErrorBudget.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Nuclear/QBetaZeta4ResidueRefutation.lean": {
    "field-class": 1
@@ -1531,7 +1531,7 @@
    "field-class": 2
   },
   "QOU/Nuclear/ToroidalHarmonicsBasis.lean": {
-   "field-class": 3
+   "field-class": 2
   },
   "QOU/Nuclear/TowerFibreLaplacian.lean": {
    "field-class": 1
