@@ -120,6 +120,9 @@ def main() -> int:
         "delta_chi2_cs_minus_rb": {a: fmt(d) for a, d in dchi2.items()},
     })
     wb.add_data("preregistered_checks", {n: bool(ok) for n, ok in checks})
+    for n, ok in checks:
+        wb.add_assertion(n, "1" if ok else "0", "1", "0",
+                         source="docs/audits/2026-12-26-alpha-arm-spread-vs-recoil-preregistration.md")
     from qou_substrate.constants import Q_50_DIGIT_STR  # q0 stamp (qou-3f7a)
     wb.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     return 0
