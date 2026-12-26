@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -19,13 +21,15 @@ PROBES = ["n47_n44_nuclear_eos_causality_and_skin", "n47_brueckner_src_and_nucle
           "n43_n47_microscopic_sigma_omega_and_he5", "n47_fcc_two_pion_and_touching_bag"]
 scratch = Path(sys.argv[1]).resolve()
 
-import mpmath as mp  # noqa: E402
+import sympy as sp  # noqa: E402
 
-mp.mp.dps = 110
+# The candidates are closed forms over the decimal inputs, read as exact rationals. The probes take a decimal
+# string, so each closed form is written out to 86 digits only where it is handed to them.
 up = json.loads((ROOT / VM).read_text())["data"]["upstream_qou_inputs_85dps"]
-f, m = mp.mpf(up["f_pi_hbar_q0_Mp_MeV"]), mp.mpf(up["M_p_MeV"])
-CANDS = {"K0": None, "K1": 2 * mp.pi, "K2": mp.sqrt(mp.mpf(2) / 3) * m / (mp.sqrt(2) * f),
-         "K3": mp.sqrt(8 * mp.pi), "K4": mp.pi * mp.sqrt(8 * mp.sqrt(6) / 5)}
+f, m = sp.Rational(up["f_pi_hbar_q0_Mp_MeV"]), sp.Rational(up["M_p_MeV"])
+CANDS = {"K0": None, "K1": 2 * sp.pi, "K2": sp.sqrt(sp.Rational(2, 3)) * m / (sp.sqrt(2) * f),
+         "K3": sp.sqrt(8 * sp.pi), "K4": sp.pi * sp.sqrt(8 * sp.sqrt(6) / 5)}
+TOLERANCE = Fraction(1, 10**30)
 
 
 def prepare(k):
@@ -34,7 +38,7 @@ def prepare(k):
         shutil.copytree(ROOT / sub, d / sub, symlinks=True, ignore=shutil.ignore_patterns("__pycache__"))
     if CANDS[k] is not None:
         w = json.loads((d / VM).read_text())
-        w["data"]["ksrf_and_sakurai_vmd_sector"]["g_rho_KSRF1_85dps"] = mp.nstr(CANDS[k], 86)
+        w["data"]["ksrf_and_sakurai_vmd_sector"]["g_rho_KSRF1_85dps"] = str(sp.N(CANDS[k], 86))
         (d / VM).write_text(json.dumps(w))
     return d
 
@@ -60,9 +64,13 @@ def leaves(o, path=""):
         yield path, o
 
 
+def show(x):
+    return f"{Decimal(x.numerator) / Decimal(x.denominator):.7g}"
+
+
 def num(x):
     try:
-        return mp.mpf(str(x))
+        return Fraction(str(x))
     except ValueError:
         return None
 
@@ -90,8 +98,8 @@ for p in PROBES:
             if u is None or v is None:
                 if b.get(a) != x:
                     moved[a] = [b.get(a), x]
-            elif abs(u - v) > mp.mpf(10) ** -30 * (1 + abs(u)):
-                moved[a] = [mp.nstr(u, 7), mp.nstr(v, 7)]
+            elif abs(u - v) > TOLERANCE * (1 + abs(u)):
+                moved[a] = [show(u), show(v)]
         av = {x["name"]: str(x.get("computed")) for x in base.get("assertions", [])}
         flips = {x["name"]: [av.get(x["name"]), str(x.get("computed"))] for x in w.get("assertions", [])
                  if av.get(x["name"]) != str(x.get("computed"))}

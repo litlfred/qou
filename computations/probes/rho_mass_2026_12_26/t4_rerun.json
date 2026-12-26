@@ -36,15 +36,15 @@
      "0.4043931"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.saturation_85dps.zeta_quartic_vector": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.saturation_85dps.Lambda_V_omega_rho": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.Delta_R_np_208Pb_EOS_kappa": [
-     "0.141402",
+     "0.1414020",
      "0.1466032"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.Delta_R_np_48Ca_EOS_kappa": [
@@ -65,7 +65,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma.208Pb_EOS_vs_RCNP": [
      "-0.5839201",
-     "-0.375872"
+     "-0.3758720"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma.48Ca_EOS_vs_CREX_exp": [
      "0.1388249",
@@ -105,7 +105,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[1].c_s_sq_kin_subconformal": [
      "0.1828014",
-     "0.185018"
+     "0.1850180"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[1].dPw_over_dEw": [
      "0.5739983",
@@ -125,7 +125,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[2].mu_B_MeV": [
      "1122.401",
-     "1136.58"
+     "1136.580"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[2].c_s_sq": [
      "0.3400803",
@@ -152,7 +152,7 @@
      "135.0594"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[3].mu_B_MeV": [
-     "1244.31",
+     "1244.310",
      "1264.691"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[3].c_s_sq": [
@@ -168,7 +168,7 @@
      "0.4886744"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[4].M_star_over_MN": [
-     "0.14928",
+     "0.1492800",
      "0.1462229"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[4].eps_MeV_fm_inv3": [
@@ -185,7 +185,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[4].c_s_sq": [
      "0.3803316",
-     "0.389611"
+     "0.3896110"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[4].c_s_sq_kin_subconformal": [
      "0.3024376",
@@ -221,7 +221,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[5].dPw_over_dEw": [
      "0.4394361",
-     "0.44811"
+     "0.4481100"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[6].M_star_over_MN": [
      "0.1079696",
@@ -229,7 +229,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[6].eps_MeV_fm_inv3": [
      "1467.245",
-     "1489.0"
+     "1489.000"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[6].P_MeV_fm_inv3": [
      "453.1658",
@@ -256,12 +256,12 @@
      "73.76941"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.saturation_85dps.K_sym_MeV": [
-     "-8.10672",
+     "-8.106720",
      "-9.110027"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.saturation_85dps.Lambda_V_omega_rho": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.neutron_skins_fm_85dps.Delta_R_np_208Pb_EOS_kappa": [
      "0.1401339",
@@ -273,7 +273,7 @@
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.neutron_skins_fm_85dps.diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma.L_vs_Oertel": [
      "0.4732982",
-     "0.536278"
+     "0.5362780"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.neutron_skins_fm_85dps.diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma.208Pb_EOS_vs_PREX2": [
      "-2.012199",
@@ -327,15 +327,15 @@
      "-0.5848418"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.saturation_85dps.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.saturation_85dps.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.Delta_R_np_208Pb_EOS_kappa": [
-     "0.141402",
+     "0.1414020",
      "0.1403896"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.Delta_R_np_48Ca_EOS_kappa": [
@@ -356,7 +356,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma.208Pb_EOS_vs_RCNP": [
      "-0.5839201",
-     "-0.624416"
+     "-0.6244160"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma.48Ca_EOS_vs_CREX_exp": [
      "0.1388249",
@@ -384,7 +384,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[1].P_MeV_fm_inv3": [
      "17.79303",
-     "17.5219"
+     "17.52190"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[1].mu_B_MeV": [
      "997.1416",
@@ -396,7 +396,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[1].c_s_sq_kin_subconformal": [
      "0.1828014",
-     "0.182367"
+     "0.1823670"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[1].dPw_over_dEw": [
      "0.5739983",
@@ -443,12 +443,12 @@
      "126.0837"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[3].mu_B_MeV": [
-     "1244.31",
-     "1240.55"
+     "1244.310",
+     "1240.550"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[3].c_s_sq": [
      "0.3717088",
-     "0.369583"
+     "0.3695830"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[3].c_s_sq_kin_subconformal": [
      "0.2861996",
@@ -459,8 +459,8 @@
      "0.4746047"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[4].M_star_over_MN": [
-     "0.14928",
-     "0.149892"
+     "0.1492800",
+     "0.1498920"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[4].eps_MeV_fm_inv3": [
      "803.2543",
@@ -547,11 +547,11 @@
      "71.64246"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.saturation_85dps.K_sym_MeV": [
-     "-8.10672",
+     "-8.106720",
      "-7.719763"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.saturation_85dps.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.neutron_skins_fm_85dps.Delta_R_np_208Pb_EOS_kappa": [
@@ -576,7 +576,7 @@
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.neutron_skins_fm_85dps.diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma.48Ca_EOS_vs_CREX_exp": [
      "0.1090416",
-     "0.0871765"
+     "0.08717650"
     ],
     ".skyrme_sigma1_acausality_countermodel_85dps.matched_K_inf_MeV": [
      "232.1672",
@@ -618,15 +618,15 @@
      "3.526508"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.saturation_85dps.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.saturation_85dps.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.Delta_R_np_208Pb_EOS_kappa": [
-     "0.141402",
+     "0.1414020",
      "0.1265902"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.Delta_R_np_48Ca_EOS_kappa": [
@@ -683,7 +683,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[1].c_s_sq": [
      "0.2296713",
-     "0.191781"
+     "0.1917810"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[1].c_s_sq_kin_subconformal": [
      "0.1828014",
@@ -695,7 +695,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[2].M_star_over_MN": [
      "0.2206965",
-     "0.233005"
+     "0.2330050"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[2].eps_MeV_fm_inv3": [
      "434.9013",
@@ -734,7 +734,7 @@
      "109.0269"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[3].mu_B_MeV": [
-     "1244.31",
+     "1244.310",
      "1194.775"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[3].c_s_sq": [
@@ -750,7 +750,7 @@
      "0.4473498"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[4].M_star_over_MN": [
-     "0.14928",
+     "0.1492800",
      "0.1588333"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[4].eps_MeV_fm_inv3": [
@@ -767,7 +767,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[4].c_s_sq": [
      "0.3803316",
-     "0.356649"
+     "0.3566490"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[4].c_s_sq_kin_subconformal": [
      "0.3024376",
@@ -783,7 +783,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[5].eps_MeV_fm_inv3": [
      "1011.293",
-     "982.233"
+     "982.2330"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[5].P_MeV_fm_inv3": [
      "279.5078",
@@ -803,7 +803,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[5].dPw_over_dEw": [
      "0.4394361",
-     "0.417937"
+     "0.4179370"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[6].M_star_over_MN": [
      "0.1079696",
@@ -838,16 +838,16 @@
      "66.30754"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.saturation_85dps.K_sym_MeV": [
-     "-8.10672",
+     "-8.106720",
      "5.431212"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.saturation_85dps.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.neutron_skins_fm_85dps.Delta_R_np_208Pb_EOS_kappa": [
      "0.1401339",
-     "0.125326"
+     "0.1253260"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.neutron_skins_fm_85dps.Delta_R_np_48Ca_EOS_kappa": [
      "0.1238351",
@@ -863,7 +863,7 @@
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.neutron_skins_fm_85dps.diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma.208Pb_EOS_vs_RCNP": [
      "-0.6346443",
-     "-1.22696"
+     "-1.226960"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.neutron_skins_fm_85dps.diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma.48Ca_EOS_vs_CREX_exp": [
      "0.1090416",
@@ -909,15 +909,15 @@
      "0.1678323"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.saturation_85dps.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.saturation_85dps.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.Delta_R_np_208Pb_EOS_kappa": [
-     "0.141402",
+     "0.1414020",
      "0.1457903"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.Delta_R_np_48Ca_EOS_kappa": [
@@ -934,11 +934,11 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma.208Pb_EOS_vs_PREX2": [
      "-1.994338",
-     "-1.93253"
+     "-1.932530"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma.208Pb_EOS_vs_RCNP": [
      "-0.5839201",
-     "-0.408386"
+     "-0.4083860"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.neutron_skins_fm_85dps.diagnostic_pulls_vs_PREX2_RCNP_CREX_sigma.48Ca_EOS_vs_CREX_exp": [
      "0.1388249",
@@ -970,7 +970,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[1].mu_B_MeV": [
      "997.1416",
-     "1002.41"
+     "1002.410"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[1].c_s_sq": [
      "0.2296713",
@@ -1025,8 +1025,8 @@
      "133.8285"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[3].mu_B_MeV": [
-     "1244.31",
-     "1261.38"
+     "1244.310",
+     "1261.380"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[3].c_s_sq": [
      "0.3717088",
@@ -1041,7 +1041,7 @@
      "0.4867509"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[4].M_star_over_MN": [
-     "0.14928",
+     "0.1492800",
      "0.1466913"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[4].eps_MeV_fm_inv3": [
@@ -1090,7 +1090,7 @@
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[5].c_s_sq_kin_subconformal": [
      "0.3115415",
-     "0.31226"
+     "0.3122600"
     ],
     ".eos_models_85dps.qou_hls_chiral_bb.high_density_causality_profile[5].dPw_over_dEw": [
      "0.4394361",
@@ -1129,11 +1129,11 @@
      "73.49984"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.saturation_85dps.K_sym_MeV": [
-     "-8.10672",
+     "-8.106720",
      "-9.055372"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.saturation_85dps.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".eos_models_85dps.qou_n44_thermal_gluing_bb.neutron_skins_fm_85dps.Delta_R_np_208Pb_EOS_kappa": [
@@ -1213,11 +1213,11 @@
      "0.2388742"
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.xi_omega": [
-     "0.825702",
+     "0.8257020",
      "0.8798186"
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.Z_V_SRC_hard_core": [
-     "0.799525",
+     "0.7995250",
      "0.7798581"
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.Z_V_SRC_bg_exp": [
@@ -1237,19 +1237,19 @@
      "0.9148108"
     ],
     ".part1_brueckner_src_renormalization.exact_inverted_r_c_over_lam_N_for_Z_V_SRC_req.bg_exp_r_c_over_lam_N": [
-     "0.948758",
-     "0.890401"
+     "0.9487580",
+     "0.8904010"
     ],
     ".part1_brueckner_src_renormalization.exact_inverted_r_c_over_lam_N_for_Z_V_SRC_req.jastrow_r_c_over_lam_N": [
-     "1.07135",
+     "1.071350",
      "1.005453"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.xi_omega": [
-     "0.825702",
+     "0.8257020",
      "0.8798186"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_SRC_hard_core": [
-     "0.799525",
+     "0.7995250",
      "0.7798581"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_tot_hard_core": [
@@ -1313,16 +1313,16 @@
      "1.479667"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_SRC_hard_core": [
-     "0.595756",
+     "0.5957560",
      "0.5646538"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_tot_hard_core": [
-     "0.446817",
+     "0.4468170",
      "0.4234903"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_hard_core_rel_vs_req_pct": [
      "-26.18024",
-     "-30.0341"
+     "-30.03410"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_SRC_bg_exp": [
      "0.6620273",
@@ -1333,12 +1333,12 @@
      "0.4829439"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_bg_exp_rel_vs_req_pct": [
-     "-17.9686",
+     "-17.96860",
      "-20.21162"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_SRC_bg2": [
      "0.4919867",
-     "0.468673"
+     "0.4686730"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_SRC_jastrow": [
      "0.6625274",
@@ -1378,7 +1378,7 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_bg_exp_rel_vs_req_pct": [
      "-43.07715",
-     "-45.3132"
+     "-45.31320"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_SRC_bg2": [
      "0.2567546",
@@ -1389,7 +1389,7 @@
      "0.3528614"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_tot_jastrow": [
-     "0.28375",
+     "0.2837500",
      "0.2646461"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_jastrow_rel_vs_req_pct": [
@@ -1417,7 +1417,7 @@
      "0.4176805"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_tot_bg_exp": [
-     "0.326513",
+     "0.3265130",
      "0.3132603"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_bg_exp_rel_vs_req_pct": [
@@ -1425,12 +1425,12 @@
      "-48.24547"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_SRC_bg2": [
-     "0.232906",
+     "0.2329060",
      "0.2159806"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_SRC_jastrow": [
      "0.3444597",
-     "0.319906"
+     "0.3199060"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_tot_jastrow": [
      "0.2583447",
@@ -1453,7 +1453,7 @@
      "0.1256517"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_hard_core_rel_vs_req_pct": [
-     "-75.8698",
+     "-75.86980",
      "-79.24077"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_SRC_bg_exp": [
@@ -1466,14 +1466,14 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_bg_exp_rel_vs_req_pct": [
      "-46.13373",
-     "-48.3219"
+     "-48.32190"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_SRC_bg2": [
      "0.2322961",
      "0.2153992"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_SRC_jastrow": [
-     "0.343582",
+     "0.3435820",
      "0.3190553"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_tot_jastrow": [
@@ -1485,7 +1485,7 @@
      "-60.46605"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.C_V_sq": [
-     "283.856",
+     "283.8560",
      "278.3173"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.E_bind_per_A_MeV": [
@@ -1505,11 +1505,11 @@
      "0.06653382"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.C_SO_rel_vs_Kenyon_CK_pct": [
-     "0.0505811",
+     "0.05058110",
      "-0.8546852"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_1_12C_5D_lt_1": [
-     "0.0827235",
+     "0.08272350",
      "0.09001351"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_2_8C_18D_lt_1": [
@@ -1525,15 +1525,15 @@
      "0.06537026"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_5_1_lt_8C_23D": [
-     "0.0504016",
-     "0.0455416"
+     "0.05040160",
+     "0.04554160"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_6_1_lt_5C_33D": [
      "0.07213897",
      "0.06910146"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.K_therm_9dPdrho_MeV": [
-     "676.585",
+     "676.5850",
      "612.1639"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.C_V_sq": [
@@ -1546,7 +1546,7 @@
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.P_over_rho_MeV": [
      "4.637885",
-     "0.263093"
+     "0.2630930"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.W_SO_MeV": [
      "776.3917",
@@ -1573,7 +1573,7 @@
      "0.1452488"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.chamber_facet_margins.facet_4_1_lt_14C_6D": [
-     "0.0500541",
+     "0.05005410",
      "0.03972942"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.chamber_facet_margins.facet_5_1_lt_8C_23D": [
@@ -1597,12 +1597,12 @@
      "-9.260671"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.P_over_rho_MeV": [
-     "7.11656",
+     "7.116560",
      "3.888556"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.W_SO_MeV": [
-     "765.776",
-     "759.32"
+     "765.7760",
+     "759.3200"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.C_SO": [
      "0.06346664",
@@ -1630,7 +1630,7 @@
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.chamber_facet_margins.facet_5_1_lt_8C_23D": [
      "0.02100413",
-     "0.0167236"
+     "0.01672360"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.chamber_facet_margins.facet_6_1_lt_5C_33D": [
      "0.05376555",
@@ -1662,7 +1662,7 @@
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.J_subsat_2over3_rho0_MeV": [
      "16.78652",
-     "16.6785"
+     "16.67850"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.kappa_sv_EOS_derived": [
      "3.268886",
@@ -1678,10 +1678,10 @@
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.droplet_skins_eos_kappa_sv_fm.Pb208_bulk": [
      "0.2697196",
-     "0.269825"
+     "0.2698250"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.droplet_skins_eos_kappa_sv_fm.Pb208_msc": [
-     "0.177943",
+     "0.1779430",
      "0.1774576"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.droplet_skins_eos_kappa_sv_fm.Ca48_bulk": [
@@ -1709,18 +1709,18 @@
    "moved_values": {
     ".upstream_noncircular_qou_scales_85dps.m_omega_VMD_MeV": [
      "775.26",
-     "766.096"
+     "766.0960"
     ],
     ".upstream_noncircular_qou_scales_85dps.lam_omega_fm": [
      "0.2545301",
      "0.2575748"
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.xi_omega": [
-     "0.825702",
+     "0.8257020",
      "0.8159417"
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.Z_V_SRC_hard_core": [
-     "0.799525",
+     "0.7995250",
      "0.8030506"
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.Z_V_SRC_bg_exp": [
@@ -1729,7 +1729,7 @@
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.Z_V_SRC_bg2": [
      "0.6762993",
-     "0.68018"
+     "0.6801800"
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.Z_V_SRC_jastrow": [
      "0.8245574",
@@ -1740,24 +1740,24 @@
      "0.9864278"
     ],
     ".part1_brueckner_src_renormalization.exact_inverted_r_c_over_lam_N_for_Z_V_SRC_req.bg_exp_r_c_over_lam_N": [
-     "0.948758",
-     "0.960107"
+     "0.9487580",
+     "0.9601070"
     ],
     ".part1_brueckner_src_renormalization.exact_inverted_r_c_over_lam_N_for_Z_V_SRC_req.jastrow_r_c_over_lam_N": [
-     "1.07135",
+     "1.071350",
      "1.084166"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.xi_omega": [
-     "0.825702",
+     "0.8257020",
      "0.8159417"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_SRC_hard_core": [
-     "0.799525",
+     "0.7995250",
      "0.8030506"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_tot_hard_core": [
      "0.5996438",
-     "0.602288"
+     "0.6022880"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_hard_core_rel_vs_req_pct": [
      "-0.9313434",
@@ -1777,7 +1777,7 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_SRC_bg2": [
      "0.6762993",
-     "0.68018"
+     "0.6801800"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_SRC_jastrow": [
      "0.8245574",
@@ -1789,7 +1789,7 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_jastrow_rel_vs_req_pct": [
      "2.170407",
-     "2.5295"
+     "2.529500"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_omega_vector_compton.r_c_fm": [
      "0.2545301",
@@ -1816,11 +1816,11 @@
      "1.372239"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_SRC_hard_core": [
-     "0.595756",
+     "0.5957560",
      "0.6014541"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_tot_hard_core": [
-     "0.446817",
+     "0.4468170",
      "0.4510906"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_hard_core_rel_vs_req_pct": [
@@ -1836,8 +1836,8 @@
      "0.4990403"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_bg_exp_rel_vs_req_pct": [
-     "-17.9686",
-     "-17.5523"
+     "-17.96860",
+     "-17.55230"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_SRC_bg2": [
      "0.4919867",
@@ -1892,7 +1892,7 @@
      "0.3831691"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_tot_jastrow": [
-     "0.28375",
+     "0.2837500",
      "0.2873768"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_jastrow_rel_vs_req_pct": [
@@ -1920,7 +1920,7 @@
      "0.4386936"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_tot_bg_exp": [
-     "0.326513",
+     "0.3265130",
      "0.3290202"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_bg_exp_rel_vs_req_pct": [
@@ -1928,12 +1928,12 @@
      "-45.64175"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_SRC_bg2": [
-     "0.232906",
+     "0.2329060",
      "0.2361661"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_SRC_jastrow": [
      "0.3444597",
-     "0.349141"
+     "0.3491410"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_tot_jastrow": [
      "0.2583447",
@@ -1945,7 +1945,7 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.xi_omega": [
      "3.029804",
-     "2.99399"
+     "2.993990"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_SRC_hard_core": [
      "0.1947407",
@@ -1956,7 +1956,7 @@
      "0.1500358"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_hard_core_rel_vs_req_pct": [
-     "-75.8698",
+     "-75.86980",
      "-75.21221"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_SRC_bg_exp": [
@@ -1976,7 +1976,7 @@
      "0.2355509"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_SRC_jastrow": [
-     "0.343582",
+     "0.3435820",
      "0.3482588"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_tot_jastrow": [
@@ -1988,7 +1988,7 @@
      "-56.84747"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.C_V_sq": [
-     "283.856",
+     "283.8560",
      "284.8537"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.E_bind_per_A_MeV": [
@@ -2008,11 +2008,11 @@
      "0.06725074"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.C_SO_rel_vs_Kenyon_CK_pct": [
-     "0.0505811",
+     "0.05058110",
      "0.2136396"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_1_12C_5D_lt_1": [
-     "0.0827235",
+     "0.08272350",
      "0.08141041"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_2_8C_18D_lt_1": [
@@ -2021,14 +2021,14 @@
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_3_neg3C_47D_lt_1": [
      "0.1525657",
-     "0.152894"
+     "0.1528940"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_4_1_lt_14C_6D": [
      "0.07387527",
      "0.07540721"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_5_1_lt_8C_23D": [
-     "0.0504016",
+     "0.05040160",
      "0.05127699"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_6_1_lt_5C_33D": [
@@ -2036,7 +2036,7 @@
      "0.07268609"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.K_therm_9dPdrho_MeV": [
-     "676.585",
+     "676.5850",
      "688.1887"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.C_V_sq": [
@@ -2049,7 +2049,7 @@
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.P_over_rho_MeV": [
      "4.637885",
-     "5.42213"
+     "5.422130"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.W_SO_MeV": [
      "776.3917",
@@ -2076,7 +2076,7 @@
      "0.1478578"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.chamber_facet_margins.facet_4_1_lt_14C_6D": [
-     "0.0500541",
+     "0.05005410",
      "0.05190495"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.chamber_facet_margins.facet_5_1_lt_8C_23D": [
@@ -2100,16 +2100,16 @@
      "-5.442249"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.P_over_rho_MeV": [
-     "7.11656",
+     "7.116560",
      "7.706978"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.W_SO_MeV": [
-     "765.776",
+     "765.7760",
      "766.9568"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.C_SO": [
      "0.06346664",
-     "0.0635645"
+     "0.06356450"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.C_SO_rel_vs_Kenyon_CK_pct": [
      "-5.425246",
@@ -2121,7 +2121,7 @@
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.chamber_facet_margins.facet_2_8C_18D_lt_1": [
      "0.09057653",
-     "0.0897936"
+     "0.08979360"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.chamber_facet_margins.facet_3_neg3C_47D_lt_1": [
      "0.1415417",
@@ -2184,7 +2184,7 @@
      "0.2697008"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.droplet_skins_eos_kappa_sv_fm.Pb208_msc": [
-     "0.177943",
+     "0.1779430",
      "0.1780293"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.droplet_skins_eos_kappa_sv_fm.Ca48_bulk": [
@@ -2216,18 +2216,18 @@
    "moved_values": {
     ".upstream_noncircular_qou_scales_85dps.m_omega_VMD_MeV": [
      "775.26",
-     "659.109"
+     "659.1090"
     ],
     ".upstream_noncircular_qou_scales_85dps.lam_omega_fm": [
      "0.2545301",
      "0.2993844"
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.xi_omega": [
-     "0.825702",
+     "0.8257020",
      "0.7019937"
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.Z_V_SRC_hard_core": [
-     "0.799525",
+     "0.7995250",
      "0.8435017"
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.Z_V_SRC_bg_exp": [
@@ -2251,19 +2251,19 @@
      "1.146545"
     ],
     ".part1_brueckner_src_renormalization.exact_inverted_r_c_over_lam_N_for_Z_V_SRC_req.bg_exp_r_c_over_lam_N": [
-     "0.948758",
+     "0.9487580",
      "1.115952"
     ],
     ".part1_brueckner_src_renormalization.exact_inverted_r_c_over_lam_N_for_Z_V_SRC_req.jastrow_r_c_over_lam_N": [
-     "1.07135",
+     "1.071350",
      "1.260148"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.xi_omega": [
-     "0.825702",
+     "0.8257020",
      "0.7019937"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_SRC_hard_core": [
-     "0.799525",
+     "0.7995250",
      "0.8435017"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_tot_hard_core": [
@@ -2300,7 +2300,7 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_jastrow_rel_vs_req_pct": [
      "2.170407",
-     "6.69065"
+     "6.690650"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_omega_vector_compton.r_c_fm": [
      "0.2545301",
@@ -2327,11 +2327,11 @@
      "1.180603"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_SRC_hard_core": [
-     "0.595756",
+     "0.5957560",
      "0.6696489"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_tot_hard_core": [
-     "0.446817",
+     "0.4468170",
      "0.5022367"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_hard_core_rel_vs_req_pct": [
@@ -2347,8 +2347,8 @@
      "0.5301554"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_bg_exp_rel_vs_req_pct": [
-     "-17.9686",
-     "-12.4117"
+     "-17.96860",
+     "-12.41170"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_SRC_bg2": [
      "0.4919867",
@@ -2380,7 +2380,7 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_hard_core_rel_vs_req_pct": [
      "-70.88499",
-     "-60.7228"
+     "-60.72280"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_SRC_bg_exp": [
      "0.4593909",
@@ -2396,14 +2396,14 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_SRC_bg2": [
      "0.2567546",
-     "0.306148"
+     "0.3061480"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_SRC_jastrow": [
      "0.3783334",
      "0.4456212"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_tot_jastrow": [
-     "0.28375",
+     "0.2837500",
      "0.3342159"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_jastrow_rel_vs_req_pct": [
@@ -2424,14 +2424,14 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_hard_core_rel_vs_req_pct": [
      "-75.74673",
-     "-66.1469"
+     "-66.14690"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_SRC_bg_exp": [
      "0.4353507",
      "0.4817479"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_tot_bg_exp": [
-     "0.326513",
+     "0.3265130",
      "0.3613109"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_bg_exp_rel_vs_req_pct": [
@@ -2439,8 +2439,8 @@
      "-40.30691"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_SRC_bg2": [
-     "0.232906",
-     "0.279761"
+     "0.2329060",
+     "0.2797610"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_SRC_jastrow": [
      "0.3444597",
@@ -2467,7 +2467,7 @@
      "0.2040591"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_hard_core_rel_vs_req_pct": [
-     "-75.8698",
+     "-75.86980",
      "-66.28688"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_SRC_bg_exp": [
@@ -2484,10 +2484,10 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_SRC_bg2": [
      "0.2322961",
-     "0.279082"
+     "0.2790820"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_SRC_jastrow": [
-     "0.343582",
+     "0.3435820",
      "0.4092402"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_tot_jastrow": [
@@ -2496,10 +2496,10 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_jastrow_rel_vs_req_pct": [
      "-57.42696",
-     "-49.2913"
+     "-49.29130"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.C_V_sq": [
-     "283.856",
+     "283.8560",
      "296.4144"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.E_bind_per_A_MeV": [
@@ -2519,11 +2519,11 @@
      "0.06851875"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.C_SO_rel_vs_Kenyon_CK_pct": [
-     "0.0505811",
+     "0.05058110",
      "2.103154"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_1_12C_5D_lt_1": [
-     "0.0827235",
+     "0.08272350",
      "0.06619437"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_2_8C_18D_lt_1": [
@@ -2532,22 +2532,22 @@
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_3_neg3C_47D_lt_1": [
      "0.1525657",
-     "0.156698"
+     "0.1566980"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_4_1_lt_14C_6D": [
      "0.07387527",
      "0.09315925"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_5_1_lt_8C_23D": [
-     "0.0504016",
+     "0.05040160",
      "0.06142102"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_6_1_lt_5C_33D": [
      "0.07213897",
-     "0.0790261"
+     "0.07902610"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.K_therm_9dPdrho_MeV": [
-     "676.585",
+     "676.5850",
      "822.6514"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.C_V_sq": [
@@ -2587,12 +2587,12 @@
      "0.1524083"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.chamber_facet_margins.facet_4_1_lt_14C_6D": [
-     "0.0500541",
+     "0.05005410",
      "0.07314079"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.chamber_facet_margins.facet_5_1_lt_8C_23D": [
      "0.03678951",
-     "0.0499819"
+     "0.04998190"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.chamber_facet_margins.facet_6_1_lt_5C_33D": [
      "0.06363141",
@@ -2604,18 +2604,18 @@
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.C_V_sq": [
      "273.8377",
-     "285.689"
+     "285.6890"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.E_bind_per_A_MeV": [
      "-6.032667",
      "1.625176"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.P_over_rho_MeV": [
-     "7.11656",
-     "14.7744"
+     "7.116560",
+     "14.77440"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.W_SO_MeV": [
-     "765.776",
+     "765.7760",
      "781.0917"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.C_SO": [
@@ -2644,7 +2644,7 @@
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.chamber_facet_margins.facet_5_1_lt_8C_23D": [
      "0.02100413",
-     "0.0311589"
+     "0.03115890"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.chamber_facet_margins.facet_6_1_lt_5C_33D": [
      "0.05376555",
@@ -2680,7 +2680,7 @@
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.kappa_sv_EOS_derived": [
      "3.268886",
-     "3.26454"
+     "3.264540"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.droplet_skins_qou_kappa_sv_fm.Pb208_msc": [
      "0.1133774",
@@ -2695,8 +2695,8 @@
      "0.2694883"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.droplet_skins_eos_kappa_sv_fm.Pb208_msc": [
-     "0.177943",
-     "0.179006"
+     "0.1779430",
+     "0.1790060"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.droplet_skins_eos_kappa_sv_fm.Ca48_bulk": [
      "0.1736004",
@@ -2723,18 +2723,18 @@
    "moved_values": {
     ".upstream_noncircular_qou_scales_85dps.m_omega_VMD_MeV": [
      "775.26",
-     "817.683"
+     "817.6830"
     ],
     ".upstream_noncircular_qou_scales_85dps.lam_omega_fm": [
      "0.2545301",
      "0.2413245"
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.xi_omega": [
-     "0.825702",
+     "0.8257020",
      "0.8708853"
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.Z_V_SRC_hard_core": [
-     "0.799525",
+     "0.7995250",
      "0.7831167"
     ],
     ".part1_brueckner_src_renormalization.exact_nucleon_compton_core_r_c_eq_lam_N.Z_V_SRC_bg_exp": [
@@ -2754,19 +2754,19 @@
      "0.9241947"
     ],
     ".part1_brueckner_src_renormalization.exact_inverted_r_c_over_lam_N_for_Z_V_SRC_req.bg_exp_r_c_over_lam_N": [
-     "0.948758",
+     "0.9487580",
      "0.8995345"
     ],
     ".part1_brueckner_src_renormalization.exact_inverted_r_c_over_lam_N_for_Z_V_SRC_req.jastrow_r_c_over_lam_N": [
-     "1.07135",
+     "1.071350",
      "1.015766"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.xi_omega": [
-     "0.825702",
+     "0.8257020",
      "0.8708853"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_SRC_hard_core": [
-     "0.799525",
+     "0.7995250",
      "0.7831167"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_tot_hard_core": [
@@ -2799,7 +2799,7 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_tot_jastrow": [
      "0.6184181",
-     "0.608344"
+     "0.6083440"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_N_nucleon_compton.Z_V_jastrow_rel_vs_req_pct": [
      "2.170407",
@@ -2815,7 +2815,7 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_omega_vector_compton.Z_S_SRC_hard_core": [
      "0.8702534",
-     "0.880959"
+     "0.8809590"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.lam_omega_vector_compton.Z_S_SRC_bg_exp": [
      "0.8524662",
@@ -2830,11 +2830,11 @@
      "1.464643"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_SRC_hard_core": [
-     "0.595756",
+     "0.5957560",
      "0.5697282"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_tot_hard_core": [
-     "0.446817",
+     "0.4468170",
      "0.4272961"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_hard_core_rel_vs_req_pct": [
@@ -2843,14 +2843,14 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_SRC_bg_exp": [
      "0.6620273",
-     "0.646853"
+     "0.6468530"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_tot_bg_exp": [
      "0.4965205",
      "0.4851398"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_bg_exp_rel_vs_req_pct": [
-     "-17.9686",
+     "-17.96860",
      "-19.84883"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_SRC_bg2": [
@@ -2863,7 +2863,7 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_tot_jastrow": [
      "0.4968956",
-     "0.481756"
+     "0.4817560"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.half_a_N47_quarter_lam_pi.Z_V_jastrow_rel_vs_req_pct": [
      "-17.90664",
@@ -2899,14 +2899,14 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_SRC_bg2": [
      "0.2567546",
-     "0.241604"
+     "0.2416040"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_SRC_jastrow": [
      "0.3783334",
      "0.3569144"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_tot_jastrow": [
-     "0.28375",
+     "0.2837500",
      "0.2676858"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.a_N47_two_pion_range.Z_V_jastrow_rel_vs_req_pct": [
@@ -2915,7 +2915,7 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.xi_omega": [
      "3.023036",
-     "3.18846"
+     "3.188460"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_SRC_hard_core": [
      "0.1957339",
@@ -2927,14 +2927,14 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_hard_core_rel_vs_req_pct": [
      "-75.74673",
-     "-78.5993"
+     "-78.59930"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_SRC_bg_exp": [
      "0.4353507",
      "0.4205003"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_tot_bg_exp": [
-     "0.326513",
+     "0.3265130",
      "0.3153752"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_bg_exp_rel_vs_req_pct": [
@@ -2942,7 +2942,7 @@
      "-47.89606"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_SRC_bg2": [
-     "0.232906",
+     "0.2329060",
      "0.2186467"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.k_F_inv_pauli_healing.Z_V_SRC_jastrow": [
@@ -2970,8 +2970,8 @@
      "0.1288322"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_hard_core_rel_vs_req_pct": [
-     "-75.8698",
-     "-78.7153"
+     "-75.86980",
+     "-78.71530"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_SRC_bg_exp": [
      "0.4347231",
@@ -2990,7 +2990,7 @@
      "0.2180607"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_SRC_jastrow": [
-     "0.343582",
+     "0.3435820",
      "0.3229456"
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_tot_jastrow": [
@@ -2999,11 +2999,11 @@
     ],
     ".part1_brueckner_src_renormalization.all_qou_scales_table.R_Bor_cloudy_bag_charge_core.Z_V_jastrow_rel_vs_req_pct": [
      "-57.42696",
-     "-59.984"
+     "-59.98400"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.C_V_sq": [
-     "283.856",
-     "279.232"
+     "283.8560",
+     "279.2320"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.E_bind_per_A_MeV": [
      "-5.916935",
@@ -3022,12 +3022,12 @@
      "0.06663415"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.C_SO_rel_vs_Kenyon_CK_pct": [
-     "0.0505811",
+     "0.05058110",
      "-0.7051842"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_1_12C_5D_lt_1": [
-     "0.0827235",
-     "0.0888096"
+     "0.08272350",
+     "0.08880960"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_2_8C_18D_lt_1": [
      "0.06117906",
@@ -3042,7 +3042,7 @@
      "0.06677483"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_5_1_lt_8C_23D": [
-     "0.0504016",
+     "0.05040160",
      "0.04634421"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.chamber_facet_margins.facet_6_1_lt_5C_33D": [
@@ -3050,7 +3050,7 @@
      "0.06960309"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm1_micro_jastrow_lamN.K_therm_9dPdrho_MeV": [
-     "676.585",
+     "676.5850",
      "622.8028"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.C_V_sq": [
@@ -3090,7 +3090,7 @@
      "0.1456153"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.chamber_facet_margins.facet_4_1_lt_14C_6D": [
-     "0.0500541",
+     "0.05005410",
      "0.04144012"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm2_micro_hardcore_lamN.chamber_facet_margins.facet_5_1_lt_8C_23D": [
@@ -3114,16 +3114,16 @@
      "-8.733201"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.P_over_rho_MeV": [
-     "7.11656",
+     "7.116560",
      "4.416026"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.W_SO_MeV": [
-     "765.776",
+     "765.7760",
      "760.3749"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.C_SO": [
      "0.06346664",
-     "0.063019"
+     "0.06301900"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm3_micro_bg_exp_lamN.C_SO_rel_vs_Kenyon_CK_pct": [
      "-5.425246",
@@ -3179,11 +3179,11 @@
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.J_subsat_2over3_rho0_MeV": [
      "16.78652",
-     "16.6964"
+     "16.69640"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.kappa_sv_EOS_derived": [
      "3.268886",
-     "3.27054"
+     "3.270540"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.droplet_skins_qou_kappa_sv_fm.Pb208_msc": [
      "0.1133774",
@@ -3198,7 +3198,7 @@
      "0.2698075"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.droplet_skins_eos_kappa_sv_fm.Pb208_msc": [
-     "0.177943",
+     "0.1779430",
      "0.1775385"
     ],
     ".part2_noncircular_nuclear_matter_eos.eos_arms.arm5_qhd1_plus_src_hc_rho.droplet_skins_eos_kappa_sv_fm.Ca48_bulk": [
@@ -3234,16 +3234,16 @@
      "6.283185"
     ],
     ".upstream_noncircular_qou_scales_85dps.Lambda_HLS_1_over_grho2": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".upstream_noncircular_qou_scales_85dps.Lambda_HLS_1_over_2grho2": [
-     "0.0143797",
+     "0.01437970",
      "0.01266515"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.zeta_quartic_vector": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.zeta_f_sat_fraction": [
      "0.1947357",
@@ -3251,7 +3251,7 @@
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.b_BB_dimless": [
      "0.001520314",
-     "0.00133904"
+     "0.001339040"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.K_V_HLS_MeV": [
      "2325.621",
@@ -3271,7 +3271,7 @@
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.dL_pot_dzeta_wr_MeV": [
      "-35.57608",
-     "-36.8062"
+     "-36.80620"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.droplet_skins_fm.Pb208_eos_msc": [
      "0.1811031",
@@ -3279,15 +3279,15 @@
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.droplet_skins_fm.Pb208_eos_bulk": [
      "0.2670149",
-     "0.268976"
+     "0.2689760"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.droplet_skins_fm.Ca48_eos_msc": [
      "0.1480628",
      "0.1490207"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.zeta_quartic_vector": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.zeta_f_sat_fraction": [
      "0.1947357",
@@ -3295,11 +3295,11 @@
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.b_BB_dimless": [
      "0.001520314",
-     "0.00133904"
+     "0.001339040"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.Lambda_V_omega_rho": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.K_V_HLS_MeV": [
      "2325.621",
@@ -3319,14 +3319,14 @@
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.L_sym_fixed_Crho_MeV": [
      "72.85484",
-     "74.2899"
+     "74.28990"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.dL_pot_dzeta_wr_MeV": [
      "-11.60046",
      "-14.24786"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.droplet_skins_fm.Pb208_eos_msc": [
-     "0.141402",
+     "0.1414020",
      "0.1466032"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.droplet_skins_fm.Pb208_eos_bulk": [
@@ -3338,8 +3338,8 @@
      "0.1277688"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.zeta_quartic_vector": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.zeta_f_sat_fraction": [
      "0.1947357",
@@ -3347,7 +3347,7 @@
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.b_BB_dimless": [
      "0.001520314",
-     "0.00133904"
+     "0.001339040"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.K_V_HLS_MeV": [
      "2325.621",
@@ -3375,15 +3375,15 @@
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.droplet_skins_fm.Pb208_eos_bulk": [
      "0.2027664",
-     "0.202506"
+     "0.2025060"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.droplet_skins_fm.Ca48_eos_msc": [
      "0.1152041",
      "0.1150647"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.zeta_quartic_vector": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.zeta_f_sat_fraction": [
      "0.1947357",
@@ -3394,8 +3394,8 @@
      "0.0008848485"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.Lambda_V_omega_rho": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.K_V_HLS_MeV": [
      "2325.621",
@@ -3410,7 +3410,7 @@
      "25.44031"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.L_sym_fixed_J_MeV": [
-     "71.9706",
+     "71.97060",
      "73.94624"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.L_sym_fixed_Crho_MeV": [
@@ -3434,8 +3434,8 @@
      "0.1269177"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.zeta_quartic_vector": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.zeta_f_sat_fraction": [
      "0.1947357",
@@ -3446,8 +3446,8 @@
      "0.001793232"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.Lambda_V_omega_rho": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.K_V_HLS_MeV": [
      "2325.621",
@@ -3467,14 +3467,14 @@
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.L_sym_fixed_Crho_MeV": [
      "73.39107",
-     "74.8512"
+     "74.85120"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.dL_pot_dzeta_wr_MeV": [
      "-11.60046",
      "-14.24786"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.droplet_skins_fm.Pb208_eos_msc": [
-     "0.142797",
+     "0.1427970",
      "0.1480634"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.droplet_skins_fm.Pb208_eos_bulk": [
@@ -3496,15 +3496,15 @@
      "5.827011"
     ],
     ".upstream_noncircular_qou_scales_85dps.Lambda_HLS_1_over_grho2": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".upstream_noncircular_qou_scales_85dps.Lambda_HLS_1_over_2grho2": [
-     "0.0143797",
+     "0.01437970",
      "0.01472578"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.zeta_f_sat_fraction": [
@@ -3548,7 +3548,7 @@
      "0.1478744"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.zeta_f_sat_fraction": [
@@ -3560,7 +3560,7 @@
      "0.001556903"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.K_V_HLS_MeV": [
@@ -3588,7 +3588,7 @@
      "-11.10984"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.droplet_skins_fm.Pb208_eos_msc": [
-     "0.141402",
+     "0.1414020",
      "0.1403896"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.droplet_skins_fm.Pb208_eos_bulk": [
@@ -3600,7 +3600,7 @@
      "0.1239914"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.zeta_f_sat_fraction": [
@@ -3644,7 +3644,7 @@
      "0.1152283"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.zeta_f_sat_fraction": [
@@ -3656,7 +3656,7 @@
      "0.001102712"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.K_V_HLS_MeV": [
@@ -3672,7 +3672,7 @@
      "25.18492"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.L_sym_fixed_J_MeV": [
-     "71.9706",
+     "71.97060",
      "71.58603"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.L_sym_fixed_Crho_MeV": [
@@ -3696,7 +3696,7 @@
      "0.1231767"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.zeta_f_sat_fraction": [
@@ -3708,7 +3708,7 @@
      "0.002011095"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.K_V_HLS_MeV": [
@@ -3736,7 +3736,7 @@
      "-11.10984"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.droplet_skins_fm.Pb208_eos_msc": [
-     "0.142797",
+     "0.1427970",
      "0.1417719"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.droplet_skins_fm.Pb208_eos_bulk": [
@@ -3745,7 +3745,7 @@
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.droplet_skins_fm.Ca48_eos_msc": [
      "0.1254594",
-     "0.124835"
+     "0.1248350"
     ]
    }
   },
@@ -3767,15 +3767,15 @@
      "5.013257"
     ],
     ".upstream_noncircular_qou_scales_85dps.Lambda_HLS_1_over_grho2": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".upstream_noncircular_qou_scales_85dps.Lambda_HLS_1_over_2grho2": [
-     "0.0143797",
+     "0.01437970",
      "0.01989437"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.zeta_f_sat_fraction": [
@@ -3788,7 +3788,7 @@
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.K_V_HLS_MeV": [
      "2325.621",
-     "2099.89"
+     "2099.890"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.K_inf_MeV": [
      "232.1672",
@@ -3796,11 +3796,11 @@
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.L_sym_fixed_J_MeV": [
      "87.74822",
-     "85.8579"
+     "85.85790"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.L_sym_fixed_Crho_MeV": [
      "87.74822",
-     "85.8579"
+     "85.85790"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.dL_pot_dzeta_wr_MeV": [
      "-35.57608",
@@ -3819,7 +3819,7 @@
      "0.1452385"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.zeta_f_sat_fraction": [
@@ -3831,12 +3831,12 @@
      "0.002103359"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.K_V_HLS_MeV": [
      "2325.621",
-     "2099.89"
+     "2099.890"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.K_inf_MeV": [
      "232.1672",
@@ -3859,7 +3859,7 @@
      "-5.308541"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.droplet_skins_fm.Pb208_eos_msc": [
-     "0.141402",
+     "0.1414020",
      "0.1265902"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.droplet_skins_fm.Pb208_eos_bulk": [
@@ -3871,7 +3871,7 @@
      "0.1154628"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.zeta_f_sat_fraction": [
@@ -3884,7 +3884,7 @@
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.K_V_HLS_MeV": [
      "2325.621",
-     "2099.89"
+     "2099.890"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.K_inf_MeV": [
      "232.1672",
@@ -3915,7 +3915,7 @@
      "0.1154628"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.zeta_f_sat_fraction": [
@@ -3927,12 +3927,12 @@
      "0.001649168"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.K_V_HLS_MeV": [
      "2325.621",
-     "2099.89"
+     "2099.890"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.K_inf_MeV": [
      "277.0168",
@@ -3943,7 +3943,7 @@
      "24.63105"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.L_sym_fixed_J_MeV": [
-     "71.9706",
+     "71.97060",
      "66.34345"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.L_sym_fixed_Crho_MeV": [
@@ -3967,7 +3967,7 @@
      "0.1147302"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.zeta_f_sat_fraction": [
@@ -3979,12 +3979,12 @@
      "0.002557551"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.K_V_HLS_MeV": [
      "2325.621",
-     "2099.89"
+     "2099.890"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.K_inf_MeV": [
      "185.6087",
@@ -4007,7 +4007,7 @@
      "-5.308541"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.droplet_skins_fm.Pb208_eos_msc": [
-     "0.142797",
+     "0.1427970",
      "0.1278025"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.droplet_skins_fm.Pb208_eos_bulk": [
@@ -4029,15 +4029,15 @@
      "6.219388"
     ],
     ".upstream_noncircular_qou_scales_85dps.Lambda_HLS_1_over_grho2": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".upstream_noncircular_qou_scales_85dps.Lambda_HLS_1_over_2grho2": [
-     "0.0143797",
+     "0.01437970",
      "0.01292631"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm1_hls_quartic_c0_lv0.zeta_f_sat_fraction": [
@@ -4081,7 +4081,7 @@
      "0.1488721"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.zeta_f_sat_fraction": [
@@ -4093,7 +4093,7 @@
      "0.001366652"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.K_V_HLS_MeV": [
@@ -4121,19 +4121,19 @@
      "-13.82048"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.droplet_skins_fm.Pb208_eos_msc": [
-     "0.141402",
+     "0.1414020",
      "0.1457903"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.droplet_skins_fm.Pb208_eos_bulk": [
      "0.2205759",
-     "0.225709"
+     "0.2257090"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm2_hls_quartic_c0_lv_hls.droplet_skins_fm.Ca48_eos_msc": [
      "0.1246094",
      "0.1272768"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.zeta_f_sat_fraction": [
@@ -4158,11 +4158,11 @@
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.L_sym_fixed_Crho_MeV": [
      "70.22775",
-     "70.5297"
+     "70.52970"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.dL_pot_dzeta_wr_MeV": [
      "-5.879192",
-     "-6.05061"
+     "-6.050610"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm3_hls_quartic_c0_lv_chiral8pi.droplet_skins_fm.Pb208_eos_msc": [
      "0.1261765",
@@ -4177,7 +4177,7 @@
      "0.1150882"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.zeta_f_sat_fraction": [
@@ -4189,7 +4189,7 @@
      "0.0009124605"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.K_V_HLS_MeV": [
@@ -4205,7 +4205,7 @@
      "25.40668"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.L_sym_fixed_J_MeV": [
-     "71.9706",
+     "71.97060",
      "73.63749"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm4_hls_quartic_c_pos_chiral_half.L_sym_fixed_Crho_MeV": [
@@ -4229,7 +4229,7 @@
      "0.1264305"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.zeta_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.zeta_f_sat_fraction": [
@@ -4241,7 +4241,7 @@
      "0.001820844"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.Lambda_V_omega_rho": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.K_V_HLS_MeV": [
@@ -4269,7 +4269,7 @@
      "-13.82048"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.droplet_skins_fm.Pb208_eos_msc": [
-     "0.142797",
+     "0.1427970",
      "0.1472403"
     ],
     ".part3_hls_quartic_boguta_bodmer_and_omega_rho_eos.hls_bb_arms.arm5_hls_quartic_c_neg_chiral_half.droplet_skins_fm.Pb208_eos_bulk": [
@@ -4308,11 +4308,11 @@
    },
    "moved_values": {
     ".partB_n44_simplicial_gluing_positive_cubic.HLS_1_over_g_rho_sq": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.alpha_HLS_matched": [
-     "1.79999",
+     "1.799990",
      "1.567815"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_1_half_step.zeta_req_rel_vs_HLS_pct": [
@@ -4324,7 +4324,7 @@
      "74.80109"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.alpha_exponent": [
-     "1.79999",
+     "1.799990",
      "1.567815"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.beta_alpha_ln_q0": [
@@ -4340,15 +4340,15 @@
      "0.0002661426"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.zeta_req_quartic_vector": [
-     "0.0287594",
-     "0.0253303"
+     "0.02875940",
+     "0.02533030"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.zeta_f_sat_fraction": [
      "0.1947357",
      "0.1715165"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.K_inf_MeV": [
-     "260.556",
+     "260.5560",
      "279.4687"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.L_sym_LV_0_MeV": [
@@ -4360,12 +4360,12 @@
      "74.22337"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.L_sym_LV_chiral8pi_MeV": [
-     "66.3075",
+     "66.30750",
      "66.28576"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_2_canonical_thermal_step.zeta_req_rel_vs_HLS_pct": [
      "10.06189",
-     "24.9616"
+     "24.96160"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_2_canonical_thermal_step.L_sym_LV_HLS_MeV": [
      "71.99968",
@@ -4386,11 +4386,11 @@
    "assertion_changes": {},
    "moved_values": {
     ".partB_n44_simplicial_gluing_positive_cubic.HLS_1_over_g_rho_sq": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.alpha_HLS_matched": [
-     "1.79999",
+     "1.799990",
      "1.847486"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_1_half_step.zeta_req_rel_vs_HLS_pct": [
@@ -4402,12 +4402,12 @@
      "72.32044"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.alpha_exponent": [
-     "1.79999",
+     "1.799990",
      "1.847486"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.beta_alpha_ln_q0": [
      "0.1878122",
-     "0.192768"
+     "0.1927680"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.b_eff_positive_cubic": [
      "0.001259991",
@@ -4418,7 +4418,7 @@
      "0.0003541569"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.zeta_req_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02945156"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.zeta_f_sat_fraction": [
@@ -4426,7 +4426,7 @@
      "0.1994224"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.K_inf_MeV": [
-     "260.556",
+     "260.5560",
      "257.1311"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.L_sym_LV_0_MeV": [
@@ -4438,7 +4438,7 @@
      "71.75758"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.L_sym_LV_chiral8pi_MeV": [
-     "66.3075",
+     "66.30750",
      "66.30895"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_2_canonical_thermal_step.zeta_req_rel_vs_HLS_pct": [
@@ -4469,11 +4469,11 @@
    },
    "moved_values": {
     ".partB_n44_simplicial_gluing_positive_cubic.HLS_1_over_g_rho_sq": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.alpha_HLS_matched": [
-     "1.79999",
+     "1.799990",
      "2.583326"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_1_half_step.zeta_req_rel_vs_HLS_pct": [
@@ -4485,7 +4485,7 @@
      "66.09835"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.alpha_exponent": [
-     "1.79999",
+     "1.799990",
      "2.583326"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.beta_alpha_ln_q0": [
@@ -4494,14 +4494,14 @@
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.b_eff_positive_cubic": [
      "0.001259991",
-     "0.00160639"
+     "0.001606390"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.c_eff_positive_quartic": [
      "0.0003386167",
      "0.0006195857"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.zeta_req_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.03978874"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.zeta_f_sat_fraction": [
@@ -4509,7 +4509,7 @@
      "0.2694175"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.K_inf_MeV": [
-     "260.556",
+     "260.5560",
      "219.1377"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.L_sym_LV_0_MeV": [
@@ -4521,7 +4521,7 @@
      "66.23411"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.L_sym_LV_chiral8pi_MeV": [
-     "66.3075",
+     "66.30750",
      "66.23411"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_2_canonical_thermal_step.zeta_req_rel_vs_HLS_pct": [
@@ -4552,11 +4552,11 @@
    },
    "moved_values": {
     ".partB_n44_simplicial_gluing_positive_cubic.HLS_1_over_g_rho_sq": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.alpha_HLS_matched": [
-     "1.79999",
+     "1.799990",
      "1.602847"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_1_half_step.zeta_req_rel_vs_HLS_pct": [
@@ -4568,7 +4568,7 @@
      "74.48669"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.alpha_exponent": [
-     "1.79999",
+     "1.799990",
      "1.602847"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.beta_alpha_ln_q0": [
@@ -4577,14 +4577,14 @@
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.b_eff_positive_cubic": [
      "0.001259991",
-     "0.00115618"
+     "0.001156180"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.c_eff_positive_quartic": [
      "0.0003386167",
-     "0.000276687"
+     "0.0002766870"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.zeta_req_quartic_vector": [
-     "0.0287594",
+     "0.02875940",
      "0.02585263"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.zeta_f_sat_fraction": [
@@ -4592,7 +4592,7 @@
      "0.1750533"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.K_inf_MeV": [
-     "260.556",
+     "260.5560",
      "276.3691"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.L_sym_LV_0_MeV": [
@@ -4604,7 +4604,7 @@
      "73.90149"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_hls_matched.L_sym_LV_chiral8pi_MeV": [
-     "66.3075",
+     "66.30750",
      "66.29072"
     ],
     ".partB_n44_simplicial_gluing_positive_cubic.gluing_arms.n44_alpha_2_canonical_thermal_step.zeta_req_rel_vs_HLS_pct": [
@@ -4665,7 +4665,7 @@
     ],
     ".part1_microscopic_sigma_omega_lorentz_split.sakurai_chiral_vmd_vector_channel.m_omega_vmd_MeV": [
      "775.26",
-     "766.096"
+     "766.0960"
     ],
     ".part1_microscopic_sigma_omega_lorentz_split.sakurai_chiral_vmd_vector_channel.g_omega_sakurai": [
      "17.69014",
@@ -4683,7 +4683,7 @@
     ],
     ".part1_microscopic_sigma_omega_lorentz_split.sakurai_chiral_vmd_vector_channel.m_omega_vmd_MeV": [
      "775.26",
-     "659.109"
+     "659.1090"
     ],
     ".part1_microscopic_sigma_omega_lorentz_split.sakurai_chiral_vmd_vector_channel.g_omega_sakurai": [
      "17.69014",
@@ -4701,7 +4701,7 @@
     ],
     ".part1_microscopic_sigma_omega_lorentz_split.sakurai_chiral_vmd_vector_channel.m_omega_vmd_MeV": [
      "775.26",
-     "817.683"
+     "817.6830"
     ],
     ".part1_microscopic_sigma_omega_lorentz_split.sakurai_chiral_vmd_vector_channel.g_omega_sakurai": [
      "17.69014",
@@ -4767,7 +4767,7 @@
      "-34.19798"
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.screening_convergence_at_N47.omega_x_8p33_sh4_over_200": [
-     "0.999967",
+     "0.9999670",
      "0.9999834"
     ]
    }
@@ -4782,11 +4782,11 @@
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.m_v_ksrf1_from_qou_fpi_MeV": [
      "775.26",
-     "766.096"
+     "766.0960"
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.alpha_omega_sakurai_ksrf1": [
      "24.90306",
-     "24.3178"
+     "24.31780"
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.nn_pair_ksrf1_ope_u_star": [
      "1.576429",
@@ -4813,7 +4813,7 @@
      "-27.28602"
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.screening_convergence_at_N47.omega_x_8p33_sh4_over_200": [
-     "0.999967",
+     "0.9999670",
      "0.9999626"
     ]
    }
@@ -4837,11 +4837,11 @@
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.m_v_ksrf1_from_qou_fpi_MeV": [
      "775.26",
-     "659.109"
+     "659.1090"
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.alpha_omega_sakurai_ksrf1": [
      "24.90306",
-     "18.0"
+     "18"
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.nn_pair_ksrf1_ope_u_star": [
      "1.576429",
@@ -4849,7 +4849,7 @@
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.fcc_4shell_static_ksrf1_ope_u_star": [
      "1.420819",
-     "1.6422"
+     "1.642200"
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.fcc_4shell_static_ksrf1_ope_E_MeV": [
      "-12.05884",
@@ -4868,7 +4868,7 @@
      "-16.14381"
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.screening_convergence_at_N47.omega_x_8p33_sh4_over_200": [
-     "0.999967",
+     "0.9999670",
      "0.9998394"
     ]
    }
@@ -4883,7 +4883,7 @@
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.m_v_ksrf1_from_qou_fpi_MeV": [
      "775.26",
-     "817.683"
+     "817.6830"
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.alpha_omega_sakurai_ksrf1": [
      "24.90306",
@@ -4914,7 +4914,7 @@
      "-33.20652"
     ],
     ".mechanismB_noncircular_fcc_two_yukawa_85dps.screening_convergence_at_N47.omega_x_8p33_sh4_over_200": [
-     "0.999967",
+     "0.9999670",
      "0.9999814"
     ]
    }
