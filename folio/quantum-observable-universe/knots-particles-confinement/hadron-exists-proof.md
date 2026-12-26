@@ -60,12 +60,22 @@ $\sigma_1^{-3}\sigma_2^{-2}\sigma_3^{-3} \in B_4$: the strands $1, 2$ close to o
 component through $\sigma_1^{-3}$, the strands $3, 4$ to the other through
 $\sigma_3^{-3}$, and the two components meet only in the clasp $\sigma_2^{-2}$.
 The same cone count, from the same point, has again a single crossing pair, of
-sign $-1$, among its $42 \times 42$ pairs. Deleting either component leaves the closure of $\sigma_1^{-3}$ on two
-strands, a left-handed trefoil, so the components have the constituents' knot
-type. This identification is part of the narrative only: the Lean proves the
-primality of the closure of $\sigma_1^{-3}$ in $B_2$ and the linking number and
-non-splitness of the $B_4$ closure, but not the knot type of the $B_4$ closure's
-components.
+sign $-1$, among its $42 \times 42$ pairs.
+
+Each component, taken alone, is a left-handed trefoil. The component through
+strands $1, 2$ consists of exactly the pieces of those two strands and their
+closing arcs. Through the clasp $\sigma_2^{-2}$, strand $2$ makes a short
+excursion to position $3$ and back, and once the other component is
+removed nothing stands in its way. Pull that excursion straight while every
+other vertex stays fixed. On each piece of the braid the two strands either
+move by a common translation or keep their order in depth, so they never meet
+along the way. The end of the motion is the closure of $\sigma_1^{-3}$ on two
+strands, the left-handed trefoil. The component through strands $3, 4$ is
+treated in the same way, with its closing arcs lowered to the levels of
+strands $1, 2$ during the same straight-line motion, which carries
+$\sigma_3^{-3}$ onto $\sigma_1^{-3}$. A straight-line motion of a polygonal
+link that stays embedded is a sequence of Δ-moves, so the components have the
+constituents' knot type.
 
 A split link has linking number $0$. Suppose the link is Δ-equivalent to one
 whose components lie on the two sides of a horizontal plane. Coning from a point

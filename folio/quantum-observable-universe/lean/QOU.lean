@@ -401,6 +401,7 @@ import BraidKnotOctonion.Topology.PL.FanDrop
 import BraidKnotOctonion.Topology.PL.GenBraid.Basic
 import BraidKnotOctonion.Topology.PL.GenBraid.BraidedLevel
 import BraidKnotOctonion.Topology.PL.GenBraid.Closure
+import BraidKnotOctonion.Topology.PL.GenBraid.CycleEdges
 import BraidKnotOctonion.Topology.PL.GenBraid.LevelClosure
 import BraidKnotOctonion.Topology.PL.GenBraid.LiftedBasic
 import BraidKnotOctonion.Topology.PL.GenBraid.LiftedClosure
@@ -1820,6 +1821,7 @@ import QOU.BraidsAndKnots.GenBraid.BraidRelation
 import QOU.BraidsAndKnots.GenBraid.BraidedClosure
 import QOU.BraidsAndKnots.GenBraid.ConjMoves
 import QOU.BraidsAndKnots.GenBraid.Conjugation
+import QOU.BraidsAndKnots.GenBraid.HadronTrefoil
 import QOU.BraidsAndKnots.GenBraid.ConwayGenus
 import QOU.BraidsAndKnots.GenBraid.CrossingNumber
 import QOU.BraidsAndKnots.GenBraid.DiagramConway
