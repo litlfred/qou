@@ -6,8 +6,8 @@ import Mathlib.Algebra.BigOperators.Fin
 # The nearly Kähler tensors of the six-sphere
 
 The tangent space of `S⁶ = G₂/SU(3)` is `ℂ³`. The automorphism of order 3 is multiplication by a
-cube root of unity `ω`, and the component of the bracket in the complement is a multiple of the conjugate
-cross product `[X, Y]_𝔪 = conj (X × Y)`.
+cube root of unity `ω`, and the component of the bracket in the complement is a multiple of the
+conjugate cross product `[X, Y]_𝔪 = conj (X × Y)`.
 
 Here this is done for `S³` in place of `ℂ³`, where `S` is a commutative algebra with an involution
 over a commutative ring `R`, with `ω² + ω + 1 = 0` and `ω* = ω²`. The metric is
