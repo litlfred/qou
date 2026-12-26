@@ -3207,7 +3207,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`H-burning limit ~0.08 M_☉` to `~150 M_☉` | `—` | "
             f"`0e-109` (Salpeter closure) | `0` | `—` | No | "
             f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.EddingtonLuminosityAndStellarMassBoundsBridge`, [witness](computations/standard_model/eddington-luminosity-and-stellar-mass-bounds-bridge.witness.json)): "
-            f"links QOU $\\sigma_T$ and $G_N$ via exact `960` quartic ratio to $M_{{\\mathrm{{Ch}}}}(\\mathrm{{C/O}}) = {_fmt_fixed(_m(eddl['pillar2_eddington_quartic_and_ch_bridge_85dps']['M_Ch_CO_Msun']), 3)}\\,M_\\odot$ and `{_fmt_fixed(_m(eddl['pillar3_kumar_hbmm_and_ccr_window_85dps']['stellar_existence_window_span_ratio']), 0)}x` stellar existence window |"
+            f"links QOU $\\sigma_T$ and the measured $G_N$ via exact `960` quartic ratio to $M_{{\\mathrm{{Ch}}}}(\\mathrm{{C/O}}) = {_fmt_fixed(_m(eddl['pillar2_eddington_quartic_and_ch_bridge_85dps']['M_Ch_CO_Msun']), 3)}\\,M_\\odot$ and `{_fmt_fixed(_m(eddl['pillar3_kumar_hbmm_and_ccr_window_85dps']['stellar_existence_window_span_ratio']), 0)}x` stellar existence window |"
         ),
         (
             f"| $e^+e^- \\to \\mu^+\\mu^-$ $\\gamma$–$Z$ forward–backward asymmetry (`6` colliders) & LEP-1 $Z$ lineshape | "
@@ -6553,7 +6553,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _EXTERNAL_F_TAGS: dict[str, tuple[str, ...]] = {
         # F22 (14->0), F23 (13->0), F24 (3->0), F25 (11->0), F28 (1->0), & F29 (64->0) COMPLETELY RETIRED (6 / 9 Strangler F-IDs at 0)!
         # All 63/63 baseline + 12 bonus F29 continuum probes now have machine-checked sorry-free ring-first Lean 4 discrete-substrate derivations (19 QOUSubstrate*.lean modules in QOU.lean) + passing 0-float witnesses.
-        # F26: External CODATA G_N & IAU GM_sun instead of QOU G_N (honest structural boundary pending conj:gravitational-coupling-fefferman)
+        # F26: External CODATA G_N & IAU GM_sun. The paper derives no value of Newton's constant
+        # (def:gravitational-constant, prop:gravitational-coupling-scale). Which of the two reaches
+        # each row's headline numbers is said in _MEASURED_INPUT_LABELS (owner tap 2026-12-26 12:56Z).
         "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F26",),
         "gr-precision-pulsar-and-n28-bounds-bridge.witness.json": ("F26",),
         "black-hole-thermo-qnm-and-n28-ringdown-bridge.witness.json": ("F26",),
@@ -6561,7 +6563,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "eddington-luminosity-and-stellar-mass-bounds-bridge.witness.json": ("F26",),
         "gw-chirp-mass-peters-mathews-and-tidal-bridge.witness.json": ("F26",),
         "inflation-starobinsky-higgs-and-bicep-keck-bridge.witness.json": ("F26",),
-        "stellar-fusion-gamow-peak-and-hoyle-bridge.witness.json": ("F26",),
         # F27: External COBE/Planck cosmic epoch boundary inputs (all empirical cosmology fits eliminated via exact virial cubic & QED Peebles ODE)
         "cosmology-relic-neutrino-and-recombination-bridge.witness.json": ("F26", "F27"),
         "blackbody-stefan-boltzmann-wien-and-cmb-bridge.witness.json": ("F27",),
@@ -6614,7 +6615,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "isgmr-breathing-mode-and-incompressibility-bridge.witness.json": "uses CODATA α",
         "neutron-skin-and-pygmy-dipole-resonance-bridge.witness.json": "uses CODATA α",
         "nuclear-wave12-alpha-decay-wkb-gamow.witness.json": "at measured Q_α (AME2020)",
-        "chandrasekhar-limit-and-polytrope-stability-bridge.witness.json": "uses CODATA m_u in M_Ch and CODATA m_n in the OV scale",
+        "chandrasekhar-limit-and-polytrope-stability-bridge.witness.json": "M_Ch and the OV mass use measured G; uses CODATA m_u in M_Ch and CODATA m_n in the OV scale",
         "delta-omega-kstar-decays-bridge.witness.json": "uses PDG m_ρ, m_K*, m_K, m_π",
         "doubly-heavy-baryons-bc-tetraquarks-bridge.witness.json": "Karliner–Rosner relations evaluated on PDG 2024 hadron masses",
         "electroweak-f6-f7-running-bridge.witness.json": "F6 scales run from PDG couplings",
@@ -6639,6 +6640,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # Owner tap 2026-12-26 12:44Z (see the F22 entries above): NuFIT read through a witness.
         "cevns-and-solar-msw-resonance-bridge.witness.json": "the solar MSW arm uses NuFIT 6.0 mixing angles and Δm² (via the neutrino-msw witness)",
         "neutrinoless-double-beta-and-majorana-bounds-bridge.witness.json": "uses NuFIT 6.0 mixing angles and Δm²₂₁, Δm²₃₁ (via the neutrino-msw witness)",
+        # Owner tap 2026-12-26 12:56Z: say which rows use measured G. Read off by shifting G by one
+        # part in 10^6 at fixed GM_sun and re-running the producers.
+        "gr-precision-pulsar-and-n28-bounds-bridge.witness.json": "deflection, pulsar decay and area ratio use the measured solar GM and do not depend on G; the N28 suppression uses measured G",
+        "black-hole-thermo-qnm-and-n28-ringdown-bridge.witness.json": "ringdown and shadow values use the measured solar GM and do not depend on G",
+        "gw-chirp-mass-peters-mathews-and-tidal-bridge.witness.json": "chirp times and orbital decay use the measured solar GM and do not depend on G",
+        "inflation-starobinsky-higgs-and-bicep-keck-bridge.witness.json": "n_s and r do not depend on G; the scales in GeV use measured G",
+        "eddington-luminosity-and-stellar-mass-bounds-bridge.witness.json": "stellar masses use measured G; the 960 ratio does not depend on it",
+        "cosmology-relic-neutrino-and-recombination-bridge.witness.json": "r_s, θ_* and Ω_ν h² use measured G",
+        "neutron-star-rmf-eos-tov-gw170817.witness.json": "masses and radii use measured G",
+        "stellar-fusion-gamow-peak-and-hoyle-bridge.witness.json": "uses the measured solar luminosity, solar-model minor-branch fluxes and core temperature; does not use G",
     }
     _FIT_F_IDS: set[str] = set()  # All empirical external fits in F22, F23 (CLN), F24 (NR), F27 (BN/HS) eliminated!
     _EXT_INPUT_F_IDS = {"F22", "F23", "F24", "F25", "F26", "F27", "F28", "F30"}
