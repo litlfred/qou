@@ -69,6 +69,18 @@ theorem surjective_of_injective_of_finrank_eq {V W : Type*} [AddCommGroup V] [Mo
     rw [LinearMap.finrank_range_of_inj hinj, hdim]
   exact LinearMap.range_eq_top.mp (Submodule.eq_top_of_finrank_eq hrange)
 
+omit [CharZero k] in
+/-- The block form of `surjective_of_injective_of_finrank_eq`: an injective algebra map into a
+product of endomorphism algebras of submodules, of equal dimension, is onto. Stated over an
+abstract family of submodules so that elaboration does not unfold a concrete carrier. -/
+theorem surjective_of_injective_of_finrank_eq_blocks {ι : Type*} [Fintype ι]
+    {M : ι → Type*} [∀ i, AddCommGroup (M i)] [∀ i, Module k (M i)]
+    (S : ∀ i, Submodule k (M i)) [∀ i, FiniteDimensional k (S i)]
+    {A : Type*} [Ring A] [Algebra k A]
+    (f : A →ₐ[k] ∀ i, Module.End k (S i)) (hinj : Function.Injective f)
+    (hdim : finrank k A = finrank k (∀ i, Module.End k (S i))) : Function.Surjective f :=
+  surjective_of_injective_of_finrank_eq (k := k) f.toLinearMap hinj hdim
+
 /-- **The criterion.** `spechtProduct` is bijective as soon as the block dimensions sum to `n!`.
 
 Everything else W1+W3 asks for is already in place: the map is partition-indexed by
@@ -80,12 +92,11 @@ theorem spechtProduct_bijective_of_sum_sq (n : ℕ)
       = Nat.factorial n) :
     Function.Bijective (spechtProduct (k := k) n) := by
   refine ⟨spechtProduct_injective (k := k) n, ?_⟩
-  refine surjective_of_injective_of_finrank_eq (k := k)
-    (V := MonoidAlgebra k (Perm (Fin n)))
-    (W := ∀ i : PartitionIndex n, Module.End k (SpechtSubmodule (k := k) i.diagram))
-    (spechtProduct (k := k) n).toLinearMap (spechtProduct_injective (k := k) n) ?_
+  exact surjective_of_injective_of_finrank_eq_blocks
+    (fun i : PartitionIndex n => SpechtSubmodule (k := k) i.diagram) (spechtProduct (k := k) n)
+    (spechtProduct_injective (k := k) n) (by
   rw [SpechtBlockDimension.finrank_group_algebra (k := k) n,
-    SpechtBlockDimension.finrank_specht_blocks (k := k) n, h]
+    SpechtBlockDimension.finrank_specht_blocks (k := k) n, h])
 
 /-- **The algebra isomorphism, conditional on the dimension count.**
 
