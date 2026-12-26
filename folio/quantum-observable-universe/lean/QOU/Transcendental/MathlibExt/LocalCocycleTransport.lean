@@ -32,7 +32,7 @@ path is the fibre coordinate of the endpoint of its lift starting at `1`.
 
 Everything here is general topology; nothing about `ℂ`, connections or braids is used.
 
-Archimedean step: T3 `core_coordChange`. The remaining 21 statement(s) of this file are one per module in the `LocalCocycleTransport/` chain; import `QOU.Transcendental.MathlibExt.LocalCocycleTransport.GaugeLocal` for all of them.
+Archimedean step: T3 `val_of`. The remaining 22 statement(s) of this file are one per module in the `LocalCocycleTransport/` chain; import `QOU.Transcendental.MathlibExt.LocalCocycleTransport.GaugeLocal` for all of them.
 
 -/
 
@@ -100,9 +100,6 @@ noncomputable def core : FiberBundleCore X X (Disc G) where
     simp only [Disc.val_of]
     congr 1
     group
-
-theorem core_coordChange (i j y : X) (g : Disc G) :
-    C.core.coordChange i j y g = Disc.of (g.val * (C.P i y * (C.P j y)⁻¹)) := rfl
 
 /-- The fibre coordinate of a point of the total space, as an element of `G`. -/
 def fib (p : C.core.TotalSpace) : G := Disc.val (G := G) p.2

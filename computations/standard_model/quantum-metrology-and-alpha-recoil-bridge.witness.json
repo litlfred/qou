@@ -1,0 +1,297 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:43:18.050588+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge (exact SymPy ring verification)"
+    },
+    {
+      "name": "si_von_klitzing_conductance_duality_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.si_von_klitzing_conductance_duality"
+    },
+    {
+      "name": "si_josephson_flux_duality_exact",
+      "computed": "0e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.si_josephson_flux_duality"
+    },
+    {
+      "name": "si_von_klitzing_josephson_product_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.si_von_klitzing_josephson_product"
+    },
+    {
+      "name": "si_flux_conductance_triad_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.si_flux_conductance_triad"
+    },
+    {
+      "name": "si_maxwell_eps0_mu0_c2_exact",
+      "computed": "0e-99",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.si_vacuum_impedance_maxwell_identities"
+    },
+    {
+      "name": "si_mu0_proportional_to_formC_alpha_exact",
+      "computed": "0e-99",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.si_vacuum_impedance_maxwell_identities"
+    },
+    {
+      "name": "electron_length_ladder_geometric_mean_exact",
+      "computed": "0e-99",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.electron_length_ladder_geometric_ratio"
+    },
+    {
+      "name": "electron_length_ladder_strict_ordering",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.electron_length_ladder_strict_ordering"
+    },
+    {
+      "name": "compton_wavelength_2pi_relation_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.compton_reduced_and_full_relation"
+    },
+    {
+      "name": "bohr_rydberg_4pi_a0_Rinf_eq_alpha_exact",
+      "computed": "0e-98",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.bohr_rydberg_exact_identity"
+    },
+    {
+      "name": "hartree_rydberg_exact",
+      "computed": "0e-98",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.hartree_rydberg_exact_identity"
+    },
+    {
+      "name": "thomson_cross_section_alpha4_a0_scaling_exact",
+      "computed": "0e-98",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.thomson_cross_section_ladder_scaling"
+    },
+    {
+      "name": "magneton_bohr_over_nuclear_eq_mp_over_me_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.magneton_mass_ratio_identity"
+    },
+    {
+      "name": "magneton_bohr_strictly_exceeds_nuclear",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.magneton_bohr_exceeds_nuclear"
+    },
+    {
+      "name": "formC_alpha_inv_localized_inside_cs_rb_bracket",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.alpha_tension_bracket_localization"
+    },
+    {
+      "name": "formC_chi2_strictly_prefers_rb2020_over_cs2018",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.alpha_recoil_chi2_preference_criterion"
+    },
+    {
+      "name": "recoil_shift_doubling_law_verified",
+      "computed": "0e-89",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.recoil_quadratic_sensitivity_doubling"
+    },
+    {
+      "name": "vacuum_opposite_monotonicity_at_formC_vs_rb",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumMetrologyAndAlphaRecoilBridge.vacuum_permeability_increases_permittivity_decreases_with_alpha"
+    },
+    {
+      "name": "stefan_boltzmann_exact_si_value_window",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateCondensedMatterContinuumBridge: exact 2019 SI photon-gas radiation constant 2 pi^5 k_B^4 / (15 h^3 c^2)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "quantum-metrology-and-alpha-recoil-bridge",
+  "scriptFile": "quantum_metrology_and_alpha_recoil_bridge_probe.py",
+  "scriptHash": "d7dec8c59941",
+  "scriptCommitSha": "931364313badc56e6c631a08d53fa4888374dd02",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/quantum_metrology_and_alpha_recoil_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/quantum_metrology_and_alpha_recoil_bridge_probe.py"
+  },
+  "description": "105-dps flint.arb (85-dps output) + exact SymPy verification of QuantumMetrologyAndAlphaRecoilBridge.lean: exact 2019 SI quantum standards, Form C EM vacuum & atomic metrology ladder, and 4-experiment 1/alpha tension discriminator.",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge",
+    "substrate_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json",
+      "substrate_anchors": [
+        "Cal_e (m_e_MeV), Cal_q (q0_proton, m_p/m_e), Cal_pi (m_pi_pm_MeV)",
+        "Form-C Bloch B_3 alpha_EM + exact 2019 SI (h, c, e, k_B)"
+      ],
+      "R_K_rel_diff_vs_substrate": "8.4130131437377256261e-86",
+      "K_J_rel_diff_vs_substrate": "5.2511494809379425765e-86",
+      "Z_0_rel_diff_vs_substrate": "1.8322951876729583975e-80",
+      "noncircular_R_inf_m_inv_from_substrate": "10973731.56862455967547359340292430573469005836838865387346753620988882011191017570507",
+      "noncircular_m_e_kg_from_Cal_e": "9.109383713868747429561729044296266153208376522066753069409706456161061356220240114839e-31"
+    },
+    "sympy_stage_t2_defects": {
+      "si_RK_G0_defect": 0,
+      "si_KJ_Phi0_defect": 0,
+      "si_RK_KJ_defect": 0,
+      "si_flux_cond_triad_defect": 0,
+      "si_maxwell_eps0_mu0_c2_defect": 0,
+      "ladder_geom_mean_defect": 0,
+      "bohr_rydberg_defect": 0,
+      "hartree_rydberg_defect": 0,
+      "recoil_quadratic_defect": 0,
+      "chi2_diff_defect": 0
+    },
+    "qou_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_inv_formC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "alpha_formC": "0.007297352564507380249201508448229833543184044895385182486701431008332181939963557472999",
+      "m_p_over_m_e_q0": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
+      "a_e_wave5_qou": "0.001159652180516640242553436224005547191723578027687554588189110129847246486805889320252"
+    },
+    "exact_si2019_quantum_standards_85dps": {
+      "R_K_ohm": "25812.80745930450666004551670608744304245727322140342176832971607322896576857271653228",
+      "K_J_Hz_per_V": "483597848416983.6324476582850545281353533511866004014460969749920320417978068040828092",
+      "G_0_S": "7.748091729863650646680823323308763943587286047673370919563838303160735477574139476927e-5",
+      "Phi_0_Wb": "2.067833848461929323081115412147497340171545654934323552243241615019084094319652897896e-15",
+      "sigma_SB_W_m2_K4": "5.670374419184429453970996731889230875840122970291303682405461737053948160626523326083e-8"
+    },
+    "formC_em_vacuum_and_metrology_ladder_85dps": {
+      "Z_0_ohm": "376.7303134205819520274614088468960256122375689602095097824514657476582021110501745486",
+      "mu_0_N_per_A2": "1.256637061298526569429112885978259084864094776394306456443448840022713987391404538098e-6",
+      "mu_0_over_4pi_1e7_minus_1_ppb": "-0.1093320658543626455144373022140902488281151938344387054389805173914006625443318033458",
+      "eps_0_F_per_m": "8.854187818588436496205369507533169238959052563906395739997721033838430353191641833829e-12",
+      "a_0_m": "5.291772105317017284977277734074948180975935432836753334987744443326405713323289743482e-11",
+      "lambda_C_m": "2.426310235380317115937720622816556523967953871322357201316977878550033740587986948963e-12",
+      "lambda_C_bar_m": "3.861592674352375476687459559380935984644142926161766419168544728551941721755346276295e-13",
+      "r_e_m": "2.817940320526822007772358297290240050077943885846921326375355247231083880887875523081e-15",
+      "sigma_T_m2": "6.652458705364313991363790659560659658590011073084384572965031897218076604612032239265e-29",
+      "R_inf_from_me_m_inv": "10973731.56866220847034178794940497115719408606892376898903190929783695727957185813781",
+      "m_e_from_Rinf_formC_kg": "9.109383713480622345000839656268107340694590128079431745902288950494861820072425018752e-31",
+      "E_h_J": "4.359744722406691725010115098537004321078647228898689648604088396024967871947255838250e-18",
+      "E_h_eV": "27.21138624723378486750615724269140927365844500824676019213552203149261426532110964646",
+      "mu_B_J_per_T": "9.274010065738068820809693068550259745047620198913348180039207701164790519287546322482e-24",
+      "mu_N_J_per_T": "5.050783739259592030605129785693193529088591074649492603624319562244174227102262373656e-27"
+    },
+    "comparison_boundary_experimental": {
+      "note": "Experimental 1/alpha and CODATA 2022 benchmarks recorded for zero-fit comparison ONLY; never asserted.",
+      "alpha_inv_four_experiments": {
+        "CODATA_2022": {
+          "exp": "137.035999177(21)",
+          "pull_sigma": "-0.1573447293",
+          "rel_ppb": "-0.02411219924"
+        },
+        "Fan_2023_Northwestern_ae": {
+          "exp": "137.035999166(15)",
+          "pull_sigma": "0.5130507123",
+          "rel_ppb": "0.05615867897"
+        },
+        "Morel_2020_LKB_Rb_recoil": {
+          "exp": "137.035999206(11)",
+          "pull_sigma": "-2.936749029",
+          "rel_ppb": "-0.2357354236"
+        },
+        "Parker_2018_Berkeley_Cs_recoil": {
+          "exp": "137.035999046(27)",
+          "pull_sigma": "4.729472618",
+          "rel_ppb": "0.9318409876"
+        },
+        "Rb2020_vs_Cs2018_tension_sigma": "5.4879547",
+        "Delta_chi2_Cs_minus_Rb": "13.74341639",
+        "implied_Cs_recoil_h_over_m_shift_ppb": "-1.863681973"
+      },
+      "codata_2022_metrology_pulls_sigma": {
+        "Z_0": "0.14545681",
+        "a_0": "-1.4997892",
+        "r_e": "0.20632314",
+        "sigma_T": "0.42631289",
+        "m_e_from_Rinf_formC": "-0.14977773",
+        "mu_N": "-0.025254981"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

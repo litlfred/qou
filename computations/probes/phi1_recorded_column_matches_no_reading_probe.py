@@ -127,7 +127,8 @@ def engine():
     """mpf engine; a FUNCTION so mp.dps is raised before the first mpf."""
     from mpmath import mp, mpf
 
-    mp.dps = 40
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(40, mp.dps))
     q0 = mpf("1.10998")
     h = q0 - 1 / q0
     CD = {frozenset("pp"): (mpf(1), mpf(0)), frozenset("nn"): (mpf(1), -h),

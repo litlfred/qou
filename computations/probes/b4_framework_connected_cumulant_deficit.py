@@ -155,7 +155,11 @@ def main() -> int:
     # NEW under convention D, and a strengthening rather than a weakening: b4 is
     # not merely small, it is negative against a positive target.
     wb.add_assertion("framework_b4_wrong_sign", computed=str(bool(b4_wrong_sign)), expected="True")
-    out = wb.save(extra={"auditOnly": True})
+    out = wb.save(extra={
+        "auditOnly": True,
+        "q0Anchor": "independent",
+        "q0AnchorReason": "multiplicative complete-graph connected-cumulant comparison against AME binding energies; no q0 dependence",
+    })
 
     print("=== Framework connected-cumulant deficit (multiplicative complete-graph) ===")
     print(f"  binding MeV:  D={float(BD):.3f}  3He={float(B3He):.3f}  3H={float(B3H):.3f}  4He={float(B4):.3f}")

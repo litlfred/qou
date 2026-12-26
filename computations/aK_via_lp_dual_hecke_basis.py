@@ -305,7 +305,8 @@ def main() -> int:
         )
         w.add_assertion(
             f"strong_duality[{r['atom']}]",
-            computed=r["duality_gap"], expected=0.0, tolerance=1e-6,
+            computed=r.get("duality_gap_str", str(r["duality_gap"])),
+            expected="0", tolerance="1e-6",
             unit="absolute", source="primal_obj = dual_obj",
         )
 

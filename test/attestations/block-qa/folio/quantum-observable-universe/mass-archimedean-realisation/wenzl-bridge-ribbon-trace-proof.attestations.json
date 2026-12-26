@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-ribbon-trace-proof",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-ribbon-trace-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dac89d037f81",
+          "ts": "c25425a78411"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R12-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "581e57f930fd5c9eafcc591734cf476482fce5d8",
+        "evidence": "Proof explains the Lean: Step 1 = gens_quadratic/cross_braid (yang_baxter')/gens_comm and heckeRep_incl; Step 2 = the conditional-expectation facts ptrR_whiskerRight_comp, trR_ptrR, ptrR_id_smul (circle = delta), ptrR_cross (curl = twist); Step 3 = tower_markov (:63-99: T_n(1)=delta^(n+1), inclusion factor delta cancelled by deltai, Markov via cyclicity then bimodule property); Step 4 = markovTrace_unique. Opens with the mechanism (Jones conditional expectation). Nit, not blocking: Step 2 writes the bimodule property on the left, eps((a x id) o y) = a o eps(y); Lean uses the right-hand form eps(y o (a x id)) = eps(y) o a (tower_markov hε, End mul = reversed composition); both hold and cyclicity makes them interchangeable."
+      }
+    ]
+  }
+}

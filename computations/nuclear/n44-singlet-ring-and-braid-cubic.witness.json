@@ -1,0 +1,468 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python-flint 0.9.0 + mpmath 1.3.0",
+  "computedAt": "2026-12-25T13:29:48.596938+00:00",
+  "commitSha": "0dc267232763bd751877230579070a5cc198c531",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_identities_zero_defects",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Independent SymPy verification of all 6 algebraic N44 triality & gluing laws"
+    },
+    {
+      "name": "su3_casimir_div3_iff_triality_zero_all_36_irreps",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N44SingletRingAndBraidCubicBridge.su3_casimir_divisible_by_3_iff_triality_zero"
+    },
+    {
+      "name": "n44_unique_colour_singlet_split_3_3_and_all_4_fractional_splits_break_degeneracy",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N44SingletRingAndBraidCubicBridge.n44_unique_colour_singlet_cell_split"
+    },
+    {
+      "name": "n44_simplicial_gluing_yields_positive_cubic_and_vacuum_stable_quartic_all_arms",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N44SingletRingAndBraidCubicBridge.n44_simplicial_gluing_positive_cubic_and_curvature"
+    },
+    {
+      "name": "n44_canonical_alpha2_hits_K_inf_within_1sigma_and_L_sym_within_1sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Zero-fit N44 alpha=2 (q_0^2) gives K_inf = 247.0 MeV (+0.35 sigma), L_sym = 72.00 MeV (+0.47 sigma), zeta within +10.1% of HLS 1/g_rho^2"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_and_arb_rel_radius_below_1e105",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "120-dps python-flint arb relative ball radius and 115-dps mpmath relative cross-check both < 1e-105"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 69,
+  "computation": "n44-singlet-ring-and-braid-cubic",
+  "scriptFile": "n44_singlet_ring_and_braid_cubic_probe.py",
+  "scriptHash": "961eabebf04f",
+  "scriptCommitSha": "0dc267232763bd751877230579070a5cc198c531",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/n44_singlet_ring_and_braid_cubic_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/n44_singlet_ring_and_braid_cubic_probe.py"
+  },
+  "description": "Zero-fit, zero-quadrature 120-dps python-flint arb + 115-dps mpmath witness backing QOU.Nuclear.N44SingletRingAndBraidCubicBridge: proves U_q(sl_3) colour-singlet Z/3-triality integrality for N44 and shows that N44's exact thermal-step gluing (s_0/s_4 = q_0^2) generates positive Boguta-Bodmer b_N44 = +0.001362 > 0, vacuum-stable c_N44 = +0.000409 > 0, and K_inf = 247.0 MeV (+0.35 sigma) with 7/7 magic numbers preserved.",
+  "contentBlock": "QOU.Nuclear.N44SingletRingAndBraidCubicBridge",
+  "parameters": {
+    "flint_working_dps": 120,
+    "mpmath_working_dps": 115,
+    "output_dps": 85,
+    "flint_version": "0.9.0",
+    "duration_ms": 3322
+  },
+  "data": {
+    "protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "quadrature_calls": 0,
+      "fake_retirements": 0,
+      "lean_module": "QOU.Nuclear.N44SingletRingAndBraidCubicBridge",
+      "flint_working_dps": 120,
+      "mpmath_working_dps": 115,
+      "output_dps": 85,
+      "max_rel_arb_ball_radius": "1.4257756e-116",
+      "flint_vs_mpmath_max_rel_diff": "4.1552702e-114"
+    },
+    "symbolic_stage_t2_verification": {
+      "total_symbolic_defects": 0,
+      "identities": {
+        "su3_casimir_triality_split": "0",
+        "z3_galois_a1_annihilation": "0",
+        "z3_galois_a2_annihilation": "0",
+        "n44_gluing_first_deriv": "0",
+        "n44_gluing_second_deriv": "0",
+        "n44_curvature_excess_identity": "0"
+      }
+    },
+    "partA_n44_colour_singlet_triality_integrality": {
+      "su3_casimir_triality_audit": {
+        "irreps_exhaustively_checked": 36,
+        "all_36_casimir_div3_iff_triality_zero": true,
+        "all_charged_irreps_three_C2_mod3_eq_1": true,
+        "low_lying_irreps_m_plus_n_le_3": [
+          {
+            "dynkin_m_n": [
+              0,
+              0
+            ],
+            "dimension": 1,
+            "three_C2": 0,
+            "triality_mod3": 0,
+            "integer_q_power": true,
+            "three_C2_mod3": 0
+          },
+          {
+            "dynkin_m_n": [
+              0,
+              1
+            ],
+            "dimension": 3,
+            "three_C2": 4,
+            "triality_mod3": 2,
+            "integer_q_power": false,
+            "three_C2_mod3": 1
+          },
+          {
+            "dynkin_m_n": [
+              0,
+              2
+            ],
+            "dimension": 6,
+            "three_C2": 10,
+            "triality_mod3": 1,
+            "integer_q_power": false,
+            "three_C2_mod3": 1
+          },
+          {
+            "dynkin_m_n": [
+              0,
+              3
+            ],
+            "dimension": 10,
+            "three_C2": 18,
+            "triality_mod3": 0,
+            "integer_q_power": true,
+            "three_C2_mod3": 0
+          },
+          {
+            "dynkin_m_n": [
+              1,
+              0
+            ],
+            "dimension": 3,
+            "three_C2": 4,
+            "triality_mod3": 1,
+            "integer_q_power": false,
+            "three_C2_mod3": 1
+          },
+          {
+            "dynkin_m_n": [
+              1,
+              1
+            ],
+            "dimension": 8,
+            "three_C2": 9,
+            "triality_mod3": 0,
+            "integer_q_power": true,
+            "three_C2_mod3": 0
+          },
+          {
+            "dynkin_m_n": [
+              1,
+              2
+            ],
+            "dimension": 15,
+            "three_C2": 16,
+            "triality_mod3": 2,
+            "integer_q_power": false,
+            "three_C2_mod3": 1
+          },
+          {
+            "dynkin_m_n": [
+              2,
+              0
+            ],
+            "dimension": 6,
+            "three_C2": 10,
+            "triality_mod3": 2,
+            "integer_q_power": false,
+            "three_C2_mod3": 1
+          },
+          {
+            "dynkin_m_n": [
+              2,
+              1
+            ],
+            "dimension": 15,
+            "three_C2": 16,
+            "triality_mod3": 1,
+            "integer_q_power": false,
+            "three_C2_mod3": 1
+          },
+          {
+            "dynkin_m_n": [
+              3,
+              0
+            ],
+            "dimension": 10,
+            "three_C2": 18,
+            "triality_mod3": 0,
+            "integer_q_power": true,
+            "three_C2_mod3": 0
+          }
+        ]
+      },
+      "sixth_root_split_separation": {
+        "split_1_5": {
+          "a_tet_sixth": 1,
+          "b_oct_sixth": 5,
+          "colour_triality_a_mod3": 1,
+          "colour_triality_b_mod3": 2,
+          "colour_singlet_allowed": false,
+          "w_T": "0.9827602153726922297898770",
+          "w_O": "0.9167223803561138096413672",
+          "link_closure_resid": "0e-119",
+          "k1_tet_vs_oct_split_pct": "7.20368962640",
+          "k2_tet_vs_oct_split_pct": "14.9263106951",
+          "k4_4He_edge_shift_vs_canon_pct": "3.53921461282",
+          "B_4He_s10_MeV": "23.57650228342542025243285",
+          "B_O6_edges_s01_MeV": "14.75977754892695855517126"
+        },
+        "split_2_4": {
+          "a_tet_sixth": 2,
+          "b_oct_sixth": 4,
+          "colour_triality_a_mod3": 2,
+          "colour_triality_b_mod3": 1,
+          "colour_singlet_allowed": false,
+          "w_T": "0.9658176409193804168931573",
+          "w_O": "0.9328037155110772498571910",
+          "link_closure_resid": "0e-119",
+          "k1_tet_vs_oct_split_pct": "3.53921461282",
+          "k2_tet_vs_oct_split_pct": "7.20368962640",
+          "k4_4He_edge_shift_vs_canon_pct": "1.75422085242",
+          "B_4He_s10_MeV": "23.44972414513948270548726",
+          "B_O6_edges_s01_MeV": "15.01869664446032444873605"
+        },
+        "split_3_3": {
+          "a_tet_sixth": 3,
+          "b_oct_sixth": 3,
+          "colour_triality_a_mod3": 0,
+          "colour_triality_b_mod3": 0,
+          "colour_singlet_allowed": true,
+          "w_T": "0.9491671528006758263373515",
+          "w_O": "0.9491671528006758263373515",
+          "link_closure_resid": "0e-119",
+          "k1_tet_vs_oct_split_pct": "0e-117",
+          "k2_tet_vs_oct_split_pct": "0e-117",
+          "k4_4He_edge_shift_vs_canon_pct": "0e-117",
+          "B_4He_s10_MeV": "23.32513163465304576332804",
+          "B_O6_edges_s01_MeV": "15.28215775275842134071317"
+        },
+        "split_4_2": {
+          "a_tet_sixth": 4,
+          "b_oct_sixth": 2,
+          "colour_triality_a_mod3": 1,
+          "colour_triality_b_mod3": 2,
+          "colour_singlet_allowed": false,
+          "w_T": "0.9328037155110772498571910",
+          "w_O": "0.9658176409193804168931573",
+          "link_closure_resid": "0e-119",
+          "k1_tet_vs_oct_split_pct": "-3.41823590806",
+          "k2_tet_vs_oct_split_pct": "-6.71962844889",
+          "k4_4He_edge_shift_vs_canon_pct": "-1.72397846273",
+          "B_4He_s10_MeV": "23.20268707221357057891940",
+          "B_O6_edges_s01_MeV": "15.55024055075628749998069"
+        },
+        "split_5_1": {
+          "a_tet_sixth": 5,
+          "b_oct_sixth": 1,
+          "colour_triality_a_mod3": 2,
+          "colour_triality_b_mod3": 1,
+          "colour_singlet_allowed": false,
+          "w_T": "0.9167223803561138096413672",
+          "w_O": "0.9827602153726922297898770",
+          "link_closure_resid": "0e-119",
+          "k1_tet_vs_oct_split_pct": "-6.71962844889",
+          "k2_tet_vs_oct_split_pct": "-12.9877228329",
+          "k4_4He_edge_shift_vs_canon_pct": "-3.41823590806",
+          "B_4He_s10_MeV": "23.08235342765933688520158",
+          "B_O6_edges_s01_MeV": "15.82302611309837020199949"
+        }
+      }
+    },
+    "partB_n44_simplicial_gluing_positive_cubic": {
+      "bare_mexican_hat_f0_500_b_MH": "-0.0019497441308942628902",
+      "HLS_1_over_g_rho_sq": "0.028759403674214544299",
+      "alpha_HLS_matched": "1.7999896348672184065",
+      "preserved_magic_chamber_facets": {
+        "facet_1_12C_5D_lt_1": "0.0559250361583350132",
+        "facet_2_8C_18D_lt_1": "0.0433134156089507507",
+        "facet_3_neg3C_47D_lt_1": "0.159265352781241074",
+        "facet_4_1_lt_14C_6D": "0.105140146548191794",
+        "facet_5_1_lt_8C_23D": "0.0682672463785285419",
+        "facet_6_1_lt_5C_33D": "0.0833049948899407034"
+      },
+      "gluing_arms": {
+        "n44_alpha_1_half_step": {
+          "description": "Single half-step attenuation q_0^{+1 Phi / Phi_0}",
+          "alpha_exponent": "1.0000000000000000000",
+          "beta_alpha_ln_q0": "0.1043407203195195123159063",
+          "b_eff_positive_cubic": "0.0007911204419209978473001663",
+          "c_eff_positive_quartic": "0.0001181173300245526860557283",
+          "vacuum_stable_c_gt_0": true,
+          "opposite_sign_vs_mexican_hat": true,
+          "zeta_req_quartic_vector": "0.016611308966977286196",
+          "zeta_req_rel_vs_HLS_pct": "-42.24042628",
+          "zeta_f_sat_fraction": "0.11247852090467629900",
+          "M_star_over_M_N": "0.5341012378546263153175509166890988207678772254841594909823307598779360822334231914400",
+          "C_SO": "0.06937452515451547452445255961260516026652822631733114214427339115890488974185128669252",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "K_inf_MeV": "344.8424896041309768030383088203838290267351677633645006497265020811252632180560452769",
+          "J_sym_fixed_MeV": "27.69948603180714218572953",
+          "L_sym_LV_0_MeV": "90.04774318704358352053172",
+          "L_sym_LV_HLS_MeV": "72.73706145838010951315123896293694655056247219896955191772450096580269171872392187386",
+          "L_sym_LV_chiral8pi_MeV": "66.09835434872831621264983",
+          "curvature_excess_identity_resid_MeV3": "0e-111",
+          "flint_vs_mpmath_max_rel_diff": "3.6174463e-114"
+        },
+        "n44_alpha_hls_matched": {
+          "description": "Exact HLS-matched attenuation q_0^{+alpha_HLS Phi / Phi_0} (zeta = 1/g_rho^2)",
+          "alpha_exponent": "1.7999896348672184065",
+          "beta_alpha_ln_q0": "0.1878122150697144832328690",
+          "b_eff_positive_cubic": "0.001259990926107346486860605",
+          "c_eff_positive_quartic": "0.0003386167497137110384506252",
+          "vacuum_stable_c_gt_0": true,
+          "opposite_sign_vs_mexican_hat": true,
+          "zeta_req_quartic_vector": "0.028759403674214544299",
+          "zeta_req_rel_vs_HLS_pct": "0e-114",
+          "zeta_f_sat_fraction": "0.19473571852807427054",
+          "M_star_over_M_N": "0.5341012378546263153175509166890988207678772254841594909823307598779360822334231914400",
+          "C_SO": "0.06937452515451547452445255961260516026652822631733114214427339115890488974185128669252",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "K_inf_MeV": "260.5559501040759129085088777862740875821766094058070909042884704311703116633888132543",
+          "J_sym_fixed_MeV": "27.69948603180714218572953",
+          "L_sym_LV_0_MeV": "87.42126685913339886322587",
+          "L_sym_LV_HLS_MeV": "72.16018202030203281325136395700293184561175402092131989954975467140548741061260013756",
+          "L_sym_LV_chiral8pi_MeV": "66.30750250088190191072001",
+          "curvature_excess_identity_resid_MeV3": "0e-110",
+          "flint_vs_mpmath_max_rel_diff": "3.6156688e-114"
+        },
+        "n44_alpha_2_canonical_thermal_step": {
+          "description": "Canonical N44 full open-to-bulk thermal step q_0^{+2 Phi / Phi_0} (s_0 / s_4 = q_0^2)",
+          "alpha_exponent": "2.0000000000000000000",
+          "beta_alpha_ln_q0": "0.2086814406390390246318126",
+          "b_eff_positive_cubic": "0.001358128867395277090908553",
+          "c_eff_positive_quartic": "0.0004055477450600864861328381",
+          "vacuum_stable_c_gt_0": true,
+          "opposite_sign_vs_mexican_hat": true,
+          "zeta_req_quartic_vector": "0.031653142217652971660",
+          "zeta_req_rel_vs_HLS_pct": "10.06188646",
+          "zeta_f_sat_fraction": "0.21432980541778637090",
+          "M_star_over_M_N": "0.5341012378546263153175509166890988207678772254841594909823307598779360822334231914400",
+          "C_SO": "0.06937452515451547452445255961260516026652822631733114214427339115890488974185128669252",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "K_inf_MeV": "247.0469221509982487718176263057443520185459620200821696792012158560585875059094259376",
+          "J_sym_fixed_MeV": "27.69948603180714218572953",
+          "L_sym_LV_0_MeV": "86.84215272055175722687679",
+          "L_sym_LV_HLS_MeV": "71.99967987312181308300670565034063350039505046476789889294114377846502996652740419220",
+          "L_sym_LV_chiral8pi_MeV": "66.30753951946431674889128",
+          "curvature_excess_identity_resid_MeV3": "0e-111",
+          "flint_vs_mpmath_max_rel_diff": "4.1552702e-114"
+        },
+        "n44_alpha_5over2_sensitivity": {
+          "description": "Sensitivity arm q_0^{+(5/2) Phi / Phi_0}",
+          "alpha_exponent": "2.5000000000000000000",
+          "beta_alpha_ln_q0": "0.2608518007987987807897657",
+          "b_eff_positive_cubic": "0.001574181051543391915120871",
+          "c_eff_positive_quartic": "0.0005875782400845742008066757",
+          "vacuum_stable_c_gt_0": true,
+          "opposite_sign_vs_mexican_hat": true,
+          "zeta_req_quartic_vector": "0.038653411365429344871",
+          "zeta_req_rel_vs_HLS_pct": "34.40268722",
+          "zeta_f_sat_fraction": "0.26173003867103629064",
+          "M_star_over_M_N": "0.5341012378546263153175509166890988207678772254841594909823307598779360822334231914400",
+          "C_SO": "0.06937452515451547452445255961260516026652822631733114214427339115890488974185128669252",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "K_inf_MeV": "222.2427565878872743565898039337236615936983737531964678173948251429687938439014599208",
+          "J_sym_fixed_MeV": "27.69948603180714218572953",
+          "L_sym_LV_0_MeV": "85.50682306611702686657099",
+          "L_sym_LV_HLS_MeV": "71.58795390937340992576431951510929948990024825641491662483317571745786463539468053607",
+          "L_sym_LV_chiral8pi_MeV": "66.25001880793929674989865",
+          "curvature_excess_identity_resid_MeV3": "0e-111",
+          "flint_vs_mpmath_max_rel_diff": "4.0343456e-114"
+        }
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "All empirical nuclear binding, incompressibility, and symmetry-energy benchmarks reside strictly on the comparison target side. Zero experimental EOS parameters enter any N44 triality split or thermal-step gluing potential.",
+      "targets": {
+        "B_4He_AME2020_MeV": {
+          "value": "28.2956624",
+          "uncertainty": "0.0000008",
+          "units": "MeV",
+          "citation": "AME2020: M. Wang et al., Chin. Phys. C 45 (2021) 030003, DOI:10.1088/1674-1137/abddaf",
+          "role": "experimental_comparison_target_only"
+        },
+        "K_inf_ISGMR_MeV": {
+          "value": "240",
+          "uncertainty": "20",
+          "units": "MeV",
+          "citation": "U. Garg & G. Colo, Prog. Part. Nucl. Phys. 101 (2018) 55-95, DOI:10.1016/j.ppnp.2018.03.001",
+          "role": "experimental_comparison_target_only"
+        },
+        "J_sym_empirical_MeV": {
+          "value": "31.7",
+          "uncertainty": "3.2",
+          "units": "MeV",
+          "citation": "M. Oertel, M. Hempel, T. Klahn, S. Typel, Rev. Mod. Phys. 89 (2017) 015007, DOI:10.1103/RevModPhys.89.015007",
+          "role": "experimental_comparison_target_only"
+        },
+        "L_sym_empirical_MeV": {
+          "value": "58.7",
+          "uncertainty": "28.1",
+          "units": "MeV",
+          "citation": "M. Oertel, M. Hempel, T. Klahn, S. Typel, Rev. Mod. Phys. 89 (2017) 015007, DOI:10.1103/RevModPhys.89.015007",
+          "role": "experimental_comparison_target_only"
+        },
+        "QHD1_linear_K_inf_ref_MeV": {
+          "value": "545",
+          "uncertainty": "30",
+          "units": "MeV",
+          "citation": "J. D. Walecka, Ann. Phys. 83 (1974) 491 & B. D. Serot & J. D. Walecka, Adv. Nucl. Phys. 16 (1986) 1",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    },
+    "honest_section_3b_cond_verdict": {
+      "fake_retirements": 0,
+      "partA_status": "Proved algebraically over Z and [CommRing R] that U_q(sl_3) ribbon twists carry integer q-powers iff colour triality vanishes (3 | 3 C_2(m,n) <=> 3 | (m-n)), the Z/3-triality fixed subring of R[r]/(r^3 - s) is R itself, and all 4 unequal sixth-root splits (1,5), (2,4), (4,2), (5,1) carry nonzero triality while breaking k=1/k=2 tet-vs-oct edge degeneracy by +-3.54% to +-14.93%.",
+      "partB_status": "Attenuating the attractive 2-body scalar bond by N44's exact single thermal-step cell-gluing factor s_0 / s_4 = q_0^2 (alpha = 2, 0 fitted parameters) yields a strictly positive cubic b_N44 = +0.001362 > 0 (opposite sign to bare O(4) Mexican-Hat b_MH = -0.001950 < 0), strictly positive vacuum-stable quartic c_N44 = +0.000409 > 0, K_inf = 247.0 MeV (+0.35 sigma vs Garg & Colo 240 +/- 20 MeV!), zeta_req = 0.03165 (+10.06% vs HLS 1/g_rho^2 = 0.02876), and L_sym = 72.00 MeV (+0.47 sigma) with all 6 facets of the 7/7 magic chamber preserved. Deriving the exact continuum mapping from discrete N44 cell gluing q^{-k/2} to the continuum exponential q^{+2 Phi/Phi_0} directly from the simplicial braid path integral remains an honest open boundary."
+    },
+    "elapsed_ms": 3322
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483000000"
+}

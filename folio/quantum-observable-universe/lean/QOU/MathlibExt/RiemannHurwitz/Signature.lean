@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Group.Multiset.Basic
 import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Zify
 import Mathlib.Tactic.Ring
@@ -86,7 +86,9 @@ theorem triple_ge {a b c : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c)
     have hz0 : (0 : ℚ) < z := by exact_mod_cast (show 0 < z by omega)
     have e : 1 - ((x : ℚ)⁻¹ + (y : ℚ)⁻¹ + (z : ℚ)⁻¹) =
         ((x * y * z : ℚ) - (x * y + y * z + z * x)) / (x * y * z) := by
-      field_simp; ring
+      rw [eq_div_iff (by positivity)]
+      linear_combination (-((y : ℚ) * z)) * mul_inv_cancel₀ hx0.ne' +
+        (-((x : ℚ) * z)) * mul_inv_cancel₀ hy0.ne' + (-((x : ℚ) * y)) * mul_inv_cancel₀ hz0.ne'
     rw [e] at hp ⊢
     have hxyz : (0 : ℚ) < x * y * z := by positivity
     have hlt : (x * y + y * z + z * x : ℚ) < x * y * z := by

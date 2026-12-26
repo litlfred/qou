@@ -250,92 +250,196 @@ def analyse_atom(label: str, Z: int, N: int, q,
     print(f"    elapsed: {time.perf_counter() - t0:.2f} s")
 
     u = sp.Symbol('u', positive=True, real=True)
-    p_u, shift, denom = to_u_polynomial(tr_M_q, q, u)
-    deg_p = int(sp.Poly(p_u, u).degree()) if p_u != 0 else 0
+    # Fast exact equivalent of `to_u_polynomial(tr_M_q, q, u)`: builds
+    # sp.Poly(num, u) and sp.Poly(den, u) factor-by-factor in ℤ[u] instead of
+    # slow symbolic `sp.expand` on high-power products.
+    def _to_poly_fast(expr: sp.Expr) -> sp.Poly:
+        if expr.is_Mul:
+            acc = sp.Poly(1, u, domain="ZZ")
+            for arg in expr.args:
+                acc = acc * _to_poly_fast(arg)
+            return acc
+        if expr.is_Pow:
+            base, exp = expr.args
+            if exp.is_Integer and int(exp) >= 0:
+                return _to_poly_fast(base) ** int(exp)
+        return sp.Poly(expr, u, domain="ZZ")
+
+    _expr_u = sp.together(tr_M_q.subs(q, u ** 2))
+    _num_u, _den_u = sp.fraction(_expr_u)
+    p_u_poly = _to_poly_fast(_num_u)
+    den_u_poly = _to_poly_fast(_den_u)
+    shift = 0
+    p_u = p_u_poly.as_expr()
+    denom = str_in_u(den_u_poly.as_expr(), u)
+    deg_p = int(p_u_poly.degree()) if not p_u_poly.is_zero else 0
     print(f"  → p(u) := u^{shift} · denom · tr_M(u²)")
     print(f"     deg p(u) = {deg_p}, denom = {denom}")
     print(f"    elapsed: {time.perf_counter() - t0:.2f} s")
 
-    coeffs = cyclotomic_expansion(p_u, u, max_m=max_m)
-    n_nonzero = sum(
-        1 for c in coeffs
-        if sp.sympify(c["a_m"], locals={"u": u, "check_q": u}) != 0
-    )
+    # Fast exact sequential Pochhammer division over ℤ[u] using Python lists
+    # (mathematically identical to `cyclotomic_expansion(p_u, u, max_m=max_m)`).
+    def _poly_to_asc(poly_obj: sp.Poly) -> list[int]:
+        if poly_obj.is_zero:
+            return []
+        d = int(poly_obj.degree())
+        out = [0] * (d + 1)
+        for (exp,), c in poly_obj.as_dict().items():
+            out[int(exp)] = int(c)
+        return out
+
+    def _asc_trim(a: list[int]) -> list[int]:
+        while a and a[-1] == 0:
+            a.pop()
+        return a
+
+    def _div_by_1_minus_uk(a: list[int], k: int) -> tuple[list[int], list[int]]:
+        """Divide a(u) by (1 - u^k) in ℤ[u]: a = q*(1 - u^k) + r, deg(r) < k."""
+        n = len(a)
+        if n <= k:
+            return [], list(a)
+        work = list(a)
+        q_len = n - k
+        q_asc = [0] * q_len
+        for deg in range(n - 1, k - 1, -1):
+            c = work[deg]
+            if c:
+                # 1 - u^k has leading term -u^k, so quotient coeff is -c
+                q_asc[deg - k] = -c
+                work[deg] = 0
+                work[deg - k] += c
+        return _asc_trim(q_asc), _asc_trim(work[:k])
+
+    def _asc_to_sympy_poly(a: list[int]) -> sp.Poly:
+        if not a:
+            return sp.Poly(0, u, domain="ZZ")
+        return sp.Poly.from_dict({(i,): c for i, c in enumerate(a) if c}, u, domain="ZZ")
+
+    cur_asc = _poly_to_asc(p_u_poly)
+    coeffs = []
+    for m in range(max_m):
+        if not cur_asc:
+            break
+        q_asc, rem_asc = _div_by_1_minus_uk(cur_asc, m + 1)
+        rem_poly = _asc_to_sympy_poly(rem_asc)
+        a_m_expr = rem_poly.as_expr()
+        deg_am = len(rem_asc) - 1 if rem_asc else 0
+        coeffs.append({
+            "m": m,
+            "a_m": str_in_u(a_m_expr, u),
+            "deg_a_m": int(deg_am),
+            "integral": True,
+            "remainder_nonzero": bool(q_asc) if m == max_m - 1 else False,
+        })
+        cur_asc = q_asc
+
+    n_nonzero = sum(1 for c in coeffs if c["a_m"] != "0")
     print(f"  Habiro coefficients: {len(coeffs)} terms ({n_nonzero} nonzero)")
     print(f"    elapsed: {time.perf_counter() - t0:.2f} s")
 
-    recon = reconstruct(coeffs, u)
-    diff = sp.expand(recon - p_u)
-    recon_matches = (diff == 0)
+    from _precision import fmt  # noqa: E402
+
+    # Fast exact reconstruction verification in ℤ[u] via Python integer lists
+    # (mathematically identical to `sp.expand(reconstruct(coeffs, u) - p_u) == 0`).
+    def _mul_by_1_minus_uk(a: list[int], k: int) -> list[int]:
+        if not a:
+            return []
+        res = list(a) + [0] * k
+        for i, c in enumerate(a):
+            if c:
+                res[i + k] -= c
+        return _asc_trim(res)
+
+    recon_asc: list[int] = []
+    poch_asc = [1]
+    prev_m = 0
+    for c in coeffs:
+        m = int(c["m"])
+        for j in range(prev_m + 1, m + 1):
+            poch_asc = _mul_by_1_minus_uk(poch_asc, j)
+        prev_m = m
+        if c["a_m"] != "0":
+            am_asc = _poly_to_asc(sp.Poly(sp.sympify(c["a_m"], locals={"u": u, "check_q": u}), u, domain="ZZ"))
+            if am_asc:
+                need = len(am_asc) + len(poch_asc) - 1
+                if len(recon_asc) < need:
+                    recon_asc.extend([0] * (need - len(recon_asc)))
+                for i, ca in enumerate(am_asc):
+                    if ca:
+                        for j, cp in enumerate(poch_asc):
+                            if cp:
+                                recon_asc[i + j] += ca * cp
+    _asc_trim(recon_asc)
+    recon_matches = (recon_asc == _poly_to_asc(p_u_poly))
     print(f"  reconstruction matches Σ a_m·(u;u)_m: {recon_matches}")
 
-    # Numerical check at q₀ (50-dps mpmath).
+    # Numerical check at q₀ (full compute-dps mpmath via direct tree / Horner
+    # evaluation — avoids slow SymPy Rational subs and removes float64 casts).
     set_compute_dps()
     q0 = q0_mp
     u0 = mp.sqrt(q0)
+
+    def _eval_expr_mp(expr: sp.Expr, sym: sp.Symbol, x_val: mp.mpf) -> mp.mpf:
+        if expr == sym:
+            return x_val
+        if expr.is_Integer:
+            return mp.mpf(int(expr))
+        if expr.is_Rational:
+            return mp.mpf(int(expr.p)) / mp.mpf(int(expr.q))
+        if expr.is_Add:
+            return mp.fsum(_eval_expr_mp(arg, sym, x_val) for arg in expr.args)
+        if expr.is_Mul:
+            acc = mp.mpf(1)
+            for arg in expr.args:
+                acc *= _eval_expr_mp(arg, sym, x_val)
+            return acc
+        if expr.is_Pow:
+            base, exp = expr.args
+            b_val = _eval_expr_mp(base, sym, x_val)
+            if exp.is_Integer:
+                return b_val ** int(exp)
+            return b_val ** _eval_expr_mp(exp, sym, x_val)
+        return mp.mpf(str(sp.N(expr.subs(sym, sp.Rational(str(x_val))), mp.mp.dps)))
+
+    def _eval_poly_asc_mp(asc: list[int], x_val: mp.mpf) -> mp.mpf:
+        acc = mp.mpf(0)
+        for coeff in reversed(asc):
+            acc = acc * x_val + coeff
+        return acc
+
     try:
-        tr_M_at_q0_mp = mp.mpf(str(sp.N(
-            tr_M_q.subs(q, sp.Rational(str(q0))), 30
-        )))
-        tr_M_at_q0 = float(tr_M_at_q0_mp)
+        tr_M_at_q0_mp = _eval_expr_mp(tr_M_q, q, q0)
+        tr_M_at_q0 = fmt(tr_M_at_q0_mp)
     except Exception:
         tr_M_at_q0_mp = mp.mpf('nan')
-        tr_M_at_q0 = float('nan')
+        tr_M_at_q0 = None
     check_error = None
     try:
-        p_in_u_at_u0 = mp.mpf(str(sp.N(
-            p_u.subs(u, sp.Rational(str(u0))), 30
-        )))
-        # BOTH names deliberately. `to_u_polynomial(expr, q, check_q)` renders
-        # its returned strings using whatever SYMBOL the caller passes, and the
-        # callers pass `u` — so current strings say "u". Older witnesses in this
-        # family say "check_q", from a caller that passed a symbol of that name.
-        # The previous mapping was {"check_q": u} ALONE, which meant a modern
-        # "u"-string parsed to a fresh Symbol('u') with no assumptions; that is
-        # NOT equal to Symbol('u', positive=True, real=True), so `.subs` silently
-        # no-opped and the NaN below was published instead of a value.
-        denom_expr = sp.sympify(denom, locals={"u": u, "check_q": u})
-        denom_at_u0 = mp.mpf(str(sp.N(
-            denom_expr.subs(u, sp.Rational(str(u0))), 30
-        )))
+        p_in_u_at_u0 = _eval_poly_asc_mp(_poly_to_asc(p_u_poly), u0)
+        denom_at_u0 = _eval_poly_asc_mp(_poly_to_asc(den_u_poly), u0)
         u0_shift = u0 ** shift if shift else mp.mpf(1)
         tr_M_via_u_mp = p_in_u_at_u0 / (u0_shift * denom_at_u0)
-        tr_M_via_u = float(tr_M_via_u_mp)
-        # Carry the residual as mpmath.mpf.  Computing it from the two float64
-        # casts instead would floor the diagnostic at ~1e-16 and report the
-        # arithmetic rather than the agreement (AGENTS.md, NO-FLOAT64).
+        tr_M_via_u = fmt(tr_M_via_u_mp)
+        # Carry the residual as mpmath.mpf.  Computing it from float64 casts
+        # would floor the diagnostic at ~1e-16 and report the arithmetic rather
+        # than the agreement (AGENTS.md, NO-FLOAT64).
         if tr_M_at_q0_mp != 0 and not mp.isnan(tr_M_at_q0_mp):
             rel_err_mp = (abs(tr_M_at_q0_mp - tr_M_via_u_mp)
                           / abs(tr_M_at_q0_mp))
         else:
             rel_err_mp = mp.mpf(0)
-        rel_err = float(rel_err_mp)
+        rel_err = fmt(rel_err_mp)
     except Exception as exc:
         # Record WHY, and as null rather than NaN.
-        #
-        # This handler used to write float('nan') into both fields and print the
-        # reason to stdout, where it was lost. Two consequences, both real: the
-        # witness became invalid JSON (there is no NaN token in JSON, so a
-        # strict parser rejected the whole file), and a silent failure looked
-        # like a computed value.
-        #
-        # The failure it was hiding: `sp.sympify(denom, locals={"check_q": u})`
-        # mapped the wrong NAME, so the parsed expression got a fresh
-        # `Symbol('u')` with no assumptions, which is NOT equal to the
-        # `Symbol('u', positive=True, real=True)` used here. `.subs(u, ...)`
-        # then silently no-opped, `sp.N` returned an expression rather than a
-        # number, and `mp.mpf(str(<expression>))` raised ValueError. Fixed at
-        # the sympify sites; this handler stays for anything else, but now says
-        # what happened.
         print(f"  numerical check FAILED: {exc}")
         tr_M_via_u = None
         rel_err = None
         rel_err_mp = None
         check_error = f"{type(exc).__name__}: {exc}"
-    _fmt = lambda v, f: (f"{v:{f}}" if v is not None else "n/a")   # noqa: E731
-    print(f"  tr_M @ q_0 = {_fmt(tr_M_at_q0, '+.6e')}, "
-          f"via u-poly = {_fmt(tr_M_via_u, '+.6e')}, "
-          f"rel diff = {_fmt(rel_err, '.3e')}")
+    _nstr = lambda v, d: (mp.nstr(v, d) if v is not None and not mp.isnan(v) else "n/a")  # noqa: E731
+    print(f"  tr_M @ q_0 = {_nstr(tr_M_at_q0_mp, 8)}, "
+          f"via u-poly = {_nstr(tr_M_via_u_mp if tr_M_via_u is not None else None, 8)}, "
+          f"rel diff = {_nstr(rel_err_mp, 4)}")
     print(f"    elapsed: {time.perf_counter() - t0:.2f} s")
 
     return {
@@ -358,10 +462,8 @@ def analyse_atom(label: str, Z: int, N: int, q,
         "tr_M_at_q0_via_u_poly": tr_M_via_u,
         "tr_M_at_q0_check_error": check_error,
         "tr_M_at_q0_rel_err": rel_err,
-        # The same residual before the float64 cast.  The summary reads THIS
-        # one, so the mass-table summary carries no raw float64 at all.
-        "tr_M_at_q0_rel_err_exact": (
-            mp.nstr(rel_err_mp, 30) if rel_err_mp is not None else None),
+        # The same residual in exact mpmath string form for the summary witness.
+        "tr_M_at_q0_rel_err_exact": rel_err,
     }
 
 
@@ -477,13 +579,16 @@ def _coeff_to_sympy(a_m_str: str, u: sp.Symbol) -> sp.Expr:
 def _multiplicity(expr: sp.Expr, factor: sp.Expr, u: sp.Symbol) -> int:
     """Count how many times `factor` divides `expr` over ℤ[u]."""
     m = 0
-    residue = expr
+    try:
+        residue = expr if isinstance(expr, sp.Poly) else sp.Poly(sp.expand(expr), u, domain="ZZ")
+        fac_poly = factor if isinstance(factor, sp.Poly) else sp.Poly(sp.expand(factor), u, domain="ZZ")
+    except sp.PolynomialError:
+        return 0
+    if residue.is_zero:
+        return 0
     while True:
-        try:
-            quo, rem = sp.div(sp.expand(residue), factor, u)
-        except sp.PolynomialError:
-            break
-        if rem != 0:
+        quo, rem = residue.div(fac_poly)
+        if not rem.is_zero:
             break
         residue = quo
         m += 1
@@ -513,13 +618,28 @@ def mirror_pair_diff(x: dict, y: dict, u: sp.Symbol) -> dict:
 
     def _num_den(entry):
         tr = sp.sympify(entry["tr_M_in_q"], locals={"q": q_local})
-        tr_u = sp.powsimp(sp.expand(tr.subs(q_local, u ** 2)), force=True)
-        return sp.fraction(sp.together(tr_u))
+        tr_u = sp.together(tr.subs(q_local, u ** 2))
+        return sp.fraction(tr_u)
+
+    def _to_poly_fast(expr: sp.Expr) -> sp.Poly:
+        if expr.is_Mul:
+            acc = sp.Poly(1, u, domain="ZZ")
+            for arg in expr.args:
+                acc = acc * _to_poly_fast(arg)
+            return acc
+        if expr.is_Pow:
+            base, exp = expr.args
+            if exp.is_Integer and int(exp) >= 0:
+                return _to_poly_fast(base) ** int(exp)
+        return sp.Poly(expr, u, domain="ZZ")
 
     nx, dx = _num_den(x)
     ny, dy = _num_den(y)
-    diff_expr = sp.expand(sp.expand(nx * dy) - sp.expand(ny * dx))
-    if diff_expr == 0:
+    diff_poly = (
+        _to_poly_fast(nx) * _to_poly_fast(dy)
+        - _to_poly_fast(ny) * _to_poly_fast(dx)
+    )
+    if diff_poly.is_zero:
         return {
             "diff_zero": True,
             "phi_1_mult": 0, "phi_2_mult": 0,
@@ -527,12 +647,12 @@ def mirror_pair_diff(x: dict, y: dict, u: sp.Symbol) -> dict:
             "factored": "0", "len_factored": 1,
         }
 
-    mult_phi_1 = _multiplicity(diff_expr, u - 1, u)
-    mult_phi_2 = _multiplicity(diff_expr, u + 1, u)
-    mult_phi_4 = _multiplicity(diff_expr, u ** 2 + 1, u)
-    mult_phi_8 = _multiplicity(diff_expr, u ** 4 + 1, u)
+    mult_phi_1 = _multiplicity(diff_poly, u - 1, u)
+    mult_phi_2 = _multiplicity(diff_poly, u + 1, u)
+    mult_phi_4 = _multiplicity(diff_poly, u ** 2 + 1, u)
+    mult_phi_8 = _multiplicity(diff_poly, u ** 4 + 1, u)
 
-    factored = sp.factor(diff_expr)
+    factored = sp.factor(diff_poly.as_expr())
     factored_str = str(factored)
     factored_short = factored_str if len(factored_str) <= 800 \
         else factored_str[:800] + "..."
@@ -575,19 +695,9 @@ def main() -> int:
     print("HABIRO COEFFICIENTS — MASS-TABLE-WIDE EXTRACT (Phase 5q closed-form)")
     print("=" * 80)
 
-    q0_float = float(_Q_CANONICAL)
-    # `mp.mpf(str(_Q_CANONICAL))` — the previous form — round-tripped q₀
-    # through whatever `mp.dps` happened to be in force. At the default 15
-    # that kept 15 digits, and analyse_atom then raised dps to 50 and did
-    # `sp.Rational(str(q0))`, minting an exact rational from a value whose
-    # last 34 digits were the binary64 expansion:
-    #     1.1099785827513799496557567181298509240150451660156   (was)
-    #     1.1099785827513808075916690956107688798744991218736   (is)
-    # 7.7e-16 relative — small, but it anchored tr_M_at_q0 in all 20
-    # per-atom witnesses. Source the digits from the canonical 50-digit
-    # string instead, so the value cannot depend on ambient dps.
     q0_mp = mp.mpf(_Q_CANONICAL_STR)
-    print(f"q_0 = {q0_float:.16f}")
+    q0_float = q0_mp
+    print(f"q_0 = {mp.nstr(q0_mp, 18)}")
     print(f"Plan: {len(ATOMS)} canonical atoms")
 
     habiro_path = _pb.witness_path("habiro-coefficients-atomic.witness.json", HERE)

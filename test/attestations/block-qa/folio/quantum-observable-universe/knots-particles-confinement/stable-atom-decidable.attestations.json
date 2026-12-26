@@ -286,6 +286,38 @@
         "reviewed_sha": "f55d2540d07f89b37bb5a2690e62441b89245029",
         "evidence": "Changes in #15034: one word atom-knot -> atom-word in the statement, and in the Lean the import and field type AtomKnot -> AtomWord plus docstrings; QOU.Confinement.AtomWord is a pure rename of AtomKnot (same fields). Statement and StabilityDatum decision procedure unchanged; prior pass stands.",
         "notes": "Re-review after PR #15034 (atom knot -> atom word), merged as f55d2540d. Reviewer did not author #15034. Diff read with git diff f55d2540d^1..f55d2540d."
+      },
+      {
+        "field_hash": {
+          "md": "ed7c22832f96",
+          "ts": "a6e16034d4a0",
+          "lean": "3fef379c97d2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "1c70ea21ba4f",
+          "ts": "40c8612c2714",
+          "lean": "3fef379c97d2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:13:48.933910Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Statement (restated 2026-12-25 for the LP form of def:stable-atom): stability is the finite sign check on G(q) x(K,q). The referenced Lean stable-atom-decidable.lean StabilityDatum.decideStable_iff decides the older predicate Stable (:158): change of basis to primitive operators (toPrim), confinement level, integrality via floor, G x >= 0 on the N primitive operators. The block's own 2026-12-25 status note records this gap. Statement and Lean disagree; a new declaration is needed. Not compiled here: QOU.Confinement.AtomWord olean missing."
       }
     ],
     "proof-rater-strategy-clarity": [

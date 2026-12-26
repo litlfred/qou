@@ -6,7 +6,8 @@ q -> 1/q image of the first. Not a proof: the solution count is what random sear
 Bean qou-99qc; Lean companion QOU/PhotonWeightsForced.lean (V-only case, proved).
 """
 import mpmath as mp, random
-mp.mp.dps=40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(40, mp.mp.dps))
 def solve_at(q,seed=1,N=600):
     M=mp.matrix
     S0=M([[q,0],[0,-1/q]])

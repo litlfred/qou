@@ -59,6 +59,21 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "821b88de0162",
+          "ts": "5820c88fb0d1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:19:25.169855Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Only change since the 2026-12-23 pass (md 4ceedca27ba7): Mathas locator 'Thm. 3.20' -> 'Prop. 3.20' (8eb9ec598b6); statement otherwise identical. lean.ref murphyBasisT_isBasis (lean/BraidKnotOctonion/MurphyBasisCanonical.lean:71): linear independence and spanning of murphyBasisT = MurphyBasis.murphyBasis (Basis.mk of murphyStarFamily, i.e. the m_st = T*_{d(s)} x_lambda T_{d(t)}; murphyBasis_apply) transported along Hecke.algEquiv, which fixes T_i at the same q; any CommRing, [Invertible q], indexed by pairs of standard tableaux of one shape on n+1 boxes, as the .md states. Not vacuous: the family's values are the Murphy elements by murphyBasis_apply/murphyBasisT_apply. lean-direct exit 0 (18 missing oleans built in a private overlay); axioms propext, Classical.choice, Quot.sound."
       }
     ],
     "proof-substantive": [

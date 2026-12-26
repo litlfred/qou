@@ -1,0 +1,14 @@
+{
+  "$schema": "folio-private-copy/v1",
+  "store": "litlfred/qou-private",
+  "path": "library/arxiv-math-0604279v4/arxiv-math-0604279v4.pdf",
+  "sha256": "9409a416d030ad4488964121640be31de11031380670df3a4cdf492c6c154bcd",
+  "bytes": 349915,
+  "from": "https://arxiv.org/abs/math/0604279",
+  "retrieved": "2026-12-18T20:32:00Z",
+  "licence": {
+    "status": "unknown"
+  },
+  "by": "owner upload; filed by Claude",
+  "ingested": []
+}

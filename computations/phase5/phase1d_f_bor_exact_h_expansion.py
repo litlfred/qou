@@ -204,7 +204,10 @@ def main():
         source="F_Bor h² = 19/2, derived from [3]_q! (11/4) and q³ (9/8)"
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates F_Bor exact h-expansion at canonical proton anchor q_parameter.Q_MP",
+    })
     print(f"\n  Witness: {out}")
 
 

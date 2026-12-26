@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-flavour-colour-object-gates-blind",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:flavour-colour-object-gates-blind",
+  "kind": "proof",
+  "title": "Proof: no object-level gate separates the colour triple from the flavour triple",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-flavour-colour-object-gates-blind"
+  ],
+  "text": "flavour-colour-object-gates-blind-proof.md",
+  "provenance": "authored"
+}

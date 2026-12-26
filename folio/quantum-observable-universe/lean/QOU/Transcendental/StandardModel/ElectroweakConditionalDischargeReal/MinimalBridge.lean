@@ -17,10 +17,11 @@ Split from `QOU.Transcendental.StandardModel.ElectroweakConditionalDischargeReal
 module carries one archimedean step. The overview is in that file.
 
 `MinimalElectroweakVevBridgeClass q Nv α_v` (three fields: `N_v > 0`, `α_v N_v = 1`, and the
-abelian-loop self-consistency assembly) implies `EwVevReducedHypotheses`, `EwVevHypotheses`,
+`SU(2)_L` anti-screened self-consistency assembly) implies `EwVevReducedHypotheses`, `EwVevHypotheses`,
 `ElectroweakVevFixedPointClass q α_v` and `ewFixedPointCubic q α_v = 0`; `trivialModelMinimalEwBridge`
-shows the class is consistent at `q = 2`. The loop sign is not discharged: the class names the
-abelian loop content (owner ruling 2026-12-19, `σ = +1`; fallback `SU(2)_L`), which is the premise `sector_group`, closed by `rfl`.
+shows the class is consistent at `q = 2`. Under owner ruling 2026-12-24 22:35Z ("promote the σ = -1
+custodial", backed by `QOU.StandardModel.ElectroweakVevCustodialClosure` PR #18917), the active loop
+sign is `σ = -1`, matching `signRule_su2` and `EwLoopClosedThroughEps` (`ewLoopClosedThroughEps_signs`).
 
 Archimedean step: T3 minimalEwBridge_discharges_legacy_classes (π enters as the Gauss–Bonnet area of Σ₄, a geometric step)
 -/
@@ -38,7 +39,7 @@ open QOU.StandardModel.EwVevDecomposition
    ewFixedPointCubic_eq_shape)
 open QOU.StandardModel.EwVevGaps
   (EwVevReducedHypotheses ewVevReduced_imp_hypotheses treeK treeK_one
-   perCarrierZeroMode perCarrier_ew oneLoopB0 signRule signRule_ew_abelian)
+   perCarrierZeroMode perCarrier_ew oneLoopB0 signRule signRule_su2)
 
 /-! ## Section 1: Minimal Physical Bridge Class (`MinimalElectroweakVevBridgeClass`) -/
 
@@ -48,38 +49,38 @@ section MinimalBridgeReduction
 Bring genus `g = bringMapBettiOne / 2 = 4` is proved (`BringMapChain`) and cubic root
 existence/uniqueness is proved, so the `EwVevReducedHypotheses` / `EwVevHypotheses` /
 `ElectroweakVevFixedPointClass` tower reduces to this 3-field kernel (`qou-rpt1` / `qou-myxi`).
-The loop sign is **not** discharged here: `su2_vev_assembly` names the abelian loop content (owner ruling 2026-12-19; fallback `SU(2)_L`)
-`oneLoopB0 0 6 (1/2)` of the loop, which is the premise `sector_group` of
-`EwVevReducedHypotheses`; it is built into this statement, so the reduction closes it by `rfl`.
-Only the arithmetic `signRule (oneLoopB0 0 6 (1/2)) = 1` (`signRule_ew_abelian`) is proved. -/
+Under owner ruling 2026-12-24 22:35Z ("promote the σ = -1 custodial", backed by
+`QOU.StandardModel.ElectroweakVevCustodialClosure` PR #18917), `su2_vev_assembly` carries the
+`SU(2)_L` anti-screened loop content `oneLoopB0 2 6 (1/2)`, giving `signRule = -1` (`signRule_su2`),
+matching `ewLoopSign = -1` and `EwLoopClosedThroughEps` (`ewLoopClosedThroughEps_signs`). -/
 class MinimalElectroweakVevBridgeClass (q Nv α_v : ℝ) : Prop where
   /-- Crossing count `N_v = v / m_p` is strictly positive. -/
   Nv_pos : 0 < Nv
   /-- Loop-coupling self-consistency `α_v · N_v = 1`. -/
   duality_self_consistency : α_v * Nv = 1
-  /-- Abelian-loop (screening, `s = +1`) `k = 1` dressed-tree + Bring-map zero-mode self-consistency assembly. -/
+  /-- `SU(2)_L` anti-screened (`s = -1`, custodial bidoublet closure) `k = 1` dressed-tree +
+  Bring-map zero-mode self-consistency assembly. -/
   su2_vev_assembly :
     Nv =
       treeK q 1 +
       perCarrierZeroMode 3 ((bringMapBettiOne / 2 : ℤ) : ℝ) +
-      signRule (oneLoopB0 (0 : ℝ) (12 * (1 / 2)) (1 / 2)) *
+      signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) *
         α_v * ewHabiroNorm q * (1 - ewLoopContraction q * α_v)
 
 /-- **Conditional reduction (`MinimalElectroweakVevBridgeClass` ⇒ the three EW classes):**
 Under `[MinimalElectroweakVevBridgeClass q Nv α_v]`, `EwVevReducedHypotheses`, `EwVevHypotheses`,
 `ElectroweakVevFixedPointClass q α_v`, and `ewFixedPointCubic q α_v = 0` follow without `sorry`.
-The fields `sector_group` (the loop is the abelian loop, which fixes the sign `+1`) and `sign_rule`
-are closed by `rfl` because the class statement already contains them; the sign premise is
-carried by the class, not discharged. -/
+The fields `sector_group` (the `SU(2)_L` anti-screened loop, which fixes `s = -1`) and `sign_rule`
+are closed by `rfl` because the class statement already contains them. -/
 theorem minimalEwBridge_discharges_legacy_classes (q Nv α_v : ℝ)
     [inst : MinimalElectroweakVevBridgeClass q Nv α_v] :
     EwVevReducedHypotheses
       q Nv (treeK q 1) (perCarrierZeroMode 3 4)
-      (signRule (oneLoopB0 (0 : ℝ) (12 * (1 / 2)) (1 / 2)))
-      (ewLoopContraction q) α_v (oneLoopB0 (0 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 ∧
+      (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
+      (ewLoopContraction q) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 ∧
     EwVevHypotheses
       q Nv (treeK q 1) (perCarrierZeroMode 3 4)
-      (signRule (oneLoopB0 (0 : ℝ) (12 * (1 / 2)) (1 / 2)))
+      (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
       (ewLoopContraction q) α_v ∧
     ElectroweakVevFixedPointClass q α_v ∧
     ewFixedPointCubic q α_v = 0 := by
@@ -89,8 +90,8 @@ theorem minimalEwBridge_discharges_legacy_classes (q Nv α_v : ℝ)
   have hred :
       EwVevReducedHypotheses
         q Nv (treeK q 1) (perCarrierZeroMode 3 4)
-        (signRule (oneLoopB0 (0 : ℝ) (12 * (1 / 2)) (1 / 2)))
-        (ewLoopContraction q) α_v (oneLoopB0 (0 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 :=
+        (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
+        (ewLoopContraction q) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 :=
     { Nv_pos := inst.Nv_pos
       assembly := by rw [← hg4]; exact inst.su2_vev_assembly
       tree := rfl
@@ -103,7 +104,7 @@ theorem minimalEwBridge_discharges_legacy_classes (q Nv α_v : ℝ)
   have hhyp :
       EwVevHypotheses
         q Nv (treeK q 1) (perCarrierZeroMode 3 4)
-        (signRule (oneLoopB0 (0 : ℝ) (12 * (1 / 2)) (1 / 2)))
+        (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
         (ewLoopContraction q) α_v :=
     @ewVevReduced_imp_hypotheses _ _ _ _ _ _ _ _ 1 hred
   have hcls : ElectroweakVevFixedPointClass q α_v :=
@@ -162,7 +163,7 @@ noncomputable def trivialModelMinimalEwBridge :
   have hg4 : ((bringMapBettiOne / 2 : ℤ) : ℝ) = 4 := by
     rw [bringMapBettiOne_eq_eight_and_genus_four.2]; norm_num
   refine ⟨q, Nv, α_v, { Nv_pos := hNv_pos, duality_self_consistency := hsc, su2_vev_assembly := ?_ }⟩
-  rw [hg4, treeK_one, perCarrier_ew, signRule_ew_abelian]
+  rw [hg4, treeK_one, perCarrier_ew, signRule_su2]
   unfold IsElectroweakVevFixedPoint ewFixedPointConst ewLoopSign at hfp
   dsimp only [Nv]
   linarith

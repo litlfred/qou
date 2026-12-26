@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/primitive-braid-rep-conductor-seven",
+    "path": "folio/quantum-observable-universe/eightfold-way/primitive-braid-rep-conductor-seven"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c478fdd33ffa",
+          "ts": "d0fccafc85aa",
+          "lean": "edbd432f9d6f",
+          "lean_statement": "1389cbbd5872"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Lean level_eq_seven is arithmetic only; 'not real' should be 'not projectively self-dual' (twisted A5 irrep is a counterexample); cited steps claimed as Lean-proved; proof is a name list.",
+        "notes": "Fresh independent referee read, 2026-12-25."
+      },
+      {
+        "field_hash": {
+          "md": "c478fdd33ffa",
+          "ts": "d0fccafc85aa"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:11:39.037963Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "FlavourLevelSelection.lean compiles (exit 0). lean.ref level_eq_seven (line 672) is only the arithmetic 'N | 3,4 or 7 and N>=6 => N=7'; Blichfeldt classification cited, not formalised, and no Lean theorem states the proposition. Statement hypothesis 'not real' is wrong: the module's own docstring (lines 47-49) uses 'W* not iso W tensor lambda for every lambda' (not projectively self-dual); an A5-image irrep twisted by a nonreal character of B3 is non-real, primitive, conductor 5. -proof.md is a list of Lean names (T2..T5.card_le, a6_not_two_three_generated, psl27_projective_orders) with no explanatory argument and claims 'The Lean proves each group-theoretic step' although Blichfeldt is cited. Prior fail (fresh-referee-2026-12-25) stands."
+      }
+    ]
+  }
+}

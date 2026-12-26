@@ -24,12 +24,12 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
 
 sys.path.insert(0, str(Path(__file__).parent))
 import bring_route2_probe as R2  # noqa: E402
 
-mp.mp.dps = 30
-R2.mp.mp.dps = 30
+set_compute_dps(30)
 
 LOOP_WORDS = ["gluon_s1_s0", "gluon_s1_s1", "nuc11_gen_grouped"]
 GRIDS = [int(x) for x in __import__("os").environ.get("GRIDS", "120,240,480").split(",")]
@@ -160,25 +160,66 @@ def loop_setup(name, s_mp, u_mp, sig, rho, row=None):
 def enumerate_kernel(gens, R, slack):
     """All Delta elements with displacement <= R + slack at i, BFS-pruned; return the
     Gamma_B ones (identity permutation) with displacement <= R."""
-    cap = mp.cosh(R + slack)
-    seen = {key((1, 0, 0, 1)): ((1, 0, 0, 1), E5)}
-    frontier = [((1, 0, 0, 1), E5)]
+    # Use 128-bit (~38.5-digit, strictly exceeding 30 dps) scaled integers for the
+    # SL(2,R) BFS and projective key, converting only the Gamma_B kernel back to mpf.
+    BITS = 128
+    S = 1 << BITS
+    HALF = 1 << (BITS - 1)
+    KEY_SHIFT = BITS - 32  # resolution 2^-32 (~2.3e-10), well below Delta(2,4,5) separation
+    KEY_HALF = 1 << (KEY_SHIFT - 1)
+    SGN_THRESH = S // (10 ** 10)
+
+    def to_int(A):
+        return (int(mp.nint(A[0] * S)), int(mp.nint(A[1] * S)),
+                int(mp.nint(A[2] * S)), int(mp.nint(A[3] * S)))
+
+    cap2 = int(mp.nint(2 * mp.cosh(R + slack) * S * S))
+    capR2 = int(mp.nint(2 * mp.cosh(R) * S * S))
+    igens = [(to_int(g), pg) for (g, pg) in gens]
+    ident = (S, 0, 0, S)
+    k0 = ((S + KEY_HALF) >> KEY_SHIFT, 0, 0, (S + KEY_HALF) >> KEY_SHIFT)
+    seen = {k0}
+    ker_int = [ident]
+    frontier = [(ident, E5)]
     while frontier:
         nxt = []
         for (h, ph) in frontier:
-            for (g, pg) in gens:
-                h2 = mmul(h, g)
-                if cosh_disp_i(h2) > cap:
+            h0, h1, h2_, h3 = h
+            for (g, pg) in igens:
+                a = (h0 * g[0] + h1 * g[2] + HALF) >> BITS
+                b = (h0 * g[1] + h1 * g[3] + HALF) >> BITS
+                c = (h2_ * g[0] + h3 * g[2] + HALF) >> BITS
+                d = (h2_ * g[1] + h3 * g[3] + HALF) >> BITS
+                norm2 = a * a + b * b + c * c + d * d
+                if norm2 > cap2:
                     continue
-                kk = key(h2)
+                if a > SGN_THRESH or a < -SGN_THRESH:
+                    neg = a < 0
+                elif b > SGN_THRESH or b < -SGN_THRESH:
+                    neg = b < 0
+                elif c > SGN_THRESH or c < -SGN_THRESH:
+                    neg = c < 0
+                elif d > SGN_THRESH or d < -SGN_THRESH:
+                    neg = d < 0
+                else:
+                    neg = False
+                if neg:
+                    kk = ((-a + KEY_HALF) >> KEY_SHIFT, (-b + KEY_HALF) >> KEY_SHIFT,
+                          (-c + KEY_HALF) >> KEY_SHIFT, (-d + KEY_HALF) >> KEY_SHIFT)
+                else:
+                    kk = ((a + KEY_HALF) >> KEY_SHIFT, (b + KEY_HALF) >> KEY_SHIFT,
+                          (c + KEY_HALF) >> KEY_SHIFT, (d + KEY_HALF) >> KEY_SHIFT)
                 if kk in seen:
                     continue
-                p2 = R2.pcomp(ph, pg)
-                seen[kk] = (h2, p2)
-                nxt.append((h2, p2))
+                seen.add(kk)
+                p2 = (pg[ph[0]], pg[ph[1]], pg[ph[2]], pg[ph[3]], pg[ph[4]])
+                mat = (a, b, c, d)
+                nxt.append((mat, p2))
+                if p2 == E5 and norm2 <= capR2:
+                    ker_int.append(mat)
         frontier = nxt
-    capR = mp.cosh(R)
-    ker = [h for (h, p) in seen.values() if p == E5 and cosh_disp_i(h) <= capR]
+    invS = mp.mpf(1) / S
+    ker = [(a * invS, b * invS, c * invS, d * invS) for (a, b, c, d) in ker_int]
     return ker, len(seen)
 
 
@@ -195,6 +236,7 @@ def crosses_axis(h):
 
 
 COARSE = 40
+_BEST_CACHE = {}
 
 
 def energy(ker_nonstab, L, N, kernel):
@@ -207,34 +249,65 @@ def energy(ker_nonstab, L, N, kernel):
     therefore has d >= L/2 >= delta and contributes 0 for that h."""
     hstep = L / N
     pts = [-L / 2 + k * hstep for k in range(N)]
-    A = [mp.mpc(0, mp.exp(x)) for x in pts]
-    cstep = L / COARSE
-    cpts = [-L / 2 + k * cstep for k in range(COARSE)]
-    cA = [mp.mpc(0, mp.exp(x)) for x in cpts]
-    capc = mp.cosh(L / 2)
-    capcoarse = mp.cosh(L / 2 + 2 * L / COARSE)
-    near = [min(range(COARSE), key=lambda k: abs(cpts[k] - x)) for x in pts]
-    best = {}
-    for h in ker_nonstab:
-        chA = [act(h, z) for z in cA]
-        hot = {(a, b) for a in range(COARSE) for b in range(COARSE)
-               if cosh_dist(cA[a], chA[b]) < capcoarse}
-        if not hot:
-            continue
-        hA = {}
-        for ia in range(N):
-            za = A[ia]
-            ca = near[ia]
-            for ib in range(N):
-                if (ca, near[ib]) not in hot:
-                    continue
-                if ib not in hA:
-                    hA[ib] = act(h, A[ib])
-                cd = cosh_dist(za, hA[ib])
-                if cd < capc:
-                    k = (ia, ib)
-                    if k not in best or cd < best[k]:
-                        best[k] = cd
+    cache_key = (id(ker_nonstab), len(ker_nonstab), mp.nstr(L, 25), N)
+    if cache_key in _BEST_CACHE:
+        best = _BEST_CACHE[cache_key]
+    else:
+        A = [mp.mpc(0, mp.exp(x)) for x in pts]
+        cstep = L / COARSE
+        cpts = [-L / 2 + k * cstep for k in range(COARSE)]
+        C_BITS = 60
+        CS = 1 << C_BITS
+        cA_y = [int(mp.nint(mp.exp(x) * CS)) for x in cpts]
+        capc = mp.cosh(L / 2)
+        # Conservative 60-bit integer-scaled coarse pre-filter (1001/1000 margin guarantees
+        # a strict superset of the exact coarse hot set; all fine evaluations stay 30-dps mpf).
+        cm1 = (int(mp.nint((mp.cosh(L / 2 + 2 * L / COARSE) - 1) * CS)) * 1001) // 1000
+        near = [min(range(COARSE), key=lambda k: abs(cpts[k] - x)) for x in pts]
+        by_coarse = [[] for _ in range(COARSE)]
+        for idx, c in enumerate(near):
+            by_coarse[c].append(idx)
+        best = {}
+        for h in ker_nonstab:
+            ha = int(mp.nint(h[0] * CS))
+            hb = int(mp.nint(h[1] * CS))
+            hc = int(mp.nint(h[2] * CS))
+            hd = int(mp.nint(h[3] * CS))
+            chA_re = []
+            chA_im = []
+            for y in cA_y:
+                hcy = (hc * y) >> C_BITS
+                hay = (ha * y) >> C_BITS
+                den = hcy * hcy + hd * hd
+                chA_re.append(((hay * hcy + hb * hd) << C_BITS) // den)
+                chA_im.append((y << (2 * C_BITS)) // den)  # det(h) = 1
+            hot_by_ca = {}
+            for a in range(COARSE):
+                ya = cA_y[a]
+                ibs = []
+                for b in range(COARSE):
+                    dx = chA_re[b]
+                    im_b = chA_im[b]
+                    dy = ya - im_b
+                    if dx * dx + dy * dy < ((2 * ya * im_b) >> C_BITS) * cm1:
+                        ibs.extend(by_coarse[b])
+                if ibs:
+                    hot_by_ca[a] = ibs
+            if not hot_by_ca:
+                continue
+            hA = {}
+            for ca, ibs in hot_by_ca.items():
+                for ia in by_coarse[ca]:
+                    za = A[ia]
+                    for ib in ibs:
+                        if ib not in hA:
+                            hA[ib] = act(h, A[ib])
+                        cd = cosh_dist(za, hA[ib])
+                        if cd < capc:
+                            k = (ia, ib)
+                            if k not in best or cd < best[k]:
+                                best[k] = cd
+        _BEST_CACHE[cache_key] = best
     tot = mp.mpf(0)
     for (ia, ib), cd in best.items():
         dl = abs(pts[ia] - pts[ib])

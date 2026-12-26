@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T21:32:51.136961+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T15:09:31.021661+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "next_order_norm_equals_one_over_pi_dim_H1",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 734,
   "computation": "alpha-em-rt-phase4-bring-measure",
   "scriptFile": "alpha_em_rt_phase4_bring_measure.py",
-  "scriptHash": "a5cc9468edc5",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "902825566f4d",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -91,5 +89,7 @@
       }
     ],
     "phase_4_status": "STRUCTURAL FORM identified; rigorous RT shadow-world derivation deferred to subgoal-2 multi-week work"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Bring's curve RT 2-loop measure geometry; no q0 dependence"
 }

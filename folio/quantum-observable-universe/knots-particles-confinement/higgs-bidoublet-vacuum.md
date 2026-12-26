@@ -12,7 +12,7 @@ with pairing scalar $t$. When the trace is the pivotal trace, $t = \dim_q A^{(H)
 
 The choice of $X_H$ rather than $A^{(H)}$ is forced by two facts.
 
-1. If $\mathbf{1}$ and $A^{(H)}$ are simple and $A^{(H)} \not\cong \mathbf{1}$, every morphism $\mathbf{1} \to A^{(H)}$ is zero (Schur's lemma). So a nonzero vacuum point that is a morphism of $\mathbf{C}$ cannot live on $A^{(H)}$.
+1. If $\mathbf{1}$ and $A^{(H)}$ are simple and $A^{(H)} \not\cong \mathbf{1}$, every morphism $\mathbf{1} \to A^{(H)}$ is zero (Schur's lemma). So a nonzero vacuum point that is a morphism of $\mathbf{C}$ cannot live on $A^{(H)}$. Here $\mathbf{C}$ is the custodial category, the representations of the diagonal $\mathrm{SU}(2)_V$ that the vacuum leaves unbroken. Under the gauge group $\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ the vacuum point is a vector that is not invariant, and that non-invariance is what gives the $W$ and $Z$ their masses.
 2. The coevaluation $\eta$ is nonzero whenever $\mathrm{id}_{A^{(H)}} \neq 0$ (the zig-zag identity). So $X_H$ does carry one.
 
 The pair $(\varrho_H, \varrho_H^{*})$ is an instance of the point / copoint datum of [the vacuum-idempotent proposition](#prop:higgs-vacuum-residual-idempotent). Its vacuum idempotent is $e_H = t^{-1}\,\eta\,\varepsilon$, and its residual is the traceless part of $\mathrm{End}\,A^{(H)}$, of trace $[2]_q^2 - 1 = [3]_q$.

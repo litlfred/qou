@@ -528,6 +528,22 @@
         "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
         "evidence": "Full read (4 steps + hypothesis-satisfaction table)."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e4eb27c1c999",
+          "ts": "87222ba44a42"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R12-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "581e57f930fd5c9eafcc591734cf476482fce5d8",
+        "evidence": "Sketch for the conjecture: added paragraph (proof.md:8) correctly says Steps 1-3 in general are prop:wenzl-bridge-ribbon-trace and that the aether supplying the hypotheses (twist/dimension = q^3/(q^2+1)) is not proved; Step 2 is labelled heuristic. uses[] gains prop:wenzl-bridge-ribbon-trace. No proof claim."
+      }
     ]
   }
 }

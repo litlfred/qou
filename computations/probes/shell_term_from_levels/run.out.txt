@@ -1,0 +1,77 @@
+Smax by width [(1.0, [0.29, 0.35, 0.04, 0.54, 1.06, 1.12, -0.1]), (1.2, [0.29, 0.36, 0.03, 0.54, 1.08, 1.14, -0.11]), (1.35, [0.29, 0.36, 0.03, 0.54, 1.08, 1.15, -0.11]), (1.5, [0.29, 0.36, 0.03, 0.54, 1.08, 1.15, -0.11])]
+peaks [(2, 0.15), (8, 0.29), (20, 0.36), (28, 0.03), (40, 0.14), (50, 0.54), (82, 1.08), (126, 1.14), (164, 0.19), (170, 0.41), (178, 0.3), (214, 0.4)]
+8 gap 0.7093 band law 0.532 L1 0.295 hand table in the same unit at A = 2.4 M: 0.028
+20 gap 0.5527 band law 0.461 L1 0.363 hand table in the same unit at A = 2.4 M: 0.038
+28 gap 0.3574 band law 0.447 L1 0.033 hand table in the same unit at A = 2.4 M: 0.256
+50 gap 0.4466 band law 1.005 L1 0.544 hand table in the same unit at A = 2.4 M: 0.518
+82 gap 0.5359 band law 1.697 L1 1.081 hand table in the same unit at A = 2.4 M: 0.916
+126 gap 0.3519 band law 1.495 L1 1.143 hand table in the same unit at A = 2.4 M: 1.479
+20 28 amps 0.43 0.10 skew/amp -3.54 mean over band -0.065 capacity r 8
+28 50 amps -0.03 0.43 skew/amp 8.16 mean over band -0.087 capacity r 22
+50 82 amps 0.71 1.28 skew/amp -0.03 mean over band -0.294 capacity r 32
+82 126 amps 1.63 1.79 skew/amp 0.27 mean over band -0.401 capacity r 44
+126 184 amps 1.68 0.13 skew/amp 5.15 mean over band -0.189 capacity r 58
+q at closures [0.0, 0.0, 0.0, -0.0, -0.0, -0.0] q max 83.5
+pn MeV: med 2.44 max 10.50 min -0.00
+hand (production)                  rms  15.78 B% 0.545 Qa%  17.4 (rms 1.06) Qb%  11.9 (rms 1.06)
+                        refitted   rms   2.13 B% 0.150 Qa%  13.3 (rms 0.83) Qb%  14.7 (rms 1.14)
+no shell+def term                  rms  15.19 B% 0.670 Qa%  18.4 (rms 1.66) Qb%  13.0 (rms 0.99)
+                        refitted   rms   2.48 B% 0.147 Qa%  12.0 (rms 1.31) Qb%  14.1 (rms 1.00)
+hand shell, no deformation         rms  14.69 B% 0.546 Qa%  22.9 (rms 1.46) Qb%  11.6 (rms 0.85)
+                        refitted   rms   3.34 B% 0.200 Qa%  22.2 (rms 1.34) Qb%  13.4 (rms 1.00)
+L1 with deformation rule           rms  14.47 B% 0.538 Qa%  22.4 (rms 1.41) Qb%  14.6 (rms 1.08)
+                        refitted   rms   2.71 B% 0.164 Qa%  17.3 (rms 1.23) Qb%  14.3 (rms 1.05)
+L1, no deformation                 rms  13.39 B% 0.690 Qa%  36.6 (rms 2.34) Qb%  20.1 (rms 1.51)
+                        refitted   rms   5.08 B% 0.313 Qa%  36.6 (rms 2.23) Qb%  18.9 (rms 1.47)
+L1 damped only                     rms  14.43 B% 0.538 Qa%  22.2 (rms 1.42) Qb%  14.5 (rms 1.08)
+                        refitted   rms   2.67 B% 0.163 Qa%  17.2 (rms 1.23) Qb%  14.1 (rms 1.05)
+hand + pn                          rms  18.47 B% 0.996 Qa%  19.3 (rms 1.21) Qb%  15.3 (rms 1.36)
+                        refitted   rms   2.31 B% 0.127 Qa%  11.0 (rms 0.92) Qb%  17.6 (rms 1.42)
+L1 + pn                            rms  16.92 B% 0.825 Qa%  18.0 (rms 1.41) Qb%  17.8 (rms 1.29)
+                        refitted   rms   2.42 B% 0.133 Qa%  15.3 (rms 1.15) Qb%  16.7 (rms 1.26)
+L1 spherical + pn (no beta rule)   rms  14.90 B% 0.661 Qa%  26.9 (rms 1.68) Qb%  18.7 (rms 1.32)
+                        refitted   rms   3.49 B% 0.222 Qa%  20.7 (rms 1.45) Qb%  19.9 (rms 1.27)
+L4 8 depth 0.548 law 0.781 ratio 0.70
+L4 20 depth 0.590 law 0.701 ratio 0.84
+L4 28 depth 0.156 law 0.780 ratio 0.20
+L4 50 depth 0.901 law 1.535 ratio 0.59
+L4 82 depth 2.185 law 2.203 ratio 0.99
+L4 126 depth 2.330 law 2.051 ratio 1.14
+gain MeV med/max 0.72 5.10; no cross 0.40 2.55; prolate frac 0.29
+(82, 126) 0.0 16.23
+(68, 98) 0.53 -15.47
+(92, 146) 1.87 -10.64
+(50, 70) -0.0 -1.66
+L1 with beta rule                  rms  14.47 B% 0.538 Qa%  22.4 (rms 1.41) Qb%  14.6 (rms 1.08)
+                        refitted   rms   2.71 B% 0.164 Qa%  17.3 (rms 1.23) Qb%  14.3 (rms 1.05)
+PN2 oscillator deformation         rms  13.69 B% 0.629 Qa%  33.2 (rms 2.08) Qb%  17.6 (rms 1.36)
+                        refitted   rms   4.78 B% 0.289 Qa%  33.5 (rms 1.95) Qb%  16.1 (rms 1.30)
+PN2 without q_p q_n                rms  13.52 B% 0.650 Qa%  37.3 (rms 2.24) Qb%  18.3 (rms 1.43)
+                        refitted   rms   4.99 B% 0.304 Qa%  37.0 (rms 2.12) Qb%  17.6 (rms 1.38)
+q eigenvalues ok True levels ok True
+gain med/max 2.94 16.75; uncoupled 0.60 3.61; prolate 0.66; q/L max 0.29
+(82, 126) 0.0 16.23 0.0
+(68, 98) 12.83 -15.47 0.18
+(92, 146) 8.12 -10.64 0.14
+(50, 70) 1.39 -1.66 -0.08
+L1 with beta rule                  rms  14.47 B% 0.538 Qa%  22.4 (rms 1.41) Qb%  14.6 (rms 1.08)
+                        refitted   rms   2.71 B% 0.164 Qa%  17.3 (rms 1.23) Qb%  14.3 (rms 1.05)
+PN3 mixed                          rms  15.55 B% 0.614 Qa%  21.6 (rms 1.31) Qb%  15.1 (rms 1.13)
+                        refitted   rms   2.10 B% 0.129 Qa%  12.3 (rms 1.04) Qb%  13.2 (rms 1.01)
+PN3 uncoupled                      rms  13.56 B% 0.637 Qa%  36.5 (rms 2.19) Qb%  18.5 (rms 1.41)
+                        refitted   rms   4.87 B% 0.293 Qa%  37.0 (rms 2.07) Qb%  17.0 (rms 1.36)
+hand shell + PN3                   rms  18.13 B% 0.818 Qa%  24.6 (rms 1.56) Qb%  19.8 (rms 1.43)
+                        refitted   rms   2.88 B% 0.193 Qa%  21.2 (rms 1.40) Qb%  22.2 (rms 1.49)
+16 60 refitted rms 2.83 mean 0.02
+60 120 refitted rms 1.36 mean -0.11
+120 160 refitted rms 1.32 mean 0.20
+160 200 refitted rms 1.76 mean 0.84
+200 300 refitted rms 3.10 mean -0.93
+hand after free f(Z)+g(N): rms 0.57
+PN3 after free f(Z)+g(N): rms 0.57
+PN3, smoothing width 1.0           rms  15.51 B% 0.611 Qa%  21.5 (rms 1.30) Qb%  14.8 (rms 1.12)
+                        refitted   rms   2.01 B% 0.122 Qa%  11.8 (rms 1.03) Qb%  12.7 (rms 1.00)
+PN3, smoothing width 1.5           rms  15.55 B% 0.614 Qa%  21.5 (rms 1.31) Qb%  15.1 (rms 1.13)
+                        refitted   rms   2.11 B% 0.129 Qa%  12.3 (rms 1.05) Qb%  13.2 (rms 1.01)
+PN3, half the grid                 rms  15.54 B% 0.614 Qa%  21.5 (rms 1.31) Qb%  15.1 (rms 1.13)
+                        refitted   rms   2.10 B% 0.129 Qa%  12.6 (rms 1.04) Qb%  13.0 (rms 1.01)

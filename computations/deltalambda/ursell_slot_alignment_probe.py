@@ -72,12 +72,14 @@ from pyhecke.constants import pn_interface_offset_from_h as _pn_d  # noqa: E402
 SIMPLEX = HERE / "deltalambda-kappa-interface-residual-simplex.witness.json"
 
 
+from _precision import set_compute_dps  # noqa: E402
+
 # This producer never raised working precision, so every mpmath value in
 # it was built at mpmath's default 15 dps and the numbers it emits are
 # HONESTLY float64 — no fake precision to detect, no constant built too
 # early, so the padding / raw-float64 / import-time gates all pass it.
 # Gate: never_raises_dps_audit.py (bean qou-j6gb). Idempotent.
-mp.mp.dps = 50
+set_compute_dps(50)
 
 def derived_moments():
     """Read μ₃, μ₄ from the committed residual-simplex witness (forward, 0 fit)."""
@@ -170,17 +172,18 @@ def main() -> int:
               f"{float(abs(c_minus / mu3)):.2f}×   was {float(abs(old / mu3)):.2f}×"
               f"  → gap WIDENS")
 
+        _s = lambda x: mp.nstr(x, 20)
         results[name] = {
-            "pair_diffs": [float(p) for p in pairs],
-            "triple_ursell": float(tri),
-            "mu3_slot_direct": float(direct),
-            "mu3_slot_assembled": float(assembled),
-            "identity_residual": float(gap),
-            "c_minus_convention_MeV": float(c_minus),
-            "c_plus_convention_MeV": float(c_plus),
-            "old_pair_only_c3_MeV": float(old),
-            "ratio_to_mu3_corrected": float(abs(c_minus / mu3)),
-            "ratio_to_mu3_old_pair_only": float(abs(old / mu3)),
+            "pair_diffs": [_s(p) for p in pairs],
+            "triple_ursell": _s(tri),
+            "mu3_slot_direct": _s(direct),
+            "mu3_slot_assembled": _s(assembled),
+            "identity_residual": _s(gap),
+            "c_minus_convention_MeV": _s(c_minus),
+            "c_plus_convention_MeV": _s(c_plus),
+            "old_pair_only_c3_MeV": _s(old),
+            "ratio_to_mu3_corrected": _s(abs(c_minus / mu3)),
+            "ratio_to_mu3_old_pair_only": _s(abs(old / mu3)),
             "sign_preserved_by_slot_correction": bool(same)}
 
     print(f"\n [F1] assembly identity μ₃-slot = ΣΔ² + Δ³ verified both isotopes: "
@@ -225,8 +228,8 @@ def main() -> int:
         "GAP-3 kernel unchanged. Scope-(a) negative. No Δ_λ, no μ fitted, nothing wired.")
     wb.set_content_block("conj:binding-manybody-eq-jet-filtration")
     wb.add_data("slot_alignment", {
-        "derived_mu3_MeV": float(mu3),
-        "derived_mu4_MeV": float(mu4),
+        "derived_mu3_MeV": mp.nstr(mu3, 20),
+        "derived_mu4_MeV": mp.nstr(mu4, 20),
         "assembly": "mu3-slot = Δ²g(a,b) + Δ²g(a,c) + Δ²g(b,c) + Δ³g(a,b,c)",
         "lean": ("QOU.MassTheory.UrsellSlotAlignment: triangle_moment_decomp, "
                  "moment_eq_pair_iff, moment_eq_triple_iff, moment_pos_of_triple_dominated, "

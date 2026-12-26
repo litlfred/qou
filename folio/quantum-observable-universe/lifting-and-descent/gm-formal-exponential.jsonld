@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gm-formal-exponential",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gm-formal-exponential",
+  "kind": "proposition",
+  "title": "The formal exponential of the multiplicative formal group",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gm-formal-logarithm"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gm-formal-exponential"
+  ],
+  "tags": [
+    "formal-group",
+    "exponential",
+    "divided-powers",
+    "multiplicative-group"
+  ],
+  "leanRef": "qou:FormalGroups.GmLog.gmExp_formalLog",
+  "text": "gm-formal-exponential.md",
+  "provenance": "authored"
+}

@@ -59,7 +59,6 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 WORK_DPS = 95
 OUT_DPS = 80
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 
 def fmt80(val: mp.mpf | mp.mpc) -> str:
@@ -153,7 +152,6 @@ def verify_symbolic_and_saddle_theorems() -> dict[str, object]:
     finally:
         # `one_loop_torsion` resets compute_dps on import; restore WORK_DPS=95 (`80`-dps output).
         set_compute_dps(WORK_DPS)
-        mp.mp.dps = WORK_DPS
 
     # 1D state-integral / Nahm Hessian checks (`Cross-Fertilization`)
     w6 = mp.exp(mp.mpc(0, 1) * mp.pi / 3)

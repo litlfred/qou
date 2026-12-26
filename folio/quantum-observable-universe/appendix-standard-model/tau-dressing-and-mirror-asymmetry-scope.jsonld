@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-tau-dressing-and-mirror-asymmetry-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tau-dressing-and-mirror-asymmetry-scope",
+  "kind": "remark",
+  "title": "A dressed tau mass and a mirror asymmetry: identities and open inputs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prose-sm-params-lepton-masses",
+    "papers/quantum-observable-universe/blocks/prop-odd-torus-character-bend-strip"
+  ],
+  "tags": [
+    "standard-model",
+    "lepton",
+    "tau",
+    "mirror",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.muon_anchored_tau_hecke_chain_cleared",
+  "text": "tau-dressing-and-mirror-asymmetry-scope.md",
+  "provenance": "authored"
+}

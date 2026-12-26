@@ -96,6 +96,27 @@ section Field
 
 variable {K : Type*} [Field K] [CharZero K] {q qi : K} (hqi : q * qi = 1)
 
+/-- **The block characters are the characters of the seminormal representations**, over a field of
+characteristic `0` with `q` not a root of unity (field form of `blockChar_eq_character_of_sep`). -/
+theorem blockChar_eq_character {n : ℕ} {q qi : K} (hqi : q * qi = 1)
+    (hu : GenericParameter.GenericUnits q) {e : Hecke K q qi n ≃ₐ[K] ∀ lam : Nat.Partition (n + 1),
+      Module.End K (StandardYoungTableau (partitionShape lam) → K)} (he : ByContents e)
+    (lam : Nat.Partition (n + 1)) (x : Hecke K q qi n) :
+    blockChar e lam x = HeckeFrobenius.character qi hqi hu n (partitionShape_card_succ lam) x := by
+  refine blockChar_eq_character_of_sep hqi hu (fun lam lam' h => by
+    obtain ⟨m, hm⟩ := contentPowSum_separates q (left_ne_zero_of_mul_eq_one hqi)
+      (GenericParameter.notRootOfUnity_iff_genericUnits.2 hu) n lam lam' h
+    refine ⟨m, isUnit_iff_ne_zero.2 (sub_ne_zero.2 ?_)⟩
+    simpa only [contentPowSumR, GenericParameter.rzpow_eq_zpow] using hm
+    ) ?_ he lam x
+  intro k h1 _
+  refine isUnit_iff_ne_zero.2 fun h0 =>
+    GenericParameter.notRootOfUnity_iff_genericUnits.2 hu (2 * k) (by omega) ?_
+  have h2 := mul_geom_sum (q ^ 2) k
+  simp only [← pow_mul] at h2
+  rw [h0, mul_zero] at h2
+  exact (sub_eq_zero.1 h2.symm)
+
 theorem blockChar_eq_heckeChar {q : K} (hq : q ≠ 0) (hq2 : NotRootOfUnity q) {n : ℕ}
     {e : Splitting K q q⁻¹ n} (he : ByContents e) (lam : Nat.Partition (n + 1))
     (x : Hecke K q q⁻¹ n) : blockChar e lam x = HeckeParabolic.heckeChar q hq hq2 n lam x := by

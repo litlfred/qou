@@ -149,7 +149,13 @@ def main() -> int:
 
     # ---- Retraction 2 -----------------------------------------------------
     print("\nRETRACTION 2 -- the SEMF is not a valid standard at A <= 4\n")
-    aV, aS, aC, aA, aP = _NI.SEMF_A_V_MEV_LIT, 17.8, 0.711, 23.7, 11.18
+    aV, aS, aC, aA, aP = (
+        _NI.mpf("SEMF_A_V_MEV_LIT"),
+        mp.mpf("17.8"),
+        mp.mpf("0.711"),
+        mp.mpf("23.7"),
+        mp.mpf("11.18"),
+    )
     semf = {}
     for nm, Z, A in (("2H", 1, 2), ("3H", 1, 3), ("4He", 2, 4)):
         N = A - Z

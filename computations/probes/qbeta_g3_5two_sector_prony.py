@@ -229,7 +229,7 @@ def main() -> int:
                             "samples within the c1-tau drift floor")
     # Was `computed=1.0, expected=1.0, tolerance=0.5` (bean `qou-26f2`) — the
     # same literal on both sides, so it recorded `passed:true` no matter what
-    # `polyroots` returned. Split into the two things the old name gestured at.
+    # the root solver returned. Split into the two things the old name gestured at.
     #
     # (a) COVERAGE. `PRONY_RANK` is the degree of the characteristic polynomial
     #     `prony3` builds, not `len(Es)`, so a short root list fails instead of
@@ -251,9 +251,9 @@ def main() -> int:
     )
     # (b) THE EXPONENTS ARE THE ROOTS THEY CLAIM TO BE — an independent route
     #     to the same numbers: substitute each recorded ρ back into the cubic
-    #     z³ − a z² − b z − c whose coefficients `prony3` solved for. `polyroots`
-    #     is iterative and reports no failure on a bad root, so this is the only
-    #     thing standing between a non-converged root and a published exponent.
+    #     z³ − a z² − b z − c whose coefficients `prony3` solved for. Even with
+    #     certified cubic root extraction, substituting back verifies directly
+    #     that every published exponent satisfies the characteristic equation.
     #     Floor is 10^-(dps−10), i.e. all but the last ten working digits;
     #     measured max residual is ~1e-71 at dps 70, sixty orders under it.
     char_resid = max(abs(((r - a3) * r - b3) * r - c3) / (1 + abs(r) ** 3)

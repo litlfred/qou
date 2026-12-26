@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T18:53:32.849337+00:00",
-  "commitSha": "e75c8e69bf13ae3c8e6f2299c6c6e211e9969bf9",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T15:09:58.185655+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "no_derived_volume_difference_closes_A3",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 3967,
   "computation": "binding-volume-difference-probe",
   "scriptFile": "binding_volume_difference_probe.py",
-  "scriptHash": "4ae27aa3d93d",
-  "scriptCommitSha": "8a51be2e1185d397db5b6dafc674326efda41dce",
+  "scriptHash": "04ab7e97c659",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,15 +27,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -138,5 +136,8 @@
   },
   "caveats": [
     "Observable C (SnapPy hyperbolic volume of the derived branch closures) was NOT EVALUATED in this run: SnapPy is not importable. `_snappy_leg_c` reports this as a distinct `unevaluated` status; it is not a refutation. The refutation recorded here rests on observables A and B only (beans qou-26f2, qou-m6gp)."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates hyperbolic-volume difference binding test at canonical proton anchor q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

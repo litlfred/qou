@@ -14,7 +14,12 @@
   "kind": "proof",
   "title": "Proof of Proposition 5.6",
   "uses": [
-    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-leaves-in-cells"
+    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-leaves-in-cells",
+    "papers/fothleitner2003-quaternionic-flags/blocks/def-fl-tetraplectic-leaf",
+    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-bruhat-quatrisson-flag",
+    "papers/fothleitner2003-quaternionic-flags/blocks/rem-erratum-e5-4-lean",
+    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells-corrected",
+    "papers/fothleitner2003-quaternionic-flags/blocks/lem-fl-embeddings-respect"
   ],
   "cites": [
     "references/fothleitner2003",

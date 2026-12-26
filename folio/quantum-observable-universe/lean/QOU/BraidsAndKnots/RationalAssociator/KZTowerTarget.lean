@@ -37,7 +37,8 @@ exponential, and states the KZ hypothesis in the per-level form.
 4. **The descent, conditional.** `rational_associator_of_kz`: under `[KZAssociatorExists K]`,
    for every `N ≥ 2` there is a rational `Φ`, an associator for `expHalfTrunc N` modulo `N`,
    group-like modulo `FF2 N`, obtained from `rational_associator_of_tower expFamily_expHalfTrunc`.
-   Conditional on the class; not called proved.
+   Conditional on the class. The class holds over every commutative `ℚ`-algebra
+   (`kzAssociatorExists_of_algebra`, `AllLevelsTower.lean`), from the `ℂ` instance and descent.
 5. **From a natural associator.** `NilAssociator.exists_assoc`: a natural associator on the nilpotent
    elements of a class of `K`-algebras that contains the finite ones, evaluated at the generators of
    the free algebra modulo words of length `N` and lifted to `K⟨X, Y⟩`, is a group-like `K`-associator

@@ -127,8 +127,8 @@ Hahn-aether)**:
 
 5. For operators whose entries involve the quantum dilogarithm
    or other transcendentals, appeal to
-   Berarducci–Mantova exponential/log on $\mathbf{No}$
-   \cite{berarducci-mantova2018}.
+   the Gonshor–Kruskal exponential and logarithm on $\mathbf{No}$
+   \cite{gonshor1986}.
 
 6. Compute the normal-form expansion of each eigenvalue, reading
    off the leading transfinite exponent.

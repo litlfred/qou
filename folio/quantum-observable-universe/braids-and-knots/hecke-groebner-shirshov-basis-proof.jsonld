@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-groebner-shirshov-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-groebner-shirshov-basis",
+  "kind": "proof",
+  "title": "Proof of the Gröbner--Shirshov basis of the Hecke algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-groebner-shirshov-basis",
+    "papers/quantum-observable-universe/blocks/prop-gs-composition-diamond",
+    "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"
+  ],
+  "text": "hecke-groebner-shirshov-basis-proof.md",
+  "provenance": "authored"
+}

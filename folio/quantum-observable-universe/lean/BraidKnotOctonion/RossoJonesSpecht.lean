@@ -5,7 +5,7 @@ import BraidKnotOctonion.QuantumGLHWSpechtId
 # The standard modules `W_{r,j}` of the Rosso–Jones split are Specht modules
 
 `RossoJonesTwoRow` splits the quantum trace of `V^{⊗r}`, `V = R²`, `r = n + 1`, over the
-standard modules `W_{r,j} = ker E ∩ V_{r−j}` (`SchurWeylTrace.Wmod`). This file identifies
+standard modules `W_{r,j} = ker E ∩ V_{r−j}` (`SchurWeylTrace.WmodE`). This file identifies
 each of them with the Specht module of the two-row shape `(r − j, j)`:
 
 * `Em_eq_raiseOp`: the raising operator `E` of the tensor model is the raising operator
@@ -122,8 +122,8 @@ def extZ (n w : ℕ) : (St n w → R) →ₗ[R] ((Fin (n + 1) → Fin 2) → R) 
 theorem extZ_apply {n w : ℕ} (v : St n w → R) (b : Fin (n + 1) → Fin 2) :
     extZ n w v b = if h : ones b = w then v ⟨b, h⟩ else 0 := rfl
 
-theorem El_apply (q : R) {n w : ℕ} (v : St n w → R) (a : St n (w + 1)) :
-    El q n w v a = ∑ b : St n w, Em q n a.1 b.1 * v b := rfl
+theorem ElE_apply (q : R) {n w : ℕ} (v : St n w → R) (a : St n (w + 1)) :
+    ElE q n w v a = ∑ b : St n w, Em q n a.1 b.1 * v b := opR_apply _ _ _
 
 theorem raiseEnd_apply_eq (q : R) {n : ℕ} (f : (Fin (n + 1) → Fin 2) → R)
     (a : Fin (n + 1) → Fin 2) :
@@ -133,10 +133,10 @@ theorem raiseEnd_apply_eq (q : R) {n : ℕ} (f : (Fin (n + 1) → Fin 2) → R)
 /-- `E` of an extension by zero is the extension of `E`. -/
 theorem raiseEnd_extZ (q : R) {n w : ℕ} (v : St n w → R) (a : Fin (n + 1) → Fin 2) :
     raiseEnd (d := 2) q (Ring.inverse q) (n + 1) 0 1 (extZ n w v) a
-      = if h : ones a = w + 1 then El q n w v ⟨a, h⟩ else 0 := by
+      = if h : ones a = w + 1 then ElE q n w v ⟨a, h⟩ else 0 := by
   rw [raiseEnd_apply_eq, sum_over_weight _ w fun b hb => by simp [extZ_apply, hb]]
   split_ifs with h
-  · rw [El_apply]
+  · rw [ElE_apply]
     refine Finset.sum_congr rfl fun b _ => ?_
     rw [extZ_apply, dif_pos b.2]
   · refine Finset.sum_eq_zero fun b _ => ?_
@@ -148,7 +148,7 @@ theorem pairs_two {i j : Fin 2} (hij : (j : ℕ) = i + 1) : i = 0 ∧ j = 1 := b
   rcases Fin.exists_fin_two.mp ⟨i, rfl⟩ with hi | hi <;>
     rcases Fin.exists_fin_two.mp ⟨j, rfl⟩ with hj | hj <;> subst hi hj <;> simp_all
 
-theorem extZ_mem (q : R) {n j : ℕ} (hj : j ≤ n + 1) (v : Wmod q n j) :
+theorem extZ_mem (q : R) {n j : ℕ} (hj : j ≤ n + 1) (v : WmodE q n j) :
     extZ n (n + 1 - j) v ∈ hwSpaceOf (d := 2) q (Ring.inverse q) n (twoWeight n j) := by
   refine ⟨funext fun b => ?_, fun i k hik => ?_⟩
   · rw [weightEnd_apply]
@@ -159,7 +159,7 @@ theorem extZ_mem (q : R) {n j : ℕ} (hj : j ≤ n + 1) (v : Wmod q n j) :
     funext a
     rw [raiseEnd_extZ]
     split_ifs with h
-    · have hv : El q n (n + 1 - j) v = 0 := v.2
+    · have hv : ElE q n (n + 1 - j) v = 0 := v.2
       rw [hv]; rfl
     · rfl
 
@@ -172,24 +172,24 @@ theorem support_of_mem {q : R} {n j : ℕ} (hj : j ≤ n + 1) {f : (Fin (n + 1) 
 
 theorem restrict_mem {q : R} {n j : ℕ} (hj : j ≤ n + 1) {f : (Fin (n + 1) → Fin 2) → R}
     (hf : f ∈ hwSpaceOf (d := 2) q (Ring.inverse q) n (twoWeight n j)) :
-    (fun s : St n (n + 1 - j) => f s.1) ∈ Wmod q n j := by
-  show El q n (n + 1 - j) _ = 0
+    (fun s : St n (n + 1 - j) => f s.1) ∈ WmodE q n j := by
+  show ElE q n (n + 1 - j) _ = 0
   funext a
-  rw [El_apply, ← sum_over_weight (fun b => Em q n a.1 b * f b) (n + 1 - j)
+  rw [ElE_apply, ← sum_over_weight (fun b => Em q n a.1 b * f b) (n + 1 - j)
     fun b hb => by simp [support_of_mem hj hf b hb]]
   rw [← raiseEnd_apply_eq, hf.2 0 1 rfl]
   rfl
 
 /-- **`W_{r,j} ≅ HW_{(j, r−j)}` by extension by zero**, over any field. -/
 noncomputable def wmodEquiv (q : 𝕜) (n j : ℕ) (hj : j ≤ n + 1) :
-    Wmod q n j ≃ₗ[𝕜] hwSpace (d := 2) q n (twoWeight n j) where
+    WmodE q n j ≃ₗ[𝕜] hwSpace (d := 2) q n (twoWeight n j) where
   toFun v := ⟨extZ n (n + 1 - j) v, by rw [← hwSpaceOf_inv_eq, ← Ring.inverse_eq_inv]; exact extZ_mem q hj v⟩
   invFun f := ⟨fun s => f.1 s.1, restrict_mem hj (by rw [Ring.inverse_eq_inv, hwSpaceOf_inv_eq]; exact f.2)⟩
   map_add' v v' := Subtype.ext (by
-    show extZ n (n + 1 - j) ((v + v' : Wmod q n j) : St n (n + 1 - j) → 𝕜) = _
+    show extZ n (n + 1 - j) ((v + v' : WmodE q n j) : St n (n + 1 - j) → 𝕜) = _
     rw [Submodule.coe_add, map_add]; rfl)
   map_smul' c v := Subtype.ext (by
-    show extZ n (n + 1 - j) ((c • v : Wmod q n j) : St n (n + 1 - j) → 𝕜) = _
+    show extZ n (n + 1 - j) ((c • v : WmodE q n j) : St n (n + 1 - j) → 𝕜) = _
     rw [Submodule.coe_smul, map_smul]; rfl)
   left_inv v := Subtype.ext (funext fun s => by simp [extZ_apply, s.2])
   right_inv f := Subtype.ext (funext fun b => by
@@ -199,7 +199,7 @@ noncomputable def wmodEquiv (q : 𝕜) (n j : ℕ) (hj : j ≤ n + 1) :
     · rfl
     · exact (support_of_mem hj (by rw [Ring.inverse_eq_inv, hwSpaceOf_inv_eq]; exact f.2) b h).symm)
 
-@[simp] theorem wmodEquiv_apply_coe (q : 𝕜) {n j : ℕ} (hj : j ≤ n + 1) (v : Wmod q n j) :
+@[simp] theorem wmodEquiv_apply_coe (q : 𝕜) {n j : ℕ} (hj : j ≤ n + 1) (v : WmodE q n j) :
     (wmodEquiv q n j hj v : (Fin (n + 1) → Fin 2) → 𝕜) = extZ n (n + 1 - j) v := rfl
 
 /-! ## The Specht identification -/
@@ -233,9 +233,9 @@ linear isomorphism `e : W_{r,j} ≃ S_{λ(μ)}` such that, for every `z ∈ H_r(
 `e (z · v) = ρ_{λ(μ)}(z) e(v)`. -/
 theorem wmod_equiv_specht [CharZero 𝕜] (q : 𝕜) (hq : q ≠ 0)
     (hgen : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n j : ℕ) (hj : 2 * j ≤ n + 1) :
-    ∃ e : Wmod q n j ≃ₗ[𝕜]
+    ∃ e : WmodE q n j ≃ₗ[𝕜]
         (StandardYoungTableau (rowDiagram (twoWeight n j) (isDom_twoWeight hj)) → 𝕜),
-      ∀ (z : QOU.SchurWeyl.Hecke 𝕜 q q⁻¹ n) (v : Wmod q n j),
+      ∀ (z : QOU.SchurWeyl.Hecke 𝕜 q q⁻¹ n) (v : WmodE q n j),
         e ((wmodEquiv q n j (by omega)).symm
             (hwAct q hq n (twoWeight n j) z (wmodEquiv q n j (by omega) v)))
           = (QOU.SchurWeyl.SeminormalRep.seminormalRep q hq hgen n

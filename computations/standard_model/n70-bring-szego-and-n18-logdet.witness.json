@@ -1,0 +1,432 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T13:29:35.646789+00:00",
+  "commitSha": "f0b0d8e447ca83e286c2d9137b8dc8cdd4a6fb13",
+  "assertions": [
+    {
+      "name": "sympy_all_22_pillar1_2_3_identities_zero_defect",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "22/22 exact SymPy identities verified with 0 defect"
+    },
+    {
+      "name": "n70_bring_pole_contraction_disk_n_le_15_and_log_deriv_lock",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "D_15(q_0) > 0 > D_16(q_0), max log-deriv residual=0"
+    },
+    {
+      "name": "n18_verma_power_sum_qint_trace_lock_k1..8",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "max finite-M=20 lock residual=0"
+    },
+    {
+      "name": "n18_verma_fredholm_product_matches_k_normalised_log_det_series_115dps",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "max |h ln P_inf - sum c_k x^k| at x in {h_0, 1} = 0"
+    },
+    {
+      "name": "n70_n18_unified_fourth_power_fredholm_and_m0_f7_triple_lock",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "4th-power dual/primal/deck diffs=(1.5946396152222e-111, 5.6578258068595e-115, 8.9064310139648e-113), m=0 triple err=1.1698325656377e-115"
+    },
+    {
+      "name": "n18_mixed_cable_21_central_vanishing_and_adjacent_crossing_failure",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "w_0+w_1-1=1.2689709186578e-116, central_defect=1.0151767349263e-115, adj_crossing_defect=-8.2641474838594"
+    },
+    {
+      "name": "dual_flint_arb_vs_mpmath_115dps_agreement",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "max_arb_rad=3.4858059225565e-106, max_flint_vs_mpmath_diff=8.0454650156623e-107"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 127,
+  "computation": "n70-bring-szego-and-n18-logdet",
+  "scriptFile": "n70_bring_szego_and_n18_logdet_probe.py",
+  "scriptHash": "d21992d59c46",
+  "scriptCommitSha": "f0b0d8e447ca83e286c2d9137b8dc8cdd4a6fb13",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n70_bring_szego_and_n18_logdet_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n70_bring_szego_and_n18_logdet_probe.py"
+  },
+  "description": "Certified 115/85-dps dual FLINT+mpmath+SymPy unification of N70 (Bring's surface Sigma_4 (2,4,5) S_5-equivariant Szego-Fay Cauchy kernel & 4D Fredholm determinant) and N18 (K-normalised Verma Fredholm log-determinant, Newton-Girard traces & mixed-shape (2,1) cable gluing), paired with pure Stage-T2 Lean 4 module QOU.StandardModel.N70BringSzegoKernelAndN18LogDetBridge.",
+  "parameters": {
+    "flint_dps": 115,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "schema_family": "n70_bring_szego_and_n18_logdet",
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "provenance": {
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/N70BringSzegoKernelAndN18LogDetBridge.lean",
+      "upstream_anchor": "computations/standard_model/qcd-running-alpha-s-and-r-ratio-bridge.witness.json",
+      "working_dps": 115,
+      "output_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "honest_status": {
+        "N70": "narrowed_not_retired (S_5 Schur scalarity, smooth canonical quadric non-vanishing of all 136 even spin structures, 4D Fredholm determinant Z_n(t)=(1-t lambda_n)^4, Fay-Cauchy difference lock, and pole contraction radius n<=15 proved unconditionally; non-perturbative analytic construction of the q-deformed Fay-Szego kernel on Sigma_4 remains open via N70N18AnalyticSzegoAndVermaReadoutPremise)",
+        "N18": "narrowed_not_retired (exact power-sum trace lock h*[k]_q*Tr(T_M^k)=1-qi^(2kM), Newton-Girard & level-splitting factorization, mixed-shape (2,1) cable defect characterisation, and N70<->N18 4th-power Fredholm unification proved unconditionally; adopting slot-level Verma log-determinant extensivity remains open via N70N18AnalyticSzegoAndVermaReadoutPremise)"
+      }
+    },
+    "precision_certification": {
+      "flint_working_dps": 115,
+      "mpmath_working_dps": 115,
+      "max_flint_arb_ball_radius": "3.4858059225565e-106",
+      "max_flint_vs_mpmath_abs_diff": "8.0454650156623e-107",
+      "sympy_identities_checked": 22,
+      "sympy_all_zero_defect": true
+    },
+    "sympy_exact_certificates": {
+      "01_bring_245_defect_minus_1_over_20": "0",
+      "02_bring_54_euler_char_and_s5_order": "0",
+      "03_bring_g4_theta_char_split": "0",
+      "04_bring_canonical_quadric_det_minus_5": "0",
+      "05_bring_canonical_quadric_gram_adjugate": "0",
+      "06_s5_order_and_std_irred_norm": "0",
+      "07_s5_frobenius_schur_indicator_plus_1": "0",
+      "08_s5_sym2_4std_eq_1_plus_4_plus_5": "0",
+      "09_s5_wedge2_4std_eq_6": "0",
+      "10_s5_equivariant_schur_scalar_on_W4": "0",
+      "11_bring_szego_fredholm_log_deriv_lock": "0",
+      "12_bring_fay_cauchy_resolvent_difference": "0",
+      "13_bring_reeb_shift_and_bulk_gap_step": "0",
+      "14_n18_verma_power_sum_qint_lock_M1..6_k1..5": "0",
+      "15_n18_verma_newton_girard_4level": "0",
+      "16_n18_verma_fredholm_level_split": "0",
+      "17_n18_mixed_cable_21_exact_defect": "0",
+      "18_n18_mixed_cable_adjacent_crossing_and_q4": "0",
+      "19_n70_n18_dual_fourth_power_fredholm_lock": "0",
+      "20_n70_n18_primal_fourth_power_fredholm_lock": "0",
+      "21_n70_n18_n32_deck_norm_fourth_power_lock": "0",
+      "22_f7_n70_n18_triple_unification_m0": "0"
+    },
+    "q0_anchor_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_inv": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187705",
+      "h_q0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023665",
+      "delta_q0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "Q_gap_q0": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990753"
+    },
+    "pillar1_n70_bring_szego_fredholm": {
+      "surface_invariants": {
+        "genus_g": 4,
+        "euler_characteristic": -6,
+        "automorphism_group": "S_5",
+        "automorphism_order": 120,
+        "schwarz_triangle_signature": "(2,4,5)",
+        "schwarz_triangle_area_over_pi": "1/20",
+        "barycentric_triangles": 240,
+        "regular_map_5_4_VEF": [
+          30,
+          60,
+          24
+        ],
+        "canonical_quadric_gram_det": 5,
+        "theta_characteristics_total_even_odd": [
+          256,
+          136,
+          120
+        ],
+        "even_mod_5": 1,
+        "H10_S5_irrep": "4_std ([4,1])",
+        "Sym2_H10_decomposition": "1 + 4_std + 5 (dim 10)",
+        "Lambda2_H10_decomposition": "6 (dim 6)"
+      },
+      "contraction_disk_max_rung_q0": 15,
+      "rungs_at_q0": [
+        {
+          "rung_n": -1,
+          "inside_contraction_disk": true,
+          "lambda_n_85dps": "0.1883462456342419418677851778582478750814674622034936924473361293119937491618551459698",
+          "D_n_85dps": "0.8116537543657580581322148221417521249185325377965063075526638706880062508381448540302",
+          "F_n_85dps": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+          "Z_n_at_1_85dps": "0.4339934823782399076937235472132485074346545902850241846575536670092719573718172076262",
+          "Zp_n_at_1_85dps": "-0.4028370107130031441917197831487974938630886477904730107645191583299133433229056562435",
+          "log_deriv_lock_residual": "2.5379418373156e-116"
+        },
+        {
+          "rung_n": 0,
+          "inside_contraction_disk": true,
+          "lambda_n_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023665",
+          "D_n_85dps": "0.7909397012043606845691537868703250561402425047369754446183039455410241010817500976335",
+          "F_n_85dps": "1.264318883572671903896983071804335246469432773767913972985714560214555880058562774189",
+          "Z_n_at_1_85dps": "0.3913573566167287021077372984516710160902913792677106157193610215521954963122990738975",
+          "Zp_n_at_1_85dps": "-0.4137725583155430086917978390649573570689711657180882353905754426399935983152142659640",
+          "log_deriv_lock_residual": "0"
+        },
+        {
+          "rung_n": 3,
+          "inside_contraction_disk": true,
+          "lambda_n_85dps": "0.2859007956515820062773056692406374547710990865961554116373294873677577222996293146622",
+          "D_n_85dps": "0.7140992043484179937226943307593625452289009134038445883626705126322422777003706853378",
+          "F_n_85dps": "1.400365654954696473828470797229212990504780424826307246317010910616018923759504501277",
+          "Z_n_at_1_85dps": "0.2600364310086382871061431071975457236134158835151124118177301394697823987383203550222",
+          "Zp_n_at_1_85dps": "-0.4164386240514208448703125882803980219974700452576743185859672495867485312127633768249",
+          "log_deriv_lock_residual": "0"
+        },
+        {
+          "rung_n": 4,
+          "inside_contraction_disk": true,
+          "lambda_n_85dps": "0.3173437599648351321121852894251755480503415223306344117108212118124244048792518689005",
+          "D_n_85dps": "0.6826562400351648678878147105748244519496584776693655882891787881875755951207481310995",
+          "F_n_85dps": "1.464866123465725848041750087949919263010773553483905016347462343336643862326038118945",
+          "Z_n_at_1_85dps": "0.2171742135808321938948183554035140441968489397007743726791650941145270468591304728830",
+          "Zp_n_at_1_85dps": "-0.4038277391361562155288068449219466808610590302908696161119800448119850838326928932836",
+          "log_deriv_lock_residual": "0"
+        },
+        {
+          "rung_n": 10,
+          "inside_contraction_disk": true,
+          "lambda_n_85dps": "0.5934956736873772485433711945229341812658808883397496263982634830225380688906989019495",
+          "D_n_85dps": "0.4065043263126227514566288054770658187341191116602503736017365169774619311093010980505",
+          "F_n_85dps": "2.459998418887548384192147871499291281757549901503559647332585973708563535069417056470",
+          "Z_n_at_1_85dps": "0.02730616361416125852012758293132195665657335833938254072382922884491426383511603041286",
+          "Zp_n_at_1_85dps": "-0.1594678228102405649220421518804472311116061194510776311480898473121106055687963881214",
+          "log_deriv_lock_residual": "0"
+        },
+        {
+          "rung_n": 14,
+          "inside_contraction_disk": true,
+          "lambda_n_85dps": "0.9008986866268828782289413281788345550520891487867577866660404391392855170848152449227",
+          "D_n_85dps": "0.09910131337311712177105867182116544494791085121324221333395956086071448291518475507728",
+          "F_n_85dps": "10.09068362429257793387256681988381246026787391023613060855086530235117651444632153975",
+          "Z_n_at_1_85dps": "9.645342207868398489179416839092463129000267720568608162771995171306319401130031773322e-5",
+          "Zp_n_at_1_85dps": "-0.003507310178390690735494466552000118924029721021859266210045794676887995658083625252954",
+          "log_deriv_lock_residual": "2.0303534698525e-115"
+        },
+        {
+          "rung_n": 15,
+          "inside_contraction_disk": true,
+          "lambda_n_85dps": "0.9999782473846878029726202429047413646962049734065596077576522980705152681832409394027",
+          "D_n_85dps": "2.175261531219702737975709525863530379502659344039224234770192948473181675906059725775e-5",
+          "F_n_85dps": "45971.48368818367117296314579653699847454579624104981310062234184027704344164691585476",
+          "Z_n_at_1_85dps": "2.238957852548679120969969955907294666144981863758809434999916297404743581033006681123e-19",
+          "Zp_n_at_1_85dps": "-4.117039017564791790859553780855704719237590009176214691796683369968830375495465010991e-14",
+          "log_deriv_lock_residual": "0"
+        },
+        {
+          "rung_n": 16,
+          "inside_contraction_disk": false,
+          "lambda_n_85dps": "1.109954437814265439150252988145064721376898127210154939593055650726374078430480060739",
+          "D_n_85dps": "-0.1099544378142654391502529881450647213768981272101549395930556507263740784304800607386",
+          "F_n_85dps": "-9.094676121114780973424050526282588990139344233409545377702113349563804829882140365329",
+          "Z_n_at_1_85dps": "0.0001461675775928039561766225580910212422734710551794859638012850635784765466281990617181",
+          "Zp_n_at_1_85dps": "0.005902057420829080058758478678732997022111371632847066883886330423241033652852377651918",
+          "log_deriv_lock_residual": "2.0303534698525e-115"
+        }
+      ]
+    },
+    "pillar2_n18_verma_logdet_and_cable": {
+      "verma_truncation_levels_M": 1400,
+      "trace_series_terms_K": 2700,
+      "power_sum_and_coeff_table_k1_to_8": [
+        {
+          "order_k": 1,
+          "qBalInt_k_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Tr_T_inf_k_85dps": "4.783308958041432310259504672880825517912322201994866636764595997115611526104231800457",
+          "N18_coeff_c_k_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "finite_M20_lock_residual": "2.4110447454499e-115"
+        },
+        {
+          "order_k": 2,
+          "qBalInt_k_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+          "Tr_T_inf_k_85dps": "2.378694321541304004003069626754180989009862432296070055055882510202838306868581345738",
+          "N18_coeff_c_k_85dps": "-0.2486452728024577779979196158324348159240953651642569881742637775388039076448477166445",
+          "finite_M20_lock_residual": "2.6648389291814e-115"
+        },
+        {
+          "order_k": 3,
+          "qBalInt_k_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+          "Tr_T_inf_k_85dps": "1.571540953799096826337209571535632584949584217662639238499459774079385613572611760616",
+          "N18_coeff_c_k_85dps": "0.1095156071236077277657212655872804545803458776444764147357444540650810815486428981499",
+          "finite_M20_lock_residual": "2.4110447454499e-115"
+        },
+        {
+          "order_k": 4,
+          "qBalInt_k_85dps": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764178",
+          "Tr_T_inf_k_85dps": "1.163912068970676255608743919658267456426299183380560911222023724310929183419752449032",
+          "N18_coeff_c_k_85dps": "-0.06083195122771508325915422342017306945775426003655028200136201686226049248448071987725",
+          "finite_M20_lock_residual": "3.6800156641077e-115"
+        },
+        {
+          "order_k": 5,
+          "qBalInt_k_85dps": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+          "Tr_T_inf_k_85dps": "0.9162652553240160347126710203878843395088645612209679803812133028980550595176095226239",
+          "N18_coeff_c_k_85dps": "0.03831093761082030785457579685694160202820854559837686823764541247744166264793040237164",
+          "finite_M20_lock_residual": "3.8069127559735e-115"
+        },
+        {
+          "order_k": 6,
+          "qBalInt_k_85dps": "6.388086592175452084863255178649922720615903252408229420510319343956020541715918043485",
+          "Tr_T_inf_k_85dps": "0.7487858671014796833800354573329041368267700364162427607944653473835701712962604671509",
+          "N18_coeff_c_k_85dps": "-0.02609023285169786892554829100286401559309873731987621251782098883395924976366565949353",
+          "finite_M20_lock_residual": "4.9489865827655e-115"
+        },
+        {
+          "order_k": 7,
+          "qBalInt_k_85dps": "7.625342037132496956701417629892559246231369862099751206274393560130805025384450350732",
+          "Tr_T_inf_k_85dps": "0.6272910690102225709052047909435267713205716409170304781184435100659597601075295418924",
+          "N18_coeff_c_k_85dps": "0.01873452261701616177756363418162249498622024965116282689284739906493740646311685765530",
+          "finite_M20_lock_residual": "6.2179575014233e-115"
+        },
+        {
+          "order_k": 8,
+          "qBalInt_k_85dps": "8.945689817864391069818646559840249950035658998054519425669732732218641456581729724344",
+          "Tr_T_inf_k_85dps": "0.5347054341733652923030413577691779927693340734323593553092371579937055126288650888799",
+          "N18_coeff_c_k_85dps": "-0.01397320972949197465932258705347108543848491893707689205911507526919509987358033980193",
+          "finite_M20_lock_residual": "7.6138255119469e-115"
+        }
+      ],
+      "fredholm_determinant_vs_trace_series": {
+        "x_eq_h_q0": {
+          "x_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023665",
+          "P_inf_plus_85dps": "2.591697168833148213239780479586142172909850869544462901282027615302635609850675364627",
+          "P_inf_minus_85dps": "0.3473544121582092568411101540634389526603041733532019062788167231427354716177598762537",
+          "h_ln_P_inf_plus_product_85dps": "0.1990908275016695674826341506205632467595064695654205502950988291877469684849694469667",
+          "h_ln_P_inf_plus_trace_series_85dps": "0.1990908275016695674826341506205632467595064695654205502950988291877469684849694469667",
+          "product_vs_series_abs_diff": "1.7987662771975e-114"
+        },
+        "x_eq_1_vacuum": {
+          "x_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "P_inf_plus_85dps": "51.25989773763044779487880994663098361361950709308786984319715603311822748590714762297",
+          "P_inf_minus_85dps": "0.0005312454238565938938014011125625473815697240242802729049616178597187204039325175581793",
+          "h_ln_P_inf_plus_product_85dps": "0.8230513145803342988987928131949641199745203617167966915185453211332146584359534240557",
+          "h_ln_P_inf_plus_trace_series_85dps": "0.8230513145803342988987928131949641199745203617167966915185453211332146584359534240557",
+          "product_vs_series_abs_diff": "1.1509566232226e-113"
+        }
+      },
+      "mixed_shape_21_cable_at_q0": {
+        "q2_delta_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+        "q3_u3_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "q4_85dps": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764178",
+        "tl_weight_singlet_1_over_delta2_85dps": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+        "tl_weight_triplet_u3_over_delta2_85dps": "0.7527021132519654015937793516202361378301755988749046813260281571023247969904812065316",
+        "tl_weights_sum_minus_1": "1.2689709186578e-116",
+        "central_full_twist_gluing_defect": "1.0151767349263e-115",
+        "adjacent_crossing_gluing_defect_85dps": "-8.264147483859420234362452588671289761000662262936656782829182619295096085829144121778"
+      }
+    },
+    "pillar3_unified_n70_n18_f7_fredholm_bridge": {
+      "prod_Zbar_odd_at_q0_85dps": "45.11666789466429288336756419703929247964866148468222028028245785947975667415318745853",
+      "prod_Zneg_odd_at_q0_85dps": "0.01455765017480967376687864510507989672473954925293130080672876889073140863326625028481",
+      "prod_N32_deck_norm_at_q0_85dps": "0.6567926682635896394084284513667505514730606966282318265964500029562753704977013113664",
+      "fourth_power_dual_lock_diff": "1.5946396152222e-111",
+      "fourth_power_primal_lock_diff": "5.6578258068595e-115",
+      "fourth_power_deck_norm_lock_diff": "8.9064310139648e-113",
+      "m0_triple_unification_at_q0": {
+        "F7_fugacity_D_neg1_eq_q0_inv2_85dps": "0.8116537543657580581322148221417521249185325377965063075526638706880062508381448540302",
+        "N18_first_slot_Dbar_1_eq_2_minus_q0_inv2_85dps": "1.188346245634241941867785177858247875081467462203493692447336129311993749161855145970",
+        "F7_schwinger_factor_lambda_neg1_85dps": "0.1883462456342419418677851778582478750814674622034936924473361293119937491618551459698",
+        "N70_selberg_det_Z_neg1_eq_q0_inv8_85dps": "0.4339934823782399076937235472132485074346545902850241846575536670092719573718172076262",
+        "triple_identity_max_residual": "1.1698325656377e-115"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Cited mathematical & metrological literature benchmarks strictly separated from zero-fit QOU algebraic derivations; zero external inputs enter any prediction or theorem.",
+      "benchmarks": [
+        {
+          "name": "Bring's curve period matrix, smooth canonical quadric & S_5-invariant spin structure",
+          "citation": "Braden & Northover, SIGMA 8 (2012) 065; Braden & Disney-Hogg, arXiv:2208.13692 (2022)",
+          "benchmark_value": "g=4, Aut^+(Sigma_4)=S_5 (|S_5|=120), det(I_4+J_4)=5 (no vanishing even theta characteristics), (2,4,5) triangle group"
+        },
+        {
+          "name": "Fay Szego kernel & trisecant Cauchy reproducing identity on compact Riemann surfaces",
+          "citation": "J. D. Fay, Theta Functions on Riemann Surfaces, Lecture Notes in Math. 352 (Springer, 1973)",
+          "benchmark_value": "Non-singular Szego kernel S_delta(P,Q) exists uniquely for every non-vanishing even theta characteristic (h^0(L)=0)"
+        },
+        {
+          "name": "CODATA 2022 fine-structure constant & proton-to-electron mass ratio (upstream anchor context only)",
+          "citation": "CODATA 2022 (Tiesinga et al., Rev. Mod. Phys. 2025)",
+          "benchmark_value": "alpha^-1 = 137.035999177(21), m_p/m_e = 1836.152673426(32)"
+        }
+      ]
+    },
+    "assertion_summary": [
+      {
+        "name": "sympy_all_22_pillar1_2_3_identities_zero_defect",
+        "passed": true,
+        "detail": "22/22 exact SymPy identities verified with 0 defect"
+      },
+      {
+        "name": "n70_bring_pole_contraction_disk_n_le_15_and_log_deriv_lock",
+        "passed": true,
+        "detail": "D_15(q_0) > 0 > D_16(q_0), max log-deriv residual=0"
+      },
+      {
+        "name": "n18_verma_power_sum_qint_trace_lock_k1..8",
+        "passed": true,
+        "detail": "max finite-M=20 lock residual=0"
+      },
+      {
+        "name": "n18_verma_fredholm_product_matches_k_normalised_log_det_series_115dps",
+        "passed": true,
+        "detail": "max |h ln P_inf - sum c_k x^k| at x in {h_0, 1} = 0"
+      },
+      {
+        "name": "n70_n18_unified_fourth_power_fredholm_and_m0_f7_triple_lock",
+        "passed": true,
+        "detail": "4th-power dual/primal/deck diffs=(1.5946396152222e-111, 5.6578258068595e-115, 8.9064310139648e-113), m=0 triple err=1.1698325656377e-115"
+      },
+      {
+        "name": "n18_mixed_cable_21_central_vanishing_and_adjacent_crossing_failure",
+        "passed": true,
+        "detail": "w_0+w_1-1=1.2689709186578e-116, central_defect=1.0151767349263e-115, adj_crossing_defect=-8.2641474838594"
+      },
+      {
+        "name": "dual_flint_arb_vs_mpmath_115dps_agreement",
+        "passed": true,
+        "detail": "max_arb_rad=3.4858059225565e-106, max_flint_vs_mpmath_diff=8.0454650156623e-107"
+      }
+    ],
+    "elapsed_ms": 26794
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

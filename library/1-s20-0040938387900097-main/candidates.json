@@ -16,15 +16,15 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 12,
+  "candidates": 13,
   "by_kind": {
    "remark": 5,
-   "lemma": 1,
+   "lemma": 2,
    "theorem": 4,
    "proposition": 1,
    "conjecture": 1
   },
-  "formalization_candidates": 6,
+  "formalization_candidates": 7,
   "by_domain": {
    "math": 12
   },
@@ -65,6 +65,23 @@
    "block_id": "rem-page-002-01",
    "block_iri": "library/1-s20-0040938387900097-main/blocks/rem-page-002-01",
    "claim_id": "1-s20-0040938387900097-main#rem-page-002-01"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "2.3",
+   "name": "The bracket of a bigon",
+   "statement": "For three diagrams that differ only in a bigon of two crossings with the same strand on top: the bracket of the bigon is AB times the bracket with two vertical strands plus (ABd + A^2 + B^2) times the bracket with two horizontal strands. So the bracket is invariant under the type II move if AB = 1 and d = -A^2 - A^(-2).",
+   "section_file": "sections/page-004.md",
+   "section_title": "Page 4",
+   "pages": "398",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
   },
   {
    "kind": "lemma",

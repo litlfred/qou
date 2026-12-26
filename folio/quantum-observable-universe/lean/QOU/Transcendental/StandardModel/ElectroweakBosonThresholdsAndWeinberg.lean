@@ -218,7 +218,7 @@ theorem electroweak_boson_thresholds_master
   exact ⟨h1, h2, hsin_bounds, h4, h5, h6⟩
 
 /-- Positive root of the electroweak cubic `−s·a₃ r³ + s·a₂ r² + a₁ r − 1` for either loop sign
-`s = ±1` (`ewLoopSign`; `+1` by owner ruling 2026-12-19, `−1` is the recorded fallback), when
+`s = ±1` (`ewLoopSign = -1` by owner ruling 2026-12-24 22:35Z, custodial closure), when
 `0 ≤ a₃ < 1`, `0 ≤ a₂ < 1` and `a₁ > 2`: the cubic is `−1` at `0` and positive at `1`. -/
 theorem exists_pos_ew_cubic_root (s a₃ a₂ a₁ : ℝ) (hs : s = 1 ∨ s = -1)
     (ha3 : 0 ≤ a₃) (ha3' : a₃ < 1) (ha2 : 0 ≤ a₂) (ha2' : a₂ < 1) (ha1 : 2 < a₁) :

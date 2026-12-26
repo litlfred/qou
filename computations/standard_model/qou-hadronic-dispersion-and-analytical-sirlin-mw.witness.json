@@ -1,0 +1,144 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T17:37:11.228526+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
+  "assertions": [
+    {
+      "name": "sympy_all_four_stage_t2_and_dispersion_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUHadronicDispersionAndAnalyticalSirlinMW (SymPy exact algebraic & antiderivative verification)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_below_1e_minus_84",
+      "computed": "1.773907187e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent python-flint arb vs mpmath (workdps=110) cross-check for Delta_alpha_had^(5)_QOU"
+    },
+    {
+      "name": "svz_self_consistent_duality_residual_below_1e_minus_85",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QOUHadronicDispersionAndAnalyticalSirlinMW.svz_qcd_lowers_duality_threshold"
+    },
+    {
+      "name": "svz_threshold_strictly_below_pi_mrho_squared",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUHadronicDispersionAndAnalyticalSirlinMW.svz_qcd_lowers_duality_threshold"
+    },
+    {
+      "name": "sirlin_analytical_mw_fixed_point_residual_below_1e_minus_85",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QOUHadronicDispersionAndAnalyticalSirlinMW.sirlin_mw_finite_difference"
+    },
+    {
+      "name": "strict_radiative_sandwich_MW_qed_lt_MW_qou_lt_MW_tree",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUHadronicDispersionAndAnalyticalSirlinMW.sirlin_larger_dr_lowers_mw_sq"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "qou-hadronic-dispersion-and-analytical-sirlin-mw",
+  "scriptFile": "qou_hadronic_dispersion_and_analytical_sirlin_mw_probe.py",
+  "scriptHash": "43ab72ac8120",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_hadronic_dispersion_and_analytical_sirlin_mw_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_hadronic_dispersion_and_analytical_sirlin_mw_probe.py"
+  },
+  "description": "Strangler Drain F22 — First-principles QOU SVZ-VMD + running-QCD Delta_alpha_had^(5)_QOU(M_Z^2), 1/alpha(M_Z), and analytical Sirlin M_W without external dispersion or polynomial fits (110/85-dps); uses measured PDG M_Z (M_Z_anchor of the qcd-running witness; row F22, External input)",
+  "data": {
+    "protocol": {
+      "strangler_gap_addressed": "F22",
+      "q0Anchor": "proton",
+      "work_dps": 110,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "uses_external_hadronic_vp_input": false,
+      "uses_published_mw_polynomial_fit": false,
+      "measured_inputs": "PDG M_Z = 91.1876 GeV (M_Z_anchor_GeV_85dps of the qcd-running witness; row F22, External input)",
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUHadronicDispersionAndAnalyticalSirlinMW.lean"
+    },
+    "symbolic_verification": {
+      "sakurai_su3_mrho_cancel_defect": 0,
+      "five_flavor_r0_partition_defect": 0,
+      "running_qcd_dispersion_antiderivative_defect": 0,
+      "sirlin_finite_difference_defect": 0
+    },
+    "qou_svz_vmd_and_running_qcd_dispersion_85dps": {
+      "m_rho_ksrf_QOU_GeV": "0.8260706337852811059023903669278035558148559469251758336849144889244505666863284991016",
+      "sqrt_s0_SVZ_QOU_GeV": "1.387821635207907985944980292620353049605738265558080283157341637001563723275387997714",
+      "alpha_s_at_sqrt_s0_QOU": "0.3062272954964043988053889239283043337331466839429959125147096398097722575941442584562",
+      "da_vmd_light_rho_omega_phi": "0.004865300985030377494929873092893794591240136964015323211252083099958584843932270387507",
+      "da_uds_running_qcd_continuum": "0.01377910540018915585775807262758504767227064708652415963087594589486659440087308940260",
+      "da_charm_QOU": "0.007636208752404040217866375807601315315667314944531598751525927484190740352947126986933",
+      "da_bottom_QOU": "0.001252915586970427482151215098681709722604816482821214389474250396406587961671673075376",
+      "da_had5_QOU_MZ": "0.02753353072459400105270553662676186730178291547789229598312820687542250755942415985242",
+      "da_had_QOU_mtau_spacelike": "0.005584514075317045747828096282569365864894833218082089197222829112512612745453497082380",
+      "da_lep_2L_QOU_MZ": "0.03149840062143639707593726020550314816295935354083845048114484276892617468860287524089",
+      "da_top_decoupling_QOU_MZ": "-2.563926779068674100240889639886306112470591653125242889366994230674153951756262414198e-5",
+      "da_tot_QOU_MZ": "0.05900629207823971138764038793586615240361756310219949403537937970204194070850947246917",
+      "alpha_inv_MZ_QOU": "128.9500129812192528856703377716020245054038669539305924896747308567446866320696923565"
+    },
+    "analytical_sirlin_mw_qou_85dps": {
+      "MW_tree_GeV": "80.93886375742246908979081088033693921987869091159158900956689475659506868226319919236",
+      "MW_qed_only_GeV": "79.96624176969016796464811977274106711931412232636241231544391771631403706124461099398",
+      "MW_analytical_sirlin_QOU_GeV": "80.34809218157044582518843934681645147112985012544950061734456979467775401711753428642",
+      "dr_analytical_sirlin_QOU": "0.03724237023879921142451214347565939747211482542932105767951560189342581281927780749896",
+      "drho_1L_plus_2L3L_QCD_QOU": "0.008247964178288468194171794453086923544189062293721784247189498554349253827780807075355"
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Observed experimental targets strictly for comparison; NEVER fed into predictions.",
+      "da_had5_KNT19": "0.02761 ± 0.00011 (Keshavarzi, Nomura & Teubner, PRD 101, 014029, 2020)",
+      "qou_da_had5_rel_pct_vs_KNT19": "-0.276962",
+      "qou_da_had5_pull_vs_KNT19_sigma": "-0.695175",
+      "da_had5_PDG2024": "0.02768 ± 0.00007 (PDG 2024, PRD 110, 030001)",
+      "qou_da_had5_rel_pct_vs_PDG2024": "-0.529152",
+      "alpha_inv_MZ_PDG2024": "128.951 ± 0.014 (PDG 2024, PRD 110, 030001)",
+      "qou_alpha_inv_MZ_pull_vs_PDG2024_sigma": "-0.0705013",
+      "MW_PDG2024_GeV": "80.3692 ± 0.0133 (PDG 2024, PRD 110, 030001)",
+      "qou_MW_pull_vs_PDG2024_sigma": "-1.58705",
+      "MW_exCDF_world_GeV": "80.360 ± 0.016 (PDG 2024 world avg excluding CDF-II)",
+      "qou_MW_pull_vs_exCDF_sigma": "-0.744239"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): dis-sum-rules-and-crewther-bridge, electroweak-precision-mw-and-zwidth-bridge, electroweak-vev-custodial-closure, qcd-running-alpha-s-and-r-ratio-bridge, quantum-metrology-and-alpha-recoil-bridge, vector-meson-leptonic-radiative-and-ksrf-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

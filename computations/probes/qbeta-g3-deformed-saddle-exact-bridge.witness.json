@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T00:45:29.182801+00:00",
-  "commitSha": "682fb420169f2cefd87a7d1216767731278df208",
+  "computedAt": "2026-12-24T16:24:57.983520+00:00",
+  "commitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "assertions": [
     {
       "name": "curve_and_u0_controls_exact",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 50,
+  "durationMs": 69,
   "computation": "qbeta-g3-deformed-saddle-exact-bridge",
   "scriptFile": "qbeta_g3_deformed_saddle_exact_bridge.py",
-  "scriptHash": "03f822ef2324",
-  "scriptCommitSha": "682fb420169f2cefd87a7d1216767731278df208",
+  "scriptHash": "daa0a37751b7",
+  "scriptCommitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -39,7 +39,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -92,5 +93,8 @@
       }
     },
     "verdict": "Fixed-x deformed saddle data DERIVED exactly (curve xy^2+(x^2-x-1)y+1=0 re-derived from (115), self-certified: (38) at x=1, (119) discriminant identity, gamma(1)^2=-3; iota~(u=0) = Vol/pi exact; saddle residuals ~1e-61) — and the STRUCTURAL FINDING is scope-(a) NEGATIVE for the naive bridge: iota~(u_sub) = 0.4495 (real) does NOT reproduce the corpus's measured tower singularity 0.6310+0.0210i (0.288 rel; u-rescalings also fail). Cause identified: DIFFERENT double-scaling limits — GGM sec-5.1 fixes x = e^u as tau->0, the corpus tower fixes the meridian in J_N(e^(xi/N)) where x~ = e^(u/tau) ~ e^(uN) -> infinity; consistently the measured pole sits near the u=0 value Vol/pi (weak u-dependence, Murakami regime). REDIRECT for part 2: the exact side of the A_omega residual is the Kashaev-limit of the Theorem-14 block factorization, not fixed-x. Im V_b candidates all fail at fixed x (consistent). No identification claimed; no fit; no c_k wired."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates deformed saddle exact bridge at canonical proton anchor q_at(50)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

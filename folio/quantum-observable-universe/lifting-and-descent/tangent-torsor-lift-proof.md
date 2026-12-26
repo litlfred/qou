@@ -1,0 +1,11 @@
+*Part 1.* A point of $TG$ with values in an $R$-algebra $S$ is an algebra map $T(A) \to S$. Composing with the structure map $\ell \colon A \to T(A)$ gives the projection to $G(S)$, and composing with the retraction $r \colon T(A) \to A$ gives the zero section $G(S) \to TG(S)$. Since $r \circ \ell = \mathrm{id}$, the projection composed with the section is the identity. The kernel consists of the points that restrict to the counit on $A$, which are the derivations $A \to S$ at the identity, that is, $\mathrm{Lie}(G)(S)$. All these maps are natural in $S$, so they are maps of presheaves.
+
+*Part 2.* Let $s$ be the zero section. If $(\gamma_{ij})$ is a 1-cocycle of $G(\mathcal{O})$, then $(s(\gamma_{ij}))$ is a 1-cocycle of $TG(\mathcal{O})$, because $s$ is a group homomorphism commuting with restriction. It maps to $(\gamma_{ij})$.
+
+*Part 3.* Gauge equivalence downstairs is implied by gauge equivalence upstairs. Conversely, suppose the images are equivalent, $p(\gamma'_{ij}) = h_i\,p(\gamma_{ij})\,h_j^{-1}$. Replacing $\gamma$ by $s(h_i)\gamma_{ij}s(h_j)^{-1}$, we may assume that $p(\gamma') = p(\gamma)$. Then $\gamma'_{ij} = x_{ij}\gamma_{ij}$ with $x_{ij} \in \mathrm{Lie}(G)(\mathcal{O}(U_{ij}))$, written multiplicatively. The two cocycle conditions give $x_{ik} = x_{ij} + \mathrm{Ad}(\gamma_{ij})\,x_{jk}$ on triple overlaps, written additively. We look for $a_i$ with $x_{ij} = a_i - \mathrm{Ad}(\gamma_{ij})a_j$, since then $\gamma'_{ij} = a_i\gamma_{ij}a_j^{-1}$. Put $a_i = P_{U_i}\bigl((x_{ik})_k\bigr)$, which averages over the cover componentwise in $\mathrm{Lie}(G)(\mathcal{O}) = \mathrm{Der}(A, \mathcal{O})$. The adjoint action is $\mathcal{O}$-linear, so it commutes with $P$. Then
+$$
+  a_i - \mathrm{Ad}(\gamma_{ij})a_j = P\bigl((x_{ik} - \mathrm{Ad}(\gamma_{ij})x_{jk})_k\bigr) = P\bigl((x_{ij})_k\bigr) = x_{ij},
+$$
+by the twisted cocycle identity and $P(1) = 1$.
+
+*Part 4.* By parts 2 and 3 the map is onto and one-to-one on cocycles modulo gauge on each cover, compatibly with refinement, so it is a bijection on the colimit. Each step of the tower is an instance of the same statement with $A$ replaced by $A_n$, since $T(A_n)$ is again a commutative Hopf algebra.

@@ -1,0 +1,63 @@
+{
+  "description": "Comparison column: bond-class split of the strong edge budget vs the beta per-Z-step shortfall; model untouched, nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 1009,
+    "b_unlike_MeV": "2.2782802",
+    "b_like_MeV": "1.7955068",
+    "shortfall_MeV": "6.07",
+    "candidates": {
+      "a1 ordered all (1,1)": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "0.722725",
+        "recovered_fraction": "0.11907",
+        "composite_beta_median": "1.72903",
+        "composite_beta_mean": "6.49577",
+        "parent_binding_mean_rel_err": "0.418744"
+      },
+      "a2/b ordered pn only, channels (1,1/2)": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "3.41065",
+        "recovered_fraction": "0.56189",
+        "composite_beta_median": "1.34846",
+        "composite_beta_mean": "5.27034",
+        "parent_binding_mean_rel_err": "0.232239"
+      },
+      "c1 SU4 6 fractions (2/3,1/6)": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "2.92883",
+        "recovered_fraction": "0.48251",
+        "composite_beta_median": "1.41386",
+        "composite_beta_mean": "5.40674",
+        "parent_binding_mean_rel_err": "0.138462"
+      },
+      "c2 SU4 6 x 1/2 (2,1/2)": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "10.2319",
+        "recovered_fraction": "1.6857",
+        "composite_beta_median": "1.40176",
+        "composite_beta_mean": "5.60445",
+        "parent_binding_mean_rel_err": "0.950961"
+      },
+      "M0 committed (1/2,1/2)": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "0.0",
+        "recovered_fraction": "0.0",
+        "composite_beta_median": "1.89564",
+        "composite_beta_mean": "7.09909",
+        "parent_binding_mean_rel_err": "0.137016"
+      }
+    },
+    "P21_note": "see table"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T16:03:24.640081+00:00",
+  "scriptFile": "beta_bond_class_derived_probe.py",
+  "scriptHash": "db2f38d93fca",
+  "commitSha": "43d745578d46de90120249280c9393bf916fbc67"
+}

@@ -10,7 +10,7 @@ export default conjecture({
   title: "C3: the nucleon mass-split scale",
   lean: { ref: "qou:QOU.Nuclear.SplitScale.NucleonSplitScale" },
   tags: ["beta-decay"],
-  uses: ["def:sector-labelled-mass"],
+  uses: ["def:sector-labelled-mass", "prop:no-free-scale"],
   cites: ["gasser-rusetsky-scimemi2003", "geer-patureau-mirand-virelizier2011"],
   authorNotes: [
     { kind: "note", date: "2026-12-18", body: "Owner card 2026-12-18 \"Draft PR: Lean, audit, refs\". Electron count: the skein split [4]/q³ = m_rw + q⁻⁴[2]² makes [2]² the free two-unknot channel; uniform per-state axioms give 4, the quantum-dimension ruling gives [2]² (QOU.Nuclear.NPElectronCountHabiro). The strong/EM split of m_n − m_p is scheme data (Gasser–Rusetsky–Scimemi); QOU states the total. Audit docs/audits/2026-12-18-np-conditional-attacks.md." },

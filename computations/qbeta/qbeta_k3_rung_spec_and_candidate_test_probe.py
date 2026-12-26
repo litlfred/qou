@@ -76,7 +76,8 @@ import mpmath as mp
 from q_parameter import Q_50_DIGIT_STR, Q_MP
 from qbeta_utils import c3_proton_extracted
 
-mp.mp.dps = max(50, mp.mp.dps)
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(50, mp.mp.dps))
 TARGET_PPB = mp.mpf("7.797")
 ERR_TODAY_PPB = mp.mpf("1278.58")
 K_FREEDOM_PPB = mp.mpf("59694.18")     # qou-cds1 entry 12
@@ -90,7 +91,7 @@ def check(name: str, ok: bool, detail: str) -> None:
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    set_compute_dps(max(60, mp.mp.dps))
     # c_3 RECOMPUTED by the canonical extraction (qbeta_ck_cache's), not typed:
     # the literal this file carried until 2026-10-13 is reproduced by no producer.
     C3_EXTRACTED = c3_proton_extracted()

@@ -20,8 +20,8 @@ export default conjecture({
     "conj:classical-limit-stpart",
   ],
   cites: [
+    "gonshor1986",
     "conway1976",
-    "berarducci-mantova2018",
   ],
   authorNotes: [
     {

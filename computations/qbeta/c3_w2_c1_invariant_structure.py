@@ -91,7 +91,8 @@ def theta(p, w, pad=40):
 
 
 def build(dps=DPS, ng=NG, nh=NH):
-    mp.mp.dps = dps
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(dps, mp.mp.dps))
     q = mp.mpf(Q_STR)
     p = mp.sqrt(q)
     disc = (q - 1) ** 2 - 4 * (q - 1)

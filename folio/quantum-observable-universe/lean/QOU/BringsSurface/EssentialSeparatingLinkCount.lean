@@ -53,9 +53,13 @@ recorded because it is the only one that keeps the electron.
 * **From the braid word.** The Seifert-algorithm surface of an `s`-strand
   word with `n` crossings has `χ = s - n`, so
   `h = (n + 2 - s - r) / 2` for `r` components (`braidSeifertGenus`).  The
-  three words are *homogeneous* (each generator occurs with one sign only).
-  That this surface is then of minimal genus (Stallings' theorem) is **not
-  proved here**: it is the named hypothesis `StallingsHomogeneous` of §5.
+  three words are *homogeneous* (each generator occurs with one sign only)
+  and contain both generators.  That this surface is then of minimal genus is
+  Stallings' theorem.  It enters here as the class `StallingsHomogeneous` of
+  §5, and `QOU.BringsSurface.HomogeneousThreeBraidGenus` proves it for the
+  links in three-space.  Both generators are needed: the closure of `σ₀³` on
+  three strands is a trefoil and a separate circle, of genus `1`, but
+  `braidSeifertGenus` gives `0`.
 * **From the two-variable Alexander polynomial** (the coloured Burau output on
   `main`, commit `a28cdee0d`: `Δ_e = 1`, `Δ_μ = 1 + t₁t₂`,
   `Δ_{C0} = (t₁ - 1)(t₂ - 1)`).  `orientedGenus ε` computes
@@ -79,7 +83,9 @@ what `SubsurfaceClassification` supplies.
 
 §1–§4 are unconditional statements about the combinatorial data.  §5 states
 the topological conclusions, each **conditional** on the named hypotheses it
-takes as instance arguments; no instance of any of them is provided.
+takes as instance arguments.  `StallingsHomogeneous` has an instance for the
+links in three-space (`QOU.BringsSurface.HomogeneousThreeBraidGenus`); no
+instance of the other two is provided.
 
 * `weakAdmissible_iff`: `Σ_{h,2}` embeds with essential boundary iff
   `h + 1 ≤ g`; `strictAdmissible_iff`: iff `1 ≤ h ∧ h + 2 ≤ g`.
@@ -105,9 +111,10 @@ takes as instance arguments; no instance of any of them is provided.
 
 ## What is NOT established
 
-0. The three topological inputs of §5 (`SubsurfaceClassification`,
-   `StallingsHomogeneous`, `AlternatingAlexanderGenus`) are hypotheses, not
-   theorems.  Every topological statement here is conditional on them.
+0. Two topological inputs of §5 (`SubsurfaceClassification`,
+   `AlternatingAlexanderGenus`) are hypotheses, not theorems.  Every
+   topological statement here is conditional on one of them.  The third one,
+   `StallingsHomogeneous`, is proved for the links in three-space.
 1. The essentiality premise, and the choice between its two readings, are
    modelling statements, labelled as such.
 2. **Neither reading produces the number 3.**  Strict admits two ladder members
@@ -245,6 +252,11 @@ def c0Word : Word := [1, 1, -2, 1, -2]
 def isHomogeneous (w : Word) : Bool :=
   [1, 2].all fun i => !(w.contains i && w.contains (-i))
 
+/-- The word has the letters `±1, ±2` only, and both generators occur. -/
+def isFull (w : Word) : Bool :=
+  (w.all fun x => x.natAbs == 1 || x.natAbs == 2) &&
+    [1, 2].all fun i => w.contains i || w.contains (-i)
+
 /-- Swap positions `i, i+1` of a three-strand arrangement. -/
 def swapAt : Nat → List Nat → List Nat
   | 0, [a, b, c] => [b, a, c]
@@ -267,13 +279,17 @@ def components (w : Word) : Nat :=
 
 /-- Genus of the Seifert-algorithm surface of the closure of an `s`-strand
 word: `χ = s - n`, `χ = 2 - 2h - r`.  That it is minimal for homogeneous
-words is the hypothesis `StallingsHomogeneous` (§5), not a theorem here. -/
+words with both generators is `StallingsHomogeneous` (§5), proved in
+`QOU.BringsSurface.HomogeneousThreeBraidGenus`. -/
 def braidSeifertGenus (s : Nat) (w : Word) : Nat :=
   (w.length + 2 - s - components w) / 2
 
 theorem ladder_homogeneous :
     isHomogeneous eWord = true ∧ isHomogeneous muWord = true ∧
     isHomogeneous c0Word = true := by decide
+
+theorem ladder_full :
+    isFull eWord = true ∧ isFull muWord = true ∧ isFull c0Word = true := by decide
 
 theorem ladder_two_components :
     components eWord = 2 ∧ components muWord = 2 ∧ components c0Word = 2 := by
@@ -419,9 +435,11 @@ theorem strict_orientation_counts :
 
 /-! ## 5. Topological conclusions, conditional on named hypotheses
 
-None of the three classes below has an instance in this repository.  Each is
-an explicit unproved hypothesis; the theorems derive their conclusions from
-the fields.  `LinkData` is the abstract interface: a type of oriented
+`SubsurfaceClassification` and `AlternatingAlexanderGenus` have no instance in
+this repository.  Each is an explicit unproved hypothesis.
+`StallingsHomogeneous` is proved for the links in three-space in
+`QOU.BringsSurface.HomogeneousThreeBraidGenus`.  The theorems derive their
+conclusions from the fields.  `LinkData` is the abstract interface: a type of oriented
 two-component links with the invariants the hypotheses speak about. -/
 
 /-- Abstract link data: closure of a 3-braid word, minimal Seifert genus of
@@ -445,10 +463,12 @@ class SubsurfaceClassification (T : LinkData) : Prop where
   weak : ∀ g ε L, T.embedsWeak g ε L ↔ WeakAdmissible g (T.genus ε L)
   strict : ∀ g ε L, T.embedsStrict g ε L ↔ StrictAdmissible g (T.genus ε L)
 
-/-- **Unproved hypothesis (homogeneous braids).**  For a homogeneous
-two-component 3-braid word, the Seifert-algorithm surface has minimal genus. -/
+/-- **Homogeneous braids.**  For a homogeneous two-component 3-braid word in
+which both generators occur, the Seifert-algorithm surface has minimal genus.
+For the links in three-space this is a theorem:
+`QOU.BringsSurface.HomogeneousThreeBraidGenus.stallingsHomogeneous`. -/
 class StallingsHomogeneous (T : LinkData) : Prop where
-  genus_eq : ∀ w : Word, isHomogeneous w = true → components w = 2 →
+  genus_eq : ∀ w : Word, isHomogeneous w = true → isFull w = true → components w = 2 →
     T.genus 1 (T.closure w) = braidSeifertGenus 3 w
 
 /-- **Unproved hypothesis (alternating links).**  The three ladder closures are
@@ -474,9 +494,9 @@ theorem ladder_strict_embeds [SubsurfaceClassification T] [StallingsHomogeneous 
     T.embedsStrict 4 1 (T.closure muWord) ∧
     T.embedsStrict 4 1 (T.closure c0Word) := by
   simp only [SubsurfaceClassification.strict]
-  rw [StallingsHomogeneous.genus_eq (T := T) eWord (by decide) (by decide),
-    StallingsHomogeneous.genus_eq (T := T) muWord (by decide) (by decide),
-    StallingsHomogeneous.genus_eq (T := T) c0Word (by decide) (by decide)]
+  rw [StallingsHomogeneous.genus_eq (T := T) eWord (by decide) (by decide) (by decide),
+    StallingsHomogeneous.genus_eq (T := T) muWord (by decide) (by decide) (by decide),
+    StallingsHomogeneous.genus_eq (T := T) c0Word (by decide) (by decide) (by decide)]
   exact ladder_strict
 
 /-- Braid orientation, weak reading: all three embed.  Same hypotheses. -/
@@ -485,9 +505,9 @@ theorem ladder_weak_embeds [SubsurfaceClassification T] [StallingsHomogeneous T]
     T.embedsWeak 4 1 (T.closure muWord) ∧
     T.embedsWeak 4 1 (T.closure c0Word) := by
   simp only [SubsurfaceClassification.weak]
-  rw [StallingsHomogeneous.genus_eq (T := T) eWord (by decide) (by decide),
-    StallingsHomogeneous.genus_eq (T := T) muWord (by decide) (by decide),
-    StallingsHomogeneous.genus_eq (T := T) c0Word (by decide) (by decide)]
+  rw [StallingsHomogeneous.genus_eq (T := T) eWord (by decide) (by decide) (by decide),
+    StallingsHomogeneous.genus_eq (T := T) muWord (by decide) (by decide) (by decide),
+    StallingsHomogeneous.genus_eq (T := T) c0Word (by decide) (by decide) (by decide)]
   exact ladder_weak
 
 /-- Both orientations, strict reading: `e` embeds in neither, `μ` only in the

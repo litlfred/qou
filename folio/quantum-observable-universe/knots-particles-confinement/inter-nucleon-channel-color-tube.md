@@ -7,11 +7,11 @@ Each nucleon carries 3 quark color sheets. The nucleon type fixes the quark-flav
 - **proton** (uud): color sheets $(\mu_u, \mu_u, \mu_d)$
 - **neutron** (udd): color sheets $(\mu_u, \mu_d, \mu_d)$
 
-The atomic braid word places one inter-nucleon crossing $\sigma^{\pm 1}$ at every position $3k + 2$ for each adjacent nucleon pair $k, k+1$ with $k = 0, \ldots, A - 2$. This gives $A - 1$ inter-nucleon arcs total (matching [Canonical-braid interface composition $(n_{pp}, n_{pn}, n_{nn})$ for atom $(Z, N)$ in pppnnn ordering](../mass-habiro-plancherel/canonical-braid-interface-composition.md)). The current production assignment weights each such crossing by a single element of the Hecke algebra $H_{3A}(q)$—$\sigma$ for pp, $\sigma^{-1}$ for nn, and for pn the trace-averaged weight $\sigma_{\mathrm{avg}}$ of its crossing $\sigma^{\pm 1}$, the average over the two crossing signs—regardless of which flavor triple across the three color sheets pairs across the inter-nucleon arc.
+The atomic braid word places one inter-nucleon crossing $\sigma^{\pm 1}$ at every position $3k + 2$ for each adjacent nucleon pair $k, k+1$ with $k = 0, \ldots, A - 2$. This gives $A - 1$ inter-nucleon arcs total (matching [Canonical-braid interface composition $(n_{pp}, n_{pn}, n_{nn})$ for atom $(Z, N)$ in pppnnn ordering](#def:canonical-braid-interface-composition)). The current production assignment weights each such crossing by a single element of the Hecke algebra $H_{3A}(q)$—$\sigma$ for pp, $\sigma^{-1}$ for nn, and for pn the trace-averaged weight $\sigma_{\mathrm{avg}}$ of its crossing $\sigma^{\pm 1}$, the average over the two crossing signs—regardless of which flavor triple across the three color sheets pairs across the inter-nucleon arc.
 
 **The conjectural refinement**
 
-Per [Color tube coordinates](../brings-surface/color-tube-coordinates.md) and [Color tube fibers](../brings-surface/color-tube-fibers.md), Bring's surface carries a canonical $(r, g, b)$ color-tube fiber structure. The $S_5 \leftrightarrow \mathrm{SO}(3)$ fiber action on Bring's surface (conjectural) maps each Bring fiber to a 3-dimensional color rotation. Composing with the nucleon color-sheet assignment gives a canonical $3 \times 3 = 9$-element matrix of color-pair couplings per inter-nucleon arc.
+Per [Color tube coordinates](#def:color-tube-coordinates) and [Color tube fibers](#def:color-tube-fibers), Bring's surface carries a canonical $(r, g, b)$ color-tube fiber structure. The $S_5 \leftrightarrow \mathrm{SO}(3)$ fiber action on Bring's surface (conjectural) maps each Bring fiber to a 3-dimensional color rotation. Composing with the nucleon color-sheet assignment gives a canonical $3 \times 3 = 9$-element matrix of color-pair couplings per inter-nucleon arc.
 
 **Conjectured refined assignment.** For each inter-nucleon arc with nucleon-pair flavor triples $(F_1, F_2) \in \{u, d\}^3 \times \{u, d\}^3$ across the three color sheets, the canonical Hecke generator is the color-sheet-weighted sum
 
@@ -66,5 +66,5 @@ which is proved. The $\mathrm{SO}(3)$ characters are exactly the polynomials in 
 
 **Cross-references**
 
-- Existing color-tube infrastructure: [Color tube coordinates](../brings-surface/color-tube-coordinates.md), [Color tube fibers](../brings-surface/color-tube-fibers.md), [Color tube cubic](../brings-surface/color-tube-cubic.md)
+- Existing color-tube infrastructure: [Color tube coordinates](#def:color-tube-coordinates), [Color tube fibers](#def:color-tube-fibers), [Color tube cubic](#rem:color-tube-cubic)
 - Upstream conjecture: the $S_5 \leftrightarrow \mathrm{SO}(3)$ fiber action on Bring's surface

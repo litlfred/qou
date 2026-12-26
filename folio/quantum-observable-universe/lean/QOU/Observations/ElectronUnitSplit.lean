@@ -44,8 +44,8 @@ def hbarQ (q : R) : R := QStep.stepBwd q⁻¹
 theorem electron_21_trace_zero (q : R) (hq : q ≠ 0) :
     (r21a q * r21b q * r21a q).trace = 0 := by
   simp [r21a, r21b, Matrix.trace_fin_two]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q + q⁻¹) * (mul_inv_cancel₀ hq)
 
 /-- **`τ_e = q³ · y₍₃₎`**: framing times the one-row Ocneanu weight. -/
 theorem tau_electron_eq_framing_mul_y3 (q : R) (hq : q ≠ 0) :
@@ -58,10 +58,16 @@ theorem tau_electron_eq_framing_mul_y3 (q : R) (hq : q ≠ 0) :
 theorem y3_split (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : R) ≠ 0) :
     y3 q = 1 / 2 + (q - q⁻¹) ^ 2 / (2 * (q + q⁻¹) ^ 2) := by
   have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
+    intro h; apply hq2; linear_combination q * h - mul_inv_cancel₀ hq
   unfold y3
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^3*q⁻¹*2⁻¹*(q + q⁻¹)⁻¹^2 + 2*q^2*q⁻¹^2*2⁻¹*(q + q⁻¹)⁻¹^2 + q^2*2⁻¹*(q
+      + q⁻¹)⁻¹^2 + q*q⁻¹^3*2⁻¹*(q + q⁻¹)⁻¹^2 - 2*q*q⁻¹*2⁻¹*(q + q⁻¹)⁻¹^2 + q*q⁻¹*2⁻¹ + 2*q*q⁻¹*(q
+      + q⁻¹)⁻¹^2 - q*q⁻¹ + q⁻¹^2*2⁻¹*(q + q⁻¹)⁻¹^2 + 2⁻¹ + 2*(q
+      + q⁻¹)⁻¹^2 - 1) * (mul_inv_cancel₀ hq) + (-q^2*q⁻¹^2*(q^2*2⁻¹*(q + q⁻¹)⁻¹^2
+      + 2*q*q⁻¹*2⁻¹*(q + q⁻¹)⁻¹^2 + q⁻¹^2*2⁻¹*(q + q⁻¹)⁻¹^2 - 2⁻¹ - 2*(q + q⁻¹)⁻¹^2
+      + 1)) * (mul_inv_cancel₀ h2) + (2*q^2*q⁻¹^2*2⁻¹*(2⁻¹ - 1)*(q*(q + q⁻¹)⁻¹ + q⁻¹*(q + q⁻¹)⁻¹
+      + 1)) * (mul_inv_cancel₀ hs)
 
 /-- **`y₍₃₎` is bar-invariant.** -/
 theorem y3_bar (q : R) : y3 q⁻¹ = y3 q := by
@@ -73,10 +79,10 @@ theorem y3_quantum_part_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : 
     (q - q⁻¹) ^ 2 / (2 * (q + q⁻¹) ^ 2) =
       hbarQ q ^ 2 * (q ^ 2 * (q + 1) ^ 2 / (2 * (q ^ 2 + 1) ^ 2)) := by
   have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
-  unfold hbarQ
-  field_simp
-  ring
+    intro h; apply hq2; linear_combination q * h - mul_inv_cancel₀ hq
+  unfold hbarQ QStep.stepBwd
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  linear_combination (-(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2*2⁻¹*(q^2 + q*q⁻¹ - q + q⁻¹)*(q^3*q⁻¹ - 2*q^3 + q^2*q⁻¹^2 + q^2*q⁻¹ - q^2 + q*q⁻¹^2 - q*q⁻¹ - q + q⁻¹)) * mul_inv_cancel₀ hq + (-(q + q⁻¹)⁻¹^2*2⁻¹*(q - q⁻¹)^2*((q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ hq2 + ((q ^ 2 + 1)⁻¹^2*2⁻¹*q^2*(q + 1)^2*(q⁻¹ - 1)^2*((q + q⁻¹)⁻¹*q + (q + q⁻¹)⁻¹*q⁻¹ + 1)) * mul_inv_cancel₀ hs
 
 theorem hbar_ne_zero (q : R) (hq1 : q ≠ 1) : hbarQ q ≠ 0 := by
   unfold hbarQ
@@ -93,7 +99,13 @@ theorem unit_ratio_split (q : R) (hq : q ≠ 0) (hq1 : q ≠ 1) (hq2 : q ^ 2 + 1
   have hh := hbar_ne_zero q hq1
   rw [tau_electron_eq_framing_mul_y3 q hq, y3_split q hq hq2 h2,
     y3_quantum_part_eq q hq hq2 h2]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^5*(q ^ 2 + 1)⁻¹^2*2⁻¹*(q
+      + 1)^2*((hbarQ q)*(hbarQ q)⁻¹ - 1)*((hbarQ q)*(hbarQ q)⁻¹ + 1)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2
+      + 1)⁻¹ + 1)) * (mul_inv_cancel₀ hq2) + (-q^5*(q ^ 2 + 1)⁻¹^4*2⁻¹*(q + 1)^2*(q^2
+      + 1)^2*((hbarQ q)*(hbarQ q)⁻¹ - 1)*((hbarQ q)*(hbarQ q)⁻¹ + 1)) * (mul_inv_cancel₀ h2)
+      + (2*q^5*(q ^ 2 + 1)⁻¹^4*2⁻¹^2*(q + 1)^2*(q^2 + 1)^2*((hbarQ q)*(hbarQ q)⁻¹
+      + 1)) * (mul_inv_cancel₀ hh)
 
 /-- **A product weight vanishing on the electron cannot match CAL-1.** If a chart's weight is
 `V·ρ` and `V e = 0`, its value at `e` is `0`, so it is not a non-zero `m_e`. -/

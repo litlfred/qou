@@ -34,6 +34,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "a_operator"))
 
+from _precision import set_compute_dps  # noqa: E402
 from a_operator_gauge_align import gauge_aligned_A_combiner_general, _kron  # noqa: E402
 import a_operator_categorical as aoa  # noqa: E402
 from lr_coefficients import partitions_of  # noqa: E402
@@ -69,7 +70,7 @@ def word_matrix(mats, factors):
 
 
 def main() -> int:
-    mp.mp.dps = DPS + 10
+    set_compute_dps(DPS + 10)
     q = aoa.q0_mp(DPS)
     q_str = mp.nstr(q, DPS)
     h = q - 1 / q
@@ -130,7 +131,7 @@ def main() -> int:
             continue
         t0 = time.time()
         try:
-            with mp.workdps(DPS + 10):
+            with mp.workdps(max(DPS + 10, mp.mp.dps)):
                 Ac = gauge_aligned_A_combiner_general(lam, 6, 3, q_str, DPS)
             wall = time.time() - t0
             if any("error" in v for v in Ac.values()):

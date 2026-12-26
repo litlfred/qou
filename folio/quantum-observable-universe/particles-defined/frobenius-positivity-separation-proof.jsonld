@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-frobenius-positivity-separation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:frobenius-positivity-separation",
+  "kind": "proof",
+  "title": "Proof: the positivity cone, the separating vector, and traces of idempotents",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-frobenius-positivity-separation"
+  ],
+  "text": "frobenius-positivity-separation-proof.md",
+  "provenance": "authored"
+}

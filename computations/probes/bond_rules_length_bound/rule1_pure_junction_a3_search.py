@@ -24,6 +24,11 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+_ROOT = HERE.parents[2]
+if str(_ROOT / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 sys.argv = [sys.argv[0], "4", "3"]          # ceiling-probe globals: L (unused here), A = 3
 sys.path.insert(0, str(HERE.parent / "binding_ceiling_q0"))
 import binding_ceiling_q0_probe as bc  # noqa: E402

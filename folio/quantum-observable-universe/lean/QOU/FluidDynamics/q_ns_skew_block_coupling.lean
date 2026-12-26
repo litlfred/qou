@@ -52,7 +52,7 @@ No empirical value enters any proof. Sorry-free.
 
 - [temam1977] R. Temam, *Navier–Stokes Equations*, North-Holland (1977), Ch. II §1 (the skew
   form `b̃(u, v, w) = (b(u, v, w) − b(u, w, v))/2`).
-- [woronowicz1987] S. L. Woronowicz, *Twisted SU(2) group*, Publ. RIMS 23 (1987) 117–181.
+- [woronowicz1987-twisted-su2] S. L. Woronowicz, *Twisted SU(2) group*, Publ. RIMS 23 (1987) 117–181.
 -/
 
 namespace QOU.FluidDynamics.SkewBlockCoupling

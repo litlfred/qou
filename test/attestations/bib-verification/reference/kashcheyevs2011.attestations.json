@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "kashcheyevs2011",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 572,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-1110.6264v1/arxiv-1110.6264v1.pdf"
+        },
+        "id": "kashcheyevs2011",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-1110.6264v1. Source: https://arxiv.org/abs/1110.6264. Owner upload 2026-12-18; copy held in litlfred/qou-private library/arxiv-1110.6264v1/.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Canonical (fixed n) occupation numbers from generating functions and cumulants: a recursion for Z_n and an explicit formula for occupations through the one-body partition function at n temperatures. For an equidistant spectrum the answer is in q-polynomials (q = e^{-beta delta}) and a Rogers-Ramanujan partial theta function: a q-analogue of Fermi-Dirac. A ready-made q-series reading of shell filling at fixed particle number.",
+          "keyResults": [
+            {
+              "locator": "Sec. 2",
+              "statement": "Recursion for the canonical partition function and a closed formula for occupation numbers in terms of Z_1 at the temperatures beta, 2beta, ..., n beta."
+            },
+            {
+              "locator": "Sec. 3",
+              "statement": "For equidistant non-degenerate levels Z_n is a q-binomial-type product and the occupations are q-polynomials with a partial theta function: a q-deformed Fermi-Dirac law."
+            },
+            {
+              "locator": "Sec. 4",
+              "statement": "The deviation from Fermi-Dirac reads as a particle-hole gap in the chemical potential, with extra correlations when temperature is comparable to the spacing."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "aid-proof",
+              "rationale": "Equidistant-level Z_n is a Gaussian-binomial generating function; a q-series fact over a commutative ring, candidate for fixed-N occupation lemmas."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-25T14:30:00.000Z"
+        }
+      }
+    }
+  ]
+}

@@ -103,10 +103,17 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "substrate"))
 import _path_bridge  # noqa: F401,E402
 
+from _precision import set_compute_dps  # noqa: E402
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
-mp.mp.dps = 24
+set_compute_dps()
+
+try:
+    import flint as _flint
+except ImportError:  # pragma: no cover
+    _flint = None
+
 M_TRAP = 160        # trapezoid nodes in t for the writhe (periodic direction: spectral)
 GL_DEGREE = 4       # mpmath Gauss–Legendre degree per u-panel: 3·2^(m-1) = 24 nodes
 N_KAPPA = 720       # sample points for the curvature minimum (Frenet frame global?)
@@ -124,6 +131,7 @@ def curve_funcs(q: int):
     g1, g2, g3 = g.diff(t), g.diff(t, 2), g.diff(t, 3)
     f = {k: sp.lambdify((t, r), v, "mpmath") for k, v in
          (("g", g), ("g1", g1), ("g2", g2), ("g3", g3))}
+    f["q"] = q
     return f
 
 
@@ -205,10 +213,18 @@ def _breakpoints(f, r, n=N_KAPPA):
     return pts
 
 
+_GL_NODES_CACHE: dict = {}
+_U_RULE_CACHE: dict = {}
+
+
 def _gl_panel(a, b, m=GL_DEGREE):
     """Gauss–Legendre nodes and weights on [a, b] (mpmath degree m → 3·2^(m-1) nodes)."""
-    from mpmath.calculus.quadrature import GaussLegendre
-    pts = GaussLegendre(mp.mp).calc_nodes(m, mp.mp.prec)
+    key = (m, mp.mp.prec)
+    pts = _GL_NODES_CACHE.get(key)
+    if pts is None:
+        from mpmath.calculus.quadrature import GaussLegendre
+        pts = GaussLegendre(mp.mp).calc_nodes(m, mp.mp.prec)
+        _GL_NODES_CACHE[key] = pts
     h = (b - a) / 2
     return [(a + h * (x + 1), h * w) for x, w in pts]
 
@@ -232,6 +248,9 @@ def _u_rule():
     unchanged; the push-off linking integral Lk(γ, γ + εN), computed
     independently, sits on -14 to 7e-9, and so does Wr + Tw_F once the ends are
     refined (4e-8 with 1/256, better with 1/1024)."""
+    prec = mp.mp.prec
+    if prec in _U_RULE_CACHE:
+        return _U_RULE_CACHE[prec]
     pi = mp.pi
     offs_desc = [mp.mpf(1) / 4 ** k for k in range(6)]      # 1, 1/4, ..., 1/1024
     offs_asc = list(reversed(offs_desc))
@@ -243,6 +262,7 @@ def _u_rule():
     rule = []
     for a, b in zip(brk, brk[1:]):
         rule += _gl_panel(a, b)
+    _U_RULE_CACHE[prec] = rule
     return rule
 
 
@@ -270,6 +290,58 @@ def writhe(f, r, m_trap=M_TRAP):
     Outer integral: trapezoid on the periodic t (spectral for an analytic
     periodic integrand); inner: the panelled Gauss–Legendre rule of `_u_rule`."""
     rule = _u_rule()
+    if _flint is not None and "q" in f:
+        q = int(f["q"])
+        wdps = mp.mp.dps + 16
+        with _flint.ctx.workdps(wdps):
+            ra = _flint.arb(mp.nstr(r, wdps))
+            pi2 = _flint.arb(2) * _flint.arb.pi()
+            one = _flint.arb(1)
+            two = _flint.arb(2)
+            qa = _flint.arb(q)
+            rq = ra * qa
+            rule_a = [
+                (_flint.arb(mp.nstr(u, wdps)), _flint.arb(mp.nstr(w, wdps)))
+                for u, w in rule
+            ]
+
+            def _pt_tan(ang):
+                c2 = (two * ang).cos()
+                s2 = (two * ang).sin()
+                cq = (qa * ang).cos()
+                sq = (qa * ang).sin()
+                rho = one + ra * cq
+                drho = -rq * sq
+                return (
+                    (rho * c2, rho * s2, ra * sq),
+                    (drho * c2 - two * rho * s2, drho * s2 + two * rho * c2, rq * cq),
+                )
+
+            P_a, D_a = [], []
+            for i in range(m_trap):
+                pt, tn = _pt_tan(pi2 * _flint.arb(i) / _flint.arb(m_trap))
+                P_a.append(pt)
+                D_a.append(tn)
+
+            acc = _flint.arb(0)
+            for i in range(m_trap):
+                t = pi2 * _flint.arb(i) / _flint.arb(m_trap)
+                px, py, pz = P_a[i]
+                tx, ty, tz = D_a[i]
+                inner = _flint.arb(0)
+                for ua, wa in rule_a:
+                    (qx, qy, qz), (sx, sy, sz) = _pt_tan(t + ua)
+                    dx, dy, dz = qx - px, qy - py, qz - pz
+                    cx = sy * tz - sz * ty
+                    cy = sz * tx - sx * tz
+                    cz = sx * ty - sy * tx
+                    num = cx * dx + cy * dy + cz * dz
+                    n2 = dx * dx + dy * dy + dz * dz
+                    inner = inner + wa * num / (n2 * n2.sqrt())
+                acc = acc + inner
+            res_a = acc / (_flint.arb(2) * _flint.arb(m_trap))
+            if res_a.is_finite():
+                return mp.mpf(res_a.str(mp.mp.dps + 8, radius=False))
     P = [vec(f["g"](t, r)) for t in (2 * mp.pi * i / m_trap for i in range(m_trap))]
     D = [vec(f["g1"](t, r)) for t in (2 * mp.pi * i / m_trap for i in range(m_trap))]
     acc = mp.mpf(0)
@@ -293,6 +365,12 @@ def main() -> int:
         print(f"  [{'ok ' if ok else 'FAIL'}] {name}")
 
     print(__doc__.split("\n")[0])
+    with mp.workdps(24):
+        results, worst_lk = _run_main(checks, check)
+    return _save_witness_and_exit(checks, results, worst_lk)
+
+
+def _run_main(checks, check) -> int:
     print(f"\nmpmath dps {mp.mp.dps}; writhe: trapezoid × panelled Gauss–Legendre in (t, u), "
           f"{M_TRAP} × {len(_u_rule())} nodes")
     results = {}
@@ -370,6 +448,10 @@ def main() -> int:
     print(f"  the hull-exit window e ∈ [0, {WINDOW_HI}) is therefore not a property of the knot")
     print("  type; the substrate's fractional twist is algebraic, q^(2c(λ)/n), or nothing.")
 
+    return results, worst_lk
+
+
+def _save_witness_and_exit(checks, results, worst_lk) -> int:
     try:
         from witness_base import WitnessBuilder  # noqa: E402
 

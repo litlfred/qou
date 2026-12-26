@@ -115,7 +115,7 @@ theorem schur_orthogonality (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotR
   rw [hexp, Finset.mul_sum]
   refine Finset.sum_congr rfl fun w _ => ?_
   rw [hτ w]
-  field_simp
+  rw [← mul_assoc, mul_div_cancel₀ _ hc]
 
 /-- **Schur orthogonality, character form**:
 `Σ_w χ_μ(T_{w⁻¹}) χ_λ(T_w) = δ_{λμ} · c_μ · f^μ`. -/

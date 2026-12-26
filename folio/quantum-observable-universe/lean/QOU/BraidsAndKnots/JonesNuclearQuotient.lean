@@ -111,8 +111,11 @@ theorem jonesHopfLink_eq_jonesHopf (q : ℝ) (hq : 1 < q) :
   have hq' : q ≠ 0 := ne_of_gt hq0
   have hden : q ^ 2 + 1 ≠ 0 := by positivity
   unfold jonesHopfLink heckeH markovZ
-  field_simp
-  ring
+  rw [eq_div_iff hden, add_mul, one_mul, mul_assoc, div_mul_cancel₀ _ hden]
+  calc (q - 1 / q) * q ^ 3 + (q ^ 2 + 1)
+      = q ^ 4 - (1 / q * q) * q ^ 2 + q ^ 2 + 1 := by ring
+    _ = q ^ 4 - 1 * q ^ 2 + q ^ 2 + 1 := by rw [one_div_mul_cancel hq']
+    _ = q ^ 4 + 1 := by ring
 
 /-- The nuclear magic numbers (closed-shell nucleon counts). -/
 def magicNumbers : List ℕ := [2, 8, 20, 28, 50, 82, 126]

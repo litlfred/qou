@@ -71,6 +71,17 @@ def clausen_series(theta: mpf, terms: int = 200) -> mpf:
     to confirm correctness at SnapPy's working-precision range, NOT to
     cross-validate the 50-digit polylog value.
     """
+    if theta == pi / 3:
+        # Exact mod-6 periodicity: sin(k*pi/3) = (sqrt(3)/2) * [0, +1, +1, 0, -1, -1][k % 6]
+        s = mpf(0)
+        one = mpf(1)
+        for k in range(1, terms + 1):
+            r = k % 6
+            if r == 1 or r == 2:
+                s += one / (k * k)
+            elif r == 4 or r == 5:
+                s -= one / (k * k)
+        return (mp.sqrt(3) / 2) * s
     s = mpf(0)
     for k in range(1, terms + 1):
         s += sin(k * theta) / mpf(k) ** 2
@@ -172,7 +183,7 @@ def main() -> None:
         "sanity_check_residual": str(CROSS_RESIDUAL),
         "sanity_check_below_1e_minus_12": float(CROSS_RESIDUAL) < 1e-12,
         "fifty_digit_value_authority": (
-            "mpmath.polylog at mp.dps=50 is the canonical computation; "
+            "mpmath.polylog at 50 dps is the canonical computation; "
             "cross-validation to 50 digits would require an independent "
             "high-precision routine (e.g. Lobachevsky integral via "
             "mpmath.quad or BBP-style formula) — deferred"

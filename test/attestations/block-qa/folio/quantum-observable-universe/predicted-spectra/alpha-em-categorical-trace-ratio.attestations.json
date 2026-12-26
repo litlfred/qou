@@ -335,6 +335,22 @@
           "reviewed_at": "2026-12-07T23:35:27.212Z",
           "md": "704c4cc1d77f"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cf775b6c73a6",
+          "ts": "3b38142c3f92",
+          "lean": "9fa3ef90b6ff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

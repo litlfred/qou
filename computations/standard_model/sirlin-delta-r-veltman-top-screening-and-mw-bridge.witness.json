@@ -1,0 +1,232 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T09:17:31.892095+00:00",
+  "commitSha": "8d3f3eaad3157f76ca6b8d176ea135aced9b365c",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_exact_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy symbolic verification of all 6 Stage-T2 Wave-37 identities"
+    },
+    {
+      "name": "sirlin_master_and_discriminant_identities_105dps",
+      "computed": "0e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "SirlinDeltaRVeltmanTopScreeningAndMWBridge.sirlin_weinberg_discriminant_identity"
+    },
+    {
+      "name": "three_tier_mw_strict_sandwich_and_radiative_collapse",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SirlinDeltaRVeltmanTopScreeningAndMWBridge.sirlin_three_tier_mw_sandwich (pure-QOU analytical Sirlin + Plancherel)"
+    },
+    {
+      "name": "veltman_doublet_strict_positivity_and_upper_envelope",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SirlinDeltaRVeltmanTopScreeningAndMWBridge.veltman_doublet_strict_positivity_and_upper_envelope"
+    },
+    {
+      "name": "higgs_log_screening_strict_antitonicity_and_1TeV_excluded",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SirlinDeltaRVeltmanTopScreeningAndMWBridge.higgs_log_screening_lowers_mw"
+    },
+    {
+      "name": "indirect_mt_inversion_exCDF_matches_direct_QOU_and_PDG_within_1sigma",
+      "computed": "0.748624547035",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "Indirect m_t from pure-QOU analytical Sirlin M_W^{exCDF} inversion vs QOU m_t (172.514 GeV) & PDG (172.57 GeV)"
+    },
+    {
+      "name": "onshell_to_effective_mixing_shift_positive_and_drho_dominated",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SirlinDeltaRVeltmanTopScreeningAndMWBridge.onshell_to_effective_mixing_shift"
+    },
+    {
+      "name": "flint_115dps_vs_mpmath_105dps_crosscheck",
+      "computed": "4.74920465994174203228932e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent 115-dps FLINT arb vs 105-dps mpmath cross-check"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 170,
+  "computation": "sirlin-delta-r-veltman-top-screening-and-mw-bridge",
+  "scriptFile": "sirlin_delta_r_veltman_top_screening_and_mw_probe.py",
+  "scriptHash": "2645211d30d2",
+  "scriptCommitSha": "8d3f3eaad3157f76ca6b8d176ea135aced9b365c",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/sirlin_delta_r_veltman_top_screening_and_mw_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/sirlin_delta_r_veltman_top_screening_and_mw_probe.py"
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge",
+  "precision": {
+    "flint_dps": 115,
+    "mpmath_crosscheck_dps": 110,
+    "output_dps": 85,
+    "max_flint_vs_mpmath_rel_diff": "4.74920465994174203228932e-103",
+    "sirlin_master_rel_residual": "0e-101",
+    "discriminant_rel_residual": "0e-101",
+    "elapsed_ms": 2903
+  },
+  "sympy_stage_t2_defects": {
+    "sirlin_weinberg_discriminant_defect": "0",
+    "sirlin_finite_difference_defect": "0",
+    "veltman_upper_envelope_identity_defect": "0",
+    "veltman_custodial_degeneracy_limit": "0",
+    "veltman_massless_bottom_limit_defect": "0",
+    "onshell_to_effective_mixing_defect": "0"
+  },
+  "upstream_qou_zero_fit_ew_inputs_85dps": {
+    "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "alpha_0_inv_FormC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+    "v_weak_sigma_neg1_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+    "G_F_GeV_inv2": "1.166378768165449885628306539236065163919796382496677638006352223419393997024011372472e-5",
+    "m_t_pole_2L_GeV": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
+    "m_H_custodial_1L_GeV": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
+    "alpha_s_MZ_QOU": "0.11795",
+    "da_had5_QOU_SVZ_VMD_MZ": "0.02753353072459413794385284799368023175242221929920657549691473137345855043072531896329",
+    "sin2_theta_eff_l_Wave29": "0.23153715786648867393760130542972760"
+  },
+  "three_tier_sirlin_mw_collapse_85dps": {
+    "A0_GeV": "37.28037732532169343725370157700078167174547408806287421348006410674328574019235778074",
+    "Delta_alpha_tot_QOU": "0.05900632644722451857695522246893597873948312106453495224736995984474469390202885053741",
+    "Tier1_tree_MW_GeV": "80.93886375742246908979081088033693921987869091159158900956689475659506868226319919236",
+    "Tier1_tree_pull_PDG_sigma": "42.8318614603",
+    "Tier2_QED_only_MW_GeV": "79.96624114280103982739667264348157824458170035426113582807564996317917952108630202248",
+    "Tier2_QED_only_pull_PDG_sigma": "-30.2976584360",
+    "Tier3A_analytical_sirlin_QOU_MW_GeV": "80.34809157329369906334495928172817798239016224428074508326724438566507768947658964743",
+    "Tier3A_analytical_sirlin_Delta_r": "0.03724240627436838324712078097372029212995615907509871661990822617881414956196989254612",
+    "Tier3A_analytical_sirlin_sW2_onshell": "0.2236106654891421956563278076683444233738463737979340896385228735886717216640673477726",
+    "Tier3A_analytical_sirlin_pull_PDG_sigma": "-1.58709975235",
+    "Tier3A_analytical_sirlin_pull_exCDF_sigma": "-0.744276669144",
+    "Tier3B_plancherel_QOU_MW_GeV": "80.35516179928529520804264652706661494989799488901279461113340518068042827316878352553",
+    "Tier3B_plancherel_Delta_r": "0.03682324714685849145486300446103556626995554478785950291840888759508987881772820169966",
+    "Tier3B_plancherel_sW2_onshell": "0.2234740228021035725076629075742834203051296546071901197511884108562258899431902278798",
+    "Tier3B_plancherel_pull_PDG2024_sigma": "-1.05550381314",
+    "Tier3B_plancherel_pull_exCDF_sigma": "-0.302387544669",
+    "collapse_factor_tree_over_analytical_sirlin": "26.9875043436",
+    "collapse_factor_QED_over_analytical_sirlin": "19.0899522170",
+    "collapse_factor_tree_over_plancherel": "40.5795421365",
+    "collapse_factor_QED_over_plancherel": "28.7044519015"
+  },
+  "veltman_top_bottom_screening_85dps": {
+    "F_veltman_GeV2": "29455.77703588216178060801809766123320651430383795567747085407273970142912307503370274",
+    "F_upper_envelope_GeV2": "29692.44602222412147803434373815595191975176538749338941146753354554706372936251912570",
+    "F_over_mt2": "0.989746820225013053658442",
+    "Delta_rho_1L_mb0": "0.009326152198024788221615717044309275041306949018147221091414871040713518764208167583429",
+    "Delta_rho_1L_exact_mb": "0.009230529482929550408478558803707647712649389372425505695198488879347584330947629144964",
+    "Delta_rho_2L_QCD": "-0.0009172271585247895880242464870489247103647476588783284768032124923582893100227762036246",
+    "Delta_rho_3L_QCD": "-0.0001609608612115304394196761041734267867531390655471083674221599940059756264045843044511",
+    "Delta_rho_tot": "0.008247964178288468194171794453086923544189062293721784247189498554349253827780807075353",
+    "Delta_r_top_screening_shift": "-0.02863741497053823401029850498641382175789240216583135807424245330458375099150147275816"
+  },
+  "indirect_mt_inversion_85dps": {
+    "m_t_indirect_from_MW_exCDF_GeV": "174.5101189742875813913887595760548572869877652317863318039444560282110201009316529199",
+    "m_t_indirect_exCDF_unc_GeV": "2.66699784742",
+    "pull_exCDF_vs_QOU_direct_mt_sigma": "0.748624547035",
+    "pull_exCDF_vs_PDG_direct_mt_sigma": "0.723191461721",
+    "m_t_indirect_from_MW_PDG_GeV": "176.0365302100200232826374023365526857726970356099898398269464042153758052633947421661",
+    "m_t_indirect_unc_GeV": "2.19692054922",
+    "pull_vs_QOU_direct_mt_sigma": "1.60360432354",
+    "pull_vs_PDG_direct_mt_sigma": "1.56433399374"
+  },
+  "higgs_log_screening_scan_85dps": {
+    "mH_100GeV": {
+      "m_H_GeV": "100.00000000000",
+      "M_W_analytical_sirlin_QOU_GeV": "80.38730092734760296998078830185060838781411331329876195971033066318084574489286207025",
+      "pull_vs_PDG2024_sigma": "1.36097198102"
+    },
+    "mH_QOU_125p193GeV": {
+      "m_H_GeV": "125.19298807147",
+      "M_W_analytical_sirlin_QOU_GeV": "80.34809157329369906334495928172817798239016224428074508326724438566507768947658964743",
+      "pull_vs_PDG2024_sigma": "-1.58709975235"
+    },
+    "mH_300GeV": {
+      "m_H_GeV": "300.00000000000",
+      "M_W_analytical_sirlin_QOU_GeV": "80.19326000266973002413160737511035415458065681118785005520957946148795431036139364492",
+      "pull_vs_PDG2024_sigma": "-13.2285712278"
+    },
+    "mH_1000GeV_TeV_Higgs": {
+      "m_H_GeV": "1000.0000000000",
+      "M_W_analytical_sirlin_QOU_GeV": "79.97373532311055901573875001677610957163698843699542664833819344751658525628859976459",
+      "pull_vs_PDG2024_sigma": "-29.7341862323"
+    }
+  },
+  "onshell_to_effective_mixing_shift_85dps": {
+    "sW2_onshell": "0.2236106654891421956563278076683444233738463737979340896385228735886717216640673477726",
+    "sin2_theta_eff_l_Wave29": "0.23153715786648867393760130542972760",
+    "total_shift_s2eff_minus_sW2": "0.007926492377346478281273497761383176626153626202065910361477126411328278335932652227364",
+    "veltman_cW2_drho_part": "0.006403631419450777951578929448640859315780655943589107514498125470709831124268775708949",
+    "remainder_dkap_part": "0.001522860957895700329694568312742317310372970258476802846979000940618447211663876518415",
+    "veltman_drho_share_pct": "80.7877067762"
+  },
+  "comparison_boundary_experimental": {
+    "source": "PDG 2024 (PRD 110, 030001); Sirlin (PRD 22 (1980) 971); Veltman (Nucl. Phys. B 123 (1977) 89); Steinhauser (PLB 429 (1998) 158); Djouadi & Verzegnassi (PLB 195 (1987) 265)",
+    "m_p_GeV": "0.93827208943",
+    "M_Z_GeV": "91.1876",
+    "m_e_GeV": "0.00051099895069",
+    "m_mu_GeV": "0.1056583755",
+    "m_tau_GeV": "1.77693",
+    "m_b_pole_GeV": "4.78",
+    "had5_vp_exp_PDG2024": "0.02768",
+    "M_W_exp_world_GeV": {
+      "val": "80.3692",
+      "unc": "0.0133",
+      "citation": "PDG 2024 world average (PRD 110, 030001)"
+    },
+    "M_W_exCDF_world_GeV": {
+      "val": "80.360",
+      "unc": "0.016"
+    },
+    "m_t_PDG2024_direct_GeV": {
+      "val": "172.57",
+      "unc": "0.29"
+    },
+    "sin2_theta_eff_l_world": {
+      "val": "0.23153",
+      "unc": "0.00016"
+    },
+    "note": "All PDG 2024 electroweak benchmarks isolated strictly for post-hoc comparison; hadronic VP and M_W predictions come exclusively from QOU analytical Sirlin + SVZ-VMD dispersion and torus-link Plancherel closure (F22 & F30 drained)."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

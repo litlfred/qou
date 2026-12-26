@@ -40,7 +40,7 @@ open Finset
 
 section Reading3
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 variable {A : Type*} [Ring A] {Λ : Type*} [Fintype Λ]
 
 /-- **Reading 3, whole word**: the character of `x` is non-negative on every block of
@@ -97,11 +97,11 @@ theorem letterDeviation_unit (a : A₁) (b : A₂) (l : Λ) :
 
 end CompositionProgram
 
-/-! ### The ordered part — over a linearly ordered field, matching `IsProbability` upstream -/
+/-! ### The ordered part — over a linearly ordered commutative ring, matching `IsProbability` upstream -/
 
 namespace CompositionProgram
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 variable {A₁ A₂ A : Type*} [Ring A₁] [Ring A₂] [Ring A]
 variable {Λ₁ Λ₂ Λ : Type*} [Fintype Λ₁] [Fintype Λ₂] [Fintype Λ]
 variable {L : Type*} [Fintype L]

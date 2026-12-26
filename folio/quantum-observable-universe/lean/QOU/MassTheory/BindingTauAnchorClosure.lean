@@ -96,8 +96,22 @@ theorem aD5_closed_form {q : ℝ} (hq : 0 < q) :
   unfold aD5
   rw [tauAnchor_closed_form hq]
   unfold aD3 aD4
-  field_simp
-  ring
+  have hD : 48 * q ^ 3 * (q + 1) ^ 2 ≠ 0 := mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 3 hq0)) (pow_ne_zero 2 hq1)
+  have h4q : 4 * q * (q + 1) ^ 2 ≠ 0 := mul_ne_zero (mul_ne_zero (by norm_num) hq0) (pow_ne_zero 2 hq1)
+  have h3q : 3 * q ≠ 0 := mul_ne_zero (by norm_num) hq0
+  have hq2 : q ^ 2 ≠ 0 := pow_ne_zero 2 hq0
+  rw [eq_div_iff hD]
+  calc (3 * (3 * q ^ 4 + 8 * q ^ 2 + 3) / (4 * q * (q + 1) ^ 2) *
+          ((3 * q ^ 2 + 4 + 3 / q ^ 2) / 4) - (q + 1) ^ 2 / (3 * q)) *
+          (48 * q ^ 3 * (q + 1) ^ 2)
+      = 3 * (3 * (3 * q ^ 4 + 8 * q ^ 2 + 3) / (4 * q * (q + 1) ^ 2) * (4 * q * (q + 1) ^ 2)) *
+          (3 * q ^ 4 + 4 * q ^ 2 + 3 / q ^ 2 * q ^ 2)
+        - 16 * q ^ 2 * (q + 1) ^ 2 * ((q + 1) ^ 2 / (3 * q) * (3 * q)) := by ring
+    _ = 3 * (3 * (3 * q ^ 4 + 8 * q ^ 2 + 3)) * (3 * q ^ 4 + 4 * q ^ 2 + 3)
+        - 16 * q ^ 2 * (q + 1) ^ 2 * (q + 1) ^ 2 := by
+        rw [div_mul_cancel₀ _ h4q, div_mul_cancel₀ _ hq2, div_mul_cancel₀ _ h3q]
+    _ = 81 * q ^ 8 + 308 * q ^ 6 - 64 * q ^ 5 + 354 * q ^ 4 - 64 * q ^ 3
+        + 308 * q ^ 2 + 81 := by ring
 
 /-- **Strict positivity of the wired binding trace (`qou-k6ub`).**
 For every substrate parameter `q > 0`, `0 < tauAnchor q`, following from

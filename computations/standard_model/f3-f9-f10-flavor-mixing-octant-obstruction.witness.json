@@ -1,0 +1,269 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T08:43:57.358095+00:00",
+  "commitSha": "30bcda3495e51a23c915b02a0be84ffbe039d056",
+  "assertions": [
+    {
+      "name": "sympy_all_six_f3_f9_f10_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy ring & Fin 5 verification matching F3F9F10FlavorMixingAndOctantObstructionBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "1.9893188372518080163e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Dual 115-dps python-flint (arb/acb) vs 105-dps mpmath cross-check across F3, F9, F10"
+    },
+    {
+      "name": "flint_arb_rigorous_ball_radii_sub_1e95",
+      "computed": "2.9519718539583752434e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Rigorous python-flint Arb ball error radii across all F3/F9/F10 quantities"
+    },
+    {
+      "name": "f10_pmns_exact_unitarity_both_branches",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact 3x3 PMNS unitarity ||U^dag U - I||_max on Branch A and Branch B in 115-dps FLINT acb"
+    },
+    {
+      "name": "f3_state_normalization_and_f9_all_orders_hodge_checks",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F3F9F10FlavorMixingAndOctantObstructionBridge Theorems 1-4 across all patches and both F9 branches"
+    },
+    {
+      "name": "f10_branch_A_vs_B_dune_hyperk_juno_separation_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F3F9F10FlavorMixingAndOctantObstructionBridge Theorems 5-6 (octant, anti-corr, solar, reactor, Im(w))"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 116,
+  "computation": "f3-f9-f10-flavor-mixing-octant-obstruction",
+  "scriptFile": "f3_f9_f10_flavor_mixing_octant_probe.py",
+  "scriptHash": "eeb4cfd4d21a",
+  "scriptCommitSha": "30bcda3495e51a23c915b02a0be84ffbe039d056",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 60,
+    "guard_digits": 45,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f3_f9_f10_flavor_mixing_octant_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f3_f9_f10_flavor_mixing_octant_probe.py"
+  },
+  "description": "Dual 115-dps FLINT + 105-dps mpmath + exact SymPy certification of F3F9F10FlavorMixingAndOctantObstructionBridge.lean: F3 custodial-Casimir state normalization vs unnormalized-trace obstruction, F9 Z_2^4/(Z_2xZ_2) sign-gauge quotient + all-orders |V_td|^2-|V_ub|^2 + Hodge-dual phase, and F10 Bring S_5 normalizer rigidity + Branch A/B DUNE/Hyper-K/JUNO separation.",
+  "data": {
+    "lean_companion": "QOU.StandardModel.F3F9F10FlavorMixingAndOctantObstructionBridge",
+    "anti_fit_contract": {
+      "fitted_parameters": 0,
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_gates": 0,
+      "numerical_quadrature_calls": 0,
+      "iterative_root_finders": 0,
+      "working_dps_mpmath": 105,
+      "working_dps_flint": 115,
+      "output_dps": 85,
+      "sympy_defects": {
+        "f3_custodial_casimir_variance_and_oh4_oh6_splittings": 0,
+        "f9_all_orders_vtd_minus_vub_factorization": 0,
+        "f9_z2_4_sign_gauge_quotient_and_gap": 0,
+        "f9_general_phase_pythagorean_cabibbo_and_hodge_flip": 0,
+        "f10_bring_s5_normalizer_rigidity_fin5": 0,
+        "f10_exact_all_orders_solar_deviation_identities": 0
+      },
+      "global_max_mpmath_vs_flint_rel_diff": "1.9893188372518080163e-105",
+      "global_max_flint_arb_radius": "2.9519718539583752434e-112",
+      "max_pmns_unitarity_err": "0"
+    },
+    "pillar1_F3_custodial_casimir_state_audit": {
+      "verdict": "NARROWED_TO_SINGLE_STATE_NORMALIZATION_AXIOM_TAU_PHI_OF_1_EQ_1",
+      "exact_link": "O_cust = -3 P_0 + P_1 is unique up to scale classically traceless on F5's V_0 + V_1; tr_q(O_cust) = h^2 (N32-even); tau_Phi(1_Phi) = 1 uniquely selects r_inv = 16 tau_Phi(O_cust) = 16 h^2 / [2]_q^2 with Var_{tau_Phi}(O_cust) = 16 w_0 w_1 > 0.",
+      "constructive_obstruction": "Without specifying tau_Phi(1_Phi) = 1, unnormalized tr_q (k=0: r_0 = 4 h^2) and trace-product (k=+1: r_mul = [2]_q^2 h^2) remain N32-even, strictly positive, and classically identical at q = 1, differing purely by powers of mu_Phi = [2]_q^2 / 4 > 1.",
+      "proton_patch_q0": {
+        "patch": "patch_q0_proton_anchor",
+        "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "mu_Phi_85dps": "1.010926552133130497350504833919347077442053490178376527258987699213822570092234475591",
+        "tau_Phi_O_cust_85dps": "0.0108084530078616063751174064809445513207023954996187253041126284092991879619248261265",
+        "Var_tau_Phi_O_cust_85dps": "2.978266271327853634643683468468451241553780275677622003343868393101860705906306749192",
+        "r_inv_k_minus1_85dps": "0.172935248125785702001878503695112821131238327993899604865802054548787007390797218024",
+        "r_0_k_0_85dps": "0.1748248341300879576080773427095532390728558428540244361438031874211611214757516094558",
+        "r_mul_k_plus1_85dps": "0.1767350667943762555584139173165131414642343415096445647572810255845155250912683170504",
+        "dm21_over_dm31_r_inv_sq_85dps": "0.02990660004432706715691995383287188603262293072397978826402562036247505147996123008614",
+        "dm21_over_dm31_r_0_sq_85dps": "0.03056372262861276720538519371135843826205597848992205781564541061367045784826732151421",
+        "dm21_over_dm31_r_mul_sq_85dps": "0.03123528383481263654093193645951152396046640697440810419370066035663289974866217503751"
+      },
+      "four_patch_sweep": [
+        {
+          "patch": "patch_101_100",
+          "q_85dps": "1.01",
+          "mu_Phi_85dps": "1.000099012351730222527203215371042054700519556906185668071757670816586609155965101461",
+          "tau_Phi_O_cust_85dps": "0.00009900254925499350310626655162495784746104481503878937817452301513495131073447460173418",
+          "Var_tau_Phi_O_cust_85dps": "2.999801985099985254006372829955450489277670565527425139973508142997280738147559541867",
+          "r_inv_k_minus1_85dps": "0.001584040788079896049700264825999325559376717040620630050792368242159220971751593627747",
+          "r_0_k_0_85dps": "0.001584197627683560435251445936672875208312910498970689148122733065385746495441623370258",
+          "r_mul_k_plus1_85dps": "0.001584354482816282824049467193577314775098742892601384459396807436865441254642099639804",
+          "dm21_over_dm31_r_inv_sq_85dps": "0.000002509185218300778147056972696327016280279679304005156559608947035963128706285941300263",
+          "dm21_over_dm31_r_0_sq_85dps": "0.000002509682123558220768340110471033068573318298091124980385189943675116147207620312745095",
+          "dm21_over_dm31_r_mul_sq_85dps": "0.000002510179127220051026391099124550533971844767926066765201882545950828360388597426031816"
+        },
+        {
+          "patch": "patch_105_100",
+          "q_85dps": "1.05",
+          "mu_Phi_85dps": "1.0023823696145124716553287981859410430839002267573696145124716553287981859410430839",
+          "tau_Phi_O_cust_85dps": "0.002376707418974919445029627545487578487192501990015283882926305103629250609022439454757",
+          "Var_tau_Phi_O_cust_85dps": "2.995240936423894750686661885723066271228214852942684427134042623626424008604396602311",
+          "r_inv_k_minus1_85dps": "0.03802731870359871112047404072780125579508003184024454212682088165806800974435903127611",
+          "r_0_k_0_85dps": "0.03811791383219954648526077097505668934240362811791383219954648526077097505668934240363",
+          "r_mul_k_plus1_85dps": "0.03820872479188198332999110452949131277605524447118227487518060890266915534165291210967",
+          "dm21_over_dm31_r_inv_sq_85dps": "0.001446076967785068359387951605394380134436627784961305626820138577277485454980807494054",
+          "dm21_over_dm31_r_0_sq_85dps": "0.00145297535491898951568533687095397493842586165229508281014597827037088455941711529661",
+          "dm21_over_dm31_r_mul_sq_85dps": "0.001459906650221776910333537593485276423757791842849244810695633118027287265411356058158"
+        },
+        {
+          "patch": "patch_q0_proton_anchor",
+          "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "mu_Phi_85dps": "1.010926552133130497350504833919347077442053490178376527258987699213822570092234475591",
+          "tau_Phi_O_cust_85dps": "0.0108084530078616063751174064809445513207023954996187253041126284092991879619248261265",
+          "Var_tau_Phi_O_cust_85dps": "2.978266271327853634643683468468451241553780275677622003343868393101860705906306749192",
+          "r_inv_k_minus1_85dps": "0.172935248125785702001878503695112821131238327993899604865802054548787007390797218024",
+          "r_0_k_0_85dps": "0.1748248341300879576080773427095532390728558428540244361438031874211611214757516094558",
+          "r_mul_k_plus1_85dps": "0.1767350667943762555584139173165131414642343415096445647572810255845155250912683170504",
+          "dm21_over_dm31_r_inv_sq_85dps": "0.02990660004432706715691995383287188603262293072397978826402562036247505147996123008614",
+          "dm21_over_dm31_r_0_sq_85dps": "0.03056372262861276720538519371135843826205597848992205781564541061367045784826732151421",
+          "dm21_over_dm31_r_mul_sq_85dps": "0.03123528383481263654093193645951152396046640697440810419370066035663289974866217503751"
+        },
+        {
+          "patch": "patch_115_100",
+          "q_85dps": "1.15",
+          "mu_Phi_85dps": "1.019660916824196597353497164461247637051039697542533081285444234404536862003780718336",
+          "tau_Phi_O_cust_85dps": "0.01928181859262769671429283197437896924943310920338662937218509896980560599090889077112",
+          "Var_tau_Phi_O_cust_85dps": "2.961064574286505603440598364368685102530146520999287916913121703103379173076024528555",
+          "r_inv_k_minus1_85dps": "0.308509097482043147428685311590063507990929747254186069954961583516889695854542252338",
+          "r_0_k_0_85dps": "0.3145746691871455576559546313799621928166351606805293005671077504725897920604914933837",
+          "r_mul_k_plus1_85dps": "0.3207594955930331867024488906200306602677949264046369188217594991441568605029284486548",
+          "dm21_over_dm31_r_inv_sq_85dps": "0.09517786322918480148888875073458149657273871204833903168207333299446142519236861509302",
+          "dm21_over_dm31_r_0_sq_85dps": "0.09895722249420206474390814784109547921855625158572189207442797874507309507899128433646",
+          "dm21_over_dm31_r_mul_sq_85dps": "0.1028866540130970763215248033676441466505879704001268828065991754713036963149379532833"
+        }
+      ]
+    },
+    "pillar2_F9_sign_quotient_and_hodge_phase_audit": {
+      "verdict": "ALL_ORDERS_VTD_VUB_PROVED_SIGN_QUOTIENT_16_TO_4_HODGE_SIGN_IRREDUCIBLE_BY_MODULI",
+      "exact_all_orders_identity": "|V_td|^2 - |V_ub|^2 = 16 (ad cu - au cd) (ad cu (1 - au^2 - cd^2) + au cd (1 - ad^2 - cu^2))",
+      "sign_gauge_quotient": "Common weak-basis diagonal sign rephasings D_0 = diag(s1, s2, s3) preserve (chi_12 = s_au s_ad, chi_23 = s_cu s_cd), compressing 16 sign assignments to 4 physical classes; constructive chi_12*chi_23 = +1 exceeds destructive -1 by 2 cd cu (ad^2 + au^2) > 0.",
+      "hodge_dual_obstruction": "Pythagorean Cabibbo decoupling |V_us|^2_lead = 4(ad^2 + au^2) holds iff cos(phi) = 0 (phi = +-pi/2), while flipping sin(phi) = +1 <-> -1 leaves moduli invariant and negates J_lead (N37 CP conjugation); final ribbon bit (0,0,1,0) vs (1,1,1,0) remains mutually exclusive.",
+      "proton_patch_q0_branches": [
+        {
+          "branch": "branch0_0010_canonical_GJ_lock",
+          "a_u_85dps": "0.03415694647563725065922926843862520612863961829492293349050924586930989169037775787103",
+          "c_u_85dps": "0.01707847323781862532961463421931260306431980914746146674525462293465494584518887893551",
+          "a_d_85dps": "0.1095315084868327961363978769187489884953337320618459636409191442147994721403644716167",
+          "c_d_85dps": "0.0108084530078616063751174064809445513207023954996187253041126284092991879619248261265",
+          "all_orders_Vtd_sq_minus_Vub_sq_cleared_85dps": "0.00005364074685619262502623914636377802144516637688563362532768175923177261307865793919877",
+          "J_lead_chi12_plus1_chi23_plus1_85dps": "0.00003166586678358339614843564420519388108034239626509443037449712235717092251882042354962",
+          "J_lead_chi12_plus1_chi23_minus1_85dps": "-0.000007213164476833461352669891129276355601722321268433190102937093614987518469818374772962",
+          "J_lead_hodge_flip_sphi_minus1_85dps": "-0.00003166586678358339614843564420519388108034239626509443037449712235717092251882042354962",
+          "Vus_sq_lead_pythagorean_cp0_85dps": "0.05265539337576269138120379579930888030732074754928212066416130134882005457845002163349"
+        },
+        {
+          "branch": "branch1_1110_uniform_linear_h",
+          "a_u_85dps": "0.03598622895330025817758225483189250185596806490873641898346564854308661487983875485558",
+          "c_u_85dps": "0.01799311447665012908879112741594625092798403245436820949173282427154330743991937742779",
+          "a_d_85dps": "0.1095315084868327961363978769187489884953337320618459636409191442147994721403644716167",
+          "c_d_85dps": "0.0108084530078616063751174064809445513207023954996187253041126284092991879619248261265",
+          "all_orders_Vtd_sq_minus_Vub_sq_cleared_85dps": "0.00005953336410709085575140699677036534627081389399585144564931596282397923630705217535662",
+          "J_lead_chi12_plus1_chi23_plus1_85dps": "0.0000345728823885123492829741585867283978864228472243149664883347025563934760082931001476",
+          "J_lead_chi12_plus1_chi23_minus1_85dps": "-0.000006787583835107762288913740618715330167951410032492230754712554082505342858876613954112",
+          "J_lead_hodge_flip_sphi_minus1_85dps": "-0.0000345728823885123492829741585867283978864228472243149664883347025563934760082931001476",
+          "Vus_sq_lead_pythagorean_cp0_85dps": "0.05316864010272188256645879580606251670400853719201773934443540830162969853728373198679"
+        }
+      ]
+    },
+    "pillar3_F10_bring_normalizer_and_octant_obstruction": {
+      "verdict": "IRREDUCIBLE_BINARY_BIT_UNDER_S5_A4_N32_N37_DECIDABLE_BY_DUNE_HYPERK_JUNO",
+      "bring_normalizer_rigidity": "Inside Aut(Sigma_4) = S_5 (|S_5| = 120, [S_5:A_4] = 10, [A_5:A_4] = 5 prime), N_{S_5}(A_4) = S_4, so N_{S_5}(A_4)/A_4 = Z_2 = <P_{mu tau}>; adjoining N37 and N32 yields order-8 group Z_2^3, which neither equates Branch A and Branch B nor forbids either branch.",
+      "experimental_separators_q0": {
+        "DUNE_HyperK_octant_split_sin2_th23_A_minus_B_85dps": "0.1034517791276904090269350616568980694679070453498553260114337159921361789026412266606",
+        "JUNO_solar_split_sin2_th12_A_minus_B_85dps": "0.0028137895327520843889041144751533217125968115311787745601210698459312755450499743973",
+        "reactor_O_vm1_sq_split_sin2_th13_B_minus_A_85dps": "0.00004736226715481388304280293134242356304392094540843964528417875934733566455608901867"
+      },
+      "branches": {
+        "branch_A_upper_octant_ke0_eps_plus1": {
+          "sin2_theta13_85dps": "0.02257494729557165257980628338454966080349844336211720941847881356593529651763006246993",
+          "sin2_theta12_85dps": "0.2991151115969845429486302336438664075403237715985996007007519377913859756840588637784",
+          "sin2_theta23_85dps": "0.5573824096895030973497717545337252508206588747488383360575348060053184757493005983625",
+          "delta_CP_deg_85dps": "258.2847345649400138056053487198115763997999838121441076079658250006640034951836835381",
+          "J_PMNS_85dps": "-0.03270302088383685601392192088435752569651473305379174002239499305815835306167792315939",
+          "octant_dev_sin2_th23_minus_half_85dps": "0.05738240968950309734977175453372525082065887474883833605753480600531847574930059836255",
+          "anticorr_product_85dps": "-0.056187062185248190121501181155145919829192544738285557422609235096970187496472113798",
+          "rel_phase_Im_w_85dps": "0.003377280512613212551643261740634073366281727255252949952239169332934538260503963093018",
+          "one_minus_c1_solar_factor_85dps": "0.965843053524362749340770731561374793871360381705077066509490754130690108309622242129"
+        },
+        "branch_B_lower_octant_ke1_eps_minus1": {
+          "sin2_theta13_85dps": "0.0226223095627264664628490863158920843665423643075256490637629923252826321821861514886",
+          "sin2_theta12_85dps": "0.2963013220642324585597261191687130858277269600674208261406308679454547001390088893811",
+          "sin2_theta23_85dps": "0.4539306305618126883228366928768271813527518293989830100461010900131822968466593717019",
+          "delta_CP_deg_85dps": "259.0635323030735178303061007470332377492608320652761574307598610075863428006075175282",
+          "J_PMNS_85dps": "-0.0328132776717481188605068442311637471323953317484955993647295336730022996669998949831",
+          "octant_dev_sin2_th23_minus_half_85dps": "-0.04606936943818731167716330712317281864724817060101698995389890998681770315334062829812",
+          "anticorr_product_85dps": "0.04523266483290154290553005700993234437632973590204852577954503135655829866991044972708",
+          "rel_phase_Im_w_85dps": "-0.001779075741637278379255866275073723432868651304456366948853577253676070799153842890345",
+          "one_minus_c1_solar_factor_85dps": "1.017078473237818625329614634219312603064319809147461466745254622934654945845188878936"
+        }
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "Pure Stage-T2 algebraic and dual-engine derivation audit with zero measured values in any derivation or assertion; authoritative experimental sources recorded strictly for provenance and future falsification context.",
+      "sources": {
+        "CODATA_2022_proton_anchor": {
+          "citation": "CODATA 2022 (E. Tiesinga et al., NIST / Rev. Mod. Phys. 97, 025002, 2025): m_p/m_e anchor underlying QOU substrate q_parameter.q_at",
+          "role": "Diagnostic patch evaluation anchor q_0 only; zero measured inputs enter any derivation or assertion"
+        },
+        "NuFIT_6_0_IC24": {
+          "citation": "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFIT 6.0 (IC24, with SK atmospheric), JHEP 12 (2024) 216",
+          "role": "Experimental comparison context for F3 mass ratio and F10 PMNS angles/octant (not used in any derivation or assertion)"
+        },
+        "PDG_2024_CKM": {
+          "citation": "Particle Data Group (PDG 2024), Phys. Rev. D 110, 030001 (2024): CKM matrix elements and Jarlskog invariant",
+          "role": "Experimental comparison context for F9 CKM texture (not used in any derivation or assertion)"
+        },
+        "DUNE_HyperK_JUNO_Future_Programs": {
+          "citation": "DUNE TDR Vol. II (arXiv:2002.03005); Hyper-Kamiokande Design Report (arXiv:1805.04163); JUNO Physics & Detector (PPNP 123, 103927, 2022)",
+          "role": "Experimental falsification programs for F10 Branch A vs Branch B octant/CP and solar-angle separation"
+        }
+      }
+    }
+  }
+}

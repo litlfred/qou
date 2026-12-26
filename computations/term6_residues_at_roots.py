@@ -66,12 +66,19 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import argparse
+import math
 import sys
 import time
+from functools import reduce
 from pathlib import Path
 
 import sympy as sp
 import mpmath
+
+try:
+    import flint as _flint
+except ImportError:
+    _flint = None
 
 # Power-series inversion via sp.series can blow Python's default
 # recursion ceiling on the larger u-plane rationals; the bump matches
@@ -85,9 +92,6 @@ from hecke_laurent_fast import tr_M_atomic_fast as tr_M_atomic  # noqa: E402
 from hecke_symbolic import q as q_sym                     # noqa: E402
 from q_parameter import Q_MP as Q0                           # noqa: E402
 from witness_base import WitnessBuilder                   # noqa: E402
-
-# Pin precision floor; matches the markov-peel witness convention.
-mpmath.mp.dps = 50
 
 
 ATOMS_DEFAULT = [
@@ -337,30 +341,314 @@ def split_polar_at_u0(tr_u_expr, u, u0_sp) -> dict:
     }
 
 
+def _gen_tl_link_states(n: int, r: int) -> list[tuple[int, ...]]:
+    """Non-crossing Temperley-Lieb link states on n points with r cups and n-2r defects."""
+    out: list[tuple[int, ...]] = []
+
+    def rec(i: int, rem_cups: int, stack: list[int], cur: list[int]) -> None:
+        rem_pts = n - i
+        if rem_cups < 0 or len(stack) > rem_pts or len(stack) + 2 * rem_cups > rem_pts:
+            return
+        if i == n:
+            if rem_cups == 0 and not stack:
+                out.append(tuple(cur))
+            return
+        if not stack:
+            cur[i] = -1
+            rec(i + 1, rem_cups, stack, cur)
+        if rem_cups > 0:
+            stack.append(i)
+            rec(i + 1, rem_cups - 1, stack, cur)
+            stack.pop()
+        if stack:
+            j = stack.pop()
+            cur[j] = i
+            cur[i] = j
+            rec(i + 1, rem_cups, stack, cur)
+            stack.append(j)
+
+    rec(0, r, [], [-1] * n)
+    return out
+
+
+def _build_tl_e_actions(states: list[tuple[int, ...]], n: int):
+    idx = {s: i for i, s in enumerate(states)}
+    actions = []
+    for g in range(n - 1):
+        act = [None] * len(states)
+        for si, st in enumerate(states):
+            a, b = st[g], st[g + 1]
+            if a == g + 1:
+                act[si] = (si, True)
+            elif a == -1 and b == -1:
+                act[si] = None
+            else:
+                nst = list(st)
+                nst[g] = g + 1
+                nst[g + 1] = g
+                if a == -1:
+                    nst[b] = -1
+                elif b == -1:
+                    nst[a] = -1
+                else:
+                    nst[a] = b
+                    nst[b] = a
+                act[si] = (idx[tuple(nst)], False)
+        actions.append(act)
+    return actions
+
+
+def _tr_m_atomic_tl_flint(Z: int, N: int):
+    """Exact Convention-D Markov trace tr_M(u^2) in Q(u) via Temperley-Lieb cell modules.
+
+    Under Convention D (z = q^3/(q^2+1)), q - z = 1/[2]_q so the Markov trace on
+    H_{3A}(q) factors identically through TL_{3A}([2]_q) via T_i = q - E_i with
+    tr_M(x) = [2]_q^{-n} * sum_{r=0}^{n//2} [n - 2r + 1]_q * Tr_{W_{n,r}}(x).
+    Returns coprime integer-primitive (num_f, den_f) as flint.fmpq_poly in u.
+    """
+    from mass_at_3A_proper import atom_braid_word_3A
+    from markov_peel import crossing_from_cd
+    from hecke_core import h as _h_num
+    from laurent_q import LaurentQ
+
+    flint = _flint
+    n = 3 * (Z + N)
+    word = atom_braid_word_3A(Z, N, include_inter=True)
+
+    crossings = []
+    total_q_shift = 0
+    for c, d, gen in word:
+        sym_factor = crossing_from_cd(gen, c, d, h_num=_h_num)
+        a_lq = LaurentQ.zero()
+        b_lq = LaurentQ.zero()
+        for w, coef in sym_factor.terms.items():
+            lq = LaurentQ.from_sympy(coef, q_sym)
+            if w == ():
+                b_lq = b_lq + lq
+            elif w == (gen,):
+                a_lq = a_lq + lq
+            else:
+                raise ValueError(f"unexpected word in crossing factor: {w}")
+        alpha_map = dict(b_lq.coefs)
+        for e, v in a_lq.coefs.items():
+            alpha_map[e + 1] = alpha_map.get(e + 1, 0) + v
+        beta_map = {e: -v for e, v in a_lq.coefs.items()}
+        all_e = [e for e, v in alpha_map.items() if v] + [e for e, v in beta_map.items() if v]
+        sh = max(0, -min(all_e)) if all_e else 0
+        total_q_shift += sh
+
+        def _to_fp(mp_d):
+            nz = {e + sh: v for e, v in mp_d.items() if v}
+            if not nz:
+                return flint.fmpq_poly([])
+            mx = max(nz)
+            cs = [flint.fmpq(0)] * (mx + 1)
+            for e, v in nz.items():
+                if hasattr(v, "p"):
+                    cs[e] = flint.fmpq(int(v.p), int(v.q))
+                else:
+                    cs[e] = flint.fmpq(int(v), 1)
+            return flint.fmpq_poly(cs)
+
+        crossings.append((_to_fp(alpha_map), _to_fp(beta_map), gen))
+
+    q_poly = flint.fmpq_poly([0, 1])
+    q2_p1 = flint.fmpq_poly([1, 0, 1])
+    total_q_shift += len(crossings)
+    rev_c = [(q_poly * a, q_poly * b, q2_p1 * b, g) for a, b, g in reversed(crossings)]
+
+    total_num_q = flint.fmpq_poly([])
+    for r in range(n // 2 + 1):
+        states = _gen_tl_link_states(n, r)
+        dim = len(states)
+        actions = _build_tl_e_actions(states, n)
+        tr_r = flint.fmpq_poly([])
+        for col in range(dim):
+            vec = {col: flint.fmpq_poly([1])}
+            for qa, qb, q2p1_b, g in rev_c:
+                act_g = actions[g]
+                nvec = {}
+                for si, val in vec.items():
+                    c_self = val * qa
+                    a_info = act_g[si]
+                    if a_info is not None:
+                        dst, is_loop = a_info
+                        if is_loop:
+                            c_self = c_self + val * q2p1_b
+                        else:
+                            nv = nvec.get(dst)
+                            t = val * qb
+                            nvec[dst] = t if nv is None else (nv + t)
+                    if c_self:
+                        nv = nvec.get(si)
+                        nvec[si] = c_self if nv is None else (nv + c_self)
+                vec = {k: v for k, v in nvec.items() if v}
+            if col in vec:
+                tr_r += vec[col]
+        m = n - 2 * r + 1
+        w_coeffs = [0] * (2 * r + 2 * m - 1)
+        for j in range(m):
+            w_coeffs[2 * r + 2 * j] = 1
+        total_num_q += flint.fmpq_poly(w_coeffs) * tr_r
+
+    q_cs = total_num_q.coeffs()
+    u_cs = [flint.fmpq(0)] * (2 * len(q_cs) - 1 if q_cs else 0)
+    for i, c in enumerate(q_cs):
+        u_cs[2 * i] = c
+    num_u = flint.fmpq_poly(u_cs)
+    u4_p1 = flint.fmpq_poly([1, 0, 0, 0, 1])
+    den_u = flint.fmpq_poly([0] * (2 * total_q_shift) + [1]) * (u4_p1 ** n)
+    g = num_u.gcd(den_u)
+    num_u = num_u // g
+    den_u = den_u // g
+
+    # Clear denominators and content to canonical coprime Z[u] with LC(den_u) > 0
+    all_c = num_u.coeffs() + den_u.coeffs()
+    lcm_d = reduce(math.lcm, (int(c.q) for c in all_c), 1)
+    num_u = num_u * lcm_d
+    den_u = den_u * lcm_d
+    int_c = [abs(int(c.p)) for c in num_u.coeffs() + den_u.coeffs() if int(c.p) != 0]
+    gcd_n = reduce(math.gcd, int_c, 0) or 1
+    num_u = num_u / gcd_n
+    den_u = den_u / gcd_n
+    if den_u.coeffs() and int(den_u.coeffs()[-1].p) < 0:
+        num_u = -num_u
+        den_u = -den_u
+    return num_u, den_u
+
+
+def _fmpq_poly_to_sympy(pf, u):
+    return sum(
+        sp.Rational(int(c.p), int(c.q)) * u**i
+        for i, c in enumerate(pf.coeffs())
+        if int(c.p) != 0
+    )
+
+
+def _split_polar_flint(num_f, den_f, u, q0_str: str) -> dict:
+    """Exact Q(u) partial-fraction split in flint.fmpq_poly + 100-dps evaluation."""
+    flint = _flint
+    quot_f, rem_f = divmod(num_f, den_f)
+    den_coeffs = den_f.coeffs()
+    k = 0
+    while k < len(den_coeffs) and den_coeffs[k] == 0:
+        k += 1
+    dprime_f = flint.fmpq_poly(den_coeffs[k:])
+    dprime_expr = _fmpq_poly_to_sympy(dprime_f, u)
+    dprime_sp = sp.Poly(dprime_expr, u)
+
+    def _eval_poly(pf, u0_mp):
+        cs = pf.coeffs()
+        if not cs:
+            return mpmath.mpf(0)
+        acc = mpmath.mpf(0)
+        for c in reversed(cs):
+            acc = acc * u0_mp + mpmath.mpf(int(c.p)) / mpmath.mpf(int(c.q))
+        return acc
+
+    def _fmt_sp(val_mp) -> str:
+        if val_mp == 0:
+            return sp.Float(0, OUT_DIGITS).__str__()
+        return sp.Float(mpmath.nstr(val_mp, OUT_DIGITS + 25), OUT_DIGITS).__str__()
+
+    if k == 0:
+        with mpmath.workdps(max(100, OUT_DIGITS + 40)):
+            u0_mp = mpmath.sqrt(mpmath.mpf(q0_str))
+            ent_s = _fmt_sp(_eval_poly(quot_f, u0_mp))
+            ppr_s = _fmt_sp(_eval_poly(rem_f, u0_mp) / _eval_poly(den_f, u0_mp))
+        return {
+            "entire": ent_s,
+            "pp_at_zero": "0",
+            "pp_at_roots": ppr_s,
+            "pole_order_at_zero": 0,
+            "denom_factor_no_zero": str(sp.factor(dprime_expr)),
+            "checks": {
+                "decomposition_exact": (quot_f * den_f + rem_f == num_f),
+                "principal_part_at_roots_is_proper": rem_f.degree() < den_f.degree(),
+                "nonzero_poles_are_roots_of_unity": _is_cyclotomic_product(dprime_sp, u),
+                "no_pole_at_q_eq_1": not (dprime_f(1) == 0 or dprime_f(-1) == 0),
+            },
+        }
+
+    # Linear-recurrence inversion Dprime^{-1} mod u^k in flint.fmpq
+    dc = dprime_f.coeffs()
+    d0 = dc[0]
+    if d0 == 0:
+        raise ValueError("Dprime(0) = 0; cannot invert mod u^k")
+    inv = [flint.fmpq(0)] * k
+    inv[0] = flint.fmpq(1) / d0
+    deg_d = len(dc)
+    for idx_n in range(1, k):
+        s = flint.fmpq(0)
+        for j in range(1, min(idx_n + 1, deg_d)):
+            if dc[j]:
+                s += dc[j] * inv[idx_n - j]
+        inv[idx_n] = -s / d0
+    inv_f = flint.fmpq_poly(inv)
+    A_f = flint.fmpq_poly((rem_f * inv_f).coeffs()[:k])
+    diff_f = rem_f - A_f * dprime_f
+    diff_c = diff_f.coeffs()
+    if any(c != 0 for c in diff_c[:k]):
+        raise ValueError("u^k does not divide diff exactly — check A_f")
+    B_f = flint.fmpq_poly(diff_c[k:])
+    uk_f = flint.fmpq_poly([0] * k + [1])
+
+    checks = {
+        "decomposition_exact": (quot_f * den_f + rem_f == num_f)
+        and (A_f * dprime_f + uk_f * B_f == rem_f),
+        "principal_part_at_zero_is_proper": (A_f == 0) or (A_f.degree() < k),
+        "principal_part_at_roots_is_proper": (B_f == 0) or (B_f.degree() < dprime_f.degree()),
+        "dprime_nonzero_at_zero": (dprime_f(0) != 0),
+        "nonzero_poles_are_roots_of_unity": _is_cyclotomic_product(dprime_sp, u),
+        "no_pole_at_q_eq_1": not (dprime_f(1) == 0 or dprime_f(-1) == 0),
+    }
+
+    with mpmath.workdps(max(100, OUT_DIGITS + 40)):
+        u0_mp = mpmath.sqrt(mpmath.mpf(q0_str))
+        ent_s = _fmt_sp(_eval_poly(quot_f, u0_mp))
+        pp0_s = _fmt_sp(_eval_poly(A_f, u0_mp) / (u0_mp ** k))
+        ppr_s = _fmt_sp(_eval_poly(B_f, u0_mp) / _eval_poly(dprime_f, u0_mp))
+
+    return {
+        "entire": ent_s,
+        "pp_at_zero": pp0_s,
+        "pp_at_roots": ppr_s,
+        "checks": checks,
+        "pole_order_at_zero": k,
+        "denom_factor_no_zero": str(sp.factor(dprime_expr)),
+    }
+
+
 def compute_atom(Z: int, N: int) -> dict:
     """Run Term 6 for atom (Z, N) via the partial-fraction split."""
     A = Z + N
 
-    t0 = time.time()
-    tr_sym = tr_M_atomic(Z, N)
-    t_peel = time.time() - t0
+    if _flint is not None:
+        t0 = time.time()
+        num_f, den_f = _tr_m_atomic_tl_flint(Z, N)
+        t_peel = time.time() - t0
 
-    t0 = time.time()
-    # Lift to u = √q via direct sqrt-replacement (see `lift_q_to_u`),
-    # then `together` to get a single-rational form.  This pair was
-    # previously `subs(q, u**2)` + `powdenest(force=True)` + `cancel`,
-    # whose powdenest scan was the wall (~70 s tritium, ~290 s ⁴He).
-    # The direct replacement runs in <1 s on the same inputs.
-    tr_u = sp.together(lift_q_to_u(tr_sym, q_sym, u_sym))
-    t_subs = time.time() - t0
+        t0 = time.time()
+        tr_u = _fmpq_poly_to_sympy(num_f, u_sym) / _fmpq_poly_to_sympy(den_f, u_sym)
+        t_subs = time.time() - t0
 
-    # u0 = sqrt(q0) exactly: q0 is the pinned 50-digit decimal, read as a
-    # rational, so the split is evaluated at an exact algebraic point.
-    u0_sp = sp.sqrt(sp.Rational(str(Q0)))
+        t0 = time.time()
+        split = _split_polar_flint(num_f, den_f, u_sym, str(Q0))
+        t_split = time.time() - t0
+    else:
+        t0 = time.time()
+        tr_sym = tr_M_atomic(Z, N)
+        t_peel = time.time() - t0
 
-    t0 = time.time()
-    split = split_polar_at_u0(tr_u, u_sym, u0_sp)
-    t_split = time.time() - t0
+        t0 = time.time()
+        tr_u = sp.together(lift_q_to_u(tr_sym, q_sym, u_sym))
+        t_subs = time.time() - t0
+
+        u0_sp = sp.sqrt(sp.Rational(str(Q0)))
+
+        t0 = time.time()
+        split = split_polar_at_u0(tr_u, u_sym, u0_sp)
+        t_split = time.time() - t0
 
     pp_roots = split["pp_at_roots"]
 

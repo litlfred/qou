@@ -14,8 +14,9 @@ rational associator.
   level `2` is the truncation of level `3`.
 * `N = 5`: `Φ = Φ₅ = 1 + [X, Y]/24 + (degree-`4` Lie terms)` (`assocU4_five`, `GL_five`).
 
-`kzAssociatorExists_le_five` packages the four levels. The levels `N ≥ 6` are not proved here;
-they remain the named hypothesis `KZAssociatorExists`.
+`kzAssociatorExists_le_five` packages the four levels. The levels `N ≥ 6` are not proved here.
+They are proved in every degree from Drinfeld's theorem (`kzAssociatorExists_of_algebra`,
+`AllLevelsTower.lean`).
 
 No `axiom`, no `sorry`, no analysis.
 -/

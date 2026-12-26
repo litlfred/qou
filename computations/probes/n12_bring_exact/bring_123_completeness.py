@@ -184,5 +184,6 @@ res['pass'] = (r_all['distinct'] == 174 and r_33['distinct'] == 150 and r_all2['
                and res['C2_all_empty'] and len(pairs) == 24 and ok and nonexcl and neig == 24 and n33 == 150)
 res['conclusion'] = ('the {1,2,3} canonical divisors of Bring are exactly the 24 C5-eigendifferentials; '
                      'there are 75 canonical divisors of profile {3,3}') if res['pass'] else 'see fields'
+res.update({"q0Anchor": "independent", "q0AnchorReason": 'algebraic geometry of the Bring curve (canonical divisors, msolve); no q_0 is read'})
 json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bring-123-completeness.witness.json'), 'w'), indent=1, default=str)
 print(json.dumps(res, indent=1, default=str))

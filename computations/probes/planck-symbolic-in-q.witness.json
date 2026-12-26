@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T00:27:38.395847+00:00",
-  "commitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
+  "computedAt": "2026-12-25T13:00:03.817492+00:00",
+  "commitSha": "0571ddcc4f82b8ebc88da4a1ed348123af99fb85",
   "assertions": [
     {
       "name": "G_in_planck_units_is_identically_one",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 1,
   "computation": "planck-symbolic-in-q",
   "scriptFile": "planck_symbolic_in_q_probe.py",
-  "scriptHash": "9824a1bc0b82",
-  "scriptCommitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
+  "scriptHash": "74e0304bea38",
+  "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

@@ -1,0 +1,205 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:01:53.690674+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+  "assertions": [
+    {
+      "name": "sympy_all_eight_stage_t2_wave18_substrate_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateRareKaonAndRecombinationBridge (8 exact SymPy Stage-T2 checks)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_agreement_below_1e_minus_84",
+      "computed": "3.6910018603219129107e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent flint.arb vs mpmath (workdps=110) cross-check across all 3 Wave-18 pillars"
+    },
+    {
+      "name": "certified_flint_arb_rel_ball_radius_below_1e_minus_95",
+      "computed": "1.0017059046967862666e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Rigorous relative interval ball radius across all tracked 110-dps flint.arb quantities"
+    },
+    {
+      "name": "all_eight_wave18_substrate_identity_residuals_below_1e_minus_84",
+      "computed": "9.3173077294663825276e-87",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "QOUSubstrateRareKaonAndRecombinationBridge exact cleared identities across all 3 pillars"
+    },
+    {
+      "name": "kaon_isospin_unitarity_bound_and_kappa_bracket_4_to_5_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateRareKaonAndRecombinationBridge.grossman_nir_isospin_unitarity_bound & kappa_bracket"
+    },
+    {
+      "name": "qou_inami_lim_top_loop_functions_positive_and_ordered",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact QOU top-to-W squared ratio x_t = (m_t / M_W)^2 and box/penguin loop hierarchy 0 < Y_0 < X_0"
+    },
+    {
+      "name": "delta_i_half_rate_dominance_exceeds_400_and_chiral_fK_over_fpi_gt_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateRareKaonAndRecombinationBridge.delta_i_half_rate_dominance & QOU chiral f_K/f_pi"
+    },
+    {
+      "name": "two_photon_absorptive_unitarity_floor_positive_and_muon_over_e_gt_2000",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateRareKaonAndRecombinationBridge.martin_de_rafael_two_photon_floor_pos"
+    },
+    {
+      "name": "two_photon_dispersive_excess_strictly_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateRareKaonAndRecombinationBridge.martin_de_rafael_strict_dispersive_excess"
+    },
+    {
+      "name": "recombination_three_level_c_factor_strictly_in_unit_interval_and_monotone",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateRareKaonAndRecombinationBridge.peebles_c_factor_unit_interval & monotonicity"
+    },
+    {
+      "name": "qou_hydrogen_ionization_energy_in_13p5_to_13p7_eV",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU Form-C alpha(0) & proton-pinned m_p/m_e reduced-mass Rydberg binding energy"
+    },
+    {
+      "name": "spherical_tophat_virial_overdensity_bracketed_162_to_180",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateRareKaonAndRecombinationBridge.spherical_tophat_virial_overdensity_bracket"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "qou-substrate-rare-kaon-and-recombination-bridge",
+  "scriptFile": "qou_substrate_rare_kaon_and_recombination_bridge_probe.py",
+  "scriptHash": "fd7a424c7eb6",
+  "scriptCommitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_rare_kaon_and_recombination_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_rare_kaon_and_recombination_bridge_probe.py"
+  },
+  "description": "Strangler Drain F29 Wave 18: First-principles QOU discrete-substrate derivation of rare-kaon isospin unitarity (BR_KL <= kappa_iso BR_Kp, X_0(x_t), Y_0(x_t), Delta I = 1/2), two-photon absorptive unitarity floor (K_L -> l+ l-), and 3-level recombination C-factor & spherical top-hat virial collapse at 110/85-dps flint.arb + mpmath",
+  "data": {
+    "policy": {
+      "f_gap_drained": "F29 Wave 18 (rare-kaon isospin unitarity, two-photon absorptive floor & 3-level recombination / top-hat virial closure)",
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "work_dps": 110,
+      "output_dps": 85,
+      "uses_external_continuum_axioms": false,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateRareKaonAndRecombinationBridge.lean",
+      "max_arb_rel_radius": "1.00170590470e-116",
+      "flint_vs_mpmath_max_rel_err": "3.69100186032e-100"
+    },
+    "symbolic_verification": {
+      "peebles_one_minus_c_cleared": 0,
+      "peebles_lamAlpha_monotonicity_cleared": 0,
+      "peebles_betaB_antimonotonicity_cleared": 0,
+      "kaon_isospin_unitarity_deficit_cleared": 0,
+      "two_photon_absorptive_dispersive_excess": 0,
+      "delta_i_half_rate_dominance_factor": 0,
+      "spherical_tophat_virial_volume_compression": 0,
+      "spherical_tophat_pi_free_1000dc3_eq_27Dvir": 0
+    },
+    "pillar1_rare_kaon_isospin_unitarity_85dps": {
+      "M_W_plancherel_GeV": "80.35516179928516799172637338248439776660695882591349149941596628744949040273735002324",
+      "m_t_msbar_GeV": "163.4125378739320745536184921851378327726412798859666863612147546022009519612575769394",
+      "x_t_mt_over_MW_sq": "4.135644406133517548487258464907580242632664945842700956694448477631245936205508464541",
+      "X0_xt": "1.489769565566075906295368199183955552916664333382107148927467621551671930030834715828",
+      "Y0_xt": "0.9484316575880154306601419123601230943442720617092869229832480950746380158039963008085",
+      "kappa_isospin_unitarity": "4.325755150624888390282000069413731238176156150647961669660053037519672879066350414088",
+      "fK_over_fpi_qou": "1.166341521072404543491936457350316434431771196448160817917342338443911481735607080192",
+      "delta_EM_K_over_pi_qou": "-0.01023451802892052837049979754533316261456815900602046986853040980441727529316183607789",
+      "m_K_qou_MeV": "493.6770254092321900000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "pillar2_two_photon_absorptive_floor_85dps": {
+      "alpha_inv_formC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "beta_mu": "0.9053517147762810773496719565824993323633160346487897334311901937849263772881617997919",
+      "L_mu": "3.002254137230806654496309513182411640832673758662045588172071504743654843486674837655",
+      "R_unit_mu": "1.195105244671041850721213212323766400428796655004343649516568678891616581381774490729e-5",
+      "beta_e": "0.9999978909322735669545324021635104916555552173387031974742310449797517740240068122656",
+      "L_e": "13.76241066995375181533127889073358022679794617138052828677245125436559129710927003438",
+      "R_unit_e": "5.318028706666988540230921278270070533454413761509600551779357300971006518378736238414e-9",
+      "helicity_ratio_mu_over_e": "2247.271142355415937175540767266415738966054304416120456670737981177146382980086936985"
+    },
+    "pillar3_recombination_and_tophat_virial_85dps": {
+      "a0_Bohr_m": "5.291772105317017284977277734074948180975935432836753334987744443326405713323289743482e-11",
+      "sigma_T_m2": "6.652458705364313991363790659560659658590011073084384572965031897218076604612032239265e-29",
+      "E_I_H_eV": "13.59828726490932817862689036582145104215614810625411074841144948234216005451377638206",
+      "C_3level_base": "0.4475290737824921963481671777022734178613850446120272920637551448855004005414215076932",
+      "C_3level_hi_lamAlpha": "0.4832174879202087801348802356528255083847962584946125423115681765329061264566807059249",
+      "C_3level_hi_betaB": "0.2882688920125976406113770217611786267148271383071475596519634881941602462589633636412",
+      "Delta_ta_9pi2_over_16": "5.551652475612764223094401187430335013613955916572944727357509024123775212610802949188",
+      "Delta_vir_18pi2": "177.6528792196084551390208379977707204356465893303342312754402887719608068035456943740",
+      "delta_c_linear_collapse": "1.686470199841145450157679146655379605036548423191285671119557690538565880983865087169",
+      "delta_ta_linear_turnaround": "1.062409652400136266970838139201518838356809431812769586331613094161896343372066206069",
+      "max_identity_residual": "9.31730772947e-87"
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Published PDG 2024, NA62 2024, KOTO, BNL E871, Planck 2018 & CODATA 2022 benchmarks recorded strictly for zero-fit comparison; NEVER asserted.",
+      "NA62_2024_BR_Kp_pinunu": "13.0 (+3.3 / -3.0) x 10^-11 (NA62 2024)",
+      "KOTO_2024_BR_KL_pi0nunu_90CL": "< 2.2 x 10^-9 (KOTO)",
+      "PDG2024_BR_KL_mumu": "6.84(11) x 10^-9 (PDG 2024; absorptive floor 6.54 x 10^-9)",
+      "BNL_E871_BR_KL_ee": "9 (+6 / -4) x 10^-12 (BNL E871)",
+      "Planck2018_z_star": "1089.92 +/- 0.25 (Planck 2018)",
+      "CODATA2022_Rydberg_H_eV": "13.598434599702 eV (CODATA 2022 / NIST)"
+    }
+  },
+  "caveats": [
+    "Measured inputs: uses PDG m_K0 (row F30 External input, kinematic) in R_mu; the witness numbers are not pure-QOU predictions."
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357"
+}

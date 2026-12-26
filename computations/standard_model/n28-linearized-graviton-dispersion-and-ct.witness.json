@@ -1,0 +1,219 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T15:27:36.591634+00:00",
+  "commitSha": "744f7e39419f785322001d4eb4183ee9283c9e59",
+  "assertions": [
+    {
+      "name": "sympy_18_exact_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy 3x3 symmetric tensor + Lichnerowicz + A4* Taylor verification (18/18 zero defect)"
+    },
+    {
+      "name": "lichnerowicz_strict_connection_order_kBM_lt_kHS_lt_kPal_lt_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 3: 0 < k_BM(H_0) < k_HS(H_0) < k_Pal(H_0) < 1 (permanent Palatini non-tachyonic stability)"
+    },
+    {
+      "name": "bare_pivotal_kv_falsified_by_gw170817_over_2e12x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 4: bare macroscopic K_V isotropic & double-pivotal birefringence exceed GW170817 3e-15 by >2.2e12x to 1.4e13x"
+    },
+    {
+      "name": "a4star_nuclear_n47_uv_dispersion_and_heff_clear_gw170817_by_28_decades",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 5: pure-QOU N47 spacing a_nuc = hbar*c/(2 m_pi) clears GW170817 by >28 decades (A4*) and >30 decades (H_eff)"
+    },
+    {
+      "name": "a4star_planck_and_ir_lichnerowicz_clear_gw170817_by_26_to_67_decades",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 3 & 5: Planck UV dispersion (>67 decades), Planck H_eff (>69 decades), and Hubble-scale Palatini IR shift (>26 decades) all clear GW170817"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e_100",
+      "computed": "9.08854631930e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent 115-dps python-flint arb vs 115-dps mpmath cross-check across all 19 observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 155,
+  "computation": "n28-linearized-graviton-dispersion-and-ct",
+  "scriptFile": "n28_linearized_graviton_dispersion_and_ct_probe.py",
+  "scriptHash": "658273bf8b73",
+  "scriptCommitSha": "744f7e39419f785322001d4eb4183ee9283c9e59",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n28_linearized_graviton_dispersion_and_ct_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n28_linearized_graviton_dispersion_and_ct_probe.py"
+  },
+  "description": "115/85-dps dual FLINT/mpmath + exact SymPy certification of Active Root N28 inhomogeneous linearized graviton dispersion, TT polarization modes, Woronowicz pivotal K_V anisotropy & double-pivotal birefringence GW170817 falsification (>2.4e12x), Palatini/HS/BM Lichnerowicz dispersion hierarchy, and N64 A4* lattice UV scale-suppression closure across GW170817/LISA/PTA.",
+  "parameters": {
+    "flint_dps": "115",
+    "mpmath_dps": "115",
+    "output_dps": "85",
+    "q0_anchor": "proton",
+    "fitted_parameters": "0",
+    "selected": "none",
+    "fake_retirements": "0",
+    "lean_module": "QOU.StandardModel.N28LinearizedGravitonDispersionAndCtBridge"
+  },
+  "data": {
+    "sympy_exact_stage_t2_defects": {
+      "tt_gauge_frobenius_2pol_defect": "0",
+      "pivotal_trace_hplus_axis2_defect": "0",
+      "pivotal_trace_hcross_axis2_defect": "0",
+      "pivotal_breathing_mixing_identity_defect": "0",
+      "single_pivotal_degeneracy_axis1_defect": "0",
+      "single_pivotal_degeneracy_axis2_defect": "0",
+      "single_pivotal_degeneracy_axis3_defect": "0",
+      "double_pivotal_biref_ratio_axis1_defect": "0",
+      "double_pivotal_biref_ratio_axis3_defect": "0",
+      "double_pivotal_biref_ratio_axis2_defect": "0",
+      "double_pivotal_gap_axis2_defect": "0",
+      "directional_pivotal_mean_and_spread_defect": "0",
+      "lichnerowicz_1_minus_kPal_defect": "0",
+      "lichnerowicz_1_minus_kBM_defect": "0",
+      "lichnerowicz_kPal_minus_kHS_defect": "0",
+      "lichnerowicz_kHS_minus_kBM_defect": "0",
+      "lichnerowicz_kpiv_pal_boost_defect": "0",
+      "a4star_discrete_laplacian_o_a2_defect": "0"
+    },
+    "q0_and_woronowicz_deformation": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "qi0": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "h0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "H0_eq_h0_sq": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "Q_gap0": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755"
+    },
+    "arm1_woronowicz_isotropic_lichnerowicz_dispersion": {
+      "leading_O_k2_cT_plus_sq": "1",
+      "leading_O_k2_cT_cross_sq": "1",
+      "leading_O_k2_birefringence": "0",
+      "k_Pal_H0": "0.9994210976253157578194257391127328341360285328793985146784959956760478064508524542296",
+      "k_HS_H0": "0.9990448836678558510248317126965200488043107506721899356932610809183227981922416462027",
+      "k_BM_H0": "0.9301528766504374851566032899272202191323247104247015100473441201313419702013075940460",
+      "K_piv_Pal_H0": "1.013981399926853780397664531656250641575354776125868177107742502865804213727042042143",
+      "K_piv_HS_H0": "1.013599705007501344255373006562248886604261250656471175459121757034542845830103819578",
+      "K_piv_BM_H0": "0.9437040285151072266029877848699589999247253180071063204470334744713714793163086715997",
+      "tachyonic_H_threshold_Pal": "infinity_never_flips",
+      "tachyonic_H_threshold_HS": "1.414213562373095048801688724209698078569671875376948073176679737990732478462107038850",
+      "tachyonic_H_threshold_BM": "0.4142135623730950488016887242096980785696718753769480731766797379907324784621070388504",
+      "ir_gw170817_dcT2_Pal_at_RH": "2.416010175828396577924131704039567090620193510445579871258654857933849775235661492933e-41",
+      "ir_gw170817_dcT2_HS_at_RH": "2.415100712588455481673563753861663103610132693894879517136773859210252829602884238530e-41",
+      "ir_gw170817_dcT2_BM_at_RH": "2.248560512083578741671185044439896910954669270975777306298221264990799720854642118606e-41",
+      "ir_gw170817_dcT_Pal_at_RH": "1.208005087914198288962065852019783545310089458841327802679642321459374492896083786308e-41",
+      "ir_gw170817_Pal_safety_margin": "248343324876217973511738269.9070330778354392852965313269568433876339248712694230901420"
+    },
+    "arm2_bare_macroscopic_pivotal_kv_gw170817_falsification": {
+      "verdict": "FALSIFIED_BY_GW170817_OVER_12_DECADES_IF_UNSCREENED",
+      "cT_piv_avg_sq_eq_1_plus_H_over_3": "1.014568736177507329800673111892462769922737986904502036345316932285096760122979300788",
+      "cT_piv_avg_minus_1": "0.007258028599180404567426269584856637499359196376452434449621322331107406464843223986963",
+      "gw170817_exclusion_factor_piv_avg": "2419342866393.468189142089861618879166453065458817478149873774110369135488281074662321",
+      "principal_axis_speed_spread_q_minus_qi": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "gw170817_exclusion_factor_axis_spread": "69686766265213.10514361540437655831461991916508767485179389868481965863297274996745558",
+      "double_pivotal_biref_ratio_sq_axes13": "1.021853104266260994701009667838694154884106980356753054517975398427645140184468951182",
+      "double_pivotal_biref_dcT_axes13": "0.01086750084581361750457354316095883904792670761116249769129576118460237111565823727553",
+      "gw170817_exclusion_factor_biref_axes13": "3622500281937.872501524514386986279682642235870387499230431920394867457038552745758511",
+      "double_pivotal_biref_ratio_sq_axis2": "1.088367533397188127779206958658256570732117170754822282378640512792257762545634158525",
+      "double_pivotal_biref_dcT_axis2": "0.04324854823631943924994568086896958878048132970535483942870047076570173066735318947851",
+      "gw170817_exclusion_factor_biref_axis2": "14416182745439.81308331522695632319626016044323511827980956682358856724355578439649284",
+      "k_traceless_scalar_breathing_amplitude_axis2": "0.2057040772523131312478164334116822878807267352316875010707586898180981343250891866049",
+      "gw170817_upper_bound_Heff_isotropic": "1.800000000000002700000000000000000000000000000000000000000000000000000000000000000000e-14",
+      "gw170817_upper_bound_Heff_birefringence": "1.200000000000001800000000000000000000000000000000000000000000000000000000000000000000e-14",
+      "required_macroscopic_suppression_Heff_over_H0": "2.745605350569533659883813612198415964326097305976876463358039259262997603908204272312e-13"
+    },
+    "arm3_n64_a4star_uv_dispersion_and_scale_suppression": {
+      "a4star_uv_coeff_min_7_over_180": "0.03888888888888888888888888888888888888888888888888888888888888888888888888888888888889",
+      "a4star_uv_coeff_root_wall_1_over_12": "0.08333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "a4star_uv_coeff_max_13_over_120": "0.1083333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "a4star_uv_directional_spread_5_over_72": "0.06944444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+      "pure_qou_n47_nuclear_spacing_a_nuc_m": "7.069084655395118757898848729247307929153782512328794788857551474291526773667481663253e-16",
+      "gw170817_wavelength_m": "2997924.580000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "lisa_wavelength_m": "299792458000.0000000000000000000000000000000000000000000000000000000000000000000000000",
+      "pta_wavelength_m": "29979245800000000.00000000000000000000000000000000000000000000000000000000000000000000",
+      "nuclear_n47_a_over_lam_sq_gw170817": "5.560130171976011136572873842000484305009116252199168353685629071524973113440385208365e-44",
+      "nuclear_n47_a_over_lam_sq_lisa": "5.560130171976011136572873842000484305009116252199168353685629071524973113440385208365e-54",
+      "nuclear_n47_a_over_lam_sq_pta": "5.560130171976011136572873842000484305009116252199168353685629071524973113440385208365e-64",
+      "nuclear_n47_a4star_max_abs_dcT_gw170817": "1.188986179679223725207468774982587312580631997786870928352030410201302813932962243061e-43",
+      "nuclear_n47_a4star_safety_margin_gw170817": "25231580074457797535892326292.08936709594444346538357440513500500729979020500454526787",
+      "nuclear_n47_Heff_gw170817": "2.430122087643508942602277800477685372873334327460907812980156523014764295028489699725e-45",
+      "nuclear_n47_Heff_safety_margin_gw170817": "4938023509607464307116234144310.044710464847259093862357226913767320810070073982432935",
+      "planck_boundary_a_over_lam_sq_gw170817": "2.906553738801825221465219433347753880799973189415240779299064365407308440644655018624e-83",
+      "planck_boundary_a_over_lam_sq_lisa": "2.906553738801825221465219433347753880799973189415240779299064365407308440644655018624e-93",
+      "planck_boundary_a_over_lam_sq_pta": "2.906553738801825221465219433347753880799973189415240779299064365407308440644655018624e-103",
+      "planck_boundary_a4star_max_abs_dcT_gw170817": "6.215416040704265265059255386916677111165275246740765111152453368928225981133987070503e-83",
+      "planck_boundary_a4star_safety_margin_gw170817": "48267082691701386125471968460415587292584456530191442607937935551741.64665327978021278",
+      "planck_boundary_Heff_gw170817": "1.270344438190540231996301922683022111119761347140925365025112499953480798403167146382e-84",
+      "planck_boundary_Heff_safety_margin_gw170817": "9446256967199100694589100056407201800621666813521482405570793449156066.473414855383963"
+    },
+    "precision_and_honesty_audit": {
+      "max_flint_vs_mpmath_rel_diff": "9.08854631930014e-114",
+      "max_flint_arb_rel_radius": "5.58751664136940e-114",
+      "mpmath_k_Pal_crosscheck": "0.9994210976253157578194257391127328341360285328793985146784959956760478064508524542296",
+      "mpmath_dcT_piv_avg_crosscheck": "0.007258028599180404567426269584856637499359196376452434449621322331107406464843223986963",
+      "mpmath_dcT_a4s_nuc_gw_crosscheck": "1.188986179679223725207468774982587312580631997786870928352030410201302813932962243061e-43",
+      "mpmath_dcT_a4s_pl_gw_crosscheck": "6.215416040704265265059255386916677111165275246740765111152453368928225981133987070503e-83",
+      "n28_status": "HONESTLY_OPEN_CONTINUUM_SOLDERING_PREMISE_ISOLATED",
+      "f26_status": "HONESTLY_OPEN_PLANCK_LENGTH_COMPARISON_BOUNDARY_ONLY",
+      "runtime_seconds": "4.455"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "gw170817_cT_minus_1_lower": "-3e-15",
+      "gw170817_cT_minus_1_upper": "7e-16",
+      "gw170817_abs_cT_minus_1_conservative_bound": "3e-15",
+      "gw170817_reference_freq_Hz": "100",
+      "lisa_reference_freq_Hz": "1e-3",
+      "pta_reference_freq_Hz": "1e-8",
+      "codata2022_planck_length_m": "1.616255e-35",
+      "codata2022_planck_length_unc_m": "0.000018e-35",
+      "planck2018_hubble_radius_m": "1.3724e26",
+      "citations": [
+        "LIGO Scientific, Virgo, Fermi-GBM, and INTEGRAL Collaborations (Abbott et al., Astrophys. J. Lett. 848 (2017) L13): -3e-15 <= (v_g - c)/c <= +7e-16 from GW170817 / GRB 170817A.",
+        "LIGO Scientific, Virgo, and KAGRA Collaborations (Abbott et al., Phys. Rev. D 103 (2021) 122002; arXiv:2112.06861): GWTC-2 / GWTC-3 graviton dispersion and pure-tensor polarization tests.",
+        "Amaro-Seoane et al. (2017), Laser Interferometer Space Antenna (arXiv:1702.00786): millihertz gravitational-wave band (f ~ 1e-3 Hz).",
+        "NANOGrav Collaboration (Agazie et al., Astrophys. J. Lett. 951 (2023) L8): nanohertz pulsar-timing array band (f ~ 1e-8 Hz).",
+        "CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97 (2025) 025002): Planck length ell_Pl = 1.616255(18)e-35 m (cited strictly for scale comparison; F26 gravitational coupling remains open).",
+        "Planck 2018 (Aghanim et al., Astron. Astrophys. 641 (2020) A6): Hubble length c/H_0 = 1.3724e26 m (H_0 = 67.4 km/s/Mpc)."
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

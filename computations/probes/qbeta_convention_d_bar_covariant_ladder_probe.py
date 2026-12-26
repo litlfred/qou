@@ -66,9 +66,11 @@ from qbeta_utils import (  # noqa: E402
     chi_block_111,
 )
 
+from _precision import set_compute_dps  # noqa: E402
+
 DPS_REPORT = 85
 DPS_WORK = 105
-mp.mp.dps = DPS_WORK
+set_compute_dps(max(DPS_WORK, mp.mp.dps))
 
 
 def _nstr(val: mp.mpf, digits: int = DPS_REPORT) -> str:

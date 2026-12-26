@@ -1090,9 +1090,13 @@
    "block_id": "cor-sec-032-02",
    "block_iri": "library/arxiv-math-9804005v3/blocks/cor-sec-032-02",
    "claim_id": "arxiv-math-9804005v3#corollary:3.6",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/DGBimodule/Central.lean:same_of_rigid"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Over a commutative ring, for homogeneous central elements of a graded algebra; an algebra without a grading is the case of the trivial group.",
+   "lean_updated": "2026-12-24 qou-t04l (session_01Qmmkt4rWNKiWgFepCMM6CW)"
   },
   {
    "kind": "corollary",
@@ -1827,13 +1831,13 @@
    "block_id": "thm-sec-053-01",
    "block_iri": "library/arxiv-math-9804005v3/blocks/thm-sec-053-01",
    "claim_id": "arxiv-math-9804005v3#theorem:6.2",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Core/YekutieliZhangReesDualizing.lean:YekutieliZhangThm62"
+    "folio/quantum-observable-universe/lean/MathlibExt/DGBimodule/YekutieliZhang.lean:specialize_of_balanced"
    ],
-   "needs_lean_proof": true,
-   "lean_note": "Named hypothesis; no Lean proof.",
-   "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
+   "needs_lean_proof": false,
+   "lean_note": "Proved with its three items. Also proved over a commutative ring, with length in place of dimension: for every rigid and for every balanced dualizing complex over the Rees algebra. The complex is the internal degree zero part of X with t inverted, shifted by -1, as in the proof of the source.",
+   "lean_updated": "2026-12-24 qou-t04l (session_01Qmmkt4rWNKiWgFepCMM6CW)"
   },
   {
    "kind": "lemma",

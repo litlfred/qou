@@ -2,12 +2,13 @@
 """85-dps proton-pinned zero-fit probe (`qou-w7a3`):
 Dimension-5 Weinberg-Operator 1-Loop RG Running M_R -> M_Z (Babu-Leung-Pantaleone 1993 /
 Antusch-Drees-Kersten-Lindner-Ratz 2001), Two-Way Seesaw Higgs-Leg Cancellation,
-Weinberg-Gasser-Leutwyler-Dashen / Kaplan-Manohar Chiral Quark-Mass Ellipse m_u / m_d,
+Weinberg-Dashen / Kaplan-Manohar Chiral Quark-Mass Ellipse m_u / m_d (NPB 250, 465 (1985)),
 and CKM Unitarity-Triangle Angle alpha + Exact Strong-CP theta_tree = 0 Response.
 
-Companion Stage-T2 Lean 4 module ([CommRing R] / [LinearOrder R] [IsStrictOrderedRing R],
+Companion Stage-T2 Lean 4 modules ([CommRing R] / [LinearOrder R] [IsStrictOrderedRing R],
 0 sorry, 0 custom axioms, 0 [Field], 0 field_simp, 0 R/C, 0 Matrix, 0 ModuleCat, 0 classical):
   - folio/quantum-observable-universe/lean/QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean
+  - folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateFlavorChiralContinuumBridge.lean
 
 Strict precision and anti-fit invariants (NO FITTING, EXCEPT CAL-1/2/3):
   - Working precision: WORK_DPS = 95 (>= 85 dps) via set_compute_dps(WORK_DPS), serialized at OUT_DPS = 85.
@@ -1789,6 +1790,19 @@ def main() -> int:
             ],
         },
     )
+    wb.add_data(
+        "substrate_continuum_provenance",
+        {
+            "wave": "Strangler F29 Wave 13",
+            "lean_module": "QOU.StandardModel.QOUSubstrateFlavorChiralContinuumBridge",
+            "bridge_witness": "computations/standard_model/qou-substrate-flavor-chiral-continuum-bridge.witness.json",
+            "laws_certified": [
+                "weinberg_dim5_two_gen_vev_cancellation",
+                "weinberg_dim5_seesaw_m_nu_pos",
+                "kaplan_manohar_cleared_ratio_identity",
+            ],
+        },
+    )
 
     max_su2_def = max(r["su2_elim_num_defect"] for r in res["rg_intervals"])
     max_hl_def = max(
@@ -1868,6 +1882,39 @@ def main() -> int:
         expected=1,
         tolerance=0,
         source="WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_vub_cleared_interference_and_bring_z5",
+    )
+
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "m_u_over_m_d_MSbar_2GeV": {
+                    "value": "0.474",
+                    "uncertainty": "0.056",
+                    "citation": "PDG 2024 & FLAG 2024",
+                },
+                "CKM_V_ub": {
+                    "value": "0.00382",
+                    "uncertainty": "0.00020",
+                    "citation": "PDG 2024 / HFLAV 2024",
+                },
+                "CKM_unitarity_triangle_alpha_deg": {
+                    "value": "84.1",
+                    "uncertainty": "4.5",
+                    "unit": "deg",
+                    "citation": "PDG 2024 / HFLAV 2024",
+                },
+                "NuFIT60_dm31_sq_eV2": {
+                    "value": "2.513e-3",
+                    "uncertainty": "0.021e-3",
+                    "unit": "eV^2",
+                    "citation": "NuFIT 6.0 / PDG 2024",
+                },
+            },
+        },
     )
 
     saved = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})

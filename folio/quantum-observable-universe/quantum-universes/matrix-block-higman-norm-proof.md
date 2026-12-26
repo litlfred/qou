@@ -1,0 +1,5 @@
+*Part 1.* Matrix units multiply by $E_{ij}E_{kl} = \delta_{jk}E_{il}$, so $E_{ij}\,M\,E_{ji} = M_{jj}\,E_{ii}$: the left unit picks out row $j$ and moves it to row $i$, the right unit picks out column $j$ and moves it to column $i$, and only the entry $M_{jj}$ survives. Summing over $j$ gives $\mathrm{tr}(M)\,E_{ii}$, and summing over $i$ gives $\mathrm{tr}(M) \sum_i E_{ii} = \mathrm{tr}(M)\,\mathbf{1}$.
+
+*Part 2.* Symmetry of $\tau_u$ is symmetry of the trace. For the first identity, $\tau_u(M\,u^{-1}E_{qp}) = u\,u^{-1}\,\mathrm{tr}(M E_{qp}) = M_{pq}$, since $\mathrm{tr}(M E_{qp})$ is the $(p, q)$ entry of $M$; so the sum is $\sum_{p,q} M_{pq}E_{pq} = M$. For the second, $\tau_u(E_{pq} M) = u\,M_{qp}$, and $\sum_{p,q} u\,M_{qp}\,u^{-1}E_{qp} = M$.
+
+*Part 3.* The scalar $c$ commutes with everything, so $N_c(M) = c \sum_{i,j} E_{ij} M E_{ji} = c\,\mathrm{tr}(M)\,\mathbf{1}$ by part 1. At $M = \mathbf{1}$, $\mathrm{tr}(\mathbf{1}) = n$. The two vanishing statements are the cases where one factor of $c\,n$ is zero.

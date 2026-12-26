@@ -2290,5 +2290,7 @@
         "context": "zC = mp.sqrt(q) / (q + 1)"
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "scans source files for numeric literals; the q0 digits in the findings are quoted literals, not inputs"
 }

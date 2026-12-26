@@ -16,7 +16,7 @@ Every entry carries a **methodology tag** recording its derivation method.
 
 The principled pipeline computes $\mathrm{Vol}_{\mathrm{hyp}}$ from the $\sigma$-braid word at $\geq 50$ decimal digits via SnapPy's `Link(braid_closure=...).exterior.high_precision` and `mpmath.workdps(50)`. The Wenzl bridge supplies symbolic-in-$q$ Markov-trace coefficients $y_\lambda$.
 
-For atoms $A \geq 5$, the combinatorics of $\mathcal{H}_{3A}$ explode and SnapPea limits fail. This is sidestepped by computing the exact symbolic trace restricted to active block-partitions. The model quantity is the trace $\mathrm{tr}_M \in \mathbb{Q}(q)$ itself, a ring element. Its comparison reading $B_{sym} = -\alpha \ln |\varphi(\mathrm{tr}_M)|$, with $\varphi$ evaluation at the aether parameter, is shown alongside the rigorous Q-CLT finite-sum approximation $B_{qCLT} = -\alpha \sum \ln |\hat{V}_i|$.
+For atoms $A \geq 5$, the combinatorics of $\mathcal{H}_{3A}$ explode and SnapPea limits fail. This is sidestepped by computing the exact symbolic trace restricted to active block-partitions. The model quantity is the trace $\mathrm{tr}_M \in \mathbb{Q}(q)$ itself, a ring element. Its comparison reading $B_{sym} = -\alpha \ln |\varphi(\mathrm{tr}_M)|$, with $\varphi$ evaluation at the aether deformation parameter, is shown alongside the rigorous Q-CLT finite-sum approximation $B_{qCLT} = -\alpha \sum \ln |\hat{V}_i|$.
 
 **Notation legend (auto-included)**
 
@@ -46,7 +46,7 @@ The following closures appear in the atlas, providing the braid word and its clo
 
 **$\widehat{\sigma_1^3}$ in $B_2$ — the trefoil $3_1 = T_{2, 3}$**
 
-Word: $\sigma_1^3$. Closure: the **trefoil knot** ($T_{2, 3}$, left-handed, or simplest nontrivial prime knot). Used for: the two-strand torus-knot reading of the electron ($e^-$; the three-strand electron braid is $\sigma_0\sigma_1\sigma_0$, below), and as the nucleon binding factor in $H_3$. Hyperbolic volume: $0$ (torus knot).
+Word: $\sigma_1^3$. Closure: the **trefoil knot** ($T_{2, 3}$, right-handed since $\sigma_1$ is a positive crossing; the simplest nontrivial prime knot). Used for: the two-strand torus-knot reading of the electron ($e^-$; the three-strand electron braid is $\sigma_0\sigma_1\sigma_0$, below), and as the nucleon binding factor in $H_3$. Hyperbolic volume: $0$ (torus knot).
 
 **$\widehat{(\sigma_1 \sigma_2^{-1})^3}$ in $B_3$ — Borromean rings $\mathcal{B}_3$**
 
@@ -110,21 +110,21 @@ This inventory lists hyperbolic-knot identifications and their methodology tags.
 | Row | Content |
 |--:|---|
 | Braid (NF) | $T_w = \sigma_0\sigma_1\sigma_0 \in H_3(q_0)$ ($\sigma_1\sigma_2\sigma_1$ in the $1$-based labels of the gallery above). Closure $\widehat{T_w} = L_H$, the Hopf link. Backup reading: $\sigma_1^3 \in H_2(q_0)$, closure the trefoil $3_1$. |
-| Prediction | $m_e = 0.51099895$ MeV (calibration anchor; CODATA exact). |
+| Prediction | $m_e =$ {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev }} MeV (calibration anchor; CODATA 2022). |
 
 **Proton $\mathfrak{p}$**
 
 | Row | Content |
 |--:|---|
 | Braid (NF) | $T_w = (\sigma_1 \sigma_2^{-1})^3$ with flavor coloring $\mathrm{uud}$. $\widehat{T_w} = \mathcal{B}_3(\mathrm{uud})$. |
-| Prediction | Ratio $m_\mathfrak{p}/m_e$; rendered against the $m_e$ scale, $m_\mathfrak{p} = 938.27208816$ MeV (CODATA exact), model derives via $\mathrm{Vol}(\mathcal{B}_3) = 8 G$ at $q_0$. The MeV figure is a rendering of the ratio, not an absolute-mass claim. |
+| Prediction | Ratio $m_\mathfrak{p}/m_e$; rendered against the $m_e$ scale, $m_\mathfrak{p} =$ {{ folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev }} MeV (CODATA 2022), model derives via $\mathrm{Vol}(\mathcal{B}_3) = 8 G$ at $q_0$. The MeV figure is a rendering of the ratio, not an absolute-mass claim. |
 
 **Neutron $\mathfrak{n}$**
 
 | Row | Content |
 |--:|---|
 | Braid (NF) | $T_w = (\sigma_1 \sigma_2^{-1})^3$ with flavor coloring $\mathrm{udd}$. $\widehat{T_w} = \mathcal{B}_3(\mathrm{udd})$. |
-| Prediction | Ratio $m_\mathfrak{n}/m_e$; rendered against the $m_e$ scale, $m_\mathfrak{n} = 939.56542052$ MeV. The predictive content is the mass splitting $m_\mathfrak{n} - m_\mathfrak{p}$ (derived from flavor-flip cost, open); the absolute MeV figure is a rendering of the ratio, not an absolute-mass claim. |
+| Prediction | Ratio $m_\mathfrak{n}/m_e$; rendered against the $m_e$ scale, $m_\mathfrak{n} =$ {{ folio-assistant-sci.library.codata-2022.neutron-mass-energy-equivalent-in-mev }} MeV (CODATA 2022). The predictive content is the mass splitting $m_\mathfrak{n} - m_\mathfrak{p}$ (derived from flavor-flip cost, open); the absolute MeV figure is a rendering of the ratio, not an absolute-mass claim. |
 
 **$\ell = 2$ — light atoms (recursive: ref to nucleon entries above)**
 

@@ -157,6 +157,21 @@
         "reviewed_sha": "a4abc2610901abc003504ba31747b6e109438438",
         "evidence": "Only change in #15089: 'from that conjecture' became 'from that identification' in the banner, referring to ident:flavor-split-aether-mass. No statement, proof or Lean change; prior pass stands.",
         "notes": "Re-review for PR #15089 head a4abc2610. Reviewer did not author #15089. Checked with git word-diff a4abc2610~1..a4abc2610."
+      },
+      {
+        "field_hash": {
+          "md": "30f27164e7d8",
+          "ts": "466ede51ff88"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "milnor-amalgamated-flow": [
