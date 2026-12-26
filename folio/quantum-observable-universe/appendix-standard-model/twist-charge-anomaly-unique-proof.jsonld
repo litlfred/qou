@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-twist-charge-anomaly-unique",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:twist-charge-anomaly-unique",
+  "kind": "proof",
+  "title": "Proof that under the twist reading anomaly freedom is an untwisted neutrino plus neutral hydrogen",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twist-charge-anomaly-unique"
+  ],
+  "leanRef": "qou:QOU.StandardModel.TwistChargeAnomalyReduction.anomalyFree_doublet_iff",
+  "text": "twist-charge-anomaly-unique-proof.md",
+  "provenance": "authored"
+}

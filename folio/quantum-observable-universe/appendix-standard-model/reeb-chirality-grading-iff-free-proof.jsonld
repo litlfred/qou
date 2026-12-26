@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-reeb-chirality-grading-iff-free"
   ],
-  "leanRef": "qou:QOU.StandardModel.TypeBFoldingChiralityObstruction.no_state_chirality_of_folding_fixed_point",
+  "leanRef": "qou:QOU.StandardModel.Chirality.no_state_chirality_of_folding_fixed_point",
   "text": "reeb-chirality-grading-iff-free-proof.md",
   "provenance": "authored"
 }

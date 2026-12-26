@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-chirality-unit-polarization-line"
   ],
-  "leanRef": "qou:QOU.StandardModel.ChiralityPolarizationHopf.hopf_eigen_line",
+  "leanRef": "qou:QOU.Tetraplectic.hopf_eigen_line",
   "text": "chirality-unit-polarization-line-proof.md",
   "provenance": "authored"
 }

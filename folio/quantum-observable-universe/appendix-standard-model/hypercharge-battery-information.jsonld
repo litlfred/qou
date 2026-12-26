@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-hypercharge-battery-information",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hypercharge-battery-information",
+  "kind": "remark",
+  "title": "What the hypercharge batteries constrain",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "hypercharge"
+  ],
+  "leanRef": "qou:QOU.StandardModel.lh_hypercharge_eq_baryon_sub_lepton",
+  "text": "hypercharge-battery-information.md",
+  "provenance": "authored"
+}

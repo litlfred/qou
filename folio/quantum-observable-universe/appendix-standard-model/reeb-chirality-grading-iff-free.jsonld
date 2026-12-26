@@ -26,7 +26,7 @@
     "chirality",
     "involution"
   ],
-  "leanRef": "qou:QOU.StandardModel.ChiralityGradingConstruction.reeb_odd_grading_iff_free",
+  "leanRef": "qou:QOU.StandardModel.Chirality.reeb_odd_grading_iff_free",
   "text": "reeb-chirality-grading-iff-free.md",
   "provenance": "authored"
 }

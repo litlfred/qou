@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:chirality-needs-gm-orientation",
   title: "Selecting the matter half needs an orientation of the multiplicative group",
-  lean: { ref: "qou:QOU.StandardModel.ChiralityNeedsGmOrientation.sum_odd_eq_sum_even_of_symmetric" },
+  lean: { ref: "qou:QOU.StandardModel.ChiralityOrientation.sum_odd_eq_sum_even_of_symmetric" },
   uses: ["prop:matter-half-from-parity"],
   tags: ["appendix", "standard-model", "chirality", "exterior-algebra", "bar-involution"],
   authorNotes: [

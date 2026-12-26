@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:chirality-unit-polarization-line",
   title: "Choosing the chirality unit is choosing which polarization line is left-handed",
-  lean: { ref: "qou:QOU.StandardModel.ChiralityPolarizationHopf.orth_pair_chirality" },
+  lean: { ref: "qou:QOU.Tetraplectic.orth_pair_chirality" },
   uses: ["def:reeb-bundle", "rem:breit-wheeler-vertex", "rem:archimedean-chirality"],
   tags: ["appendix", "standard-model", "chirality", "polarization", "hopf-fibration", "quaternion"],
   proofs: ["prf:chirality-unit-polarization-line"],

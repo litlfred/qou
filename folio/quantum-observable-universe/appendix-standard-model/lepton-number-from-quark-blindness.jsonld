@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lepton-number-from-quark-blindness",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lepton-number-from-quark-blindness",
+  "kind": "proposition",
+  "title": "Lepton number on the even half is forced by quark blindness; the Z/16 class ties singlets to generations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-matter-half-from-parity",
+    "papers/quantum-observable-universe/blocks/prop-weyl-fermion-count-mod-sixteen",
+    "papers/quantum-observable-universe/blocks/prop-anomaly-free-neutral-forces-hypercharge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lepton-number-from-quark-blindness"
+  ],
+  "cites": [
+    "references/kobayashi-maskawa1973"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "lepton-number",
+    "anomaly",
+    "z16"
+  ],
+  "leanRef": "qou:QOU.StandardModel.AnomalyLeptonNumber.quark_blind_iff",
+  "text": "lepton-number-from-quark-blindness.md",
+  "provenance": "authored"
+}

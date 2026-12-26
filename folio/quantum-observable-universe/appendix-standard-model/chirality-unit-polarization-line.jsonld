@@ -29,7 +29,7 @@
     "hopf-fibration",
     "quaternion"
   ],
-  "leanRef": "qou:QOU.StandardModel.ChiralityPolarizationHopf.orth_pair_chirality",
+  "leanRef": "qou:QOU.Tetraplectic.orth_pair_chirality",
   "text": "chirality-unit-polarization-line.md",
   "provenance": "authored"
 }

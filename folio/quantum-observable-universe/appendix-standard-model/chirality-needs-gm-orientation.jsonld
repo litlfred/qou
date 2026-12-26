@@ -23,7 +23,7 @@
     "exterior-algebra",
     "bar-involution"
   ],
-  "leanRef": "qou:QOU.StandardModel.ChiralityNeedsGmOrientation.sum_odd_eq_sum_even_of_symmetric",
+  "leanRef": "qou:QOU.StandardModel.ChiralityOrientation.sum_odd_eq_sum_even_of_symmetric",
   "text": "chirality-needs-gm-orientation.md",
   "provenance": "authored"
 }
