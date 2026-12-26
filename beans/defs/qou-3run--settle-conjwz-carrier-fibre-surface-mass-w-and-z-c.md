@@ -8,7 +8,7 @@ tags:
     - conjecture
     - filed-2026-12-22
 created_at: 2026-12-22T11:24:28Z
-updated_at: 2026-12-26T16:15:00Z
+updated_at: 2026-12-26T16:45:00Z
 parent: qou-0uga
 ---
 
@@ -16,3 +16,6 @@ Tracking bean for the conjecture block conj:wz-carrier-fibre-surface-mass in the
 
 ## 2026-12-26 claimed
 Claimed by thread "Attack the sin2θ_W(M_Z) conditional" (Claude, PR 19941 context). State: premises reduced to CarrierMirrorWord (W/Z-only word-versus-trace orientation bit; shared N5 bit would give ŝ² = 0.17928), SurfaceWeightedCycle, MassIsInverseAmplitude (round-4/5 files in the project folder sin2-thetaw-2026-12-18/). Owner card on how the row names the bit re-posted 2026-12-26. Next: preregistered test whether spin-statistics (Haar/KMS weight q/[2] on the carrier's own Hecke channel, Sym_q² for bosons, Λ_q² for fermions) fixes the bit.
+
+## 2026-12-26 round 6 result
+Proved (Lean, CommRing, 0 sorry; project folder sin2-thetaw-2026-12-18/lean/round6/MirrorBitIsChannelTwist.lean): the W/Z reading trace τₕ (τ(g)=h) equals τ₀(x·g²), τ₀ main's symmetrising trace; g² = q·R² is the channel ribbon twist (q² on Sym, q⁻² on Λ). So CarrierMirrorWord ⇔ "W/Z mass carries one extra positive full twist under τ₀". Preregistered spin-statistics hypothesis (dominant Haar weight on the carrier's statistics channel): untestable on main (no lepton read with τ₀/τₕ), not adopted. Still a named premise. Next: derive the twist from the balancing axiom for a spin-1 carrier closure (Turaev; Kirby–Melvin; Witten 1989 framing).
