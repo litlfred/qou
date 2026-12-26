@@ -290,8 +290,9 @@ theorem certG_top {q : K} (hq : q ≠ 0) (N : ℕ) : certG q (q ^ N) (N + 3) = 0
 theorem certG_zero {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) : certG q x 0 = -fiveTwoRhs q x := by
   simp only [certG, certR, Finset.range_zero, Finset.prod_empty, pow_zero, zero_add,
     masbaumH_zero, masbaumH_one, certW, fiveTwoRhs]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*x*(q^2 + 1)*(q*x - 1)*(q*x + 1)*(q*x^2 - 1)*(q^2*x - 1)*(q^2*x
+      + 1)*(q^3*x^2 - 1)*(q^5*x^2 - 1)) * (mul_inv_cancel₀ hq)
 
 /-! ### Local identity -/
 

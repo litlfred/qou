@@ -225,8 +225,8 @@ theorem jimboTrace_p21 (hq21 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
   let T := jimboMarkov q hq hq21
   have h1 : jimboTrace q hq 2 1 = 1 := T.tr_one 2
   rw [p21, map_sub, map_sub, h1, jimboTrace_p3 q hq hq21 h3, jimboTrace_p111 q hq hq21]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^2*(q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹ - 1) * (mul_inv_cancel₀ hq21)
 
 include hq in
 /-- **`τ(p₂₁) = 2·y₂₁`**: the weight-space `y₂₁ = 1/[2]²` times the block dimension `2`. -/
@@ -235,6 +235,7 @@ theorem jimboTrace_p21_eq_two_y21 (hq21 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 +
   rw [jimboTrace_p21 q hq hq21 h3, QOU.QBeta.WeightSpaceMarkov.y21]
   have e : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   rw [e]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 end QOU.IwahoriHecke.HeckeMixedBlockWeight

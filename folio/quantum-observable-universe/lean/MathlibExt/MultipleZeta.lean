@@ -268,8 +268,11 @@ theorem geom_pair_identity_field {K : Type*} [Field K] {a b : K}
   | zero =>
     simp only [zero_add, show Ico 2 3 = {2} from rfl, sum_singleton]
     norm_num
-    field_simp [ha, hb, hab]
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-(a + b)⁻¹*(a*a⁻¹*b⁻¹*(a + b)⁻¹ - a⁻¹*b⁻¹ + a⁻¹*(a + b)⁻¹ + b⁻¹*(a
+        + b)⁻¹)) * (mul_inv_cancel₀ ha) + (-a*a⁻¹^2*(a + b)⁻¹*(a*b⁻¹*(a + b)⁻¹ + b*b⁻¹*(a
+        + b)⁻¹ - b⁻¹ + (a + b)⁻¹)) * (mul_inv_cancel₀ hb) + (a*b*a⁻¹^2*b⁻¹^2*(a
+        + b)⁻¹) * (mul_inv_cancel₀ hab)
   | succ k ih =>
     rw [show k + 1 + 3 = (k + 3) + 1 by ring, sum_Ico_succ_top (by omega),
       show k + 3 + 1 - (k + 3) = 1 by omega]
@@ -279,7 +282,8 @@ theorem geom_pair_identity_field {K : Type*} [Field K] {a b : K}
       apply sum_congr rfl
       intro j hj
       rw [show k + 3 + 1 - j = (k + 3 - j) + 1 by have := (mem_Ico.mp hj).2; omega, pow_succ]
-      field_simp [ha]
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · ring
     rw [hs, eq_sub_of_add_eq ih]
     field_simp [ha, hb, hab]
     ring

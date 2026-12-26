@@ -552,31 +552,54 @@ theorem reeb_hodge_anisotropy_and_continuum_wave_error {K : Type*} [Field K]
       2 * (cx 4 + cy 4 + q ^ 2 * cz 4) * a ^ 2 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · unfold reebStar1Parallel
-    field_simp [ha, hq]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (ε0*a*q) * (mul_inv_cancel₀ ha)
   · unfold reebStar1Transverse
-    field_simp [ha, hq]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (ε0*a*q⁻¹) * (mul_inv_cancel₀ ha)
   · unfold reebStar1Parallel reebStar1Transverse
-    field_simp [hε, ha, hq]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q^2) * (mul_inv_cancel₀ hε) + (ε0*q^2*ε0⁻¹*(a^2*a⁻¹^2 + a*a⁻¹
+        + 1)) * (mul_inv_cancel₀ ha)
   · unfold reebStar1Parallel reebStar1Transverse
-    field_simp [hε, ha]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (1) * (mul_inv_cancel₀ hε) + (ε0*ε0⁻¹*(a^2*a⁻¹^2 + a*a⁻¹
+        + 1)) * (mul_inv_cancel₀ ha)
   · unfold reebStar2Parallel reebStar1Transverse
     have hμε : μ0 * ε0 * a ^ 2 = γ ^ 2 := by
       field_simp [ha] at hGyrator ⊢
       linear_combination hGyrator
-    field_simp [hε, hμ, hγ, ha, hq]
-    linear_combination -hμε
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (a^2*a⁻¹^2*(γ^2*q*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^2*q⁻¹ - q*ε0⁻¹*μ0⁻¹*a⁻¹^2*q⁻¹
+        + γ⁻¹^2)) * (mul_inv_cancel₀ hε)
+        + (ε0*a^2*ε0⁻¹*a⁻¹^2*(γ^2*q*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^2*q⁻¹ - q*ε0⁻¹*μ0⁻¹*a⁻¹^2*q⁻¹
+        + γ⁻¹^2)) * (mul_inv_cancel₀ hμ) + (-ε0*μ0*a^2*ε0⁻¹*μ0⁻¹*a⁻¹^2*(γ*γ⁻¹
+        + 1)*(a^2*q*γ⁻¹^2*a⁻¹^2*q⁻¹ + q*ε0⁻¹*μ0⁻¹*a⁻¹^2*q⁻¹ - γ⁻¹^2)) * (mul_inv_cancel₀ hγ)
+        + (-ε0*μ0*γ^2*a^2*ε0⁻¹*μ0⁻¹*γ⁻¹^4*a⁻¹^2*(a*a⁻¹
+        + 1)*(a^2*q*a⁻¹^2*q⁻¹ - a^2*a⁻¹^2 - 1)) * (mul_inv_cancel₀ ha)
+        + (ε0*μ0*γ^2*a^6*ε0⁻¹*μ0⁻¹*γ⁻¹^4*a⁻¹^6) * (mul_inv_cancel₀ hq)
+        + (-a^2*q*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^4*q⁻¹) * hμε
   · unfold reebStar2Transverse reebStar1Transverse
     have hμε : μ0 * ε0 * a ^ 2 = γ ^ 2 := by
       field_simp [ha] at hGyrator ⊢
       linear_combination hGyrator
-    field_simp [hε, hμ, hγ, ha, hq]
-    linear_combination -hμε
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (a^2*q^2*a⁻¹^2*(γ^2*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^2 - ε0⁻¹*μ0⁻¹*a⁻¹^2
+        + γ⁻¹^2)) * (mul_inv_cancel₀ hε)
+        + (ε0*a^2*q^2*ε0⁻¹*a⁻¹^2*(γ^2*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^2 - ε0⁻¹*μ0⁻¹*a⁻¹^2
+        + γ⁻¹^2)) * (mul_inv_cancel₀ hμ) + (-ε0*μ0*a^2*q^2*ε0⁻¹*μ0⁻¹*a⁻¹^2*(γ*γ⁻¹
+        + 1)*(a^2*γ⁻¹^2*a⁻¹^2 + ε0⁻¹*μ0⁻¹*a⁻¹^2 - γ⁻¹^2)) * (mul_inv_cancel₀ hγ)
+        + (ε0*μ0*γ^2*a^2*q^2*ε0⁻¹*μ0⁻¹*γ⁻¹^4*a⁻¹^2*(a*a⁻¹ + 1)) * (mul_inv_cancel₀ ha)
+        + (-a^2*q^2*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^4) * hμε
   · unfold reebDiscreteLap3D reebContinuumLap3D poly4Sep3D
     have hx := second_diff_eq_a_sq_second_deriv_add_O_a4 (cx 0) (cx 1) (cx 2) (cx 3) (cx 4) x a
     have hy := second_diff_eq_a_sq_second_deriv_add_O_a4 (cy 0) (cy 1) (cy 2) (cy 3) (cy 4) y a
     have hz := second_diff_eq_a_sq_second_deriv_add_O_a4 (cz 0) (cz 1) (cz 2) (cz 3) (cz 4) z a
-    field_simp [ha]
-    linear_combination hx + hy + q ^ 2 * hz
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((a*a⁻¹ + 1)*((poly4SecondDeriv (cx 2) (cx 3) (cx 4) x) + 2*(cx 4)*a^2
+        + (poly4SecondDeriv (cy 2) (cy 3) (cy 4) y) + 2*(cy 4)*a^2
+        + (poly4SecondDeriv (cz 2) (cz 3) (cz 4) z)*q^2
+        + 2*(cz 4)*a^2*q^2)) * (mul_inv_cancel₀ ha) + (a⁻¹^2) * hx + (a⁻¹^2) * hy + (q^2*a⁻¹^2) * hz
 
 end DiscreteMaxwellAndReebLimit
 

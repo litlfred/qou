@@ -2,7 +2,7 @@
  "files": {
   "BraidKnotOctonion/AJFiveTwoAnnihilation.lean": {
    "field-class": 1,
-   "field-tactic": 12,
+   "field-tactic": 11,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (47 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -53,7 +53,7 @@
   },
   "BraidKnotOctonion/HeckeMixedBlockWeight.lean": {
    "field-class": 1,
-   "field-tactic": 10,
+   "field-tactic": 8,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (70 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -69,7 +69,7 @@
   },
   "BraidKnotOctonion/HeckeTrivialBlockWeight.lean": {
    "field-class": 1,
-   "field-tactic": 3,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (52 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -618,7 +618,7 @@
   },
   "MathlibExt/Electrical/CartanMaxwellContinuumLimit.lean": {
    "field-class": 16,
-   "field-tactic": 24,
+   "field-tactic": 17,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (48 errors; first: failed to synthesize HDiv ℕ ℕ K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -640,7 +640,7 @@
   },
   "MathlibExt/Electrical/FacetStellarCotan.lean": {
    "field-class": 1,
-   "field-tactic": 13,
+   "field-tactic": 10,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (80 errors; first: failed to synthesize HDiv K K ?m.19). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -656,7 +656,7 @@
   },
   "MathlibExt/Electrical/Kirchhoff.lean": {
    "field-class": 1,
-   "field-tactic": 3,
+   "field-tactic": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
@@ -755,7 +755,7 @@
   },
   "MathlibExt/Electrical/TopologicalFoldingRebound.lean": {
    "field-class": 2,
-   "field-tactic": 4,
+   "field-tactic": 2,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (45 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -837,7 +837,7 @@
   },
   "MathlibExt/MultipleZeta.lean": {
    "field-class": 12,
-   "field-tactic": 4,
+   "field-tactic": 2,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (37 errors; first: failed to synthesize HDiv ℕ K K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1169,7 +1169,7 @@
   },
   "QOU/Core/ElectricalFoldingRebound.lean": {
    "field-class": 23,
-   "field-tactic": 14,
+   "field-tactic": 12,
    "pr": "#11549",
    "reason": "Upstream-bound: built on the MathlibExt.Electrical Network / effRes / effCond API (MathlibExt/Electrical/Kirchhoff.lean, KronSchur.lean, Exhaustion.lean, already field-bound exceptions), which divides by arbitrary positive conductances over a strictly ordered field. Counts assume #11536 (two binders already restated)."
   },

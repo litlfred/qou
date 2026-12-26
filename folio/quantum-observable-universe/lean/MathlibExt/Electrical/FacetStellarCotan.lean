@@ -124,7 +124,12 @@ theorem doubledKennelly_reversed_kronExact (x y z : K) (h2 : (2 : K) ≠ 0)
   intro s La Lb Lc W
   have hs' : s ≠ 0 := hs
   have hW : W = 2 * s ^ 2 / (x * y * z) := by
-    simp only [W, La, Lb, Lc, s]; field_simp; ring
+    simp only [W, La, Lb, Lc, s]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (2*(x*y + x*z
+        + y*z)*(y*z*x⁻¹*y⁻¹*z⁻¹ - x⁻¹ - y⁻¹ - z⁻¹)) * (mul_inv_cancel₀ hx) + (2*x*x⁻¹*(x*y + x*z
+        + y*z)*(z*y⁻¹*z⁻¹ - x⁻¹ - y⁻¹ - z⁻¹)) * (mul_inv_cancel₀ hy) + (-2*x*y*x⁻¹*y⁻¹*(x⁻¹
+        + y⁻¹)*(x*y + x*z + y*z)) * (mul_inv_cancel₀ hz)
   have hW0 : W ≠ 0 := by
     rw [hW]; exact div_ne_zero (mul_ne_zero h2 (pow_ne_zero 2 hs')) (mul_ne_zero (mul_ne_zero hx hy) hz)
   refine ⟨hW, hW0, ?_, ?_, ?_⟩ <;>
@@ -166,7 +171,11 @@ theorem aff_qBarycentre_eq_kennelly (x y z : K) (hx : x ≠ 0) (hy : y ≠ 0) (h
   intro s La Lb Lc
   have hs' : s ≠ 0 := hs
   have hS : 1 / y + 1 / z + 1 / x = s / (x * y * z) := by
-    simp only [s]; field_simp; ring
+    simp only [s]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (y*z*x⁻¹*y⁻¹*z⁻¹ - x⁻¹ - y⁻¹ - z⁻¹) * (mul_inv_cancel₀ hx)
+        + (x*x⁻¹*(z*y⁻¹*z⁻¹ - x⁻¹ - y⁻¹ - z⁻¹)) * (mul_inv_cancel₀ hy) + (-x*y*x⁻¹*y⁻¹*(x⁻¹
+        + y⁻¹)) * (mul_inv_cancel₀ hz)
   have hS0 : 1 / y + 1 / z + 1 / x ≠ 0 := by
     rw [hS]; exact div_ne_zero hs' (mul_ne_zero (mul_ne_zero hx hy) hz)
   have hL : La + Lb + Lc = s * s / (x * y * z) := by
@@ -295,7 +304,13 @@ theorem kennelly_weights_cleared (Da Db Dc A u v w : K) (hA : A ≠ 0) (ha : Da 
   have hS : 1 / (Da / A) + 1 / (Db / A) + 1 / (Dc / A) = A ^ 3 / (Da * Db * Dc) := by
     field_simp; linear_combination hs
   rw [hS, div_div_eq_mul_div, div_eq_div_iff (pow_ne_zero 3 hA) (pow_ne_zero 2 hA)]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (A^3*(-w*Da*Db*Dc*Dc⁻¹ + w*Da*Db
+      + Da*Db^2*Dc^2*u*Da⁻¹*Db⁻¹*Dc⁻¹ - Da*Db*Dc*u*Da⁻¹ - Da*Db*Dc*v*Db⁻¹ + Da*Dc*v
+      + Db*Dc*u)) * (mul_inv_cancel₀ ha) + (A^3*Da*Da⁻¹*(-w*Da*Db*Dc*Dc⁻¹ + w*Da*Db
+      + Da*Db*Dc^2*v*Db⁻¹*Dc⁻¹ - Da*Db*Dc*u*Da⁻¹ - Da*Db*Dc*v*Db⁻¹ + Da*Dc*v
+      + Db*Dc*u)) * (mul_inv_cancel₀ hb) + (-A^3*Da*Db*Da⁻¹*Db⁻¹*(-w*Da*Db + Da*Db*Dc*u*Da⁻¹
+      + Da*Db*Dc*v*Db⁻¹ - Da*Dc*v - Db*Dc*u)) * (mul_inv_cancel₀ hc)
 
 /-- The Kennelly q-barycentre of the parent's cotangent conductances is `kenPt`. -/
 theorem qBarycentre_eq_kenPt (a b c : K × K) (hA : area2 a b c ≠ 0)
