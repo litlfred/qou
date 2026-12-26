@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/forward-chain-cut-flux",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/forward-chain-cut-flux"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6a421e796997",
+          "ts": "ce78bc3e4989",
+          "lean": "383f60cb9302",
+          "lean_statement": "0a8f68aaddd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. A model of pairwise forward transfers, not a term of def:q-navier-stokes. Lean, sorry-free: `q_ns_chain_cut_flux` (`cut_balance`, `transfer_conserves`, `deep_balance`, `cutFlux_nonneg`, `flux_ge_of_shallow_loss`, `flux_not_infinitesimal`, `flux_not_infinitesimal_window`)."
+      }
+    ]
+  }
+}

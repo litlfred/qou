@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-two-weight-pair-sum-casimir",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-weight-pair-sum-casimir",
+  "kind": "proposition",
+  "title": "A contact force with different $(1,0)$ and $(0,1)$ strengths sums to an SU(4) Casimir and one spin–isospin term",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-spin-isospin-edge-channel-split"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-two-weight-pair-sum-casimir"
+  ],
+  "cites": [
+    "references/wigner1937"
+  ],
+  "tags": [
+    "su4",
+    "supermultiplet",
+    "spin-isospin",
+    "casimir"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NucleonSU4TwoCoupling.pairSum32",
+  "text": "two-weight-pair-sum-casimir.md",
+  "provenance": "authored"
+}

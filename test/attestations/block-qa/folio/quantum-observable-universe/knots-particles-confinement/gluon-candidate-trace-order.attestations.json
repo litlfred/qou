@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/gluon-candidate-trace-order",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/gluon-candidate-trace-order"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "139710b77b8b",
+          "ts": "eaa722d1a7a5",
+          "lean": "fc9fedebbc16",
+          "lean_statement": "77ba71e5d9ba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
+        "evidence": "Independent review agent, 2026-12-26, against the .lean statements; reported wording and scope fixes applied. Table and strict order match gluon_candidates_cleared_convD_traces and gluon_candidates_strict_trace_ordering_dichotomy."
+      }
+    ]
+  }
+}

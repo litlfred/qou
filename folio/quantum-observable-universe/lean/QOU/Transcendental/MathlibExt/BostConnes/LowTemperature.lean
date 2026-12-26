@@ -138,23 +138,14 @@ theorem scales_gibbs (hβ : 1 < β) (hτ : IsUnitState τ) : Scales β (gibbs h�
 
 /-! ### The unit part of a scaling state -/
 
-/-- For `1 < m < N` some prime below `N` divides `m x`. -/
-theorem dil_cop_eq_zero {m N : ℕ} (hm : m ≠ 1) (hm0 : 0 < m) (hN : m < N) :
-    dil m (cop N.primesBelow) = 0 := by
-  obtain ⟨p, hp, hpm⟩ := Nat.exists_prime_and_dvd hm
-  ext x
-  rw [dil_apply, cop_apply fun q hq => Nat.prime_of_mem_primesBelow hq, if_neg, zero_apply]
-  intro H
-  exact H p (Nat.mem_primesBelow.2 ⟨(Nat.le_of_dvd hm0 hpm).trans_lt hN, hp⟩)
-    ((Int.natCast_dvd_natCast.2 hpm).mul_right x)
-
 /-- A unit state does not see the sieve. -/
 theorem IsUnitState.apply_mul_cop (hτ : IsUnitState τ) (h : Per) (S : Finset ℕ)
     (hS : ∀ p ∈ S, p.Prime) : τ (h * cop S) = τ h := by
   induction S using Finset.induction_on with
   | empty => simp
   | insert p S hpS ih =>
-    have e : h * cop (insert p S) = h * cop S - mult p * (h * cop S) := by rw [cop_insert hpS]; ring
+    have e : h * cop (insert p S) = h * cop S - mult p * (h * cop S) := by
+      rw [show cop (insert p S) = (1 - mult p) * cop S from PerR.cop_insert hpS]; ring
     rw [e, map_sub, hτ.mult_eq_zero p (hS p (Finset.mem_insert_self _ _)), sub_zero,
       ih fun q hq => hS q (Finset.mem_insert_of_mem hq)]
 
@@ -187,7 +178,8 @@ theorem tendsto_gibbs_cop (hβ : 1 < β) (hτ : IsUnitState τ) (h : Per) :
     · intro m hm hm1
       rcases Nat.eq_zero_or_pos m with rfl | hm0
       · rw [map_zero, Complex.ofReal_zero, zero_mul]
-      · rw [map_mul (dil m), dil_cop_eq_zero hm1 hm0 (Finset.mem_range.1 hm), mul_zero, map_zero, mul_zero]
+      · rw [map_mul (dil m), show dil m (cop N.primesBelow) = 0 from
+        PerR.dil_cop_eq_zero hm1 hm0 (Finset.mem_range.1 hm), mul_zero, map_zero, mul_zero]
     · exact fun h1 => absurd (Finset.mem_range.2 hN) h1
   rw [e, add_sub_cancel_left]
   refine tsum_of_norm_bounded (((summable_nat_add_iff N).2 hsum).mul_left C).hasSum fun n => ?_
@@ -205,21 +197,6 @@ theorem gibbs_injective (hβ : 1 < β) (hτ : IsUnitState τ) (hτ' : IsUnitStat
 /-! ### Every scaling state is a Gibbs state -/
 
 variable {F : Per →ₗ[ℂ] ℂ}
-
-/-- The numbers `n y`, with `n < N` positive and `y` free of primes below `N`, determine `n`. -/
-theorem eq_of_mul_eq_mul_rough {N n n' : ℕ} (hn : 0 < n) (hn' : 0 < n') (hN : n < N) (hN' : n' < N)
-    {y y' : ℤ} (hy : ∀ p ∈ N.primesBelow, ¬ (p : ℤ) ∣ y) (hy' : ∀ p ∈ N.primesBelow, ¬ (p : ℤ) ∣ y')
-    (h : (n : ℤ) * y = n' * y') : n = n' := by
-  have key : ∀ {a b : ℕ} {u v : ℤ}, 0 < a → a < N → (∀ p ∈ N.primesBelow, ¬ (p : ℤ) ∣ v) →
-      (a : ℤ) * u = b * v → a ∣ b := by
-    intro a b u v ha haN hv huv
-    have h1 : a ∣ b * v.natAbs := by
-      have := congrArg Int.natAbs huv
-      rw [Int.natAbs_mul, Int.natAbs_mul, Int.natAbs_natCast, Int.natAbs_natCast] at this
-      exact ⟨_, this.symm⟩
-    refine Nat.Coprime.dvd_of_dvd_mul_right (Nat.coprime_of_dvd fun p hp hpa hpv => ?_) h1
-    exact hv p (Nat.mem_primesBelow.2 ⟨(Nat.le_of_dvd ha hpa).trans_lt haN, hp⟩) (Int.natCast_dvd.2 hpv)
-  exact Nat.dvd_antisymm (key hn hN hy' h) (key hn' hN' hy h.symm)
 
 /-- The indicator of the numbers `(n + 1) y` with `y` free of primes below `N`. -/
 noncomputable def roughInd (N n : ℕ) : Per := shift (n + 1) n.succ_pos (cop N.primesBelow)

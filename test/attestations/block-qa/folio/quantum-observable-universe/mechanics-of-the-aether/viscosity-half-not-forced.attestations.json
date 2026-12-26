@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/viscosity-half-not-forced",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/viscosity-half-not-forced"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a5fd4a605e7e",
+          "ts": "1057ff37af8f",
+          "lean": "9f5a08a06e12",
+          "lean_statement": "d959541b8983"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `ViscosityRegularityRoutes` (`explicit_mode_stable_iff`, `nu_eq_zero_of_stable_on_unbounded_ladder`, `two_mul_ne_one_add_I`), `JacksonTruncation` (`backward_jackson_monomial_truncation`, `forward_jackson_monomial_truncation`), `NuQWhichHalf` (`cv_eq_two_D_sq`, `hbar_mul_D`, `chart_tP`, `chart_one`, `qhalf_sub_half`, `qhalf_ne_half`). Lean states (d) and (e) without division."
+      }
+    ]
+  }
+}

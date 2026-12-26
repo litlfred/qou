@@ -35,10 +35,9 @@ Formalizes the mathematical core of Standard Model Package 3 (`qou-ewsb`, `Q-Gap
        `κ_S = (q² - 1)⁴` satisfies `0 < κ_S < 1 / 256 < 1 / 30` and `κ_S⁻¹ > 256 > 100`
        (`sweedler_fourHop_escapes_su2_wall_of_sq_lt_five_fourths`), avoiding the `α₂ > 1 / 30`
        contradiction of `su2_coupling_not_selfConsistent`.
-     * Conversely, on the rational substrate bracket `1109 / 1000 < q < 1111 / 1000`,
-       `ewDressedTreeComplexity q < 280 < 300 < ((q² - 1)⁴)⁻¹`
-       (`ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket`), proving rigorously
-       that `(q² - 1)⁻⁴` does **not** equal the Bring–Schwinger tree product at tree level, while
+     * For every `q > 1`, `ewDressedTreeComplexity q < ((q² - 1)⁴)⁻¹` exactly when
+       `ewDressedTreeComplexity q * (q² - 1)⁴ < 1`, with equality exactly at product `1`
+       (`ewDressedTreeComplexity_lt_sweedlerFourHopInv_iff`). Separately,
        inserting `κ_S` into the 1-loop Habiro slot shifts `N_v` by the exact bounded difference of
        `EwVevGaps.loopShift_identity` (`ewVev_sweedler_loop_shift_eq`).
 
@@ -137,15 +136,38 @@ theorem fermi_vev_scaling_of_fourHopDirectNorm {K : Type*} [CommRing K]
   rw [hgF, hr4]
   constructor <;> intro h <;> linear_combination h
 
+/-- `Ring.inverse` of a positive unit in a strictly ordered commutative ring is positive. -/
+private theorem ringInverse_pos {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+    {x : F} (hx : 0 < x) (hu : IsUnit x) : 0 < Ring.inverse x := by
+  have e : x * Ring.inverse x = 1 := Ring.mul_inverse_cancel x hu
+  by_contra h
+  push_neg at h
+  have : x * Ring.inverse x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hx.le h
+  linarith
+
+/-- `Ring.inverse` reverses strict order on positive units. -/
+private theorem ringInverse_lt_ringInverse {F : Type*} [CommRing F] [LinearOrder F]
+    [IsStrictOrderedRing F] {a b : F} (ha : 0 < a) (hb : 0 < b) (hua : IsUnit a) (hub : IsUnit b)
+    (hab : a < b) : Ring.inverse b < Ring.inverse a := by
+  have ea : a * Ring.inverse a = 1 := Ring.mul_inverse_cancel a hua
+  have eb : b * Ring.inverse b = 1 := Ring.mul_inverse_cancel b hub
+  have hp : 0 < Ring.inverse a * Ring.inverse b * (b - a) :=
+    mul_pos (mul_pos (ringInverse_pos ha hua) (ringInverse_pos hb hub)) (sub_pos.mpr hab)
+  have hd : Ring.inverse a - Ring.inverse b = Ring.inverse a * Ring.inverse b * (b - a) := by
+    linear_combination (-Ring.inverse a) * eb + Ring.inverse b * ea
+  linarith
+
 /-- **Strict hierarchy of `(q² - 1)` powers in the sub-unit window `1 < q` and `q² < 2`:**
-`0 < (q² - 1)⁸ < (q² - 1)⁴ < (q² - 1)² < 1` and `((q² - 1)²)⁻¹ < ((q² - 1)⁴)⁻¹`. -/
+`0 < (q² - 1)⁸ < (q² - 1)⁴ < (q² - 1)² < 1` and `((q² - 1)²)⁻¹ < ((q² - 1)⁴)⁻¹`, over any strictly
+ordered commutative ring in which `q² - 1` is a unit (automatic over an ordered field), with the
+inverses written `Ring.inverse`. -/
 theorem sweedler_degree_strict_hierarchy_of_sub_unit
-    {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (q : F) (hq1 : 1 < q) (hq2 : q ^ 2 < 2) :
+    {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+    (q : F) (hq1 : 1 < q) (hq2 : q ^ 2 < 2) (hu : IsUnit (q ^ 2 - 1)) :
     0 < (q ^ 2 - 1) ^ 8 ∧
     (q ^ 2 - 1) ^ 8 < (q ^ 2 - 1) ^ 4 ∧
     (q ^ 2 - 1) ^ 4 < (q ^ 2 - 1) ^ 2 ∧
-    ((q ^ 2 - 1) ^ 2)⁻¹ < ((q ^ 2 - 1) ^ 4)⁻¹ := by
+    Ring.inverse ((q ^ 2 - 1) ^ 2) < Ring.inverse ((q ^ 2 - 1) ^ 4) := by
   have hu_pos : 0 < q ^ 2 - 1 := by nlinarith
   have hu_lt1 : q ^ 2 - 1 < 1 := by linarith
   have hu2_pos : 0 < (q ^ 2 - 1) ^ 2 := pow_pos hu_pos 2
@@ -161,146 +183,67 @@ theorem sweedler_degree_strict_hierarchy_of_sub_unit
     rw [heq]
     nlinarith
   refine ⟨pow_pos hu_pos 8, hu8_lt_u4, hu4_lt_u2, ?_⟩
-  exact (inv_lt_inv₀ hu2_pos hu4_pos).mpr hu4_lt_u2
+  exact ringInverse_lt_ringInverse hu4_pos hu2_pos (hu.pow 4) (hu.pow 2) hu4_lt_u2
 
 /-- **Reconciliation with `EwVevGaps.su2_coupling_not_selfConsistent`:**
 Whereas a gauge coupling `α₂ > 1 / 30` cannot satisfy `α₂ · N_v = 1` with `N_v > 100`, any
-`q` in an ordered field satisfying `1 < q` and `q² < 5 / 4` (which includes the rational interval
-`1 < q ≤ 111 / 100`, since `(111 / 100)² = 12321 / 10000 < 5 / 4`) gives a Sweedler 4-hop inverse
-coupling `κ_S = (q² - 1)⁴` satisfying `0 < κ_S < 1 / 256 < 1 / 30`, `κ_S⁻¹ > 256 > 100`, and
-`κ_S · κ_S⁻¹ = 1`. -/
+`q` in a strictly ordered commutative ring satisfying `1 < q` and `4 q² < 5` (that is
+`q² < 5 / 4`, which includes the rational interval `1 < q ≤ 111 / 100`), with `q² - 1` a unit
+(automatic over an ordered field), gives a Sweedler 4-hop inverse coupling `κ_S = (q² - 1)⁴`
+satisfying `0 < κ_S`, `256 κ_S < 1` and `30 κ_S < 1` (`κ_S < 1 / 256 < 1 / 30`),
+`κ_S⁻¹ > 256 > 100`, and `κ_S · κ_S⁻¹ = 1` (inverse written `Ring.inverse`). -/
 theorem sweedler_fourHop_escapes_su2_wall_of_sq_lt_five_fourths
-    {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (q : F) (hq1 : 1 < q) (hq54 : q ^ 2 < 5 / 4) :
+    {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+    (q : F) (hq1 : 1 < q) (hq54 : 4 * q ^ 2 < 5) (hu : IsUnit (q ^ 2 - 1)) :
     0 < (q ^ 2 - 1) ^ 4 ∧
-    (q ^ 2 - 1) ^ 4 < 1 / 256 ∧
-    (q ^ 2 - 1) ^ 4 < 1 / 30 ∧
-    256 < ((q ^ 2 - 1) ^ 4)⁻¹ ∧
-    (q ^ 2 - 1) ^ 4 * ((q ^ 2 - 1) ^ 4)⁻¹ = 1 := by
+    256 * (q ^ 2 - 1) ^ 4 < 1 ∧
+    30 * (q ^ 2 - 1) ^ 4 < 1 ∧
+    256 < Ring.inverse ((q ^ 2 - 1) ^ 4) ∧
+    (q ^ 2 - 1) ^ 4 * Ring.inverse ((q ^ 2 - 1) ^ 4) = 1 := by
   have hu_pos : 0 < q ^ 2 - 1 := by nlinarith
-  have hu_lt : q ^ 2 - 1 < 1 / 4 := by linarith
+  have hu_lt : 4 * (q ^ 2 - 1) < 1 := by linarith
   have hu2_pos : 0 < (q ^ 2 - 1) ^ 2 := pow_pos hu_pos 2
-  have hu2_lt : (q ^ 2 - 1) ^ 2 < 1 / 16 := by nlinarith
+  have hu2_lt : 16 * (q ^ 2 - 1) ^ 2 < 1 := by nlinarith
   have hu4_pos : 0 < (q ^ 2 - 1) ^ 4 := pow_pos hu_pos 4
-  have hu4_lt : (q ^ 2 - 1) ^ 4 < 1 / 256 := by
+  have hu4_lt : 256 * (q ^ 2 - 1) ^ 4 < 1 := by
     have heq : (q ^ 2 - 1) ^ 4 = ((q ^ 2 - 1) ^ 2) ^ 2 := by ring
     rw [heq]
     nlinarith
-  have h_inv_mul : (q ^ 2 - 1) ^ 4 * ((q ^ 2 - 1) ^ 4)⁻¹ = 1 := mul_inv_cancel₀ hu4_pos.ne'
-  have h_inv_pos : 0 < ((q ^ 2 - 1) ^ 4)⁻¹ := inv_pos.mpr hu4_pos
-  have h_gt256 : 256 < ((q ^ 2 - 1) ^ 4)⁻¹ := by
-    have hmul : (q ^ 2 - 1) ^ 4 * ((q ^ 2 - 1) ^ 4)⁻¹ < (1 / 256) * ((q ^ 2 - 1) ^ 4)⁻¹ :=
-      mul_lt_mul_of_pos_right hu4_lt h_inv_pos
-    rw [h_inv_mul] at hmul
+  have h_inv_mul : (q ^ 2 - 1) ^ 4 * Ring.inverse ((q ^ 2 - 1) ^ 4) = 1 :=
+    Ring.mul_inverse_cancel _ (hu.pow 4)
+  have h_inv_pos : 0 < Ring.inverse ((q ^ 2 - 1) ^ 4) := ringInverse_pos hu4_pos (hu.pow 4)
+  have h_gt256 : 256 < Ring.inverse ((q ^ 2 - 1) ^ 4) := by
+    have hmul := mul_lt_mul_of_pos_right hu4_lt h_inv_pos
+    have : 256 * (q ^ 2 - 1) ^ 4 * Ring.inverse ((q ^ 2 - 1) ^ 4) = 256 := by
+      linear_combination 256 * h_inv_mul
     linarith
   exact ⟨hu4_pos, hu4_lt, by linarith, h_gt256, h_inv_mul⟩
 
-/-- **Honest tree-level non-coincidence (`ewDressedTreeComplexity q < 287 < 300 < (q² - 1)⁻⁴`):**
-For every real `q` in the pure rational bracket `1109 / 1000 < q < 1111 / 1000`, the dressed
-Bring–Schwinger tree complexity `q · ([2]_q / 2) · [4]_q · [6]_q · [8]_q` lies strictly below
-`287`, whereas `((q² - 1)⁴)⁻¹` lies strictly above `300`. Thus `(q² - 1)⁻⁴` does **not** coincide
-with `ewDressedTreeComplexity q` at tree level. -/
-theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket
-    (q : ℝ) (hq_lo : (1109 / 1000 : ℝ) < q) (hq_hi : q < (1111 / 1000 : ℝ)) :
-    ewDressedTreeComplexity q < 287 ∧
-    300 < ((q ^ 2 - 1) ^ 4)⁻¹ ∧
-    ewDressedTreeComplexity q ≠ ((q ^ 2 - 1) ^ 4)⁻¹ := by
-  have hq_pos : 0 < q := by linarith
-  have hqi_lo : (1000 / 1111 : ℝ) < q⁻¹ := by
-    rw [inv_eq_one_div, div_lt_div_iff₀ (by norm_num) hq_pos]
-    linarith
-  have hqi_hi : q⁻¹ < (1000 / 1109 : ℝ) := by
-    rw [inv_eq_one_div, div_lt_div_iff₀ hq_pos (by norm_num)]
-    linarith
-  have hh_lo : (207 / 1000 : ℝ) < q - q⁻¹ := by linarith
-  have hh_pos : 0 < q - q⁻¹ := by linarith
-  have hqi_pos : 0 < q⁻¹ := inv_pos.mpr hq_pos
-  have hq2_eq : qIntBal q 2 = q + q⁻¹ := by
-    rw [QOU.QInteger.qIntBal_def]
-    have hne : q - q⁻¹ ≠ 0 := hh_pos.ne'
-    have hmul : q ^ 2 - (q⁻¹) ^ 2 = (q - q⁻¹) * (q + q⁻¹) := by ring
-    rw [hmul, mul_div_cancel_left₀ _ hne]
-  have hq2_half : qIntBal q 2 / 2 < (101 / 100 : ℝ) := by
-    rw [hq2_eq]; linarith
-  have hq2_pos : 0 < qIntBal q 2 / 2 := by
-    rw [hq2_eq]; linarith
-  have hb4 : qIntBal q 4 < (42 / 10 : ℝ) := by
-    rw [QOU.QInteger.qIntBal_def]
-    refine (div_lt_iff₀ hh_pos).mpr ?_
-    have hp1 : q ^ 4 < (1111 / 1000 : ℝ) ^ 4 := pow_lt_pow_left₀ hq_hi hq_pos.le (by decide)
-    have hp2 : (1000 / 1111 : ℝ) ^ 4 < (q⁻¹) ^ 4 :=
-      pow_lt_pow_left₀ hqi_lo (by norm_num) (by decide)
-    linarith
-  have hb4_pos : 0 < qIntBal q 4 := by
-    rw [QOU.QInteger.qIntBal_def]
-    apply div_pos _ hh_pos
-    have : (q⁻¹) ^ 4 < 1 := pow_lt_one₀ hqi_pos.le (by linarith) (by decide)
-    have : (1 : ℝ) < q ^ 4 := one_lt_pow₀ (by linarith) (by decide)
-    linarith
-  have hb6 : qIntBal q 6 < (66 / 10 : ℝ) := by
-    rw [QOU.QInteger.qIntBal_def]
-    refine (div_lt_iff₀ hh_pos).mpr ?_
-    have hp1 : q ^ 6 < (1111 / 1000 : ℝ) ^ 6 := pow_lt_pow_left₀ hq_hi hq_pos.le (by decide)
-    have hp2 : (1000 / 1111 : ℝ) ^ 6 < (q⁻¹) ^ 6 :=
-      pow_lt_pow_left₀ hqi_lo (by norm_num) (by decide)
-    linarith
-  have hb6_pos : 0 < qIntBal q 6 := by
-    rw [QOU.QInteger.qIntBal_def]
-    apply div_pos _ hh_pos
-    have : (q⁻¹) ^ 6 < 1 := pow_lt_one₀ hqi_pos.le (by linarith) (by decide)
-    have : (1 : ℝ) < q ^ 6 := one_lt_pow₀ (by linarith) (by decide)
-    linarith
-  have hb8 : qIntBal q 8 < (92 / 10 : ℝ) := by
-    rw [QOU.QInteger.qIntBal_def]
-    refine (div_lt_iff₀ hh_pos).mpr ?_
-    have hp1 : q ^ 8 < (1111 / 1000 : ℝ) ^ 8 := pow_lt_pow_left₀ hq_hi hq_pos.le (by decide)
-    have hp2 : (1000 / 1111 : ℝ) ^ 8 < (q⁻¹) ^ 8 :=
-      pow_lt_pow_left₀ hqi_lo (by norm_num) (by decide)
-    linarith
-  have hb8_pos : 0 < qIntBal q 8 := by
-    rw [QOU.QInteger.qIntBal_def]
-    apply div_pos _ hh_pos
-    have : (q⁻¹) ^ 8 < 1 := pow_lt_one₀ hqi_pos.le (by linarith) (by decide)
-    have : (1 : ℝ) < q ^ 8 := one_lt_pow₀ (by linarith) (by decide)
-    linarith
-  have htree_lt : ewDressedTreeComplexity q < 287 := by
-    unfold ewDressedTreeComplexity ewBareCrossingComplexity
-    rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-    have hm1 : q * qIntBal q 4 < (1111 / 1000) * (42 / 10) :=
-      mul_lt_mul'' hq_hi hb4 hq_pos.le hb4_pos.le
-    have hm2 : q * qIntBal q 4 * qIntBal q 6 < (1111 / 1000) * (42 / 10) * (66 / 10) :=
-      mul_lt_mul'' hm1 hb6 (mul_pos hq_pos hb4_pos).le hb6_pos.le
-    have hm3 : q * qIntBal q 4 * qIntBal q 6 * qIntBal q 8 <
-        (1111 / 1000) * (42 / 10) * (66 / 10) * (92 / 10) :=
-      mul_lt_mul'' hm2 hb8 (mul_pos (mul_pos hq_pos hb4_pos) hb6_pos).le hb8_pos.le
-    have hm4 : q * qIntBal q 4 * qIntBal q 6 * qIntBal q 8 * (qIntBal q 2 / 2) <
-        (1111 / 1000) * (42 / 10) * (66 / 10) * (92 / 10) * (101 / 100) :=
-      mul_lt_mul'' hm3 hq2_half
-        (mul_pos (mul_pos (mul_pos hq_pos hb4_pos) hb6_pos) hb8_pos).le hq2_pos.le
-    linarith
-  have hu_pos : 0 < q ^ 2 - 1 := by nlinarith
-  have hu_hi : q ^ 2 - 1 < (6 / 25 : ℝ) := by nlinarith
-  have hu4_pos : 0 < (q ^ 2 - 1) ^ 4 := pow_pos hu_pos 4
-  have hu4_hi : (q ^ 2 - 1) ^ 4 < (6 / 25 : ℝ) ^ 4 :=
-    pow_lt_pow_left₀ hu_hi hu_pos.le (by decide)
-  have h_inv_pos : 0 < ((q ^ 2 - 1) ^ 4)⁻¹ := inv_pos.mpr hu4_pos
-  have h_gt300 : 300 < ((q ^ 2 - 1) ^ 4)⁻¹ := by
-    have hmul : (q ^ 2 - 1) ^ 4 * ((q ^ 2 - 1) ^ 4)⁻¹ < (6 / 25 : ℝ) ^ 4 * ((q ^ 2 - 1) ^ 4)⁻¹ :=
-      mul_lt_mul_of_pos_right hu4_hi h_inv_pos
-    rw [mul_inv_cancel₀ hu4_pos.ne'] at hmul
-    linarith
-  exact ⟨htree_lt, h_gt300, by linarith⟩
+/-- **When the dressed tree lies below the Sweedler inverse.** For every real `q > 1`, the dressed
+Bring–Schwinger tree complexity `q · ([2]_q / 2) · [4]_q · [6]_q · [8]_q` is less than
+`((q² - 1)⁴)⁻¹` exactly when its product with `(q² - 1)⁴` is less than `1`, and the two are equal
+exactly when that product is `1`. -/
+theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_iff (q : ℝ) (hq : 1 < q) :
+    (ewDressedTreeComplexity q < ((q ^ 2 - 1) ^ 4)⁻¹ ↔
+      ewDressedTreeComplexity q * (q ^ 2 - 1) ^ 4 < 1) ∧
+    (ewDressedTreeComplexity q = ((q ^ 2 - 1) ^ 4)⁻¹ ↔
+      ewDressedTreeComplexity q * (q ^ 2 - 1) ^ 4 = 1) := by
+  have hu : 0 < (q ^ 2 - 1) ^ 4 :=
+    pow_pos (sub_pos.mpr (one_lt_pow₀ hq (by decide))) 4
+  rw [← one_div]
+  exact ⟨lt_div_iff₀ hu, eq_div_iff hu.ne'⟩
 
 /-- Exact 1-loop Habiro shift when replacing a symbolic self-consistent root `α_v`
-(`IsElectroweakVevFixedPointP p q α_v`, loop sign `σ = ewLoopSign`) by the parameter-free Sweedler coupling `κ_S = (q² - 1)⁴`
-inside the `EwVevGaps` loop assembly (`[Field K] [CharZero K]`). -/
-theorem ewVev_sweedler_loop_shift_eq {K : Type*} [Field K] [CharZero K]
+(`IsElectroweakVevFixedPointP p q α_v`, loop sign `σ = ewLoopSign`) by the parameter-free Sweedler
+coupling `κ_S = (q² - 1)⁴` inside the `EwVevGaps` loop assembly, over any commutative ring
+(`α_v⁻¹` written `Ring.inverse`, as in `IsElectroweakVevFixedPointP`). -/
+theorem ewVev_sweedler_loop_shift_eq {K : Type*} [CommRing K]
     (p q α_v : K) (hfp : IsElectroweakVevFixedPointP p q α_v) :
     (ewFixedPointConstP p q + ewLoopSign * ((q ^ 2 - 1) ^ 4 * ewHabiroNormP p q *
-        (1 - ewLoopContraction q * (q ^ 2 - 1) ^ 4))) - (1 / α_v) =
+        (1 - ewLoopContraction q * (q ^ 2 - 1) ^ 4))) - Ring.inverse α_v =
       ewLoopSign * ewHabiroNormP p q * ((q ^ 2 - 1) ^ 4 - α_v) *
         (1 - ewLoopContraction q * ((q ^ 2 - 1) ^ 4 + α_v)) := by
-  rw [one_div, ← Ring.inverse_eq_inv', hfp]
+  rw [hfp]
   ring
 
 end SweedlerBridge
@@ -311,26 +254,27 @@ section CategoricalHiggsAndStability
 
 /-- Infinitesimal real-4D `su(2)_L ⊕ u(1)_Y` gauge variation `(θ₁, θ₂, θ₃, θ_Y) ↦ δΦ` around a
 neutral Higgs doublet vacuum `⟨Φ⟩ = (0, v0)` of hypercharge `Y = +1/2` (`Q = T₃ + Y`):
-`δΦ = ((1/2) v0 θ₂, (1/2) v0 θ₁, 0, (1/2) v0 (θ_Y - θ₃))` in `(Re φ⁺, Im φ⁺, Re φ⁰, Im φ⁰)`. -/
-def ewVacuumOrbit {K : Type*} [Field K] (v0 : K) :
+`δΦ = (½ v0 θ₂, ½ v0 θ₁, 0, ½ v0 (θ_Y - θ₃))` in `(Re φ⁺, Im φ⁺, Re φ⁰, Im φ⁰)`, over any
+commutative ring with `2` invertible (`½ = ⅟2`). -/
+def ewVacuumOrbit {K : Type*} [CommRing K] [Invertible (2 : K)] (v0 : K) :
     (K × K × K × K) →ₗ[K] (K × K × K × K) where
   toFun θ :=
-    ((1 / 2 : K) * v0 * θ.2.1,
-     (1 / 2 : K) * v0 * θ.1,
+    (⅟(2 : K) * v0 * θ.2.1,
+     ⅟(2 : K) * v0 * θ.1,
      0,
-     (1 / 2 : K) * v0 * (θ.2.2.2 - θ.2.2.1))
+     ⅟(2 : K) * v0 * (θ.2.2.2 - θ.2.2.1))
   map_add' a b := by ext <;> simp <;> ring
   map_smul' c a := by ext <;> simp <;> ring
 
-/-- **Unbroken `u(1)_EM` photon stabilizer:** For any nonzero VEV `v0 ≠ 0` over a characteristic-zero
-field, `(θ₁, θ₂, θ₃, θ_Y)` annihilates the vacuum iff `θ₁ = 0 ∧ θ₂ = 0 ∧ θ₃ = θ_Y` (the exact
+/-- **Unbroken `u(1)_EM` photon stabilizer:** For any unit VEV `v0` (over a field: `v0 ≠ 0`),
+`(θ₁, θ₂, θ₃, θ_Y)` annihilates the vacuum iff `θ₁ = 0 ∧ θ₂ = 0 ∧ θ₃ = θ_Y` (the exact
 1-parameter electromagnetic subgroup generated by `Q = T₃ + Y`). -/
-theorem ewVacuumOrbit_kernel_iff_photon {K : Type*} [Field K] [CharZero K]
-    (v0 : K) (hv : v0 ≠ 0) (θ : K × K × K × K) :
+theorem ewVacuumOrbit_kernel_iff_photon {K : Type*} [CommRing K] [Invertible (2 : K)]
+    (v0 : K) (hv : IsUnit v0) (θ : K × K × K × K) :
     ewVacuumOrbit v0 θ = 0 ↔ θ.1 = 0 ∧ θ.2.1 = 0 ∧ θ.2.2.1 = θ.2.2.2 := by
-  have h2 : (1 / 2 : K) * v0 ≠ 0 := mul_ne_zero (by norm_num) hv
+  have h2 : IsUnit (⅟(2 : K) * v0) := (isUnit_of_invertible _).mul hv
   simp only [ewVacuumOrbit, LinearMap.coe_mk, AddHom.coe_mk, Prod.ext_iff, Prod.fst_zero,
-    Prod.snd_zero, mul_eq_zero, h2, false_or, true_and]
+    Prod.snd_zero, h2.mul_right_eq_zero, true_and]
   constructor
   · rintro ⟨hθ2, hθ1, hdiff⟩
     exact ⟨hθ1, hθ2, by linear_combination -hdiff⟩
@@ -338,23 +282,23 @@ theorem ewVacuumOrbit_kernel_iff_photon {K : Type*} [Field K] [CharZero K]
     exact ⟨hθ2, hθ1, by linear_combination -heq⟩
 
 /-- **Exact 3-Goldstone surjectivity (`W⁺_L, W⁻_L, Z_L`) and zero radial Higgs gauge shift:**
-For `v0 ≠ 0`, `ewVacuumOrbit v0` always has zero radial (`Re φ⁰`) component, and hits **every**
-3-Goldstone vector `(g₁, g₂, 0, g₃)` (`dim Im = 3`, eaten by `W±` and `Z`). -/
-theorem ewVacuumOrbit_goldstone_three_space {K : Type*} [Field K] [CharZero K]
-    (v0 : K) (hv : v0 ≠ 0) (g₁ g₂ g₃ : K) :
+For a unit `v0` (over a field: `v0 ≠ 0`), `ewVacuumOrbit v0` always has zero radial (`Re φ⁰`)
+component, and hits **every** 3-Goldstone vector `(g₁, g₂, 0, g₃)` (`dim Im = 3`, eaten by `W±`
+and `Z`). -/
+theorem ewVacuumOrbit_goldstone_three_space {K : Type*} [CommRing K] [Invertible (2 : K)]
+    (v0 : K) (hv : IsUnit v0) (g₁ g₂ g₃ : K) :
     (∀ θ, (ewVacuumOrbit v0 θ).2.2.1 = 0) ∧
     ∃ θ : K × K × K × K, ewVacuumOrbit v0 θ = (g₁, g₂, 0, g₃) := by
+  have e1 : v0 * Ring.inverse v0 = 1 := Ring.mul_inverse_cancel v0 hv
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
   refine ⟨fun _ => rfl, ?_⟩
-  refine ⟨(2 * g₂ / v0, 2 * g₁ / v0, 0, 2 * g₃ / v0), ?_⟩
-  ext <;> simp [ewVacuumOrbit] <;>
+  refine ⟨(2 * g₂ * Ring.inverse v0, 2 * g₁ * Ring.inverse v0, 0, 2 * g₃ * Ring.inverse v0), ?_⟩
+  ext <;> simp only [ewVacuumOrbit, LinearMap.coe_mk, AddHom.coe_mk] <;>
     first
     | ring1
-    | linear_combination (norm := ring1) g₁ * mul_inv_cancel₀ hv
-    | linear_combination (norm := ring1) g₂ * mul_inv_cancel₀ hv
-    | linear_combination (norm := ring1) g₃ * mul_inv_cancel₀ hv
-    | linear_combination (norm := ring1) (-g₁) * mul_inv_cancel₀ hv
-    | linear_combination (norm := ring1) (-g₂) * mul_inv_cancel₀ hv
-    | linear_combination (norm := ring1) (-g₃) * mul_inv_cancel₀ hv
+    | linear_combination g₁ * (v0 * Ring.inverse v0) * e2 + g₁ * e1
+    | linear_combination g₂ * (v0 * Ring.inverse v0) * e2 + g₂ * e1
+    | linear_combination g₃ * (v0 * Ring.inverse v0) * e2 + g₃ * e1
 
 /-- Quadratic gauge-boson mass form `(v² / 4) · (g₂² (W₁² + W₂²) + (g₂ W₃ - g_Y B)²)` after EWSB,
 and orthogonal Weinberg rotation `(Z, A) = ((g₂ W₃ - g_Y B), (g_Y W₃ + g₂ B))`:
@@ -370,22 +314,53 @@ theorem ewGaugeMassForm_orthogonal_split {R : Type*} [CommRing R]
       (g2 ^ 2 + gY ^ 2) * (W3 ^ 2 + B ^ 2) := by
   exact ⟨by ring, by ring⟩
 
+/-- `Ring.inverse x = y` as soon as `x * y = 1`. -/
+private theorem ringInverse_eq_of_mul_eq_one {K : Type*} [CommRing K] {x y : K}
+    (h : x * y = 1) : Ring.inverse x = y := by
+  have hu : IsUnit x := isUnit_of_mul_eq_one x y h
+  calc Ring.inverse x = Ring.inverse x * (x * y) := by rw [h, mul_one]
+    _ = (Ring.inverse x * x) * y := by ring
+    _ = y := by rw [Ring.inverse_mul_cancel x hu, one_mul]
+
 /-- **Tree-level custodial `M_W² / M_Z² = cos²θ_W` and `1 / e² = 1 / g₂² + 1 / g_Y²` identities:**
 With `mW_sq = g2² vSq / 4`, `mZ_sq = (g2² + gY²) vSq / 4`, `cosSq = g2² / (g2² + gY²)`,
-`sinSq = gY² / (g2² + gY²)`, and `eSq = g2² gY² / (g2² + gY²)`. -/
-theorem ew_tree_weinberg_cos_sin_identities {K : Type*} [Field K] [CharZero K]
-    (vSq g2 gY : K) (hv : vSq ≠ 0) (hg2 : g2 ≠ 0) (hgY : gY ≠ 0)
-    (hsum : g2 ^ 2 + gY ^ 2 ≠ 0) :
-    (g2 ^ 2 * vSq / 4) / ((g2 ^ 2 + gY ^ 2) * vSq / 4) = g2 ^ 2 / (g2 ^ 2 + gY ^ 2) ∧
-    g2 ^ 2 / (g2 ^ 2 + gY ^ 2) + gY ^ 2 / (g2 ^ 2 + gY ^ 2) = 1 ∧
-    1 / (g2 ^ 2 * gY ^ 2 / (g2 ^ 2 + gY ^ 2)) = 1 / g2 ^ 2 + 1 / gY ^ 2 := by
+`sinSq = gY² / (g2² + gY²)`, and `eSq = g2² gY² / (g2² + gY²)`, over any commutative ring in which
+`2`, `vSq`, `g2`, `gY` and `g2² + gY²` are units (over a characteristic-zero field: nonzero), with
+every quotient written via `Ring.inverse`. -/
+theorem ew_tree_weinberg_cos_sin_identities {K : Type*} [CommRing K]
+    (vSq g2 gY : K) (h2 : IsUnit (2 : K)) (hv : IsUnit vSq) (hg2 : IsUnit g2) (hgY : IsUnit gY)
+    (hsum : IsUnit (g2 ^ 2 + gY ^ 2)) :
+    (g2 ^ 2 * vSq * Ring.inverse 4) * Ring.inverse ((g2 ^ 2 + gY ^ 2) * vSq * Ring.inverse 4) =
+      g2 ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2) ∧
+    g2 ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2) + gY ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2) = 1 ∧
+    Ring.inverse (g2 ^ 2 * gY ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2)) =
+      Ring.inverse (g2 ^ 2) + Ring.inverse (gY ^ 2) := by
+  have h4 : IsUnit (4 : K) := by
+    have : (4 : K) = 2 * 2 := by norm_num
+    rw [this]; exact h2.mul h2
+  have e4 : (4 : K) * Ring.inverse 4 = 1 := Ring.mul_inverse_cancel _ h4
+  have ev : vSq * Ring.inverse vSq = 1 := Ring.mul_inverse_cancel _ hv
+  have eS : (g2 ^ 2 + gY ^ 2) * Ring.inverse (g2 ^ 2 + gY ^ 2) = 1 :=
+    Ring.mul_inverse_cancel _ hsum
+  have eg : g2 ^ 2 * Ring.inverse (g2 ^ 2) = 1 := Ring.mul_inverse_cancel _ (hg2.pow 2)
+  have eY : gY ^ 2 * Ring.inverse (gY ^ 2) = 1 := Ring.mul_inverse_cancel _ (hgY.pow 2)
   refine ⟨?_, ?_, ?_⟩
-  · rw [div_eq_div_iff (by simp [hsum, hv]) hsum]; ring
-  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (1) * (mul_inv_cancel₀ hsum)
-  · rw [one_div_div, div_add_div _ _ (pow_ne_zero 2 hg2) (pow_ne_zero 2 hgY),
-      div_eq_div_iff (by simp [hg2, hgY]) (by simp [hg2, hgY])]
-    ring
+  · have hZ : Ring.inverse ((g2 ^ 2 + gY ^ 2) * vSq * Ring.inverse 4) =
+        4 * Ring.inverse vSq * Ring.inverse (g2 ^ 2 + gY ^ 2) := by
+      apply ringInverse_eq_of_mul_eq_one
+      linear_combination (4 * Ring.inverse 4 * vSq * Ring.inverse vSq) * eS +
+        (4 * Ring.inverse 4) * ev + e4
+    rw [hZ]
+    linear_combination (g2 ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2) * 4 * Ring.inverse 4) * ev +
+      (g2 ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2)) * e4
+  · linear_combination eS
+  · have hE : Ring.inverse (g2 ^ 2 * gY ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2)) =
+        (g2 ^ 2 + gY ^ 2) * Ring.inverse (g2 ^ 2) * Ring.inverse (gY ^ 2) := by
+      apply ringInverse_eq_of_mul_eq_one
+      linear_combination (g2 ^ 2 * Ring.inverse (g2 ^ 2) * gY ^ 2 * Ring.inverse (gY ^ 2)) * eS +
+        (gY ^ 2 * Ring.inverse (gY ^ 2)) * eg + eY
+    rw [hE]
+    linear_combination Ring.inverse (gY ^ 2) * eg + Ring.inverse (g2 ^ 2) * eY
 
 /-- Renormalizable tree-level Higgs potential `V(Φ†Φ) = -μ² (Φ†Φ) + λ_H (Φ†Φ)²` written in terms
 of `phiSq = Φ†Φ`. -/
@@ -402,33 +377,32 @@ theorem higgsPotential_complete_square {R : Type*} [CommRing R]
   unfold higgsPotential
   ring
 
-/-- **Tree-level vacuum stability & spontaneous symmetry breaking (`λ_H > 0, v² > 0`):**
-1. At `Φ†Φ = v² / 2`, `V = -λ_H v⁴ / 4 < 0 = V(0)` (broken phase strictly lowers vacuum energy);
-2. For every `phiSq`, `V(v² / 2) ≤ V(phiSq)`;
-3. `V(phiSq) = V(v² / 2)` iff `phiSq = v² / 2` (unique global minimum on `Φ†Φ`). -/
-theorem higgsPotential_unique_global_min_of_pos_quartic
-    {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (lam vSq : F) (hlam : 0 < lam) (hv : 0 < vSq) :
-    higgsPotential (lam * vSq) lam (vSq / 2) = -lam * vSq ^ 2 / 4 ∧
-    higgsPotential (lam * vSq) lam (vSq / 2) < higgsPotential (lam * vSq) lam 0 ∧
-    (∀ phiSq : F, higgsPotential (lam * vSq) lam (vSq / 2) ≤
-      higgsPotential (lam * vSq) lam phiSq) ∧
+/-- **Tree-level vacuum stability & spontaneous symmetry breaking (`λ_H > 0, v² > 0`), over any
+strictly ordered commutative ring:** for every `φ₀` with `2 φ₀ = v²` (that is `φ₀ = v² / 2`),
+1. `4 · V(φ₀) = -λ_H v⁴ < 0 = V(0)` (broken phase strictly lowers vacuum energy);
+2. for every `phiSq`, `V(φ₀) ≤ V(phiSq)`;
+3. `V(phiSq) = V(φ₀)` iff `phiSq = φ₀` (unique global minimum on `Φ†Φ`). -/
+theorem higgsPotential_unique_global_min_of_pos_quartic_ring
+    {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+    (lam vSq φ₀ : F) (hlam : 0 < lam) (hv : 0 < vSq) (hφ₀ : 2 * φ₀ = vSq) :
+    4 * higgsPotential (lam * vSq) lam φ₀ = -lam * vSq ^ 2 ∧
+    higgsPotential (lam * vSq) lam φ₀ < higgsPotential (lam * vSq) lam 0 ∧
+    (∀ phiSq : F, higgsPotential (lam * vSq) lam φ₀ ≤ higgsPotential (lam * vSq) lam phiSq) ∧
     (∀ phiSq : F, higgsPotential (lam * vSq) lam phiSq =
-      higgsPotential (lam * vSq) lam (vSq / 2) ↔ phiSq = vSq / 2) := by
-  have hv_min : higgsPotential (lam * vSq) lam (vSq / 2) = -lam * vSq ^ 2 / 4 := by
-    unfold higgsPotential; ring
+      higgsPotential (lam * vSq) lam φ₀ ↔ phiSq = φ₀) := by
+  have hv_min : 4 * higgsPotential (lam * vSq) lam φ₀ = -lam * vSq ^ 2 := by
+    unfold higgsPotential
+    linear_combination (lam * (2 * φ₀ + vSq) - 2 * lam * vSq) * hφ₀
   have hv0 : higgsPotential (lam * vSq) lam 0 = 0 := by unfold higgsPotential; ring
   refine ⟨hv_min, ?_, ?_, ?_⟩
-  · rw [hv_min, hv0]
-    have hv2 : 0 < vSq ^ 2 := sq_pos_of_pos hv
+  · rw [hv0]
+    have hv2 : 0 < vSq ^ 2 := pow_pos hv 2
     nlinarith
   · intro phiSq
-    rw [hv_min]
     have h4 := higgsPotential_complete_square lam vSq phiSq
     have hsq : 0 ≤ lam * (2 * phiSq - vSq) ^ 2 := mul_nonneg hlam.le (sq_nonneg _)
     linarith
   · intro phiSq
-    rw [hv_min]
     have h4 := higgsPotential_complete_square lam vSq phiSq
     constructor
     · intro h
@@ -438,7 +412,26 @@ theorem higgsPotential_unique_global_min_of_pos_quartic
       · have hd : 2 * phiSq - vSq = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h0
         linarith
     · intro h
-      rw [h]; unfold higgsPotential; ring
+      rw [h]
+
+/-- **Tree-level vacuum stability, ordered-field form** (`ℝ`-facing corollary of
+`higgsPotential_unique_global_min_of_pos_quartic_ring` at `φ₀ = v² / 2`):
+1. At `Φ†Φ = v² / 2`, `V = -λ_H v⁴ / 4 < 0 = V(0)`;
+2. For every `phiSq`, `V(v² / 2) ≤ V(phiSq)`;
+3. `V(phiSq) = V(v² / 2)` iff `phiSq = v² / 2`. -/
+theorem higgsPotential_unique_global_min_of_pos_quartic
+    {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+    (lam vSq : F) (hlam : 0 < lam) (hv : 0 < vSq) :
+    higgsPotential (lam * vSq) lam (vSq / 2) = -lam * vSq ^ 2 / 4 ∧
+    higgsPotential (lam * vSq) lam (vSq / 2) < higgsPotential (lam * vSq) lam 0 ∧
+    (∀ phiSq : F, higgsPotential (lam * vSq) lam (vSq / 2) ≤
+      higgsPotential (lam * vSq) lam phiSq) ∧
+    (∀ phiSq : F, higgsPotential (lam * vSq) lam phiSq =
+      higgsPotential (lam * vSq) lam (vSq / 2) ↔ phiSq = vSq / 2) := by
+  obtain ⟨h1, h2, h3, h4⟩ :=
+    higgsPotential_unique_global_min_of_pos_quartic_ring lam vSq (vSq / 2) hlam hv (by ring)
+  refine ⟨?_, h2, h3, h4⟩
+  linear_combination h1 / 4
 
 /-- **Physical radial Higgs mass identity (`m_H² = 2 λ_H v²`), integer units:**
 Expanding `Φ†Φ = (v + H)² / 2` around the VEV `v`: whenever `2 φ₁ = (v + H)²` and `2 φ₀ = v²`,
@@ -544,12 +537,12 @@ structure SMMultiplet (K : Type*) where
   s2_su2_per_su3 : K
   hypercharge : K
 
-section FieldCharZero
+section SMData
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [Invertible (2 : K)] [Invertible (3 : K)] [Invertible (5 : K)]
 
 /-- Canonical `U(1)₁` quadratic Casimir `(3 / 5) · Y²` (`Q = T₃ + Y`) and Dynkin index on a multiplet. -/
-def c2U1 (m : SMMultiplet K) : K := (3 / 5 : K) * m.hypercharge ^ 2
+def c2U1 (m : SMMultiplet K) : K := 3 * ⅟(5 : K) * m.hypercharge ^ 2
 def s2U1 (m : SMMultiplet K) : K := m.dim3 * m.dim2 * c2U1 m
 def s2SU2 (m : SMMultiplet K) : K := m.dim3 * m.s2_su2_per_su3
 def s2SU3 (m : SMMultiplet K) : K := m.dim2 * m.s2_su3_per_su2
@@ -557,14 +550,14 @@ def s2SU3 (m : SMMultiplet K) : K := m.dim2 * m.s2_su3_per_su2
 /-- The five chiral Weyl multiplets of one Standard Model fermion generation:
 `Q_L = (3, 2, +1/6)`, `u_R^c = (3̄, 1, -2/3)`, `d_R^c = (3̄, 1, +1/3)`, `L_L = (1, 2, -1/2)`,
 `e_R^c = (1, 1, +1)`. -/
-def smQL : SMMultiplet K := ⟨3, 2, 4 / 3, 3 / 4, 1 / 2, 1 / 2, 1 / 6⟩
-def smURc : SMMultiplet K := ⟨3, 1, 4 / 3, 0, 1 / 2, 0, -(2 / 3)⟩
-def smDRc : SMMultiplet K := ⟨3, 1, 4 / 3, 0, 1 / 2, 0, 1 / 3⟩
-def smLL : SMMultiplet K := ⟨1, 2, 0, 3 / 4, 0, 1 / 2, -(1 / 2)⟩
+def smQL : SMMultiplet K := ⟨3, 2, 4 * ⅟(3 : K), 3 * ⅟(2 : K) ^ 2, ⅟(2 : K), ⅟(2 : K), ⅟(2 : K) * ⅟(3 : K)⟩
+def smURc : SMMultiplet K := ⟨3, 1, 4 * ⅟(3 : K), 0, ⅟(2 : K), 0, -(2 * ⅟(3 : K))⟩
+def smDRc : SMMultiplet K := ⟨3, 1, 4 * ⅟(3 : K), 0, ⅟(2 : K), 0, ⅟(3 : K)⟩
+def smLL : SMMultiplet K := ⟨1, 2, 0, 3 * ⅟(2 : K) ^ 2, 0, ⅟(2 : K), -⅟(2 : K)⟩
 def smERc : SMMultiplet K := ⟨1, 1, 0, 0, 0, 0, 1⟩
 
 /-- The complex Higgs scalar doublet `H = (1, 2, +1/2)`. -/
-def smHiggs : SMMultiplet K := ⟨1, 2, 0, 3 / 4, 0, 1 / 2, 1 / 2⟩
+def smHiggs : SMMultiplet K := ⟨1, 2, 0, 3 * ⅟(2 : K) ^ 2, 0, ⅟(2 : K), ⅟(2 : K)⟩
 
 def smGenFermions : List (SMMultiplet K) := [smQL, smURc, smDRc, smLL, smERc]
 
@@ -578,55 +571,99 @@ theorem sm_gen_dynkin_universal :
     (smGenFermions (K := K)).foldr (fun m acc => s2SU3 m + acc) 0 = 2 := by
   simp only [smGenFermions, smQL, smURc, smDRc, smLL, smERc, s2U1, s2SU2, s2SU3, c2U1,
     List.foldr]
-  refine ⟨by ring, by ring, by ring⟩
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize ⅟(2 : K) = i_a at e2 ⊢
+  generalize ⅟(3 : K) = i_b at e3 ⊢
+  generalize ⅟(5 : K) = i_c at e5 ⊢
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination ((2*i_a + 1)*(54*i_a^2*i_b^2*i_c - 6*i_a^2*i_c - 45*i_b^2*i_c - 3*i_c
+      + 2)) * e2 + (-4*i_a^2*(3*i_b + 1)*(6*i_a^2*i_c + 3*i_c - 2)) * e3 + (72*i_a^2*i_b^2) * e5
+  · linear_combination (2) * e2
+  · linear_combination (2) * e2
 
 /-- 1-loop gauge beta coefficients `(b₁, b₂, b₃)` as functions of `(N_gen, N_H)` derived from
 `-(11 / 3) C_A + (2 / 3) ∑_Weyl S₂ + (1 / 3) ∑_scalar S₂` (convention `d(α_i⁻¹)/d(ln μ) = -b_i/(2π)`). -/
 def smBeta1 (nGen nH : K) : K :=
-  -(11 / 3 : K) * 0 +
-  (2 / 3 : K) * nGen * ((smGenFermions (K := K)).foldr (fun m acc => s2U1 m + acc) 0) +
-  (1 / 3 : K) * nH * s2U1 (smHiggs (K := K))
+  -(11 * ⅟(3 : K)) * 0 +
+  (2 * ⅟(3 : K)) * nGen * ((smGenFermions (K := K)).foldr (fun m acc => s2U1 m + acc) 0) +
+  ⅟(3 : K) * nH * s2U1 (smHiggs (K := K))
 
 def smBeta2 (nGen nH : K) : K :=
-  -(11 / 3 : K) * 2 +
-  (2 / 3 : K) * nGen * ((smGenFermions (K := K)).foldr (fun m acc => s2SU2 m + acc) 0) +
-  (1 / 3 : K) * nH * s2SU2 (smHiggs (K := K))
+  -(11 * ⅟(3 : K)) * 2 +
+  (2 * ⅟(3 : K)) * nGen * ((smGenFermions (K := K)).foldr (fun m acc => s2SU2 m + acc) 0) +
+  ⅟(3 : K) * nH * s2SU2 (smHiggs (K := K))
 
 def smBeta3 (nGen nH : K) : K :=
-  -(11 / 3 : K) * 3 +
-  (2 / 3 : K) * nGen * ((smGenFermions (K := K)).foldr (fun m acc => s2SU3 m + acc) 0) +
-  (1 / 3 : K) * nH * s2SU3 (smHiggs (K := K))
+  -(11 * ⅟(3 : K)) * 3 +
+  (2 * ⅟(3 : K)) * nGen * ((smGenFermions (K := K)).foldr (fun m acc => s2SU3 m + acc) 0) +
+  ⅟(3 : K) * nH * s2SU3 (smHiggs (K := K))
 
 /-- **Generation-independence of 1-loop differences `b_i - b_j`:**
 For arbitrary `(nGen, nH)`, `nGen` cancels identically out of `b₁ - b₂`, `b₂ - b₃`, and `b₃ - b₁`;
 only pure-gauge Casimirs and the Higgs doublet `nH` contribute to differential 1-loop running. -/
 theorem sm_oneLoop_differences_independent_of_nGen (nGen nH : K) :
-    smBeta1 nGen nH - smBeta2 nGen nH = (22 / 3 : K) - (1 / 15 : K) * nH ∧
-    smBeta2 nGen nH - smBeta3 nGen nH = (11 / 3 : K) + (1 / 6 : K) * nH ∧
-    smBeta3 nGen nH - smBeta1 nGen nH = -11 - (1 / 10 : K) * nH := by
+    smBeta1 nGen nH - smBeta2 nGen nH = 22 * ⅟(3 : K) - ⅟(3 : K) * ⅟(5 : K) * nH ∧
+    smBeta2 nGen nH - smBeta3 nGen nH = 11 * ⅟(3 : K) + ⅟(2 : K) * ⅟(3 : K) * nH ∧
+    smBeta3 nGen nH - smBeta1 nGen nH = -11 - ⅟(2 : K) * ⅟(5 : K) * nH := by
   unfold smBeta1 smBeta2 smBeta3
   rw [sm_gen_dynkin_universal.1, sm_gen_dynkin_universal.2.1, sm_gen_dynkin_universal.2.2]
   simp only [smHiggs, s2U1, s2SU2, s2SU3, c2U1]
-  exact ⟨by ring, by ring, by ring⟩
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize ⅟(2 : K) = i_a at e2 ⊢
+  generalize ⅟(3 : K) = i_b at e3 ⊢
+  generalize ⅟(5 : K) = i_c at e5 ⊢
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination (-nH*i_b*(10*i_a^2*i_c - 2*i_a^2 + 2*i_a*i_c - i_a + i_c)) * e2
+      + (-4*nH*i_a^3*i_b*(5*i_c - 1)) * e3 + (12*nH*i_a^3*i_b^2) * e5
+  · ring
+  · linear_combination (6*nH*i_a^2*i_b*i_c - 2*nH*i_a^2*i_c - nH*i_a*i_c + 66*i_a*i_b - 22*i_a
+      + 33*i_b - 11) * e2 + (-4*i_a^2*(nH*i_a*i_c + 165*i_b*i_c - 33*i_b + 11)) * e3
+      + (132*i_a^2*i_b*(3*i_b - 1)) * e5
 
 /-- **Exact Standard Model 1-loop beta triple at `(N_gen, N_H) = (3, 1)`:**
 `(b₁, b₂, b₃) = (41 / 10, -19 / 6, -7)`, electromagnetic slope `(5 / 3) b₁ + b₂ = 11 / 3`, and
 Weinberg slope difference `b₁ - b₂ = 109 / 15`. -/
 theorem sm_oneLoop_betas_three_gen :
-    smBeta1 (3 : K) 1 = 41 / 10 ∧
-    smBeta2 (3 : K) 1 = -(19 / 6) ∧
+    smBeta1 (3 : K) 1 = 41 * ⅟(2 : K) * ⅟(5 : K) ∧
+    smBeta2 (3 : K) 1 = -(19 * ⅟(2 : K) * ⅟(3 : K)) ∧
     smBeta3 (3 : K) 1 = -7 ∧
-    (5 / 3 : K) * smBeta1 (3 : K) 1 + smBeta2 (3 : K) 1 = 11 / 3 ∧
-    smBeta1 (3 : K) 1 - smBeta2 (3 : K) 1 = 109 / 15 := by
+    5 * ⅟(3 : K) * smBeta1 (3 : K) 1 + smBeta2 (3 : K) 1 = 11 * ⅟(3 : K) ∧
+    smBeta1 (3 : K) 1 - smBeta2 (3 : K) 1 = 109 * ⅟(3 : K) * ⅟(5 : K) := by
   unfold smBeta1 smBeta2 smBeta3
   rw [sm_gen_dynkin_universal.1, sm_gen_dynkin_universal.2.1, sm_gen_dynkin_universal.2.2]
   simp only [smHiggs, s2U1, s2SU2, s2SU3, c2U1]
-  refine ⟨by ring, by ring, by ring, by ring, by ring⟩
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize ⅟(2 : K) = i_a at e2 ⊢
+  generalize ⅟(3 : K) = i_b at e3 ⊢
+  generalize ⅟(5 : K) = i_c at e5 ⊢
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · linear_combination (-246*i_a^2*i_b*i_c + 82*i_a^2*i_c - 24*i_a*i_b
+      + 41*i_a*i_c - 12*i_b) * e2 + (4*i_a^2*(41*i_a*i_c + 60*i_b*i_c - 12*i_b)) * e3
+      + (-144*i_a^2*i_b^2) * e5
+  · linear_combination (10*i_b) * e2
+  · linear_combination (-7) * e3
+  · linear_combination (i_b*(30*i_a^2*i_b*i_c - 2*i_a^2 - 120*i_a*i_b + 41*i_a - 60*i_b
+      + 21)) * e2 + (4*i_a^2*i_b*(15*i_a*i_b*i_c - 3*i_a*i_b - i_a
+      + 900*i_b^2*i_c - 180*i_b^2 - 15*i_b*i_c + 3*i_b + 21)) * e3 + (-36*i_a^2*i_b^3*(i_a
+      + 60*i_b - 21)) * e5
+  · linear_combination (-i_b*(10*i_a^2*i_c - 2*i_a^2 - 218*i_a*i_c + 43*i_a - 109*i_c + 22)) * e2
+      + (-4*i_a^2*i_b*(i_a - 22)*(5*i_c - 1)) * e3 + (12*i_a^2*i_b^2*(i_a - 22)) * e5
+
+noncomputable local instance invertibleFiveReal : Invertible (5 : ℝ) :=
+  invertibleOfNonzero (by norm_num)
 
 /-- Consistency bridge with `EwVevGaps.oneLoopB0`: `smBeta2 3 1 = EwVevGaps.oneLoopB0 2 6 (1/2)`. -/
 theorem smBeta2_eq_ewVevGaps_oneLoopB0 :
     smBeta2 (3 : ℝ) 1 = QOU.StandardModel.EwVevGaps.oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2) := by
   rw [sm_oneLoop_betas_three_gen.2.1, QOU.StandardModel.EwVevGaps.b0_su2_sm]
+  simp only [invOf_eq_inv]
+  norm_num
 
 /-- General Machacek–Vaughn 2-loop gauge-matter rational matrix entry `b_{ij}(nGen, nH)` (`i, j ∈ Fin 3`):
 `- (34 / 3) C₂(G_i)² δ_{ij} + nGen ∑_f S₂^(i)(f) ((10 / 3) C₂(G_i) δ_{ij} + 2 C₂^(j)(f))
@@ -653,37 +690,62 @@ def smKron : ℕ → ℕ → K
   | _, _ => 0
 
 def smTwoLoopTerm (i j : ℕ) (m : SMMultiplet K) : K :=
-  multipletS2 i m * ((10 / 3 : K) * smC2Adjoint i * smKron i j + 2 * multipletC2 j m)
+  multipletS2 i m * ((10 * ⅟(3 : K)) * smC2Adjoint i * smKron i j + 2 * multipletC2 j m)
 
 def smTwoLoopBeta (nGen nH : K) (i j : ℕ) : K :=
-  (-(34 / 3 : K)) * (smC2Adjoint i) ^ 2 * smKron i j +
+  (-(34 * ⅟(3 : K))) * (smC2Adjoint i) ^ 2 * smKron i j +
     nGen * (smTwoLoopTerm i j (smQL (K := K)) +
       smTwoLoopTerm i j (smURc (K := K)) +
       smTwoLoopTerm i j (smDRc (K := K)) +
       smTwoLoopTerm i j (smLL (K := K)) +
       smTwoLoopTerm i j (smERc (K := K))) +
     nH * (multipletS2 i (smHiggs (K := K)) *
-      ((2 / 3 : K) * smC2Adjoint i * smKron i j + 4 * multipletC2 j (smHiggs (K := K))))
+      ((2 * ⅟(3 : K)) * smC2Adjoint i * smKron i j + 4 * multipletC2 j (smHiggs (K := K))))
 
 /-- **Exact 2-loop Machacek–Vaughn rational matrix `b_{ij}` of the Standard Model (`N_gen = 3, N_H = 1`):**
 Derived directly from the Casimir/Dynkin data of `(Q_L, u_R^c, d_R^c, L_L, e_R^c, H)`:
 `[[199/50, 27/10, 44/5], [9/10, 35/6, 12], [11/10, 9/2, -26]]`. -/
 theorem sm_twoLoop_matrix_three_gen :
-    smTwoLoopBeta (3 : K) 1 0 0 = 199 / 50 ∧
-    smTwoLoopBeta (3 : K) 1 0 1 = 27 / 10 ∧
-    smTwoLoopBeta (3 : K) 1 0 2 = 44 / 5 ∧
-    smTwoLoopBeta (3 : K) 1 1 0 = 9 / 10 ∧
-    smTwoLoopBeta (3 : K) 1 1 1 = 35 / 6 ∧
+    smTwoLoopBeta (3 : K) 1 0 0 = 199 * ⅟(2 : K) * ⅟(5 : K) ^ 2 ∧
+    smTwoLoopBeta (3 : K) 1 0 1 = 27 * ⅟(2 : K) * ⅟(5 : K) ∧
+    smTwoLoopBeta (3 : K) 1 0 2 = 44 * ⅟(5 : K) ∧
+    smTwoLoopBeta (3 : K) 1 1 0 = 9 * ⅟(2 : K) * ⅟(5 : K) ∧
+    smTwoLoopBeta (3 : K) 1 1 1 = 35 * ⅟(2 : K) * ⅟(3 : K) ∧
     smTwoLoopBeta (3 : K) 1 1 2 = 12 ∧
-    smTwoLoopBeta (3 : K) 1 2 0 = 11 / 10 ∧
-    smTwoLoopBeta (3 : K) 1 2 1 = 9 / 2 ∧
+    smTwoLoopBeta (3 : K) 1 2 0 = 11 * ⅟(2 : K) * ⅟(5 : K) ∧
+    smTwoLoopBeta (3 : K) 1 2 1 = 9 * ⅟(2 : K) ∧
     smTwoLoopBeta (3 : K) 1 2 2 = -26 := by
   dsimp only [smTwoLoopBeta, smTwoLoopTerm, smC2Adjoint, smKron, smQL, smURc, smDRc, smLL, smERc,
     smHiggs, multipletS2, multipletC2, s2U1, s2SU2, s2SU3, c2U1]
-  refine ⟨by ring, by ring, by ring, by ring, by ring, by ring, by ring, by ring, ?_⟩
-  ring
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize ⅟(2 : K) = i_a at e2 ⊢
+  generalize ⅟(3 : K) = i_b at e3 ⊢
+  generalize ⅟(5 : K) = i_c at e5 ⊢
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · linear_combination (i_c^2*(116640*i_a^7*i_b^4 - 1440*i_a^7 + 58320*i_a^6*i_b^4 - 720*i_a^6
+      + 29160*i_a^5*i_b^4 - 360*i_a^5 - 114372*i_a^4*i_b^4 + 1412*i_a^4 - 22032*i_a^3*i_b^4
+      + 364*i_a^3 - 11016*i_a^2*i_b^4 + 182*i_a^2 - 5508*i_a*i_b^4
+      + 91*i_a - 2754*i_b^4 - 54)) * e2 + (-16*i_a^4*i_c^2*(3*i_b + 1)*(9*i_b^2
+      + 1)*(180*i_a^4 - 199*i_a + 54)) * e3
+  · linear_combination (9*i_a*i_c*(1440*i_a^6*i_b^2 - 160*i_a^6 + 720*i_a^5*i_b^2 - 80*i_a^5
+      + 360*i_a^4*i_b^2 - 40*i_a^4 - 36*i_a^3*i_b^2 + 4*i_a^3 + 12*i_a^2 + 6*i_a + 3)) * e2
+      + (-144*i_a^5*i_c*(20*i_a^3 - 3)*(3*i_b + 1)) * e3
+  · linear_combination (-4*i_c*(2*i_a + 1)*(270*i_b^3 - 11)) * e2 + (176*i_a^2*i_c*(9*i_b^2
+      + 3*i_b + 1)) * e3
+  · linear_combination (3*i_a*i_c*(360*i_a^4*i_b^2 - 40*i_a^4
+      + 180*i_a^3*i_b^2 - 20*i_a^3 - 18*i_a^2*i_b^2 + 2*i_a^2 + 6*i_a + 3)) * e2
+      + (-24*i_a^4*i_c*(10*i_a^2 - 3)*(3*i_b + 1)) * e3
+  · linear_combination (1008*i_a^5*i_b - 336*i_a^5 + 504*i_a^4*i_b - 168*i_a^4
+      + 252*i_a^3*i_b - 84*i_a^3 + 126*i_a^2*i_b + 63*i_a*i_b + 136*i_b) * e2 + (-672*i_a^6) * e3
+  · linear_combination (12) * e2 + (24*i_a) * e3
+  · linear_combination (-i_a*i_c*(396*i_a^2*i_b^2 - 44*i_a^2 + 180*i_a*i_b^2 - 22*i_a
+      + 90*i_b^2 - 11)) * e2 + (88*i_a^4*i_c*(3*i_b + 1)) * e3
+  · linear_combination (9*i_a*(2*i_a + 1)) * e2
+  · linear_combination (2*(153*i_b - 13)) * e2 + (-52*i_a) * e3
 
-end FieldCharZero
+end SMData
 
 end SMBetaFunctions
 
@@ -694,6 +756,9 @@ section WeinbergAndRGThresholds
 section AlgebraicIdentities
 
 variable {K : Type*} [Field K] [CharZero K]
+
+noncomputable local instance invertibleFiveOfCharZero : Invertible (5 : K) :=
+  invertibleOfNonzero (by norm_num)
 
 /-- Inverse electromagnetic coupling `(5 / 3) α₁⁻¹ + α₂⁻¹` in canonical `SU(5)` / `F = V₂ ⊕ W₃*`
 normalization (`α_Y⁻¹ = (5 / 3) α₁⁻¹`). -/
@@ -722,9 +787,9 @@ theorem weinberg_universal_shift_from_three_eighths (invA1 invA2 : K)
   linear_combination (-3 / 8 : K) * mul_inv_cancel₀ hEM
 
 /-- 1-loop evolved inverse couplings `α_i⁻¹(t) = α_i⁻¹(0) + b_i · t` (`t = ln(μ_UV / μ) / (2π)`). -/
-def runOneLoop1 (invA1_0 t : K) : K := invA1_0 + smBeta1 (3 : K) 1 * t
-def runOneLoop2 (invA2_0 t : K) : K := invA2_0 + smBeta2 (3 : K) 1 * t
-def runOneLoop3 (invA3_0 t : K) : K := invA3_0 + smBeta3 (3 : K) 1 * t
+noncomputable def runOneLoop1 (invA1_0 t : K) : K := invA1_0 + smBeta1 (3 : K) 1 * t
+noncomputable def runOneLoop2 (invA2_0 t : K) : K := invA2_0 + smBeta2 (3 : K) 1 * t
+noncomputable def runOneLoop3 (invA3_0 t : K) : K := invA3_0 + smBeta3 (3 : K) 1 * t
 
 /-- **Georgi–Quinn–Weinberg 1-loop running identity from `sin²θ_W⁰ = 3 / 8`:**
 Starting from `α₁⁻¹(0) = α₂⁻¹(0) = invAUV`, for every RG log-step `t = ln(μ_UV / μ) / (2π)` with
@@ -739,6 +804,7 @@ theorem georgi_quinn_weinberg_oneLoop_identity (invAUV t : K)
       (3 / 8 : K) - (109 / 24 : K) * t /
         invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) := by
   have hb := sm_oneLoop_betas_three_gen (K := K)
+  simp only [invOf_eq_inv] at hb
   have hem_eq : invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) =
       (8 / 3 : K) * invAUV + (11 / 3 : K) * t := by
     unfold invAlphaEMOf runOneLoop1 runOneLoop2
@@ -761,6 +827,7 @@ theorem strong_coupling_oneLoop_from_unification (invAUV t : K) :
       (3 / 8 : K) * invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) -
         (67 / 8 : K) * t := by
   have hb := sm_oneLoop_betas_three_gen (K := K)
+  simp only [invOf_eq_inv] at hb
   unfold runOneLoop3 runOneLoop1 runOneLoop2 invAlphaEMOf
   rw [hb.1, hb.2.1, hb.2.2.1]
   ring
@@ -779,6 +846,7 @@ theorem smTriangleInv_oneLoop_rg_invariant (invA1_0 invA2_0 invA3_0 t : K) :
     smTriangleInv invA1_0 invA2_0 invA3_0 =
       69 * invAlphaEMOf invA1_0 invA2_0 - 402 * invA2_0 + 218 * invA3_0 := by
   have hb := sm_oneLoop_betas_three_gen (K := K)
+  simp only [invOf_eq_inv] at hb
   refine ⟨?_, ?_⟩
   · unfold smTriangleInv runOneLoop1 runOneLoop2 runOneLoop3
     rw [hb.1, hb.2.1, hb.2.2.1]
@@ -794,6 +862,7 @@ theorem sm_oneLoop_unification_iff_triangle_zero (invA1 invA2 invA3 : K) :
       runOneLoop2 invA2 t = runOneLoop3 invA3 t) ↔
       smTriangleInv invA1 invA2 invA3 = 0 := by
   have hb := sm_oneLoop_betas_three_gen (K := K)
+  simp only [invOf_eq_inv] at hb
   constructor
   · rintro ⟨t, h12, h23⟩
     have hinv := (smTriangleInv_oneLoop_rg_invariant invA1 invA2 invA3 t).1
@@ -815,6 +884,9 @@ end AlgebraicIdentities
 section OrderedThresholdBounds
 
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+
+noncomputable local instance invertibleFiveOfOrdered : Invertible (5 : F) :=
+  invertibleOfNonzero (by norm_num)
 
 /-- **Honest minimal-SM single-step `α_s(M_Z)` bound:**
 Whenever `23862 α_EM⁻¹ > 2834000` (that is `α_EM⁻¹ > 2834000 / 23862 ≈ 118.8`, a threshold derived
