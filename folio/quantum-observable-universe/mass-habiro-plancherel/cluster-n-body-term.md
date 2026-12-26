@@ -7,6 +7,6 @@ Let $\mathcal{B}_K$ be the nuclear core of a nucleus with nucleon set $N$, $|N| 
 \]
 ```
 
-The terms add up to the logarithm of the whole trace, $\sum_{n=1}^{A} V_n = \log \mathrm{tr}_M(\mathcal{B}_K)$, because [the cell expansion is exhaustive](#thm:cell-expansion-exhaustive). The trace multiplies over split unions, so its logarithm adds over them. By [the theorem on connected clusters](#thm:cell-expansion-connected), a cluster of nucleons that splits into two unlinked parts therefore contributes zero. This is why the logarithm is expanded and not the trace itself, whose cell terms do not vanish on unlinked nucleons.
+The terms add up to the logarithm of the whole trace, $\sum_{n=1}^{A} V_n = \log \mathrm{tr}_M(\mathcal{B}_K)$, because [the cell expansion is exhaustive](#thm:cell-expansion-exhaustive). The trace multiplies over split unions, so its logarithm adds over them. By [the cell expansion theorem](#thm:cell-expansion-connected), a cluster of nucleons that splits into two unlinked parts therefore contributes zero. This is why the logarithm is expanded and not the trace itself, whose cell terms do not vanish on unlinked nucleons.
 
 Without a logarithm, the same data are the cell factors $\prod_{T \subseteq S} \mathrm{tr}_M(\mathcal{B}_T)^{(-1)^{|S| - |T|}}$, which are defined wherever the traces are units.
