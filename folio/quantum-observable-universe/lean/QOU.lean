@@ -3286,6 +3286,7 @@ import QOU.Gravity.PalatiniTraceReversal
 import QOU.Gravity.StressEnergyConservation
 import QOU.Gravity.VacuumCouplingDropsOut
 import QOU.Gravity.ChargedMatterCoupling
+import QOU.Gravity.ChargeFromDeformation
 import QOU.GrobnerShirshov.BlockSplayPBW
 import QOU.GrobnerShirshov.ElectricalTL
 import QOU.GrobnerShirshov.FilteredSplayPBW
@@ -3816,6 +3817,8 @@ import QOU.MassTheory.PretzelBlochClass
 import QOU.MassTheory.PretzelFiveTwoComparison
 import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.ProtonConstantNoGo
+import QOU.MassTheory.ProtonStrandRigidity
+import QOU.MassTheory.ProtonTraceNoGo
 import QOU.MassTheory.ProtonFreeEndToEndMassLadderBridge
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveAndMuonGapTopDownBridge
@@ -4138,6 +4141,7 @@ import QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay
 import QOU.Nuclear.AomegaM2BPSCohomology
 import QOU.Nuclear.ArrangementComplementSymmetry
 import QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge
+import QOU.Nuclear.BagRadiusUndetermined
 import QOU.Nuclear.BarEvenJet
 import QOU.Nuclear.BarOddAntisymOffDiagonal
 import QOU.Nuclear.BarOddLadderEdgeSuppression
@@ -5431,6 +5435,7 @@ import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
 import QOU.StandardModel.TauPositivityThreshold
 import QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge
 import QOU.StandardModel.ThetaQcdFramingCp
+import QOU.StandardModel.ThresholdPeriodBound
 import QOU.StandardModel.TopHelicityAndWBosonDecaysBridge
 import QOU.StandardModel.TopWidthGoldstoneEquivalenceAndNoToponiumBridge
 import QOU.StandardModel.TorusLinkElectroweakSchurRatio

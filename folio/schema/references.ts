@@ -3016,6 +3016,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kawarabayashi-suzuki1966" },
   { id: "riazuddin-fayyazuddin1966" },
   { id: "golterman-peris2000" },
+  { id: "chodos-jaffe-johnson-thorn-weisskopf1974" },
+  { id: "degrand-jaffe-johnson-kiskis1975" },
+  { id: "bernotas-simonis2012" },
   { id: "kaplan-manohar1986" },
   { id: "dashen1969" },
 
