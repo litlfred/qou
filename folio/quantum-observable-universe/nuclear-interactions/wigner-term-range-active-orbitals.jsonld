@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-wigner-term-range-active-orbitals",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:wigner-term-range-active-orbitals",
+  "kind": "proposition",
+  "title": "The range of the Wigner term is set by the active orbitals",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wigner-term-range-active-orbitals"
+  ],
+  "cites": [
+    "references/satula1997"
+  ],
+  "tags": [
+    "wigner",
+    "pairing",
+    "isobaric"
+  ],
+  "leanRef": "qou:QOU.Nuclear.WignerRangeFromPairStrength.localized_iff_deep_strength_zero",
+  "text": "wigner-term-range-active-orbitals.md",
+  "provenance": "authored"
+}
