@@ -1,6 +1,11 @@
-# RT-3 blind round-trip audit, pass 22 (bean qou-da6d)
+# RT-3 blind round-trip audit, pass 48 (bean qou-da6d)
 
-Date: 2026-12-26. Epic qou-ncxf. Method as in passes 4–21: four blind legs
+Renumbered from "pass 22" (PR #19597): passes 22–47 had already run on
+2026-12-22/23 but were not logged in the bean, so the earlier name collided
+with `2026-12-22-roundtrip-blind-audit-pass22.md`. The blocks did not overlap:
+the draw used `--unaudited`, which skips every label in earlier pass records.
+
+Date: 2026-12-26. Epic qou-ncxf. Method as in passes 4–47: four blind legs
 (A Lean statement, B Lean proof, C narrative proof, D narrative statement),
 each reading only its own packet; findings adjudicated against the real files.
 "verified" = checked against the source by the adjudicator; "agent" = blind-leg
@@ -9,11 +14,9 @@ decisions (§4).
 
 ## 1. Sample
 
-The population is now 1,099 blocks (881 at pass 21), so offsets no longer line
-up with earlier draws: offset 470 gave only 4 unaudited blocks. This pass uses
-`scripts/roundtrip-blind-sample.py 24 --offset 0 --unaudited`, which skips every
-label named in an earlier pass record, and takes the first 20. Cumulative:
-445 of 1,099.
+Pass 47 completed the then-population of 938. The population is now 1,099,
+so this pass draws from the blocks added since:
+`scripts/roundtrip-blind-sample.py 24 --offset 0 --unaudited`, first 20.
 
 ## 2. Lean proof classes
 
