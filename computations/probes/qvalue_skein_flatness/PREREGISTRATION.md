@@ -57,3 +57,42 @@ Reading fixed in advance:
 - H1 passes: the six-decay miss is a small-sample or shell effect, not a structural one.
 
 Also reported, without a rule: median `Q_bare/Q_exp` in bins A < 20, 20–59, 60–149, ≥ 150.
+
+## Result (run 2026-12-26, `probe.py`, 69 s; `result.json`, `probe.out.txt`)
+
+The probe reproduced the producer's six `delta_ln_P_D` values to better than `1e-40` first.
+Population: 1018 measured β⁻ decays.
+
+| test | ρ | rule | verdict |
+|---|---|---|---|
+| H1: `Q_bare` vs `Q_exp` | −0.375 | ≥ 0.5 tracks, < 0.2 flat | **flat** (it even runs backwards) |
+| H2: `Δ` vs `x_a` (asymmetry shape) | −0.464 | \|ρ\| ≥ 0.5 | below |
+| H2: `Δ` vs `x_c` (Coulomb shape) | −0.894 | \|ρ\| ≥ 0.5 | **passes** |
+| reference: `Q_exp` vs `x_a` | +0.475 | — | — |
+| reference: `Q_exp` vs `x_c` | −0.623 | — | — |
+| side: `Q_bare` vs `A` | +0.804 | — | — |
+| side: `Q_exp` vs `A` | −0.556 | — | — |
+| side (neutrons first): `Q_bare` vs `Q_exp` | −0.344 | — | — |
+
+Median `Q_bare/Q_exp`: 0.0086 (A < 20), 0.0085 (20–59), 0.032 (60–149), 0.25 (≥ 150).
+`Q_bare` grows with A (median 0.08 to 0.48 MeV) while `Q_exp` falls (16 to 2 MeV).
+
+By the reading fixed in advance, H1 fails and H2 passes: "the right shape, wrong map to MeV".
+
+**Caveat on the H2 pass, from an unregistered follow-up** (`followup_by_A_band.py`, written after
+the run, so it is a reading, not a test). `x_c = Z/A^{1/3}` rises with A, and so does `|Δ|`. Inside
+fixed A bands the Coulomb correlation disappears (|ρ| ≤ 0.07 for A < 160), so the H2 pass through
+`x_c` is mostly the size of the nucleus. The asymmetry shape is different: inside every band
+`ρ(Δ, x_a)` is −0.48, −0.65, −0.69, −0.70, −0.76, against `ρ(Q_exp, x_a)` of +0.86 to +0.88
+(+0.43 above A = 160).
+
+Reading (scope a):
+- The signed log-ratio `Δ` does carry the asymmetry shape at fixed A, with the opposite sign to Q.
+- On top of that sits an offset that grows with A and flips the sign of `Δ` (749 of 1018 are
+  negative). The absolute value in `Q_bare = |Δ|·…` then scrambles the order across the chart,
+  which is why the formula is flat.
+- The miss is structural, not a scale or shell-factor problem: no constant factor turns a
+  rank correlation of −0.37 into a positive one.
+- Not claimed: that a derived offset would repair it. Removing the offset by fitting it to the
+  data would be fitting against the target. A repair needs the offset derived from the skein
+  side first.
