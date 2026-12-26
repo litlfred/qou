@@ -23,6 +23,7 @@ The conjecture contains two claims, and they have different answers.
    every `n` it is a braid representation in which each half-twist is an algebra image of the one
    two-body crossing (`BridgeAHeckeNStrand`, already on main). New: the Lagrangian, inserted on
    every strand of `A^{⊗n}`, commutes with the whole monodromy. This uses only the braiding.
+   This is locality of the *braiding*, not of an energy: see "Which operator this is about" in §2.
 2. **The Hecke relation: not a consequence of the axioms.** The tower the masses use needs the
    crossing `B = β_{V,V}` of the fundamental object to have two eigenvalues. The `q`-faithful
    quantum observable universe already in the repository satisfies every axiom of the Lean
@@ -78,6 +79,24 @@ coform and volume conditions but had not been checked against the remaining axio
 the crossing of `V`. In the `q`-faithful model the crossing of `A` is an involution and the crossing
 of `V` is not, so the sector built on `A` is not the tower built on `V`.
 
+**Which operator this is about** (added 2026-12-26). `lagrangian_flat` is about the sum of
+one-strand copies of `ℒ_q`, an endomorphism of `A` alone. By construction that sum has no interaction
+between strands. It is not the operator obtained from the frame coaction `δ`. For a particle with
+strands `X` that operator is `P_X = (χ ⊗ 1) ∘ δ_X`, with `χ : A → 1` a contraction, and the
+interaction of two groups of strands is `P_{X⊗Y} − P_X ⊗ 1 − 1 ⊗ P_Y`.
+
+* For the calculus of least dimension, with `d` the loop value, `P` has a two-strand term
+  proportional to `d − 2`. On three strands of top spin the pair terms leave a remainder
+  proportional to `(d − 2)²(d² + d − 1)`. Where this is not zero, `P` on `X^{⊗n}` is not the sum of
+  its one-strand and two-strand terms.
+* This does not contradict the table. There, "local" means that the half-twist `σ_i` is the image of
+  the one two-body crossing on strands `i, i + 1`. `P` is natural, so it too commutes with every
+  braid, although it is not a sum of local terms.
+* So no theorem here says that an energy, or the interaction in the action, is a sum over pairs.
+
+The statements about `P` have Lean proofs that are not yet on main; the value on each spin also uses
+the standard eigenvalues of the double braiding, which are not proved there.
+
 ## 3. A simple fundamental object is not enough, and not needed
 
 In the model above `V` is a sum of two weight lines, so one could hope that requiring `V` simple
@@ -110,7 +129,8 @@ the model of §1 the crossing has three eigenvalues, so the rank is at least thr
 * §3 is about operators on the fibre. The category of `N`-modules, and an object `A` in it
   satisfying the axioms, are not built.
 * The action's `n`-body sector is still a reading, not a definition in the paper: the text defines
-  `ℒ_q` on one object only.
+  `ℒ_q` on one object only. The reading used here, one copy of `ℒ_q` per strand, leaves out the
+  interaction that the frame coaction gives (§2).
 
 ## 5. Consequence for the scorecard
 
