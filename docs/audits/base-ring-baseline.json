@@ -609,9 +609,6 @@
   "HeckeTemperleyLieb/SpechtFinrankWired.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/SpechtIrreducible.lean": {
-   "field-class": 5
-  },
   "HeckeTemperleyLieb/SpechtRegularMultiplicity.lean": {
    "field-class": 1
   },
@@ -632,9 +629,6 @@
   },
   "HeckeTemperleyLieb/TwGramRankOne.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/WedderburnSn.lean": {
-   "field-class": 4
   },
   "HeckeTemperleyLieb/WenzlWeightLevelR.lean": {
    "field-class": 1

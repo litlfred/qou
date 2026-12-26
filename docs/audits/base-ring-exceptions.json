@@ -36,6 +36,11 @@
    "pr": "branch claude/ihy2-hecke-branched-basis-7rv0kw — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22: the block trace lemma LinearMap.trace_comp_eq_sum_blocks is over any commutative ring, in the same file. Only the Hecke application is over a field, because the block decomposition HeckeBranched.phi rests on heckeWedderburnF, proved only over fields."
   },
+  "BraidKnotOctonion/HeckeCharacterPairQuantumIntegers.lean": {
+   "field-class": 1,
+   "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] blockChar_eq_heckeChar, field_parabolic, field_pair [Field K][CharZero K]: the field-of-fractions step of the file's generic-point transfer; the ring statements are char_parabolic / char_pair over every commutative ring."
+  },
   "BraidKnotOctonion/HeckeCharacterTableInvertible.lean": {
    "field-class": 1,
    "pr": "branch claude/hecke-character-table (bean qou-w8cg) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMVmK6wLRUTRsH7Z6hAJjRFB (Carl, 2026-12-26)",
@@ -117,6 +122,21 @@
    "field-class": 1,
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-23: dimensions of the spaces of highest-weight vectors, and complete reducibility of finite-dimensional sl_n-modules, false over Z and over k[t]. The construction of the highest-weight vectors (MatrixMinors.lean) and the leading term (MatrixDominance.lean) are over commutative rings."
+  },
+  "BraidKnotOctonion/MixedTensor/Density.lean": {
+   "field-class": 1,
+   "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] exists_hwEnd_eq / eq_zero_of_hwEnd: density theorem, every family in End_K(hw μ) is hit by the commutant; plus the finrank dimension count moved here from HighestWeight (PR 19524). Statements about vector spaces."
+  },
+  "BraidKnotOctonion/MixedTensor/Simple.lean": {
+   "field-class": 1,
+   "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] onHw_simple / onHw_disjoint: every onHw-stable submodule of hw is ⊥ or ⊤ (simplicity and Schur)."
+  },
+  "BraidKnotOctonion/MixedTensor/TraceFormula.lean": {
+   "field-class": 1,
+   "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] trace_eq_sum: LinearMap.trace over K on highest-weight subspaces equals Σ_μ trace(hwEnd μ T)·schur μ; traces of endomorphisms of subspaces over a field."
   },
   "BraidKnotOctonion/ModulePieces.lean": {
    "field-class": 1,
@@ -499,6 +519,11 @@
    "pr": "qou-spg1 (Springer 2.1) — owner card 2026-12-25",
    "reason": "Owner card 2026-12-25 (\"Admit all 13 with reasons\", cmsg_01CLiYvjTLE97k3bqmy2GDQMKkN7nPuxGw59ojBh8dMvra): admitted, field-bound by statement; hand review in base-ring-drain-2026-12-11/htl-exceptions-review-dec25.md. The type read from ranks, which determines the class only over a field: on Z^2 the nilpotents e2 -> e1 and e2 -> 2 e1 have the same ranks and are not conjugate. The Jordan form over any ring, read from the modules Q_j, is NilpotentOverRing.lean."
   },
+  "HeckeTemperleyLieb/SpechtIrreducible.lean": {
+   "field-class": 5,
+   "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] specht_form_nondegenerate, isCompl_specht_perp, specht_submodule_dichotomy, specht_isSimple(_ordered): simplicity and complements in a submodule lattice; S^μ is not simple over ℤ."
+  },
   "HeckeTemperleyLieb/SpechtRecognition.lean": {
    "field-class": 1,
    "pr": "ring versions of the Specht and Springer files (refs #18078) — owner card 2026-12-25",
@@ -548,6 +573,11 @@
    "field-class": 2,
    "pr": "#11601",
    "reason": "Markov-trace nondegeneracy of TL_{n+1}(δ) is an iff with [k] ≠ 0, whose converse needs nonzero ⇒ unit, i.e. a field; the ring forms jw_spec_of_isUnit, tau_jw_of_isUnit, inclIter and tau_inclIter_mul are over a commutative ring"
+  },
+  "HeckeTemperleyLieb/WedderburnSn.lean": {
+   "field-class": 4,
+   "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] sn_wedderburnArtin(_alg), _algClosed, sn_block_finrank_sq, sn_sum_sq_eq_factorial: Wedderburn–Artin decomposition of k[S_n], algebraic closure, Σ dim² = n!."
   },
   "HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean": {
    "field-class": 4,
@@ -2874,6 +2904,11 @@
    "field-class": 1,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (24 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactorInstance.lean": {
+   "field-class": 2,
+   "pr": "owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n (Carl, 2026-12-26), base-ring hub thread",
+   "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] rank_one_factor (c₁c₄ = c₂c₃ → c = x ⊗ y) and deligneFactor_intended: a rank-one 2×2 matrix splits as column × row only when the ideal of its entries is principal; false over ℤ[√−5]."
   },
   "QOU/StandardModel/TransferMatrixLie.lean": {
    "field-class": 1,
