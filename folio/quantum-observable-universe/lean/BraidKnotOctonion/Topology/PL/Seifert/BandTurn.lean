@@ -12,8 +12,9 @@ set_option autoImplicit false
 # After the shear the curve turns in one direction
 
 * `corner` : the corners of a triangle around the vertical axis,
-* `Band.turn_pos` : **if the shear is strong and the radii are small, each edge of the curve at the end of the shear turns positively about
-  the axis.**
+* `Band.steps` : if the shear is strong and the radii are small, each edge of the curve at the end of the shear is almost parallel to
+  its side,
+* `Band.Along.turn_pos` : **such an edge turns positively about the axis.**
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -91,10 +92,16 @@ lemma pos_one_wall {r : I} (hr : u r = true) (hE : E r = 0) : pos c g sd u E bas
   rw [h.pos_one_up R κ δ hr, hE]; simp
 
 omit h in
-/-- **After a strong shear each edge turns positively about the axis.** -/
-theorem turn_pos [Finite I] (h : Band nx corner g sd u E base q lam f) {R : ℝ} (hR : 1 < R) :
+/-- The edge from `z` to `z'` is almost parallel to the side `i`, and `z` is near one of its ends. -/
+def Along (i : Fin 3) (z z' : Fin 3 → ℝ) : Prop :=
+  ∃ (p w : Fin 3 → ℝ) (α : ℝ) (β : Fin 3 → ℝ), (p = corner i ∨ p = corner (i + 1)) ∧ ‖w‖ ≤ 1 / 8 ∧ ‖β‖ < α / 8 ∧ α ≤ 1 ∧ z = p + w ∧
+    z' = p + w + (α • (corner (i + 1) - corner i) + β)
+
+omit h in
+/-- **After a strong shear each edge is almost parallel to its side.** -/
+theorem steps [Finite I] (h : Band nx corner g sd u E base q lam f) {R : ℝ} (hR : 1 < R) :
     ∃ κ > 0, ∃ δ₀ > 0, ∀ δ, 0 < δ → δ < δ₀ → ∀ r,
-      0 < turn (pos corner g sd u E base q lam R κ δ 1 r) (pos corner g sd u E base q lam R κ δ 1 (nx r)) := by
+      Along (sd r) (pos corner g sd u E base q lam R κ δ 1 r) (pos corner g sd u E base q lam R κ δ 1 (nx r)) := by
   obtain ⟨M₀, hM₀⟩ := (Set.finite_range fun r => ‖tip corner g sd u q r‖).bddAbove
   obtain ⟨N, hN⟩ := (Set.finite_range E).bddAbove
   set M := max M₀ 1 with hM
@@ -139,17 +146,17 @@ theorem turn_pos [Finite I] (h : Band nx corner g sd u E base q lam f) {R : ℝ}
   have small' := sm (nx r)
   have r0 := d0.trans_le (rad r).1
   have r0' := d0.trans_le (rad (nx r)).1
-  obtain ⟨tc1, tc2⟩ := turn_corner (sd r)
   cases hr : u r
   · rw [h.pos_one_down R κ δ hr]
     have E1 := ((h.strip (sd r)).dn ⟨hr, rfl⟩)
     have h1 := step r0' (pw E1)
-    refine turn_step (α := κ * (δ * R ^ E r - δ * R ^ E (nx r)))
-      (β := (δ * R ^ E (nx r)) • tip corner g sd u q (nx r) - (δ * R ^ E r) • tip corner g sd u q r) tc2 (norm_corner _) (norm_side _) ?_ ?_ ?_
+    refine ⟨_, _, κ * (δ * R ^ E r - δ * R ^ E (nx r)),
+      (δ * R ^ E (nx r)) • tip corner g sd u q (nx r) - (δ * R ^ E r) • tip corner g sd u q r, .inr rfl, ?_, ?_, ?_, rfl, ?_⟩
     · refine (norm_sub_le _ _).trans ?_
       linarith [tn r, sn r (sd r), mul_pos r0 κ0, mul_pos r0 (one_pos.trans_le M1)]
     · refine (norm_sub_le _ _).trans_lt ?_
       linarith [tn r, tn (nx r)]
+    · linarith [mul_pos r0 κ0, mul_pos r0' κ0, mul_pos r0 (one_pos.trans_le M1)]
     · rcases h.next_down hr with ⟨n1, n2⟩ | ⟨n1, n2, n3⟩
       · rw [h.pos_one_down R κ δ n1, n2]; module
       · rw [h.pos_one_wall R κ δ n1 n3, n2, n3]; module
@@ -160,15 +167,15 @@ theorem turn_pos [Finite I] (h : Band nx corner g sd u E base q lam f) {R : ℝ}
       linarith [tn r, sn r (sd r), mul_pos r0 κ0, mul_pos r0 (one_pos.trans_le M1)]
     rcases (h.strip (sd r)).up ⟨hr, rfl⟩ with ⟨⟨n1, -⟩, E1⟩ | ⟨⟨n1, -⟩, E1, -⟩
     · have h1 := step r0 (pw E1)
-      refine turn_step (α := κ * (δ * R ^ E (nx r) - δ * R ^ E r))
-        (β := (δ * R ^ E (nx r)) • tip corner g sd u q (nx r) - (δ * R ^ E r) • tip corner g sd u q r) tc1 (norm_corner _) (norm_side _) hw ?_ ?_
+      refine ⟨_, _, κ * (δ * R ^ E (nx r) - δ * R ^ E r),
+        (δ * R ^ E (nx r)) • tip corner g sd u q (nx r) - (δ * R ^ E r) • tip corner g sd u q r, .inl rfl, hw, ?_, ?_, rfl, ?_⟩
       · refine (norm_sub_le _ _).trans_lt ?_
         linarith [tn r, tn (nx r)]
+      · linarith [mul_pos r0' κ0, mul_pos r0 κ0, mul_pos r0' (one_pos.trans_le M1)]
       · rw [h.pos_one_up R κ δ n1, n2]; module
-    · refine turn_step (α := 1)
-        (β := (δ * R ^ E (nx r)) • tip corner g sd u q (nx r) - (δ * R ^ E r) • tip corner g sd u q r -
-          ((κ * (δ * R ^ E r - δ)) • (corner (sd r + 1) - corner (sd r)) + (κ * (δ * R ^ E (nx r) - δ)) • (corner (sd r + 1) - corner (sd r))))
-        tc1 (norm_corner _) (norm_side _) hw ?_ ?_
+    · refine ⟨_, _, 1, (δ * R ^ E (nx r)) • tip corner g sd u q (nx r) - (δ * R ^ E r) • tip corner g sd u q r -
+          ((κ * (δ * R ^ E r - δ)) • (corner (sd r + 1) - corner (sd r)) + (κ * (δ * R ^ E (nx r) - δ)) • (corner (sd r + 1) - corner (sd r))),
+        .inl rfl, hw, ?_, ?_, rfl, ?_⟩
       · refine (norm_sub_le _ _).trans_lt ?_
         have a1 := norm_sub_le ((δ * R ^ E (nx r)) • tip corner g sd u q (nx r)) ((δ * R ^ E r) • tip corner g sd u q r)
         have a2 := norm_add_le ((κ * (δ * R ^ E r - δ)) • (corner (sd r + 1) - corner (sd r)))
@@ -177,7 +184,16 @@ theorem turn_pos [Finite I] (h : Band nx corner g sd u E base q lam f) {R : ℝ}
         have a4 := sn (nx r) (sd r)
         rw [E1] at a1 a2 a3 a4 ⊢
         linarith [tn r, sn r (sd r)]
+      · exact le_rfl
       · rw [h.pos_one_down R κ δ n1, n2]; module
+
+omit h in
+/-- **Such an edge turns positively about the axis.** -/
+theorem Along.turn_pos {i : Fin 3} {z z' : Fin 3 → ℝ} (h : Along i z z') : 0 < turn z z' := by
+  obtain ⟨p, w, α, β, hp, hw, hβ, -, rfl, rfl⟩ := h
+  obtain ⟨t1, t2⟩ := turn_corner i
+  refine turn_step (e := corner (i + 1) - corner i) ?_ ?_ (norm_side _) hw hβ rfl <;> rcases hp with rfl | rfl
+  exacts [t1, t2, norm_corner _, norm_corner _]
 
 end Band
 
