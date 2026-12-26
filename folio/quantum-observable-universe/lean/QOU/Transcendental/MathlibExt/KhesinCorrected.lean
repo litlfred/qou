@@ -10,13 +10,20 @@ import Mathlib.Data.Sign.Basic
 # Khesin 2003, Theorem 2.5, with the linking number defined
 
 Nothing is left free. The file states four results and proves none of them.
-* `KhesinTheorem25`: the source's theorem, for orbits closed by shortest geodesics.
+* `KhesinTheorem25`: the source's theorem, for orbits closed by a suitable system of paths, and
+  for shortest geodesics if the linking numbers exist for almost all pairs.
 * `GeodesicsAreShort`: a linking form exists (§3.4, after Definition 3.13) for which shortest
   geodesics are short paths (Theorem 3.16, Vogel).
 * `ShortPathsTheorem`: the theorem for any system of short paths, given a linking form.
 * `LimitsAgree`: the limit is the same for all linking forms and all systems of short paths.
 
-The last three are the steps of a proof of the first. Theorem 3.16 is not stated for every linking
+For shortest geodesics the linking numbers can fail to exist for a set of pairs of positive
+measure. Take the Hopf field on `S³`, and a metric that is flat on a ball in which the orbits come
+in along rays of a cone and go out along the opposite rays. Then the closing paths of an open set
+of points, for an open set of times, all pass through the centre of the ball. Vogel
+(arXiv math/0011159, Theorem 5) says that geodesics satisfy condition (iv) "by construction".
+
+The last three are steps of a proof of the first. Theorem 3.16 is not stated for every linking
 form with the singularity `1/r²`: adding `d_x d_y log r²`, cut off away from the diagonal, gives
 another such form, whose absolute integral over two crossing segments has no bound.
 
@@ -239,23 +246,48 @@ structure IsSetting [MeasurableSpace M] (μ : ThreeForm I M) (ν : Measure M) (�
 
 /-! ## The statements -/
 
+section Paths
+
+variable [MeasurableSpace M]
+
+/-- For the paths `c`: for almost all large times almost all pairs of closed orbits have a linking
+number. -/
+def HasLinkingNumbers (μ : ThreeForm I M) (ν : Measure M) (g : ℝ → M → M)
+    (c : M → M → ℝ → M) : Prop :=
+  ∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), ∃ n, OrbitLinking μ g c T p n
+
+/-- For the paths `c`: every choice of linking numbers, divided by `T₁ T₂`, converges to `lam` in
+`L¹`. -/
+def LinkingLimit (μ : ThreeForm I M) (ν : Measure M) (g : ℝ → M → M) (c : M → M → ℝ → M)
+    (lam : M × M → ℝ) : Prop :=
+  ∀ N : ℝ × ℝ → M × M → ℤ,
+    (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), OrbitLinking μ g c T p (N T p)) → MeanLimit ν N lam
+
+/-- A system of piecewise `C¹` paths of bounded length, chosen measurably. -/
+structure IsPathSystem (I : ModelWithCorners ℝ E3 H) (c : M → M → ℝ → M) : Prop where
+  path : ∀ x y, IsPath I (c x y) x y
+  bounded : ∀ G : Metric2 I M, IsMetric G → ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ x y, curveLength G (c x y) ≤ C
+  measurable : Measurable fun r : (M × M) × ℝ => c r.1.1 r.1.2 r.2
+
+end Paths
+
 section Statements
 
 variable (I M) [MeasurableSpace M]
 
 /-- **Khesin 2003, Theorem 2.5** on `M`. There is one function `lam`, whose integral is the
-helicity, such that for every Riemannian metric and every choice of shortest geodesics: for almost
-all large times almost all pairs of closed orbits have a linking number, and these numbers, divided
-by `T₁ T₂`, converge to `lam` in `L¹`. -/
+helicity. There is a system of paths of bounded length for which almost all pairs of closed orbits
+have a linking number, and these numbers, divided by `T₁ T₂`, converge to `lam` in `L¹`. Shortest
+geodesics of any Riemannian metric give the same limit, if almost all pairs of the orbits that they
+close have a linking number. That condition can fail: see the module docstring. -/
 def KhesinTheorem25 : Prop :=
   ∀ (μ : ThreeForm I M) (ν : Measure M) (ξ : Field I M) (g : ℝ → M → M), IsSetting μ ν ξ g →
     ∃ lam : M × M → ℝ, Integrable lam (ν.prod ν) ∧
       (∀ α, IsPotential μ ξ α → ∫ p, lam p ∂(ν.prod ν) = ∫ x, α x (ξ x) ∂ν) ∧
+      (∃ c : M → M → ℝ → M, IsPathSystem I c ∧ HasLinkingNumbers μ ν g c ∧
+        LinkingLimit μ ν g c lam) ∧
       ∀ (G : Metric2 I M) (c : M → M → ℝ → M), IsMetric G → IsGeodesicSystem G c →
-        (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), ∃ n, OrbitLinking μ g c T p n) ∧
-        ∀ N : ℝ × ℝ → M × M → ℤ,
-          (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), OrbitLinking μ g c T p (N T p)) →
-          MeanLimit ν N lam
+        LinkingLimit μ ν g c lam
 
 /-- **A linking form exists for which shortest geodesics are short paths**, for every field
 (Definition 3.13 and Theorem 3.16, Vogel). It has the singularity `1/r²`. -/
