@@ -227,7 +227,7 @@ theorem isAngled_optimum [IsStrictOrderedRing R] {t : R} (ht : 0 < t) :
   refine isAngled_ftGluing_iff.2 ⟨fun i c => ?_, fun i => ?_, ?_, ?_⟩
   · fin_cases c <;> simp [ht]
   · rw [Fin.sum_univ_three]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    change t + 2 * t + t = 4 * t
     ring
   · simp [two_mul]
   · simp [two_mul]
