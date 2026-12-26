@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-25T20:23:27.818413+00:00",
-  "commitSha": "6e0593ba8f6a777fff79dd160698cdea06b8a0f0",
+  "computedAt": "2026-12-26T23:12:38.961158+00:00",
+  "commitSha": "5d271726e2b75bb0716bb02d9f4035786f7dae93",
   "assertions": [
     {
       "name": "arm4_ln_every_entry_reaches_fixed_point",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 24,
   "computation": "dn2m-stage20-ln-fp",
   "scriptFile": "dn2m_stage20_ln_fixed_point_probe.py",
-  "scriptHash": "ca1fad9c03b2",
-  "scriptCommitSha": "02f8b2230542e19c74cba644f56c649aac34b7b9",
+  "scriptHash": "a5fac6faecd6",
+  "scriptCommitSha": "fcb8a716a8ca773f9b78b191d549df82f7fbd51d",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 85,
@@ -47,7 +47,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 166055
+    "duration_ms": 146261
   },
   "data": {
     "anti_fit_protocol": {
@@ -73,7 +73,7 @@
       "eigenvalue_bound_hw_max_per_set": {
         "thomas": "9.507411270159281e-11"
       },
-      "arm4_reference_vs_production_witness_resid": "0.01616971323224714662958455529143550357149892017528732838505492214283847937228262743514",
+      "arm4_reference_vs_production_witness_resid": "4.921149347712245804301011776650849137384788348735041183118865478417915824683456078028e-84",
       "ln_arm": {
         "fixed_point": true,
         "window_half_width": 10

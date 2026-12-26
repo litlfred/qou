@@ -4,8 +4,10 @@ sys.path.insert(0, os.path.join(_ROOT, "tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
 from qou_substrate.witness import atomic_write_json, q0_stamped
 import mpmath as mp
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
+from qou_substrate.constants import M_E_MEV_STR  # CODATA 2022 m_e (reference-literal ratchet)
 _HERE = os.path.dirname(os.path.abspath(__file__))
-q0 = mp.mpf("1.1099785827513808"); bottle = mp.mpf("878.4"); Vpdg = mp.mpf("0.97373"); gl = mp.mpf("1.2630")
+q0 = q_at(mp.mp.dps); bottle = mp.mpf("878.4"); Vpdg = mp.mpf("0.97373"); gl = mp.mpf("1.2630")
 qn = lambda k, b: (b**k - b**-k)/(b - 1/b)
 def g(arm, b):
     r = qn(3, b)/qn(2, b)**2
@@ -21,7 +23,7 @@ def tau(arm, b, read, fscale=1):
     lam = lambda bb: g(arm, bb)*(1 + (born[arm] if read == "R1" else 0))
     t0 = tauR1[arm] if read == "R1" else tau0[arm]
     return t0*V2(q0)*(1+3*lam(q0)**2)/(V2(b)*(1+3*lam(b)**2))*fscale
-me = mp.mpf("0.51099895000"); al = 1/mp.mpf("137.035999084")
+me = mp.mpf(M_E_MEV_STR); al = 1/mp.mpf("137.035999084")
 def f0(D):
     # closed form of int_1^W0 sqrt(W^2-1) W (W0-W)^2 dW
     W0 = D/me; r = mp.sqrt(W0*W0-1)
