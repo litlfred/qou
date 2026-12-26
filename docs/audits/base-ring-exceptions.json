@@ -2650,7 +2650,7 @@
   },
   "QOU/Nuclear/CoulombShellShapeFactor.lean": {
    "field-class": 1,
-   "field-tactic": 3,
+   "field-tactic": 2,
    "pr": "#11409",
    "reason": "the shell energy ½ΣΣ PᵢPⱼ/max(rᵢ,rⱼ) and f² divide by arbitrary positive radii and charges; the dilation and charge-scale invariances are statements about that division"
   },
@@ -2661,13 +2661,11 @@
   },
   "QOU/Nuclear/ExchangeSignFromTensor.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11409",
    "reason": "§5 Rayleigh-quotient bound divides by an arbitrary spectral gap (any positive element), which is the statement"
   },
   "QOU/Nuclear/FiveTwoStokesIndex.lean": {
    "field-class": 1,
-   "field-tactic": 6,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (18 errors; first: failed to synthesize Field F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -2678,19 +2676,16 @@
   },
   "QOU/Nuclear/ImQCannotSupplyEllipticGenerator.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (23 errors; first: failed to synthesize HDiv K ℕ K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Nuclear/IsospinCasimirTwist.lean": {
    "field-class": 9,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (36 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Nuclear/IsospinCountLogShape.lean": {
    "field-class": 2,
-   "field-tactic": 4,
    "pr": "#11409",
    "reason": "the log-like functional's secant bounds 1 − r⁻¹ ≤ L r ≤ r − 1 are quantified over every r > 0, so every positive element must be invertible"
   },
@@ -2701,7 +2696,6 @@
   },
   "QOU/Nuclear/IsospinTwistWrithe.lean": {
    "field-class": 2,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
