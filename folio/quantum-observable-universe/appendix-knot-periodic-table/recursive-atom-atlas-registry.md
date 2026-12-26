@@ -110,21 +110,21 @@ This inventory lists hyperbolic-knot identifications and their methodology tags.
 | Row | Content |
 |--:|---|
 | Braid (NF) | $T_w = \sigma_0\sigma_1\sigma_0 \in H_3(q_0)$ ($\sigma_1\sigma_2\sigma_1$ in the $1$-based labels of the gallery above). Closure $\widehat{T_w} = L_H$, the Hopf link. Backup reading: $\sigma_1^3 \in H_2(q_0)$, closure the trefoil $3_1$. |
-| Prediction | $m_e = 0.51099895$ MeV (calibration anchor; CODATA exact). |
+| Prediction | $m_e =$ {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev }} MeV (calibration anchor; CODATA 2022). |
 
 **Proton $\mathfrak{p}$**
 
 | Row | Content |
 |--:|---|
 | Braid (NF) | $T_w = (\sigma_1 \sigma_2^{-1})^3$ with flavor coloring $\mathrm{uud}$. $\widehat{T_w} = \mathcal{B}_3(\mathrm{uud})$. |
-| Prediction | Ratio $m_\mathfrak{p}/m_e$; rendered against the $m_e$ scale, $m_\mathfrak{p} = 938.27208816$ MeV (CODATA exact), model derives via $\mathrm{Vol}(\mathcal{B}_3) = 8 G$ at $q_0$. The MeV figure is a rendering of the ratio, not an absolute-mass claim. |
+| Prediction | Ratio $m_\mathfrak{p}/m_e$; rendered against the $m_e$ scale, $m_\mathfrak{p} =$ {{ folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev }} MeV (CODATA 2022), model derives via $\mathrm{Vol}(\mathcal{B}_3) = 8 G$ at $q_0$. The MeV figure is a rendering of the ratio, not an absolute-mass claim. |
 
 **Neutron $\mathfrak{n}$**
 
 | Row | Content |
 |--:|---|
 | Braid (NF) | $T_w = (\sigma_1 \sigma_2^{-1})^3$ with flavor coloring $\mathrm{udd}$. $\widehat{T_w} = \mathcal{B}_3(\mathrm{udd})$. |
-| Prediction | Ratio $m_\mathfrak{n}/m_e$; rendered against the $m_e$ scale, $m_\mathfrak{n} = 939.56542052$ MeV. The predictive content is the mass splitting $m_\mathfrak{n} - m_\mathfrak{p}$ (derived from flavor-flip cost, open); the absolute MeV figure is a rendering of the ratio, not an absolute-mass claim. |
+| Prediction | Ratio $m_\mathfrak{n}/m_e$; rendered against the $m_e$ scale, $m_\mathfrak{n} =$ {{ folio-assistant-sci.library.codata-2022.neutron-mass-energy-equivalent-in-mev }} MeV (CODATA 2022). The predictive content is the mass splitting $m_\mathfrak{n} - m_\mathfrak{p}$ (derived from flavor-flip cost, open); the absolute MeV figure is a rendering of the ratio, not an absolute-mass claim. |
 
 **$\ell = 2$ — light atoms (recursive: ref to nucleon entries above)**
 
