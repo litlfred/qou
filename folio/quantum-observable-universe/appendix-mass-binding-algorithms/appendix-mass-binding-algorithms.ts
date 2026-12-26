@@ -31,6 +31,18 @@ export default chapter({
       ],
     }),
     section({
+      title: "Finite duality: Farkas' lemma, linear and semidefinite programs",
+      label: "sec:mba-finite-duality",
+      blocks: [
+        "ordered-ring-farkas",
+        "ordered-ring-farkas-proof",
+        "lp-weak-duality-ordered-ring",
+        "lp-weak-duality-ordered-ring-proof",
+        "lp-strong-duality",
+        "lp-strong-duality-proof",
+      ],
+    }),
+    section({
       title: "Transfer-matrix notation, general form, and knot-pair operators",
       label: "sec:tm-notation",
       blocks: [
