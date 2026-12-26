@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T18:14:22.299174+00:00",
-  "commitSha": "816514f90868c28238d1ee2e8630b855623fda99",
+  "computedAt": "2026-12-26T17:09:52.905252+00:00",
+  "commitSha": "f5b3c23b379d8772efadfc1b571bcba488992d09",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "85851003d384",
-  "scriptCommitSha": "4faf156dfe1077cd575817edb07c503ec7214a64",
+  "scriptHash": "e40a49156389",
+  "scriptCommitSha": "471fc2cb55eb65ff4c47b4f283f5f1cded34e18c",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -32,7 +32,7 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
@@ -185,8 +185,14 @@
         "basis": "folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight.md",
         "basis_excerpt": "canonical module trace",
         "gloss": "conditional: koide_fibre_generation_weight takes the Koide balance hbal as a hypothesis (K-a in it is a term definition; K-b, sector equipartition, stays open) and UntwistedYukawaProjectorBridge has no instance; welded to the Conditional model muon [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]. Earlier reading: under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)",
-        "conjectures": [],
-        "conjecture_missing": "Koide K-b, the lepton root-mass vector at sector equipartition (K-a is a term definition; class UntwistedYukawaProjectorBridge, no instance)",
+        "conjectures": [
+          {
+            "label": "conj:lepton-equipartition",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/lepton-equipartition.md",
+            "lean_ref": "qou:QOU.MassTheory.LeptonReading.KoideBalance",
+            "title": "Lepton equipartition"
+          }
+        ],
         "depends_on": [
           {
             "row": "m_e",
@@ -2829,7 +2835,6 @@
       "Unclassified": 6
     },
     "conditional_without_paper_conjecture": [
-      "m_tau_over_m_e",
       "charge_Q",
       "mu_p_mu_n",
       "bbn_mass5_gap",
