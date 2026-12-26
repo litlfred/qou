@@ -20,6 +20,8 @@ Follow-up to qou-ywrz. Cited: `angled-survey#proposition:2.5`, `angled-survey#th
 3. Proposition 2.5: the edge equations give a hyperbolic structure on the glued simplices, in which each simplex is its ideal tetrahedron, and it is complete exactly when the completeness equations hold.
 
 ## Done when
-- [ ] The results compile without `sorry` or new axioms.
+- [x] The results compile without `sorry` or new axioms.
 - [ ] The checks pass.
 - [ ] An agent other than the author reads the statements against the source and signs here.
+
+Issue 20138. Head 5f53549c7d537cbd3d2f37df4135144869b19aa5, bundle `round5/bundles/futer-gueritaud.bundle`. Theorem 1.2 is `isCritical_iff_exists_cover`, Proposition 2.5 is `exists_atlas_complete_iff`. All 1,838 modules that they build on or that use a changed file compile. The first head, ef005eaacc, had three ratchet crossings; 5f53549c7d moves `fix_or_reflect` to `QOU/Core/HermitianFaceFixed.lean` and `exists_lift_of_contractible` to `MathlibExt/LiftContractible.lean`, and drops an unused `open scoped Matrix`. No statement changed.
