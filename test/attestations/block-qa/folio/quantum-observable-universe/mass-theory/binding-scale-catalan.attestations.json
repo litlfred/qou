@@ -56,6 +56,22 @@
         "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
         "severity": "major",
         "evidence": "Lean proves only |bindingScale 0.510999 - 3.7445| < 0.001 with an empirical m_e and a decimal Catalan constant. The md claims Vol_q(B_3) at q_0 equals the hyperbolic volume 8G and alpha_q lies in Z[q^{+-1/2}]; neither is encoded, and identifying an algebraic quantum volume with a hyperbolic volume is unproved. Empirical constants in a formal proof."
+      },
+      {
+        "field_hash": {
+          "md": "24bb447c444f",
+          "ts": "2ffa1cea3483",
+          "lean": "29669735e0e1",
+          "lean_statement": "b9da7c78a9fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R21-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "97050f67b7e65825f45eceda37f539e3c43c8008",
+        "evidence": "binding-scale-catalan.lean:25 catalanConstant := QOU.Transcendental.Volumes.catalanConstant, defined at QOU/Transcendental/MassTheory/VolumeIrrationalityStatements/SummableInvSuccSq.lean:23 as tsum (-1)^n/((2n+1)^2) (no decimal; summability CatalanSummable.lean catalan_summable); checked by rfl against the .md series G = sum_k (-1)^k/(2k+1)^2. bindingScale_value (lean:43) proves bindingScale m_e = 8*G*m_e for all m_e, i.e. the Vol(B3)=8G factorisation the .md calls the non-conjectural part; it does not assert the conjectural identification, which stays open under bean qou-asae (exists, todo). No measured value, no hidden hypotheses. Compiled (leanc, private overlay); #print axioms = propext, Classical.choice, Quot.sound. Strangler clean vs c3ae0672af. Non-blocking: volBorromean (lean:31) is 8G by definition, not tied to the hyperbolic volume in Lean; the .md cites Vol=8G as a known theorem."
       }
     ],
     "milnor-amalgamated-flow": [
