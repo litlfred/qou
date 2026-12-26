@@ -130,3 +130,34 @@ cd ~/space_cats/qou && git fetch && git switch claude/project-thread-pdf72c && g
   python3 -u computations/probes/covariance_kernel_a2_bessel_cauchy_probe.py
 ```
 Needs `python-flint` (0.9). Full run about 70 minutes on this container.
+
+## Follow-up preregistration: n = 1024 (committed before the run)
+
+The post-hoc form $r_1(n) = r_\infty - c\,n^{-1/2}$ with $r_\infty \approx 0.166$, $c \approx 0.188$ was read
+from the table above. It is tested here on a value it was not fitted to.
+
+- **H4.** $r_1(1024) = A(1024)/1024^{3/2}$ lies in $[0.1597, 0.1607]$ (prediction $0.1602 \pm 0.0005$).
+- **H5.** $A(1024) > 0$.
+
+Same probe, same 320-bit precision, same window rule $m^* = \lceil e\sqrt n\,\rceil + 60$ and the exact alias
+rule ($M = 524$). Run with `--single 1024`. No threshold is changed after the run. If H4 fails, the
+$n^{-1/2}$ form is refuted at scope (a) as a description of $r_1$.
+
+### Result of the follow-up
+
+Run at `--single 1024`, 24 minutes: $A(1024) = 5250.9192158$, $r_1(1024) = 0.160245$, $r_2(1024) = 0.060866$.
+
+- **H4 PASS.** $r_1(1024) = 0.160245$, inside $[0.1597, 0.1607]$, and $4.5\cdot10^{-5}$ from the prediction $0.1602$.
+- **H5 PASS.** $A(1024) > 0$.
+
+The form $A(n) \approx r_\infty n^{3/2} - c\,n$ with $r_\infty \approx 0.166$, $c \approx 0.188$ predicted an
+unseen value to about four digits. It is now a tested description of $A(n)$ on $64 \le n \le 1024$,
+not a derived one. $r_2$ keeps falling (0.0609), which confirms that the $\sqrt{\ln n}$ form fails.
+
+**Next step: derive $r_\infty$.** The leading term $r_\infty n^{3/2}$ is Gaussian scale, so it should come from
+the joint CLT of $\ln f^\lambda$ and $\omega_3$. Literature to read first:
+- Bogachev–Su, *Gaussian fluctuations of Young diagrams under the Plancherel measure* (math/0607635);
+- Kerov's CLT for $\omega_3$;
+- Ivanov–Olshanski (math/0304010).
+
+None of these gives $\mathrm{Cov}(\ln f, \omega_3)$ directly, as far as the qou-ogrk literature search found.

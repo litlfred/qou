@@ -449,12 +449,6 @@
   "HeckeTemperleyLieb/HoefsmitV21CosSymmetrization.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/InstanceOnH3A.lean": {
-   "field-class": 1
-  },
-  "HeckeTemperleyLieb/InstanceOnH4A.lean": {
-   "field-class": 1
-  },
   "HeckeTemperleyLieb/IwahoriHecke/Hoefsmit.lean": {
    "field-class": 5
   },
@@ -735,7 +729,7 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/FuchsianFormal.lean": {
-   "field-class": 4
+   "field-class": 3
   },
   "QOU/BraidsAndKnots/GLnResidues.lean": {
    "field-class": 1
@@ -763,21 +757,6 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "QOU/BraidsAndKnots/MarkovTraceClassNotUnique.lean": {
-   "field-class": 1
-  },
-  "QOU/BraidsAndKnots/MarkovTraceH2.lean": {
-   "field-class": 1
-  },
-  "QOU/BraidsAndKnots/MarkovTraceIsMarkov.lean": {
-   "field-class": 3
-  },
-  "QOU/BraidsAndKnots/MarkovTraceOnH3A.lean": {
-   "field-class": 1
-  },
-  "QOU/BraidsAndKnots/MarkovTraceOnH4A.lean": {
-   "field-class": 1
-  },
   "QOU/BraidsAndKnots/MassGapKeystone.lean": {
    "field-tactic": 1
   },
@@ -794,9 +773,6 @@
   },
   "QOU/BraidsAndKnots/QHeckeSeminormalCharacterClosure.lean": {
    "field-class": 2
-  },
-  "QOU/BraidsAndKnots/QuantumTorusAJ.lean": {
-   "field-class": 1
   },
   "QOU/BraidsAndKnots/RationalAssociator/Descent.lean": {
    "field-class": 1
@@ -880,14 +856,8 @@
   "QOU/Confinement/NucleonPhotonColourWeights.lean": {
    "field-class": 1
   },
-  "QOU/Confinement/NucleonStateWeightedSelection.lean": {
-   "field-class": 1
-  },
   "QOU/Confinement/OneSidedWeakVertex.lean": {
    "field-class": 1
-  },
-  "QOU/Confinement/PairwiseChargeEnergyBeta.lean": {
-   "field-class": 2
   },
   "QOU/Confinement/PhotonPairNormalForm.lean": {
    "field-class": 1
@@ -1220,7 +1190,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/C1RamifiedLeadingBlocks.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "QOU/Nuclear/ChargedCurrentChiralitySelection.lean": {
    "field-class": 3
@@ -1283,7 +1253,7 @@
    "field-class": 2
   },
   "QOU/Nuclear/GramSignature.lean": {
-   "field-class": 6
+   "field-class": 1
   },
   "QOU/Nuclear/HadronChargeLineCoulomb.lean": {
    "field-class": 1
@@ -1299,7 +1269,7 @@
    "field-tactic": 2
   },
   "QOU/Nuclear/InterfaceScalar.lean": {
-   "field-class": 8
+   "field-class": 2
   },
   "QOU/Nuclear/K2TensorSquareGGMGauge.lean": {
    "field-class": 1
@@ -1426,9 +1396,6 @@
   "QOU/Nuclear/WeylSymmetricPairNotCoulomb.lean": {
    "field-class": 1
   },
-  "QOU/Observations/BarParityRankOne.lean": {
-   "field-class": 1
-  },
   "QOU/Observations/BlowupCalculus.lean": {
    "field-class": 4
   },
@@ -1451,12 +1418,6 @@
    "field-class": 2
   },
   "QOU/Observations/QPlancherelAsymptoticSkeleton.lean": {
-   "field-class": 1
-  },
-  "QOU/Observations/SubstrateParameterLocality.lean": {
-   "field-class": 1
-  },
-  "QOU/Observations/centered_hecke_variance_positive.lean": {
    "field-class": 1
   },
   "QOU/StandardModel/BringGenerationSplitAndCKMTexture.lean": {
