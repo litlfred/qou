@@ -102,6 +102,18 @@ def main():
                 row[arm] = {"m3_meV": mp.nstr(m3, 15), "dm31_eV2": mp.nstr((m3 / 1000) ** 2, 10)}
             out["variants"][name] = row
 
+        # The predictions chapter uses another seesaw arm (heavy mass M_R^2/Lambda_15, Yukawa already evaluated at M_R).
+        # Only the Weinberg operator still has to run, from its own heavy mass to M_Z. Same equations, headline variant.
+        d5 = load("f6-optiona-seesaw-and-yukawa-unification.witness.json")["suppressed_ynu_f6_d5_double_seesaw"]["arms"]
+        d5 = d5["d5_2L_MR_over_Lam15"]
+        heavy = mpf(d5["MN3_GeV"])
+        y = integrate(base + [s["lam_h_plancherel_ir"], mpf(0), mpf(0)], 2 * mp.log(heavy / s["mz_gev"]), 200, 1, False)
+        out["predictions_chapter_arm"] = {
+            "arm_id": "d5_2L_MR_over_Lam15", "heavy_mass_GeV": mp.nstr(heavy, 12), "m3_tree_meV": d5["mnu3_meV"],
+            "kappa3_MZ_over_heavy_mass": mp.nstr(mp.exp(-y[7]), 15),
+            "m3_with_running_meV": mp.nstr(mpf(d5["mnu3_meV"]) * mp.exp(-y[7]), 15),
+        }
+
         # --- comparison only: NuFIT 6.0 and the published neutrino numbers ---
         dm31, err, lo, hi = mpf("2.513e-3"), mpf("0.021e-3"), mpf("2.451e-3"), mpf("2.578e-3")
         msw = load("neutrino-msw-and-majorana-bridge.witness.json")
@@ -132,6 +144,7 @@ def main():
         for name, row in out["variants"].items():
             for arm in ("R1", "R2"):
                 out["comparison"][f"{name}/{arm}"] = numbers(mpf(row[arm]["dm31_eV2"]))
+        out["comparison"]["predictions_chapter_arm"] = numbers((mpf(out["predictions_chapter_arm"]["m3_with_running_meV"]) / 1000) ** 2)
         Path(__file__).with_name("out.json").write_text(json.dumps(out, indent=2) + "\n")
         print(json.dumps(out, indent=1))
 

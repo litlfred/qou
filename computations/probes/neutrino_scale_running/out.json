@@ -54,6 +54,13 @@
       }
     }
   },
+  "predictions_chapter_arm": {
+    "arm_id": "d5_2L_MR_over_Lam15",
+    "heavy_mass_GeV": "35666032177.2",
+    "m3_tree_meV": "55.88900551107824198629438",
+    "kappa3_MZ_over_heavy_mass": "0.779425678531133",
+    "m3_with_running_meV": "43.5613260429024"
+  },
   "comparison": {
     "source": "NuFIT 6.0 normal ordering; 3 sigma 2.451-2.578 (1e-3 eV^2)",
     "tree_as_published": {
@@ -153,6 +160,20 @@
       ],
       "P_ee_7Be_pull": "-0.491",
       "P_ee_8B_pull": "-1.3"
+    },
+    "predictions_chapter_arm": {
+      "dm31_deviation_pct": "-24.489",
+      "dm31_pull_sigma": "-29.31",
+      "outside_3sigma": true,
+      "dm21_eV2": "5.67504e-5",
+      "dm21_pull_sigma": "-9.552",
+      "sum_m_nu_NO_meV": "51.0946",
+      "m_bb_NO_meV": [
+        "1.219",
+        "3.186"
+      ],
+      "P_ee_7Be_pull": "-0.3152",
+      "P_ee_8B_pull": "-1.019"
     }
   }
 }

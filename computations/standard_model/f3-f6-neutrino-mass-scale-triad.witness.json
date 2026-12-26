@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T16:17:18.097947+00:00",
-  "commitSha": "5997ab03ee978312a7d55d759e36beb9281879fe",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T14:41:03.640286+00:00",
+  "commitSha": "4485994fd3ec2f6b7fbc4bd8063d31fa51881860",
   "assertions": [
     {
       "name": "sympy_exact_all_stage_t2_triad_no_io_katrin_and_majorana_identities",
@@ -70,10 +70,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 136,
+  "durationMs": 9,
   "computation": "f3-f6-neutrino-mass-scale-triad",
   "scriptFile": "f3_f6_neutrino_mass_scale_triad_probe.py",
-  "scriptHash": "b3c1b2b8ebed",
+  "scriptHash": "9e64b8434540",
   "scriptCommitSha": "5997ab03ee978312a7d55d759e36beb9281879fe",
   "precisionMetadata": {
     "compute_dps": 115,
@@ -82,7 +82,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -277,6 +277,176 @@
             "m_bb_max_meV": "55.15289208421692562964556",
             "diagnostic_experimental_flags": {
               "below_Planck2018_120meV": false,
+              "below_DESI_DR1_72meV": false,
+              "below_DESI_DR2_64meV": false,
+              "below_KATRIN_450meV": true,
+              "above_Project8_40meV": true,
+              "below_KamLANDZen_28meV": false,
+              "in_LEGEND1000_nEXO_reach_10meV": true
+            }
+          }
+        ]
+      },
+      "f6_optiona_d5_seesaw_with_running": {
+        "description": "The same F3 + F6 Option-A d=5 seesaw with the Weinberg operator run from its heavy mass to M_Z (m_nu3 = %s meV)",
+        "m_atm_meV": "43.56132604290240000000000000000000000000000000000000000000000000000000000000000000000",
+        "m_sol_meV": "7.533288727917577160234390613420406525006769886738025941755867957464079798588806720121",
+        "m_io1_meV": "42.90499606756626704446820972339720297767249369709366393782275172596589879435087210994",
+        "io_over_no_zero_mass_sum_ratio": "1.692278579617541116073825",
+        "unconditional_IO_mbb_algebraic_floor_meV": "15.68685328153102195813543",
+        "NO_m1_zero_mbb_floor_meV": "1.219057267504989426461559",
+        "NO_m1_cancellation_funnel_meV": {
+          "m1_minus_meV": "1.876380103291950447058584",
+          "m1_plus_meV": "5.402796457687944311036649",
+          "width_meV": "3.526416354395993863978065"
+        },
+        "normal_ordering_scan": [
+          {
+            "m_lightest_meV": 0,
+            "m1_meV": "0",
+            "m2_meV": "7.533288727917577160234391",
+            "m3_meV": "43.56132604290240000000000",
+            "Sigma_m_nu_meV": "51.09461477081997716023439",
+            "m_beta_meV": "7.709064836097684880809602",
+            "m_bb_min_meV": "1.219057267504989426461559",
+            "m_bb_max_meV": "3.185846546592458492943990",
+            "diagnostic_experimental_flags": {
+              "below_Planck2018_120meV": true,
+              "below_DESI_DR1_72meV": true,
+              "below_DESI_DR2_64meV": true,
+              "below_KATRIN_450meV": true,
+              "above_Project8_40meV": false,
+              "below_KamLANDZen_28meV": true,
+              "in_LEGEND1000_nEXO_reach_10meV": false
+            }
+          },
+          {
+            "m_lightest_meV": 1,
+            "m1_meV": "1.0000000000000000000",
+            "m2_meV": "7.599370964637140799811126",
+            "m3_meV": "43.57280260226609370084770",
+            "Sigma_m_nu_meV": "52.17217356690323450065883",
+            "m_beta_meV": "7.773652979594459943024199",
+            "m_bb_min_meV": "0.5530557105819642357531394",
+            "m_bb_max_meV": "3.890488053089082598980951",
+            "diagnostic_experimental_flags": {
+              "below_Planck2018_120meV": true,
+              "below_DESI_DR1_72meV": true,
+              "below_DESI_DR2_64meV": true,
+              "below_KATRIN_450meV": true,
+              "above_Project8_40meV": false,
+              "below_KamLANDZen_28meV": true,
+              "in_LEGEND1000_nEXO_reach_10meV": false
+            }
+          },
+          {
+            "m_lightest_meV": 5,
+            "m1_meV": "5.0000000000000000000",
+            "m2_meV": "9.041594939952244282054317",
+            "m3_meV": "43.84733887724598124343266",
+            "Sigma_m_nu_meV": "57.88893381719822552548698",
+            "m_beta_meV": "9.188562490790266430168302",
+            "m_bb_min_meV": "0",
+            "m_bb_max_meV": "7.058587847542439962680553",
+            "diagnostic_experimental_flags": {
+              "below_Planck2018_120meV": true,
+              "below_DESI_DR1_72meV": true,
+              "below_DESI_DR2_64meV": true,
+              "below_KATRIN_450meV": true,
+              "above_Project8_40meV": false,
+              "below_KamLANDZen_28meV": true,
+              "in_LEGEND1000_nEXO_reach_10meV": false
+            }
+          },
+          {
+            "m_lightest_meV": 10,
+            "m1_meV": "10.000000000000000000",
+            "m2_meV": "12.52000155983097423370074",
+            "m3_meV": "44.69439703828710191055395",
+            "Sigma_m_nu_meV": "67.21439859811807614425470",
+            "m_beta_meV": "12.62654666356394633727288",
+            "m_bb_min_meV": "2.181270577746100293554926",
+            "m_bb_max_meV": "11.51997840199499498114031",
+            "diagnostic_experimental_flags": {
+              "below_Planck2018_120meV": true,
+              "below_DESI_DR1_72meV": true,
+              "below_DESI_DR2_64meV": false,
+              "below_KATRIN_450meV": true,
+              "above_Project8_40meV": false,
+              "below_KamLANDZen_28meV": true,
+              "in_LEGEND1000_nEXO_reach_10meV": true
+            }
+          }
+        ],
+        "inverted_ordering_scan": [
+          {
+            "m_lightest_meV": 0,
+            "m1_meV": "42.90499606756626704446821",
+            "m2_meV": "43.56132604290240000000000",
+            "m3_meV": "0",
+            "Sigma_m_nu_meV": "86.46632211046866704446821",
+            "m_beta_meV": "42.61306791738608440276588",
+            "m_bb_min_meV": "16.65689897654252114778400",
+            "m_bb_max_meV": "42.12830438311128097265125",
+            "diagnostic_experimental_flags": {
+              "below_Planck2018_120meV": true,
+              "below_DESI_DR1_72meV": false,
+              "below_DESI_DR2_64meV": false,
+              "below_KATRIN_450meV": true,
+              "above_Project8_40meV": true,
+              "below_KamLANDZen_28meV": false,
+              "in_LEGEND1000_nEXO_reach_10meV": true
+            }
+          },
+          {
+            "m_lightest_meV": 1,
+            "m1_meV": "42.91664813982887036714480",
+            "m2_meV": "43.57280260226609370084770",
+            "m3_meV": "1.0000000000000000000",
+            "Sigma_m_nu_meV": "87.48945074209496406799250",
+            "m_beta_meV": "42.62479979227772514468243",
+            "m_bb_min_meV": "16.63895110962965616513049",
+            "m_bb_max_meV": "42.16221704434413228434465",
+            "diagnostic_experimental_flags": {
+              "below_Planck2018_120meV": true,
+              "below_DESI_DR1_72meV": false,
+              "below_DESI_DR2_64meV": false,
+              "below_KATRIN_450meV": true,
+              "above_Project8_40meV": true,
+              "below_KamLANDZen_28meV": false,
+              "in_LEGEND1000_nEXO_reach_10meV": true
+            }
+          },
+          {
+            "m_lightest_meV": 5,
+            "m1_meV": "43.19535493033801706535447",
+            "m2_meV": "43.84733887724598124343266",
+            "m3_meV": "5.0000000000000000000",
+            "Sigma_m_nu_meV": "92.04269380758399830878713",
+            "m_beta_meV": "42.90540242593884820399492",
+            "m_bb_min_meV": "16.65931873673489885750380",
+            "m_bb_max_meV": "42.52371253014992572941917",
+            "diagnostic_experimental_flags": {
+              "below_Planck2018_120meV": true,
+              "below_DESI_DR1_72meV": false,
+              "below_DESI_DR2_64meV": false,
+              "below_KATRIN_450meV": true,
+              "above_Project8_40meV": true,
+              "below_KamLANDZen_28meV": false,
+              "in_LEGEND1000_nEXO_reach_10meV": true
+            }
+          },
+          {
+            "m_lightest_meV": 10,
+            "m1_meV": "44.05495077239193600868436",
+            "m2_meV": "44.69439703828710191055395",
+            "m3_meV": "10.000000000000000000",
+            "Sigma_m_nu_meV": "98.74934781067903791923832",
+            "m_beta_meV": "43.77069290440533111395246",
+            "m_bb_min_meV": "16.88767270349155544784909",
+            "m_bb_max_meV": "43.47311222878636359926801",
+            "diagnostic_experimental_flags": {
+              "below_Planck2018_120meV": true,
               "below_DESI_DR1_72meV": false,
               "below_DESI_DR2_64meV": false,
               "below_KATRIN_450meV": true,
