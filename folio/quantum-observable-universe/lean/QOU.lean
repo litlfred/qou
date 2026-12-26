@@ -2168,6 +2168,7 @@ import QOU.BringsSurface.TorusEvaluationBlockRank
 import QOU.BringsSurface.TraceCochainObstructions
 import QOU.BringsSurface.TwistSignTorsor
 import QOU.BringsSurface.TwistedColourFixedClasses
+import QOU.BringsSurface.ColourWeightToH1NoGo
 import QOU.BringsSurface.W12SeifertData
 import QOU.BringsSurface.WeierstrassFreeData
 import QOU.BringsSurface.WignerAxiom
