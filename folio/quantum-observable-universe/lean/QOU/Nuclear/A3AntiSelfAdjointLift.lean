@@ -77,10 +77,11 @@ conjecture class carries genuine content (an equation + a nonzero-amplitude cond
 self-assuming: `E_geom` is *checked against* a derived amplitude, never solved from
 `κ_phys` (solving it would be `amplitude_surjective`, the forbidden fit).
 
-**Base ring (§7c).**  Parts 1, 3, 4 and the class: generic `{R : Type*} [Field R]`
-(scalar inverses `D⁻¹`, `A⁻¹` genuinely required — the §7c `[Field R]` inverse
-carve-out).  Part 2 (and the class' `1 < κ`) adds `[LinearOrder R]
-[IsStrictOrderedRing R]` — the ordering `> 1` is genuinely archimedean.  No `ℝ`, no
+**Base ring (§7c).**  Parts 1–4 hold over any commutative ring, with the
+`Ring.inverse` forms `crossTermR`, `evenFaceCorrectionR` and unit hypotheses
+(`IsUnit A`, `IsUnit B`, `IsUnit D`) in place of `≠ 0`; Part 2 over an ordered
+commutative ring.  The field forms (`D⁻¹`, `/ A`) are corollaries in one `[Field R]`
+section.  The class keeps `[Field R] [LinearOrder R] [IsStrictOrderedRing R]`.  No `ℝ`, no
 `Real.*`; the numerics `r* ≈ 1.585`, `factor_sa`, `μ₃`, `c₃` live only in the Python
 witness / audit, downstream of the substrate→archimedean wall.
 
@@ -111,13 +112,101 @@ complement ratio `(A − B·D⁻¹·C)/A`.  The *graded-self-adjoint* value of t
 `C` is `−(σ B)` (with `σ` the bar involution); the deviation `E := C + σ B` is the
 **anti-self-adjoint amplitude** — the one the self-adjoint branching leaves free. -/
 
+/-! ### Ring forms (any commutative ring, `Ring.inverse`). -/
+
+section RingForm
+
+variable {R : Type*} [CommRing R]
+
+/-- The Berezinian **cross-term** `t = B·D⁻¹·C` over a commutative ring, with the odd-block
+    inverse read as `Ring.inverse D`. -/
+noncomputable def crossTermR (B C D : R) : R := B * Ring.inverse D * C
+
+/-- The **even-face correction** `(A − t)·A⁻¹` over a commutative ring. -/
+noncomputable def evenFaceCorrectionR (A t : R) : R := (A - t) * Ring.inverse A
+
+/-- **The even-face factor is affine in the amplitude `E`**, over any commutative ring and
+    with no hypotheses. -/
+theorem factor_affine_in_amplitudeR (A B D Csa E : R) :
+    evenFaceCorrectionR A (crossTermR B (Csa + E) D)
+      = evenFaceCorrectionR A (crossTermR B Csa D)
+        - B * Ring.inverse D * E * Ring.inverse A := by
+  unfold evenFaceCorrectionR crossTermR
+  ring
+
+/-- **The amplitude is free (surjective)** over a commutative ring with unit `A, B, D`. -/
+theorem amplitude_surjectiveR (A B D Csa r : R)
+    (hA : IsUnit A) (hB : IsUnit B) (hD : IsUnit D) :
+    ∃ E : R, evenFaceCorrectionR A (crossTermR B (Csa + E) D) = r := by
+  set X := evenFaceCorrectionR A (crossTermR B Csa D)
+  refine ⟨(X - r) * A * D * Ring.inverse B, ?_⟩
+  rw [factor_affine_in_amplitudeR A B D Csa _]
+  have ha := Ring.mul_inverse_cancel A hA
+  have hb := Ring.mul_inverse_cancel B hB
+  have hd := Ring.mul_inverse_cancel D hD
+  linear_combination -(X - r) * ha - (X - r) * (A * Ring.inverse A) * hb
+    - (X - r) * (A * Ring.inverse A) * (B * Ring.inverse B) * hd
+
+/-- **The amplitude is unique (injective)** over a commutative ring with unit `A, B, D`. -/
+theorem amplitude_injectiveR (A B D Csa E₁ E₂ : R)
+    (hA : IsUnit A) (hB : IsUnit B) (hD : IsUnit D)
+    (h : evenFaceCorrectionR A (crossTermR B (Csa + E₁) D)
+        = evenFaceCorrectionR A (crossTermR B (Csa + E₂) D)) : E₁ = E₂ := by
+  rw [factor_affine_in_amplitudeR A B D Csa E₁,
+      factor_affine_in_amplitudeR A B D Csa E₂] at h
+  have h2 := sub_right_injective h
+  have ha := Ring.mul_inverse_cancel A hA
+  have hb := Ring.mul_inverse_cancel B hB
+  have hd := Ring.mul_inverse_cancel D hD
+  linear_combination (A * D * Ring.inverse B) * h2 - (E₁ - E₂) * ha
+    - (E₁ - E₂) * (A * Ring.inverse A) * hb
+    - (E₁ - E₂) * (A * Ring.inverse A) * (B * Ring.inverse B) * hd
+
+end RingForm
+
+section RingFormOrdered
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- **A lift forces a nonzero amplitude term**, over an ordered commutative ring. -/
+theorem lift_forces_nonzero_amplitudeR (A B D Csa E : R)
+    (hsa : evenFaceCorrectionR A (crossTermR B Csa D) ≤ 1)
+    (hlift : 1 < evenFaceCorrectionR A (crossTermR B (Csa + E) D)) :
+    B * Ring.inverse D * E ≠ 0 := by
+  rw [factor_affine_in_amplitudeR A B D Csa E] at hlift
+  intro h
+  rw [h, zero_mul, sub_zero] at hlift
+  linarith
+
+/-- **A lift requires `E ≠ 0`**, over an ordered commutative ring. -/
+theorem amplitude_nonzeroR (A B D Csa E : R)
+    (hsa : evenFaceCorrectionR A (crossTermR B Csa D) ≤ 1)
+    (hlift : 1 < evenFaceCorrectionR A (crossTermR B (Csa + E) D)) :
+    E ≠ 0 := by
+  intro hE
+  exact lift_forces_nonzero_amplitudeR A B D Csa E hsa hlift (by rw [hE, mul_zero])
+
+end RingFormOrdered
+
+/-! ### Field forms (corollaries of the ring forms). -/
+
+section FieldForm
+
+variable {R : Type*} [Field R]
+
 /-- The Berezinian **cross-term** `t = B·D⁻¹·C` (grade-reversing off-blocks `B, C`
     bridged by the odd-block inverse `D⁻¹`). -/
-def crossTerm {R : Type*} [Field R] (B C D : R) : R := B * D⁻¹ * C
+def crossTerm (B C D : R) : R := B * D⁻¹ * C
 
 /-- The multiplicative **even-face correction** `(A − t)/A` the cross-term `t` supplies
     to the bar-even (mass / C1) face. -/
-def evenFaceCorrection {R : Type*} [Field R] (A t : R) : R := (A - t) / A
+def evenFaceCorrection (A t : R) : R := (A - t) / A
+
+theorem crossTerm_eq_R (B C D : R) : crossTerm B C D = crossTermR B C D := by
+  simp only [crossTerm, crossTermR, Ring.inverse_eq_inv']
+
+theorem evenFaceCorrection_eq_R (A t : R) : evenFaceCorrection A t = evenFaceCorrectionR A t := by
+  simp only [evenFaceCorrection, evenFaceCorrectionR, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-! ### Part 1 — the even-face factor is AFFINE in the anti-self-adjoint amplitude `E`. -/
 
@@ -132,11 +221,12 @@ def evenFaceCorrection {R : Type*} [Field R] (A t : R) : R := (A - t) / A
     second is the lift the amplitude `E` supplies, linear in `E` with slope `B·D⁻¹/A`.
     The identity is a pure field manipulation — it holds for ALL `A, B, D` (the physical
     regime has `A, D` invertible even/odd blocks; the split needs no side condition). -/
-theorem factor_affine_in_amplitude {R : Type*} [Field R] (A B D Csa E : R) :
+theorem factor_affine_in_amplitude (A B D Csa E : R) :
     evenFaceCorrection A (crossTerm B (Csa + E) D)
       = evenFaceCorrection A (crossTerm B Csa D) - B * D⁻¹ * E / A := by
-  unfold evenFaceCorrection crossTerm
-  rw [mul_add, ← sub_sub, sub_div]
+  have h := factor_affine_in_amplitudeR A B D Csa E
+  simp only [evenFaceCorrectionR, crossTermR, Ring.inverse_eq_inv'] at h
+  simpa only [evenFaceCorrection, crossTerm, div_eq_mul_inv] using h
 
 /-! ### Part 2 — a lift FORCES a nonzero anti-self-adjoint amplitude (the wall). -/
 
@@ -146,29 +236,28 @@ theorem factor_affine_in_amplitude {R : Type*} [Field R] (A B D Csa E : R) :
     (`> 1`), then the amplitude term `B·D⁻¹·E` is nonzero.  Contrapositive: with `E = 0`
     the factor is the self-adjoint value `≤ 1` — no lift.  The lift lives ENTIRELY in
     the anti-self-adjoint amplitude the branching leaves free. -/
-theorem lift_forces_nonzero_amplitude {R : Type*} [Field R] [LinearOrder R]
+theorem lift_forces_nonzero_amplitude [LinearOrder R]
     [IsStrictOrderedRing R] (A B D Csa E : R)
     (hsa : evenFaceCorrection A (crossTerm B Csa D) ≤ 1)
     (hlift : 1 < evenFaceCorrection A (crossTerm B (Csa + E) D)) :
     B * D⁻¹ * E ≠ 0 := by
-  rw [factor_affine_in_amplitude A B D Csa E] at hlift
-  intro h
-  rw [h, zero_div, sub_zero] at hlift
-  linarith
+  rw [crossTerm_eq_R, evenFaceCorrection_eq_R] at hsa
+  rw [crossTerm_eq_R, evenFaceCorrection_eq_R] at hlift
+  simpa only [Ring.inverse_eq_inv'] using lift_forces_nonzero_amplitudeR A B D Csa E hsa hlift
 
 /-- **A lift requires `E ≠ 0` — the off-block is anti-self-adjoint (sorry-free).**  The
     lift forces the anti-self-adjoint amplitude `E` itself to be nonzero: the derived
     off-block `C = Csa + E ≠ Csa = −(σ B)`.  This is the precise wall `A3OffBlockDerivation`
     named — a lift needs `C ≠ −σ B`.  (The implication `B·D⁻¹·E ≠ 0 ⇒ E ≠ 0` needs no
     side condition: a zero factor kills the product.) -/
-theorem amplitude_nonzero {R : Type*} [Field R] [LinearOrder R]
+theorem amplitude_nonzero [LinearOrder R]
     [IsStrictOrderedRing R] (A B D Csa E : R)
     (hsa : evenFaceCorrection A (crossTerm B Csa D) ≤ 1)
     (hlift : 1 < evenFaceCorrection A (crossTerm B (Csa + E) D)) :
     E ≠ 0 := by
-  intro hE
-  exact lift_forces_nonzero_amplitude A B D Csa E hsa hlift
-    (by rw [hE, mul_zero])
+  rw [crossTerm_eq_R, evenFaceCorrection_eq_R] at hsa
+  rw [crossTerm_eq_R, evenFaceCorrection_eq_R] at hlift
+  exact amplitude_nonzeroR A B D Csa E hsa hlift
 
 /-! ### Part 3 — the amplitude is FREE (surjective): NOT scope-(b) excluded. -/
 
@@ -179,22 +268,12 @@ theorem amplitude_nonzero {R : Type*} [Field R] [LinearOrder R]
     route CAN reach the observed lift `r* ≈ 1.585` (contrast the self-adjoint route,
     scope-(b) excluded), but only by pinning `E` to the target — a FIT, unless `E` is
     derived from an independent geometric datum. -/
-theorem amplitude_surjective {R : Type*} [Field R] (A B D Csa r : R)
+theorem amplitude_surjective (A B D Csa r : R)
     (hA : A ≠ 0) (hB : B ≠ 0) (hD : D ≠ 0) :
     ∃ E : R, evenFaceCorrection A (crossTerm B (Csa + E) D) = r := by
-  refine ⟨(evenFaceCorrection A (crossTerm B Csa D) - r) * A * D * B⁻¹, ?_⟩
-  rw [factor_affine_in_amplitude A B D Csa _]
-  unfold evenFaceCorrection crossTerm
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  · linear_combination (-A^3*B*D^2*A⁻¹^3*B⁻¹*D⁻¹^2 + A^3*B*D*A⁻¹^3*B⁻¹*D⁻¹
-      + A^2*B*D^2*r*A⁻¹^2*B⁻¹*D⁻¹^2 - A^2*B*D*r*A⁻¹^2*B⁻¹*D⁻¹
-      + A^2*B*D*A⁻¹^2*B⁻¹*D⁻¹ - A^2*A⁻¹^2 - A*B^2*D*Csa*A⁻¹^2*B⁻¹*D⁻¹^2 - A*B*D*r*A⁻¹*B⁻¹*D⁻¹
-      + A*B*Csa*A⁻¹^2*D⁻¹ + A*r*A⁻¹ - A*A⁻¹ + B*Csa*A⁻¹*D⁻¹ + r) * (mul_inv_cancel₀ hA)
-      + (-A^2*A⁻¹^2*(A^2*B*D^2*A⁻¹^2*B⁻¹*D⁻¹^2 - A^2*B*D*A⁻¹^2*B⁻¹*D⁻¹ - A*B*D^2*r*A⁻¹*B⁻¹*D⁻¹^2
-      + A*B*D*r*A⁻¹*B⁻¹*D⁻¹ + A*A⁻¹ - B*Csa*A⁻¹*D⁻¹ - r)) * (mul_inv_cancel₀ hB)
-      + (A^2*B*A⁻¹^2*B⁻¹*(A^2*B*D*A⁻¹^2*B⁻¹*D⁻¹ - A*B*D*r*A⁻¹*B⁻¹*D⁻¹ - A*D*A⁻¹*D⁻¹ - A*A⁻¹
-      + B*Csa*A⁻¹*D⁻¹ + D*r*D⁻¹ + r)) * (mul_inv_cancel₀ hD)
+  obtain ⟨E, hE⟩ := amplitude_surjectiveR A B D Csa r (isUnit_iff_ne_zero.mpr hA)
+    (isUnit_iff_ne_zero.mpr hB) (isUnit_iff_ne_zero.mpr hD)
+  exact ⟨E, by rw [crossTerm_eq_R, evenFaceCorrection_eq_R]; exact hE⟩
 
 /-! ### Part 4 — the amplitude is UNIQUE: the lift has exactly one real DOF. -/
 
@@ -204,16 +283,15 @@ theorem amplitude_surjective {R : Type*} [Field R] (A B D Csa r : R)
     anti-self-adjoint amplitude `E`.  There is no residual multiplicity to hide a
     derivation in; deriving that single scalar from the geometry is the whole of the
     open keystone. -/
-theorem amplitude_injective {R : Type*} [Field R] (A B D Csa E₁ E₂ : R)
+theorem amplitude_injective (A B D Csa E₁ E₂ : R)
     (hA : A ≠ 0) (hB : B ≠ 0) (hD : D ≠ 0)
     (h : evenFaceCorrection A (crossTerm B (Csa + E₁) D)
         = evenFaceCorrection A (crossTerm B (Csa + E₂) D)) : E₁ = E₂ := by
-  rw [factor_affine_in_amplitude A B D Csa E₁,
-      factor_affine_in_amplitude A B D Csa E₂] at h
-  have h2 : B * D⁻¹ * E₁ / A = B * D⁻¹ * E₂ / A := sub_right_injective h
-  rw [div_eq_div_iff hA hA] at h2
-  have h3 : B * D⁻¹ * E₁ = B * D⁻¹ * E₂ := mul_right_cancel₀ hA h2
-  exact mul_left_cancel₀ (mul_ne_zero hB (inv_ne_zero hD)) h3
+  rw [crossTerm_eq_R, crossTerm_eq_R, evenFaceCorrection_eq_R, evenFaceCorrection_eq_R] at h
+  exact amplitude_injectiveR A B D Csa E₁ E₂ (isUnit_iff_ne_zero.mpr hA)
+    (isUnit_iff_ne_zero.mpr hB) (isUnit_iff_ne_zero.mpr hD) h
+
+end FieldForm
 
 /-! ### Part 5 — the OPEN closure, as an honest §3b dependent conjecture (no instance).
 
