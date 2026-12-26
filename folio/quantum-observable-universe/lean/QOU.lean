@@ -3597,6 +3597,7 @@ import QOU.MassTheory.H4GPMTCumulantRatio
 import QOU.MassTheory.H4GPMTModifiedDimensionCumulants
 import QOU.MassTheory.HabiroPochhammerMuonGapAndYeBridge
 import QOU.MassTheory.HadronTetrahedronVacuum
+import QOU.MassTheory.ColourThetaVacuum
 import QOU.MassTheory.HadronicMass
 import QOU.MassTheory.HahnExtonSecondOrder
 import QOU.MassTheory.HeckeBranchingLittlewoodRichardson
