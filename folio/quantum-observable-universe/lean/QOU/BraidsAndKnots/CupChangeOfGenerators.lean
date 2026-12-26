@@ -252,7 +252,6 @@ theorem linearIndependent_algebraMap {ι W : Type*} {v : ι → W → k}
     (hv : LinearIndependent k v) :
     LinearIndependent (AlgebraicClosure k)
       (fun i w => algebraMap k (AlgebraicClosure k) (v i w)) := by
-  classical
   rw [linearIndependent_iff'] at hv ⊢
   intro s g hg i hi
   let b := Module.Free.chooseBasis k (AlgebraicClosure k)
@@ -285,7 +284,6 @@ theorem φ_ofW (w : Monomial (Fin n)) : φ (ofW w : MA (Fin n) k) = ofW w := by
 theorem finrank_span_map (S : Set (MA (Fin n) k)) (hS : S.Finite) :
     finrank (AlgebraicClosure k) (Submodule.span (AlgebraicClosure k) (φ '' S)) =
       finrank k (Submodule.span k S) := by
-  classical
   obtain ⟨T, hTS, hspan, hT⟩ := exists_linearIndependent k S
   have hTf : T.Finite := hS.subset hTS
   haveI : Fintype T := hTf.fintype
@@ -512,11 +510,11 @@ theorem extForm_separatingLeft (B : LinearMap.BilinForm k (Fin n → k)) (hB : B
 /-- **Zhang's Hilbert series over every field.** For any field `k` and any left-separating
 bilinear form on `k^{m+2}`, the Hilbert function of `A_B` is `1/(1 - (m+2)t + t²)`. The
 isotropic vector that the normal form needs exists after extending to the algebraic closure,
-and the extension changes no rank. -/
-theorem cupHilbert_hilb_field {m : ℕ} (B : LinearMap.BilinForm k (Fin (m + 2) → k))
+and the extension changes no rank. Any decidable-equality instance on the closure will do;
+it is taken as an argument so that the proof itself makes no classical choice. -/
+theorem cupHilbert_hilb_field {m : ℕ} [DecidableEq (AlgebraicClosure k)] (B : LinearMap.BilinForm k (Fin (m + 2) → k))
     (hB : B.SeparatingLeft) :
     CupHilbert ((m + 2 : ℕ) : ℤ) (fun d => (hilb (coef B) d : ℤ)) := by
-  classical
   have h := cupHilbert_hilb (extForm (coef B)) (extForm_separatingLeft B hB)
   simpa only [coef_extForm, hilb_map] using h
 
