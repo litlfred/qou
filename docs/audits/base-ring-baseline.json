@@ -1476,7 +1476,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/OptionELevelAcceptanceTest.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "QOU/Nuclear/PairCreationExclusions.lean": {
    "field-class": 2
@@ -1486,7 +1486,7 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/PairReadoutTensorReduction.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "QOU/Nuclear/ParityMapCandidates.lean": {
    "field-class": 4
@@ -1504,7 +1504,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/QDimNormalisation.lean": {
-   "field-class": 3
+   "field-class": 2
   },
   "QOU/Nuclear/SU4FourRowHankelNormalization.lean": {
    "field-class": 2
@@ -1519,16 +1519,16 @@
    "field-class": 1
   },
   "QOU/Nuclear/StrandWeightSplit.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "QOU/Nuclear/SweedlerWeakDegreeCount.lean": {
    "field-class": 1
   },
   "QOU/Nuclear/TetrahedralFluxRingAndMajoranaCluster.lean": {
-   "field-class": 5
+   "field-class": 4
   },
   "QOU/Nuclear/ThomaeJacksonCoulombAndAlphaTunneling.lean": {
-   "field-class": 5
+   "field-class": 2
   },
   "QOU/Nuclear/ToroidalHarmonicsBasis.lean": {
    "field-class": 3
@@ -1537,7 +1537,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/TwelveQuarkWignerPauliBinding.lean": {
-   "field-class": 7
+   "field-class": 4
   },
   "QOU/Nuclear/TwoRowNormalisation.lean": {
    "field-class": 1
