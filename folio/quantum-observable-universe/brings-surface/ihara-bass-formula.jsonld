@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ihara-bass-formula",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ihara-bass-formula",
+  "kind": "proposition",
+  "title": "The Ihara–Bass determinant formula over a commutative ring",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ihara-bass-formula"
+  ],
+  "cites": [
+    "references/ihara1966",
+    "references/bass1992"
+  ],
+  "tags": [
+    "brings-surface",
+    "ihara-zeta",
+    "graph-spectrum",
+    "non-backtracking",
+    "determinant"
+  ],
+  "leanRef": "qou:IharaBass.Graph.ihara_bass_statement",
+  "text": "ihara-bass-formula.md",
+  "provenance": "authored"
+}

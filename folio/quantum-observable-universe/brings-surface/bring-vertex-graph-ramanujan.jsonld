@@ -13,6 +13,9 @@
   "label": "prop:bring-vertex-graph-ramanujan",
   "kind": "proposition",
   "title": "The Bring vertex graph is Ramanujan",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ihara-bass-formula"
+  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-bring-vertex-graph-ramanujan"
   ],
