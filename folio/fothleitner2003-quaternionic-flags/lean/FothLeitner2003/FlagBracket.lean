@@ -328,6 +328,7 @@ lemma alephBracket_eq_zero (hρ : IsSp J n ρ) {Ω : ExteriorAlgebra ℝ (GroupL
   rw [alephBracket, ← h1, ← AlgHom.comp_apply, map_comp_map, ← hU, ← map_comp_map,
     AlgHom.comp_apply, h0, map_zero]
 
+omit [FiniteDimensional ℝ E] in
 /-- **`ℵ` is not a quatrisson structure for `n ≥ 3`.** -/
 theorem not_isQuatrisson [FiniteDimensional ℝ V] [IsManifold I ∞ P] [CompleteSpace E]
     [CompleteSpace V] [J.Boundaryless] [I.Boundaryless] (hρ : IsSp J n ρ)
