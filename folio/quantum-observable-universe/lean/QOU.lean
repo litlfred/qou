@@ -326,6 +326,7 @@ import BraidKnotOctonion.Topology.OneLoop.PachnerZeroTwo
 import BraidKnotOctonion.Topology.OneLoop.PachnerZeroTwoFlattening
 import BraidKnotOctonion.Topology.OneLoop.Pivot
 import BraidKnotOctonion.Topology.OneLoop.TriangulationChain
+import BraidKnotOctonion.Topology.OneLoop.TriangulationMoveExample
 import BraidKnotOctonion.Topology.OneLoop.TriangulationPattern
 import BraidKnotOctonion.Topology.OneLoop.TriangulationRelabel
 import BraidKnotOctonion.Topology.OneLoop.TwoThreeTriangulation
