@@ -5,8 +5,8 @@ import QOU.Core.HyperbolicVolume.LorentzVectors
 /-!
 # A Lorentz map that keeps three edges of an ideal triangle
 
-A linear map of Hermitian matrices that preserves the Lorentz form, and maps each edge of the face
-`k` of an ideal tetrahedron into itself, is the identity on the three vertices of the face. So it is
+A map of Hermitian matrices that preserves the Lorentz form is linear. If it also maps each edge of the face
+`k` of an ideal tetrahedron into itself, it is the identity on the three vertices of the face. So it is
 the identity or the reflection in the plane of the face.
 -/
 
@@ -17,14 +17,57 @@ namespace QOU.Core.HermitianCone
 open QOU.HyperbolicVolume QOU.HyperbolicVolume.TruncatedTetrahedron
 open QOU.Core.HermitianCone.Frame (ray)
 
-/-- **The identity or a reflection.** -/
-theorem fix_or_reflect (T : Frame) (k : Fin 4) (A : ℝ × ℂ × ℝ →ₗ[ℝ] ℝ × ℂ × ℝ)
+/-- A null vector orthogonal to a timelike vector is zero. -/
+theorem eq_zero_of_null_of_orthogonal {D W : ℝ × ℂ × ℝ} (hD : Q D = 0) (hW : 0 < Q W)
+    (h : Bf D W = 0) : D = 0 := by
+  have hneg : ∀ X Y : ℝ × ℂ × ℝ, Bf (-X) Y = -Bf X Y := fun X Y => by
+    simpa using Bf_smul_left Y X (-1)
+  have hQn : ∀ X : ℝ × ℂ × ℝ, Q (-X) = Q X := fun X => by
+    rw [← Bf_self, ← Bf_self, hneg, Bf_comm, hneg, neg_neg]
+  have hc : ∀ X : ℝ × ℂ × ℝ, 0 ≤ Q X → Causal X ∨ Causal (-X) := fun X hX => by
+    have hp : 0 ≤ X.1 * X.2.2 := by rw [Q] at hX; linarith [Complex.normSq_nonneg X.2.1]
+    have hX' : 0 ≤ Q (-X) := (hQn X).symm ▸ hX
+    rcases mul_nonneg_iff.1 hp with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · exact Or.inl ⟨hX, h1, h2⟩
+    · exact Or.inr ⟨hX', by simpa using h1, by simpa using h2⟩
+  by_contra h0
+  have h0' : -D ≠ 0 := neg_ne_zero.2 h0
+  have h' : Bf D (-W) = 0 := by rw [Bf_comm, hneg, Bf_comm, h, neg_zero]
+  have hW' : 0 < Q (-W) := (hQn W).symm ▸ hW
+  rcases hc D hD.ge with d | d <;> rcases hc W hW.le with w | w
+  · exact (Bf_pos d h0 w hW).ne' h
+  · exact (Bf_pos d h0 w hW').ne' h'
+  · exact (Bf_pos d h0' w hW).ne' (by rw [hneg, h, neg_zero])
+  · exact (Bf_pos d h0' w hW').ne' (by rw [hneg, h', neg_zero])
+
+/-- **A map that preserves the Lorentz form is linear.** Surjectivity is not assumed. -/
+theorem map_comb_of_preserves {A : ℝ × ℂ × ℝ → ℝ × ℂ × ℝ} (hA : ∀ X Y, Bf (A X) (A Y) = Bf X Y)
+    (X Y : ℝ × ℂ × ℝ) (r s : ℝ) : A (r • X + s • Y) = r • A X + s • A Y := by
+  -- the defect is orthogonal to the image of `A`
+  have horth : ∀ Z, Bf (A (r • X + s • Y) + (-1 : ℝ) • (r • A X + s • A Y)) (A Z) = 0 := fun Z => by
+    rw [Bf_add_left, Bf_smul_left, Bf_comm (r • A X + s • A Y), Bf_lin, hA, Bf_comm, Bf_lin, hA, hA]
+    ring
+  have hnull : Q (A (r • X + s • Y) + (-1 : ℝ) • (r • A X + s • A Y)) = 0 := by
+    rw [← Bf_self]
+    conv_lhs => rw [Bf_comm, Bf_add_left, Bf_smul_left, Bf_add_left, Bf_smul_left, Bf_smul_left]
+    rw [Bf_comm (A _), Bf_comm (A X), Bf_comm (A Y), horth, horth, horth]
+    ring
+  have hW : 0 < Q (A (1, 0, 1)) := by
+    rw [← Bf_self, hA, Bf_self]; simp [Q]
+  have := eq_zero_of_null_of_orthogonal hnull hW (horth _)
+  rw [neg_one_smul, ← sub_eq_add_neg] at this
+  exact sub_eq_zero.1 this
+
+/-- **The identity or a reflection.** The map `A` preserves the Lorentz form; linearity follows. -/
+theorem fix_or_reflect (T : Frame) (k : Fin 4) (A : ℝ × ℂ × ℝ → ℝ × ℂ × ℝ)
     (hA : ∀ X Y, Bf (A X) (A Y) = Bf X Y)
     (hedge : ∀ a b, a ≠ k → b ≠ k → a ≠ b → ∀ t : ℝ, 0 < t →
       (∀ c, c ≠ a → c ≠ b → T.l c (A (ray T a + t • ray T b)) = 0) ∧
         0 < T.l a (A (ray T a + t • ray T b))) :
     (∀ m, m ≠ k → A (ray T m) = ray T m) ∧
       ((∀ X, A X = X) ∨ T.l k (A (ray T k)) = -1) := by
+  have hadd : ∀ X Y (t : ℝ), A (X + t • Y) = A X + t • A Y := fun X Y t => by
+    simpa using map_comb_of_preserves hA X Y 1 t
   have hdual : ∀ a b, T.l a (ray T b) = if a = b then 1 else 0 := T.dual
   have ladd : ∀ a X Y, T.l a (X + Y) = T.l a X + T.l a Y := fun a => (T.l_linear a).map_add
   have hbas : ∀ X, X = ∑ m, T.l m X • ray T m := fun X => (T.mat_l X).symm
@@ -36,7 +79,7 @@ theorem fix_or_reflect (T : Frame) (k : Fin 4) (A : ℝ × ℂ × ℝ →ₗ[ℝ
       (∀ c, c ≠ a → c ≠ b → T.l c (A (ray T a)) = 0) := fun a b ha hb hab c hca hcb => by
     have e1 := (hedge a b ha hb hab 1 one_pos).1 c hca hcb
     have e2 := (hedge a b ha hb hab 2 two_pos).1 c hca hcb
-    rw [map_add, map_smul, ladd, T.l_smul] at e1 e2
+    rw [hadd, ladd, T.l_smul] at e1 e2
     linarith
   have h2 : ∀ a, a ≠ k → ∀ c, c ≠ a → T.l c (A (ray T a)) = 0 := fun a ha c hc => by
     obtain ⟨b, d, hb, hd, hab, had, hbd, -⟩ := three k a ha
@@ -49,7 +92,7 @@ theorem fix_or_reflect (T : Frame) (k : Fin 4) (A : ℝ × ℂ × ℝ →ₗ[ℝ
   have h4 : ∀ a, a ≠ k → 0 < T.l a (A (ray T a)) := fun a ha => by
     obtain ⟨b, -, hb, -, hab, -⟩ := three k a ha
     have e := (hedge a b ha hb hab 1 one_pos).2
-    rwa [map_add, map_smul, ladd, T.l_smul, h2 b hb a hab, mul_zero, add_zero] at e
+    rwa [hadd, ladd, T.l_smul, h2 b hb a hab, mul_zero, add_zero] at e
   have hB : ∀ a b, a ≠ b → Bf (ray T a) (ray T b) ≠ 0 := fun a b hab => by
     let t : Fin 4 → ℝ := fun m => if m = a ∨ m = b then 1 else 0
     have ht : T.mat t = ray T a + ray T b := by
@@ -127,14 +170,17 @@ theorem fix_or_reflect (T : Frame) (k : Fin 4) (A : ℝ × ℂ × ℝ →ₗ[ℝ
     have e4 := hall (0, Complex.I, 0)
     simp only [Bf] at e1 e2 e3 e4
     refine Prod.ext ?_ (Prod.ext (Complex.ext ?_ ?_) ?_) <;> simp at e1 e2 e3 e4 ⊢ <;> assumption
+  have h7 : ∀ m, A (ray T m) = ray T m := fun m => by
+    by_cases hm : m = k
+    · rw [hm, sub_eq_zero.1 hZ0]
+    · exact h6 m hm
+  have h8 : ∀ X, ∀ s : Finset (Fin 4), A (∑ m ∈ s, T.l m X • ray T m) = ∑ m ∈ s, T.l m X • ray T m := by
+    intro X s
+    induction s using Finset.cons_induction with
+    | empty => simpa using map_comb_of_preserves hA 0 0 0 0
+    | cons m s hm ih => rw [Finset.sum_cons, add_comm, hadd, ih, h7]
   intro X
-  conv_rhs => rw [hbas X]
-  conv_lhs => rw [hbas X]
-  rw [map_sum]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  rw [map_smul]
-  by_cases hm : m = k
-  · rw [hm, sub_eq_zero.1 hZ0]
-  · rw [h6 m hm]
+  rw [hbas X]
+  exact h8 X _
 
 end QOU.Core.HermitianCone
