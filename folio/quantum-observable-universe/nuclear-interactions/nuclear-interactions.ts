@@ -535,6 +535,20 @@ export default chapter({
     }),
 
     section({
+      title: "Traces of Braid Operators and Isospin",
+      label: "sec:traces-and-isospin-weights",
+      blocks: [
+        "intro-traces-and-isospin-weights",
+        "jucys-murphy-power-sums-casimir",
+        "jucys-murphy-power-sums-casimir-proof",
+        "tower-trace-weights-quantum-dimensions",
+        "tower-trace-weights-quantum-dimensions-proof",
+        "two-block-full-twist-mirror",
+        "two-block-full-twist-mirror-proof",
+      ],
+    }),
+
+    section({
       title: "Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\\alpha$ Tunneling",
       label: "sec:frobenius-positivity-seniority-qalpha",
       blocks: [
