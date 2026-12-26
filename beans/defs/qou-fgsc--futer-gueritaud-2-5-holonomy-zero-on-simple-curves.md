@@ -22,9 +22,13 @@ Follow-up to qou-fgmt. Cited: `angled-survey#proposition:2.5`. The source choose
 5. `t ≠ 0` for a curve whose class is not zero.
 
 ## Progress, 2026-12-26
-Compiled: `holonomy_eq_zero_of_simple` (`Angled/SimpleHolonomy.lean`), steps 1 to 5 above. Step 5 is `label_eq` (`Angled/LabelTiling.lean`): the class of a walk around a cusp depends only on the tile where it ends.
+Head b4bb624341, bundle `/mnt/project-files/milestone-drain-2026-12-22/round5/bundles/futer-gueritaud.bundle` (base b5b8aa2f48). `futer_gueritaud_proposition_2_5` (`Angled/Metric/GluedMetric.lean`) now has the source's form and no "part". Axioms: propext, Classical.choice, Quot.sound.
 
-Still to do for the exact words of Definition 2.4: there are simple closed normal curves that span the homology. Plan: a straight line in a primitive direction of the translation lattice of a cusp, that misses the vertices, gives a simple closed curve; the classes of these curves span.
+- `IsSimpleCurve` (`QOU/Core/CuspLinkCurve.lean`): straight segments in the triangles, disjoint in one triangle.
+- `holonomy_eq_zero_of_simple` (`Angled/SimpleHolonomy.lean`): a simple closed curve with non-zero class has `H = 0` when the metric is complete.
+- `label_eq` (`Angled/LabelTiling.lean`): the class of a walk around a cusp depends only on its holonomy.
+- `spans_simple` (`Angled/SimpleSpan.lean`): straight lines in primitive directions of the flat link are simple closed curves, and they span.
+- Difference from the source: a finite spanning set, not `2k` curves.
 
 ## Done when
 - [ ] The statement for simple curves compiles without `sorry` or new axioms, and the label of `futer_gueritaud_proposition_2_5` loses "part".
