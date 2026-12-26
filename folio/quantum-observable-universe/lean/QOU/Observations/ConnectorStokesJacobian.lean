@@ -59,9 +59,16 @@ theorem key_identity_alg {K : Type*} [Field K] [CharZero K] {E x : K}
   have hE2 : 1 - E⁻¹ ≠ 0 := by
     intro h
     apply hE1
-    field_simp at h
-    linear_combination h
-  field_simp
+    linear_combination E * h + mul_inv_cancel₀ hE0
+  have h12 : (12 : K) ≠ 0 := by norm_num
+  have hk : 1 / (1 - E⁻¹) ^ 2 = E ^ 2 / (E - 1) ^ 2 := by
+    rw [show 1 - E⁻¹ = (E - 1) / E by
+      rw [eq_div_iff hE0]; linear_combination (-1 : K) * mul_inv_cancel₀ hE0, div_pow, one_div_div]
+  have hx2 := pow_ne_zero 2 hx
+  have hE2' := pow_ne_zero 2 hE1
+  rw [hk, div_sub_div _ _ hx2 hE2', div_sub_div _ _ (mul_ne_zero hx2 hE2') h12,
+    div_eq_div_iff (mul_ne_zero (mul_ne_zero hx2 hE2') h12) (mul_ne_zero (mul_ne_zero h12 hx2) hE2')]
+  ring
 
 /-- Explicit 22-term polynomial numerator of `E / x² − 1 / (1 − E⁻¹)² − 1 / 12` in `x` and
 `t = E − 1 − taylor4 x`, with every coefficient strictly positive. -/
@@ -186,7 +193,7 @@ theorem stokesJacobian_sub_hbar_bounds_alg {K : Type*} [Field K] [LinearOrder K]
     have ht1 : t ≤ x ^ 5 / 100 := ht ▸ ht1_in hx2
     obtain ⟨s, hs⟩ : ∃ s : K, s = t / x ^ 5 := ⟨_, rfl⟩
     have hx5 : 0 < x ^ 5 := by positivity
-    have hts : t = s * x ^ 5 := by rw [hs]; field_simp
+    have hts : t = s * x ^ 5 := by rw [hs, div_mul_cancel₀ _ hx5.ne']
     have hs0 : 0 ≤ s := hs ▸ div_nonneg ht0 hx5.le
     have hs1 : s ≤ 1 / 100 := by
       rw [hs, div_le_iff₀ hx5]; linarith
