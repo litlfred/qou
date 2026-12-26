@@ -72,12 +72,15 @@ theorem form_pos (hT : T.IsSymmetric) (w : ι → E)
         simp only [sum_sub_distrib]; rw [s1, s2]; simp only [mul_sub, sum_sub_distrib]
     _ ≤ _ := sum_le_sum fun a _ => sum_le_sum fun b _ => t a b
 
-/-- **There are at least as many positive eigenvalues as vectors in the family.** -/
-theorem card_le_card_pos (hT : T.IsSymmetric) (w : ι → E)
-    (hw : ∀ a, ∑ b, ‖inner ℂ (w a) (T (w b))‖ < 2 * (inner ℂ (w a) (T (w a))).re) :
-    Fintype.card ι ≤ (univ.filter fun i => 0 < hT.eigenvalues rfl i).card := by
+omit [DecidableEq ι] in
+/-- If `s ⟪T v, v⟫` is positive for every nontrivial combination `v` of the family, then at least as
+many eigenvalues have the sign of `s` as there are vectors. -/
+theorem card_le_of_form (hT : T.IsSymmetric) (s : ℝ) (w : ι → E)
+    (hw : ∀ c : ι → ℂ, c ≠ 0 →
+      0 < s * (inner ℂ (T (∑ a, c a • w a)) (∑ a, c a • w a)).re) :
+    Fintype.card ι ≤ (univ.filter fun i => 0 < s * hT.eigenvalues rfl i).card := by
   by_contra hlt
-  let L : (ι → ℂ) →ₗ[ℂ] ({i // 0 < hT.eigenvalues rfl i} → ℂ) :=
+  let L : (ι → ℂ) →ₗ[ℂ] ({i // 0 < s * hT.eigenvalues rfl i} → ℂ) :=
     { toFun := fun c i => (hT.eigenvectorBasis rfl).repr (∑ a, c a • w a) i.1
       map_add' := fun c d => by
         ext i; simp only [Pi.add_apply, add_smul, sum_add_distrib, map_add, PiLp.add_apply]
@@ -85,21 +88,31 @@ theorem card_le_card_pos (hT : T.IsSymmetric) (w : ι → E)
         ext i
         simp only [Pi.smul_apply, smul_eq_mul, mul_smul, ← smul_sum, map_smul, PiLp.smul_apply,
           RingHom.id_apply] }
-  have hd : finrank ℂ ({i // 0 < hT.eigenvalues rfl i} → ℂ) < finrank ℂ (ι → ℂ) := by
+  have hd : finrank ℂ ({i // 0 < s * hT.eigenvalues rfl i} → ℂ) < finrank ℂ (ι → ℂ) := by
     rw [finrank_fintype_fun_eq_card, finrank_fintype_fun_eq_card, Fintype.card_subtype]
     exact not_le.1 hlt
   obtain ⟨c, hc, hc0⟩ := (Submodule.ne_bot_iff _).1 (LinearMap.ker_ne_bot_of_finrank_lt (f := L) hd)
-  have h1 := form_pos hT w hw hc0
+  have h1 := hw c hc0
   have h2 := re_inner_eq_sum hT rfl (∑ a, c a • w a)
-  have h3 : ∑ i, hT.eigenvalues rfl i * ‖(hT.eigenvectorBasis rfl).repr (∑ a, c a • w a) i‖ ^ 2 ≤
-      0 := sum_nonpos fun i _ => by
-    by_cases hi : 0 < hT.eigenvalues rfl i
+  have h3 : s * ∑ i, hT.eigenvalues rfl i *
+      ‖(hT.eigenvectorBasis rfl).repr (∑ a, c a • w a) i‖ ^ 2 ≤ 0 := by
+    rw [mul_sum]
+    refine sum_nonpos fun i _ => ?_
+    rw [← mul_assoc]
+    by_cases hi : 0 < s * hT.eigenvalues rfl i
     · have : (hT.eigenvectorBasis rfl).repr (∑ a, c a • w a) i = 0 :=
         congrFun (show L c = 0 from hc) ⟨i, hi⟩
       rw [this]; simp
     · exact mul_nonpos_of_nonpos_of_nonneg (not_lt.1 hi) (sq_nonneg _)
   rw [← h2] at h3
   exact absurd h1 (not_lt.2 h3)
+
+/-- **There are at least as many positive eigenvalues as vectors in the family.** -/
+theorem card_le_card_pos (hT : T.IsSymmetric) (w : ι → E)
+    (hw : ∀ a, ∑ b, ‖inner ℂ (w a) (T (w b))‖ < 2 * (inner ℂ (w a) (T (w a))).re) :
+    Fintype.card ι ≤ (univ.filter fun i => 0 < hT.eigenvalues rfl i).card := by
+  simpa only [one_mul] using card_le_of_form hT 1 w fun c hc => by
+    rw [one_mul]; exact form_pos hT w hw hc
 
 /-- **The asymmetry is at most half the dimension minus the size of the family.** -/
 theorem asym_sign_le (hT : T.IsSymmetric) (w : ι → E)
