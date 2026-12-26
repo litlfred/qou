@@ -32,7 +32,7 @@ theorem hasDerivAt_im_cLiTwoExt_exp {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) 
   have h : HasDerivAt
       (fun s : ℝ => (QOU.MathlibExt.cLiTwoExt (Complex.exp ((s : ℂ) * Complex.I))).im)
       ((-(Complex.I * Complex.log (1 - Complex.exp ((θ : ℂ) * Complex.I)))).im) θ := by
-    simpa [Function.comp] using
+    simpa [Function.comp_def] using
       Complex.imCLM.hasFDerivAt.comp_hasDerivAt θ (hasDerivAt_cLiTwoExt_exp h0 h2)
   -- `Im (-(I * log w)) = -Re (log w) = -log ‖w‖`
   have hre : (-(Complex.I * Complex.log (1 - Complex.exp ((θ : ℂ) * Complex.I)))).im

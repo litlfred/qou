@@ -94,7 +94,7 @@ theorem connection_split {EM HM M EP HP P : Type*} [NormedAddCommGroup EM] [Norm
     hπ.smooth_trivial_of_group_sphere (by rw [finrank_c2]; norm_num) homeo e
   exact ⟨⟨⟨s, hs, hs'⟩, fun s hs hs' => ⟨hπ.existsUnique_connection hn hs hs',
     fun w hw => ⟨fun _ hm => hπ.isCkForm_iff_pull hm hs hs' hw,
-      fun g hg => hπ.pull_gauge hn hw (hs.mdifferentiable (mod_cast hn)) hg⟩⟩⟩,
+      fun g hg => hπ.pull_gauge hn hw (hs.mdifferentiable (by norm_cast; rintro rfl; exact absurd hn (by norm_num))) hg⟩⟩⟩,
     lieMatrix_Ad, fun g hg x v i j => (lieMatrix_divRight _ _ i j).trans
       (Finset.sum_congr rfl fun q _ => congrArg (fun z : ℂ => z * _) (mfderiv_comp_apply
         (g := fun h : SU₂ => h.1 i q) (f := g) x (mdiff_entry i q _) (hg x) v).symm),

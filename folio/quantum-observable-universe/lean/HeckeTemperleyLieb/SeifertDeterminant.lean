@@ -174,7 +174,7 @@ variable {m n : ℕ} (s : Rˣ) (col : Fin n → Fin m) (neg : Fin n → Bool)
 /-- The operator of an array of coefficients. -/
 def arrayMap {X Y : Type*} [Fintype Y] (a : X → Y → R) : Sp R Y →ₗ[R] Sp R X where
   toFun f := fun x => ∑ y, a x y * f y
-  map_add' f g := by ext x; simp [mul_add, Finset.sum_add_distrib]
+  map_add' f g := by funext x; simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
   map_smul' c f := by ext x; simp [Finset.mul_sum, mul_left_comm]
 
 theorem arrayMap_apply {X Y : Type*} [Fintype Y] (a : X → Y → R) (f : Sp R Y) (x : X) : arrayMap a f x = ∑ y, a x y * f y := rfl

@@ -178,7 +178,7 @@ theorem exists_marked_arc {L : PolygonalLink ℝ (Fin 3 → ℝ)} {w : BraidWord
     let c : BraidCrossing (k + 1) := ⟨⟨0, by omega⟩, true⟩
     have h' : DeltaEquiv L (closureLink [c, flip c]) :=
       Relation.EqvGen.trans _ _ _ h (Relation.EqvGen.symm _ _ (by
-        simpa using closureLink_rII [] [] c))
+        simpa [DeltaEquiv] using closureLink_rII [] [] c))
     obtain ⟨r', hr'⟩ := key _ h'
     exact ⟨k, [c, flip c], r', h', by simp, hr'⟩
   · exact ⟨k, w, r, h, fun e => by by_contra hk; exact hw ⟨e, hk⟩, hr⟩

@@ -47,7 +47,7 @@ theorem exists_linear_of_generators {T V X J : Type u} [Ring T] [AddCommGroup V]
     refine key _ _ (fun j => a * c w j) (hc _) ?_
     have := Z.smul_mem a (hc w)
     rw [smul_sub, Finset.smul_sum] at this
-    simpa only [smul_smul] using this
+    simpa only [smul_smul, Submodule.coe_smul] using this
 
 section Graded
 

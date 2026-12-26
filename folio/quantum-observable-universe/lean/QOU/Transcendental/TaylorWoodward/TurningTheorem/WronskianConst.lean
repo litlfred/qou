@@ -21,7 +21,7 @@ theorem wronskian_const {S S' : ℝ → ℂ} (d0 : ∀ x, HasDerivAt S (S' x) x)
     S' x * conj (S x) - conj (S' x) * S x = -(2 * I) * (α * conj α) := by
   have cj : ∀ {f : ℝ → ℂ} {z : ℂ}, Tendsto f atTop (𝓝 z) → Tendsto (fun i => conj (f i)) atTop (𝓝 (conj z)) := fun h => (continuous_conj.tendsto _).comp h
   have dc : ∀ {f : ℝ → ℂ} {z : ℂ} {y : ℝ}, HasDerivAt f z y → HasDerivAt (fun x => conj (f x)) (conj z) y := fun h => by
-    simpa using (conjCLE.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt _ h)
+    simpa [Function.comp_def] using (conjCLE.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt _ h)
   have D : ∀ y, HasDerivAt (fun x => S' x * conj (S x) - conj (S' x) * S x) 0 y := fun y => by
     refine (((d1 y).mul (dc (d0 y))).sub ((dc (d1 y)).mul (d0 y))).congr_deriv ?_
     simp only [map_mul, map_neg, conj_ofReal]; ring

@@ -112,7 +112,7 @@ lemma volume_cone (s : Set (Sph 4)) :
     volume (Ioo (0 : ℝ) 1 • ((↑) '' s : Set Eu4)) = volume (cone '' coneSet s) := by
   have hmp := PiLp.volume_preserving_toLp (Fin 4)
   rw [← hmp.measure_preimage_emb 
-    (EuclideanSpace.measurableEquiv (Fin 4)).symm.measurableEmbedding]
+    (MeasurableEquiv.toLp 2 (Fin 4 → ℝ)).measurableEmbedding]
   refine le_antisymm ?_ (measure_mono ?_)
   · have hnull : volume {f : Fin 4 → ℝ | f 0 = 0} = 0 := by
       rw [volume_pi]; exact Measure.pi_hyperplane _ 0 0

@@ -27,7 +27,7 @@ theorem lk_subdivideLast (z : E3) (h : Disjoint P.carrier Q.carrier)
   obtain ⟨ε1, hε1, s1⟩ := lk_spec P Q h
   obtain ⟨ε2, hε2, s2⟩ := lk_spec _ Q h'
   obtain ⟨δ, hδ, hT⟩ := htri.exists_thickenings
-    (Set.toFinite _).isCompact_convexHull Q.isClosed_carrier
+    ((Set.toFinite _).isCompact_convexHull (𝕜 := ℝ)) Q.isClosed_carrier
   have hε : 0 < min (min ε1 ε2) δ := lt_min (lt_min hε1 hε2) hδ
   obtain ⟨c', hc', nc'⟩ := exists_generic_near (P.subdivideLast z) Q hε
   have hvc : ∀ i : Fin (P.n + 1), (P.subdivideLast z).v i.castSucc = P.v i := fun i => by
@@ -38,7 +38,12 @@ theorem lk_subdivideLast (z : E3) (h : Disjoint P.carrier Q.carrier)
     | some (.inl i) => some (.inl i.castSucc)
     | some (.inr j) => some (.inr j)
   have hr : Function.Injective r := by
-    rintro (_ | a | a) (_ | b | b) hab <;> simp_all [r, Fin.castSucc_inj]
+    rintro (_ | a | a) (_ | b | b) hab
+    all_goals first
+      | (have h := Option.some_injective _
+          (show some (Sum.inl a.castSucc) = some (Sum.inl b.castSucc) from hab)
+         rw [Fin.castSucc_injective _ (Sum.inl_injective h)])
+      | simp_all [r, Fin.castSucc_inj]
   have dP : ∀ i : Fin (P.n + 1), dist (c' (some (.inl i.castSucc))) (P.v i) < min (min ε1 ε2) δ :=
     fun i => by have := nc'.1 i.castSucc; rwa [hvc] at this
   have n1 : Near P Q ε1 (c' ∘ r) :=
@@ -62,8 +67,13 @@ theorem lk_subdivideLast (z : E3) (h : Disjoint P.carrier Q.carrier)
     genPos6_of_generalPosition hc' (i0 := some (.inr j)) (i1 := some (.inr (Q.next j)))
       (i2 := none) (i3 := some (.inl (Fin.last P.n).castSucc))
       (i4 := some (.inl (Fin.last (P.n + 1)))) (i5 := some (.inl (0 : Fin (P.n + 1)).castSucc))
-      (by simp [List.nodup_cons, Q.next_ne, (Q.next_ne _).symm, Fin.castSucc_inj, hl0,
-        hl0.symm, (Fin.castSucc_lt_last _).ne, (Fin.castSucc_lt_last _).ne'])
+      (by simp [List.nodup_cons, Q.next_ne, (Q.next_ne _).symm, Fin.castSucc_inj, hl0, Sum.inl.injEq,
+        Sum.inr.injEq, Option.some.injEq, Fin.castSucc_eq_zero_iff,
+        hl0.symm, (Fin.castSucc_lt_last _).ne, (Fin.castSucc_lt_last _).ne']
+          refine ⟨⟨?_, ?_⟩, ?_⟩ <;> intro h <;> (obtain h' := Sum.inl_injective h)
+          · exact absurd h' (Fin.castSucc_lt_last (Fin.last P.n)).ne
+          · exact hl0 (by simpa [Fin.ext_iff] using congrArg Fin.val h')
+          · exact absurd (congrArg Fin.val h') (by simp))
   have mem : ∀ {p s : E3}, s ∈ convexHull ℝ {P.v (Fin.last _), P.v 0, z} → dist p s < δ →
       p ∈ thickening δ (convexHull ℝ {P.v (Fin.last _), P.v 0, z}) :=
     fun hs hp => mem_thickening_iff.2 ⟨_, hs, hp⟩
