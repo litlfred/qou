@@ -39,7 +39,7 @@ theorem E_add (x y : ℚ) (n : ℕ) :
   unfold E
   have hadd : ∀ k, γ.dpow k (x + y) =
       ∑ i ∈ range (k + 1), γ.dpow i x * γ.dpow (k - i) y := fun k => by
-    rw [γ.dpow_add Submodule.mem_top Submodule.mem_top,
+    rw [γ.dpow_add trivial trivial,
       Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => γ.dpow i x * γ.dpow j y)]
   simp_rw [hadd, Finset.mul_sum]
   rw [Finset.sum_sigma', Finset.sum_sigma']
