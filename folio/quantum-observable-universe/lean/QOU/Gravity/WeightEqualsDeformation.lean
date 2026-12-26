@@ -44,7 +44,7 @@ theorem weight_constant {M : Type*} {W : M → K} {δ : K} (h1 : ∀ p, 1 ≤ W 
     have b : W r ≤ 1 := by nlinarith
     linarith
 
-/-- A braiding whose square is not the identity has `q² ≠ 1`. Then the weight equals `q` only where the curvature is non-zero. -/
+/-- A braiding with the Hecke relation whose square is not the identity has `q² ≠ 1`. Then the weight equals `q` only where the curvature is non-zero. -/
 theorem curvature_ne_zero_of_chiral {c f q : K} (hq : q ^ 2 ≠ 1) (h : 1 + c * |f| = q) : f ≠ 0 := by
   rintro rfl
   exact hq (by rw [← h]; simp)
