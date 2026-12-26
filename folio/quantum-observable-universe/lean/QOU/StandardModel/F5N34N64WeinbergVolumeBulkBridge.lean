@@ -64,11 +64,9 @@ zero global instances, `fake_retirements = 0`).
 8. **`n34_n64_f5_three_independence_countermodels`** (`[IsStrictOrderedRing R]`):
    Explicitly proves that despite the exact algebraic lock, `N34`, `N64`, and `F5` remain logically
    separated by three minimal operational axioms (`N34 ⊬ N64`, `N34 + N64 ⊬ F5`, `N64 + F5 ⊬ N34`).
-9. **`f5_n34_n64_proton_pin_constructive_brackets`** (`[IsStrictOrderedRing R]`):
-   Constructive rational brackets on `1109978 ≤ 10⁶ q ≤ 1109979` for `|Q|, S_cell, t_F, a_e, w_1 - a_5, r_inv`.
-10. **`f5_n34_n64_conditional_capstone`** (`§3b-cond`, `F5N34N64UnifiedBridgePremise`, zero global instances).
-11. **`nonvacuous_f5_n34_n64_int_classical`** (`Int` at `q = 1`).
-12. **`nonvacuous_f5_n34_n64_int_cleared_q2`** (`Int` cleared at `q = 2`).
+9. **`f5_n34_n64_conditional_capstone`** (`§3b-cond`, `F5N34N64UnifiedBridgePremise`, zero global instances).
+10. **`nonvacuous_f5_n34_n64_int_classical`** (`Int` at `q = 1`).
+11. **`nonvacuous_f5_n34_n64_int_cleared_q2`** (`Int` cleared at `q = 2`).
 -/
 
 set_option autoImplicit false
@@ -773,163 +771,9 @@ theorem n34_n64_f5_three_independence_countermodels {R : Type*} [CommRing R] [Li
 
 end N34AndN64Unification
 
-/-! ## §4. Proton-Pin Constructive Rational Brackets, `§3b-cond` Capstone & `Int` Non-Vacuity -/
+/-! ## §4. `§3b-cond` Capstone & `Int` Non-Vacuity -/
 
 section ProtonBracketsAndCapstone
-
-/-- **Theorem 9 (Constructive Proton-Pin Rational Brackets over `[IsStrictOrderedRing R]`):**
-For any `q, qi` with `q * qi = 1` and `1109978 ≤ 10⁶ q ≤ 1109979` (proton anchor `q_0 = 1.10997858...`):
-- `1089 < 100000 * |Q| < 1090`,
-- `884 < 100000 * S_cell < 885`,
-- `4043 < 1000 * t_F < 4044`,
-- `1039 < 10000 * a_e < 1040`,
-- `270 < 100000 * (w_1 - a_5) < 271`,
-- `1729 < 10000 * r_inv < 1730`! -/
-theorem f5_n34_n64_proton_pin_constructive_brackets {R : Type*} [CommRing R] [LinearOrder R]
-    [IsStrictOrderedRing R]
-    {q qi a5 ae w1 rinv : R}
-    (hq : q * qi = 1)
-    (hlo : (1109978 : R) ≤ 1000000 * q)
-    (hhi : 1000000 * q ≤ (1109979 : R))
-    (ha5 : 4 * a5 = 3)
-    (hae : qTwo q qi * ae = hSkein q qi)
-    (hw1 : tF q qi * w1 = qThree q qi)
-    (hrinv : tF q qi * rinv = 16 * hSkein q qi ^ 2) :
-    (1089 < 100000 * bulkGap q qi ∧ 100000 * bulkGap q qi < 1090) ∧
-    (884 < 100000 * sCell q qi ∧ 100000 * sCell q qi < 885) ∧
-    (4043 < 1000 * tF q qi ∧ 1000 * tF q qi < 4044) ∧
-    (1039 < 10000 * ae ∧ 10000 * ae < 1040) ∧
-    (270 < 100000 * (w1 - a5) ∧ 100000 * (w1 - a5) < 271) ∧
-    (1729 < 10000 * rinv ∧ 10000 * rinv < 1730) := by
-  have hq1 : 1 < q := by linarith
-  have hq0 : 0 < q := by linarith
-  have hq2pos : 0 < q ^ 2 := sq_pos_of_pos hq0
-  -- 1. |Q| bracket via q * |Q| = (q - 1)^2 (tight 10896 < 10^6 |Q| < 10897 implies both |Q| and S_cell)
-  have hqQ : q * bulkGap q qi = (q - 1) ^ 2 := by unfold bulkGap; linear_combination hq
-  have hQlo6 : 10896 < 1000000 * bulkGap q qi := by
-    have hmul : 1000000000000 * q * (1000000 * bulkGap q qi - 10896) =
-        1000000 * (1000000 * q - 1000000) ^ 2 - 10896 * 1000000 * (1000000 * q) := by
-      linear_combination 1000000000000000000 * hqQ
-    have hpos : 0 < 1000000 * (1000000 * q - 1000000) ^ 2 - 10896 * 1000000 * (1000000 * q) := by
-      nlinarith only [hlo, hhi]
-    have hdiff : 0 < 1000000 * bulkGap q qi - 10896 :=
-      pos_of_mul_pos_left (by linarith : 0 < 1000000000000 * q) (by rw [hmul]; exact hpos)
-    linarith
-  have hQhi6 : 1000000 * bulkGap q qi < 10897 := by
-    have hmul : 1000000000000 * q * (10897 - 1000000 * bulkGap q qi) =
-        10897 * 1000000 * (1000000 * q) - 1000000 * (1000000 * q - 1000000) ^ 2 := by
-      linear_combination -1000000000000000000 * hqQ
-    have hpos : 0 < 10897 * 1000000 * (1000000 * q) - 1000000 * (1000000 * q - 1000000) ^ 2 := by
-      nlinarith only [hlo, hhi]
-    have hdiff : 0 < 10897 - 1000000 * bulkGap q qi :=
-      pos_of_mul_pos_left (by linarith : 0 < 1000000000000 * q) (by rw [hmul]; exact hpos)
-    linarith
-  have hQlo : 1089 < 100000 * bulkGap q qi := by linarith
-  have hQhi : 100000 * bulkGap q qi < 1090 := by linarith
-  -- 2. S_cell bracket via q^2 * S_cell = |Q|
-  have hq2S : q ^ 2 * sCell q qi = bulkGap q qi := by
-    unfold sCell bulkGap
-    linear_combination (q ^ 3 * qi ^ 2 + q ^ 2 * (-2 * qi ^ 2 + qi) + q * (qi ^ 2 - 2 * qi + 1) + qi - 2) * hq
-  have hq2_lo : (1232051160484 : R) ≤ 1000000000000 * q ^ 2 := by nlinarith only [hlo]
-  have hq2_hi : 1000000000000 * q ^ 2 ≤ (1232053380441 : R) := by nlinarith only [hhi, hq0]
-  have h1e12q2 : (0 : R) < 1000000000000 * q ^ 2 := mul_pos (by norm_num) hq2pos
-  have hSlo : 884 < 100000 * sCell q qi := by
-    have hmul : 1000000000000 * q ^ 2 * (100000 * sCell q qi - 884) =
-        100000000000 * (1000000 * bulkGap q qi) - 884 * (1000000000000 * q ^ 2) := by
-      linear_combination 100000000000000000 * hq2S
-    have hpos : 0 < 100000000000 * (1000000 * bulkGap q qi) - 884 * (1000000000000 * q ^ 2) := by
-      linarith
-    have hdiff : 0 < 100000 * sCell q qi - 884 :=
-      pos_of_mul_pos_left h1e12q2 (by rw [hmul]; exact hpos)
-    linarith
-  have hShi : 100000 * sCell q qi < 885 := by
-    have hmul : 1000000000000 * q ^ 2 * (885 - 100000 * sCell q qi) =
-        885 * (1000000000000 * q ^ 2) - 100000000000 * (1000000 * bulkGap q qi) := by
-      linear_combination -100000000000000000 * hq2S
-    have hpos : 0 < 885 * (1000000000000 * q ^ 2) - 100000000000 * (1000000 * bulkGap q qi) := by
-      linarith
-    have hdiff : 0 < 885 - 100000 * sCell q qi :=
-      pos_of_mul_pos_left h1e12q2 (by rw [hmul]; exact hpos)
-    linarith
-  -- 3. t_F bracket via t_F = 4 + |Q|(|Q| + 4)
-  have htF_Q : tF q qi = 4 + bulkGap q qi * (bulkGap q qi + 4) := by
-    unfold tF qTwo bulkGap; ring
-  have htFlo : 4043 < 1000 * tF q qi := by
-    have h1 : 10000000 * (1000 * tF q qi - 4043) =
-        (100000 * bulkGap q qi) ^ 2 + 400000 * (100000 * bulkGap q qi) - 430000000 := by
-      rw [htF_Q]; ring
-    nlinarith only [h1, hQlo]
-  have htFhi : 1000 * tF q qi < 4044 := by
-    have h1 : 10000000 * (4044 - 1000 * tF q qi) =
-        440000000 - (100000 * bulkGap q qi) ^ 2 - 400000 * (100000 * bulkGap q qi) := by
-      rw [htF_Q]; ring
-    nlinarith only [h1, hQlo, hQhi]
-  -- 4. a_e bracket via (q^2 + 1) * a_e = q^2 - 1
-  have hae_q2 : (q ^ 2 + 1) * ae = q ^ 2 - 1 := by
-    unfold qTwo hSkein at hae
-    linear_combination q * hae - (ae + 1) * hq
-  have hq2p1_pos : 0 < 1000000000000 * (q ^ 2 + 1) := by linarith
-  have haelo : 1039 < 10000 * ae := by
-    have hmul : 1000000000000 * (q ^ 2 + 1) * (10000 * ae - 1039) =
-        8961 * (1000000000000 * q ^ 2) - 11039 * 1000000000000 := by
-      linear_combination 10000000000000000 * hae_q2
-    have hpos : 0 < 8961 * (1000000000000 * q ^ 2) - 11039 * 1000000000000 := by linarith
-    have hdiff : 0 < 10000 * ae - 1039 := pos_of_mul_pos_left hq2p1_pos (by rw [hmul]; exact hpos)
-    linarith
-  have haehi : 10000 * ae < 1040 := by
-    have hmul : 1000000000000 * (q ^ 2 + 1) * (1040 - 10000 * ae) =
-        11040 * 1000000000000 - 8960 * (1000000000000 * q ^ 2) := by
-      linear_combination -10000000000000000 * hae_q2
-    have hpos : 0 < 11040 * 1000000000000 - 8960 * (1000000000000 * q ^ 2) := by linarith
-    have hdiff : 0 < 1040 - 10000 * ae := pos_of_mul_pos_left hq2p1_pos (by rw [hmul]; exact hpos)
-    linarith
-  -- 5 & 6. (w_1 - a_5) = ae^2 / 4 and r_inv = 16 ae^2 brackets directly from a_e bracket!
-  have h2pos : 0 < qTwo q qi := by have := qTwo_gt_two_of_gt_one hq hq1; linarith
-  have htFpos : 0 < tF q qi := sq_pos_of_pos h2pos
-  have h4wa : 4 * (w1 - a5) = ae ^ 2 := by
-    have htF_q3 : tF q qi = 1 + qThree q qi := by unfold tF qTwo qThree; linear_combination 2 * hq
-    have htF_h2 : tF q qi = 4 + hSkein q qi ^ 2 := by unfold tF qTwo hSkein; linear_combination 4 * hq
-    have hcl1 : tF q qi * (4 * (w1 - a5)) = hSkein q qi ^ 2 := by
-      linear_combination 4 * hw1 - tF q qi * ha5 + htF_h2 - 4 * htF_q3
-    have hcl2 : tF q qi * ae ^ 2 = hSkein q qi ^ 2 := by
-      unfold tF; linear_combination (qTwo q qi * ae + hSkein q qi) * hae
-    exact pos_mul_cancel_left htFpos (hcl1.trans hcl2.symm)
-  have hrinv_ae2 : rinv = 16 * ae ^ 2 := by
-    have hcl2 : tF q qi * (16 * ae ^ 2) = 16 * hSkein q qi ^ 2 := by
-      unfold tF; linear_combination 16 * (qTwo q qi * ae + hSkein q qi) * hae
-    exact pos_mul_cancel_left htFpos (hrinv.trans hcl2.symm)
-  -- Tighten a_e to [10396, 10397] / 100000 so r_inv = 16 ae^2 sits cleanly inside (1729, 1730)/10000!
-  have haelo5 : 10396 < 100000 * ae := by
-    have hmul : 1000000000000 * (q ^ 2 + 1) * (100000 * ae - 10396) =
-        89604 * (1000000000000 * q ^ 2) - 110396 * 1000000000000 := by
-      linear_combination 100000000000000000 * hae_q2
-    have hpos : 0 < 89604 * (1000000000000 * q ^ 2) - 110396 * 1000000000000 := by linarith
-    have hdiff : 0 < 100000 * ae - 10396 := pos_of_mul_pos_left hq2p1_pos (by rw [hmul]; exact hpos)
-    linarith
-  have haehi5 : 100000 * ae < 10397 := by
-    have hmul : 1000000000000 * (q ^ 2 + 1) * (10397 - 100000 * ae) =
-        110397 * 1000000000000 - 89603 * (1000000000000 * q ^ 2) := by
-      linear_combination -100000000000000000 * hae_q2
-    have hpos : 0 < 110397 * 1000000000000 - 89603 * (1000000000000 * q ^ 2) := by linarith
-    have hdiff : 0 < 10397 - 100000 * ae := pos_of_mul_pos_left hq2p1_pos (by rw [hmul]; exact hpos)
-    linarith
-  have hwlo : 270 < 100000 * (w1 - a5) := by
-    have h1 : 400000 * (100000 * (w1 - a5)) = (100000 * ae) ^ 2 := by
-      linear_combination 10000000000 * h4wa
-    nlinarith only [h1, haelo5]
-  have hwhi : 100000 * (w1 - a5) < 271 := by
-    have h1 : 400000 * (100000 * (w1 - a5)) = (100000 * ae) ^ 2 := by
-      linear_combination 10000000000 * h4wa
-    nlinarith only [h1, haelo5, haehi5]
-  have hrlo : 1729 < 10000 * rinv := by
-    have h1 : 1000000 * (10000 * rinv) = 16 * (100000 * ae) ^ 2 := by
-      linear_combination 10000000000 * hrinv_ae2
-    nlinarith only [h1, haelo5]
-  have hrhi : 10000 * rinv < 1730 := by
-    have h1 : 1000000 * (10000 * rinv) = 16 * (100000 * ae) ^ 2 := by
-      linear_combination 10000000000 * hrinv_ae2
-    nlinarith only [h1, haelo5, haehi5]
-  exact ⟨⟨hQlo, hQhi⟩, ⟨hSlo, hShi⟩, ⟨htFlo, htFhi⟩, ⟨haelo, haehi⟩, ⟨hwlo, hwhi⟩, ⟨hrlo, hrhi⟩⟩
 
 /-- **§3b-cond Honest Conditional Premise Carrier (`F5N34N64UnifiedBridgePremise`, ZERO global instances):**
 Explicitly separates all unconditionally proved algebraic identities and uniqueness theorems from
@@ -982,7 +826,7 @@ structure F5N34N64UnifiedBridgePremise (R : Type*) [CommRing R] [LinearOrder R]
   hEM : 3 * uEM = 5 * (uU + 123 * tau) + 3 * (uU - 95 * tau)
   hLtF : 30 * tau = tF q qi
 
-/-- **Theorem 10 (Master Conditional `F5 + N34 + N64` Unification Capstone — `fake_retirements = 0`):**
+/-- **Theorem 9 (Master Conditional `F5 + N34 + N64` Unification Capstone — `fake_retirements = 0`):**
 From `F5N34N64UnifiedBridgePremise R` (zero global instances), derives simultaneously:
 1. `N34/F8`: `4 a_5 = 3`, `8 sin²θ_W^bare = 3`, `s = 1`, `θ_L⁵ = q⁶`, `1 < θ_L`;
 2. `N64/F14`: `q² S_cell = |Q|`, `0 < S_cell < |Q| < h²`, `h² = |Q|(|Q| + 4)`;
@@ -1014,7 +858,7 @@ theorem f5_n34_n64_conditional_capstone {R : Type*} [CommRing R] [LinearOrder R]
          ⟨h53.1.1, h53.1.2.1, hlock.2.1.1, hlock.2.1.2.2.1, hlock.2.1.2.2.2⟩,
          ⟨hlock.2.2.2, hlock.2.2.1⟩⟩
 
-/-- **Theorem 11 (Constructive `Int` Non-Vacuity at Classical Point `q = 1`):**
+/-- **Theorem 10 (Constructive `Int` Non-Vacuity at Classical Point `q = 1`):**
 Certifies the `N34/F8` + `N64/F14` + `F5` classical coalescence `w_1(1) = a_5 = 3/4` directly over `Int`. -/
 theorem nonvacuous_f5_n34_n64_int_classical :
     let ch : Joint5DVolumeCharges Int := ⟨6, 0, -18, rfl, rfl, by norm_num⟩
@@ -1027,7 +871,7 @@ theorem nonvacuous_f5_n34_n64_int_classical :
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
     simp [trFiveQ2_324, trFiveT3Sq_324, bulkGap, sCell, tF, qTwo, qThree]
 
-/-- **Theorem 12 (Constructive `Int` Non-Vacuity at Deformed Point `q = 2` in Cleared Units):**
+/-- **Theorem 11 (Constructive `Int` Non-Vacuity at Deformed Point `q = 2` in Cleared Units):**
 Certifies all non-trivial deformed lock identities at `q = 2` (`qi = 1/2`):
 `2 [2]_2 = 5`, `2 h_2 = 3`, `2 |Q|_2 = 1`, `8 S_cell = 1` (`4 * (1/8) = 1/2 = |Q|`),
 `4 t_F = 25 = 16 + 9`, `5 a_e = 3`, `25 w_1 = 21`, `25 w_0 = 4`,
