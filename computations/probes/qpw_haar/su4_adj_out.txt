@@ -86,3 +86,9 @@ x 6200 deg 8 rank 7549 / 9351 1118s
 x 6400 deg 8 rank 8825 / 9351 1270s
 x 6600 deg 8 rank 8901 / 9351 1453s
 x 6800 deg 8 rank 8901 / 9351 1792s
+P8 Delta(D)=D(x)D: True
+monomials 735471
+loaded ideal ckpt
+ideal pivots 4845
+weight-0 unknowns 9351
+resumed rank 8901 skip 6800

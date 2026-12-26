@@ -90,3 +90,10 @@ x 5800 deg 12 rank 6649 / 6842 1004s
 x 6000 deg 12 rank 6649 / 6842 1307s
 x 6200 deg 12 rank 6793 / 6842 1490s
 x 6400 deg 12 rank 6793 / 6842 1798s
+x 6600 deg 12 rank 6793 / 6842 2021s
+P8 Delta(D)=D(x)D: True
+monomials 293930
+loaded ideal ckpt
+ideal pivots 48620
+weight-0 unknowns 6842
+resumed rank 6793 skip 6400
