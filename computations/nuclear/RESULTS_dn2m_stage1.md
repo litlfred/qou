@@ -821,3 +821,20 @@ neither tested here, are: (i) above the Fermi surface the spectrum leaves the sh
 thins out; (ii) from mw ≈ jf the window is clipped at the bottom, so only the upper side grows. The window limit is
 recorded as it stands. With the density-following reference, the drift per step is ≈ 0.005 Δ̄ at mw 40–128, against
 0.035–0.04 Δ̄ with the uniform ladder. Nothing is adopted; production keeps ±10.
+
+## Stage 24: a smooth cutoff one shell period wide (outcome X)
+
+Preregistered in `PREREGISTRATION_dn2m_stage24_ln_smooth_cutoff.md`, on the owner's card of 2026-12-26 16:10Z, *"Try deriving the window again"*.
+
+The method weights each level's gap by f = ½ erfc((|ξ| − mw·d̃)/γ), with γ the width of g̃, on both sides of δP. The run uses the quantile reference and LN at its fixed point. Builder: `DN2M_LN_CUT=smooth`. Tables /tmp/s24-mw{24,32,40,48,64,80,98,128}, built for M ≥ 48 only (`DN2M_S24_MMIN=48`, the tested domain). Script: `dn2m_stage24_smooth_cutoff_tests.py`.
+
+| pair | 24→32 | 32→40 | 40→48 | 48→64 | 64→80 | 80→98 | 98→128 |
+|---|---|---|---|---|---|---|---|
+| s(a, b) | 1.53 | 1.70 | 1.91 | 2.26 | 2.72 | 3.57 | 5.14 |
+| median raw step (Δ̄) | 0.016 | 0.011 | 0.008 | 0.012 | 0.009 | 0.008 | 0.012 |
+
+- **T1 fails.** s runs from −32 % to +128 % of its median. Unlike stage 23, s now rises steadily, without the shell oscillation. The smooth edge did remove the oscillation, which is what the derivation predicted it would do. What it exposes underneath is not a 1/mw tail: the step per window ratio stays near constant, about 0.01 Δ̄, which is the shape of a slow logarithmic drift.
+- **T2 fails**, at a median of 0.018 Δ̄ against the 0.01 limit.
+- For information, the median |smooth − sharp| is 0.038 Δ̄ at mw 40 and 0.050 Δ̄ at mw 98.
+
+**Outcome X.** The cutoff smoothing does not derive the window away. The leftover drift is smooth and roughly logarithmic, which points at a residual density mismatch between the discrete spectrum and the quantile reference far from λ, not at the edge. The window stays a named constant (±10) in production, and nothing is adopted.
