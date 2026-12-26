@@ -400,7 +400,7 @@ def run_dual_engine_115_105_85_audit() -> dict[str, Any]:
             spec_shift_rel_fl, spec_shift_rel_mp
         )
 
-        # Theorem 9 constructive proton-pin brackets
+        # Evaluation at the input q_0 (no Lean)
         brackets = {
             "q0_in_1109978_1109979_e_6": bool(
                 arb(1109978) <= arb(1000000) * q_fl and arb(1000000) * q_fl <= arb(1109979)
@@ -568,7 +568,7 @@ def main() -> int:
         computed=_flag(dual["all_brackets_hold"]),
         expected="1",
         tolerance="0",
-        source="Theorem 9: spin-1/2 & spin-1 area-squared brackets, gamma-free ratio excess > 8/3, 452 < 4/S_cell < 453, and Theorem 5 universal bound across j = 1/2..3",
+        source="Evaluation at the input q_0 (no Lean): spin-1/2 & spin-1 area-squared brackets, gamma-free ratio excess > 8/3, 452 < 4/S_cell < 453, and Theorem 5 universal bound across j = 1/2..3",
     )
 
     print("Wave 3 N28 + F26 + N32 BH Thermo, KSS & SU_q(2) Area-Spectrum Audit:")

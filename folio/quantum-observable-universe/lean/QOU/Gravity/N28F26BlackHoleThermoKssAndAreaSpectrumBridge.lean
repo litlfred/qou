@@ -65,12 +65,10 @@ zero global instances, `fake_retirements = 0`).
    Certifies universal KSS inequality `s ≤ 4 π η` saturated by the horizon membrane (`4 π η_H = s_H`),
    strict separation from viscous fluids (`s < 4 π η`), and `G_N`-free scaling invariance of the
    dimensionless KSS ratio.
-9. **`proton_pin_suq2_area_spectrum_and_horizon_cell_brackets`** (`[IsStrictOrderedRing K]`):
-   Constructive rational brackets at proton anchor `1109978 ≤ 10⁶ q_0 ≤ 1109979` for spin-`1/2`
-   area-squared `3043 < 1000 ([2]_q² - 1) < 3044` (`+1.45%`–`+1.46%` over `3`), spin-`1`
-   area-squared `8264 < 1000 ([3]_q² - 1) < 8265` (`+3.30%`–`+3.31%` over `8`), strict `γ`-free
-   ratio excess `8 ([2]_q² - 1) < 3 ([3]_q² - 1)`, and discrete horizon cell density
-   `452 * S_cell < 4 < 453 * S_cell` (`452 < 4 / S_cell < 453` cells/nat).
+9. **`suq2_area_ratio_excess_and_horizon_cell_threshold`** (`[IsStrictOrderedRing K]`):
+   For every `q > 1`: the `γ`-free excess `8 ([2]_q² - 1) < 3 ([3]_q² - 1)`, both eigenvalues above
+   their classical values, and `N * S_cell < 4 ↔ N (q - 1)² < 4 q³`. The evaluation at the input
+   `q_0` is in the audit note.
 10. **`n28_f26_bh_thermo_area_spectrum_conditional_capstone`** (`[IsStrictOrderedRing K]`):
     Master `§3b-cond` capstone over zero-instance premise carrier `N28F26BlackHoleThermoAndAreaPremise K`
     honestly isolating the minimal continuum Barbero–Immirzi/microstate and `F26` scale premises.
@@ -778,68 +776,27 @@ theorem kss_viscosity_hierarchy_and_horizon_membrane_saturation
 
 end SUq2AreaSpectrum
 
-/-! ## §4. Proton-Pin Constructive Rational Brackets, `§3b-cond` Capstone & `Int` Non-Vacuity -/
+/-! ## §4. Area-Ratio Excess, `§3b-cond` Capstone & `Int` Consistency Checks -/
 
-section ProtonBracketsAndCapstone
+section AreaExcessAndCapstone
 
-/-- **Theorem 9 (Constructive Proton-Pin Rational Brackets for `SU_q(2)` Area Spectrum & Horizon Cell Density):**
-For any `q, qi` with `q * qi = 1` and `1109978 ≤ 10⁶ q ≤ 1109979` (proton anchor `q_0 = 1.10997858...`):
-1. **Spin-`1/2` area-squared eigenvalue `[2]_q² - 1`:**
-   `3043 < 1000 * ([2]_q² - 1) < 3044` (`+1.45%` to `+1.46%` above classical `3`:
-   `145 * 3 < 10000 * (([2]_q² - 1) - 3) < 146 * 3`);
-2. **Spin-`1` area-squared eigenvalue `[3]_q² - 1`:**
-   `8264 < 1000 * ([3]_q² - 1) < 8265` (`+3.30%` to `+3.31%` above classical `8`:
-   `330 * 8 < 10000 * (([3]_q² - 1) - 8) < 331 * 8`);
-3. **Strict `γ`-free, `G_N`-free spectroscopic shift:** `8 * ([2]_q² - 1) < 3 * ([3]_q² - 1)`;
-4. **Discrete `F14` horizon cell density `4 / S_cell = 4 q_0³ / (q_0 - 1)²`:**
-   `452 * S_cell < 4 ∧ 4 < 453 * S_cell` (`452 < 4 / S_cell < 453` cells/nat)! -/
-theorem proton_pin_suq2_area_spectrum_and_horizon_cell_brackets
+/-- **Theorem 9 (`γ`-free area-ratio excess and horizon-cell threshold, for every `q > 1`):**
+Over any strictly ordered commutative ring, with `q * qi = 1` and `1 < q`:
+1. the spin-`1` to spin-`1/2` area-squared ratio lies strictly above its classical value `8/3`:
+   `8 * ([2]_q² - 1) < 3 * ([3]_q² - 1)`;
+2. both eigenvalues lie strictly above their classical values `3` and `8`;
+3. the cell count `4 / S_cell` is compared with any `N` by a polynomial inequality in `q` alone:
+   `N * S_cell < 4 ↔ N * (q - 1)² < 4 * q³`, and likewise with the inequality reversed. -/
+theorem suq2_area_ratio_excess_and_horizon_cell_threshold
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q qi : K} (hq : q * qi = 1)
-    (hlo : (1109978 : K) ≤ 1000000 * q)
-    (hhi : 1000000 * q ≤ (1109979 : K)) :
-    (3043 < 1000 * (qNat q qi 2 ^ 2 - 1) ∧ 1000 * (qNat q qi 2 ^ 2 - 1) < 3044 ∧
-     435 < 10000 * ((qNat q qi 2 ^ 2 - 1) - 3) ∧ 10000 * ((qNat q qi 2 ^ 2 - 1) - 3) < 438) ∧
-    (8264 < 1000 * (qNat q qi 3 ^ 2 - 1) ∧ 1000 * (qNat q qi 3 ^ 2 - 1) < 8265 ∧
-     2640 < 10000 * ((qNat q qi 3 ^ 2 - 1) - 8) ∧ 10000 * ((qNat q qi 3 ^ 2 - 1) - 8) < 2648) ∧
+    {q qi : K} (hq : q * qi = 1) (hq1 : 1 < q) :
     (8 * (qNat q qi 2 ^ 2 - 1) < 3 * (qNat q qi 3 ^ 2 - 1)) ∧
-    (452 * sCell q qi < 4 ∧ 4 < 453 * sCell q qi) := by
-  have hq1 : 1 < q := by linarith
+    (3 < qNat q qi 2 ^ 2 - 1 ∧ 8 < qNat q qi 3 ^ 2 - 1) ∧
+    (∀ N : K, (N * sCell q qi < 4 ↔ N * (q - 1) ^ 2 < 4 * q ^ 3) ∧
+      (4 < N * sCell q qi ↔ 4 * q ^ 3 < N * (q - 1) ^ 2)) := by
   have hq0 : 0 < q := by linarith
-  -- 1. Tight |Q| bracket: 10896 < 10^6 * |Q| < 10897
-  have hqQ : q * bulkGap q qi = (q - 1) ^ 2 := by unfold bulkGap; linear_combination hq
-  have hQlo6 : 10896 < 1000000 * bulkGap q qi := by
-    have hmul : 1000000000000 * q * (1000000 * bulkGap q qi - 10896) =
-        1000000 * (1000000 * q - 1000000) ^ 2 - 10896 * 1000000 * (1000000 * q) := by
-      linear_combination 1000000000000000000 * hqQ
-    have hpos : 0 < 1000000 * (1000000 * q - 1000000) ^ 2 - 10896 * 1000000 * (1000000 * q) := by
-      nlinarith only [hlo, hhi]
-    have hdiff : 0 < 1000000 * bulkGap q qi - 10896 :=
-      pos_of_mul_pos_left (by linarith : 0 < 1000000000000 * q) (by rw [hmul]; exact hpos)
-    linarith
-  have hQhi6 : 1000000 * bulkGap q qi < 10897 := by
-    have hmul : 1000000000000 * q * (10897 - 1000000 * bulkGap q qi) =
-        10897 * 1000000 * (1000000 * q) - 1000000 * (1000000 * q - 1000000) ^ 2 := by
-      linear_combination -1000000000000000000 * hqQ
-    have hpos : 0 < 10897 * 1000000 * (1000000 * q) - 1000000 * (1000000 * q - 1000000) ^ 2 := by
-      nlinarith only [hlo, hhi]
-    have hdiff : 0 < 10897 - 1000000 * bulkGap q qi :=
-      pos_of_mul_pos_left (by linarith : 0 < 1000000000000 * q) (by rw [hmul]; exact hpos)
-    linarith
-  -- 2. h^2 = |Q|(|Q| + 4) bracket: 4370 < 100000 * h^2 < 4371
-  have hh2Q : hSkein q qi ^ 2 = bulkGap q qi * (bulkGap q qi + 4) := by
-    unfold hSkein bulkGap; linear_combination -4 * hq
-  have hh2_lo : 4370 < 100000 * hSkein q qi ^ 2 := by
-    have h1 : 10000000 * (100000 * hSkein q qi ^ 2 - 4370) =
-        (1000000 * bulkGap q qi) ^ 2 + 4000000 * (1000000 * bulkGap q qi) - 43700000000 := by
-      rw [hh2Q]; ring
-    nlinarith only [h1, hQlo6]
-  have hh2_hi : 100000 * hSkein q qi ^ 2 < 4371 := by
-    have h1 : 10000000 * (4371 - 100000 * hSkein q qi ^ 2) =
-        43710000000 - (1000000 * bulkGap q qi) ^ 2 - 4000000 * (1000000 * bulkGap q qi) := by
-      rw [hh2Q]; ring
-    nlinarith only [h1, hQlo6, hQhi6]
-  -- 3. Spin-1/2 and Spin-1 area-squared polynomials from Theorem 6
+  have hq3 : 0 < q ^ 3 := pow_pos hq0 3
+  have hh2pos : 0 < hSkein q qi ^ 2 := sq_pos_of_pos (hSkein_pos_of_gt_one hq hq1)
   have h2 : qNat q qi 2 = qTwo q qi := by simp [qNat]
   have h2sq : qNat q qi 2 ^ 2 - 1 = 3 + hSkein q qi ^ 2 := by
     rw [h2]; unfold qTwo hSkein; linear_combination 4 * hq
@@ -847,56 +804,23 @@ theorem proton_pin_suq2_area_spectrum_and_horizon_cell_brackets
     have h3 : qNat q qi 3 = 3 + hSkein q qi ^ 2 := by
       simp only [qNat]; rw [h2] at h2sq; linear_combination h2sq
     rw [h3]; ring
-  have ha12_lo : 3043 < 1000 * (qNat q qi 2 ^ 2 - 1) := by rw [h2sq]; linarith
-  have ha12_hi : 1000 * (qNat q qi 2 ^ 2 - 1) < 3044 := by rw [h2sq]; linarith
-  have hpct12_lo : 435 < 10000 * ((qNat q qi 2 ^ 2 - 1) - 3) := by rw [h2sq]; linarith
-  have hpct12_hi : 10000 * ((qNat q qi 2 ^ 2 - 1) - 3) < 438 := by rw [h2sq]; linarith
-  have ha1_lo : 8264 < 1000 * (qNat q qi 3 ^ 2 - 1) := by
-    have h1 : 10000000 * (1000 * (qNat q qi 3 ^ 2 - 1) - 8264) =
-        (100000 * hSkein q qi ^ 2) ^ 2 + 600000 * (100000 * hSkein q qi ^ 2) - 2640000000 := by
-      rw [h3sq]; ring
-    nlinarith only [h1, hh2_lo]
-  have ha1_hi : 1000 * (qNat q qi 3 ^ 2 - 1) < 8265 := by
-    have h1 : 10000000 * (8265 - 1000 * (qNat q qi 3 ^ 2 - 1)) =
-        2650000000 - (100000 * hSkein q qi ^ 2) ^ 2 - 600000 * (100000 * hSkein q qi ^ 2) := by
-      rw [h3sq]; ring
-    nlinarith only [h1, hh2_lo, hh2_hi]
-  have hpct1_lo : 2640 < 10000 * ((qNat q qi 3 ^ 2 - 1) - 8) := by linarith
-  have hpct1_hi : 10000 * ((qNat q qi 3 ^ 2 - 1) - 8) < 2648 := by
-    have h1 : 1000000 * (2648 - 10000 * ((qNat q qi 3 ^ 2 - 1) - 8)) =
-        2648000000 - (100000 * hSkein q qi ^ 2) ^ 2 - 600000 * (100000 * hSkein q qi ^ 2) := by
-      rw [h3sq]; ring
-    nlinarith only [h1, hh2_lo, hh2_hi]
-  have hratio : 8 * (qNat q qi 2 ^ 2 - 1) < 3 * (qNat q qi 3 ^ 2 - 1) := by
-    have hh2pos : 0 < hSkein q qi ^ 2 := sq_pos_of_pos (hSkein_pos_of_gt_one hq hq1)
-    rw [h2sq, h3sq]; nlinarith only [hh2pos]
-  -- 4. Horizon cell density 452 * S_cell < 4 < 453 * S_cell via q^2 * S_cell = |Q|
-  have hq2S : q ^ 2 * sCell q qi = bulkGap q qi := by
-    unfold sCell bulkGap
-    linear_combination (q ^ 3 * qi ^ 2 + q ^ 2 * (-2 * qi ^ 2 + qi) + q * (qi ^ 2 - 2 * qi + 1) + qi - 2) * hq
-  have hq2_lo : (1232051160484 : K) ≤ 1000000000000 * q ^ 2 := by nlinarith only [hlo]
-  have hq2_hi : 1000000000000 * q ^ 2 ≤ (1232053380441 : K) := by nlinarith only [hhi, hq0]
-  have h1e12q2 : (0 : K) < 1000000000000 * q ^ 2 := mul_pos (by norm_num) (sq_pos_of_pos hq0)
-  have hcell_lo : 452 * sCell q qi < 4 := by
-    have hmul : 1000000000000 * q ^ 2 * (4 - 452 * sCell q qi) =
-        4 * (1000000000000 * q ^ 2) - 452 * 1000000 * (1000000 * bulkGap q qi) := by
-      linear_combination -452 * 1000000000000 * hq2S
-    have hpos : 0 < 4 * (1000000000000 * q ^ 2) - 452 * 1000000 * (1000000 * bulkGap q qi) := by
-      linarith
-    have hdiff : 0 < 4 - 452 * sCell q qi := pos_of_mul_pos_left h1e12q2 (by rw [hmul]; exact hpos)
-    linarith
-  have hcell_hi : 4 < 453 * sCell q qi := by
-    have hmul : 1000000000000 * q ^ 2 * (453 * sCell q qi - 4) =
-        453 * 1000000 * (1000000 * bulkGap q qi) - 4 * (1000000000000 * q ^ 2) := by
-      linear_combination 453 * 1000000000000 * hq2S
-    have hpos : 0 < 453 * 1000000 * (1000000 * bulkGap q qi) - 4 * (1000000000000 * q ^ 2) := by
-      linarith
-    have hdiff : 0 < 453 * sCell q qi - 4 := pos_of_mul_pos_left h1e12q2 (by rw [hmul]; exact hpos)
-    linarith
-  exact ⟨⟨ha12_lo, ha12_hi, hpct12_lo, hpct12_hi⟩,
-         ⟨ha1_lo, ha1_hi, hpct1_lo, hpct1_hi⟩,
-         hratio,
-         ⟨hcell_lo, hcell_hi⟩⟩
+  have hq3S : q ^ 3 * sCell q qi = (q - 1) ^ 2 := by
+    have hq2S : q ^ 2 * sCell q qi = bulkGap q qi := by
+      unfold sCell bulkGap
+      linear_combination
+        (q ^ 3 * qi ^ 2 + q ^ 2 * (-2 * qi ^ 2 + qi) + q * (qi ^ 2 - 2 * qi + 1) + qi - 2) * hq
+    have hqQ : q * bulkGap q qi = (q - 1) ^ 2 := by unfold bulkGap; linear_combination hq
+    linear_combination q * hq2S + hqQ
+  refine ⟨?_, ⟨?_, ?_⟩, fun N => ⟨?_, ?_⟩⟩
+  · rw [h2sq, h3sq]; nlinarith only [hh2pos]
+  · rw [h2sq]; linarith
+  · rw [h3sq]; nlinarith only [hh2pos]
+  · have e : N * (q - 1) ^ 2 = q ^ 3 * (N * sCell q qi) := by linear_combination -N * hq3S
+    rw [e, mul_comm (4 : K) (q ^ 3)]
+    exact (mul_lt_mul_iff_right₀ hq3).symm
+  · have e : N * (q - 1) ^ 2 = q ^ 3 * (N * sCell q qi) := by linear_combination -N * hq3S
+    rw [e, mul_comm (4 : K) (q ^ 3)]
+    exact (mul_lt_mul_iff_right₀ hq3).symm
 
 /-- **§3b-cond Honest Conditional Premise Carrier (`N28F26BlackHoleThermoAndAreaPremise`, ZERO global instances):**
 Explicitly isolates the minimal continuum operational premises (`fake_retirements = 0`):
@@ -995,7 +919,7 @@ theorem n28_f26_bh_thermo_area_spectrum_conditional_capstone
          ⟨h4.1.2.1, h4.2.2.1.2, h4.2.2.2.1.1, h4.2.2.2.1.2.1, h4.2.1.1⟩,
          fun n hn => ⟨(h5.1 n).1, mul_lt_mul_of_pos_left (h5.2 n hn).2 hgam2⟩⟩
 
-/-- **Theorem 11 (Constructive `Int` Non-Vacuity: Pythagorean Kerr Horizon & Smarr Model):**
+/-- **Theorem 11 (`Int` consistency check, not a full model of the premise: Pythagorean Kerr Horizon & Smarr Model):**
 Certifies the exact Kerr horizon (`M_g = 5, a = 3, r_+ = 9, r_- = 1`, `3² + 4² = 5²` giving
 `r_+ + r_- = 10 = 2 M_g`, `r_+ r_- = 9 = a²`, `r_+² + a² = 90 = 2 M_g r_+`, discriminant
 `(r_+ - r_-)² = 64 = 4 (5² - 3²)`, cleared Kerr Smarr `90 * (8/180 * 90 + 2 * 3/90 * 15) = 90 * 5`,
@@ -1007,7 +931,7 @@ theorem nonvacuous_bh_thermo_kerr_int_model :
     ((90 : Int) * (4 * 5 ^ 2 - 90) = 4 * (5 * 3) ^ 2) := by
   norm_num
 
-/-- **Theorem 12 (Constructive `Int` Non-Vacuity: `SU_q(2)` Area Spectrum at `q = 1` & Cleared `q = 2`):**
+/-- **Theorem 12 (`Int` consistency check: `SU_q(2)` Area Spectrum at `q = 1` & Cleared `q = 2`):**
 Certifies classical limit `qNat 1 1 n = n` for `n = 2, 3, 4, 5` AND cleared deformed `q = 2`
 (`2 [2]_2 = 5`, `4 ([2]_2² - 1) = 21 = 12 + 9`, `4 [3]_2 = 21`, `16 ([3]_2² - 1) = 425 > 128`,
 and `γ`-free ratio shift `3 * 425 - 8 * (4 * 21) = 603 = 9 * (40 + 27) > 0`) directly over `Int`. -/
@@ -1018,6 +942,6 @@ theorem nonvacuous_suq2_area_spectrum_int_q2 :
      3 * (425 : Int) - 8 * (4 * 21) = 603 ∧ (603 : Int) = 9 * (40 + 27)) := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, by norm_num⟩ <;> simp [qNat, qTwo]
 
-end ProtonBracketsAndCapstone
+end AreaExcessAndCapstone
 
 end QOU.Gravity.N28F26BlackHoleThermoKssAndAreaSpectrumBridge

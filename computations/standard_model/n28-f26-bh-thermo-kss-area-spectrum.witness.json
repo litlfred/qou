@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-26T09:57:36.759092+00:00",
-  "commitSha": "69fed67acf7a6d1b1c3009bf8bf1bcf8ec821187",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T10:31:14.220737+00:00",
+  "commitSha": "6a7339f346792c33b3663d5f59d8fdf280b2e77c",
   "assertions": [
     {
       "name": "sympy_all_60_bh_kss_kerr_and_suq2_identities_zero_defects",
@@ -34,14 +34,14 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "Theorem 9: spin-1/2 & spin-1 area-squared brackets, gamma-free ratio excess > 8/3, 452 < 4/S_cell < 453, and Theorem 5 universal bound across j = 1/2..3"
+      "source": "Evaluation at the input q_0 (no Lean): spin-1/2 & spin-1 area-squared brackets, gamma-free ratio excess > 8/3, 452 < 4/S_cell < 453, and Theorem 5 universal bound across j = 1/2..3"
     }
   ],
   "allPassed": true,
-  "durationMs": 234,
+  "durationMs": 22,
   "computation": "n28-f26-bh-thermo-kss-area-spectrum",
   "scriptFile": "n28_f26_bh_thermo_kss_area_spectrum_probe.py",
-  "scriptHash": "1069ac5a9bcc",
+  "scriptHash": "383c32734497",
   "scriptCommitSha": "69fed67acf7a6d1b1c3009bf8bf1bcf8ec821187",
   "precisionMetadata": {
     "compute_dps": 115,
@@ -50,9 +50,8 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -82,7 +81,7 @@
         "F14",
         "F5"
       ],
-      "elapsed_sec_str": "27.278"
+      "elapsed_sec_str": "3.055"
     },
     "sympy_exact_bh_and_suq2_audit": {
       "identities_checked": 60,

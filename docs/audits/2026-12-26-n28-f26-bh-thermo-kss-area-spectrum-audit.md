@@ -33,7 +33,7 @@ This bridge delivers a constructive, zero-fit, ring-first Stage-`T2` formalizati
      lifting the spin-`1`/spin-`1/2` area-squared ratio strictly above classical `8/3` (`+1.818%` at proton `q_0`).
    - Exact cross-sector lock linking `N28` minimal spin-`1/2` area-squared eigenvalue `[2]_q² - 1 = [3]_q` to `F5`'s Goldstone triplet weight `w_1 = [3]_q / [2]_q²` and `N64/F14`'s bulk gap `|Q| = q² S_cell`:
      $$[2]_q^2 - 1 = [3]_q = t_F w_1 = 3 + |Q|(|Q| + 4) = 3 + q^2 S_{\text{cell}} (q^2 S_{\text{cell}} + 4).$$
-   - Constructive proton-pin brackets (`1109978 ≤ 10⁶ q_0 ≤ 1109979`): `[2]_q² - 1 ∈ (3.043, 3.044)` (`+1.45%`–`+1.46%` over `3`), `[3]_q² - 1 ∈ (8.264, 8.265)` (`+3.30%`–`+3.31%` over `8`), and `F14` discrete horizon cell density `4 / S_cell ∈ (452, 453)` cells/nat.
+   - `Theorem 9`, for every `q > 1`: `8([2]_q² - 1) < 3([3]_q² - 1)`, both eigenvalues lie above their classical values `3` and `8`, and `N S_cell < 4 ↔ N (q - 1)² < 4 q³`.
 
 ---
 
@@ -45,3 +45,13 @@ Three explicit algebraic no-go theorems certify what is **NOT** closed by dimens
 3. **No-Go C (Classical `q = 1` vs Quantum `q > 1` Non-Collapse):** Classical Schwarzschild/Kerr/KSS laws hold identically at `q = 1`, where every quantum-area shift `([n]_1² - 1) - (n² - 1) = 0` vanishes.
 
 All remaining continuum scale and microstate normalization premises are isolated cleanly in the zero-instance `§3b-cond` structure `N28F26BlackHoleThermoAndAreaPremise K` (`fake_retirements = 0`).
+
+---
+
+## Evaluation at the input `q_0` (no Lean)
+
+The Lean statements above hold for every `q > 1`, or on a region cut out by polynomial inequalities. The numbers below come from the probe at the input `q_0`; no theorem depends on them (owner ruling, 2026-12-11).
+
+- `[2]_q² - 1 ∈ (3.043, 3.044)`, that is `+1.45%` to `+1.46%` over `3`.
+- `[3]_q² - 1 ∈ (8.264, 8.265)`, that is `+3.30%` to `+3.31%` over `8`.
+- `4 / S_cell ∈ (452, 453)` horizon cells per nat.
