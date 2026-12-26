@@ -282,7 +282,8 @@ theorem certG_top {q : K} (hq : q ≠ 0) (N : ℕ) : certG q (q ^ N) (N + 3) = 0
     unfold certR
     refine Finset.prod_eq_zero (i := N + 2) (Finset.mem_range.mpr (by omega)) ?_
     have : (q ^ N)⁻¹ * q ^ (N + 2) / q ^ 2 = 1 := by
-      field_simp; ring
+      rw [mul_div_assoc, pow_add, mul_div_cancel_right₀ _ (pow_ne_zero 2 hq),
+        inv_mul_cancel₀ (pow_ne_zero N hq)]
     rw [this, sub_self, zero_mul]
   simp [certG, hR]
 
@@ -318,37 +319,149 @@ theorem colourQ_core1 {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
     colourQ q (q * x) (m + 3) = (1 - x * q ^ 2) * (1 - x * q ^ 3) * (1 - x⁻¹) * coreP q x m
       * coreM q x m * ((1 - x * q ^ (m + 4)) * (1 - x⁻¹ * q ^ (m + 1)) * (1 - x⁻¹ * q ^ (m + 2))) := by
   induction m with
-  | zero => simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]; field_simp
+  | zero =>
+    simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]
+    try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+    · linear_combination (-x⁻¹*(q^2*x - 1)*(q^3*x - 1)*(q^4*x - 1)*(q^7*x*q⁻¹^4*x⁻¹^2
+        - q^7*q⁻¹^4*x⁻¹ + q^6*x*q⁻¹^4*x⁻¹^2
+        + q^6*x*q⁻¹^3*x⁻¹^2 - q^6*q⁻¹^4*x⁻¹ - q^6*q⁻¹^3*x⁻¹ - q^5*x^2*q⁻¹^3*x⁻¹^2
+        + q^5*x*q⁻¹^4*x⁻¹^2 + q^5*x*q⁻¹^3*x⁻¹^2 - q^5*q⁻¹^4*x⁻¹ - q^5*q⁻¹^3*x⁻¹
+        + q^5*q⁻¹^3 - q^5*q⁻¹^2*x⁻¹^2 - q^4*x^2*q⁻¹^3*x⁻¹^2 + q^4*x*q⁻¹^3*x⁻¹^2 - q^4*q⁻¹^3*x⁻¹
+        + q^4*q⁻¹^3 - q^4*q⁻¹*x⁻¹^2 + q^4*q⁻¹*x⁻¹ - q^3*x^2*q⁻¹^3*x⁻¹^2 + q^3*q⁻¹^3
+        + q^3*q⁻¹*x⁻¹ - q^3*x⁻¹^2 + q^3*x⁻¹ + q^2*q⁻¹*x⁻¹ + q^2*x⁻¹ - q^2
+        + q*x⁻¹ - q - 1)) * (mul_inv_cancel₀ hq)
+        + (q^3*q⁻¹^3*x⁻¹*(q*q⁻¹ - 1)*(q^2*x - 1)*(q^3*x - 1)*(q^4*x - 1)*(q^2 + q
+        + 1)*(q^2*q⁻¹*x⁻¹ + q*x⁻¹ - x*x⁻¹ - 1)) * (mul_inv_cancel₀ hx)
   | succ m ih =>
     rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, Ring.inverse_eq_inv', ih, coreP_succ, coreM_succ]
-    field_simp; ring
+    simp only [pow_add, pow_succ, pow_zero, one_mul, div_eq_mul_inv, mul_inv, ← inv_pow]
+    clear ih
+    generalize coreP q x m = P
+    generalize coreM q x m = M
+    generalize q ^ m = Q
+    · linear_combination (-q^3*P*M*Q*x⁻¹*(q^2*x - 1)*(q^3*x - 1)*(q^4*x*Q - 1)*(q^5*x*Q
+        - 1)*(q^4*x*Q^2*q⁻¹*x⁻¹^3 - q^4*Q^2*q⁻¹*x⁻¹^2 - q^3*x^2*Q*q⁻¹*x⁻¹^3
+        + q^3*x*Q*q⁻¹*x⁻¹^3 - q^3*Q^2*x⁻¹^3 + q^3*Q^2*x⁻¹^2 - q^3*Q*q⁻¹*x⁻¹^2
+        + q^3*Q*q⁻¹*x⁻¹ - q^2*x^2*Q*q⁻¹*x⁻¹^3 + q^2*x*Q*q⁻¹*x⁻¹^3 - q^2*Q*q⁻¹*x⁻¹^2
+        + q^2*Q*q⁻¹*x⁻¹ + q^2*Q*x⁻¹^2 - q^2*Q*x⁻¹ + q*x^3*q⁻¹*x⁻¹^3 - q*x^2*q⁻¹*x⁻¹^3
+        + q*Q*x⁻¹^2 - q*Q*x⁻¹ + q*q⁻¹*x⁻¹ - q*q⁻¹ - x⁻¹ + 1)) * (mul_inv_cancel₀ hq)
+        + (q^4*P*M*Q*q⁻¹*x⁻¹*(q*q⁻¹ - 1)*(q^2*x - 1)*(q^3*x - 1)*(q^4*x*Q - 1)*(q^5*x*Q
+        - 1)*(q^3*Q^2*x⁻¹^2 - q^2*x*Q*x⁻¹^2 + q^2*Q*x⁻¹^2 - q^2*Q*x⁻¹ - q*x*Q*x⁻¹^2
+        + q*Q*x⁻¹^2 - q*Q*x⁻¹ + x^2*x⁻¹^2 - x*x⁻¹^2 + x*x⁻¹ - x⁻¹ + 1)) * (mul_inv_cancel₀ hx)
 
 theorem colourQ_core2 {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
     colourQ q (q ^ 2 * x) (m + 3) = (1 - x * q ^ 3) * (1 - x⁻¹ / q) * (1 - x⁻¹) * coreP q x m
       * coreM q x m * ((1 - x * q ^ (m + 4)) * (1 - x * q ^ (m + 5)) * (1 - x⁻¹ * q ^ (m + 1))) := by
   induction m with
-  | zero => simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]; field_simp
+  | zero =>
+    simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]
+    try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+    · linear_combination (-x⁻¹*(q^3*x - 1)*(q^4*x - 1)*(q^5*x - 1)*(q^10*x*q⁻¹^9*x⁻¹^2
+        - q^10*q⁻¹^9*x⁻¹ + q^9*x*q⁻¹^9*x⁻¹^2
+        + q^9*x*q⁻¹^8*x⁻¹^2 - q^9*q⁻¹^9*x⁻¹ - q^9*q⁻¹^8*x⁻¹ - q^8*x^2*q⁻¹^7*x⁻¹^2
+        + q^8*x*q⁻¹^9*x⁻¹^2 + q^8*x*q⁻¹^8*x⁻¹^2
+        + q^8*x*q⁻¹^7*x⁻¹^2 - q^8*q⁻¹^9*x⁻¹ - q^8*q⁻¹^8*x⁻¹ - q^8*q⁻¹^7*x⁻¹
+        + q^8*q⁻¹^7 - q^7*x^2*q⁻¹^7*x⁻¹^2 - q^7*x^2*q⁻¹^6*x⁻¹^2 + q^7*x*q⁻¹^8*x⁻¹^2
+        + q^7*x*q⁻¹^7*x⁻¹^2 + q^7*x*q⁻¹^6*x⁻¹^2 - q^7*q⁻¹^8*x⁻¹ - q^7*q⁻¹^7*x⁻¹
+        + q^7*q⁻¹^7 - q^7*q⁻¹^6*x⁻¹ + q^7*q⁻¹^6 - q^6*x^2*q⁻¹^7*x⁻¹^2 - q^6*x^2*q⁻¹^6*x⁻¹^2
+        + q^6*x*q⁻¹^7*x⁻¹^2 - q^6*q⁻¹^7*x⁻¹ + q^6*q⁻¹^7
+        + q^6*q⁻¹^6 - q^5*q⁻¹^5*x⁻¹^2 - q^4*q⁻¹^4*x⁻¹^2 + q^4*q⁻¹^3*x⁻¹ - q^3*q⁻¹^3*x⁻¹^2
+        + q^3*q⁻¹^3*x⁻¹ + q^3*q⁻¹^2*x⁻¹ + q^2*q⁻¹^3*x⁻¹ - q^2*q⁻¹^2*x⁻¹^2 + q^2*q⁻¹^2*x⁻¹
+        + q^2*q⁻¹*x⁻¹ - q^2*q⁻¹ + q*q⁻¹^2*x⁻¹ - q*q⁻¹*x⁻¹^2 + q*q⁻¹*x⁻¹ - q*q⁻¹ + q*x⁻¹ - q
+        + q⁻¹*x⁻¹ - q⁻¹ - 1)) * (mul_inv_cancel₀ hq)
+        + (q^6*q⁻¹^6*x⁻¹*(q*q⁻¹ - 1)*(q^3*x - 1)*(q^4*x - 1)*(q^5*x - 1)*(q^4*q⁻¹^3*x⁻¹
+        + q^3*q⁻¹^3*x⁻¹ + q^3*q⁻¹^2*x⁻¹ - q^2*x*q⁻¹*x⁻¹ + q^2*q⁻¹^3*x⁻¹ + q^2*q⁻¹^2*x⁻¹
+        + q^2*q⁻¹*x⁻¹ - q^2*q⁻¹ - q*x*q⁻¹*x⁻¹ - q*x*x⁻¹ + q*q⁻¹^2*x⁻¹ + q*q⁻¹*x⁻¹ - q*q⁻¹
+        + q*x⁻¹ - q - x*q⁻¹*x⁻¹ - x*x⁻¹ + q⁻¹*x⁻¹ - q⁻¹ - 1)) * (mul_inv_cancel₀ hx)
   | succ m ih =>
     rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, Ring.inverse_eq_inv', ih, coreP_succ, coreM_succ]
-    field_simp; ring
+    simp only [pow_add, pow_succ, pow_zero, one_mul, div_eq_mul_inv, mul_inv, ← inv_pow]
+    clear ih
+    generalize coreP q x m = P
+    generalize coreM q x m = M
+    generalize q ^ m = Q
+    · linear_combination (q^2*P*M*Q*x⁻¹*(q*q⁻¹
+        + 1)*(q^3*x - 1)*(q^4*x*Q - 1)*(q^5*x*Q - 1)*(q^6*x*Q - 1)*(q^4*x^2*Q*q⁻¹^3*x⁻¹^3
+        - q^4*x*Q*q⁻¹^4*x⁻¹^3 - q^4*x*Q*q⁻¹^3*x⁻¹^3 + q^4*Q*q⁻¹^4*x⁻¹^2
+        + q^4*Q*q⁻¹^3*x⁻¹^2 - q^4*Q*q⁻¹^3*x⁻¹ - q^3*x^3*q⁻¹^3*x⁻¹^3 + q^3*x^2*q⁻¹^4*x⁻¹^3
+        + q^3*x^2*q⁻¹^3*x⁻¹^3 - q^3*x*q⁻¹^4*x⁻¹^3
+        + q^3*q⁻¹^4*x⁻¹^2 - q^3*q⁻¹^4*x⁻¹ - q^3*q⁻¹^3*x⁻¹ + q^3*q⁻¹^3
+        + q*Q*q⁻¹*x⁻¹^3 - q*Q*q⁻¹*x⁻¹^2 - q*Q*x⁻¹^2 + q*Q*x⁻¹ - q⁻¹*x⁻¹^2 + q⁻¹*x⁻¹
+        + x⁻¹ - 1)) * (mul_inv_cancel₀ hq) + (-q^5*P*M*Q*q⁻¹^3*x⁻¹*(q*q⁻¹ - 1)*(q*q⁻¹
+        + 1)*(q^3*x - 1)*(q^4*x*Q - 1)*(q^5*x*Q - 1)*(q^6*x*Q - 1)*(q*x*Q*x⁻¹^2 - q*Q*q⁻¹*x⁻¹^2
+        - q*Q*x⁻¹^2 + q*Q*x⁻¹ - x^2*x⁻¹^2 + x*q⁻¹*x⁻¹^2 + x*x⁻¹^2 - x*x⁻¹ - q⁻¹*x⁻¹^2 + q⁻¹*x⁻¹
+        + x⁻¹ - 1)) * (mul_inv_cancel₀ hx)
 
 theorem colourQ_core3 {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
     colourQ q (q ^ 3 * x) (m + 3) = (1 - x⁻¹ / q ^ 2) * (1 - x⁻¹ / q) * (1 - x⁻¹) * coreP q x m
       * coreM q x m * ((1 - x * q ^ (m + 4)) * (1 - x * q ^ (m + 5)) * (1 - x * q ^ (m + 6))) := by
   induction m with
-  | zero => simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]; field_simp
+  | zero =>
+    simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]
+    try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+    · linear_combination (-x⁻¹*(q^4*x - 1)*(q^5*x - 1)*(q^6*x - 1)*(q^13*x*q⁻¹^14*x⁻¹^2
+        - q^13*q⁻¹^14*x⁻¹ + q^12*x*q⁻¹^14*x⁻¹^2
+        + q^12*x*q⁻¹^13*x⁻¹^2 - q^12*q⁻¹^14*x⁻¹ - q^12*q⁻¹^13*x⁻¹ - q^11*x^2*q⁻¹^11*x⁻¹^2
+        + q^11*x*q⁻¹^14*x⁻¹^2 + q^11*x*q⁻¹^13*x⁻¹^2
+        + q^11*x*q⁻¹^12*x⁻¹^2 - q^11*q⁻¹^14*x⁻¹ - q^11*q⁻¹^13*x⁻¹ - q^11*q⁻¹^12*x⁻¹
+        + q^11*q⁻¹^11 - q^10*x^2*q⁻¹^11*x⁻¹^2 - q^10*x^2*q⁻¹^10*x⁻¹^2 + q^10*x*q⁻¹^13*x⁻¹^2
+        + q^10*x*q⁻¹^12*x⁻¹^2
+        + q^10*x*q⁻¹^11*x⁻¹^2 - q^10*q⁻¹^13*x⁻¹ - q^10*q⁻¹^12*x⁻¹ - q^10*q⁻¹^11*x⁻¹ + q^10*q⁻¹^11
+        + q^10*q⁻¹^10 - q^9*x^2*q⁻¹^11*x⁻¹^2 - q^9*x^2*q⁻¹^10*x⁻¹^2 - q^9*x^2*q⁻¹^9*x⁻¹^2
+        + q^9*x*q⁻¹^12*x⁻¹^2 + q^9*x*q⁻¹^11*x⁻¹^2
+        + q^9*x*q⁻¹^10*x⁻¹^2 - q^9*q⁻¹^12*x⁻¹ - q^9*q⁻¹^11*x⁻¹ + q^9*q⁻¹^11 - q^9*q⁻¹^10*x⁻¹
+        + q^9*q⁻¹^10 + q^9*q⁻¹^9 - q^5*q⁻¹^8*x⁻¹^2 - q^4*q⁻¹^7*x⁻¹^2
+        + q^4*q⁻¹^5*x⁻¹ - q^3*q⁻¹^6*x⁻¹^2 + q^3*q⁻¹^5*x⁻¹ + q^3*q⁻¹^4*x⁻¹ - q^2*q⁻¹^5*x⁻¹^2
+        + q^2*q⁻¹^5*x⁻¹ + q^2*q⁻¹^4*x⁻¹ + q^2*q⁻¹^3*x⁻¹ - q^2*q⁻¹^2 - q*q⁻¹^4*x⁻¹^2 + q*q⁻¹^4*x⁻¹
+        + q*q⁻¹^3*x⁻¹ + q*q⁻¹^2*x⁻¹ - q*q⁻¹^2 - q*q⁻¹ - q⁻¹^3*x⁻¹^2 + q⁻¹^3*x⁻¹
+        + q⁻¹^2*x⁻¹ - q⁻¹^2 + q⁻¹*x⁻¹ - q⁻¹ - 1)) * (mul_inv_cancel₀ hq)
+        + (q^9*q⁻¹^9*x⁻¹*(q*q⁻¹ - 1)*(q^4*x - 1)*(q^5*x - 1)*(q^6*x - 1)*(q^4*q⁻¹^5*x⁻¹
+        + q^3*q⁻¹^5*x⁻¹ + q^3*q⁻¹^4*x⁻¹ - q^2*x*q⁻¹^2*x⁻¹ + q^2*q⁻¹^5*x⁻¹ + q^2*q⁻¹^4*x⁻¹
+        + q^2*q⁻¹^3*x⁻¹ - q^2*q⁻¹^2 - q*x*q⁻¹^2*x⁻¹ - q*x*q⁻¹*x⁻¹ + q*q⁻¹^4*x⁻¹ + q*q⁻¹^3*x⁻¹
+        + q*q⁻¹^2*x⁻¹ - q*q⁻¹^2 - q*q⁻¹ - x*q⁻¹^2*x⁻¹ - x*q⁻¹*x⁻¹ - x*x⁻¹ + q⁻¹^3*x⁻¹
+        + q⁻¹^2*x⁻¹ - q⁻¹^2 + q⁻¹*x⁻¹ - q⁻¹ - 1)) * (mul_inv_cancel₀ hx)
   | succ m ih =>
     rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, Ring.inverse_eq_inv', ih, coreP_succ, coreM_succ]
-    field_simp; ring
+    simp only [pow_add, pow_succ, pow_zero, one_mul, div_eq_mul_inv, mul_inv, ← inv_pow]
+    clear ih
+    generalize coreP q x m = P
+    generalize coreM q x m = M
+    generalize q ^ m = Q
+    · linear_combination (-q*P*M*Q*x⁻¹*(q^4*x*Q - 1)*(q^5*x*Q - 1)*(q^6*x*Q - 1)*(q^7*x*Q
+        - 1)*(q^2*q⁻¹^2 + q*q⁻¹
+        + 1)*(q^6*x^3*q⁻¹^6*x⁻¹^3 - q^6*x^2*q⁻¹^8*x⁻¹^3 - q^6*x^2*q⁻¹^7*x⁻¹^3
+        - q^6*x^2*q⁻¹^6*x⁻¹^3 + q^6*x*q⁻¹^9*x⁻¹^3 + q^6*x*q⁻¹^8*x⁻¹^3
+        + q^6*x*q⁻¹^7*x⁻¹^3 - q^6*q⁻¹^9*x⁻¹^2 - q^6*q⁻¹^8*x⁻¹^2 + q^6*q⁻¹^8*x⁻¹ - q^6*q⁻¹^7*x⁻¹^2
+        + q^6*q⁻¹^7*x⁻¹ + q^6*q⁻¹^6*x⁻¹ - q^6*q⁻¹^6 - q⁻¹^3*x⁻¹^3 + q⁻¹^3*x⁻¹^2
+        + q⁻¹^2*x⁻¹^2 - q⁻¹^2*x⁻¹ + q⁻¹*x⁻¹^2 - q⁻¹*x⁻¹ - x⁻¹ + 1)) * (mul_inv_cancel₀ hq)
+        + (q^7*P*M*Q*q⁻¹^6*x⁻¹*(q*q⁻¹ - 1)*(q^4*x*Q - 1)*(q^5*x*Q - 1)*(q^6*x*Q - 1)*(q^7*x*Q
+        - 1)*(q^2*q⁻¹^2 + q*q⁻¹ + 1)*(x^2*x⁻¹^2 - x*q⁻¹^2*x⁻¹^2 - x*q⁻¹*x⁻¹^2 - x*x⁻¹^2 + x*x⁻¹
+        + q⁻¹^3*x⁻¹^2 + q⁻¹^2*x⁻¹^2 - q⁻¹^2*x⁻¹ + q⁻¹*x⁻¹^2 - q⁻¹*x⁻¹ - x⁻¹
+        + 1)) * (mul_inv_cancel₀ hx)
 
 theorem certR_core {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
     certR q x (m + 3) = (1 - x⁻¹ / q ^ 2) * (1 - x⁻¹ / q) * (1 - x⁻¹)
       * ((1 - x * q) * (1 - x * q ^ 2) * (1 - x * q ^ 3)) * coreP q x m * coreM q x m := by
   induction m with
-  | zero => simp [certR, coreP, coreM, Finset.prod_range_succ]; field_simp
+  | zero =>
+    simp [certR, coreP, coreM, Finset.prod_range_succ]
+    try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+    · linear_combination (-x⁻¹*(q*x - 1)*(q^2*x - 1)*(q^3*x - 1)*(q^8*x*q⁻¹^9*x⁻¹^2
+        - q^8*q⁻¹^9*x⁻¹ - q^7*x^2*q⁻¹^7*x⁻¹^2 + q^7*x*q⁻¹^9*x⁻¹^2
+        + q^7*x*q⁻¹^8*x⁻¹^2 - q^7*q⁻¹^9*x⁻¹ - q^7*q⁻¹^8*x⁻¹
+        + q^7*q⁻¹^7 - q^6*x^2*q⁻¹^7*x⁻¹^2 - q^6*x^2*q⁻¹^6*x⁻¹^2 + q^6*x*q⁻¹^9*x⁻¹^2
+        + q^6*x*q⁻¹^8*x⁻¹^2 + q^6*x*q⁻¹^7*x⁻¹^2 - q^6*q⁻¹^9*x⁻¹ - q^6*q⁻¹^8*x⁻¹ - q^6*q⁻¹^7*x⁻¹
+        + q^6*q⁻¹^7 + q^6*q⁻¹^6 - q^2*q⁻¹^5*x⁻¹^2 + q^2*q⁻¹^3*x⁻¹ - q*q⁻¹^4*x⁻¹^2 + q*q⁻¹^3*x⁻¹
+        + q*q⁻¹^2*x⁻¹ - q*q⁻¹ - q⁻¹^3*x⁻¹^2 + q⁻¹^3*x⁻¹ + q⁻¹^2*x⁻¹
+        + q⁻¹*x⁻¹ - q⁻¹ - 1)) * (mul_inv_cancel₀ hq)
+        + (q^6*q⁻¹^6*x⁻¹*(q*x - 1)*(q*q⁻¹ - 1)*(q^2*x - 1)*(q^3*x - 1)*(q^2*q⁻¹^3*x⁻¹
+        - q*x*q⁻¹*x⁻¹ + q*q⁻¹^3*x⁻¹ + q*q⁻¹^2*x⁻¹ - q*q⁻¹ - x*q⁻¹*x⁻¹ - x*x⁻¹ + q⁻¹^3*x⁻¹
+        + q⁻¹^2*x⁻¹ + q⁻¹*x⁻¹ - q⁻¹ - 1)) * (mul_inv_cancel₀ hx)
   | succ m ih =>
     rw [show m + 1 + 3 = (m + 3) + 1 by ring, certR_succ, ih, coreP_succ, coreM_succ]
-    rw [show x⁻¹ * q ^ (m + 3) / q ^ 2 = x⁻¹ * q ^ (m + 1) by field_simp; ring]
+    rw [show x⁻¹ * q ^ (m + 3) / q ^ 2 = x⁻¹ * q ^ (m + 1) by
+      rw [mul_div_assoc, show m + 3 = (m + 1) + 2 by ring, pow_add,
+        mul_div_cancel_right₀ _ (pow_ne_zero 2 hq)]]
     ring
 
 /-- The four colour shifts weighted by the operator — the summand of the telescope. -/

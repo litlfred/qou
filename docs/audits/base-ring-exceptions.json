@@ -2,7 +2,7 @@
  "files": {
   "BraidKnotOctonion/AJFiveTwoAnnihilation.lean": {
    "field-class": 1,
-   "field-tactic": 11,
+   "field-tactic": 2,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (47 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
