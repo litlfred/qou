@@ -1595,7 +1595,9 @@ import MathlibExt.TetrahedronFold
 import MathlibExt.TetrahedronLengths
 import MathlibExt.ThreeSymmetric
 import MathlibExt.ThreeSymmetricComplex
+import MathlibExt.ThreeSymmetricSchur
 import MathlibExt.ThreeSymmetricSkew
+import MathlibExt.ThreeSymmetricSphere
 import MathlibExt.ThreeSymmetricUnique
 import MathlibExt.ThreeTermForm
 import MathlibExt.TiltingSl2.Summand
