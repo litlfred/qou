@@ -1,11 +1,11 @@
 ---
 $schema: bean/1.0.0
 title: 'Prove the Euler number of the unit tangent bundle for smooth surfaces (lem:unit-tangent-euler-number)'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2026-12-22T23:55:00Z
+updated_at: 2026-12-26T15:10:00Z
 parent: qou-pcit
 ---
 qou-n0wz was closed while part of the result stayed cited. This bean holds that part.
@@ -21,3 +21,14 @@ The block's statement is a Lean theorem with no cited step, no named hypothesis 
 Assigned: Work the backlog, lane 1.
 
 Register: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/README.md; who takes what: ALLOCATION.md beside it. Filed by thread "Prove all temporarily approved results", session_01Qmmkt7CddvgCYLFbNcztr4.
+
+## Scoping, 2026-12-26 (thread "Prove TL normal forms are a basis", session_0151ZZJzzBmrxzJFkLCriZmQ)
+
+Measured against Radó PR #19785 (branch claude/rado-package-2026-12-26). The gap is four pieces, not one:
+
+1. **Toolchain.** Radó is a standalone Lake package on Lean v4.32.2; qou is on v4.24.0, so no qou module can import it before a toolchain bump.
+2. **Radó → OrientedTriangulation.** Radó's `FiniteTriangulation` gives triangles plus a homeomorphism `realization faces ≃ₜ X`, nothing more. `OrientedTriangulation` (QOU/Core/Cech/OrientedTriangulation.lean) also needs the combinatorial-surface facts (each edge in exactly two faces, each vertex link a cycle) and a coherent orientation. Getting those from the homeomorphism is a local-homology / invariance-of-domain argument that neither package has.
+3. **Smooth comparison.** Radó's triangulation is topological, so its cone charts are not smooth and say nothing about the smooth unit tangent bundle. The comparison needs (a) a definition of the Euler number of a smooth oriented rank-2 bundle (Mathlib has no characteristic classes, so this is a new definition and needs an owner card), and (b) a smooth (Whitehead/Cairns) triangulation or a direct transition-function argument.
+4. **Scope of Radó.** It covers compact connected Riemann surfaces. Going from a smooth oriented surface to a complex structure (isothermal coordinates) is a further theorem in neither package.
+
+The block lem:unit-tangent-euler-number is already restated for triangulated surfaces and proved (owner card 2026-12-23), so this bean tracks only the smooth-surface extension.
