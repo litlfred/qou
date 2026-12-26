@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-murphy-octet-middle-orders",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:murphy-octet-middle-orders",
+  "kind": "proposition",
+  "title": "In every flavour order tested the orientation fixes the Λ–Σ⁰ order, but the octet sign lock fails in two of them",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-murphy-octet-q-deformed-gmo"
+  ],
+  "cites": [
+    "references/jimbo1986"
+  ],
+  "tags": [
+    "eightfold-way",
+    "baryon",
+    "mass-formula",
+    "hecke-algebra",
+    "lambda-sigma",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MurphyOctetMiddleOrders.lambda_order_of_orientation",
+  "text": "murphy-octet-middle-orders.md",
+  "provenance": "authored"
+}

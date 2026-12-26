@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-relaxed-vertex-rounding",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:relaxed-vertex-rounding",
+  "kind": "proof",
+  "title": "Proof: comparing value-zero mixtures on edges by slopes, over an ordered ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-relaxed-vertex-rounding"
+  ],
+  "text": "relaxed-vertex-rounding-proof.md",
+  "provenance": "authored"
+}

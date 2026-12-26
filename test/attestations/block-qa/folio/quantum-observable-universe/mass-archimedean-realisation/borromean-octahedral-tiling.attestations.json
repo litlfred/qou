@@ -73,6 +73,21 @@
         },
         "reviewed_tree": "b9ea15330ca1175f4091849f2c617f9f3d13dab4",
         "evidence": "borromean_octahedral_tiling now has five conjuncts: the images of the three generators, injectivity of the representation in SL(2,C), the tiling by eight tetrahedra of shape i with the stated vertices, the covolume 8 D(i), and D(i) as Catalan's series; items 1 to 3 state exactly these. Step 6 of the proof follows bWord_hol, artin_commute and bReach_all. Independently read by another agent session, pass."
+      },
+      {
+        "field_hash": {
+          "md": "6d0919dada90",
+          "ts": "748c0981a6b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:10:10.595643Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Only change since the last pass (md 0b9b07e442b8): Thurston locator Ch. 6 -> §3.4 (commit 7fbcff7f7e1); proof and Lean unchanged (BorromeanOctahedralTiling.lean last touched 9e29d895c8e, before that pass). Re-read: borromean_octahedral_tiling (lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/BorromeanOctahedralTiling.lean:27) has conjuncts generator images A,B,C; injectivity of borromeanHolonomyOver; IdealTiling by 8 tetrahedra of shape i at the stated vertices; quotientVolume = 8 D(i); D(i) = Catalan series = items 1-3; homeomorphism with the complement is cited and unused, as the .md says. Not compiled here: the restored olean tree lacks ~500 modules of its import cone; no sorry/axiom in the file by text search."
       }
     ]
   }

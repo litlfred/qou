@@ -63,20 +63,12 @@ import Mathlib.Tactic
 
 namespace QOU.MassTheory
 
-/-! ### The derived A=4 residual moment `μ₄` is negative (forward AME − model) -/
+/-! ### The A=4 residual moment `μ₄`
 
-/-- The A=4 4-body simplex residual coefficient, from the exact 0-parameter
-back-substitution `μ₄ = M(4) − 6·μ₂ − 4·μ₃` on the derived coordination counts,
-evaluated at the canonical `q₀` (`deltalambda_kappa_interface_residual_simplex_probe.py`).
-Recorded as the derived numeric value; the sign — not the digits — is load-bearing. -/
-noncomputable def mu4Residual : ℝ := -4.591
-
-/-- **The derived A=4 residual is NEGATIVE.**  Unlike the positive 3-body moment
-`μ₃ = +0.4708`, the 4-body α-cluster residual `μ₄ = −4.591 < 0` — the closed
-`[1⁴]` SU(4) supermultiplet *saturation* signature (`μ₄ = s₄ − g₄`, the graded
-reference's `g₄ = +8.37` over-subtracts).  Forward, 0-fit. -/
-theorem mu4Residual_neg : mu4Residual < 0 := by
-  unfold mu4Residual; norm_num
+The A=4 residual coefficient is `μ₄ = M(4) − 6·μ₂ − 4·μ₃`. Its value uses measured binding
+energies, so it is an argument here, and only its sign `μ₄ < 0` is used, as a hypothesis.
+The probe value is `≈ −4.591` (prose;
+`deltalambda_kappa_interface_residual_simplex_probe.py`). -/
 
 /-! ### The 4-component Brunnian cluster, realized as a trace deficit, is `≥ 0` -/
 
@@ -118,10 +110,9 @@ theorem brunnian4Cluster_pos {E0 h : ℝ} {τ : ℝ → ℝ}
 invariant), its cluster `c₄ = E₀·(1 − τ_L₄) ≥ 0`; but `μ₄ < 0`, so
 `μ₄ ≠ c₄`.  The same 0-fit recipe that supplied the A=3 `μ₃ > 0` sign gives the
 WRONG sign at A=4.  (Mirror of `Mu4RhoFCluster.mu3_ne_pairwise_3body_cluster`.) -/
-theorem mu4_ne_brunnian4Cluster {E0 h : ℝ} {τ : ℝ → ℝ}
-    (hE : 0 ≤ E0) (hτ : τ h ≤ 1) : mu4Residual ≠ brunnian4Cluster E0 τ h := by
+theorem mu4_ne_brunnian4Cluster {μ₄ E0 h : ℝ} {τ : ℝ → ℝ}
+    (hneg : μ₄ < 0) (hE : 0 ≤ E0) (hτ : τ h ≤ 1) : μ₄ ≠ brunnian4Cluster E0 τ h := by
   have hcl : 0 ≤ brunnian4Cluster E0 τ h := brunnian4Cluster_nonneg hE hτ
-  have hneg : mu4Residual < 0 := mu4Residual_neg
   intro hEq
   rw [hEq] at hneg
   linarith
@@ -137,14 +128,14 @@ theorem mu4_ne_brunnian4Cluster {E0 h : ℝ} {τ : ℝ → ℝ}
 So no single sign mechanism reproduces both isotopes: the Brunnian (binding)
 operator selects A=3, the multiplicative (saturation) operator selects A=4.  The
 Borromean-lift recipe does not carry the sign across the isotope step. -/
-theorem sign_swap_a3_a4 {μ₃ E0 h : ℝ} {τ : ℝ → ℝ}
-    (hμ₃ : 0 < μ₃) (hE : 0 ≤ E0) (hτ : τ h ≤ 1) :
+theorem sign_swap_a3_a4 {μ₃ μ₄ E0 h : ℝ} {τ : ℝ → ℝ}
+    (hμ₃ : 0 < μ₃) (hμ₄ : μ₄ < 0) (hE : 0 ≤ E0) (hτ : τ h ≤ 1) :
     -- A=3: μ₃>0 sits with the Brunnian deficit, apart from the ≤0 pairwise cluster
     (0 < μ₃ ∧ 0 ≤ brunnian4Cluster E0 τ h) ∧
     -- A=4: μ₄<0 sits apart from the SAME Brunnian deficit (the swap)
-    (mu4Residual < 0 ∧ mu4Residual ≠ brunnian4Cluster E0 τ h) :=
+    (μ₄ < 0 ∧ μ₄ ≠ brunnian4Cluster E0 τ h) :=
   ⟨⟨hμ₃, brunnian4Cluster_nonneg hE hτ⟩,
-   ⟨mu4Residual_neg, mu4_ne_brunnian4Cluster hE hτ⟩⟩
+   ⟨hμ₄, mu4_ne_brunnian4Cluster hμ₄ hE hτ⟩⟩
 
 /-! ### The magnitude lift is a coefficient ratio at the raised Milnor order `h⁶` -/
 

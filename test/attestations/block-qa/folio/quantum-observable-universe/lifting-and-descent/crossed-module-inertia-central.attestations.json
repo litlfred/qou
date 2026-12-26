@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/crossed-module-inertia-central",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/crossed-module-inertia-central"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "931de839864c",
+          "ts": "14830f0533d4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:11:42.089902Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Parts 1-4 = ker_le_center, eq_mul_center_of_feedback_eq (lean.ref) / exists_center_mul_of_feedback_eq, twist_boundary_eq_conj, classFn_factors_through_feedback in lean/QOU/LiftingDescent/CrossedModuleSurfaceHolonomy.lean; CrossedModule structure has exactly the .md's data (Phi hom, Psi : G ->* MulAut H, equivariance, Peiffer), no extra hypotheses. Proof steps follow the Lean (Peiffer at Phi k = 1, Psi_1 = id; z = h'h^-1 in ker; f(zh)=f(h)). Trailing Stokes reading is cited (yekutieli2015), not claimed proved. Compile: see report."
+      }
+    ]
+  }
+}
