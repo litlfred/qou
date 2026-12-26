@@ -1,0 +1,569 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T10:31:14.220737+00:00",
+  "commitSha": "6a7339f346792c33b3663d5f59d8fdf280b2e77c",
+  "assertions": [
+    {
+      "name": "sympy_all_60_bh_kss_kerr_and_suq2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 60 Schwarzschild, KSS, Kerr-Newman, and SU_q(2) identities across Lean Theorems 1-8"
+    },
+    {
+      "name": "dual_engine_flint_115dps_vs_mpmath_105dps_lt_1e_100",
+      "computed": "1.42363e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent 115-dps flint.arb vs 105-dps mpmath cross-check across all core BH/KSS/Kerr/SU_q(2) quantities"
+    },
+    {
+      "name": "kerr_smarr_flint_115dps_max_residual_lt_1e_110",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "115-dps FLINT arb Kerr dimensionless Smarr check across 5 spins chi in {0, 1/2, 3/5, 9/10, 0.998}"
+    },
+    {
+      "name": "proton_pin_suq2_area_and_horizon_cell_brackets_all_hold",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Evaluation at the input q_0 (no Lean): spin-1/2 & spin-1 area-squared brackets, gamma-free ratio excess > 8/3, 452 < 4/S_cell < 453, and Theorem 5 universal bound across j = 1/2..3"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 22,
+  "computation": "n28-f26-bh-thermo-kss-area-spectrum",
+  "scriptFile": "n28_f26_bh_thermo_kss_area_spectrum_probe.py",
+  "scriptHash": "383c32734497",
+  "scriptCommitSha": "69fed67acf7a6d1b1c3009bf8bf1bcf8ec821187",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n28_f26_bh_thermo_kss_area_spectrum_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n28_f26_bh_thermo_kss_area_spectrum_probe.py"
+  },
+  "description": "Wave 3 non-circular N28 + F26 + N32 black-hole horizon thermodynamics (Schwarzschild/Kerr/Kerr-Newman Smarr, Christodoulou irreducible mass, Penrose bound, Hawking Area Theorem, negative heat capacity, evaporation law, partial/partial G_N = 0 invariance), universal KSS 4*pi*eta_H = s_H, and all-spin SU_q(2) N32 bar-even quantum-dimension area spectrum (115/105/85-dps dual FLINT vs mpmath, fitted_parameters = 0, fake_retirements = 0).",
+  "data": {
+    "metadata": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_assertions": 0,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/Gravity/N28F26BlackHoleThermoKssAndAreaSpectrumBridge.lean",
+      "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateThermoAndQEDVacuumBridge",
+      "f29_substrate_witness_bridge": "qou-substrate-thermo-and-qed-vacuum-bridge.witness.json",
+      "lean_theorems": 12,
+      "rows_addressed": [
+        "N28",
+        "F26",
+        "N32",
+        "N64",
+        "F14",
+        "F5"
+      ],
+      "elapsed_sec_str": "3.055"
+    },
+    "sympy_exact_bh_and_suq2_audit": {
+      "identities_checked": 60,
+      "total_symbolic_defects": 0,
+      "defect_map": {
+        "schw_4pi_Rs_TH_eq_1": 0,
+        "schw_S_BH_eq_4pi_G_M2": 0,
+        "schw_smarr_2_S_T_eq_M": 0,
+        "kss_membrane_4pi_eta_eq_s": 0,
+        "d_dGN_Rs_TH": 0,
+        "d_dGN_Smarr_ratio": 0,
+        "d_dGN_KSS_ratio": 0,
+        "d_dGN_area_entropy_ratio": 0,
+        "scale_Rs_TH_invariant": 0,
+        "scale_S_TH_invariant": 0,
+        "scale_KSS_invariant": 0,
+        "schw_first_law_finite_diff": 0,
+        "schw_neg_heat_capacity": 0,
+        "schw_hawking_luminosity_law": 0,
+        "kerr_newman_smarr": 0,
+        "kerr_horizon_lock": 0,
+        "kerr_discriminant": 0,
+        "kerr_thermo_smarr": 0,
+        "kerr_christodoulou": 0,
+        "kerr_extremal_T_zero": 0,
+        "kerr_extremal_penrose_Mirr": 0,
+        "kerr_d_dGN_thermo_smarr": 0,
+        "kerr_d_dGN_area_over_schw": 0,
+        "suq2_bar_even_n1": 0,
+        "suq2_classical_n1": 0,
+        "suq2_bar_even_n2": 0,
+        "suq2_classical_n2": 0,
+        "suq2_bar_even_n3": 0,
+        "suq2_classical_n3": 0,
+        "suq2_bar_even_n4": 0,
+        "suq2_classical_n4": 0,
+        "suq2_bar_even_n5": 0,
+        "suq2_classical_n5": 0,
+        "suq2_bar_even_n6": 0,
+        "suq2_classical_n6": 0,
+        "suq2_bar_even_n7": 0,
+        "suq2_classical_n7": 0,
+        "suq2_bar_even_n8": 0,
+        "suq2_classical_n8": 0,
+        "suq2_bar_even_n9": 0,
+        "suq2_classical_n9": 0,
+        "suq2_bar_even_n10": 0,
+        "suq2_classical_n10": 0,
+        "suq2_bar_even_n11": 0,
+        "suq2_classical_n11": 0,
+        "suq2_jhalf_h2_poly": 0,
+        "suq2_j1_h2_poly": 0,
+        "suq2_j3half_h2_poly": 0,
+        "suq2_j2_h2_poly": 0,
+        "suq2_gamma_free_j1_jhalf_shift": 0,
+        "suq2_jhalf_eq_q3_eq_f5_w1_tF": 0,
+        "suq2_jhalf_eq_3_plus_Q_Qp4": 0,
+        "suq2_jhalf_eq_3_plus_Scell_lock": 0,
+        "f14_horizon_cell_density_lock": 0,
+        "suq2_leading_h2_coeff_n2": 0,
+        "suq2_leading_h2_coeff_n3": 0,
+        "suq2_leading_h2_coeff_n4": 0,
+        "suq2_leading_h2_coeff_n5": 0,
+        "suq2_leading_h2_coeff_n6": 0,
+        "suq2_leading_h2_coeff_n7": 0
+      }
+    },
+    "dual_engine_115_105_85_audit": {
+      "flint_dps": 115,
+      "mpmath_work_dps": 105,
+      "output_dps": 85,
+      "max_flint_vs_mpmath_rel_err": "1.42363e-104",
+      "max_kerr_smarr_residual": "0.0",
+      "core_quantities": {
+        "q0": {
+          "short": "1.109978582751381",
+          "flint_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "mpmath_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "flint_vs_mpmath_rel_err": "2.35688e-105"
+        },
+        "h_skein": {
+          "short": "0.2090602987956393",
+          "flint_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+          "mpmath_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+          "flint_vs_mpmath_rel_err": "1.43385e-105"
+        },
+        "bulk_gap_Q": {
+          "short": "0.01089686670712230",
+          "flint_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+          "mpmath_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+          "flint_vs_mpmath_rel_err": "2.1882e-105"
+        },
+        "gravity_cell_S_cell": {
+          "short": "0.008844482773659050",
+          "flint_85dps": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+          "mpmath_85dps": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+          "flint_vs_mpmath_rel_err": "1.54056e-105"
+        },
+        "horizon_cells_per_nat_4_over_Scell": {
+          "short": "452.2593465739954",
+          "flint_85dps": "452.2593465739953571161026666638747728366307916728640453201385990434699582100206109082",
+          "mpmath_85dps": "452.2593465739953571161026666638747728366307916728640453201385990434699582100206109082",
+          "flint_vs_mpmath_rel_err": "8.63817e-106"
+        },
+        "kss_universal_1_over_4pi": {
+          "short": "0.07957747154594767",
+          "flint_85dps": "0.07957747154594766788444188168625718101722982287022822437383367202944839881711326754506",
+          "mpmath_85dps": "0.07957747154594766788444188168625718101722982287022822437383367202944839881711326754506",
+          "flint_vs_mpmath_rel_err": "3.42445e-106"
+        },
+        "penrose_max_efficiency_1_minus_inv_sqrt2": {
+          "short": "0.2928932188134525",
+          "flint_85dps": "0.2928932188134524755991556378951509607151640623115259634116601310046337607689464805748",
+          "mpmath_85dps": "0.2928932188134524755991556378951509607151640623115259634116601310046337607689464805748",
+          "flint_vs_mpmath_rel_err": "1.86081e-106"
+        },
+        "schwarzschild_shadow_ratio_bc_over_Rs": {
+          "short": "2.598076211353316",
+          "flint_85dps": "2.598076211353315940291169512258808550414207880715570942083710469177899525363200055622",
+          "mpmath_85dps": "2.598076211353315940291169512258808550414207880715570942083710469177899525363200055622",
+          "flint_vs_mpmath_rel_err": "3.35645e-106"
+        },
+        "gamma_free_ratio_j1_over_jhalf_area_sq": {
+          "short": "2.715159387161699",
+          "flint_85dps": "2.715159387161698806104855538915546946027176327780076864828717434660047035723009207914",
+          "mpmath_85dps": "2.715159387161698806104855538915546946027176327780076864828717434660047035723009207914",
+          "flint_vs_mpmath_rel_err": "1.60585e-105"
+        },
+        "gamma_free_ratio_rel_shift_above_8_over_3": {
+          "short": "0.01818477018563705",
+          "flint_85dps": "0.01818477018563705228932082709333010476019112291752882431076903799751763839612845296788",
+          "mpmath_85dps": "0.01818477018563705228932082709333010476019112291752882431076903799751763839612845296788",
+          "flint_vs_mpmath_rel_err": "1.42363e-104"
+        }
+      },
+      "kerr_dimensionless_table": {
+        "chi_0_schwarzschild": {
+          "chi": "0/1",
+          "r_plus_over_Mg": {
+            "short": "2.000000000000000",
+            "flint_85dps": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "mpmath_85dps": "2.0",
+            "flint_vs_mpmath_rel_err": "0.0"
+          },
+          "A_K_over_A_Schw": {
+            "short": "1.000000000000000",
+            "flint_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "mpmath_85dps": "1.0",
+            "flint_vs_mpmath_rel_err": "0.0"
+          },
+          "M_irr_over_M": {
+            "short": "1.000000000000000",
+            "flint_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "mpmath_85dps": "1.0",
+            "flint_vs_mpmath_rel_err": "0.0"
+          },
+          "smarr_unit_residual_flint": "0"
+        },
+        "chi_0p5": {
+          "chi": "1/2",
+          "r_plus_over_Mg": {
+            "short": "1.866025403784439",
+            "flint_85dps": "1.866025403784438646763723170752936183471402626905190314027903489725966508454400018541",
+            "mpmath_85dps": "1.866025403784438646763723170752936183471402626905190314027903489725966508454400018541",
+            "flint_vs_mpmath_rel_err": "1.75245e-105"
+          },
+          "A_K_over_A_Schw": {
+            "short": "0.9330127018922193",
+            "flint_85dps": "0.9330127018922193233818615853764680917357013134525951570139517448629832542272000092703",
+            "mpmath_85dps": "0.9330127018922193233818615853764680917357013134525951570139517448629832542272000092703",
+            "flint_vs_mpmath_rel_err": "4.6732e-106"
+          },
+          "M_irr_over_M": {
+            "short": "0.9659258262890683",
+            "flint_85dps": "0.9659258262890682867497431997288973676339048390084045504023430763104232139798555163476",
+            "mpmath_85dps": "0.9659258262890682867497431997288973676339048390084045504023430763104232139798555163476",
+            "flint_vs_mpmath_rel_err": "1.12849e-106"
+          },
+          "smarr_unit_residual_flint": "0e-115"
+        },
+        "chi_0p6_pythagorean": {
+          "chi": "3/5",
+          "r_plus_over_Mg": {
+            "short": "1.800000000000000",
+            "flint_85dps": "1.800000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "mpmath_85dps": "1.8",
+            "flint_vs_mpmath_rel_err": "0.0"
+          },
+          "A_K_over_A_Schw": {
+            "short": "0.9000000000000000",
+            "flint_85dps": "0.9000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "mpmath_85dps": "0.9",
+            "flint_vs_mpmath_rel_err": "0.0"
+          },
+          "M_irr_over_M": {
+            "short": "0.9486832980505138",
+            "flint_85dps": "0.9486832980505137995996680633298155601158665417975650480572514558377783315917714664033",
+            "mpmath_85dps": "0.9486832980505137995996680633298155601158665417975650480572514558377783315917714664033",
+            "flint_vs_mpmath_rel_err": "1.149e-106"
+          },
+          "smarr_unit_residual_flint": "0e-114"
+        },
+        "chi_0p9": {
+          "chi": "9/10",
+          "r_plus_over_Mg": {
+            "short": "1.435889894354067",
+            "flint_85dps": "1.435889894354067355223698198385961565913700392523244493689034413815955732820315808566",
+            "mpmath_85dps": "1.435889894354067355223698198385961565913700392523244493689034413815955732820315808566",
+            "flint_vs_mpmath_rel_err": "2.88472e-105"
+          },
+          "A_K_over_A_Schw": {
+            "short": "0.7179449471770337",
+            "flint_85dps": "0.7179449471770336776118490991929807829568501962616222468445172069079778664101579042828",
+            "mpmath_85dps": "0.7179449471770336776118490991929807829568501962616222468445172069079778664101579042828",
+            "flint_vs_mpmath_rel_err": "1.51827e-106"
+          },
+          "M_irr_over_M": {
+            "short": "0.8473163206129301",
+            "flint_85dps": "0.8473163206129300549977403048683446980458859348862109152960858435386644232562257687276",
+            "mpmath_85dps": "0.8473163206129300549977403048683446980458859348862109152960858435386644232562257687276",
+            "flint_vs_mpmath_rel_err": "5.14584e-106"
+          },
+          "smarr_unit_residual_flint": "0e-114"
+        },
+        "chi_0p998_thorne": {
+          "chi": "998/1000",
+          "r_plus_over_Mg": {
+            "short": "1.063213922517116",
+            "flint_85dps": "1.063213922517116433090408427971398004860486203958346089982640774766956205475300938502",
+            "mpmath_85dps": "1.063213922517116433090408427971398004860486203958346089982640774766956205475300938502",
+            "flint_vs_mpmath_rel_err": "1.23027e-105"
+          },
+          "A_K_over_A_Schw": {
+            "short": "0.5316069612585582",
+            "flint_85dps": "0.5316069612585582165452042139856990024302431019791730449913203873834781027376504692510",
+            "mpmath_85dps": "0.531606961258558216545204213985699002430243101979173044991320387383478102737650469251",
+            "flint_vs_mpmath_rel_err": "6.15137e-106"
+          },
+          "M_irr_over_M": {
+            "short": "0.7291138191383827",
+            "flint_85dps": "0.7291138191383826847520321422864971739459926538362812494888688081336618669376014479639",
+            "mpmath_85dps": "0.7291138191383826847520321422864971739459926538362812494888688081336618669376014479639",
+            "flint_vs_mpmath_rel_err": "5.98007e-106"
+          },
+          "smarr_unit_residual_flint": "0e-114"
+        }
+      },
+      "suq2_area_spectrum_table": {
+        "j_1_2": {
+          "n_eq_2j_plus_1": 2,
+          "classical_4j_jp1": 3,
+          "q_dim_n": {
+            "short": "2.010896866707122",
+            "flint_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+            "mpmath_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+            "flint_vs_mpmath_rel_err": "2.16826e-106"
+          },
+          "suq2_area_sq_eigenvalue": {
+            "short": "3.043706208532522",
+            "flint_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+            "mpmath_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+            "flint_vs_mpmath_rel_err": "1.43251e-105"
+          },
+          "rel_area_sq_shift": {
+            "short": "0.01456873617750733",
+            "flint_85dps": "0.01456873617750732980067311189246276992273798690450203634531693228509676012297930078798",
+            "mpmath_85dps": "0.01456873617750732980067311189246276992273798690450203634531693228509676012297930078798",
+            "flint_vs_mpmath_rel_err": "3.74102e-105"
+          },
+          "area_ratio_Aq_over_Acl": {
+            "short": "1.007258028599180",
+            "flint_85dps": "1.007258028599180404567426269584856637499359196376452434449621322331107406464843223987",
+            "mpmath_85dps": "1.007258028599180404567426269584856637499359196376452434449621322331107406464843223987",
+            "flint_vs_mpmath_rel_err": "4.97804e-105"
+          },
+          "universal_theorem5_bound_holds": true
+        },
+        "j_1": {
+          "n_eq_2j_plus_1": 3,
+          "classical_4j_jp1": 8,
+          "q_dim_n": {
+            "short": "3.043706208532522",
+            "flint_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+            "mpmath_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+            "flint_vs_mpmath_rel_err": "1.43251e-105"
+          },
+          "suq2_area_sq_eigenvalue": {
+            "short": "8.264147483859420",
+            "flint_85dps": "8.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+            "mpmath_85dps": "8.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+            "flint_vs_mpmath_rel_err": "4.22079e-106"
+          },
+          "rel_area_sq_shift": {
+            "short": "0.03301843548242753",
+            "flint_85dps": "0.03301843548242752929530657358391122012508278286708209785364782741188701072864301522229",
+            "mpmath_85dps": "0.03301843548242752929530657358391122012508278286708209785364782741188701072864301522229",
+            "flint_vs_mpmath_rel_err": "4.12663e-105"
+          },
+          "area_ratio_Aq_over_Acl": {
+            "short": "1.016375145053453",
+            "flint_85dps": "1.016375145053452952301607766822236323512497521962151886829708066652211254268773582342",
+            "mpmath_85dps": "1.016375145053452952301607766822236323512497521962151886829708066652211254268773582342",
+            "flint_vs_mpmath_rel_err": "8.57981e-106"
+          },
+          "universal_theorem5_bound_holds": true
+        },
+        "j_3_2": {
+          "n_eq_2j_plus_1": 4,
+          "classical_4j_jp1": 15,
+          "q_dim_n": {
+            "short": "4.109682411207941",
+            "flint_85dps": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+            "mpmath_85dps": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+            "flint_vs_mpmath_rel_err": "1.06095e-105"
+          },
+          "suq2_area_sq_eigenvalue": {
+            "short": "15.88948952099192",
+            "flint_85dps": "15.88948952099191719106387021856384900723203212503640798910357617942590111121359447251",
+            "mpmath_85dps": "15.88948952099191719106387021856384900723203212503640798910357617942590111121359447251",
+            "flint_vs_mpmath_rel_err": "9.87857e-106"
+          },
+          "rel_area_sq_shift": {
+            "short": "0.05929930139946115",
+            "flint_85dps": "0.05929930139946114607092468123758993381546880833576053260690507862839340741423963150078",
+            "mpmath_85dps": "0.05929930139946114607092468123758993381546880833576053260690507862839340741423963150078",
+            "flint_vs_mpmath_rel_err": "2.29775e-106"
+          },
+          "area_ratio_Aq_over_Acl": {
+            "short": "1.029222668521958",
+            "flint_85dps": "1.029222668521958442620739123389829244396388326984766096174970075248086833836391028405",
+            "mpmath_85dps": "1.029222668521958442620739123389829244396388326984766096174970075248086833836391028405",
+            "flint_vs_mpmath_rel_err": "4.23635e-106"
+          },
+          "universal_theorem5_bound_holds": true
+        },
+        "j_2": {
+          "n_eq_2j_plus_1": 5,
+          "classical_4j_jp1": 24,
+          "q_dim_n": {
+            "short": "5.220441275326898",
+            "flint_85dps": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+            "mpmath_85dps": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+            "flint_vs_mpmath_rel_err": "0.0"
+          },
+          "suq2_area_sq_eigenvalue": {
+            "short": "26.25300710913673",
+            "flint_85dps": "26.25300710913673180653987545418197234328080576014914555860079450225140113671178026648",
+            "mpmath_85dps": "26.25300710913673180653987545418197234328080576014914555860079450225140113671178026648",
+            "flint_vs_mpmath_rel_err": "1.59439e-105"
+          },
+          "rel_area_sq_shift": {
+            "short": "0.09387529621403049",
+            "flint_85dps": "0.09387529621403049193916147725758218097003357333954773160836643759380838069632417777017",
+            "mpmath_85dps": "0.09387529621403049193916147725758218097003357333954773160836643759380838069632417777017",
+            "flint_vs_mpmath_rel_err": "3.48347e-105"
+          },
+          "area_ratio_Aq_over_Acl": {
+            "short": "1.045884934499981",
+            "flint_85dps": "1.045884934499981451921928165470458347447954684213685137782553913516112022273950057067",
+            "mpmath_85dps": "1.045884934499981451921928165470458347447954684213685137782553913516112022273950057067",
+            "flint_vs_mpmath_rel_err": "2.9182e-105"
+          },
+          "universal_theorem5_bound_holds": true
+        },
+        "j_5_2": {
+          "n_eq_2j_plus_1": 6,
+          "classical_4j_jp1": 35,
+          "q_dim_n": {
+            "short": "6.388086592175452",
+            "flint_85dps": "6.388086592175452084863255178649922720615903252408229420510319343956020541715918043486",
+            "mpmath_85dps": "6.388086592175452084863255178649922720615903252408229420510319343956020541715918043486",
+            "flint_vs_mpmath_rel_err": "9.55562e-106"
+          },
+          "suq2_area_sq_eigenvalue": {
+            "short": "39.80765030913178",
+            "flint_85dps": "39.80765030913178068573759655449913488378627909636433411376405654503434533386754666916",
+            "mpmath_85dps": "39.80765030913178068573759655449913488378627909636433411376405654503434533386754666916",
+            "flint_vs_mpmath_rel_err": "3.50498e-106"
+          },
+          "rel_area_sq_shift": {
+            "short": "0.1373614374037652",
+            "flint_85dps": "0.1373614374037651624496456158428324252510365456104095461075444727152670095390727619761",
+            "mpmath_85dps": "0.1373614374037651624496456158428324252510365456104095461075444727152670095390727619761",
+            "flint_vs_mpmath_rel_err": "4.16616e-105"
+          },
+          "area_ratio_Aq_over_Acl": {
+            "short": "1.066471489259683",
+            "flint_85dps": "1.066471489259682535864871393861342226416162749370115781166980289329111928753135561588",
+            "mpmath_85dps": "1.066471489259682535864871393861342226416162749370115781166980289329111928753135561588",
+            "flint_vs_mpmath_rel_err": "4.08839e-106"
+          },
+          "universal_theorem5_bound_holds": true
+        },
+        "j_3": {
+          "n_eq_2j_plus_1": 7,
+          "classical_4j_jp1": 48,
+          "q_dim_n": {
+            "short": "7.625342037132497",
+            "flint_85dps": "7.625342037132496956701417629892559246231369862099751206274393560130805025384450350733",
+            "mpmath_85dps": "7.625342037132496956701417629892559246231369862099751206274393560130805025384450350733",
+            "flint_vs_mpmath_rel_err": "4.57438e-106"
+          },
+          "suq2_area_sq_eigenvalue": {
+            "short": "57.14584118325998",
+            "flint_85dps": "57.14584118325997859643733286496041696578518098100296910003182762409764009292550989529",
+            "mpmath_85dps": "57.14584118325997859643733286496041696578518098100296910003182762409764009292550989529",
+            "flint_vs_mpmath_rel_err": "1.83117e-105"
+          },
+          "rel_area_sq_shift": {
+            "short": "0.1905383579845829",
+            "flint_85dps": "0.1905383579845828874257777680200086867871912704375618562506630755020341686026147894851",
+            "mpmath_85dps": "0.1905383579845828874257777680200086867871912704375618562506630755020341686026147894851",
+            "flint_vs_mpmath_rel_err": "8.58125e-105"
+          },
+          "area_ratio_Aq_over_Acl": {
+            "short": "1.091117939539344",
+            "flint_85dps": "1.091117939539343696985485152280150469163999292528742706177152277537987407960878448617",
+            "mpmath_85dps": "1.091117939539343696985485152280150469163999292528742706177152277537987407960878448617",
+            "flint_vs_mpmath_rel_err": "3.19683e-105"
+          },
+          "universal_theorem5_bound_holds": true
+        }
+      },
+      "proton_pin_brackets": {
+        "q0_in_1109978_1109979_e_6": true,
+        "asq_jhalf_in_3043_3044_e_3": true,
+        "asq_j1_in_8264_8265_e_3": true,
+        "gamma_free_ratio_gt_8_over_3": true,
+        "horizon_cells_per_nat_in_452_453": true,
+        "all_six_spins_satisfy_theorem5_bound": true
+      },
+      "all_brackets_hold": true
+    },
+    "honest_scientific_verdict": {
+      "exact_unifications_proved": [
+        "Schwarzschild G_N-free laws & d/dG_N = 0 invariance: 4*pi*R_s*T_H = 1, 2*S_BH*T_H = M, membrane KSS 4*pi*eta_H = s_H, finite-difference First Law 2*M*T_H*Delta_S = delta*(2*M+delta), C_BH = -2*S_BH < 0, and 64*pi^3*R_s^2*P_H = sigma_SB.",
+        "Kerr & Kerr-Newman cleared Smarr laws, Christodoulou-Ruffini 4*M_irr^2*(M_g^2 - M_irr^2) = (M_g*a)^2, cosmic censorship a <= M_g, extremal equivalence kappa = 0 <-> T_K = 0 <-> a = M_g, Penrose extraction bound 1 - 1/sqrt(2), and G_N-free Hawking binary merger Area Theorem.",
+        "All-spin SU_q(2) area spectrum: exact N32 bar-evenness [n]_{q^-1} = [n]_q for all n in N, universal non-asymptotic bound 3*(([n]_q^2 - 1) - (n^2 - 1)) >= n^2*(n^2 - 1)*|Q| > 0 for all j >= 1/2, exact h^2-polynomials for j = 1/2..2, gamma-free/G_N-free ratio shift 3*([3]_q^2 - 1) - 8*([2]_q^2 - 1) = h^2*(10 + 3*h^2) > 0, and cross-sector lock [2]_q^2 - 1 = [3]_q = t_F*w_1 = 3 + |Q|(|Q|+4)."
+      ],
+      "honest_nogos_and_remaining_premises": [
+        "No-Go A (F26 dimensional scale obstruction): d/dG_N = 0 dimensionless invariants cannot fix Newton's constant G_N because A_H(lam*G_N) = lam^2*A_H and T_H(lam*G_N) = lam^-1*T_H are strictly injective in lam != 1.",
+        "No-Go B (Barbero-Immirzi gamma freedom): SU_q(2) representation theory fixes all dimensionless area ratios and N32 bar-evenness but does not fix the continuum Barbero-Immirzi / horizon-microstate normalization gamma > 0.",
+        "No-Go C (q = 1 classical non-collapse): classical BH/KSS identities hold identically at q = 1 with zero quantum-area shift."
+      ],
+      "fake_retirements": 0
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Published astrophysical and heavy-ion fluid benchmarks are strictly isolated here for post-hoc observational context. Zero external values enter any derivation, parameter, model expression, or pass/fail assertion (F26 honest scale boundary).",
+      "citations": [
+        "Event Horizon Telescope Collaboration (EHT), Astrophys. J. Lett. 875, L1 (2019) (M87* shadow diameter 42 +/- 3 microas, M = 6.5 +/- 0.7 x 10^9 M_sun)",
+        "Event Horizon Telescope Collaboration (EHT), Astrophys. J. Lett. 930, L12 (2022) (Sgr A* shadow diameter 51.8 +/- 2.3 microas, M ~ 4.0 x 10^6 M_sun)",
+        "LIGO Scientific & Virgo Collaborations, Phys. Rev. Lett. 116, 061102 (2016) (GW150914: M_1 ~ 36 M_sun, M_2 ~ 29 M_sun, M_f ~ 62 M_sun, E_rad ~ 3 M_sun c^2, a_f/M_f ~ 0.67); Isi et al., Phys. Rev. Lett. 127, 011103 (2021) (Hawking area law test)",
+        "P. Kovtun, D. T. Son, and A. O. Starinets, Phys. Rev. Lett. 94, 111601 (2005) (KSS bound eta/s >= hbar/(4 pi k_B))",
+        "J. E. Bernhard, J. S. Moreland, and S. A. Bass, Nature Phys. 15, 1113 (2019) (RHIC / LHC quark-gluon plasma Bayesian extraction: 4 pi eta/s ~ 1.0 - 2.5)",
+        "CODATA 2022, Rev. Mod. Phys. 97, 025002 (G_N = 6.67430(15) x 10^-11 m^3 kg^-1 s^-2; F26 external scale input NOT used in this probe)"
+      ],
+      "observational_benchmarks": {
+        "EHT_M87_star": {
+          "angular_shadow_uas": "42 +/- 3",
+          "mass_Msun": "6.5e9",
+          "dimensionless_shadow_ratio_GR": "sqrt(27)/2 = 2.598076 (G_N-free)"
+        },
+        "EHT_SgrA_star": {
+          "angular_shadow_uas": "51.8 +/- 2.3",
+          "mass_Msun": "4.0e6"
+        },
+        "LIGO_Virgo_GW150914": {
+          "M1_Msun": "36",
+          "M2_Msun": "29",
+          "Mf_Msun": "62",
+          "chi_f": "0.67",
+          "hawking_area_inequality_check_prose": "M_f^2 = 3844 > M_1^2 + M_2^2 = 2137 (strictly satisfies Theorem 4 G_N-free area theorem)"
+        },
+        "RHIC_LHC_QGP_KSS_ratio": {
+          "four_pi_eta_over_s_range": "1.0 to 2.5",
+          "horizon_membrane_KSS_value": "1.0 (exact Theorem 8 saturation)"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Wave-4 Electroweak Precision Observables (EWPO) & M_W / Delta r / Gamma_Z Bridge.
 
-Measured inputs (tier-1 remedy #9, owner ruling 2026-12-25): the measured PDG M_Z = 91.1876 GeV
-(Born lambda, M_W^Plancherel = M_Z / (...), Gamma_Z ~ M_Z^3) and the measured PDG m_tau
-(Delta alpha_lep) enter the published numbers (row F22, External input). F22 is not retired.
+Inputs (DRAFT 2026-12-26, owner message 12:45Z "Derive those values that were taken from observation"):
+M_Z is the paper's two-stage on-shell value (weinberg-two-stage witness, conditional on
+conj:wz-carrier-fibre-surface-mass), m_mu and m_tau the QOU proton-pin and Koide values; the PDG
+M_Z and m_tau are comparison-only. Still measured here: the hand-typed running m_b(M_Z), m_b(m_H),
+m_c(m_H) (2.80, 2.78, 0.62 GeV).
 
 Certifies at 100-dps internal python-flint `arb` ball arithmetic (85-dps witness output,
 zero float64, zero `import math`, zero fitted parameters, `selected = "none"`) plus exact
@@ -244,6 +246,20 @@ def main() -> None:
     m_t_str = w_top["data"]["comparison_checks_not_gating"]["checks"][0]["computed"]
     m_t_qou = arb(m_t_str)
 
+    # Z-pole anchor and lepton masses: the paper's own values (owner, 2026-12-26 12:45Z, "Derive those
+    # values that were taken from observation"). M_Z is the two-stage on-shell Z mass (weinberg-two-stage-
+    # chiral-threshold witness: Form B alpha, custodial N_v, Plancherel ratio, one-step Sirlin; conditional on
+    # conj:wz-carrier-fibre-surface-mass); m_mu = m_e Vol(4_1)/hbar_q^2 at the proton pin and m_tau from the QOU Koide/radiative
+    # tau ratio (muon-lepton-radiative witness). m_e is CAL-1. The PDG M_Z and m_tau stay comparison-only.
+    w_two = json.loads((REPO_ROOT / "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json").read_text())
+    w_lep = json.loads((REPO_ROOT / "computations/standard_model/muon-lepton-radiative-bridge.witness.json").read_text())
+    M_Z = arb(w_two["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"])
+    M_Z_pdg = arb("91.1876")
+    M_Z_unc = arb("0.0021")
+    m_e_gev = arb("0.00051099895069")
+    m_mu_gev = m_e_gev * arb(w_lep["data"]["three_pin_obstruction_triangle"]["baseline_proton_pin"]["m_mu_over_m_e_85dps"])
+    m_tau_gev = m_e_gev * arb(w_lep["data"]["koide_tau_radiative_bridge"]["m_tau_over_m_e_R2a_qou_mu_85dps"])
+
     # Upward Lambert-W QCD strong coupling alpha_s(M_Z) (and Type-B 2L CKS comparison arm)
     as_arms = w_as["data"]["side_by_side_ir_anchor_arms"]
     alpha_s_cks = arb(w_as["data"]["comparison_with_pdg_reported_not_asserted"]["computed"])
@@ -258,18 +274,12 @@ def main() -> None:
     alpha_s_MZ = arb(alpha_s_upward_str) if alpha_s_upward_str else arb("0.11795")
     # 1-loop QCD running alpha_s(M_Z) -> alpha_s(m_t) (N_f = 5, b_0 = 23/(12 pi))
     b0_nf5 = arb(23) / (arb(12) * pi)
-    alpha_s_mt = alpha_s_MZ / (arb(1) + b0_nf5 * alpha_s_MZ * ((m_t_qou / arb("91.1876")) ** 2).log())
-    alpha_s_mH = alpha_s_MZ / (arb(1) + b0_nf5 * alpha_s_MZ * ((m_H_qou / arb("91.1876")) ** 2).log())
+    alpha_s_mt = alpha_s_MZ / (arb(1) + b0_nf5 * alpha_s_MZ * ((m_t_qou / M_Z) ** 2).log())
+    alpha_s_mH = alpha_s_MZ / (arb(1) + b0_nf5 * alpha_s_MZ * ((m_H_qou / M_Z) ** 2).log())
 
     # QOU MSbar sin^2 theta_W(M_Z) from DGG witness
     s2_msbar_qou = arb(w_dgg["data"]["result"]["s2hat_Z_MSbar_decoupled"])
 
-    # Standard EWPO Z-pole anchor & lepton masses (PDG 2024 / CODATA 2022 comparison boundary)
-    M_Z = arb("91.1876")
-    M_Z_unc = arb("0.0021")
-    m_e_gev = arb("0.00051099895069")
-    m_mu_gev = arb("0.1056583755")
-    m_tau_gev = arb("1.77693")
     w_f22 = json.loads(
         (REPO_ROOT / "computations/standard_model/qou-hadronic-dispersion-and-analytical-sirlin-mw.witness.json").read_text()
     )["data"]
@@ -451,7 +461,7 @@ def main() -> None:
     wb.add_parameter("out_dps", OUT_DPS)
     wb.add_parameter("fitted_parameters", 0)
     wb.add_parameter("selected", "none")
-    wb.add_parameter("measured_inputs", "PDG M_Z = 91.1876 GeV, PDG m_tau (row F22, External input)")
+    wb.add_parameter("measured_inputs", "running m_b(M_Z), m_b(m_H), m_c(m_H) (hand-typed); M_Z, m_mu, m_tau are QOU values (draft 2026-12-26)")
 
     # 18 Certified Algebraic & Fixed-Point Assertions (zero experimental target assertions!)
     wb.add_assertion(
