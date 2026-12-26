@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
-updated_at: 2026-12-26T02:09:38Z
+updated_at: 2026-12-26T02:19:01Z
 parent: qou-ncxf
 ---
 
@@ -126,3 +126,4 @@ Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/r
 - 2026-12-26 (proof-sketches thread): pass 22 claimed, offset 470.
 - 2026-12-26 pass 22 done (proof-sketches thread): 20 blocks via --unaudited (population 1,099; offset 470 had only 4 fresh), cumulative 445/1099. Lean G20. Verified: P01 exceptional-algebras uses 6,30 invertible without hypothesis; P08 Čech "contractible" must be augmented; P15 figure-eight δ/2 vs ±δ∏ζ^f; P16 Borromean 8G consistent. PR #19597. Next: pass 23 with --unaudited.
 - 2026-12-26 (proof-sketches thread): pass 23 claimed (--unaudited, after pass 22).
+- 2026-12-26 pass 23 done (proof-sketches thread): 20 blocks via --unaudited, cumulative 465/1099. Lean G19 W1. Verified: P09 tableau-birthday-grading constant at n-1; leg-A P08 false positive (include ht). PR #19599. Next: pass 24 with --unaudited (run from a tree with passes 22-23 docs).
