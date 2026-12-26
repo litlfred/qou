@@ -4,7 +4,7 @@ import QOU.Core.AngledGluing
 # Leading–trailing deformations are tangent
 
 The leading–trailing deformation along a closed normal curve keeps the angle sums of an angled
-gluing ([futer-gueritaud-angled], Lemma 4.2 and Proposition 4.3).
+gluing ([futer-gueritaud-angled], Example 4.2 and Lemma 4.5).
 
 Let `y` be a function on the flags that does not change along the edge cycles. It gives every edge
 `{a, b}` of a tetrahedron the number `e` that is the sum over its two flags. For a vertex `v` of a

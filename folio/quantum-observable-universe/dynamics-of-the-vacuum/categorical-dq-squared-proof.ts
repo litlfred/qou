@@ -9,7 +9,7 @@ export default proof({
         "Lean sibling: archimedean specialisation over $\\mathbb{R}$ " +
         "(AGENTS.md §7c). The vanishing argument itself is not archimedean " +
         "and no longer pretends to be: it is now `dq_sq_eq_zero_of_scalar_one` " +
-        "in `QOU/CategoricalDqSquared.lean`, stated over an arbitrary ring " +
+        "in `QOU/Core/CategoricalDqSquared.lean`, stated over an arbitrary ring " +
         "`R` and an `R`-linear preadditive category. In the notation of the " +
         "proof body ($a = q^{-1}$, $b = 1 - q^{-1}$, $d_q = a\\,d + b\\,\\pi_V d$) " +
         "the classical-limit step uses nothing beyond $1 - 1 = 0$, so `Ring` " +
@@ -41,7 +41,7 @@ export default proof({
         "same structure-level obstruction described above, and it was left " +
         "visible deliberately: writing the scalar implicitly would have " +
         "cleared the marker without removing the inverse.",
-      see: "folio/quantum-observable-universe/lean/QOU/CategoricalDqSquared.lean",
+      see: "folio/quantum-observable-universe/lean/QOU/Core/CategoricalDqSquared.lean",
     },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): \"Expressing that component through the Lie derivative along $\\xi$, and combining the two surviving terms into a single curvature term, are the subjects of the [horizontal-form conjecture](#conj:categorical-dq-squared-horizontal) and the [curvature conjecture](#conj:categorical-dq-squared-curvature).\" (forward links; both conjectures, next in reading order, link back to prop:categorical-dq-squared.)" },
   ],
