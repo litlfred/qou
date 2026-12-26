@@ -9,7 +9,7 @@ tags:
     - statement-to-correct
     - stabilization
 created_at: 2026-12-23T17:29:33Z
-updated_at: 2026-12-26T22:37:46Z
+updated_at: 2026-12-26T23:54:11Z
 parent: qou-5vkl
 ---
 
@@ -65,3 +65,5 @@ Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 Claimed by thread "Clear stalled milestone items, part 1": `ChernSimonsPart`, released today by "Clear stalled milestone items, part 2". Order: the integral of a special singular frame field does not depend on the fundamental domain; it does not depend on the frame field modulo pi^2 (Meyerhoff); then the deformation (Yoshida) and the rationality (Dupont). Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 
 2026-12-26: branch claude/chern-simons-part-2026-12-26, issue #20118. Proved: exists_integral_density (degree theorem, integer times 2 pi^2), exists_integral_sub_eq and FrameField.exists_sub_eq_of_link_empty (two frame fields without singular curves give the same complex volume modulo 2 pi^2 i), exists_compact_cusps. Corrected: IsComplexVolume had the torsion term under the integral sign (missing parenthesis). Next: singular curves. Idea, not yet proved: choose the regular value outside the limit set of u = s'^-1 s along both links, so that the counting step applies as it is, then take the limit of the boundary terms at the links. After that analyticity (Yoshida) and rationality (Dupont).
+
+2026-12-26: branch claude/chern-simons-part-2026-12-26. IsChernSimons.exists_sub_eq proved: the Chern-Simons invariant is defined modulo pi^2 for special singular frame fields with arbitrary links (divergence theorem with poles, residues, general position of the curves, charts from FrameField.singular). Still open in ChernSimonsPart: existence of values along the deformation with analytic dependence (Yoshida) and rationality (Dupont).
