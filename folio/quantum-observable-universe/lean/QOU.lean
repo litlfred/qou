@@ -7428,6 +7428,7 @@ import QOU.Transcendental.HyperbolicVolume.Moebius.TSmulH
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContinuousSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.DensityComp
+import QOU.Transcendental.HyperbolicVolume.Neumann.DensityDlog
 import QOU.Transcendental.HyperbolicVolume.Neumann.DensityMulInv
 import QOU.Transcendental.HyperbolicVolume.Neumann.DensitySmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.Discrete

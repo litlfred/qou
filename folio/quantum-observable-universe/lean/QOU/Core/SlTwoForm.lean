@@ -103,6 +103,27 @@ theorem left_mul_inv {a b c d x y z w a' b' c' d' x' y' z' w' : R} (h : a * d - 
   · linear_combination (-(2 * b' * a' * (p - p')) + a' ^ 2 * (q - q') - b' ^ 2 * (r - r')) * h
   · linear_combination (2 * d' * c' * (p - p') - c' ^ 2 * (q - q') + d' ^ 2 * (r - r')) * h
 
+/-- **The 3-form in terms of the entries `a`, `b`, `d` of `g`**: `b · h ∧ e ∧ f = dd ∧ da ∧ db`. The derivatives of the entries `a, b, c, d`
+in the direction `k` are `x k`, `y k`, `z k`, `w k`. -/
+theorem tri_left {a b c d : R} (x y z w : Fin 3 → R) (h : a * d - b * c = 1) (t : ∀ k, a * w k + d * x k - b * z k - c * y k = 0) :
+    tri (left a b c d (x 0) (y 0) (z 0) (w 0)) (left a b c d (x 1) (y 1) (z 1) (w 1)) (left a b c d (x 2) (y 2) (z 2) (w 2)) * b =
+      w 0 * (x 1 * y 2 - x 2 * y 1) + w 1 * (x 2 * y 0 - x 0 * y 2) + w 2 * (x 0 * y 1 - x 1 * y 0) := by
+  have e := fun k => eq_mul_left h (t k)
+  simp only [left, tri, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  rw [(e 0).2.2.2, (e 1).2.2.2, (e 2).2.2.2]
+  have ex := fun k => (e k).1
+  have ey := fun k => (e k).2.1
+  generalize hp : (fun k => d * x k - b * z k) = p at *
+  generalize hq : (fun k => d * y k - b * w k) = q at *
+  generalize hr : (fun k => a * z k - c * x k) = r at *
+  have hp := congrFun hp
+  have hq := congrFun hq
+  have hr := congrFun hr
+  simp only at hp hq hr
+  simp only [hp, hq, hr] at ex ey ⊢
+  rw [ex 0, ex 1, ex 2, ey 0, ey 1, ey 2]
+  ring
+
 /-- **The 3-form is invariant under conjugation.** -/
 theorem tri_conj {a b c d : R} (h : a * d - b * c = 1) (x y z : Fin 3 → R) :
     tri (conj a b c d x) (conj a b c d y) (conj a b c d z) = tri x y z := by
