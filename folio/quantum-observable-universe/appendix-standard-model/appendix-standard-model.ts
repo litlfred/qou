@@ -145,6 +145,13 @@ export default chapter({
         "weinberg-rg-and-strange-meson-channel",
         "weinberg-rg-and-strange-meson-channel-proof",
         "weinberg-rg-and-strange-meson-channel-comparison",
+        "parabolic-pair-family",
+        "parabolic-pair-family-proof",
+        "torus-genus-index-reading",
+        "meson-quotient-genus-reading",
+        "meson-quotient-genus-reading-proof",
+        "meson-swap-scale-uniformity",
+        "meson-swap-scale-uniformity-proof",
       ],
     }),
     section({

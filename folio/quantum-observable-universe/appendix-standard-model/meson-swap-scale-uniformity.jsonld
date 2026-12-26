@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-meson-swap-scale-uniformity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:meson-swap-scale-uniformity",
+  "kind": "proposition",
+  "title": "The meson pair exchange is an odd swap, and the torus scale is 1/p only when [2]_q = 2",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-meson-quotient-genus-reading"
+  ],
+  "tags": [
+    "standard-model",
+    "meson",
+    "brings-surface",
+    "reading",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonSwapAndScaleUniformity.uniform_scale_eq_inv_p_iff",
+  "text": "meson-swap-scale-uniformity.md",
+  "provenance": "authored"
+}
