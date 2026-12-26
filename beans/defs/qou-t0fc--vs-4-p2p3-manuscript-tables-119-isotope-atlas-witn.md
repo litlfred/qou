@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-19T07:06:02Z
-updated_at: 2026-12-24T00:50:23Z
+updated_at: 2026-12-26T01:20:00Z
 parent: qou-v6so
 ---
 
@@ -46,3 +46,6 @@ The blocker named last (#8526, the coordinator work plan) is closed (2026-11-27)
 
 ## 2026-12-24 re-measured on main 6dec31ca1a8 (thread "Clear stalled milestone items, part 1")
 The stale printed numbers named in this item are gone: sm-params-gauge-couplings.md (now in appendix-standard-model) no longer quotes the 2018 value of 1/alpha; em-coupling-bring-zero-mode.md and neutron-proton-splitting.md no longer print 137.035999313 or 0.78365; recursive-atom-knot-atlas-registry.md is not on main; the audit script is not on main. 137.035999313 is printed only in the comparison table, labelled as the truncation. What is left is wiring: 5 of 423 table-data files read stored results. Not ready for an owner card: nobody has a list of cells whose printed number would change. Next step: compare each table that names a stored result with that result; wire the ones where the printed digits agree, and put only the ones that differ on a card, old number beside new.
+
+## 2026-12-26 slice (thread "Compute fourth-order 1/Z for lithium-like atoms", claimed 12-19 on the coordinator's word)
+Atlas registry calibration rows (lines 113/120/127) printed CODATA-2018 m_e/m_p/m_n labelled "CODATA exact"; they now read the codata-2022 library (PR 19573, corpus-derived). AUTO regions untouched. Remaining: the table-data wiring, per the 12-24 next step (compare each table with its stored result, wire where digits agree, card only the differences). Not started here; claim released.
