@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 24710,
-  "literal": 1795
+  "type": 24575,
+  "literal": 1789
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -1889,10 +1889,6 @@
   },
   "lean/QOU/EightfoldWay/FureyIdealTowerTest.lean": {
    "type": 18
-  },
-  "lean/QOU/EightfoldWay/HyperchargeUniqueness.lean": {
-   "type": 135,
-   "literal": 6
   },
   "lean/QOU/EightfoldWay/MesonOctetTracelessSplit.lean": {
    "type": 25
