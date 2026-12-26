@@ -53,6 +53,10 @@ open CategoryTheory CategoryTheory.Idempotents MonoidalCategory RTL RTL.Assoc
 open QOU.HeckeTemperleyLieb.TLRect QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open Coproduct
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 /-! ## Words on `a + b` letters -/
 
 section Words
@@ -588,17 +592,17 @@ which is the identity of the summand. The coherence conditions reduce, after abs
 idempotents (`map_p_p`), to the naturality of the associator and unitors of `TPComod`. -/
 noncomputable def karoubiRhoCore : (karoubiMap (rhoC hq hδ hp)).CoreMonoidal where
   εIso :=
-    { hom := ⟨𝟙 _, by simp⟩
-      inv := ⟨𝟙 _, by simp⟩
-      hom_inv_id := by apply Karoubi.hom_ext; simp
-      inv_hom_id := by apply Karoubi.hom_ext; simp }
+    { hom := ⟨𝟙 _, by simp <;> rfl⟩
+      inv := ⟨𝟙 _, by simp <;> rfl⟩
+      hom_inv_id := by apply Karoubi.hom_ext; simp <;> rfl
+      inv_hom_id := by apply Karoubi.hom_ext; simp <;> rfl }
   μIso P Q :=
-    { hom := ⟨(rhoC hq hδ hp).map (P.p ⊗ₘ Q.p), by simp⟩
-      inv := ⟨(rhoC hq hδ hp).map (P.p ⊗ₘ Q.p), by simp⟩
-      hom_inv_id := by apply Karoubi.hom_ext; simp
-      inv_hom_id := by apply Karoubi.hom_ext; simp }
-  μIso_hom_natural_left f X' := by apply Karoubi.hom_ext; simp
-  μIso_hom_natural_right X' f := by apply Karoubi.hom_ext; simp
+    { hom := ⟨(rhoC hq hδ hp).map (P.p ⊗ₘ Q.p), by simp <;> rfl⟩
+      inv := ⟨(rhoC hq hδ hp).map (P.p ⊗ₘ Q.p), by simp <;> rfl⟩
+      hom_inv_id := by apply Karoubi.hom_ext; simp <;> rfl
+      inv_hom_id := by apply Karoubi.hom_ext; simp <;> rfl }
+  μIso_hom_natural_left f X' := by apply Karoubi.hom_ext; simp <;> rfl
+  μIso_hom_natural_right X' f := by apply Karoubi.hom_ext; simp <;> rfl
   associativity P Q R := by
     apply Karoubi.hom_ext
     simp only [Karoubi.comp_f, karoubiMap_map_f, whiskerRight_f, whiskerLeft_f, associator_hom_f,
@@ -607,6 +611,7 @@ noncomputable def karoubiRhoCore : (karoubiMap (rhoC hq hδ hp)).CoreMonoidal wh
     simp only [Category.assoc, tensorHom_comp_tensorHom_assoc, tensorHom_comp_tensorHom, map_p_p]
     rw [associator_naturality_assoc]
     simp only [tensorHom_comp_tensorHom, map_p_p]
+    rfl
   left_unitality P := by
     apply Karoubi.hom_ext
     simp only [Karoubi.comp_f, karoubiMap_map_f, whiskerRight_f, leftUnitor_hom_f,

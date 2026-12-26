@@ -43,6 +43,14 @@ open Module
 variable {k : Type} [Field k] [CharZero k]
 
 omit [CharZero k] in
+/-- `RegularHom.finrank_homG_regular` for a representation on a submodule, stated over an abstract
+submodule so that elaboration does not unfold the carrier of a concrete one. -/
+private theorem finrank_homG_regular_submodule {G M : Type*} [Group G] [AddCommGroup M]
+    [Module k M] {S : Submodule k M} (ρ : Representation k G S) :
+    finrank k (homG (W := S) (regular k G) ρ) = finrank k S :=
+  finrank_homG_regular ρ
+
+omit [CharZero k] in
 /-- **The multiplicity of `S^μ` in the regular representation is `dim_k S^μ`.**
 
 Immediate from `RegularHom.finrank_homG_regular` once the Specht module is viewed as a
@@ -54,21 +62,21 @@ division ring this dimension would count multiplicity in units of `dim 𝔇`, no
 
 `-- Ref: [sagan2001] §1.10`. -/
 theorem finrank_homG_regular_specht {n : ℕ} {μ : YoungDiagram} (h : Specht.nOf μ = n) :
-    finrank k (homG (regular k (Perm (Fin n))) (spechtRepAt (k := k) h))
+    finrank k (homG (W := SpechtSubmodule (k := k) μ) (regular k (Perm (Fin n))) (spechtRepAt (k := k) h))
       = finrank k (SpechtSubmodule (k := k) μ) :=
-  finrank_homG_regular (spechtRepAt (k := k) h)
+  finrank_homG_regular_submodule (spechtRepAt (k := k) h)
 
 omit [CharZero k] in
 /-- The same statement indexed by `PartitionIndex n`, the form the block count consumes. -/
 theorem finrank_homG_regular_partitionIndex {n : ℕ} (i : PartitionIndex n) :
-    finrank k (homG (regular k (Perm (Fin n))) (spechtRepAt (k := k) i.property))
+    finrank k (homG (W := SpechtSubmodule (k := k) i.diagram) (regular k (Perm (Fin n))) (spechtRepAt (k := k) i.property))
       = finrank k (SpechtSubmodule (k := k) i.diagram) :=
   finrank_homG_regular_specht (k := k) i.property
 
 omit [CharZero k] in
 /-- Zero-subtracted difference between the regular representation multiplicity of `S^{i.diagram}` and `dim_k S^{i.diagram}` vanishes. -/
 theorem finrank_homG_regular_partitionIndex_sub_eq_zero {n : ℕ} (i : PartitionIndex n) :
-    finrank k (homG (regular k (Perm (Fin n))) (spechtRepAt (k := k) i.property))
+    finrank k (homG (W := SpechtSubmodule (k := k) i.diagram) (regular k (Perm (Fin n))) (spechtRepAt (k := k) i.property))
       - finrank k (SpechtSubmodule (k := k) i.diagram) = 0 := by
   rw [finrank_homG_regular_partitionIndex (k := k) i]
   exact Nat.sub_self _
