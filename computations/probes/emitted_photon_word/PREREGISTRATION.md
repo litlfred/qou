@@ -18,7 +18,7 @@ read, except the pinned `q₀` in the sign test S4, which is reported apart.
   block of the process on strands 4–6. So seven strands are enough, and no other choice enters.
   That the duals do not cross is a choice.
 * The process word is `W = X · β`, `β = (σ₀σ₁⁻¹)³` on strands 0–2, applied first.
-* `X` is a product of vertices `Vᵢ = σᵢσᵢ₊₁⁻¹`, `0 ≤ i ≤ 5`. Main list: at most 4 vertices (8
+* `X` is a product of vertices `Vᵢ = σᵢσᵢ₊₁⁻¹`, `0 ≤ i ≤ 4`. (Corrected from `5` after a crash and before any count: `V₅` needs an eighth strand.) Main list: at most 4 vertices (8
   crossings, the bound of the earlier search). Extended list: at most 6 vertices. Variant, not
   ruled: mirrors `σᵢ⁻¹σᵢ₊₁` as well, at most 4 vertices.
 
@@ -66,3 +66,15 @@ strands 4–6 must give `b = B`.
 * P1 fails for every connected word (85 %): a crossing with a charged strand moves isospin.
 * P2 holds for some connected word (25 %).
 * P3 holds for some connected word (45 %).
+
+## Amendment, after the main list had been run once
+
+S2 is too weak as written. `V₂V₃ = σ₂σ₃⁻¹·σ₃σ₄⁻¹ = σ₂σ₄⁻¹`: the two crossings `σ₃` cancel, the photon strands
+do not meet the others, and P1 holds for a trivial reason. S2 asked for the letter; its stated purpose was
+that the photon strands take part. It is replaced by
+
+* **S2′, linked.** Given S3, delete the strands 4–6 from `X`, or the strands 0–3. `X` is *split* when
+  its operator equals the product of the two words that remain. S2′ asks that `X` is not split.
+
+S2′ needs S3, so the count without S3 is reported with S2 only, and no conclusion is drawn from it.
+Words are listed by S3 first, which makes lists up to 8 vertices possible; the tests P1–P3 are unchanged.

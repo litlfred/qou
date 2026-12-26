@@ -1,0 +1,53 @@
+{
+ "V3 V2 V3 V2": {
+  "nonzero entries": 6,
+  "B invariant": false,
+  "one photon for all entries": true,
+  "coefficient of s1 s0": "0",
+  "phi0, phi1, phi01": [
+   "-(q**2 + 1)/q**3",
+   "0",
+   "0"
+  ],
+  "characters at q0": {
+   "(7,0)": "1.0",
+   "(6,1)": "6.1728311124386286402",
+   "(5,2)": "14.506826803760850333",
+   "(4,3)": "14.492186952658699261"
+  }
+ },
+ "V1 V3 V4 V2 V2": {
+  "nonzero entries": 9,
+  "B invariant": false,
+  "one photon for all entries": true,
+  "coefficient of s1 s0": "0",
+  "phi0, phi1, phi01": [
+   "0",
+   "-q/((q - 1)*(q + 1))",
+   "0"
+  ],
+  "characters at q0": {
+   "(7,0)": "1.0",
+   "(6,1)": "2.0808140601637363321",
+   "(5,2)": "1.9870808108465368662",
+   "(4,3)": "1.9592679638401724336"
+  }
+ },
+ "V3 V2 V2 V4 V2": {
+  "nonzero entries": 6,
+  "B invariant": false,
+  "one photon for all entries": true,
+  "coefficient of s1 s0": "0",
+  "phi0, phi1, phi01": [
+   "0",
+   "-q/((q - 1)*(q + 1))",
+   "(q**2 + 1)/(q**2*(q - 1)*(q + 1))"
+  ],
+  "characters at q0": {
+   "(7,0)": "1.0",
+   "(6,1)": "2.9216032599500829621",
+   "(5,2)": "1.8655305206176808098",
+   "(4,3)": "-1.0310263171414873393"
+  }
+ }
+}

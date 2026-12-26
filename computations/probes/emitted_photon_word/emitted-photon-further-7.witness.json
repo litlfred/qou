@@ -1,0 +1,6419 @@
+{
+ "prime": 2147483629,
+ "q": [
+  2096705776,
+  343756821
+ ],
+ "conjugators": 53,
+ "lengths": [
+  7
+ ],
+ "controls": {
+  "b photon by hand passes P1": true,
+  "c separate word is invariant": true,
+  "e 1 + xV is recognised": true,
+  "d σ₃² is not invariant": true,
+  "a decay words in V0, V1": 23
+ },
+ "stats": {
+  "S3": 3414,
+  "S3 S1": 1946,
+  "S3 S1 split": 828,
+  "S3 S1 linked": 1118,
+  "linked: one element": 1024,
+  "linked: product (1 + a s0)(1 + b s1)": 395,
+  "linked: P3": 420,
+  "linked: P3 (class)": 655,
+  "linked: P2 (class)": 623,
+  "linked: P2": 395,
+  "linked: neutral part zero": 62
+ },
+ "hits": [
+  {
+   "X": "V0 V0 V0 V3 V2 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V0 V1 V3 V3 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V0 V1 V3 V4 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V0 V2 V2 V0 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V0 V2 V2 V1 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V0 V2 V3 V2 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V0 V3 V0 V2 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V0 V3 V2 V2 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V0 V3 V2 V3 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V0 V3 V2 V3 V2 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V0 V4 V3 V2 V3 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V1 V0 V1 V3 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V0 V1 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V1 V0 V3 V3 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V0 V3 V4 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V1 V1 V1 V3 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V1 V1 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V1 V1 V3 V3 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V1 V3 V4 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V1 V2 V2 V2 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V2 V2 V3 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V2 V3 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V3 V0 V3 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V3 V0 V4 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V1 V3 V3 V0 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V3 V3 V2 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V3 V3 V2 V2 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V3 V3 V3 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V3 V3 V3 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V3 V4 V0 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V1 V3 V4 V2 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V1 V3 V4 V3 V0 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V1 V3 V4 V3 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V1 V4 V3 V3 V2 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V2 V0 V1 V2 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V0 V1 V3 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V1 V2 V2 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V1 V3 V4 V2 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V2 V0 V1 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V2 V0 V1 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V2 V0 V1 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V2 V1 V1 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V2 V1 V1 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V2 V1 V1 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V2 V2 V1 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V2 V2 V3 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V2 V3 V3 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V3 V2 V0 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V3 V2 V1 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V3 V2 V1 V2 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V3 V3 V3 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V2 V3 V4 V2 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V0 V0 V2 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V0 V2 V2 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V0 V2 V3 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V0 V2 V3 V2 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V1 V0 V1 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V1 V0 V1 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V3 V1 V0 V4 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V3 V1 V1 V1 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V1 V1 V1 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V3 V1 V1 V4 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V3 V1 V2 V2 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V1 V4 V0 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V3 V1 V4 V1 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V3 V2 V0 V1 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V2 V2 V2 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V2 V2 V2 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V3 V2 V2 V4 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V2 V3 V1 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V2 V3 V2 V0 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V2 V3 V2 V0 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V2 V3 V2 V4 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V3 V1 V0 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V3 V1 V1 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V3 V2 V2 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V3 V2 V2 V1 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V0 V3 V3 V2 V2 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V3 V2 V3 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V3 V3 V1 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V3 V3 V1 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V3 V3 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V4 V1 V0 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V3 V4 V1 V1 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V3 V4 V2 V2 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V4 V2 V2 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V0 V3 V4 V3 V1 V0 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V3 V4 V3 V1 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V3 V4 V3 V2 V2 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V4 V0 V3 V2 V3 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V4 V1 V3 V3 V2 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V4 V2 V2 V0 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V4 V2 V2 V1 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V4 V2 V3 V2 V1 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V4 V3 V0 V2 V3 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V0 V4 V3 V2 V3 V2 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V0 V1 V0 V3 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V1 V0 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V0 V1 V3 V0 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V1 V3 V0 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V0 V1 V3 V2 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V1 V3 V3 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V1 V3 V3 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V1 V3 V3 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V1 V3 V4 V0 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V0 V1 V3 V4 V3 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V0 V1 V3 V4 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V1 V4 V3 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V0 V1 V4 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V0 V3 V1 V3 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V3 V2 V3 V2 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V1 V0 V3 V3 V2 V2 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V1 V0 V3 V3 V3 V1 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V3 V3 V3 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V3 V3 V3 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V3 V4 V2 V2 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V3 V4 V3 V1 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V0 V3 V4 V3 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V3 V4 V3 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V0 V4 V1 V3 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V0 V4 V1 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V0 V4 V3 V3 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V0 V4 V3 V4 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V1 V1 V0 V3 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V1 V0 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V1 V1 V3 V0 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V1 V3 V0 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V1 V1 V3 V2 V3 V2",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V1 V1 V1 V3 V3 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V1 V3 V3 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V1 V3 V3 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V1 V3 V4 V0 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V1 V1 V3 V4 V3 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V1 V1 V3 V4 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V1 V4 V3 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V1 V1 V4 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V1 V2 V1 V2 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V2 V1 V3 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V3 V1 V3 V3 V2",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V1 V1 V3 V2 V3 V2 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V3 V3 V2 V2 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V3 V3 V3 V1 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V3 V3 V3 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V3 V3 V3 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V3 V4 V2 V2 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V3 V4 V3 V1 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V1 V3 V4 V3 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V3 V4 V3 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V1 V4 V1 V3 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V1 V4 V1 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V1 V4 V3 V3 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V1 V4 V3 V4 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V2 V0 V2 V2 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V0 V2 V3 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V0 V3 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V1 V3 V3 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V2 V1 V1 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V2 V1 V2 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V2 V2 V2 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V2 V2 V2 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V2 V2 V2 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V2 V2 V4 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V2 V2 V3 V2 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V2 V3 V4 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V3 V0 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V3 V2 V1 V2 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V3 V2 V2 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V3 V2 V2 V2 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V3 V3 V2 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V2 V3 V4 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V0 V1 V3 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V0 V2 V3 V2 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V1 V3 V0 V3 V2 V2 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V1 V3 V0 V3 V3 V1 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V0 V3 V3 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V0 V3 V3 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V0 V4 V2 V2 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V0 V4 V3 V1 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V3 V0 V4 V3 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V0 V4 V3 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V1 V2 V3 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V1 V2 V4 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V3 V1 V3 V3 V2 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V2 V2 V3 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V2 V3 V2 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V2 V3 V2 V1 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V1 V3 V2 V3 V2 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V0 V2 V2 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V0 V3 V1 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V0 V3 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V0 V3 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V1 V2 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V1 V2 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V2 V0 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V2 V1 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V2 V2 V0 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V2 V2 V0 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V2 V2 V4 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V3 V0 V1 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V3 V0 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V3 V0 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V3 V1 V1 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V3 V1 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V3 V1 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V3 V2 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V3 V4 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V3 V3 V4 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V0 V2 V2 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V0 V3 V1 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V0 V3 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V0 V3 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V2 V0 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V2 V1 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V2 V2 V0 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V3 V0 V1 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V3 V0 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V3 V0 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V3 V1 V1 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V3 V1 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V3 V1 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V3 V2 V1 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V3 V4 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V3 V4 V3 V4 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V1 V4 V0 V1 V3 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V0 V1 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V0 V3 V3 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V0 V3 V4 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V1 V1 V3 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V1 V1 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V1 V3 V3 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V1 V3 V4 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V2 V2 V2 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V2 V3 V2 V2 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V3 V0 V3 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V3 V0 V4 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V3 V3 V0 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V3 V3 V1 V2 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V3 V3 V2 V2 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V3 V3 V3 V0 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V3 V3 V3 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V3 V4 V0 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V3 V4 V3 V0 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V1 V4 V3 V4 V3 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V0 V1 V1 V1 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V0 V1 V2 V2 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V0 V1 V2 V2 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V0 V1 V2 V2 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V0 V1 V2 V4 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V0 V1 V3 V2 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V0 V1 V3 V4 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V0 V2 V2 V2 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V0 V2 V3 V4 V2 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V0 V3 V1 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V0 V3 V2 V2 V2 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V1 V1 V1 V0 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V1 V1 V1 V3 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V1 V1 V1 V3 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V1 V1 V1 V3 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V1 V1 V2 V1 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V1 V1 V2 V2 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V1 V1 V3 V1 V3 V3",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V2 V1 V1 V3 V1 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V1 V1 V3 V4 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V1 V2 V0 V0 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V1 V2 V1 V1 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V1 V2 V1 V3 V3 V3",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V2 V1 V2 V1 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V1 V2 V2 V3 V1 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V1 V2 V2 V3 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V1 V2 V2 V3 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V1 V2 V4 V2 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V1 V3 V2 V3 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V1 V3 V3 V3 V2 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V2 V1 V3 V4 V2 V1 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V0 V1 V0 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V0 V1 V0 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V0 V1 V0 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V0 V1 V3 V0 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V0 V1 V3 V0 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V0 V1 V3 V4 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V1 V1 V0 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V1 V1 V0 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V1 V1 V0 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V1 V1 V3 V0 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V1 V1 V3 V0 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V1 V1 V3 V4 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V0 V1 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V0 V3 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V1 V2 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V1 V2 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V1 V2 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V1 V4 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V2 V0 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V2 V3 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V2 V3 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V2 V3 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V3 V0 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V3 V1 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V3 V2 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V3 V3 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V3 V3 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V3 V3 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V3 V3 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V3 V4 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V4 V1 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V4 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V2 V4 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V2 V3 V2 V3 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V3 V2 V4 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V3 V3 V2 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V3 V3 V3 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V3 V3 V3 V2 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V3 V4 V2 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V3 V4 V2 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V2 V3 V4 V2 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V2 V4 V4 V2 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V3 V0 V1 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V0 V2 V2 V2 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V1 V1 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V1 V1 V3 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V1 V1 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V3 V1 V2 V2 V2 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V1 V3 V3 V3 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V1 V3 V4 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V0 V0 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V0 V1 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V0 V1 V2 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V1 V0 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V1 V1 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V1 V2 V0 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V1 V2 V0 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V1 V2 V4 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V2 V2 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V2 V2 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V2 V2 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V2 V3 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V3 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V3 V3 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V3 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V3 V2 V4 V4 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V3 V3 V3 V2 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V3 V3 V2 V2 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V3 V3 V3 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V3 V3 V3 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V3 V4 V3 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V3 V3 V4 V3 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V3 V4 V2 V0 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V4 V2 V1 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V2 V3 V4 V3 V3 V2 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V4 V4 V4 V3 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V2 V4 V4 V4 V3 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V0 V0 V0 V2 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V0 V2 V2 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V0 V2 V3 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V0 V2 V3 V2 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V1 V0 V1 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V1 V0 V1 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V0 V1 V0 V4 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V0 V1 V1 V1 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V1 V1 V1 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V0 V1 V1 V4 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V0 V1 V2 V2 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V1 V4 V0 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V0 V1 V4 V1 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V0 V2 V0 V1 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V2 V2 V2 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V2 V2 V2 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V0 V2 V2 V4 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V2 V3 V1 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V2 V3 V2 V0 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V2 V3 V2 V0 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V2 V3 V2 V4 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V3 V1 V0 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V3 V1 V1 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V3 V2 V2 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V3 V2 V2 V1 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V0 V3 V2 V2 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V3 V2 V3 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V3 V3 V1 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V3 V3 V1 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V3 V3 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V4 V1 V0 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V0 V4 V1 V1 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V0 V4 V2 V2 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V4 V2 V2 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V0 V4 V3 V1 V0 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V0 V4 V3 V1 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V0 V4 V3 V2 V2 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V0 V1 V0 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V0 V1 V0 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V0 V1 V3 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V0 V1 V3 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V0 V1 V3 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V0 V1 V3 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V0 V1 V4 V0 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V0 V1 V4 V3 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V0 V1 V4 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V0 V2 V3 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V0 V4 V1 V0 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V0 V4 V1 V3 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V0 V4 V1 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V1 V0 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V1 V0 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V1 V2 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V1 V3 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V1 V3 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V1 V3 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V1 V3 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V1 V4 V0 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V1 V4 V3 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V1 V4 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V2 V1 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V2 V3 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V4 V1 V0 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V4 V1 V3 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V1 V4 V1 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V2 V0 V2 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V2 V2 V2 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V2 V2 V3 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V2 V2 V3 V2 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V3 V2 V3 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V3 V3 V2 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V3 V3 V2 V1 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V1 V3 V3 V2 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V3 V3 V3 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V4 V0 V1 V0 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V4 V0 V1 V3 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V4 V0 V1 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V4 V1 V1 V0 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V4 V1 V1 V3 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V1 V4 V1 V1 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V4 V2 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V1 V4 V3 V3 V3 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V2 V0 V0 V0 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V0 V0 V3 V0 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V0 V1 V2 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V0 V1 V3 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V0 V1 V3 V2 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V0 V3 V0 V0 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V1 V1 V1 V3 V2",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V2 V1 V1 V3 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V1 V2 V1 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V1 V2 V1 V4 V3",
+   "passes": [
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V2 V1 V2 V4 V1 V3",
+   "passes": [
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V0 V1 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V0 V1 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V0 V4 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V1 V1 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V1 V1 V4 V3",
+   "passes": [
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V1 V4 V1 V3",
+   "passes": [
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V2 V0 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V2 V0 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V2 V1 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V2 V2 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V2 V3 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V2 V3 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V2 V3 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V2 V3 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V2 V4 V0 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V2 V4 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V2 V4 V3 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V2 V4 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V4 V0 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V4 V1 V1 V3",
+   "passes": [
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V2 V2 V4 V2 V0 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V0 V0 V0 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V1 V0 V0 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V1 V1 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V1 V1 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V1 V1 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V1 V1 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V2 V0 V0 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V2 V0 V0 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V2 V0 V4 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V2 V1 V0 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V2 V1 V1 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V2 V1 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V2 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V2 V3 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V2 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V2 V4 V0 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V3 V3 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V2 V3 V4 V4 V4 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V3 V0 V1 V0 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V0 V1 V1 V1 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V0 V2 V2 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V0 V2 V2 V1 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V3 V0 V2 V2 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V0 V2 V3 V4 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V0 V3 V1 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V0 V3 V1 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V0 V3 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V1 V0 V0 V0 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V1 V0 V1 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V1 V0 V1 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V1 V0 V1 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V1 V0 V1 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V1 V1 V0 V0 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V1 V1 V1 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V1 V1 V1 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V1 V1 V1 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V1 V1 V1 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V1 V2 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V1 V3 V3 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V0 V1 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V1 V1 V3 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V1 V2 V1 V3",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V2 V0 V1 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V2 V0 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V2 V0 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V2 V1 V1 V0",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V2 V1 V1 V4",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V2 V1 V4 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V2 V2 V0 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V2 V2 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V2 V2 V3 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V2 V2 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V2 V4 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V2 V4 V1 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V2 V4 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V3 V2 V3 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V3 V2 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V3 V2 V3 V4 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V0 V1 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V0 V1 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V0 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V1 V0 V1 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V1 V0 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V1 V0 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V1 V1 V1 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V1 V1 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V1 V1 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V1 V4 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V1 V4 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V2 V1 V2 V1",
+   "passes": [
+    "P3",
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V2 V2 V2 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V2 V2 V2 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V2 V3 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V2 V3 V2 V3",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V3 V2 V3 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V4 V1 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V4 V1 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V3 V3 V4 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V0 V1 V0 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V0 V1 V1 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V0 V2 V2 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V0 V2 V2 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V0 V3 V1 V0 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V0 V3 V1 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V0 V3 V2 V2 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V1 V0 V1 V0 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V1 V0 V1 V3 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V1 V0 V1 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V1 V1 V1 V0 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V1 V1 V1 V3 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V1 V1 V1 V3 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V1 V2 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V1 V3 V3 V3 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V2 V0 V1 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V2 V1 V1 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V2 V1 V2 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V2 V2 V0 V1 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V2 V2 V1 V1 V0",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V2 V2 V2 V1 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V2 V3 V2 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V2 V3 V2 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V0 V1 V0 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V0 V1 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V0 V2 V2 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V1 V0 V1 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V1 V0 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V1 V0 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V1 V1 V1 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V1 V1 V1 V4",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V1 V1 V4 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V1 V4 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V1 V4 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V2 V1 V2 V1",
+   "passes": [
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V2 V2 V2 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V2 V2 V2 V4",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V2 V3 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V2 V3 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V3 V2 V3 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V4 V1 V0 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V4 V1 V1 V1",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V3 V4 V2 V2 V2",
+   "passes": [
+    "P2",
+    "P2 (class)",
+    "P3",
+    "P3 (class)",
+    "one element",
+    "product (1 + a s0)(1 + b s1)"
+   ]
+  },
+  {
+   "X": "V3 V4 V4 V4 V2 V3 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V0 V0 V3 V2 V3 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V0 V1 V3 V3 V2 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V0 V2 V2 V0 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V0 V2 V2 V1 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V0 V2 V3 V2 V1 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V0 V3 V0 V2 V3 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V0 V3 V2 V3 V2 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V0 V1 V3 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V0 V1 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V0 V3 V3 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V0 V3 V4 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V1 V1 V3 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V1 V1 V3 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V1 V3 V3 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V1 V3 V4 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V2 V2 V2 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V2 V3 V2 V2 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V3 V0 V3 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V3 V0 V4 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V3 V3 V0 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V3 V3 V1 V2 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V3 V3 V2 V2 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V3 V3 V3 V0 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V3 V3 V3 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V3 V4 V0 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V3 V4 V3 V0 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V1 V3 V4 V3 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V2 V0 V1 V2 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V2 V1 V2 V2 V3 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V2 V2 V0 V1 V0 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V2 V2 V0 V1 V3 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V2 V2 V1 V1 V0 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V2 V2 V1 V1 V3 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V2 V2 V2 V1 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V2 V2 V2 V3 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V2 V2 V3 V3 V3 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V2 V3 V2 V0 V1 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V2 V3 V2 V1 V2 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V2 V3 V3 V3 V2 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V0 V0 V2 V3 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V0 V2 V3 V2 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V1 V0 V1 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V1 V0 V1 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V1 V0 V4 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V1 V1 V1 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V1 V1 V1 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V1 V1 V4 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V1 V2 V2 V3 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V1 V4 V0 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V1 V4 V1 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V2 V0 V1 V3 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V2 V2 V2 V3 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V2 V2 V2 V4 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V2 V3 V1 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V2 V3 V2 V0 V0",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V3 V1 V0 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V3 V1 V1 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V3 V2 V2 V0 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V3 V2 V2 V1 V1",
+   "passes": [
+    "P3 (class)"
+   ]
+  },
+  {
+   "X": "V4 V3 V3 V2 V2 V2 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V3 V3 V1 V0 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V3 V3 V1 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V3 V3 V2 V2 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V4 V1 V0 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V4 V1 V1 V1 V3",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V4 V3 V1 V0 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V4 V3 V1 V1 V1",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  },
+  {
+   "X": "V4 V3 V4 V3 V2 V2 V2",
+   "passes": [
+    "P2 (class)",
+    "P3 (class)",
+    "one element"
+   ]
+  }
+ ]
+}
