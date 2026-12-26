@@ -6,7 +6,7 @@ export default proposition({
     "Complexified Cartan scaling, the modular-double tetrahedron, and the algebraic Milnor--Wood bound on Bring's surface",
   lean: {
     ref: "qou:QOU.BringsSurface.ComplexifiedCartanModularDoubleHitchinBridge.complexified_cartan_statement",
-    validation: "not_checked",
+    validation: "leanok",
   },
   cites: [
     "edge1978",
