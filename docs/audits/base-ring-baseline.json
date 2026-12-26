@@ -369,7 +369,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/TraceQuotGeneric.lean": {
-   "field-class": 6
+   "field-class": 1
   },
   "BraidKnotOctonion/TwGramDetNonzero.lean": {
    "field-class": 3
@@ -1360,7 +1360,7 @@
    "field-class": 8
   },
   "QOU/Nuclear/K2TensorSquareGGMGauge.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "QOU/Nuclear/LadderPhaseFromWeights.lean": {
    "field-class": 1

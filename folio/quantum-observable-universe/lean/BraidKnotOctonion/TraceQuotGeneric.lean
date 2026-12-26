@@ -11,6 +11,7 @@ import HeckeTemperleyLieb.YoungLatticeUpOperator
 import HeckeTemperleyLieb.BallotNumbers
 import HeckeTemperleyLieb.StandardYoungTableauBot
 import BraidKnotOctonion.TwoRowDimCatalan
+import HeckeTemperleyLieb.OcneanuWeightTwoRowNonzero
 import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
@@ -86,22 +87,22 @@ open QOU.QBeta.TemperleyLiebTower QOU.QBeta.MarkovTraceQuotient
 
 /-! ## The genericity hypotheses that are implied by `NotRootOfUnity q` -/
 
-/-- `NotRootOfUnity q` implies `q²` is not a root of unity. -/
-theorem hgen_of_notRootOfUnity {K : Type*} [Field K] {q : K}
-    (hq2 : GenericParameter.NotRootOfUnity q) :
-    ∀ k : ℕ, 0 < k → (q ^ 2 : K) ^ k ≠ 1 := by
+/-- **Ring form of the genericity consequences.**  For a unit `q` with `GenericUnits q`, every
+`1 - (q²)^k`, `k > 0`, is a unit. -/
+theorem isUnit_one_sub_sq_pow_of_genericUnits {R : Type*} [CommRing R] {q : R}
+    (hq2 : GenericParameter.GenericUnits q) :
+    ∀ k : ℕ, 0 < k → IsUnit (1 - (q ^ 2 : R) ^ k) := by
   intro k hk
-  rw [← pow_mul]
-  exact hq2 (2 * k) (by omega)
+  have h := hq2.isUnit (m := ((2 * k : ℕ) : ℤ)) (by omega)
+  rwa [GenericParameter.rzpow_natCast, pow_mul] at h
 
-/-- `NotRootOfUnity q` implies `q² + 1 ≠ 0`: otherwise `q⁴ = (q²)² = 1`. -/
-theorem hq21_of_notRootOfUnity {K : Type*} [Field K] {q : K}
-    (hq2 : GenericParameter.NotRootOfUnity q) : q ^ 2 + 1 ≠ 0 := by
-  intro h
-  have hq : q ^ 2 = -1 := eq_neg_of_add_eq_zero_left h
-  apply hq2 4 (by norm_num)
-  rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, hq]
-  norm_num
+/-- For `GenericUnits q`, `q² + 1` is a unit: it divides the unit `1 - q⁴`. -/
+theorem isUnit_sq_add_one_of_genericUnits {R : Type*} [CommRing R] {q : R}
+    (hq2 : GenericParameter.GenericUnits q) : IsUnit (q ^ 2 + 1) := by
+  have h := isUnit_one_sub_sq_pow_of_genericUnits hq2 2 (by norm_num)
+  have e : 1 - (q ^ 2) ^ 2 = (1 - q ^ 2) * (q ^ 2 + 1) := by ring
+  rw [e] at h
+  exact isUnit_of_mul_isUnit_right h
 
 /-! ## Non-vanishing of the at-most-two-row Ocneanu weights (generic field)
 
@@ -118,54 +119,12 @@ theorem hookLength_pos' {mu : YoungDiagram} {c : ℕ × ℕ} (hc : c ∈ mu.cell
   simp only [hookLength]
   omega
 
-theorem numFactor_conventionD {R : Type*} [Field R] (q : R)
-    (hq21 : q ^ 2 + 1 ≠ 0) (i j : ℕ) :
-    q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 / (q ^ 2 + 1)))
-        + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1))
-      = (q ^ (2 * j + 4) - q ^ (2 * i)) / (q ^ 2 + 1) := by
-  rw [div_eq_mul_inv, div_eq_mul_inv]
-  linear_combination -(q ^ (2 * i)) * (q ^ 2 - 1) * mul_inv_cancel₀ hq21
-
-theorem numFactor_conventionD_ne_zero {R : Type*} [Field R] (q : R)
-    (hq0 : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ k : ℕ, 0 < k → (q ^ 2 : R) ^ k ≠ 1) (i j : ℕ) (hij : i ≤ j + 1) :
-    q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 / (q ^ 2 + 1)))
-        + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1)) ≠ 0 := by
-  rw [numFactor_conventionD q hq21 i j]
-  refine div_ne_zero ?_ hq21
-  have hsplit : q ^ (2 * j + 4) - q ^ (2 * i)
-      = q ^ (2 * i) * ((q ^ 2) ^ (j + 2 - i) - 1) := by
-    rw [mul_sub, mul_one, ← pow_mul, ← pow_add]
-    congr 2
-    omega
-  rw [hsplit]
-  exact mul_ne_zero (pow_ne_zero _ hq0)
-    (sub_ne_zero_of_ne (hgen _ (by omega)))
-
 theorem row_le_one_of_rowLen_two_eq_zero' {mu : YoungDiagram} (h : mu.rowLen 2 = 0)
     {c : ℕ × ℕ} (hc : c ∈ mu.cells) : c.1 ≤ 1 := by
   by_contra hlt
   have h2 : (2, c.2) ∈ mu := mu.up_left_mem (by omega) le_rfl hc
   rw [mem_iff_lt_rowLen, h] at h2
   omega
-
-/-- **The convention-D Ocneanu weight of an at-most-two-row shape is nonzero**, over any
-field, from `q ≠ 0` and `NotRootOfUnity q` alone. -/
-theorem ocneanuWeight_ne_zero_of_two_rows {K : Type*} [Field K] (q : K)
-    (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    (mu : YoungDiagram) (h : mu.rowLen 2 = 0) :
-    ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu ≠ 0 := by
-  have hq21 := hq21_of_notRootOfUnity hq2
-  have hgen := hgen_of_notRootOfUnity hq2
-  rw [ocneanuWeight_eq_div]
-  refine div_ne_zero (Finset.prod_ne_zero_iff.mpr ?_) (Finset.prod_ne_zero_iff.mpr ?_)
-  · intro c hc
-    exact numFactor_conventionD_ne_zero q hq0 hq21 hgen c.1 c.2
-      (le_trans (row_le_one_of_rowLen_two_eq_zero' h hc) (by omega))
-  · intro c hc
-    refine sub_ne_zero_of_ne ?_
-    rw [pow_mul]
-    exact hgen _ (hookLength_pos' hc)
 
 /-! ## The radical of `wtrace` is the three-row part (generic field) -/
 
@@ -194,6 +153,57 @@ theorem exists_trace_mul_ne_zero {ι : Type*} [Fintype ι] [DecidableEq ι]
   exact hij
 
 variable {K : Type*} [Field K] [CharZero K]
+
+omit [CharZero K] in
+/-- `NotRootOfUnity q` implies `q²` is not a root of unity.  Field form of
+`isUnit_one_sub_sq_pow_of_genericUnits`. -/
+theorem hgen_of_notRootOfUnity {q : K}
+    (hq2 : GenericParameter.NotRootOfUnity q) :
+    ∀ k : ℕ, 0 < k → (q ^ 2 : K) ^ k ≠ 1 := fun k hk h =>
+  (isUnit_one_sub_sq_pow_of_genericUnits
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) k hk).ne_zero (by rw [h, sub_self])
+
+omit [CharZero K] in
+/-- `NotRootOfUnity q` implies `q² + 1 ≠ 0`.  Field form of
+`isUnit_sq_add_one_of_genericUnits`. -/
+theorem hq21_of_notRootOfUnity {q : K}
+    (hq2 : GenericParameter.NotRootOfUnity q) : q ^ 2 + 1 ≠ 0 :=
+  (isUnit_sq_add_one_of_genericUnits
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2)).ne_zero
+
+omit [CharZero K] in
+/-- Field form of `ocneanuNumFactor_conventionD_eq_mul_inverse`. -/
+theorem numFactor_conventionD (q : K)
+    (hq21 : q ^ 2 + 1 ≠ 0) (i j : ℕ) :
+    q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 / (q ^ 2 + 1)))
+        + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1))
+      = (q ^ (2 * j + 4) - q ^ (2 * i)) / (q ^ 2 + 1) := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using
+    ocneanuNumFactor_conventionD_eq_mul_inverse q (Ne.isUnit hq21) i j
+
+omit [CharZero K] in
+/-- Field form of `ocneanuNumFactor_conventionD_isUnit`. -/
+theorem numFactor_conventionD_ne_zero (q : K)
+    (hq0 : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
+    (hgen : ∀ k : ℕ, 0 < k → (q ^ 2 : K) ^ k ≠ 1) (i j : ℕ) (hij : i ≤ j + 1) :
+    q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 / (q ^ 2 + 1)))
+        + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1)) ≠ 0 := by
+  have h := (ocneanuNumFactor_conventionD_isUnit q (Ne.isUnit hq0) (Ne.isUnit hq21)
+    (fun k hk => Ne.isUnit (sub_ne_zero.mpr (hgen k hk).symm)) i j hij).ne_zero
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
+
+omit [CharZero K] in
+/-- **The convention-D Ocneanu weight of an at-most-two-row shape is nonzero**, over any
+field, from `q ≠ 0` and `NotRootOfUnity q` alone.  Field form of
+`ocneanuWeight_conventionD_isUnit_of_two_rows`. -/
+theorem ocneanuWeight_ne_zero_of_two_rows (q : K)
+    (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    (mu : YoungDiagram) (h : mu.rowLen 2 = 0) :
+    ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu ≠ 0 := by
+  have hu := GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2
+  have h := (ocneanuWeight_conventionD_isUnit_of_two_rows q (Ne.isUnit hq0)
+    (isUnit_sq_add_one_of_genericUnits hu) (isUnit_one_sub_sq_pow_of_genericUnits hu) mu h).ne_zero
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
 
 omit [CharZero K] in
 /-- **⊇** over a generic field: needs only `q² + 1 ≠ 0` (for the three-row weights to vanish),
