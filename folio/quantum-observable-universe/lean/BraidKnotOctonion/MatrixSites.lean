@@ -43,7 +43,8 @@ theorem colL_eq_zero (mon : Num n N D) {f : MFock R m n} (hf : ∀ M, f M ≠ 0 
     by_contra e
     refine e ?_
     have := congrFun h fun a => mon.symm ⟨M a, hf M e a⟩
-    simpa only [colL_apply, Equiv.apply_symm_apply] using this
+    simp only [colL_apply, Equiv.apply_symm_apply] at this
+    exact this
 
 theorem colL_injective_rows (mon : Num n N D) {ν : Fin (n + 1) → ℕ} (hν : ∑ p, ν p ≤ N) :
     Function.Injective (colL R m mon ∘ₗ (rows R m ν).subtype) :=

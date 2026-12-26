@@ -22,7 +22,7 @@ theorem vol_le_regularOctahedron {x : Pt} (hx : GA x) (hx' : Positive x) :
   have hcon : ConcaveOn ℝ (Icc 0 1) (line regularOctahedron x) := by
     have := QOU.MathlibExt.ConcaveOn.sum Finset.univ (convex_Icc (0:ℝ) 1)
       (fun t _ => lineTerm_concaveOn hp hx hp' hx' t)
-    simpa [line] using this
+    first | exact this | (convert this using 1; funext s; simp [line])
   have hd := deriv_line_zero hx hx'
   have hsl := hcon.slope_le_deriv ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ zero_lt_one
     hd.differentiableAt

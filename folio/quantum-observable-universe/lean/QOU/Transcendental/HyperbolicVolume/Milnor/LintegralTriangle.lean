@@ -104,9 +104,11 @@ theorem lintegral_triangle {o : ℂ} {R ψ1 ψ2 ψ3 : ℝ} (hR : 0 < R) (h12 : �
       ← lintegral_indicator mP31, ← lintegral_indicator mN12, ← lintegral_indicator mN23,
       ← lintegral_indicator mN31]
     rw [← lintegral_add_left (hf.indicator mN12), ← lintegral_add_left
-      ((hf.indicator mN12).add (hf.indicator mN23)), ← lintegral_add_left (hf.indicator mO),
+      (show Measurable fun w => (negFan o v1 v2).indicator f w + (negFan o v2 v3).indicator f w from
+        (hf.indicator mN12).add (hf.indicator mN23)), ← lintegral_add_left (hf.indicator mO),
       ← lintegral_add_left (hf.indicator mP12), ← lintegral_add_left
-      ((hf.indicator mP12).add (hf.indicator mP23))]
+      (show Measurable fun w => (posFan o v1 v2).indicator f w + (posFan o v2 v3).indicator f w from
+        (hf.indicator mP12).add (hf.indicator mP23))]
     apply lintegral_congr_ae
     filter_upwards [hgen] with w ⟨a1, a2, a3, b1, b2, b3⟩
     simp only [Pi.add_apply, indicator_apply, openTriangle, posFan, negFan, mem_setOf_eq]
