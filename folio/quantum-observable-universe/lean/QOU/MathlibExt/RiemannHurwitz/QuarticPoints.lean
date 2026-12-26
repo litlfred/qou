@@ -113,8 +113,8 @@ theorem IsQuartic.inv {E : Type*} [Field E] [Algebra k E] {x y : E} (h : IsQuart
     · simpa using inv_mem h1
     · have := div_mem h2 h1
       rwa [div_inv_eq_mul, div_mul_cancel₀ _ hx] at this
-  · field_simp
-    linear_combination h.rel
+  · simp only [div_eq_mul_inv]
+    linear_combination (x)⁻¹ ^ 4 * h.rel - (((x * (x)⁻¹) + 1) * ((x * (x)⁻¹) ^ 2 + 1) + algebraMap k E t * ((1) ^ 2 + (y) ^ 2) * (x)⁻¹ ^ 2 * ((x * (x)⁻¹) + 1)) * mul_inv_cancel₀ hx
 
 /-- **Every point of the quartic in `ℙ²` comes from a place.** -/
 theorem IsQuartic.exists_place (hg : genus k E = 3) {x y : E} (h : IsQuartic k t x y)
@@ -130,7 +130,8 @@ theorem IsQuartic.exists_place (hg : genus k E = 3) {x y : E} (h : IsQuartic k t
       fin_cases i <;> assumption)
     obtain ⟨ν, hν, e1, e2⟩ := place_affine hg h.inv (a := 0) (b := v 2 / v 1) (by
       rw [h0] at hq
-      field_simp; linear_combination hq)
+      simp only [div_eq_mul_inv]
+      linear_combination (v 1)⁻¹ ^ 4 * hq - (((v 1 * (v 1)⁻¹) + 1) * ((v 1 * (v 1)⁻¹) ^ 2 + 1) + t * ((0) ^ 2 + (v 2) ^ 2) * (v 1)⁻¹ ^ 2 * ((v 1 * (v 1)⁻¹) + 1)) * mul_inv_cancel₀ h1)
     refine ⟨ν, hν, 1, h1, hx, fun i => ?_⟩
     fin_cases i
     · change Near ν 1 (1 / x - algebraMap k E (v 0 / v 1))
@@ -139,7 +140,8 @@ theorem IsQuartic.exists_place (hg : genus k E = 3) {x y : E} (h : IsQuartic k t
       rw [div_self hx, div_self h1, map_one, sub_self]; exact .inl rfl
     · exact e2
   · obtain ⟨ν, hν, e1, e2⟩ := place_affine hg h (a := v 1 / v 0) (b := v 2 / v 0) (by
-      field_simp; linear_combination hq)
+      simp only [div_eq_mul_inv]
+      linear_combination (v 0)⁻¹ ^ 4 * hq - (((v 0 * (v 0)⁻¹) + 1) * ((v 0 * (v 0)⁻¹) ^ 2 + 1) + t * ((v 1) ^ 2 + (v 2) ^ 2) * (v 0)⁻¹ ^ 2 * ((v 0 * (v 0)⁻¹) + 1)) * mul_inv_cancel₀ h0)
     refine ⟨ν, hν, 0, h0, one_ne_zero, fun i => ?_⟩
     fin_cases i
     · change Near ν 1 (1 / 1 - algebraMap k E (v 0 / v 0))
@@ -180,7 +182,8 @@ theorem isQuartic_of_coordinates {k E : Type*} [Field k] [IsAlgClosed k] [CharZe
       have h1 : z 1 = 0 := pow_eq_zero_iff (n := 4) (by norm_num) |>.1 (by linear_combination heq)
       exact hnot 0 0 fun i => by fin_cases i <;> simp [h0, h1, h2]
     · obtain ⟨c, hc⟩ := halg (z 1 / z 2) t 1 (by
-        rw [map_one]; field_simp; linear_combination heq)
+        rw [map_one]; simp only [div_eq_mul_inv]
+        linear_combination (z 2)⁻¹ ^ 4 * heq - (((z 2 * (z 2)⁻¹) + 1) * ((z 2 * (z 2)⁻¹) ^ 2 + 1) + algebraMap k E t * ((0) ^ 2 + (z 1) ^ 2) * (z 2)⁻¹ ^ 2 * ((z 2 * (z 2)⁻¹) + 1)) * mul_inv_cancel₀ h2)
       refine hnot ![0, c, 1] (z 2) fun i => ?_
       fin_cases i
       · change z 0 = algebraMap k E 0 * _
@@ -191,7 +194,8 @@ theorem isQuartic_of_coordinates {k E : Type*} [Field k] [IsAlgClosed k] [CharZe
         rw [map_one, one_mul]
   have hrel : (z 1 / z 0) ^ 4 + (z 2 / z 0) ^ 4 + 1 + algebraMap k E t *
       ((z 1 / z 0) ^ 2 * (z 2 / z 0) ^ 2 + (z 2 / z 0) ^ 2 + (z 1 / z 0) ^ 2) = 0 := by
-    field_simp; linear_combination heq
+    simp only [div_eq_mul_inv]
+    linear_combination (z 0)⁻¹ ^ 4 * heq - (((z 0 * (z 0)⁻¹) + 1) * ((z 0 * (z 0)⁻¹) ^ 2 + 1) + algebraMap k E t * ((z 1) ^ 2 + (z 2) ^ 2) * (z 0)⁻¹ ^ 2 * ((z 0 * (z 0)⁻¹) + 1)) * mul_inv_cancel₀ hz0
   refine ⟨fun h => ?_, ?_, hrel, ht₁, ht₂, ht₃⟩
   · obtain ⟨a, ha⟩ := mem_range_of_isAlgClosed _ h
     rw [← ha] at hrel

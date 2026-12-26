@@ -66,7 +66,6 @@ adding a cell is `Finset.prod_insert` and nothing more. -/
 theorem ocneanuNumProd_addCell (q z : R) (ν : YoungDiagram) (s : ℕ × ℕ) (hs : IsAddableCell ν s) :
     ocneanuNumProd q z (addCell ν s hs)
       = (q ^ (2 * s.1) * (q ^ 2 - 1 - q * z) + q ^ (2 * s.2 + 1) * z) * ocneanuNumProd q z ν := by
-  classical
   have hsn : s ∉ ν.cells := fun h => hs.1 ((YoungDiagram.mem_cells s).mp h)
   show (∏ c ∈ insert s ν.cells, _) = _
   rw [Finset.prod_insert hsn]
@@ -79,7 +78,6 @@ theorem ocneanuDenProd_addCell (q : R) (ν : YoungDiagram) (s : ℕ × ℕ) (hs 
       = (q ^ 2 - 1)
         * ∏ c ∈ ν.cells,
             (q ^ (2 * (hookLength ν c + if c.1 = s.1 ∨ c.2 = s.2 then 1 else 0)) - 1) := by
-  classical
   have hsn : s ∉ ν.cells := fun h => hs.1 ((YoungDiagram.mem_cells s).mp h)
   show (∏ c ∈ insert s ν.cells, (q ^ (2 * hookLength (addCell ν s hs) c) - 1)) = _
   rw [Finset.prod_insert hsn, hookLength_addCell_self ν s hs]

@@ -164,7 +164,8 @@
       "target": "def:coulomb-charge",
       "reason": "restates-target",
       "note": "Closest call of the arc: the block uses n_+ and n_- without defining them and only this target defines them. Two independent readings disagreed, so it does not land -- an addition carries the burden and a split verdict does not discharge it. Revisit if a third reading is decisive.",
-      "settled": "2026-08-10"
+      "settled": "2026-08-10",
+      "reversed": "2026-12-19 (bean prn1): two further independent readings both found the dependency (the block uses n_+ and n_- and only def:coulomb-charge defines them), the decisive further reading this note asked for. The edge is now declared in uses[]; this entry stays as the record of the earlier split verdict."
     },
     {
       "source": "rem:hecke-charge-mass-duality",

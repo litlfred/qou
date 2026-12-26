@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "python-flint 0.9.0 + mpmath + sympy 1.14.0",
-  "computedAt": "2026-12-26T09:27:53.946190+00:00",
-  "commitSha": "03d6d317238fbd7e7ded4bce2121857ee275fe6c",
+  "computedAt": "2026-12-26T11:21:19.588693+00:00",
+  "commitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
   "assertions": [
     {
       "name": "thm1_genus4_exact_two_element_torus_knot_double_writhe_9_10",
@@ -26,7 +26,7 @@
       "expected": "0.0",
       "passed": true,
       "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
-      "source": "AlphaIndexNineAndPrefactorQSelectionBridge.prefactor_r_exhaustion_on_q0_bracket"
+      "source": "Evaluation at the input q_0 (no Lean); strict ladder: AlphaIndexNineAndPrefactorQSelectionBridge.prefactor_ladder_strict_monotonicity"
     },
     {
       "name": "thm6_em_ew_cross_sector_bar_invariance_115dps",
@@ -54,10 +54,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 123,
+  "durationMs": 15,
   "computation": "alpha-index9-prefactor-q-selection",
   "scriptFile": "alpha_index9_prefactor_q_selection_probe.py",
-  "scriptHash": "f821d3e91ae8",
+  "scriptHash": "47d748765259",
   "scriptCommitSha": "03d6d317238fbd7e7ded4bce2121857ee275fe6c",
   "precisionMetadata": {
     "compute_dps": 115,
@@ -66,7 +66,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -79,7 +79,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/alpha_index9_prefactor_q_selection_probe.py"
   },
-  "description": "Pure Stage-T2 [CommRing R] classification, unification, exhaustion, and obstruction audit of index 9 ([9]_q [10]_q) and prefactor q in alpha_EM^-1: exact two-element Bring genus-4 torus-knot double-writhe pair (9, 10) from {T(2,9), T(3,5)}; H_2(q) symmetrizer S_+ = 1 + q^2 unification of EM and EW; global n in N and r in Z exhaustion on proton-pinned q_0; closed-form trigonometric Cardano Form-C positive radiative lift; and honest HalfCrossing Obstruction 1 & 2 accounting (fake_retirements=0).",
+  "description": "Pure Stage-T2 [CommRing R] classification, unification, exhaustion, and obstruction audit of index 9 ([9]_q [10]_q) and prefactor q in alpha_EM^-1: exact two-element Bring genus-4 torus-knot double-writhe pair (9, 10) from {T(2,9), T(3,5)}; H_2(q) symmetrizer S_+ = 1 + q^2 unification of EM and EW; strict ladders in n and r evaluated at the input q_0; closed-form trigonometric Cardano Form-C positive radiative lift; and honest HalfCrossing Obstruction 1 & 2 accounting (fake_retirements=0).",
   "data": {
     "audit_metadata_and_zero_fit_contract": {
       "q0Anchor": "proton",

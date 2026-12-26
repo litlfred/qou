@@ -16,6 +16,9 @@ CRITICAL PROTOCOL (#19239 §4):
   All published experimental measurements (CODATA 2022, PDG 2024, PDG 2022, Belle II 2023,
   BESIII 2014) and post-hoc z-scores / ppb pulls / decoupling ratios against experimental residuals
   are strictly isolated inside `comparison_boundary_experimental` (`role = "experimental_comparison_target_only"`).
+
+Measured inputs: none in the model values beyond m_e (CAL-1) and the q_0 pin. The CODATA
+muon-electron mass ratio and the measured tau masses enter only the comparison block.
 """
 
 from __future__ import annotations
@@ -929,13 +932,6 @@ def main() -> None:
             tolerance="1e-100",
             source="Rigorous python-flint Arb ball radii across all derived quantities",
         )
-        wb.add_assertion(
-            name="honest_section_3b_cond_zero_fake_retirements",
-            computed="1",
-            expected="1",
-            tolerance="0",
-            source="N5 remains honestly open under §3b-cond (0 global instances, 0 fitted params, 0 fake retirements, 0 measurement gates)",
-        )
 
         data: dict[str, Any] = {
             "protocol_metadata": {
@@ -1072,6 +1068,10 @@ def main() -> None:
         if args.dry_run:
             print(f"Dry-run OK: {len(wb.assertions)}/{len(wb.assertions)} assertions passed.")
         else:
+            wb.add_caveat(
+                "Measured inputs: none in the model values beyond m_e (CAL-1) and the q_0 pin. The CODATA "
+                "muon-electron mass ratio and the measured tau masses enter only the comparison block."
+            )
             out_path = wb.save()
             print(f"Wrote certified 85-dps witness: {out_path}")
 

@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T12:06:50.602745+00:00",
-  "commitSha": "4f18a5da988c7eab570907573b39238db9b03b10",
+  "computedAt": "2026-12-26T22:10:35.181011+00:00",
+  "commitSha": "fea15507fab3c525a9cf0020f4ff6cb8c2abad72",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "b54bf4895a43",
-  "scriptCommitSha": "4faf156dfe1077cd575817edb07c503ec7214a64",
+  "scriptHash": "516f01985ba9",
+  "scriptCommitSha": "fea15507fab3c525a9cf0020f4ff6cb8c2abad72",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -185,10 +185,16 @@
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight.md",
-        "basis_excerpt": "canonical module trace",
+        "basis_excerpt": "the canonical trace is the module trace",
         "gloss": "conditional: koide_fibre_generation_weight takes the Koide balance hbal as a hypothesis (K-a in it is a term definition; K-b, sector equipartition, stays open) and UntwistedYukawaProjectorBridge has no instance; welded to the Conditional model muon [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]. Earlier reading: under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)",
-        "conjectures": [],
-        "conjecture_missing": "Koide K-b, the lepton root-mass vector at sector equipartition (K-a is a term definition; class UntwistedYukawaProjectorBridge, no instance)",
+        "conjectures": [
+          {
+            "label": "conj:lepton-equipartition",
+            "md": "folio/quantum-observable-universe/mass-archimedean-realisation/lepton-equipartition.md",
+            "lean_ref": "qou:QOU.MassTheory.LeptonReading.KoideBalance",
+            "title": "Lepton equipartition"
+          }
+        ],
         "depends_on": [
           {
             "row": "m_e",
@@ -774,12 +780,6 @@
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
           },
           {
-            "label": "conj:bond-uses-one-fundamental-port",
-            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
-            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
-          },
-          {
             "label": "conj:strong-charge-symmetric",
             "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
@@ -1051,12 +1051,6 @@
             "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
-          },
-          {
-            "label": "conj:bond-uses-one-fundamental-port",
-            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
-            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
           },
           {
             "label": "conj:strong-charge-symmetric",
@@ -1347,14 +1341,6 @@
           }
         ]
       },
-      "binding_w6_fundamental_port": {
-        "status": "Unclassified",
-        "derivation_status": "unclassified",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
-        "basis_excerpt": "class BondUsesOneFundamentalPort",
-        "gloss": "BACKUP, retired 2026-12-04 (owner card): one fundamental port per bond, cap min(1, 6/deg); contradicts the K4 strand-pair saturation; not scored; valence rule: a two-body bond is at least a conjugate pair and K4 has no single-strand neutral orientation (BondPortNeutrality.lean, PR 11863)"
-      },
       "binding_min_port_budget": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1400,12 +1386,6 @@
             "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
-          },
-          {
-            "label": "conj:bond-uses-one-fundamental-port",
-            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
-            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
           },
           {
             "label": "conj:strong-charge-symmetric",
@@ -1473,12 +1453,6 @@
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
           },
           {
-            "label": "conj:bond-uses-one-fundamental-port",
-            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
-            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
-          },
-          {
             "label": "conj:strong-charge-symmetric",
             "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
@@ -1535,12 +1509,6 @@
             "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
-          },
-          {
-            "label": "conj:bond-uses-one-fundamental-port",
-            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
-            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
           },
           {
             "label": "conj:strong-charge-symmetric",
@@ -2866,10 +2834,9 @@
       "Selected": 14,
       "Conditional": 74,
       "Identification": 1,
-      "Unclassified": 7
+      "Unclassified": 6
     },
     "conditional_without_paper_conjecture": [
-      "m_tau_over_m_e",
       "charge_Q",
       "mu_p_mu_n",
       "bbn_mass5_gap",

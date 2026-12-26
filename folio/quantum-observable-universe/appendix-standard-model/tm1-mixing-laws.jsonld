@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tm1-mixing-laws",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tm1-mixing-laws",
+  "kind": "proposition",
+  "title": "Mixing laws when the first tribimaximal column is kept",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
+    "papers/quantum-observable-universe/blocks/ident-bring-a4-seesaw-pmns-weinberg-lock"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tm1-mixing-laws"
+  ],
+  "cites": [
+    "references/albright-rodejohann2009",
+    "references/jarlskog1985"
+  ],
+  "tags": [
+    "standard-model",
+    "neutrinos",
+    "pmns",
+    "trimaximal",
+    "cp-violation"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.tm1_reactor_atmospheric_octant_and_jarlskog_laws",
+  "text": "tm1-mixing-laws.md",
+  "provenance": "authored"
+}
