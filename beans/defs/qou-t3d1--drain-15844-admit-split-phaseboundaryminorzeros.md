@@ -1,7 +1,7 @@
 ---
 # qou-t3d1
 title: 'Drain the 15844 admit: split PhaseBoundaryMinorZeros (matrix-use 2, per-theorem 3)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -38,3 +38,7 @@ Claimed by 'Build knot-theory Lean layer' (refill after litlfred asked why threa
 
 ## 2026-12-24 07:49Z claim released
 'Build knot-theory Lean layer' can't open a workspace because the account is at its session limit. The bean is free again.
+
+## 2026-12-26 21:25Z — closed (knot-theory layer thread)
+
+Already drained on main by afd41b6da40 ("t3cf: principal minor zeros & constant active support in pure Core (Module.End, no baselines)"): the principal-minor theorems are stated over `Module.End` in `MathlibExt/EndPrincipalBlock.lean` (`LaurentPolynomial.principalMinor_unitZeros_finite`), the Transcendental module `QOU/Transcendental/Confinement/PhaseBoundaryMinorZeros.lean` no longer exists, and neither `matrix-use-baseline.json` nor `transcendental-per-theorem-baseline.json` mentions it.
