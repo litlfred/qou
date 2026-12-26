@@ -1,0 +1,3 @@
+For item 1, write the invariance condition $B(Xe_i, e_j) + B(e_i, Xe_j) = 0$ on the four basis pairs. The pairs $(0,0)$ and $(1,1)$ give $(1 - q')X_{10} = 0$ and $(1 - q')X_{01} = 0$, so both off-diagonal entries vanish because $1 - q'$ is not a zero divisor; the pair $(0,1)$ gives $X_{11} = -X_{00}$. The converse is a direct check (`fibre_charge`). Item 2 is the Leibniz rule on $\Lambda^3 W$: the charge acts there by $c + c + c$ (`colour_charge`).
+
+For item 3, $2(t + c) + (-t + c) = t + 3c = t$ and $(t + c) + 2(-t + c) = -t + 3c = -t$ (`nucleon_charges`), so one vanishes exactly when the other does (`neutron_neutral_iff`). Item 4 is $2 \cdot 3y + 3 \cdot (-2y) = 0$ and $2 \cdot 3y = 6y$ (`hypercharge_not_separate`).
