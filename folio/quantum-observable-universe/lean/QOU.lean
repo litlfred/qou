@@ -906,6 +906,7 @@ import MathlibExt.CommutingInvolution
 import MathlibExt.CompactVanishing
 import MathlibExt.ConcentratedColumnCollapse
 import MathlibExt.ConeSubdivisionChains
+import MathlibExt.ConfigurationClass
 import MathlibExt.ContMDiffChart
 import MathlibExt.ContactForms
 import MathlibExt.Core
@@ -1349,6 +1350,7 @@ import MathlibExt.PhiQPiece
 import MathlibExt.PivotalCategory
 import MathlibExt.PivotalDuality
 import MathlibExt.PivotalTrace
+import MathlibExt.PlaneConfiguration
 import MathlibExt.PlaceField
 import MathlibExt.Polylog.DepthTwo
 import MathlibExt.PosSemidefDiagZero
@@ -1425,6 +1427,7 @@ import MathlibExt.RankMinor
 import MathlibExt.RankTwoCrossing
 import MathlibExt.RationalConvexHull
 import MathlibExt.RationalHomologyDescent
+import MathlibExt.RationalKIndecomposable
 import MathlibExt.RealRingHom
 import MathlibExt.ReebMachine
 import MathlibExt.ReebReturnMap
