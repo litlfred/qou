@@ -222,6 +222,6 @@ theorem framedValue_eq_chainJones {k : ℕ} {σ : ℂ} (hσ : σ ≠ 0) (m : ℕ
     · rw [mul_assoc, ← mul_neg, hf, inv_zpow, ← zpow_neg]; congr 1; push_cast; ring
     · simp [zpowOf]
   rw [h1, h2]
-  field_simp
+  rw [mul_assoc ((-1 : ℂ) ^ _), mul_left_comm, mul_inv_cancel_left₀ hN]
 
 end QOU.Knot.WhiteheadChain
