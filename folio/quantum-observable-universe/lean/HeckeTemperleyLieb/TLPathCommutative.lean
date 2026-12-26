@@ -3,6 +3,9 @@ import HeckeTemperleyLieb.TLPathFrobenius
 import HeckeTemperleyLieb.TLVertexBraiding
 import MathlibExt.CategoryTheory.Monoidal.LinPresheafAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # When the product of closed functions is commutative
 
