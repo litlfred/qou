@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cup-weighted-line-counts-letters",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cup-weighted-line-counts-letters",
+  "kind": "proposition",
+  "title": "On the cup-weighted line the first-order trace counts letters, so it depends on the written word and the line is not a braid representation at first order",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-balanced-vertex-acts-trivially-on-vacuum-quotient"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cup-weighted-line-counts-letters"
+  ],
+  "tags": [
+    "magnetic-vertex",
+    "braid-word",
+    "muon-g-2"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CupLineWordArtefacts.first_sigma_inv",
+  "text": "cup-weighted-line-counts-letters.md",
+  "provenance": "authored"
+}

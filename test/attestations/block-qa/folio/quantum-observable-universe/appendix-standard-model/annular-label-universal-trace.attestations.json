@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/annular-label-universal-trace",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/annular-label-universal-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9e4f5a339e86",
+          "ts": "7552eda44102"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b470d2e5aacb079635f533103f264cd8d8cd3670",
+        "evidence": "Independent review agent read prop:annular-label-universal-trace and prf:annular-label-universal-trace against the cited Lean on 2026-12-26; 31 findings across the batch (4 errors, 27 minor) were all fixed before this verdict; Lean refs checked with #check."
+      }
+    ]
+  }
+}

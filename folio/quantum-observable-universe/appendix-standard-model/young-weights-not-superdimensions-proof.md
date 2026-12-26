@@ -1,0 +1,1 @@
+The middle condition $2d(d-1)(d+1) = 0$ gives $d \in \{0, 1, -1\}$, since $2 \ne 0$ in $K$. At $d = 0$ the first dimension is $0 = 6c$; at $d = 1$ the third is $0 = -6c$; at $d = -1$ the first is $0 = 6c$. Each contradicts $6c \ne 0$ (`no_superdim_gives_young_trace`). $\square$

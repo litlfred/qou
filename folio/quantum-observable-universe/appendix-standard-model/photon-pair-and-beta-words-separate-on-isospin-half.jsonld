@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-pair-and-beta-words-separate-on-isospin-half",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-pair-and-beta-words-separate-on-isospin-half",
+  "kind": "proposition",
+  "title": "On the isospin-half Hecke block the photon-pair word and every full-twist shift of the beta word differ by an operator with positive determinant",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-dual-weights-leave-trace-unchanged"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-pair-and-beta-words-separate-on-isospin-half"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "beta-decay",
+    "photon",
+    "isospin"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BetaWordTraceSeparation.ker_wGammaGamma_sub_twist_wBeta_trivial",
+  "text": "photon-pair-and-beta-words-separate-on-isospin-half.md",
+  "provenance": "authored"
+}

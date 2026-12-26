@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-dual-weights-leave-trace-unchanged",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:dual-weights-leave-trace-unchanged",
+  "kind": "proposition",
+  "title": "On three strands, replacing every Cartan weight by its dual leaves the weighted trace of every braid word unchanged, sector by sector",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-dual-weights-leave-trace-unchanged"
+  ],
+  "tags": [
+    "antiparticle",
+    "weighted-trace",
+    "charge-conjugation"
+  ],
+  "leanRef": "qou:QOU.StandardModel.AntiparticleDualWeightTrace.trace_dual_weight",
+  "text": "dual-weights-leave-trace-unchanged.md",
+  "provenance": "authored"
+}

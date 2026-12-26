@@ -1,0 +1,3 @@
+*Let $K$ be a commutative ring and $q \in K^\times$. Send $\sigma_1^k \in B_2 \cong \mathbb Z$ to the pair $(q^k, (-q^{-1})^k)$ of eigenvalues of $T^k$, where $T$ satisfies $(T - q)(T + q^{-1}) = 0$. This homomorphism $B_2 \to K^\times \times K^\times$ is injective if and only if $q^k \ne 1$ for every $k \ne 0$.*
+
+Moreover the canonical reading of the [gauge–Hecke realisation](#conj:gauge-hecke-realization) (faithfulness of a named homomorphism) implies its existence reading (some injective homomorphism exists); the converse is not claimed, because the existence reading does not name the quotient.

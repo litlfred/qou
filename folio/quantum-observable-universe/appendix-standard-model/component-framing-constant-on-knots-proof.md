@@ -1,0 +1,1 @@
+Part 1 is induction on $k$ (`invariant_pow`); part 2 follows by reaching any strand from any other (`constant_of_transitive`). In part 3 the three values agree, so $3t_i = 3Q$ and $t_i = Q$ (`lepton_framing_determined`, `nu_framing_is_zero`, `e_framing_is_neg_one`). $\square$

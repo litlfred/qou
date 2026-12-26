@@ -1,0 +1,5 @@
+*Let $K$ be an integral domain and $q, p \in K$ with $q, p \ne 0$, $q^2 + 1 \ne 0$, $p^2 + 1 \ne 0$, $q^4 + q^2 + 1 \ne 0$, $p^4 + p^2 + 1 \ne 0$. Inside one $K$-algebra let $g_0, g_1$ generate a copy of $H_3(q)$ and $h_0, h_1$ a commuting copy of $H_3(p)$, both with the relation $x^2 = (r^2 - 1)x + r^2$ for parameter $r \in \{q, p\}$. Put $E_+(x) = x + 1$, $E_-(x) = r^2 - x$, and for weights $t = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ let*
+$$X_i = \sum_{\alpha, \beta \in \{+,-\}} t_{\alpha\beta}\, E_\alpha(g_i)\, E_\beta(h_i).$$
+*Assume $a \ne 0$, and that the four products of the explicit Specht, trivial and sign elements of the two copies ($y_V y_W$, $z_V y_W$, $y_V z_W$, $y_V s_W$) are torsion-free. If $X_0 X_1 X_0 = X_1 X_0 X_1$, then there are $x_\pm, y_\pm \in K$ with*
+$$(x_+ - x_-)(x_+ + x_- q^2)(x_+ q^2 + x_-) = 0, \qquad (y_+ - y_-)(y_+ + y_- p^2)(y_+ p^2 + y_-) = 0,$$
+*and $a\,t = \begin{pmatrix} x_+ y_+ & x_+ y_- \\ x_- y_+ & x_- y_- \end{pmatrix}$: the rescaled weight matrix is a product of a point on one of three flavour Hecke lines and a point on one of three colour Hecke lines (nine product lines).*

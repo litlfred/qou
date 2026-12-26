@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-one-cup-magnetic-coefficient-sign",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:one-cup-magnetic-coefficient-sign",
+  "kind": "proposition",
+  "title": "The one-cup magnetic coefficient is minus d times the cup trace ratio, and it is never positive when pair projections are weighted non-negatively",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-balanced-vertex-acts-trivially-on-vacuum-quotient"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-one-cup-magnetic-coefficient-sign"
+  ],
+  "tags": [
+    "magnetic-vertex",
+    "muon-g-2",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.StandardModel.MagneticCupTraceWeight.coeff_nonpos_of_pair_weight_nonneg",
+  "text": "one-cup-magnetic-coefficient-sign.md",
+  "provenance": "authored"
+}

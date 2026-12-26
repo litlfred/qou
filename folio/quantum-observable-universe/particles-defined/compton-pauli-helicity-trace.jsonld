@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-compton-pauli-helicity-trace",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:compton-pauli-helicity-trace",
+  "kind": "proposition",
+  "title": "The polarised Compton trace with a Pauli vertex, linear in the anomalous moment, is an explicit polynomial times the trace of one in every algebra with the Clifford relations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-dirac-trace-identities",
+    "papers/quantum-observable-universe/blocks/prop-electron-anomalous-moment-sum-rule"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-compton-pauli-helicity-trace"
+  ],
+  "tags": [
+    "compton-scattering",
+    "pauli-vertex",
+    "clifford-algebra",
+    "ward-identity"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ComptonHelicityTrace.T4_eq",
+  "text": "compton-pauli-helicity-trace.md",
+  "provenance": "authored"
+}

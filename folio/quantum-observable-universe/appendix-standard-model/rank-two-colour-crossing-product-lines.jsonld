@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-rank-two-colour-crossing-product-lines",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:rank-two-colour-crossing-product-lines",
+  "kind": "proposition",
+  "title": "A crossing of a flavour and a colour Hecke pair that satisfies the braid relation lies on a product of a flavour Hecke line and a colour Hecke line",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-three-higher-actions"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-rank-two-colour-crossing-product-lines"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "colour",
+    "flavour",
+    "braid-relation"
+  ],
+  "leanRef": "qou:QOU.StandardModel.RankTwoColourJunction.BlockAlgebra.HeckePair.product_of_braid",
+  "text": "rank-two-colour-crossing-product-lines.md",
+  "provenance": "authored"
+}

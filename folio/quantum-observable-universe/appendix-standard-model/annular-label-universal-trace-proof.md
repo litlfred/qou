@@ -1,0 +1,1 @@
+$\ell(ab) - \ell(ba) = \ell(ab - ba) = 0$ (`label_mul_comm`). A trace kills every commutator, hence the span of commutators (`commutators_le_ker`), so it factors through the quotient; the factorisation is unique because $\ell$ is surjective (`trace_factors`), and the last statement follows (`trace_eq_of_label_eq`). $\square$

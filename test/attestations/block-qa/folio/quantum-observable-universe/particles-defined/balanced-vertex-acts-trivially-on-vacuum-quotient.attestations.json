@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particles-defined/balanced-vertex-acts-trivially-on-vacuum-quotient",
+    "path": "folio/quantum-observable-universe/particles-defined/balanced-vertex-acts-trivially-on-vacuum-quotient"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "43c5fd38b7a8",
+          "ts": "de643080510a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b470d2e5aacb079635f533103f264cd8d8cd3670",
+        "evidence": "Independent review agent read prop:balanced-vertex-acts-trivially-on-vacuum-quotient and prf:balanced-vertex-acts-trivially-on-vacuum-quotient against the cited Lean on 2026-12-26; 31 findings across the batch (4 errors, 27 minor) were all fixed before this verdict; Lean refs checked with #check."
+      }
+    ]
+  }
+}

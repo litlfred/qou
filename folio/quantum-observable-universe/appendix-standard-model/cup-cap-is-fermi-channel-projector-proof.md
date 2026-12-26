@@ -1,0 +1,1 @@
+$\sigma e = qe - e^2 = qe - (q + q^{-1})e = -q^{-1}e$ (`sigma_mul_e`). If $\sigma x = -q^{-1}x$ then $ex = qx - \sigma x = (q + q^{-1})x$ (`e_mul_of_fermi`). Finally $(ce)^2 = c^2[2]e = ce$, and $\sigma(ce) = c\,\sigma e = -q^{-1}ce$ (`fermi_idempotent`). $\square$

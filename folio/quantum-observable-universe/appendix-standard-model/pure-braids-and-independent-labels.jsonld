@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pure-braids-and-independent-labels",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pure-braids-and-independent-labels",
+  "kind": "proposition",
+  "title": "With at least two strand labels, a braid fixes every labelling exactly when it is pure, so independent constituent labels force one strand per constituent",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pure-braids-and-independent-labels"
+  ],
+  "tags": [
+    "pure-braid",
+    "strand-labels",
+    "named-choice-n26"
+  ],
+  "leanRef": "qou:QOU.StandardModel.PureBraidConjugacyClass.fixedCount_eq_card_pow_iff",
+  "text": "pure-braids-and-independent-labels.md",
+  "provenance": "authored"
+}
