@@ -25,6 +25,11 @@ The converse is `OperatorSelectionLP.feasible_and_bounded`: a certified pair for
 feasibility and boundedness, by weak duality. So the class is inhabited exactly when the
 primal is feasible and bounded below (`nonempty_hasFiniteLPDuality_iff`).
 
+For this LP the lower bound is automatic: `x ≥ -M` and `Σ x = n_target` put the feasible set
+in a box (`abs_le_of_primalFeasible`), so the objective is bounded below
+(`primalObj_bounded_below`) and the class is inhabited exactly when the primal is feasible
+(`nonempty_hasFiniteLPDuality_iff_feasible`).
+
 Reference: A. Schrijver, *Theory of Linear and Integer Programming*, Wiley 1986, §7.4.
 -/
 
@@ -300,5 +305,52 @@ theorem nonempty_hasFiniteLPDuality_iff :
     obtain ⟨x, y₀, y, w, hx, hy, he⟩ := lp.exists_optimal_pair hpf v hlb
     exact ⟨{ x := x, y₀ := y₀, y := y, w := w, primal_feasible := hx, dual_feasible := hy
              dualityGapZero := by unfold duality_gap; rw [he, sub_self, abs_zero] }⟩
+
+omit [DecidableEq lp.Λ] in
+/-- A feasible point is bounded above coordinatewise: `xᵢ + M` is one non-negative term of
+`Σⱼ (xⱼ + M) = n_target + |Λ| M`. -/
+theorem le_of_primalFeasible {x : lp.Λ → ℝ} (hx : lp.PrimalFeasible x) (i : lp.Λ) :
+    x i ≤ lp.nTarget + (Fintype.card lp.Λ : ℝ) * lp.M - lp.M := by
+  have h : x i + lp.M ≤ ∑ j, (x j + lp.M) :=
+    Finset.single_le_sum (f := fun j => x j + lp.M) (fun j _ => by linarith [hx.2.2 j])
+      (Finset.mem_univ i)
+  rw [Finset.sum_add_distrib, hx.1, Finset.sum_const, nsmul_eq_mul, Finset.card_univ] at h
+  linarith
+
+omit [DecidableEq lp.Λ] in
+/-- The feasible set lies in a box: `|xᵢ| ≤ |n_target| + (|Λ| + 1) |M|`. -/
+theorem abs_le_of_primalFeasible {x : lp.Λ → ℝ} (hx : lp.PrimalFeasible x) (i : lp.Λ) :
+    |x i| ≤ |lp.nTarget| + ((Fintype.card lp.Λ : ℝ) + 1) * |lp.M| := by
+  have h1 := lp.le_of_primalFeasible hx i
+  have h2 := hx.2.2 i
+  have hN : (Fintype.card lp.Λ : ℝ) * lp.M ≤ (Fintype.card lp.Λ : ℝ) * |lp.M| :=
+    mul_le_mul_of_nonneg_left (le_abs_self _) (Nat.cast_nonneg _)
+  have hN0 : 0 ≤ (Fintype.card lp.Λ : ℝ) * |lp.M| :=
+    mul_nonneg (Nat.cast_nonneg _) (abs_nonneg _)
+  have hn := le_abs_self lp.nTarget
+  have hn0 := abs_nonneg lp.nTarget
+  have hM := le_abs_self lp.M
+  have hM' := neg_le_abs lp.M
+  rw [abs_le, add_mul, one_mul]
+  constructor <;> linarith
+
+omit [DecidableEq lp.Λ] in
+/-- **The objective is bounded below on the feasible set**, with no hypothesis: the box
+`x ≥ -M` together with `Σ x = n_target` bounds every coordinate. -/
+theorem primalObj_bounded_below :
+    ∃ v, ∀ x, lp.PrimalFeasible x → v ≤ lp.primalObj x := by
+  set B := |lp.nTarget| + ((Fintype.card lp.Λ : ℝ) + 1) * |lp.M|
+  refine ⟨∑ i, -(|lp.t i| * B), fun x hx => Finset.sum_le_sum fun i _ => ?_⟩
+  have hb : |lp.t i * x i| ≤ |lp.t i| * B := by
+    rw [abs_mul]; exact mul_le_mul_of_nonneg_left (lp.abs_le_of_primalFeasible hx i) (abs_nonneg _)
+  linarith [neg_abs_le (lp.t i * x i)]
+
+/-- **Every feasible operator-selection LP has an optimal pair with zero gap.** The
+boundedness hypothesis of `nonempty_hasFiniteLPDuality_iff` is automatic here
+(`primalObj_bounded_below`), so feasibility alone decides whether the class is inhabited. -/
+theorem nonempty_hasFiniteLPDuality_iff_feasible :
+    Nonempty (HasFiniteLPDuality lp) ↔ ∃ x, lp.PrimalFeasible x :=
+  ⟨fun h => (lp.nonempty_hasFiniteLPDuality_iff.mp h).1,
+   fun hpf => lp.nonempty_hasFiniteLPDuality_iff.mpr ⟨hpf, lp.primalObj_bounded_below⟩⟩
 
 end QOU.BraidKnot.OperatorSelectionLP
