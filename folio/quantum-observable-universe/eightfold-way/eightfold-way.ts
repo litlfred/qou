@@ -68,6 +68,7 @@ export default chapter({
         "mass-ansatz-content-dichotomy-proof",
         "vector-meson-nonet",
         "strange-fusion-pair-selection-and-dashen-shift",
+        "meson-fusion-reading-not-selected",
         "strange-down-ratio-no-word",
         "strange-down-ratio-no-word-proof",
         "strange-down-ratio-subword-scope",
