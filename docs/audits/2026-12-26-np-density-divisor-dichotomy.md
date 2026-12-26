@@ -1,6 +1,6 @@
 # The neutron–proton divisor: a derived count and a density reading give no split (2026-12-26)
 
-Bean qou-v3oz. Thread "Derive the 12 in the proton mass formula". Docs only: nothing is wired, no scored row moves. Owner card pending (2026-12-26). No measured value is used.
+Bean qou-v3oz. Thread "Derive the 12 in the proton mass formula". Docs only: nothing is wired, no scored row moves. Owner card 2026-12-26 12:39:04Z: "Keep the mixed cell, named". No measured value is used.
 
 ## Setting
 `def:sector-labelled-mass` and the R2 cell: on each nucleon weight space W_μ (rank 3, μ = ±1 for p, n), the cell is
