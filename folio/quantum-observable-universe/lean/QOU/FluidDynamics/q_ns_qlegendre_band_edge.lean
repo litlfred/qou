@@ -66,7 +66,14 @@ theorem Rcz_pow_eq_Rc (q : Kˣ) (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1
   unfold Rc
   rw [hkap, ← nf_eq_nfc hp (s + 1), hj]
   unfold nf Rcz
-  field_simp
+  generalize ((q : K) * q) ^ (s + 1) = Z at hz ⊢
+  generalize (q : K) * q = x at h1 ⊢
+  rw [div_div, div_pow, mul_pow, div_mul_div_comm,
+    show (x - 1) ^ 2 * Z ^ 2 * ((x * Z ^ 2 - 1) * (x ^ 2 * Z ^ 2 - 1) ^ 2 * (x ^ 3 * Z ^ 2 - 1)) =
+      Z ^ 2 * ((x - 1) ^ 2 * (x * Z ^ 2 - 1) * (x ^ 2 * Z ^ 2 - 1) ^ 2 * (x ^ 3 * Z ^ 2 - 1)) by ring,
+    show (Z - 1) ^ 2 * (x ^ 2 * Z ^ 2 * (x * Z - 1) ^ 4) =
+      Z ^ 2 * ((Z - 1) ^ 2 * x ^ 2 * (x * Z - 1) ^ 4) by ring,
+    mul_div_mul_left _ _ (pow_ne_zero 2 hz)]
 
 section Ordered
 

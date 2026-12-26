@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:20:25.609444+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T15:57:27.607533+00:00",
+  "commitSha": "f621a6b2c32deefa4c89f09a8b266608bb9df506",
   "assertions": [
     {
       "name": "all_22_witnesses_across_all_8_regimes_verified",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 12,
   "computation": "forty-four-decade-scale-spanning-closure-capstone",
   "scriptFile": "forty_four_decade_scale_spanning_closure_probe.py",
   "scriptHash": "4ac30d063dda",
@@ -107,7 +107,7 @@
     "regimes_covered": 8,
     "upstream_witnesses_verified": 22,
     "upstream_witnesses_total": 22,
-    "upstream_certified_assertions_total": 332,
+    "upstream_certified_assertions_total": 331,
     "sympy_exact_checks": {
       "r1_starobinsky_attractor_exact": true,
       "r2_sirlin_mw_difference_factorization": true,
@@ -371,8 +371,8 @@
         "path": "computations/standard_model/cosmology-relic-neutrino-and-recombination-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 21,
-        "assertions_total": 21,
+        "assertions_passed": 20,
+        "assertions_total": 20,
         "sha_present": true,
         "ok": true
       },
