@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import HeckeTemperleyLieb.DisjointBlockTraceLaw
+import QOU.BringsSurface.BringUTContactResidue
 
 /-!
 # Algebraic half of `QOU.Transcendental.MassTheory.SegmentCollisionDatum`
@@ -8,6 +9,11 @@ import HeckeTemperleyLieb.DisjointBlockTraceLaw
 Per-theorem strangler (shard S2): the declarations below are algebraic (no limit, no
 analytic function, no completion) and were moved out of `QOU.Transcendental.MassTheory.SegmentCollisionDatum`
 unchanged, in the same namespace, so every downstream name still resolves.
+
+Part B (the two fundamental channels) and Part G's two residue facts followed in a later
+shard. Part B was stated over a field with `q⁻¹` and `/ (q² + 1)`; it is restated here over a
+commutative ring, with `qi` an inverse of `q` and `u` an inverse of `q² + 1` (`qou-lean-rules`
+§7c). Over a field, `qi = q⁻¹` and `u = (q² + 1)⁻¹` give back the old statements.
 -/
 
 namespace QOU.MassTheory.SegmentCollision
@@ -139,8 +145,42 @@ theorem chain3_trace (hD : DisjointBlockMultiplicative T) (n m : ℕ) (hnm : n +
 
 end PartA
 
-/-! ## Part B — the two fundamental channels -/
+/-! ## Part B — the two fundamental channels, ring-first -/
 section PartB
+
+variable {R : Type*} [CommRing R]
+
+/-- **Channel weights from a state on `span {1, g}`.** With `g = q·P_S − q⁻¹·P_A`,
+`P_S + P_A = 1`, a state of total `t` and `g`-value `z t` puts weight `t (z q + 1)/(q² + 1)`
+on Sym and `t q (q − z)/(q² + 1)` on Alt. Here `qi` is an inverse of `q` and `u` an
+inverse of `q² + 1`. -/
+theorem channel_weights (q qi z t wS wA u : R) (hq : q * qi = 1) (hu : (q ^ 2 + 1) * u = 1)
+    (h1 : wS + wA = t) (h2 : q * wS - qi * wA = z * t) :
+    wS = t * (z * q + 1) * u ∧ wA = t * q * (q - z) * u := by
+  have hS : wS * (q ^ 2 + 1) = t * (z * q + 1) := by
+    linear_combination q * h2 + wA * hq + h1
+  constructor
+  · linear_combination u * hS - wS * hu
+  · linear_combination h1 - u * hS + wS * hu - t * hu
+
+/-- **Convention D channel weights.** At `z = q³/(q² + 1)` (here `q³ u`) the Sym and Alt
+weights are `t (q⁴ + q² + 1)/(q² + 1)²` and `t q²/(q² + 1)²`. -/
+theorem channel_weights_conventionD (q qi t wS wA u : R) (hq : q * qi = 1)
+    (hu : (q ^ 2 + 1) * u = 1) (h1 : wS + wA = t) (h2 : q * wS - qi * wA = q ^ 3 * u * t) :
+    wS = t * (q ^ 4 + q ^ 2 + 1) * u ^ 2 ∧ wA = t * q ^ 2 * u ^ 2 := by
+  obtain ⟨hS, hA⟩ := channel_weights q qi (q ^ 3 * u) t wS wA u hq hu h1 h2
+  constructor
+  · rw [hS]; linear_combination (-(t * u)) * hu
+  · rw [hA]; linear_combination (-(t * q ^ 2 * u)) * hu
+
+/-- **Both channels are live under convention D** (`t ≠ 0`): the Alt weight
+`t q²/(q² + 1)²` does not vanish, so the two-box bridge is not annihilated. -/
+theorem alt_weight_ne_zero_conventionD (q qi t u : R) (hq : q * qi = 1)
+    (hu : (q ^ 2 + 1) * u = 1) (ht : t ≠ 0) : t * q ^ 2 * u ^ 2 ≠ 0 := by
+  intro h
+  apply ht
+  linear_combination qi ^ 2 * (q ^ 2 + 1) ^ 2 * h
+    - t * ((q * qi + 1) * ((q ^ 2 + 1) * u) ^ 2 * hq + ((q ^ 2 + 1) * u + 1) * hu)
 
 end PartB
 
@@ -179,6 +219,19 @@ manifold, so `E` is **covariant**: `E (π − θ) ℓ = E θ (−ℓ)`. Then:
 What is derived is where chirality enters (through `ℓ` alone) and that it cannot cancel
 (`ℓ ≠ −ℓ` mod 1). -/
 section PartG
+open QOU.Brings.UTContactChirality
+
+/-- **The Bring residue is not its own mirror in `ℚ/ℤ`**: no integer shift takes `1/6` to `−1/6`. -/
+theorem bring_residue_not_self_mirror :
+    ∀ n : ℤ, -fibreLinkingResidue (-6) ≠ fibreLinkingResidue (-6) + n := by
+  intro n h
+  exact fibre_linking_residue_chiral ⟨-n, by push_cast; linarith⟩
+
+/-- **The canonical residue is not its own mirror either** (geodesic ruling, `ℓ = −1/6`). -/
+theorem canonical_residue_not_self_mirror :
+    ∀ n : ℤ, -canonicalResidue ≠ canonicalResidue + n := by
+  intro n h
+  exact canonicalResidue_chiral ⟨-n, by push_cast; linarith⟩
 
 end PartG
 

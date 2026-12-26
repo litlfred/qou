@@ -2120,6 +2120,7 @@ import QOU.BringsSurface.BringSpanningTreeCount
 import QOU.BringsSurface.BringSymmetryCharacterTable
 import QOU.BringsSurface.BringSystoleTorusSkein
 import QOU.BringsSurface.BringTetraplecticMotivicBridge
+import QOU.BringsSurface.BringUTContactResidue
 import QOU.BringsSurface.BringsSurfaceRoot
 import QOU.BringsSurface.ChartAlgebraCommRing
 import QOU.BringsSurface.ChartCartanOneSidedIdeals
@@ -3354,6 +3355,7 @@ import QOU.InformationTheory.PNeqNpWallUnification
 import QOU.InformationTheory.PolyGrowthAlgebra
 import QOU.InformationTheory.PvsNPBoundary
 import QOU.InformationTheory.QBirchSwinnertonDyer
+import QOU.InformationTheory.QCollatzGap
 import QOU.InformationTheory.QGLPolyJetAndBringGaugeBridges
 import QOU.InformationTheory.QGameOfLife
 import QOU.InformationTheory.QGeometricLanglands

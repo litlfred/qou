@@ -31,7 +31,7 @@ history except its trace, so it cannot tell two particles with the same trace ap
 probe `segment_collision_probe.py` measures the dichotomy: one segment from each, the local
 ratio is exactly `z` for every pair; two segments from either side, it is not.
 
-## Part B — the two fundamental channels (generic field)
+## Part B — the two fundamental channels (generic commutative ring)
 
 On `□ ⊗ □ = Sym ⊕ Alt`, `g` acts as `q` and `−q⁻¹`. A state with total `t` and
 `g`-expectation `z t` puts weight `t (z q + 1)/(q² + 1)` on Sym and `t q (q − z)/(q² + 1)`
@@ -59,20 +59,19 @@ the reflection.
 angle, with the two clauses that make the selection well posed (minimiser, unique).
 §3b-cond: the consequence is stated as a theorem taking the class as hypothesis.
 
-§7c: Parts A and B over generic `R` / field `K`; Parts C and D over `ℝ` because
+§7c: Parts A and B over a generic commutative ring `R`; Parts C and D over `ℝ` because
 `Real.cos`, the integral and the order on angles are archimedean.
 
 -- Ref: [manuscript] rem:light-cone-affine; meridian-exceptional-divisor-note;
    lem:bring-cone-reeb-quaternionic-twist; bean qou-jfx8 (reformulation), qou-pzsi
    (route 1, flowed O'Hara link energy), qou-uh5f (Möbius constant)
 
-Archimedean step: T3 `channel_weights`. The remaining 6 statement(s) of this file are one per module in the `SegmentCollisionDatum/` chain; import `QOU.Transcendental.MassTheory.SegmentCollisionDatum.ChiralOfResidueOdd` for all of them.
+This root keeps the analytic definitions `segKernel` and `segEnergy`; Parts A, B and G's algebraic statements are in `QOU.Core.SegmentCollisionDatumAlgebra`. The 6 statement(s) of Parts C, D and G that use the real place are one per module in the `SegmentCollisionDatum/` chain; import `QOU.Transcendental.MassTheory.SegmentCollisionDatum.ChiralOfResidueOdd` for all of them.
 
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import HeckeTemperleyLieb.DisjointBlockTraceLaw
-import QOU.Transcendental.BringsSurface.BringUTContactChirality
 import QOU.Core.SegmentCollisionDatumAlgebra
 
 namespace QOU.MassTheory.SegmentCollision
@@ -118,60 +117,11 @@ Prior art: the same law was MEASURED on the production chains,
 end PartA
 
 
-/-! ## Part B — the two fundamental channels -/
+/-! ## Part B — the two fundamental channels
 
-
-section PartB
-
-
-variable {K : Type*} [Field K]
-
-
-/-- **Channel weights from a state on `span {1, g}`.** With `g = q·P_S − q⁻¹·P_A`,
-`P_S + P_A = 1`, a state of total `t` and `g`-value `z t` has these weights. -/
-theorem channel_weights (q z t wS wA : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (h1 : wS + wA = t) (h2 : q * wS - q⁻¹ * wA = z * t) :
-    wS = t * (z * q + 1) / (q ^ 2 + 1) ∧ wA = t * q * (q - z) / (q ^ 2 + 1) := by
-  have hA : wA = t - wS := by linear_combination h1
-  have hS : wS * (q ^ 2 + 1) = t * (z * q + 1) := by
-    subst hA
-    field_simp at h2
-    linear_combination h2
-  refine ⟨by field_simp; linear_combination hS, ?_⟩
-  rw [hA]
-  field_simp
-  linear_combination -hS
-
-section PartB
-variable {K : Type*} [Field K]
-
-/-- **Convention D channel weights.** At `z = q³/(q²+1)` the Sym and Alt weights are
-`t (q⁴+q²+1)/(q²+1)²` and `t q²/(q²+1)²`. -/
-theorem channel_weights_conventionD (q t wS wA : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (h1 : wS + wA = t) (h2 : q * wS - q⁻¹ * wA = q ^ 3 / (q ^ 2 + 1) * t) :
-    wS = t * (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 ∧
-      wA = t * q ^ 2 / (q ^ 2 + 1) ^ 2 := by
-  obtain ⟨hS, hA⟩ := channel_weights q (q ^ 3 / (q ^ 2 + 1)) t wS wA hq hq2 h1 h2
-  constructor
-  · rw [hS]; field_simp; ring
-  · rw [hA]; field_simp; ring
-
-
-end PartB
-
-section PartB
-variable {K : Type*} [Field K]
-
-/-- **Both channels are live under convention D** (`t ≠ 0`): the Alt weight
-`t q²/(q²+1)²` does not vanish, so the two-box bridge is not annihilated. -/
-theorem alt_weight_ne_zero_conventionD (q t : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (ht : t ≠ 0) : t * q ^ 2 / (q ^ 2 + 1) ^ 2 ≠ 0 := by
-  exact div_ne_zero (mul_ne_zero ht (pow_ne_zero 2 hq)) (pow_ne_zero 2 hq2)
-
-
-end PartB
-
-end PartB
+Stated over a commutative ring (`q` and `q² + 1` given with inverses) in
+`QOU.Core.SegmentCollisionDatumAlgebra`: `channel_weights`, `channel_weights_conventionD`,
+`alt_weight_ne_zero_conventionD`. -/
 
 
 /-! ## Part C — the local O'Hara cross term is chirality-blind -/
@@ -191,29 +141,9 @@ noncomputable def segKernel (d θ s t : ℝ) : ℝ :=
 noncomputable def segEnergy (d θ ℓ : ℝ) : ℝ :=
   ∫ s in (-ℓ)..ℓ, ∫ t in (-ℓ)..ℓ, segKernel d θ s t
 
-section PartG
-open Real QOU.Brings.UTContactChirality
-
-/-- **The Bring residue is not its own mirror in `ℚ/ℤ`**: no integer shift takes `1/6` to `−1/6`. -/
-theorem bring_residue_not_self_mirror :
-    ∀ n : ℤ, -fibreLinkingResidue (-6) ≠ fibreLinkingResidue (-6) + n := by
-  intro n h
-  exact fibre_linking_residue_chiral ⟨-n, by push_cast; linarith⟩
-
-
-end PartG
-
-section PartG
-open Real QOU.Brings.UTContactChirality
-
-/-- **The canonical residue is not its own mirror either** (geodesic ruling, `ℓ = −1/6`). -/
-theorem canonical_residue_not_self_mirror :
-    ∀ n : ℤ, -canonicalResidue ≠ canonicalResidue + n := by
-  intro n h
-  exact canonicalResidue_chiral ⟨-n, by push_cast; linarith⟩
-
-
-end PartG
+/-! Part G's residue facts `bring_residue_not_self_mirror` and
+`canonical_residue_not_self_mirror` are statements over `ℚ`, in
+`QOU.Core.SegmentCollisionDatumAlgebra`. -/
 
 end PartC
 
