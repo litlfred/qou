@@ -23,3 +23,12 @@ parent: qou-8lxd
 **One statement that would close it (proposed, not proved):** the gauge fluctuation operator of the model (the q-Laplacian / heat-kernel generator of N64) acts on Vac(V) ⊗ Vac(V̄), and its heat trace has small-t growth t^{−d/2} with d = GKdim(Vac(V) ⊗ Vac(V̄)) = 2·rank V. Equivalently: spectral dimension = GK dimension for that operator. With rank V = 2 from 3(b), this gives d = 4 from the axiom. Two halves are missing: (i) the gluon's operator lives on Vac ⊗ Vac̄ (an identification today), and (ii) spectral dimension = growth dimension for it (a theorem to prove; Weyl-law type).
 
 No Lean added: the arithmetic coincidences are trivial and would add nothing. Open gap: keep todo, never close.
+
+### Update (2026-12-26T13:10Z): the heat-trace half, measured and proved
+On branch `claude/vacuum-heat-spectral-dimension-2026-12-26` (commit 4d3b61122c1, no PR, waiting for a card), `BraidKnotOctonion/QuantumPlaneHeatSpectralDimension.lean` checks lean-direct with exit 0, no sorry, standard axioms, over any strictly ordered commutative ring. The natural q-Laplacian is the cleared Casimir (`casimir_on_degree`), with eigenvalue E_m = q^{m+1}+q^{-(m+1)}−q−q^{-1} on degree m (rank m+1); on Vac⊗Vac̄ the eigenvalue is E_m + E_n.
+- `eigen_factor`: E_m = (q−1)² q^{-(m+1)} [m]_q [m+2]_q, and at q = 1 this normalises to m(m+2) (`eigN_one`).
+- `eigen_ge`: E_m ≥ q^m − 2. `modes_below`: for q > 1, E_m + E_n ≤ q^K − 2 ⇒ m, n ≤ K, so the mode count below Λ is ≤ C(K+2,2)² with K ≈ log_q Λ: polynomial in log Λ.
+- `classical_modes_below`: at q = 1 the count grows like Λ², i.e. dimension 4.
+**No-go (generic q):** at every fixed q > 1 the strict small-t heat-trace dimension is 0. The growth dimension 4 equals the heat-trace dimension only at q = 1.
+Probe `computations/probes/vacuum_heat_spectral_dimension/probe.py` (mpmath, local d(t) = −2 dlogΘ/dlog t): at q₀ = 1.10998 the peak is d = 3.710 at t ≈ 3.5; q = 1.05 gives 3.859; q = 1.01 gives 3.971; q = 1.001 gives 3.997. In the UV, d(t = 1e−6) = 0.599 for every q (log growth). The 4D window is 1 ≲ t ≲ 1/ln(q)² (≈ 92 at q₀), and d = 4 is reached only as q → 1. So "spectral dim = GK dim" fails at q₀, which weakens the closing statement proposed above: the most it can give is d ≈ 3.71 at q₀, or 4 in the q → 1 limit.
+Tension card posted to Carl (Bring chapter vs N64); exact before/after text in /mnt/project-files/alpha-s-conditional-2026-12-18/bring-n64-spacetime-tension.md.
