@@ -34,13 +34,19 @@ theorem exists_embedding_complete (hpK : (p : K) ≠ 0) {ϖ : K} (hϖ : ϖ ^ (p 
     exact isIntegral_algebraMap.neg
   haveI : Algebra.IsIntegral ℤ_[p] (Algebra.adjoin ℤ_[p] ({ϖ} : Set K)) :=
     Algebra.IsIntegral.adjoin (by rintro _ rfl; exact hint)
-  haveI : NoZeroSMulDivisors ℤ_[p] K := NoZeroSMulDivisors.iff_algebraMap_injective.mpr hinj
-  haveI : NoZeroSMulDivisors ℤ_[p] (PadicAlgCl p) := NoZeroSMulDivisors.iff_algebraMap_injective.mpr hinj2
+  haveI : NoZeroSMulDivisors ℤ_[p] K := by
+    haveI : Module.IsTorsionFree ℤ_[p] K := Module.isTorsionFree_iff_algebraMap_injective.mpr hinj
+    exact noZeroSMulDivisors_iff_right_eq_zero_of_smul.mpr fun r hr m hm =>
+      Module.IsTorsionFree.isSMulRegular (IsRegular.of_ne_zero hr) (show r • m = r • 0 by rw [hm, smul_zero])
+  haveI : NoZeroSMulDivisors ℤ_[p] (PadicAlgCl p) := by
+    haveI : Module.IsTorsionFree ℤ_[p] (PadicAlgCl p) := Module.isTorsionFree_iff_algebraMap_injective.mpr hinj2
+    exact noZeroSMulDivisors_iff_right_eq_zero_of_smul.mpr fun r hr m hm =>
+      Module.IsTorsionFree.isSMulRegular (IsRegular.of_ne_zero hr) (show r • m = r • 0 by rw [hm, smul_zero])
   let j₀ : Algebra.adjoin ℤ_[p] ({ϖ} : Set K) →ₐ[ℤ_[p]] PadicAlgCl p := IsAlgClosed.lift
   have hj₀ : Function.Injective j₀ := by
     rw [← AlgHom.coe_toRingHom, RingHom.injective_iff_ker_eq_bot]
     refine Ideal.eq_bot_of_comap_eq_bot (R := ℤ_[p]) ?_
-    rw [RingHom.comap_ker]
+    rw [Ideal.under_def, RingHom.comap_ker]
     refine (RingHom.injective_iff_ker_eq_bot _).mp ?_
     intro x y hxy
     refine hinj2 ?_

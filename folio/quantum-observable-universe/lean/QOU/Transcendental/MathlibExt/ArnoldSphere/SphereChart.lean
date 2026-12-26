@@ -74,9 +74,9 @@ lemma contDiff_sph {k : WithTop ℕ∞} : ContDiff ℝ k sph := by
   have hh := contDiff_h1 (k := k)
   refine (contDiff_piLp 2).2 fun i => ?_
   fin_cases i
-  · exact (contDiff_const.mul hh).mul (contDiff_apply ℝ ℝ (0 : Fin 3))
-  · exact (contDiff_const.mul hh).mul (contDiff_apply ℝ ℝ (1 : Fin 3))
-  · exact (contDiff_const.mul hh).mul (contDiff_apply ℝ ℝ (2 : Fin 3))
+  · exact (contDiff_const.mul hh).mul (by fun_prop)
+  · exact (contDiff_const.mul hh).mul (by fun_prop)
+  · exact (contDiff_const.mul hh).mul (by fun_prop)
   · exact contDiff_const.sub (contDiff_const.mul hh)
 
 lemma hasDerivAt_h1_line (x u : E3) :

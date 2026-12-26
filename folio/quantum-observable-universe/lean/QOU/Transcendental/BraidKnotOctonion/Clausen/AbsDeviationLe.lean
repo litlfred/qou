@@ -92,7 +92,7 @@ theorem abs_deviation_le {N k : ℕ} (hN : 4 ≤ N) (hk : 1 ≤ k) (hkN : k ≤ 
     have hstep := abs_deviation_succ (N := N) (k := m₀)
       (by omega : 1 ≤ m₀) (by omega : m₀ + 1 ≤ N - 1) hdev_m₀
     linarith [hstep]
-  rcases le_or_lt (k + 1) m₀ with hA | hA
+  rcases le_or_gt (k + 1) m₀ with hA | hA
   · -- rising range: E5c-1 directly
     have hhalf : ((k : ℝ) + 1) * (π / N) ≤ π / 2 := by
       have h := hhalf_of (k + 1) (by omega)
@@ -126,8 +126,8 @@ theorem abs_deviation_le {N k : ℕ} (hN : 4 ≤ N) (hk : 1 ≤ k) (hkN : k ≤ 
                 Real.log (2 * Real.sin ((j : ℝ) * (π / N))))
               + ∑ j ∈ Finset.Icc (m₀ + 1 + 1) k,
                   Real.log (2 * Real.sin ((j : ℝ) * (π / N))) := by
-          rw [← Nat.Ico_succ_right 1 k, ← Nat.Ico_succ_right 1 (m₀ + 1),
-            ← Nat.Ico_succ_right (m₀ + 1 + 1) k]
+          rw [← Finset.Ico_add_one_right_eq_Icc 1 k, ← Finset.Ico_add_one_right_eq_Icc 1 (m₀ + 1),
+            ← Finset.Ico_add_one_right_eq_Icc (m₀ + 1 + 1) k]
           exact (Finset.sum_Ico_consecutive _
             (by omega : 1 ≤ m₀ + 1 + 1) (by omega : m₀ + 1 + 1 ≤ k + 1)).symm
         rw [hsplit, mul_add]

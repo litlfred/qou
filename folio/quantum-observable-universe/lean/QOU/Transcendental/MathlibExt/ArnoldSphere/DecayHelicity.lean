@@ -194,7 +194,7 @@ variable {A : E3 → E3} {C c : ℝ}
 noncomputable def cut (A : E3 → E3) (r : ℝ) (x : E3) : E3 := bump (r • x) • A x
 
 lemma contDiff_cut (hA : ContDiff ℝ 2 A) (r : ℝ) : ContDiff ℝ 2 (cut A r) :=
-  (bump.contDiff.comp (contDiff_const.smul contDiff_id)).smul hA
+  (bump.contDiff.comp (contDiff_id.const_smul r)).smul hA
 
 lemma compact_cut {r : ℝ} (hr : 0 < r) : HasCompactSupport (cut A r) := by
   have h : HasCompactSupport fun x : E3 => bump (r • x) :=
@@ -216,7 +216,7 @@ lemma grad_bump (r : ℝ) (x : E3) :
 lemma curl_cut (hA : ContDiff ℝ 2 A) (r : ℝ) (x : E3) :
     curl (cut A r) x = bump (r • x) • curl A x + (r • grad (bump : E3 → ℝ) (r • x)) ⨯₃ (A x) := by
   have hb : DifferentiableAt ℝ (fun x : E3 => bump (r • x)) x :=
-    ((bump.contDiff (n := 1)).comp (contDiff_const.smul contDiff_id)).differentiable one_ne_zero _
+    ((bump.contDiff (n := 1)).comp (contDiff_id.const_smul r)).differentiable one_ne_zero _
   rw [← grad_bump]
   exact curl_smul hb (hA.differentiable (by norm_num) x)
 
@@ -346,7 +346,7 @@ theorem helicity_decay : helicity (curl A) A =
   have hr : ∀ n, 0 < r n := fun n => by positivity
   have hr1 : ∀ n, r n ≤ 1 := fun n => inv_le_one_of_one_le₀ (by simp)
   have hr0 : Tendsto r atTop (𝓝 0) := by
-    simpa [r, one_div] using tendsto_one_div_add_atTop_nhds_zero_nat 
+    simpa [r, one_div] using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
   have hev : ∀ x : E3, ∀ᶠ n in atTop, ‖r n • x‖ < 1 := by
     intro x
     have h1 : Tendsto (fun n => ‖r n • x‖) atTop (𝓝 0) := by
