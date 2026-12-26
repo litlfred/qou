@@ -1,6 +1,9 @@
 import MathlibExt.QuantumCasimir.DoubleBraiding
 import HeckeTemperleyLieb.YangBaxterBraidAction
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The braid group action on tensor powers of a weight module of a quantum group of finite type
 
@@ -125,7 +128,7 @@ noncomputable def weightBraidAction (h : Good A q a d) (D : DualSystem (bichar q
 /-- `M^{⊗n}` as a weight module. -/
 noncomputable def powWt (h : Good A q a d) (ρ : QWt q a d (Module.End A M)) :
     (n : ℕ) → QWt q a d (Module.End A (TPow A M n))
-  | 0 => triv _
+  | 0 => trivialModule _
   | n + 1 => (powWt h ρ n).tensorOf ρ h.fin.symm (h.serre _ _)
 
 /-- An operator on `M ⊗ M` that commutes with the action commutes, on any two adjacent factors, with the action on
@@ -139,9 +142,9 @@ theorem strand_comm (h : Good A q a d) (ρ : QWt q a d (Module.End A M)) {c : Mo
   | zero => exact hlast 0
   | succ n ih =>
     rw [strand]
-    split_ifs
-    · exact hlast (n + 1)
-    · exact (Comm.left ρ h.fin.symm (h.serre _ _) ih).eT
+    by_cases hi : i = n + 1
+    · rw [if_pos hi]; exact hlast (n + 1)
+    · rw [if_neg hi]; exact (Comm.left ρ h.fin.symm (h.serre _ _) ih).eT
 
 /-- **The braid group action commutes with the quantum group.** -/
 theorem weightBraidAction_comm (h : Good A q a d) (D : DualSystem (bichar q a d)) (κ : WeightPairing q a d)
