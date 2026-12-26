@@ -14,8 +14,7 @@ facts that close it without choosing any `w`:
     model's per-nucleon prediction `g_w(A) = E₀·S(⌊wA⌋)/A` is non-decreasing in
     `A` (verified for 581 values of `w` across `[0.10, 3.00]`);
   * the AME per-nucleon binding is NOT non-decreasing — it peaks at ⁴He
-    and dips at ⁶Li (the AME values are in the probe and in
-    `QOU.Observations.GrowingWidthCutMeasuredSpread`).
+    and dips at ⁶Li (the AME values are in the probe).
 
 `no_constant_scale_matches_of_mono` below is the exclusion those two facts feed:
 a model non-decreasing across two points, times ANY non-negative constant, stays
@@ -27,9 +26,8 @@ family at once.
 `best_constant_error_lower_bound_of_sq` is the quantitative form: given the spread
 of the per-isotope required rescalings, every constant misses by at least the
 square root of that spread, and `constant_error_at_least_two_of_four_le` gives the
-factor-two floor whenever the spread is at least four. The measured spread and its
-instantiation live in the comparison layer,
-`QOU.Observations.GrowingWidthCutMeasuredSpread`.
+factor-two floor whenever the spread is at least four. The measured spread is about
+4.63 (²H to ⁴He, probe value; a comparison, so prose and not Lean).
 
 WHAT IS NOT PROVED.  That `S(k)/k` is monotone for ALL `k`: it is measured
 monotone on `1..64`, which is all the light isotopes reach, and it enters here
@@ -118,8 +116,8 @@ rescalings span `[rmin, rmax]` with `4·rmin ≤ rmax`, every positive constant 
 by at least a factor of two somewhere. No square root is needed: if both ratios were
 below `2`, their product `rmax/rmin` would be below `4`.
 
-This file carries no measured values. The instantiation at the measured spread is in
-`QOU.Observations.GrowingWidthCutMeasuredSpread`, the comparison layer. -/
+This file carries no measured values. The measured spread, about 4.63, satisfies the
+hypothesis; that comparison is prose. -/
 theorem constant_error_at_least_two_of_four_le
     {rmin rmax c u v : R} (hmin : 0 < rmin) (h4 : 4 * rmin ≤ rmax) (hc : 0 < c)
     (hu : u * c = rmax) (hv : v * rmin = c) : 2 ≤ max u v := by

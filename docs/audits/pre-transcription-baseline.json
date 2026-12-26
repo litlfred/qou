@@ -4258,9 +4258,6 @@
   "QOU/StandardModel/KoideSingletDoubletEquipartition.lean": {
    "stage": 4
   },
-  "QOU/StandardModel/LeptonFramedGNSAndStrainOrder.lean": {
-   "stage": 4
-  },
   "QOU/StandardModel/LowCrossingThreeBraidTauSelection.lean": {
    "stage": 4
   },
@@ -4347,6 +4344,12 @@
   },
   "QOU/StandardModel/RankTwoColourJunction/DeligneFactor.lean": {
    "stage": 3
+  },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactorDegenerate.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactorInstance.lean": {
+   "stage": 4
   },
   "QOU/StandardModel/RankTwoColourJunction/RankOneSplit.lean": {
    "stage": 4
