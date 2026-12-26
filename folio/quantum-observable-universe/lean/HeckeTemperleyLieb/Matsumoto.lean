@@ -245,11 +245,11 @@ The two entry bounds are kept because they are the facts a reader checks when as
 symmetric group is in scope. -/
 
 theorem An_le_three (n : ℕ) (i j : Fin n) : (CoxeterMatrix.Aₙ n) i j ≤ 3 := by
-  simp only [CoxeterMatrix.Aₙ, Matrix.of_apply]
+  simp only [CoxeterMatrix.Aₙ, CoxeterMatrix.A, Matrix.of_apply]
   split_ifs <;> omega
 
 theorem An_ne_zero (n : ℕ) (i j : Fin n) (h : i ≠ j) : (CoxeterMatrix.Aₙ n) i j ≠ 0 := by
-  simp only [CoxeterMatrix.Aₙ, Matrix.of_apply, if_neg h]
+  simp only [CoxeterMatrix.Aₙ, CoxeterMatrix.A, Matrix.of_apply, if_neg h]
   split_ifs <;> omega
 
 /-- **Matsumoto's theorem for type `A`.** -/

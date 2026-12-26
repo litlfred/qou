@@ -81,7 +81,7 @@ theorem diagramHom_length (e : B ≃ B)
     calc cs.length (πW (ω.map e')) ≤ (ω.map e').length :=
           cs.length_wordProd_le _
       _ = ω.length := by rw [List.length_map]
-      _ = cs.length (πW ω) := hlen
+      _ = cs.length (πW ω) := hlen.symm
   refine le_antisymm (hle e he w) ?_
   have h2 := hle e.symm (matrixSymm_symm e he) (diagramHom cs e he w)
   rwa [diagramHom_symm_apply cs e he w] at h2
