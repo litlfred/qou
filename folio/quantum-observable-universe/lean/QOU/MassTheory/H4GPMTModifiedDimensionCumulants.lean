@@ -412,60 +412,57 @@ end H4GPMTQuantumIntegerForms
 
 section H4GPMTModifiedDimensionSigns
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- For any `q : R`, `q^4 + 1` is strictly positive in a strict ordered field. -/
+/-- For any `q : R`, `q^4 + 1` is strictly positive in a strict ordered ring. -/
 theorem pow_four_add_one_pos (q : R) : 0 < q ^ 4 + 1 := by
   positivity
 
-/-- The rank-3 hook-content Markov root `z_3 = q^5 / (q^4 + q^2 + 1)`. -/
-def z3 (q : R) : R := q ^ 5 / (q ^ 4 + q ^ 2 + 1)
+/-- The ring inverse of a positive unit is positive. -/
+theorem ringInverse_pos_of_isUnit {u : R} (hu : IsUnit u) (h : 0 < u) : 0 < Ring.inverse u :=
+  pos_of_mul_pos_right (by rw [Ring.mul_inverse_cancel u hu]; exact one_pos) h.le
 
-/-- **Root Ordering Theorem (`z_3 < z_D < q` for all `q > 0`)**:
-The Convention-D root `z_D = q^3 / (q^2 + 1)` lies strictly above the rank-3 root
-`z_3 = q^5 / (q^4 + q^2 + 1)`, with exact gap
-`zD q - z3 q = q^3 / ((q^2 + 1)(q^4 + q^2 + 1)) > 0`.
-Combined with `zD q - q < 0` (`zD_sub_self_neg_of_pos`), this explains why the 3-row
-modified quantum dimension `dMod211 q` is negative while the 4-row modified quantum
-dimension `dMod1111 q` is positive. -/
-theorem zD_sub_z3_eq (q : R) :
-    zD q - z3 q = q ^ 3 / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
-  have hq2 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
-  have hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt (pow_four_add_sq_add_one_pos q)
-  unfold zD z3
-  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  rw [div_sub_div _ _ hq2 hq421]
-  ring
+/-- The rank-3 hook-content Markov root `z_3 = q^5 (q^4 + q^2 + 1)⁻¹`, over a ring. -/
+noncomputable def z3R (q : R) : R := q ^ 5 * Ring.inverse (q ^ 4 + q ^ 2 + 1)
 
-/-- For all `q > 0`, `0 < zD q - z3 q` (`z_3 < z_D`). -/
-theorem zD_sub_z3_pos_of_pos (q : R) (hq : 0 < q) :
-    0 < zD q - z3 q := by
-  rw [zD_sub_z3_eq q]
-  exact div_pos (pow_pos hq 3) (mul_pos (sq_add_one_pos q) (pow_four_add_sq_add_one_pos q))
+/-- Ring form of the root gap `z_D − z_3 = q^3 / ((q^2 + 1)(q^4 + q^2 + 1))`. -/
+theorem zD_sub_z3R_eq (q : R) (hq2 : IsUnit (q ^ 2 + 1)) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    zD q - z3R q = q ^ 3 * Ring.inverse ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
+  have hv := Ring.mul_inverse_cancel _ hq2
+  have hw := Ring.mul_inverse_cancel _ hq421
+  simp only [zD, z3R, Ring.mul_inverse_rev]
+  linear_combination (-q ^ 3 * Ring.inverse (q ^ 2 + 1)) * hw +
+    (q ^ 5 * Ring.inverse (q ^ 4 + q ^ 2 + 1)) * hv
 
-/-- **Strict Negativity of the 3-Row GPMT Modified Quantum Dimension `d_D(S^{(2,1,1)})`**:
-For every `q > 0`, `dMod211 q < 0`. -/
-theorem dMod211_neg_of_pos (q : R) (hq : 0 < q) :
-    dMod211 q < 0 := by
+/-- Ring form of `z_3 < z_D` for `q > 0`. -/
+theorem zD_sub_z3R_pos_of_pos (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) : 0 < zD q - z3R q := by
+  rw [zD_sub_z3R_eq q hq2 hq421]
+  exact mul_pos (pow_pos hq 3) (ringInverse_pos_of_isUnit (hq2.mul hq421) (by positivity))
+
+/-- Ring form of `dMod111 q < 0` for `q > 0`. -/
+theorem dMod111_neg_of_posR (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) : dMod111 q < 0 := by
+  unfold dMod111
+  rw [neg_mul]
+  exact neg_neg_of_pos (mul_pos (pow_pos hq 3) (mul_pos
+    (ringInverse_pos_of_isUnit hq2 (by positivity))
+    (ringInverse_pos_of_isUnit hq421 (by positivity))))
+
+/-- Ring form of `dMod211 q < 0` for `q > 0`. -/
+theorem dMod211_neg_of_posR (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hq41 : IsUnit (q ^ 4 + 1)) : dMod211 q < 0 := by
   unfold dMod211
-  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  rw [neg_mul, neg_div]
-  apply neg_neg_of_pos
-  apply div_pos
-  · exact mul_pos (pow_pos hq 3) (pow_four_add_sq_add_one_pos q)
-  · exact mul_pos (pow_pos (sq_add_one_pos q) 3) (pow_four_add_one_pos q)
+  rw [neg_mul, neg_mul]
+  exact neg_neg_of_pos (mul_pos (by positivity)
+    (ringInverse_pos_of_isUnit ((hq2.pow 3).mul hq41) (by positivity)))
 
-/-- **Strict Positivity of the 4-Row GPMT Modified Quantum Dimension `d_D(S^{(1^4)})`**:
-For every `q > 0`, `0 < dMod1111 q`. -/
-theorem dMod1111_pos_of_pos (q : R) (hq : 0 < q) :
-    0 < dMod1111 q := by
+/-- Ring form of `0 < dMod1111 q` for `q > 0`. -/
+theorem dMod1111_pos_of_posR (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hq41 : IsUnit (q ^ 4 + 1)) (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) : 0 < dMod1111 q := by
   unfold dMod1111
-  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  apply div_pos
-  · exact pow_pos hq 7
-  · exact mul_pos
-      (mul_pos (pow_pos (sq_add_one_pos q) 3) (pow_four_add_one_pos q))
-      (pow_four_add_sq_add_one_pos q)
+  exact mul_pos (pow_pos hq 7)
+    (ringInverse_pos_of_isUnit (((hq2.pow 3).mul hq41).mul hq421) (by positivity))
 
 end H4GPMTModifiedDimensionSigns
 
@@ -540,18 +537,15 @@ theorem mu2_mu3_H4_eq_bridge (q : R) :
   refine ⟨h2, h3_H4, ?_⟩
   rw [h3_H4, h3]
 
-/-- **Constructive Reinforcement of the `A = 4` `≥ 3`-Row Stratum**:
-For all `q > 0`, because `dMod211 q < 0` matches the negative Springer sign `Δ_{(2,1,1)} = -3 < 0`
-while `dMod1111 q > 0` matches the positive Springer sign `Δ_{(1^4)} = +1 > 0`, **both**
-per-partition contributions `-3 * dMod211 q` and `dMod1111 q` in `sRow3GPMT_H4 q 4` are
-strictly positive (`0 < -3 * dMod211 q`, `0 < dMod1111 q`, `0 < sRow3GPMT_H4 q 4`). -/
-theorem sRow3GPMT_H4_four_both_terms_pos {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q : R) (hq : 0 < q) :
+/-- Ring form of `sRow3GPMT_H4_four_both_terms_pos`: both `A = 4` contributions are positive. -/
+theorem sRow3GPMT_H4_four_both_terms_posR [LinearOrder R] [IsStrictOrderedRing R]
+    (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     0 < -3 * dMod211 q ∧
     0 < dMod1111 q ∧
     0 < sRow3GPMT_H4 q 4 := by
-  have hd211 : dMod211 q < 0 := dMod211_neg_of_pos q hq
-  have hd1111 : 0 < dMod1111 q := dMod1111_pos_of_pos q hq
+  have hd211 : dMod211 q < 0 := dMod211_neg_of_posR q hq hq2 hq41
+  have hd1111 : 0 < dMod1111 q := dMod1111_pos_of_posR q hq hq2 hq41 hq421
   unfold sRow3GPMT_H4
   refine ⟨by linarith, hd1111, by linarith⟩
 
@@ -596,36 +590,102 @@ theorem octic_numerator_pos_of_pos [LinearOrder R] [IsStrictOrderedRing R]
   have h3 : 0 < 2 * q ^ 2 := mul_pos zero_lt_two (pow_pos hq 2)
   linarith
 
-/-- **Strict Negativity of the Per-Partition GPMT 4-Body Mayer Cumulant `mu4GPMT_H4`**:
-For every `q > 0`, `mu4GPMT_H4 q < 0`, so the per-partition `H_4(q)` GPMT modified-dimension
-weighting preserves the physical `(μ₂ = 0, μ₃ > 0, μ₄ < 0)` nuclear binding sign window. -/
-theorem mu4GPMT_H4_neg_of_pos {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q : R) (hq : 0 < q) :
+/-- Ring form of `mu4GPMT_H4_neg_of_pos`. -/
+theorem mu4GPMT_H4_neg_of_posR [LinearOrder R] [IsStrictOrderedRing R]
+    (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     mu4GPMT_H4 q < 0 := by
-  have hq2 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
-  have hq41 : q ^ 4 + 1 ≠ 0 := ne_of_gt (pow_four_add_one_pos q)
-  have hq421 : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt (pow_four_add_sq_add_one_pos q)
-  rw [mu4GPMT_H4_closed_form q (isUnit_iff_ne_zero.mpr hq2) (isUnit_iff_ne_zero.mpr hq41)
-    (isUnit_iff_ne_zero.mpr hq421), Ring.inverse_eq_inv', ← div_eq_mul_inv, neg_mul, neg_div]
-  apply neg_neg_of_pos
-  apply div_pos
-  · exact mul_pos (pow_pos hq 3) (octic_numerator_pos_of_pos q hq)
-  · exact mul_pos
-      (mul_pos (pow_pos (sq_add_one_pos q) 3) (pow_four_add_one_pos q))
-      (pow_four_add_sq_add_one_pos q)
+  rw [mu4GPMT_H4_closed_form q hq2 hq41 hq421, neg_mul, neg_mul]
+  exact neg_neg_of_pos (mul_pos (mul_pos (pow_pos hq 3) (octic_numerator_pos_of_pos q hq))
+    (ringInverse_pos_of_isUnit (((hq2.pow 3).mul hq41).mul hq421) (by positivity)))
 
-/-- **Combined Sign-Window Theorem for the Per-Partition `H_3(q)` / `H_4(q)` GPMT Cumulants**:
-For all `q > 0`, `mu2GPMT_H4 q = 0`, `0 < mu3GPMT_H4 q`, and `mu4GPMT_H4 q < 0`. -/
-theorem h4_gpmt_cumulant_sign_window {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q : R) (hq : 0 < q) :
+/-- Ring form of `h4_gpmt_cumulant_sign_window`. -/
+theorem h4_gpmt_cumulant_sign_windowR [LinearOrder R] [IsStrictOrderedRing R]
+    (q : R) (hq : 0 < q) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^ 4 + 1))
+    (hq421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     mu2GPMT_H4 q = 0 ∧
     0 < mu3GPMT_H4 q ∧
     mu4GPMT_H4 q < 0 := by
   rcases mu2_mu3_H4_eq_bridge q with ⟨h2, h3, _⟩
-  have hd111 : dMod111 q < 0 := dMod111_neg_of_pos q hq
-  refine ⟨h2, by linarith, mu4GPMT_H4_neg_of_pos q hq⟩
+  have hd111 : dMod111 q < 0 := dMod111_neg_of_posR q hq hq2 hq421
+  refine ⟨h2, by linarith, mu4GPMT_H4_neg_of_posR q hq hq2 hq41 hq421⟩
 
 end PerPartitionGPMTCumulants
+
+/-! ## Section 5: Ordered-field forms (corollaries of the ring forms above) -/
+
+section H4GPMTOrderedFieldCorollaries
+
+variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+
+private theorem units3 (q : R) :
+    IsUnit (q ^ 2 + 1) ∧ IsUnit (q ^ 4 + 1) ∧ IsUnit (q ^ 4 + q ^ 2 + 1) :=
+  ⟨isUnit_iff_ne_zero.mpr (sq_add_one_pos q).ne', isUnit_iff_ne_zero.mpr (pow_four_add_one_pos q).ne',
+    isUnit_iff_ne_zero.mpr (pow_four_add_sq_add_one_pos q).ne'⟩
+
+/-- The rank-3 hook-content Markov root `z_3 = q^5 / (q^4 + q^2 + 1)`. -/
+def z3 (q : R) : R := q ^ 5 / (q ^ 4 + q ^ 2 + 1)
+
+theorem z3_eq_z3R (q : R) : z3 q = z3R q := by
+  simp only [z3, z3R, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- **Root Ordering Theorem (`z_3 < z_D < q` for all `q > 0`)**:
+The Convention-D root `z_D = q^3 / (q^2 + 1)` lies strictly above the rank-3 root
+`z_3 = q^5 / (q^4 + q^2 + 1)`, with exact gap
+`zD q - z3 q = q^3 / ((q^2 + 1)(q^4 + q^2 + 1)) > 0`.
+Combined with `zD q - q < 0` (`zD_sub_self_neg_of_pos`), this explains why the 3-row
+modified quantum dimension `dMod211 q` is negative while the 4-row modified quantum
+dimension `dMod1111 q` is positive. -/
+theorem zD_sub_z3_eq (q : R) :
+    zD q - z3 q = q ^ 3 / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
+  obtain ⟨u2, -, u421⟩ := units3 q
+  rw [z3_eq_z3R, zD_sub_z3R_eq q u2 u421, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- For all `q > 0`, `0 < zD q - z3 q` (`z_3 < z_D`). -/
+theorem zD_sub_z3_pos_of_pos (q : R) (hq : 0 < q) :
+    0 < zD q - z3 q := by
+  obtain ⟨u2, -, u421⟩ := units3 q
+  rw [z3_eq_z3R]; exact zD_sub_z3R_pos_of_pos q hq u2 u421
+
+/-- **Strict Negativity of the 3-Row GPMT Modified Quantum Dimension `d_D(S^{(2,1,1)})`**:
+For every `q > 0`, `dMod211 q < 0`. -/
+theorem dMod211_neg_of_pos (q : R) (hq : 0 < q) :
+    dMod211 q < 0 :=
+  dMod211_neg_of_posR q hq (units3 q).1 (units3 q).2.1
+
+/-- **Strict Positivity of the 4-Row GPMT Modified Quantum Dimension `d_D(S^{(1^4)})`**:
+For every `q > 0`, `0 < dMod1111 q`. -/
+theorem dMod1111_pos_of_pos (q : R) (hq : 0 < q) :
+    0 < dMod1111 q :=
+  dMod1111_pos_of_posR q hq (units3 q).1 (units3 q).2.1 (units3 q).2.2
+
+/-- **Constructive Reinforcement of the `A = 4` `≥ 3`-Row Stratum**:
+For all `q > 0`, because `dMod211 q < 0` matches the negative Springer sign `Δ_{(2,1,1)} = -3 < 0`
+while `dMod1111 q > 0` matches the positive Springer sign `Δ_{(1^4)} = +1 > 0`, **both**
+per-partition contributions `-3 * dMod211 q` and `dMod1111 q` in `sRow3GPMT_H4 q 4` are
+strictly positive (`0 < -3 * dMod211 q`, `0 < dMod1111 q`, `0 < sRow3GPMT_H4 q 4`). -/
+theorem sRow3GPMT_H4_four_both_terms_pos (q : R) (hq : 0 < q) :
+    0 < -3 * dMod211 q ∧
+    0 < dMod1111 q ∧
+    0 < sRow3GPMT_H4 q 4 :=
+  sRow3GPMT_H4_four_both_terms_posR q hq (units3 q).1 (units3 q).2.1 (units3 q).2.2
+
+/-- **Strict Negativity of the Per-Partition GPMT 4-Body Mayer Cumulant `mu4GPMT_H4`**:
+For every `q > 0`, `mu4GPMT_H4 q < 0`, so the per-partition `H_4(q)` GPMT modified-dimension
+weighting preserves the physical `(μ₂ = 0, μ₃ > 0, μ₄ < 0)` nuclear binding sign window. -/
+theorem mu4GPMT_H4_neg_of_pos (q : R) (hq : 0 < q) :
+    mu4GPMT_H4 q < 0 :=
+  mu4GPMT_H4_neg_of_posR q hq (units3 q).1 (units3 q).2.1 (units3 q).2.2
+
+/-- **Combined Sign-Window Theorem for the Per-Partition `H_3(q)` / `H_4(q)` GPMT Cumulants**:
+For all `q > 0`, `mu2GPMT_H4 q = 0`, `0 < mu3GPMT_H4 q`, and `mu4GPMT_H4 q < 0`. -/
+theorem h4_gpmt_cumulant_sign_window (q : R) (hq : 0 < q) :
+    mu2GPMT_H4 q = 0 ∧
+    0 < mu3GPMT_H4 q ∧
+    mu4GPMT_H4 q < 0 :=
+  h4_gpmt_cumulant_sign_windowR q hq (units3 q).1 (units3 q).2.1 (units3 q).2.2
+
+end H4GPMTOrderedFieldCorollaries
 
 end H4GPMTModifiedDimensionCumulants
 end QOU.MassTheory
