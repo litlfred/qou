@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "flambaum2006-th229",
+  "type": "article-journal",
+  "title": "Enhanced Effect of Temporal Variation of the Fine Structure Constant and the Strong Interaction in 229Th",
+  "author": [
+    {
+      "family": "Flambaum",
+      "given": "V. V."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "volume": "97",
+  "issue": "9",
+  "page": "092502",
+  "DOI": "10.1103/PhysRevLett.97.092502",
+  "URL": "https://doi.org/10.1103/PhysRevLett.97.092502"
+}
