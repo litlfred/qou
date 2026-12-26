@@ -454,4 +454,76 @@ end LPKnownGram
 #guard_msgs in
 #eval decideStableLP3 []
 
+/-! ## The Gram matrix in the standard basis
+
+`G_vw = tr_M(T_v T_w) = Σ_{(λ,T)} w_λ · (ρ_λ(T_v T_w))_{T,T}`, computed from the seminormal
+representations: `T_v T_w` is the word `redWord v ++ redWord w`, and its diagonal entry on the
+tableau `T` is `genWord … (vec T) T`. With this `G`, the LP check reads the Hecke normal-form
+coordinates of the word directly. -/
+
+section LPStandardGram
+
+open QOU.Core.HeckeWedderburnData QOU.Core.HeckeNormalForm QOU.Core.HeckeNormalFormBasis
+open QOU.BraidKnot.SeminormalGeneral (ratData vec)
+
+/-- The Markov Gram matrix of `H_3(2)` in the standard basis `{T_v}`, convention D. -/
+def gramT3 (v w : Equiv.Perm (Fin 3)) : ℚ :=
+  ∑ p : Prim3, ocneanuQ 2 (zD 2) (shapes3 p.1) *
+    genWord ratData (shapes3 p.1) 2 (redWord 2 3 v ++ redWord 2 3 w) (vec ℚ p.2) p.2
+
+/-- The Markov Gram matrix of `H_4(2)` in the standard basis `{T_v}`, convention D. -/
+def gramT4 (v w : Equiv.Perm (Fin 4)) : ℚ :=
+  ∑ p : Prim4, ocneanuQ 2 (zD 2) (shapes4 p.1) *
+    genWord ratData (shapes4 p.1) 3 (redWord 3 6 v ++ redWord 3 6 w) (vec ℚ p.2) p.2
+
+/-- The LP check on a word of `H_3(2)`: the Markov Gram matrix against the normal form. -/
+def decideStableLPT3 (l : List (Fin 2)) : Bool :=
+  decideStableLPWord ratData.q ratData.qi l gramT3
+
+/-- The LP check on a word of `H_4(2)`. -/
+def decideStableLPT4 (l : List (Fin 3)) : Bool :=
+  decideStableLPWord ratData.q ratData.qi l gramT4
+
+theorem decideStableLPT3_iff (l : List (Fin 2)) :
+    decideStableLPT3 l = true ↔
+      StableLP gramT3 (ev ratData.q ratData.qi 2 (word ratData.q ratData.qi 2 l)) :=
+  decideStableLPWord_iff _ _ l _
+
+theorem decideStableLPT4_iff (l : List (Fin 3)) :
+    decideStableLPT4 l = true ↔
+      StableLP gramT4 (ev ratData.q ratData.qi 3 (word ratData.q ratData.qi 3 l)) :=
+  decideStableLPWord_iff _ _ l _
+
+end LPStandardGram
+
+/-! ### What the standard-basis check sees
+
+At `q = 2` every entry of the Markov Gram matrix is positive, and a positive braid word has
+non-negative normal-form coordinates (`h = q − q⁻¹ > 0`, and `T_s T_v` is `T_{sv}` or
+`h T_v + T_{sv}`). So `G x ≥ 0` holds for every positive word: in the standard basis the LP
+check does not separate positive braids. The checks below show it on `H_3(2)` and `H_4(2)`;
+the primitive-basis check `decideStableLP3`, which weighs each Wedderburn block separately,
+does separate them (`σ₀σ₁σ₀` fails there). -/
+
+/-- info: true -/
+#guard_msgs in
+#eval decide (∀ v w : Equiv.Perm (Fin 3), 0 < gramT3 v w)
+
+/-- info: true -/
+#guard_msgs in
+#eval decide (∀ v w : Equiv.Perm (Fin 4), 0 < gramT4 v w)
+
+-- Every positive word of length 4 in `H_3(2)` has non-negative normal-form coordinates.
+/-- info: true -/
+#guard_msgs in
+#eval decide (∀ l : Fin 4 → Fin 2, ∀ v : Equiv.Perm (Fin 3),
+  0 ≤ QOU.Core.HeckeNormalForm.nf (R := ℚ)
+    (QOU.BraidKnot.SeminormalGeneral.ratData.q - QOU.BraidKnot.SeminormalGeneral.ratData.qi)
+    (List.ofFn l) v)
+
+-- `σ₀σ₁σ₀` passes the standard-basis check and fails the primitive-basis one.
+/-- info: (true, false) -/
+#guard_msgs in
+#eval (decideStableLPT3 [0, 1, 0], decideStableLP3 [0, 1, 0])
+
 end QOU.BraidKnot.StableAtomDecidable
