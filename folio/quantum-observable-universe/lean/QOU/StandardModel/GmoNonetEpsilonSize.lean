@@ -1,7 +1,6 @@
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Data.Fin.VecNotation
 
 /-!
 # Size of the Gell-Mann–Okubo deviation: nonet reduction
@@ -56,40 +55,44 @@ theorem schwinger (a δ A l₁ l₂ : R) (hs : l₁ + l₂ = tr a δ A 1)
     gmo a δ l₁ * gmo a δ l₂ = -8 * δ ^ 2 := by
   rw [gmo_nonet_prod a δ A 1 l₁ l₂ hs hp]; ring
 
-/-! ## Rank-one singlet term: only the products `uᵢ vᵢ` matter -/
+/-! ## Rank-one singlet term: only the products `uᵢ vᵢ` matter
+
+Three-flavour determinants are written out (rule of Sarrus) so the module stays
+over a generic commutative ring with no coordinate-matrix layer. -/
+
+/-- The 3×3 determinant of an array of ring elements, written out. -/
+def det3 (m : Fin 3 → Fin 3 → R) : R :=
+  m 0 0 * m 1 1 * m 2 2 + m 0 1 * m 1 2 * m 2 0 + m 0 2 * m 1 0 * m 2 1
+    - m 0 2 * m 1 1 * m 2 0 - m 0 1 * m 1 0 * m 2 2 - m 0 0 * m 1 2 * m 2 1
+
+/-- The array `t − diag d − u vᵀ`. -/
+def charArr (t : R) (d u v : Fin 3 → R) : Fin 3 → Fin 3 → R :=
+  fun i j => (if i = j then t - d i else 0) - u i * v j
 
 /-- Characteristic determinant of `diag d + u vᵀ` on three flavours depends on `u, v`
 only through `uᵢ vᵢ` (matrix determinant lemma, written out). -/
 theorem det_diag_add_rankOne (t : R) (d u v : Fin 3 → R) :
-    Matrix.det (Matrix.of fun i j => (if i = j then t - d i else 0) - u i * v j) =
+    det3 (charArr t d u v) =
       (t - d 0) * (t - d 1) * (t - d 2)
         - u 0 * v 0 * ((t - d 1) * (t - d 2))
         - u 1 * v 1 * ((t - d 0) * (t - d 2))
         - u 2 * v 2 * ((t - d 0) * (t - d 1)) := by
-  rw [Matrix.det_fin_three]; simp [Matrix.of_apply]; ring
+  simp [det3, charArr]; ring
 
 /-- Hence the unbalanced pivotal cup–cap (left `(1,1,1)`, right `(q², 1, q⁻²)`) and the
-balanced one (`X X ᵀ`, `X = (q, 1, q⁻¹)`) have the same characteristic determinant,
-given `q · q⁻¹ = 1`. -/
+balanced one (`X Xᵀ`, `X = (q, 1, q⁻¹)`) have the same characteristic determinant. -/
 theorem pivotal_balanced_same_det (t A q qi : R) (d : Fin 3 → R) :
-    Matrix.det (Matrix.of fun i j => (if i = j then t - d i else 0)
-        - A * ![1, 1, 1] i * ![q ^ 2, 1, qi ^ 2] j) =
-    Matrix.det (Matrix.of fun i j => (if i = j then t - d i else 0)
-        - A * ![q, 1, qi] i * ![q, 1, qi] j) := by
-  have h1 := det_diag_add_rankOne t d (fun i => A * ![1, 1, 1] i) ![q ^ 2, 1, qi ^ 2]
-  have h2 := det_diag_add_rankOne t d (fun i => A * ![q, 1, qi] i) ![q, 1, qi]
-  simp only [mul_assoc] at h1 h2 ⊢
-  rw [h1, h2]; simp; ring
+    det3 (charArr t d (fun i => A * ![1, 1, 1] i) ![q ^ 2, 1, qi ^ 2]) =
+    det3 (charArr t d (fun i => A * ![q, 1, qi] i) ![q, 1, qi]) := by
+  rw [det_diag_add_rankOne, det_diag_add_rankOne]; simp; ring
 
 /-- With `X = (q, 1, q⁻¹)` and flavour-diagonal part `diag(a, a, a+2δ)`, the eigenvalue `a`
-(π⁰) splits off and the η–η′ block is the §1 block with
-`2·A' = A(q²+1)`, `A'·x² = A q⁻²`, i.e. `x² = 2 q⁻² / (q² + 1)`. -/
+(π⁰) splits off and the η–η′ block remains. -/
 theorem pivotal_charpoly_factor (t a δ A q qi : R) :
-    Matrix.det (Matrix.of fun i j => (if i = j then t - ![a, a, a + 2 * δ] i else 0)
-        - A * ![q, 1, qi] i * ![q, 1, qi] j) =
+    det3 (charArr t ![a, a, a + 2 * δ] (fun i => A * ![q, 1, qi] i) ![q, 1, qi]) =
       (t - a) * ((t - a - A * (q ^ 2 + 1)) * (t - a - 2 * δ - A * qi ^ 2)
         - A ^ 2 * (q ^ 2 + 1) * qi ^ 2) := by
-  rw [Matrix.det_fin_three]; simp [Matrix.of_apply]; ring
+  rw [det_diag_add_rankOne]; simp; ring
 
 /-- The effective coupling ratio: if `2A' = A(q²+1)` and `A'x² = A q⁻²`, the pivotal
 η–η′ block equals the §1 block `diag(a, a+2δ) + A'·(√2, x)(√2, x)ᵀ`. So the derived
