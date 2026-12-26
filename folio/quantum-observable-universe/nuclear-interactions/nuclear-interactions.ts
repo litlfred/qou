@@ -505,6 +505,24 @@ export default chapter({
     }),
 
     section({
+      title: "Level Filling, Isovector Pairs, and Isospin Counting",
+      label: "sec:level-filling-pairs-isospin",
+      blocks: [
+        "intro-level-filling-pairs-isospin",
+        "level-filling-symmetry-energy",
+        "level-filling-symmetry-energy-proof",
+        "wigner-term-range-active-orbitals",
+        "wigner-term-range-active-orbitals-proof",
+        "isovector-pairing-isospin-energy",
+        "isovector-pairing-isospin-energy-proof",
+        "most-frequent-isospin",
+        "most-frequent-isospin-proof",
+        "log-count-of-isospin-states",
+        "log-count-of-isospin-states-proof",
+      ],
+    }),
+
+    section({
       title: "Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\\alpha$ Tunneling",
       label: "sec:frobenius-positivity-seniority-qalpha",
       blocks: [
