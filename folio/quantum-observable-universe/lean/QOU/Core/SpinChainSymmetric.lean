@@ -2,6 +2,7 @@ import HeckeTemperleyLieb.TLSpinChainMarkovTrace
 import QOU.Observations.QCltMarkovSecondMoment
 import QOU.Core.QCltMarkovJonesSymmetric
 import QOU.Observations.QCltMarkovShift
+import QOU.Observations.QCltMarkovCumulantsGeneral
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-!
@@ -148,6 +149,14 @@ theorem tau_eq_trS {q qi δ ε : K} (hq : q * qi = 1) (hδ : δ = q + qi) (hε :
     (T : MarkovTower δ ε) (x : TLFin K δ n) :
     T.τ n x = trS q qi ε n (spinRepQ hq hδ n x) := by
   rw [trS_spinRepQ hq hδ hε, QOU.Observations.QCltMarkovShift.tau_ext T]
+
+open QOU.MathlibExt.TemperleyLiebMarkov in
+/-- The moments of `S_n` under any Markov tower are weighted traces of powers of its image. -/
+theorem mom_eq_trS {q qi δ ε : K} (hq : q * qi = 1) (hδ : δ = q + qi) (hε : δ * ε = 1)
+    (T : MarkovTower δ ε) (k : ℕ) :
+    QOU.Observations.QCltMarkovCumulantsGeneral.mom T n k =
+      trS q qi ε n (spinRepQ hq hδ n (QOU.Observations.QCltMarkovSecondMoment.S (δ := δ) ε n) ^ k) := by
+  rw [QOU.Observations.QCltMarkovCumulantsGeneral.mom, tau_eq_trS hq hδ hε T, map_pow]
 
 open QOU.MathlibExt.TemperleyLiebMarkov in
 theorem trS_one {q qi δ ε : K} (hq : q * qi = 1) (hδ : δ = q + qi) (hε : δ * ε = 1) :
