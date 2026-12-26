@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-split-levi-hypercharge-ratio",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:split-levi-hypercharge-ratio",
+  "kind": "remark",
+  "title": "The joint volume form and the nucleon charges",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-joint-volume-form-charges",
+    "papers/quantum-observable-universe/blocks/prop-separate-volume-forms-nucleon-charges"
+  ],
+  "cites": [
+    "references/joyal1993"
+  ],
+  "tags": [
+    "standard-model",
+    "hypercharge",
+    "volume-form",
+    "braiding"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.SplitLeviPointedLine.joint_form_hypercharge_ratio",
+  "text": "split-levi-hypercharge-ratio.md",
+  "provenance": "authored"
+}
