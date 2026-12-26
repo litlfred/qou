@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 23186,
+  "type": 23122,
   "literal": 1773
  },
  "files": {
@@ -140,9 +140,6 @@
   "lean/BraidKnotOctonion/ColourStructureConstantCommutator.lean": {
    "type": 58,
    "literal": 8
-  },
-  "lean/BraidKnotOctonion/ColourTwistMarkov.lean": {
-   "type": 64
   },
   "lean/BraidKnotOctonion/CoxeterCarrierEquiv.lean": {
    "type": 2
