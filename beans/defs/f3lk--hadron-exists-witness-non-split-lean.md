@@ -49,3 +49,6 @@ Working item 2 first (each component of the B4 hadron closure is Δ-equivalent t
 
 ## 2026-12-26 21:35Z claimed
 Claimed by 'Build knot-theory Lean layer'.
+
+## 2026-12-26: item 2 done in PR #20229
+Each component of the hadron closure is proved Δ-equivalent to the left trefoil (`GeomBraid.closureLink_hadronWord_comp_trefoil`), and the prf:hadron-exists narrative now matches it. Item 1 (the sphere form of "split", which needs 3D PL Schönflies and PL isotopy ⇒ Δ) is still open.
