@@ -6,7 +6,7 @@ Write $P(u) = \det(1 - uB)$ and $T(u) = \sum_{k=0}^{m} N_{k+1} u^k$. We show tha
 $$\bigl(1 - (u+Y)B\bigr)\,U = 1 - (uB)^{m+1} - Y\,BU.$$
 Now reduce the coefficients modulo $u^{m+1}$, that is, pass from $R[u]$ to $R[u]/(u^{m+1})$. The term $(uB)^{m+1} = u^{m+1}B^{m+1}$ becomes $0$, so the right side becomes $1 + Y g$ with $g = -BU$. Taking determinants with the first fact, $P(u + Y)\,\det U \equiv \det(1 + Y g)$. The same reduction applied to $(1 - uB)U = 1 - (uB)^{m+1}$ gives $P \cdot \det U \equiv 1$: modulo $u^{m+1}$, $\det U$ is an inverse of $P$.
 
-*Comparing coefficients of $Y$.* The operator $U$ does not involve $Y$, so $\det U$ is a constant in $Y$, and the coefficient of $Y$ on the left is $P' \det U$. On the right it is $\operatorname{tr} g$, by the second fact. Since $B$ commutes with $uB$,
+*Comparing coefficients of $Y$.* The operator $U$ does not involve $Y$, so $\det U$ is a constant in $Y$, and the coefficient of $Y$ on the left is $P' \det U$. On the right it is $\operatorname{tr} g$, by the second fact. Since $u$ is a scalar, $B(uB)^k = u^k B^{k+1}$, and so
 $$\operatorname{tr} g = -\sum_{k=0}^{m} u^k \operatorname{tr}\bigl(B^{k+1}\bigr) = -\sum_{k=0}^{m} N_{k+1} u^k = -T,$$
 using $\operatorname{tr}(B^{k}) = N_{k}$ from [the trace formula for the Hashimoto operator](#prop:hashimoto-trace-walk-count), applied over the ring $R[u]/(u^{m+1})$. So $P' \det U \equiv -T$. Multiply by $P$ and use $P \det U \equiv 1$: this gives $P' \equiv -P\,T$, that is, $u^{m+1}$ divides $P' + P\,T$.
 
