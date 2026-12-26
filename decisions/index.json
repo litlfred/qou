@@ -202087,7 +202087,7 @@
       },
       {
         "kind": "ledger-row",
-        "ref": "docs/coordination/owner-rulings.md#L2229",
+        "ref": "docs/coordination/owner-rulings.md#L1960",
         "quote": "Open it, merge when green"
       }
     ],
@@ -202105,7 +202105,7 @@
     "createdAt": "2026-12-26",
     "priority": "medium",
     "origin": "human",
-    "targetLabel": "docs/coordination/owner-rulings.md#L2229",
+    "targetLabel": "docs/coordination/owner-rulings.md#L1960",
     "tags": {
       "roles": [
         "adjudicator",
