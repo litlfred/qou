@@ -9551,8 +9551,13 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ChartTranslation
 import QOU.Transcendental.MathlibExt.KhesinClosed.CurvePieces
 import QOU.Transcendental.MathlibExt.KhesinClosed.DivCurl
 import QOU.Transcendental.MathlibExt.KhesinClosed.JoinPaths
+import QOU.Transcendental.MathlibExt.KhesinClosed.CircleMap
+import QOU.Transcendental.MathlibExt.KhesinClosed.CircleMapChart
 import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingDiffeo
 import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingLinear
+import QOU.Transcendental.MathlibExt.KhesinClosed.Phase
+import QOU.Transcendental.MathlibExt.KhesinClosed.Punctures
+import QOU.Transcendental.MathlibExt.KhesinClosed.Winding
 import QOU.Transcendental.MathlibExt.KhesinClosed.LocalFlow
 import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldFlow
 import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldLiouville
