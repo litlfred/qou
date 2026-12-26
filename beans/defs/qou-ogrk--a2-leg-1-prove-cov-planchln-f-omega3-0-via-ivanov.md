@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:30:08Z
-updated_at: 2026-12-26T13:40:00Z
+updated_at: 2026-12-26T14:05:00Z
 parent: qou-m6dn
 ---
 
@@ -73,3 +73,6 @@ Preregistered exact probe `computations/probes/covariance_kernel_a2_growth_expon
 - H1 PASS: A(n) > 0 for n = 3..40 (A(40) in [34.60688, 34.60695]).
 - H2 FAIL: local exponent e(40) = ln(A(40)/A(35))/ln(40/35) in [1.65967, 1.65969], outside the preregistered [0.75, 1.25]; e(n) oscillates 1.56-1.70 for n = 20..40.
 Scope (a): the "first variation of the hook functional vanishes, so the Gaussian-order covariance cancels" mechanism is refuted; ln f has a leading-order component correlated with omega3. Post-hoc only (not preregistered): n^{3/2} sqrt(log n) has local exponent 1.636 at n = 40, inside the band. Proof consequence: effective Route 1's main term does not vanish; computing its constant from Kerov's CLT is the next step. Literature: Bufetov arXiv 1001.4275 (LLN only), Bogachev-Su math/0607635 (bulk CLT); no paper gives Cov(ln f, omega3). Audit: docs/audits/2026-12-26-qou-ogrk-a2-growth-exponent.md (branch claude/project-thread-pdf72c, 251d02c2ca). A2 stays open (rule 13a).
+
+## 2026-12-26: scale law on new n = 41..48 (N28 thread)
+Preregistered `computations/probes/covariance_kernel_a2_scale_law_probe.py` (commit 0b8ab11695, before any n >= 41 run). H3 PASS: c(n) = A(n)/(n^{3/2} sqrt(ln n)) in [0.0700, 0.0725] for n = 41..48 (c ~ 0.0706, levelling at n = 46..48). H4 PASS: A(n)/n^{3/2} still rising (0.1368 at 40 -> 0.1389 at 48). So Cov(ln f, omega3) ~ -0.0706 n^{3/2} sqrt(ln n) on n <= 48; band too wide to separate sqrt(ln n) from nearby powers. Next step for a proof: the coefficient of the third Kerov-Chebyshev mode in the linear part of ln f (not in the literature found). A2 stays open (rule 13a). PR #19927 merged (growth exponent); results PR follows.
