@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "30b215eb95118e020833681e98b35f54018b60eb",
         "evidence": "deep-block-trace-mass.md:1-8 defines m^{>=4}_tau(x) := log|tau(E_{>=4}x)|, the owner's card option B (bean qou-j4cz); log is prose-only, Lean (deep-block-trace-mass.lean) has deepIdem/deepTrace over a CommRing, Mathlib only. deepTrace_spec proves the three facts of the prose (sum over deep blocks, sum over strata k>=4 for a bounded grading, R-linearity under hsmul). Grading a(lambda)=sum C(lambda_i,2) stated (last paragraph), n=5 deep set (5),(4,1),(3,2) with a=10,6,4 checked by hand. Axioms propext/Classical.choice/Quot.sound. lean.ref names a theorem. No measured values."
+      },
+      {
+        "field_hash": {
+          "md": "657cf7f9a61d",
+          "ts": "33e4dacc5b3e",
+          "lean": "ce87010c19f6",
+          "lean_statement": "1353e97a2542"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R18-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "fafa21b73001d84a48c3ac9dc25ceb55b6ddc5b6",
+        "evidence": "R18 small fix (per R16): deep-block-trace-mass.md para 3 credited tau(e_lambda)=w_lambda to prop:molien-weight-probability, which proves only w>0 and sum=1. Now cites Lean QOU.SchurWeyl.ocneanuWeight_zero_eq_molienWeight (lean/BraidKnotOctonion/MolienSymmetrisingTrace.lean:74, with chi_lambda(e_lambda)=f^lambda and the balanced form) for the equality and keeps the proposition for positivity. Rest unchanged and matches deep-block-trace-mass.lean (deepIdem, deepTrace, deepIdem_eq_sum_depthIdem, deepTrace_spec items 1-3; recompiled, standard axioms); link to prop:plancherel-term-7-rescaling for the identity is correct. Needs re-review."
       }
     ]
   }

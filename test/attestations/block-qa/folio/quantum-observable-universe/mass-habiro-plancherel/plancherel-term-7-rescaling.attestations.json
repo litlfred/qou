@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "f8d5e62960330bbb670947905a375344027a6a6e",
         "evidence": "R17 re-review at 9f3c65643e. Items 1-4 match plancherel-term-7-rescaling.lean (unchanged since R16; recompiled 0 errors, axioms propext/Classical.choice/Quot.sound, Mathlib-only imports). The x = 1 step is now correctly attributed: QOU.SchurWeyl.ocneanuWeight_zero_eq_molienWeight (MolienSymmetrisingTrace.lean:74) proves ocneanuWeight q 0 mu = molienWeight (q^2) mu (per-character M_mu); with chi_lambda(e_lambda) = f^lambda (central idempotent) and molienWeight_eq_balanced (M_mu(q^2) = q^{-kappa}/prod [h]_q, MolienBalancedForm.lean:116) this gives tau(e_lambda) = f^lambda M_lambda = f^lambda q^{-kappa} dim_q/[n]_q! = w_lambda exactly as in prop:molien-weight-probability's definition; positivity correctly credited to molienWeight_pos only. Stated as prose, not part of the formal statement: accurate. Optional nit: the identification of the symmetrising trace with the Molien(=Ocneanu z=0)-weighted seminormal trace is SeminormalRep.molienMarkovTrace_symmetrising / wtraceW_ocneanu_zero_eq_molien in the same file; citing it alongside would make the chain fully explicit."
+      },
+      {
+        "field_hash": {
+          "md": "f5354cb9e3eb",
+          "ts": "d89478c73419",
+          "lean": "60022effefd3",
+          "lean_statement": "b6fd3439d255"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R18-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "fafa21b73001d84a48c3ac9dc25ceb55b6ddc5b6",
+        "evidence": "R18 small fix: plancherel-term-7-rescaling.md remark, 'rests on two results on main' -> 'rests on two results' (process wording 'on main' in paper prose, §4d). Otherwise the new Remark matches the Lean: residueIdentity (plancherel-term-7-rescaling.lean) is the identity at one x; alpha=1/W via alpha_forced under rescaling T->cT; one-signed failure via no_alpha_of_one_sign; n=5 via two_deep_n5; n>=5 extension (a((n-1,1))=C(n-1,2)>=6) and x=1 one-signedness are stated as prose steps outside the formal statement; n=4 trivial case correct; x=1 reading log W = W^-1 sum w log w correct. Remark states the claim and refutation with no construction history. Lean recompiled, axioms propext/Classical.choice/Quot.sound. Needs re-review of the one-word change."
       }
     ]
   }
