@@ -14,8 +14,8 @@ the Faddeev–Kashaev / Archimedean-limit construction:
 * `denomPolyLocal` / `partialProductLocal` — the q-Pochhammer partial
   product `Φ_n(x; q)`;
 * `LiTwo` — the classical dilogarithm series `Σ_{k≥1} x^k / k²`;
-* the boundary lemmas `LiTwo_zero`, `denomPoly_zero`,
-  `partialProduct_zero`, `faddeev_limit_at_zero`;
+* the boundary lemmas `LiTwo_zero` and `faddeev_limit_at_zero` and `partialProduct_zero` (`denomPoly_zero` and
+  `denomPolyLocal_eq_prod` are in `QOU.Core.QPochhammerDenomLocal`);
 * the open conjecture class `ArchimedeanLimit`, its stated form
   `partialProduct_to_LiTwo`, and the unconditional boundary instance
   `archimedeanLimit_zero`.
@@ -62,16 +62,6 @@ noncomputable def LiTwo (x : ℝ) : ℝ :=
 @[simp] theorem LiTwo_zero : LiTwo 0 = 0 := by
   unfold LiTwo
   simp
-
-/-- Boundary lemma: at `x = 0` every factor `(1 - x q^k) = 1`, so
-    `denomPolyLocal q 0 n = 1`. -/
--- Ref: [leitner2026] def:q-pochhammer-partial-product
-theorem denomPoly_zero (q : ℝ) (n : ℕ) :
-    denomPolyLocal q 0 n = 1 := by
-  induction n with
-  | zero => rfl
-  | succ k ih =>
-    simp [denomPolyLocal, ih]
 
 /-- Boundary lemma: at `x = 0` the partial product is identically
     `1`. -/
@@ -210,14 +200,6 @@ theorem LiTwo_neg_one : LiTwo (-1) = -Real.pi ^ 2 / 12 := by
   simp only [add_sub_cancel_right] at hfneg
   unfold LiTwo
   rw [hfneg.tsum_eq]; ring
-
-/-- The recursive `denomPolyLocal` is the finite product of Faddeev factors
-    `∏_{k<n} (1 - x qᵏ)`. -/
-theorem denomPolyLocal_eq_prod (q x : ℝ) (n : ℕ) :
-    denomPolyLocal q x n = ∏ k ∈ Finset.range n, (1 - x * q ^ k) := by
-  induction n with
-  | zero => simp [denomPolyLocal]
-  | succ m ih => rw [denomPolyLocal, Finset.prod_range_succ, ih]; ring
 
 /-- **Duplication (Landen) identity** `Li₂(x) + Li₂(-x) = ½ Li₂(x²)` for `|x| < 1`.
     Generalises `LiTwo_neg_one` (the `x = 1` boundary case).  The combined summand
