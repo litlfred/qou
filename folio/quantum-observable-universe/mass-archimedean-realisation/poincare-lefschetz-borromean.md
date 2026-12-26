@@ -39,7 +39,7 @@ topological-cohomological route, the Bloch group the K-theoretic one.
 - **Bar-symmetry**: bar-symmetric (the duality is independent of
   q-parameter; both sides are classical-topology constructions).
 
-**What remains open**
+**Open questions**
 
 1. Verify that the Borromean volume $8G$ arises as a Poincaré–
    Lefschetz pairing.

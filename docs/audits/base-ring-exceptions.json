@@ -580,7 +580,7 @@
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] sn_wedderburnArtin(_alg), _algClosed, sn_block_finrank_sq, sn_sum_sq_eq_factorial: Wedderburn–Artin decomposition of k[S_n], algebraic closure, Σ dim² = n!."
   },
   "HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean": {
-   "field-class": 4,
+   "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1130,6 +1130,16 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Free K L'). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "QOU/Confinement/CommutantDimension.lean": {
+   "field-class": 1,
+   "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
+   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). The commutant bound dim C(x) >= dim V uses the PID structure theorem for K[X]-modules, which needs K a field."
+  },
+  "QOU/Confinement/LieRankSlEnd.lean": {
+   "field-class": 2,
+   "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
+   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). rank sl(V) = dim V - 1 is a statement about LieAlgebra.rank over a field. The regular element is chosen by GenericDiagonal (ring-level), with no division."
+  },
   "QOU/Confinement/QBetaIsospinHalfBlind.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 4)",
@@ -1145,6 +1155,26 @@
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 4)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (23 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/Confinement/RankGroupLieEnd.lean": {
+   "field-class": 4,
+   "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
+   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). The RankGroupEqRankLie instances equate a torus dimension with LieAlgebra.rank, defined over a field."
+  },
+  "QOU/Confinement/SkewAdjointRankEnd.lean": {
+   "field-class": 1,
+   "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
+   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). The lower bound uses leftAdjointOfNondegenerate (a nondegenerate form over a field) and regular elements over an infinite field."
+  },
+  "QOU/Confinement/SkewAdjointRankHyperbolic.lean": {
+   "field-class": 1,
+   "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
+   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). rank sp/so(2l) = l is a statement about LieAlgebra.rank over a field of characteristic zero."
+  },
+  "QOU/Confinement/SkewAdjointRankOdd.lean": {
+   "field-class": 2,
+   "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
+   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). rank so(2l+1) = l uses the generalized 0-eigenspace dimension (finrank_maxGenEigenspace_zero_eq) and regular elements, both over a field."
   },
   "QOU/Core/BracketCut.lean": {
    "field-class": 1,
@@ -1719,13 +1749,11 @@
   "QOU/MathlibExt/BringGenus/Coordinate.lean": {
    "bean": "qou-stm1",
    "field-class": 8,
-   "field-tactic": 5,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
   "QOU/MathlibExt/BringGenus/CurveOfModel.lean": {
    "field-class": 2,
-   "field-tactic": 2,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field F."
   },
@@ -1754,7 +1782,6 @@
   "QOU/MathlibExt/BringGenus/KummerModel.lean": {
    "bean": "qou-stm1",
    "field-class": 11,
-   "field-tactic": 1,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -1776,7 +1803,6 @@
   "QOU/MathlibExt/BringGenus/Model.lean": {
    "bean": "qou-stm1",
    "field-class": 4,
-   "field-tactic": 4,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -1807,7 +1833,6 @@
   },
   "QOU/MathlibExt/BringGenus/PointsAtPlaces.lean": {
    "field-class": 8,
-   "field-tactic": 6,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -1838,13 +1863,11 @@
   },
   "QOU/MathlibExt/BringGenus/WeierstrassPoints.lean": {
    "field-class": 7,
-   "field-tactic": 1,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
   "QOU/MathlibExt/BringGenus/WeierstrassTransitive.lean": {
    "field-class": 7,
-   "field-tactic": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -1946,7 +1969,6 @@
   },
   "QOU/MathlibExt/CurveZeta/Main.lean": {
    "field-class": 6,
-   "field-tactic": 3,
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
   },
@@ -1995,7 +2017,6 @@
   "QOU/MathlibExt/FunctionFieldGenus/DiagonalBasis.lean": {
    "bean": "qou-stm1",
    "field-class": 3,
-   "field-tactic": 2,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -2036,7 +2057,7 @@
   },
   "QOU/MathlibExt/HasseWeil/DegreeRecurrence.lean": {
    "field-class": 3,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22: the points P0 - nQ live on the curve over the function field L of the curve, a field by construction; the chord law divides by x1 - x2 there (field_simp). F[X] is a Euclidean domain only over a field."
   },
@@ -2065,28 +2086,26 @@
   "QOU/MathlibExt/Hyperelliptic/BolzaEquation.lean": {
    "bean": "qou-stm1",
    "field-class": 2,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
   "QOU/MathlibExt/Hyperelliptic/CanonicalPencil.lean": {
    "bean": "qou-stm1",
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
   "QOU/MathlibExt/Hyperelliptic/CurveIsomorphism.lean": {
    "bean": "qou-stm1",
    "field-class": 4,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
   "QOU/MathlibExt/Hyperelliptic/Equation.lean": {
    "bean": "qou-stm1",
    "field-class": 3,
-   "field-tactic": 2,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -2111,7 +2130,6 @@
   "QOU/MathlibExt/Hyperelliptic/Mobius.lean": {
    "bean": "qou-stm1",
    "field-class": 4,
-   "field-tactic": 1,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -2123,7 +2141,6 @@
   },
   "QOU/MathlibExt/Plucker/Adapted.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The constant field K, k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -2139,13 +2156,11 @@
   },
   "QOU/MathlibExt/Plucker/Extend.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field K must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
   "QOU/MathlibExt/Plucker/Local.lean": {
    "field-class": 2,
-   "field-tactic": 4,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The constant field K, k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -2156,13 +2171,11 @@
   },
   "QOU/MathlibExt/Plucker/Places.lean": {
    "field-class": 6,
-   "field-tactic": 1,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
   "QOU/MathlibExt/Plucker/RatFuncDeriv.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The constant field K must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -2173,19 +2186,16 @@
   },
   "QOU/MathlibExt/Plucker/Wronskian.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The constant field K must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
   "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
    "field-class": 2,
-   "field-tactic": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
   "QOU/MathlibExt/RiemannHurwitz/BringPoints.lean": {
    "field-class": 2,
-   "field-tactic": 4,
    "pr": "#18830 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 08:05Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
@@ -2238,7 +2248,6 @@
   },
   "QOU/MathlibExt/RiemannHurwitz/CyclicStabilizer.lean": {
    "field-class": 3,
-   "field-tactic": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -2281,7 +2290,6 @@
   },
   "QOU/MathlibExt/RiemannHurwitz/FourPointCover.lean": {
    "field-class": 2,
-   "field-tactic": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -2305,7 +2313,6 @@
   "QOU/MathlibExt/RiemannHurwitz/GaloisFormula.lean": {
    "bean": "qou-stm1",
    "field-class": 3,
-   "field-tactic": 1,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -2341,13 +2348,11 @@
   },
   "QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean": {
    "field-class": 8,
-   "field-tactic": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
   "QOU/MathlibExt/RiemannHurwitz/KleinQuartic.lean": {
    "field-class": 2,
-   "field-tactic": 6,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
@@ -2383,25 +2388,22 @@
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticCanonical.lean": {
    "field-class": 21,
-   "field-tactic": 3,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticCurves.lean": {
    "field-class": 4,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticDifferentials.lean": {
    "field-class": 6,
-   "field-tactic": 1,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticFamily.lean": {
    "field-class": 7,
-   "field-tactic": 10,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
@@ -2412,19 +2414,16 @@
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticOrbit.lean": {
    "field-class": 8,
-   "field-tactic": 3,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticPoints.lean": {
    "field-class": 7,
-   "field-tactic": 5,
    "pr": "#18830 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 08:05Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize HDiv k k."
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticSymmetricPoints.lean": {
    "field-class": 4,
-   "field-tactic": 2,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field E."
   },
@@ -2567,7 +2566,6 @@
   },
   "QOU/MathlibExt/RiemannRoch/Riemann.lean": {
    "field-class": 4,
-   "field-tactic": 1,
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
   },

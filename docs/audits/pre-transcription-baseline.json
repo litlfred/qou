@@ -61,9 +61,6 @@
   "QOU/BraidsAndKnots/CrossingCovariantQED.lean": {
    "stage": 4
   },
-  "QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean": {
-   "stage": 3
-  },
   "QOU/BraidsAndKnots/CupChangeOfGenerators.lean": {
    "stage": 4
   },
@@ -1830,9 +1827,6 @@
   },
   "QOU/GrobnerShirshov/HeckeGS.lean": {
    "stage": 4
-  },
-  "QOU/GrobnerShirshov/HomogeneousGrading.lean": {
-   "stage": 3
   },
   "QOU/GrobnerShirshov/LiePBW.lean": {
    "stage": 3
@@ -4264,9 +4258,6 @@
   "QOU/StandardModel/KoideSingletDoubletEquipartition.lean": {
    "stage": 4
   },
-  "QOU/StandardModel/LeptonFramedGNSAndStrainOrder.lean": {
-   "stage": 4
-  },
   "QOU/StandardModel/LowCrossingThreeBraidTauSelection.lean": {
    "stage": 4
   },
@@ -4353,6 +4344,12 @@
   },
   "QOU/StandardModel/RankTwoColourJunction/DeligneFactor.lean": {
    "stage": 3
+  },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactorDegenerate.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactorInstance.lean": {
+   "stage": 4
   },
   "QOU/StandardModel/RankTwoProductFormGlue.lean": {
    "stage": 3
