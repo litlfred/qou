@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:44:43.009170+00:00",
-  "commitSha": "9cde19484c693a5b26e0beb63dd72a45601c1a47",
+  "computedAt": "2026-12-26T17:33:17.062635+00:00",
+  "commitSha": "dad91a4f68927b6046b0ce8674a8201fa3ca8f54",
   "assertions": [
     {
       "name": "sympy_all_eight_stage_t2_wave18_substrate_defects_zero",
