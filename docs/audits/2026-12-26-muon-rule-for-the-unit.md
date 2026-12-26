@@ -84,3 +84,5 @@ Nothing here changes s by a small amount. S4, if it could be completed, would gi
 - Corpus: `2026-12-04-electron-mass-origin.md` (m_e is an input), the thread on Newton's constant (S1), `2026-12-01-mtower-f18e-sl2z-connector-test.md`
   (traces of the words).
 - Not found: a source that ties the unit of hyperbolic volume to the mass of a particle.
+
+**Later the same day:** S4 was tested and fails. See `2026-12-26-muon-electron-phase-test.md`.
