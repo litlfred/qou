@@ -19,4 +19,4 @@ Done on main. `QOU/StandardModel/HeckeH3StandardPolynomial.lean`, theorem `S4_el
 
 ## 2026-12-26 closed (stale-bean sweep, thread "Finish misc Lean and guard PRs")
 
-The work is already on main: QOU/StandardModel/HeckeH3StandardPolynomial.lean: S4_elem_eq_zero (line 288), sorry-free, over every commutative ring; recorded in docs/audits/2026-11-27-knot-volume-conjecture.md row 1. The bean was left todo after the merge.
+The work is already on main: QOU/StandardModel/HeckeH3StandardPolynomial.lean: S4_elem_eq_zero (line 288), sorry-free, over every commutative ring; recorded in docs/audits/2026-11-27-knot-volume-conjecture.md row 1. (Re-check only: the bean was already closed on the current mount.)

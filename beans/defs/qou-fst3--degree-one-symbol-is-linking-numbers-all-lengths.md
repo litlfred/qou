@@ -24,4 +24,4 @@ Proved on branch claude/fst3-firstorder-linking (HeckeWordFirstOrderLinking.lean
 
 ## 2026-12-26 closed (stale-bean sweep, thread "Finish misc Lean and guard PRs")
 
-The work is already on main: 2aa61db640: QOU/BraidsAndKnots/HeckeWordFirstOrderLinking.lean (no sorry) proves the degree-1 symbol equals the linking numbers for every word length. The bean was left todo after the merge.
+The work is already on main: 2aa61db640: QOU/BraidsAndKnots/HeckeWordFirstOrderLinking.lean (no sorry) proves the degree-1 symbol equals the linking numbers for every word length. (Re-check only: the bean was already closed on the current mount.)

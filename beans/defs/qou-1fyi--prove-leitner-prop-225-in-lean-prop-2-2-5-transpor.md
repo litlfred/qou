@@ -29,4 +29,4 @@ PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). `Leitner2005.The
 
 ## 2026-12-26 closed (stale-bean sweep, thread "Finish misc Lean and guard PRs")
 
-The work is already on main: 2a05c3a45d: Leitner2005/Thesis/Transport.lean proves Prop 2.2.5 sorry-free; Pending.lean now says none pending. The bean was left todo after the merge.
+The work is already on main: 2a05c3a45d: Leitner2005/Thesis/Transport.lean proves Prop 2.2.5 sorry-free; Pending.lean now says none pending. (Re-check only: the bean was already closed on the current mount.)

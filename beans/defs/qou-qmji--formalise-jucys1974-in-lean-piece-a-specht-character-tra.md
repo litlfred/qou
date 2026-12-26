@@ -39,4 +39,4 @@ PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). On main, `lean.r
 
 ## 2026-12-26 closed (stale-bean sweep, thread "Finish misc Lean and guard PRs")
 
-The work is already on main: cac2fec56a: BraidKnotOctonion/PieceASpechtCharacter.lean, no sorry; the trace theorem is about the Specht modules themselves. The bean was left todo after the merge.
+The work is already on main: cac2fec56a: BraidKnotOctonion/PieceASpechtCharacter.lean, no sorry; the trace theorem is about the Specht modules themselves. (Re-check only: the bean was already closed on the current mount.)

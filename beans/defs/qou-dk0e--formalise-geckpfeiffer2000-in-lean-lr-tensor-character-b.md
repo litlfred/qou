@@ -46,4 +46,4 @@ PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). On main, `lean.r
 
 ## 2026-12-26 closed (stale-bean sweep, thread "Finish misc Lean and guard PRs")
 
-The work is already on main: 870a17d1fa: BraidKnotOctonion/HeckeParabolicCharacter.lean and MathlibExt/SplitRestriction.lean, no sorry; the block is proved from matrix units, no longer cited. The bean was left todo after the merge.
+The work is already on main: 870a17d1fa: BraidKnotOctonion/HeckeParabolicCharacter.lean and MathlibExt/SplitRestriction.lean, no sorry; the block is proved from matrix units, no longer cited. (Re-check only: the bean was already closed on the current mount.)
