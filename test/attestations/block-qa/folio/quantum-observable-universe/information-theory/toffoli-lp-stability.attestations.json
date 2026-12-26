@@ -243,6 +243,22 @@
         },
         "reviewed_tree": "e8e1581d2a9c5918583e61ca13407466f50f6626",
         "evidence": "Lean is faithful: toffoli-lp-stability.lean:1100 toffoli_lp_stability_markov_statement (compiled, axioms propext/Classical.choice/Quot.sound; type_of% expands to the full old bundle in the stored type, checked with #check) = old bundle + gramMatrixZH_eq_ocneanuTrace (tr_M(b_i b_j) for normalizedOcneanuTrace d=2 on Hecke R q qi 2, derived from Hecke relations + normalisation/cyclicity/Markov theorems via OcneanuTraceThreeStrand.lean, not assumed) + heckeStarGram_eq (wordRev = reversed word) + S·8t>0 for q>1 (item 5). No q0 or measured value in Lean; no new Matrix/!![/field_simp. REVIEWER FIX (hence fail, needs re-review): the new sentence defined b_i for i=1..6 but gave G_11=ħz+1, G_34, G_55, which are the 0-indexed entries (1-indexed G_11 = tr(1) = 1). Added 'indexing rows and columns from 0, as for the rows of G t below' (toffoli-lp-stability.md:1). No other change."
+      },
+      {
+        "field_hash": {
+          "md": "6866a417c093",
+          "ts": "4476a06d903f",
+          "lean": "b53ad9c10870",
+          "lean_statement": "6eeca393c860"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R15-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "9472e2634a8796702b8b698e6a7845c2f04818d3",
+        "evidence": "Re-review of R14 index fix: toffoli-lp-stability.md:1 now says 'indexing rows and columns from 0, as for the rows of G t below'; checked against gramMatrixZH (QOU/InformationTheory/ToffoliAllOrderingsConeAndRadical.lean:72-108): entry (1,1) = h*z+1, (3,4) = h^2*z^2+2*h*z+1, (5,5) = h^4*z^2+h^3*z+3*h^2*z^2+3*h*z+1, all match the quoted G11, G34, G55 0-indexed; consistent with rows 0..5 of G t in item 4 (row 5 = b_6 = s0s1s0). Lean unchanged since R14 pass of faithfulness (gramMatrixZH_eq_ocneanuTrace in toffoli_lp_stability_markov_statement)."
       }
     ],
     "proof-statement-integrity": [
