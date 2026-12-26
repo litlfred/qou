@@ -427,8 +427,15 @@ theorem isShuffleGroupLike_segmentSig {K : Type*} [Field K] [CharZero K] (x : α
   have hchoK : (Nat.choose (u.length + v.length) u.length : K) *
       (Nat.factorial u.length : K) * (Nat.factorial v.length : K) =
       (Nat.factorial (u.length + v.length) : K) := by exact_mod_cast hcho
-  field_simp
-  linear_combination wordProd x u * wordProd x v * hchoK
+  simp only [div_eq_mul_inv]
+  set F : K := ((u.length + v.length).factorial : K)
+  set a : K := (u.length.factorial : K)
+  set b : K := (v.length.factorial : K)
+  set C : K := ((u.length + v.length).choose u.length : K)
+  set P : K := wordProd x u * wordProd x v with hP
+  linear_combination (-F⁻¹ * C * P * b * b⁻¹) * mul_inv_cancel₀ hfu
+    + (-F⁻¹ * C * P) * mul_inv_cancel₀ hfv + (F⁻¹ * P * a⁻¹ * b⁻¹) * hchoK
+    + (P * a⁻¹ * b⁻¹) * inv_mul_cancel₀ hfuv
 
 /-- **Shuffle–Deconcatenation Hopf Bialgebra Theorem over `[CommRing R]`:**
     `⟨F ⋆ G, u ⊔⊔ v⟩ = ∑_{i=0}^{|u|} ∑_{j=0}^{|v|} ⟨F, u_{<i} ⊔⊔ v_{<j}⟩ · ⟨G, u_{≥i} ⊔⊔ v_{≥j}⟩`. -/
@@ -2083,7 +2090,11 @@ theorem conventionD_twoRow_generator_synthesis {K : Type*} [Field K]
     simp [heckeB4_31_T0, Matrix.trace_fin_three]; ring
   rw [(heckeB3_21_trace_gen q q⁻¹).1, (heckeB4_22_trace_gen q q⁻¹).1, htr31]
   dsimp [y3, y21, y4, y31, y22, zD]
-  refine ⟨by field_simp; ring, by field_simp; ring, by field_simp; ring, by field_simp; ring⟩
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+  · linear_combination ((q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ hq2
+  · linear_combination ((q ^ 2 + 1)⁻¹*q⁻¹*q^4) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹*q*((q ^ 2 + 1)⁻¹*q^4 + (q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ - q^2)) * mul_inv_cancel₀ hq
+  · linear_combination (((q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1)*((q ^ 2 + 1)⁻¹^2*q^4 + 2*(q ^ 2 + 1)⁻¹^2*q^2 + (q ^ 2 + 1)⁻¹^2 + 1)) * mul_inv_cancel₀ hq2
+  · linear_combination ((q ^ 2 + 1)⁻¹*q⁻¹*q^4*((q ^ 2 + 1)⁻¹^2*q^4 + 2*(q ^ 2 + 1)⁻¹^2*q^2 + (q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹*q*((q ^ 2 + 1)⁻¹^3*q^8 + 3*(q ^ 2 + 1)⁻¹^3*q^6 + 4*(q ^ 2 + 1)⁻¹^3*q^4 + 3*(q ^ 2 + 1)⁻¹^3*q^2 + (q ^ 2 + 1)⁻¹^3 - q^2)) * mul_inv_cancel₀ hq
 
 end TwoRowKZAndHecke
 

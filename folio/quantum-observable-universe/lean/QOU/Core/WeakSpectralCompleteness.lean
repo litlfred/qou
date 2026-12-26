@@ -79,8 +79,7 @@ def cellTrace (q : R) : R :=
 theorem cellTrace_bar_self_dual (q : R) (hq : q ≠ 0) :
     cellTrace q⁻¹ = cellTrace q := by
   unfold cellTrace
-  rw [inv_eq_one_div]
-  field_simp
+  simp only [inv_zpow', neg_neg, zpow_neg, zpow_ofNat, inv_pow, inv_inv]
   ring
 
 end CellTrace
