@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 # QOU.BraidsAndKnots.SpinInvolutionLPDualInvariance
 
 **Canonical declaration** for content block at
-[`quantum-observable-universe/mass-theory/spin-involution-lp-dual-invariance-proof.ts`](quantum-observable-universe/mass-theory/spin-involution-lp-dual-invariance-proof.ts).
+[`quantum-observable-universe/mass-archimedean-realisation/spin-involution-lp-dual-invariance-proof.ts`](quantum-observable-universe/mass-archimedean-realisation/spin-involution-lp-dual-invariance-proof.ts).
 
 Formalises the manuscript proof that the spin involution `σ` is an isometry
 of the Frobenius pairing `⟨a,b⟩ = τ(ab)` and leaves the LP cost functional
@@ -83,6 +83,6 @@ noncomputable def matrixModel (n : ℕ) :
 
 end SpinInvolutionLPDualInvariance
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/spin-involution-lp-dual-invariance-proof.ts
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/spin-involution-lp-dual-invariance-proof.ts
 
 end QOU.BraidsAndKnots

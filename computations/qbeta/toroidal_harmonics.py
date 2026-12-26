@@ -33,7 +33,7 @@ Toroidal Harmonics Derivation Script (convention D)
     x = cosh eta and is printed once below as a labelled historical
     comparison. See docs/audits/2026-07-06-c3-not-exact-cross-anchor-verdict.md.
 
-Precision: mpmath end to end (mp.dps = 50); Legendre functions via
+Precision: mpmath end to end (50 decimal places); Legendre functions via
 mpmath.legenp (Ferrers type 2 for |x| < 1, type 3 for x > 1). Numbers are
 displayed with mp.nstr; no float64 arithmetic.
 """

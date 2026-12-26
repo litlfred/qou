@@ -1,0 +1,325 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T10:38:36.751304+00:00",
+  "commitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
+  "assertions": [
+    {
+      "name": "All 10 SymPy exact algebraic N64 attack identities have zero defect",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.N64A4StarUniquenessAndCasimirLockAttack"
+    },
+    {
+      "name": "S_5 group-order arithmetic eliminates Z^4 (384), D_4 (192), and F_4 (1152) while retaining A_4 / A_4* (240)",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.N64A4StarUniquenessAndCasimirLockAttack.s5_group_order_eliminates_z4_d4_f4"
+    },
+    {
+      "name": "Strict global 4D covering thickness ordering Theta(A_4*) < Theta(D_4) < Theta(A_4) < Theta(Z^4) with exact 9/5 ratio",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.N64A4StarUniquenessAndCasimirLockAttack.a4_star_beats_a4_d4_z4_covering_and_a4_z4_quantizer"
+    },
+    {
+      "name": "Strict Conway-Sloane Voronoi quantizer ordering G_4(A_4*) < G_4(A_4) < G_4(Z^4) (389^2 = 151321 < 153125 = 5*175^2)",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.N64A4StarUniquenessAndCasimirLockAttack.a4_star_beats_a4_d4_z4_covering_and_a4_z4_quantizer"
+    },
+    {
+      "name": "Exact U_q(sl_2) Cassini identity [n+1]_q[n-1]_q - [n]_q^2 = -1 across all 4 patches and n = 1..8 (< 1e-95)",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "QOU.StandardModel.N64A4StarUniquenessAndCasimirLockAttack.uq_sl2_quantum_integer_cassini_and_second_diff_identity"
+    },
+    {
+      "name": "Exact Reeb second-difference eigenfunction & Chebyshev-Reeb factorization q^n + q^(-n) - 2 = |Q| P_n(|Q|) (< 1e-95)",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "QOU.StandardModel.N64A4StarUniquenessAndCasimirLockAttack.chebyshev_reeb_dispersion_continuum_symbol_theorem"
+    },
+    {
+      "name": "Exact continuum-Laplacian leading symbol P_n(0) = n^2 for n = 0..8 (< 1e-95)",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "QOU.StandardModel.N64A4StarUniquenessAndCasimirLockAttack.chebyshev_reeb_dispersion_continuum_symbol_theorem"
+    },
+    {
+      "name": "Discrete 1D Helmholtz-Yukawa Green's function unit-impulse & homogeneous closure (-Delta_1 + |Q|)(G)_k = delta_{k,0} (< 1e-95)",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "QOU.StandardModel.N64A4StarUniquenessAndCasimirLockAttack.casimir_cassini_and_green_impulse_kill_nonreeb_countermodel"
+    },
+    {
+      "name": "Wave-8 non-Reeb alpha > 1 rescaling countermodel strictly rejected across all 4 spacetime patches",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.N64A4StarUniquenessAndCasimirLockAttack.n64_hard_root_attack_master_certificate"
+    },
+    {
+      "name": "flint.arb 110-dps certified ball radius across all N64 attack invariants (< 1e-90)",
+      "computed": "8.44703218260129988327642408063033412649132136006127078121721e-107",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-90",
+      "source": "python-flint 110-dps arb ball arithmetic certification"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 1299,
+  "computation": "n64-a4star-uniqueness-and-casimir-lock-attack",
+  "scriptFile": "n64_a4star_uniqueness_and_casimir_lock_attack_probe.py",
+  "scriptHash": "aa1bc6841b6d",
+  "scriptCommitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n64_a4star_uniqueness_and_casimir_lock_attack_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n64_a4star_uniqueness_and_casimir_lock_attack_probe.py"
+  },
+  "description": "Certified 110/85-dps proton-pinned flint.arb witness for Hard-Root Attack #5 (N64): Global 4D Lattice Uniqueness of Bring's A_4* & Quantum U_q(sl_2) Casimir / Green's-Function alpha = 1 Lock (fitted_parameters = 0, selected = 'none', zero float64, zero quadrature): eliminates Z^4 (|B_4|=384), D_4 (|W(D_4)|=192), and F_4 (|W(F_4)|=1152) via 5 not dividing their group orders, collapses all S_5-invariant 4D lattices to {A_4, A_4*} by prime index 5, certifies A_4* optimal 4D covering (Theta = 1.7655, 1.8x thinner than A_4, 1.40x thinner than D_4) and Conway-Sloane Voronoi quantizer G_4(A_4*) = 0.077559 < G_4(A_4) = 0.078020 < G_4(Z^4) = 0.083333, and kills Wave-8's non-Reeb alpha > 1 countermodel across 4 patches via U_q(sl_2) Cassini, Chebyshev-Reeb continuum Laplacian P_n(0) = n^2, and discrete Helmholtz-Yukawa Green's function locks.",
+  "parameters": {
+    "flint_dps": 110,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "protocol": {
+      "attack": "Hard-Root Attack #5 — N64 Global 4D Lattice Uniqueness of Bring's A_4* & U_q(sl_2) Casimir / Green's-Function alpha = 1 Lock",
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "flint_dps": 110,
+      "out_dps": 85,
+      "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/N64A4StarUniquenessAndCasimirLockAttack.lean",
+      "audit_doc": "docs/audits/2026-12-24-attack-n64-a4star-uniqueness-and-casimir-lock.md",
+      "register_edits": "none (intro-named-choices.md untouched per swarm protocol)"
+    },
+    "sympy_exact_certificates": {
+      "all_zero_defect": true,
+      "count": 10,
+      "defects": {
+        "reeb_gap_factorization": "0",
+        "a4star_shell_norms_4_5_and_6_5": "0",
+        "a4star_shell_sum_and_dual_pairing": "0",
+        "covering_ratio_a4_over_a4star_9_5": "0",
+        "covering_sq_ratio_d4_over_a4star_125_64": "0",
+        "quantizer_a4_vs_a4star_gap_1804": "0",
+        "uq_sl2_cassini_n1_to_6": "0",
+        "reeb_second_diff_qint_eigenfunction": "0",
+        "chebyshev_reeb_continuum_symbol_n0_to_6": "0",
+        "green_yukawa_impulse_and_homogeneous": "0"
+      }
+    },
+    "pillar1_4d_lattice_classification": {
+      "s5_group_orders": {
+        "S5_Bring": {
+          "order": 120,
+          "mod_5": 0,
+          "divisible_by_5": true
+        },
+        "Aut_A4_and_A4star": {
+          "order": 240,
+          "mod_5": 0,
+          "divisible_by_5": true
+        },
+        "B4_Aut_Z4": {
+          "order": 384,
+          "mod_5": 4,
+          "divisible_by_5": false
+        },
+        "W_D4": {
+          "order": 192,
+          "mod_5": 2,
+          "divisible_by_5": false
+        },
+        "W_F4_Aut_D4": {
+          "order": 1152,
+          "mod_5": 2,
+          "divisible_by_5": false
+        }
+      },
+      "s5_eliminates_z4_d4_f4_by_mod5": true,
+      "prime_index_A4star_over_A4": 5,
+      "unique_s5_invariant_4d_lattice_pair": [
+        "A_4",
+        "A_4*"
+      ],
+      "covering_thickness_85dps": {
+        "Theta_A4star_85dps": "1.765528508149352424827507939406410069150616179632367159855293505414194011095957519208",
+        "Theta_D4_and_F4_85dps": "2.467401100272339654708622749969037783828424851810197656603337344055011205604801310750",
+        "Theta_A4_85dps": "3.177951314668834364689514290931538124471109123338260887739528309745549219972723534575",
+        "Theta_Z4_85dps": "4.934802200544679309417245499938075567656849703620395313206674688110022411209602621501",
+        "ratio_Theta_A4_over_A4star_exact_9_5_85dps": "1.800000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ratio_Theta_D4_over_A4star_85dps": "1.397542485937368560255733542957047647150386474757203577669310778381575578523628062134",
+        "ratio_Theta_Z4_over_A4star_85dps": "2.795084971874737120511467085914095294300772949514407155338621556763151157047256124268",
+        "strict_global_optimality_A4star_lt_D4_lt_A4_lt_Z4": true
+      },
+      "voronoi_quantizer_G4_85dps": {
+        "G4_D4_85dps": "0.07660323462854264847675813922802531258919055991625135396373681914116467591669746460440",
+        "G4_A4star_85dps": "0.07755875678600730544049716116277537477285144609494943578746064953581886008699944506642",
+        "G4_A4_85dps": "0.07801970224724923613371052521350892591193743902612238255649806953402308775582538836787",
+        "G4_Z4_85dps": "0.08333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "exact_integer_sq_gap_5x175sq_minus_389sq": 1804,
+        "G4_A4_minus_G4_A4star_85dps": "0.0004609454612419306932133640507335511390859929311729467690374199982042276688259433014542",
+        "pct_improvement_A4star_over_A4": "0.59080648600935",
+        "pct_improvement_A4star_over_Z4": "6.9294918567912",
+        "strict_ordering_A4star_lt_A4_lt_Z4": true
+      },
+      "fourth_moment_isotropy_and_coordination": {
+        "RelSpread_A4_exact_5_12": "0.41666666666667",
+        "RelSpread_Z4_exact_3_2": "1.5000000000000",
+        "isotropy_sharpening_ratio_exact_18_5": "3.6000000000000",
+        "coordination_z_A4star": 10,
+        "coordination_z_A4": 20,
+        "coordination_z_D4": 24,
+        "coordination_z_Z4": 8
+      }
+    },
+    "pillar2_casimir_continuum_and_green_alpha_eq_1_lock": {
+      "all_nonreeb_countermodels_killed_across_4_patches": true,
+      "max_cassini_residual_overall": "0",
+      "max_qint_eigen_residual_overall": "0",
+      "max_cheb_factorization_residual_overall": "0",
+      "max_continuum_symbol_residual_overall": "0",
+      "max_green_homogeneous_residual_overall": "0",
+      "max_green_unit_impulse_residual_overall": "0",
+      "patches": [
+        {
+          "patch": "q_1p01",
+          "q_85dps": "1.010000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "reeb_gap_Q_85dps": "9.900990099009900990099009900990099009900990099009900990099009900990099009900990099010e-5",
+          "green_residue_q_minus_qi_85dps": "0.01990099009900990099009900990099009900990099009900990099009900990099009900990099009901",
+          "max_cassini_residual_n1_to_8": "0",
+          "max_qint_eigen_residual_n1_to_8": "0",
+          "max_cheb_factorization_residual_n0_to_8": "0",
+          "green_unit_impulse_residual_k0": "1.06448996000e-109",
+          "max_green_homogeneous_residual_k1_to_8": "0",
+          "nonreeb_alpha2_impulse_defect_85dps": "0.01990099009900990099009900990099009900990099009900990099009900990099009900990099009901",
+          "nonreeb_alpha1p5_impulse_defect_85dps": "0.009950495049504950495049504950495049504950495049504950495049504950495049504950495049505",
+          "nonreeb_alpha2_gap_shift_85dps": "9.900990099009900990099009900990099009900990099009900990099009900990099009900990099010e-5"
+        },
+        {
+          "patch": "q_1p05",
+          "q_85dps": "1.050000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "reeb_gap_Q_85dps": "0.002380952380952380952380952380952380952380952380952380952380952380952380952380952380952",
+          "green_residue_q_minus_qi_85dps": "0.09761904761904761904761904761904761904761904761904761904761904761904761904761904761905",
+          "max_cassini_residual_n1_to_8": "0",
+          "max_qint_eigen_residual_n1_to_8": "0",
+          "max_cheb_factorization_residual_n0_to_8": "0",
+          "green_unit_impulse_residual_k0": "0",
+          "max_green_homogeneous_residual_k1_to_8": "0",
+          "nonreeb_alpha2_impulse_defect_85dps": "0.09761904761904761904761904761904761904761904761904761904761904761904761904761904761905",
+          "nonreeb_alpha1p5_impulse_defect_85dps": "0.04880952380952380952380952380952380952380952380952380952380952380952380952380952380952",
+          "nonreeb_alpha2_gap_shift_85dps": "0.002380952380952380952380952380952380952380952380952380952380952380952380952380952380952"
+        },
+        {
+          "patch": "q0_proton",
+          "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "reeb_gap_Q_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990753",
+          "green_residue_q_minus_qi_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023665",
+          "max_cassini_residual_n1_to_8": "0",
+          "max_qint_eigen_residual_n1_to_8": "0",
+          "max_cheb_factorization_residual_n0_to_8": "0",
+          "green_unit_impulse_residual_k0": "1.33061245000e-110",
+          "max_green_homogeneous_residual_k1_to_8": "0",
+          "nonreeb_alpha2_impulse_defect_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023665",
+          "nonreeb_alpha1p5_impulse_defect_85dps": "0.1045301493978196577154231065648374719298787476315122776908480272294879494591249511832",
+          "nonreeb_alpha2_gap_shift_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990753"
+        },
+        {
+          "patch": "q_1p13",
+          "q_85dps": "1.130000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "reeb_gap_Q_85dps": "0.01495575221238938053097345132743362831858407079646017699115044247787610619469026548673",
+          "green_residue_q_minus_qi_85dps": "0.2450442477876106194690265486725663716814159292035398230088495575221238938053097345133",
+          "max_cassini_residual_n1_to_8": "0",
+          "max_qint_eigen_residual_n1_to_8": "0",
+          "max_cheb_factorization_residual_n0_to_8": "0",
+          "green_unit_impulse_residual_k0": "1.33061245000e-110",
+          "max_green_homogeneous_residual_k1_to_8": "0",
+          "nonreeb_alpha2_impulse_defect_85dps": "0.2450442477876106194690265486725663716814159292035398230088495575221238938053097345133",
+          "nonreeb_alpha1p5_impulse_defect_85dps": "0.1225221238938053097345132743362831858407079646017699115044247787610619469026548672566",
+          "nonreeb_alpha2_gap_shift_85dps": "0.01495575221238938053097345132743362831858407079646017699115044247787610619469026548673"
+        }
+      ]
+    },
+    "honest_n64_closure_verdict": {
+      "derived_components": [
+        "Elimination of Z^4, D_4, and F_4 via 5 not dividing 384, 192, 1152 (Lagrange's theorem under Bring's S_5).",
+        "Collapse of all S_5-invariant 4D lattices to the exact prime-index-5 dual pair {A_4, A_4*}.",
+        "Selection of A_4* over A_4 by unique optimal 4D covering thickness (Delone-Ryskov: 1.8x thinner than A_4, 1.40x thinner than D_4, 2.80x thinner than Z^4), strictly smaller Voronoi quantizer constant G_4(A_4*) < G_4(A_4) < G_4(Z^4), and minimal coordination z = 10 < 20.",
+        "Complete elimination of Wave-8's non-Reeb alpha-rescaling countermodel (alpha > 1) via three independent algebraic locks: U_q(sl_2) Cassini unit determinant, exact Chebyshev-Reeb continuum Laplacian symbol P_n(0) = n^2, and discrete 1D Helmholtz-Yukawa Green's function unit-impulse normalization."
+      ],
+      "minimal_surviving_atom": "Physical spacetime identification of the 4D infrared lattice with Bring's S_5-covariant dual weight lattice A_4* and identification of the nearest-neighbor Reeb transfer pole with the correlation-length factor q = exp(a / xi) (equivalently, fixing the physical long-wavelength effective action reading on top of N26)."
+    },
+    "flint_ball_certification": {
+      "flint_dps": 110,
+      "out_dps": 85,
+      "max_arb_ball_radius": "8.44703e-107",
+      "max_algebraic_residual": "0"
+    },
+    "elapsed_ms": 76534,
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: N64 4D lattice uniqueness and Casimir alpha=1 locks are pure Stage-T2 algebraic certificates evaluated at the CODATA 2022 proton-pin q_0 local ambient patch; no external experimental parameters enter any derivation.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "proton_electron_mass_ratio_Cal_q_anchor": {
+          "value": "1836.152673426",
+          "uncertainty": "0.000000032",
+          "units": "dimensionless",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "A4star_4d_quantizer_G4_benchmark": {
+          "value": "0.077559",
+          "uncertainty": "exact (19 / (192 * 5^(1/4)) * ...)",
+          "units": "dimensionless",
+          "dataset": "Conway & Sloane (1999) Sphere Packings, Lattices and Groups (3rd ed., Ch. 21)",
+          "citation": "J. H. Conway and N. J. A. Sloane, Sphere Packings, Lattices and Groups, 3rd ed., Grundlehren der mathematischen Wissenschaften 290, Springer (1999), DOI:10.1007/978-1-4757-6568-7",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

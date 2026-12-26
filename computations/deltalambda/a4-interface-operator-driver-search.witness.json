@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T09:19:13.214373+00:00",
-  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2",
+  "computedAt": "2026-12-22T21:16:24.976713+00:00",
+  "commitSha": "68e794389b4002bf982dbe4131f1c94653d1b2f6",
   "assertions": [
     {
       "name": "detG_closed_form_max_deviation",
@@ -21,11 +21,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 18,
   "computation": "a4-interface-operator-driver-search",
   "scriptFile": "a4_interface_operator_driver_search_probe.py",
-  "scriptHash": "2df019cf048f",
-  "scriptCommitSha": "e41241384a435c80d161c14047de2cee632f92b5",
+  "scriptHash": "a503d0283a28",
+  "scriptCommitSha": "68e794389b4002bf982dbe4131f1c94653d1b2f6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -33,8 +33,9 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"

@@ -139,13 +139,13 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 40
-_Q = q_at(mp.mp.dps)
-_H = _Q - 1 / _Q
-_Z = _Q ** 3 / (_Q ** 2 + 1)
-LQ = mp.log(_Q)
-LW = mp.log(1 - _H)
-R_EXP = AME_B_DEUTERON_MEV_VALIDATION / mp.mpf("0.066")
+with mp.workdps(max(40, mp.mp.dps)):
+    _Q = q_at(mp.mp.dps)
+    _H = _Q - 1 / _Q
+    _Z = _Q ** 3 / (_Q ** 2 + 1)
+    LQ = mp.log(_Q)
+    LW = mp.log(1 - _H)
+    R_EXP = AME_B_DEUTERON_MEV_VALIDATION / mp.mpf("0.066")
 
 
 def ratio_at_u(u):
@@ -153,6 +153,11 @@ def ratio_at_u(u):
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     assertions = []
     print("t7qv — the hull exit is a framing scalar, and it must be fractional")
 

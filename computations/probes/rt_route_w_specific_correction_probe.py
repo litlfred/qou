@@ -102,14 +102,14 @@ def main():
     j_H = abs(colored_jones_T2n(2, 8, Q_0))
 
     print(f"\nBase |J_2(T(2,k))| at q_0:")
-    print(f"  W = T(2,4): {float(j_W):.6f}")
-    print(f"  Z = T(2,6): {float(j_Z):.6f}")
-    print(f"  H = T(2,8): {float(j_H):.6f}")
+    print(f"  W = T(2,4): {mp.nstr(j_W, 8)}")
+    print(f"  Z = T(2,6): {mp.nstr(j_Z, 8)}")
+    print(f"  H = T(2,8): {mp.nstr(j_H, 8)}")
 
     print(f"\nBase ratios (uncorrected):")
-    print(f"  W/Z = {float(j_W/j_Z):.4f} (target {float(RATIO_W_Z_EXP):.4f}, dev {float((j_W/j_Z - RATIO_W_Z_EXP)/RATIO_W_Z_EXP*100):+.2f}%)")
-    print(f"  Z/H = {float(j_Z/j_H):.4f} (target {float(RATIO_Z_H_EXP):.4f}, dev {float((j_Z/j_H - RATIO_Z_H_EXP)/RATIO_Z_H_EXP*100):+.2f}%)")
-    print(f"  W/H = {float(j_W/j_H):.4f} (target {float(RATIO_W_H_EXP):.4f}, dev {float((j_W/j_H - RATIO_W_H_EXP)/RATIO_W_H_EXP*100):+.2f}%)")
+    print(f"  W/Z = {mp.nstr(j_W/j_Z, 6)} (target {mp.nstr(RATIO_W_Z_EXP, 6)}, dev {mp.nstr((j_W/j_Z - RATIO_W_Z_EXP)/RATIO_W_Z_EXP*100, 5)}%)")
+    print(f"  Z/H = {mp.nstr(j_Z/j_H, 6)} (target {mp.nstr(RATIO_Z_H_EXP, 6)}, dev {mp.nstr((j_Z/j_H - RATIO_Z_H_EXP)/RATIO_Z_H_EXP*100, 5)}%)")
+    print(f"  W/H = {mp.nstr(j_W/j_H, 6)} (target {mp.nstr(RATIO_W_H_EXP, 6)}, dev {mp.nstr((j_W/j_H - RATIO_W_H_EXP)/RATIO_W_H_EXP*100, 5)}%)")
 
     # Try candidate W-specific corrections
     print("\n" + "=" * 80)
@@ -140,31 +140,31 @@ def main():
         ("× 1.405 (empirical W/Z fit)", mpf("1.405")),
     ]:
         W_new = j_W * C_W
-        wz_new = float(W_new / j_Z)
-        wh_new = float(W_new / j_H)
-        d_wz = abs((wz_new - float(RATIO_W_Z_EXP)) / float(RATIO_W_Z_EXP)) * 100
-        d_wh = abs((wh_new - float(RATIO_W_H_EXP)) / float(RATIO_W_H_EXP)) * 100
-        total = d_wz + d_wh
+        wz_new = W_new / j_Z
+        wh_new = W_new / j_H
+        dev_wz = (wz_new - RATIO_W_Z_EXP) / RATIO_W_Z_EXP * 100
+        dev_wh = (wh_new - RATIO_W_H_EXP) / RATIO_W_H_EXP * 100
+        total = abs(dev_wz) + abs(dev_wh)
         candidates.append({
             "label": label,
-            "C_W": float(C_W),
-            "W_corrected": float(W_new),
-            "W_over_Z_pred": wz_new,
-            "W_over_H_pred": wh_new,
-            "deviation_W_over_Z_pct": float((wz_new - float(RATIO_W_Z_EXP)) / float(RATIO_W_Z_EXP) * 100),
-            "deviation_W_over_H_pct": float((wh_new - float(RATIO_W_H_EXP)) / float(RATIO_W_H_EXP) * 100),
-            "total_abs_deviation_pct": total,
+            "C_W": mp.nstr(C_W, 50),
+            "W_corrected": mp.nstr(W_new, 50),
+            "W_over_Z_pred": mp.nstr(wz_new, 50),
+            "W_over_H_pred": mp.nstr(wh_new, 50),
+            "deviation_W_over_Z_pct": mp.nstr(dev_wz, 50),
+            "deviation_W_over_H_pct": mp.nstr(dev_wh, 50),
+            "total_abs_deviation_pct": mp.nstr(total, 50),
         })
-        print(f"{label:<30} {float(W_new):>12.4f} {wz_new:>9.4f} {(wz_new - float(RATIO_W_Z_EXP))/float(RATIO_W_Z_EXP)*100:>+9.2f} {wh_new:>9.4f} {(wh_new - float(RATIO_W_H_EXP))/float(RATIO_W_H_EXP)*100:>+9.2f} {total:>10.2f}")
+        print(f"{label:<30} {mp.nstr(W_new, 6):>12} {mp.nstr(wz_new, 6):>9} {mp.nstr(dev_wz, 5):>9} {mp.nstr(wh_new, 6):>9} {mp.nstr(dev_wh, 5):>9} {mp.nstr(total, 6):>10}")
 
-    candidates.sort(key=lambda x: x["total_abs_deviation_pct"])
+    candidates.sort(key=lambda x: mpf(x["total_abs_deviation_pct"]))
     print("\n" + "=" * 80)
     print("BEST W-correction candidates (sorted by total |deviation|)")
     print("=" * 80)
     for i, c in enumerate(candidates[:5]):
-        print(f"  {i+1}. {c['label']:<30} C_W = {c['C_W']:.4f}, total |dev| = {c['total_abs_deviation_pct']:.2f}%")
-        print(f"     → W/Z = {c['W_over_Z_pred']:.4f} (dev {c['deviation_W_over_Z_pct']:+.2f}%)")
-        print(f"     → W/H = {c['W_over_H_pred']:.4f} (dev {c['deviation_W_over_H_pct']:+.2f}%)")
+        print(f"  {i+1}. {c['label']:<30} C_W = {mp.nstr(mpf(c['C_W']), 6)}, total |dev| = {mp.nstr(mpf(c['total_abs_deviation_pct']), 5)}%")
+        print(f"     → W/Z = {mp.nstr(mpf(c['W_over_Z_pred']), 6)} (dev {mp.nstr(mpf(c['deviation_W_over_Z_pct']), 5)}%)")
+        print(f"     → W/H = {mp.nstr(mpf(c['W_over_H_pred']), 6)} (dev {mp.nstr(mpf(c['deviation_W_over_H_pct']), 5)}%)")
 
     # Direct solve: what C_W minimizes simultaneous dev?
     # Want: (j_W * C_W) / j_Z = RATIO_W_Z_EXP  ⟹  C_W = RATIO_W_Z_EXP * j_Z / j_W
@@ -172,15 +172,16 @@ def main():
     C_W_from_wz = RATIO_W_Z_EXP * j_Z / j_W
     C_W_from_wh = RATIO_W_H_EXP * j_H / j_W
     C_W_avg = (C_W_from_wz + C_W_from_wh) / 2
+    C_W_diff = C_W_from_wh - C_W_from_wz
     print("\n" + "=" * 80)
     print("Direct solve: ideal W-correction for each constraint")
     print("=" * 80)
-    print(f"  C_W from W/Z target: {float(C_W_from_wz):.6f}")
-    print(f"  C_W from W/H target: {float(C_W_from_wh):.6f}")
-    print(f"  Average:             {float(C_W_avg):.6f}")
-    print(f"  Difference:          {float(C_W_from_wh - C_W_from_wz):.6f}")
+    print(f"  C_W from W/Z target: {mp.nstr(C_W_from_wz, 8)}")
+    print(f"  C_W from W/H target: {mp.nstr(C_W_from_wh, 8)}")
+    print(f"  Average:             {mp.nstr(C_W_avg, 8)}")
+    print(f"  Difference:          {mp.nstr(C_W_diff, 8)}")
     print(f"  → If a single C_W satisfies both, the values should match.")
-    print(f"  → Δ = {float(abs(C_W_from_wh - C_W_from_wz)):.4f} suggests {'CONSISTENT' if abs(float(C_W_from_wh - C_W_from_wz)) < 0.01 else 'SLIGHT INCONSISTENCY'}")
+    print(f"  → Δ = {mp.nstr(abs(C_W_diff), 6)} suggests {'CONSISTENT' if abs(C_W_diff) < mpf('0.01') else 'SLIGHT INCONSISTENCY'}")
 
     # Witness
     witness = {
@@ -198,25 +199,25 @@ def main():
             "dps": 50,
             "Q_0": str(Q_0),
             "N_color": 2,
-            "base_J_W": float(j_W),
-            "base_J_Z": float(j_Z),
-            "base_J_H": float(j_H),
+            "base_J_W": mp.nstr(j_W, 50),
+            "base_J_Z": mp.nstr(j_Z, 50),
+            "base_J_H": mp.nstr(j_H, 50),
         },
         "uncorrected_ratios": {
-            "W_over_Z_pred": float(j_W/j_Z),
-            "W_over_Z_exp": float(RATIO_W_Z_EXP),
-            "Z_over_H_pred": float(j_Z/j_H),
-            "Z_over_H_exp": float(RATIO_Z_H_EXP),
-            "W_over_H_pred": float(j_W/j_H),
-            "W_over_H_exp": float(RATIO_W_H_EXP),
+            "W_over_Z_pred": mp.nstr(j_W / j_Z, 50),
+            "W_over_Z_exp": mp.nstr(RATIO_W_Z_EXP, 50),
+            "Z_over_H_pred": mp.nstr(j_Z / j_H, 50),
+            "Z_over_H_exp": mp.nstr(RATIO_Z_H_EXP, 50),
+            "W_over_H_pred": mp.nstr(j_W / j_H, 50),
+            "W_over_H_exp": mp.nstr(RATIO_W_H_EXP, 50),
         },
         "candidate_corrections": candidates,
         "direct_solve": {
-            "C_W_to_match_W_over_Z": float(C_W_from_wz),
-            "C_W_to_match_W_over_H": float(C_W_from_wh),
-            "C_W_average": float(C_W_avg),
-            "C_W_difference": float(C_W_from_wh - C_W_from_wz),
-            "is_consistent_single_C_W": bool(abs(float(C_W_from_wh - C_W_from_wz)) < 0.01),
+            "C_W_to_match_W_over_Z": mp.nstr(C_W_from_wz, 50),
+            "C_W_to_match_W_over_H": mp.nstr(C_W_from_wh, 50),
+            "C_W_average": mp.nstr(C_W_avg, 50),
+            "C_W_difference": mp.nstr(C_W_diff, 50),
+            "is_consistent_single_C_W": bool(abs(C_W_diff) < mpf("0.01")),
         },
         "interpretation": (
             "If a single C_W satisfies BOTH W/Z and W/H ratios (within "

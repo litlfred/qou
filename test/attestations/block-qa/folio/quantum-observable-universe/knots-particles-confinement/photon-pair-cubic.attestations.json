@@ -44,6 +44,42 @@
         "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
         "evidence": "photon_pair_cubic (photon-pair-cubic.lean:140-179) states item 1 on V_(2,1) (tr=-(1+h^2), det=1, quadratic, cubic), on scalar blocks and on product K x K x M2(K) with Hecke relations (bs_quad, bs_braid, bs1_mul_bs1inv, bV_eq=(1,1,V), bV_cubic); item 2 pow_eq_coeff with central x via algebraMap and photonPairCoeff = def:photon-pair-transfer recurrence; item 3 27-word expansion; item 4 trace recurrence and Chebyshev form with 2t=-(1+h^2) (fraction-free). V = sigma0 sigma1^-1 per photon ruling. Passage product->H3(q) is a cited remark outside the statement. Proof opens with mechanism (cubic = product of block minimal polynomials).",
         "notes": "Minor: 'coefficients in Z[h^2]' in the closing sentence is not stated formally (follows from the integer recurrence); scalar_block_cubic repeats its hypothesis but bV_cubic carries the substance."
+      },
+      {
+        "field_hash": {
+          "md": "e1161d81f552",
+          "ts": "4f28859871ee",
+          "lean": "f889e7de444e"
+        },
+        "result": "pass",
+        "evidence": "Narrative: V = sigma_i sigma_{i+1}^{-1} satisfies the cubic in H_n(q) over any commutative ring; block data, power reduction and Chebyshev traces. Lean: photon_pair_cubic: items 1-4 with conjunct (1'') for any algebra with the two Hecke relations and the braid relation. Independent reader 2026-12-23 checked the argument by hand and by exact/symbolic computation; corrections to wording applied.",
+        "notes": "Independent read by a reviewer agent that did not write the text; the wording defects it reported were repaired with its replacement wording.",
+        "reviewed_at": "2026-12-23T05:12:24.000Z",
+        "reviewed_sha": "bf3d4627b38efdea05359c04da268c8b7700bdae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-af49e6f5",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "e1161d81f552",
+          "ts": "4f28859871ee",
+          "lean": "f889e7de444e"
+        },
+        "result": "pass",
+        "evidence": "Narrative: V = sigma_i sigma_{i+1}^{-1} satisfies the cubic in H_n(q) over any commutative ring; block data, power reduction and Chebyshev traces. Lean: photon_pair_cubic: items 1-4 with conjunct (1'') for any algebra with the two Hecke relations and the braid relation. Independent reader 2026-12-23 checked the argument by hand and by exact/symbolic computation; corrections to wording applied.",
+        "notes": "Independent read by a reviewer agent that did not write the text; the wording defects it reported were repaired with its replacement wording.",
+        "reviewed_at": "2026-12-23T05:12:24.000Z",
+        "reviewed_sha": "bf3d4627b38efdea05359c04da268c8b7700bdae",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-af49e6f5",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

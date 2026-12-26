@@ -39,9 +39,12 @@ inductive Rel : FreeAlgebra R (Fin n × Fin n) → FreeAlgebra R (Fin n × Fin n
         (fx R n k l * fx R n i j + ((q : R) - ((q⁻¹ : Rˣ) : R)) • (fx R n i l * fx R n k j))
 
 /-- The quantum matrix algebra `O_q(M_n)`. -/
-abbrev OqMat : Type _ := RingQuot (Rel R q n)
+def OqMat : Type _ := RingQuot (Rel R q n)
 
-noncomputable instance : Algebra R (OqMat R q n) := RingQuot.instAlgebra _
+noncomputable instance : Ring (OqMat R q n) := inferInstanceAs (Ring (RingQuot (Rel R q n)))
+
+noncomputable instance : Algebra R (OqMat R q n) :=
+  inferInstanceAs (Algebra R (RingQuot (Rel R q n)))
 
 /-- Generator `x i j` of `O_q(M_n)`. -/
 noncomputable def x (i j : Fin n) : OqMat R q n := RingQuot.mkAlgHom R (Rel R q n) (fx R n i j)
@@ -89,8 +92,8 @@ noncomputable def lift {B : Type*} [Ring B] [Algebra R B] (y : Fin n → Fin n �
     | diag h1 h2 => simpa [fx] using hy.diag h1 h2⟩
 
 theorem lift_x {B : Type*} [Ring B] [Algebra R B] (y : Fin n → Fin n → B)
-    (hy : IsFRT (R := R) (q := q) y) (i j : Fin n) : lift y hy (x R q n i j) = y i j := by
-  simp [lift, x, fx]
+    (hy : IsFRT (R := R) (q := q) y) (i j : Fin n) : lift y hy (x R q n i j) = y i j :=
+  (RingQuot.liftAlgHom_mkAlgHom_apply R _ _ _).trans (by simp [fx])
 
 end QOU.AlgebraicSubstrate.OqMat
 #print axioms QOU.AlgebraicSubstrate.OqMat.lift_x

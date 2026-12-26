@@ -1,4 +1,5 @@
 import QOU.MassTheory.lepton_tower_bend_invariant
+import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -81,7 +82,7 @@ useful thing to know.
 
 namespace QOU.Archimedean
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **A positive two-mode tower is log-convex.**
 
@@ -115,8 +116,8 @@ Stated in the same `bend` currency as the multiplicative screen so the two
 results compose: the observed lepton bend is `≈ 12.295`, and this says the
 additive class cannot exceed `1`. -/
 theorem bend_le_one_of_two_positive_modes (c d g h : K) (hc : 0 < c)
-    (hd : 0 ≤ d) (hg : 0 < g) (hh : 0 < h) (w : ℕ) :
-    bend (fun k => c * g ^ k + d * h ^ k) w ≤ 1 := by
+    (hd : 0 ≤ d) (hg : 0 < g) (hh : 0 < h) (w : ℕ) {b : K}
+    (hb : IsBend (fun k => c * g ^ k + d * h ^ k) w b) : b ≤ 1 := by
   have hbase : ∀ n : ℕ, 0 < c * g ^ n + d * h ^ n := by
     intro n
     have h1 : 0 < c * g ^ n := mul_pos hc (pow_pos hg n)
@@ -124,9 +125,9 @@ theorem bend_le_one_of_two_positive_modes (c d g h : K) (hc : 0 < c)
     linarith
   have hden : 0 < (c * g ^ w + d * h ^ w) * (c * g ^ (w + 4) + d * h ^ (w + 4)) :=
     mul_pos (hbase w) (hbase (w + 4))
-  simp only [bend]
-  rw [div_le_one hden]
-  exact twoMode_log_convex c d g h (le_of_lt hc) hd hg hh w
+  refine le_of_mul_le_mul_right ?_ hden
+  rw [one_mul]
+  exact hb.trans_le (twoMode_log_convex c d g h hc.le hd hg hh w)
 
 /-- **Contrapositive — the form the screen is actually used in.**
 
@@ -135,11 +136,10 @@ geometric modes, whatever the coefficients and rates.  Applied to the charged
 leptons (`bend ≈ 12.295`), this excludes the additive-interface shape without
 any appeal to how extreme a fitted parameter would have to be. -/
 theorem not_two_positive_modes_of_bend_gt_one (x : ℕ → K) (w : ℕ)
-    (hx : 1 < bend x w) :
+    {b : K} (hb : IsBend x w b) (hx : 1 < b) :
     ¬ ∃ c d g h : K, 0 < c ∧ 0 ≤ d ∧ 0 < g ∧ 0 < h ∧
       x = fun k => c * g ^ k + d * h ^ k := by
   rintro ⟨c, d, g, h, hc, hd, hg, hh, rfl⟩
-  exact absurd (bend_le_one_of_two_positive_modes c d g h hc hd hg hh w)
-    (not_le.mpr hx)
+  exact absurd (bend_le_one_of_two_positive_modes c d g h hc hd hg hh w hb) (not_le.mpr hx)
 
 end QOU.Archimedean

@@ -82,7 +82,6 @@ from qbeta_ck_sseries_exact_rational import (  # noqa: E402
     ser_log1, ser_cos0, rat_series, load_net_symbolic,
 )
 
-mp.mp.dps = 60
 HERE = Path(__file__).resolve().parent
 
 
@@ -137,6 +136,11 @@ def t_adic_match(f, t_ser, kmax, start=0, nmax=None):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(f" 0zr0 — eta-descent test (ORD={ORD}): E, O even/odd parts of one F(eta)?")

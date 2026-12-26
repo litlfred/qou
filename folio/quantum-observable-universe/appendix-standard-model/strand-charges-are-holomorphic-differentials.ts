@@ -7,9 +7,10 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:strand-charges-are-holomorphic-differentials",
   title: "Strand charges are Bring's holomorphic differentials up to sign",
-  uses: ["prop:strand-count-from-bring", "prop:bring-harmonic-types"],
+  uses: ["prop:strand-count-from-bring", "prop:bring-harmonic-types", "lem:bring-map-euler-characteristic"],
+  cites: ["farkas-kra1992"],
   lean: {
-    ref: "qou:QOU.StandardModel.StrandDifferentials.h0K_is_signed_strand_charges",
+    ref: "qou:MathlibExt.BringHodgeSplitting.hodge_splitting",
   },
   tags: ["appendix", "standard-model", "brings-surface"],
   computation: {
@@ -22,6 +23,12 @@ export default proposition({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body:
+        "Items 1 and 2 are proved from the finite map over any commutative ring with 30 a unit and a square root of -1: `MathlibExt.BringHodgeSplitting.hodge_splitting`, with `BringMirrorCohomology.exists_normal_form`. The character of $H^1$ and the splitting into two equal halves are no longer cited inputs. The character identity and item 4 stay in `QOU.StandardModel.StrandDifferentials` (`h0K_is_signed_strand_charges`, `four_dim_irreps`, `strand_count_of_h0K`). Cited: the Hodge star of a compact Riemann surface on harmonic forms. Bean qou-bh1r.",
+    },
     {
       kind: "status",
       date: "2026-11-28",

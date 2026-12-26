@@ -46,7 +46,6 @@ warnings.filterwarnings("ignore")
 import mpmath as mp  # noqa: E402
 
 DPS = 50
-mp.mp.dps = DPS + 10
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -66,6 +65,11 @@ ATOMS = (
 
 
 def main() -> int:
+    with mp.workdps(max(DPS + 10, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     q = Q_MP
     m_e = mp.mpf(str(M_E_MEV))
     h = q - 1 / q

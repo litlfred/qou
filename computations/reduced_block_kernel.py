@@ -147,8 +147,12 @@ def chi_all_lambda_reduced_block(word, n: int, *, dps: int = 50, q=None,
     `max_rows` (default `None` = every λ ⊢ n) restricts the sweep to shapes
     with at most that many rows; see `chi_monotone_transfer._addable`.
     """
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
+    with mp.workdps(max(dps, mp.mp.dps)):
+        return _chi_all_lambda_reduced_block_impl(word, n, dps=dps, q=q, max_rows=max_rows)
+
+
+def _chi_all_lambda_reduced_block_impl(word, n: int, *, dps: int = 50, q=None,
+                                       max_rows: int | None = None):
     if n % 3 != 0:
         # Not the shape this kernel composes. Delegate rather than return zeros.
         return chi_all_lambda(word, n, dps=dps, q=q, max_rows=max_rows)

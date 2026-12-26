@@ -34,7 +34,7 @@ discharging four cited-proof beans under Epic `qou-pcit`:
      `(q^M)^n ≤ T_n(q)` (`n ≥ 2M + 1`) for `q > 1` (the finite-MGF exclusion uses the quadratic bound and is argued on paper, not here)
      (`q_gaussian_obstruction_and_touchard_hankel_positivity`).
 
-2. **Bean `qou-hqpv` — `prop:wedderburn-trace-identity` (`provedIn wenzl1988`, §2–§3, Thm. 3.4):**
+2. **Bean `qou-hqpv` — `prop:wedderburn-trace-identity` (`provedIn wenzl1988`, §2–§3, Thm. 3.6):**
    - Proves Wenzl's Wedderburn decomposition equivalence `tr_M(1) = 1 ↔ ∑_λ d_λ y_λ = 1`
      together with the Convention-D (`z = q³/(q² + 1)`) hook-content polynomial telescoping
      on two-row shapes `(m, k)`, identical `≥ 3`-row vanishing on `YoungDiagram` (`(2, 0) ∈ μ.cells`),
@@ -356,7 +356,7 @@ theorem q_gaussian_obstruction_and_touchard_hankel_positivity {R : Type*}
     rw [qHermiteWalk_diag_eq_one q n, mul_one, show n + n = 2 * n by omega] at hdesc
     exact le_trans hpow (le_trans htri hdesc)
 
-/-! ## Section 2: Bean `qou-hqpv` — `prop:wedderburn-trace-identity` (Wenzl 1988, Thm. 3.4) -/
+/-! ## Section 2: Bean `qou-hqpv` — `prop:wedderburn-trace-identity` (Wenzl 1988, Thm. 3.6) -/
 
 /-- Balanced Laurent quantum integer `[n]_q ∈ R` via Chebyshev recurrence (`0` division). -/
 def balQInt {R : Type*} [CommRing R] (q q_inv : R) : ℕ → R
@@ -499,7 +499,7 @@ private theorem twoRow_ballot_weight_sum_step {R : Type*} [CommRing R]
     simp [hzero]
 
 /-- **Theorem (`wedderburn_markov_trace_normalisation_finite_ring`, Bean `qou-hqpv`).**
-Ring-first formalisation of `prop:wedderburn-trace-identity` (Wenzl 1988, §2–§3, Thm. 3.4):
+Ring-first formalisation of `prop:wedderburn-trace-identity` (Wenzl 1988, §2–§3, Thm. 3.6):
 1. **Wedderburn character identity:** For any finite semisimple block decomposition `ι` where
    `tr_M(x) = ∑_λ y_λ χ^λ(x)` and `χ^λ(1) = (d_λ : R)`, `tr_M(1) = 1 ↔ ∑_λ (d_λ : R) y_λ = 1`.
 2. **Finite-`n` unit bridge (`2 ≤ k ≤ n`):** Over any `[CommRing R]` with `q * q_inv = 1`,

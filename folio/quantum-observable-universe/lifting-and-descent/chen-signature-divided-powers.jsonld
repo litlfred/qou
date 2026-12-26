@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-chen-signature-divided-powers",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chen-signature-divided-powers",
+  "kind": "proposition",
+  "title": "Chen signatures in divided powers over a commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-chen-signature-group-like"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chen-signature-divided-powers"
+  ],
+  "tags": [
+    "chen-signature",
+    "shuffle-algebra",
+    "divided-powers",
+    "hurwitz-series"
+  ],
+  "leanRef": "qou:QOU.Torsion.ChenMultiplicativeIntegralBridge.IsShuffleGroupLikeDP.chenSigMulDP",
+  "text": "chen-signature-divided-powers.md",
+  "provenance": "authored"
+}

@@ -96,7 +96,7 @@ from pathlib import Path
 
 from mpmath import mp, mpf, nstr
 
-mp.dps = 30
+_WORK_DPS = 30
 
 
 def qf(x):
@@ -126,6 +126,11 @@ def dim(lam, nf):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main():
     t0 = time.monotonic_ns()
     checks = []
     rows = []

@@ -1,7 +1,7 @@
 {
   "pin": "proton/experimental",
   "q0": "1.10997858275138080759166909561",
-  "dps": 60,
+  "dps": 70,
   "alpha_shift_C_to_D": "0.0118503429275860738800172478247",
   "c2_tier": "proved (z-free ring identity) \u2014 convention-immune",
   "c2_emp_C": "-1.01499311921436092259190513611",
@@ -44,7 +44,7 @@
     {
       "name": "A3[C] c\u2083 == (c\u2082^emp+1)/(u(1\u2212u\u00b2)) exactly",
       "pass": true,
-      "detail": "rel dev 1.1e-56"
+      "detail": "rel dev 2.67e-66"
     },
     {
       "name": "A3[C] rung ratio == |c\u2082^emp+1|/|c\u2082^emp|",
@@ -54,7 +54,7 @@
     {
       "name": "A3[D] c\u2083 == (c\u2082^emp+1)/(u(1\u2212u\u00b2)) exactly",
       "pass": true,
-      "detail": "rel dev 1.92e-59"
+      "detail": "rel dev 1.15e-68"
     },
     {
       "name": "A3[D] rung ratio == |c\u2082^emp+1|/|c\u2082^emp|",
@@ -79,7 +79,7 @@
     {
       "name": "A6 \u0394c\u2083 is exactly the cos A_C \u2192 cos A_D substitution",
       "pass": true,
-      "detail": "rel dev 1.04e-58"
+      "detail": "rel dev 1.97e-69"
     },
     {
       "name": "A7 \u03b1 == \u2212h/4 \u2212 (h/2)\u00b7\u03ba(z), \u03ba(z) = 1/2 \u2212 z (affine in the phase coeff)",
@@ -114,17 +114,17 @@
     {
       "name": "A8 z_D == q\u00b2/[2]_q (TL loop parameter)",
       "pass": true,
-      "detail": "|diff| = 1.56e-61"
+      "detail": "|diff| = 0.0"
     },
     {
       "name": "A8 z_C == 1/[2]_{\u221aq}",
       "pass": true,
-      "detail": "|diff| = 3.89e-62"
+      "detail": "|diff| = 4.53e-72"
     },
     {
       "name": "A8 \u03b4\u22122 == (q/b)\u00b7u exactly (TL expansion is a rescaled u-expansion)",
       "pass": true,
-      "detail": "|diff| = 7.9e-62"
+      "detail": "|diff| = 7.22e-72"
     }
   ]
 }

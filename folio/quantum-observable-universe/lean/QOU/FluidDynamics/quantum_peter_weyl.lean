@@ -24,6 +24,7 @@ are in the Recycle Bin, fsh-guts `retired-lean/2026-12-19-hprp-carriers/`. -/
 
 The claim stated over the corpus `O_q(SU(2))` is
 `QOU.AlgebraicSubstrate.OqSU2.QuantumPeterWeylStatement`
-(`CompactQuantumMetrics/OqSU2PeterWeylFiltration.lean`), with its witnesses. -/
+(`CompactQuantumMetrics/OqSU2PeterWeylFiltration.lean`), with its witnesses. It is proved, over any
+commutative ring, in `CompactQuantumMetrics/OqSU2PeterWeylPerfect.lean`. -/
 
 end QOU.FluidDynamics

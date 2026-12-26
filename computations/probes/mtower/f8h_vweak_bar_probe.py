@@ -19,7 +19,6 @@ from mpmath import mpf  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 
-mp.mp.dps = 60
 
 
 def qbal(k: int, q):
@@ -37,6 +36,11 @@ def solve(tree_pref, loop_hbar2, q):
 
 
 def main() -> None:
+    with mp.workdps(max(60, mp.mp.dps)):
+        _run_main()
+
+
+def _run_main() -> None:
     q = Q_MP
     qi = 1 / q
     h = q - qi

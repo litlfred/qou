@@ -218,7 +218,7 @@ multiplicative across it. Both traces then carry the same left factor, which can
 Stated here abstractly, so it applies at either placement by swapping the roles.
 
 The premise is the standard multiplicativity of a link invariant under connected sum, which
-`mass-theory/canonical-trace-factorises-over-chain.md` states and relies on — *"a closed braid
+`mass-archimedean-realisation/canonical-trace-factorises-over-chain.md` states and relies on — *"a closed braid
 whose word is a product of sub-words on strand sets overlapping in one strand is a connected
 sum, and the Markov trace … is multiplicative under connected sum"* — and which that block's
 own §Status records as **not formalised**. So this file derives the one-body property *from* a

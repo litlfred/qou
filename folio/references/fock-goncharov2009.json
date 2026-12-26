@@ -34,7 +34,7 @@
     ]
   },
   "URL": "https://arxiv.org/abs/math/0311245",
-  "note": "arXiv:math/0311245v7. Journal data from the M_tower bibliography (section E); pages not verified against the journal (Crossref blocked in this session). Uses: eq. (51) Ψ_q, Prop. 3.8 + Lemma 3.9 (quantum pentagon as the A_2 (h+2)-gon). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/0311245v7.pdf); PDF stays in qou-private. ERRATUM: p. 34 defines L2(x;q) = Σ xⁿ/(n(qⁿ−q⁻ⁿ)) without the factor (−1)^{n+1}; see errata[].",
+  "note": "arXiv:math/0311245v7. Journal data from the M_tower bibliography (section E); pages not verified against the journal (Crossref blocked in this session). Uses: eq. (51) Ψ_q, Prop. 3.8 + Lemma 3.9 (quantum pentagon as the A_2 (h+2)-gon). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/0311245v7.pdf); PDF stays in qou-private. ERRATUM: p. 34 defines L2(x;q) = Σ xⁿ/(n(qⁿ−q⁻ⁿ)) without the factor (−1)^{n+1}; see errata[]. ERRATUM: §3.3 prints the commutation relation of Lemma 3.9 with exponent 4c instead of 2c, and recursion (60) does not give the lemma for c = 0; see errata[].",
   "errata": [
     {
       "location": "arXiv:math/0311245v7, §3.2, p. 34, unnumbered display defining L2(x;q), and the identity log Ψ_q(x) = L2(x;q)",
@@ -44,6 +44,24 @@
       "reason": "Expanding log Ψ_q(x) = −Σ_a log(1+q^{2a−1}x) gives Σ_n (−x)ⁿ/(n(q⁻ⁿ−qⁿ)) for |q|<1, which is the signed series, not the printed one.",
       "evidence": "mpmath 40 dps at q = 0.7, x = 0.3 (F12, 2026-11-30): log Ψ − printed L2(x;q) = 0.0591; log Ψ + printed L2(−x;q) = −5.7e−42; log Ψ − signed L2(x;q) = −5.7e−42. Found independently by F10 (session_01EucfRqdHx8qPSVGBwEEdwG) at q0, 70 dps, branch claude/mtower-f10-suq2-haar @ 34bd4d3f.",
       "where_used": "library/arxiv-math-0311245v7 claim equation:51; F10 q-difference code (claude/mtower-f10-suq2-haar), which uses f = −h·L2(−x;q)."
+    },
+    {
+      "location": "arXiv:math/0311245v7, 'Examples of quantum relations', quantum case, relation above (60)",
+      "as_printed": "q^(−2c) X_i X_{i+1} = q^(2c) X_{i+1} X_i",
+      "nature": "exponent: the relation is printed with total exponent 4c; Lemma 3.9 and the formulas in its proof need 2c",
+      "qou_uses": "X_1 X_2 = q^(2c) X_2 X_1",
+      "reason": "With exponent 4c the products X_1 X_2 X_5 etc. listed in the proof do not come out, and the sequence is not periodic for c = 1, 2, 3; with 2c it has period h + 2.",
+      "evidence": "Exact computation in the quantum torus for c = 1, 2, 3; Lean: MathlibExt.Cluster.QuantumRankTwo.periodic.",
+      "where_used": "MathlibExt/Cluster/QuantumRankTwoPeriodicity.lean"
+    },
+    {
+      "location": "arXiv:math/0311245v7, eq. (60) and Lemma 3.9, case c = 0",
+      "as_printed": "X_{m−1} X_{m+1} = 1 + q^c X_m for m even, for every c = 0, 1, 2, 3",
+      "nature": "case c = 0: the proof takes b = c = 0, so both products are 1; the printed (60) has b = 1",
+      "qou_uses": "for c = 0 the factor is 1 at even m as well as at odd m",
+      "reason": "With the printed factor and c = 0 the sequence 1, 2, 3, 1/2, 1/2 does not have period 4.",
+      "evidence": "Lean: MathlibExt.Cluster.QuantumRankTwo.printed_c_zero_not_periodic.",
+      "where_used": "MathlibExt/Cluster/QuantumRankTwoPeriodicity.lean"
     }
   ]
 }

@@ -1,8 +1,31 @@
-In each representation there is a fixed change of basis that turns inverting every letter into replacing $q$ by $q^{-1}$. For a one-dimensional character this is the observation that the inverse of each eigenvalue is its own bar image; for $(2,1)$ it is a diagonal matrix $P$ that conjugates each $\sigma_i^{-1}$ at $q$ into $\sigma_i$ at $q^{-1}$. Conjugation does not change traces, so the characters agree.
+In a good basis, inverting a generator and replacing $q$ by $q^{-1}$ change its matrix in the same way. For the seminormal form the two matrices are equal entry by entry. For $H_3(q)$ over a general ring they are conjugate by a fixed diagonal matrix. Either way the traces agree.
 
-*One-dimensional characters.* A one-dimensional character sends every $\sigma_i$ to the same eigenvalue $\epsilon$, either $q$ or $-q^{-1}$. Then $\sigma_i^{-1} \mapsto \epsilon^{-1}$, and $\epsilon^{-1}(q) = \epsilon(q^{-1})$ in both cases, since $q^{-1} = q^{-1}$ and $(-q^{-1})^{-1} = -q = -(q^{-1})^{-1}$. So $\chi(C\beta)(q) = \chi(\beta)(q^{-1})$ for every word, by induction on its length.
+**1. Every $n$ and every $\lambda$.** In the [seminormal form](#prop:hoefsmit-seminormal-form), on the basis $v_s$ of standard tableaux,
 
-*The representation $(2,1)$ of $H_3(q)$.* Take
+$$
+  \sigma_i\, v_s = a_\rho\, v_s + c_\rho\, v_{s_i s}, \qquad
+  a_\rho = \frac{q - q^{-1}}{1 - q^{-2\rho}}, \qquad c_\rho = q^{-1} + a_\rho ,
+$$
+
+where $\rho \neq 0$ is the axial distance between $i$ and $i+1$ in $s$. The formulas make sense, and define a representation, as soon as $q$ and all $1 - q^{2k}$, $k \neq 0$, are units, and then the same is true for $q^{-1}$. Write a bar for the substitution $q \mapsto q^{-1}$. Then
+
+$$
+  \overline{a_\rho} \;=\; \frac{q^{-1} - q}{1 - q^{2\rho}} \;=\; -a_{-\rho} \;=\; a_\rho - h ,
+  \qquad
+  \overline{c_\rho} \;=\; q + a_\rho - h \;=\; q^{-1} + a_\rho \;=\; c_\rho ,
+$$
+
+because $a_\rho + a_{-\rho} = h$. The quadratic relation gives $\sigma_i^{-1} = \sigma_i - h$. So $\sigma_i^{-1}$ has diagonal entries $a_\rho - h = \overline{a_\rho}$ and off-diagonal entries $c_\rho = \overline{c_\rho}$, that is,
+
+$$
+  \rho_\lambda(\sigma_i^{-1})(q) = \rho_\lambda(\sigma_i)(q^{-1}) .
+$$
+
+Taking inverses, $\rho_\lambda(\sigma_i)(q) = \rho_\lambda(\sigma_i^{-1})(q^{-1})$. So the identity holds for each letter, and since both sides are multiplicative in the word, it holds for every braid word. Taking traces gives the statement on characters.
+
+**2. $H_3(q)$ over any ring.** *One-dimensional characters.* A one-dimensional character sends every $\sigma_i$ to the same eigenvalue $\epsilon$, either $q$ or $-q^{-1}$. Then $\sigma_i^{-1} \mapsto \epsilon^{-1}$, and $\epsilon^{-1}(q) = \epsilon(q^{-1})$ in both cases, since $(-q^{-1})^{-1} = -q$. So $\chi(C\beta)(q) = \chi(\beta)(q^{-1})$ for every word, by induction on its length.
+
+*The representation $(2,1)$.* Take
 $$
   \sigma_0 \mapsto \begin{pmatrix} -q^{-1} & q \\ 0 & q \end{pmatrix},\qquad
   \sigma_1 \mapsto \begin{pmatrix} q & 0 \\ q^{-1} & -q^{-1} \end{pmatrix},
@@ -13,12 +36,8 @@ $$
   \quad\text{and}\quad
   P\,\rho_q(\sigma_i) = \rho_{q^{-1}}(\sigma_i^{-1})\,P
 $$
-for $i = 0, 1$, and $P$ is invertible with inverse $\mathrm{diag}(1, q^{-2})$. By induction on the length of a word, $P\,\rho_q(C\beta)\,P^{-1} = \rho_{q^{-1}}(\beta)$ for every braid word $\beta$, and taking traces gives the identity.
+for $i = 0, 1$, and $P$ is invertible with inverse $\mathrm{diag}(1, q^{-2})$. By induction on the length of a word, $P\,\rho_q(C\beta)\,P^{-1} = \rho_{q^{-1}}(\beta)$ for every braid word $\beta$, and taking traces gives the identity. $\square$
 
-The $(2,1)$ identity holds for every braid word over any commutative ring in which $q$ is invertible.
+**Remark (all irreducible characters).** Over a field in which $q$ is not a root of unity, the $\rho_\lambda$, $\lambda \vdash n$, are all the irreducible representations of $H_n(q)$, by the proof of (i) of the [seminormal form](#prop:hoefsmit-seminormal-form), which uses only that. So $C = \mathrm{bar}$ holds on every irreducible character, and the identity does not single out $H_2(q)$.
 
-**Remark (split semisimple case).** When $H_3(q)$ is split semisimple its irreducible representations are the two one-dimensional ones and $(2,1)$ \cite{wenzl1988c}, so in that case $C = \mathrm{bar}$ holds on every irreducible character of $H_3(q)$.
-
-**Remark (extension to every $n$).** The same identity holds for every irreducible character of $H_n(q)$. Let $K = \mathbb{Q}(q)$ and let $\iota$ be the ring involution of $H_n(q)$ that sends $q \mapsto q^{-1}$ and $\sigma_i \mapsto \sigma_i^{-1}$. It is well defined because inverting every letter preserves the braid relations, and the quadratic relation $\sigma_i^2 = h\sigma_i + 1$ becomes $\sigma_i^{-2} = -h\,\sigma_i^{-1} + 1$, which is the same relation multiplied by $\sigma_i^{-2}$. For an irreducible representation $\rho$ with character $\chi^\lambda$, set $\rho'(x) = \overline{\rho(\iota(x))}$, where the outer bar applies $q \mapsto q^{-1}$ to each entry. The two semilinear twists cancel, so $\rho'$ is a $K$-linear irreducible representation with character $\overline{\chi^\lambda(\iota(x))}$. At $q = 1$ both twists are the identity, so $\rho'$ and $\rho$ specialise to the same irreducible character of $S_n$, and by Tits deformation $\rho' \cong \rho$. Evaluating on a braid word and barring both sides gives $\chi^\lambda(C\beta)(q) = \chi^\lambda(\beta)(q^{-1})$. Because Tits's deformation theorem is invoked externally for general $n$, the proposition above is stated explicitly for $H_3(q)$.
-
-**Consequence for the :refterm[meson]{#categorical-meson} word.** On the meson word in $H_3(q)$, the character $\chi^{(2,1)}$ takes the exact value $-(q^4 - q^2 + 1)/q^2$ for the word, its charge conjugate, and its bar image alike. The character identity $C = \mathrm{bar}$ therefore holds on $(2,1)$ as well as on the one-dimensional characters: it does not single out $H_2(q)$, and it does not separate a lepton level from a meson level. $\square$
+**Remark (the :refterm[meson]{#categorical-meson} word).** On the meson word in $H_3(q)$, the character $\chi^{(2,1)}$ takes the value $-(q^4 - q^2 + 1)/q^2$ for the word, its charge conjugate, and its bar image alike. The identity does not separate a lepton level from a meson level.

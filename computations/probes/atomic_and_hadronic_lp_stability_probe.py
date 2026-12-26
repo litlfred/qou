@@ -36,7 +36,6 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 WORK_DPS = int(os.environ.get("QOU_COMPUTE_DPS", "110"))
 OUT_DPS = 85
-mp.dps = WORK_DPS
 
 
 def _build_h3_gram(z: mp.mpf, h: mp.mpf) -> mp.matrix:
@@ -74,7 +73,11 @@ def _build_h3_gram(z: mp.mpf, h: mp.mpf) -> mp.matrix:
 
 
 def main() -> int:
-    mp.dps = WORK_DPS
+    with mp.workdps(max(WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = q_at(WORK_DPS)
     qinv = mp.mpf(1) / q0
     h = q0 - qinv

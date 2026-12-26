@@ -3,12 +3,12 @@
   "description": "Resurgence instanton action of 4_1 (f-map Stokes datum, preliminary) + pion=half-figure-eight even-channel knot id.",
   "audit_only": true,
   "tier": "structural-exact (knot id, volumes) + preliminary-numerical (action A)",
-  "computedAt": "2026-07-07T15:03:42.255514+00:00",
-  "commitSha": "523c800c06a8ce689d207983a0fdfb73e3c46306",
+  "computedAt": "2026-12-22T22:13:50.798172+00:00",
+  "commitSha": "8cef39186ba1f770ba5e98021c7443a4c3b5c131",
   "engine": "mpmath",
   "engineVersion": "1.3.0",
   "scriptFile": "qbeta_resurgence_action_halffig8.py",
-  "scriptHash": "6c268ab9e3ab",
+  "scriptHash": "39e0eaa6ee6b",
   "assertions": [
     {
       "name": "vol41_recovered_highorder",

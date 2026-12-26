@@ -117,10 +117,10 @@ def main() -> int:
     }
 
     # The honest test: does ANY derived dimensionless form match 3.21 at <1%?
-    matches = {k: float(abs(v - factor) / factor) for k, v in candidates.items()}
+    matches = {k: abs(v - factor) / factor for k, v in candidates.items()}
     best_label = min(matches, key=matches.get)
     best_rel = matches[best_label]
-    none_match = int(best_rel > 0.01)              # 1 ⇒ NO derived form matches
+    none_match = int(best_rel > mp.mpf("0.01"))     # 1 ⇒ NO derived form matches
 
     # --- WHY: the factor is a DIMENSIONFUL length scale (post-hoc diagnosis) ---
     # e²/(4πε₀) = α·ħc = 1.4399645 MeV·fm. The derived dHe and the AME split
@@ -137,8 +137,8 @@ def main() -> int:
     print(f"factor to explain = {float(factor):.4f}×\n")
     print("DERIVED dimensionless EM-linking candidates vs the 3.2× factor:")
     for k, v in candidates.items():
-        print(f"  {k:38s} = {float(v):8.4f}   rel-miss {matches[k]*100:6.1f}%")
-    print(f"\nbest = {best_label!r} at {best_rel*100:.1f}% — "
+        print(f"  {k:38s} = {float(v):8.4f}   rel-miss {float(matches[k]*100):6.1f}%")
+    print(f"\nbest = {best_label!r} at {float(best_rel*100):.1f}% — "
           f"{'NO match' if none_match else 'MATCH'} (gate: <1%)")
     print(f"\nLength-scale decode (the factor IS dimensionful):")
     print(f"  r implied by derived dHe  = {float(r_from_derived):.3f} fm "
@@ -161,20 +161,20 @@ def main() -> int:
         "docs/audits/2026-06-03-em-linking-invariant.md")
     wb.set_audit_only("docs/audits/2026-06-03-em-linking-invariant.md")
     wb.data["q_0"] = str(Q0)
-    wb.data["coulomb_strong_ratio_tanh_ln_q0"] = float(ratio)
-    wb.data["derived_categorical_dHe_MeV"] = float(derived_dHe)
-    wb.data["ame_split_MeV_POSTHOC"] = float(ame_split)
-    wb.data["factor_to_explain"] = float(factor)
+    wb.data["coulomb_strong_ratio_tanh_ln_q0"] = mp.nstr(ratio, 20)
+    wb.data["derived_categorical_dHe_MeV"] = mp.nstr(derived_dHe, 20)
+    wb.data["ame_split_MeV_POSTHOC"] = mp.nstr(ame_split, 20)
+    wb.data["factor_to_explain"] = mp.nstr(factor, 20)
     wb.data["Q_pp_linking_number"] = Q_pp
-    wb.data["framing_q2"] = float(framing_pp)
-    wb.data["link_trace_asymmetry_pp_minus_nn"] = float(trace_asym)
-    wb.data["bracket_2_q"] = float(two_q)
-    wb.data["binding_link_vol_ratio_811_over_8G"] = float(vol_ratio)
-    wb.data["candidate_rel_miss"] = {k: float(v) for k, v in matches.items()}
+    wb.data["framing_q2"] = mp.nstr(framing_pp, 20)
+    wb.data["link_trace_asymmetry_pp_minus_nn"] = mp.nstr(trace_asym, 20)
+    wb.data["bracket_2_q"] = mp.nstr(two_q, 20)
+    wb.data["binding_link_vol_ratio_811_over_8G"] = mp.nstr(vol_ratio, 20)
+    wb.data["candidate_rel_miss"] = {k: mp.nstr(v, 20) for k, v in matches.items()}
     wb.data["best_candidate"] = best_label
-    wb.data["best_rel_miss"] = float(best_rel)
-    wb.data["r_implied_by_derived_fm"] = float(r_from_derived)
-    wb.data["r_implied_by_ame_fm"] = float(r_from_ame)
+    wb.data["best_rel_miss"] = mp.nstr(best_rel, 20)
+    wb.data["r_implied_by_derived_fm"] = mp.nstr(r_from_derived, 20)
+    wb.data["r_implied_by_ame_fm"] = mp.nstr(r_from_ame, 20)
     wb.data["verdict"] = (
         "EM-linking STRUCTURE is derived (lk=+1=Q_pp, U(1)_framing q^{w·c}, "
         "Markov-trace asymmetry — all on main). But the per-pair Coulomb "
@@ -189,7 +189,7 @@ def main() -> int:
                      computed=none_match, expected=1, tolerance=0)
     # Sanity: the AME-implied separation is the physical ³He charge-radius scale.
     wb.add_assertion("ame_implied_separation_is_nuclear_radius_scale",
-                     computed=1 if 1.0 < float(r_from_ame) < 3.0 else 0,
+                     computed=1 if mp.mpf("1.0") < r_from_ame < mp.mpf("3.0") else 0,
                      expected=1, tolerance=0)
     wb.save()
     print("\n✓ Witness: em-linking-invariant-probe.witness.json")

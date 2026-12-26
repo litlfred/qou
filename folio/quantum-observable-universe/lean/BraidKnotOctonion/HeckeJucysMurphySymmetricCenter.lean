@@ -690,10 +690,10 @@ section BridgeToHeckeGenerators
 
 open QOU.BraidKnot.Hecke
 
-variable {K : Type*} [Field K] {A : Type*} [Ring A] [Algebra K A] {q : K}
+variable {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A] {q : K}
 
 /-- Canonical forgetful view of `H : HeckeGenerators K A q` as a `[CommRing]` `HeckeRingGen`. -/
-def toHeckeRingGen (H : HeckeGenerators K A q) : HeckeRingGen K A (q - q⁻¹) where
+def toHeckeRingGen (H : HeckeGenerators K A q) : HeckeRingGen K A (q - Ring.inverse q) where
   σ := H.σ
   braid := H.braid
   far := H.far
@@ -743,7 +743,7 @@ theorem jmRaw_prod_eq_fullTwist (H : HeckeGenerators K A q) (n : ℕ) :
 
 /-- **Exact normalisation bridge for all `k : ℕ`:** `jm H k = (q⁻¹)^k • jmRaw H k`. -/
 theorem jm_eq_pow_smul_jmRaw (H : HeckeGenerators K A q) (k : ℕ) :
-    jm H k = (q⁻¹) ^ k • jmRaw H k := by
+    jm H k = (Ring.inverse q) ^ k • jmRaw H k := by
   induction k with
   | zero => simp [jmRaw_zero]
   | succ m ih =>

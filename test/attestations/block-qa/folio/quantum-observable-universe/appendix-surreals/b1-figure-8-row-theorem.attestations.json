@@ -74,6 +74,22 @@
         "reviewed_at": "2026-12-22T17:00:20.295Z",
         "reviewed_sha": "f0736c288f98455e2228d424f1bee2dae7f00622",
         "notes": "Re-read after the Lean file was split into submodules: main theorem unchanged, statement, narrative proof and Lean agree. Compiles; standard axioms only."
+      },
+      {
+        "field_hash": {
+          "md": "a39d3a7d707b",
+          "ts": "43c692c77d00",
+          "lean": "e045a9cca582",
+          "lean_statement": "2a0dd3c4bfaa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
+        "notes": "RT-3 pass 47 fix (owner card 2026-12-23 'Fix all, one PR'): statement wording corrected and re-read against its Lean; the Lean is unchanged and proves what the statement now says."
       }
     ],
     "proof-statement-integrity": [

@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof that charge conjugation equals the bar involution on characters",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-c-equals-bar-iff-all-1dim"
+    "papers/quantum-observable-universe/blocks/prop-c-equals-bar-iff-all-1dim",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "text": "c-equals-bar-iff-all-1dim-proof.md",
   "provenance": "authored"

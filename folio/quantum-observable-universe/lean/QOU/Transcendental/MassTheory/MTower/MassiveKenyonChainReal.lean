@@ -24,8 +24,7 @@ theorem qIntBal_sinh (l : ℝ) (n : ℕ) :
   have h1 : Real.exp l ^ n = Real.exp (n * l) := (Real.exp_nat_mul l n).symm
   have h2 : (Real.exp l)⁻¹ ^ n = Real.exp (-(n * l)) := by
     rw [← Real.exp_neg, ← Real.exp_nat_mul]; ring_nf
-  unfold qIntBal
-  rw [h1, h2, ← Real.exp_neg l, Real.sinh_eq, Real.sinh_eq,
+  rw [qIntBal_eq_div, h1, h2, ← Real.exp_neg l, Real.sinh_eq, Real.sinh_eq,
     div_div_div_cancel_right₀ (two_ne_zero : (2 : ℝ) ≠ 0)]
 
 end QOU.MassTheory.MTower.MassiveKenyonChain

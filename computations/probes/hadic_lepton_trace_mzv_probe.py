@@ -92,7 +92,8 @@ def part1():
     return res
 
 
-def trunc(m):
+def mod_h_order(m):
+    """Exact reduction in the polynomial quotient ring Q[z][h]/(h^K)."""
     return m.applyfunc(lambda e: sp.series(sp.expand(e), h, 0, K).removeO())
 
 
@@ -115,14 +116,14 @@ def part2():
         l3 = br(a, c2) + sgn * br(b, c2)
         phi, phi_inv = one + c2 / 24 + z * l3, one - c2 / 24 - z * l3
         d1 = p12 * expo(a / 2)
-        d2 = trunc(phi_inv * p23 * expo(b / 2) * phi)
-        d2i = trunc(phi_inv * expo(-b / 2) * p23 * phi)
-        braid = trunc(d1 * d2 * d1 - d2 * d1 * d2)
+        d2 = mod_h_order(phi_inv * p23 * expo(b / 2) * phi)
+        d2i = mod_h_order(phi_inv * expo(-b / 2) * p23 * phi)
+        braid = mod_h_order(d1 * d2 * d1 - d2 * d1 * d2)
         entry = {"braid_relation_mod_h4": braid == sp.zeros(8, 8)}
         for nm, w in (("e", E_WORD), ("mu", MU_WORD)):
             wd = sp.eye(8)
             for j, e in w:
-                wd = trunc(wd * {(0, 1): d1, (1, 1): d2, (1, -1): d2i}[(j, e)])
+                wd = mod_h_order(wd * {(0, 1): d1, (1, 1): d2, (1, -1): d2i}[(j, e)])
             td = sp.expand(sp.series((dm * wd).trace(), h, 0, K).removeO())
             tj = sp.expand(sp.series((dm * word_matrix([r1, r2], w)).trace(), h, 0, K).removeO())
             entry[nm] = {"drinfeld_trace_mod_h4": str(td), "contains_z": td.has(z),
@@ -137,6 +138,10 @@ def main():
                "exact": True, "measured_values_used": False, "results": res,
                "q0Anchor": "independent", "q0AnchorReason": "exact symbolic h-adic series in sympy; no q0 is read"}
     path = Path(__file__).with_name("hadic-lepton-trace-mzv.witness.json")
+    import sys  # noqa: PLC0415
+    _sub = str(Path(__file__).resolve().parents[1] / "substrate")
+    if _sub not in sys.path:
+        sys.path.insert(0, _sub)
     from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
     _WB_prov.stamp_staleness_metadata(witness, script_path=__file__, engine=witness.get("engine") or "python")
     path.write_text(json.dumps(witness, indent=2) + "\n")

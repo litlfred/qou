@@ -182,13 +182,13 @@ def main() -> int:
                 "period / na-Stokes hyperbolic-volume channel). Tests unit-weight "
                 "extensive growth vs D/T/³He/⁴He. Mechanism (extensive) present; "
                 "residue weight w_n(K) (ρ·A q-difference rule) open. No fit.")
-            wb.add_data("sw_periods_a_D", {str(n): float(periods[n]) for n in periods})
-            wb.add_data("B_jet_unit_weight", {K: float(Bjet[K]) for K in Bjet})
+            wb.add_data("sw_periods_a_D", {str(n): mp.nstr(periods[n], 30) for n in periods})
+            wb.add_data("B_jet_unit_weight", {K: mp.nstr(Bjet[K], 30) for K in Bjet})
             wb.add_data("growth_ratio_4He_over_D",
-                        {"pred_lw": float(growth_pred), "exp": float(growth_exp)})
+                        {"pred_lw": mp.nstr(growth_pred, 30), "exp": mp.nstr(growth_exp, 30)})
             wb.add_assertion(
                 name="sw_period_is_extensive_channel",
-                computed=str(int(float(growth_pred) > 3.0)), expected="1", tolerance=0,
+                computed=str(int(growth_pred > 3)), expected="1", tolerance=0,
                 source=(f"unit-weight jet-filtration ⁴He/D growth = {float(growth_pred):.2f}× "
                         f"(exp {float(growth_exp):.2f}×) — the super-exp SW period supplies "
                         "extensive A-growth the intensive arccos-phase could not."))

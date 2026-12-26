@@ -13,7 +13,8 @@ Its **character** is the list of pairs `(i, d)`, one for each basis vector of `e
 The character of the induction product `M ∘ N` is the quantum shuffle of the characters
 (Khovanov–Lauda 2009, Prop. 2.16 and Lemma 2.20): a letter `y` of the second word that moves
 left past a letter `x` of the first contributes degree `-c(x, y)`. `shuffle` and `ind` define
-that character; that it *is* the character of `M ∘ N` is the cited basis theorem.
+that character; that it *is* the character of `M ∘ N` is proved in
+`QOU.BraidKnotOctonion.KLRInductionCharacter.hasCharacter_ind`.
 
 Results:
 * `cemetery_ind_left`, `cemetery_ind_right`: if `τᵢ(M) = 0` for every residue sequence `i`,
@@ -143,6 +144,12 @@ theorem cemetery_ind_right (χ ψ : Char ι) (h : Cemetery χ) : Cemetery (ind c
   obtain ⟨r, -, rfl⟩ := List.mem_map.1 hx
   rw [indWord, tauAt_flatMap (G := fun u => shuffle c r.1 u), sum_eq_zero_of_cemetery (fun u => tauAt w (shuffle c r.1 u)) χ h,
     mul_zero]
+
+/-- **The cemetery group is closed under induction on both sides** (`prop:cemetery-group-emergence`):
+for a cemetery character `χ` and any `ψ`, both `χ ∘ ψ` and `ψ ∘ χ` are cemetery. -/
+theorem cemetery_ind (χ ψ : Char ι) (h : Cemetery χ) :
+    Cemetery (ind c χ ψ) ∧ Cemetery (ind c ψ χ) :=
+  ⟨cemetery_ind_left c χ ψ h, cemetery_ind_right c χ ψ h⟩
 
 /-! ## The coarse kernel `τ = 0` is neither summand-closed nor induction-closed -/
 

@@ -1,19 +1,23 @@
 import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.LinearAlgebra.Matrix.Trace
+import MathlibExt.DualSurjective
 import QOU.Core.exists_axiom_2_observability
 
 /-!
 # Fibre self-duality, the projective line in the adjoint, and observability
 
 Content block `prop:fiber-adjoint-involution`, in three parts as in the
-narrative proof: (1) a non-degenerate Frobenius pairing gives `A ≃ A^*`;
+narrative proof: (1) over a commutative ring, a Frobenius pairing on a finitely generated projective
+algebra that represents every linear form gives `A ≃ A^*`; over a field this is
+non-degeneracy;
 (2) over a commutative ring with `2` a unit, `ρ ↦ 2ρ − 1 = 2σ(ρ)` is a
 bijection from the trace-`1` projectors on a two-dimensional fibre onto the
 traceless involutions, with inverse `X ↦ ½(X + 1)`, and the shift
 `σ(ρ) = ρ − ½` is a bijection from the same projectors onto the traceless `X`
 with `(2X)² = 1`;
-(3) for `𝔰𝔩₂` the adjoint module has no invariant vector, `Hom(𝟙, Ad) = 0`,
+(3) for `𝔰𝔩₂` over a commutative ring the adjoint module has no invariant vector,
+`Hom(𝟙, Ad) = 0`, exactly when `2` is not a zero divisor,
 which is `exists_axiom_2_observability` of block `lem:qou-exists-axiom-2`.
 `fiber_adjoint_involution` states all three.
 -/
@@ -21,21 +25,10 @@ which is `exists_axiom_2_observability` of block `lem:qou-exists-axiom-2`.
 namespace QOU.FiberAdjointInvolution
 
 
-/-- (1) **Self-duality.** A non-degenerate Frobenius pairing `λ(ab)` on a
-finite-dimensional algebra gives `A ≃ A^*`, `a ↦ λ(a · −)`. -/
-def pairing {K A : Type*} [Field K] [Ring A] [Algebra K A] (lam : A →ₗ[K] K) :
+/-- (1) The Frobenius pairing `λ(ab)`, as the linear map `a ↦ λ(a · −)`. -/
+def pairing {K A : Type*} [CommRing K] [Ring A] [Algebra K A] (lam : A →ₗ[K] K) :
     LinearMap.BilinForm K A :=
   (LinearMap.mul K A).compr₂ lam
-
-noncomputable def selfDual {K A : Type*} [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]
-    (lam : A →ₗ[K] K) (h : (pairing lam).Nondegenerate) :
-    A ≃ₗ[K] Module.Dual K A :=
-  (pairing lam).toDual h
-
-theorem selfDual_apply {K A : Type*} [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]
-    (lam : A →ₗ[K] K) (h : (pairing lam).Nondegenerate) (a b : A) :
-    selfDual lam h a b = lam (a * b) :=
-  LinearMap.BilinForm.toDual_def h
 
 /-- (2a) **The involution.** In any ring, a projector `ρ² = ρ` gives an
 involution `(2ρ − 1)² = 1`. -/
@@ -55,16 +48,18 @@ theorem traceless_part {R : Type*} [CommRing R] [Invertible (2 : R)]
   rw [Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_one, htr, Fintype.card_fin]
   simp only [smul_eq_mul, Nat.cast_ofNat, invOf_mul_self, sub_self]
 
-/-- (1) The map `a ↦ λ(a · −)` is itself bijective: it is the self-duality
-`selfDual` as a plain function. -/
-theorem pairing_bijective {K A : Type*} [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]
-    (lam : A →ₗ[K] K) (h : (pairing lam).Nondegenerate) :
-    Function.Bijective (pairing lam) := by
-  have e : ⇑(pairing lam) = ⇑(selfDual lam h) := by
-    funext a; ext b
-    rw [selfDual_apply]; rfl
-  rw [e]
-  exact (selfDual lam h).bijective
+/-- (1) **Self-duality.** If every linear form on `A` is `λ(a · −)` for some `a`, then `a` is unique,
+so `a ↦ λ(a · −)` is a bijection `A → A^*`. -/
+theorem pairing_bijective {K A : Type*} [CommRing K] [Ring A] [Algebra K A] [Module.Finite K A]
+    [Module.Projective K A] (lam : A →ₗ[K] K) (h : Function.Surjective (pairing lam)) :
+    Function.Bijective (pairing lam) :=
+  MathlibExt.bijective_of_surjective_dual h
+
+/-- (1) Over a field, the hypothesis is that the pairing is non-degenerate. -/
+theorem pairing_surjective {K A : Type*} [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]
+    (lam : A →ₗ[K] K) (h : (pairing lam).Nondegenerate) : Function.Surjective (pairing lam) :=
+  fun f => ⟨((pairing lam).toDual h).symm f, LinearMap.ext fun b => by
+    rw [← LinearMap.BilinForm.toDual_def h, LinearEquiv.apply_symm_apply]⟩
 
 /-- (2) **The involution and its inverse.** Over a commutative ring in which
 `2` is a unit (`2 * t = 1`), `ρ ↦ 2ρ − 1` is a bijection from the trace-`1`
@@ -142,21 +137,22 @@ theorem shift_bijOn {R : Type*} [CommRing R] (t : R) (ht : 2 * t = 1) :
   exact (hscale.comp (double_bijOn t ht)).congr (fun ρ _ => e ρ)
 
 /-- **Fibre–adjoint involution**, all three items.
-(1) For a finite-dimensional algebra `A` over a field `K` whose Frobenius
-pairing `λ(ab)` is non-degenerate, `a ↦ λ(a · −)` is a bijection `A → A^*`.
+(1) For an algebra `A` over a commutative ring `K`, finitely generated and projective as a module, if
+every linear form on `A` is `λ(a · −)` for some `a`, then `a ↦ λ(a · −)` is a bijection `A → A^*`.
+Over a field the hypothesis is that the pairing `λ(ab)` is non-degenerate (`pairing_surjective`).
 (2) Over a commutative ring `R` with `2 * t = 1`, `ρ ↦ 2ρ − 1 = 2σ(ρ)` is a
 bijection from the trace-`1` projectors in `M₂(R)` onto the traceless
 involutions, with inverse `X ↦ t (X + 1)`; and the shift
 `σ(ρ) = ρ − t·1` is a bijection from the trace-`1` projectors onto the
 traceless `X` with `(2X)² = 1`.
-(3) Over a domain `D` with `2 ≠ 0`, the adjoint module of `𝔰𝔩₂(D)` has no
-nonzero invariant vector, `Hom(𝟙, Ad) = 0`
+(3) Over a commutative ring `D`, the adjoint module of `𝔰𝔩₂(D)` has no
+nonzero invariant vector, `Hom(𝟙, Ad) = 0`, exactly when `2` is not a zero divisor in `D`
 (`QOU.QuantumObservableUniverse.exists_axiom_2_observability`). -/
 theorem fiber_adjoint_involution
-    {K A : Type*} [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]
-    (lam : A →ₗ[K] K) (hnd : (pairing lam).Nondegenerate)
+    {K A : Type*} [CommRing K] [Ring A] [Algebra K A] [Module.Finite K A] [Module.Projective K A]
+    (lam : A →ₗ[K] K) (hlam : Function.Surjective (pairing lam))
     {R : Type*} [CommRing R] (t : R) (ht : 2 * t = 1)
-    {D : Type*} [CommRing D] [IsDomain D] (h2 : (2 : D) ≠ 0) :
+    {D : Type*} [CommRing D] :
     Function.Bijective (pairing lam) ∧
       Set.BijOn (fun ρ : Matrix (Fin 2) (Fin 2) R => 2 * ρ - 1)
         {ρ | ρ * ρ = ρ ∧ ρ.trace = 1} {X | X * X = 1 ∧ X.trace = 0} ∧
@@ -165,10 +161,10 @@ theorem fiber_adjoint_involution
         {ρ | ρ * ρ = ρ ∧ ρ.trace = 1} {X | X * X = 1 ∧ X.trace = 0} ∧
       Set.BijOn (fun ρ : Matrix (Fin 2) (Fin 2) R => ρ - t • 1)
         {ρ | ρ * ρ = ρ ∧ ρ.trace = 1} {X | (2 * X) * (2 * X) = 1 ∧ X.trace = 0} ∧
-      LieModule.maxTrivSubmodule D (LieAlgebra.SpecialLinear.sl (Fin 2) D)
-        (LieAlgebra.SpecialLinear.sl (Fin 2) D) = ⊥ :=
-  ⟨pairing_bijective lam hnd, double_bijOn t ht, double_invOn t ht, shift_bijOn t ht,
-    QOU.QuantumObservableUniverse.exists_axiom_2_observability h2⟩
+      (LieModule.maxTrivSubmodule D (LieAlgebra.SpecialLinear.sl (Fin 2) D)
+        (LieAlgebra.SpecialLinear.sl (Fin 2) D) = ⊥ ↔ ∀ c : D, 2 * c = 0 → c = 0) :=
+  ⟨pairing_bijective lam hlam, double_bijOn t ht, double_invOn t ht, shift_bijOn t ht,
+    QOU.QuantumObservableUniverse.exists_axiom_2_observability⟩
 
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/fiber-adjoint-involution.ts
 end QOU.FiberAdjointInvolution

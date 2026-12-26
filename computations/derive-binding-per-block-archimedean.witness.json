@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T22:11:29.781715+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:11:59.382761+00:00",
+  "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
   "assertions": [
     {
       "name": "per_block_archimedean_derivation_computed_zero_fit",
@@ -10,15 +10,15 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "0-fit per-block derivation computed for D/T/³He/⁴He; worst |err|(𝔈₀)=99%. Recorded for comparison against the scalar collapse; no parameter was tuned."
+      "source": "0-fit per-block derivation computed for D/T/³He/⁴He; worst |err|(𝔈₀)=99.08%. Recorded for comparison against the scalar collapse; no parameter was tuned."
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 17,
   "computation": "derive-binding-per-block-archimedean",
   "scriptFile": "derive_binding_per_block_archimedean.py",
-  "scriptHash": "a3415807a99a",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "0eadbd5625b4",
+  "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -44,56 +41,56 @@
   },
   "description": "DERIVATION (0 fit): per-block archimedean realization of binding B = E_0·Σ_λ y_λ(|χ^λ_free|−|χ^λ_atom|), E_0 calibration-fixed (𝔈₀=m_e/(q₀(q₀−1)) and Q_β). Observe-per-block (Σ|·|) vs scalar collapse (|Σ·|). y_λ Wenzl, χ^λ Hoefsmit. AME comparison only.",
   "parameters": {
-    "E0_substrate_MeV": 4.185981363294476,
-    "E0_qbeta_MeV": 0.78233355931
+    "E0_substrate_MeV": "4.1859813632944758969",
+    "E0_qbeta_MeV": "0.78233355931"
   },
   "data": {
     "per_atom": {
       "D": {
-        "AME": 2.2245662,
-        "B_perblock_𝔈₀": 0.16455022397738905,
-        "err_perblock_𝔈₀": -0.9260304215817946,
-        "B_scalar_𝔈₀": 0.6155346535603541,
-        "err_scalar_𝔈₀": -0.7233012649565771,
-        "B_perblock_Qβ": 0.030753400752881556,
-        "err_perblock_Qβ": -0.9861755515511826,
-        "B_scalar_Qβ": 0.11503955096912435,
-        "err_scalar_Qβ": -0.9482867486842493
+        "AME": "2.2245662",
+        "B_perblock_𝔈₀": "0.16455022397738906681",
+        "err_perblock_𝔈₀": "-0.92603042158179465875",
+        "B_scalar_𝔈₀": "0.61553465356035403321",
+        "err_scalar_𝔈₀": "-0.72330126495657713706",
+        "B_perblock_Qβ": "0.030753400752881555132",
+        "err_perblock_Qβ": "-0.98617555155118262827",
+        "B_scalar_Qβ": "0.11503955096912436009",
+        "err_scalar_Qβ": "-0.94828674868424937856"
       },
       "T": {
-        "AME": 8.4817962,
-        "B_perblock_𝔈₀": 0.2820208732316124,
-        "err_perblock_𝔈₀": -0.9667498644648391,
-        "B_scalar_𝔈₀": 0.47271456382433835,
-        "err_scalar_𝔈₀": -0.9442671631482564,
-        "B_perblock_Qβ": 0.05270792543169772,
-        "err_perblock_Qβ": -0.9937857590315955,
-        "B_scalar_Qβ": 0.08834737547978724,
-        "err_scalar_Qβ": -0.9895838837203154
+        "AME": "8.4817962",
+        "B_perblock_𝔈₀": "0.28202087323161238205",
+        "err_perblock_𝔈₀": "-0.96674986446483913607",
+        "B_scalar_𝔈₀": "0.47271456382433834503",
+        "err_scalar_𝔈₀": "-0.94426716314825645716",
+        "B_perblock_Qβ": "0.052707925431697724269",
+        "err_perblock_Qβ": "-0.99378575903159548631",
+        "B_scalar_Qβ": "0.088347375479787249698",
+        "err_scalar_Qβ": "-0.98958388372031536791"
       },
       "3He": {
-        "AME": 7.718,
-        "B_perblock_𝔈₀": 0.36305967363898684,
-        "err_perblock_𝔈₀": -0.9529593581706418,
-        "B_scalar_𝔈₀": 0.5424294668095581,
-        "err_scalar_𝔈₀": -0.929718908161498,
-        "B_perblock_Qβ": 0.06785356695816094,
-        "err_perblock_Qβ": -0.991208400238642,
-        "B_scalar_Qβ": 0.10137665188020906,
-        "err_scalar_Qβ": -0.9868649064679698
+        "AME": "7.718",
+        "B_perblock_𝔈₀": "0.3630596736389868244",
+        "err_perblock_𝔈₀": "-0.95295935817064176932",
+        "B_scalar_𝔈₀": "0.54242946680955800899",
+        "err_scalar_𝔈₀": "-0.92971890816149805533",
+        "B_perblock_Qβ": "0.067853566958160941608",
+        "err_perblock_Qβ": "-0.99120840023864201327",
+        "B_scalar_Qβ": "0.10137665188020906308",
+        "err_scalar_Qβ": "-0.98686490646796980266"
       },
       "4He": {
-        "AME": 28.2956624,
-        "B_perblock_𝔈₀": 0.2589749997083798,
-        "err_perblock_𝔈₀": -0.9908475371225669,
-        "B_scalar_𝔈₀": 0.3272288911782613,
-        "err_scalar_𝔈₀": -0.9884353691193933,
-        "B_perblock_Qβ": 0.04840079678107016,
-        "err_perblock_Qβ": -0.9982894623176919,
-        "B_scalar_Qβ": 0.06115701932869417,
-        "err_scalar_Qβ": -0.9978386433063785
+        "AME": "28.2956624",
+        "B_perblock_𝔈₀": "0.25897499970837978122",
+        "err_perblock_𝔈₀": "-0.99084753712256689275",
+        "B_scalar_𝔈₀": "0.3272288911782613127",
+        "err_scalar_𝔈₀": "-0.98843536911939332042",
+        "B_perblock_Qβ": "0.048400796781070164126",
+        "err_perblock_Qβ": "-0.99828946231769183943",
+        "B_scalar_Qβ": "0.061157019328694169424",
+        "err_scalar_Qβ": "-0.99783864330637850099"
       }
     },
-    "derived_A_growth_perblock_E0": 1.5738355952889234
+    "derived_A_growth_perblock_E0": "1.5738355952889232938"
   }
 }

@@ -685,7 +685,6 @@ def q_sweep_regime_detection(q_values, k_cap=5, Z=2, N=2):
     # Too invasive.  Instead: reuse existing partitions, just recompute μ_λ
     # using q_int(c, q) · q_int(c+1, q) as a function of q.
     import hecke_core as hc_orig
-    from q_parameter import HA as h_orig
 
     results = []
     prev_tight = None

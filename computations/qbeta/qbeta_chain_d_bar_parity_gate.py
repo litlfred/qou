@@ -75,8 +75,8 @@ def main() -> int:
     print(f"    bar-INVARIANT part  = J_Hopf(1) = -2            (topological, classical Jones value)")
     print(f"    bar-COVARIANT part  = -ℏ_q²  ->  -q²·ℏ_q² under bar")
     print(f"    c₃(1/q0) - c₃(q0)   = {mp.nstr(c3qb - c3q, 6)}   (nonzero => NOT bar-invariant)")
-    swing_pct = float((c3qb - c3q) / c3q * 100)
-    print(f"    bar swing           = {swing_pct:.4f} %   (matches the known cross-anchor c₃ near-match swing)\n")
+    swing_pct = (c3qb - c3q) / c3q * 100
+    print(f"    bar swing           = {float(swing_pct):.4f} %   (matches the known cross-anchor c₃ near-match swing)\n")
 
     # --- verdict ---------------------------------------------------------
     print("  ---------------------------------------------------------------")
@@ -112,11 +112,11 @@ def main() -> int:
     w.add_data("c3_q0", mp.nstr(c3q, 30))
     w.add_data("c3_bar_image", mp.nstr(c3qb, 30))
     w.add_data("c3_bar_invariant", bool(inv))
-    w.add_data("c3_bar_swing_pct", swing_pct)
+    w.add_data("c3_bar_swing_pct", mp.nstr(swing_pct, 30))
     w.add_data("verdict", "REFUTE-D-as-single-kernel; ladder is parity-split (crystal even × Jones-Hopf odd)")
-    w.add_assertion("c3_not_bar_invariant", float(not inv), 1.0,
+    w.add_assertion("c3_not_bar_invariant", int(not inv), 1,
                     source="c₃(1/q0) ≠ c₃(q0): bar-covariant ℏ_q² tail")
-    w.add_assertion("hbar_sq_bar_covariant", float(abs(lhs - rhs) < mp.mpf(10) ** -40), 1.0,
+    w.add_assertion("hbar_sq_bar_covariant", int(abs(lhs - rhs) < mp.mpf(10) ** -40), 1,
                     source="ℏ_q²(1/q) = q²·ℏ_q²(q)")
     w.add_caveat(
         "c₄ even-rung is flagged a normalisation artifact (PR #1786); the gate "

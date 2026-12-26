@@ -12,5 +12,12 @@ export default theorem({
   },
   uses: ["prop:convention-d-kills-antisymmetriser"],
   proofs: ["prf:hecke-radical-is-tl-kernel"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "Restated over a commutative ring (owner, 2026-12-23: \"If a proof is over a field, reprove COMMRING r\"). Lean: `rad_iff_toTL` (`lean/BraidKnotOctonion/MarkovRadicalTL.lean`) computes the radical. Axioms propext, Classical.choice, Quot.sound only.",
+    },
+  ],
   cites: ["temperley-lieb1971", "jones1987", "jimbo1986"],
 });

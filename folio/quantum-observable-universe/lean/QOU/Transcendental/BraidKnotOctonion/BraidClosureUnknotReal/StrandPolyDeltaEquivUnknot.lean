@@ -50,14 +50,14 @@ theorem strandPoly_deltaEquiv_unknot (ha : 1 ≤ a) {S : ℕ → ℝ × ℝ} (hS
   rw [PolygonalLink.single_congr e1 (hs 1) hF] at hp
   have hrot := PolygonalLink.deltaEquiv_single_rotateBy _ hF (2 * m + 1)
   have er : (strandPoly m a (flatS a)).rotateBy (2 * m + 1) =
-      Polygon.ofList ([![(m : ℝ) + a, -a, 0], ![(m : ℝ) + a, a, 0], ![-a, a, 0], ![-a, -a, 0]] ++
+      Polygon.ofList ℝ ([![(m : ℝ) + a, -a, 0], ![(m : ℝ) + a, a, 0], ![-a, a, 0], ![-a, -a, 0]] ++
         List.ofFn fun j : Fin (2 * m + 1) => flatChain a j) (by simp) := by
-    have := Polygon.ofList_rotateBy (List.ofFn (strandPoly m a (flatS a)).v)
+    have := Polygon.ofList_rotateBy (𝕜 := ℝ) (List.ofFn (strandPoly m a (flatS a)).v)
       (by simp [strandPoly_n]) (2 * m + 1)
     rw [Polygon.ofList_ofFn] at this
     rw [this]
     exact Polygon.ofList_congr _ (flat_rotate m a)
-  have hR : (Polygon.ofList ([![(m : ℝ) + a, -a, 0], ![(m : ℝ) + a, a, 0], ![-a, a, 0],
+  have hR : (Polygon.ofList ℝ ([![(m : ℝ) + a, -a, 0], ![(m : ℝ) + a, a, 0], ![-a, a, 0],
       ![-a, -a, 0]] ++ List.ofFn fun j : Fin (2 * m + 1) => flatChain a j) (by simp)).IsSimple :=
     er ▸ (strandPoly m a (flatS a)).isSimple_rotateBy hF (2 * m + 1)
   rw [PolygonalLink.single_congr er _ hR] at hrot

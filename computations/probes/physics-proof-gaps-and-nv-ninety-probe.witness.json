@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+fractions",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T21:12:18.583186+00:00",
-  "commitSha": "60c1eebe5dfe3efce202908b4fe7ed0159bb1dcd",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T00:27:34.876065+00:00",
+  "commitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
   "assertions": [
     {
       "name": "convention_d_quark_transfer_matches_closed_form_to_105_dps",
@@ -54,19 +54,19 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 49,
   "computation": "physics-proof-gaps-and-nv-ninety-probe",
   "scriptFile": "physics_proof_gaps_and_nv_ninety_probe.py",
-  "scriptHash": "9a5016305327",
-  "scriptCommitSha": "1173e7d58935df628243be8033851e04a5846d48",
+  "scriptHash": "45f83b79adbc",
+  "scriptCommitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 115,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 55,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -130,7 +130,7 @@
       "ew_cubic_v_mev": "246219.6435624144296911366523083553231281481706344239139755997128703576070304101425840",
       "ew_cubic_ppb_vs_codata22": "-29.37102268251869001110501568756773216175847921757609816581748912244789236469589121289",
       "ew_cubic_sigma_vs_codata22": "-0.1141924508470222079361855125371495253359334823459114217657286246663497117135797316275",
-      "elapsed_ns": 27906672
+      "elapsed_ns": 23739284
     }
   },
   "q0Anchor": "proton",

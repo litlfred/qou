@@ -71,9 +71,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 
 def _configure_precision() -> int:
-    set_compute_dps(80)
-    mp.mp.dps = max(int(mp.mp.dps), 80)
-    return int(mp.mp.dps)
+    return int(set_compute_dps(max(int(mp.mp.dps), 80)))
 
 
 def casimir_four(t: int) -> int:

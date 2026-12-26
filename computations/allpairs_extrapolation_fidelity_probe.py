@@ -71,7 +71,7 @@ import mpmath as mp  # noqa: E402
 from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
+_WORK_DPS = 50
 
 NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He", "6Li", "7Li", "7Be", "12C", "16O")]
 
@@ -104,6 +104,11 @@ def fmt(x, n=8):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0, h, d, E0, f, eps = constants()
     print("allpairs_extrapolation_fidelity_probe")
     print("=" * 78)

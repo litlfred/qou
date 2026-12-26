@@ -99,7 +99,6 @@ import sympy as sp  # noqa: E402
 
 from qou_substrate.constants import q_at  # noqa: E402
 
-mp.mp.dps = 70
 
 M_MAX = 200
 
@@ -112,6 +111,11 @@ def hdr(s: str) -> None:
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     from pyhecke.constants import flavor_split_leading, pn_interface_offset  # noqa: E402
 
     Q = q_at(dps=70)

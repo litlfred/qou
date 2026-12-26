@@ -8,7 +8,7 @@ trace-dominant channel ((9,3)) is underdetermined. Σ_λ frac_λ·ρ_F^λ
 = ρ_F_req = 1.889 is one equation in many unknowns.
 
 conj:psd-trace-orthogonality (folio/quantum-observable-universe/
-mass-theory/conj-psd-trace-orthogonality.md) gives a CATEGORICAL
+mass-archimedean-realisation/conj-psd-trace-orthogonality.md) gives a CATEGORICAL
 structural constraint: the binding-energy gap lives in the trace-
 dominant family (2-row partitions), NOT in PSD-dominant family
 (rectangular like (4,4,4), (3,3,3,3)). This pins which channels
@@ -298,9 +298,15 @@ def main() -> int:
                      [list(e["partition"]) for e in self_conjugate])
     builder.add_data("verdict", verdict)
 
+    from qou_substrate.codata import codata as _codata
+    from qou_substrate.particles import nuclide as _nuclide
+    _rho_F_ref = (
+        (mp.mpf(_nuclide("4He").ame2020()) / 1000)
+        / (_codata("electron mass energy equivalent in MeV").value * A * 8 * mp.catalan)
+    )
     builder.add_assertion(
         name="rho_F_required_matches_AME_he4",
-        computed=abs(float(rho_F_required) - 1.8892) < 1e-3,
+        computed=abs(rho_F_required - _rho_F_ref) < mp.mpf("1e-3"),
         expected=True,
         tolerance=mp.mpf(0),
         source="B_AME / (m_e · 4 · 8G)",

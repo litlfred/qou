@@ -112,7 +112,7 @@ def main() -> int:
     from wedderburn_jones_markov import global_wedderburn_sum_q_hecke_seminormal
 
     # Test points: small q-1 values approaching 1 + the substrate q_0
-    q_values = [1.001, 1.01, 1.05, 1.10, Q0_FLOAT]
+    q_values = [1 + 1e-3, 1.01, 1.05, 1.10, Q0_FLOAT]
 
     # Deuteron only (n=6, fast).
     Z, N = 1, 1

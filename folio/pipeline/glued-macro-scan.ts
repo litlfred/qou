@@ -30,11 +30,11 @@
  * `arrow` — so the suffix cap keeps them few and each hit is a judgement,
  * not a verdict.
  *
- *   bun run content/pipeline/glued-macro-scan.ts [path ...]
+ *   bun run folio/pipeline/glued-macro-scan.ts [path ...]
  *
  * Exits 1 when any candidate is found, so it can gate a commit.
  *
- * @module content/pipeline/glued-macro-scan
+ * @module folio/pipeline/glued-macro-scan
  */
 import { readFileSync, globSync } from "node:fs";
 
@@ -90,7 +90,7 @@ export function scan(files: string[]): Hit[] {
 
 if (import.meta.main) {
   const args = process.argv.slice(2);
-  const files = args.length ? args : globSync("content/**/*.md");
+  const files = args.length ? args : globSync("folio/**/*.md");
   const hits = scan(files);
 
   if (!hits.length) {

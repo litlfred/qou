@@ -1,95 +1,93 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T13:09:34.369779+00:00",
-  "commitSha": "3e2467aa44449216f0c52df759ee270b7389ae65",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T06:44:50.176363+00:00",
+  "commitSha": "c4fdff7b884727459921fe6a9747b10603c9b207",
   "assertions": [
     {
       "name": "chi^(3)(Delta_S) is bar-ODD (bar/chi = -1 exactly)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "g is bar-EVEN exactly on the FULL-BAR condition bar(z) = z - h",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "g can NEVER be bar-ODD (no solution)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "definite parity <=> full-bar, at z = q (admissible, augmentation)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "definite parity <=> full-bar, at z_D = q^3/(q^2+1) (admissible)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "definite parity <=> full-bar, at z = 1 (coordinate sum)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "definite parity <=> full-bar, at z_C = sqrt(q)/(q+1) (excised)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     },
     {
       "name": "the FULL-BAR family is affine over bar-even functions (so it does NOT pin a unique z)",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "unit": "bool"
     }
   ],
   "allPassed": true,
-  "durationMs": 38,
+  "durationMs": 169,
   "computation": "qbeta-decay-fibre-bar-parity-derivation",
   "scriptFile": "qbeta_decay_fibre_bar_parity_derivation_probe.py",
-  "scriptHash": "d9c1784795a9",
-  "scriptCommitSha": "eb5d1a683093a85ca662bef0a2c0e1425cce69fc",
+  "scriptHash": "d8be86ffbf0c",
+  "scriptCommitSha": "c4fdff7b884727459921fe6a9747b10603c9b207",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e186e42e6d8dd38a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

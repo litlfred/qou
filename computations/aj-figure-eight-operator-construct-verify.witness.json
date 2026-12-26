@@ -1,25 +1,118 @@
 {
   "engine": "sympy",
   "engineVersion": "1.14.0",
-  "computedAt": "2026-07-03T08:27:13.737679+00:00",
-  "commitSha": "c0ad389332e7617aa0193c99d0605c49766ad67d",
-  "assertions": [],
+  "computedAt": "2026-12-23T04:38:01.344827+00:00",
+  "commitSha": "bf165c071f185428786ca0f19a9a39bc14b7c0cf",
+  "assertions": [
+    {
+      "name": "symbolic_annihilation_N=1",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "symbolic_annihilation_N=2",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "symbolic_annihilation_N=3",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "symbolic_annihilation_N=4",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "symbolic_annihilation_N=5",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "symbolic_annihilation_N=6",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "symbolic_annihilation_N=7",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "symbolic_annihilation_N=8",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "symbolic_annihilation_N=9",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "symbolic_annihilation_N=10",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "symbolic_annihilation_N=11",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "symbolic_annihilation_N=12",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "q_to_1_matches_classical_A_polynomial_up_to_L_free_factor",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
   "allPassed": true,
-  "durationMs": 626760,
+  "durationMs": 431329,
   "computation": "aj-figure-eight-operator-construct-verify",
   "scriptFile": "aj_figure_eight_operator_construct_verify.py",
-  "scriptHash": "735187457de1",
-  "scriptCommitSha": "c0ad389332e7617aa0193c99d0605c49766ad67d",
+  "scriptHash": "e4d3f0509f3b",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/aj_figure_eight_operator_construct_verify.py"
+    ],
+    "reproduce": "python3 -u computations/aj_figure_eight_operator_construct_verify.py"
   },
   "description": "Figure-eight quantum A-polynomial: minimal-window exact construction of the order-2 inhomogeneous annihilator of J_N(4_1), exact symbolic verification, q->1 specialization vs the classical A-polynomial (AJ verification at the QOU muon anchor).",
   "audit_only": true,

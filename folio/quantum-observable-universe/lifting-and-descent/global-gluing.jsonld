@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
     "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes",
-    "papers/quantum-observable-universe/blocks/def-direct-limit-algebra"
+    "papers/quantum-observable-universe/blocks/def-direct-limit-algebra",
+    "papers/quantum-observable-universe/blocks/def-twisted-associative-deformation"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-global-gluing"

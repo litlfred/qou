@@ -28,7 +28,7 @@
     "classical",
     "link-type"
   ],
-  "leanRef": "qou:QOU.LinkCarrier.MarkovTheorem",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.markovTheorem_linkTypes",
   "text": "markov-theorem.md",
   "provenance": "authored"
 }

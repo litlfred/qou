@@ -25,7 +25,7 @@
     "chirality",
     "icosahedral"
   ],
-  "leanRef": "qou:QOU.Tetraplectic.c_ne_star_type",
+  "leanRef": "qou:QOU.Tetraplectic.bring_cone_twoI_action",
   "text": "bring-cone-2i-action.md",
   "provenance": "authored"
 }

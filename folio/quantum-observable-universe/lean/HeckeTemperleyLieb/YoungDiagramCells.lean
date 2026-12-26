@@ -28,7 +28,7 @@ and once more over `ℕ` (`TwoFiltrationBridge.hookLength`).
 of each column is the *same fully-qualified name* — `QOU.BraidKnot.cellContent`
 — declared twice, once in the library file `BraidKnot/TwoFiltrationBridge.lean`
 and once in the standalone content-block sibling
-`mass-theory/jucys-murphy-central-elements-qou.lean`, with incompatible
+`mass-archimedean-realisation/jucys-murphy-central-elements-qou.lean`, with incompatible
 signatures (`ℕ × ℕ → ℤ` vs `ℤ → ℤ → ℤ`). They compile today only because the
 sibling is standalone and is never imported alongside the library module; the
 moment anything imports both, it is a hard duplicate-declaration error. Removing

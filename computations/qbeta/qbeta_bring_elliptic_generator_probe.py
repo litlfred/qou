@@ -93,19 +93,19 @@ _sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
 from certified_roots import bracket_real_root  # noqa: E402  (certified roots, bean qou-0png)
 from flint import acb, arb  # noqa: E402
 
-mp.mp.dps = 40
 
-Q0 = q_at(mp.mp.dps)
-H = Q0 - 1 / Q0
-HBAR_Q = (Q0 - 1) / Q0
-B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
-U = B_SUB * HBAR_Q ** 2
-Z_C = mp.sqrt(Q0) / (1 + Q0)
-THETA_REQ = mp.fabs((Z_C - 1) * H / 2 - U / 2)
+with mp.workdps(max(40, mp.mp.dps)):
+    Q0 = q_at(mp.mp.dps)
+    H = Q0 - 1 / Q0
+    HBAR_Q = (Q0 - 1) / Q0
+    B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
+    U = B_SUB * HBAR_Q ** 2
+    Z_C = mp.sqrt(Q0) / (1 + Q0)
+    THETA_REQ = mp.fabs((Z_C - 1) * H / 2 - U / 2)
 
-# Serre's curve, from the library paper's Observation.
-A_SERRE = mp.mpf(-675)
-B_SERRE = mp.mpf(-79650)
+    # Serre's curve, from the library paper's Observation.
+    A_SERRE = mp.mpf(-675)
+    B_SERRE = mp.mpf(-79650)
 
 # CM j-invariants (class number 1). Every CM j is a rational INTEGER.
 CM_J = [0, 1728, -3375, 8000, 54000, -32768, 287496, -884736, 16581375,
@@ -121,6 +121,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" Bring's associated elliptic curve as the elliptic-generator source")

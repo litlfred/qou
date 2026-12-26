@@ -73,14 +73,14 @@
     "not_claimed": "that det rho(NF(p)) = det rho(NF(n)) exactly (they agree to 1.4e-16 relative and both words have 11 crossings, but it is not proved and not used); and NOT that Delta_L is the right generator -- the eigenphase remains a factor 35.7 from the ladder phase.",
     "scope": "Scope-(a). Nothing derived, proposed, wired or readmitted."
   },
-  "gitCommit": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "gitCommit": "d441a3772d495fc98d366ee46559f7b070f63e5d",
   "durationMs": 0,
   "scriptFile": "qbeta_nucleon_difference_ellipticity_structural_probe.py",
-  "scriptHash": "85043dcbcb99",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-  "computedAt": "2026-12-22T17:22:28.273934+00:00",
-  "engineVersion": "mpmath 1.4.1",
+  "scriptHash": "a6c15d404e71",
+  "scriptCommitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
+  "commitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
+  "computedAt": "2026-12-22T23:06:06.006223+00:00",
+  "engineVersion": "mpmath 1.3.0",
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561"
 }

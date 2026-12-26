@@ -100,7 +100,7 @@
           ]
         },
         {
-          "im": "-1.3071413",
+          "im": "1.3071413",
           "w0": [
             0,
             0,
@@ -117,7 +117,7 @@
           ]
         },
         {
-          "im": "1.3071413",
+          "im": "-1.3071413",
           "w0": [
             0,
             0,
@@ -159,5 +159,14 @@
     "consequence": "Route 41's gated G4 limit is discharged for the y-orbit: its pentagon row is an exact sum-L identity, not merely a Bloch-group one.",
     "still_open": "none of this derives the integer in Sum Rhat = -pi^2/6, and the rank no-go is unchanged in direction. The sum rule is untouched.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route46_bookkeeping_complete_probe.py",
+  "scriptHash": "e62a9399d579",
+  "scriptCommitSha": "c1fcaca02569c35399006f6b4325630e3943aa53",
+  "commitSha": "c1fcaca02569c35399006f6b4325630e3943aa53",
+  "engine": "python",
+  "computedAt": "2026-12-23T17:30:38.333706+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

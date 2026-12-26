@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/toffoli-hadamard-universality",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/toffoli-hadamard-universality"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T08:50:00Z",
+        "reviewed_sha": "ec243c1637e0830578cf3c544505185294b17961",
+        "field_hash": {
+          "md": "24cf6b139326",
+          "ts": "2d006c9e47bb"
+        },
+        "result": "pass",
+        "evidence": "STATEMENT: agrees with QOU.InformationTheory.ToffoliHadamard.toffoli_hadamard_universality. m >= 2, gates are unitaries on at most two of the m wires (SmallGate: arity <= 2, wires embedded), 0 < eps <= 1, a circuit of Hadamard gates and Toffoli gates with two different controls on m + 1 wires, length at most c T (1 + log(T/eps))^d with the natural logarithm, total variation of the distributions on the first m wires (s^2 = 1/2 is the factor one half), and c, d before all other quantifiers. Lean also allows T = 0 and either sign of s.\nThe statement names the initial state: any unit state, given to the new circuit by its real and imaginary parts (encodeReal); for a basis state |x> this is |x>|0>.\nPROOF, each step checked by hand. (1) The real form is an isometric real representation, so norms of differences agree; |e^{ia/N} - 1| <= pi/N. (2) Twelve gates; w - u = sqrt 8 H^{(3)}u; cos theta = 2/8 - 1; the recursion a_{n+1} = -3a_n - 4a_{n-1} and its parity. The product of two reflections equals the Lean formula four_mul_aharonov. (3) W = R_theta with sin theta = +sqrt 7/4 for the stated sign of J (W u = -3/4 u - 1/4 w); the closed-subgroup argument is the Lean one. (4) All 28 planes are reached; the signs in the two Hadamard steps are right. (5) [E_xz, E_zy] = E_xy; g - 1 - X = -1/2 (g - 1)(g - 1)^T; the commutator identity and the orders of the errors; the iteration converges when c_1 delta < 1 at the start. (6) The displayed identity, 113 = 4*28 + 1, eta -> eta^{3/2}, and the exponent d. (7) The number n, the sum of the errors, Cauchy-Schwarz, and n + 1 <= 2(1 + log(T/eps)).\nDIFFERENCES OF WORDING, all harmless: Step 2 gets the rotation from two reflections, Lean from the formula for 4W; Step 5 sums over 28 pairs, Lean takes half the sum over all 64 ordered pairs, so its word constant is 257 and not 113; Step 6 uses the exponent 3/2, Lean the factor 4/3 for the number of digits. The constants are existential in both.\nThe bound in Step 3 for large t is stated, and it is the case 1 <= |t| of the Lean proof.\nCOMPILED at 5f96092907; the Lean files are the same at the reviewed commit: all 22 modules under Universality.lean, with no error and no sorry. #print axioms of toffoli_hadamard_universality and aharonov_toffoli_hadamard_infinite_order: propext, Classical.choice, Quot.sound. NOT compiled: the root QOU.lean. NOT checked: the bibliography entries against the papers of Shi and Aharonov."
+      }
+    ]
+  }
+}

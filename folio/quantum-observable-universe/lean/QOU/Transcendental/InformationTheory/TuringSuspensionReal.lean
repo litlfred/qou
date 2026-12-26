@@ -6,13 +6,12 @@ import QOU.Transcendental.InformationTheory.SuspensionTopology
 /-!
 # A Turing-complete real flow on a compact metrizable space
 
-The real-time case of `QOU.InformationTheory.TuringSuspension`, and the Lean statement behind
-`prop:reeb-turing-completeness-classical`: a flow without rest points on a compact metrizable
+The real-time case of `QOU.InformationTheory.TuringSuspension`: a flow without rest points on a compact metrizable
 space, with a closed cross-section whose first-return map (return time `1`) simulates a universal
 Turing machine, and whose reachability problem is undecidable.
 
-The realisation of this return map by a Reeb flow on a closed contact 3-manifold is cited
-[cardona2021], not proved here. Ref: https://doi.org/10.1073/pnas.2026818118
+The realisation by a Reeb flow on the 3-sphere is `QOU.InformationTheory.reeb_turing_completeness`, which
+uses a different machine. The first such flow is in [cardona2021]. Ref: https://doi.org/10.1073/pnas.2026818118
 
 A machine step reads one cell of the tape, so the machine map is continuous, and so are the history
 map and its inverse. That is the instance `IsHomeoPerm (machinePerm M)`.

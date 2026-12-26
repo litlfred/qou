@@ -36,7 +36,7 @@ import mpmath as mp
 import sympy as sp
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as Q0_FLOAT, Q_MP
+from q_parameter import Q_MP
 
 
 def q_int(n, q):
@@ -106,7 +106,7 @@ if __name__ == "__main__":
     print(f"  closed-form C           = {float(c_q0):.6e}")
     print(f"  w · (h/2)               = {float(c_check):.6e}")
     print(f"  ratio                   = {float(c_q0 / c_check):.10f}")
-    if abs(float(c_q0 / c_check) - 1.0) < 1e-9:
+    if abs(c_q0 / c_check - 1) < mp.mpf("1e-45"):
         print(f"  ✓ identity holds (Wigner-2 corollary)")
     else:
         print(f"  ✗ MISMATCH — check formula")
@@ -169,8 +169,8 @@ if __name__ == "__main__":
             "w_321_at_q0": fmt(w_q0),
             "h_at_q0": fmt(h_q0),
             "trace_per_dim_at_q0": fmt(tr_per_dim),
-            "wigner_2_identity_check": (abs(float(c_q0 / c_check) - 1.0)
-                                          < 1e-9),
+            "wigner_2_identity_check": bool(abs(c_q0 / c_check - 1)
+                                            < mp.mpf("1e-45")),
         },
         "scope_note": (
             "C_{[3,2,1]} is the SINGLE-PARTITION shadow price at k=6 "

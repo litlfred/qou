@@ -2,7 +2,7 @@ Let $\varepsilon \in \mathrm{Der}(A)$ be the Reeb infinitesimal
 ([Reeb infinitesimal](#def:reeb-epsilon))
 and let $q = 1 + \varepsilon$
 ([$q$ from $\varepsilon$](#def:q-from-epsilon))
-be the associated :refterm[aether parameter]{#aether-parameter}.  Work inside the ordered field
+be the associated :refterm[aether deformation parameter]{#aether-parameter}.  Work inside the ordered field
 $\mathbb{R}(\varepsilon)$ of rational functions of $\varepsilon$, and
 treat $\varepsilon$ as a **strictly positive infinitesimal**: for every
 standard real $\lambda > 0$ and every $n \in \mathbb{N}$,

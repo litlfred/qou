@@ -16,7 +16,7 @@ import Mathlib.Tactic
 /-!
 # QOU.AetherParameter
 
-The aether parameter is a unit q of a commutative ring R indexing the
+The aether deformation parameter is a unit q of a commutative ring R indexing the
 one-parameter family of interpolations between a differential d and its
 vertical part π_V ∘ d, for ANY vertical splitting (an idempotent π_V on
 the target): d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d is the unique morphism with

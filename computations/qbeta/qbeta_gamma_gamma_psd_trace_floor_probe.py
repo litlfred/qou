@@ -110,7 +110,6 @@ _fe = importlib.util.module_from_spec(_spec2)
 _spec2.loader.exec_module(_fe)
 
 set_compute_dps(60)
-mp.mp.dps = 40
 
 H0 = _oc.H0
 ZD = _oc.ZD

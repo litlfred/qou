@@ -39,7 +39,7 @@ import importlib.util
 import pathlib
 import mpmath as mp
 
-mp.mp.dps = 30
+_WORK_DPS = 30
 
 from _m1_io_constants import M_INF, RHO_INF, SIG_RATIO_INF  # merged #5901 IO leading constants -- single source, see that module
 
@@ -82,6 +82,11 @@ def legs(mod, n):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        _run()
+
+
+def _run():
     mod = _load_partitions_and_stats()
     nmax = 40
     print(f"# margin leg decomposition; m_inf={mp.nstr(M_INF,9)}; dps={mp.mp.dps}; NO float64")

@@ -59,14 +59,14 @@ theorem net_gt_one (P : BreitWheelerPairProduction) :
     genuinely reduces to `(q−q⁻¹)σ₀ + 1` — the coefficients are derived, not
     asserted. -/
 noncomputable def BreitWheelerPairProduction.ofHecke
-    (q : ℝ) (hq : 1 < q) (T : TransferMatrixOperator ℝ) (hT : T.q = q) :
+    (q : ℝ) (hq : 1 < q) (T : TransferMatrixOperator ℝ) (hT : (T.q : ℝ) = q) :
     BreitWheelerPairProduction where
   q := q
   hq := hq
   nfSigma := T.reduceA 1 0 1 0
   nfConst := T.reduceB 1 0 1 0
   net := T.reduceB 1 0 1 0 + T.reduceA 1 0 1 0
-  nfSigma_def := by rw [(T.reduce_sigma_squared).1, hT]
+  nfSigma_def := by rw [(T.reduce_sigma_squared).1, Units.val_inv_eq_inv_val, hT]
   nfConst_def := (T.reduce_sigma_squared).2
   net_def := rfl
 

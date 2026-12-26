@@ -81,9 +81,9 @@ from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
 set_compute_dps(85)
 
 from witness_base import WitnessBuilder, load_and_hash_upstream  # noqa: E402
-from q_parameter import Q as Q0_FLOAT, Q_MP, Q_INV_MP  # noqa: E402
+from q_parameter import Q_MP, Q_INV_MP  # noqa: E402
 from hecke_core import (  # noqa: E402
-    atom_per_generator_volumes, h as h_val, z as z_mark,
+    atom_per_generator_volumes,
     Phi_q,
 )
 from experimental_constants import Q_NEUTRON_MEV, M_E_MEV  # noqa: E402
@@ -107,12 +107,10 @@ HERE = Path(__file__).parent
 set_compute_dps(85)
 
 Q0 = Q_MP
-# `z_mark`, `h_val` are float64 in `hecke_core` (see `q_parameter.py`).
-# `mp.mpf(str(...))` is the canonical lossless lift to mpmath without a
-# spurious round-trip via `float()` (per gemini-code-assist comment #3
-# on PR #534).
-Z_MARK = mp.mpf(str(z_mark))
-H_VAL = mp.mpf(str(h_val))
+# Convention-D Markov parameter and Hecke parameter directly in mpmath from
+# Q_MP/Q_INV_MP (avoiding float64 hecke_core.z / hecke_core.h).
+Z_MARK = Q0 ** 3 / (Q0 ** 2 + 1)
+H_VAL = Q0 - Q_INV_MP
 
 # Isotopes at A ≥ 5 (Hecke H_{≥15}) whose canonical |tr_M| at q_0
 # is intractable with the current Python mpmath @ 50 dps pipeline
@@ -165,7 +163,7 @@ _T1_CACHE_B: dict | None = None
 import os as _os  # noqa: E402
 import sys as _sys  # noqa: E402
 _MODEL_B_WARNED = False
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+from qou_substrate.constants import Q_MP as Q0_PROTON_MP  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
 # This producer hand-builds its assertion payload and `json.dump`s it, so
 # `Assertion.to_dict` -- where the declared-tolerance guard runs -- is never
 # reached, and a re-run would re-emit the float literals and undo PR #5910's
@@ -449,7 +447,7 @@ def term4_frobenius_codim(A):
     from schur_weyl_symbolic import partitions_of
     from hecke_characters import young_hooks, qfac
     n = 3 * A
-    nfac_val = mp.mpf(qfac(n, Q0_PROTON))
+    nfac_val = qfac(n, Q0_PROTON_MP)
     q = Q0
     q_inv = 1 / q
     denom = q - q_inv
@@ -1198,7 +1196,7 @@ def run_sweep_for_mode(tower_mode: str, isotopes: list, *, verbose: bool = True,
 
 E_0_BETA_DECAY_MEV_DERIV = Q_NEUTRON_MEV             # free-neutron β-decay Q (CODATA)
 M_E_MEV_DERIV            = M_E_MEV                   # CODATA electron rest mass
-ALPHA_BORROMEAN_MEV      = 3.74446989    # m_e · 8G  (`prop:binding-scale-catalan`)
+ALPHA_BORROMEAN_MEV      = float(M_E_MEV * 8 * mp.catalan)  # m_e · 8G  (`prop:binding-scale-catalan`)
 
 
 def q_beta_substrate_cos_tightened_MeV() -> float:

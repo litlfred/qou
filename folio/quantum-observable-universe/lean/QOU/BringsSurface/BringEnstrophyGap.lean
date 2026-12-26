@@ -456,6 +456,21 @@ theorem bring_enstrophy_decay {s ν : K} (hs : 0 ≤ s) (h5 : s ^ 2 = 5) (hν : 
   · intro w hw
     exact bring_gap hs h5 w ((Finset.sum_congr rfl fun f _ => (one_mul _).symm).trans hw)
 
+/-- **The Bring enstrophy gap** (`prop:bring-enstrophy-gap`): the gap `5 − √5` on mean-zero
+2-cochains, its attainment, and the enstrophy decay it gives, in one statement. -/
+theorem bring_enstrophy_gap {s ν : K} (hs : 0 ≤ s) (h5 : s ^ 2 = 5) (hν : 0 ≤ ν) :
+    (∀ w : Fin 24 → K, ∑ f, w f = 0 →
+      (5 - s) * ∑ f, w f * w f ≤ ∑ f, w f * ∑ g, (bringComplex K).lap2 f g * w g) ∧
+    (∃ w : Fin 24 → K, w ≠ 0 ∧ ∑ f, w f = 0 ∧
+      ∀ f, ∑ g, (bringComplex K).lap2 f g * w g = (5 - s) * w f) ∧
+    (∀ (v vdot : Fin 60 → K) (p : Fin 30 → K),
+      (∀ e, vdot e = -(∑ x, (bringComplex K).d0 e x * p x)
+        - ν * ∑ e', (bringComplex K).lap1 e e' * v e') →
+      ∑ f, (bringComplex K).vort v f * (bringComplex K).vort vdot f
+        ≤ -(ν * (5 - s)) * ∑ f, (bringComplex K).vort v f * (bringComplex K).vort v f) :=
+  ⟨fun w hw => bring_gap hs h5 w hw, gap_attained hs h5,
+    fun v vdot p hNS => bring_enstrophy_decay hs h5 hν v vdot p hNS⟩
+
 end Gap
 
 end QOU.Brings.EnstrophyGap

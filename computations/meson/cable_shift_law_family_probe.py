@@ -45,9 +45,10 @@ from _precision import set_compute_dps  # noqa: E402
 from hecke_characters import partitions_of, standard_young_tableaux  # noqa: E402
 
 set_compute_dps()
-mp.mp.dps = 300
-_PTS = [mp.mpf(3) ** -13, mp.mpf(3) ** -15, mp.mpf(3) ** -17]
-_ZERO = mp.mpf(10) ** -250
+_WORK_DPS = 300
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    _PTS = [mp.mpf(3) ** -13, mp.mpf(3) ** -15, mp.mpf(3) ** -17]
+    _ZERO = mp.mpf(10) ** -250
 ELL = 4
 
 
@@ -133,6 +134,11 @@ WORDS = [
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 86)
     print("What IS the cable-shift law for a non-positive word?")
     print("=" * 86)

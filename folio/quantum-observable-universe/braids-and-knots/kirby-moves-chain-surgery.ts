@@ -28,5 +28,11 @@ export default remark({
       body:
         "Plumbing-tree sentence added on the owner's card 'Merge PRs 13013, 13069 and 13126, and update the volume wording?', choice 'Merge all three, update wording' (2026-12-07T21:42:34Z, milestone qou-rtxm). Lean: `QOU.BraidKnot.Kirby.PlumbingDatum.eval_leafBlowUp(_pos/_neg)`, `eval_edgeBlowUp(_pos/_neg)`, `eval_zeroAbsorb`, `eval_zeroLeaf`, `eval_zeroLeaf_root`, `eval_chainTree`; `e8Tree`, `isUnit_det_linkMat_e8`, `H1_e8_subsingleton` (lean/BraidKnotOctonion/KirbyPlumbingTree.lean). Cited, not formalised (Neumann 1981): that surgery on `PTree.linkMat` is the boundary of the plumbing, and that Neumann's moves preserve the manifold. Not done: the signature b±.",
     },
+    {
+      kind: "note",
+      date: "2026-12-23",
+      body:
+        "The $\\mathrm{SU}(2)_k$ data over every commutative ring, on the owner's rule of 2026-12-23 ('If a proof is over a field, reprove COMMRING r'). Lean: `MathlibExt.RegularRoot` ($\\omega$ of order $n$, $\\omega^j - 1$ not a zero divisor for $0 < j < n$; `IsPrimitiveRoot.regularRoot` for a domain), `sMatrix_mul_self`, `sMatrix_tMatrix_cube`, `sMatrix_det_regular`, `tlDatum`, `tlPlumbing`. An element of the right order alone is not enough: the character sums of the proof cancel $\\omega^{2j} - 1$. Off the page, in the same files: the matrices from braided Jones–Wenzl projectors (`TLBraidedModular.braidS_eq_sMatrix`) over every commutative ring in which $[1], \\dots, [k+1]$ are units, and the list of simple objects of the quotient (`TLNegligible.simple_mvn_stdLt_root`) over every such local ring; `TLCupCap.exists_simple_not_mvn_std` shows that the list fails when the ring has an idempotent other than $0$ and $1$.",
+    },
   ],
 });

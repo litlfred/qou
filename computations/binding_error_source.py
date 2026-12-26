@@ -48,7 +48,7 @@ from mpmath import mp, mpf, fabs, log, catalan
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -79,7 +79,7 @@ def main():
 
     print("=" * 74)
     print("BINDING ERROR SOURCE — intensive Δtr ceiling vs extensive B")
-    print(f"scale m_e·Vol(𝓑₃) = {float(scale):.4f} MeV  (the Δtr ceiling)")
+    print(f"scale m_e·Vol(𝓑₃) = {mp.nstr(scale, 6)} MeV  (the Δtr ceiling)")
     print("=" * 74)
     print(f"{'iso':>4s} {'Δtr':>8s} {'B_cat':>8s} {'B_AME':>8s} "
           f"{'clip%':>8s} {'-log(ta/tf)':>12s} {'B/Δtr':>9s} {'B/log':>8s}")
@@ -87,25 +87,25 @@ def main():
     rows = {}
     for iso, Z, N, ame in cases:
         ame = mpf(str(ame))
-        r = binding_canonical(Z, N, Q_beta_n_mev=float(Q_BETA_MEV),
+        r = binding_canonical(Z, N, Q_beta_n_mev=Q_BETA_MEV,
                               use_closed_form=True, verbose=False)
         tf = fabs(_real(r["tr_M_free"]))
         ta = fabs(_real(r["tr_M_atom"]))
         dtr = tf - ta
         b_cat = scale * dtr
-        clip = float((b_cat - ame) / ame * 100)
+        clip = (b_cat - ame) / ame * 100
         log_ratio = log(tf / ta)            # extensive analog
         rows[iso] = {
             "tr_free": mp.nstr(tf, 12), "tr_atom": mp.nstr(ta, 12),
             "delta_tr": mp.nstr(dtr, 12), "B_cat_MeV": mp.nstr(b_cat, 10),
-            "B_AME_MeV": mp.nstr(ame, 10), "clip_pct": clip,
+            "B_AME_MeV": mp.nstr(ame, 10), "clip_pct": fmt(clip),
             "neg_log_ratio": mp.nstr(log_ratio, 12),
             "B_over_dtr": mp.nstr(ame / dtr, 10),
             "B_over_log": mp.nstr(ame / log_ratio, 10),
         }
-        print(f"{iso:>4s} {float(dtr):>8.4f} {float(b_cat):>8.3f} "
-              f"{float(ame):>8.3f} {clip:>+7.1f}% {float(log_ratio):>12.4f} "
-              f"{float(ame/dtr):>9.3f} {float(ame/log_ratio):>8.3f}")
+        print(f"{iso:>4s} {mp.nstr(dtr, 6):>8s} {mp.nstr(b_cat, 5):>8s} "
+              f"{mp.nstr(ame, 5):>8s} {mp.nstr(clip, 4):>7s}% {mp.nstr(log_ratio, 6):>12s} "
+              f"{mp.nstr(ame/dtr, 5):>9s} {mp.nstr(ame/log_ratio, 5):>8s}")
 
     print()
     print("Δtr saturates (→ |tr_free| ≈ 1); B_cat is capped at ~3.74 MeV.")
@@ -134,13 +134,13 @@ def main():
     })
     wb.add_assertion(
         "deuteron_below_ceiling",
-        computed=float(mpf(rows["2H"]["B_AME_MeV"]) < scale),
+        computed=int(mpf(rows["2H"]["B_AME_MeV"]) < scale),
         expected=1, tolerance=0,
         source="B(²H)=2.22 < ceiling 3.74 ⟹ deuteron works; A≥3 clipped",
     )
     wb.add_assertion(
         "A3_exceeds_ceiling",
-        computed=float(mpf(rows["3He"]["B_AME_MeV"]) > scale),
+        computed=int(mpf(rows["3He"]["B_AME_MeV"]) > scale),
         expected=1, tolerance=0,
         source="B(³He)=7.72 > ceiling 3.74 ⟹ structurally clipped",
     )

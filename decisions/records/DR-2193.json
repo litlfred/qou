@@ -1,0 +1,105 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2193",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Open and merge a PR with Lean proofs of Haberland, Koblitz-Ogus, a Gauss-sum criterion and Gross-Koblitz",
+  "decides": "Open one pull request with these four proofs, and merge it?",
+  "statement": "Open one PR that proves in Lean Haberland's formula with Eichler-Shimura injectivity, the Koblitz-Ogus criterion, a Gauss-sum criterion over integral domains replacing the false class StickelbergerTateType, and the Gross-Koblitz formula over every complete ultrametric field over Q_p, and merge it once its checks pass. The integral-domain form of Gross-Koblitz, whose proof uses analysis for a statement without it, stays off main.",
+  "topics": [
+    "decision-cards",
+    "lean",
+    "riemann-hypothesis"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:conjectures-lane-b1-thread",
+      "name": "Conjectures lane B1 thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open all four, field form",
+      "chosen": true
+    },
+    {
+      "label": "Open all four, domain form",
+      "chosen": false
+    },
+    {
+      "label": "Hold all four",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgChCAuuNo8CjEefTvjrAhdn"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/GrossKoblitz/GaussSumEqOfNormed.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/MathlibExt/Stickelberger/GaussMonomial.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/MathlibExt/GrossKoblitzAlgebra.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/speculative-open-problems/riemann-hypothesis-framing/rh-where-analysis-enters.md"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open and merge a PR with Lean proofs of Haberland, Koblitz-Ogus, a Gauss-sum criterion and Gross-Koblitz",
+  "createdAt": "2026-12-22",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "conjectures-lane-b1-thread",
+        "displayName": "Conjectures lane B1 thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

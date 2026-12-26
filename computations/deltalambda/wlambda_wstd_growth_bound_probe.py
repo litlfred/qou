@@ -59,7 +59,6 @@ _C = os.path.abspath(os.path.join(_HERE, ".."))
 for _p in (_C, os.path.join(_C, "hecke"), os.path.join(_C, "substrate")):
     sys.path.insert(0, _p)
 from hecke_characters import partitions_of, dim_q, qfac  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 import mpmath as mp  # noqa: E402
 from _precision import fmt, set_compute_dps  # noqa: E402

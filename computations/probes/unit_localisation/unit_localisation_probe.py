@@ -29,11 +29,13 @@ import sys
 
 import mpmath as mp
 
-mp.mp.dps = 50
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT / "computations" / "substrate"), str(ROOT / "computations")]
+from _precision import set_compute_dps  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, M_E_MEV  # noqa: E402
+
+set_compute_dps(max(50, mp.mp.dps))
 
 W = json.loads((ROOT / "computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json").read_text())
 q = mp.mpf(W["q0Value"])

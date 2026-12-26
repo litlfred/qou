@@ -229,6 +229,22 @@
         "reviewed_at": "2026-12-20T17:14:42.142Z",
         "reviewed_sha": "7ad9caeb3dff333ba224e71a8dbaf8a44d88c0e9",
         "evidence": "Independent review: the md statement matches QOU.QuantumCharClasses.defect_is_band_cocycle exactly. Hypotheses: homomorphism pi with central kernel (hcent), G-valued cocycle g (hg), lifts xi with pi(xi)=g (hxi). Conclusions: (1) defect lies over 1, i.e. in the band; (2) c_abc c_acd = c_bcd c_abd, same order as Lean; (3) band-valued coboundary iff some lifts xi' of g have trivial defect. The narrative proof follows the Lean lemmas step by step: defect_mem_ker (apply pi, cocycle downstairs); defect_cocycle (compare xi_ab xi_bc xi_cd with xi_ad through xi_ac directly and through xi_bd, moving the central c_bcd past xi_ab, matching h1/h2); defect_coboundary_iff_lift via defect_change_of_lift with xi'=beta^-1 xi and conversely beta=xi xi'^-1. Each step checked by hand and is correct. The gerbe remark attributes the gerbe-to-Cech reading and the sheaf-level lifting theorem to Giraud and Yekutieli [Thm 4.17] and claims no Lean. Non-blocking nits: cochain named beta clashes with index beta; 'lifting the extension of the band' wording is garbled; the .lean module docstring still describes the old Giraud/Nonempty statement."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_sha": "e1b423d5cc3ff8b0da933552bb0ff04f2b7dc619",
+        "field_hash": {
+          "md": "bb1b4ece6dd3",
+          "ts": "54b714d89b23",
+          "proof_md": "c4bfe23502cf"
+        },
+        "result": "pass",
+        "evidence": "Statement is at the level of a homomorphism of groups with central kernel and group-valued transition data, exactly as in QOU.QuantumCharClasses.defect_is_band_cocycle. Items 1-3 match the three conjuncts in order, and the proof establishes each, using centrality where needed. The changed last paragraph is consistent with def:quantum-characteristic-classes and with the cited remark on the gerbe form; it is commentary, not part of the Lean claim. Recompiled; axioms propext, Quot.sound."
       }
     ],
     "proof-rater-strategy-clarity": [

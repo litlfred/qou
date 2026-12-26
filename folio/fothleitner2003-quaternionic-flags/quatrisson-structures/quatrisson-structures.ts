@@ -7,7 +7,7 @@ export default chapter({
     section({
       title: "Tetraplectic and quatrisson structures",
       label: "sec:fl-tetraplectic-and-quatrisson",
-      blocks: ["fl-quatrisson-motivation", "fl-tetraplectic", "fl-example-s4-tetraplectic", "fl-schouten-bracket", "fl-quatrisson", "fl-quatrisson-map"],
+      blocks: ["fl-quatrisson-motivation", "fl-tetraplectic", "fl-example-s4-tetraplectic", "fl-schouten-bracket", "fl-schouten-bracket-proof", "fl-quatrisson", "fl-quatrisson-map"],
     }),
     section({
       title: "Rank",

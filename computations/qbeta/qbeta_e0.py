@@ -229,9 +229,9 @@ def electron_log_unit(q=None, m_e=None):
 
 if __name__ == "__main__":  # pragma: no cover
     from mpmath import mp, nstr
-    mp.dps = 50
-    print(f"order_zero   = {nstr(order_zero(), 14)} MeV")
-    print(f"tower_summed = {nstr(tower_summed(), 14)} MeV   (E_0 backup)")
-    print(f"canonical    = {nstr(canonical(), 14)} MeV   <- U-1 class unit (2026-12-04)")
-    print(f"ratio        = {nstr(tower_summed() / order_zero(), 12)}")
+    with mp.workdps(max(50, mp.dps)):
+        print(f"order_zero   = {nstr(order_zero(), 14)} MeV")
+        print(f"tower_summed = {nstr(tower_summed(), 14)} MeV   (E_0 backup)")
+        print(f"canonical    = {nstr(canonical(), 14)} MeV   <- U-1 class unit (2026-12-04)")
+        print(f"ratio        = {nstr(tower_summed() / order_zero(), 12)}")
     print(f"electron_log_unit = {nstr(electron_log_unit(), 14)} MeV per nat  <- log-of-trace energies")

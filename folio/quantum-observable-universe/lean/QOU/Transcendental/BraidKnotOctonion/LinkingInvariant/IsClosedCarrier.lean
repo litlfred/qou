@@ -24,7 +24,7 @@ open Finset Polygon Metric Set Filter Topology
 local notation "E3" => Fin 3 → ℝ
 
 lemma Polygon.isClosed_carrier (P : Polygon ℝ E3) : IsClosed P.carrier :=
-  isClosed_iUnion_of_finite fun _ => (isCompact_segment' _ _).isClosed
+  isClosed_iUnion_of_finite fun _ => (isCompact_segment₃ _ _).isClosed
 
 variable (P Q : Polygon ℝ E3)
 

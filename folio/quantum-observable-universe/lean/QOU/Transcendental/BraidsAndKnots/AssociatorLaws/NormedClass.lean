@@ -41,10 +41,14 @@ noncomputable def ofNormed (Ψ : DrinfeldAssociator.Associator.{u}) :
     Associator normedClass.{u} where
   e X := KZHexagon.eπ X
   zero := by intro X; simp [KZHexagon.eπ]
-  add h := KZHexagonCentral.eπ_add h
-  commute h := KZHexagonCentral.commute_eπ h
-  map {X Y} f hf A := map_eπ (⟨f, hf.2⟩ : X.carrier →ₐ[ℂ] Y.carrier) hf.1 A
+  Dom _ := ⊤
+  dom_map _ _ _ _ := AddSubgroup.mem_top _
+  add _ _ h := KZHexagonCentral.eπ_add h
+  commute _ h := KZHexagonCentral.commute_eπ h
+  map {X Y} f hf A _ := map_eπ (⟨f, hf.2⟩ : X.carrier →ₐ[ℂ] Y.carrier) hf.1 A
   Adm := Ψ.Adm
+  dom_of_adm _ := AddSubgroup.mem_top _
+  mem_dom _ := AddSubgroup.mem_top _
   adm_of_nonResonant := Ψ.adm_of_nonResonant
   Φ := Ψ.Φ
   swap_mul := Ψ.swap_mul

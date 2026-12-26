@@ -49,8 +49,7 @@ import mpmath as mp
 sys.path.insert(0, str(Path(__file__).parent))
 from _precision import fmt as _fmt, set_compute_dps  # noqa: E402
 
-set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 80)
+set_compute_dps(max(80, mp.mp.dps))
 
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402

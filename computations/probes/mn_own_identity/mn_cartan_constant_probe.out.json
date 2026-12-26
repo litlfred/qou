@@ -90,5 +90,7 @@
   "BMW 2015 lattice QCD+QED": "1.51(16)(23)",
   "QCDSF-UKQCD 2015 (Horsley et al.)": "1.35(18)(8)"
  },
+ "q0Anchor": "comparison",
+ "q0AnchorReason": "evaluates and compares both proton and CAL-2 muon q_0 pins",
  "note": "CODATA and literature in comparison fields only; m_mu/m_e (CAL-2) fixes the muon pin."
 }

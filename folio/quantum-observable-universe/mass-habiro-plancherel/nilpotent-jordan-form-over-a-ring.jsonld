@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-nilpotent-jordan-form-over-a-ring",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nilpotent-jordan-form-over-a-ring",
+  "kind": "proposition",
+  "title": "The Jordan form of a nilpotent endomorphism over any ring",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-nilpotent-jordan-form-over-a-ring"
+  ],
+  "cites": [
+    "references/szigeti2007jordan"
+  ],
+  "tags": [
+    "nilpotent-orbit",
+    "jordan-form",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.Springer.nilpotent_classification",
+  "text": "nilpotent-jordan-form-over-a-ring.md",
+  "provenance": "authored"
+}

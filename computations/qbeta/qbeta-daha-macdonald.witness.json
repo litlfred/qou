@@ -33,5 +33,7 @@
       "value_at_q0": "148.9701170402044367983578780604189760208747098965"
     }
   },
-  "conclusion": "Exact: for each t = \u00b1q^{\u00b11}, q^2, the real roots q > 0 of P_[2] = -1 are listed as algebraic numbers; q0 is compared to them only at the end"
+  "conclusion": "Exact: for each t = \u00b1q^{\u00b11}, q^2, the real roots q > 0 of P_[2] = -1 are listed as algebraic numbers; q0 is compared to them only at the end",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

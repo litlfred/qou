@@ -5,28 +5,28 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-fusion-from-simple-fundamental-object",
+  "@id": "papers/quantum-observable-universe/blocks/thm-fusion-from-simple-fundamental-object",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Theorem",
     "doco:Section"
   ],
-  "label": "conj:fusion-from-simple-fundamental-object",
-  "kind": "conjecture",
-  "title": "A simple fundamental object has the full quantum symmetry",
+  "label": "thm:fusion-from-simple-fundamental-object",
+  "kind": "theorem",
+  "title": "The endomorphisms of two fundamental strands have the full quantum symmetry",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-fundamental-object-simple",
     "papers/quantum-observable-universe/blocks/prop-fusion-rule-semisimple",
-    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group",
-    "papers/quantum-observable-universe/blocks/prop-tannaka-krein-reconstruction"
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
   ],
-  "cites": [
-    "references/podles1995"
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fusion-from-simple-fundamental-object"
   ],
   "tags": [
     "fusion",
-    "quantum-subgroup",
-    "conditional"
+    "braiding",
+    "temperley-lieb"
   ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.fusion_from_simple_fundamental_object",
   "text": "fusion-from-simple-fundamental-object.md",
+  "leanSource": "fusion-from-simple-fundamental-object.lean",
   "provenance": "authored"
 }

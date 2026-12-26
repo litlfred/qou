@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/tangent-torsor-lifting",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/tangent-torsor-lifting"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_sha": "e1b423d5cc3ff8b0da933552bb0ff04f2b7dc619",
+        "field_hash": {
+          "md": "dbbe8de8bc93",
+          "ts": "2104348893ca",
+          "proof_md": "a218593b16db"
+        },
+        "result": "pass",
+        "evidence": "Statement, proof and QOU.LiftingDescent.tower_torsor_lifting agree. Item 1: the kernel inclusion is central exactly under the stated condition, and the extension splits by the section. Item 2: a cocycle downstairs lifts through the section, so every torsor lifts. Item 3: the difference of two lifts is a twisted additive cocycle n_ik = n_ij (m_ij n_jk m_ij^-1); averaging with a partition of unity gives h_i with h_i m_ij = gamma_ij h_j, so the lift is unique up to isomorphism on a smooth manifold. The Lean class set is the quotient over all covers by refinement and gauge equivalence; its manifold hypotheses (finite-dimensional, Hausdorff, sigma-compact) match the statement. Closing remark on holomorphic functions (dimension of H^1 is the genus) is correct and outside the Lean claim. Recompiled at reviewed_sha; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

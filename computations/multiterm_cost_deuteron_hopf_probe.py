@@ -38,7 +38,6 @@ import schur_principal_mpmath as spm  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 80
 
 
 def fmt60(x: mpf) -> str:

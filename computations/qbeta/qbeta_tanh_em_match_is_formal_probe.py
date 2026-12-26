@@ -94,14 +94,14 @@ import _path_bridge  # noqa: E402, F401
 
 import qou_substrate.constants as CONST  # noqa: E402
 
-mp.mp.dps = 40
-Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
-QS = sp.Symbol("q", positive=True)
-HS = QS - 1 / QS
-TANH = sp.cancel(HS / (QS + 1 / QS))
-# taxonomy's documented Chern-Simons-dressed odd-to-even ratio, read from
-# content/.../interaction-sector-taxonomy.md (not recomputed here).
-DRESSED = mp.mpf("0.10356")
+with mp.workdps(max(40, mp.mp.dps)):
+    Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
+    QS = sp.Symbol("q", positive=True)
+    HS = QS - 1 / QS
+    TANH = sp.cancel(HS / (QS + 1 / QS))
+    # taxonomy's documented Chern-Simons-dressed odd-to-even ratio, read from
+    # content/.../interaction-sector-taxonomy.md (not recomputed here).
+    DRESSED = mp.mpf("0.10356")
 
 
 def qint(n):
@@ -125,6 +125,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" qou-i9gk residual: the tanh(ln q) / EM match is FORMAL, not a link")

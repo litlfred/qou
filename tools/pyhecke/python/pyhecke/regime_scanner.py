@@ -68,20 +68,34 @@ class RegimeScanner:
             crossings = []
             
             prev_sign = None
+            prev_q = None
+            tol = mp.mpf(10) ** (-(self.dps - 2))
             for q in q_vals:
                 val = channel_trace_func(q)
                 if val == 0:
                     crossings.append(float(q))
                     prev_sign = 0
+                    prev_q = q
                     continue
                 sign = 1 if val > 0 else -1
                 if prev_sign is not None and prev_sign != 0 and sign != prev_sign:
-                    try:
-                        root = mp.findroot(channel_trace_func, q)
-                        crossings.append(float(root))
-                    except ValueError:
-                        crossings.append(float(q))
+                    # Bracketed sign-change refinement on [prev_q, q] (sdx8: root certified inside bracket).
+                    lo, hi, s_lo = prev_q, q, prev_sign
+                    while hi - lo > tol:
+                        mid = (lo + hi) / 2
+                        if mid == lo or mid == hi:
+                            break
+                        vm = channel_trace_func(mid)
+                        if vm == 0:
+                            lo = hi = mid
+                            break
+                        if (1 if vm > 0 else -1) == s_lo:
+                            lo = mid
+                        else:
+                            hi = mid
+                    crossings.append(float((lo + hi) / 2))
                 prev_sign = sign
+                prev_q = q
                 
             return sorted(list(set(crossings)))
 

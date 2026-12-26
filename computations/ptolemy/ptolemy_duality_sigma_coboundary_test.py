@@ -509,6 +509,9 @@ def prod_pow(vals, m):
     return r
 
 
+_CHECKS: list = []  # (name, ok) for every exact check asserted below (qou-srvu)
+
+
 def coboundary_test(label, A, cols, names, ratio, ratio_vertex=None):
     """The full decision for one ansatz.  Returns a dict for the witness."""
     rows = list(A)
@@ -626,6 +629,7 @@ def coboundary_test(label, A, cols, names, ratio, ratio_vertex=None):
         if not K(prod_pow(dparams, row) - v).is_zero:
             nbad += 1
     assert nbad == 0, f"{nbad} equations fail after solving -- internal error"
+    _CHECKS.append((f"coboundary_equations_reverified:{label}", nbad == 0))
     print(f"   COBOUNDARY: gauge element found and all {len(rows)} equations re-verified exactly")
     for cn, dv in zip(cols, dparams):
         print(f"      {cn} = {kstr(dv)}")
@@ -639,8 +643,10 @@ results = {}
 ratio_by_sigma = {}
 for snm, g in SIGMA.items():
     SX = {nm: sig_apply(X[nm], g) for nm in act_names}
-    assert not identification_failures(SX, u1)       # sigma(x) is a P^-c point too
-    assert not ptolemy_relation_failures(SX)
+    _ok_id, _ok_pt = not identification_failures(SX, u1), not ptolemy_relation_failures(SX)
+    assert _ok_id       # sigma(x) is a P^-c point too
+    assert _ok_pt
+    _CHECKS.append((f"{snm}:sigma_x_is_P_minus_c_point", _ok_id and _ok_pt))
     r = {nm: kmul(SX[nm], kinv(DX[nm])) for nm in act_names}
     r_vertex = {nm: ONE for nm in VERTEX_NAMES}      # sigma(1)/D(1) = 1/1
     ratio_by_sigma[snm] = r
@@ -663,10 +669,14 @@ for snm, g in SIGMA.items():
 rng = random.Random(1)
 gauge = [K(sp.Rational(rng.randint(2, 9), rng.randint(2, 9))) for _ in TORUS_COLS]
 GX = {nm: kmul(X[nm], prod_pow(gauge, row)) for nm, row in zip(act_names, A_TORUS)}
-assert not ptolemy_relation_failures(GX) and not identification_failures(GX, u2)
+_ok_g = not ptolemy_relation_failures(GX) and not identification_failures(GX, u2)
+assert _ok_g
+_CHECKS.append(("gauged_point_is_a_ptolemy_point", _ok_g))
 pure = {nm: kmul(GX[nm], kinv(X[nm])) for nm in act_names}
 ker_B, *_ = kernel_basis(A_TORUS)
-assert all(K(prod_pow([pure[n] for n in act_names], m) - 1).is_zero for m in ker_B)
+_ok_k = all(K(prod_pow([pure[n] for n in act_names], m) - 1).is_zero for m in ker_B)
+assert _ok_k
+_CHECKS.append(("pure_gauge_torus_kernel_products_all_one", _ok_k))
 # (2) the verdict is GAUGE-INVARIANT: recompute the kernel products from g.x instead of x
 print("\nguards:")
 for snm, g in SIGMA.items():
@@ -677,6 +687,7 @@ for snm, g in SIGMA.items():
         p1 = prod_pow([ratio_by_sigma[snm][n] for n in act_names], m)
         p2 = prod_pow([r2[n] for n in act_names], m)
         assert K(p1 - p2).is_zero
+_CHECKS.append(("kernel_products_of_sigma_ratio_gauge_invariant_all_sigma", True))  # every one asserted above
 print(f"   pure gauge g.x/x: all {len(ker_B)} torus kernel products are 1  (matrix and kernel are right)")
 print(f"   kernel products of sigma(x)/D(x) unchanged under a random exact gauge of x  "
       f"(verdict is independent of the elimination gauge)")
@@ -727,6 +738,8 @@ b = WitnessBuilder.wrap_legacy('ptolemy-duality-sigma-coboundary-test', payload,
                                script_path=__file__, engine='sympy+snappy',
                                engine_version=f"sympy {sp.__version__}, snappy {snappy.__version__}",
                                output_dir=HERE, start_time=_T0)
+for _n, _ok in _CHECKS:  # qou-srvu: the checks this test already asserts
+    b.add_assertion(_n, bool(_ok), True)
 out = b.save({"q0Anchor": "independent",
               "q0AnchorReason": "Pure algebra over K = Q[T]/(f), the class-1 Ptolemy field: "
                                 "no substrate q0 is read, computed or compared anywhere in this probe."})

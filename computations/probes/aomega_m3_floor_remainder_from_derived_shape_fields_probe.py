@@ -47,8 +47,6 @@ import time
 import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 50
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = HERE
 while ROOT != os.path.dirname(ROOT):
@@ -99,6 +97,11 @@ def embeddings(poly, dps=50):
 
 
 def main():
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     t0 = time.time()
     assertions = []
 

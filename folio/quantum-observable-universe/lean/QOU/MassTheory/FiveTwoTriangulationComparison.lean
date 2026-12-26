@@ -21,9 +21,9 @@ inverses, so no `Ring.inverse` is left in the statement.
 
 `θ = 1 − 1/y`, and `[z] = [1 − 1/z]` is one of the symmetry relations that Suslin's
 five-term relations imply only up to `6`-torsion over a general field (Dupont–Sah;
-Neumann–Yang, Lemma 2.2). Over an algebraically closed field they hold exactly, so over
-`ℂ` the two classes are equal; that step is cited, not formalised here. Whether the two
-classes are equal in `P(F)` for the trace field `F = ℚ(ε)` itself is not decided. Every
+Neumann–Yang, Lemma 2.2). `FiveTwoTriangulationDifference` settles what is left: the difference of
+the two classes is `2([y] + [1 − y])`; it vanishes when `x² − x + 1` has a root in `F`, as over
+`ℂ`, and it has order exactly `3` over the trace field `ℚ(ε)`. Every
 regulator into a torsion-free group takes the same value on both
 (`FiveTwoShapeRegulator.Layered`).
 

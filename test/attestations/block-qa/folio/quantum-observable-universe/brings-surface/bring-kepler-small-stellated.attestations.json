@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-kepler-small-stellated",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-kepler-small-stellated"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cd7a0ad4d0c1",
+          "ts": "705e1218974c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18329",
+          "version": "v1"
+        },
+        "reviewed_tree": "343983ab97873e0fc6f716f92af353b8a7e8a6c7",
+        "evidence": "Read the text against MathlibExt.BinaryIcosahedral, QOU.BringsSurface.BringConeTwoIAction and BringBraidIcosahedral",
+        "notes": "The statements on 2I match the Lean"
+      }
+    ]
+  }
+}

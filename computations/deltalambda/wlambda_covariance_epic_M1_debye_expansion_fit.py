@@ -18,7 +18,6 @@ physical result. mpmath high dps; NO float64. scope-(a); nothing wired; no c_k; 
 from __future__ import annotations
 import mpmath as mp
 
-mp.mp.dps = 60
 
 
 def bessel_table(theta, M):
@@ -67,69 +66,70 @@ def fit(th, S, exps):
 
 
 def main():
-    thetas = [mp.mpf(t) for t in (256, 512, 1024, 2048, 4096, 8192)]
-    print(f"# V_A(theta)/theta^2 asymptotic expansion; dps={mp.mp.dps}; NO float64")
-    S = []
-    for th in thetas:
-        s = VA_over_theta2(th)
-        S.append(s)
-        print(f"#   theta={int(th):>6}  V_A/theta^2 = {mp.nstr(s,16)}")
-    print("#   (monotone INCREASING toward v_A: correction is negative, no oscillation)")
-    print()
-    # Multi-basis robustness: is the theta^{-1/2} KINK coefficient real or at the noise floor?
-    print("# multi-basis fit (is c_{1/2} real?):")
-    half = mp.mpf(1) / 2
-    bases = [
-        ("{0,1}",          [mp.mpf(0), mp.mpf(1)]),
-        ("{0,1/2,1}",      [mp.mpf(0), half, mp.mpf(1)]),
-        ("{0,1,3/2}",      [mp.mpf(0), mp.mpf(1), mp.mpf(3) / 2]),
-        ("{0,1/2,1,3/2}",  [mp.mpf(0), half, mp.mpf(1), mp.mpf(3) / 2]),
-    ]
-    chalf_vals = []
-    for label, exps in bases:
-        c, rn = fit(thetas, S, exps)
-        vA = c[0]
-        rest = [mp.nstr(c[j], 6) for j in range(1, len(c))]
-        chalf = None
-        if half in exps:
-            chalf = c[exps.index(half)]
-            chalf_vals.append(chalf)
-        print(f"#   basis {label:>14}: v_A={mp.nstr(vA,11)}  coeffs={rest}  resid={mp.nstr(rn,3)}")
-    print()
-    spread = max(abs(x) for x in chalf_vals) if chalf_vals else mp.inf
-    print(f"# c_1/2 across bases: {[mp.nstr(x,4) for x in chalf_vals]}  (|max|={mp.nstr(spread,3)})")
-    print()
-    # DISCRIMINANCY TEST: can 6 points at ~1e-6 tell theta^{-1/2}/-2/3/-5/6/-1 apart? (single power)
-    print("# discriminancy — best single-power fit v_A + c*theta^{-p}, sweeping p:")
-    best = None
-    p = mp.mpf('0.4')
-    while p <= mp.mpf('1.3'):
-        c, rn = fit(thetas, S, [mp.mpf(0), p])
-        if best is None or rn < best[1]:
-            best = (p, rn)
-        p += mp.mpf('0.02')
-    print(f"#   best p = {mp.nstr(best[0],4)}  (resid {mp.nstr(best[1],3)})")
-    print("#   two-power residuals (all comparable => NOT discriminable):")
-    for lbl, e in (("{0,1/2,1}", [0, mp.mpf(1)/2, 1]),
-                   ("{0,2/3,1}", [0, mp.mpf(2)/3, 1]),
-                   ("{0,5/6,1}", [0, mp.mpf(5)/6, 1]),
-                   ("{0,1,3/2}", [0, 1, mp.mpf(3)/2])):
-        c, rn = fit(thetas, S, [mp.mpf(x) for x in e])
-        print(f"#     {lbl:>10}: resid {mp.nstr(rn,3)}")
-    print()
-    print("# VERDICT (corrected 2026-08-29): the sub-leading structure is NOT resolvable here.")
-    print("#   c_{1/2} is small (|.|<1e-3, sign-unstable) BUT theta^{-1/2}/-2/3/-5/6/-1 all fit with")
-    print("#   comparable residual (best single power ~0.94). A theta^{-5/6} Airy-EDGE term is plausible")
-    print("#   and cannot be excluded. So 'kink cancels => rate theta^{-1}' is OVERSTATED and RETRACTED:")
-    print("#   c_{1/2}=0 is NOT established (neither numerically here nor by the transpose symmetry, which")
-    print("#   is automatic and does not isolate the half-power). What IS robust: the correction is SMALL")
-    print("#   (|coeff|~0.05) with effective exponent ~0.9 -- enough for the (CS) closure (any rate")
-    print("#   >= theta^{-1/2} with a small constant works; 30-300x headroom, PR #5937). Settling the")
-    print("#   exact exponent / c_{1/2} needs the real Euler-Maclaurin+edge analysis (bean qou-tvok).")
-    print("RESULT: sub-leading exponent INDETERMINATE at 6 points; kink-cancellation claim RETRACTED;")
-    print("        correction small (eff. exp ~0.9), closure feasibility intact. qou-k5r5 OPEN.")
-    print("EXIT: 0")
-    return 0
+    with mp.workdps(max(60, mp.mp.dps)):
+        thetas = [mp.mpf(t) for t in (256, 512, 1024, 2048, 4096, 8192)]
+        print(f"# V_A(theta)/theta^2 asymptotic expansion; dps={mp.mp.dps}; NO float64")
+        S = []
+        for th in thetas:
+            s = VA_over_theta2(th)
+            S.append(s)
+            print(f"#   theta={int(th):>6}  V_A/theta^2 = {mp.nstr(s,16)}")
+        print("#   (monotone INCREASING toward v_A: correction is negative, no oscillation)")
+        print()
+        # Multi-basis robustness: is the theta^{-1/2} KINK coefficient real or at the noise floor?
+        print("# multi-basis fit (is c_{1/2} real?):")
+        half = mp.mpf(1) / 2
+        bases = [
+            ("{0,1}",          [mp.mpf(0), mp.mpf(1)]),
+            ("{0,1/2,1}",      [mp.mpf(0), half, mp.mpf(1)]),
+            ("{0,1,3/2}",      [mp.mpf(0), mp.mpf(1), mp.mpf(3) / 2]),
+            ("{0,1/2,1,3/2}",  [mp.mpf(0), half, mp.mpf(1), mp.mpf(3) / 2]),
+        ]
+        chalf_vals = []
+        for label, exps in bases:
+            c, rn = fit(thetas, S, exps)
+            vA = c[0]
+            rest = [mp.nstr(c[j], 6) for j in range(1, len(c))]
+            chalf = None
+            if half in exps:
+                chalf = c[exps.index(half)]
+                chalf_vals.append(chalf)
+            print(f"#   basis {label:>14}: v_A={mp.nstr(vA,11)}  coeffs={rest}  resid={mp.nstr(rn,3)}")
+        print()
+        spread = max(abs(x) for x in chalf_vals) if chalf_vals else mp.inf
+        print(f"# c_1/2 across bases: {[mp.nstr(x,4) for x in chalf_vals]}  (|max|={mp.nstr(spread,3)})")
+        print()
+        # DISCRIMINANCY TEST: can 6 points at ~1e-6 tell theta^{-1/2}/-2/3/-5/6/-1 apart? (single power)
+        print("# discriminancy — best single-power fit v_A + c*theta^{-p}, sweeping p:")
+        best = None
+        p = mp.mpf('0.4')
+        while p <= mp.mpf('1.3'):
+            c, rn = fit(thetas, S, [mp.mpf(0), p])
+            if best is None or rn < best[1]:
+                best = (p, rn)
+            p += mp.mpf('0.02')
+        print(f"#   best p = {mp.nstr(best[0],4)}  (resid {mp.nstr(best[1],3)})")
+        print("#   two-power residuals (all comparable => NOT discriminable):")
+        for lbl, e in (("{0,1/2,1}", [0, mp.mpf(1)/2, 1]),
+                       ("{0,2/3,1}", [0, mp.mpf(2)/3, 1]),
+                       ("{0,5/6,1}", [0, mp.mpf(5)/6, 1]),
+                       ("{0,1,3/2}", [0, 1, mp.mpf(3)/2])):
+            c, rn = fit(thetas, S, [mp.mpf(x) for x in e])
+            print(f"#     {lbl:>10}: resid {mp.nstr(rn,3)}")
+        print()
+        print("# VERDICT (corrected 2026-08-29): the sub-leading structure is NOT resolvable here.")
+        print("#   c_{1/2} is small (|.|<1e-3, sign-unstable) BUT theta^{-1/2}/-2/3/-5/6/-1 all fit with")
+        print("#   comparable residual (best single power ~0.94). A theta^{-5/6} Airy-EDGE term is plausible")
+        print("#   and cannot be excluded. So 'kink cancels => rate theta^{-1}' is OVERSTATED and RETRACTED:")
+        print("#   c_{1/2}=0 is NOT established (neither numerically here nor by the transpose symmetry, which")
+        print("#   is automatic and does not isolate the half-power). What IS robust: the correction is SMALL")
+        print("#   (|coeff|~0.05) with effective exponent ~0.9 -- enough for the (CS) closure (any rate")
+        print("#   >= theta^{-1/2} with a small constant works; 30-300x headroom, PR #5937). Settling the")
+        print("#   exact exponent / c_{1/2} needs the real Euler-Maclaurin+edge analysis (bean qou-tvok).")
+        print("RESULT: sub-leading exponent INDETERMINATE at 6 points; kink-cancellation claim RETRACTED;")
+        print("        correction small (eff. exp ~0.9), closure feasibility intact. qou-k5r5 OPEN.")
+        print("EXIT: 0")
+        return 0
 
 
 if __name__ == "__main__":

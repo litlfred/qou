@@ -42,8 +42,9 @@ def nbrs2(s):
 
 
 def main() -> int:
+    from qou_substrate.precision import set_compute_dps  # noqa: PLC0415
     t0 = time.time()
-    mp.mp.dps = P.DPS
+    set_compute_dps(max(P.DPS, mp.mp.dps))
     q = mp.mpf(P.Q_50_DIGIT_STR)
     h = q - 1 / q
     C6, C3 = P.Chars(6, q), P.Chars(3, q)

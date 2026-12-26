@@ -43,8 +43,10 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402
+import json
 import math
 import time
+from pathlib import Path
 
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 from q_parameter import q_at  # noqa: E402
@@ -118,6 +120,10 @@ def main() -> int:
     passed = d_over_b < 0.10
     print(f"  |d/b| (same-T) = {d_over_b:.3f}  →  Δ³≈0 {'HOLDS' if passed else 'FAILS'}")
 
+    triplets = json.loads(
+        (Path(__file__).resolve().parent / "delta-lambda-imme-triplet.witness.json")
+        .read_text())["data"]["triplets"]
+
     b = WitnessBuilder("delta-lambda-imme-quartet",
                        engine="python+canonical-binding", start_time=t0)
     (b.set_description(
@@ -140,9 +146,9 @@ def main() -> int:
      .add_data("imme_form",
                "log_q0 Δ_λ(T₃) = a + b·T₃ + c·T₃² (+ d·T₃³ ← tested here)")
      .add_data("triplet_crossref", {
-         "b_by_A_triplets": {"6": -1.727, "8": -1.795, "10": -1.727, "12": -1.717},
-         "c_sameT_by_A_triplets": {"6": -0.109, "8": -0.096, "10": -0.062,
-                                    "12": -0.037},
+         "b_by_A_triplets": {str(r["A"]): r["imme_b_linear"] for r in triplets},
+         "c_sameT_by_A_triplets": {str(r["A"]): r["imme_c_quadratic_sameT"]
+                                   for r in triplets},
          "source": "delta-lambda-imme-triplet.witness.json"}))
     b.add_assertion("third_diff_small_sameT",
                     computed=bool(passed), expected=True,

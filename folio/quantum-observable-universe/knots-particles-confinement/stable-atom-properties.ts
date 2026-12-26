@@ -22,6 +22,7 @@ export default remark({
     "confinement",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Restated 2026-12-25 on Carl's tap (card cmsg_01CLiYvjTLE97k3bqmy2GDQMULqVNBNU8t6GtXtVCSD1vN) to match the LP form of def:stable-atom (PR 19411): the ILP-relaxation and confined-primitives paragraphs, which described the superseded decomposition over primitive Wedderburn operators, are removed; the fixed-q and scope paragraphs are kept in the new terms." },
     {
       kind: "note",
       date: "2026-08-29",

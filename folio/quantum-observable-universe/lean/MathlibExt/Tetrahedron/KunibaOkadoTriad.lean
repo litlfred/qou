@@ -49,8 +49,9 @@ This file proves, with no physical input:
 | `arxiv-1208.1586v4#equation:2.43` | `G_i(a)G_j(b)G_i(c) = G_j(ã)G_i(b̃)G_j(c̃)` | proved for `(i,j) = (1,2)` (`unipotent_braid_move`) |
 | `arxiv-1208.1586v4#equation:2.32` | `Φ|_{q=0}` combinatorial R | defined (`combR`, KO's `R = Φ P₁₃`), tropicalisation of (2.42) proved (`birR_trop`); KO's printed third entry `a+b−min(b,c)` is read as `a+b−min(a,c)` (weight conservation forces it, `combR_weight`) |
 | `arxiv-1208.1586v4#equation:2.41` | tetrahedron equation of the combinatorial R | proved on `ℤ⁶` (`combR_tetrahedron`) |
-| `arxiv-1208.1586v4#equation:2.40` | tetrahedron equation of the quantum R (2.20) | named hypothesis `KOQuantumTetrahedron` below; exact polynomial check to total occupation 4 in `ko_3d_r_closed_form.py` |
-| `arxiv-1302.6298v3#theorem:5` | γ = Φ (PBW transition = intertwiner) | named hypothesis `KOYGammaEqPhi`; A₂ case checked entrywise for all weights `n₁, n₂ ≤ 6` (532 entries) in `a2_pbw_transition_q0.py` |
+| `arxiv-1208.1586v4#equation:2.40` | tetrahedron equation of the quantum R (2.20) | statement `KOQuantumTetrahedron` below; proved over every commutative ring with a unit `q` in `QuantumRClosedForm` (`QuantumR.quantumTetrahedron`, matrix elements (2.20) by `QuantumR.col_apply`) |
+| `arxiv-1208.1586v4#theorem:2.3` | the quantum R is the unique solution of the intertwining relation (2.15), with matrix elements (2.19), (2.20) | proved in `QuantumRIntertwiner` (`QuantumR.theorem_2_3`) over every commutative ring in which no `qⁿ − 1`, `n ≥ 1`, is a zero divisor |
+| `arxiv-1302.6298v3#theorem:5` | γ = Φ (PBW transition = intertwiner) | statement `KOYGammaEqPhi` below; the A₂ case, with `Φ` given by (2.20), is proved in `QuantumRSymmetry` (`QuantumR.koy_gamma_eq_phi`); the other types are open here |
 
 ## References
 
@@ -182,7 +183,8 @@ def kksGen {S : Type*} [Add S] [Mul S] [Div S] (x : S × S × S) : S × S × S :
 
 /-- Over a field `kksGen` is the corpus electric map `Cited.kksR`. -/
 theorem kksGen_eq_kksR {K : Type*} [Field K] (x : K × K × K) :
-    kksGen x = MathlibExt.Electrical.Cited.kksR x := rfl
+    kksGen x = MathlibExt.Electrical.Cited.kksR x := by
+  simp only [kksGen, MathlibExt.Electrical.Cited.kksR, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- **Bridge: the tropical electric map is the combinatorial 3D R on non-negative data.**
 The cubic term `x₁x₂x₃` of the KKS denominator tropicalises to `i + j + k`, which never beats
@@ -195,11 +197,11 @@ theorem kks_trop_eq_combR (i j k : ℤ) (hi : 0 ≤ i) (hj : 0 ≤ j) (_hk : 0 �
   refine ⟨?_, ?_, ?_⟩ <;> apply Tropical.untrop_injective <;>
     simp [Tropical.untrop_add, Tropical.untrop_mul, Tropical.untrop_div] <;> omega
 
-/-! ## 4. Cited results not proved here (named hypotheses) -/
+/-! ## 4. The quantum statements (proved in `QuantumRClosedForm` and `QuantumRSymmetry`) -/
 
-/-- **KO eq. (2.40)**, the tetrahedron equation of the quantum 3D R (2.20), as a named hypothesis
-on an abstract family of operators `R` on `V^{⊗6}` presented by slot actions `Rslot p r s`.
-Exact polynomial check to total occupation 4: `ko_3d_r_closed_form.py` (C4).
+/-- **KO eq. (2.40)**, the tetrahedron equation of the quantum 3D R (2.20), stated for a family
+of operators `R` on `V^{⊗6}` presented by slot actions `Rslot p r s`. Proved for the operators with
+the matrix elements (2.20) in `QuantumR.quantumTetrahedron`.
 Ref: [kuniba-okado2012] eq. (2.40), Thm 2.3. Cited result: arxiv-1208.1586v4#equation:2.40 -/
 def KOQuantumTetrahedron {W : Type*} (Rslot : Fin 6 → Fin 6 → Fin 6 → W → W) : Prop :=
   ∀ w, Rslot 2 4 5 (Rslot 1 3 5 (Rslot 0 3 4 (Rslot 0 1 2 w)))
@@ -209,11 +211,10 @@ def KOQuantumTetrahedron {W : Type*} (Rslot : Fin 6 → Fin 6 → Fin 6 → W �
 hypothesis shape, proved). -/
 theorem combR_KOQuantumTetrahedron_shape : KOQuantumTetrahedron R6 := combR_tetrahedron
 
-/-- **KOY Thm 5 (γ = Φ)**, as a named hypothesis: the PBW transition matrix `γ` between two
+/-- **KOY Thm 5 (γ = Φ)**, the statement: the PBW transition matrix `γ` between two
 reduced words of `w₀` equals the matrix of the intertwiner `Φ`, entrywise, under a stated
-index identification `ι`. The `A₂` instance (with `ι` = reversal of the second datum, `q ↦ q⁻¹`
-and root vectors rescaled by `−q`) is checked for all weights `≤ 6` in
-`computations/probes/ko_3d_r/a2_pbw_transition_q0.py`.
+index identification `ι`. The `A₂` instance, with `Φ` given by (2.20), is proved in
+`QuantumR.koy_gamma_eq_phi`.
 Ref: [kuniba-okado-yamada2013] Thm 5. Cited result: arxiv-1302.6298v3#theorem:5 -/
 def KOYGammaEqPhi {I C : Type*} (γ Φ : I → I → C) (ι : I → I) : Prop :=
   ∀ A B, γ A B = Φ (ι A) B

@@ -17,7 +17,7 @@ import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements.SummableInvSu
 The algebraic part of this module lives in `QOU.Core.InvSquareSeriesLocatedCut` (same namespace, same
 declaration names). This file keeps what needs the real place.
 
-The real place enters through `hasSum_telescope_from` (kept with it, because their statements or proofs are analytic or use it: `convergesTo_of_rate`, `summable_of_abs_le_inv_sq`, `abs_partial_sub_tsum_le`, `convergesTo_tsum_of_abs_le_inv_sq`, `abs_cl2Term_le`, `Cl_2_convergesTo`, `LiTwo_convergesTo`, `catalanG_convergesTo`, `catalanDirichletSeries_convergesTo`, `catalanConstant_convergesTo`, `clausenPiThird_convergesTo`). Every declaration whose statement and proof are algebraic lives in Core.
+The real place enters through `hasSum_telescope_from` (kept with it, because their statements or proofs are analytic or use it: `summable_of_abs_le_inv_sq`, `abs_partial_sub_tsum_le`, `convergesTo_tsum_of_abs_le_inv_sq`, `abs_cl2Term_le`, `Cl_2_convergesTo`, `LiTwo_convergesTo`, `catalanG_convergesTo`, `catalanDirichletSeries_convergesTo`, `catalanConstant_convergesTo`, `clausenPiThird_convergesTo`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T3 hasSum_telescope_from
 
@@ -27,27 +27,6 @@ Archimedean step: T3 `hasSum_telescope_from`. The remaining 10 statement(s) of t
 namespace QOU.Transcendental.InvSquareSeriesLocatedCut
 
 open QOU.Core.LawvereCut QOU.Core.CutLimit
-
-section Rate
-
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-
-/-- **An explicit rate gives the located cut** (route (a) of the owner ruling
-2026-11-30). Over an Archimedean ordered field, a sequence within `C/(n+1)` of
-`L` at every stage converges to `L` as a located cut; the modulus is
-`N > C/ε`. -/
-theorem convergesTo_of_rate [Archimedean K] {a : ℕ → K} {L C : K}
-    (h : ∀ n : ℕ, |a n - L| ≤ C / ((n : K) + 1)) : ConvergesTo a L := by
-  refine convergesTo_of_tendstoEps fun ε hε => ?_
-  obtain ⟨N, hN⟩ := exists_nat_gt (C / ε)
-  refine ⟨N, fun n hn => lt_of_le_of_lt (h n) ?_⟩
-  have hn1 : (0 : K) < (n : K) + 1 := by positivity
-  have hNn : (N : K) ≤ n := by exact_mod_cast hn
-  rw [div_lt_iff₀ hn1]
-  rw [div_lt_iff₀ hε] at hN
-  nlinarith
-
-end Rate
 
 /-- The telescoping majorant sums to `2/(n+1)` from index `n` on. -/
 theorem hasSum_telescope_from (n : ℕ) :

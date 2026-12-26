@@ -40,7 +40,7 @@ from mpmath import mp, mpf, sqrt, fabs, matrix
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
@@ -94,28 +94,28 @@ def main():
     )
 
     wb.add_data("sigma1_diagonal", {
-        "a1": str(float(a1)),
-        "a1_prime": str(float(a1p)),
-        "b1_sq": str(float(a1 * a1p + 1)),
+        "a1": fmt(a1),
+        "a1_prime": fmt(a1p),
+        "b1_sq": fmt(a1 * a1p + 1),
         "conclusion": "sigma_1 is DIAGONAL on (2,1) — b_1 = 0 exactly",
     })
     wb.add_data("sigma2_mixing", {
-        "a2": str(float(a2)),
-        "a2_prime": str(float(a2p)),
-        "b2_sq": str(float((h ** 2 + 3) / (h ** 2 + 4))),
+        "a2": fmt(a2),
+        "a2_prime": fmt(a2p),
+        "b2_sq": fmt((h ** 2 + 3) / (h ** 2 + 4)),
         "conclusion": "sigma_2 has off-diagonal binding — b_2 = sqrt([3]_q/[2]_q^2)",
     })
     wb.add_data("typed_traces", {
-        "pion_u3_d3": str(float(tr_pion)),
-        "kaon_u3_s5": str(float(tr_kaon)),
-        "ratio": str(float(ratio)),
-        "CODATA_ratio": str(float(target)),
-        "miss_factor": str(float(target / ratio)),
+        "pion_u3_d3": fmt(tr_pion),
+        "kaon_u3_s5": fmt(tr_kaon),
+        "ratio": fmt(ratio),
+        "CODATA_ratio": fmt(target),
+        "miss_factor": fmt(target / ratio),
     })
 
     wb.add_assertion(
         "sigma1_diagonal_b1_zero",
-        computed=float(fabs(a1 * a1p + 1)),
+        computed=fabs(a1 * a1p + 1),
         expected=0,
         tolerance=1e-10,
         source="b_1^2 = a_1*a_1' + 1 = 0",

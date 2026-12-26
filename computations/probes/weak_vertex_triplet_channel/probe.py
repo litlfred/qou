@@ -1,6 +1,7 @@
 """Exact check of the triplet-channel premise on the scored word V^3 (see PREREGISTRATION.md)."""
 import itertools, json, pathlib
 import sympy as sp
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 q = sp.symbols('q', positive=True)
 qi = 1 / q
@@ -63,4 +64,4 @@ else:
     out['verdict'] = ('REALISED' if any(r['exact_target_hit'] and len(r['positions']) == 2 for r in res)
                       else 'NOT REALISED')
 print('verdict:', out['verdict'])
-pathlib.Path(__file__).with_name('weak-vertex-triplet-channel.witness.json').write_text(json.dumps(out, indent=1))
+pathlib.Path(__file__).with_name('weak-vertex-triplet-channel.witness.json').write_text(json.dumps(q0_stamped(out, "proton"), indent=1))

@@ -52,8 +52,8 @@ impl PrecisionScalar {
     /// requested precision (≥ this scalar's source precision).
     /// Adds 8 buffer bits for safe rounding.
     pub fn to_rug(&self, dps: u32) -> rug::Float {
-        // bits = ceil(dps · log₂(10)) + 8 buffer
-        let bits = (dps as f64 * std::f64::consts::LOG2_10 + 8.0).ceil() as u32;
+        // bits = ceil(dps · log₂(10)) + 8 buffer (3.32193 > log₂(10) ≈ 3.32192809...)
+        let bits = ((dps as u64 * 332_193 + 99_999) / 100_000 + 8) as u32;
         rug::Float::parse(&self.value)
             .map(|p| rug::Float::with_val(bits, p))
             .unwrap_or_else(|e| {
@@ -119,7 +119,8 @@ mod tests {
 
     #[test]
     fn from_f64_records_16_dps() {
-        let ps = PrecisionScalar::from_f64(1.10997859555418057);
+        let sample = "1.10997859555418057".parse().unwrap();
+        let ps = PrecisionScalar::from_f64(sample);
         assert_eq!(ps.dps, 16);
         assert!(ps.value.starts_with("1.1099785955541805"));
     }
@@ -131,8 +132,11 @@ mod tests {
             dps: 50,
         };
         let f = ps.to_f64_lossy();
+        let expected = rug::Float::with_val(180, rug::Float::parse(&ps.value).unwrap());
+        let diff = rug::Float::with_val(180, rug::Float::with_val(180, f) - &expected).abs();
+        let tol = rug::Float::with_val(180, rug::Float::parse("1e-15").unwrap());
         // f64 can carry ~16 sig figs, dps=50 gets truncated
-        assert!((f - 1.10997859555418057f64).abs() < 1e-15);
+        assert!(diff < tol);
     }
 
     #[test]

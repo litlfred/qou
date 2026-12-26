@@ -15,15 +15,8 @@ export default definition({
   lean: { ref: "qou:HeckeNormalForm",
     validation: "not_checked",
   },
-  uses: ["rem:hecke-algebra-from-braiding"],
-  cites: [
-    "bokut2001",
-    "kimlee2018",
-    "bergman1978",
-    "hermann1926",
-    "shirshov1962",
-    "dipper-james1986",
-  ],
+  uses: ["rem:hecke-algebra-from-braiding", "prop:hecke-standard-basis"],
+  cites: ["bokut2001"],
   tags: [
     "hecke-algebra",
     "normal-form",

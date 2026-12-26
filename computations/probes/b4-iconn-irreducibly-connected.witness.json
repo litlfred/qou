@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-05T23:37:58.866844+00:00",
-  "commitSha": "9bd15a0616e7c693566fdeb20dc5d1350bd6f63b",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T02:51:41.113648+00:00",
+  "commitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "assertions": [
     {
       "name": "he4_target_above_all_pairwise_models",
@@ -27,20 +27,29 @@
   "durationMs": 0,
   "computation": "b4-iconn-irreducibly-connected",
   "scriptFile": "b4_iconn_irreducibly_connected_probe.py",
-  "scriptHash": "64aa0fc74e55",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "507f544327fe",
+  "scriptCommitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/b4_iconn_irreducibly_connected_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/b4_iconn_irreducibly_connected_probe.py"
   },
   "description": "I-conn for the [1^4] magnitude leg: the ⁴He binding (12.72×D) exceeds the pairwise-product ceiling (6.079×D) ⇒ irreducibly connected, A=4-local. Anchored on the proved extensivity theorem (not the mis-named comment). audit-only, no fit.",
   "tier": "structural (committed ceiling witness + proved extensivity theorem)",
@@ -49,33 +58,33 @@
     "per_atom": {
       "D": {
         "A": 2,
-        "ame_over_D": 1.0,
-        "best_pairwise_over_D": 1.0,
-        "super_pairwise": 1.0
+        "ame_over_D": "1.00000000000000000000000000000",
+        "best_pairwise_over_D": "1.00000000000000000000000000000",
+        "super_pairwise": "1"
       },
       "T": {
         "A": 3,
-        "ame_over_D": 3.8128,
-        "best_pairwise_over_D": 3.3312,
-        "super_pairwise": 1.1446
+        "ame_over_D": "3.81278660082131968021450654065",
+        "best_pairwise_over_D": "3.34047476578632753769831010338",
+        "super_pairwise": "1.14139063101822677465250178870"
       },
       "3He": {
         "A": 3,
-        "ame_over_D": 3.4695,
-        "best_pairwise_over_D": 2.7474,
-        "super_pairwise": 1.2628
+        "ame_over_D": "3.46945904329572210528057110640",
+        "best_pairwise_over_D": "2.72382351533414203040745085850",
+        "super_pairwise": "1.27374590305279380885708321093"
       },
       "4He": {
         "A": 4,
-        "ame_over_D": 12.7196,
-        "best_pairwise_over_D": 6.0786,
-        "super_pairwise": 2.0925
+        "ame_over_D": "12.7196315398480836398575146921",
+        "best_pairwise_over_D": "6.06429828112046956810576096188",
+        "super_pairwise": "2.09746139622570510748524601350"
       },
       "6Li": {
         "A": 6,
-        "ame_over_D": 14.3824,
-        "best_pairwise_over_D": 15.2358,
-        "super_pairwise": 0.944
+        "ame_over_D": "14.3821241193002015404171833592",
+        "best_pairwise_over_D": "15.1928948433614087043172828856",
+        "super_pairwise": "0.946634875550693591842881081994"
       }
     },
     "lean_anchor": "QOU.Mass.BindingTauAnchorClosure.binding_extensive_at_substrate (λ₊>1, proved)",

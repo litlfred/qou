@@ -58,39 +58,39 @@ def main():
     ap.add_argument("--A", type=int, default=3)
     ap.add_argument("--dps", type=int, default=65)
     args = ap.parse_args()
-    mp.mp.dps = args.dps          # AFTER the imports — see the module docstring
-    K._WANT_DPS = args.dps
+    with mp.workdps(args.dps):
+        K._WANT_DPS = args.dps
 
-    q = base.Q0
-    n = 3 * args.A
-    Z, N = args.A // 2, args.A - args.A // 2
-    gens = [int(t[2]) for t in atom_braid_word_3A(Z, N)]
-    ngen = max(gens) + 1
+        q = base.Q0
+        n = 3 * args.A
+        Z, N = args.A // 2, args.A - args.A // 2
+        gens = [int(t[2]) for t in atom_braid_word_3A(Z, N)]
+        ngen = max(gens) + 1
 
-    print(f"[hookkappa] n={n}: the whole hook κ column — dims C({n-1},b) are all small, so this")
-    print(f"[hookkappa] costs under two minutes where a κ census costs ~1h45m.  (mp.dps={args.dps})\n")
-    print("   b   hook                       dim      κ          |tr|/dim    Σ|eig|/dim")
-    ks, trs, sas = [], [], []
-    for b in range(1, n - 1):
-        lam = tuple([n - b] + [1] * b)
-        M, dim = K.build_X_dense(lam, gens, q, ngen)
-        E, _ = mp.eig(M)
-        tr = mp.re(sum(M[i, i] for i in range(dim)))
-        sa = sum(abs(x) for x in E)
-        k = abs(tr) / sa if sa > 0 else mp.mpf(0)
-        ks.append(k); trs.append(abs(tr) / dim); sas.append(sa / dim)
-        print(f"  {b:>2}   {str(lam):<26} {dim:>4}  {mp.nstr(k,7):>10}  {mp.nstr(abs(tr)/dim,7):>10}"
-              f"  {mp.nstr(sa/dim,7):>11}")
+        print(f"[hookkappa] n={n}: the whole hook κ column — dims C({n-1},b) are all small, so this")
+        print(f"[hookkappa] costs under two minutes where a κ census costs ~1h45m.  (dps={args.dps})\n")
+        print("   b   hook                       dim      κ          |tr|/dim    Σ|eig|/dim")
+        ks, trs, sas = [], [], []
+        for b in range(1, n - 1):
+            lam = tuple([n - b] + [1] * b)
+            M, dim = K.build_X_dense(lam, gens, q, ngen)
+            E, _ = mp.eig(M)
+            tr = mp.re(sum(M[i, i] for i in range(dim)))
+            sa = sum(abs(x) for x in E)
+            k = abs(tr) / sa if sa > 0 else mp.mpf(0)
+            ks.append(k); trs.append(abs(tr) / dim); sas.append(sa / dim)
+            print(f"  {b:>2}   {str(lam):<26} {dim:>4}  {mp.nstr(k,7):>10}  {mp.nstr(abs(tr)/dim,7):>10}"
+                  f"  {mp.nstr(sa/dim,7):>11}")
 
-    inc = all(ks[i + 1] > ks[i] for i in range(len(ks) - 1))
-    dec = all(ks[i + 1] < ks[i] for i in range(len(ks) - 1))
-    lo = min(range(len(ks)), key=lambda i: ks[i])
-    print(f"\n  hook κ monotone?  increasing {inc}, decreasing {dec}  →  "
-          f"{'U-SHAPED, minimum at b=' + str(lo + 1) if not (inc or dec) else 'monotone'}")
-    print(f"  across b=1..{len(ks)}:  Σ|eig|/dim falls {mp.nstr(sas[0]/sas[-1],5)}× ,  "
-          f"|tr|/dim falls {mp.nstr(trs[0]/trs[-1],5)}×")
-    print("  κ is their RATIO, so it dips and then rebounds once the magnitude falls faster than")
-    print("  the trace — the mechanism, from the same table rather than inferred.")
+        inc = all(ks[i + 1] > ks[i] for i in range(len(ks) - 1))
+        dec = all(ks[i + 1] < ks[i] for i in range(len(ks) - 1))
+        lo = min(range(len(ks)), key=lambda i: ks[i])
+        print(f"\n  hook κ monotone?  increasing {inc}, decreasing {dec}  →  "
+              f"{'U-SHAPED, minimum at b=' + str(lo + 1) if not (inc or dec) else 'monotone'}")
+        print(f"  across b=1..{len(ks)}:  Σ|eig|/dim falls {mp.nstr(sas[0]/sas[-1],5)}× ,  "
+              f"|tr|/dim falls {mp.nstr(trs[0]/trs[-1],5)}×")
+        print("  κ is their RATIO, so it dips and then rebounds once the magnitude falls faster than")
+        print("  the trace — the mechanism, from the same table rather than inferred.")
 
 
 if __name__ == "__main__":

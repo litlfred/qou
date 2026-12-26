@@ -32,7 +32,7 @@ theorem stepAngle_add_gt (hq : 1 < q) (k : ℕ) :
   rw [← Real.sqrt_mul r1.le]
   rw [show (1 : ℝ) = Real.sqrt 1 from Real.sqrt_one.symm]
   apply Real.sqrt_lt_sqrt zero_le_one
-  have g := flat_strip_gap q hq0 (k + 1)
+  have g := flat_strip_gap q hq0.isUnit (k + 1)
   have p1 := qIntBal_pos hq k
   have p2 := qIntBal_pos hq (k + 1)
   have p3 := qIntBal_pos hq (k + 2)

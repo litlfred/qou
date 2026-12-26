@@ -21,8 +21,6 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 80
-
 # ---------------------------------------------------------------- candidates
 NUC9 = [0, 1, 0, 1, 0, 1, 0, 0, 1]
 CANDIDATES = {
@@ -256,6 +254,11 @@ def word_trace_delta(word, s, u):
 
 # ---------------------------------------------------------------- main
 def main():
+    with mp.workdps(max(80, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     s, u = delta245()
     checks = {}
     checks["det_u_is_1"] = bool(abs(mp.det(u) - 1) < mp.mpf(10) ** -70)

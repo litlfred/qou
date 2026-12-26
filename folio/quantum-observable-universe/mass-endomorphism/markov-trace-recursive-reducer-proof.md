@@ -1,10 +1,59 @@
-Two facts carry the argument. First, every element of $H_{n+1}$ is a combination of elements $x$ and $x\,\sigma_n\,y$ with $x, y \in H_n$, so the top generator never needs to occur more than once. Second, a Markov trace is determined by its values on such elements. Everything below is the recursion these two facts suggest; nothing in it evaluates $z$.
+Three facts carry the argument. First, every element of $H_{n+1}$ is a combination of elements $x$ and $x\,\sigma_n\,y$ with $x, y \in H_n$, so the top generator never needs to occur more than once. Second, a Markov trace is determined by its values on such elements. Third, such a trace exists for every $z$, because it can be written down: it is the coefficient of $1$ after multiplication by one central element. The recursion is what the first two facts suggest, and nothing in it evaluates $z$.
 
 *The reduction to one top letter.* Let $\beta$ be a positive word in $\sigma_1, \dots, \sigma_n$ using $\sigma_n$ at least twice, and look at two consecutive occurrences $\sigma_n x \sigma_n$, so $x$ avoids $\sigma_n$. If $x$ avoids $\sigma_{n-1}$ as well, far commutation brings the two letters together and $\sigma_n^2 = h\sigma_n + 1$ replaces the pair by words with fewer $\sigma_n$. If $x = y\,\sigma_{n-1}\,y'$ with $y, y'$ free of $\sigma_{n-1}$, then $y, y'$ commute with $\sigma_n$ and the braid relation gives $\sigma_n x \sigma_n = y\,\sigma_{n-1}\sigma_n\sigma_{n-1}\,y'$, one $\sigma_n$ fewer. If $x$ uses $\sigma_{n-1}$ more than once, reduce $x$ first inside $H_n$ by the same argument one level down. Each move lowers the number of top letters or the level, so the process stops, and inverse letters are handled by $\sigma_i^{-1} = \sigma_i - h$ beforehand.
 
-*Uniqueness.* Let $\tau$ satisfy the axioms. On $x \in H_n$, stability says $\tau(x)$ is the value already computed one level down. On $x\,\sigma_n\,y$, cyclicity and the Markov axiom give $\tau(x \sigma_n y) = \tau(y x\, \sigma_n) = z\, \tau(yx)$, with $yx \in H_n$. By induction on $n$, starting from $\tau(1) = 1$, two traces with the same $z$ and $h$ agree on every positive word, and so on all of $H_n$.
+*Uniqueness.* Let $\theta$ satisfy the axioms. On $x \in H_n$, stability says $\theta(x)$ is the value already computed one level down. On $x\,\sigma_n\,y$, cyclicity and the Markov axiom give $\theta(x \sigma_n y) = \theta(y x\, \sigma_n) = z\, \theta(yx)$, with $yx \in H_n$. By induction on $n$, starting from $\theta(1) = 1$, two traces with the same $z$ and $h$ agree on every positive word, and so on all of $H_n$.
 
-*The reducer computes the trace.* The recursion in the statement is exactly this: expand in the Hecke basis, truncate when the top generator is absent, otherwise rotate the rightmost top letter to the end, strip it with a factor $z$, and re-expand. Each call either lowers the ambient level $n$ or strictly lowers the Coxeter length, and the lexicographic order on $(n, \ell)$ has no infinite descending chain, so the recursion terminates. Every step is one of the axioms, so its output equals $\tau(\beta)$ for any trace $\tau$ satisfying them. Such a trace exists for every $z$ and $h$: this is Ocneanu's theorem \cite{jones1987}, of which the [Jones–Markov trace](#thm:jones-markov-trace) is the specialisation $z = q^3/(q^2+1)$. Existence plus uniqueness identify the reducer's output with $\mathrm{tr}_M$.
+*The reducer computes the trace.* The recursion in the statement is exactly this. Take $w \in S_n$ outside $S_{n-1}$. Sort its one-line notation by adjacent swaps: first the entries in places $1, \dots, n-1$, by some $u^{-1} \in S_{n-1}$, then move the last entry down to its place, by $s_{n-1}, \dots, s_k$. So $w = s_k s_{k+1} \cdots s_{n-1}\,u$, and $\ell(w) = (n - k) + \ell(u)$, because the inversions of $w$ are those among the first $n-1$ places and those with the last place. Hence $T_w = \sigma_k \cdots \sigma_{n-1}\,T_u$, and the top letter $\sigma_{n-1}$ occurs once. This choice of reduced word matters: $\sigma_2\sigma_1\sigma_2$ is also reduced, and taking one $\sigma_2$ out of it leaves an element outside $H_2$, to which the Markov axiom does not apply. Cyclicity and the axiom give
+
+$$
+  \theta(T_w) \;=\; \theta(T_u\,\sigma_k \cdots \sigma_{n-2}\,\sigma_{n-1}) \;=\; z\,\theta(T_u\,\sigma_k \cdots \sigma_{n-2}) ,
+$$
+
+and the last argument lies in $H_{n-1}$, where it is expanded in the basis again. If $w \in S_{n-1}$, stability lowers the level without a factor. Every call lowers the ambient level $n$, so the recursion terminates. Every step is one of the axioms, so its output equals $\theta(\beta)$ for any trace $\theta$ satisfying them. Such a trace exists for every $z$ and $h$, as shown next. Existence plus uniqueness identify the reducer's output with $\mathrm{tr}_M$. The [Jones–Markov trace](#thm:jones-markov-trace) is the specialisation $z = q^3/(q^2+1)$.
+
+*Existence.* The theorem is Ocneanu's \cite{jones1987}; here is a proof by an explicit formula. Let $R$ be a commutative ring and $h, z \in R$. Write $H_m$ for the algebra generated by $\sigma_1, \dots, \sigma_{m-1}$, with $R$-basis $T_w$, $w \in S_m$, and let $\tau(x)$ be the coefficient of $T_1$ in $x$. Put
+
+$$
+  \tilde L_1 = 0, \qquad \tilde L_{k+1} = \sigma_k + \sigma_k \tilde L_k \sigma_k \in H_{k+1}, \qquad
+  P_m = (1 + z \tilde L_1)(1 + z \tilde L_2) \cdots (1 + z \tilde L_m) .
+$$
+
+The trace is $\mathrm{tr}_z(x) = \tau(x P_m)$ for $x \in H_m$. The function $\tau$ is itself a Markov trace, with parameter $0$, and the factors $1 + z\tilde L_k$ change the parameter to $z$ one strand at a time.
+
+First, $\tau$ is a trace function, because $\tau(T_u T_v)$ is $1$ when $v = u^{-1}$ and $0$ otherwise. This goes by induction on the length of $u$. Let $u = u's$ with $s$ a simple transposition and $u'$ shorter. If $sv$ is longer than $v$, then $T_u T_v = T_{u'} T_{sv}$, and $sv = u'^{-1}$ means $v = u^{-1}$. If $sv$ is shorter than $v$, then $T_s T_v = T_{sv} + h T_v$. The first term gives the claim as before. The second gives $0$, since $v = u'^{-1}$ would make $sv = u^{-1}$ longer than $v$.
+
+Next fix $m$ and write $H = H_m$, $H' = H_{m+1}$, $\sigma = \sigma_m$ and $L = \tilde L_{m+1} = \sigma + \sigma \tilde L_m \sigma$. Let $E \colon H' \to H$ keep the terms $T_w$ with $w \in S_m$ and drop the others. For $w \notin S_m$ and a simple transposition $s \in S_m$ the products $T_s T_w$ and $T_w T_s$ involve only $T_{sw}$, $T_{ws}$ and $T_w$, which are dropped too. So $E$ is a map of $H$-bimodules, $E(a) = a$ and $E(a \sigma b) = 0$ for $a, b \in H$, and $\tau = \tau \circ E$. Three facts are needed.
+
+*(a) $L$ commutes with $H$.* By induction it is enough to look at a generator $\sigma_i$ with $i < m$. For $i < m - 1$ it commutes with $\sigma$, and with $\tilde L_m$ by induction. For $s = \sigma_{m-1}$ write $\tilde L_m = s + s \ell s$ with $\ell = \tilde L_{m-1}$, which commutes with $\sigma$. Then $L = \sigma + \sigma s \sigma + \sigma s \ell s \sigma$. By the braid relation
+
+$$
+  (\sigma s \ell s \sigma)\, s \;=\; \sigma s \ell\, \sigma s \sigma \;=\; \sigma s \sigma\, \ell s \sigma \;=\; s\, (\sigma s \ell s \sigma) .
+$$
+
+Moreover $(\sigma + \sigma s \sigma) s = \sigma s + \sigma \sigma s \sigma = \sigma s + h\, \sigma s \sigma + s \sigma$, and $s (\sigma + \sigma s \sigma) = s \sigma + \sigma s \sigma \sigma = s \sigma + h\, \sigma s \sigma + \sigma s$, which is the same.
+
+*(b) $E(L) = 0$.* First, $E(\sigma u \sigma) = E'(u)$ for $u \in H$, where $E' \colon H_m \to H_{m-1}$ is the same map one step down. If $u \in H_{m-1}$, then $\sigma u \sigma = u \sigma^2 = u + h\, u \sigma$, and $E$ of this is $u$. If $u = a s b$ with $a, b \in H_{m-1}$, then $\sigma u \sigma = a\, \sigma s \sigma\, b = a s\, \sigma\, s b$, and $E$ of this is $0$. So $E(L) = E(\sigma) + E(\sigma \tilde L_m \sigma) = E'(\tilde L_m)$, which is $0$ by induction. The induction starts at $\tilde L_1 = 0$.
+
+*(c) $E(\sigma L) = 1$.* Indeed $\sigma L = \sigma^2 + \sigma^2 \tilde L_m \sigma = 1 + h \sigma + h\, \sigma \tilde L_m \sigma + \tilde L_m \sigma$, and $E$ kills the last three terms, the third by (b).
+
+*The Markov property.* By (b), $\tau(a P_{m+1}) = \tau\bigl(a P_m\, E(1 + zL)\bigr) = \tau(a P_m)$ for $a \in H$. So $\mathrm{tr}_z$ on $H'$ restricts to $\mathrm{tr}_z$ on $H$, and $\mathrm{tr}_z(1) = 1$. By (c), $E(\sigma(1 + zL)) = E(\sigma) + z E(\sigma L) = z$, so
+
+$$
+  \mathrm{tr}_z(a \sigma) = \tau(a \sigma P_{m+1}) = \tau(a \sigma (1 + zL) P_m) = z\, \tau(a P_m) = z\, \mathrm{tr}_z(a) ,
+$$
+
+where $P_m$ moves past $1 + zL$ by (a).
+
+*Cyclicity.* It is enough that $P_m$ is central in $H_m$, for then $\mathrm{tr}_z(xy) = \tau(x y P_m) = \tau(y P_m x) = \mathrm{tr}_z(yx)$. By (a) the factors commute with each other, and $\sigma_i$ commutes with $\tilde L_k$ for $k \geq i + 2$. For $k \leq i - 1$ it does too, because $\tilde L_k$ uses only $\sigma_1, \dots, \sigma_{k-1}$. There remain the two factors with $k = i$ and $k = i + 1$. Write $\sigma = \sigma_i$, $\ell = \tilde L_i$ and $L = \sigma + \sigma \ell \sigma$. Their product is $1 + z(\ell + L) + z^2 \ell L$, and $\sigma$ commutes with both coefficients:
+
+$$
+  \sigma(\ell + L) \;=\; \sigma \ell + \sigma^2 + h\,\sigma \ell \sigma + \ell \sigma \;=\; (\ell + L)\sigma ,
+  \qquad
+  \sigma\,(\ell L) = \sigma \ell \sigma + \sigma \ell \sigma \ell \sigma = (L \ell)\,\sigma ,
+$$
+
+using $\sigma^2 = h\sigma + 1$ on the left, and $\ell L = \ell\sigma + \ell\sigma\ell\sigma$, $L\ell = \sigma\ell + \sigma\ell\sigma\ell$ and $\ell L = L \ell$ on the right.
 
 *The shared-strand product law.* Fix $\alpha$ in $\sigma_1, \dots, \sigma_{k+1}$ and set $F(\beta) = \mathrm{tr}_M(\alpha\beta^{\uparrow}) - \mathrm{tr}_M(\alpha)\,\mathrm{tr}_M(\beta)$ for $\beta \in H_{m+1}$. Both terms are linear in $\beta$ and respect the Hecke relations, so by the reduction it suffices to check $F = 0$ on $x$ and on $x\,\sigma_m\,y$ with $x, y \in H_m$, by induction on $m$. For $\beta = x$, stability lowers $m$ on both sides. For $\beta = x\sigma_m y$, cyclicity moves $y^{\uparrow}$ to the front; the letter $\sigma_m^{\uparrow} = \sigma_{k+m+1}$ is then the top generator of $y^{\uparrow}\alpha x^{\uparrow}\sigma_{k+m+1}$, so the Markov axiom strips it, and cyclicity restores the order:
 
@@ -14,4 +63,4 @@ $$
 
 using the induction hypothesis in the middle and the same stripping on $\beta$ alone at the end. So $F = 0$. Topologically, the two closures share the strand $k+2$, and the law says the trace is multiplicative under connected sum.
 
-*The split form.* Taking $\alpha$ empty in the shared-strand law gives shift invariance $\mathrm{tr}_M(\beta^{\uparrow}) = \mathrm{tr}_M(\beta)$, since $\mathrm{tr}_M(1) = 1$. For $\alpha \in H_k$ on strands $1, \dots, k$ and $\beta$ on strands $k+2, \dots, n$, let $\beta'$ be $\beta$ with every index lowered by $k$, so that $\beta'$ uses $\sigma_2, \sigma_3, \dots$ and $\beta = \beta'^{\uparrow}$ for the shift by $k$. The shared-strand law with $k-1$ in place of $k$ applies, because $\alpha$ uses only $\sigma_1, \dots, \sigma_{k-1}$, and gives $\mathrm{tr}_M(\alpha \otimes \beta) = \mathrm{tr}_M(\alpha)\,\mathrm{tr}_M(\beta') = \mathrm{tr}_M(\alpha)\,\mathrm{tr}_M(\beta)$ by shift invariance. $\square$
+*The split form.* Taking $\alpha$ empty in the shared-strand law gives shift invariance $\mathrm{tr}_M(\beta^{\uparrow}) = \mathrm{tr}_M(\beta)$, since $\mathrm{tr}_M(1) = 1$. For $\alpha \in H_k$ on strands $1, \dots, k$ and $\beta$ on strands $k+1, \dots, n$, let $\beta'$ be $\beta$ with every index lowered by $k$, so that $\beta = \beta'^{\uparrow}$ for the shift by $k$. For $k = 1$ or $\alpha = 1$ the word $\alpha$ is empty and the claim is shift invariance. Otherwise the shared-strand law with $k - 1$ in place of $k$ applies, because $\alpha$ uses only $\sigma_1, \dots, \sigma_{k-1}$, and gives $\mathrm{tr}_M(\alpha \otimes \beta) = \mathrm{tr}_M(\alpha)\,\mathrm{tr}_M(\beta')$. Here $\mathrm{tr}_M(\beta')$ is the trace of $\beta$ as an element of $H_{n-k}$. $\square$

@@ -61,7 +61,6 @@ try:  # proton pin at 50 digits (owner directive 2026-08-07: proton is the defau
 except Exception:  # pragma: no cover — bare container without the package path
     Q_50_DIGIT_STR = None
 
-mp.mp.dps = 50
 
 
 def route_axioms():
@@ -103,6 +102,11 @@ def route_rep(n: int, q):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     checks: list[tuple[str, bool]] = []
     q = sp.symbols("q", positive=True)
     h_q = q - 1 / q

@@ -122,25 +122,23 @@ def delta_tau_quotient_poly(qv: mpf) -> mpf:
 def dalitz_integral_equal_mass(mu: mpf) -> mpf:
     """Exact relativistic 1D Dalitz phase-space integral I_Dalitz(mu) for M -> 3 m (mu = m / M):
       I_Dalitz(mu) = int_{4 mu^2}^{(1 - mu)^2} sqrt(1 - 4 mu^2 / u) * sqrt((1 + mu^2 - u)^2 - 4 mu^2) du.
-    Uses the analytic substitution u(theta) = u_mid - u_half * cos(theta) on [0, pi] to remove
-    both endpoint square-root singularities so Gauss-Legendre quadrature reaches 80-dps accuracy.
+    Evaluated by its exact complete elliptic integral closed form (Byrd-Friedman reduction on
+    quartic roots a=(1+mu)^2, b=(1-mu)^2, c=4 mu^2, d=0; the Pi term cancels identically):
+      m = ((1 + mu)^3 (1 - 3 mu)) / ((1 - mu)^3 (1 + 3 mu)),
+      I_Dalitz(mu) = (1/2) (1 - mu) sqrt((1 - mu)(1 + 3 mu)) (1 + 3 mu^2) E(m)
+                     - 4 mu^2 sqrt((1 - mu)(1 + 3 mu)) K(m).
     """
     if mu <= mpf(0):
-        return mp.quad(lambda u: mpf(1) - u, [mpf(0), mpf(1)])
+        return mpf(1) / mpf(2)
     if mu >= mpf(1) / mpf(3):
         return mpf(0)
-    u_min = mpf(4) * (mu ** 2)
-    u_max = (mpf(1) - mu) ** 2
-    u_mid = (u_max + u_min) / mpf(2)
-    u_half = (u_max - u_min) / mpf(2)
-    top_root = (mpf(1) + mu) ** 2
-
-    def smooth_integrand(theta: mpf) -> mpf:
-        s = mp.sin(theta)
-        u_val = u_mid - u_half * mp.cos(theta)
-        return (s ** 2) * mp.sqrt((top_root - u_val) / u_val)
-
-    return (u_half ** 2) * mp.quad(smooth_integrand, [mpf(0), mp.pi])
+    one = mpf(1)
+    m_ell = (((one + mu) ** 3) * (one - mpf(3) * mu)) / (((one - mu) ** 3) * (one + mpf(3) * mu))
+    s = mp.sqrt((one - mu) * (one + mpf(3) * mu))
+    return (
+        (one / mpf(2)) * (one - mu) * s * (one + mpf(3) * (mu ** 2)) * mp.ellipe(m_ell)
+        - mpf(4) * (mu ** 2) * s * mp.ellipk(m_ell)
+    )
 
 
 def newton_positive_root(func, x_init: mpf) -> mpf:

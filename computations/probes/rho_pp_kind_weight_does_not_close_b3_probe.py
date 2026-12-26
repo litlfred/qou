@@ -97,10 +97,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/qou-substrat
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from mpmath import log, mp, mpf, nstr  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(max(60, mp.dps))
 
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
-
-mp.dps = 60
 
 # --- inputs, both from the corpus -------------------------------------------------
 BOND = {
@@ -175,7 +176,12 @@ def main() -> int:
         scan[name] = (m_pp, m_pn, d / r * 100)
         print(f"    {name}: best (m_pp,m_pn)=({m_pp},{m_pn})  b3/b2={nstr(val,10)}  "
               f"closest miss {nstr(d/r*100,6)} %")
-    print("    uniform (rho=1) reference miss: 55.98 %")
+    uniform_miss = min(
+        abs(m_pp + 2 * m_pn - 3 - r)
+        for m_pp in range(1, 7)
+        for m_pn in range(1, 7)
+    ) / r * 100
+    print(f"    uniform (rho=1) reference miss: {nstr(uniform_miss, 4)} %")
 
     a = [
         ("the derived kind weight does NOT reach the target under ANY identification tried",
@@ -187,9 +193,9 @@ def main() -> int:
         ("no carrier m in 1..6 closes it under either identification",
          scan["A"][2] > 5 and scan["B"][2] > 5),
         ("under the MULTIPLICATIVE reading the kind weight is WORSE than uniform",
-         scan["A"][2] > 55.98),
+         scan["A"][2] > uniform_miss),
         ("under the PRINCIPLED reading it IMPROVES on uniform but does not close",
-         5 < scan["B"][2] < 55.98),
+         5 < scan["B"][2] < uniform_miss),
         ("bond_pp > bond_pn: the SIGN of the kind-dependence is right, the magnitude is not",
          pp > pn),
     ]

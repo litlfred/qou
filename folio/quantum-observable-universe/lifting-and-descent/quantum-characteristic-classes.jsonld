@@ -14,7 +14,6 @@
   "kind": "definition",
   "title": "Quantum Characteristic Classes",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-recursive-brane-tower",
     "papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition"
   ],
   "examples": [
@@ -26,8 +25,7 @@
   "tags": [
     "yekutieli",
     "obstruction",
-    "cohomology",
-    "brane-tower"
+    "cohomology"
   ],
   "defines": [
     "quantum-characteristic-classes"

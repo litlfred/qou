@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-arnold-sphere-asymptotic-linking",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:arnold-sphere-asymptotic-linking",
+  "kind": "proof",
+  "title": "Proof: asymptotic linking on $S^3$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-arnold-sphere-asymptotic-linking",
+    "papers/quantum-observable-universe/blocks/thm-helicity-asymptotic-linking"
+  ],
+  "leanVerified": true,
+  "text": "arnold-sphere-asymptotic-linking-proof.md",
+  "provenance": "authored"
+}

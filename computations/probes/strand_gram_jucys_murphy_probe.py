@@ -110,7 +110,6 @@ def centred_spectrum(vecs):
 
 def main() -> int:
     t0 = time.time()
-    mp.mp.dps = DPS
     q = Q_MP
     dev3, dev4 = jm_check(3, q), jm_check(4, q)
     print(f"JM eigenvalue check vs Hoefsmit: n=3 {mp.nstr(dev3, 3)}, n=4 {mp.nstr(dev4, 3)}")

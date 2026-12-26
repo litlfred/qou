@@ -17,7 +17,7 @@ orderings failed, and why the target sat in the gap BETWEEN ordering-dependent
 families.
 
 The corpus already said so and I did not connect it:
-mass-theory/markov-pair-z2.md:137 -- the pair weight holds "regardless of its
+mass-archimedean-realisation/markov-pair-z2.md:137 -- the pair weight holds "regardless of its
 position in the braid, matching the empirically-verified all-pairs set".
 
 RETRACTION. My earlier claim, in this arc and in PRs #5743/#5753 (both merged),

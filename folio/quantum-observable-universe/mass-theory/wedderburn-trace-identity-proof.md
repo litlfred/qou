@@ -6,7 +6,7 @@ $$
 $$
 Put $y_\lambda = \tau(E^\lambda_{11})$. An element $x$ is the sum of its matrix entries times the matrix units, so only the diagonal entries survive and $\tau(x) = \sum_\lambda y_\lambda \chi^\lambda(x)$. At $x = \mathbf{1}$ the character $\chi^\lambda(\mathbf{1})$ is $d_\lambda$, hence $\sum_\lambda d_\lambda y_\lambda = \tau(\mathbf{1}) = 1$. Nothing was divided, so $R$ can be any commutative ring.
 
-**(2) The weights of the Markov trace.** When $q$ is not a root of unity, the seminormal representations give the splitting, with one block for each $\lambda \vdash n$ and a basis indexed by the standard tableaux of shape $\lambda$. So $d_\lambda = f^\lambda$. The weights $s_\lambda(q, q^{-1})/[2]_q^{\,n}$ are part of the theorem on the [Jones–Markov trace](#thm:jones-markov-trace).
+**(2) The weights of the Markov trace.** When the sums $1 + q^2 + \cdots + q^{2(k-1)}$ with $2 \le k \le n$ are units, the seminormal representations give the splitting, with one block for each $\lambda \vdash n$ and a basis indexed by the standard tableaux of shape $\lambda$ ([the semisimplicity criterion](#prop:hecke-semisimple-criterion) (ii)). So $d_\lambda = f^\lambda$. That the weights are $s_\lambda(q, q^{-1})/[2]_q^{\,n}$ is part of the theorem on the [Jones–Markov trace](#thm:jones-markov-trace), over the same rings. It is proved there first over a field with $q$ not a root of unity, by comparing two traces with the Markov property, and then carried to $R$ along ring maps.
 
 **(3) The sum, without a condition on roots of unity.** Let $x, y$ be elements of any commutative ring. The claim is
 $$

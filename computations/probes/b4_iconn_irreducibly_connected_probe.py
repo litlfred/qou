@@ -46,6 +46,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+from decimal import Decimal, localcontext
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
@@ -60,22 +61,31 @@ COMP = str(_COMP)
 CEILING = os.path.join(COMP, "probes", "interface-operator-pairwise-ceiling.witness.json")
 
 
+def _fmt_dec(v: Decimal) -> str:
+    with localcontext() as ctx:
+        ctx.prec = 30
+        return str(+v)
+
+
 def load_rows() -> list:
     with open(CEILING, encoding="utf-8") as f:
         w = json.load(f)
     wit = w.get("witness", w)
     m = wit.get("result", wit.get("data", wit)).get("measurement", wit.get("measurement", {}))
     out = []
-    for r in m.get("rows", []):
-        pr = r.get("pairwise_ratios_over_D", {})
-        best = max(float(v) for v in pr.values()) if pr else float("nan")
-        ame = float(r.get("ame_ratio_over_D", "nan"))
-        out.append({
-            "atom": r["atom"], "A": int(r["A"]),
-            "ame_over_D": ame, "best_pairwise_over_D": best,
-            "pairwise_models": {k: float(v) for k, v in pr.items()},
-            "super_pairwise": (ame / best) if best and best == best else float("nan"),
-        })
+    with localcontext() as ctx:
+        ctx.prec = 60
+        for r in m.get("rows", []):
+            pr = r.get("pairwise_ratios_over_D", {})
+            pr_dec = {k: Decimal(str(v)) for k, v in pr.items()}
+            best = max(pr_dec.values()) if pr_dec else None
+            ame = Decimal(str(r["ame_ratio_over_D"]))
+            out.append({
+                "atom": r["atom"], "A": int(r["A"]),
+                "ame_over_D": ame, "best_pairwise_over_D": best,
+                "pairwise_models": pr_dec,
+                "super_pairwise": (ame / best) if best else None,
+            })
     return out
 
 
@@ -87,16 +97,16 @@ def main() -> int:
 
     # I-conn: ⁴He target strictly above EVERY pairwise model
     he4_above_all_pairwise = all(he4["ame_over_D"] > v for v in he4["pairwise_models"].values())
-    he4_super = he4["super_pairwise"] > 1
-    a4_local = li6["super_pairwise"] <= 1.0  # returns to ≤ pairwise by ⁶Li (gate C(4,6)=0)
+    he4_super = he4["super_pairwise"] > Decimal(1)
+    a4_local = li6["super_pairwise"] <= Decimal(1)  # returns to ≤ pairwise by ⁶Li (gate C(4,6)=0)
 
     result = {
         "closure": ("⁴He target (12.72×D) > sup over all pairwise products (6.079×D) ⇒ the "
                     "excess is irreducibly connected (super_pairwise = 2.093 > 1); A=4-LOCAL "
                     "(⁶Li super_pairwise 0.944 ≤ 1, where the SU(4) gate gives C(4,6)=0)."),
-        "per_atom": {r["atom"]: {"A": r["A"], "ame_over_D": round(r["ame_over_D"], 4),
-                                 "best_pairwise_over_D": round(r["best_pairwise_over_D"], 4),
-                                 "super_pairwise": round(r["super_pairwise"], 4)} for r in rows},
+        "per_atom": {r["atom"]: {"A": r["A"], "ame_over_D": _fmt_dec(r["ame_over_D"]),
+                                 "best_pairwise_over_D": _fmt_dec(r["best_pairwise_over_D"]),
+                                 "super_pairwise": _fmt_dec(r["super_pairwise"])} for r in rows},
         "lean_anchor": "QOU.Mass.BindingTauAnchorClosure.binding_extensive_at_substrate (λ₊>1, proved)",
         "citation_correction": ("scoping §3 named 'productModel_3body_nonpos' — that is a COMMENT "
                                 "string (BindingRecurrenceSpectral.lean L18, PR #2703), not a "
@@ -134,7 +144,7 @@ def main() -> int:
     print("=== I-conn: the ⁴He excess is irreducibly connected, A=4-local ===")
     print(f"  {'atom':5} {'A':>2} {'ame/D':>8} {'best_pairwise/D':>16} {'super_pairwise':>14}")
     for r in rows:
-        print(f"  {r['atom']:5} {r['A']:>2} {r['ame_over_D']:>8.3f} {r['best_pairwise_over_D']:>16.3f} {r['super_pairwise']:>14.3f}")
+        print(f"  {r['atom']:5} {r['A']:>2} {float(r['ame_over_D']):>8.3f} {float(r['best_pairwise_over_D']):>16.3f} {float(r['super_pairwise']):>14.3f}")
     print(f"\n  ⁴He above ALL pairwise models: {he4_above_all_pairwise} | super-pairwise: {he4_super}")
     print(f"  A=4-local (⁶Li back to ≤ pairwise where C(4,6)=0): {a4_local}")
     print("  anchor: binding_extensive_at_substrate (λ₊>1, proved) — NOT the comment 'productModel_3body_nonpos'.")

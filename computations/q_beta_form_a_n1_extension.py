@@ -187,22 +187,22 @@ def main() -> int:
     print(f"    Q_β^A,N=1 (MeV)    = {mp.nstr(Q_N1, 10)}")
     print(f"    Q_β CODATA (MeV)   = {q_codata}")
     print()
-    print(f"    N=0 residual: {float(delta_N0_kev):+.4f} keV  ({float(delta_N0_pct):+.4f}%)")
-    print(f"    N=1 residual: {float(delta_N1_kev):+.4f} keV  ({float(delta_N1_pct):+.4f}% = "
-          f"{float(delta_N1_ppm):+.2f} ppm)")
+    print(f"    N=0 residual: {mp.nstr(delta_N0_kev, 6)} keV  ({mp.nstr(delta_N0_pct, 6)}%)")
+    print(f"    N=1 residual: {mp.nstr(delta_N1_kev, 6)} keV  ({mp.nstr(delta_N1_pct, 6)}% = "
+          f"{mp.nstr(delta_N1_ppm, 6)} ppm)")
     print()
-    print(f"    Per-braid-mass-tower ceiling at N=1: {float(ceiling_N1*100):+.6f}%")
+    print(f"    Per-braid-mass-tower ceiling at N=1: {mp.nstr(ceiling_N1*100, 7)}%")
     print(f"    (= ℏ_q^4 / (1 - ℏ_q²) = {mp.nstr(ceiling_N1, 6)})")
     print()
     print(f"    {'✓' if abs(delta_N1_pct) < 100*ceiling_N1 else '✗'} N=1 residual inside per-braid bound")
 
     # Improvement factor
     if abs(delta_N1_pct) < abs(delta_N0_pct):
-        improvement = float(abs(delta_N0_pct) / abs(delta_N1_pct))
-        print(f"    Improvement N=0 → N=1: {improvement:.2f}× tighter")
+        improvement = abs(delta_N0_pct) / abs(delta_N1_pct)
+        print(f"    Improvement N=0 → N=1: {mp.nstr(improvement, 4)}× tighter")
     else:
-        excess = float(abs(delta_N1_pct) / abs(delta_N0_pct))
-        print(f"    N=1 WORSE than N=0 by {excess:.2f}× — sign of the N=1 correction")
+        excess = abs(delta_N1_pct) / abs(delta_N0_pct)
+        print(f"    N=1 WORSE than N=0 by {mp.nstr(excess, 4)}× — sign of the N=1 correction")
         print(f"    flips the residual direction (predicted by Form A's geometric")
         print(f"    expansion is positive at N=1)")
 
@@ -241,18 +241,18 @@ def main() -> int:
     w.add_data("E0_full_MeV_50dps", str(E0_full_num))
     w.add_data("E0_full_li2q_MeV_50dps", str(E0_full_li2q_num))
     w.add_data("E0_calibrated_MeV_50dps", str(E0_cal_num))
-    w.add_data("E0_full_vs_calibrated_pct", float((E0_full_num - E0_cal_num) / E0_cal_num * 100))
-    w.add_data("E0_full_li2q_vs_calibrated_pct", float((E0_full_li2q_num - E0_cal_num) / E0_cal_num * 100))
-    w.add_data("E0_N0_vs_calibrated_pct", float((E0_N0_num - E0_cal_num) / E0_cal_num * 100))
+    w.add_data("E0_full_vs_calibrated_pct", mp.nstr((E0_full_num - E0_cal_num) / E0_cal_num * 100, 25))
+    w.add_data("E0_full_li2q_vs_calibrated_pct", mp.nstr((E0_full_li2q_num - E0_cal_num) / E0_cal_num * 100, 25))
+    w.add_data("E0_N0_vs_calibrated_pct", mp.nstr((E0_N0_num - E0_cal_num) / E0_cal_num * 100, 25))
     w.add_data("Q_beta_N0_MeV", str(Q_N0))
     w.add_data("Q_beta_N1_MeV", str(Q_N1))
     w.add_data("Q_beta_full_MeV", str(Q_full_num))
-    w.add_data("N0_residual_keV", float(delta_N0_kev))
-    w.add_data("N0_residual_pct", float(delta_N0_pct))
-    w.add_data("N1_residual_keV", float(delta_N1_kev))
-    w.add_data("N1_residual_pct", float(delta_N1_pct))
-    w.add_data("N1_residual_ppm", float(delta_N1_ppm))
-    w.add_data("per_braid_ceiling_N1_pct", float(ceiling_N1 * 100))
+    w.add_data("N0_residual_keV", mp.nstr(delta_N0_kev, 25))
+    w.add_data("N0_residual_pct", mp.nstr(delta_N0_pct, 25))
+    w.add_data("N1_residual_keV", mp.nstr(delta_N1_kev, 25))
+    w.add_data("N1_residual_pct", mp.nstr(delta_N1_pct, 25))
+    w.add_data("N1_residual_ppm", mp.nstr(delta_N1_ppm, 25))
+    w.add_data("per_braid_ceiling_N1_pct", mp.nstr(ceiling_N1 * 100, 25))
     w.add_data("hbar_q_50dps", str(hbar_q_num))
 
     # Assertions encode the SUBSTANTIVE NEGATIVE FINDING: the
@@ -262,7 +262,7 @@ def main() -> int:
     # N=1 lifts all failed" pattern (commit e1b005b2 of PR #637).
     w.add_assertion(
         "geometric_N1_lift_overshoots_per_braid_ceiling",
-        computed=(abs(delta_N1_pct) / 100 > float(ceiling_N1)),
+        computed=(abs(delta_N1_pct) / 100 > ceiling_N1),
         expected=True,
     )
     w.add_assertion(

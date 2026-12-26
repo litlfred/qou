@@ -14,10 +14,10 @@ namespace MathlibExt.QEulerSeries
 
 open Filter Topology Finset QOU.Core.QGammaTower QOU.Core.QRothe
 
-variable {𝕜 : Type*} [NormedField 𝕜]
-variable [CompleteSpace 𝕜]
+variable {A : Type*} [NormedCommRing A]
+variable [CompleteSpace A]
 
-theorem summable_recTerm {q z : 𝕜} (hq : ‖q‖ < 1) (hz : ‖z‖ < 1) :
+theorem summable_recTerm {q z : A} (hq : ‖q‖ < 1) (hz : ‖z‖ < 1) :
     Summable fun n => ‖recTerm q z n‖ :=
   summable_of_step hq hz tendsto_const_nhds (recTerm_step hq z)
 

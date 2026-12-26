@@ -19,9 +19,9 @@ results become unconditional statements about `H_3(q)`.
 * `heckeDim3 = ![1, 1, 2]` — the block dimensions of `H_3(q)`, one per partition
   of `3` (`(3)`, `(1,1,1)`, `(2,1)`), satisfying `1² + 1² + 2² = 6 = 3!`.
 * `piReshape3` — the algebra isomorphism
-  `ℝ × ℝ × M₂(ℝ) ≃ₐ[ℝ] ∏ l : Fin 3, M_{d_l}(ℝ)`, i.e. the reshape of the
+  `R × R × M₂(R) ≃ₐ[R] ∏ l : Fin 3, M_{d_l}(R)`, i.e. the reshape of the
   binary-product form produced by `wedderburn3` into the indexed-product form
-  the bundle requires.  The two `1`-blocks use `M₁(ℝ) ≅ ℝ`.
+  the bundle requires.  The two `1`-blocks use `M₁(R) ≅ R`.
 * `heckeWedderburnData3` — the bundle itself, assembled from `wedderburn3`
   (SW-7), the canonical Ocneanu/HOMFLY weights `markovWeight0/1/2` (SW-8 part A)
   and `markovTrace3`.  Its `markov_eq` field is *proved*, not assumed: the
@@ -30,9 +30,8 @@ results become unconditional statements about `H_3(q)`.
 * `markov_one_eq₃` — the specialisation of `markov_one_eq`, recorded to
   demonstrate that the abstract results now apply concretely.
 
-Base ring: `ℝ` throughout, as `HeckeWedderburnData` requires a `Field` and the
-`n = 3` Wedderburn iso (`wedderburn3`) is stated over `ℝ`.  The archimedean
-specialisation is inherited, not introduced here (§7c).
+The base is any commutative ring `R` with `q·qi = 1` in which `q² + 1` and `q⁴ + q² + 1` are
+units, as for `wedderburn3`.
 
 Refs:
 - [jones1987] Jones, *Hecke algebra representations of braid groups and link
@@ -47,6 +46,8 @@ open Hecke Matrix
 
 namespace WedderburnData3
 
+variable {R : Type*} [CommRing R]
+
 /-! ## Block dimensions -/
 
 /-- The Wedderburn block dimensions of `H_3(q)`, indexed by the three partitions
@@ -58,12 +59,12 @@ abbrev heckeDim3 : Fin 3 → ℕ := ![1, 1, 2]
 @[simp] theorem heckeDim3_one : heckeDim3 1 = 1 := rfl
 @[simp] theorem heckeDim3_two : heckeDim3 2 = 2 := rfl
 
-/-! ## Reshaping `ℝ × ℝ × M₂(ℝ)` into `∏ l : Fin 3, M_{d_l}(ℝ)` -/
+/-! ## Reshaping `R × R × M₂(R)` into `∏ l : Fin 3, M_{d_l}(R)` -/
 
 /-- The forward reshape: the two scalar blocks become `1 × 1` matrices, the
 seminormal block is carried across unchanged. -/
-def reshapeFun (x : ℝ × ℝ × Matrix (Fin 2) (Fin 2) ℝ) :
-    ∀ l : Fin 3, Matrix (Fin (heckeDim3 l)) (Fin (heckeDim3 l)) ℝ
+def reshapeFun (x : R × R × Matrix (Fin 2) (Fin 2) R) :
+    ∀ l : Fin 3, Matrix (Fin (heckeDim3 l)) (Fin (heckeDim3 l)) R
   | ⟨0, _⟩ => Matrix.of fun _ _ => x.1
   | ⟨1, _⟩ => Matrix.of fun _ _ => x.2.1
   | ⟨2, _⟩ => x.2.2
@@ -73,22 +74,22 @@ def reshapeFun (x : ℝ × ℝ × Matrix (Fin 2) (Fin 2) ℝ) :
 hypothesis rather than from a numeral: `(0 : Fin (heckeDim3 l))` cannot be
 elaborated, because instance synthesis works at reducible transparency and will
 not evaluate `heckeDim3 0` down to `1`. -/
-def entry11 {d : ℕ} (hd : d = 1) (M : Matrix (Fin d) (Fin d) ℝ) : ℝ :=
+def entry11 {d : ℕ} (hd : d = 1) (M : Matrix (Fin d) (Fin d) R) : R :=
   M ⟨0, by omega⟩ ⟨0, by omega⟩
 
 /-- The inverse reshape: read the single entry out of each `1 × 1` block. -/
-def reshapeInv (f : ∀ l : Fin 3, Matrix (Fin (heckeDim3 l)) (Fin (heckeDim3 l)) ℝ) :
-    ℝ × ℝ × Matrix (Fin 2) (Fin 2) ℝ :=
+def reshapeInv (f : ∀ l : Fin 3, Matrix (Fin (heckeDim3 l)) (Fin (heckeDim3 l)) R) :
+    R × R × Matrix (Fin 2) (Fin 2) R :=
   (entry11 rfl (f 0), entry11 rfl (f 1), f 2)
 
-/-- **The Π-reshape isomorphism** `ℝ × ℝ × M₂(ℝ) ≃ₐ[ℝ] ∏ l : Fin 3, M_{d_l}(ℝ)`.
+/-- **The Π-reshape isomorphism** `R × R × M₂(R) ≃ₐ[R] ∏ l : Fin 3, M_{d_l}(R)`.
 
-This is pure bookkeeping — `M₁(ℝ) ≅ ℝ` on the two one-dimensional blocks — but it
+This is pure bookkeeping — `M₁(R) ≅ R` on the two one-dimensional blocks — but it
 is what lets the binary-product Wedderburn iso of `wedderburn3` meet the
 indexed-product shape that `HeckeWedderburnData.iso` demands. -/
 def piReshape3 :
-    (ℝ × ℝ × Matrix (Fin 2) (Fin 2) ℝ) ≃ₐ[ℝ]
-      (∀ l : Fin 3, Matrix (Fin (heckeDim3 l)) (Fin (heckeDim3 l)) ℝ) where
+    (R × R × Matrix (Fin 2) (Fin 2) R) ≃ₐ[R]
+      (∀ l : Fin 3, Matrix (Fin (heckeDim3 l)) (Fin (heckeDim3 l)) R) where
   toFun := reshapeFun
   invFun := reshapeInv
   left_inv := by
@@ -131,21 +132,21 @@ def piReshape3 :
     | ⟨2, _⟩ => rfl
     | ⟨n + 3, h⟩ => exact absurd h (by omega)
 
-@[simp] theorem piReshape3_apply_zero (x : ℝ × ℝ × Matrix (Fin 2) (Fin 2) ℝ) :
+@[simp] theorem piReshape3_apply_zero (x : R × R × Matrix (Fin 2) (Fin 2) R) :
     piReshape3 x 0 = Matrix.of fun _ _ => x.1 := rfl
 
-@[simp] theorem piReshape3_apply_one (x : ℝ × ℝ × Matrix (Fin 2) (Fin 2) ℝ) :
+@[simp] theorem piReshape3_apply_one (x : R × R × Matrix (Fin 2) (Fin 2) R) :
     piReshape3 x 1 = Matrix.of fun _ _ => x.2.1 := rfl
 
-@[simp] theorem piReshape3_apply_two (x : ℝ × ℝ × Matrix (Fin 2) (Fin 2) ℝ) :
+@[simp] theorem piReshape3_apply_two (x : R × R × Matrix (Fin 2) (Fin 2) R) :
     piReshape3 x 2 = x.2.2 := rfl
 
-variable (q : ℝ)
+variable (q qi : R)
 
 /-! ## The bundle -/
 
-/-- **The `HeckeWedderburnData` bundle for `H_3(q)`** (`q ≠ 0`, Ocneanu parameter
-`z`).  This discharges the hypothesis of every conditional result in
+/-- **The `HeckeWedderburnData` bundle for `H_3(q)`** (`q`, `q² + 1`, `q⁴ + q² + 1` units, Ocneanu
+parameter `z`).  This discharges the hypothesis of every conditional result in
 `QSchurWeyl.lean` at `n = 3`.
 
 The `markov_eq` field is the substance: `markovTrace3` is *defined* as the
@@ -153,12 +154,13 @@ weighted character sum `w₀·χ_triv + w₁·χ_sign + w₂·χ_{(2,1)}`, and t
 demands `∑_λ w_λ · tr((iso h) λ)`.  These agree because the trace of a `1 × 1`
 block is its single entry, so the two scalar blocks contribute their characters
 directly, while the `(2,1)` block contributes its matrix trace. -/
-noncomputable def heckeWedderburnData3 (hq : q ≠ 0) (z : ℝ) :
-    HeckeWedderburnData ℝ (Fin 3) (Hecke ℝ q q⁻¹ 2) where
+noncomputable def heckeWedderburnData3 (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) (z : R) :
+    HeckeWedderburnData R (Fin 3) (Hecke R q qi 2) where
   dim := heckeDim3
   weight := ![markovWeight0 q z, markovWeight1 q z, markovWeight2 q z]
-  iso := (wedderburn3 q hq).trans piReshape3
-  markov := markovTrace3 q hq (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
+  iso := (wedderburn3 q qi hq h2 h3).trans piReshape3
+  markov := markovTrace3 q qi hq h2 (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
   markov_eq := by
     intro h
     rw [Fin.sum_univ_three]
@@ -167,18 +169,19 @@ noncomputable def heckeWedderburnData3 (hq : q ≠ 0) (z : ℝ) :
       Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_two, Matrix.tail_cons, wedderburn3, AlgEquiv.ofBijective_apply,
       rho_apply]
-    rw [LinearMap.trace_eq_matrix_trace ℝ (Pi.basisFun ℝ (Fin 2)),
+    rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R (Fin 2)),
       LinearMap.toMatrix_eq_toMatrix']
     rfl
 
 /-- The abstract partition-function identity `tr_M(1) = ∑_λ d_λ w_λ`
 (`markov_one_eq`), now unconditional at `n = 3`: the conditional result of
 `QSchurWeyl.lean` applied to the bundle built above. -/
-theorem markov_one_eq₃ (hq : q ≠ 0) (z : ℝ) :
-    markovTrace3 q hq (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z) 1
-      = ∑ l : Fin 3, (heckeWedderburnData3 q hq z).weight l
-          * ((heckeWedderburnData3 q hq z).dim l : ℝ) :=
-  markov_one_eq (heckeWedderburnData3 q hq z)
+theorem markov_one_eq₃ (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) (z : R) :
+    markovTrace3 q qi hq h2 (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z) 1
+      = ∑ l : Fin 3, (heckeWedderburnData3 q qi hq h2 h3 z).weight l
+          * ((heckeWedderburnData3 q qi hq h2 h3 z).dim l : R) :=
+  markov_one_eq (heckeWedderburnData3 q qi hq h2 h3 z)
 
 end WedderburnData3
 

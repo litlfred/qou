@@ -265,6 +265,22 @@
         "reviewed_at": "2026-12-18T17:18:34.454662Z",
         "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
         "evidence": "local-substrate-q.ts:5 caveat matches the code: local-substrate-q.lean:39-53 LocalAetherQ has no measured field; codata_ratio_in_range and q_approx are in fsh-guts (cat/cat-harness/fsh-guts: retired-lean/codata-ratio-in-range-2026-12-18/information-theory/local-substrate-q.lean, retired-lean/q-1-1097-literals-2026-12-11/information-theory/local-substrate-q.lean). local_aether_q_unique_root (:98) compiles, axioms propext/Classical.choice/Quot.sound; statement matches (0<V<r)."
+      },
+      {
+        "field_hash": {
+          "md": "b39ce6c7f18b",
+          "ts": "0856cf1a5a0d",
+          "lean": "f5f02dee9ffc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

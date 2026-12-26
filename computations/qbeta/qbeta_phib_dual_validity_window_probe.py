@@ -144,7 +144,11 @@ def dual_half_product(z, b, kmax=400):
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = q_at(60)
     t = mp.log(q0)
     b = b_plus(q0)

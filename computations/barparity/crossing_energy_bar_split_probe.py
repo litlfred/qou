@@ -63,7 +63,6 @@ sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
 
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 60
 
 q = sp.Symbol("q", positive=True)
 n = sp.Symbol("n", integer=True, positive=True)
@@ -184,21 +183,22 @@ hdr("[5] Numbers at the substrate anchor")
 
 from qou_substrate.constants import q_at  # noqa: E402
 
-q0 = q_at(dps=60)
-print(f"  q0 (proton pin)   = {mp.nstr(q0, 30)}")
-print(f"  q0 - 1/q0         = {mp.nstr(q0 - 1 / q0, 30)}   <- the bar-odd factor")
-print(f"  q0 + 1/q0         = {mp.nstr(q0 + 1 / q0, 30)}   <- the bar-even factor")
-print()
-print("  For the trefoil (n_+ = 3, n_- = 0, w = 3, n_c = 3):")
-tre_even = 3 * (q0 + 1 / q0) / 2
-tre_odd = 3 * (q0 - 1 / q0) / 2
-print(f"    bar-even part   = {mp.nstr(tre_even, 20)}")
-print(f"    bar-odd  part   = {mp.nstr(tre_odd, 20)}")
-print(f"    odd / even      = {mp.nstr(tre_odd / tre_even, 20)}")
-print()
-print("  Note odd/even = (q0-1/q0)/(q0+1/q0) = tanh(ln q0) -- the SAME quantity")
-print(f"  qou-hjs8 computed as delta_CP: {mp.nstr(mp.tanh(mp.log(q0)), 20)}")
-assert abs(tre_odd / tre_even - mp.tanh(mp.log(q0))) < mp.mpf("1e-50")
+with mp.workdps(max(60, mp.mp.dps)):
+    q0 = q_at(dps=60)
+    print(f"  q0 (proton pin)   = {mp.nstr(q0, 30)}")
+    print(f"  q0 - 1/q0         = {mp.nstr(q0 - 1 / q0, 30)}   <- the bar-odd factor")
+    print(f"  q0 + 1/q0         = {mp.nstr(q0 + 1 / q0, 30)}   <- the bar-even factor")
+    print()
+    print("  For the trefoil (n_+ = 3, n_- = 0, w = 3, n_c = 3):")
+    tre_even = 3 * (q0 + 1 / q0) / 2
+    tre_odd = 3 * (q0 - 1 / q0) / 2
+    print(f"    bar-even part   = {mp.nstr(tre_even, 20)}")
+    print(f"    bar-odd  part   = {mp.nstr(tre_odd, 20)}")
+    print(f"    odd / even      = {mp.nstr(tre_odd / tre_even, 20)}")
+    print()
+    print("  Note odd/even = (q0-1/q0)/(q0+1/q0) = tanh(ln q0) -- the SAME quantity")
+    print(f"  qou-hjs8 computed as delta_CP: {mp.nstr(mp.tanh(mp.log(q0)), 20)}")
+    assert abs(tre_odd / tre_even - mp.tanh(mp.log(q0))) < mp.mpf("1e-50")
 
 # ---------------------------------------------------------------- section 6
 hdr("[6] VERDICT -- a channel, NOT a derivation of the asymmetry")

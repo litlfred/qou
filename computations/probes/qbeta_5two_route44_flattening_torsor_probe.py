@@ -56,7 +56,7 @@ import json
 import pathlib
 from itertools import product
 
-from mpmath import fabs, im, log, mp, mpf, nint, nstr, pi, polylog, polyroots, re
+from mpmath import fabs, im, log, mp, mpf, nint, nstr, pi, polylog, re
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -65,6 +65,7 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import real_roots, upper_half_root  # noqa: E402
 
 LEVELS = {
     "y": {"poly": [1, -2, 3, -1], "branch": "2*log(z) - 3*log(1-z)"},
@@ -74,10 +75,11 @@ LEVELS = {
 
 
 def orbit(coeffs):
-    rs = polyroots(coeffs, maxsteps=800, extraprec=3000)
-    return ([r for r in rs if im(r) > mpf(10) ** -38][0],
-            [r for r in rs if im(r) < -(mpf(10) ** -38)][0],
-            [r for r in rs if fabs(im(r)) < mpf(10) ** -38][0].real)
+    # Exact algebraic roots over Q (exact_algebraic, sdx8)
+    up = upper_half_root(coeffs).approx()
+    dn = up.conjugate()
+    (real_r,) = real_roots(coeffs)
+    return (up, dn, real_r.approx())
 
 
 def branch_value(level, z):

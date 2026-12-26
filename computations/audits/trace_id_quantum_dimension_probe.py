@@ -57,7 +57,6 @@ from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 set_compute_dps()
-mp.mp.dps = max(50, mp.mp.dps)
 
 FAILURES: list[str] = []
 CHECKS = 0

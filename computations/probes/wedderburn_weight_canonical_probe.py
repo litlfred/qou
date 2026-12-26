@@ -147,19 +147,18 @@ def main() -> int:
                 n_fact // math.prod(_hook_lengths(shape))
             )
             d_q_at_near_1 = _dim_q(shape, q_near_one)
-            res = float(mp.fabs(d_q_at_near_1 -
-                                 mp.mpf(f_lam_classical)))
+            res = mp.fabs(d_q_at_near_1 - mp.mpf(f_lam_classical))
             max_classical_limit_residue = max(
-                max_classical_limit_residue, mp.mpf(res))
+                max_classical_limit_residue, res)
             # Cross-check against |SYT(λ)| from canonical builder.
             syts, _, _ = standard_young_tableaux(shape)
             per_lam.append({
                 "shape": str(shape),
                 "f_lam_classical": f_lam_classical,
-                "dim_q_at_q_near_1": float(d_q_at_near_1),
+                "dim_q_at_q_near_1": mp.nstr(d_q_at_near_1, 50),
                 "syt_count": len(syts),
                 "f_lam_matches_syt": f_lam_classical == len(syts),
-                "residue": res,
+                "residue": mp.nstr(res, 30),
             })
         classical_limit_results.append({
             "n": n,
@@ -180,14 +179,14 @@ def main() -> int:
             sum_w_tilde += w_tilde
             per_lam.append({
                 "shape": str(shape),
-                "dim_q": float(dq),
-                "w_tilde": float(w_tilde),
+                "dim_q": mp.nstr(dq, 50),
+                "w_tilde": mp.nstr(w_tilde, 50),
             })
         q_def_sum_results.append({
             "n": n,
-            "n_q_factorial_at_q0": float(nq_fact),
-            "sum_w_tilde_lambda_at_q0": float(sum_w_tilde),
-            "deviation_from_one": float(mp.fabs(sum_w_tilde - 1)),
+            "n_q_factorial_at_q0": mp.nstr(nq_fact, 50),
+            "sum_w_tilde_lambda_at_q0": mp.nstr(sum_w_tilde, 50),
+            "deviation_from_one": mp.nstr(mp.fabs(sum_w_tilde - 1), 50),
             "per_lambda": per_lam,
         })
 
@@ -204,14 +203,14 @@ def main() -> int:
             "(empirical evidence for the 'not a probability measure "
             "at q ≠ 1' property called out in AGENTS.md's notation "
             "register).  Max residue on (1): "
-            f"{float(max_classical_limit_residue):.2e} at "
+            f"{mp.nstr(max_classical_limit_residue, 4)} at "
             "q = 1+1e-13 — small enough to confirm the limit while "
             "avoiding the 0/0 singularity in [k]_q at q = 1 exactly."
         )
         .set_content_block("prop:wedderburn-weight-canonical")
         .add_parameter("q_0_50dps", Q_50_DIGIT_STR)
         .add_parameter("max_classical_limit_residue",
-                       float(max_classical_limit_residue))
+                       mp.nstr(max_classical_limit_residue, 30))
         .add_data("classical_limit_q_to_1", classical_limit_results)
         .add_data("q_deformed_sum_at_q_0", q_def_sum_results)
         .add_data("notation_register_remark", {
@@ -231,8 +230,8 @@ def main() -> int:
         .add_assertion(
             name="dim_q_at_q_to_1_equals_classical_f_lambda",
             computed=max_classical_limit_residue,
-            expected=0.0,
-            tolerance=1e-10,
+            expected=0,
+            tolerance=mp.mpf("1e-10"),
             unit=(
                 "max over λ ⊢ n (n=1..6) of |dim_q(λ)|_{q=1+1e-13} − "
                 "f_λ classical|"
@@ -249,15 +248,15 @@ def main() -> int:
     print()
     print(f"(1) Classical limit dim_q(λ) → f_λ at q → 1+:")
     print(f"    max residue across n=1..6, all partitions: "
-          f"{float(max_classical_limit_residue):.2e}")
+          f"{mp.nstr(max_classical_limit_residue, 4)}")
     print()
     print(f"(2) q-deformed Wedderburn sum at q_0:")
     print(f"{'n':<3} {'[n]_q!':<25} {'Σ tilde w_λ':<25} {'|Σ − 1|':<15}")
     for r in q_def_sum_results:
         print(f"  {r['n']:<3} "
-              f"{r['n_q_factorial_at_q0']:<25.15f} "
-              f"{r['sum_w_tilde_lambda_at_q0']:<25.15f} "
-              f"{r['deviation_from_one']:<15.10f}")
+              f"{mp.nstr(mp.mpf(r['n_q_factorial_at_q0']), 17):<25} "
+              f"{mp.nstr(mp.mpf(r['sum_w_tilde_lambda_at_q0']), 17):<25} "
+              f"{mp.nstr(mp.mpf(r['deviation_from_one']), 12):<15}")
     return 0
 
 

@@ -382,9 +382,13 @@
    "block_id": "thm-sec-front-matter-02",
    "block_iri": "library/arxiv-1811.05376v4/blocks/thm-sec-front-matter-02",
    "claim_id": "arxiv-1811.05376v4#theorem:2",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "stated",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AndersenMistegardBorel/AndersenMistegardThm2.lean:andersenMistegardThm2"
+   ],
+   "needs_lean_proof": true,
+   "lean_note": "Proved for every Seifert homology sphere whose non-trivial flat connections have non-integral Chern-Simons values, with three misprints corrected, when the invariant is the finite sum of Lawrence and Rozansky and the Chern-Simons values are given by their formula. Not proved: that this sum is the Witten-Reshetikhin-Turaev invariant, and that these are the values on flat connections.",
+   "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "remark",

@@ -28,7 +28,8 @@ theorem colour_factor_nucleon_blind {R : Type*} [Field R] {m : Type*} [Fintype m
     (∀ M : Matrix m m R, trace ((M ⊗ₖ (1 : Matrix (Fin 3) (Fin 3) R)) * rhoBc C q x) =
       trace ((M ⊗ₖ (1 : Matrix (Fin 3) (Fin 3) R)) * rhoAc C q x)) ∧
     (∀ Kc : Matrix m m R, q ^ 2 * tauNc C Kc q x = tauPc C Kc q x) :=
-  ⟨intertwine_rhoc C q hq x, fun M => trace_colour_insert_eq C M q hq hq2 x,
-    fun Kc => tauNc_eq C Kc q hq hq2 x⟩
+  ⟨intertwine_rhoc C q (isUnit_iff_ne_zero.mpr hq) x,
+    fun M => trace_colour_insert_eq C M q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2) x,
+    fun Kc => tauNc_eq C Kc q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2) x⟩
 
 end QOU.Confinement

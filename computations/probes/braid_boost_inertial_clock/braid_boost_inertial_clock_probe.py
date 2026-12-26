@@ -37,7 +37,6 @@ from pathlib import Path
 import sympy as sp
 import mpmath as mp
 
-mp.mp.dps = 80
 q = sp.symbols("q", positive=True)
 h = q - 1 / q
 hbar = 1 - 1 / q
@@ -124,6 +123,11 @@ def q0_proton():
 
 
 def main():
+    with mp.workdps(max(80, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     q0 = q0_proton()
     cases = [(2, []), (2, [1]), (2, [1, 1]), (2, [1, 1, 1]), (2, [1, -1]),
              (3, [1, 2]), (3, [1, -2]), (3, [1, 2, 1]), (3, [1, -2, 1, -2, 1, -2])]

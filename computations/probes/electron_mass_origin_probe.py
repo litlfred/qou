@@ -18,8 +18,13 @@ import sys
 import mpmath as mp
 from qou_substrate.witness import atomic_write_json
 
-mp.mp.dps = 60
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+for _p in (ROOT / "computations" / "substrate", ROOT / "computations"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(max(60, mp.mp.dps))
 W = json.loads((ROOT / "computations/probes/electroweak-bring-schwinger-bridge.witness.json").read_text())
 q = mp.mpf(W["q0Value"])
 fp = W["data"]["electroweak_vev_fixed_point"]

@@ -18,7 +18,13 @@ import json
 from pathlib import Path
 from mpmath import mp
 
-mp.dps = 80
+if str(Path(__file__).resolve().parent.parent) not in _qou_sys.path:
+    _qou_sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import all_roots_mp  # noqa: E402
+
+set_compute_dps(max(80, mp.dps))
 
 
 def verify_rational_state_integral() -> dict:
@@ -130,9 +136,9 @@ def verify_golden_dilog_quartic_vs_classical() -> dict:
     diff_classical = mp.fabs(lhs_classical - rhs_classical)
     assert diff_classical < mp.mpf("1e-70")
 
-    # Root r_0 of r^4 - 3r^3 + 4r^2 - 2r + 1 = 0 in the upper half-plane:
-    # Note: (r^2 - (3/2)r + 1)^2 - (1/4)(r - 1)^2 + ...; find exact roots via polyroots
-    roots = mp.polyroots([1, -3, 4, -2, 1])
+    # Root r_0 of r^4 - 3r^3 + 4r^2 - 2r + 1 = 0 in the upper half-plane
+    # (exact algebraic roots over Q via exact_algebraic, sdx8).
+    roots = all_roots_mp([1, -3, 4, -2, 1])
     target_pi_sq_100 = (mp.pi ** 2) / 100
     matched_root = None
     min_err = mp.mpf("1")

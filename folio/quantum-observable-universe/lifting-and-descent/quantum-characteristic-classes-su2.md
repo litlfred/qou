@@ -1,6 +1,6 @@
-One computes the [quantum characteristic classes](#def:quantum-characteristic-classes) for $G = \mathrm{SU}(2)$ from the [brane tower for SU(2)](#ex:recursive-brane-tower-su2), separating the holomorphic/smooth unit band $\mathcal{O}^{\times}_{\mathbb{CP}^1}$ from the discrete and Kummer bands $\mathbb{Z}$ and $\mu_n$.
+One computes the groups in which [quantum characteristic classes](#def:quantum-characteristic-classes) lie over $\mathbb{CP}^1 \cong \mathrm{SU}(2)/\mathrm{U}(1)$, the base of the Hopf fibration, separating the holomorphic/smooth unit band $\mathcal{O}^{\times}_{\mathbb{CP}^1}$ from the discrete and Kummer bands $\mathbb{Z}$ and $\mu_n$.
 
-**1. Unit-sheaf band $\mathcal{B} = \mathcal{O}^{\times}_{\mathbb{CP}^1}$.** When the level transitions $A_n \hookrightarrow A_{n+1}$ of the :refterm[brane]{#brane} tower on $\mathcal{S} = \mathbb{CP}^1 \cong \mathrm{SU}(2)/\mathrm{U}(1)$ are banded by $\mathcal{O}^{\times}_{\mathbb{CP}^1}$, the obstruction classes lie in $H^2(\mathbb{CP}^1, \mathcal{O}^{\times})$. Because $\mathbb{CP}^1$ has complex dimension $1$ and real dimension $2$, both $H^2(\mathbb{CP}^1, \mathcal{O}) = 0$ and $H^3(\mathbb{CP}^1, \mathbb{Z}) = 0$ in the exponential sequence, giving
+**1. Unit-sheaf band $\mathcal{B} = \mathcal{O}^{\times}_{\mathbb{CP}^1}$.** For central extensions of gerbes on $\mathcal{S} = \mathbb{CP}^1$ banded by $\mathcal{O}^{\times}_{\mathbb{CP}^1}$, the obstruction classes lie in $H^2(\mathbb{CP}^1, \mathcal{O}^{\times})$. Because $\mathbb{CP}^1$ has complex dimension $1$ and real dimension $2$, both $H^2(\mathbb{CP}^1, \mathcal{O}) = 0$ and $H^3(\mathbb{CP}^1, \mathbb{Z}) = 0$ in the exponential sequence, giving
 
 $$
   H^2(\mathbb{CP}^1, \mathcal{O}^{\times}) = 0.
@@ -25,4 +25,4 @@ $$
 
 This class vanishes for $n \mid 2$ ($n \in \{1, 2\}$, where the Hopf bundle $\mathrm{SU}(2) \to \mathbb{CP}^1$ with $c_1 = \pm 1$ supplies the spin square root of $\xi$) and is non-zero for every $n \geq 3$.
 
-**Conclusion.** For $\mathrm{SU}(2)$ over $\mathcal{S} = \mathbb{CP}^1$, the $\mathcal{O}^{\times}$-banded gerbe tower has $\kappa_n = 0$ at every level, whereas the Reeb $\mathrm{U}(1)$-bundle carries Euler class $\chi(\mathbb{CP}^1) = 2 \in H^2(\mathbb{CP}^1, \mathbb{Z})$ whose Kummer $n$-th-root obstruction vanishes at $n \in \{1, 2\}$ and persists for all $n \geq 3$.
+**Conclusion.** Over $\mathcal{S} = \mathbb{CP}^1$, every sequence of $\mathcal{O}^{\times}$-banded central extensions has $\kappa_n = 0$ at every level, whereas the Reeb $\mathrm{U}(1)$-bundle carries Euler class $\chi(\mathbb{CP}^1) = 2 \in H^2(\mathbb{CP}^1, \mathbb{Z})$ whose Kummer $n$-th-root obstruction vanishes at $n \in \{1, 2\}$ and persists for all $n \geq 3$.

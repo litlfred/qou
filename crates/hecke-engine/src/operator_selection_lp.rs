@@ -39,7 +39,6 @@
 
 use clarabel::algebra::{set_mpfr_default_precision, CscMatrix, FloatT, MpfrFloat};
 use clarabel::solver::*;
-use num_traits::{FromPrimitive, Signed, Zero};
 use std::fmt::Display;
 
 /// Production scalar: a run-time-precision MPFR float (≈50 dps). The CLI and
@@ -178,25 +177,44 @@ pub fn solve_operator_selection_lp<F: FloatT>(
     // `floor(0.8 · 15) = 12` and `max(8, floor(0.5 · 15)) = 8`. At 167 bits
     // they become 1e-40 / 1e-25.
     //
-    // The 300/250 ceilings keep `10^-e` inside f64's normal range (min normal
-    // ≈ 2.2e-308), since `F::from_f64` is how the value is built.
-    let one = F::from_f64(1.0).unwrap();
-    let mut usable_dps = 0f64;
-    for k in 1..=300i32 {
-        let probe = one.clone() + F::from_f64(10f64.powi(-k)).unwrap();
-        if probe == one {
+    // Probe `F`'s actual working precision using pure generic `F` powers of
+    // 1/10 (no `f64` underflow ceiling and no `f64` arithmetic in production).
+    fn ten_neg_pow<F: FloatT>(exp: u32) -> F {
+        let one = F::one();
+        let ten = F::from_u32(10).unwrap();
+        let mut base = one.clone() / ten;
+        let mut acc = one;
+        let mut e = exp;
+        while e > 0 {
+            if e & 1 == 1 {
+                acc = acc * base.clone();
+            }
+            e >>= 1;
+            if e > 0 {
+                base = base.clone() * base;
+            }
+        }
+        acc
+    }
+
+    let one = F::one();
+    let tenth = one.clone() / F::from_u32(10).unwrap();
+    let req_dps: u32 = ((prec_bits as u64 * 30_103) / 100_000) as u32;
+    let max_probe_dps: u32 = req_dps.max(16) + 4;
+    let mut pow10 = one.clone();
+    let mut usable_dps: u32 = 0;
+    for k in 1..=max_probe_dps {
+        pow10 = pow10 * tenth.clone();
+        if one.clone() + pow10.clone() == one {
             break;
         }
-        usable_dps = f64::from(k);
+        usable_dps = k;
     }
-    let dps = (f64::from(prec_bits) * std::f64::consts::LOG10_2).min(usable_dps);
-    let e_tight = ((0.8 * dps).floor() as i32).clamp(12, 300);
-    let e_red = ((0.5 * dps).floor() as i32).clamp(8, 250);
-    let eps = F::from_f64(10f64.powi(-e_tight)).unwrap();
-    let eps_red = F::from_f64(10f64.powi(-e_red)).unwrap();
+    let dps: u32 = req_dps.min(usable_dps);
+    let e_tight: u32 = ((dps * 4) / 5).max(12);
     // A tighter tolerance needs more interior-point steps. 200 was tuned for
     // the f64 tolerance; hold that at f64 and allow more as precision rises.
-    let max_iter = 200u32 + 10 * ((dps - 16.0).max(0.0) as u32);
+    let max_iter: u32 = 200u32 + 10 * dps.saturating_sub(16);
     // TOLERANCE LADDER — "the solver gave up" is not "the LP has no solution".
     //
     // `e_tight` above is derived from the arithmetic width alone, and
@@ -224,9 +242,8 @@ pub fn solve_operator_selection_lp<F: FloatT>(
     let mut solver;
     let mut ladder = Vec::new();
     loop {
-        let eps_i = F::from_f64(10f64.powi(-e_used)).unwrap();
-        let eps_red_i =
-            F::from_f64(10f64.powi(-((e_used as f64 * 0.625).floor() as i32))).unwrap();
+        let eps_i = ten_neg_pow::<F>(e_used);
+        let eps_red_i = ten_neg_pow::<F>((e_used * 5) / 8);
         let settings = DefaultSettingsBuilder::default()
             .verbose(false)
             .max_iter(max_iter)
@@ -268,14 +285,12 @@ pub fn solve_operator_selection_lp<F: FloatT>(
         // make a solve fail that 167 bits completes. Flooring at the old
         // constant guarantees the ladder is never worse than the behaviour
         // it replaced.
-        const E_FLOOR: i32 = 8;
+        const E_FLOOR: u32 = 8;
         if e_used <= E_FLOOR {
             break;
         }
-        e_used = (e_used - 8).max(E_FLOOR);
+        e_used = e_used.saturating_sub(8).max(E_FLOOR);
     }
-    let _ = &eps;
-    let _ = &eps_red;
 
     let mut status = format!("{:?}", solver.solution.status);
     if !ladder.is_empty() {
@@ -403,24 +418,26 @@ pub fn solve_operator_selection_lp_from_strings(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use num_traits::{FromPrimitive, Signed, Zero};
 
-    /// The 3-channel dummy LP from `lp_dual_solver.py`'s smoke test, over `F`.
+    /// The 3-channel dummy LP from `lp_dual_solver.py`'s smoke test, over `F`
+    /// constructed from exact small rational ratios (zero f64 rounding).
     fn dummy<F: FloatT>() -> (Vec<F>, Vec<Vec<F>>, F) {
-        let f = |x: f64| F::from_f64(x).unwrap();
-        let t = vec![f(1.0), f(0.5), f(0.3)];
+        let r = |num: u32, den: u32| F::from_u32(num).unwrap() / F::from_u32(den).unwrap();
+        let t = vec![r(1, 1), r(1, 2), r(3, 10)];
         let g = vec![
-            vec![f(1.0), f(0.2), f(0.1)],
-            vec![f(0.2), f(1.0), f(0.3)],
-            vec![f(0.1), f(0.3), f(1.0)],
+            vec![r(1, 1), r(1, 5), r(1, 10)],
+            vec![r(1, 5), r(1, 1), r(3, 10)],
+            vec![r(1, 10), r(3, 10), r(1, 1)],
         ];
-        (t, g, f(1.0))
+        (t, g, r(1, 1))
     }
 
     fn solve_dummy<F: FloatT>() -> OpSelLpResult<F> {
         set_mpfr_default_precision(DEFAULT_PREC_BITS);
         let (t, g, n) = dummy::<F>();
-        let big = F::from_f64(1e6).unwrap();
-        let tol = F::from_f64(1e-9).unwrap();
+        let big = F::from_u32(1_000_000).unwrap();
+        let tol = F::one() / F::from_u32(1_000_000_000).unwrap();
         solve_operator_selection_lp(&t, &g, &n, &big, &tol, DEFAULT_PREC_BITS)
     }
 
@@ -541,7 +558,7 @@ mod tests {
         .expect("solve");
         assert!(r.feasible, "status {}", r.status);
         assert_eq!(r.x_star.len(), 3);
-        assert!((r.primal_obj - 0.16875).abs() < 1e-4, "primal {}", r.primal_obj);
+        assert!((r.primal_obj - 27.0 / 160.0).abs() < 1e-4, "primal {}", r.primal_obj);
         assert_eq!(r.active_set, vec![0, 1]);
         assert!(r.primal_obj_str.len() >= 20, "str too short: {}", r.primal_obj_str);
     }

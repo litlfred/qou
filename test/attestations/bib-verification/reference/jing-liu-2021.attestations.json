@@ -19,12 +19,11 @@
         },
         "fixes_applied": 0,
         "fix_commit": "(this commit)",
-        "note": "Jing-Liu Iwahori-Hecke characters type A. DIRECT fit with QOU chi-character content. Cited in q-hecke-seminormal-character-closure.ts (cites array).",
+        "note": "Jing-Liu Iwahori-Hecke characters type A. DIRECT fit with QOU chi-character content. Cited in q-hecke-seminormal-character-closure.ts (cites array). | UPDATE 2026-12-24: library/arxiv-2104.06067v1/2104.06067v1.pdf is not on main. The file is at litlfred/qou-private@2ee7131ba6d0:library/arxiv-2104.06067v1/2104.06067v1.pdf (SHA-256 750303181ca0, the hash recorded at the relevance review); its title page matches this reference. The contents were not re-read.",
         "source": {
           "kind": "upload",
-          "file": "library/arxiv-2104.06067v1/2104.06067v1.pdf"
+          "file": "litlfred/qou-private@2ee7131ba6d0:library/arxiv-2104.06067v1/2104.06067v1.pdf"
         },
-        "local_pdf": "library/arxiv-2104.06067v1/2104.06067v1.pdf",
         "relevance": {
           "verdict": "supporting",
           "rationale": "JOIN CONFIRMED from the arXiv title page (arXiv:2104.06067v1, math.QA), which matches the subject and identifier of the seeded entry. CITATION STATUS: exactly ONE site, and it is manifest-level only - mass-endomorphism/q-hecke-seminormal-character-closure.ts:50 cites[]. The sibling .md never cites it in prose (greps for the key, for the author surnames, for 'vertex operator' and for 'Halverson' in that .md return nothing; its only Murnaghan-Nakayama sentence is about a bug in the corpus's own producer, not about this paper). So the citation is NOT load-bearing: the block's actual claim - that the recursive Markov-axiom ascent agrees with the partition-sum Wedderburn form - is not supplied by this document. It is nonetheless an apt background reference, because the block's .md turns precisely on the distinction between the classical Murnaghan-Nakayama character chi^lambda_MN and the q-Hecke character chi^lambda_q, which is this paper's subject, and it carries explicit closed forms the folio's chi^lambda_q producer could be checked against.",

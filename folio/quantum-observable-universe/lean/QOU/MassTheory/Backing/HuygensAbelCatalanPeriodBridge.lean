@@ -21,7 +21,7 @@ Backs `thm:huygens-abel-catalan-period-bridge` (the italic Parts 1–3; the anal
 
 Part 1 is new here; Parts 2–3 reuse `QOU.Core.HuygensTautochroneAndAbelCatalanBridge`.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/huygens-abel-catalan-period-bridge.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/huygens-abel-catalan-period-bridge.md
 -/
 
 namespace QOU.MassTheory.Backing.HuygensAbelCatalanPeriodBridge

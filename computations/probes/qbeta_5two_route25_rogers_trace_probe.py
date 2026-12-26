@@ -74,7 +74,11 @@ from mpmath import (arg, conj, exp, fabs, im, log, mp, mpf, nstr, pi, polylog, p
 
 
 def main() -> int:
-    mp.dps = 120
+    with mp.workdps(max(120, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     TOL = mpf(10) ** -95
     gates = []
 

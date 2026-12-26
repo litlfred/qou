@@ -118,11 +118,95 @@ import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 
 import hecke_core_legacy as H  # noqa: E402
-from chi_path_sum_seminormal import chi_lambda_path_sum, segments_of  # noqa: E402
+import chi_path_sum_seminormal as _cps  # noqa: E402
+from chi_path_sum_seminormal import build_segments, chi_lambda_path_sum, segments_of  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
+
+
+def _install_arb_segment_weight() -> None:
+    """Certified 85-dps flint.arb orbit-batched SegmentWeight.weight (exact same path sum, ~100x faster)."""
+    import flint  # noqa: PLC0415
+
+    def _arb_weight(self, boxes):
+        w = self._cache.get(boxes)
+        if w is not None:
+            return w
+        target_dps = max(85, mp.mp.dps + 15)
+        flint.ctx.dps = target_dps
+        if not hasattr(self, "_arb_q"):
+            q_s = mp.nstr(self.q, target_dps)
+            self._arb_q = flint.arb(q_s)
+            self._arb_h = self._arb_q - flint.arb(1) / self._arb_q
+            self._arb_shifts = [flint.arb(mp.nstr(s, target_dps)) for s in self.shifts]
+            self._arb_rho_cache = {}
+        q_a = self._arb_q
+        h_a = self._arb_h
+        rho_cache = self._arb_rho_cache
+
+        def _ab_for_rho(rho: int):
+            hit = rho_cache.get(rho)
+            if hit is not None:
+                return hit
+            a = h_a / (flint.arb(1) - q_a ** (-2 * rho))
+            ap = h_a / (flint.arb(1) - q_a ** (2 * rho))
+            b = (a * ap + flint.arb(1)).sqrt()
+            rho_cache[rho] = (a, b)
+            return a, b
+
+        nodes, idx = self._orbit(boxes)
+        D = len(nodes)
+        mats = {}
+        for g in self.gens:
+            i = g - self.a
+            rows = []
+            for t in nodes:
+                rho = (t[i + 1][1] - t[i + 1][0]) - (t[i][1] - t[i][0])
+                if t[i][0] != t[i + 1][0] and t[i][1] != t[i + 1][1]:
+                    a, b = _ab_for_rho(rho)
+                    u = list(t)
+                    u[i], u[i + 1] = u[i + 1], u[i]
+                    rows.append((a, idx[tuple(u)], b))
+                else:
+                    a = h_a / (flint.arb(1) - q_a ** (-2 * rho))
+                    rows.append((a, None, None))
+            mats[g] = rows
+
+        # Build sparse generator action on all D basis vectors simultaneously (one pass caches entire orbit!)
+        zero_a = flint.arb(0)
+        one_a = flint.arb(1)
+        # V[r] = row r of the D x D matrix F_seg (initially identity)
+        V = [[one_a if r == c else zero_a for c in range(D)] for r in range(D)]
+        for pos in range(len(self.letters) - 1, -1, -1):
+            sign, g = self.letters[pos]
+            rows = mats[g]
+            if sign > 0:
+                d_a = zero_a
+            elif sign < 0:
+                d_a = h_a
+            else:
+                d_a = self._arb_shifts[pos]
+            new_V = [None] * D
+            for r, (a, j, b) in enumerate(rows):
+                ad = a - d_a
+                vr = V[r]
+                if j is None:
+                    new_V[r] = [ad * x for x in vr]
+                else:
+                    vj = V[j]
+                    new_V[r] = [ad * vr[c] + b * vj[c] for c in range(D)]
+            V = new_V
+        out_dps = mp.mp.dps + 10
+        for k, node in enumerate(nodes):
+            self._cache[node] = mp.mpf(V[k][k].mid().str(out_dps, radius=False))
+        return self._cache[boxes]
+
+    _cps.SegmentWeight.weight = _arb_weight
+
+
+_install_arb_segment_weight()
 
 CHECKS: list[tuple[str, bool]] = []
 
@@ -198,40 +282,71 @@ def search_layouts(A: int, require_contiguous: bool, all_solutions: bool,
     increasing order, which quotients out the A! relabelling symmetry without
     losing any coupling graph.  Returns (solutions, exhausted)."""
     n = 3 * A
-    need = frozenset(map(frozenset, combinations(range(A), 2)))
-    seq: list[int] = []
+    edge_bit = [[0] * A for _ in range(A)]
+    bit_i = 0
+    for a in range(A):
+        for b in range(a + 1, A):
+            m = 1 << bit_i
+            edge_bit[a][b] = m
+            edge_bit[b][a] = m
+            bit_i += 1
+    full_mask = (1 << bit_i) - 1
+    deg_need = A - 1
+    seq: list[int] = [0] * n
     counts = [0] * A
+    deg = [0] * A
     found: list[list[int]] = []
     state = {"exhausted": True}
 
-    def dfs(pos: int, max_used: int, edges: frozenset):
+    def dfs(pos: int, max_used: int, prev: int, mask: int, missing_edges: int):
         if found and not all_solutions:
             return
         if cap is not None and len(found) >= cap:
             state["exhausted"] = False
             return
-        # Every remaining adjacency can contribute at most one new edge.
-        if len(need - edges) > n - 1 - max(0, pos - 1):
+        rem_slots = n - pos
+        rem_adj = rem_slots if pos > 0 else n - 1
+        if missing_edges > rem_adj:
             return
         if pos == n:
-            if not (need - edges):
+            if mask == full_mask:
                 found.append(list(seq))
             return
-        for lab in range(min(max_used + 1, A - 1) + 1):
-            if counts[lab] == 3:
+        # Exact per-nucleon remaining degree capacity bound:
+        # each remaining occurrence of lab can add at most 2 new edges (1 if placed at last slot),
+        # plus 1 more right now if prev == lab (still at most 2*rem_occ + (prev == lab)).
+        for u in range(A):
+            need_u = deg_need - deg[u]
+            if need_u > 0:
+                rem_u = 3 - counts[u]
+                max_add = 2 * rem_u + (1 if u == prev else 0)
+                if need_u > max_add:
+                    return
+        hi = max_used + 1 if max_used + 1 < A else A - 1
+        for lab in range(hi + 1):
+            c = counts[lab]
+            if c == 3:
                 continue
-            if require_contiguous and counts[lab] > 0 and seq[-1] != lab:
+            if require_contiguous and c > 0 and prev != lab:
                 continue
-            counts[lab] += 1
-            seq.append(lab)
-            nxt = edges
-            if pos > 0 and seq[pos - 1] != lab:
-                nxt = edges | {frozenset((seq[pos - 1], lab))}
-            dfs(pos + 1, max(max_used, lab), nxt)
-            seq.pop()
-            counts[lab] -= 1
+            counts[lab] = c + 1
+            seq[pos] = lab
+            nmax = lab if lab > max_used else max_used
+            if pos > 0 and prev != lab:
+                eb = edge_bit[prev][lab]
+                if not (mask & eb):
+                    deg[prev] += 1
+                    deg[lab] += 1
+                    dfs(pos + 1, nmax, lab, mask | eb, missing_edges - 1)
+                    deg[prev] -= 1
+                    deg[lab] -= 1
+                else:
+                    dfs(pos + 1, nmax, lab, mask, missing_edges)
+            else:
+                dfs(pos + 1, nmax, lab, mask, missing_edges)
+            counts[lab] = c
 
-    dfs(0, -1, frozenset())
+    dfs(0, -1, -1, 0, bit_i)
     return found, state["exhausted"]
 
 
@@ -380,7 +495,7 @@ def main() -> int:
     t_start = time.monotonic()
     print("=" * 78)
     print("  Re-embedding the binding word on 3A strands  (qou-w6x3, option 2 of qou-hxz4)")
-    print(f"  q0 = {Q_50_DIGIT_STR[:26]}…  (proton pin, string)   mp.dps = {mp.mp.dps}")
+    print(f"  q0 = {Q_50_DIGIT_STR[:26]}…  (proton pin, string)   compute_dps: {mp.mp.dps}")
     print("=" * 78)
 
     # ── stage 1: the two coupling structures ────────────────────────────
@@ -686,16 +801,18 @@ def main() -> int:
     mw3_shifts = [-mp.mpf(d) for _c, d, _g in mw3]
     bw3_word, bw3_shifts, _n3 = reembed_binding_3A(['p', 'p', 'n'], h)
     t0 = time.monotonic()
+    mw3_segs = build_segments(mw3_word, q, mw3_shifts)
     for sh in shapes9:
-        chi_lambda_path_sum(sh, 9, mw3_word, q, mw3_shifts)
+        chi_lambda_path_sum(sh, 9, mw3_word, q, mw3_shifts, _segs=mw3_segs)
     t_mass9 = time.monotonic() - t0
     t_bind9 = None
     seg_bind9 = max(len(s["gens"]) for s in segments_of(bw3_word))
     if t_mass9 < args.budget_s:
         t0 = time.monotonic()
         try:
+            bw3_segs = build_segments(bw3_word, q, bw3_shifts)
             for sh in shapes9:
-                chi_lambda_path_sum(sh, 9, bw3_word, q, bw3_shifts)
+                chi_lambda_path_sum(sh, 9, bw3_word, q, bw3_shifts, _segs=bw3_segs)
             t_bind9 = time.monotonic() - t0
         except (MemoryError, KeyboardInterrupt):
             t_bind9 = None

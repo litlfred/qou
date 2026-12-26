@@ -188,12 +188,12 @@ def h2_breit_wheeler_demo():
     sym, alt = h2_psd_check(c1, c_sigma)
     tr_M = h2_markov_trace(c1, c_sigma)
     return {
-        "c_1": float(c1),
-        "c_sigma": float(c_sigma),
-        "sym_eigenvalue_at_q_0": float(sym),
-        "alt_eigenvalue_at_q_0": float(alt),
-        "psd_at_q_0": (sym >= 0) and (alt >= 0),
-        "tr_M_at_q_0": float(tr_M),
+        "c_1": fmt(c1),
+        "c_sigma": fmt(c_sigma),
+        "sym_eigenvalue_at_q_0": fmt(sym),
+        "alt_eigenvalue_at_q_0": fmt(alt),
+        "psd_at_q_0": bool((sym >= 0) and (alt >= 0)),
+        "tr_M_at_q_0": fmt(tr_M),
     }
 
 
@@ -250,11 +250,11 @@ def main():
     print("━━ H_2 demo: σ_0³ trefoil = electron γγ → e⁻e⁺")
     print("─" * 78)
     bw = h2_breit_wheeler_demo()
-    print(f"  T_w = ({bw['c_1']:.4f})·1 + ({bw['c_sigma']:.4f})·σ_0")
-    print(f"  sym eigenvalue at q_0 = {bw['sym_eigenvalue_at_q_0']:.4f}")
-    print(f"  alt eigenvalue at q_0 = {bw['alt_eigenvalue_at_q_0']:.4f}")
+    print(f"  T_w = ({mp.nstr(mp.mpf(bw['c_1']), 6)})·1 + ({mp.nstr(mp.mpf(bw['c_sigma']), 6)})·σ_0")
+    print(f"  sym eigenvalue at q_0 = {mp.nstr(mp.mpf(bw['sym_eigenvalue_at_q_0']), 6)}")
+    print(f"  alt eigenvalue at q_0 = {mp.nstr(mp.mpf(bw['alt_eigenvalue_at_q_0']), 6)}")
     print(f"  PSD at q_0?            = {bw['psd_at_q_0']}")
-    print(f"  tr_M at q_0            = {bw['tr_M_at_q_0']:.4f}")
+    print(f"  tr_M at q_0            = {mp.nstr(mp.mpf(bw['tr_M_at_q_0']), 6)}")
     print()
     print("  Interpretation: σ_0³ is NOT PSD — the alt eigenvalue above is")
     print("  negative.  That is the parity rule, not an accident of q_0:")

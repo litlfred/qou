@@ -140,22 +140,23 @@ WIRING = {
     "40Ca": ("alpha-cluster", "10×4He + 45×c_αα recursion",                 "4He canonical first"),
 }
 
-# B_pred values from the current EXPLORATORY/extrapolated layer (per
-# mass_table_ppb.py default output).  Only used to flag KLR-positivity
-# violations against the EXPLORATORY layer — not to assert framework
-# correctness.
-B_PRED_EXPLORATORY = {
-    "2H":   2.2488,
-    "3H":   8.4686,
-    "3He":  7.4889,
-    "4He":  29.9557,
-    "8Be":  62.3383,
-    "12C":  97.1480,
-    "16O": 134.3846,
-    "20Ne": 174.0483,
-    "24Mg": 216.1389,
-    "40Ca": 408.7713,
-}
+# B_pred values from the current EXPLORATORY/extrapolated layer (read live
+# from committed `mass-table-ppb.witness.json`).  Only used to flag
+# KLR-positivity violations against the EXPLORATORY layer — not to assert
+# framework correctness.
+def _load_b_pred_exploratory() -> dict[str, float]:
+    import json as _json
+    from pathlib import Path as _Path
+    w_path = _Path(__file__).resolve().parent / "mass-table-ppb.witness.json"
+    rows = _json.loads(w_path.read_text(encoding="utf-8"))["data"]["rows"]
+    return {
+        r["sym"]: float(r["B_pred_kashaev_only_MeV"])
+        for r in rows
+        if r.get("B_pred_kashaev_only_MeV") is not None
+    }
+
+
+B_PRED_EXPLORATORY = _load_b_pred_exploratory()
 
 
 def jet_order_classification(err_rel: float) -> str:

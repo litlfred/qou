@@ -102,12 +102,12 @@ def main():
     ]
     best = None
     for name, val in cands:
-        m = abs(float(val/target - 1))*100
+        m = abs(val / target - 1) * 100
         if best is None or m < best[2]:
             best = (name, val, m)
-        print(f"    {name:<22s} = {float(val):>9.4f}  ({m:.1f}% vs 24)")
+        print(f"    {name:<22s} = {float(val):>9.4f}  ({float(m):.1f}% vs 24)")
     print()
-    print(f"  Best torus-knot candidate: {best[0]} = {float(best[1]):.3f} ({best[2]:.1f}%)")
+    print(f"  Best torus-knot candidate: {best[0]} = {float(best[1]):.3f} ({float(best[2]):.1f}%)")
     print()
 
     # ---------------------------------------------------------------
@@ -133,7 +133,7 @@ def main():
     print("=" * 70)
     print()
     print(f"  m_s/m_d = 2[3]_q[4]_q − 1 does NOT reduce to a clean bare")
-    print(f"  torus-knot ratio T(2,5)/T(2,3) (best {best[2]:.0f}% miss).")
+    print(f"  torus-knot ratio T(2,5)/T(2,3) (best {float(best[2]):.0f}% miss).")
     print(f"  This is EXPECTED and informative: the lepton gen-2/gen-1")
     print(f"  ratio is {float(vol/eps):.0f} (bare knot, Vol(4₁)/ℏ²), but the")
     print(f"  quark ratio is ~20 — quark masses are CONFINEMENT-DRESSED.")
@@ -149,25 +149,25 @@ def main():
     w.set_description(
         "Tests whether m_s/m_d = 2[3]_q[4]_q−1 (≈24) derives from a bare "
         "torus-knot ratio T(2,5)/T(2,3). It does NOT (best candidate "
-        f"{best[2]:.0f}% off). Informative negative: the lepton gen-2/gen-1 "
+        f"{float(best[2]):.0f}% off). Informative negative: the lepton gen-2/gen-1 "
         f"ratio is Vol(4₁)/ℏ²≈207 (bare knot) but the quark ratio is ~20 — "
         "quark masses are confinement-dressed, so 2[3]_q[4]_q−1 is a qq̄ "
         "meson-fusion (H₃) property, not an isolated-quark-knot invariant. "
         "The [3]_q[4]_q fusion (#1436) already encodes the confined sector."
     )
     w.set_audit_only("docs/audits/2026-05-28-meson-mass-ratio-derived-vs-fitted.md")
-    w.add_data("target_2x3q4q_minus1", float(target))
-    w.add_data("lepton_gen2_gen1_ratio", float(vol/eps))
-    w.add_data("quark_ms_md_pdg", 20.0)
+    w.add_data("target_2x3q4q_minus1", mp.nstr(target, 30))
+    w.add_data("lepton_gen2_gen1_ratio", mp.nstr(vol / eps, 30))
+    w.add_data("quark_ms_md_pdg", 20)
     w.add_data("best_torus_knot_candidate", best[0])
-    w.add_data("best_torus_knot_miss_pct", best[2])
+    w.add_data("best_torus_knot_miss_pct", mp.nstr(best[2], 30))
     w.add_data("conclusion", "m_s/m_d is confinement-dressed (meson sector), not a bare-knot ratio")
     w.add_assertion("bare_knot_ratio_does_not_match",
                     computed=1 if best[2] > 5 else 0,
                     expected=1, tolerance=0,
                     source="no bare T(2,5)/T(2,3) invariant ratio gives 2[3]_q[4]_q−1 to <5%")
     w.add_assertion("lepton_quark_ratio_tension",
-                    computed=1 if float(vol/eps)/20 > 5 else 0,
+                    computed=1 if (vol / eps) / 20 > 5 else 0,
                     expected=1, tolerance=0,
                     source="lepton gen-2/1 ratio (207) ≫ quark (20): confinement dressing")
     print(f"  Witness: {w.save()}")

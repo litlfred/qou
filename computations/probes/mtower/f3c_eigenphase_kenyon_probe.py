@@ -66,13 +66,16 @@ def main():
     for lab, t in angles:
         for nm, c in (("tan t", mp.tan(t)), ("tan t/2", mp.tan(t / 2)), ("cot t", 1 / mp.tan(t)), ("cot t/2", 1 / mp.tan(t / 2))):
             cands.append((f"{lab}: {nm}", abs(c)))
-    # conductances
-    F11 = {"p": [1.343458505, 1.030013222, 1.39577322, 3.716092888],
-           "n": [1.590449584, 1.490759274, 3.159392654, 15.95727702],
-           "G": [4.037892022, 2.228429843, 1.506640449, 0.5278072968],
-           "bond.p": [2.70416942, 1.582208502, 2.022762044, 5.847871781],
-           "bond.n": [3.199364717, 2.264772051, 4.349966899, 22.55824861],
-           "bond.G": [8.107581682, 3.267810496, 1.571502768, 0.3836208377]}
+    # conductances — parsed live from sibling f11b_derived_form_probe.out.txt
+    f11_path = Path(__file__).resolve().parent / "f11b_derived_form_probe.out.txt"
+    F11 = {}
+    for line in f11_path.read_text(encoding="utf-8").splitlines():
+        if "r~_k =" in line and ":" in line:
+            label = line.split(":", 1)[0].strip()
+            rhs = line.split("r~_k =", 1)[1].strip().split()
+            if label in ("p", "n", "G", "bond.p", "bond.n", "bond.G"):
+                F11[label] = rhs
+    assert len(F11) == 6, f"Expected 6 F11b conductance rows in {f11_path}, got {sorted(F11)}"
     cond = []
     for k, vals in F11.items():
         for i, r in enumerate(vals):

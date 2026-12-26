@@ -15,7 +15,8 @@
   "title": "The $(-2,3,7)$ pretzel saddle is the $5_2$ unit, and its class is minus the $5_2$ class minus a reflection element",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pre-archimedean-five-two-bloch-class",
-    "papers/quantum-observable-universe/blocks/prop-pre-archimedean-figure-eight-bloch-class"
+    "papers/quantum-observable-universe/blocks/prop-pre-archimedean-figure-eight-bloch-class",
+    "papers/quantum-observable-universe/blocks/cor-five-two-triangulation-classes-agree"
   ],
   "cites": [
     "references/suslin1991",
@@ -31,7 +32,7 @@
     "dilogarithm",
     "state-integral"
   ],
-  "leanRef": "qou:QOU.Archimedean.PretzelBloch.pretzel_bloch_class_statement",
+  "leanRef": "qou:QOU.Archimedean.PretzelFiveTwoComparison.pretzel_five_two_statement",
   "text": "pre-archimedean-pretzel-237-bloch-class.md",
   "provenance": "authored"
 }

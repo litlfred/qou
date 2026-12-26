@@ -1,25 +1,25 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T11:23:12.807963+00:00",
-  "commitSha": "cfd5362382e0e03fa2d1cf969e0bb614ff179a62",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T03:15:33.586907+00:00",
+  "commitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "assertions": [
     {
       "name": "partition_sum_equals_recursive_reducer",
-      "computed": "2.318557111357971772035545985982162928155029111514092274926147283400675e-30",
-      "expected": 0.0,
+      "computed": "2.31855711135797193183971820015962614318952784593456710595477e-30",
+      "expected": 0,
       "passed": true,
-      "tolerance": "1e-10",
+      "tolerance": "0.000000000100000000000000000000000000000000000000000000000000000000000",
       "unit": "max over 5 test braids of |Σ_λ y_λ(q_0)·χ_λ(β) − tr_M(β) via recursive reducer|",
       "source": "Wedderburn-Artin decomposition H_n(q) ≅ ⊕_λ M_{f^λ}(ℂ) combined with Wenzl 1988 Schur principal specialization for y_λ(q)."
     }
   ],
   "allPassed": true,
-  "durationMs": 493,
+  "durationMs": 1039,
   "computation": "q-hecke-seminormal-character-closure-probe",
   "scriptFile": "q_hecke_seminormal_character_closure_probe.py",
-  "scriptHash": "d8898e804a79",
-  "scriptCommitSha": "789481516761c41a7310863b11172b81af3b6707",
+  "scriptHash": "9eb69367fd26",
+  "scriptCommitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,14 +27,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -47,7 +45,7 @@
   "parameters": {
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",
     "num_test_cases": 5,
-    "max_residue_across_tests": 2.3185571113579718e-30
+    "max_residue_across_tests": "2.318557111357971931839718e-30"
   },
   "data": {
     "per_test_results": [
@@ -55,27 +53,27 @@
         "label": "H_3 identity",
         "n": 3,
         "word": [],
-        "lhs_partition_sum": 1.0,
-        "rhs_recursive_reducer": 1.0,
-        "residue": 0.0,
+        "lhs_partition_sum": "1.0",
+        "rhs_recursive_reducer": "1.0",
+        "residue": "0.0",
         "per_lambda_contributions": [
           {
             "shape": "(3,)",
-            "y_lambda_at_q0": 0.5054042265039308,
-            "chi_lambda": 1.0,
-            "contribution": 0.5054042265039308
+            "y_lambda_at_q0": "0.50540422650393080318755870324",
+            "chi_lambda": "1.0",
+            "contribution": "0.50540422650393080318755870324"
           },
           {
             "shape": "(2, 1)",
-            "y_lambda_at_q0": 0.2472978867480346,
-            "chi_lambda": 2.0,
-            "contribution": 0.4945957734960692
+            "y_lambda_at_q0": "0.24729788674803459840622064838",
+            "chi_lambda": "2.0",
+            "contribution": "0.49459577349606919681244129676"
           },
           {
             "shape": "(1, 1, 1)",
-            "y_lambda_at_q0": 0.0,
-            "chi_lambda": 1.0,
-            "contribution": 0.0
+            "y_lambda_at_q0": "0.0",
+            "chi_lambda": "1.0",
+            "contribution": "0.0"
           }
         ]
       },
@@ -85,27 +83,27 @@
         "word": [
           1
         ],
-        "lhs_partition_sum": 0.6126880371464652,
-        "rhs_recursive_reducer": 0.6126880371464652,
-        "residue": 5.7560079650273875e-31,
+        "lhs_partition_sum": "0.612688037146465251595829863945",
+        "rhs_recursive_reducer": "0.612688037146465251595829863946",
+        "residue": "5.756007965027387876865229e-31",
         "per_lambda_contributions": [
           {
             "shape": "(3,)",
-            "y_lambda_at_q0": 0.5054042265039308,
-            "chi_lambda": 1.1099785827513808,
-            "contribution": 0.5609878670513909
+            "y_lambda_at_q0": "0.50540422650393080318755870324",
+            "chi_lambda": "1.10997858275138080759166909561",
+            "contribution": "0.560987867051390966219013866649"
           },
           {
             "shape": "(2, 1)",
-            "y_lambda_at_q0": 0.2472978867480346,
-            "chi_lambda": 0.2090602987956393,
-            "contribution": 0.051700170095074285
+            "y_lambda_at_q0": "0.24729788674803459840622064838",
+            "chi_lambda": "0.20906029879563931543084621313",
+            "contribution": "0.0517001700950742853768159972967"
           },
           {
             "shape": "(1, 1, 1)",
-            "y_lambda_at_q0": 0.0,
-            "chi_lambda": -0.9009182839557415,
-            "contribution": 0.0
+            "y_lambda_at_q0": "0.0",
+            "chi_lambda": "-0.900918283955741492160822882481",
+            "contribution": "0.0"
           }
         ]
       },
@@ -116,27 +114,27 @@
           1,
           2
         ],
-        "lhs_partition_sum": 0.3753866308623884,
-        "rhs_recursive_reducer": 0.3753866308623884,
-        "residue": 8.080947632473012e-31,
+        "lhs_partition_sum": "0.375386630862388383999372303378",
+        "rhs_recursive_reducer": "0.375386630862388383999372303379",
+        "residue": "8.08094763247301229855709e-31",
         "per_lambda_contributions": [
           {
             "shape": "(3,)",
-            "y_lambda_at_q0": 0.5054042265039308,
-            "chi_lambda": 1.232052454166764,
-            "contribution": 0.622684517610423
+            "y_lambda_at_q0": "0.50540422650393080318755870324",
+            "chi_lambda": "1.23205245416676393126980451354",
+            "contribution": "0.622684517610422982405592951758"
           },
           {
             "shape": "(2, 1)",
-            "y_lambda_at_q0": 0.2472978867480346,
-            "chi_lambda": -1.0,
-            "contribution": -0.2472978867480346
+            "y_lambda_at_q0": "0.24729788674803459840622064838",
+            "chi_lambda": "-1.0",
+            "contribution": "-0.24729788674803459840622064838"
           },
           {
             "shape": "(1, 1, 1)",
-            "y_lambda_at_q0": 0.0,
-            "chi_lambda": 0.811653754365758,
-            "contribution": 0.0
+            "y_lambda_at_q0": "0.0",
+            "chi_lambda": "0.811653754365758058132214822142",
+            "contribution": "0.0"
           }
         ]
       },
@@ -149,27 +147,27 @@
           1,
           -2
         ],
-        "lhs_partition_sum": 0.280195642272695,
-        "rhs_recursive_reducer": 0.280195642272695,
-        "residue": 4.797004164982107e-31,
+        "lhs_partition_sum": "0.280195642272694981433122577576",
+        "rhs_recursive_reducer": "0.280195642272694981433122577576",
+        "residue": "4.797004164982107177536283e-31",
         "per_lambda_contributions": [
           {
             "shape": "(3,)",
-            "y_lambda_at_q0": 0.5054042265039308,
-            "chi_lambda": 1.0,
-            "contribution": 0.5054042265039308
+            "y_lambda_at_q0": "0.50540422650393080318755870324",
+            "chi_lambda": "1.0",
+            "contribution": "0.50540422650393080318755870324"
           },
           {
             "shape": "(2, 1)",
-            "y_lambda_at_q0": 0.2472978867480346,
-            "chi_lambda": -0.9106773502706678,
-            "contribution": -0.22520858423123583
+            "y_lambda_at_q0": "0.24729788674803459840622064838",
+            "chi_lambda": "-0.910677350270667723245624754038",
+            "contribution": "-0.225208584231235821754436125664"
           },
           {
             "shape": "(1, 1, 1)",
-            "y_lambda_at_q0": 0.0,
-            "chi_lambda": 1.0,
-            "contribution": 0.0
+            "y_lambda_at_q0": "0.0",
+            "chi_lambda": "1.0",
+            "contribution": "0.0"
           }
         ]
       },
@@ -184,27 +182,27 @@
           1,
           2
         ],
-        "lhs_partition_sum": 1.4398017606143798,
-        "rhs_recursive_reducer": 1.4398017606143798,
-        "residue": 2.3185571113579718e-30,
+        "lhs_partition_sum": "1.4398017606143798245792525904",
+        "rhs_recursive_reducer": "1.4398017606143798245792525904",
+        "residue": "2.318557111357971931839718e-30",
         "per_lambda_contributions": [
           {
             "shape": "(3,)",
-            "y_lambda_at_q0": 0.5054042265039308,
-            "chi_lambda": 1.870198026749108,
-            "contribution": 0.9452059871183106
+            "y_lambda_at_q0": "0.50540422650393080318755870324",
+            "chi_lambda": "1.8701980267491080179993308839",
+            "contribution": "0.945205987118310627766811293638"
           },
           {
             "shape": "(2, 1)",
-            "y_lambda_at_q0": 0.2472978867480346,
-            "chi_lambda": 2.0,
-            "contribution": 0.4945957734960692
+            "y_lambda_at_q0": "0.24729788674803459840622064838",
+            "chi_lambda": "2.0",
+            "contribution": "0.49459577349606919681244129676"
           },
           {
             "shape": "(1, 1, 1)",
-            "y_lambda_at_q0": 0.0,
-            "chi_lambda": 0.5347027350564907,
-            "contribution": 0.0
+            "y_lambda_at_q0": "0.0",
+            "chi_lambda": "0.534702735056490693741653493",
+            "contribution": "0.0"
           }
         ]
       }

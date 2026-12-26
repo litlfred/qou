@@ -331,6 +331,8 @@ print("-" * 72)
 def mol_E(*bonds):
     return sum(bond_results[b]['E'] * n for b, n in bonds)
 
+from experimental_constants import D0_CO2_DOUBLE_EV  # noqa: E402
+
 molecules = [
     ("H₂",    [("H-H",1)],                         _NI.D0_H2_EV),
     ("H₂O",   [("O-H",2)],                         9.51),
@@ -339,7 +341,7 @@ molecules = [
     ("C₂H₆",  [("C-C",1),("C-H",6)],              29.7),
     ("C₂H₄",  [("C-C",1),("C-H",4)],              23.1),
     ("CO",     [("C-O",3)],                        _NI.D0_CO_EV),
-    ("CO₂",   [("C-O",4)],                        16.56),
+    ("CO₂",   [("C-O",4)],                        2 * float(D0_CO2_DOUBLE_EV)),
     ("C₆H₆",  [("C-C",3),("C-C",3),("C-H",6)],   57.4),
     ("C₃H₈",  [("C-C",2),("C-H",8)],              42.0),
 ]

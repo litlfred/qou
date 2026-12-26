@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/quantum-observable-universes/dirac-square-varying-parameter",
-    "path": "folio/quantum-observable-universe/quantum-observable-universes/dirac-square-varying-parameter"
+    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/dirac-square-varying-parameter",
+    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/dirac-square-varying-parameter"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -40,6 +40,21 @@
         "reviewed_sha": "609757ca664406e4ccf11a00479457a3f145fb11",
         "evidence": "Re-review of item 6 (supersedes my 55a62788bb0 fail): statement now assumes iota A-linear (iota(q^-1 w) = q^-1 iota(w)) and iota o pi_H = 0; Lean twist_comp_contraction_central takes hH : (1 - piV) >> iota = 0 and hlin : LY >> iota = iota >> LZ, proves ((1 - piV) >> LY + piV) >> iota = iota, i.e. iota o (q^-1 pi_H + pi_V) = iota for varying q-hat; scalar twist_comp_contraction is its corollary. Items 1-5 unchanged (dirac_square_varying_parameter). T2DiracVaryingParameter.lean compiles lean-direct, rc=0, 0 sorry.",
         "notes": "Head 609757ca66. Retargeted base to main (parent #13361 merged); branch conflicts with main and needs a merge of main (not done here: depth-1 fetch rule leaves no merge base)."
+      },
+      {
+        "field_hash": {
+          "md": "20463390daf3",
+          "ts": "485334072c28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

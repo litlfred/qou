@@ -193,7 +193,7 @@ fn registry() -> Vec<RegistryEntry> {
             braid: BraidRep::Letters(vec![1, -2, 1, 1, 1, -2]),
             rho_factor: 1,
             methodology: cert::Methodology::ManualHistoricalVolumeMatch,
-            b_ame_mev: Some(2.2246),
+            b_ame_mev: Some(hecke_engine::kg::value_f64(&qou_constants::ame2020::B_2H_MEV)), // AME2020 B(2H), KG library/ame-2020
         },
         RegistryEntry {
             name: "tritium-3H",
@@ -238,7 +238,7 @@ fn registry() -> Vec<RegistryEntry> {
             ]),
             rho_factor: 1,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(2.2246),
+            b_ame_mev: Some(hecke_engine::kg::value_f64(&qou_constants::ame2020::B_2H_MEV)), // AME2020 B(2H), KG library/ame-2020
         },
         RegistryEntry {
             name: "tritium-canonical-3A",
@@ -347,7 +347,7 @@ fn registry() -> Vec<RegistryEntry> {
             ]),
             rho_factor: 6,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(31.99405),
+            b_ame_mev: hecke_engine::kg::ame_binding_mev(3, 3), // AME2020 B(6Li), KG library/ame-2020
         },
     ]
 }

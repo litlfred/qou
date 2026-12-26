@@ -1,3 +1,4 @@
+import MathlibExt.RegularRootOfUnity
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
@@ -12,8 +13,9 @@ Bean `hkmt` (restated, see below), parents `rtep`, `bwsc`.
 
 ## What is proved
 
-Fix a commutative ring `R` without zero divisors (for instance `ℤ[ζ]`), a level `k : ℕ`, put
-`ℓ = k + 2`, and let `ζ ∈ Rˣ` be a primitive `2ℓ`-th root of unity. No field, no ordering, no `ℝ`,
+Fix a commutative ring `R`, a level `k : ℕ`, put `ℓ = k + 2`, and let `ζ ∈ Rˣ` have order `2ℓ` with
+`ζ^j − 1` not a zero divisor for `0 < j < 2ℓ` (`MathlibExt.RegularRoot`; in a domain, for instance
+`ℤ[ζ]`, every primitive `2ℓ`-th root of unity is one). No field, no ordering, no `ℝ`,
 no `ℂ`: everything is cyclotomic algebra over `R` (AGENTS.md §7c, base ring). The simple objects of
 the semisimplified Temperley–Lieb category at `q = ζ` (equivalently, of the type-`A₁` quotient of the
 Hecke category, Wenzl's quotient of `H_n(ζ²)` with at most two rows) are the Jones–Wenzl idempotents
@@ -30,7 +32,8 @@ division, by `[0] = 0`, `[n+1] = ζⁿ + ζ⁻¹[n]` (so `[n] = ζ^{n−1} + ζ^
 * `sMatrix_mul_self` — the modular `S`-matrix `S_{ij} = [(i+1)(j+1)]` satisfies
   `(ζ − ζ⁻¹)²·S² = −2ℓ·1`, that is `S² = D²·1` with `D² = −2ℓ/(ζ − ζ⁻¹)²` in the fraction field.
 * `globalDimSq_eq` — `(ζ − ζ⁻¹)²·Σ_{j=0}^{k} [j+1]² = −2ℓ`: the global dimension in closed form.
-* `sMatrix_det_ne_zero` — `det S ≠ 0`, so `S` is invertible over the fraction field (and over `R`
+* `sMatrix_det_regular` — `det S` is not a zero divisor, so `S` is invertible over the total ring of
+  fractions (and over `R`
   itself once `2ℓ` and `ζ − ζ⁻¹` are units, `isUnit_det_sMatrix`). Invertibility of `S` is exactly
   the nondegeneracy of the braiding: the semisimplified category is **modular** (Turaev,
   Bakalov–Kirillov Thm 3.1.17).
@@ -41,7 +44,7 @@ Gauss sum `G = Σ_{c<2ℓ} ω^{c²}`:
 * `sMatrix_twist` — `δ·STS = −G·T⁻¹ST⁻¹`, `δ = ζ − ζ⁻¹` (completing the square in the Gauss sum).
 * `sMatrix_tMatrix_cube` — `δ·(ST)³ = −G·S²`, i.e. `(ST)³ = p₊·S²` with `p₊ = −G/δ`. Together with
   `S² = D²·1` these are the defining relations of the projective `SL₂(ℤ)` representation.
-* `gaussSum_ne_zero` — `G ≠ 0`, so `p₊` is a genuine nonzero scalar.
+* `gaussSum_regular` — `G` is not a zero divisor, so `p₊` is a genuine nonzero scalar.
 
 Fusion, on dimensions `a = i + 1`:
 
@@ -51,7 +54,7 @@ Fusion, on dimensions `a = i + 1`:
   `Σ_x (S̃(a,x)S̃(b,x)/S̃(1,x))·S̃(x,c) = −2ℓ·N_{ab}^c` with `N_{ab}^c = 1` iff `|a−b| < c < a+b`,
   `a + b + c < 2ℓ` and `a + b + c` odd, and `0` otherwise (`fusionRule`).
 
-The proofs use only that `ζ` is a primitive `2ℓ`-th root of unity: the full character sum over
+The proofs use only that `ζ` is a regular root of order `2ℓ`: the full character sum over
 `ℤ/2ℓ` is a geometric series, and the reflection `c ↦ 2ℓ − c` (which flips the sign of `S̃`) folds it
 onto the `ℓ − 1` simples.
 
@@ -80,11 +83,10 @@ Refs:
 
 namespace QOU.HeckeTemperleyLieb.TLRootOfUnity
 
-open Finset
+open Finset MathlibExt
 
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R : Type*} [CommRing R]
 
-omit [IsDomain R] in
 /-- `ζ^x·ζ^y = ζ^{x+y}` on values of units. -/
 theorem val_zpow_mul_val_zpow (ζ : Rˣ) (x y : ℤ) :
     ((ζ ^ x : Rˣ) : R) * ((ζ ^ y : Rˣ) : R) = ((ζ ^ (x + y) : Rˣ) : R) := by
@@ -96,25 +98,23 @@ def tildeS (ζ : Rˣ) (a b : ℕ) : R :=
 
 /-- **Character sum.** For a primitive `N`-th root of unity and any integer `m`,
 `Σ_{c<N} ζ^{mc}` is `N` if `N ∣ m` and `0` otherwise. -/
-theorem sum_zpow_mul {ζ : Rˣ} {N : ℕ} (hζ : IsPrimitiveRoot ζ N) (m : ℤ) :
+theorem sum_zpow_mul {ζ : Rˣ} {N : ℕ} (hζ : RegularRoot ζ N) (m : ℤ) :
     ∑ c ∈ range N, ((ζ ^ (m * c) : Rˣ) : R) = if (N : ℤ) ∣ m then (N : R) else 0 := by
   have hterm : ∀ c : ℕ, ((ζ ^ (m * c) : Rˣ) : R) = (((ζ ^ m : Rˣ) : R)) ^ c := by
     intro c; rw [zpow_mul, zpow_natCast, Units.val_pow_eq_pow_val]
   simp_rw [hterm]
   split_ifs with hdvd
-  · have h1 : ζ ^ m = 1 := (hζ.zpow_eq_one_iff_dvd m).mpr hdvd
+  · have h1 : ζ ^ m = 1 := (hζ.primitive.zpow_eq_one_iff_dvd m).mpr hdvd
     simp [h1]
-  · have h1 : ((ζ ^ m : Rˣ) : R) ≠ 1 := by
-      rw [Ne, Units.val_eq_one]
-      exact fun h => hdvd ((hζ.zpow_eq_one_iff_dvd m).mp h)
+  · rcases Nat.eq_zero_or_pos N with rfl | hN0
+    · simp
     have hN : (((ζ ^ m : Rˣ) : R)) ^ N = 1 := by
       rw [← Units.val_pow_eq_pow_val, ← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul,
-        zpow_natCast, hζ.pow_eq_one, one_zpow, Units.val_one]
+        zpow_natCast, hζ.primitive.pow_eq_one, one_zpow, Units.val_one]
     have hgeom := geom_sum_mul (((ζ ^ m : Rˣ) : R)) N
     rw [hN, sub_self] at hgeom
-    exact (mul_eq_zero.mp hgeom).resolve_right (sub_ne_zero.mpr h1)
+    exact mem_nonZeroDivisors_iff_right.1 (hζ.zpow_regular hN0 hdvd) _ hgeom
 
-omit [IsDomain R] in
 /-- Pointwise expansion of `S̃(a,c)·S̃(c,b)` into four characters. -/
 theorem tildeS_mul_expand (ζ : Rˣ) (a b c : ℕ) :
     tildeS ζ a c * tildeS ζ c b =
@@ -125,7 +125,7 @@ theorem tildeS_mul_expand (ζ : Rˣ) (a b c : ℕ) :
   ring_nf
 
 /-- **Full character sum** over `ℤ/N`. -/
-theorem sum_tildeS_mul_full {ζ : Rˣ} {N : ℕ} (hζ : IsPrimitiveRoot ζ N) (a b : ℕ) :
+theorem sum_tildeS_mul_full {ζ : Rˣ} {N : ℕ} (hζ : RegularRoot ζ N) (a b : ℕ) :
     ∑ c ∈ range N, tildeS ζ a c * tildeS ζ c b =
       (if (N : ℤ) ∣ ((a : ℤ) + b) then (N : R) else 0)
         + (if (N : ℤ) ∣ (-((a : ℤ) + b)) then (N : R) else 0)
@@ -133,16 +133,13 @@ theorem sum_tildeS_mul_full {ζ : Rˣ} {N : ℕ} (hζ : IsPrimitiveRoot ζ N) (a
         - (if (N : ℤ) ∣ ((b : ℤ) - a) then (N : R) else 0) := by
   simp_rw [tildeS_mul_expand, sum_sub_distrib, sum_add_distrib, sum_zpow_mul hζ]
 
-omit [IsDomain R] in
 /-- `S̃(a,0) = 0`. -/
 @[simp] theorem tildeS_zero_right (ζ : Rˣ) (a : ℕ) : tildeS ζ a 0 = 0 := by simp [tildeS]
 
-omit [IsDomain R] in
 /-- `S̃` is symmetric. -/
 theorem tildeS_comm (ζ : Rˣ) (a b : ℕ) : tildeS ζ a b = tildeS ζ b a := by
   unfold tildeS; rw [mul_comm]
 
-omit [IsDomain R] in
 /-- **Reflection** `c ↦ N − c` flips the sign of `S̃`. -/
 theorem tildeS_reflect {ζ : Rˣ} {N : ℕ} (hζ : IsPrimitiveRoot ζ N) (a c : ℕ)
     (hc : c ≤ N) : tildeS ζ a (N - c) = -tildeS ζ a c := by
@@ -157,19 +154,11 @@ theorem tildeS_reflect {ζ : Rˣ} {N : ℕ} (hζ : IsPrimitiveRoot ζ N) (a c : 
   ring
 
 /-- `ζ^ℓ = −1` for a primitive `2ℓ`-th root of unity. -/
-theorem pow_half_eq_neg_one {ζ : Rˣ} {ℓ : ℕ} (hℓ : 0 < ℓ) (hζ : IsPrimitiveRoot ζ (2 * ℓ)) :
-    ζ ^ ℓ = -1 := by
-  have hζR : IsPrimitiveRoot (ζ : R) (2 * ℓ) := IsPrimitiveRoot.coe_units_iff.mpr hζ
-  have hsq : (ζ : R) ^ ℓ * (ζ : R) ^ ℓ = 1 := by rw [← pow_add, ← two_mul, hζR.pow_eq_one]
-  have hne : (ζ : R) ^ ℓ ≠ 1 := hζR.pow_ne_one_of_pos_of_lt (by omega) (by omega)
-  apply Units.ext
-  rw [Units.val_pow_eq_pow_val, Units.val_neg, Units.val_one]
-  rcases mul_self_eq_one_iff.mp hsq with h | h
-  · exact absurd h hne
-  · exact h
+theorem pow_half_eq_neg_one {ζ : Rˣ} {ℓ : ℕ} (hℓ : 0 < ℓ) (hζ : RegularRoot ζ (2 * ℓ)) :
+    ζ ^ ℓ = -1 := hζ.pow_half hℓ
 
 /-- The kernel vanishes on the boundary weight `a = ℓ`: `S̃(ℓ, b) = 0`. -/
-theorem tildeS_half_left {ζ : Rˣ} {ℓ : ℕ} (hℓ : 0 < ℓ) (hζ : IsPrimitiveRoot ζ (2 * ℓ)) (b : ℕ) :
+theorem tildeS_half_left {ζ : Rˣ} {ℓ : ℕ} (hℓ : 0 < ℓ) (hζ : RegularRoot ζ (2 * ℓ)) (b : ℕ) :
     tildeS ζ ℓ b = 0 := by
   have hm : ζ ^ (ℓ : ℤ) = -1 := by rw [zpow_natCast]; exact pow_half_eq_neg_one hℓ hζ
   unfold tildeS
@@ -178,7 +167,7 @@ theorem tildeS_half_left {ζ : Rˣ} {ℓ : ℕ} (hℓ : 0 < ℓ) (hζ : IsPrimit
 
 /-- **Folding.** For a primitive `2(k+2)`-th root, the full character sum is twice the sum over the
 `k + 1` simple weights `1, …, k+1`. -/
-theorem sum_full_eq_two_mul_half {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2)))
+theorem sum_full_eq_two_mul_half {ζ : Rˣ} (k : ℕ) (hζ : RegularRoot ζ (2 * (k + 2)))
     (a b : ℕ) :
     ∑ c ∈ range (2 * (k + 2)), tildeS ζ a c * tildeS ζ c b =
       2 * ∑ j ∈ range (k + 1), tildeS ζ a (j + 1) * tildeS ζ (j + 1) b := by
@@ -187,7 +176,8 @@ theorem sum_full_eq_two_mul_half {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ 
   have hrefl : ∀ c, c ≤ N → f (N - c) = f c := by
     intro c hc
     simp only [hf]
-    rw [tildeS_reflect hζ a c hc, tildeS_comm ζ (N - c) b, tildeS_reflect hζ b c hc,
+    rw [tildeS_reflect hζ.primitive a c hc, tildeS_comm ζ (N - c) b,
+      tildeS_reflect hζ.primitive b c hc,
       tildeS_comm ζ b c]
     ring
   have hsplit : N = (k + 3) + (k + 1) := by omega
@@ -208,23 +198,27 @@ theorem sum_full_eq_two_mul_half {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ 
     omega
   rw [hsecond]; ring
 
-/-- `(2(k+2) : R) ≠ 0` when `R` holds a primitive `2(k+2)`-th root of unity. -/
-theorem natCast_two_ell_ne_zero {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) :
-    (2 * ((k : R) + 2)) ≠ 0 := by
-  haveI : NeZero (2 * (k + 2)) := ⟨by omega⟩
-  have hNK : ((2 * (k + 2) : ℕ) : R) ≠ 0 :=
-    ((IsPrimitiveRoot.coe_units_iff.mpr hζ).neZero').out
-  push_cast at hNK; exact hNK
+/-- `2(k+2)` is not a zero divisor when `R` holds a regular root of order `2(k+2)`. -/
+theorem natCast_two_ell_regular {ζ : Rˣ} (k : ℕ) (hζ : RegularRoot ζ (2 * (k + 2))) :
+    (2 * ((k : R) + 2)) ∈ nonZeroDivisors R := by
+  have h := hζ.natCast_regular (by omega)
+  push_cast at h; exact h
+
+theorem two_regular {ζ : Rˣ} (k : ℕ) (hζ : RegularRoot ζ (2 * (k + 2))) :
+    (2 : R) ∈ nonZeroDivisors R :=
+  (mul_mem_nonZeroDivisors (a := (2 : R)) (b := (k : R) + 2)).1 (natCast_two_ell_regular k hζ) |>.1
+
+/-- Cancelling a factor that is not a zero divisor. -/
+theorem cancel_regular {a b c : R} (ha : a ∈ nonZeroDivisors R) (h : a * b = a * c) : b = c :=
+  (mul_cancel_left_mem_nonZeroDivisors ha).1 h
 
 /-- **Nondegeneracy kernel, every level.** For `i, m ≤ k` and `ζ` a primitive `2(k+2)`-th root of
 unity, `Σ_{j=0}^{k} S̃(i+1, j+1)·S̃(j+1, m+1) = −2(k+2)·δ_{im}`. -/
-theorem tildeS_mul_tildeS {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2)))
+theorem tildeS_mul_tildeS {ζ : Rˣ} (k : ℕ) (hζ : RegularRoot ζ (2 * (k + 2)))
     {i m : ℕ} (hi : i ≤ k) (hm : m ≤ k) :
     ∑ j ∈ range (k + 1), tildeS ζ (i + 1) (j + 1) * tildeS ζ (j + 1) (m + 1) =
       if i = m then -(2 * ((k : R) + 2)) else 0 := by
-  have hNK := natCast_two_ell_ne_zero k hζ
-  have h2 : (2 : R) ≠ 0 := by
-    intro h; apply hNK; rw [h, zero_mul]
+  have h2 := two_regular k hζ
   have hfull := sum_tildeS_mul_full hζ (i + 1) (m + 1)
   rw [sum_full_eq_two_mul_half k hζ] at hfull
   have hc1 : ¬ ((2 * (k + 2) : ℕ) : ℤ) ∣ (((i + 1 : ℕ) : ℤ) + ((m + 1 : ℕ) : ℤ)) := by
@@ -247,26 +241,25 @@ theorem tildeS_mul_tildeS {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k
     rw [if_pos him]
     have : (2 : R) * (∑ j ∈ range (k + 1), tildeS ζ (i + 1) (j + 1) * tildeS ζ (j + 1) (m + 1))
         = 2 * (-(2 * ((k : R) + 2))) := by rw [hfull]; push_cast; ring
-    exact mul_left_cancel₀ h2 this
+    exact cancel_regular h2 this
   · rw [if_neg (fun h => him (hc3.mp h)), if_neg (fun h => him (hc4.mp h))] at hfull
     rw [if_neg him]
     have : (2 : R) * (∑ j ∈ range (k + 1), tildeS ζ (i + 1) (j + 1) * tildeS ζ (j + 1) (m + 1))
         = 2 * 0 := by rw [hfull]; ring
-    exact mul_left_cancel₀ h2 this
+    exact cancel_regular h2 this
 
 /-! ### Normalised modular data (no division) -/
 
 /-- `ζ − ζ⁻¹`, the denominator of the quantum integers. -/
 def qDelta (ζ : Rˣ) : R := (ζ : R) - ((ζ⁻¹ : Rˣ) : R)
 
-omit [IsDomain R] in
-/-- `ζ − ζ⁻¹ ≠ 0` for a primitive `2(k+2)`-th root (order `≥ 4 > 2`). -/
-theorem qDelta_ne_zero {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) : qDelta ζ ≠ 0 := by
-  intro h
-  have h2 : ζ ^ 2 = 1 := by
-    have : ζ = ζ⁻¹ := Units.ext (sub_eq_zero.mp h)
-    rw [sq]; nth_rewrite 2 [this]; exact mul_inv_cancel ζ
-  exact hζ.pow_ne_one_of_pos_of_lt (by norm_num) (by omega) h2
+/-- `ζ − ζ⁻¹ = ζ⁻¹(ζ² − 1)` is not a zero divisor for a regular root of order `2(k+2) > 2`. -/
+theorem qDelta_regular {ζ : Rˣ} (k : ℕ) (hζ : RegularRoot ζ (2 * (k + 2))) :
+    qDelta ζ ∈ nonZeroDivisors R := by
+  have e : qDelta ζ = ((ζ⁻¹ : Rˣ) : R) * ((ζ : R) ^ 2 - 1) := by
+    unfold qDelta; linear_combination (-(ζ : R)) * ζ.inv_mul
+  rw [e]
+  exact mul_mem ζ⁻¹.isUnit.mem_nonZeroDivisors (hζ.regular 2 two_pos (by omega))
 
 /-- The balanced quantum integer, division-free: `[0] = 0`, `[n+1] = ζⁿ + ζ⁻¹·[n]`, so
 `[n] = ζ^{n−1} + ζ^{n−3} + ⋯ + ζ^{1−n}`. -/
@@ -274,7 +267,6 @@ def qIntBal (ζ : Rˣ) : ℕ → R
   | 0 => 0
   | n + 1 => ((ζ ^ (n : ℤ) : Rˣ) : R) + ((ζ⁻¹ : Rˣ) : R) * qIntBal ζ n
 
-omit [IsDomain R] in
 /-- `(ζ − ζ⁻¹)·[n] = ζⁿ − ζ⁻ⁿ`. -/
 theorem qDelta_mul_qInt (ζ : Rˣ) (n : ℕ) :
     qDelta ζ * qIntBal ζ n = ((ζ ^ (n : ℤ) : Rˣ) : R) - ((ζ ^ (-(n : ℤ)) : Rˣ) : R) := by
@@ -291,7 +283,6 @@ theorem qDelta_mul_qInt (ζ : Rˣ) (n : ℕ) :
     push_cast
     ring_nf
 
-omit [IsDomain R] in
 theorem tildeS_eq_qDelta_mul_qInt (ζ : Rˣ) (a b : ℕ) :
     tildeS ζ a b = qDelta ζ * qIntBal ζ (a * b) := by
   rw [qDelta_mul_qInt]; unfold tildeS; push_cast; rfl
@@ -303,7 +294,7 @@ def sMatrix (ζ : Rˣ) (k : ℕ) : Matrix (Fin (k + 1)) (Fin (k + 1)) R :=
 
 /-- **`S² = D²·1`, cleared of denominators:** `(ζ − ζ⁻¹)²·S² = −2(k+2)·1`. Charge conjugation is
 trivial for type `A₁`, so this is the full `S² = D²·C` relation. -/
-theorem sMatrix_mul_self {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) :
+theorem sMatrix_mul_self {ζ : Rˣ} (k : ℕ) (hζ : RegularRoot ζ (2 * (k + 2))) :
     qDelta ζ ^ 2 • (sMatrix ζ k * sMatrix ζ k) =
       (-(2 * ((k : R) + 2))) • (1 : Matrix (Fin (k + 1)) (Fin (k + 1)) R) := by
   ext i m
@@ -325,7 +316,7 @@ theorem sMatrix_mul_self {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k 
 
 /-- **Global dimension in closed form:** `(ζ − ζ⁻¹)²·Σ_{j=0}^{k} [j+1]² = −2(k+2)`. This is the
 `(0,0)` entry of `S² = D²·1`, since `S_{0j} = [j+1]` is the quantum dimension of `f_j`. -/
-theorem globalDimSq_eq {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) :
+theorem globalDimSq_eq {ζ : Rˣ} (k : ℕ) (hζ : RegularRoot ζ (2 * (k + 2))) :
     qDelta ζ ^ 2 * ∑ j ∈ range (k + 1), qIntBal ζ (j + 1) ^ 2 = -(2 * ((k : R) + 2)) := by
   have h := congrFun (congrFun (sMatrix_mul_self k hζ) 0) 0
   simp only [Matrix.smul_apply, Matrix.mul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one,
@@ -333,19 +324,24 @@ theorem globalDimSq_eq {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 
   rw [← h, Fin.sum_univ_eq_sum_range (fun j => qIntBal ζ (j + 1) * qIntBal ζ (j + 1))]
   congr 1; apply sum_congr rfl; intro j _; ring
 
-/-- **Modularity (nondegeneracy).** `det S ≠ 0` for every level `k`, over every domain holding a
-primitive `2(k+2)`-th root of unity; so `S` is invertible over the fraction field. -/
-theorem sMatrix_det_ne_zero {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) :
-    (sMatrix ζ k).det ≠ 0 := by
-  intro hdet
+/-- **Modularity (nondegeneracy).** `det S` is not a zero divisor, for every level `k` and every
+commutative ring holding a regular root of order `2(k+2)`; so `S` is invertible over the total ring
+of fractions. -/
+theorem sMatrix_det_regular {ζ : Rˣ} (k : ℕ) (hζ : RegularRoot ζ (2 * (k + 2))) :
+    (sMatrix ζ k).det ∈ nonZeroDivisors R := by
   have h := congrArg Matrix.det (sMatrix_mul_self k hζ)
-  rw [Matrix.det_smul, Matrix.det_smul, Matrix.det_mul, hdet, Matrix.det_one, mul_zero,
-    mul_zero, mul_one, Fintype.card_fin] at h
-  exact pow_ne_zero _ (neg_ne_zero.mpr (natCast_two_ell_ne_zero k hζ)) h.symm
+  rw [Matrix.det_smul, Matrix.det_smul, Matrix.det_mul, Matrix.det_one, mul_one,
+    Fintype.card_fin] at h
+  have hr : (-(2 * ((k : R) + 2))) ^ (k + 1) ∈ nonZeroDivisors R := by
+    rw [neg_pow]
+    exact mul_mem (isUnit_one.neg.pow _).mem_nonZeroDivisors
+      (pow_mem (natCast_two_ell_regular k hζ) _)
+  rw [← h] at hr
+  exact (mul_mem_nonZeroDivisors.1 (mul_mem_nonZeroDivisors.1 hr).2).1
 
 /-- Over `R` itself, `S` is invertible as soon as `2(k+2)` and `ζ − ζ⁻¹` are units (for instance
 over `ℤ[ζ, 1/2ℓ]`, or any field). -/
-theorem isUnit_det_sMatrix {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2)))
+theorem isUnit_det_sMatrix {ζ : Rˣ} (k : ℕ) (hζ : RegularRoot ζ (2 * (k + 2)))
     (hℓ : IsUnit (2 * ((k : R) + 2))) (hδ : IsUnit (qDelta ζ)) :
     IsUnit (sMatrix ζ k).det := by
   obtain ⟨u, hu⟩ := hℓ
@@ -373,8 +369,8 @@ def two5 : (ZMod 5)ˣ := ⟨2, 3, by decide, by decide⟩
 /-- **Non-vacuity.** The hypotheses are satisfiable: at level `k = 0` over `𝔽₅` with `ζ = 2`, the
 theorem applies, so nothing above is conditional on `False`. -/
 example : (sMatrix two5 0).det ≠ 0 :=
-  sMatrix_det_ne_zero 0 (IsPrimitiveRoot.coe_units_iff.mp (by
-    simpa [two5] using two_isPrimitiveRoot_four_zmod5))
+  nonZeroDivisors.ne_zero (sMatrix_det_regular 0 (IsPrimitiveRoot.regularRoot
+    (IsPrimitiveRoot.coe_units_iff.mp (by simpa [two5] using two_isPrimitiveRoot_four_zmod5))))
 
 /-! ### The twist and the relation `(ST)³ = p₊·S²`
 
@@ -392,11 +388,9 @@ def thetaInv (ω : Rˣ) (a : ℕ) : R := ((ω ^ (-((a : ℤ) ^ 2)) : Rˣ) : R)
 /-- The quadratic Gauss sum `G = Σ_{c<N} ω^{c²}`. -/
 def gaussSum (ω : Rˣ) (N : ℕ) : R := ∑ c ∈ range N, ((ω ^ ((c : ℤ) ^ 2) : Rˣ) : R)
 
-omit [IsDomain R] in
 theorem thetaInv_mul_thetaW (ω : Rˣ) (a : ℕ) : thetaInv ω a * thetaW ω a = 1 := by
   unfold thetaInv thetaW; rw [val_zpow_mul_val_zpow, neg_add_cancel, zpow_zero, Units.val_one]
 
-omit [IsDomain R] in
 /-- Shifting the index of a full-period sum by one changes nothing. -/
 theorem sum_range_shift_one {N : ℕ} (g : ℤ → R) (hg : ∀ t, g (t + N) = g t) :
     ∑ c ∈ range N, g ((c : ℤ) + 1) = ∑ c ∈ range N, g c := by
@@ -408,7 +402,6 @@ theorem sum_range_shift_one {N : ℕ} (g : ℤ → R) (hg : ∀ t, g (t + N) = g
   rw [h0] at h2
   exact add_right_cancel h2
 
-omit [IsDomain R] in
 theorem sum_range_shift_nat {N : ℕ} (g : ℤ → R) (hg : ∀ t, g (t + N) = g t) (n : ℕ) :
     ∑ c ∈ range N, g ((c : ℤ) + n) = ∑ c ∈ range N, g c := by
   induction n with
@@ -420,7 +413,6 @@ theorem sum_range_shift_nat {N : ℕ} (g : ℤ → R) (hg : ∀ t, g (t + N) = g
     rw [← ih, ← h]
     apply sum_congr rfl; intro c _; push_cast; ring_nf
 
-omit [IsDomain R] in
 /-- Shifting the index of a full-period sum by any integer changes nothing. -/
 theorem sum_range_shift_int {N : ℕ} (g : ℤ → R) (hg : ∀ t, g (t + N) = g t) (m : ℤ) :
     ∑ c ∈ range N, g ((c : ℤ) + m) = ∑ c ∈ range N, g c := by
@@ -432,7 +424,6 @@ theorem sum_range_shift_int {N : ℕ} (g : ℤ → R) (hg : ∀ t, g (t + N) = g
     simp only [add_sub_cancel_right] at h
     rw [h]; simp only [sub_eq_add_neg]
 
-omit [IsDomain R] in
 /-- `c ↦ ω^{c²}` has period `2ℓ` when `ω` is a primitive `4ℓ`-th root: `(t+2ℓ)² − t² = 4ℓ(t+ℓ)`. -/
 theorem sq_add_period_zpow {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (4 * ℓ)) (t : ℤ) :
     ω ^ ((t + ((2 * ℓ : ℕ) : ℤ)) ^ 2) = ω ^ (t ^ 2) := by
@@ -441,7 +432,6 @@ theorem sq_add_period_zpow {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (4 *
   rw [show (t + ((2 * ℓ : ℕ) : ℤ)) ^ 2 = t ^ 2 + ((4 * ℓ : ℕ) : ℤ) * (t + ℓ) by push_cast; ring,
     zpow_add, h, mul_one]
 
-omit [IsDomain R] in
 /-- **Completing the square.** `Σ_{c<2ℓ} ζ^{mc}·ω^{c²} = ω^{−m²}·G`, `ζ = ω²`. -/
 theorem sum_twisted_character {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (4 * ℓ)) (m : ℤ) :
     ∑ c ∈ range (2 * ℓ), (((ω ^ 2) ^ (m * c) : Rˣ) : R) * ((ω ^ ((c : ℤ) ^ 2) : Rˣ) : R) =
@@ -457,7 +447,6 @@ theorem sum_twisted_character {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (
   exact sum_range_shift_int (N := 2 * ℓ) (fun t => ((ω ^ (t ^ 2) : Rˣ) : R))
     (fun t => congrArg Units.val (sq_add_period_zpow hω t)) m
 
-omit [IsDomain R] in
 /-- The twist is invariant under the reflection `c ↦ 2ℓ − c`. -/
 theorem thetaW_reflect {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (4 * ℓ)) (c : ℕ)
     (hc : c ≤ 2 * ℓ) : thetaW ω (2 * ℓ - c) = thetaW ω c := by
@@ -469,7 +458,7 @@ theorem thetaW_reflect {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (4 * ℓ
 
 /-- **Weighted folding.** For a weight `w` invariant under `c ↦ 2ℓ − c`, the full sum over `ℤ/2ℓ`
 is twice the sum over the simple weights `1, …, k+1`. -/
-theorem sum_full_weighted_eq_two_mul_half {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2)))
+theorem sum_full_weighted_eq_two_mul_half {ζ : Rˣ} (k : ℕ) (hζ : RegularRoot ζ (2 * (k + 2)))
     (w : ℕ → R) (hw : ∀ c, c ≤ 2 * (k + 2) → w (2 * (k + 2) - c) = w c) (a b : ℕ) :
     ∑ c ∈ range (2 * (k + 2)), tildeS ζ a c * w c * tildeS ζ c b =
       2 * ∑ j ∈ range (k + 1), tildeS ζ a (j + 1) * w (j + 1) * tildeS ζ (j + 1) b := by
@@ -478,7 +467,8 @@ theorem sum_full_weighted_eq_two_mul_half {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiv
   have hrefl : ∀ c, c ≤ N → f (N - c) = f c := by
     intro c hc
     simp only [hf]
-    rw [tildeS_reflect hζ a c hc, tildeS_comm ζ (N - c) b, tildeS_reflect hζ b c hc,
+    rw [tildeS_reflect hζ.primitive a c hc, tildeS_comm ζ (N - c) b,
+      tildeS_reflect hζ.primitive b c hc,
       tildeS_comm ζ b c, hw c hc]
     ring
   have hsplit : N = (k + 3) + (k + 1) := by omega
@@ -499,11 +489,9 @@ theorem sum_full_weighted_eq_two_mul_half {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiv
     omega
   rw [hsecond]; ring
 
-omit [IsDomain R] in
 theorem val_sq_zpow (ω : Rˣ) (z : ℤ) : (((ω ^ 2) ^ z : Rˣ) : R) = ((ω ^ (2 * z) : Rˣ) : R) := by
   rw [← zpow_natCast ω 2, ← zpow_mul]; norm_num
 
-omit [IsDomain R] in
 /-- **Full twisted sum.** `Σ_{c<2ℓ} S̃(a,c)·ω^{c²}·S̃(c,b) = −2G·ω^{−a²−b²}·S̃(a,b)`. -/
 theorem sum_tildeS_twist_full {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (4 * ℓ)) (a b : ℕ) :
     ∑ c ∈ range (2 * ℓ), tildeS (ω ^ 2) a c * thetaW ω c * tildeS (ω ^ 2) c b =
@@ -529,26 +517,28 @@ theorem sum_tildeS_twist_full {ω : Rˣ} {ℓ : ℕ} (hω : IsPrimitiveRoot ω (
     rw [val_zpow_mul_val_zpow]; congr 2; ring
   linear_combination (2 * gaussSum ω (2 * ℓ)) * h1 - (2 * gaussSum ω (2 * ℓ)) * h2
 
-omit [IsDomain R] in
 /-- `ζ = ω²` is a primitive `2(k+2)`-th root when `ω` is a primitive `4(k+2)`-th root. -/
 theorem isPrimitiveRoot_sq {ω : Rˣ} (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2))) :
     IsPrimitiveRoot (ω ^ 2) (2 * (k + 2)) :=
   hω.pow (by omega) (by ring)
 
+/-- `ζ = ω²` is a regular root of order `2(k+2)` when `ω` is one of order `4(k+2)`. -/
+theorem regularRoot_sq {ω : Rˣ} (k : ℕ) (hω : RegularRoot ω (4 * (k + 2))) :
+    RegularRoot (ω ^ 2) (2 * (k + 2)) :=
+  RegularRoot.pow two_pos (by omega) (by rwa [← mul_assoc])
+
 /-- **Twisted orthogonality on the simples.** For all `a, b`,
 `Σ_{j=0}^{k} S̃(a,j+1)·ω^{(j+1)²}·S̃(j+1,b) = −G·ω^{−a²−b²}·S̃(a,b)`. -/
-theorem tildeS_twist_tildeS {ω : Rˣ} (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2))) (a b : ℕ) :
+theorem tildeS_twist_tildeS {ω : Rˣ} (k : ℕ) (hω : RegularRoot ω (4 * (k + 2))) (a b : ℕ) :
     ∑ j ∈ range (k + 1), tildeS (ω ^ 2) a (j + 1) * thetaW ω (j + 1) * tildeS (ω ^ 2) (j + 1) b =
       -gaussSum ω (2 * (k + 2)) * ((ω ^ (-((a : ℤ) ^ 2 + (b : ℤ) ^ 2)) : Rˣ) : R) *
         tildeS (ω ^ 2) a b := by
-  have hζ := isPrimitiveRoot_sq k hω
-  have hNK := natCast_two_ell_ne_zero k hζ
-  have h2 : (2 : R) ≠ 0 := by
-    intro h; apply hNK; rw [h, zero_mul]
-  have hfull := sum_tildeS_twist_full hω a b
-  rw [sum_full_weighted_eq_two_mul_half k hζ (thetaW ω) (fun c hc => thetaW_reflect hω c hc)]
+  have hζ := regularRoot_sq k hω
+  have h2 := two_regular k hζ
+  have hfull := sum_tildeS_twist_full hω.primitive a b
+  rw [sum_full_weighted_eq_two_mul_half k hζ (thetaW ω) (fun c hc => thetaW_reflect hω.primitive c hc)]
     at hfull
-  apply mul_left_cancel₀ h2
+  apply cancel_regular h2
   rw [hfull]; ring
 
 /-- The twist matrix `T = diag(ω^{(j+1)²})` on the simples `f_0, …, f_k`. -/
@@ -559,7 +549,6 @@ def tMatrix (ω : Rˣ) (k : ℕ) : Matrix (Fin (k + 1)) (Fin (k + 1)) R :=
 def tInvMatrix (ω : Rˣ) (k : ℕ) : Matrix (Fin (k + 1)) (Fin (k + 1)) R :=
   Matrix.diagonal fun j => thetaInv ω (j.val + 1)
 
-omit [IsDomain R] in
 theorem tInvMatrix_mul_tMatrix (ω : Rˣ) (k : ℕ) : tInvMatrix ω k * tMatrix ω k = 1 := by
   unfold tInvMatrix tMatrix
   rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
@@ -567,7 +556,7 @@ theorem tInvMatrix_mul_tMatrix (ω : Rˣ) (k : ℕ) : tInvMatrix ω k * tMatrix 
 
 /-- Entry form of the twisted relation, cleared of denominators:
 `δ²·Σ_j [a(j+1)]·ω^{(j+1)²}·[(j+1)b] = −G·ω^{−a²}·ω^{−b²}·δ·[ab]`, `δ = ζ − ζ⁻¹`. -/
-theorem qInt_twist_qInt {ω : Rˣ} (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2))) (a b : ℕ) :
+theorem qInt_twist_qInt {ω : Rˣ} (k : ℕ) (hω : RegularRoot ω (4 * (k + 2))) (a b : ℕ) :
     qDelta (ω ^ 2) * (qDelta (ω ^ 2) * ∑ j ∈ range (k + 1),
         qIntBal (ω ^ 2) (a * (j + 1)) * thetaW ω (j + 1) * qIntBal (ω ^ 2) ((j + 1) * b)) =
       qDelta (ω ^ 2) * (-gaussSum ω (2 * (k + 2)) *
@@ -584,28 +573,28 @@ theorem qInt_twist_qInt {ω : Rˣ} (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k +
   rw [hsum, key, hw, tildeS_eq_qDelta_mul_qInt]; ring
 
 /-- **The twisted `S`-relation** `δ·STS = −G·T⁻¹ST⁻¹` (`δ = ζ − ζ⁻¹`, `ζ = ω²`), every level. -/
-theorem sMatrix_twist {ω : Rˣ} (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2))) :
+theorem sMatrix_twist {ω : Rˣ} (k : ℕ) (hω : RegularRoot ω (4 * (k + 2))) :
     qDelta (ω ^ 2) • (sMatrix (ω ^ 2) k * tMatrix ω k * sMatrix (ω ^ 2) k) =
       (-gaussSum ω (2 * (k + 2))) •
         (tInvMatrix ω k * sMatrix (ω ^ 2) k * tInvMatrix ω k) := by
-  have hδ := qDelta_ne_zero k (isPrimitiveRoot_sq k hω)
+  have hδ := qDelta_regular k (regularRoot_sq k hω)
   ext i m
   simp only [tMatrix, tInvMatrix, Matrix.smul_apply, smul_eq_mul, Matrix.mul_diagonal,
     Matrix.diagonal_mul]
   rw [Matrix.mul_apply]
   simp only [Matrix.mul_diagonal, sMatrix]
-  apply mul_left_cancel₀ hδ
+  apply cancel_regular hδ
   rw [Fin.sum_univ_eq_sum_range (fun j => qIntBal (ω ^ 2) ((i.val + 1) * (j + 1)) *
       thetaW ω (j + 1) * qIntBal (ω ^ 2) ((j + 1) * (m.val + 1))) (k + 1)]
   exact qInt_twist_qInt k hω (i.val + 1) (m.val + 1)
 
 /-- **The modular relation** `δ·(ST)³ = −G·S²`, every level: with `S² = D²·1` this is
 `(ST)³ = p₊·S²`, `p₊ = −G/δ`, the second defining relation of the projective `SL₂(ℤ)` action. -/
-theorem sMatrix_tMatrix_cube {ω : Rˣ} (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2))) :
+theorem sMatrix_tMatrix_cube {ω : Rˣ} (k : ℕ) (hω : RegularRoot ω (4 * (k + 2))) :
     qDelta (ω ^ 2) • (sMatrix (ω ^ 2) k * tMatrix ω k) ^ 3 =
       (-gaussSum ω (2 * (k + 2))) • (sMatrix (ω ^ 2) k * sMatrix (ω ^ 2) k) := by
-  have hζ := isPrimitiveRoot_sq k hω
-  have hδ := qDelta_ne_zero k hζ
+  have hζ := regularRoot_sq k hω
+  have hδ := qDelta_regular k hζ
   set S := sMatrix (ω ^ 2) k with hS
   set T := tMatrix ω k with hT
   set T' := tInvMatrix ω k with hT'
@@ -632,21 +621,22 @@ theorem sMatrix_tMatrix_cube {ω : Rˣ} (k : ℕ) (hω : IsPrimitiveRoot ω (4 *
   ext i j
   have h := congrFun (congrFun step2 i) j
   simp only [Matrix.smul_apply, smul_eq_mul] at h ⊢
-  exact mul_left_cancel₀ (pow_ne_zero 2 hδ) h
+  exact cancel_regular (pow_mem hδ 2) h
 
-/-- **The Gauss sum does not vanish**, so `p₊ = −G/δ` is a genuine nonzero scalar. -/
-theorem gaussSum_ne_zero {ω : Rˣ} (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2))) :
-    gaussSum ω (2 * (k + 2)) ≠ 0 := by
-  have hζ := isPrimitiveRoot_sq k hω
-  intro hG
+/-- **The Gauss sum is not a zero divisor**, so `p₊ = −G/δ` is a genuine nonzero scalar. -/
+theorem gaussSum_regular {ω : Rˣ} (k : ℕ) (hω : RegularRoot ω (4 * (k + 2))) :
+    gaussSum ω (2 * (k + 2)) ∈ nonZeroDivisors R := by
+  have hζ := regularRoot_sq k hω
   have h := congrArg Matrix.det (sMatrix_twist k hω)
-  rw [hG, neg_zero, zero_smul, Matrix.det_zero ⟨0⟩, Matrix.det_smul, Matrix.det_mul,
-    Matrix.det_mul] at h
-  have hT : (tMatrix ω k).det ≠ 0 := by
+  rw [Matrix.det_smul, Matrix.det_smul, Matrix.det_mul, Matrix.det_mul, Fintype.card_fin] at h
+  have hT : (tMatrix ω k).det ∈ nonZeroDivisors R := by
     rw [tMatrix, Matrix.det_diagonal]
-    exact prod_ne_zero_iff.mpr fun j _ => Units.ne_zero _
-  have hS := sMatrix_det_ne_zero k hζ
-  exact mul_ne_zero (pow_ne_zero _ (qDelta_ne_zero k hζ)) (mul_ne_zero (mul_ne_zero hS hT) hS) h
+    exact prod_mem fun j _ => (Units.isUnit _).mem_nonZeroDivisors
+  have hS := sMatrix_det_regular k hζ
+  have hl := mul_mem (pow_mem (qDelta_regular k hζ) (k + 1)) (mul_mem (mul_mem hS hT) hS)
+  rw [h, neg_pow, pow_succ (gaussSum ω (2 * (k + 2)))] at hl
+  exact (mul_mem_nonZeroDivisors.1
+    (mul_mem_nonZeroDivisors.1 (mul_mem_nonZeroDivisors.1 hl).1).2).2
 
 /-- `2` is a primitive `8`-th root of unity in `𝔽₁₇` (`2⁴ = −1`). -/
 theorem two_isPrimitiveRoot_eight_zmod17 : IsPrimitiveRoot (2 : ZMod 17) 8 := by
@@ -662,8 +652,8 @@ def two17 : (ZMod 17)ˣ := ⟨2, 9, by decide, by decide⟩
 /-- **Non-vacuity of the twist relation.** At level `k = 0` over `𝔽₁₇` with `ω = 2` the hypotheses
 hold, so the modular relation is not conditional on `False`. -/
 example : gaussSum two17 (2 * (0 + 2)) ≠ 0 :=
-  gaussSum_ne_zero 0 (IsPrimitiveRoot.coe_units_iff.mp (by
-    simpa [two17] using two_isPrimitiveRoot_eight_zmod17))
+  nonZeroDivisors.ne_zero (gaussSum_regular 0 (IsPrimitiveRoot.regularRoot
+    (IsPrimitiveRoot.coe_units_iff.mp (by simpa [two17] using two_isPrimitiveRoot_eight_zmod17))))
 
 /-! ### Verlinde fusion: the truncated Clebsch–Gordan rule
 
@@ -674,7 +664,6 @@ ratio `S̃(a,x)·S̃(b,x)/S̃(1,x)` (`tildeS_one_mul_cgChar`). -/
 def cgChar (ζ : Rˣ) (a b x : ℕ) : R :=
   ∑ s ∈ range (min a b), tildeS ζ (a + b - 1 - 2 * s) x
 
-omit [IsDomain R] in
 /-- **Pointwise Clebsch–Gordan.** `S̃(1,x)·Σ_{s<min(a,b)} S̃(a+b−1−2s, x) = S̃(a,x)·S̃(b,x)`:
 the `sl₂` character identity `χ_a·χ_b = Σ χ_t`, cleared of the denominator `S̃(1,x)`. -/
 theorem tildeS_one_mul_cgChar (ζ : Rˣ) (a b x : ℕ) :
@@ -717,14 +706,12 @@ theorem int_dvd_iff_eq_of_pos_lt {N x : ℤ} (hN : 0 < N) (h1 : 0 < x) (h2 : x <
 
 /-- **Orthogonality on all of `ℤ/2ℓ`.** For `1 ≤ t < 2ℓ` and a simple `c ≤ ℓ − 1`,
 `Σ_j S̃(t,j+1)·S̃(j+1,c) = 2ℓ·([t = 2ℓ − c] − [t = c])`. -/
-theorem tildeS_mul_tildeS_gen {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2)))
+theorem tildeS_mul_tildeS_gen {ζ : Rˣ} (k : ℕ) (hζ : RegularRoot ζ (2 * (k + 2)))
     {t c : ℕ} (ht1 : 1 ≤ t) (ht2 : t < 2 * (k + 2)) (hc1 : 1 ≤ c) (hc2 : c ≤ k + 1) :
     ∑ j ∈ range (k + 1), tildeS ζ t (j + 1) * tildeS ζ (j + 1) c =
       2 * ((k : R) + 2) *
         ((if t = 2 * (k + 2) - c then 1 else 0) - (if t = c then 1 else 0)) := by
-  have hNK := natCast_two_ell_ne_zero k hζ
-  have h2 : (2 : R) ≠ 0 := by
-    intro h; apply hNK; rw [h, zero_mul]
+  have h2 := two_regular k hζ
   have hfull := sum_tildeS_mul_full hζ t c
   rw [sum_full_eq_two_mul_half k hζ] at hfull
   have hN : (0 : ℤ) < ((2 * (k + 2) : ℕ) : ℤ) := by omega
@@ -742,11 +729,10 @@ theorem tildeS_mul_tildeS_gen {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 
   have hc4 : ((2 * (k + 2) : ℕ) : ℤ) ∣ ((c : ℤ) - t) ↔ t = c := by
     rw [← dvd_neg, neg_sub]; exact hc3
   simp only [hc1', hc2', hc3, hc4] at hfull
-  apply mul_left_cancel₀ h2
+  apply cancel_regular h2
   rw [hfull]
   split_ifs <;> push_cast <;> ring
 
-omit [IsDomain R] in
 theorem sum_range_ite_eq_target (n m d : ℕ) (hd : 1 ≤ d) :
     ∑ s ∈ range n, (if m - 2 * s = d then (1 : R) else 0) =
       if (m - d) / 2 < n ∧ m - 2 * ((m - d) / 2) = d then 1 else 0 := by
@@ -769,7 +755,7 @@ abbrev fusionRule (k a b c : ℕ) : Prop :=
 `Σ_j (S̃(a,j+1)S̃(b,j+1)/S̃(1,j+1))·S̃(j+1,c) = −2ℓ·N_{ab}^c`, with the Verlinde ratio written
 division-free as `cgChar` and `N_{ab}^c ∈ {0, 1}` the truncated Clebsch–Gordan rule. Since
 `S̃ = δ·S` and `−2ℓ = δ²D²`, this is `N_{ab}^c = Σ_x S_{ax}S_{bx}S_{cx}/(S_{0x}·D²)`. -/
-theorem verlinde_fusion {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2)))
+theorem verlinde_fusion {ζ : Rˣ} (k : ℕ) (hζ : RegularRoot ζ (2 * (k + 2)))
     {a b c : ℕ} (ha1 : 1 ≤ a) (ha2 : a ≤ k + 1) (hb1 : 1 ≤ b) (hb2 : b ≤ k + 1)
     (hc1 : 1 ≤ c) (hc2 : c ≤ k + 1) :
     ∑ j ∈ range (k + 1), cgChar ζ a b (j + 1) * tildeS ζ (j + 1) c =

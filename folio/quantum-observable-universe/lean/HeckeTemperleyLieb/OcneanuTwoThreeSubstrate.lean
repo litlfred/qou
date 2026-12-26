@@ -41,7 +41,7 @@ theorem qb_pos (hq : 1 < q) {m : ℕ} (hm : m ≠ 0) : 0 < qb q m := by
   have hq0 : (0:ℝ) < q := by linarith
   have hpm : 1 < q ^ m := one_lt_pow₀ hq hm
   have hppos : (0:ℝ) < q ^ m := by positivity
-  rw [qb]
+  rw [qb, Ring.inverse_eq_inv', ← div_eq_mul_inv, inv_pow]
   apply div_pos
   · have : (q ^ m)⁻¹ < 1 := by
       rw [inv_lt_one_iff₀]; right; exact hpm
@@ -72,9 +72,9 @@ theorem ocneanu_ratio_N2_ne_N3 (hq : 1 < q) :
   have h0 : q ≠ 0 := by positivity
   intro h
   have h3 : qb q 3 = 0 :=
-    (ratio_eq_iff_qb_three_eq_zero q h0 (q_sq_ne_one hq)
-      (ne_of_gt (qb_pos hq (by norm_num))) (ne_of_gt (qb_pos hq (by norm_num)))
-      (ne_of_gt (qb_pos hq (by norm_num)))).mp h
+    (ratio_eq_iff_qb_three_eq_zero q h0.isUnit (sub_ne_zero.mpr (q_sq_ne_one hq)).isUnit
+      (qb_pos hq (by norm_num)).ne'.isUnit (qb_pos hq (by norm_num)).ne'.isUnit
+      (qb_pos hq (by norm_num)).ne'.isUnit).mp (by simpa only [Ring.inverse_eq_inv'] using h)
   exact absurd h3 (ne_of_gt (qb_pos hq (by norm_num)))
 
 /-- **The exclusion at full strength.** For *every* `N`, the Ocneanu weight
@@ -90,7 +90,7 @@ theorem ocneanu_ratio_adjacent_ne (hq : 1 < q) (n : ℕ) :
   have hd3 : qb q (n + 3) ≠ 0 := ne_of_gt (qb_pos hq (by omega))
   have hd4 : qb q (n + 4) ≠ 0 := ne_of_gt (qb_pos hq (by omega))
   have h2 : q * qb q 2 ≠ 0 := mul_ne_zero h0 (ne_of_gt (qb_pos hq (by norm_num)))
-  have hid := qb_shift_identity q h0 (q_sq_ne_one hq) n
+  have hid := qb_shift_identity q h0.isUnit (sub_ne_zero.mpr (q_sq_ne_one hq)).isUnit n
   have h3 : qb q 3 ≠ 0 := ne_of_gt (qb_pos hq (by norm_num))
   intro h
   rw [div_eq_div_iff hd3 hd4] at h

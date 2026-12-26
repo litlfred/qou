@@ -332,6 +332,106 @@ theorem tr_neutronWord (a : R) : T.tr (wordVal T 0 (neutronWord h a)) = neutronP
 
 end Exact
 
+/-! ## Convention D over a commutative ring
+
+The convention-D point is `h = q − q⁻¹`, `z = q³/(q²+1)`, `a = −h/2`. Over any commutative ring
+it is described by the three relations `q h = q² − 1`, `(q²+1) z = q³` and `2 a = −h`, with no
+inverse needed; the cleared closed forms hold for every solution. -/
+
+section ConventionDRing
+
+variable {R : Type*} [CommRing R] {q h z a : R}
+
+/-- The proton closed form at convention D, denominator cleared, over a commutative ring. -/
+theorem protonPoly_conventionD_clearedR (hh : q * h = q ^ 2 - 1) (hz : (q ^ 2 + 1) * z = q ^ 3)
+    (ha : 2 * a = -h) :
+    protonPoly h z a * (4 * q ^ 9 * (q ^ 2 + 1) ^ 2)
+      = (q ^ 4 + 1) * (q ^ 18 - 3 * q ^ 16 + 7 * q ^ 14 - 8 * q ^ 12 + 10 * q ^ 10
+          - 9 * q ^ 8 + 10 * q ^ 6 - 6 * q ^ 4 + 3 * q ^ 2 - 1) := by
+  unfold protonPoly
+  linear_combination (q^9*(q^2 + 1)^2*(-2*a*h^8*z + 2*a*h^7*z^2 - 2*a*h^7 - 6*a*h^6*z + 6*a*h^5*z^2 - 6*a*h^5
+      - 2*a*h^4*z + 2*a*h^3*z^2 - 2*a*h^3 + 2*a*h^2*z + 2*a*h + 2*a*z - h^9*z + h^8*z^2 - h^8
+      - 5*h^7*z + 5*h^6*z^2 - 5*h^6 - 5*h^5*z + 5*h^4*z^2 - 5*h^4 - h^3*z + 4*h^2*z^2 - h^2 +
+      5*h*z + 2*z^2 + 2)) * ha + (q^9*(h^10*q^4 + 2*h^10*q^2 + h^10 + h^9*q^5 - h^9*q^4*z +
+      2*h^9*q^3 - 2*h^9*q^2*z + h^9*q - h^9*z + 3*h^8*q^6 - h^8*q^5*z + 11*h^8*q^4 -
+      2*h^8*q^3*z + 13*h^8*q^2 - h^8*q*z + 5*h^8 + 7*h^7*q^7 - 2*h^7*q^6*z + 19*h^7*q^5 -
+      9*h^7*q^4*z + 17*h^7*q^3 - 12*h^7*q^2*z + 5*h^7*q - 5*h^7*z + 16*h^6*q^8 - 4*h^6*q^7*z +
+      47*h^6*q^6 - 13*h^6*q^5*z + 55*h^6*q^4 - 14*h^6*q^3*z + 33*h^6*q^2 - 5*h^6*q*z + 9*h^6 +
+      36*h^5*q^9 - 8*h^5*q^8*z + 107*h^5*q^7 - 26*h^5*q^6*z + 115*h^5*q^5 - 37*h^5*q^4*z +
+      53*h^5*q^3 - 28*h^5*q^2*z + 9*h^5*q - 9*h^5*z + 80*h^4*q^10 - 16*h^4*q^9*z + 240*h^4*q^8
+      - 52*h^4*q^7*z + 267*h^4*q^6 - 65*h^4*q^5*z + 139*h^4*q^4 - 38*h^4*q^3*z + 37*h^4*q^2 -
+      9*h^4*q*z + 5*h^4 + 176*h^3*q^11 - 32*h^3*q^10*z + 532*h^3*q^9 - 104*h^3*q^8*z +
+      599*h^3*q^7 - 130*h^3*q^6*z + 311*h^3*q^5 - 80*h^3*q^4*z + 73*h^3*q^3 - 26*h^3*q^2*z +
+      5*h^3*q - 4*h^3*z + 384*h^2*q^12 - 64*h^2*q^11*z + 1168*h^2*q^10 - 208*h^2*q^9*z +
+      1328*h^2*q^8 - 260*h^2*q^7*z + 702*h^2*q^6 - 156*h^2*q^5*z + 171*h^2*q^4 - 44*h^2*q^3*z
+      + 12*h^2*q^2 - 4*h^2*q*z - h^2 + 832*h*q^13 - 128*h*q^12*z + 2544*h*q^11 - 416*h*q^10*z
+      + 2916*h*q^9 - 520*h*q^8*z + 1560*h*q^7 - 312*h*q^6*z + 387*h*q^5 - 82*h*q^4*z +
+      30*h*q^3 + 4*h*q^2*z - h*q + 6*h*z - 1536*q^14 + 256*q^13*z - 1856*q^12 + 320*q^11*z +
+      896*q^10 - 112*q^9*z + 1720*q^8 - 304*q^7*z + 706*q^6 - 150*q^5*z + 78*q^4 - 16*q^3*z -
+      4*q^2 + 6*q*z + 4)) * hz + ((q^2 + 1)^2*(h^9*q^11 - h^9*q^10*z + 2*h^8*q^12 -
+      3*h^8*q^11*z + h^8*q^10*z^2 - h^8*q^10 + h^8*q^8 + 5*h^7*q^13 - 7*h^7*q^12*z +
+      2*h^7*q^11*z^2 + 2*h^7*q^11 - 5*h^7*q^10*z + 2*h^7*q^9 - h^7*q^7 + 12*h^6*q^14 -
+      16*h^6*q^13*z + 4*h^6*q^12*z^2 + 2*h^6*q^12 - 15*h^6*q^11*z + 5*h^6*q^10*z^2 + 2*h^6*q^8
+      + h^6*q^6 + 28*h^5*q^15 - 36*h^5*q^14*z + 8*h^5*q^13*z^2 + 5*h^5*q^13 - 35*h^5*q^12*z +
+      10*h^5*q^11*z^2 + 7*h^5*q^11 - 9*h^5*q^10*z + 2*h^5*q^9 - h^5*q^7 - h^5*q^5 +
+      64*h^4*q^16 - 80*h^4*q^15*z + 16*h^4*q^14*z^2 + 12*h^4*q^14 - 80*h^4*q^13*z +
+      20*h^4*q^12*z^2 + 11*h^4*q^12 - 27*h^4*q^11*z + 9*h^4*q^10*z^2 - 5*h^4*q^10 + 6*h^4*q^8
+      + h^4*q^4 + 144*h^3*q^17 - 176*h^3*q^16*z + 32*h^3*q^15*z^2 + 28*h^3*q^15 -
+      180*h^3*q^14*z + 40*h^3*q^13*z^2 + 26*h^3*q^13 - 63*h^3*q^12*z + 18*h^3*q^11*z^2 -
+      11*h^3*q^11 - 5*h^3*q^10*z + 11*h^3*q^9 - 6*h^3*q^7 + h^3*q^5 - h^3*q^3 + 320*h^2*q^18 -
+      384*h^2*q^17*z + 64*h^2*q^16*z^2 + 64*h^2*q^16 - 400*h^2*q^15*z + 80*h^2*q^14*z^2 +
+      61*h^2*q^14 - 144*h^2*q^13*z + 36*h^2*q^12*z^2 - 32*h^2*q^12 - 14*h^2*q^11*z +
+      4*h^2*q^10*z^2 + 22*h^2*q^10 - 12*h^2*q^8 + 7*h^2*q^6 - 2*h^2*q^4 + h^2*q^2 + 704*h*q^19
+      - 832*h*q^18*z + 128*h*q^17*z^2 + 144*h*q^17 - 880*h*q^16*z + 160*h*q^15*z^2 +
+      141*h*q^15 - 324*h*q^14*z + 72*h*q^13*z^2 - 79*h*q^13 - 32*h*q^12*z + 8*h*q^11*z^2 +
+      53*h*q^11 + h*q^10*z - 34*h*q^9 + 19*h*q^7 - 9*h*q^5 + 3*h*q^3 - h*q + 1536*q^20 -
+      1792*q^19*z + 256*q^18*z^2 + 320*q^18 - 1920*q^17*z + 320*q^16*z^2 + 321*q^16 -
+      720*q^15*z + 144*q^14*z^2 - 188*q^14 - 72*q^13*z + 16*q^12*z^2 + 131*q^12 + 8*q^11*z -
+      6*q^10*z^2 - 87*q^10 + 51*q^8 - 28*q^6 + 12*q^4 - 4*q^2 + 1)) * hh
+
+/-- The neutron closed form at convention D, denominator cleared, over a commutative ring. -/
+theorem neutronPoly_conventionD_clearedR (hh : q * h = q ^ 2 - 1) (hz : (q ^ 2 + 1) * z = q ^ 3)
+    (ha : 2 * a = -h) :
+    neutronPoly h z a * (4 * q ^ 9)
+      = (q ^ 4 + 1) * (q ^ 14 - 3 * q ^ 12 + 4 * q ^ 10 - 4 * q ^ 8 + 5 * q ^ 6
+          - 4 * q ^ 4 + 3 * q ^ 2 - 1) := by
+  unfold neutronPoly
+  linear_combination (-q^9*(-2*a*h^8*z + 2*a*h^7*z^2 - 2*a*h^7 - 6*a*h^6*z + 6*a*h^5*z^2 - 6*a*h^5 -
+      4*a*h^4*z + 4*a*h^3*z^2 - 4*a*h^3 + 2*a*h^2*z - 2*a*h*z^2 + 2*a*h - 2*a*z - 3*h^9*z +
+      3*h^8*z^2 - 3*h^8 - 9*h^7*z + 9*h^6*z^2 - 9*h^6 - 2*h^5*z + 2*h^4*z^2 - 2*h^4 + 7*h^3*z
+      - 7*h^2*z^2 + 7*h^2 + h*z - 4*z^2)) * ha + (q^9*(h^10 + h^9*q - h^9*z + 3*h^8*q^2 -
+      h^8*q*z + 7*h^8 + 7*h^7*q^3 - 2*h^7*q^2*z + 7*h^7*q - 7*h^7*z + 16*h^6*q^4 - 4*h^6*q^3*z
+      + 21*h^6*q^2 - 7*h^6*q*z + 14*h^6 + 36*h^5*q^5 - 8*h^5*q^4*z + 49*h^5*q^3 - 14*h^5*q^2*z
+      + 14*h^5*q - 14*h^5*z + 80*h^4*q^6 - 16*h^4*q^5*z + 112*h^4*q^4 - 28*h^4*q^3*z +
+      42*h^4*q^2 - 14*h^4*q*z + 7*h^4 + 176*h^3*q^7 - 32*h^3*q^6*z + 252*h^3*q^5 -
+      56*h^3*q^4*z + 98*h^3*q^3 - 28*h^3*q^2*z + 7*h^3*q - 7*h^3*z + 384*h^2*q^8 -
+      64*h^2*q^7*z + 560*h^2*q^6 - 112*h^2*q^5*z + 224*h^2*q^4 - 56*h^2*q^3*z + 21*h^2*q^2 -
+      7*h^2*q*z - 3*h^2 + 832*h*q^9 - 128*h*q^8*z + 1232*h*q^7 - 224*h*q^6*z + 504*h*q^5 -
+      112*h*q^4*z + 49*h*q^3 - 14*h*q^2*z - 3*h*q + 4*h*z - 1536*q^10 + 256*q^9*z + 576*q^8 -
+      64*q^7*z + 832*q^6 - 160*q^5*z + 140*q^4 - 36*q^3*z - 14*q^2 + 4*q*z + 4)) * hz +
+      (h^9*q^11 - h^9*q^10*z + 2*h^8*q^12 - 3*h^8*q^11*z + h^8*q^10*z^2 - h^8*q^10 + h^8*q^8 +
+      5*h^7*q^13 - 7*h^7*q^12*z + 2*h^7*q^11*z^2 + 4*h^7*q^11 - 7*h^7*q^10*z + 2*h^7*q^9 -
+      h^7*q^7 + 12*h^6*q^14 - 16*h^6*q^13*z + 4*h^6*q^12*z^2 + 6*h^6*q^12 - 21*h^6*q^11*z +
+      7*h^6*q^10*z^2 - 2*h^6*q^10 + 4*h^6*q^8 + h^6*q^6 + 28*h^5*q^15 - 36*h^5*q^14*z +
+      8*h^5*q^13*z^2 + 15*h^5*q^13 - 49*h^5*q^12*z + 14*h^5*q^11*z^2 + 6*h^5*q^11 -
+      14*h^5*q^10*z + 6*h^5*q^9 - 3*h^5*q^7 - h^5*q^5 + 64*h^4*q^16 - 80*h^4*q^15*z +
+      16*h^4*q^14*z^2 + 36*h^4*q^14 - 112*h^4*q^13*z + 28*h^4*q^12*z^2 + 5*h^4*q^12 -
+      42*h^4*q^11*z + 14*h^4*q^10*z^2 + 5*h^4*q^8 + 2*h^4*q^6 + h^4*q^4 + 144*h^3*q^17 -
+      176*h^3*q^16*z + 32*h^3*q^15*z^2 + 84*h^3*q^15 - 252*h^3*q^14*z + 56*h^3*q^13*z^2 +
+      11*h^3*q^13 - 98*h^3*q^12*z + 28*h^3*q^11*z^2 + 2*h^3*q^11 - 7*h^3*q^10*z + 5*h^3*q^9 -
+      3*h^3*q^7 - h^3*q^5 - h^3*q^3 + 320*h^2*q^18 - 384*h^2*q^17*z + 64*h^2*q^16*z^2 +
+      192*h^2*q^16 - 560*h^2*q^15*z + 112*h^2*q^14*z^2 + 25*h^2*q^14 - 224*h^2*q^13*z +
+      56*h^2*q^12*z^2 - 2*h^2*q^12 - 21*h^2*q^11*z + 7*h^2*q^10*z^2 + 3*h^2*q^10 - h^2*q^8 +
+      2*h^2*q^6 + h^2*q^2 + 704*h*q^19 - 832*h*q^18*z + 128*h*q^17*z^2 + 432*h*q^17 -
+      1232*h*q^16*z + 224*h*q^15*z^2 + 57*h*q^15 - 504*h*q^14*z + 112*h*q^13*z^2 - 6*h*q^13 -
+      49*h*q^12*z + 14*h*q^11*z^2 + 2*h*q^11 + 3*h*q^10*z - 4*h*q^9 + 3*h*q^7 - 2*h*q^5 +
+      h*q^3 - h*q + 1536*q^20 - 1792*q^19*z + 256*q^18*z^2 + 960*q^18 - 2688*q^17*z +
+      448*q^16*z^2 + 129*q^16 - 1120*q^15*z + 224*q^14*z^2 - 14*q^14 - 112*q^13*z +
+      28*q^12*z^2 + 5*q^12 + 10*q^11*z - 4*q^10*z^2 - 6*q^10 + 3*q^8 - 5*q^6 + 3*q^4 - 2*q^2 +
+      1) * hh
+
+end ConventionDRing
+
 /-! ## Convention D: the rational functions of `q` -/
 
 section ConventionD
@@ -339,6 +439,36 @@ section ConventionD
 variable {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : K) ≠ 0)
 
 include hq hq2 h2
+
+omit hq2 h2 in
+private theorem rel_h : q * (q - q⁻¹) = q ^ 2 - 1 := by
+  rw [mul_sub, mul_inv_cancel₀ hq]; ring
+
+omit hq h2 in
+private theorem rel_z : (q ^ 2 + 1) * (q ^ 3 / (q ^ 2 + 1)) = q ^ 3 :=
+  mul_div_cancel₀ _ hq2
+
+omit hq hq2 in
+private theorem rel_a : 2 * (-(q - q⁻¹) / 2) = -(q - q⁻¹) :=
+  mul_div_cancel₀ _ h2
+
+/-- The proton closed form with its denominator cleared, the form
+`AtomTracePoleOrderCleared.atomTrace_cleared` takes as its hypothesis `hp`
+(the polynomial factor is `AtomTracePoleOrderCleared.Gp`). -/
+theorem protonPoly_conventionD_cleared :
+    protonPoly (q - q⁻¹) (q ^ 3 / (q ^ 2 + 1)) (-(q - q⁻¹) / 2) * (4 * q ^ 9 * (q ^ 2 + 1) ^ 2)
+      = (q ^ 4 + 1) * (q ^ 18 - 3 * q ^ 16 + 7 * q ^ 14 - 8 * q ^ 12 + 10 * q ^ 10
+          - 9 * q ^ 8 + 10 * q ^ 6 - 6 * q ^ 4 + 3 * q ^ 2 - 1) :=
+  protonPoly_conventionD_clearedR (rel_h q hq) (rel_z q hq2) (rel_a q h2)
+
+/-- The neutron closed form with its denominator cleared (hypothesis `hn` of
+`AtomTracePoleOrderCleared.atomTrace_cleared`; the factor is
+`AtomTracePoleOrderCleared.Gn`). -/
+theorem neutronPoly_conventionD_cleared :
+    neutronPoly (q - q⁻¹) (q ^ 3 / (q ^ 2 + 1)) (-(q - q⁻¹) / 2) * (4 * q ^ 9)
+      = (q ^ 4 + 1) * (q ^ 14 - 3 * q ^ 12 + 4 * q ^ 10 - 4 * q ^ 8 + 5 * q ^ 6
+          - 4 * q ^ 4 + 3 * q ^ 2 - 1) :=
+  neutronPoly_conventionD_clearedR (rel_h q hq) (rel_z q hq2) (rel_a q h2)
 
 /-- At `h = q − q⁻¹`, `z = q³/(q²+1)`, `a = −h/2`:
 `P_p = (q⁴+1)(q¹⁸ − 3q¹⁶ + 7q¹⁴ − 8q¹² + 10q¹⁰ − 9q⁸ + 10q⁶ − 6q⁴ + 3q² − 1) / (4q⁹(q²+1)²)`. -/
@@ -349,9 +479,8 @@ theorem protonPoly_conventionD :
   have h4 : (4 : K) ≠ 0 := by
     have : (4 : K) = 2 * 2 := by norm_num
     rw [this]; exact mul_ne_zero h2 h2
-  unfold protonPoly
-  field_simp
-  ring
+  exact eq_div_of_mul_eq (mul_ne_zero (mul_ne_zero h4 (pow_ne_zero 9 hq)) (pow_ne_zero 2 hq2))
+    (protonPoly_conventionD_cleared q hq hq2 h2)
 
 /-- At convention D: `P_n = (q⁴+1)(q¹⁴ − 3q¹² + 4q¹⁰ − 4q⁸ + 5q⁶ − 4q⁴ + 3q² − 1) / (4q⁹)`. -/
 theorem neutronPoly_conventionD :
@@ -361,9 +490,8 @@ theorem neutronPoly_conventionD :
   have h4 : (4 : K) ≠ 0 := by
     have : (4 : K) = 2 * 2 := by norm_num
     rw [this]; exact mul_ne_zero h2 h2
-  unfold neutronPoly
-  field_simp
-  ring
+  exact eq_div_of_mul_eq (mul_ne_zero h4 (pow_ne_zero 9 hq))
+    (neutronPoly_conventionD_cleared q hq hq2 h2)
 
 end ConventionD
 

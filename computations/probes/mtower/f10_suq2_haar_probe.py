@@ -55,13 +55,35 @@ def f_code(x):
     return M.tower_term_li2q(x)
 
 
-def ssum(term):
-    return mp.nsum(term, [0, mp.inf])
+def ssum(term, cap=None):
+    """Sum_{k>=0} term(k) with proved geometric remainder bound at base p = q^-2.
+
+    If `cap` is supplied (so |term(k)| <= cap * p^k for all k >= 0), stop once
+    cap * p^{k+1} / (1 - p) < tol. Otherwise `term` is a nonnegative series
+    satisfying 0 <= term(k+1) <= p * term(k) for all k >= 0, so the remainder
+    after index k is bounded by term(k) * p / (1 - p) < tol.
+    """
+    tol = mp.mpf(10) ** (-(mp.mp.dps + 5))
+    total = mp.mpf(0)
+    k = 0
+    pk = mp.mpf(1)
+    while True:
+        tk = term(k)
+        total += tk
+        pk *= p
+        if cap is not None:
+            if cap * pk / (1 - p) < tol:
+                break
+        else:
+            if tk >= 0 and tk * p / (1 - p) < tol:
+                break
+        k += 1
+    return total
 
 
-def H(g):
+def H(g, cap=None):
     """Haar state on functions of zeta (Woronowicz spectral form, mu = 1/q)."""
-    return (1 - p) * ssum(lambda k: p ** k * g(p ** k))
+    return (1 - p) * ssum(lambda k: p ** k * g(p ** k), cap=cap)
 
 
 XS = [mp.mpf("0.3"), mp.mpf(1), mp.mpf("2.5")]
@@ -272,7 +294,13 @@ def s9():
     def pj(n, t):  # 2phi1(P^-n, P^(n+1); P; P, P t)  with a = b = 1
         return sum(poch(P ** -n, k) * poch(P ** (n + 1), k) / (poch(P, k) * poch(P, k))
                    * (P * t) ** k for k in range(n + 1))
-    G = [[H(lambda t: pj(i, t) * pj(j, t)) for j in range(4)] for i in range(4)]
+
+    def pj_cap(n):
+        return sum(abs(poch(P ** -n, k) * poch(P ** (n + 1), k) / (poch(P, k) * poch(P, k)))
+                   * P ** k for k in range(n + 1))
+
+    caps = [pj_cap(i) for i in range(4)]
+    G = [[H(lambda t: pj(i, t) * pj(j, t), cap=caps[i] * caps[j]) for j in range(4)] for i in range(4)]
     off = max(abs(G[i][j]) for i in range(4) for j in range(4) if i != j)
     print(f"  max |<p_i, p_j>_H|, i != j: {e(off, 3)};  norms: " +
           ", ".join(e(G[i][i], 12) for i in range(4)))

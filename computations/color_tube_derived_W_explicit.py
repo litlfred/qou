@@ -118,11 +118,11 @@ def main() -> int:
         return W_T1 if pair in ("pp", "nn", "pn_sym") else W_I0
 
     W_pp, W_nn = select_weights("pp"), select_weights("nn")
-    csb = abs(float(W_pp[0]) - float(W_nn[0])) + abs(float(W_pp[1]) - float(W_nn[1]))
+    csb = sp.Abs(W_pp[0] - W_nn[0]) + sp.Abs(W_pp[1] - W_nn[1])
     print("\n" + "=" * 78)
     print("PREDICTION: charge-symmetry breaking FROM THE WEIGHT TENSOR")
     print("=" * 78)
-    print(f"  pp and nn are both I=1 -> identical weights -> CSB = {csb:.1e} (exactly 0)")
+    print(f"  pp and nn are both I=1 -> identical weights -> CSB = {float(csb):.1e} (exactly 0)")
     print(f"  production sigma/sigma^-1 assignment : {PRODUCTION_CSB:.0%}")
     print(f"  experimental CSB bound               : ~{EXPERIMENTAL_CSB_BOUND:.0%}")
     print(f"  substrate-derived p/n split          : ~{SUBSTRATE_PN_SPLIT:.2%}")
@@ -176,14 +176,14 @@ def main() -> int:
     w.add_data("I0_mix", {"A": f"{float(a_frac):.15f}", "H": f"{float(h_frac):.15f}"})
     w.add_data("derived_W_per_channel", out)
     w.add_data("deviation_from_uniform", dev)
-    w.add_data("csb_from_weight_tensor", csb)
+    w.add_data("csb_from_weight_tensor", str(csb))
     w.add_data("comparison_anchors",
-               {"production_csb": PRODUCTION_CSB,
-                "experimental_csb_bound": EXPERIMENTAL_CSB_BOUND,
-                "substrate_pn_split": SUBSTRATE_PN_SPLIT})
+               {"production_csb": "0.78",
+                "experimental_csb_bound": "0.01",
+                "substrate_pn_split": "0.0014"})
     w.add_assertion(
         "derived_W_is_admissible",
-        computed=1.0 if all_ok else 0.0, expected=1.0, tolerance=0.0,
+        computed=1 if all_ok else 0, expected=1, tolerance=0,
         source="Both channels' derived weight systems are nonnegative and sum to 1 over "
                "the 9 color pairs — the two conditions the Lean class "
                "InterNucleonChannelColorTube imposes on any admissible W. So the derived "
@@ -193,7 +193,7 @@ def main() -> int:
     )
     w.add_assertion(
         "csb_from_weight_tensor_is_zero",
-        computed=csb, expected=0.0, tolerance=0.0,
+        computed=str(csb), expected="0", tolerance="0",
         source="pp and nn both sit in the I=1 triplet and therefore receive identical "
                "weights, so the derived weight tensor contributes exactly zero "
                "charge-symmetry breaking. Falsifiable consequence: the real ~1% CSB must "

@@ -23,7 +23,6 @@ import spin_orbit_from_twist_probe as P  # noqa: E402  (levels_MHO, gap_score, Q
 
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 40
 q = sp.symbols("q", positive=True)
 h = q - 1 / q
 
@@ -150,6 +149,11 @@ def orbit_spin():
 
 
 def main():
+    with mp.workdps(max(40, mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     out = {"q0": P.Q0, "tau": P.TAU}
     out["B"] = braid_checks()
     b1 = all(r["D_braid"] and r.get("D_far_commute", True) for r in out["B"].values())

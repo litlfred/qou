@@ -281,7 +281,7 @@ def main() -> int:
     w.add_assertion(
         "proton_chi_cache_tr_M_matches_documented",
         computed=tr_p,
-        expected=1.0653062380758782,
+        expected="1.0653062380758782",
         tolerance=1e-12,
         source="chi-proton-h3-at-q0-50dps.witness.json tr_M_at_q0 "
                "(canonical per-knot proton trace, audit doc value 1.0653).",
@@ -289,7 +289,7 @@ def main() -> int:
     w.add_assertion(
         "neutron_chi_cache_tr_M_matches_documented",
         computed=tr_n,
-        expected=0.9232333051498377,
+        expected="0.9232333051498377",
         tolerance=1e-12,
         source="chi-neutron-h3-at-q0-50dps.witness.json tr_M_at_q0 "
                "(canonical per-knot neutron trace, audit doc value 0.9232).",

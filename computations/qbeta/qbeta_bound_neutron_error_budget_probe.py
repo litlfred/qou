@@ -29,7 +29,6 @@ from fractions import Fraction as F
 
 import mpmath as mp
 
-mp.mp.dps = 40
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---- comparison data (AME2020 total binding energies, keV; ENSDF level) ----
@@ -86,6 +85,11 @@ def budget(Qn_exp, DB_exp, qn_arms, db_arms):
 
 
 def main():
+    with mp.workdps(max(40, mp.mp.dps)):
+        _main()
+
+
+def _main():
     out = {"probe": "qbeta-bound-neutron-error-budget", "adopts": "nothing",
            "frame": "Q(A,Z) = Q_n - [B(A,Z) - B(A,Z+1)], exact; weak vertex enters only via Q_n",
            "q0Anchor": "proton",

@@ -100,12 +100,12 @@ def main():
             print(f"{N:<4} exp(2πi/{N}){'':<10} {float(abs(tr)):<14.6f} {float(mp.arg(tr)):<18.6f} {complex(tr)}")
             results.append({
                 "N": N,
-                "q_real": float(q.real),
-                "q_imag": float(q.imag),
-                "tr_M_real": float(tr.real),
-                "tr_M_imag": float(tr.imag),
-                "tr_M_magnitude": float(abs(tr)),
-                "tr_M_arg_radians": float(mp.arg(tr)),
+                "q_real": mp.nstr(q.real, 50),
+                "q_imag": mp.nstr(q.imag, 50),
+                "tr_M_real": mp.nstr(tr.real, 50),
+                "tr_M_imag": mp.nstr(tr.imag, 50),
+                "tr_M_magnitude": mp.nstr(abs(tr), 50),
+                "tr_M_arg_radians": mp.nstr(mp.arg(tr), 50),
             })
         except Exception as e:
             print(f"{N:<4} exp(2πi/{N})    FAILED: {e}")
@@ -152,8 +152,8 @@ def main():
             "N_values_tested": N_values,
         },
         "tr_M_at_q0_real": {
-            "q": float(Q_0),
-            "tr_M": float(tr_at_q0.real if hasattr(tr_at_q0, 'real') else tr_at_q0),
+            "q": mp.nstr(Q_0, 50),
+            "tr_M": mp.nstr(tr_at_q0.real if hasattr(tr_at_q0, 'real') else tr_at_q0, 50),
         },
         "tr_M_at_root_of_unity": results,
         "interpretation": (

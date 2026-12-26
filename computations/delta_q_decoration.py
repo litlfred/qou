@@ -30,8 +30,10 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 sys.path.insert(0, str(Path(__file__).parent))
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 from witness_base import WitnessBuilder  # noqa: E402
-from q_parameter import Q as q0, Q_INV as qi0, HA, q_int
+from q_parameter import Q_MP as q0, Q_INV_MP as qi0, HA_MP as HA, q_int
 from hecke_wedderburn import (
     wedderburn_decompose, alpha_em_from_delta_q, force_carrier_channel,
     force_carrier_q_dim,
@@ -56,9 +58,9 @@ WITNESS = {
     ),
     "contentBlock": "def:delta-q-decoration",
     "parameters": {
-        "q0": q0,
-        "h": HA,
-        "z": 1.0/(q0**0.5 + qi0**0.5),
+        "q0": mpmath.nstr(q0, 20),
+        "h": mpmath.nstr(HA, 20),
+        "z": mpmath.nstr(1 / (mpmath.sqrt(q0) + mpmath.sqrt(qi0)), 20),
     },
     "data": {},
     "assertions": [],
@@ -262,22 +264,22 @@ print(f"\n{'λ':<10} {'χ_λ':>14} {'predicted':>14} {'closed-form':>14} {'match
 all_match = True
 for lam_str, (got, pred, formula) in predictions.items():
     ok = abs(got - pred) < 1e-9
-    print(f"  {lam_str:<8} {got:>+14.10f} {pred:>+14.10f} {formula:>14} {'✓' if ok else '✗':>8}")
+    print(f"  {lam_str:<8} {got:>+14.10f} {mpmath.nstr(pred, 12):>14s} {formula:>14} {'✓' if ok else '✗':>8}")
     all_match = all_match and ok
 WITNESS["data"]["closed_form_characters"] = {
-    "chi_4_eq_q3":          abs(chi_4 - q0**3) < 1e-9,
-    "chi_31_eq_neg_q":      abs(chi_31_v - (-q0)) < 1e-9,
-    "chi_22_eq_zero":       abs(chi_22_v) < 1e-9,
-    "chi_211_eq_q_inv":     abs(chi_211_v - qi0) < 1e-9,
-    "chi_1111_eq_neg_qm3":  abs(chi_1111 - (-qi0**3)) < 1e-9,
-    "all_match":            all_match,
+    "chi_4_eq_q3":          bool(abs(chi_4 - q0**3) < 1e-9),
+    "chi_31_eq_neg_q":      bool(abs(chi_31_v - (-q0)) < 1e-9),
+    "chi_22_eq_zero":       bool(abs(chi_22_v) < 1e-9),
+    "chi_211_eq_q_inv":     bool(abs(chi_211_v - qi0) < 1e-9),
+    "chi_1111_eq_neg_qm3":  bool(abs(chi_1111 - (-qi0**3)) < 1e-9),
+    "all_match":            bool(all_match),
     "reference":            "round-19 task 1 finding",
 }
 WITNESS["assertions"].append({
     "name": "All χ_λ(σ_1σ_2σ_3) are clean q-monomials (q^3, -q, 0, q^-1, -q^-3)",
-    "computed": all_match,
+    "computed": bool(all_match),
     "expected": True,
-    "passed":   all_match,
+    "passed":   bool(all_match),
     "source":   "round-19 task 1 (closed-form)",
 })
 
@@ -291,8 +293,8 @@ alpha_dr = (q0**5 + qi0**5) / (q0 + qi0)
 beta_dr  = q0**5 - alpha_dr * q0
 dec_no_mid = wedderburn_decompose([1, 3], 4)
 dressed_chars = {}
-print(f"  α = (q^5+q^-5)/(q+q^-1) = {alpha_dr:.6f}")
-print(f"  β = q^5 - α·q           = {beta_dr:.6f}")
+print(f"  α = (q^5+q^-5)/(q+q^-1) = {mpmath.nstr(alpha_dr, 8)}")
+print(f"  β = q^5 - α·q           = {mpmath.nstr(beta_dr, 8)}")
 print()
 print(f"{'λ':<14} {'χ_bare':>10} {'χ_no_mid':>10} {'χ_dressed':>11} {'w·χ/f bare':>11} {'w·χ/f dressed':>14}")
 total_dressed = 0.0
@@ -308,36 +310,36 @@ for lam in bare:
     c_dr = w * chi_dr / f
     total_dressed += c_dr
     H4_dressed[lam] = {
-        "chi_bare":     float(chi_b),
-        "chi_no_middle":float(chi_nm),
-        "chi_dressed":  float(chi_dr),
-        "w_lambda":     float(w),
+        "chi_bare":     mpmath.nstr(chi_b, 20),
+        "chi_no_middle":mpmath.nstr(chi_nm, 20),
+        "chi_dressed":  mpmath.nstr(chi_dr, 20),
+        "w_lambda":     mpmath.nstr(w, 20),
         "f_lambda":     int(f),
-        "trM_bare":     float(c_bare),
-        "trM_dressed":  float(c_dr),
+        "trM_bare":     mpmath.nstr(c_bare, 20),
+        "trM_dressed":  mpmath.nstr(c_dr, 20),
     }
-    print(f"  {str(lam):<12} {chi_b:>+10.4f} {chi_nm:>+10.4f} {chi_dr:>+11.4f} {c_bare:>+11.4f} {c_dr:>+14.4f}")
+    print(f"  {str(lam):<12} {chi_b:>+10.4f} {chi_nm:>+10.4f} {mpmath.nstr(chi_dr, 6):>11s} {c_bare:>+11.4f} {mpmath.nstr(c_dr, 6):>14s}")
 
-force_carrier_dressed = H4_dressed[(3, 1)]["trM_dressed"] + H4_dressed[(2, 1, 1)]["trM_dressed"]
-force_carrier_bare = H4_dressed[(3, 1)]["trM_bare"] + H4_dressed[(2, 1, 1)]["trM_bare"]
-amplification = force_carrier_dressed / force_carrier_bare if abs(force_carrier_bare) > 1e-12 else 0.0
-q5_q = float(q_int(5))
+force_carrier_dressed = mpmath.mpf(H4_dressed[(3, 1)]["trM_dressed"]) + mpmath.mpf(H4_dressed[(2, 1, 1)]["trM_dressed"])
+force_carrier_bare = mpmath.mpf(H4_dressed[(3, 1)]["trM_bare"]) + mpmath.mpf(H4_dressed[(2, 1, 1)]["trM_bare"])
+amplification = force_carrier_dressed / force_carrier_bare if abs(force_carrier_bare) > 1e-12 else mpmath.mpf(0)
+q5_q = (q0**5 - qi0**5) / (q0 - qi0)
 print()
-print(f"  Total tr_M(σ_1·T_dr·σ_3) = {total_dressed:>+10.6f}")
-print(f"  Force-carrier (3,1)+(2,1,1) bare    = {force_carrier_bare:>+10.6f}")
-print(f"  Force-carrier (3,1)+(2,1,1) dressed = {force_carrier_dressed:>+10.6f}")
-print(f"  Amplification ratio                 = {amplification:>10.4f}")
-print(f"  Compare [5]_q at q_0                = {q5_q:>10.4f}  (close: {abs(amplification - q5_q)/q5_q < 0.05})")
+print(f"  Total tr_M(σ_1·T_dr·σ_3) = {mpmath.nstr(total_dressed, 8):>10s}")
+print(f"  Force-carrier (3,1)+(2,1,1) bare    = {mpmath.nstr(force_carrier_bare, 8):>10s}")
+print(f"  Force-carrier (3,1)+(2,1,1) dressed = {mpmath.nstr(force_carrier_dressed, 8):>10s}")
+print(f"  Amplification ratio                 = {mpmath.nstr(amplification, 6):>10s}")
+print(f"  Compare [5]_q at q_0                = {mpmath.nstr(q5_q, 6):>10s}  (close: {abs(amplification - q5_q)/q5_q < 0.05})")
 
 WITNESS["data"]["dressed_braid"] = {
-    "alpha_dr": float(alpha_dr),
-    "beta_dr":  float(beta_dr),
+    "alpha_dr": mpmath.nstr(alpha_dr, 20),
+    "beta_dr":  mpmath.nstr(beta_dr, 20),
     "per_lambda": {str(k): v for k, v in H4_dressed.items()},
-    "total_trM_dressed": float(total_dressed),
-    "force_carrier_bare":    float(force_carrier_bare),
-    "force_carrier_dressed": float(force_carrier_dressed),
-    "amplification_ratio":   float(amplification),
-    "q_5_at_q0":             float(q5_q),
+    "total_trM_dressed": mpmath.nstr(total_dressed, 20),
+    "force_carrier_bare":    mpmath.nstr(force_carrier_bare, 20),
+    "force_carrier_dressed": mpmath.nstr(force_carrier_dressed, 20),
+    "amplification_ratio":   mpmath.nstr(amplification, 20),
+    "q_5_at_q0":             mpmath.nstr(q5_q, 20),
     "reference": "round-19 task 2 (dressed Wedderburn)",
 }
 WITNESS["assertions"].append({
@@ -349,9 +351,9 @@ WITNESS["assertions"].append({
 })
 WITNESS["assertions"].append({
     "name": "Dressing UNZEROES λ=(2,2) channel (selection-rule break)",
-    "computed": abs(H4_dressed[(2,2)]["trM_dressed"]) > 1e-3,
+    "computed": bool(abs(mpmath.mpf(H4_dressed[(2,2)]["trM_dressed"])) > 1e-3),
     "expected": True,
-    "passed":   abs(H4_dressed[(2,2)]["trM_dressed"]) > 1e-3,
+    "passed":   bool(abs(mpmath.mpf(H4_dressed[(2,2)]["trM_dressed"])) > 1e-3),
     "source":   "round-19 task 2 (dressed projection)",
 })
 

@@ -19,12 +19,11 @@
         },
         "fixes_applied": 0,
         "fix_commit": "(this commit)",
-        "note": "Webster-Williamson Geometry of Markov traces. DIRECT fit with QOU Markov-trace content. Cited in hecke-markov-interpretation.ts (cites array).",
+        "note": "Webster-Williamson Geometry of Markov traces. DIRECT fit with QOU Markov-trace content. Cited in hecke-markov-interpretation.ts (cites array). | UPDATE 2026-12-24: library/arxiv-0911.4494v2/0911.4494v2.pdf is not on main. The file is at litlfred/qou-private@2ee7131ba6d0:library/arxiv-0911.4494v2/0911.4494v2.pdf (SHA-256 1ba1c79686b1, the hash recorded at the relevance review); its title page matches this reference. The contents were not re-read.",
         "source": {
           "kind": "upload",
-          "file": "library/arxiv-0911.4494v2/0911.4494v2.pdf"
+          "file": "litlfred/qou-private@2ee7131ba6d0:library/arxiv-0911.4494v2/0911.4494v2.pdf"
         },
-        "local_pdf": "library/arxiv-0911.4494v2/0911.4494v2.pdf",
         "relevance": {
           "verdict": "supporting",
           "rationale": "JOIN CONFIRMED from front matter: the document self-identifies as arXiv:0911.4494v2, matching the preprint id recorded on the registered entry, and its abstract matches the entry's subject. NOT LOAD-BEARING: the id appears only in one .ts cites array (mass-theory/hecke-markov-interpretation.ts:21) and in zero .md prose, zero .lean, zero computations. The hecke-markov-interpretation.md narrative is entirely about SYT paths, the Hoefsmit seminormal form and the Mallows-measure stochastic operator \u2014 Diaconis-Ram territory \u2014 and never invokes anything from this document. That is a reference carried in a manifest whose results the corpus never uses. Substantively it is a good fit and deserves better than a dangling cites entry: it gives a geometric construction of the Jones-Ocneanu trace on the Hecke algebra via equivariant cohomology of sheaves on SL_n, and expands that trace over the irreducible Hecke characters \u2014 structurally the same shape as the QOU Frobenius pairing tr_M = sum_lambda y_lambda chi_lambda. Two caveats keep this at supporting rather than core: the expansion is bigraded in (q,t) with weights given by mixed Poincare polynomials of character sheaves, not the single-variable y_lambda(q) QOU uses, and QOU's weights already come from the Wedderburn/Jones route, so nothing here is needed. Minor metadata mismatch for references.ts (not for this ledger): the registered entry's venue/date differ from the attached preprint version's date.",

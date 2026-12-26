@@ -177,8 +177,25 @@ theorem ocneanuCell_wenzlZ (q : K) (hq : q ≠ 0) {r : ℕ} (hB : levelBracket r
     rw [hz, hz', div_zero, div_zero, zero_div]
   · have hz' : (1 : K) - q ^ (2 * h) ≠ 0 := fun e => hz (by linear_combination -e)
     unfold wenzlZ
-    field_simp
-    linear_combination q ^ (2 * i) * q * (1 - q ^ (2 * h)) * hlev
+    have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+    have eL : levelBracket r (q ^ 2) * (levelBracket r (q ^ 2))⁻¹ = 1 := mul_inv_cancel₀ hB
+    have ea : q ^ (2 * i) * (q ^ (2 * i))⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hq)
+    have ez : (q ^ (2 * h) - 1) * (q ^ (2 * h) - 1)⁻¹ = 1 := mul_inv_cancel₀ hz
+    have ey : (1 - q ^ (2 * h)) * (1 - q ^ (2 * h))⁻¹ = 1 := mul_inv_cancel₀ hz'
+    simp only [div_eq_mul_inv, mul_inv, ← pow_mul] at hlev ⊢
+    rw [pow_succ q (2 * j), show q ^ (2 * (r + j)) = q ^ (2 * r) * q ^ (2 * j) by ring]
+    generalize (q ^ (2 * i))⁻¹ = ia at ea ⊢
+    generalize (q ^ (2 * h) - 1)⁻¹ = iz at ez ⊢
+    generalize (1 - q ^ (2 * h))⁻¹ = iy at ey ⊢
+    generalize (levelBracket r (q ^ 2))⁻¹ = iL at eL ⊢
+    generalize q⁻¹ = v at ev ⊢
+    generalize q ^ (2 * i) = a at ea ⊢
+    generalize q ^ (2 * j) = b
+    generalize q ^ (2 * r) = c at hlev ⊢
+    generalize q ^ (2 * h) = H at ez ey ⊢
+    generalize levelBracket r (q ^ 2) = L at eL hlev ⊢
+    linear_combination (-a*b*iL*ia*iy + a*iL*iz*q*v - b*iL*iz*q*v) * hlev
+      + (-L*a*b*iL*ia*iy*q^2 + L*a*b*iL*ia*iy - a*b*iL*ia*iy + a*iL*iy - a*iz*q^2 + a*iz) * ev + (-a*iz*q^3*v + a*iz*q*v) * eL + (-L*b*iL*iz*q^3*v + L*b*iL*iz*q*v + a*iL*iy*q*v + a*iL*iz*q*v - b*iL*iz*q*v) * ea + (-L*a*b*iL*ia*iy*q^3*v + L*a*b*iL*ia*iy*q*v + a^2*iL*ia*iy*q*v - a*b*iL*ia*iy*q*v) * ez + (-L*a*b*iL*ia*iz*q^3*v + L*a*b*iL*ia*iz*q*v + a^2*iL*ia*iz*q*v - a*b*iL*ia*iz*q*v) * ey
 
 /-- **The bridge, off convention D.** At `z = z_r` the Ocneanu weight is the level-`r` Wenzl
 weight, for every Young diagram. The case `r = 2` is `wenzlWeight_two_eq_ocneanuWeight`. -/
@@ -240,6 +257,27 @@ theorem sum_addable_ocneanuWeight {q : K} (hq0 : q ≠ 0)
   have h := congrArg (Polynomial.eval z) hP
   simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, wPoly_eval,
     Polynomial.eval_zero] at h
+  exact sub_eq_zero.mp h
+
+/-- **The corner identity for the Ocneanu weights, at every `z`**: for a removable corner `c` of
+`ν`, `Σ_{s addable} w_{ν+s} · a(axialDistance c s) = z · w_ν`. This is the Markov condition, block
+by block. -/
+theorem ocneanuWeight_markov_corner {q : K} (hq0 : q ≠ 0)
+    (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) (z : K) (ν : YoungDiagram) {c : ℕ × ℕ}
+    (hc : IsCornerCell ν c) :
+    (∑ s : {s : ℕ × ℕ // IsAddableCell ν s}, ocneanuWeight q z (addCell ν s.1 s.2)
+        * Seminormal.seminormalParam q (axialDistance c s.1))
+      = z * ocneanuWeight q z ν := by
+  set P : Polynomial K := (∑ s : {s : ℕ × ℕ // IsAddableCell ν s}, wPoly q (addCell ν s.1 s.2)
+      * C (Seminormal.seminormalParam q (axialDistance c s.1))) - X * wPoly q ν with hPdef
+  have hP : P = 0 := eq_zero_of_eval_wenzlZ hq0 hgen P fun r hr => by
+    have hB := levelBracket_ne_zero_of_gen hgen hr
+    simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, eval_mul, eval_C,
+      Polynomial.eval_X, wPoly_eval, ocneanuWeight_wenzlZ q hq0 hB]
+    rw [wenzlWeight_markov_corner q hq0 hgen hr ν hc, wenzlZ, sub_self]
+  have h := congrArg (Polynomial.eval z) hP
+  simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, eval_mul, eval_C,
+    Polynomial.eval_X, wPoly_eval, Polynomial.eval_zero] at h
   exact sub_eq_zero.mp h
 
 namespace SeminormalRep

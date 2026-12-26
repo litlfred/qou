@@ -62,7 +62,7 @@ normal-form basis ``1, σ₀, σ₁, σ₀σ₁, σ₁σ₀, σ₀σ₁σ₀``).
 * **No rule is adopted from the output.** Any regularity seen is reported as a
   conjecture, with its evidence and a falsifier.
 
-Precision: the work is done at ``mp.dps = 80`` and repeated at 120. A selection
+Precision: the work is done at 80 dps and repeated at 120 dps. A selection
 counts only if both precisions agree and the cost gap to the runner-up exceeds
 ``10⁻⁴⁰``. The smallest gap is recorded. Selection is unchanged by positive
 rescaling of the costs (``isSelected_smul_iff``), so the running nucleus is
@@ -325,26 +325,30 @@ SEQUENCES = {
 
 
 def run_all(dps):
-    mp.mp.dps = dps
-    q = q_at(dps + 10)
-    H = H3(q)
-    nuc, C0, C1 = build(H)
-    out = {}
-    for cset_name, cset in (("C0", C0), ("C1", C1)):
-        for cost in ("K1", "K2"):
-            for sname, seq in SEQUENCES.items():
-                steps, gap = run_sequence(H, nuc, cset, seq, cost)
-                out[(cset_name, cost, sname)] = (steps, gap)
-    return out, H, nuc
+    with mp.workdps(max(dps, mp.mp.dps)):
+        q = q_at(dps + 10)
+        H = H3(q)
+        nuc, C0, C1 = build(H)
+        out = {}
+        for cset_name, cset in (("C0", C0), ("C1", C1)):
+            for cost in ("K1", "K2"):
+                for sname, seq in SEQUENCES.items():
+                    steps, gap = run_sequence(H, nuc, cset, seq, cost)
+                    out[(cset_name, cost, sname)] = (steps, gap)
+        return out, H, nuc
 
 
 def main():
+    with mp.workdps(max(80, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     t0 = time.time()
     res80, H, nuc = run_all(80)
     print(f"[{time.time()-t0:.1f}s] dps=80 done", flush=True)
     res120, _, _ = run_all(120)
     print(f"[{time.time()-t0:.1f}s] dps=120 done", flush=True)
-    mp.mp.dps = 80
 
     agree = all([s["selected"] for s in res80[k][0]] == [s["selected"] for s in res120[k][0]]
                 for k in res80)

@@ -37,18 +37,19 @@ A = sp.symbols("a2:%d" % (D + 1))       # generic logarithm l(t) = t + sum a_n t
 B = list(sp.symbols("b2:%d" % (D + 1)))  # its compositional inverse g(u) = u + sum b_n u^n
 
 
-def trunc(e, var):
+def mod_deg_D(e, var):
+    """Exact polynomial reduction modulo var^(D+1) in the formal group ring."""
     p = sp.Poly(sp.expand(e), var)
     return sum(c * var ** m[0] for m, c in zip(p.monoms(), p.coeffs()) if m[0] <= D)
 
 
 def compose(coeffs, inner, var):
-    """sum_n coeffs[n] inner^n truncated at degree D in var (coeffs[0] = 0)."""
+    """sum_n coeffs[n] inner^n modulo var^(D+1) (coeffs[0] = 0)."""
     res, pw = 0, 1
     for n in range(1, D + 1):
-        pw = trunc(pw * inner, var)
+        pw = mod_deg_D(pw * inner, var)
         res += coeffs[n] * pw
-    return trunc(res, var)
+    return mod_deg_D(res, var)
 
 
 lco = [0, 1] + list(A)

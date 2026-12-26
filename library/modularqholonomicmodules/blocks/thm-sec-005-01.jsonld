@@ -26,6 +26,6 @@
     "evidence_location": "elsewhere",
     "evidence_locator": "Cites external source [23, 24], [31], [9, 74] in sections/sec-005-15-modular-q-holonomic-modules-in-chernsimons-th.md",
     "claim_id": "modularqholonomicmodules#theorem:1.5",
-    "lean_status": "unformalized"
+    "lean_status": "proved-here"
   }
 }

@@ -4,7 +4,7 @@
   "title": "Meridian-holonomy q\u2080\u21a6u deformation MAGNITUDE is anchor-smooth (exact boost-hyperbola amplification bound; true anchor comparison)",
   "description": "Scope-(a) NEGATIVE: the meridian-holonomy deformation magnitude channel produces an O(ppm) anchor swing (\u03c1\u22489.6=O(10)), ~1.5e5\u00d7 too smooth for the 3.47% c\u2083 swing; reaching the needed amplification would require q\u2080 within ~3e-7 of 1 (compact locus), but the substrate is ~0.11 away. Ties to Lean sensitivity_sq / barOdd_sq_le_of_amplification. No fit; nothing inverts Q_\u03b2/CODATA; no c_k wired.",
   "producer": "computations/qbeta/qbeta_meridian_holonomy_anchor_swing_probe.py",
-  "scriptCommitSha": "138ab4aa9afd49759062c24a3e53e2683144aac0",
+  "scriptCommitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
   "consumes": [
     "computations/q-pinning-50-digit.witness.json (muon q\u2080)",
     "tools/qou-substrate/python/qou_substrate/constants.py::Q_50_DIGIT_STR (proton q\u2080)",
@@ -36,7 +36,7 @@
       "u_vs_barOdd_rel": "0.0018122",
       "rho_u_magnitude_sensitivity": "9.61874099621762616",
       "rho_S_channel_2rho": "19.2374819924352523",
-      "sensitivity_sq_residual": "9.95682e-60"
+      "sensitivity_sq_residual": "0.0"
     }
   },
   "assertions": [
@@ -54,7 +54,7 @@
       "expected": "< 1e-5 (O(ppm)); \u2248 2\u00b7\u03c1_u\u00b7(\u0394q\u2080/q\u2080)",
       "passed": true,
       "tolerance": "1e-05",
-      "source": "\u0394(u\u00b2)/u\u00b2 across the muon\u2194proton q\u2080 anchors, coordinate FIXED (u=2 ln q). Leading-order 2\u00b7\u03c1_u\u00b7(\u0394q\u2080/q\u2080)=2.2342525e-7; barOdd-shape swing=1.1171263e-7; cross-check A1 \u03c9 home swing=4.5581062e-6"
+      "source": "\u0394(u\u00b2)/u\u00b2 across the muon\u2194proton q\u2080 anchors, coordinate FIXED (u=2 ln q). Leading-order 2\u00b7\u03c1_u\u00b7(\u0394q\u2080/q\u2080)=2.2342525e-7; barOdd-shape swing=1.1171263e-7; cross-check A1 \u03c9 home swing=4.5885048e-6"
     },
     {
       "name": "c3_swing_over_deformation_magnitude_swing_gt_1e4",
@@ -77,10 +77,10 @@
   "assertions_total": 4,
   "verdict": "scope-(a) NEGATIVE \u2014 meridian-holonomy deformation MAGNITUDE anchor-smooth; swing lives in the near-singular / non-perturbative phase arg(u); bounds both this route and #4283's in-block maps.",
   "scriptFile": "qbeta_meridian_holonomy_anchor_swing_probe.py",
-  "scriptHash": "c98aa2264d75",
-  "commitSha": "5021e6acc774ec2091d93be33fb87a4b71858597",
+  "scriptHash": "9a2c6c69cce7",
+  "commitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
   "engine": "python",
-  "computedAt": "2026-09-04T06:20:20.493550+00:00",
+  "computedAt": "2026-12-22T23:05:49.111076+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -19,7 +19,7 @@ transcendental strangler, owner 2026-12-04). Nothing here uses a limit:
   `tri_neg_sub_one`, `tri_natCast`) and the involution `negSubOne : k ↦ −k−1`;
 * the theta summand `jacobiThetaTermField t q k = (−1)ᵏ q^{tri k} tᵏ`, a Laurent monomial in a
   commutative division monoid with negation (a field, or the units of a ring), with the
-  termwise functional shift `jacobiThetaTermField_div_q` (units `t`, `q`) and the root antisymmetry
+  termwise functional shift `jacobiThetaTermField_div_q` (units `t`, `q`) and the reflection
   `jacobiThetaTermField_negSubOne`; `neg_one_zpow_neg_sub_one`:
   `(−1)^{−k−1} = −(−1)ᵏ`.
 
@@ -131,12 +131,17 @@ theorem jacobiThetaTermField_div_q {G : Type*} [CommGroup G] [HasDistribNeg G]
   simp only [neg_mul, neg_inj]
   simp only [mul_comm, mul_left_comm, mul_assoc]
 
-/-- Root antisymmetry `term(1, q, -k - 1) = -term(1, q, k)`. -/
+/-- Reflection `term(t⁻¹, q, −k − 1) = −t · term(t, q, k)` for a unit `t`. At `t = 1` it is the
+antisymmetry behind `θ(1; q) = 0`. -/
 theorem jacobiThetaTermField_negSubOne {M : Type*} [DivisionCommMonoid M] [HasDistribNeg M]
-    (q : M) (k : ℤ) :
-    jacobiThetaTermField (1 : M) q (negSubOne k) = -jacobiThetaTermField (1 : M) q k := by
+    {t : M} (ht : IsUnit t) (q : M) (k : ℤ) :
+    jacobiThetaTermField t⁻¹ q (negSubOne k) = -t * jacobiThetaTermField t q k := by
+  have h : t⁻¹ ^ (-k - 1) = t * t ^ k := by
+    obtain ⟨u, rfl⟩ := ht
+    rw [inv_zpow', neg_sub, sub_neg_eq_add]
+    simpa [Units.val_zpow_eq_zpow_val] using congrArg Units.val (zpow_one_add u k)
   unfold jacobiThetaTermField negSubOne
-  simp only [Equiv.coe_fn_mk, one_zpow, mul_one, tri_neg_sub_one, neg_one_zpow_neg_sub_one,
-    neg_mul]
+  simp only [Equiv.coe_fn_mk, tri_neg_sub_one, neg_one_zpow_neg_sub_one, h, neg_mul, neg_inj]
+  rw [mul_left_comm]
 
 end QOU.Core.QPochhammerThetaTerm

@@ -154,11 +154,11 @@ def main() -> int:
                 status = "UNMEASURED (unc > value)"
         print(f"  {k:>3}{fmt(c)[:24]:>24}{('exact' if k==2 else f'{float(dc):.2e}'):>16}"
               f"{('—' if k==2 else f'{float(rel)*100:.1f}%'):>14}  {status}")
-        # Serialize rel_uncertainty as JSON-valid: 0.0 for the exact c_2,
+        # Serialize rel_uncertainty as JSON-valid: "0" for the exact c_2,
         # null (None) for the c_4+ unmeasured case where rel = inf (c = 0)
         # — float('inf') would emit non-RFC-8259 `Infinity`.
-        rel_json = (0.0 if k == 2
-                    else (None if rel == mpf("inf") else float(rel)))
+        rel_json = ("0" if k == 2
+                    else (None if rel == mpf("inf") else fmt(rel)))
         rows.append({
             "k": k, "c_k": fmt(c),
             "exp_uncertainty": "exact" if k == 2 else fmt(dc),
@@ -220,7 +220,7 @@ def main() -> int:
     )
     wb.set_content_block("conj:qbeta-precision-ladder")
     wb.add_data("u_substrate", fmt(u))
-    wb.add_data("dQ_rel_codata", float(dQ_rel))
+    wb.add_data("dQ_rel_codata", fmt(dQ_rel))
     wb.add_data("ck_with_uncertainty", rows)
     wb.add_data("n_reliable_coefficients", n_reliable)
     wb.add_data("recurrence_order_identifiable", 0)
@@ -236,12 +236,12 @@ def main() -> int:
     ))
     # Real invariant: c_3's experimental uncertainty is O(1) (not negligible)
     # — i.e. c_3 is not a high-significance datum.
-    c3_rel = float((dQ_rel / u ** 3) / fabs(ck[1]))
+    c3_rel = (dQ_rel / u ** 3) / fabs(ck[1])
     wb.add_assertion(
         "c3_experimental_uncertainty_is_order_unity",
-        computed=1.0 if c3_rel > 0.1 else 0.0,
-        expected=1.0,
-        source=(f"δc_3/|c_3| = {c3_rel:.3f} (~{c3_rel*100:.0f}% experimental "
+        computed=1 if c3_rel > mpf("0.1") else 0,
+        expected=1,
+        source=(f"δc_3/|c_3| = {float(c3_rel):.3f} (~{float(c3_rel)*100:.0f}% experimental "
                 "uncertainty from δQ/u³) — c_3 is a low-significance datum, "
                 "confirming the data-block."),
     )
@@ -256,8 +256,8 @@ def main() -> int:
            else f"δc_4/|c_4| = {float(c4_err / fabs(ck[2])):.1f} (> 1)")
     wb.add_assertion(
         "c4_unmeasured_uncertainty_exceeds_value",
-        computed=1.0 if c4_unmeasured else 0.0,
-        expected=1.0,
+        computed=1 if c4_unmeasured else 0,
+        expected=1,
         source=src + " — c_4 is experimentally unmeasured; recurrence-fitting "
                      "to c_4+ is circular.",
     )

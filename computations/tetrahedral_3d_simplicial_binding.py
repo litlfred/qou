@@ -842,18 +842,20 @@ class TetrahedralSimplicialEvaluator:
             self._comp_cache[a_val] = comp
         return comp
 
-    def strong_contact_budget_mev(self, z_val: int, n_val: int, bond_share=None) -> mp.mpf:
-        """Strong part with the contact-dependent bond budget (reading R-b, bean qou-h1e0).
+    def strong_contact_budget_pieces(
+        self, z_val: int, n_val: int, bond_share=None
+    ) -> dict[str, mp.mpf]:
+        """Per-piece breakdown (E, F, T, H, S) of `strong_contact_budget_mev`.
 
-        CONDITIONAL on `QOU.Nuclear.BondShareIsContactCount` (conj:bond-share-is-contact-count;
-        class, no instance): each bond keeps the bulk share s = 1/2 of its pair weight at EVERY
-        contact (edges are NOT port-capped), while the face, tetrahedron and hinge cells keep the
-        production three-strand cap. Reading, not derived. Same placement, weights and counting
-        as `evaluate`; the production capped rule stays available as `evaluate()["b_strong_MeV"]`.
-        mpmath only (no float arithmetic)."""
+        Same mirror placement (`min(Z, N)` protons on `p_pref`), contact-dependent bond budget
+        (`s = 1/2` on uncapped edges), and three-strand-capped cells (`F`, `T`, `H`) as production
+        `strong_contact_budget_mev`.  Returns `{"E", "F", "T", "H", "S"}` with
+        `S = E + (F + T + H)` bit-for-bit identical to `strong_contact_budget_mev`.
+        """
         a_val = z_val + n_val
         if a_val < 2:
-            return mp.mpf(0)
+            z0 = mp.mpf(0)
+            return {"E": z0, "F": z0, "T": z0, "H": z0, "S": z0}
         s = mp.mpf(1) / 2 if bond_share is None else mp.mpf(bond_share)
         comp = self.complex_for_a(a_val)
         pp, npf = comp["p_pref"], comp["n_pref"]
@@ -870,15 +872,34 @@ class TetrahedralSimplicialEvaluator:
         b_like = self.b_pair_mev * self.w_like_ratio
         w_face = self.b_pair_mev * self.rho_q1
         w_tet = self.b_pair_mev * self.rho_q1 ** 2
-        e_uncapped = mp.fsum(self.b_pair_mev if is_p[u] != is_p[v] else b_like
-                             for u, v, _c in comp["edge_caps"])
-        cells = (
-            w_face * mp.fsum(c for i, j, k, c in comp["tri_caps"] if (is_p[i] + is_p[j] + is_p[k]) in (1, 2))
-            + w_tet * mp.fsum(c for i, j, k, m, c in comp["tet_caps"] if is_p[i] + is_p[j] + is_p[k] + is_p[m] == 2)
-            + self.w_hinge * mp.fsum(c for _u, _v, t1, t2, c in comp["hinge_caps"]
-                                     if sum(is_p[x] for x in t1) == 2 and sum(is_p[x] for x in t2) == 2)
+        e_uncapped = mp.fsum(
+            self.b_pair_mev if is_p[u] != is_p[v] else b_like
+            for u, v, _c in comp["edge_caps"]
         )
-        return s * e_uncapped + cells
+        e_part = s * e_uncapped
+        f_part = w_face * mp.fsum(
+            c for i, j, k, c in comp["tri_caps"] if (is_p[i] + is_p[j] + is_p[k]) in (1, 2)
+        )
+        t_part = w_tet * mp.fsum(
+            c for i, j, k, m, c in comp["tet_caps"] if is_p[i] + is_p[j] + is_p[k] + is_p[m] == 2
+        )
+        h_part = self.w_hinge * mp.fsum(
+            c for _u, _v, t1, t2, c in comp["hinge_caps"]
+            if sum(is_p[x] for x in t1) == 2 and sum(is_p[x] for x in t2) == 2
+        )
+        cells = f_part + t_part + h_part
+        return {"E": e_part, "F": f_part, "T": t_part, "H": h_part, "S": e_part + cells}
+
+    def strong_contact_budget_mev(self, z_val: int, n_val: int, bond_share=None) -> mp.mpf:
+        """Strong part with the contact-dependent bond budget (reading R-b, bean qou-h1e0).
+
+        CONDITIONAL on `QOU.Nuclear.BondShareIsContactCount` (conj:bond-share-is-contact-count;
+        class, no instance): each bond keeps the bulk share s = 1/2 of its pair weight at EVERY
+        contact (edges are NOT port-capped), while the face, tetrahedron and hinge cells keep the
+        production three-strand cap. Reading, not derived. Same placement, weights and counting
+        as `evaluate`; the production capped rule stays available as `evaluate()["b_strong_MeV"]`.
+        mpmath only (no float arithmetic)."""
+        return self.strong_contact_budget_pieces(z_val, n_val, bond_share=bond_share)["S"]
 
     def evaluate(self, z_val: int, n_val: int) -> dict[str, mp.mpf | int]:
         """Evaluate 3D q-tetrahedral + equatorial-belt binding for nuclide (Z, N)."""

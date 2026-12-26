@@ -84,8 +84,8 @@
   "description": "Addendum 3: reading of E0*F for the one-sided nucleon-rule lepton factor. Linear and log energy maps; sign consistency decides, CODATA printed only.",
   "q0Anchor": "proton",
   "engine": "python",
-  "computedAt": "2026-12-22T19:00:02.418782+00:00",
+  "computedAt": "2026-12-23T01:09:30.361239+00:00",
   "scriptFile": "reading_probe.py",
-  "scriptHash": "a9749abd723e",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "scriptHash": "e690bdfa294a",
+  "commitSha": "fa97320e72bf724d37b98f7a370a59118c581746"
 }

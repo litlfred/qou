@@ -58,7 +58,7 @@ from sublemma_2_1_deuteron_branching import (  # noqa: E402
     lr_coef,
     partitions_of,
 )
-from q_parameter import Q as Q0, Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 

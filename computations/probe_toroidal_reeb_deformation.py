@@ -73,9 +73,8 @@ DPS = 60  # 50 working + 10 guard
 # digits (TOL only gates `abs(...) < TOL` assertions, which cannot change at
 # that resolution), but the binding was genuinely at dps=15 and the ratchet is
 # right to flag it. Unlike this file, `main()` raising dps is too late.
-mp.mp.dps = DPS
-
-TOL = mp.mpf("1e-45")
+with mp.workdps(max(DPS, mp.mp.dps)):
+    TOL = mp.mpf("1e-45")
 HEINE_TERMS = 300  # ratio e^{-arccosh(chi)} ~ 0.38 => far below 1e-45
 
 
@@ -85,7 +84,11 @@ def qre(x):
 
 
 def main():
-    mp.mp.dps = DPS
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     q0 = mp.mpf(Q_50_DIGIT_STR)
     v = mp.sqrt(q0)
     eta0 = mp.log(q0)

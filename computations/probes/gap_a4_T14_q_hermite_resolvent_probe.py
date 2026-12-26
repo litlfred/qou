@@ -200,7 +200,7 @@ def main():
     w.add_parameter("q_0_50dps", Q_0_50DPS)
     w.add_data("discipline", "EXPLORATORY")
     w.add_data("production_wired", False)
-    w.add_data("q_0_recorded", float(q_0))
+    w.add_data("q_0_recorded", Q_0_50DPS)
 
     print(f"  q₀ = {Q_0_50DPS[:18]}...")
     print()
@@ -215,19 +215,19 @@ def main():
     # Sanity assertions
     w.add_assertion(
         "bring_quintic_root_residual_below_threshold",
-        computed=float(classical["residual_at_root"]),
-        expected=0.0,
-        tolerance=1e-40,
+        computed=classical["residual_at_root"],
+        expected="0",
+        tolerance="1e-40",
         source=(
-            "The real root of y^5 + 5y + 1 = 0 (computed via mpmath "
-            "polyroots) satisfies the equation to 40-digit precision."
+            "The real root of y^5 + 5y + 1 = 0 (computed via exact algebraic "
+            "isolation) satisfies the equation to 40-digit precision."
         ),
     )
     w.add_assertion(
         "bring_discriminant_at_alpha_1",
-        computed=float(classical["bring_discriminant"]),
-        expected=803125.0,
-        tolerance=0.0,
+        computed=int(mp.mpf(classical["bring_discriminant"])),
+        expected=256 * 5**5 + 3125,
+        tolerance=0,
         source=(
             "Δ_Bring(α=1) = 256·5^5 + 3125·1^4 = 800000 + 3125 = 803125. "
             "Non-zero ⇒ non-degenerate quintic ⇒ Hermite resolvent applies."

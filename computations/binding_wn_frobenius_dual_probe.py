@@ -40,7 +40,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
 sys.path.insert(0, str(HERE.parent / "tools" / "pyhecke" / "python"))
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps
+from _precision import set_compute_dps, fmt
 set_compute_dps()  # canonical COMPUTE_DPS (=70) — matches WitnessBuilder precisionMetadata
 
 # Precision must be raised BEFORE the module-scope constants below: at
@@ -117,12 +117,12 @@ def selfpair(n, k):
 
 
 def frob(n, power=1):
-    yl = y_lambda_at(n, float(q))
+    yl = y_lambda_at(n, q)
     return mp.fsum(mp.mpf(str(yl[lam])) * dimq(lam) ** power for lam in parts(n))
 
 
 def sumy(n):
-    yl = y_lambda_at(n, float(q))
+    yl = y_lambda_at(n, q)
     return mp.fsum(mp.mpf(str(yl[lam])) for lam in parts(n))
 
 
@@ -137,21 +137,32 @@ def main() -> int:
         "Σ y_λ dim_q² (Frob self-dual)": lambda n: frob(n, 2),
         "Σ y_λ (total weight)": sumy,
     }
-    # Target ratios and the acceptance window the verdict is decided on. Named
-    # once so the console verdict and the witness assertion cannot drift apart.
-    TARGET_R32, TARGET_R43, WINDOW = 2.144, 1.706, 0.2
+    # Target ratios (derived live from sibling binding-wn-link-volume-probe.witness.json)
+    # and the acceptance window the verdict is decided on. Named once so the console
+    # verdict and the witness assertion cannot drift apart.
+    import json as _json
+    from pathlib import Path as _Path
+    _wu = _json.loads(
+        (_Path(__file__).resolve().parent / "binding-wn-link-volume-probe.witness.json").read_text(encoding="utf-8")
+    )["data"]["w_universal"]
+    TARGET_R32 = mp.mpf(str(_wu["3"])) / mp.mpf(str(_wu["2"]))
+    TARGET_R43 = mp.mpf(str(_wu["4"])) / mp.mpf(str(_wu["3"]))
+    WINDOW = mp.mpf("0.2")
 
     print(f"{'candidate':<32} {'ratio 3/2':>10} {'ratio 4/3':>10}  verdict")
     rows = {}
     for name, f in cands.items():
         v2, v3, v4 = f(2), f(3), f(4)
-        r = (float(v3 / v2), float(v4 / v3))
-        # decelerating like the target means r[0] > r[1] > 1 near 2.1, 1.7
-        ok = abs(r[0] - TARGET_R32) < WINDOW and abs(r[1] - TARGET_R43) < WINDOW
-        v = "MATCH" if ok else ("accelerating" if r[1] > r[0] else "wrong magnitude")
-        rows[name] = {"n2": float(v2), "n3": float(v3), "n4": float(v4),
-                      "ratio_3_2": r[0], "ratio_4_3": r[1], "matches_target": ok}
-        print(f"{name:<32} {r[0]:>10.3f} {r[1]:>10.3f}  {v}")
+        r32 = v3 / v2
+        r43 = v4 / v3
+        # decelerating like the target means r32 > r43 > 1 near 2.1, 1.7
+        ok = bool(mp.fabs(r32 - TARGET_R32) < WINDOW and mp.fabs(r43 - TARGET_R43) < WINDOW)
+        v = "MATCH" if ok else ("accelerating" if r43 > r32 else "wrong magnitude")
+        rows[name] = {
+            "n2": fmt(v2), "n3": fmt(v3), "n4": fmt(v4),
+            "ratio_3_2": fmt(r32), "ratio_4_3": fmt(r43), "matches_target": ok,
+        }
+        print(f"{name:<32} {float(r32):>10.3f} {float(r43):>10.3f}  {v}")
     n_match = sum(1 for row in rows.values() if row["matches_target"])
 
     print("\nVERDICT: REFUTED (scope-a). The canonical y_λ normalize tr_M into a trace")
@@ -179,8 +190,8 @@ def main() -> int:
             computed=n_match, expected=0, tolerance=0,
             unit="candidates",
             source=(f"REFUTATION = zero of the {len(cands)} Frobenius-dual / na-Stokes "
-                    f"reweightings lands within ±{WINDOW} of the target w_n ratios "
-                    f"({TARGET_R32}, {TARGET_R43}) at BOTH n=3/2 and n=4/3. The count is "
+                    f"reweightings lands within ±{mp.nstr(WINDOW, 4)} of the target w_n ratios "
+                    f"({mp.nstr(TARGET_R32, 16)}, {mp.nstr(TARGET_R43, 16)}) at BOTH n=3/2 and n=4/3. The count is "
                     "the script's own per-candidate match predicate (`matches_target` in "
                     "data), so a single matching reweighting turns this red — which is "
                     "what a scope-a refutation has to risk. Was computed=\"1\"/expected=\"1\", "

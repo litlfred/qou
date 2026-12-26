@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-rj-canonical-inner-product",
     "papers/quantum-observable-universe/blocks/rem-markov-z-reconciliation",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer"
   ],
   "cites": [
     "references/rosso-jones1993",

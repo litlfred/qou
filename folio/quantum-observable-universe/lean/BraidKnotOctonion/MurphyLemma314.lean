@@ -206,7 +206,8 @@ theorem idealAbove_le_spanMurphy (μ : PartOf (n + 1)) :
 
 /-- **Mathas' Lemma 3.14.** Let `λ` be a partition of `n + 1` and `s`, `t` row-standard
 `λ`-tableaux. Then `m_{st}` is an `R`-combination of standard `m_{uv}` whose shape `ν` either
-(i) is lexicographically greater than `λ`, or (ii) is `λ` itself, with `u ⊵ s` and `v ⊵ t`. -/
+(i) is lexicographically greater than `λ`, or (ii) is `λ` itself, with `u ⊵ s` and `v ⊵ t`.
+Cited result: hecke-alg#lemma:3.14 -/
 -- Ref: [mathas1999] Lemma 3.14.
 theorem lemma_3_14 (μ : PartOf (n + 1)) {s t : Specht.Tableau μ.1}
     (hs : IsRowStandard s) (ht : IsRowStandard t) :

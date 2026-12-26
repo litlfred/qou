@@ -1,15 +1,64 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T20:14:41.122412+00:00",
-  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
-  "assertions": [],
+  "computedAt": "2026-12-23T03:43:47.332039+00:00",
+  "commitSha": "0292df3f7e9f0935523a62206808218ed6638588",
+  "assertions": [
+    {
+      "name": "excess_identity:S0:A=8",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "excess_identity:S0:A=12",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "excess_identity:S0:A=16",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "excess_identity:S0:A=20",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "excess_identity:LE:A=8",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "excess_identity:LE:A=12",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "excess_identity:LE:A=16",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "excess_identity:LE:A=20",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 7,
   "computation": "alpha-multiple-excess",
   "scriptFile": "excess_probe.py",
-  "scriptHash": "7adec27bc8b3",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "c1e376c52bfb",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -23,14 +72,15 @@
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
-      "excess_probe.py"
+      "computations/probes/alpha_multiple_excess/excess_probe.py"
     ],
-    "reproduce": "python3 -u excess_probe.py"
+    "reproduce": "python3 -u computations/probes/alpha_multiple_excess/excess_probe.py"
   },
   "q0Anchor": "proton",
   "q0AnchorReason": "evaluator proton pin",

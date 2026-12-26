@@ -31,6 +31,7 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
 from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 
 Q_BETA_CODATA_STR = str(__import__("codata_constants").Q_BETA_MEV)  # comparison only, never an input
@@ -58,7 +59,7 @@ def exact_checks() -> list[tuple[str, bool]]:
 
 
 def main() -> int:
-    mp.mp.dps = 50
+    set_compute_dps()
     q_codata = mp.mpf(Q_BETA_CODATA_STR)
     ok = True
     for name, passed in exact_checks():

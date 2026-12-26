@@ -122,8 +122,8 @@ print("Averaged (Cesaro) residual over theta in [0,1) at fixed small (q-1):")
 print("  A(q) := (q-1) * mean_theta[ log(1 - q^{-theta}) ] -> 0 (integrable log).")
 print(f"\n{'q':>12} {'A(q) (theta-avg)':>20}")
 for q in [mp.mpf("1.1"), mp.mpf("1.01"), mp.mpf("1.001")]:
-    f = lambda t: mp.log(1 - q ** (-t))
-    avg = mp.quad(f, [0, 1])          # integrable singularity at t=0
+    # Exact closed form via u = q^{-t}: int_0^1 log(1 - q^{-t}) dt = (Li_2(1/q) - pi^2/6) / log(q).
+    avg = (mp.polylog(2, 1 / q) - mp.pi ** 2 / 6) / mp.log(q)
     A = (q - 1) * avg
     print(f"{mp.nstr(q,8):>12} {mp.nstr(A,10):>20}")
 print("  => the theta-averaged residual DOES -> 0: the bad set is measure-zero.")

@@ -39,16 +39,17 @@ els={'half twist':R1*R2*R1,'full twist':(R1*R2*R1)**2,'gg V^3':(R1*R2i)**3}
 basis=list(itertools.product((0,1),repeat=3))  # 0 = e1, 1 = e2; index = 4a+2b+c
 def Pi(n_e1):
     return sp.diag(*[1 if sum(1 for x in b if x==0)==n_e1 else 0 for b in basis])
-mp.mp.dps=40; q0=mp.mpf(q_at(60))
-al=mp.mpf('0.51099895069')*8*mp.catalan; tgt=mp.mpf('1.29333378')
-for kn,K in Ks.items():
-  K3=Kn(K,3)
-  for lab,(pe1,ne1) in (('L1 u=e1',(2,1)),('L2 u=e2',(1,2))):
-    for en,X in els.items():
-      for norm in ('raw','sector'):
-        Tp=sp.simplify((K3*X*Pi(pe1)).trace()); Tn=sp.simplify((K3*X*Pi(ne1)).trace())
-        if norm=='sector': Tp=Tp/(K3*Pi(pe1)).trace(); Tn=Tn/(K3*Pi(ne1)).trace()
-        r=sp.factor(sp.simplify(Tn/Tp)) if sp.simplify(Tp)!=0 else None
-        if r is None or r==0: print(kn,lab,en,norm,': degenerate',Tp,Tn); continue
-        d=mp.log(abs(sp.lambdify(q,r,'mpmath')(q0)))
-        print(f'{kn} {lab} {en:10s} {norm:6s}: n/p = {r};  dPhi={mp.nstr(d,7)}  Dm={mp.nstr(al*abs(d),6)}  vs CODATA {mp.nstr((al*abs(d)/tgt-1)*100,4)}%')
+with mp.workdps(max(40, mp.mp.dps)):
+    q0=mp.mpf(q_at(60))
+    al=mp.mpf('0.51099895069')*8*mp.catalan; tgt=mp.mpf('1.29333378')
+    for kn,K in Ks.items():
+      K3=Kn(K,3)
+      for lab,(pe1,ne1) in (('L1 u=e1',(2,1)),('L2 u=e2',(1,2))):
+        for en,X in els.items():
+          for norm in ('raw','sector'):
+            Tp=sp.simplify((K3*X*Pi(pe1)).trace()); Tn=sp.simplify((K3*X*Pi(ne1)).trace())
+            if norm=='sector': Tp=Tp/(K3*Pi(pe1)).trace(); Tn=Tn/(K3*Pi(ne1)).trace()
+            r=sp.factor(sp.simplify(Tn/Tp)) if sp.simplify(Tp)!=0 else None
+            if r is None or r==0: print(kn,lab,en,norm,': degenerate',Tp,Tn); continue
+            d=mp.log(abs(sp.lambdify(q,r,'mpmath')(q0)))
+            print(f'{kn} {lab} {en:10s} {norm:6s}: n/p = {r};  dPhi={mp.nstr(d,7)}  Dm={mp.nstr(al*abs(d),6)}  vs CODATA {mp.nstr((al*abs(d)/tgt-1)*100,4)}%')

@@ -190,7 +190,7 @@ check("every (Z, N, Phi_1) matches wedderburn_mass_table_z1_20.py exactly",
 print()
 print("CHECK 3 -- the ordering IS the A+Z braid, where it is not truncated")
 complete = [(a, Z, N, o) for a, Z, N, o, _ in WITNESS if Z + N + Z <= 40]
-trunc = [(a, Z, N, o) for a, Z, N, o, _ in WITNESS if Z + N + Z > 40]
+clipped_rows = [(a, Z, N, o) for a, Z, N, o, _ in WITNESS if Z + N + Z > 40]
 ok = [(a, Z, N, o) for a, Z, N, o in complete
       if len(o) == Z + N + Z and (o.count("p"), o.count("n"), o.count("e")) == (Z, N, Z)]
 check(f"all {len(complete)} rows with A+Z <= 40 have len(ordering) == A+Z",
@@ -205,11 +205,11 @@ check("NOT 3A or 3A+Z -- both exceed A+Z for Z >= 1",
 
 print()
 print("CHECK 4 -- the last 7 rows are TRUNCATED at exactly 40 characters")
-check(f"all {len(trunc)} rows with A+Z > 40 are exactly 40 chars",
-      all(len(o) == 40 for _, _, _, o in trunc), f"{[a for a, _, _, _ in trunc]}")
+check(f"all {len(clipped_rows)} rows with A+Z > 40 are exactly 40 chars",
+      all(len(o) == 40 for _, _, _, o in clipped_rows), f"{[a for a, _, _, _ in clipped_rows]}")
 check("and their counts consequently do NOT match (Z, N, Z)",
       all((o.count("p"), o.count("n"), o.count("e")) != (Z, N, Z)
-          for _, Z, N, o in trunc),
+          for _, Z, N, o in clipped_rows),
       "so those orderings are unrecoverable; reconstruction is limited to 13 rows")
 
 print()

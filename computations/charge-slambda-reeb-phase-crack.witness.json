@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-09-05T17:59:14.332294+00:00",
-  "commitSha": "7082789bfa658c72514e259dd82955acae1bafdb",
+  "computedAt": "2026-12-23T03:11:58.515127+00:00",
+  "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
   "assertions": [
     {
       "name": "five_charge_blocks",
@@ -38,26 +38,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 25,
   "computation": "charge-slambda-reeb-phase-crack",
   "scriptFile": "charge_slambda_reeb_phase_crack.py",
-  "scriptHash": "03fc4c11e7aa",
-  "scriptCommitSha": "4552fa0dd5d1d1efe7a7557c46b0c9dcf9140424",
+  "scriptHash": "3834f61718ff",
+  "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -67,28 +67,28 @@
   },
   "data": {
     "description": "Formalize-first crack: charge-type S_λ is the H_{3A} q-Reeb phase, not partition-only Z(Z−1); the 22.6× miss is the GAP-A-4 obstruction. Audit-only; no fit; no production rewire.",
-    "q0": 1.1099785827513808,
-    "sum_C_lambda_charge": 0.03305472672527087,
-    "bare_partition_only_he3_MeV": 0.03378186134391623,
-    "ame_split_MeV": 0.7637382,
-    "rho_need_T": 18.345,
-    "rho_need_He3": 18.652,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "sum_C_lambda_charge": "0.03305472672527085237",
+    "bare_partition_only_he3_MeV": "0.033781861343916210935",
+    "ame_split_MeV": "0.7637382",
+    "rho_need_T": "18.345",
+    "rho_need_He3": "18.652",
     "reeb_phase_sums": {
-      "T": 0.4623492068683565,
-      "He3": 0.4137925155479305,
-      "delta": 0.04855669132042598
+      "T": "0.46234920686835650041",
+      "He3": "0.41379251554793051683",
+      "delta": "0.048556691320425983574"
     },
-    "reeb_universal_rho": 18.4985,
-    "reeb_split_prediction_MeV": 0.8982259543909,
+    "reeb_universal_rho": "18.4985",
+    "reeb_split_prediction_MeV": "0.89822595439090005715",
     "channel_split": {
-      "cosh_strong_MeV": 0.43662265930611227,
-      "sinh_coulomb_MeV": 0.4616032950847878,
-      "cosh_mirror_asymmetry_pct": 5.871993501076913,
-      "bracket_sinh_only_pct": 60.43999044237774,
-      "bracket_full_pct": 117.60914334138322
+      "cosh_strong_MeV": "0.43662265930611226146",
+      "sinh_coulomb_MeV": "0.46160329508478779569",
+      "cosh_mirror_asymmetry_pct": "5.8719935010769132159",
+      "bracket_sinh_only_pct": "60.439990442377740918",
+      "bracket_full_pct": "117.60914334138321969"
     },
-    "bare_fraction_of_split": 0.044232253072998357,
-    "reeb_fraction_of_split": 1.1760914334138322,
+    "bare_fraction_of_split": "0.04423225307299832709",
+    "reeb_fraction_of_split": "1.1760914334138321969",
     "verdict": "Charge-type S_λ SHAPE Z(Z−1)/A^{1/3} is forced (content-sum + BW); the MAGNITUDE cannot come from partition-only C_λ×count (GAP-A-4: p≡n≡³He at H_3). The real S_λ is the free-vs-atom q-Reeb phase |Δθ_λ| at H_{3A}: with universal ρ≈18.5 it gives the split to ~118% (right order) vs the partition-only 4.4% (22.6× short). The Coulomb channel sinh(log q)=h/2 is already inside C_λ=w̃_λ·h/2 (crossing-energy-decomposition.lean). ρ-normalisation push: the cosh(strong)/sinh(Coulomb) channel split BRACKETS the AME split — sinh-only 60% (under), full 118% (over); no no-fit closure to ~100%. The residual is the cosh/sinh mixing of the mirror split (a 5.9% spurious cosh mirror-asymmetry — mirror partners should have equal strong binding), not a missing partition formula. No fit; no rewire."
   },
   "q0Anchor": "proton",

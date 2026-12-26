@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of Knot factor $a_K$ as a central Gram pairing",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-knot-factor-spectral-form"
+    "papers/quantum-observable-universe/blocks/prop-knot-factor-spectral-form",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer"
   ],
   "text": "knot-factor-spectral-derivation-proof.md",
   "provenance": "authored"

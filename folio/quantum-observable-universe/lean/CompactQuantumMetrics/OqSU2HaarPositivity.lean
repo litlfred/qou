@@ -502,7 +502,7 @@ theorem haarMoment_eq_lamQ (hq2 : (q : K) ^ 2 ≠ 1) (k : ℕ) :
   have h1 : (1 : K) - (q : K) ^ 2 ≠ 0 := sub_ne_zero.2 (Ne.symm hq2)
   rw [haarMoment_eq_div, lamQ, ← hg, mul_comm (qSqNum q k), mul_div_mul_left _ _ h1]
 
-theorem haarState_zeta_pow (k : ℕ) : haarState q (zeta q ^ k) = haarMoment q k :=
+theorem haarState_zeta_pow {R : Type*} [CommRing R] (q : Rˣ) (k : ℕ) : haarState q (zeta q ^ k) = haarMoment q k :=
   zeroWeight_zeta_pow q _ k
 
 theorem haarState_normSq_nat (hq2 : (q : K) ^ 2 ≠ 1) (n k : ℕ) :
@@ -856,7 +856,8 @@ theorem haarMoment_inv (k : ℕ) : haarMoment q⁻¹ k = haarMoment q k := by
   rw [haarMoment_eq_div, haarMoment_eq_div, ← qSqNum_inv q k, mul_comm, ← div_div, pow_mul, ← div_pow,
     Units.val_inv_eq_inv_val]
   congr 2
-  field_simp
+  rw [div_eq_mul_inv, ← inv_pow]
+  linear_combination ((q : K))⁻¹ * mul_inv_cancel₀ hq
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem Apow_zero : Apow (R := K) q 0 = 1 := pow_zero _

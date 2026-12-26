@@ -382,14 +382,14 @@ def main() -> int:
     # Verify our b(q) closed form vs the framework's stored b
     b_recomputed_mp = hoefsmit_b(q0_mp)
     b_stored_mp = mpf(B_MP_PIN_STR)
-    b_match_ppm = float(abs((b_recomputed_mp - b_stored_mp) / b_stored_mp) * 1e6)
+    b_match_ppm = abs((b_recomputed_mp - b_stored_mp) / b_stored_mp) * mpf(10) ** 6
     print(f"  Hoefsmit b(q) cross-check at m_p-pin q₀:")
     print(f"    recomputed: {mp.nstr(b_recomputed_mp, 25)}")
     print(f"    stored:     {mp.nstr(b_stored_mp, 25)}")
-    print(f"    match:      {b_match_ppm:.2e} ppm")
+    print(f"    match:      {float(b_match_ppm):.2e} ppm")
     print()
 
-    if b_match_ppm > 1e3:
+    if b_match_ppm > mpf(1000):
         print("  WARNING: hoefsmit_b closed form does NOT match the framework "
               "stored value within 1000 ppm. The b² = [3]_q / ([3]_q + 1) "
               "guess is wrong; the candidate scan still proceeds, but ALL "
@@ -416,30 +416,30 @@ def main() -> int:
     candidates = []
 
     def evaluate(name: str, pred_mp: mpf, pred_muon: mpf, formula: str):
-        miss_mp_ppm = float(abs((pred_mp - c3_mp_emp_mult) / c3_mp_emp_mult) * 1e6)
-        miss_mp_add_ppm = float(abs((pred_mp - c3_mp_emp_add) / c3_mp_emp_add) * 1e6)
-        miss_muon_ppm = float(abs((pred_muon - c3_muon_emp) / c3_muon_emp) * 1e6)
+        miss_mp_ppm = abs((pred_mp - c3_mp_emp_mult) / c3_mp_emp_mult) * mpf(10) ** 6
+        miss_mp_add_ppm = abs((pred_mp - c3_mp_emp_add) / c3_mp_emp_add) * mpf(10) ** 6
+        miss_muon_ppm = abs((pred_muon - c3_muon_emp) / c3_muon_emp) * mpf(10) ** 6
         # Use the better of the two m_p extractions
         best_mp_ppm = min(miss_mp_ppm, miss_mp_add_ppm)
         # Pass criterion: BOTH anchors ≤ 10 ppm
-        passes = (best_mp_ppm <= float(PASS_THRESHOLD_PPM)
-                  and miss_muon_ppm <= float(PASS_THRESHOLD_PPM))
+        passes = (best_mp_ppm <= PASS_THRESHOLD_PPM
+                  and miss_muon_ppm <= PASS_THRESHOLD_PPM)
         candidates.append({
             "name": name,
             "formula": formula,
             "pred_mp": mp.nstr(pred_mp, 12),
             "pred_muon": mp.nstr(pred_muon, 12),
-            "miss_mp_mult_ppm": miss_mp_ppm,
-            "miss_mp_add_ppm": miss_mp_add_ppm,
-            "miss_muon_ppm": miss_muon_ppm,
-            "best_mp_ppm": best_mp_ppm,
+            "miss_mp_mult_ppm": mp.nstr(miss_mp_ppm, 30),
+            "miss_mp_add_ppm": mp.nstr(miss_mp_add_ppm, 30),
+            "miss_muon_ppm": mp.nstr(miss_muon_ppm, 30),
+            "best_mp_ppm": mp.nstr(best_mp_ppm, 30),
             "passes_10ppm": passes,
         })
         flag = "  ✓ PASS" if passes else ""
         print(f"  [{name}]")
         print(f"    formula: {formula}")
-        print(f"    pred @ m_p-pin = {float(pred_mp):+.8f}  miss: mult {miss_mp_ppm:.1f} ppm / add {miss_mp_add_ppm:.1f} ppm")
-        print(f"    pred @ muon    = {float(pred_muon):+.8f}  miss: {miss_muon_ppm:.1f} ppm{flag}")
+        print(f"    pred @ m_p-pin = {float(pred_mp):+.8f}  miss: mult {float(miss_mp_ppm):.1f} ppm / add {float(miss_mp_add_ppm):.1f} ppm")
+        print(f"    pred @ muon    = {float(pred_muon):+.8f}  miss: {float(miss_muon_ppm):.1f} ppm{flag}")
         print()
 
     # ── (a) Bar-symmetrization: average over q ↔ q⁻¹ ─────────────
@@ -643,15 +643,15 @@ def main() -> int:
         # Find best candidate by combined miss
         best = min(
             candidates,
-            key=lambda c: max(c["best_mp_ppm"], c["miss_muon_ppm"]),
+            key=lambda c: max(mpf(c["best_mp_ppm"]), mpf(c["miss_muon_ppm"])),
         )
         print("  No candidate passed 10 ppm at BOTH anchors.")
         print(f"  Best candidate: {best['name']}")
         print(f"    formula:  {best['formula']}")
-        print(f"    m_p-pin miss: {best['best_mp_ppm']:.1f} ppm")
-        print(f"    muon-pin miss: {best['miss_muon_ppm']:.1f} ppm")
+        print(f"    m_p-pin miss: {float(mpf(best['best_mp_ppm'])):.1f} ppm")
+        print(f"    muon-pin miss: {float(mpf(best['miss_muon_ppm'])):.1f} ppm")
         print(f"    worst-anchor miss: "
-              f"{max(best['best_mp_ppm'], best['miss_muon_ppm']):.1f} ppm")
+              f"{float(max(mpf(best['best_mp_ppm']), mpf(best['miss_muon_ppm']))):.1f} ppm")
     print()
 
     # ── Verdict ───────────────────────────────────────────────
@@ -692,18 +692,18 @@ def main() -> int:
         "u_muon_pin": mp.nstr(u_muon, 25),
         "b_mp_pin_recomputed": mp.nstr(b_for_mp, 25),
         "b_mp_pin_stored": mp.nstr(b_stored_mp, 25),
-        "b_match_ppm": b_match_ppm,
+        "b_match_ppm": mp.nstr(b_match_ppm, 30),
     })
     wb.add_data("empirical_c3", {
         "muon_pin": mp.nstr(c3_muon_emp, 20),
         "mp_pin_multiplicative": mp.nstr(c3_mp_emp_mult, 30),
         "mp_pin_additive": mp.nstr(c3_mp_emp_add, 30),
-        "cross_anchor_swing_pct": float(
-            abs((c3_mp_emp_mult - c3_muon_emp) / c3_muon_emp) * 100
+        "cross_anchor_swing_pct": mp.nstr(
+            abs((c3_mp_emp_mult - c3_muon_emp) / c3_muon_emp) * 100, 30
         ),
     })
     wb.add_data("candidates", candidates)
-    wb.add_data("pass_threshold_ppm", float(PASS_THRESHOLD_PPM))
+    wb.add_data("pass_threshold_ppm", mp.nstr(PASS_THRESHOLD_PPM, 30))
     wb.add_data("n_passing", len(passers))
     wb.add_data("verdict", verdict)
     wb.add_data("verdict_text", verdict_text)
@@ -711,7 +711,7 @@ def main() -> int:
     if not passers:
         best = min(
             candidates,
-            key=lambda c: max(c["best_mp_ppm"], c["miss_muon_ppm"]),
+            key=lambda c: max(mpf(c["best_mp_ppm"]), mpf(c["miss_muon_ppm"])),
         )
         wb.add_data("best_miss_candidate", best)
         wb.add_data("structural_input_needed", (

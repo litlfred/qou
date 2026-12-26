@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-hochschild-homology-low-degrees",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hochschild-homology-low-degrees",
+  "kind": "remark",
+  "title": "Hochschild homology in degrees zero and one, and for a linear category",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hochschild-homology"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-hochschild-homology",
+  "cites": [
+    "references/loday-1998",
+    "references/witherspoon2019"
+  ],
+  "tags": [
+    "hochschild-homology",
+    "trace",
+    "cocenter",
+    "kahler-differentials"
+  ],
+  "text": "hochschild-homology-low-degrees.md",
+  "provenance": "authored"
+}

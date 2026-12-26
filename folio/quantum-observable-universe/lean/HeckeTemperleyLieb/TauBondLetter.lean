@@ -44,7 +44,7 @@ namespace QOU.Hecke.TwBasis
 
 open QOU.Hecke.IwahoriHecke (σ)
 
-variable (K : Type*) [Field K] (q : K) (n : ℕ)
+variable (K : Type*) [CommRing K] (q : K) (n : ℕ)
 
 /-! ### The Young subgroup preserving `{0, …, i}` -/
 

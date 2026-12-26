@@ -14,7 +14,9 @@
   "kind": "remark",
   "title": "The eigenvalue of the $q$-Casimir on $V_j$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-casimir-exists"
+    "papers/quantum-observable-universe/blocks/prop-q-casimir-exists",
+    "papers/quantum-observable-universe/blocks/prop-q-casimir-unique",
+    "papers/quantum-observable-universe/blocks/prop-q-casimir-centre"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-q-casimir-exists",
   "cites": [

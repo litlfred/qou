@@ -12,23 +12,21 @@
   ],
   "label": "thm:hasse-weil-bound",
   "kind": "theorem",
-  "title": "Hasse--Weil bound for the fundamental eigenvalues",
+  "title": "Hasse--Weil bound for curves over a finite field",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-local-q-zeta-function"
   ],
   "cites": [
-    "references/weil1948",
-    "references/rosen2002",
-    "references/milne2013"
+    "references/weil1948"
   ],
   "tags": [
     "hasse-weil",
     "eigenvalue-bound",
     "frobenius",
-    "castelnuovo-severi",
+    "bombieri",
     "riemann-hypothesis-finite-field"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.hasse_weil_bound",
+  "leanRef": "qou:RiemannRoch.hasse_weil_curve",
   "text": "hasse-weil-bound.md",
   "leanSource": "hasse-weil-bound.lean",
   "provenance": "authored"

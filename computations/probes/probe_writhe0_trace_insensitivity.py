@@ -60,11 +60,11 @@ for _sub in ("markov", "substrate", "hecke"):
 import sympy as sp  # noqa: E402
 
 from hecke_character_symbolic import q_character_on_braid_word  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 qs = sp.symbols("q", positive=True)
 z = sp.symbols("z")
-q0 = sp.Float(str(Q0), 50)
+q0 = sp.Float(Q_50_DIGIT_STR, 50)
 
 PARTS = [(3,), (2, 1), (1, 1, 1)]
 DIMS = {(3,): 1, (2, 1): 2, (1, 1, 1): 1}

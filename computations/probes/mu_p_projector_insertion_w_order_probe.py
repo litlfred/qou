@@ -50,7 +50,6 @@ import _path_bridge  # noqa: E402, F401
 from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps(80)
-mp.mp.dps = 80
 
 from qou_substrate import codata as _codata  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402

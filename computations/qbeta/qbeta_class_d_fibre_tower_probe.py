@@ -99,27 +99,27 @@ sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
 from qou_substrate import constants as _c  # noqa: E402
 
 DPS = 70
-mp.mp.dps = DPS
 
-Q0 = mp.mpf(_c.Q_50_DIGIT_STR)
-M_E = mp.mpf(str(_c._E_MEV.value))
-HBAR = (Q0 - 1) / Q0
-H = Q0 - 1 / Q0
-E0 = M_E / (Q0 * (Q0 - 1)) / (1 - HBAR**2)
-Z_D = Q0**3 / (Q0**2 + 1)
-DELTA_F = (Q0 - 1) ** 2 * (1 - Q0**-4) / 3
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf(_c.Q_50_DIGIT_STR)
+    M_E = mp.mpf(str(_c._E_MEV.value))
+    HBAR = (Q0 - 1) / Q0
+    H = Q0 - 1 / Q0
+    E0 = M_E / (Q0 * (Q0 - 1)) / (1 - HBAR**2)
+    Z_D = Q0**3 / (Q0**2 + 1)
+    DELTA_F = (Q0 - 1) ** 2 * (1 - Q0**-4) / 3
 
-#: SEMF targets (Rohlf 1994 / Krane 1988). TARGETS ONLY -- never searched on.
-A_A_TARGET = mp.mpf("23.7")
+    #: SEMF targets (Rohlf 1994 / Krane 1988). TARGETS ONLY -- never searched on.
+    A_A_TARGET = mp.mpf("23.7")
 
-#: degree bounds of the two layouts #7165 names: chain and close-packed.
-K_DEGREES = (2, 12)
+    #: degree bounds of the two layouts #7165 names: chain and close-packed.
+    K_DEGREES = (2, 12)
 
-#: truncation order of the exact rational expansion. Reported in full; no order
-#: is selected for its residual.
-K_SERIES = 24
+    #: truncation order of the exact rational expansion. Reported in full; no order
+    #: is selected for its residual.
+    K_SERIES = 24
 
-TOL = mp.mpf(10) ** (-55)
+    TOL = mp.mpf(10) ** (-55)
 
 
 def _head_sha() -> str:
@@ -256,6 +256,11 @@ def bondSum(epp, epn, enn, npp, npn, nnn):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 

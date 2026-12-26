@@ -54,6 +54,7 @@ import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 
@@ -72,7 +73,7 @@ HERE = Path(__file__).resolve().parent
 COMPUTE_DIR = HERE.parent
 
 Q_0_50DPS = Q_50_DIGIT_STR
-VOL_HYP_D = mp.mpf("12.776")
+VOL_HYP_D = atom_volume(1, 1)  # mean closure volume (bean qou-a3lh)
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 M_E_MEV = +_CODATA_M_E
 B_D_MEV = mp.mpf("2.2245")

@@ -7,7 +7,7 @@
   `c ≠ 0`; the run over `ℚ(q)` did not finish. This module proves it for every
   `q`, with no exceptional values.
 
-  **Statement.** Let `K` be a field, `A` a `K`-algebra, `h ∈ K`, and `x, y ∈ A`
+  **Statement.** Let `K` be a reduced commutative ring, `A` a `K`-algebra, `h ∈ K`, and `x, y ∈ A`
   with `y` a unit, satisfying the Hecke relations `x² = h x + 1`, `y² = h y + 1`,
   the braid relation `x y x = y x y`, and such that the six words
   `1, x, y, xy, yx, xyx` are linearly independent. Then for all photon weights
@@ -24,11 +24,12 @@
   over the left `K[x]`-basis `1, y, yx` into
       `αα' + b'β = 0`,  `αβ' + (1 + h b')β = 0`,  `β(a' + e'x) = c x`.
   From these, `c x δ = 0` for `δ = b'β' − (1 + h b')α'` (an explicit polynomial
-  certificate, `core` below), so `c ≠ 0` forces `δ = 0`, i.e. `b'² = h b' + 1`
-  and `e' = a'b'`. Then `a' + e'x = a'(1 + b'x)` and `(1 + b'x)(b' − x) = 0`, so
-  `c x (b' − x) = 0`, whose constant coefficient is `−c`. Hence `c = 0`.
+  certificate, `core_sq` below). The same equations write `c` itself as a
+  combination of the coefficients of `δ`, so `c² = 0`, over every commutative ring.
+  Hence `c = 0` when `K` has no nilpotents. That hypothesis cannot be dropped: over
+  `ℤ/25` the scalar equations have a solution with `c = 5` (`core_not_reduced`).
 
-  Generic field `K` (§7c); no ordering, no Real construct.
+  Commutative ring `K` (§7c); no ordering, no Real construct.
 
   -- Ref: [leitner2026] predicted-spectra, def:photon;
   --      docs/audits/2026-11-21-electron-word-gs-interactions.md §C2c
@@ -37,6 +38,9 @@ import Mathlib.Algebra.Algebra.Defs
 import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.GroupWithZero.Basic
+import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import QOU.StandardModel.Photon
@@ -47,16 +51,15 @@ open QOU.Photon
 
 /-- **Scalar core.** The six coefficient equations of
     `(1 + a x + b y + e xy)(1 + a' x + b' y + e' xy) = c · xyx` in the standard
-    basis of `H₃` force `c = 0`, over any field and for every `h`. -/
-theorem core {K : Type*} [Field K] (h a b e a' b' e' c : K)
+    basis of `H₃` force `c² = 0`, over any commutative ring and for every `h`. -/
+theorem core_sq {K : Type*} [CommRing K] (h a b e a' b' e' c : K)
     (e1 : 1 + a * a' + b * b' = 0)
     (e2 : a + a' + h * a * a' + e * b' = 0)
     (e3 : b + b' + h * b * b' + a * e' = 0)
     (e4 : e + e' + a * b' + h * (a * e' + e * b') = 0)
     (e5 : b * a' + e * e' = 0)
     (e6 : b * e' + e * a' + h * e * e' = c) :
-    c = 0 := by
-  by_contra hc
+    c ^ 2 = 0 := by
   -- `c · δ₁ = 0` and `c · (δ₀ + h δ₁) = 0`, where `δ = (δ₀, δ₁)`.
   have k1 : c * (b' * e' - a' - h * a' * b') = 0 := by
     linear_combination (a' * b' + e' ^ 2) * e1 + (e' * (a' + b' + e' * h)) * e2
@@ -69,18 +72,30 @@ theorem core {K : Type*} [Field K] (h a b e a' b' e' c : K)
       + (-(a' ^ 2 * h + a' * e' * h ^ 2 + a' * e' + a' + e' * h)) * e4
       + (a' * b' * h + a' - b' * e') * e5
       + (a' * b' * h ^ 2 + a' * h - b' ^ 2 - b' * e' * h + b' * h + 1) * e6
-  have d1 : b' * e' - a' - h * a' * b' = 0 := (mul_eq_zero.mp k1).resolve_left hc
-  have d0' := (mul_eq_zero.mp k2).resolve_left hc
-  have d0 : b' ^ 2 - h * b' - 1 = 0 := by linear_combination d0' - h * d1
-  -- `b'(e' − a'b') = δ₁ − a'δ₀ = 0` and `b'(b' − h) = 1`, so `e' = a'b'`.
-  have he : e' = a' * b' := by
-    linear_combination (b' - h) * d1 - (b' - h) * a' * d0 - (e' - a' * b') * d0
-  -- Finally `c = b'·e5 − (e6) − a'e·δ₀ + (e' − a'b')(b − b'e + eh)`.
-  apply hc
-  linear_combination (-1 : K) * e6 + b' * e5 - a' * e * d0
-    + (b - b' * e + e * h) * he
+  -- `c = −(e6) + b'·e5 − a'e·δ₀ + (b − b'e + eh)·((b' − h)·δ₁ − …)`, multiplied by `c`.
+  linear_combination (-c) * e6 + c * b' * e5 - a' * e * (k2 - h * k1)
+    + (b - b' * e + e * h) * ((b' - h) * k1 - (b' - h) * a' * (k2 - h * k1)
+      - (e' - a' * b') * (k2 - h * k1))
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+/-- The six coefficient equations force `c = 0` over any commutative ring without nilpotents. -/
+theorem core {K : Type*} [CommRing K] [IsReduced K] (h a b e a' b' e' c : K)
+    (e1 : 1 + a * a' + b * b' = 0)
+    (e2 : a + a' + h * a * a' + e * b' = 0)
+    (e3 : b + b' + h * b * b' + a * e' = 0)
+    (e4 : e + e' + a * b' + h * (a * e' + e * b') = 0)
+    (e5 : b * a' + e * e' = 0)
+    (e6 : b * e' + e * a' + h * e * e' = c) :
+    c = 0 :=
+  IsReduced.eq_zero c ⟨2, core_sq h a b e a' b' e' c e1 e2 e3 e4 e5 e6⟩
+
+/-- Reducedness is needed: over `ℤ/25`, with `h = 0`, the six equations hold with `c = 5`. -/
+theorem core_not_reduced :
+    ∃ h a b e a' b' e' : ZMod 25, 1 + a * a' + b * b' = 0 ∧ a + a' + h * a * a' + e * b' = 0 ∧
+      b + b' + h * b * b' + a * e' = 0 ∧ e + e' + a * b' + h * (a * e' + e * b') = 0 ∧
+      b * a' + e * e' = 0 ∧ b * e' + e * a' + h * e * e' = 5 ∧ (5 : ZMod 25) ≠ 0 :=
+  ⟨0, 4, 2, 3, 3, 6, 23, by decide⟩
+
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
 /-- Inverse of a Hecke generator: `y² = h y + 1` gives `y⁻¹ = y − h`. -/
 theorem inv_eq (h : K) (y : Aˣ) (hy : (y : A) * y = h • (y : A) + 1) :
@@ -131,7 +146,7 @@ theorem mul_straight (h : K) (x y : A)
     six words `1, x, y, xy, yx, xyx` are independent — in particular `H₃(q)` for
     every invertible `q`, with `h = q − q⁻¹` — the equation
     `γ(φ) · γ(ψ) = c · xyx` holds only with `c = 0`. -/
-theorem photon_mul_photon_ne_smul_longest (h : K) (x : A) (y : Aˣ)
+theorem photon_mul_photon_ne_smul_longest [IsReduced K] (h : K) (x : A) (y : Aˣ)
     (hx : x * x = h • x + 1) (hy : (y : A) * y = h • (y : A) + 1)
     (hbr : x * y * x = y * x * y)
     (hind : LinearIndependent K ![(1 : A), x, (y : A), x * y, y * x, x * y * x])

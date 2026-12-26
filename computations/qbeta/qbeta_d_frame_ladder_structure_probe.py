@@ -70,7 +70,9 @@ sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
 sys.path.insert(0, str(_ROOT / "computations"))
 sys.path.insert(0, str(_ROOT / "computations" / "substrate"))
 
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()
 
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402

@@ -14,6 +14,9 @@ from fractions import Fraction as F
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
+
+set_compute_dps()
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))

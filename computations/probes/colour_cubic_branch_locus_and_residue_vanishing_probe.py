@@ -193,12 +193,12 @@ def main() -> int:
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
         from exact_algebraic import all_roots_mp
 
-        mp.dps = 30
-        for zk in all_roots_mp([int(c) for c in coeffs]):
-            Xk = (
-                sum(int(c) * zk**i for i, c in enumerate(reversed(N.all_coeffs())))
-                / sum(int(c) * zk**i for i, c in enumerate(reversed(M.all_coeffs()))))
-            print(f"    z_k = {mp.nstr(zk, 12)}:  a_0 = X_k = {mp.nstr(Xk, 10)}")
+        with mp.workdps(max(30, mp.dps)):
+            for zk in all_roots_mp([int(c) for c in coeffs]):
+                Xk = (
+                    sum(int(c) * zk**i for i, c in enumerate(reversed(N.all_coeffs())))
+                    / sum(int(c) * zk**i for i, c in enumerate(reversed(M.all_coeffs()))))
+                print(f"    z_k = {mp.nstr(zk, 12)}:  a_0 = X_k = {mp.nstr(Xk, 10)}")
     except ImportError:
         print("    [SKIP] mpmath unavailable; the exact conclusion above is unaffected.")
 

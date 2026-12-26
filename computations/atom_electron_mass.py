@@ -18,7 +18,7 @@ all derived/conditional α_EM arms:
   - `rydberg_ev_bloch_b3_mp` (`+0.0426 ppb`, conditional `§3b-cond AlphaEmTwoLoopBlochSchwingerClass`),
   - `rydberg_ev_seifert_cs_mp` (`+49.06 ppb`, 8×8 homological Seifert pairing `κ_Seifert = q^8/(Δ_{2,9} Δ_{3,5})`).
 
-Precision: mpmath end-to-end at 80 decimal places (`mp.dps = 80`), zero `float64`.
+Precision: mpmath end-to-end at 80 decimal places (via `set_compute_dps(80)`), zero `float64`.
 """
 from __future__ import annotations
 
@@ -44,7 +44,6 @@ set_compute_dps(80)
 
 from mpmath import mp, mpf  # noqa: E402
 
-mp.dps = max(mp.dps, 80)
 
 from codata_constants import (  # noqa: E402
     M_E_MEV,
@@ -187,7 +186,11 @@ def _n(x: mpf, d: int = 80) -> str:
 
 
 def main() -> int:
-    mp.dps = max(mp.dps, 80)
+    with mp.workdps(max(80, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ame, ame_bind = _ame_tables()
     print(f"  LEVEL-6 ATOMIC ELECTRON LAYER   q0={_n(Q0, 18)}  alpha=E0={_n(ALPHA, 6)} MeV")
     print(

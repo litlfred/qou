@@ -42,7 +42,11 @@ def contents(shape):
 
 
 def main():
-    mp.mp.dps = 40
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     import sympy as sp
     tri = json.load(open(os.path.join(_HERE, "triton-magnus-omega2-sign.witness.json")))
     rows = []

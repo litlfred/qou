@@ -1,4 +1,4 @@
-*Under the hypotheses of [the seniority energy](#lem:quasi-spin-seniority-energy), let $\varphi_0, \varphi_1 \in E$ be states of seniority $0$ and $1$ ($S_-\varphi_v = 0$, $\hat N\varphi_v = v\,\varphi_v$). For every $m \ge 0$, the states $S_+^m\varphi_0$, $S_+^{m+1}\varphi_0$ and $S_+^m\varphi_1$, with $2m$, $2m+2$ and $2m+1$ particles, are eigenvectors of $H = -G\,S_+S_-$ with energies $E_0(m)$, $E_0(m+1)$ and $E_1(m)$, and*
+*Under the hypotheses of [the seniority energy](#lem:quasi-spin-seniority-energy), let $\varphi_0, \varphi_1 \in E$ be states of seniority $0$ and $1$ ($S_-\varphi_v = 0$, $\hat N\varphi_v = v\,\varphi_v$). For every $m \ge 0$, the states $S_+^m\varphi_0$, $S_+^{m+1}\varphi_0$ and $S_+^m\varphi_1$, with $2m$, $2m+2$ and $2m+1$ particles, satisfy $Hx = E\,x$ for $H = -G\,S_+S_-$ with $E = E_0(m)$, $E_0(m+1)$ and $E_1(m)$, so they are eigenvectors whenever they are nonzero; for nonzero $\varphi_0, \varphi_1$ on one shell with $\Omega$ pair slots this is exactly the range $0 \le m \le \Omega - 1$, beyond which the states vanish. And*
 
 $$
   E_0(m) + E_0(m+1) - 2\,E_1(m) \;=\; -\,G\,\Omega .

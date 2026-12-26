@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T18:40:05.712102+00:00",
-  "commitSha": "3fa9e2abf2d39f1b34bc49db0f7af3fb7dfef9e4",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T00:15:23.569161+00:00",
+  "commitSha": "549a905e67b03352e855c53359d5df35427fb12d",
   "assertions": [
     {
       "name": "bessel_half_falling_factorial_bridge_does_not_close",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 53,
   "computation": "sw-period-bessel-half-falling-factorial",
   "scriptFile": "sw_period_bessel_half_falling_factorial_probe.py",
-  "scriptHash": "6765b1734f9a",
-  "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
+  "scriptHash": "703f244f2ccd",
+  "scriptCommitSha": "549a905e67b03352e855c53359d5df35427fb12d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e186e42e6d8dd38a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

@@ -12,9 +12,10 @@
   ],
   "label": "prop:yekutieli-lifting",
   "kind": "proposition",
-  "title": "Categorical lifting condition holds in the brane tower",
+  "title": "Lifting criterion for central extensions of gerbes",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes"
+    "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes",
+    "papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-yekutieli-lifting"
@@ -22,10 +23,13 @@
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-yekutieli-lifting-su2"
   ],
+  "cites": [
+    "references/yekutieli2010"
+  ],
   "tags": [
     "yekutieli",
     "lifting",
-    "brane-tower"
+    "gerbes"
   ],
   "leanRef": "qou:QOU.LiftingDescent.yekutieli_gerbe_tower_lift_iff",
   "text": "yekutieli-lifting.md",

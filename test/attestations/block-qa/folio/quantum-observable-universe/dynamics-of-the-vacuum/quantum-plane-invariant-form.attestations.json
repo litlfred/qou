@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/quantum-plane-invariant-form",
+    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/quantum-plane-invariant-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4478ed9437c5",
+          "ts": "3590d9ac0340",
+          "lean": "11bc401e55c8",
+          "lean_statement": "60b3583ac5e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9f2f5701c798fbf4c1f0a49fd2225645278db2e1",
+        "evidence": "Read against QOU.UqSl2.plane_invariant_forms: parts 1-3 are invariant_iff, eps_invariant, invariant_iff_smul_eps. The proof follows invariant_of_gen, planeTwo_E/F/K/Kinv and form_apply. The closing sentence on the derivatives is outside the Lean statement."
+      },
+      {
+        "field_hash": {
+          "md": "92e4ce5a9372",
+          "ts": "7c72b4cdffff",
+          "lean": "11bc401e55c8",
+          "lean_statement": "60b3583ac5e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "31a79db5c706025a1c8b32c2176e2f01a6133dd9",
+        "evidence": "Read against QOU.UqSl2.plane_invariant_forms: parts 1-3 are invariant_iff, eps_invariant, invariant_iff_smul_eps. The proof follows invariant_of_gen, planeTwo_E/F/K/Kinv and form_apply. Independent reading: pass, fixes applied. The closing sentence on the derivatives compares weights only and is outside the Lean statement."
+      }
+    ]
+  }
+}

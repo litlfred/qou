@@ -63,7 +63,18 @@ def main():
         "reproduce": "python3 -u computations/probes/h2plus/certify_c1.py",
     }
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
-    (HERE / "h2plus-certified-c1.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+    from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+    (HERE / "h2plus-certified-c1.witness.json").write_text(
+        json.dumps(
+            q0_stamped(
+                out,
+                "independent",
+                reason="reads no value of q0: certified Born-Oppenheimer H2+ separated/Ritz rational intervals in atomic units",
+            ),
+            indent=2,
+        )
+        + "\n"
+    )
     print(json.dumps(out["assertions"]), out["allPassed"])
 
 

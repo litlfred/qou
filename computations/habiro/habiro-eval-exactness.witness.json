@@ -6,7 +6,7 @@
   "scope": "(b) \u2014 exact-arithmetic facts about a producer.",
   "worst_rel_dev_now": "2.9772e-58",
   "worst_rel_dev_old_float64": "5.4931e-15",
-  "producer_assertion_residual": "4.64789e-17",
+  "producer_assertion_residual": "2.06902e-17",
   "expressions_checked": 71,
   "mpmath_bump_ruled_out": "post-fix values agree with an independent sympy N(...,60) evaluation, so the movement is the fix and not the container's mpmath 1.3.0 -> 1.4.1; the producer imports no numpy/scipy/sympy.",
   "q0": "1.1099785827513808076",
@@ -31,15 +31,16 @@
     {
       "name": "producer_assertion_now_under_1_ppQ",
       "passed": true,
-      "detail": "the producer's own self-consistency assertion sits at 1 + 4.648e-17; it was 1 + 1.673e-15, i.e. OVER the 1 ppQ L1 target. The fix moved it from above the line to ~35x below it."
+      "detail": "the producer's own self-consistency assertion sits at 1 + 2.069e-17; it was 1 + 1.673e-15, i.e. OVER the 1 ppQ L1 target. The fix moved it from above the line to ~35x below it."
     }
   ],
   "allPassed": true,
-  "scriptHash": "09e0e375853c",
-  "scriptCommitSha": "unknown",
-  "commitSha": "43fc534621224c2faf2f0dd717b5645886d87f49",
+  "scriptFile": "habiro_eval_exactness_probe.py",
+  "scriptHash": "37b77e1a496c",
+  "scriptCommitSha": "8414948d1d4a47a0ff687ed422ea3bc82e47777c",
+  "commitSha": "8414948d1d4a47a0ff687ed422ea3bc82e47777c",
   "engine": "python+sympy+mpmath",
-  "computedAt": "2026-09-06T04:46:46.179580+00:00",
+  "computedAt": "2026-12-22T21:30:22.906773+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

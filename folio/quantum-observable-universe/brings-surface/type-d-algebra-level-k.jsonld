@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-type-d-algebra-level-k",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:type-d-algebra-level-k",
+  "kind": "proposition",
+  "title": "The algebra $L_0 \\oplus L_k$ of type $D$ at level $k$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-separable-algebras-level-k"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-type-d-algebra-level-k"
+  ],
+  "cites": [
+    "references/kirillov-ostrik2002"
+  ],
+  "tags": [
+    "ade",
+    "fusion-category",
+    "separable-algebra",
+    "simple-current",
+    "braided-category"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.KirillovOstrik.typeD",
+  "text": "type-d-algebra-level-k.md",
+  "provenance": "authored"
+}

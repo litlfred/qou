@@ -19,7 +19,7 @@ is a weight module (`exists_wtRep`).
 highest-weight vector, and `E^r F^r w` is a unit times `w`; subtracting a multiple of `F^r w` from `x`
 lowers `r`. For `p < 0` exchange `E` and `F`. On two strings the formula is `weylOp_strings`. ∎
 
--- Ref: [lusztig1993] 5.3.4; [toledanolaredo2002] §6.
+-- Ref: [lusztig1993] 5.3.4; [toledano-laredo2000] §6.
 -/
 
 namespace QOU.Mass.QuantumSl2.Alg

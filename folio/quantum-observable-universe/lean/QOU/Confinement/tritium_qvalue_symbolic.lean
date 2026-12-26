@@ -73,7 +73,25 @@ theorem tritium_qvalue_symbolic [ctx : TritiumQvalueContext] :
   have hq1 : 1 < ctx.q := ctx.q_gt_one
   have hq0 : ctx.q ≠ 0 := by linarith
   rw [ctx.qvalue_branching, ctx.a_eq, ctx.b_eq, ctx.h_eq]
-  field_simp
-  ring
+  have hq3 : (4 * ctx.q ^ 3 : ℝ) ≠ 0 := mul_ne_zero (by norm_num) (pow_ne_zero 3 hq0)
+  have hq7 : (32 * ctx.q ^ 7 : ℝ) ≠ 0 := mul_ne_zero (by norm_num) (pow_ne_zero 7 hq0)
+  have hqi : ctx.q⁻¹ * ctx.q = 1 := inv_mul_cancel₀ hq0
+  have hqsub : -(ctx.q - ctx.q⁻¹) * ctx.q = -(ctx.q ^ 2 - 1) := by
+    calc -(ctx.q - ctx.q⁻¹) * ctx.q = -ctx.q ^ 2 + ctx.q⁻¹ * ctx.q := by ring
+      _ = -ctx.q ^ 2 + 1 := by rw [hqi]
+      _ = -(ctx.q ^ 2 - 1) := by ring
+  rw [eq_div_iff hq7]
+  calc -(ctx.q - ctx.q⁻¹) / 2 * (-3 * (ctx.q ^ 2 - 1) * (ctx.q ^ 2 + 1) ^ 2 / (4 * ctx.q ^ 3)) *
+        (-(ctx.q - ctx.q⁻¹) / 2 - -3 * (ctx.q ^ 2 - 1) * (ctx.q ^ 2 + 1) ^ 2 / (4 * ctx.q ^ 3)) *
+        ctx.m_e * (32 * ctx.q ^ 7)
+      = ctx.m_e * (-(ctx.q - ctx.q⁻¹) * ctx.q) *
+        (-3 * (ctx.q ^ 2 - 1) * (ctx.q ^ 2 + 1) ^ 2 / (4 * ctx.q ^ 3) * (4 * ctx.q ^ 3)) *
+        (2 * (-(ctx.q - ctx.q⁻¹) * ctx.q) * ctx.q ^ 2
+          - -3 * (ctx.q ^ 2 - 1) * (ctx.q ^ 2 + 1) ^ 2 / (4 * ctx.q ^ 3) * (4 * ctx.q ^ 3)) := by ring
+    _ = ctx.m_e * (-(ctx.q ^ 2 - 1)) * (-3 * (ctx.q ^ 2 - 1) * (ctx.q ^ 2 + 1) ^ 2) *
+        (2 * (-(ctx.q ^ 2 - 1)) * ctx.q ^ 2 - -3 * (ctx.q ^ 2 - 1) * (ctx.q ^ 2 + 1) ^ 2) := by
+        rw [hqsub, div_mul_cancel₀ _ hq3]
+    _ = ctx.m_e * 3 * (ctx.q ^ 2 - 1) ^ 3 * (ctx.q ^ 2 + 1) ^ 2 *
+        (3 * ctx.q ^ 4 + 4 * ctx.q ^ 2 + 3) := by ring
 
 end QOU.ParticleInteractions

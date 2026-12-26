@@ -79,7 +79,6 @@ import datetime, hashlib, json, os, subprocess
 import mpmath as mp
 from mpmath import mpf
 
-mp.mp.dps = 50
 Q0 = "1.1099785827513808075916690956107688798744991218736"
 
 
@@ -98,6 +97,11 @@ def eps(q):   return (q - 1/q)**2/2 - (q - 1/q)
 
 
 def main():
+    with mp.workdps(max(50, mp.mp.dps)):
+        _main()
+
+
+def _main():
     q0 = mpf(Q0)
     assertions, ladder = [], []
 

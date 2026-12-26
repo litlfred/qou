@@ -22,7 +22,7 @@ Over a commutative ring `R`, with `q : Rˣ` a unit, the symmetric quantum intege
    constant is cleared: with `B₄ = 4B`, `G₄ = 4G` the ring statements are
    `4 b² = 3 + t² B₄(t)` and `4 f = 4 − 3 t⁴ + 12 t⁵ + t⁶ G₄(t)`.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/q-beta-bar-even-kernel-invariant.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/q-beta-bar-even-kernel-invariant.md
 -/
 
 namespace QOU.MassTheory.Backing.QBetaBarEvenKernelInvariant

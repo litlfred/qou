@@ -63,7 +63,7 @@ if _ord_override:
 import qbeta_dladder_generating_function_structure_probe as dlad  # noqa: E402
 
 import mpmath as mp  # noqa: E402
-mp.mp.dps = 60
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 
 def _vp(x, p):
@@ -82,16 +82,17 @@ def local_index(ks, vals):
     for (k1, v1), (k2, v2) in zip(list(zip(ks, vals))[:-1], list(zip(ks, vals))[1:]):
         num = mp.log(abs(v2)) - mp.log(abs(v1))
         den = mp.log(mp.factorial(k2)) - mp.log(mp.factorial(k1))
-        out[k2] = float(num / den)
+        out[k2] = num / den
     return out
 
 
 def drift(d):
     vs = [d[k] for k in sorted(d)][2:]  # drop the first two (transient)
-    return max(vs) - min(vs) if vs else float('nan')
+    return max(vs) - min(vs) if vs else mp.mpf("nan")
 
 
 def main() -> int:
+    set_compute_dps()
     print("=== W9: parity-split + 3-adic-normalized D-ladder estimators ===\n")
     dk, KMAX, valid_top, odd_ok = dlad.build_d_ladder()
     assert odd_ok, "odd-order residuals must vanish (build_d_ladder over-determination)"
@@ -111,9 +112,9 @@ def main() -> int:
     g2 = all((_vp(b, 2) == 0) == (k % 2 == 1) for k, a, b, v in data if k >= 2 and b != 0)
     # G3: v3 grows on both parities
     v3 = {k: max(_vp(a, 3), _vp(b, 3)) for k, a, b, v in data}
-    g3_slope = (v3[kmax] - v3[ks[0]]) / (kmax - ks[0])
+    g3_slope = mp.mpf(v3[kmax] - v3[ks[0]]) / (kmax - ks[0])
     print(f"G2 parity grading reproduced: {'PASS' if g2 else 'FAIL'}; "
-          f"G3 v₃ slope ≈ {g3_slope:.2f} (audit: ~1.5)")
+          f"G3 v₃ slope ≈ {mp.nstr(g3_slope, 4)} (audit: ~1.5)")
 
     # mixed control
     mixed = local_index(ks, [v for *_, v in data])
@@ -135,7 +136,7 @@ def main() -> int:
     for k in ks[2:]:
         row = [mixed.get(k), ci_odd.get(k), ci_even.get(k), ci_norm.get(k),
                ci_norm_odd.get(k), ci_norm_even.get(k)]
-        print(f"  {k:>3} " + " ".join(f"{v:>8.3f}" if isinstance(v, float) else " " * 8
+        print(f"  {k:>3} " + " ".join(f"{mp.nstr(v, 4):>8}" if v is not None else " " * 8
                                        for v in row))
 
     drifts = {"mixed": drift(mixed), "odd": drift(ci_odd), "even": drift(ci_even),
@@ -143,11 +144,11 @@ def main() -> int:
               "norm3_even": drift(ci_norm_even)}
     print("\n  local-index drift (max−min over the stable window):")
     for name, v in drifts.items():
-        print(f"    {name:>10}: {v:.3f}")
+        print(f"    {name:>10}: {mp.nstr(v, 4)}")
     best = min((v, n) for n, v in drifts.items())
-    stabilized = best[1] != "mixed" and best[0] < 0.5 * drifts["mixed"]
-    print(f"\n  ⇒ best channel: {best[1]} (drift {best[0]:.3f} vs mixed "
-          f"{drifts['mixed']:.3f}) — "
+    stabilized = best[1] != "mixed" and best[0] < mp.mpf(1) / 2 * drifts["mixed"]
+    print(f"\n  ⇒ best channel: {best[1]} (drift {mp.nstr(best[0], 4)} vs mixed "
+          f"{mp.nstr(drifts['mixed'], 4)}) — "
           f"{'SPLIT RESOLVES ≥half the drift (superposition mechanism supported)' if stabilized else 'no split halves the drift at k≤21 (drift is not explained by these gradings alone at accessible order)'}")
 
     ok = g2 and len(data) >= 15
@@ -168,14 +169,14 @@ def main() -> int:
         "scope-(a).")
     wb.add_data("k_range", [ks[0], kmax])
     wb.add_data("g2_parity_reproduced", bool(g2))
-    wb.add_data("g3_v3_slope", float(g3_slope))
-    wb.add_data("local_index_mixed", {str(k): v for k, v in mixed.items()})
-    wb.add_data("local_index_odd", {str(k): v for k, v in ci_odd.items()})
-    wb.add_data("local_index_even", {str(k): v for k, v in ci_even.items()})
-    wb.add_data("local_index_norm3", {str(k): v for k, v in ci_norm.items()})
-    wb.add_data("local_index_norm3_odd", {str(k): v for k, v in ci_norm_odd.items()})
-    wb.add_data("local_index_norm3_even", {str(k): v for k, v in ci_norm_even.items()})
-    wb.add_data("drifts", drifts)
+    wb.add_data("g3_v3_slope", fmt(g3_slope))
+    wb.add_data("local_index_mixed", {str(k): fmt(v) for k, v in mixed.items()})
+    wb.add_data("local_index_odd", {str(k): fmt(v) for k, v in ci_odd.items()})
+    wb.add_data("local_index_even", {str(k): fmt(v) for k, v in ci_even.items()})
+    wb.add_data("local_index_norm3", {str(k): fmt(v) for k, v in ci_norm.items()})
+    wb.add_data("local_index_norm3_odd", {str(k): fmt(v) for k, v in ci_norm_odd.items()})
+    wb.add_data("local_index_norm3_even", {str(k): fmt(v) for k, v in ci_norm_even.items()})
+    wb.add_data("drifts", {n: fmt(v) for n, v in drifts.items()})
     wb.add_data("best_channel", best[1])
     wb.add_data("split_resolves_half_drift", bool(stabilized))
     wb.add_assertion(
@@ -184,7 +185,7 @@ def main() -> int:
         source=("exact d_k k=%d..%d; G2 parity grading reproduced; per-channel local "
                 "Gevrey-index tables computed (drifts: %s); finding: best channel %s, "
                 "halves-mixed-drift=%s. Scope-(a), fit-free, nothing wired."
-                % (ks[0], kmax, {n: round(v, 3) for n, v in drifts.items()},
+                % (ks[0], kmax, {n: mp.nstr(v, 4) for n, v in drifts.items()},
                    best[1], stabilized)))
     out = wb.save()
     print(f"\nWitness: {out}")

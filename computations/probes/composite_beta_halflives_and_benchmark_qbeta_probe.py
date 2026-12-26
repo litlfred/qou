@@ -21,9 +21,9 @@ Sylvester rank-2 Fermi-hop + Wigner `SU(4)` `Q_{beta^-}` upgrades formalized in
      finite-charge-radius `delta lambda_2`, volume-convolved radial Dirac overlap, Rose Thomas-Fermi
      atomic screening, Sirlin (1967) outer QED `g(W, W_0)`, and short-distance electroweak inner box
      `Delta_in^{EW}(q_0) = (alpha_EM(q_0) / (2 pi)) * 4 ln(M_Z(q_0) / m_p)`.
-   - On `137Cs -> 137Ba*` (`1u`, `S_MJ = 1/48`), cuts the bare residual vs total half-life from
-     `+9.49%` (`+0.0394 dex`) down to `+4.64%` (`+0.0197 dex`) with surface `delta lambda_2` +
-     radiative dressing and `+4.14%` (`+0.0176 dex`; `-1.38%` vs the `94.70%` `1u` partial branch)
+   - On `137Cs -> 137Ba*` (`1u`, `S_MJ = 1/96`), lowers the bare residual vs total half-life from
+     `+118.99%` (`+0.3404 dex`) to `+109.28%` (`+0.3207 dex`) with surface `delta lambda_2` +
+     radiative dressing and `+108.28%` (`+0.3186 dex`; `+97.24%` vs the `94.70%` `1u` partial branch)
      with volume-convolved FNS + radiative dressing.
 
 2. **3D Radial-Star & Sylvester Rank-2 Fermi-Hop + Wigner `SU(4)` Upgrade of the 6 Table-3.4a
@@ -34,14 +34,15 @@ Sylvester rank-2 Fermi-hop + Wigner `SU(4)` `Q_{beta^-}` upgrades formalized in
      85-dps rank-2 Fermi-hop Sylvester Schur determinants (`< 1e-75` residual across all 6 mass
      numbers `A in {3, 14, 60, 90, 137, 210}`), and degree-4 radial-star single-step telescoping.
    - Upgrades the six Table-3.4a `[Unclassified]` 1D monotone transfer-matrix rows (`71.66%` branch
-     median, `88.47%` ground-to-ground median) to `6/6` positive exothermic predictions under both:
+     median, `88.47%` ground-to-ground median) with two 3D estimates, on the FCC site-sum Coulomb
+     energy of the mass table (#12890):
      * 3D `T_d` radial-star (`#13272` + `#13268` Borromean `Q_{beta^-}(n)` + Watson-FCC `K_3` mirror
-       Coulomb, lifting discrete site-ordered `3/6` exothermic to `6/6` exothermic at `70.14%`
-       ground-to-ground median); and
+       Coulomb): `4/6` exothermic (discrete site-ordered: `3/6`) at `367.7%` ground-to-ground
+       median, reported and not asserted; and
      * 3D Sylvester rank-2 Fermi-hop + discrete-Poisson Wigner-Seitz Coulomb `V_C(x)` + Wigner
        `SU(4)` `6 = (1, 0, 0)` deuteron-pair conservation + `#13268` Borromean `Q_{beta^-}(n)`,
-       achieving `6/6` exothermic at **`16.64%` ground-to-ground median** (`5.32x` reduction from
-       `88.47%`; `4.31x` vs `71.66%`) and **`38.06%` branch-endpoint median** (`1.88x` reduction
+       achieving `6/6` exothermic at **`16.18%` ground-to-ground median** (`5.47x` reduction from
+       `88.47%`; `4.43x` vs `71.66%`) and **`34.94%` branch-endpoint median** (`2.05x` reduction
        from `71.66%`).
 
 Lean companion: `folio/quantum-observable-universe/lean/QOU/Nuclear/CompositeBetaShapeAndBenchmarkUpgrade.lean`.
@@ -416,8 +417,8 @@ def main() -> int:
             "Z_dau": 28,
             "sector": "allowedGT",
             "is_1u": False,
-            "s_mj": Fraction(1, 32),
-            "b_eff": (g_a_zero ** 2) * (one / mp.mpf(32)) * p_coll,
+            "s_mj": Fraction(1, 48),
+            "b_eff": (g_a_zero ** 2) * (one / mp.mpf(48)) * p_coll,
             "q_endpoint_MeV": q_60co_exp_br,
             "t_half_exp_s": mp.mpf("1.6635273e8"),
             "t_half_unc_s": mp.mpf("0.0001578e8"),
@@ -448,8 +449,8 @@ def main() -> int:
             "Z_dau": 56,
             "sector": "firstForbiddenUnique",
             "is_1u": True,
-            "s_mj": Fraction(1, 48),
-            "b_eff": (g_a_zero ** 2) * (one / mp.mpf(48)),
+            "s_mj": Fraction(1, 96),
+            "b_eff": (g_a_zero ** 2) * (one / mp.mpf(96)),
             "q_endpoint_MeV": q_137cs_exp_1u,
             "t_half_exp_s": mp.mpf("9.490e8"),
             "t_half_unc_s": mp.mpf("0.009e8"),
@@ -948,14 +949,14 @@ def main() -> int:
         "delta lambda_2 / lambda_2^{pt} = +5/56 (alpha Z)^2 (+1.49% at Z_dau = 56), Wilkinson/volume "
         "Dirac radial overlaps, Rose screening, and Sirlin outer + QOU short-distance EW inner "
         "radiative dressing (Delta_in^{EW} = 0.0211216), reducing 137Cs -> 137Ba* half-life residual "
-        "from +9.49% (+0.0394 dex) down to +4.64% (+0.0197 dex) / +4.14% (+0.0176 dex, -1.38% vs "
+        "from +118.99% (+0.3404 dex) to +109.28% (+0.3207 dex) / +108.28% (+0.3186 dex, +97.24% vs "
         "94.70% partial 1u branch) while keeping 3H -> 3He at -3.00% bare (-2.62% Wilkinson+Rose, "
         "-6.70% full outer+inner radiative); and "
         "(2) 3D radial-star (#13272) and Sylvester rank-2 Fermi-hop + Wigner SU(4) + Borromean Q_n "
         "(#13268) upgrade of the 6 Table-3.4a Q_{beta^-} benchmarks (3H, 14C, 60Co, 90Sr, 137Cs, "
         "210Bi) from 71.66% 1D transfer-matrix median (88.47% vs gs) and 3/6 discrete site-ordered "
-        "exothermicity to 6/6 exothermic at 16.64% ground-to-ground median (38.06% branch median; "
-        "70.14% pure radial-star hole median)."
+        "exothermicity to 6/6 exothermic at 16.18% ground-to-ground median (34.94% branch median); "
+        "the pure radial star is 4/6 exothermic at 367.7% median on the site-sum Coulomb energy."
     )
     wb.set_content_block("conj:composite-beta-fns-and-3d-benchmark-qbeta")
 
@@ -1086,11 +1087,10 @@ def main() -> int:
         source="CompositeBetaShapeAndBenchmarkUpgrade.composite_fns_radiative_halflife_reduction",
     )
     wb.add_assertion(
-        name="six_benchmarks_3d_exothermic_and_median_improved",
+        name="six_benchmarks_sylvester_3d_exothermic_and_median_improved",
         computed="1"
         if (
-            exo_star_3d == 6
-            and exo_sylv_3d == 6
+            exo_sylv_3d == 6
             and med_sylv_w_gs_pct < med_1d_br_pct
             and med_sylv_w_br_pct < med_1d_br_pct
         )

@@ -5,7 +5,7 @@ import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FiniteCategory
 # Drinfeld's category at finite order is rigid
 
 Bean `qou-tnz5`. Let `C` be a rigid `ℂ`-linear symmetric monoidal category with finite-dimensional
-spaces of morphisms and binary biproducts. The deformation of `C` by an associator on
+spaces of morphisms. The deformation of `C` by an associator on
 finite-dimensional algebras, for an infinitesimal braiding in a nilpotent tensor ideal, is again
 rigid (`finiteRigid`); `kzRigid` is the case of the Knizhnik–Zamolodchikov associator and `ħt`.
 
@@ -25,7 +25,7 @@ namespace QOU.KZ.AssociatorLaws
 open CategoryTheory MonoidalCategory Limits QOU.KZ.FuchsianFormal
 
 variable (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
-  [MonoidalPreadditive C] [MonoidalLinear ℂ C] [HasBinaryBiproducts C]
+  [MonoidalPreadditive C] [MonoidalLinear ℂ C]
   [∀ X Y : C, Module.Finite ℂ (X ⟶ Y)] [SymmetricCategory C] [RigidCategory C]
 
 /-- The deformation of a rigid category by an associator on finite-dimensional algebras is rigid. -/

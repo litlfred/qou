@@ -107,14 +107,14 @@ def main() -> None:
         diffs = [abs(cH[l] - cHe[l]) for l in cH]
         maxd = max(diffs)
         sumd = sum(diffs)
-        rows[mode] = {"max_abs_diff": float(maxd), "sum_abs_diff": float(sumd)}
+        rows[mode] = {"max_abs_diff": maxd, "sum_abs_diff": sumd}
         print(f"  {label:42s}  max|Δχ_λ| = {float(maxd):.3e}   Σ|Δχ_λ| = {float(sumd):.3e}")
 
-    identical = rows["alld0"]["max_abs_diff"] < 1e-25
+    identical = rows["alld0"]["max_abs_diff"] < mp.mpf("1e-25")
     print("\n--- verdict ---")
     print(f"  full / inter-zeroed: ³H ≠ ³He  (mirror partners differ → nonzero split contribution)")
     print(f"  all-d-zeroed       : ³H {'≡' if identical else '≠'} ³He  "
-          f"(max|Δχ_λ| = {rows['alld0']['max_abs_diff']:.2e})")
+          f"(max|Δχ_λ| = {float(rows['alld0']['max_abs_diff']):.2e})")
     if identical:
         print("  ⇒ The TRUE charge-symmetric cosh channel gives ³H ≡ ³He: ZERO split.")
         print("    The 5.9% 'cosh asymmetry' is a pure ARTIFACT of strong_channel_rho's")
@@ -130,8 +130,11 @@ def main() -> None:
         "per-λ character mismatch under full / inter-zeroed / all-d-zeroed. "
         "all-d-zeroed → ³H ≡ ³He proves the asymmetry is an artifact of incomplete "
         "sinh-removal; the entire split is bar-odd (sinh). Audit-only; no fit.")
-    wb.data["q0"] = float(mp.mpf(str(Q0)))
-    wb.data["per_mode_mirror_mismatch"] = rows
+    wb.data["q0"] = str(Q0)
+    wb.data["per_mode_mirror_mismatch"] = {
+        m: {"max_abs_diff": mp.nstr(v["max_abs_diff"], 20), "sum_abs_diff": mp.nstr(v["sum_abs_diff"], 20)}
+        for m, v in rows.items()
+    }
     pn_over_h = intra_pn_d_difference_over_h()
     wb.data["intra_pn_d_difference_over_h"] = mp.nstr(pn_over_h, 30)
     wb.data["verdict"] = (
@@ -139,7 +142,7 @@ def main() -> None:
         "(bar-odd/sinh). strong_channel_rho zeros only inter-nucleon d (k%3==2), "
         "leaving the intra-nucleon bar-odd term in the 'cosh' bucket → the 5.9% "
         "asymmetry. The TRUE all-d-zeroed cosh channel gives ³H ≡ ³He (max|Δχ_λ| "
-        f"= {rows['alld0']['max_abs_diff']:.1e}), so the cosh contributes ZERO to "
+        f"= {mp.nstr(rows['alld0']['max_abs_diff'], 2)}), so the cosh contributes ZERO to "
         "the split: the entire ³H/³He split is bar-odd (sinh), per the cheat-sheet "
         "n−p rule. The residual is therefore a clean ~18% overshoot of the all-sinh "
         "q-Reeb phase at universal ρ, NOT a cosh/sinh mixing. No fit; no rewire.")

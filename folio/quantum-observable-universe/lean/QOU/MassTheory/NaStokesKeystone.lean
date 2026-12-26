@@ -103,10 +103,12 @@ between the two Stokes/Hecke eigenvalues (`quantum_dim_is_eigenvalue_gap`). This
 the proton-channel anchor that feeds τ as `(2 + eigenvalue-gap)/3`, a direct na-Stokes datum. -/
 theorem lw2_eq_two_plus_stokes_gap (q : ℝ) (hq : 0 < q) :
     (q + 1) ^ 2 / (3 * q) = (2 + (q - (-q⁻¹))) / 3 := by
-  rw [quantum_dim_is_eigenvalue_gap q]
+  rw [quantum_dim_is_eigenvalue_gap q q⁻¹]
   have hq0 : q ≠ 0 := ne_of_gt hq
-  field_simp
-  ring
+  rw [div_eq_div_iff (mul_ne_zero (by norm_num) hq0) (by norm_num)]
+  calc (q + 1) ^ 2 * 3 = (2 + q) * (3 * q) + 3 * 1 := by ring
+    _ = (2 + q) * (3 * q) + 3 * (q⁻¹ * q) := by rw [inv_mul_cancel₀ hq0]
+    _ = (2 + (q + q⁻¹)) * (3 * q) := by ring
 
 /-- **Theorem (conditional on `conj:sw-prolongation-period-eq-mean-qdim`, #1765).**
 Given the keystone (period = mean quantum dimension) at the three binding anchors and the
@@ -129,8 +131,18 @@ theorem tau_conditional_on_keystone
   rw [K.keystone 1, K.keystone 2, K.keystone 3, h1, h2, h3]
   have hq0 : q ≠ 0 := ne_of_gt hq
   have hq1 : q + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  have hden1 : (q + 1) ^ 2 / (3 * q) ≠ 0 := div_ne_zero (pow_ne_zero 2 hq1) (mul_ne_zero (by norm_num) hq0)
+  have hden2 : 4 * q * (q + 1) ^ 2 ≠ 0 := mul_ne_zero (mul_ne_zero (by norm_num) hq0) (pow_ne_zero 2 hq1)
+  rw [div_eq_div_iff hden1 hden2]
+  have hqi : q⁻¹ ^ 2 * q ^ 2 = 1 := by rw [← mul_pow, inv_mul_cancel₀ hq0, one_pow]
+  have h3q : (q + 1) ^ 2 / (3 * q) * (3 * q) = (q + 1) ^ 2 := div_mul_cancel₀ _ (mul_ne_zero (by norm_num) hq0)
+  apply mul_right_cancel₀ (mul_ne_zero (by norm_num : (3 : ℝ) ≠ 0) hq0)
+  calc (1 + (3 * q ^ 2 + 4 + 3 * q⁻¹ ^ 2) / 4) * (4 * q * (q + 1) ^ 2) * (3 * q)
+      = 3 * (q + 1) ^ 2 * (3 * q ^ 4 + 8 * q ^ 2 + 3 * (q⁻¹ ^ 2 * q ^ 2)) := by ring
+    _ = 3 * (q + 1) ^ 2 * (3 * q ^ 4 + 8 * q ^ 2 + 3 * 1) := by rw [hqi]
+    _ = 3 * (3 * q ^ 4 + 8 * q ^ 2 + 3) * (q + 1) ^ 2 := by ring
+    _ = 3 * (3 * q ^ 4 + 8 * q ^ 2 + 3) * ((q + 1) ^ 2 / (3 * q) * (3 * q)) := by rw [h3q]
+    _ = 3 * (3 * q ^ 4 + 8 * q ^ 2 + 3) * ((q + 1) ^ 2 / (3 * q)) * (3 * q) := by ring
 
 /-- **τ in the non-abelian-Stokes eigenvalue-gap form.** The same conditional τ, written in
 the eigenvalue gap `b = λ₊ − λ₋ = q − (−q⁻¹) = [2]_q` (`quantum_dim_is_eigenvalue_gap`):
@@ -148,12 +160,21 @@ theorem tau_in_stokes_eigenvalue_gap
     (h3 : lw 3 = (3 * q ^ 2 + 4 + 3 * q⁻¹ ^ 2) / 4) :
     tauOf aD
       = 3 * (3 * (q - (-q⁻¹)) ^ 2 + 2) / (4 * ((q - (-q⁻¹)) + 2)) := by
-  rw [quantum_dim_is_eigenvalue_gap q, tauOf,
-    K.keystone 1, K.keystone 2, K.keystone 3, h1, h2, h3]
+  rw [tau_conditional_on_keystone q hq h1 h2 h3, quantum_dim_is_eigenvalue_gap q q⁻¹]
   have hq0 : q ≠ 0 := ne_of_gt hq
   have hq1 : q + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  have hqinv_pos : 0 < q⁻¹ := inv_pos.mpr hq
+  have hden2 : 4 * (q + q⁻¹ + 2) ≠ 0 := by positivity
+  have hden1 : 4 * q * (q + 1) ^ 2 ≠ 0 := mul_ne_zero (mul_ne_zero (by norm_num) hq0) (pow_ne_zero 2 hq1)
+  rw [div_eq_div_iff hden1 hden2]
+  have hmul : (q + q⁻¹) * q = q ^ 2 + 1 := by rw [add_mul, inv_mul_cancel₀ hq0, sq]
+  apply mul_right_cancel₀ hq0
+  calc 3 * (3 * q ^ 4 + 8 * q ^ 2 + 3) * (4 * (q + q⁻¹ + 2)) * q
+      = 12 * (3 * q ^ 4 + 8 * q ^ 2 + 3) * ((q + q⁻¹) * q + 2 * q) := by ring
+    _ = 12 * (3 * q ^ 4 + 8 * q ^ 2 + 3) * ((q ^ 2 + 1) + 2 * q) := by rw [hmul]
+    _ = 12 * (q + 1) ^ 2 * (3 * (q ^ 2 + 1) ^ 2 + 2 * q ^ 2) := by ring
+    _ = 12 * (q + 1) ^ 2 * (3 * ((q + q⁻¹) * q) ^ 2 + 2 * q ^ 2) := by rw [hmul]
+    _ = 3 * (3 * (q + q⁻¹) ^ 2 + 2) * (4 * q * (q + 1) ^ 2) * q := by ring
 
 /-! ## The even/odd (cosh/sinh) hyperbolic structure
 
@@ -189,8 +210,22 @@ theorem tau_closed_form_bar_even (q : ℝ) (hq : 0 < q) :
     3 * (3 * (q⁻¹) ^ 4 + 8 * (q⁻¹) ^ 2 + 3) / (4 * q⁻¹ * (q⁻¹ + 1) ^ 2)
       = 3 * (3 * q ^ 4 + 8 * q ^ 2 + 3) / (4 * q * (q + 1) ^ 2) := by
   have hq0 : q ≠ 0 := ne_of_gt hq
+  have hqi0 : q⁻¹ ≠ 0 := inv_ne_zero hq0
   have hq1 : q + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  have hqi1 : q⁻¹ + 1 ≠ 0 := by positivity
+  rw [div_eq_div_iff (mul_ne_zero (mul_ne_zero (by norm_num) hqi0) (pow_ne_zero 2 hqi1))
+    (mul_ne_zero (mul_ne_zero (by norm_num) hq0) (pow_ne_zero 2 hq1))]
+  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+  have hqi2 : q ^ 2 * q⁻¹ ^ 2 = 1 := by rw [← mul_pow, hqi, one_pow]
+  have hqi3 : q ^ 3 * q⁻¹ ^ 3 = 1 := by rw [← mul_pow, hqi, one_pow]
+  have hqi4 : q ^ 4 * q⁻¹ ^ 4 = 1 := by rw [← mul_pow, hqi, one_pow]
+  apply mul_right_cancel₀ (pow_ne_zero 3 hq0)
+  calc 3 * (3 * (q⁻¹) ^ 4 + 8 * (q⁻¹) ^ 2 + 3) * (4 * q * (q + 1) ^ 2) * q ^ 3
+      = 12 * (q + 1) ^ 2 * (3 * (q ^ 4 * q⁻¹ ^ 4) + 8 * q ^ 2 * (q ^ 2 * q⁻¹ ^ 2) + 3 * q ^ 4) := by ring
+    _ = 12 * (q + 1) ^ 2 * (3 * 1 + 8 * q ^ 2 * 1 + 3 * q ^ 4) := by rw [hqi4, hqi2]
+    _ = 12 * (3 * q ^ 4 + 8 * q ^ 2 + 3) * (q ^ 2 + 2 * q + 1) := by ring
+    _ = 12 * (3 * q ^ 4 + 8 * q ^ 2 + 3) * (q ^ 2 * (q * q⁻¹) + 2 * q * (q ^ 2 * q⁻¹ ^ 2) + q ^ 3 * q⁻¹ ^ 3) := by
+        rw [hqi, hqi2, hqi3]; ring
+    _ = 3 * (3 * q ^ 4 + 8 * q ^ 2 + 3) * (4 * q⁻¹ * (q⁻¹ + 1) ^ 2) * q ^ 3 := by ring
 
 end QOU.Mass.NaStokesKeystone

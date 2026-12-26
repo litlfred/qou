@@ -56,8 +56,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mpmath import mp, mpf, matrix, log, cosh, nstr, norm  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 
-mp.dps = 60
-TOL = mpf(10) ** (-50)
+with mp.workdps(max(60, mp.dps)):
+    TOL = mpf(10) ** (-50)
 
 
 def kron(a, b):
@@ -111,72 +111,73 @@ def tl_generator(q):
 
 
 def main():
-    checks, failures = 0, []
+    with mp.workdps(max(60, mp.dps)):
+        checks, failures = 0, []
 
-    def check(name, ok, detail=""):
-        nonlocal checks
-        checks += 1
-        print(f"  [{'PASS' if ok else 'FAIL'}] {name}{('  ' + detail) if detail else ''}")
-        if not ok:
-            failures.append(name)
+        def check(name, ok, detail=""):
+            nonlocal checks
+            checks += 1
+            print(f"  [{'PASS' if ok else 'FAIL'}] {name}{('  ' + detail) if detail else ''}")
+            if not ok:
+                failures.append(name)
 
-    print("TL(delta) IS the U_q(sl_2) open XXZ chain at Delta = delta/2\n")
-    print(f"mp.dps = {mp.dps}, tolerance = 1e-50\n")
+        print("TL(delta) IS the U_q(sl_2) open XXZ chain at Delta = delta/2\n")
+        print(f"dps = {mp.dps}, tolerance = 1e-50\n")
 
-    pins = [("proton (production default)", q_at(mp.dps)),
-            ("muon   (ideal CAL-2)",        q_muon_at(mp.dps))]
+        pins = [("proton (production default)", q_at(mp.dps)),
+                ("muon   (ideal CAL-2)",        q_muon_at(mp.dps))]
 
-    for label, q in pins:
-        delta, hh = q + 1 / q, q - 1 / q
-        Delta = delta / 2
-        print(f"--- {label} ---")
-        print(f"  q0            = {nstr(q, 25)}")
-        print(f"  delta = [2]_q = {nstr(delta, 25)}   (TL loop weight)")
-        print(f"  Delta         = {nstr(Delta, 25)}   (XXZ anisotropy)")
-        print(f"  ln q0         = {nstr(log(q), 25)}")
+        for label, q in pins:
+            delta, hh = q + 1 / q, q - 1 / q
+            Delta = delta / 2
+            print(f"--- {label} ---")
+            print(f"  q0            = {nstr(q, 25)}")
+            print(f"  delta = [2]_q = {nstr(delta, 25)}   (TL loop weight)")
+            print(f"  Delta         = {nstr(Delta, 25)}   (XXZ anisotropy)")
+            print(f"  ln q0         = {nstr(log(q), 25)}")
 
-        e = tl_generator(q)
-        check("1. TL relation e^2 = delta*e",
-              norm(e * e - delta * e) < TOL,
-              f"residual {nstr(norm(e * e - delta * e), 6)}")
+            e = tl_generator(q)
+            check("1. TL relation e^2 = delta*e",
+                  norm(e * e - delta * e) < TOL,
+                  f"residual {nstr(norm(e * e - delta * e), 6)}")
 
-        check("2. Delta == cosh(ln q0)",
-              abs(Delta - cosh(log(q))) < TOL)
+            check("2. Delta == cosh(ln q0)",
+                  abs(Delta - cosh(log(q))) < TOL)
 
-        XXYY = 2 * (kron(SP, SM) + kron(SM, SP))
-        ZZ = kron(SZ, SZ)
-        two_site = (XXYY + Delta * ZZ - Delta * eye(4)
-                    - (hh / 2) * (kron(SZ, I2) - kron(I2, SZ)))
-        check("3. two-site coefficient identity",
-              norm(-2 * e - two_site) < TOL,
-              f"residual {nstr(norm(-2 * e - two_site), 6)}")
+            XXYY = 2 * (kron(SP, SM) + kron(SM, SP))
+            ZZ = kron(SZ, SZ)
+            two_site = (XXYY + Delta * ZZ - Delta * eye(4)
+                        - (hh / 2) * (kron(SZ, I2) - kron(I2, SZ)))
+            check("3. two-site coefficient identity",
+                  norm(-2 * e - two_site) < TOL,
+                  f"residual {nstr(norm(-2 * e - two_site), 6)}")
 
-        for n in (2, 3, 4, 5):
-            h_tl, h_xxz = matrix(2 ** n, 2 ** n), matrix(2 ** n, 2 ** n)
-            for i in range(n - 1):
-                h_tl = h_tl + embed(e, i, n)
-                h_xxz = h_xxz + embed(XXYY + Delta * ZZ, i, n)
-            rhs = (h_xxz - Delta * (n - 1) * eye(2 ** n)
-                   - (hh / 2) * (op_at(SZ, 0, n) - op_at(SZ, n - 1, n)))
-            r = norm(-2 * h_tl - rhs)
-            check(f"4. chain identity, n={n} (boundary telescopes)",
-                  r < TOL, f"residual {nstr(r, 6)}")
+            for n in (2, 3, 4, 5):
+                h_tl, h_xxz = matrix(2 ** n, 2 ** n), matrix(2 ** n, 2 ** n)
+                for i in range(n - 1):
+                    h_tl = h_tl + embed(e, i, n)
+                    h_xxz = h_xxz + embed(XXYY + Delta * ZZ, i, n)
+                rhs = (h_xxz - Delta * (n - 1) * eye(2 ** n)
+                       - (hh / 2) * (op_at(SZ, 0, n) - op_at(SZ, n - 1, n)))
+                r = norm(-2 * h_tl - rhs)
+                check(f"4. chain identity, n={n} (boundary telescopes)",
+                      r < TOL, f"residual {nstr(r, 6)}")
 
-        check("5. Delta > 1  =>  MASSIVE/Ising-like regime (Bethe strings stable)",
-              Delta > 1, f"Delta - 1 = {nstr(Delta - 1, 12)}")
-        print()
+            check("5. Delta > 1  =>  MASSIVE/Ising-like regime (Bethe strings stable)",
+                  Delta > 1, f"Delta - 1 = {nstr(Delta - 1, 12)}")
+            print()
 
-    dp, dm = [(q + 1 / q) / 2 for _, q in pins]
-    sep = abs(dm - dp) / dp * 10 ** 9
-    print(f"pin-independence: |Delta_muon - Delta_proton| / Delta_proton = "
-          f"{nstr(sep, 8)} ppb")
-    check("6. the regime verdict is pin-independent (< 100 ppb apart)", sep < 100)
+        dp, dm = [(q + 1 / q) / 2 for _, q in pins]
+        sep = abs(dm - dp) / dp * 10 ** 9
+        print(f"pin-independence: |Delta_muon - Delta_proton| / Delta_proton = "
+              f"{nstr(sep, 8)} ppb")
+        check("6. the regime verdict is pin-independent (< 100 ppb apart)", sep < 100)
 
-    print(f"\n{checks - len(failures)}/{checks} checks pass")
-    if failures:
-        print("FAILED: " + ", ".join(failures))
-        return 1
-    return 0
+        print(f"\n{checks - len(failures)}/{checks} checks pass")
+        if failures:
+            print("FAILED: " + ", ".join(failures))
+            return 1
+        return 0
 
 
 if __name__ == "__main__":

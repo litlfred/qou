@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/fluid-dynamics/interacting-quantum-pressure",
-    "path": "folio/quantum-observable-universe/fluid-dynamics/interacting-quantum-pressure"
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/interacting-quantum-pressure",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/interacting-quantum-pressure"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

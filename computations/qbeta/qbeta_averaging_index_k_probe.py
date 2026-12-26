@@ -75,12 +75,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 DPS = 40
-mp.mp.dps = DPS
-Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-TWO_Q = Q0 + 1/Q0
-B_PP = Q0**2/TWO_Q
-B_NN = Q0**-2/TWO_Q
-TOL = mp.mpf(10)**(-30)
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    TWO_Q = Q0 + 1/Q0
+    B_PP = Q0**2/TWO_Q
+    B_NN = Q0**-2/TWO_Q
+    TOL = mp.mpf(10)**(-30)
 
 
 def _head_sha() -> str:
@@ -118,6 +118,11 @@ def delta_of(w):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 

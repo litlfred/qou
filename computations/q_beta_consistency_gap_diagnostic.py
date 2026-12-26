@@ -161,15 +161,15 @@ def main():
         wb.add_data(k, v)
     wb.add_assertion(
         "gap_exists",
-        computed=abs(float(gap / Q_beta_codata * 1e6)),
+        computed=mp.nstr(mp.fabs(gap / Q_beta_codata * mp.mpf(10) ** 6), 50),
         expected=2113,
         tolerance=100,
         source="Mass-derived Q_beta vs N=3 categorical Q_beta gap",
     )
     wb.add_assertion(
         "pathC_improves_m_n",
-        computed=abs(float((m_n_pathC - m_n_codata) / m_n_codata * 1e6)),
-        expected=0.24,
+        computed=mp.nstr(mp.fabs((m_n_pathC - m_n_codata) / m_n_codata * mp.mpf(10) ** 6), 50),
+        expected="0.24",
         tolerance=0.5,
         source="Path C m_n should inherit m_p's 0.24 ppm accuracy",
     )

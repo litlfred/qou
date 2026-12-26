@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-10T15:18:17.344173+00:00",
-  "commitSha": "b224a9299775b93f9eecf3f205a383cc1cd7171c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T11:32:39.753994+00:00",
+  "commitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
   "assertions": [
     {
       "name": "deuteron_over_binds_H1",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 50614,
+  "durationMs": 5514,
   "computation": "bsym-residual-shell-structure",
   "scriptFile": "bsym_residual_shell_structure.py",
-  "scriptHash": "e7244bfca742",
-  "scriptCommitSha": "a49194b0ce55ee63eff9b50bbe0dabbb9d97f0e6",
+  "scriptHash": "81c4567275ce",
+  "scriptCommitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,14 +39,22 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/bsym_residual_shell_structure.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/bsym_residual_shell_structure.py"
   },
   "description": "EXPLORATORY: structure of the B_sym residual Δ_λ^sym=B_AME/B_sym (α=E₀ derived) across D..⁹Be, the real target after the q₀⁵-vs-B_pred refutation. Tests: (H1) deuteron over-binds (Δ_λ^sym<1, pairing/halo), (H2) A=3 normal ≈1, (H3) doubly-magic ⁴He is a local under-binding peak (shell closure > single-knot trace), (H4) ⁸Be 2α-cluster signature. No fit; NOT wired. Full magic-number confirmation needs ¹⁶O (Z=N=8) — AME+heavier trace, follow-up.",
   "parameters": {
-    "E0_MeV": 4.185981
+    "E0_MeV": "4.18598136329447589694506215875900841014348689087960498278367"
   },
   "data": {
     "rows": [
@@ -57,11 +65,11 @@
         "A": 2,
         "doubly_magic": false,
         "note": "pairing/halo anomaly",
-        "L": 0.67682,
-        "B_sym_MeV": 2.8332,
-        "B_AME_MeV": 2.2246,
-        "delta_lambda_sym": 0.7852,
-        "B_per_A_AME": 1.1123
+        "L": "0.676821592386343389663118784043651784349612198569003169311495",
+        "B_sym_MeV": "2.83316257200452377033781580149201952418686016072819684766152",
+        "B_AME_MeV": "2.22456620000000000000000000000000000000000000000000000000000",
+        "delta_lambda_sym": "0.785188334048219237983366123922205069568858385201418520585702",
+        "B_per_A_AME": "1.11228310000000000000000000000000000000000000000000000000000"
       },
       {
         "label": "T",
@@ -70,11 +78,11 @@
         "A": 3,
         "doubly_magic": false,
         "note": "normal A=3",
-        "L": 1.58408,
-        "B_sym_MeV": 6.6309,
-        "B_AME_MeV": 8.4818,
-        "delta_lambda_sym": 1.2791,
-        "B_per_A_AME": 2.8273
+        "L": "1.58408385791955629033329407143056332079502328974560162629093",
+        "B_sym_MeV": "6.63094550714687709946164178634581594843370199959348061364324",
+        "B_AME_MeV": "8.48179620000000000000000000000000000000000000000000000000000",
+        "delta_lambda_sym": "1.27912319455170665080389960217806095148659719188025110016137",
+        "B_per_A_AME": "2.82726540000000000000000000000000000000000000000000000000000"
       },
       {
         "label": "3He",
@@ -83,11 +91,11 @@
         "A": 3,
         "doubly_magic": false,
         "note": "normal A=3",
-        "L": 1.16672,
-        "B_sym_MeV": 4.8839,
-        "B_AME_MeV": 7.718,
-        "delta_lambda_sym": 1.5803,
-        "B_per_A_AME": 2.5727
+        "L": "1.16672097664147824106966895153827373258004616642957905004280",
+        "B_sym_MeV": "4.88387226438595745596877363637667284107718316700113410782122",
+        "B_AME_MeV": "7.71804132000000000000000000000000000000000000000000000000000",
+        "delta_lambda_sym": "1.58031187184834751654843058930946010482117286658992373312555",
+        "B_per_A_AME": "2.57268044000000000000000000000000000000000000000000000000000"
       },
       {
         "label": "4He",
@@ -96,11 +104,11 @@
         "A": 4,
         "doubly_magic": true,
         "note": "doubly-magic (2,2)",
-        "L": 2.07398,
-        "B_sym_MeV": 8.6817,
-        "B_AME_MeV": 28.2957,
-        "delta_lambda_sym": 3.2592,
-        "B_per_A_AME": 7.0739
+        "L": "2.07398324217469114173984423892518526902545725760618998494208",
+        "B_sym_MeV": "8.68165519952831078509259962123046926532402500586647010614286",
+        "B_AME_MeV": "28.2956624000000000000000000000000000000000000000000000000000",
+        "delta_lambda_sym": "3.25924743032150733901495119465382008649141645495721158170327",
+        "B_per_A_AME": "7.07391560000000000000000000000000000000000000000000000000000"
       },
       {
         "label": "5Li",
@@ -109,11 +117,11 @@
         "A": 5,
         "doubly_magic": false,
         "note": "resonance",
-        "L": 2.56388,
-        "B_sym_MeV": 10.7324,
-        "B_AME_MeV": 26.3307,
-        "delta_lambda_sym": 2.4534,
-        "B_per_A_AME": 5.2661
+        "L": "2.56388262642982599314639440641980721725589122546674881048967",
+        "B_sym_MeV": "10.7323648919097444707235574561151225822143480121393359736213",
+        "B_AME_MeV": "26.3306625000000000000000000000000000000000000000000000000000",
+        "delta_lambda_sym": "2.45338867669776502913335605983856020266004342265430291962198",
+        "B_per_A_AME": "5.26613250000000000000000000000000000000000000000000000000000"
       },
       {
         "label": "6Li",
@@ -122,11 +130,11 @@
         "A": 6,
         "doubly_magic": false,
         "note": "non-magic",
-        "L": 3.47114,
-        "B_sym_MeV": 14.5301,
-        "B_AME_MeV": 31.9941,
-        "delta_lambda_sym": 2.2019,
-        "B_per_A_AME": 5.3323
+        "L": "3.47114489196303889381656969380671875370130231664338664086934",
+        "B_sym_MeV": "14.5301478270520977998473834409689190064611898510047845559227",
+        "B_AME_MeV": "31.9939872000000000000000000000000000000000000000000000000000",
+        "delta_lambda_sym": "2.20190376456004694014671228453884899916549174549032756673229",
+        "B_per_A_AME": "5.33233120000000000000000000000000000000000000000000000000000"
       },
       {
         "label": "7Li",
@@ -135,11 +143,11 @@
         "A": 7,
         "doubly_magic": false,
         "note": "non-magic",
-        "L": 4.37841,
-        "B_sym_MeV": 18.3279,
-        "B_AME_MeV": 39.2451,
-        "delta_lambda_sym": 2.1413,
-        "B_per_A_AME": 5.6064
+        "L": "4.37840715749625179448674498119363029014671340781996379778875",
+        "B_sym_MeV": "18.3279307621944511289712094258227154307080316898699791602501",
+        "B_AME_MeV": "39.2450807000000000000000000000000000000000000000000000000000",
+        "delta_lambda_sym": "2.14127176762103196379108588505890792808550277123467391698351",
+        "B_per_A_AME": "5.60644010000000000000000000000000000000000000000000000000000"
       },
       {
         "label": "8Be",
@@ -148,11 +156,11 @@
         "A": 8,
         "doubly_magic": false,
         "note": "2-alpha cluster",
-        "L": 4.86831,
-        "B_sym_MeV": 20.3786,
-        "B_AME_MeV": 56.4995,
-        "delta_lambda_sym": 2.7725,
-        "B_per_A_AME": 7.0624
+        "L": "4.86830654175138664589329514868825223837714737568060587570757",
+        "B_sym_MeV": "20.3786404545758848146021672607073687475983546961431935206030",
+        "B_AME_MeV": "56.4994848000000000000000000000000000000000000000000000000000",
+        "delta_lambda_sym": "2.77248548184250563118070547020317412777172560932809334810432",
+        "B_per_A_AME": "7.06243560000000000000000000000000000000000000000000000000000"
       },
       {
         "label": "9Be",
@@ -161,20 +169,20 @@
         "A": 9,
         "doubly_magic": false,
         "note": "non-magic",
-        "L": 5.77557,
-        "B_sym_MeV": 24.1764,
-        "B_AME_MeV": 58.164,
-        "delta_lambda_sym": 2.4058,
-        "B_per_A_AME": 6.4627
+        "L": "5.77556880728459954656347043607516377482255846685713291294757",
+        "B_sym_MeV": "24.1764233897182381437259932455611651718451965350081783248865",
+        "B_AME_MeV": "58.1640237000000000000000000000000000000000000000000000000000",
+        "delta_lambda_sym": "2.40581589602438986541579361856113426539539839507544781002540",
+        "B_per_A_AME": "6.46266930000000000000000000000000000000000000000000000000000"
       }
     ],
     "hypotheses": {
       "H1_deuteron_over_binds": true,
       "H2_A3_clean_near_1": false,
       "H3_4He_magic_under_binding_peak": true,
-      "H4_8Be_alpha_cluster_delta": 2.7725,
-      "deuteron_delta": 0.7852,
-      "4He_delta": 3.2592
+      "H4_8Be_alpha_cluster_delta": "2.77248548184250563118070547020317412777172560932809334810432",
+      "deuteron_delta": "0.785188334048219237983366123922205069568858385201418520585702",
+      "4He_delta": "3.25924743032150733901495119465382008649141645495721158170327"
     },
     "interpretation": "B_sym = generic hyperbolic binding; residual deviations are the SEMF pairing term (deuteron over-binding) below and shell-closure (⁴He doubly-magic under-binding) above; cleanest (~1) at A=3.",
     "followup": "second doubly-magic ¹⁶O (8,8) to confirm H3 recurs at the next shell closure (needs AME ¹⁶O + A=16 trace)",

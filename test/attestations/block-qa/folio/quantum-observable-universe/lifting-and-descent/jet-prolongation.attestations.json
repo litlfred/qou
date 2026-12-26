@@ -281,6 +281,37 @@
         "reviewed_at": "2026-12-22T21:01:03.997Z",
         "reviewed_sha": "3f742049de5b92a669cdb5b6f3f3fcb938cd836c",
         "evidence": "Combination of two reviewed versions, checked by the agent that resolved the merge, not by an independent reviewer. The statement is the one on main (TG defined by its points; semidirect product for smooth G). The splitting is TangentAlgebra.retrHom_comp_inclHom, the Hopf structure instHopfAlgebra, the vanishing of integrals integral_eq_zero, as in the independent review of the same day; the semidirect decomposition for smooth G is cited."
+      },
+      {
+        "field_hash": {
+          "md": "e5e1bf551636",
+          "ts": "b9e526d23824"
+        },
+        "result": "warn",
+        "severity": "minor",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:28:38.000Z",
+        "reviewed_sha": "2eeb052370a67546e7dcf258df3a1aa5cbd2ae66",
+        "evidence": "Read .md, .ts, -proof.md and MathlibExt/JetProlongationTheorem.lean with its imports; compiled, standard axioms only. Truncation, Hopf splitting, semidirect product with adjoint action and vanishing of left integrals match. 'TG is not reductive' is proved nowhere. The smooth case, naturality, the pull-back description of l and r, and J1(A) = A + Omega are proved in separate declarations, not in jet_prolongation. Only left integrals are treated."
+      },
+      {
+        "field_hash": {
+          "md": "0c1c741f9a2e",
+          "ts": "1d5789280947"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:35:33.000Z",
+        "reviewed_sha": "6584280b516fc84531194dd032f61340812f75d8",
+        "evidence": "Re-read .md, .ts, -proof.md, JetProlongationTheorem.lean and HopfIntegralAntipode.lean; compiled both, jet_prolongation uses only propext, Classical.choice, Quot.sound. The four differences reported at 2eeb052370 are closed: the reductivity clause is dropped, naturality, pull-backs and the Lie(G) base change are in jet_prolongation, right integrals are proved by the antipode, and the note states the Lean setting. The smooth case and J1(A) = A + Omega are separate declarations and the note names them. The smooth case takes A and R in the same universe."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:46:29.340606+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-23T09:37:46.173791+00:00",
+  "commitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "assertions": [
     {
       "name": "ohtsuki_kappa_tower_validated_as_kashaev_cumulants",
@@ -14,20 +14,20 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 18,
   "computation": "qbeta-ohtsuki-kappa-tower-kashaev-cumulant-validation",
   "scriptFile": "qbeta_ohtsuki_kappa_tower_kashaev_cumulant_validation.py",
-  "scriptHash": "0a2e23d0a01b",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "8bf531083190",
+  "scriptCommitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 260,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 200,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -41,19 +41,19 @@
   },
   "description": "First-principles validation of the corpus Ohtsuki κ-tower (κ₁=(11/108)√3π, κ₂=(2/27)π², κ₃=(1081/21870)√3π³, κ₄=(98/729)π⁴, derived #3628) from the raw Kashaev sum ⟨4₁⟩_N=Σ|(q)_k|². The κ_n are the CUMULANTS (complex-volume 𝔙_b=log Z coeffs): fitting log(⟨4₁⟩_N/[3^-1/4 N^3/2 e^{N Vol/2π}]) = Σ b_n(2π/N)^n by Vandermonde solve (260 dps, N≤51200, stable across fit order M=5..8) gives (2π)^n b_n = κ_n to rel 1e-23 (κ₁), 1e-18 (κ₂), 1e-14 (κ₃), 1e-11 (κ₄). Pins the moment-vs-cumulant (Z vs log Z) convention: the MOMENT a₂=b₂+b₁²/2 gives (2π)²a₂≈0.885 ≠ κ₂=0.731 (21% off) — a category error; only the cumulant b₂ reproduces κ₂. No fit (Vandermonde on exact Kashaev data); no c_k wired; L2 2/7. Independently validates #3628's tower (grounds the #3692 Borel resummation and the #3805/#3872 A_ω target).",
   "data": {
-    "kappa1_corpus": 0.5542164724048999,
-    "kappa1_kashaev_cumulant": 0.5542164724048999,
-    "kappa1_rel_err": 9.838772869120093e-24,
-    "kappa2_corpus": 0.7310818074881006,
-    "kappa2_kashaev_cumulant": 0.7310818074881006,
-    "kappa2_rel_err": 7.606661942320663e-19,
-    "kappa3_corpus": 2.6545270569495454,
-    "kappa3_kashaev_cumulant": 2.6545270569495267,
-    "kappa3_rel_err": 7.092899240167624e-15,
-    "kappa4_corpus": 13.094774926381671,
-    "kappa4_kashaev_cumulant": 13.094774926652645,
-    "kappa4_rel_err": 2.0693279200028158e-11,
-    "kappa2_from_moment_wrong": 0.8846597566305662,
+    "kappa1_corpus": "0.554216472404899898792635023168436473753464686917226286979687",
+    "kappa1_kashaev_cumulant": "0.554216472404899898792629570358444156979518297439798105671875",
+    "kappa1_rel_err": "9.83877286912009321772563333972815913635492329218471906856356e-24",
+    "kappa2_corpus": "0.731081807488100638432184518509344528541755511647465972326915",
+    "kappa2_kashaev_cumulant": "0.731081807488100638988293734683618234428957402065946720867312",
+    "kappa2_rel_err": "0.000000000000000000760666194232066358681457693266334100196733022880543291962031",
+    "kappa3_corpus": "2.65452705694954534760901557815989934493202729775885919027771",
+    "kappa3_kashaev_cumulant": "2.65452705694952651931607033632981723137563578944845306253536",
+    "kappa3_rel_err": "0.00000000000000709289924016762427286138278169726425051966254533242420146124",
+    "kappa4_corpus": "13.0947749263816719467368348470412906755463695417327453028311",
+    "kappa4_kashaev_cumulant": "13.0947749266526457803499789608350221181480528027801777807560",
+    "kappa4_rel_err": "0.0000000000206932792000281585929633444424865901171598078872041549998741",
+    "kappa2_from_moment_wrong": "0.884659756630566224492273918791691765023208889635487094187498",
     "cumulants_stable_across_fit_order": true
   }
 }

@@ -58,8 +58,8 @@ _WANT_DPS = 65
 
 def _assert_dps(where):
     """The #6710 trap: a deferred import can silently reset mp.mp.dps under us."""
-    if mp.mp.dps != _WANT_DPS:
-        raise RuntimeError(f"{where}: mp.dps is {mp.mp.dps}, wanted {_WANT_DPS}")
+    if mp.mp.dps < _WANT_DPS:
+        raise RuntimeError(f"{where}: mp.dps is {mp.mp.dps}, wanted >= {_WANT_DPS}")
 
 
 def classify(word, q):
@@ -122,8 +122,11 @@ def main():
     args = ap.parse_args()
     global _WANT_DPS
     _WANT_DPS = args.dps
-    mp.mp.dps = args.dps            # AFTER imports (#6710 trap)
+    with mp.workdps(max(args.dps, mp.mp.dps)):
+        _run(args)
 
+
+def _run(args):
     q = base.Q0
     n = 3 * args.A
     Z, N = args.A // 2, args.A - args.A // 2

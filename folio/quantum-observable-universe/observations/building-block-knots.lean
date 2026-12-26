@@ -174,18 +174,18 @@ noncomputable def crossing_energy (q : ℝ) : ℝ :=
 /-- The quantum Planck constant: ℏ_q = 1 - q⁻¹. -/
 noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
 
-/-- The electron mass as a function of q (in μ₀ units).
+/-- The electron mass as a function of q (in μ_× units, μ_× = m_e/(3E_×)).
     The electron is the trefoil knot T_{2,3} with 3 crossings
-    and zero hyperbolic volume, so m_e = 3 · E_×(q) · μ₀. -/
-noncomputable def electron_mass (q : ℝ) (μ₀ : ℝ) : ℝ :=
-  3 * crossing_energy q * μ₀
+    and zero hyperbolic volume, so m_e = 3 · E_×(q) · μ_×. -/
+noncomputable def electron_mass (q : ℝ) (μx : ℝ) : ℝ :=
+  3 * crossing_energy q * μx
 
-/-- The muon mass as a function of q (in μ₀ units).
+/-- The muon mass as a function of q (in μ_× units, μ_× = m_e/(3E_×)).
     The muon is the figure-eight knot 4₁ with Vol(4₁) = 2.02988
     and 4 crossings: m_μ = Vol(4₁)/ℏ_q² + 4 · E_×(q).
     The ratio m_μ/m_e = Vol(4₁)/ℏ_q² determines q₀. -/
-noncomputable def muon_mass (q : ℝ) (μ₀ : ℝ) : ℝ :=
-  (vol_figure_eight / (hbarQ q) ^ 2 + 4 * crossing_energy q) * μ₀
+noncomputable def muon_mass (q : ℝ) (μx : ℝ) : ℝ :=
+  (vol_figure_eight / (hbarQ q) ^ 2 + 4 * crossing_energy q) * μx
 
 /-- The muon-electron mass ratio is Vol(4₁)/ℏ_q² (leading term),
     derived purely from q. At q₀ this matches CODATA 206.768. -/

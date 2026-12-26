@@ -29,8 +29,7 @@ classical `d/dz` — is the geometrically-adapted operator on `Σ`, and it is co
 identity only. It does **not** build the jet-tower lift `Jⁿ E → Jⁿ⁺¹ E` (the open W1
 core), extract a symbol (W2, `qou-xufp`), or assert `symbol = C1` (W3, `qou-ailp`) —
 those stay beaned, and no conjecture-class asserting the identification is defined
-(anti-laundering). §7c: identity over generic `CommRing` (`geomSum_form`); `[k]_z`
-naming over `Field` (`qInt_form`). Sorry-free. No fit; nothing wired.
+(anti-laundering). §7c: identity over generic `CommRing` (`geomSum_form`). Sorry-free. No fit; nothing wired.
 
 -- Ref: [leitner2026] docs/audits/2026-07-20-zgeometric-prolongation-symbol-scoping.md (W1/G1)
 -/
@@ -67,12 +66,12 @@ theorem colorSpectralCubic_geomSum_form {R : Type*} [CommRing R] (z X : R) :
   simp only [colorSpectralCubic, Finset.sum_range_succ, Finset.sum_range_zero]
   ring
 
-/-- **q-integer form (named, over a `Field`).** `C_z(X) = [1]_z·X³ + [2]_z·X² +
+/-- **q-integer form (named).** `C_z(X) = [1]_z·X³ + [2]_z·X² +
 [3]_z·X + [4]_z`, reusing the corpus quantum integer `QOU.MathlibExt.qInt z k = [k]_z` (the
 geometric one — see the disambiguation note above). The color
 spectral curve is a **q-integer curve** — the structural handle for lifting the base
 q-shift to `Σ`. -/
-theorem colorSpectralCubic_qInt_form {K : Type*} [Field K] (z X : K) :
+theorem colorSpectralCubic_qInt_form {K : Type*} [CommRing K] (z X : K) :
     colorSpectralCubic z X
       = QOU.MathlibExt.qIntGeo z 1 * X ^ 3 + QOU.MathlibExt.qIntGeo z 2 * X ^ 2
         + QOU.MathlibExt.qIntGeo z 3 * X + QOU.MathlibExt.qIntGeo z 4 := by
@@ -82,7 +81,7 @@ theorem colorSpectralCubic_qInt_form {K : Type*} [Field K] (z X : K) :
 of `z`: `[k+1]_z = [k]_z + z^k` (`qInt_succ`). So the four coefficients
 `[1]_z, [2]_z, [3]_z, [4]_z` form a q-integer ladder — the functional-equation
 structure through which the base q-shift `z ↦ q·z` acts on `Σ`. -/
-theorem colorSpectralCubic_coeff_ladder {K : Type*} [Field K] (z : K) (k : ℕ) :
+theorem colorSpectralCubic_coeff_ladder {K : Type*} [CommRing K] (z : K) (k : ℕ) :
     QOU.MathlibExt.qIntGeo z (k + 1) = QOU.MathlibExt.qIntGeo z k + z ^ k :=
   qInt_succ z k
 

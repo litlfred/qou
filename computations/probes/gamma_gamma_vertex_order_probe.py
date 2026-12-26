@@ -91,7 +91,7 @@ def chi_closed(k, x):
 
 def main() -> int:
     t0 = time.time()
-    mp.mp.dps = DPS
+    set_compute_dps(max(DPS, mp.mp.dps))
     q = Q_MP
     qi = 1 / q
     h = q - qi

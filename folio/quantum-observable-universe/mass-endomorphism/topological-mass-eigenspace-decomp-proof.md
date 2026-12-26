@@ -46,7 +46,7 @@ lemma, the multiplicative integral splits over the two summands:
 ```
 
 where the product is in the group $\mathrm{SU}_{q}(2)$.  Taking norms,
-the triangle inequality for the norm on $\mathrm{SU}_{q}(2)$ gives
+the subadditivity of the group seminorm under products, $\lVert gh \rVert \le \lVert g \rVert + \lVert h \rVert$, gives
 
 $$
   \mathfrak{m}(\varrho)

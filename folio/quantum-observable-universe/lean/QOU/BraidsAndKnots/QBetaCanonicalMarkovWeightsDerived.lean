@@ -45,8 +45,8 @@ member for any real exponent, not only no integer one.
 
 ## Base ring (§7c)
 
-`ℝ`, forced: `markovWeight0/1/2` and `canonical_y3/y21` are `ℝ`-valued, and the
-`positivity` discharges of `q² + 1 ≠ 0` / `q⁴ + q² + 1 ≠ 0` are archimedean.
+`ℝ`, because `canonical_y3/y21` are `ℝ`-valued; `markovWeight0/1/2` and `ocneanuWeight` hold over
+any commutative ring. The `positivity` discharges of `q² + 1 ≠ 0` / `q⁴ + q² + 1 ≠ 0` are archimedean.
 
 LaTeX label: `prop:qbeta-canonical-markov-weights-explicit-instance`
 -/
@@ -67,8 +67,21 @@ theorem canonical_y3_eq_markovWeight0 (q : ℝ) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold canonical_y3 markovWeight0 canonicalMarkovZD
-  field_simp
-  ring
+  simp only [Ring.inverse_eq_inv']
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q ^ 2 + 1)⁻¹*(q^12*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + 3*q^10*(q ^ 2
+      + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^10*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^8*(q ^ 2
+      + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^8*(q ^ 2 + 1)⁻¹^3 + 2*q^8*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2
+      + 1)⁻¹ + 6*q^6*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^6*(q ^ 2 + 1)⁻¹^3 + 3*q^6*(q ^ 2
+      + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^6*(q ^ 2 + 1)⁻¹^2 + q^6*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ + 5*q^4*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^4*(q ^ 2 + 1)⁻¹^3 + 3*q^4*(q ^ 2
+      + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 + 1)⁻¹^2 + 2*q^4*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^4*(q ^ 2 + 1)⁻¹ + 3*q^2*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^2*(q ^ 2
+      + 1)⁻¹^3 + 2*q^2*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹^2 + q^2*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹^3
+      + (q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - (q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hp) + (-(q ^ 2
+      + 1)⁻¹^5*(q^2 + 1)^3*(q^4 + 1)) * (mul_inv_cancel₀ hp')
 
 /-- **`y₍₂,₁₎` is the derived two-dimensional-block weight.**
 `canonical_y21 q = markovWeight2 q z_D`. -/
@@ -77,8 +90,15 @@ theorem canonical_y21_eq_markovWeight2 (q : ℝ) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold canonical_y21 markovWeight2 canonicalMarkovZD
-  field_simp
-  ring
+  simp only [Ring.inverse_eq_inv']
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*(q^6*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^4*(q ^ 2
+      + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^2*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*(q ^ 2
+      + 1)⁻¹^3 + q^2*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - (q ^ 2 + 1)⁻¹^3 + (q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹^2 + (q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hp)
+      + (-q^2*(q ^ 2 + 1)⁻¹^4*(q^2 + 1)^2) * (mul_inv_cancel₀ hp')
 
 /-- **`y₍₁³₎ = 0` is the derived sign-block weight at `z_D`.**  The vanishing is not imposed:
 `markovWeight1` carries the factor `z(q²+1) − q³`, which is zero exactly at `z_D`. -/
@@ -87,8 +107,10 @@ theorem markovWeight1_at_markovZD (q : ℝ) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold markovWeight1 canonicalMarkovZD
-  field_simp
-  ring
+  simp only [Ring.inverse_eq_inv']
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^6*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^2*(q ^ 2
+      + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hp)
 
 /-- **The default instance resolves to the derived weights**, field by field.  The left sides
 elaborate through instance resolution; the right sides are `HeckeMarkov3`'s solved weights at
@@ -110,8 +132,9 @@ theorem canonicalInstance_eq_ocneanuWeight (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
           = ocneanuWeight q (canonicalMarkovZD q) (ofRowLens [2, 1] (by decide))
       ∧ CanonicalMarkovWeightsH3.y111 q
           = ocneanuWeight q (canonicalMarkovZD q) (ofRowLens [1, 1, 1] (by decide)) := by
-  rw [ocneanuWeight_rowLens_three q _ hq2, ocneanuWeight_rowLens_twoOne q _ hq2,
-    ocneanuWeight_rowLens_oneCubed q _ hq2]
+  have h2 := (hook_units_real hq2).1
+  rw [ocneanuWeight_rowLens_three q _ h2, ocneanuWeight_rowLens_twoOne q _ h2,
+    ocneanuWeight_rowLens_oneCubed q _ h2]
   exact canonicalInstance_eq_markovWeights q
 
 /-- Total weight normalisation `y_3(q) + 2 * y_{2,1}(q) = 1` of the canonical
@@ -120,8 +143,8 @@ theorem canonical_y3_add_two_y21_eq_one (q : ℝ) :
     canonical_y3 q + 2 * canonical_y21 q = 1 := by
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold canonical_y3 canonical_y21
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1) * (mul_inv_cancel₀ hp)
 
 /-- **Normalisation of the canonical weights, over any commutative ring.**
 `y_(3) + 2 y_(2,1) + y_(1³) = 1` for `y_(3) = (q⁴+1)/(q²+1)²`,

@@ -96,35 +96,37 @@ def trace_polynomial_value(m: int, h: mpf) -> mpf:
 
 def main():
     print("Cherry-pick PR #1125 binomial pattern → trace polynomial evaluation at q_0")
-    print(f"50-dps mpmath; q_0 = {Q_0}; h_0 = {float(H_0):.10f}; h_0² ≈ {float(H_0**2):.10f}")
+    print(f"50-dps mpmath; q_0 = {Q_0}; h_0 = {mp.nstr(H_0, 12)}; h_0² ≈ {mp.nstr(H_0**2, 12)}")
     print("=" * 80)
 
     # Per-particle binomial coefficients + trace polynomial values
     results = {}
+    p_vals = {}
     print(f"\n{'particle':<6} {'m':<3} {'c_0':>6} {'c_2':>6} {'c_4':>6} {'c_6':>6} {'c_8':>6}  P_m(h_0)")
     print("-" * 80)
     for particle, info in SM_TORUS.items():
         m = info["m"]
         coeffs = [c_2j_binomial(m, j) for j in range(m + 1)]
         P_value = trace_polynomial_value(m, H_0)
+        p_vals[particle] = P_value
 
-        coeff_str = "  ".join(f"{float(c):>5.2f}" for c in coeffs) + "  " * (4 - m)  # padding
-        print(f"{particle:<6} {m:<3} {coeff_str}  {float(P_value):>10.6f}")
+        coeff_str = "  ".join(f"{mp.nstr(c, 5):>5}" for c in coeffs) + "  " * (4 - m)  # padding
+        print(f"{particle:<6} {m:<3} {coeff_str}  {mp.nstr(P_value, 8):>10}")
 
         results[particle] = {
             "m": m,
             "n_torus": info["n"],
-            "c_2j_coefficients": [float(c) for c in coeffs],
-            "P_m_at_h0": float(P_value),
-            "actual_mass_GeV": float(info["mass_GeV"]),
+            "c_2j_coefficients": [mp.nstr(c, 15) for c in coeffs],
+            "P_m_at_h0": mp.nstr(P_value, 50),
+            "actual_mass_GeV": mp.nstr(info["mass_GeV"], 15),
             "charge": info["charge"],
             "spin": info["spin"],
         }
 
     # Cross-particle ratios
-    P_W = mpf(str(results["W±"]["P_m_at_h0"]))
-    P_Z = mpf(str(results["Z"]["P_m_at_h0"]))
-    P_H = mpf(str(results["H"]["P_m_at_h0"]))
+    P_W = p_vals["W±"]
+    P_Z = p_vals["Z"]
+    P_H = p_vals["H"]
 
     print("\n" + "=" * 80)
     print("Cross-particle ratios via P_m(h_0) (from binomial pattern, NO empirical fit)")
@@ -140,12 +142,12 @@ def main():
     ]:
         pred = num / den
         dev_pct = (pred - sm_ratio) / sm_ratio * 100
-        marker = "  ✓ within 5%" if abs(float(dev_pct)) < 5 else ""
-        print(f"{label:<10} {float(pred):>12.6f} {float(sm_ratio):>12.6f} {float(dev_pct):>+13.2f}%{marker}")
+        marker = "  ✓ within 5%" if abs(dev_pct) < 5 else ""
+        print(f"{label:<10} {mp.nstr(pred, 8):>12} {mp.nstr(sm_ratio, 8):>12} {mp.nstr(dev_pct, 5):>13}%{marker}")
         ratios[label] = {
-            "predicted": float(pred),
-            "SM": float(sm_ratio),
-            "deviation_pct": float(dev_pct),
+            "predicted": mp.nstr(pred, 50),
+            "SM": mp.nstr(sm_ratio, 30),
+            "deviation_pct": mp.nstr(dev_pct, 30),
         }
 
     # Analysis: which findings are structurally backed by the trace data
@@ -156,14 +158,16 @@ def main():
     # The trace values vs the actual masses
     print("\nTrace polynomial values P_m(h_0):")
     for particle, info in results.items():
-        ratio_to_mass = info["P_m_at_h0"] / float(info["actual_mass_GeV"])
-        print(f"  {particle}: P_m = {info['P_m_at_h0']:.4f}, actual mass = {info['actual_mass_GeV']} GeV, ratio = {ratio_to_mass:.6f}")
+        pm = p_vals[particle]
+        am = SM_TORUS[particle]["mass_GeV"]
+        ratio_to_mass = pm / am
+        print(f"  {particle}: P_m = {mp.nstr(pm, 6)}, actual mass = {info['actual_mass_GeV']} GeV, ratio = {mp.nstr(ratio_to_mass, 8)}")
 
     print("\nObservation: the P_m values are in [0.5, 0.75] range while the masses span [80, 125] GeV.")
     print("The trace polynomial does NOT directly give masses; their ratios are SMALLER than mass ratios.")
     print()
     print("The W/Z ratio match (+0.9% from SM) is suggestive but partial:")
-    print(f"  - W/Z (trace) ≈ {float(P_W/P_Z):.4f}; SM = {float(RATIO_W_Z_SM):.4f}")
+    print(f"  - W/Z (trace) ≈ {mp.nstr(P_W/P_Z, 6)}; SM = {mp.nstr(RATIO_W_Z_SM, 6)}")
     print(f"  - This is BETTER than PR #1122's √[2]_q substrate-point fit (+0.69% — but jet-")
     print(f"    order check showed 7% per jet)")
     print(f"  - Z/H and W/H deviations remain ~20% — the trace polynomial alone CANNOT")

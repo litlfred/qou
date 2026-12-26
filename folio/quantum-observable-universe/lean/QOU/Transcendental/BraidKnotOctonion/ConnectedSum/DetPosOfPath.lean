@@ -1,0 +1,51 @@
+/-
+Copyright (c) 2026 QOU contributors. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.Topology.Instances.Matrix
+import Mathlib.Topology.UnitInterval
+
+set_option autoImplicit false
+
+/-!
+# An affine motion keeps the orientation
+
+Archimedean step: the determinant along a continuous motion of injective affine maps is a continuous
+function without zeros, so it keeps its sign (`det_pos_of_path`).
+
+No `sorry`, no axiom, no empirical input.
+-/
+
+namespace QOU.MathlibExt.PL
+
+open Set AffineMap Module
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- **A continuous affine motion keeps the orientation.** -/
+lemma det_pos_of_path {g : unitInterval → E →ᵃ[ℝ] E} (g0 : ∀ x, g 0 x = x)
+    (cg : ∀ x, Continuous fun θ => g θ x) (hg : ∀ θ, Function.Injective (g θ)) (θ : unitInterval) :
+    0 < LinearMap.det (g θ).linear := by
+  have lin : ∀ θ v, (g θ).linear v = g θ v - g θ 0 := fun θ v => by
+    simpa using (g θ).linearMap_vsub v 0
+  let b := finBasis ℝ E
+  have hc : Continuous fun θ => LinearMap.det (g θ).linear := by
+    have : (fun θ => LinearMap.det (g θ).linear) =
+        fun θ => (LinearMap.toMatrix b b (g θ).linear).det :=
+      funext fun θ => (LinearMap.det_toMatrix b _).symm
+    rw [this]
+    refine Continuous.matrix_det (continuous_matrix fun i j => ?_)
+    simp only [LinearMap.toMatrix_apply, lin]
+    exact (b.coord i).continuous_of_finiteDimensional.comp ((cg _).sub (cg _))
+  have h0 : LinearMap.det (g 0).linear = 1 := by
+    have : (g 0).linear = LinearMap.id := LinearMap.ext fun v => by rw [lin, g0, g0]; simp
+    rw [this, LinearMap.det_id]
+  by_contra h
+  obtain ⟨θ', h'⟩ := intermediate_value_univ θ 0 hc
+    ⟨not_lt.1 h, by simp only [h0]; exact zero_le_one⟩
+  have inj := (g θ').linear_injective_iff.2 (hg θ')
+  exact (LinearEquiv.isUnit_det' (LinearEquiv.ofInjectiveEndo _ inj)).ne_zero h'
+
+end QOU.MathlibExt.PL

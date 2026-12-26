@@ -20,7 +20,7 @@ cd "$T/paper"
 printf 'import QOU.Base\n' > lean/QOU.lean
 printf 'namespace QOU\ndef two : Nat := 2\nend QOU\n' > lean/QOU/Base.lean
 printf 'import QOU.Base\nnamespace QOU.Probe\ntheorem two_eq : QOU.two = 2 := rfl\nend QOU.Probe\n' > braids-and-knots/jones-at-q0.lean
-printf 'namespace QOU.Probe2\ntheorem t : 1 + 1 = 2 := rfl\nend QOU.Probe2\n' > mass-theory/rho-k-h3a-refinement.lean
+printf 'namespace QOU.Probe2\ntheorem t : 1 + 1 = 2 := rfl\nend QOU.Probe2\n' > mass-archimedean-realisation/rho-k-h3a-refinement.lean
 cp "$(dirname "$0")/../lean-toolchain" lean/lean-toolchain 2>/dev/null || true
 lakefile() { # srcDir, globs
   cat > lean/lakefile.toml <<TOML
@@ -44,14 +44,14 @@ lakefile ".." '["«braids-and-knots».+", "«mass-theory».+"]'
 echo "R1' guillemet-quoted kebab globs:              $(try)"
 mkdir -p BraidsAndKnots MassTheory
 cp braids-and-knots/jones-at-q0.lean BraidsAndKnots/JonesProbe.lean
-cp mass-theory/rho-k-h3a-refinement.lean MassTheory/RhoProbe.lean
+cp mass-archimedean-realisation/rho-k-h3a-refinement.lean MassTheory/RhoProbe.lean
 lakefile ".." '["BraidsAndKnots.+", "MassTheory.+"]'
 echo "R2  srcDir \"..\" with identifier-safe names:   $(try)"
 rm -rf BraidsAndKnots MassTheory
 mkdir -p lean/blocks-shadow/BraidsAndKnots lean/blocks-shadow/MassTheory
 ln -s ../../../braids-and-knots/jones-at-q0.lean lean/blocks-shadow/BraidsAndKnots/JonesAtQ0.lean
-ln -s ../../../mass-theory/rho-k-h3a-refinement.lean lean/blocks-shadow/MassTheory/RhoKH3aRefinement.lean
+ln -s ../../../mass-archimedean-realisation/rho-k-h3a-refinement.lean lean/blocks-shadow/MassTheory/RhoKH3aRefinement.lean
 lakefile "blocks-shadow" '["BraidsAndKnots.+", "MassTheory.+"]'
 echo "FB  symlink shadow tree:                       $(try)"
-printf 'theorem extra : 2 + 2 = 4 := rfl\n' >> mass-theory/rho-k-h3a-refinement.lean
+printf 'theorem extra : 2 + 2 = 4 := rfl\n' >> mass-archimedean-realisation/rho-k-h3a-refinement.lean
 (cd lean && lake build QOUBlocks 2>&1 | grep -q "Built MassTheory.RhoKH3aRefinement") && echo "FB  edit to the real file rebuilds through link: PASS" || echo "FB  edit rebuild: FAIL"

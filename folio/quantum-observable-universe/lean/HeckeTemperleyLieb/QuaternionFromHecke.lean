@@ -64,11 +64,10 @@ namespace QOU.BraidKnot
 /-- The Hecke eigenvalue pair (+q, -q⁻¹) on V ⊗ V, parameterised
     by the substrate parameter q. At q = 1, recovers the swap
     eigenvalues (+1, -1). -/
-structure HeckeEigenvalues (R : Type*) [Field R] where
-  q : R
-  q_ne_zero : q ≠ 0
+structure HeckeEigenvalues (R : Type*) [CommRing R] where
+  q : Rˣ
   symmetric_eigenvalue : R := q
-  antisymmetric_eigenvalue : R := -(q⁻¹)
+  antisymmetric_eigenvalue : R := -(↑q⁻¹ : R)
 
 /-- The quaternionic structure on V ⊗ V induced by the Hecke
     generator. This is the categorical statement that ℍ emerges
@@ -82,10 +81,9 @@ structure HeckeEigenvalues (R : Type*) [Field R] where
     At q ≠ 1: the q-deformed quaternion algebra ℍ_q has the
     modified relation i² = j² = k² = -q⁻¹ (NOT -1), which is
     the Hecke-deformation of the classical quaternion algebra. -/
-class QuaternionFromHecke (R : Type*) [Field R] where
-  /-- The substrate parameter q. -/
-  q : R
-  q_ne_zero : q ≠ 0
+class QuaternionFromHecke (R : Type*) [CommRing R] where
+  /-- The substrate parameter q, a unit. -/
+  q : Rˣ
   /-- The fundamental representation V = R² (spin-½). -/
   V : Type*
   /-- V ⊗ V decomposes as S²V ⊕ Λ²V (Clebsch-Gordan). -/
@@ -94,7 +92,7 @@ class QuaternionFromHecke (R : Type*) [Field R] where
   /-- The Hecke generator σ acts on V ⊗ V with eigenvalues
       +q (on S²V) and -q⁻¹ (on Λ²V). -/
   hecke_eigenvalue_sym : R := q
-  hecke_eigenvalue_antisym : R := -(q⁻¹)
+  hecke_eigenvalue_antisym : R := -(↑q⁻¹ : R)
   /-- At q = 1, the antisymmetric eigenvalue is -1, recovering
       the quaternion relation i² = -1. -/
   classical_limit :
@@ -104,18 +102,16 @@ class QuaternionFromHecke (R : Type*) [Field R] where
 /-- The Hecke relation σ² = (q - q⁻¹)σ + 1 implies the
     eigenvalue equation lam² = (q - q⁻¹)lam + 1, which factors as
     (lam - q)(lam + q⁻¹) = 0. This FORCES the eigenvalues to be
-    exactly {+q, -q⁻¹} — there is no freedom to choose them. -/
-theorem hecke_eigenvalues_forced {R : Type*} [Field R] (q : R)
-    (hq : q ≠ 0) (lam : R) (hlam : lam ^ 2 = (q - q⁻¹) * lam + 1) :
-    lam = q ∨ lam = -(q⁻¹) := by
+    exactly {+q, -q⁻¹} — there is no freedom to choose them. Holds for a unit `q` of any
+    commutative ring without zero divisors; over ℤ/8 with `q = 1` it fails (`lam = 3`). -/
+theorem hecke_eigenvalues_forced {R : Type*} [CommRing R] [NoZeroDivisors R] (q : Rˣ)
+    (lam : R) (hlam : lam ^ 2 = ((q : R) - ↑q⁻¹) * lam + 1) :
+    lam = q ∨ lam = -(↑q⁻¹ : R) := by
   -- The Hecke relation lam² - (q - q⁻¹)lam - 1 = 0 factors as
-  -- (lam - q)(lam + q⁻¹) = 0. Clear denominators, factor, split.
+  -- (lam - q)(lam + q⁻¹) = 0.
   -- Ref: [kassel1995] §III.1, Proposition III.1.1
-  field_simp at hlam
-  have h1 : (lam * q - q ^ 2) * (lam * q + 1) = 0 := by linear_combination q * hlam
-  rcases mul_eq_zero.mp h1 with h | h
-  · left; apply mul_right_cancel₀ hq; linear_combination h
-  · right; field_simp; linear_combination h
+  have h1 : (lam - q) * (lam + ↑q⁻¹) = 0 := by linear_combination hlam - q.mul_inv
+  exact (mul_eq_zero.mp h1).imp sub_eq_zero.mp eq_neg_of_add_eq_zero_left
 
 /-! The quaternion algebra ℍ is the V ⊗ V of the fundamental
     representation of SU(2), with algebra structure induced by the

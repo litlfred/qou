@@ -1,0 +1,20 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "perelman2003",
+  "type": "article",
+  "title": "Finite extinction time for the solutions to the Ricci flow on certain three-manifolds",
+  "author": [
+    {
+      "family": "Perelman",
+      "given": "Grisha"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0307245"
+}

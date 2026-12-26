@@ -11,7 +11,7 @@ For T_{p,k} = closure of (σ_1 σ_2 ⋯ σ_{p-1})^k in B_p,
   α_shift(T_{p,k}) := max_{λ ⊢ p} ord_{q=0}^{(-)} χ_λ((σ_1 ⋯ σ_{p-1})^k).
 
 Proved for every p, k ≥ 1 (block sibling
-`mass-theory/alpha-shift-torus-knot.lean`, theorem
+`mass-habiro-plancherel/alpha-shift-torus-knot.lean`, theorem
 `alpha_shift_torus_knot_seminormal`, sorry-free, using
 `BraidKnotOctonion.AlphaShiftTorus.FullTwistValuation`):
 
@@ -49,7 +49,7 @@ The closed form
 is used here as the definition, for downstream callers that need
 only the number.  The maximisation itself is proved on the
 seminormal modules by `alpha_shift_torus_knot_seminormal` in the
-block sibling `mass-theory/alpha-shift-torus-knot.lean`: the column
+block sibling `mass-habiro-plancherel/alpha-shift-torus-knot.lean`: the column
 `(1^p)` has valuation exactly `v(q)^{−k(p−1)}` and every other shape
 strictly less, for any valuation with `v(q) < 1`.  The class
 `HasAlphaShiftTorus` remains for call-site compatibility; every

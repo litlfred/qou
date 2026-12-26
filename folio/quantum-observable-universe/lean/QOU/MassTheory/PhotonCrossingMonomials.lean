@@ -8,7 +8,7 @@ The ruled photon on two adjacent generators s = σᵢ, t = σᵢ₊₁ is
 with the larger letter inverted (owner rulings 2026-11-20 and 2026-11-22). In the Hecke
 algebra σ² = h·σ + 1, so σ⁻¹ = σ − h, h = q − q⁻¹.
 
-Results (generic: any field k and k-algebra A, with h ≠ 0; no ordering, no ℝ):
+Results (generic: any commutative ring k and k-algebra A, with h a unit; no ordering, no ℝ):
 * `photon_neg_crossing`: γ(0, −h⁻¹, 0) = −h⁻¹·t⁻¹, a single negative crossing.
 * `photon_hopf`: γ(0, −h⁻¹, −1) = −h⁻¹·s²·t⁻¹. The braid s²t⁻¹ on three strands closes to
   the Hopf link, so the electron's link is the closure of one photon.
@@ -22,11 +22,11 @@ identification is computational evidence and is not part of this file.
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 namespace QOU.MassTheory.PhotonCrossingMonomials
 
-variable {k A : Type*} [Field k] [Ring A] [Algebra k A]
+variable {k A : Type*} [CommRing k] [Ring A] [Algebra k A]
 
 /-- The scalar `h` inside `A`. -/
 abbrev hb (h : k) : A := algebraMap k A h
@@ -54,25 +54,25 @@ theorem mul_hinv (h : k) (x : A) (hx : x * x = h • x + 1) : x * hinv h x = 1 :
   rw [mul_sub, hx, mul_hb]; abel
 
 /-- A photon with weights `(0, −h⁻¹, 0)` is the single negative crossing `−h⁻¹·t⁻¹`. -/
-theorem photon_neg_crossing (h : k) (hh : h ≠ 0) (s t : A) :
-    photon h 0 (-h⁻¹) 0 s t = (-h⁻¹) • hinv h t := by
+theorem photon_neg_crossing (h hi : k) (hh : h * hi = 1) (s t : A) :
+    photon h 0 (-hi) 0 s t = (-hi) • hinv h t := by
   unfold photon hinv
-  have : h⁻¹ • hb (A := A) h = 1 := by
-    rw [hb, Algebra.smul_def, ← map_mul, inv_mul_cancel₀ hh, map_one]
+  have : hi • hb (A := A) h = 1 := by
+    rw [hb, Algebra.smul_def, ← map_mul, mul_comm hi h, hh, map_one]
   rw [smul_sub, neg_smul, neg_smul, this]
   simp only [zero_smul, add_zero]
   abel
 
 /-- A photon with weights `(0, −h⁻¹, −1)` is the braid monomial `−h⁻¹·s²·t⁻¹`. -/
-theorem photon_hopf (h : k) (hh : h ≠ 0) (s t : A) (hs : s * s = h • s + 1) :
-    photon h 0 (-h⁻¹) (-1) s t = (-h⁻¹) • (s * s * hinv h t) := by
-  have h1 : h⁻¹ • hb (A := A) h = 1 := by
-    rw [hb, Algebra.smul_def, ← map_mul, inv_mul_cancel₀ hh, map_one]
-  have key : (-h⁻¹) • (s * s * hinv h t) = (-h⁻¹) • (h • s * hinv h t) + (-h⁻¹) • hinv h t := by
+theorem photon_hopf (h hi : k) (hh : h * hi = 1) (s t : A) (hs : s * s = h • s + 1) :
+    photon h 0 (-hi) (-1) s t = (-hi) • (s * s * hinv h t) := by
+  have h1 : hi • hb (A := A) h = 1 := by
+    rw [hb, Algebra.smul_def, ← map_mul, mul_comm hi h, hh, map_one]
+  have key : (-hi) • (s * s * hinv h t) = (-hi) • (h • s * hinv h t) + (-hi) • hinv h t := by
     rw [hs, add_mul, one_mul, smul_add]
-  rw [key, smul_mul_assoc, smul_smul, neg_mul, inv_mul_cancel₀ hh]
+  rw [key, smul_mul_assoc, smul_smul, neg_mul, mul_comm hi h, hh]
   unfold photon hinv
-  rw [smul_sub (-h⁻¹) t (hb h), neg_smul, neg_smul h⁻¹ (hb h), h1]
+  rw [smul_sub (-hi) t (hb h), neg_smul, neg_smul hi (hb h), h1]
   simp only [zero_smul, add_zero, neg_smul, one_smul]
   abel
 
@@ -104,16 +104,16 @@ theorem pair_word_reduces (h : k) (s0 s1 s2 s3 s4 : A)
 
 /-- **The six-strand γγ lepton-pair word is a product of two photons**:
 `V₀V₁V₂V₀V₃ = h²·γ₀(0, −h⁻¹, −1)·γ₃(0, −h⁻¹, 0)`. -/
-theorem pair_word_two_photons (h : k) (hh : h ≠ 0) (s0 s1 s2 s3 s4 : A)
+theorem pair_word_two_photons (h hi : k) (hh : h * hi = 1) (s0 s1 s2 s3 s4 : A)
     (h0 : s0 * s0 = h • s0 + 1) (h1 : s1 * s1 = h • s1 + 1) (h2 : s2 * s2 = h • s2 + 1)
     (h3 : s3 * s3 = h • s3 + 1)
     (c30 : s3 * s0 = s0 * s3) (c31 : s3 * s1 = s1 * s3) :
     (s0 * hinv h s1) * (s1 * hinv h s2) * (s2 * hinv h s3) * (s0 * hinv h s1) *
         (s3 * hinv h s4) =
-      (h ^ 2) • (photon h 0 (-h⁻¹) (-1) s0 s1 * photon h 0 (-h⁻¹) 0 s3 s4) := by
-  rw [pair_word_reduces h s0 s1 s2 s3 s4 h1 h2 h3 c30 c31, photon_hopf h hh s0 s1 h0,
-    photon_neg_crossing h hh s3 s4, smul_mul_smul_comm, smul_smul]
-  have : h ^ 2 * (-h⁻¹ * -h⁻¹) = 1 := by field_simp
+      (h ^ 2) • (photon h 0 (-hi) (-1) s0 s1 * photon h 0 (-hi) 0 s3 s4) := by
+  rw [pair_word_reduces h s0 s1 s2 s3 s4 h1 h2 h3 c30 c31, photon_hopf h hi hh s0 s1 h0,
+    photon_neg_crossing h hi hh s3 s4, smul_mul_smul_comm, smul_smul]
+  have : h ^ 2 * (-hi * -hi) = 1 := by linear_combination (h * hi + 1) * hh
   rw [this, one_smul]
 
 end QOU.MassTheory.PhotonCrossingMonomials

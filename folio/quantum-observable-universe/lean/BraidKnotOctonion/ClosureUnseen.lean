@@ -144,7 +144,7 @@ end Reconnection
 
 section Tower
 
-variable {R : Type u} [Field R] (A : ℕ → Type v) [∀ n, Ring (A n)] [∀ n, Algebra R (A n)]
+variable {R : Type u} [CommRing R] (A : ℕ → Type v) [∀ n, Ring (A n)] [∀ n, Algebra R (A n)]
 
 /-- A tower of braid algebras: inclusions `A n → A (n+1)` and the new generator
 `s n = σₙ ∈ A (n+1)`. -/
@@ -192,15 +192,15 @@ theorem MarkovMove.val_eq {p q : Σ n, A n} {c : R} (hm : MarkovMove M p q c) :
   | stabNeg n x => exact M.stab_neg n x
 
 /-- A step of a Markov path: a move taken forwards (factor `c`) or backwards, i.e. a
-destabilisation (factor `c⁻¹`). -/
+destabilisation, possible when the factor is a unit `c` (factor `c⁻¹`). -/
 def PathStep (p q : Σ n, A n) (e : R) : Prop :=
-  (∃ c, MarkovMove M p q c ∧ e = c) ∨ (∃ c, c ≠ 0 ∧ MarkovMove M q p c ∧ e = c⁻¹)
+  (∃ c, MarkovMove M p q c ∧ e = c) ∨ (∃ c : Rˣ, MarkovMove M q p c ∧ e = ↑c⁻¹)
 
 theorem PathStep.val_eq {p q : Σ n, A n} {e : R} (h : PathStep M p q e) :
     M.val q = e * M.val p := by
-  rcases h with ⟨c, hm, rfl⟩ | ⟨c, hc, hm, rfl⟩
+  rcases h with ⟨c, hm, rfl⟩ | ⟨c, hm, rfl⟩
   · exact hm.val_eq M
-  · rw [hm.val_eq M, ← mul_assoc, inv_mul_cancel₀ hc, one_mul]
+  · rw [hm.val_eq M, ← mul_assoc, Units.inv_mul, one_mul]
 
 /-- **Along any Markov path the trace changes exactly by the product of the recorded factors.**
 If `p 0, p 1, …` are braid words with each consecutive pair related by a Markov move or its

@@ -5,7 +5,7 @@ import HeckeTemperleyLieb.SytMathlibBridge
 /-!
 # QOU.SchurWeyl.SytContentTuple — the content tuple determines the tableau, in the `cellOf` API
 
-**The separation input for general irreducibility** (SW-5, bean `qou-jfr8`).  Ram's Theorem 4.1
+**The separation input for general irreducibility** (SW-5, bean `qou-jfr8`).  Ram's Theorem 3.22
 (`SeminormalRep.seminormalRep_qJM`) makes each `q`-Jucys–Murphy element act *diagonally* on the
 SYT basis, with entry `q^{2·cellContent (cellOf T k)}` at `T`.  That alone does not separate the
 basis: it separates it only if distinct tableaux of one shape have distinct **content tuples**.

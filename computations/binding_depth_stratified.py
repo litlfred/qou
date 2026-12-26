@@ -79,10 +79,35 @@ from codata_constants import (
     M_E_MEV,
 )
 from mass_at_3A_proper import (
-    atom_braid_word_3A, markov_trace_3A, dim_q, qfac,
+    atom_braid_word_3A, markov_trace_3A,
     E_0_CALIBRATION_MEV)
-from q_parameter import Q as Q0
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+from q_parameter import Q_MP as Q0
+from qou_substrate.constants import q_at as _q_proton_at  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+
+Q0_PROTON = _q_proton_at(mp.mp.dps)
+
+
+def _q_int_mp(k: int, q: mp.mpf) -> mp.mpf:
+    return (q ** k - q ** (-k)) / (q - 1 / q)
+
+
+def _qfac_mp(n: int, q: mp.mpf) -> mp.mpf:
+    out = mp.mpf(1)
+    for k in range(1, n + 1):
+        out *= _q_int_mp(k, q)
+    return out
+
+
+def _dim_q_mp(shape: list[int], q: mp.mpf) -> mp.mpf:
+    n = sum(shape)
+    num = _qfac_mp(n, q)
+    den = mp.mpf(1)
+    for r, row_len in enumerate(shape):
+        for c in range(row_len):
+            below = sum(1 for r2 in range(r + 1, len(shape)) if shape[r2] > c)
+            hook = (row_len - c) + below
+            den *= _q_int_mp(hook, q)
+    return num / den
 
 
 B_AME = {
@@ -119,7 +144,7 @@ def phi_k(per_partition: list, n_strands: int, k: int) -> mp.mpf:
     per prop:plancherel-term-7-formulation.
     """
     total = mp.mpf(0)
-    qfact = qfac(n_strands, Q0_PROTON)
+    qfact = _qfac_mp(n_strands, Q0_PROTON)
     for p in per_partition:
         shape = p["partition"]
         depth = len(shape) - 1
@@ -129,11 +154,11 @@ def phi_k(per_partition: list, n_strands: int, k: int) -> mp.mpf:
         dim_classical = p["dim"]
         if dim_classical == 0:
             continue
-        dq = dim_q(shape, Q0_PROTON)  # q-deformed dimension
+        dq = _dim_q_mp(shape, Q0_PROTON)  # q-deformed dimension
         magnitude = mp.fabs(chi) * dq
         if magnitude < mp.mpf("1e-30"):
             continue
-        weight = mp.mpf(str(dq * dq)) / qfact
+        weight = (dq * dq) / qfact
         total += weight * mp.log(magnitude)
     return total
 

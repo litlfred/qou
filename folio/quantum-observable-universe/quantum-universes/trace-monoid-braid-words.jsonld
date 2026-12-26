@@ -15,7 +15,9 @@
   "title": "Braid words, the braid relation, and the causal reading",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
-    "papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site"
+    "papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site",
+    "papers/quantum-observable-universe/blocks/prop-trace-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-three-strand-prefixes-not-stable"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-trace-prefix-causal-site",
   "cites": [
@@ -23,9 +25,7 @@
     "references/mazurkiewicz1977",
     "references/diekert-rozenberg1995",
     "references/garside1969",
-    "references/elrifai-morton1994",
-    "references/bjorner-brenti2005",
-    "references/johnstone2002"
+    "references/elrifai-morton1994"
   ],
   "tags": [
     "braid",

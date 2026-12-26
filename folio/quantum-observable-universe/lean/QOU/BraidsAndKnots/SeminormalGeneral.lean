@@ -21,6 +21,10 @@ three-term identity `yb`), no division.
 * `gen_braid` — `σ_i σ_{i+1} σ_i = σ_{i+1} σ_i σ_{i+1}`;
 * `gen_comm`  — `σ_i σ_k = σ_k σ_i` for `|i − k| ≥ 2`;
 * `gen_wt_gen` — `σ_i W_i σ_i = W_{i+1}`, with `W_k` the diagonal weight `e(c_T(k))`;
+* `gen_sq_of_bounded`, `gen_braid_of_bounded`, `gen_wt_gen_of_bounded` — the same relations when the
+  scalar identities hold only at arguments `|x| ≤ N`, `n ≤ N + 1` (`SeminormalScalars.Bounded`),
+  since axial distances stay below `n` (`IsStd.natAbs_rho_le`); this covers `q` a root of unity
+  of large order (`hoefsmitScalars_bounded`);
 * `hoefsmitData` — over any commutative ring with `q` a unit and every `q^{2x} − 1`
   (`x ≠ 0`) invertible, Hoefsmit's `a_ρ = h/(1 − q^{−2ρ})`, `c_ρ = q⁻¹ + a_ρ`,
   `e_x = q^{2x}` satisfy the hypotheses; `ratData` is the instance `q = 2` over `ℚ`.
@@ -270,22 +274,81 @@ theorem IsStd.cont_zero (hp : IsStd μ n p) (k : Fin n) (hk : (k : ℕ) = 0) :
 theorem IsStd.bijective (hp : IsStd μ n p) : Function.Bijective p :=
   ⟨hp.injective, hp.1⟩
 
+/-- **Axial distances are bounded by the number of cells**: the first row out to one cell and the
+first column down to the other lie in the shape, which has `n` cells. -/
+theorem IsStd.cont_sub_lt (hp : IsStd μ n p) (k l : Fin n) :
+    cont (p k).1 - cont (p l).1 < n := by
+  have hcard : μ.cells.card = n := by
+    have := Fintype.card_of_bijective hp.bijective
+    simpa using this.symm
+  have hk : ((p k).1.1, (p k).1.2) ∈ μ := by simpa using (p k).2
+  have hl : ((p l).1.1, (p l).1.2) ∈ μ := by simpa using (p l).2
+  have hsub : (Finset.range ((p k).1.2 + 1)).image (fun j => ((0 : ℕ), j))
+      ∪ (Finset.range (p l).1.1).image (fun i => (i + 1, (0 : ℕ))) ⊆ μ.cells := by
+    intro y hy
+    rw [YoungDiagram.mem_cells]
+    rcases Finset.mem_union.mp hy with h | h
+    · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp h
+      exact μ.up_left_mem (Nat.zero_le _) (by have := Finset.mem_range.mp hj; omega) hk
+    · obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp h
+      exact μ.up_left_mem (by have := Finset.mem_range.mp hi; omega) (Nat.zero_le _) hl
+  have hdisj : Disjoint ((Finset.range ((p k).1.2 + 1)).image (fun j => ((0 : ℕ), j)))
+      ((Finset.range (p l).1.1).image (fun i => (i + 1, (0 : ℕ)))) := by
+    rw [Finset.disjoint_left]
+    intro y h1 h2
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp h1
+    obtain ⟨i, -, h⟩ := Finset.mem_image.mp h2
+    simp at h
+  have h := Finset.card_le_card hsub
+  rw [Finset.card_union_of_disjoint hdisj,
+    Finset.card_image_of_injective _ (fun a b h => (Prod.mk.inj h).2),
+    Finset.card_image_of_injective _ (fun a b h => by simpa using (Prod.mk.inj h).1),
+    Finset.card_range, Finset.card_range, hcard] at h
+  unfold cont
+  omega
+
+theorem IsStd.natAbs_rho_le (hp : IsStd μ n p) {N : ℕ} (hn : n ≤ N + 1) (i j : Fin n) :
+    (rho p i j).natAbs ≤ N := by
+  have h1 := hp.cont_sub_lt i j
+  have h2 := hp.cont_sub_lt j i
+  unfold rho
+  omega
+
 end Comb
 
 /-! ## Seminormal data: the scalar identities, ring-first -/
+
+/-- The scalars that enter the seminormal operators, with no relation asked of them: `a ρ` is the
+diagonal entry at axial distance `ρ`, `c ρ` the coupling, `e x` the Jucys–Murphy weight. -/
+structure SeminormalScalars (R : Type*) where
+  q : R
+  qi : R
+  a : ℤ → R
+  c : ℤ → R
+  e : ℤ → R
+
+/-- The scalar identities, asked only at arguments of absolute value at most `N`.  A tableau with
+`N + 1` cells has no larger axial distance, so these are all that its operators use.  They can hold
+when `q` is a root of unity of large order. -/
+structure SeminormalScalars.Bounded {R : Type*} [CommRing R] (S : SeminormalScalars R) (N : ℕ) :
+    Prop where
+  q_mul_qi : S.q * S.qi = 1
+  a_add_neg : ∀ x, x ≠ 0 → x.natAbs ≤ N → S.a x + S.a (-x) = S.q - S.qi
+  c_one : S.c 1 = 0
+  c_neg_one : S.c (-1) = 0
+  c_mul : ∀ x, x ≠ 0 → x.natAbs ≤ N → S.c x * S.c (-x) = S.a x * S.a (-x) + 1
+  yb : ∀ x y, x ≠ 0 → y ≠ 0 → x + y ≠ 0 → x.natAbs ≤ N → y.natAbs ≤ N → (x + y).natAbs ≤ N →
+    S.a x * S.a y = S.a (x + y) * (S.a x + S.a y - (S.q - S.qi))
+  e_zero : S.e 0 = 1
+  a_e : ∀ x y, x ≠ y → (y - x).natAbs ≤ N → S.a (y - x) * (S.e y - S.e x) = (S.q - S.qi) * S.e y
 
 /-- The scalars of the seminormal form over a commutative ring, as identities between
 scalars only: `a ρ` is the diagonal entry at axial distance `ρ`, `c ρ` the coupling, `e x`
 the Jucys–Murphy weight `q^{2x}`. With `q` not a root of unity,
 `a ρ = h q^{2ρ}/(q^{2ρ} − 1)`, `c ρ = q⁻¹ + a ρ` (`c 1 = 0`), `e x = q^{2x}`
 (`hoefsmitData`). -/
-structure SeminormalData (R : Type*) [CommRing R] where
-  q : R
-  qi : R
+structure SeminormalData (R : Type*) [CommRing R] extends SeminormalScalars R where
   q_mul_qi : q * qi = 1
-  a : ℤ → R
-  c : ℤ → R
-  e : ℤ → R
   a_one : a 1 = q
   a_add_neg : ∀ x, x ≠ 0 → a x + a (-x) = q - qi
   c_one : c 1 = 0
@@ -296,7 +359,22 @@ structure SeminormalData (R : Type*) [CommRing R] where
   e_add : ∀ x y, e (x + y) = e x * e y
   a_e : ∀ x y, x ≠ y → a (y - x) * (e y - e x) = (q - qi) * e y
 
-variable {R : Type*} [CommRing R] (D : SeminormalData R)
+instance {R : Type*} [CommRing R] : CoeOut (SeminormalData R) (SeminormalScalars R) :=
+  ⟨SeminormalData.toSeminormalScalars⟩
+
+/-- Seminormal data satisfy the identities up to every bound. -/
+theorem SeminormalData.bounded {R : Type*} [CommRing R] (D : SeminormalData R) (N : ℕ) :
+    D.toSeminormalScalars.Bounded N where
+  q_mul_qi := D.q_mul_qi
+  a_add_neg x hx _ := D.a_add_neg x hx
+  c_one := D.c_one
+  c_neg_one := D.c_neg_one
+  c_mul x hx _ := D.c_mul x hx
+  yb x y hx hy hxy _ _ _ := D.yb x y hx hy hxy
+  e_zero := D.e_zero
+  a_e x y hxy _ := D.a_e x y hxy
+
+variable {R : Type*} [CommRing R] (D : SeminormalScalars R) {N : ℕ}
 
 /-! ## The operators on all fillings -/
 
@@ -322,14 +400,14 @@ theorem comp_swap_swap (p : Filling μ n) (i j : Fin n) :
   funext k; simp
 
 /-- Pointwise Hecke relation on fillings with `ρ ≠ 0`. -/
-theorem bigGen_sq_at (i j : Fin n) (F : Filling μ n → R) (p : Filling μ n)
-    (h0 : rho p i j ≠ 0) :
+theorem bigGen_sq_at (L : D.Bounded N) (i j : Fin n) (F : Filling μ n → R) (p : Filling μ n)
+    (h0 : rho p i j ≠ 0) (hb : (rho p i j).natAbs ≤ N) :
     bigGen D i j (bigGen D i j F) p = (D.q - D.qi) * bigGen D i j F p + F p := by
   have hr : rho (p ∘ Equiv.swap i j) i j = -rho p i j := by
     rw [rho_comp, Equiv.swap_apply_left, Equiv.swap_apply_right]; unfold rho; ring
   simp only [bigGen_apply, hr, neg_neg, comp_swap_swap]
-  have h1 := D.a_add_neg _ h0
-  have h2 := D.c_mul _ h0
+  have h1 := L.a_add_neg _ h0 hb
+  have h2 := L.c_mul _ h0 hb
   linear_combination F p * h2
     + (D.a (rho p i j) * F p + D.c (-rho p i j) * F (p ∘ Equiv.swap i j)) * h1
 
@@ -350,15 +428,17 @@ theorem comp_swap_braid (p : Filling μ n) {i j k : Fin n} (hij : i ≠ j) (hjk 
   simp [Equiv.swap_apply_of_ne_of_ne, *]
 
 /-- Pointwise braid relation on fillings whose three axial distances are nonzero. -/
-theorem bigGen_braid_at {i j k : Fin n} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+theorem bigGen_braid_at (L : D.Bounded N) {i j k : Fin n} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
     (F : Filling μ n → R) (p : Filling μ n)
-    (hu : rho p i j ≠ 0) (hv : rho p j k ≠ 0) (huv : rho p i j + rho p j k ≠ 0) :
+    (hu : rho p i j ≠ 0) (hv : rho p j k ≠ 0) (huv : rho p i j + rho p j k ≠ 0)
+    (bu : (rho p i j).natAbs ≤ N) (bv : (rho p j k).natAbs ≤ N)
+    (buv : (rho p i j + rho p j k).natAbs ≤ N) :
     bigGen D i j (bigGen D j k (bigGen D i j F)) p
       = bigGen D j k (bigGen D i j (bigGen D j k F)) p := by
   simp only [bigGen_apply, comp_swap_swap, comp_swap_braid p hij hjk hik]
   simp only [rho, Function.comp_apply, Equiv.swap_apply_left, Equiv.swap_apply_right,
     Equiv.swap_apply_of_ne_of_ne hik.symm hjk.symm, Equiv.swap_apply_of_ne_of_ne hij hik]
-  unfold rho at hu hv huv
+  unfold rho at hu hv huv bu bv buv
   generalize cont (p i).1 = x at *
   generalize cont (p j).1 = y at *
   generalize cont (p k).1 = z at *
@@ -366,11 +446,11 @@ theorem bigGen_braid_at {i j k : Fin n} (hij : i ≠ j) (hjk : j ≠ k) (hik : i
     show z - x = (y - x) + (z - y) by ring, neg_neg, neg_neg] at *
   generalize y - x = u at *
   generalize z - y = v at *
-  have yb := D.yb u v hu hv huv
-  have hau := D.a_add_neg u hu
-  have hav := D.a_add_neg v hv
-  have hcu := D.c_mul u hu
-  have hcv := D.c_mul v hv
+  have yb := L.yb u v hu hv huv bu bv buv
+  have hau := L.a_add_neg u hu bu
+  have hav := L.a_add_neg v hv bv
+  have hcu := L.c_mul u hu bu
+  have hcv := L.c_mul v hv bv
   linear_combination (F p * (D.a u - D.a v) + D.c (-u) * F (p ∘ Equiv.swap i j)
       - D.c (-v) * F (p ∘ Equiv.swap j k)) * yb
     + (F p * D.a (u + v) * D.a u + D.c (-u) * D.a (u + v) * F (p ∘ Equiv.swap i j)) * hau
@@ -406,17 +486,17 @@ theorem bigGen_comm_at {i j k l : Fin n} (hik : i ≠ k) (hil : i ≠ l) (hjk : 
 
 /-- Pointwise Jucys–Murphy step: conjugating the weight of `i` by `σ_{ij}` gives the weight
 of `j`. -/
-theorem bigGen_wt_at {i j : Fin n} (F : Filling μ n → R) (p : Filling μ n)
-    (h0 : rho p i j ≠ 0) :
+theorem bigGen_wt_at (L : D.Bounded N) {i j : Fin n} (F : Filling μ n → R) (p : Filling μ n)
+    (h0 : rho p i j ≠ 0) (hb : (rho p i j).natAbs ≤ N) :
     bigGen D i j (bigWt D i (bigGen D i j F)) p = bigWt D j F p := by
   have hr : rho (p ∘ Equiv.swap i j) i j = -rho p i j := by
     rw [rho_comp, Equiv.swap_apply_left, Equiv.swap_apply_right]; unfold rho; ring
   simp only [bigGen_apply, bigWt_apply, hr, neg_neg, comp_swap_swap, Function.comp_apply,
     Equiv.swap_apply_left]
-  have hA := D.a_add_neg _ h0
-  have hC := D.c_mul _ h0
+  have hA := L.a_add_neg _ h0 hb
+  have hC := L.c_mul _ h0 hb
   have hxy : cont (p i).1 ≠ cont (p j).1 := by unfold rho at h0; omega
-  have hE := D.a_e _ _ hxy
+  have hE := L.a_e _ _ hxy hb
   have hrr : rho p i j = cont (p j).1 - cont (p i).1 := rfl
   rw [← hrr] at hE
   linear_combination (F p * D.a (rho p i j) * D.e (cont (p j).1)
@@ -458,7 +538,7 @@ def extend (f : SYT μ n → R) : Filling μ n → R :=
 theorem pull_extend (f : SYT μ n → R) : pull (extend f) = f := by
   funext T; simp only [pull, extend, dif_pos T.2]; rfl
 
-theorem gen_pull {i j : Fin n} (hij : (j : ℕ) = i + 1) (F : Filling μ n → R) :
+theorem gen_pull (L : D.Bounded N) {i j : Fin n} (hij : (j : ℕ) = i + 1) (F : Filling μ n → R) :
     gen μ D i j (pull F) = pull (bigGen D i j F) := by
   funext T
   show D.a (rho T.1 i j) * F T.1 +
@@ -467,7 +547,7 @@ theorem gen_pull {i j : Fin n} (hij : (j : ℕ) = i + 1) (F : Filling μ n → R
   simp only [pull, bigGen_apply]
   split_ifs with h
   · rfl
-  · rcases T.2.rho_of_not_swap hij h with h1 | h1 <;> simp [h1, D.c_one, D.c_neg_one]
+  · rcases T.2.rho_of_not_swap hij h with h1 | h1 <;> simp [h1, L.c_one, L.c_neg_one]
 
 theorem wt_pull (k : Fin n) (F : Filling μ n → R) :
     wt μ D k (pull F) = pull (bigWt D k F) := rfl
@@ -475,35 +555,37 @@ theorem wt_pull (k : Fin n) (F : Filling μ n → R) :
 /-! ## The three Hecke relations, for every shape -/
 
 /-- **Hecke quadratic relation** `σ² = (q − q⁻¹) σ + 1`, for every shape `μ`. -/
-theorem gen_sq {i j : Fin n} (hij : (j : ℕ) = i + 1) (f : SYT μ n → R) :
+theorem gen_sq_of_bounded (L : D.Bounded N) (hn : n ≤ N + 1) {i j : Fin n} (hij : (j : ℕ) = i + 1) (f : SYT μ n → R) :
     gen μ D i j (gen μ D i j f) = (D.q - D.qi) • gen μ D i j f + f := by
   rw [← pull_extend f]
-  simp only [gen_pull D hij]
+  simp only [gen_pull D L hij]
   funext T
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, pull]
-  exact bigGen_sq_at D i j _ T.1 (T.2.rho_ne_zero hij)
+  exact bigGen_sq_at D L i j _ T.1 (T.2.rho_ne_zero hij) (T.2.natAbs_rho_le hn i j)
 
 /-- **Braid relation** `σ_i σ_{i+1} σ_i = σ_{i+1} σ_i σ_{i+1}`, for every shape `μ`. -/
-theorem gen_braid {i j k : Fin n} (hij : (j : ℕ) = i + 1) (hjk : (k : ℕ) = j + 1)
+theorem gen_braid_of_bounded (L : D.Bounded N) (hn : n ≤ N + 1) {i j k : Fin n} (hij : (j : ℕ) = i + 1) (hjk : (k : ℕ) = j + 1)
     (f : SYT μ n → R) :
     gen μ D i j (gen μ D j k (gen μ D i j f)) = gen μ D j k (gen μ D i j (gen μ D j k f)) := by
   rw [← pull_extend f]
-  simp only [gen_pull D hij, gen_pull D hjk]
+  simp only [gen_pull D L hij, gen_pull D L hjk]
   funext T
   simp only [pull]
   have h1 : i ≠ j := fun h => by rw [h] at hij; omega
   have h2 : j ≠ k := fun h => by rw [h] at hjk; omega
   have h3 : i ≠ k := fun h => by rw [h] at hij; omega
-  exact bigGen_braid_at D h1 h2 h3 _ T.1 (T.2.rho_ne_zero hij) (T.2.rho_ne_zero hjk)
-    (T.2.rho_add_ne_zero hij hjk)
+  have hs : rho T.1 i j + rho T.1 j k = rho T.1 i k := by unfold rho; ring
+  exact bigGen_braid_at D L h1 h2 h3 _ T.1 (T.2.rho_ne_zero hij) (T.2.rho_ne_zero hjk)
+    (T.2.rho_add_ne_zero hij hjk) (T.2.natAbs_rho_le hn i j) (T.2.natAbs_rho_le hn j k)
+    (hs ▸ T.2.natAbs_rho_le hn i k)
 
 /-- **Far commutation** `σ_i σ_k = σ_k σ_i` for `|i − k| ≥ 2`, for every shape `μ`. -/
-theorem gen_comm {i j k l : Fin n} (hij : (j : ℕ) = i + 1) (hkl : (l : ℕ) = k + 1)
+theorem gen_comm_of_bounded (L : D.Bounded N) {i j k l : Fin n} (hij : (j : ℕ) = i + 1) (hkl : (l : ℕ) = k + 1)
     (hfar : (i : ℕ) + 2 ≤ k ∨ (k : ℕ) + 2 ≤ i)
     (f : SYT μ n → R) :
     gen μ D i j (gen μ D k l f) = gen μ D k l (gen μ D i j f) := by
   rw [← pull_extend f]
-  simp only [gen_pull D hij, gen_pull D hkl]
+  simp only [gen_pull D L hij, gen_pull D L hkl]
   funext T
   simp only [pull]
   have hik : i ≠ k := fun h => by rw [h] at hfar; omega
@@ -514,14 +596,42 @@ theorem gen_comm {i j k l : Fin n} (hij : (j : ℕ) = i + 1) (hkl : (l : ℕ) = 
 
 /-- **Jucys–Murphy step** `σ_{ij} W_i σ_{ij} = W_j`: conjugating the weight of the entry `i`
 by the seminormal operator gives the weight of `j = i + 1`. -/
-theorem gen_wt_gen {i j : Fin n} (hij : (j : ℕ) = i + 1)
+theorem gen_wt_gen_of_bounded (L : D.Bounded N) (hn : n ≤ N + 1) {i j : Fin n} (hij : (j : ℕ) = i + 1)
     (f : SYT μ n → R) :
     gen μ D i j (wt μ D i (gen μ D i j f)) = wt μ D j f := by
   rw [← pull_extend f]
-  simp only [gen_pull D hij, wt_pull]
+  simp only [gen_pull D L hij, wt_pull]
   funext T
   simp only [pull]
-  exact bigGen_wt_at D _ T.1 (T.2.rho_ne_zero hij)
+  exact bigGen_wt_at D L _ T.1 (T.2.rho_ne_zero hij) (T.2.natAbs_rho_le hn i j)
+
+section Total
+
+variable (D : SeminormalData R)
+
+/-- The quadratic relation for seminormal data, with no bound. -/
+theorem gen_sq {i j : Fin n} (hij : (j : ℕ) = i + 1) (f : SYT μ n → R) :
+    gen μ D i j (gen μ D i j f) = (D.q - D.qi) • gen μ D i j f + f :=
+  gen_sq_of_bounded _ (D.bounded n) (Nat.le_succ n) hij f
+
+/-- The braid relation for seminormal data. -/
+theorem gen_braid {i j k : Fin n} (hij : (j : ℕ) = i + 1) (hjk : (k : ℕ) = j + 1)
+    (f : SYT μ n → R) :
+    gen μ D i j (gen μ D j k (gen μ D i j f)) = gen μ D j k (gen μ D i j (gen μ D j k f)) :=
+  gen_braid_of_bounded _ (D.bounded n) (Nat.le_succ n) hij hjk f
+
+/-- Far commutation for seminormal data. -/
+theorem gen_comm {i j k l : Fin n} (hij : (j : ℕ) = i + 1) (hkl : (l : ℕ) = k + 1)
+    (hfar : (i : ℕ) + 2 ≤ k ∨ (k : ℕ) + 2 ≤ i) (f : SYT μ n → R) :
+    gen μ D i j (gen μ D k l f) = gen μ D k l (gen μ D i j f) :=
+  gen_comm_of_bounded _ (D.bounded n) hij hkl hfar f
+
+/-- The Jucys–Murphy step for seminormal data. -/
+theorem gen_wt_gen {i j : Fin n} (hij : (j : ℕ) = i + 1) (f : SYT μ n → R) :
+    gen μ D i j (wt μ D i (gen μ D i j f)) = wt μ D j f :=
+  gen_wt_gen_of_bounded _ (D.bounded n) (Nat.le_succ n) hij f
+
+end Total
 
 variable (R) in
 /-- The basis vector `v_T` of the free module on standard tableaux. -/
@@ -611,21 +721,18 @@ def aR (x : ℤ) : R := ((q : R) - ((q⁻¹ : Rˣ) : R)) * qpow2 q x * d x
 /-- The coupling `c_ρ = q⁻¹ + a_ρ` (Ram's off-diagonal entry), set to `0` at `ρ = 1`. -/
 def cR (x : ℤ) : R := if x = 1 then 0 else ((q⁻¹ : Rˣ) : R) + aR q d x
 
-variable {d} (hd : ∀ x : ℤ, x ≠ 0 → (qpow2 q x - 1) * d x = 1)
-include hd
+variable {d}
 
-theorem aR_mul {x : ℤ} (hx : x ≠ 0) :
+theorem aR_mul {x : ℤ} (hd : (qpow2 q x - 1) * d x = 1) :
     aR q d x * (qpow2 q x - 1) = ((q : R) - ((q⁻¹ : Rˣ) : R)) * qpow2 q x := by
-  unfold aR; linear_combination ((q : R) - ((q⁻¹ : Rˣ) : R)) * qpow2 q x * hd x hx
+  unfold aR; linear_combination ((q : R) - ((q⁻¹ : Rˣ) : R)) * qpow2 q x * hd
 
-theorem aR_add_neg {x : ℤ} (hx : x ≠ 0) :
+theorem aR_add_neg {x : ℤ} (h1 : (qpow2 q x - 1) * d x = 1)
+    (h2 : (qpow2 q (-x) - 1) * d (-x) = 1) :
     aR q d x + aR q d (-x) = (q : R) - ((q⁻¹ : Rˣ) : R) := by
-  have hx' : -x ≠ 0 := by omega
-  have eA := aR_mul q hd hx
-  have eAp := aR_mul q hd hx'
+  have eA := aR_mul q h1
+  have eAp := aR_mul q h2
   have eP := qpow2_neg_mul q x
-  have h1 := hd x hx
-  have h2 := hd (-x) hx'
   set h := (q : R) - ((q⁻¹ : Rˣ) : R)
   set P := qpow2 q x
   set Pp := qpow2 q (-x)
@@ -634,29 +741,27 @@ theorem aR_add_neg {x : ℤ} (hx : x ≠ 0) :
   linear_combination (d x * d (-x)) * hM
     - (aR q d x + aR q d (-x) - h) * ((Pp - 1) * d (-x) * h1 + h2)
 
-theorem aR_one : aR q d 1 = q := by
-  have eA := aR_mul q hd one_ne_zero
-  have h1 := hd 1 one_ne_zero
+theorem aR_one (h1 : (qpow2 q 1 - 1) * d 1 = 1) : aR q d 1 = q := by
+  have eA := aR_mul q h1
   have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := by rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
   rw [qpow2_one] at eA h1
   have hM : ((q : R) * q - 1) * (aR q d 1 - q) = 0 := by
     linear_combination eA - (q : R) * hq
   linear_combination d 1 * hM - (aR q d 1 - q) * h1
 
-theorem aR_neg_one : aR q d (-1) = -((q⁻¹ : Rˣ) : R) := by
-  have := aR_add_neg q hd (x := 1) one_ne_zero
-  rw [aR_one q hd] at this
+theorem aR_neg_one (h1 : (qpow2 q 1 - 1) * d 1 = 1)
+    (h2 : (qpow2 q (-1) - 1) * d (-1) = 1) : aR q d (-1) = -((q⁻¹ : Rˣ) : R) := by
+  have := aR_add_neg q h1 h2
+  rw [aR_one q h1] at this
   linear_combination this
 
-theorem aR_yb {x y : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hxy : x + y ≠ 0) :
+theorem aR_yb {x y : ℤ} (h1 : (qpow2 q x - 1) * d x = 1) (h2 : (qpow2 q y - 1) * d y = 1)
+    (h3 : (qpow2 q (x + y) - 1) * d (x + y) = 1) :
     aR q d x * aR q d y
       = aR q d (x + y) * (aR q d x + aR q d y - ((q : R) - ((q⁻¹ : Rˣ) : R))) := by
-  have eA := aR_mul q hd hx
-  have eB := aR_mul q hd hy
-  have eW := aR_mul q hd hxy
-  have h1 := hd x hx
-  have h2 := hd y hy
-  have h3 := hd (x + y) hxy
+  have eA := aR_mul q h1
+  have eB := aR_mul q h2
+  have eW := aR_mul q h3
   rw [qpow2_add] at eW h3
   set h := (q : R) - ((q⁻¹ : Rˣ) : R)
   set P := qpow2 q x
@@ -674,49 +779,79 @@ theorem aR_yb {x y : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hxy : x + y ≠ 0) :
         + (P * Q - 1) * d (x + y) * h2 + h3)
   linear_combination hG
 
-omit hd in
-theorem aR_e (hd : ∀ x : ℤ, x ≠ 0 → (qpow2 q x - 1) * d x = 1) {x y : ℤ} (hxy : x ≠ y) :
+theorem aR_e {x y : ℤ} (hd : (qpow2 q (y - x) - 1) * d (y - x) = 1) :
     aR q d (y - x) * (qpow2 q y - qpow2 q x)
       = ((q : R) - ((q⁻¹ : Rˣ) : R)) * qpow2 q y := by
-  have hd' : y - x ≠ 0 := by omega
-  have eA := aR_mul q hd hd'
+  have eA := aR_mul q hd
   have eS : qpow2 q x * qpow2 q (y - x) = qpow2 q y := by rw [← qpow2_add]; congr 1; ring
   linear_combination qpow2 q x * eA
     + (((q : R) - ((q⁻¹ : Rˣ) : R)) - aR q d (y - x)) * eS
 
-/-- **The hypotheses are met**: with `q` a unit and every `q^{2x} − 1` (`x ≠ 0`) invertible,
-Hoefsmit's scalars `a_ρ = h/(1 − q^{−2ρ})`, `c_ρ = q⁻¹ + a_ρ` and `e_x = q^{2x}` form
-seminormal data. -/
-def hoefsmitData : SeminormalData R where
+variable (d) in
+/-- Hoefsmit's scalars `a_ρ = h/(1 − q^{−2ρ})`, `c_ρ = q⁻¹ + a_ρ`, `e_x = q^{2x}`. -/
+def hoefsmitScalars : SeminormalScalars R where
   q := q
   qi := ((q⁻¹ : Rˣ) : R)
-  q_mul_qi := by rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
   a := aR q d
   c := cR q d
   e := qpow2 q
-  a_one := aR_one q hd
-  a_add_neg _ hx := aR_add_neg q hd hx
-  c_one := by simp [cR]
+
+/-- **Hoefsmit's scalars satisfy the identities up to `N`** as soon as `q^{2x} − 1` is invertible for
+`0 < |x| ≤ N`: `q` may be a root of unity of large order. -/
+theorem hoefsmitScalars_bounded {N : ℕ} (hN : 1 ≤ N)
+    (hd : ∀ x : ℤ, x ≠ 0 → x.natAbs ≤ N → (qpow2 q x - 1) * d x = 1) :
+    (hoefsmitScalars q d).Bounded N where
+  q_mul_qi := by
+    show (q : R) * ((q⁻¹ : Rˣ) : R) = 1
+    rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
+  a_add_neg x hx hb := aR_add_neg q (hd x hx hb) (hd (-x) (by omega) (by omega))
+  c_one := by simp [hoefsmitScalars, cR]
   c_neg_one := by
-    unfold cR; rw [if_neg (by norm_num), aR_neg_one q hd]; ring
-  c_mul x hx := by
-    have hsum := aR_add_neg q hd hx
+    show cR q d (-1) = 0
+    unfold cR
+    rw [if_neg (by norm_num), aR_neg_one q (hd 1 one_ne_zero (by omega)) (hd (-1) (by omega) (by omega))]
+    ring
+  c_mul x hx hb := by
+    show cR q d x * cR q d (-x) = aR q d x * aR q d (-x) + 1
+    have hsum := aR_add_neg q (hd x hx hb) (hd (-x) (by omega) (by omega))
     have hq : ((q⁻¹ : Rˣ) : R) * q = 1 := by rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
+    have o1 := aR_one q (hd 1 one_ne_zero (by omega))
+    have o2 := aR_neg_one q (hd 1 one_ne_zero (by omega)) (hd (-1) (by omega) (by omega))
     by_cases h1 : x = 1
     · subst h1
-      simp only [cR, if_true, zero_mul, aR_one q hd, aR_neg_one q hd]
+      simp only [cR, if_true, zero_mul, o1, o2]
       linear_combination hq
     by_cases h2 : x = -1
     · subst h2
-      simp only [cR, neg_neg, if_true, mul_zero, aR_one q hd, aR_neg_one q hd]
+      simp only [cR, neg_neg, if_true, mul_zero, o1, o2]
       linear_combination hq
     have h2' : -x ≠ 1 := by omega
     simp only [cR, if_neg h1, if_neg h2']
     linear_combination ((q⁻¹ : Rˣ) : R) * hsum + hq
-  yb _ _ hx hy hxy := aR_yb q hd hx hy hxy
+  yb x y hx hy hxy bx by' bxy := aR_yb q (hd x hx bx) (hd y hy by') (hd (x + y) hxy bxy)
+  e_zero := by simp [hoefsmitScalars, qpow2]
+  a_e x y hxy hb := aR_e q (hd (y - x) (by omega) hb)
+
+/-- **The hypotheses are met**: with `q` a unit and every `q^{2x} − 1` (`x ≠ 0`) invertible,
+Hoefsmit's scalars `a_ρ = h/(1 − q^{−2ρ})`, `c_ρ = q⁻¹ + a_ρ` and `e_x = q^{2x}` form
+seminormal data. -/
+def hoefsmitData (hd : ∀ x : ℤ, x ≠ 0 → (qpow2 q x - 1) * d x = 1) : SeminormalData R where
+  q := q
+  qi := ((q⁻¹ : Rˣ) : R)
+  a := aR q d
+  c := cR q d
+  e := qpow2 q
+  q_mul_qi := (hoefsmitScalars_bounded q le_rfl fun x hx _ => hd x hx).q_mul_qi
+  a_one := aR_one q (hd 1 one_ne_zero)
+  a_add_neg x hx := aR_add_neg q (hd x hx) (hd (-x) (by omega))
+  c_one := (hoefsmitScalars_bounded q le_rfl fun x hx _ => hd x hx).c_one
+  c_neg_one := (hoefsmitScalars_bounded q le_rfl fun x hx _ => hd x hx).c_neg_one
+  c_mul x hx := (hoefsmitScalars_bounded q (Nat.le_add_left 1 x.natAbs)
+    fun x hx _ => hd x hx).c_mul x hx (Nat.le_succ _)
+  yb x y hx hy hxy := aR_yb q (hd x hx) (hd y hy) (hd (x + y) hxy)
   e_zero := by simp [qpow2]
   e_add x y := qpow2_add q x y
-  a_e _ _ hxy := aR_e q hd hxy
+  a_e x y hxy := aR_e q (hd (y - x) (by omega))
 
 end Instance
 

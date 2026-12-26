@@ -147,10 +147,10 @@ def main():
     print()
     m_H_W = higgs_from_W_P_only()
     m_H_Z = higgs_from_Z_P_only()
-    dev_W = float((m_H_W - m_H_measured) / m_H_measured * 100)
-    dev_Z = float((m_H_Z - m_H_measured) / m_H_measured * 100)
-    print(f"  m_H from W anchor:  {float(m_H_W):.4f} GeV  (deviation: {dev_W:+.3f}%)")
-    print(f"  m_H from Z anchor:  {float(m_H_Z):.4f} GeV  (deviation: {dev_Z:+.3f}%)")
+    dev_W = (m_H_W - m_H_measured) / m_H_measured * 100
+    dev_Z = (m_H_Z - m_H_measured) / m_H_measured * 100
+    print(f"  m_H from W anchor:  {mp.nstr(m_H_W, 7)} GeV  (deviation: {mp.nstr(dev_W, 5)}%)")
+    print(f"  m_H from Z anchor:  {mp.nstr(m_H_Z, 7)} GeV  (deviation: {mp.nstr(dev_Z, 5)}%)")
     print(f"  W/Z asymmetry:      {float((m_H_Z - m_H_W) / m_H_W * 100):+.3f}%")
     print()
 
@@ -173,10 +173,10 @@ def main():
     print()
     m_H_W_H1 = m_W * (R[4] / R[2]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
     m_H_Z_H1 = m_Z * (R[4] / R[3]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
-    dev_W_H1 = float((m_H_W_H1 - m_H_measured) / m_H_measured * 100)
-    dev_Z_H1 = float((m_H_Z_H1 - m_H_measured) / m_H_measured * 100)
-    print(f"  m_H from W (H1):    {float(m_H_W_H1):.4f} GeV  ({dev_W_H1:+.3f}%)")
-    print(f"  m_H from Z (H1):    {float(m_H_Z_H1):.4f} GeV  ({dev_Z_H1:+.3f}%)")
+    dev_W_H1 = (m_H_W_H1 - m_H_measured) / m_H_measured * 100
+    dev_Z_H1 = (m_H_Z_H1 - m_H_measured) / m_H_measured * 100
+    print(f"  m_H from W (H1):    {mp.nstr(m_H_W_H1, 7)} GeV  ({mp.nstr(dev_W_H1, 5)}%)")
+    print(f"  m_H from Z (H1):    {mp.nstr(m_H_Z_H1, 7)} GeV  ({mp.nstr(dev_Z_H1, 5)}%)")
     print(f"  W/Z asymmetry:      {float((m_H_Z_H1 - m_H_W_H1) / m_H_W_H1 * 100):+.3f}%")
     print()
 
@@ -199,10 +199,10 @@ def main():
     print()
     m_H_W_H2 = m_W * (S[4] / S[2]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
     m_H_Z_H2 = m_Z * (S[4] / S[3]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
-    dev_W_H2 = float((m_H_W_H2 - m_H_measured) / m_H_measured * 100)
-    dev_Z_H2 = float((m_H_Z_H2 - m_H_measured) / m_H_measured * 100)
-    print(f"  m_H from W (H2):    {float(m_H_W_H2):.4f} GeV  ({dev_W_H2:+.3f}%)")
-    print(f"  m_H from Z (H2):    {float(m_H_Z_H2):.4f} GeV  ({dev_Z_H2:+.3f}%)")
+    dev_W_H2 = (m_H_W_H2 - m_H_measured) / m_H_measured * 100
+    dev_Z_H2 = (m_H_Z_H2 - m_H_measured) / m_H_measured * 100
+    print(f"  m_H from W (H2):    {mp.nstr(m_H_W_H2, 7)} GeV  ({mp.nstr(dev_W_H2, 5)}%)")
+    print(f"  m_H from Z (H2):    {mp.nstr(m_H_Z_H2, 7)} GeV  ({mp.nstr(dev_Z_H2, 5)}%)")
     print()
 
     # =====================================================================
@@ -219,10 +219,10 @@ def main():
     print()
     m_H_W_H3 = m_W * (PSm[4] / PSm[2]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
     m_H_Z_H3 = m_Z * (PSm[4] / PSm[3]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
-    dev_W_H3 = float((m_H_W_H3 - m_H_measured) / m_H_measured * 100)
-    dev_Z_H3 = float((m_H_Z_H3 - m_H_measured) / m_H_measured * 100)
-    print(f"  m_H from W (H3):    {float(m_H_W_H3):.4f} GeV  ({dev_W_H3:+.3f}%)")
-    print(f"  m_H from Z (H3):    {float(m_H_Z_H3):.4f} GeV  ({dev_Z_H3:+.3f}%)")
+    dev_W_H3 = (m_H_W_H3 - m_H_measured) / m_H_measured * 100
+    dev_Z_H3 = (m_H_Z_H3 - m_H_measured) / m_H_measured * 100
+    print(f"  m_H from W (H3):    {mp.nstr(m_H_W_H3, 7)} GeV  ({mp.nstr(dev_W_H3, 5)}%)")
+    print(f"  m_H from Z (H3):    {mp.nstr(m_H_Z_H3, 7)} GeV  ({mp.nstr(dev_Z_H3, 5)}%)")
     print()
 
     # =====================================================================
@@ -234,13 +234,13 @@ def main():
     print()
     print(f"  {'Hypothesis':<35} {'W-anchor':>12} {'Z-anchor':>12} {'W/Z gap':>10}")
     print(f"  {'-'*35} {'-'*12} {'-'*12} {'-'*10}")
-    print(f"  {'baseline (P-only, PR #1159)':<35} {dev_W:>+11.3f}% {dev_Z:>+11.3f}% "
+    print(f"  {'baseline (P-only, PR #1159)':<35} {mp.nstr(dev_W, 5):>11}% {mp.nstr(dev_Z, 5):>11}% "
           f"{float((m_H_Z - m_H_W)/m_H_W*100):>+9.3f}%")
-    print(f"  {'H1: P → sqrt(P²+Q²)':<35} {dev_W_H1:>+11.3f}% {dev_Z_H1:>+11.3f}% "
+    print(f"  {'H1: P → sqrt(P²+Q²)':<35} {mp.nstr(dev_W_H1, 5):>11}% {mp.nstr(dev_Z_H1, 5):>11}% "
           f"{float((m_H_Z_H1 - m_H_W_H1)/m_H_W_H1*100):>+9.3f}%")
-    print(f"  {'H2: P → P+Q':<35} {dev_W_H2:>+11.3f}% {dev_Z_H2:>+11.3f}% "
+    print(f"  {'H2: P → P+Q':<35} {mp.nstr(dev_W_H2, 5):>11}% {mp.nstr(dev_Z_H2, 5):>11}% "
           f"{float((m_H_Z_H2 - m_H_W_H2)/m_H_W_H2*100):>+9.3f}%")
-    print(f"  {'H3: P → sqrt(P·(P+Q))':<35} {dev_W_H3:>+11.3f}% {dev_Z_H3:>+11.3f}% "
+    print(f"  {'H3: P → sqrt(P·(P+Q))':<35} {mp.nstr(dev_W_H3, 5):>11}% {mp.nstr(dev_Z_H3, 5):>11}% "
           f"{float((m_H_Z_H3 - m_H_W_H3)/m_H_W_H3*100):>+9.3f}%")
     print()
 
@@ -262,7 +262,7 @@ def main():
             best_hyp = name
     if best_hyp is None:
         print(f"  ✗ NONE of H1/H2/H3 improves on the P-only baseline.")
-        print(f"    Max baseline deviation: {abs(max(dev_W, dev_Z, key=abs)):.3f}%")
+        print(f"    Max baseline deviation: {mp.nstr(abs(max(dev_W, dev_Z, key=abs)), 5)}%")
         print()
         print("  Implication: Q_m contribution is NOT the source of the residual.")
         print("  The Path C hypothesis (Higgs residual closure via Q_m) FAILS.")
@@ -271,8 +271,8 @@ def main():
         print("  or the Yekutieli MI k=3 tessellation (Path B).")
     else:
         print(f"  Best structural candidate: {best_hyp}")
-        print(f"    Max deviation: {best_max_dev:.3f}% (vs baseline "
-              f"{abs(max(dev_W, dev_Z, key=abs)):.3f}%)")
+        print(f"    Max deviation: {mp.nstr(best_max_dev, 5)}% (vs baseline "
+              f"{mp.nstr(abs(max(dev_W, dev_Z, key=abs)), 5)}%)")
         print()
         if best_max_dev < 0.1:
             print(f"  ⚠ Match < 0.1% is suspicious — check this is not a")
@@ -295,10 +295,10 @@ def main():
     print()
     print(f"  {'particle':<8} {'m':>3} {'Q/P (computed)':>16} {'tanh((2m+1)η_0)':>18}")
     for label, m in [("(none)", 1), ("W", 2), ("Z", 3), ("H", 4)]:
-        ratio = float(Q[m] / P[m])
-        tanh_val = float(mptanh((2 * m + 1) * eta_0))
-        match = "✓" if abs(ratio - tanh_val) < 1e-10 else "✗"
-        print(f"  {label:<8} {m:>3} {ratio:>16.10f} {tanh_val:>18.10f}  {match}")
+        ratio = Q[m] / P[m]
+        tanh_val = mptanh((2 * m + 1) * eta_0)
+        match = "✓" if abs(ratio - tanh_val) < mpf("1e-40") else "✗"
+        print(f"  {label:<8} {m:>3} {mp.nstr(ratio, 12):>16} {mp.nstr(tanh_val, 12):>18}  {match}")
     print()
     print("  (Confirms the PR #1153 / PR #1185 EM-channel-ratio identity.)")
     print()
@@ -320,41 +320,41 @@ def main():
             "bracket_2_q": str(bracket_2q),
         },
         "p_q_values": {
-            f"m={m}": {"P_m": float(P[m]), "Q_m": float(Q[m])}
+            f"m={m}": {"P_m": mp.nstr(P[m], 50), "Q_m": mp.nstr(Q[m], 50)}
             for m in range(1, 6)
         },
         "baseline_p_only": {
-            "m_H_from_W": float(m_H_W),
-            "m_H_from_Z": float(m_H_Z),
-            "deviation_W_percent": dev_W,
-            "deviation_Z_percent": dev_Z,
+            "m_H_from_W": mp.nstr(m_H_W, 50),
+            "m_H_from_Z": mp.nstr(m_H_Z, 50),
+            "deviation_W_percent": mp.nstr(dev_W, 50),
+            "deviation_Z_percent": mp.nstr(dev_Z, 50),
         },
         "hypotheses": {
             "H1_pythagorean_modulus": {
                 "formula": "m_H = m_anchor · sqrt(P_4²+Q_4²) / sqrt(P_anchor²+Q_anchor²) · 6/5 · (1 - h^4·2G)",
-                "m_H_from_W": float(m_H_W_H1),
-                "m_H_from_Z": float(m_H_Z_H1),
-                "deviation_W_percent": dev_W_H1,
-                "deviation_Z_percent": dev_Z_H1,
+                "m_H_from_W": mp.nstr(m_H_W_H1, 50),
+                "m_H_from_Z": mp.nstr(m_H_Z_H1, 50),
+                "deviation_W_percent": mp.nstr(dev_W_H1, 50),
+                "deviation_Z_percent": mp.nstr(dev_Z_H1, 50),
             },
             "H2_linear_sum_P_plus_Q": {
                 "formula": "m_H = m_anchor · (P_4+Q_4) / (P_anchor+Q_anchor) · 6/5 · (1 - h^4·2G)",
-                "m_H_from_W": float(m_H_W_H2),
-                "m_H_from_Z": float(m_H_Z_H2),
-                "deviation_W_percent": dev_W_H2,
-                "deviation_Z_percent": dev_Z_H2,
+                "m_H_from_W": mp.nstr(m_H_W_H2, 50),
+                "m_H_from_Z": mp.nstr(m_H_Z_H2, 50),
+                "deviation_W_percent": mp.nstr(dev_W_H2, 50),
+                "deviation_Z_percent": mp.nstr(dev_Z_H2, 50),
             },
             "H3_geometric_mean": {
                 "formula": "m_H = m_anchor · sqrt(P_4·(P_4+Q_4)) / sqrt(P_anchor·(P_anchor+Q_anchor)) · 6/5 · (1 - h^4·2G)",
-                "m_H_from_W": float(m_H_W_H3),
-                "m_H_from_Z": float(m_H_Z_H3),
-                "deviation_W_percent": dev_W_H3,
-                "deviation_Z_percent": dev_Z_H3,
+                "m_H_from_W": mp.nstr(m_H_W_H3, 50),
+                "m_H_from_Z": mp.nstr(m_H_Z_H3, 50),
+                "deviation_W_percent": mp.nstr(dev_W_H3, 50),
+                "deviation_Z_percent": mp.nstr(dev_Z_H3, 50),
             },
         },
         "verdict": (
             f"best structural candidate: {best_hyp}, max deviation "
-            f"{best_max_dev:.3f}%" if best_hyp
+            f"{mp.nstr(best_max_dev, 5)}%" if best_hyp
             else "NONE of H1/H2/H3 improves on the P-only baseline; "
                  "Path C (Q_m closes residual) FAILS"
         ),

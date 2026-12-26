@@ -1,98 +1,98 @@
 {
   "best_match": {
-    "dev_pct": 13.611097094023812,
+    "dev_pct": "13.61109709402381113381625263",
     "label": "2G \u00b7 \u03c0 \u2248 5.75",
-    "value": 5.755181563216322
+    "value": "5.75518156321632230355516033304"
   },
   "candidates": [
     {
-      "dev_pct": 4970.239255180116,
+      "dev_pct": "4970.23925518011581211941203628",
       "label": "Vol(B_3)\u00b2 / h_0 \u2248 ?",
-      "value": 256.8424056178153
+      "value": "256.842405617815298134180352915"
     },
     {
-      "dev_pct": 32.498216706666845,
+      "dev_pct": "32.4982167066668431772884026276",
       "label": "Vol(B_3) \u00b7 G \u2248 ?",
-      "value": 6.711943757731407
+      "value": "6.71194375773140701453261025021"
     },
     {
-      "dev_pct": 13.611097094023812,
+      "dev_pct": "13.61109709402381113381625263",
       "label": "2G \u00b7 \u03c0 \u2248 5.75",
-      "value": 5.755181563216322
+      "value": "5.75518156321632230355516033304"
     },
     {
-      "dev_pct": 94.83252988201534,
+      "dev_pct": "94.8325298820153358581611338825",
       "label": "\u03c0\u00b2",
-      "value": 9.869604401089358
+      "value": "9.86960440108935861883449099988"
     },
     {
-      "dev_pct": -33.75089164666658,
+      "dev_pct": "-33.7508916466665784113557986862",
       "label": "(2G)\u00b2 \u2248 3.36",
-      "value": 3.3559718788657036
+      "value": "3.3559718788657035072663051251"
     },
     {
-      "dev_pct": 44.65414154085724,
+      "dev_pct": "44.6541415408572417293749086116",
       "label": "4 \u00b7 2G \u2248 7.33",
-      "value": 7.327724753417752
+      "value": "7.32772475341775212043682811946"
     },
     {
-      "dev_pct": 44.65414154085724,
+      "dev_pct": "44.6541415408572417293749086116",
       "label": "Vol(B_3) \u2248 7.33",
-      "value": 7.327724753417752
+      "value": "7.32772475341775212043682811946"
     },
     {
-      "dev_pct": -69.75856194744168,
+      "dev_pct": "-69.7585619474416837187944568332",
       "label": "Vol(B_3) \u00b7 h_0 \u2248 1.53",
-      "value": 1.5319363264417176
+      "value": "1.53193632644171768326362184364"
     },
     {
-      "dev_pct": -59.26825308775555,
+      "dev_pct": "-59.2682530877555483459361772827",
       "label": "\u03c0\u00b2 \u00b7 h_0 \u2248 2.06",
-      "value": 2.0633424450864983
+      "value": "2.06334244508649812673841132769"
     },
     {
-      "dev_pct": 117.1472879364463,
+      "dev_pct": "117.147287936446310327257877816",
       "label": "11 (matching 11/6 alt from h^4 probe)",
-      "value": 11.0
+      "value": "11.0"
     },
     {
-      "dev_pct": 86.05136123493288,
+      "dev_pct": "86.0513612349328895350422194887",
       "label": "3\u00b7\u03c0 \u2248 9.42",
-      "value": 9.42477796076938
+      "value": "9.42477796076937971538793014984"
     },
     {
-      "dev_pct": 13.611097094023812,
+      "dev_pct": "13.61109709402381113381625263",
       "label": "2\u03c0 \u00b7 G \u2248 5.75",
-      "value": 5.755181563216322
+      "value": "5.75518156321632230355516033304"
     },
     {
-      "dev_pct": 127.22219418804762,
+      "dev_pct": "127.22219418804762226763250526",
       "label": "4G\u00b7\u03c0 \u2248 11.51",
-      "value": 11.510363126432644
+      "value": "11.5103631264326446071103206661"
     },
     {
-      "dev_pct": 189.30828308171448,
+      "dev_pct": "189.308283081714483458749817223",
       "label": "16G \u2248 14.66",
-      "value": 14.655449506835504
+      "value": "14.6554495068355042408736562389"
     },
     {
-      "dev_pct": 112.70725791510414,
+      "dev_pct": "112.707257915104139943798872259",
       "label": "\u03c0\u00b2/G \u2248 10.77",
-      "value": 10.775082015995253
+      "value": "10.7750820159952527614560604435"
     },
     {
-      "dev_pct": 246.14182668979194,
+      "dev_pct": "246.141826689791940234273864631",
       "label": "(P_4 \u00b7 5)/h_0 \u2248 ?",
-      "value": 17.53445843036313
+      "value": "17.5344584303631315544678039295"
     }
   ],
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "commitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
   "compute": "higgs_h6_correction_probe",
-  "computedAt": "2026-12-22T16:25:17.308782+00:00",
+  "computedAt": "2026-12-23T03:08:17.199147+00:00",
   "description": "Probes whether residual ~0.5% in Higgs categorical formula (PR #1159) closes via h^6-order correction with structural coefficient. Solves for required C_6 from W and Z anchors; tests substrate-natural candidates.",
   "durationMs": 0,
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "interpretation": "If a clean substrate-natural C_6 matches AND W/Z anchors give consistent C_6, the residual is structurally closed at h^6. If anchors differ significantly, the residual has more complex structure (anchor-dependent corrections, or h^6 isn't the right order).",
   "parameters": {
     "H_0": "0.2090602987956393154308462131296749438597574952630630782552146963416779",
@@ -102,24 +102,24 @@
     "precision": "mpfr"
   },
   "predictions_without_h6": {
-    "dev_W_pct": -0.5678027286899519,
-    "dev_Z_pct": 0.4888372919949118,
-    "from_W_GeV": 124.38967878640887,
-    "from_Z_GeV": 125.71153545228563,
-    "measured_GeV": 125.1
+    "dev_W_pct": "-0.567802728689951894134075186628",
+    "dev_Z_pct": "0.488837291994911803413278904396",
+    "from_W_GeV": "124.389678786408870180438271942",
+    "from_Z_GeV": "125.711535452285634666070011909",
+    "measured_GeV": "125.1"
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "required_C_6": {
-    "anchor_difference": 126.6638829005358,
+    "anchor_difference": "126.663882900535803257010304228",
     "anchors_consistent": false,
-    "average_target": 5.065686108508723,
-    "from_W": 68.39762755877662,
-    "from_Z": -58.26625534175918
+    "average_target": "5.06568610850872354859750352098",
+    "from_W": "68.3976275587766251771026556352",
+    "from_Z": "-58.2662553417591780799076485932"
   },
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
   "scriptFile": "higgs_h6_correction_probe.py",
-  "scriptHash": "1bbc88e25736",
+  "scriptHash": "66ec1919372d",
   "status": "exploratory",
   "tags": [
     "higgs-mass-formula",

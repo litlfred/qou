@@ -29,8 +29,10 @@ counted eigenspace by eigenspace. This file proves the algebra that decides each
 conjugacy, of length one. This matches the genus-2 curve `𝒞₂` of Braden–Disney-Hogg
 (*Bring's curve: old and new*, §4; `library/s40879-023-00706-0`).
 
-§7c: the point computations are over a generic field (with the needed constants
-invertible, and `i`, `ω` given as hypotheses); the genus arithmetic is over `ℕ`.
+§7c: the point computations are over a commutative ring, with `i`, `ω` given as hypotheses.
+The two statements that 3-cycles have no fixed point need the ring to be reduced and `30`
+(or `3`) not to be a zero divisor. Over `ℤ[ε]/(ε²)` the
+point `(ε, ε, ε, 0, −3ε)` satisfies all three equations, so reducedness cannot be dropped; the genus arithmetic is over `ℕ`.
 
 -- Ref: [manuscript] lem:bring-cone-reeb-quaternionic-twist; Braden–Disney-Hogg 2024
    (library s40879-023-00706-0) §4; Farkas–Kra, *Riemann Surfaces*, §I.2 (Riemann–Hurwitz).
@@ -41,40 +43,36 @@ namespace QOU.Brings.DescendingTower
 
 section Points
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **3-cycle, `+1` eigenspace**: the point `(a,a,a,x,y)` lies on Bring's curve only if it is
-zero. Needs `30 ≠ 0` (characteristic not 2, 3, 5). -/
-theorem threeCycle_eigen1_free (a x y : K) (h30 : (30 : K) ≠ 0)
+zero, over any reduced ring in which `30` is not a zero divisor. -/
+theorem threeCycle_eigen1_free [IsReduced K] (a x y : K)
+    (h30 : (30 : K) ∈ nonZeroDivisors K)
     (h1 : 3 * a + x + y = 0) (h2 : 3 * a ^ 2 + x ^ 2 + y ^ 2 = 0)
     (h3 : 3 * a ^ 3 + x ^ 3 + y ^ 3 = 0) : a = 0 ∧ x = 0 ∧ y = 0 := by
   have hy : y = -3 * a - x := by linear_combination h1
   subst hy
-  have h2ne : (2 : K) ≠ 0 := fun h => h30 (by linear_combination 15 * h)
-  have h60 : 2 * (30 * a ^ 3) = 0 := by linear_combination 2 * h3 + 9 * a * h2
-  have h30a : 30 * a ^ 3 = 0 := (mul_eq_zero.1 h60).resolve_left h2ne
-  have ha : a = 0 := by
-    rcases mul_eq_zero.1 h30a with h | h
-    · exact absurd h h30
-    · exact pow_eq_zero_iff (by norm_num) |>.1 h
+  have cancel : ∀ z : K, z * 30 = 0 → z = 0 := fun z => (mem_nonZeroDivisors_iff_right.1 h30) z
+  have h2z : ∀ z : K, 2 * z = 0 → z = 0 := fun z h => cancel z (by linear_combination 15 * h)
+  have h30a : 30 * a ^ 3 = 0 := h2z _ (by linear_combination 2 * h3 + 9 * a * h2)
+  have ha : a = 0 := IsNilpotent.eq_zero ⟨3, cancel _ (by linear_combination h30a)⟩
   subst ha
-  have h2' : 2 * x ^ 2 = 0 := by linear_combination h2
-  have hx : x = 0 := by
-    rcases mul_eq_zero.1 h2' with h | h
-    · exact absurd h h2ne
-    · exact pow_eq_zero_iff (by norm_num) |>.1 h
+  have hx : x = 0 := IsNilpotent.eq_zero ⟨2, h2z (x ^ 2) (by linear_combination h2)⟩
   subst hx
   exact ⟨rfl, rfl, by ring⟩
 
-/-- **3-cycle, `ω`- and `ω²`-eigenspaces**: `s(1, ω, ω²)` has cubic sum `3s³`, nonzero. -/
-theorem threeCycle_eigenω_off_curve (s ω : K) (hω : ω ^ 2 + ω + 1 = 0) (hs : s ≠ 0)
-    (h3 : (3 : K) ≠ 0) : s ^ 3 + (s * ω) ^ 3 + (s * ω ^ 2) ^ 3 ≠ 0 := by
+/-- **3-cycle, `ω`- and `ω²`-eigenspaces**: `s(1, ω, ω²)` has cubic sum `3s³`, nonzero
+over a reduced ring in which `3` is not a zero divisor. -/
+theorem threeCycle_eigenω_off_curve [IsReduced K] (s ω : K) (hω : ω ^ 2 + ω + 1 = 0) (hs : s ≠ 0)
+    (h3 : (3 : K) ∈ nonZeroDivisors K) : s ^ 3 + (s * ω) ^ 3 + (s * ω ^ 2) ^ 3 ≠ 0 := by
   have hω3 : ω ^ 3 = 1 := by linear_combination (ω - 1) * hω
   have : s ^ 3 + (s * ω) ^ 3 + (s * ω ^ 2) ^ 3 = 3 * s ^ 3 := by
     have h6 : ω ^ 6 = 1 := by rw [show ω ^ 6 = (ω ^ 3) ^ 2 by ring, hω3, one_pow]
     linear_combination s ^ 3 * hω3 + s ^ 3 * h6
   rw [this]
-  exact mul_ne_zero h3 (pow_ne_zero 3 hs)
+  exact fun h => hs (IsNilpotent.eq_zero ⟨3,
+    (mem_nonZeroDivisors_iff_right.1 h3) (s ^ 3) (by linear_combination h)⟩)
 
 /-- **Transposition `(45)`**: with `r₁, r₂, r₃` the roots of `t³ + 2t² + 3t + 4`,
 `(r₁, r₂, r₃, 1, 1)` lies on Bring's curve and is fixed by `(45)`. -/

@@ -259,7 +259,7 @@ theorem localSectionOmega2_ne_of_ne {X : Type v} (q₀ : ℝ) {δ : X → ℝ} {
   exact hne h2
 
 /-- **Constructive `SurrealBase` Realization of `LocalInfinitesimalField` (`cj52` Steps 3–4):**
-For any `[SurrealBase K]`, aether parameter `q₀ : ℝ`, and non-constant second-order fluctuation
+For any `[SurrealBase K]`, aether deformation parameter `q₀ : ℝ`, and non-constant second-order fluctuation
 profile `δ : X → ℝ`, `localSectionOmega2 q₀ δ` satisfies all three axioms of `LocalInfinitesimalField`.
 
 ⚠ Parameterized theorem (`0` global instances) per `AGENTS.md` §3b-tax. -/
@@ -473,7 +473,8 @@ theorem exists_birthday_gt_omega0 (K : Type u) [S : SurrealField K] :
       have hy_le : y ≤ (n : K) := (le_abs_self y).trans hn
       have h1 : y < omegaSurreal K := lt_of_le_of_lt hy_le (omegaSurreal_gt_natCast K n)
       have h2 : y < omegaSurreal K + 1 := by linarith
-      exact ⟨fun _ => h2, fun _ => h1⟩)
+      exact ⟨⟨fun _ => h2, fun _ => h1⟩,
+        ⟨fun h => absurd h h1.not_gt, fun h => absurd h h2.not_gt⟩⟩)
     rwa [← heq] at hsimp
 
 /-- **Universal Obstruction to `ω`-Bounded Birthdays (`hypr`):**

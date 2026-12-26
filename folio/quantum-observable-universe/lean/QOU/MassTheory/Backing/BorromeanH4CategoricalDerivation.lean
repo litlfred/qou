@@ -206,7 +206,7 @@ coefficient is `−3`;
 `(h² + 4)·[2]⁻² = 1`, i.e. `(4 + h² − 3h⁴ − h⁶)/(h² + 4)`;
 (4) the `h⁴` coefficient of that closed form is `(−3)·(1/4)`, and `1/4` is
 `[2]⁻²` at `q = 1`. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/borromean-h4-categorical-derivation.md
 theorem borromean_h4_categorical_derivation (q qi u : R) (hq : q * qi = 1)
     (hu : (q + qi) * u = 1) :
     trace ((sig1inv q qi * sig2 q qi) * (sig1inv q qi * sig2 q qi) * (sig1inv q qi * sig2 q qi))

@@ -28,9 +28,8 @@ namespace QOU.BraidKnot
 (`b_at_one = √3/2`, `-2 b³ = -3√3/4`) are in
 `QOU.Transcendental.BraidKnotOctonion.F3_eps6_leading_eq_neg_2b_cubedReal`
 (bean `qou-dk7p`). -/
-theorem F3_eps6_leading_of_sq {K : Type*} [Field K] [CharZero K] {b : K} (hb : b ^ 2 = 3 / 4) :
-    -2 * b ^ 3 = -(3 / 2) * b := by
-  have : b ^ 3 = b ^ 2 * b := by ring
-  rw [this, hb]; ring
+theorem F3_eps6_leading_of_sq {R : Type*} [CommRing R] {b : R} (hb : 4 * b ^ 2 = 3) :
+    4 * (-2 * b ^ 3) = -6 * b := by
+  linear_combination -2 * b * hb
 
 end QOU.BraidKnot

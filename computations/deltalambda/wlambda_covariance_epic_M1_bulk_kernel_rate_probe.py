@@ -25,7 +25,7 @@ measures the target, it does NOT supply the rigorous bound.
 from __future__ import annotations
 import mpmath as mp
 
-mp.mp.dps = 40
+_WORK_DPS = 40
 
 
 def disc_sine(k, a):
@@ -45,6 +45,11 @@ def J_kernel(x, k, theta):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     print(f"# pointwise bulk kernel rate |J(x,x+k;theta) - S(k,a)|; dps={mp.mp.dps}; NO float64")
     # besselj(order, arg) stays tractable while order < arg ~ 2 sqrt(theta); cap accordingly.
     thetas = [mp.mpf(t) for t in (1000, 4000, 16000, 64000, 256000)]

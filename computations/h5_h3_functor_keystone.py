@@ -66,13 +66,12 @@ import sympy as sp
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps, COMPUTE_DPS  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402  (proton-pinned, single source of truth)
 from q_parameter import Q_MP as Q0_MP  # noqa: E402  (high-precision mpf for the z eval)
 
 START = time.monotonic()
 # Shared precision infra: set mpmath working dps to the canonical COMPUTE_DPS
 # (the SAME value the witness records in precisionMetadata.compute_dps, so the
-# two cannot drift). Previously this script hardcoded mp.mp.dps = 60 while the
+# two cannot drift). Previously this script hardcoded 60-digit working precision while the
 # witness recorded 70 -- the mismatch Copilot flagged. set_compute_dps() with no
 # argument pins mp.mp.dps to COMPUTE_DPS.
 ACTUAL_DPS = set_compute_dps()

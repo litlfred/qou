@@ -190,6 +190,22 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "QOU.MassTheory.yekutieli_leading_coefficient_of_stokes (yekutieli_leading_coefficient.lean:311) takes the Stokes expansion as the stated assumption and derives both conclusions from monicity of monicCheb. .ts caveat names the older decl.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "08534a7cc4c6",
+          "ts": "6a8d9d802c16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T13:03:49.000Z",
+        "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
+        "evidence": "Read statement, narrative proof and QOU/MassTheory/yekutieli_leading_coefficient.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. yekutieli_leading_coefficient_of_stokes: any commutative ring; non-vanishing under 1 - q and the weight regular (kappaRaw_ne_zero_of_regular). The Stokes expansion stays an assumption of the statement."
       }
     ],
     "proof-rater-strategy-clarity": [

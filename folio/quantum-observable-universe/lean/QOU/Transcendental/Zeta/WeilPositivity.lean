@@ -14,7 +14,7 @@ where `g^♯(x) = conj(g(1/x))/x` is the adjoint for the multiplicative convolut
 explicit formula the same number is a sum over primes plus an archimedean term, and that is
 where its content lies; this file only uses the zero side.
 
-This file states the criterion concretely and proves its easy half:
+This file states the criterion concretely; the modules under `WeilPositivity/` prove both halves:
 
 * `riemannXi`: Riemann's `ξ(s) = ½ s(s-1) π^{-s/2} Γ(s/2) ζ(s)`, written as
   `½ (s(s-1) Λ₀(s) + 1)` with Mathlib's entire `completedRiemannZeta₀`, so entire;
@@ -28,15 +28,14 @@ This file states the criterion concretely and proves its easy half:
   `Re s = 1/2` (the zeros of `ξ` are exactly the nontrivial zeros of `ζ`);
 * `weilPositivity_of_RH`: **RH ⇒ Weil positivity**, proved. On the line `1 - conj ρ = ρ`, so
   each term is `mult(ρ) |ĝ(ρ)|² ≥ 0`.
-* `WeilCriterion` (cited class, §3b-cond): the converse, **Weil positivity ⇒ RH**. It is a
-  classical theorem (Weil 1952; Bombieri 2000) not yet in Mathlib, not a QOU conjecture.
-  `rh_iff_weilPositivity` gives the equivalence under it. Neither side is claimed: RH is
-  open.
+* `rh_of_weilPositivity`: the converse, **Weil positivity ⇒ RH**, proved. A zero off the line makes
+  the functional negative at some test function (`WeilForm.exists_negative`).
+* `rh_iff_weilPositivity`: the equivalence. Neither side is claimed: RH is open.
 
 The functional is stated as a relation, `HasSum (weilTerm g) W`, not as a `tsum` value, so no
 junk value enters and no limit is assumed to exist. For smooth compactly supported `g`, `ĝ`
-decays faster than any power on vertical lines and the sum converges absolutely (then `W` is
-unique); that is not used.
+decays faster than any power on vertical lines and the sum converges absolutely, so `W` exists and
+is unique (`existsUnique_weilSum`).
 
 This sits beside `QOU.Transcendental.Zeta.MertensForm.LittlewoodMertens`: both are
 equivalences turning RH into a positivity or growth statement (that one is proved). 
@@ -85,16 +84,5 @@ theorem riemannZeta_nat_ne_zero {k : ℕ} (hk : 1 < k) : riemannZeta k ≠ 0 := 
 
 /- `re_half_of_xi_eq_zero` lives in `QOU.Core.RiemannXiAlgebra` (same namespace,
 re-exported via `ZeroMultEqZero` -> `DifferentiableRiemannXi`). -/
-
-/-- **Weil's criterion, converse half (cited, not formalised).** Positivity of Weil's
-functional implies the Riemann hypothesis.
-Refs: A. Weil, *Sur les « formules explicites » de la théorie des nombres premiers*, Comm.
-Sém. Math. Univ. Lund (1952), tome suppl., 252–265; E. Bombieri, *Remarks on Weil's quadratic
-functional in the theory of prime numbers I*, Rend. Mat. Acc. Lincei (9) 11 (2000) 183–233;
-A. Connes, C. Consani, *Weil positivity and trace formula, the archimedean place*, Selecta
-Math. 27 (2021), arXiv:2006.13771. -/
-class WeilCriterion : Prop where
-  /-- Weil positivity implies RH. -/
-  rh_of_positivity : WeilPositivity → RiemannHypothesis
 
 end QOU.Transcendental.Zeta.Weil

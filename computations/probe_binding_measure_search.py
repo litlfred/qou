@@ -138,6 +138,7 @@ def main() -> int:
 
     results = {}
     best = None
+    best_worst = None
     for w in weights:
         num = sum(S[w][k] * AME_B[k] for k in CHI)
         den = sum(S[w][k] ** 2 for k in CHI)
@@ -146,24 +147,25 @@ def main() -> int:
         for k in CHI:
             Bp = scale * S[w][k]
             err = (Bp - AME_B[k]) / AME_B[k]
-            per[k] = {"B_pred": float(Bp), "err": float(err)}
+            per[k] = {"B_pred": mp.nstr(Bp, 30), "err": mp.nstr(err, 30)}
             worst = max(worst, fabs(err))
         diff = scale * (S[w]["T"] - S[w]["3He"])
         diff_err = (diff - (AME_B["T"] - AME_B["3He"])) / (AME_B["T"] - AME_B["3He"])
         # A-correlation sign: does Σ grow with A like binding?
-        a_growth = float(S[w]["4He"] / S[w]["D"]) if S[w]["D"] != 0 else float("nan")
-        results[w] = {"global_scale": float(scale), "worst_err": float(worst),
-                      "t_he3_diff_err": float(diff_err),
-                      "S_4He_over_S_D": a_growth, "per_isotope": per}
-        if best is None or worst < results[best]["worst_err"]:
+        a_growth = S[w]["4He"] / S[w]["D"] if S[w]["D"] != 0 else mp.nan
+        results[w] = {"global_scale": mp.nstr(scale, 30), "worst_err": mp.nstr(worst, 30),
+                      "t_he3_diff_err": mp.nstr(diff_err, 30),
+                      "S_4He_over_S_D": mp.nstr(a_growth, 30), "per_isotope": per}
+        if best is None or worst < best_worst:
             best = w
-        print(f"── {w:<14} worst|err|={float(worst)*100:7.1f}%  "
-              f"T/³He diff={float(diff_err)*100:+7.1f}%  "
-              f"S(⁴He)/S(D)={a_growth:6.2f}  (binding ratio = 12.72)")
+            best_worst = worst
+        print(f"── {w:<14} worst|err|={mp.nstr(worst * 100, 5):>7}%  "
+              f"T/³He diff={mp.nstr(diff_err * 100, 5):>7}%  "
+              f"S(⁴He)/S(D)={mp.nstr(a_growth, 5):>6}  (binding ratio = 12.72)")
 
-    print(f"\nbest weight: {best}  worst|err|={results[best]['worst_err']*100:.1f}%")
+    print(f"\nbest weight: {best}  worst|err|={mp.nstr(best_worst * 100, 5)}%")
     print("target S(⁴He)/S(D) ≈ 12.72 (binding grows ~13× D→⁴He)")
-    closes = results[best]["worst_err"] <= 0.05
+    closes = best_worst <= mpf("0.05")
 
     wb = WitnessBuilder("probe-binding-measure-search", engine="mpmath")
     wb.set_description(
@@ -175,13 +177,13 @@ def main() -> int:
     )
     wb.add_data("weights", results)
     wb.add_data("best_weight", best)
-    wb.add_data("target_A_growth_ratio", _NI.AME_B_RATIO_He4_OVER_H2)
+    wb.add_data("target_A_growth_ratio", str(_NI.AME_B_RATIO_He4_OVER_H2))
     wb.add_assertion(
         name="no_parameter_free_weight_closes_A3plus_absolute",
         computed=str(int(not closes)),
         expected="1",
         tolerance=0,
-        source=(f"best weight {best} worst |err| = {results[best]['worst_err']*100:.1f}% "
+        source=(f"best weight {best} worst |err| = {mp.nstr(best_worst * 100, 4)}% "
                 "(1 global scale); no parameter-free per-block weight closes A≥3 "
                 "absolute binding to 5%. Reports the A-growth ratio per weight to "
                 "guide w_λ^bind structural derivation."),

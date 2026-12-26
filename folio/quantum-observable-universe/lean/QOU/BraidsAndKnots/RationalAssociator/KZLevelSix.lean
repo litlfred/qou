@@ -17,7 +17,8 @@ every `N ≥ 2` there is a `K`-associator modulo `N` for `expHalfTrunc N`, group
   of degree `5` in the `32` words, has rank `31`: its solutions are `x = 0` plus a
   one-dimensional kernel.
 * `GL_six`: `Φ₅` is group-like modulo `FF2 6`.
-* `kzLevel_six`, `kzAssociatorExists_le_six`: the base change to every field `K`, and the
+* `kzLevel_six`, `kzAssociatorExists_le_six`: the base change to every commutative `ℚ`-algebra `K`,
+and the
   levels `2` to `6` packaged. The levels `N ≥ 7` remain the named hypothesis
   `KZAssociatorExists`.
 
@@ -176,16 +177,16 @@ group-like modulo `FF2 6`. -/
 theorem exists_assoc_GL_six : ∃ Φ : F2, AssocU4 6 (expHalfTrunc 6) Φ ∧ GL 6 Φ :=
   ⟨phi5Poly, assocU4_six, GL_six⟩
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
-/-- **The KZ hypothesis at level `6`.** Over every field `K` there is a group-like
+/-- **The KZ hypothesis at level `6`.** Over every commutative `ℚ`-algebra `K` there is a group-like
 `K`-associator modulo `6` for `expHalfTrunc 6`: the base change of `Φ₅`. -/
 theorem kzLevel_six :
     ∃ Ψ : K ⊗[ℚ] F2, AssocK K 6 (expHalfTrunc 6) Ψ ∧ GLK K 6 Ψ :=
   ⟨(1 : K) ⊗ₜ phi5Poly, assocK_of_assocU4 assocU4_six, GLK_of_GL GL_six⟩
 
 variable (K) in
-/-- **The KZ hypothesis at levels `2` to `6`.** For every field `K` with `Algebra ℚ K` and every
+/-- **The KZ hypothesis at levels `2` to `6`.** For every commutative `ℚ`-algebra `K` and every
 `N` with `2 ≤ N ≤ 6` there is a `K`-associator modulo `N` for `expHalfTrunc N`, group-like
 modulo `FF2K K N`. -/
 theorem kzAssociatorExists_le_six : ∀ N : ℕ, 2 ≤ N → N ≤ 6 →

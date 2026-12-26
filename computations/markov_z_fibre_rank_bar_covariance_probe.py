@@ -58,7 +58,11 @@ DPS = 50
 
 
 def main() -> int:
-    mp.mp.dps = DPS
+    with mp.workdps(max(70, DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
 
     wb = WitnessBuilder("markov-z-fibre-rank-bar-covariance", engine="python")
     wb.set_description(

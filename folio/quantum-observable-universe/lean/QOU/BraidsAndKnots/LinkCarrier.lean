@@ -18,7 +18,8 @@ This file adds the general carrier.
 * `AnyBraid = Σ m, Braid m` (the carrier `⊕_n B_n`), the Markov moves `MarkovStep` (conjugation, positive and
   negative stabilisation), `MarkovEquiv` (their equivalence closure) and `BraidClosure` (the quotient).
 * A minimal link type `LinkModel` (a carrier with a closure map, no geometry) and, as `Prop`s with their exact
-  statements — **Lean-pending, not axioms** — `MarkovTheorem` and `AlexanderTheorem`.
+  statements, `MarkovTheorem` and `AlexanderTheorem`. Both are proved for polygonal links in `ℝ³` up to
+  Δ-equivalence in `QOU.BraidsAndKnots.GenBraid.LinkTypes`.
 * Proved, the easy direction: for any Markov trace, the writhe-normalised invariant is constant on Markov
   classes (`MarkovTrace.inv_eq_of_markovEquiv`) and descends to `BraidClosure` (`MarkovTrace.invClosure`).
 * Proved, conditionally: `closureEquiv` — if a link model satisfies Markov's and Alexander's theorems, the
@@ -132,11 +133,12 @@ structure LinkModel where
   carrier : Type
   close : AnyBraid → carrier
 
-/-- **Markov's theorem** (statement; Lean-pending): two braids have isotopic closures iff they are Markov
-equivalent. -/
+/-- **Markov's theorem** (statement for a link model): two braids have isotopic closures iff they are Markov
+equivalent. Proved for link types: `GeomBraid.markovTheorem_linkTypes`. -/
 def MarkovTheorem (M : LinkModel) : Prop := ∀ a b : AnyBraid, M.close a = M.close b ↔ MarkovEquiv a b
 
-/-- **Alexander's theorem** (statement; Lean-pending): every link is the closure of a braid. -/
+/-- **Alexander's theorem** (statement for a link model): every link is the closure of a braid. Proved for
+link types: `GeomBraid.alexanderTheorem_linkTypes`. -/
 def AlexanderTheorem (M : LinkModel) : Prop := Function.Surjective M.close
 
 /-- Given Markov's and Alexander's theorems for a link model, the braid closure IS its carrier. -/

@@ -125,23 +125,27 @@ if str(HERE) not in sys.path:
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.dps = 40
-
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-M_E_MEV = +_CODATA_M_E
-STRANDS_PER_NUCLEON = 3
-B_OVER_A_PLATEAU = mp.mpf("8.5")
-SEMF_A_V = mp.mpf("15.8")
+with mp.workdps(max(40, mp.dps)):
+    M_E_MEV = +_CODATA_M_E
+    STRANDS_PER_NUCLEON = 3
+    B_OVER_A_PLATEAU = mp.mpf("8.5")
+    SEMF_A_V = mp.mpf("15.8")
 
-# Figures quoted from `computations/derivation_chain.py`'s E_0_CONVENTIONS
-# registry, transcribed, not recomputed. They are the INDEPENDENT side of the
-# assertions below.
-REGISTRY_A_QUOTED_MEV = mp.mpf("4.186")     # "m_e / (q_0 (q_0 - 1)) ~ 4.186 MeV"
-REGISTRY_HBARQ_ERROR_FACTOR = mp.mpf("102")  # "would miss the 1/hbar_q^2 factor (~ 102x)"
-REGISTRY_C_APPROX_MEV = mp.mpf("200")        # "~ 200 MeV", flagged discipline violation
+    # Figures quoted from `computations/derivation_chain.py`'s E_0_CONVENTIONS
+    # registry, transcribed, not recomputed. They are the INDEPENDENT side of the
+    # assertions below.
+    REGISTRY_A_QUOTED_MEV = mp.mpf("4.186")     # "m_e / (q_0 (q_0 - 1)) ~ 4.186 MeV"
+    REGISTRY_HBARQ_ERROR_FACTOR = mp.mpf("102")  # "would miss the 1/hbar_q^2 factor (~ 102x)"
+    REGISTRY_C_APPROX_MEV = mp.mpf("200")        # "~ 200 MeV", flagged discipline violation
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = Q_MP
     hbar_q = (q - 1) / q
     import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)

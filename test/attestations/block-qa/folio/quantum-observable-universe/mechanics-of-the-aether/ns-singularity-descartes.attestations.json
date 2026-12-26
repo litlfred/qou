@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/fluid-dynamics/ns-singularity-descartes",
-    "path": "folio/quantum-observable-universe/fluid-dynamics/ns-singularity-descartes"
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-singularity-descartes",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-singularity-descartes"
   },
   "criteria": {
     "milnor-amalgamated-flow": [
@@ -106,6 +106,37 @@
         "reviewed_at": "2026-12-14T21:13:00.529Z",
         "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
         "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:5 'is cited; its Lean statement is pending' became 'is a cited input': the topological half (items 1-3) is still marked as cited, and the theorem is still the divisor arithmetic proved by ns_singularity_descartes.lean:33 descartes_kummer_root_levels. The agreement holds."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23",
+        "reviewed_sha": "e914c61d764ee143ab468c437c0c85825cf2372b",
+        "field_hash": {
+          "md": "5a6228a5f845",
+          "ts": "4533616bf8de",
+          "proof_md": "cbe621379557"
+        },
+        "result": "pass",
+        "evidence": "The theorem is the arithmetic statement of QOU.FluidDynamics.descartes_kummer_root_levels, and the proof establishes it. Only two link texts changed, and both cite the right items (2 and 3) of thm:qu-to-qou. The remark is outside the Lean claim. Lean read, not recompiled here; no Lean file changed."
+      },
+      {
+        "field_hash": {
+          "md": "0a36e2f05748",
+          "ts": "4533616bf8de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T01:53:58.038Z",
+        "reviewed_sha": "dfed577d1c454461fdbb18d4018d66b113922d32",
+        "notes": "RT-3 pass 30 fix (owner card 2026-12-23 01:49Z): wording corrected (basis named, t = 2 quotient, circle-bundle section); the Lean statement is unchanged and matches."
       }
     ],
     "proof-statement-integrity": [

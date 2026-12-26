@@ -24,8 +24,8 @@ def test_proton_mass():
     # noqa: P31 - the framework's PREDICTED proton mass, not a CODATA
     # transcription. It reads as a near-miss precisely because the
     # prediction is good; changing it would falsify the test.
-    assert abs(float(r.value) - 938.2720894273242) < 1e-9  # noqa: P31
-    assert abs(float(r.ppm_vs_codata)) < 1e-5
+    assert abs(Decimal(r.value) - Decimal("938.2720894273242")) < Decimal("1e-9")  # noqa: P31
+    assert abs(Decimal(r.ppm_vs_codata)) < Decimal("1e-5")
 
 
 def test_proton_is_the_nucleon_not_the_hydrogen_atom():
@@ -43,8 +43,8 @@ def test_neutron_mass():
     # noqa: P31 - the framework's PREDICTED neutron mass, not a CODATA
     # transcription. It reads as a near-miss precisely because the
     # prediction is good; changing it would falsify the test.
-    assert abs(float(r.value) - 939.5481788631635) < 1e-9  # noqa: P31
-    assert abs(float(r.ppm_vs_codata)) < 20  # 18.35 ppm low
+    assert abs(Decimal(r.value) - Decimal("939.5481788631635")) < Decimal("1e-9")  # noqa: P31
+    assert abs(Decimal(r.ppm_vs_codata)) < Decimal("20")  # 18.35 ppm low
 
 
 def test_muon_mass():
@@ -52,40 +52,40 @@ def test_muon_mass():
     # noqa: P31 - the framework's PREDICTED muon mass, not a CODATA
     # transcription. It reads as a near-miss precisely because the
     # prediction is good; changing it would falsify the test.
-    assert abs(float(r.value) - 105.65839781134181) < 1e-9  # noqa: P31
-    assert abs(float(r.ppm_vs_codata)) < 0.25  # 0.21 ppm
+    assert abs(Decimal(r.value) - Decimal("105.65839781134181")) < Decimal("1e-9")  # noqa: P31
+    assert abs(Decimal(r.ppm_vs_codata)) < Decimal("0.25")  # 0.21 ppm
 
 
 def test_deuteron_binding():
     r = qm.predict("D")
     assert r.observable == "binding_energy"
-    assert abs(float(r.value) - 2.2602013254547884) < 1e-12
+    assert abs(Decimal(r.value) - Decimal("2.2602013254547884")) < Decimal("1e-12")
     assert r.method == LADDER
 
 
 def test_4he_binding():
     r = qm.predict("4He")
-    assert abs(float(r.value) - 30.054201365744248) < 1e-12
+    assert abs(Decimal(r.value) - Decimal("30.054201365744248")) < Decimal("1e-12")
     assert r.method == LADDER
 
 
 def test_8be_alpha_cluster():
     r = qm.predict("8Be")
     assert r.method == LADDER
-    assert abs(float(r.value) - 59.14122409460904) < 1e-11
+    assert abs(Decimal(r.value) - Decimal("59.14122409460904")) < Decimal("1e-11")
 
 
 def test_40ca_alpha_cluster():
     r = qm.predict("40Ca")
     assert r.method == LADDER
-    assert abs(float(r.value) - 379.0625404171237) < 1e-10
+    assert abs(Decimal(r.value) - Decimal("379.0625404171237")) < Decimal("1e-10")
 
 
 def test_4he_composite_mass():
     r = qm.predict("4He", observable="mass")
     assert r.observable == "mass"
     # M(⁴He) ≈ 3725.7 MeV (composite via N·m_n + Z·m_p − B)
-    assert 3700 < float(r.value) < 3750
+    assert Decimal("3700") < Decimal(r.value) < Decimal("3750")
 
 
 def test_compute_tr_M_4he():
@@ -95,13 +95,13 @@ def test_compute_tr_M_4he():
     # 0.1609... an older convention-D vintage. When this fails, compare the
     # shipped shard with the corpus witness; do not widen the tolerance.
     tr = qm.compute_tr_M(Z=2, N=2)
-    assert abs(float(tr) - 0.01123741765976742) < 1e-15
+    assert abs(Decimal(tr) - Decimal("0.01123741765976742")) < Decimal("1e-15")
 
 
 def test_compute_tr_M_proton():
     # See test_compute_tr_M_4he.
     tr = qm.compute_tr_M(Z=1, N=0)
-    assert abs(float(tr) - 0.6293284022029219) < 1e-13
+    assert abs(Decimal(tr) - Decimal("0.6293284022029219")) < Decimal("1e-13")
 
 
 def test_canonical_braid_4he():

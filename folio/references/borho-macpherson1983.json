@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "borho-macpherson1983",
+  "type": "article-journal",
+  "title": "Partial resolutions of nilpotent varieties",
+  "author": [
+    { "family": "Borho", "given": "Walter" },
+    { "family": "MacPherson", "given": "Robert" }
+  ],
+  "container-title": "Astérisque",
+  "volume": "101-102",
+  "page": "23-74",
+  "issued": { "date-parts": [[1983]] },
+  "URL": "https://www.numdam.org/item/AST_1983__101-102__23_0"
+}

@@ -81,7 +81,7 @@ centralizer kinetic energy to 3D simplicial nuclear cell complexes:
    - Formalizes the open `A`-invariant tetrahedral confinement / surface-capacitor bridge with an
      explicit `ℚ` consistency witness.
 
--- Ref: [woronowicz1987]
+-- Ref: [woronowicz1987-twisted-su2]
 -- Ref: [woronowicz1989]
 -- Ref: [podles1987]
 -- Ref: [madelung1927]
@@ -108,7 +108,7 @@ Models the Podleś equatorial centralizer `A₀ = {a ∈ O_q(SU(2)) : K² ▷ a 
 with `[Ring A₀]`, `[AddCommGroup Ω₁]`, antimultiplicative involution `starA`, cyclic Haar trace `trA`,
 `σq`-twisted differential `dq`, right-`A₀`-invariant weight-balanced inner pairing `innerG`, and
 formal adjoint `dqAdj`.
--- Ref: [podles1987], [woronowicz1987], [woronowicz1989] -/
+-- Ref: [podles1987], [woronowicz1987-twisted-su2], [woronowicz1989] -/
 structure EquatorialPolarCalculus (R A₀ Ω₁ : Type u)
     [CommRing R] [Ring A₀] [AddCommGroup Ω₁] : Type u where
   /-- Antimultiplicative `∗`-involution on `A₀`. -/
@@ -327,7 +327,7 @@ theorem simplicial_hodge2_glued_tetrahedral_trace_nat (N_α F_int : ℕ) (h : F_
 
 /-- **Cleared Simplicial Exterior-Face Fraction & Danielewicz Surface-Capacitor Identity:**
 when `4 N_α = F_ext + 2 F_int` over `[CommRing R]`, the cleared exterior surface fraction
-`4 N_α · φ_surf = F_ext` is equivalent (up to factor `2` in `[IsDomain R] [CharZero R]`) to
+`4 N_α · φ_surf = F_ext` is equivalent (when `2` is not a zero divisor) to
 `2 N_α · (1 - φ_surf) = F_int`, and clears Danielewicz's capacitor relation
 `c₂(K) = c₂^bulk / (1 + κ_SV φ_surf)` to `(4 N_α + κ_SV F_ext) · c₂(K) = 4 N_α · c₂^bulk`.
 -- Ref: [danielewicz-lee2009] -/
@@ -350,17 +350,18 @@ Cube-Ratio Reconciliation (`0` fitted `κ_SV`):**
 * Reconciling with `Level3ATwoRowIsobaricParabola.fccPauliKineticSym_cube_cleared`
   (`384 · (a_fcc · m_p)³ = pi_sq² · m_π⁶` at `Λ_FCC` grid spacing `a_grid = λ̄_π`) proves the
   universal cross-ratio `9 · (a_fcc · m_p)³ · m_π⁶ = 4 · pi_sq · (a_sphere · m_p)³ · m_π⁶`
-  (cancelling `m_p³ m_π⁶ ≠ 0` in any integral domain gives `9 · a_fcc³ = 4 · pi_sq · a_sphere³`,
+  (cancelling `m_p³ m_π⁶` when `2`, `m_p` and `m_π` are not zero divisors gives `9 · a_fcc³ = 4 · pi_sq · a_sphere³`,
   i.e. `(a_fcc / a_sphere)³ = (2π / 3)²`), while rescaling the cubic grid by Corpus-Coulomb
   holonomy `a_grid = q₀² λ̄_π` scales `a_fcc_q0sq · q₀⁴ = a_fcc`. -/
-theorem pionSphere_vs_fccPauli_kinetic_cube_ratio {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
+theorem pionSphere_vs_fccPauli_kinetic_cube_ratio {R : Type*} [CommRing R]
+    (h2 : (2 : R) ∈ nonZeroDivisors R) (h3 : (3 : R) ∈ nonZeroDivisors R)
     {u_s pi_val pi_sq m_p m_pi eps_s a_sphere a_fcc : R}
     (hpi : pi_val ^ 2 = pi_sq)
     (hus : 8 * u_s ^ 3 = 9 * pi_val)
     (heps_s : 2 * m_p * eps_s = (u_s * m_pi) ^ 2)
     (ha_s : 3 * a_sphere = eps_s)
     (hfcc : 384 * (a_fcc * m_p) ^ 3 = pi_sq ^ 2 * m_pi ^ 6)
-    (hmp : m_p ≠ 0) (hmpi : m_pi ≠ 0) :
+    (hmp : m_p ∈ nonZeroDivisors R) (hmpi : m_pi ∈ nonZeroDivisors R) :
     512 * (a_sphere * m_p) ^ 3 = 3 * pi_sq * m_pi ^ 6 ∧
       9 * a_fcc ^ 3 = 4 * pi_sq * a_sphere ^ 3 := by
   have hs1 : 6 * a_sphere * m_p = u_s ^ 2 * m_pi ^ 2 := by
@@ -374,16 +375,15 @@ theorem pionSphere_vs_fccPauli_kinetic_cube_ratio {R : Type*} [CommRing R] [IsDo
       _ = (8 * u_s ^ 3) ^ 2 * m_pi ^ 6 := by ring
       _ = (9 * pi_val) ^ 2 * m_pi ^ 6 := by rw [hus]
   have hs_clr : 512 * (a_sphere * m_p) ^ 3 = 3 * pi_sq * m_pi ^ 6 := by
-    apply mul_left_cancel₀ (by norm_num : (27 : R) ≠ 0)
+    apply (mul_cancel_left_mem_nonZeroDivisors (pow_mem h3 3)).1
     linear_combination hs_raw + 81 * m_pi ^ 6 * hpi
   refine ⟨hs_clr, ?_⟩
   have hcross :
-      (128 * m_p ^ 3 * m_pi ^ 6) * (9 * a_fcc ^ 3) =
-        (128 * m_p ^ 3 * m_pi ^ 6) * (4 * pi_sq * a_sphere ^ 3) := by
+      (2 ^ 7 * m_p ^ 3 * m_pi ^ 6) * (9 * a_fcc ^ 3) =
+        (2 ^ 7 * m_p ^ 3 * m_pi ^ 6) * (4 * pi_sq * a_sphere ^ 3) := by
     linear_combination 3 * m_pi ^ 6 * hfcc - pi_sq * m_pi ^ 6 * hs_clr
-  have hfac_ne : (128 : R) * m_p ^ 3 * m_pi ^ 6 ≠ 0 :=
-    mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 3 hmp)) (pow_ne_zero 6 hmpi)
-  exact mul_left_cancel₀ hfac_ne hcross
+  exact (mul_cancel_left_mem_nonZeroDivisors
+    (mul_mem (mul_mem (pow_mem h2 7) (pow_mem hmp 3)) (pow_mem hmpi 6))).1 hcross
 
 /-- **Exact `OneCellEdgeShareRule` Boundary-vs-Bulk Split & Cleared `q`-Excess (`[CommRing R]`):**
 partitioning a finite 1-skeleton edge set `E = E_le1 ∪ E_ge2` (`Disjoint E_le1 E_ge2`) into

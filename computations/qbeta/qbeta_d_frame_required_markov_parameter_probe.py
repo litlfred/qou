@@ -55,7 +55,6 @@ import _path_bridge  # noqa: F401,E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.dps = 60
 
 # From qbeta-d-frame-admissible-base-correction-search.witness.json (2026-08-29).
 _ADMISSIBLE_BASE_W = json.loads(
@@ -64,11 +63,17 @@ _ADMISSIBLE_BASE_W = json.loads(
         / "qbeta-d-frame-admissible-base-correction-search.witness.json"
     ).read_text(encoding="utf-8")
 )
-F_REQUIRED_TRM = mp.mpf(str(_ADMISSIBLE_BASE_W["data"]["F_required_trM"]))
-F_REQUIRED_AUG = mp.mpf(str(_ADMISSIBLE_BASE_W["data"]["F_required_augmentation"]))
+with mp.workdps(max(60, mp.dps)):
+    F_REQUIRED_TRM = mp.mpf(str(_ADMISSIBLE_BASE_W["data"]["F_required_trM"]))
+    F_REQUIRED_AUG = mp.mpf(str(_ADMISSIBLE_BASE_W["data"]["F_required_augmentation"]))
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ok = True
     checks = []
 

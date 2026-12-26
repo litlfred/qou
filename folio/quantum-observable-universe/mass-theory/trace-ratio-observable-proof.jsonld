@@ -12,7 +12,7 @@
   ],
   "label": "prf:trace-ratio-observable",
   "kind": "proof",
-  "title": "Proof of the physical observable: ratio of Markov-traced generator volumes",
+  "title": "Proof of the cancellation in the ratio of parent and daughter Markov traces",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-trace-ratio-observable",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"

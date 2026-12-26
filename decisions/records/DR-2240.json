@@ -1,0 +1,78 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2240",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Open one pull request with the shorter Lean proofs and the split of the files with admitted debt",
+  "decides": "Open one pull request with the shorter Lean proofs and the split of the files with admitted debt",
+  "statement": "Open one pull request with the shorter Lean proofs and the split of the files with admitted debt. The merge is decided separately.",
+  "topics": [
+    "lean",
+    "strangler"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJxsQ6RA6YJgRUDBHWiBXvr",
+      "quote": "Open with both"
+    },
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1887"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open one pull request with the shorter Lean proofs and the split of the files with admitted debt",
+  "createdAt": "2026-12-23",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1887",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

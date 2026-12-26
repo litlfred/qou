@@ -57,7 +57,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps()
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -161,7 +161,7 @@ def main() -> int:
         # 1 - Z ~ C(n) h^2 (leading) -> sign(1-Z) should match sign(C(n)) for n<=6;
         # at n=7 C(n) flips negative => Z crosses above 1.
         matches = (mp.sign(one_minus_Z) == mp.sign(C_sign)) or (C_sign == 0)
-        zrows[n] = (float(Z), float(one_minus_Z), C_sign)
+        zrows[n] = (Z, one_minus_Z, C_sign)
         flag = "  <-- Z crosses 1" if (n >= 7 and one_minus_Z < 0) else ""
         print(f"    n={n}: Z={mp.nstr(Z,10):<13} 1-Z={mp.nstr(one_minus_Z,10):<14}"
               f" sign(144C)={'+' if C_sign>0 else ('-' if C_sign<0 else '0')}"
@@ -240,12 +240,12 @@ def main() -> int:
         "allPassed": all_ok,
         "result": {
             "q0": mp.nstr(Q0, 20),
-            "Z_by_n": {str(n): zrows[n][0] for n in zrows},
-            "one_minus_Z_by_n": {str(n): zrows[n][1] for n in zrows},
-            "W_21_n3": float(W_21),
-            "deuteron_bracket": [0.395, 0.588, float(W_21)],
-            "disjoint_connected": float(disjoint_conn),
-            "braided_connected": float(braided_conn),
+            "Z_by_n": {str(n): fmt(zrows[n][0]) for n in zrows},
+            "one_minus_Z_by_n": {str(n): fmt(zrows[n][1]) for n in zrows},
+            "W_21_n3": fmt(W_21),
+            "deuteron_bracket": ["0.395", "0.588", fmt(W_21)],
+            "disjoint_connected": fmt(disjoint_conn),
+            "braided_connected": fmt(braided_conn),
             "verdict": verdict,
         },
         "context": {

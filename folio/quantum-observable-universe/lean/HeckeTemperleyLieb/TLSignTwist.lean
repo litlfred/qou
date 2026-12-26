@@ -137,15 +137,15 @@ end Traces
 
 section Even
 
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R : Type*} [CommRing R]
 
 /-- For `ℓ` even and `ζ` a primitive `2ℓ`-th root, `−ζ` is again a primitive `2ℓ`-th root. -/
 theorem neg_isPrimitiveRoot_of_even {ζ : Rˣ} {ℓ : ℕ} (hℓ : 0 < ℓ) (he : Even ℓ)
-    (hζ : IsPrimitiveRoot ζ (2 * ℓ)) : IsPrimitiveRoot (-ζ) (2 * ℓ) := by
+    (hζ : MathlibExt.RegularRoot ζ (2 * ℓ)) : IsPrimitiveRoot (-ζ) (2 * ℓ) := by
   have hm : -ζ = ζ ^ (ℓ + 1) := by
     rw [pow_succ, pow_half_eq_neg_one hℓ hζ, neg_one_mul]
   rw [hm]
-  apply hζ.pow_of_coprime
+  apply hζ.primitive.pow_of_coprime
   rw [Nat.coprime_comm, Nat.Coprime, Nat.gcd_comm]
   obtain ⟨m, rfl⟩ := he
   have h1 : Nat.Coprime (m + m + 1) 2 := by
@@ -158,9 +158,18 @@ theorem neg_isPrimitiveRoot_of_even {ζ : Rˣ} {ℓ : ℕ} (hℓ : 0 < ℓ) (he 
   rw [Nat.Coprime] at this
   simpa [Nat.gcd_comm] using this
 
-theorem sMatrix_neg_det_ne_zero_of_even {ζ : Rˣ} (k : ℕ) (he : Even (k + 2))
-    (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) : (sMatrix (-ζ) k).det ≠ 0 :=
-  sMatrix_det_ne_zero k (neg_isPrimitiveRoot_of_even (by omega) he hζ)
+/-- The same for regular roots. -/
+theorem neg_regularRoot_of_even {ζ : Rˣ} {ℓ : ℕ} (hℓ : 0 < ℓ) (he : Even ℓ)
+    (hζ : MathlibExt.RegularRoot ζ (2 * ℓ)) : MathlibExt.RegularRoot (-ζ) (2 * ℓ) := by
+  have hp := neg_isPrimitiveRoot_of_even hℓ he hζ
+  have hm : -ζ = ζ ^ ((ℓ + 1 : ℕ) : ℤ) := by
+    rw [zpow_natCast, pow_succ, pow_half_eq_neg_one hℓ hζ, neg_one_mul]
+  rw [hm] at hp ⊢
+  exact hζ.zpow_of_primitive hp
+
+theorem sMatrix_neg_det_regular_of_even {ζ : Rˣ} (k : ℕ) (he : Even (k + 2))
+    (hζ : MathlibExt.RegularRoot ζ (2 * (k + 2))) : (sMatrix (-ζ) k).det ∈ nonZeroDivisors R :=
+  sMatrix_det_regular k (neg_regularRoot_of_even (by omega) he hζ)
 
 end Even
 
@@ -168,11 +177,11 @@ end Even
 
 section Odd
 
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R : Type*} [CommRing R]
 
 /-- `[(i+1)(ℓ−1)]_ζ = (−1)^i·[i+1]_ζ` at a primitive `2ℓ`-th root (the invertible simple `f_k`,
 `k = ℓ − 2`, acts on `f_i` by the sign `(−1)^i`). Stated after multiplying by `ζ − ζ⁻¹`. -/
-theorem qDelta_mul_last {ζ : Rˣ} {ℓ : ℕ} (hℓ : 0 < ℓ) (hζ : IsPrimitiveRoot ζ (2 * ℓ)) (a : ℕ) :
+theorem qDelta_mul_last {ζ : Rˣ} {ℓ : ℕ} (hℓ : 0 < ℓ) (hζ : MathlibExt.RegularRoot ζ (2 * ℓ)) (a : ℕ) :
     qDelta ζ * qIntBal ζ (a * (ℓ - 1)) = (-1) ^ (a + 1) * (qDelta ζ * qIntBal ζ a) := by
   rw [qDelta_mul_qInt, qDelta_mul_qInt]
   have hm : ζ ^ (ℓ : ℤ) = -1 := by rw [zpow_natCast]; exact pow_half_eq_neg_one hℓ hζ
@@ -192,14 +201,14 @@ theorem qDelta_mul_last {ζ : Rˣ} {ℓ : ℕ} (hℓ : 0 < ℓ) (hζ : IsPrimiti
 
 /-- With `ℓ` odd, the twisted quantum dimension of `f_k` is `−1`. -/
 theorem twisted_qdim_last_of_odd {ζ : Rˣ} (k : ℕ) (ho : Odd (k + 2))
-    (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) : qIntBal (-ζ) (k + 1) = -1 := by
-  have hd := qDelta_ne_zero k hζ
+    (hζ : MathlibExt.RegularRoot ζ (2 * (k + 2))) : qIntBal (-ζ) (k + 1) = -1 := by
+  have hd := qDelta_regular k hζ
   have h := qDelta_mul_last (by omega) hζ 1
   rw [one_mul, show k + 2 - 1 = k + 1 by omega] at h
   have h1 : qIntBal ζ (k + 1) = 1 := by
     have : qIntBal ζ 1 = 1 := by simp [qIntBal]
     rw [this] at h
-    exact mul_left_cancel₀ hd (by rw [h]; ring)
+    exact cancel_regular hd (by rw [h]; ring)
   rw [qdim_neg, h1, mul_one]
   obtain ⟨m, hm⟩ := ho
   rw [show k = 2 * m - 1 by omega]
@@ -210,15 +219,15 @@ theorem twisted_qdim_last_of_odd {ζ : Rˣ} (k : ℕ) (ho : Odd (k + 2))
 /-- **Transparency.** With `ℓ` odd, for every `i`, `S_{ik}(−ζ) = d_i(−ζ)·d_k(−ζ)`: the invertible
 simple `f_k` braids trivially with everything in the twisted data (Müger centre). -/
 theorem twisted_last_transparent_of_odd {ζ : Rˣ} (k : ℕ) (ho : Odd (k + 2))
-    (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) (i : Fin (k + 1)) :
+    (hζ : MathlibExt.RegularRoot ζ (2 * (k + 2))) (i : Fin (k + 1)) :
     sMatrix (-ζ) k i (Fin.last k) = sMatrix (-ζ) k i 0 * sMatrix (-ζ) k 0 (Fin.last k) := by
-  have hd := qDelta_ne_zero k hζ
+  have hd := qDelta_regular k hζ
   simp only [sMatrix, Fin.val_last, Fin.val_zero, zero_add, mul_one, one_mul]
   rw [twisted_qdim_last_of_odd k ho hζ, qIntBal_neg, qIntBal_neg]
   have h := qDelta_mul_last (by omega) hζ (i.val + 1)
   rw [show k + 2 - 1 = k + 1 by omega] at h
   have h' : qIntBal ζ ((i.val + 1) * (k + 1)) = (-1) ^ (i.val + 1 + 1) * qIntBal ζ (i.val + 1) :=
-    mul_left_cancel₀ hd (by rw [h]; ring)
+    cancel_regular hd (by rw [h]; ring)
   rw [h']
   obtain ⟨m, hm⟩ := ho
   have hk : k + 1 = 2 * m := by omega
@@ -230,7 +239,7 @@ theorem twisted_last_transparent_of_odd {ζ : Rˣ} (k : ℕ) (ho : Odd (k + 2))
 /-- **Degeneracy.** With `ℓ` odd (so `k ≥ 1`), the twisted `S`-matrix has column `k` equal to
 `d_k` times column `0`, so its determinant vanishes: the twisted braiding is not modular. -/
 theorem sMatrix_neg_det_eq_zero_of_odd {ζ : Rˣ} (k : ℕ) (ho : Odd (k + 2))
-    (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) : (sMatrix (-ζ) k).det = 0 := by
+    (hζ : MathlibExt.RegularRoot ζ (2 * (k + 2))) : (sMatrix (-ζ) k).det = 0 := by
   have hk : (0 : Fin (k + 1)) ≠ Fin.last k := by
     intro h
     have := congrArg Fin.val h

@@ -16,10 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-assembly-projector-exists",
     "papers/quantum-observable-universe/blocks/def-molecular-assembly-projector",
-    "papers/quantum-observable-universe/blocks/def-parabolic-hecke-subalgebra"
-  ],
-  "cites": [
-    "references/wenzl1988"
+    "papers/quantum-observable-universe/blocks/def-parabolic-hecke-subalgebra",
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
   ],
   "text": "assembly-projector-exists-proof.md",
   "provenance": "authored"

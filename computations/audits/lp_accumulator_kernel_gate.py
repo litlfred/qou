@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "substrate"))
 
 from mpmath import mp  # noqa: E402
 
-mp.dps = 60
+_WORK_DPS = 60
 
 import hecke_core_legacy as H  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
@@ -42,8 +42,9 @@ try:
 except ImportError:  # pragma: no cover
     P = None
 
-ZERO = mp.mpf("1e-40")      # below this, a trace has cancelled: compare absolutely
-TOL = mp.mpf("1e-40")       # 50-dps agreement, with room for the last digits
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    ZERO = mp.mpf("1e-40")      # below this, a trace has cancelled: compare absolutely
+    TOL = mp.mpf("1e-40")       # 50-dps agreement, with room for the last digits
 K_MAX = 7                   # keeps the pure-mpmath reference tractable
 
 
@@ -91,6 +92,11 @@ def _reference(lam, steps):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main():
     print("=" * 74)
     print("LP-ACCUMULATOR KERNEL GATE — Rust vs pure mpmath, same corrected matrices")
     print("=" * 74)

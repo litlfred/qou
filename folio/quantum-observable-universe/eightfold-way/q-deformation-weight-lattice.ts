@@ -10,9 +10,8 @@ import { remark } from "../../schema/builders";
  *
  * ANTI-FITTING: This block corrects a specific error (the "two 2s"
  * conflation) and prevents future occurrences. The q-independence of the
- * root datum under Drinfeld–Jimbo is STANDARD (Lusztig/Kashiwara), cited
- * and not formalised here; WeylInvarianceQDeformation.lean machine-checks
- * only the arithmetic of the separation.
+ * weight multiplicities is prop:quantum-weight-multiplicities (Lean);
+ * WeylInvarianceQDeformation.lean proves the arithmetic of the separation.
  */
 export default remark({
   label: "rem:q-deformation-weight-lattice",
@@ -22,14 +21,15 @@ export default remark({
     "prop:a2-from-three-strands",
     "rem:hecke-algebra-from-braiding",
     "prop:quantum-weight-multiplicities",
+    "prop:quantum-modules-no-symmetry",
   ],
   // The ref now names a DECLARATION, not the module.
   // `cartan_fixed_while_qSerre_moves` is the conjunction the file's own
   // docstring calls "the file's actual claim" — the Cartan datum constant in
   // q, the Serre coefficient demonstrably not (witnessed at q = 2) — which is
-  // exactly this block's "two 2s" separation. It does NOT formalise
-  // q-independence of the root datum under Drinfeld–Jimbo; that is standard
-  // (Lusztig/Kashiwara) and cited, per the refined-framing note below.
+  // exactly this block's "two 2s" separation. The
+  // q-independence of the weight multiplicities is a separate theorem,
+  // prop:quantum-weight-multiplicities.
   lean: {
     ref: "qou:QOU.Eightfold.WeylInvarianceQDeformation.cartan_fixed_while_qSerre_moves",
   },
@@ -43,6 +43,7 @@ export default remark({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Correction. The bullet on weight multiplicities said that for generic $q$ the category $\\mathrm{Rep}\\,\\mathcal{U}_q(\\mathfrak{g})$ is tensor-equivalent to $\\mathrm{Rep}\\,\\mathfrak{g}$. This is false: `QuantumWeight.not_tensor_equivalent` (`MathlibExt/QuantumCasimir/NotSymmetric.lean`) shows that the modules of the quantum group have no symmetry, for every type and over every nontrivial commutative ring in which the $q_i - q_i^{-1}$ and the $q$-integers are units. What does hold is the equality of weight and tensor product multiplicities, proved in Lean for `prop:quantum-weight-multiplicities`; the paragraphs headed Pending and standard are replaced accordingly. The notes of 2026-11-20 and 2026-08-08 below, which call the $q$-independence of the weights cited, are superseded." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): **What is $q$-independent — machine-checked.**\nThe following are proved in\n`QOU/EightfoldWay/WeylInvarianceQDeformation.lean`:\n\n**What the Lean does not establish.**\nThat Drinfeld--Jimbo quantisation leaves the root datum invariant is a\ntheorem of Lusztig/Kashiwara, cited here and *not* formalised in this\ncorpus; it belongs to the \"standard, but not formalised\" list below, not\nto the machine-checked list above.  What is machine-checked is the\n\n**What is $q$-independent — standard, but not formalised here.**\nThese follow from the Drinfeld--Jimbo construction and are cited here, not\nmachine-checked:" },
     {
       kind: "refined-framing",

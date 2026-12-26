@@ -204,7 +204,7 @@ def main() -> int:
     wb.add_assertion(
         "codata_residual_reproduces_minus_2p30_MeV",
         computed=rep_codata["residual_MeV"],
-        expected=-2.2986427, tolerance=1e-4)
+        expected="-2.2986427", tolerance=1e-4)
     wb.save()
     print("\n✓ Witness: rho-k-h3a-co-casimir-perknot-rerun.witness.json")
     return 0

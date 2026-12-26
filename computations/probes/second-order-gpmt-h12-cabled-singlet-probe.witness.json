@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T22:07:08.754722+00:00",
-  "commitSha": "029f31e8baa44fa32041faae408c62c604833228",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T05:49:51.783646+00:00",
+  "commitSha": "4b8e9da0cb19fd168ef78cf021eea2eb0232f658",
   "assertions": [
     {
       "name": "qou_ozdk_h12_77_partition_census_and_exact_zD_pow_divisibility",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20946,
+  "durationMs": 34015,
   "computation": "second-order-gpmt-h12-cabled-singlet-probe",
   "scriptFile": "second_order_gpmt_h12_cabled_singlet_probe.py",
-  "scriptHash": "3079e1bb3034",
-  "scriptCommitSha": "029f31e8baa44fa32041faae408c62c604833228",
+  "scriptHash": "c183a2badf95",
+  "scriptCommitSha": "4b8e9da0cb19fd168ef78cf021eea2eb0232f658",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -42,15 +42,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -290,6 +287,6 @@
     }
   },
   "q0Anchor": "proton",
-  "q0AnchorReason": "Owner ruling 2026-11-28: strictly proton-pinned q0 (q_at(95)); muon pin on hold until rederivation.",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "Owner ruling 2026-11-28: strictly proton-pinned q0 (q_at(95)); muon pin on hold until rederivation."
 }

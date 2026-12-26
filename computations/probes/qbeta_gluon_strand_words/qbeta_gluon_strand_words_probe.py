@@ -36,17 +36,17 @@ _spec = importlib.util.spec_from_file_location(
 gg = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gg)
 
-mp.mp.dps = 60
-Q0 = mp.mpf(Q_50_DIGIT_STR)
-D2 = Q0 + 1 / Q0
-F_REQ = mp.mpf("2.40397")
-TOL = mp.mpf("1e-40")
-# The ruled D1 cell (eps_p, eps_n at q0), READ from the energy-map witness that
-# computes it, rather than typed here.
-_EMAP = json.loads((_ROOT / "computations/probes/qbeta_energy_map/"
-                    "qbeta-energy-map.witness.json").read_text(encoding="utf-8"))["numbers"]
-RULED_EPS_P = mp.mpf(_EMAP["eps_p"])
-RULED_EPS_N = mp.mpf(_EMAP["eps_n"])
+with mp.workdps(max(60, mp.mp.dps)):
+    Q0 = mp.mpf(Q_50_DIGIT_STR)
+    D2 = Q0 + 1 / Q0
+    F_REQ = mp.mpf("2.40397")
+    TOL = mp.mpf("1e-40")
+    # The ruled D1 cell (eps_p, eps_n at q0), READ from the energy-map witness that
+    # computes it, rather than typed here.
+    _EMAP = json.loads((_ROOT / "computations/probes/qbeta_energy_map/"
+                        "qbeta-energy-map.witness.json").read_text(encoding="utf-8"))["numbers"]
+    RULED_EPS_P = mp.mpf(_EMAP["eps_p"])
+    RULED_EPS_N = mp.mpf(_EMAP["eps_n"])
 RESULTS: list[tuple[str, bool, str]] = []
 
 
@@ -96,6 +96,11 @@ def perm_quarks_closed(word, n):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     core = gg.gg_word((0, 0, 0))
     d3 = diag_all(core, 3, Q0)
     e3 = eps_pair(d3, 3, 3, Q0)

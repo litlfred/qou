@@ -112,72 +112,67 @@ def unitOfQuadratic {K A : Type*} [CommRing K] [Ring A] [Algebra K A] (h : K) (y
 
 section Rescaled
 
-variable {K : Type*} [Field K] (t : K)
+variable {K : Type*} [CommRing K] (t : Kˣ)
 
 /-- The corpus generator `σ_i = t⁻¹ T_i ∈ H₃(t²)`, satisfying
-    `σ_i² = (t − t⁻¹) σ_i + 1`. -/
-noncomputable def sg (i : Fin 2) : IwahoriHecke K (t ^ 2) 2 := t⁻¹ • σ K (t ^ 2) 2 i
+    `σ_i² = (t − (↑t⁻¹ : K)) σ_i + 1`. -/
+noncomputable def sg (i : Fin 2) : IwahoriHecke K ((t : K) ^ 2) 2 := (↑t⁻¹ : K) • σ K ((t : K) ^ 2) 2 i
 
-theorem sg_quadratic (ht : t ≠ 0) (i : Fin 2) :
-    sg t i * sg t i = (t - t⁻¹) • sg t i + 1 := by
-  have e := mul_inv_cancel₀ ht
-  have h1 : t⁻¹ * t⁻¹ * (t ^ 2 - 1) = (t - t⁻¹) * t⁻¹ := by linear_combination (t * t⁻¹) * e
-  have h2 : t⁻¹ * t⁻¹ * t ^ 2 = 1 := by linear_combination (t * t⁻¹ + 1) * e
+theorem sg_quadratic (i : Fin 2) :
+    sg t i * sg t i = (t - (↑t⁻¹ : K)) • sg t i + 1 := by
+  have e := t.mul_inv
+  have h1 : (↑t⁻¹ : K) * (↑t⁻¹ : K) * (t ^ 2 - 1) = (t - (↑t⁻¹ : K)) * (↑t⁻¹ : K) := by linear_combination (t * (↑t⁻¹ : K)) * e
+  have h2 : (↑t⁻¹ : K) * (↑t⁻¹ : K) * t ^ 2 = 1 := by linear_combination (t * (↑t⁻¹ : K) + 1) * e
   rw [sg, smul_mul_smul_comm, σ_quadratic, smul_add, smul_smul, smul_smul, smul_smul, h1, h2,
     one_smul]
 
 theorem sg_braid :
     sg t 0 * sg t 1 * sg t 0 = sg t 1 * sg t 0 * sg t 1 := by
-  have hb := σ_braid K (t ^ 2) 2 0 (by decide)
+  have hb := σ_braid K ((t : K) ^ 2) 2 0 (by decide)
   simp only [sg, smul_mul_smul_comm]
   exact congrArg _ hb
 
 /-- The second generator as a unit of `H₃(t²)`. -/
-noncomputable def sgUnit (ht : t ≠ 0) : (IwahoriHecke K (t ^ 2) 2)ˣ :=
-  unitOfQuadratic (t - t⁻¹) (sg t 1) (sg_quadratic t ht 1)
+noncomputable def sgUnit : (IwahoriHecke K ((t : K) ^ 2) 2)ˣ :=
+  unitOfQuadratic (t - (↑t⁻¹ : K)) (sg t 1) (sg_quadratic t 1)
 
-theorem linearIndependent_sg (ht : t ≠ 0) :
+theorem linearIndependent_sg :
     LinearIndependent K
-      ![(1 : IwahoriHecke K (t ^ 2) 2), sg t 0, sg t 1, sg t 0 * sg t 1, sg t 1 * sg t 0,
+      ![(1 : IwahoriHecke K ((t : K) ^ 2) 2), sg t 0, sg t 1, sg t 0 * sg t 1, sg t 1 * sg t 0,
         sg t 0 * sg t 1 * sg t 0] := by
-  have hti : t⁻¹ ≠ 0 := inv_ne_zero ht
-  let c : Fin 6 → Kˣ := ![1, Units.mk0 t⁻¹ hti, Units.mk0 t⁻¹ hti,
-    Units.mk0 (t⁻¹ * t⁻¹) (mul_ne_zero hti hti), Units.mk0 (t⁻¹ * t⁻¹) (mul_ne_zero hti hti),
-    Units.mk0 (t⁻¹ * t⁻¹ * t⁻¹) (mul_ne_zero (mul_ne_zero hti hti) hti)]
-  have h := (linearIndependent_six K (t ^ 2)).units_smul c
+  let c : Fin 6 → Kˣ := ![1, t⁻¹, t⁻¹, t⁻¹ * t⁻¹, t⁻¹ * t⁻¹, t⁻¹ * t⁻¹ * t⁻¹]
+  have h := (linearIndependent_six K ((t : K) ^ 2)).units_smul c
   convert h using 1
   funext k
   fin_cases k <;> simp [c, sg, Units.smul_def, smul_smul, mul_assoc]
 
 /-- **In the corpus's `H₃(t²)`, no product of two photons is a nonzero multiple of
     `σ₀σ₁σ₀`.** Here `σ_i = t⁻¹ T_i` are the corpus-normalised generators
-    (`σ_i² = (t − t⁻¹)σ_i + 1`) and `γ` is `QOU.Photon.photon`, the photon
-    `1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹`. Holds for every nonzero `t` in every field. -/
-theorem photon_mul_photon_ne_smul_longest_H3 (ht : t ≠ 0) (φ ψ : Colour K) (c : K)
-    (hprod : photon (sg t 0) (sgUnit t ht) φ * photon (sg t 0) (sgUnit t ht) ψ
+    (`σ_i² = (t − (↑t⁻¹ : K))σ_i + 1`) and `γ` is `QOU.Photon.photon`, the photon
+    `1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹`. Holds for every unit `t` of every commutative ring without nilpotents. -/
+theorem photon_mul_photon_ne_smul_longest_H3 [IsReduced K] (φ ψ : Colour K) (c : K)
+    (hprod : photon (sg t 0) (sgUnit t) φ * photon (sg t 0) (sgUnit t) ψ
       = c • (sg t 0 * sg t 1 * sg t 0)) :
     c = 0 :=
-  LongestWordNotTwoPhoton.photon_mul_photon_ne_smul_longest (t - t⁻¹) (sg t 0)
-    (sgUnit t ht) (sg_quadratic t ht 0) (sg_quadratic t ht 1) (sg_braid t)
-    (linearIndependent_sg t ht) φ ψ c hprod
+  LongestWordNotTwoPhoton.photon_mul_photon_ne_smul_longest (t - (↑t⁻¹ : K)) (sg t 0)
+    (sgUnit t) (sg_quadratic t 0) (sg_quadratic t 1) (sg_braid t)
+    (linearIndependent_sg t) φ ψ c hprod
 
 /-- The same, against the unnormalised longest word `T₀T₁T₀` of the presentation:
     `σ₀σ₁σ₀ = t⁻³ T₀T₁T₀`, so the two statements are equivalent. -/
-theorem photon_mul_photon_ne_smul_T_longest (ht : t ≠ 0) (φ ψ : Colour K) (c : K)
-    (hprod : photon (sg t 0) (sgUnit t ht) φ * photon (sg t 0) (sgUnit t ht) ψ
-      = c • (σ K (t ^ 2) 2 0 * σ K (t ^ 2) 2 1 * σ K (t ^ 2) 2 0)) :
+theorem photon_mul_photon_ne_smul_T_longest [IsReduced K] (φ ψ : Colour K) (c : K)
+    (hprod : photon (sg t 0) (sgUnit t) φ * photon (sg t 0) (sgUnit t) ψ
+      = c • (σ K ((t : K) ^ 2) 2 0 * σ K ((t : K) ^ 2) 2 1 * σ K ((t : K) ^ 2) 2 0)) :
     c = 0 := by
-  have hlong : σ K (t ^ 2) 2 0 * σ K (t ^ 2) 2 1 * σ K (t ^ 2) 2 0
-      = (t * t * t) • (sg t 0 * sg t 1 * sg t 0) := by
+  have hlong : σ K ((t : K) ^ 2) 2 0 * σ K ((t : K) ^ 2) 2 1 * σ K ((t : K) ^ 2) 2 0
+      = ((t : K) * t * t) • (sg t 0 * sg t 1 * sg t 0) := by
     simp only [sg, smul_mul_smul_comm, smul_smul]
-    have e := mul_inv_cancel₀ ht
-    rw [show t * t * t * (t⁻¹ * t⁻¹ * t⁻¹) = 1 by
-      linear_combination ((t * t⁻¹) ^ 2 + t * t⁻¹ + 1) * e, one_smul]
+    have e := t.mul_inv
+    rw [show t * t * t * ((↑t⁻¹ : K) * (↑t⁻¹ : K) * (↑t⁻¹ : K)) = 1 by
+      linear_combination ((t * (↑t⁻¹ : K)) ^ 2 + t * (↑t⁻¹ : K) + 1) * e, one_smul]
   rw [hlong, smul_smul] at hprod
-  have := photon_mul_photon_ne_smul_longest_H3 t ht φ ψ _ hprod
-  rcases mul_eq_zero.mp this with h | h
-  · exact h
-  · exact absurd h (by simp [ht])
+  have := photon_mul_photon_ne_smul_longest_H3 t φ ψ _ hprod
+  exact (t * t * t).isUnit.mul_left_eq_zero.mp (by simpa using this)
 
 end Rescaled
 

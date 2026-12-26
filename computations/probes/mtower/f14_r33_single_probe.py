@@ -101,7 +101,24 @@ def main():
             tot += mp.log(1 + x * qq ** (-(2 * m + 1)))
             m += 1
         y = x * qq ** (-(2 * m + 1))
-        tot += mp.nsum(lambda j: (-1) ** (j + 1) * y ** j / (j * (1 - qq ** (-2 * j))), [1, mp.inf])
+        # Exact alternating Leibniz series sum_{j>=1} (-1)^{j+1} y^j / (j (1 - qq^{-2j}))
+        # for 0 <= y <= 1/2: terms strictly decrease in magnitude, so remainder <= next term.
+        if y > 0:
+            p_qq = qq ** (-2)
+            tol_fq = mp.mpf(10) ** (-(mp.mp.dps + 5))
+            yj = y
+            pj = p_qq
+            j_idx = 1
+            sgn = 1
+            while True:
+                term_j = yj / (j_idx * (1 - pj))
+                tot += sgn * term_j
+                j_idx += 1
+                yj *= y
+                pj *= p_qq
+                sgn = -sgn
+                if yj / (j_idx * (1 - pj)) < tol_fq:
+                    break
         return hq * tot
 
     print("  f_q check at q0 (production f vs the split series): "

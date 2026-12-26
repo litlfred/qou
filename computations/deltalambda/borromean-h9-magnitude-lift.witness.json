@@ -2,8 +2,8 @@
   "schema": "witness/v1",
   "scriptFile": "computations/deltalambda/borromean_h9_magnitude_lift_probe.py",
   "computation": "borromean-h9-magnitude-lift",
-  "description": "DERIVE-OR-WALL for the A=3 Borromean 3-body MAGNITUDE. #4360 proved the Borromean cluster c\u2083=E\u2080\u00b7(1\u2212\u03c4_Borr)>0 supplies the \u03bc\u2083=+0.4708>0 SIGN but at bare H\u2083 its magnitude \u2248+0.006 MeV (~78\u00d7 short). This probe LIFTS the Borromean cluster to the SAME H\u2089 joint-trace level \u03c1_F used (three_body_joint_trace_a3): the perblock trace g=\u03a3_{\u03bb\u22a29} y_\u03bb|\u03c7_\u03bb(word)| scaled by the SAME E\u2080, with the faithful cabled Borromean inter-block linking (\u0394_A\u00b7\u0394_B\u207b\u00b9)\u00b3 (each nucleon a width-3 cable). Level FIXED (H\u2089, 3 cables), 0 free params \u2014 no \u03bc\u2083 inversion, no tuned enhancement. Result: the DERIVED, 0-fit H\u2089 cabled-Borromean \u27e8T,\u00b3He\u27e9 cluster = +0.297 MeV, keeping the + sign (#4360) and lifting the magnitude ~49\u00d7 above bare-H\u2083's +0.006 MeV to 0.63\u00d7 of \u03bc\u2083 (~1.6\u00d7 short) \u2014 RIGHT ORDER OF MAGNITUDE, 0 fit, SAME E\u2080 + y_\u03bb normalization as \u03c1_F. NOT a closure: it does not land +0.4708 exactly, but the MEASURED h-order of the cabled trace is 4.098 \u21d2 O(h\u2074) CONFIRMED (cabling PRESERVES the Brunnian order-suppression), so the ~49\u00d7 lift is a DERIVED COEFFICIENT enhancement (3 width-3 cables \u21d2 ~49\u00d7 more h\u2074 strand-pairs), not an order change or fit; the residual 1.6\u00d7 is a coefficient (cable width / tower height) question. Closing it by a tuned cabling/multiplicity would be a FIT and is declined. VERDICT: scope-(a) NEAR-MISS LEAD \u2014 sign derived (#4360), magnitude order recovered 0-fit (O(h\u2074), 0.63\u00d7 \u03bc\u2083), exact closure still open. Nothing wired.",
-  "timestamp": "2026-12-19T10:45:16.833970+00:00",
+  "description": "DERIVE-OR-WALL for the A=3 Borromean 3-body MAGNITUDE. #4360 proved the Borromean cluster c3=E0*(1-tau_Borr)>0 supplies the mu3=+0.4708>0 SIGN but at bare H3 its magnitude is about +0.006 MeV. This probe LIFTS the Borromean cluster to the SAME H9 joint-trace level rho_F used (three_body_joint_trace_a3): the perblock trace g=sum_{lambda|-9} y_lambda|chi_lambda(word)| scaled by the SAME E0, with the cabled Borromean inter-block linking (Delta_A*Delta_B^-1)^3 (each nucleon a width-3 cable). Level FIXED (H9, 3 cables), 0 free params; no mu3 inversion, no tuned enhancement. Result: the derived <T,3He> cluster mean is c3 = +0.1915 MeV, 0.407 of mu3 (about 2.46x short), a 31.9x lift over bare H3; the MEASURED h-order of the cabled trace is 4.046 => O(h^4) (cabling preserves the Brunnian order-suppression), so the lift is a derived coefficient enhancement, not an order change or fit. VERDICT: scope-(a) WALL under the preregistered window 0.20 < c3 < 0.80 MeV: the derived magnitude falls below it; the magnitude source stays open. Nothing wired.",
+  "timestamp": "2026-12-19T11:33:22.983373+00:00",
   "parameters": {
     "free_parameters": 0,
     "q0": "1.10997858275138080759166909561",
@@ -68,7 +68,7 @@
       "channel_deficit_A3": "-1.11818812311103452478444950174",
       "channel_deficit_B3": "0.972426587116661489473119088477",
       "measured_order_is_h4": true,
-      "note": "bare-H\u2083 (\u03c3\u2081\u03c3\u2082\u207b\u00b9)\u00b3 is O(h\u2074); the cabled 54-crossing word's MEASURED leading exponent is 4.098 \u21d2 O(h\u2074) CONFIRMED \u2014 cabling PRESERVES the Brunnian order-suppression (2-sub-links trivial kill O(h),O(h\u00b2),O(h\u00b3)). The ~49\u00d7 H\u2089 lift is therefore a DERIVED COEFFICIENT enhancement (3 width-3 cables \u21d2 ~49\u00d7 more h\u2074 strand-pairs), not an order change and not a fit. The residual 1.6\u00d7 to \u03bc\u2083 is a coefficient (cable width / tower height) question. Channels: (\u0394_A)\u00b3=\u22120.125, (\u0394_B\u207b\u00b9)\u00b3=+0.973 are large/non-Brunnian; the Borromean combination (\u0394_A\u00b7\u0394_B\u207b\u00b9)\u00b3=+0.049 is the small O(h\u2074) value, confirming pairwise cancellation."
+      "note": "bare-H3 (s1 s2^-1)^3 is O(h^4); the MEASURED h-order of the cabled trace is 4.046 => O(h^4) (cabling preserves the Brunnian order-suppression), so the lift is a derived coefficient enhancement, not an order change or fit. Channels: (Delta_A)^3=-1.118, (Delta_B^-1)^3=0.9724, Borromean combination=0.04328."
     },
     "verdict": {
       "classification": "WALL (derived H\u2089 magnitude \u2260 target; magnitude source still open)",
@@ -78,16 +78,16 @@
       "is_fit": false,
       "wired": false,
       "free_param_count": 0,
-      "scope": "scope-(a) sign-derived (#4360) + scope-(a) magnitude NEAR-MISS: the 0-fit, level-fixed H\u2089 cabled-Borromean cluster is 0.297 MeV = 0.63\u00d7 \u03bc\u2083 (~1.6\u00d7 short), a ~49\u00d7 lift over bare-H\u2083 that RECOVERS THE ORDER OF MAGNITUDE with the SAME E\u2080 + y_\u03bb normalization as \u03c1_F, but does NOT land +0.4708 exactly. Not a clean derivation (cabling-convention ambiguity in the residual factor), not a fit (nothing tuned to \u03bc\u2083), not a hard wall (right order, right sign). A LEAD.",
+      "scope": "scope-(a) sign derived (#4360); magnitude: the 0-fit, level-fixed H9 cabled-Borromean cluster is 0.1915 MeV = 0.407 x mu3 (about 2.46x short), with the SAME E0 + y_lambda normalization as rho_F. scope-(a) WALL under the preregistered window 0.20 < c3 < 0.80 MeV: the derived magnitude falls below it; the magnitude source stays open. Not a fit (nothing tuned to mu3).",
       "delta_lambda_status": "OPEN \u2014 A=3 magnitude order recovered 0-fit, not exactly derived; the exact closure stays open.",
       "anti_fit": "level fixed at H\u2089, 3 cables; 0 free params; \u03bc\u2083 never inverted; no enhancement/multiplicity tuned to hit +0.4708; nothing wired."
     }
   },
   "scriptCommitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
-  "scriptHash": "9751ebf30f2a",
-  "commitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
+  "scriptHash": "9d617e7545f0",
+  "commitSha": "ef5adc0ba41f84b6891b24107d370c0203c11fd1",
   "engine": "python",
-  "computedAt": "2026-12-19T10:45:17.020698+00:00",
+  "computedAt": "2026-12-19T11:33:23.201321+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

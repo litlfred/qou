@@ -1,135 +1,135 @@
 {
   "best_match": {
-    "deviation_pct_from_required": 0.08326312908139862,
+    "deviation_pct_from_required": "0.083263129081401919425465297124997932095909628954685",
     "label": "2\u00b7G (Catalan) \u2248 1.832",
-    "value": 1.831931188354438
+    "value": "1.8319311883544380301092070298647682215482987485633"
   },
   "candidates": [
     {
-      "deviation_pct_from_required": 0.31873024171583597,
+      "deviation_pct_from_required": "0.3187302417158400624688311645556452474418737307312",
       "label": "1 + 4\u00b7h_0 (\u22481.834)",
-      "value": 1.8362411951825572
+      "value": "1.8362411951825572617233848525186997754390299810523"
     },
     {
-      "deviation_pct_from_required": 4.592153737312499,
+      "deviation_pct_from_required": "4.5921537373124996952826233910940035797917734804111",
       "label": "1 + 2\u00b7\u221ah_0",
-      "value": 1.9144622437162495
+      "value": "1.9144622437162494800839861109487706639209037987995"
     },
     {
-      "deviation_pct_from_required": -3.1661416804216898,
+      "deviation_pct_from_required": "-3.1661416804216913454826636950619193041543504964599",
       "label": "\u221a(\u03c0) (\u22481.772)",
-      "value": 1.772453850905516
+      "value": "1.7724538509055160272981674833411451827975494561224"
     },
     {
-      "deviation_pct_from_required": 17.28264146851912,
+      "deviation_pct_from_required": "17.282641468519123320098576268789859242414760566389",
       "label": "\u03c0/\u221a(\u03c0-1) (\u22482.21)",
-      "value": 2.1467498365002973
+      "value": "2.1467498365002972787453705037556009634007557319693"
     },
     {
-      "deviation_pct_from_required": 0.08326312908139862,
+      "deviation_pct_from_required": "0.083263129081401919425465297124997932095909628954685",
       "label": "2\u00b7G (Catalan) \u2248 1.832",
-      "value": 1.831931188354438
+      "value": "1.8319311883544380301092070298647682215482987485633"
     },
     {
-      "deviation_pct_from_required": -0.180989600204588,
+      "deviation_pct_from_required": "-0.18098960020459085256451043946164778567167335547771",
       "label": "\u03c6 + h_0 \u2248 1.827",
-      "value": 1.8270942875455343
+      "value": "1.8270942875455341636354330474953130615800666750688"
     },
     {
-      "deviation_pct_from_required": 5.010272210559899,
+      "deviation_pct_from_required": "5.0102722105598972422767742811003887873760311735452",
       "label": "e/\u221a2 \u2248 1.922",
-      "value": 1.9221155140795585
+      "value": "1.9221155140795584124318358187131384389940992004987"
     },
     {
-      "deviation_pct_from_required": 39.09543999443063,
+      "deviation_pct_from_required": "39.095439994430620627103725032695829635344059570182",
       "label": "\u221a(\u03c0 \u00b7 h_0) \u00b7 \u03c0 (\u22481.85)",
-      "value": 2.5460128568653664
+      "value": "2.5460128568653662411938331152066747186322267038419"
     },
     {
-      "deviation_pct_from_required": 0.08326312908139862,
+      "deviation_pct_from_required": "0.083263129081401919425465297124997932095909628954685",
       "label": "Vol(B_3)/4 \u2248 1.832",
-      "value": 1.831931188354438
+      "value": "1.8319311883544380301092070298647682215482987485633"
     },
     {
-      "deviation_pct_from_required": 43.527040868254986,
+      "deviation_pct_from_required": "43.527040868254991797011318948718054413629442141363",
       "label": "4 \u00b7 h_0 \u00b7 \u03c0 \u2248 2.62",
-      "value": 2.6271291954146703
+      "value": "2.6271291954146702898245758752534377922120988477404"
     },
     {
-      "deviation_pct_from_required": 66.28574877302712,
+      "deviation_pct_from_required": "66.285748773027119573498074664702377450607940162219",
       "label": "[3]_q at q_0",
-      "value": 3.043706208532522
+      "value": "3.0437062085325219894020193356773883097682139607135"
     },
     {
-      "deviation_pct_from_required": 10.459201485836223,
+      "deviation_pct_from_required": "10.459201485836220476562054211877792922016500856498",
       "label": "[2]_q\u00b2 / 2 at q_0 \u2248 2.21",
-      "value": 2.021853104266261
+      "value": "2.0218531042662609947010096678386941548841069803568"
     },
     {
-      "deviation_pct_from_required": -8.966077021253465,
+      "deviation_pct_from_required": "-8.9660770212534597918349720735507847998873794394177",
       "label": "1 + h_0 + \u221ah_0 \u2248 1.66",
-      "value": 1.666291420653764
+      "value": "1.6662914206537640554728392686040602758202093946628"
     },
     {
-      "deviation_pct_from_required": 1.1890748533257829,
+      "deviation_pct_from_required": "1.1890748533257837074398527609368486086069223950521",
       "label": "2 - h_0/\u221a2 \u2248 1.853",
-      "value": 1.8521720450447177
+      "value": "1.8521720450447176256378233677249690793295361791055"
     },
     {
-      "deviation_pct_from_required": -92.49854848770717,
+      "deviation_pct_from_required": "-92.498548487707169033173942298176873967416345851304",
       "label": "\u03c0 \u00b7 h_0\u00b2 (\u22480.137)",
-      "value": 0.13730710364203463
+      "value": "0.13730710364203461973764756894944800996468808971698"
     },
     {
-      "deviation_pct_from_required": -0.9073265480692473,
+      "deviation_pct_from_required": "-0.90732654806924358140244530719410159280697876416398",
       "label": "\u03c0/\u221a(3) \u2248 1.814",
-      "value": 1.8137993642342178
+      "value": "1.8137993642342178505940782576421557322840662480927"
     },
     {
-      "deviation_pct_from_required": 0.15986603084974893,
+      "deviation_pct_from_required": "0.15986603084975586264772855826421538794594617642257",
       "label": "11/6 (\u22481.833)",
-      "value": 1.8333333333333333
+      "value": "1.8333333333333333333333333333333333333333333333333"
     },
     {
-      "deviation_pct_from_required": 1.0719605975544102,
+      "deviation_pct_from_required": "1.0719605975544151815582519847833094810563570079375",
       "label": "log(6.36) \u2248 1.85",
-      "value": 1.8500283773520307
+      "value": "1.8500283773520307763381957094992081959562656021969"
     },
     {
-      "deviation_pct_from_required": 3.9174835562428214,
+      "deviation_pct_from_required": "3.9174835562428286238796061034093677925772724205341",
       "label": "2 \u00b7 sin(2\u03c0/5) \u2248 1.902",
-      "value": 1.902113032590307
+      "value": "1.9021130325903071442328786667587642868113972682515"
     },
     {
-      "deviation_pct_from_required": 51.29496998500148,
+      "deviation_pct_from_required": "51.2949699850014921066904682015372607567863327379",
       "label": "\u03c0 \u00b7 cos(\u03b8_W) \u2248 2.77",
-      "value": 2.7693139241394027
+      "value": "2.7693139241394027397048201423608817924198048255492"
     }
   ],
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "commitSha": "0170730070073a537ea20fe5dc618a3bc023e208",
   "compute": "six_fifths_deviation_h4_correction_probe",
-  "computedAt": "2026-12-22T16:19:23.773105+00:00",
+  "computedAt": "2026-12-23T02:55:44.254514+00:00",
   "description": "Investigates whether the 0.35% deviation between 171/143 and 6/5 has structural meaning as a h^4-order correction. If 171/143 = 6/5 \u00b7 (1 - h_0^4 \u00b7 C), seeks substrate-natural C.",
   "durationMs": 0,
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "interpretation": "If a clean substrate-natural C (matching to <1%) is found, the 0.35% deviation is reframed as a structural h^4 correction and the 6/5 hypothesis becomes the LEADING-ORDER prediction. Otherwise, the deviation remains attributable to measurement noise or higher-order corrections.",
   "parameters": {
-    "C_REQUIRED": 1.8304071340996575,
-    "DELTA": 0.0034965034965034965,
+    "C_REQUIRED": "1.8304071340996574428035896041534686133985173296894",
+    "DELTA": "0.0034965034965034965034965034965034965034965034965035",
     "HYPO_6_5": "1.2",
     "H_0": "0.2090602987956393154308462131296749438597574952630630782552146963416779",
     "Q_0": "1.1099785827513808075916690956107688798744991218736",
     "TARGET": "1.195804195804195804195804195804195804195804195804195804195804195804196",
     "dps": 50,
-    "h0_to_4": 0.001910232664288298,
+    "h0_to_4": "0.0019102326642882979503365746069599023913784986556215",
     "precision": "mpfr"
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
+  "scriptCommitSha": "0170730070073a537ea20fe5dc618a3bc023e208",
   "scriptFile": "six_fifths_deviation_h4_correction_probe.py",
-  "scriptHash": "e4eff9be1df6",
+  "scriptHash": "d3ac4d09fabd",
   "status": "exploratory",
   "tags": [
     "deviation-structural-meaning",
@@ -137,5 +137,5 @@
     "six-fifths-hypothesis",
     "leading-order-vs-noise"
   ],
-  "verdict": "Best match 2\u00b7G (Catalan) \u2248 1.832 differs from required C by +0.083%"
+  "verdict": "Best match 2\u00b7G (Catalan) \u2248 1.832 differs from required C by 0.083263%"
 }

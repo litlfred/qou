@@ -6,6 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()
+
 from det_pair_law import (  # noqa: E402
     det_pair_sign,
     det_rho,
@@ -13,7 +16,7 @@ from det_pair_law import (  # noqa: E402
     syt_count,
     verify_det_pair_law,
 )
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import Q_MP as Q0  # noqa: E402
 
 
 # ── basic helpers ─────────────────────────────────────────

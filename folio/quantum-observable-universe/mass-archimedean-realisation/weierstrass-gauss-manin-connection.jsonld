@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-weierstrass-gauss-manin-connection",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weierstrass-gauss-manin-connection",
+  "kind": "proposition",
+  "title": "The algebraic Gauss--Manin connection of a Weierstrass family is traceless",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twisted-legendre-picard-fuchs"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-weierstrass-gauss-manin-connection"
+  ],
+  "leanRef": "qou:QOU.GaussManin.WeierstrassConnection.gm_omega",
+  "text": "weierstrass-gauss-manin-connection.md",
+  "provenance": "authored"
+}

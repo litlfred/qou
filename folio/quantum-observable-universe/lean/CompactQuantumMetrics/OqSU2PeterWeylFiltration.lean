@@ -39,7 +39,8 @@ def pbwFiltration (n : ℕ) : Submodule R (OqSU2 R q) :=
   Submodule.span R (pbwMono q '' {i | pbwDeg i ≤ n})
 
 /-- **Typed quantum Peter–Weyl statement (dimension form).** For every `n`,
-    the word filtration of `O_q(SU(2))` equals its PBW filtration. Open. -/
+    the word filtration of `O_q(SU(2))` equals its PBW filtration. Proved in
+    `CompactQuantumMetrics/OqSU2PeterWeylPerfect.lean` (`quantumPeterWeylStatement`). -/
 def QuantumPeterWeylStatement (R : Type*) [CommRing R] (q : Rˣ) : Prop :=
   ∀ n : ℕ, wordFiltration q n = pbwFiltration (R := R) q n
 

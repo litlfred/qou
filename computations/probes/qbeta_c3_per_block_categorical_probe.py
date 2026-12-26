@@ -149,7 +149,6 @@ def per_block_c_k_at_q0(q_str: str, K: int = 7) -> dict:
     Returns the per-block ε-series coefficients (k = 0..K) of f_λ,
     evaluated symbolically at q=1 and numerically at q_0.
     """
-    mp.mp.dps = 65  # canonical precision
 
     q = sp.Symbol("q", positive=True)
     eps = sp.Symbol("eps", real=True)
@@ -218,6 +217,11 @@ def per_block_c_k_at_q0(q_str: str, K: int = 7) -> dict:
 
 
 def main() -> int:
+    with mp.workdps(max(65, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     t0 = time.perf_counter()
     q_str = load_q0_50_digit()
     print(f"q_0 = {q_str[:30]}...")

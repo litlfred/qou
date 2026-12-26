@@ -5,8 +5,22 @@ Preregistered: docs/audits/2026-12-22-c1-third-site-apparent-PREREGISTRATION.md 
 C1: L1 = (q^2 x - 1) s^2 - (q-1) s - (q-1),  s: x -> q x.
 Exact arithmetic in Q(sqrt D), D = (q-1)(q-5); every decision is an exact rational comparison.
 """
+from decimal import Decimal, localcontext
 from fractions import Fraction as F
 import json, hashlib, pathlib, sys
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+
+
+def _frac_str(x: F, sig: int = 16) -> str:
+    """Format an exact Fraction to `sig` significant digits via Decimal (no float64)."""
+    if x == 0:
+        return "0"
+    neg = x < 0
+    with localcontext() as ctx:
+        ctx.prec = sig + 10
+        s = format(Decimal(abs(x.numerator)) / Decimal(x.denominator), f".{sig}g")
+    return ("-" + s) if neg else s
+
 
 class QD:
     """a + b*sqrt(D) with D < 0 fixed per instance."""
@@ -77,7 +91,7 @@ def decide(q, N=60):
     T2 = aN2 * T_over_aN**2                          # T^2 = |a_N|^2 * (...)^2
     S2 = S.norm()
     return dict(q=str(q), D=str(D), N=N, residual_exact=res,
-                S_abs2_float=float(S2), T2_float=float(T2),
+                S_abs2_float=_frac_str(S2), T2_float=_frac_str(T2),
                 ell_nonzero=bool(S2 > T2), decided=bool(S2 > T2))
 
 def sqrt_lower(x):
@@ -96,7 +110,7 @@ def h1(q, N=40):
     num = tmax*tmax * q**(2*N)
     den = abs(q-1) - abs(q-1)*tmax*q**N - tmax*tmax*q**(2*N)
     ok = den > 0
-    return dict(q=str(q), n=N, ratio_upper=float(num/den) if ok else None,
+    return dict(q=str(q), n=N, ratio_upper=_frac_str(num/den) if ok else None,
                 ratio_to_zero=bool(ok and num/den < F(1, 10**6)))
 
 if __name__ == "__main__":
@@ -106,7 +120,12 @@ if __name__ == "__main__":
     out["allPassed"] = all(r["residual_exact"] and r["decided"] for r in out["H2"]) and all(r["ratio_to_zero"] for r in out["H1"])
     src = pathlib.Path(__file__).read_bytes()
     out["scriptHash"] = hashlib.sha256(src).hexdigest()[:12]
+    stamped = q0_stamped(
+        out,
+        "independent",
+        reason="reads no value of q0: exact Q(sqrt D) rational-arithmetic apparent-singularity checks at abstract rational q values",
+    )
     p = pathlib.Path(__file__).with_name("c1-third-site-apparent.witness.json")
-    p.write_text(json.dumps(out, indent=2) + "\n")
-    print(json.dumps(out, indent=2))
+    p.write_text(json.dumps(stamped, indent=2) + "\n")
+    print(json.dumps(stamped, indent=2))
     sys.exit(0 if out["allPassed"] else 1)

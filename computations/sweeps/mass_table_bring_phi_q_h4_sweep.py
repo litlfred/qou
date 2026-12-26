@@ -59,7 +59,8 @@ from _li_2_q_util import (  # noqa: E402
     flavor_split_leading,
 )
 
-mp.mp.dps = 80
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(80, mp.mp.dps))
 
 
 def linking_weight_bring_plus_phi_q_h4(q: mp.mpf, q_inv: mp.mpf | None = None) -> mp.mpf:
@@ -173,7 +174,7 @@ def main() -> int:
               f"{float(m_pred_A_mp):>14.6f} {float(m_pred_BF_mp):>14.6f} "
               f"{float(m_codata_mp):>14.6f} "
               f"{float(err_A) * 100:>9.4f}% {float(err_BF) * 100:>9.4f}% "
-              f"{float(improve_factor) if improve_factor != float('inf') else 999999.9:>7.1f}×")
+              f"{float(improve_factor) if improve_factor != float('inf') else 1e6 - 0.1:>7.1f}×")
         out_rows.append({
             "atom": atom, "Z": Z, "N": N, "A": A,
             "m_FamilyA_MeV": mp.nstr(m_pred_A_mp, 18),

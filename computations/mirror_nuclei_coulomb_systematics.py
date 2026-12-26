@@ -71,12 +71,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "substrate"))
 sys.path.insert(0, str(HERE))
 from _precision import set_compute_dps  # noqa: E402
-from decimal import Decimal, getcontext  # noqa: E402
 from fractions import Fraction as F  # noqa: E402
 
 from codata_constants import _ame_binding_mev  # noqa: E402
 
-getcontext().prec = 50
 from coulomb_energy import mirror_displacement_mev  # noqa: E402 — canonical Z(Z−1), R = λ̄_π·A^{1/3}
 try:
     from witness_base import WitnessBuilder  # noqa: E402
@@ -86,7 +84,6 @@ except ImportError:
     _HAVE_WB = False
 
 set_compute_dps(80)
-mp.mp.dps = max(int(mp.mp.dps), 80)
 
 # mirror pairs: (name, Z_light, Z_heavy, A). Same A, Z_heavy = Z_light + 1 (T_z mirror).
 PAIRS = [("3H/3He", 1, 2, 3), ("7Li/7Be", 3, 4, 7), ("11B/11C", 5, 6, 11),
@@ -123,7 +120,6 @@ def main() -> int:
 
     # --- trend in A (added 2026-08-25; the ratio is NOT constant) -------------
     # Exact Fraction arithmetic for intermediate moments, evaluated at 80-dps mpmath.
-    getcontext().prec = 100
     _A = [F(int(A)) for _, A, _, _, _ in rows]
     _R = [F(mp.nstr(r, 80)) for *_, r in rows]
     _n = len(_A)

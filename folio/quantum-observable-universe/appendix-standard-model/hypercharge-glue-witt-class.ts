@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 /**
  * The Z/6 centre glue of SU(3)_1 x SU(2)_1 x U(1) as an isotropic-subgroup (Witt-class)
- * condition: forces Y_Q = +-1/6 and the U(1) level mod 12, quotient SU(5)_1 of Witt order
+ * condition: forces Y_Q = +-1/6 modulo 1 and the U(1) level mod 12, quotient SU(5)_1 of Witt order
  * two, and is blind to the sign of Y.
  */
 export default proposition({

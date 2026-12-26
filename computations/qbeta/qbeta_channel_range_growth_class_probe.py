@@ -85,8 +85,9 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 DPS = 40
-mp.mp.dps = DPS
+set_compute_dps(max(DPS, mp.mp.dps))
 Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 TWO_Q = Q0 + 1/Q0
 B_PP = Q0**2/TWO_Q
@@ -201,7 +202,9 @@ def main() -> int:
     print(f"    {'letter':>8}{'b':>16}{'effective sites':>18}{'vs 12 contacts':>18}")
     reach = []
     for k, b in (("pp", B_PP), ("pn", B_PN), ("nn", B_NN)):
-        tot = mp.nsum(lambda j: (10*j**2 + 2)*b**j, [1, mp.inf])
+        # Exact rational closed form for sum_{j>=1} (10 j^2 + 2) b^j (qou-sdx9):
+        # sum_{j>=1} j^2 b^j = b(1+b)/(1-b)^3 and sum_{j>=1} b^j = b/(1-b).
+        tot = 2 * b * (6 + 3 * b + b ** 2) / (1 - b) ** 3
         reach.append({"letter": k, "b": mp.nstr(b, 14),
                       "effective_sites": mp.nstr(tot, 10),
                       "over_twelve": mp.nstr(tot/12, 8)})

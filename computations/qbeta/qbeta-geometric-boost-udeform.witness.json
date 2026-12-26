@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T15:08:21.169613+00:00",
-  "commitSha": "a346e0c6cf09788308343d3a598fa31ad69936bf",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T06:51:24.573787+00:00",
+  "commitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
   "assertions": [
     {
       "name": "real_boost_imV41_strictly_positive_and_wrong_form_zero",
@@ -46,27 +46,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 18,
   "computation": "qbeta-geometric-boost-udeform",
   "scriptFile": "qbeta_geometric_boost_udeform_probe.py",
-  "scriptHash": "dd4a16d1ff33",
-  "scriptCommitSha": "a346e0c6cf09788308343d3a598fa31ad69936bf",
+  "scriptHash": "8386da30654a",
+  "scriptCommitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -91,12 +88,12 @@
       "imV41_sp1_smooth_fibre_half_angle": "0.00353565239047084469266905231600176511931086677193099200396000",
       "imV41_cusp_longitude_0_1": "-0.00235710159364722979511270154400117674620724451462066133597334",
       "vol_4_1": "2.02988321281930725004240510854904057188337861506059958403498",
-      "c3_D_proton_formA_alphaD": "-974.123185605431471747180033699578044796519124660061592421709",
-      "S_D_proton_formA_alphaD": "-972.093302392612164497137628591029004224635746045000992837674",
-      "Q_ruled_D_MeV": "0.444700408521780409100962213024942779024902777364464390773224",
-      "ruled_D_fractional_deficit_vs_codata": "0.759237329937561978309438547734060880095221743992223747073340",
-      "c3_C_historical_proton": "-1.76045485833244113729941248537926622785094931846760078724592",
-      "S_C_historical_proton": "0.269428354486866112742992623169774344032429296592998796789056",
+      "c3_D_proton_formA_alphaD": "-974.123185605431471747180033699578044796519124658566319837816",
+      "S_D_proton_formA_alphaD": "-972.093302392612164497137628591029004224635746043505720253781",
+      "Q_ruled_D_MeV": "0.444700408521780409100962213024942779024902777364463898692091",
+      "ruled_D_fractional_deficit_vs_codata": "0.759237329937561978309438547734060880095221743992225373378709",
+      "c3_C_historical_proton": "-1.76045485833244113729941248537926622785094931697142931455447",
+      "S_C_historical_proton": "0.269428354486866112742992623169774344032429298089170269480506",
       "verdict": "At the active proton pin under Convention D, real meridian boost u = ln q_0 gives Im V_{4_1} = +0.004714203... > 0 (refuting the old wrong-form silence claim), while S_D(proton) = -972.093 < 0 and ruled Q^{z_D} has an O(1) deficit (+75.9%); pure real boost is scope-(a) refuted as the full map without any muon-pin reliance, and sign inversion of Im V_{4_1} requires crossing the diagonal |Im u| > |Re u| (realized arithmetically on cusp longitude (0,1), G = -2 < 0, but magnitudes remain open)."
     }
   },

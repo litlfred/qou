@@ -265,6 +265,23 @@
         "reviewed_at": "2026-12-14T21:13:48.809Z",
         "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
         "notes": "PR #14399 changed only the 'Remark (not part of the proved statement)' at .md:10: 'this is formalised separately' became 'this identification is a separate result, not part of the proposition', and 'cited, its Lean statement pending' became 'cited and used as an input, not reproved'; old wording kept verbatim as a .ts authorNote. Both scope limits (the O_q(SU(2)) identification and the general Deligne reconstruction theorem are outside the proposition) are still stated in words. Statement, prf:tannaka-krein-reconstruction, lean.ref and tannaka-krein-reconstruction.lean are unchanged; agreement carries over."
+      },
+      {
+        "field_hash": {
+          "md": "82632d13716e",
+          "ts": "273b82d7435a",
+          "lean": "c62d175664f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T09:00:52.000Z",
+        "reviewed_sha": "eae31ed1fec9673acd66b7351fc9ec7b6d10eaf0",
+        "evidence": "Compared the changed remark and the changed Lean file with the statement and the proof.",
+        "notes": "Statement, narrative proof and the theorem tannaka_krein_reconstruction are unchanged. The remark after the statement now links prop:tannaka-krein-equivalence, which proves what the remark cited before. The Lean file lost the unused structure TannakaKreinReconstruction and gained nothing."
       }
     ],
     "proof-rater-strategy-clarity": [

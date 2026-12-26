@@ -4,7 +4,7 @@
     "qou-xblo",
     "qou-0yqu"
   ],
-  "dps": 60,
+  "dps": 70,
   "follows": "Route 46 (the diagonal pentagon closes raw on the y-orbit)",
   "gates": [
     {
@@ -12,10 +12,10 @@
       "claim": "THE FORM. The Rogers-L Galois sum over the 5_2 saddle roots is pi^2/2 - (2pi/3)*arg(y_1) -- only pi^2 and pi times an ANGLE, with NO log-squared term, unlike every previous form of the sum rule. Equivalently 11pi^2/6 - 2 pi Theta via 3*Theta = 2pi + arg(y_1), also gated",
       "P": "2.777534425978115064062537484277511516526",
       "pi_sq_over_2_minus_two_pi_over_3_arg_y1": "2.777534425978115064062537484277511516526",
-      "residual": "9.33452291679e-61",
+      "residual": "3.62227163153e-71",
       "eleven_pi_sq_over_6_minus_two_pi_Theta": "2.777534425978115064062537484277511516526",
-      "residual_theta_form": "3.11150763893e-60",
-      "three_Theta_minus_2pi_minus_arg_y1": "3.11150763893e-61",
+      "residual_theta_form": "3.62227163153e-70",
+      "three_Theta_minus_2pi_minus_arg_y1": "5.4334074473e-71",
       "pass": true
     },
     {
@@ -23,14 +23,14 @@
       "claim": "it is EQUIVALENT to the sum rule, not a weakening: L = Li2 + log*log/2, so P = A + (1/2)*sum log y log(1-y) with the log-product Galois sum elementary. A is checked against the value the sum rule forces, so the chain from this form back to the original statement is closed",
       "A": "0.971730681468648259127774169939",
       "A_from_the_sum_rule": "0.971730681468648259127774169939",
-      "A_residual": "5.87265951772e-57",
-      "P_minus_A_minus_half_logprod": "1.55575381947e-61",
+      "A_residual": "5.87260060584e-57",
+      "P_minus_A_minus_half_logprod": "0.0",
       "pass": true
     },
     {
       "gate": "G3",
       "claim": "the diagonal pentagon 2P + 2Q + R = 3pi^2/2 holds exactly, but does NOT decompose: P is elementary with small coefficients while PSLQ finds nothing for Q or for R at maxcoeff 1e7. So the relation says only that 2Q + R is elementary -- one equation in two unknowns, closing nothing. (Absence of a PSLQ hit is evidence, not proof, and is reported as such)",
-      "pentagon_residual": "2.48920611114e-60",
+      "pentagon_residual": "0.0",
       "pslq": {
         "P": {
           "relation": [
@@ -105,5 +105,14 @@
     "why_it_matters": "that is the shape a Chern-Simons / flattening statement takes, which is formal support for the extended-Bloch framing of Routes 42-46 rather than another reformulation for its own sake.",
     "what_it_does_not_give": "the pentagon it came from does not decompose -- Q and R are individually non-elementary, so 2Q + R = elementary is one equation in two unknowns. And the diagonal leaves the unit tower: N(1+y) = 7.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route47_rogers_closed_form_probe.py",
+  "scriptHash": "cd2f778c4e09",
+  "scriptCommitSha": "c2d7d525b2dbf38f1ede7c2d719273ced6c02273",
+  "commitSha": "c2d7d525b2dbf38f1ede7c2d719273ced6c02273",
+  "engine": "python",
+  "computedAt": "2026-12-23T13:09:58.397866+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

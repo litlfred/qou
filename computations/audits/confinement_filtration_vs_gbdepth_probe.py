@@ -101,8 +101,9 @@ for p in ("computations", "tools/qou-substrate/python"):
 
 import sympy as sp                                            # noqa: E402
 from mpmath import mp                                         # noqa: E402
+from qou_substrate.precision import set_compute_dps           # noqa: E402
 
-mp.dps = 60
+set_compute_dps(60)
 
 q = sp.Symbol("q", positive=True)
 

@@ -64,8 +64,8 @@ itself retracted; the prediction stands. NO float64 (mpmath.mpf). Gap qou-k5r5 O
 from __future__ import annotations
 import mpmath as mp
 
-mp.mp.dps = 40
-V_A_POISSON = 8 / mp.pi ** 2          # leading Var(Sum|c|)/theta^2, poissonized (tvok STEP 1, derived)
+with mp.workdps(max(40, mp.mp.dps)):
+    V_A_POISSON = 8 / mp.pi ** 2          # leading Var(Sum|c|)/theta^2, poissonized (tvok STEP 1, derived)
 
 
 def gA(k):
@@ -99,49 +99,50 @@ def V_A(theta):
 
 
 def main():
-    print(f"# V_A remainder rate + EM-osc constant target; dps={mp.mp.dps}; NO float64")
-    print(f"# v_A (poissonized, derived) = 8/pi^2 = {mp.nstr(V_A_POISSON, 12)}")
-    print(f"# d(theta) := V_A/theta^2 - v_A")
-    print("#   theta        d(theta)        exponent p        theta*d")
-    prev = None
-    last = None
-    for e in (250, 500, 1000, 2000, 4000):
-        th = mp.mpf(e)
-        d = V_A(th) / th ** 2 - V_A_POISSON
-        p = ""
-        if prev is not None and d != 0 and prev[1] != 0:
-            p = mp.nstr(-(mp.log(abs(d)) - mp.log(abs(prev[1]))) / (mp.log(th) - mp.log(prev[0])), 4)
-        print(f"  {e:>7}  {mp.nstr(d,6):>14}  {p:>10}  {mp.nstr(th*d,6):>14}")
-        prev = (th, d)
-        last = th * d
-    print("#")
-    print("# MEASURED: exponent p ~ 1.0 across every doubling => rate theta^{-1}; theta*d is stable")
-    print("#   near -0.0678 => c_1 ~ -0.0678; sign d < 0 (approaches 8/pi^2 from BELOW).")
-    print("#   This reproduces wlambda_covariance_epic_M1_tvok_remainder_rate.py EXACTLY (theta=1000:")
-    print("#   -6.64223e-5 in both) and confirms bean qou-tvok STEP 2.")
-    print("#")
-    if last is not None:
-        tv = 48 * abs(last)
-        print(f"# FALSIFIABLE TARGET FOR ROUTE 1: the EM-osc bound gives |d| <= TV(g'')/(48 theta), so a")
-        print(f"#   Route-1 derivation must yield TV(g'') >= 48*|c_1| ~ {mp.nstr(tv,5)} (an O(1) number).")
-        print(f"#   C_A is a BOUND and c_1 a LIMIT, so C_A >= |c_1| is required, not equality: landing")
-        print(f"#   near {mp.nstr(tv,4)} FROM ABOVE is the genuine test. Computing TV(g'') from the")
-        print(f"#   variance density is the REMAINING step.")
-    print("#")
-    print("# CLOSURE ARITHMETIC (CORRECTED 2026-09-03; the 'C <= 23.4' once printed here is RETRACTED).")
-    print("#   The theta^{-1} rate above is V_A's, NOT the (CS) margin's, and the PROVED margin bound")
-    print("#   (PR #5929) is |m - m_inf| <= C n^{-1/2}, whence N0 = (C/m_inf)^2 and the requirement is")
-    print("#   C <= m_inf*sqrt(79) = 2.6681. Empirical envelope over n >= 13 is 0.0580 => 46x headroom.")
-    print("#   See wlambda_covariance_epic_M1_margin_envelope_exponent.py.")
-    print("#")
-    print("# CORRECTION: an earlier version of this file reported theta^{-1/2}, C_A ~ 0.857, d > 0 and")
-    print("#   retracted the EM-osc prediction. That was a BUG -- the Sum|c| weight was symmetrised to")
-    print("#   |k|(|k|+1)/2 instead of the shifted-lattice k(k+1)/2 with signed k. The retraction is")
-    print("#   retracted; the theta^{-1} prediction stands.")
-    print("RESULT: V_A remainder rate theta^{-1}, c_1 ~ -0.0678 (reproduces tvok exactly); EM-osc target")
-    print("        TV(g'') ~ 3.25 pinned. qou-k5r5 OPEN.")
-    print("EXIT: 0")
-    return 0
+    with mp.workdps(max(40, mp.mp.dps)):
+        print(f"# V_A remainder rate + EM-osc constant target; dps={mp.mp.dps}; NO float64")
+        print(f"# v_A (poissonized, derived) = 8/pi^2 = {mp.nstr(V_A_POISSON, 12)}")
+        print(f"# d(theta) := V_A/theta^2 - v_A")
+        print("#   theta        d(theta)        exponent p        theta*d")
+        prev = None
+        last = None
+        for e in (250, 500, 1000, 2000, 4000):
+            th = mp.mpf(e)
+            d = V_A(th) / th ** 2 - V_A_POISSON
+            p = ""
+            if prev is not None and d != 0 and prev[1] != 0:
+                p = mp.nstr(-(mp.log(abs(d)) - mp.log(abs(prev[1]))) / (mp.log(th) - mp.log(prev[0])), 4)
+            print(f"  {e:>7}  {mp.nstr(d,6):>14}  {p:>10}  {mp.nstr(th*d,6):>14}")
+            prev = (th, d)
+            last = th * d
+        print("#")
+        print("# MEASURED: exponent p ~ 1.0 across every doubling => rate theta^{-1}; theta*d is stable")
+        print("#   near -0.0678 => c_1 ~ -0.0678; sign d < 0 (approaches 8/pi^2 from BELOW).")
+        print("#   This reproduces wlambda_covariance_epic_M1_tvok_remainder_rate.py EXACTLY (theta=1000:")
+        print("#   -6.64223e-5 in both) and confirms bean qou-tvok STEP 2.")
+        print("#")
+        if last is not None:
+            tv = 48 * abs(last)
+            print(f"# FALSIFIABLE TARGET FOR ROUTE 1: the EM-osc bound gives |d| <= TV(g'')/(48 theta), so a")
+            print(f"#   Route-1 derivation must yield TV(g'') >= 48*|c_1| ~ {mp.nstr(tv,5)} (an O(1) number).")
+            print(f"#   C_A is a BOUND and c_1 a LIMIT, so C_A >= |c_1| is required, not equality: landing")
+            print(f"#   near {mp.nstr(tv,4)} FROM ABOVE is the genuine test. Computing TV(g'') from the")
+            print(f"#   variance density is the REMAINING step.")
+        print("#")
+        print("# CLOSURE ARITHMETIC (CORRECTED 2026-09-03; the 'C <= 23.4' once printed here is RETRACTED).")
+        print("#   The theta^{-1} rate above is V_A's, NOT the (CS) margin's, and the PROVED margin bound")
+        print("#   (PR #5929) is |m - m_inf| <= C n^{-1/2}, whence N0 = (C/m_inf)^2 and the requirement is")
+        print("#   C <= m_inf*sqrt(79) = 2.6681. Empirical envelope over n >= 13 is 0.0580 => 46x headroom.")
+        print("#   See wlambda_covariance_epic_M1_margin_envelope_exponent.py.")
+        print("#")
+        print("# CORRECTION: an earlier version of this file reported theta^{-1/2}, C_A ~ 0.857, d > 0 and")
+        print("#   retracted the EM-osc prediction. That was a BUG -- the Sum|c| weight was symmetrised to")
+        print("#   |k|(|k|+1)/2 instead of the shifted-lattice k(k+1)/2 with signed k. The retraction is")
+        print("#   retracted; the theta^{-1} prediction stands.")
+        print("RESULT: V_A remainder rate theta^{-1}, c_1 ~ -0.0678 (reproduces tvok exactly); EM-osc target")
+        print("        TV(g'') ~ 3.25 pinned. qou-k5r5 OPEN.")
+        print("EXIT: 0")
+        return 0
 
 
 if __name__ == "__main__":

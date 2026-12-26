@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T13:29:39.246890+00:00",
-  "commitSha": "43bf85abd8d03ce4171871a0e5f07f8a3ab742d0",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T01:34:57.770900+00:00",
+  "commitSha": "bb9defdae5aa1aa29144b49106494bb72d95b5fb",
   "assertions": [
     {
       "name": "prediction_B1_holds",
@@ -46,20 +46,23 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 57,
   "computation": "dirac-edge-words",
   "scriptFile": "dirac_edge_words_probe.py",
-  "scriptHash": "373cea9746de",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "726b55c7c432",
+  "scriptCommitSha": "bb9defdae5aa1aa29144b49106494bb72d95b5fb",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"

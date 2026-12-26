@@ -1,4 +1,4 @@
-Under [the shared-element conjecture](#conj:shared-spin-isospin-element), [the joint-closure criterion](#prop:magnetic-axial-joint-closure) can be checked against measurement. At the proton-pinned $q_0$, $d = [3]_{q_0}/[2]_{q_0}^2 \approx 0.752702$. The measured ratio $\mu_{\mathfrak{p}}/\mu_{\mathfrak{n}} \approx -1.459898$ \cite{codata2022} requires $G \approx 1.782930$. The measured $g_A \approx 1.2754$ \cite{pdg2024} requires $G \approx 1.694429$. The two differ by $5.22\%$, so the criterion fails: no single element matches both.
+For [the constituent magnetic moment](#def:constituent-magnetic-moment), [the joint-closure criterion](#prop:magnetic-axial-joint-closure) can be checked against measurement. At the proton-pinned $q_0$, $d = [3]_{q_0}/[2]_{q_0}^2 \approx 0.752702$. The measured ratio $\mu_{\mathfrak{p}}/\mu_{\mathfrak{n}} \approx -1.459898$ \cite{codata2022} requires $G \approx 1.782930$. The measured $g_A \approx 1.2754$ \cite{pdg2024} requires $G \approx 1.694429$. The two differ by $5.22\%$, so the criterion fails: no single element matches both.
 
 | $G$ | $\mu_{\mathfrak{p}}/\mu_{\mathfrak{n}}$ | $g_A$ |
 |---|---|---|

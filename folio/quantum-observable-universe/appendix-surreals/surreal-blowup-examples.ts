@@ -15,4 +15,7 @@ export default remark({
     "bphz",
     "classical-limit",
   ],
+  authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The remainder of $q^3/(q^2+1)$ after $1/2 + \\varepsilon$ is written out. Lean: `markovParameter_jet` in `QOU/Core/ExactJetRemainders.lean`, over a commutative ring and cleared of denominators." },
+  ],
 });

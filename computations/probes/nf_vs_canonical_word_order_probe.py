@@ -174,7 +174,11 @@ def _kind(d, h):
 
 
 def main() -> int:
-    mp.dps = 60
+    with mp.workdps(max(60, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     q = qp.q_at(55)
     h = q - 1 / q
     cache = BlockCacheMP(q)

@@ -16,7 +16,7 @@ export default conjecture({
   lean: { ref: "qou:identity_preserved_by_shell_transition",
     validation: "not_checked",
   },
-  uses: ["def:borromean-quark"],
+  uses: ["def:borromean-quark", "conj:topological-mass-formula", "def:crossing-energy", "def:mass-identity"],
   authorNotes: [
     {
       kind: "note",

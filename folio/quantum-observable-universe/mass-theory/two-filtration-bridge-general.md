@@ -60,3 +60,5 @@ cell-to-knot assignment there is chosen, not derived), so it does not
 - Hecke-Baer-* and bar action on $e_\lambda$:
  [Iwahori--Hecke algebra $H_n(q)$ is a Baer-*-ring at generic $q$](#prop:hecke-baer-star-generic),
  [Explicit central primitive idempotents $e_\lambda$ via Jucys–Murphy elements](#prop:explicit-central-idempotent)
+
+- Later, in Chapter 12C: [General orbit-sum identity for $\mathrm{Cl}_3$ at every $N \geq 2$](#prop:cyclotomic-cl3-orbit-sum-general)

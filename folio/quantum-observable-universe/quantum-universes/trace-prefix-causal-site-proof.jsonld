@@ -21,7 +21,8 @@
     "references/diekert1990",
     "references/diekert-rozenberg1995",
     "references/birkhoff1937",
-    "references/nielsen-plotkin-winskel1981"
+    "references/nielsen-plotkin-winskel1981",
+    "references/johnstone2002"
   ],
   "text": "trace-prefix-causal-site-proof.md",
   "provenance": "authored"

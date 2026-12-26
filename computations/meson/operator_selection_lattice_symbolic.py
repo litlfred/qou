@@ -78,7 +78,9 @@ for _p in (_REPO / "computations", _REPO / "computations" / "substrate",
            _REPO / "tools" / "qou-substrate" / "python"):
     sys.path.insert(0, str(_p))
 
-mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(60)
 
 # ── the numerically-solved LP direction this must reproduce ──────────────
 # From the convention-D quotient LP (audit section "Route 2 RE-DERIVED").

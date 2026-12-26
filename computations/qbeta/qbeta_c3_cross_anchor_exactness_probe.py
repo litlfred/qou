@@ -55,16 +55,16 @@ for _p_qm in (_Path_qm(__file__).resolve().parent,
 from q_parameter import q_muon_at as _q_muon_at  # noqa: E402
 Q_MUON_LIVE_STR = str(_q_muon_at(50))
 
-mp.mp.dps = 60
 
 # Constants (computations/codata_constants.py, q_parameter.py, muon witness).
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 M_E = +_CODATA_M_E
-Q_COD = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
-Q_PROTON = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-Q_MUON = mp.mpf(
-    Q_MUON_LIVE_STR
-)
+with mp.workdps(max(60, mp.mp.dps)):
+    Q_COD = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
+    Q_PROTON = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    Q_MUON = mp.mpf(
+        Q_MUON_LIVE_STR
+    )
 
 
 def substrate(q):
@@ -98,6 +98,11 @@ def extract_ck(q, kmax=5):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print(" c_3 cross-anchor exactness probe — is c_3 = -2 for all q?")
     print("=" * 78)

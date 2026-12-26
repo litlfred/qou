@@ -284,5 +284,9 @@
    "min_ratio": "0.606846",
    "max_ratio": "53.0647"
   }
- }
+ },
+ "engine": "python",
+ "computedAt": "2026-12-23T06:52:09.583866+00:00",
+ "scriptHash": "f52994a59a90",
+ "commitSha": "72edfa6a949dcd98d001c0a118a7e1429914d54d"
 }

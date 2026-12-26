@@ -29,9 +29,10 @@ So `δ/2` is small exactly when `h²` is: `δ²/8 ≈ h⁴/64` gives `δ ≈ h²
 that is `q = ±1` (`one_sub_cos_half_deficit_pos`; the angle itself, `halfDeficit_q_pos`). The polynomial identity doing the work is
 `(2x² − x + 1)² − (x+1)²(x−1)(3x−1) = x²(x − 3)²` (`key_identity`), over any commutative ring.
 
-## Geometric input (cited, encoded as definitions)
+## Geometric input
 
-The angle cosines are read off the vertex figure, which is classical \cite{ratcliffe}:
+The angle cosines are read off the vertex figure. The two formulas are definitions here; they are
+proved for the cells themselves in `MathlibExt.HyperbolicDihedral`:
 * the face angle `α` of an equilateral hyperbolic triangle of side `ℓ` has `cos α = C/(C+1)` with
   `C = cosh ℓ` (hyperbolic law of cosines) — `faceCos`;
 * the vertex figure of a regular polyhedron with `n` faces at a vertex is a regular spherical `n`-gon

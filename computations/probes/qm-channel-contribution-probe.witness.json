@@ -1,68 +1,68 @@
 {
   "baseline_p_only": {
-    "deviation_W_percent": -0.5678027286899519,
-    "deviation_Z_percent": 0.4888372919949118,
-    "m_H_from_W": 124.38967878640887,
-    "m_H_from_Z": 125.71153545228563
+    "deviation_W_percent": "-0.56780272868995189413407518662756692303227588204973",
+    "deviation_Z_percent": "0.48883729199491180341327890439556207013336941008326",
+    "m_H_from_W": "124.38967878640887018043827194152891377928662287156",
+    "m_H_from_Z": "125.71153545228563466607001190939884814973684513201"
   },
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "commitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
   "compute": "qm_channel_contribution_probe",
-  "computedAt": "2026-12-22T16:25:57.082664+00:00",
+  "computedAt": "2026-12-23T02:21:45.739307+00:00",
   "description": "Tests whether augmenting the Higgs categorical mass formula (PR #1159) with a Q_m channel contribution (the bar-anti-symmetric companion of P_m) closes the ~0.5% residual. Tests three structural hypotheses (Pythagorean modulus, linear sum P+Q, geometric mean) at substrate \u03b7_0.",
   "durationMs": 0,
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "hypotheses": {
     "H1_pythagorean_modulus": {
-      "deviation_W_percent": 11.280752907087503,
-      "deviation_Z_percent": 5.826262292515084,
+      "deviation_W_percent": "11.28075290708750280006872204427238524892220469575",
+      "deviation_Z_percent": "5.8262622925150838881293806271741556578895223585792",
       "formula": "m_H = m_anchor \u00b7 sqrt(P_4\u00b2+Q_4\u00b2) / sqrt(P_anchor\u00b2+Q_anchor\u00b2) \u00b7 6/5 \u00b7 (1 - h^4\u00b72G)",
-      "m_H_from_W": 139.21222188676646,
-      "m_H_from_Z": 132.38865412793638
+      "m_H_from_W": "139.21222188676646600288597127738475394640167807438",
+      "m_H_from_Z": "132.38865412793636994404985516459486872801979247058"
     },
     "H2_linear_sum_P_plus_Q": {
-      "deviation_W_percent": 16.62790905901684,
-      "deviation_Z_percent": 7.390651744720706,
+      "deviation_W_percent": "16.627909059016840296924935515875706487293028694699",
+      "deviation_Z_percent": "7.3906517447207056872983101507308155355282116073513",
       "formula": "m_H = m_anchor \u00b7 (P_4+Q_4) / (P_anchor+Q_anchor) \u00b7 6/5 \u00b7 (1 - h^4\u00b72G)",
-      "m_H_from_W": 145.90151423283007,
-      "m_H_from_Z": 134.3457053326456
+      "m_H_from_W": "145.90151423283006721145309433036050881560357889707",
+      "m_H_from_Z": "134.3457053326456028148101859985642502349457927208"
     },
     "H3_geometric_mean": {
-      "deviation_W_percent": 7.687368158464021,
-      "deviation_Z_percent": 3.8824418747293814,
+      "deviation_W_percent": "7.6873681584640209745814753516122945565455691561894",
+      "deviation_Z_percent": "3.8824418747293814740798922120622190107684205272788",
       "formula": "m_H = m_anchor \u00b7 sqrt(P_4\u00b7(P_4+Q_4)) / sqrt(P_anchor\u00b7(P_anchor+Q_anchor)) \u00b7 6/5 \u00b7 (1 - h^4\u00b72G)",
-      "m_H_from_W": 134.7168975662385,
-      "m_H_from_Z": 129.95693478528645
+      "m_H_from_W": "134.71689756623849023920142566486698049023850701439",
+      "m_H_from_Z": "129.95693478528645622407394515728983598247129407963"
     }
   },
   "implication": "If no Q_m augmentation closes the residual, the residual lives elsewhere \u2014 most plausibly the W/Z anchor asymmetry (Path A: substrate-derivation of v) or Yekutieli MI k=3 tessellation (Path B). See docs/audits/2026-05-24-higgs-residual-research-path.md.",
   "p_q_values": {
     "m=1": {
-      "P_m": 0.521853104266261,
-      "Q_m": 0.15821749487429787
+      "P_m": "0.52185310426626099470100966783869415488410698035676",
+      "Q_m": "0.15821749487429786373046841642874696218247514047938"
     },
     "m=2": {
-      "P_m": 0.5665144291309271,
-      "Q_m": 0.27136822154685997
+      "P_m": "0.56651442913092713307819729081956241584801019039809",
+      "Q_m": "0.27136822154685994603743480768927010670618819827904"
     },
     "m=3": {
-      "P_m": 0.6359359517718722,
-      "Q_m": 0.3963794242994487
+      "P_m": "0.63593595177187222279229489762976648165145058954028",
+      "Q_m": "0.39637942429944871609140388775961090989284582942676"
     },
     "m=4": {
-      "P_m": 0.7331518237342866,
-      "Q_m": 0.5387148688284702
+      "P_m": "0.73315182373428660659499890523301556325725129696635",
+      "Q_m": "0.53871486882847020560216636788992262758120146679492"
     },
     "m=5": {
-      "P_m": 0.8624109821908306,
-      "Q_m": 0.704595497754079
+      "P_m": "0.86241098219083052526585902711650403897109855358511",
+      "Q_m": "0.70459549775407904390976474394629337723839368754256"
     }
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
   "scriptFile": "qm_channel_contribution_probe.py",
-  "scriptHash": "259d5cf55ae5",
+  "scriptHash": "346e2eead2c3",
   "status": "exploratory",
   "substrate": {
     "bracket_2_q": "2.010896866707122299752491978091862815889240748484136921744785303658322",

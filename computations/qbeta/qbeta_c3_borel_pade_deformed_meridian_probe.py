@@ -124,30 +124,40 @@ def main() -> int:
     # |Ã| vs Vol(u)/π: lenient (3 ratios, 4 rungs) — reported + 35% band assert
     action_ok = abs(abs(A3) - A_pred) / A_pred < mp.mpf("0.35")
 
-    # ---- 2. Borel–Padé[2/2] + Laplace at the imaginary substrate ----
+    # ---- 2. Borel–Padé[2/2] + exact partial-fraction Laplace at the imaginary substrate ----
     b = [kap[n] / mp.factorial(n + 1) for n in range(4)]
     c = [mp.mpc(0)] + b
     p, qq = mp.pade(c, 2, 2)
 
-    def B(xi):
-        return mp.polyval(p[::-1], xi) / mp.polyval(qq[::-1], xi)
-
-    x = mp.mpc(0, 1) * t
-    g = mp.quad(lambda s: mp.e ** (-s) * B(x * s), [0, 5, 20, 60])
-    imV = mp.im(g)
-    trunc = mp.fsum(mp.im(kap[n] * x ** (n + 1)) for n in range(4))
-    print("\n[2] Borel–Padé[2/2] + Laplace at x = i·t (deformed):")
-    print(f"    resummed 𝔙̃_b = {mp.nstr(g, 8)}   Im 𝔙̃_b = {mp.nstr(imV, 8)}")
-    print(f"    κ̃₁..κ̃₄ truncation Im = {mp.nstr(trunc, 8)};  odd partial sum (#3691) = "
-          f"{mp.nstr(ODD_PARTIAL_3691, 8)}")
-    print(f"    u=0 resummed (#3692) = {mp.nstr(IM_V_U0_RESUMMED, 6)}  ⇒ meridian correction "
-          f"Δ = {mp.nstr(imV - IM_V_U0_RESUMMED, 6)}")
-    stable = abs(imV - trunc) / abs(imV) < mp.mpf("0.15")
-
-    # ---- 3. Stokes-safety at the deformed meridian ----
     # Padé poles of B̃: roots of the denominator (complex, deg 2)
     den = qq[::-1]                       # highest-first for polyroots
     poles = poly_roots(den)
+    # Exact partial-fraction decomposition B(ξ) = c_inf + Σ_k r_k / (ξ − ξ_k),
+    # yielding the exact infinite Laplace integral along the Stokes-free ray x = i·t:
+    #   ∫_0^∞ e^{-s} B(x s) ds = c_inf + Σ_k (r_k / x) · exp(−ξ_k / x) · E_1(−ξ_k / x).
+    c_inf = p[-1] / qq[-1] if len(p) == len(qq) else mp.mpc(0)
+    residues = [
+        sum(p[i] * (po ** i) for i in range(len(p)))
+        / sum(i * qq[i] * (po ** (i - 1)) for i in range(1, len(qq)))
+        for po in poles
+    ]
+
+    x = mp.mpc(0, 1) * t
+    g = c_inf + mp.fsum(
+        (res / x) * mp.exp(-po / x) * mp.e1(-po / x)
+        for po, res in zip(poles, residues)
+    )
+    imV = mp.im(g)
+    partial4 = mp.fsum(mp.im(kap[n] * x ** (n + 1)) for n in range(4))
+    print("\n[2] Borel–Padé[2/2] + Laplace at x = i·t (deformed):")
+    print(f"    resummed 𝔙̃_b = {mp.nstr(g, 8)}   Im 𝔙̃_b = {mp.nstr(imV, 8)}")
+    print(f"    κ̃₁..κ̃₄ truncation Im = {mp.nstr(partial4, 8)};  odd partial sum (#3691) = "
+          f"{mp.nstr(ODD_PARTIAL_3691, 8)}")
+    print(f"    u=0 resummed (#3692) = {mp.nstr(IM_V_U0_RESUMMED, 6)}  ⇒ meridian correction "
+          f"Δ = {mp.nstr(imV - IM_V_U0_RESUMMED, 6)}")
+    stable = abs(imV - partial4) / abs(imV) < mp.mpf("0.15")
+
+    # ---- 3. Stokes-safety at the deformed meridian ----
     print("\n[3] Stokes-safety: Borel–Padé pole(s) vs the imaginary integration ray:")
     ray_arg = mp.pi / 2
     margins = []
@@ -248,7 +258,7 @@ def main() -> int:
         "note": "3 ratios only — rough; arg != 0 is the new geometric datum"})
     wb.add_data("resummation", {
         "Im_V_deformed_resummed": mp.nstr(imV, 12),
-        "Im_V_truncation": mp.nstr(trunc, 12),
+        "Im_V_truncation": mp.nstr(partial4, 12),
         "odd_partial_sum_3691": mp.nstr(ODD_PARTIAL_3691, 12),
         "Im_V_u0_resummed_3692": mp.nstr(IM_V_U0_RESUMMED, 8),
         "meridian_correction": mp.nstr(imV - IM_V_U0_RESUMMED, 10),

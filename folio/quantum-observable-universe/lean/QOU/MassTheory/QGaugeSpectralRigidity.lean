@@ -45,8 +45,8 @@ therefore an invariant of a q-difference module only if it is stable under
 
   `a₀(1 − t³) = 0`,  `a₁·t·(1 − t²) = 0`,  `a₂·t²·(1 − t) = 0`,
 
-so (`coeffs_vanish_of_scaling`) if `t` is a nonzero scalar with `t, t², t³ ≠ 1` —
-in particular any real `t > 1`, `no_scaling_survives_of_one_lt` — then
+so (`coeffs_vanish_of_scaling`) if `2`, `t`, `1 − t`, `1 − t²`, `1 − t³` are not zero divisors —
+in particular for any `t > 1` in an ordered ring, `no_scaling_survives_of_one_lt` — then
 **every non-leading coefficient vanishes**: the only monic cubic stable under the
 gauge scaling is `X³ = 0`. This is general; it is not a fact about this `Σ`.
 
@@ -91,9 +91,8 @@ hypothesis, never used as a fact.
 > well-defined Seiberg–Witten spectral curve). `charCubic_smul` below remains the
 > coefficient-level form; the matrix-level statements are the step before it.
 
-Ground ring: `[CommRing K]` for the weight algebra, `[Field K] [CharZero K]`
-where the two halves of an evaluation pair are divided (§7c). Nothing
-archimedean appears except in the explicitly real substrate corollary.
+Ground ring: `[CommRing K]` throughout, with `2` not a zero divisor where the two halves of an
+evaluation pair are separated (§7c). An order enters only in the substrate corollary.
 -/
 
 namespace QOU.Mass.QGaugeSpectralRigidity
@@ -132,95 +131,86 @@ def gaugedColorCubic (t X z : K) : K :=
 
 end CommRing
 
-section FieldScaling
+section UnitScaling
 
-variable [Field K]
+variable [CommRing K]
 
 /-- **The scalar gauge factor is a power of `q`.** DVRSZ eq. 2.4.1 with the gauge
 matrix `F = z^k·1` and `σ_q : z ↦ q·z` gives `B = (σ_q F)⁻¹ A F = q^{-k}·A`. So
 the scalars reachable by a monomial gauge are exactly `q^ℤ`, and a spectral curve
 can be a gauge invariant only if it survives every `X ↦ q^k·X`. -/
-theorem scalar_gauge_factor (q z : K) (k : ℕ) (hq : q ≠ 0) (hz : z ≠ 0) :
-    z ^ k / (q * z) ^ k = (q ^ k)⁻¹ := by
-  rw [mul_pow]
-  field_simp
+theorem scalar_gauge_factor (q z : Kˣ) (k : ℕ) : z ^ k / (q * z) ^ k = (q ^ k)⁻¹ := by
+  rw [mul_pow, div_eq_mul_inv, mul_inv_rev, mul_inv_cancel_left]
 
 /-- **The gauged cubic IS the rescaled curve.** Scaling the spectral coordinate by
 `t` and renormalising by the leading `t³` is the same as reweighting the
 coefficients by `t⁻¹`. This is what makes `gaugedColorCubic` the right object
 rather than an ansatz. -/
-theorem colorCubic_scale_eq (t X z : K) (ht : t ≠ 0) :
-    colorCubic (t * X) z = t ^ 3 * gaugedColorCubic t⁻¹ X z := by
+theorem colorCubic_scale_eq (t : Kˣ) (X z : K) :
+    colorCubic (t * X) z = (t : K) ^ 3 * gaugedColorCubic ↑t⁻¹ X z := by
+  have h : (t : K) * ↑t⁻¹ = 1 := t.mul_inv
   unfold colorCubic gaugedColorCubic
-  field_simp
+  generalize (↑t⁻¹ : K) = s at h
+  linear_combination -((z + 1) * X ^ 2 * t ^ 2 + (z ^ 2 + z + 1) * X * t * (1 + t * s)
+    + (z ^ 3 + z ^ 2 + z + 1) * (1 + t * s + t ^ 2 * s ^ 2)) * h
 
-end FieldScaling
+end UnitScaling
 
-section Field
+section Rigid
 
-variable [Field K] [CharZero K]
+variable [CommRing K]
 
 /-- **The weight relations.** If a monic cubic `X³ + a₂X² + a₁X + a₀` is stable
 under the gauge scaling `X ↦ t·X` (up to the leading factor `t³`), then each
 non-leading coefficient is annihilated by its own weight defect.
 
 Three evaluations do it: `X = 0` gives the constant relation, and the sum and
-difference of `X = ±1` separate the quadratic from the linear one. Characteristic
-zero is used only to halve those two. -/
-theorem weight_relations (t a₂ a₁ a₀ : K)
+difference of `X = ±1` separate the quadratic from the linear one. The
+hypothesis on `2` is used only to halve those two. -/
+theorem weight_relations (hk : IsLeftRegular (2 : K)) (t a₂ a₁ a₀ : K)
     (h : ∀ X : K, (t * X) ^ 3 + a₂ * (t * X) ^ 2 + a₁ * (t * X) + a₀
           = t ^ 3 * (X ^ 3 + a₂ * X ^ 2 + a₁ * X + a₀)) :
     a₀ * (1 - t ^ 3) = 0 ∧ a₁ * t * (1 - t ^ 2) = 0 ∧ a₂ * t ^ 2 * (1 - t) = 0 := by
   have h0 := h 0
   have h1 := h 1
   have hm := h (-1)
-  refine ⟨by linear_combination h0, ?_, ?_⟩
-  · linear_combination (1 / 2 : K) * h1 - (1 / 2 : K) * hm
-  · linear_combination (1 / 2 : K) * h1 + (1 / 2 : K) * hm - h0
+  refine ⟨by linear_combination h0, hk ?_, hk ?_⟩
+  · change 2 * (a₁ * t * (1 - t ^ 2)) = 2 * 0
+    linear_combination h1 - hm
+  · change 2 * (a₂ * t ^ 2 * (1 - t)) = 2 * 0
+    linear_combination h1 + hm - 2 * h0
 
 /-- **No monic cubic with a non-leading coefficient survives the gauge scaling.**
-If the scalar `t` is not a root of `X³ − 1` and not a root of `X² − 1` and is not
-`1`, stability forces `a₂ = a₁ = a₀ = 0` — the cubic degenerates to `X³ = 0`.
-
+If `t` and `1 - t^k`, `k = 1, 2, 3`, are not zero divisors, stability forces
+`a₂ = a₁ = a₀ = 0` — the cubic degenerates to `X³ = 0`.
 So a Seiberg–Witten spectral cubic is a gauge invariant of a rank-3 q-difference
 module only in the degenerate case. -/
-theorem coeffs_vanish_of_scaling (t a₂ a₁ a₀ : K) (ht : t ≠ 0)
-    (ht1 : t ≠ 1) (ht2 : t ^ 2 ≠ 1) (ht3 : t ^ 3 ≠ 1)
+theorem coeffs_vanish_of_scaling (hk : IsLeftRegular (2 : K)) (t a₂ a₁ a₀ : K)
+    (ht : IsLeftRegular t) (ht1 : IsLeftRegular (1 - t)) (ht2 : IsLeftRegular (1 - t ^ 2))
+    (ht3 : IsLeftRegular (1 - t ^ 3))
     (h : ∀ X : K, (t * X) ^ 3 + a₂ * (t * X) ^ 2 + a₁ * (t * X) + a₀
           = t ^ 3 * (X ^ 3 + a₂ * X ^ 2 + a₁ * X + a₀)) :
     a₂ = 0 ∧ a₁ = 0 ∧ a₀ = 0 := by
-  obtain ⟨e0, e1, e2⟩ := weight_relations t a₂ a₁ a₀ h
-  refine ⟨?_, ?_, ?_⟩
-  · have hne : (1 : K) - t ≠ 0 := fun hc => ht1 (by linear_combination -hc)
-    have := mul_eq_zero.mp e2
-    rcases this with hz | hz
-    · rcases mul_eq_zero.mp hz with hz' | hz'
-      · exact hz'
-      · exact absurd (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hz') ht
-    · exact absurd hz hne
-  · have hne : (1 : K) - t ^ 2 ≠ 0 := fun hc => ht2 (by linear_combination -hc)
-    rcases mul_eq_zero.mp e1 with hz | hz
-    · rcases mul_eq_zero.mp hz with hz' | hz'
-      · exact hz'
-      · exact absurd hz' ht
-    · exact absurd hz hne
-  · have hne : (1 : K) - t ^ 3 ≠ 0 := fun hc => ht3 (by linear_combination -hc)
-    rcases mul_eq_zero.mp e0 with hz | hz
-    · exact hz
-    · exact absurd hz hne
+  obtain ⟨e0, e1, e2⟩ := weight_relations hk t a₂ a₁ a₀ h
+  refine ⟨ht (ht (ht1 ?_)), ht (ht2 ?_), ht3 ?_⟩
+  · change (1 - t) * (t * (t * a₂)) = (1 - t) * (t * (t * 0))
+    linear_combination e2
+  · change (1 - t ^ 2) * (t * a₁) = (1 - t ^ 2) * (t * 0)
+    linear_combination e1
+  · change (1 - t ^ 3) * a₀ = (1 - t ^ 3) * 0
+    linear_combination e0
 
 /-- **The colour cubic, sharply.** If the gauge scaling by `t` fixes the colour
 cubic then `t = 1`. Only the fibre over `z = 0` is used — it is `X³+X²+X+1`, all
 three non-leading coefficients equal to `1`, so no weight can be absorbed. -/
-theorem eq_one_of_gauge_scaling_fixes_colorCubic (t : K)
+theorem eq_one_of_gauge_scaling_fixes_colorCubic (hk : IsLeftRegular (2 : K)) (t : K)
     (h : ∀ X z : K, gaugedColorCubic t X z = colorCubic X z) : t = 1 := by
   have h0 := h 0 0
   have h1 := h 1 0
   have hm := h (-1) 0
   simp only [gaugedColorCubic, colorCubic] at h0 h1 hm
   have e0 : t ^ 3 = 1 := by linear_combination h0
-  have e1 : t + t ^ 3 = 2 := by
-    linear_combination (1 / 2 : K) * h1 + (1 / 2 : K) * hm
+  have e1 : t + t ^ 3 = 2 := hk (show 2 * (t + t ^ 3) = 2 * 2 by linear_combination h1 + hm)
   linear_combination e1 - e0
 
 /-- **Joint rigidity: fibre scaling AND base dilation together.** If some pair
@@ -232,7 +222,7 @@ on its own.
 
 Four evaluations: `(0,0)` fixes `ν`, then `(±1, 0)` fix `λ`, then `(±1, 1)`
 together with `(0,1)` fix `μ`. -/
-theorem colorCubic_weighted_rigid (l m n : K)
+theorem colorCubic_weighted_rigid (hk : IsLeftRegular (2 : K)) (l m n : K)
     (h : ∀ X z : K, colorCubic (l * X) (m * z) = n * colorCubic X z) :
     l = 1 ∧ m = 1 ∧ n = 1 := by
   have c00 := h 0 0
@@ -243,11 +233,9 @@ theorem colorCubic_weighted_rigid (l m n : K)
   have hn : n = 1 := by linear_combination -c00
   subst hn
   -- `z = 0`: the cubic is `X³+X²+X+1`; `±1` give `l² = 1` and `l³ + l = 2`.
-  have hl2 : l ^ 2 = 1 := by
-    linear_combination (1 / 2 : K) * c10 + (1 / 2 : K) * cm0
-  have hl3 : l ^ 3 + l = 2 := by
-    linear_combination (1 / 2 : K) * c10 - (1 / 2 : K) * cm0
-  have hl : l = 1 := by linear_combination (1 / 2 : K) * hl3 - (1 / 2 : K) * l * hl2
+  have hl2 : l ^ 2 = 1 := hk (show 2 * l ^ 2 = 2 * 1 by linear_combination c10 + cm0)
+  have hl3 : l ^ 3 + l = 2 := hk (show 2 * (l ^ 3 + l) = 2 * 2 by linear_combination c10 - cm0)
+  have hl : l = 1 := hk (show 2 * l = 2 * 1 by linear_combination hl3 - l * hl2)
   subst hl
   refine ⟨rfl, ?_, rfl⟩
   -- With `l = n = 1` the identity is a statement about `m` alone.
@@ -256,28 +244,34 @@ theorem colorCubic_weighted_rigid (l m n : K)
   have dm1 := h (-1) 1
   simp only [colorCubic] at d01 d11 dm1
   -- `(±1, 1)` averaged is `m³+m²+2m−4`; subtracting `(0,1)`'s `m³+m²+m−3` leaves `m−1`.
-  linear_combination (1 / 2 : K) * d11 + (1 / 2 : K) * dm1 - d01
+  exact hk (show 2 * m = 2 * 1 by linear_combination d11 + dm1 - 2 * d01)
 
-end Field
+end Rigid
+
+section Ordered
+
+variable [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **The substrate case.** The gauge scalars are `q^ℤ` and the substrate modulus
-is real with `q₀ > 1`, so every nontrivial gauge scalar is a real `t > 1`; no such
+has `q₀ > 1`, so every nontrivial gauge scalar is some `t > 1`; no such
 `t` leaves any non-leading coefficient of a monic cubic alive. Stated for a
-general real `t > 1` so that no numerical value enters the Lean. -/
-theorem no_scaling_survives_of_one_lt (t a₂ a₁ a₀ : ℝ) (ht : 1 < t)
-    (h : ∀ X : ℝ, (t * X) ^ 3 + a₂ * (t * X) ^ 2 + a₁ * (t * X) + a₀
+general `t > 1` of an ordered ring so that no numerical value enters the Lean. -/
+theorem no_scaling_survives_of_one_lt (t a₂ a₁ a₀ : K) (ht : 1 < t)
+    (h : ∀ X : K, (t * X) ^ 3 + a₂ * (t * X) ^ 2 + a₁ * (t * X) + a₀
           = t ^ 3 * (X ^ 3 + a₂ * X ^ 2 + a₁ * X + a₀)) :
     a₂ = 0 ∧ a₁ = 0 ∧ a₀ = 0 := by
-  have ht0 : (0 : ℝ) < t := by linarith
-  have h2t : (1 : ℝ) < t ^ 2 := by nlinarith
-  have h3t : (1 : ℝ) < t ^ 3 := by nlinarith
-  exact coeffs_vanish_of_scaling t a₂ a₁ a₀ (ne_of_gt ht0) (ne_of_gt ht)
-    (ne_of_gt h2t) (ne_of_gt h3t) h
+  have reg (a : K) (ha : a ≠ 0) : IsLeftRegular a := (isRegular_of_ne_zero ha).left
+  have hp (k : ℕ) (hk : k ≠ 0) : 1 - t ^ k ≠ 0 := (sub_neg.2 (one_lt_pow₀ ht hk)).ne
+  exact coeffs_vanish_of_scaling (reg 2 two_ne_zero) t a₂ a₁ a₀
+    (reg t (zero_lt_one.trans ht).ne') (reg _ (sub_neg.2 ht).ne) (reg _ (hp 2 two_ne_zero))
+    (reg _ (hp 3 three_ne_zero)) h
+
+end Ordered
 
 /-- **The colour cubic is not degenerate**, so the previous theorem bites: its
 fibre over `z = 0` has all three non-leading coefficients equal to `1`. -/
-theorem colorCubic_fibre_at_zero_coeffs (X : ℝ) :
-    colorCubic X (0 : ℝ) = X ^ 3 + 1 * X ^ 2 + 1 * X + 1 := by
+theorem colorCubic_fibre_at_zero_coeffs [CommRing K] (X : K) :
+    colorCubic X (0 : K) = X ^ 3 + 1 * X ^ 2 + 1 * X + 1 := by
   unfold colorCubic; ring
 
 end QOU.Mass.QGaugeSpectralRigidity

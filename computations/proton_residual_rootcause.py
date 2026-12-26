@@ -58,7 +58,6 @@ from hecke_core import (
     _PROTON_G0, _PROTON_G1,
     z as Z_MARKOV,
 )
-from q_parameter import Q as Q0_F64  # noqa: E402
 
 # MPFR Phi_q implementation — Branch B
 from _phi_q_util import phi_q as PhiQ_legacy_mpfr
@@ -116,10 +115,9 @@ from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 
 
 DPS = 50
-mp.dps = DPS
-
-Q0_MP = mpf(str(Q0_STR))
-Q0_INV_MP = mpf(1) / Q0_MP
+with mp.workdps(max(70, DPS, mp.dps)):
+    Q0_MP = mpf(str(Q0_STR))
+    Q0_INV_MP = mpf(1) / Q0_MP
 
 
 def _phi_q_product_mpfr(v, max_iter: int = 2000):
@@ -166,7 +164,7 @@ def PhiQ_euler_mpfr(v, n_max: int = 50):
 def _phi_safe_per_block(v, cap_frac: float = 199 / 200) -> float:
     """Phi_q(|v|) with soft cap to avoid saturation (inlined from retired per_block_phi_q.py)."""
     a = abs(v)
-    q0_f = float(Q0_F64)
+    q0_f = float(Q0_MP)
     if a >= q0_f * cap_frac:
         return _ME_Phi_q(q0_f * cap_frac)
     return _ME_Phi_q(a)
@@ -296,7 +294,7 @@ def _branch_b_legacy_mpfr(V0: float, V1: float, z: float) -> dict:
     z_mp = mpf(str(z))
     m = a01 + phi0 + phi1 + z_mp * z_mp * phi01
     return {
-        "T1_abs_prod": float(a01),
+        "T1_abs_prod": a01,
         "T2_phi_V0": _re(phi0),
         "T3_phi_V1": _re(phi1),
         "T4_z2_phi_V0V1": _re(z_mp * z_mp * phi01),
@@ -404,6 +402,11 @@ def _trace_phi_q_legacy(z_val: float) -> dict:
 
 
 def main() -> int:
+    with mp.workdps(max(70, DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 100)
     print("PROTON RESIDUAL ROOT-CAUSE DIAGNOSTIC (Phase 1, 1ppb plan)")
     print("=" * 100)
@@ -561,15 +564,15 @@ def main() -> int:
         "formula structure.  See "
         "docs/audits/2026-05-09-mass-table-1ppb-audit.md for the audit."
     )
-    w.add_parameter("q_0", float(Q0_STR))
-    w.add_parameter("z_markov", float(Z_MARKOV))
+    w.add_parameter("q_0", Q0_STR)
+    w.add_parameter("z_markov", mp.nstr(Z_MARKOV, DPS))
     w.add_parameter("dps_mpfr_branches", DPS)
-    w.add_parameter("V_e", float(V_e))
-    w.add_parameter("V_proton_g0", float(Vp0))
-    w.add_parameter("V_proton_g1", float(Vp1))
-    w.add_parameter("M_P_CODATA_MeV", float(M_P_MEV))
-    w.add_parameter("M_E_CODATA_MeV", float(M_E_MEV))
-    w.add_parameter("m_e_Hecke_legacy_f64", float(m_e_Hecke))
+    w.add_parameter("V_e", mp.nstr(V_e, DPS))
+    w.add_parameter("V_proton_g0", mp.nstr(Vp0, DPS))
+    w.add_parameter("V_proton_g1", mp.nstr(Vp1, DPS))
+    w.add_parameter("M_P_CODATA_MeV", mp.nstr(M_P_MEV, DPS))
+    w.add_parameter("M_E_CODATA_MeV", mp.nstr(M_E_MEV, DPS))
+    w.add_parameter("m_e_Hecke_legacy_f64", mp.nstr(m_e_Hecke, DPS))
 
     w.add_data("branch_a_legacy_f64", {**branch_a,
                                           "m_p_MeV": m_p_a_mev,

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-graded-hecke-energy-degree-bound",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:graded-hecke-energy-degree-bound",
+  "kind": "theorem",
+  "title": "Graded Hecke energy bound: $P_K(q)$ has at most as many nonzero grades as its module has degrees of generators",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-mass-spectrum-generating-function",
+    "papers/quantum-observable-universe/blocks/thm-hecke-level-one-klr"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-graded-hecke-energy-degree-bound"
+  ],
+  "cites": [
+    "references/khovanovlauda2009",
+    "references/brundankleshchev2009"
+  ],
+  "tags": [
+    "graded-hecke-energy",
+    "truncation",
+    "computational-bound",
+    "klr-module"
+  ],
+  "leanRef": "qou:MathlibExt.KLR.IsGradedModule.hom_degrees_bound",
+  "text": "graded-hecke-energy-truncation-bound.md",
+  "provenance": "authored"
+}

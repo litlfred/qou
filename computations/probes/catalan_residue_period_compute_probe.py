@@ -166,7 +166,6 @@ def verify_constant_term_identities(max_n: int = 12) -> dict[str, object]:
 
 def run_benchmark() -> dict[str, object]:
     set_compute_dps(260)
-    mp.dps = 260
 
     pi_ref = +mp.pi
     vol41_ref = mp.mpf(2) * mp.clsin(2, mp.pi / mp.mpf(3))
@@ -211,7 +210,6 @@ def run_benchmark() -> dict[str, object]:
 
     # Dedicated 85-dps timing vs 250-dps timing
     set_compute_dps(90)
-    mp.dps = 90
     t_pi85_0 = time.perf_counter_ns()
     pi_85 = eval_catalan_chord_mp(142, weight=1, prefactor=3)
     t_pi85_1 = time.perf_counter_ns()
@@ -219,7 +217,6 @@ def run_benchmark() -> dict[str, object]:
     t_vol85_1 = time.perf_counter_ns()
 
     set_compute_dps(260)
-    mp.dps = 260
     pi_85_err = abs(pi_ref - pi_85)
     vol_85_err = abs(vol41_ref - vol_85)
 

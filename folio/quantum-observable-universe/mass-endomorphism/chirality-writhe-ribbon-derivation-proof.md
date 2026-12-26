@@ -49,6 +49,8 @@ $$
   a^{\mathrm{fr}}_K(\beta) - 1 \;=\; \frac{1}{U}\sum_\lambda y_\lambda\,\chi^\lambda(\beta)\,\bigl(q^{2w\kappa_\lambda} - 1\bigr).
 $$
 
+Each factor is a multiple of $h$, since $q^{2m} - 1 = q^m(q^m - q^{-m}) = h\,q^m[m]_q$ for every integer $m$. Taking $m = w\kappa_\lambda$ gives the closed form stated after the proposition, with no remainder. Steps 2 and 3 separate its first-order part from the rest.
+
 **Step 2: each twist factor to second order, exactly.** Fix an integer $m$ and look at $f_m(q) = q^{2m} - 1 - m\,h$. It vanishes at $q = 1$, and so does its derivative there, $2m - m(1 + 1) = 0$; so $f_m$ is divisible by $(q - 1)^2$. Since $h^2 = (q - 1)^2 (q + 1)^2 / q^2$, the quotient $f_m / h^2$ has no pole at $q = 1$. Concretely, for $m = n \ge 0$,
 
 $$
@@ -80,11 +82,3 @@ $$
 The middle term is $w\,h\,\langle c\rangle_\beta$. The last term is $h^2$ times a ratio of functions regular at $q = 1$ whose denominator does not vanish there, so it is $O(h^2)$. This is the claimed expansion: the first-order coefficient is linear in the writhe and weighted by the average content.
 
 Two consequences can be read off directly. For $w = 0$, for instance an amphichiral closure, the linear term vanishes and $a^{\mathrm{fr}}_K = 1 + O(h^2)$. For a braid whose trace lies entirely in the symmetric channel of $H_2$ ($\kappa = 1$), $\langle c\rangle_\beta = 1$, and the statement's $1 + w h$ holds exactly to first order. ∎
-
-**Remarks (not part of the proof)**
-
-The eigenvalue of Step 1 is the classical statement that the full twist is central in $H_n(q)$
-and acts on the Specht module $S^\lambda$ by $q^{2\kappa_\lambda}$ \cite[Ch. 3]{mathas1999}; in a
-ribbon category it is the twist of the simple object of type $\lambda$, which is how a change of
-framing by $w$ full twists enters \cite{kassel1995}. The
-Markov trace in Wedderburn form is Jones's \cite{jones1987}.

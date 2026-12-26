@@ -57,11 +57,10 @@ structure NonCommFourierData where
     depending on a concrete `Fintype` instance.
 
     **Status.** This is the Peter–Weyl/Plancherel formula for a
-    finite-dimensional semisimple algebra. Proving it generically
-    requires Mathlib infrastructure for character orthogonality on
-    Hecke algebras that is not yet in place. We therefore state the
-    decomposition as a typeclass-style field; concrete instances
-    (e.g. for `H_n(q)` at small `n`) supply the proof.
+    finite-dimensional semisimple algebra. For the
+    Hecke algebra itself it is proved for every `n`, in
+    `QOU.MassTheory.Backing.WedderburnAsNoncommFourier.hecke_inverse_fourier`.
+    This class only names the interface; an instance supplies the proof.
 -/
 class IsInverseFourier (D : NonCommFourierData) where
   /-- Existence of a finite indexing set on which the sum is taken. -/

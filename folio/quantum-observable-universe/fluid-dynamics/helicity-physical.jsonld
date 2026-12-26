@@ -15,7 +15,8 @@
   "title": "Helicity as quantised topological charge",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-helicity-conservation",
-    "papers/quantum-observable-universe/blocks/rem-trefoil-vortex-chirality-flip"
+    "papers/quantum-observable-universe/blocks/rem-trefoil-vortex-chirality-flip",
+    "papers/quantum-observable-universe/blocks/thm-helicity-asymptotic-linking"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-helicity-conservation",
   "cites": [

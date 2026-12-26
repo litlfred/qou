@@ -12,7 +12,7 @@
   ],
   "label": "prf:kelvin-dispersion-derivation",
   "kind": "proof",
-  "title": "Proof of the $q$-deformed Kelvin dispersion",
+  "title": "Proof of the $q$-Laplacian eigenvalues and the large-$k$ estimate",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-kelvin-dispersion-derivation",
     "papers/quantum-observable-universe/blocks/def-q-navier-stokes"

@@ -124,12 +124,12 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 40
-_Q = q_at(mp.mp.dps)
-_H = _Q - 1 / _Q
-B_DEUT = AME_B_DEUTERON_MEV_VALIDATION
-B_VIRT = mp.mpf("0.066")
-R_EXP = B_DEUT / B_VIRT
+with mp.workdps(max(40, mp.mp.dps)):
+    _Q = q_at(mp.mp.dps)
+    _H = _Q - 1 / _Q
+    B_DEUT = AME_B_DEUTERON_MEV_VALIDATION
+    B_VIRT = mp.mpf("0.066")
+    R_EXP = B_DEUT / B_VIRT
 
 
 def det_factor(d):
@@ -145,6 +145,11 @@ def ratio_at(d):
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     assertions = []
     print("t7qv — can extra crossings break the forced degeneracy?")
 

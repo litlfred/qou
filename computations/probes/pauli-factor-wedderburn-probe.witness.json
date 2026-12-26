@@ -1,34 +1,34 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T11:10:02.270119+00:00",
-  "commitSha": "f2cee621a2b241599a35bfc3de9d88db3a622c88",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:15:31.326087+00:00",
+  "commitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "assertions": [
     {
       "name": "pauli_factor_equals_neg1_L_times_q_minus_2w",
-      "computed": "4.527839539413356183754559645443895890341265599069569094791307444967751e-71",
-      "expected": 0.0,
+      "computed": "6.33897535517869865725638350362145424647777183869739673270783e-71",
+      "expected": 0,
       "passed": true,
-      "tolerance": "1e-40",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-40",
       "unit": "max over 8 B_3 braids of |χ_(1^3)(β)/χ_(3)(β) − (−1)^L · q^{−2w}|",
       "source": "Spectral-form proposition + universal 1d closed form (χ_(n) = q^w, χ_(1^n) = (−1)^L q^{−w}) at n = 3 with dim_q cancellation."
     },
     {
       "name": "universal_1d_closed_form_cross_check",
-      "computed": "8.150111170944041130758207361799012602614278078325224370624353400941951e-71",
-      "expected": 0.0,
+      "computed": "1.81113581576534247350182385817755835613650623962782763791652e-70",
+      "expected": 0,
       "passed": true,
-      "tolerance": "1e-40",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-40",
       "unit": "max over 8 braids and 2 1d-irreps of |Hoefsmit character − closed form|",
       "source": "Cross-checks the 1d-irrep closed forms used to derive the F_Pauli closed form (redundant with prop:hecke-1d-irrep-closed-form-character probe)."
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 56,
   "computation": "pauli-factor-wedderburn-probe",
   "scriptFile": "pauli_factor_wedderburn_probe.py",
-  "scriptHash": "8838a5bbdbf7",
-  "scriptCommitSha": "789481516761c41a7310863b11172b81af3b6707",
+  "scriptHash": "d9a81fdf3f75",
+  "scriptCommitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,14 +36,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -56,8 +54,8 @@
   "parameters": {
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",
     "num_braids_tested": 8,
-    "max_pauli_ratio_residue": 4.527839539413356e-71,
-    "max_1d_character_residue": 8.150111170944041e-71
+    "max_pauli_ratio_residue": "6.33897535517869865725638350362e-71",
+    "max_1d_character_residue": "1.81113581576534247350182385818e-70"
   },
   "data": {
     "per_braid_results": [
@@ -66,11 +64,11 @@
         "word": "[]",
         "L_word_length": 0,
         "w_writhe": 0,
-        "chi_sym_Hoefsmit": 1.0,
-        "chi_alt_Hoefsmit": 1.0,
-        "pauli_ratio_Hoefsmit": 1.0,
-        "pauli_closed_form": 1.0,
-        "ratio_residue": 0.0,
+        "chi_sym_Hoefsmit": "1.0",
+        "chi_alt_Hoefsmit": "1.0",
+        "pauli_ratio_Hoefsmit": "1.0",
+        "pauli_closed_form": "1.0",
+        "ratio_residue": "0.0",
         "is_fermionic_by_parity": false
       },
       {
@@ -78,11 +76,11 @@
         "word": "[1]",
         "L_word_length": 1,
         "w_writhe": 1,
-        "chi_sym_Hoefsmit": 1.1099785827513808,
-        "chi_alt_Hoefsmit": -0.9009182839557415,
-        "pauli_ratio_Hoefsmit": -0.811653754365758,
-        "pauli_closed_form": -0.811653754365758,
-        "ratio_residue": 1.8111358157653425e-71,
+        "chi_sym_Hoefsmit": "1.1099785827513808075916690956107688798744991218736",
+        "chi_alt_Hoefsmit": "-0.90091828395574149216082288248109393601474162661055",
+        "pauli_ratio_Hoefsmit": "-0.81165375436575805813221482214175212491853253779651",
+        "pauli_closed_form": "-0.81165375436575805813221482214175212491853253779651",
+        "ratio_residue": "3.62227163153068494700364771636e-71",
         "is_fermionic_by_parity": true
       },
       {
@@ -90,11 +88,11 @@
         "word": "[-1]",
         "L_word_length": 1,
         "w_writhe": -1,
-        "chi_sym_Hoefsmit": 0.9009182839557415,
-        "chi_alt_Hoefsmit": -1.1099785827513808,
-        "pauli_ratio_Hoefsmit": -1.232052454166764,
-        "pauli_closed_form": -1.232052454166764,
-        "ratio_residue": 1.8111358157653425e-71,
+        "chi_sym_Hoefsmit": "0.90091828395574149216082288248109393601474162661055",
+        "chi_alt_Hoefsmit": "-1.1099785827513808075916690956107688798744991218736",
+        "pauli_ratio_Hoefsmit": "-1.232052454166763931269804513535636184849681422917",
+        "pauli_closed_form": "-1.232052454166763931269804513535636184849681422917",
+        "ratio_residue": "3.62227163153068494700364771636e-71",
         "is_fermionic_by_parity": true
       },
       {
@@ -102,11 +100,11 @@
         "word": "[1, 2]",
         "L_word_length": 2,
         "w_writhe": 2,
-        "chi_sym_Hoefsmit": 1.232052454166764,
-        "chi_alt_Hoefsmit": 0.811653754365758,
-        "pauli_ratio_Hoefsmit": 0.6587818169760303,
-        "pauli_closed_form": 0.6587818169760303,
-        "ratio_residue": 3.622271631530685e-71,
+        "chi_sym_Hoefsmit": "1.232052454166763931269804513535636184849681422917",
+        "chi_alt_Hoefsmit": "0.81165375436575805813221482214175212491853253779651",
+        "pauli_ratio_Hoefsmit": "0.65878181697603031801130373454023950184345383199649",
+        "pauli_closed_form": "0.65878181697603031801130373454023950184345383199649",
+        "ratio_residue": "4.52783953941335618375455964544e-71",
         "is_fermionic_by_parity": false
       },
       {
@@ -114,11 +112,11 @@
         "word": "[1, -2, 1, -2]",
         "L_word_length": 4,
         "w_writhe": 0,
-        "chi_sym_Hoefsmit": 1.0,
-        "chi_alt_Hoefsmit": 1.0,
-        "pauli_ratio_Hoefsmit": 1.0,
-        "pauli_closed_form": 1.0,
-        "ratio_residue": 0.0,
+        "chi_sym_Hoefsmit": "1.0",
+        "chi_alt_Hoefsmit": "1.0",
+        "pauli_ratio_Hoefsmit": "1.0",
+        "pauli_closed_form": "1.0",
+        "ratio_residue": "0.0",
         "is_fermionic_by_parity": false
       },
       {
@@ -126,11 +124,11 @@
         "word": "[1, 1, 1]",
         "L_word_length": 3,
         "w_writhe": 3,
-        "chi_sym_Hoefsmit": 1.3675518369513853,
-        "chi_alt_Hoefsmit": -0.7312337075494336,
-        "pauli_ratio_Hoefsmit": -0.5347027350564907,
-        "pauli_closed_form": -0.5347027350564907,
-        "ratio_residue": 4.527839539413356e-71,
+        "chi_sym_Hoefsmit": "1.3675518369513851879667240299093610007110975207728",
+        "chi_alt_Hoefsmit": "-0.73123370754943367404135278109510642676398980932948",
+        "pauli_ratio_Hoefsmit": "-0.53470273505649069374165349300044788090042675223264",
+        "pauli_closed_form": "-0.53470273505649069374165349300044788090042675223264",
+        "ratio_residue": "5.43340744729602742050547157453e-71",
         "is_fermionic_by_parity": true
       },
       {
@@ -138,11 +136,11 @@
         "word": "[1, 2, -1, -2]",
         "L_word_length": 4,
         "w_writhe": 0,
-        "chi_sym_Hoefsmit": 1.0,
-        "chi_alt_Hoefsmit": 1.0,
-        "pauli_ratio_Hoefsmit": 1.0,
-        "pauli_closed_form": 1.0,
-        "ratio_residue": 0.0,
+        "chi_sym_Hoefsmit": "1.0",
+        "chi_alt_Hoefsmit": "1.0",
+        "pauli_ratio_Hoefsmit": "1.0",
+        "pauli_closed_form": "1.0",
+        "ratio_residue": "0.0",
         "is_fermionic_by_parity": false
       },
       {
@@ -150,11 +148,11 @@
         "word": "[1, 2, 1, 1, 2, 1]",
         "L_word_length": 6,
         "w_writhe": 6,
-        "chi_sym_Hoefsmit": 1.870198026749108,
-        "chi_alt_Hoefsmit": 0.5347027350564907,
-        "pauli_ratio_Hoefsmit": 0.2859070148768917,
-        "pauli_closed_form": 0.2859070148768917,
-        "ratio_residue": 4.527839539413356e-71,
+        "chi_sym_Hoefsmit": "1.870198026749108017999330883898209914098494807644",
+        "chi_alt_Hoefsmit": "0.53470273505649069374165349300044788090042675223264",
+        "pauli_ratio_Hoefsmit": "0.28590701487689168189461021073869896540580669805658",
+        "pauli_closed_form": "0.28590701487689168189461021073869896540580669805658",
+        "ratio_residue": "6.33897535517869865725638350362e-71",
         "is_fermionic_by_parity": false
       }
     ]

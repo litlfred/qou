@@ -106,9 +106,9 @@ open QOU.Archimedean.BalancedMomentConfluence (balancedNormalizer qint_one)
 
 section Fibre
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-! ## q-integer fibre algebra (generic field — §7c: no `ℝ`, no ordering) -/
+/-! ## q-integer fibre algebra (any commutative ring) -/
 
 /-- One-step unfolding of the one-sided quantum integer:
 `[k+1]_q = [k]_q + q^k`. -/
@@ -410,19 +410,17 @@ theorem carrierMoment_q_one :
 /-- The first balanced kernel moment is `1`:
 `m₁ = N^bal(2) = balancedNormalizer v 2 = 1`. -/
 theorem balancedNormalizer_two (v : K) : balancedNormalizer v 2 = 1 := by
-  show (v ^ ((1 : ℕ).choose 2))⁻¹ * qfact (v ^ 2) 1 = 1
-  rw [qfact_index_one, mul_one, show (1 : ℕ).choose 2 = 0 from rfl, pow_zero,
-    inv_one]
+  show Ring.inverse v ^ ((1 : ℕ).choose 2) * qfact (v ^ 2) 1 = 1
+  rw [qfact_index_one, mul_one, show (1 : ℕ).choose 2 = 0 from rfl, pow_zero]
 
 /-- The second balanced kernel moment in the half-variable `v = q^{1/2}`:
 `m₂ = N^bal(3) = v⁻¹·[2]_{v²} = v + v⁻¹` — i.e. `q^{1/2} + q^{−1/2}`, the
 Wenzl positivity quantity. -/
-theorem balancedNormalizer_three (v : K) (hv : v ≠ 0) :
-    balancedNormalizer v 3 = v + v⁻¹ := by
-  show (v ^ ((2 : ℕ).choose 2))⁻¹ * qfact (v ^ 2) 2 = v + v⁻¹
+theorem balancedNormalizer_three (v : K) (hv : IsUnit v) :
+    balancedNormalizer v 3 = v + Ring.inverse v := by
+  show Ring.inverse v ^ ((2 : ℕ).choose 2) * qfact (v ^ 2) 2 = v + Ring.inverse v
   rw [qfact_index_two, show (2 : ℕ).choose 2 = 1 from rfl, pow_one]
-  field_simp
-  ring
+  linear_combination v * Ring.mul_inverse_cancel v hv
 
 /-- **The kernel frame's first Jacobi coefficient** (audit §3 finding 1):
 `β₁ = m₂ − m₁² = v + v⁻¹ − 1 = 1 + (v − 1)²·v⁻¹` — the Wenzl quantity
@@ -430,18 +428,17 @@ theorem balancedNormalizer_three (v : K) (hv : v ≠ 0) :
 (`β₁ − 1 = (v−1)²/v`) exact in the half-variable. This is the entire
 general-`k` kernel-frame content the audit derives (no closed form exists
 beyond `k = 1` there — honest residual, see module docstring). -/
-theorem kernel_jacobi_beta_one (v : K) (hv : v ≠ 0) :
+theorem kernel_jacobi_beta_one (v : K) (hv : IsUnit v) :
     balancedNormalizer v 3 - balancedNormalizer v 2 ^ 2
-      = 1 + (v - 1) ^ 2 * v⁻¹ := by
+      = 1 + (v - 1) ^ 2 * Ring.inverse v := by
   rw [balancedNormalizer_three v hv, balancedNormalizer_two]
-  field_simp
-  ring
+  linear_combination (2 - v) * Ring.mul_inverse_cancel v hv
 
 /-- At `v = 1` (`q = 1`) the kernel frame's `β₁` is the monic-Laguerre
 `β₁ = 1²  = 1` — the determinate archimedean (`e^{−s}ds`) pin. -/
 theorem kernel_jacobi_beta_one_at_one :
     balancedNormalizer (1 : K) 3 - balancedNormalizer (1 : K) 2 ^ 2 = 1 := by
-  rw [kernel_jacobi_beta_one (1 : K) one_ne_zero]
+  rw [kernel_jacobi_beta_one (1 : K) isUnit_one]
   simp
 
 end Fibre

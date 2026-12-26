@@ -100,12 +100,12 @@ theorem isIntegral_neg_qDelta_sq {ζ : Rˣ} {N : ℕ} (hN : 0 < N) (hζ : ζ ^ N
 
 end CommRing
 
-section Domain
+section Regular
 
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R : Type*} [CommRing R]
 
 /-- **Boundary values.** At a primitive `2(k+2)`-th root, `[k+2] = 0`: `f_{k+1}` is negligible. -/
-theorem qIntBal_boundary {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) :
+theorem qIntBal_boundary {ζ : Rˣ} (k : ℕ) (hζ : MathlibExt.RegularRoot ζ (2 * (k + 2))) :
     qIntBal ζ (k + 2) = 0 := by
   have hh := pow_half_eq_neg_one (by omega : 0 < k + 2) hζ
   have h := qDelta_mul_qInt ζ (k + 2)
@@ -114,11 +114,11 @@ theorem qIntBal_boundary {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k 
   have e2 : ((ζ ^ (-((k + 2 : ℕ) : ℤ)) : Rˣ) : R) = -1 := by
     rw [zpow_neg, zpow_natCast, hh]; simp
   rw [e1, e2, sub_self] at h
-  exact (mul_eq_zero.mp h).resolve_left (qDelta_ne_zero k hζ)
+  exact cancel_regular (qDelta_regular k hζ) (h.trans (mul_zero _).symm)
 
 /-- **Simple current.** At a primitive `2(k+2)`-th root, `[k+1] = 1`: `f_k` has quantum
 dimension one, so it is invertible (FP dimension one). -/
-theorem qIntBal_simple_current {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) :
+theorem qIntBal_simple_current {ζ : Rˣ} (k : ℕ) (hζ : MathlibExt.RegularRoot ζ (2 * (k + 2))) :
     qIntBal ζ (k + 1) = 1 := by
   have hh := pow_half_eq_neg_one (by omega : 0 < k + 2) hζ
   have h := qDelta_mul_qInt ζ (k + 1)
@@ -138,7 +138,7 @@ theorem qIntBal_simple_current {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2
   rw [e1, e2] at h
   have hq : qDelta ζ * (qIntBal ζ (k + 1) - 1) = 0 := by
     unfold qDelta at h ⊢; linear_combination h
-  exact sub_eq_zero.mp ((mul_eq_zero.mp hq).resolve_left (qDelta_ne_zero k hζ))
+  exact sub_eq_zero.mp (cancel_regular (qDelta_regular k hζ) (hq.trans (mul_zero _).symm))
 
 /-- The `A_{k+1}` fusion matrix of `f_1` on the simples `f_0, …, f_k`:
 `N_{ij} = 1` iff `|i − j| = 1`. -/
@@ -147,7 +147,7 @@ def fusionOne (k : ℕ) (i j : Fin (k + 1)) : ℕ := if i.val + 1 = j.val ∨ j.
 /-- **The quantum dimensions are a `[2]`-eigenvector of `N_{f_1}`.** For every `j ≤ k`,
 `[j] + [j+2] = [2]·[j+1]` with the boundary terms `[0] = 0` and `[k+2] = 0` dropping out: the
 vector `([1], …, [k+1])` satisfies `N_{f_1} d = [2] d`. -/
-theorem fusion_eigenvector {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2)))
+theorem fusion_eigenvector {ζ : Rˣ} (k : ℕ) (hζ : MathlibExt.RegularRoot ζ (2 * (k + 2)))
     (j : Fin (k + 1)) :
     ∑ i : Fin (k + 1), (fusionOne k j i : R) * qIntBal ζ (i.val + 1) =
       qIntBal ζ 2 * qIntBal ζ (j.val + 1) := by
@@ -194,15 +194,15 @@ theorem fusion_eigenvector {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (
 
 /-- **Global dimension divides `2(k+2)` among algebraic integers.** `−(ζ − ζ⁻¹)²` is an algebraic
 integer and `−(ζ − ζ⁻¹)² · Σ_{j=0}^{k} [j+1]² = 2(k+2)` (`globalDimSq_eq`). -/
-theorem globalDim_mul_eq {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) :
+theorem globalDim_mul_eq {ζ : Rˣ} (k : ℕ) (hζ : MathlibExt.RegularRoot ζ (2 * (k + 2))) :
     IsIntegral ℤ (-(qDelta ζ ^ 2)) ∧ IsIntegral ℤ (∑ j ∈ range (k + 1), qIntBal ζ (j + 1) ^ 2) ∧
       -(qDelta ζ ^ 2) * ∑ j ∈ range (k + 1), qIntBal ζ (j + 1) ^ 2 = 2 * ((k : R) + 2) := by
   have hN : 0 < 2 * (k + 2) := by omega
-  have hp : ζ ^ (2 * (k + 2)) = 1 := hζ.pow_eq_one
+  have hp : ζ ^ (2 * (k + 2)) = 1 := hζ.primitive.pow_eq_one
   refine ⟨isIntegral_neg_qDelta_sq hN hp, ?_, ?_⟩
   · exact IsIntegral.sum _ (fun j _ => (isIntegral_qIntBal hN hp (j + 1)).pow 2)
   · rw [neg_mul, globalDimSq_eq k hζ, neg_neg]
 
-end Domain
+end Regular
 
 end QOU.HeckeTemperleyLieb.TLFrobeniusPerron

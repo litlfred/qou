@@ -62,7 +62,7 @@ for _p in (_HERE, os.path.join(_HERE, "substrate")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-mp.dps = 65
+_WORK_DPS = 65
 
 from q_parameter import Q_MP  # noqa: E402
 from _li_2_q_util import linking_weight_family_a  # noqa: E402
@@ -80,6 +80,11 @@ def lw_closed_form_b(q: Fraction) -> Fraction:
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks: list[tuple[str, bool, str]] = []
 
     # (A) the signature fact -- inspected, not measured.

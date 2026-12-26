@@ -17,11 +17,11 @@
     "papers/quantum-observable-universe/blocks/cor-descartes-knot-eigenbasis",
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
     "papers/quantum-observable-universe/blocks/cor-descartes-braid-structure",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer"
   ],
   "cites": [
-    "references/jimbo1986",
-    "references/jones1987"
+    "references/jimbo1986"
   ],
   "text": "descartes-knot-eigenbasis-proof.md",
   "provenance": "authored"

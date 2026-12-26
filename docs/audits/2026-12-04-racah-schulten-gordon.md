@@ -66,6 +66,20 @@ Residual of the recursion, exact arithmetic, all admissible labels with j₂…j
 cases at each of q = 3/2, 5/7, 2, zero non-zero; symbolic q (sympy), labels ≤ 2: 151 cases,
 zero non-zero. These are finite checks; the Lean keeps the recursion as a cited hypothesis.
 
+## Shorter proof over every commutative ring (added 2026-12-23)
+
+The recursion now follows from the contiguous relations of the Racah sum, so the certificate
+described in the next sections is no longer used. Put S(C−1, b₃−1) for the sum with one face sum
+and one pair sum lowered. `rSum_down_down` writes the sum at j through S(C−1, b₃−1) at j and at
+j−1; `rSum_up_up` writes the first through the sums at j and j+1, and the second through the sums
+at j−1 and j. Eliminating the two lowered sums gives exactly Taylor–Woodward's coefficients
+(`MathlibExt.QuantumSixJ.racahSum_three_term`, any commutative ring, any loop value δ).
+`qSchultenGordon_AB`, `qSchultenGordon_half` and `qSchultenGordon_ring` are its values at
+δ = q + q⁻¹, with no condition on q. The files with the certificate (`RacahSchultenGordonProof.lean`
+and the earlier forms of the `Half`, `Boundary` and `Ring` files) are in the Recycle Bin, under
+`retired-blocks/2026-12-23-racah-certificate`; the theorems they proved over a field are special
+cases of `qSchultenGordon_ring`. The next three sections describe that earlier proof.
+
 ## Proof of the recursion (added 2026-12-04, `RacahSchultenGordonProof.lean`)
 
 **Theorem (`qSchultenGordon_proved`).** Let K be a field, q ∈ Kˣ with q − q⁻¹ ≠ 0 and every
@@ -131,6 +145,4 @@ form; Ito–Terwilliger's q-tetrahedron algebra (Leonard pairs) is the structure
 
 ## Open
 
-- Integrality of the recursion over ℤ[q, q⁻¹] itself is not needed (term-wise integrality
-  is proved); the field hypotheses of `qSchultenGordon_holds` could be removed by mapping
-  into the fraction field of ℤ[q, q⁻¹] if wanted.
+- Nothing on the recursion itself: the field hypotheses were removed on 2026-12-23 (above).

@@ -188,8 +188,8 @@ def main() -> int:
     typed_p, typed_n = build_nucleon(['u', 'u', 'd']), build_nucleon(['u', 'd', 'd'])
     try:
         from pyhecke.atom import NEUTRON_NF, PROTON_NF
-        from pyhecke.gram import h as _gh
-        hf = sp.Float(repr(_gh), 20)
+        from q_parameter import HA_MP
+        hf = sp.Float(str(HA_MP), 50)
         devp = max(abs(float(x.subs(h, hf)) - y) for x, y in zip(typed_p, PROTON_NF))
         devn = max(abs(float(x.subs(h, hf)) - y) for x, y in zip(typed_n, NEUTRON_NF))
         check(

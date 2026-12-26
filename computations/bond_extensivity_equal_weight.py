@@ -85,7 +85,8 @@ def main() -> int:
     print("### Derived per-bond energies ε = log(1/f_bond)  (fibre closed forms)")
     for k in ("pp", "pn", "nn"):
         print(f"     f_{k} = {float(f[k]):.6f}   ε_{k} = {float(eps[k]):.4f}")
-    spread = float(eps["nn"] / eps["pp"])
+    spread_mp = eps["nn"] / eps["pp"]
+    spread = float(spread_mp)
     print(f"     nucleon bond-energy spread  ε_nn/ε_pp = {spread:.2f}×\n")
 
     # ── coordination-number form = EQUAL-WEIGHT limit ─────────────────────────
@@ -139,16 +140,16 @@ def main() -> int:
                 "z=A−1 is a composition coincidence. The split ε_nn−ε_pp equal-weight drops is "
                 "the isospin carrier Vol, so w_n=M·Vol = (equal-weight coordination)·(isospin "
                 "bond asymmetry). Answers 'why multiplier=coordination'; not a closure. Scope-(a).")
-            wb.add_data("q0", float(q))
-            wb.add_data("f_bond", {k: float(v) for k, v in f.items()})
-            wb.add_data("eps_bond", {k: float(v) for k, v in eps.items()})
-            wb.add_data("nucleon_spread", spread)
-            wb.add_data("A3_mirror", {"B_3H": float(B_3H), "B_3He": float(B_3He),
-                                      "equal_weight": float(B_eqw),
-                                      "mirror_split_eps_nn_minus_pp": float(mirror_split)})
+            wb.add_data("q0", Q_50_DIGIT_STR)
+            wb.add_data("f_bond", {k: mp.nstr(v, 30) for k, v in f.items()})
+            wb.add_data("eps_bond", {k: mp.nstr(v, 30) for k, v in eps.items()})
+            wb.add_data("nucleon_spread", mp.nstr(spread_mp, 30))
+            wb.add_data("A3_mirror", {"B_3H": mp.nstr(B_3H, 30), "B_3He": mp.nstr(B_3He, 30),
+                                      "equal_weight": mp.nstr(B_eqw, 30),
+                                      "mirror_split_eps_nn_minus_pp": mp.nstr(mirror_split, 30)})
             wb.add_assertion(
                 name="coordination_multiplier_is_equal_weight_limit_exact_alpha_coincidence_nucleon",
-                computed=str(int(spread > 1.5)), expected="1", tolerance=0,
+                computed=str(int(spread_mp > mp.mpf("1.5"))), expected="1", tolerance=0,
                 source=(f"nucleon bond energies have a derived {spread:.2f}× spread ⇒ equal-weight "
                         "(coordination counting) fails there; it is exact only for identical α–α "
                         f"bonds. The mirror split ε_nn−ε_pp={float(mirror_split):.3f} that equal-"

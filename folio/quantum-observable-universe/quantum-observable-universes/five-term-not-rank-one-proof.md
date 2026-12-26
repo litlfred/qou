@@ -17,8 +17,8 @@ $$
 
 **Passage to $H$.** Put $f_i(x) = g_i(\varepsilon(x)) \cdot 1 \in H$. A ring homomorphism carries $x$, $y$, products, complements and the inverse of $1 - xy$ to the same expressions in $\mathbb{Q}$, so $f_1$ and $f_2$ are solutions on $H$, with the values above at $4$ and $-4$.
 
-Suppose $f_1 = c_1 f_0$ and $f_2 = c_2 f_0$ with $c_1, c_2 \in R$. Then
+Suppose $f_1 = c_1 f_0$ and $f_2 = c_2 f_0$ with $c_1, c_2 \in R$. Apply $\varepsilon$ to the values at $4$ and $-4$, and write $\gamma_i = \varepsilon(c_i \cdot 1)$. In $\mathbb{Q}$ this gives
 $$
-2 c_2 = c_2\, f_1(4) = c_1 c_2\, f_0(4) = c_1\, f_2(4) = 0 ,
+2 = \gamma_1\, \varepsilon(f_0(4)), \qquad 0 = \gamma_2\, \varepsilon(f_0(4)), \qquad 2 = \gamma_2\, \varepsilon(f_0(-4)) .
 $$
-and since $H$ has no torsion and $2 \ne 0$ in $R$, $c_2 = 0$. But then $f_2 = 0$, against $f_2(-4) = 2$. $\square$
+The first equation says $\varepsilon(f_0(4)) \ne 0$, so the second gives $\gamma_2 = 0$, against the third. The argument takes place in $\mathbb{Q}$, so nothing is asked of $R$, and $H$ may have torsion. $\square$

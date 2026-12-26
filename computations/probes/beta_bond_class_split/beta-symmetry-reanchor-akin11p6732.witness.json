@@ -1,0 +1,61 @@
+{
+  "description": "Comparison column: bond-class split of the strong edge budget vs the beta per-Z-step shortfall; model untouched, nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 1009,
+    "b_unlike_MeV": "2.2782802",
+    "b_like_MeV": "1.7955068",
+    "shortfall_MeV": "6.07",
+    "candidates": {
+      "S0 none": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "0.0",
+        "recovered_fraction": "0.0",
+        "composite_beta_median": "1.89564",
+        "composite_beta_mean": "7.09909",
+        "parent_binding_mean_rel_err": "0.137016"
+      }
+    },
+    "symmetry": {
+      "lambda=0.0": {
+        "level_constant_MeV_per_nucleon": "-1.06507",
+        "parent_err_reanchored": "0.0340371",
+        "parent_err_A_ge_91_reanchored": "0.0186581"
+      },
+      "lambda=0.25": {
+        "level_constant_MeV_per_nucleon": "-1.16149",
+        "parent_err_reanchored": "0.0310284",
+        "parent_err_A_ge_91_reanchored": "0.0176637"
+      },
+      "lambda=0.5": {
+        "level_constant_MeV_per_nucleon": "-1.25791",
+        "parent_err_reanchored": "0.0282884",
+        "parent_err_A_ge_91_reanchored": "0.0167727"
+      },
+      "lambda=0.75": {
+        "level_constant_MeV_per_nucleon": "-1.35433",
+        "parent_err_reanchored": "0.0258385",
+        "parent_err_A_ge_91_reanchored": "0.0160027"
+      },
+      "lambda=1.0": {
+        "level_constant_MeV_per_nucleon": "-1.45075",
+        "parent_err_reanchored": "0.0238862",
+        "parent_err_A_ge_91_reanchored": "0.0156605"
+      },
+      "committed_signed_mean_MeV_per_nucleon": "-1.06507"
+    },
+    "a_kin_MeV": "11.6732",
+    "kappa_ss": "2.0270661",
+    "P21_note": "see table"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T16:08:40.748037+00:00",
+  "scriptFile": "beta_symmetry_reanchor_akin_probe.py",
+  "scriptHash": "69155beb8671",
+  "commitSha": "43d745578d46de90120249280c9393bf916fbc67"
+}

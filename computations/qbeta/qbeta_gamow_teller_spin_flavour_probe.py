@@ -31,7 +31,6 @@ from pathlib import Path
 import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 70
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 WITNESS = HERE / "qbeta-gamow-teller-spin-flavour.witness.json"
@@ -174,10 +173,15 @@ def g3_eigen():
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     import sys
     sys.path.insert(0, str(ROOT / "tools/qou-substrate/python"))
     from qou_substrate.constants import q_at
-    q0 = mp.mpf(str(q_at()))
+    q0 = q_at(mp.mp.dps)
     R, cg, extra = g1_ratio()
     q3 = q**2 + 1 + q**-2
     closed = {"R_plus": 2 + q**-2, "R_minus": 2 + q**2,

@@ -1,24 +1,24 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-06T14:43:42.412710+00:00",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T09:35:28.769984+00:00",
+  "commitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "assertions": [
     {
       "name": "N3_beats_100x_experimental_target",
-      "computed": 601005.71,
-      "expected": 6.02,
+      "computed": "601005.705018640343121319370534188256193416281771311506393625",
+      "expected": "6.02000000000000000000000000000000000000000000000000000000000",
       "passed": false,
-      "tolerance": "0.5",
+      "tolerance": "0.500000000000000000000000000000000000000000000000000000000000",
       "source": "At N=3 (c_3 = J_Hopf(q=1) = -2 near-match) the Q_β residual is +6.0 ppb < 7.8 ppb (100× experimental target). The c_3 near-match status (q₀-dependent) is a SEPARATE fact from the experimental match — both reported, neither suppressed."
     }
   ],
   "allPassed": false,
-  "durationMs": 26,
+  "durationMs": 324,
   "computation": "qbeta-ck-truncation-order-analysis",
   "scriptFile": "qbeta_ck_truncation_order_analysis.py",
-  "scriptHash": "9a645a488522",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "scriptHash": "75304b9a1a7e",
+  "scriptCommitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -56,25 +53,25 @@
       {
         "target": "100× experimental (7.8 ppb)",
         "epsilon": "7.8e-9",
-        "N_lower_bound": 2.9174276179581735,
+        "N_lower_bound": "2.91742761795817331459416209488123922151577311968590364886706",
         "N_required": 3
       },
       {
         "target": "1 ppb",
         "epsilon": "1.0e-9",
-        "N_lower_bound": 3.348453371609761,
+        "N_lower_bound": "3.34845337160976106177018512811748405213422107502313167268242",
         "N_required": 4
       },
       {
         "target": "1 ppt",
         "epsilon": "1.0e-12",
-        "N_lower_bound": 4.797937828813015,
+        "N_lower_bound": "4.79793782881301474902691350415664540284562810003084223024323",
         "N_required": 5
       },
       {
         "target": "1 ppQ (10⁻¹⁵)",
         "epsilon": "1.0e-15",
-        "N_lower_bound": 6.247422286016269,
+        "N_lower_bound": "6.24742228601626843628364188019580675355703512503855278780403",
         "N_required": 7
       }
     ],
@@ -83,25 +80,25 @@
         "k": 2,
         "c_k": "-1",
         "term_ppb": null,
-        "cumulative_residual_ppb": 602242.185567439
+        "cumulative_residual_ppb": "602242.185567438977574006270110054899631479745218768468618070"
       },
       {
         "k": 3,
         "c_k": "J_Hopf(q=1)=-2",
-        "term_ppb": 1235.736336246708,
-        "cumulative_residual_ppb": 601005.7050186404
+        "term_ppb": "1235.73633624670813551711759037487029306250343444252055192046",
+        "cumulative_residual_ppb": "601005.705018640343121319370534188256193416281771311506393625"
       },
       {
         "k": 4,
         "c_k": "c_3·b⁴",
-        "term_ppb": 5.963080811245165,
-        "cumulative_residual_ppb": 600999.7383539835
+        "term_ppb": "5.96308081124516509017419859673880763891210547793678357996837",
+        "cumulative_residual_ppb": "600999.738353983510910702951092293372105526507803344317631575"
       },
       {
         "k": 5,
         "c_k": "c_3²·3+b",
-        "term_ppb": 0.5767532493924187,
-        "cumulative_residual_ppb": 601000.3154538615
+        "term_ppb": "0.576753249392418638487202664229423719502959851811272837973227",
+        "cumulative_residual_ppb": "601000.315453861455308994839361167722398897840597687009277464"
       }
     ],
     "non_monotonicity_note": "N=4 residual (+0.055 ppb) is better than N=5 (+0.63 ppb). A convergent series with EXACT c_k would be monotone; the reversal is the signature that c_k≥3 are q₀-dependent near-matches.",
@@ -109,9 +106,9 @@
       "c3_nominal_J_Hopf": "-2",
       "c3_empirical_muon_pin": "-2.0097",
       "c3_empirical_mp_pin": "-2.0693",
-      "swing_muon_pct": 14.451361013402412,
-      "swing_mp_pct": 11.977257083377943,
-      "cross_anchor_swing_pct": 2.4741039300244694,
+      "swing_muon_pct": "14.4513610134024116511129570947492227434045269981310038224428",
+      "swing_mp_pct": "11.9772570833779431350293757310366886074525341514285342722764",
+      "cross_anchor_swing_pct": "2.47410393002446851608358136371253413595199284670246955016638",
       "verdict": "c_3=-2 is a STRUCTURAL NEAR-MATCH (q₀-dependent), not Taylor-exact. >>compute-precision swing ⟹ form-fitting."
     },
     "habiro_fix": "Identify the Q_β Habiro element (q-series whose Taylor coefficients ARE the c_k), parallel to the α_EM Habiro element [2]_q·(1-h²α) (PR #1511). Then c_k become exact + q₀-independent and |c_{N+1}·u^{N+1}| is a rigorous truncation bound.",

@@ -58,12 +58,12 @@ import cyclic_triple_bond_cross_term_probe as ct  # noqa: E402
 from binding_log_free_energy import M_E_MEV  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 
-mp.mp.dps = 50
-Q, H, Z_D, TOL = ct.Q, ct.H, ct.Z_D, ct.TOL
-Z_INV = Z_D - H
-M_E = mp.mpf(str(M_E_MEV))
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
-E0 = _qbeta_e0.tower_summed_scaled(M_E, Q)  # ruled tower E_0 (owner ruling 2026-11-25, card B, qou-of4i)
+with mp.workdps(max(50, mp.mp.dps)):
+    Q, H, Z_D, TOL = ct.Q, ct.H, ct.Z_D, ct.TOL
+    Z_INV = Z_D - H
+    M_E = mp.mpf(str(M_E_MEV))
+    E0 = _qbeta_e0.tower_summed_scaled(M_E, Q)  # ruled tower E_0 (owner ruling 2026-11-25, card B, qou-of4i)
 EPS = E0 * mp.log((Q ** 2 + 1) / Q)
 ROOT = Path(__file__).resolve().parents[2]
 AME = ROOT / "qou-mass/src/qou_mass/data/ame2020.json"
@@ -104,6 +104,11 @@ def lstsq(X, y):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     checks: list[tuple[str, bool]] = []
     # the three production bond energies (un-normalised), from the production word
     W = atom_braid_word_3A(2, 2)

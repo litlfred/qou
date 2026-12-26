@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy(exact over Q(q))",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:54:24.423970+00:00",
-  "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T09:33:07.997999+00:00",
+  "commitSha": "a28252450767486fadd8e3273f745ef2d91914bd",
   "assertions": [
     {
       "name": "transcription_matches_lean_closed_form",
@@ -57,8 +57,8 @@
   "durationMs": 0,
   "computation": "h3-gram-degeneracy-block-identification",
   "scriptFile": "h3_gram_degeneracy_block_identification_probe.py",
-  "scriptHash": "ff70e14b74b3",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "9396f78dc6de",
+  "scriptCommitSha": "a28252450767486fadd8e3273f745ef2d91914bd",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -68,14 +68,12 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

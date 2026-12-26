@@ -28,7 +28,8 @@ theorem turning_tendsto (hq : 1 < q) :
       have key : ∀ k : ℕ, stepRatio q (k + 1) =
           q ^ 2 + qIntBal q 2 * ((q ^ (k + 1))⁻¹ / qIntBal q (k + 1)) := by
         intro k
-        have g := step_limit_gap q hq0 (k + 1)
+        have g := step_limit_gap q (k + 1)
+        rw [Ring.inverse_eq_inv', inv_pow] at g
         have p := (qIntBal_pos hq k).ne'
         simp only [stepRatio]
         rw [← mul_div_assoc, ← g]

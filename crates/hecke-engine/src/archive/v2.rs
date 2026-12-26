@@ -145,353 +145,404 @@ impl std::fmt::Debug for PackedWord {
 }
 
 pub use rustc_hash::FxHashMap;
-use serde_json;
 use std::time::Instant;
 
-/// Memory-efficient Hecke element using packed words.
-struct HeckeElem {
-    terms: FxHashMap<PackedWord, f64>,
-}
+#[cfg(feature = "mpfr")]
+mod mpfr_engine {
+    use super::*;
+    use rug::ops::Pow;
+    use rug::Float;
 
-impl HeckeElem {
-    fn new() -> Self { Self { terms: FxHashMap::default() } }
-    fn identity() -> Self { let mut h = Self::new(); h.terms.insert(PackedWord::EMPTY, 1.0); h }
-    fn n_terms(&self) -> usize { self.terms.len() }
-    fn clean(&mut self) { self.terms.retain(|_, c| c.abs() > 1e-15); }
+    const PREC: u32 = 192;
 
-    fn histogram(&self) -> Vec<usize> {
-        let mx = self.terms.keys().map(|w| w.len()).max().unwrap_or(0);
-        let mut h = vec![0usize; mx + 1];
-        for w in self.terms.keys() { h[w.len()] += 1; }
-        h
+    fn fz() -> Float { Float::with_val(PREC, 0u32) }
+    fn f1() -> Float { Float::with_val(PREC, 1u32) }
+    fn eps() -> Float { Float::with_val(PREC, Float::parse("1e-45").unwrap()) }
+    fn fstr(x: &Float, digits: usize) -> String { x.to_string_radix(10, Some(digits)) }
+    fn add_entry(map: &mut FxHashMap<PackedWord, Float>, key: PackedWord, delta: Float) {
+        map.entry(key)
+            .and_modify(|v| *v += &delta)
+            .or_insert(delta);
     }
 
-    fn memory_bytes(&self) -> usize {
-        // FxHashMap overhead: ~48 bytes per entry (key + value + hash + padding)
-        self.terms.len() * 48
-    }
-}
-
-#[derive(Default, Clone)]
-struct PauliAcc {
-    tr_alt: f64, tr_sym: f64, net: f64,
-}
-
-impl PauliAcc {
-    fn add(&mut self, coeff: f64, word_len: usize, q: f64, qi: f64) {
-        self.tr_alt += coeff * (-qi).powi(word_len as i32);
-        self.tr_sym += coeff * q.powi(word_len as i32);
-        self.net += coeff;
-    }
-    fn from_elem(elem: &HeckeElem, q: f64, qi: f64) -> Self {
-        let mut acc = Self::default();
-        for (w, &c) in &elem.terms { acc.add(c, w.len(), q, qi); }
-        acc
-    }
-    fn merge(&mut self, other: &PauliAcc) {
-        self.tr_alt += other.tr_alt;
-        self.tr_sym += other.tr_sym;
-        self.net += other.net;
-    }
-}
-
-struct Engine {
-    ha: f64, s: f64, z: f64, q: f64, qi: f64,
-}
-
-impl Engine {
-    fn new(q: f64) -> Self {
-        let qi = 1.0/q;
-        Self { ha: q-qi, s: q.sqrt()-qi.sqrt(), z: 1.0/(q.sqrt()+qi.sqrt()), q, qi }
+    /// Memory-efficient Hecke element using packed words (192-bit MPFR coefficients).
+    struct HeckeElem {
+        terms: FxHashMap<PackedWord, Float>,
     }
 
-    /// Crossing coefficients (c, d) for T(c,d) = c·σ + d·𝟏.
-    /// From σ⁻¹ = σ − (q − q⁻¹): pp→(1,0), nn→(1,−HA), pn→(1,−HA/2).
-    fn crossing_coeffs(&self, ti: u8, tj: u8) -> (f64, f64) {
-        match (ti, tj) {
-            (b'p', b'p') => (1.0, 0.0),
-            (b'n', b'n') => (1.0, -self.ha),
-            _ => (1.0, -self.ha / 2.0),
+    impl HeckeElem {
+        fn new() -> Self { Self { terms: FxHashMap::default() } }
+        fn identity() -> Self { let mut h = Self::new(); h.terms.insert(PackedWord::EMPTY, f1()); h }
+        fn n_terms(&self) -> usize { self.terms.len() }
+        fn clean(&mut self) {
+            let cut = eps();
+            self.terms.retain(|_, c| c.clone().abs() > cut);
+        }
+
+        fn histogram(&self) -> Vec<usize> {
+            let mx = self.terms.keys().map(|w| w.len()).max().unwrap_or(0);
+            let mut h = vec![0usize; mx + 1];
+            for w in self.terms.keys() { h[w.len()] += 1; }
+            h
+        }
+
+        fn memory_bytes(&self) -> usize {
+            self.terms.len() * 64
         }
     }
 
-    /// Multiply and reduce: the hot path.
-    /// For each existing term w (already reduced), produce:
-    ///   d·w (stays reduced) and c·(w·gen) (needs junction check).
-    fn multiply_and_reduce(&self, elem: &mut HeckeElem, gen: u8, c: f64, d: f64) {
-        let old: Vec<(PackedWord, f64)> = elem.terms.drain().collect();
-        let mut unreduced: Vec<(PackedWord, f64)> = Vec::new();
+    #[derive(Clone)]
+    struct PauliAcc {
+        tr_alt: Float,
+        tr_sym: Float,
+        net: Float,
+    }
 
-        for (w, coeff) in old {
-            if d.abs() > 1e-15 {
-                *elem.terms.entry(w).or_insert(0.0) += coeff * d;
-            }
-            if c.abs() > 1e-15 {
-                let Some(wg) = w.push(gen) else { continue };
-                // Junction check: only last 2-3 chars
-                if wg.junction_reduction().is_some() {
-                    unreduced.push((wg, coeff * c));
-                } else {
-                    *elem.terms.entry(wg).or_insert(0.0) += coeff * c;
+    impl PauliAcc {
+        fn zero() -> Self { Self { tr_alt: fz(), tr_sym: fz(), net: fz() } }
+        fn add(&mut self, coeff: &Float, word_len: usize, q: &Float, qi: &Float) {
+            let neg_qi = Float::with_val(PREC, -qi);
+            let p_alt = Float::with_val(PREC, neg_qi.pow(word_len as u32));
+            let p_sym = Float::with_val(PREC, q.clone().pow(word_len as u32));
+            self.tr_alt += Float::with_val(PREC, coeff * &p_alt);
+            self.tr_sym += Float::with_val(PREC, coeff * &p_sym);
+            self.net += coeff;
+        }
+        fn from_elem(elem: &HeckeElem, q: &Float, qi: &Float) -> Self {
+            let mut acc = Self::zero();
+            for (w, c) in &elem.terms { acc.add(c, w.len(), q, qi); }
+            acc
+        }
+        fn merge(&mut self, other: &PauliAcc) {
+            self.tr_alt += &other.tr_alt;
+            self.tr_sym += &other.tr_sym;
+            self.net += &other.net;
+        }
+    }
+
+    struct Engine {
+        ha: Float,
+        _s: Float,
+        z: Float,
+        q: Float,
+        qi: Float,
+    }
+
+    impl Engine {
+        fn new(q: Float) -> Self {
+            let qi = Float::with_val(PREC, 1u32) / &q;
+            let ha = Float::with_val(PREC, &q - &qi);
+            let sq = Float::with_val(PREC, q.sqrt_ref());
+            let sqi = Float::with_val(PREC, qi.sqrt_ref());
+            let s = Float::with_val(PREC, &sq - &sqi);
+            let denom = Float::with_val(PREC, &sq + &sqi);
+            let z = Float::with_val(PREC, 1u32) / denom;
+            Self { ha, _s: s, z, q, qi }
+        }
+
+        /// Crossing coefficients (c, d) for T(c,d) = c·σ + d·𝟏.
+        /// From σ⁻¹ = σ − (q − q⁻¹): pp→(1,0), nn→(1,−HA), pn→(1,−HA/2).
+        fn crossing_coeffs(&self, ti: u8, tj: u8) -> (Float, Float) {
+            match (ti, tj) {
+                (b'p', b'p') => (f1(), fz()),
+                (b'n', b'n') => (f1(), Float::with_val(PREC, -&self.ha)),
+                _ => {
+                    let neg_ha = Float::with_val(PREC, -&self.ha);
+                    (f1(), Float::with_val(PREC, neg_ha / 2u32))
                 }
             }
         }
 
-        // Process unreduced terms
-        self.reduce_batch(elem, unreduced);
-    }
+        fn multiply_and_reduce(&self, elem: &mut HeckeElem, gen: u8, c: &Float, d: &Float) {
+            let old: Vec<(PackedWord, Float)> = elem.terms.drain().collect();
+            let mut unreduced: Vec<(PackedWord, Float)> = Vec::new();
+            let cut = eps();
+            let d_nz = d.clone().abs() > cut;
+            let c_nz = c.clone().abs() > cut;
 
-    /// Reduce a batch of unreduced terms, routing results back.
-    fn reduce_batch(&self, elem: &mut HeckeElem, mut batch: Vec<(PackedWord, f64)>) {
-        let mut next_batch: Vec<(PackedWord, f64)> = Vec::new();
-
-        while !batch.is_empty() {
-            // Consolidate: merge same-word entries
-            let mut consolidated: FxHashMap<PackedWord, f64> = FxHashMap::default();
-            for (w, c) in batch.drain(..) {
-                *consolidated.entry(w).or_insert(0.0) += c;
+            for (w, coeff) in old {
+                if d_nz {
+                    add_entry(&mut elem.terms, w, Float::with_val(PREC, &coeff * d));
+                }
+                if c_nz {
+                    let Some(wg) = w.push(gen) else { continue };
+                    let prod = Float::with_val(PREC, &coeff * c);
+                    if wg.junction_reduction().is_some() {
+                        unreduced.push((wg, prod));
+                    } else {
+                        add_entry(&mut elem.terms, wg, prod);
+                    }
+                }
             }
 
-            for (word, coeff) in consolidated {
-                if coeff.abs() < 1e-15 { continue; }
+            self.reduce_batch(elem, unreduced);
+        }
 
-                // Try junction first (fast), then full scan (fallback)
-                let reduction = word.junction_reduction()
-                    .or_else(|| word.find_reduction());
+        fn reduce_batch(&self, elem: &mut HeckeElem, mut batch: Vec<(PackedWord, Float)>) {
+            let mut next_batch: Vec<(PackedWord, Float)> = Vec::new();
+            let cut = eps();
 
-                if let Some((pos, rule)) = reduction {
-                    match rule {
-                        0 => {
-                            let (w1, w2) = word.hecke_reduce(pos);
-                            // w1 might need further reduction
-                            if w1.junction_reduction().is_some() || w1.find_reduction().is_some() {
-                                next_batch.push((w1, coeff * self.ha));
-                            } else {
-                                *elem.terms.entry(w1).or_insert(0.0) += coeff * self.ha;
+            while !batch.is_empty() {
+                let mut consolidated: FxHashMap<PackedWord, Float> = FxHashMap::default();
+                for (w, c) in batch.drain(..) {
+                    add_entry(&mut consolidated, w, c);
+                }
+
+                for (word, coeff) in consolidated {
+                    if coeff.clone().abs() < cut { continue; }
+
+                    let reduction = word.junction_reduction()
+                        .or_else(|| word.find_reduction());
+
+                    if let Some((pos, rule)) = reduction {
+                        match rule {
+                            0 => {
+                                let (w1, w2) = word.hecke_reduce(pos);
+                                let c_ha = Float::with_val(PREC, &coeff * &self.ha);
+                                if w1.junction_reduction().is_some() || w1.find_reduction().is_some() {
+                                    next_batch.push((w1, c_ha));
+                                } else {
+                                    add_entry(&mut elem.terms, w1, c_ha);
+                                }
+                                if w2.junction_reduction().is_some() || w2.find_reduction().is_some() {
+                                    next_batch.push((w2, coeff));
+                                } else {
+                                    add_entry(&mut elem.terms, w2, coeff);
+                                }
                             }
-                            if w2.junction_reduction().is_some() || w2.find_reduction().is_some() {
-                                next_batch.push((w2, coeff));
-                            } else {
-                                *elem.terms.entry(w2).or_insert(0.0) += coeff;
+                            1 => {
+                                let w = word.swap(pos);
+                                if w.find_reduction().is_some() {
+                                    next_batch.push((w, coeff));
+                                } else {
+                                    add_entry(&mut elem.terms, w, coeff);
+                                }
                             }
+                            2 => {
+                                let a = word.get(pos);
+                                let b = word.get(pos+1);
+                                let mask = !(0xFFFu128 << (pos * 4));
+                                let raw = (word.0 & mask)
+                                    | ((b as u128) << (pos * 4))
+                                    | ((a as u128) << ((pos + 1) * 4))
+                                    | ((b as u128) << ((pos + 2) * 4));
+                                let w = PackedWord(raw);
+                                if w.find_reduction().is_some() {
+                                    next_batch.push((w, coeff));
+                                } else {
+                                    add_entry(&mut elem.terms, w, coeff);
+                                }
+                            }
+                            _ => unreachable!(),
                         }
-                        1 => {
-                            let w = word.swap(pos);
-                            if w.find_reduction().is_some() {
-                                next_batch.push((w, coeff));
-                            } else {
-                                *elem.terms.entry(w).or_insert(0.0) += coeff;
-                            }
-                        }
-                        2 => {
-                            // YB: (a,b,a) → (b,a,b) at positions pos, pos+1, pos+2
-                            let a = word.get(pos);
-                            let b = word.get(pos+1);
-                            // Clear the 3 positions and set new values
-                            let mask = !(0xFFFu128 << (pos * 4)); // clear 12 bits at pos
-                            let raw = (word.0 & mask)
-                                | ((b as u128) << (pos * 4))
-                                | ((a as u128) << ((pos + 1) * 4))
-                                | ((b as u128) << ((pos + 2) * 4));
-                            let w = PackedWord(raw);
-                            if w.find_reduction().is_some() {
-                                next_batch.push((w, coeff));
-                            } else {
-                                *elem.terms.entry(w).or_insert(0.0) += coeff;
-                            }
-                        }
-                        _ => unreachable!(),
+                    } else {
+                        add_entry(&mut elem.terms, word, coeff);
+                    }
+                }
+
+                std::mem::swap(&mut batch, &mut next_batch);
+            }
+
+            elem.clean();
+        }
+
+        fn build_pauli(&self, z: usize, n: usize, quotient_after_a: usize) -> (HeckeElem, PauliAcc) {
+            let a = z + n;
+            assert!(a <= 16, "PackedWord supports A ≤ 16");
+            let mut types = vec![b'p'; z];
+            types.extend(vec![b'n'; n]);
+            let mut elem = HeckeElem::identity();
+            let mut accum = PauliAcc::zero();
+            let t0 = Instant::now();
+
+            for k in 1..a {
+                for i in 0..k {
+                    let (c, d) = self.crossing_coeffs(types[i], types[k]);
+                    self.multiply_and_reduce(&mut elem, i as u8, &c, &d);
+                }
+
+                if elem.n_terms() > 10000 {
+                    let ms = t0.elapsed().as_millis();
+                    eprintln!("  strand {}/{}: {} terms, {}MB, {}.{}s",
+                        k, a-1, elem.n_terms(),
+                        elem.memory_bytes() / 1_000_000,
+                        ms / 1000, (ms % 1000) / 100);
+                }
+
+                if a > quotient_after_a && k < a - 1 {
+                    let removed = self.apply_quotient_pauli(&mut elem);
+                    accum.merge(&removed);
+                }
+            }
+
+            (elem, accum)
+        }
+
+        fn apply_quotient_pauli(&self, elem: &mut HeckeElem) -> PauliAcc {
+            let mut removed = PauliAcc::zero();
+            let cut = eps();
+            loop {
+                let mut words: Vec<PackedWord> = elem.terms.keys()
+                    .filter(|w| w.len() >= 2 && elem.terms[w].clone().abs() > cut)
+                    .copied().collect();
+                words.sort_unstable_by(|a, b| b.len().cmp(&a.len()));
+                let mut found = false;
+                for &word in &words {
+                    let prefix = word.drop_last();
+                    if elem.terms.get(&prefix).map_or(false, |c| c.clone().abs() > cut) {
+                        let coeff = elem.terms.remove(&word).unwrap_or_else(fz);
+                        removed.add(&coeff, word.len(), &self.q, &self.qi);
+                        found = true; break;
+                    }
+                }
+                if !found { break; }
+            }
+            loop {
+                let adj: Vec<PackedWord> = elem.terms.keys()
+                    .filter(|w| w.len() == 2 && elem.terms[w].clone().abs() > cut && w.get(1) == w.get(0) + 1)
+                    .copied().collect();
+                let mut found = false;
+                for &word in &adj {
+                    let Some(sigma_j) = PackedWord::EMPTY.push(word.get(1)) else { continue };
+                    if elem.terms.get(&sigma_j).map_or(false, |c| c.clone().abs() > cut) {
+                        let coeff = elem.terms.remove(&word).unwrap_or_else(fz);
+                        removed.add(&coeff, 2, &self.q, &self.qi);
+                        found = true; break;
+                    }
+                }
+                if !found { break; }
+            }
+            elem.clean();
+            removed
+        }
+
+        #[allow(dead_code)]
+        fn generator_volumes(&self, z: usize, n: usize) -> Vec<Float> {
+            let a = z + n;
+            let mut types = vec![b'p'; z]; types.extend(vec![b'n'; n]);
+            (0..a-1).map(|i| {
+                let mut m = [[f1(), fz()], [fz(), f1()]];
+                for j in (i+1)..a {
+                    let (c, d) = self.crossing_coeffs(types[i], types[j]);
+                    let t00 = Float::with_val(PREC, &c * &self.ha) + &d;
+                    let t = [[t00, c.clone()], [c, d]];
+                    let m00 = Float::with_val(PREC, &m[0][0] * &t[0][0]) + Float::with_val(PREC, &m[0][1] * &t[1][0]);
+                    let m01 = Float::with_val(PREC, &m[0][0] * &t[0][1]) + Float::with_val(PREC, &m[0][1] * &t[1][1]);
+                    let m10 = Float::with_val(PREC, &m[1][0] * &t[0][0]) + Float::with_val(PREC, &m[1][1] * &t[1][0]);
+                    let m11 = Float::with_val(PREC, &m[1][0] * &t[0][1]) + Float::with_val(PREC, &m[1][1] * &t[1][1]);
+                    m = [[m00, m01], [m10, m11]];
+                }
+                Float::with_val(PREC, &self.z * &m[0][0]) + &m[1][0]
+            }).collect()
+        }
+    }
+
+    fn is_palindromic(h: &[usize]) -> bool { let n=h.len(); (0..n/2).all(|i| h[i]==h[n-1-i]) }
+
+    fn nucleus_name(z: usize, n: usize) -> String {
+        let a=z+n;
+        let s=match z {1=>"H",2=>"He",3=>"Li",4=>"Be",5=>"B",6=>"C",7=>"N",8=>"O",9=>"F",10=>"Ne",_=>"?"};
+        format!("{}{}({},{})", a, s, z, n)
+    }
+
+    pub fn run() {
+        let args: Vec<String> = std::env::args().collect();
+        let q0 = qou_constants::q0::proton(PREC);
+        let engine = Engine::new(q0);
+        let zero_cut = Float::with_val(PREC, Float::parse("1e-40").unwrap());
+
+        if args.len() < 2 {
+            eprintln!("Usage: hecke-engine-v2 [pauli Z N | pauli A_max | bench A]");
+            std::process::exit(1);
+        }
+
+        match args[1].as_str() {
+            "pauli" => {
+                let z: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(0);
+                let n: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(0);
+
+                if z > 0 && n > 0 {
+                    let a = z + n;
+                    let t0 = Instant::now();
+                    let use_q = if a <= 10 { 999 } else { 10 };
+                    let (elem, accum) = engine.build_pauli(z, n, use_q);
+
+                    let kept = PauliAcc::from_elem(&elem, &engine.q, &engine.qi);
+                    let tr_alt = Float::with_val(PREC, &kept.tr_alt + &accum.tr_alt);
+                    let net = Float::with_val(PREC, &kept.net + &accum.net);
+                    let f = if net.clone().abs() > zero_cut {
+                        Float::with_val(PREC, &tr_alt / &net).abs()
+                    } else { fz() };
+                    let hist = elem.histogram();
+                    let pal = is_palindromic(&hist);
+                    let ms = t0.elapsed().as_millis();
+                    let mb = elem.memory_bytes();
+
+                    println!("{}: A={}, {} terms, {}.{}MB, pal={}, F_Pauli={}, {}ms",
+                        nucleus_name(z,n), a, elem.n_terms(),
+                        mb / 1_000_000, (mb % 1_000_000) / 100_000,
+                        if pal {"Y"} else {"N"}, fstr(&f, 12), ms);
+                    if accum.net.clone().abs() > Float::with_val(PREC, Float::parse("1e-10").unwrap()) {
+                        println!("  (with accumulation: kept={} + accum={})",
+                            fstr(&kept.net, 8), fstr(&accum.net, 8));
                     }
                 } else {
-                    *elem.terms.entry(word).or_insert(0.0) += coeff;
+                    let a_max: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(8);
+                    println!("PAULI TABLE (packed words, A ≤ {}, 192-bit MPFR)", a_max);
+                    println!("{:>12} {:>3} {:>3} {:>3} {:>10} {:>8} {:>3} {:>14} {:>8}",
+                        "Nucleus","Z","N","A","Terms","MB","Pal","F_Pauli","Time");
+                    println!("{}", "-".repeat(79));
+
+                    for zz in 1..=a_max {
+                        let n_min = if zz<=1 {1} else {zz.saturating_sub(1)};
+                        for nn in n_min..=(zz+2) {
+                            let a = zz+nn;
+                            if a < 2 || a > a_max || nn+1 < zz { continue; }
+                            let t0 = Instant::now();
+                            let use_q = if a <= 10 { 999 } else { 10 };
+                            let (elem, accum) = engine.build_pauli(zz, nn, use_q);
+                            let kept = PauliAcc::from_elem(&elem, &engine.q, &engine.qi);
+                            let tr_alt = Float::with_val(PREC, &kept.tr_alt + &accum.tr_alt);
+                            let net = Float::with_val(PREC, &kept.net + &accum.net);
+                            let f = if net.clone().abs() > zero_cut {
+                                Float::with_val(PREC, &tr_alt / &net).abs()
+                            } else { fz() };
+                            let hist = elem.histogram();
+                            let pal = is_palindromic(&hist);
+                            let ms = t0.elapsed().as_millis();
+                            let mb = elem.memory_bytes();
+                            println!("{:>12} {:>3} {:>3} {:>3} {:>10} {:>6}.{} {:>3} {:>14} {:>6}ms",
+                                nucleus_name(zz,nn),zz,nn,a,elem.n_terms(),
+                                mb / 1_000_000, (mb % 1_000_000) / 100_000,
+                                if pal {"Y"} else {" "}, fstr(&f, 10), ms);
+                        }
+                    }
                 }
             }
 
-            std::mem::swap(&mut batch, &mut next_batch);
+            "bench" => {
+                let a: usize = args[2].parse().unwrap();
+                let z = a / 2; let n = a - z;
+                println!("Benchmark: N({},{}) A={}", z, n, a);
+                let t0 = Instant::now();
+                let (elem, _) = engine.build_pauli(z, n, 999);
+                let ms = t0.elapsed().as_millis();
+                let mb = elem.memory_bytes();
+                println!("  {} terms, {}.{}MB, {}ms",
+                    elem.n_terms(), mb / 1_000_000, (mb % 1_000_000) / 100_000, ms);
+            }
+
+            _ => { eprintln!("Unknown: {}", args[1]); std::process::exit(1); }
         }
-
-        elem.clean();
     }
-
-    /// Build nucleus with Pauli tracking and optional quotient.
-    fn build_pauli(&self, z: usize, n: usize, quotient_after_a: usize) -> (HeckeElem, PauliAcc) {
-        let a = z + n;
-        assert!(a <= 16, "PackedWord supports A ≤ 16");
-        let mut types = vec![b'p'; z];
-        types.extend(vec![b'n'; n]);
-        let mut elem = HeckeElem::identity();
-        let mut accum = PauliAcc::default();
-        let t0 = Instant::now();
-
-        for k in 1..a {
-            for i in 0..k {
-                let (c, d) = self.crossing_coeffs(types[i], types[k]);
-                self.multiply_and_reduce(&mut elem, i as u8, c, d);
-            }
-
-            // Progress
-            if elem.n_terms() > 10000 {
-                eprintln!("  strand {}/{}: {} terms, {:.0}MB, {:.1}s",
-                    k, a-1, elem.n_terms(),
-                    elem.memory_bytes() as f64 / 1e6,
-                    t0.elapsed().as_secs_f64());
-            }
-
-            // Quotient at strand boundaries for large A
-            if a > quotient_after_a && k < a - 1 {
-                let removed = self.apply_quotient_pauli(&mut elem);
-                accum.merge(&removed);
-            }
-        }
-        // no extra newline needed since we use eprintln now
-
-        (elem, accum)
-    }
-
-    /// Apply I₉+I₈ quotient, return Pauli data of removed terms.
-    fn apply_quotient_pauli(&self, elem: &mut HeckeElem) -> PauliAcc {
-        let mut removed = PauliAcc::default();
-        // I₉: strip longest chains
-        loop {
-            let mut words: Vec<PackedWord> = elem.terms.keys()
-                .filter(|w| w.len() >= 2 && elem.terms[w].abs() > 1e-15)
-                .copied().collect();
-            words.sort_unstable_by(|a, b| b.len().cmp(&a.len()));
-            let mut found = false;
-            for &word in &words {
-                let prefix = word.drop_last();
-                if elem.terms.get(&prefix).map_or(false, |c| c.abs() > 1e-15) {
-                    let coeff = elem.terms.remove(&word).unwrap_or(0.0);
-                    removed.add(coeff, word.len(), self.q, self.qi);
-                    found = true; break;
-                }
-            }
-            if !found { break; }
-        }
-        // I₈: adjacency
-        loop {
-            let adj: Vec<PackedWord> = elem.terms.keys()
-                .filter(|w| w.len() == 2 && elem.terms[w].abs() > 1e-15 && w.get(1) == w.get(0) + 1)
-                .copied().collect();
-            let mut found = false;
-            for &word in &adj {
-                let Some(sigma_j) = PackedWord::EMPTY.push(word.get(1)) else { continue };
-                if elem.terms.get(&sigma_j).map_or(false, |c| c.abs() > 1e-15) {
-                    let coeff = elem.terms.remove(&word).unwrap_or(0.0);
-                    removed.add(coeff, 2, self.q, self.qi);
-                    found = true; break;
-                }
-            }
-            if !found { break; }
-        }
-        elem.clean();
-        removed
-    }
-
-    fn generator_volumes(&self, z: usize, n: usize) -> Vec<f64> {
-        let a = z+n;
-        let mut types = vec![b'p'; z]; types.extend(vec![b'n'; n]);
-        (0..a-1).map(|i| {
-            let mut m = [[1.0,0.0],[0.0,1.0]];
-            for j in (i+1)..a {
-                let (c,d) = self.crossing_coeffs(types[i], types[j]);
-                let t = [[c*self.ha+d,c],[c,d]];
-                m = [[m[0][0]*t[0][0]+m[0][1]*t[1][0], m[0][0]*t[0][1]+m[0][1]*t[1][1]],
-                     [m[1][0]*t[0][0]+m[1][1]*t[1][0], m[1][0]*t[0][1]+m[1][1]*t[1][1]]];
-            }
-            self.z*m[0][0]+m[1][0]
-        }).collect()
-    }
-}
-
-fn is_palindromic(h: &[usize]) -> bool { let n=h.len(); (0..n/2).all(|i| h[i]==h[n-1-i]) }
-
-fn nucleus_name(z: usize, n: usize) -> String {
-    let a=z+n;
-    let s=match z {1=>"H",2=>"He",3=>"Li",4=>"Be",5=>"B",6=>"C",7=>"N",8=>"O",9=>"F",10=>"Ne",_=>"?"};
-    format!("{}{}({},{})", a, s, z, n)
 }
 
 fn main() {
-    let args: Vec<String> = std::env::args().collect();
-    // Substrate parameter q₀ — derived from Vol(4_1)/m_μ/m_e.
-    // Single source of truth: q_parameter.py. This must match.
-    const Q0: f64 = 1.10998;
-    let engine = Engine::new(Q0);
-
-    if args.len() < 2 {
-        eprintln!("Usage: hecke-engine-v2 [pauli Z N | pauli A_max | bench A]");
+    #[cfg(feature = "mpfr")]
+    mpfr_engine::run();
+    #[cfg(not(feature = "mpfr"))]
+    {
+        eprintln!("archive/v2 requires the `mpfr` feature (rug + qou-constants/mpfr).");
         std::process::exit(1);
-    }
-
-    match args[1].as_str() {
-        "pauli" => {
-            let z: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(0);
-            let n: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(0);
-
-            if z > 0 && n > 0 {
-                let a = z + n;
-                let t0 = Instant::now();
-                let use_q = if a <= 10 { 999 } else { 10 };
-                let (elem, accum) = engine.build_pauli(z, n, use_q);
-
-                let mut kept = PauliAcc::from_elem(&elem, engine.q, engine.qi);
-                let tr_alt = kept.tr_alt + accum.tr_alt;
-                let net = kept.net + accum.net;
-                let f = if net.abs() > 1e-30 { tr_alt.abs() / net.abs() } else { 0.0 };
-                let hist = elem.histogram();
-                let pal = is_palindromic(&hist);
-                let ms = t0.elapsed().as_millis();
-
-                println!("{}: A={}, {} terms, {:.1}MB, pal={}, F_Pauli={:.6}, {}ms",
-                    nucleus_name(z,n), a, elem.n_terms(),
-                    elem.memory_bytes() as f64 / 1e6,
-                    if pal {"Y"} else {"N"}, f, ms);
-                if accum.net.abs() > 1e-10 {
-                    println!("  (with accumulation: kept={:.4} + accum={:.4})", kept.net, accum.net);
-                }
-            } else {
-                let a_max: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(8);
-                println!("PAULI TABLE (packed words, A ≤ {})", a_max);
-                println!("{:>12} {:>3} {:>3} {:>3} {:>10} {:>8} {:>3} {:>10} {:>8}",
-                    "Nucleus","Z","N","A","Terms","MB","Pal","F_Pauli","Time");
-                println!("{}", "-".repeat(75));
-
-                for zz in 1..=a_max {
-                    let n_min = if zz<=1 {1} else {zz.saturating_sub(1)};
-                    for nn in n_min..=(zz+2) {
-                        let a = zz+nn;
-                        if a < 2 || a > a_max || nn+1 < zz { continue; }
-                        let t0 = Instant::now();
-                        let use_q = if a <= 10 { 999 } else { 10 };
-                        let (elem, accum) = engine.build_pauli(zz, nn, use_q);
-                        let mut kept = PauliAcc::from_elem(&elem, engine.q, engine.qi);
-                        let tr_alt = kept.tr_alt + accum.tr_alt;
-                        let net = kept.net + accum.net;
-                        let f = if net.abs()>1e-30 { tr_alt.abs()/net.abs() } else { 0.0 };
-                        let hist = elem.histogram();
-                        let pal = is_palindromic(&hist);
-                        let ms = t0.elapsed().as_millis();
-                        println!("{:>12} {:>3} {:>3} {:>3} {:>10} {:>8.1} {:>3} {:>10.6} {:>6}ms",
-                            nucleus_name(zz,nn),zz,nn,a,elem.n_terms(),
-                            elem.memory_bytes() as f64/1e6,
-                            if pal {"Y"} else {" "}, f, ms);
-                    }
-                }
-            }
-        }
-
-        "bench" => {
-            let a: usize = args[2].parse().unwrap();
-            let z = a / 2; let n = a - z;
-            println!("Benchmark: N({},{}) A={}", z, n, a);
-            let t0 = Instant::now();
-            let (elem, _) = engine.build_pauli(z, n, 999);
-            let ms = t0.elapsed().as_millis();
-            println!("  {} terms, {:.1}MB, {}ms",
-                elem.n_terms(), elem.memory_bytes() as f64/1e6, ms);
-        }
-
-        _ => { eprintln!("Unknown: {}", args[1]); std::process::exit(1); }
     }
 }

@@ -30,7 +30,7 @@ theorem proton_muon_stokes_ahat_and_factor_two_proof_steps
     (hloop : ∀ v : V, w v v = 0)
     (hsym : ∀ x y : V, w x y = w y x)
     (hreg : ∀ x : V, (∑ y : V, w x y) = d)
-    {F : Type*} [Field F] (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0) :
+    {F : Type*} [CommRing F] :
     (heckeStepUnit qU = ((qU : R) + 1) * hbarQUnit qU ∧
       ((u : R) - (↑u⁻¹ : R)) ^ 2 = ((u ^ 2 : Rˣ) : R) * (hbarQUnit (u ^ 2)) ^ 2) ∧
     ((2 * γ 2) * (210 * γ 0) = 210 * (γ 1 * γ 1) ∧
@@ -40,15 +40,15 @@ theorem proton_muon_stokes_ahat_and_factor_two_proof_steps
         (2 * γ 8) * (210 * γ 0) = 0) ∧
     ((Fintype.card V : R) * d = 2 * unorderedBondSum w ∧
       2 * (4 * vTetQuarter) = 8 * vTetQuarter) ∧
-    (plancherelSignIwahori (1 : F) = 1 / 6 ∧
-      plancherelSignQuadratic (1 : F) = 1 / 6 ∧
-      plancherelSignBalanced (1 : F) = 1 / 6 ∧
-      plancherelTrivIwahori (1 : F) = 1 / 6) := by
+    (plancherelSignIwahori (1 : F) = Ring.inverse 6 ∧
+      plancherelSignQuadratic (1 : F) = Ring.inverse 6 ∧
+      plancherelSignBalanced (1 : F) = Ring.inverse 6 ∧
+      plancherelTrivIwahori (1 : F) = Ring.inverse 6) := by
   exact ⟨⟨heckeStepUnit_eq_q_add_one_mul_hbarQUnit qU,
       half_step_sq_eq_q_mul_hbarQUnit_sq u⟩,
     ahat_divided_power_cleared_denom_order8 hγ,
     ⟨regular_site_load_eq_two_mul_unorderedBondSum w d hloop hsym hreg,
       (borromean_octahedral_and_crossing_pairing vTetQuarter).1⟩,
-    plancherelSign_candidates_at_one h2 h3⟩
+    plancherelSign_candidates_at_one⟩
 
 end QOU.MassTheory

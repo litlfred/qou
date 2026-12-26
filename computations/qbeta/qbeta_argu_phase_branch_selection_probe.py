@@ -51,14 +51,14 @@ from pathlib import Path
 
 from mpmath import mp, mpf, log, sqrt, sin, pi, atan2
 
-mp.dps = 60
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 WITNESS = HERE / "qbeta-argu-phase-branch-selection.witness.json"
 
 # c₃ committed anchor swing (SETTLED #1580; the target this channel must explain).
-C3_SWING_FRAC = mpf("0.0347")  # 3.47 %
+with mp.workdps(max(60, mp.dps)):
+    C3_SWING_FRAC = mpf("0.0347")  # 3.47 %
 
 
 def _git_sha() -> str:
@@ -113,6 +113,11 @@ def nz_im_volume(r: mpf, phi: mpf) -> mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q_mu = _read_muon_q0()
     q_p = _read_proton_q0()
 

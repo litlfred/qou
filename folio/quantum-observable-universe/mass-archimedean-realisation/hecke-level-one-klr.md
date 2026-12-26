@@ -1,0 +1,7 @@
+*Let $R$ be a commutative ring and $q \in R$ such that $q$ and all $1 - q^m$, $m \geq 1$, are invertible. (If $R$ is a field, this says that $q$ is neither $0$ nor a root of unity.) For a finite multiset $\alpha$ of integers let $\mathcal{R}_\alpha$ be the level-one cyclotomic Khovanov–Lauda–Rouquier algebra of the quiver $x \to x + 1$ on $\mathbb{Z}$: it has generators $e(\boldsymbol{i})$, for the words $\boldsymbol{i}$ with letters $\alpha$, dots $y_r$ of degree $2$, and crossings $\psi_r$ with $\deg \psi_r e(\boldsymbol{i}) = -a_{i_r i_{r+1}}$, subject to the relations of \cite{khovanovlauda2009}, \cite{brundankleshchev2009} and to $y_1 e(\boldsymbol{i}) = 0$ if $i_1 = 0$, $e(\boldsymbol{i}) = 0$ if $i_1 \neq 0$. For a partition $\lambda$ let $c(\lambda)$ be the multiset of contents of its cells. Then there is an isomorphism of algebras*
+
+$$
+  H_n(R, q) \;\cong\; \prod_{\lambda \vdash n} \mathcal{R}_{c(\lambda)}
+$$
+
+*that sends the Jucys–Murphy element $L_k$ to $\sum_{\boldsymbol{i}} q^{2 i_k} e(\boldsymbol{i})$, the sum over the words with $e(\boldsymbol{i}) \neq 0$. These words are the content words of the standard tableaux $T$, which list the contents of the cells of $T$ in the order of their labels, so $e(\boldsymbol{i})$ is the projector onto the joint eigenspace of the $L_k$ that belongs to $T$. Every other $\mathcal{R}_\alpha$ with $n$ letters is $0$. In each $\mathcal{R}_\alpha$ the generators of nonzero degree vanish: $y_r = 0$, and $\psi_r e(\boldsymbol{i}) = 0$ unless $\lvert i_r - i_{r+1} \rvert \geq 2$.*

@@ -70,7 +70,7 @@ from witness_polynomial import expose_polynomial  # noqa: F401
 from sympy import Symbol, Rational, Integer, Matrix, simplify, sqrt, together
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as _Q_CANONICAL, Q_50_DIGIT_STR as _Q_50_DIGIT_STR
+from q_parameter import Q_50_DIGIT_STR as _Q_50_DIGIT_STR
 from murnaghan_nakayama import (
     partitions_of, dim_specht, hook_lengths,
     atomic_braid_word,
@@ -420,7 +420,7 @@ if __name__ == "__main__":
                 "at_q0": chi_at_q0,
             }
             print(f"    λ = {lam!s:<12}  χ^λ_q(T_w) @ q_0 = "
-                  f"{chi_at_q0:+.6e}")
+                  f"{mp.nstr(chi_at_q0, 7)}")
         results[label] = per_lambda
 
     # Verify p and n differ at q_0
@@ -432,7 +432,7 @@ if __name__ == "__main__":
         n_val = n_chars[lam_str]["at_q0"]
         diff = p_val - n_val
         print(f"  λ = {lam_str:<12}  χ^λ_q(p) - χ^λ_q(n) @ q_0 = "
-              f"{diff:+.6e}  "
+              f"{mp.nstr(diff, 7)}  "
               f"[{'SAME' if abs(diff) < 1e-9 else 'DIFFER'}]")
 
     # Schur-Weyl sum for p and n at A=1
@@ -452,7 +452,7 @@ if __name__ == "__main__":
         total = sp.simplify(total)
         total_q0 = mp.mpf(str(total.subs(q, q0).evalf(50)))
         total_q0_polynomial_q = expose_polynomial(total, q)
-        print(f"  |tr_M({label})| @ q_0 = {abs(total_q0):+.6e}")
+        print(f"  |tr_M({label})| @ q_0 = {mp.nstr(abs(total_q0), 7)}")
         results[f"{label}_total"] = {
             "symbolic": str(sp.nsimplify(total)),
             "at_q0": total_q0,
@@ -461,12 +461,12 @@ if __name__ == "__main__":
     # Proton-neutron splitting
     if "p_total" in results and "n_total" in results:
         Q_cat = results["n_total"]["at_q0"] - results["p_total"]["at_q0"]
-        print(f"\n  Q_cat = tr_M(n) - tr_M(p) = {Q_cat:+.6e}")
+        print(f"\n  Q_cat = tr_M(n) - tr_M(p) = {mp.nstr(Q_cat, 7)}")
         if abs(Q_cat) > 1e-12:
             from experimental_constants import Q_NEUTRON_MEV
-            E_0 = float(Q_NEUTRON_MEV) / abs(Q_cat)
-            print(f"  E_0 = Q_β(n) / |Q_cat| = {E_0:+.6e} MeV/cat.unit "
-                  f"(Q_β = {float(Q_NEUTRON_MEV):.8f} MeV)")
+            E_0 = mp.mpf(str(Q_NEUTRON_MEV)) / abs(Q_cat)
+            print(f"  E_0 = Q_β(n) / |Q_cat| = {mp.nstr(E_0, 7)} MeV/cat.unit "
+                  f"(Q_β = {mp.nstr(mp.mpf(str(Q_NEUTRON_MEV)), 9)} MeV)")
             print(f"  [CALIBRATION SUCCEEDS — q-character distinguishes p/n]")
         else:
             print(f"  [Q_cat = 0: q-character STILL parity-blind for this "

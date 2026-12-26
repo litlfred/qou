@@ -114,7 +114,6 @@ import hoefsmit_mpmath as hf  # noqa: E402
 from pyhecke.wedderburn import partitions_of  # noqa: E402
 
 set_compute_dps(60)
-mp.mp.dps = 40
 
 Q0 = Q_MP
 H0 = Q0 - 1 / Q0

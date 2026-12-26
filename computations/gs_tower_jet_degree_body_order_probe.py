@@ -11,7 +11,7 @@ the pairwise level; this one asks what the rest of the tower is indexed BY.
 
 ## The claim under test, and where it lives
 
-`content/.../mass-theory/bond-order-eq-jet-degree-proof.md` (label
+`content/.../mass-habiro-plancherel/bond-order-eq-jet-degree-proof.md` (label
 `conj:bond-order-eq-jet-degree`) states, as Step 1 of its proof, that the GS /
 jet-prefix filtration "places the n-nucleon cluster sub-word at jet vertical
 degree n", and concludes
@@ -94,7 +94,7 @@ import sympy as sp  # noqa: E402
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
+_WORK_DPS = 50
 
 A_MAX = 8
 _q = sp.symbols("q")
@@ -117,6 +117,11 @@ def fmt(x, n=8):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = Q_MP
 
     print("gs_tower_jet_degree_body_order_probe")

@@ -101,9 +101,9 @@ from q_parameter import q_at                                   # noqa: E402
 from qbeta_utils import c3_proton_extracted                    # noqa: E402
 
 DPS = 50
-mp.dps = DPS   # before the module-scope mpf literals below (import-time dps ratchet)
-C3_PROTON = c3_proton_extracted(DPS)    # canonical extraction; see Caveat
-AGENTS_QUOTED_OMITTED_TERM = mp.mpf("0.577")   # ppb, as written into AGENTS.md
+with mp.workdps(max(DPS, mp.dps)):
+    C3_PROTON = c3_proton_extracted(DPS)    # canonical extraction; see Caveat
+    AGENTS_QUOTED_OMITTED_TERM = mp.mpf("0.577")   # ppb, as written into AGENTS.md
 
 results: list[tuple[str, bool, str]] = []
 
@@ -113,7 +113,11 @@ def check(name: str, ok: bool, detail: str) -> None:
 
 
 def main() -> int:
-    mp.dps = DPS
+    with mp.workdps(max(DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = q_at(DPS)
     h = q - 1 / q
     hbar = (q - 1) / q

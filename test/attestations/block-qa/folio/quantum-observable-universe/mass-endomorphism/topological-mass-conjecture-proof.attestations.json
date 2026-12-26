@@ -241,6 +241,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "(S↔P column of prop:topological-decomposition-mass row) Labelled `prop:` but the text and title call it a conjecture. Lean `class TopologicalDecompositionMass` carries `mass` as a free field and `decomp : mass = holonomy + ∑ dilog i` as a field (self-assuming; nothing ties `mass` to 𝔪(ϱ), holonomy to a connection or `dilog` to Φ_q); the docstring itself says so. The prf block is a list of three open \"proof obligations\", not a proof; item 2 contains the garble \"contributing non-by definition\""
+      },
+      {
+        "field_hash": {
+          "md": "394e866d6675",
+          "ts": "4caff7708d72"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The three obligations are listed as unproved and the block is a conjecture.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

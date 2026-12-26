@@ -32,17 +32,17 @@ def main():
         row = dict(id=sid, cls=d["spec"]["cls"], kind=d["spec"]["kind"], note=d["spec"].get("note", ""),
                    word=d.get("word"), strands=d.get("strands"), initial_total=d["initial"]["total"],
                    attempts=d.get("attempts"), errors=[r for r in d["runs"] if "error" in r],
-                   runs={N: dict(E=r["E_M16N"]["total"], parts=parts(r["E_M16N"]), stop=r["stop"], it=r["iterations"],
-                                 topo=topo_ok(r), quad=r["quad_diff"], res=r["fine_res_ratio"],
-                                 rej=r["guard_rejects"]) for N, r in rs.items()})
+                   runs={N: {"E": r["E_M16N"]["total"], "parts": parts(r["E_M16N"]), "stop": r["stop"], "it": r["iterations"],
+                             "topo": topo_ok(r), "quad": r["quad_diff"], "res": r["fine_res_ratio"],
+                             "rej": r["guard_rejects"]} for N, r in rs.items()})
         p2 = f"runs/{sid}_p2.json"
         if os.path.exists(p2):
             d2 = json.load(open(p2))
             for r in d2["runs"]:
                 if "E_M16N" in r:
-                    row["runs"][r["N"]] = dict(E=r["E_M16N"]["total"], parts=parts(r["E_M16N"]), stop=r["stop"],
-                                               it=r["iterations"], topo=topo_ok(r), quad=r["quad_diff"],
-                                               res=r["fine_res_ratio"], rej=r["guard_rejects"])
+                    row["runs"][r["N"]] = {"E": r["E_M16N"]["total"], "parts": parts(r["E_M16N"]), "stop": r["stop"],
+                                           "it": r["iterations"], "topo": topo_ok(r), "quad": r["quad_diff"],
+                                           "res": r["fine_res_ratio"], "rej": r["guard_rejects"]}
         if 256 in rs and os.path.exists(f"curves/{sid}_N256.npz") and row["runs"][256]["parts"].get("E12") is not None:
             if sid not in shape_cache:
                 v, _ = S.shape_spectrum(load_npz(f"curves/{sid}_N256.npz"))

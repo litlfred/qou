@@ -35,8 +35,25 @@
         "reviewed_at": "2026-12-22T15:33:00.639Z",
         "reviewed_sha": "365a08b173550c9583e82457a05f1377634b7204",
         "evidence": "Statement (i)-(iii) against orbifold_signatures_statement: cone-point formulas, unique conjugacy to one of 19 representatives with the table row, Euler characteristic -6/|H| for every H, and the fixed-cell counts of (ii)."
+      },
+      {
+        "field_hash": {
+          "md": "0797bbe2c83b",
+          "ts": "37bdaba24719",
+          "lean": "1286635a8533",
+          "lean_statement": "d67d6c54efde"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reader-spectral-unit-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:50:06.003Z",
+        "reviewed_sha": "222cd1d1124324d5e7f145070f3ea89bc8db6275",
+        "notes": "Independent reading of the narrative statement and proof against the Lean source, 2026-12-22: they agree."
       }
     ]
   },
-  "updated_at": "2026-12-22T15:33:00.639Z"
+  "updated_at": "2026-12-22T23:50:06.003Z"
 }

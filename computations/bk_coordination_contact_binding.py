@@ -73,10 +73,10 @@ def part1():
     for K, (Z, A) in A3.items():
         M_need = B_ame(Z, A) / (M_E * VOL[K])
         z = z_coord(A)
-        err = float((z - M_need) / M_need)
-        ok = ok and abs(err) < 0.05
-        rows[K] = dict(M_need=float(M_need), z=z, err=err)
-        print(f"  {K:<5}{float(M_need):>9.3f}{z:>7}{err*100:>7.1f}%")
+        err = (z - M_need) / M_need
+        ok = ok and abs(err) < mp.mpf("0.05")
+        rows[K] = dict(M_need=mp.nstr(M_need, 30), z=z, err=mp.nstr(err, 30))
+        print(f"  {K:<5}{float(M_need):>9.3f}{z:>7}{float(err)*100:>7.1f}%")
     print("  Structural reading: z=A−1 is the coordination number (vertex degree) of")
     print("  the fully-coordinated A-body graph K_A, exact and Lean-provable. The claim")
     print("  'single-link multiplier = z' is the BOND-EXTENSIVE hypothesis (conditional).")
@@ -111,31 +111,35 @@ def part2():
     print(f"  B_pred = n_α·B(⁴He) + N_contacts·b_αα   (N_contacts from cluster geometry)")
     print(f"  {'iso':<6}{'nα':>3}{'N':>4}{'geometry':<28}{'B_pred':>9}{'B_AME':>9}{'err':>8}")
     rows = {}
-    worst = 0.0
+    worst = mp.mpf(0)
+    err_8be = mp.mpf(0)
     for nm, (Z, A, na, N, geom) in ALPHA.items():
         B_pred = na * B_alpha + N * b_aa
         B_a = B_ame(Z, A)
-        err = float((B_pred - B_a) / B_a)
+        err = (B_pred - B_a) / B_a
+        if nm == "8Be":
+            err_8be = err
         # ¹²C/¹⁶O are the calibration points; ⁸Be (n_α=2) is the known unbound-pair
         # exception (single α–α bond ≈ 0 — the triple-α gateway). Neither counts in
         # 'worst', which measures the FORWARD prediction on the bound 3+ clusters.
         if nm not in ("12C", "16O", "8Be"):
             worst = max(worst, abs(err))
         rows[nm] = dict(n_alpha=na, N_contacts=N, geometry=geom,
-                        B_pred=float(B_pred), B_ame=float(B_a), err=err)
+                        B_pred=mp.nstr(B_pred, 30), B_ame=mp.nstr(B_a, 30),
+                        err=mp.nstr(err, 30))
         tag = "  (calib)" if nm in ("12C", "16O") else ("  (unbound pair)" if nm == "8Be" else "")
         print(f"  {nm:<6}{na:>3}{N:>4}{geom:<28}{float(B_pred):>9.2f}"
-              f"{float(B_a):>9.2f}{err*100:>7.2f}%{tag}")
+              f"{float(B_a):>9.2f}{float(err)*100:>7.2f}%{tag}")
     print(f"\n  Forward predictions on the bound 3+ clusters (²⁰Ne/²⁴Mg/⁴⁰Ca): "
-          f"worst |err| = {worst*100:.2f}%")
-    print(f"  ⁸Be (n_α=2, err {rows['8Be']['err']*100:+.1f}%) is the UNBOUND-PAIR exception:")
+          f"worst |err| = {float(worst)*100:.2f}%")
+    print(f"  ⁸Be (n_α=2, err {float(err_8be)*100:+.1f}%) is the UNBOUND-PAIR exception:")
     print(f"    the isolated α–α bond carries ≈0 (⁸Be sits just above 2·⁴He) — the bond")
     print(f"    energy switches on only inside a 3+ cluster (the triple-α gateway).")
     print("  ¹⁶O=tetrahedron(6) and ²⁴Mg=octahedron(12) are exact platonic edge counts;")
     print("  a single b_αα reproduces A=12–40 binding to <0.5% — the classical Brink /")
     print("  Hafstad–Teller α-model, read as the α-level coordination (contact) number.")
     print("  C(n_α,2) over-counts for n_α≥5 (≥5 spheres can't all touch in 3D).\n")
-    return rows, float(b_aa), worst
+    return rows, b_aa, worst
 
 
 def main() -> int:
@@ -163,20 +167,20 @@ def main() -> int:
                 "Brink deltahedral contact counts (tetrahedron 6, octahedron 12, …). "
                 "z=A−1 exact graph fact; 'multiplier=coordination' is bond-extensive "
                 "(conditional); b_αα empirical. Scope-limited (a), no production wiring.")
-            wb.add_data("q0", float(q))
+            wb.add_data("q0", Q_50_DIGIT_STR)
             wb.add_data("part1_nucleon_coordination", p1)
             wb.add_data("part2_alpha_contact_coordination", p2)
-            wb.add_data("b_alpha_alpha_MeV", b_aa)
+            wb.add_data("b_alpha_alpha_MeV", mp.nstr(b_aa, 30))
             wb.add_assertion(
                 name="nucleon_coordination_z_matches_A3_multiplier",
                 computed=str(int(p1_ok)), expected="1", tolerance=0,
                 source="M_need(³H)/³He ≈ 2 = z=A−1 (vertex degree of K_A) to <3%, no fit.")
             wb.add_assertion(
                 name="alpha_contact_coordination_predicts_binding_under_half_percent",
-                computed=str(int(p2_worst < 0.005)), expected="1", tolerance=0,
-                source=(f"one b_αα={b_aa:.3f} MeV (fixed from ¹²C/¹⁶O) predicts ²⁰Ne/²⁴Mg/⁴⁰Ca "
+                computed=str(int(p2_worst < mp.mpf("0.005"))), expected="1", tolerance=0,
+                source=(f"one b_αα={float(b_aa):.3f} MeV (fixed from ¹²C/¹⁶O) predicts ²⁰Ne/²⁴Mg/⁴⁰Ca "
                         f"from standard α-cluster contact geometries; worst |err|="
-                        f"{p2_worst*100:.2f}% (<0.5%). b_αα empirical, geometry standard."))
+                        f"{float(p2_worst)*100:.2f}% (<0.5%). b_αα empirical, geometry standard."))
             out = wb.save()
             print(f"\nWitness: {out}")
         except Exception as e:

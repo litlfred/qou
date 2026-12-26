@@ -97,7 +97,11 @@ TABLE4_PUBLISHED = {"3H": "12.28", "14C": "5896", "60Co": "5.308", "90Sr": "28.9
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = Q_MP
     f_factor = sp.lambdify(q, FACTOR, "mpmath")
     f_W = sp.lambdify(q, W, "mpmath")

@@ -7,7 +7,8 @@ import QOU.BraidsAndKnots.RationalAssociator.GRTFlowExact
 Bean `qou-3fdg` (epic `qou-dk7p`), plan `docs/audits/2026-11-27-grt-action-pentagon-derivation.md`
 §14 step (1), write-up §16b.
 
-`AssocK K N E Φ` (`BaseChange.lean`) is an associator with coefficients in a field `K ⊇ ℚ`,
+`AssocK K N E Φ` (`BaseChange.lean`) is an associator with coefficients in a commutative
+`ℚ`-algebra `K`,
 evaluated in `K ⊗ U4 N`. For a rational `g` satisfying `GRT1U4 N g`, Drinfeld's right action
 `Φ ∘ g = Φ(g A g⁻¹, B) · g` is, written without inverses through (5.12),
 
@@ -212,7 +213,7 @@ end Generic
 
 section EvK
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K S]
 variable {S' : Type*} [Ring S'] [Algebra K S'] [Algebra ℚ S'] [IsScalarTower ℚ K S']
 
@@ -272,7 +273,7 @@ end EvK
 
 section Transfer
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N : ℕ}
+variable {K : Type*} [CommRing K] [Algebra ℚ K] {N : ℕ}
 
 theorem map_lift_ιK (L : U4 N →ₐ[ℚ] U4 N) (u : U4 N) :
     Algebra.TensorProduct.map (AlgHom.id K K) L (ιK K N u) = ιK K N (L u) := by
@@ -321,7 +322,7 @@ end Transfer
 
 section Step1
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N : ℕ}
+variable {K : Type*} [CommRing K] [Algebra ℚ K] {N : ℕ}
 
 /-- `ε(p)` is the value at `(0, 0)`. -/
 theorem eval_zero_zero {R : Type*} [Ring R] [Algebra ℚ R] (p : FreeAlgebra ℚ (Fin 2)) :

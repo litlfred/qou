@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/ideal-gluing-presentation",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/ideal-gluing-presentation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e4f09a179e1f",
+          "ts": "26ff46f4cb22",
+          "lean": "23b30b760873",
+          "lean_statement": "b41f233abb86"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b9ea15330ca1175f4091849f2c617f9f3d13dab4",
+        "evidence": "ideal_gluing_presentation has three conjuncts matching items 1 to 3: for every placed ideal gluing with D.Conditions and every group with lifts satisfying the side relations and the cycle relation of every flag, if all elements are closed-walk holonomies at tetrahedron 0 then phi is injective with range D.pairGroup; Riley's holonomies of 4_1 at omega and of 5_2 at u0 = 1 - y1 are injective. The proof follows placed_presentation: labels near a point (EdgeLoopFree), locally constant cocycle on simply connected H3 (SimplyConnectedCocycle), then the words of RileyGluingPresentation. Independently read by another agent session, pass."
+      }
+    ]
+  }
+}

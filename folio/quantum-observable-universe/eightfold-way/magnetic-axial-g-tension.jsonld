@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "The magnetic ratio and the axial coupling ask for different elements",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-shared-spin-isospin-element"
+    "papers/quantum-observable-universe/blocks/def-constituent-magnetic-moment"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-magnetic-axial-joint-closure",
   "cites": [

@@ -63,7 +63,7 @@ from codata_constants import (
     AME_B_TRITIUM_MEV_VALIDATION,
     M_E_MEV,
 )
-from q_parameter import Q as Q0, HBAR_Q
+from q_parameter import Q_MP as Q0, HBAR_Q_MP as HBAR_Q
 
 CHI_FILES = {
     "D":   "chi-deuteron-h6-at-q0-50dps.witness.json",

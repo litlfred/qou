@@ -4,6 +4,6 @@ All three parts come down to counting states and comparing two linear expression
 
 **Sign.** The two $f$ levels share $N = 3$ and $\ell = 3$, so only the spin-orbit term differs. In doubled energies it is $3C$ for $j = \tfrac72$ and $-4C$ for $j = \tfrac52$. The difference is $7C$, which is negative exactly when $C$ is.
 
-**One ribbon.** In doubled energies, $1p_{1/2}$ ($N = 5$, $\ell = 1$, $2\ell\cdot s = -2$) sits at $10 + 4D - 2C$, and $0i_{11/2}$ ($N = 6$, $\ell = 6$, $2\ell\cdot s = -7$) sits at $12 + 84D - 7C$. On $C = 2D$ these are $10$ and $12 + 70D$. The second is at most the first exactly when $2 + 70D \le 0$, that is, $35D + 1 \le 0$. The orbit-orbit term pulls the $\ell = 6$ level down by $84D$, and on this line the spin-orbit term gives back only $14D$ of it, so the shell-6 level crosses into shell 5 once $D$ passes $-\tfrac1{35}$.
+**One ribbon.** In doubled energies, $2p_{1/2}$ ($N = 5$, $\ell = 1$, $2\ell\cdot s = -2$) sits at $10 + 4D - 2C$, and $0i_{11/2}$ ($N = 6$, $\ell = 6$, $2\ell\cdot s = -7$) sits at $12 + 84D - 7C$. On $C = 2D$ these are $10$ and $12 + 70D$. The second is at most the first exactly when $2 + 70D \le 0$, that is, $35D + 1 \le 0$. The orbit-orbit term pulls the $\ell = 6$ level down by $84D$, and on this line the spin-orbit term gives back only $14D$ of it, so the shell-6 level crosses into shell 5 once $D$ passes $-\tfrac1{35}$.
 
 The closures are identities over $\mathbb{N}$, and the two comparisons hold over any ordered commutative ring. $\square$

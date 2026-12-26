@@ -13,8 +13,8 @@
   * `ranks_of_coamenable`: the Clebsch–Gordan ranks are `k + 1`;
   * `gauge_dim_of_coamenable`: `n² − 1 = 3`;
   * `nucleon_charges_of_coamenable` (G9 `charge_Q`): with the determinant condition written
-    for a rank-`n` doublet, `n·Y_V + 3·Y_W = 0`, the nucleon charges are `(1, 0)`. For a general
-    `n` the same hypotheses give `3(Y_W + Y_V) = 3 − n` (`baryon_hypercharge_general`), so the
+    for a rank-`n` doublet, `n·y_V + 3·y_W = 0` (doubled `y = 2Y`, `Q = T₃ + Y`), the nucleon charges are `(1, 0)`. For a general
+    `n` the same hypotheses give `3(y_W + y_V) = 3 − n` (`baryon_hypercharge_general`), so the
     charges depend on the rank and coamenability is what fixes them. N12 and N34 stay.
 
   -- Ref: [leitner2026] register rows N12, N34, N46; `def:coulomb-charge`.
@@ -62,11 +62,12 @@ section Charge
 
 variable {R : Type*} [CommRing R]
 
-/-- For a rank-`n` doublet the stabiliser and determinant conditions give baryon hypercharge
-`3(Y_W + Y_V) = 3 − n`: the charges depend on the rank. -/
-theorem baryon_hypercharge_general (n : ℕ) (YV YW : R) (hstab : -1 + YV = 0)
-    (hdet : (n : R) * YV + 3 * YW = 0) : 3 * (YW + YV) = 3 - (n : R) := by
-  have hV : YV = 1 := by linear_combination hstab
+/-- For a rank-`n` doublet the stabiliser and determinant conditions give the doubled baryon
+hypercharge `3(y_W + y_V) = 3 − n`, with `y = 2Y` and `Q = T₃ + Y` (so `2Q = 2T₃ + y`): the
+charges depend on the rank. -/
+theorem baryon_hypercharge_general (n : ℕ) (yV yW : R) (hstab : -1 + yV = 0)
+    (hdet : (n : R) * yV + 3 * yW = 0) : 3 * (yW + yV) = 3 - (n : R) := by
+  have hV : yV = 1 := by linear_combination hstab
   rw [hV] at hdet ⊢
   linear_combination hdet
 
@@ -74,12 +75,12 @@ theorem baryon_hypercharge_general (n : ℕ) (YV YW : R) (hstab : -1 + YV = 0)
 determinant condition for the rank-`n` doublet (N34), coamenability fixes the nucleon charges
 `(Q_p, Q_n) = (1, 0)`. -/
 theorem nucleon_charges_of_coamenable (n : ℕ) [FibreKestenCoamenable n]
-    (h2 : ∀ x : R, (2 : R) * x = 0 → x = 0) (YV YW Qp Qn : R)
-    (hstab : -1 + YV = 0) (hdet : (n : R) * YV + 3 * YW = 0)
-    (hp : 2 * Qp = 1 + 3 * (YW + YV)) (hn : 2 * Qn = -1 + 3 * (YW + YV)) :
+    (h2 : ∀ x : R, (2 : R) * x = 0 → x = 0) (yV yW Qp Qn : R)
+    (hstab : -1 + yV = 0) (hdet : (n : R) * yV + 3 * yW = 0)
+    (hp : 2 * Qp = 1 + 3 * (yW + yV)) (hn : 2 * Qn = -1 + 3 * (yW + yV)) :
     Qp = 1 ∧ Qn = 0 := by
   have hn2 : n = 2 := rank_eq_two n
-  have hY := baryon_hypercharge_general n YV YW hstab hdet
+  have hY := baryon_hypercharge_general n yV yW hstab hdet
   rw [hn2] at hY
   push_cast at hY
   refine ⟨?_, ?_⟩

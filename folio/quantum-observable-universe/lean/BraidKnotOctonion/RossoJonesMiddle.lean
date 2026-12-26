@@ -4,11 +4,11 @@ import BraidKnotOctonion.RossoJonesGeneral
 # Middle weight traces of `γ^p`, for `gcd(n + 1, p) = 1`
 
 This file proves `MiddleWeightTraces q n p` (from `RossoJonesGeneral`) whenever
-`Nat.Coprime (n + 1) p` and `q ≠ 0`. That discharges the hypothesis of `rossoJones_of_middle` and
+`Nat.Coprime (n + 1) p` and `q` is a unit. That discharges the hypothesis of `rossoJones_of_middle` and
 `markov_rossoJones_of_middle`, so the Rosso–Jones formula holds unconditionally for the torus
 knots `T(r, s)` with `gcd(r, s) = 1` (`r = n + 1`, `s = p`).
 
-The route has three steps, all over a generic field `R`:
+The route has three steps, all over any commutative ring `R`, `q⁻¹` being `Ring.inverse q`:
 
 1. **An explicit matrix for `γ`** (`gam_eq_G`). The letter on the last site is carried to the
    front. A carried `1` may instead be set down at a zero, which is then carried on.
@@ -32,7 +32,7 @@ namespace QOU.Archimedean.RossoJonesGeneral
 open QOU.IwahoriHecke.TensorMarkovModel QOU.IwahoriHecke.JonesNormalForm
 open QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix QOU.IwahoriHecke.MarkovPeel
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ## Letter weights -/
 
@@ -43,7 +43,7 @@ def qz (q : R) (x : Fin 2) : R := if x = 0 then q else 1
 def qo (q : R) (x : Fin 2) : R := if x = 1 then q else 1
 
 /-- The `K⁻¹` weight: `q⁻¹` on a zero, `q` on a one. -/
-def ki (q : R) (x : Fin 2) : R := if x = 0 then q⁻¹ else q
+noncomputable def ki (q : R) (x : Fin 2) : R := if x = 0 then Ring.inverse q else q
 
 /-- The weight of the split term of `γ`: ones to the right of `j` and zeros to its left. -/
 def cJ {n : ℕ} (q : R) (j : Fin n) (c : Fin n → Fin 2) (i : Fin n) : R :=
@@ -56,7 +56,7 @@ last site), `γ` carries the letter `x` from the last site to the first. A carri
 letter, picking up `q` per zero it passes. A carried `1` either passes every letter (`q` per one
 passed) or is set down at the first zero `c j` it meets and that zero is carried on instead,
 with weight `(q − q⁻¹) · q^{#ones right of j + #zeros left of j}`. -/
-def G (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
+noncomputable def G (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
   Matrix.of fun a b =>
     if b (Fin.last n) = 0 then
       (if a = (Fin.cons 0 (Fin.init b) : Fin (n + 1) → Fin 2) then
@@ -66,7 +66,7 @@ def G (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2)
         ∏ i, qo q (Fin.init b i) else 0)
         + ∑ j : Fin n, if Fin.init b j = 0 then
             (if a = (Fin.cons 0 (Function.update (Fin.init b) j 1) : Fin (n + 1) → Fin 2) then
-              (q - q⁻¹) * ∏ i, cJ q j (Fin.init b) i else 0) else 0
+              (q - Ring.inverse q) * ∏ i, cJ q j (Fin.init b) i else 0) else 0
 
 theorem G_snoc0 (q : R) {n : ℕ} (a : Fin (n + 1) → Fin 2) (c : Fin n → Fin 2) :
     G q n a (Fin.snoc c 0) =
@@ -78,7 +78,7 @@ theorem G_snoc1 (q : R) {n : ℕ} (a : Fin (n + 1) → Fin 2) (c : Fin n → Fin
       (if a = (Fin.cons 1 c : Fin (n + 1) → Fin 2) then ∏ i, qo q (c i) else 0)
         + ∑ j : Fin n, if c j = 0 then
             (if a = (Fin.cons 0 (Function.update c j 1) : Fin (n + 1) → Fin 2) then
-              (q - q⁻¹) * ∏ i, cJ q j c i else 0) else 0 := by
+              (q - Ring.inverse q) * ∏ i, cJ q j c i else 0) else 0 := by
   simp [G, Fin.init_snoc, Fin.snoc_last]
 
 /-! ## The recursion `γ_{n+1} = (γ_n ⊗ 1) · σ_n` -/
@@ -88,8 +88,8 @@ theorem gam_succ (q : R) (n : ℕ) :
   rw [gam, cox, gam, extend_cox q n le_rfl]
 
 /-- The diagonal coefficient of `Ř` on `(y, x)`. -/
-def dg (q : R) (y x : Fin 2) : R :=
-  if y = x then q else if y < x then q - q⁻¹ else 0
+noncomputable def dg (q : R) (y x : Fin 2) : R :=
+  if y = x then q else if y < x then q - Ring.inverse q else 0
 
 theorem S_last_apply (q : R) {n : ℕ} (v : Fin (n + 2) → Fin 2) (c : Fin n → Fin 2)
     (y x : Fin 2) :
@@ -213,13 +213,13 @@ theorem gam_eq_G (q : R) : ∀ n, gam q n = G q n
 
 variable {q : R}
 
-theorem prod_qz_mul_ki (hq : q ≠ 0) {n : ℕ} (c : Fin n → Fin 2) :
+theorem prod_qz_mul_ki (hq : IsUnit q) {n : ℕ} (c : Fin n → Fin 2) :
     (∏ i, qz q (c i)) * ∏ i, ki q (c i) = ∏ i, qo q (c i) := by
   rw [← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun i _ => ?_
-  rcases Fin.exists_fin_two.mp ⟨c i, rfl⟩ with h | h <;> rw [h] <;> simp [qz, ki, qo, hq]
+  rcases Fin.exists_fin_two.mp ⟨c i, rfl⟩ with h | h <;> rw [h] <;> simp [qz, ki, qo, Ring.mul_inverse_cancel q hq]
 
-theorem prod_qz_mul_phi (hq : q ≠ 0) {n : ℕ} (c : Fin n → Fin 2) (j : Fin n) (hj : c j = 0) :
+theorem prod_qz_mul_phi (hq : IsUnit q) {n : ℕ} (c : Fin n → Fin 2) (j : Fin n) (hj : c j = 0) :
     (∏ i, qz q (c i)) * ∏ i, (if j < i then ki q (c i) else 1) = q * ∏ i, cJ q j c i := by
   rw [← Finset.prod_mul_distrib,
     ← Finset.mul_prod_erase Finset.univ
@@ -232,7 +232,7 @@ theorem prod_qz_mul_phi (hq : q ≠ 0) {n : ℕ} (c : Fin n → Fin 2) (j : Fin 
   have hij : i ≠ j := Finset.ne_of_mem_erase hi
   rcases lt_trichotomy j i with h | h | h
   · simp only [cJ, if_pos h]
-    rcases Fin.exists_fin_two.mp ⟨c i, rfl⟩ with h' | h' <;> rw [h'] <;> simp [qo, ki, qz, hq]
+    rcases Fin.exists_fin_two.mp ⟨c i, rfl⟩ with h' | h' <;> rw [h'] <;> simp [qo, ki, qz, Ring.mul_inverse_cancel q hq]
   · exact absurd h.symm hij
   · simp only [cJ, if_neg (not_lt.mpr h.le), if_pos h, mul_one]
 
@@ -248,11 +248,11 @@ theorem prod_update_one (f : Fin 2 → R) {n : ℕ} (c : Fin n → Fin 2) (j : F
       rw [Function.update_of_ne (Finset.ne_of_mem_erase hi)]
   rw [this]; ring
 
-theorem prod_qz_update (hq : q ≠ 0) {n : ℕ} (c : Fin n → Fin 2) (j : Fin n) (hj : c j = 0) :
-    ∏ i, qz q (Function.update c j 1 i) = (∏ i, qz q (c i)) * q⁻¹ := by
+theorem prod_qz_update (hq : IsUnit q) {n : ℕ} (c : Fin n → Fin 2) (j : Fin n) (hj : c j = 0) :
+    ∏ i, qz q (Function.update c j 1 i) = (∏ i, qz q (c i)) * Ring.inverse q := by
   have h := prod_update_one (qz q) c j hj
   rw [show qz q 0 = q by simp [qz], show qz q 1 = 1 by simp [qz], mul_one] at h
-  rw [← h]; field_simp
+  rw [← h, mul_assoc, Ring.mul_inverse_cancel q hq, mul_one]
 
 theorem prod_qo_update {n : ℕ} (c : Fin n → Fin 2) (j : Fin n) (hj : c j = 0) :
     ∏ i, qo q (Function.update c j 1 i) = (∏ i, qo q (c i)) * q := by
@@ -262,20 +262,20 @@ theorem prod_qo_update {n : ℕ} (c : Fin n → Fin 2) (j : Fin n) (hj : c j = 0
 /-! ## The raising operator `E`, the lowering operator `K` and the two rotations -/
 
 /-- The `K⁻¹`-string to the right of site `k`. -/
-def phi (q : R) {n : ℕ} (k : Fin (n + 1)) (b : Fin (n + 1) → Fin 2) : R :=
+noncomputable def phi (q : R) {n : ℕ} (k : Fin (n + 1)) (b : Fin (n + 1) → Fin 2) : R :=
   ∏ l, if k < l then ki q (b l) else 1
 
 /-- **The raising operator** `E = Σ_k e_k ⊗ K⁻¹ ⊗ ⋯ ⊗ K⁻¹` of `U_q(sl₂)` on `V^{⊗(n+1)}`. -/
-def Em (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
+noncomputable def Em (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
   Matrix.of fun a b => ∑ k, if b k = 0 then
     (if a = Function.update b k 1 then phi q k b else 0) else 0
 
 /-- The weight of `K`: `(q − q⁻¹) q⁻¹ q^{#zeros}`. -/
-def lam (q : R) {n : ℕ} (c : Fin n → Fin 2) : R :=
-  (q - q⁻¹) * q⁻¹ * ∏ i, qz q (c i)
+noncomputable def lam (q : R) {n : ℕ} (c : Fin n → Fin 2) : R :=
+  (q - Ring.inverse q) * Ring.inverse q * ∏ i, qz q (c i)
 
 /-- **The lowering operator `K`**: delete a final `1`, insert a `0` in front. -/
-def Km (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
+noncomputable def Km (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
   Matrix.of fun a b => if b (Fin.last n) = 1 then
     (if a = (Fin.cons 0 (Fin.init b) : Fin (n + 1) → Fin 2) then lam q (Fin.init b) else 0)
     else 0
@@ -285,12 +285,12 @@ def rot {n : ℕ} (b : Fin (n + 1) → Fin 2) : Fin (n + 1) → Fin 2 :=
   Fin.cons (b (Fin.last n)) (Fin.init b)
 
 /-- The coefficient of the rotation `ρ`. -/
-def cRho (q : R) {n : ℕ} (c : Fin n → Fin 2) (x : Fin 2) : R :=
-  if x = 0 then ∏ i, qz q (c i) else (∏ i, qo q (c i)) * q⁻¹ ^ 2
+noncomputable def cRho (q : R) {n : ℕ} (c : Fin n → Fin 2) (x : Fin 2) : R :=
+  if x = 0 then ∏ i, qz q (c i) else (∏ i, qo q (c i)) * Ring.inverse q ^ 2
 
 /-- The coefficient of the rotation `ρ'`. -/
-def cRho' (q : R) {n : ℕ} (c : Fin n → Fin 2) (x : Fin 2) : R :=
-  if x = 0 then (∏ i, qz q (c i)) * q⁻¹ ^ 2 else ∏ i, qo q (c i)
+noncomputable def cRho' (q : R) {n : ℕ} (c : Fin n → Fin 2) (x : Fin 2) : R :=
+  if x = 0 then (∏ i, qz q (c i)) * Ring.inverse q ^ 2 else ∏ i, qo q (c i)
 
 /-- A weighted rotation: `M e_b = f(b) e_{rot b}`. -/
 def rotMat {n : ℕ} (f : (Fin (n + 1) → Fin 2) → R) :
@@ -298,11 +298,11 @@ def rotMat {n : ℕ} (f : (Fin (n + 1) → Fin 2) → R) :
   Matrix.of fun a b => if a = rot b then f b else 0
 
 /-- `ρ`: the weighted rotation with which `γ − ρ = E K`. -/
-def rho (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
+noncomputable def rho (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
   rotMat fun b => cRho q (Fin.init b) (b (Fin.last n))
 
 /-- `ρ'`: the weighted rotation with which `ρ E = E ρ'` and `K E = γ − ρ'`. -/
-def rho' (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
+noncomputable def rho' (q : R) (n : ℕ) : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R :=
   rotMat fun b => cRho' q (Fin.init b) (b (Fin.last n))
 
 theorem rot_snoc {n : ℕ} (c : Fin n → Fin 2) (x : Fin 2) :
@@ -380,7 +380,7 @@ theorem rotMat_apply {n : ℕ} (f : (Fin (n + 1) → Fin 2) → R) (a b : Fin (n
 /-! ## The three identities -/
 
 /-- **`γ = ρ + E K`.** -/
-theorem gam_eq_rho_add (hq : q ≠ 0) (n : ℕ) : gam q n = rho q n + Em q n * Km q n := by
+theorem gam_eq_rho_add (hq : IsUnit q) (n : ℕ) : gam q n = rho q n + Em q n * Km q n := by
   rw [gam_eq_G]
   ext a b
   obtain ⟨c, x, rfl⟩ : ∃ (c : Fin n → Fin 2) (x : Fin 2), b = Fin.snoc c x :=
@@ -405,14 +405,15 @@ theorem gam_eq_rho_add (hq : q ≠ 0) (n : ℕ) : gam q n = rho q n + Em q n * K
     · split_ifs
       · rw [lam, show ∏ i, qo q (c i) = (∏ i, qz q (c i)) * ∏ i, ki q (c i) from
           (prod_qz_mul_ki hq c).symm]
-        field_simp; ring
+        linear_combination -((∏ i, qz q (c i)) * ∏ i, ki q (c i)) * Ring.mul_inverse_cancel q hq
       · simp
     · refine Finset.sum_congr rfl fun j _ => ?_
       split_ifs with h1 h2
       · rw [lam]
         have := prod_qz_mul_phi hq c j h1
-        calc (q - q⁻¹) * ∏ i, cJ q j c i
-            = (q - q⁻¹) * q⁻¹ * (q * ∏ i, cJ q j c i) := by field_simp
+        calc (q - Ring.inverse q) * ∏ i, cJ q j c i
+            = (q - Ring.inverse q) * Ring.inverse q * (q * ∏ i, cJ q j c i) := by
+              linear_combination -((q - Ring.inverse q) * ∏ i, cJ q j c i) * Ring.mul_inverse_cancel q hq
           _ = _ := by rw [← this]; ring
       · simp
       · simp
@@ -436,7 +437,7 @@ theorem Km_apply_snoc (q : R) {n : ℕ} (a : Fin (n + 1) → Fin 2) (c : Fin n �
   simp [Km, Fin.init_snoc, Fin.snoc_last]
 
 /-- **`ρ E = E ρ'`.** -/
-theorem rho_mul_Em (hq : q ≠ 0) (n : ℕ) : rho q n * Em q n = Em q n * rho' q n := by
+theorem rho_mul_Em (hq : IsUnit q) (n : ℕ) : rho q n * Em q n = Em q n * rho' q n := by
   ext a b
   obtain ⟨c, x, rfl⟩ : ∃ (c : Fin n → Fin 2) (x : Fin 2), b = Fin.snoc c x :=
     ⟨Fin.init b, b (Fin.last n), (Fin.snoc_init_self b).symm⟩
@@ -460,12 +461,12 @@ theorem rho_mul_Em (hq : q ≠ 0) (n : ℕ) : rho q n * Em q n = Em q n * rho' q
     split_ifs with h1 h2
     · rw [cRho, cRho', if_neg (by decide), if_neg (by decide), prod_qo_update c j h1, ki,
         if_neg (by decide)]
-      field_simp
+      linear_combination (∏ i, if j < i then ki q (c i) else 1) * (∏ i, qo q (c i)) * (q * Ring.inverse q + 1) * Ring.mul_inverse_cancel q hq
     · simp
     · simp
 
 /-- **`K E = γ − ρ'`.** -/
-theorem Km_mul_Em (hq : q ≠ 0) (n : ℕ) : Km q n * Em q n = gam q n - rho' q n := by
+theorem Km_mul_Em (hq : IsUnit q) (n : ℕ) : Km q n * Em q n = gam q n - rho' q n := by
   rw [gam_eq_G]
   ext a b
   obtain ⟨c, x, rfl⟩ : ∃ (c : Fin n → Fin 2) (x : Fin 2), b = Fin.snoc c x :=
@@ -476,7 +477,7 @@ theorem Km_mul_Em (hq : q ≠ 0) (n : ℕ) : Km q n * Em q n = gam q n - rho' q 
   · simp only [show (0 : Fin 2) ≠ 1 by decide, if_false, zero_mul, if_true,
       Finset.sum_const_zero, ite_self, zero_add, G_snoc0]
     split_ifs
-    · rw [lam, cRho', if_pos rfl]; field_simp
+    · rw [lam, cRho', if_pos rfl]; linear_combination (∏ i, qz q (c i)) * Ring.mul_inverse_cancel q hq
     · simp
   · simp only [if_true, show (1 : Fin 2) ≠ 0 by decide, if_false, add_zero, G_snoc1, cRho']
     rw [add_sub_cancel_left]
@@ -484,11 +485,12 @@ theorem Km_mul_Em (hq : q ≠ 0) (n : ℕ) : Km q n * Em q n = gam q n - rho' q 
     split_ifs with h1 h2
     · rw [lam, prod_qz_update hq c j h1, ki, if_neg (by decide)]
       have := prod_qz_mul_phi hq c j h1
-      calc (q - q⁻¹) * q⁻¹ * ((∏ i, qz q (c i)) * q⁻¹)
+      calc (q - Ring.inverse q) * Ring.inverse q * ((∏ i, qz q (c i)) * Ring.inverse q)
             * ((∏ i, if j < i then ki q (c i) else 1) * q)
-          = (q - q⁻¹) * q⁻¹ * ((∏ i, qz q (c i)) * ∏ i, (if j < i then ki q (c i) else 1)) := by
-            field_simp
-        _ = _ := by rw [this]; field_simp
+          = (q - Ring.inverse q) * Ring.inverse q *
+              ((∏ i, qz q (c i)) * ∏ i, (if j < i then ki q (c i) else 1)) := by
+            linear_combination (q - Ring.inverse q) * Ring.inverse q * (∏ i, qz q (c i)) * (∏ i, if j < i then ki q (c i) else 1) * Ring.mul_inverse_cancel q hq
+        _ = _ := by rw [this]; linear_combination (q - Ring.inverse q) * (∏ i, cJ q j c i) * Ring.mul_inverse_cancel q hq
     · simp
     · simp
 
@@ -689,7 +691,7 @@ theorem T_rotMat_pow_zero {n : ℕ} (f : (Fin (n + 1) → Fin 2) → R) (p : ℕ
 
 /-- **The weight-space recursion**, for every `p`:
 `T_{m+1}(γ^p) = T_{m+1}(ρ^p) + T_m(γ^p) − T_m(ρ'^p)`. -/
-theorem T_gam_succ (hq : q ≠ 0) (n p m : ℕ) :
+theorem T_gam_succ (hq : IsUnit q) (n p m : ℕ) :
     T (gam q n ^ p) (m + 1)
       = T (rho q n ^ p) (m + 1) + T (gam q n ^ p) m - T (rho' q n ^ p) m := by
   obtain ⟨kp, hA, hB⟩ := pow_decomp (gam q n) (rho q n) (rho' q n) (Em q n) (Km q n)
@@ -699,8 +701,8 @@ theorem T_gam_succ (hq : q ≠ 0) (n p m : ℕ) :
   ring
 
 /-- **Every middle weight space carries the same trace**, for `p` coprime to `n + 1`. -/
-theorem T_gam_mid (hq : q ≠ 0) (n p : ℕ) (hcop : Nat.Coprime (n + 1) p) :
-    ∀ m, 0 < m → m < n + 1 → T (gam q n ^ p) m = q ^ (n * p) - (q ^ n * q⁻¹ ^ 2) ^ p := by
+theorem T_gam_mid (hq : IsUnit q) (n p : ℕ) (hcop : Nat.Coprime (n + 1) p) :
+    ∀ m, 0 < m → m < n + 1 → T (gam q n ^ p) m = q ^ (n * p) - (q ^ n * Ring.inverse q ^ 2) ^ p := by
   have hρ' : ∀ m, 0 < m → m < n + 1 → T (rho' q n ^ p) m = 0 :=
     fun m h0 h1 => T_rotMat_pow_mid _ hcop h0 h1
   have hρ : ∀ m, 0 < m → m < n + 1 → T (rho q n ^ p) m = 0 :=
@@ -716,20 +718,20 @@ theorem T_gam_mid (hq : q ≠ 0) (n p : ℕ) (hcop : Nat.Coprime (n + 1) p) :
     · rw [ih hm (by omega), hρ' m hm (by omega)]
       ring
 
-/-- **`MiddleWeightTraces` holds whenever `gcd(n + 1, p) = 1`** (`q ≠ 0`). -/
-theorem middleWeightTraces_of_coprime (hq : q ≠ 0) (n p : ℕ) (hcop : Nat.Coprime (n + 1) p) :
+/-- **`MiddleWeightTraces` holds whenever `gcd(n + 1, p) = 1`** (`q` a unit). -/
+theorem middleWeightTraces_of_coprime (hq : IsUnit q) (n p : ℕ) (hcop : Nat.Coprime (n + 1) p) :
     MiddleWeightTraces q n p := by
   intro m hm0 hm1
   rw [T_gam_mid hq n p hcop m hm0 hm1, mul_pow, ← pow_mul, ← pow_mul]
-  have h2 : q ^ (2 * p) * q⁻¹ ^ (2 * p) = 1 := by
-    rw [← mul_pow, mul_inv_cancel₀ hq, one_pow]
-  calc q ^ (2 * p) * (q ^ (n * p) - q ^ (n * p) * q⁻¹ ^ (2 * p))
-      = q ^ (2 * p) * q ^ (n * p) - q ^ (n * p) * (q ^ (2 * p) * q⁻¹ ^ (2 * p)) := by ring
+  have h2 : q ^ (2 * p) * Ring.inverse q ^ (2 * p) = 1 := by
+    rw [← mul_pow, Ring.mul_inverse_cancel q hq, one_pow]
+  calc q ^ (2 * p) * (q ^ (n * p) - q ^ (n * p) * Ring.inverse q ^ (2 * p))
+      = q ^ (2 * p) * q ^ (n * p) - q ^ (n * p) * (q ^ (2 * p) * Ring.inverse q ^ (2 * p)) := by ring
     _ = q ^ (p * (n + 2)) - q ^ (p * n) := by
       rw [h2, mul_one, ← pow_add, mul_comm n p, show 2 * p + p * n = p * (n + 2) by ring]
 
 /-- **Rosso–Jones on `V^{⊗(n+1)}`, unconditionally, for `gcd(n + 1, p) = 1`.** -/
-theorem rossoJones_of_coprime (hq : q ≠ 0) (n p : ℕ) (hcop : Nat.Coprime (n + 1) p) :
+theorem rossoJones_of_coprime (hq : IsUnit q) (n p : ℕ) (hcop : Nat.Coprime (n + 1) p) :
     q ^ (2 * p) * Matrix.trace (W q (n + 1) * gam q n ^ p)
       = (∑ m ∈ Finset.range (n + 2), (q ^ 2) ^ m) * q ^ (p * (n + 2))
         - (∑ m ∈ Finset.Ioo 0 (n + 1), (q ^ 2) ^ m) * q ^ (p * n) :=
@@ -737,9 +739,9 @@ theorem rossoJones_of_coprime (hq : q ≠ 0) (n p : ℕ) (hcop : Nat.Coprime (n 
 
 /-- **Rosso–Jones for every Markov trace with `z_D`, for `gcd(r, s) = 1`** (`r = n + 1`
 strands, `s = p`). -/
-theorem markov_rossoJones (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
+theorem markov_rossoJones (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1))
     {B : Type*} [Ring B] [Algebra R B] {N : ℕ} {s : ℕ → B}
-    (hs : HeckeFamily N (q - q⁻¹) 1 s) (t : B →ₗ[R] R) (ht1 : t 1 = 1)
+    (hs : HeckeFamily N (q - Ring.inverse q) 1 s) (t : B →ₗ[R] R) (ht1 : t 1 = 1)
     (hcyc : ∀ x y : B, t (x * y) = t (y * x))
     (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s '' Set.Iio k), t (x * s k) = zD q * t x)
     {n : ℕ} (hn : n ≤ N) (p : ℕ) (hcop : Nat.Coprime (n + 1) p) :

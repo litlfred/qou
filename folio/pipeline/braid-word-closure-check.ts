@@ -19,9 +19,9 @@
  * knot, one component, and is caught only by its 15 letters against a
  * declared 10 crossings. Both tests are needed.
  *
- *   bun run content/pipeline/braid-word-closure-check.ts [path ...]
+ *   bun run folio/pipeline/braid-word-closure-check.ts [path ...]
  *
- * @module content/pipeline/braid-word-closure-check
+ * @module folio/pipeline/braid-word-closure-check
  */
 import { readFileSync } from "node:fs";
 import { globSync } from "node:fs";
@@ -132,7 +132,7 @@ function mixedIndexing(file: string): boolean {
 
 const targets = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : globSync("content/**/*.md");
+  : globSync("folio/**/*.md");
 let bad = 0, checked = 0;
 for (const f of targets) {
   if (mixedIndexing(f)) {

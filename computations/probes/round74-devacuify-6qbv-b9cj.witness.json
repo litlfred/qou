@@ -3,12 +3,12 @@
   "q0AnchorReason": "mpmath checks of Lean lemmas (Euler characteristic, CAL-1 m_e/m_mu mass deficit identity, cluster ordering, truth table, polynomial growth); no q appears and q0 is never read",
   "probe": "round74_devacuify_6qbv_b9cj_probe",
   "scriptFile": "computations/probes/round74_devacuify_6qbv_b9cj_probe.py",
-  "scriptCommitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
-  "scriptHash": "e63d4b18d2f34227ef97fbed8febf0fc6fb73f3aad0884afe127d2a31c98679a",
-  "scriptSha256": "e63d4b18d2f34227ef97fbed8febf0fc6fb73f3aad0884afe127d2a31c98679a",
+  "scriptCommitSha": "fa97320e72bf724d37b98f7a370a59118c581746",
+  "scriptHash": "1e8b3e37febc32a754233b5520023f3b2baec304a68cda8da0540be959e8e39a",
+  "scriptSha256": "1e8b3e37febc32a754233b5520023f3b2baec304a68cda8da0540be959e8e39a",
   "dps": 80,
   "mpmathDps": 80,
-  "generatedAt": "2026-12-19T10:45:42.998316+00:00",
+  "generatedAt": "2026-12-23T01:10:35.065316+00:00",
   "allPassed": true,
   "checks": [
     {
@@ -74,5 +74,6 @@
     }
   ],
   "engine": "python",
-  "commitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd"
+  "computedAt": "2026-12-23T01:10:35.066008+00:00",
+  "commitSha": "fa97320e72bf724d37b98f7a370a59118c581746"
 }

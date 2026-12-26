@@ -76,11 +76,15 @@ import mpmath as mp  # noqa: E402
 from _precision import fmt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 30
 HE4 = "computations/deltalambda/helium4-mu4-cluster-moment.witness.json"
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     t0 = time.monotonic()
     raw = subprocess.run(["git", "show", f"origin/main:{HE4}"],
                          capture_output=True, text=True, check=True).stdout

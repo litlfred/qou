@@ -53,26 +53,26 @@ OUT_DPS = 85
 
 def _proton_q0_mp() -> mp.mpf:
     """Load >= 85-dps proton-pinned `q_0` from `qou-values-cli` when available."""
-    mp.dps = WORK_DPS
-    cargo_target = os.environ.get("CARGO_TARGET_DIR", "/tmp/qou-shared-cargo-target")
-    for cand in (
-        Path(cargo_target) / "release" / "qou-values-cli",
-        _ROOT / "target" / "release" / "qou-values-cli",
-    ):
-        if cand.is_file() and os.access(cand, os.X_OK):
-            try:
-                proc = subprocess.run(
-                    [str(cand), "show", "q0_proton", "--dps", "105"],
-                    capture_output=True,
-                    text=True,
-                    check=True,
-                )
-                data = json.loads(proc.stdout)
-                if "decimal" in data:
-                    return mp.mpf(data["decimal"])
-            except Exception:
-                pass
-    return mp.mpf(Q_50_DIGIT_STR)
+    with mp.workdps(max(WORK_DPS, mp.dps)):
+        cargo_target = os.environ.get("CARGO_TARGET_DIR", "/tmp/qou-shared-cargo-target")
+        for cand in (
+            Path(cargo_target) / "release" / "qou-values-cli",
+            _ROOT / "target" / "release" / "qou-values-cli",
+        ):
+            if cand.is_file() and os.access(cand, os.X_OK):
+                try:
+                    proc = subprocess.run(
+                        [str(cand), "show", "q0_proton", "--dps", "105"],
+                        capture_output=True,
+                        text=True,
+                        check=True,
+                    )
+                    data = json.loads(proc.stdout)
+                    if "decimal" in data:
+                        return mp.mpf(data["decimal"])
+                except Exception:
+                    pass
+        return mp.mpf(Q_50_DIGIT_STR)
 
 
 def _hecke3_trace(word: list[tuple[int, mp.mpf, mp.mpf]], z: mp.mpf, h: mp.mpf) -> mp.mpf:
@@ -206,7 +206,11 @@ def _direct_hecke_n_trace_via_recursion(
 
 
 def main() -> int:
-    mp.dps = WORK_DPS
+    with mp.workdps(max(WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = _proton_q0_mp()
     h = q0 - mp.mpf(1) / q0
     z_d = q0**3 / (q0**2 + 1)

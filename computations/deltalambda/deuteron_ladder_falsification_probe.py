@@ -84,7 +84,7 @@ for _d in (_COMP, _COMP / "substrate"):
 
 import mpmath as mp  # noqa: E402
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from codata_constants import _ame_binding_mev  # noqa: E402
 
 set_compute_dps()
@@ -142,15 +142,15 @@ def main() -> int:
 
     # cross-check 14N against committed R8 value and 6Li ~ 0
     n14_ref = mp.mpf(str(ROWS_G["14N"]["deficit_MeV"])) - mp.mpf(str(ROWS_G["14N"]["pred_deficit_MeV"]))
-    dev_14N = abs(float(d_miss[3] - n14_ref))
-    li6_small = abs(float(d_miss[1])) < 0.15
-    print(f"    (14N reproduces the committed R8 miss to {dev_14N:.2e} MeV; "
-          f"6Li |miss|={abs(float(d_miss[1])):.3f} ~ 0 = Model-G closed)")
+    dev_14N = abs(d_miss[3] - n14_ref)
+    li6_small = abs(d_miss[1]) < mp.mpf("0.15")
+    print(f"    (14N reproduces the committed R8 miss to {float(dev_14N):.2e} MeV; "
+          f"6Li |miss|={float(abs(d_miss[1])):.3f} ~ 0 = Model-G closed)")
 
     # ── [1] LOCATE THE PEAK — the decisive result ────────────────────────────
-    d_peak_k = max((1, 2, 3, 4), key=lambda k: float(d_miss[k]))
-    rises_to_3 = float(d_miss[1]) < float(d_miss[2]) < float(d_miss[3])
-    falls_after_3 = float(d_miss[3]) > float(d_miss[4])
+    d_peak_k = max((1, 2, 3, 4), key=lambda k: d_miss[k])
+    rises_to_3 = d_miss[1] < d_miss[2] < d_miss[3]
+    falls_after_3 = d_miss[3] > d_miss[4]
     peak_at_2 = (d_peak_k == 2)   # resonance prediction
     peak_at_3 = (d_peak_k == 3)   # fixed-3alpha-onset (falsifier)
     print("\n[1] PEAK LOCATION (deuteron ladder, A_light=2):")
@@ -171,7 +171,7 @@ def main() -> int:
 
     # ── [2] TWO-LADDER CROSS TABLE (the decisive comparison) ──────────────────
     t_miss = ladder(TRITON, 3, LIGHT["t"])
-    t_peak_k = max((1, 2, 3, 4), key=lambda k: float(t_miss[k]))
+    t_peak_k = max((1, 2, 3, 4), key=lambda k: t_miss[k])
     print("\n[2] TWO-LADDER CROSS TABLE (deuteron A_light=2 vs triton A_light=3):")
     print(f"    {'k':>2} | {'d-ladder':>22s} | {'t-ladder':>22s}")
     print(f"    {'':>2} | {'iso':6s}{'miss_MeV':>12s} m? | {'iso':6s}{'miss_MeV':>12s} m?")
@@ -194,7 +194,7 @@ def main() -> int:
 
     # ── [3] THIRD LADDER — neutron A_light=1 triangulation ───────────────────
     nn_miss = ladder(NEUTRON, 1, LIGHT["n"])
-    nn_peak_k = max(NEUTRON.keys(), key=lambda k: float(nn_miss[k]))
+    nn_peak_k = max(NEUTRON.keys(), key=lambda k: nn_miss[k])
     print("\n[3] TRIANGULATION — neutron ladder (ka)+n, A_light=1 (k=1 5He unbound,"
           " start k=2):")
     print(f"    {'k':>2} {'iso':5s} {'miss_MeV':>9s}")
@@ -206,10 +206,10 @@ def main() -> int:
     print(f"    so a k=3 peak here is a THIRD independent falsifier of resonance.")
 
     # peak height vs A_light (peak location fixed at k=3; magnitude scales?)
-    peak_heights = {1: float(nn_miss[3]), 2: float(d_miss[3]), 3: float(t_miss[3])}
+    peak_heights = {1: nn_miss[3], 2: d_miss[3], 3: t_miss[3]}
     print(f"\n    peak HEIGHT (all at k=3) vs A_light: "
-          f"A_light=1 -> {peak_heights[1]:.3f}, =2 -> {peak_heights[2]:.3f}, "
-          f"=3 -> {peak_heights[3]:.3f} MeV")
+          f"A_light=1 -> {float(peak_heights[1]):.3f}, =2 -> {float(peak_heights[2]):.3f}, "
+          f"=3 -> {float(peak_heights[3]):.3f} MeV")
     print(f"    (location FIXED at k=3; magnitude grows ~ with A_light — A_light")
     print(f"     modulates the AMPLITUDE, k=3 sets the LOCATION.)")
 
@@ -266,7 +266,7 @@ def main() -> int:
             "model_G_source": "alpha-activation-brunnian.witness.json (committed; 6Li/14N/9Be misses reused, ledger reused)",
             "R9_source": "saturating-shared-channel.witness.json (committed; the resonance reading under test)",
             "b_linear_MeV_per_nucleon": {
-                "value": float(b),
+                "value": fmt(b),
                 "source": "alpha-activation-brunnian.witness.json inputs (committed R5-a; reused not re-fit)"},
             "AME2020": "vendored via codata_constants._ame_binding_mev (10B/18F/13C/17O deficits — fresh)",
         },
@@ -276,11 +276,11 @@ def main() -> int:
             "stated_before_fresh_compute": True,
         },
         "deuteron_ladder_A_light_2": {
-            DEUTERON[k][0]: {"k": k, "miss_MeV": float(d_miss[k])} for k in DEUTERON},
+            DEUTERON[k][0]: {"k": k, "miss_MeV": fmt(d_miss[k])} for k in DEUTERON},
         "triton_ladder_A_light_3": {
-            TRITON[k][0]: {"k": k, "miss_MeV": float(t_miss[k])} for k in TRITON},
+            TRITON[k][0]: {"k": k, "miss_MeV": fmt(t_miss[k])} for k in TRITON},
         "neutron_ladder_A_light_1": {
-            NEUTRON[k][0]: {"k": k, "miss_MeV": float(nn_miss[k])} for k in sorted(NEUTRON)},
+            NEUTRON[k][0]: {"k": k, "miss_MeV": fmt(nn_miss[k])} for k in sorted(NEUTRON)},
         "peak_locations": {
             "deuteron_A_light_2": d_peak_k,
             "triton_A_light_3": t_peak_k,
@@ -288,14 +288,14 @@ def main() -> int:
             "all_peak_at_k_3": bool(all_peak_at_3),
         },
         "peak_heights_at_k3_vs_A_light": {
-            "A_light_1_13C": peak_heights[1],
-            "A_light_2_14N": peak_heights[2],
-            "A_light_3_15N": peak_heights[3],
+            "A_light_1_13C": fmt(peak_heights[1]),
+            "A_light_2_14N": fmt(peak_heights[2]),
+            "A_light_3_15N": fmt(peak_heights[3]),
             "note": "location fixed at k=3; amplitude grows ~ with A_light",
         },
         "cross_check": {
-            "deuteron_14N_dev_from_committed_R8_MeV": dev_14N,
-            "deuteron_6Li_miss_MeV": float(d_miss[1]),
+            "deuteron_14N_dev_from_committed_R8_MeV": fmt(dev_14N),
+            "deuteron_6Li_miss_MeV": fmt(d_miss[1]),
         },
         "result": {
             "peak_tracks_A_light_CONFIRMS": bool(tracks_Alight),
@@ -311,7 +311,7 @@ def main() -> int:
         "verdict": verdict,
         "assertions": [
             {"label": "deuteron 14N miss reproduces the committed R8 value to < 1e-6 MeV",
-             "passed": bool(dev_14N < 1e-6)},
+             "passed": bool(dev_14N < mp.mpf("1e-6"))},
             {"label": "deuteron 6Li miss ~ 0 (Model-G closed, |miss| < 0.15 MeV)",
              "passed": bool(li6_small)},
             {"label": "deuteron ladder rises k=1->2->3 then falls k=3->4 (strict interior maximum)",

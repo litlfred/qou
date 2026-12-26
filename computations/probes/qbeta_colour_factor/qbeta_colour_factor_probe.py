@@ -33,9 +33,9 @@ import sympy as sp  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
-Q0 = mp.mpf(Q_50_DIGIT_STR)
-F_REQUIRED = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV)) / mp.mpf("0.325433929")
+with mp.workdps(max(60, mp.mp.dps)):
+    Q0 = mp.mpf(Q_50_DIGIT_STR)
+    F_REQUIRED = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV)) / mp.mpf("0.325433929")
 RESULTS: list[tuple[str, bool, str]] = []
 
 
@@ -158,6 +158,11 @@ def singlet_vector(qr):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     # E1 Markov parameter of the colour factor and of isospin (exact)
     ok = True
     for N in (2, 3):

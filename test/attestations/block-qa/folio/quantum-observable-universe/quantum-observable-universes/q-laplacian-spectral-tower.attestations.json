@@ -284,6 +284,23 @@
         "reviewed_at": "2026-12-14T21:13:48.774Z",
         "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
         "notes": "PR #14399 changed only one sentence of the 'Remark (not part of the proved statement)' at .md:15: 'These identifications are cited; their Lean statements are pending' became 'cited and used as inputs, not reproved'; old wording kept as a .ts authorNote. The Verlinde/Kazhdan-Lusztig identifications stay marked as cited and outside the proposition. Statement, proof, lean.ref q_laplacian_spectral_tower_statement and its .lean are unchanged; agreement carries over."
+      },
+      {
+        "field_hash": {
+          "md": "b98c3341da95",
+          "ts": "dc62ab8e9033",
+          "lean": "b41666e46ad7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T13:03:49.000Z",
+        "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
+        "evidence": "Read statement, narrative proof and the block Lean file side by side.",
+        "notes": "Reviewed by the agent that edited the block. q_laplacian_spectral_tower_statement: any nonzero commutative ring, q^{2r} = 1, q^{2k} - 1 regular for 0 < k < r; regular_of_primitive for a domain. The Kazhdan-Lusztig identification is a remark outside the statement."
       }
     ],
     "proof-rater-strategy-clarity": [

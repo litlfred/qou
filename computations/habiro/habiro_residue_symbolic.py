@@ -78,7 +78,7 @@ from witness_polynomial import expose_polynomial  # noqa: F401
 from sympy import Rational, Symbol, Integer, expand, factor, simplify
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as _Q_CANONICAL, Q_50_DIGIT_STR as _Q_50_DIGIT_STR
+from q_parameter import Q_50_DIGIT_STR as _Q_50_DIGIT_STR
 
 
 def q_pochhammer(m, q):

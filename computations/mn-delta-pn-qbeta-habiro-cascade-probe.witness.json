@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-06T14:43:14.846922+00:00",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T08:43:48.702361+00:00",
+  "commitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
   "assertions": [
     {
       "name": "habiro_c3_reproduces_calanchored_qbeta_within_sigma",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 51,
   "computation": "mn-delta-pn-qbeta-habiro-cascade-probe",
   "scriptFile": "mn_delta_pn_qbeta_habiro_cascade_probe.py",
-  "scriptHash": "4a6f12ef3bac",
-  "scriptCommitSha": "9346711eccef2c6d72ce78f242c5446c60ef634e",
+  "scriptHash": "8c5a71b691d9",
+  "scriptCommitSha": "0c9149eff63645c53ae57a5dd3bd7d71e6110f5f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,15 +32,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -52,7 +49,7 @@
     "q_substrate": "1.10997858275138080759166909561",
     "c3_cal_anchored": "-1.76045485833244113729941248538",
     "c3_habiro_3rung": "-2.06934806247249333267102942082",
-    "c3_habiro_residual_ppm": 175462.1555207872,
+    "c3_habiro_residual_ppm": "175462.155520787206028591077603",
     "Q_beta_N2_MeV": "0.782334410277840137760143636388",
     "Q_beta_N3_cal_MeV": "0.78233355931",
     "Q_beta_N3_habiro_MeV": "0.782333409997348490559944438921",
@@ -60,30 +57,30 @@
     "per_variant_results": {
       "N2 (c_2 only, DERIVED, production)": {
         "Q_beta_MeV": "0.782334410277840137760144",
-        "Q_beta_miss_factor": 139.50292461274756,
+        "Q_beta_miss_factor": "139.502924612747564530555409836",
         "m_n_pred_MeV": "939.56542279096784",
-        "m_n_miss_factor": 157.58663706254816,
+        "m_n_miss_factor": "157.586637062548174747479259259",
         "delta_pn_pred_MeV": "1.29333336096784014",
-        "delta_pn_miss_factor": 157.58663706254816
+        "delta_pn_miss_factor": "157.586637062548174747479259259"
       },
       "N3-cal (c_3 cal-anchored)": {
         "Q_beta_MeV": "0.78233355931",
-        "Q_beta_miss_factor": 0.0,
+        "Q_beta_miss_factor": "0.0",
         "m_n_pred_MeV": "939.56542194",
-        "m_n_miss_factor": 2.1035648181281168e-41,
+        "m_n_miss_factor": "0.0",
         "delta_pn_pred_MeV": "1.29333251",
-        "delta_pn_miss_factor": 2.1035648181281168e-41
+        "delta_pn_miss_factor": "3.35395521438026383981819232996e-62"
       },
       "N3-Habiro (c_3 [3]_q/25 near-match)": {
         "Q_beta_MeV": "0.782333409997348490559944",
-        "Q_beta_miss_factor": 24.477483854006568,
+        "Q_beta_miss_factor": "24.4774838540065664854227906153",
         "m_n_pred_MeV": "939.565421790687348",
-        "m_n_miss_factor": 27.650491020266678,
+        "m_n_miss_factor": "27.650491020266676955755374584",
         "delta_pn_pred_MeV": "1.29333236068734849",
-        "delta_pn_miss_factor": 27.650491020266678
+        "delta_pn_miss_factor": "27.650491020266676955755374584"
       }
     },
-    "cascade_ratio_mn_over_qbeta": 1.1296296296296295,
+    "cascade_ratio_mn_over_qbeta": "1.12962962962962962962962962963",
     "interpretation": "Cascade confirmed 1:1 — Q_β error propagates linearly into m_n + Δ_pn absolute errors via Path C. The c_3 rung closes Q_β to cal-anchored precision; the 3-rung [3]_q/25 Habiro near-match (175462.16 ppm on c_3) reproduces it to 1.49e-7 MeV (≪ σ_exp). IF derived, the [3]_q/25 closure would close all three observables. c_3 remains cal-anchored in production; promotion gated on KLR/crystal infra. NO fitted form wired."
   },
   "q0Anchor": "proton",

@@ -37,13 +37,13 @@ Self-contained (numpy + mpmath).
 """
 import datetime
 import hashlib
-import itertools
 import os
 import subprocess
 import sys
+from collections import Counter
+from fractions import Fraction
 
 import mpmath as mp
-import numpy as np
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -56,43 +56,79 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 
 
-def _pts(n, R):
-    a = np.array(list(itertools.product(range(-R, R + 1), repeat=n)), float)
-    return a[np.any(a != 0, axis=1)]
+def _frac_to_mp(f: Fraction) -> mp.mpf:
+    return mp.mpf(f.numerator) / f.denominator
 
 
-def _theta_m1(H, t, P):
-    q = np.einsum('ij,jk,ik->i', P, H, P)
-    return float(np.sum(np.exp(-np.pi * t * q)))
+def _block_q_counts(re_f: Fraction, im_f: Fraction, R: int):
+    """Exact Fraction quadratic-form multiplicities for a 2D torus C/(Z + tau*Z)."""
+    det = im_f * im_f
+    g11 = re_f * re_f + im_f * im_f
+    cG: Counter[Fraction] = Counter()
+    cGi: Counter[Fraction] = Counter()
+    for m1 in range(-R, R + 1):
+        m1_2 = m1 * m1
+        for m2 in range(-R, R + 1):
+            m2_2 = m2 * m2
+            m12 = 2 * m1 * m2
+            cG[Fraction(m1_2) + re_f * m12 + g11 * m2_2] += 1
+            cGi[(g11 * m1_2 - re_f * m12 + Fraction(m2_2)) / det] += 1
+    return cG, cGi, det
 
 
-def _zeta_prime0(H, n, R):
-    dH = np.linalg.det(H)
-    Hi = np.linalg.inv(H)
-    P = _pts(n, R)
-    I1 = float(mp.quad(lambda t: _theta_m1(H, float(t), P) / t, [1, mp.inf]))
-    I2 = float(mp.quad(lambda u: _theta_m1(Hi, float(u), P) * float(u) ** (n / 2 - 1), [1, mp.inf]))
-    return -np.log(np.pi) - np.euler_gamma - (2.0 / n) * dH ** -0.5 + I1 + dH ** -0.5 * I2
+def _detprime_and_measure_diag(tau_fracs: list[tuple[Fraction, Fraction]], R: int):
+    """Exact Chowla-Selberg det'Delta and scale-free measure for block-diagonal tau."""
+    g = len(tau_fracs)
+    n = 2 * g
+    tot_G: Counter[Fraction] = Counter({Fraction(0): 1})
+    tot_Gi: Counter[Fraction] = Counter({Fraction(0): 1})
+    det_G = Fraction(1)
+    for re_f, im_f in tau_fracs:
+        cG, cGi, det_i = _block_q_counts(re_f, im_f, R)
+        det_G *= det_i
+        nxt_G: Counter[Fraction] = Counter()
+        nxt_Gi: Counter[Fraction] = Counter()
+        for q1, n1 in tot_G.items():
+            for q2, n2 in cG.items():
+                nxt_G[q1 + q2] += n1 * n2
+        for q1, n1 in tot_Gi.items():
+            for q2, n2 in cGi.items():
+                nxt_Gi[q1 + q2] += n1 * n2
+        tot_G, tot_Gi = nxt_G, nxt_Gi
 
+    tot_G.pop(Fraction(0), None)
+    tot_Gi.pop(Fraction(0), None)
 
-def _detprime_delta(G, n, R):
-    return (4 * np.pi ** 2) ** -1 * np.exp(-_zeta_prime0(np.linalg.inv(G), n, R))
-
-
-def _gram(tau):
-    g = tau.shape[0]
-    P = np.zeros((2 * g, 2 * g))
-    for i in range(g):
-        P[i, i] = 1.0
-        P[i, g:] = tau.real[i]
-        P[g + i, g:] = tau.imag[i]
-    return P.T @ P
-
-
-def _measure(tau, R):
-    n = 2 * tau.shape[0]
-    G = _gram(tau)
-    return float(np.sqrt(np.sqrt(np.linalg.det(G))) / np.sqrt(_detprime_delta(G, n, R)))
+    # H = G^{-1}, so H^{-1} = G; dH = det(H) = 1 / det(G).
+    # Exact term-by-term Mellin transforms:
+    #   I1 = sum E_1(pi * q_H),
+    #   I2 = sum a^{-n/2} Gamma(n/2, a) with Gamma(1,a)=e^{-a}, Gamma(2,a)=(1+a)e^{-a}.
+    dG = _frac_to_mp(det_G)
+    dH_inv_sqrt = mp.sqrt(dG)
+    I1 = mp.fsum(mult * mp.e1(mp.pi * _frac_to_mp(q)) for q, mult in tot_Gi.items())
+    if n == 2:
+        I2 = mp.fsum(
+            mult * mp.exp(-a) / a
+            for q, mult in tot_G.items()
+            for a in (mp.pi * _frac_to_mp(q),)
+        )
+    elif n == 4:
+        I2 = mp.fsum(
+            mult * (1 + a) * mp.exp(-a) / (a * a)
+            for q, mult in tot_G.items()
+            for a in (mp.pi * _frac_to_mp(q),)
+        )
+    else:
+        half_n = mp.mpf(n) / 2
+        I2 = mp.fsum(
+            mult * (a ** (-half_n)) * mp.gammainc(half_n, a)
+            for q, mult in tot_G.items()
+            for a in (mp.pi * _frac_to_mp(q),)
+        )
+    zp = -mp.log(mp.pi) - mp.euler - (mp.mpf(2) / n) * dH_inv_sqrt + I1 + dH_inv_sqrt * I2
+    dp = mp.exp(-zp) / (4 * mp.pi ** 2)
+    meas = mp.sqrt(mp.sqrt(dG)) / mp.sqrt(dp)
+    return dp, meas
 
 
 def _eta(t):
@@ -101,11 +137,13 @@ def _eta(t):
 
 
 def _m1(t):
-    return float(1 / (mp.sqrt(mp.im(t)) * abs(_eta(t)) ** 2))
+    return 1 / (mp.sqrt(mp.im(t)) * abs(_eta(t)) ** 2)
 
 
 def main():
-    t0 = complex(-0.5, 0.186676)
+    t0_re = Fraction(-1, 2)
+    t0_im = Fraction(186676, 1000000)
+    t0_mp = mp.mpc(_frac_to_mp(t0_re), _frac_to_mp(t0_im))
     assertions = []
 
     def check(name, passed, detail=""):
@@ -113,35 +151,34 @@ def main():
         print(f"  [{'PASS' if passed else 'FAIL'}] {name}  {detail}")
 
     # 1. genus-1 validation: Epstein det'Δ reproduces (Im τ)²|η|⁴ and the #3864 measure
-    tau1 = np.array([[complex(0.3, 1.4)]])
-    G1 = _gram(tau1)
-    dp1 = _detprime_delta(G1, 2, 6)
-    exact1 = float(mp.im(mp.mpc(0.3, 1.4)) ** 2 * abs(_eta(mp.mpc(0.3, 1.4))) ** 4)
-    meas1 = _measure(tau1, 6)
-    meas1_exact = _m1(mp.mpc(0.3, 1.4))
+    tau1_re, tau1_im = Fraction(3, 10), Fraction(14, 10)
+    tau1_mp = mp.mpc(_frac_to_mp(tau1_re), _frac_to_mp(tau1_im))
+    dp1, meas1 = _detprime_and_measure_diag([(tau1_re, tau1_im)], 6)
+    exact1 = mp.im(tau1_mp) ** 2 * abs(_eta(tau1_mp)) ** 4
+    meas1_exact = _m1(tau1_mp)
     check("genus1_machinery_validated_exact",
-          abs(dp1 / exact1 - 1) < 1e-6 and abs(meas1 / meas1_exact - 1) < 1e-6,
-          f"det'Δ={dp1:.8f}=(Im τ)²|η|⁴={exact1:.8f}; measure={meas1:.8f}=1/(√Im τ|η|²)="
-          f"{meas1_exact:.8f} — machinery reproduces #3864's per-factor form EXACTLY")
+          abs(dp1 / exact1 - 1) < mp.mpf("1e-6") and abs(meas1 / meas1_exact - 1) < mp.mpf("1e-6"),
+          f"det'Δ={float(dp1):.8f}=(Im τ)²|η|⁴={float(exact1):.8f}; measure={float(meas1):.8f}=1/(√Im τ|η|²)="
+          f"{float(meas1_exact):.8f} — machinery reproduces #3864's per-factor form EXACTLY")
 
     # 2. genus-2: measure(E_{5τ₀}×E_{τ₀}) ≠ naive product m(5τ₀)·m(τ₀) (converging up)
-    tau2 = np.array([[5 * t0, 0], [0, t0]])
-    m_R = {R: _measure(tau2, R) for R in (3, 4, 5)}
-    prod2 = _m1(5 * t0) * _m1(t0)
+    tau2_fracs = [(5 * t0_re, 5 * t0_im), (t0_re, t0_im)]
+    m_R = {R: _detprime_and_measure_diag(tau2_fracs, R)[1] for R in (3, 4, 5)}
+    prod2 = _m1(5 * t0_mp) * _m1(t0_mp)
     ratio = m_R[5] / prod2
     converging = abs(m_R[5] - m_R[4]) < abs(m_R[4] - m_R[3])
     check("genus2_measure_not_the_naive_product",
-          abs(ratio - 1) > 0.25 and converging,
-          f"measure(E_5τ₀×E_τ₀)={m_R[5]:.5f} (R=3,4,5: {m_R[3]:.4f},{m_R[4]:.4f},{m_R[5]:.4f}, "
-          f"converging up) vs naive product m(5τ₀)·m(τ₀)={prod2:.5f}: ratio={ratio:.4f}≠1 ⇒ the "
+          abs(ratio - 1) > mp.mpf("0.25") and converging,
+          f"measure(E_5τ₀×E_τ₀)={float(m_R[5]):.5f} (R=3,4,5: {float(m_R[3]):.4f},{float(m_R[4]):.4f},{float(m_R[5]):.4f}, "
+          f"converging up) vs naive product m(5τ₀)·m(τ₀)={float(prod2):.5f}: ratio={float(ratio):.4f}≠1 ⇒ the "
           "T⁴ boson measure is NOT the per-factor product (spectrum {λ+μ}, not a product)")
 
     # 3. consequence: the #3864 '8.226' per-factor product is the WRONG object
-    naive_g4 = _m1(5 * t0) ** 3 * _m1(t0)
+    naive_g4 = _m1(5 * t0_mp) ** 3 * _m1(t0_mp)
     check("product_framing_superseded_8p226_wrong_object",
-          abs(ratio - 1) > 0.25,
-          f"since even the genus-2 product framing fails by ×{ratio:.2f}, the #3864 genus-4 "
-          f"naive product m(5τ₀)³·m(τ₀)={naive_g4:.4f} (≈8.226) is NOT the polarized photon-"
+          abs(ratio - 1) > mp.mpf("0.25"),
+          f"since even the genus-2 product framing fails by ×{float(ratio):.2f}, the #3864 genus-4 "
+          f"naive product m(5τ₀)³·m(τ₀)={float(naive_g4):.4f} (≈8.226) is NOT the polarized photon-"
           "determinant measure; the genuine object is the full genus-4 Epstein det'Δ on "
           "Jac(Bring) (deferred: thin Bring modulus needs Siegel reduction). This RETRACTS "
           "the 8.226 as the magnitude value; only the machinery + structure stand")
@@ -186,14 +223,17 @@ def main():
         "auditOnly": "docs/audits/2026-07-18-bring-polarized-epstein-determinant.md",
         "tier": "structural-exact machinery (genus-1 EXACT validation) + scope-(a) genus-2 finding",
         "computedAt": now, "commitSha": _sha(),
-        "engine": "numpy+mpmath", "engineVersion": np.__version__ + "/" + mp.__version__,
+        "engine": "mpmath", "engineVersion": mp.__version__,
         "scriptFile": os.path.basename(__file__),
         "scriptHash": hashlib.sha256(src).hexdigest()[:12],
         "assertions": assertions, "allPassed": all_passed,
         "result": {
-            "genus1_detprime": dp1, "genus1_exact_ImTau2_eta4": exact1,
-            "genus2_measure_R5": m_R[5], "genus2_naive_product": prod2,
-            "genus2_ratio": ratio, "naive_g4_product_8p226_retracted": naive_g4,
+            "genus1_detprime": mp.nstr(dp1, 40),
+            "genus1_exact_ImTau2_eta4": mp.nstr(exact1, 40),
+            "genus2_measure_R5": mp.nstr(m_R[5], 40),
+            "genus2_naive_product": mp.nstr(prod2, 40),
+            "genus2_ratio": mp.nstr(ratio, 40),
+            "naive_g4_product_8p226_retracted": mp.nstr(naive_g4, 40),
             "verdict": verdict,
         },
         "context": {

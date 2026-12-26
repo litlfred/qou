@@ -4,6 +4,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-23",
+      body: "Lean (bean qou-r2uk): `QOU.MathlibExt.PL.GeomBraid.link_skein_module_free_on_unknot` (`HeckeTemperleyLieb/LinkSkeinModule.lean`) proves the whole statement for polygonal links in $\\mathbb{R}^3$ up to Δ-equivalence, over any commutative ring with $a$, $q$ and $q - q^{-1}$ invertible; `link_skein_module_free_on_unknot_Qaq` is the case $R = \\mathbb{Q}(a, q)$. The skein triples of links are `SkeinTriple`. `SkeinTriple.exists_word` and `SkeinTriple.of_word` show that they are the triples $w\\sigma_i$, $w\\sigma_i^{-1}$, $w$ of closed braids, `skeinModuleEquiv` is the isomorphism of the two skein modules, and the algebra is `QOU.LinkCarrier.skein_module_free_on_unknot`. Alexander's and Markov's theorems are proved (`alexanderTheorem_linkTypes`, `markovTheorem_linkTypes`). Axioms: propext, Classical.choice, Quot.sound. The notes below describe earlier states.",
+    },
+    {
+      kind: "status",
       date: "2026-12-22",
       body: "Lean (bean qou-r2uk): `QOU.LinkCarrier.skein_module_free_on_unknot` proves the statement on closed braids modulo the Markov moves (`BraidClosure`), over any commutative ring with $q$, $a$ and $q - q^{-1}$ invertible: the skein module is free of rank one on the unknot, $[L] = P_L\\,[U]$, and $P$ is the only function with the skein relation and $P_U = 1$. `skein_module_free_on_unknot_Qaq` is the case $R = \\mathbb{Q}(a, q)$. That closed braids modulo the Markov moves are the oriented links in $S^3$ up to isotopy is Alexander's and Markov's theorems, which stay cited (beans qou-1js9, qou-37dd). The earlier `lean.ref`, `QOU.LiftingDescent.skein_generation`, proves only an abstract generation step from an assumed resolution; the two notes of 2026-12-09 and 2026-11-29 below describe that declaration.",
     },
@@ -34,21 +39,19 @@ export default proposition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:skein-generation",
-  lean: { ref: "qou:QOU.LinkCarrier.skein_module_free_on_unknot",
+  lean: { ref: "qou:QOU.MathlibExt.PL.GeomBraid.link_skein_module_free_on_unknot",
     validation: "leanok",
   },
   title: "The skein module of the 3-sphere is free on the unknot",
   uses: [
     "rem:hadron-operations",
     "def:hadron-fibre-embedding",
+    "def:polygonal-link-type",
+    "prop:alexander-theorem",
+    "prop:markov-theorem",
   ],
   proofs: ["prf:skein-generation"],
   tags: ["skein", "generation", "homflypt"],
-  cites: ["lickorish1997", "birman1974"],
+  cites: ["lickorish1997"],
   tracking: ["qou-r2uk"],
-  provedIn: {
-    cite: "lickorish1997",
-    locator:
-      "Ch. 15, Thm. 15.2 (existence and uniqueness of the two-variable HOMFLYPT polynomial on oriented links in S³, giving freeness of Sk(S³) of rank one on the unknot)",
-  },
 });

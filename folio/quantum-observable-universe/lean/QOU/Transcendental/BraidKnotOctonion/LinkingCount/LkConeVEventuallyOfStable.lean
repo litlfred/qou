@@ -39,7 +39,7 @@ lemma lkConeV_eventually_of_stable {c : Idx P.n Q.n → E3}
     · exact iota_eventually_eq_of_continuousAt (continuous_apply _).continuousAt
         (continuous_apply _).continuousAt (continuous_apply _).continuousAt
         (continuous_apply _).continuousAt (continuous_apply _).continuousAt h1 h2 h3 h4 h5
-    · rw [iota_eq_zero_of_disjoint hd]
+    · rw [iota_eq_zero_of_disjoint (fun _ hx => hx.ne'.isUnit) hd]
       exact iota_eventually_zero_of_disjoint (continuous_apply _).continuousAt
         (continuous_apply _).continuousAt (continuous_apply _).continuousAt
         (continuous_apply _).continuousAt (continuous_apply _).continuousAt hd

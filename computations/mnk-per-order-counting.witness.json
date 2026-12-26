@@ -1,24 +1,24 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:38:00.027400+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:15:26.720608+00:00",
+  "commitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "assertions": [
     {
       "name": "pairwise_backbone_recovers_coulomb_mirror_split",
       "computed": "1",
       "expected": "1",
       "passed": true,
-      "tolerance": "1e-06",
-      "source": "deuteron-pinned pairwise backbone B_2=B(D)·C(A,2): the ³H−³He residual difference 0.7638 MeV ≈ AME mirror split 0.7638 (equal BY CONSTRUCTION — the A=3 backbone B_2=B(D)·C(3,2) is identical for ³H/³He and cancels; verified to <1e-6 on floats) ⇒ M_n=C(A,n) inherits the Coulomb charge structure; the pairwise 2-body count holds with zero extra parameters. M_3/M_4 weights open."
+      "tolerance": "0.00000100000000000000000000000000000000000000000000000000000000000",
+      "source": "deuteron-pinned pairwise backbone B_2=B(D)·C(A,2): the ³H−³He residual difference 0.763755 MeV ≈ AME mirror split 0.763755 (equal BY CONSTRUCTION — the A=3 backbone B_2=B(D)·C(3,2) is identical for ³H/³He and cancels; verified to <1e-6 in mpmath) ⇒ M_n=C(A,n) inherits the Coulomb charge structure; the pairwise 2-body count holds with zero extra parameters. M_3/M_4 weights open."
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 17,
   "computation": "mnk-per-order-counting",
   "scriptFile": "mnk_per_order_counting.py",
-  "scriptHash": "1830dae262b1",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "25741fae4f98",
+  "scriptCommitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -43,46 +41,46 @@
   },
   "description": "Per-order sub-link count M_n(K)=C(A,n) for the body-order coordination tower (qou-v0yw, sharpened by #3582). The n=2 pairwise backbone B_2=B(D)·C(A,2) is pinned by the SINGLE deuteron datum (a_D^(2)=1, C(2,2)=1) and reproduces A=3 binding to a small ~1–2 MeV M_3 residual; the ³H−³He residual difference EQUALS the Coulomb mirror split (recovering #3564/#3570); ⁴He residual is the magic 4-body. So M_n=C(A,n) fits the 2-body backbone with zero extra parameters; the M_3/M_4 weights + large-A saturation stay open. Scope-(a), no per-isotope fit.",
   "data": {
-    "w2_from_deuteron": 4.3533674521174195,
+    "w2_from_deuteron": "4.353367452117419141544187",
     "per_nucleus": {
       "D": {
         "A": 2,
         "C_A2": 1,
         "C_A3": 0,
         "C_A4": 0,
-        "B_backbone": 2.2245662,
-        "B_ame": 2.2245662,
-        "residual": 0.0
+        "B_backbone": "2.2245662",
+        "B_ame": "2.2245662",
+        "residual": "0.0"
       },
       "T": {
         "A": 3,
         "C_A2": 3,
         "C_A3": 1,
         "C_A4": 0,
-        "B_backbone": 6.6736986,
-        "B_ame": 8.4817962,
-        "residual": 1.8080976
+        "B_backbone": "6.6736986",
+        "B_ame": "8.4817962",
+        "residual": "1.8080976"
       },
       "3He": {
         "A": 3,
         "C_A2": 3,
         "C_A3": 1,
         "C_A4": 0,
-        "B_backbone": 6.6736986,
-        "B_ame": 7.71804132,
-        "residual": 1.04434272
+        "B_backbone": "6.6736986",
+        "B_ame": "7.71804132",
+        "residual": "1.04434272"
       },
       "4He": {
         "A": 4,
         "C_A2": 6,
         "C_A3": 4,
         "C_A4": 1,
-        "B_backbone": 13.3473972,
-        "B_ame": 28.2956624,
-        "residual": 14.9482652
+        "B_backbone": "13.3473972",
+        "B_ame": "28.2956624",
+        "residual": "14.9482652"
       }
     },
-    "mirror_residual_diff": 0.76375488,
-    "ame_mirror_split": 0.76375488
+    "mirror_residual_diff": "0.76375488",
+    "ame_mirror_split": "0.76375488"
   }
 }

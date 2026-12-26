@@ -1,0 +1,19 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/Observations/BianeConcentration/MomentsConcentrate.lean",
+  "verdicts": {
+    "bianeTheorem1": {
+      "hash": "0963c5f05058",
+      "pullback": {
+        "result": "no",
+        "evidence": "Same scale q^(-1/2) as bianeTheorem2. The word count behind it (sum_letters_le) is already over the rationals."
+      },
+      "simpler": {
+        "result": "no",
+        "evidence": "The moment is a fixed combination of characters, so the theorem is bianeTheorem2 summed over words. About ten lines on q^(-1/2) are shared with bianeTheorem2 and could be one lemma."
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

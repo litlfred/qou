@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The $O(\\hbar_q^2)$ is replaced by the series and a two-sided bound. Lean: `log_mul_planckTime_bounds` in `QOU/Transcendental/MassTheory/LogHbarBounds.lean`." },
     {
       kind: "note",
       date: "2026-08-02",

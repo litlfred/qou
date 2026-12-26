@@ -129,7 +129,11 @@ def classify_is_function_of_A_only() -> bool:
 
 
 def main() -> int:
-    mp.mp.dps = COMPUTE_DPS
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
 
     atoms = load_atoms()
     rows = []

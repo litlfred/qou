@@ -56,7 +56,7 @@ const OWNED_STALE_KEY =
 /** Owned category, in a file the run DOES scan, for a decl that does not
  *  flag: a fixed finding, which must be retired. */
 const OWNED_FIXED_KEY =
-  "folio/quantum-observable-universe/lean/QOU/BraidKnot/algebraic_quantum_volume_specialization.lean::QOU.Fake.Decl::proof-no-trivial-true";
+  "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/algebraic_quantum_volume_specialization.lean::QOU.Fake.Decl::proof-no-trivial-true";
 
 // A full `--review-ledger` run scans the whole corpus (3269 `.lean` as of
 // 2026-08-30, ~60 s). Bun's 5 s default kills it mid-run, and the process then
@@ -140,6 +140,8 @@ test(
     // below, so a version that simply stopped deleting anything fails.
     expect(after.entries[OWNED_STALE_KEY]).toBeDefined();
     expect(after.entries[OWNED_STALE_KEY].verdict).toBe("genuine");
+    // The file must exist: a key naming a moved file is kept, not retired.
+    expect(existsSync(resolve(REPO_ROOT, OWNED_FIXED_KEY.split("::")[0]))).toBe(true);
     expect(after.entries[OWNED_FIXED_KEY]).toBeUndefined();
     } finally {
       for (const f of [TMP, TMP_REPORT]) {

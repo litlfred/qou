@@ -28,7 +28,7 @@ import sys
 
 import mpmath as mp
 
-mp.mp.dps = 60
+_WORK_DPS = 60
 
 # ----------------------------------------------------------------------------
 # partitions, hooks, contents, SYT count
@@ -122,6 +122,11 @@ def exact_cov(n: int) -> Fraction:
 # ----------------------------------------------------------------------------
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     nmax = int(sys.argv[1]) if len(sys.argv) > 1 else 34
     print(f"# Exact Cov(Sum_h, Sum_c^2) and kappa_n = Cov/n^{{5/2}}  (nmax={nmax})")
     print(f"# {'n':>3} {'Cov (exact Fraction)':>28} {'kappa_n':>22}")

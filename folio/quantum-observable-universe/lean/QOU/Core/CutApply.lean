@@ -3,6 +3,7 @@ Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under CC BY 4.0 license as described in the file LICENSE.
 -/
 import QOU.Core.LawvereCut
+import Mathlib.Algebra.Order.Field.Basic
 
 /-!
 # Applying a monotone map to a cut

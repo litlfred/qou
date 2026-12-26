@@ -1,8 +1,8 @@
 {
   "engine": "python+canonical-binding",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-21T14:48:04.354973+00:00",
-  "commitSha": "355e43a0abc09c620b5fb5261aa80b48afab1c7e",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-23T06:01:24.788501+00:00",
+  "commitSha": "b7ed8c7616ae31f0ef051acd06263b383a581c65",
   "assertions": [
     {
       "name": "third_diff_small_sameT",
@@ -13,24 +13,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 58023,
+  "durationMs": 18,
   "computation": "delta-lambda-imme-quartet",
   "scriptFile": "delta_lambda_imme_quartet.py",
-  "scriptHash": "f70b03d2e642",
-  "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
+  "scriptHash": "554eb4076c35",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/delta_lambda_imme_quartet.py"
+    ],
+    "reproduce": "python3 -u computations/delta_lambda_imme_quartet.py"
   },
   "description": "A=9 T=3/2 isobaric-quartet (⁹Li/⁹Be/⁹B/⁹C) third-difference test of the IMME degree-2 form of the canonical residual: log_q0 Δ_λ = a + b·T₃ + c·T₃² predicts Δ³ = 6d = 0 (Lean QOU.BraidKnot.DeltaLambdaIMME.imme_third_diff_zero). First falsifiable check of the rank-≤2 isotensor (Askey–Racah) truncation — triplets cannot falsify it (3 points always fit a parabola). Inner members (⁹Be, ⁹B) corrected to their measured T=3/2 IAS (14.3925 / 14.6550 MeV) for the same-T multiplet. Nuclear IMME d for A=9 is ~5–10 keV ≈ 0.002 exponent units, so any large Δ³ here would be framework structure in B_pred, not nuclear. Not wired; near-match tier; no fit.",
   "data": {
@@ -40,87 +51,87 @@
         "atom": "9Li",
         "Z": 3,
         "N": 6,
-        "B_pred": 1.0905599501630134,
-        "B_AME_gs": 45.3414,
+        "B_pred": 0.0022388728671404096,
+        "B_AME_gs": 45.3399165,
         "ias_ex_MeV": 0.0,
-        "B_AME_sameT": 45.3414,
-        "log_q0_gs": 35.724587974089886,
-        "log_q0_sameT": 35.724587974089886
+        "B_AME_sameT": 45.3399165,
+        "log_q0_gs": 95.03452244855681,
+        "log_q0_sameT": 95.03452244855681
       },
       "-0.5": {
         "atom": "9Be",
         "Z": 4,
         "N": 5,
-        "B_pred": 1.2636822585378968,
-        "B_AME_gs": 58.1645,
+        "B_pred": 0.0029623076815246175,
+        "B_AME_gs": 58.1640237,
         "ias_ex_MeV": 14.3925,
-        "B_AME_sameT": 43.772,
-        "log_q0_gs": 36.69943340323669,
-        "log_q0_sameT": 33.97488963384166
+        "B_AME_sameT": 43.7715237,
+        "log_q0_gs": 94.73821606852944,
+        "log_q0_sameT": 92.01364649360696
       },
       "0.5": {
         "atom": "9B",
         "Z": 5,
         "N": 4,
-        "B_pred": 1.463479198827764,
-        "B_AME_gs": 56.3145,
+        "B_pred": 0.00391733955949204,
+        "B_AME_gs": 56.3136417,
         "ias_ex_MeV": 14.655,
-        "B_AME_sameT": 41.6595,
-        "log_q0_gs": 34.982846830171965,
-        "log_q0_sameT": 32.094016696858986
+        "B_AME_sameT": 41.6586417,
+        "log_q0_gs": 91.75017499976813,
+        "log_q0_sameT": 88.86129348048001
       },
       "1.5": {
         "atom": "9C",
         "Z": 6,
         "N": 3,
-        "B_pred": 1.6934413938093513,
-        "B_AME_gs": 39.0366,
+        "B_pred": 0.005175916047412455,
+        "B_AME_gs": 39.0368097,
         "ias_ex_MeV": 0.0,
-        "B_AME_sameT": 39.0366,
-        "log_q0_gs": 30.072026260235422,
-        "log_q0_sameT": 30.072026260235422
+        "B_AME_sameT": 39.0368097,
+        "log_q0_gs": 85.56816508088232,
+        "log_q0_sameT": 85.56816508088232
       }
     },
     "ground_state": {
       "f_by_T3": {
-        "-1.5": 35.7246,
-        "-0.5": 36.6994,
-        "0.5": 34.9828,
-        "1.5": 30.072
+        "-1.5": 95.0345,
+        "-0.5": 94.7382,
+        "0.5": 91.7502,
+        "1.5": 85.5682
       },
-      "third_diff": -0.5028,
-      "d_cubic": -0.0838,
-      "b_linear": -1.7166,
+      "third_diff": -0.5022,
+      "d_cubic": -0.0837,
+      "b_linear": -2.988,
       "c_quadratic": -1.4714,
-      "a_isoscalar": 36.209
+      "a_isoscalar": 93.6121
     },
     "same_T": {
       "f_by_T3": {
-        "-1.5": 35.7246,
-        "-0.5": 33.9749,
-        "0.5": 32.094,
-        "1.5": 30.072
+        "-1.5": 95.0345,
+        "-0.5": 92.0136,
+        "0.5": 88.8613,
+        "1.5": 85.5682
       },
-      "third_diff": -0.0099,
-      "d_cubic": -0.0017,
-      "b_linear": -1.8809,
+      "third_diff": -0.0093,
+      "d_cubic": -0.0015,
+      "b_linear": -3.1524,
       "c_quadratic": -0.0681,
-      "a_isoscalar": 33.0515
+      "a_isoscalar": 90.4545
     },
-    "d_over_b_sameT": 0.0009,
+    "d_over_b_sameT": 0.0005,
     "imme_form": "log_q0 Δ_λ(T₃) = a + b·T₃ + c·T₃² (+ d·T₃³ ← tested here)",
     "triplet_crossref": {
       "b_by_A_triplets": {
-        "6": -1.727,
-        "8": -1.795,
-        "10": -1.727,
-        "12": -1.717
+        "6": -2.962,
+        "8": -3.091,
+        "10": -3.042,
+        "12": -3.037
       },
       "c_sameT_by_A_triplets": {
-        "6": -0.109,
-        "8": -0.096,
-        "10": -0.062,
-        "12": -0.037
+        "6": -0.093,
+        "8": -0.091,
+        "10": -0.06,
+        "12": -0.036
       },
       "source": "delta-lambda-imme-triplet.witness.json"
     }

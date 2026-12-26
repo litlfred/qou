@@ -52,7 +52,7 @@ corepresentation matrix are never assumed to commute.
   comodule map `(K²)^{⊗n} → (K²)^{⊗m}` is `ρ(f)` for some `f`. The missing ingredient is the
   upper bound `rank Hom_comod((K²)^{⊗n}, (K²)^{⊗m}) ≤ #TLDiagram n m` (a Catalan number), which
   needs the PBW basis of `OqSU2` (`OqSU2PBW`) to read the comodule equations coefficientwise,
-  and over a ring a statement about free summands; faithfulness (`rhoF_faithful`, over a domain)
+  and over a ring a statement about free summands; faithfulness (`rhoF_faithful`)
   supplies the matching lower bound.
 * The comodule category itself as a Mathlib category, and the factorisation of `rhoF` through
   its forgetful functor as a functor (stated here morphism by morphism).

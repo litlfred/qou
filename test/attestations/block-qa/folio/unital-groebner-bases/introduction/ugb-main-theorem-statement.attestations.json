@@ -54,6 +54,41 @@
         "reviewed_at": "2026-12-12T02:43:19.629Z",
         "reviewed_sha": "eda26ca5d8d130865599219485d9221dec139d5a",
         "evidence": "Statement narrowed to the free associative algebra; matches UGB.UnitalGroebner.MainTheorem.theorem2_free (MainTheorem.lean:80), conclusions (1) quotient iso and (2) IsCompl. Read-only check; not compiled by reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "1e9c4f5656b4",
+          "ts": "3d50ff88f0cd",
+          "lean": "674e22088220",
+          "lean_statement": "c9dd944a5287"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca6cad950e60b5d300ff7d7352bd9feb32b22ace",
+        "severity": "minor",
+        "evidence": "ugb-main-theorem-statement.md note (c); NormalFormsRing.lean:259",
+        "notes": "theorem2_unital proves (1) and (2) for any R-algebra free on a well-ordered basis (R nonzero) with a unital Gröbner basis, which covers the block's free-algebra statement; hypotheses match Defs. 5.1-5.2 and are satisfiable. Agreement holds with Õ(G) read as Õ(I), as editorial note (c) says; that note is still marked as not settled by the author, and the narrative proof leaves the reading and part (1) implicit."
+      },
+      {
+        "field_hash": {
+          "md": "e8768222f5e9",
+          "ts": "611035f2e09a",
+          "lean": "674e22088220",
+          "lean_statement": "c9dd944a5287"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "de3d7a334fdd57f777bb2e42ad1bd2a6e42db5df",
+        "evidence": "NormalFormsRing.lean:259 theorem2_unital; Definitions.lean remainderModuleTilde, remainderModuleTilde_free",
+        "notes": "theorem2_unital proves (2) A = I + O~(I), direct, and (1) A/I = O~(I) for any A free over a nontrivial commutative ring on a well-ordered basis with a unital Gröbner basis. This contains the stated free-algebra case, with O~(G) defined as in the statement; R = 0 is trivial, and freeness is remainderModuleTilde_free. The narrative proof is sound and follows the same argument. Independent read-only review of c2ea8e4a2c."
       }
     ],
     "voice-scholarly-default": [

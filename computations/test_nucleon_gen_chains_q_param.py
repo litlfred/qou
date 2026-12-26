@@ -20,7 +20,7 @@ import mpmath as mp  # noqa: E402
 from pyhecke.atom import (  # noqa: E402
     nucleon_gen_chains, _PROTON_G0, _PROTON_G1, _NEUTRON_G0, _NEUTRON_G1,
 )
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import Q_MP as Q0  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 
@@ -43,20 +43,20 @@ def main() -> int:
     from q_parameter import Q_50_DIGIT_STR as _Q50
     q0 = mp.mpf(str(_Q50))
     g0q, g1q = nucleon_gen_chains(['u', 'u', 'd'], q=q0)
-    md = max(abs(float(a[1]) - float(b[1])) for a, b in zip(g0q + g1q, g0n + g1n))
+    md = max(abs(mp.mpf(str(a[1])) - mp.mpf(str(b[1]))) for a, b in zip(g0q + g1q, g0n + g1n))
     assert md < 1e-9, f"q=q0 vs q=None max |Δd| = {md} too large"
 
     # 3. q=q0^-1 materialises the σ⁻¹ template at the conjugate value:
     #    g1[0] = (1, -h); h(q0^-1) = -h(q0), so d flips sign.
     qi = mp.mpf(1) / q0
     g0i, g1i = nucleon_gen_chains(['u', 'u', 'd'], q=qi)
-    h0 = float(q0 - 1 / q0)
-    assert abs(float(g1n[0][1]) - (-h0)) < 1e-12, "q0 σ⁻¹ template wrong"
-    assert abs(float(g1i[0][1]) - (h0)) < 1e-9, "q0^-1 σ⁻¹ template not materialised"
+    h0 = q0 - 1 / q0
+    assert abs(mp.mpf(str(g1n[0][1])) - (-h0)) < mp.mpf("1e-12"), "q0 σ⁻¹ template wrong"
+    assert abs(mp.mpf(str(g1i[0][1])) - h0) < mp.mpf("1e-9"), "q0^-1 σ⁻¹ template not materialised"
 
     print("PASS  nucleon_gen_chains q-param: q=None byte-identical; "
-          f"q=q0 reproduces (max|Δd|={md:.1e}); q=q0^-1 materialises (σ⁻¹ "
-          f"d: {float(g1n[0][1]):.6f} → {float(g1i[0][1]):.6f}).")
+          f"q=q0 reproduces (max|Δd|={mp.nstr(md, 3)}); q=q0^-1 materialises (σ⁻¹ "
+          f"d: {mp.nstr(mp.mpf(str(g1n[0][1])), 7)} → {mp.nstr(mp.mpf(str(g1i[0][1])), 7)}).")
     return 0
 
 

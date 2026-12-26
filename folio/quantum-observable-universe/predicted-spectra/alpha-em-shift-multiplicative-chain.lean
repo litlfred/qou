@@ -81,7 +81,7 @@ end QOU.Archimedean.AlphaEmShiftChain
 The proposition says more: the shift exponents of `prop:alpha-shift-torus-knot` (the
 maximal pole order of the torus-braid character over the channels `V_λ`) take the values
 `9` and `10`. That is `alpha_shift_torus_knot_seminormal` of the block sibling
-`mass-theory/alpha-shift-torus-knot.lean`, specialised at `(p, k) = (2, 9)` and `(3, 5)`.
+`mass-habiro-plancherel/alpha-shift-torus-knot.lean`, specialised at `(p, k) = (2, 9)` and `(3, 5)`.
 Block siblings are not importable modules, so the content-sum lemmas and that theorem are
 reproduced verbatim below (namespace `Seminormal`), over the library module
 `BraidKnotOctonion.AlphaShiftTorus.FullTwistValuation`.

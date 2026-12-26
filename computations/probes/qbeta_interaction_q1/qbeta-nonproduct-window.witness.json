@@ -28,8 +28,8 @@
     }
   },
   "engine": "python",
-  "computedAt": "2026-12-22T19:00:01.648883+00:00",
+  "computedAt": "2026-12-23T00:45:36.263810+00:00",
   "scriptFile": "nonproduct_window_probe.py",
-  "scriptHash": "af9ea5730d27",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "scriptHash": "c0b49988445c",
+  "commitSha": "682fb420169f2cefd87a7d1216767731278df208"
 }

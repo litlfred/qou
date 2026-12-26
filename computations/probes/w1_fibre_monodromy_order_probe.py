@@ -228,13 +228,13 @@ try:
 
     from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # type: ignore
 
-    mp.dps = 60
-    q0 = Q_MP
-    print(f"  q0 (proton pin, 25 sf) = {mp.nstr(q0, 25)}")
-    # A root of unity has modulus exactly 1; q0 is real and > 1.
-    check("q0 > 1, so |q0| != 1: q0 is not a root of unity", q0 > 1,
-          f"q0 - 1 = {mp.nstr(q0 - 1, 12)}")
-    check("q0 != -1 (the value the fibre monodromy supplies)", q0 != -1)
+    with mp.workdps(max(60, mp.dps)):
+        q0 = Q_MP
+        print(f"  q0 (proton pin, 25 sf) = {mp.nstr(q0, 25)}")
+        # A root of unity has modulus exactly 1; q0 is real and > 1.
+        check("q0 > 1, so |q0| != 1: q0 is not a root of unity", q0 > 1,
+              f"q0 - 1 = {mp.nstr(q0 - 1, 12)}")
+        check("q0 != -1 (the value the fibre monodromy supplies)", q0 != -1)
 except Exception as exc:  # pragma: no cover - substrate package optional
     print(f"  (substrate read-out unavailable: {exc})")
     check("substrate read-out available", False, "qou_substrate not importable")

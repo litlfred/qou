@@ -40,8 +40,9 @@ noncomputable def curveVolume (z : ℂ) : ℝ :=
     BlochWigner_lob (z₄ z)
 
 theorem D_z₃ (z : ℂ) (h0 : z ≠ 0) (h1 : z ≠ 1) :
-    BlochWigner_lob (z₃ z) = BlochWigner_lob z :=
-  BlochWigner_lob_mobius_cycle z h0 h1
+    BlochWigner_lob (z₃ z) = BlochWigner_lob z := by
+  rw [z₃, Ring.inverse_eq_inv', ← one_div]
+  exact BlochWigner_lob_mobius_cycle z h0 h1
 
 /-- Twist-knot volume in one variable: `V(w) = 2D(1 + w) + 2D(w)`. -/
 noncomputable def twistVolume (w : ℂ) : ℝ :=

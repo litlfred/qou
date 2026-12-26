@@ -168,7 +168,7 @@ end Layer
 
 section OverK
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 variable (K) in
 /-- `Δ` with coefficients in `K`: `K ⊗ ℚ⟨X, Y⟩ → K ⊗ (ℚ⟨X, Y⟩ ⊗ ℚ⟨X, Y⟩)`. -/
@@ -355,8 +355,19 @@ theorem GLK.anti {m n : ℕ} (h : m ≤ n) {Ψ : K ⊗[ℚ] F2} (hΨ : GLK K n �
 /-- **Rational group-likeness modulo `FF2 m`:** `Δ y ≡ y ⊗ y`. -/
 def GL (m : ℕ) (y : F2) : Prop := cop y - y ⊗ₜ y ∈ FF2 m
 
+/-- Group-likeness modulo total length `N` depends only on the element modulo words of length `N`. -/
+theorem GL.congr {N : ℕ} {Φ Ψ : F2} (hG : GL N Φ) (h : Φ - Ψ ∈ FF N) : GL N Ψ := by
+  unfold GL at hG ⊢
+  have e : cop Ψ - Ψ ⊗ₜ[ℚ] Ψ = cop Φ - Φ ⊗ₜ[ℚ] Φ - cop (Φ - Ψ) + (Φ - Ψ) ⊗ₜ[ℚ] Φ +
+      Ψ ⊗ₜ[ℚ] (Φ - Ψ) := by
+    rw [map_sub, TensorProduct.sub_tmul, TensorProduct.tmul_sub]; abel
+  rw [e]
+  refine add_mem (add_mem (sub_mem hG (cop_mem_FF2 h)) ?_) ?_
+  · simpa using tmul_mem_FF2 h (mem_FF_zero Φ)
+  · simpa using tmul_mem_FF2 (mem_FF_zero Ψ) h
+
 /-- Group-likeness of `1 ⊗ y` over `K` gives group-likeness of `y` over `ℚ`. -/
-theorem GL_of_GLK {m : ℕ} {y : F2} (h : GLK K m ((1 : K) ⊗ₜ y)) : GL m y := by
+theorem GL_of_GLK [Nontrivial K] {m : ℕ} {y : F2} (h : GLK K m ((1 : K) ⊗ₜ y)) : GL m y := by
   obtain ⟨π, hπ⟩ := exists_retraction (k := ℚ) (K := K)
   have := contract_mem_FF2 π h
   simp only [copK_tmul, i1K_tmul, i2K_tmul, Algebra.TensorProduct.tmul_mul_tmul, mul_one,
@@ -541,7 +552,7 @@ end ExpGroupLike
 
 section Subst
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 /-- Two `K`-algebra maps out of `K ⊗ ℚ⟨X, Y⟩` congruent modulo `FF2K m` on `X` and `Y` are
 congruent modulo `FF2K m` everywhere. -/
@@ -761,7 +772,7 @@ end Subst
 
 section GroupLikeInduction
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N d : ℕ}
+variable {K : Type*} [CommRing K] [Algebra ℚ K] {N d : ℕ}
 
 /-- **The induction step of gap B1, with `hprim` derived from group-likeness.** If the
 `K`-associator `1 ⊗ Φ + z` is group-like modulo `FF2K N` (`GLK`), then there is a rational
@@ -769,7 +780,8 @@ variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N d : ℕ}
 `K`-associator `Ψ` in `U4 N`, group-like modulo `FF2K N`, agreeing with `1 ⊗ (Φ + x)` modulo
 `FFK (d + 1)`. The output `Ψ` satisfies the input hypotheses `hK`, `hGL` again, so the step can be
 iterated. -/
-theorem inductionStep_of_groupLike (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {n : ℕ} (hn : 2 ≤ n)
+theorem inductionStep_of_groupLike [Nontrivial K] (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {n : ℕ}
+    (hn : 2 ≤ n)
     (hNn : N ≤ n) {E Φ : F2} (hE : FreeAlgebra.algebraMapInv E = 1)
     (hΦ : FreeAlgebra.algebraMapInv Φ = 1) (z : K ⊗[ℚ] FF d)
     (hK : AssocK K N E ((1 : K) ⊗ₜ Φ + LinearMap.lTensor K (FF d).subtype z))

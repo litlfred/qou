@@ -72,69 +72,63 @@ impl TreeWord {
     }
 
     /// Append σ_k to word w, then reduce at junction by propagating left.
-    /// Returns a list of (word, coefficient_multiplier) pairs.
-    /// Normally returns 1 pair; Hecke reduction returns 2.
-    /// The key: reduction only propagates LEFT from the junction.
-    fn push_and_reduce(self, gen: u8, ha: f64) -> Vec<(TreeWord, f64)> {
+    #[cfg(feature = "mpfr")]
+    fn push_and_reduce(self, gen: u8, ha: &rug::Float) -> Vec<(TreeWord, rug::Float)> {
         let mut w = self.push(gen);
         let mut results = Vec::new();
-        Self::reduce_from_right(&mut w, ha, &mut results, 1.0);
+        let prec = ha.prec();
+        Self::reduce_from_right(&mut w, ha, &mut results, rug::Float::with_val(prec, 1u32));
         results
     }
 
-    /// Reduce a word starting from position `pos` and propagating left.
-    /// Appends (word, coeff_scale) to results for each fully-reduced output.
-    fn reduce_from_right(w: &mut TreeWord, ha: f64, results: &mut Vec<(TreeWord, f64)>, scale: f64) {
+    /// Reduce a word starting from the right and propagating left.
+    #[cfg(feature = "mpfr")]
+    fn reduce_from_right(
+        w: &mut TreeWord,
+        ha: &rug::Float,
+        results: &mut Vec<(TreeWord, rug::Float)>,
+        scale: rug::Float,
+    ) {
         let l = w.len();
         if l < 2 {
             results.push((*w, scale));
             return;
         }
-
-        // Scan from right to left for the first reducible pair
+        let prec = ha.prec();
         let mut pos = l - 2;
         loop {
             let a = w.get(pos);
             let b = w.get(pos + 1);
 
-            // Hecke: σ_i²
             if a == b {
-                // w1 = w with one copy removed (length - 1), scaled by ha
                 let w1 = w.remove_at(pos + 1);
-                // w2 = w with both removed (length - 2), scaled by 1
                 let w2 = w1.remove_at(pos);
-                // Recurse on both (they might have new reducible pairs)
                 let mut w1m = w1;
-                Self::reduce_from_right(&mut w1m, ha, results, scale * ha);
+                let s_ha = rug::Float::with_val(prec, &scale * ha);
+                Self::reduce_from_right(&mut w1m, ha, results, s_ha);
                 let mut w2m = w2;
                 Self::reduce_from_right(&mut w2m, ha, results, scale);
                 return;
             }
 
-            // Far-comm: σ_i σ_j with i > j, |i-j| >= 2 → swap
             if (a as i16 - b as i16) >= 2 {
                 w.set(pos, b);
                 w.set(pos + 1, a);
-                // After swap, check if the swapped position creates a new pair to the LEFT
                 if pos > 0 {
-                    // Continue scanning left
                     pos -= 1;
                     continue;
                 } else {
-                    // At the leftmost position, done
                     results.push((*w, scale));
                     return;
                 }
             }
 
-            // YB: σ_i σ_j σ_i with j < i, |i-j| = 1 → (j,i,j)
             if pos + 2 < l {
                 let c = w.get(pos + 2);
                 if a == c && (a as i16 - b as i16).abs() == 1 && b < a {
                     w.set(pos, b);
                     w.set(pos + 1, a);
                     w.set(pos + 2, b);
-                    // After YB, the leftmost of the triple might create new pair
                     if pos > 0 {
                         pos -= 1;
                         continue;
@@ -145,12 +139,10 @@ impl TreeWord {
                 }
             }
 
-            // No reduction at this position. Check further left.
             if pos == 0 { break; }
             pos -= 1;
         }
 
-        // Fully reduced
         results.push((*w, scale));
     }
 
@@ -182,352 +174,423 @@ impl std::fmt::Debug for TreeWord {
     }
 }
 
-struct HeckeElem {
-    terms: FxHashMap<TreeWord, f64>,
-}
+#[cfg(feature = "mpfr")]
+mod mpfr_engine {
+    use super::*;
+    use rug::ops::Pow;
+    use rug::Float;
 
-impl HeckeElem {
-    fn new() -> Self { Self { terms: FxHashMap::default() } }
-    fn identity() -> Self { let mut h = Self::new(); h.terms.insert(TreeWord::EMPTY, 1.0); h }
-    fn n_terms(&self) -> usize { self.terms.len() }
-    fn clean(&mut self) { self.terms.retain(|_, c| c.abs() > 1e-15); }
-    fn histogram(&self) -> Vec<usize> {
-        let mx = self.terms.keys().map(|w| w.len()).max().unwrap_or(0);
-        let mut h = vec![0usize; mx + 1];
-        for w in self.terms.keys() { h[w.len()] += 1; }
-        h
+    const PREC: u32 = 192;
+
+    fn fz() -> Float { Float::with_val(PREC, 0u32) }
+    fn f1() -> Float { Float::with_val(PREC, 1u32) }
+    fn eps() -> Float { Float::with_val(PREC, Float::parse("1e-45").unwrap()) }
+    fn fstr(x: &Float, digits: usize) -> String { x.to_string_radix(10, Some(digits)) }
+    fn add_entry(map: &mut FxHashMap<TreeWord, Float>, key: TreeWord, delta: Float) {
+        map.entry(key)
+            .and_modify(|v| *v += &delta)
+            .or_insert(delta);
     }
-    fn memory_bytes(&self) -> usize { self.terms.len() * 96 }
-}
 
-#[derive(Default, Clone)]
-struct PauliAcc {
-    tr_alt: f64, tr_sym: f64, net: f64,
-    per_length_net: Vec<f64>,
-    per_length_abs: Vec<f64>,
-    per_length_count: Vec<u64>,
-}
+    struct HeckeElem {
+        terms: FxHashMap<TreeWord, Float>,
+    }
 
-impl PauliAcc {
-    fn add(&mut self, coeff: f64, word_len: usize, q: f64, qi: f64) {
-        self.tr_alt += coeff * (-qi).powi(word_len as i32);
-        self.tr_sym += coeff * q.powi(word_len as i32);
-        self.net += coeff;
-        while self.per_length_net.len() <= word_len {
-            self.per_length_net.push(0.0);
-            self.per_length_abs.push(0.0);
-            self.per_length_count.push(0);
+    impl HeckeElem {
+        fn new() -> Self { Self { terms: FxHashMap::default() } }
+        fn identity() -> Self { let mut h = Self::new(); h.terms.insert(TreeWord::EMPTY, f1()); h }
+        fn n_terms(&self) -> usize { self.terms.len() }
+        fn clean(&mut self) {
+            let cut = eps();
+            self.terms.retain(|_, c| c.clone().abs() > cut);
         }
-        self.per_length_net[word_len] += coeff;
-        self.per_length_abs[word_len] += coeff.abs();
-        self.per_length_count[word_len] += 1;
+        fn histogram(&self) -> Vec<usize> {
+            let mx = self.terms.keys().map(|w| w.len()).max().unwrap_or(0);
+            let mut h = vec![0usize; mx + 1];
+            for w in self.terms.keys() { h[w.len()] += 1; }
+            h
+        }
+        fn memory_bytes(&self) -> usize { self.terms.len() * 112 }
     }
-    fn from_elem(elem: &HeckeElem, q: f64, qi: f64) -> Self {
-        let mut acc = Self::default();
-        for (w, &c) in &elem.terms { acc.add(c, w.len(), q, qi); }
-        acc
+
+    #[derive(Clone)]
+    struct PauliAcc {
+        tr_alt: Float,
+        tr_sym: Float,
+        net: Float,
+        per_length_net: Vec<Float>,
+        per_length_abs: Vec<Float>,
+        per_length_count: Vec<u64>,
     }
-    fn merge(&mut self, other: &PauliAcc) {
-        self.tr_alt += other.tr_alt;
-        self.tr_sym += other.tr_sym;
-        self.net += other.net;
-        for (i, (&n, &a)) in other.per_length_net.iter().zip(other.per_length_abs.iter()).enumerate() {
-            while self.per_length_net.len() <= i {
-                self.per_length_net.push(0.0); self.per_length_abs.push(0.0); self.per_length_count.push(0);
+
+    impl PauliAcc {
+        fn zero() -> Self {
+            Self {
+                tr_alt: fz(),
+                tr_sym: fz(),
+                net: fz(),
+                per_length_net: Vec::new(),
+                per_length_abs: Vec::new(),
+                per_length_count: Vec::new(),
             }
-            self.per_length_net[i] += n;
-            self.per_length_abs[i] += a;
-            self.per_length_count[i] += other.per_length_count.get(i).copied().unwrap_or(0);
         }
-    }
-    fn shell_factor(&self) -> f64 {
-        let w_opt: f64 = self.per_length_abs.iter().take(2).sum();
-        let w_total: f64 = self.per_length_abs.iter().sum();
-        if w_total > 0.0 { w_opt / w_total } else { 0.0 }
-    }
-    fn palindromic_defect(&self) -> f64 {
-        let n = self.per_length_abs.len();
-        if n == 0 { return 0.0; }
-        let total: f64 = self.per_length_abs.iter().sum();
-        if total < 1e-30 { return 0.0; }
-        let defect: f64 = (0..n).map(|i| {
-            let dual = n - 1 - i;
-            (self.per_length_abs[i] - self.per_length_abs.get(dual).copied().unwrap_or(0.0)).abs()
-        }).sum();
-        defect / total
-    }
-}
-
-struct Engine { ha: f64, q: f64, qi: f64 }
-
-impl Engine {
-    fn new(q: f64) -> Self { let qi = 1.0/q; Self { ha: q-qi, q, qi } }
-
-    /// Crossing coefficients (c, d) for T(c,d) = c·σ + d·𝟏.
-    /// From σ⁻¹ = σ − (q − q⁻¹): pp→(1,0), nn→(1,−HA), pn→(1,−HA/2).
-    fn crossing_coeffs(&self, ti: u8, tj: u8) -> (f64, f64) {
-        match (ti, tj) {
-            (b'p', b'p') => (1.0, 0.0),
-            (b'n', b'n') => (1.0, -self.ha),
-            _ => (1.0, -self.ha / 2.0),
-        }
-    }
-
-    /// Multiply element by (c·σ_gen + d) using push_and_reduce.
-    /// No global reduce_all — each word is reduced locally at the junction.
-    fn multiply_canonical(&self, elem: &mut HeckeElem, gen: u8, c: f64, d: f64) {
-        let old: Vec<(TreeWord, f64)> = elem.terms.drain().collect();
-        for (w, coeff) in old {
-            if d.abs() > 1e-15 {
-                // d·w — same word, already canonical
-                *elem.terms.entry(w).or_insert(0.0) += coeff * d;
+        fn add(&mut self, coeff: &Float, word_len: usize, q: &Float, qi: &Float) {
+            let neg_qi = Float::with_val(PREC, -qi);
+            let p_alt = Float::with_val(PREC, neg_qi.pow(word_len as u32));
+            let p_sym = Float::with_val(PREC, q.clone().pow(word_len as u32));
+            self.tr_alt += Float::with_val(PREC, coeff * &p_alt);
+            self.tr_sym += Float::with_val(PREC, coeff * &p_sym);
+            self.net += coeff;
+            while self.per_length_net.len() <= word_len {
+                self.per_length_net.push(fz());
+                self.per_length_abs.push(fz());
+                self.per_length_count.push(0);
             }
-            if c.abs() > 1e-15 {
-                // c·(w·σ_gen) — push and reduce at junction
-                let outputs = w.push_and_reduce(gen, self.ha);
-                for (w_out, scale) in outputs {
-                    *elem.terms.entry(w_out).or_insert(0.0) += coeff * c * scale;
+            self.per_length_net[word_len] += coeff;
+            self.per_length_abs[word_len] += coeff.clone().abs();
+            self.per_length_count[word_len] += 1;
+        }
+        fn from_elem(elem: &HeckeElem, q: &Float, qi: &Float) -> Self {
+            let mut acc = Self::zero();
+            for (w, c) in &elem.terms { acc.add(c, w.len(), q, qi); }
+            acc
+        }
+        fn merge(&mut self, other: &PauliAcc) {
+            self.tr_alt += &other.tr_alt;
+            self.tr_sym += &other.tr_sym;
+            self.net += &other.net;
+            for (i, (n, a)) in other.per_length_net.iter().zip(other.per_length_abs.iter()).enumerate() {
+                while self.per_length_net.len() <= i {
+                    self.per_length_net.push(fz());
+                    self.per_length_abs.push(fz());
+                    self.per_length_count.push(0);
+                }
+                self.per_length_net[i] += n;
+                self.per_length_abs[i] += a;
+                self.per_length_count[i] += other.per_length_count.get(i).copied().unwrap_or(0);
+            }
+        }
+        fn shell_factor(&self) -> Float {
+            let mut w_opt = fz();
+            for x in self.per_length_abs.iter().take(2) { w_opt += x; }
+            let mut w_total = fz();
+            for x in &self.per_length_abs { w_total += x; }
+            if w_total > 0u32 { Float::with_val(PREC, &w_opt / &w_total) } else { fz() }
+        }
+        fn palindromic_defect(&self) -> Float {
+            let n = self.per_length_abs.len();
+            if n == 0 { return fz(); }
+            let mut total = fz();
+            for x in &self.per_length_abs { total += x; }
+            let cut = Float::with_val(PREC, Float::parse("1e-40").unwrap());
+            if total < cut { return fz(); }
+            let mut defect = fz();
+            for i in 0..n {
+                let dual = n - 1 - i;
+                let rhs = self.per_length_abs.get(dual).cloned().unwrap_or_else(fz);
+                defect += Float::with_val(PREC, &self.per_length_abs[i] - &rhs).abs();
+            }
+            Float::with_val(PREC, &defect / &total)
+        }
+    }
+
+    struct Engine { ha: Float, q: Float, qi: Float }
+
+    impl Engine {
+        fn new(q: Float) -> Self {
+            let qi = Float::with_val(PREC, 1u32) / &q;
+            let ha = Float::with_val(PREC, &q - &qi);
+            Self { ha, q, qi }
+        }
+
+        fn crossing_coeffs(&self, ti: u8, tj: u8) -> (Float, Float) {
+            match (ti, tj) {
+                (b'p', b'p') => (f1(), fz()),
+                (b'n', b'n') => (f1(), Float::with_val(PREC, -&self.ha)),
+                _ => {
+                    let neg_ha = Float::with_val(PREC, -&self.ha);
+                    (f1(), Float::with_val(PREC, neg_ha / 2u32))
                 }
             }
         }
-        elem.clean();
-    }
 
-    /// Multiply with mid-step quotient if terms exceed threshold.
-    fn multiply_canonical_bounded(&self, elem: &mut HeckeElem, gen: u8, c: f64, d: f64,
-                                   accum: &mut PauliAcc, max_terms: usize) {
-        self.multiply_canonical(elem, gen, c, d);
-        if elem.n_terms() > max_terms {
-            let removed = self.apply_quotient_with_pauli(&mut elem.terms);
-            accum.merge(&removed);
-        }
-    }
-
-    fn apply_quotient_with_pauli(&self, terms: &mut FxHashMap<TreeWord, f64>) -> PauliAcc {
-        let mut removed = PauliAcc::default();
-        // I₉: strip ALL terms whose prefix exists, in one pass per length level.
-        // Process from longest to shortest: remove length L terms whose
-        // length L-1 prefix exists, then L-1 terms whose L-2 prefix exists, etc.
-        let max_len = terms.keys().map(|w| w.len()).max().unwrap_or(0);
-        for target_len in (2..=max_len).rev() {
-            let to_remove: Vec<TreeWord> = terms.keys()
-                .filter(|w| w.len() == target_len && terms[*w].abs() > 1e-15)
-                .filter(|w| {
-                    let prefix = w.drop_last();
-                    terms.get(&prefix).map_or(false, |c| c.abs() > 1e-15)
-                })
-                .cloned()
-                .collect();
-            for word in to_remove {
-                let coeff = terms.remove(&word).unwrap_or(0.0);
-                removed.add(coeff, word.len(), self.q, self.qi);
-            }
-        }
-        // I₈: strip adjacency pairs in one pass
-        let adj_remove: Vec<TreeWord> = terms.keys()
-            .filter(|w| w.len() == 2 && terms[*w].abs() > 1e-15 && w.get(1) == w.get(0) + 1)
-            .filter(|w| {
-                let sigma_j = TreeWord::EMPTY.push(w.get(1));
-                terms.get(&sigma_j).map_or(false, |c| c.abs() > 1e-15)
-            })
-            .cloned()
-            .collect();
-        for word in adj_remove {
-            let coeff = terms.remove(&word).unwrap_or(0.0);
-            removed.add(coeff, 2, self.q, self.qi);
-        }
-        terms.retain(|_, c| c.abs() > 1e-15);
-        removed
-    }
-
-    fn analyze_patterns(terms: &FxHashMap<TreeWord, f64>, top_n: usize) -> Vec<(Vec<u8>, usize, f64)> {
-        let mut suffix_counts: FxHashMap<Vec<u8>, (usize, f64)> = FxHashMap::default();
-        for (word, &coeff) in terms {
-            let l = word.len();
-            for pat_len in 2..=std::cmp::min(4, l) {
-                let mut suffix = Vec::with_capacity(pat_len);
-                for j in (l - pat_len)..l { suffix.push(word.get(j)); }
-                let entry = suffix_counts.entry(suffix).or_insert((0, 0.0));
-                entry.0 += 1; entry.1 += coeff.abs();
-            }
-        }
-        let mut patterns: Vec<(Vec<u8>, usize, f64)> = suffix_counts.into_iter()
-            .map(|(pat, (count, weight))| (pat, count, weight)).collect();
-        patterns.sort_by(|a, b| b.1.cmp(&a.1));
-        patterns.truncate(top_n);
-        patterns
-    }
-
-    fn build_nucleus_pauli(&self, z: usize, n: usize, quotient_after: usize)
-        -> (HeckeElem, PauliAcc)
-    {
-        let a = z + n;
-        let mut types = vec![b'p'; z];
-        types.extend(vec![b'n'; n]);
-        let mut elem = HeckeElem::identity();
-        let mut accum = PauliAcc::default();
-        let t_start = Instant::now();
-        let max_terms = if a > quotient_after { 50_000 } else { usize::MAX };
-
-        for k in 1..a {
-            let t_strand = Instant::now();
-            for i in 0..k {
-                let t_cross = Instant::now();
-                let n_before = elem.n_terms();
-                let (c, d) = self.crossing_coeffs(types[i], types[k]);
-                self.multiply_canonical_bounded(&mut elem, i as u8, c, d, &mut accum, max_terms);
-                let cross_ms = t_cross.elapsed().as_millis();
-                if cross_ms > 200 || elem.n_terms() > 10000 {
-                    let stripped = if elem.n_terms() < n_before * 2 / 3 { " [stripped]" } else { "" };
-                    eprintln!("    crossing ({},{}) {}-{}: {} → {} terms, {}ms{}",
-                        i, k, types[i] as char, types[k] as char,
-                        n_before, elem.n_terms(), cross_ms, stripped);
+        fn multiply_canonical(&self, elem: &mut HeckeElem, gen: u8, c: &Float, d: &Float) {
+            let old: Vec<(TreeWord, Float)> = elem.terms.drain().collect();
+            let cut = eps();
+            let d_nz = d.clone().abs() > cut;
+            let c_nz = c.clone().abs() > cut;
+            for (w, coeff) in old {
+                if d_nz {
+                    add_entry(&mut elem.terms, w, Float::with_val(PREC, &coeff * d));
                 }
-            }
-
-            let n_before = elem.n_terms();
-            if a > quotient_after && k < a - 1 {
-                if n_before > 1000 {
-                    let patterns = Self::analyze_patterns(&elem.terms, 5);
-                    eprintln!("    top suffixes: {}",
-                        patterns.iter().map(|(pat, cnt, wt)| {
-                            let ps: String = pat.iter().map(|g| format!("σ{}", g)).collect::<Vec<_>>().join("·");
-                            format!("{}(×{}, w={:.2})", ps, cnt, wt)
-                        }).collect::<Vec<_>>().join("  "));
-                }
-                let mut terms = std::mem::take(&mut elem.terms);
-                let removed = self.apply_quotient_with_pauli(&mut terms);
-                accum.merge(&removed);
-                elem.terms = terms;
-            }
-
-            let mem_mb = elem.memory_bytes() as f64 / 1_048_576.0;
-            let elapsed = t_start.elapsed().as_secs_f64();
-            let mut running = accum.clone();
-            for (w, &c) in &elem.terms { running.add(c, w.len(), self.q, self.qi); }
-            let f_running = if running.net.abs() > 1e-30 { running.tr_alt.abs() / running.net.abs() } else { 0.0 };
-
-            if n_before != elem.n_terms() {
-                eprintln!("  strand {}/{}: {} → {} terms, {:.0}MB, {:.1}s total  F≈{:.4}",
-                    k, a-1, n_before, elem.n_terms(), mem_mb, elapsed, f_running);
-            } else {
-                eprintln!("  strand {}/{}: {} terms, {:.0}MB, {:.1}s total  F≈{:.4}",
-                    k, a-1, elem.n_terms(), mem_mb, elapsed, f_running);
-            }
-        }
-
-        // Verify all terms are reduced
-        let unreduced: usize = elem.terms.keys().filter(|w| w.find_reduction().is_some()).count();
-        if unreduced > 0 {
-            eprintln!("  WARNING: {} unreduced terms remain!", unreduced);
-        }
-
-        (elem, accum)
-    }
-}
-
-fn is_palindromic(h: &[usize]) -> bool { let n=h.len(); (0..n/2).all(|i| h[i]==h[n-1-i]) }
-
-fn nucleus_name(z: usize, n: usize) -> String {
-    let a=z+n;
-    let s=match z {1=>"H",2=>"He",3=>"Li",4=>"Be",5=>"B",6=>"C",7=>"N",8=>"O",9=>"F",10=>"Ne",_=>"?"};
-    format!("{}{}({},{})", a, s, z, n)
-}
-
-fn main() {
-    let args: Vec<String> = std::env::args().collect();
-    // Substrate parameter q₀ — derived from Vol(4_1)/m_μ/m_e.
-    // Single source of truth: q_parameter.py. This must match.
-    const Q0: f64 = 1.10998;
-    let engine = Engine::new(Q0);
-
-    if args.len() < 2 {
-        eprintln!("Usage: v5 pauli Z N | pauli A_max | bench A");
-        std::process::exit(1);
-    }
-
-    match args[1].as_str() {
-        "bench" => {
-            // Quick benchmark: build N(Z,Z) for Z = A/2
-            let a: usize = args[2].parse().unwrap();
-            let z = a / 2; let n = a - z;
-            eprintln!("Benchmark: N({},{}) A={}", z, n, a);
-            let t0 = Instant::now();
-            let (elem, _) = engine.build_nucleus_pauli(z, n, if a <= 8 { 999 } else { 8 });
-            eprintln!("  {} terms, {}ms", elem.n_terms(), t0.elapsed().as_millis());
-        }
-
-        "pauli" => {
-            let z: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(0);
-            let n: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(0);
-
-            if z > 0 && n > 0 {
-                let a = z + n;
-                let sym = match z {1=>"H",2=>"He",3=>"Li",4=>"Be",5=>"B",6=>"C",7=>"N",8=>"O",9=>"F",10=>"Ne",_=>"?"};
-                let magic = [2,8,20,28,50,82,126];
-                let z_magic = magic.contains(&z);
-                let n_magic = magic.contains(&n);
-                let doubly_magic = z_magic && n_magic;
-                let parity = match (z % 2, n % 2) { (0,0)=>"even-even", (1,1)=>"odd-odd", _=>"mixed" };
-
-                println!("════════════════════════════════════════════════════════");
-                println!("  Pauli witness for {}{}  (Z={}, N={}, A={})", a, sym, z, n, a);
-                println!("  Parity: {}{}", parity,
-                    if doubly_magic { " ★★ DOUBLY MAGIC" }
-                    else if z_magic { " (Z magic)" }
-                    else if n_magic { " (N magic)" }
-                    else { "" });
-                println!("  v5: canonical-form maintenance (no global reduction)");
-                println!("════════════════════════════════════════════════════════");
-                println!();
-
-                let t0 = Instant::now();
-                let use_q = if a <= 8 { 999 } else { 8 };
-                let (elem, accum) = engine.build_nucleus_pauli(z, n, use_q);
-
-                let kept = PauliAcc::from_elem(&elem, engine.q, engine.qi);
-                let mut total_acc = accum.clone();
-                total_acc.merge(&kept);
-                let tr_alt = total_acc.tr_alt;
-                let net = total_acc.net;
-                let f = if net.abs() > 1e-30 { tr_alt.abs() / net.abs() } else { 0.0 };
-                let pal = is_palindromic(&elem.histogram());
-                let ms = t0.elapsed().as_millis();
-                let mem = elem.memory_bytes() as f64 / 1_048_576.0;
-
-                println!();
-                println!("════════════════════════════════════════════════════════");
-                println!("  RESULT: {}{}  (Z={}, N={}, A={})", a, sym, z, n, a);
-                println!("  Terms: {}, {:.1}MB, {:.1}s", elem.n_terms(), mem, ms as f64 / 1000.0);
-                println!("  tr_alt = {:+.10}", tr_alt);
-                println!("  net    = {:+.10}", net);
-                println!("  F_Pauli^({}) = {:.6}", a, f);
-                println!("  Shell factor = {:.6}", total_acc.shell_factor());
-                println!("  Palindromic defect = {:.6}", total_acc.palindromic_defect());
-                println!("════════════════════════════════════════════════════════");
-            } else {
-                let a_max: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(8);
-                println!("F_PAULI TABLE (A ≤ {}, v5 canonical)", a_max);
-                for zz in 1..=a_max {
-                    let n_min = if zz<=1 {1} else {zz.saturating_sub(1)};
-                    for nn in n_min..=(zz+2) {
-                        let a = zz+nn;
-                        if a < 2 || a > a_max || nn+1 < zz { continue; }
-                        let t0 = Instant::now();
-                        let use_q = if a <= 8 { 999 } else { 8 };
-                        let (elem, accum) = engine.build_nucleus_pauli(zz, nn, use_q);
-                        let kept = PauliAcc::from_elem(&elem, engine.q, engine.qi);
-                        let mut total = accum.clone(); total.merge(&kept);
-                        let f = if total.net.abs()>1e-30 { total.tr_alt.abs()/total.net.abs() } else { 0.0 };
-                        let pal = is_palindromic(&elem.histogram());
-                        println!("{:>12} {:>3} {:>10.6} {:>3} {:>8}ms",
-                            nucleus_name(zz,nn), a, f,
-                            if pal {"Y"} else {" "}, t0.elapsed().as_millis());
+                if c_nz {
+                    let cc = Float::with_val(PREC, &coeff * c);
+                    let outputs = w.push_and_reduce(gen, &self.ha);
+                    for (w_out, scale) in outputs {
+                        add_entry(&mut elem.terms, w_out, Float::with_val(PREC, &cc * &scale));
                     }
                 }
             }
+            elem.clean();
         }
 
-        _ => { eprintln!("Unknown: {}", args[1]); std::process::exit(1); }
+        fn multiply_canonical_bounded(
+            &self,
+            elem: &mut HeckeElem,
+            gen: u8,
+            c: &Float,
+            d: &Float,
+            accum: &mut PauliAcc,
+            max_terms: usize,
+        ) {
+            self.multiply_canonical(elem, gen, c, d);
+            if elem.n_terms() > max_terms {
+                let removed = self.apply_quotient_with_pauli(&mut elem.terms);
+                accum.merge(&removed);
+            }
+        }
+
+        fn apply_quotient_with_pauli(&self, terms: &mut FxHashMap<TreeWord, Float>) -> PauliAcc {
+            let mut removed = PauliAcc::zero();
+            let cut = eps();
+            let max_len = terms.keys().map(|w| w.len()).max().unwrap_or(0);
+            for target_len in (2..=max_len).rev() {
+                let to_remove: Vec<TreeWord> = terms.keys()
+                    .filter(|w| w.len() == target_len && terms[*w].clone().abs() > cut)
+                    .filter(|w| {
+                        let prefix = w.drop_last();
+                        terms.get(&prefix).map_or(false, |c| c.clone().abs() > cut)
+                    })
+                    .cloned()
+                    .collect();
+                for word in to_remove {
+                    let coeff = terms.remove(&word).unwrap_or_else(fz);
+                    removed.add(&coeff, word.len(), &self.q, &self.qi);
+                }
+            }
+            let adj_remove: Vec<TreeWord> = terms.keys()
+                .filter(|w| w.len() == 2 && terms[*w].clone().abs() > cut && w.get(1) == w.get(0) + 1)
+                .filter(|w| {
+                    let sigma_j = TreeWord::EMPTY.push(w.get(1));
+                    terms.get(&sigma_j).map_or(false, |c| c.clone().abs() > cut)
+                })
+                .cloned()
+                .collect();
+            for word in adj_remove {
+                let coeff = terms.remove(&word).unwrap_or_else(fz);
+                removed.add(&coeff, 2, &self.q, &self.qi);
+            }
+            terms.retain(|_, c| c.clone().abs() > cut);
+            removed
+        }
+
+        fn analyze_patterns(terms: &FxHashMap<TreeWord, Float>, top_n: usize) -> Vec<(Vec<u8>, usize, Float)> {
+            let mut suffix_counts: FxHashMap<Vec<u8>, (usize, Float)> = FxHashMap::default();
+            for (word, coeff) in terms {
+                let l = word.len();
+                for pat_len in 2..=std::cmp::min(4, l) {
+                    let mut suffix = Vec::with_capacity(pat_len);
+                    for j in (l - pat_len)..l { suffix.push(word.get(j)); }
+                    let entry = suffix_counts.entry(suffix).or_insert_with(|| (0, fz()));
+                    entry.0 += 1;
+                    entry.1 += coeff.clone().abs();
+                }
+            }
+            let mut patterns: Vec<(Vec<u8>, usize, Float)> = suffix_counts.into_iter()
+                .map(|(pat, (count, weight))| (pat, count, weight)).collect();
+            patterns.sort_by(|a, b| b.1.cmp(&a.1));
+            patterns.into_iter().take(top_n).collect()
+        }
+
+        fn build_nucleus_pauli(&self, z: usize, n: usize, quotient_after: usize)
+            -> (HeckeElem, PauliAcc)
+        {
+            let a = z + n;
+            let mut types = vec![b'p'; z];
+            types.extend(vec![b'n'; n]);
+            let mut elem = HeckeElem::identity();
+            let mut accum = PauliAcc::zero();
+            let t_start = Instant::now();
+            let max_terms = if a > quotient_after { 50_000 } else { usize::MAX };
+            let zero_cut = Float::with_val(PREC, Float::parse("1e-40").unwrap());
+
+            for k in 1..a {
+                for i in 0..k {
+                    let t_cross = Instant::now();
+                    let n_before = elem.n_terms();
+                    let (c, d) = self.crossing_coeffs(types[i], types[k]);
+                    self.multiply_canonical_bounded(&mut elem, i as u8, &c, &d, &mut accum, max_terms);
+                    let cross_ms = t_cross.elapsed().as_millis();
+                    if cross_ms > 200 || elem.n_terms() > 10000 {
+                        let stripped = if elem.n_terms() < n_before * 2 / 3 { " [stripped]" } else { "" };
+                        eprintln!("    crossing ({},{}) {}-{}: {} → {} terms, {}ms{}",
+                            i, k, types[i] as char, types[k] as char,
+                            n_before, elem.n_terms(), cross_ms, stripped);
+                    }
+                }
+
+                let n_before = elem.n_terms();
+                if a > quotient_after && k < a - 1 {
+                    if n_before > 1000 {
+                        let patterns = Self::analyze_patterns(&elem.terms, 5);
+                        eprintln!("    top suffixes: {}",
+                            patterns.iter().map(|(pat, cnt, wt)| {
+                                let ps: String = pat.iter().map(|g| format!("σ{}", g)).collect::<Vec<_>>().join("·");
+                                format!("{}(×{}, w={})", ps, cnt, fstr(wt, 4))
+                            }).collect::<Vec<_>>().join("  "));
+                    }
+                    let mut terms = std::mem::take(&mut elem.terms);
+                    let removed = self.apply_quotient_with_pauli(&mut terms);
+                    accum.merge(&removed);
+                    elem.terms = terms;
+                }
+
+                let mem_mb = elem.memory_bytes() / 1_048_576;
+                let elapsed_ms = t_start.elapsed().as_millis();
+                let mut running = accum.clone();
+                for (w, c) in &elem.terms { running.add(c, w.len(), &self.q, &self.qi); }
+                let f_running = if running.net.clone().abs() > zero_cut {
+                    Float::with_val(PREC, &running.tr_alt / &running.net).abs()
+                } else { fz() };
+
+                if n_before != elem.n_terms() {
+                    eprintln!("  strand {}/{}: {} → {} terms, {}MB, {}.{}s total  F≈{}",
+                        k, a-1, n_before, elem.n_terms(), mem_mb,
+                        elapsed_ms / 1000, (elapsed_ms % 1000) / 100, fstr(&f_running, 6));
+                } else {
+                    eprintln!("  strand {}/{}: {} terms, {}MB, {}.{}s total  F≈{}",
+                        k, a-1, elem.n_terms(), mem_mb,
+                        elapsed_ms / 1000, (elapsed_ms % 1000) / 100, fstr(&f_running, 6));
+                }
+            }
+
+            let unreduced: usize = elem.terms.keys().filter(|w| w.find_reduction().is_some()).count();
+            if unreduced > 0 {
+                eprintln!("  WARNING: {} unreduced terms remain!", unreduced);
+            }
+
+            (elem, accum)
+        }
+    }
+
+    fn is_palindromic(h: &[usize]) -> bool { let n=h.len(); (0..n/2).all(|i| h[i]==h[n-1-i]) }
+
+    fn nucleus_name(z: usize, n: usize) -> String {
+        let a=z+n;
+        let s=match z {1=>"H",2=>"He",3=>"Li",4=>"Be",5=>"B",6=>"C",7=>"N",8=>"O",9=>"F",10=>"Ne",_=>"?"};
+        format!("{}{}({},{})", a, s, z, n)
+    }
+
+    pub fn run() {
+        let args: Vec<String> = std::env::args().collect();
+        let q0 = qou_constants::q0::proton(PREC);
+        let engine = Engine::new(q0);
+        let zero_cut = Float::with_val(PREC, Float::parse("1e-40").unwrap());
+
+        if args.len() < 2 {
+            eprintln!("Usage: v5 pauli Z N | pauli A_max | bench A");
+            std::process::exit(1);
+        }
+
+        match args[1].as_str() {
+            "bench" => {
+                let a: usize = args[2].parse().unwrap();
+                let z = a / 2; let n = a - z;
+                eprintln!("Benchmark: N({},{}) A={}", z, n, a);
+                let t0 = Instant::now();
+                let (elem, _) = engine.build_nucleus_pauli(z, n, if a <= 8 { 999 } else { 8 });
+                eprintln!("  {} terms, {}ms", elem.n_terms(), t0.elapsed().as_millis());
+            }
+
+            "pauli" => {
+                let z: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(0);
+                let n: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(0);
+
+                if z > 0 && n > 0 {
+                    let a = z + n;
+                    let sym = match z {1=>"H",2=>"He",3=>"Li",4=>"Be",5=>"B",6=>"C",7=>"N",8=>"O",9=>"F",10=>"Ne",_=>"?"};
+                    let magic = [2,8,20,28,50,82,126];
+                    let z_magic = magic.contains(&z);
+                    let n_magic = magic.contains(&n);
+                    let doubly_magic = z_magic && n_magic;
+                    let parity = match (z % 2, n % 2) { (0,0)=>"even-even", (1,1)=>"odd-odd", _=>"mixed" };
+
+                    println!("════════════════════════════════════════════════════════");
+                    println!("  Pauli witness for {}{}  (Z={}, N={}, A={})", a, sym, z, n, a);
+                    println!("  Parity: {}{}", parity,
+                        if doubly_magic { " ★★ DOUBLY MAGIC" }
+                        else if z_magic { " (Z magic)" }
+                        else if n_magic { " (N magic)" }
+                        else { "" });
+                    println!("  v5: canonical-form maintenance (192-bit MPFR)");
+                    println!("════════════════════════════════════════════════════════");
+                    println!();
+
+                    let t0 = Instant::now();
+                    let use_q = if a <= 8 { 999 } else { 8 };
+                    let (elem, accum) = engine.build_nucleus_pauli(z, n, use_q);
+
+                    let kept = PauliAcc::from_elem(&elem, &engine.q, &engine.qi);
+                    let mut total_acc = accum.clone();
+                    total_acc.merge(&kept);
+                    let tr_alt = total_acc.tr_alt.clone();
+                    let net = total_acc.net.clone();
+                    let f = if net.clone().abs() > zero_cut {
+                        Float::with_val(PREC, &tr_alt / &net).abs()
+                    } else { fz() };
+                    let _pal = is_palindromic(&elem.histogram());
+                    let ms = t0.elapsed().as_millis();
+                    let mb = elem.memory_bytes();
+
+                    println!();
+                    println!("════════════════════════════════════════════════════════");
+                    println!("  RESULT: {}{}  (Z={}, N={}, A={})", a, sym, z, n, a);
+                    println!("  Terms: {}, {}.{}MB, {}.{}s",
+                        elem.n_terms(),
+                        mb / 1_048_576, (mb % 1_048_576) * 10 / 1_048_576,
+                        ms / 1000, (ms % 1000) / 100);
+                    println!("  tr_alt = {}", fstr(&tr_alt, 14));
+                    println!("  net    = {}", fstr(&net, 14));
+                    println!("  F_Pauli^({}) = {}", a, fstr(&f, 16));
+                    println!("  Shell factor = {}", fstr(&total_acc.shell_factor(), 10));
+                    println!("  Palindromic defect = {}", fstr(&total_acc.palindromic_defect(), 10));
+                    println!("════════════════════════════════════════════════════════");
+                } else {
+                    let a_max: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(8);
+                    println!("F_PAULI TABLE (A ≤ {}, v5 canonical, 192-bit MPFR)", a_max);
+                    for zz in 1..=a_max {
+                        let n_min = if zz<=1 {1} else {zz.saturating_sub(1)};
+                        for nn in n_min..=(zz+2) {
+                            let a = zz+nn;
+                            if a < 2 || a > a_max || nn+1 < zz { continue; }
+                            let t0 = Instant::now();
+                            let use_q = if a <= 8 { 999 } else { 8 };
+                            let (elem, accum) = engine.build_nucleus_pauli(zz, nn, use_q);
+                            let kept = PauliAcc::from_elem(&elem, &engine.q, &engine.qi);
+                            let mut total = accum.clone(); total.merge(&kept);
+                            let f = if total.net.clone().abs() > zero_cut {
+                                Float::with_val(PREC, &total.tr_alt / &total.net).abs()
+                            } else { fz() };
+                            let pal = is_palindromic(&elem.histogram());
+                            println!("{:>12} {:>3} {:>14} {:>3} {:>8}ms",
+                                nucleus_name(zz,nn), a, fstr(&f, 10),
+                                if pal {"Y"} else {" "}, t0.elapsed().as_millis());
+                        }
+                    }
+                }
+            }
+
+            _ => { eprintln!("Unknown: {}", args[1]); std::process::exit(1); }
+        }
+    }
+}
+
+fn main() {
+    #[cfg(feature = "mpfr")]
+    mpfr_engine::run();
+    #[cfg(not(feature = "mpfr"))]
+    {
+        eprintln!("archive/v5 requires the `mpfr` feature (rug + qou-constants/mpfr).");
+        std::process::exit(1);
     }
 }

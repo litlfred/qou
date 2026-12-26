@@ -45,9 +45,9 @@ hypothesis of `QOU.Machinery.HeckeTower.WenzlTowerStep` (`semisimple_ascend`)
 **concretely at rank 3** — the hypothesis is no longer an abstract input but a
 proved fact of the explicit H₃ Markov trace on its degeneracy-free locus.
 
-Base ring (§7c): generic `[CommRing R]` throughout; `[Field K]` only where the
-inverse Gram matrix is needed (`exists_pairing_ne_zero`,
-`gramMatrix_det_ne_zero`).  No archimedean construct.
+Base ring (§7c): a commutative ring throughout; nondegeneracy asks that the
+determinant, or each of its four factors, is not a zero divisor.  No archimedean
+construct.
 
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01239526
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
@@ -118,39 +118,39 @@ theorem gramMatrix_det (z h : R) :
   ring
 
 /-- **Trace nondegeneracy from the determinant** — the Wenzl-hypothesis
-realization at rank 3: whenever `det G ≠ 0`, every nonzero `y ∈ H₃(q)` pairs
-nontrivially with some `w` under the Markov trace.  This exact shape is the
-`semisimple_ascend` trace-nondegeneracy hypothesis of
-`QOU.Machinery.HeckeTower.WenzlTowerStep`, here discharged concretely for the
-explicit H₃ trace.  The witness is a basis vector: pick `j` with
-`(y ᵥ* G) j ≠ 0` (possible since `G` is invertible) and take
-`w = Pi.single j 1`. -/
-theorem exists_pairing_ne_zero {K : Type*} [Field K] (z h : K)
-    (hdet : (gramMatrix z h).det ≠ 0) (y : Fin 6 → K) (hy : y ≠ 0) :
-    ∃ w : Fin 6 → K, trM z h (mulNF h y w) ≠ 0 := by
-  have hGu : IsUnit (gramMatrix z h).det := isUnit_iff_ne_zero.mpr hdet
-  have hvm : Matrix.vecMul y (gramMatrix z h) ≠ 0 := by
-    intro hc
-    apply hy
-    have h2 := congrArg (fun w => Matrix.vecMul w (gramMatrix z h)⁻¹) hc
-    simpa [Matrix.vecMul_vecMul, Matrix.mul_nonsing_inv _ hGu] using h2
-  obtain ⟨j, hj⟩ : ∃ j, Matrix.vecMul y (gramMatrix z h) j ≠ 0 := by
-    by_contra hall
-    push_neg at hall
-    exact hvm (funext fun j => hall j)
-  refine ⟨Pi.single j 1, ?_⟩
-  have hvj : Matrix.vecMul y (gramMatrix z h) j = ∑ i, y i * gramMatrix z h i j := by
-    simp [Matrix.vecMul, dotProduct]
-  rw [trM_mulNF_eq_dotProduct]
-  have hsum : (∑ j' : Fin 6, (∑ i, y i * gramMatrix z h i j') * (Pi.single j 1 : Fin 6 → K) j')
-      = ∑ i, y i * gramMatrix z h i j := by
-    rw [Fintype.sum_eq_single j (fun b hb => by simp [Pi.single_eq_of_ne hb])]
-    simp
-  rw [hsum, ← hvj]
-  exact hj
+realization at rank 3: whenever `det G` is not a zero divisor (over a field:
+`det G ≠ 0`), every nonzero `y ∈ H₃(q)` pairs nontrivially with some basis vector
+under the Markov trace.  This exact shape is the `semisimple_ascend`
+trace-nondegeneracy hypothesis of `QOU.Machinery.HeckeTower.WenzlTowerStep`, here
+discharged concretely for the explicit H₃ trace.  If every pairing vanished, then
+`y ᵥ* G = 0`, and multiplying by the adjugate gives `det G • y = 0`. -/
+theorem exists_pairing_ne_zero (z h : R) (hdet : (gramMatrix z h).det ∈ nonZeroDivisors R)
+    (y : Fin 6 → R) (hy : y ≠ 0) : ∃ w : Fin 6 → R, trM z h (mulNF h y w) ≠ 0 := by
+  by_contra! hall
+  have hvm : Matrix.vecMul y (gramMatrix z h) = 0 := funext fun j => by
+    simpa [trM_mulNF_eq_dotProduct, Pi.single_apply, Matrix.vecMul, dotProduct]
+      using hall (Pi.single j 1)
+  have hd : (gramMatrix z h).det • y = 0 := by
+    simpa [Matrix.vecMul_vecMul, Matrix.mul_adjugate, Matrix.vecMul_smul]
+      using congrArg (Matrix.vecMul · (gramMatrix z h).adjugate) hvm
+  exact hy (funext fun i => (mul_left_mem_nonZeroDivisors_eq_zero_iff hdet).mp (congrFun hd i))
+
+/-- **The determinant in factored form** at the Hecke specialization `h = q − q⁻¹`
+(`qi` is the inverse of `q`): the four linear factors in `z`. -/
+theorem gramMatrix_det_eq_factors (q qi z : R) (hq : q * qi = 1) :
+    (gramMatrix z (q - qi)).det
+      = -qi ^ 3 * ((z - q) * (z + qi)) ^ 5 * ((q ^ 2 + 1) * z - q ^ 3)
+        * ((q ^ 3 + q) * z + 1) := by
+  have e1 : z ^ 2 - (q - qi) * z - 1 = (z - q) * (z + qi) := by linear_combination hq
+  have e2 : ((q - qi) ^ 2 + 4) * z ^ 2 - ((q - qi) ^ 3 + 4 * (q - qi)) * z - 1
+      = qi ^ 3 * (((q ^ 2 + 1) * z - q ^ 3) * ((q ^ 3 + q) * z + 1)) := by
+    grind
+  rw [gramMatrix_det, e1, e2]
+  ring
 
 /-- **Nondegeneracy at the Hecke specialization** `h = q - q⁻¹`: the Gram
-determinant is nonzero away from the four degeneracy points.
+determinant is not a zero divisor as soon as none of the four factors is (over a
+field: away from the four degeneracy points).
 
 * **Quintic factor**, via `z² - hz - 1 = (z - q)(z + q⁻¹)`: the eigenvalue
   channels `z = q` and `z = -q⁻¹`.  Each is a **corank-5** collapse — the Gram
@@ -178,30 +178,14 @@ determinant is nonzero away from the four degeneracy points.
 
   Corank and block identification measured exactly over `ℚ(q)` in
   `computations/probes/h3_gram_degeneracy_block_identification_probe.py`. -/
-theorem gramMatrix_det_ne_zero {K : Type*} [Field K] (q z : K) (hq : q ≠ 0)
-    (h1 : z ≠ q) (h2 : z ≠ -q⁻¹) (h3 : (q ^ 2 + 1) * z ≠ q ^ 3)
-    (h4 : (q ^ 3 + q) * z ≠ -1) :
-    (gramMatrix z (q - q⁻¹)).det ≠ 0 := by
-  rw [gramMatrix_det]
-  have e1 : z ^ 2 - (q - q⁻¹) * z - 1 = (z - q) * (z + q⁻¹) := by
-    field_simp
-    ring
-  have hfac1 : z ^ 2 - (q - q⁻¹) * z - 1 ≠ 0 := by
-    rw [e1]
-    refine mul_ne_zero (sub_ne_zero.mpr h1) fun hc => h2 ?_
-    exact eq_neg_of_add_eq_zero_left hc
-  have hfac2 : ((q - q⁻¹) ^ 2 + 4) * z ^ 2
-      - ((q - q⁻¹) ^ 3 + 4 * (q - q⁻¹)) * z - 1 ≠ 0 := by
-    intro hB
-    have e2 : q ^ 3 * (((q - q⁻¹) ^ 2 + 4) * z ^ 2
-          - ((q - q⁻¹) ^ 3 + 4 * (q - q⁻¹)) * z - 1)
-        = ((q ^ 2 + 1) * z - q ^ 3) * ((q ^ 3 + q) * z + 1) := by
-      field_simp
-      ring
-    rw [hB, mul_zero] at e2
-    have hf1 : (q ^ 2 + 1) * z - q ^ 3 ≠ 0 := sub_ne_zero.mpr h3
-    have hf2 : (q ^ 3 + q) * z + 1 ≠ 0 := fun hc => h4 (eq_neg_of_add_eq_zero_left hc)
-    exact mul_ne_zero hf1 hf2 e2.symm
-  exact mul_ne_zero (neg_ne_zero.mpr (pow_ne_zero 5 hfac1)) hfac2
+theorem gramMatrix_det_mem_nonZeroDivisors (q qi z : R) (hq : q * qi = 1)
+    (h1 : z - q ∈ nonZeroDivisors R) (h2 : z + qi ∈ nonZeroDivisors R)
+    (h3 : (q ^ 2 + 1) * z - q ^ 3 ∈ nonZeroDivisors R)
+    (h4 : (q ^ 3 + q) * z + 1 ∈ nonZeroDivisors R) :
+    (gramMatrix z (q - qi)).det ∈ nonZeroDivisors R := by
+  have hu : -qi ^ 3 ∈ nonZeroDivisors R :=
+    (((isUnit_iff_exists_inv.mpr ⟨q, by rw [mul_comm, hq]⟩ : IsUnit qi).pow 3).neg).mem_nonZeroDivisors
+  rw [gramMatrix_det_eq_factors q qi z hq]
+  exact mul_mem (mul_mem (mul_mem hu (pow_mem (mul_mem h1 h2) 5)) h3) h4
 
 end QOU.Machinery.H3

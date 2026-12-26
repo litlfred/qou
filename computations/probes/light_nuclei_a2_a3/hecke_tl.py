@@ -188,7 +188,7 @@ def _route(bonds):
     return after
 
 
-def atom_program(order, bonds, variant, block_fn=None, fixed_width=False):
+def atom_program(order, bonds, variant, block_fn=None, fixed_width=False, lazy_c=False):
     """Sweep program whose trace equals tr_D(hecke_flint.atom_word(order, bonds, variant)).
 
     Layout. The original word lives on 3A strands a₀ b₀ c₀ a₁ b₁ c₁ …, where c_J (the third
@@ -217,6 +217,15 @@ def atom_program(order, bonds, variant, block_fn=None, fixed_width=False):
     strand is only ever crossed by c routes, all on the same side (top for "over", bottom for
     "under"), so its remaining arc can be isotoped off to the local closure E draws; nothing
     else touches it. The width is then A + (live a/b strands), not 3A.
+
+    lazy_c (default False, qou-sv7h). Open c_J at the start of block J instead of at the start.
+    Before block J the strand c_J is crossed only by c routes, and every such crossing has the
+    moving strand on top iff variant == "under" (top_blk and top_bond agree for c_k with k > j),
+    so its arc up to block J lies on one side of everything and isotopes to a fresh strand
+    opened at that moment. At the start of every block no a/b strand is live (each a_j, b_j is
+    closed after block j, the last block that uses it), so x ↦ x ⊗ 1 lands c_J exactly in its
+    slot, right of the live c's. Same word, same trace; the width becomes (live c's) + 2, which
+    is constant along a γγ chain. Checked exactly (fmpq, q = 3/2) against lazy_c=False.
     """
     import hecke_flint as F
     A = len(order)
@@ -234,8 +243,10 @@ def atom_program(order, bonds, variant, block_fn=None, fixed_width=False):
     if block_fn is None:
         def block_fn(J, base):
             return [(k, i + base) for k, i in blk[order[J]](0)]
-    lay = [("c", k) for k in range(A)]
-    prog = [("open",)] * A
+    lay = [] if lazy_c else [("c", k) for k in range(A)]
+    prog = [] if lazy_c else [("open",)] * A
+    if lazy_c and fixed_width:
+        raise ValueError("lazy_c and fixed_width are exclusive")
     if fixed_width:  # every strand present from the start, nothing closed (for the identity check)
         lay += [(s, k) for k in range(A) for s in "ab"]
         prog = []
@@ -253,6 +264,11 @@ def atom_program(order, bonds, variant, block_fn=None, fixed_width=False):
             p -= 1
 
     for J in range(A):
+        if lazy_c:
+            if any(l[0] != "c" for l in lay):
+                raise ValueError("lazy_c needs every a/b strand closed before the next block; these bonds keep one open")
+            lay.append(("c", J))
+            prog.append(("open",))
         if not fixed_width:
             for s in "ab":
                 lay.append((s, J))

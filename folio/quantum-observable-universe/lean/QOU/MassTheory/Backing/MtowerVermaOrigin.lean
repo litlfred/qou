@@ -17,7 +17,7 @@ Laurent series). Then `c_n := (q − q⁻¹) φ(levelSeries n)` satisfies
 either statistic `s` the coefficient `s^{n+1} c_n` agrees with `s^{n+1} c'` for every
 solution `c'` of the barred equation: premise `P_f` (`mtower_verma_origin`).
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/mtower-verma-origin.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/mtower-verma-origin.md
 -/
 
 set_option autoImplicit false

@@ -79,13 +79,13 @@ three-body term at positive activity needs a bond factor **above `1`** (an
 attractive channel, `g > 0`), which no letter of the production word has
 (scope (a), measured); outside it, a non-Mayer assembly.
 
-Stated over an ordered field per AGENTS.md §7c — the ordering is genuinely
+Stated over an ordered commutative ring (the threshold `fpn > 2/3` is written `2 < 3·fpn`), per AGENTS.md §7c — the ordering is genuinely
 needed, the content is the inequality. Nothing else archimedean appears.
 -/
 
 namespace QOU.MassTheory.MayerThreeBodySign
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- The two-body Ursell cumulant in `W`-units: `b₂ = W(2) = 1 − fpn`. -/
 def b2 (fpn : R) : R := 1 - fpn
@@ -104,10 +104,10 @@ theorem b3_le_of_nonneg {fpn P3 : R} (hP : 0 ≤ P3) :
     b3 fpn P3 ≤ 3 * fpn - 2 := by
   rw [b3_eq]; linarith
 
-/-- **A positive three-body cumulant requires `fpn > 2/3`** — for any edge set,
+/-- **A positive three-body cumulant requires `fpn > 2/3`**, that is `2 < 3·fpn`, — for any edge set,
 any like-pair factors, and any energy scale. -/
 theorem lt_of_b3_pos {fpn P3 : R} (hP : 0 ≤ P3) (h : 0 < b3 fpn P3) :
-    2 / 3 < fpn := by
+    2 < 3 * fpn := by
   have hle : b3 fpn P3 ≤ 3 * fpn - 2 := b3_le_of_nonneg hP
   have : 0 < 3 * fpn - 2 := lt_of_lt_of_le h hle
   linarith
@@ -115,7 +115,7 @@ theorem lt_of_b3_pos {fpn P3 : R} (hP : 0 ≤ P3) (h : 0 < b3 fpn P3) :
 /-- Contrapositive, in the form the measurement meets it: at or below the
 threshold the cumulant is non-positive, and strictly negative once the bond
 product is strictly positive. -/
-theorem b3_neg_of_le {fpn P3 : R} (hP : 0 < P3) (h : fpn ≤ 2 / 3) :
+theorem b3_neg_of_le {fpn P3 : R} (hP : 0 < P3) (h : 3 * fpn ≤ 2) :
     b3 fpn P3 < 0 := by
   rw [b3_eq]; linarith
 

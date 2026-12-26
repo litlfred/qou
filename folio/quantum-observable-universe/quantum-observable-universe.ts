@@ -39,7 +39,7 @@ export default paper({
     "compare with experiment.\n\n" +
     "This monograph asks whether matter and its interactions can be rebuilt from how " +
     "processes fit together, one after another and side by side, once ordinary symmetry is " +
-    "bent by a single number, the aether parameter $q$.  A quantum observable universe is a " +
+    "bent by a single number, the aether deformation parameter $q$.  A quantum observable universe is a " +
     "rigid braided monoidal category $\\mathbf{C}$ of processes, a Frobenius--Hopf object $A " +
     "\\in \\mathbf{C}$ (the aether, shared by every observer), and a transcription functor " +
     "$\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ that writes processes down over any " +
@@ -140,6 +140,7 @@ export default paper({
     chapterRef({ dir: "lifting-and-descent" }), // Yekutieli tower / brane tower (descent, jets, Gröbner-Shirshov filtration)
     chapterRef({ dir: "braids-and-knots" }), // Braids, knots, Hecke quotient, Jones-Markov trace, quantum groups
     chapterRef({ dir: "quantum-networks-and-entanglement" }), // Quantum Networks and Entanglement: electrical networks, Kron reduction (Schur complement), Kron-exact Kennelly refinement, network towers (owner, 2026-11-30)
+    chapterRef({ dir: "q-geometry" }), // q-Geometry: quantum integers, q-tetrahedra, q-geodesics, Podleś sphere, Bring's surface, ideal tetrahedra and knot volumes (owner card 2026-12-19)
     chapterRef({ dir: "brings-surface" }), // Bring's surface (deep): χ = −6, S_5/A_5 action, cohomological defect
     chapterRef({ dir: "mass-endomorphism" }), // The Mass Endomorphism: categorical mass identity, topological mass decomposition, complex volume, Markov-trace endomorphism, χ-character closed forms
     chapterRef({ dir: "climax-volume-mass" }), // q-Hyperbolic Geometry: Möbius energy, crossing energy & skein asymmetry, Lagrange resolvents, knot-operator energy, spectral filter
@@ -159,7 +160,9 @@ export default paper({
     chapterRef({ dir: "sm-one-generation" }), // SM guide 5: sixteen states, hypercharge, charges balance
     chapterRef({ dir: "knots-particles-confinement" }), // Knots, Particles, and Confinement: particle definitions, hadron algebra, Borromean nucleons, electroweak torus-link triplet, confinement/shell hierarchy
     chapterRef({ dir: "eightfold-way" }), // The Eightfold Way and Flavor Structure: A₂ from 3-strand braiding, SU(3) flavor multiplets, U-spin, octonionic color algebra, q-deformation
-    chapterRef({ dir: "mass-theory" }), // Mass Analysis: geometric face, archimedean face, elementary particle, gauge, and nuclear mass pipeline
+    chapterRef({ dir: "mass-theory" }), // 12A Mass Analysis: pre-Archimedean Wedderburn, transfer and skein spine
+    chapterRef({ dir: "mass-habiro-plancherel" }), // 12B Habiro completion, Plancherel–Wenzl measure and the crystal tower
+    chapterRef({ dir: "mass-archimedean-realisation" }), // 12C post-wall Archimedean period and three-calibration realisation
     chapterRef({ dir: "nuclear-interactions" }), // Nuclear Interactions and Binding: Gröbner–Shirshov reduction, LP/SDP operator selection, beta decay, atomic braid mass, Q-values
     chapterRef({ dir: "molecular-construction" }), // Molecular braids: H₂ → benzene
     chapterRef({ dir: "organic-chemistry" }), // Organic chemistry (covalent / Hopf-ring)
@@ -177,6 +180,7 @@ export default paper({
       partSummary: "Sets the model's results beside experimental data, taking $R = \\mathbb{R}$; each comparison cites the lemma or definition that defines the model and shows the result.",
     }), // [NEW Ch 13 — Phase 5] Predicted spectra: fundamental fermions, mesons/nucleons, atomic shells, EM coupling — split from archimedean-universe
     chapterRef({ dir: "observations" }), // Ch 14 Physical observations / CODATA
+    chapterRef({ dir: "predictions-and-falsifiers" }), // Ch 15 Pre-Registered Predictions and Falsifiers (Issue #19175)
 
     // ── Back matter (6 Consolidated Annexes A–F, beans qou-anx0 & qou-lanx) ──
     chapterRef({ dir: "appendix-knot-periodic-table" }),       // Annex A: Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas (80-dps Jacobian Tables A.1–A.5)

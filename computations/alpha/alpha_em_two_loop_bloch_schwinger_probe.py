@@ -182,9 +182,9 @@ def evaluate_pin(pin_name: str, qv: mpf, c22: mpf, sig22: mpf, c18: mpf, sig18: 
     c2_sigma = sig22 / (a_form_b ** 2)
 
     # CS tower arms (per qou-aemx multi-arm discipline)
-    cs_trunc_expr = hcs.alpha_em_inv_sym()
+    cs_order2_expr = hcs.alpha_em_inv_sym()
     cs_exact_expr = hcs.alpha_em_inv_sym_exact()
-    cs_trunc = mpf(str(cs_trunc_expr.evalf(85, subs={hcs.q: sp.Float(qv, 85)})))
+    cs_order2 = mpf(str(cs_order2_expr.evalf(85, subs={hcs.q: sp.Float(qv, 85)})))
     cs_exact = mpf(str(cs_exact_expr.evalf(85, subs={hcs.q: sp.Float(qv, 85)})))
 
     # Weight-3 Bloch-B_3(C) trilogarithm defect Delta_B3(q) = zeta(3) - Li_3(q^-2)
@@ -254,8 +254,8 @@ def evaluate_pin(pin_name: str, qv: mpf, c22: mpf, sig22: mpf, c18: mpf, sig18: 
             "Form_A_err_codata2022_ppb": fmt((inv_form_a - c22) / c22 * (mpf(10) ** 9)),
             "Form_B_cubic_alpha_inv": fmt(inv_form_b),
             "Form_B_err_codata2022_ppb": fmt((inv_form_b - c22) / c22 * (mpf(10) ** 9)),
-            "CS_tower_order2_alpha_inv": fmt(cs_trunc),
-            "CS_tower_order2_err_codata2022_ppb": fmt((cs_trunc - c22) / c22 * (mpf(10) ** 9)),
+            "CS_tower_order2_alpha_inv": fmt(cs_order2),
+            "CS_tower_order2_err_codata2022_ppb": fmt((cs_order2 - c22) / c22 * (mpf(10) ** 9)),
             "CS_tower_all_orders_alpha_inv": fmt(cs_exact),
             "CS_tower_all_orders_err_codata2022_ppb": fmt((cs_exact - c22) / c22 * (mpf(10) ** 9)),
         },

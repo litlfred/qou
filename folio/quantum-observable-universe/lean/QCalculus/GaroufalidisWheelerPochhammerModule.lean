@@ -1,11 +1,10 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Field.Defs
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# QCalculus.GaroufalidisWheelerPochhammerModule — algebraic q-Pochhammer difference module (`[CommRing R]` / `[Field K]`)
+# QCalculus.GaroufalidisWheelerPochhammerModule — algebraic q-Pochhammer difference module over a commutative ring
 
 -- Ref: [garoufalidis-wheeler-modular] Theorem 1.5 (§1.5, p. 8); proof §4.1,
 -- eqs. (153)–(164), pp. 31–32.
@@ -18,7 +17,7 @@ with **zero** complex-analytic or transcendental imports (`0` `Complex.exp`, `0`
    Finite Pochhammer `(x; q)_k = ∏_{i < k} (1 - x q^i)` satisfies the multiplicative shift
    `(1 - x) (q x; q)_k = (1 - x q^k) (x; q)_k`, so `(q t; q)_k` solves `(1 - qt) f(qt) - f(t) = 0`
    modulo `q^{k+1} t` (`0` `noncomputable`, `0` division).
-2. **Over `[Field K]` (`f0Alg`, `g1Alg`, `f0Alg_solves`, `g1Alg_solves`, `monodromyAlg_eq_one_iff`,
+2. **Monodromy, over `[CommRing K]` with `Ring.inverse` (`f0Alg`, `g1Alg`, `f0Alg_solves`, `g1Alg_solves`, `monodromyAlg_eq_one_iff`,
    `f0Alg_eq_g1Alg`):**
    For any `poch theta : K → K → K` satisfying the algebraic 1-step shift laws
    `poch x q = (1 - x) * poch (q * x) q` and `theta (q * t) q = -(t⁻¹ * theta t q)`, both
@@ -84,65 +83,85 @@ theorem qExp_divided_power_qdiff_trunc (p z : R) (c : ℕ → R)
 
 end CommRingPochhammer
 
-section FieldMonodromy
+section Monodromy
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Algebraic `t = 0` solution `f⁽⁰⁾(t; q) = poch(qt; q)` (eq. (156)). -/
 def f0Alg (poch : K → K → K) (t q : K) : K := poch (q * t) q
 
 /-- Algebraic `t = ∞` solution `g⁽¹⁾(t; q) = theta(t; q) / (poch(t⁻¹; q) poch(q; q))` (eq. (161)). -/
-def g1Alg (poch theta : K → K → K) (t q : K) : K := theta t q / (poch t⁻¹ q * poch q q)
+noncomputable def g1Alg (poch theta : K → K → K) (t q : K) : K := theta t q * Ring.inverse (poch (Ring.inverse t) q * poch q q)
 
-/-- `f⁽⁰⁾` solves `(1 − qt) f(qt) − f(t) = 0` from the Pochhammer 1-step shift over `[Field K]`. -/
+/-- `f⁽⁰⁾` solves `(1 − qt) f(qt) − f(t) = 0` from the Pochhammer 1-step shift over `[CommRing K]`. -/
 theorem f0Alg_solves (poch : K → K → K) (t q : K)
     (hshift : poch (q * t) q = (1 - q * t) * poch (q * t * q) q) :
     (1 - q * t) * f0Alg poch (q * t) q - f0Alg poch t q = 0 := by
   rw [f0Alg, f0Alg, hshift, show q * t * q = q * (q * t) by ring]
   ring
 
-/-- `g⁽¹⁾` solves `(1 − qt) g(qt) − g(t) = 0` from the Pochhammer and Jacobi-theta shift laws over `[Field K]`. -/
-theorem g1Alg_solves (poch theta : K → K → K) {t q : K} (ht : t ≠ 0) (hq0 : q ≠ 0)
-    (h1 : q * t ≠ 1)
-    (hpoch : poch (q * t)⁻¹ q = (1 - (q * t)⁻¹) * poch ((q * t)⁻¹ * q) q)
-    (htheta : theta (q * t) q = -theta t q / (q * t)) :
+/-- `g⁽¹⁾` solves `(1 − qt) g(qt) − g(t) = 0` from the Pochhammer and Jacobi-theta shift laws over `[CommRing K]`. -/
+theorem g1Alg_solves (poch theta : K → K → K) {t q : K} (ht : IsUnit t) (hq0 : IsUnit q)
+    (h1 : IsUnit (1 - q * t))
+    (hpoch : poch (Ring.inverse (q * t)) q
+      = (1 - Ring.inverse (q * t)) * poch (Ring.inverse (q * t) * q) q)
+    (htheta : theta (q * t) q = -theta t q * Ring.inverse (q * t)) :
     (1 - q * t) * g1Alg poch theta (q * t) q - g1Alg poch theta t q = 0 := by
-  have hqt : q * t ≠ 0 := mul_ne_zero hq0 ht
-  have hshift : poch (q * t)⁻¹ q = (1 - (q * t)⁻¹) * poch t⁻¹ q := by
-    rw [hpoch]; congr 2; field_simp
-  rw [g1Alg, g1Alg, htheta, hshift]
-  have hne : (1 : K) - (q * t)⁻¹ ≠ 0 := by
-    rw [sub_ne_zero]; intro h; apply h1; rw [eq_comm, inv_eq_one] at h; exact h
-  by_cases hP : poch t⁻¹ q * poch q q = 0
-  · rcases mul_eq_zero.mp hP with h | h <;> simp [h]
-  · obtain ⟨hA, hB⟩ := mul_ne_zero_iff.mp hP
-    have h1' : -1 + q * t ≠ 0 := by intro e; exact h1 (by linear_combination e)
-    have h1'' : q * t - 1 ≠ 0 := sub_ne_zero.mpr h1
-    rw [inv_eq_one_div] at hne ⊢
-    field_simp
-    ring
+  have hs : Ring.inverse (q * t) * q = Ring.inverse t := by
+    rw [Ring.mul_inverse_rev, mul_assoc, Ring.inverse_mul_cancel q hq0, mul_one]
+  have e := Ring.mul_inverse_cancel _ (hq0.mul ht)
+  have hf : (1 - Ring.inverse (q * t)) = -Ring.inverse (q * t) * (1 - q * t) := by
+    linear_combination -e
+  rw [hs] at hpoch
+  have hi : Ring.inverse (-Ring.inverse (q * t) * (1 - q * t))
+      = -(q * t) * Ring.inverse (1 - q * t) := by
+    refine (Ring.eq_mul_inverse_iff_mul_eq _ _ _ h1).mpr ?_
+    have hu : IsUnit (-Ring.inverse (q * t)) := (hq0.mul ht).ringInverse.neg
+    refine hu.mul_left_cancel ?_
+    have e2 := Ring.mul_inverse_cancel _ (hu.mul h1)
+    linear_combination e2 - e
+  have e1 := Ring.mul_inverse_cancel _ h1
+  rw [g1Alg, g1Alg, htheta, hpoch, hf,
+    mul_assoc (-Ring.inverse (q * t) * (1 - q * t)) (poch (Ring.inverse t) q) (poch q q),
+    Ring.mul_inverse_rev (-Ring.inverse (q * t) * (1 - q * t)), hi]
+  linear_combination theta t q * Ring.inverse (poch (Ring.inverse t) q * poch q q)
+    * ((q * t) * Ring.inverse (q * t) * e1 + e)
 
 /-- Algebraic monodromy `M(t; q) = f⁽⁰⁾ / g⁽¹⁾` (eq. (162)). -/
-def monodromyAlg (poch theta : K → K → K) (t q : K) : K :=
-  f0Alg poch t q / g1Alg poch theta t q
+noncomputable def monodromyAlg (poch theta : K → K → K) (t q : K) : K :=
+  f0Alg poch t q * Ring.inverse (g1Alg poch theta t q)
 
-theorem monodromyAlg_eq (poch theta : K → K → K) (t q : K) :
-    monodromyAlg poch theta t q = poch (q * t) q * poch t⁻¹ q * poch q q / theta t q := by
-  rw [monodromyAlg, f0Alg, g1Alg, div_div_eq_mul_div, mul_assoc]
+theorem monodromyAlg_eq (poch theta : K → K → K) {t q : K}
+    (hP : IsUnit (poch (Ring.inverse t) q * poch q q)) :
+    monodromyAlg poch theta t q =
+      poch (q * t) q * poch (Ring.inverse t) q * poch q q * Ring.inverse (theta t q) := by
+  obtain ⟨u, hu⟩ := hP
+  rw [monodromyAlg, f0Alg, g1Alg, Ring.mul_inverse_rev, mul_assoc (poch (q * t) q), ← hu,
+    Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  ring
 
-/-- **Pointwise equivalence of `M = 1` and the Jacobi triple product over `[Field K]`.** -/
-theorem monodromyAlg_eq_one_iff (poch theta : K → K → K) {t q : K} (hθ : theta t q ≠ 0) :
+/-- **Equivalence of `M = 1` and the Jacobi triple product over `[CommRing K]`.** -/
+theorem monodromyAlg_eq_one_iff (poch theta : K → K → K) {t q : K} (hθ : IsUnit (theta t q))
+    (hP : IsUnit (poch (Ring.inverse t) q * poch q q)) :
     monodromyAlg poch theta t q = 1 ↔
-      theta t q = poch (q * t) q * poch t⁻¹ q * poch q q := by
-  rw [monodromyAlg_eq, div_eq_one_iff_eq hθ, eq_comm]
+      theta t q = poch (q * t) q * poch (Ring.inverse t) q * poch q q := by
+  rw [monodromyAlg_eq poch theta hP]
+  constructor
+  · intro h
+    linear_combination -theta t q * h
+      + poch (q * t) q * poch (Ring.inverse t) q * poch q q * Ring.mul_inverse_cancel _ hθ
+  · intro h
+    rw [← h, Ring.mul_inverse_cancel _ hθ]
 
+/-- Under the triple product the two solutions coincide as soon as `g⁽¹⁾`'s denominator is a
+unit; nothing is asked of `theta t q`. -/
 theorem f0Alg_eq_g1Alg (poch theta : K → K → K) {t q : K}
-    (hθ : theta t q ≠ 0) (hg : g1Alg poch theta t q ≠ 0)
-    (hJTP : theta t q = poch (q * t) q * poch t⁻¹ q * poch q q) :
+    (hP : IsUnit (poch (Ring.inverse t) q * poch q q))
+    (hJTP : theta t q = poch (q * t) q * poch (Ring.inverse t) q * poch q q) :
     f0Alg poch t q = g1Alg poch theta t q := by
-  have hM := (monodromyAlg_eq_one_iff poch theta hθ).mpr hJTP
-  rwa [monodromyAlg, div_eq_one_iff_eq hg] at hM
+  rw [f0Alg, g1Alg, hJTP]
+  linear_combination -poch (q * t) q * Ring.mul_inverse_cancel _ hP
 
-end FieldMonodromy
+end Monodromy
 
 end QOU.QCalculus.GaroufalidisWheelerPochhammerModule

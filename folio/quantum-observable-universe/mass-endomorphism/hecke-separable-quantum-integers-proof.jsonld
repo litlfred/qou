@@ -15,7 +15,8 @@
   "title": "Proof of Centre, separability and splitting of $H_n(R, q)$ over a commutative ring",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers",
-    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
   ],
   "cites": [
     "references/geckpfeiffer2000"

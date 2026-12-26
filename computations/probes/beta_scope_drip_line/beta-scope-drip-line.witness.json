@@ -80,9 +80,11 @@
     "C3_holds": false,
     "C4_holds": true
   },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "engine": "python",
-  "computedAt": "2026-12-22T22:08:14.647056+00:00",
+  "computedAt": "2026-12-23T08:09:59.277015+00:00",
   "scriptFile": "beta_scope_drip_line_probe.py",
-  "scriptHash": "d01989f2bb92",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
+  "scriptHash": "9ef89e36e600",
+  "commitSha": "1d08cf5f40525ccfa9e3c04dd3d16c3c73474f32"
 }

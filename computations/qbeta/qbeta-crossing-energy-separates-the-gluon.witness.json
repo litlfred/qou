@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T14:59:26.492656+00:00",
-  "commitSha": "cf13de45381038fe90515829757a2d4b8ed809af",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T06:43:59.012985+00:00",
+  "commitSha": "c4fdff7b884727459921fe6a9747b10603c9b207",
   "assertions": [
     {
       "name": "crossing_energy_orientation_matches_the_published_pair",
@@ -55,26 +55,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 35,
+  "durationMs": 111,
   "computation": "qbeta-crossing-energy-separates-the-gluon",
   "scriptFile": "qbeta_crossing_energy_separates_the_gluon_probe.py",
-  "scriptHash": "527f0f2f7670",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "3837017b3553",
+  "scriptCommitSha": "c4fdff7b884727459921fe6a9747b10603c9b207",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -96,55 +94,55 @@
         "k": 0,
         "reading3_feasible": false,
         "E_cross": "0.0",
-        "Q_beta_MeV": "0.54566426648554880749"
+        "Q_beta_MeV": "0.58665196636975742906"
       },
       "sigma_1": {
         "k": 1,
         "reading3_feasible": true,
         "E_cross": "1.109978582751380807591669",
-        "Q_beta_MeV": "0.51105498379339043247"
+        "Q_beta_MeV": "0.54944299925748778802"
       },
       "sigma_1^-1": {
         "k": 1,
         "reading3_feasible": true,
         "E_cross": "-0.9009182839557414921608229",
-        "Q_beta_MeV": "0.39697824919981824264"
+        "Q_beta_MeV": "0.42679736387917695279"
       },
       "sigma_0": {
         "k": 1,
         "reading3_feasible": false,
         "E_cross": "1.109978582751380807591669",
-        "Q_beta_MeV": "0.50794935330401305813"
+        "Q_beta_MeV": "0.54610408860250657173"
       },
       "sigma_0^-1": {
         "k": 1,
         "reading3_feasible": false,
         "E_cross": "-0.9009182839557414921608229",
-        "Q_beta_MeV": "0.3938726187104408683"
+        "Q_beta_MeV": "0.42345845322419573651"
       },
       "sigma_0 sigma_0 (LIVE)": {
         "k": 2,
         "reading3_feasible": false,
         "E_cross": "2.219957165502761615183338",
-        "Q_beta_MeV": "0.65185631006033753776"
+        "Q_beta_MeV": "0.70082065030651773971"
       },
       "sigma_1 sigma_0": {
         "k": 2,
         "reading3_feasible": true,
         "E_cross": "2.219957165502761615183338",
-        "Q_beta_MeV": "0.68221595437880640309"
+        "Q_beta_MeV": "0.73346076645784333248"
       },
       "sigma_0 sigma_1": {
         "k": 2,
         "reading3_feasible": true,
         "E_cross": "2.219957165502761615183338",
-        "Q_beta_MeV": "0.33570905533291080615"
+        "Q_beta_MeV": "0.36092592008570096846"
       },
       "sigma_1 sigma_1": {
         "k": 2,
         "reading3_feasible": true,
         "E_cross": "2.219957165502761615183338",
-        "Q_beta_MeV": "0.65250557409839561919"
+        "Q_beta_MeV": "0.70151868396570005655"
       }
     },
     "selection": {

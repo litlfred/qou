@@ -208,17 +208,45 @@ def main() -> int:
     match = all(lam[i] == OHTSUKI[i] for i in range(N_CHECK))
 
     # RESULT 2
-    a = [mp.mpf(v.numerator) / v.denominator for v in a_exact(2 * PADE_ORDER + 1)]
+    a_ex = a_exact(2 * PADE_ORDER + 1)
+    a = [mp.mpf(v.numerator) / v.denominator for v in a_ex]
     s = s_hat()
     support = sorted(j for j in s if abs(s[j]) > mp.mpf(10) ** (-mp.mp.dps // 2))
     S0 = borel_sum_negative_t(t0, a, s)
     A0 = mp.exp(t0 / 120) * S0
     I_B = (A0 / 2 - 1) / (q0 * (1 - q0))
 
-    b = [a[k] / mp.factorial(k) for k in range(2 * PADE_ORDER + 1)]
-    P, Q = mp.pade(b, PADE_ORDER, PADE_ORDER)
-    Bf = lambda xi: mp.polyval(P[::-1], xi) / mp.polyval(Q[::-1], xi)  # noqa: E731
-    S_pade = mp.quad(lambda u: mp.exp(-u) * Bf(t0 * u), [0, 5, 20, 60, mp.inf])
+    # Exact rational [L/L] Pade of B(xi) = sum (a_k / k!) xi^k, exact algebraic
+    # poles via sympy CRootOf (refined by Newton steps at working dps), and exact
+    # analytic Borel-Laplace transform:
+    #   int_0^inf e^{-u} [c_0 + sum_k r_k / (u - u_k)] du = c_0 + sum_k r_k e^{-u_k} E_1(-u_k).
+    import math as _math
+    import sympy as _sp
+    L = PADE_ORDER
+    b_ex = [_sp.Rational(v.numerator, v.denominator * _math.factorial(k))
+            for k, v in enumerate(a_ex)]
+    A_mat = _sp.Matrix(L, L, lambda i, j: b_ex[L + i - j])
+    rhs_vec = _sp.Matrix(L, 1, lambda i, _: -b_ex[L + 1 + i])
+    q_sol = A_mat.LUsolve(rhs_vec)
+    Q_ex = [_sp.Integer(1)] + [q_sol[i] for i in range(L)]
+    P_ex = [sum(b_ex[k - j] * Q_ex[j] for j in range(k + 1)) for k in range(L + 1)]
+    _x = _sp.Symbol("x")
+    Q_prim = _sp.Poly(sum(c * _x ** k for k, c in enumerate(Q_ex)), _x).clear_denoms()[1]
+    P_mp = [mp.mpf(c.p) / mp.mpf(c.q) for c in P_ex]
+    Q_mp = [mp.mpf(c.p) / mp.mpf(c.q) for c in Q_ex]
+    Qp_mp = [k * Q_mp[k] for k in range(1, len(Q_mp))]
+    c0 = P_mp[-1] / Q_mp[-1]
+    pade_terms = [c0]
+    for r_alg in Q_prim.all_roots():
+        ev = r_alg.evalf(25)
+        re_v, im_v = ev.as_real_imag()
+        xk = mp.mpc(str(re_v), str(im_v))
+        for _ in range(4):
+            xk -= mp.polyval(Q_mp[::-1], xk) / mp.polyval(Qp_mp[::-1], xk)
+        uk = xk / t0
+        rk = mp.polyval(P_mp[::-1], xk) / (t0 * mp.polyval(Qp_mp[::-1], xk))
+        pade_terms.append(rk * mp.exp(-uk) * mp.e1(-uk))
+    S_pade = mp.re(mp.fsum(pade_terms))
 
     tb = -t0
     f_conv = mp.fsum(chi(n) * mp.exp(-n * n * tb / 120) for n in range(1, 6000))

@@ -22,14 +22,17 @@ Frobenius eigenvalue at a prime `p ≡ 1 (mod N)` is the matching Jacobi / Gauss
 *weight* `w_m(t) = Σ_a m(a) ⟨t a⟩` is the Hodge type on the period side and the Stickelberger
 exponent on the spectral side.
 
-* **Spectral side (known).** The Gauss monomial is a root of unity times `q^w` exactly when `m`
-  is balanced, i.e. `w_m` is constant on the units mod `N`. This is Stickelberger's theorem
-  read through the Koblitz–Ogus criterion. Here it is the cited class
-  `StickelbergerTateType`.
-* **Period side, one direction (known).** If `m` is balanced, the `Γ` monomial is algebraic
-  times `π^w` (Deligne, absolute Hodge cycles on Fermat varieties; Koblitz–Ogus). Here it is the
-  cited class `DeligneKoblitzOgus`, and its reflection instance is *proved*:
-  `deligneKoblitzOgusAt_reflection`.
+* **Spectral side (proved).** Over a field with `p^f` elements the Gauss monomial is a root of
+  unity times `q^w` exactly when the mean of `w_m(p^i t)`, `i < f`, is `w` for every unit `t` mod `N`
+  (`gaussTateType_iff`, from Stickelberger's theorem in `MathlibExt.Stickelberger`). For
+  `p ≡ 1 (mod N)` this says that `m` is balanced (`gaussTateType_of_isBalanced`,
+  `isBalanced_of_gaussTateType`). For other `p` a Tate-type monomial need not be balanced
+  (`exists_gaussTateType_not_isBalanced`, `N = 5`, `q = 16`).
+* **Period side, one direction (proved).** If `m` is balanced, the `Γ` monomial is algebraic
+  times `π^w` (Koblitz–Ogus): `gammaTateType_of_isBalanced`, in the module
+  `GammaGaussSpectralDual.GammaTateTypeOfIsBalanced`. The proof uses the reflection and
+  multiplication formulas and `L(1, χ) ≠ 0`, not Deligne's absolute Hodge cycles. The reflection
+  instance is also given directly: `deligneKoblitzOgusAt_reflection`.
 * **Period side, other direction (open).** If the `Γ` monomial is algebraic times a rational
   power of `π`, then `m` is balanced. This follows from Rohrlich's conjecture (every
   multiplicative relation among `Γ` values at rationals, `π` and algebraic numbers comes from the
@@ -83,13 +86,6 @@ def IsLevel (N : ℕ) (m : Monomial) : Prop :=
 def GammaTateType (m : Monomial) (w : ℚ) : Prop :=
   IsAlgebraic ℚ (((gammaMonomial m / Real.pi ^ ((w : ℚ) : ℝ) : ℝ)) : ℂ)
 
-/-- **Deligne / Koblitz–Ogus (cited theorem).** A balanced monomial at level `N` is of Tate type,
-with weight its constant weight `w_m(1)`. Deligne, *Hodge cycles on abelian varieties*
-(LNM 900, 1982), via Koblitz–Ogus (1979). Not formalised: it needs absolute Hodge cycles. -/
-class DeligneKoblitzOgus : Prop where
-  tate_of_balanced : ∀ (N : ℕ) (m : Monomial), 0 < N → IsLevel N m → IsBalanced N m →
-    GammaTateType m (weight m 1)
-
 /-- **Rohrlich's conjecture in balanced form (named conjecture, open).** If a `Γ` monomial at
 level `N` is algebraic times a rational power of `π`, then the monomial is balanced. It follows
 from Rohrlich's conjecture on relations among `Γ` values (Lang 1978), since the standard
@@ -116,16 +112,6 @@ noncomputable def gaussMonomial (N : ℕ) (χ : MulChar F ℂ) (ψ : AddChar F �
 def GaussTateType (N : ℕ) (χ : MulChar F ℂ) (ψ : AddChar F ℂ) (m : Monomial) (w : ℚ) : Prop :=
   ∃ ζ : ℂ, (∃ n : ℕ, 0 < n ∧ ζ ^ n = 1) ∧
     gaussMonomial N χ ψ m = ζ * (Fintype.card F : ℂ) ^ ((w : ℚ) : ℂ)
-
-/-- **Stickelberger, Tate-type form (cited theorem).** For `χ` of exact order `N` on `𝔽_q`
-(so `q ≡ 1 mod N`) and `ψ` primitive, a level-`N` Gauss monomial is a root of unity times
-`q^{w_m(1)}` exactly when `m` is balanced. Stickelberger (1890) factors the Gauss sums into prime
-ideals with exponents `⟨t a⟩`; Koblitz–Ogus read the balance condition off it. Not formalised:
-Mathlib has no Stickelberger theorem. -/
-class StickelbergerTateType : Prop where
-  tate_iff_balanced : ∀ (F : Type) [Field F] [Fintype F] (N : ℕ) (χ : MulChar F ℂ)
-    (ψ : AddChar F ℂ), 0 < N → orderOf χ = N → ψ.IsPrimitive → ∀ m : Monomial, IsLevel N m →
-    (GaussTateType N χ ψ m (weight m 1) ↔ IsBalanced N m)
 
 end Spectral
 end QOU.Transcendental.Zeta.GammaGaussSpectralDual

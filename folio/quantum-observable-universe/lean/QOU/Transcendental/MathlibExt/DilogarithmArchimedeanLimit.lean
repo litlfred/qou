@@ -21,7 +21,7 @@ the Faddeev–Kashaev / Archimedean-limit construction:
   `archimedeanLimit_zero`.
 
 These were previously defined only in the content-block sibling
-`mass-theory/dilogarithm-archimedean-limit.lean`, which — being a content
+`mass-archimedean-realisation/dilogarithm-archimedean-limit.lean`, which — being a content
 sibling, not a Lake module — is not importable.  Downstream blocks that
 need the concrete primitives (`mass-theory/cl2-pentagon-and-faddeev-partial`,
 and the `dilogarithm-archimedean-limit` block itself) now import this

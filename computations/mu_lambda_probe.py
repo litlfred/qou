@@ -102,9 +102,13 @@ def verify_jackson_shift(q: mp.mpf, k: int) -> mp.mpf:
 
 
 def main():
-    start_wall = time.monotonic()
     dps = 50
-    mp.mp.dps = dps
+    with mp.workdps(max(dps, mp.mp.dps)):
+        return _main(dps)
+
+
+def _main(dps: int):
+    start_wall = time.monotonic()
 
     q0 = Q_MP
     h = hbar_q(q0)

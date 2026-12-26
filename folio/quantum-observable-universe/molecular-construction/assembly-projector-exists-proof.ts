@@ -7,6 +7,13 @@ export default proof({
     "prop:assembly-projector-exists",
     "def:molecular-assembly-projector",
     "def:parabolic-hecke-subalgebra",
+    "prop:hecke-standard-basis",
   ],
-  cites: ["wenzl1988"],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-23",
+      body: "The basis theorem for T_w is linked to prop:hecke-standard-basis, which proves it, instead of cited.",
+    },
+  ],
 });

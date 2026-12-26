@@ -20,7 +20,7 @@ denominators cleared, to
 i.e. `c₈ = 49/16`, `c₉ = −7`, `c₁₀ = 343/128` wherever `2` is invertible.
 The irrational `q` cancels: everything depends on `q` only through `[2]_q² = 8`.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/qbeta-c8-c10-silver-rationals.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/qbeta-c8-c10-silver-rationals.md
 -/
 
 namespace QOU.MassTheory.Backing.QBetaC8C10SilverRationals

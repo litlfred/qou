@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T20:31:07.341685+00:00",
-  "commitSha": "8abc50af621009a3e093e6e625e47ad097feca3d",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:43:56.244569+00:00",
+  "commitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
   "assertions": [
     {
       "name": "E_4_at_q_zero_is_one",
@@ -22,27 +22,27 @@
     },
     {
       "name": "sigma_3_of_2_is_9",
-      "computed": 9.0,
-      "expected": 9.0,
+      "computed": 9,
+      "expected": 9,
       "passed": true,
-      "tolerance": 0.0,
+      "tolerance": 0,
       "source": "σ_3(2) = 1^3 + 2^3 = 1 + 8 = 9."
     },
     {
       "name": "sigma_3_of_3_is_28",
-      "computed": 28.0,
-      "expected": 28.0,
+      "computed": 28,
+      "expected": 28,
       "passed": true,
-      "tolerance": 0.0,
+      "tolerance": 0,
       "source": "σ_3(3) = 1^3 + 3^3 = 1 + 27 = 28."
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 20,
   "computation": "gap-a4-T13-q-eisenstein-probe",
   "scriptFile": "gap_a4_T13_q_eisenstein_probe.py",
-  "scriptHash": "65e711f8fecc",
-  "scriptCommitSha": "cdb64587b885e01ca5d4b5356ca99abbe5b77481",
+  "scriptHash": "9b965d593df3",
+  "scriptCommitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,14 +50,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e186e42e6d8dd38a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -73,7 +71,7 @@
   "data": {
     "discipline": "EXPLORATORY",
     "production_wired": false,
-    "q_0_recorded": 1.1099785827513808,
+    "q_0_recorded": "1.1099785827513808075916690956107688798744991218736",
     "eisenstein_at_q0": {
       "q_0": "1.1099785827513808075916690956107688798744991218736",
       "q_inner": "0.9009182839557414921608228824810939360147416266105369217447853036583221",

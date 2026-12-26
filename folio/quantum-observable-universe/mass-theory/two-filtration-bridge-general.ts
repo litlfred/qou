@@ -8,7 +8,7 @@ export default conjecture({
     ref: "qou:QOU.AlgebraicSubstrate.TwoFiltrationBridgeGeneral.bridge_map_general",
     validation: "leanok",
   },
-  uses: ["prop:cyclotomic-cl3-orbit-sum-general", "prop:cellular-depth-filtration"],
+  uses: [ "prop:cellular-depth-filtration"],
   cites: ["bloch2000", "neumann2004"],
   tags: [
     "two-filtration-bridge",

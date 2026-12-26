@@ -61,5 +61,12 @@
       ]
     }
   ],
-  "durationMs": 337690
+  "durationMs": 259559,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: exact rational H2+ C5.3c Darwin term interval in atomic units",
+  "engine": "python",
+  "computedAt": "2026-12-23T09:38:50.179130+00:00",
+  "scriptFile": "certify_c5_darwin.py",
+  "scriptHash": "401d696bf7cd",
+  "commitSha": "78a5dbd3ed9ca0c4bd0d11a58f3382a4b4ff9e64"
 }

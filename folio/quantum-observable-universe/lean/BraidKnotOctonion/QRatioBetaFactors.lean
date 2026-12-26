@@ -18,13 +18,13 @@ denominator by whichever of `Q^{β_a}`, `Q^{β_j}` is the smaller power.  The as
 *which* is smaller, and it is what produces the `Q^{#\{j < a\}} = Q^a` that `nPart_addCell` supplies
 from the other side.
 
-**No non-vanishing hypothesis.**  Both statements are equalities of quotients, and at a root of unity
-where a denominator vanishes both sides are `_/0 = 0`.  The `Q ≠ 0` hypothesis is only needed to
-cancel the common power.
+**No hypothesis on the denominators.**  Both statements are equalities of products with
+`Ring.inverse`, and where a denominator is not a unit both sides are `0`.  That `Q` is a unit is
+only needed to cancel the common power (`mul_mul_inverse_mul_left`).
 
 ## Base ring (§7c)
 
-Generic `[Field F]` — quotients.  No ordering, no `ℝ`.
+Any commutative ring, with `Ring.inverse` for the quotients.  No ordering, no `ℝ`.
 
 LaTeX label: `lem:qratio-beta-factors`
 -/
@@ -39,7 +39,13 @@ theorem betaR_addCell {r : ℕ} {μ : YoungDiagram} {s : ℕ × ℕ} (hs : IsAdd
   rw [betaR, betaR, rowLen_addCell hs i]
   omega
 
-variable {F : Type*} [Field F]
+variable {R : Type*} [CommRing R]
+
+/-- A common unit factor cancels in a quotient, whether or not the denominator is a unit. -/
+theorem mul_mul_inverse_mul_left {u : R} (hu : IsUnit u) (x y : R) :
+    (u * x) * Ring.inverse (u * y) = x * Ring.inverse y := by
+  rw [Ring.mul_inverse_rev]
+  linear_combination x * Ring.inverse y * Ring.mul_inverse_cancel u hu
 
 /-- **The `q`-ratio factor at a pair below `a`** (`j > a`, so `β_j ≤ β_a`).
 
@@ -47,20 +53,14 @@ variable {F : Type*} [Field F]
 
 — the right-hand side is exactly the `P(β')`-factor over the `P(β)`-factor, with **no** leftover
 power of `Q`. -/
-theorem qratio_factor_lower (Q : F) (hQ : Q ≠ 0) (b c : ℕ) (h : c ≤ b) :
-    (Q * Q ^ b - Q ^ c) / (Q ^ b - Q ^ c)
-      = (1 - Q ^ (b + 1 - c)) / (1 - Q ^ (b - c)) := by
-  have hQc : (Q : F) ^ c ≠ 0 := pow_ne_zero _ hQ
-  have h1 : (Q : F) ^ b = Q ^ c * Q ^ (b - c) := by
-    rw [← pow_add]; congr 1; omega
-  have h2 : Q * (Q : F) ^ b = Q ^ c * Q ^ (b + 1 - c) := by
-    rw [← pow_succ', ← pow_add]; congr 1; omega
-  rw [h2, h1,
-    show (Q : F) ^ c * Q ^ (b + 1 - c) - Q ^ c = Q ^ c * (Q ^ (b + 1 - c) - 1) from by ring,
-    show (Q : F) ^ c * Q ^ (b - c) - Q ^ c = Q ^ c * (Q ^ (b - c) - 1) from by ring,
-    mul_div_mul_left _ _ hQc,
-    show (1 : F) - Q ^ (b + 1 - c) = -(Q ^ (b + 1 - c) - 1) from by ring,
-    show (1 : F) - Q ^ (b - c) = -(Q ^ (b - c) - 1) from by ring, neg_div_neg_eq]
+theorem qratio_factor_lower (Q : R) (hQ : IsUnit Q) (b c : ℕ) (h : c ≤ b) :
+    (Q * Q ^ b - Q ^ c) * Ring.inverse (Q ^ b - Q ^ c)
+      = (1 - Q ^ (b + 1 - c)) * Ring.inverse (1 - Q ^ (b - c)) := by
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
+  rw [show c + d + 1 - c = d + 1 by omega, Nat.add_sub_cancel_left,
+    show Q * Q ^ (c + d) - Q ^ c = -Q ^ c * (1 - Q ^ (d + 1)) by ring,
+    show Q ^ (c + d) - Q ^ c = -Q ^ c * (1 - Q ^ d) by ring,
+    mul_mul_inverse_mul_left (hQ.pow c).neg]
 
 /-- **The `q`-ratio factor at a pair above `a`** (`j < a`, so `β_a < β_j`).
 
@@ -68,19 +68,13 @@ theorem qratio_factor_lower (Q : F) (hQ : Q ≠ 0) (b c : ℕ) (h : c ≤ b) :
 
 — the same `P(β')`-over-`P(β)` factor, times **one** `Q`.  Summed over the `a` rows above, those
 `Q`s are the `Q^a` that `nPart_addCell` accounts for. -/
-theorem qratio_factor_upper (Q : F) (hQ : Q ≠ 0) (b c : ℕ) (h : b + 1 ≤ c) :
-    (Q * Q ^ b - Q ^ c) / (Q ^ b - Q ^ c)
-      = Q * ((1 - Q ^ (c - b - 1)) / (1 - Q ^ (c - b))) := by
-  have hQb : (Q : F) ^ b ≠ 0 := pow_ne_zero _ hQ
-  have h1 : (Q : F) ^ c = Q ^ b * Q ^ (c - b) := by
-    rw [← pow_add]; congr 1; omega
-  have h2 : Q * (Q : F) ^ (c - b - 1) = Q ^ (c - b) := by
-    rw [← pow_succ']; congr 1; omega
-  rw [h1,
-    show Q * (Q : F) ^ b - Q ^ b * Q ^ (c - b) = Q ^ b * (Q - Q ^ (c - b)) from by ring,
-    show (Q : F) ^ b - Q ^ b * Q ^ (c - b) = Q ^ b * (1 - Q ^ (c - b)) from by ring,
-    mul_div_mul_left _ _ hQb, mul_div_assoc']
-  congr 1
-  rw [mul_sub, mul_one, h2]
+theorem qratio_factor_upper (Q : R) (hQ : IsUnit Q) (b c : ℕ) (h : b + 1 ≤ c) :
+    (Q * Q ^ b - Q ^ c) * Ring.inverse (Q ^ b - Q ^ c)
+      = Q * ((1 - Q ^ (c - b - 1)) * Ring.inverse (1 - Q ^ (c - b))) := by
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
+  rw [show b + 1 + d - b - 1 = d by omega, show b + 1 + d - b = d + 1 by omega,
+    show Q * Q ^ b - Q ^ (b + 1 + d) = Q ^ b * (Q * (1 - Q ^ d)) by ring,
+    show Q ^ b - Q ^ (b + 1 + d) = Q ^ b * (1 - Q ^ (d + 1)) by ring,
+    mul_mul_inverse_mul_left (hQ.pow b), mul_assoc]
 
 end QOU.SchurWeyl

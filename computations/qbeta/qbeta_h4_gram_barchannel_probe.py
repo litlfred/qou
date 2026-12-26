@@ -47,6 +47,9 @@ def main():
     bar_odd_invariant = sp.simplify(ev_odd.subs(q, 1 / q) - ev_odd) == 0
 
     q0 = sp.Rational(110998, 100000)
+    ev_even_q0 = ev_even.subs(q, q0)
+    ev_odd_q0 = ev_odd.subs(q, q0)
+    delta_q0 = delta.subs(q, q0)
     result = {
         "gram_basis": "{u1 = cups(12)(34), u2 = nested cups(14)(23)}",
         "gram_matrix": "[[delta^2, delta], [delta, delta^2]], delta = [2]_q = q + 1/q",
@@ -55,16 +58,16 @@ def main():
             "eigenvalue": str(ev_even),
             "eigenvalue_factored": "delta*(delta+1) = (q^2+1)(q^2+q+1)/q^2",
             "role": "where a c_4^even rung must live (symmetric singlet)",
-            "value_at_q0": float(ev_even.subs(q, q0)),
+            "value_at_q0": str(sp.N(ev_even_q0, 50)),
         },
         "bar_odd_channel": {
             "eigenvector": "u1 - u2",
             "eigenvalue": str(ev_odd),
             "eigenvalue_factored": "delta*(delta-1) = (q^2+1)(q^2-q+1)/q^2",
             "role": "bar-odd channel (the 4-strand analogue of e_-)",
-            "value_at_q0": float(ev_odd.subs(q, q0)),
+            "value_at_q0": str(sp.N(ev_odd_q0, 50)),
         },
-        "delta_at_q0": float(delta.subs(q, q0)),
+        "delta_at_q0": str(sp.N(delta_q0, 50)),
         "singlet_dim_n4": "Catalan(2) = 2  (dim Hom(1, A^{tensor 4}), generic q)",
         "owner_gated_linkage": (
             "The SDP objective weights t and net target n_target for the n=4 "

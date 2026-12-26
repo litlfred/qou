@@ -263,7 +263,7 @@ def NormalFormBasis [DecidableEq k] (ord : AdmissibleOrder G)
       B m = toQuot sys (FreeAlg.mk (AlgElement.single m.val (1 : k)))
 
 
-/-! ## §6  The Composition–Diamond lemma, named and cited
+/-! ## §6  The Composition–Diamond lemma, named
 
 Bokut, Chen & Li, *Gröbner–Shirshov bases for categories*, arXiv:1101.1563,
 Theorem 4.4, proves for a small category `C(X)` that the following are
@@ -293,7 +293,8 @@ assumptions, and makes the Hecke consequence below statable. -/
 basis is equivalent to the normal-form monomials being a basis of the quotient.
 
 Bokut–Chen–Li 2011, Theorem 4.4 (i) ⟺ (iii), via the Remark on one-object
-categories. Stated, not proved — see the section note. -/
+categories. Proved in `CompositionDiamond.lean` (`NFBasis.compositionDiamond`) over a
+commutative ring with unit leading coefficients. -/
 def CompositionDiamond [DecidableEq k] (ord : AdmissibleOrder G)
     (sys : RewritingSystem G k) : Prop :=
   IsGrobnerShirshovBasis G k ord sys ↔ NormalFormBasis ord sys

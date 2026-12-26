@@ -75,7 +75,7 @@ except Exception:
 
 try:
     from q_parameter import q_at
-    Q0 = str(q_at())
+    Q0 = mp.nstr(q_at(85), 85) if HAVE_MP else str(q_at(85))
 except Exception as _exc:  # pragma: no cover - fail loudly, never substitute
         # Was: Q0 = 1.1099780333553254 — a value that is NEITHER pin, sitting
         # 506 ppb from muon and 495 ppb from proton, i.e. ~44x the ~11.5 ppb
@@ -98,10 +98,12 @@ def qbracket(q, k):
 
 
 def main() -> None:
+    if not HAVE_MP:
+        raise RuntimeError("mpmath is required; refusing float64 fallback.")
     w = WitnessBuilder("alpha-em-no-pi-correction-probe", engine="python")
-    q = mp.mpf(Q0) if HAVE_MP else float(Q0)
-    pi = mp.pi if HAVE_MP else _NI.PI
-    codata = mp.mpf(CODATA_INV_ALPHA) if HAVE_MP else float(CODATA_INV_ALPHA)
+    q = mp.mpf(Q0)
+    pi = mp.pi
+    codata = mp.mpf(CODATA_INV_ALPHA)
     alpha = 1 / codata
 
     # leading e_- (sinh) coupling, pre-archimedean (step 2)

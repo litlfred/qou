@@ -36,7 +36,7 @@ enum Cmd {
         /// Substrate parameter q (default: q_0 = 1.1099785827513808, the
         /// proton pin — see `gram::Q_0`).
         #[arg(long)]
-        q: Option<f64>,
+        q: Option<String>,
         /// Pretty-print JSON.
         #[arg(long)]
         pretty: bool,
@@ -106,11 +106,74 @@ fn exec_legacy(bin: &str, args: &[String]) -> ! {
     std::process::exit(status.code().unwrap_or(1));
 }
 
+fn parse_decimal_to_gram_q(raw: &str) -> Result<num_rational::BigRational, String> {
+    let s = raw.trim();
+    if let Some((num_s, den_s)) = s.split_once('/') {
+        let num = num_s
+            .trim()
+            .parse::<num_bigint::BigInt>()
+            .map_err(|e| format!("invalid numerator in {raw:?}: {e}"))?;
+        let den = den_s
+            .trim()
+            .parse::<num_bigint::BigInt>()
+            .map_err(|e| format!("invalid denominator in {raw:?}: {e}"))?;
+        if den == num_bigint::BigInt::from(0) {
+            return Err(format!("zero denominator in {raw:?}"));
+        }
+        return Ok(num_rational::BigRational::new(num, den));
+    }
+    let (neg, body) = match s.strip_prefix('-') {
+        Some(rest) => (true, rest),
+        None => (false, s.strip_prefix('+').unwrap_or(s)),
+    };
+    let (mant, exp): (&str, i32) = match body.split_once(['e', 'E']) {
+        Some((m, e)) => (
+            m,
+            e.parse::<i32>()
+                .map_err(|err| format!("invalid exponent in {raw:?}: {err}"))?,
+        ),
+        None => (body, 0),
+    };
+    let (int_part, frac_part) = mant.split_once('.').unwrap_or((mant, ""));
+    let digits = format!("{int_part}{frac_part}");
+    let mut num = digits
+        .parse::<num_bigint::BigInt>()
+        .map_err(|e| format!("invalid decimal {raw:?}: {e}"))?;
+    if neg {
+        num = -num;
+    }
+    let shift = exp - (frac_part.len() as i32);
+    let ten = num_bigint::BigInt::from(10u32);
+    if shift >= 0 {
+        Ok(num_rational::BigRational::from_integer(
+            num * ten.pow(shift as u32),
+        ))
+    } else {
+        Ok(num_rational::BigRational::new(
+            num,
+            ten.pow((-shift) as u32),
+        ))
+    }
+}
+
 fn main() {
+    use num_traits::ToPrimitive;
     let cli = Cli::parse();
     match cli.command {
         Cmd::Gram { q, pretty } => {
-            let q = q.unwrap_or(gram::Q_0);
+            let q = match q {
+                Some(raw) => {
+                    let rat = parse_decimal_to_gram_q(&raw).unwrap_or_else(|e| {
+                        eprintln!("invalid --q value: {e}");
+                        std::process::exit(2);
+                    });
+                    rat.to_f64().unwrap_or_else(|| {
+                        eprintln!("--q value out of display range: {raw}");
+                        std::process::exit(2);
+                    })
+                }
+                None => gram::Q_0,
+            };
             let cert = gram::certificate_at(q);
             let out = if pretty {
                 serde_json::to_string_pretty(&cert)

@@ -23,8 +23,8 @@ three Markov moves:
 So it descends to `BraidClosure` (`homflyClosure`), and it satisfies the HOMFLY skein relation
 (`HomflyMFW.homfly_skein`).  This is the existence of the HOMFLYPT invariant on closed braids
 over any commutative ring in which `q − qi` is a unit.  Identifying `BraidClosure` with links up to
-isotopy is Alexander's and Markov's theorems (`AlexanderTheorem`, `MarkovTheorem`), which stay
-cited (beans `qou-1js9`, `qou-37dd`).
+isotopy is Alexander's and Markov's theorems (`GeomBraid.alexanderTheorem_linkTypes`,
+`GeomBraid.markovTheorem_linkTypes`).
 -/
 
 namespace QOU.LinkCarrier

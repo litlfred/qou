@@ -99,7 +99,7 @@ def _rel(a, b):
 
 
 def main():
-    _say(f"COMPUTE_DPS = {COMPUTE_DPS}, mp.dps = {mp.mp.dps}")
+    _say(f"COMPUTE_DPS = {COMPUTE_DPS}, working_dps = {mp.mp.dps}")
     _say(f"_HAS_LP_KERNEL = {H._HAS_LP_KERNEL}  (False => fallback arm, ~6.3 h)")
     _say(f"K_PARTITION_MAX = {H.K_PARTITION_MAX}  "
          f"(tier: k_exact = k_max = {H.K_PARTITION_MAX})")

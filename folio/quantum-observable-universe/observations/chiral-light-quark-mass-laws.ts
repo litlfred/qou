@@ -14,10 +14,17 @@ export default conjecture({
   uses: [
     "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
     "def:aether-parameter",
+    "prop:strange-ratio-from-kaon-pion-core",
   ],
   cites: ["dashen1969", "weinberg1977-quark-masses", "gasser-leutwyler1982"],
   tags: ["standard-model", "quarks", "chiral-symmetry"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-24",
+      body:
+        "Owner card 2026-12-24 (\"Open it, remove the ratio\"): the strange ratio 3[3]_q^2, retired on 2026-12-18, is removed from the statement and from the Lean class; the ratio stays in prop:strange-ratio-from-kaon-pion-core. `laws_without_ratio` in QOU/EightfoldWay/PionKaonMassLaws.lean proves that every four masses satisfy the remaining laws. Bean qou-hu7x.",
+    },
     {
       kind: "status",
       date: "2026-12-18",

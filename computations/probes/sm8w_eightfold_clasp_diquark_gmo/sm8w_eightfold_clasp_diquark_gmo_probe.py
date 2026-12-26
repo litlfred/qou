@@ -25,12 +25,11 @@ for _p in ("computations", "computations/substrate", "tools/qou-substrate/python
 
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(80)
 
 import sympy as sp  # noqa: E402
 from mpmath import mp, mpf  # noqa: E402
 
-mp.dps = 80
 
 from codata_constants import (  # noqa: E402
     M_E_MEV,

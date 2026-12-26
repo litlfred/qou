@@ -73,15 +73,52 @@ def theta_dual(x, avec):
     return mp.fprod([mp.jtheta(3, 0, mp.e ** (-x / (a * a))) for a in avec])
 
 
+def _rect_mellin(alpha, c_list):
+    """Exact term-by-term Mellin integral
+        ∫₁^∞ t^{α-1} (∏ᵢ ϑ₃(0, e^{-cᵢ t}) - 1) dt
+      = Σ_{m ≠ 0} Q(m)^{-α} Γ(α, Q(m)),  Q(m) = Σ cᵢ mᵢ²,
+    with proved exponential cutoff C = dps·ln(10) + 40."""
+    cutoff = mp.mp.dps * mp.log(10) + 40
+    key_dps = max(20, mp.mp.dps - 5)
+    spec: dict[str, list] = {mp.nstr(mp.mpf(0), key_dps): [mp.mpf(0), 1]}
+    for c in c_list:
+        m_max = int(mp.floor(mp.sqrt(cutoff / c)))
+        add = [(mp.mpf(0), 1)] + [(c * (m * m), 2) for m in range(1, m_max + 1)]
+        nxt: dict[str, list] = {}
+        for q0, w0 in spec.values():
+            for dq, dw in add:
+                q = q0 + dq
+                if q <= cutoff:
+                    k = mp.nstr(q, key_dps)
+                    if k in nxt:
+                        nxt[k][1] += w0 * dw
+                    else:
+                        nxt[k] = [q, w0 * dw]
+        spec = nxt
+    terms = []
+    for q, mult in spec.values():
+        if q == 0:
+            continue
+        terms.append(mult * q ** (-alpha) * mp.gammainc(alpha, q))
+    return mp.fsum(terms)
+
+
 def epstein_Z(s, avec):
-    """Epstein zeta Z_Λ(s)=Σ_{m≠0}Q(m)^{-s} by the Jacobi/Mellin continuation."""
+    """Epstein zeta Z_Λ(s)=Σ_{m≠0}Q(m)^{-s} by the Jacobi/Mellin continuation
+    at the self-dual split point t₀ = π, evaluated analytically term-by-term
+    via incomplete Gamma functions."""
     n = len(avec)
-    V = mp.fprod([mp.mpf(a) for a in avec])
-    c = mp.pi ** (mp.mpf(n) / 2) / V
-    Ip = mp.quad(lambda t: t ** (s - 1) * (theta_rect(t, avec) - 1), [1, mp.inf])
-    Im = c * mp.quad(lambda t: t ** (s - 1 - mp.mpf(n) / 2)
-                     * (theta_dual(mp.pi ** 2 / t, avec) - 1), [0, 1])
-    return (Ip + Im + c / (s - mp.mpf(n) / 2) - 1 / s) / mp.gamma(s)
+    a_mp = [mp.mpf(a) for a in avec]
+    V = mp.fprod(a_mp)
+    # Self-dual split at t₀ = π:
+    #   Γ(s) Z_Λ(s) = π^s ∫₁^∞ v^{s-1} (θ_Λ(π v) - 1) dv
+    #               + (π^s / V) ∫₁^∞ w^{n/2-s-1} (θ_{Λ*}(π w) - 1) dw
+    #               + (π^s / V) / (s - n/2) - π^s / s.
+    c_primal = [mp.pi * a * a for a in a_mp]
+    c_dual = [mp.pi / (a * a) for a in a_mp]
+    Ip = _rect_mellin(s, c_primal)
+    Im = _rect_mellin(mp.mpf(n) / 2 - s, c_dual) / V
+    return mp.pi ** s * (Ip + Im + 1 / (V * (s - mp.mpf(n) / 2)) - 1 / s) / mp.gamma(s)
 
 
 def Z0(avec):
@@ -111,7 +148,7 @@ def main() -> int:
     # ---- 1. Z_Λ(0) = −1 across dims and covolumes (metric-independence) ----
     cases = [("ℤ¹", [1]), ("ℤ²", [1, 1]), ("ℤ³", [1, 1, 1]), ("ℤ⁸", [1] * 8),
              ("rect cov=2, n=8", [2, 1, 1, 1, 1, 1, 1, 1]),
-             ("rect cov=6, n=3", [1.5, 2.0, 2.0]),
+             ("rect cov=6, n=3", [mp.mpf("1.5"), mp.mpf(2), mp.mpf(2)]),
              ("rect irrational, n=3", [mp.sqrt(2), mp.pi / 2, 1])]
     print(f"\n[1] scalar Epstein Z_Λ(0) (target −1, lattice/covolume-INDEPENDENT):")
     worst = mp.mpf(0)
@@ -119,11 +156,11 @@ def main() -> int:
     for label, av in cases:
         z = Z0(av)
         worst = max(worst, abs(z + 1))
-        z0_table[label] = float(mp.re(z))
+        z0_table[label] = mp.nstr(mp.re(z), 30)
         print(f"    {label:>22}: Z_Λ(0) = {mp.nstr(z, 12)}   |Z(0)+1| = {float(abs(z+1)):.1e}")
     print(f"    ⇒ max |Z_Λ(0) + 1| = {float(worst):.1e}  (metric-independent −1)")
     wb.add_assertion("scalar_epstein_Z0_is_minus_one", computed=worst,
-                     expected=0.0, tolerance=1e-4,
+                     expected="0", tolerance="1e-4",
                      source="Z_Λ(0) = −1 for every flat n-torus (Seeley: a_{n/2}=0, "
                             "dim ker=1); verified n∈{1,2,3,8}, several covolumes")
 
@@ -134,7 +171,7 @@ def main() -> int:
     print(f"    ζ_{{1-form}}(0) = b₁·Z_Λ(0) = 8·({mp.nstr(z0_T8,8)}) = {mp.nstr(zeta_1form_0,10)}")
     print(f"    ⇒ ζ_Λ(0) = −b₁ = −{B1_JACOBIAN}  (the bare topological count)")
     wb.add_assertion("zeta_1form_0_is_minus_b1", computed=fmt(mp.re(zeta_1form_0)),
-                     expected=-float(B1_JACOBIAN), tolerance=1e-3,
+                     expected=str(-B1_JACOBIAN), tolerance="1e-3",
                      source="ζ_{1-form on T^{b₁}}(0)=b₁·Z_Λ(0)=−b₁ (1-form Laplacian "
                             "= b₁ copies of scalar; b₁=8 for the g=4 Bring Jacobian)")
 
@@ -149,7 +186,7 @@ def main() -> int:
           f"integer in ζ(0).")
     covolume_in_heat = abs(hc_num - hc_exp) < mp.mpf("1e-3")
     wb.add_assertion("covolume_in_heat_leading_not_in_zeta0",
-                     computed=abs(hc_num - hc_exp), expected=0.0, tolerance=1e-3,
+                     computed=abs(hc_num - hc_exp), expected="0", tolerance="1e-3",
                      source="covolume V appears in the leading heat coeff V/(4π)^{n/2} "
                             "(μ-absorbable) — NOT in ζ(0), which is the bare count −b₁")
 
@@ -186,8 +223,8 @@ def main() -> int:
         "reverse-engineered to 8π.")
     wb.add_data("b1_jacobian", B1_JACOBIAN)
     wb.add_data("scalar_Z0_by_lattice", z0_table)
-    wb.add_data("max_abs_Z0_plus_1", float(worst))
-    wb.add_data("zeta_1form_0", float(mp.re(zeta_1form_0)))
+    wb.add_data("max_abs_Z0_plus_1", mp.nstr(worst, 30))
+    wb.add_data("zeta_1form_0", mp.nstr(mp.re(zeta_1form_0), 30))
     wb.add_data("heat_leading_matches_covolume", bool(covolume_in_heat))
     wb.add_data("area_form_reference", "2/(3π) = b₁/Area, Area = 12π (metric-dependent)")
     wb.add_data("open_next_piece", "the 1/π per-mode weight (analog of the proved "

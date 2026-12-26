@@ -75,12 +75,13 @@ H_0 = Q_0 - mpf(1) / Q_0
 
 # Target: empirical 171/143 from PR #1128
 TARGET_RATIO = mpf("171") / mpf("143")  # ≈ 1.1958...
-print(f"Target: 171/143 = {float(TARGET_RATIO):.10f}")
+print(f"Target: 171/143 = {mp.nstr(TARGET_RATIO, 12)}")
 
 # Hypothesis: 6/5 (sub-cardinality count)
 HYPOTHESIS_6_5 = Fraction(6, 5)  # = 1.2 exactly
-print(f"Hypothesis 6/5 = {float(HYPOTHESIS_6_5):.10f}")
-print(f"Deviation 6/5 from 171/143: {(float(HYPOTHESIS_6_5) - float(TARGET_RATIO)) / float(TARGET_RATIO) * 100:.4f}%")
+HYPOTHESIS_6_5_MP = mpf(HYPOTHESIS_6_5.numerator) / mpf(HYPOTHESIS_6_5.denominator)
+print(f"Hypothesis 6/5 = {mp.nstr(HYPOTHESIS_6_5_MP, 12)}")
+print(f"Deviation 6/5 from 171/143: {mp.nstr((HYPOTHESIS_6_5_MP - TARGET_RATIO) / TARGET_RATIO * 100, 6)}%")
 
 # Partition counts p(n) for n = 0..10
 PARTITIONS_OF = {0: 1, 1: 1, 2: 2, 3: 3, 4: 5, 5: 7, 6: 11, 7: 15, 8: 22, 9: 30, 10: 42}
@@ -113,29 +114,34 @@ GAUGE_FACTOR_M_Z = mpf("91.1876") / mpf("0.6353")  # Z normalization ≈ 143.5
 SCALAR_FACTOR_H = mpf("125.10") / mpf("0.7320")    # H normalization ≈ 170.9
 
 
+def _to_mpf(value) -> mpf:
+    if isinstance(value, Fraction):
+        return mpf(value.numerator) / mpf(value.denominator)
+    return mpf(value)
+
+
 def report(label: str, value, mark_match: bool = True):
     """Standard reporting for ratio candidates."""
+    v_mp = _to_mpf(value)
     if isinstance(value, Fraction):
-        v_float = float(value)
-        v_str = f"{value} = {v_float:.10f}"
+        v_str = f"{value} = {mp.nstr(v_mp, 12)}"
     else:
-        v_float = float(value)
-        v_str = f"{v_float:.10f}"
-    dev_pct = (v_float - float(TARGET_RATIO)) / float(TARGET_RATIO) * 100
+        v_str = mp.nstr(v_mp, 12)
+    dev_pct = (v_mp - TARGET_RATIO) / TARGET_RATIO * 100
     marker = ""
     if mark_match:
-        if abs(dev_pct) < 0.05:
+        if abs(dev_pct) < mpf("0.05"):
             marker = "  ★★★ MACHINE-PRECISION MATCH"
-        elif abs(dev_pct) < 0.5:
+        elif abs(dev_pct) < mpf("0.5"):
             marker = "  ★★ sub-0.5% match"
         elif abs(dev_pct) < 2:
             marker = "  ★ within 2%"
-    return f"  {label:<60} {v_str:<32} dev={dev_pct:+.4f}%{marker}"
+    return f"  {label:<60} {v_str:<32} dev={mp.nstr(dev_pct, 6)}%{marker}"
 
 
 def main():
     print("=" * 90)
-    print(f"Categorical-proof attempt: 171/143 = {float(TARGET_RATIO):.6f}")
+    print(f"Categorical-proof attempt: 171/143 = {mp.nstr(TARGET_RATIO, 8)}")
     print(f"Hypothesis: 6/5 (cardinality ratio); empirical match within 0.35%")
     print("Goal: find a clean structural ratio that matches EXACTLY (machine precision)")
     print("=" * 90)
@@ -150,19 +156,19 @@ def main():
         f = Fraction(a, b)
         line = report(f"{a}/{b}", f)
         print(line)
-        all_candidates.append({"label": f"{a}/{b}", "value": float(f), "category": "direct"})
+        all_candidates.append({"label": f"{a}/{b}", "value": mp.nstr(_to_mpf(f), 50), "category": "direct"})
 
     # ===== Category 2: |S_n| / partition counts =====
     print("\n--- |S_n| / |partitions(m)| ratios ---")
     for n_sym in range(2, 7):
         for m_par in range(2, 7):
             f = Fraction(SYMMETRIC_ORDERS[n_sym], PARTITIONS_OF[m_par])
-            if 0.5 < float(f) < 5:
+            if Fraction(1, 2) < f < 5:
                 line = report(f"|S_{n_sym}|/|partitions({m_par})| = {SYMMETRIC_ORDERS[n_sym]}/{PARTITIONS_OF[m_par]}", f)
                 print(line)
                 all_candidates.append({
                     "label": f"|S_{n_sym}|/|partitions({m_par})|",
-                    "value": float(f),
+                    "value": mp.nstr(_to_mpf(f), 50),
                     "category": "symmetric_vs_partition",
                 })
 
@@ -173,12 +179,12 @@ def main():
             if n1 == n2:
                 continue
             f1 = Fraction(DIM_SUMS[n1]["sum"], DIM_SUMS[n2]["sum"])
-            if 0.5 < float(f1) < 5:
+            if Fraction(1, 2) < f1 < 5:
                 line = report(f"Σdim(H_{n1})/Σdim(H_{n2}) = {DIM_SUMS[n1]['sum']}/{DIM_SUMS[n2]['sum']}", f1)
                 print(line)
                 all_candidates.append({
                     "label": f"Σdim(H_{n1})/Σdim(H_{n2})",
-                    "value": float(f1),
+                    "value": mp.nstr(_to_mpf(f1), 50),
                     "category": "dim_sum",
                 })
 
@@ -191,10 +197,10 @@ def main():
         (Fraction(SYMMETRIC_ORDERS[3], int(HALF_SYM_H4)), "|S_3| / halfSymDim(H_4) = 6/5 ★ same"),
     ]
     for f, label in candidates_hs:
-        if 0.5 < float(f) < 5:
+        if Fraction(1, 2) < f < 5:
             line = report(label, f)
             print(line)
-            all_candidates.append({"label": label, "value": float(f), "category": "half_symmetric"})
+            all_candidates.append({"label": label, "value": mp.nstr(_to_mpf(f), 50), "category": "half_symmetric"})
 
     # ===== Category 5: q-deformed structural ratios at substrate =====
     print("\n--- q-deformed ratios at q_0 ---")
@@ -215,7 +221,7 @@ def main():
     for label, val in q_deformed:
         line = report(label, val)
         print(line)
-        all_candidates.append({"label": label, "value": float(val), "category": "q_deformed"})
+        all_candidates.append({"label": label, "value": mp.nstr(val, 50), "category": "q_deformed"})
 
     # ===== Category 6: The empirical ratio decomposition =====
     print("\n--- Empirical ratio decomposition: what IS 171/143 structurally? ---")
@@ -239,11 +245,12 @@ def main():
     print()
     print(f"  Closest simple rationals:")
     for denom in range(2, 11):
-        num = round(float(target) * denom)
+        num = int(mp.nint(target * denom))
         f = Fraction(num, denom)
-        dev = (float(f) - float(target)) / float(target) * 100
-        marker = "  ★ best" if abs(dev) < 0.5 else ""
-        print(f"    {num}/{denom} = {float(f):.6f}  dev {dev:+.3f}%{marker}")
+        f_mp = _to_mpf(f)
+        dev = (f_mp - target) / target * 100
+        marker = "  ★ best" if abs(dev) < mpf("0.5") else ""
+        print(f"    {num}/{denom} = {mp.nstr(f_mp, 8)}  dev {mp.nstr(dev, 5)}%{marker}")
 
     # ===== Best matches summary =====
     print("\n" + "=" * 90)
@@ -251,23 +258,24 @@ def main():
     print("=" * 90)
     sorted_candidates = sorted(
         all_candidates,
-        key=lambda c: abs((c["value"] - float(TARGET_RATIO)) / float(TARGET_RATIO)),
+        key=lambda c: abs((mpf(c["value"]) - TARGET_RATIO) / TARGET_RATIO),
     )
     for i, c in enumerate(sorted_candidates[:15]):
-        dev = (c["value"] - float(TARGET_RATIO)) / float(TARGET_RATIO) * 100
-        marker = "  ★★★ MACHINE-PRECISION" if abs(dev) < 0.01 else "  ★★ <0.5%" if abs(dev) < 0.5 else ""
-        print(f"  {i+1:>2}. {c['label']:<55} value={c['value']:.6f}  dev={dev:+.3f}%{marker}")
+        cv = mpf(c["value"])
+        dev = (cv - TARGET_RATIO) / TARGET_RATIO * 100
+        marker = "  ★★★ MACHINE-PRECISION" if abs(dev) < mpf("0.01") else "  ★★ <0.5%" if abs(dev) < mpf("0.5") else ""
+        print(f"  {i+1:>2}. {c['label']:<55} value={mp.nstr(cv, 8)}  dev={mp.nstr(dev, 5)}%{marker}")
 
     # ===== Verdict =====
     print("\n" + "=" * 90)
     print("VERDICT")
     print("=" * 90)
-    machine_precision_matches = [c for c in all_candidates if abs((c["value"] - float(TARGET_RATIO)) / float(TARGET_RATIO)) < 0.0001]
-    sub_half_pct_matches = [c for c in all_candidates if abs((c["value"] - float(TARGET_RATIO)) / float(TARGET_RATIO)) < 0.005]
+    machine_precision_matches = [c for c in all_candidates if abs((mpf(c["value"]) - TARGET_RATIO) / TARGET_RATIO) < mpf("0.0001")]
+    sub_half_pct_matches = [c for c in all_candidates if abs((mpf(c["value"]) - TARGET_RATIO) / TARGET_RATIO) < mpf("0.005")]
     if machine_precision_matches:
         print(f"✓ {len(machine_precision_matches)} match(es) at MACHINE precision (~1e-4 or better):")
         for m in machine_precision_matches:
-            print(f"    {m['label']}: {m['value']:.10f}")
+            print(f"    {m['label']}: {mp.nstr(mpf(m['value']), 12)}")
         print(f"  → STRONG categorical evidence for {{m['label']}} as the structural origin")
     else:
         print(f"✗ NO match at machine precision found.")
@@ -282,7 +290,7 @@ def main():
     if sub_half_pct_matches:
         print(f"\n{len(sub_half_pct_matches)} sub-0.5% matches found (all numerically close to 6/5):")
         for m in sub_half_pct_matches[:5]:
-            print(f"    {m['label']}: {m['value']:.6f}")
+            print(f"    {m['label']}: {mp.nstr(mpf(m['value']), 8)}")
 
     # Witness
     witness = {
@@ -301,8 +309,8 @@ def main():
             "dps": 50,
             "Q_0": str(Q_0),
             "H_0": str(H_0),
-            "target_171_over_143": float(TARGET_RATIO),
-            "hypothesis_6_over_5": float(HYPOTHESIS_6_5),
+            "target_171_over_143": mp.nstr(TARGET_RATIO, 50),
+            "hypothesis_6_over_5": mp.nstr(HYPOTHESIS_6_5_MP, 10),
         },
         "all_candidates": all_candidates,
         "best_matches": sorted_candidates[:15],

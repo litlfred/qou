@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-observable-mtc-verlinde",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:observable-mtc-verlinde",
+  "kind": "proof",
+  "title": "Proof of the fusion rules and the Verlinde formulas at $q = e^{i\\pi/N}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-observable-mtc-verlinde",
+    "papers/quantum-observable-universe/blocks/prop-observable-mtc-modular"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.fusion_verlinde_sl2",
+  "leanVerified": true,
+  "text": "observable-mtc-verlinde-proof.md",
+  "provenance": "authored"
+}

@@ -255,9 +255,18 @@
    "block_id": "thm-sec-012-01",
    "block_iri": "library/0406276v1/blocks/thm-sec-012-01",
    "claim_id": "0406276v1#theorem:7",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3/NormBound.lean:deTurckGluckR3",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3/HelicityBound.lean:abs_helicity_le",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/DeTurckGluck.lean:deTurckGluckS3",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/HelicityBound.lean:abs_helicity_le_S3",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/DeTurckGluck.lean:deTurckGluckH3",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/HelicityBound.lean:abs_helicity_le_H3"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "The bounds for BS(V) and for the helicity are proved in R^3, S^3 and H^3, for any compact set of positive volume and any continuous vector field on it.",
+   "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",

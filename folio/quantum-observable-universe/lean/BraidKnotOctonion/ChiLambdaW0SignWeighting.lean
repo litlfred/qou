@@ -4,7 +4,7 @@ import Mathlib.Tactic
 # QOU.BraidKnot.ChiLambdaW0SignWeighting
 
 Canonical Lean for content block
-[`prop:chi-lambda-w0-sign-weighting`](../../../quantum-observable-universe/mass-theory/chi-lambda-w0-sign-weighting.md).
+[`prop:chi-lambda-w0-sign-weighting`](../../../quantum-observable-universe/mass-archimedean-realisation/chi-lambda-w0-sign-weighting.md).
 
 The substantive, derivable core of the proposition is the
 **long-element character-weighting identity** at `S₃`: with the
@@ -27,7 +27,7 @@ character theory alone — it depends on the Wenzl-bridge Markov-trace
 values — and remains open in the manuscript; only the `k = 5, 6`
 witnessed instances are discharged here.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/chi-lambda-w0-sign-weighting.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/chi-lambda-w0-sign-weighting.md
 -/
 
 namespace QOU.BraidKnot

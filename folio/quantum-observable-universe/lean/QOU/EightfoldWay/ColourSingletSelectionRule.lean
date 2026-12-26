@@ -25,9 +25,10 @@ Model three quarks by index triples: colour `c : Fin 3 → Fin N_c` and everythi
    requirement, and the colour triple itself is the octonionic one
    (`OctonionColourTripletComplexType`), not a construction from braids.
 
-What stays cited: the Cauchy decomposition
+The Cauchy decomposition
 `Sym³(A ⊗ B) = Sym³A ⊗ Sym³B ⊕ S_{(2,1)}A ⊗ S_{(2,1)}B ⊕ Λ³A ⊗ Λ³B`, which pairs spin `3/2`
-with the decuplet and spin `1/2` with the octet (`4·10 + 2·8 + 0·1 = 56`).
+with the decuplet and spin `1/2` with the octet (`4·10 + 2·8 + 0·1 = 56`), is
+`QOU.SchurWeyl.CauchyPairing.cauchy_decomposition` and `cauchy_three`.
 
 Base ring `ℚ`; no empirical input.
 -/

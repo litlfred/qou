@@ -140,9 +140,10 @@ import _path_bridge as _bridge  # noqa: E402, F401
 
 import mpmath as mp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(50, mp.mp.dps))
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
 TOL = mp.mpf(10) ** -40
 
 
@@ -210,10 +211,10 @@ def main() -> int:
     print("-" * 78)
     h = q - 1 / q
     for nm, s in (("trivial  sigma ->  q  ", q), ("sign     sigma -> -1/q", -1 / q)):
-        quad = s * s - h * s - 1
-        print(f"    {nm}: quadratic residual {fmt(abs(quad), 3):>8}   "
+        quad_res = s * s - h * s - 1
+        print(f"    {nm}: quadratic residual {fmt(abs(quad_res), 3):>8}   "
               f"|det| = {fmt(abs(s), 12):>14}   < 1 ?  {abs(s) < 1}")
-        assert abs(quad) < TOL, "both 1-dim reps must satisfy the Hecke quadratic"
+        assert abs(quad_res) < TOL, "both 1-dim reps must satisfy the Hecke quadratic"
     assert abs(1 / q) < 1, "the sign rep has |det| < 1 -- the claim is refuted"
     print("    => 'det rho(w) = +-1 in every irrep' is FALSE.  The sign rep of")
     print("       ANY H_n has |det| = 1/q < 1, which is exactly the escape")

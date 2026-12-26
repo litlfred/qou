@@ -5,15 +5,15 @@ Released under Apache 2.0 license.
 import MathlibExt.StackGerbeCentralExtensionTheorem417
 
 /-!
-# The lifting criterion for a tower of central extensions of gerbes
+# The lifting criterion for a sequence of central extensions of gerbes
 
-`prop:yekutieli-lifting` states that, in a tower of central extensions of gerbes with abelian
-band, an object of level `n` lifts to level `n + 1` exactly when its obstruction class vanishes.
-This file states that for every level of a tower, from Yekutieli's Theorem 4.17
+`prop:yekutieli-lifting` states that, for a sequence of central extensions of gerbes with abelian
+bands and an object `j n` of the `n`-th base gerbe, `j n` lifts along the `n`-th extension exactly
+when its obstruction class vanishes. This file proves that from Yekutieli's Theorem 4.17
 (`MathlibExt.StackGerbeCentralExtensionTheorem417`).
 
-Not formalised here: that the stacks of Hopf lifts of the brane tower are gerbes with the stated
-band. The proposition assumes it.
+The extensions are given data. The brane tower does not supply them: its transitions split, and
+every torsor lifts (`QOU.LiftingDescent.tower_torsor_lifting`).
 
 ## References
 - [yekutieli2010] Theorem 4.17

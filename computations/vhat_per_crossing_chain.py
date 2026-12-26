@@ -58,7 +58,6 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
 from mpmath import mp, mpf
 from qou_substrate.precision import fmt
 
@@ -70,8 +69,11 @@ from mass_at_3A_proper import _cached_seminormal, partitions_of  # noqa: E402
 from pyhecke.atom import (  # noqa: E402
     _PROTON_G0, _PROTON_G1, _NEUTRON_G0, _NEUTRON_G1, vertex_volume,
 )
-from pyhecke.gram import z, W_SYM, W_STD, W_ALT  # noqa: E402
-from q_parameter import Q as q0, Q_INV as qi, HA as h  # noqa: E402
+from pyhecke.gram import W_SYM, W_STD, W_ALT  # noqa: E402
+from q_parameter import Q_MP as q0, HA_MP as h  # noqa: E402
+
+qi = mpf(1) / q0
+z = q0 ** 3 / (q0 ** 2 + 1)
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -89,13 +91,14 @@ def transfer_chain_ab(chain):
         a ← a·c·h + a·d + b·c
         b ← a·c     + b·d
 
-    Initial (a, b) = (0, 1) (the identity).  Returns (a, b) as floats.
+    Initial (a, b) = (0, 1) (the identity).  Returns (a, b) as mpmath mpf.
     This recurrence is EXACTLY the production vertex_volume std-channel
     update — re-derived here from the σ² = hσ+1 Hecke relation.
     """
-    a, b = 0.0, 1.0
+    a, b = mpf(0), mpf(1)
     for c, d in chain:
-        a, b = a * c * h + a * d + b * c, a * c + b * d
+        c_mp, d_mp = mpf(str(c)), mpf(str(d))
+        a, b = a * c_mp * h + a * d_mp + b * c_mp, a * c_mp + b * d_mp
     return a, b
 
 
@@ -114,7 +117,7 @@ def _std_sigma_matrix():
     sigmas, dim, _ = _cached_seminormal((2, 1), q0)  # this producer's OWN q — see qou-wee5
     assert dim == 2, dim
     s = sigmas[0]
-    return np.asarray(s.toarray() if hasattr(s, "toarray") else s)
+    return s.toarray() if hasattr(s, "toarray") else s
 
 
 def _ser(v):
@@ -149,8 +152,8 @@ def vhat_via_explicit_markov_trace(chain):
     not the scalar (a,b) recurrence) and must agree to machine precision.
     """
     sig = _std_sigma_matrix()
-    s00, s01 = mpf(str(sig[0][0])), mpf(str(sig[0][1]))
-    s10, s11 = mpf(str(sig[1][0])), mpf(str(sig[1][1]))
+    s00, s01 = mpf(str(sig[0, 0])), mpf(str(sig[0, 1]))
+    s10, s11 = mpf(str(sig[1, 0])), mpf(str(sig[1, 1]))
 
     # M = Π (c·σ + d·I), carried as mpf.  The chain's (c, d) are mpf, so the
     # old numpy route promoted M to dtype('O') and `np.linalg.lstsq` refused
@@ -203,7 +206,7 @@ def vhat_via_explicit_markov_trace(chain):
 
 def main() -> int:
     print("=== Substrate ===")
-    print(f"  q_0 = {float(q0):.12f}  h = {float(h):.10f}  z = {float(z):.10f}")
+    print(f"  q_0 = {mp.nstr(q0, 13)}  h = {mp.nstr(h, 11)}  z = {mp.nstr(z, 11)}")
     print(f"  W_sym = {W_SYM:.8f}  W_std = {W_STD:.8f}  W_alt = {W_ALT:.8f}")
     print()
 

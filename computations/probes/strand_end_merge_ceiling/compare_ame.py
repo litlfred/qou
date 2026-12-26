@@ -25,12 +25,16 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 40
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps if hasattr(mp, 'mp') else mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     w = json.loads((HERE / "strand-end-merge-ceiling.witness.json").read_text(), parse_float=str)
     q = mp.mpf(w["q0Value"])
     u = q ** -2

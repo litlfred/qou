@@ -91,7 +91,7 @@ The factor $1$ in both readings is (G-4): $e_H$ factors through $\mathbf{1}$ ([t
 Suppose the hosts of (G-1) are the strand pairs of the [Hoefsmit realisation](#thm:hoefsmit-ew-cell-content): $W$, $Z$ and $H$ act on the strand pairs $(1,2)$, $(3,4)$, $(5,6)$ of $V^{\otimes 6}$, with carriers $\sigma_1^4$, $\sigma_3^6$, $\sigma_5^8$. Call this hypothesis (H1). The labels $W$, $Z$, $H$ come from [the torus-link identification](#ident:electroweak-higgs-torus-link-triplet), so (H1) is conditional on that conjecture, and (G-1) as stated, a direct sum, does not imply it. Under (H1) and a choice of trace, stated in step 3, the value of $\mathcal{N}_{\rm sym}$ is forced:
 
 1. Each carrier $\sigma_i^{2k}$ has exactly the two eigenvalues $q^{2k}$ and $q^{-2k}$, and its spectral projectors are the projectors $e^{+}$, $e^{-}$ of $\sigma_i$ itself, for every $k$. So $e_{\rm sym}^{\rm EW}$ is $e^{+}$ on the $W$ and $Z$ slots.
-2. By (G-3), $e_H$ factors through $\mathbf{1}$. On a slot $V \otimes V$ the invariant line is the $-q^{-1}$ eigenline of $\sigma_5$, which is one-dimensional, so $e_H = e^{-}(\sigma_5)$, with $\mathrm{tr}_F(e_H) = 1$ as (G-4) requires. The identification of the invariants with that eigenline is quantum Schur–Weyl duality \cite{jimbo1986}.
+2. By (G-3), $e_H$ factors through $\mathbf{1}$. On a slot $V \otimes V$ the invariant line is the $-q^{-1}$ eigenline of $\sigma_5$, which is one-dimensional, so $e_H = e^{-}(\sigma_5)$, with $\mathrm{tr}_F(e_H) = 1$ as (G-4) requires. The identification of the invariants with that eigenline is the spin-$0$ part of [the decomposition of $V^{\otimes 2}$](#prop:knot-eigenbasis-complete).
 3. Take $\mathrm{tr}_F$ to be a multiple of the pivotal trace; call this (H4). A general cyclic trace takes independent values on $e^{+}$ and $e^{-}$, and $\mathrm{tr}_F(e_H) = 1$ fixes only the value on $e^{-}$. Under (H4) that condition selects the unnormalised pivotal trace, whose Markov parameter is $q^3/(q^2+1)$.
 4. On $V^{\otimes 6}$ the composite $e_{\rm sym}^{\rm EW} \cdot e_H$ is the tensor product $e^{+} \otimes e^{+} \otimes e^{-}$, and the trace is multiplicative over slots.
 
@@ -105,7 +105,7 @@ This is none of readings (a) and (b) and differs from the slot value $[4]_q\,[6]
 
 **The anchor value is not a host trace**
 
-The anchor value $\mathcal{N}_{\rm sym}(q_0) \approx 213.11$ is defined as $N_v / \prod_{k=2,3,4} [2k]_q^2/[2]_q$, with $N_v = v/(E_\times \mu_0)$. Since the electron [trefoil](#def:lepton-meson-torus-knot-dictionary) $T(2,3)$ has three crossings, $m_e = 3\,E_\times \mu_0$, so this $N_v$ is $v$ counted in crossings, $3v/m_e$. Writing it through the weak scale $v/m_p$ of [the torus-link identification](#ident:electroweak-higgs-torus-link-triplet) gives the identity
+The anchor value $\mathcal{N}_{\rm sym}(q_0) \approx 213.11$ is defined as $N_v / \prod_{k=2,3,4} [2k]_q^2/[2]_q$, with $N_v = v/(E_\times \mu_\times)$, where $\mu_\times = m_e/(3E_\times)$ is the crossing-count unit, so this $N_v$ is $3v/m_e$. Writing it through the weak scale $v/m_p$ of [the torus-link identification](#ident:electroweak-higgs-torus-link-triplet) gives the identity
 
 $$
   \mathcal{N}_{\rm sym}^{\rm anchor} \;=\; 3\,\frac{m_p}{m_e}\cdot\frac{v}{m_p}\cdot\frac{[2]_q^3}{\bigl([4]_q\,[6]_q\,[8]_q\bigr)^2}.

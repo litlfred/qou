@@ -139,8 +139,9 @@ theorem chi_sigma_collapse (q mp mm : F) (hq : q ≠ 0) :
     2 * (q * mp - q⁻¹ * mm) - (q - q⁻¹) * (mp + mm)
       = twoQ q * (mp - mm) := by
   unfold twoQ
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · ring
 
 /-! ## §2. The loop-mean identity, and the collapse of the `n`-dependence -/
 
@@ -294,8 +295,12 @@ theorem zD_loopMean_sub_two_num (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
     (2 * zD q - (q - q⁻¹) - 2) * (q * (q ^ 2 + 1))
       = q ^ 4 - 2 * q ^ 3 - 2 * q + 1 := by
   unfold zD
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (q*q⁻¹*(2*q^4 - q^3*q⁻¹ + q^2 - q*q⁻¹ + 1)) * (mul_inv_cancel₀ hd)
+      + (-2*q^6*(q ^ 2 + 1)⁻¹ + q^5*q⁻¹*(q ^ 2 + 1)⁻¹ - 2*q^4*(q ^ 2 + 1)⁻¹ + 2*q^4
+      + 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹ + q^2 + q*q⁻¹*(q ^ 2 + 1)⁻¹ - q*q⁻¹ + 1) * eq0
 
 /-- **The D-frame loop mean, in closed form.**
 
@@ -310,14 +315,23 @@ theorem zD_loopMean_sub_two_num (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
 theorem zD_loopMean_eq_twoQ_mul_xi (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
     2 * zD q - (q - q⁻¹) = twoQ q * ((q ^ 4 + 1) / (q ^ 2 + 1) ^ 2) := by
   unfold zD twoQ
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-q*q⁻¹*(q^3*(q ^ 2 + 1)⁻¹ + q^2*q⁻¹*(q ^ 2 + 1)⁻¹ - q*(q ^ 2 + 1)⁻¹ - q
+      + q⁻¹*(q ^ 2 + 1)⁻¹ + q⁻¹)) * (mul_inv_cancel₀ hd) + (q^5*(q ^ 2 + 1)⁻¹^2 + q^4*q⁻¹*(q ^ 2
+      + 1)⁻¹^2 - 2*q^3*(q ^ 2 + 1)⁻¹ + 2*q^2*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q*(q ^ 2 + 1)⁻¹^2 + q
+      + q⁻¹*(q ^ 2 + 1)⁻¹^2 - q⁻¹) * eq0
 
 /-- The same, denominator-cleared: `(2·z_D - h)·q·(q²+1) = q⁴ + 1`. -/
 theorem zD_loopMean_num (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
     (2 * zD q - (q - q⁻¹)) * (q * (q ^ 2 + 1)) = q ^ 4 + 1 := by
   unfold zD
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (q*q⁻¹*(2*q^4 - q^3*q⁻¹ + q^2 - q*q⁻¹ + 1)) * (mul_inv_cancel₀ hd)
+      + (-2*q^6*(q ^ 2 + 1)⁻¹ + q^5*q⁻¹*(q ^ 2 + 1)⁻¹ - 2*q^4*(q ^ 2 + 1)⁻¹ + 2*q^4
+      + 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹ + q^2 + q*q⁻¹*(q ^ 2 + 1)⁻¹ - q*q⁻¹ + 1) * eq0
 
 end QOU.QBeta

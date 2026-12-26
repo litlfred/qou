@@ -14,20 +14,20 @@ namespace MathlibExt.QEulerSeries
 
 open Filter Topology Finset QOU.Core.QGammaTower QOU.Core.QRothe
 
-variable {𝕜 : Type*} [NormedField 𝕜]
-variable [CompleteSpace 𝕜]
+variable {A : Type*} [NormedCommRing A]
+variable [CompleteSpace A]
 
 /-- `(1 − z) Σ zⁿ/(q;q)_n = Σ (zq)ⁿ/(q;q)_n`. -/
-theorem tsum_recTerm_shift {q z : 𝕜} (hq : ‖q‖ < 1) (hz : ‖z‖ < 1) :
+theorem tsum_recTerm_shift {q z : A} (hq : ‖q‖ < 1) (hz : ‖z‖ < 1) :
     (1 - z) * ∑' n, recTerm q z n = ∑' n, recTerm q (z * q) n := by
-  have hsc : ∀ (c : 𝕜) (n : ℕ), recTerm q (z * c) n = c ^ n * recTerm q z n := fun c n => by
+  have hsc : ∀ (c : A) (n : ℕ), recTerm q (z * c) n = c ^ n * recTerm q z n := fun c n => by
     rw [recTerm, recTerm, mul_pow]; ring
   have hs := (summable_recTerm hq hz).of_norm
   have hzq : ‖z * q‖ < 1 := by
-    rw [norm_mul]; exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg z) hz hq.le
+    exact (norm_mul_le _ _).trans_lt (mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg z) hz hq.le)
   have hs' := (summable_recTerm hq hzq).of_norm
   have h1 : ∑' n, (recTerm q z n - recTerm q (z * q) n) = z * ∑' n, recTerm q z n := by
-    rw [(hs.sub hs').tsum_eq_zero_add, ← tsum_mul_left]
+    rw [(hs.sub hs').tsum_eq_zero_add, ← hs.tsum_mul_left]
     simp only [hsc, pow_zero, one_mul, sub_self, zero_add]
     refine tsum_congr fun n => ?_
     rw [← recTerm_step hq z n]; ring

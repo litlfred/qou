@@ -58,7 +58,7 @@ sys.path.insert(0, str(HERE.parent))
 from _precision import set_compute_dps, fmt  # noqa: E402
 set_compute_dps()
 
-from q_parameter import Q as Q0_FLOAT, Q_MP, Q_INV_MP  # noqa: E402
+from q_parameter import Q_MP, Q_INV_MP  # noqa: E402
 from hecke_core import (  # noqa: E402
     h as h_val, z as z_mark, W_SYM, W_STD, W_ALT,
     _PROTON_G0, _PROTON_G1, _NEUTRON_G0, _NEUTRON_G1,

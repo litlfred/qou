@@ -50,8 +50,6 @@ from fractions import Fraction as F
 
 from mpmath import mp
 
-mp.dps = 30
-
 Q_U, Q_D, Q_S = F(2, 3), F(-1, 3), F(-1, 3)      # s and d share charge
 
 OCTET = {                                          # name -> quark charges
@@ -76,6 +74,11 @@ def invariants(charges):
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print(f"{'baryon':8s} {'Q':>6s} {'sum q^2':>9s} {'sum qq':>9s}")
     configs = {}
     for name, ch in OCTET.items():

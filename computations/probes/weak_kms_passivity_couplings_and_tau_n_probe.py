@@ -61,6 +61,7 @@ for _p in (
     sys.path.insert(0, str(_ROOT / _p))
 
 import mpmath as mp  # noqa: E402
+from exact_algebraic import schwinger_branch  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
@@ -263,16 +264,15 @@ def main() -> int:
     )
 
     # ── 4. Bring-Schwinger G_F & Free-Neutron Lifetime tau_n ────────────
-    # Vev loop sign, owner ruling 2026-12-19 ("Switch to sigma=+1"); Lean `ewLoopSign`.
-    EW_LOOP_SIGN = 1
+    # Vev loop sign, owner ruling 2026-12-24 22:35Z ("promote the σ = -1 custodial");
+    # Lean `ewLoopSign` + `QOU.StandardModel.ElectroweakVevCustodialClosure` (PR #18917).
+    EW_LOOP_SIGN = -1
     n_v_tree = q0 * (q2 / two) * q4 * q6 * q8
     t_ew = n_v_tree + one / pi
     h_hab = q2 / (eight * pi)
-    alpha_v = mp.findroot(
-        lambda a: -EW_LOOP_SIGN * (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab * (a ** 3) + EW_LOOP_SIGN * h_hab * (a ** 2)
-        + t_ew * a - one,
-        one / t_ew,
-    )
+    # Perturbative root of 1/a = t_ew + EW_LOOP_SIGN * a * h_hab * (1 - c * a) (exact_algebraic, sdx8)
+    c_hecke = ((one / (one - hbar_q)) - (one - hbar_q)) ** 2
+    alpha_v = schwinger_branch(t_ew, h_hab, c_hecke, s=EW_LOOP_SIGN)
     n_v_pred = one / alpha_v
     v_weak_mev = n_v_pred * mp_pred_mev
     v_weak_gev = v_weak_mev / mp.mpf(1000)

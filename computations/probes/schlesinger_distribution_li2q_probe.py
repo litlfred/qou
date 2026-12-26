@@ -86,7 +86,11 @@ def rel(a, b):
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     eps = mp.mpf(10) ** -70
     tol = mp.mpf(10) ** -50
     # E

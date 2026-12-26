@@ -60,18 +60,18 @@ theorem counit_snake_left_of_mirror (F : QOU.FrobeniusHopfData C)
   simp only [Iso.inv_hom_id_assoc]
   rw [← Category.assoc F.comul, F.counit_comul, Iso.inv_hom_id]
 
-variable {K : Type*} [Field K] [Preadditive C] [Linear K C]
+variable {K : Type*} [CommRing K] [Preadditive C] [Linear K C]
   [MonoidalPreadditive C] [MonoidalLinear K C]
 
 omit [BraidedCategory C] in
-/-- A closed trace of the matter term `(h ≫ λ) ≫ g` scales by `s` under the rescaling
+/-- A closed trace of the matter term `(h ≫ λ) ≫ g` scales by `s` under the rescaling by a unit `s`,
 `λ ↦ s • λ`, `coev ↦ s⁻¹ • coev`. -/
 theorem matter_leftTrace_rescale (A : C) (mul : A ⊗ A ⟶ A) (lam : A ⟶ 𝟙_ C)
-    (coev : 𝟙_ C ⟶ A ⊗ A) (h : A ⟶ A) (g : 𝟙_ C ⟶ A) (s : K) (hs : s ≠ 0) :
-    (s⁻¹ • coev) ≫ ((h ≫ (s • lam) ≫ g) ▷ A) ≫ mul ≫ (s • lam) =
-      s • (coev ≫ ((h ≫ lam ≫ g) ▷ A) ≫ mul ≫ lam) := by
+    (coev : 𝟙_ C ⟶ A ⊗ A) (h : A ⟶ A) (g : 𝟙_ C ⟶ A) (s : Kˣ) :
+    ((↑s⁻¹ : K) • coev) ≫ ((h ≫ ((s : K) • lam) ≫ g) ▷ A) ≫ mul ≫ ((s : K) • lam) =
+      (s : K) • (coev ≫ ((h ≫ lam ≫ g) ▷ A) ≫ mul ≫ lam) := by
   simp only [Linear.smul_comp, Linear.comp_smul, MonoidalLinear.smul_whiskerRight, smul_smul]
   congr 1
-  field_simp
+  linear_combination (s : K) * s.mul_inv
 
 end QOU.MassTheory.CounitFrobeniusForm

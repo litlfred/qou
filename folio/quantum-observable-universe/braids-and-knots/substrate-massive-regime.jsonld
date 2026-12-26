@@ -12,7 +12,7 @@
   ],
   "label": "prop:aether-massive-regime",
   "kind": "proposition",
-  "title": "The Temperley--Lieb anisotropy $\\Delta = \\tfrac{1}{2}(q + q^{-1})$ exceeds unity for every real $q \\neq 1$",
+  "title": "The Temperley--Lieb anisotropy $\\Delta = \\tfrac{1}{2}(q + q^{-1})$ exceeds unity for every positive $q \\neq 1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-two-row-stratum",
     "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser"

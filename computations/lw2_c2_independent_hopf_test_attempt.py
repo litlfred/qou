@@ -83,7 +83,11 @@ def _git_head() -> str:
 
 
 def main() -> int:
-    mp.mp.dps = COMPUTE_DPS
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = q_at(COMPUTE_DPS)
     q = q0
     qi = 1 / q

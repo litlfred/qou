@@ -14,7 +14,7 @@
   "arxiv": null,
   "doi": "10.1002/j.1538-7305.1924.tb01358.x"
  },
- "disposition": "fair-use directly cited results \u2014 full PDF stored in litlfred/qou-private",
+ "disposition": "fair-use directly cited results — full PDF stored in litlfred/qou-private",
  "summary": {
   "candidates": 1,
   "by_kind": {
@@ -42,11 +42,14 @@
    "block_id": "thm-cited-01",
    "block_iri": "library/foster1924/blocks/thm-cited-01",
    "claim_id": "foster1924#theorem:1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier link named a whole module, not a declaration: `ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty`.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical/FosterReactance.lean:foster_reactance",
+    "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ReactanceNetwork.lean:exists_reactance_network"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "For a finite connected network of inductors and capacitors, between any two terminals: the impedance is i times a real function with positive derivative, simple poles, and exactly one zero between consecutive poles. Mutual inductance is not covered.",
+   "lean_updated": "2026-12-22 qou-eln4 (session_01Qmmkt4y4ks9fy9jda4aR4p)"
   }
  ]
 }

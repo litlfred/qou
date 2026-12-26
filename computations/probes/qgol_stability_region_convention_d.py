@@ -50,11 +50,13 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
 import mpmath as mp  # noqa: E402
+from exact_algebraic import real_roots  # noqa: E402
 
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(60)
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
-
-mp.mp.dps = 60
 
 
 def p77_D(q):
@@ -111,11 +113,10 @@ def main() -> int:
     print("    -> the golden-ratio zero does NOT survive the convention change")
     print()
 
-    # Phi^D sign: carried entirely by (q-1); the sextic has no positive real root.
-    sextic_roots = mp.polyroots([1, 0, 1, 0, 2, 0, 1], maxsteps=200, extraprec=200)
-    n_pos_real = sum(
-        1 for r in sextic_roots if abs(mp.im(r)) < mp.mpf("1e-40") and mp.re(r) > 0
-    )
+    # Phi^D sign: carried entirely by (q-1); the sextic has no positive real root
+    # (exact real-root isolation over Q via exact_algebraic, sdx8).
+    sextic_real_roots = real_roots([1, 0, 1, 0, 2, 0, 1])
+    n_pos_real = sum(1 for r in sextic_real_roots if r.root > 0)
     print(f"  positive real roots of q^6+q^4+2q^2+1       = {n_pos_real}")
     print(f"  Phi^D(q_0)                                  = {mp.nstr(phi_D(q0), 12)}")
     print("    -> Phi^D > 0 exactly on 0 < q < 1; the substrate is where it is NEGATIVE")

@@ -61,12 +61,12 @@ import mpmath as mp
 # stay counted by the raw-float64 ratchet. Bean qou-9tqx.
 from qou_substrate.witness import declared_tolerance as _tol  # noqa: E402
 
-mp.mp.dps = 60
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "qbeta-nz-even-series-fourone.witness.json")
 
-SQRT3 = mp.sqrt(3)
+with mp.workdps(max(60, mp.mp.dps)):
+    SQRT3 = mp.sqrt(3)
 
 
 # ---------------------------------------------------------------------------
@@ -137,6 +137,11 @@ def recognize_q_sqrt_m3(x, max_num=12, max_den=12, tol=mp.mpf("1e-38")):
 
 
 def main():
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     assertions = []
     t0 = datetime.now(timezone.utc)
 
@@ -145,7 +150,7 @@ def main():
     da_at = dA_dL(mp.mpc(-1), mp.mpc(1))
     assertions.append({
         "name": "geometric_branch_L_eq_neg1_double_root_at_complete",
-        "computed": float(abs(a_at) + abs(da_at)),
+        "computed": mp.nstr(abs(a_at) + abs(da_at), 30),
         "expected": 0.0,
         "passed": bool(abs(a_at) < mp.mpf("1e-50") and abs(da_at) < mp.mpf("1e-50")),
         "tolerance": _tol(1e-50),
@@ -158,7 +163,7 @@ def main():
     samples, closure = contour_v_samples(r, N)
     assertions.append({
         "name": "tracked_sqrt_branch_closes_single_valued",
-        "computed": float(closure),
+        "computed": mp.nstr(closure, 30),
         "expected": 0.0,
         "passed": bool(closure < mp.mpf("1e-40")),
         "tolerance": _tol(1e-40),
@@ -178,7 +183,7 @@ def main():
     even_leak = max(abs(coeffs[0]), abs(coeffs[2]), abs(coeffs[4]), abs(coeffs[6]))
     assertions.append({
         "name": "even_v_coefficients_vanish_v_is_odd",
-        "computed": float(even_leak),
+        "computed": mp.nstr(even_leak, 30),
         "expected": 0.0,
         "passed": bool(even_leak < mp.mpf("1e-35")),
         "tolerance": _tol(1e-35),
@@ -285,7 +290,7 @@ def main():
     print(json.dumps({k: out[k] for k in ("allPassed", "durationSeconds")}, default=_mpf_strict_json_default))
     for a in assertions:
         print(f"  [{'PASS' if a['passed'] else 'FAIL'}] {a['name']}: "
-              f"{a['computed']:.3e}")
+              f"{a['computed']}")
     print("  tau =", mp.nstr(tau, 25), "rec:", rec_tau)
     print("  v3  =", mp.nstr(v3, 25), "rec:", rec_v3)
     print("  ratio v3/(2tau) =", mp.nstr(ratio, 20))

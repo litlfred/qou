@@ -15,12 +15,13 @@ import time
 from fractions import Fraction
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
 from qou_substrate.witness import atomic_write_json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _s = {"__name__": "small_lib", "__file__": os.path.join(HERE, "sequential_capture_smallness_probe.py")}
 exec(open(os.path.join(HERE, "sequential_capture_smallness_probe.py")).read().split('\nif __name__')[0], _s)
-mp.mp.dps = 60
+set_compute_dps(max(60, mp.mp.dps))
 T0 = time.time()
 
 

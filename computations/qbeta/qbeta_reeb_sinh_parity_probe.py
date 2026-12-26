@@ -151,7 +151,7 @@ def main() -> int:
             "sign_matches_c3": sign_ok,
             "dS_deta": fmt(s_slope),
             "swing_direction_matches": dir_ok,
-            "slope_ratio_c3_over_S": float(ratio),
+            "slope_ratio_c3_over_S": fmt(ratio) if not mp.isnan(ratio) else "nan",
             "observable_match": observable_match,
         })
     print()
@@ -160,7 +160,7 @@ def main() -> int:
     # (i.e. the observable c_3 swing is ~1/u³ larger than any direct Reeb scalar)
     matching = [r for r in rows if r["sign_matches_c3"]]
     fibre_gap = bool(matching) and all(
-        abs(r["slope_ratio_c3_over_S"]) > 1e4 for r in matching
+        fabs(mpf(r["slope_ratio_c3_over_S"])) > mpf("1e4") for r in matching
     )
 
     print("=" * 80)
@@ -223,13 +223,13 @@ def main() -> int:
     n_sign = sum(1 for r in rows if r["sign_matches_c3"])
     wb.add_assertion(
         "at_least_one_sinh_candidate_matches_c3_sign",
-        computed=1.0 if n_sign >= 1 else 0.0, expected=1.0,
+        computed="1" if n_sign >= 1 else "0", expected="1",
         source="bar-odd -sinh forms can reproduce the negative c_3 sign at q₀.",
     )
     # Real invariant: the fibre-level magnitude gap holds (slope ratio ≫ 1).
     wb.add_assertion(
         "observable_swing_gap_is_ladder_order",
-        computed=1.0 if fibre_gap else 0.0, expected=1.0,
+        computed="1" if fibre_gap else "0", expected="1",
         source=("(dc_3/dη)/(dS/dη) ~ 1/u³ ≫ 1 for every sign-matching sinh "
                 "candidate — the Reeb sinh is fibre-level, not a direct "
                 "observable c_3 closed form."),

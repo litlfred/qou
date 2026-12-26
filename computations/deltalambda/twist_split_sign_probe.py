@@ -19,7 +19,7 @@ This probe evaluates all four cells, exactly.  Nothing is selected.  The compari
 nature (deuteron bound, singlet unbound) is printed, LABELLED, and used for nothing.
 
 Arithmetic: ``fractions.Fraction`` for the sign table at rational q; ``mpmath`` at
-``mp.dps = 60`` at the proton-pinned ``q0`` (``q_parameter.Q_MP``).  No float in any
+60-digit working precision at the proton-pinned ``q0`` (``q_parameter.Q_MP``).  No float in any
 computation.
 """
 from __future__ import annotations
@@ -36,7 +36,6 @@ import mpmath as mp  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
 C42, C33 = 5, 3          # content sums, contentSum_four_two / contentSum_three_three
 
 
@@ -66,6 +65,11 @@ def cell_verdict(orient, energy):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 76)
     print("  SPIN-ONLY TWIST SPLIT -- WHICH CHANNEL BINDS MORE, PER CONVENTION CELL")
     print("=" * 76)

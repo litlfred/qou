@@ -7,7 +7,7 @@ units in $R$.
 
 **Specialisation.** For every ring map $\varphi \colon A \to B$ the rule
 $T_w \mapsto T_w$ is a ring map $H_n(A, t) \to H_n(B, \varphi(t))$, since the
-defining relations are preserved. The elements $T_w$, $w \in S_n$, are a basis on both sides, so
+defining relations are preserved. The elements $T_w$, $w \in S_n$, are a [basis](#prop:hecke-standard-basis) on both sides, so
 the map is injective when $\varphi$ is. An identity in $H_n(A, t)$ can
 therefore be checked in $H_n(K, t)$, and it then holds in $H_n(R, q)$.
 

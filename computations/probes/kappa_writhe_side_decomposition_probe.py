@@ -145,10 +145,12 @@ def main() -> int:
     b.add_data("framework_share_b_pred_over_b_total",
                [round(s, 4) for s in fw_share])
     b.add_data("location_verdict", location)
+    from decimal import Decimal
+    _bt_mean_exact = sum(Decimal(str(x)) for x in bt) / Decimal(len(bt))
     b.add_assertion(
         "b_total_consistent_with_synthesis_band",
-        computed=float(sum(bt) / len(bt)),
-        expected=-1.75, tolerance=0.15,
+        computed=str(_bt_mean_exact),
+        expected="-1.75", tolerance=0.15,
         unit="mean b over A=6..12",
         source="2026-06-29-delta-lambda-residual-synthesis.md "
                "(b constant −1.747±0.03; A=9 quartet −1.84)")

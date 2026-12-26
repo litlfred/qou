@@ -231,6 +231,90 @@ export function crateTools(baseUrl?: string): ToolDefinition[] {
   return toolsFromFolders(import.meta.dir, baseUrl ?? "");
 }
 
+interface ContentAudit {
+  /** `folio/pipeline/<script>.ts`; the Tool id is `content-audit-<script>`. */
+  script: string;
+  title: string;
+  what: string;
+  /** Arguments of the declared mode, which writes no tracked file. */
+  args?: string;
+  skill: string;
+}
+
+/**
+ * The checks in `folio/pipeline/` as Tool nodes (story CONTENT C8, bean
+ * `qou-p2jv`). Each is declared in a mode that writes no tracked file; the
+ * writing modes (`--apply`, `--fix`, `--shrink`, `--init`, `--write-sidecars`)
+ * stay undeclared. `content-audits.test.ts` fails when a script there has no
+ * entry here. `braid-alexander.ts` has none: it is a module of exact
+ * functions to call on a word you name, with nothing to run.
+ */
+export const CONTENT_AUDITS: readonly ContentAudit[] = [
+  { script: "arity-conflation-candidates", title: "List arity-conflation candidates", args: "folio/quantum-observable-universe --quiet", skill: "content-validation",
+    what: "List paragraphs that may confuse a predicate that varies over states, levels or instances with the truth value of its universal closure. A candidate lister, not a gate." },
+  { script: "block-manifest-audit", title: "Find blocks the pipeline cannot load", args: "--quiet", skill: "content-validation",
+    what: "Find content blocks whose `.ts` manifest does not import, has no default export or carries a label the schema rejects, so that they never enter the paper." },
+  { script: "braid-word-closure-check", title: "Check braid words against their table columns", skill: "content-validation",
+    what: "Compare each braid word in a content table with the crossing number, component count and T(p,q) symbol beside it. Rows that give a stabilised word for a torus link are reported and need reading." },
+  { script: "circular-anchor-audit", title: "Find probes whose confirmation is a round trip", args: "--quiet --check-ledger", skill: "compute-audit",
+    what: "Find computations that derive a value by inverting a relation at a fixed constant and then report the constant as recovered. Exit 1 when a flagged probe is missing from the review ledger." },
+  { script: "definition-clarity-audit", title: "Audit definitions for clarity", args: "--quiet", skill: "definition-clarity-audit",
+    what: "Report definitions whose defined term is not emphasised, that open with motivation, or that define several things in one block." },
+  { script: "ega-sga-remarks-audit", title: "Audit the spine, exercises and remarks of pure-mathematics chapters", args: "--quiet", skill: "one-voice-style-guide",
+    what: "Check each pure-mathematics chapter against its three-part order and the committed baseline of blocks still to move." },
+  { script: "fence-close-check", title: "Find fenced blocks that are never closed", skill: "markdown-render-check",
+    what: "Find a code or TeX fence that has no closing fence, which makes the rest of the file raw text and stops the LaTeX build." },
+  { script: "glued-macro-scan", title: "Find LaTeX commands glued to the next letter", skill: "markdown-render-check",
+    what: "Find control sequences such as `\\pic` for `\\pi c`, which print the wrong mathematics when the glued name happens to be defined. Candidates, not verdicts." },
+  { script: "lean-orphan-audit", title: "List Lean modules outside the umbrella import", args: "--quiet", skill: "lean-completeness-audit",
+    what: "List the `.lean` modules of the QOU library that nothing imports. It does not measure build coverage, which the lakefile globs give." },
+  { script: "lean-vacuity-axiom-audit", title: "Find vacuous Lean proofs and provable axioms", args: "folio --quiet --check-ledger", skill: "lean-proof-vacuity-audit",
+    what: "Find Lean declarations that assume their conclusion, conclude a tautology or rest on an impossible premise. Candidates for the agent-checked criterion; exit 1 when the ledger lacks one. Naming the root keeps it from rewriting the committed report." },
+  { script: "negative-voice-audience-audit", title: "Find internal discussion in paper prose", args: "--quiet", skill: "one-voice-audit",
+    what: "Find agent-to-author discussion, audit notes and prose that does not address the chapter's reader, in every narrative block." },
+  { script: "paper-commentary-audit", title: "Find audit commentary in paper prose", args: "--quiet", skill: "one-voice-audit",
+    what: "Find formalisation bookkeeping, ledger remarks and session commentary in the paper's `.md` files." },
+  { script: "prefixless-ref-audit", title: "Resolve references that have no kind prefix", skill: "content-validation",
+    what: "Say for each reference without a kind prefix whether it is legitimate, breaks the convention or points at nothing." },
+  { script: "qa-agent-entry", title: "Record an agent's QA verdict on a block", args: "--block <block.md> --criterion <id> --result <pass|fail|warn|n/a>", skill: "integration-audit",
+    what: "Append one reviewer verdict to a block's QA record, with qou's Lean packages installed first so that the verdict carries the Lean hash. The one entry here that writes: the attestation it is given." },
+  { script: "qa-content-audit", title: "Hold the content-QA counts to their baseline", args: "--ratchet", skill: "one-voice-audit",
+    what: "Count agent-voiced titles, gaps stated in prose, off-vocabulary status words and the two other content criteria, and exit 1 when a count grows past the baseline." },
+  { script: "qa-evidence-audit", title: "Find QA verdicts that cite no evidence", skill: "integration-audit",
+    what: "Report agent `fail` and `warn` verdicts whose evidence field is empty." },
+  { script: "qa-evidence-migrate", title: "Preview moving misfiled verdict reasons", skill: "integration-audit",
+    what: "List the verdicts whose reason was filed under another key and would be copied into `evidence`. A dry run; `--apply` writes and is not declared." },
+  { script: "qa-flag-preservation-audit", title: "Find QA flags cleared without a reason", skill: "integration-audit",
+    what: "Find a `fail` or `warn` that a later `n/a` discarded only because the earlier verdict was distrusted. Exit 1 on a finding." },
+  { script: "superseded-block-lean-audit", title: "Find Lean that still states a superseded form", skill: "proof-narrative-lean-equivalence",
+    what: "Find blocks whose prose says it replaced an earlier formula while the Lean sibling may still state the old one. A lower bound: a silent correction is not seen." },
+  { script: "trace-convention-audit", title: "Find trace values that name no convention", args: "--quiet", skill: "compute-audit",
+    what: "Find quoted Markov-trace values, and comparisons between them, that do not name a convention from the trace-convention registry." },
+  { script: "voice-leak-audit", title: "Find formalisation talk and names in prose", args: "--quiet", skill: "one-voice-audit",
+    what: "Find the leak classes the commentary audit does not see: talk about Lean, Lean identifiers and people's names in the prose." },
+  { script: "voice-leak-diff", title: "List the voice leaks a branch adds", args: "--base origin/main", skill: "one-voice-audit",
+    what: "Compare the leak counts of the prose files a branch changes with the merge base. A warning for the merge queue, never a block." },
+  { script: "voice-leak-ratchet", title: "Hold the voice-leak counts to their baseline", skill: "one-voice-audit",
+    what: "Compare the live leak counts per file with the committed baseline, and exit 1 when one grows." },
+  { script: "witness-substitution-audit", title: "Trace quoted numbers to a producer", skill: "witnessed-values",
+    what: "Say for each number quoted in a block with a computation whether its witness, a citation or nothing accounts for it. Takes about two minutes on the whole paper." },
+];
+
+export function contentAuditTools(): ToolDefinition[] {
+  return CONTENT_AUDITS.map((a) =>
+    defineTool({
+      id: `content-audit-${a.script}`,
+      title: a.title,
+      description: `${a.what} Source: \`folio/pipeline/${a.script}.ts\`.`,
+      install: { none: true },
+      invoke: { shell: `bun run --preload ./scripts/preload-registry.ts folio/pipeline/${a.script}.ts${a.args ? ` ${a.args}` : ""}` },
+      io: { inputs: [], outputs: [] },
+      satisfies: [a.skill],
+      requires: { runtime: ["bun"], network: false },
+    }),
+  );
+}
+
 export function tools(baseUrl?: string): ToolDefinition[] {
   return [
     refreshPlanTool(baseUrl),
@@ -238,6 +322,7 @@ export function tools(baseUrl?: string): ToolDefinition[] {
     qouMassVendorSyncTool(),
     referencesBibCheckTool(),
     ...bibTools(),
+    ...contentAuditTools(),
     ...computeQaTools(),
     ...crateTools(baseUrl),
     ...producerTools(baseUrl),

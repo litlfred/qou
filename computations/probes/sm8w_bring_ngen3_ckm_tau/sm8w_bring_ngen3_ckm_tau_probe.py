@@ -30,10 +30,11 @@ for _rel in ("computations", "computations/substrate", "tools/qou-substrate/pyth
         sys.path.insert(0, _p)
 
 from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 WORK_DPS = 80
 OUT_DIGITS = 50
-mp.dps = WORK_DPS
+set_compute_dps(WORK_DPS)
 
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
@@ -797,8 +798,8 @@ def main() -> int:
             dim_l, gens_l, invs_l = hoefsmit_generators_80dps(lam, q0)
             h6_reps[lam] = (dim_l, gens_l, invs_l)
             for i_g in range(1, 6):
-                quad = (gens_l[i_g] - q0 * mp.eye(dim_l)) * (gens_l[i_g] + q0_inv * mp.eye(dim_l))
-                axiom_err += mat_inf_norm(quad)
+                quad_mat = (gens_l[i_g] - q0 * mp.eye(dim_l)) * (gens_l[i_g] + q0_inv * mp.eye(dim_l))
+                axiom_err += mat_inf_norm(quad_mat)
             for i_g in range(1, 5):
                 br = gens_l[i_g] * gens_l[i_g + 1] * gens_l[i_g] - gens_l[i_g + 1] * gens_l[i_g] * gens_l[i_g + 1]
                 axiom_err += mat_inf_norm(br)

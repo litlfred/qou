@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T17:12:13.425265+00:00",
-  "commitSha": "f5efb3562847211e56746e6d1194d4263365c7ee",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T23:35:51.901121+00:00",
+  "commitSha": "d718e8408d9116c01b98a280f481d57e53843976",
   "assertions": [
     {
       "name": "composite_transition_count_is_1009",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 40,
   "computation": "composite-beta-writhe-coulomb-accuracy",
   "scriptFile": "composite_beta_writhe_coulomb_accuracy_probe.py",
-  "scriptHash": "bed32ebcc748",
-  "scriptCommitSha": "f5efb3562847211e56746e6d1194d4263365c7ee",
+  "scriptHash": "dbd6608c6e46",
+  "scriptCommitSha": "d718e8408d9116c01b98a280f481d57e53843976",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -66,15 +66,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

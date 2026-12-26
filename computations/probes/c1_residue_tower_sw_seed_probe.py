@@ -51,7 +51,6 @@ import _path_bridge as _bridge  # noqa: E402, F401
 
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 80
 K = 22   # Puiseux order kept
 
 
@@ -166,6 +165,11 @@ def tower_residues(a, q, qi, nmax):
 
 
 def main() -> int:
+    with mp.workdps(max(80, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     fail: list[str] = []
 
     def ok(cond, msg):

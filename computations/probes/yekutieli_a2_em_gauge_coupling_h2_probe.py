@@ -230,8 +230,8 @@ def main() -> int:
     builder.add_data("target_per_cell_weight", str(target_per_cell))
     builder.add_data("u1_ansatz_h0_weight", str(ansatz_without_h2))
     builder.add_data("u1_ansatz_h2_weight", str(ansatz_with_h2))
-    builder.add_data("ratio_h0_to_target", float(ratio_h0))
-    builder.add_data("ratio_h2_to_target", float(ratio_h2))
+    builder.add_data("ratio_h0_to_target", mp.nstr(ratio_h0, 30))
+    builder.add_data("ratio_h2_to_target", mp.nstr(ratio_h2, 30))
     builder.add_data("verdict", verdict)
     builder.add_data("note", (
         "This is a SHAPE-MATCH probe, not a derivation. The α_em/(48π) "
@@ -244,9 +244,9 @@ def main() -> int:
 
     builder.add_assertion(
         name="shape_match_target_recovered",
-        computed=abs(float(ratio_h0) - 1) < 1e-9,
+        computed=abs(ratio_h0 - 1) < mp.mpf("1e-9"),
         expected=True,
-        tolerance=0.0,
+        tolerance=0,
         source="α_em/(48π)·8 == (α_em/π)/6 by construction",
     )
 

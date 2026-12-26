@@ -118,9 +118,9 @@ def c3_keystone(q: mpf) -> mpf:
     return -vol_41 + u - (mpf("10") / mpf("3")) * (u ** 2)
 
 
-def miss_factor(pred: mpf, codata: mpf, sigma: mpf) -> float:
+def miss_factor(pred: mpf, codata: mpf, sigma: mpf) -> mpf:
     target = sigma / 100  # 100× L2 target (absolute)
-    return float(abs(pred - codata) / target)
+    return abs(pred - codata) / target
 
 
 def main() -> int:
@@ -145,7 +145,7 @@ def main() -> int:
     #   Q_N3 = Q_N2 · (1 + c_3·u³);  c_3·u³ = Q_N3_cal/Q_N2 − 1.
     #   Q_N3_habiro = Q_N2 · (1 + (c_3_habiro/c_3_cal)·(Q_N3_cal/Q_N2 − 1)).
     c3_hab = c3_habiro(q)
-    c3_residual_ppm = float(abs(c3_hab - c3_cal) / abs(c3_cal) * 1e6)
+    c3_residual_ppm = abs(c3_hab - c3_cal) / abs(c3_cal) * mpf("1e6")
     c3_rung_factor_cal = q_n3_cal / q_n2 - 1            # = c_3_cal·u³
     q_n3_habiro = q_n2 * (1 + (c3_hab / c3_cal) * c3_rung_factor_cal)
 
@@ -154,7 +154,7 @@ def main() -> int:
     print("=" * 78)
     print(f"  q₀            = {mp.nstr(q, 14)}")
     print(f"  c_3 cal       = {mp.nstr(c3_cal, 16)}")
-    print(f"  c_3 Habiro    = {mp.nstr(c3_hab, 16)}  ({c3_residual_ppm:.3f} ppm)")
+    print(f"  c_3 Habiro    = {mp.nstr(c3_hab, 16)}  ({float(c3_residual_ppm):.3f} ppm)")
     print()
     print(f"  Q_β CODATA    = {mp.nstr(q_codata, 12)} ± {mp.nstr(q_sigma, 3)} MeV")
     print(f"  Q_β N2        = {mp.nstr(q_n2, 16)} MeV")
@@ -173,21 +173,23 @@ def main() -> int:
     print(f"  {'Q_β variant':<38} {'Q_β miss':>9} {'m_n miss':>9} {'Δ_pn miss':>10}")
     print("─" * 78)
     results = {}
+    miss_mp = {}
     for name, q_beta in variants.items():
         m_n_pred = m_p + q_beta + me
         delta_pred = q_beta + me
         q_miss = miss_factor(q_beta, q_codata, q_sigma)
         m_n_miss = miss_factor(m_n_pred, m_n_codata, m_n_sigma)
         d_miss = miss_factor(delta_pred, delta_codata, delta_sigma)
-        flag = lambda m: "PASS" if m <= 1.0 else f"{m:.0f}x"  # noqa: E731
+        miss_mp[name] = (q_miss, m_n_miss, d_miss)
+        flag = lambda m: "PASS" if m <= 1 else f"{float(m):.0f}x"  # noqa: E731
         print(f"  {name:<38} {flag(q_miss):>9} {flag(m_n_miss):>9} {flag(d_miss):>10}")
         results[name] = {
             "Q_beta_MeV": mp.nstr(q_beta, 24),
-            "Q_beta_miss_factor": q_miss,
+            "Q_beta_miss_factor": mp.nstr(q_miss, 30),
             "m_n_pred_MeV": mp.nstr(m_n_pred, 18),
-            "m_n_miss_factor": m_n_miss,
+            "m_n_miss_factor": mp.nstr(m_n_miss, 30),
             "delta_pn_pred_MeV": mp.nstr(delta_pred, 18),
-            "delta_pn_miss_factor": d_miss,
+            "delta_pn_miss_factor": mp.nstr(d_miss, 30),
         }
 
     print()
@@ -196,14 +198,14 @@ def main() -> int:
     print("=" * 78)
 
     # Cascade confirmation: Q_β error == m_n abs error == Δ_pn abs error.
-    n2 = results["N2 (c_2 only, DERIVED, production)"]
-    n3c = results["N3-cal (c_3 cal-anchored)"]
-    cascade_ratio_mn = n2["m_n_miss_factor"] / n2["Q_beta_miss_factor"]
+    n2_q_miss, n2_mn_miss, _ = miss_mp["N2 (c_2 only, DERIVED, production)"]
+    n3c_q_miss, _, _ = miss_mp["N3-cal (c_3 cal-anchored)"]
+    cascade_ratio_mn = n2_mn_miss / n2_q_miss
     print(f"  1. Cascade is 1:1 — at N2, m_n miss / Q_β miss = "
-          f"{cascade_ratio_mn:.3f} (≈ σ_exp ratio, NOT independent error).")
-    print(f"  2. c_3 rung closes Q_β from {n2['Q_beta_miss_factor']:.0f}x "
-          f"→ {n3c['Q_beta_miss_factor']:.2f}x (cal-anchored).")
-    print(f"  3. Habiro c_3 residual {c3_residual_ppm:.2f} ppm costs only "
+          f"{float(cascade_ratio_mn):.3f} (≈ σ_exp ratio, NOT independent error).")
+    print(f"  2. c_3 rung closes Q_β from {float(n2_q_miss):.0f}x "
+          f"→ {float(n3c_q_miss):.2f}x (cal-anchored).")
+    print(f"  3. Habiro c_3 residual {float(c3_residual_ppm):.2f} ppm costs only "
           f"{mp.nstr(abs(q_n3_habiro - q_n3_cal), 3)} MeV on Q_β "
           f"(≪ σ_exp = {mp.nstr(q_sigma, 3)} MeV).")
     print(f"  4. ⇒ IF the [3]_q/25 c_3 closure were DERIVED (not cal-anchored),")
@@ -213,11 +215,11 @@ def main() -> int:
     print(f"  The Habiro near-match is the candidate derivation; promotion is")
     print(f"  gated on the KLR/crystal infra (PR #1791 scaffolds). NO wire here.")
 
-    habiro_vs_cal_q_MeV = float(abs(q_n3_habiro - q_n3_cal))
+    habiro_vs_cal_q_MeV = abs(q_n3_habiro - q_n3_cal)
 
     wb.add_assertion(
         "habiro_c3_reproduces_calanchored_qbeta_within_sigma",
-        computed=habiro_vs_cal_q_MeV < float(q_sigma),
+        computed=bool(habiro_vs_cal_q_MeV < q_sigma),
         expected=True,
         source="The 3-rung [3]_q/25 Habiro c_3 (2.65 ppm near-match) must "
                "reproduce the cal-anchored Q_β to within σ_exp, confirming the "
@@ -225,7 +227,7 @@ def main() -> int:
     )
     wb.add_assertion(
         "cascade_is_one_to_one_mn_vs_qbeta",
-        computed=abs(cascade_ratio_mn - 1.0) < 0.5,
+        computed=bool(abs(cascade_ratio_mn - 1) < mpf("0.5")),
         expected=True,
         source="m_n miss factor / Q_β miss factor ≈ 1 (modulo σ_exp ratio) — "
                "confirms m_n absolute error is the propagated Q_β error, not "
@@ -235,19 +237,19 @@ def main() -> int:
     wb.add_data("q_substrate", mp.nstr(q, 30))
     wb.add_data("c3_cal_anchored", mp.nstr(c3_cal, 30))
     wb.add_data("c3_habiro_3rung", mp.nstr(c3_hab, 30))
-    wb.add_data("c3_habiro_residual_ppm", c3_residual_ppm)
+    wb.add_data("c3_habiro_residual_ppm", mp.nstr(c3_residual_ppm, 30))
     wb.add_data("Q_beta_N2_MeV", mp.nstr(q_n2, 30))
     wb.add_data("Q_beta_N3_cal_MeV", mp.nstr(q_n3_cal, 30))
     wb.add_data("Q_beta_N3_habiro_MeV", mp.nstr(q_n3_habiro, 30))
-    wb.add_data("habiro_vs_cal_qbeta_diff_MeV", mp.nstr(abs(q_n3_habiro - q_n3_cal), 30))
+    wb.add_data("habiro_vs_cal_qbeta_diff_MeV", mp.nstr(habiro_vs_cal_q_MeV, 30))
     wb.add_data("per_variant_results", results)
-    wb.add_data("cascade_ratio_mn_over_qbeta", cascade_ratio_mn)
+    wb.add_data("cascade_ratio_mn_over_qbeta", mp.nstr(cascade_ratio_mn, 30))
     wb.add_data("interpretation", (
         "Cascade confirmed 1:1 — Q_β error propagates linearly into m_n + Δ_pn "
         "absolute errors via Path C. The c_3 rung closes Q_β to cal-anchored "
-        f"precision; the 3-rung [3]_q/25 Habiro near-match ({c3_residual_ppm:.2f} "
+        f"precision; the 3-rung [3]_q/25 Habiro near-match ({float(c3_residual_ppm):.2f} "
         "ppm on c_3) reproduces it to "
-        f"{mp.nstr(abs(q_n3_habiro - q_n3_cal), 3)} MeV (≪ σ_exp). IF derived, "
+        f"{mp.nstr(habiro_vs_cal_q_MeV, 3)} MeV (≪ σ_exp). IF derived, "
         "the [3]_q/25 closure would close all three observables. c_3 remains "
         "cal-anchored in production; promotion gated on KLR/crystal infra. "
         "NO fitted form wired."

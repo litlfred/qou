@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
 from qou_substrate.witness import atomic_write_json
 import sys as _sq, pathlib as _pq; _sq.path.insert(0, str(next(p for p in _pq.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0  # noqa: E401,E402,E702 (bean qou-q5pf)
 
@@ -22,7 +23,7 @@ spec = importlib.util.spec_from_file_location(
     "edge", HERE.parent / "edge_isospin_channels" / "edge_isospin_channel_probe.py")
 edge = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(edge)
-mp.mp.dps = 90
+set_compute_dps(max(90, mp.mp.dps))
 Q0 = mp.mpf(edge.q_at())
 V, wm, ktrace, eye = edge.V, edge.word_matrix, edge.ktrace, edge.eye
 

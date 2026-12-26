@@ -22,7 +22,7 @@ Steps 1 to 3 and 5 of the narrative proof, ring-first.
 Base ring: `[CommRing R]`; the only order is in `sq_sum_le_three_normSq`. No division:
 `IsUnit (12 * c)` replaces dividing by the common weight.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight.md
 -/
 
 set_option autoImplicit false

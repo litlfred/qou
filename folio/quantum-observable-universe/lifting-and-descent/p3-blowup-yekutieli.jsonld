@@ -15,6 +15,7 @@
   "title": "Smoothness through the brane tower and obstruction level",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting",
+    "papers/quantum-observable-universe/blocks/prop-tangent-torsor-lifting",
     "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes",
     "papers/quantum-observable-universe/blocks/prop-descent-condition",
     "papers/quantum-observable-universe/blocks/def-local-cohomology-group"

@@ -17,7 +17,7 @@ The owner asked whether the ambient `S³` of the Markov closure "has a natural
 volume form" — whether a restriction of a tetraplectic or contact structure
 supplies the degree-3 form the eightfold way needs.  The corpus does carry such
 a form: `Θ ∧ dΘ` appears by name in four blocks, and
-[`brings-qou-4tuple`](../../../brings-surface/brings-qou-4tuple.md) builds it
+[`brings-qou-4tuple`](../../../q-geometry/brings-qou-4tuple.md) builds it
 from the canonical Liouville form on `T*S`, so it is **natural rather than
 postulated**.  It is nonetheless **prose tier** — zero `definition`, zero Lean,
 and no block connects it to `Λ³`

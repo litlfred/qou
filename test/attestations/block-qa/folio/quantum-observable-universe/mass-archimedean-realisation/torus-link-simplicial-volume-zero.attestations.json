@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/torus-link-simplicial-volume-zero",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/torus-link-simplicial-volume-zero"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "07491da70741",
+          "ts": "1ee970266ab3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba28244cdaf2ad339c89f3d2141f44b7299ed4fe",
+        "severity": "info",
+        "evidence": "Statement compared with lean.ref (volume_torus: closure of delta^k on m + 1 strands, k any integer, delta = the word 0..m-1); the multiple nk z with smul_vol_torus_mem over any commutative ring; proof steps compared with actW_delta, q4_Z_delta, sum_quad, cross_add_mul, cross_closed, first_closed, smul_vol_invWord_mem; signs of the two boundary relations recomputed",
+        "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
+      }
+    ]
+  }
+}

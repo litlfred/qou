@@ -34,12 +34,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "a_operator"))
 
+from _precision import set_compute_dps  # noqa: E402
 from a_operator_gauge_align import gauge_aligned_A_combiner_general, _kron  # noqa: E402
 import a_operator_categorical as aoa  # noqa: E402
 from lr_coefficients import partitions_of  # noqa: E402
 from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 CANONICAL_TRM_3HE = 0.2065408170207396
 DPS = 50
@@ -69,11 +70,11 @@ def word_matrix(mats, factors):
 
 
 def main() -> int:
-    mp.mp.dps = DPS + 10
+    set_compute_dps(DPS + 10)
     q = aoa.q0_mp(DPS)
     q_str = mp.nstr(q, DPS)
     h = q - 1 / q
-    print(f"³He end-to-end combiner wiring — q_0≈{float(Q0):.6f}, dps={DPS}\n")
+    print(f"³He end-to-end combiner wiring — q_0≈{Q_50_DIGIT_STR[:8]}, dps={DPS}\n")
 
     # Real ³He atomic braid, split (6,3) at the single gen-5 interface.
     ops = atom_canonical_crossings(2, 1)
@@ -130,7 +131,7 @@ def main() -> int:
             continue
         t0 = time.time()
         try:
-            with mp.workdps(DPS + 10):
+            with mp.workdps(max(DPS + 10, mp.mp.dps)):
                 Ac = gauge_aligned_A_combiner_general(lam, 6, 3, q_str, DPS)
             wall = time.time() - t0
             if any("error" in v for v in Ac.values()):

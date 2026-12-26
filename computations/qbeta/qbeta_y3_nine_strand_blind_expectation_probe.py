@@ -33,18 +33,18 @@ yD = ((q**4 + 1)/(q**2 + 1)**2, q**2/(q**2 + 1)**2, 0)
 y3eff = sp.simplify(tau(mul(dS, V3), yD)/tau(V3, yD)/(-h*b2/2))
 check("y3_eff = y_D / tau_D(V^3)", sp.simplify(y3eff - yD[0]/tau(V3, yD)) == 0)
 
-mp.mp.dps = 40
-qq = mp.mpf(str(q_at()))
-f = lambda e: sp.lambdify(q, e, "mpmath")(qq)
-import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
-_cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
-from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-me = +_CODATA_M_E; Qc = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
-pref = (qq - 1/qq)*(qq + 1/qq)/2
-E00 = me/(qq*(qq - 1)); E0t = E00/(1 - (1 - 1/qq)**2)
-print("\ntau_D(V^3) =", mp.nstr(f(tau(V3, yD)), 15))
-for name, e in [("y_D (ruled)", yD[0]), ("y3_eff, beta-word coupler at z_D", y3eff), ("y3_eff, augmentation", sp.Integer(1))]:
-    y = f(e) if e.free_symbols else mp.mpf(e)
-    print("%-36s %s   Q_b %s %% / %s %%" % (name, mp.nstr(y, 15), mp.nstr((pref*y*E00/Qc - 1)*100, 6), mp.nstr((pref*y*E0t/Qc - 1)*100, 6)))
-print("\n%d/%d checks" % (sum(checks), len(checks)))
-raise SystemExit(0 if all(checks) else 1)
+with mp.workdps(max(40, mp.mp.dps)):
+    qq = mp.mpf(str(q_at()))
+    f = lambda e: sp.lambdify(q, e, "mpmath")(qq)
+    import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+    _cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = +_CODATA_M_E; Qc = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
+    pref = (qq - 1/qq)*(qq + 1/qq)/2
+    E00 = me/(qq*(qq - 1)); E0t = E00/(1 - (1 - 1/qq)**2)
+    print("\ntau_D(V^3) =", mp.nstr(f(tau(V3, yD)), 15))
+    for name, e in [("y_D (ruled)", yD[0]), ("y3_eff, beta-word coupler at z_D", y3eff), ("y3_eff, augmentation", sp.Integer(1))]:
+        y = f(e) if e.free_symbols else mp.mpf(e)
+        print("%-36s %s   Q_b %s %% / %s %%" % (name, mp.nstr(y, 15), mp.nstr((pref*y*E00/Qc - 1)*100, 6), mp.nstr((pref*y*E0t/Qc - 1)*100, 6)))
+    print("\n%d/%d checks" % (sum(checks), len(checks)))
+    raise SystemExit(0 if all(checks) else 1)

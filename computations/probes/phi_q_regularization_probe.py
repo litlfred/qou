@@ -83,7 +83,7 @@ sys.path.insert(0, str(HERE.parent))
 
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from q_parameter import Q as q0  # noqa: E402
+from q_parameter import Q_MP as q0  # noqa: E402
 from codata_constants import M_E_MEV, M_P_MEV_VALIDATION  # noqa: E402
 from _phi_q_util import phi_q  # noqa: E402
 

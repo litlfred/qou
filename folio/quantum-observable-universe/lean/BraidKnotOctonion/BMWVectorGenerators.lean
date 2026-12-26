@@ -22,7 +22,7 @@ namespace QOU.KohnoBCD.BMWTensor
 open TensorProduct HeckeTemperleyLieb.YangBaxterBraidAction PairExtension RMatrixBraid
 open LinearMap (BilinForm)
 
-universe u
+universe u v
 
 variable {K : Type u} [CommRing K] {N : ℕ}
 
@@ -81,7 +81,7 @@ lemma spWeight_eq (i : Fin N) : ∃ (u : ℤˣ) (k : ℤ), ∀ s : Kˣ,
 
 section Star
 
-variable {L : Type u} [CommRing L] (σ : K →+* L)
+variable {L : Type v} [CommRing L] (σ : K →+* L)
 
 lemma baseMap_powBasis : ∀ n (i : Idx N n),
     baseMap (vecMap σ N) n (powBasis K N n i) = powBasis L N n i

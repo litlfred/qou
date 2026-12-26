@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T20:17:21.083945+00:00",
-  "commitSha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T12:05:17.335048+00:00",
+  "commitSha": "c944d69dc12b2f13d03014bbd31e259a543aabfd",
   "assertions": [
     {
       "name": "magnitude_is_anchor_offset_ratio_not_period",
@@ -30,27 +30,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 17,
   "computation": "qbeta-bring-embedding-magnitude",
   "scriptFile": "qbeta_bring_embedding_magnitude_probe.py",
-  "scriptHash": "34dc842632da",
-  "scriptCommitSha": "cc1e7f5a9ce6a6e095b81e29301a1499d22a51da",
+  "scriptHash": "a7767ecaade7",
+  "scriptCommitSha": "c944d69dc12b2f13d03014bbd31e259a543aabfd",
   "precisionMetadata": {
-    "compute_dps": 60,
+    "compute_dps": 70,
     "output_dps": 60,
-    "guard_digits": 0,
+    "guard_digits": 10,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

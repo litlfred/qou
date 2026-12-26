@@ -107,16 +107,50 @@ def theta_pi_1(t: mp.mpf, M: int = 40) -> mp.mpf:
     return mp.fsum(terms)
 
 
+def _cubic_theta_counts(d: int, k_max: int) -> list[int]:
+    """Exact integer counts r_d(k) = #{m in Z^d : |m|^2 = k} for 0 <= k <= k_max."""
+    base = [0] * (k_max + 1)
+    base[0] = 1
+    n = 1
+    while n * n <= k_max:
+        base[n * n] = 2
+        n += 1
+    acc = [0] * (k_max + 1)
+    acc[0] = 1
+    for _ in range(d):
+        nxt = [0] * (k_max + 1)
+        for i, ci in enumerate(acc):
+            if ci == 0:
+                continue
+            lim = k_max - i
+            for j, cj in enumerate(base):
+                if j > lim:
+                    break
+                if cj:
+                    nxt[i + j] += ci * cj
+        acc = nxt
+    return acc
+
+
 def epstein_zero_cubic(d: int, s: mp.mpf = mp.mpf("1e-8")) -> mp.mpf:
     """E_{ℤ^d}(0) via the completed-zeta heat-kernel split (self-dual ℤ^d).
 
     π^{-s}Γ(s)E(s) = ∫₁^∞ (t^{s-1}+t^{d/2-s-1})(θ_d(t)-1) dt + 1/(s-d/2) - 1/s.
+    Each shell r_d(k) e^{-π k t} integrates analytically to
+      r_d(k) [ (π k)^{-s} Γ(s, π k) + (π k)^{-(d/2-s)} Γ(d/2-s, π k) ].
     The −1/s pole (killed by π^s/Γ(s) ~ s) gives E(0) = −1, covolume-free.
     """
-    def theta_d(t):
-        return theta_pi_1(t) ** d
-    I = mp.quad(lambda t: (t ** (s - 1) + t ** (mp.mpf(d) / 2 - s - 1)) * (theta_d(t) - 1),
-                [1, mp.inf])
+    k_max = int(mp.ceil((mp.mp.dps * mp.log(10) + 40) / mp.pi))
+    counts = _cubic_theta_counts(d, k_max)
+    b = mp.mpf(d) / 2 - s
+    terms = []
+    for k in range(1, k_max + 1):
+        rk = counts[k]
+        if rk == 0:
+            continue
+        a = mp.pi * k
+        terms.append(rk * (a ** (-s) * mp.gammainc(s, a) + a ** (-b) * mp.gammainc(b, a)))
+    I = mp.fsum(terms)
     F = I + 1 / (s - mp.mpf(d) / 2) - 1 / s          # = π^{-s} Γ(s) E(s)
     return mp.pi ** s / mp.gamma(s) * F
 

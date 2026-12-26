@@ -2,10 +2,10 @@
   "schema": "witness/v1",
   "computation": "nuclear-quotient-jones-torus-link",
   "engine": "python",
-  "engineVersion": "3.11.17",
+  "engineVersion": "3.12.16",
   "scriptFile": "nuclear_quotient_jones_torus_link_probe.py",
-  "commitSha": "56109c8579a2cf9ae1b5875e745352030b869267",
-  "scriptHash": "930930d6eb49",
+  "commitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
+  "scriptHash": "1a5712106c3a",
   "description": "(2,k) torus-link Jones values (Markov trace tr_M(sigma_1^k)) for the nuclear quotient braid: unknot/Hopf/trefoil closed forms wired into QOU/BraidKnot/JonesNuclearQuotient.lean; RHS of the OPEN Part-4 conjecture conj:jet-filtered-knot-factor (a(Z,N)=J_beta_bar(q)). Infra provenance only; does NOT prove the conjecture.",
   "generated": "2026-07-11T00:00:00+00:00",
   "assertions": [
@@ -41,9 +41,9 @@
     "trefoil_2_3": "(q**6 + q**2 - 1)/(q**3 + q)",
     "hopf_matches_existing_lean_jonesHopf": true,
     "numeric_q4": {
-      "tr_sigma1_pow_1_at_q4": 3.764705882352941,
-      "tr_sigma1_pow_2_at_q4": 15.117647058823529,
-      "tr_sigma1_pow_3_at_q4": 60.455882352941174
+      "tr_sigma1_pow_1_at_q4": "3.76470588235294117647058823529411764705882352941176470588235",
+      "tr_sigma1_pow_2_at_q4": "15.1176470588235294117647058823529411764705882352941176470588",
+      "tr_sigma1_pow_3_at_q4": "60.4558823529411764705882352941176470588235294117647058823529"
     }
   },
   "context": {
@@ -53,8 +53,8 @@
     "markov_parameter": "z = q**3 / (q**2 + 1)",
     "scope": "infra RHS construction; NOT a closure of the conjecture"
   },
-  "scriptCommitSha": "6ff3254a0f7d56d7961ba93607680644b8d7b07b",
-  "computedAt": "2026-10-10T08:14:10.257862+00:00",
+  "scriptCommitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
+  "computedAt": "2026-12-23T03:02:22.088644+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

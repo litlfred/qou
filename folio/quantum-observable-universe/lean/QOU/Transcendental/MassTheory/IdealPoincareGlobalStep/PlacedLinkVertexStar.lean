@@ -38,7 +38,7 @@ open QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincare.PlacedIdealGlui
 
 /-- **Every vertex of the developed cusp link of a placed ideal gluing is a star.** -/
 theorem placed_link_vertex_star {n : ℕ} [NeZero n] (D : PlacedIdealGluing n)
-    (hC : D.Conditions) {c₀ : Fin n × Fin 4} (g₀ : SL2C) {μ₀ : ℂ} (hμ₀ : μ₀ ≠ 0)
+    (hC : D.EdgeConditions) {c₀ : Fin n × Fin 4} (g₀ : SL2C) {μ₀ : ℂ} (hμ₀ : μ₀ ≠ 0)
     (hg₀ : linSL g₀ (D.vtx c₀) = (μ₀, 0)) (j : LinkIdx D.toGluing D.pair c₀) (x : Fin 4)
     (hx : x ≠ j.1.1.2) :
     ∃ St : Finset (LinkIdx D.toGluing D.pair c₀), ∃ r > 0,
@@ -50,15 +50,11 @@ theorem placed_link_vertex_star {n : ℕ} [NeZero n] (D : PlacedIdealGluing n)
         ∀ k', linkRel D.vtx g₀ y k k' → k' ∈ St) ∧
       (∀ k ∈ St, linkRel D.vtx g₀ (linkVertex D.vtx g₀ j x) j k) := by
   have hwf := hC.wellFormed
-  obtain ⟨⟨ψ, hψ0, hpvψ⟩, hform, hdet⟩ := D.placed_link_data hC
+  obtain ⟨hpv0, hform, hdet⟩ := D.placed_vertex_data hC
   set W := D.vtx with hWdef
   have hpv : ∀ i k y, y ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (D.pair i k) (W (i, y)) =
       d • W ((D.partner i k).1, D.perm i k y) := fun i k y hy => by
-    obtain ⟨d, hd, h1, -⟩ := hpvψ i k y hy; exact ⟨d, hd, h1⟩
-  have hpv' : ∀ i k y, y ≠ k → ∃ d : ℂ, linSL (D.pair i k) (W (i, y)) =
-      d • W ((D.partner i k).1, D.perm i k y) ∧
-        d ^ 2 * ψ ((D.partner i k).1, D.perm i k y) = ψ (i, y) := fun i k y hy => by
-    obtain ⟨d, -, h1, h2⟩ := hpvψ i k y hy; exact ⟨d, h1, h2⟩
+    obtain ⟨d, hd, h1, -⟩ := hpv0 i k y hy; exact ⟨d, hd, h1⟩
   have hnd : ∀ i a b (κ : ℂ), W (i, a) = κ • W (i, b) → a = b := by
     intro i a b κ h
     by_contra hab
@@ -70,11 +66,7 @@ theorem placed_link_vertex_star {n : ℕ} [NeZero n] (D : PlacedIdealGluing n)
   have hinf : ∀ k : LinkIdx D.toGluing D.pair c₀, ∃ μ : ℂ, μ ≠ 0 ∧
       linSL (g₀ * k.1.2) (W k.1.1) = (μ, 0) := by
     intro k
-    obtain ⟨κ, hκ, hψκ⟩ := cuspReach_vertex W ψ hψ0 hpv' k.2
-    have hκ0 : κ ≠ 0 := by
-      rintro rfl
-      rw [zero_pow two_ne_zero, zero_mul] at hψκ
-      exact hψ0 _ hψκ
+    obtain ⟨κ, hκ0, hκ⟩ := cuspReach_vertex_ne W hpv k.2
     refine ⟨κ * μ₀, mul_ne_zero hκ0 hμ₀, ?_⟩
     rw [linSL_mul, hκ, linSL_smul, hg₀]
     simp
@@ -89,7 +81,7 @@ theorem placed_link_vertex_star {n : ℕ} [NeZero n] (D : PlacedIdealGluing n)
   have hx' : linkEdge m φ.2.2 = (x, φ.2.1) := hE
   have hr : CuspReach D.toGluing D.pair c₀ (φ.1, m) j.1.2 := j.2
   obtain ⟨N, hN0, hNφ, -, hsum, hhol⟩ := hC.edge φ hyz
-  have hc := edgeCorner_closed hwf W ψ hψ0 hpv' hnd φ m hk hl hr hNφ hhol
+  have hc := edgeCorner_closed hwf W hpv hnd φ m hk hl hr hNφ hhol
   set R := ringIdx hwf φ m hk hl hr with hR
   have hjN : R N = R 0 := ring_closed hwf φ m hk hl hr hc hhol
   have hR0 : R 0 = j := ringIdx_zero hwf φ m hk hl hr

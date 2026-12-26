@@ -56,7 +56,6 @@ import sys
 import mpmath as mp
 from _m1_io_constants import RHO_INF  # merged #5901 IO leading constants -- single source, see that module
 
-mp.mp.dps = 40
 
 
 def bessel_table(theta, M):
@@ -230,63 +229,64 @@ def dpp_poiss(theta, M):
 
 
 def main():
-    thetas = [int(t) for t in (sys.argv[1:] or
-              ["20", "40", "80", "160", "320", "640"])]
-    print(f"# descent-DPP exact covariances (BOO discrete Bessel kernel); dps={mp.mp.dps}; NO float64")
+    with mp.workdps(max(40, mp.mp.dps)):
+        thetas = [int(t) for t in (sys.argv[1:] or
+                  ["20", "40", "80", "160", "320", "640"])]
+        print(f"# descent-DPP exact covariances (BOO discrete Bessel kernel); dps={mp.mp.dps}; NO float64")
 
-    # ---- EXACT poissonized cross-check (validates kernel+weights, NO depoiss approx) ----
-    print("# EXACT poissonized cross-check (DPP vs Poisson-summed combinatorial, theta=8, nmax=26):")
-    th0 = mp.mpf(8); M0 = 24; nmax = 26
-    dVA, dVS, dCAS = dpp_poiss(th0, M0)
-    cVA, cVS, cCAS = comb_cov_poissonized(th0, nmax)
-    for nm, dv, cv in (("Var(Sum|c|)", dVA, cVA), ("Var(Sum c^2)", dVS, cVS),
-                       ("Cov(|c|,c^2)", dCAS, cCAS)):
-        rel = abs(dv - cv) / abs(cv)
-        print(f"#   {nm:>14}: DPP={mp.nstr(dv,10):>14}  comb={mp.nstr(cv,10):>14}  rel={mp.nstr(rel,3)}")
-    print("#   (agreement to ~poisson-tail; confirms content-stats = descent-DPP linear stats)")
-    print()
+        # ---- EXACT poissonized cross-check (validates kernel+weights, NO depoiss approx) ----
+        print("# EXACT poissonized cross-check (DPP vs Poisson-summed combinatorial, theta=8, nmax=26):")
+        th0 = mp.mpf(8); M0 = 24; nmax = 26
+        dVA, dVS, dCAS = dpp_poiss(th0, M0)
+        cVA, cVS, cCAS = comb_cov_poissonized(th0, nmax)
+        for nm, dv, cv in (("Var(Sum|c|)", dVA, cVA), ("Var(Sum c^2)", dVS, cVS),
+                           ("Cov(|c|,c^2)", dCAS, cCAS)):
+            rel = abs(dv - cv) / abs(cv)
+            print(f"#   {nm:>14}: DPP={mp.nstr(dv,10):>14}  comb={mp.nstr(cv,10):>14}  rel={mp.nstr(rel,3)}")
+        print("#   (agreement to ~poisson-tail; confirms content-stats = descent-DPP linear stats)")
+        print()
 
-    # ---- gold-standard cross-check: DPP-depoiss vs EXACT combinatorial, small n ----
-    print("# CROSS-CHECK  DPP-depoissonized(theta=n) vs EXACT combinatorial Plancherel(n):")
-    print(f"#   {'n':>3} {'rho_dpp':>12} {'rho_comb':>12} {'|diff|':>10} "
-          f"{'sigA/sigW_dpp':>14} {'from combin.':>14}")
-    for n in (16, 22, 30):
-        M = int(mp.floor(2 * mp.sqrt(n) + 6 * mp.power(mp.mpf(n), mp.mpf(1) / 6) + 8))
-        _, _, _, rho_d, sr_d = dpp_depoiss(mp.mpf(n), M)
-        VAc, VSc, CASc, rho_c = comb_cov(n)
-        sr_c = mp.sqrt(VAc / VSc)
-        print(f"    {n:>3} {mp.nstr(rho_d,9):>12} {mp.nstr(rho_c,9):>12} "
-              f"{mp.nstr(abs(rho_d-rho_c),3):>10} {mp.nstr(sr_d,8):>14} "
-              f"{mp.nstr(sr_c,8):>14}")
-    print("#   (DPP-depoiss uses Gaussian conditioning -> leading order; residual shrinks with n)")
-    print()
+        # ---- gold-standard cross-check: DPP-depoiss vs EXACT combinatorial, small n ----
+        print("# CROSS-CHECK  DPP-depoissonized(theta=n) vs EXACT combinatorial Plancherel(n):")
+        print(f"#   {'n':>3} {'rho_dpp':>12} {'rho_comb':>12} {'|diff|':>10} "
+              f"{'sigA/sigW_dpp':>14} {'from combin.':>14}")
+        for n in (16, 22, 30):
+            M = int(mp.floor(2 * mp.sqrt(n) + 6 * mp.power(mp.mpf(n), mp.mpf(1) / 6) + 8))
+            _, _, _, rho_d, sr_d = dpp_depoiss(mp.mpf(n), M)
+            VAc, VSc, CASc, rho_c = comb_cov(n)
+            sr_c = mp.sqrt(VAc / VSc)
+            print(f"    {n:>3} {mp.nstr(rho_d,9):>12} {mp.nstr(rho_c,9):>12} "
+                  f"{mp.nstr(abs(rho_d-rho_c),3):>10} {mp.nstr(sr_d,8):>14} "
+                  f"{mp.nstr(sr_c,8):>14}")
+        print("#   (DPP-depoiss uses Gaussian conditioning -> leading order; residual shrinks with n)")
+        print()
 
-    # ---- the deliverable: rate of rho_P(n) -> RHO_inf, DPP reaches large n cheaply ----
-    print(f"# {'theta=n':>8} {'M':>4} {'rho_P(n)':>13} {'rho-RHOinf':>13}")
-    rows = []
-    for th in thetas:
-        M = int(mp.floor(2 * mp.sqrt(th) + 6 * mp.power(mp.mpf(th), mp.mpf(1) / 6) + 8))
-        _, _, _, rho, _ = dpp_depoiss(mp.mpf(th), M)
-        drho = rho - RHO_INF
-        print(f"  {th:>8} {M:>4} {mp.nstr(rho,11):>13} {mp.nstr(drho,4):>13}")
-        rows.append((th, drho))
-    print()
-    print("# rate of rho_P(n) -> RHO_inf (successive log-log slope a in |drho| ~ C n^-a):")
-    for i in range(1, len(rows)):
-        th0, d0 = rows[i - 1]; th1, d1 = rows[i]
-        if d0 != 0 and d1 != 0:
-            a = -(mp.log(abs(d1)) - mp.log(abs(d0))) / (mp.log(th1) - mp.log(th0))
-            print(f"#   theta {th0:>5} -> {th1:<5}  a = {mp.nstr(a,4)}")
-    print()
-    print("# INTERPRETATION: rho_P(n) -> RHO_INF = 2*sqrt(6)/5 = 0.9797958971 (DERIVED from")
-    print("#   Kerov's CLT, not extrapolated; see _m1_io_constants) at a MEASURED algebraic")
-    print("#   rate a~1 (no fit). Content statistics ARE descent-DPP linear statistics, so this")
-    print("#   is the standard DPP kernel asymptotic BOO deliver rigorously (Airy edge/sine bulk).")
-    print("#   The (CS) closure needs only a crude a>0 (leading margin 0.30) -- amply satisfied.")
-    print("RESULT: content-stats = descent-DPP linear statistics; DPP covariances match EXACT")
-    print("        combinatorial; rho_P(n) -> 2*sqrt(6)/5 at measured algebraic rate. qou-k5r5 OPEN, reduced.")
-    print("EXIT: 0")
-    return 0
+        # ---- the deliverable: rate of rho_P(n) -> RHO_inf, DPP reaches large n cheaply ----
+        print(f"# {'theta=n':>8} {'M':>4} {'rho_P(n)':>13} {'rho-RHOinf':>13}")
+        rows = []
+        for th in thetas:
+            M = int(mp.floor(2 * mp.sqrt(th) + 6 * mp.power(mp.mpf(th), mp.mpf(1) / 6) + 8))
+            _, _, _, rho, _ = dpp_depoiss(mp.mpf(th), M)
+            drho = rho - RHO_INF
+            print(f"  {th:>8} {M:>4} {mp.nstr(rho,11):>13} {mp.nstr(drho,4):>13}")
+            rows.append((th, drho))
+        print()
+        print("# rate of rho_P(n) -> RHO_inf (successive log-log slope a in |drho| ~ C n^-a):")
+        for i in range(1, len(rows)):
+            th0, d0 = rows[i - 1]; th1, d1 = rows[i]
+            if d0 != 0 and d1 != 0:
+                a = -(mp.log(abs(d1)) - mp.log(abs(d0))) / (mp.log(th1) - mp.log(th0))
+                print(f"#   theta {th0:>5} -> {th1:<5}  a = {mp.nstr(a,4)}")
+        print()
+        print("# INTERPRETATION: rho_P(n) -> RHO_INF = 2*sqrt(6)/5 = 0.9797958971 (DERIVED from")
+        print("#   Kerov's CLT, not extrapolated; see _m1_io_constants) at a MEASURED algebraic")
+        print("#   rate a~1 (no fit). Content statistics ARE descent-DPP linear statistics, so this")
+        print("#   is the standard DPP kernel asymptotic BOO deliver rigorously (Airy edge/sine bulk).")
+        print("#   The (CS) closure needs only a crude a>0 (leading margin 0.30) -- amply satisfied.")
+        print("RESULT: content-stats = descent-DPP linear statistics; DPP covariances match EXACT")
+        print("        combinatorial; rho_P(n) -> 2*sqrt(6)/5 at measured algebraic rate. qou-k5r5 OPEN, reduced.")
+        print("EXIT: 0")
+        return 0
 
 
 if __name__ == "__main__":

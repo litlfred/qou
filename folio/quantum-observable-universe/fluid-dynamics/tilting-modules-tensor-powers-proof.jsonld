@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tilting-modules-tensor-powers",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tilting-modules-tensor-powers",
+  "kind": "proof",
+  "title": "Proof that tilting modules are direct summands of tensor powers",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tilting-modules-tensor-powers"
+  ],
+  "leanRef": "qou:MathlibExt.TiltingSl2.isTilting_iff",
+  "leanVerified": true,
+  "text": "tilting-modules-tensor-powers-proof.md",
+  "provenance": "authored"
+}

@@ -4,7 +4,7 @@ From the enstrophy evolution, $\frac{d\Omega}{dt} \leq \Lambda_q\Omega$, where $
 
 **Computation of $\Lambda_q$ asymptotics.**
 Set $\varepsilon = q - 1 \to 0^+$.
-- Viscosity: $\nu_q = \varepsilon/(2(1+\varepsilon)) = \varepsilon/2 + O(\varepsilon^2)$.
+- Viscosity: $\nu_q = \varepsilon/(2(1+\varepsilon)) = \varepsilon/2 - \varepsilon^2/(2(1+\varepsilon))$.
 - Sobolev constant: $C_q'^2 \approx \pi^2/6 + O(\varepsilon^2)$.
 - Growth rate: $\Lambda_q \approx \pi^2 E_0/(3\varepsilon) + O(1)$.
 So $\Lambda_q \sim (q-1)^{-1}$ as $q \to 1^+$. The Gronwall bound gives exponential growth, which is too crude.

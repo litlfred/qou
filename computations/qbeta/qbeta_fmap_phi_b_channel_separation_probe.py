@@ -95,10 +95,10 @@ def main() -> int:
     wb.set_content_block("prop:phi-b-unitary-bar-odd")
 
     rows = []
-    max_mag_deriv = 0.0            # G1: want ~ 0
-    max_unimod_err = 0.0          # G1: |Φ_b| = 1
-    min_phase_deriv = mp.inf      # G2: want nonzero (report the min over the grid)
-    max_crossfactor_err = 0.0     # G3: connecting-factor unimodularity
+    max_mag_deriv = mp.mpf(0)            # G1: want ~ 0
+    max_unimod_err = mp.mpf(0)           # G1: |Φ_b| = 1
+    min_phase_deriv = mp.inf             # G2: want nonzero (report the min over the grid)
+    max_crossfactor_err = mp.mpf(0)      # G3: connecting-factor unimodularity
 
     for label, b2 in POINTS:
         b = mp.sqrt(b2)
@@ -111,41 +111,41 @@ def main() -> int:
             # magnitude channel
             mag = mp.fabs(v)
             magp = mp.fabs(vp)
-            unimod = float(mp.fabs(mag - 1))
-            dmag = float(mp.fabs((magp - mag) / DZ))
+            unimod = mp.fabs(mag - 1)
+            dmag = mp.fabs((magp - mag) / DZ)
             # phase channel — local phase increment arg(vp/v) is branch-cut
             # robust (the ratio's argument is the principal-branch increment).
-            dphase = float(mp.fabs(mp.arg(vp / v)) / DZ)
+            dphase = mp.fabs(mp.arg(vp / v)) / DZ
             # G3: cross-point connecting factor w = Φ_b(z+DZ)·conj Φ_b(z) — σ-unitary?
             w = vp * mp.conj(v)
-            crossfac = float(mp.fabs(mp.fabs(w) - 1))
+            crossfac = mp.fabs(mp.fabs(w) - 1)
 
             max_unimod_err = max(max_unimod_err, unimod)
             max_mag_deriv = max(max_mag_deriv, dmag)
-            min_phase_deriv = min(min_phase_deriv, mp.mpf(dphase))
+            min_phase_deriv = min(min_phase_deriv, dphase)
             max_crossfactor_err = max(max_crossfactor_err, crossfac)
 
             print(f"     z = {mp.nstr(z, 4)}:  |Φ_b| = {mp.nstr(mag, 14)}  "
-                  f"d|Φ|/dz = {dmag:.2e}   d(arg)/dz = {dphase:.4f}   "
-                  f"|cross| − 1 = {crossfac:.2e}")
+                  f"d|Φ|/dz = {float(dmag):.2e}   d(arg)/dz = {float(dphase):.4f}   "
+                  f"|cross| − 1 = {float(crossfac):.2e}")
             pts.append({
                 "z": mp.nstr(mp.mpf(z), 6),
-                "abs_Phi_b_minus_1": f"{unimod:.3e}",
-                "d_abs_dz": f"{dmag:.3e}",
-                "d_arg_dz": f"{dphase:.6f}",
-                "crossfactor_abs_minus_1": f"{crossfac:.3e}",
+                "abs_Phi_b_minus_1": mp.nstr(unimod, 4),
+                "d_abs_dz": mp.nstr(dmag, 4),
+                "d_arg_dz": mp.nstr(dphase, 7),
+                "crossfactor_abs_minus_1": mp.nstr(crossfac, 4),
             })
         rows.append({"point": label, "b_sq": mp.nstr(mp.mpf(b2), 12),
                      "q": mp.nstr(q, 20), "points": pts})
 
-    min_phase = float(min_phase_deriv)
+    min_phase = min_phase_deriv
     print()
     print("  READING:")
-    print(f"    magnitude channel FLAT :  max d|Φ_b|/dz = {max_mag_deriv:.2e}  "
+    print(f"    magnitude channel FLAT :  max d|Φ_b|/dz = {float(max_mag_deriv):.2e}  "
           f"(want ≈ 0)")
-    print(f"    phase channel VARIES   :  min |d arg Φ_b/dz| = {min_phase:.4f}  "
+    print(f"    phase channel VARIES   :  min |d arg Φ_b/dz| = {float(min_phase):.4f}  "
           f"(want ≠ 0)")
-    print(f"    cross-factor σ-unitary :  max ||w| − 1| = {max_crossfactor_err:.2e}")
+    print(f"    cross-factor σ-unitary :  max ||w| − 1| = {float(max_crossfactor_err):.2e}")
     print()
     print("  SCOPE (a): fibre-side structural confirmation only. The c_3 swing")
     print("  is thereby classified as a PHASE-channel (bar-odd) quantity; the")
@@ -163,31 +163,31 @@ def main() -> int:
     # G1 — magnitude channel flat (two facets)
     wb.add_assertion(
         "G1a_unimodular_magnitude",
-        computed=max_unimod_err, expected=0.0, tolerance=1e-25,
+        computed=mp.nstr(max_unimod_err, 50), expected="0", tolerance="1e-25",
         source="|Φ_b(z)| = 1 at real b, real z (pure phase; prop:phi-b-unitary-bar-odd)",
     )
     wb.add_assertion(
         "G1b_magnitude_derivative_flat",
-        computed=max_mag_deriv, expected=0.0, tolerance=1e-20,
+        computed=mp.nstr(max_mag_deriv, 50), expected="0", tolerance="1e-20",
         source="d|Φ_b|/dz ≈ 0 — magnitude channel carries no variation",
     )
     # G2 — phase channel varies (nonzero lower bound), boolean-as-float gate.
-    wb.add_data("min_phase_derivative", f"{min_phase:.6f}")
+    wb.add_data("min_phase_derivative", mp.nstr(min_phase, 50))
     wb.add_assertion(
         "G2_phase_derivative_nonzero",
-        computed=1.0 if min_phase > 1e-3 else 0.0, expected=1.0, tolerance=0.5,
-        source=f"|d arg Φ_b/dz| ≥ 1e-3 (min observed {min_phase:.4f}) — "
+        computed="1" if min_phase > mp.mpf("1e-3") else "0", expected="1", tolerance="0.5",
+        source=f"|d arg Φ_b/dz| ≥ 1e-3 (min observed {float(min_phase):.4f}) — "
                "phase channel carries the variation",
     )
     # G3 — cross-anchor connecting factor is σ-unitary (Lean crossFactor)
     wb.add_assertion(
         "G3_crossfactor_sigma_unitary",
-        computed=max_crossfactor_err, expected=0.0, tolerance=1e-20,
+        computed=mp.nstr(max_crossfactor_err, 50), expected="0", tolerance="1e-20",
         source="|Φ_b(z₂)·conj Φ_b(z₁)| = 1 — witnesses QOU.QBeta.crossFactor",
     )
 
-    ok = (max_unimod_err < 1e-25 and max_mag_deriv < 1e-20
-          and min_phase > 1e-3 and max_crossfactor_err < 1e-20)
+    ok = (max_unimod_err < mp.mpf("1e-25") and max_mag_deriv < mp.mpf("1e-20")
+          and min_phase > mp.mpf("1e-3") and max_crossfactor_err < mp.mpf("1e-20"))
     print(f"\n  ALL GATES: {'OK' if ok else 'FAILURES'}")
     wb.save()
     return 0 if ok else 1

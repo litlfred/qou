@@ -88,6 +88,40 @@ namespace QOU.MassTheory.TwoRowCap
 
 open Finset QOU.QBeta.WenzlWeight
 
+/-! ## The cap over a commutative ring
+
+The weight of a diagram with more than `r` rows has the factor `1 - Q^0`, from the cell in row `r` of the
+first column. So it vanishes over every commutative ring, for every `Q`. -/
+
+section CommRing
+
+variable {R : Type*} [CommRing R]
+
+/-- **The level-`r` weight of a diagram with more than `r` rows is zero.** -/
+theorem schurPrincipal_eq_zero_of_lt (r : ℕ) (Q : R) {μ : YoungDiagram} (h : r < μ.colLen 0) :
+    schurPrincipal r Q μ = 0 := by
+  have hx : (r, 0) ∈ μ.cells := (YoungDiagram.mem_cells _).2 (YoungDiagram.mem_iff_lt_colLen.2 h)
+  unfold schurPrincipal
+  rw [Finset.prod_eq_zero hx, mul_zero]
+  have : (r : ℤ) + content (r, 0) = 0 := by simp [content]
+  rw [this, QOU.QInteger.ringZpow_zero, sub_self, zero_mul]
+
+/-- **Sums with the level-`r` weights restrict to the diagrams with at most `r` rows.** -/
+theorem sum_eq_sum_rows_le (r : ℕ) (Q : R) (s : Finset YoungDiagram) (f : YoungDiagram → R) :
+    ∑ μ ∈ s, schurPrincipal r Q μ * f μ =
+      ∑ μ ∈ s.filter (fun μ => μ.colLen 0 ≤ r), schurPrincipal r Q μ * f μ := by
+  refine (Finset.sum_filter_of_ne fun μ _ hne => ?_).symm
+  by_contra h
+  exact hne (by rw [schurPrincipal_eq_zero_of_lt r Q (not_le.1 h), zero_mul])
+
+/-- The part of the sum over the diagrams with more than `r` rows is zero. -/
+theorem sum_rows_gt_eq_zero (r : ℕ) (Q : R) (s : Finset YoungDiagram) (f : YoungDiagram → R) :
+    ∑ μ ∈ s.filter (fun μ => ¬ μ.colLen 0 ≤ r), schurPrincipal r Q μ * f μ = 0 :=
+  Finset.sum_eq_zero fun μ hμ => by
+    rw [schurPrincipal_eq_zero_of_lt r Q (not_le.1 (Finset.mem_filter.1 hμ).2), zero_mul]
+
+end CommRing
+
 variable {R : Type*} [Field R]
 
 /-! ## The cap -/

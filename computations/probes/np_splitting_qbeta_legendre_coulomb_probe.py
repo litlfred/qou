@@ -16,7 +16,7 @@ endpoint Q_beta(n) and nucleon mass splitting Delta m_np = m_n - m_p across:
     CODATA entropy accounting.
 
 STRICT ANTI-FIT & PRECISION DISCIPLINE:
-  - mp.dps = 80 set before all module-level mpf evaluations; zero float64, zero math.
+  - 80-dps working precision set via set_compute_dps(80) before all module-level mpf evaluations; zero float64, zero math.
   - Zero fitted parameters: only (m_e, q_0) enter; m_pi enters nowhere (Route-1 pure).
   - All 3 quark pairs (12, 23, 13) are included symmetrically; historical adjacent
     (12, 23) pair-13 omission is recorded solely as a labelled diagnostic contrast.
@@ -40,7 +40,6 @@ import _path_bridge  # noqa: F401, E402
 from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps(80)
-mp.mp.dps = max(mp.mp.dps, 80)
 
 import sympy as sp  # noqa: E402
 from qou_substrate import codata as _codata  # noqa: E402
@@ -523,7 +522,6 @@ def _serialize_row(r: dict) -> dict:
 
 def main() -> int:
     set_compute_dps(DPS)
-    mp.mp.dps = max(mp.mp.dps, DPS)
 
     wb = WitnessBuilder("np-splitting-qbeta-legendre-coulomb", engine="sympy+mpmath")
     wb.set_description(

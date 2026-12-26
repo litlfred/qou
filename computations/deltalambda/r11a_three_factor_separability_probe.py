@@ -57,6 +57,15 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+for _d in (HERE.parent, HERE.parent / "substrate"):
+    _p = str(_d)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+
+set_compute_dps()
 WITNESS = HERE / "deuteron-ladder-falsification.witness.json"
 
 
@@ -66,7 +75,7 @@ def load_ladders():
     for key, Al in [("neutron_ladder_A_light_1", 1),
                     ("deuteron_ladder_A_light_2", 2),
                     ("triton_ladder_A_light_3", 3)]:
-        ladders[Al] = {rec["k"]: (iso, rec["miss_MeV"]) for iso, rec in w[key].items()}
+        ladders[Al] = {rec["k"]: (iso, mp.mpf(str(rec["miss_MeV"]))) for iso, rec in w[key].items()}
     return ladders
 
 
@@ -80,7 +89,7 @@ def main() -> int:
         row = []
         for Al in (1, 2, 3):
             v = ladders[Al].get(k)
-            row.append(f"{v[1]:8.3f}" if v else f"{'—':>8}")
+            row.append(f"{float(v[1]):8.3f}" if v else f"{'—':>8}")
         star = "  ★ peak" if k == 3 else ""
         print(f"  {k:>2} | {' '.join(row)}{star}")
 
@@ -97,19 +106,19 @@ def main() -> int:
             peak = ladders[Al][3][1]
             norms.append(v[1] / peak if v else None)
         present = [x for x in norms if x is not None]
-        cells = " ".join(f"{x:8.3f}" if x is not None else f"{'—':>8}" for x in norms)
+        cells = " ".join(f"{float(x):8.3f}" if x is not None else f"{'—':>8}" for x in norms)
         # spread among positive entries (k=1 has sign noise near zero → skip)
-        pos = [x for x in present if x > 0.02]
-        spread = (max(pos) / min(pos)) if len(pos) >= 2 else float("nan")
+        pos = [x for x in present if x > mp.mpf("0.02")]
+        spread = (max(pos) / min(pos)) if len(pos) >= 2 else mp.nan
         flag = ""
-        if k in (2, 4) and len(pos) >= 2 and spread > 1.5:
+        if k in (2, 4) and len(pos) >= 2 and spread > mp.mpf("1.5"):
             separable = False
             flag = "  ← envelope varies with A_light ⇒ NOT separable"
-        print(f"  {k:>2} | {cells}   {spread:6.2f}x{flag}")
+        print(f"  {k:>2} | {cells}   {float(spread):6.2f}x{flag}")
     print(f"\n  (T1) multiplicative separability: {'HOLDS' if separable else 'REFUTED'}"
           f" — the k=2 normalized envelope varies "
-          f"{ladders[1][2][1]/ladders[1][3][1]:.3f}/{ladders[2][2][1]/ladders[2][3][1]:.3f}"
-          f"/{ladders[3][2][1]/ladders[3][3][1]:.3f} across A_light=1/2/3.")
+          f"{float(ladders[1][2][1]/ladders[1][3][1]):.3f}/{float(ladders[2][2][1]/ladders[2][3][1]):.3f}"
+          f"/{float(ladders[3][2][1]/ladders[3][3][1]):.3f} across A_light=1/2/3.")
 
     # ---- (T2) Brunnian hard-gate: does the miss vanish below k=3? ----
     print("\n--- (T2) Brunnian triple hard-gate  miss(k<3) ?= 0 ---")
@@ -121,14 +130,14 @@ def main() -> int:
             v = ladders[Al].get(k)
             if v:
                 below.append((k, Al, v[0], v[1]))
-    nonzero_below = [(k, Al, iso, m) for (k, Al, iso, m) in below if abs(m) > 0.2]
+    nonzero_below = [(k, Al, iso, m) for (k, Al, iso, m) in below if abs(m) > mp.mpf("0.2")]
     for k, Al, iso, m in below:
-        tag = "  ← NONZERO below k=3" if abs(m) > 0.2 else "  (≈0, closed)"
-        print(f"   k={k} A_light={Al} {iso:>4}: miss={m:7.3f}{tag}")
+        tag = "  ← NONZERO below k=3" if abs(m) > mp.mpf("0.2") else "  (≈0, closed)"
+        print(f"   k={k} A_light={Al} {iso:>4}: miss={float(m):7.3f}{tag}")
     hardgate = len(nonzero_below) == 0
     print(f"\n  (T2) pure Brunnian hard-gate: {'HOLDS' if hardgate else 'REFUTED'} — "
           f"{len(nonzero_below)} isotope(s) carry nonzero miss at k<3 "
-          f"(e.g. ¹⁰B {ladders[2][2][1]:.2f}, ¹¹B {ladders[3][2][1]:.2f} MeV). The μ̄₁₂₃ triple")
+          f"(e.g. ¹⁰B {float(ladders[2][2][1]):.2f}, ¹¹B {float(ladders[3][2][1]):.2f} MeV). The μ̄₁₂₃ triple")
     print("  structure grounds the k=3 PEAK (first irreducible 3-cluster term), not a hard gate.")
 
     # ---- Net structural conclusion ----
@@ -141,40 +150,36 @@ def main() -> int:
     print("  • No fitted constant wired; magnitudes not interpreted (numerology guard).")
 
     ok = (not separable) and (not hardgate)
-    try:
-        sys.path.insert(0, str(HERE.parent / "substrate"))
-        from witness_base import WitnessBuilder
-        wb = WitnessBuilder("r11a-three-factor-separability", engine="python (witness-fed R10)")
-        wb.set_description(
-            "R11-a (z2bn/#3808): derive-or-refute the proposed 3-FACTOR multiplicative closure "
-            "miss(k,A_light)=E(k)·amp(A_light)·parity(k) of the deuteron/triton/neutron-ladder miss "
-            "(consumes the committed R10 deuteron-ladder-falsification witness; no recompute). "
-            "(T1) Multiplicative separability REFUTED: normalizing each ladder by its k=3 peak gives "
-            "a k=2 envelope 0.003/0.483/0.800 across A_light=1/2/3 (>250× spread) — the miss is not "
-            "E(k)·amp(A). (T2) Pure Brunnian μ̄₁₂₃ triple hard-gate REFUTED: miss is nonzero at k=2 "
-            "(¹⁰B 2.81, ¹¹B 6.44 MeV), so a triple-linking-only envelope is excluded; μ̄₁₂₃ grounds "
-            "the k=3 PEAK (first irreducible 3-cluster term) not a hard gate. NET: the multiplicative "
-            "closure is refuted; honest structure is ADDITIVE 2-channel (k=3-peaked 3-cluster ⊕ "
-            "A_light-graded pairwise), consistent with R9 P1/P2 interior-max prunes; R11-a target = "
-            "the additive split. Scope-(a), no fit, no wiring, magnitudes not interpreted.")
-        wb.add_data("miss_table", {f"k{k}_A{Al}": ladders[Al][k][1]
-                                   for Al in (1, 2, 3) for k in (1, 2, 3, 4) if k in ladders[Al]})
-        wb.add_data("normalized_k2_envelope",
-                    {f"A{Al}": ladders[Al][2][1] / ladders[Al][3][1] for Al in (1, 2, 3)})
-        wb.add_data("multiplicative_separable", bool(separable))
-        wb.add_data("brunnian_hard_gate", bool(hardgate))
-        wb.add_assertion(
-            name="three_factor_multiplicative_closure_refuted",
-            computed=str(int(bool(ok))), expected="1", tolerance=0,
-            source=("The proposed miss=E(k)·amp(A_light)·parity(k) product is refuted: the "
-                    "k=3-normalized k=2 envelope varies 0.003/0.483/0.800 across A_light=1/2/3 "
-                    "(T1), and the miss is nonzero at k=2 so a pure Brunnian triple hard-gate is "
-                    "also refuted (T2). Honest structure = additive 2-channel (k=3-peaked 3-cluster "
-                    "⊕ A_light-graded pairwise). Scope-(a); no fit."))
-        out = wb.save()
-        print(f"\nWitness: {out}")
-    except Exception as e:
-        print(f"\n(witness skipped: {e})")
+    from witness_base import WitnessBuilder
+    wb = WitnessBuilder("r11a-three-factor-separability", engine="mpmath (witness-fed R10)")
+    wb.set_description(
+        "R11-a (z2bn/#3808): derive-or-refute the proposed 3-FACTOR multiplicative closure "
+        "miss(k,A_light)=E(k)·amp(A_light)·parity(k) of the deuteron/triton/neutron-ladder miss "
+        "(consumes the committed R10 deuteron-ladder-falsification witness; no recompute). "
+        "(T1) Multiplicative separability REFUTED: normalizing each ladder by its k=3 peak gives "
+        "a k=2 envelope 0.003/0.483/0.800 across A_light=1/2/3 (>250× spread) — the miss is not "
+        "E(k)·amp(A). (T2) Pure Brunnian μ̄₁₂₃ triple hard-gate REFUTED: miss is nonzero at k=2 "
+        "(¹⁰B 2.81, ¹¹B 6.44 MeV), so a triple-linking-only envelope is excluded; μ̄₁₂₃ grounds "
+        "the k=3 PEAK (first irreducible 3-cluster term) not a hard gate. NET: the multiplicative "
+        "closure is refuted; honest structure is ADDITIVE 2-channel (k=3-peaked 3-cluster ⊕ "
+        "A_light-graded pairwise), consistent with R9 P1/P2 interior-max prunes; R11-a target = "
+        "the additive split. Scope-(a), no fit, no wiring, magnitudes not interpreted.")
+    wb.add_data("miss_table", {f"k{k}_A{Al}": fmt(ladders[Al][k][1])
+                               for Al in (1, 2, 3) for k in (1, 2, 3, 4) if k in ladders[Al]})
+    wb.add_data("normalized_k2_envelope",
+                {f"A{Al}": fmt(ladders[Al][2][1] / ladders[Al][3][1]) for Al in (1, 2, 3)})
+    wb.add_data("multiplicative_separable", bool(separable))
+    wb.add_data("brunnian_hard_gate", bool(hardgate))
+    wb.add_assertion(
+        name="three_factor_multiplicative_closure_refuted",
+        computed=str(int(bool(ok))), expected="1", tolerance=0,
+        source=("The proposed miss=E(k)·amp(A_light)·parity(k) product is refuted: the "
+                "k=3-normalized k=2 envelope varies 0.003/0.483/0.800 across A_light=1/2/3 "
+                "(T1), and the miss is nonzero at k=2 so a pure Brunnian triple hard-gate is "
+                "also refuted (T2). Honest structure = additive 2-channel (k=3-peaked 3-cluster "
+                "⊕ A_light-graded pairwise). Scope-(a); no fit."))
+    out = wb.save()
+    print(f"\nWitness: {out}")
     return 0
 
 

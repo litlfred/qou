@@ -16,10 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mass-element-nf",
     "papers/quantum-observable-universe/blocks/def-hecke-mass-element",
-    "papers/quantum-observable-universe/blocks/prop-descent-eigenspaces"
-  ],
-  "cites": [
-    "references/mathas1999"
+    "papers/quantum-observable-universe/blocks/prop-descent-eigenspaces",
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
   ],
   "text": "mass-element-nf-proof.md",
   "provenance": "authored"

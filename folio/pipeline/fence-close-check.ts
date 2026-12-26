@@ -13,11 +13,11 @@
  * is to walk the fences in order and flag any info-string fence seen while
  * a block is already open.
  *
- *   bun run content/pipeline/fence-close-check.ts [path ...]
+ *   bun run folio/pipeline/fence-close-check.ts [path ...]
  *
  * Exits 1 if any file has an unclosed block.
  *
- * @module content/pipeline/fence-close-check
+ * @module folio/pipeline/fence-close-check
  */
 import { readFileSync, globSync } from "node:fs";
 
@@ -57,7 +57,7 @@ export function check(files: string[]): Problem[] {
 
 if (import.meta.main) {
   const args = process.argv.slice(2);
-  const files = args.length ? args : globSync("content/**/*.md");
+  const files = args.length ? args : globSync("folio/**/*.md");
   const problems = check(files);
   if (!problems.length) {
     console.log(`no unclosed fenced blocks in ${files.length} files`);

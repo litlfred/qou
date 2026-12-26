@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T22:15:31.942215+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T01:09:45.920182+00:00",
+  "commitSha": "fa97320e72bf724d37b98f7a370a59118c581746",
   "assertions": [
     {
       "name": "right_line_dim_1",
@@ -214,11 +214,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 402,
+  "durationMs": 1749,
   "computation": "qbeta-yukawa-er-singlet",
   "scriptFile": "qbeta_yukawa_er_singlet_probe.py",
-  "scriptHash": "31b929fd1230",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "20bbbfbec784",
+  "scriptCommitSha": "fa97320e72bf724d37b98f7a370a59118c581746",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -226,15 +226,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

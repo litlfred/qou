@@ -91,14 +91,15 @@ from mpmath import mp  # noqa: E402
 
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.dps = 40
+_WORK_DPS = 40
 Q0 = Q_MP
-T = Q0 ** 2
 
 from zn_hook_length_closed_form_probe import hooks  # noqa: E402
 
-ET = [mp.mpf(0)] + [-mp.log(1 - T ** (-m)) for m in range(1, 4000)]
-A = sum(ET[2 * j - 1] for j in range(1, 500))
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    T = Q0 ** 2
+    ET = [mp.mpf(0)] + [-mp.log(1 - T ** (-m)) for m in range(1, 4000)]
+    A = sum(ET[2 * j - 1] for j in range(1, 500))
 
 
 def p(n: int) -> int:
@@ -116,6 +117,11 @@ def staircase_R(k: int):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     results = []
 
     def check(tag, ok, msg):

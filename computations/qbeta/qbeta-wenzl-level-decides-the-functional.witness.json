@@ -110,10 +110,10 @@
     "The row cap is cited from Orellana Crelle 508 (1999) p.5 via the corpus's WenzlWeightVanishing.lean; it is not re-proved here.",
     "Supports are checked at n = 3..7. The cap itself is general, but the computation is not a proof for all n."
   ],
-  "scriptHash": "0dff0b86a026",
-  "scriptCommitSha": "unknown",
-  "commitSha": "13bb8243d87466fd8b9014cf299870dcce59ed5b",
+  "scriptHash": "9fc157bee34d",
+  "scriptCommitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
+  "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
   "engine": "python+sympy",
-  "computedAt": "2026-09-08T07:43:50.503597+00:00",
+  "computedAt": "2026-12-23T00:08:01.888142+00:00",
   "durationMs": 0
 }

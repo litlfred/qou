@@ -1,45 +1,45 @@
 {
-  "description": "Borromean Kashaev positive-sum feasibility probe: (2pi/N) log <B_3>_N -> 8G from above, saddle at l/N -> 3/4; every surviving Habiro term positive at the Kashaev point (exact sign analysis in the docstring). Asymptotic-rate check at float64 \u2014 not a precision claim.",
+  "description": "Borromean Kashaev positive-sum feasibility probe: (2pi/N) log <B_3>_N -> 8G from above, saddle at l/N -> 3/4; every surviving Habiro term positive at the Kashaev point (exact sign analysis in the docstring). Evaluated at 70-dps mpmath.",
   "computation": "borromean-kashaev-positive-sum-probe",
-  "target_8G": 7.327724753,
+  "target_8G": "7.32772475341775212043682811945907288619319499425337707413198",
   "rows": [
     {
       "N": 101,
-      "rate_max": 7.571863481416094,
-      "rate_sum": 7.673158549448512,
-      "argmax_x": 0.7425742574257426
+      "rate_max": "7.57186348141609688944399091741214782403628473293589516748485",
+      "rate_sum": "7.67315854944851586337580578443233639048570990260872497372605",
+      "argmax_x": "0.742574257425742574257425742574257425742574257425742574257426"
     },
     {
       "N": 501,
-      "rate_max": 7.397002534554772,
-      "rate_sum": 7.427326237245391,
-      "argmax_x": 0.7485029940119761
+      "rate_max": "7.39700253455477342605442361380277886159216937510670796911118",
+      "rate_sum": "7.42732623724539303698017863514971359735248272010603476959429",
+      "argmax_x": "0.748502994011976047904191616766467065868263473053892215568862"
     },
     {
       "N": 1001,
-      "rate_max": 7.366741186878214,
-      "rate_sum": 7.384081811075894,
-      "argmax_x": 0.7492507492507493
+      "rate_max": "7.36674118687821518693620217424621278576728820772619784044153",
+      "rate_sum": "7.38408181107589564877806877450340284406105118708338175165073",
+      "argmax_x": "0.749250749250749250749250749250749250749250749250749250749251"
     },
     {
       "N": 3001,
-      "rate_max": 7.3430373026341265,
-      "rate_sum": 7.3499688254199675,
-      "argmax_x": 0.7497500833055648
+      "rate_max": "7.34303730263413441544319376146106853812593395766413472016535",
+      "rate_sum": "7.34996882541997496589447875127464221221807736777790873157229",
+      "argmax_x": "0.749750083305564811729423525491502832389203598800399866711096"
     }
   ],
   "assertions": {
     "P1_all_terms_positive_logs_finite": true,
-    "P2_rate_to_8G_from_above_final_gap": 0.02224407241996751,
-    "P3_argmax_near_three_quarters": 0.7497500833055648
+    "P2_rate_to_8G_from_above_final_gap": "0.0222440720022228454576506318155693260248823735245316574403041",
+    "P3_argmax_near_three_quarters": "0.749750083305564811729423525491502832389203598800399866711096"
   },
-  "scriptHash": "b6d5597959ef",
-  "generatedAt": "2026-12-19T07:11:03.887689+00:00",
+  "scriptHash": "c6a4025e18c6",
+  "generatedAt": "2026-12-23T07:04:40.387564+00:00",
   "scriptFile": "borromean_kashaev_positive_sum_probe.py",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
-  "commitSha": "2d538c3f2bb2ed90f668b58f8c3015da235019fa",
+  "scriptCommitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
+  "commitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
   "engine": "python",
-  "computedAt": "2026-12-19T07:11:04.160346+00:00",
+  "computedAt": "2026-12-23T07:04:40.406920+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

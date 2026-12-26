@@ -6,7 +6,7 @@ against the primary CODATA-2022 table (`library/codata-2022/values.json` and
 `library/revmodphys97025002pdf/RevModPhys.97.025002.pdf.pdf`, [codata2022]) for
 bean qou-f0qa.
 
-Verifies at `mp.dps = 80` (zero `float64`, zero parameter fitting):
+Verifies at 80 decimal digits (zero `float64`, zero parameter fitting):
   1. Every CODATA-2022 value & 1-sigma uncertainty exported by
      `experimental_constants.py` (`M_E_MEV`, `M_P_MEV`, `M_N_MEV_CODATA_DIRECT`,
      `M_N_MINUS_P_MEV`, `MU_OVER_E`, `TAU_OVER_E`, `G_F_MEV`) matches the

@@ -169,6 +169,11 @@ def residue_c_inf(qt, tol_exp=70):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     import importlib.util
     import time
     import _path_bridge as _bridge  # noqa: F401  (wires witness_base et al.)
@@ -198,7 +203,6 @@ def main() -> int:
           f"{'PASS' if g2 else 'FAIL'}")
 
     # G3: numeric spot-equivalence at the substrate (dps 60 vs the identity)
-    mp.mp.dps = 60
     t = mp.log(q_at(50))
     qt = mp.e ** (-t)
     poch = qpoch_list(qt, 100)

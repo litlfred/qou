@@ -38,7 +38,6 @@ for _p in ("computations", "computations/substrate", "computations/qbeta", "tool
 
 from mpmath import cosh, log, matrix, mp, mpf, nstr  # noqa: E402
 
-mp.dps = 60
 
 from codata_2022_source import M_E_MEV  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
@@ -54,10 +53,16 @@ def _recorded_v3_mev():
 
 
 RECORDED_V3_MEV = _recorded_v3_mev()   # dashboard Q_beta row, pred_MeV
-Q_CODATA_MEV = mpf("0.78233355931")       # CODATA 2022 registry value (owner ruling 2026-11-20)
+with mp.workdps(max(60, mp.dps)):
+    Q_CODATA_MEV = mpf("0.78233355931")       # CODATA 2022 registry value (owner ruling 2026-11-20)
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = mpf(Q_50_DIGIT_STR)
     qi = 1 / q
     h = q - qi

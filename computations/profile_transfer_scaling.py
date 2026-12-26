@@ -27,7 +27,7 @@ import mpmath as mp  # noqa: E402
 from chi_general_word import chi_all_lambda_any  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from host_info import host_info, summary_line  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
@@ -55,7 +55,7 @@ def main() -> int:
         chi = chi_all_lambda_any(word, n)
         t_chi = time.time() - t0
         t1 = time.time()
-        y = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(n, Q0).items()}
+        y = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(n, Q_MP).items()}
         t_y = time.time() - t1
         t2 = time.time()
         trM = mp.fsum(y[lam] * chi.get(lam, mp.mpf(0)) for lam in y)

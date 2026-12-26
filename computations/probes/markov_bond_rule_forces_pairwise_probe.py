@@ -113,9 +113,9 @@ def cluster_traces(mu):
     def triple(i, j, k):
         return pair(i, j) * pair(i, k) * pair(j, k)
 
-    quad = (pair(0, 1) * pair(0, 2) * pair(0, 3)
-            * pair(1, 2) * pair(1, 3) * pair(2, 3))
-    return pair, triple, quad
+    quadruple = (pair(0, 1) * pair(0, 2) * pair(0, 3)
+                 * pair(1, 2) * pair(1, 3) * pair(2, 3))
+    return pair, triple, quadruple
 
 
 def b3_of(f, mu, i=0, j=1, k=2):

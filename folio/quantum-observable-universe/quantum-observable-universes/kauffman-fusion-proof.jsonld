@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-kauffman-fusion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:kauffman-fusion",
+  "kind": "proof",
+  "title": "Proof that on two strands a chiral crossing leaves only the identity and the cup-cap",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-kauffman-fusion",
+    "papers/quantum-observable-universe/blocks/thm-kauffman-crossing",
+    "papers/quantum-observable-universe/blocks/thm-fusion-from-simple-fundamental-object"
+  ],
+  "text": "kauffman-fusion-proof.md",
+  "provenance": "authored"
+}

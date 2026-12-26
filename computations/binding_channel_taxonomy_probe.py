@@ -90,7 +90,7 @@ from closed_form_tau_M import compute_tau_M_nucleon_H3  # noqa: E402
 from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
+_WORK_DPS = 50
 
 
 def constants():
@@ -129,6 +129,11 @@ AME = {(1, 1): "2.224566", (1, 2): "8.481798", (2, 1): "7.718043",
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0, h, me, qb, E0, f, f_bar = constants()
     tp = compute_tau_M_nucleon_H3("p", q0)
     tn = compute_tau_M_nucleon_H3("n", q0)

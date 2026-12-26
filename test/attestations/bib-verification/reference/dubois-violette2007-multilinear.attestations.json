@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "dubois-violette2007-multilinear",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 574,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-math-0604279v4/arxiv-math-0604279v4.pdf"
+        },
+        "id": "dubois-violette2007-multilinear",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-math-0604279v4. Source: https://arxiv.org/abs/math/0604279. Owner upload 2026-12-18; copy held in litlfred/qou-private library/arxiv-math-0604279v4/.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Connected graded algebras of finite global dimension D that are Gorenstein (and Koszul, N-homogeneous for D >= 4) are exactly the algebras A(w, N) of a twisted-cyclic preregular multilinear form w, which plays the role of a volume form (a Hochschild cycle of top degree in the quadratic case). Examples include the Yang-Mills algebra and the 4-dimensional Sklyanin algebra, with quantum-group actions. Background for AS-regular algebras in QOU's colour and strand-ring work.",
+          "keyResults": [
+            {
+              "locator": "Thm. 3",
+              "statement": "In global dimension 2 the algebras are classified by nondegenerate bilinear forms b, as A = K<x_0..x_s>/(b(x_i, x_j) x_i x_j)."
+            },
+            {
+              "locator": "Thm. 5",
+              "statement": "A connected graded Gorenstein algebra of global dimension 3, finitely generated in degree 1, is A(w, N) for a 3-regular (N+1)-linear form w."
+            },
+            {
+              "locator": "Thm. 11",
+              "statement": "An N-homogeneous Koszul Gorenstein algebra of finite global dimension D is A(w, N) for a preregular m-linear form w, unique up to a scalar, with m = D if N = 2 and m = Np+1, D = 2p+1 if N >= 3."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Already cited for the colour vacuum ring; this adds the library record."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-25T14:30:00.000Z"
+        }
+      }
+    }
+  ]
+}

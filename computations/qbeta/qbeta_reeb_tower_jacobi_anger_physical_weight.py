@@ -47,8 +47,10 @@ import _path_bridge  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from fractions import Fraction as Fr  # noqa: E402
-from mpmath import mp, mpf, besselj, findroot  # noqa: E402
+from flint import arb, fmpq  # noqa: E402
+from mpmath import mp, mpf, besselj  # noqa: E402
 
+from certified_roots import bracket_real_root, _frac  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 try:
@@ -80,20 +82,27 @@ def physical_W(q) -> dict[int, "mpf"]:
 
 def solve_single_x(W: dict[int, "mpf"]):
     """Solve x from the SCALE-FREE ratio W_3/W_1 = J_3(x)/J_1(x); then test the
-    over-determined W_5/W_1 = J_5(x)/J_1(x). Returns (x, overdet_rel_residual)."""
-    r31 = W[3] / W[1]
+    over-determined W_5/W_1 = J_5(x)/J_1(x).
 
-    def f(x):
-        return besselj(3, x) / besselj(1, x) - r31
-    # Seed near the unit-weighted x* ≈ 4.44; bracket-scan for a real root.
+    Transcendental Bessel root enclosed in a proved sign-change rational bracket
+    via Arb ball arithmetic (`certified_roots.bracket_real_root`).
+    Returns (x, overdet_rel_residual)."""
+    r31_q = _frac(W[3] / W[1])
+
+    def f_arb(t: arb) -> arb:
+        return t.bessel_j(3) - arb(fmpq(r31_q.numerator, r31_q.denominator)) * t.bessel_j(1)
+
+    # Scan consecutive rational intervals [k/2, (k+1)/2] for a proved sign change
+    # where J_1(x) != 0 (genuine root of J_3(x)/J_1(x) = r31, not a pole).
     x = None
-    for x0 in [mpf("1"), mpf("2.5"), mpf("4.44"), mpf("6"), mpf("8")]:
+    for k in range(1, 20):
+        lo, hi = Fr(k, 2), Fr(k + 1, 2)
         try:
-            cand = findroot(f, x0)
-            if abs(cand.imag) < mpf("1e-30") and cand.real > 0:
-                x = cand.real
+            cand = bracket_real_root(f_arb, lo, hi)
+            if abs(besselj(1, cand)) > mpf("1e-20"):
+                x = cand
                 break
-        except Exception:
+        except ValueError:
             continue
     if x is None:
         return None, None

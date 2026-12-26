@@ -77,32 +77,32 @@ def main():
 
     q_p, q_m = q_at(50), q_muon_at(50)
     c3_p, c3_m = c3_target_at(q_p, Qcod, me), c3_target_at(q_m, Qcod, me)
-    swing = float((c3_p / c3_m - 1) * 100)
+    swing = (c3_p / c3_m - 1) * mp.mpf(100)
     v = -Vol41
-    miss_p = float((v / c3_p - 1) * 100)
-    miss_m = float((v / c3_m - 1) * 100)
+    miss_p = (v / c3_p - 1) * mp.mpf(100)
+    miss_m = (v / c3_m - 1) * mp.mpf(100)
     keystone = mp.mpf("-2.0216078")             # -Vol41 + u - (10/3)u^2 (anchor-blind)
-    key_miss_m = float((keystone / c3_m - 1) * 100)
+    key_miss_m = (keystone / c3_m - 1) * mp.mpf(100)
 
     # Vol(4_1) geometry is REAL (kept): 2*Cl_2(pi/3) ~ 2.02988; ideal-tet saddle.
     check("vol41_geometry_real",
-          abs(float(Vol41) - _NI.VOL_4_1_7DP) < 1e-5,
+          abs(Vol41 - mp.mpf(str(_NI.VOL_4_1_7DP))) < mp.mpf("1e-5"),
           f"Vol(4_1) = 2*Cl_2(pi/3) = {mp.nstr(Vol41,9)} (real hyperbolic geometry, kept)")
 
     # actual c_3 SWINGS -> no fixed value is its continuum limit.
-    check("actual_c3_swings", abs(swing) > 1.0,
-          f"c3(proton)={mp.nstr(c3_p,8)} c3(muon)={mp.nstr(c3_m,8)} swing={swing:.3f}%")
+    check("actual_c3_swings", abs(swing) > 1,
+          f"c3(proton)={mp.nstr(c3_p,8)} c3(muon)={mp.nstr(c3_m,8)} swing={float(swing):.3f}%")
 
     # -Vol(4_1) is anchor-blind and misses BOTH anchors.
     check("neg_vol41_misses_both_anchors",
-          abs(miss_p) > 0.1 and abs(miss_m) > 0.1,
-          f"-Vol(4_1)={mp.nstr(v,8)}: muon miss {miss_m:+.3f}%, proton miss {miss_p:+.3f}%")
+          abs(miss_p) > mp.mpf("0.1") and abs(miss_m) > mp.mpf("0.1"),
+          f"-Vol(4_1)={mp.nstr(v,8)}: muon miss {float(miss_m):+.3f}%, proton miss {float(miss_p):+.3f}%")
 
     # At the MUON (CAL-2) anchor, -Vol(4_1) is WORSE than the keystone near-match.
     check("neg_vol41_worse_at_muon_than_keystone",
-          abs(miss_m) > 0.1 and abs(key_miss_m) > 0.1,  # CODATA-2022: both miss; ratio reported
-          f"muon: -Vol(4_1) {miss_m:+.3f}% vs keystone {key_miss_m:+.3f}% "
-          f"({abs(miss_m)/max(abs(key_miss_m),1e-9):.1f}x worse)")
+          abs(miss_m) > mp.mpf("0.1") and abs(key_miss_m) > mp.mpf("0.1"),  # CODATA-2022: both miss; ratio reported
+          f"muon: -Vol(4_1) {float(miss_m):+.3f}% vs keystone {float(key_miss_m):+.3f}% "
+          f"({float(abs(miss_m)/max(abs(key_miss_m),mp.mpf('1e-9'))):.1f}x worse)")
 
     # c_3 = -2 = J_Hopf(1) is the CANONICAL shadow, not a hallucination.
     check("shadow_neg2_is_canonical_not_hallucination",
@@ -112,10 +112,10 @@ def main():
     all_passed = all(a["passed"] for a in assertions)
     verdict = (
         f"RE-SCOPE (scope-(a)): c_3 does NOT converge to -Vol(4_1). -Vol(4_1) = "
-        f"{mp.nstr(v,8)} is anchor-blind and misses BOTH anchors (muon {miss_m:+.3f}%, "
-        f"proton {miss_p:+.3f}%) while the actual c_3 SWINGS {swing:.2f}%. At the muon "
-        f"(CAL-2) anchor it is {abs(miss_m)/max(abs(key_miss_m),1e-9):.0f}x WORSE than the "
-        f"keystone's own -Vol(4_1)+u-(10/3)u^2 near-match ({key_miss_m:+.3f}%). The claim "
+        f"{mp.nstr(v,8)} is anchor-blind and misses BOTH anchors (muon {float(miss_m):+.3f}%, "
+        f"proton {float(miss_p):+.3f}%) while the actual c_3 SWINGS {float(swing):.2f}%. At the muon "
+        f"(CAL-2) anchor it is {float(abs(miss_m)/max(abs(key_miss_m),mp.mpf('1e-9'))):.0f}x WORSE than the "
+        f"keystone's own -Vol(4_1)+u-(10/3)u^2 near-match ({float(key_miss_m):+.3f}%). The claim "
         "'the continuum limit is EXACTLY -Vol(4_1) ... rigorously banishing all finite "
         "algebraic truncations' is unsupported (it makes the muon fit worse, still "
         "anchor-blind, still fails cross-anchor). And c_3 = -2 = J_Hopf(1) is the CANONICAL "
@@ -148,8 +148,10 @@ def main():
         "allPassed": all_passed,
         "result": {
             "neg_Vol_4_1": mp.nstr(v, 12), "c3_proton": mp.nstr(c3_p, 12),
-            "c3_muon": mp.nstr(c3_m, 12), "miss_proton_pct": miss_p, "miss_muon_pct": miss_m,
-            "keystone_muon_miss_pct": key_miss_m, "c3_swing_pct": swing,
+            "c3_muon": mp.nstr(c3_m, 12), "miss_proton_pct": mp.nstr(miss_p, 30),
+            "miss_muon_pct": mp.nstr(miss_m, 30),
+            "keystone_muon_miss_pct": mp.nstr(key_miss_m, 30),
+            "c3_swing_pct": mp.nstr(swing, 30),
             "verdict": verdict,
         },
         "context": {

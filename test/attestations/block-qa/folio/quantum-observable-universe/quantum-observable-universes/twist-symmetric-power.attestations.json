@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/twist-symmetric-power",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/twist-symmetric-power"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cfc341725156",
+          "ts": "bfb83145fdb2",
+          "lean": "47c873704304"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T07:34:09.000Z",
+        "reviewed_sha": "da38ad52336499754acae69ba6bcec0b48578393",
+        "evidence": "Read statement, narrative proof, T2TwistTensorPower.lean, T0FullTwist.lean, T2Sl2Casimir.lean and T2WeightFormulaTwist.lean side by side.",
+        "notes": "Reviewed by the agent that wrote the block. twist_symmetric_power with a = m + 1: the general value c^(m+1) u^(m(m+1)) is item 1; (m+1)(m+3) = a(a+2) is item 3; weight3 (m+1) 0 = 2a(a+3) is item 4; the last two conjuncts are item 2. Crossing is the inductive set of neighbouring crossings. The hypotheses are satisfiable: m = 0 with Z = V always, and in a symmetric category with trivial twist c = u = 1 for every m. The sentence on U_q(sl2) after the items is an application and cites Kassel for the braiding of V; it is not part of the Lean statement. The proof follows twist_tpow, mono_tensor, word_mono, word_fullTwist, comp_word, tw_unit, twist_sq_of_invariant, twist_sq_of_kauffman."
+      }
+    ]
+  }
+}

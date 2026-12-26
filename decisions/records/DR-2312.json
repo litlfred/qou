@@ -1,0 +1,79 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2312",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Open and merge the two lifting theorems with the wording changes that follow from them",
+  "decides": "Open and merge the two lifting theorems with the wording changes that follow from them",
+  "statement": "Open the two lifting theorems as one pull request, with the wording changes that follow from them, and merge it when checks pass: the lifting criterion for central extensions of gerbes, the lifting of torsors through the brane tower, the descent condition with all hypotheses stated and proved for sections over overlaps, and definitions that take the gerbes as given data.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1902",
+      "quote": "Open it, merge when checks pass"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVX2xxQMiEUuQAsEjVzEfN3"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open and merge the two lifting theorems with the wording changes that follow from them",
+  "createdAt": "2026-12-23",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1902",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

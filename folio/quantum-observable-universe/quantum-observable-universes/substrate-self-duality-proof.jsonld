@@ -15,7 +15,6 @@
   "title": "Proof of self-duality of the algebraic layer",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-aether-self-duality",
-    "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex",
     "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
   ],
   "text": "substrate-self-duality-proof.md",

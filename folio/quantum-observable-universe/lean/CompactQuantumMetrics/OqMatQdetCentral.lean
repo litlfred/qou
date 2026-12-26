@@ -82,7 +82,10 @@ theorem qdet3_central (a : OqMat R q 3) :
   obtain ⟨f, rfl⟩ := RingQuot.mkAlgHom_surjective R (Rel R q 3) a
   induction f using FreeAlgebra.induction with
   | grade0 r =>
-      simp [Algebra.commutes]
+      have h : RingQuot.mkAlgHom R (Rel R q 3) (algebraMap R _ r) =
+          algebraMap R (OqMat R q 3) r := AlgHom.commutes _ r
+      rw [h]
+      exact (Algebra.commutes r _).symm
   | grade1 p =>
       exact qdet3_comm_x p.1 p.2
   | mul a b ha hb =>

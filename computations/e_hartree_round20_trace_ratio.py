@@ -70,14 +70,18 @@ import sympy as sp
 
 try:
     import mpmath as mp
-    mp.mp.dps = 70
+    _WORK_DPS = 70
     HAVE_MP = True
 except Exception:
     HAVE_MP = False
 
 try:
     from q_parameter import q_at
-    Q0 = str(q_at())
+    if HAVE_MP:
+        with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+            Q0 = str(q_at())
+    else:
+        Q0 = str(q_at())
 except Exception:
     # HARD REFUSAL, replacing a silent fallback (bean qou-9ugp, 2026-09-04).
     # This `except` bound the RETIRED self-certified muon pin A
@@ -107,6 +111,13 @@ except Exception:
 
 
 def main() -> None:
+    if HAVE_MP:
+        with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+            return _main()
+    return _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("e-hartree-round20-trace-ratio", engine="python")
     q = sp.symbols("q", positive=True)
     h = q - 1 / q

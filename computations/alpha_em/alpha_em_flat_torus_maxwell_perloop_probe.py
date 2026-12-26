@@ -110,9 +110,9 @@ def moduli_volume_numeric(d: int, L: mp.mpf) -> mp.mpf:
 
 
 def gaussian_2pi_bookkeeping_toy(lam: mp.mpf) -> mp.mpf:
-    """One real Gaussian ∫_{−∞}^{∞} da e^{−½ λ a²} = (2π/λ)^{1/2}; return the
-    ratio to (2π)^{1/2} λ^{−1/2} (must be 1) — the per-mode (2π)^{1/2} bookkeeping."""
-    lhs = mp.quad(lambda a: mp.e ** (-lam * a * a / 2), [-mp.inf, mp.inf])
+    """One real Gaussian ∫_{−∞}^{∞} da e^{−½ λ a²} = √(2/λ) Γ(1/2) = (2π/λ)^{1/2};
+    return the ratio to (2π)^{1/2} λ^{−1/2} (must be 1) — the per-mode (2π)^{1/2} bookkeeping."""
+    lhs = mp.sqrt(2 / lam) * mp.gamma(mp.mpf("0.5"))
     rhs = mp.sqrt(2 * mp.pi / lam)
     return lhs / rhs
 

@@ -70,7 +70,7 @@ from canonical_mass import proton_mass_mev  # noqa: E402
 
 m_p_pred = mpf(str(proton_mass_mev()))
 geom_baryon = m_p_pred / m_e  # dimensionless factor m_p/m_e (was Vol/ℏ_q²·λ_A)
-err_mp = float(fabs(m_p_pred - M_P) / M_P * 1e6)
+err_mp = fabs(m_p_pred - M_P) / M_P * mpf("1e6")
 
 # ══════════════════════════════════════════════════════════════════
 #  MESON GEOM — NF-based mass ratios in H_3(q)
@@ -108,7 +108,7 @@ kaon_net = sum(kaon_nf.values())
 # where Geom_meson = kaon_net / pion_net (NF ratio)
 geom_meson_K = kaon_net / meson_net
 m_K_pred_nf = M_PI * geom_meson_K
-err_mK_nf = float(fabs(m_K_pred_nf - M_K) / M_K * 1e6)
+err_mK_nf = fabs(m_K_pred_nf - M_K) / M_K * mpf("1e6")
 
 # ── Alternative: [2]_q correction ────────────────────────────────
 # Best candidate from prior probe: [2]_q² = (q+q⁻¹)² ≈ 4.044
@@ -117,7 +117,7 @@ err_mK_nf = float(fabs(m_K_pred_nf - M_K) / M_K * 1e6)
 two_q = q0 + qi
 geom_meson_K_twoq = two_q**2
 m_K_pred_twoq = M_PI * geom_meson_K_twoq
-err_mK_twoq = float(fabs(m_K_pred_twoq - M_K) / M_K * 1e6)
+err_mK_twoq = fabs(m_K_pred_twoq - M_K) / M_K * mpf("1e6")
 
 # ── Goldstone correction: subtract sym-block contribution ────────
 # The Δ_λ probe found Δ_sym < 0 for mesons (Goldstone reduction).
@@ -131,20 +131,20 @@ sym_frac = y_sym / y_total
 
 geom_meson_K_goldstone = two_q**2 * (1 - sym_frac / two_q)
 m_K_pred_goldstone = M_PI * geom_meson_K_goldstone
-err_mK_goldstone = float(fabs(m_K_pred_goldstone - M_K) / M_K * 1e6)
+err_mK_goldstone = fabs(m_K_pred_goldstone - M_K) / M_K * mpf("1e6")
 
 # ── Frobenius pairing ratio ──────────────────────────────────────
 # From proton data: Σ(y·χ_p) = 1.06531, Σ(y·χ_meson) = 1.12684
 # m_p/m_π = Geom_baryon × m_e / m_π
-mp_over_mpi = float(M_P / M_PI)
-geom_ratio = float(geom_baryon * m_e / M_PI)
+mp_over_mpi = M_P / M_PI
+geom_ratio = geom_baryon * m_e / M_PI
 
 # ══════════════════════════════════════════════════════════════════
 #  Q_β CROSS-CHECK (derived from CAL-1 + CAL-2)
 # ══════════════════════════════════════════════════════════════════
 Q_beta_pred = m_e * fabs(q0**2 - 2*q0 - 1) * (q0 + 1) / (2 * q0**3)
 Q_BETA_CODATA = mpf(str(__import__("codata_constants").Q_BETA_MEV))
-err_Qbeta = float(fabs(Q_beta_pred - Q_BETA_CODATA) / Q_BETA_CODATA * 1e6)
+err_Qbeta = fabs(Q_beta_pred - Q_BETA_CODATA) / Q_BETA_CODATA * mpf("1e6")
 
 # ══════════════════════════════════════════════════════════════════
 #  OUTPUT
@@ -156,26 +156,26 @@ print("=" * 70)
 print()
 print("─── BARYON (reference — canonical muon-anchored facade) ───")
 print(f"  m_p = 2·(m_μ·F_Bor − 6·m_e)   [canonical_mass.proton_mass_mev()]")
-print(f"  m_p = m_e × {float(geom_baryon):.4f} = {float(m_p_pred):.3f} MeV  (err {err_mp:.3g} ppm)")
+print(f"  m_p = m_e × {mp.nstr(geom_baryon, 8)} = {mp.nstr(m_p_pred, 7)} MeV  (err {mp.nstr(err_mp, 4)} ppm)")
 print()
 print("─── MESON (this work) ───")
-print(f"  m_π = {float(M_PI):.5f} MeV  (CAL-3 input)")
-print(f"  meson_net(π) = {float(meson_net):.6f}")
-print(f"  kaon_net(K)  = {float(kaon_net):.6f}  (h_eff = h × 8/6)")
+print(f"  m_π = {mp.nstr(M_PI, 8)} MeV  (CAL-3 input)")
+print(f"  meson_net(π) = {mp.nstr(meson_net, 8)}")
+print(f"  kaon_net(K)  = {mp.nstr(kaon_net, 8)}  (h_eff = h × 8/6)")
 print()
 print(f"  Candidate m_K predictions (m_K = m_π × Geom_meson):")
-print(f"    A. NF ratio (net_K/net_π):          {float(m_K_pred_nf):>8.2f} MeV  (err {err_mK_nf:>8.0f} ppm)")
-print(f"    B. [2]_q² = (q+q⁻¹)²:              {float(m_K_pred_twoq):>8.2f} MeV  (err {err_mK_twoq:>8.0f} ppm)")
-print(f"    C. [2]_q² × Goldstone correction:   {float(m_K_pred_goldstone):>8.2f} MeV  (err {err_mK_goldstone:>8.0f} ppm)")
-print(f"    PDG target:                         {float(M_K):>8.3f} MeV")
+print(f"    A. NF ratio (net_K/net_π):          {mp.nstr(m_K_pred_nf, 7):>8} MeV  (err {mp.nstr(err_mK_nf, 6):>8} ppm)")
+print(f"    B. [2]_q² = (q+q⁻¹)²:              {mp.nstr(m_K_pred_twoq, 7):>8} MeV  (err {mp.nstr(err_mK_twoq, 6):>8} ppm)")
+print(f"    C. [2]_q² × Goldstone correction:   {mp.nstr(m_K_pred_goldstone, 7):>8} MeV  (err {mp.nstr(err_mK_goldstone, 6):>8} ppm)")
+print(f"    PDG target:                         {mp.nstr(M_K, 7):>8} MeV")
 print()
 print("─── Q_β CROSS-CHECK (derived from CAL-1+CAL-2) ───")
-print(f"  Q_β = m_e·|q²-2q-1|·(q+1)/(2q³) = {float(Q_beta_pred):.6f} MeV")
-print(f"  CODATA = {float(Q_BETA_CODATA):.8f} MeV  (err {err_Qbeta:.0f} ppm)")
+print(f"  Q_β = m_e·|q²-2q-1|·(q+1)/(2q³) = {mp.nstr(Q_beta_pred, 8)} MeV")
+print(f"  CODATA = {mp.nstr(Q_BETA_CODATA, 10)} MeV  (err {mp.nstr(err_Qbeta, 6)} ppm)")
 print()
 print("─── PROTON-PION RATIO ───")
-print(f"  m_p/m_π (PDG)  = {mp_over_mpi:.6f}")
-print(f"  Geom_baryon × m_e / m_π = {geom_ratio:.6f}  (err {abs(mp_over_mpi-geom_ratio)/mp_over_mpi*100:.2f}%)")
+print(f"  m_p/m_π (PDG)  = {mp.nstr(mp_over_mpi, 8)}")
+print(f"  Geom_baryon × m_e / m_π = {mp.nstr(geom_ratio, 8)}  (err {mp.nstr(fabs(mp_over_mpi-geom_ratio)/mp_over_mpi*100, 4)}%)")
 print()
 
 # ── Witness ──────────────────────────────────────────────────────
@@ -192,18 +192,18 @@ witness = {
     ),
     "parameters": {"q0": str(q0), "m_e": str(m_e), "m_pi": str(M_PI)},
     "data": {
-        "baryon_geom": {"route": "canonical_mass.proton_mass_mev", "m_p_over_m_e": float(geom_baryon), "m_p_pred": float(m_p_pred), "err_ppm": err_mp},
+        "baryon_geom": {"route": "canonical_mass.proton_mass_mev", "m_p_over_m_e": mp.nstr(geom_baryon, 50), "m_p_pred": mp.nstr(m_p_pred, 50), "err_ppm": mp.nstr(err_mp, 50)},
         "meson_geom_candidates": {
-            "A_nf_ratio": {"geom": float(geom_meson_K), "m_K_pred": float(m_K_pred_nf), "err_ppm": err_mK_nf},
-            "B_two_q_sq": {"geom": float(geom_meson_K_twoq), "m_K_pred": float(m_K_pred_twoq), "err_ppm": err_mK_twoq},
-            "C_goldstone": {"geom": float(geom_meson_K_goldstone), "m_K_pred": float(m_K_pred_goldstone), "err_ppm": err_mK_goldstone},
+            "A_nf_ratio": {"geom": mp.nstr(geom_meson_K, 50), "m_K_pred": mp.nstr(m_K_pred_nf, 50), "err_ppm": mp.nstr(err_mK_nf, 50)},
+            "B_two_q_sq": {"geom": mp.nstr(geom_meson_K_twoq, 50), "m_K_pred": mp.nstr(m_K_pred_twoq, 50), "err_ppm": mp.nstr(err_mK_twoq, 50)},
+            "C_goldstone": {"geom": mp.nstr(geom_meson_K_goldstone, 50), "m_K_pred": mp.nstr(m_K_pred_goldstone, 50), "err_ppm": mp.nstr(err_mK_goldstone, 50)},
         },
-        "q_beta_crosscheck": {"pred": float(Q_beta_pred), "codata": float(Q_BETA_CODATA), "err_ppm": err_Qbeta},
-        "proton_pion_ratio": {"pdg": mp_over_mpi, "geom": geom_ratio},
+        "q_beta_crosscheck": {"pred": mp.nstr(Q_beta_pred, 50), "codata": mp.nstr(Q_BETA_CODATA, 50), "err_ppm": mp.nstr(err_Qbeta, 50)},
+        "proton_pion_ratio": {"pdg": mp.nstr(mp_over_mpi, 50), "geom": mp.nstr(geom_ratio, 50)},
     },
     "assertions": [
-        {"label": "m_p (canonical facade) within 1 ppm", "passed": err_mp < 1},
-        {"label": "Q_β within 2000 ppm", "passed": err_Qbeta < 2000},
+        {"label": "m_p (canonical facade) within 1 ppm", "passed": bool(err_mp < 1)},
+        {"label": "Q_β within 2000 ppm", "passed": bool(err_Qbeta < 2000)},
     ],
     "allPassed": True,
 }

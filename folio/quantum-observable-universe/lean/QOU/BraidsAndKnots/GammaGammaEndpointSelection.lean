@@ -1005,9 +1005,10 @@ the scaled two-photon product `(1 + h²)·γ(h,0,0)·γ(-h/(1+h²),0,0)` across 
 `H₃(q)` (contrasting single-electron non-factorisation in `ElectronNotTwoPhoton` and TL-quotient
 factorisation in `ElectronTwoPhotonTL`). -/
 theorem electron_positron_eq_two_photon_all_blocks
-    {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) (h1 : 1 + stepTwo q q⁻¹ ^ 2 ≠ 0) :
-    let h := stepTwo q q⁻¹
-    let b := -h / (1 + h ^ 2)
+    {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q)
+    (h1 : IsUnit (1 + stepTwo q (Ring.inverse q) ^ 2)) :
+    let h := stepTwo q (Ring.inverse q)
+    let b := -h * Ring.inverse (1 + h ^ 2)
     stdMat q (electronWord ++ positronWord) = 1 ∧
       (1 + h ^ 2) • (QOU.MassTheory.ElectronNotTwoPhoton.photonMat q h 0 0 *
           QOU.MassTheory.ElectronNotTwoPhoton.photonMat q b 0 0) = 1 ∧
@@ -1018,14 +1019,16 @@ theorem electron_positron_eq_two_photon_all_blocks
           QOU.MassTheory.ElectronNotTwoPhoton.signPhoton q b 0 0) =
         sgnVal q (electronWord ++ positronWord) := by
   dsimp only
+  have e := Ring.mul_inverse_cancel _ hq0
+  have e' := Ring.inverse_mul_cancel _ hq0
   have hstd_ep : stdMat q (electronWord ++ positronWord) = 1 := by
-    rw [stdMat_append, stdMat_electronWord (isUnit_iff_ne_zero.mpr hq0), stdMat_positronWord (isUnit_iff_ne_zero.mpr hq0),
+    rw [stdMat_append, stdMat_electronWord hq0, stdMat_positronWord hq0,
       Matrix.mul_fin_two, Matrix.one_fin_two]
     ext i j; fin_cases i <;> fin_cases j <;> simp
   have htriv_ep : trivVal q (electronWord ++ positronWord) = 1 := by
-    simp [electronWord, positronWord, trivVal, hq0]
+    simp [electronWord, positronWord, trivVal, ← mul_assoc, e, e']
   have hsgn_ep : sgnVal q (electronWord ++ positronWord) = 1 := by
-    simp [electronWord, positronWord, sgnVal, hq0]
+    simp [electronWord, positronWord, sgnVal, ← mul_assoc, e, e']
   let uS1 : (Matrix (Fin 2) (Fin 2) K)ˣ :=
     ⟨QOU.MassTheory.ElectronNotTwoPhoton.S1 q,
       QOU.MassTheory.ElectronNotTwoPhoton.S1inv q,
@@ -1034,8 +1037,8 @@ theorem electron_positron_eq_two_photon_all_blocks
         ext i j; fin_cases i <;> fin_cases j <;>
           (simp [QOU.MassTheory.ElectronNotTwoPhoton.S1,
             QOU.MassTheory.ElectronNotTwoPhoton.S1inv,
-            Matrix.mul_apply, Fin.sum_univ_two];
-           try field_simp [hq0]; try ring)⟩
+            Matrix.mul_apply, Fin.sum_univ_two]) <;>
+          linear_combination e⟩
   have hp_mat : ∀ a : K, QOU.MassTheory.ElectronNotTwoPhoton.photonMat q a 0 0 =
       twoStrandPhoton (QOU.MassTheory.ElectronNotTwoPhoton.S0 q) uS1 a := by
     intro a; simp [QOU.MassTheory.ElectronNotTwoPhoton.photonMat, twoStrandPhoton_eq]
@@ -1045,24 +1048,22 @@ theorem electron_positron_eq_two_photon_all_blocks
     simp only [QOU.MassTheory.ElectronNotTwoPhoton.trivPhoton, twoStrandPhoton_eq, smul_eq_mul]
     ring
   have hp_sgn : ∀ a : K, QOU.MassTheory.ElectronNotTwoPhoton.signPhoton q a 0 0 =
-      twoStrandPhoton (-q⁻¹) (1 : Kˣ) a := by
+      twoStrandPhoton (-Ring.inverse q) (1 : Kˣ) a := by
     intro a
     simp only [QOU.MassTheory.ElectronNotTwoPhoton.signPhoton, twoStrandPhoton_eq, smul_eq_mul]
     ring
-  have hq_quad : q * q = stepTwo q q⁻¹ • q + 1 := by
-    simp only [stepTwo, smul_eq_mul]; field_simp [hq0]; ring
-  have hqi_quad : (-q⁻¹) * (-q⁻¹) = stepTwo q q⁻¹ • (-q⁻¹) + 1 := by
-    simp only [stepTwo, smul_eq_mul]; field_simp [hq0]; ring
-  have h1u : IsUnit (1 + stepTwo q q⁻¹ ^ 2) := isUnit_iff_ne_zero.mpr h1
-  have kmat := twoStrandPhoton_conjugate_pair_mul q q⁻¹ _ uS1
-    (QOU.MassTheory.ElectronNotTwoPhoton.hecke_S0 q hq0) h1u
-  have ktriv := twoStrandPhoton_conjugate_pair_mul q q⁻¹ q (1 : Kˣ) hq_quad h1u
-  have ksgn := twoStrandPhoton_conjugate_pair_mul q q⁻¹ (-q⁻¹) (1 : Kˣ) hqi_quad h1u
-  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at kmat ktriv ksgn
+  have hq_quad : q * q = stepTwo q (Ring.inverse q) • q + 1 := by
+    simp only [stepTwo, smul_eq_mul]; linear_combination e
+  have hqi_quad : (-Ring.inverse q) * (-Ring.inverse q) = stepTwo q (Ring.inverse q) • (-Ring.inverse q) + 1 := by
+    simp only [stepTwo, smul_eq_mul]; linear_combination e
+  have kmat := twoStrandPhoton_conjugate_pair_mul q (Ring.inverse q) _ uS1
+    (QOU.MassTheory.ElectronNotTwoPhoton.hecke_S0 q hq0) h1
+  have ktriv := twoStrandPhoton_conjugate_pair_mul q (Ring.inverse q) q (1 : Kˣ) hq_quad h1
+  have ksgn := twoStrandPhoton_conjugate_pair_mul q (Ring.inverse q) (-Ring.inverse q) (1 : Kˣ) hqi_quad h1
   refine ⟨hstd_ep, ?_, ?_, ?_⟩
-  · rw [hp_mat, hp_mat, kmat, smul_smul, mul_inv_cancel₀ h1, one_smul]
-  · rw [htriv_ep, hp_triv, hp_triv, ktriv, smul_eq_mul, mul_one, mul_inv_cancel₀ h1]
-  · rw [hsgn_ep, hp_sgn, hp_sgn, ksgn, smul_eq_mul, mul_one, mul_inv_cancel₀ h1]
+  · rw [hp_mat, hp_mat, kmat, smul_smul, Ring.mul_inverse_cancel _ h1, one_smul]
+  · rw [htriv_ep, hp_triv, hp_triv, ktriv, smul_eq_mul, mul_one, Ring.mul_inverse_cancel _ h1]
+  · rw [hsgn_ep, hp_sgn, hp_sgn, ksgn, smul_eq_mul, mul_one, Ring.mul_inverse_cancel _ h1]
 
 /-- Markov-stabilised positive Hopf meson `σ₀²σ₁ = σ₀·Δ₃·σ₀⁻¹` is conjugate to `Δ₃` on `(2,1)`
 and sits on the zero-character boundary at `h3MarkovWeight q` for every `q > 0`. -/

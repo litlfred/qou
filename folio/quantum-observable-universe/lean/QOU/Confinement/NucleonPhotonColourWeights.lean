@@ -172,21 +172,21 @@ def nfN (q : K) (v : Fin 6 → K) : Matrix (Fin 3) (Fin 3) K :=
 theorem trace_nfP (q : K) (hq : q ≠ 0) (v : Fin 6 → K) :
     trace (nfP q v) = chi3 q v + chi21 (q - q⁻¹) v := by
   simp [nfP, chi3, chi21, A₁, A₂, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-2*q*(v 5) - (v 3) - (v 4) + (v 5)*q⁻¹) * (mul_inv_cancel₀ hq)
 
 theorem trace_nfN (q : K) (hq : q ≠ 0) (v : Fin 6 → K) :
     trace (nfN q v) = chi3 q v + chi21 (q - q⁻¹) v := by
   simp [nfN, chi3, chi21, B₁, B₂, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*(v 5) - (v 3) - (v 4)) * (mul_inv_cancel₀ hq)
 
 /-- `chi21` is the trace of the reduced-Burau representation `rho` of `PhotonPairNormalForm`. -/
 theorem trace_rho_eq_chi21 (q : K) (hq : q ≠ 0) (v : Fin 6 → K) :
     trace (rho q v) = chi21 (q - q⁻¹) v := by
   simp [rho, rA, rB, chi21, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(v 3) - (v 4)) * (mul_inv_cancel₀ hq)
 
 /-- **Scored two-term term, proton: zero for every matrix.** -/
 theorem allPairs_connected_zero_P (M : Matrix (Fin 3) (Fin 3) K) :
@@ -211,9 +211,9 @@ end WeightSpace
 
 section Ordered
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Over an ordered field the whole line `γ(t, −t, 0)` passes reading 3 (convention D,
+/-- Over an ordered commutative ring the whole line `γ(t, −t, 0)` passes reading 3 (convention D,
 `y_(1³) = 0`): reading 3 does not force `φ₀, φ₁`. -/
 theorem reading3_line_nonneg {h q q' : R} (hh : q - q' = h) (hq : q * q' = 1) (t : R) :
     0 ≤ chi3 q (photon h t (-t) 0) ∧ 0 ≤ chi21 h (photon h t (-t) 0) := by

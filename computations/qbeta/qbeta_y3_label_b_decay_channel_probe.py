@@ -60,24 +60,24 @@ wB = sp.simplify((Ja*weak*Jb*weak).trace())
 check("label B weak = 4(q^4+1)/D^2", sp.simplify(wB - 4*(q**4+1)/D**2) == 0)
 
 # Comparison block (reading only)
-mp.mp.dps = 40
-qq = mp.mpf(str(q_at()))
-import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
-_cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
-from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-me = +_CODATA_M_E; Qc = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
-hh = qq - 1/qq; pref = hh*(qq + 1/qq)/2
-E00 = me/(qq*(qq - 1)); E0t = E00/(1 - (1 - 1/qq)**2)
-rows = [("y_D (ruled, Markov z_D)", (qq**4+1)/(qq**2+1)**2),
-        ("cJ/2 (label B, bare letter)", (qq**2+1)**2*(qq**4+1)/(qq**4+qq**2+1)**2),
-        ("label B through weak vertex", 4*(qq**4+1)/(qq**4+qq**2+1)**2),
-        ("n<->p round trip, (3) sector", (qq**2+1)/(qq**4+qq**2+1)),
-        ("n<->p round trip, (2,1) sector", sp.lambdify(q, r21, "mpmath")(qq)),
-        ("n<->p round trip, whole N", mp.mpf(2)/3)]
-print("\n%-34s %-22s %-12s %-12s" % ("y3 reading", "value", "Q_b order-0", "Q_b tower"))
-for name, y in rows:
-    a = (pref*y*E00/Qc - 1)*100; b = (pref*y*E0t/Qc - 1)*100
-    print("%-34s %-22s %s %%    %s %%" % (name, mp.nstr(y, 15), mp.nstr(a, 6), mp.nstr(b, 6)))
-n_ok = sum(ok for _, ok in checks)
-print("\n%d/%d checks" % (n_ok, len(checks)))
-raise SystemExit(0 if n_ok == len(checks) else 1)
+with mp.workdps(max(40, mp.mp.dps)):
+    qq = mp.mpf(str(q_at()))
+    import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+    _cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = +_CODATA_M_E; Qc = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
+    hh = qq - 1/qq; pref = hh*(qq + 1/qq)/2
+    E00 = me/(qq*(qq - 1)); E0t = E00/(1 - (1 - 1/qq)**2)
+    rows = [("y_D (ruled, Markov z_D)", (qq**4+1)/(qq**2+1)**2),
+            ("cJ/2 (label B, bare letter)", (qq**2+1)**2*(qq**4+1)/(qq**4+qq**2+1)**2),
+            ("label B through weak vertex", 4*(qq**4+1)/(qq**4+qq**2+1)**2),
+            ("n<->p round trip, (3) sector", (qq**2+1)/(qq**4+qq**2+1)),
+            ("n<->p round trip, (2,1) sector", sp.lambdify(q, r21, "mpmath")(qq)),
+            ("n<->p round trip, whole N", mp.mpf(2)/3)]
+    print("\n%-34s %-22s %-12s %-12s" % ("y3 reading", "value", "Q_b order-0", "Q_b tower"))
+    for name, y in rows:
+        a = (pref*y*E00/Qc - 1)*100; b = (pref*y*E0t/Qc - 1)*100
+        print("%-34s %-22s %s %%    %s %%" % (name, mp.nstr(y, 15), mp.nstr(a, 6), mp.nstr(b, 6)))
+    n_ok = sum(ok for _, ok in checks)
+    print("\n%d/%d checks" % (n_ok, len(checks)))
+    raise SystemExit(0 if n_ok == len(checks) else 1)

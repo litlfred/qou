@@ -23,7 +23,7 @@
         3,
         3
       ],
-      "top_block_nu": 4.0
+      "top_block_nu": "4.0"
     },
     "+1/2 (spherical/Langer/spin)": {
       "offset": "0.5",
@@ -37,7 +37,7 @@
         4,
         2
       ],
-      "top_block_nu": 8.5
+      "top_block_nu": "8.5"
     },
     "-1/2 (unphysical branch)": {
       "offset": "-0.5",
@@ -51,17 +51,17 @@
         4,
         2
       ],
-      "top_block_nu": 7.5
+      "top_block_nu": "7.5"
     }
   },
   "integer_vs_half_spread": "0.9796650977514693633235498039840006091317317345242273809235137336697097",
   "verdict_robust": false,
   "scriptFile": "qbessel_reeb_order_justification.py",
-  "scriptHash": "d7407520adb8",
-  "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
-  "commitSha": "2a095cc44df17214b60329489f52ef4f191dec04",
+  "scriptHash": "2f055b67e683",
+  "scriptCommitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
+  "commitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
   "engine": "python",
-  "computedAt": "2026-12-20T16:35:02.642208+00:00",
+  "computedAt": "2026-12-23T07:34:40.162327+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

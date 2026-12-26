@@ -51,7 +51,7 @@ from pathlib import Path
 
 from mpmath import mp, mpf
 
-mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+_WORK_DPS = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 # --- recorded parameters (witness `parameters` block, verbatim) ---------------
 P = {
@@ -100,6 +100,11 @@ def mass(Z, N, phi1, phi2, phi3, *, m_p, m_n, m_e, alpha, beta2, beta3):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = mpf(P["q0"])
     m_e, m_p, m_n = mpf(P["m_e"]), mpf(P["m_p"]), mpf(P["m_n"])
     alpha, beta2 = mpf(P["alpha"]), mpf(P["beta2"])

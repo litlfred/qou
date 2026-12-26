@@ -21,13 +21,16 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-descent-condition"
   ],
+  "cites": [
+    "references/hartshorne-1977"
+  ],
   "tags": [
     "descent",
     "cocycle",
     "twisted",
     "yekutieli"
   ],
-  "leanRef": "qou:QOU.Torsion.descent_condition_of_lifts",
+  "leanRef": "qou:QOU.Torsion.descent_condition_of_sections",
   "text": "descent-condition.md",
   "leanSource": "descent-condition.lean",
   "provenance": "authored"

@@ -11,7 +11,7 @@ is a probability measure at q = 1 -- and at q = 1 ONLY.
 CORRECTED 2026-09-05.  This docstring first said it is also a measure
 "in the *asymmetric* q-integer convention", i.e. that the failure was a
 convention artifact.  That was WRONG and is retracted.  Measured at the
-proton q0, mp.dps = 60, with a q -> 1 control returning exactly 1.0 in
+proton q0 at 60 dps, with a q -> 1 control returning exactly 1.0 in
 both conventions (so both implementations are sound):
 
     n     balanced [k]=(q^k-q^-k)/(q-q^-1)     asymmetric [k]=(q^k-1)/(q-1)
@@ -208,7 +208,11 @@ def make_qdim(q: mp.mpf):
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP
 
     q = Q_MP

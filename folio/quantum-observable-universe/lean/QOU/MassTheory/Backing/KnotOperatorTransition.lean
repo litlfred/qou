@@ -39,7 +39,7 @@ theorem s1_mul_s1inv (h : R) : s1 h * s1inv h = 1 := by
 /-- **Partial `prop:knot-operator-transition`**: normal-form expansions of the five
 nucleon-addition operators, for any shift `c`. Dominant terms: `σ₀`, `L₋`, `L₋`,
 `e⁻`, `e⁻`, each with coefficient `1`; all other coefficients lie in `hR`. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/knot-operator-transition.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/knot-operator-transition.md
 theorem knot_operator_nf (h c : R) :
     s0 h * s1 h = nf h ![0, 0, 0, 0, 1, 0] ∧
     s0 h - (c * h) • e h = nf h ![-(c * h), 1, 0, 0, 0, 0] ∧

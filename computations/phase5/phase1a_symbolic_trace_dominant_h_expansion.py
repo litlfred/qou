@@ -179,70 +179,70 @@ def main():
         f_vals = []
         y_at_q0 = None
         chi_at_q0 = None
-        for qi_idx, qi in enumerate(q_points[:n_terms]):
-            qi_f = float(qi)
-            mp.mp.dps = 80
+        with mp.workdps(max(80, mp.mp.dps)):
+            for qi_idx, qi in enumerate(q_points[:n_terms]):
+                qi_f = float(qi)
 
-            y_val = y_lambda_wenzl_bridge_numeric(list(shape), qi, dps=80)
-            # NO FLOAT64 (bean qou-65qv): y_val above is taken at the exact qi
-            # while chi was taken at the float64 qi_f -- a layer straddle
-            # inside a single product. Both now use qi.
-            chi_val = chi_lambda_at_q(shape, qi)
+                y_val = y_lambda_wenzl_bridge_numeric(list(shape), qi, dps=80)
+                # NO FLOAT64 (bean qou-65qv): y_val above is taken at the exact qi
+                # while chi was taken at the float64 qi_f -- a layer straddle
+                # inside a single product. Both now use qi.
+                chi_val = chi_lambda_at_q(shape, qi)
 
-            product = mp.mpf(y_val) * mp.mpf(chi_val)
-            f_vals.append(product)
+                product = mp.mpf(y_val) * mp.mpf(chi_val)
+                f_vals.append(product)
 
-            if qi_idx == 0:
-                y_at_q0 = y_val
-                chi_at_q0 = chi_val
+                if qi_idx == 0:
+                    y_at_q0 = y_val
+                    chi_at_q0 = chi_val
 
         # Solve Vandermonde system: f(q_i) = Σ_k c_k · h_i^k
-        mp.mp.dps = 80
-        V = mp.matrix(n_terms, n_terms)
-        for i in range(n_terms):
-            for k in range(n_terms):
-                V[i, k] = h_points[i] ** k
-        rhs = mp.matrix(n_terms, 1)
-        for i in range(n_terms):
-            rhs[i] = f_vals[i]
+        with mp.workdps(max(80, mp.mp.dps)):
+            V = mp.matrix(n_terms, n_terms)
+            for i in range(n_terms):
+                for k in range(n_terms):
+                    V[i, k] = h_points[i] ** k
+            rhs = mp.matrix(n_terms, 1)
+            for i in range(n_terms):
+                rhs[i] = f_vals[i]
 
-        wall = time.time() - t1
+            wall = time.time() - t1
 
-        try:
-            coeffs = mp.lu_solve(V, rhs)
-            result = {
-                "partition": list(shape),
-                "d_lambda": d,
-                "wall_time_s": f"{wall:.2f}",
-                "y_at_q0": str(mp.nstr(y_at_q0, 20)),
-                "chi_at_q0": str(mp.nstr(mp.mpf(chi_at_q0), 20)),
-                "product_at_q0": str(mp.nstr(f_vals[0], 20)),
-                "h_coefficients": {},
-            }
+            try:
+                coeffs = mp.lu_solve(V, rhs)
+                result = {
+                    "partition": list(shape),
+                    "d_lambda": d,
+                    "wall_time_s": f"{wall:.2f}",
+                    "y_at_q0": str(mp.nstr(y_at_q0, 20)),
+                    "chi_at_q0": str(mp.nstr(mp.mpf(chi_at_q0), 20)),
+                    "product_at_q0": str(mp.nstr(f_vals[0], 20)),
+                    "h_coefficients": {},
+                }
 
-            print(f"    y_λ(q₀)  = {mp.nstr(y_at_q0, 12)}")
-            print(f"    χ^λ(q₀)  = {mp.nstr(mp.mpf(chi_at_q0), 12)}")
-            print(f"    y·χ(q₀)  = {mp.nstr(f_vals[0], 12)}")
-            print(f"    h-expansion:")
-            for k in range(n_terms):
-                c_k = coeffs[k]
-                result["h_coefficients"][str(k)] = str(mp.nstr(c_k, 20))
-                marker = " ◄" if k == 2 else ""
-                print(f"      c_{k} (h^{k}): {mp.nstr(c_k, 15)}{marker}")
-                if k == 2:
-                    h2_coeffs[shape] = c_k
-        except Exception as e:
-            result = {
-                "partition": list(shape),
-                "d_lambda": d,
-                "wall_time_s": f"{wall:.2f}",
-                "status": f"solve_failed: {e}",
-            }
-            print(f"    FAILED: {e}")
+                print(f"    y_λ(q₀)  = {mp.nstr(y_at_q0, 12)}")
+                print(f"    χ^λ(q₀)  = {mp.nstr(mp.mpf(chi_at_q0), 12)}")
+                print(f"    y·χ(q₀)  = {mp.nstr(f_vals[0], 12)}")
+                print(f"    h-expansion:")
+                for k in range(n_terms):
+                    c_k = coeffs[k]
+                    result["h_coefficients"][str(k)] = str(mp.nstr(c_k, 20))
+                    marker = " ◄" if k == 2 else ""
+                    print(f"      c_{k} (h^{k}): {mp.nstr(c_k, 15)}{marker}")
+                    if k == 2:
+                        h2_coeffs[shape] = c_k
+            except Exception as e:
+                result = {
+                    "partition": list(shape),
+                    "d_lambda": d,
+                    "wall_time_s": f"{wall:.2f}",
+                    "status": f"solve_failed: {e}",
+                }
+                print(f"    FAILED: {e}")
 
-        all_results.append(result)
-        print(f"    ({wall:.1f}s)")
-        print()
+            all_results.append(result)
+            print(f"    ({wall:.1f}s)")
+            print()
 
     # ── Summary ──────────────────────────────────────────────────
     print("=" * 70)

@@ -114,8 +114,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 
-mp.mp.dps = 50
-
 Q0_STR = "1.1099785827513808075916690956107688798744991218736"
 ME_MEV = "0.51099895069"          # CODATA 2022 (CAL-1)
 HBAR_EV_S = "6.582119569e-16"     # CODATA, exact by definition of the eV
@@ -125,6 +123,11 @@ Q_BETA_EXP_MEV = "0.78233"        # AME2020 neutron beta-decay Q-value
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print(" Is CAL-2's D_beta the neutron's decay width?  (bean qou-c66b, follow-up D)")
     print("=" * 78)

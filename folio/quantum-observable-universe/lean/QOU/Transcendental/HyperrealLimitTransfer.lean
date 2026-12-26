@@ -51,8 +51,7 @@
   > on day 1.  Any theorem proved *from those axioms alone* is therefore true of
   > that model too, and says nothing specific about birthdays.
 
-  `birthday_avg_le` in particular — documented in `Basic.lean` as "exactly Conway's
-  `{L | R}` recipe" and "genuinely independent of `birthday_add_le`" — is satisfied
+  `birthday_avg_le` in particular is satisfied
   here for the degenerate reason that its right-hand side is `≥ 1` and its left-hand
   side is `≤ 1`.  It constrains nothing under a bounded birthday.
 
@@ -208,7 +207,7 @@ noncomputable def surrealFieldHyperreal : BirthdayField.{0, 0} ℝ* where
   birthday_one := flatBirthday_one
   birthday_neg := flatBirthday_neg
   birthday_add_le := flatBirthday_add_le
-  birthday_avg_le := flatBirthday_avg_le
+  birthday_avg_le := fun x y _ _ => flatBirthday_avg_le x y
   birthday_ofReal_le_omega := flatBirthday_ofReal_le_omega
 
 /-! ## §3 — `SurrealLimitTransfer ℝ*` under the local instance

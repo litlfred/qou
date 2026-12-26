@@ -20,7 +20,7 @@ counts whether or not a transcendental number appears in it:
   transcendental  exp, log, π, sin/cos/…, Γ, rpow, cpow, dilog, Clausen, …
   limit           Tendsto, nhds, atTop, limUnder, CauchySeq, HasSum, tsum, ∑',
                   Summable, Multipliable, HasProd
-  calculus        deriv, HasDerivAt, Differentiable, ∫, integral, MeasureTheory,
+  calculus        deriv, HasDerivAt, Differentiable, MDifferentiable, ∫, integral, MeasureTheory,
                   AnalyticAt, holomorphy (DifferentiableOn ℂ)
   completion      Real.sqrt, √, sSup, iSup, LUB, CompleteSpace, NormedAlgebra ℂ
   topology        Continuous, ContinuousOn, IsCompact, Metric, ‖x‖ < 1
@@ -78,6 +78,7 @@ definition, not a same-named analytic definition elsewhere.
 """
 from __future__ import annotations
 import json, re, sys
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -95,15 +96,18 @@ DEBT = {
         r"|\b(?:Real\.|Complex\.|NNReal\.)?(?:rpow|cpow)_\w+"
         r"|\^\s*\(\(?[^()\n]*:\s*[ℝℂ]\)",
     "limit": r"\bTendsto\b|\bnhds\b|\batTop\b|\blimUnder\b|\bCauchySeq\b|\bHasSum\b|\btsum\b|∑'|∏'"
-        r"|\bSummable\b|\bMultipliable\b|\bHasProd\b|\bsummable_\w+|\btendsto_\w+|\bhasSum_\w+|\bFilter\.\w+",
-    "calculus": r"\bderiv\b|\bHasDerivAt\b|\bHasDerivWithinAt\b|\bDifferentiable\w*|\bintervalIntegral\b|∫"
+        r"|\bSummable\b|\bMultipliable\b|\bHasProd\b|\bsummable_\w+|\btendsto_\w+|\bhasSum_\w+|\bFilter\.\w+"
+        # the notations of `nhds` and of the filter quantifiers
+        r"|𝓝|∀ᶠ|∃ᶠ",
+    "calculus": r"\bderiv\b|\bHasDerivAt\b|\bHasDerivWithinAt\b|\bM?Differentiable\w*|\bintervalIntegral\b|∫"
         r"|\bintegral_\w+|\bMeasureTheory\b|\bAnalyticAt\b|\bAnalyticOn\w*|\bHasFPowerSeries\w*|\biteratedDeriv\b"
         r"|\bderiv_\w+|\bhasDerivAt_\w+|\bHasFDerivAt\w*|\bHasFDerivWithinAt\b|\bfderiv\w*|\bhasFDerivAt_\w+|→L\["
-        r"|\bgaussianReal\b|\bgaussianPDF\w*",
+        r"|\bgaussianReal\b|\bgaussianPDF\w*|\bMeromorphic\w*|∀ᵐ",
     "completion": r"\bReal\.sqrt\b|√|\bNNReal\.sqrt\b|\bsSup\b|\bsInf\b|\biSup\b|\biInf\b|⨆|⨅|\bIsLUB\b"
         r"|\bexists_isLUB\b|\bCompleteSpace\b|\bNormedAlgebra\s+ℂ|\bsqrt_\w+",
     "topology": r"\bdist\b|\bnndist\b|\bedist\b|\bdist_\w+|\bEuclideanGeometry\.\w+|\bEuclideanSpace\b"
-        r"|\bLinearIsometry\w*|\bIsometry\w*|\bIsometryEquiv\b|\bContinuous\w*|\bIsCompact\b|\bMetric\.\w+|\bIsOpen\b|\bIsClosed\b|\bcontinuous_\w+"
+        r"|\bIs(?:Prec|C)onnected\b|\bLinearIsometry\w*|\bIsometry\w*|\bIsometryEquiv\b|\bContinuous\w*|\bIsCompact\b|\bMetric\.\w+|\bIsOpen\b|\bIsClosed\b|\bcontinuous_\w+"
+        r"|\bIsEmbedding\b|\bIsInducing\b|\bIsOpenEmbedding\b|\bIsClosedEmbedding\b|\bHomeomorph\b|≃ₜ"
         r"|‖[^‖\n]{1,40}‖\s*<\s*1\b",
     # The norm is the archimedean absolute value (on ℂ it is √(re² + im²)); owner card
     # 2026-12-14 "Teach the audit real powers". `Complex.normSq` and `|x|` on an ordered
@@ -112,10 +116,13 @@ DEBT = {
 }
 RX = {k: re.compile(v) for k, v in DEBT.items()}
 OPEN_REAL = re.compile(r"^\s*open\b[^\n]*\b(?:Real|Complex)\b", re.M)
+OPEN_FOURIER = re.compile(r"^\s*open\b[^\n]*\bFourierTransform\b", re.M)
 BARE_PI = re.compile(r"(?<![\w.])π(?![\w])")
 # Under `open Real` / `open Complex` the functions are written bare: `sin θ`, `cos (π / m)`,
 # `exp x`. Counted only in a module that opens the namespace.
 BARE_TRIG = re.compile(r"(?<![\w.'])(?:sin|cos|tan|exp|log|arctan|arcsin|arccos|sinh|cosh|tanh|sqrt)(?![\w'₀-₉])")
+# Under `open FourierTransform` / `open scoped FourierTransform`, `𝓕` denotes the Fourier integral.
+BARE_FOURIER = re.compile(r"(?<![\w.])𝓕(?![\w])")
 CARRIER = re.compile(r"ℝ|ℂ|\bReal\b|\bComplex\b")
 DECL = re.compile(
     r"^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe)\s+)*"
@@ -130,6 +137,7 @@ MARKER = re.compile(r"Archimedean step:\s*(T[123])\s+`?([\w.'₀-₉]+)`?")
 VARIABLE = re.compile(r"^variable\b[^\n]*(?:\n[ \t]+[^\n]*)*", re.M)
 
 
+@lru_cache(maxsize=None)  # every module is scanned once per pass of the closure
 def strip_comments(src: str) -> str:
     out, i, depth, n = [], 0, 0, len(src)
     while i < n:
@@ -151,10 +159,13 @@ def strip_comments(src: str) -> str:
     return "".join(out)
 
 
-def debts(text: str, open_real: bool, reals: set[str] | None = None) -> list[str]:
+def debts(text: str, open_real: bool, reals: set[str] | None = None,
+          open_fourier: bool = False) -> list[str]:
     cls = {k for k, rx in RX.items() if rx.search(text)}
     if open_real and (BARE_PI.search(text) or BARE_TRIG.search(text)):
         cls.add("transcendental")
+    if open_fourier and BARE_FOURIER.search(text):
+        cls.add("calculus")
     if reals and real_power(text, reals):
         cls.add("transcendental")
     return sorted(cls)
@@ -345,8 +356,38 @@ def analytic_short_defs(defrx: re.Pattern | None) -> dict[str, set[str]]:
 IMPORT_T = re.compile(r"^import\s+(QOU\.Transcendental\.[\w.']+)", re.M)
 
 
-def short_rx(rel: str, raw: str, short: dict[str, set[str]]) -> re.Pattern | None:
-    names = set(short.get(rel, ()))
+NOTATION = re.compile(r'^\s*(?:(?:local|scoped)\s+)?notation\s+"([\w\'₀-₉]+)"\s*=>\s*([\w.\'₀-₉]+)\s*$', re.M)
+NAMESPACE = re.compile(r"^namespace\s+(\S+)", re.M)
+
+
+def analytic_full_names(defrx: re.Pattern | None) -> set[str]:
+    """Full names of the analytic definitions, of any length, for `notation "x" => Full.name`:
+    a statement written with such a notation names the definition."""
+    out: set[str] = set()
+    for p in sorted(TRANS.rglob("*.lean")):
+        ns = NAMESPACE.search(p.read_text(encoding="utf-8", errors="replace"))
+        for d in scan_module(p, defrx)["decls"]:
+            if d["side"] == "def-analytic":
+                out.add((ns.group(1) + "." if ns else "") + d["name"])
+    return out
+
+
+def qualified_short(full: set[str]) -> set[str]:
+    """`H3.vol` for the analytic definition `QOU.FluidDynamics.H3.vol`: a short, lowercase
+    analytic name written with its namespace qualifier. `_nameable` leaves the bare `vol` out
+    because it looks like a bound variable, but `H3.vol` cannot be one, so the qualified
+    spelling counts in every module."""
+    out: set[str] = set()
+    for f in full:
+        parts = f.split(".")
+        if len(parts) >= 2 and 2 <= len(parts[-1]) < 4 and not _nameable(parts[-1]):
+            out.add(".".join(parts[-2:]))
+    return out
+
+
+def short_rx(rel: str, raw: str, short: dict[str, set[str]], full: set[str] = frozenset()) -> re.Pattern | None:
+    names = set(short.get(rel, ())) | {tok for tok, target in NOTATION.findall(raw) if target in full}
+    names |= {q for q in qualified_short(full) if q in raw}
     for m in IMPORT_T.findall(raw):
         names |= short.get(m.replace(".", "/") + ".lean", set())
     if not names:
@@ -369,12 +410,13 @@ def scan_module(p: Path, defrx: re.Pattern | None = None, shortrx: re.Pattern | 
     code = strip_comments(raw)
     code = re.sub(r"^import\s+[^\n]*$", "", code, flags=re.M)
     open_real = bool(OPEN_REAL.search(code))
+    open_fourier = bool(OPEN_FOURIER.search(code))
     var_types: dict[str, bool] = {}
     for v in VARIABLE.finditer(code):
         g = v.group(0)
         var_types.update(typed_names(g[len("variable"):], header=True))
     var_reals = {n for n, r in var_types.items() if r}
-    ctx = any(debts(v.group(0), open_real, var_reals) for v in VARIABLE.finditer(code))
+    ctx = any(debts(v.group(0), open_real, var_reals, open_fourier) for v in VARIABLE.finditer(code))
     starts = [(m.start(), m.group(1), m.group(2), m.end()) for m in DECL.finditer(code)]
     stops = [m.start() for m in STOP.finditer(code)]
     decls = []
@@ -387,7 +429,8 @@ def scan_module(p: Path, defrx: re.Pattern | None = None, shortrx: re.Pattern | 
         stmt, proof = split_statement(body)
         local = typed_names(code[hdr:nxt], header=True)
         reals = {n for n in var_reals if local.get(n, True)} | {n for n, r in local.items() if r}
-        sd, pd = debts(stmt, open_real, reals), debts(proof, open_real, reals)
+        sd = debts(stmt, open_real, reals, open_fourier)
+        pd = debts(proof, open_real, reals, open_fourier)
         bound = bound_names(body) if defrx is not None else set()
         oa = frozenset(own_analytic)
         if defrx is not None and not sd and uses_definition(stmt, defrx, bound, own, oa):
@@ -427,11 +470,11 @@ def tally(mod: dict) -> dict:
 
 def scan_all() -> dict:
     defrx = _defrx(analytic_def_names())
-    short = analytic_short_defs(defrx)
+    short, full = analytic_short_defs(defrx), analytic_full_names(defrx)
     out = {}
     for p in sorted(TRANS.rglob("*.lean")):
         rel = p.relative_to(LEAN).as_posix()
-        out[rel] = scan_module(p, defrx, short_rx(rel, p.read_text(encoding="utf-8", errors="replace"), short))
+        out[rel] = scan_module(p, defrx, short_rx(rel, p.read_text(encoding="utf-8", errors="replace"), short, full))
     return out
 
 
@@ -553,6 +596,8 @@ def write_table(path: str, inv: dict) -> None:
 # powers and norms in a statement; the negatives are ring identities over ℝ, ℕ/ℤ powers,
 # casts `(n : ℝ)` of a natural number, and a floor or a ℕ-valued function in the exponent.
 SELFTEST = [
+    ("theorem t (f : ℂ → ℂ) (h : MeromorphicAt f 0) : MeromorphicAt f 0 := h", "archimedean"),
+    ("theorem t (P : ℂ → Prop) (h : ∀ᶠ y in 𝓝 0, P y) : P 0 := h.self_of_nhds", "archimedean"),
     ("theorem t (A θ : ℝ) (h : 0 < A) : A ^ θ = A ^ θ := rfl", "archimedean"),
     ("theorem t {t c : ℝ} : (2 : ℝ) ^ ((c - 1) / 2) * t = t := sorry", "archimedean"),
     ("theorem t (A : ℝ) : A ^ (-(1 : ℝ)) = A⁻¹ := sorry", "archimedean"),
@@ -575,6 +620,9 @@ SELFTEST = [
     ("def m (x q : ℝ) : ℕ := 0\ntheorem t (x q : ℝ) : x * q ^ (m x q) ≤ x := sorry", "algebraic"),
     ("theorem t (z : ℂ) (n : ℕ) : (z ^ n).re = (z ^ n).re := rfl", "algebraic"),
     ("theorem t (z : ℂ) : Complex.normSq z = z.re * z.re + z.im * z.im := sorry", "algebraic"),
+    ("open MeasureTheory Complex FourierTransform\ntheorem fourier_even_real {r : ℝ → ℝ} (h : ∀ x, r (-x) = r x) (u : ℝ) : conj (𝓕 (fun x => (r x : ℂ)) u) = 𝓕 (fun x => (r x : ℂ)) u := sorry", "archimedean"),
+    ("open scoped FourierTransform\ntheorem t (f : ℝ → ℂ) (u : ℝ) : 𝓕 f u = 𝓕 f u := rfl", "archimedean"),
+    ("def 𝓕 (x : ℝ) : ℝ := x\ntheorem t (x : ℝ) : 𝓕 x = x := rfl", "algebraic"),
 ]
 
 
@@ -595,7 +643,23 @@ def selftest() -> int:
         got = scan_module(p, _defrx({"tailTerm"}))["decls"][-1]["side"]
         if got != "algebraic":
             bad.append(f"  algebraic expected (own definition shadows), got {got}")
-    print("\n".join(bad) if bad else f"selftest ok ({len(SELFTEST) + 1} fixtures)")
+        # A statement written with `notation "e" => X.e` names the definition `X.e`.
+        p = Path(d) / "Notation.lean"
+        p.write_text('local notation "e" => X.e\ntheorem t (x : ℂ) : e (-x) = (e x)⁻¹ := sorry\n')
+        got = [scan_module(p, None, short_rx("", p.read_text(), {}, full))["decls"][-1]["side"] for full in ({"X.e"}, set())]
+        if got != ["archimedean", "algebraic"]:
+            bad.append(f"  notation: archimedean, algebraic expected, got {got}")
+        # A short analytic definition written with its namespace (`H3.vol`) names it in any
+        # module; the bare short name `vol` bound as a variable does not.
+        p = Path(d) / "Qualified.lean"
+        p.write_text("theorem t (S : Set X) : H3.vol S = H3.vol S := rfl\n")
+        q = Path(d) / "Bound.lean"
+        q.write_text("theorem t (vol : ℕ) : vol = vol := rfl\n")
+        full = {"QOU.FluidDynamics.H3.vol"}
+        got = [scan_module(f, None, short_rx("", f.read_text(), {}, full))["decls"][-1]["side"] for f in (p, q)]
+        if got != ["archimedean", "algebraic"]:
+            bad.append(f"  qualified short name: archimedean, algebraic expected, got {got}")
+    print("\n".join(bad) if bad else f"selftest ok ({len(SELFTEST) + 3} fixtures)")
     return 1 if bad else 0
 
 

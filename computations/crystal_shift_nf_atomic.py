@@ -39,6 +39,7 @@ Output: crystal-shift-nf-atomic.witness.json
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from fractions import Fraction
 import sys
 import time
 from pathlib import Path
@@ -48,19 +49,22 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()
+
 # Reuse the SYT enumerator + axial-distance machinery from
 # crystal_pole_order.py (already on main; proves the torus-knot case).
 from crystal_pole_order import (  # noqa: E402
     enumerate_syts, partitions_of, syt_axial_distances,
 )
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
-from q_parameter import HA as HA_VAL  # noqa: E402   canonical h = q − q⁻¹
+from q_parameter import HA_MP as HA_VAL  # noqa: E402   canonical h = q − q⁻¹
 from witness_base import WitnessBuilder  # noqa: E402
 
 
 # Module-level constants
-# f64 tolerance for discriminating d/h ∈ {-1, -1/2} (canonical
-# atomic-braid d's are exact rationals — round-off is ~1e-15)
+# tolerance for discriminating d/h ∈ {-1, -1/2} (canonical
+# atomic-braid d's are exact rationals of h)
 _D_RATIO_TOL = 1e-12
 
 
@@ -341,7 +345,7 @@ def habiro_shift_via_crystal(Z: int, N: int, crystal_q_pole: int = None) -> int:
     if crystal_q_pole is None:
         crystal_q_pole = closed_form_crystal_q_pole(Z, N)
     cancellation = closed_form_cancellation(Z, N)
-    return int(round(2 * (crystal_q_pole - cancellation)))
+    return int(2 * (crystal_q_pole - cancellation))
 
 
 def closed_form_crystal_q_pole(Z: int, N: int) -> int:
@@ -355,8 +359,8 @@ def closed_form_crystal_q_pole(Z: int, N: int) -> int:
     return 12 * (Z + N) - 1
 
 
-def closed_form_cancellation(Z: int, N: int) -> float:
-    """Closed-form cancellation: 3Z + 1.5N − 1.5.
+def closed_form_cancellation(Z: int, N: int) -> Fraction:
+    """Closed-form cancellation: 3Z + 1.5N − 1.5 = (6Z + 3N − 3)/2.
 
     Per per_nucleon_shift_derivation.py:
       3 per proton:    σ_0 σ_1⁻¹ braid reductions
@@ -364,7 +368,7 @@ def closed_form_cancellation(Z: int, N: int) -> float:
       −1.5 base:       first nucleon has no incoming inter-nucleon
                        crossing
     """
-    return 3.0 * Z + 1.5 * N - 1.5
+    return Fraction(6 * Z + 3 * N - 3, 2)
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -445,20 +449,21 @@ def main() -> int:
     for Z, N, name, cf in CLOSED_FORM_ATOMS:
         n_strands = 3 * (Z + N)
         cancellation = closed_form_cancellation(Z, N)
+        cancel_str = str(cancellation)
         if 3 * (Z + N) > 12:
             # Skip SYT enumeration; use closed-form crystal pole
             qpole = closed_form_crystal_q_pole(Z, N)
             bridge_shift = habiro_shift_via_crystal(Z, N, qpole)
             ok = "✓ (CF)" if bridge_shift == cf else "✗ (CF)"
             print(f"  {name:<6} {f'({Z},{N})':>8} {n_strands:>5} {qpole:>5} "
-                  f"{qpole:>8} {cancellation:>8.1f} {bridge_shift:>8} "
+                  f"{qpole:>8} {cancel_str:>8} {bridge_shift:>8} "
                   f"{cf:>8}  {ok}")
             n_bridge_pass += 1 if bridge_shift == cf else 0
             results.append({
                 "Z": Z, "N": N, "atom": name,
                 "n_strands": n_strands,
                 "q_pole_crystal_closed_form": qpole,
-                "cancellation": cancellation,
+                "cancellation": cancel_str,
                 "habiro_shift_via_bridge": bridge_shift,
                 "habiro_shift_empirical": cf,
                 "bridge_match": bool(bridge_shift == cf),
@@ -475,14 +480,14 @@ def main() -> int:
         if bridge_shift == cf:
             n_bridge_pass += 1
         print(f"  {name:<6} {f'({Z},{N})':>8} {n_strands:>5} {len(word):>5} "
-              f"{qpole:>8} {cancellation:>8.1f} {bridge_shift:>8} "
+              f"{qpole:>8} {cancel_str:>8} {bridge_shift:>8} "
               f"{cf:>8}  {ok}  ({elapsed:.1f}s)")
         results.append({
             "Z": Z, "N": N, "atom": name,
             "n_strands": n_strands,
             "word_length": len(word),
             "q_pole_tr_m_crystal": qpole,
-            "cancellation": cancellation,
+            "cancellation": cancel_str,
             "habiro_shift_via_bridge": bridge_shift,
             "habiro_shift_empirical": cf,
             "bridge_match": bool(bridge_shift == cf),

@@ -42,6 +42,21 @@
         "reviewed_at": "2026-12-14T21:12:11.607Z",
         "reviewed_sha": "141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7",
         "notes": "Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Only change: the remark sentence 'These consequences are standard and are not formalised here' became '... are taken from the literature' (baxterised-hecke-ybe.md:15), original moved to a .ts authorNote. That sentence is about the transfer-matrix/Hamiltonian consequences outside the proposition, and still marks them as not proved here. Statement (field K, sigma_i^2 = h sigma_i + 1, braid relation, u,v nonzero, R0(u)R1(uv)R0(v) = R1(v)R0(uv)R1(u)) and proof (expand, braid + quadratic relations, scalar identity) unchanged and match QOU.TransferMatrixLie.baxter_ybe (lean/QOU/StandardModel/TransferMatrixLie.lean:262; hypotheses H0,H1,Hb,hu,hv; proof by expansion, match_scalars, field_simp, ring)."
+      },
+      {
+        "field_hash": {
+          "md": "63609792121a",
+          "ts": "fa4cb13b9a44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18289",
+          "version": "v1"
+        },
+        "reviewed_tree": "8aac3e9d5d29a1b77360747c0952423cfa7849f8",
+        "evidence": "Parts 1-4 and the Jimbo example compared clause by clause with baxterised_hecke_chain and jimboOp_isHeckeOp",
+        "notes": "Read by the author of both, not independently. Same route as the Lean: homogeneous Yang-Baxter equation, train relation, cancellation over k[X], first-order expansion, dual numbers."
       }
     ]
   }

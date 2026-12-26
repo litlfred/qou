@@ -53,9 +53,9 @@ from qbeta_nz_even_series_fourone_probe import (  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_muon_at  # noqa: E402
 
-mp.mp.dps = 60
-SQRT3 = mp.sqrt(3)
-OMEGA = mp.exp(mp.mpc(0, 1) * mp.pi / 3)
+with mp.workdps(max(60, mp.mp.dps)):
+    SQRT3 = mp.sqrt(3)
+    OMEGA = mp.exp(mp.mpc(0, 1) * mp.pi / 3)
 
 
 def v_coeffs(r, N=64, kmax=9):
@@ -110,6 +110,11 @@ def G(m, l):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     print("=" * 78)
     print(" beyond the 2-jet: higher NZ jets + all-orders Φ on the winding lattice")
     print("=" * 78)
@@ -192,7 +197,10 @@ def main() -> int:
     wb.add_assertion("four_jet_ratio_exactly_one_sixth", str(bool(h2)), "True")
     wb.add_assertion("all_orders_sign_equals_2jet_arithmetic_sign", str(bool(h3)), "True")
     wb.add_assertion("higher_jets_percent_level_at_physical_scale", str(bool(h4)), "True")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "muon",
+        "q0AnchorReason": "evaluates NZ lattice all-orders probe at muon anchor q_muon_at(50)",
+    })
     print("\nwitness → qbeta-nz-lattice-all-orders.witness.json")
     ok = all([h1, h2, h3, h4])
     print("ALL ASSERTIONS PASS" if ok else "ASSERTION FAILURE")

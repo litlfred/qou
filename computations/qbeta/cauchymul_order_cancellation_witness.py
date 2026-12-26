@@ -64,8 +64,6 @@ from fractions import Fraction
 
 import mpmath as mp
 
-mp.mp.dps = 60
-
 import os
 import subprocess
 
@@ -103,11 +101,17 @@ def log_q_abs(x: int, q: int) -> int:
 
 def _rat(fr: Fraction) -> dict:
     """An exact rational as both "p/q" and a 50-digit decimal (see qborel probe)."""
-    return {"exact": f"{fr.numerator}/{fr.denominator}",
-            "decimal": mp.nstr(mp.mpf(fr.numerator) / mp.mpf(fr.denominator), 50)}
+    with mp.workdps(max(60, mp.mp.dps)):
+        dec = mp.nstr(mp.mpf(fr.numerator) / mp.mpf(fr.denominator), 50)
+    return {"exact": f"{fr.numerator}/{fr.denominator}", "decimal": dec}
 
 
 def main() -> None:
+    with mp.workdps(max(60, mp.mp.dps)):
+        _main()
+
+
+def _main() -> None:
     a, b, prod = build_witness(Q, N)
 
     product_is_unit = prod[0] == 1 and all(v == 0 for v in prod[1:])

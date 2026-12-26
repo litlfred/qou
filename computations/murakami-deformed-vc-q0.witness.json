@@ -4,7 +4,7 @@
   "audit_only": true,
   "tier": "scope-(a) numerical falsification (no fit; not wired; \u03bc\u2013p NOT resolved)",
   "precision_dps": 60,
-  "timestamp": "2026-12-20T21:53:50.744973+00:00",
+  "timestamp": "2026-12-22T23:47:11.503544+00:00",
   "inputs": {
     "q0_muon_pin": "1.10997859564273904668179512938",
     "q0_proton_pin": "1.10997858275138",
@@ -91,8 +91,8 @@
   },
   "overall_verdict": "No anchor-free categorical N-selection currently exists (scope-(a)). B1: undeformed Vol(4\u2081) is q-independent \u21d2 anchor inversion. B3: substrate-matched u=N\u00b7t\u22122\u03c0ik forces |u|\u22652\u03c0 (off-component, #3704); q0=exp(2\u03c0/N) needs the non-integer N=60.218, nearest integer N=60 misses by 3.8e5 ppb (~33000\u00d7 the 11.5 ppb tension); tuning N is a fit. This is scope-(a) (the construction ALONE fails), NOT scope-(b): no proved invariant forbids a future substrate-functor level datum with a small-complex u (the meridian-side surviving direction #3704 flags).",
   "witness": {
-    "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
-    "scriptHash": "27cf00dd6b2ff5f0"
+    "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+    "scriptHash": "babd85bf9aa5dec7"
   },
   "refs": [
     "docs/audits/2026-07-17-mu-p-pin-sensitivity-map.md",
@@ -101,13 +101,13 @@
     "computations/qbeta/qbeta_c3_mq0_nk_scan.py"
   ],
   "scriptFile": "murakami_deformed_vc_q0.py",
-  "scriptHash": "27cf00dd6b2f",
-  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "scriptHash": "babd85bf9aa5",
+  "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+  "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
   "engine": "mpmath",
-  "computedAt": "2026-12-20T21:53:51.408740+00:00",
+  "computedAt": "2026-12-22T23:47:11.606783+00:00",
   "durationMs": 0,
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "q0Anchor": "comparison",
   "q0Values": {
     "muon": "1.109978595642739046681795129380001752700065561029012",

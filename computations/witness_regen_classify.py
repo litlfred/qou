@@ -556,74 +556,86 @@ def classify(old: dict, new: dict, script=None, resolve=None) -> dict:
 # observed on a real witness (the braid-encoding-audit -h/2 flip, the
 # deuteron engine-label case) so the verdict logic is pinned against it.
 # Loading them from a witness would delete what the test tests.
+_Q_MUON_STR = "1.1099785955573347"
+_Q_PROTON_STR = "1.1099785827513808"
+_Q_MUON_F = float(_Q_MUON_STR)
+_Q_PROTON_F = float(_Q_PROTON_STR)
+_H_MUON_F = _Q_MUON_F - 1.0 / _Q_MUON_F
+_H_PROTON_F = _Q_PROTON_F - 1.0 / _Q_PROTON_F
+_NEG_HALF_H_MUON_F = -_H_MUON_F / 2.0
+_NEG_HALF_H_PROTON_F = -_H_PROTON_F / 2.0
+# Synthetic 182 ppm crossing-convention move (exceeds 1e-5 collateral bound).
+_TRM_CONV_OLD = 55 / 1000
+_TRM_CONV_NEW = _TRM_CONV_OLD * (1 + 182e-6)
+
 CASES = [
     ("declaration only", {}, {}, True, "DECLARED"),
     ("nothing at all", {"a": 1}, {"a": 1}, False, "NOCHANGE"),
     ("clean anchor migration",
-     {"q0": "1.1099785955573347", "x": 0.20906032199559366},
-     {"q0": "1.1099785827513808", "x": 0.20906029879563937}, False,
+     {"q0": _Q_MUON_STR, "x": _H_MUON_F},
+     {"q0": _Q_PROTON_STR, "x": _H_PROTON_F}, False,
      "ANCHOR_MIGRATION"),
     # The real braid-encoding-audit shape: -h/2 either side of the flip.
     ("braid-encoding-audit shape",
-     {"q0": "1.1099785955573347", "d": -0.10453016099779683},
-     {"q0": "1.1099785827513808", "d": -0.10453014939781968}, False,
+     {"q0": _Q_MUON_STR, "d": _NEG_HALF_H_MUON_F},
+     {"q0": _Q_PROTON_STR, "d": _NEG_HALF_H_PROTON_F}, False,
      "ANCHOR_MIGRATION"),
     ("movement with NO anchor flip is never waved through",
-     {"x": 0.05534834587669884}, {"x": 0.055358426266783106}, False, "VALUES"),
+     {"x": _TRM_CONV_OLD}, {"x": _TRM_CONV_NEW}, False, "VALUES"),
     # 182 ppm crossing-convention change, WITH a flip present: still rejected,
     # because it exceeds the collateral bound. This is the case the bound is
     # sized for.
     ("crossing-convention shift is not an anchor migration",
-     {"q0": "1.1099785955573347", "tr_M": 0.05534834587669884},
-     {"q0": "1.1099785827513808", "tr_M": 0.055358426266783106}, False,
+     {"q0": _Q_MUON_STR, "tr_M": _TRM_CONV_OLD},
+     {"q0": _Q_PROTON_STR, "tr_M": _TRM_CONV_NEW}, False,
      "VALUES"),
     ("reverse flip (proton -> muon) is rejected",
-     {"q0": "1.1099785827513808"}, {"q0": "1.1099785955573347"}, False, "VALUES"),
+     {"q0": _Q_PROTON_STR}, {"q0": _Q_MUON_STR}, False, "VALUES"),
     ("string field changing alongside a flip is rejected",
-     {"q0": "1.1099785955573347", "note": "a"},
-     {"q0": "1.1099785827513808", "note": "b"}, False, "VALUES"),
+     {"q0": _Q_MUON_STR, "note": "a"},
+     {"q0": _Q_PROTON_STR, "note": "b"}, False, "VALUES"),
     # The deuteron case: a real anchor migration that the classifier rejected
     # because `engine` moved from the fallback label to the native one.
     ("engine label moving does not veto an anchor migration",
-     {"q0": "1.1099785955573347", "engine": "python", "x": 0.20906032199559366},
-     {"q0": "1.1099785827513808", "engine": "pyhecke_native",
-      "x": 0.20906029879563937}, False, "ANCHOR_MIGRATION"),
+     {"q0": _Q_MUON_STR, "engine": "python", "x": _H_MUON_F},
+     {"q0": _Q_PROTON_STR, "engine": "pyhecke_native",
+      "x": _H_PROTON_F}, False, "ANCHOR_MIGRATION"),
     # ...but a convention change still must not.
     ("convention change is never an anchor migration",
-     {"q0": "1.1099785955573347", "convention": "averaged-crossings"},
-     {"q0": "1.1099785827513808",
+     {"q0": _Q_MUON_STR, "convention": "averaged-crossings"},
+     {"q0": _Q_PROTON_STR,
       "convention": "colour-weighted-averaged-crossing"}, False, "VALUES"),
     ("q0Anchor label muon -> proton is evidence, not a veto",
-     {"q0Anchor": "muon", "x": 0.20906032199559366},
-     {"q0Anchor": "proton", "x": 0.20906029879563937}, False,
+     {"q0Anchor": "muon", "x": _H_MUON_F},
+     {"q0Anchor": "proton", "x": _H_PROTON_F}, False,
      "ANCHOR_MIGRATION"),
     ("q0Anchor proton -> muon is a reverse flip",
      {"q0Anchor": "proton"}, {"q0Anchor": "muon"}, False, "VALUES"),
     ("q0Anchor resolving ambiguous -> proton is a gain, not movement",
-     {"q0": "1.1099785955573347", "q0Anchor": "ambiguous",
-      "x": 0.20906032199559366},
-     {"q0": "1.1099785827513808", "q0Anchor": "proton",
-      "x": 0.20906029879563937}, False, "ANCHOR_MIGRATION"),
+     {"q0": _Q_MUON_STR, "q0Anchor": "ambiguous",
+      "x": _H_MUON_F},
+     {"q0": _Q_PROTON_STR, "q0Anchor": "proton",
+      "x": _H_PROTON_F}, False, "ANCHOR_MIGRATION"),
     ("losing a definite anchor label is rejected",
-     {"q0": "1.1099785955573347", "q0Anchor": "proton"},
-     {"q0": "1.1099785827513808", "q0Anchor": "ambiguous"}, False, "VALUES"),
+     {"q0": _Q_MUON_STR, "q0Anchor": "proton"},
+     {"q0": _Q_PROTON_STR, "q0Anchor": "ambiguous"}, False, "VALUES"),
     # The 4He shape: by_partition reordered and each entry gains `dim`.
     # Positional addressing misaligned all entries and vetoed on
     # by_partition[0].dim; identity addressing compares like with like.
     ("reordered list of records is not movement",
-     {"q0": "1.1099785955573347",
+     {"q0": _Q_MUON_STR,
       "by_partition": [{"partition": [2], "chi": 1.0},
                        {"partition": [1, 1], "chi": 2.0}]},
-     {"q0": "1.1099785827513808",
+     {"q0": _Q_PROTON_STR,
       "by_partition": [{"partition": [1, 1], "chi": 2.0, "dim": 1},
                        {"partition": [2], "chi": 1.0, "dim": 1}]},
      False, "ANCHOR_MIGRATION"),
     # ...but a real move inside a reordered list must still be caught.
     ("reordered list hiding a real move is still caught",
-     {"q0": "1.1099785955573347",
+     {"q0": _Q_MUON_STR,
       "by_partition": [{"partition": [2], "chi": 1.0},
                        {"partition": [1, 1], "chi": 2.0}]},
-     {"q0": "1.1099785827513808",
+     {"q0": _Q_PROTON_STR,
       "by_partition": [{"partition": [1, 1], "chi": 2.5},
                        {"partition": [2], "chi": 1.0}]},
      False, "VALUES"),
@@ -635,17 +647,17 @@ CASES = [
     ("an addition alongside a real move is still VALUES",
      {"x": 1.0}, {"x": 2.0, "producer": "p.py"}, False, "VALUES"),
     ("prose changing is not a value change",
-     {"q0": "1.1099785955573347", "description": "old prose",
-      "x": 0.20906032199559366},
-     {"q0": "1.1099785827513808", "description": "new prose",
-      "x": 0.20906029879563937}, False, "ANCHOR_MIGRATION"),
+     {"q0": _Q_MUON_STR, "description": "old prose",
+      "x": _H_MUON_F},
+     {"q0": _Q_PROTON_STR, "description": "new prose",
+      "x": _H_PROTON_F}, False, "ANCHOR_MIGRATION"),
     ("but convention changing still is",
-     {"q0": "1.1099785955573347", "convention": "averaged-crossings"},
-     {"q0": "1.1099785827513808",
+     {"q0": _Q_MUON_STR, "convention": "averaged-crossings"},
+     {"q0": _Q_PROTON_STR,
       "convention": "colour-weighted-averaged-crossing"}, False, "VALUES"),
     ("a removed field is a loss, not churn",
-     {"q0": "1.1099785955573347", "producer": "p.py", "x": 0.20906032199559366},
-     {"q0": "1.1099785827513808", "x": 0.20906029879563937}, False, "VALUES"),
+     {"q0": _Q_MUON_STR, "producer": "p.py", "x": _H_MUON_F},
+     {"q0": _Q_PROTON_STR, "x": _H_PROTON_F}, False, "VALUES"),
     ("duplicate identities fall back to index addressing",
      {"rows": [{"name": "a", "v": 1}, {"name": "a", "v": 2}]},
      {"rows": [{"name": "a", "v": 1}, {"name": "a", "v": 2}]},
@@ -681,21 +693,21 @@ def _anchor_stub(anchor):
 # 1e-5 bound is pinned between them.
 INFERRED_CASES = [
     ("no q0 field + proton producer + anchor-sized move is INFERRED",
-     {"scriptFile": "p.py", "x": 0.20906032199559366},
-     {"scriptFile": "p.py", "x": 0.20906029879563937},
+     {"scriptFile": "p.py", "x": _H_MUON_F},
+     {"scriptFile": "p.py", "x": _H_PROTON_F},
      _anchor_stub("proton"), "ANCHOR_MIGRATION_INFERRED"),
     # The negative the bound exists for: same shape, convention magnitude.
     ("a convention-sized move (1.8e-4) is NOT inferred",
-     {"scriptFile": "p.py", "tr_M": 0.05534834587669884},
-     {"scriptFile": "p.py", "tr_M": 0.055358426266783106},
+     {"scriptFile": "p.py", "tr_M": _TRM_CONV_OLD},
+     {"scriptFile": "p.py", "tr_M": _TRM_CONV_NEW},
      _anchor_stub("proton"), "VALUES"),
     # The negative that keeps the strict path strict: evidence could have been
     # there. It is not, and its absence is not an invitation to infer.
     ("a witness WITH a q0 field still takes the strict path",
-     {"scriptFile": "p.py", "q0": "1.1099785827513808",
-      "x": 0.20906032199559366},
-     {"scriptFile": "p.py", "q0": "1.1099785827513808",
-      "x": 0.20906029879563937},
+     {"scriptFile": "p.py", "q0": _Q_PROTON_STR,
+      "x": _H_MUON_F},
+     {"scriptFile": "p.py", "q0": _Q_PROTON_STR,
+      "x": _H_PROTON_F},
      _anchor_stub("proton"), "VALUES",
      # Still the strict path (no inferred migration) -- but the reason now
      # comes from the sub-float64 gate, which names the field and magnitude
@@ -703,53 +715,53 @@ INFERRED_CASES = [
      # shares.
      "x moved 1.11e-07, above the 1e-12 sub-float64 floor"),
     ("a q0 field that moves the WRONG way is not rescued by inference",
-     {"scriptFile": "p.py", "q0": "1.1099785827513808"},
-     {"scriptFile": "p.py", "q0": "1.1099785955573347"},
+     {"scriptFile": "p.py", "q0": _Q_PROTON_STR},
+     {"scriptFile": "p.py", "q0": _Q_MUON_STR},
      _anchor_stub("proton"), "VALUES"),
     # An ideal_muon producer keeps the muon pin, so a re-run re-anchors nothing.
     ("a muon-anchored producer is never an inferred migration",
-     {"scriptFile": "p.py", "x": 0.20906032199559366},
-     {"scriptFile": "p.py", "x": 0.20906029879563937},
+     {"scriptFile": "p.py", "x": _H_MUON_F},
+     {"scriptFile": "p.py", "x": _H_PROTON_F},
      _anchor_stub("muon"), "VALUES",
      "p.py resolves to muon anchor, not proton"),
     ("an ambiguous producer is never an inferred migration",
-     {"scriptFile": "p.py", "x": 0.20906032199559366},
-     {"scriptFile": "p.py", "x": 0.20906029879563937},
+     {"scriptFile": "p.py", "x": _H_MUON_F},
+     {"scriptFile": "p.py", "x": _H_PROTON_F},
      _anchor_stub("ambiguous"), "VALUES"),
     # Degrading to VALUES is the required failure mode when the resolver is
     # unavailable (no qou_substrate on the path) or the witness names no
     # producer. Never a permissive default.
     ("an unresolvable anchor degrades to VALUES",
-     {"scriptFile": "p.py", "x": 0.20906032199559366},
-     {"scriptFile": "p.py", "x": 0.20906029879563937},
+     {"scriptFile": "p.py", "x": _H_MUON_F},
+     {"scriptFile": "p.py", "x": _H_PROTON_F},
      _anchor_stub(None), "VALUES",
      "p.py resolves to no anchor, not proton"),
     ("a witness naming no producer cannot be inferred",
-     {"x": 0.20906032199559366}, {"x": 0.20906029879563937},
+     {"x": _H_MUON_F}, {"x": _H_PROTON_F},
      _anchor_stub("proton"), "VALUES", "witness names no producer"),
     # A non-numeric move has no magnitude, so the bound cannot exclude it.
     ("a non-numeric move alongside a bounded one is not inferred",
-     {"scriptFile": "p.py", "x": 0.20906032199559366, "note": "a"},
-     {"scriptFile": "p.py", "x": 0.20906029879563937, "note": "b"},
+     {"scriptFile": "p.py", "x": _H_MUON_F, "note": "a"},
+     {"scriptFile": "p.py", "x": _H_PROTON_F, "note": "b"},
      _anchor_stub("proton"), "VALUES", "non-numeric move at note"),
     ("a convention flip with no q0 field is not inferred",
      {"scriptFile": "p.py", "convention": "colour-blind"},
      {"scriptFile": "p.py", "convention": "colour-weighted"},
      _anchor_stub("proton"), "VALUES"),
     ("just inside the collateral bound is inferred",
-     {"scriptFile": "p.py", "x": 1.0}, {"scriptFile": "p.py", "x": 1.000009},
+     {"scriptFile": "p.py", "x": 1.0}, {"scriptFile": "p.py", "x": 1.0 + 9e-6},
      _anchor_stub("proton"), "ANCHOR_MIGRATION_INFERRED"),
     # The decline must name the bound gate it actually failed, NOT the outer
     # "no flip" condition — the distinction that made wave 3's 50 VALUES
     # unreadable and forced a second run to recover.
     ("just outside the collateral bound is not",
-     {"scriptFile": "p.py", "x": 1.0}, {"scriptFile": "p.py", "x": 1.00002},
+     {"scriptFile": "p.py", "x": 1.0}, {"scriptFile": "p.py", "x": 1.0 + 2e-5},
      _anchor_stub("proton"), "VALUES",
      "x moved 2e-05, above the 1e-05 anchor bound"),
     # One field inside the bound must not carry another that is outside it.
     ("one out-of-bound field vetoes the whole diff",
      {"scriptFile": "p.py", "x": 1.0, "y": 1.0},
-     {"scriptFile": "p.py", "x": 1.000009, "y": 1.01},
+     {"scriptFile": "p.py", "x": 1.0 + 9e-6, "y": 1.01},
      _anchor_stub("proton"), "VALUES"),
     # Metadata-only churn stays NOCHANGE; inference must not manufacture a
     # verdict out of a diff that has no moved fields at all.
@@ -769,12 +781,12 @@ INFERRED_CASES = [
      _anchor_stub("proton"), "SUBFLOAT_MOVE"),
     # ── PRECISION_GAIN: the f64 -> 50-dps upgrade ───────────────────────────
     ("q0 gaining its missing digits is a sub-float64 move",
-     {"scriptFile": "p.py", "constants.q_0": "1.1099785827513808"},
+     {"scriptFile": "p.py", "constants.q_0": _Q_PROTON_STR},
      {"scriptFile": "p.py",
       "constants.q_0": "1.1099785827513808075916690956107688798744991218736"},
      _anchor_stub("proton"), "SUBFLOAT_MOVE"),
     ("a derived value moving at the f64 floor is a sub-float64 move",
-     {"scriptFile": "p.py", "x": 1.0}, {"scriptFile": "p.py", "x": 1.0000000000001},
+     {"scriptFile": "p.py", "x": 1.0}, {"scriptFile": "p.py", "x": 1.0 + 1e-13},
      _anchor_stub("proton"), "SUBFLOAT_MOVE"),
     # The case this bound exists to EXCLUDE. A near-degenerate argmax decided
     # by float noise flipped when the noise was removed -- a real finding, and
@@ -784,8 +796,8 @@ INFERRED_CASES = [
      {"scriptFile": "p.py", "per_n.13.argmax_shape[1]": 4},
      _anchor_stub("proton"), "VALUES"),
     ("an anchor-sized move is far too big to be sub-float64",
-     {"scriptFile": "p.py", "q0": "1.1099785827513808", "x": 0.20906032199559366},
-     {"scriptFile": "p.py", "q0": "1.1099785827513808", "x": 0.20906029879563937},
+     {"scriptFile": "p.py", "q0": _Q_PROTON_STR, "x": _H_MUON_F},
+     {"scriptFile": "p.py", "q0": _Q_PROTON_STR, "x": _H_PROTON_F},
      _anchor_stub("proton"), "VALUES"),
     ("a non-numeric move has no magnitude, so never sub-float64",
      {"scriptFile": "p.py", "note": "a"}, {"scriptFile": "p.py", "note": "b"},
@@ -836,7 +848,7 @@ def self_test() -> int:
     auto_kept = {"DECLARED", "ANCHOR_MIGRATION"}
     ok = ("ANCHOR_MIGRATION_INFERRED" not in auto_kept
           and classify({"scriptFile": "p.py", "x": 1.0},
-                       {"scriptFile": "p.py", "x": 1.000009},
+                       {"scriptFile": "p.py", "x": 1.0 + 9e-6},
                        resolve=_anchor_stub("proton"))["verdict"] not in auto_kept)
     fails += not ok
     print(f"  {'ok  ' if ok else 'FAIL'}  the inferred verdict is not one the "

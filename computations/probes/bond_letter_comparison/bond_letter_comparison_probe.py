@@ -16,8 +16,11 @@ from fractions import Fraction as Fr
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
 from qou_substrate.witness import atomic_write_json
 from sympy import lambdify, symbols
+
+set_compute_dps(max(50, mp.mp.dps))
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "bond_word_options"))
@@ -25,7 +28,6 @@ sys.path.insert(0, str(HERE.parents[1] / "substrate"))
 from hecke_exact import P, Rep, V  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 
-mp.mp.dps = 50
 Q0 = +Q_MP
 qs = symbols("q")
 N = 6

@@ -1,6 +1,6 @@
 {
   "schema": "qou-witness/v1",
-  "computedAt": "2026-11-20T15:10:01.456232+00:00",
+  "computedAt": "2026-12-23T06:34:01.487704+00:00",
   "computation": "rev_coefficient_slack_is_the_pair_term_probe.py",
   "bean": "qou-hok7",
   "anchor": "physical_proton",
@@ -169,5 +169,8 @@
       "detail": "excess/sqrt n rises to n=300 then falls at n=630. The search is a HEURISTIC local search whose quality degrades with n (its own #7279 header says a failure to find a better shape does not lower the upper bound), so a turnover at the LARGEST n is more likely search degradation than a mathematical fact. Do not read the excess as converging to ~1.02, and do not read it as vanishing either \u2014 5 points, all at triangular n, cannot separate a multiplicative excess from an additive O(sqrt n) one"
     }
   ],
-  "verdict": "The bracket's 1.71x width is the single term E_2 per row, discarded by the bound's R <= (l-1)C step. Open problem relocated to a pair-term lower bound under the energy trade-off. NOT established: that the true coefficient is A*sqrt2."
+  "verdict": "The bracket's 1.71x width is the single term E_2 per row, discarded by the bound's R <= (l-1)C step. Open problem relocated to a pair-term lower bound under the energy trade-off. NOT established: that the true coefficient is A*sqrt2.",
+  "engine": "python",
+  "scriptHash": "e1231ab4ffd1",
+  "commitSha": "59720b840120ebd39a9be0cac2c8c49802af3368"
 }

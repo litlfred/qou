@@ -164,7 +164,8 @@ def _build_muon_anchor_overrides(_anchor_val: str) -> dict[str, object]:
         try:
             import mpmath as _mp
             # Owner directive 2026-07-06: "global dps 50 for compute accuracy".
-            _mp.mp.dps = max(_mp.mp.dps, 50)
+            from qou_substrate.precision import set_compute_dps as _set_compute_dps
+            _set_compute_dps(max(_mp.mp.dps, 50))
             # ── the _MP family is built at >= 70, not at the 50 above ──────
             # (2026-09-19, bean `qou-5eg1`).
             with _mp.workdps(max(_mp.mp.dps, 70)):

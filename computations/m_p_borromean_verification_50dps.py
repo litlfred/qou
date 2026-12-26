@@ -183,8 +183,7 @@ from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 # `record_upstream` in qou_substrate.witness for why it is not global.
 _UPSTREAM_RECORDS: list = []
 
-set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 80)
+set_compute_dps(80)
 
 # Substrate q_0 at >=80 dps and upstream validation/canonical-mass witnesses
 Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)

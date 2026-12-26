@@ -90,26 +90,27 @@ sys.path.insert(0, str(HERE))
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 100
+_WORK_DPS = 100
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402 — canonical q_0 source
 from experimental_constants import (  # noqa: E402 — CODATA single source
     M_E_MEV, M_P_MEV, Q_NEUTRON_MEV,
 )
 
-# Substrate
-Q = Q_MP
-H = Q - mp.mpf(1) / Q
-HBAR_Q = (Q - mp.mpf(1)) / Q
-G = mp.catalan
-VOL_B3 = 8 * mp.catalan  # = Vol(Borromean rings complement), 8·G via Adams 1985
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    # Substrate
+    Q = Q_MP
+    H = Q - mp.mpf(1) / Q
+    HBAR_Q = (Q - mp.mpf(1)) / Q
+    G = mp.catalan
+    VOL_B3 = 8 * mp.catalan  # = Vol(Borromean rings complement), 8·G via Adams 1985
 
-# CODATA (single source — experimental_constants); m_n derived via 3-input scheme
-M_E = mp.mpf(M_E_MEV)
-M_P = mp.mpf(M_P_MEV)
-M_N = M_P + mp.mpf(Q_NEUTRON_MEV) + M_E
+    # CODATA (single source — experimental_constants); m_n derived via 3-input scheme
+    M_E = mp.mpf(M_E_MEV)
+    M_P = mp.mpf(M_P_MEV)
+    M_N = M_P + mp.mpf(Q_NEUTRON_MEV) + M_E
 
-LAM_P_TARGET = (M_P / M_E) * HBAR_Q**2 / VOL_B3
+    LAM_P_TARGET = (M_P / M_E) * HBAR_Q**2 / VOL_B3
 
 
 def qint(n):
@@ -117,6 +118,11 @@ def qint(n):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     w = WitnessBuilder("lambda-scale-proof-step4-h4-remainder", engine="mpmath")
     w.set_description(
         "Proof Step 4 of conj:lambda-scale-substrate-form — "

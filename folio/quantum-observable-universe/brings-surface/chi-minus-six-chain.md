@@ -10,7 +10,7 @@ $$
   \chi(M_0, V) = d + r(1 - g) = 0 + 2(1 - g) = 2 - 2g
 $$
 
-**Step 4: The obstructions do not fix the genus.** In the Kummer reading of item 3 of [QU-to-QOU](#thm:qu-to-qou), the obstruction to an $n$-th root is a class $\kappa_n \in H^2(M_0, \mu_n)$. This group is $\mathbb{Z}/n$ for every closed connected oriented surface, the sphere included. On the unit tangent bundle $\kappa_n$ is $2 - 2g$ modulo $n$, so $\kappa_n \neq 0$ exactly at the levels $n \nmid 2 - 2g$. Asking for a nonzero obstruction at some level therefore excludes only $g = 1$. The sphere has nonzero obstructions at every $n \geq 3$.
+**Step 4: The obstructions do not fix the genus.** In the Kummer reading of item 3 of the [structural properties of a QOU](#thm:qu-to-qou), the obstruction to an $n$-th root is a class $\kappa_n \in H^2(M_0, \mu_n)$. This group is $\mathbb{Z}/n$ for every closed connected oriented surface, the sphere included. On the unit tangent bundle $\kappa_n$ is $2 - 2g$ modulo $n$, so $\kappa_n \neq 0$ exactly at the levels $n \nmid 2 - 2g$. Asking for a nonzero obstruction at some level therefore excludes only $g = 1$. The sphere has nonzero obstructions at every $n \geq 3$.
 
 **Step 5: The symmetry $S_5$ and the least genus fix $g = 4$.** The first choice is that $M_0$ is the surface of a finite connected map on which $S_5$ acts freely on the darts. Every such surface has $g \geq 4$; this is proved in Lean, with no assumption on the number of orbits of darts. The second choice is to take the least genus, $g = 4$, which Bring's surface attains. Neither choice is derived from the QOU triple.
 

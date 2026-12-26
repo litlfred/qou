@@ -35,7 +35,7 @@ uniqueness arg). If false, the binding-link path is refuted just
 like the whole-atom path; back to drawing board.
 
 Ref: docs/coordination/2026-06-02-m-p-linking-weight-and-binding-link-scope.md
-Ref: folio/quantum-observable-universe/mass-theory/conj-canonical-knot-id-sdp.md
+Ref: folio/quantum-observable-universe/mass-archimedean-realisation/conj-canonical-knot-id-sdp.md
 Ref: docs/audits/2026-06-02-subgoal-1-sdp-canonical-knot-run.md
 """
 from __future__ import annotations
@@ -214,7 +214,10 @@ def main() -> int:
         tolerance=0,
         source="Structural-decomposition hypothesis (Topic 3)",
     )
-    out = w_out.save()
+    out = w_out.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates binding-link PSD feasibility at canonical proton anchor q_at() / q_parameter",
+    })
     print(f"\n  Witness: {out.name}")
     return 0 if (hopf_result and hopf_result.get("all_psd")) else 1
 

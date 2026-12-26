@@ -33,7 +33,6 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from mpmath import mpf  # noqa: E402
 
-mp.mp.dps = max(mp.mp.dps, 80)
 
 from qou_substrate import codata as _codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
@@ -137,6 +136,10 @@ def main():
     wb.add_data("anchor", meta)
     wb.add_data("variants", rows)
     wb.add_data("codata_comparison_only", {"dm_np_MeV": fmt(DM_NP_EXP)})
+    # Record the checks this probe already runs as assertions (qou-srvu).
+    for k, v in ca.items():
+        wb.add_assertion(f"exact_check:{k}", bool(v), True)
+    wb.add_assertion("self_energy_order_below_2_log_q0", bool(order_ok), True)
     path = wb.save({"q0Anchor": "proton"})
     print(f"\nwitness: {path}\nALL CHECKS {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1

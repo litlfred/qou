@@ -61,7 +61,9 @@ from pyhecke.constants import (  # noqa: E402
     pn_interface_offset,
 )
 
-mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(max(60, mp.dps))
 
 FAILURES: list[str] = []
 PASSES = 0

@@ -85,26 +85,26 @@ def wordel(c,gens,variant):
         X=mul(X,el); pos[s-1],pos[s]=b,a
     return X
 zD=q**3/(q**2+1)
-mp.mp.dps=40
-from qou_substrate.constants import q_at  # proton pin, derived, not a typed copy
-q0=mp.mpf(q_at(mp.mp.dps))
-al=mp.mpf('0.51099895069')*8*mp.catalan; tgt=mp.mpf('1.29333378')
-# consistency: all-u sector vs Ocneanu H3 half twist tr = z(hz+1)
-pu=proj('uuu'); W=wordel('uuu',[1,2,1],'Y0')
-print('check all-u: tr(pi W)/tr(pi) =',sp.factor(sp.simplify(tr(mul(pu,W))/tr(pu))),' vs Ocneanu z(hz+1) at same z only if x=1')
-for wname,gens,cp,cn in (('half twist',[1,2,1],'udu','dud'),('full twist',[1,2,1,1,2,1],'uud','udd')):
-    for var in ('Y0','Y1'):
-        Pp=proj(cp); Pn=proj(cn)
-        tp=tr(mul(Pp,wordel(cp,gens,var))); tn=tr(mul(Pn,wordel(cn,gens,var)))
-        np_=tr(Pp); nn=tr(Pn)
-        print(f'== {wname} {var}: proton {cp}, neutron {cn}')
-        print('   tr(pi_p W)=',tp); print('   tr(pi_n W)=',tn); print('   tr(pi_p)=',np_,'  tr(pi_n)=',nn)
-        for xv in (1,0,-1,sp.Symbol('x')):
-            for norm in ('raw','norm'):
-                a=sp.simplify((tp/(np_ if norm=='norm' else 1)).subs({z:zD,x:xv})); b=sp.simplify((tn/(nn if norm=='norm' else 1)).subs({z:zD,x:xv}))
-                if xv==sp.Symbol('x'):
-                    print(f'   x symbolic {norm}: ratio n/p =',sp.factor(sp.simplify(b/a))); continue
-                if a in (0,sp.zoo,sp.nan) or b in (0,sp.zoo,sp.nan) or a.has(sp.zoo) or b.has(sp.zoo):
-                    print(f'   x={xv} {norm}: undefined (p={a}, n={b})'); continue
-                r=sp.factor(sp.simplify(b/a)); d=mp.log(abs(sp.lambdify(q,r,'mpmath')(q0)))
-                print(f'   x={xv} {norm}: ratio={r}  dPhi={mp.nstr(d,7)}  Dm={mp.nstr(al*abs(d),6)}  vs CODATA {mp.nstr((al*abs(d)/tgt-1)*100,4)}%')
+with mp.workdps(max(40, mp.mp.dps)):
+    from qou_substrate.constants import q_at  # proton pin, derived, not a typed copy
+    q0=mp.mpf(q_at(mp.mp.dps))
+    al=mp.mpf('0.51099895069')*8*mp.catalan; tgt=mp.mpf('1.29333378')
+    # consistency: all-u sector vs Ocneanu H3 half twist tr = z(hz+1)
+    pu=proj('uuu'); W=wordel('uuu',[1,2,1],'Y0')
+    print('check all-u: tr(pi W)/tr(pi) =',sp.factor(sp.simplify(tr(mul(pu,W))/tr(pu))),' vs Ocneanu z(hz+1) at same z only if x=1')
+    for wname,gens,cp,cn in (('half twist',[1,2,1],'udu','dud'),('full twist',[1,2,1,1,2,1],'uud','udd')):
+        for var in ('Y0','Y1'):
+            Pp=proj(cp); Pn=proj(cn)
+            tp=tr(mul(Pp,wordel(cp,gens,var))); tn=tr(mul(Pn,wordel(cn,gens,var)))
+            np_=tr(Pp); nn=tr(Pn)
+            print(f'== {wname} {var}: proton {cp}, neutron {cn}')
+            print('   tr(pi_p W)=',tp); print('   tr(pi_n W)=',tn); print('   tr(pi_p)=',np_,'  tr(pi_n)=',nn)
+            for xv in (1,0,-1,sp.Symbol('x')):
+                for norm in ('raw','norm'):
+                    a=sp.simplify((tp/(np_ if norm=='norm' else 1)).subs({z:zD,x:xv})); b=sp.simplify((tn/(nn if norm=='norm' else 1)).subs({z:zD,x:xv}))
+                    if xv==sp.Symbol('x'):
+                        print(f'   x symbolic {norm}: ratio n/p =',sp.factor(sp.simplify(b/a))); continue
+                    if a in (0,sp.zoo,sp.nan) or b in (0,sp.zoo,sp.nan) or a.has(sp.zoo) or b.has(sp.zoo):
+                        print(f'   x={xv} {norm}: undefined (p={a}, n={b})'); continue
+                    r=sp.factor(sp.simplify(b/a)); d=mp.log(abs(sp.lambdify(q,r,'mpmath')(q0)))
+                    print(f'   x={xv} {norm}: ratio={r}  dPhi={mp.nstr(d,7)}  Dm={mp.nstr(al*abs(d),6)}  vs CODATA {mp.nstr((al*abs(d)/tgt-1)*100,4)}%')

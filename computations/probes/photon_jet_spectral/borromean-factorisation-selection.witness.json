@@ -77,8 +77,8 @@
   }
  },
  "engine": "python",
- "computedAt": "2026-12-22T18:59:47.344651+00:00",
+ "computedAt": "2026-12-23T00:27:37.639431+00:00",
  "scriptFile": "borromean_factorisation_selection_probe.py",
- "scriptHash": "1d064e39097b",
- "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+ "scriptHash": "53ff737e325e",
+ "commitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf"
 }

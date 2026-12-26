@@ -749,6 +749,28 @@ def main() -> None:
     wb.add_data(
         "option3_pauli_dirac_reeb_doubling_and_separation", opt3["payload"]
     )
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "provenance_note": (
+                "Published experimental single-particle spin-orbit splittings and fundamental "
+                "calibration reference benchmarks recorded strictly for zero-fit comparison "
+                "(Owner Ruling #23); NEVER fitted."
+            ),
+            "133Sn_1h_spin_orbit_splitting": (
+                f"{EMPIRICAL_133SN_1H_SPLITTING_MEV_STR} MeV "
+                "(ENSDF / NNDC & AME2020 single-neutron 1h_{9/2}-1h_{11/2} splitting in 133Sn)"
+            ),
+            "5He_1p_spin_orbit_splitting": (
+                f"{TUNL_5HE_EXTENDED_RMATRIX_POLE_MEV_STR} +- {TUNL_5HE_EXTENDED_RMATRIX_UNC_MEV_STR} MeV "
+                "(TUNL Energy Levels of Light Nuclei A=5-7, Tilley et al., NPA 708 (2002) 3; "
+                f"conventional phase-shift {TUNL_5HE_PHASE_SHIFT_BENCHMARK_MEV_STR} MeV)"
+            ),
+            "calibration_anchor_references": (
+                "CODATA 2022 electron mass m_e and PDG 2024 charged pion mass m_{pi^+-}"
+            ),
+        },
+    )
 
     out_path = wb.save(
         {

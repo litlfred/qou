@@ -245,7 +245,7 @@ def main() -> int:
             "per_grade_cumulative": cumulative,
         }
 
-    w.add_parameter("q_0", float(Q0_FLOAT))
+    w.add_parameter("q_0", fmt(Q0_FLOAT))
     w.add_parameter("dps", 50)
     w.add_data("results", results)
     w.add_data("phase", "Phase 8 of 1ppb workplan (2026-05-10)")

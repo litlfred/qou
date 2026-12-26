@@ -36,7 +36,7 @@ namespace QOU.Core.CutLimit
 
 open QOU.Core.LawvereCut
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- `a` is eventually at least `x`. -/
 def EventuallyGE (a : ℕ → K) (x : K) : Prop := ∃ N : ℕ, ∀ n, N ≤ n → x ≤ a n
@@ -62,21 +62,30 @@ located and contains `L`. No ε–N clause and no completed field appear. -/
 def ConvergesTo (a : ℕ → K) (L : K) : Prop :=
   (seqCut a).Located ∧ (seqCut a).Contains L
 
+/-- In a densely ordered ring every positive element exceeds the double of a positive one. This
+replaces `ε / 2`, so the limit theory below needs no division. -/
+theorem exists_pos_add_self_lt [DenselyOrdered K] {ε : K} (hε : 0 < ε) :
+    ∃ δ, 0 < δ ∧ δ + δ < ε := by
+  obtain ⟨c, hc, hcε⟩ := exists_between hε
+  obtain ⟨d, hd, hdc⟩ := exists_between hc
+  refine ⟨min d (c - d), lt_min hd (sub_pos.mpr hdc), ?_⟩
+  linarith [min_le_left d (c - d), min_le_right d (c - d)]
+
 /-- **Uniqueness of limits**, from `Located.eq_of_contains`. -/
-theorem ConvergesTo.unique {a : ℕ → K} {L M : K}
+theorem ConvergesTo.unique [DenselyOrdered K] {a : ℕ → K} {L M : K}
     (hL : ConvergesTo a L) (hM : ConvergesTo a M) : L = M :=
   hL.1.eq_of_contains hL.2 hM.2
 
 /-- **Comparison lemma.** If `a ≤ b` eventually, `a → L` and `b → M`, then
 `L ≤ M`. -/
-theorem ConvergesTo.le_of_eventuallyLE {a b : ℕ → K} {L M : K}
+theorem ConvergesTo.le_of_eventuallyLE [DenselyOrdered K] {a b : ℕ → K} {L M : K}
     (ha : ConvergesTo a L) (hb : ConvergesTo b M) (hab : EventuallyLE a b) :
     L ≤ M := by
   by_contra hlt
   push_neg at hlt
-  have hε : 0 < (L - M) / 3 := div_pos (sub_pos.mpr hlt) (by norm_num)
-  obtain ⟨x, y, hx, hy, hxy⟩ := ha.1 ((L - M) / 3) hε
-  obtain ⟨x', y', hx', hy', hxy'⟩ := hb.1 ((L - M) / 3) hε
+  obtain ⟨δ, hδ, hδLM⟩ := exists_pos_add_self_lt (sub_pos.mpr hlt)
+  obtain ⟨x, y, hx, hy, hxy⟩ := ha.1 δ hδ
+  obtain ⟨x', y', hx', hy', hxy'⟩ := hb.1 δ hδ
   have hyL : L ≤ y := ha.2.2 y hy
   have hMx : x' ≤ M := hb.2.1 x' hx'
   obtain ⟨N₁, h₁⟩ := hx
@@ -88,14 +97,14 @@ theorem ConvergesTo.le_of_eventuallyLE {a b : ℕ → K} {L M : K}
   have e1 := h₁ n (le_max_left _ _)
   have e2 := h₂ n (le_trans (le_max_left _ _) (le_max_right _ _))
   have e3 := h₃ n (le_trans (le_max_right _ _) (le_max_right _ _))
-  -- x ≤ a n ≤ b n ≤ y', with x ≥ L - (L-M)/3 and y' ≤ M + (L-M)/3
-  have : L - (L - M) / 3 ≤ x := by linarith
-  have : y' ≤ M + (L - M) / 3 := by linarith
+  -- x ≤ a n ≤ b n ≤ y', with x ≥ L - δ and y' ≤ M + δ
+  have : L - δ ≤ x := by linarith
+  have : y' ≤ M + δ := by linarith
   linarith
 
 /-- **Squeeze.** If `a ≤ b ≤ c` eventually, `a → L`, `c → L` and `b → M`,
 then `M = L`. -/
-theorem ConvergesTo.squeeze {a b c : ℕ → K} {L M : K}
+theorem ConvergesTo.squeeze [DenselyOrdered K] {a b c : ℕ → K} {L M : K}
     (ha : ConvergesTo a L) (hb : ConvergesTo b M) (hc : ConvergesTo c L)
     (hab : EventuallyLE a b) (hbc : EventuallyLE b c) : M = L :=
   le_antisymm (hb.le_of_eventuallyLE hc hbc) (ha.le_of_eventuallyLE hb hab)
@@ -106,11 +115,12 @@ def TendstoEps (a : ℕ → K) (L : K) : Prop :=
   ∀ ε : K, 0 < ε → ∃ N : ℕ, ∀ n, N ≤ n → |a n - L| < ε
 
 /-- ε–N convergence gives the located cut. -/
-theorem convergesTo_of_tendstoEps {a : ℕ → K} {L : K} (h : TendstoEps a L) :
+theorem convergesTo_of_tendstoEps [DenselyOrdered K] {a : ℕ → K} {L : K} (h : TendstoEps a L) :
     ConvergesTo a L := by
   refine ⟨fun ε hε => ?_, ?_, ?_⟩
-  · obtain ⟨N, hN⟩ := h (ε / 2) (half_pos hε)
-    refine ⟨L - ε / 2, L + ε / 2, ⟨N, fun n hn => ?_⟩, ⟨N, fun n hn => ?_⟩, by linarith⟩
+  · obtain ⟨δ, hδ, hδε⟩ := exists_pos_add_self_lt hε
+    obtain ⟨N, hN⟩ := h δ hδ
+    refine ⟨L - δ, L + δ, ⟨N, fun n hn => ?_⟩, ⟨N, fun n hn => ?_⟩, by linarith⟩
     · have := (abs_lt.mp (hN n hn)).1; linarith
     · have := (abs_lt.mp (hN n hn)).2; linarith
   · rintro x ⟨N, hN⟩
@@ -129,17 +139,18 @@ theorem convergesTo_of_tendstoEps {a : ℕ → K} {L : K} (h : TendstoEps a L) :
     linarith
 
 /-- The located cut gives ε–N convergence. -/
-theorem tendstoEps_of_convergesTo {a : ℕ → K} {L : K} (h : ConvergesTo a L) :
+theorem tendstoEps_of_convergesTo [DenselyOrdered K] {a : ℕ → K} {L : K} (h : ConvergesTo a L) :
     TendstoEps a L := by
   intro ε hε
-  obtain ⟨x, y, ⟨N, hN⟩, ⟨M, hM⟩, hxy⟩ := h.1 (ε / 2) (half_pos hε)
+  obtain ⟨δ, hδ, hδε⟩ := exists_between hε
+  obtain ⟨x, y, ⟨N, hN⟩, ⟨M, hM⟩, hxy⟩ := h.1 δ hδ
   have hxL := h.2.1 x ⟨N, hN⟩
   have hLy := h.2.2 y ⟨M, hM⟩
   refine ⟨max N M, fun n hn => abs_lt.mpr ⟨?_, ?_⟩⟩
   · have := hN n (le_trans (le_max_left _ _) hn); linarith
   · have := hM n (le_trans (le_max_right _ _) hn); linarith
 
-theorem convergesTo_iff_tendstoEps {a : ℕ → K} {L : K} :
+theorem convergesTo_iff_tendstoEps [DenselyOrdered K] {a : ℕ → K} {L : K} :
     ConvergesTo a L ↔ TendstoEps a L :=
   ⟨tendstoEps_of_convergesTo, convergesTo_of_tendstoEps⟩
 
@@ -152,18 +163,70 @@ are the algebraic halves of the routes in
 `QOU/Transcendental/Core/JacobiThetaLocatedCut.lean`. -/
 
 /-- **An explicit rate gives the located cut** (route (a) of the owner ruling
-2026-11-30). A sequence within `C/(n+1)` of `L` at every stage converges to `L`
-as a located cut; the modulus is `N > C/ε`. -/
+2026-11-30). If `(n+1)·|aₙ − L| ≤ C` at every stage, then `a` converges to `L`
+as a located cut; the modulus is any `N` with `C ≤ N·ε`. -/
+theorem convergesTo_of_mul_rate [Archimedean K] [DenselyOrdered K] {a : ℕ → K} {L C : K}
+    (h : ∀ n : ℕ, ((n : K) + 1) * |a n - L| ≤ C) : ConvergesTo a L := by
+  refine convergesTo_of_tendstoEps fun ε hε => ?_
+  obtain ⟨N, hN⟩ := Archimedean.arch C hε
+  rw [nsmul_eq_mul] at hN
+  refine ⟨N, fun n hn => ?_⟩
+  have hNn : (N : K) ≤ n := by exact_mod_cast hn
+  have hn1 : (0 : K) < (n : K) + 1 := by positivity
+  by_contra hlt
+  push_neg at hlt
+  nlinarith [h n, mul_le_mul_of_nonneg_left hlt hn1.le, mul_le_mul_of_nonneg_right hNn hε.le]
+
+/-- **A geometric rate gives the located cut.** If `|sₙ − L| ≤ C·r^{n−K₀}` for
+`n ≥ K₀`, with `0 ≤ r < 1`, the sequence converges to `L` as a located cut. The
+only input on `r` is `(1 + n(1−r))·rⁿ ≤ 1`, so no inverse of `r` is used. -/
+theorem convergesTo_of_geometric [Archimedean K] [DenselyOrdered K] {s : ℕ → K} {L r C : K}
+    {K₀ : ℕ} (hr0 : 0 ≤ r) (hr : r < 1)
+    (h : ∀ n, K₀ ≤ n → |s n - L| ≤ C * r ^ (n - K₀)) : ConvergesTo s L := by
+  have hB : ∀ n : ℕ, (1 + n * (1 - r)) * r ^ n ≤ 1 := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have h1 : (1 + ((n + 1 : ℕ) : K) * (1 - r)) * r ≤ 1 + n * (1 - r) := by
+        push_cast
+        nlinarith [mul_nonneg (by positivity : (0 : K) ≤ (n : K) + 1) (mul_self_nonneg (1 - r))]
+      calc (1 + ((n + 1 : ℕ) : K) * (1 - r)) * r ^ (n + 1)
+          = ((1 + ((n + 1 : ℕ) : K) * (1 - r)) * r) * r ^ n := by ring
+        _ ≤ (1 + n * (1 - r)) * r ^ n := mul_le_mul_of_nonneg_right h1 (pow_nonneg hr0 n)
+        _ ≤ 1 := ih
+  refine convergesTo_of_tendstoEps fun ε hε => ?_
+  have hr' : 0 < 1 - r := sub_pos.mpr hr
+  obtain ⟨N, hN⟩ := Archimedean.arch |C| (mul_pos hr' hε)
+  rw [nsmul_eq_mul] at hN
+  refine ⟨N + K₀, fun n hn => ?_⟩
+  set m := n - K₀ with hm
+  have hNm : (N : K) ≤ m := by exact_mod_cast (by omega : N ≤ m)
+  have hpos : 0 < 1 + (m : K) * (1 - r) := by positivity
+  refine lt_of_le_of_lt ((h n (by omega)).trans
+    (mul_le_mul_of_nonneg_right (le_abs_self C) (pow_nonneg hr0 _))) ?_
+  by_contra hlt
+  push_neg at hlt
+  have h1 := mul_le_mul_of_nonneg_left hlt hpos.le
+  have h2 := mul_le_mul_of_nonneg_left (hB m) (abs_nonneg C)
+  have h3 := mul_le_mul_of_nonneg_right hNm (mul_pos hr' hε).le
+  nlinarith
+
+/-! ### Quotients
+
+The statements of this section are about genuine quotients `1/(k+1)²`, `aₙ/bₙ`, so `K` is an
+ordered field here. -/
+
+section Field
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- `convergesTo_of_mul_rate` for a rate written as a quotient `C/(n+1)`. -/
 theorem convergesTo_of_rate [Archimedean K] {a : ℕ → K} {L C : K}
     (h : ∀ n : ℕ, |a n - L| ≤ C / ((n : K) + 1)) : ConvergesTo a L := by
-  refine convergesTo_of_tendstoEps fun ε hε => ?_
-  obtain ⟨N, hN⟩ := exists_nat_gt (C / ε)
-  refine ⟨N, fun n hn => lt_of_le_of_lt (h n) ?_⟩
-  have hn1 : (0 : K) < (n : K) + 1 := by positivity
-  have hNn : (N : K) ≤ n := by exact_mod_cast hn
-  rw [div_lt_iff₀ hn1]
-  rw [div_lt_iff₀ hε] at hN
-  nlinarith
+  refine convergesTo_of_mul_rate (C := C) fun n => ?_
+  rw [mul_comm]
+  exact (le_div_iff₀ (by positivity)).mp (h n)
 
 /-- **A relative rate gives the located cut of a quotient.** If `n·|aₙ − L bₙ| ≤ C bₙ`
 with `bₙ > 0` for `n ≥ 1`, then `aₙ / bₙ` converges to `L` as a located cut. The
@@ -188,26 +251,6 @@ theorem convergesTo_div_of_rate [Archimedean K] {a b : ℕ → K} {L C : K}
     have h2 : |a n / b n - L| ≤ (n : K) * |a n / b n - L| :=
       le_mul_of_one_le_left (abs_nonneg _) hn1
     linarith [abs_nonneg (a 0 / b 0 - L)]
-
-/-- **A geometric rate gives the located cut.** If `|sₙ − L| ≤ C·r^{n−K₀}` for
-`n ≥ K₀`, with `0 ≤ r < 1`, the sequence converges to `L` as a located cut. -/
-theorem convergesTo_of_geometric [Archimedean K] {s : ℕ → K} {L r C : K} {K₀ : ℕ}
-    (hr0 : 0 ≤ r) (hr : r < 1)
-    (h : ∀ n, K₀ ≤ n → |s n - L| ≤ C * r ^ (n - K₀)) : ConvergesTo s L := by
-  refine convergesTo_of_tendstoEps fun ε hε => ?_
-  obtain ⟨N₀, hN₀⟩ := exists_pow_lt_of_lt_one (div_pos hε (by positivity : (0 : K) < |C| + 1)) hr
-  refine ⟨N₀ + K₀, fun n hn => ?_⟩
-  have hpow : r ^ (n - K₀) ≤ r ^ N₀ := pow_le_pow_of_le_one hr0 hr.le (by omega)
-  have hC : C * r ^ (n - K₀) ≤ (|C| + 1) * r ^ N₀ := by
-    have h1 : C * r ^ (n - K₀) ≤ |C| * r ^ (n - K₀) :=
-      mul_le_mul_of_nonneg_right (le_abs_self C) (pow_nonneg hr0 _)
-    have h2 : |C| * r ^ (n - K₀) ≤ (|C| + 1) * r ^ N₀ :=
-      mul_le_mul (by linarith) hpow (pow_nonneg hr0 _) (by positivity)
-    linarith
-  have hlt : (|C| + 1) * r ^ N₀ < ε := by
-    rw [lt_div_iff₀ (by positivity)] at hN₀
-    linarith [mul_comm (r ^ N₀) (|C| + 1)]
-  exact lt_of_le_of_lt ((h n (by omega)).trans hC) hlt
 
 /-- `1/(k+1)² ≤ 2/(k+1) − 2/(k+2)`: the telescoping majorant. -/
 theorem inv_sq_le_telescope (k : K) (hk : 0 ≤ k) :
@@ -262,11 +305,13 @@ theorem abs_sixTailTerm_le (b k : ℕ) :
     apply one_div_le_one_div_of_le (by positivity)
     exact pow_le_pow_left₀ (by positivity) (by linarith) 2
 
+end Field
+
 /-! ### Sequence evaluations: locatedness per observable, no axiom -/
 
 /-- A cut evaluation whose cuts are sequence cuts (`E.cut r = seqCut (seq r)`),
 for instance the Cauchy sequences presenting a completion. -/
-structure SeqEvaluation (R : Type*) (K : Type*) [Field K] [LinearOrder K]
+structure SeqEvaluation (R : Type*) (K : Type*) [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] where
   seq : R → ℕ → K
 

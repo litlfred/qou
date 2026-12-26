@@ -110,7 +110,7 @@ import _path_bridge  # noqa: F401,E402
 import sympy as sp  # noqa: E402
 
 from pyhecke.constants import flavor_split_leading, pn_interface_offset  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 try:
     from witness_base import WitnessBuilder  # noqa: E402
@@ -159,7 +159,7 @@ def main() -> int:
     qc = [r for r in sp.real_roots(sp.Poly(sextic_from_dpn, Q))
           if r.evalf() > 1][0]
     w_at_qc = sp.simplify(w_minus.subs(Q, qc))
-    vanishes = abs(complex(sp.N(w_at_qc, 30)).real) < 1e-25
+    vanishes = bool(abs(sp.re(sp.N(w_at_qc, 30))) < sp.Rational(1, 10**25))
     ok = sum_ok and vanishes
     print(f"\n  A3  weights sum to 1, and sigma^-1 weight = 0 at q_c ..... "
           f"{'PASS' if ok else 'FAIL'}")
@@ -172,7 +172,7 @@ def main() -> int:
                        f"weights sum to 1: {sum_ok}; w-(q_c) = {sp.N(w_at_qc, 6)}"))
 
     # ── A4. q_0 sits essentially at the centre of the convex regime ───
-    q0 = sp.Float(str(Q0), 30)
+    q0 = sp.Float(Q_50_DIGIT_STR, 50)
     d0 = delta.subs(Q, q0)
     wp0, wm0 = w_plus.subs(Q, q0), w_minus.subs(Q, q0)
     ok = bool(sp.N(d0) < sp.Rational(1, 100)) and bool(abs(sp.N(wm0 - sp.Rational(1, 2))) < sp.Rational(1, 100))

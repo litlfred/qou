@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/infinite-ladder-screen",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/infinite-ladder-screen"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a5e105b3fd0f",
+          "ts": "f33e29f15df3",
+          "lean": "6245ab1e1de7",
+          "lean_statement": "612ef7ea9b23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "539452f0ee1413ba9f14fa036303fb5ec67e653f",
+        "evidence": "Independent reading 2026-12-23: PASS; statement compared with infinite_ladder_screen, inequalities and limits checked; the one finding concerned another block (q-beta gate Step 1) and is fixed."
+      }
+    ]
+  }
+}

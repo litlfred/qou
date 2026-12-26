@@ -94,7 +94,6 @@ _fe = importlib.util.module_from_spec(_spec2)
 _spec2.loader.exec_module(_fe)
 
 set_compute_dps(60)
-mp.mp.dps = 40
 
 Q0 = mp.mpf(str(_oc.Q0))
 H0 = mp.mpf(str(_oc.H0))

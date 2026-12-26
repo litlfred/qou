@@ -19,7 +19,7 @@ section PolyTrick
 
 set_option linter.unusedSectionVars false
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K S]
 
 /-- Evaluation of a polynomial over `S` at the central element `c ∈ K`. -/
@@ -74,7 +74,7 @@ end PolyTrick
 
 section ShiftK
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K S]
 
 variable (K) in
@@ -141,7 +141,7 @@ end ShiftK
 
 section Step2
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N : ℕ}
+variable {K : Type*} [CommRing K] [Algebra ℚ K] {N : ℕ}
 
 theorem evK_compKK_eq_evT (c : K) {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S]
     [IsScalarTower ℚ K S] (Φ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) (h : FreeAlgebra ℚ (Fin 2))
@@ -195,7 +195,7 @@ end Step2
 
 section Proj
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {M N : ℕ}
+variable {K : Type*} [CommRing K] [Algebra ℚ K] {M N : ℕ}
 
 theorem word_eq_zero_of_le (w : List (Fin 6)) (hw : M ≤ w.length) :
     (w.map (t M)).prod = 0 := by
@@ -260,7 +260,7 @@ end Proj
 
 section Step3
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 theorem FFK_anti {m n : ℕ} (h : m ≤ n) : FFK K n ≤ FFK K m := by
   rintro _ ⟨z, rfl⟩
@@ -424,7 +424,7 @@ end Step3
 
 section Step4
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N d : ℕ}
+variable {K : Type*} [CommRing K] [Algebra ℚ K] {N d : ℕ}
 
 /-- **Step (4), with an invariant.** Shifting `Ψ₀ ≡ 1 (FFK 1)` successively by `exp(c_i h_i)`,
 `i ∈ s`, `h_i ∈ FF d`, keeps any predicate `Q` that each single shift keeps, and gives
@@ -519,7 +519,7 @@ theorem assocLin_eq_zero_of_mem_FF {N : ℕ} {y : FreeAlgebra ℚ (Fin 2)} (hy :
   · simp [assocLin, hz (m 3) (m 5), hz (m2 0 1) (m2 4 5), hz (m 0) (m 3), hz (m 0) (m2 3 4),
       hz (m2 1 3) (m 5)]
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 theorem linFF_contract_eq_zero {w : K ⊗[ℚ] FF d} (hw : KerK K d w) (μ : K →ₗ[ℚ] ℚ) :
     linFF d (contract μ (FF d) w) = 0 := by
@@ -551,7 +551,7 @@ end Bridge
 
 section Induction
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N d : ℕ}
+variable {K : Type*} [CommRing K] [Algebra ℚ K] {N d : ℕ}
 
 /-- **The induction step of gap B1, core form.** Let `d ≥ 1`, `d + 1 ≤ N ≤ n`, `2 ≤ n`,
 `ε(E) = ε(Φ) = 1`, and let `1 ⊗ Φ + z` (`z ∈ K ⊗ FF d`) be a `K`-associator in `U4 N`. Suppose
@@ -561,7 +561,7 @@ contractions agrees modulo `FF (d + 1)` with a primitive homogeneous element of 
 together with a `K`-associator `Ψ` in `U4 N` agreeing with `1 ⊗ (Φ + x)` modulo `FFK (d + 1)`.
 Moreover `Ψ` satisfies any predicate `Q` that `1 ⊗ Φ + z` satisfies and that every shift by
 `exp(c H)`, `H ∈ FF d` primitive with `exp(x H) ∈ GRT₁(U4 N)`, preserves. -/
-theorem inductionStep_core (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {n : ℕ} (hn : 2 ≤ n)
+theorem inductionStep_core [Nontrivial K] (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {n : ℕ} (hn : 2 ≤ n)
     (hNn : N ≤ n) {E Φ : FreeAlgebra ℚ (Fin 2)} (hE : FreeAlgebra.algebraMapInv E = 1)
     (hΦ : FreeAlgebra.algebraMapInv Φ = 1) (z : K ⊗[ℚ] FF d)
     (hK : AssocK K N E ((1 : K) ⊗ₜ Φ + LinearMap.lTensor K (FF d).subtype z))
@@ -679,7 +679,8 @@ with a primitive homogeneous element of degree `d` (`hprim`; `GroupLikeK` derive
 `inductionStep_core` needs from group-likeness of the `K`-associator). Then there is a rational
 `x ∈ FF d` with `Φ + x` a (rational) associator in `U4 (d + 1)`, together with a `K`-associator
 `Ψ` in `U4 N` agreeing with `1 ⊗ (Φ + x)` modulo `FFK (d + 1)`. -/
-theorem inductionStep_of_primitiveLayer (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {n : ℕ} (hn : 2 ≤ n)
+theorem inductionStep_of_primitiveLayer [Nontrivial K] (hd : 1 ≤ d) (hdN : d + 1 ≤ N) {n : ℕ}
+    (hn : 2 ≤ n)
     (hNn : N ≤ n) {E Φ : FreeAlgebra ℚ (Fin 2)} (hE : FreeAlgebra.algebraMapInv E = 1)
     (hΦ : FreeAlgebra.algebraMapInv Φ = 1) (z : K ⊗[ℚ] FF d)
     (hK : AssocK K N E ((1 : K) ⊗ₜ Φ + LinearMap.lTensor K (FF d).subtype z))

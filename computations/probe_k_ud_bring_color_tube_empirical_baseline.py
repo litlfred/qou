@@ -138,7 +138,7 @@ def main():
     print(f"  q_0                              = {mp.nstr(q, 20)}")
     print(f"  Bring base exponent (flavor-blind) = {BRING_BASE_EXPONENT}")
     print(f"  PDG m_d/m_u target               = "
-          f"{float(M_D_OVER_M_U_PDG):.3f} ± {float(M_D_OVER_M_U_PDG_ERR):.3f}")
+          f"{mp.nstr(M_D_OVER_M_U_PDG, 4)} ± {mp.nstr(M_D_OVER_M_U_PDG_ERR, 3)}")
     print()
     print(f"  {'k_ud':>5}  {'avg_weight':>14}  "
           f"{'implied_m_d/m_u':>16}  {'PDG_residual_pct':>18}")
@@ -147,32 +147,27 @@ def main():
     results = []
     best_k = None
     best_residual_abs = None
+    best_pdg_residual_signed = None
     for k in range(-3, 4):
         avg = nine_pair_weighted_average(q, k)
         md_mu = implied_md_mu_ratio(q, k)
-        residual_pct = float((md_mu - M_D_OVER_M_U_PDG) / M_D_OVER_M_U_PDG * 100)
+        residual_pct = (md_mu - M_D_OVER_M_U_PDG) / M_D_OVER_M_U_PDG * 100
         results.append({
             "k": k,
             "avg_weight": mp.nstr(avg, 15),
             "implied_md_mu": mp.nstr(md_mu, 10),
-            "pdg_residual_pct": residual_pct,
+            "pdg_residual_pct": mp.nstr(residual_pct, 25),
         })
-        print(f"  {k:>+5d}  {float(avg):>14.10f}  "
-              f"{float(md_mu):>16.6f}  {residual_pct:>+18.3f}%")
+        print(f"  {k:>+5d}  {mp.nstr(avg, 12):>14s}  "
+              f"{mp.nstr(md_mu, 8):>16s}  {mp.nstr(residual_pct, 6):>18s}%")
         if best_residual_abs is None or abs(residual_pct) < best_residual_abs:
             best_residual_abs = abs(residual_pct)
+            best_pdg_residual_signed = residual_pct
             best_k = k
 
-    # Recover signed residual for the best k to keep the witness
-    # schema consistent with per-row `pdg_residual_pct` convention
-    # (Copilot review: don't store absolute value under a field
-    # name that implies signed).
-    best_pdg_residual_signed = next(
-        r["pdg_residual_pct"] for r in results if r["k"] == best_k
-    )
     print()
     print(f"  Best integer k_ud = {best_k} "
-          f"(PDG residual {best_pdg_residual_signed:+.3f}%)")
+          f"(PDG residual {mp.nstr(best_pdg_residual_signed, 6)}%)")
     print()
     print("  Step 1 interpretation:")
     print("  - This is the EMPIRICAL baseline; no categorical derivation yet.")
@@ -208,8 +203,8 @@ def main():
     w.add_data("scan_results", results)
     w.add_data("best_integer_k_ud", best_k)
     # Signed value matches per-row schema (Copilot review fix).
-    w.add_data("best_pdg_residual_pct", best_pdg_residual_signed)
-    w.add_data("best_pdg_residual_pct_abs", best_residual_abs)
+    w.add_data("best_pdg_residual_pct", mp.nstr(best_pdg_residual_signed, 25))
+    w.add_data("best_pdg_residual_pct_abs", mp.nstr(best_residual_abs, 25))
     w.add_assertion(
         "scan_produced_results",
         computed=len(results), expected=7, tolerance=0,

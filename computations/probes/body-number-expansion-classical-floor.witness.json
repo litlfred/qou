@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:38:50.035549+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T23:13:19.199234+00:00",
+  "commitSha": "1cebe64309089ae0be581f23b0e3571f1db62683",
   "assertions": [
     {
       "name": "zD_classical_is_one_half",
@@ -111,11 +111,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 17,
   "computation": "body-number-expansion-classical-floor",
   "scriptFile": "body_number_expansion_classical_floor_probe.py",
-  "scriptHash": "de8261c99a8d",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "10971639cc63",
+  "scriptCommitSha": "1cebe64309089ae0be581f23b0e3571f1db62683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -123,14 +123,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -139,6 +137,7 @@
     "reproduce": "python3 -u computations/probes/body_number_expansion_classical_floor_probe.py"
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0_anchor_reason": "The exact part is anchor-free (Fractions at q = 1). The two q0 contrasts (jet remainder ratio, bond factors at the physical point) use the proton pin, the 2026-08-07 default.",
   "description": "The body-number (cluster) expansion of the multiplicative binding assembly has a classical floor: every bond factor is z_D(1) = 1/2 at q = 1, so the connected three-body cumulant b3 = -phi3 is -5/8 at epsilon = 0 and has epsilon-valuation 0. No power counting in epsilon = q - 1 orders the body-number expansion; the ordered expansion of the framework is the jet tower (ratio q^-2). Scope (b) for the ordering in epsilon; invariant z_D(1) = 1/2.",
   "data": {

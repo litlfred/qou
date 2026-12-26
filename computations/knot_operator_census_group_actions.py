@@ -62,10 +62,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from witness_base import WitnessBuilder  # noqa: E402
 
 START = time.time()
-mp.mp.dps = 60
+_WORK_DPS = 60
 
 # Substrate q0 (proton-anchored). Reference value only -- not tuned here.
-Q0 = mp.mpf("1.10998")
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.10998")
 
 
 def writhe_from_word(word):
@@ -111,6 +112,11 @@ OPERATORS = {
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     """Run the producer and write its witness.
 
     This body used to sit at MODULE LEVEL, so `import knot_operator_census_group_actions`

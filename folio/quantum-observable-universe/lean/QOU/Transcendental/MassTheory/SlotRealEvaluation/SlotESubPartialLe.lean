@@ -40,7 +40,9 @@ theorem slotE_sub_partial_le {p x : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hx : 0 �
   rw [heq]
   refine ⟨tsum_nonneg fun m => hnn _, ?_⟩
   refine Real.tsum_le_of_sum_range_le (fun m => hnn _) fun M => ?_
-  have h := slot_tail_le hp0 hp1 hx N M hρ
+  have h := slot_tail_le hp0 hp1 (isUnit_one_sub_sq_pow hp0 hp1) hx N M hρ
+    (sub_pos.mpr hρ).ne'.isUnit
+  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h
   have e : ∑ m ∈ range M, slotCoeff p (m + (N + 1)) * x ^ (m + (N + 1)) =
       ∑ m ∈ range M, slotCoeff p (N + 1 + m) * x ^ (N + 1 + m) :=
     sum_congr rfl fun m _ => by rw [add_comm m (N + 1)]

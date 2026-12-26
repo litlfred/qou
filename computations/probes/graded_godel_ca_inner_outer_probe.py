@@ -59,8 +59,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 WORK_DPS = 95
 OUT_DPS = 85
-set_compute_dps(OUT_DPS)
-mp.mp.dps = WORK_DPS
+set_compute_dps(WORK_DPS)
 
 
 def _reversible_block_rule(b0: int, b1: int, b2: int) -> tuple[int, int, int]:
@@ -176,7 +175,7 @@ def _comap_formula(restrict_fn, formula: tuple) -> tuple:
 
 def main() -> int:
     t0 = time.time()
-    mp.mp.dps = WORK_DPS
+    set_compute_dps(max(WORK_DPS, mp.mp.dps))
 
     w = WitnessBuilder("graded-godel-ca-inner-outer-probe", engine="python+mpmath")
     w.set_description(

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T10:51:59.101922+00:00",
-  "commitSha": "fc0f9fb1406d2d5db726f9bb782ab60f82c8ca1e",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T03:45:13.085831+00:00",
+  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "assertions": [
     {
       "name": "symbolic_tr_T121_eq_z_plus_h_z2",
@@ -30,24 +30,24 @@
     },
     {
       "name": "numeric_z_series_depth_le2",
-      "computed": "6.203140168996297971743746714258137369767533870725309659864091199605818e-70",
-      "expected": 0.0,
+      "computed": "3.16948767758934932862819175181072712323888591934869836635392e-71",
+      "expected": 0,
       "passed": true,
       "tolerance": "1e-40",
       "source": "tr_M(T_w) = z^{ℓ(w)} at 50 dps for all depth ≤ 2 basis words"
     },
     {
       "name": "numeric_tr_T121_closed_form",
-      "computed": "9.689576614344582233234757641249937205330308382008877862853397932230986e-70",
-      "expected": 0.0,
+      "computed": "9.05567907882671236750911929088779178068253119813913818958261e-72",
+      "expected": 0,
       "passed": true,
       "tolerance": "1e-40",
       "source": "tr_M(T_Δ) = z + h·z² at 50 dps (Wenzl-bridge y × seminormal χ)"
     },
     {
       "name": "alpha3_value_not_derived_near_match_10pc",
-      "computed": "0.1280887441143537855931516549992460492834828187552073039607551768775653",
-      "expected": 0.104,
+      "computed": "0.128088744114353785593151654999246049283482818755208765636198",
+      "expected": "0.104000000000000000000000000000000000000000000000000000000000",
       "passed": false,
       "tolerance": "0.01",
       "source": "collapsed depth-3/depth-1 weight 1+q^{1/2}−q^{-1/2} deviates from the assigned α_3 = 1 by ≈10.4% at q₀ (exact only at q→1) — the BREAK is derived, the VALUE 1 is a near-match"
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 20,
+  "durationMs": 54,
   "computation": "probe-9b-alphak-structure",
   "scriptFile": "probe_9b_alphak_structure.py",
-  "scriptHash": "0a31952ea0ab",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "eaa5b995bb2c",
+  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -82,14 +82,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -129,9 +127,9 @@
         "T21": "0.375386630862388383999372303379",
         "T121": "0.691166478358444526147719530979"
       },
-      "max_dev_z_series_depth_le2": "6.2031e-70",
-      "dev_tr_T121_vs_z_plus_hz2": "9.6896e-70",
-      "dev_chi21_T121_vs_zero": "2.7167e-71",
+      "max_dev_z_series_depth_le2": "3.1695e-71",
+      "dev_tr_T121_vs_z_plus_hz2": "9.0557e-72",
+      "dev_chi21_T121_vs_zero": "9.0557e-72",
       "alpha3_candidates": {
         "series_z3": "0.22999489803410145346",
         "tr_M_T121": "0.69116647835844452615",
@@ -193,7 +191,7 @@
             "sum_k_ge4_zk_Nk": "3.6092150756439358778",
             "rel_dev_vs_me8G": "0.0361186",
             "rel_dev_vs_8G": "0.507458",
-            "verdict_vs_me8G": "NEAR-MATCH (3.61%)"
+            "verdict_vs_me8G": "NEAR-MATCH (3.612%)"
           }
         },
         "T/3He(H_9)": {
@@ -233,7 +231,7 @@
             "sum_k_ge4_zk_Nk": "3.4098607716297267109",
             "rel_dev_vs_me8G": "0.0893584",
             "rel_dev_vs_8G": "0.534663",
-            "verdict_vs_me8G": "NEAR-MATCH (8.94%)"
+            "verdict_vs_me8G": "NEAR-MATCH (8.936%)"
           },
           "dim": {
             "sum_k_ge4_zk_Nk": "9017.923338799831163",

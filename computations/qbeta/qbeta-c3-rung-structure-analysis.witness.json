@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T04:45:52.753855+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T06:37:27.616921+00:00",
+  "commitSha": "439a4f133ba70d86a484ac5edd502af6be4ec056",
   "assertions": [
     {
       "name": "rung_decomposition_equals_closure",
@@ -14,20 +14,20 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 214,
+  "durationMs": 550,
   "computation": "qbeta-c3-rung-structure-analysis",
   "scriptFile": "qbeta_c3_rung_structure_analysis.py",
-  "scriptHash": "b32fea5f26c9",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "4489df7931da",
+  "scriptCommitSha": "439a4f133ba70d86a484ac5edd502af6be4ec056",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
-    "guard_digits": 10,
+    "guard_digits": 15,
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",

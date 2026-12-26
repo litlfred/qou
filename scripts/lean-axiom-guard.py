@@ -464,8 +464,8 @@ QOU.Transcendental.QCalculus.FiveTwoComplexPentagon | QOU.QBeta.FiveTwoComplexPe
 # Disposition (owner call, 2026-08-25): `QOU.Knot.IdealTetLawOfSines` stays a
 # SUPPORT module and does NOT get its own content block.  The law of sines
 # already has paper presence -- a `## The law of sines` section in
-# `mass-theory/ideal-tetrahedron-relabelling-invariance.md`, and the identity
-# stated outright in `mass-theory/kummer-bloch-wigner-identity.md` -- so a block
+# `q-geometry/ideal-tetrahedron-relabelling-invariance.md`, and the identity
+# stated outright in `q-geometry/kummer-bloch-wigner-identity.md` -- so a block
 # would duplicate live prose.  It is reached through `QOU.Knot.KummerRadial`,
 # which imports it (`KummerRadial.lean:41`) and names
 # `IdealTetLawOfSines.log_sin_sub_log_sin` as the step that makes the two sides'
@@ -482,8 +482,8 @@ QOU.Transcendental.QCalculus.FiveTwoComplexPentagon | QOU.QBeta.FiveTwoComplexPe
 # build of the 3-module cone (ClausenFunctionMathlibFiller ->
 # BlochWignerLobachevsky -> IdealTetLawOfSines): all nine declarations in the
 # module return [propext, Classical.choice, Quot.sound] -- zero sorryAx.
-QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines | QOU.Knot.IdealTet.one_sub_ne_zero | clean
-QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines | QOU.Knot.IdealTet.ne_zero_of_im_pos | clean
+QOU.Core.PositiveImaginaryPart | QOU.Core.PositiveImaginaryPart.one_sub_ne_zero_of_map_pos | clean
+QOU.Core.PositiveImaginaryPart | QOU.Core.PositiveImaginaryPart.ne_zero_of_map_pos | clean
 QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines | QOU.Knot.IdealTet.sin_tetAngle₂ | clean
 QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines | QOU.Knot.IdealTet.sin_tetAngle₃ | clean
 QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines | QOU.Knot.IdealTet.sin_tetAngle₂_pos | clean

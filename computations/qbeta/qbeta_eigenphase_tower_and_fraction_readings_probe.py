@@ -105,20 +105,20 @@ from hecke_characters import build_seminormal_matrices_mp, partitions_of  # noqa
 from hecke_core import build_nucleon_nf_mp  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 
-mp.mp.dps = 30
-Q0 = q_at(mp.mp.dps)
-H = Q0 - 1 / Q0
-HB = (Q0 - 1) / Q0
-B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
-U = B_SUB * HB ** 2
-Z_C = mp.sqrt(Q0) / (1 + Q0)
-Z_D = Q0 ** 3 / (Q0 ** 2 + 1)
-TH_REQ = mp.fabs((Z_C - 1) * H / 2 - U / 2)
-WORDS = [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]]
-# mpf builder, not `mp.mpf(str(build_nucleon_nf(...)))`: the float64 builder
-# would put a 1e-16 floor under a difference of two nearly-equal vectors.
-DL = [a - b for a, b in zip(build_nucleon_nf_mp(list("udd"), mp.mp.dps),
-                            build_nucleon_nf_mp(list("uud"), mp.mp.dps))]
+with mp.workdps(max(30, mp.mp.dps)):
+    Q0 = q_at(mp.mp.dps)
+    H = Q0 - 1 / Q0
+    HB = (Q0 - 1) / Q0
+    B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
+    U = B_SUB * HB ** 2
+    Z_C = mp.sqrt(Q0) / (1 + Q0)
+    Z_D = Q0 ** 3 / (Q0 ** 2 + 1)
+    TH_REQ = mp.fabs((Z_C - 1) * H / 2 - U / 2)
+    WORDS = [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]]
+    # mpf builder, not `mp.mpf(str(build_nucleon_nf(...)))`: the float64 builder
+    # would put a 1e-16 floor under a difference of two nearly-equal vectors.
+    DL = [a - b for a, b in zip(build_nucleon_nf_mp(list("udd"), mp.mp.dps),
+                                build_nucleon_nf_mp(list("uud"), mp.mp.dps))]
 
 
 def blockmat(shape):
@@ -156,6 +156,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" Step 24: both readings of the 0.0566-vs-2.0204 gap")

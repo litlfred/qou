@@ -19,9 +19,8 @@ The five items of the proposition, over any commutative ring:
    `nucleonBlockTrace_eq_sum` (`T_J = Σ_r M(J, r) E_r`), `trace_jet_relation` and `coup_eq_M`;
    `linear_relation_A2` is the `A = 2` case.
 
-Not formalised: that `T_J(k)` is the trace of `x^k` on the two-row Specht module `S^λ`
-(the Gelfand–Tsetlin splitting along `H₃ ⊂ H₆ ⊂ ⋯` and the Schur–Weyl identification of `p₃`,
-`p₂₁` with spins `3/2`, `1/2`); the proof block states it as a cited remark.
+That `T_J(k)` is the trace of `x^k` on the two-row Specht module `S^λ` is
+`QOU.Nuclear.NucleonBlockSpecht.character_nucleus_pow`, for `q` and the `1 − q^m`, `m ≠ 0`, units.
 -/
 
 set_option autoImplicit false

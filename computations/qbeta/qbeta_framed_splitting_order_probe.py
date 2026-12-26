@@ -52,7 +52,11 @@ def writhe(word: list[int]) -> int:
 
 
 def main() -> int:
-    mp.mp.dps = 50
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ok = True
     # 1. writhe bookkeeping
     gg_vertex = [1, -2]                       # sigma_0 sigma_1^-1 in 1-based generator labels

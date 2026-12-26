@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-20T15:38:28.739604+00:00",
-  "commitSha": "50d54905a44a9710b06a697bc6129e566d0bbe20",
+  "computedAt": "2026-12-23T00:27:35.349940+00:00",
+  "commitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
   "assertions": [
     {
       "name": "P0_level3_response_is_h_chi",
@@ -20,27 +20,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 25,
   "computation": "photon-electron",
   "scriptFile": "photon_electron_probe.py",
-  "scriptHash": "1a082f0350dc",
-  "scriptCommitSha": "0218c9ba9ad273ba5984b06c405cefcf6d2da644",
+  "scriptHash": "8afd34fc5176",
+  "scriptCommitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "ae1028699afd20c5"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -49,6 +48,7 @@
     "reproduce": "python3 -u computations/probes/photon_electron/photon_electron_probe.py"
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "via h2_gg_atom (cf.Q, proton pin)",
   "description": "PROBE (bean qou-a1hh): one photon sigma_g^{+-1} absorbed/emitted/Compton-scattered on gamma-gamma electron candidates on 3 strands; reading 3 levels 1-3 and photon response. Pre-registered. Nothing fitted or wired.",
   "weight_family": "markov_y_lambda_convention_D",

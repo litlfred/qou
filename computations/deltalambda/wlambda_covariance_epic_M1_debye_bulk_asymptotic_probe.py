@@ -25,7 +25,7 @@ remaining rigorous analysis flagged in the audit). scope-(a); NO float64. Gap qo
 from __future__ import annotations
 import mpmath as mp
 
-mp.mp.dps = 40
+_WORK_DPS = 40
 
 
 def debye_J(x, theta):
@@ -42,6 +42,11 @@ def debye_J(x, theta):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     print(f"# Debye asymptotic of J_x(2 sqrt(theta)) vs EXACT besselj; dps={mp.mp.dps}; NO float64")
     print(f"# leading Debye error is O(1/z)=O(theta^{{-1/2}}); check the relative error decays so.")
     for a in (mp.mpf('0.5'), mp.mpf('1.0'), mp.mpf('1.5')):

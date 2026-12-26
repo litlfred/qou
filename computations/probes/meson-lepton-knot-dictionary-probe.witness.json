@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "85dps",
-  "computedAt": "2026-12-16T03:39:22.907828+00:00",
+  "computedAt": "2026-12-23T02:04:37.818746+00:00",
   "computation": "meson-lepton-knot-dictionary-probe",
   "description": "Full knot-particle dictionary validation. Documents torus-knot → particle assignments for all leptons + quarks + mesons. Validates b/c generation assignment (paper puts c=T_{2,7}, b=T_{2,5} — swapped vs SM generations). Computes H_2 Markov traces, meson NF coefficients in H_3, and crossing-count ratios for mass sweep. Key finding: tr_M(σ^5)/tr_M(σ^3) = 1.36, misses m_K/m_π = 3.54 by 63% — confirming m_π is independent (CAL-3).",
   "parameters": {
@@ -169,9 +169,9 @@
   ],
   "allPassed": true,
   "scriptFile": "meson_lepton_knot_dictionary_probe.py",
-  "scriptHash": "dae077e0ac8a",
-  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
-  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "scriptHash": "f316745d6639",
+  "scriptCommitSha": "4f2d31e2720eff59cc53ce59ac236f68a92c5226",
+  "commitSha": "4f2d31e2720eff59cc53ce59ac236f68a92c5226",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

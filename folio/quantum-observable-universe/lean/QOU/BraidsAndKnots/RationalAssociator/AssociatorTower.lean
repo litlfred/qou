@@ -31,7 +31,7 @@ open TensorProduct Friedrichs
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 /-! ### Congruence of the shift -/
 
@@ -143,7 +143,8 @@ top layer is primitive (`hprim`, supplied by `primLayer_of_GLK`), there is a rat
 with `Φ + x` an associator in `U4 (d + 1)`, and a list of shifts `(c, H)` with `H ∈ FF d`
 primitive and in `grt` in **every** `U4 M`, such that `Σ c ⊗ H ≡ 1 ⊗ x − z` modulo `FFK (d + 1)`.
 This is the content of `inductionStep_core`, with the shifts returned instead of applied. -/
-theorem stepData {d : ℕ} (hd : 1 ≤ d) {E Φ : F2} (hE : FreeAlgebra.algebraMapInv E = 1)
+theorem stepData [Nontrivial K] {d : ℕ} (hd : 1 ≤ d) {E Φ : F2}
+    (hE : FreeAlgebra.algebraMapInv E = 1)
     (hΦ : FreeAlgebra.algebraMapInv Φ = 1) (z : K ⊗[ℚ] FF d)
     (hK : AssocK K (d + 1) E ((1 : K) ⊗ₜ Φ + LinearMap.lTensor K (FF d).subtype z))
     (hprim : ∀ μ ν : K →ₗ[ℚ] ℚ, ∃ h : F2, Homog d h ∧
@@ -257,7 +258,8 @@ theorem sub_mem_FFK_of_consecutive {a : ℕ} {Ψ : ℕ → K ⊗[ℚ] F2}
 /-- **The induction step on the whole tower.** The same rational `x ∈ FF d` and the same list of
 shifts work at every level, because the list is extracted from level `d + 1` alone and its
 directions are in `grt` at every level. -/
-theorem towerStep {E : F2} (hE : FreeAlgebra.algebraMapInv E = 1) {d : ℕ} (hd : 1 ≤ d)
+theorem towerStep [Nontrivial K] {E : F2} (hE : FreeAlgebra.algebraMapInv E = 1) {d : ℕ}
+    (hd : 1 ≤ d)
     {Φ : F2} {Ψ : ℕ → K ⊗[ℚ] F2} (h : TowerInv K E d Φ Ψ) :
     ∃ x ∈ FF d, AssocU4 (d + 1) E (Φ + x) ∧ GL (d + 1) (Φ + x) ∧
       ∃ Ψ' : ℕ → K ⊗[ℚ] F2, TowerInv K E (d + 1) (Φ + x) Ψ' := by
@@ -340,11 +342,13 @@ theorem CompatibleGroupLikeKAssociatorTower.toTower {E : F2}
   exact ⟨fun N hN => ⟨Ψ N, (hΨ N hN).1, (hΨ N hN).2.1⟩⟩
 
 /-- **A compatible sequence of rational associators, conditional on a compatible tower of
-`K`-associators.** If for some field extension `K/ℚ` there is a compatible tower of group-like
+`K`-associators.** If for some nontrivial commutative `ℚ`-algebra `K` there is a compatible tower
+of group-like
 `K`-associators for `E` (`ε(E) = 1`), then there is one sequence `Φ : ℕ → ℚ⟨X, Y⟩` with
 `Φ N` an associator in `U4 N` for `E` and group-like modulo `FF2 N` for every `N ≥ 2`, and with
 `Φ (N + 1) − Φ N ∈ FF N` for every `N ≥ 1` (compatible truncations). -/
-theorem rational_associator_compatible_of_tower {E : F2} (hE : FreeAlgebra.algebraMapInv E = 1)
+theorem rational_associator_compatible_of_tower [Nontrivial K] {E : F2}
+    (hE : FreeAlgebra.algebraMapInv E = 1)
     (hT : CompatibleGroupLikeKAssociatorTower K E) :
     ∃ Φ : ℕ → F2, (∀ N, 2 ≤ N → AssocU4 N E (Φ N) ∧ GL N (Φ N)) ∧
       ∀ N, 1 ≤ N → Φ (N + 1) - Φ N ∈ FF N := by

@@ -196,7 +196,8 @@ def _specht_modular_audit() -> tuple[list[dict], bool, bool]:
 
 
 def main() -> int:
-    mp.dps = 80
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(80, mp.dps))
     w = WitnessBuilder("ggm-stokes-apoly-and-specht-charfree-audit", engine="sympy+mpmath")
     w.set_description(
         "Verification witness for beans qou-m1tr and qou-73kb: (1) GGM 2012.00062v3 "

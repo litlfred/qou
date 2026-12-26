@@ -109,9 +109,9 @@ def main() -> int:
             "centered (traceless) fluctuation. So #3548's deuteron connected 0.193 = #3545's "
             "per-bond b*; one H₆ build serves both. Ties main a44296db (decay=binding-quadratic). "
             "Verified on the H_2 (2,k) torus bond. No fit.")
-        wb.add_data("h2_bond", {"tr_sigma": float(trs1), "tr_sigma2": float(trs2),
-                                "connected_3548": float(connected_3548),
-                                "gram_3545": float(gram_3545), "abs_diff": float(diff)})
+        wb.add_data("h2_bond", {"tr_sigma": mp.nstr(trs1, 30), "tr_sigma2": mp.nstr(trs2, 30),
+                                "connected_3548": mp.nstr(connected_3548, 30),
+                                "gram_3545": mp.nstr(gram_3545, 30), "abs_diff": mp.nstr(diff, 30)})
         wb.add_assertion(
             name="connected_equals_centered_gram_norm",
             computed=str(int(ok)), expected="1", tolerance=0,

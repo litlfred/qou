@@ -15,14 +15,10 @@
   "title": "Proof that every summand is detected by a knotted closure",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-detection",
-    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
-  "cites": [
-    "references/jones1987",
-    "references/rolfsen",
-    "references/lickorish1997"
-  ],
-  "leanRef": "qou:QOU.BraidsAndKnots.KnotClosureDetection.exists_odd_powers_ne_zero",
+  "leanRef": "qou:QOU.SchurWeyl.KnottedClosureDetection.knot_eigenbasis_detection",
   "leanVerified": true,
   "text": "knot-eigenbasis-detection-proof.md",
   "provenance": "authored"

@@ -11,12 +11,11 @@ export default proposition({
     "def:categorical-meson",
     "prop:frobenius-lepton-meson-bridge",
     "prop:hoefsmit-binding-amplitude",
+    "thm:closed-braid-simplicial-volume",
   ],
   cites: [
     "jones1987",
     "wenzl1988c",
-    "gromov1982",
-    "thurston1978",
   ],
   tags: [
     "meson",

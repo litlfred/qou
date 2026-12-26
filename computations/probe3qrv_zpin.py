@@ -25,11 +25,11 @@ for sub in ("markov", "substrate", "hecke"):
     sys.path.insert(0, str(HERE / sub))
 
 from hecke_character_symbolic import q_character_on_braid_word
-from q_parameter import Q as Q0
+from q_parameter import Q_50_DIGIT_STR
 
 qs = sp.symbols("q", positive=True)
 z = sp.symbols("z")
-q0 = sp.Float(str(Q0), 50)
+q0 = sp.Float(Q_50_DIGIT_STR, 50)
 
 PARTS = [(3,), (2, 1), (1, 1, 1)]
 # class representatives as (generator, kind) crossing lists

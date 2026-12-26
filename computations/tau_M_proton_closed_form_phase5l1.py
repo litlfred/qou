@@ -72,9 +72,11 @@ from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_symbolic  # noqa: E402
 from canonical_braid_marshalling import marshal_to_symbolic_braid  # noqa: E402
 
 # h(q_0) value used to canonical-marshal the f64 atom braid word into
-# the symbolic (gen_idx, cross_type) format below.
-from q_parameter import Q as _Q_F64  # noqa: E402
-_H_F64 = float(_Q_F64 - 1 / _Q_F64)
+import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()
+from q_parameter import Q_MP as _Q_MP  # noqa: E402
+_H_MP = _Q_MP - 1 / _Q_MP
 
 
 def proton_braid_word_symbolic():
@@ -93,7 +95,7 @@ def proton_braid_word_symbolic():
     `atom_braid_word_3A` ever changed.
     """
     raw = atom_braid_word_3A(1, 0, include_inter=False)
-    return marshal_to_symbolic_braid(raw, _H_F64)
+    return marshal_to_symbolic_braid(raw, _H_MP)
 
 
 def _cross_to_cd(cross_type: str, q: sp.Symbol):
@@ -237,7 +239,7 @@ def main() -> int:
         with p5l_witness_path.open() as f_witness:
             p5l_data = json.load(f_witness)
         for row in p5l_data["data"]["per_q_results"]:
-            if abs(float(row["q"]) - float(q0_sympy)) < 1e-6:
+            if mp.fabs(mp.mpf(str(row["q"])) - _Q_MP) < mp.mpf("1e-6"):
                 canonical_empirical_str = row["tau_M_proton_H3_str"]
                 break
     except (FileNotFoundError, KeyError, json.JSONDecodeError):

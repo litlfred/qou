@@ -42,43 +42,66 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-import numpy as np
-
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 import _path_bridge  # noqa: F401
-from witness_base import WitnessBuilder
+import mpmath as mp  # noqa: E402
+from _precision import fmt  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
 
-BASE_P = 90.0
-SPAN = float(np.degrees(np.arccos(-1.0 / 3.0)) - 90.0)   # 19.471°
-INV_SQRT5 = 1.0 / np.sqrt(5.0)                            # Bring/quintic constant
-OBS = {"S": (3, 92.1), "Se": (4, 91.0), "Te": (5, 90.0)}
+_WORK_DPS = 70
+BASE_P_INT = 90
+OBS = {"S": (3, "92.1"), "Se": (4, "91.0"), "Te": (5, "90.0")}
 
 
-def theta(n):
-    return BASE_P + INV_SQRT5 * SPAN / (n - 1) ** 2
+def _constants():
+    span = mp.acos(mp.mpf(-1) / 3) * 180 / mp.pi - BASE_P_INT  # 19.471°
+    inv_sqrt5 = mp.mpf(1) / mp.sqrt(5)                          # Bring/quintic constant
+    return span, inv_sqrt5
+
+
+def theta(n: int, span: mp.mpf | None = None, inv_sqrt5: mp.mpf | None = None) -> mp.mpf:
+    with mp.workdps(max(mp.mp.dps, _WORK_DPS)):
+        if span is None or inv_sqrt5 is None:
+            span, inv_sqrt5 = _constants()
+        return mp.mpf(BASE_P_INT) + inv_sqrt5 * span / (n - 1) ** 2
 
 
 def main() -> None:
+    with mp.workdps(_WORK_DPS):
+        _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("h2s-bring-residual-mixing", engine="python")
+    span, inv_sqrt5 = _constants()
     print("=" * 68)
     print("H₂S +2.1° = residual s-mixing, Bring coefficient 1/√5")
     print("=" * 68)
-    print(f"  1/√5 = {INV_SQRT5:.6f} (Bring/quintic)   span = {SPAN:.3f}° "
+    print(f"  1/√5 = {mp.nstr(inv_sqrt5, 7)} (Bring/quintic)   span = {mp.nstr(span, 6)}° "
           f"(arccos(−1/3)−90)")
     print(f"  θ(n) = 90° + (1/√5)·span/(n−1)²   [no fit]\n")
     print(f"  {'mol':>5}{'n':>3}{'predicted':>11}{'observed':>10}{'miss':>8}")
     rows = {}
-    for m, (n, obs) in OBS.items():
-        pr = theta(n)
-        rows[m] = {"n": n, "predicted_deg": pr, "observed_deg": obs,
-                   "miss_deg": pr - obs,
-                   "fs_const": (obs - 90.0) / SPAN * (n - 1) ** 2}
-        print(f"  {m:>5}{n:>3}{pr:>10.2f}°{obs:>9.1f}°{pr-obs:>+7.2f}°")
-    max_miss_SSe = max(abs(rows["S"]["miss_deg"]), abs(rows["Se"]["miss_deg"]))
-    print(f"\n  S, Se within {max_miss_SSe:.2f}°. constraining constants: "
-          f"S→{rows['S']['fs_const']:.4f}, Se→{rows['Se']['fs_const']:.4f} "
-          f"(1/√5={INV_SQRT5:.4f}).")
+    rows_mp = {}
+    for m, (n, obs_s) in OBS.items():
+        obs = mp.mpf(obs_s)
+        pr = theta(n, span, inv_sqrt5)
+        miss = pr - obs
+        fs_const = (obs - BASE_P_INT) / span * (n - 1) ** 2
+        rows_mp[m] = {"predicted_deg": pr, "observed_deg": obs, "miss_deg": miss, "fs_const": fs_const}
+        rows[m] = {
+            "n": n,
+            "predicted_deg": fmt(pr),
+            "observed_deg": fmt(obs),
+            "miss_deg": fmt(miss),
+            "fs_const": fmt(fs_const),
+        }
+        print(f"  {m:>5}{n:>3}{mp.nstr(pr, 5):>10}°{obs_s:>9}°{mp.nstr(miss, 3):>7}°")
+    max_miss_SSe = max(abs(rows_mp["S"]["miss_deg"]), abs(rows_mp["Se"]["miss_deg"]))
+    print(f"\n  S, Se within {mp.nstr(max_miss_SSe, 3)}°. constraining constants: "
+          f"S→{mp.nstr(rows_mp['S']['fs_const'], 5)}, Se→{mp.nstr(rows_mp['Se']['fs_const'], 5)} "
+          f"(1/√5={mp.nstr(inv_sqrt5, 5)}).")
 
     w.set_description(
         "H₂S +2.1° (and the group-16 trend) as residual s-mixing with the Bring "
@@ -91,13 +114,13 @@ def main() -> None:
         "Bring-grounded, but only 2 constraining points."
     )
     w.set_content_block("conj:h2s-angle-s3-braid-holonomy")
-    w.add_parameter("inv_sqrt5_bring", float(INV_SQRT5))
-    w.add_parameter("span_sp3_minus_pure_p_deg", SPAN)
+    w.add_parameter("inv_sqrt5_bring", fmt(inv_sqrt5))
+    w.add_parameter("span_sp3_minus_pure_p_deg", fmt(span))
     w.add_data("predictions", rows)
-    w.add_data("S_Se_max_abs_miss_deg", max_miss_SSe)
+    w.add_data("S_Se_max_abs_miss_deg", fmt(max_miss_SSe))
     w.add_assertion(
         "Bring 1/√5 residual-mixing predicts S and Se within 0.15°",
-        computed=bool(max_miss_SSe < 0.15), expected=True,
+        computed=bool(max_miss_SSe < mp.mpf("0.15")), expected=True,
         source="θ = 90° + (1/√5)·19.47°/(n−1)²; S 92.18°/obs 92.1°, "
                "Se 90.97°/obs 91.0°",
     )

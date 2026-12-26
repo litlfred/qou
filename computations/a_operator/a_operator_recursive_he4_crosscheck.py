@@ -22,14 +22,15 @@ would compute ρ_ξ recursively.
 Run: `python3 a_operator_recursive_he4_crosscheck.py` (~25 min at 50 dps).
 """
 import time, mpmath as mp
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 import a_operator_categorical as aoa
 import a_operator_recursive as rec
 from young_seminormal import chi_young, standard_tableaux
 from mass_at_3A_proper import atom_braid_word_3A
 from reduced_block_kernel import chi_all_lambda_reduced_block
 from wedderburn_jones_markov import y_lambda_at
-from q_parameter import Q as Q0
+from q_parameter import Q_MP
 from lr_coefficients import partitions_of
 
 dps = 50
@@ -83,7 +84,7 @@ for lam in partitions_of(12):
 print(f"  {n_ok} lambda: max|chi_comb-chi_young| = {mp.nstr(worst,6)}", flush=True)
 
 print("=== (b) end-to-end tr_M(4He): combiner vs transfer ===", flush=True)
-y = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(12, Q0).items()}
+y = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(12, Q_MP).items()}
 chi_ref = chi_all_lambda_reduced_block(w, 12, q=None)
 chi_ref = {tuple(k): (v if isinstance(v, mp.mpf) else mp.mpf(str(v))) for k, v in chi_ref.items()}
 worst_ref = max(abs(chi_comb[k] - chi_ref[k]) for k in chi_comb)

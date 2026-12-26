@@ -37,7 +37,6 @@ import pathlib
 
 from mpmath import mp, mpf, qp, fabs, acos, acosh
 
-mp.dps = 60
 # Substrate modulus from the registry, not re-typed here: the literal was
 # "1.10997858", the proton pin truncated to 9 s.f. (canonical
 # 1.10997858275138…). Proton is the default anchor per AGENTS.md.
@@ -46,9 +45,10 @@ _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401,E402
 from q_parameter import Q_MP  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402  (AME registry)
-Q0 = Q_MP
-QMU = mpf("1.110037")
-B_DEU_OVER_ME = AME_B_DEUTERON_MEV_VALIDATION / mpf("0.510999")
+with mp.workdps(max(60, mp.dps)):
+    Q0 = Q_MP
+    QMU = mpf("1.110037")
+    B_DEU_OVER_ME = AME_B_DEUTERON_MEV_VALIDATION / mpf("0.510999")
 HERE = pathlib.Path(__file__).resolve().parent
 DEU = HERE.parent / "atom-chi-rust-d.witness.json"
 
@@ -110,6 +110,11 @@ def load(cfg):
 
 
 def main():
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main():
     free, atom = load("free"), load("atom")
     print("Integer-order log-Neumann (principal value) — proxy-free Reeb-flow scale")
     print("=" * 78)

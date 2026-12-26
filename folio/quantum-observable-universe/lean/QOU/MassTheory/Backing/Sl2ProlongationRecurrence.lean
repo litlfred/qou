@@ -22,7 +22,7 @@ That the cup-product form is preserved and non-degenerate on the plane is the
 geometric input; here it is the hypothesis `hpres`/`hw`. Base ring: any
 commutative ring.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/sl2-prolongation-recurrence.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/sl2-prolongation-recurrence.md
 -/
 
 namespace QOU.MassTheory.Backing.Sl2ProlongationRecurrence

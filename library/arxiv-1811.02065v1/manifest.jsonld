@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1811.02065v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "SU_q(3) corepresentations and bivariate q-Krawtchouk polynomials",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "arXiv abs page via export.arxiv.org (fetch tool)",
+        "result": "export.arxiv.org is blocked by this session's network policy (HTTP 403); the PDF carries no licence notice",
+        "on": "2026-12-18"
+      }
+    ],
+    "note": "PDF not committed to public qou: held in litlfred/qou-private at library/arxiv-1811.02065v1/arxiv-1811.02065v1.pdf (owner upload 2026-12-18T20:32:00Z). Fair-use referenced entry only.",
+    "written_by": "thread 'Ingest the H2 binding papers' (restart 2026-12-25)"
+  },
+  "meta": {
+    "doc_id": "arxiv-1811.02065v1",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-1811.02065v1.pdf",
+    "source_sha256": "2aaa09149e16d7ab7083767401c0c303115f870b08e88bc1bce9b35c433009b9",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

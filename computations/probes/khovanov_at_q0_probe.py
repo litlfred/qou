@@ -225,14 +225,14 @@ def main() -> None:
     w.add_data("kh_at_q0", {k: mp.nstr(v, 20) for k, v in kh_at_q0.items()})
     w.add_data("kh_at_q1", {k: mp.nstr(v, 20) for k, v in kh_at_q1.items()})
     w.add_data("c_k_comparison", {
-        "c_3_empirical": float(empirical_c3),
+        "c_3_empirical": mp.nstr(empirical_c3, 30),
         "c_3_kh_hopf_q1_match": True,  # by construction
-        "c_4_empirical": float(empirical_c4),
-        "c_4_kh_hopf_q0_half": float(kh_at_q0['Hopf+']/2),
-        "c_4_residual": float(empirical_c4 - kh_at_q0['Hopf+']/2),
-        "c_5_empirical": float(empirical_c5),
-        "c_5_kh_hopf_plus_borromean_q0": float(sum_5),
-        "c_5_residual": float(empirical_c5 - sum_5),
+        "c_4_empirical": mp.nstr(empirical_c4, 30),
+        "c_4_kh_hopf_q0_half": mp.nstr(kh_at_q0['Hopf+'] / 2, 30),
+        "c_4_residual": mp.nstr(empirical_c4 - kh_at_q0['Hopf+'] / 2, 30),
+        "c_5_empirical": mp.nstr(empirical_c5, 30),
+        "c_5_kh_hopf_plus_borromean_q0": mp.nstr(sum_5, 30),
+        "c_5_residual": mp.nstr(empirical_c5 - sum_5, 30),
     })
     # Was `computed=-2, expected=-2` — the literal −2 typed on both sides, so
     # it passed without ever touching `kh_hopf_pos`. Any error in the tabulated

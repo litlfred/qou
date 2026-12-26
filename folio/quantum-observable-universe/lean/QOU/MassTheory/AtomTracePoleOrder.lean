@@ -43,8 +43,10 @@ traces at `(Z, N) = (1,1), (2,1), (1,2), (2,2)` agree with `−(6Z + 10N + 7)`.
 ## What is not claimed
 
 * A Lean computation of the five orders. The convention-D closed forms of the
-  factors are Lean theorems (here and in `NucleonWordTraceClosedForm`); reading
-  their orders at `q = 0` off those closed forms is done in the narrative proof.
+  factors are Lean theorems (here and in `NucleonWordTraceClosedForm`). The orders
+  themselves, at `q = 0` and at the roots of `q² + 1`, are proved in
+  `QOU.MassTheory.AtomTracePoleOrderCleared` by clearing denominators
+  (`atomTrace_cleared`, `atomNumerator_at_zero`, `atomNumerator_at_i`).
 * That the production producer emits these letters (see `AtomTraceFactorisation`).
 
 Base ring: generic `[CommRing R]`, generic `R`-algebra `A`, any additive valuation

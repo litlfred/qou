@@ -72,7 +72,7 @@ stamp it", and it says nothing about whether re-running is SAFE. Measured over
     itself; 4 of them then stamped cleanly. (The fix also repaired 2 DANGLING
     `auditOnly` pointers: both targets had moved to `fsh-guts/deprecated/docs/audits/`
     and nothing checks that the path resolves.)
-  * **4 move numbers** -- `qou-fl9i`'s `mp.dps = 50` -> `set_compute_dps()` fix
+  * **4 move numbers** -- `qou-fl9i`'s 50-dps -> `set_compute_dps()` fix
     landed in the producers and their witnesses were never regenerated.
   * **1 moves numbers for a DIFFERENT, unidentified reason** (~7e-5, two orders
     above the dps class): `sublemma_2_1_alpha_shift_extract`. Its provenance is

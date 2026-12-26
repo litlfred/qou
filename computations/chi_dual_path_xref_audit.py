@@ -221,7 +221,8 @@ def _measure(atom: str, Z: int, N: int):
     if not chi_path.exists():
         return None, (None, None, None), 0, 0
 
-    mp.mp.dps = 60
+    from _precision import set_compute_dps
+    set_compute_dps(max(60, mp.mp.dps))
     cw = json.loads(chi_path.read_text(encoding="utf-8"))
     chi = {tuple(e["partition"]): mp.mpf(e["chi_lambda"])
            for e in cw.get("by_partition", []) if "chi_lambda" in e}
@@ -252,28 +253,28 @@ def _measure(atom: str, Z: int, N: int):
 P, M = "proton", "muon"
 CASES = [
     # The floor, measured on tritium / helium-3 / pre-rebuild ⁴He.
-    ("one pin, gap at the intrinsic floor", 9.111e-20, (M, M, M), 30, 30,
+    ("one pin, gap at the intrinsic floor", 9e-20, (M, M, M), 30, 30,
      "AGREES"),
     ("one pin, gap above the floor is a real defect", 1e-7, (P, P, P), 11, 11,
      "DISAGREES"),
     # ⁴He today: the number is the anchor split, not a χ measurement.
-    ("proton chi against muon upstreams", 3.261e-07, (P, M, M), 77, 77,
+    ("proton chi against muon upstreams", 3e-7, (P, M, M), 77, 77,
      "ANCHOR_SPLIT"),
     # The failure mode GATE B has: cross-pin, but small enough to slip a bound.
     # Ordering ANCHOR_SPLIT after the numeric test would call this AGREES.
     ("a cross-pin gap UNDER the bound is still not a check", 1e-20,
      (P, M, M), 11, 11, "ANCHOR_SPLIT"),
-    ("all three legs must match, not just chi and peel", 9.111e-20,
+    ("all three legs must match, not just chi and peel", 9e-20,
      (P, M, P), 11, 11, "ANCHOR_SPLIT"),
     # An unrecognised q0 is not evidence of agreement.
-    ("an unreadable anchor is never waved through", 9.111e-20, (P, P, None),
+    ("an unreadable anchor is never waved through", 9e-20, (P, P, None),
      11, 11, "ANCHOR_SPLIT"),
     # Incompleteness outranks the anchors: Σ over a subset is not the trace,
     # and calling it AGREES because the pins line up would be worse than the
     # cross-pin case — it would be a positive result off a partial sum.
     ("a partial chi table cannot be cross-checked", 1e-20, (M, M, M), 27, 77,
      "INCOMPLETE"),
-    ("incompleteness outranks a matching anchor set", 9.111e-20, (M, M, M),
+    ("incompleteness outranks a matching anchor set", 9e-20, (M, M, M),
      76, 77, "INCOMPLETE"),
     ("nothing measured", None, (None, None, None), 0, 0, "SKIPPED"),
 ]

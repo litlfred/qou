@@ -9,7 +9,7 @@ proofs in `MathlibExt.CategoricalPolyJets` and `QOU.Core.QBesselAndQJacobiPertur
 and adds the remainder-transfer step over an arbitrary ordered commutative ring (so the
 exact value may be a real number, not only a rational).
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/categorical-polyjets-and-q-perturbations.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/categorical-polyjets-and-q-perturbations.md
 -/
 
 namespace QOU.MassTheory.Backing.CategoricalPolyjetsAndQPerturbations

@@ -92,7 +92,7 @@ theorem lk_subdivideLast (z : E3) (h : Disjoint P.carrier Q.carrier)
   rw [lkConeV, e]
   exact lkCone_delta_left (c' none) (c' (some (.inl (Fin.last _))))
     (P.withV fun i => c' (some (.inl i.castSucc))) (Q.withV fun j => c' (some (.inr j)))
-    hgen hdisj
+    hgen fun j => not_crosses_of_disjoint (fun _ hx => hx.ne'.isUnit) (hdisj j)
 
 /-! ## Two-component links -/
 

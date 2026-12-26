@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Filter.AtTopBot.Basic
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
@@ -18,7 +19,7 @@ which is proved by **partial fractions + telescoping** (both the divergent `Σ1/
 the `π²/8` quadratic tail cancel exactly, leaving `1/16 + 1/16`).
 
 This file formalizes the **algebraic heart** of that step — the partial-fraction identity itself, a
-sorry-free `field_simp; ring` fact over any field. It is deliberately scoped: it proves the *summand
+sorry-free identity over any commutative ring in which `2`, `x` and `x ± 2` are units. It is deliberately scoped: it proves the *summand
 decomposition*, **not** the infinite sum (`= 1/8`, a `tsum` telescoping) and **not** `v_A = 8/π²`
 (which also invokes the cited IO CLT). Stated over a generic characteristic-zero field (§7c — no `ℝ`;
 the identity is purely algebraic, needing only `char ≠ 2` so that `16, 32 ≠ 0`); the reals instantiate
@@ -36,15 +37,26 @@ This is the elementary identity underlying `Σ_{n odd} 1/[n(n²−4)²] = 1/8`: 
 `1/(16x)`, `1/(x∓2)` linear parts telescope (the divergent tail cancels, coefficient
 `1/16 − 1/32 − 1/32 = 0`) and the `1/(x∓2)²` quadratic parts telescope (the `π²/8` tail cancels),
 leaving the rational value `1/8`. Here only the per-term algebra is asserted. -/
-theorem vA_summand_partial_fractions {K : Type*} [Field K] [CharZero K] (x : K)
-    (hx : x ≠ 0) (h2 : x - 2 ≠ 0) (h2' : x + 2 ≠ 0) :
-    1 / (x * (x ^ 2 - 4) ^ 2)
-      = 1 / (16 * x) - 1 / (32 * (x - 2)) - 1 / (32 * (x + 2))
-        + 1 / (32 * (x - 2) ^ 2) - 1 / (32 * (x + 2) ^ 2) := by
+theorem vA_summand_partial_fractions {K : Type*} [CommRing K] (h2 : IsUnit (2 : K)) (x : K)
+    (hx : IsUnit x) (hm : IsUnit (x - 2)) (hp : IsUnit (x + 2)) :
+    Ring.inverse (x * (x ^ 2 - 4) ^ 2)
+      = Ring.inverse (16 * x) - Ring.inverse (32 * (x - 2)) - Ring.inverse (32 * (x + 2))
+        + Ring.inverse (32 * (x - 2) ^ 2) - Ring.inverse (32 * (x + 2) ^ 2) := by
+  have ex := Ring.mul_inverse_cancel _ hx
+  have em := Ring.mul_inverse_cancel _ hm
+  have ep := Ring.mul_inverse_cancel _ hp
+  have e2 := Ring.mul_inverse_cancel _ h2
   have hx2 : x ^ 2 - 4 = (x - 2) * (x + 2) := by ring
-  rw [hx2]
-  field_simp
-  ring
+  rw [hx2, show (16 : K) = 2 ^ 4 by norm_num, show (32 : K) = 2 ^ 5 by norm_num]
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  generalize Ring.inverse x = a at *
+  generalize Ring.inverse (x - 2) = b at *
+  generalize Ring.inverse (x + 2) = c at *
+  generalize Ring.inverse (2 : K) = h at *
+  linear_combination (h^5*(b + c)*(b - c - 1)) * ex + (-a*h^4*(b*c^2*h*x^2 - 2*b*c^2*h*x +
+    b*c*h*x^2 - 2*b*c*h*x + b*h*x - b*x + 2*b + c^2*h*x + c*h*x - 1)) * em +
+    (-a*b^2*h^4*(2*c*h*x^3 - 5*c*h*x^2 - 2*c*h*x - c*x^3 + 2*c*x^2 + 4*c*x - 8*c + h*x^2 - 3*h*x
+    - x^2 + 4*x - 4)) * ep + (a*b^2*c^2*(h^4*x^4 - 8*h^4*x^2 - 8*h^3 - 4*h^2 - 2*h - 1)) * e2
 
 /-! ## The infinite sum, which the header above scoped OUT
 

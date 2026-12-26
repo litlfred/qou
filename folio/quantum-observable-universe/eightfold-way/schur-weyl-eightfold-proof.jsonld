@@ -16,11 +16,11 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold",
     "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
+    "papers/quantum-observable-universe/blocks/prop-weyl-module-dimension",
     "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands"
   ],
-  "cites": [
-    "references/jimbo1986"
-  ],
+  "leanRef": "qou:QOU.SchurWeyl.QuantumGL.eightfold_channels",
+  "leanVerified": true,
   "text": "schur-weyl-eightfold-proof.md",
   "provenance": "authored"
 }

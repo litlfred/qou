@@ -5,14 +5,14 @@ import QOU.MassTheory.SWCoreJacobi
 # Tropical-class transport: the `E`-shift is exact algebra
 
 The balanced-vs-SW lattice-class transfer runs directly on the moment ratios
-(the tropical / Newton-polygon roots) over an arbitrary field `[Field K]`,
+(the tropical / Newton-polygon roots) over any commutative ring `K`,
 requiring no Jacobi-matrix perturbation hypothesis:
 
 * `swMoment_ratio` — the Stieltjes–Wigert core ratio is `G_{n+1}/G_n = v^n`
   at every index `n`.
 * `balancedNormalizer_ratio` — division-free exact transport:
-  `N^bal(k+2)·(1 − p) = N^bal(k+1)·v^k·(1 − p^{k+1})` with `p = (v²)⁻¹`.
-* `balancedNormalizer_ratio_div` — quotient form over `[Field K]`.
+  `N^bal(k+2)·(1 − p) = N^bal(k+1)·v^k·(1 − p^{k+1})` with `p = v⁻²`.
+* `balancedNormalizer_ratio_div` — quotient form, where the denominators are units.
 
 The archimedean limit corollary (`tendsto_jacksonLogCorrection` over `ℝ`) lives
 in `QOU.Transcendental.MassTheory.TropicalClassTransportReal`.
@@ -28,7 +28,7 @@ open QOU.Archimedean.BalancedMomentConfluence (balancedNormalizer)
 open QOU.Archimedean.SWCoreJacobi (swMoment)
 open QOU.Archimedean.BalancedCarrierJacobi (choose_two_succ)
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **The SW core's moment ratio is exactly `v^n`.** -/
 theorem swMoment_ratio (v : K) (n : ℕ) :
@@ -36,36 +36,30 @@ theorem swMoment_ratio (v : K) (n : ℕ) :
   simp only [swMoment, choose_two_succ n, pow_add]
   ring
 
-/-- **Exact division-free tropical-class transport.** With `p = (v²)⁻¹`,
-`N^bal(k+2)·(1 − p) = N^bal(k+1)·v^k·(1 − p^{k+1})`. -/
-theorem balancedNormalizer_ratio (v : K) (hv : v ≠ 0)
-    (hp : (1 : K) - (v ^ 2)⁻¹ ≠ 0) (k : ℕ) :
-    balancedNormalizer v (k + 2) * (1 - (v ^ 2)⁻¹)
-      = balancedNormalizer v (k + 1) * v ^ k * (1 - ((v ^ 2)⁻¹) ^ (k + 1)) := by
+/-- **Exact division-free tropical-class transport.** With `p = v⁻²` and `1 − p` not a zero
+divisor, `N^bal(k+2)·(1 − p) = N^bal(k+1)·v^k·(1 − p^{k+1})`. -/
+theorem balancedNormalizer_ratio (v : K) (hv : IsUnit v)
+    (hp : 1 - Ring.inverse v ^ 2 ∈ nonZeroDivisors K) (k : ℕ) :
+    balancedNormalizer v (k + 2) * (1 - Ring.inverse v ^ 2)
+      = balancedNormalizer v (k + 1) * v ^ k * (1 - (Ring.inverse v ^ 2) ^ (k + 1)) := by
   have h1 := balancedNormalizer_mul_one_sub_pow v hv (k + 1)
   have h0 := balancedNormalizer_mul_one_sub_pow v hv k
-  have hpk : ((1 : K) - (v ^ 2)⁻¹) ^ k ≠ 0 := pow_ne_zero _ hp
-  apply mul_right_cancel₀ hpk
-  calc balancedNormalizer v (k + 2) * (1 - (v ^ 2)⁻¹) * (1 - (v ^ 2)⁻¹) ^ k
-      = balancedNormalizer v (k + 2) * (1 - (v ^ 2)⁻¹) ^ (k + 1) := by
-        rw [pow_succ]; ring
-    _ = v ^ ((k + 1).choose 2) * pPoch (v ^ 2)⁻¹ (k + 1) := h1
-    _ = (v ^ (k.choose 2) * pPoch (v ^ 2)⁻¹ k) * v ^ k
-          * (1 - ((v ^ 2)⁻¹) ^ (k + 1)) := by
-        rw [choose_two_succ k, pPoch_succ, pow_add]; ring
-    _ = balancedNormalizer v (k + 1) * (1 - (v ^ 2)⁻¹) ^ k * v ^ k
-          * (1 - ((v ^ 2)⁻¹) ^ (k + 1)) := by rw [h0]
-    _ = balancedNormalizer v (k + 1) * v ^ k * (1 - ((v ^ 2)⁻¹) ^ (k + 1))
-          * (1 - (v ^ 2)⁻¹) ^ k := by ring
+  rw [choose_two_succ k, pPoch_succ, pow_add] at h1
+  rw [← sub_eq_zero, ← mul_left_mem_nonZeroDivisors_eq_zero_iff (pow_mem hp k)]
+  linear_combination h1 - v ^ k * (1 - (Ring.inverse v ^ 2) ^ (k + 1)) * h0
 
-/-- Quotient form of the moment-ratio transport over `[Field K]`. -/
-theorem balancedNormalizer_ratio_div (v : K) (hv : v ≠ 0)
-    (hp : (1 : K) - (v ^ 2)⁻¹ ≠ 0) (k : ℕ)
-    (hn : balancedNormalizer v (k + 1) ≠ 0) :
-    balancedNormalizer v (k + 2) / balancedNormalizer v (k + 1)
-      = v ^ k * (1 - ((v ^ 2)⁻¹) ^ (k + 1)) / (1 - (v ^ 2)⁻¹) := by
-  rw [div_eq_div_iff hn hp]
-  have h := balancedNormalizer_ratio v hv hp k
-  linear_combination h
+/-- Quotient form of the moment-ratio transport. -/
+theorem balancedNormalizer_ratio_div (v : K) (hv : IsUnit v)
+    (hp : IsUnit (1 - Ring.inverse v ^ 2)) (k : ℕ)
+    (hn : IsUnit (balancedNormalizer v (k + 1))) :
+    balancedNormalizer v (k + 2) * Ring.inverse (balancedNormalizer v (k + 1))
+      = v ^ k * (1 - (Ring.inverse v ^ 2) ^ (k + 1)) * Ring.inverse (1 - Ring.inverse v ^ 2) := by
+  have h := balancedNormalizer_ratio v hv hp.mem_nonZeroDivisors k
+  have h1 := Ring.mul_inverse_cancel _ hp
+  have h2 := Ring.mul_inverse_cancel _ hn
+  linear_combination
+    Ring.inverse (balancedNormalizer v (k + 1)) * Ring.inverse (1 - Ring.inverse v ^ 2) * h -
+    balancedNormalizer v (k + 2) * Ring.inverse (balancedNormalizer v (k + 1)) * h1 +
+    v ^ k * (1 - (Ring.inverse v ^ 2) ^ (k + 1)) * Ring.inverse (1 - Ring.inverse v ^ 2) * h2
 
 end QOU.Archimedean.TropicalClassTransport

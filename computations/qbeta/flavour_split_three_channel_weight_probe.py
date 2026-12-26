@@ -72,8 +72,6 @@ import sys
 import sympy as sp
 from mpmath import mp
 
-mp.dps = 60
-
 _q = sp.symbols("q", positive=True)
 
 H = _q - 1 / _q
@@ -89,6 +87,11 @@ X_BASELINE = (_q - 1) ** 2 * (1 - _q**-4) / 3
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ok = True
 
     print("1. THE AUDIT'S WEIGHTS ARE THE q-DEFORMED PLANCHEREL MEASURE OF H_3")

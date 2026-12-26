@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T18:52:31.179100+00:00",
-  "commitSha": "c63d723095296750c98a1998c7de027dee73fb6d",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T01:45:03.042573+00:00",
+  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "assertions": [
     {
       "name": "vol_4_1_equals_2_Cl2_pi3",
       "computed": "2.02988321281930725004240510854904057188337861506059958403498",
-      "expected": 2.0298832128,
+      "expected": "2.0298832128",
       "passed": true,
       "tolerance": "1e-09",
       "source": "Vol(4₁) = 2·Cl₂(π/3) (thurston1978); anchors m_μ/m_e = Vol(4₁)/ℏ_q²"
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 17,
   "computation": "two-filtration-bridge-small-cases",
   "scriptFile": "two_filtration_bridge_small_cases.py",
-  "scriptHash": "26f824d32ea1",
-  "scriptCommitSha": "bbb2b280b1a3bc1ae39ae281d278d0ff83d27309",
+  "scriptHash": "434dcc2683c4",
+  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

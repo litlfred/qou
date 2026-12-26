@@ -12,8 +12,6 @@ import QOU.Confinement.DoubleMagicDeltaI
 import QOU.Confinement.GramIndefinite
 import HeckeTemperleyLieb.HeckeEnergyPositivity
 import QOU.Confinement.HeckeEngine
-import QOU.Confinement.LRFusion
-import QOU.Confinement.MagicLadderEquivalences
 import QOU.Confinement.NuclearOperatorRegimes
 import QOU.Confinement.NuclearRegimeShellRule
 import QOU.Confinement.NucleonNFWitness
@@ -38,7 +36,6 @@ Re-exports all particle interaction formalization modules.
 - DerivedAtom: derived atom construction from typed crossings
 - GramIndefinite: Gram matrix indefiniteness (fully proved)
 - HeckeEngine: 6-basis NF computation engine
-- LRFusion: LR-fusion rigidity for double-magic compositions
 - NuclearOperatorRegimes: operator selection rules by Z
 - NucleonNFWitness: proton/neutron NF coefficient verification
 - ProtonTrefoilSign: sign analysis of trefoil coefficient

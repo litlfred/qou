@@ -25,7 +25,7 @@ theorem rate_sum_pinned_real {bpp bnn t : ℝ} (hpp : 0 < bpp) (hnn : 0 < bnn)
     -Real.log bpp + -Real.log bnn = 2 * Real.log t :=
   rate_sum_pinned Real.log Real.log_one
     (fun _ _ hx hy => Real.log_mul (ne_of_gt hx) (ne_of_gt hy))
-    hpp hnn ht h
+    hpp hnn ht ht.ne'.isUnit (by rw [h, one_div, Ring.inverse_eq_inv'])
 
 
 end QOU.Transcendental.HeckeTemperleyLieb.ChannelRangeGrowthClassReal

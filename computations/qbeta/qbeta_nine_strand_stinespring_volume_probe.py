@@ -452,16 +452,18 @@ def run_probe() -> dict[str, object]:
     qb_3h_weyl_production_rel_pct = (qb_3h_weyl_production_mev / qb_3h_ame_mev - mp.mpf(1)) * mp.mpf(100)
     qb_3h_weyl_production_pull = (qb_3h_weyl_production_mev - qb_3h_ame_mev) / qb_3h_ame_unc_mev
 
-    # Exact 85-dps FccDiscretePoissonCoulomb at a_grid = lambda_bar_pi (m_pi+- = 139.57039 MeV):
-    # W_FCC(0,0,0) = 9 * Gamma(1/3)^6 / (2^(14/3) * pi^4), E_C^FCC = alpha_FormB * m_pi * (2*pi/3)*(W_FCC - 1)
+    # Exact 85-dps FccDiscretePoissonCoulomb at nearest-neighbour spacing d = (3/2) lambda_bar_pi
+    # (N47; m_pi+- = 139.57039 MeV), i.e. coordinate unit a = d / sqrt(2) = 3 lambda_bar_pi / (2 sqrt(2)):
+    # W_FCC(0,0,0) = 9 * Gamma(1/3)^6 / (2^(14/3) * pi^4), E_C^FCC = alpha_FormB * (hbar c / a) * (2*pi/3)*(W_FCC - 1)
     m_pi_charged_mev = mp.mpf("139.57039")
     w_fcc_origin = (
         mp.mpf(9)
         * (mp.gamma(mp.mpf(1) / mp.mpf(3)) ** 6)
         / (mp.power(mp.mpf(2), mp.mpf(14) / mp.mpf(3)) * (mp.pi ** 4))
     )
+    hbar_c_over_a_mev = m_pi_charged_mev * mp.mpf(2) * mp.sqrt(mp.mpf(2)) / mp.mpf(3)
     delta_e_coul_fcc_poisson_mev = (
-        alpha_form_b * m_pi_charged_mev * (mp.mpf(2) * mp.pi / mp.mpf(3)) * (w_fcc_origin - mp.mpf(1))
+        alpha_form_b * hbar_c_over_a_mev * (mp.mpf(2) * mp.pi / mp.mpf(3)) * (w_fcc_origin - mp.mpf(1))
     )
     qb_3h_weyl_fcc_poisson_mev = qb_weyl_2sinh - delta_e_coul_fcc_poisson_mev
     qb_3h_weyl_fcc_poisson_rel_pct = (
@@ -743,7 +745,7 @@ def run_probe() -> dict[str, object]:
                 "Q_beta_3H_weyl_2sinh_at_cell_q0sq_rel_err_pct": fmt(qb_3h_weyl_q0sq_rel_pct, 12),
                 "Q_beta_3H_weyl_2sinh_at_cell_q0sq_pull_sigma": fmt(qb_3h_weyl_q0sq_pull, 12),
                 "Q_beta_3H_weyl_2sinh_at_0p75783_rel_err_pct": fmt(qb_3h_weyl_watson_rel_pct, 12),
-                "Delta_E_Coul_FccDiscretePoisson_lambda_pi_MeV": fmt(
+                "Delta_E_Coul_FccDiscretePoisson_n47_spacing_MeV": fmt(
                     delta_e_coul_fcc_poisson_mev, 15
                 ),
                 "Q_beta_3H_weyl_2sinh_at_FccDiscretePoisson_MeV": fmt(

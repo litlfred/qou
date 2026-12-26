@@ -90,6 +90,22 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "New Backing theorem: (1) in any K-algebra with e_l summing to 1, functionals chi with chi_m(e_l x) = delta chi_l(x), d_l != 0, tau = sum y chi, tau 1 = 1: tau(pi b b') = tau(pi b pi b') = sum w chi(b)chi(b')/d^2, w = tau(e) = y d, sum w = 1, a_1 = 1; (2) every Markov trace on H_n(q) at z = q^3/(q^2+1) equals the Ocneanu-weighted block sum, with zero weight on every shape with >= 3 rows. Old ref was rfl on a data record."
+      },
+      {
+        "field_hash": {
+          "md": "105ca199fb29",
+          "ts": "cbcf574c2ce3"
+        },
+        "result": "pass",
+        "evidence": "Narrative: The centred Gram pairing equals the sum over blocks with weights tau(e_lambda) summing to 1; if every 1 - q^{2k} is a unit, the weights vanish on shapes with three or more rows at z = q^3/(q^2+1). Lean: knot_factor_spectral_derivation: the pairing identity for any family of block idempotents and characters with unit dimensions, and the vanishing under units 1 - q^m. The hypotheses on q are equivalent; both clauses match.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T04:28:31.000Z",
+        "reviewed_sha": "07b525547cc8dd54f85cfa05e906be5aeac1a149",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -935,6 +951,24 @@
         "reviewed_at": "2026-08-21T21:01:49.189Z",
         "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
         "evidence": "Proposition statement read in full (one display + the $w_\\lambda$ normalisation caveat); all ten clean. The closing 'The $q$-deformed Wedderburn weights do not sum to 1 away from $q=1$' is substantive mathematical scope, not a manufactured contrast (false-positive class: substantive mathematical contrast)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "105ca199fb29",
+          "ts": "cbcf574c2ce3"
+        },
+        "result": "pass",
+        "evidence": "Narrative: The centred Gram pairing equals the sum over blocks with weights tau(e_lambda) summing to 1; if every 1 - q^{2k} is a unit, the weights vanish on shapes with three or more rows at z = q^3/(q^2+1). Lean: knot_factor_spectral_derivation: the pairing identity for any family of block idempotents and characters with unit dimensions, and the vanishing under units 1 - q^m. The hypotheses on q are equivalent; both clauses match.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T04:28:31.000Z",
+        "reviewed_sha": "07b525547cc8dd54f85cfa05e906be5aeac1a149",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

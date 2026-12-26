@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.Archimedean.TorusKnotGenusFour.torus_knot_genus_four_unique_iff",
     validation: "not_checked",
   },
-  uses: ["prop:torus-knot-generators"],
+  uses: ["prop:torus-knot-generators", "prop:positive-braid-genus"],
   tags: [
     "torus-knot",
     "genus-4",

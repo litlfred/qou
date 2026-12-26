@@ -62,7 +62,6 @@ from q_parameter import Q_50_DIGIT_STR, q_at  # noqa: E402
 from qou_substrate import codata as _codata  # noqa: E402
 
 set_compute_dps(80)
-mp.mp.dps = max(mp.mp.dps, 80)
 
 _ALPHA_INV = _codata.codata("inverse fine-structure constant")
 CODATA = mpf(_ALPHA_INV.value_str)
@@ -98,7 +97,6 @@ def _solve_cubic(c3: mpf, c2: mpf, c1: mpf, c0: mpf, init: mpf) -> mpf:
 
 def main() -> int:
     set_compute_dps(80)
-    mp.mp.dps = max(mp.mp.dps, 80)
 
     print("=" * 78)
     print(" α_EM O(α²) tower at the proton anchor — form-A → form-B → form-C ladder")

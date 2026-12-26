@@ -131,78 +131,37 @@ theorem nuclear_z_channel_coulomb_isolation_280_digits {g2 gp2 x : ℝ}
     |exch g2 gp2 lam (-1 / 2) (-1 / 2)| / e2 < (10 : ℝ) ^ (-280 : ℤ) ∧
     |exch g2 gp2 lam (1 / 2) (-1 / 2) - exch g2 gp2 lam (-1 / 2) (-1 / 2)| / e2 <
       (10 : ℝ) ^ (-280 : ℤ) := by
-  dsimp only
-  have hgp : 0 < gp2 := by linarith
-  have hs_pos : 0 < g2 + gp2 := by linarith
-  have hs : g2 + gp2 ≠ 0 := hs_pos.ne'
-  have h2 : (2 : ℝ) ≠ 0 := by norm_num
-  set e2 : ℝ := g2 * gp2 / (g2 + gp2)
-  have he2 : 0 < e2 := div_pos (mul_pos hg hgp) hs_pos
-  obtain ⟨hlam_pos, hlam_lt, -⟩ := yukawaZ_lt_ten_neg_282 hx
-  obtain ⟨hnn, hpn, -, hpp⟩ := exch_residuals_exact_real g2 gp2 (yukawaZ x) hs
-  have hpnsub := QOU.QBeta.CoulombNeedsZRemoval.pn_sub_nn g2 gp2 (yukawaZ x) hs h2
-  have he2_ge : g2 / 8 ≤ e2 := by
-    unfold e2
-    rw [le_div_iff₀ hs_pos]
-    nlinarith
-  have hsum_le : (g2 + gp2) / (4 * e2) ≤ 4 := by
-    rw [div_le_iff₀ (by positivity)]
-    nlinarith
-  have hp282 : 0 < (10 : ℝ) ^ (-282 : ℤ) := zpow_pos (by positivity) (-282)
-  have h100_eq : (10 : ℝ) ^ (-280 : ℤ) = 100 * (10 : ℝ) ^ (-282 : ℤ) := by
-    rw [show (-280 : ℤ) = -282 + 2 by norm_num, zpow_add₀ (by norm_num)]
-    norm_num
-    ring
-  have h100 : 4 * yukawaZ x < (10 : ℝ) ^ (-280 : ℤ) := by linarith
-  have hdiff_nonneg : 0 ≤ g2 - gp2 := by linarith
-  refine ⟨he2, ?_, ?_, ?_, ?_⟩
-  · rw [hpp, abs_of_nonneg (by positivity)]
-    have hle : yukawaZ x * (g2 - gp2) ^ 2 / (4 * (g2 + gp2)) / e2 ≤ 4 * yukawaZ x := by
-      have hsq : (g2 - gp2) ^ 2 ≤ (g2 + gp2) ^ 2 := by nlinarith
-      have hnum_le : yukawaZ x * (g2 - gp2) ^ 2 ≤ yukawaZ x * (g2 + gp2) ^ 2 :=
-        mul_le_mul_of_nonneg_left hsq hlam_pos.le
-      have hstep :
-          yukawaZ x * (g2 - gp2) ^ 2 / (4 * (g2 + gp2)) ≤ yukawaZ x * (g2 + gp2) / 4 := by
-        calc
-          yukawaZ x * (g2 - gp2) ^ 2 / (4 * (g2 + gp2))
-            ≤ yukawaZ x * (g2 + gp2) ^ 2 / (4 * (g2 + gp2)) :=
-                div_le_div_of_nonneg_right hnum_le (by positivity)
-          _ = yukawaZ x * (g2 + gp2) / 4 := by field_simp
-      rw [div_le_iff₀ he2]
-      calc
-        yukawaZ x * (g2 - gp2) ^ 2 / (4 * (g2 + gp2))
-          ≤ yukawaZ x * (g2 + gp2) / 4 := hstep
-        _ = yukawaZ x * ((g2 + gp2) / (4 * e2)) * e2 := by field_simp
-        _ ≤ yukawaZ x * 4 * e2 :=
-              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsum_le hlam_pos.le) he2.le
-        _ = 4 * yukawaZ x * e2 := by ring
-    exact lt_of_le_of_lt hle h100
-  · rw [hpn, show -yukawaZ x * (g2 - gp2) / 4 = -(yukawaZ x * (g2 - gp2) / 4) by ring,
-      abs_neg, abs_of_nonneg (by positivity)]
-    have hle : yukawaZ x * (g2 - gp2) / 4 / e2 ≤ 4 * yukawaZ x := by
-      rw [div_le_iff₀ he2]
-      have h2' : yukawaZ x * (g2 - gp2) / 4 ≤ yukawaZ x * (g2 + gp2) / 4 := by nlinarith
-      calc
-        yukawaZ x * (g2 - gp2) / 4 ≤ yukawaZ x * (g2 + gp2) / 4 := h2'
-        _ = yukawaZ x * ((g2 + gp2) / (4 * e2)) * e2 := by field_simp
-        _ ≤ yukawaZ x * 4 * e2 :=
-              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsum_le hlam_pos.le) he2.le
-        _ = 4 * yukawaZ x * e2 := by ring
-    exact lt_of_le_of_lt hle h100
-  · rw [hnn, abs_of_nonneg (by positivity)]
-    have hle : yukawaZ x * (g2 + gp2) / 4 / e2 ≤ 4 * yukawaZ x := by
-      rw [div_le_iff₀ he2]
-      calc
-        yukawaZ x * (g2 + gp2) / 4 = yukawaZ x * ((g2 + gp2) / (4 * e2)) * e2 := by field_simp
-        _ ≤ yukawaZ x * 4 * e2 :=
-              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsum_le hlam_pos.le) he2.le
-        _ = 4 * yukawaZ x * e2 := by ring
-    exact lt_of_le_of_lt hle h100
-  · rw [hpnsub, abs_neg, abs_of_nonneg (by positivity)]
-    have hle : yukawaZ x * g2 / 2 / e2 ≤ 4 * yukawaZ x := by
-      rw [div_le_iff₀ he2]
-      nlinarith
-    exact lt_of_le_of_lt hle h100
+  intro e2 lam
+  obtain ⟨hpos, hlt, -⟩ := yukawaZ_lt_ten_neg_282 hx
+  change 0 < lam at hpos
+  change lam < _ at hlt
+  have h100 : (10 : ℝ) ^ (-280 : ℤ) = 100 * (10 : ℝ) ^ (-282 : ℤ) := by
+    rw [show (-280 : ℤ) = 2 + -282 by norm_num, zpow_add₀ (by norm_num)]; norm_num
+  have hp : 0 < gp2 := by linarith
+  have hs : 0 < g2 + gp2 := by linarith
+  have he : 0 < e2 := div_pos (mul_pos hg hp) hs
+  have hse : g2 + gp2 ≤ 16 * e2 := by
+    rw [mul_div_assoc', le_div_iff₀ hs]; nlinarith
+  -- it is enough to bound each numerator by `lam (g² + g'²) / 2`
+  have key : ∀ X, |X| ≤ lam * (g2 + gp2) / 2 → |X| / e2 < (10 : ℝ) ^ (-280 : ℤ) := fun X hX => by
+    have : |X| / e2 ≤ 8 * lam := by
+      rw [div_le_iff₀ he]; nlinarith [mul_le_mul_of_nonneg_left hse hpos.le]
+    linarith
+  have h1 := mul_pos hpos hg
+  have h2 := mul_nonneg hpos.le (sub_nonneg.mpr hhi)
+  have h3 := mul_pos hpos hp
+  obtain ⟨hnn, hpn, -, hpp⟩ := exch_residuals_exact_real g2 gp2 lam hs.ne'
+  have hsub := QOU.QBeta.CoulombNeedsZRemoval.pn_sub_nn g2 gp2 lam hs.ne' two_ne_zero
+  refine ⟨he, key _ ?_, key _ ?_, key _ ?_, key _ ?_⟩
+  · have h5 : 0 ≤ (g2 - gp2) / (g2 + gp2) := div_nonneg (by linarith) hs.le
+    have h6 : (g2 - gp2) / (g2 + gp2) ≤ 1 := by rw [div_le_one hs]; linarith
+    rw [hpp, show lam * (g2 - gp2) ^ 2 / (4 * (g2 + gp2)) =
+      lam * (g2 - gp2) * ((g2 - gp2) / (g2 + gp2)) / 4 by field_simp,
+      abs_of_nonneg (div_nonneg (mul_nonneg h2 h5) (by norm_num))]
+    linarith [mul_le_mul_of_nonneg_left h6 h2]
+  · rw [hpn, abs_le]; constructor <;> linarith
+  · rw [hnn, abs_le]; constructor <;> linarith
+  · rw [hsub, abs_le]; constructor <;> linarith
 
 end YukawaZDecouplingArchimedean
 

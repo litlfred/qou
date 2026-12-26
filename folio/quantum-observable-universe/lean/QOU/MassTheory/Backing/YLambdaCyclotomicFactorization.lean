@@ -55,7 +55,7 @@ theorem weight_eq_zero_of_three_rows (q : K) (hq21 : IsUnit (q ^ 2 + 1)) (mu : Y
   ring
 
 /-- **`prop:y-lambda-cyclotomic-factorization`.** -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/y-lambda-cyclotomic-factorization.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/y-lambda-cyclotomic-factorization.md
 theorem y_lambda_cyclotomic_factorization (t : K) (ht : IsUnit t) (hΦ : IsUnit (t ^ 4 + 1))
     (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (t ^ 4) ^ i)) (μ : YoungDiagram) :
     ∃ P : Polynomial ℤ,

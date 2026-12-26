@@ -1,36 +1,36 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T15:15:47.444462+00:00",
-  "commitSha": "266c147ee39666e932727287228d9e48d3b84a5c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T06:51:17.756893+00:00",
+  "commitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
   "assertions": [
     {
       "name": "det_of_a_generator_is_constant_across_generators_in_each_block",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "|det rho_lambda(sigma_i) - det rho_lambda(sigma_0)| <= 4.936e-40 over every block at n = 3..6. This is the braid-group conjugacy of the generators, and it is what makes the vertex determinant below equal 1 rather than merely constant"
+      "source": "|det rho_lambda(sigma_i) - det rho_lambda(sigma_0)| <= 3.034e-60 over every block at n = 3..6. This is the braid-group conjugacy of the generators, and it is what makes the vertex determinant below equal 1 rather than merely constant"
     },
     {
       "name": "every_gamma_gamma_vertex_has_determinant_one_in_every_block",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "|det rho_lambda(sigma_i sigma_{i+1}^-1) - 1| <= 7.232e-40 over every block and every vertex index at n = 3..6 (78 cases). Determinant is multiplicative, so EVERY gamma-gamma word inherits det = 1 in every block"
+      "source": "|det rho_lambda(sigma_i sigma_{i+1}^-1) - 1| <= 3.656e-60 over every block and every vertex index at n = 3..6 (78 cases). Determinant is multiplicative, so EVERY gamma-gamma word inherits det = 1 in every block"
     },
     {
       "name": "every_gamma_gamma_word_has_determinant_one_in_every_block",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "|det rho_lambda(w) - 1| <= 2.135e-39 over 590 (word, block) pairs at n = 3..6 -- the multiplicative consequence, measured rather than inferred"
+      "source": "|det rho_lambda(w) - 1| <= 1.283e-59 over 590 (word, block) pairs at n = 3..6 -- the multiplicative consequence, measured rather than inferred"
     },
     {
       "name": "the_markov_weights_pair_with_the_dimensions_to_exactly_one",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "|Sum_lambda y_lambda * dim_lambda - 1| <= 4.592e-41 at n = 3..8. This is tr_M(1) = 1, and it is what makes the bound below the value 1 rather than some other constant"
+      "source": "|Sum_lambda y_lambda * dim_lambda - 1| <= 2.1e-60 at n = 3..8. This is tr_M(1) = 1, and it is what makes the bound below the value 1 rather than some other constant"
     },
     {
       "name": "every_character_is_at_least_its_block_dimension_on_the_feasible_set",
@@ -51,7 +51,7 @@
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "the target |tr^z_D| = 0.185058897738 is below 1, by a factor 5.4036851. So no single PSD-feasible gamma-gamma word has that trace, and a single word would predict at least E_0 = 4.22748335563 MeV = 440.36851 %. 🛑 THAT IS NOT AN EXCLUSION OF Q_beta, and this probe asserted it was until 2026-09-13: the scored functional eats Delta = NEUTRON word MINUS PROTON word (delta_of), tr is linear, and a lower bound on each word bounds no difference. All 15 pairs of this set run -100 % to +79.4 %, straddling the target -- see qbeta_qbeta_scores_a_difference_probe.py"
+      "source": "the target |tr^z_D| = 0.172129393153 is below 1, by a factor 5.809583. So no single PSD-feasible gamma-gamma word has that trace, and a single word would predict at least E_0 = 4.54503176348 MeV = 480.9583 %. 🛑 THAT IS NOT AN EXCLUSION OF Q_beta, and this probe asserted it was until 2026-09-13: the scored functional eats Delta = NEUTRON word MINUS PROTON word (delta_of), tr is linear, and a lower bound on each word bounds no difference. All 15 pairs of this set run -100 % to +79.4 %, straddling the target -- see qbeta_qbeta_scores_a_difference_probe.py"
     },
     {
       "name": "this_strictly_supersedes_the_earlier_floor_at_every_n",
@@ -62,26 +62,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2312,
+  "durationMs": 4265,
   "computation": "qbeta-gamma-gamma-trace-ge-one",
   "scriptFile": "qbeta_gamma_gamma_trace_ge_one_probe.py",
-  "scriptHash": "3aa1fb78360b",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "9f4b3208d49e",
+  "scriptCommitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -106,11 +104,11 @@
       "its_conclusion_stands_but_is_short": "excluded n <= 5, open n >= 6; in fact excluded at every n"
     },
     "exclusion": {
-      "target_abs_tr_zD": "0.1850588977383666835806229",
+      "target_abs_tr_zD": "0.1721293931530736485760382",
       "bound": "1",
-      "miss_factor_at_least": "5.40368505498",
-      "min_predictable_Q_beta_MeV": "4.2274833556290305503",
-      "min_predictable_err_pct": "440.368505498",
+      "miss_factor_at_least": "5.80958302171",
+      "min_predictable_Q_beta_MeV": "4.5450317634843190615",
+      "min_predictable_err_pct": "480.958302171",
       "achieved_by": "the empty word"
     },
     "measured_feasible_set_n4": [

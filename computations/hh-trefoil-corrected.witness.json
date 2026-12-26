@@ -1,29 +1,26 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T07:30:41.449971+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 8,
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T03:12:31.120093+00:00",
+  "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+  "durationMs": 24,
   "computation": "hh-trefoil-corrected",
   "scriptFile": "hh-trefoil-corrected.py",
-  "scriptHash": "e8b5def9f0bc",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "f3a05656355d",
+  "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
   "precisionMetadata": {
-    "compute_dps": 15,
+    "compute_dps": 70,
     "output_dps": 60,
-    "guard_digits": -45,
+    "guard_digits": 10,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -34,52 +31,52 @@
   "description": "H x trefoil x H with corrected formulas from gluon branch. Proton: corrected quark order + 2 sigma_0 gluon. Neutron: L+L- gluon. dim_std = [2]_q.",
   "contentBlock": "def:h2-molecular-braid",
   "parameters": {
-    "q": 1.1099785827513808,
-    "w_sym": 0.1654613850336069,
-    "w_std": 0.6690772299327862,
-    "w_alt": 0.1654613850336069,
-    "E_mol_eV": 6.72932460783094
+    "q": "1.1099785827513808076",
+    "w_sym": "0.16546138503360687748",
+    "w_std": "0.66907722993278624503",
+    "w_alt": "0.16546138503360687748",
+    "E_mol_eV": "6.72932460783094"
   },
   "data": {
     "Inverse trefoil s0i.s1i.s0i (w": {
       "writhe": -3,
-      "binding": -0.3396941870005843,
-      "E_eV": -2.285912451720157
+      "binding": "-0.33969418700058408116",
+      "E_eV": "-2.2859124517201554685"
     },
     "Inverse trefoil s1i.s0i.s1i (w": {
       "writhe": -3,
-      "binding": -0.3396941870005843,
-      "E_eV": -2.285912451720157
+      "binding": "-0.33969418700058408116",
+      "E_eV": "-2.2859124517201554685"
     },
     "Positive trefoil s0.s1.s0 (w=+": {
       "writhe": 3,
-      "binding": -0.9335298659972661,
-      "E_eV": -6.282025499400523
+      "binding": "-0.93352986599726609865",
+      "E_eV": "-6.2820254994005226592"
     },
     "(s1i)^2 Hopf link (w=-2)": {
       "writhe": -2,
-      "binding": 0.4754752533232629,
-      "E_eV": 3.199627322602883
+      "binding": "0.47547525332326224212",
+      "E_eV": "3.1996273226028785384"
     },
     "(s1i)^3 (w=-3, NOT trefoil)": {
       "writhe": -3,
-      "binding": -0.5188558627415225,
-      "E_eV": -3.4915495250638804
+      "binding": "-0.51885586274152255979",
+      "E_eV": "-3.4915495250638803328"
     },
     "Figure-8: s0.s1i.s0.s1i (w=0)": {
       "writhe": 0,
-      "binding": -1.0658735099557601,
-      "E_eV": -7.172608839380433
+      "binding": "-1.0658735099557600057",
+      "E_eV": "-7.1726088393804322221"
     },
     "T(2,5) = s0.s1.s0.s1.s0 (w=+5)": {
       "writhe": 5,
-      "binding": -1.1672998113871837,
-      "E_eV": -7.855139345484191
+      "binding": "-1.167299811387183772",
+      "E_eV": "-7.8551393454841906667"
     },
     "T(2,5)^-1 (w=-5)": {
       "writhe": -5,
-      "binding": -0.09046064849904978,
-      "E_eV": -0.6087390679850007
+      "binding": "-0.090460648499049872663",
+      "E_eV": "-0.6087390679850012955"
     }
   },
   "q0Anchor": "proton",

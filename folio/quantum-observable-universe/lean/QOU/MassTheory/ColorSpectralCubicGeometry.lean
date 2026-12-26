@@ -1,6 +1,5 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Ring.Units
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.Mass.ColorSpectralCubicGeometry — branch geometry of the color spectral cubic
@@ -37,10 +36,10 @@ negative (`Res(X dz)=0` at every finite branch point, PR #2755); the open core
 is the explicit `λ_SW^(n)` on `S_c`, not this geometry.
 
 Ground ring is a generic `[CommRing R]` (§7c): the identities are q-rational at
-the fibre level — pure field algebra, closed by `ring` / `field_simp`, with no
+the fibre level — pure ring algebra, closed by `ring`, with no
 archimedean construct (the substrate-anchor specialisation `R := ℝ` at the
-spacetime ratio `z = √q − 1/√q` happens at the consumer). Only the palindromic
-lemma (which inverts `z`) needs `[Field R]`.
+spacetime ratio `z = √q − 1/√q` happens at the consumer). The palindromic
+lemma, which inverts `z`, takes `z` a unit.
 -/
 
 namespace QOU.Mass.ColorSpectralCubicGeometry
@@ -71,10 +70,11 @@ theorem color_cubic_discriminant [CommRing R] (z : R) :
 (coefficients `[16,24,35,50,35,24,16]` read the same both ways). The reciprocal
 symmetry of the branch locus is a constraint any prolongation residue sum on the
 `S_c` must respect. -/
-theorem branchSextic_palindromic [Field R] (z : R) (hz : z ≠ 0) :
-    z ^ 6 * branchSextic z⁻¹ = branchSextic z := by
+theorem branchSextic_palindromic [CommRing R] (z : Rˣ) :
+    (z : R) ^ 6 * branchSextic (↑z⁻¹ : R) = branchSextic (z : R) := by
+  have h (n : ℕ) : (z : R) ^ n * (↑z⁻¹ : R) ^ n = 1 := by rw [← mul_pow, z.mul_inv, one_pow]
   unfold branchSextic
-  field_simp
-  ring
+  linear_combination 16 * h 6 + 24 * (z : R) * h 5 + 35 * (z : R) ^ 2 * h 4
+    + 50 * (z : R) ^ 3 * h 3 + 35 * (z : R) ^ 4 * h 2 + 24 * (z : R) ^ 5 * h 1
 
 end QOU.Mass.ColorSpectralCubicGeometry

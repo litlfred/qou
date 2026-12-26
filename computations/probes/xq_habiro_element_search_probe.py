@@ -103,21 +103,28 @@ def _candidates_at(q):
 
     return [
         ("H1: 1 + α·h²", lambda a: 1 + a * h2,
+         lambda f: (f - 1) / h2,
          "bar-symmetric perturbation"),
         ("H2: 1 + α·h²·[2]_q", lambda a: 1 + a * h2 * q2,
+         lambda f: (f - 1) / (h2 * q2),
          "bar-symmetric times bar-symmetric"),
         ("H3: 1 + α·h·(q-q⁻¹)/(1-q⁻²) [qLambert]",
          lambda a: 1 + a * h * (q - 1 / q) / (1 - q ** (-2)),
+         lambda f: (f - 1) / (h * (q - 1 / q) / (1 - q ** (-2))),
          "qLambert n=1 single term"),
         ("H4: 1 + α·(1-q⁻²)", lambda a: 1 + a * (1 - q ** (-2)),
+         lambda f: (f - 1) / (1 - q ** (-2)),
          "bare q-Lambert RHS"),
         ("H5: 1/(1 - α·h²) [resolvent]",
          lambda a: 1 / (1 - a * h2),
+         lambda f: (1 - 1 / f) / h2,
          "Habiro resolvent form (matches α_EM via Taylor)"),
         ("H6: 1 + α·(q - q⁻¹)·q⁻¹",
          lambda a: 1 + a * (q - 1 / q) * (1 / q),
+         lambda f: (f - 1) / ((q - 1 / q) * (1 / q)),
          "bar-antisymmetric perturbation"),
         ("H7: 1 + α·h² · ℏ_q²", lambda a: 1 + a * h2 * (1 - 1 / q) ** 2,
+         lambda f: (f - 1) / (h2 * (1 - 1 / q) ** 2),
          "second-order"),
     ]
 
@@ -161,38 +168,36 @@ def main() -> int:
     print(f"{'Habiro form':<45} {'α* (from q_p)':>18} {'H(q_m; α*)':>18} {'ppb @ q_m':>14}")
     print("-" * 100)
     results = []
-    for (name_p, H_p, note), (_, H_m, _) in zip(candidates_p, candidates_m):
-        # Solve H_p(α) = f_p for α
-        # H_p(α) = 1 + α·X → α = (f_p - 1) / X (for linear forms)
-        # General: use findroot
+    for (name_p, _H_p, inv_H_p, note), (_, H_m, _, _) in zip(candidates_p, candidates_m):
+        # Exact closed-form inversion of H_p(α) = f_p (every candidate is linear or Mobius in α, sdx8)
         try:
-            alpha_star = mp.findroot(lambda a: H_p(a) - f_p, mp.mpf("0.001"))
-        except Exception as e:
+            alpha_star = inv_H_p(f_p)
+        except Exception:
             alpha_star = None
 
         if alpha_star is not None:
             # Evaluate at q_m with the same α_star
             H_m_val = H_m(alpha_star)
             residual_m = (H_m_val - f_m) / f_m
-            ppb_m = float(residual_m * mp.mpf("1e9"))
+            ppb_m = residual_m * mp.mpf("1e9")
             # Tier
             if abs(ppb_m) < 1:
                 tier = "TIER 1 (cross-anchor proved-candidate)"
             elif abs(ppb_m) < 100:
                 tier = "TIER 1.5 (consistent)"
-            elif abs(ppb_m) < 1e5:
+            elif abs(ppb_m) < mp.mpf("1e5"):
                 tier = "TIER 2 (near-match)"
             else:
                 tier = "TIER 3 (refuted)"
             print(f"  {name_p:<43} {fmt(alpha_star)[:17]:>18} "
-                  f"{float(H_m_val):>18.10f} {ppb_m:>14.2f}  {tier}")
+                  f"{float(H_m_val):>18.10f} {float(ppb_m):>14.2f}  {tier}")
             results.append({
                 "name": name_p,
                 "structural_note": note,
                 "alpha_star_from_q_proton": fmt(alpha_star),
                 "H_at_q_muon": fmt(H_m_val),
                 "required_f_at_q_muon": fmt(f_m),
-                "residual_ppb_at_q_muon": ppb_m,
+                "residual_ppb_at_q_muon": fmt(ppb_m),
                 "tier": tier,
             })
         else:
@@ -270,7 +275,7 @@ def main() -> int:
         name="habiro_cross_anchor_evaluated",
         computed=len(results),
         expected=len(candidates_p),
-        tolerance=0.0,
+        tolerance=0,
         source="Cross-anchor Habiro enumeration",
     )
 

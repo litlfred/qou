@@ -1,0 +1,15 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:tangent-torsor-lift",
+  title: "Torsors under a tangent group: lifting and averaging",
+  lean: { ref: "qou:QOU.LiftingDescent.tangent_map_bijective",
+    validation: "not_checked",
+  },
+  uses: ["prop:jet-prolongation"],
+  proofs: ["prf:tangent-torsor-lift"],
+  tags: ["tangent-group", "torsor", "non-abelian-cohomology", "partition-of-unity", "brane-tower"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "New block for the Lean module QOU/LiftingDescent/TangentTorsors.lean (bean qou-plof, frenkel1957): tangentExtension, exists_tangent_lift, LinearContraction, tangent_rel_iff, tangent_map_bijective, tower_map_bijective (bean qou-658f; owner tapped \"Style is good, do the rest\" on 2026-12-25). No sorry, no axiom." },
+  ],
+});

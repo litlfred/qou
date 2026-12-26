@@ -205,17 +205,14 @@ theorem interleaved_eq_stab_cyclicSquare :
 /-! ## Convention D: the three-strand cross term in closed form -/
 
 /-- At convention D the three-strand cross term is `−(q⁴ + q² + 1)/(q² + 1)²` — the Markov
-defect itself (`markovDefect_convD`) — and it is **negative** for every real `q > 0`: the
+defect itself (`markovDefect_convD`) — and it is **negative** for every positive unit `q`
+of an ordered commutative ring (`(q²+1)·z = q³`): the
 cyclic square's trace is smaller than the Hopf chain's, so a cyclically braided triple carries
 extra log-suppression, i.e. extra binding. -/
-theorem cyclicSquare_cross_term_neg_convD (q : ℝ) (hq : 0 < q) :
-    (q ^ 3 / (q ^ 2 + 1)) ^ 2 - (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) - 1 < 0 := by
-  have h2 : q ^ 2 + 1 ≠ 0 := by positivity
-  rw [QOU.MathlibExt.InterleavedCrossTerm.markovDefect_convD q h2]
-  apply div_neg_of_neg_of_pos
-  · have : 0 < q ^ 4 + q ^ 2 + 1 := by positivity
-    linarith
-  · positivity
+theorem cyclicSquare_cross_term_neg_convD {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (q : Rˣ) (hq : 0 < (q : R)) (z : R)
+    (hz : ((q : R) ^ 2 + 1) * z = q ^ 3) : z ^ 2 - ((q : R) - ↑q⁻¹) * z - 1 < 0 :=
+  QOU.MathlibExt.InterleavedCrossTerm.markovDefect_convD_neg q hq z hz
 
 /-! ## Dressed letters: the cross term is BLIND to the square's own dressings
 

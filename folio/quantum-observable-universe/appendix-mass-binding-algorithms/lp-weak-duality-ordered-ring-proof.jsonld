@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-lp-weak-duality-ordered-ring",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lp-weak-duality-ordered-ring",
+  "kind": "proof",
+  "title": "Proof: weak duality over an ordered commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lp-weak-duality-ordered-ring"
+  ],
+  "text": "lp-weak-duality-ordered-ring-proof.md",
+  "provenance": "authored"
+}

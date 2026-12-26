@@ -64,7 +64,6 @@ import _path_bridge  # noqa: E402, F401
 
 from qou_substrate.constants import q_at  # noqa: E402
 
-mp.mp.dps = 60
 
 NMAX = 40
 
@@ -94,6 +93,11 @@ def fig8_term_closed(q, n):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = q_at()          # experimental (proton) pin, 2026-08-07 owner directive
     qb = 1 / q0
 

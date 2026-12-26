@@ -20,7 +20,7 @@ and `a_D⁽ⁿ⁾ = φ(Mⁿ v₀)`.
 Base ring: generic `[CommRing R]` with `[Nontrivial R]` (so that the rank is defined);
 no ordering, no division.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/prolonged-periods-fixed-depth.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/prolonged-periods-fixed-depth.md
 -/
 
 set_option autoImplicit false

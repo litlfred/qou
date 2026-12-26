@@ -89,7 +89,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 
-mp.mp.dps = 40
 Q0 = "1.1099785827513808075916690956107688798744991218736"
 
 # (name, N_ops = m/Gamma from the sibling probe, corpus braid index or None)
@@ -103,6 +102,11 @@ ROWS = [
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = mp.mpf(Q0)
     lnq = mp.log(q0)
     print("=" * 78)

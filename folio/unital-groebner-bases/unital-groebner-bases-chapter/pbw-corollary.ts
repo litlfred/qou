@@ -3,7 +3,7 @@ import { corollary } from "../../schema/builders";
 export default corollary({
   label: "cor:pbw",
   title: "Corollary 9 (PBW)",
-  lean: { ref: "leitner2005:Leitner2005.Thesis.cor_3_2_2_pbw", validation: "leanok" },
+  lean: { ref: "leitner2005:GroebnerShirshov.PBW.nonempty_equiv_symmetric", validation: "leanok" },
   tags: ["pbw", "universal-enveloping-algebra", "lie-algebra", "groebner-basis"],
   meta: {
     paperNumber: "9",
@@ -13,6 +13,11 @@ export default corollary({
   uses: ["thm:ugb-main"],
   proofs: ["prf:pbw"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "**Formal status: proved (any basis).** `lean.ref` `GroebnerShirshov.PBW.nonempty_equiv_symmetric` (`Leitner2005/RingTheory/GroebnerShirshov/PBWUniversal.lean`): for a Lie algebra over a commutative ring that is free as a module, on a basis of any size, Mathlib's `UniversalEnvelopingAlgebra` and `SymmetricAlgebra` are isomorphic modules. Its parts: `equivUEA` (the presentation $T\\mathfrak{g}/J$ is Mathlib's enveloping algebra, from the two universal properties), `pbwBasisUEA` (the non-decreasing products are a basis, from `cor_3_2_2` in `PBW.lean`, any linearly ordered index), `pbwEquivSymmetric` and `pbwEquivSymmetric_apply` (the isomorphism sends each non-decreasing product to the product in $S\\mathfrak{g}$), and `free_of_free`. Compiled 2026-12-23 with `lean` 4.24.0; `#print axioms`: propext, Classical.choice, Quot.sound. This supersedes the notes below, which describe the earlier finite-basis proof (`cor_3_2_2_pbw`).",
+    },
     {
       kind: "status",
       date: "2026-12-18",

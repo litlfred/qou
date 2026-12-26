@@ -36,7 +36,7 @@ sharpens the single opaque `bwS0_eq_hecke` field into: `[proved modular-linear-a
 `∀`-quantified hypotheses (content-bearing, not `True`); the theorem *derives* `bwS0 = d/D` from
 them, it does not assume it. No fit; nothing wired; L2 unchanged (2/7).
 
-Base ring (§7c): generic `{R : Type*} [Field R]` — the surgery sum is algebra; the archimedean `q₀`
+Base ring (§7c): generic `{R : Type*} [CommRing R]` — the surgery sum is algebra; the archimedean `q₀`
 evaluation of `d_q` lives downstream past the wall.
 
 -- Ref: [leitner2026] docs/coordination/s5-so3-keystone.md
@@ -55,14 +55,14 @@ namespace QOU.BraidKnot.RTSurgery
 open scoped BigOperators
 open QOU.BraidKnot
 
-variable {ι R : Type*} [Field R]
+variable {ι R : Type*} [CommRing R]
 
 /-- **RT surgery data.** The modular S-matrix vacuum row (`VerlindeVacuumRow`), together with the
 data of a surgery presentation of the 3-manifold: the finite set of fusion `labels`, and the framed
 **colored-link invariant** `colInv λ = F(L, λ)` — the value of the RT ribbon functor on the surgery
 link `L` with its component colored by `λ`. (The framing/signature normaliser is a global scalar
 that cancels in every per-label / ratio statement below, so it is not carried.) -/
-structure RTSurgeryData (ι R : Type*) [Field R] extends VerlindeVacuumRow ι R where
+structure RTSurgeryData (ι R : Type*) [CommRing R] extends VerlindeVacuumRow ι R where
   /-- The fusion labels summed over in the surgery presentation. -/
   labels : Finset ι
   /-- The framed colored-link invariant `F(L, λ)` of the surgery link colored by `λ`. -/
@@ -78,23 +78,23 @@ Turaev's surgery formula `τ(M) = Σ_λ S_{0λ} · F(L, λ)` (global framing nor
 sum is over the modular category's simple objects; the **per-label weight is the vacuum row**.
 
 -- Ref: [leitner2026] Reshetikhin–Turaev surgery formula (Turaev 1994, ch. II). -/
-def partitionSum : R := ∑ lam ∈ M.labels, M.toVerlindeVacuumRow.S0 lam * M.colInv lam
+noncomputable def partitionSum : R := ∑ lam ∈ M.labels, M.toVerlindeVacuumRow.S0 lam * M.colInv lam
 
 /-- **The RT per-label weight is the modular S-matrix vacuum row `d_λ/D`.** Rewriting the assembly
 with the proved `S0` definition exhibits each label `λ` entering the RT invariant with weight
 `d_λ/D` — the sole appearance of the vacuum row in the manifold invariant, and the object `bwS0`
 must equal. -/
 theorem partitionSum_eq_dD :
-    M.partitionSum = ∑ lam ∈ M.labels, (M.d lam / M.D) * M.colInv lam := by
+    M.partitionSum = ∑ lam ∈ M.labels, (M.d lam * Ring.inverse M.D) * M.colInv lam := by
   unfold partitionSum VerlindeVacuumRow.S0
   rfl
 
 /-- The RT weight of a single label `λ` is exactly `S_{0λ} = d_λ/D`. -/
-theorem surgeryWeight (lam : ι) : M.toVerlindeVacuumRow.S0 lam = M.d lam / M.D := rfl
+theorem surgeryWeight (lam : ι) : M.toVerlindeVacuumRow.S0 lam = M.d lam * Ring.inverse M.D := rfl
 
 /-- The vacuum label enters with weight `S_{00} = 1/D` (its quantum dimension is `1`) — the RT
 invariant of the empty surgery (`S³`) is `S_{00} = 1/D`, the standard normalisation. -/
-theorem vacuum_weight : M.toVerlindeVacuumRow.S0 M.vac = 1 / M.D :=
+theorem vacuum_weight : M.toVerlindeVacuumRow.S0 M.vac = Ring.inverse M.D :=
   M.toVerlindeVacuumRow.S0_vac
 
 /-- **The RT discharge of `bwS0_eq_hecke`, conditional on the two named irreducible inputs.**
@@ -110,7 +110,7 @@ open content sits in the two hypotheses, correctly attributed (one cited pure-ma
 physics identification). This is `bwse` stated precisely — not closed. -/
 theorem bwS0_eq_dD_of_rt (bwS0 : ι → R)
     (hrt : ∀ lam, bwS0 lam = M.toVerlindeVacuumRow.S0 lam) (lam : ι) :
-    bwS0 lam = M.d lam / M.D := by
+    bwS0 lam = M.d lam * Ring.inverse M.D := by
   rw [hrt lam, surgeryWeight]
 
 /-- Corollary: under the RT identification, `bwS0` is a *nonzero rescaling of the quantum-dimension
@@ -119,7 +119,7 @@ geometric-realisation routes were trying to reproduce independently; the RT cons
 structurally (modulo the two named inputs). -/
 theorem bwS0_eq_smul_of_rt (bwS0 : ι → R)
     (hrt : ∀ lam, bwS0 lam = M.toVerlindeVacuumRow.S0 lam) (lam : ι) :
-    bwS0 lam = (1 / M.D) * M.d lam := by
+    bwS0 lam = Ring.inverse M.D * M.d lam := by
   rw [hrt lam, VerlindeVacuumRow.S0_eq_smul]
 
 end RTSurgeryData
@@ -135,13 +135,13 @@ def rtData_two : RTSurgeryData Bool ℚ where
   D := 2
   vac := false
   d_vac := rfl
-  D_ne := by norm_num
+  D_unit := isUnit_iff_ne_zero.mpr two_ne_zero
   labels := {false, true}
   colInv := fun _ => 1
 
 example : rtData_two.partitionSum = 1 := by
   unfold RTSurgeryData.partitionSum rtData_two VerlindeVacuumRow.S0
-  rw [Finset.sum_pair (by decide : (false : Bool) ≠ true)]
+  rw [Finset.sum_pair (by decide : (false : Bool) ≠ true), Ring.inverse_eq_inv']
   norm_num
 
 end QOU.BraidKnot.RTSurgery

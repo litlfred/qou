@@ -80,10 +80,11 @@ from mpmath import mp  # noqa: E402
 
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.dps = 60
-Q0 = Q_MP
-LNQ = mp.log(Q0)
-T = Q0 ** 2
+_WORK_DPS = 60
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    Q0 = Q_MP
+    LNQ = mp.log(Q0)
+    T = Q0 ** 2
 
 from zn_hook_length_closed_form_probe import (  # noqa: E402
     hooks,
@@ -151,6 +152,11 @@ def rev_at(n: int, logq: list) -> tuple:
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     results = []
 
     def check(tag, ok, msg):

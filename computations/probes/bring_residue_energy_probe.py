@@ -23,14 +23,14 @@ C = HERE.parent
 sys.path.insert(0, str(C.parent / "tools" / "qou-substrate" / "python"))
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
 Y = json.loads((C / "y-lambda-at-q0.witness.json").read_text(encoding="utf-8"))
 assert Y["q0Anchor"] == "proton"
-Q = mp.mpf(Y["q0Value"])
-H = Q - 1 / Q
-ZD = Q ** 3 / (Q ** 2 + 1)
-y2 = {tuple(e["partition"]): mp.mpf(e["y_at_q0_50dps"]) for e in Y["data"]["by_n"]["2"]}
-WS, WA = y2[(2,)], y2[(1, 1)]
+with mp.workdps(max(60, mp.mp.dps)):
+    Q = mp.mpf(Y["q0Value"])
+    H = Q - 1 / Q
+    ZD = Q ** 3 / (Q ** 2 + 1)
+    y2 = {tuple(e["partition"]): mp.mpf(e["y_at_q0_50dps"]) for e in Y["data"]["by_n"]["2"]}
+    WS, WA = y2[(2,)], y2[(1, 1)]
 
 
 def mu(q, t):
@@ -38,6 +38,11 @@ def mu(q, t):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = []
 
     def check(name, ok, src):

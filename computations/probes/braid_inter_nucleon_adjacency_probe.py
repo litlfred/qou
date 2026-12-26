@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The braid's inter-nucleon crossings form a PATH, not a coordination degree.
 
-`content/.../mass-theory/bk-coordination-multiplicity.md` sets the open
+`content/.../mass-habiro-plancherel/bk-coordination-multiplicity.md` sets the open
 many-body multiplicity to the **per-nucleon coordination number**
 `z(A) = A - 1`, defined in its own words as *"the number of nucleon-nucleon
 bonds incident to one nucleon in the fully coordinated cluster"* — the degree
@@ -228,7 +228,11 @@ def k_complete_edges(A: int) -> int:
 
 
 def main() -> int:
-    mp.mp.dps = 65
+    with mp.workdps(max(65, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     # N = Z self-conjugate, plus the two A = 3 mirror nuclei the block uses.
     cases = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He", "6Li", "8Be", "12C", "16O")]
 

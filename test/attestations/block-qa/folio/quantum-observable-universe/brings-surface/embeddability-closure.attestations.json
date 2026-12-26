@@ -157,6 +157,22 @@
         "reviewed_at": "2026-12-11T16:27:11.588Z",
         "reviewed_sha": "f8b689380cd70e5c42675d4989f283d198000003",
         "evidence": "round 2 (f8b689380): case (c); placeholder lean field dropped from embeddability-closure.ts (the previous fail's reason), so no Lean claims more or less than the statement; provedIn seifert1935 with locator, Lean bean qou-t0no exists on cat/cat-harness/beans; steps argued in the proof are named in the locator; sibling .lean kept as a partial model, not referenced"
+      },
+      {
+        "field_hash": {
+          "md": "0fab05186d38",
+          "ts": "ad374d58d315",
+          "lean": "4efb8d7fdf3d",
+          "lean_statement": "c92e5d7c24cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-code",
+          "version": "v1"
+        },
+        "reviewed_tree": "4cbcc5e8e2fa5314fef46ece3cfb517466dc347b",
+        "evidence": "QOU.MathlibExt.PL.GeomBraid.embeddability_closure states the block: K a component of a link in Generated (torusTypes 4), or the closure of the 4_1 or 5_2 word, has seifertGenus at most 4. Steps 1-4 of the proof are Generated.compType_mem, braidSurface_euler, components_torus with genus_torusType_le, genus_fourOne_le and genus_fiveTwo_le. Compiled, axioms propext, Classical.choice, Quot.sound."
       }
     ],
     "milnor-amalgamated-flow": [

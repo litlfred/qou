@@ -6121,14 +6121,20 @@
    "block_id": "prop-sec-x-81",
    "block_iri": "library/cox-little-schenck2011/blocks/prop-sec-x-81",
    "claim_id": "cox-little-schenck2011#proposition:4.3.3",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/Toric/RelativeSections.lean:relativeSectionsBasis",
+    "folio/quantum-observable-universe/lean/MathlibExt/Toric/RelativeSections.lean:finrank_relativeSections_dilate",
+    "folio/quantum-observable-universe/lean/MathlibExt/Toric/DivisorSections.lean:isGlobalSection_iff",
+    "folio/quantum-observable-universe/lean/MathlibExt/Toric/DivisorSections.lean:globalSectionsBasis",
+    "folio/quantum-observable-universe/lean/MathlibExt/Toric/DivisorSections.lean:finrank_globalSections_dilate"
+   ],
+   "needs_lean_proof": false,
    "extracted_statement": "If D is a TN-invariant Weil divisor on XΣ , then",
    "statement_note": "Statement rewritten by F12 ingest (2026-11-30) from the section text; the extracted one-liner had lost hypotheses or formulas.",
    "cited_for": "F8",
-   "lean_note": "Not stated: Mathlib has no toric varieties; the lattice-point side is the Ehrhart count (beck-robins2015#theorem:3.8).",
-   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
+   "lean_note": "Proved over any commutative ring, with sections taken on the charts of the rays (`relativeSectionsBasis`), and over any factorial base ring with prime divisors (`isGlobalSection_iff`), for a lattice of any rank. In the second form the toric variety is given by the coordinate rings of its affine charts, a section by its orders along the height-one primes of every chart (`IsGlobalSection`); no scheme is glued. (7.1.4) is `finrank_globalSections` and `finrank_globalSections_dilate`; the line bundle of a polytope is the case where the fan is its normal fan.",
+   "lean_updated": "2026-12-23 (session_01Qmmkt7CddvgCYLFbNcztr4)"
   },
   {
    "kind": "example",

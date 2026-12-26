@@ -4,8 +4,7 @@
 `JonesMarkovSumCounterexample` proves that the **unweighted** sum `Σ_λ y_λ = 1` is false, and
 its docstring names the weighted form `Σ_λ y_λ · d_λ` as the real normalisation while leaving
 it unproved there. `OcneanuWeightMarkov3.ocneanuWeight_normalisation_three` proves the weighted
-form at `n = 3`, but over `ℝ` (with `q² ≠ 1`), because it routes through the `ℝ`-valued
-`markovWeight0/1/2`.
+form at `n = 3` by routing through `markovWeight0/1/2`.
 
 This module proves the same identity directly from the closed form `ocneanuWeight`, over a
 generic `[CommRing R]` (AGENTS §7c), with the three hook denominators units as the only hypotheses:
@@ -13,13 +12,13 @@ generic `[CommRing R]` (AGENTS §7c), with the three hook denominators units as 
 `w_{(3)}(q,z) + 2·w_{(2,1)}(q,z) + w_{(1³)}(q,z) = 1`
 
 for every `z`. The coefficients `1, 2, 1` are the dimensions `d_λ` of the three irreducibles of
-`H₃(q)` (the number of standard tableaux of each shape); they are written as literals, as in the
-`ℝ` theorem. Equivalently `tr_M(1) = 1` on `H₃(q)`. The general-`n` statement is proved
+`H₃(q)` (the number of standard tableaux of each shape); they are written as literals, as in that
+theorem. Equivalently `tr_M(1) = 1` on `H₃(q)`. The general-`n` statement is proved
 elsewhere (`OcneanuMarkovTraceEveryZ`); this file is the `n = 3` instance with no ordering.
 
 What is NOT claimed: nothing here says which `z` is canonical; the identity holds for all `z`.
 
-References: Jones (1987) `[jones1987]`, Wenzl (1988) `[wenzl1988]` Lemma 3.2.
+References: Jones (1987) `[jones1987]`, Wenzl (1988) `[wenzl1988]` §3 (tr(1) = 1) and Theorem 3.6(a).
 -/
 import HeckeTemperleyLieb.OcneanuWeight
 

@@ -33,10 +33,10 @@ export default conjecture({
     status: "verified",
   },
   cites: [
+    "kashaev-tirkkonen2014",
     "kashaev1997",
     "murakami-murakami2001",
     "andersen-hansen2006",
-    "murakami2004a",
     "murakami2008-acta-vietnam",
     "berarducci-mantova2018",
     "ecalle1981",
@@ -46,6 +46,7 @@ export default conjecture({
     "crew2023",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "2026-12-23: the text said the order of r_N was not derived and the saddle hypotheses were assumed. Lean has `tendsto_kashaev_constant` (the constant 3^(-1/4), no hypotheses) and `abs_kashaev_sub_oneOverN_cut` (the 1/N term with an explicit error at every N and pair of cut points). That the error is o(1/N) along a choice of cut points is not in Lean." },
     {
       kind: "status",
       date: "2026-12-04",
@@ -71,7 +72,7 @@ export default conjecture({
         "to *\"the cited Ohtsuki / Andersen\u2013Hansen expansion\"*, and " +
         "state that it is not re-derived here. That framing is weaker than " +
         "the truth and was written without checking: " +
-        "[`prop:one-loop-prefactor-provenance`](../mass-theory/one-loop-prefactor-provenance.md) " +
+        "[`prop:one-loop-prefactor-provenance`](../mass-archimedean-realisation/one-loop-prefactor-provenance.md) " +
         "**derives** both $3^{-1/4}$ and the power $3/2$ from the " +
         "one-variable saddle at $\\theta^\\ast = 5\\pi/6$ " +
         "(Lean `c_pow_four_eq_third`), and records that the $4_1$ " +
@@ -82,7 +83,7 @@ export default conjecture({
         "asymptotic and leaves the step from its two machine-checked " +
         "analytic inputs to the saddle hypotheses assumed; and the scope " +
         "stays (a), an asymptotic statement about $4_1$ alone.",
-      see: "folio/quantum-observable-universe/mass-theory/one-loop-prefactor-provenance.md",
+      see: "folio/quantum-observable-universe/mass-archimedean-realisation/one-loop-prefactor-provenance.md",
     },
     {
       kind: "status",

@@ -1,29 +1,27 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-16T07:31:01.398840+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 0,
+  "computedAt": "2026-12-24T16:08:34.242576+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
+  "durationMs": 17,
   "computation": "lever1-binding-core-root-distribution",
   "scriptFile": "lever1_binding_core_root_distribution.py",
-  "scriptHash": "361eeeadd956",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "7013ca938340",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
-    "compute_dps": 15,
+    "compute_dps": 70,
     "output_dps": 60,
-    "guard_digits": -45,
+    "guard_digits": 10,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -58,7 +56,7 @@
       "on_circle_roots": 4,
       "off_circle_roots": 4,
       "all_on_circle": false,
-      "fraction_on_circle": 0.5,
+      "fraction_on_circle": "0.500000000000000000000000000000000000000000000000000000000000",
       "Q_at_y2_is_zero": false,
       "Q_at_ym2_is_zero": false,
       "R_at_minus1": "4"
@@ -70,7 +68,7 @@
       "on_circle_roots": 6,
       "off_circle_roots": 4,
       "all_on_circle": false,
-      "fraction_on_circle": 0.6,
+      "fraction_on_circle": "0.600000000000000000000000000000000000000000000000000000000000",
       "Q_at_y2_is_zero": false,
       "Q_at_ym2_is_zero": false,
       "R_at_minus1": "32"
@@ -82,7 +80,7 @@
       "on_circle_roots": 6,
       "off_circle_roots": 8,
       "all_on_circle": false,
-      "fraction_on_circle": 0.42857142857142855,
+      "fraction_on_circle": "0.428571428571428571428571428571428571428571428571428571428571",
       "Q_at_y2_is_zero": false,
       "Q_at_ym2_is_zero": false,
       "R_at_minus1": "22"
@@ -94,7 +92,7 @@
       "on_circle_roots": 14,
       "off_circle_roots": 14,
       "all_on_circle": false,
-      "fraction_on_circle": 0.5,
+      "fraction_on_circle": "0.500000000000000000000000000000000000000000000000000000000000",
       "Q_at_y2_is_zero": false,
       "Q_at_ym2_is_zero": false,
       "R_at_minus1": "-128"
@@ -106,7 +104,7 @@
       "on_circle_roots": 24,
       "off_circle_roots": 10,
       "all_on_circle": false,
-      "fraction_on_circle": 0.7058823529411765,
+      "fraction_on_circle": "0.705882352941176470588235294117647058823529411764705882352941",
       "Q_at_y2_is_zero": false,
       "Q_at_ym2_is_zero": false,
       "R_at_minus1": "-16"
@@ -118,7 +116,7 @@
       "on_circle_roots": 32,
       "off_circle_roots": 14,
       "all_on_circle": false,
-      "fraction_on_circle": 0.6956521739130435,
+      "fraction_on_circle": "0.695652173913043478260869565217391304347826086956521739130435",
       "Q_at_y2_is_zero": false,
       "Q_at_ym2_is_zero": false,
       "R_at_minus1": "-384"
@@ -152,5 +150,7 @@
     }
   },
   "verdict": "MIXED root distribution: each bar-symmetric core R_m has some roots on the unit circle and some off it (in z↔1/z reciprocal groups). The cores are NOT cyclotomic-type (already known: irreducible non-cyclotomic) and NOT pure Salem — they are generic bar-even residues with a definite on/off split, the genuine cyclotomic-completion (Habiro) content. The on-circle fraction is the spectral fingerprint recorded per m.",
-  "scope": "(a)/(b) per AGENTS.md: the exact on/off-circle counts and R_m(1) factorizations are derived facts on m=6..11; no closed-form law is claimed. Nothing wired; no fit."
+  "scope": "(a)/(b) per AGENTS.md: the exact on/off-circle counts and R_m(1) factorizations are derived facts on m=6..11; no closed-form law is claimed. Nothing wired; no fit.",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "analyzes roots of formal cyclotomic polynomials from independent upstream witness lever1-binding-correction-cyclotomic-structure; no physical q0 pin"
 }

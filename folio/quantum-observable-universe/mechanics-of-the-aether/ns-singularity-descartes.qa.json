@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0a36e2f05748",
+          "ts": "4533616bf8de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T01:53:58.038Z",
+        "reviewed_sha": "dfed577d1c454461fdbb18d4018d66b113922d32",
+        "notes": "RT-3 pass 30 fix (owner card 2026-12-23 01:49Z): wording corrected (basis named, t = 2 quotient, circle-bundle section); the Lean statement is unchanged and matches."
+      }
+    ]
+  },
+  "updated_at": "2026-12-23T01:53:58.038Z"
+}

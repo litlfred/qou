@@ -23,18 +23,18 @@
  *   bun run scripts/gen-producer-tools.ts --check   # exit 1 when it is stale
  */
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dir, "..");
 const FOLIO = join(ROOT, "folio");
 const OUT = join(ROOT, "tool-defs", "producers.json");
 
 export interface Producer {
-  /** The computation script, repository-relative, as the blocks name it. */
+  /** The computation script, repository-relative. */
   script: string;
-  /** Every witness any block attributes to it, sorted. */
+  /** The witnesses it writes, among those a block names, sorted. */
   witnesses: string[];
-  /** The block manifests that wire it, repository-relative, sorted. */
+  /** The block manifests that name it or one of its witnesses, repository-relative, sorted. */
   blocks: string[];
   /** Whether the script exists in the tree (a missing one is reported, not dropped). */
   scriptExists: boolean;
@@ -62,7 +62,11 @@ function stringField(obj: string, field: string): string | undefined {
 /** `witness` as a bare string or an array of strings. */
 export function witnessList(obj: string): string[] {
   const arr = /\bwitness\s*:\s*\[([\s\S]*?)\]/.exec(obj);
-  if (arr) return [...arr[1]!.matchAll(/["'`]([^"'`]+)["'`]/g)].map((x) => x[1]!);
+  if (arr) {
+    // A line comment inside the array may quote anything; only its code names witnesses.
+    const code = arr[1]!.replace(/^\s*\/\/.*$/gm, "");
+    return [...code.matchAll(/["'`]([^"'`]+)["'`]/g)].map((x) => x[1]!);
+  }
   const one = stringField(obj, "witness");
   return one ? [one] : [];
 }
@@ -77,19 +81,47 @@ function* manifests(dir: string): Generator<string> {
   }
 }
 
-/** Every content-wired producer under `folio/`, grouped by script. */
+/**
+ * The script that wrote a witness, repository-relative, from the witness's own
+ * `scriptFile`. A block names one script for all its witnesses, so a witness it
+ * only reads would otherwise become that script's output. A recorded script that
+ * is no longer in the tree is still named, and reported as missing. Undefined when
+ * the witness records no script.
+ */
+export function recordedProducer(root: string, witness: string): string | undefined {
+  let recorded: unknown;
+  try {
+    recorded = (JSON.parse(readFileSync(join(root, witness), "utf8")) as { scriptFile?: unknown } | null)?.scriptFile;
+  } catch {
+    return undefined;
+  }
+  if (typeof recorded !== "string" || !recorded.endsWith(".py")) return undefined;
+  const beside = join(dirname(witness), recorded);
+  const places = [recorded, join("computations", recorded), beside, join(dirname(witness), "scripts", recorded)];
+  return places.find((c) => existsSync(join(root, c))) ?? beside;
+}
+
+/** Every content-wired producer under `folio/`, grouped by the script that writes the witness. */
 export function collectProducers(root = ROOT): Producer[] {
   const byScript = new Map<string, { witnesses: Set<string>; blocks: Set<string> }>();
+  const entry = (script: string) => {
+    const e = byScript.get(script) ?? { witnesses: new Set<string>(), blocks: new Set<string>() };
+    byScript.set(script, e);
+    return e;
+  };
   for (const p of manifests(join(root, "folio"))) {
     if (p.includes(`${join(root, "folio", "pipeline")}`)) continue;
     const obj = computationObject(readFileSync(p, "utf8"));
     if (!obj) continue;
     const script = stringField(obj, "script");
     if (!script) continue;
-    const e = byScript.get(script) ?? { witnesses: new Set(), blocks: new Set() };
-    for (const w of witnessList(obj)) e.witnesses.add(w);
-    e.blocks.add(relative(root, p));
-    byScript.set(script, e);
+    const block = relative(root, p);
+    entry(script).blocks.add(block);
+    for (const w of witnessList(obj)) {
+      const e = entry(recordedProducer(root, w) ?? script);
+      e.witnesses.add(w);
+      e.blocks.add(block);
+    }
   }
   return [...byScript]
     .map(([script, e]) => ({

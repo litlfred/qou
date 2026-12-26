@@ -18,7 +18,6 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 40
 OUT = Path(__file__).resolve().parent / "f2d_gg_bond_options_probe.out.txt"
 ROW = re.compile(r"^\s{2}(V[0-3](?:V[0-3])*)\s+(\*?)\s*(\d+)\s*\|\s*(\S+)\s+(\S+)\s*\|\s*(\d+)\s+(\{.*?\})\s+(\d+)\s+(-?\d+)\s*\|(.*)$")
 
@@ -44,6 +43,11 @@ def summary(label, groups):
 
 
 def main():
+    with mp.workdps(max(40, mp.mp.dps)):
+        _run_main()
+
+
+def _run_main():
     rows = []
     for line in OUT.read_text().splitlines():
         m = ROW.match(line)

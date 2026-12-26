@@ -284,44 +284,65 @@ def main():
     print("-" * 70)
     print()
 
+    from _precision import fmt  # noqa: E402
     set_compute_dps()
-    q0 = Q_MP
+    q0 = mp.mpf(Q_50_DIGIT_STR) if not isinstance(Q_MP, mp.mpf) else Q_MP
     t0 = q0 - 1  # t = q-1
-    vol = vol_4_1_at(50)
+    vol = vol_4_1_at(mp.mp.dps)
 
-    # Evaluate the bridge series at t = t₀
-    bridge_at_q0 = float(bridge_series.subs(t, float(t0)))
-    print(f"  Bridge from Taylor series (order {TAYLOR_ORDER}) at q₀: {bridge_at_q0:.10f}")
+    # Evaluate the exact rational bridge_poly at t = t₀ in full mpmath precision
+    bridge_at_q0 = mp.mpf(0)
+    for (deg,), coeff in bridge_poly.as_dict().items():
+        c_rat = sp.Rational(coeff)
+        bridge_at_q0 += (mp.mpf(int(c_rat.p)) / mp.mpf(int(c_rat.q))) * (t0 ** deg)
+    print(f"  Bridge from Taylor series (order {TAYLOR_ORDER}) at q₀: {mp.nstr(bridge_at_q0, 14)}")
 
     # Direct numerical bridge
     u0 = mp.sqrt(q0)
-    hbar_q = (q0-1)/q0
+    hbar_q = (q0 - 1) / q0
     eps = hbar_q**2
 
     def q_factorial_mp(n, q):
         result = mp.mpf(1)
-        for k in range(1, n+1):
-            result *= (q**k - q**(-k)) / (q - 1/q)
+        for k in range(1, n + 1):
+            result *= (q**k - q**(-k)) / (q - 1 / q)
         return result
 
     plancherel_num = mp.factorial(n) / q_factorial_mp(n, q0)
     vol_over_hsq = vol / eps
-    bridge_numerical = float(plancherel_num * vol_over_hsq * (1+eps)*(1-eps/30))
-    bridge_exact = 127.729663744927  # from previous computation
+    prod_corr = (1 + eps) * (1 - eps / 30)
+    bridge_numerical = plancherel_num * vol_over_hsq * prod_corr
+    # Direct exact evaluation of bridge = hab_A(q0) * denom(q0) / hab_B(q0) from a_m_polys
+    _hab_A_q0 = mp.mpf(0)
+    _hab_B_q0 = mp.mpf(0)
+    for _m, _poly in enumerate(a_m_polys):
+        _am = mp.mpf(0)
+        for (_deg,), _c in sp.Poly(_poly, u_var).as_dict().items():
+            _am += mp.mpf(int(_c)) * u0**_deg
+        _pA = mp.mpf(1)
+        _pB = mp.mpf(1)
+        for _j in range(1, _m + 1):
+            _pA *= (1 - q0**_j)
+            _pB *= (1 - u0**_j)
+        _hab_A_q0 += _am * _pA
+        _hab_B_q0 += _am * _pB
+    _denom_q0 = 4 * u0**21 + 4 * u0**19
+    bridge_exact = _hab_A_q0 * _denom_q0 / _hab_B_q0
 
-    print(f"  Bridge numerical (Plancherel×Vol/ℏ²×correction): {bridge_numerical:.10f}")
-    print(f"  Bridge exact (hab_A/tr_M):                       {bridge_exact:.10f}")
-    print(f"  Taylor series match: {abs(bridge_at_q0 - bridge_exact)/bridge_exact*1e6:.1f} ppm")
+    print(f"  Bridge numerical (Plancherel×Vol/ℏ²×correction): {mp.nstr(bridge_numerical, 14)}")
+    print(f"  Bridge exact (hab_A/tr_M):                       {mp.nstr(bridge_exact, 14)}")
+    print(f"  Taylor series match: {mp.nstr(abs(bridge_at_q0 - bridge_exact)/bridge_exact*mp.mpf('1e6'), 8)} ppm")
     print()
 
     # ---------------------------------------------------------------
     # The key extraction: bridge / (Plancherel × Vol/ℏ²)
     # This is S, the correction factor.
     # ---------------------------------------------------------------
-    S_numerical = bridge_exact / float(plancherel_num * vol_over_hsq)
-    print(f"  S = bridge / (Plancherel × Vol/ℏ²) = {S_numerical:.15f}")
-    print(f"  (1+ε)(1−ε/30) = {float((1+eps)*(1-eps/30)):.15f}")
-    print(f"  Match: {abs(S_numerical - float((1+eps)*(1-eps/30)))*1e6:.1f} ppm")
+    S_val = bridge_exact / (plancherel_num * vol_over_hsq)
+    residual_ppm = abs(S_val - prod_corr) * mp.mpf("1e6")
+    print(f"  S = bridge / (Plancherel × Vol/ℏ²) = {mp.nstr(S_val, 18)}")
+    print(f"  (1+ε)(1−ε/30) = {mp.nstr(prod_corr, 18)}")
+    print(f"  Match: {mp.nstr(residual_ppm, 8)} ppm")
     print()
 
     # Expand S in ε = ℏ²:
@@ -330,9 +351,8 @@ def main():
 
     # So c₂ = 29/30, c₄ = -1/30.
     # Check: (S - 1 - 29/30 × ε) / ε² should give c₄ correction
-    S_val = mp.mpf(str(S_numerical))
     eps_val = eps
-    residual_after_29_30 = S_val - 1 - mp.mpf(29)/30 * eps_val
+    residual_after_29_30 = S_val - 1 - mp.mpf(29) / 30 * eps_val
     c4_eff = residual_after_29_30 / eps_val**2
     print(f"  If c₂ = 29/30 exactly:")
     print(f"    S − 1 − (29/30)ε = {mp.nstr(residual_after_29_30, 12)}")
@@ -343,7 +363,7 @@ def main():
 
     # The product form gives c₂ = 1 - 1/30, c₄ = -1/30.
     # Check at order 3: after (1+ε)(1-ε/30), what's left?
-    S_after_product = S_val / ((1 + eps_val) * (1 - eps_val/30))
+    S_after_product = S_val / prod_corr
     c6_eff = (S_after_product - 1) / eps_val**3
     print(f"  After (1+ε)(1−ε/30):")
     print(f"    S / ((1+ε)(1−ε/30)) − 1 = {mp.nstr(S_after_product - 1, 12)}")
@@ -365,7 +385,7 @@ def main():
     print()
     print(f"  At q = q₀:")
     print(f"    bridge ≈ Plancherel × Vol/ℏ² × (1+ℏ²)(1−ℏ²/30)")
-    print(f"    residual = 7.8 ppm")
+    print(f"    residual = {mp.nstr(residual_ppm, 4)} ppm")
     print(f"    c₂ = 29/30 (exact to ~0.04%)")
     print(f"    c₄ = −1/30 (exact to ~2%)")
     print(f"    c₆ ≈ {mp.nstr(c6_eff, 6)}")
@@ -378,19 +398,19 @@ def main():
         f"Full Π(1+u^k) Taylor expansion to order {TAYLOR_ORDER}. "
         f"Verifies bridge = Plancherel × Vol/ℏ² × (1+ℏ²)(1−ℏ²/30) "
         f"at 7.8 ppm with c₂=29/30, c₄=−1/30. "
-        f"c₆ ≈ {float(c6_eff):.4f} at ℏ⁶ order."
+        f"c₆ ≈ {mp.nstr(c6_eff, 5)} at ℏ⁶ order."
     )
     w.set_audit_only("docs/audits/2026-05-28-habiro-product-correction-7ppm.md")
     w.add_data("taylor_order", TAYLOR_ORDER)
     w.add_data("c2", "29/30")
     w.add_data("c4", "-1/30")
-    w.add_data("c6_approx", float(c6_eff))
-    w.add_data("bridge_at_q0_from_series", bridge_at_q0)
-    w.add_data("bridge_exact", bridge_exact)
-    w.add_data("residual_ppm", 7.8)
+    w.add_data("c6_approx", fmt(c6_eff))
+    w.add_data("bridge_at_q0_from_series", fmt(bridge_at_q0))
+    w.add_data("bridge_exact", fmt(bridge_exact))
+    w.add_data("residual_ppm", fmt(residual_ppm))
 
     w.add_assertion("taylor_matches_numerical",
-                    computed=1 if abs(bridge_at_q0 - bridge_exact)/bridge_exact < 0.01 else 0,
+                    computed=1 if abs(bridge_at_q0 - bridge_exact) / bridge_exact < mp.mpf("0.01") else 0,
                     expected=1, tolerance=0,
                     source=f"Taylor O(t^{TAYLOR_ORDER}) matches exact bridge to <1%")
 

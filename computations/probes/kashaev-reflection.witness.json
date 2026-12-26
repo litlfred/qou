@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T16:27:11.000027+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T06:26:10.774047+00:00",
+  "commitSha": "3177f209b658fb8d7bd713fd1f0719233548995c",
   "assertions": [
     {
       "name": "exact_reflection_holds_for_every_k",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 17,
   "computation": "kashaev-reflection",
   "scriptFile": "kashaev_reflection_probe.py",
-  "scriptHash": "d219648a7501",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "ea73b473e09c",
+  "scriptCommitSha": "3177f209b658fb8d7bd713fd1f0719233548995c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,13 +42,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -200,14 +199,14 @@
           "k": 16,
           "sym_part": "-0.000335214485351703853",
           "trapezoid": "-0.000335214485351703853",
-          "abs_diff": "1.24077e-69"
+          "abs_diff": "1.11413e-69"
         },
         {
           "N": 100,
           "k": 33,
           "sym_part": "-0.000109015861127165261",
           "trapezoid": "-0.000109015861127165261",
-          "abs_diff": "0.0"
+          "abs_diff": "9.05568e-72"
         },
         {
           "N": 100,
@@ -221,21 +220,21 @@
           "k": 66,
           "sym_part": "-0.000109015861127165261",
           "trapezoid": "-0.000109015861127165261",
-          "abs_diff": "3.16949e-70"
+          "abs_diff": "4.34673e-70"
         },
         {
           "N": 200,
           "k": 33,
           "sym_part": "-0.0000815163565141820935",
           "trapezoid": "-0.0000815163565141820935",
-          "abs_diff": "1.30352e-69"
+          "abs_diff": "9.01465e-70"
         },
         {
           "N": 200,
           "k": 66,
           "sym_part": "-0.0000274995046129831677",
           "trapezoid": "-0.0000274995046129831677",
-          "abs_diff": "6.15786e-70"
+          "abs_diff": "5.70508e-70"
         },
         {
           "N": 200,
@@ -249,21 +248,21 @@
           "k": 133,
           "sym_part": "-0.0000274995046129831677",
           "trapezoid": "-0.0000274995046129831677",
-          "abs_diff": "6.15786e-70"
+          "abs_diff": "8.6029e-70"
         },
         {
           "N": 400,
           "k": 66,
           "sym_part": "-0.0000206559067817850689",
           "trapezoid": "-0.0000206559067817850689",
-          "abs_diff": "2.1971e-69"
+          "abs_diff": "2.4503e-69"
         },
         {
           "N": 400,
           "k": 133,
           "sym_part": "-6.84359783119809877e-6",
           "trapezoid": "-6.84359783119809877e-6",
-          "abs_diff": "7.62488e-69"
+          "abs_diff": "7.98711e-69"
         },
         {
           "N": 400,
@@ -277,21 +276,21 @@
           "k": 266,
           "sym_part": "-6.84359783119809877e-6",
           "trapezoid": "-6.84359783119809877e-6",
-          "abs_diff": "7.62488e-69"
+          "abs_diff": "7.4166e-69"
         },
         {
           "N": 800,
           "k": 133,
           "sym_part": "-5.1288257706393695e-6",
           "trapezoid": "-5.1288257706393695e-6",
-          "abs_diff": "9.86928e-70"
+          "abs_diff": "4.20169e-70"
         },
         {
           "N": 800,
           "k": 266,
           "sym_part": "-1.71477206055872927e-6",
           "trapezoid": "-1.71477206055872927e-6",
-          "abs_diff": "2.23675e-69"
+          "abs_diff": "2.02847e-69"
         },
         {
           "N": 800,
@@ -305,7 +304,7 @@
           "k": 533,
           "sym_part": "-1.71477206055872927e-6",
           "trapezoid": "-1.71477206055872927e-6",
-          "abs_diff": "2.23675e-69"
+          "abs_diff": "2.02847e-69"
         }
       ]
     },

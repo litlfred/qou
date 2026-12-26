@@ -8,7 +8,7 @@ $$
   = 23(L_Z - L_{\mathrm{IR}}) + 2(L_c - L_{\mathrm{IR}}) + 2(L_b - L_{\mathrm{IR}}),
 $$
 
-and subtracting $72\pi^2 \alpha_s^{(N_f - 1)}$ from both sides of the cleared matching relation $72\pi^2 \alpha_s^{(N_f)} = 72\pi^2 \alpha_s^{(N_f - 1)} + 11(\alpha_s^{(N_f - 1)})^3$ gives $72\pi^2(\alpha_s^{(N_f)} - \alpha_s^{(N_f - 1)}) = 11(\alpha_s^{(N_f - 1)})^3$.
+and subtracting $72\pi^2 \alpha_s^{(N_f - 1)}$ from both sides of the cleared matching relation $72\pi^2 \alpha_s^{(N_f)} = 72\pi^2 \alpha_s^{(N_f - 1)} - 11(\alpha_s^{(N_f - 1)})^3$ gives $72\pi^2(\alpha_s^{(N_f)} - \alpha_s^{(N_f - 1)}) = -11(\alpha_s^{(N_f - 1)})^3$. The cleared matching relation is the decoupling relation of \cite{chetyrkin-kniehl-steinhauser1997} solved for $\alpha_s^{(N_f)}$ and truncated at order $\alpha_s^3$: from $\alpha_s^{(N_f - 1)} = \alpha_s^{(N_f)} + \tfrac{11}{72\pi^2}(\alpha_s^{(N_f)})^3 + O(\alpha_s^4)$ one gets $\alpha_s^{(N_f)} = \alpha_s^{(N_f - 1)} - \tfrac{11}{72\pi^2}(\alpha_s^{(N_f - 1)})^3 + O(\alpha_s^4)$.
 
 For item 3, over a strictly ordered commutative ring $R$ with $\Delta L > 0$ and $\delta u > 0$, positivity of the product $\delta u \cdot \Delta L > 0$ gives $\delta u \cdot u_1 < \delta u \cdot (u_1 + \Delta L) = \delta u \cdot u_2$. When $u_1 > 0$, it follows that $2 u_1 + \Delta L > 0$, so $u_2^2 - u_1^2 = \Delta L(2 u_1 + \Delta L) > 0$ and therefore $\delta u \cdot u_1^2 < \delta u \cdot u_2^2$. Over $\mathbb{R}$ with $r > 0$ and $u > 0$, the quantity $1 + u/r > 0$ is strictly positive, so differentiating $\Phi_{N_f}(u) = u - r \ln(1 + u/r)$ by the chain rule gives
 

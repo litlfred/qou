@@ -128,8 +128,8 @@ def main() -> None:
           f"({float(bare_he3/split*100):.1f}%, {float(split/bare_he3):.1f}× SHORT)")
     print(f"  atomic q-Reeb   ρ·ΔΣ           = {float(reeb_split):.4f} MeV  "
           f"({float(reeb_split/split*100):.1f}%, RIGHT ORDER)")
-    closer = float((abs(reeb_split - split)) / (abs(bare_he3 - split)))
-    print(f"  atomic-phase residual is {1/closer:.0f}× smaller than partition-only residual")
+    closer = abs(reeb_split - split) / abs(bare_he3 - split)
+    print(f"  atomic-phase residual is {float(1/closer):.0f}× smaller than partition-only residual")
     print("  → S_λ(charge) is the H_{3A} q-Reeb phase, NOT partition-only Z(Z−1).")
     print("    The 22.6× miss is the GAP-A-4 obstruction (H_3 Markov-equivalence collapse).")
 
@@ -139,24 +139,24 @@ def main() -> None:
         "Formalize-first crack: charge-type S_λ is the H_{3A} q-Reeb phase, not "
         "partition-only Z(Z−1); the 22.6× miss is the GAP-A-4 obstruction. "
         "Audit-only; no fit; no production rewire.")
-    wb.data["q0"] = float(q0)
-    wb.data["sum_C_lambda_charge"] = float(sum_C)
-    wb.data["bare_partition_only_he3_MeV"] = float(bare_he3)
-    wb.data["ame_split_MeV"] = float(split)
-    wb.data["rho_need_T"] = float(rho_T)
-    wb.data["rho_need_He3"] = float(rho_He3)
-    wb.data["reeb_phase_sums"] = {"T": float(S_T), "He3": float(S_He3), "delta": float(dS)}
-    wb.data["reeb_universal_rho"] = float(rho_univ)
-    wb.data["reeb_split_prediction_MeV"] = float(reeb_split)
+    wb.data["q0"] = str(Q0)
+    wb.data["sum_C_lambda_charge"] = mp.nstr(sum_C, 20)
+    wb.data["bare_partition_only_he3_MeV"] = mp.nstr(bare_he3, 20)
+    wb.data["ame_split_MeV"] = mp.nstr(split, 20)
+    wb.data["rho_need_T"] = mp.nstr(rho_T, 20)
+    wb.data["rho_need_He3"] = mp.nstr(rho_He3, 20)
+    wb.data["reeb_phase_sums"] = {"T": mp.nstr(S_T, 20), "He3": mp.nstr(S_He3, 20), "delta": mp.nstr(dS, 20)}
+    wb.data["reeb_universal_rho"] = mp.nstr(rho_univ, 20)
+    wb.data["reeb_split_prediction_MeV"] = mp.nstr(reeb_split, 20)
     wb.data["channel_split"] = {
-        "cosh_strong_MeV": float(cosh_split),
-        "sinh_coulomb_MeV": float(sinh_split),
-        "cosh_mirror_asymmetry_pct": float(cosh_asym) * 100,
-        "bracket_sinh_only_pct": float(sinh_split / split * 100),
-        "bracket_full_pct": float(reeb_split / split * 100),
+        "cosh_strong_MeV": mp.nstr(cosh_split, 20),
+        "sinh_coulomb_MeV": mp.nstr(sinh_split, 20),
+        "cosh_mirror_asymmetry_pct": mp.nstr(cosh_asym * 100, 20),
+        "bracket_sinh_only_pct": mp.nstr(sinh_split / split * 100, 20),
+        "bracket_full_pct": mp.nstr(reeb_split / split * 100, 20),
     }
-    wb.data["bare_fraction_of_split"] = float(bare_he3 / split)
-    wb.data["reeb_fraction_of_split"] = float(reeb_split / split)
+    wb.data["bare_fraction_of_split"] = mp.nstr(bare_he3 / split, 20)
+    wb.data["reeb_fraction_of_split"] = mp.nstr(reeb_split / split, 20)
     wb.data["verdict"] = (
         "Charge-type S_λ SHAPE Z(Z−1)/A^{1/3} is forced (content-sum + BW); the MAGNITUDE "
         "cannot come from partition-only C_λ×count (GAP-A-4: p≡n≡³He at H_3). The real S_λ "
@@ -171,14 +171,14 @@ def main() -> None:
     wb.add_assertion("five_charge_blocks", computed=len(charge), expected=5, tolerance=0,
                      source="partitions of 6 with content sum < 0")
     wb.add_assertion("partition_only_22x_short",
-                     computed=1 if float(bare_he3 / split) < 0.1 else 0, expected=1, tolerance=0,
+                     computed=1 if bare_he3 / split < mp.mpf("0.1") else 0, expected=1, tolerance=0,
                      source="bare C_λ·Z(Z−1)·m_e < 10% of split (GAP-A-4 obstruction)")
     wb.add_assertion("reeb_phase_right_order",
-                     computed=1 if 0.5 < float(reeb_split / split) < 2.0 else 0,
+                     computed=1 if mp.mpf("0.5") < reeb_split / split < mp.mpf("2.0") else 0,
                      expected=1, tolerance=0,
                      source="atomic q-Reeb phase reproduces split within 2× (universal ρ)")
     wb.add_assertion("channels_bracket_split",
-                     computed=1 if float(sinh_split) < float(split) < float(reeb_split) else 0,
+                     computed=1 if sinh_split < split < reeb_split else 0,
                      expected=1, tolerance=0,
                      source="sinh-only (60%) < AME split < full cosh+sinh (118%) — tighter bracket")
     wb.save()

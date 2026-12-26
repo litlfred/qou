@@ -1,4 +1,5 @@
 import QOU.BraidsAndKnots.BraidClosureGeometry
+import QOU.BraidsAndKnots.BraidClosureSurface
 
 /-!
 # `prop:braid-closure-geometry` — the four items in one statement
@@ -12,10 +13,9 @@ statement asserts that were not stated there, and bundles everything:
   `2g = L − 3`, the general form of the genus `(L − 3)/2` (previously only the
   `L = 11` instance `nucleon_words_genus_four`).
 
-What stays outside the Lean, as the narrative proof says: the identification of
-the closure's components with the cycles of `π_W` (it is how `componentLengths`
-is defined) and the Euler characteristic `χ = n − L` of the disk-and-band
-surface, which enters `seifert_genus` and `odd_word_genus` as a hypothesis.
+The closed braid is the polygonal link `link W` in `ℝ³`. `link_components` identifies its components with the cycles
+of `π_W`, and `surface W` is an embedded oriented triangulated surface with boundary `link W`, whose Euler characteristic
+`n − L` is computed in `surface_euler` (module `QOU.BraidsAndKnots.BraidClosureSurface`).
 -/
 
 set_option autoImplicit false
@@ -53,7 +53,8 @@ theorem odd_word_genus (W : List (Letter 3)) (hW : Odd W.length) (g : ℤ)
 recur after `m` traversals iff `lcm ℓ_c ∣ m`; the signs do not affect `π_W`.
 (2) the rotor pair keeps distance `a₀ = 2h`, and a spectator at offset
 `|d| ≥ 3h` stays at distance `≥ a₀`.
-(3) `χ = n − L = 2 − 2g − C` gives `2g = L − n − C + 2`.
+(3) the closed braid has `C` components and bounds a surface with `χ = n − L`; the surface is connected when every
+generator occurs, and then it has genus `g` exactly when `2g = L − n − C + 2`.
 (4) in `B₃` the period is 1, 2 or 3, every odd word closes to two components,
 and its Seifert genus satisfies `2g = L − 3`. -/
 theorem braid_closure_geometry :
@@ -67,7 +68,9 @@ theorem braid_closure_geometry :
     (∀ (K : Type) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (d c s h ε : K),
       0 ≤ h → c ^ 2 + s ^ 2 = 1 → 3 * h ≤ |d| → (ε = 1 ∨ ε = -1) →
       (2 * h) ^ 2 ≤ (d - ε * h * c) ^ 2 + (ε * h * s) ^ 2) ∧
-    (∀ n L C g : ℤ, (n - L) = 2 - 2 * g - C → 2 * g = L - n - C + 2) ∧
+    (∀ (n : ℕ) (W : List (Letter n)), (link W).k = numComponents W ∧ (surface W).euler = n - W.length ∧
+      (0 < n → (∀ i : ℕ, i + 1 < n → ∃ a ∈ W, a.i.val = i) → (surface W).Connected ∧
+        ∀ g : ℕ, (surface W).HasGenus g ↔ (2 * g : ℤ) = W.length - n - numComponents W + 2)) ∧
     (∀ W : List (Letter 3),
       ((componentLengths W).lcm = 1 ∨ (componentLengths W).lcm = 2 ∨
         (componentLengths W).lcm = 3) ∧
@@ -77,7 +80,8 @@ theorem braid_closure_geometry :
       fun f => strandPerm_setSigns f W⟩,
    fun _ _ mx my h c s hcs => rotor_pair_dist mx my h c s hcs,
    fun _ _ _ _ d c s h ε hh hcs hd hε => spectator_clear d c s h hh hcs hd ε hε,
-   fun n L C g hχ => seifert_genus n L C g hχ,
+   fun _ W => ⟨link_components W, surface_euler W, fun hn hW => ⟨surface_connected hn W hW, fun g =>
+      (surface_hasGenus_iff W g).trans (and_iff_right (surface_connected hn W hW))⟩⟩,
    fun W => ⟨three_strand_period W, fun hW =>
       ⟨odd_word_two_components W hW, fun g hχ => odd_word_genus W hW g hχ⟩⟩⟩
 

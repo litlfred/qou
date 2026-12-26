@@ -94,7 +94,6 @@ import qbeta_e0  # noqa: E402
 
 mp = _order.mp
 set_compute_dps(60)
-mp.mp.dps = 60
 
 Q0, H0, ZD = _order.Q0, _order.H0, _order.ZD
 Y3 = (Q0 ** 4 + 1) / (Q0 ** 2 + 1) ** 2

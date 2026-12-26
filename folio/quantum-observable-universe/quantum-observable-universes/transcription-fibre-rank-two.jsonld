@@ -24,8 +24,7 @@
   ],
   "cites": [
     "references/bichon2003",
-    "references/zhang1998",
-    "references/stephenson-zhang1997"
+    "references/zhang1998"
   ],
   "tags": [
     "fibre-functor",
@@ -33,7 +32,7 @@
     "volume-constraint",
     "key-result"
   ],
-  "leanRef": "qou:QOU.Core.FunctorialModels.transcription_fibre_rank_two_statement",
+  "leanRef": "qou:MathlibExt.TranscriptionFibreRankTwo.transcription_fibre_rank_two",
   "text": "transcription-fibre-rank-two.md",
   "provenance": "authored"
 }

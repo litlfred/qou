@@ -61,68 +61,68 @@ def main():
     ap.add_argument("--A", type=int, nargs="+", default=[2, 3, 4])
     ap.add_argument("--dps", type=int, default=65)
     args = ap.parse_args()
-    mp.mp.dps = args.dps
-    TE._WANT_DPS = args.dps
-    q = base.Q0
+    with mp.workdps(args.dps):
+        TE._WANT_DPS = args.dps
+        q = base.Q0
 
-    print("[erosion] Concentration is what survives; it is eroding. Which k is eating the k=1 share?")
-    print(f"[erosion] |c_λ| = y_λ·|tr_λ(ρΩ₂^P)|, ρ = the TRUE Hecke element.  (dps={args.dps})")
+        print("[erosion] Concentration is what survives; it is eroding. Which k is eating the k=1 share?")
+        print(f"[erosion] |c_λ| = y_λ·|tr_λ(ρΩ₂^P)|, ρ = the TRUE Hecke element.  (dps={args.dps})")
 
-    prev = None
-    for A in args.A:
-        n = 3 * A
-        Z, N = A // 2, A - A // 2
-        word = [(t[0], t[1], int(t[2])) for t in atom_braid_word_3A(Z, N)]
-        ngen = max(g for _c, _d, g in word) + 1
-        yl = y_lambda_at(n, q)
-        mp.mp.dps = args.dps        # y_lambda_at resets dps internally (#6710 trap, measured)
+        prev = None
+        for A in args.A:
+            n = 3 * A
+            Z, N = A // 2, A - A // 2
+            word = [(t[0], t[1], int(t[2])) for t in atom_braid_word_3A(Z, N)]
+            ngen = max(g for _c, _d, g in word) + 1
+            with mp.workdps(mp.mp.dps):
+                yl = y_lambda_at(n, q)
 
-        cs = []
-        for k in range(n // 2 + 1):
-            lam = shape(n, k)
-            tr, _f, _d = sweep(lam, word, q, ngen, true_coeffs=True)
-            y = yl.get(lam)
-            y = abs(mp.mpf(str(y))) if y is not None else mp.mpf(0)
-            cs.append(y * abs(tr))
-        tot = sum(cs)
-        shares = [100 * c / tot if tot > 0 else mp.mpf(0) for c in cs]
+            cs = []
+            for k in range(n // 2 + 1):
+                lam = shape(n, k)
+                tr, _f, _d = sweep(lam, word, q, ngen, true_coeffs=True)
+                y = yl.get(lam)
+                y = abs(mp.mpf(str(y))) if y is not None else mp.mpf(0)
+                cs.append(y * abs(tr))
+            tot = sum(cs)
+            shares = [100 * c / tot if tot > 0 else mp.mpf(0) for c in cs]
 
-        print(f"\n  A={A} (n={n})   Σ|c_λ| = {mp.nstr(tot, 8)}")
-        print(f"    {'k':>3}{'share %':>11}{'|c_k|/|c_1|':>14}{'Δ share vs prev A':>20}")
-        for k in range(len(cs)):
-            rel = cs[k] / cs[1] if len(cs) > 1 and cs[1] > 0 else mp.mpf(0)
-            d = ""
+            print(f"\n  A={A} (n={n})   Σ|c_λ| = {mp.nstr(tot, 8)}")
+            print(f"    {'k':>3}{'share %':>11}{'|c_k|/|c_1|':>14}{'Δ share vs prev A':>20}")
+            for k in range(len(cs)):
+                rel = cs[k] / cs[1] if len(cs) > 1 and cs[1] > 0 else mp.mpf(0)
+                d = ""
+                if prev is not None:
+                    # A k beyond the previous column's length is NEW — the column grows by one shape
+                    # every two A. Its previous share is 0, not undefined, so its Δ is its whole share.
+                    # Leaving it blank (the first version of this probe) makes the "biggest gainer"
+                    # metric structurally blind to an ARRIVING term, which inverted the conclusion:
+                    # it reported k=2 as the A=2→3 gainer (+1.779) while the newly-arrived k=4 took
+                    # +3.330, i.e. 76 % of the 4.383 points k=1 lost.
+                    dv = shares[k] - (prev[k] if k < len(prev) else mp.mpf(0))
+                    # mp.nstr already carries a '-'; add '+' by hand. A '+' in a STRING format spec is
+                    # a ValueError, not a no-op.
+                    d = ("+" if dv >= 0 else "") + mp.nstr(dv, 4)
+                print(f"    {k:>3}{mp.nstr(shares[k], 6):>11}{mp.nstr(rel, 6):>14}{d:>20}")
+
             if prev is not None:
-                # A k beyond the previous column's length is NEW — the column grows by one shape
-                # every two A. Its previous share is 0, not undefined, so its Δ is its whole share.
-                # Leaving it blank (the first version of this probe) makes the "biggest gainer"
-                # metric structurally blind to an ARRIVING term, which inverted the conclusion:
-                # it reported k=2 as the A=2→3 gainer (+1.779) while the newly-arrived k=4 took
-                # +3.330, i.e. 76 % of the 4.383 points k=1 lost.
-                dv = shares[k] - (prev[k] if k < len(prev) else mp.mpf(0))
-                # mp.nstr already carries a '-'; add '+' by hand. A '+' in a STRING format spec is
-                # a ValueError, not a no-op.
-                d = ("+" if dv >= 0 else "") + mp.nstr(dv, 4)
-            print(f"    {k:>3}{mp.nstr(shares[k], 6):>11}{mp.nstr(rel, 6):>14}{d:>20}")
+                # Range over the CURRENT column, not the overlap, so arriving k are candidates.
+                gains = [(shares[k] - (prev[k] if k < len(prev) else mp.mpf(0)), k)
+                         for k in range(len(shares))]
+                g = max(gains)
+                new = " (NEW this A)" if g[1] >= len(prev) else ""
+                print(f"    biggest share GAIN since previous A: k={g[1]}  "
+                      f"({mp.nstr(g[0], 4)} points){new}")
+                print(f"    k=1 change: {mp.nstr(shares[1] - prev[1], 4)} points")
+                if shares[1] < prev[1]:
+                    frac = 100 * g[0] / (prev[1] - shares[1])
+                    print(f"    that gainer covers {mp.nstr(frac, 5)} % of what k=1 lost")
+            prev = shares
 
-        if prev is not None:
-            # Range over the CURRENT column, not the overlap, so arriving k are candidates.
-            gains = [(shares[k] - (prev[k] if k < len(prev) else mp.mpf(0)), k)
-                     for k in range(len(shares))]
-            g = max(gains)
-            new = " (NEW this A)" if g[1] >= len(prev) else ""
-            print(f"    biggest share GAIN since previous A: k={g[1]}  "
-                  f"({mp.nstr(g[0], 4)} points){new}")
-            print(f"    k=1 change: {mp.nstr(shares[1] - prev[1], 4)} points")
-            if shares[1] < prev[1]:
-                frac = 100 * g[0] / (prev[1] - shares[1])
-                print(f"    that gainer covers {mp.nstr(frac, 5)} % of what k=1 lost")
-        prev = shares
-
-    print("\n  If the biggest gainer is k=4 at every step, the erosion IS the k=3→4 divergence")
-    print("  (Part 1), seen through the mass rather than the ratio — one phenomenon, not two.")
-    print("  Read |c_k|/|c_1| as well as the share: a falling k=1 share and a rising other-term")
-    print("  ratio are the same symptom of different claims.")
+        print("\n  If the biggest gainer is k=4 at every step, the erosion IS the k=3→4 divergence")
+        print("  (Part 1), seen through the mass rather than the ratio — one phenomenon, not two.")
+        print("  Read |c_k|/|c_1| as well as the share: a falling k=1 share and a rising other-term")
+        print("  ratio are the same symptom of different claims.")
 
 
 if __name__ == "__main__":

@@ -71,7 +71,6 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 COMPUTE_DPS = 85
 OUTPUT_DPS = 50
 set_compute_dps(COMPUTE_DPS)
-mp.mp.dps = COMPUTE_DPS
 
 
 def fmt(x: mp.mpf, digits: int = OUTPUT_DPS) -> str:
@@ -103,7 +102,7 @@ def permute_square_matrix(mat: mp.matrix, perm: tuple[int, ...]) -> mp.matrix:
 
 def main() -> int:
     t0 = time.time()
-    mp.mp.dps = COMPUTE_DPS
+    set_compute_dps(COMPUTE_DPS)
 
     one = mp.mpf(1)
     two = mp.mpf(2)
@@ -357,8 +356,8 @@ def main() -> int:
 
     # Finite-N polynomial identity check at N = 250
     n_fin = 250
-    trunc_250 = mp.fsum((mp.mpf(n) ** 2) * (p**n) for n in range(1, n_fin + 1))
-    poly_lhs_250 = (hbar_q**3) * trunc_250
+    partial_sum_250 = mp.fsum((mp.mpf(n) ** 2) * (p**n) for n in range(1, n_fin + 1))
+    poly_lhs_250 = (hbar_q**3) * partial_sum_250
     n_mp = mp.mpf(n_fin)
     poly_rhs_250 = p * (one + p) - (p ** (n_fin + 1)) * (
         (n_mp + one) ** 2 - (two * n_mp**2 + two * n_mp - one) * p + (n_mp**2) * (p**2)

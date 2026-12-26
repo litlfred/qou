@@ -51,7 +51,6 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_2022_source import M_E_MEV, Q_BETA_MEV_AME  # noqa: E402
 from qbeta_e0 import canonical as e0_canonical  # noqa: E402
 
-mp.mp.dps = 60
 
 _spec = importlib.util.spec_from_file_location(
     "_census", os.path.join(HERE, "qbeta_delta_candidate_census_probe.py"))
@@ -107,8 +106,9 @@ def word(tail, extra=()):
     return CORE + list(tail) + GLUON + list(extra)
 
 
-E0 = e0_canonical(q=Q_MP, m_e=mp.mpf(str(M_E_MEV)))
-QB = mp.mpf(str(Q_BETA_MEV_AME))
+with mp.workdps(max(60, mp.mp.dps)):
+    E0 = e0_canonical(q=Q_MP, m_e=mp.mpf(str(M_E_MEV)))
+    QB = mp.mpf(str(Q_BETA_MEV_AME))
 
 
 def report(label, n_letters, p_letters):
@@ -121,6 +121,11 @@ def report(label, n_letters, p_letters):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("STRUCTURE (exact, symbolic in h)")
     # UD letter equals ([2]/2) J as an affine letter c*s + d:
     c_ud, d_ud = sp.Integer(1), -h / 2

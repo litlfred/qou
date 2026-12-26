@@ -72,10 +72,14 @@ sys.path[:0] = [str(_COMP / "qbeta"), str(_COMP), str(_COMP / "substrate"),
                 str(_COMP.parent / "tools" / "qou-substrate" / "python")]
 import _path_bridge  # noqa: F401,E402
 
-mp.mp.dps = 50
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     from q_parameter import Q_MP  # exact mpf, proton pin
     q = mp.mpf(Q_MP)
     h = q - 1 / q

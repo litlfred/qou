@@ -20,7 +20,8 @@ The proof is the classical one through Jacobi sums:
 
 The quadratic character in a domain `R` is unique (`eq_of_sq_eq_one`), since `Fˣ` is cyclic.
 
-Sorry-free. The statements live over a finite field `F` (Gauss sums need one) and any
+Sorry-free. The statements live over a finite integral domain `F`, which is a field
+(`Finite.isField_of_domain`; the field structure is derived here, not assumed), and any
 commutative domain `R` for the values.
 -/
 
@@ -28,9 +29,11 @@ namespace HasseDavenport
 
 open Finset
 
-variable {F R : Type*} [Field F] [Fintype F] [CommRing R] [IsDomain R]
+variable {F R : Type*} [CommRing F] [IsDomain F] [Fintype F] [CommRing R] [IsDomain R]
 
-omit [Fintype F] in
+/-- A finite integral domain is a field. -/
+noncomputable local instance instFieldOfFiniteTwo : Field F := (Finite.isField_of_domain F).toField
+
 /-- A nontrivial character with square one sends a generator of `Fˣ` to `-1`. -/
 lemma apply_generator_eq_neg_one {g : Fˣ} (hg : ∀ y : Fˣ, y ∈ Submonoid.powers g)
     {φ : MulChar F R} (h1 : φ ≠ 1) (h2 : φ ^ 2 = 1) : φ (g : F) = -1 := by

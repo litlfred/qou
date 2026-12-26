@@ -18,4 +18,11 @@ $$
 
 so the statistical-mechanics partition function written in energy variables and the Frobenius weighted sum are the same object in two bases.
 
-This $\beta$ is not $\beta_q = t_P = 1/\hbar_q$, the reciprocal of $T_q = \hbar_q$: here $E_\lambda$ is a $q$-exponent, and $\ln q \cdot t_P = 1 + \hbar_q/2 + O(\hbar_q^2) \neq 1$.
+This $\beta$ is not $\beta_q = t_P = 1/\hbar_q$, the reciprocal of $T_q = \hbar_q$: here $E_\lambda$ is a $q$-exponent, and
+
+$$
+  \ln q \cdot t_P \;=\; \sum_{k \ge 0} \frac{\hbar_q^{\,k}}{k+1}, \qquad
+  \frac{\hbar_q^2}{3} \;\le\; \ln q \cdot t_P - 1 - \frac{\hbar_q}{2} \;\le\; \frac{q\,\hbar_q^2}{3},
+$$
+
+so $\ln q \cdot t_P > 1$ for every $q > 1$.

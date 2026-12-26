@@ -36,7 +36,6 @@ import nz_gluing_from_braid_monodromy_probe as nz  # noqa: E402
 from exact_algebraic import roots as exact_roots  # noqa: E402
 
 set_compute_dps()
-mp.dps = 50
 
 y, s, w = sp.symbols("y s w")
 # exact shapes, in the order of the probe's tetrahedra (generator, minimal polynomial, shapes)

@@ -64,7 +64,6 @@ import sys
 import mpmath
 from mpmath import mp
 
-mp.dps = 60
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -88,6 +87,11 @@ def q_pochhammer(q, n):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     # experimental (proton) pin — the default for all new compute per the
     # 2026-08-07 owner directive.
     from qou_substrate import constants as C  # noqa: E402

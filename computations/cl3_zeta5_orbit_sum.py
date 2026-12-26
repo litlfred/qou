@@ -116,7 +116,7 @@ def main() -> None:
             "residual_str": str(ORBIT_SUM_RESIDUAL),
             # Compared in mpmath, not float64. `float(ORBIT_SUM_RESIDUAL)` was
             # a round-trip through binary64 of a value the script deliberately
-            # computes at mp.dps = 50 (bean qou-srvu, riding on the assertion
+            # computes at 50-digit working precision (bean qou-srvu, riding on the assertion
             # drain per AGENTS.md "small fixes for related bugs ride on the
             # active PR"). The emitted boolean is unchanged -- 1.34e-51 is
             # below 1e-40 either way -- but the comparison no longer narrows to
@@ -168,7 +168,7 @@ def main() -> None:
     # THRESHOLD PROVENANCE: 1e-40 is this file's own declared bar (the
     # `residual_below_1e_40` key names it). It is not fitted to the
     # observation -- the measured margin is ~11 orders of magnitude
-    # (1.34e-51 against a 1e-40 bar) at mp.dps = 50.
+    # (1.34e-51 against a 1e-40 bar) at 50-digit working precision.
     #
     # NOT asserted: `borel_rank_2_decomposition.matches_borel_rank`, which is a
     # HARDCODED True recording a reading rather than a computation this script

@@ -76,10 +76,10 @@ def run(n, b_amb, w_amb):
     R = sp.Matrix([[Qb,0,0,0],[0,0,1,0],[0,1,h,0],[0,0,0,Qb]])
     sw = v**Lw - v**(-Lw)
     Kw = sp.kronecker_product(sp.Matrix([[sw, 1], [1, 0]]), sp.eye(2))
-    quad = sp.simplify((Kw - v**Lw*sp.eye(4))*(Kw + sp.eye(4)/v**Lw)) == sp.zeros(4)
+    wquad = sp.simplify((Kw - v**Lw*sp.eye(4))*(Kw + sp.eye(4)/v**Lw)) == sp.zeros(4)
     rel = sp.simplify(Kw*R*Kw*R - R*Kw*R*Kw) == sp.zeros(4)
     bquad = sp.simplify((R - Qb*sp.eye(4))*(R + sp.eye(4)/Qb)) == sp.zeros(4)
-    print(f"  3. two-strand model, wall weight {Lw}: bulk quadratic {bquad}, wall quadratic {quad}, B2 relation KRKR = RKRK {rel}")
+    print(f"  3. two-strand model, wall weight {Lw}: bulk quadratic {bquad}, wall quadratic {wquad}, B2 relation KRKR = RKRK {rel}")
     if not rel:
         print("     no weight-%d wall in this model; no trace reported" % Lw)
         return

@@ -129,6 +129,15 @@ theorem eval_emb_expand (H : HermForm ℝ) (p : Fin 3 → ℝ) :
   simp only [HermForm.eval, emb, normSq_def', re_mul, re_star, imI_star, imJ_star, imK_star]
   ring
 
+/-- `F_H` at the height `t` above `z` is `Q_H(z, 1) + A t²`. -/
+theorem eval_emb_eq_qb_add (H : HermForm ℝ) (hβ : Horiz H.β) (p : Fin 3 → ℝ) :
+    H.eval (emb p) = qb H (⟨p 0, p 1⟩, 1) + H.A * p 2 ^ 2 := by
+  rw [eval_emb_expand, hβ.1]
+  simp only [qb, HermForm.evalPair, normSq_def', cq_re, cq_imI, cq_imJ, cq_imK, re_mul, imI_mul,
+    imJ_mul, imK_mul, re_star, imI_star, imJ_star, imK_star, hβ.1, hβ.2, Complex.one_re,
+    Complex.one_im]
+  ring
+
 /-- A face through the edge `∞ 0` is the vertical half-plane `Im(ū z) > 0`, `u = β₁ − β₀ i`:
 `F(z + t j) = 2 Im(ū z)`. -/
 theorem eval_emb_edgeFace_eq_im (H : HermForm ℝ) (hβ : Horiz H.β) (hA : H.A = 0) (hD : H.D = 0)

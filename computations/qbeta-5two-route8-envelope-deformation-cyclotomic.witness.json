@@ -21,12 +21,12 @@
         },
         {
           "x": "0.7",
-          "err_prod_1_minus_xy": "9.05568e-72",
-          "err_prod_1_minus_y_over_x": "5.43341e-71"
+          "err_prod_1_minus_xy": "1.81114e-71",
+          "err_prod_1_minus_y_over_x": "1.81114e-71"
         },
         {
           "x": "1.3",
-          "err_prod_1_minus_xy": "5.43341e-71",
+          "err_prod_1_minus_xy": "0.0",
           "err_prod_1_minus_y_over_x": "1.81114e-71"
         },
         {
@@ -36,11 +36,11 @@
         },
         {
           "x": "3.7",
-          "err_prod_1_minus_xy": "3.62227e-71",
+          "err_prod_1_minus_xy": "0.0",
           "err_prod_1_minus_y_over_x": "4.52784e-72"
         }
       ],
-      "worst": "5.4334074e-71",
+      "worst": "1.8111358e-71",
       "pass": true
     },
     {
@@ -83,7 +83,7 @@
         {
           "x": "0.2",
           "S_minus_S1": "-2.5902903939802349452",
-          "abs_err": "1.08668e-70"
+          "abs_err": "1.81114e-70"
         },
         {
           "x": "0.5",
@@ -93,17 +93,17 @@
         {
           "x": "0.7",
           "S_minus_S1": "-0.12721701563369788536",
-          "abs_err": "1.65266e-70"
+          "abs_err": "2.03753e-71"
         },
         {
           "x": "0.9",
           "S_minus_S1": "-0.011100838259683061188",
-          "abs_err": "6.9757e-71"
+          "abs_err": "7.51338e-71"
         },
         {
           "x": "1.1",
           "S_minus_S1": "-0.0090840303743327344168",
-          "abs_err": "2.43937e-70"
+          "abs_err": "4.58444e-71"
         },
         {
           "x": "1.4",
@@ -132,7 +132,7 @@
     {
       "gate": "G5",
       "claim": "S(x) = S(1/x)  (GGM eq 306 / curve_palindromic)",
-      "worst": "1.4489087e-70",
+      "worst": "0.0",
       "pass": true
     },
     {
@@ -149,7 +149,7 @@
           "phi_over_pi": "0.25",
           "S": "-14.187556326565953",
           "S1_plus_phi2": "-14.187556326565953",
-          "implied_k": "0.0"
+          "implied_k": "2.9361028e-71"
         },
         {
           "phi_over_pi": "0.375",
@@ -179,7 +179,7 @@
           "phi_over_pi": "0.875",
           "S": "-7.24799073204999774",
           "S1_plus_phi2": "-7.24799073204999774",
-          "implied_k": "0.0"
+          "implied_k": "-4.1944326e-72"
         },
         {
           "phi_over_pi": "1.0",
@@ -217,5 +217,14 @@
     "what_is_NOT_established": "The cyclotomic identity itself. S(1) is the constant of integration, so this transports the unknown rather than evaluating it.",
     "why_the_transport_is_worth_it": "At x=1 the field is the COMPLEX cubic of disc -23, where Bloch-Wigner D != 0 and the classical ladder literature computes the volume/imaginary side -- the caveat that blocked every literature route. At x=-1 the field is TOTALLY REAL and abelian, so D == 0 identically and Rogers-type sums are expected in pi^2 Q. That is the one regime where -pi^2/2 is the natural kind of answer.",
     "sum_rule_status": "verified to 80 dps, unproved -- UNCHANGED"
-  }
+  },
+  "scriptFile": "qbeta_5two_route8_envelope_deformation_cyclotomic_probe.py",
+  "scriptHash": "f95da33af733",
+  "scriptCommitSha": "acfbf4344b505a01216fe99beb1d577cdf6e2978",
+  "commitSha": "acfbf4344b505a01216fe99beb1d577cdf6e2978",
+  "engine": "python",
+  "computedAt": "2026-12-23T06:45:57.202981+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

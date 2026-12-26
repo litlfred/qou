@@ -26,7 +26,7 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from y_lambda_su_n import y_lambda_su_n, f_lambda  # noqa: E402
 
 DPS = 60
-set_compute_dps(DPS)
+set_compute_dps(max(DPS, 70))
 
 
 def qint(n, q):
@@ -35,7 +35,6 @@ def qint(n, q):
 
 def main() -> int:
     t0 = time.time()
-    mp.mp.dps = DPS
     q = Q_MP
     scale = 1 / mp.log(q)
     rows = []

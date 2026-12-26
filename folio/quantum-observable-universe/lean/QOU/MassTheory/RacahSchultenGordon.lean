@@ -20,7 +20,7 @@ Human statement (semantic equivalent, see
   `racahTermB · Π [part]! = [z+1]!`. Taking `R = ℤ[q, q⁻¹]` this says the Racah sum lies in
   `ℤ[q, q⁻¹]`. Over a field in which no `[n]!` vanishes, `racahSumB` *equals* the classical
   Racah sum of quotients (`racahSumB_eq_quotients`).
-* **§2 The recursion (cited, named hypothesis).** `QSchultenGordon q` is Taylor–Woodward,
+* **§2 The recursion (named here, proved in `RacahSchultenGordonRing.lean`).** `QSchultenGordon q` is Taylor–Woodward,
   Prop. 4.1.1, rewritten for the Racah sum (the triangle coefficients `Δ` cancel the square
   roots of TW's `Q`, leaving coefficients that are products of balanced quantum integers).
 * **§3 Leonard column (proved from §2).** Under the recursion, over a field where every
@@ -218,7 +218,7 @@ def coefUp (q : Rˣ) (j j₂ j₃ j₅ j₆ : ℕ) : R :=
 def coefDn (q : Rˣ) (j j₂ j₃ j₅ j₆ : ℕ) : R :=
   qintB q (2 * j + 2) * dnF q j j₂ j₃ * dnF q j j₅ j₆
 
-/-- **Named hypothesis: the q-Schulten–Gordon recursion in Racah form.**
+/-- **The q-Schulten–Gordon recursion in Racah form.**
 
 Cited result: arxiv-math-0305113v3#proposition:4.1.1
 
@@ -228,11 +228,9 @@ ratios `Q(j) Δ(j-1)/Δ(j)` and `Q(j+1) Δ(j+1)/Δ(j)` are the products `dnF·dn
 `upF·upF` (square roots cancel), giving the statement below. TW print the second face of
 `Q` as `[j₂₄+j₃₄−j₂₃+1][j₂₄+j₃₄−j₂₃]`; the form consistent with face symmetry (and with the
 exact checks in the audit) is `[j₂₄+j₂₃−j₃₄][j₂₄+j₃₄−j₂₃+1]`, used here.
-Status: the rows with `j ≥ 1` and plain Racah sums at `j ± 1` are proved in
-`RacahSchultenGordonProof.lean` (`qSchultenGordon_proved`, q-Zeilberger certificate); the
-Leonard column follows unconditionally (`racahCol_eq_overlap_proved`). This `Δ = 0` form is
-proved in full in `RacahSchultenGordonBoundary.lean` (`qSchultenGordon_holds`): above the top
-the Racah window is empty. -/
+Status: proved for every unit `q` of every commutative ring in `RacahSchultenGordonRing.lean`
+(`qSchultenGordon_ring`), from three contiguous relations of the Racah sum; the Leonard column
+follows without a hypothesis (`racahCol_eq_overlap_ring`). -/
 def QSchultenGordon (q : Rˣ) : Prop :=
   ∀ j j₂ j₃ j₄ j₅ j₆ : ℕ, Tri j₂ j₄ j₆ → Tri j₃ j₄ j₅ → Tri j j₂ j₃ → Tri j j₅ j₆ →
     coefUp q j j₂ j₃ j₅ j₆ * racahCol q j₂ j₃ j₄ j₅ j₆ (j + 1)

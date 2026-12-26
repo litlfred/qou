@@ -71,7 +71,7 @@ fn main() {
     // QOU canonical rational q_0 = 11099786 / 10000000 (q_parameter.py).
     let q_num: i64 = 11099786;
     let q_den: i64 = 10000000;
-    println!("q_0 = {}/{} (= {})", q_num, q_den, q_num as f64 / q_den as f64);
+    println!("q_0 = {}/{} (= {})", q_num, q_den, rat_pair(q_num, q_den));
 
     // 4 isotopes × 1 unknown α.  Variable layout: [α⁺, α⁻, t_1⁺, t_1⁻, …, t_4⁺, t_4⁻]
     // — α split (α = α⁺ - α⁻) plus residual splits per isotope.
@@ -188,24 +188,26 @@ fn main() {
     let alpha_plus = solver.solution.x[0].clone();
     let alpha_minus = solver.solution.x[1].clone();
     let alpha = alpha_plus - alpha_minus;
-    // Project to f64 properly via the LowerExp / Display impls.
-    let alpha_f64: f64 = format!("{:e}", alpha).parse().unwrap_or(f64::NAN);
     println!("Recovered α (exact rational, full 256-bit-arena form):");
     println!("  numer ({} bits) = {}", alpha.numer().bits(), alpha.numer());
     println!("  denom ({} bits) = {}", alpha.denom().bits(), alpha.denom());
-    println!("  α as f64 (via LowerExp) ≈ {:.10}", alpha_f64);
+    println!("  α (via LowerExp) ≈ {:e}", alpha);
     println!();
 
     // Demonstrate §S9-style tightening: round the IPM-iterate rational
     // (which carries cap-engaged 256-bit-denom noise) to a small-denom
     // rational via Stern–Brocot / tighten_scalar.  Shows the
     // Peyrl–Parrilo recipe at small scale.
-    let tightened = tighten_scalar(alpha_f64, 10_000);
+    let alpha_approx = format!("{:e}", alpha).parse().unwrap_or(0.0);
+    let tightened = tighten_scalar(alpha_approx, 10_000);
+    let delta = if tightened >= alpha {
+        tightened.clone() - alpha.clone()
+    } else {
+        alpha.clone() - tightened.clone()
+    };
     println!("Tightened α to denominator ≤ 10_000 (Stern-Brocot, §S9 microcosm):");
     println!("  {} / {}", tightened.numer(), tightened.denom());
-    let tightened_f64: f64 =
-        format!("{:e}", tightened.clone()).parse().unwrap_or(f64::NAN);
-    println!("  ≈ {:.10}  (Δ vs raw: {:.2e})", tightened_f64, (tightened_f64 - alpha_f64).abs());
+    println!("  ≈ {:e}  (exact Δ vs raw: {:e})", tightened, delta);
     println!();
 
     println!("Per-iteration denominator bit-length (Phase 8a):");

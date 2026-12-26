@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/stochastic-mechanics/tl-bratteli-walk",
-    "path": "folio/quantum-observable-universe/stochastic-mechanics/tl-bratteli-walk"
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/tl-bratteli-walk",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/tl-bratteli-walk"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

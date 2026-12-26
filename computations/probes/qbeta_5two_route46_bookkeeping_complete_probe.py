@@ -58,10 +58,29 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import arg, fabs, im, log, mp, mpf, nstr, pi, polylog, polyroots
+from mpmath import arg, fabs, im, log, mp, mpc, mpf, nstr, pi, polylog
 
 Y_CUBIC = [1, -2, 3, -1]
 C_CUBIC = [1, 1, 0, -1]
+
+
+def _cubic_roots_cardano(coeffs):
+    """Exact Cardano closed-form roots [real, Im>0, Im<0] for monic cubic with 1 real root."""
+    a, b, c, d = coeffs
+    assert a == 1
+    with mp.workdps(mp.dps + 20):
+        b_ = mpf(b)
+        p = mpf(c) - b_ * b_ / 3
+        q = 2 * b_ ** 3 / 27 - b_ * mpf(c) / 3 + mpf(d)
+        disc0 = (q / 2) ** 2 + (p / 3) ** 3
+        s = mp.sqrt(disc0)
+        t1, t2 = -q / 2 + s, -q / 2 - s
+        u = -mp.cbrt(-t1) if t1 < 0 else mp.cbrt(t1)
+        v = -mp.cbrt(-t2) if t2 < 0 else mp.cbrt(t2)
+        r0 = u + v - b_ / 3
+        re_c = -(u + v) / 2 - b_ / 3
+        im_c = mp.sqrt(3) * fabs(u - v) / 2
+    return [mpf(r0), mpc(re_c, im_c), mpc(re_c, -im_c)]
 
 
 def rogersL(z):
@@ -74,37 +93,59 @@ def pentagon(x, y):
 
 
 def raw_total(coeffs):
-    rs = polyroots(coeffs, maxsteps=900, extraprec=3500)
+    # Exact algebraic roots over Q (Cardano closed form, sdx8)
+    rs = _cubic_roots_cardano(coeffs)
     return sum(sum(rogersL(a) for a in pentagon(z, z)) for z in rs), rs
 
 
 def windings(z0, z1, N=20000):
     """Signed windings of a_i and (1-a_i) around 0 along the straight path."""
+    import flint
     w0 = [0] * 5
     w1 = [0] * 5
-    prev = None
-    for k in range(N + 1):
-        z = z0 + (z1 - z0) * mpf(k) / N
-        A = pentagon(z, z)
-        if prev is not None:
-            for i in range(5):
-                d = arg(A[i]) - arg(prev[i])
-                if d > pi:
-                    w0[i] -= 1
-                if d < -pi:
-                    w0[i] += 1
-                e = arg(1 - A[i]) - arg(1 - prev[i])
-                if e > pi:
-                    w1[i] -= 1
-                if e < -pi:
-                    w1[i] += 1
-        prev = A
+    prev_a0 = None
+    prev_a1 = None
+    old_dps = flint.ctx.dps
+    flint.ctx.dps = 25
+    try:
+        z0_ = flint.acb(nstr(z0.real, 25), nstr(z0.imag, 25))
+        z1_ = flint.acb(nstr(z1.real, 25), nstr(z1.imag, 25))
+        dz = (z1_ - z0_) / N
+        pi_a = flint.arb.pi()
+        npi_a = -pi_a
+        one = flint.acb(1)
+        for k in range(N + 1):
+            z = z0_ + dz * k
+            xy = z * z
+            omz = one - z
+            omxy = one - xy
+            r = omz / omxy
+            A = (z, z, r, omxy, r)
+            cur_a0 = [a.arg() for a in A]
+            cur_a1 = [(one - a).arg() for a in A]
+            if prev_a0 is not None:
+                for i in range(5):
+                    d = cur_a0[i] - prev_a0[i]
+                    if d > pi_a:
+                        w0[i] -= 1
+                    elif d < npi_a:
+                        w0[i] += 1
+                    e = cur_a1[i] - prev_a1[i]
+                    if e > pi_a:
+                        w1[i] -= 1
+                    elif e < npi_a:
+                        w1[i] += 1
+            prev_a0 = cur_a0
+            prev_a1 = cur_a1
+    finally:
+        flint.ctx.dps = old_dps
     return w0, w1
 
 
 def derived_total(coeffs):
     """Pentagon Galois sum with the correction READ OFF the winding numbers."""
-    rs = polyroots(coeffs, maxsteps=900, extraprec=3500)
+    # Exact algebraic roots over Q (Cardano closed form, sdx8)
+    rs = _cubic_roots_cardano(coeffs)
     r3 = [r for r in rs if fabs(im(r)) < mpf(10) ** -30][0].real
     tot = 0
     detail = []
@@ -124,7 +165,11 @@ def derived_total(coeffs):
 
 
 def main() -> int:
-    mp.dps = 60
+    with mp.workdps(max(60, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     gates = []
     target3 = 3 * pi ** 2 / 2
 
@@ -172,7 +217,7 @@ def main() -> int:
     })
 
     # ---- G4: correcting Route 45's stated reason ---------------------------
-    rs = polyroots(Y_CUBIC, maxsteps=900, extraprec=3500)
+    rs = _cubic_roots_cardano(Y_CUBIC)
     over = 0
     for z in rs:
         A = pentagon(z, z)

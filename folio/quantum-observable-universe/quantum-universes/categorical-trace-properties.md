@@ -5,7 +5,7 @@ $$
   \mathrm{ev}_{X^{*}} \circ (\mathrm{id}_{X^{**}} \otimes \varphi^{-1}) \circ \bigl((a_X \circ f) \otimes \mathrm{id}_{W}\bigr) \circ \mathrm{coev}'_X \;=\; \operatorname{tr}(f).
 $$
 2. **Cyclicity.** For $f \colon X \to Y$ and $g \colon Y \to X$, $\operatorname{tr}(g \circ f) = \operatorname{tr}(f \circ g)$.
-3. **Linearity over the vacuum monoid.** For $s \in \mathrm{End}_{\mathbf{C}}(\mathbf{1})$, $\operatorname{tr}(s \cdot f) = s \circ \operatorname{tr}(f)$.
+3. **Linearity over the vacuum monoid.** For $s \in \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ and $f \colon X \to X$, $\operatorname{tr}(s \cdot f) = s \circ \operatorname{tr}(f)$, where $s \cdot f := f \circ \lambda_X \circ (s \otimes \mathrm{id}_X) \circ \lambda_X^{-1}$ is the left action through the left unitor $\lambda_X \colon \mathbf{1} \otimes X \to X$. (For the right action the identity can fail, for example for bimodules over $k \times k$.)
 4. **The unit.** On $\mathrm{End}_{\mathbf{C}}(\mathbf{1})$ the trace is the identity, $\operatorname{tr}(s) = s$; in particular $d_{\mathbf{1}} = \mathrm{id}_{\mathbf{1}}$.
 5. **Isomorphism invariance.** If $X \cong Y$ then $d_X = d_Y$.
 6. **Multiplicativity.** If $\mathbf{C}$ is braided, then $\operatorname{tr}(f \otimes g) = \operatorname{tr}(f) \circ \operatorname{tr}(g)$ for $f \in \mathrm{End}(X)$, $g \in \mathrm{End}(Y)$; in particular $d_{X \otimes Y} = d_X\, d_Y$.

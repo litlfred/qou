@@ -19,7 +19,7 @@ case. This file builds it.
 `sp01` — `specht_form_nondegenerate`, the critical path into the Specht
 cluster — names exactly this as one of its two routes, and rules out the
 other: an ℝ-only positive-definiteness shortcut was declined because it
-would weaken the generic `[Field k] [CharZero k]` hypothesis to `ℝ`.
+would weaken the generic `[CommRing k] [CharZero k]` hypothesis to `ℝ`.
 
 Cauchy–Binet avoids that. For an integer Gram matrix `G = M Mᵀ`,
 
@@ -421,7 +421,7 @@ minor is nonzero — no positive-definiteness machinery, no rank argument.
 The last lemma is the transfer that made this route preferable to the ℝ-only
 shortcut `sp01` declined: run the positivity over `ℤ`, where the sum of
 squares lives, then push the *nonzero* conclusion along `ℤ → k` for any
-characteristic-zero field. The hypothesis stays `[Field k] [CharZero k]`
+characteristic-zero field. The hypothesis stays `[CommRing k] [CharZero k]`
 rather than collapsing to `ℝ`. -/
 
 /-- **Gram form.** `det (A Aᵀ)` is the sum of the squares of the `r × r`
@@ -457,13 +457,13 @@ end Ordered
 
 section CharZeroTransfer
 
-variable {k : Type*} [Field k] [CharZero k]
+variable {k : Type*} [CommRing k] [CharZero k]
 
 /-- **The transfer.** An integer matrix with a nonzero `r × r` minor has a
-nonsingular Gram matrix over *every* characteristic-zero field.
+nonsingular Gram matrix over *every* commutative ring of characteristic zero.
 
 The order is only used over `ℤ`; `k` never needs to be ordered, which is
-exactly what keeps `sp01`'s hypothesis at `[Field k] [CharZero k]`. -/
+exactly what keeps `sp01`'s hypothesis at `[CommRing k] [CharZero k]`. -/
 theorem det_gram_map_ne_zero {r n : ℕ} (M : Matrix (Fin r) (Fin n) ℤ)
     {f₀ : Selector r n} (h : (minorA M f₀).det ≠ 0) :
     ((M.map (Int.cast : ℤ → k)) * (M.map (Int.cast : ℤ → k))ᵀ).det ≠ 0 := by

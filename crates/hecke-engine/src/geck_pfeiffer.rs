@@ -434,7 +434,7 @@ pub fn chi_lambda_via_gp_hoefsmit_mpfr(
 ) -> String {
     use rug::Float;
     let n_lambda: usize = lambda.iter().sum();
-    let prec = (dps as f64 * 3.322 + 16.0) as u32;
+    let prec = ((dps as u64 * 3322) / 1000 + 16) as u32;
     if n_lambda != n {
         return Float::with_val(prec, 0).to_string_radix(10, Some(dps as usize));
     }
@@ -529,7 +529,7 @@ pub fn chi_lambda_via_gp_hoefsmit_all_partitions_mpfr(
     use rug::Float;
     use std::collections::HashMap;
 
-    let prec = (dps as f64 * 3.322 + 16.0) as u32;
+    let prec = ((dps as u64 * 3322) / 1000 + 16) as u32;
 
     // 1. Basis expansion runs once for the whole sweep.
     let (basis_expansion, avg_count) = braid_to_hecke_with_avg(n, word);
@@ -724,7 +724,7 @@ pub fn reduce_basis_to_minimal_length(x: &HeckeElement) -> HeckeElement {
 /// **non-increasing** in length — i.e. one may need to move *sideways*
 /// through equal-length "cyclic shifts" before a length drop opens up.
 ///
-/// [`find_length_decreasing_path`] does a BFS over the equal-length
+/// `find_length_decreasing_path` does a BFS over the equal-length
 /// cyclic-shift class of a stalled element and returns the simple-
 /// reflection sequence that drives it strictly shorter; this function
 /// applies that sequence as exact Hecke conjugations (each preserving

@@ -184,7 +184,7 @@ above (not a `True` marker). -/
     (algebraic fragment).** The single field encodes the bar-image
     structural identity itself: under the bar involution `q ↦ q⁻¹` the
     Hecke quadratic at `q⁻¹` equals `q⁻¹` times a re-scaling of the
-    quadratic at `q`, for every `X`. An instance over a nonzero `q : R`
+    quadratic at `q`, for every `X`. An instance over a unit `q` of `R`
     is discharged from `reverse_limit_q_to_infinity_structural`; the
     full categorical bar (canonical-basis level) is Sprint 5 scope. -/
 class ReverseLimitQToInfinity (R : Type v) [CommRing R] (q : R) where
@@ -193,13 +193,13 @@ class ReverseLimitQToInfinity (R : Type v) [CommRing R] (q : R) where
     ∀ X : R, (X^2 - (Ring.inverse q - 1) * X - Ring.inverse q) =
       Ring.inverse q * (q * X^2 - (1 - q) * X - 1)
 
-/-- The carrier is inhabited at any nonzero `q` by the proved
+/-- The carrier is inhabited at any unit `q` by the proved
     structural identity — the conjecture's algebraic fragment is
     closed, not assumed. -/
 instance instReverseLimitQToInfinity
-    {R : Type v} [Field R] (q : R) [NeZero q] :
-    ReverseLimitQToInfinity R q where
+    {R : Type v} [CommRing R] (q : Rˣ) :
+    ReverseLimitQToInfinity R (q : R) where
   bar_image_quadratic_holds :=
-    reverse_limit_q_to_infinity_structural q (NeZero.ne q).isUnit
+    reverse_limit_q_to_infinity_structural (q : R) q.isUnit
 
 end QOU.IwahoriHecke.TypeA

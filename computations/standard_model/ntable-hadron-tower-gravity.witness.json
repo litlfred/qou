@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T15:16:21.861218+00:00",
-  "commitSha": "084e21531da329de9fcade415c41d501e2a4647f",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T12:54:34.686143+00:00",
+  "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "assertions": [
     {
       "name": "qou_nt04_n9_n4_det5_strand_charges_and_borromean_zero_linking",
@@ -102,11 +102,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 92,
   "computation": "ntable-hadron-tower-gravity",
   "scriptFile": "ntable_hadron_tower_gravity_probe.py",
-  "scriptHash": "314e77649061",
-  "scriptCommitSha": "084e21531da329de9fcade415c41d501e2a4647f",
+  "scriptHash": "dbc9e8c43a7b",
+  "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -114,15 +114,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -273,6 +270,23 @@
         "solderedUnitTetrad_palatini": 24,
         "unsolderedZeroCoframe_det": 0,
         "unsolderedZeroCoframe_palatini": 0
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: CAL-1/2/3 metrology anchors (CODATA 2022 m_e, m_p/m_e, PDG 2024 m_{pi^+-}) pin the single substrate parameter q_0; all Stage-T2 N-table hadron typing, mass-tower, and gravity reductions are pure zero-fit algebraic certificates with zero experimental leakage.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "metrology_anchors_cal1_cal2": {
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "hadron_spectrum_comparison": {
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        }
       }
     }
   },

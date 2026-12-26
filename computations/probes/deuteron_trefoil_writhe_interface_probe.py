@@ -97,8 +97,6 @@ from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
 
-mp.mp.dps = 50
-
 AME_DEUTERON = AME_B_DEUTERON_MEV_VALIDATION   # AME2020, MeV
 
 
@@ -124,6 +122,11 @@ def hecke_power(m: int, h):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     from codata_constants import M_E_MEV as _me
     q0 = Q_MP
     h = q0 - 1 / q0

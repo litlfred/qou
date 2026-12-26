@@ -10,6 +10,18 @@ $$
 $$
   32\,N_{\mathrm{even}}\,E = 8zA\,\Sigma\,N_{\mathrm{even}} + zA\,\Delta\,\bigl(4S(S+1) - 4T(T+1)\bigr).
 $$
-4. *With $2\kappa_W = z\Delta$ and the channel split $12\Delta = 16(w_{pn} - w_{\mathrm{like}})$: $24\,\kappa_W = 16\,z\,(w_{pn} - w_{\mathrm{like}})$.*
+4. *With $3\kappa_W = 2z\Delta$ and the channel split $12\Delta = 16(w_{pn} - w_{\mathrm{like}})$: $36\,\kappa_W = 32\,z\,(w_{pn} - w_{\mathrm{like}})$.*
 
-Since $N_{\mathrm{even}} = A^2/4 + O(A)$, item 3 gives the isospin-dependent part of the contact energy as $-\kappa_W\,T(T+1)/A$ to leading order, with $\kappa_W = z\Delta/2$. At the coordination $z = 12$ this is $\kappa_W = 8\,(w_{pn} - w_{\mathrm{like}})$. Under contact counting, the SU(4) strength $\Sigma$ adds only a constant, because every contact pair is even. The isospin shape is then $T(T+1)$, not the supermultiplet Casimir $T(T+4)$ [@wigner1937].
+The shape $\lambda$ has at most four rows $\lambda_1 \ge \lambda_2 \ge \lambda_3 \ge \lambda_4 \ge 0$, so the even pairs can be counted exactly:
+$$
+  16\,N_{\mathrm{even}} = 3A(A+4) - D(\lambda), \qquad D(\lambda) = \sum_{i<j}(\lambda_i - \lambda_j)^2 + 4\bigl(3(\lambda_1 - \lambda_4) + (\lambda_2 - \lambda_3)\bigr) \ge 0 ,
+$$
+with $D(\lambda) = 0$ exactly when the four rows are equal. Item 3 then reads, for every shape,
+$$
+  \bigl(3A(A+4) - D(\lambda)\bigr)\,(4E - zA\,\Sigma) = 3A\,\kappa_W\,\bigl(4S(S+1) - 4T(T+1)\bigr), \qquad \kappa_W = \tfrac23\,z\Delta .
+$$
+Four equal rows force $S = T = 0$, so there $E = zA\Sigma/4$ and there is no isospin part. The shape with rows $(m+T, m+T, m, m)$ carries isospin $T$ with $S = 0$; it has $D = 4T(T+4)$, and
+$$
+  E = \frac{zA\,\Sigma}{4} - \frac{3A\,\kappa_W\,T(T+1)}{3A(A+4) - 4T(T+4)} .
+$$
+For $T$ small against $A$ this is $-\kappa_W\,T(T+1)/(A+4)$ beside the constant. At the coordination $z = 12$, $\kappa_W = \tfrac{32}{3}\,(w_{pn} - w_{\mathrm{like}})$. Under contact counting, the SU(4) strength $\Sigma$ adds only a constant, because every contact pair is even. The isospin numerator is $T(T+1)$; the supermultiplet Casimir $T(T+4)$ [@wigner1937] enters only through the pair count in the denominator.

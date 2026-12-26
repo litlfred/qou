@@ -138,9 +138,10 @@ def main() -> int:
     print()
     print("Numerical sanity at q_0 (50 dps):")
     for shape in y_A:
-        a_val = float(sp.N(y_A[shape].subs(Q, q0), 30))
-        b_val = float(sp.N(y_B[shape].subs(Q, q0), 30))
-        print(f"  λ = {str(shape):<14}  A = {a_val:+.16f}  B = {b_val:+.16f}  |Δ| = {abs(a_val - b_val):.2e}")
+        a_val = sp.N(y_A[shape].subs(Q, q0), 50)
+        b_val = sp.N(y_B[shape].subs(Q, q0), 50)
+        diff_ab = abs(a_val - b_val)
+        print(f"  λ = {str(shape):<14}  A = {sp.N(a_val, 18)}  B = {sp.N(b_val, 18)}  |Δ| = {sp.N(diff_ab, 4)}")
 
     # Emit witness.
     sys.path.insert(0, str(HERE.parent))

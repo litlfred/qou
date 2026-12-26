@@ -82,17 +82,23 @@ try:
 except Exception:  # pragma: no cover
     WitnessBuilder = None
 
-mp.mp.dps = 60
+_WORK_DPS = 60
 
-# CAL-1 electron mass (the dimensional bridge), MeV — imported from the
-# central registry (P31: no hardcoded CODATA literals).
-M_E_MEV = mp.mpf(str(_M_E_MEV_RAW))
-# CODATA nucleon-average mass (m_p+m_n)/2, MeV — AUDIT-ONLY comparison
-# target, never an input to the formula; computed from the registry.
-M_AVG_CODATA_MEV = (mp.mpf(str(_M_P_CODATA)) + mp.mpf(str(_M_N_CODATA))) / 2
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    # CAL-1 electron mass (the dimensional bridge), MeV — imported from the
+    # central registry (P31: no hardcoded CODATA literals).
+    M_E_MEV = mp.mpf(str(_M_E_MEV_RAW))
+    # CODATA nucleon-average mass (m_p+m_n)/2, MeV — AUDIT-ONLY comparison
+    # target, never an input to the formula; computed from the registry.
+    M_AVG_CODATA_MEV = (mp.mpf(str(_M_P_CODATA)) + mp.mpf(str(_M_N_CODATA))) / 2
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     t0 = time.monotonic()
     q0 = mp.mpf(Q_50_DIGIT_STR)
     h0 = q0 - 1 / q0

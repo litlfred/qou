@@ -2263,7 +2263,7 @@ function detectClaimsUnencoded(d: Decl, doc: string): Hit | undefined {
  * `: True` conclusion and is the gap the empty-prop-carrier (zero-field) and
  * claims-unencoded (≥2 enumerated bullets) detectors both structurally miss —
  * a *single* `: True` field on an otherwise-populated carrier. Exemplar:
- * `mass-theory/confinement-categorical.lean` `hh_vanish : True`. Honest fix:
+ * `mass-habiro-plancherel/confinement-categorical.lean` `hh_vanish : True`. Honest fix:
  * encode the real property as the field type, or demote per §3b-tax. */
 const TRUE_FIELD_TYPE = /^True(\s*[∧×]\s*True)*$/;
 function detectTrueClassField(d: Decl, doc: string): Hit | undefined {

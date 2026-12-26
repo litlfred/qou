@@ -83,13 +83,16 @@ def main() -> int:
     tot = qint(1) + qint(5)
     wA_sym, wH_sym = sp.simplify(qint(1) / tot), sp.simplify(qint(5) / tot)
 
-    q0 = sp.Float(Q_50_DIGIT_STR, 50)
-    wA = float(wA_sym.subs(q, q0))
-    wH = float(wH_sym.subs(q, q0))
-    n1, n5 = float(qint(1).subs(q, q0)), float(qint(5).subs(q, q0))
-    print(f"\nAt the substrate q0:  [1]_q = {n1:.12f}   [5]_q = {n5:.12f}")
-    print(f"  I=0 (deuteron) channel mix:  W_A = {wA:.12f}   W_H = {wH:.12f}")
-    print(f"  (sum = {wA + wH:.12f})")
+    import mpmath as _mp
+    with _mp.workdps(max(60, _mp.mp.dps)):
+        q0 = sp.Rational(Q_50_DIGIT_STR)
+        wA = _mp.mpf(str(sp.N(wA_sym.subs(q, q0), 50)))
+        wH = _mp.mpf(str(sp.N(wH_sym.subs(q, q0), 50)))
+        n1 = _mp.mpf(str(sp.N(qint(1).subs(q, q0), 50)))
+        n5 = _mp.mpf(str(sp.N(qint(5).subs(q, q0), 50)))
+    print(f"\nAt the substrate q0:  [1]_q = {float(n1):.12f}   [5]_q = {float(n5):.12f}")
+    print(f"  I=0 (deuteron) channel mix:  W_A = {float(wA):.12f}   W_H = {float(wH):.12f}")
+    print(f"  (sum = {float(wA + wH):.12f})")
 
     # ── the falsifiable classical-limit check ───────────────────────────────
     wA_1 = sp.simplify(sp.limit(wA_sym, q, 1))
@@ -128,17 +131,18 @@ def main() -> int:
     )
     w.add_data("qdim_cg_residual", str(cg_residual))
     w.add_data("q0", Q_50_DIGIT_STR)
-    w.add_data("qdim_1", f"{n1:.15f}")
-    w.add_data("qdim_5", f"{n5:.15f}")
-    w.add_data("I0_mix_W_A", f"{wA:.15f}")
-    w.add_data("I0_mix_W_H", f"{wH:.15f}")
+    w.add_data("qdim_1", _mp.nstr(n1, 20))
+    w.add_data("qdim_5", _mp.nstr(n5, 20))
+    w.add_data("I0_mix_W_A", _mp.nstr(wA, 20))
+    w.add_data("I0_mix_W_H", _mp.nstr(wH, 20))
     w.add_data("classical_limit_W_A", str(wA_1))
     w.add_data("classical_limit_W_H", str(wH_1))
     w.add_data("parameter_count",
                {"bare": 8, "after_color": 2, "after_isospin": 1, "after_qdim": 0})
     w.add_assertion(
         "qdeformed_CG_exact",
-        computed=float(cg_residual), expected=0.0, tolerance=0.0,
+        computed=int(cg_residual) if cg_residual == 0 else str(cg_residual),
+        expected=0, tolerance=0,
         source="[3]_q^2 = [1]_q + [3]_q + [5]_q holds identically in q (symbolic "
                "expansion), so the color-pair space T1 (x) T1 decomposes with quantum "
                "dimensions [1],[3],[5] — the q-analogue of the classical A + T1 + H "
@@ -146,7 +150,7 @@ def main() -> int:
     )
     w.add_assertion(
         "classical_limit_is_dimension_ratio",
-        computed=1.0 if limit_ok else 0.0, expected=1.0, tolerance=0.0,
+        computed=1 if limit_ok else 0, expected=1, tolerance=0,
         source="THE FALSIFIABLE CHECK. The q-dimension mix W_A : W_H = [1]_q : [5]_q "
                "must degenerate at q -> 1 to the classical dimension ratio 1 : 5, i.e. "
                "1/6 : 5/6 — exactly the classical projector-trace weights of PR #4506. "
@@ -155,7 +159,7 @@ def main() -> int:
     )
     w.add_assertion(
         "mix_normalised",
-        computed=wA + wH, expected=1.0, tolerance=1e-12,
+        computed=_mp.nstr(wA + wH, 20), expected="1", tolerance="1e-12",
         source="The derived I=0 channel weights sum to 1, as a normalised weight system "
                "must.",
     )

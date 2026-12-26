@@ -1,0 +1,538 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T15:50:41.783742+00:00",
+  "commitSha": "c2dd008dc41424e9b5bd3c183cb03dadd27fd601",
+  "assertions": [
+    {
+      "name": "lean_stage_t2_ring_identities_zero_resid",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS Wave-10 zero-fit verification check"
+    },
+    {
+      "name": "flint_105dps_vs_mpmath_95dps_crosscheck",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS Wave-10 zero-fit verification check"
+    },
+    {
+      "name": "nagara_6LLHe_weak_attraction_and_phi_sigstar_balance",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS Wave-10 zero-fit verification check"
+    },
+    {
+      "name": "nagara_rules_out_deeply_bound_H_dibaryon",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS Wave-10 zero-fit verification check"
+    },
+    {
+      "name": "xi_potential_exact_half_lambda_hits_empirical_window",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS Wave-10 zero-fit verification check"
+    },
+    {
+      "name": "15_Xi_C_matches_ibuki_kiso_1p_and_kinka_1s_within_1sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS Wave-10 zero-fit verification check"
+    },
+    {
+      "name": "12_Xi_Be_1s_hits_e885_e05_window",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS Wave-10 zero-fit verification check"
+    },
+    {
+      "name": "octet_hierarchy_lambda_precedes_xi_all_3_rmf_arms",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS Wave-10 zero-fit verification check"
+    },
+    {
+      "name": "sigma_minus_suppressed_above_xi_under_repulsive_U_Sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS Wave-10 zero-fit verification check"
+    },
+    {
+      "name": "coupled_npeulxi_deleptonization_and_7species_euler_certified",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS Wave-10 zero-fit verification check"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 28,
+  "computation": "double-lambda-xi-hypernuclei-and-octet-ns",
+  "scriptFile": "double_lambda_xi_hypernuclei_and_octet_ns_probe.py",
+  "scriptHash": "afceb5b6510d",
+  "scriptCommitSha": "1c192174e0be30d0d66268d83a1a1d6c835e1614",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/double_lambda_xi_hypernuclei_and_octet_ns_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/double_lambda_xi_hypernuclei_and_octet_ns_probe.py"
+  },
+  "description": "Zero-fit N43 Wave-10 certification (105-dps python-flint Arb + 95-dps mpmath, 85-dps output, q0Anchor='proton') of double-Lambda hypernuclei (6_LL He Nagara event Delta B_LL and H-dibaryon bound), Xi- hypernuclei (15_Xi C Kiso/Ibuki/Kinka and 12_Xi Be J-PARC E05/E07), and full strange-octet (n, p, Lambda, Sigma-, Xi-) neutron-star threshold hierarchy and deleptonization (fitted_parameters = 0, selected = 'none'; backs Stage-T2 Lean QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS).",
+  "parameters": {
+    "work_dps": 95,
+    "flint_dps": 105,
+    "eos_dps": 35,
+    "spec_dps": 35,
+    "output_dps": 85,
+    "duration_ms": 741630,
+    "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
+    "lean_module": "QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS"
+  },
+  "data": {
+    "anti_fit_protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "working_dps_flint": 105,
+      "working_dps_mpmath": 95,
+      "output_dps": 85,
+      "lean_companion": "folio/quantum-observable-universe/lean/QOU/Nuclear/DoubleLambdaXiHypernucleiAndOctetNS.lean",
+      "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/Nuclear/QOUSubstrateNuclearContinuumBridge.lean",
+      "substrate_continuum_bridge_witness": "computations/nuclear/qou-substrate-nuclear-continuum-bridge.witness.json",
+      "upstream_witnesses_consumed": [
+        "computations/nuclear/boguta-bodmer-unified-rmf.witness.json",
+        "computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json",
+        "computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json"
+      ]
+    },
+    "qou_octet_inputs_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "z_m_q0": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "M_N_QOU_MeV": "938.9101341452438722593367000000000000000000000000000000000000000000000000000000000000",
+      "M_Lambda_QOU_MeV": "1115.963451849859967259336700000000000000000000000000000000000000000000000000000000000",
+      "M_Sigma_QOU_MeV": "1177.393087146694603185395192976760490807647217827956816110977791531027162360245586705",
+      "M_Xi_QOU_MeV": "1328.799162278531427885356045516166951611198047531763457378844172009178983227371152974",
+      "m_sigma_4mpi_MeV": "558.2815600000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_sigma_star_GMO_MeV": "871.8672625694491407479918925811013646742174750333859161395804628610997763117358146613",
+      "m_omega_KSRF_MeV": "826.0706337876368838273969795740275425674523698049354411355922834664400048473940183257",
+      "m_phi_GMO_MeV": "1063.422265758348346763668328737007263059172492990172372092806747189419282466335711216",
+      "U_Lambda_rho0_zm_MeV": "-28.65069895601424057742808644266959074309216424429434381819402547413237546077931872687",
+      "U_Xi_rho0_half_zm_MeV": "-14.32534947800712028871404322133479537154608212214717190909701273706618773038965936344",
+      "U_Sigma_rho0_sq2_3_MeV": "33.15194837382127298312232106459271943704759327641646879718898375535821382402090231087",
+      "U_Sigma_rho0_half_q0inv_MeV": "42.31423349647500432048133237560245711988272765486293541542705950987207815157289774851",
+      "U_Sigma_rho0_23zm_MeV": "60.68678749147650976317759994365292477538835067134359662127558017200434935169930373544",
+      "U_Sigma_rho0_Pauli_Rw1_MeV": "67.41792773700976629318494932866858917925528969390702835522959398798697741673781597742",
+      "flint_vs_mpmath_max_diff": "6.00049922897e-83",
+      "max_lean_ring_resid": "0e-101",
+      "max_7species_euler_resid": "5.65847907842e-21"
+    },
+    "pillar1_double_lambda_6LLHe_nagara": {
+      "selected": "none",
+      "B_Lambda_5He_1s_MeV": "3.48110255809",
+      "contact_overlap_fm_inv3": "0.00706961468917",
+      "yukawa_overlaps_fm_inv3": {
+        "sigma_4mpi": "0.00647326968938",
+        "omega_KSRF": "0.00685195111195",
+        "sigma_star_GMO": "0.00689408178920",
+        "phi_GMO": "0.00704006537510"
+      },
+      "rmf_baselines": {
+        "unified_eta_zm_QOU": {
+          "C_sigma_N_sq_fm2": "2778.69729942",
+          "C_omega_N_sq_fm2": "1997.24420690",
+          "arms": {
+            "sigma_omega_only": {
+              "description": "Standard (sigma, omega) meson exchange only",
+              "Delta_B_LL_contact_MeV": "1.09877171331",
+              "Delta_B_LL_yukawa_MeV": "0.669944843363",
+              "B_LL_6He_yukawa_MeV": "7.63214995953",
+              "nagara_sigma_pull_yukawa": "-0.00032445081",
+              "nagara_sigma_pull_contact": "2.5221865",
+              "H_dibaryon_binding_upper_bound_MeV": "7.632149960"
+            },
+            "sigma_omega_phi_SU6_no_sigstar": {
+              "description": "Adding SU(6) phi repulsion without hidden-strangeness scalar sigma* (over-repulsive ablation)",
+              "Delta_B_LL_contact_MeV": "-0.794606037413",
+              "Delta_B_LL_yukawa_MeV": "-1.21551903705",
+              "B_LL_6He_yukawa_MeV": "5.74668607912",
+              "nagara_sigma_pull_yukawa": "-11.091288",
+              "nagara_sigma_pull_contact": "-8.6153296",
+              "H_dibaryon_binding_upper_bound_MeV": "5.746686079"
+            },
+            "SU6_phi_plus_SU6_sigstar_2over9": {
+              "description": "Full hidden-strangeness SU(6) pair: R_phi^2 = R_{sigma*}^2 = 2/9 with QOU GMO masses",
+              "Delta_B_LL_contact_MeV": "0.995300254599",
+              "Delta_B_LL_yukawa_MeV": "0.529945307850",
+              "B_LL_6He_yukawa_MeV": "7.49215042402",
+              "nagara_sigma_pull_yukawa": "-0.82385113",
+              "nagara_sigma_pull_contact": "1.9135309",
+              "H_dibaryon_binding_upper_bound_MeV": "7.492150424"
+            },
+            "SU6_phi_plus_zm_sigstar_half_zm2": {
+              "description": "SU(6) phi + z_m-screened scalar sigma* R_{sigma*}^2 = (1/2) z_m(q_0)^2",
+              "Delta_B_LL_contact_MeV": "0.717184470752",
+              "Delta_B_LL_yukawa_MeV": "0.258734917326",
+              "B_LL_6He_yukawa_MeV": "7.22094003350",
+              "nagara_sigma_pull_yukawa": "-2.4192064",
+              "nagara_sigma_pull_contact": "0.27755571",
+              "H_dibaryon_binding_upper_bound_MeV": "7.220940033"
+            },
+            "SU6_phi_plus_sigstar_zm_over_3": {
+              "description": "SU(6) phi + q_0-invariant scalar sigma* R_{sigma*}^2 = z_m(q_0)/3",
+              "Delta_B_LL_contact_MeV": "0.850375221680",
+              "Delta_B_LL_yukawa_MeV": "0.388618648029",
+              "B_LL_6He_yukawa_MeV": "7.35082376420",
+              "nagara_sigma_pull_yukawa": "-1.6551844",
+              "nagara_sigma_pull_contact": "1.0610307",
+              "H_dibaryon_binding_upper_bound_MeV": "7.350823764"
+            }
+          }
+        },
+        "linear_walecka_QOU": {
+          "C_sigma_N_sq_fm2": "3168.99549296",
+          "C_omega_N_sq_fm2": "2421.49927457",
+          "arms": {
+            "sigma_omega_only": {
+              "description": "Standard (sigma, omega) meson exchange only",
+              "Delta_B_LL_contact_MeV": "0.801529170245",
+              "Delta_B_LL_yukawa_MeV": "0.326372336958",
+              "B_LL_6He_yukawa_MeV": "7.28857745313",
+              "nagara_sigma_pull_yukawa": "-2.0213392",
+              "nagara_sigma_pull_contact": "0.77370100",
+              "H_dibaryon_binding_upper_bound_MeV": "7.288577453"
+            },
+            "sigma_omega_phi_SU6_no_sigstar": {
+              "description": "Adding SU(6) phi repulsion without hidden-strangeness scalar sigma* (over-repulsive ablation)",
+              "Delta_B_LL_contact_MeV": "-1.49404031196",
+              "Delta_B_LL_yukawa_MeV": "-1.95960220881",
+              "B_LL_6He_yukawa_MeV": "5.00260290737",
+              "nagara_sigma_pull_yukawa": "-15.468248",
+              "nagara_sigma_pull_contact": "-12.729649",
+              "H_dibaryon_binding_upper_bound_MeV": "5.002602907"
+            },
+            "SU6_phi_plus_SU6_sigstar_2over9": {
+              "description": "Full hidden-strangeness SU(6) pair: R_phi^2 = R_{sigma*}^2 = 2/9 with QOU GMO masses",
+              "Delta_B_LL_contact_MeV": "0.547277745037",
+              "Delta_B_LL_yukawa_MeV": "0.0310315472665",
+              "B_LL_6He_yukawa_MeV": "6.99323666344",
+              "nagara_sigma_pull_yukawa": "-3.7586380",
+              "nagara_sigma_pull_contact": "-0.72189562",
+              "H_dibaryon_binding_upper_bound_MeV": "6.993236663"
+            },
+            "SU6_phi_plus_zm_sigstar_half_zm2": {
+              "description": "SU(6) phi + z_m-screened scalar sigma* R_{sigma*}^2 = (1/2) z_m(q_0)^2",
+              "Delta_B_LL_contact_MeV": "0.230097580894",
+              "Delta_B_LL_yukawa_MeV": "-0.278273286117",
+              "B_LL_6He_yukawa_MeV": "6.68393183006",
+              "nagara_sigma_pull_yukawa": "-5.5780782",
+              "nagara_sigma_pull_contact": "-2.5876613",
+              "H_dibaryon_binding_upper_bound_MeV": "6.683931830"
+            },
+            "SU6_phi_plus_sigstar_zm_over_3": {
+              "description": "SU(6) phi + q_0-invariant scalar sigma* R_{sigma*}^2 = z_m(q_0)/3",
+              "Delta_B_LL_contact_MeV": "0.381996418340",
+              "Delta_B_LL_yukawa_MeV": "-0.130145975778",
+              "B_LL_6He_yukawa_MeV": "6.83205914039",
+              "nagara_sigma_pull_yukawa": "-4.7067410",
+              "nagara_sigma_pull_contact": "-1.6941387",
+              "H_dibaryon_binding_upper_bound_MeV": "6.832059140"
+            }
+          }
+        }
+      }
+    },
+    "pillar2_xi_hypernuclei_15XiC_and_12XiBe": {
+      "selected": "none",
+      "arms": {
+        "qou_half_zm_exact": {
+          "description": "Exact half-Lambda light-quark scaling R_{sigma Xi} = (1/2) z_m(q_0), R_{omega Xi} = 1/3 -> U_Xi = (1/2) U_Lambda",
+          "R_sigma_Xi_85dps": "0.3063440185732326257979149319729496240131541957725323798621433425520955741423937939241",
+          "R_omega_Xi_85dps": "0.333333333333333333333333333333333333",
+          "U_Xi_rho0_MeV_85dps": "-14.32534947800712028871404322133479537154608212214717190909701273706618773038965936344",
+          "15_Xi_C": {
+            "B_1s_full_MeV": "7.74887345746",
+            "B_1s_nuclear_only_MeV": "3.80641082867",
+            "B_1p_full_MeV": "1.15974726632",
+            "B_1p_nuclear_only_MeV": null,
+            "ibuki_1p_sigma_pull": "-0.52501302",
+            "kiso_1p_sigma_pull": "0.72081815",
+            "kinka_1s_sigma_pull": "-0.32613837"
+          },
+          "12_Xi_Be": {
+            "B_1s_full_MeV": "5.79765728236",
+            "B_1s_nuclear_only_MeV": "2.92523864913",
+            "B_1p_full_MeV": "0.248060439965",
+            "B_1p_nuclear_only_MeV": null
+          }
+        },
+        "qou_1over3_q0inv": {
+          "description": "q_0-screened quark counting R_{sigma Xi} = (1/3) q_0^-1",
+          "R_sigma_Xi_85dps": "0.3003060946519138307202742941603646453382472088701847268970393952409410215520777062568",
+          "R_omega_Xi_85dps": "0.333333333333333333333333333333333333",
+          "U_Xi_rho0_MeV_85dps": "-11.68413773342633219374394053564802122213641164719462263975109223746491439506082627767",
+          "15_Xi_C": {
+            "B_1s_full_MeV": "6.11230490845",
+            "B_1s_nuclear_only_MeV": "2.34644606242",
+            "B_1p_full_MeV": "0.715773662702",
+            "B_1p_nuclear_only_MeV": null,
+            "ibuki_1p_sigma_pull": "-2.6391730",
+            "kiso_1p_sigma_pull": "-1.7457019",
+            "kinka_1s_sigma_pull": "-2.4515521"
+          },
+          "12_Xi_Be": {
+            "B_1s_full_MeV": "4.36699482250",
+            "B_1s_nuclear_only_MeV": "1.66730323462",
+            "B_1p_full_MeV": "0.179362602321",
+            "B_1p_nuclear_only_MeV": null
+          }
+        },
+        "qou_1over3_sqrt_MN_MXi": {
+          "description": "Kinematic Dirac scaling R_{sigma Xi} = (1/3) sqrt(M_N / M_Xi^QOU)",
+          "R_sigma_Xi_85dps": "0.2801954546045341471756220756891434698510459901865183183447229835354574481784062784094",
+          "R_omega_Xi_85dps": "0.333333333333333333333333333333333333",
+          "U_Xi_rho0_MeV_85dps": "-2.886998290077014083806790390466423100950796907195827855166688424715588306626381163978",
+          "15_Xi_C": {
+            "B_1s_full_MeV": "1.92798311263",
+            "B_1s_nuclear_only_MeV": null,
+            "B_1p_full_MeV": "0.383805843624",
+            "B_1p_nuclear_only_MeV": null,
+            "ibuki_1p_sigma_pull": "-4.2199722",
+            "kiso_1p_sigma_pull": "-3.5899675",
+            "kinka_1s_sigma_pull": "-7.8857362"
+          },
+          "12_Xi_Be": {
+            "B_1s_full_MeV": "1.07515923675",
+            "B_1s_nuclear_only_MeV": null,
+            "B_1p_full_MeV": "0.123694835733",
+            "B_1p_nuclear_only_MeV": null
+          }
+        },
+        "pure_SU6_1over3": {
+          "description": "Naive pure quark counting R_{sigma Xi} = R_{omega Xi} = 1/3 (overbinding baseline)",
+          "R_sigma_Xi_85dps": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "R_omega_Xi_85dps": "0.333333333333333333333333333333333333",
+          "U_Xi_rho0_MeV_85dps": "-26.13147622810961946450476851474019436345970027870135519743890087207596103579522917631",
+          "15_Xi_C": {
+            "B_1s_full_MeV": "16.0298237479",
+            "B_1s_nuclear_only_MeV": "11.6967100247",
+            "B_1p_full_MeV": "5.75785202032",
+            "B_1p_nuclear_only_MeV": "2.24661840511",
+            "ibuki_1p_sigma_pull": "21.370724",
+            "kiso_1p_sigma_pull": "26.265845",
+            "kinka_1s_sigma_pull": "10.428343"
+          },
+          "12_Xi_Be": {
+            "B_1s_full_MeV": "13.3515009306",
+            "B_1s_nuclear_only_MeV": "10.1059262864",
+            "B_1p_full_MeV": "3.02774409951",
+            "B_1p_nuclear_only_MeV": "0.635297324794"
+          }
+        }
+      }
+    },
+    "pillar3_strange_octet_neutron_star_thresholds": {
+      "selected": "none",
+      "rmf_arms": {
+        "bb_vac_stable_zeta_eta_hp_zm": {
+          "n_Lambda_onset_over_rho0": "2.149675846",
+          "n_Lambda_onset_fm_inv3": "0.3187386014",
+          "n_Xi_minus_onset_over_rho0_QOU_mass": "2.794405666",
+          "n_Xi_minus_onset_over_rho0_PDG_mass": "2.665594934",
+          "lambda_strictly_precedes_xi": true,
+          "sigma_minus_arms": {
+            "U_Sig_plus42_half_q0inv": {
+              "U_Sigma_rho0_MeV": "42.31423350",
+              "n_Sigma_onset_over_rho0_PDG_mass": "2.812567345",
+              "n_Sigma_onset_over_rho0_QOU_mass": "2.458094481",
+              "strictly_above_Xi_onset_PDG": true
+            },
+            "U_Sig_plus61_2over3_zm": {
+              "U_Sigma_rho0_MeV": "60.68678749",
+              "n_Sigma_onset_over_rho0_PDG_mass": "3.501796546",
+              "n_Sigma_onset_over_rho0_QOU_mass": "3.034009174",
+              "strictly_above_Xi_onset_PDG": true
+            },
+            "U_Sig_plus67_Pauli_Rw1": {
+              "U_Sigma_rho0_MeV": "67.41792774",
+              "n_Sigma_onset_over_rho0_PDG_mass": "suppressed_gt_9_rho0",
+              "n_Sigma_onset_over_rho0_QOU_mass": "suppressed_gt_9_rho0",
+              "strictly_above_Xi_onset_PDG": true
+            }
+          }
+        },
+        "bb_vac_stable_zeta_h0_hp_invq0": {
+          "n_Lambda_onset_over_rho0": "2.336743832",
+          "n_Lambda_onset_fm_inv3": "0.3464757080",
+          "n_Xi_minus_onset_over_rho0_QOU_mass": "3.294267271",
+          "n_Xi_minus_onset_over_rho0_PDG_mass": "3.106375159",
+          "lambda_strictly_precedes_xi": true,
+          "sigma_minus_arms": {
+            "U_Sig_plus42_half_q0inv": {
+              "U_Sigma_rho0_MeV": "42.31423350",
+              "n_Sigma_onset_over_rho0_PDG_mass": "2.955104471",
+              "n_Sigma_onset_over_rho0_QOU_mass": "2.580375109",
+              "strictly_above_Xi_onset_PDG": false
+            },
+            "U_Sig_plus61_2over3_zm": {
+              "U_Sigma_rho0_MeV": "60.68678749",
+              "n_Sigma_onset_over_rho0_PDG_mass": "3.682182379",
+              "n_Sigma_onset_over_rho0_QOU_mass": "3.181352805",
+              "strictly_above_Xi_onset_PDG": true
+            },
+            "U_Sig_plus67_Pauli_Rw1": {
+              "U_Sigma_rho0_MeV": "67.41792774",
+              "n_Sigma_onset_over_rho0_PDG_mass": "7.202013949",
+              "n_Sigma_onset_over_rho0_QOU_mass": "5.454969358",
+              "strictly_above_Xi_onset_PDG": true
+            }
+          }
+        },
+        "linear_walecka_qou_rho": {
+          "n_Lambda_onset_over_rho0": "1.812714100",
+          "n_Lambda_onset_fm_inv3": "0.2687763172",
+          "n_Xi_minus_onset_over_rho0_QOU_mass": "2.182817074",
+          "n_Xi_minus_onset_over_rho0_PDG_mass": "2.108708058",
+          "lambda_strictly_precedes_xi": true,
+          "sigma_minus_arms": {
+            "U_Sig_plus42_half_q0inv": {
+              "U_Sigma_rho0_MeV": "42.31423350",
+              "n_Sigma_onset_over_rho0_PDG_mass": "2.826411240",
+              "n_Sigma_onset_over_rho0_QOU_mass": "2.441657136",
+              "strictly_above_Xi_onset_PDG": true
+            },
+            "U_Sig_plus61_2over3_zm": {
+              "U_Sigma_rho0_MeV": "60.68678749",
+              "n_Sigma_onset_over_rho0_PDG_mass": "3.579037234",
+              "n_Sigma_onset_over_rho0_QOU_mass": "3.094532066",
+              "strictly_above_Xi_onset_PDG": true
+            },
+            "U_Sig_plus67_Pauli_Rw1": {
+              "U_Sigma_rho0_MeV": "67.41792774",
+              "n_Sigma_onset_over_rho0_PDG_mass": "suppressed_gt_9_rho0",
+              "n_Sigma_onset_over_rho0_QOU_mass": "suppressed_gt_9_rho0",
+              "strictly_above_Xi_onset_PDG": true
+            }
+          }
+        }
+      },
+      "coupled_npeulxi_deleptonization_eta_zm": [
+        {
+          "mu_n_MeV": 1400,
+          "rho_over_rho0": "4.668589736",
+          "Y_p": "0.1278409577",
+          "Y_Lambda": "0.2312876079",
+          "Y_Xi_minus": "0.05823017937",
+          "Y_leptons": "0.06961077834",
+          "mu_e_with_Xi_MeV": "190.8314957",
+          "mu_e_without_Xi_MeV": "212.2665319",
+          "Delta_mu_e_deleptonization_MeV": "21.43503615",
+          "d_Sigma_excess_U61_MeV": "4.422523548",
+          "d_Sigma_excess_Pauli_Rw1_MeV": "-91.43579940",
+          "euler_7species_rel_resid": "5.658479078e-21"
+        },
+        {
+          "mu_n_MeV": 1500,
+          "rho_over_rho0": "5.700935880",
+          "Y_p": "0.1300913195",
+          "Y_Lambda": "0.2620287315",
+          "Y_Xi_minus": "0.07193081364",
+          "Y_leptons": "0.05816050583",
+          "mu_e_with_Xi_MeV": "191.9338742",
+          "mu_e_without_Xi_MeV": "221.7782775",
+          "Delta_mu_e_deleptonization_MeV": "29.84440329",
+          "d_Sigma_excess_U61_MeV": "21.73492984",
+          "d_Sigma_excess_Pauli_Rw1_MeV": "-96.23037655",
+          "euler_7species_rel_resid": "4.900636397e-23"
+        },
+        {
+          "mu_n_MeV": 1600,
+          "rho_over_rho0": "6.769697831",
+          "Y_p": "0.1326602169",
+          "Y_Lambda": "0.2753747851",
+          "Y_Xi_minus": "0.08241762020",
+          "Y_leptons": "0.05024259666",
+          "mu_e_with_Xi_MeV": "193.3460255",
+          "mu_e_without_Xi_MeV": "230.8771599",
+          "Delta_mu_e_deleptonization_MeV": "37.53113432",
+          "d_Sigma_excess_U61_MeV": "37.45409942",
+          "d_Sigma_excess_Pauli_Rw1_MeV": "-104.8488666",
+          "euler_7species_rel_resid": "1.78106717e-25"
+        }
+      ]
+    },
+    "comparison_boundary_empirical": {
+      "nagara_B_Lambda_5He_MeV": "3.12",
+      "nagara_B_Lambda_5He_unc_MeV": "0.02",
+      "nagara_B_LL_6LLHe_MeV": "6.91",
+      "nagara_B_LL_6LLHe_unc_MeV": "0.16",
+      "nagara_Delta_B_LL_MeV": "0.67",
+      "nagara_Delta_B_LL_unc_MeV": "0.17",
+      "kiso_15XiC_1p_MeV": "1.03",
+      "kiso_15XiC_1p_unc_MeV": "0.18",
+      "ibuki_15XiC_1p_MeV": "1.27",
+      "ibuki_15XiC_1p_unc_MeV": "0.21",
+      "kinka_15XiC_1s_MeV": "8.00",
+      "kinka_15XiC_1s_unc_MeV": "0.77",
+      "irrawaddy_15XiC_1s_MeV": "6.27",
+      "irrawaddy_15XiC_1s_unc_MeV": "0.27",
+      "e885_12XiBe_1s_lo_MeV": "4.5",
+      "e885_12XiBe_1s_hi_MeV": "6.3",
+      "pdg2024_M_Lambda_MeV": "1115.683",
+      "pdg2024_M_Sigma_minus_MeV": "1197.449",
+      "pdg2024_M_Xi_minus_MeV": "1321.71",
+      "pdg2024_m_f0_980_MeV": "980.0",
+      "pdg2024_m_phi_MeV": "1019.461",
+      "emp_U_Xi_rho0_lo_MeV": "-22.0",
+      "emp_U_Xi_rho0_hi_MeV": "-14.0",
+      "emp_U_Sigma_rho0_MeV": "30.0"
+    },
+    "verification_checks": {
+      "lean_stage_t2_ring_identities_zero_resid": true,
+      "flint_105dps_vs_mpmath_95dps_crosscheck": true,
+      "nagara_6LLHe_weak_attraction_and_phi_sigstar_balance": true,
+      "nagara_rules_out_deeply_bound_H_dibaryon": true,
+      "xi_potential_exact_half_lambda_hits_empirical_window": true,
+      "15_Xi_C_matches_ibuki_kiso_1p_and_kinka_1s_within_1sigma": true,
+      "12_Xi_Be_1s_hits_e885_e05_window": true,
+      "octet_hierarchy_lambda_precedes_xi_all_3_rmf_arms": true,
+      "sigma_minus_suppressed_above_xi_under_repulsive_U_Sigma": true,
+      "coupled_npeulxi_deleptonization_and_7species_euler_certified": true
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

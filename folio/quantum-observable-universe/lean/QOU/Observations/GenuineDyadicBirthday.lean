@@ -62,7 +62,8 @@ universe u
 
 /-- **`RingBirthday R`**: an ordinal-valued birthday on a commutative ring `R`, constrained
 from above by zero, one, symmetry, natural-sum subadditivity, and the multiplicative Conway
-midpoint rule `m * 2 = x + y → birthday m ≤ birthday x ♯ birthday y + 1`.
+midpoint rule `m * 2 = x + y → birthday m ≤ birthday x ♯ birthday y + 1` for `x`, `y` with
+finite birthdays (without this condition Conway's birthday fails it at `0`, `ω`).
 
 Requires neither `[Field R]` nor `ofReal : ℝ →+* R` (§7c base-ring & transcendental-boundary
 discipline). -/
@@ -78,9 +79,10 @@ class RingBirthday (R : Type u) [CommRing R] where
   /-- Addition is bounded by the Hessenberg ordinal natural sum `♯`. -/
   birthday_add_le : ∀ x y : R,
     birthday (x + y) ≤ Ordinal.nadd (birthday x) (birthday y)
-  /-- Multiplicative Conway midpoint bound: any midpoint `m` solving `m * 2 = x + y` is born
-      at most one day after the natural sum of its parents' birthdays. -/
-  birthday_midpoint_le : ∀ m x y : R, m * 2 = x + y →
+  /-- Multiplicative Conway midpoint bound: if `x` and `y` have finite birthdays, any midpoint
+      `m` solving `m * 2 = x + y` is born at most one day after the natural sum of these. -/
+  birthday_midpoint_le : ∀ m x y : R, birthday x < Ordinal.omega0 →
+    birthday y < Ordinal.omega0 → m * 2 = x + y →
     birthday m ≤ Ordinal.nadd (birthday x) (birthday y) + 1
 
 section RingUpperBounds
@@ -183,7 +185,7 @@ noncomputable def ringBirthdayFlat (R : Type u) [CommRing R] [Nontrivial R] : Ri
   birthday_one := ringFlatBirthday_one
   birthday_neg := ringFlatBirthday_neg
   birthday_add_le := ringFlatBirthday_add_le
-  birthday_midpoint_le m x y _ := ringFlatBirthday_midpoint_le_vacuous m x y
+  birthday_midpoint_le m x y _ _ _ := ringFlatBirthday_midpoint_le_vacuous m x y
 
 end FlatRingModel
 
@@ -251,10 +253,11 @@ theorem birthday_dyadicElem_one_le [RingBirthday R] (u2 : Rˣ) (hu2 : (u2 : R) =
       have hmid : dyadicElem u2 1 (k + 1) * 2 = 0 + dyadicElem u2 1 k := by
         rw [zero_add]
         exact dyadicElem_succ_mul_two u2 hu2 1 k
-      have hstep := RingBirthday.birthday_midpoint_le (dyadicElem u2 1 (k + 1)) 0
-        (dyadicElem u2 1 k) hmid
-      rw [RingBirthday.birthday_zero, Ordinal.zero_nadd] at hstep
       have ih := birthday_dyadicElem_one_le u2 hu2 k
+      have hstep := RingBirthday.birthday_midpoint_le (dyadicElem u2 1 (k + 1)) 0
+        (dyadicElem u2 1 k) (by rw [RingBirthday.birthday_zero]; exact Ordinal.omega0_pos)
+        (ih.trans_lt (Ordinal.nat_lt_omega0 _)) hmid
+      rw [RingBirthday.birthday_zero, Ordinal.zero_nadd] at hstep
       have hadd : RingBirthday.birthday (dyadicElem u2 1 k) + 1 ≤ ((k + 1 : ℕ) : Ordinal) + 1 :=
         add_le_add_right ih 1
       have hcast : ((k + 1 : ℕ) : Ordinal) + 1 = ((k + 1 + 1 : ℕ) : Ordinal) := by
@@ -421,7 +424,7 @@ def ratCeilRingBirthday : RingBirthday.{0} ℚ where
   birthday_one := ratCeilBirthday_one
   birthday_neg := ratCeilBirthday_neg
   birthday_add_le := ratCeilBirthday_add_le
-  birthday_midpoint_le := ratCeilBirthday_midpoint_le
+  birthday_midpoint_le m x y _ _ := ratCeilBirthday_midpoint_le m x y
 
 theorem ratCeilBirthday_natCast (n : ℕ) : ratCeilBirthday (n : ℚ) = (n : Ordinal) := by
   simp [ratCeilBirthday]
@@ -654,7 +657,7 @@ noncomputable def ratConwayRingBirthday : RingBirthday.{0} ℚ where
   birthday_one := ratConwayBirthday_one
   birthday_neg := ratConwayBirthday_neg
   birthday_add_le := ratConwayBirthday_add_le
-  birthday_midpoint_le := ratConwayBirthday_midpoint_le
+  birthday_midpoint_le m x y _ _ := ratConwayBirthday_midpoint_le m x y
 
 theorem ratConwayBirthday_natCast (n : ℕ) :
     ratConwayBirthday ((n : ℕ) : ℚ) = (n : Ordinal) := by

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/fluid-dynamics/field-sum-quantum-pressure",
-    "path": "folio/quantum-observable-universe/fluid-dynamics/field-sum-quantum-pressure"
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/field-sum-quantum-pressure",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/field-sum-quantum-pressure"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

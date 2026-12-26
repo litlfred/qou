@@ -189,8 +189,12 @@ def verify_divided_power_cleared_denom_exact() -> dict[str, object]:
 
 
 def main() -> int:
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     t0 = time.time()
-    mp.mp.dps = COMPUTE_DPS
 
     one = mp.mpf(1)
     two = mp.mpf(2)

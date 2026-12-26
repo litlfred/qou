@@ -42,10 +42,11 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP
 from experimental_constants import M_E_MEV, M_P_MEV
 from _precision import fmt
 
-mp.mp.dps = 80
-Q = Q_MP
-HBAR = (Q - 1) / Q
-G = mp.catalan
+_WORK_DPS = 80
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q = Q_MP
+    HBAR = (Q - 1) / Q
+    G = mp.catalan
 
 # ---------------------------------------------------------------------------
 # Standard hyperbolic 3-manifold volumes
@@ -69,27 +70,28 @@ G = mp.catalan
 # literal cannot be checked by reading it, so prefer the closed form, and
 # where none exists, pin the value with a test that recomputes it.
 #
-# Closed forms (exact, no transcription possible):
-V_TET = mp.im(mp.polylog(2, mp.exp(mp.mpc(0, mp.pi/3))))  # = Cl_2(π/3) ≈ 1.0149
-V_OCT = 4 * G  # = 8·Λ(π/4) ≈ 3.6639 (ideal regular octahedron)
-VOL_4_1 = 2 * V_TET  # figure-eight = 2 ideal tetrahedra ≈ 2.0299
-VOL_B3 = 2 * V_OCT  # Borromean = 2 ideal octahedra ≈ 7.3277
-VOL_WHITEHEAD = V_OCT  # Whitehead link = ONE ideal octahedron ≈ 3.6639
-
 from knot_volumes import vol_at
 
-# No closed form -- SnapPy census values routed from canonical `knot_volumes.vol_at`
-# (`bean qou-ckbv`), verified by `tests/test_hyperbolic_volume_table.py`.
-VOL_5_2 = vol_at("5_2", mp.mp.dps)
-VOL_6_1 = vol_at("6_1", mp.mp.dps)
-VOL_6_2 = vol_at("6_2", mp.mp.dps)
-VOL_6_3 = vol_at("6_3", mp.mp.dps)
-VOL_7_4 = vol_at("7_4", mp.mp.dps)
-VOL_8_1 = mp.mpf("3.42720524627401621986353959005")  # the KNOT 8_1, not Whitehead
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    # Closed forms (exact, no transcription possible):
+    V_TET = mp.im(mp.polylog(2, mp.exp(mp.mpc(0, mp.pi/3))))  # = Cl_2(π/3) ≈ 1.0149
+    V_OCT = 4 * G  # = 8·Λ(π/4) ≈ 3.6639 (ideal regular octahedron)
+    VOL_4_1 = 2 * V_TET  # figure-eight = 2 ideal tetrahedra ≈ 2.0299
+    VOL_B3 = 2 * V_OCT  # Borromean = 2 ideal octahedra ≈ 7.3277
+    VOL_WHITEHEAD = V_OCT  # Whitehead link = ONE ideal octahedron ≈ 3.6639
 
-# UNVERIFIED: not in the SnapPy knot/link census under a name this script
-# knows, so the test above cannot cover it. Treat as approximate.
-VOL_BRINGS = mp.mpf("28.5783194")  # Bring's surface volume (approx, 5-cusped)
+    # No closed form -- SnapPy census values routed from canonical `knot_volumes.vol_at`
+    # (`bean qou-ckbv`), verified by `tests/test_hyperbolic_volume_table.py`.
+    VOL_5_2 = vol_at("5_2", mp.mp.dps)
+    VOL_6_1 = vol_at("6_1", mp.mp.dps)
+    VOL_6_2 = vol_at("6_2", mp.mp.dps)
+    VOL_6_3 = vol_at("6_3", mp.mp.dps)
+    VOL_7_4 = vol_at("7_4", mp.mp.dps)
+    VOL_8_1 = mp.mpf("3.42720524627401621986353959005")  # the KNOT 8_1, not Whitehead
+
+    # UNVERIFIED: not in the SnapPy knot/link census under a name this script
+    # knows, so the test above cannot cover it. Treat as approximate.
+    VOL_BRINGS = mp.mpf("28.5783194")  # Bring's surface volume (approx, 5-cusped)
 
 # m_p / m_e target
 #
@@ -101,10 +103,11 @@ VOL_BRINGS = mp.mpf("28.5783194")  # Bring's surface volume (approx, 5-cusped)
 # explicit `dps=` arguments at emission below; see `_precision.fmt`'s own
 # warning about a value that "reads as measured while carrying ~15
 # significant digits".
-M_E_VAL = mp.mpf(M_E_MEV)
-M_P_VAL = mp.mpf(M_P_MEV)
-M_P_OVER_ME = M_P_VAL / M_E_VAL
-VOL_K_P_TARGET = M_P_OVER_ME * HBAR**2
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    M_E_VAL = mp.mpf(M_E_MEV)
+    M_P_VAL = mp.mpf(M_P_MEV)
+    M_P_OVER_ME = M_P_VAL / M_E_VAL
+    VOL_K_P_TARGET = M_P_OVER_ME * HBAR**2
 
 # Digits actually backed by the source, per quantity.
 DPS_FLOAT64_INPUT = 17  # anything downstream of the CODATA float64 masses
@@ -112,6 +115,11 @@ DPS_CENSUS = 30  # the SnapPy census literals above
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     w = WitnessBuilder("lambda-scale-rd4-k-p-search", engine="mpmath")
     w.set_description(
         "R&D 4 exploration: search for a specific knot/link K_p with "

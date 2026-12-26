@@ -82,7 +82,7 @@ def get_ground_state_partition(Z, N, S):
     return valid_partitions[0] if valid_partitions else None
 
 # E0 universal scale factor (MeV) - extracted from H_3 / Q_beta normalization
-mp.mp.dps = max(50, mp.mp.dps)
+set_compute_dps(max(50, mp.mp.dps))
 E0 = mp.mpf('4.2045')
 
 def evaluate_occupancy_gap(isotope, Z, N, S, ame_mev):
@@ -126,7 +126,7 @@ def main():
         print(f"  Conjugate Partition λ ⊢ {3*(Z+N)} : {res['partition']}")
         print(f"  Plancherel Weight W_λ: {res['W_lambda']:.6f}")
         print(f"  E_gate (dynamic): {res['E_gate_MeV']:.4f} MeV")
-        print(f"  AME: {res['AME_MeV']:.4f} MeV")
+        print(f"  AME: {mp.nstr(res['AME_MeV'], 6)} MeV")
         print(f"  Static Z·N Binding: {res['static_Z_N_binding']:.4f} MeV")
         print(f"  => Dynamic Occupancy c_λ: {res['required_dynamic_occupancy']:.4f}")
 

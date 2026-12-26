@@ -145,12 +145,13 @@
     ]
   },
   "provenance": {
-    "headSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+    "headSha": "439a4f133ba70d86a484ac5edd502af6be4ec056",
     "producer": "computations/qbeta/qbeta_charge_class_singleton_probe.py",
-    "elapsed_s": 0.106
+    "elapsed_s": 0.224
   },
   "engine": "python",
+  "computedAt": "2026-12-23T06:37:39.863857+00:00",
   "scriptFile": "qbeta_charge_class_singleton_probe.py",
-  "scriptHash": "9592a9d86db4",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82"
+  "scriptHash": "2226f799e066",
+  "commitSha": "439a4f133ba70d86a484ac5edd502af6be4ec056"
 }

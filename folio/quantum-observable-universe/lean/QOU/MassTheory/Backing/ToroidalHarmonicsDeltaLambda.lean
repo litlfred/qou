@@ -23,7 +23,7 @@ Over `ℝ` with `q = e^η` the coordinate `(q² + q⁻²)/2` is `cosh 2η`; that
 The numerical comparisons of the block and the open identification with the Markov-parameter
 recursion are not part of the proposition and are not formalised.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/toroidal-harmonics-delta-lambda.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/toroidal-harmonics-delta-lambda.md
 -/
 
 namespace QOU.MassTheory.Backing.ToroidalHarmonicsDeltaLambda

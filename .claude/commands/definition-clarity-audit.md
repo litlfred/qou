@@ -1,5 +1,5 @@
 ---
-description: "Definition / statement clarity + concision audit. A content block can validate (schema-clean, refs resolve, Lean sibling present) and still read badly: the defined term is never emphasised, the def..."
+description: "qou overlay of the folio-assistant-sci `definition-clarity-audit` skill: check that definitions and statements are clear, tight and free of interpretation. Holds only the owner's framing, qou's sca..."
 argument-hint: "[what to run it on]"
 generated: cat-harness-tools/scripts/gen-skill-commands.ts
 ---

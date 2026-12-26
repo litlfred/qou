@@ -128,7 +128,7 @@ end U4
 
 section Tower
 
-variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 /-- **The compatible rational tower satisfies the quasi-Yang–Baxter equation at every level.**
 Conditional on a compatible tower of group-like `K`-associators for `E`
@@ -136,7 +136,7 @@ Conditional on a compatible tower of group-like `K`-associators for `E`
 `Φ : ℕ → ℚ⟨X, Y⟩` with compatible truncations (`Φ (N + 1) − Φ N ∈ FF N`), each `Φ N` a
 group-like associator in `U4 N`, and each `Φ N` satisfying the quasi-Yang–Baxter equation in
 `U4 N`. -/
-theorem quasiYBE_compatible_of_tower {E : FreeAlgebra ℚ (Fin 2)}
+theorem quasiYBE_compatible_of_tower [Nontrivial K] {E : FreeAlgebra ℚ (Fin 2)}
     (hE : FreeAlgebra.algebraMapInv E = 1) (hT : CompatibleGroupLikeKAssociatorTower K E) :
     ∃ Φ : ℕ → FreeAlgebra ℚ (Fin 2),
       (∀ N, 2 ≤ N → AssocU4 N E (Φ N) ∧ GL N (Φ N) ∧
@@ -153,7 +153,7 @@ of `quasiYBE_compatible_of_tower` under the weaker hypothesis `GroupLikeKAssocia
 one group-like `K`-associator for the level-`N` exponential `E N` modulo each `N ≥ 2`, with
 nothing tying different levels together, for a compatible family `E` (`ExpFamily`). The
 compatible rational sequence comes from `rational_associator_compatible_of_groupLikeTower`. -/
-theorem quasiYBE_compatible_of_groupLikeTower {E : ℕ → FreeAlgebra ℚ (Fin 2)}
+theorem quasiYBE_compatible_of_groupLikeTower [Nontrivial K] {E : ℕ → FreeAlgebra ℚ (Fin 2)}
     (hE : ExpFamily E) (hT : GroupLikeKAssociatorTower K E) :
     ∃ Φ : ℕ → FreeAlgebra ℚ (Fin 2),
       (∀ N, 2 ≤ N → AssocU4 N (E N) (Φ N) ∧ GL N (Φ N) ∧

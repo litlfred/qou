@@ -1,0 +1,11 @@
+{
+  "_generated": "scripts/check-layout-norms.ts --update — do not hand-edit",
+  "_comment": "Nested declared directories that EXIST and are not yet resolved. Not intended layout — see scripts/check-layout-norms.ts. Anything not listed here fails the check, so this file only ever shrinks. Written by `bun run cat check:layout-norms -- --update`.",
+  "pairs": [
+    "qou: folio contains folio/fothleitner2003-quaternionic-flags/lean",
+    "qou: folio contains folio/leitner2005-formal-groups/lean",
+    "qou: folio contains folio/quantum-observable-universe/lean",
+    "qou: folio contains folio/references",
+    "qou: folio contains folio/unital-groebner-bases/lean"
+  ]
+}

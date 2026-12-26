@@ -3,12 +3,12 @@
   "description": "Bean qou-m117: CM/Weierstrass tau-scale route. CM leg refuted honestly (both 50a j-invariants non-integral => no CM); Q-model leg executed: exact Q-rational Weierstrass models from j alone, AGM periods + independent j-inversion recover tau0 = -1/2+i/(4 t_A) (corpus match) and certify the X0(5) 5-isogeny + the (1,5,5,5) gate Im-ratio = 5 exactly, independent of the Braden-Northover normalization. Tau-scale gate narrowed to a DISCRETE set (isogeny-degree pullbacks); the route-C ratio 24.9997 vs 25 = deg(5-isogeny)^2 recorded as a candidate discrete origin \u2014 OPEN, owner-level, double-gated, no identification. Nothing wired; 1/(8pi) stays phase-4.",
   "auditOnly": "docs/audits/2026-07-25-alpha-em-b2-cm-weierstrass-scale.md",
   "tier": "numerical-certified (50 dps, self-certifying j round-trips); the deg^2=25 row is an OBSERVATION (scope-(a), open)",
-  "computedAt": "2026-12-20T21:32:55.486060+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "computedAt": "2026-12-23T15:38:43.550796+00:00",
+  "commitSha": "22f60debc02d7514a45ad543f526013bc3df50ef",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "scriptFile": "alpha_em_b2_cm_weierstrass_scale_probe.py",
-  "scriptHash": "660279ce71b9",
+  "scriptHash": "9a952866a100",
   "precisionMetadata": {
     "compute_dps": 60,
     "target_dps": 50,
@@ -38,10 +38,10 @@
       "passed": true,
       "detail": "j-inversion on Re=-1/2: tau_A^fund = -1/2 + 1.33921543563536042951730502885i (resid 9.56e-58), tau_B^fund = -1/2 + 0.933382312314049616030814406816i (resid 2.12e-59)",
       "computed": [
-        9.558551466794714e-58,
-        2.115825194472788e-59
+        "9.55855146679471366217328238660627083354662733115571271644332e-58",
+        "2.11582519447278818042898177828524224180068573736519682525438e-59"
       ],
-      "expected": 0.0,
+      "expected": 0,
       "tolerance": "1e-45"
     },
     {
@@ -49,10 +49,10 @@
       "passed": true,
       "detail": "AGM lattice shape of the Q-models certifies against j-inversion: |tau_A^AGM - tau_A^inv| = 0.0, |tau_B^AGM - tau_B^inv| = 0.0 (j round-trip residuals 9.56e-58, 2.12e-59). Twist-independent; NO Braden-Northover period matrix consumed",
       "computed": [
-        0.0,
-        0.0
+        "0.0",
+        "0.0"
       ],
-      "expected": 0.0,
+      "expected": 0,
       "tolerance": "1e-45"
     },
     {
@@ -60,7 +60,7 @@
       "passed": true,
       "detail": "tau0 = gamma'^(-1)(tau_A^fund) = -1/2 + i/(4 t_A) = -0.5 + 0.186676462462809923206162881363i; reduce(tau0)==tau_A^fund (0.0); matches the corpus literature -0.5+0.186676i to the quoted 6 digits (|diff| = 4.62e-7); Re(tau0) = -1/2 exactly by the SL2(Z) word structure",
       "computed": "0.000000462462809923206162881363124029463695252218833623562690930696",
-      "expected": 0.0,
+      "expected": 0,
       "tolerance": "2e-6"
     },
     {
@@ -68,7 +68,7 @@
       "passed": true,
       "detail": "reduce(5*tau0_rec) == tau_B^fund to 7.78e-62 (the X0(5) 5-isogeny, j-labelling j(tau0)=-121945/32, j(5tau0)=-25/2 CONFIRMED); Im ratio Im(tau_B^fund)/Im(tau0_rec) = 4*t_A*t_B = 5.0 \u2014 the (1,5,5,5) gate's ratio-5 certified at 50 dps INDEPENDENTLY of the Braden-Northover normalization",
       "computed": "0.0",
-      "expected": 0.0,
+      "expected": 0,
       "tolerance": "1e-45"
     },
     {
@@ -116,7 +116,7 @@
     "ruling": "2026-07-19: the per-loop identification is not derived-proved \u2014 respected; nothing asserted",
     "scope_guard": "no fit; no TauRhoHodgeLift instance; nothing wired; 1/(8pi) phase-4"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "22f60debc02d7514a45ad543f526013bc3df50ef",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

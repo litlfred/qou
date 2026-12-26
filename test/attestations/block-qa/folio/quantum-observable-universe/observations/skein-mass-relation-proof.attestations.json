@@ -316,6 +316,24 @@
         "severity": "major",
         "evidence": "Re-review after the opening-sentence edit. Fixed: the electron is σ₀σ₁σ₀ ∈ B₃ with Hopf-link closure (trefoil backup), and the false 'Vol_q(β₃₁) = 0' is replaced by the true statement that neither complement is hyperbolic. Unchanged and still a gap: the skein relation q𝓜(L₊) − q⁻¹𝓜(L₋) = (q^{1/2} − q^{−1/2})𝓜(L₀) is asserted to 'descend from' the q-deformed SU(2) Chern–Simons functional with no derivation, and a volume-0 electron serving as the mass unit is not reconciled with m ∝ Vol (the .ts note records this as unresolved). Pre-existing finding.",
         "notes": "Ruling note (pre-existing, not introduced by this PR): the proof substitutes the CODATA value m_μ/m_e ≈ 206.7682827 to pin q — an empirical value inside a proof. It is the CAL-2 calibration route, but the owner ruling asks for no empirical values inside formal proofs; better placed in a remark."
+      },
+      {
+        "field_hash": {
+          "md": "5f0ca12a492a",
+          "ts": "f7dbae919e08",
+          "lean": "433b01e66b4a"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The remark now proves that no skein relation holds for a volume-proportional mass; the triple (4_1, unknot, Hopf link) was checked.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

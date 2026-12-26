@@ -61,7 +61,6 @@ import sympy as sp
 
 try:
     import mpmath as mp
-    mp.mp.dps = 70
     HAVE_MP = True
 except Exception:
     HAVE_MP = False
@@ -70,10 +69,21 @@ except Exception:
 # fell back to was the muon pin RETIRED 2026-08-22/28, and falling back silently
 # changed the physics anchor without a trace in the witness.
 from q_parameter import q_at
-Q0 = str(q_at())
+if HAVE_MP:
+    with mp.workdps(max(70, mp.mp.dps)):
+        Q0 = str(q_at())
+else:
+    Q0 = str(q_at())
 
 
 def main() -> None:
+    if HAVE_MP:
+        with mp.workdps(max(70, mp.mp.dps)):
+            return _main()
+    return _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("alpha-k-split-pole-order-audit", engine="python")
     q = sp.symbols("q", positive=True)
     h = q - 1 / q

@@ -267,35 +267,45 @@ end Field
 
 section TensorDim
 
-variable [CharZero K] {q : Kˣ} {M N : Type*} [AddCommGroup M] [Module K M]
-  [FiniteDimensional K M] [AddCommGroup N] [Module K N] [FiniteDimensional K N]
-  (ρ : QWt q a d (Module.End K M)) (σ : QWt q a d (Module.End K N))
+/-! Ranks of weight spaces of modules that are free of finite rank over a principal ideal domain `R`. -/
 
-omit [CharZero K] in
-lemma trace_P (μ : I → ℤ) : LinearMap.trace K M (ρ.P μ)
-    = (Module.finrank K (LinearMap.range (ρ.P μ)) : K) :=
+variable {R : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [CharZero R] {q : Rˣ} {M N : Type*} [AddCommGroup M] [Module R M] [Module.Free R M]
+  [Module.Finite R M] [AddCommGroup N] [Module R N] [Module.Free R N] [Module.Finite R N]
+  (ρ : QWt q a d (Module.End R M)) (σ : QWt q a d (Module.End R N))
+
+omit [CharZero R] in
+lemma trace_P (μ : I → ℤ) : LinearMap.trace R M (ρ.P μ)
+    = (Module.finrank R (LinearMap.range (ρ.P μ)) : R) :=
   LinearMap.IsProj.trace ((LinearMap.isProj_range_iff_isIdempotentElem _).mpr (by
     change ρ.P μ * ρ.P μ = _
     rw [ρ.P_mul, if_pos rfl]))
 
-/-- `dim (M ⊗ N)_μ = ∑_ν dim M_ν · dim N_{μ−ν}`. -/
-theorem finrank_tensor (hs : ∀ i j, (d i : ℤ) * a i j = d j * a j i) (hd : ∀ i, a i i = 2)
-    (hl : ∀ i j, i ≠ j → a i j = 0 ∨ a i j = -1) (μ : I → ℤ) {S : Finset (I → ℤ)} (hS : ρ.S ⊆ S) :
-    Module.finrank K (LinearMap.range ((ρ.tensor σ hs hd hl).P μ)) =
-      ∑ ν ∈ S, Module.finrank K (LinearMap.range (ρ.P ν))
-        * Module.finrank K (LinearMap.range (σ.P (μ - ν))) := by
-  have h1 : (ρ.tensor σ hs hd hl).P μ
-      = ∑ ν ∈ ρ.S, TensorProduct.map (ρ.P ν) (σ.P (μ - ν)) := by
-    change Module.endTensorEndAlgHom (R := K) (S := K) (A := K) (tP ρ σ μ) = _
-    rw [tP, map_sum]
+/-- `dim (M ⊗ N)_μ = ∑_ν dim M_ν · dim N_{μ−ν}`, for any weight module `τ` on `M ⊗ N` with the weight
+projections of the tensor product. -/
+theorem finrank_of_tP {τ : QWt q a d (Module.End R (M ⊗[R] N))} (μ : I → ℤ)
+    (hτ : τ.P μ = Module.endTensorEndAlgHom (R := R) (S := R) (A := R) (tP ρ σ μ))
+    {S : Finset (I → ℤ)} (hS : ρ.S ⊆ S) :
+    Module.finrank R (LinearMap.range (τ.P μ)) =
+      ∑ ν ∈ S, Module.finrank R (LinearMap.range (ρ.P ν))
+        * Module.finrank R (LinearMap.range (σ.P (μ - ν))) := by
+  have h1 : τ.P μ = ∑ ν ∈ ρ.S, TensorProduct.map (ρ.P ν) (σ.P (μ - ν)) := by
+    rw [hτ, tP, map_sum]
     rfl
-  have h2 := trace_P (ρ.tensor σ hs hd hl) μ
+  have h2 := trace_P τ μ
   rw [h1, map_sum, Finset.sum_congr rfl fun ν _ => by
     rw [LinearMap.trace_tensorProduct', trace_P, trace_P]] at h2
   rw [← Finset.sum_subset hS fun ν _ hν => by
     rw [ρ.P_eq_zero hν, LinearMap.range_zero, finrank_bot, zero_mul]]
   rw [← h1] at h2
   exact_mod_cast h2.symm
+
+/-- `dim (M ⊗ N)_μ = ∑_ν dim M_ν · dim N_{μ−ν}`. -/
+theorem finrank_tensor (hs : ∀ i j, (d i : ℤ) * a i j = d j * a j i) (hd : ∀ i, a i i = 2)
+    (hl : ∀ i j, i ≠ j → a i j = 0 ∨ a i j = -1) (μ : I → ℤ) {S : Finset (I → ℤ)} (hS : ρ.S ⊆ S) :
+    Module.finrank R (LinearMap.range ((ρ.tensor σ hs hd hl).P μ)) =
+      ∑ ν ∈ S, Module.finrank R (LinearMap.range (ρ.P ν))
+        * Module.finrank R (LinearMap.range (σ.P (μ - ν))) :=
+  finrank_of_tP ρ σ μ rfl hS
 
 end TensorDim
 

@@ -71,8 +71,8 @@ def legacy_h_val() -> float:
     against `d` within eps=1e-10), NOT a precision coefficient — which is why
     a float is correct here and does not put f64 into any computed value.
     """
-    from q_parameter import Q as Q0
-    return float(Q0 - 1 / Q0)
+    from q_parameter import HA_MP
+    return float(HA_MP)
 
 
 def legacy_marshal_intra(chain_g0, chain_g1, h_val: float | None = None):

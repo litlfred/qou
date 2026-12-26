@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-level-one-klr",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-level-one-klr",
+  "kind": "proof",
+  "title": "Proof that the Hecke algebra at generic $q$ is the level-one KLR algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-hecke-level-one-klr"
+  ],
+  "cites": [
+    "references/brundankleshchev2009"
+  ],
+  "text": "hecke-level-one-klr-proof.md",
+  "provenance": "authored"
+}

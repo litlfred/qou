@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-10-10T08:07:34.018638+00:00",
-  "commitSha": "dad0098b93fcab52d3336b0bb185a6e8e3f0fc9a",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T09:55:26.341323+00:00",
+  "commitSha": "445fd97fc04441e38729e81a1dcc4050a15c63e4",
   "assertions": [
     {
       "name": "zero_nontrivial_substrate_combinations_within_one_percent",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 250,
+  "durationMs": 1216,
   "computation": "casimir-grid-sweep-probe",
   "scriptFile": "casimir_grid_sweep_probe.py",
-  "scriptHash": "011f13a8b511",
-  "scriptCommitSha": "a2bf88dd47dd7edd2eb056806a53e42079597e5c",
+  "scriptHash": "225e769265a5",
+  "scriptCommitSha": "445fd97fc04441e38729e81a1dcc4050a15c63e4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,14 +27,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.17",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "2986fe4aa825b156"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

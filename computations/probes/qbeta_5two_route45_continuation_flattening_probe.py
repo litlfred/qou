@@ -58,7 +58,7 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import fabs, im, log, mp, mpf, nstr, pi, polylog, polyroots, re
+from mpmath import fabs, im, log, mp, mpf, nstr, pi, polylog, re
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -67,6 +67,7 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 C_CUBIC = [1, 1, 0, -1]        # c^3 + c^2 - 1, the generator c = 1/rho
 Y_CUBIC = [1, -2, 3, -1]       # the 5_2 saddle cubic
@@ -95,7 +96,8 @@ def flattened_pentagon(z):
 
 
 def orbit(coeffs):
-    return polyroots(coeffs, maxsteps=800, extraprec=3000)
+    # Exact algebraic roots over Q (exact_algebraic, sdx8)
+    return all_roots_mp(coeffs)
 
 
 def main() -> int:

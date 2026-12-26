@@ -145,10 +145,10 @@ def main() -> int:
             T1 += f ** 3
         if cov >= 0:
             cov_ok = False
-        margin = float(-4 * Fraction(3 * cov, k * (k - 1) * (k - 2)) / T1)
+        margin = -4 * Fraction(3 * cov, k * (k - 1) * (k - 2)) / T1
         margins.append((k, margin))
     print(f"   T₃ < 0 for all k=3..{NMAX_COV}: {cov_ok};  "
-          f"margin −4T₃/T₁: {margins[0][1]:.4f} (k=3) → {margins[-1][1]:.5f} (k={NMAX_COV})")
+          f"margin −4T₃/T₁: {float(margins[0][1]):.4f} (k=3) → {float(margins[-1][1]):.5f} (k={NMAX_COV})")
 
     # B. Kerov-polynomial framing
     print(f"\nB. free-cumulant framing (k=3..{NMAX_KEROV}):")
@@ -191,7 +191,10 @@ def main() -> int:
     print(f"\nRESULT: kernel verified (k≤{NMAX_COV}) + framed exactly in free cumulants; OPEN: {ok}")
 
     try:
+        import mpmath as mp
+        from _precision import fmt, set_compute_dps
         from witness_base import WitnessBuilder
+        set_compute_dps()
         w = WitnessBuilder("wlambda-covariance-kernel-frontier", engine="python-exact")
         w.set_description(
             "Attack log + free-cumulant framing of the open covariance kernel "
@@ -208,8 +211,8 @@ def main() -> int:
             "fit; nothing wired; no c_k; L2 2/7.")
         w.add_data("T3_negative_verified_to_k", NMAX_COV)
         w.add_data("T3_negative_all", bool(cov_ok))
-        w.add_data("margin_first_k3", margins[0][1])
-        w.add_data("margin_last", margins[-1][1])
+        w.add_data("margin_first_k3", fmt(mp.mpf(margins[0][1].numerator) / mp.mpf(margins[0][1].denominator)))
+        w.add_data("margin_last", fmt(mp.mpf(margins[-1][1].numerator) / mp.mpf(margins[-1][1].denominator)))
         w.add_data("kerov_polynomial_sigma3_eq_R4_plus_R2", bool(kerov_ok))
         w.add_data("E_Planch_R4_eq_minus_k", bool(ER4_ok))
         w.add_data("kernel_equiv_cov_f_R4_le_0", bool(covR4_ok))

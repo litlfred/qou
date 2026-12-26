@@ -5,8 +5,8 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.M21Gen
 
 -- Ref: [garoufalidis-wheeler-modular] Theorem 1.7, eqs. (31)–(33).
 
-The modular laws (32) of `M` under `T²`, `STS` and `TST` are the laws of `M₂₁`, so what remains
-cited in Theorem 1.7(a) is the connection formula `V⁻¹ U = M`.
+The modular laws (32) of `M` under `T²`, `STS` and `TST` are the laws of `M₂₁`, so Theorem 1.7(a)
+reduces to the connection formula `V⁻¹ U = M`, proved in `GaroufalidisWheelerConnection`.
 
 Archimedean step: T3 GWTheorem17a_iff_monodromy
 -/
@@ -48,10 +48,10 @@ theorem GWTheorem17a_iff_monodromy :
   · exact monodromyLaw_T2 z u τ
   · have h1 : jfac (S * T * S) τ = τ - 1 := by simp [jfac, hmul, S, T]; ring
     have h2 : actT (S * T * S) τ = -τ / (τ - 1) := by
-      simp [actT, jfac, hmul, S, T, sub_eq_add_neg]
+      simp [actT, nfac, jfac, hmul, S, T, sub_eq_add_neg]
     exact law _ z u τ (by rwa [h1]) (by rw [h1, h2]; exact hG.2.1)
   · have h1 : jfac (T * S * T) τ = τ + 1 := by simp [jfac, hmul, S, T]
-    have h2 : actT (T * S * T) τ = τ / (τ + 1) := by simp [actT, jfac, hmul, S, T]
+    have h2 : actT (T * S * T) τ = τ / (τ + 1) := by simp [actT, nfac, jfac, hmul, S, T]
     exact law _ z u τ (by rwa [h1]) (by rw [h1, h2]; exact hG.1)
 
 

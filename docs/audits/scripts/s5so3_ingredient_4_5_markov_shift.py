@@ -101,7 +101,8 @@ print("  MAGNITUDE refutes the projector mechanism as the 210 ppb closure.")
 print("  => Ingredient 5 REFUTED for the named candidates (confirms synthesis sec 4).")
 
 # Self-check assertions: the refutation is the verified content.
-assert abs(qf3 - 6.1206) < 1e-3, "q_factorial(3) convention drift"
+from fractions import Fraction
+assert abs(qf3 - Fraction(61206, 10000)) < 1e-3, "q_factorial(3) convention drift"
 assert over_signblock > 1e5, "sign-block overshoot should be >1e5"
 assert over_ratio > 1e6, "channel-ratio overshoot should be >1e6"
 assert chi_111 == 1.0

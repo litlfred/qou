@@ -1,0 +1,313 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T13:11:54.123975+00:00",
+  "commitSha": "e04dbc2a165198452ed3b6e2714de4ca14556ee1",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_9_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 9 Stage-T2 identities (Poincare, inverse Iwahori-Hecke, Markov vanishing/slope, sl_3 closure, S_2^2) verified exact in SymPy."
+    },
+    {
+      "name": "pillar1_c_sign_poincare_and_inverse_plancherel_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "c_sign(q0) = 4.4755738777401, P_Iw(q0^2) = 0.22343503365538, product res = 2.53794183732e-116."
+    },
+    {
+      "name": "pillar2_k_neg_three_unique_unit_poincare_and_proton_match",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "k = -3 is uniquely the unit-Poincare exponent P_{S_3}(0)=1 and uniquely matches m_p/m_e (every k != -3 misses by > 9.9%)."
+    },
+    {
+      "name": "pillar3_markov_vanishing_at_zD_slope_neg_q_m3_and_sl3_closure",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "|t(z_D)| = 1.26897091866e-116, |t'(z_D)+q^-3| = 1.26897091866e-116, |[3]^3 t(z_col) - c_sign| = 0.0."
+    },
+    {
+      "name": "pillar4_dglz_s2_rational_bracket_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "|S_2| = 11/(72 sqrt(3)) = 0.088206291126193 strictly inside (88/1000, 89/1000)."
+    },
+    {
+      "name": "pillar5_muon_211ppb_perturbative_obstruction_cascade",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "delta_1=7.3217% (346663.0x), delta_2=426.59 ppm (2019.8x), delta_3=17.748 ppm (84.03x) vs eps_mu=211.206 ppb."
+    },
+    {
+      "name": "global_dual_flint_mpmath_agreement_below_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max |flint.arb(400-bit) - mpmath(115-dps)| = 6.65955938112e-112."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 239,
+  "computation": "borromean-normaliser-and-muon-series-bridge",
+  "scriptFile": "borromean_normaliser_and_muon_series_bridge_probe.py",
+  "scriptHash": "08e4e849fe94",
+  "scriptCommitSha": "e04dbc2a165198452ed3b6e2714de4ca14556ee1",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/borromean_normaliser_and_muon_series_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/borromean_normaliser_and_muon_series_bridge_probe.py"
+  },
+  "description": "Certified 85-dps dual FLINT (400-bit) + mpmath (115-dps) + SymPy structural bridge for bean qou-zau7 (Borromean normaliser c_sign = [3]_q!/q^3 = P_{S_3}(q^{-2}) = 1/P_{(1^3)}^{Iw}(q^2), uniqueness of k = -3, Markov vanishing at z_D with slope -q^{-3}, and sl_3 colour closure) and the muon 211 ppb (9.49 sigma) 4_1 DGLZ amphicheiral parity & perturbative obstruction cascade.",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 400,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "anti_fit_and_honest_verdict": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "lean_module": "QOU.MassTheory.BorromeanNormaliserAndMuonSeriesBridge",
+      "boundary_premise_types": [
+        "BorromeanNormaliserPositPremise (§3b-cond, zero global Lean instances)",
+        "MuonSeriesCollapsePremise (§3b-cond, zero global Lean instances)"
+      ],
+      "posit_p2_zau7_honest_verdict": "UNIQUE_UNIT_POINCARE_AND_SL3_COLOUR_CLOSURE_WITH_OPEN_MONIC_CHOICE: c_sign(q) = [3]_q!/q^3 = P_{S_3}(q^{-2}) = 1/P_{(1^3)}^{Iw}(q^2) is uniquely selected among q^k [3]_q! by unit constant term P_{S_3}(0) = 1 at q = infinity, and equals the sl_3 colour skein closure [3]_q^3 tr_{z_col}(x_-). Simultaneously, tr_{z_D}(x_-) = 0 (confirming the open y_{(1^3)}(z_D) = 0 weak-trace tension) with slope t'(z_D) = -q^{-3}, while bar-invariance alone selects k = 0 ([3]_q!). Thus Posit P2 reduces cleanly to one single choice: monic x_- on the colour factor.",
+      "muon_211ppb_series_collapse_honest_verdict": "AMPHICHEIRAL_PARITY_KILLS_1LOOP_MEASURE_BUT_HIGHER_LOOPS_STILL_EXCEED_211PPB: At proton-pinned q_0 (where PR #19202 proved Form-C 1/alpha matches integer 12 to 11 ppb / 0.155 sigma), the entire +211.2 ppb (+9.49 sigma) residual sits on the muon relation Vol(4_1)/hbar_q^2. Amphicheiral parity of 4_1 kills the +7.32% (3.47e5x) 1-loop measure term identically in the imaginary/hbar-odd channel, but the surviving imaginary 2-loop invariant S_2 = 11/(72 sqrt(-3)) gives 426.6 ppm (2,020x too large) and real 3-loop S_3 = -1/54 gives 17.75 ppm (84x too large). Why higher perturbative terms cancel down to O(2e-7) remains genuinely open."
+    },
+    "precision_config": {
+      "work_dps": 115,
+      "out_dps": 85,
+      "flint_prec_bits": 400,
+      "max_flint_mpmath_diff": "6.65955938112e-112",
+      "duration_ms": 1953
+    },
+    "sympy_stage_t2_verification": {
+      "defects": {
+        "c_sign_eq_poincareS3": "0",
+        "poincareS3_expanded": "0",
+        "inverse_iwahori_sign_plancherel": "0",
+        "trivial_sign_mirror_duality": "0",
+        "sign_markov_trace_factored": "0",
+        "sign_markov_trace_vanishes_at_zD": "0",
+        "sign_markov_deriv_at_zD_eq_neg_q_m3": "0",
+        "sl3_colour_closure_eq_c_sign": "0",
+        "dglz_S2_cleared_square": "0"
+      },
+      "all_symbolic_zero_defects": true
+    },
+    "part_a_posit_p2_zau7_borromean_normaliser": {
+      "c_sign_q0_85dps": "4.475573877740067446028690606364431134424399491818633755727340422066710341400525237854",
+      "P_Iw_sign_q0_sq_85dps": "0.2234350336553818895411626325063537040420616691474662737163109211328258824875394511797",
+      "inverse_plancherel_product_res": "2.53794183732e-116",
+      "poincare_S3_res": "0.0",
+      "z_D_jones_markov_85dps": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "t_markov_at_z_D_vanishing_res": "1.26897091866e-116",
+      "dt_dz_at_z_D_85dps": "-0.7312337075494336740413527810951064267639898093294822240650599657501525989913197787836",
+      "dt_dz_plus_q_m3_res": "1.26897091866e-116",
+      "z_col_sl3_colour_85dps": "0.4493048090902078605551512016090076241425559445697097361933075398257417268385533498336",
+      "sl3_colour_closure_85dps": "4.475573877740067446028690606364431134424399491818633755727340422066710341400525237854",
+      "sl3_colour_closure_res": "0.0",
+      "flint_mp_max_diff": "2.43642416382e-114",
+      "exponent_k_sweep": [
+        {
+          "exponent_k": -6,
+          "q_k_qFac3_at_q0_85dps": "3.272690480031265300079811361168442583886431500405369119775867500210429169941300165239",
+          "p_eq_0_behaviour": "vanishes as p^3 at p=0",
+          "bar_invariant": false,
+          "proton_mass_ratio_at_q0": "1339.4315315067",
+          "proton_rel_err_vs_codata_pct": "-27.0522788823"
+        },
+        {
+          "exponent_k": -5,
+          "q_k_qFac3_at_q0_85dps": "3.632616340809039989331852824436375397840948296539794070180913674979726341136741213137",
+          "p_eq_0_behaviour": "vanishes as p^2 at p=0",
+          "bar_invariant": false,
+          "proton_mass_ratio_at_q0": "1488.0600560273",
+          "proton_rel_err_vs_codata_pct": "-18.957716449"
+        },
+        {
+          "exponent_k": -4,
+          "q_k_qFac3_at_q0_85dps": "4.032126337650725139967655450647407151141940841112204033751539703855689874874202798172",
+          "p_eq_0_behaviour": "vanishes as p^1 at p=0",
+          "bar_invariant": false,
+          "proton_mass_ratio_at_q0": "1653.0345350312",
+          "proton_rel_err_vs_codata_pct": "-9.97292551132"
+        },
+        {
+          "exponent_k": -3,
+          "q_k_qFac3_at_q0_85dps": "4.475573877740067446028690606364431134424399491818633755727340422066710341400525237854",
+          "p_eq_0_behaviour": "UNIQUE unit Poincare polynomial P_{S_3}(0) = 1",
+          "bar_invariant": false,
+          "proton_mass_ratio_at_q0": "1836.152673426",
+          "proton_rel_err_vs_codata_pct": "2.26460684149e-113"
+        },
+        {
+          "exponent_k": -2,
+          "q_k_qFac3_at_q0_85dps": "4.967791149813021743019797492982225533922098124472095660343861335408912712070157381164",
+          "p_eq_0_behaviour": "pole of order 1 at p=0",
+          "bar_invariant": false,
+          "proton_mass_ratio_at_q0": "2039.4098851576",
+          "proton_rel_err_vs_codata_pct": "11.0697337249"
+        },
+        {
+          "exponent_k": -1,
+          "q_k_qFac3_at_q0_85dps": "5.514141779874310365545537892359379936530200330506501768225279279592770304467928710448",
+          "p_eq_0_behaviour": "pole of order 2 at p=0",
+          "bar_invariant": false,
+          "proton_mass_ratio_at_q0": "2265.0210369694",
+          "proton_rel_err_vs_codata_pct": "23.3569010764"
+        },
+        {
+          "exponent_k": 0,
+          "q_k_qFac3_at_q0_85dps": "6.120579277915063461513060767188193059253568827070515934198832291663226199659782904086",
+          "p_eq_0_behaviour": "pole of order 3 at p=0",
+          "bar_invariant": true,
+          "proton_mass_ratio_at_q0": "2515.4445835103",
+          "proton_rel_err_vs_codata_pct": "36.9953936792"
+        },
+        {
+          "exponent_k": 1,
+          "q_k_qFac3_at_q0_85dps": "6.793711912517631858218934031989298134238675893143661123639854136557616061730153313694",
+          "p_eq_0_behaviour": "pole of order 4 at p=0",
+          "bar_invariant": false,
+          "proton_mass_ratio_at_q0": "2793.4093567875",
+          "proton_rel_err_vs_codata_pct": "52.1338283693"
+        },
+        {
+          "exponent_k": 2,
+          "q_k_qFac3_at_q0_85dps": "7.540874720277493803356518452855890245947373955006649694365290300210334029305543566408",
+          "p_eq_0_behaviour": "pole of order 5 at p=0",
+          "bar_invariant": false,
+          "proton_mass_ratio_at_q0": "3101.9443018844",
+          "proton_rel_err_vs_codata_pct": "68.9371666517"
+        },
+        {
+          "exponent_k": 3,
+          "q_k_qFac3_at_q0_85dps": "8.370209434719327755633160276522029563039418672504268124340284960503900489444131332293",
+          "p_eq_0_behaviour": "pole of order 6 at p=0",
+          "bar_invariant": false,
+          "proton_mass_ratio_at_q0": "3444.4114829724",
+          "proton_rel_err_vs_codata_pct": "87.5885122638"
+        }
+      ]
+    },
+    "part_b_muon_211ppb_dglz_series_collapse": {
+      "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "Vol_4_1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "m_mu_over_m_e_pred_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+      "eps_mu_rel_85dps": "0.0000002112058644586770057185850133093863443135857218496173818651713242098419240527665363975",
+      "eps_mu_ppb": "211.205864459",
+      "muon_pull_sigma": "9.49362475876",
+      "dglz_S2_abs_85dps": "0.0882062911261928251333421747989101668350502675551582727250642443239410332685037055921",
+      "delta_1_naive_1loop_measure_rel": "0.0732173029107",
+      "delta_1_over_eps_mu": "346663.209842",
+      "delta_2_imag_2loop_S2_rel": "0.000426594791738",
+      "delta_2_over_eps_mu": "2019.80561871",
+      "delta_3_real_3loop_S3_rel": "1.77478497371e-5",
+      "delta_3_over_eps_mu": "84.0310461199",
+      "quantum_volume_lead_rel_QJ": "0.00157446218676",
+      "quantum_volume_lead_rel_QS": "0.000266230193364",
+      "strictly_diagnostic_scale_ratios_zero_fit": {
+        "note": "Diagnostic scale comparisons ONLY — NOT proposed corrections or fits.",
+        "eps_mu_over_alpha_over_pi": "9.09265088029e-5",
+        "eps_mu_over_alpha_over_pi_sq": "0.0391448884446",
+        "eps_mu_over_hbar_q0_pow6": "0.223226039731",
+        "eps_mu_over_hbar_q0_pow7": "2.25294886527"
+      },
+      "flint_mp_max_diff": "6.65955938112e-112"
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Published CODATA 2022 fundamental constants and published mathematical-physics perturbative invariants of the figure-eight knot 4_1 (DGLZ 2009, GSWZ 2024) isolated strictly for post-derivation comparison and diagnostic scale-gap certification.",
+      "datasets": {
+        "codata_2022_fundamental_constants": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+          "m_p_over_m_e": "1836.152673426",
+          "m_p_over_m_e_unc": "0.000000032",
+          "m_mu_over_m_e": "206.7682827",
+          "m_mu_over_m_e_unc": "0.0000046",
+          "alpha_em_inv": "137.035999177",
+          "alpha_em_inv_unc": "0.000000021"
+        },
+        "dglz_2009_figure_eight_perturbative_invariants": {
+          "citation": "T. Dimofte, S. Gukov, J. Lenells, and D. Zagier, Exact results for perturbative Chern-Simons theory with complex gauge group, Commun. Num. Theor. Phys. 3 (2009) 363-443, arXiv:0903.2472",
+          "S0_imaginary_part": "Vol(4_1) = 2 * Cl_2(pi/3) = 2.029883212819...",
+          "one_loop_measure_coeff": "-3/2 * ln(hbar)",
+          "one_loop_torsion_tau": "sqrt(-3)",
+          "two_loop_S2_exact": "11 / (72 * sqrt(-3))",
+          "three_loop_S3_exact": "-1 / 54"
+        },
+        "gswz_2024_habiro_ring_reference": {
+          "citation": "S. Garoufalidis, P. Scholze, C. Wheeler, and D. Zagier, The Habiro ring of a number field, arXiv:2412.04241 (2024)",
+          "role_note": "Number-field Habiro ring bridging Frame P (p = q^{-1}) and Frame H (X = ln q)."
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "note": "Published CODATA 2022 fundamental constants and published mathematical-physics perturbative invariants of the figure-eight knot 4_1 (DGLZ 2009, GSWZ 2024) isolated strictly for post-derivation comparison and diagnostic scale-gap certification.",
+    "datasets": {
+      "codata_2022_fundamental_constants": {
+        "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+        "m_p_over_m_e": "1836.152673426",
+        "m_p_over_m_e_unc": "0.000000032",
+        "m_mu_over_m_e": "206.7682827",
+        "m_mu_over_m_e_unc": "0.0000046",
+        "alpha_em_inv": "137.035999177",
+        "alpha_em_inv_unc": "0.000000021"
+      },
+      "dglz_2009_figure_eight_perturbative_invariants": {
+        "citation": "T. Dimofte, S. Gukov, J. Lenells, and D. Zagier, Exact results for perturbative Chern-Simons theory with complex gauge group, Commun. Num. Theor. Phys. 3 (2009) 363-443, arXiv:0903.2472",
+        "S0_imaginary_part": "Vol(4_1) = 2 * Cl_2(pi/3) = 2.029883212819...",
+        "one_loop_measure_coeff": "-3/2 * ln(hbar)",
+        "one_loop_torsion_tau": "sqrt(-3)",
+        "two_loop_S2_exact": "11 / (72 * sqrt(-3))",
+        "three_loop_S3_exact": "-1 / 54"
+      },
+      "gswz_2024_habiro_ring_reference": {
+        "citation": "S. Garoufalidis, P. Scholze, C. Wheeler, and D. Zagier, The Habiro ring of a number field, arXiv:2412.04241 (2024)",
+        "role_note": "Number-field Habiro ring bridging Frame P (p = q^{-1}) and Frame H (X = ln q)."
+      }
+    }
+  }
+}

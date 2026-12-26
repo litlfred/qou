@@ -70,7 +70,7 @@ from pathlib import Path
 
 from mpmath import mp, mpf
 
-mp.dps = 60
+_WORK_DPS = 60
 
 OUT = Path(__file__).with_suffix(".witness.json")
 REPO = Path(__file__).resolve().parents[3]
@@ -83,6 +83,11 @@ def verdict(delta: mpf, eps: mpf) -> tuple[str, mpf, mpf]:
 
 
 def main() -> None:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        _main()
+
+
+def _main() -> None:
     cases = [
         ("delta = 0", "the block says 'degenerates to marginal equality' here", lambda e: mpf(0)),
         ("delta = eps^3", "the block's own asserted mass gap Delta_q", lambda e: e**3),

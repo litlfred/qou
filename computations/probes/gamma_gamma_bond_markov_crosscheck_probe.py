@@ -58,8 +58,8 @@ import gamma_gamma_bond_is_pair_independent_probe as P  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 DPS = 60
-mp.mp.dps = DPS
-TOL = mp.mpf("1e-50")
+with mp.workdps(max(DPS, mp.mp.dps)):
+    TOL = mp.mpf("1e-50")
 
 q = F(Q_50_DIGIT_STR)
 h = q - 1 / q
@@ -152,6 +152,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     a = []
     a.append(("tr(sigma_0) = tr(sigma_4) = z_D exactly",
               tr(word_el([(F(1), F(0), 0)])) == zD and tr(word_el([(F(1), F(0), 4)])) == zD))

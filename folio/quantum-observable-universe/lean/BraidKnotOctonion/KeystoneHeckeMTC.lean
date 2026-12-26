@@ -43,7 +43,7 @@ tensor category — i.e. `bwS0 = d_q/D` for the actual path-integral output, **b
 it is the concrete description of what the localization must be shown to produce.
 
 **Base ring (§7c).** The bundle and every relation proved here are pure field algebra —
-`{R : Type*} [Field R]`, no ordering, no `Real.sqrt`, no `q₀`. The single archimedean specialisation is
+`{R : Type*} [CommRing R]`, no ordering, no `Real.sqrt`, no `q₀`. The single archimedean specialisation is
 the concrete Hecke instance `heckeMTC : HeckeMTC ℝ`, which needs `q > 1` for positivity. The total
 quantum dimension `D = √(Σ d_q²)` is passed in as a symbol with `D² = Σ d_q²`, not as `Real.sqrt`
 (bean `qou-dk7p`).
@@ -75,7 +75,7 @@ The fields `qDim_conj`, `theta_conj`, `S0_eq`, `D_sq` are the modular-data *inpu
 *derive* the modular-data consequences from them. Constructing an instance whose `qDim` is the *Hecke*
 `d_q` and whose `S0` is the *BW gauge datum* is the open physics content (`bwse` / bean `bwhk`), NOT
 supplied by this class. -/
-structure HeckeMTC (R : Type*) [Field R] where
+structure HeckeMTC (R : Type*) [CommRing R] where
   /-- Partition index for the Hecke block `λ ⊢ n`. -/
   Part : Type*
   /-- The finite set of Hecke partition blocks. -/
@@ -100,21 +100,21 @@ structure HeckeMTC (R : Type*) [Field R] where
   theta_vac : theta vac = 1
   /-- **Corpus-proved input** — the twist's chirality law `θ_{λ′} = θ_λ⁻¹`
   (`QOU.BraidKnot.Keystone.theta_conjugate`). -/
-  theta_conj : ∀ p ∈ parts, theta (conj p) = (theta p)⁻¹
+  theta_conj : ∀ p ∈ parts, theta (conj p) * theta p = 1
   /-- The global quantum dimension `D` (total dimension of the modular category). -/
   D : R
   /-- `D ≠ 0`. -/
-  D_ne : D ≠ 0
+  D_unit : IsUnit D
   /-- `D² = Σ_λ d_q(λ)²` — the defining global-dimension relation. -/
   D_sq : D ^ 2 = ∑ p ∈ parts, qDim p ^ 2
   /-- The **vacuum `S`-matrix row** `S₀(λ)`. -/
   S0 : Part → R
   /-- **Published modular-data identity** `S₀(λ) = d_q(λ)/D` (vacuum row of the `S`-matrix in any MTC). -/
-  S0_eq : ∀ p ∈ parts, S0 p = qDim p / D
+  S0_eq : ∀ p ∈ parts, S0 p = qDim p * Ring.inverse D
 
 namespace HeckeMTC
 
-variable {R : Type*} [Field R] (M : HeckeMTC R)
+variable {R : Type*} [CommRing R] (M : HeckeMTC R)
 
 /-- **Reuse bridge** — the `HeckeMTC`'s vacuum-`S`-row data as a `VerlindeVacuumRow`
 ([`BWVacuumRowIsHecke.lean`](BWVacuumRowIsHecke.lean)): `d := qDim`, `D := D`, `vac := vac`. Lets the
@@ -125,14 +125,14 @@ def toVerlindeVacuumRow : VerlindeVacuumRow M.Part R where
   D := M.D
   vac := M.vac
   d_vac := M.qDim_vac
-  D_ne := M.D_ne
+  D_unit := M.D_unit
 
 /-- **The `S`-matrix vacuum-row modular datum (`S₀ = d_q/D`), via `VerlindeVacuumRow`.** The
 vacuum-row ratio to the vacuum entry recovers the quantum dimension:
 `S₀(λ) / S₀(vac) = d_q(λ)`. Proved by transporting the corpus-proved
 `QOU.BraidKnot.VerlindeVacuumRow.S0_ratio` through the `S0_eq` identity `S₀ = d_q/D`. -/
 theorem S0_ratio_eq_qDim (p : M.Part) (hp : p ∈ M.parts) :
-    M.S0 p / M.S0 M.vac = M.qDim p := by
+    M.S0 p * Ring.inverse (M.S0 M.vac) = M.qDim p := by
   have h := M.toVerlindeVacuumRow.S0_ratio p
   rw [M.S0_eq p hp, M.S0_eq M.vac M.vac_mem]
   simpa only [VerlindeVacuumRow.S0, toVerlindeVacuumRow] using h
@@ -140,7 +140,7 @@ theorem S0_ratio_eq_qDim (p : M.Part) (hp : p ∈ M.parts) :
 /-- **The vacuum row as a `1/D`-rescaling of the quantum dimension**, `S₀(λ) = (1/D)·d_q(λ)`, via the
 corpus-proved `VerlindeVacuumRow.S0_eq_smul` (no per-block freedom — the single normalisation `1/D`). -/
 theorem S0_eq_smul (p : M.Part) (hp : p ∈ M.parts) :
-    M.S0 p = (1 / M.D) * M.qDim p := by
+    M.S0 p = Ring.inverse M.D * M.qDim p := by
   have h := M.toVerlindeVacuumRow.S0_eq_smul p
   rw [M.S0_eq p hp]
   simpa only [VerlindeVacuumRow.S0, toVerlindeVacuumRow] using h
@@ -155,10 +155,9 @@ theorem S0_conj (p : M.Part) (hp : p ∈ M.parts) :
 /-- **The twist's chirality law in product form: `θ(λ′)·θ(λ) = 1`.** Derived from the `theta_conj`
 field (`θ_{λ′} = θ_λ⁻¹`) and `θ(λ) ≠ 0`. The bar-involution pairs `V_λ` with its dual `V_{λ′}` so their
 framing anomalies cancel — the modular `T`-matrix's charge-conjugation compatibility. -/
-theorem theta_conj_mul (p : M.Part) (hp : p ∈ M.parts) (hθ : M.theta p ≠ 0) :
-    M.theta (M.conj p) * M.theta p = 1 := by
-  rw [M.theta_conj p hp]
-  exact inv_mul_cancel₀ hθ
+theorem theta_conj_mul (p : M.Part) (hp : p ∈ M.parts) :
+    M.theta (M.conj p) * M.theta p = 1 :=
+  M.theta_conj p hp
 
 /-- **The Verlinde measure** `μ(λ) = S₀(λ)²` of the target MTC. -/
 def verlindeMeasure (p : M.Part) : R := M.S0 p ^ 2
@@ -203,11 +202,13 @@ noncomputable def heckeMTC
   qDim_conj := fun p hp => qDim_conj q p (hsorted p hp)
   theta := Keystone.theta q
   theta_vac := theta_nil q
-  theta_conj := fun p hp => theta_conjugate q p (hsorted p hp)
+  theta_conj := fun p hp => by
+    rw [theta_conjugate q p (hsorted p hp)]
+    exact inv_mul_cancel₀ (zpow_ne_zero _ (by positivity))
   D := D
-  D_ne := ne_of_gt hD
+  D_unit := hD.ne'.isUnit
   D_sq := hDsq
-  S0 := fun p => qDim q p / D
+  S0 := fun p => qDim q p * Ring.inverse D
   S0_eq := fun _ _ => rfl
 
 /-- `Partition.conjugate [] = []` — the empty diagram is self-conjugate (no columns). -/

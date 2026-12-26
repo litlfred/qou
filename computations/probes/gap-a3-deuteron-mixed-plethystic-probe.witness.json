@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-06T06:49:31.758255+00:00",
-  "commitSha": "14f16b7d05582cbc533dfa96bbf9a624c728ae5d",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-24T01:41:25.027357+00:00",
+  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
   "assertions": [
     {
       "name": "mixed_plethystic_m_half_fourth_power_refuted_as_expected",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 44,
   "computation": "gap-a3-deuteron-mixed-plethystic-probe",
   "scriptFile": "gap_a3_deuteron_mixed_plethystic_probe.py",
-  "scriptHash": "b8882b7d567c",
-  "scriptCommitSha": "c360e0a180af341006867c7461edf0279c5837af",
+  "scriptHash": "0621821456d6",
+  "scriptCommitSha": "ee69a8353cc2466c7c0e159720845a44a43efe79",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -44,10 +43,10 @@
   "description": "Refined GAP-A-3 deuteron sub-case: tests P_λ_mixed(D) = m_{1/2}(λ)^4 (PR #1870's C1 raised to 4th power via the Phase-4 (q^{1/2}+q^{-1/2})^{4N} exponent) against the closure target −B(D)/m_e. Per docs/audits/2026-06-05-gap-a3-refined-mixed-plethystic-scope.md.",
   "contentBlock": "def:delta-lambda",
   "data": {
-    "A_D": "23.3528697671839858189466440359889738864013887122817513383720723106129",
+    "A_D": "41.64007976365650729729853080821563864980169895108052908788231220128566",
     "target": "-4.353237901949242454715460190762295046543669840974952707294765736733141",
-    "closure_with_A": "1696.564065809740101311256320514600016679319388307315607618990729526062",
-    "rel_err": "390.7246380791806234891734200353297052587946530224369209907682769632076",
+    "closure_with_A": "3025.112704723901090218178880042813986772227509075447305643214331341771",
+    "rel_err": "695.9109542966515006809783910382545873299455145747386042823422067136052",
     "per_lambda": [
       {
         "partition": [
@@ -55,7 +54,7 @@
         ],
         "m_half_su2": 1,
         "P_lambda_mixed": 1,
-        "term": "0.1798908217125670511978532470978343992022165450432055160800535177045287"
+        "term": "0.1798908217125670511978532470978343992022165450431898698384752310018098"
       },
       {
         "partition": [
@@ -64,7 +63,7 @@
         ],
         "m_half_su2": 5,
         "P_lambda_mixed": 625,
-        "term": "-33.66776438148279612509588623491940613721419526609788702804510419422067"
+        "term": "-33.66776438148279612509588623491940613721419526609579044299249345950742"
       },
       {
         "partition": [
@@ -73,7 +72,7 @@
         ],
         "m_half_su2": 9,
         "P_lambda_mixed": 6561,
-        "term": "99.3884529885393263093877754757420932787943893178329056111352056597061"
+        "term": "99.3884529885393263093877754757420932787943893178247650645395256380559"
       },
       {
         "partition": [
@@ -92,7 +91,7 @@
         ],
         "m_half_su2": 5,
         "P_lambda_mixed": 625,
-        "term": "6.748481809682749276004352290028323074044978279059531173265962940738082"
+        "term": "6.748481809682749276004352290028323074044978279059715909389116991019693"
       },
       {
         "partition": [

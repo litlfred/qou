@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-positive-braid-genus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:positive-braid-genus",
+  "kind": "proposition",
+  "title": "The degree of the Conway polynomial, and the genus of closed positive braids and torus links",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-polygonal-link-type",
+    "papers/quantum-observable-universe/blocks/prop-alexander-theorem"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-positive-braid-genus"
+  ],
+  "tags": [
+    "genus",
+    "seifert-surface",
+    "conway-polynomial",
+    "torus-link",
+    "positive-braid"
+  ],
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.genus_of_positive_braids_and_torus_links",
+  "text": "positive-braid-genus.md",
+  "provenance": "authored"
+}

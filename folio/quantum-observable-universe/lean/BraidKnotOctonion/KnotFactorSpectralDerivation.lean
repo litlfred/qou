@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Field.Defs
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Ring
 
 
@@ -14,17 +15,14 @@ Gram pairing in the Wedderburn (central-idempotent) basis.
 Pre-archimedean.  The narrative states the pairing over the Hecke
 base ring — *"we work over `A = H_n(R, q)`… the identity holds
 exactly in `R`"* — and the Lean now matches: everything below is
-stated over a generic `{R : Type*} [Field R]`.  Nothing here uses
-an ordering, `Real.*`, or any archimedean input; the previous `ℝ`
-was a gratuitous specialisation.
+stated over a generic `{R : Type*} [CommRing R]`.  Nothing here uses
+an ordering, `Real.*`, or any archimedean input.
 
-Why a **field** and not `CommRing` (the `wall-base-ring-minimal`
-adjudication): the Gram pairing is *normalised* by `χ_λ(𝟙)² = d_λ²`,
-where `d_λ = dim V_λ` is the classical dimension, an integer that is
-not a unit of `ℤ[q^{±1}]`.  (This docstring previously said
-`χ_λ(𝟙) = dim_q V_λ`; the character of the identity is the module's
-dimension, `d_λ`.)  So the quotient leaves the Laurent ring and lands
-in its fraction field — `R := ℚ(q)` is the intended base.
+The Gram pairing is *normalised* by `χ_λ(𝟙)² = d_λ²`, where
+`d_λ = dim V_λ` is the classical dimension, an integer that is not a unit
+of `ℤ[q^{±1}]`.  The quotient is written with `Ring.inverse`, which is the
+inverse wherever `d_λ` is a unit; `ℤ[1/n!][q^{±1}]` is enough, and no
+fraction field is needed.  Over a field it is the usual quotient.
 
 ## What the narrative claims (corrected 2026-11-16)
 
@@ -35,8 +33,7 @@ and `Σ_λ w_λ = 1`.  The structure below carries the character data
 abstractly; `knotFactor_of_trivial` records the normalisation
 consequence `a_𝟙 = Σ_λ w_λ`, which equals `1` exactly when the
 weights come from a trace with `τ(𝟙) = 1`.  The
-division is essential, not a restatable Laurent identity, and
-`[Field R]` is the weakest §7c class admitting it.  `R := ℝ` remains
+division asks only that every `d_λ` be a unit.  `R := ℝ` remains
 an instance for archimedean evaluation at the substrate anchor.
 
 LaTeX label: `prop:knot-factor-spectral-form`
@@ -50,7 +47,7 @@ LaTeX label: `prop:knot-factor-spectral-form`
 namespace QOU.BraidKnot
 
 /-- Central-idempotent character expansion of a braid in `H_n(q)`,
-    over the Hecke base ring `R` (§7c: generic; `R := ℚ(q)` is the
+    over the Hecke base ring `R` (§7c: generic; `R := ℤ[1/n!][q^{±1}]` is the
     intended instance, `R := ℝ` the archimedean one). -/
 structure HeckeExpansion (R : Type*) [CommRing R] (n : ℕ) where
   partitions : Finset (List ℕ)
@@ -59,10 +56,10 @@ structure HeckeExpansion (R : Type*) [CommRing R] (n : ℕ) where
   trivial : List ℕ → R                 -- χ_λ(𝟙)
 
 /-- The knot-factor `a_K` as a Gram pairing on the chirality block. -/
-def knotFactor {R : Type*} [Field R] (n : ℕ)
+noncomputable def knotFactor {R : Type*} [CommRing R] (n : ℕ)
     (β β_mirror : HeckeExpansion R n) : R :=
   β.partitions.sum fun p =>
-    β.weight p * (β.c p * β_mirror.c p) / (β.trivial p) ^ 2
+    β.weight p * (β.c p * β_mirror.c p) * Ring.inverse (β.trivial p) ^ 2
 
 /-- Unfolding lemma for `knotFactor` (true by definition; it is the
     rewrite rule `KnotFactorAmphicheiral` uses).  The mathematical
@@ -75,11 +72,11 @@ def knotFactor {R : Type*} [Field R] (n : ℕ)
 --      — Jones, "Hecke algebra representations of braid groups and link
 --      polynomials," Ann. Math. 126 (1987). Verified against the
 --      published version.
-theorem knot_factor_spectral_form {R : Type*} [Field R] (n : ℕ)
+theorem knot_factor_spectral_form {R : Type*} [CommRing R] (n : ℕ)
     (β β_mirror : HeckeExpansion R n) :
     knotFactor n β β_mirror
       = ∑ lam ∈ β.partitions,
-          β.weight lam * (β.c lam * β_mirror.c lam) / (β.trivial lam) ^ 2 :=
+          β.weight lam * (β.c lam * β_mirror.c lam) * Ring.inverse (β.trivial lam) ^ 2 :=
   rfl
 
 /-- **Self-pairing.**  Pairing a braid with itself gives the Plancherel
@@ -91,26 +88,26 @@ theorem knot_factor_spectral_form {R : Type*} [Field R] (n : ℕ)
     summand with `w_λ ≥ 0` is non-negative, which is what makes the
     amphicheiral corollary's sign flip on the alternating block
     observable rather than a convention. -/
-theorem knotFactor_self {R : Type*} [Field R] (n : ℕ)
+theorem knotFactor_self {R : Type*} [CommRing R] (n : ℕ)
     (β : HeckeExpansion R n) :
     knotFactor n β β
-      = ∑ lam ∈ β.partitions, β.weight lam * (β.c lam / β.trivial lam) ^ 2 := by
+      = ∑ lam ∈ β.partitions, β.weight lam * (β.c lam * Ring.inverse (β.trivial lam)) ^ 2 := by
   refine Finset.sum_congr rfl fun lam _ => ?_
-  rw [div_pow]
   ring
 
 /-- **Normalisation.**  If both expansions are those of the identity
-    (`χ_λ(𝟙) = d_λ` on every block, `d_λ ≠ 0`), the knot factor is the
+    (`χ_λ(𝟙) = d_λ` on every block, `d_λ` a unit), the knot factor is the
     total weight `Σ_λ w_λ`.  With `w_λ = τ(e_λ)` that total is
     `τ(𝟙) = 1`.  The old weights `dim_q² V_λ / [n]_q!` fail this, which
     is the defect the 2026-11-16 restatement removes. -/
-theorem knotFactor_of_trivial {R : Type*} [Field R] (n : ℕ)
+theorem knotFactor_of_trivial {R : Type*} [CommRing R] (n : ℕ)
     (β β_mirror : HeckeExpansion R n)
     (hβ : ∀ lam ∈ β.partitions, β.c lam = β.trivial lam)
     (hβm : ∀ lam ∈ β.partitions, β_mirror.c lam = β.trivial lam)
-    (hd : ∀ lam ∈ β.partitions, β.trivial lam ≠ 0) :
+    (hd : ∀ lam ∈ β.partitions, IsUnit (β.trivial lam)) :
     knotFactor n β β_mirror = ∑ lam ∈ β.partitions, β.weight lam := by
   refine Finset.sum_congr rfl fun lam hlam => ?_
-  rw [hβ lam hlam, hβm lam hlam, ← sq, mul_div_assoc, div_self (pow_ne_zero 2 (hd lam hlam)), mul_one]
+  rw [hβ lam hlam, hβm lam hlam, ← sq, mul_assoc, ← mul_pow,
+    Ring.mul_inverse_cancel _ (hd lam hlam), one_pow, mul_one]
 
 end QOU.BraidKnot

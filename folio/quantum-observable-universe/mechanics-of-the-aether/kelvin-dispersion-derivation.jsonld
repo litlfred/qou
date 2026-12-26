@@ -12,7 +12,7 @@
   ],
   "label": "prop:kelvin-dispersion-derivation",
   "kind": "proposition",
-  "title": "Kelvin wave dispersion from the $q$-Laplacian eigenvalue problem",
+  "title": "Eigenvalues of the $q$-Laplacian and the $q$-deformed Kelvin-wave model",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-navier-stokes",
     "papers/quantum-observable-universe/blocks/prop-vortex-filament-q-laplacian"

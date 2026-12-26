@@ -87,7 +87,7 @@ import json
 import pathlib
 
 from mpmath import (cos, exp, fabs, im, log, mp, mpc, mpf, nstr, pi, polylog,
-                    polyroots, re)
+                    re, sqrt)
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -96,13 +96,36 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import real_roots_mp  # noqa: E402
 
 set_compute_dps()
 
 
 def roots_x(x):
-    return list(polyroots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x],
-                          maxsteps=500, extraprec=1000))
+    """Exact closed-form Cardano roots of x*y^3 - (x^2+1)*y^2 + (x^2+x+1)*y - x = 0 (sdx8)."""
+    dps = mp.dps
+    with mp.workdps(dps + 25):
+        a = mpc(x)
+        b = -(a ** 2 + 1)
+        c = a ** 2 + a + 1
+        d = -a
+        shift = b / (3 * a)
+        p = (3 * a * c - b ** 2) / (3 * a ** 2)
+        q = (2 * b ** 3 - 9 * a * b * c + 27 * a ** 2 * d) / (27 * a ** 3)
+        disc = (q / 2) ** 2 + (p / 3) ** 3
+        s = sqrt(disc)
+        u3_a, u3_b = -q / 2 + s, -q / 2 - s
+        u3 = u3_a if abs(u3_a) >= abs(u3_b) else u3_b
+        if u3 == 0:
+            ts = [mpc(0), mpc(0), mpc(0)]
+        else:
+            u = u3 ** (mpf(1) / 3)
+            v = -p / (3 * u)
+            w = mpc(-mpf(1) / 2, sqrt(3) / 2)
+            w2 = mpc(-mpf(1) / 2, -sqrt(3) / 2)
+            ts = [u + v, w * u + w2 * v, w2 * u + w * v]
+        res = [t - shift for t in ts]
+    return [+r for r in res]
 
 
 def V(x, y):
@@ -233,8 +256,8 @@ def main():
     p, q, r = mpf(2), mpf(-1), mpf(-1)
     disc = 18 * p * q * r - 4 * p ** 3 * r + p ** 2 * q ** 2 - 4 * q ** 3 - 27 * r ** 2
     Yc = sorted([-1 - 2 * cos(2 * pi * k / 7) for k in (1, 2, 3)])
-    Rc = sorted([re(t) for t in polyroots([mpf(1), mpf(2), mpf(-1), mpf(-1)],
-                                          maxsteps=400, extraprec=800)])
+    # Exact algebraic real roots of y^3 + 2y^2 - y - 1 over Q (exact_algebraic, sdx8)
+    Rc = real_roots_mp([1, 2, -1, -1])
     root_err = max(fabs(a - b) for a, b in zip(Yc, Rc))
     tot = sum(re(polylog(2, y) + 2 * polylog(2, -y) + log(-y) ** 2) for y in Yc)
     id_err = fabs(tot + pi ** 2 / 2)

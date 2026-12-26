@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a QOU whose Reeb bundle $\xi$ over the closed surface $\mathcal{S}$ has class $[\xi] \in H^1(\mathcal{S}, \mathbb{G}_m)$ and first obstruction $\kappa_0 = c_1(\xi) = e(\xi) \in H^2(\mathcal{S}, \mathbb{Z})$, and suppose $\xi$ is the unit tangent bundle of $\mathcal{S}$. Then $\kappa_0[\mathcal{S}] = \chi_{\mathrm{eu}}(\mathcal{S})$ by Poincaré--Hopf ([QU-to-QOU](#thm:qu-to-qou), item 2). The hypothesis is not supplied by the [Reeb bundle](#def:reeb-bundle) $\mathcal{R}_p$, which is the Hopf fibration over the fibre $\mathcal{S}_p \cong S^2$ with Euler number $-1$. For the Descartes universe it holds for the link of the canonical cone over Bring's curve, $UT(\Sigma_4)$, with Euler number $-6$ ([the cone link](#lem:bring-cone-reeb-quaternionic-twist)). The integer that controls the Kummer tower is therefore $\chi_{\mathrm{eu}}(\mathcal{S})$, a topological Euler characteristic, and not the categorical trace $\mathrm{tr}(\mathrm{id}_A)$ ([the three Euler characteristics](#rem:three-euler-characteristics)).
+Let $(\mathbf{C}, A, \tau)$ be a QOU whose Reeb bundle $\xi$ over the closed surface $\mathcal{S}$ has class $[\xi] \in H^1(\mathcal{S}, \mathbb{G}_m)$ and first obstruction $\kappa_0 = c_1(\xi) = e(\xi) \in H^2(\mathcal{S}, \mathbb{Z})$, and suppose $\xi$ is the unit tangent bundle of $\mathcal{S}$. Then $\kappa_0[\mathcal{S}] = \chi_{\mathrm{eu}}(\mathcal{S})$ by Poincaré--Hopf ([structural properties of a QOU](#thm:qu-to-qou), item 2). The hypothesis is not supplied by the [Reeb bundle](#def:reeb-bundle) $\mathcal{R}_p$, which is the Hopf fibration over the fibre $\mathcal{S}_p \cong S^2$ with Euler number $-1$. For the Descartes universe it holds for the link of the canonical cone over Bring's curve, $UT(\Sigma_4)$, with Euler number $-6$ ([the cone link](#lem:bring-cone-reeb-quaternionic-twist)). The integer that controls the Kummer tower is therefore $\chi_{\mathrm{eu}}(\mathcal{S})$, a topological Euler characteristic, and not the categorical trace $\mathrm{tr}(\mathrm{id}_A)$ ([the three Euler characteristics](#rem:three-euler-characteristics)).
 
 For any integer $n \geq 1$, the Kummer exact sequence
 
@@ -27,7 +27,7 @@ $$
   H^2(\mathcal{S}, \mu_n) \cong \mathbb{Z}/n,
 $$
 
-which is the obstruction to an $n$-th root of $\xi$ ([QU-to-QOU](#thm:qu-to-qou), item 3).
+which is the obstruction to an $n$-th root of $\xi$ ([structural properties of a QOU](#thm:qu-to-qou), item 3).
 
 The resulting class is nonzero if and only if $n \nmid \kappa_0$, that is, if and only if $\xi$ has no $n$-th root. For any QOU with $\chi_{\mathrm{eu}}(\mathcal{S}) \neq 0$:
 

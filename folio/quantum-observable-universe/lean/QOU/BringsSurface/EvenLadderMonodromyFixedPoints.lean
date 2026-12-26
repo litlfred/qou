@@ -10,10 +10,12 @@ exactly for `k = 1, 2, 3`. That is a *necessary* condition for the Milnor fibre 
 `2k`-th root of unity) to embed in Bring's surface `Σ₄` with `h` extending to an automorphism
 `g ∈ Aut(Σ₄) = S₅`. Is it sufficient? **No, for `k = 2, 3`.**
 
-**Fixed points on the fibre (proved here, over any field of characteristic `≠ 2`).**
+**Fixed points on the fibre (proved here, over any commutative ring in which `2` and
+`ζ^j − 1` are not zero divisors).**
 For `0 < j < 2k`, `h^j(z,w) = ((−1)^j z, ζ^j w)` with `ζ^j ≠ 1`:
 * `j` odd: no fixed point on `F_k` (`fibre_fixed_odd`);
-* `j` even: exactly the two points `(±1, 0)` (`fibre_fixed_even`).
+* `j` even: exactly the points `(z, 0)` with `z² = 1` (`fibre_fixed_even_iff_sq`), which are the two
+  points `(±1, 0)` when the ring has no zero divisors (`fibre_fixed_even`).
 
 **Fixed points on `Σ₄` (cited, not formalised).** `S₅` acts on `Σ₄` with signature
 `(0; 2, 4, 5)` (Bring's surface; Riemann–Hurwitz `6 = 120(−2 + 1/2 + 3/4 + 4/5)`). By the
@@ -43,45 +45,42 @@ import Mathlib.Tactic
 
 namespace QOU.BringsSurface.EvenLadderMonodromyFixedPoints
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Odd powers of the monodromy fix no point of the fibre `z² + w^{2k} = 1`. -/
-theorem fibre_fixed_odd (h2 : (2 : K) ≠ 0) (k : ℕ) (c z w : K) (hc : c ≠ 1)
+theorem fibre_fixed_odd [Nontrivial K] (h2 : (2 : K) ∈ nonZeroDivisors K) (k : ℕ) (c z w : K)
+    (hc : c - 1 ∈ nonZeroDivisors K)
     (hF : z ^ 2 + w ^ (2 * k) = 1) (hk : 1 ≤ k) (hz : -z = z) (hw : c * w = w) : False := by
   have hz0 : z = 0 := by
     have : 2 * z = 0 := by linear_combination -hz
-    rcases mul_eq_zero.1 this with h | h
-    · exact absurd h h2
-    · exact h
+    exact (mul_left_mem_nonZeroDivisors_eq_zero_iff h2).mp this
   have hw0 : w = 0 := by
     have : (c - 1) * w = 0 := by linear_combination hw
-    rcases mul_eq_zero.1 this with h | h
-    · exact absurd (sub_eq_zero.1 h) hc
-    · exact h
+    exact (mul_left_mem_nonZeroDivisors_eq_zero_iff hc).mp this
   subst hz0; subst hw0
   have : (0 : K) ^ (2 * k) = 0 := zero_pow (by omega)
   rw [this] at hF; norm_num at hF
 
-/-- Even powers fix exactly the two points `(±1, 0)`. -/
-theorem fibre_fixed_even (k : ℕ) (hk : 1 ≤ k) (c z w : K) (hc : c ≠ 1)
-    (hF : z ^ 2 + w ^ (2 * k) = 1) :
-    c * w = w ↔ (w = 0 ∧ (z = 1 ∨ z = -1)) := by
+/-- Even powers fix exactly the points `(z, 0)` with `z² = 1`. -/
+theorem fibre_fixed_even_iff_sq (k : ℕ) (hk : 1 ≤ k) (c z w : K)
+    (hc : c - 1 ∈ nonZeroDivisors K) (hF : z ^ 2 + w ^ (2 * k) = 1) :
+    c * w = w ↔ (w = 0 ∧ z ^ 2 = 1) := by
   constructor
   · intro hw
-    have hw0 : w = 0 := by
-      have : (c - 1) * w = 0 := by linear_combination hw
-      rcases mul_eq_zero.1 this with h | h
-      · exact absurd (sub_eq_zero.1 h) hc
-      · exact h
-    refine ⟨hw0, ?_⟩
+    have h0 : (c - 1) * w = 0 := by linear_combination hw
+    have hw0 : w = 0 := (mul_left_mem_nonZeroDivisors_eq_zero_iff hc).mp h0
     subst hw0
-    have : (0 : K) ^ (2 * k) = 0 := zero_pow (by omega)
-    rw [this, add_zero] at hF
-    have : (z - 1) * (z + 1) = 0 := by linear_combination hF
-    rcases mul_eq_zero.1 this with h | h
-    · exact Or.inl (sub_eq_zero.1 h)
-    · exact Or.inr (eq_neg_of_add_eq_zero_left h)
+    rw [zero_pow (by omega), add_zero] at hF
+    exact ⟨rfl, hF⟩
   · rintro ⟨rfl, -⟩; simp
+
+/-- Without zero divisors, even powers fix exactly the two points `(±1, 0)`. (In `ℤ/8` the points
+`(±3, 0)` are fixed as well, so the hypothesis is needed.) -/
+theorem fibre_fixed_even [NoZeroDivisors K] (k : ℕ) (hk : 1 ≤ k) (c z w : K) (hc : c ≠ 1)
+    (hF : z ^ 2 + w ^ (2 * k) = 1) :
+    c * w = w ↔ (w = 0 ∧ (z = 1 ∨ z = -1)) := by
+  rw [fibre_fixed_even_iff_sq k hk c z w
+    (mem_nonZeroDivisors_of_ne_zero (sub_ne_zero.mpr hc)) hF, sq_eq_one_iff]
 
 /-- The point `(1, 0)` lies on every fibre. -/
 theorem one_zero_on_fibre (k : ℕ) (hk : 1 ≤ k) : (1 : K) ^ 2 + (0 : K) ^ (2 * k) = 1 := by

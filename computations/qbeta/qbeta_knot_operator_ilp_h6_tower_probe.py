@@ -274,7 +274,7 @@ def main() -> int:
     sub = [(lab, w) for lab, w in feas if all(g in (0, 1) for g, _ in w)]
     print(f"   of which H_3-only (gens 0,1) : {len(sub)}")
 
-    def argmin(d):
+    def min_entries(d):
         m = min(d.values())
         return m, sorted(l for l, v in d.items() if abs(v - m) <= TIE_TOL)
 
@@ -293,9 +293,9 @@ def main() -> int:
         fs = {l: e_all[l] for l, w in sub if len(w) == n}
         if not fa:
             continue
-        ma, _ = argmin(fa)
+        ma, _ = min_entries(fa)
         if fs:
-            ms, _ = argmin(fs)
+            ms, _ = min_entries(fs)
             same = abs(ma - ms) <= TIE_TOL
             survives &= same
             print(f"   {n:>4} {len(fa):>9} {mp.nstr(ma, 16):>22} {len(fs):>12}"
@@ -319,8 +319,8 @@ def main() -> int:
         fs = {l: e_all[l] for l, w in sub if len(w) == n}
         if not fa or not fs:
             continue
-        ma, aa = argmin(fa)
-        ms, asb = argmin(fs)
+        ma, aa = min_entries(fa)
+        ms, asb = min_entries(fs)
         print(f"   length {n}: H_6 min {mp.nstr(ma,14)} by {aa[:2]}")
         print(f"             H_3 min {mp.nstr(ms,14)} by {asb[:2]}"
               f"   gap {mp.nstr(ms - ma, 10)}")

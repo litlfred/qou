@@ -3,12 +3,12 @@
   "description": "\u03ba\u2192u re-basing test: one-scale map fails; colored Jones essential-singularity/divergent vs Q_\u03b2 regular \u21d2 f-map is resurgence, not coefficient re-basing. + nucleon volumes.",
   "audit_only": true,
   "tier": "structural-exact (re-basing prune + volume identities; no QOU fit)",
-  "computedAt": "2026-07-07T14:50:20.906959+00:00",
-  "commitSha": "e3ff35e4d12410fd8dd49a33c94f74d966c79133",
+  "computedAt": "2026-12-22T22:13:45.333148+00:00",
+  "commitSha": "8cef39186ba1f770ba5e98021c7443a4c3b5c131",
   "engine": "mpmath",
   "engineVersion": "1.3.0",
   "scriptFile": "qbeta_fmap_ohtsuki_rebasing_test.py",
-  "scriptHash": "fe880b1da172",
+  "scriptHash": "bda23a5aee2c",
   "assertions": [
     {
       "name": "vol41_recovered",

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-28T21:43:07.598816+00:00",
-  "commitSha": "622d65b23de5cf9dd5d1beea3a079de0d144ee77",
+  "computedAt": "2026-12-23T05:19:49.899194+00:00",
+  "commitSha": "c30100697f07bbae157cedbfcd18109aba629585",
   "assertions": [
     {
       "name": "symm_group_drinfeld_kohno_jm_and_casimir_n3_4_5",
@@ -38,19 +38,19 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 17,
   "computation": "drinfeld-kohno-braid-to-chord-jet",
   "scriptFile": "drinfeld_kohno_braid_to_chord_jet_probe.py",
-  "scriptHash": "afc6fde75c67",
-  "scriptCommitSha": "ba17978236a4bd34187314749b1e88145ea78716",
+  "scriptHash": "fa21eac57558",
+  "scriptCommitSha": "c30100697f07bbae157cedbfcd18109aba629585",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

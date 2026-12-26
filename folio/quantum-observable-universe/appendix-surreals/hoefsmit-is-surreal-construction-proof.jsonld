@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-is-surreal-construction",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
-    "papers/quantum-observable-universe/blocks/def-sign-sequence-of-braid"
+    "papers/quantum-observable-universe/blocks/def-sign-sequence-of-braid",
+    "papers/quantum-observable-universe/blocks/thm-conway-gonshor-sign-expansion"
   ],
   "cites": [
     "references/gonshor1986",

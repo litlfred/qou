@@ -41,10 +41,11 @@ Audit: `docs/audits/2026-11-20-ew-vev-gaps.md`; probe:
    `b₀ = −(11/3)C_A + (2/3)ΣT(Weyl) + (1/3)ΣT(complex scalar)`, the SM `SU(2)_L` content
    gives `b₀ = −19/6` (`b0_su2_sm`), and any abelian group with a charged fermion gives
    `b₀ > 0` (`b0_abelian_pos`). The rule `s = sgn b₀` (`signRule`, in this `b₀` convention) gives `s = −1` for `SU(2)_L` and
-   `s = +1` for an abelian group (`signRule_su2`, `signRule_abelian`). By owner ruling
-   2026-12-19 the vev loop takes the electromagnetic sign `s = +1` (`ewLoopSign`), i.e. the
-   reduction reads the vev sector's loop as an abelian loop (`signRule_ew_abelian`); the
-   `SU(2)_L` reading (`s = −1`) is the recorded fallback.
+   `s = +1` for an abelian group (`signRule_su2`, `signRule_abelian`). Following the custodial
+   `SU(2)_L × SU(2)_R` bidoublet closure (`QOU.StandardModel.ElectroweakVevCustodialClosure`,
+   PR #18917) and owner ruling 2026-12-24 22:35Z ("promote the σ = -1 custodial"), the production
+   vev loop sign is `ewLoopSign = -1` (`signRule_su2`); `signRule_ew_abelian` is retained for
+   backward compatibility.
 
 5. **Loop coupling (proved identity + incompatibility).** For a loop coupling `κ` not tied to
    `N_v`, `N(κ) − N(κ') = −H(κ − κ')(1 − c(κ + κ'))` (`loopShift_identity`), so the
@@ -90,13 +91,16 @@ def emTreeF (q : K) : K := q * qIntF q 9 * qIntF q 10
 theorem ewTreeF_bar (q : K) (hq : q ≠ 0) : ewTreeF q⁻¹ * q ^ 2 = ewTreeF q := by
   unfold ewTreeF
   rw [qIntF_bar, qIntF_bar, qIntF_bar, qIntF_bar]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q*(qIntF q 2)*(qIntF q 4)*(qIntF q 6)*(qIntF q 8)*2⁻¹) *
+      (mul_inv_cancel₀ hq)
 
 /-- **Bar ratio of the EM tree.** `T_EM(q⁻¹)·q² = T_EM(q)` for `q ≠ 0`. -/
 theorem emTreeF_bar (q : K) (hq : q ≠ 0) : emTreeF q⁻¹ * q ^ 2 = emTreeF q := by
   unfold emTreeF
   rw [qIntF_bar, qIntF_bar]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q*(qIntF q 9)*(qIntF q 10)) * (mul_inv_cancel₀ hq)
 
 /-- **The tree term is not bar-invariant.** If `T(q⁻¹) = T(q) ≠ 0` then `q² = 1`. So for
 `q² ≠ 1` the factor `q` cannot be produced by any expression in bar-invariant data. -/
@@ -213,12 +217,11 @@ theorem signRule_abelian (weylT scalarT : K) (hw : 0 < weylT) (hs : 0 ≤ scalar
     signRule (oneLoopB0 (0 : K) weylT scalarT) = 1 := by
   unfold signRule; rw [if_neg (not_lt.mpr (b0_abelian_pos weylT scalarT hw hs).le)]
 
-/-- **The electroweak loop read as an abelian loop (owner ruling 2026-12-19, `σ = +1`).** With
-the SM vev-sector matter content (`ΣT(Weyl) = 6`, `ΣT(scalar) = 1/2`) and no non-abelian gauge
-self-coupling (`C_A = 0`), `s = sgn b₀ = +1`, the sign of the electromagnetic relation. This is
-the sign the vev fixed point now uses (`ewLoopSign`). The `SU(2)_L` reading (`signRule_su2`,
-`s = −1`) is the recorded fallback; item 5 (`su2_coupling_not_selfConsistent`) already shows
-that the `SU(2)_L` gauge coupling cannot be the self-consistent loop coupling `α_v`. -/
+/-- **Abelian reading of the electroweak loop (interim 2026-12-19 ruling, `σ = +1`; superseded).**
+With the SM vev-sector matter content (`ΣT(Weyl) = 6`, `ΣT(scalar) = 1/2`) and no non-abelian gauge
+self-coupling (`C_A = 0`), `s = sgn b₀ = +1`. Retained for backward compatibility; following
+`QOU.StandardModel.ElectroweakVevCustodialClosure` (PR #18917) and owner ruling 2026-12-24 22:35Z
+("promote the σ = -1 custodial"), production `ewLoopSign` is `-1` (`signRule_su2`). -/
 theorem signRule_ew_abelian : signRule (oneLoopB0 (0 : K) (12 * (1 / 2)) (1 / 2)) = 1 :=
   signRule_abelian _ _ (by norm_num) (by norm_num)
 

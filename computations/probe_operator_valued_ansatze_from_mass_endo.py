@@ -48,6 +48,7 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math
+import mpmath as mp
 import sys
 from pathlib import Path
 
@@ -82,84 +83,88 @@ def main() -> int:
     # for the anti-staleness drift validator).
     upstream = w.add_upstream(HERE / UPSTREAM)
 
-    scalar_sq_total = 0.0
-    op_sq_total = 0.0
-    n_blocks = 0
-    n_nonscalar = 0
-    per_block = []
+    with mp.workdps(max(70, mp.mp.dps)):
+        scalar_sq_total = mp.mpf(0)
+        op_sq_total = mp.mpf(0)
+        n_blocks = 0
+        n_nonscalar = 0
+        per_block = []
 
-    for lam_str, info in upstream["results_per_lambda"].items():
-        for pair_key, A in info["A_per_pair"].items():
-            n_blocks += 1
-            fro = float(A["frobenius_norm"])   # ‖A‖_F
-            tr = float(A["trace"])             # tr(A)
-            d_mu = int(A["d_mu"])
-            d_nu = int(A["d_nu"])
-            dd = d_mu * d_nu
-            A_F2 = fro * fro
-            scalar_F2 = (tr * tr) / dd         # ‖A_scalar‖_F²
-            op_F2 = A_F2 - scalar_F2           # ‖Δ_op‖_F² (Pythagoras)
-            if op_F2 < 0.0:
-                # Guard tiny negative from float round-off.
-                op_F2 = 0.0
-            scalar_sq_total += scalar_F2
-            op_sq_total += op_F2
-            is_scalar = bool(A.get("is_scalar_multiple_of_id", False))
-            if not is_scalar:
-                n_nonscalar += 1
-            per_block.append({
-                "lambda": lam_str,
-                "mu_nu": pair_key,
-                "d_mu": d_mu,
-                "d_nu": d_nu,
-                "A_frobenius": fro,
-                "trace": tr,
-                "scalar_frobenius": math.sqrt(scalar_F2),
-                "op_frobenius": math.sqrt(op_F2),
-                "is_scalar": is_scalar,
-            })
+        for lam_str, info in upstream["results_per_lambda"].items():
+            for pair_key, A in info["A_per_pair"].items():
+                n_blocks += 1
+                fro = mp.mpf(str(A["frobenius_norm"]))   # ‖A‖_F
+                tr = mp.mpf(str(A["trace"]))             # tr(A)
+                d_mu = int(A["d_mu"])
+                d_nu = int(A["d_nu"])
+                dd = d_mu * d_nu
+                A_F2 = fro * fro
+                scalar_F2 = (tr * tr) / dd               # ‖A_scalar‖_F²
+                op_F2 = A_F2 - scalar_F2                 # ‖Δ_op‖_F² (Pythagoras)
+                if op_F2 < 0:
+                    op_F2 = mp.mpf(0)
+                scalar_sq_total += scalar_F2
+                op_sq_total += op_F2
+                is_scalar = bool(A.get("is_scalar_multiple_of_id", False))
+                if not is_scalar:
+                    n_nonscalar += 1
+                per_block.append({
+                    "lambda": lam_str,
+                    "mu_nu": pair_key,
+                    "d_mu": d_mu,
+                    "d_nu": d_nu,
+                    "A_frobenius": mp.nstr(fro, 50),
+                    "trace": mp.nstr(tr, 50),
+                    "scalar_frobenius": mp.nstr(mp.sqrt(scalar_F2), 50),
+                    "op_frobenius": mp.nstr(mp.sqrt(op_F2), 50),
+                    "is_scalar": is_scalar,
+                })
 
-    scalar_agg = math.sqrt(scalar_sq_total)
-    op_agg = math.sqrt(op_sq_total)
-    total_F = math.sqrt(scalar_sq_total + op_sq_total)
-    ratio_op_total = op_agg / total_F
+        scalar_agg = mp.sqrt(scalar_sq_total)
+        op_agg = mp.sqrt(op_sq_total)
+        total_F = mp.sqrt(scalar_sq_total + op_sq_total)
+        ratio_op_total = op_agg / total_F
+        scalar_agg_str = mp.nstr(scalar_agg, 50)
+        op_agg_str = mp.nstr(op_agg, 50)
+        total_F_str = mp.nstr(total_F, 50)
+        ratio_op_total_str = mp.nstr(ratio_op_total, 50)
 
     print(f"  n_blocks total                 = {n_blocks}")
     print(f"  n_nonscalar                    = {n_nonscalar}")
-    print(f"  scalar-approximation Frobenius = {scalar_agg:.4f}")
-    print(f"  operator-valued Frobenius      = {op_agg:.4f}")
-    print(f"  total Frobenius (sqrt s²+o²)   = {total_F:.4f}")
-    print(f"  ratio op/total                 = {ratio_op_total:.4f}")
+    print(f"  scalar-approximation Frobenius = {mp.nstr(scalar_agg, 5)}")
+    print(f"  operator-valued Frobenius      = {mp.nstr(op_agg, 5)}")
+    print(f"  total Frobenius (sqrt s²+o²)   = {mp.nstr(total_F, 5)}")
+    print(f"  ratio op/total                 = {mp.nstr(ratio_op_total, 4)}")
 
     w.add_data("n_blocks", n_blocks)
     w.add_data("n_nonscalar_blocks", n_nonscalar)
     w.add_data("n_scalar_blocks", n_blocks - n_nonscalar)
-    w.add_data("scalar_frobenius_aggregate", scalar_agg)
-    w.add_data("operator_frobenius_aggregate", op_agg)
-    w.add_data("total_frobenius", total_F)
-    w.add_data("ratio_op_over_total", ratio_op_total)
+    w.add_data("scalar_frobenius_aggregate", scalar_agg_str)
+    w.add_data("operator_frobenius_aggregate", op_agg_str)
+    w.add_data("total_frobenius", total_F_str)
+    w.add_data("ratio_op_over_total", ratio_op_total_str)
     w.add_data("decomposition", "A = A_scalar + Delta_op; A_scalar = tr(A)/(d_mu d_nu) * I")
     w.add_data("per_block", per_block)
 
     # Cross-check assertions vs the cited aggregate figures.
     w.add_assertion(
         name="scalar_approximation_frobenius",
-        computed=round(scalar_agg, 3),
-        expected=3.517,
+        computed=scalar_agg_str,
+        expected="3.517",
         tolerance=5e-3,
         source="rem:operator-valued-magnitude-budget cites scalar Frobenius 3.517",
     )
     w.add_assertion(
         name="operator_valued_frobenius",
-        computed=round(op_agg, 3),
-        expected=3.603,
+        computed=op_agg_str,
+        expected="3.603",
         tolerance=5e-3,
         source="rem:operator-valued-magnitude-budget cites operator Frobenius 3.603",
     )
     w.add_assertion(
         name="ratio_op_over_total",
-        computed=round(ratio_op_total, 2),
-        expected=0.72,
+        computed=ratio_op_total_str,
+        expected="0.72",
         tolerance=5e-3,
         source=(
             "rem:operator-valued-magnitude-budget cites ratio 0.72 = "

@@ -111,7 +111,7 @@ def main():
             "cumulative_ppb_on_m_mu": fmt(cumulative / R * mp.mpf(10) ** 9),
             "over_needed_abs": fmt(v / abs(delta_needed_abs)),
         }
-    trunc_total = R + cumulative
+    kappa5_total = R + cumulative
 
     # --- exact log J_N at the two integers bracketing N_eff ---------------
     Nlo = int(mp.floor(Neff))
@@ -128,17 +128,39 @@ def main():
                            for e in exact.values())
 
     # --- effect on the muon q0 pin (CAL-2 NOT changed) --------------------
-    def carrier(qq, with_corr):
-        h = 1 - 1 / qq
-        Ne = 2 * pi / h ** 2
-        val = vol / h ** 2
-        if with_corr:
-            val += mp.mpf(3) / 2 * mp.log(Ne) + c0 + sum(
-                k / Ne ** n for n, k in kappa.items())
-        return val
+    from fractions import Fraction
+    from flint import acb, arb, fmpq
+    from certified_roots import bracket_real_root
 
-    q_bare = mp.findroot(lambda x: carrier(x, False) - r_exp, q)  # measured-inverse: target is the measured ratio r_exp
-    q_corr = mp.findroot(lambda x: carrier(x, True) - r_exp, q)  # measured-inverse: target is the measured ratio r_exp
+    # Bare carrier vol / (1 - 1/q)^2 = r_exp solves in closed form:
+    q_bare = 1 / (1 - mp.sqrt(vol / r_exp))
+
+    # Corrected carrier is strictly decreasing in q > 1; enclose the unique
+    # root in [105/100, 120/100] with Arb ball arithmetic at 70 dps.
+    r_exp_frac = Fraction(MASS_RATIO_MU_E_STR)
+
+    def _corr_arb(qq):
+        pi_a = arb.pi()
+        s3_a = arb(3).sqrt()
+        vol_a = 2 * acb(arb(1) / 2, s3_a / 2).polylog(2).imag
+        h_a = 1 - 1 / qq
+        Ne_a = 2 * pi_a / (h_a * h_a)
+        k_a = (
+            11 * s3_a * pi_a / 108,
+            2 * pi_a ** 2 / 27,
+            1081 * s3_a * pi_a ** 3 / 21870,
+            98 * pi_a ** 4 / 729,
+            arb(110011) * s3_a * pi_a ** 5 / 688905,
+        )
+        val_a = (
+            vol_a / (h_a * h_a)
+            + arb(3) / 2 * Ne_a.log()
+            - arb(3).log() / 4
+            + sum(k_a[i] / Ne_a ** (i + 1) for i in range(5))
+        )
+        return val_a - arb(fmpq(r_exp_frac.numerator, r_exp_frac.denominator))
+
+    q_corr = bracket_real_root(_corr_arb, Fraction(105, 100), Fraction(120, 100), dps=70)
     pin_shift_ppb = (q_corr / q_bare - 1) * mp.mpf(10) ** 9
     bare_vs_proton_ppb = (q_bare / q - 1) * mp.mpf(10) ** 9
 
@@ -180,9 +202,9 @@ def main():
         "N_eff_2pi_over_hbar_q_sq": fmt(Neff),
         "leading_term_minus_carrier": fmt(lead_check),
         "terms": rows,
-        "truncation_through_kappa5_ratio": fmt(trunc_total),
+        "truncation_through_kappa5_ratio": fmt(kappa5_total),
         "truncation_through_kappa5_ppb_vs_codata": fmt(
-            (trunc_total / r_exp - 1) * mp.mpf(10) ** 9),
+            (kappa5_total / r_exp - 1) * mp.mpf(10) ** 9),
     })
     b.add_data("exact_kashaev_at_bracketing_integers", exact)
     b.add_data("muon_pin_effect_if_cal2_were_the_truncation", {

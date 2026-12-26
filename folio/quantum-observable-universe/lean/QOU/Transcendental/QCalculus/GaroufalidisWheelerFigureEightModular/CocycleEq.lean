@@ -30,9 +30,9 @@ theorem cocycle_AvU_eq_V (γ : SL(2, ℤ)) {z u τ : ℂ} (hτ : 0 < τ.im) :
     intro z u τ hτ
     have h0 : τ ≠ 0 := fun h => by simp [h] at hτ
     have hT : jfac T τ = 1 := by simp [jfac, T]
-    have hT' : actT T τ = τ + 1 := by simp [actT, jfac, T]
+    have hT' : actT T τ = τ + 1 := by simp [actT, nfac, jfac, T]
     have hS : jfac S τ = τ := by simp [jfac, S]
-    have hS' : actT S τ = -1 / τ := by simp [actT, jfac, S]
+    have hS' : actT S τ = -1 / τ := by simp [actT, nfac, jfac, S]
     have hu : ∀ j : ℂ, j⁻¹ • u = u / j := fun j => by rw [smul_eq_mul]; ring
     unfold AvM Delta slash
     rw [hT, hT', hS, hS', hu, hu, div_one, div_one]

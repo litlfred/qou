@@ -80,7 +80,14 @@
       "passed": true
     }
   ],
-  "durationMs": 31490,
+  "durationMs": 201427,
   "reproduce": "python3 -u computations/probes/h2plus/certify_c1.py",
-  "allPassed": true
+  "allPassed": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: certified Born-Oppenheimer H2+ separated/Ritz rational intervals in atomic units",
+  "engine": "python",
+  "computedAt": "2026-12-23T08:52:01.289204+00:00",
+  "scriptFile": "certify_c1.py",
+  "scriptHash": "158e3c14cb60",
+  "commitSha": "ec3132db3eed6f56281a3f7f951e50cbec8b7f46"
 }

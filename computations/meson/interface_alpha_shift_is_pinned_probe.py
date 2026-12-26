@@ -65,7 +65,7 @@ from _precision import set_compute_dps  # noqa: E402
 from hecke_characters import partitions_of, standard_young_tableaux  # noqa: E402
 
 set_compute_dps()
-mp.mp.dps = 300  # dynamic range: entries ~q^{-1}, words to 9 letters, q to 1e-8
+_WORK_DPS = 300  # dynamic range: entries ~q^{-1}, words to 9 letters, q to 1e-8
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -128,7 +128,8 @@ def chi(shape, word, q):
 # Valuation at q = 0, as a log-log slope over three decades
 # ──────────────────────────────────────────────────────────────────────
 
-_DECADES = [mp.mpf(10) ** -6, mp.mpf(10) ** -7, mp.mpf(10) ** -8]
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    _DECADES = [mp.mpf(10) ** -6, mp.mpf(10) ** -7, mp.mpf(10) ** -8]
 
 
 def valuation(shape, word):
@@ -202,6 +203,11 @@ DEUTERON_EXPONENT = 40    # exponent of u in D(u) at Z = N = 1
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 74)
     print("Is the interface pinned upstream?  α_shift is a VALUATION, not a magnitude")
     print("=" * 74)

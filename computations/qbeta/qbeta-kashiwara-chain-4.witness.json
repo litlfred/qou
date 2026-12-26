@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:46:07.207228+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-23T02:32:50.163130+00:00",
+  "commitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
   "assertions": [
     {
       "name": "chain_4_literal_kashiwara_at_least_one_passes_10_ppm",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 77,
   "computation": "qbeta-kashiwara-chain-4",
   "scriptFile": "qbeta_kashiwara_chain_4.py",
-  "scriptHash": "8dab055b3ecd",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "d17a7b81fbc2",
+  "scriptCommitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,8 +25,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -52,37 +52,37 @@
     "per_candidate_results": {
       "1. Demazure (2,1) char = -2·[3]_q": {
         "computed": "-6.08741241706504397880403867135",
-        "err_ppm": 2457863.397208171,
+        "err_ppm": "2457863.39720817080923420319136",
         "passed": false
       },
       "2. SYT(2,1) major-index sum -(q + q²)": {
         "computed": "-2.34203103691814473886147360915",
-        "err_ppm": 330355.6327122134,
+        "err_ppm": "330355.632712213401901354465519",
         "passed": false
       },
       "3. J_Hopf(q) Kauffman norm at substrate": {
         "computed": "-4.05460307523964428915451131377",
-        "err_ppm": 1303156.5143796378,
+        "err_ppm": "1303156.514379637855011442639",
         "passed": false
       },
       "4. -(q² + 1 + q⁻²) symmetric+Hopf-center": {
         "computed": "-3.04370620853252198940201933568",
-        "err_ppm": 728931.6986040854,
+        "err_ppm": "728931.698604085404617101595678",
         "passed": false
       },
       "5. -(q + q⁻¹)·b_q quantum-2·Hoefsmit": {
         "computed": "-1.74462208186544572046289004885",
-        "err_ppm": 8993.571401196124,
+        "err_ppm": "8993.57140119612412778227926313",
         "passed": false
       },
       "6. -J_Hopf(q=1)·b² = 2·b² sign-test": {
         "computed": "1.50540422650393080318755870324",
-        "err_ppm": 1855122.3107929605,
+        "err_ppm": "1855122.31079296040072471161294",
         "passed": false
       }
     },
     "best_candidate_name": "5. -(q + q⁻¹)·b_q quantum-2·Hoefsmit",
-    "best_candidate_err_ppm": 8993.571401196124,
+    "best_candidate_err_ppm": "8993.57140119612412778227926313",
     "any_candidate_passes_10_ppm": false,
     "interpretation": "Chain 4 (Option-E) first-test: 6 Kashiwara/crystal-derived single-formula c_3 candidates tested at proton-pinned q₀ against c_3 = -2.069. Best: '5. -(q + q⁻¹)·b_q quantum-2·Hoefsmit' at 8993.57 ppm. NEGATIVE — no literal Kashiwara single-formula matches. Combined with Chain 1 NEGATIVE and the 15-candidate c_3 re-run NEGATIVE, the residue A lives in a composite operator structure, not a single-formula crystal object."
   },

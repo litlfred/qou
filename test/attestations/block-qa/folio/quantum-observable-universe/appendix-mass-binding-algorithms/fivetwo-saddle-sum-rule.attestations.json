@@ -234,6 +234,54 @@
           "reviewed_at": "2026-12-07T23:43:00.421Z",
           "md": "344cc89c3c5a"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4c29dad0d03e",
+          "ts": "c89ad3c6bbe9",
+          "lean": "945db1f45195",
+          "lean_statement": "dda5b5dc10cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "fbaf5da9af407f8affae718bf957524b143f78f2",
+        "evidence": "Compared again after an edit to the explanatory text only; the displayed statement is unchanged. fiveTwo_saddle_sum_rule gives real t in (0,1) and complex a with Im a > 0, the three cubic equations for t, a, conj a, and cLiTwoExt a + cLiTwoExt (conj a) + cLiTwoExt t = -pi^2/6 - (log t)^2/2 + (2/3)(arg a - pi)^2, which is the statement in the text."
+      },
+      {
+        "field_hash": {
+          "md": "9e89b270b1d3",
+          "ts": "97013d4ae7ed",
+          "lean": "945db1f45195",
+          "lean_statement": "dda5b5dc10cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23): narrative or remark text corrected; the formal statement and its Lean are unchanged and still match."
+      },
+      {
+        "field_hash": {
+          "md": "dd79700affdc",
+          "ts": "1e6a270532d5",
+          "lean": "945db1f45195",
+          "lean_statement": "dda5b5dc10cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "60b48563ee0772344189732e0f0ee13c5a3ba32e",
+        "evidence": "Only explanatory text and the title changed; the displayed statement is that of fiveTwo_saddle_sum_rule: t in (0,1), Im a > 0, three cubic equations, and the dilogarithm sum over a, conj a, t."
       }
     ]
   }

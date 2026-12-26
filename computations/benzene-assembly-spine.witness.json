@@ -1,8 +1,8 @@
 {
-  "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T15:47:40.416520+00:00",
-  "commitSha": "16f959f20150181a1d5d00d6cd04c798a69d0558",
+  "engine": "python+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T04:30:25.499233+00:00",
+  "commitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
   "assertions": [
     {
       "name": "every orthogonal-channel LP carries an exact rational dual certificate (gap 0)",
@@ -15,12 +15,12 @@
       "name": "spine molecular layer reproduces observed bond orders (acetylene 3, benzene 3/2, cyclohexane 1)",
       "computed": [
         3,
-        1.5,
+        "3/2",
         1
       ],
       "expected": [
         3,
-        1.5,
+        "3/2",
         1
       ],
       "passed": true,
@@ -42,11 +42,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 17,
   "computation": "benzene-assembly-spine",
   "scriptFile": "benzene_assembly_spine.py",
-  "scriptHash": "70a38a7ed084",
-  "scriptCommitSha": "16f959f20150181a1d5d00d6cd04c798a69d0558",
+  "scriptHash": "ef697a11b830",
+  "scriptCommitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -54,15 +54,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -73,8 +70,8 @@
   "description": "γγ→benzene assembly spine: consumes the light→atom chain (Breit–Wheeler → qq̄ → Borromean nucleon → ¹²C, sibling-owned) and computes the molecular layer. Predicts acetylene C≡C order 3 (orthogonal σ+2π LP active-set), benzene C–C order 3/2 (1 σ + ½ delocalised π from the D₆-symmetric assembly projector), and cyclohexane C–C order 1 (saturated control). Bond order vs observed structural orders; zero fitted parameters.",
   "contentBlock": "rem:benzene-assembly-spine",
   "parameters": {
-    "q": 1.1099785827513808,
-    "TWO_Q": 2.0108968667071223,
+    "q": "1.1099785827513808075916690956107688798744991218736",
+    "TWO_Q": "2.0108968667071222997524919780918628158892407484841",
     "N_DIM": 3
   },
   "data": {
@@ -99,9 +96,9 @@
     "benzene": {
       "n_ring": 6,
       "pi_electrons": 6,
-      "predicted_bond_order": 1.5,
-      "observed_bond_order": 1.5,
-      "bond_spread_over_ring": 0.0,
+      "predicted_bond_order": "3/2",
+      "observed_bond_order": "3/2",
+      "bond_spread_over_ring": "0",
       "projector_partition": [
         2,
         2,
@@ -112,7 +109,7 @@
       "predicted_bond_order": 1,
       "observed_bond_order": 1
     },
-    "aromatic_stabilisation_delta_order": 0.5,
+    "aromatic_stabilisation_delta_order": "1/2",
     "orthogonal_channel_lps": {
       "form": "max sum b_i x_i s.t. sum x_i <= cap, 0 <= x_i <= 1; b_i = 1 - i/10^6 (exact tie-break)",
       "method": "exact_lp.capacity_box_lp_max: closed-form vertex + exact rational dual certificate",

@@ -2,6 +2,7 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.ModuleBraiding
 import QOU.BraidsAndKnots.HAdicDrinfeld.ModuleMonoidal
 import QOU.BraidsAndKnots.HAdicDrinfeld.SecondHexagon
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+import Mathlib.CategoryTheory.Monoidal.Linear
 
 /-!
 # The hexagons on representations modulo `h^N`
@@ -516,6 +517,153 @@ noncomputable def braided :
     hexagon_reverse := fun X Y Z => hexagon_reverse P.E P.c P.hc P.U P.assoc X Y Z }
 
 end Braided
+
+/-! ### The plain tensor structure
+
+At scale `0` the associator and the braiding are those of `k`-modules. This is a `k`-linear symmetric
+monoidal structure on the same category, called `Plain`. The lemmas `t12_f` to `casimir_split`
+compute the action of the invariant tensor in it. -/
+
+section PlainStructure
+
+open MonoidalCategory
+
+variable {D : CasimirData k A}
+
+/-- The braid data with scale `0`: its associator and braiding are those of `k`-modules. -/
+noncomputable def trivialData (U : CounitData D) : BraidData D where
+  N := 1
+  c := 0
+  hc := by simp
+  U := U
+  E := 1
+  hE := map_one _
+  Φ := 1
+  assoc :=
+    { const := map_one _
+      inv := fun _ _ _ _ => by simp
+      hex := by simp [Hexagon]
+      pent := by simp [RationalAssociator.Pentagon] }
+
+variable (D) in
+/-- The category `Rep D` with the tensor structure of `k`-modules. -/
+def Plain (_U : CounitData D) : Type _ := Rep.{u, w, u} D
+
+namespace Plain
+
+variable (U : CounitData D)
+
+instance : Category (Plain D U) := inferInstanceAs (Category (Rep.{u, w, u} D))
+instance : Preadditive (Plain D U) := inferInstanceAs (Preadditive (Rep.{u, w, u} D))
+instance : Linear k (Plain D U) := inferInstanceAs (Linear k (Rep.{u, w, u} D))
+noncomputable instance : Linear ℚ (Plain D U) := inferInstanceAs (Linear ℚ (Rep.{u, w, u} D))
+noncomputable instance : MonoidalCategory (Plain D U) := monoidal (trivialData U).toAssocData
+noncomputable instance : BraidedCategory (Plain D U) := braided (trivialData U)
+
+theorem assoc3_one (c : k) {N : ℕ} (hc : c ^ N = 0) : D.assoc3 c hc 1 = 1 := by
+  simp [CasimirData.assoc3]
+
+theorem associator_f (X Y Z : Plain D U) :
+    (α_ X Y Z).hom.f = (TensorProduct.assoc k X.V Y.V Z.V).toLinearMap := by
+  change _ ∘ₗ action3 _ _ _ (D.assoc3 _ _ 1) = _
+  rw [assoc3_one, map_one]; rfl
+
+theorem braiding_f (X Y : Plain D U) :
+    (β_ X Y).hom.f = (TensorProduct.comm k X.V Y.V).toLinearMap := by
+  change _ ∘ₗ pairAction _ _ (D.rMatrix 1 _) = _
+  rw [CasimirData.rMatrix, map_one, map_one]; rfl
+
+noncomputable instance : SymmetricCategory (Plain D U) where
+  symmetry X Y := by
+    refine hom_ext ?_
+    rw [comp_f, braiding_f, braiding_f]
+    exact LinearMap.ext fun x => (TensorProduct.comm k X.V Y.V).symm_apply_apply x
+
+instance : MonoidalPreadditive (Plain D U) where
+  whiskerLeft_zero := hom_ext (TensorProduct.map_zero_right _)
+  zero_whiskerRight := hom_ext (TensorProduct.map_zero_left _)
+  whiskerLeft_add f g := hom_ext (TensorProduct.map_add_right _ f.f g.f)
+  add_whiskerRight f g := hom_ext (TensorProduct.map_add_left f.f g.f _)
+
+instance : MonoidalLinear k (Plain D U) where
+  whiskerLeft_smul _ _ _ r f := hom_ext (TensorProduct.map_smul_right r _ f.f)
+  smul_whiskerRight r _ _ f _ := hom_ext (TensorProduct.map_smul_left r f.f _)
+
+/-- `t` on the first two factors. -/
+theorem t12_f (c : k) (X Y Z : Plain D U) :
+    Hom.f ((c • (show X ⊗ Y ⟶ X ⊗ Y from casimirHom X Y)) ▷ Z) =
+      action3 X Y Z (c • leg12 D.t) := by
+  rw [map_smul, action3_leg12, ← TensorProduct.map_smul_left]; rfl
+
+/-- `t` on the last two factors. -/
+theorem t23_f (c : k) (X Y Z : Plain D U) :
+    Hom.f ((α_ X Y Z).hom ≫ X ◁ (c • (show Y ⊗ Z ⟶ Y ⊗ Z from casimirHom Y Z)) ≫
+      (α_ X Y Z).inv) = action3 X Y Z (c • leg23 D.t) := by
+  refine conj_f (α_ X Y Z) _ _ ?_
+  rw [associator_f, map_smul, LinearMap.comp_smul]
+  refine (congrArg (· ∘ₗ _) (TensorProduct.map_smul_right c LinearMap.id
+    (pairAction Y Z D.t))).trans ?_
+  rw [LinearMap.smul_comp]
+  exact congrArg (c • ·) (LinearMap.ext fun v => assoc_action3_leg23 Y X Z D.t v)
+
+/-- `t` on the outer factors, moved past the middle one by the symmetry. -/
+theorem t13_f (X Y Z : Plain D U) :
+    Hom.f ((whiskerRightIso (β_ X Y) Z ≪≫ α_ Y X Z).hom ≫
+      Y ◁ (show X ⊗ Z ⟶ X ⊗ Z from casimirHom X Z) ≫
+        (whiskerRightIso (β_ X Y) Z ≪≫ α_ Y X Z).inv) = action3 X Y Z (leg13 D.t) := by
+  refine conj_f (whiskerRightIso (β_ X Y) Z ≪≫ α_ Y X Z) _ _ ?_
+  have e : (whiskerRightIso (β_ X Y) Z ≪≫ α_ Y X Z).hom.f =
+      (TensorProduct.assoc k Y.V X.V Z.V).toLinearMap ∘ₗ
+        TensorProduct.map (TensorProduct.comm k X.V Y.V).toLinearMap LinearMap.id := by
+    rw [Iso.trans_hom, comp_f, associator_f]
+    exact congrArg (fun z => _ ∘ₗ TensorProduct.map z LinearMap.id) (braiding_f U X Y)
+  rw [e]
+  refine LinearMap.ext fun v => ?_
+  refine (assoc_action3_leg23 X Y Z D.t _).trans ?_
+  refine congrArg (TensorProduct.assoc k Y.V X.V Z.V) ?_
+  have := flip_action3 X Y Z (leg13 D.t) v
+  rw [tau12_leg13] at this
+  exact this.symm
+
+/-- The symmetry carries `t_{X,Y}` to `t_{Y,X}`. -/
+theorem casimir_symm (X Y : Plain D U) :
+    (β_ X Y).hom ≫ (show Y ⊗ X ⟶ Y ⊗ X from casimirHom Y X) =
+      (show X ⊗ Y ⟶ X ⊗ Y from casimirHom X Y) ≫ (β_ X Y).hom := by
+  refine hom_ext ?_
+  rw [comp_f, comp_f, braiding_f]
+  exact ((comm_pairAction X Y D.t).trans (by rw [D.symm]; rfl)).symm
+
+/-- `t_{X ⊗ Y, Z} = t₁₃ + t₂₃`. -/
+theorem casimir_split (X Y Z : Plain D U) :
+    (casimirHom (tensorObj X Y) Z).f = action3 X Y Z (leg13 D.t) + action3 X Y Z (leg23 D.t) := by
+  change pairAction (tensorObj X Y) Z D.t = _
+  rw [pairAction_tensor_left, D.split_left, map_add]
+
+end Plain
+
+variable (P : BraidData D)
+
+/-- The associativity of the h-adic Drinfeld category, from the plain one. -/
+theorem associator_of_plain (X Y Z : Plain D P.U) (φ ψ : End ((X ⊗ Y) ⊗ Z))
+    (ha : Hom.f φ = action3 X Y Z (P.c • leg12 D.t))
+    (hb : Hom.f ψ = action3 X Y Z (P.c • leg23 D.t)) :
+    (show (X ⊗ Y) ⊗ Z ⟶ (X ⊗ Y) ⊗ Z from eval φ ψ P.Φ) ≫ (α_ X Y Z).hom =
+      (associator P.c P.hc P.U P.assoc.inv X Y Z).hom := by
+  have key := eval_f (tensorObj (tensorObj X Y) Z) (action3 X Y Z).toRingHom _ _ _ _ ha hb P.Φ
+  have e : (action3 X Y Z).toRingHom (eval (P.c • leg12 D.t) (P.c • leg23 D.t) P.Φ) =
+      action3 X Y Z (D.assoc3 P.c P.hc P.Φ) := by rw [CasimirData.assoc3_eq]; rfl
+  exact hom_ext (congrArg₂ (· ∘ₗ ·) (Plain.associator_f P.U X Y Z) (key.trans e))
+
+/-- The braiding of the h-adic Drinfeld category, from the plain one. -/
+theorem braiding_of_plain (X Y : Plain D P.U) (φ : End (X ⊗ Y))
+    (ha : φ = P.c • (show X ⊗ Y ⟶ X ⊗ Y from casimirHom X Y)) :
+    (show X ⊗ Y ⟶ X ⊗ Y from eval φ 0 P.E) ≫ (β_ X Y).hom = (braiding P.hc P.hE X Y).hom := by
+  have ha' : Hom.f φ = pairAction X Y (P.c • D.t) := by rw [ha, map_smul]; rfl
+  have hb : Hom.f (0 : End (X ⊗ Y)) = pairAction X Y 0 := (map_zero (pairAction X Y)).symm
+  have key := eval_f (tensorObj X Y) (pairAction X Y).toRingHom _ _ _ _ ha' hb P.E
+  exact hom_ext (congrArg₂ (· ∘ₗ ·) (Plain.braiding_f P.U X Y) key)
+
+end PlainStructure
 
 end Rep
 

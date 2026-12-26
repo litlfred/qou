@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-specht-module-recognition",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:specht-module-recognition",
+  "kind": "theorem",
+  "title": "Recognising a Specht module when $n!$ is invertible",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-specht-module-recognition"
+  ],
+  "tags": [
+    "specht-module",
+    "symmetric-group",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.SpechtSign.iso_specht_of_signVec_ring",
+  "text": "specht-module-recognition.md",
+  "provenance": "authored"
+}

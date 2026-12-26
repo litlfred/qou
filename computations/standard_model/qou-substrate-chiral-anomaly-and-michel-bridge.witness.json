@@ -1,0 +1,244 @@
+{
+  "engine": "flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T09:29:48.768674+00:00",
+  "commitSha": "929e3033915645fc11c25986cc9581e49cf44260",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_10_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge (exact SymPy ring check)"
+    },
+    {
+      "name": "dual_flint_115dps_vs_mpmath_110dps_rel_diff_lt_1e_minus_95",
+      "computed": "9.41869343646e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Independent 115-dps FLINT arb vs 110-dps mpmath cross-check across all 4 pillars"
+    },
+    {
+      "name": "p1_abj_color_charge_lock_nc3_and_cleared_width_identity",
+      "computed": "0e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "QOUSubstrateChiralAnomalyAndMichelBridge.abj_color_charge_cleared_lock & abj_width_reduces_at_nc3"
+    },
+    {
+      "name": "p2_helicity_phase_space_enhancement_and_kaon_lt_pion_ordering",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateChiralAnomalyAndMichelBridge.helicity_ratio_strict_phase_space_enhancement & helicity_ratio_kaon_lt_pion"
+    },
+    {
+      "name": "p3_michel_va_fixed_point_rho_delta_3over4_and_xi_delta_over_rho_eq_1",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "QOUSubstrateChiralAnomalyAndMichelBridge.michel_va_identities_and_endpoint"
+    },
+    {
+      "name": "p4_vmd_chiral_lock_and_dispersive_threshold_norm_F0_eq_1",
+      "computed": "0e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QOUSubstrateChiralAnomalyAndMichelBridge.vmd_pion_charge_radius_chiral_lock & gounaris_sakurai_threshold_normalization"
+    },
+    {
+      "name": "p4_hlbl_pseudoscalar_pole_three_tier_hierarchy_pi0_gt_eta_gt_etap_gt_0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateChiralAnomalyAndMichelBridge.hlbl_three_tier_pole_ordering"
+    },
+    {
+      "name": "flint_ball_radii_certified_lt_1e_minus_95",
+      "computed": "5.16322239741e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Certified python-flint Arb ball enclosure across all 4 pillars"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 170,
+  "computation": "qou-substrate-chiral-anomaly-and-michel-bridge",
+  "scriptFile": "qou_substrate_chiral_anomaly_and_michel_bridge_probe.py",
+  "scriptHash": "e43f5b899c38",
+  "scriptCommitSha": "929e3033915645fc11c25986cc9581e49cf44260",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_chiral_anomaly_and_michel_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_chiral_anomaly_and_michel_bridge_probe.py"
+  },
+  "description": "Zero-fit 115/110/85-dps dual FLINT Arb + mpmath + SymPy certification of F29 Wave-9 discrete-substrate continuum laws (ABJ pi^0 -> gamma gamma N_c=3 lock, chiral helicity suppression R_{e/mu}^{pi,K}, Michel V-A fixed point, VMD/dispersive charge radius & pseudoscalar-pole HLbL hierarchy) backing Stage-T2 Lean QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge.",
+  "parameters": {
+    "flint_dps": 115,
+    "mpmath_dps": 110,
+    "output_dps": 85,
+    "duration_ms": 995,
+    "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge"
+  },
+  "data": {
+    "protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "f29_wave": "Wave 9 — Chiral Anomaly, Form-Factor Dispersion, Michel V-A & Pseudoscalar HLbL",
+      "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge"
+    },
+    "sympy_stage_t2_certificates": {
+      "p1_color_charge_9_Qu2_minus_Qd2_eq_3": "0",
+      "p1_abj_nc3_color_charge_lock_eq_1": "0",
+      "p2_helicity_phase_space_excess_factorization": "0",
+      "p2_kaon_pion_cross_factorization": "0",
+      "p3_michel_rho_eq_delta": "0",
+      "p3_michel_xi_delta_eq_rho": "0",
+      "p3_michel_endpoint_norm_2_3_minus_2rho_eq_3": "0",
+      "p3_michel_endpoint_parity_asymmetry_eq_1": "0",
+      "p4_vmd_chiral_lock_4pi2_fpi2_r2_eq_3": "0",
+      "p4_dispersive_threshold_norm_F0_eq_1": "0"
+    },
+    "comparison_boundary_experimental": {
+      "primex2_pdg2024_gamma_pi0_gg_eV": {
+        "central": "7.802",
+        "unc": "0.117",
+        "citation": "PrimEx-II Science 368 (2020) 506 / PDG 2024"
+      },
+      "pienu_pdg2024_R_emu_pi_e4": {
+        "central": "1.2327",
+        "unc": "0.0023",
+        "citation": "PiENu PRL 115 (2015) 071801 / PDG 2024"
+      },
+      "na62_pdg2024_R_emu_K_e5": {
+        "central": "2.488",
+        "unc": "0.009",
+        "citation": "NA62 PLB 719 (2013) 326 / PDG 2024"
+      },
+      "twist_michel_params": {
+        "rho": {
+          "central": "0.74977",
+          "unc": "0.00026"
+        },
+        "delta": {
+          "central": "0.75049",
+          "unc": "0.00034"
+        },
+        "Pmu_xi": {
+          "central": "1.00084",
+          "unc": "0.00175"
+        },
+        "eta_pdg": {
+          "central": "0.057",
+          "unc": "0.034"
+        },
+        "citation": "TRIUMF TWIST PRD 85 (2012) 092013 / PDG 2024"
+      },
+      "pdg2024_r_pi_fm": {
+        "central": "0.659",
+        "unc": "0.004",
+        "citation": "PDG 2024"
+      },
+      "wp2020_hlbl_poles_e11": {
+        "pi0": {
+          "central": "63.0",
+          "unc": "2.7"
+        },
+        "eta": {
+          "central": "16.3",
+          "unc": "1.4"
+        },
+        "etap": {
+          "central": "14.5",
+          "unc": "1.9"
+        },
+        "citation": "Muon g-2 Theory Initiative Phys. Rep. 887 (2020) 1"
+      }
+    },
+    "pillar1_abj_axial_anomaly_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_inv_FormC": "137.0359991737551340755889820383511739964861521401714935089577053837805964212698434840",
+      "f_pi_hbar_q_MeV": "92.96560873715638450531874846630865018334564671851843999272277843877600828680016697812",
+      "m_rho_chiral_hbar_q_MeV": "826.0706337876368838273969795740275425674523698049354411355922834664400048473940183257",
+      "color_charge_lock_Nc3_sq": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "Gamma_pi0_gg_hbar_q_LO_eV": "7.635435538511390805920504852514973935808187764089092204110621399353771730393013005491",
+      "Gamma_pi0_gg_Nc1_eV": "0.8483817265012656451022783169461082150897986404543435782345134888170857478214458894990",
+      "nc3_over_nc1_ratio": "9.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "abj_cleared_identity_resid": "0e-111",
+      "pull_vs_PrimExII_PDG24_sigma": "-1.4236279"
+    },
+    "pillar2_chiral_helicity_suppression_85dps": {
+      "R_emu_pi_tree_e4": "1.283345763300268328967841136762640339182317149489808518343243189495808936209780017010",
+      "R_emu_K_tree_e5": "2.568962898098873364926223327451995701738315549389641152239893275776772190838179055867",
+      "naive_me2_over_mmu2_e5": "2.339010430224918045376099031170336685152181651547039228950309962182495891198783452436",
+      "pi_phase_space_enhancement_factor": "5.486703892880300056863936618440979903069069603385575044798357064409259365806153189226",
+      "K_phase_space_enhancement_factor": "1.098311860820493736736818122471103529516014505579310763949888410994900660090867073145",
+      "kaon_lt_pion_margin_e4": "1.026449473490380992475218804017440769008485594550844403119253861918131717125962111423"
+    },
+    "pillar3_michel_va_polarization_85dps": {
+      "rho_VA": "0.75",
+      "eta_VA": "0",
+      "xi_VA": "1",
+      "delta_VA": "0.75",
+      "xi_delta_over_rho_VA": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "endpoint_norm_3_minus_2rho": "1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_W_plancherel_qou_GeV": "80.35516179928529520804264652706661494989799488901279461113340518068042827316878352553",
+      "M_R_custodial_1110_GeV": "46286370637.02105494164790917021047649744617326867199830664880184918098932195559883011",
+      "defect_1_minus_Pmu_xi_custodial": "1.816655595052219724988410778268315229567551114657223864035507193702987894412100917478e-35",
+      "Pmu_xi_custodial": "0.9999999999999999999999999999999999818334440494778027501158922173168477043244888534278"
+    },
+    "pillar4_vmd_dispersion_and_hlbl_pole_85dps": {
+      "r2_pi_VMD_qou_fm2": "0.3423653651327969293425036520621906838908752356077134260348312130298242779366315141614",
+      "r_pi_VMD_qou_fm": "0.5851199578999138270143285815241948563556092779158399919608290157363163029559207782262",
+      "vmd_chiral_lock_resid": "0e-113",
+      "Gamma_rho_chiral_MeV": "180.3016686386769558573098519406052050355022306126185463757286936848892122317845443610",
+      "d_dispersive_threshold_qou": "0.4662138654648682098645949577213135399919097020563208859877760463092417465656017315030",
+      "dispersive_f0_threshold_resid": "0e-108",
+      "F_pi_threshold_0": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "F_pi0_gg_0_MeV_inv": "0.0002724695320632097379215564644638022416818545342094739387286351915680548248511229589877",
+      "F_eta_gg_0_MeV_inv": "0.0002709118071791203790473490301242651129468129364439462410462769940614990640510761027882",
+      "F_etap_gg_0_MeV_inv": "0.0003790731005120009405610373456616091104392477024270825540949325414889827763497959448321",
+      "W_hlbl_pi0_MeV_inv4": "4.074906388097772814365854828341977511749745336918428776496705489654446690420871555091e-12",
+      "W_hlbl_eta_MeV_inv4": "2.517213850553717220125502968600643084380427862778926224186533857332967353794702839427e-13",
+      "W_hlbl_etap_MeV_inv4": "1.543147604331839543595232118082546131976312521195798942730928484919306458435604407905e-13",
+      "ratio_W_pi0_over_eta": "16.18816131653417704678688361446684323368516206511914005558570439822551279606797191132",
+      "ratio_W_eta_over_etap": "1.631220398805358730597944931551467866109181368753702822095556632579542045825641478062"
+    },
+    "precision_audit": {
+      "flint_dps": 115,
+      "mpmath_dps": 110,
+      "output_dps": 85,
+      "max_flint_vs_mpmath_rel_diff": "9.41869343646e-111",
+      "max_flint_ball_rad": "5.16322239741e-114",
+      "dual_engine_ok": true
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

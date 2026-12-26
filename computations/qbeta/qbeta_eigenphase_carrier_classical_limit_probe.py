@@ -148,8 +148,8 @@ import _path_bridge  # noqa: E402, F401
 
 import qou_substrate.constants as CONST  # noqa: E402
 
-mp.mp.dps = 40
-Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
+with mp.workdps(max(40, mp.mp.dps)):
+    Q0 = mp.mpf(str(CONST.Q_50_DIGIT_STR))
 T = sp.Symbol("t")
 Q = 1 + T
 
@@ -179,6 +179,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" qou-pdix: the carrier's classical-limit filter, and what it excludes")

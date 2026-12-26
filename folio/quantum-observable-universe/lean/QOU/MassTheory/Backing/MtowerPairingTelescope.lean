@@ -8,7 +8,7 @@ nondegenerate on every `S_k` (which `Links12.ratio_mul` / `Z_mul` need to get th
 `E_k ∘ E_m = E_k` and `E_k b = τ(b)·1` below the cut). Item (4): a positive definite trace form
 makes every `S_k` nondegenerate and forces `R_k(x) ≥ 1`.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/mtower-pairing-telescope.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/mtower-pairing-telescope.md
 -/
 
 set_option autoImplicit false

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:04:15.724178+00:00",
-  "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T04:37:27.767823+00:00",
+  "commitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
   "assertions": [
     {
       "name": "coordination_multiplier_is_equal_weight_limit_exact_alpha_coincidence_nucleon",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 16,
   "computation": "bond-extensivity-equal-weight",
   "scriptFile": "bond_extensivity_equal_weight.py",
-  "scriptHash": "f5279c9d4063",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "b720a0fbb43e",
+  "scriptCommitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -43,23 +41,23 @@
   },
   "description": "The coordination-number binding multiplier is the EQUAL-WEIGHT limit of the derived log-trace bond-extensivity B=E₀·Σ log(1/f_bond) (#2089). Equal-weight is exact for identical α–α bonds (α-cluster contact counting derived) but fails at the nucleon level (derived ε_pp:ε_pn:ε_nn spread 1.78×); the nucleon z=A−1 is a composition coincidence. The split ε_nn−ε_pp equal-weight drops is the isospin carrier Vol, so w_n=M·Vol = (equal-weight coordination)·(isospin bond asymmetry). Answers 'why multiplier=coordination'; not a closure. Scope-(a).",
   "data": {
-    "q0": 1.1099785827513808,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
     "f_bond": {
-      "pp": 0.6126880371464652,
-      "pn": 0.5081578877486456,
-      "nn": 0.40362773835082594
+      "pp": "0.612688037146465251595829863946",
+      "pn": "0.508157887748645593880406757381",
+      "nn": "0.403627738350825936164983650816"
     },
     "eps_bond": {
-      "pp": 0.48989938425513485,
-      "pn": 0.6769630770379808,
-      "nn": 0.9072622655332129
+      "pp": "0.489899384255134851406550167495",
+      "pn": "0.676963077037980782630697666286",
+      "nn": "0.907262265533212900670175287387"
     },
-    "nucleon_spread": 1.8519359172346286,
+    "nucleon_spread": "1.85193591723462854081087218768",
     "A3_mirror": {
-      "B_3H": 2.2611884196091743,
-      "B_3He": 1.8438255383310964,
-      "equal_weight": 2.0741247268263283,
-      "mirror_split_eps_nn_minus_pp": 0.417362881278078
+      "B_3H": "2.26118841960917446593157061996",
+      "B_3He": "1.84382553833109641666794550007",
+      "equal_weight": "2.07412472682632853470742312117",
+      "mirror_split_eps_nn_minus_pp": "0.417362881278078049263625119892"
     }
   },
   "q0Anchor": "proton",

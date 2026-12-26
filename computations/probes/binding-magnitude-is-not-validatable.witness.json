@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T04:44:45.892504+00:00",
-  "commitSha": "30a1ec51defdbe45fd8be6128d01e6c6e8530f77",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T22:53:01.899664+00:00",
+  "commitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d",
   "assertions": [
     {
       "name": "every_cumulant_under_one_significant_digit",
@@ -42,26 +42,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 38,
   "computation": "binding-magnitude-is-not-validatable",
   "scriptFile": "binding_magnitude_is_not_validatable_probe.py",
-  "scriptHash": "40f438ddca07",
-  "scriptCommitSha": "d5c12c9d2f2f21d1193c18f527d0f5741a2be5ff",
+  "scriptHash": "bdafa2a6489d",
+  "scriptCommitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 65,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 5,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -122,7 +120,7 @@
       "note": "nothing in the corpus has looked at this"
     },
     "why_the_misses_miss": {
-      "lorentzian_peak_z3": "1.19999999999999973354647408996",
+      "lorentzian_peak_z3": "1.20000000000000017763568394003",
       "linear_peak_z3": "-2.84867032372793962424197268087e-65",
       "asym_exponential": "1.81943153856127335374984698567",
       "gaussian_peak_z3": "-0.466356217131924931881597450059",

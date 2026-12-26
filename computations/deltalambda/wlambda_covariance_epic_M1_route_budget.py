@@ -56,12 +56,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mpmath import mp, mpf, nstr, pi  # noqa: E402
 
-mp.dps = 30
+_WORK_DPS = 30
 
-NP_LIMIT = mpf("0.6605")   # proved, modulo the cited Ivanov-Olshanski CLT
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    NP_LIMIT = mpf("0.6605")   # proved, modulo the cited Ivanov-Olshanski CLT
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main():
     t0 = time.monotonic_ns()
     checks = []
 

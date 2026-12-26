@@ -109,7 +109,10 @@ def main() -> int:
                 source=("interface crossings at {3k−1} number A−1 (deuteron 1, ⁴He 3) — "
                         "the path graph P_A, not K_A; all-pairs binom(A,2) refuted as the braid "
                         "multiplicity."))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "independent",
+                "q0AnchorReason": "combinatorial count of inter-nucleon braid crossings A-1 vs binom(A,2); no q0 dependence",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")

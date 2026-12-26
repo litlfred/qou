@@ -43,15 +43,15 @@ try:
 except ImportError:  # pragma: no cover
     WitnessBuilder = None
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 QR = sp.Rational(Q_50_DIGIT_STR)
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-M_E = +_CODATA_M_E
-# E0 read from the dashboard witness that carries it at full precision, not
-# typed to 11 digits (witness_value_copy_audit).
-with open(COMP / "per-observable-100x-status.witness.json", encoding="utf-8") as _fh:
-    E0 = mp.mpf(json.load(_fh)["data"]["qbeta_ruled_base"]["E0_MeV"])
-AME_KEV = {k: mp.mpf(v) for k, v in {"2H": "2224.566", "3H": "8481.798", "3He": "7718.043", "4He": "28295.673"}.items()}  # comparison only
+with mp.workdps(max(70, mp.mp.dps)):
+    M_E = +_CODATA_M_E
+    # E0 read from the dashboard witness that carries it at full precision, not
+    # typed to 11 digits (witness_value_copy_audit).
+    with open(COMP / "per-observable-100x-status.witness.json", encoding="utf-8") as _fh:
+        E0 = mp.mpf(json.load(_fh)["data"]["qbeta_ruled_base"]["E0_MeV"])
+    AME_KEV = {k: mp.mpf(v) for k, v in {"2H": "2224.566", "3H": "8481.798", "3He": "7718.043", "4He": "28295.673"}.items()}  # comparison only
 
 q = sp.symbols("q", positive=True)
 
@@ -61,6 +61,11 @@ def ev(expr):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     sym = json.loads((COMP / "probes/light_nuclei_a2_a3/light-nuclei-a2-a3.witness.json").read_text())["symbolic"]
     mu = {k: sp.sympify(sym[k]["bond_factor"], locals={"q": q}) / sp.sympify(sym[k]["tr"], locals={"q": q}) for k in "pn"}
     i4 = q**3 + q + 1 / q + q**-3

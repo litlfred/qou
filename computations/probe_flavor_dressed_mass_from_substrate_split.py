@@ -130,14 +130,14 @@ def main() -> int:
         w.add_data("substrate_factor_identity_form", str(sub_factor_identity))
         w.add_data("skein_factor", str(skein))
         w.add_data("mu_d_minus_mu_u_MeV", str(mu_d_minus_u))
-        w.add_data("mu_d_minus_mu_u_MeV_float", float(mu_d_minus_u))
+        w.add_data("mu_d_minus_mu_u_MeV_float", str(mu_d_minus_u))
         w.add_data("substrate_bound_MeV", str(bound))
-        w.add_data("substrate_bound_MeV_float", float(bound))
+        w.add_data("substrate_bound_MeV_float", str(bound))
         w.add_data("slack_ratio", str(slack_ratio))
         w.add_data("slack_ratio_closed_form", str(slack_closed))
         w.add_data("m_n_minus_m_p_predicted_MeV", str(mn_mp_pred))
         w.add_data("m_n_minus_m_p_codata_MeV", str(mn_mp_codata))
-        w.add_data("m_n_minus_m_p_residual_fraction", float(mn_mp_residual))
+        w.add_data("m_n_minus_m_p_residual_fraction", str(mn_mp_residual))
 
         # Cross-check assertions.
         w.add_assertion(
@@ -164,7 +164,7 @@ def main() -> int:
         w.add_assertion(
             name="substrate_bound_MeV",
             computed=bound,
-            expected=3.88,
+            expected="3.88",
             tolerance=1e-2,
             unit="MeV",
             source=(

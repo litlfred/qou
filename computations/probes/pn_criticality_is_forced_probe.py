@@ -113,8 +113,8 @@ import mpmath as mp  # noqa: E402
 from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
-TOL = mp.mpf(10) ** -45
+with mp.workdps(max(50, mp.mp.dps)):
+    TOL = mp.mpf(10) ** -45
 
 
 def fmt(x, n=12):
@@ -122,6 +122,11 @@ def fmt(x, n=12):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     q = Q_MP
     h = q - 1 / q
     dx = flavor_split_leading(q)

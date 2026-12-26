@@ -228,7 +228,8 @@ def main() -> int:
               "prod rel =", out[n]["production"]["rel"], "order0 rel =", out[n]["order_zero"]["rel"],
               "PASS" if out[n]["primary_pass"] else "miss")
     print("y needed:", out["y_needed"])
-    atomic_write_json(Path(__file__).resolve().parent / "qbeta-cds1-p1-p2.witness.json", out, indent=2)
+    from qou_substrate.witness import q0_stamped
+    atomic_write_json(Path(__file__).resolve().parent / "qbeta-cds1-p1-p2.witness.json", q0_stamped(out, "proton"), indent=2)
     return 0 if out["allChecksPass"] else 1
 
 

@@ -14,6 +14,11 @@ export default remark({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-23",
+      body: "The Verlinde dimensions $16, 136, 800, 3611$ and the level-$2$ value $2^{g-1}(2^g+1)$ are now theorems about the Temperley--Lieb modular category (`genusDim_level_one`, `genusDim_level_two`, `genusDim_four_level_three`, `genusDim_four_level_four`), in place of the citation.",
+    },
+    {
+      kind: "status",
       date: "2026-12-11",
       body: "Moved out of `prop:complexified-cartan-modular-double-hitchin` by the result-completeness drain (owner standing rule 2026-12-11, rule 3). Not in Lean: `BringUnitTangentH1` is a model type defined as $\\mathbb{Z}^8 \\oplus \\mathbb{Z}/6$, and `verlindeSU2K2` is defined as the even-spin count.",
     },

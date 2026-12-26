@@ -69,8 +69,8 @@ def run_one(A, q, dps):
     word = [(t[0], t[1], int(t[2])) for t in atom_braid_word_3A(Z, N)]
     ngen = max(g for _c, _d, g in word) + 1
     ns, ni, na = classify(word, q)
-    yl = y_lambda_at(n, q)
-    mp.mp.dps = dps                 # y_lambda_at resets dps internally (#6710 trap; measured)
+    with mp.workdps(mp.mp.dps):
+        yl = y_lambda_at(n, q)
 
     print(f"\n{'=' * 76}\n  A={A} (n={n}) — {len(word)} letters: σ {ns}, σ⁻¹ {ni}, averaged {na}"
           f"  ⇒ bare form wrong on {ni + na}")
@@ -118,19 +118,19 @@ def main():
     ap.add_argument("--A", type=int, nargs="+", default=[2, 3, 4])
     ap.add_argument("--dps", type=int, default=65)
     args = ap.parse_args()
-    mp.mp.dps = args.dps
-    TE._WANT_DPS = args.dps
-    q = base.Q0
+    with mp.workdps(args.dps):
+        TE._WANT_DPS = args.dps
+        q = base.Q0
 
-    print("[signconj] 'sign(P(A)) is determined by the reflection rep (n−1,1)' — the recorded")
-    print("[signconj] evidence (margin 69 → 99 → 99.9 %) is convention C AND the bare-σ ρ.")
-    print(f"[signconj] Re-measured here under D and the true Hecke element.  (dps={args.dps})")
-    for A in args.A:
-        run_one(A, q, args.dps)
-    print(f"\n{'=' * 76}")
-    print("  Read sign-agreement and margin separately: agreement is the conjecture, the margin")
-    print("  is how fragile that agreement is. A shrinking margin with holding signs is the")
-    print("  configuration in which the conjecture fails first at some larger A.")
+        print("[signconj] 'sign(P(A)) is determined by the reflection rep (n−1,1)' — the recorded")
+        print("[signconj] evidence (margin 69 → 99 → 99.9 %) is convention C AND the bare-σ ρ.")
+        print(f"[signconj] Re-measured here under D and the true Hecke element.  (dps={args.dps})")
+        for A in args.A:
+            run_one(A, q, args.dps)
+        print(f"\n{'=' * 76}")
+        print("  Read sign-agreement and margin separately: agreement is the conjecture, the margin")
+        print("  is how fragile that agreement is. A shrinking margin with holding signs is the")
+        print("  configuration in which the conjecture fails first at some larger A.")
 
 
 if __name__ == "__main__":

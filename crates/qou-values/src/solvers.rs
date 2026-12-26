@@ -30,9 +30,11 @@ impl fmt::Display for QouValueError {
         match self {
             Self::MuonPinOnHold => write!(
                 f,
-                "muon pin is ON HOLD per the 2026-11-28 owner ruling (pending lepton-word rederivation); \
-                 default evaluation is strictly proton-pinned. Pass `--allow-on-hold-muon-comparison` \
-                 only for explicit cross-anchor diagnostics."
+                concat!(
+                    "muon pin is ON HOLD per the 2026-11-28 owner ruling (pending lepton-word rederivation); ",
+                    "default evaluation is strictly proton-pinned. Pass `--allow-on-hold-muon-comparison` ",
+                    "only for explicit cross-anchor diagnostics."
+                )
             ),
             Self::UnknownObservable(k) => write!(f, "unknown observable or `:val[...]` key: `{k}`"),
             Self::InvalidParameter(msg) => write!(f, "invalid parameter: {msg}"),

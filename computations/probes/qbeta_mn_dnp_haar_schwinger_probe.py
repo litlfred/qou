@@ -244,7 +244,6 @@ def eval_reciprocal_catalan_staged_cut(n_max: int) -> tuple[mp.mpf, mp.mpf]:
 
 def run_probe() -> dict[str, object]:
     set_compute_dps(WORK_DPS + 5)
-    mp.dps = WORK_DPS + 5
 
     q0 = q_at(WORK_DPS + 5)
     qinv = mp.mpf(1) / q0

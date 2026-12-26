@@ -12,14 +12,15 @@
   ],
   "label": "prop:baxterised-hecke-ybe",
   "kind": "proposition",
-  "title": "The Baxterised Hecke generator satisfies the Yang-Baxter equation with spectral parameter",
+  "title": "The Baxterised Hecke generator: Yang-Baxter equation, commuting transfer matrices, Hamiltonian",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator",
     "papers/quantum-observable-universe/blocks/def-braid-group"
   ],
   "cites": [
     "references/kohno1987",
-    "references/kirillov-reshetikhin1989"
+    "references/kirillov-reshetikhin1989",
+    "references/jimbo1986"
   ],
   "tags": [
     "yang-baxter",
@@ -29,7 +30,7 @@
     "transfer-matrix",
     "r-matrix"
   ],
-  "leanRef": "qou:QOU.TransferMatrixLie.baxter_ybe",
+  "leanRef": "qou:QOU.BaxterisedTransfer.baxterised_hecke_chain",
   "text": "baxterised-hecke-ybe.md",
   "provenance": "authored"
 }

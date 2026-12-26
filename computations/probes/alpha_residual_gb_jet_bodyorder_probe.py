@@ -172,26 +172,30 @@ from codata_constants import (
 )
 from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME registry)
 
-mp.mp.dps = 40
-
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-M_E = +_CODATA_M_E
+with mp.workdps(max(40, mp.mp.dps)):
+    M_E = +_CODATA_M_E
 
-# AME2020 binding energies (MeV). Independent of the framework.
-B_AME = {"D": AME_B_DEUTERON_MEV_VALIDATION, "T": AME_B_TRITIUM_MEV_VALIDATION,
-         "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}
+    # AME2020 binding energies (MeV). Independent of the framework.
+    B_AME = {"D": AME_B_DEUTERON_MEV_VALIDATION, "T": AME_B_TRITIUM_MEV_VALIDATION,
+             "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}
 
-# SW jet-prolongation periods a_D^(n) = lw(n-1), transcribed from
-# binding_manybody_jet_filtration.py's own output.
-A_D = {2: mp.mpf("1.0"), 3: mp.mpf("1.3370"), 4: mp.mpf("2.5328"),
-       5: mp.mpf("5.3761"), 6: mp.mpf("13.5598")}
+    # SW jet-prolongation periods a_D^(n) = lw(n-1), transcribed from
+    # binding_manybody_jet_filtration.py's own output.
+    A_D = {2: mp.mpf("1.0"), 3: mp.mpf("1.3370"), 4: mp.mpf("2.5328"),
+           5: mp.mpf("5.3761"), 6: mp.mpf("13.5598")}
 
-# SEMF coefficients (MeV), standard values. Fitted for A >~ 20.
-SEMF = {"a_V": mp.mpf("15.8"), "a_S": mp.mpf("18.3"),
-        "a_C": mp.mpf("0.714"), "a_A": mp.mpf("23.2"), "a_P": mp.mpf("12")}
+    # SEMF coefficients (MeV), standard values. Fitted for A >~ 20.
+    SEMF = {"a_V": mp.mpf("15.8"), "a_S": mp.mpf("18.3"),
+            "a_C": mp.mpf("0.714"), "a_A": mp.mpf("23.2"), "a_P": mp.mpf("12")}
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     w = WitnessBuilder("alpha-residual-gb-jet-bodyorder-probe")
     w.set_description(
         "Re-derives the '~21 MeV 4-body alpha-residual' through the GB filtration and the "

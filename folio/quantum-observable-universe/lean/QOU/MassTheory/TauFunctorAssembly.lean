@@ -55,8 +55,10 @@ noncomputable def weightProfile (j : Fin 4) : ℝ := if (j : ℕ) < 3 then 3 / 4
 exactly the T1-dims × T4-values pairing `3·y₂(1) + 1·y₁₁(1)`, a theorem of
 the merged modules, not a chosen parameter. -/
 theorem channelWeight_derived :
-    3 * y2 1 + 1 * y11 1 = 5 / 2 ∧ (∑ j : Fin 4, weightProfile j) = 5 / 2 := by
-  refine ⟨by rw [y2_at_one, y11_at_one]; norm_num, ?_⟩
+    3 * y2 (1 : ℝ) + 1 * y11 (1 : ℝ) = 5 / 2 ∧ (∑ j : Fin 4, weightProfile j) = 5 / 2 := by
+  have h : IsUnit (2 : ℝ) := two_ne_zero.isUnit
+  refine ⟨by linear_combination (3 / 4 : ℝ) * y2_at_one h
+    + (1 / 4 : ℝ) * y11_at_one h, ?_⟩
   rw [Fin.sum_univ_four]
   norm_num [weightProfile]
 

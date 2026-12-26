@@ -24,7 +24,7 @@ namespace QOU.AppendixSurreals
 
 /-- Archimedean specialization of `energyPerArea_deriv` at `p = Real.pi`. -/
 theorem energyPerArea_deriv_pi
-    [VacuumEpsilon] [CasimirEpsilonVacuum Real.pi]
+    [CasimirEpsilonVacuum Real.pi]
     (d : ℝ) (hd : 0 < d) :
     deriv (CasimirEpsilonVacuum.energyPerArea (p := Real.pi)) d =
       Real.pi ^ 2 / (240 * d ^ 4) :=

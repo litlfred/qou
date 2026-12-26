@@ -128,25 +128,32 @@ def main() -> int:
                 cache[(int(rec["n"]), int(rec["g"]))] = {int(k): mp.mpf(v) for k, v in rec["row"].items()}
     n_restored = len(cache)
 
-    def de_row(n_max: int, gi: int) -> dict[int, mp.mpf]:
+    spec_cache: dict[tuple[int, int], list[mp.mpf]] = {}
+    row_state: dict[tuple[int, int], tuple[int, Any, Any]] = {}
+
+    def de_val(n_max: int, gi: int, m_p: int) -> mp.mpf:
         key = (n_max, gi)
-        if key in cache:
-            return cache[key]
-        lv = tns.unit_spectrum(*grid[gi], e0_by_n[n_max])
-        row: dict[int, mp.mpf] = {}
-        lam_prev = None
-        m_prev = None
-        for m_p in m_needed:
+        row = cache.setdefault(key, {})
+        if m_p in row:
+            return row[m_p]
+        if key not in spec_cache:
+            spec_cache[key] = tns.unit_spectrum(*grid[gi], e0_by_n[n_max])
+        lv = spec_cache[key]
+        idx_next, lam_prev, m_prev = row_state.get(key, (0, None, None))
+        while m_p not in row:
+            m_cur = m_needed[idx_next]
             start = None
             if lam_prev is not None:
-                start = lam_prev + mp.mpf(m_p - m_prev) / (two * mp.mpf(m_p) ** (two / three))
-            d_v, lam_prev = tns.strutinsky_shell_correction_units(lv, m_p, start)
-            m_prev = m_p
-            row[m_p] = d_v
-        cache[key] = row
-        with ck_path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"key": ck_key, "n": n_max, "g": gi, "row": {str(k): mp.nstr(v, WORK_DPS) for k, v in row.items()}}) + "\n")
-        return row
+                start = lam_prev + mp.mpf(m_cur - m_prev) / (two * mp.mpf(m_cur) ** (two / three))
+            d_v, lam_prev = tns.strutinsky_shell_correction_units(lv, m_cur, start)
+            m_prev = m_cur
+            row[m_cur] = d_v
+            idx_next += 1
+        row_state[key] = (idx_next, lam_prev, m_prev)
+        if idx_next == len(m_needed):
+            with ck_path.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"key": ck_key, "n": n_max, "g": gi, "row": {str(k): mp.nstr(v, WORK_DPS) for k, v in row.items()}}) + "\n")
+        return row[m_p]
 
     tol_mev = mp.mpf(TOL_KEV) / thousand
     scan: list[dict[str, Any]] = []
@@ -157,11 +164,11 @@ def main() -> int:
         viol = None
         pairs = 0
         for gi in order:
-            lo = de_row(n_max - 1, gi)
-            hi = de_row(n_max, gi)
             for m_p in m_needed:
+                lo_v = de_val(n_max - 1, gi, m_p)
+                hi_v = de_val(n_max, gi, m_p)
                 pairs += 1
-                d_mev = abs(hi[m_p] - lo[m_p]) * hw_amin
+                d_mev = abs(hi_v - lo_v) * hw_amin
                 if d_mev > dmax:
                     dmax = d_mev
                 if d_mev >= tol_mev:
@@ -208,6 +215,33 @@ def main() -> int:
         "preregistration": "computations/nuclear/PREREGISTRATION_c1prime_nmax_convergence.md",
         "built_on": "computations/nuclear/c1_qalpha_b2b4gamma_energy_min_probe.py (C1, #13422)",
         "calibration_policy": "NO FITTING, EXCEPT CAL-1/2/3",
+    })
+    wb.add_data("comparison_boundary_experimental", {
+        "schema": "qou.comparison_boundary_experimental.v1",
+        "role": "experimental_comparison_target_only",
+        "note": (
+            "Model-internal N_max convergence audit: zero AME2020 nuclear binding energies or Q-values are read. "
+            "External metrology constants (CODATA 2022 hbar*c and PDG 2024 charged pion mass validation anchor) "
+            "enter solely to match the C1 oscillator energy scale hw0(A = 176) for the 1 keV convergence tolerance "
+            "and hw0_matches_c1_witness cross-check."
+        ),
+        "datasets": [
+            {
+                "name": "CODATA 2022",
+                "citation": "Mohr et al., Rev. Mod. Phys. 97, 025002 (2025); NIST CODATA 2022",
+                "quantities": ["hbar_c_MeV_fm"],
+            },
+            {
+                "name": "PDG 2024",
+                "citation": "Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
+                "quantities": ["m_pi_pm_validation_MeV"],
+            },
+        ],
+        "reference_values": {
+            "hbar_c_MeV_fm": fmt(hbar_c),
+            "m_pi_pm_validation_MeV": fmt(m_pi),
+            "hw0_c1_A176_MeV": fmt(hw_c1_amin),
+        },
     })
     wb.add_data("rule", {
         "N_start": N_START, "N_cap": N_CAP, "tolerance_keV": TOL_KEV, "A_min": A_MIN,

@@ -125,18 +125,9 @@ class PhiPhi:
         return self._g_strip(phi0) + gc
 
 
-def saddle_solve(b, x0=None):
-    """Solve the u = 0 finite-γ saddle: g(x+iπ+iγ) + g(−x−iπ−iγ) = 0,
-    γ = πb², seeded at the classical x = iπ/3."""
-    P = PhiPhi(b)
-    igamma = mp.pi * mp.mpc(0, 1) * P.b2
-    ipi = mp.pi * mp.mpc(0, 1)
-
-    def f(x):
-        return P.g(x + ipi + igamma) + P.g(-x - ipi - igamma)
-
-    seed = x0 if x0 is not None else mp.mpc(0, 1) * mp.pi / 3
-    return mp.findroot(f, seed, maxsteps=80), P
+# Note: the finite-gamma quantum saddle stage is intentionally NOT run
+# (see STAGE GATE in main() below) pending the state-integral contour/branch
+# prescription outside the fundamental strip; no numeric saddle solver is invoked.
 
 
 def m_eff_from_saddle(x_add):
@@ -184,13 +175,13 @@ def main() -> int:
     Pt = PhiPhi(bt)
     phit = mp.mpf("0.31") + mp.mpc(0, 1) * mp.mpf("0.2")
     hh = mp.mpf(10) ** (-18)
-    e_v1 = 0.0
+    e_v1 = mp.mpf(0)
     for pt in (phit, -phit):
         fd = (Pt.L(pt + hh) - Pt.L(pt - hh)) / (2 * hh)
-        e_v1 = max(e_v1, float(mp.fabs(Pt.g(pt) - fd)
-                               / max(mp.fabs(fd), mp.mpf("1e-30"))))
-    print(f"\n[V1] g vs numeric dL/dφ at ±φ: rel {e_v1:.1e}")
-    wb.add_assertion("v1_g_matches_dL", computed=e_v1, expected=0.0, tolerance=1e-12,
+        e_v1 = max(e_v1, mp.fabs(Pt.g(pt) - fd)
+                   / max(mp.fabs(fd), mp.mpf("1e-30")))
+    print(f"\n[V1] g vs numeric dL/dφ at ±φ: rel {float(e_v1):.1e}")
+    wb.add_assertion("v1_g_matches_dL", computed=mp.nstr(e_v1, 50), expected="0", tolerance="1e-12",
                      source="term-wise product derivative == numeric dL/dphi")
 
     # ---- V2: dual quasi-period relation, one step:
@@ -199,10 +190,10 @@ def main() -> int:
     w2 = mp.e ** ((phit + mp.pi * mp.mpc(0, 1)) / Pt.b2)
     rhs2 = Pt.L(phit) - (mp.log1p(w2) if mp.fabs(w2) < 1
                          else mp.log(w2) + mp.log1p(1 / w2))
-    e_v2 = float(mp.fabs(lhs2 - rhs2) / max(mp.fabs(rhs2), mp.mpf(1)))
-    print(f"[V2] dual quasi-period relation (one step): rel {e_v2:.1e}")
-    wb.add_assertion("v2_reduction_consistent", computed=e_v2, expected=0.0,
-                     tolerance=1e-12,
+    e_v2 = mp.fabs(lhs2 - rhs2) / max(mp.fabs(rhs2), mp.mpf(1))
+    print(f"[V2] dual quasi-period relation (one step): rel {float(e_v2):.1e}")
+    wb.add_assertion("v2_reduction_consistent", computed=mp.nstr(e_v2, 50), expected="0",
+                     tolerance="1e-12",
                      source="L(phi+2pi i) == L(phi) - log(1+e^((phi+i pi)/b^2))")
 
     # ---- STAGE GATE: branch prescription (recorded blocker) ----

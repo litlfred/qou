@@ -50,8 +50,6 @@ from math import comb, lgamma
 
 from mpmath import mp, mpf, log
 
-mp.dps = 60
-
 M_MAX = 200
 # Q0 is bound BELOW, after the path bridge -- it is read from the anchor now
 # rather than frozen as a literal, and q_parameter is not importable until the
@@ -75,7 +73,8 @@ from witness_base import WitnessBuilder  # noqa: E402
 # arithmetic and the witness stamp on the same pin, and follows the next CODATA
 # revision automatically. Bean qou-3f7a.
 from q_parameter import q_at  # noqa: E402
-Q0 = mpf(str(q_at(mp.dps)))
+with mp.workdps(max(60, mp.dps)):
+    Q0 = mpf(str(q_at(mp.dps)))
 
 import time as _time  # noqa: E402
 _T0 = _time.monotonic()
@@ -109,6 +108,11 @@ def window_stats(vals, lo, hi):
 
 
 def main():
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main():
     q = Q0
     logq = log(q)
     b = c1_coeffs(q, M_MAX)

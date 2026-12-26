@@ -57,7 +57,7 @@ from pathlib import Path
 from mpmath import mp, mpf, catalan
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from binding_canonical import binding_canonical  # noqa: E402
@@ -76,13 +76,28 @@ ATOMS = [
 ]
 
 
+def _parse_mpc(val: str) -> mp.mpc:
+    s = str(val).strip().strip("()").replace(" ", "")
+    if not s.endswith("j"):
+        return mp.mpc(mpf(s), 0)
+    body = s[:-1]
+    split = None
+    for idx in range(len(body) - 1, 0, -1):
+        if body[idx] in "+-" and body[idx - 1] not in "eE":
+            split = idx
+            break
+    if split is None:
+        return mp.mpc(0, mpf(body or "1"))
+    return mp.mpc(mpf(body[:split]), mpf(body[split:]))
+
+
 def _f_extracted(Z: int, N: int, bame: str, scale: mpf) -> mpf:
     r = binding_canonical(Z, N, use_closed_form=True)
     if r.get("status") != "solved":
         raise RuntimeError(f"binding_canonical({Z},{N}) -> {r.get('status')}")
-    tf = abs(complex(r["tr_M_free"].replace("(", "").replace(")", "")))
-    ta = abs(complex(r["tr_M_atom"].replace("(", "").replace(")", "")))
-    dtr = mpf(tf) - mpf(ta)
+    tf = abs(_parse_mpc(r["tr_M_free"]))
+    ta = abs(_parse_mpc(r["tr_M_atom"]))
+    dtr = tf - ta
     return mpf(bame) / (scale * dtr)
 
 
@@ -145,7 +160,7 @@ def main() -> int:
     n_clean = sum(1 for n in ("D", "6Li", "7Li")
                   if abs(fvals[n] / (mpf(ATOMS[[a[0] for a in ATOMS].index(n)][1])
                                      * ATOMS[[a[0] for a in ATOMS].index(n)][2]) - 1)
-                  < 0.01)
+                  < mpf("0.01"))
     print()
     print(f"  ⇒ 3 atoms (D, 6Li, 7Li) match f=Z·N within 1% with ZERO free")
     print(f"    parameters. Deviations (T/³He/⁴He/5Li) split into derived")
@@ -177,17 +192,17 @@ def main() -> int:
         "doubling, 5Li valence. Leading-order f = Z·N · (1 + shell + mirror). "
         "Derived-candidate lead — nothing fitted, nothing wired."))
     # Strict assertion: the three "clean" atoms match Z·N to <1%
-    f_D = float(fvals["D"]); f_6Li = float(fvals["6Li"]); f_7Li = float(fvals["7Li"])
+    f_D = fvals["D"]; f_6Li = fvals["6Li"]; f_7Li = fvals["7Li"]
     max_dev = max(abs(f_D / 1 - 1), abs(f_6Li / 9 - 1), abs(f_7Li / 12 - 1))
     wb.add_assertion(
         "non_magic_atoms_match_ZN_within_1pct",
-        computed=max_dev, expected=0.0, tolerance=0.01,
+        computed=fmt(max_dev), expected="0", tolerance=0.01,
         source="|f/(Z·N) − 1| < 1% for D, 6Li, 7Li (zero-free-parameter fit "
                "to the structural integer Z·N)")
     # Strict assertion: the A=3 mirror split reproduces the Coulomb κ
     wb.add_assertion(
         "a3_mirror_split_matches_kappa_independently",
-        computed=kappa, expected=0.367209, tolerance=1e-4,
+        computed=fmt(kappa), expected="0.367209", tolerance=1e-4,
         source="κ = T_excess − ³He_excess matches the binding-factor-f-"
                "decomposition κ=0.367 to 1e-4 (independent extraction)")
     wb.save()

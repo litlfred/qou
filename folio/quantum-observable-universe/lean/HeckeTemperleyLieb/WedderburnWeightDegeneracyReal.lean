@@ -9,13 +9,14 @@ Bean `qou-vvv4`.  Companion probe:
 `computations/hecke/h3_gram_degeneracy_is_wedderburn_weight_vanishing.py` (19/19).
 -/
 import HeckeTemperleyLieb.WedderburnWeightDegeneracy
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace QOU.Hecke.WedderburnWeightDegeneracy
 
 /-- **`z_D = −1/q` has no real solution at all**, since it forces
 `q⁴ + q² + 1 = 0`.  Convention D never reaches the second root either. -/
 theorem zD_ne_neg_inv (q : ℝ) (hq : q ≠ 0) : zD q ≠ -1 / q := by
-  unfold zD
+  rw [zD, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   intro h
   have h1 : (q ^ 2 + 1) ≠ 0 := by positivity
   rw [div_eq_div_iff h1 hq] at h
@@ -35,7 +36,7 @@ theorem y21_at_zD_pos (q : ℝ) (hq : q ≠ 0) : 0 < y21 q (zD q) := by
   have h1 : (q ^ 2 + 1) ≠ 0 := by positivity
   have h2pos : (0 : ℝ) < q ^ 2 - q + 1 := by nlinarith [sq_nonneg (2 * q - 1)]
   have h3pos : (0 : ℝ) < q ^ 2 + q + 1 := by nlinarith [sq_nonneg (2 * q + 1)]
-  rw [y21_at_zD q h1 h2pos.ne' h3pos.ne']
+  rw [y21_at_zD q h1.isUnit h2pos.ne'.isUnit h3pos.ne'.isUnit, Ring.inverse_eq_inv']
   have hq2 : (0 : ℝ) < q ^ 2 := by positivity
   positivity
 
@@ -46,7 +47,7 @@ attained on the substrate", which is a statement about `q_0`.  This is the
 stronger fact: under convention C the Frobenius counit `ε = tr_M|_{z=1}` is
 unreachable as a Markov trace at EVERY `q`, not merely at the anchor. -/
 theorem zC_le_half (u : ℝ) (hu : 0 < u) : zC u ≤ 1 / 2 := by
-  unfold zC
+  rw [zC, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   rw [div_le_iff₀ (by positivity : (0 : ℝ) < u ^ 2 + 1)]
   nlinarith [sq_nonneg (u - 1)]
 

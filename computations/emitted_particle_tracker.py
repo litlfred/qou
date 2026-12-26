@@ -74,7 +74,7 @@ def _gamma_vertices(Z, N):
     """γγ̄ pair-production vertices = non-trivial crossings (d≠0) in the atom
     word: each is a positive/negative/mixed crossing that links strands."""
     word = atom_braid_word_3A(Z, N, include_inter=True)
-    return sum(1 for (_c, d, _g) in word if abs(float(d)) > 1e-12)
+    return sum(1 for (_c, d, _g) in word if abs(mp.mpf(str(d))) > mp.mpf("1e-12"))
 
 
 def main() -> int:
@@ -108,10 +108,10 @@ def main() -> int:
         nv = _gamma_vertices(Z, N)
         rows.append({
             "name": name, "Z": Z, "N": N, "A": Z + N, "gamma_vertices": nv,
-            "tr_q0": float(ta0), "tr_qinv": float(tai),
-            "retained_MeV": float(retained), "emitted_MeV": float(emitted),
-            "emitted_multilink_MeV": float(emitted_multilink),
-            "delta_emitted_MeV": float(d_emit),
+            "tr_q0": mp.nstr(ta0, 20), "tr_qinv": mp.nstr(tai, 20),
+            "retained_MeV": mp.nstr(retained, 20), "emitted_MeV": mp.nstr(emitted, 20),
+            "emitted_multilink_MeV": mp.nstr(emitted_multilink, 20),
+            "delta_emitted_MeV": mp.nstr(d_emit, 20),
         })
         print(f"| {name} | {Z+N} | {nv} | {float(retained):.3f} "
               f"| {float(emitted):.3f} | {float(emitted_multilink):.3f} "
@@ -134,8 +134,8 @@ def main() -> int:
             "energy in MeV, via the q-parameterised core tr_M(q⁻¹). "
             "Emitted = E₀·|bar-odd|, the Chern–Simons/decay channel that "
             "radiates as each nucleon links in. Exploratory.")
-        w.add_parameter("E0_MeV", float(E0))
-        w.add_parameter("q_0", float(q0))
+        w.add_parameter("E0_MeV", mp.nstr(E0, 20))
+        w.add_parameter("q_0", str(Q0))
         for r in rows:
             w.add_data(f"step_{r['name']}", r)
         _save_silent_witness(w)

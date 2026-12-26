@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/knot-holonomy-self-dual-routes",
+    "path": "folio/quantum-observable-universe/eightfold-way/knot-holonomy-self-dual-routes"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "76dbc329afbb",
+          "ts": "8664044d1dcf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:10:49.241086Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "lean.ref realType_induced_fails_gate (lean/QOU/EightfoldWay/SymSquareHolonomyIsRealType.lean:140) assumes hr : fs i = .real and only forwards Sym2GateFSTrichotomy.real_triple_fails_gate; it never mentions Sym^2, rho_2, self-duality or a knot. The .md asserts unconditionally that every SL(2) rep is self-dual and Sym^2 o rho_2 is self-dual 'for every knot' and fails the gate; in Lean these are the carried hypotheses SelfDualSource, SymSquareDualCompatible (Sym^2 commutes with dual, iso a congruence/equivalence, all abstract over Rep with arbitrary dual/iso) and the FS-type reading hsd plus QuaternionicEvenDim (selfDual_candidate_not_three:113); only MirrorConjugate is named in the Scope note -> hidden hypotheses. The proof block is a list of Lean names (fails req-narrative-proof-exposition) and misdescribes the ref: it says realType_induced_fails_gate combines induced_is_selfDual with selfDual_candidate_not_three, but its body is real_triple_fails_gate alone. No compile needed for the verdict."
+      }
+    ]
+  }
+}

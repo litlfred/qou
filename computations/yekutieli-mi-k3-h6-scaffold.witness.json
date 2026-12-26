@@ -1,7 +1,7 @@
 {
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "commitSha": "0170730070073a537ea20fe5dc618a3bc023e208",
   "compute": "yekutieli_mi_k3_structural_h6_scaffold",
-  "computedAt": "2026-12-22T17:01:01.598148+00:00",
+  "computedAt": "2026-12-23T02:55:50.292401+00:00",
   "description": "Path B scaffold step 1: extract the structural h\u2076 coefficient of the Borromean Markov trace closed form, and solve for the C_6 required to close each anchor's Higgs residual with the augmented formula m_H = m_anchor \u00b7 (P/P) \u00b7 (6/5) \u00b7 (1 - h\u2074\u00b72G - h\u2076\u00b7C_6). Confirms PR #1167's negative finding that no single C_6 closes both anchors, and identifies the research-grade ~1 month CBH expansion needed for full closure.",
   "durationMs": 0,
   "engine": "sympy",
@@ -11,47 +11,47 @@
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "required_C_6": {
-    "difference": -126.22063343475659,
-    "from_W_anchor": -68.15827588897348,
-    "from_Z_anchor": 58.06235754578311,
+    "difference": "-126.22063343475659069702265655431187306222470104741",
+    "from_W_anchor": "-68.158275888973480051609578578209970012287122387896",
+    "from_Z_anchor": "58.06235754578311064541307797610190304993757865951",
     "single_coefficient_works": false
   },
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "0170730070073a537ea20fe5dc618a3bc023e208",
   "scriptFile": "yekutieli_mi_k3_h6_scaffold.py",
-  "scriptHash": "27ae429bdfff",
+  "scriptHash": "61e1d73db2d8",
   "status": "exploratory",
   "structural_candidates_tested": [
     {
       "name": "Borromean Markov h\u2076 = -1/16",
-      "value": -0.0625
+      "value": "-0.0625"
     },
     {
       "name": "2 \u00d7 Borromean h\u2076 = -1/8 (16\u219264 cell refinement scaling?)",
-      "value": -0.125
+      "value": "-0.125"
     },
     {
       "name": "4 \u00d7 Borromean h\u2076 = -1/4 (k=2\u2192k=3 4^j scaling)",
-      "value": -0.25
+      "value": "-0.25"
     },
     {
       "name": "-2G\u00b2/2 = -G\u00b2",
-      "value": -0.8389929697164259
+      "value": "-0.83899296971642587681657628127598195098950241418634"
     },
     {
       "name": "-G (Catalan)",
-      "value": -0.915965594177219
+      "value": "-0.91596559417721901505460351493238411077414937428167"
     },
     {
       "name": "-2G (the h\u2074 scaling)",
-      "value": -1.831931188354438
+      "value": "-1.8319311883544380301092070298647682215482987485633"
     },
     {
       "name": "3 \u00b7 Vol(\ud835\udcd1_3)/4 = 6G",
-      "value": 5.495793565063314
+      "value": "5.49579356506331409032762108959430466464489624569"
     },
     {
       "name": "Vol(\ud835\udcd1_3)\u00b2/16 = (8G)\u00b2/16 = 4G\u00b2",
-      "value": 3.3559718788657036
+      "value": "3.3559718788657035072663051251039278039580096567454"
     }
   ],
   "structural_lower_bound_on_residual": "The W/Z anchor asymmetry (~1.1%) is the LOWER BOUND on what any h^k augmentation can close. The asymmetry is electroweak-mixing (cos \u03b8_W), not an h-order phenomenon. Per items 5, 6, and 1 of this session's deferred-list closure, all simple structural augmentations (Q_m, \u22c8_K Q-projection, H_4\u2194H_2 bridge) have been ruled out. Closure to <0.1% requires substrate-derivation of v (Path A, policy-declined) or the full Yekutieli MI k=3 CBH expansion (Path B, research-grade).",
@@ -71,5 +71,5 @@
     "path-b-scaffold",
     "higgs-residual-research-grade"
   ],
-  "verdict": "Single C_6 FAILS to close both anchors (confirms PR #1167). Required C_6 differs by -126.2206 between W and Z. The structural Borromean Markov h\u2076 = -1/16 does not match either anchor. Full Path B closure requires the 64-cell CBH expansion (research-grade ~1 month) to capture cross-cell h\u2076 contributions beyond the bare Borromean term."
+  "verdict": "Single C_6 FAILS to close both anchors (confirms PR #1167). Required C_6 differs by -126.221 between W and Z. The structural Borromean Markov h\u2076 = -1/16 does not match either anchor. Full Path B closure requires the 64-cell CBH expansion (research-grade ~1 month) to capture cross-cell h\u2076 contributions beyond the bare Borromean term."
 }

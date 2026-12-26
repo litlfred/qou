@@ -44,6 +44,52 @@
           "reviewed_at": "2026-12-07T23:42:46.042Z",
           "md": "d48532ab37ac"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3a46e88191f5",
+          "ts": "21e0bc68bc01",
+          "lean": "d58ca91ddc87",
+          "lean_statement": "16e409bc2a18"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
+      },
+      {
+        "field_hash": {
+          "md": "3825a4574291",
+          "ts": "49f9e4cd3d7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18260",
+          "version": "v1"
+        },
+        "reviewed_tree": "62ae15a7583f003b29a754383544a9d82fc31f1e",
+        "evidence": "Statement and proof read clause by clause against the theorem named in lean.ref",
+        "notes": "Every clause of the statement (determinant for all m, orthogonality or recursion, integrality, det S = 1, inversion, constant terms) is a conjunct of the Lean theorem; the narrative steps follow the Lean lemmas. Reviewed by the author of the text, not by an independent reader."
+      },
+      {
+        "field_hash": {
+          "md": "3825a4574291",
+          "ts": "49f9e4cd3d7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18260",
+          "version": "v1"
+        },
+        "reviewed_tree": "a832bd0cf807cb073626f0a90654afbbd9a06ab3",
+        "evidence": "Statement and proof read clause by clause against the theorem named in lean.ref",
+        "notes": "Constant terms, the determinant of two consecutive rows for every m, the halves, det S = 1, inversion and the halved constant terms are conjuncts of the Lean theorem, now stated on 2x2 records. Reviewed by the author of the text, not by an independent reader."
       }
     ]
   }

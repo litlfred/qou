@@ -14,13 +14,13 @@ namespace MathlibExt.QEulerSeries
 
 open Filter Topology Finset QOU.Core.QGammaTower QOU.Core.QRothe
 
-variable {𝕜 : Type*} [NormedField 𝕜]
-variable [CompleteSpace 𝕜]
+variable {A : Type*} [NormedCommRing A] [NormOneClass A]
+variable [CompleteSpace A]
 
 /-- **Euler's second series**: `(z;q)_∞ · Σ zⁿ/(q;q)_n = 1` for `‖q‖, ‖z‖ < 1`. -/
-theorem pochInf_mul_tsum_recTerm {q z : 𝕜} (hq : ‖q‖ < 1) (hz : ‖z‖ < 1) :
+theorem pochInf_mul_tsum_recTerm {q z : A} (hq : ‖q‖ < 1) (hz : ‖z‖ < 1) :
     pochInf q z * ∑' n, recTerm q z n = 1 := by
-  have hsc : ∀ (c : 𝕜) (n : ℕ), recTerm q (z * c) n = c ^ n * recTerm q z n := fun c n => by
+  have hsc : ∀ (c : A) (n : ℕ), recTerm q (z * c) n = c ^ n * recTerm q z n := fun c n => by
     rw [recTerm, recTerm, mul_pow]; ring
   have hN : ∀ N, cPoch q z N * ∑' n, recTerm q z n = ∑' n, (q ^ N) ^ n * recTerm q z n := by
     intro N
@@ -28,9 +28,13 @@ theorem pochInf_mul_tsum_recTerm {q z : 𝕜} (hq : ‖q‖ < 1) (hz : ‖z‖ <
     | zero => simp [cPoch]
     | succ N ih =>
       have hz' : ‖z * q ^ N‖ < 1 := by
-        rw [norm_mul, norm_pow]
-        exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg z) hz
-          (pow_le_one₀ (norm_nonneg q) hq.le)
+        refine lt_of_le_of_lt ?_ hz
+        clear ih
+        induction N with
+        | zero => simp
+        | succ N ih =>
+          rw [pow_succ, ← mul_assoc]
+          exact (norm_mul_le _ _).trans ((mul_le_of_le_one_right (norm_nonneg _) hq.le).trans ih)
       have h := tsum_recTerm_shift hq hz'
       simp only [hsc, mul_assoc z, ← pow_succ] at h
       rw [cPoch_succ, mul_right_comm, ih, ← h]; ring

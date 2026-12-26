@@ -12,10 +12,9 @@
   ],
   "label": "prop:descartes-knot-eigenbasis-general-q",
   "kind": "proposition",
-  "title": "Knot eigenbasis completeness at a general non-root-of-unity parameter",
+  "title": "Knot eigenbasis completeness at a general parameter, over a commutative ring",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-descartes-knot-eigenbasis",
-    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
@@ -31,7 +30,7 @@
     "hecke-algebra",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.QuantumGL.knot_eigenbasis_general",
+  "leanRef": "qou:QOU.SchurWeyl.TwoRow.knot_eigenbasis_general",
   "text": "descartes-knot-eigenbasis-general-q.md",
   "provenance": "authored"
 }

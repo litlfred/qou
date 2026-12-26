@@ -53,14 +53,17 @@ def phi_q(z_val: mpf, q_inv: mpf, max_k: int = 2000, eps: mpf | None = None) -> 
     Inside the fast divided-power disc (``|z| <= 3/4`` and ``|q^{-1} z| <= 3/4``),
     dispatches to the cached `[CommRing R]` / `[Field K]` divided-power `q`-exponential
     ladder `phi_q_divided_power` (`GaroufalidisWheelerPochhammerModule.qExp_divided_power_qdiff_trunc`),
-    eliminating per-factor divisions while agreeing to full `mp.dps`. Near the boundary
-    ``3/4 < |z| < q`` (or if `max_k` is explicitly capped small), evaluates the reciprocal
-    `q`-Pochhammer product directly.
+    eliminating per-factor divisions while agreeing to full `mp.dps`. Outside it (or if `max_k` is explicitly capped small), evaluates the reciprocal
+    `q`-Pochhammer product directly, for every `z` off the poles `z = q^k`.
     """
     if eps is None:
         eps = mpf(10) ** (5 - mp.dps)
-    if mp.fabs(z_val) >= mpf(1) / q_inv:
-        return mpf("inf")
+    # Defined for every z off the poles z = q^k (k >= 1): the factors tend to 1
+    # because q > 1, so the product converges everywhere else. The former
+    # |z| >= q cutoff returned inf on a region where the product is finite
+    # (owner card 2026-12-23 07:12:00Z, "Extend to all z off the poles";
+    # work item qou-mece). Between q^k and q^(k+1) exactly k factors are
+    # negative, so the sign is (-1)^k.
     if z_val == 0:
         return mpf(1)
     if max_k >= 2000 and mp.fabs(z_val) <= mpf(3) / 4 and mp.fabs(z_val * q_inv) <= mpf(3) / 4:

@@ -1,0 +1,44 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/springer-from-point-counts",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/springer-from-point-counts"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "203a67c93286",
+          "ts": "a3b8b5fdb461"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T02:20:40.524Z",
+        "reviewed_sha": "e62fbc589afc9a01fa549dd91675575814b451f4",
+        "notes": "Read against QOU.Springer.springer_of_topCounts 2026-12-23. A first reading found that the cited Lean theorem assumed more (vanishing above the top degree, compatibility with conjugation, dim at x = 1); these are removed and hypotheses (1), (2), non-zero H_x and all conclusions now match."
+      },
+      {
+        "field_hash": {
+          "md": "85ee6ffcacf2",
+          "ts": "907929e7d584",
+          "lean": "01a6c671e082",
+          "lean_statement": "ef34a59f0a82"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5b6d09843fa8e32b36009bbc6a3cc1c8e5bcfa9d",
+        "notes": "Statement = springer_of_topCounts_ring (k any field, C non-zero commutative ring, n! a unit); the last sentence is springer_of_topCounts. Proof text follows dim_and_finrank, eq_of_strictFlag, iso_specht_of_signVec_free, eq_of_iso, exists_conj_of_hasJordanType."
+      }
+    ]
+  }
+}

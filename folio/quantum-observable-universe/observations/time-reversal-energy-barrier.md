@@ -14,7 +14,7 @@ The proton is a [Borromean baryon](#def:borromean-baryon): $\mathfrak{p} = [\mat
 
 The protection argument for the electron does not carry over to the Borromean core:
 
-1. **:refterm[Link type]{#link-type}: no barrier.** The Borromean rings are amphichiral \cite{rolfsen}. The Borromean word is conjugate in $B_3$ to its crossing reversal ([proton](#def:categorical-proton)), so the closures of $\mathcal{B}_3$ and $\mathcal{B}_3^{\sigma}$ are isotopic. The Milnor triple linking number $\bar{\mu}(123) = \pm 1$ changes sign under the mirror, but it also changes sign under a transposition of two components \cite{milnor1954}; the isotopy permutes the components, so $\bar{\mu}(123)$ does not separate the two closures as links.
+1. **:refterm[Link type]{#link-type}: no barrier.** The Borromean rings are amphichiral \cite{rolfsen}. The Borromean word is conjugate in $B_3$ to its crossing reversal ([proton](#def:categorical-proton)), so the closures of $\mathcal{B}_3$ and $\mathcal{B}_3^{\sigma}$ are isotopic. The Milnor triple linking number $\bar{\mu}(123) = \pm 1$ changes sign under the mirror, but it also changes sign under a [transposition of two components](#prop:milnor-triple-number); the isotopy permutes the components, so $\bar{\mu}(123)$ does not separate the two closures as links.
 2. **Constituents: no barrier.** The constituents are unknot strands, and the unknot is amphichiral. No constituent carries a chirality of its own.
 3. **The Hopf summand.** The oriented Hopf link $\mathcal{L}_H$ carries linking number $+1$ and its mirror $-1$. As for the electron, this separates the two only as oriented links.
 

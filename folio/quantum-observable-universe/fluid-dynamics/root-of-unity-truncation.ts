@@ -5,7 +5,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.FluidDynamics.root_of_unity_truncation_conditional", validation: "not_checked" },
   title:
     "Representation-theoretic truncation at roots of unity and the $q = 1$ accumulation",
-  uses: ["conj:vorticity-lower-bound", "prop:q-laplacian-spectral-tower"],
+  uses: ["conj:vorticity-lower-bound", "prop:q-laplacian-spectral-tower", "prop:observable-mtc-verlinde"],
   cites: ["verlinde1988"],
   tags: [
     "root-of-unity",
@@ -16,6 +16,11 @@ export default conjecture({
     "accumulation-point",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "The Verlinde formula in regime 2 read $N_{ij}^k = \\int_0^1 S_{ik}S_{jk}/S_{0k}\\,dk$. The label $k$ runs over a finite set, and the inverse of $S$ was missing. It is now the finite sum of `prop:observable-mtc-verlinde`, which is proved in Lean.",
+    },
     {
       kind: "refined-framing",
       date: "2026-11-28",

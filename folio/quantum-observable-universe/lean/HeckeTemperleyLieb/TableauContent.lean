@@ -65,16 +65,16 @@ theorem axialDistance_antisymm (a b : ℕ × ℕ) :
 
 open SeminormalWeight in
 /-- **Box-pair pairing** — the cell-geometry form of `g_ρ + g_{−ρ} = 1`. For two
-    off-diagonal cells (`q^{2·ρ(a,b)} ≠ 1`, i.e. `a`, `b` not on the same
+    off-diagonal cells (`q^{2·ρ(a,b)} − 1` a unit, i.e. `a`, `b` not on the same
     diagonal in the sense that makes the weight degenerate), the reduced
     seminormal weights at the two orientations of the pair sum to `1`. Composing
     Infra 1 (`axialDistance_antisymm`) with Infra 2 (`reducedWeight_add_neg`):
     each off-diagonal box pair contributes exactly `1` to the reduced-weight sum,
     which is *why* `χ_λ(σ)/h = c_λ ∈ ℤ`. -/
-theorem reducedWeight_pair {R : Type*} [Field R] (q : R) (a b : ℕ × ℕ)
-    (hq : q ≠ 0) (hx : q ^ (2 * axialDistance a b) ≠ 1) :
-    reducedWeight q (axialDistance a b) + reducedWeight q (axialDistance b a) = 1 := by
+theorem reducedWeight_pair {R : Type*} [CommRing R] (q : Rˣ) (a b : ℕ × ℕ)
+    (hx : IsUnit (((q ^ (2 * axialDistance a b) : Rˣ) : R) - 1)) :
+    (reducedWeight q (axialDistance a b) + reducedWeight q (axialDistance b a) : R) = 1 := by
   rw [axialDistance_antisymm b a]
-  exact reducedWeight_add_neg q (axialDistance a b) hq hx
+  exact reducedWeight_add_neg q (axialDistance a b) hx
 
 end QOU.BraidKnot.TableauContent

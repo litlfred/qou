@@ -26,6 +26,9 @@ from pathlib import Path  # noqa: E402
 sys.path.insert(0, str(Path(__file__).parent))
 
 from mpmath import mp, mpf  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(max(60, mp.dps))
 
 from lepton_tower_core import (  # noqa: E402
     BEND_TOL,
@@ -46,7 +49,6 @@ from lepton_tower_core import (  # noqa: E402
 )
 from q_parameter import Q_MP  # noqa: E402
 
-mp.dps = 60
 Q = mp.mpf(Q_MP)
 TIGHT = mpf("1e-45")
 

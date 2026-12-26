@@ -19,7 +19,7 @@ from hoefsmit_mpmath import BlockCacheMP, seminormal_matrices_mp
 from q_parameter import Q_50_DIGIT_STR, Q_MP
 from gamma_gamma_h3_psd_selector_probe import vertex_pow, word_image, trace
 
-set_compute_dps(60); mp.mp.dps = 60
+set_compute_dps(max(60, mp.mp.dps))
 q = Q_MP; h = q - 1 / q
 cache = BlockCacheMP(q, h)
 sig, dim, _ = seminormal_matrices_mp((2, 1), cache=cache)

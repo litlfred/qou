@@ -27,7 +27,7 @@ That picture carries two flaws:
    unbounded framing flux.
 
 The only consistent reconciliation requires global topological
-neutrality at saturation: at $n \in \mathfrak{M}$, the ribbon
+neutrality at saturation: at $n \in \mathfrak{M}$ with $n \geq 8$, the ribbon
 action on $\Phi_n$ evaluates globally to zero (in the centre-of-the-braid-group sense), not locally trivialised by some spectator structure.
 This forms precisely the
 [categorical neutrality of saturated shells](#conj:categorical-neutrality-saturated-shells)
@@ -70,6 +70,6 @@ structural prediction rather than a numerical phenomenon.
 This remark interprets the [mass endomorphism conjecture](#conj:mass-endomorphism) only. It makes no
 new logical claim. The mathematical content resides in the
 saturated-shell
-and [shell-condensation](../mass-theory/homological-shell-condensation.md)
+and [shell-condensation](../mass-archimedean-realisation/homological-shell-condensation.md)
 conjectures, which are themselves conditional on this global-section
 formulation.

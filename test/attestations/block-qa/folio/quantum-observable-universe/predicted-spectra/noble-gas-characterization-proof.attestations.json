@@ -446,6 +446,23 @@
         "severity": "major",
         "evidence": "Unchanged by this PR and identical to main's finding: the reverse direction rests on 'the shell conjecture', so the iff is not proved; the statement's criterion (S_i = 2n_i²·e^-, strictly increasing n_i) admits no partition for p ∈ {36, 54, 86} and admits p = 8, 20.",
         "notes": "Full read after PR #8847 (one noun changed: 'at least one trefoil' -> 'at least one electron'). Argument unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "40d14c29b708",
+          "ts": "2cea28c111c7"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The text now says that neither direction is a proof and names the missing definition of inertness.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ]
   }

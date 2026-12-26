@@ -81,7 +81,6 @@ import pathlib
 
 from mpmath import mp, mpf, qp, fabs, power, fsum
 
-mp.dps = 60
 
 results: dict = {}
 asserts: list[tuple[str, bool]] = []
@@ -118,112 +117,113 @@ def g2(w, nu, q, K: int = 60):
 
 
 # Use NON-integer nu to avoid the integer-order log (Neumann) resonance q^k = q^nu.
-cases = [(mpf("2.5"), mpf("0.83"), mpf("0.18")),
-         (mpf("1.5"), mpf("0.60"), mpf("0.42")),
-         (mpf("3.5"), mpf("0.90"), mpf("0.12"))]
+with mp.workdps(max(60, mp.dps)):
+    cases = [(mpf("2.5"), mpf("0.83"), mpf("0.18")),
+             (mpf("1.5"), mpf("0.60"), mpf("0.42")),
+             (mpf("3.5"), mpf("0.90"), mpf("0.12"))]
 
-# ── (A) g2 solves the second-order q-difference equation (☆) ──────────────────
-print("(A) g2(w) = w^{-nu} sum d_k w^k solves (☆) q^nu g(q^2 w) - (1+q^nu-w) g(qw) + g(w) = 0")
-worstA = mpf(0)
-recs = []
-for nu, q, w in cases:
-    lhs = q ** nu * g2(q * q * w, nu, q) - (1 + q ** nu - w) * g2(q * w, nu, q) + g2(w, nu, q)
-    worstA = max(worstA, fabs(lhs))
-    print(f"    nu={float(nu)} q={float(q)} w={float(w)}:  residual = {mp.nstr(lhs, 4)}")
-    recs.append({"nu": str(nu), "q": str(q), "w": str(w), "residual": mp.nstr(lhs, 6)})
-results["g2_solves_star"] = recs
-check("(A) g2 is a genuine 2nd solution of (☆) (residual < 1e-25)", worstA < mpf("1e-25"))
+    # ── (A) g2 solves the second-order q-difference equation (☆) ──────────────────
+    print("(A) g2(w) = w^{-nu} sum d_k w^k solves (☆) q^nu g(q^2 w) - (1+q^nu-w) g(qw) + g(w) = 0")
+    worstA = mpf(0)
+    recs = []
+    for nu, q, w in cases:
+        lhs = q ** nu * g2(q * q * w, nu, q) - (1 + q ** nu - w) * g2(q * w, nu, q) + g2(w, nu, q)
+        worstA = max(worstA, fabs(lhs))
+        print(f"    nu={float(nu)} q={float(q)} w={float(w)}:  residual = {mp.nstr(lhs, 4)}")
+        recs.append({"nu": str(nu), "q": str(q), "w": str(w), "residual": mp.nstr(lhs, 6)})
+    results["g2_solves_star"] = recs
+    check("(A) g2 is a genuine 2nd solution of (☆) (residual < 1e-25)", worstA < mpf("1e-25"))
 
-# ── (B) q-Casoratian: independence + q-Abel + parameter-free normalization ────
-print("\n(B) q-Casoratian D(w) = g1(w) g2(qw) - g1(qw) g2(w):  nonzero, D(qw) = q^{-nu} D(w)")
-worstB = mpf(0)
-nonzero = True
-recB = []
-for nu, q, w in cases:
-    D = g1(w, nu, q) * g2(q * w, nu, q) - g1(q * w, nu, q) * g2(w, nu, q)
-    Dq = g1(q * w, nu, q) * g2(q * q * w, nu, q) - g1(q * q * w, nu, q) * g2(q * w, nu, q)
-    abel = Dq - q ** (-nu) * D            # q-Abel law residual
-    invariant = D * power(w, nu)          # should be ~ const across w (param-free)
-    worstB = max(worstB, fabs(abel))
-    if fabs(D) < mpf("1e-20"):
-        nonzero = False
-    print(f"    nu={float(nu)} q={float(q)} w={float(w)}:  D={mp.nstr(D,5)}  "
-          f"|D(qw)-q^-nu D(w)|={mp.nstr(abel,3)}  D*w^nu={mp.nstr(invariant,8)}")
-    recB.append({"nu": str(nu), "q": str(q), "w": str(w),
-                 "D": mp.nstr(D, 8), "abel_resid": mp.nstr(abel, 6),
-                 "D_times_w_nu": mp.nstr(invariant, 10)})
-results["q_casoratian"] = recB
-check("(B) g1, g2 independent (Casoratian nonzero)", nonzero)
-check("(B) q-Abel law D(qw)=q^{-nu}D(w) (=> D*w^nu const, param-free)", worstB < mpf("1e-22"))
+    # ── (B) q-Casoratian: independence + q-Abel + parameter-free normalization ────
+    print("\n(B) q-Casoratian D(w) = g1(w) g2(qw) - g1(qw) g2(w):  nonzero, D(qw) = q^{-nu} D(w)")
+    worstB = mpf(0)
+    nonzero = True
+    recB = []
+    for nu, q, w in cases:
+        D = g1(w, nu, q) * g2(q * w, nu, q) - g1(q * w, nu, q) * g2(w, nu, q)
+        Dq = g1(q * w, nu, q) * g2(q * q * w, nu, q) - g1(q * q * w, nu, q) * g2(q * w, nu, q)
+        abel = Dq - q ** (-nu) * D            # q-Abel law residual
+        invariant = D * power(w, nu)          # should be ~ const across w (param-free)
+        worstB = max(worstB, fabs(abel))
+        if fabs(D) < mpf("1e-20"):
+            nonzero = False
+        print(f"    nu={float(nu)} q={float(q)} w={float(w)}:  D={mp.nstr(D,5)}  "
+              f"|D(qw)-q^-nu D(w)|={mp.nstr(abel,3)}  D*w^nu={mp.nstr(invariant,8)}")
+        recB.append({"nu": str(nu), "q": str(q), "w": str(w),
+                     "D": mp.nstr(D, 8), "abel_resid": mp.nstr(abel, 6),
+                     "D_times_w_nu": mp.nstr(invariant, 10)})
+    results["q_casoratian"] = recB
+    check("(B) g1, g2 independent (Casoratian nonzero)", nonzero)
+    check("(B) q-Abel law D(qw)=q^{-nu}D(w) (=> D*w^nu const, param-free)", worstB < mpf("1e-22"))
 
-# ── (C) g2 ~ w^{-nu} singular at the origin ──────────────────────────────────
-print("\n(C) g2(w) ~ w^{-nu} as w -> 0  (singular at substrate origin; 2nd kind is irregular)")
-worstC_ok = True
-recC = []
-for nu, q, _w in cases:
-    small = mpf("1e-8")
-    ratio = g2(small, nu, q) * power(small, nu)   # -> d_0 = 1 as w->0
-    ok = fabs(ratio - 1) < mpf("1e-6")
-    worstC_ok = worstC_ok and ok
-    blowup = fabs(g2(small, nu, q))               # large (~ small^{-nu})
-    print(f"    nu={float(nu)}:  g2(1e-8)*w^nu = {mp.nstr(ratio,8)} (->1),  "
-          f"|g2(1e-8)| = {mp.nstr(blowup,4)} (diverges)")
-    recC.append({"nu": str(nu), "g2_times_w_nu": mp.nstr(ratio, 10),
-                 "g2_magnitude_at_1e-8": mp.nstr(blowup, 6)})
-results["g2_singular_origin"] = recC
-check("(C) g2 ~ w^{-nu} (leading coeff d_0=1, diverges at w->0)", worstC_ok)
+    # ── (C) g2 ~ w^{-nu} singular at the origin ──────────────────────────────────
+    print("\n(C) g2(w) ~ w^{-nu} as w -> 0  (singular at substrate origin; 2nd kind is irregular)")
+    worstC_ok = True
+    recC = []
+    for nu, q, _w in cases:
+        small = mpf("1e-8")
+        ratio = g2(small, nu, q) * power(small, nu)   # -> d_0 = 1 as w->0
+        ok = fabs(ratio - 1) < mpf("1e-6")
+        worstC_ok = worstC_ok and ok
+        blowup = fabs(g2(small, nu, q))               # large (~ small^{-nu})
+        print(f"    nu={float(nu)}:  g2(1e-8)*w^nu = {mp.nstr(ratio,8)} (->1),  "
+              f"|g2(1e-8)| = {mp.nstr(blowup,4)} (diverges)")
+        recC.append({"nu": str(nu), "g2_times_w_nu": mp.nstr(ratio, 10),
+                     "g2_magnitude_at_1e-8": mp.nstr(blowup, 6)})
+    results["g2_singular_origin"] = recC
+    check("(C) g2 ~ w^{-nu} (leading coeff d_0=1, diverges at w->0)", worstC_ok)
 
-all_passed = all(ok for _, ok in asserts)
-verdict = (
-    "GATE RESULT (formalize-first; no fit; nothing wired). The Hahn-Exton q-Bessel "
-    "2nd-kind solution g2(w)=w^{-nu} sum d_k w^k is (A) a genuine 2nd solution of the "
-    "(☆) q-difference equation, (B) independent of g1 with a q-Abel Casoratian "
-    "D(w)=const*w^{-nu} -- so its normalization is SUBSTRATE-FIXED, adding NO fitted "
-    "per-block knob (NOT a 7th Delta_lambda ansatz), and (C) SINGULAR ~ w^{-nu} at the "
-    "substrate origin (the classical Neumann Y_nu ~ x^{-nu}). Because the on-shell "
-    "binding sum is built from REGULAR-rep Markov matrix coefficients, regularity at "
-    "the origin EXCLUDES the 2nd-kind solution from the on-shell trace (the same "
-    "regularity that excludes Y_nu from E_q(2)/SU_q(2) matrix coefficients): the "
-    "2nd-kind 'quadratic action' correction is IDENTICALLY ZERO on-shell. It is "
-    "non-trivial ONLY off-shell, in the q-Bessel Green's function / resolvent "
-    "G ~ g1(x_<) g2(x_>)/D(x) sourced by the linear -w term of (☆). This PRUNES the "
-    "qbk2 search: no on-shell binding scan is warranted; any continuation must be an "
-    "off-shell resolvent with an explicit source. Bar sector: g1 carries both bar "
-    "parities via Jacobi-Anger; the 2nd-kind enters off-shell paired with g1 through "
-    "the Casoratian, so it does not define a new independent bar sector. TIERED: "
-    "(A)(B)(C) PROVED; the off-shell-only conclusion is a structural deduction, not a "
-    "fit; c_k / Delta_lambda stay cal-anchored."
-)
-print("\n" + ("ALL PASSED" if all_passed else "SOME FAILED"))
-print("VERDICT:", verdict)
+    all_passed = all(ok for _, ok in asserts)
+    verdict = (
+        "GATE RESULT (formalize-first; no fit; nothing wired). The Hahn-Exton q-Bessel "
+        "2nd-kind solution g2(w)=w^{-nu} sum d_k w^k is (A) a genuine 2nd solution of the "
+        "(☆) q-difference equation, (B) independent of g1 with a q-Abel Casoratian "
+        "D(w)=const*w^{-nu} -- so its normalization is SUBSTRATE-FIXED, adding NO fitted "
+        "per-block knob (NOT a 7th Delta_lambda ansatz), and (C) SINGULAR ~ w^{-nu} at the "
+        "substrate origin (the classical Neumann Y_nu ~ x^{-nu}). Because the on-shell "
+        "binding sum is built from REGULAR-rep Markov matrix coefficients, regularity at "
+        "the origin EXCLUDES the 2nd-kind solution from the on-shell trace (the same "
+        "regularity that excludes Y_nu from E_q(2)/SU_q(2) matrix coefficients): the "
+        "2nd-kind 'quadratic action' correction is IDENTICALLY ZERO on-shell. It is "
+        "non-trivial ONLY off-shell, in the q-Bessel Green's function / resolvent "
+        "G ~ g1(x_<) g2(x_>)/D(x) sourced by the linear -w term of (☆). This PRUNES the "
+        "qbk2 search: no on-shell binding scan is warranted; any continuation must be an "
+        "off-shell resolvent with an explicit source. Bar sector: g1 carries both bar "
+        "parities via Jacobi-Anger; the 2nd-kind enters off-shell paired with g1 through "
+        "the Casoratian, so it does not define a new independent bar sector. TIERED: "
+        "(A)(B)(C) PROVED; the off-shell-only conclusion is a structural deduction, not a "
+        "fit; c_k / Delta_lambda stay cal-anchored."
+    )
+    print("\n" + ("ALL PASSED" if all_passed else "SOME FAILED"))
+    print("VERDICT:", verdict)
 
-witness = {
-    "computation": "qbessel_second_kind_quadratic_action_gate",
-    "description": (
-        "Formalize-first structural gate for bean qbk2 (q-Bessel 2nd-kind quadratic-"
-        "action binding correction). Constructs the singular 2nd solution g2=w^{-nu} "
-        "sum d_k w^k of the Hahn-Exton q-Bessel equation (☆), verifies it via the "
-        "q-Casoratian q-Abel law (param-free normalization) and its w^{-nu} origin "
-        "singularity, and deduces the 2nd-kind correction is on-shell-EXCLUDED by "
-        "regularity (off-shell resolvent only). Prunes the qbk2 search before any "
-        "binding scan. No fit; nothing wired; TIERED."
-    ),
-    "discipline": "formalize-first; no fit; derive-or-refute; TIERED; nothing wired; on-shell binding stays cal-anchored",
-    "precision_dps": mp.dps,
-    "results": results,
-    "assertions": {name: ok for name, ok in asserts},
-    "allPassed": all_passed,
-    "verdict": verdict,
-}
-out = pathlib.Path(__file__).parent / "qbessel-second-kind-quadratic-action-gate.witness.json"
-import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
-_d = _os.path.dirname(_os.path.abspath(__file__))
-while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "substrate")):
-    _d = _os.path.dirname(_d)
-_sys.path.insert(0, _os.path.join(_d, "substrate"))
-from witness_base import WitnessBuilder  # noqa: E402
-WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
-witness["scriptFile"] = _os.path.basename(__file__)
-atomic_write_json(out, witness, indent=2, ensure_ascii=False)
-print(f"\nwitness → {out}")
-raise SystemExit(0 if all_passed else 1)
+    witness = {
+        "computation": "qbessel_second_kind_quadratic_action_gate",
+        "description": (
+            "Formalize-first structural gate for bean qbk2 (q-Bessel 2nd-kind quadratic-"
+            "action binding correction). Constructs the singular 2nd solution g2=w^{-nu} "
+            "sum d_k w^k of the Hahn-Exton q-Bessel equation (☆), verifies it via the "
+            "q-Casoratian q-Abel law (param-free normalization) and its w^{-nu} origin "
+            "singularity, and deduces the 2nd-kind correction is on-shell-EXCLUDED by "
+            "regularity (off-shell resolvent only). Prunes the qbk2 search before any "
+            "binding scan. No fit; nothing wired; TIERED."
+        ),
+        "discipline": "formalize-first; no fit; derive-or-refute; TIERED; nothing wired; on-shell binding stays cal-anchored",
+        "precision_dps": mp.dps,
+        "results": results,
+        "assertions": {name: ok for name, ok in asserts},
+        "allPassed": all_passed,
+        "verdict": verdict,
+    }
+    out = pathlib.Path(__file__).parent / "qbessel-second-kind-quadratic-action-gate.witness.json"
+    import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
+    _d = _os.path.dirname(_os.path.abspath(__file__))
+    while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "substrate")):
+        _d = _os.path.dirname(_d)
+    _sys.path.insert(0, _os.path.join(_d, "substrate"))
+    from witness_base import WitnessBuilder  # noqa: E402
+    WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
+    witness["scriptFile"] = _os.path.basename(__file__)
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
+    print(f"\nwitness → {out}")
+    raise SystemExit(0 if all_passed else 1)

@@ -75,6 +75,8 @@ export default chapter({
         "shell-filling-electronegativity-ilp",
         "valence-from-braid",
         "rydberg-content-ladder",
+        "lattice-green-function-decay",
+        "lattice-green-function-decay-proof",
         "rydberg-scale-balance",
         "helium-scale-balance",
         "helium-scale-balance-proof",

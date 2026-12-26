@@ -65,11 +65,12 @@ from experimental_constants import (  # noqa: E402
 )
 
 START = time.monotonic()
-mp.mp.dps = 60
+_WORK_DPS = 70
 
 # Promote the imported experimental ratios to mpmath at the working precision.
-CAL2_MU_E = mp.mpf(str(CAL2_MU_E))
-CAL_TAU_E = mp.mpf(str(CAL_TAU_E))
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    CAL2_MU_E = mp.mpf(str(CAL2_MU_E))
+    CAL_TAU_E = mp.mpf(str(CAL_TAU_E))
 
 
 # ---------------------------------------------------------------------------
@@ -193,7 +194,7 @@ LEPTON_TOWER = [
 # Constants and pure functions stay at module scope so R9 can still reach
 # them; only the side-effecting tail moved. Same repair as the three
 # import-time producers earlier in this campaign.
-if __name__ == "__main__":
+def _run_main() -> None:
     w = WitnessBuilder(
         "lepton-t2n-torus-tower", engine="python+mpmath", start_time=START
     )
@@ -388,3 +389,8 @@ if __name__ == "__main__":
           f"CODATA={float(CAL2_MU_E):.4f}  miss={float(miss_mu):.1f}x")
     print(f"  RAW direct ratio m_tau/m_e = {float(ratio_tau_e_direct):.6f}  "
           f"CODATA={float(CAL_TAU_E):.4f}  miss={float(miss_tau):.1f}x")
+
+
+if __name__ == "__main__":
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        _run_main()

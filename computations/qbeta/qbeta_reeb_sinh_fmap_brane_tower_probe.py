@@ -190,7 +190,6 @@ def main() -> int:
         c3_recovered_p = sinh(mpf(nearest) * eta_p) / fp[name]
         rt_err_ppm_mpf = fabs(c3_recovered_p - c3_p) / fabs(c3_p) * mpf("1e6")
         rt_ok = rt_err_ppm_mpf < TOL_ROUNDTRIP_PPM
-        rt_err_ppm_p = float(rt_err_ppm_mpf)   # display / serialize only
         closure = cross_ok and int_ok and rt_ok
 
         # Continuous-ℓ cross-anchor check: even if ℓ is not a small
@@ -198,7 +197,7 @@ def main() -> int:
         # form: ℓ is anchor-independent, possibly rational) demands
         # ℓ(q_p) = ℓ(q_m). Quantify the RELATIVE mismatch (a real
         # continuous-ℓ closure would give |Δℓ|/|ℓ| ≪ swing_c3/|c_3|).
-        rel_diff = float(diff / fabs(ell_p)) if fabs(ell_p) > mpf("1e-30") else float("inf")
+        rel_diff = (diff / fabs(ell_p)) if fabs(ell_p) > mpf("1e-30") else mp.inf
 
         verdict = (
             f"CLOSURE ℓ={nearest}" if closure
@@ -208,16 +207,16 @@ def main() -> int:
         )
         print(f"  {name:<28}{ell_p_f:>12.6f}{float(ell_m):>12.6f}"
               f"{float(diff):>14.2e}{nearest:>8d}"
-              f"{rt_err_ppm_p:>22.2e}  {verdict}")
+              f"{float(rt_err_ppm_mpf):>22.2e}  {verdict}")
         results.append({
             "f_candidate": name,
             "ell_proton": fmt(ell_p),
             "ell_muon": fmt(ell_m),
-            "ell_diff_abs": float(diff),
-            "ell_diff_rel": rel_diff,
+            "ell_diff_abs": fmt(diff),
+            "ell_diff_rel": fmt(rel_diff) if mp.isfinite(rel_diff) else "inf",
             "nearest_int": nearest,
-            "int_distance": float(int_dist),
-            "roundtrip_ppm_proton": rt_err_ppm_p,
+            "int_distance": fmt(int_dist),
+            "roundtrip_ppm_proton": fmt(rt_err_ppm_mpf),
             "cross_anchor_match": cross_ok,
             "integer_match": int_ok,
             "roundtrip_match": rt_ok,
@@ -250,12 +249,12 @@ def main() -> int:
         print(f"  f-map family above is too narrow (extends to log(u)-factor variants,")
         print(f"  Bessel-style profiles, or multi-η weighted sinh sums).")
         if cross_only:
-            best = min(cross_only, key=lambda r: r["int_distance"])
+            best = min(cross_only, key=lambda r: mpf(r["int_distance"]))
             print()
             print(f"  Closest-to-integer cross-anchor passer:")
             print(f"    {best['f_candidate']}:  ℓ_p ≈ {best['ell_proton'][:12]},  "
                   f"nearest = {best['nearest_int']},  "
-                  f"distance = {best['int_distance']:.4f}")
+                  f"distance = {float(mpf(best['int_distance'])):.4f}")
             print()
             print(f"  Continuous-ℓ structural reading (drop integer constraint):")
             print(f"  for each candidate, |Δℓ|/|ℓ| is the relative cross-anchor mismatch;")
@@ -263,8 +262,8 @@ def main() -> int:
             print(f"  reference scale.  A genuine fibre-level ℓ (anchor-independent)")
             print(f"  would have |Δℓ|/|ℓ| ≪ this; values ≳ this mean the f-map family")
             print(f"  cannot absorb the cross-anchor swing into a single ℓ.")
-            for r in sorted(cross_only, key=lambda r: r["ell_diff_rel"])[:3]:
-                print(f"    {r['f_candidate']:<28}  |Δℓ|/|ℓ| = {r['ell_diff_rel']:.4e}")
+            for r in sorted(cross_only, key=lambda r: mpf(r["ell_diff_rel"]))[:3]:
+                print(f"    {r['f_candidate']:<28}  |Δℓ|/|ℓ| = {float(mpf(r['ell_diff_rel'])):.4e}")
         verdict = "NEGATIVE_NO_INTEGER_BRANE_TOWER_LEVEL"
 
     # Witness
@@ -306,13 +305,13 @@ def main() -> int:
     # Invariants
     wb.add_assertion(
         "cross_anchor_c3_swing_resolvable",
-        computed=1.0 if fabs(c3_p - c3_m) > mpf("1e-3") else 0.0,
-        expected=1.0,
+        computed="1" if fabs(c3_p - c3_m) > mpf("1e-3") else "0",
+        expected="1",
     )
     wb.add_assertion(
         "ell_solver_returns_finite_for_at_least_one_candidate",
-        computed=1.0 if len(results) >= 1 else 0.0,
-        expected=1.0,
+        computed="1" if len(results) >= 1 else "0",
+        expected="1",
     )
 
     wb.save()

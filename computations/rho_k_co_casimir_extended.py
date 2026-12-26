@@ -180,23 +180,22 @@ def _chi_worker(args):
     pyhecke.gram._native_ok()'s loud-refusal philosophy. See
     docs/pyhecke-native-setup.md."""
     lam, crossings, q_str, dps = args
-    mp.mp.dps = dps
-    try:
-        from hoefsmit_numpy import chi_numpy as _chi  # noqa: E402
-        return _chi(lam, crossings, float(mp.mpf(q_str)))
-    except ImportError as e:
-        import os
-        if os.environ.get("QOU_ALLOW_SLOW_CHI_FALLBACK") != "1":
-            raise RuntimeError(
-                "chi_numpy (numpy fast path) is unavailable: " + repr(e) + ". "
-                "Refusing to silently fall back to the slow mpmath chi_numeric "
-                "path. Fix the numpy/hoefsmit_numpy import, or set "
-                "QOU_ALLOW_SLOW_CHI_FALLBACK=1 to explicitly permit the slow "
-                "path. See docs/pyhecke-native-setup.md."
-            ) from e
-        from rho_k_h3a_refinement import chi_numeric as _chi  # noqa: E402
-        return _chi(lam, crossings, mp.mpf(q_str))
-
+    with mp.workdps(max(dps, mp.mp.dps)):
+        try:
+            from hoefsmit_numpy import chi_numpy as _chi  # noqa: E402
+            return _chi(lam, crossings, float(mp.mpf(q_str)))
+        except ImportError as e:
+            import os
+            if os.environ.get("QOU_ALLOW_SLOW_CHI_FALLBACK") != "1":
+                raise RuntimeError(
+                    "chi_numpy (numpy fast path) is unavailable: " + repr(e) + ". "
+                    "Refusing to silently fall back to the slow mpmath chi_numeric "
+                    "path. Fix the numpy/hoefsmit_numpy import, or set "
+                    "QOU_ALLOW_SLOW_CHI_FALLBACK=1 to explicitly permit the slow "
+                    "path. See docs/pyhecke-native-setup.md."
+                ) from e
+            from rho_k_h3a_refinement import chi_numeric as _chi  # noqa: E402
+            return _chi(lam, crossings, mp.mpf(q_str))
 
 # ── Helpers ──────────────────────────────────────────────────────
 

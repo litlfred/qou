@@ -61,6 +61,7 @@ theorem exists_basis (μ : YoungDiagram) :
     rw [← QOU.SchurWeyl.cellOf_eq_tableauCellEquiv, ← Int.cast_smul_eq_zsmul k]
     rfl
   choose v hnz hv using hv
+  haveI : DecidableEq (SYT μ) := QOU.Mathlib.StandardYoungTableau.encode_injective.decidableEq
   have hli : LinearIndependent k v := by
     refine IntegralSeminormalJucysMurphy.linearIndependent_of_joint_eigenvectors_domain
       (fun s => (spechtRep (k := k) μ).asAlgebraHom (jucysMurphy (nOf μ) s)) v c hnz

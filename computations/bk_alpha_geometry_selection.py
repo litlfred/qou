@@ -77,31 +77,39 @@ def main() -> int:
     print("  N_need = (B_AME − n_α·B(⁴He))/b_αα   vs   C_max(n_α) (optimal hard-sphere cluster)")
     print(f"  {'iso':<6}{'n_α':>4}{'N_need':>8}{'C_max':>7}{'Δ':>7}  geometry")
     rows = {}
+    rows_mp = {}
     firm_ok = True
     for nm, (Z, A, na) in NUCLEI.items():
-        N_need = float((B_ame(Z, A) - na * B_alpha) / b_aa)
+        N_need = (B_ame(Z, A) - na * B_alpha) / b_aa
         cmax, geom, exact = C_MAX[na]
         delta = cmax - N_need
+        rows_mp[nm] = dict(N_need=N_need, delta=delta)
         # NOTE: `cmax_geometry` is the MAX-CONTACT cluster geometry (from C_MAX),
         # NOT the geometry implied by N_need. For ²⁰Ne these differ: cmax_geometry
         # is the 9-contact tri-bipyramid, while N_need≈8 implies a square pyramid.
-        rows[nm] = dict(n_alpha=na, N_need=N_need, C_max=cmax, delta=delta,
-                        cmax_geometry=geom, cmax_exact=exact)
-        flag = "" if abs(delta) < 0.6 else "  ← deviates"
+        rows[nm] = dict(
+            n_alpha=na,
+            N_need=mp.nstr(N_need, 30),
+            C_max=cmax,
+            delta=mp.nstr(delta, 30),
+            cmax_geometry=geom,
+            cmax_exact=exact,
+        )
+        flag = "" if abs(delta) < mp.mpf("0.6") else "  ← deviates"
         star = "" if exact else " (lit.)"
-        print(f"  {nm:<6}{na:>4}{N_need:>8.1f}{cmax:>7}{delta:>+7.1f}  {geom}{star}{flag}")
+        print(f"  {nm:<6}{na:>4}{float(N_need):>8.1f}{cmax:>7}{float(delta):>+7.1f}  {geom}{star}{flag}")
 
-    ne = rows["20Ne"]
-    mg = rows["24Mg"]
+    ne = rows_mp["20Ne"]
+    mg = rows_mp["24Mg"]
     # The FIRM test rests on the two EXACT-deltahedron cases: ²⁴Mg matches
     # contact-max, ²⁰Ne deviates — the nuanced finding (a partial selection rule).
-    firm_ok = abs(mg["delta"]) < 0.6 and abs(ne["delta"]) > 0.6
+    firm_ok = abs(mg["delta"]) < mp.mpf("0.6") and abs(ne["delta"]) > mp.mpf("0.6")
     print("\n### Reading (firm cases = exact deltahedra n≤6; n≥7 use literature C_max)")
     print(f"  • Contact-maximisation SELECTS the geometry for the compact octahedral")
-    print(f"    ²⁴Mg (Δ={mg['delta']:+.1f}, exact) — and, with literature C_max, ²⁸Si")
+    print(f"    ²⁴Mg (Δ={float(mg['delta']):+.1f}, exact) — and, with literature C_max, ²⁸Si")
     print(f"    (+0.1) and ⁴⁰Ca (+0.5). Geometry, not fit.")
-    print(f"  • ²⁰Ne is the EXCEPTION: N_need={ne['N_need']:.1f} vs C_max=9 "
-          f"(Δ={ne['delta']:+.1f}) — it binds as ~8 contacts (square pyramid), NOT the")
+    print(f"  • ²⁰Ne is the EXCEPTION: N_need={float(ne['N_need']):.1f} vs C_max=9 "
+          f"(Δ={float(ne['delta']):+.1f}) — it binds as ~8 contacts (square pyramid), NOT the")
     print(f"    maximal 9 (triangular bipyramid). Consistent with ²⁰Ne's known prolate")
     print(f"    α+¹⁶O cluster structure — it is NOT a maximal-contact blob. (³²S also")
     print(f"    deviates, but its n=8 C_max is a less-certain literature value.)")
@@ -121,14 +129,14 @@ def main() -> int:
                 "deltahedra) and ⁴⁰Ca (|Δ|<0.6), but ²⁰Ne binds as ~8 contacts not the "
                 "maximal 9 (its prolate α+¹⁶O structure). Caveats merged PR #3551's "
                 "hand-assigned ²⁰Ne geometry (one-bond DOF). Scope-(a); b_αα empirical.")
-            wb.add_data("b_alpha_alpha_MeV", float(b_aa))
+            wb.add_data("b_alpha_alpha_MeV", mp.nstr(b_aa, 30))
             wb.add_data("geometry_selection", rows)
             wb.add_assertion(
                 name="contact_maximisation_selects_geometry_except_ne20",
                 computed=str(int(firm_ok)), expected="1", tolerance=0,
                 source=("C_max matches N_need to <0.6 contact for the exact-deltahedron "
                         "compact nuclei (²⁴Mg octahedron 12) and ⁴⁰Ca; ²⁰Ne deviates by "
-                        f"{ne['delta']:+.1f} (binds as ~8, not maximal 9) — documented "
+                        f"{float(ne['delta']):+.1f} (binds as ~8, not maximal 9) — documented "
                         "exception, its prolate α+¹⁶O structure."))
             out = wb.save()
             print(f"\nWitness: {out}")

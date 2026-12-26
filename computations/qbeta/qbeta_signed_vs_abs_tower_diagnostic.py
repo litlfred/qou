@@ -119,19 +119,19 @@ def main() -> int:
         abs_result = mass_tower_value(vols, q, q_inv, z_mark, use_abs=True)
         signed_result = mass_tower_value(vols, q, q_inv, z_mark, use_abs=False)
         diff = signed_result["total"] - abs_result["total"]
-        rel_diff = float(diff / abs_result["total"]) if abs_result["total"] != 0 else float("inf")
+        rel_diff = (diff / abs_result["total"]) if abs_result["total"] != 0 else mp.inf
         results[name] = {
             "vols": [str(v) for v in vols],
             "abs_total": fmt(abs_result["total"]),
             "signed_total": fmt(signed_result["total"]),
             "absolute_diff": fmt(diff),
-            "relative_diff": rel_diff,
+            "relative_diff": fmt(rel_diff) if mp.isfinite(rel_diff) else "inf",
         }
         print(f"  {name}:")
         print(f"    vols = {[fmt(v) for v in vols]}")
         print(f"    abs:    total = {fmt(abs_result['total'])}")
         print(f"    signed: total = {fmt(signed_result['total'])}")
-        print(f"    diff:         {fmt(diff)}  (rel: {rel_diff:.4e})")
+        print(f"    diff:         {fmt(diff)}  (rel: {float(rel_diff):.4e})")
         print()
 
     # SIGNED-VS-ABS verdicts
@@ -162,26 +162,26 @@ def main() -> int:
     print(f"  Φ_q(+v) / Φ_q(-v) = {fmt(phi_pos / phi_neg)}")
     print(f"  ratio - 1 = {fmt(phi_pos / phi_neg - 1)}")
     print()
+    diff_pct = (phi_neg - phi_pos) / phi_pos * mpf(100)
     builder.add_data("sensitivity_at_delta_tr_M_scale", {
         "v": str(test_v),
         "Phi_q_pos": str(phi_pos),
         "Phi_q_neg": str(phi_neg),
         "Phi_q_abs_same_as_pos": str(phi_abs == phi_pos),
         "ratio_pos_over_neg": str(phi_pos / phi_neg),
-        "leading_order_signed_minus_abs_pct": float((phi_neg - phi_pos) / phi_pos * 100),
+        "leading_order_signed_minus_abs_pct": fmt(diff_pct),
     })
 
-    diff_pct = float((phi_neg - phi_pos) / phi_pos * 100)
-    print(f"At Δtr_M scale, Φ_q(signed) differs from Φ_q(|...|) by {diff_pct:.4f}% per term.")
+    print(f"At Δtr_M scale, Φ_q(signed) differs from Φ_q(|...|) by {float(diff_pct):.4f}% per term.")
     print()
 
     # CONCLUSION
     builder.add_data("conclusion", (
         "Φ_q(z) ≠ Φ_q(|z|) for z < 0. At Δtr_M scale (|v|=0.142, q=1.11), "
-        f"Φ_q(-v) differs from Φ_q(+v) by ~{diff_pct:.2f}% per term. "
+        f"Φ_q(-v) differs from Φ_q(+v) by ~{float(diff_pct):.2f}% per term. "
         "If the framework's per-braid mass-tower uses Φ_q(|v|) but the "
         "categorical 'correct' formula should use Φ_q(v) signed, EACH "
-        f"negative-v term contributes a {abs(diff_pct):.2f}% sign-correction. "
+        f"negative-v term contributes a {abs(float(diff_pct)):.2f}% sign-correction. "
         "Multiple negative terms compound. "
         "For PROTON / NEUTRON mass-tower: at the level of single-nucleon "
         "tr_M values (β_p ≈ +1.07, β_n ≈ +0.92), both POSITIVE, so |...| "
@@ -205,9 +205,9 @@ def main() -> int:
 
     builder.add_assertion(
         name="phi_q_signed_differs_from_phi_q_abs_at_delta_scale",
-        computed=float(abs((phi_neg - phi_pos) / phi_pos)) > 0.01,
+        computed=bool(abs((phi_neg - phi_pos) / phi_pos) > mpf("0.01")),
         expected=True,
-        tolerance=0.0,
+        tolerance="0",
         source="Φ_q(neg z) ≠ Φ_q(|z|) confirmed numerically at v = ±0.142",
     )
 

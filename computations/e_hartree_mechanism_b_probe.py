@@ -58,11 +58,14 @@ from witness_base import WitnessBuilder
 
 import itertools
 from mpmath import mp
+from _precision import set_compute_dps
 
-mp.dps = 60
+_WORK_DPS = 70
+set_compute_dps(max(_WORK_DPS, mp.dps))
 
 try:
-    from q_parameter import Q as q0, Q_INV as qi, HA
+    from q_parameter import Q_MP as q0, Q_INV_MP as qi
+    HA = q0 - qi
 except Exception:
     # HARD REFUSAL, replacing a silent fallback (bean qou-9ugp, 2026-09-04).
     # This `except` bound the RETIRED self-certified muon pin A
@@ -89,7 +92,6 @@ except Exception:
         "was the RETIRED muon pin 1.1099785955573347... under a `physical_proton`\n"
         "manifest label. Install qou-substrate and re-run; see bean qou-9ugp."
     )
-    HA = q0 - qi
 
 z = q0**3 / (q0**2 + 1)
 HA_d = q0 ** 5 - qi ** 5          # dressed intra-atomic pe sum (eigenvalues q^5,-q^-5)
@@ -153,6 +155,11 @@ def best_ordering(eps):
 
 
 def main() -> None:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("e-hartree-mechanism-b-probe", engine="python")
 
     # separated-atom reference = optimal ordering at eps -> 0 limit (eps=0 exactly)

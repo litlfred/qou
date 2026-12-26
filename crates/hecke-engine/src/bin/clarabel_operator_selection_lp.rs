@@ -128,9 +128,9 @@ fn run() -> Result<Value, String> {
     let r = solve_operator_selection_lp(&t, &g, &n_target, &m_bound, &dual_tol, prec_bits);
 
     Ok(json!({
-        "x_star": r.x_star.iter().map(to_f64).collect::<Vec<f64>>(),
+        "x_star": r.x_star.iter().map(to_f64).collect::<Vec<_>>(),
         "y0_star": to_f64(&r.y0_star),
-        "y_star": r.y_star.iter().map(to_f64).collect::<Vec<f64>>(),
+        "y_star": r.y_star.iter().map(to_f64).collect::<Vec<_>>(),
         "active_set": r.active_set,
         "primal_obj": to_f64(&r.primal_obj),
         "dual_obj": to_f64(&r.dual_obj),

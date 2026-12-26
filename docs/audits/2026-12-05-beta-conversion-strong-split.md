@@ -5,6 +5,18 @@ changes, no coefficient is used anywhere. Preregistration (committed before any 
 `computations/probes/beta_conversion_strong_split/PREREGISTRATION.md`. Probe and witness are next to it.
 AME2020 values are the comparison side only.
 
+> **Update, 2026-12-23 (`qou-rpl3`).** Both probes were updated to import the current production binding
+> pieces (`strong_contact_budget_pieces` / `strong_contact_budget_mev` with Rule M mirror placement,
+> default site-sum `coulomb_energy_mev`, and Richardson-extrapolated `ShellTerm`), restoring exact
+> production reproduction: `beta-conversion-strong-split` identity max residual **`9.2e-7 MeV`**
+> (baseline M6 constant `+3.06 -> +4.41 MeV`, RMS `2.96 -> 3.09 MeV`; preregistered verdict unchanged:
+> scope-(a) negative, `traced_to = []`, with total `ΔS` now passing T2 at `const = 0.44 MeV`,
+> `coeff = 0.957`, RMS `1.58 MeV`) and `mirror-placement` identity max residual **`4.994e-7 MeV`**.
+> Because production `strong_contact_budget_mev` now incorporates Rule M (`Z > N` diff `4.933e-7 MeV`),
+> production and Rule M coincide: M1 mirror-pair median error dropped to **`0.326 MeV`** (mean
+> `0.447 MeV`), M2 **`16.14 %`**, M3 **`189.57 %`**, and M4 **`16.22 %`**. The tables below preserve
+> the 2026-12-05 pre-adoption baseline.
+
 ## 1. Literature and corpus first
 
 * Semi-empirical mass formulas (Weizsäcker–Bethe; Myers–Swiatecki 1966; Duflo–Zuker 1995) carry the

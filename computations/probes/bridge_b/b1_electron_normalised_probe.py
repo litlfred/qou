@@ -2,7 +2,9 @@
 numbers at q0 via mpmath at 45 dps. No float arithmetic."""
 import itertools, sympy as sp
 from mpmath import mp, mpf
-mp.dps = 45
+from qou_substrate.precision import set_compute_dps
+
+set_compute_dps(max(45, mp.dps))
 qs = sp.Rational('1.1099785827513808075916690956107688798744991218736')
 q = sp.symbols('q', positive=True); h = q - 1/q
 R = sp.Matrix([[q,0,0,0],[0,0,1,0],[0,1,h,0],[0,0,0,q]])

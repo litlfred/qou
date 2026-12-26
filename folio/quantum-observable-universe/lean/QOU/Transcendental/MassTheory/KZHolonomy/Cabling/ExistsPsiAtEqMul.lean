@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.IsUnitPsiAt
+import QOU.Transcendental.MathlibExt.KZHolonomy.LinearODE.IsFundSolCommute
 
 /-!
 # Change of base point
@@ -22,7 +23,8 @@ variable {P : Equiv.Perm (Fin N) →* A} {Ω : Fin N → Fin N → A}
 /-- **Change of base point** in the ordered chamber. -/
 theorem exists_psiAt_eq_mul (hΩ : General.FourT Ω) (hP : General.Equivariant P Ω) (κ : ℂ)
     {z₀ z₁ : Fin N → ℂ} (h₀ : Chamber z₀) (h₁ : Chamber z₁) :
-    ∃ T : Aˣ, ∀ π, psiAt P Ω κ z₁ π = T * psiAt P Ω κ z₀ π := by
+    ∃ T : Aˣ, (∀ π, psiAt P Ω κ z₁ π = T * psiAt P Ω κ z₀ π) ∧
+      ∀ Y : A, (∀ a b, Commute Y (Ω a b)) → Commute Y (T : A) := by
   have hflat := (kzFormOf_isFlatOn hΩ κ).mono (kzRegion_subset_injective N)
   set γ : ℝ → Fin N → ℂ := fun t => z₀ + t • (z₁ - z₀) with hγ
   have hch : ∀ t ∈ Icc (0 : ℝ) 1, Chamber (γ t) := fun t ht x y hxy => by
@@ -44,7 +46,10 @@ theorem exists_psiAt_eq_mul (hΩ : General.FourT Ω) (hP : General.Equivariant P
       (fun t _ => (hd t).continuousAt.continuousWithinAt) continuousOn_const
   obtain ⟨U, hU⟩ := exists_isFundSol hcoef
   have hUu : IsUnit (U 1) := hU.isUnit hcoef 1 ⟨zero_le_one, le_rfl⟩
-  refine ⟨hUu.unit, fun π => ?_⟩
+  refine ⟨hUu.unit, fun π => ?_, fun Y hY => IsFundSol.commute hcoef hU (fun t _ => ?_) 1 ⟨zero_le_one, le_rfl⟩⟩
+  swap
+  · rw [kzFormOf_apply]
+    exact (Commute.sum_right _ _ _ fun a _ => Commute.sum_right _ _ _ fun b _ => (hY a b).smul_right _).smul_right κ
   have hV := IsTransport.comp_permOf (γ := γ) (γ' := fun _ => z₁ - z₀) hP π hU
   have key := flat_transport_eq (isOpen_kzRegion N) (starConvex_kzRegion N)
     hflat (fun t ht => hmem π t ht)

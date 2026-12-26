@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-schouten-bracket",
+    "path": "folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-schouten-bracket"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T06:37:41Z",
+        "reviewed_sha": "a6f7c54a229d453bffc6d739fcfa5ec7e3f12bd7",
+        "field_hash": {
+          "md": "4d50c09d080f",
+          "ts": "667619ca05b7",
+          "proof_md": "2552ba35e511"
+        },
+        "result": "pass",
+        "evidence": "Second read, after the fail at a5d762855b. The diff touches only the .md, -proof.md and .ts; the Lean is unchanged, so the first compilation stands: GradedDerivation, SchoutenLie, SchoutenJacobi and SchoutenRinehart with no error, axioms propext, Classical.choice, Quot.sound; the root FothLeitner2003.lean was not compiled. The missing step is now proved in the text: the exterior power of the sections of E over the smooth functions is the sections of the exterior power, for a direct summand E of a trivial bundle of finite rank, as a retract of the free case; the tangent bundle is such a summand by an embedding of M in R^N. The argument is correct, and the authorNote lists the fact as not formalised, with the Lie-Rinehart structure and the faithful action. The added clause on why D is a sigma^m-derivation is correct and is act_apply and der_mul in the Lean; the cut-off function argument is correct. The points below were checked in the first read and are unchanged. STATEMENT, general form: agrees with FothLeitner2003.Multivector.schouten_bracket. (1) LieRinehart is the definition in the text: an A-linear map from L to the K-derivations of A, compatible with brackets, with [x, f y] = f[x, y] + rho(x)(f) y. The K-module structure on L in the theorem is the one through A (IsScalarTower); K-linearity of the bracket of L follows from the last rule, because rho(x) kills K. (2) low (p + q) is the part of degree p + q - 1, and 0 for p = q = 0, as the text says with /\\^(-1) = 0. (3) r + 1 and r - 1 have the same parity, so the Jacobi identities are the same; with natural numbers r + 1 also avoids truncated subtraction at r = 0. (4) The hypothesis of the last clause, that a in A with a x = 0 for all x in L is 0, is 'only 0 in A acts as zero on L'; the clause concludes uniqueness without prescribing [x, f], and IsSchoutenBracket.extendsAnchor gives [x, f] = rho(x)(f). PROOF: every step was checked by hand and holds. Twisted derivations: each of the four conditions does what the text says. L_(f y)P = f L_y P - y /\\ (df contracted with P) on functions, on vectors and in the step. The four conditions for [P, .]. The values on generators. The rule for [y /\\ S, P], as sigma^s-derivations in P, on functions and on vectors. The sign in the anti-symmetry step: both terms carry (-1)^(p(q+1)). K-bilinearity. The equivalence of (3) and (J), by dividing by (-1)^(p(r-1)) and using anti-symmetry twice. The commutator is a sigma^(p+q)-derivation. The three rounds: each case where R is a generator is an instance of the round before, after a permutation of the arguments. Uniqueness, and the value [x, f]."
+      }
+    ]
+  }
+}

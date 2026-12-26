@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-15T08:26:44.185696+00:00",
-  "commitSha": "2952d6594a37f0b18a22b504ba7c13a168aa2fe3",
+  "computedAt": "2026-12-23T00:42:07.238204+00:00",
+  "commitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957",
   "assertions": [
     {
       "name": "A1_level_family_and_z3_verified",
@@ -10,7 +10,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "z_2 matches convention D to 1.1e-41, z_3 the audit's value to 5.7e-42; only z_1 > 1"
+      "source": "z_2 matches convention D to 1.8e-71, z_3 the audit's value to 1.8e-71; only z_1 > 1"
     },
     {
       "name": "A2_weights_subsume_convention_D",
@@ -42,7 +42,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "L_a + L_s = -4.30e-42, exactly zero, from |det T| = 1"
+      "source": "L_a + L_s = -2.26e-72, exactly zero, from |det T| = 1"
     },
     {
       "name": "A6_framing_fix_cannot_be_universal",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 25,
   "computation": "level_three_colour_channel_probe",
   "scriptFile": "level_three_colour_channel_probe.py",
-  "scriptHash": "e9a5b9cbfcb0",
-  "scriptCommitSha": "9b47649c57e57db83f4ba06c8bb0fbe2368c8589",
+  "scriptHash": "6db2856334d8",
+  "scriptCommitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,15 +66,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -132,7 +129,7 @@
       "signs_correct": true
     },
     "shared_degeneracy": {
-      "L_antisym_plus_L_sym": "-4.30479e-42",
+      "L_antisym_plus_L_sym": "-2.26392e-72",
       "cause": "|det T| = 1 from T^2 = hT + 1",
       "nuclear_target_ratio": "33.705548"
     },

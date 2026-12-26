@@ -20,7 +20,7 @@ $\mathbf{10} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{1}$, the two
 octets being the two copies indexed by a basis of $S^{(2,1)}$.
 
 *Weights.* The weights of $V_{(2,1)}$ are those of $V^{\otimes 3}$ minus those
-of $V_{(3)}$ and $V_{(1^3)}$. In $(2I_3, Y)$ coordinates, with $u, d, s$ of
+of $V_{(3)}$ and $V_{(1^3)}$. In $(2I_3, Y_s)$ coordinates, with $u, d, s$ of
 weights $(1, \tfrac13), (-1, \tfrac13), (0, -\tfrac23)$, a monomial of content
 $(a,b,c)$ has weight $(a - b,\ (a + b - 2c)/3)$. The weight $(0,0)$ has content
 $uds$ only; its multiplicity in $V^{\otimes 3}$ is $3! = 6$, in
@@ -29,7 +29,7 @@ multiplicity $m = 2$ in $V_{(2,1)}$. A content with exactly one repeated
 letter, such as $uud$, occurs $3$ times in $V^{\otimes 3}$, once in $V_{(3)}$
 and not in $V_{(1^3)}$, so $3 = 1 + 2m$ gives $m = 1$; a content $xxx$ occurs
 once in $V^{\otimes 3}$ and once in $V_{(3)}$, so $m = 0$. The resulting eight weights are the table
-rows, and the list $(2I_3, Y)$ has exactly one repeated entry, $(0,0)$.
+rows, and the list $(2I_3, Y_s)$ has exactly one repeated entry, $(0,0)$.
 
 *Non-injectivity.* Since $\Lambda$ and $\Sigma^0$ have the same weight, any map
 $f$ defined on weights, with values in any set, satisfies
@@ -63,10 +63,25 @@ $$
   \operatorname{tr}(P_\Lambda V^3) - \operatorname{tr}(P_{\Sigma^0}V^3)
   = \frac{(q - q^{-1})^3 (q^2 + q^{-2})\,[3]_q}{[2]_q} .
 $$
+The operators $J_2$ and $J_3$ commute because $J_2J_3$ is the full twist, which is
+central, and $J_2$ is invertible.
+
+*The words of content $uud$.* The three words $uud, udu, duu$ span an
+$H_3(q)$-module isomorphic to $S^{(3)} \oplus S^{(2,1)}$, since this weight occurs
+once in $V_{(3)}$, once in $V_{(2,1)}$ and not in $V_{(1^3)}$. On $S^{(3)}$ every
+$\sigma_i$ is $q$, so $P_\Lambda$ vanishes there; cutting $P_{\Sigma^0}$ down to
+the other summand leaves the two projectors on $S^{(2,1)}$. So the traces are the
+same in both pictures:
+$\operatorname{tr}(P_\Lambda\sigma_1) = -q^{-1}$,
+$\operatorname{tr}(P_{\Sigma^0}\sigma_1) = q$,
+$\operatorname{tr}(P_\Lambda\sigma_2) = q^3/(q^2+1)$ and
+$\operatorname{tr}(P_{\Sigma^0}\sigma_2) = -1/(q(q^2+1))$.
+
 Because $S^{(2,1)}$ is the unique two-dimensional irreducible module of
 $H_3(q)$ at generic $q$, these traces do not depend on the basis. The
-difference vanishes at $q = 1$ to third order in $q - q^{-1}$, so the
-projectors separate $\Lambda$ from $\Sigma^0$ for every generic $q \neq \pm 1$.
+difference vanishes at $q = 1$ to third order in $q - q^{-1}$. At generic
+$q \neq \pm 1$ every factor of the closed form is non-zero, so there the projectors
+separate $\Lambda$ from $\Sigma^0$.
 
 What is not proved: that $\dim V = 3$ is supplied by the framework (at
 $\dim V = 2$ there is no octet, by the row cap in

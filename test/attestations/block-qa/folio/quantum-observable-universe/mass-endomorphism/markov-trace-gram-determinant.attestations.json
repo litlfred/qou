@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/markov-trace-gram-determinant",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/markov-trace-gram-determinant"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5005a0764f00",
+          "ts": "9b1726edbb1b"
+        },
+        "result": "pass",
+        "evidence": "Narrative: tr_z(x) = tau(x P_n); the Gram determinant is the product over partitions; the form is perfect iff the factors are units. Lean: QOU.SchurWeyl.MarkovTraceGram.markov_trace_gram states the same parts over a commutative ring with q a unit. The statement is unchanged; part (1) of the proof now rests on the explicit construction in the recursive reducer, checked by the reader.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T04:56:15.000Z",
+        "reviewed_sha": "9ddeca1c253403ef2e3c270760e05cc6fe917650",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "5005a0764f00",
+          "ts": "9b1726edbb1b"
+        },
+        "result": "pass",
+        "evidence": "Narrative: tr_z(x) = tau(x P_n); the Gram determinant is the product over partitions; the form is perfect iff the factors are units. Lean: QOU.SchurWeyl.MarkovTraceGram.markov_trace_gram states the same parts over a commutative ring with q a unit. The statement is unchanged; part (1) of the proof now rests on the explicit construction in the recursive reducer, checked by the reader.",
+        "notes": "Independent read by reviewer agents that did not write the text; defects of the earlier reads were repaired and the changed passages read again.",
+        "reviewed_at": "2026-12-23T04:56:15.000Z",
+        "reviewed_sha": "9ddeca1c253403ef2e3c270760e05cc6fe917650",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a49d84de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

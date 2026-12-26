@@ -100,26 +100,29 @@ def main() -> int:
     }
 
     results = {}
+    err_mp = {}
     print(f"{'candidate':<43s} {'value':>20s} {'err vs emp (%)':>16s}")
     for name, val in candidates.items():
-        err_pct = float((val - EMPIRICAL) / abs(EMPIRICAL) * 100)
+        err_pct = (val - EMPIRICAL) / abs(EMPIRICAL) * mpf(100)
+        abs_err = abs(err_pct)
+        err_mp[name] = (err_pct, abs_err)
         results[name] = {
             "value": str(val),
-            "err_pct": err_pct,
-            "abs_err_pct": abs(err_pct),
+            "err_pct": fmt(err_pct),
+            "abs_err_pct": fmt(abs_err),
         }
-        marker = " ✓" if abs(err_pct) < 0.01 else ("  ←" if abs(err_pct) < 1 else "")
-        print(f"  {name:<41s} {fmt(val)[:18]:>20s} {err_pct:+16.4f}{marker}")
+        marker = " ✓" if abs_err < mpf("0.01") else ("  ←" if abs_err < 1 else "")
+        print(f"  {name:<41s} {fmt(val)[:18]:>20s} {float(err_pct):+16.4f}{marker}")
 
     # Sort by |err| ascending to identify closest candidates
     sorted_results = sorted(candidates.keys(),
-                            key=lambda k: results[k]["abs_err_pct"])
+                            key=lambda k: err_mp[k][1])
     closest_3 = sorted_results[:3]
     print()
     print("3 closest candidates (none < 0.01% — ALL REFUTED at compute precision):")
     for name in closest_3:
-        err = results[name]["err_pct"]
-        print(f"  {name:<43s} err = {err:+.4f}%")
+        err = err_mp[name][0]
+        print(f"  {name:<43s} err = {float(err):+.4f}%")
     print()
 
     builder.add_data("q_proton", str(q))
@@ -135,10 +138,10 @@ def main() -> int:
     })
     builder.add_data("candidate_scan", results)
     builder.add_data("closest_3_candidates", closest_3)
-    builder.add_data("min_abs_err_pct", results[closest_3[0]]["abs_err_pct"])
+    builder.add_data("min_abs_err_pct", fmt(err_mp[closest_3[0]][1]))
     builder.add_data("verdict", (
         "ALL 16 CANDIDATES REFUTED at compute precision. Closest match "
-        f"{closest_3[0]} at {results[closest_3[0]]['err_pct']:+.4f}% — far "
+        f"{closest_3[0]} at {float(err_mp[closest_3[0]][0]):+.4f}% — far "
         "from the 10⁻⁵⁰ compute precision a Taylor-exact candidate would "
         "need to satisfy. The empirical c_3 deviation does NOT cleanly "
         "factor through any natural q-hyperbolic correction."
@@ -151,9 +154,9 @@ def main() -> int:
 
     builder.add_assertion(
         name="no_cosh_q_sinh_q_candidate_within_0.01_pct",
-        computed=1.0 if results[closest_3[0]]["abs_err_pct"] > 0.01 else 0.0,
-        expected=1.0,
-        tolerance=0.0,
+        computed="1" if err_mp[closest_3[0]][1] > mpf("0.01") else "0",
+        expected="1",
+        tolerance="0",
         source="Refutation: all 16 candidates miss empirical c_3 by > 0.01% at q_proton",
     )
 

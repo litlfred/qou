@@ -119,5 +119,12 @@
   }
  ],
  "target_k2_at_q0": "0.820522331426888",
- "verdict": "NOT REALISED"
+ "verdict": "NOT REALISED",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-22T19:20:33.590140+00:00",
+ "scriptFile": "probe.py",
+ "scriptHash": "3a8611ce5ad9",
+ "commitSha": "1c4d182cf977c456941b09a48bd5e98df4bb324c"
 }

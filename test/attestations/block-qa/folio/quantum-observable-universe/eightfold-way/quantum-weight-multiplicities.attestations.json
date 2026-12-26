@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities",
+    "path": "folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e55f5e3e5ba5",
+          "ts": "26c182f7a6eb",
+          "lean": "fd8b65c58aaf",
+          "lean_statement": "8a82cb9c4dbc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:58:39.132Z",
+        "reviewed_sha": "7c029c70e0de94dc151c23d5a2cba7c0a8b0a59a",
+        "notes": "Read against QuantumWeight.quantum_weight_multiplicities clause by clause: existence, uniqueness, classification, complete reducibility, weight multiplicities, reflection invariance, tensor rule. The Lean is more general (semisimple types, any field of characteristic 0). It encodes a type-1 module as a weight module (QWt), and the g-module as the case q = 1. Review by the session that wrote the Lean, not an independent one."
+      }
+    ]
+  }
+}

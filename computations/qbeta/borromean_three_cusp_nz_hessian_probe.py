@@ -70,7 +70,6 @@ from _precision import fmt, set_compute_dps  # noqa: E402
 
 # NO-FLOAT64 discipline: set compute dps at module import time before any mpf.
 set_compute_dps()
-mp.mp.dps = 60
 
 from substrate.q_parameter import Q_50_DIGIT_STR as _Q0_RESOLVED  # noqa: E402
 

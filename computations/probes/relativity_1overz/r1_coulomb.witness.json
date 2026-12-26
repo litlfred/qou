@@ -30,5 +30,12 @@
    "R1_coulomb": "-1141710735261419*log(2)/360000000000000 - 20152692923*log(5)/21972656250 + 2772885280998743/3200000000000000 + 42667675928469*log(3)/16000000000000",
    "R1_coulomb_display": "0.12183828405491077192"
   }
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads no value of q0: exact symbolic Dirac-Coulomb alpha^2 Z^3 centroid coefficients",
+ "engine": "python",
+ "computedAt": "2026-12-23T08:46:09.364020+00:00",
+ "scriptFile": "r1_dirac_coulomb.py",
+ "scriptHash": "6386ef8929c5",
+ "commitSha": "ec3132db3eed6f56281a3f7f951e50cbec8b7f46"
 }

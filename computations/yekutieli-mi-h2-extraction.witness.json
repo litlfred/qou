@@ -1,8 +1,8 @@
 {
-  "engine": "numpy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:00:58.991957+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T02:21:50.684972+00:00",
+  "commitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
   "assertions": [
     {
       "name": "h2_coefficient_computed",
@@ -15,19 +15,19 @@
     },
     {
       "name": "kappa_reproducible_from_recorded_tables",
-      "computed": "0",
+      "computed": "5.21403239332177925904436441169275049472962674828173690350957e-62",
       "expected": "0",
       "passed": true,
-      "tolerance": "1e-12",
+      "tolerance": "1e-55",
       "source": "Σ_λ y_λ·c₂(λ) recomputed from the serialized y_weights and c2_by_partition tables must return the reported κ, so a reader can redo the sum from the witness alone"
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 71,
   "computation": "yekutieli-mi-h2-extraction",
   "scriptFile": "yekutieli_mi_h2_extraction.py",
-  "scriptHash": "e8d1ad9554d7",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "3aae0da90c5f",
+  "scriptCommitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -35,15 +35,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -57,31 +54,31 @@
     "dps": 50
   },
   "data": {
-    "q0": 1.1099785827513808,
-    "h": 0.20906029879563937,
-    "tr_M_borromean": 0.9985621638367883,
-    "weighted_c2": -0.032897755524634774,
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "h": "0.209060298795639315430846213129674943859757495263024555381696",
+    "tr_M_borromean": "0.998562163836787265951213135146650202094025880059410419111898",
+    "weighted_c2": "-0.0328977555246603830269019291964437584475115652138871984708928",
     "c2_by_partition": {
-      "(3,)": 3.048234276736315e-14,
-      "(2, 1)": -0.133028858261813,
-      "(1, 1, 1)": 5.080390461227192e-14
+      "(3,)": "0.0",
+      "(2, 1)": "-0.133028858261854266156394581639124831696020380796138455721330",
+      "(1, 1, 1)": "0.0"
     },
     "y_weights": {
-      "(3,)": 0.5054042265039308,
-      "(2, 1)": 0.2472978867480346,
-      "(1, 1, 1)": 0.0
+      "(3,)": "0.505404226503930803187558703240472275660351197749811479735409",
+      "(2, 1)": "0.247297886748034598406220648379763862169824401125093926036707",
+      "(1, 1, 1)": "0.0"
     },
-    "catalan_G": 0.915965594177219,
-    "three_sixteenths": 0.1875,
+    "catalan_G": "0.915965594177219015054603514932384110774149374281672134266498",
+    "three_sixteenths": "0.187500000000000000000000000000000000000000000000000000000000",
     "kappa_identification": {
-      "kappa": "-0.032897755524634774",
+      "kappa": "-0.0328977555246603830269019291964437584475115652138871984708928",
       "candidates": {
-        "minus_catalan_G": "-0.91596559417721901",
-        "three_quarters": "0.75",
-        "three_quarters_minus_G": "-0.16596559417721901",
-        "three_sixteenths": "0.1875"
+        "minus_catalan_G": "-0.915965594177219015054603514932384110774149374281672134266498",
+        "three_quarters": "0.750000000000000000000000000000000000000000000000000000000000",
+        "three_quarters_minus_G": "-0.165965594177219015054603514932384110774149374281672134266498",
+        "three_sixteenths": "0.187500000000000000000000000000000000000000000000000000000000"
       },
-      "nearest_candidate_gap": "0.13306783865258423",
+      "nearest_candidate_gap": "0.133067838652558632027701585735940352326637809067784935795605",
       "verdict": "NEW VALUE — needs structural identification",
       "has_independent_expected_value": false
     }

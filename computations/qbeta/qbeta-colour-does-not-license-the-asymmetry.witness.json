@@ -85,12 +85,13 @@
     "corpus_justification": "meson-to-proton-via-borromean.md: 'Typed crossings close this gap' (untyped net 1.506 vs CODATA proton net 0.999)"
   },
   "provenance": {
-    "headSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+    "headSha": "439a4f133ba70d86a484ac5edd502af6be4ec056",
     "producer": "computations/qbeta/qbeta_colour_does_not_license_the_asymmetry_probe.py",
-    "elapsed_s": 0.924
+    "elapsed_s": 2.721
   },
   "engine": "python",
+  "computedAt": "2026-12-23T06:37:56.726973+00:00",
   "scriptFile": "qbeta_colour_does_not_license_the_asymmetry_probe.py",
-  "scriptHash": "119163646be1",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82"
+  "scriptHash": "c6f7b299eee5",
+  "commitSha": "439a4f133ba70d86a484ac5edd502af6be4ec056"
 }

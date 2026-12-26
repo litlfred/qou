@@ -1,13 +1,16 @@
 import FothLeitner2003.QuaternionicMatrices
 
 /-!
-# Strict Bruhat normal form: existence
+# Strict Bruhat normal form: existence and uniqueness
 
 Proof of existence of `G = U D P_w V` with `U ∈ 𝒰`, `D ∈ 𝒟`, `V ∈ 𝒱_w` over a division ring
 [draxl1983, strict Bruhat normal form], by row operations only (adding multiples of a lower
 row to a higher row), working from the bottom row upward, so that the left factor is
 unitriangular. The index set is first `Fin m`, and the general linear order is reached by
 an order isomorphism.
+
+Uniqueness holds over every nontrivial ring (`bruhat_unique`). Existence holds exactly over
+division rings (`isUnit_of_bruhat_exists`).
 -/
 
 namespace FothLeitner2003
@@ -16,16 +19,9 @@ open Matrix
 
 section Core
 
-variable {K : Type*} [DivisionRing K]
+section Basic
 
-/-- Row independence: `x ᵥ* G = 0 → x = 0`. -/
-def RowInd {n : Type*} [Fintype n] (G : Matrix n n K) : Prop := ∀ x : n → K, x ᵥ* G = 0 → x = 0
-
-/-- The echelon data `H i j = d i * V (w⁻¹ i) j` with the strict pattern. -/
-def Echelon {n : Type*} [Fintype n] [LinearOrder n] (H : Matrix n n K) : Prop :=
-  ∃ (d : n → K) (w : Equiv.Perm n) (V : Matrix n n K), (∀ i, d i ≠ 0) ∧
-    V ∈ (UU : Set (Matrix n n K)) ∧ (∀ a b, a < b → w a < w b → V a b = 0) ∧
-    ∀ i j, H i j = d i * V (w⁻¹ i) j
+variable {K : Type*} [Ring K]
 
 lemma UU_mul {n : Type*} [Fintype n] [LinearOrder n] {A B : Matrix n n K}
     (hA : A ∈ (UU : Set (Matrix n n K))) (hB : B ∈ (UU : Set (Matrix n n K))) :
@@ -48,6 +44,30 @@ lemma UU_mul {n : Type*} [Fintype n] [LinearOrder n] {A B : Matrix n n K}
 lemma one_mem_UU {n : Type*} [Fintype n] [DecidableEq n] [LinearOrder n] :
     (1 : Matrix n n K) ∈ (UU : Set (Matrix n n K)) :=
   ⟨fun i => one_apply_eq i, fun _ _ h => one_apply_ne (ne_of_gt h)⟩
+
+/-- `(P_w V) i j = V (w⁻¹ i) j`. -/
+lemma paperPerm_mul_apply {n : Type*} [Fintype n] [DecidableEq n] (w : Equiv.Perm n)
+    (V : Matrix n n K) (i j : n) : ((paperPerm w : Matrix n n K) * V) i j = V (w⁻¹ i) j := by
+  rw [Matrix.mul_apply, Finset.sum_eq_single (w⁻¹ i)]
+  · simp
+  · intro b _ hb
+    rw [paperPerm_apply, if_neg, zero_mul]
+    rintro rfl
+    exact hb (by simp)
+  · simp
+
+end Basic
+
+variable {K : Type*} [DivisionRing K]
+
+/-- Row independence: `x ᵥ* G = 0 → x = 0`. -/
+def RowInd {n : Type*} [Fintype n] (G : Matrix n n K) : Prop := ∀ x : n → K, x ᵥ* G = 0 → x = 0
+
+/-- The echelon data `H i j = d i * V (w⁻¹ i) j` with the strict pattern. -/
+def Echelon {n : Type*} [Fintype n] [LinearOrder n] (H : Matrix n n K) : Prop :=
+  ∃ (d : n → K) (w : Equiv.Perm n) (V : Matrix n n K), (∀ i, d i ≠ 0) ∧
+    V ∈ (UU : Set (Matrix n n K)) ∧ (∀ a b, a < b → w a < w b → V a b = 0) ∧
+    ∀ i j, H i j = d i * V (w⁻¹ i) j
 
 /-- One elimination step: with `p` the first nonzero column of the last row, clearing the rest
 of column `p` by adding multiples of the last row. -/
@@ -321,17 +341,6 @@ theorem exists_echelon {n : Type*} [Fintype n] [LinearOrder n] (G : Matrix n n K
     rw [this, hGH]
     exact (Matrix.submatrix_mul_equiv U' H' e0 e0 e0).symm
 
-/-- `(P_w V) i j = V (w⁻¹ i) j`. -/
-lemma paperPerm_mul_apply {n : Type*} [Fintype n] [DecidableEq n] (w : Equiv.Perm n)
-    (V : Matrix n n K) (i j : n) : ((paperPerm w : Matrix n n K) * V) i j = V (w⁻¹ i) j := by
-  rw [Matrix.mul_apply, Finset.sum_eq_single (w⁻¹ i)]
-  · simp
-  · intro b _ hb
-    rw [paperPerm_apply, if_neg, zero_mul]
-    rintro rfl
-    exact hb (by simp)
-  · simp
-
 /-- **Strict Bruhat normal form, existence** (over a finite linear order, division ring). -/
 theorem bruhat_exists {n : Type*} [Fintype n] [DecidableEq n] [LinearOrder n]
     (G : Matrix n n K) (hG : IsUnit G) :
@@ -354,16 +363,24 @@ theorem bruhat_exists {n : Type*} [Fintype n] [DecidableEq n] [LinearOrder n]
   ext i j
   rw [hH, Matrix.diagonal_mul, paperPerm_mul_apply]
 
+end Core
+
+/-! ### Uniqueness, over any ring -/
+
+section Unique
+
+variable {K : Type*} [Ring K]
+
 /-- Facts about an echelon matrix `H i j = d i * V (σ i) j` that drive uniqueness. -/
 structure EchData {n : Type*} [Fintype n] [LinearOrder n] (H : Matrix n n K) (d : n → K)
     (σ : Equiv.Perm n) : Prop where
-  ne : ∀ i, d i ≠ 0
+  ne : ∀ i, IsUnit (d i)
   lt : ∀ i j, j < σ i → H i j = 0
   diag : ∀ i, H i (σ i) = d i
   low : ∀ i k, i < k → H i (σ k) = 0
 
 lemma echData_of {n : Type*} [Fintype n] [LinearOrder n] {H : Matrix n n K} {d : n → K}
-    {w : Equiv.Perm n} {V : Matrix n n K} (hd : ∀ i, d i ≠ 0) (hV : V ∈ (UU : Set (Matrix n n K)))
+    {w : Equiv.Perm n} {V : Matrix n n K} (hd : ∀ i, IsUnit (d i)) (hV : V ∈ (UU : Set (Matrix n n K)))
     (hVs : ∀ a b, a < b → w a < w b → V a b = 0) (hH : ∀ i j, H i j = d i * V (w⁻¹ i) j) :
     EchData H d w⁻¹ where
   ne := hd
@@ -390,7 +407,7 @@ lemma mul_apply_UU {n : Type*} [Fintype n] [LinearOrder n] {U : Matrix n n K}
   · rw [hU.2 _ _ h, zero_mul, if_neg (not_lt.mpr h.le)]
   · rw [if_pos h]
 
-theorem echelon_unique {n : Type*} [Fintype n] [LinearOrder n] {U U' H H' : Matrix n n K}
+theorem echelon_unique [Nontrivial K] {n : Type*} [Fintype n] [LinearOrder n] {U U' H H' : Matrix n n K}
     {d d' : n → K} {σ σ' : Equiv.Perm n}
     (hU : U ∈ (UU : Set (Matrix n n K))) (hU' : U' ∈ (UU : Set (Matrix n n K)))
     (hE : EchData H d σ) (hE' : EchData H' d' σ') (h : U * H = U' * H') :
@@ -454,10 +471,7 @@ theorem echelon_unique {n : Type*} [Fintype n] [LinearOrder n] {U U' H H' : Matr
             · rw [if_neg hik]
           · simp
         rw [hR] at e
-        have := mul_eq_zero.mp e.symm
-        rcases this with h0 | h0
-        · exact hk₀S.2 (sub_eq_zero.mp h0)
-        · exact hE.ne _ h0
+        exact hk₀S.2 (sub_eq_zero.mp ((hE.ne _).mul_left_eq_zero.1 e.symm))
       have hH : ∀ j, H i j = H' i j := by
         intro j
         have := hrow j
@@ -472,10 +486,10 @@ theorem echelon_unique {n : Type*} [Fintype n] [LinearOrder n] {U U' H H' : Matr
       rcases lt_or_gt_of_ne hne with hlt | hgt
       · have := hE'.lt i (σ i) hlt
         rw [← hH, hE.diag] at this
-        exact hE.ne _ this
+        exact (hE.ne _).ne_zero this
       · have := hE.lt i (σ' i) hgt
         rw [hH, hE'.diag] at this
-        exact hE'.ne _ this
+        exact (hE'.ne _).ne_zero this
   have hσ : σ = σ' := Equiv.ext fun i => (main i).2.2
   have hH : H = H' := by ext i j; exact (main i).2.1 j
   refine ⟨?_, hH, hσ, ?_⟩
@@ -495,8 +509,9 @@ lemma DPV_apply {n : Type*} [Fintype n] [DecidableEq n] [LinearOrder n] {D V : M
   · intro k _ hk; rw [hD.1 i k (Ne.symm hk), zero_mul]
   · simp
 
-/-- **Strict Bruhat normal form, uniqueness** (over a finite linear order, division ring). -/
-theorem bruhat_unique {n : Type*} [Fintype n] [DecidableEq n] [LinearOrder n]
+/-- **Strict Bruhat normal form, uniqueness**, over a finite linear order and every nontrivial
+ring: the entries of `D` are units, and no other division is used. -/
+theorem bruhat_unique [Nontrivial K] {n : Type*} [Fintype n] [DecidableEq n] [LinearOrder n]
     {U D V U' D' V' : Matrix n n K} {w w' : Equiv.Perm n}
     (hU : U ∈ (UU : Set (Matrix n n K))) (hD : D ∈ (DD : Set (Matrix n n K)))
     (hV : V ∈ (VV w : Set (Matrix n n K)))
@@ -506,9 +521,9 @@ theorem bruhat_unique {n : Type*} [Fintype n] [DecidableEq n] [LinearOrder n]
     U = U' ∧ D = D' ∧ w = w' ∧ V = V' := by
   rw [mem_VV_iff] at hV hV'
   have hE : EchData (D * paperPerm w * V) (fun i => D i i) w⁻¹ :=
-    echData_of (fun i => (hD.2 i).ne_zero) hV.1 hV.2 (fun i j => DPV_apply hD w i j)
+    echData_of hD.2 hV.1 hV.2 (fun i j => DPV_apply hD w i j)
   have hE' : EchData (D' * paperPerm w' * V') (fun i => D' i i) w'⁻¹ :=
-    echData_of (fun i => (hD'.2 i).ne_zero) hV'.1 hV'.2 (fun i j => DPV_apply hD' w' i j)
+    echData_of hD'.2 hV'.1 hV'.2 (fun i j => DPV_apply hD' w' i j)
   obtain ⟨rfl, hH, hσ, hd⟩ := echelon_unique hU hU' hE hE'
     (by simpa only [Matrix.mul_assoc] using h)
   have hw : w = w' := inv_injective hσ
@@ -524,8 +539,32 @@ theorem bruhat_unique {n : Type*} [Fintype n] [DecidableEq n] [LinearOrder n]
   have := congrFun (congrFun hH (w a)) j
   rw [DPV_apply hD, DPV_apply hD] at this
   simp only [Equiv.Perm.inv_apply_self] at this
-  exact mul_left_cancel₀ ((hD.2 _).ne_zero) this
+  exact (hD.2 _).mul_left_cancel this
 
-end Core
+/-- **Existence needs a division ring.** If every invertible `2 × 2` matrix over a ring has a
+strict Bruhat normal form, then every nonzero element is a unit: apply it to the matrix with
+rows `(1, 0)` and `(a, 1)`. So `bruhat_exists` holds in its natural generality. -/
+theorem isUnit_of_bruhat_exists
+    (h : ∀ G : Matrix (Fin 2) (Fin 2) K, IsUnit G →
+      ∃ (U D : Matrix (Fin 2) (Fin 2) K) (w : Equiv.Perm (Fin 2)) (V : Matrix (Fin 2) (Fin 2) K),
+        U ∈ (UU : Set (Matrix (Fin 2) (Fin 2) K)) ∧ D ∈ (DD : Set (Matrix (Fin 2) (Fin 2) K)) ∧
+        V ∈ (VV w : Set (Matrix (Fin 2) (Fin 2) K)) ∧ G = U * D * paperPerm w * V)
+    {a : K} (ha : a ≠ 0) : IsUnit a := by
+  have hG : IsUnit (!![1, 0; a, 1] : Matrix (Fin 2) (Fin 2) K) :=
+    ⟨⟨!![1, 0; a, 1], !![1, 0; -a, 1], by ext i j; fin_cases i <;> fin_cases j <;> simp,
+      by ext i j; fin_cases i <;> fin_cases j <;> simp⟩, rfl⟩
+  obtain ⟨U, D, w, V, hU, hD, hV, hGe⟩ := h _ hG
+  have e := congrFun (congrFun hGe 1) 0
+  rw [Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc D, Matrix.mul_apply,
+    Fin.sum_univ_two, hU.2 1 0 (by decide), hU.1, zero_mul, zero_add, one_mul, DPV_apply hD] at e
+  have e0 : a = D 1 1 * V (w⁻¹ 1) 0 := by simpa using e
+  have hVU := ((mem_VV_iff w V).1 hV).1
+  rcases (by omega : (w⁻¹ 1 : Fin 2) = 0 ∨ (w⁻¹ 1 : Fin 2) = 1) with h1 | h1
+  · rw [h1, hVU.1, mul_one] at e0
+    exact e0 ▸ hD.2 1
+  · rw [h1, hVU.2 1 0 (by decide), mul_zero] at e0
+    exact absurd e0 ha
+
+end Unique
 
 end FothLeitner2003

@@ -31,7 +31,7 @@ theorem one_le_nadd {x y : ℝ*} (h : x ≠ 0 ∨ y ≠ 0) :
     rw [← this, Ordinal.nadd_comm]; exact Ordinal.le_self_nadd
 
 /-- **`thm:birthday-axioms-underdetermine`.** -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/birthday-axioms-underdetermine.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/birthday-axioms-underdetermine.md
 theorem birthday_axioms_underdetermine :
     -- the six axioms
     (beta 0 = 0 ∧ beta 1 = 1 ∧

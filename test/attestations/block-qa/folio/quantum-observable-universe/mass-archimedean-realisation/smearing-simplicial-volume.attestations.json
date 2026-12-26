@@ -1,0 +1,48 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/smearing-simplicial-volume",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/smearing-simplicial-volume"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "97df249f7877",
+          "ts": "72e96fb5e06d",
+          "lean": "6dc29e28bd40",
+          "lean_statement": "0a9cbb18e817"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d5eb4caf949252f74618fccf1f01596cc39227e7",
+        "severity": "info",
+        "evidence": "Hypotheses and conclusion compared clause by clause with lean.ref; each proof step compared with the Lean lemma that carries it",
+        "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "97df249f7877",
+          "ts": "72e96fb5e06d",
+          "lean": "6dc29e28bd40",
+          "lean_statement": "0a9cbb18e817"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-straight-simplex-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "4584660bdcbe778bc60efefb4cb764ad4c3c031d",
+        "evidence": "Independent second reading at 29d2070642: statement and proof agree with lean.ref; the omissions of the first reading are repaired. Read only, not compiled by the reviewer.",
+        "notes": "Recorded by the authoring session from the reviewer's verdict file of 2026-12-23."
+      }
+    ]
+  }
+}

@@ -14,19 +14,19 @@ namespace MathlibExt.QEulerSeries
 
 open Filter Topology Finset QOU.Core.QGammaTower QOU.Core.QRothe
 
-variable {𝕜 : Type*} [NormedField 𝕜]
-variable [CompleteSpace 𝕜]
+variable {A : Type*} [NormedCommRing A]
+variable [CompleteSpace A]
 
 /-- `Σ (−1)ⁿ q^{n(n−1)/2} zⁿ/(q;q)_n = (1 − z) Σ (−1)ⁿ q^{n(n−1)/2} (zq)ⁿ/(q;q)_n`. -/
-theorem tsum_eulerTerm_shift {q : 𝕜} (hq : ‖q‖ < 1) (z : 𝕜) :
+theorem tsum_eulerTerm_shift {q : A} (hq : ‖q‖ < 1) (z : A) :
     ∑' n, eulerTerm q z n = (1 - z) * ∑' n, eulerTerm q (z * q) n := by
-  have hsc : ∀ (c : 𝕜) (n : ℕ), eulerTerm q (z * c) n = c ^ n * eulerTerm q z n := fun c n => by
+  have hsc : ∀ (c : A) (n : ℕ), eulerTerm q (z * c) n = c ^ n * eulerTerm q z n := fun c n => by
     rw [eulerTerm, eulerTerm, mul_pow]; ring
   have hs := (summable_eulerTerm hq z).of_norm
   have hs' := (summable_eulerTerm hq (z * q)).of_norm
   have h1 : ∑' n, (eulerTerm q z n - eulerTerm q (z * q) n) =
       -z * ∑' n, eulerTerm q (z * q) n := by
-    rw [(hs.sub hs').tsum_eq_zero_add, ← tsum_mul_left]
+    rw [(hs.sub hs').tsum_eq_zero_add, ← hs'.tsum_mul_left]
     simp only [hsc, pow_zero, one_mul, sub_self, zero_add]
     refine tsum_congr fun n => ?_
     linear_combination eulerTerm_step hq z n

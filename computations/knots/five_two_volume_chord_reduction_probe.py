@@ -60,7 +60,6 @@ import mpmath as mp
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from exact_algebraic import certified_real_root, real_root_in, upper_half_root  # noqa: E402
 
-mp.mp.dps = 60
 
 
 def five_two_shape():
@@ -207,6 +206,11 @@ def ninth_power_route() -> bool:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     y1 = five_two_shape()
     angles = dihedral_angles(y1)
     a_min = min(angles)

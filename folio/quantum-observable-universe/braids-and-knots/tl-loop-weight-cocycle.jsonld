@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tl-loop-weight-cocycle",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tl-loop-weight-cocycle",
+  "kind": "proposition",
+  "title": "The loop-weight derivative of Temperley–Lieb multiplication is a Hochschild 2-cocycle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-glossary-temperley-lieb-algebra"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tl-loop-weight-cocycle"
+  ],
+  "cites": [
+    "references/lopatkin2026"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "hochschild-cohomology",
+    "deformation",
+    "root-of-unity",
+    "cited-result"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLLoopWeightCocycle.phi_cocycle",
+  "text": "tl-loop-weight-cocycle.md",
+  "provenance": "authored"
+}

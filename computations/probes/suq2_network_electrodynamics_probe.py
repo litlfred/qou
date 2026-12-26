@@ -4,7 +4,7 @@ and Kron-Gröbner circuit elimination (`KronGroebnerElimination.lean` &
 `Suq2NetworkElectrodynamics.lean`).
 
 Discipline:
-  - mp.dps = 80 (strict high precision; 0 float literals in assertions)
+  - 80-digit working precision (strict high precision; 0 float literals in assertions)
   - physical_proton substrate anchor q_0 only for numerical evaluation; all
     structural identities are verified algebraically over Z[q, q^-1] / Q(q)
   - ZERO fitted parameters (CAL-1/2/3 anti-fit rule)
@@ -15,7 +15,6 @@ from __future__ import annotations
 from fractions import Fraction
 import mpmath as mp
 
-mp.mp.dps = 80
 
 # Exact 80-digit physical_proton substrate parameter q_0 (CODATA 2022 m_p/m_e anchor)
 Q0_PROTON_STR = (
@@ -84,6 +83,11 @@ def verify_kron_groebner_elimination() -> None:
 
 
 def verify_suq2_electrodynamics() -> dict[str, str]:
+    with mp.workdps(max(80, mp.mp.dps if hasattr(mp, 'mp') else mp.dps)):
+        return _run_verify_suq2_electrodynamics()
+
+
+def _run_verify_suq2_electrodynamics() -> dict[str, str]:
     """Verify Theorems 1-4 at exact rational q and 80-dps physical_proton q_0."""
     # 1. sl_2(Z) 2x2 traceless commutator square = ((tr(XY))^2 - tr(X^2)tr(Y^2)) * I_2
     X = [[3, -5], [7, -3]]
@@ -144,6 +148,6 @@ def verify_suq2_electrodynamics() -> dict[str, str]:
 if __name__ == "__main__":
     verify_kron_groebner_elimination()
     stats = verify_suq2_electrodynamics()
-    print("PASS suq2_network_electrodynamics_probe (mp.dps=80, physical_proton):")
+    print("PASS suq2_network_electrodynamics_probe (80 dps, physical_proton):")
     for k, v in stats.items():
         print(f"  {k}: {v}")

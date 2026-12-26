@@ -6,12 +6,17 @@ export default proposition({
   tags: ["helium", "two-electron", "scale-balance", "green-function", "virial", "ring-level"],
   cites: ["hylleraas1929"],
   lean: {
-    ref: "qou:QOU.Observations.HeliumScaleBalance.helium_scale_balance_statement",
-    validation: "not_checked",
+    ref: "qou:QOU.Observations.HeliumHartree.helium_hartree",
+    validation: "leanok",
   },
   uses: ["prop:rydberg-scale-balance", "prop:discrete-quantum-pressure"],
   proofs: ["prf:helium-scale-balance"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "The orbital integrals and Newton's shell theorem are proved (`map_norm_newton`, `orbital_repulsion`, `helium_hartree`), so the Lean no longer starts from the moments. The ring-level statement `helium_scale_balance_statement` remains as the algebraic part.",
+    },
     {
       kind: "status",
       date: "2026-12-15",

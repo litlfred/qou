@@ -270,10 +270,12 @@ pub fn chi_lambda_braid_qdef(
         // for high precision, or `seminormal::chi_lambda_braid` for
         // direct f64 Hoefsmit on arbitrary words.
         panic!(
-            "chi_lambda_braid_qdef: braid word has {} negative \
-             generators (> 20 cap = 2^20 ≈ 10^6 sub-braids); \
-             switch to chi_lambda_braid (Hoefsmit f64) or \
-             chi_lambda_braid_mpfr (high precision) for this input.",
+            concat!(
+                "chi_lambda_braid_qdef: braid word has {} negative ",
+                "generators (> 20 cap = 2^20 ≈ 10^6 sub-braids); ",
+                "switch to chi_lambda_braid (Hoefsmit f64) or ",
+                "chi_lambda_braid_mpfr (high precision) for this input."
+            ),
             n_neg
         );
     }
@@ -864,40 +866,42 @@ mod tests {
     #[test]
     fn character_orthogonality_n_3() {
         let parts: Vec<Vec<usize>> = cycle_types(3);
+        let n_fact: i128 = 6; // 3! = 6; n! / z(mu) is the exact conjugacy-class size |C_mu|.
         // z((3)) = 3, z((2,1)) = 2, z((1,1,1)) = 6.
-        let z_inv = |mu: &[usize]| -> f64 {
-            let mut z = 1u64;
+        let class_size = |mu: &[usize]| -> i128 {
+            let mut z = 1i128;
             // m_i = number of cycles of length i.
             let mut counts = std::collections::HashMap::<usize, u32>::new();
             for &m in mu {
                 *counts.entry(m).or_insert(0) += 1;
             }
             for (&i, &m_i) in &counts {
-                let mut fact: u64 = 1;
+                let mut fact: i128 = 1;
                 for k in 1..=m_i {
-                    fact *= k as u64;
+                    fact *= k as i128;
                 }
-                let mut pow: u64 = 1;
+                let mut pow: i128 = 1;
                 for _ in 0..m_i {
-                    pow *= i as u64;
+                    pow *= i as i128;
                 }
                 z *= fact * pow;
             }
-            1.0 / z as f64
+            assert_eq!(n_fact % z, 0);
+            n_fact / z
         };
 
         for lambda in &parts {
             for nu in &parts {
-                let mut sum: f64 = 0.0;
+                let mut sum: i128 = 0;
                 for mu in cycle_types(3) {
-                    sum += z_inv(&mu)
-                        * mn_chi(lambda, &mu) as f64
-                        * mn_chi(nu, &mu) as f64;
+                    sum += class_size(&mu)
+                        * mn_chi(lambda, &mu) as i128
+                        * mn_chi(nu, &mu) as i128;
                 }
-                let expected = if lambda == nu { 1.0 } else { 0.0 };
-                assert!(
-                    (sum - expected).abs() < 1e-12,
-                    "⟨χ^{:?}, χ^{:?}⟩ should be {} but got {}",
+                let expected = if lambda == nu { n_fact } else { 0 };
+                assert_eq!(
+                    sum, expected,
+                    "n! * ⟨χ^{:?}, χ^{:?}⟩ should be {} but got {}",
                     lambda, nu, expected, sum
                 );
             }

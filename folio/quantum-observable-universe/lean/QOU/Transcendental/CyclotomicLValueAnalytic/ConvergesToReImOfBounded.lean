@@ -1,4 +1,5 @@
 import QOU.Transcendental.CyclotomicLValueAnalytic.SummableCharDivPow
+import QOU.Transcendental.Core.InvSquareSeriesLocatedCut.ConvergesToTsumOfAbsLeInvSq
 
 /-!
 # Cyclotomic L-value decomposition, analytic step: `convergesTo_re_im_of_bounded`

@@ -73,7 +73,6 @@ os.environ.setdefault("QOU_OUTPUT_DPS", "50")
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps(65)
 import mpmath as mp  # noqa: E402
-mp.mp.dps = 65
 import sympy as sp  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
@@ -237,7 +236,7 @@ def main() -> int:
     builder.add_data("numerical_at_q0", {
         "rung_2_actual": mp.nstr(actual_q0, 25),
         "hypA_pred": mp.nstr(hypA_q0, 25),
-        "relative_gap": float(mp.fabs(actual_q0 - hypA_q0) / actual_q0),
+        "relative_gap": mp.nstr(mp.fabs(actual_q0 - hypA_q0) / actual_q0, 50),
     })
     builder.add_data("implications", (
         "Hyp-A as literally stated (tr_M(1 ∈ H_3) / dim_q(V_1)) "

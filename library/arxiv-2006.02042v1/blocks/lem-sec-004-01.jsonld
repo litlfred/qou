@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "In-paper proof in sections/sec-004-2-proof-of-theorem.md (p. 3-4)",
     "claim_id": "arxiv-2006.02042v1#lemma:2.1",
-    "lean_status": "stated"
+    "lean_status": "proved-here"
   }
 }

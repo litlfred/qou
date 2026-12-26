@@ -951,8 +951,8 @@ example : trWord (5 : ℤ) 3 3 [0, 0, 2, 2] = trWord (5 : ℤ) 3 1 [0, 0] * trWo
 `trWord` is normalised (`trWord_nil`) and stable under adding a strand
 (`trWord_stable`); it also satisfies the Hecke relation (`trWord_hecke`) and
 far commutation (`trWord_far_comm`), the braid relation (`trWord_braid`) and
-Markov stabilisation (`trWord_strip`), proved further below. Cyclicity is not
-yet proved for `trWord`. -/
+Markov stabilisation (`trWord_strip`), and cyclicity
+(`trWord_cyclic`), proved further below. -/
 
 theorem trBasis_range {R : Type*} [CommRing R] (z h : R) :
     ∀ m : ℕ, trBasis z h m (List.range m) = 1
@@ -2249,6 +2249,25 @@ theorem isMarkovTrace_eq_trWord {mT : ℕ → List ℤ → R} {e : List ℤ → 
   markovTrace_unique hmT (trWord_isMarkovTrace z h) n w hw
 
 end CyclicProof
+
+/-- **`prop:markov-trace-recursive-reducer`.** Over any commutative ring, for every `z` and `h`: the
+structurally recursive evaluator `trWord` satisfies all axioms of a Markov trace; it is the only
+function of positive words that does; and it is multiplicative on two clusters that share one
+strand, and on two clusters separated by an unused generator. (`trWord z h n w` is the trace of the
+word `w` in `σ_0, …, σ_{n-1}`; a letter `σ_i⁻¹` is `σ_i - h`.) -/
+theorem markov_trace_recursive_reducer {R : Type*} [CommRing R] (z h : R) :
+    IsMarkovTrace (trWord z h) (fun β j => β.map (· + Int.ofNat j)) z h ∧
+    (∀ (mT : ℕ → List ℤ → R) (e : List ℤ → ℕ → List ℤ), IsMarkovTrace mT e z h →
+      ∀ (n : ℕ) (w : List ℤ), Supp n w → mT n w = trWord z h n w) ∧
+    (∀ (k m : ℕ) (α β : List ℤ), Supp (k + 1) α → Supp m β →
+      trWord z h (k + 1 + m) (α ++ β.map (· + Int.ofNat (k + 1)))
+        = trWord z h (k + 1) α * trWord z h m β) ∧
+    ∀ (k m : ℕ) (α β : List ℤ), Supp (k + 1) α → Supp m β →
+      trWord z h (k + 2 + m) (α ++ β.map (· + Int.ofNat (k + 2)))
+        = trWord z h (k + 1) α * trWord z h m β :=
+  ⟨trWord_isMarkovTrace z h, fun _ _ hmT n w hw => isMarkovTrace_eq_trWord z h hmT n w hw,
+    fun k m α β hα hβ => markovTrace_disjointProduct (trWord_isMarkovTrace z h) k m α β hα hβ,
+    fun k m α β hα hβ => markovTrace_disjointProduct_split (trWord_isMarkovTrace z h) k m α β hα hβ⟩
 
 end Evaluator
 

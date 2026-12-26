@@ -7,5 +7,5 @@ export default remark({
   title: "Physical interpretation of aether self-duality",
   cites: ["yekutieli2010"],
   tags: ["self-duality", "frobenius", "dualizing-complex"],
-  uses: ["thm:aether-self-duality"],
+  uses: ["thm:aether-self-duality", "thm:dual-rigid-bimodule"],
 });

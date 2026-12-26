@@ -173,6 +173,23 @@
           "reviewed_at": "2026-12-09T23:26:56.955Z",
           "md": "72e84cb40c00"
         }
+      },
+      {
+        "field_hash": {
+          "md": "00c47d859d0e",
+          "ts": "8365dee2d49b",
+          "lean": "60f82c550850"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Over a characteristic-0 field with an involution sending q to q^-1, if H_n(q) is semisimple (S) and its antilinear anti-involution sigma_i -> sigma_i^-1 is proper (P), every right annihilator is pH and every left annihilator is Hp' for projections p, p'. (S) holds exactly when [k]_q != 0 for 2<=k<=n, cited to the semisimplicity criterion. Lean: hecke_baer_star_generic: any star ring A that is semisimple and has star x * x = 0 -> x = 0 is BaerStarRing (left annihilators are A p) and every right annihilator is p A, p a self-adjoint idempotent. The proposition is the case A = H_n(q) of a more general Lean theorem, with (S) and (P) as the Lean hypotheses. The sentence on where (S) holds follows from the linked criterion over a field: for q^2 != 1 the k-th sum is q^{k-1}[k]_q, and at q^2=1 it is k, non-zero in characteristic 0. The narrative proof is correct; it reaches the projection through e e* and a dimension count, where Lean splits A = L + l(L*), a difference the author note states. Non-vacuous (for example q=1 over Q with sigma* = sigma^-1). Recompiled; standard axioms only.",
+        "notes": "Independent read by a reviewer agent that did not write the text; passages reworded after it were read again by a second agent (agent:independent-review-a1b62931), which agreed.",
+        "reviewed_at": "2026-12-23T01:38:13.000Z",
+        "reviewed_sha": "b23f87642f036acce00161ea7484b7cc3e83667a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a9000fb0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -1161,6 +1178,25 @@
         "reviewed_at": "2026-12-07T15:49:16.000Z",
         "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
         "evidence": "re-stamped after removing construction-history notes"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "00c47d859d0e",
+          "ts": "8365dee2d49b",
+          "lean": "60f82c550850"
+        },
+        "result": "pass",
+        "evidence": "Narrative: Over a characteristic-0 field with an involution sending q to q^-1, if H_n(q) is semisimple (S) and its antilinear anti-involution sigma_i -> sigma_i^-1 is proper (P), every right annihilator is pH and every left annihilator is Hp' for projections p, p'. (S) holds exactly when [k]_q != 0 for 2<=k<=n, cited to the semisimplicity criterion. Lean: hecke_baer_star_generic: any star ring A that is semisimple and has star x * x = 0 -> x = 0 is BaerStarRing (left annihilators are A p) and every right annihilator is p A, p a self-adjoint idempotent. The proposition is the case A = H_n(q) of a more general Lean theorem, with (S) and (P) as the Lean hypotheses. The sentence on where (S) holds follows from the linked criterion over a field: for q^2 != 1 the k-th sum is q^{k-1}[k]_q, and at q^2=1 it is k, non-zero in characteristic 0. The narrative proof is correct; it reaches the projection through e e* and a dimension count, where Lean splits A = L + l(L*), a difference the author note states. Non-vacuous (for example q=1 over Q with sigma* = sigma^-1). Recompiled; standard axioms only.",
+        "notes": "Independent read by a reviewer agent that did not write the text; passages reworded after it were read again by a second agent (agent:independent-review-a1b62931), which agreed.",
+        "reviewed_at": "2026-12-23T01:38:13.000Z",
+        "reviewed_sha": "b23f87642f036acce00161ea7484b7cc3e83667a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a9000fb0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

@@ -1,6 +1,6 @@
 {
   "computation": "rho-k-h3a-crystal",
-  "computedAt": "2026-12-22T22:17:03.991663+00:00",
+  "computedAt": "2026-12-23T08:03:24.576267+00:00",
   "description": "Option E for the H_{3A} per-block binding fraction Delta_lambda(K): plug in the Kashiwara symmetric-crystal weight c_lambda(q) := s_lambda(1, q, ..., q^{n-1}) (Macdonald hook-content; equals the Demazure character D_{w_0}(lambda) at principal specialisation, verified by demazure-markov-trace.witness.json) as Delta_lambda. Independent of Occam single-partition heuristic in rho_k_h3a_refinement.py; deuteron-only proof of concept. Reports residual honestly (no scaling).",
   "engine": "mpmath",
   "scriptFile": "rho_k_h3a_crystal.py",
@@ -463,7 +463,7 @@
       "occam_picks_partition": [
         6
       ],
-      "occam_Delta_lambda": "-24.2000533980123536777139106867278886175301754310818090038229",
+      "occam_Delta_lambda": "-24.2000550297947555977848949782571392096673214448904312808758",
       "occam_M_pred_MeV": "1875.61294500000000000000000000000000000000000000000000000000",
       "occam_closure_err_MeV": "-1.77530613364001946397262765177206238795996850152175470917687e-83",
       "balanced_321_Delta_lambda": "inf",
@@ -491,7 +491,7 @@
   "honest_reporting": "Per protocol: c_lambda is NOT scaled to force the mass equation to close. The residual (target - sum) and the diagnostic scalar alpha_E (the would-close-it factor) are both reported. If alpha_E differs significantly from 1, the Kashiwara crystal weights are NOT the correct closed form for Delta_lambda; a flat-transport correction (q -> 0 -> q_0 connection curvature, per rem:ontological-agnosticism) would have to make up the difference, OR a different structural weight (Plancherel-truncated, jet-knot, ...) applies.",
   "follow_up": "If option E shows |alpha_E - 1| << 1 (close to closure), extend to (T, 3He) at n=9 and 4He at n=12. If alpha_E is far from 1, compare the residual to the four other options (A: crystal-truncated minimum-norm, B: Plancherel bound, C: jet-knot Hochschild, D: Type-B fold-orbit projection) in the parent PR #600 brief; the smallest residual wins.",
   "scriptCommitSha": "baf42b56f1f9f62f0d8d0dd5adf9b1a85732f219",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "commitSha": "f35f7e03f142bde5bfdf58a0c4cc4573959341a1",
   "durationMs": 0,
   "engineVersion": "mpmath 1.4.1",
   "q0Anchor": "proton",

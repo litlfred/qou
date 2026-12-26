@@ -3,8 +3,8 @@ import QOU.Core.KashaevHermitianCertificate
 /-!
 # The reflection identity for `⟨4₁⟩_N` and the bound `N² + (N-1)²` (bean `qou-pc7n`, stage 2)
 
-Let `q` be a primitive `N`-th root of unity, `N = n + 1`, with `star q = q⁻¹`, and
-write `P k = (q;q)_k`. Stage 1 (`QOU.Core.KashaevHermitianCertificate`) shows
+Let `q` be a primitive `N`-th root of unity, `N = n + 1`, with `star q * q = 1`,
+in a commutative domain of characteristic zero with involution, and write `P k = (q;q)_k`. Stage 1 (`QOU.Core.KashaevHermitianCertificate`) shows
 `⟨4₁⟩_N = Σ_{k<N} star(P k)·P k`.
 
 **Reflection.** `P k · star (P (n - k)) = N` for `k ≤ n` (`qPoch_mul_star_reflect`).
@@ -16,12 +16,12 @@ version here is algebraic and holds at every Galois conjugate.
 
 **Pairing.** Then `star(P k)·P k + star(P (n-k))·P (n-k) = 2N + star(u)·u` with
 `u = P k - P (n - k)`, a further Hermitian square (`pair_eq`). Summing over `k` and
-keeping only the two end certificates `u = ±(1 - N)` gives
+keeping only the end certificate `u = 1 - N`, which occurs for `k = 0` and `k = n`, gives
 
   `⟨4₁⟩_N ≥ N² + (N - 1)²`   (`kashaev_ge_sq_add_sq`),
 
 which improves stage 1's `1 + N²`. Everything is finite algebra in a star-ordered
-field: no analysis, no order on `ℝ`, and no Jones unitarity. The complex corollary
+domain (no division, not even by `2`): no analysis, no order on `ℝ`, and no Jones unitarity. The complex corollary
 holds at every primitive root, so the bound holds at every Galois conjugate.
 
 The bound is still polynomial in `N`; the exponential growth of `⟨4₁⟩_N` sits in the
@@ -34,26 +34,25 @@ open Finset QOU.Core.TarskiSignKashaev
 
 section Reflection
 
-variable {F : Type*} [Field F] [StarRing F]
+variable {F : Type*} [CommRing F] [StarRing F]
 
 /-- **Reflection identity.** `(q;q)_k · star((q;q)_{n-k}) = n + 1` for `k ≤ n`. -/
-theorem qPoch_mul_star_reflect {n k : ℕ} (hk : k ≤ n) {q : F}
-    (hμ : IsPrimitiveRoot q (n + 1)) (hstar : star q = q⁻¹) :
+theorem qPoch_mul_star_reflect [IsDomain F] {n k : ℕ} (hk : k ≤ n) {q : F}
+    (hμ : IsPrimitiveRoot q (n + 1)) (hstar : star q * q = 1) :
     qPoch q k * star (qPoch q (n - k)) = (n : F) + 1 := by
-  have hq : q ≠ 0 := hμ.ne_zero (Nat.succ_ne_zero n)
   have htop : qPoch q n = (n : F) + 1 := prod_one_sub_pow hμ
   rw [← htop]
   have hsplit : n = k + (n - k) := by omega
   conv_rhs => rw [qPoch, hsplit, prod_range_add]
   congr 1
-  rw [star_qPoch hstar, ← prod_range_reflect]
+  rw [star_qPoch, ← prod_range_reflect]
   refine prod_congr rfl fun j hj => ?_
   have hj' : j < n - k := mem_range.1 hj
   have hexp : (k + j + 1) + (n - k - 1 - j + 1) = n + 1 := by omega
-  have hpow : q ^ (k + j + 1) = q⁻¹ ^ (n - k - 1 - j + 1) := by
-    rw [inv_pow]
-    apply eq_inv_of_mul_eq_one_left
-    rw [← pow_add, hexp, hμ.pow_eq_one]
+  have hpow : q ^ (k + j + 1) = star q ^ (n - k - 1 - j + 1) := by
+    refine left_inv_eq_right_inv (a := q ^ (n - k - 1 - j + 1)) ?_ ?_
+    · rw [← pow_add, hexp, hμ.pow_eq_one]
+    · rw [mul_comm, ← mul_pow, hstar, one_pow]
   rw [hpow]
 
 /-- **Pairing as a Hermitian square.** If `P · star Q = c` with `star c = c`, then
@@ -72,15 +71,14 @@ end Reflection
 
 section Bound
 
-variable {F : Type*} [Field F] [StarRing F] [CharZero F] [PartialOrder F] [StarOrderedRing F]
+variable {F : Type*} [CommRing F] [IsDomain F] [StarRing F] [CharZero F] [PartialOrder F] [StarOrderedRing F]
 
 /-- **Per-`N` lower bound, stage 2.** At a primitive `(n+1)`-th root of unity with
 `star q = q⁻¹` and `n ≥ 1`: `⟨4₁⟩_{n+1} ≥ (n+1)² + n²`. -/
 theorem kashaev_ge_sq_add_sq {n : ℕ} (hn : 1 ≤ n) {q : F} (hμ : IsPrimitiveRoot q (n + 1))
-    (hstar : star q = q⁻¹) :
-    ((n : F) + 1) ^ 2 + (n : F) ^ 2 ≤ kashaevFigureEight (q + q⁻¹) (n + 1) := by
-  have hq : q ≠ 0 := hμ.ne_zero (Nat.succ_ne_zero n)
-  rw [kashaev_eq_sum_hermitian hq hstar]
+    (hstar : star q * q = 1) :
+    ((n : F) + 1) ^ 2 + (n : F) ^ 2 ≤ kashaevFigureEight (q + star q) (n + 1) := by
+  rw [kashaev_eq_sum_hermitian hstar]
   set N : F := (n : F) + 1 with hN
   set a : ℕ → F := fun k => star (qPoch q k) * qPoch q k with ha
   set h : ℕ → F := fun k => star (qPoch q k - qPoch q (n - k)) * (qPoch q k - qPoch q (n - k))
@@ -105,32 +103,39 @@ theorem kashaev_ge_sq_add_sq {n : ℕ} (hn : 1 ≤ n) {q : F} (hμ : IsPrimitive
   have hPn : qPoch q n = N := prod_one_sub_pow hμ
   have hh0 : h 0 = (n : F) ^ 2 := by
     simp only [hh, Nat.sub_zero, hP0, hPn, hN, star_sub, star_one, star_add, star_natCast]; ring
-  have hhn : h n = (n : F) ^ 2 := by
-    simp only [hh, Nat.sub_self, hP0, hPn, hN, star_sub, star_one, star_add, star_natCast]; ring
-  have hsub : ({0, n} : Finset ℕ) ⊆ range (n + 1) := by
-    intro x hx; simp only [mem_insert, mem_singleton] at hx; rcases hx with rfl | rfl <;> simp
-  have hle := sum_le_sum_of_subset_of_nonneg (f := h) hsub (fun i _ _ => star_mul_self_nonneg _)
-  have h0n : (0 : ℕ) ∉ ({n} : Finset ℕ) := by simp; omega
-  rw [sum_insert h0n, sum_singleton, hh0, hhn] at hle
-  -- 2·(S - T) ≥ 0, then halve by conjugating with 2⁻¹
-  set S := ∑ k ∈ range (n + 1), a k
-  have hdiff : 0 ≤ 2 * (S - (N ^ 2 + (n : F) ^ 2)) := by
-    have : 2 * (S - (N ^ 2 + (n : F) ^ 2))
-        = (∑ k ∈ range (n + 1), h k) - ((n : F) ^ 2 + (n : F) ^ 2) := by
-      rw [mul_sub, h2S]; ring
-    rw [this]; exact sub_nonneg.2 hle
-  have hc : star ((2 : F)⁻¹) = (2 : F)⁻¹ := by simp
-  have hhalf : 0 ≤ star ((2 : F)⁻¹) * (2 * (S - (N ^ 2 + (n : F) ^ 2))) * (2 : F)⁻¹ :=
-    conjugate_nonneg hdiff _
-  have h2 : (2 : F) ≠ 0 := two_ne_zero
-  have hq4 : star ((2 : F)⁻¹) * (2 * (S - (N ^ 2 + (n : F) ^ 2))) * (2 : F)⁻¹
-      = (S - (N ^ 2 + (n : F) ^ 2)) * (2 : F)⁻¹ := by
-    rw [hc]; field_simp
-  rw [hq4] at hhalf
-  have : S - (N ^ 2 + (n : F) ^ 2)
-      = (S - (N ^ 2 + (n : F) ^ 2)) * (2 : F)⁻¹ + (S - (N ^ 2 + (n : F) ^ 2)) * (2 : F)⁻¹ := by
-    field_simp; ring
-  exact sub_nonneg.1 (this ▸ add_nonneg hhalf hhalf)
+  -- the certificates `h k` and `h (n - k)` agree, and the middle one vanishes
+  have hsymm : ∀ k ≤ n, h (n - k) = h k := by
+    intro k hk
+    simp only [hh, Nat.sub_sub_self hk, star_sub]; ring
+  have hhalf : ∑ k ∈ range (n + 1), h k
+      = 2 * ∑ k ∈ range (n + 1), if 2 * k < n then h k else 0 := by
+    have hr := sum_range_reflect (fun k => if 2 * k < n then h k else 0) (n + 1)
+    rw [two_mul]
+    nth_rewrite 2 [← hr]
+    rw [← sum_add_distrib]
+    refine sum_congr rfl fun k hk => ?_
+    have hk' : k ≤ n := Nat.lt_succ_iff.1 (mem_range.1 hk)
+    have hnk : n + 1 - 1 - k = n - k := by omega
+    simp only [hnk, hsymm k hk']
+    rcases lt_trichotomy (2 * k) n with hlt | heq | hgt
+    · rw [if_pos hlt, if_neg (by omega), add_zero]
+    · have : n - k = k := by omega
+      rw [if_neg (by omega), if_neg (by omega)]
+      simp only [hh, this, sub_self, mul_zero, add_zero]
+    · rw [if_neg (by omega), if_pos (by omega), zero_add]
+  have hS : ∑ k ∈ range (n + 1), a k
+      = N * N + ∑ k ∈ range (n + 1), if 2 * k < n then h k else 0 := by
+    refine mul_left_cancel₀ (two_ne_zero (α := F)) ?_
+    rw [h2S, hhalf]; ring
+  have hle := single_le_sum (f := fun k => if 2 * k < n then h k else 0)
+    (s := range (n + 1)) (fun k _ => by
+      dsimp only
+      split_ifs
+      · exact star_mul_self_nonneg _
+      · exact le_rfl) (mem_range.2 (Nat.succ_pos n))
+  simp only [Nat.mul_zero, if_pos (show 0 < n from hn), hh0] at hle
+  rw [hS, pow_two N]
+  exact add_le_add_left hle _
 
 end Bound
 
@@ -146,7 +151,9 @@ theorem kashaev_complex_ge_sq_add_sq {n : ℕ} (hn : 1 ≤ n) {ζ : ℂ}
   have hnorm : ‖ζ‖ = 1 := hμ.norm'_eq_one (Nat.succ_ne_zero n)
   have hstar : star ζ = ζ⁻¹ := by
     rw [Complex.inv_def, Complex.normSq_eq_norm_sq, hnorm]; simp
-  exact kashaev_ge_sq_add_sq hn hμ hstar
+  have hu : star ζ * ζ = 1 := by
+    rw [hstar, inv_mul_cancel₀ (hμ.ne_zero (Nat.succ_ne_zero n))]
+  simpa only [hstar] using kashaev_ge_sq_add_sq hn hμ hu
 
 end Complex
 

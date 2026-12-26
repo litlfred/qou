@@ -32,14 +32,13 @@ theorem kohnoTypeA_two (d : ℕ) : KohnoTypeA d 1 := by
   intro j
   have hj : j = 0 := Subsingleton.elim _ _
   subst hj
-  have hq0 : qK κ ≠ 0 := Complex.exp_ne_zero _
   have hθ := QOU.Mass.KZTwoStrandHecke.kzBraidRep_two_σ (A := MatN d 1) (permRepN (R := ℂ) (d := d) (k := 2)) κ
     (1 / (d : ℂ))
   have hs : Complex.exp (-(2 * κ * (Real.pi * I) * (1 + 1 / (d : ℂ)))) = scal d κ * qK κ ^ 2 := by
     rw [scal, qK, ← Complex.exp_nat_mul, ← Complex.exp_add]
     congr 1; push_cast; ring
   rw [hθ, hs]
-  have hT := kohnoT_sq (d := d) hq0
+  have hT := kohnoT_sq (d := d) (qK κ)
   have hTs : Tsite (d := d) 1 0 (qK κ) * Tsite 1 0 (qK κ) =
       (1 - qK κ ^ 2) • Tsite 1 0 (qK κ) + qK κ ^ 2 • (1 : MatN d 1) := by
     have hij : (0 : Fin 1).castSucc ≠ (0 : Fin 1).succ := by decide

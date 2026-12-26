@@ -114,7 +114,6 @@ from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 set_compute_dps(60)
-mp.mp.dps = 60
 
 # ---- reuse the census's candidate constructors; do not reimplement them ----
 _CEN = os.path.join(ROOT, "computations", "qbeta",

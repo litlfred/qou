@@ -44,11 +44,15 @@ from qbeta_ohtsuki_deformed_kappa3_tall_ladder import (  # noqa: E402
     log_jones_deformed_progress,
 )
 
-# AFTER the imports — the sibling modules set their own dps at import time.
-mp.mp.dps = 1050
+WORK_DPS = 1050
 
 
 def main():
+    with mp.workdps(WORK_DPS):
+        return _main()
+
+
+def _main():
     q_p, _ = _substrate_q()
     u_p = 2 * mp.log(q_p)
     t_p = mp.log(q_p)

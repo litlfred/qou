@@ -56,49 +56,49 @@ def _emit_witness() -> None:
     from witness_base import WitnessBuilder
     from q_parameter import Q_50_DIGIT_STR as Qs
 
-    mp.mp.dps = COMPUTE_DPS
-    q = mp.mpf(Qs)
-    tol = mp.mpf(10) ** (-(COMPUTE_DPS - 5))
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        q = mp.mpf(Qs)
+        tol = mp.mpf(10) ** (-(COMPUTE_DPS - 5))
 
-    famA = linking_weight_family_a(q)
-    part = family_a_partition_form(q)
-    rw4 = residue_weight(4, q)
-    vol4 = vol_component("L6a4")
-    sw_term4 = vol4 * rw4
+        famA = linking_weight_family_a(q)
+        part = family_a_partition_form(q)
+        rw4 = residue_weight(4, q)
+        vol4 = vol_component("L6a4")
+        sw_term4 = vol4 * rw4
 
-    w = WitnessBuilder("sw-period-residue", engine="mpmath")
-    w.set_audit_only(
-        "docs/workplans/2026-06-05-delta-lambda-sw-residue-qdifference-attack.md"
-    )
-    w.add_parameter("q_0", Qs)
-    w.add_data("n4_residue_weight", mp.nstr(rw4, 16))
-    w.add_data("n4_vol_component_L6a4", mp.nstr(vol4, 16))
-    w.add_data("n4_sw_term_geom_x_alg", mp.nstr(sw_term4, 16))
-    w.add_data("selection_rule_form",
-               "lambda(L) = (1/(c+1)) * sum_{lambda |- c+1} dim_q(lambda); "
-               "c=3 -> partitions of 4 -> Family-A = I(4)/4")
+        w = WitnessBuilder("sw-period-residue", engine="mpmath")
+        w.set_audit_only(
+            "docs/workplans/2026-06-05-delta-lambda-sw-residue-qdifference-attack.md"
+        )
+        w.add_parameter("q_0", Qs)
+        w.add_data("n4_residue_weight", mp.nstr(rw4, 16))
+        w.add_data("n4_vol_component_L6a4", mp.nstr(vol4, 16))
+        w.add_data("n4_sw_term_geom_x_alg", mp.nstr(sw_term4, 16))
+        w.add_data("selection_rule_form",
+                   "lambda(L) = (1/(c+1)) * sum_{lambda |- c+1} dim_q(lambda); "
+                   "c=3 -> partitions of 4 -> Family-A = I(4)/4")
 
-    # Family-A equals its closed partition form (the #1765 I(4)/4 rule).
-    w.add_assertion(
-        "residue_weight_eq_partition_form",
-        computed=1 if abs(famA - part) < tol else 0, expected=1,
-        source=f"|Family-A - (3q²+4+3q⁻²)/4| = {mp.nstr(abs(famA - part), 4)} < tol")
-    # The residue weight at n=4 IS the production Family-A density (L1 ↔ prod).
-    w.add_assertion(
-        "n4_residue_weight_is_family_a",
-        computed=1 if abs(rw4 - famA) < tol else 0, expected=1,
-        source="SW-period residue weight at n=4 = linking_weight_family_a")
-    out = w.save()
-    print(f"  Witness: {out.name}")
+        # Family-A equals its closed partition form (the #1765 I(4)/4 rule).
+        w.add_assertion(
+            "residue_weight_eq_partition_form",
+            computed=1 if abs(famA - part) < tol else 0, expected=1,
+            source=f"|Family-A - (3q²+4+3q⁻²)/4| = {mp.nstr(abs(famA - part), 4)} < tol")
+        # The residue weight at n=4 IS the production Family-A density (L1 ↔ prod).
+        w.add_assertion(
+            "n4_residue_weight_is_family_a",
+            computed=1 if abs(rw4 - famA) < tol else 0, expected=1,
+            source="SW-period residue weight at n=4 = linking_weight_family_a")
+        out = w.save()
+        print(f"  Witness: {out.name}")
 
 
 if __name__ == "__main__":
-    mp.mp.dps = COMPUTE_DPS
-    from q_parameter import Q_50_DIGIT_STR as Qs
-    q = mp.mpf(Qs)
-    print("SW-period residue weight (C4) — n=4 (Borromean, c=3) anchor")
-    print(f"  Family-A linking weight        = {mp.nstr(linking_weight_family_a(q), 12)}")
-    print(f"  partition form (3q²+4+3q⁻²)/4   = {mp.nstr(family_a_partition_form(q), 12)}")
-    print(f"  vol_component(L6a4) = 8·Catalan = {mp.nstr(vol_component('L6a4'), 12)}")
-    print(f"  n=4 SW term (vol × residue)     = {mp.nstr(vol_component('L6a4') * residue_weight(4, q), 12)}")
-    _emit_witness()
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        from q_parameter import Q_50_DIGIT_STR as Qs
+        q = mp.mpf(Qs)
+        print("SW-period residue weight (C4) — n=4 (Borromean, c=3) anchor")
+        print(f"  Family-A linking weight        = {mp.nstr(linking_weight_family_a(q), 12)}")
+        print(f"  partition form (3q²+4+3q⁻²)/4   = {mp.nstr(family_a_partition_form(q), 12)}")
+        print(f"  vol_component(L6a4) = 8·Catalan = {mp.nstr(vol_component('L6a4'), 12)}")
+        print(f"  n=4 SW term (vol × residue)     = {mp.nstr(vol_component('L6a4') * residue_weight(4, q), 12)}")
+        _emit_witness()

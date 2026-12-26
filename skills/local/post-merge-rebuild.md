@@ -91,6 +91,11 @@ them. If it fails, do not publish: regenerate with
 it, then rebuild. Exit 3 means the root layer mounts are absent; run
 `bash .github/mount-from-lock.sh && bun install` first.
 
+**Also on the merged `main` (not blocking):** `bun run scripts/gen-producer-tools.ts
+--check`. The list of producer Tools (`tool-defs/producers.json`) comes from the
+blocks, so any merge that wires a computation makes it stale. When it fails, run
+the script without `--check` and commit the file in the next tooling PR.
+
 ## Lean ratchets (post-merge QA, run by hand)
 
 After a merge, on `main`, run `scripts/transcendental-boundary-audit.py --check`

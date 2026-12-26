@@ -9,7 +9,7 @@ beta-decay interaction.
 **Renamed from `delta_q` on 2026-09-05, because that name meant two unrelated
 things.** `QOU.BraidKnot.delta_q` was declared here as this **real-valued**
 function of a writhe and `q`, and *also* in the content-block sibling
-`mass-theory/delta-q-decoration.lean` as a **`Type`** — the Δ_q decoration
+`mass-habiro-plancherel/delta-q-decoration.lean` as a **`Type`** — the Δ_q decoration
 indexed by a strand count `n`, carried by `DeltaQDecorationConjecture`. Not a
 drifted copy of one object: two different objects sharing a fully-qualified
 name, which is the `markovZ` overload class AGENTS.md records.

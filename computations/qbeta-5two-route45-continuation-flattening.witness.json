@@ -4,7 +4,7 @@
     "qou-xblo",
     "qou-0yqu"
   ],
-  "dps": 50,
+  "dps": 70,
   "follows": [
     "Route 43 (flattened Rogers)",
     "Route 44 (the torsor)"
@@ -14,7 +14,7 @@
     {
       "gate": "G1",
       "claim": "the Rogers pentagon is an exact identity in two COMPLEX variables, not merely on the real square -- which is what licenses deriving the flattening by analytic continuation instead of searching for it",
-      "worst_residual_over_real_and_complex_points": "1.06910588404e-50",
+      "worst_residual_over_real_and_complex_points": "7.24454326306e-71",
       "pass": true
     },
     {
@@ -34,7 +34,7 @@
       "gate": "G3",
       "claim": "THE CORRECTION SO NEARLY MISSED. Modelling the crossing as a one-off step and subtracting the jump as a CONSTANT leaves a large residual; the true compensation is -pi*i*log(a_4(t)), a function that keeps moving after the crossing. That is why the sum drifts smoothly AFTER the jump instead of stepping once, and why the constant model looks plausible and is wrong",
       "constant_model_residual": "3.64496229314",
-      "varying_model_residual": "1.10200912121e-50",
+      "varying_model_residual": "1.81113581577e-71",
       "pass": true
     },
     {
@@ -42,7 +42,7 @@
       "claim": "ROUTE 41'S G4 GAP IS CLOSED for the c-orbit. With the continuation-derived flattening (q = 2*sign(Im z) on a_4, zero elsewhere) all three embeddings close and total exactly 3*pi^2/2. The 6.4718 discrepancy Route 41 could only report is exactly 2*Re(pi*i*log(1 - c_1^2)) -- an identified quantity now, not a gap",
       "total": "(14.8044066016340379282517364998 + 0.0j)",
       "three_halves_pi_squared": "14.8044066016340379282517364998",
-      "residual": "2.13821176807e-50",
+      "residual": "0.0",
       "route41_gap_identified_as": "-6.4718033236996927361",
       "pass": true
     },
@@ -61,5 +61,14 @@
     "limit": "it does NOT transfer to the y-orbit (residual 4.873). Consistent with Route 44's torsor structure -- each configuration needs its own continuation. The y-orbit derivation is the next step.",
     "method_traps": "a constant-compensation model of the crossing is wrong (the correction is a varying function), and a hardcoded jump threshold of |d| > 1 misses a jump of magnitude 0.35 entirely.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route45_continuation_flattening_probe.py",
+  "scriptHash": "5915110342f3",
+  "scriptCommitSha": "acfbf4344b505a01216fe99beb1d577cdf6e2978",
+  "commitSha": "acfbf4344b505a01216fe99beb1d577cdf6e2978",
+  "engine": "python",
+  "computedAt": "2026-12-23T06:43:34.554496+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

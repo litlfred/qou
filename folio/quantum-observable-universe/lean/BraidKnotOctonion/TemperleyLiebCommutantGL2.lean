@@ -41,10 +41,9 @@ from the Hecke-side theorem); `q ≠ 0` and "not a root of unity" follow from it
 
 ## Scope
 
-What is formalised is the commutant of `U_q(gl_2)`. The commutant of `U_q(sl_2)` is the same
-algebra, because the extra Cartan element `K_1 K_2` acts on `V^{⊗(m+1)}` as the scalar
-`q^{m+1}`, so commuting with it is no condition; that remark is **not** formalised here.
-An algebraic `q` that is not a root of unity is not covered (see `QuantumGLGenericField`).
+The commutant of `U_q(gl_2)` at `q` transcendental over `ℚ`. `TemperleyLiebCommutantSL2` proves the
+theorem for `U_q(sl_2)` and for `U_q(gl_2)`, over any field, at every `q ≠ 0` that is not a root of
+unity.
 
 -- Ref: [jimbo1986] M. Jimbo, Lett. Math. Phys. 11 (1986) 247–252 (the statement; the proof
 -- here combines the two formal results above).

@@ -141,7 +141,7 @@ def main() -> int:
         # digits while the two comparison rows (1.05, 1.5) are exact.  Read
         # the pin as the SOURCE STRING and build the mpf here, i.e. AFTER
         # `set_compute_dps()`.  Do NOT substitute the module-level `Q_MP`:
-        # `q_parameter` builds it at `mp.dps = 50`, so it is a 50-digit cap,
+        # `q_parameter` builds it at 50-digit precision, so it is a 50-digit cap,
         # BELOW `OUTPUT_DPS = 60`.  Measured against the exact 50-digit
         # decimal in `Fraction` arithmetic, `mpf(Q_50_DIGIT_STR)` built at
         # dps 70 sits 4.594e-72 from it and `Q_MP` sits 2.015e-50.
@@ -161,7 +161,7 @@ def main() -> int:
     # "the same binary64 bit pattern".  The two routes to the number are NOT the
     # same arithmetic -- the rows compute `pi_sq * (1/120) / 6`, the target is
     # `pi_sq / 720` -- so they round differently and the test is non-trivially
-    # satisfied.  Measured at mp.dps = 70:
+    # satisfied.  Measured at 70-digit precision:
     #     a - b       = 1.414949856e-73   (rel 1.032223638e-71)
     #     a == b      ? False
     # i.e. one ulp, passing the 1e-40 threshold with ~31 orders of margin.
@@ -241,7 +241,7 @@ def main() -> int:
     print()
     print("─── Prefactor at three q values (jet-rank-0 derivation) ───")
     for r in results:
-        print(f"  q = {r['q_input']:<8.4f}  c_q = {r['energy_prefactor_c_q']:.10e}")
+        print(f"  q = {mp.nstr(r['q_input'], 6):<8}  c_q = {mp.nstr(r['energy_prefactor_c_q'], 11)}")
     print()
     print("─── Verdict ───")
     print(f"  q-independence: {is_q_independent}")

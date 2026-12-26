@@ -2,9 +2,9 @@
  "computation": "deuteron-coupling-s00-derive-or-refute",
  "description": "Derive-or-refute of an independent deuteron entanglement coupling x ~ 1/sqrt(2) for the Gevrey-1/2 trans-series route. Symbolic survivor: S_00(n=2) = d_q/D = 1/sqrt(2) exact (bwS0 at n=2, all d_q = 1, Lean-witnessed). Numeric refutation: median Borel-Laplace at x=1/sqrt(2) gives <= 41% of B_D (eps-prescription-sensitive, on-singularity) and the median sum plateaus at ~21% of B_D over the whole coupling axis \u2014 the resummation never reaches B_D at any coupling. Scope-(a); no fit.",
  "audit_only": true,
- "computedAt": "2026-08-29T08:01:05.520711+00:00",
+ "computedAt": "2026-12-22T20:48:31.807894+00:00",
  "engine": "mpmath",
- "engineVersion": "mpmath 1.4.1",
+ "engineVersion": "mpmath 1.3.0",
  "target_B_D_MeV": "2.22452",
  "symbolic_candidates": {
   "C2_S00_n2": {
@@ -59,9 +59,9 @@
    "m_e_jump_MeV": "0.54029"
   },
   "0.01": {
-   "m_e_ReP_MeV": "0.450854",
-   "pct_of_B_D": "20.27",
-   "m_e_jump_MeV": "0.5426"
+   "m_e_ReP_MeV": "0.450738",
+   "pct_of_B_D": "20.26",
+   "m_e_jump_MeV": "0.54253"
   },
   "0.005": {
    "m_e_ReP_MeV": "0.918488",
@@ -69,9 +69,9 @@
    "m_e_jump_MeV": "0.48419"
   },
   "0.002": {
-   "m_e_ReP_MeV": "0.920359",
-   "pct_of_B_D": "41.37",
-   "m_e_jump_MeV": "0.48517"
+   "m_e_ReP_MeV": "0.921019",
+   "pct_of_B_D": "41.4",
+   "m_e_jump_MeV": "0.48504"
   }
  },
  "coupling_axis_scan_eps_0p02": {
@@ -124,11 +124,11 @@
    "pct_of_B_D": "14.04"
   },
   "1.5": {
-   "m_e_ReP_MeV": "0.0830876",
+   "m_e_ReP_MeV": "0.0830874",
    "pct_of_B_D": "3.735"
   },
   "2.0": {
-   "m_e_ReP_MeV": "-0.0844588",
+   "m_e_ReP_MeV": "-0.0844628",
    "pct_of_B_D": "-3.797"
   }
  },
@@ -155,11 +155,11 @@
   }
  ],
  "allPassed": true,
- "scriptHash": "3595e965bb03",
- "scriptCommitSha": "d1e8e0dee29ecb44a97a453f1d0d1c73443ca1ef",
- "commitSha": "a263f4f7040df3b4785a5fd050c39f56371cce84",
+ "scriptFile": "deuteron_coupling_s00_probe.py",
+ "scriptHash": "8a66cce25aa8",
+ "scriptCommitSha": "658a23a27e08db02e4d7a75531d14d2b8edab5d5",
+ "commitSha": "658a23a27e08db02e4d7a75531d14d2b8edab5d5",
  "durationMs": 0,
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "scriptFile": "deuteron_coupling_s00_probe.py"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

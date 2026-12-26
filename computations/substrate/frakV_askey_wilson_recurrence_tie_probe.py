@@ -119,7 +119,6 @@ cross_coupling_holds = all(
 )
 
 # -------------------------------------------------------------- numeric layer
-mp.dps = 65
 # q_0 from `q_parameter` -- the RUNNING SCRIPT's anchor -- rather than a direct
 # read of q-pinning-50-digit.witness.json (routed 2026-09-03, bean `qou-aj91`).
 # The direct read hardcoded muon and made QOU_Q0_ANCHOR inert here, which is
@@ -128,41 +127,43 @@ mp.dps = 65
 # derives that anchor from q_muon_at(70), byte-identical to 70 digits with the
 # value this read returned -- so no number moves; only the mechanism does.
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402 -- anchor-aware
-q0 = mp.mpf(Q_50_DIGIT_STR)
 
-# canonical H₂ Jones–Markov weights at n=2: y_(2) = q/[2]_q, y_(1,1) = q⁻¹/[2]_q
-two_q = q0 + 1 / q0
-w_plus = (q0 / two_q, "y_(2) = q/[2]_q")
-w_minus = (1 / (q0 * two_q), "y_(11) = q^-1/[2]_q")
+with mp.workdps(max(65, mp.dps)):
+    q0 = mp.mpf(Q_50_DIGIT_STR)
 
-
-def v_hopf_num(k):
-    return w_plus[0] * q0 ** (2 * k) + w_minus[0] * q0 ** (-2 * k)
+    # canonical H₂ Jones–Markov weights at n=2: y_(2) = q/[2]_q, y_(1,1) = q⁻¹/[2]_q
+    two_q = q0 + 1 / q0
+    w_plus = (q0 / two_q, "y_(2) = q/[2]_q")
+    w_minus = (1 / (q0 * two_q), "y_(11) = q^-1/[2]_q")
 
 
-def v_hopf_bar_num(k):
-    # bar: q0 ↦ 1/q0 in BOTH weights and eigenvalues
-    tb = 1 / q0 + q0
-    wpb = (1 / q0) / tb
-    wmb = q0 / tb
-    return wpb * q0 ** (-2 * k) + wmb * q0 ** (2 * k)
+    def v_hopf_num(k):
+        return w_plus[0] * q0 ** (2 * k) + w_minus[0] * q0 ** (-2 * k)
 
 
-c2_num = q0**2 + q0**-2
-res_even, res_E, res_O = [], [], []
-for k in range(1, 8):
-    V = [v_hopf_num(k - 1), v_hopf_num(k), v_hopf_num(k + 1)]
-    Vb = [v_hopf_bar_num(k - 1), v_hopf_bar_num(k), v_hopf_bar_num(k + 1)]
-    E = [(V[i] + Vb[i]) / 2 for i in range(3)]
-    O = [(V[i] - Vb[i]) / 2 for i in range(3)]
-    res_even.append(abs(V[2] - (c2_num * V[1] - V[0])))
-    res_E.append(abs(E[2] - (c2_num * E[1] - E[0])))
-    res_O.append(abs(O[2] - (c2_num * O[1] - O[0])))
+    def v_hopf_bar_num(k):
+        # bar: q0 ↦ 1/q0 in BOTH weights and eigenvalues
+        tb = 1 / q0 + q0
+        wpb = (1 / q0) / tb
+        wmb = q0 / tb
+        return wpb * q0 ** (-2 * k) + wmb * q0 ** (2 * k)
 
-TOL = mp.mpf("1e-45")
-num_tower_ok = max(res_even) < TOL
-num_E_ok = max(res_E) < TOL
-num_O_ok = max(res_O) < TOL
+
+    c2_num = q0**2 + q0**-2
+    res_even, res_E, res_O = [], [], []
+    for k in range(1, 8):
+        V = [v_hopf_num(k - 1), v_hopf_num(k), v_hopf_num(k + 1)]
+        Vb = [v_hopf_bar_num(k - 1), v_hopf_bar_num(k), v_hopf_bar_num(k + 1)]
+        E = [(V[i] + Vb[i]) / 2 for i in range(3)]
+        O = [(V[i] - Vb[i]) / 2 for i in range(3)]
+        res_even.append(abs(V[2] - (c2_num * V[1] - V[0])))
+        res_E.append(abs(E[2] - (c2_num * E[1] - E[0])))
+        res_O.append(abs(O[2] - (c2_num * O[1] - O[0])))
+
+    TOL = mp.mpf("1e-45")
+    num_tower_ok = max(res_even) < TOL
+    num_E_ok = max(res_E) < TOL
+    num_O_ok = max(res_O) < TOL
 
 assertions = {
     "exact_hopf_tower_3term_recurrence": bool(rec_even_holds),

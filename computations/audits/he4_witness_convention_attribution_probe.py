@@ -136,7 +136,11 @@ def chi_at(path: Path, q: mp.mpf) -> dict[tuple, mp.mpf]:
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(60):
+        return _main()
+
+
+def _main() -> int:
     q_str, q_src = _q_old()
     rec_str, rec_src = _recorded()
     q = mp.mpf(q_str)

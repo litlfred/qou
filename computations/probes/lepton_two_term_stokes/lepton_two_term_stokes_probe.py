@@ -34,13 +34,13 @@ for _p in (str(_ROOT / "computations"), str(_ROOT / "tools/qou-substrate/python"
 import mpmath as mp  # noqa: E402
 
 import qou_substrate.constants as C  # noqa: E402
-from qou_substrate.precision import fmt  # noqa: E402
+from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 import two_term_engine as E  # noqa: E402
 import beta_routes_words as W  # noqa: E402  (#8707 words; its main() is not run)
 
 W.E = E  # one engine instance
 DPS = 80
-mp.mp.dps = DPS
+set_compute_dps(max(DPS, mp.mp.dps))
 T0 = time.time()
 ASSERTS: list = []
 

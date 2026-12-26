@@ -9,7 +9,7 @@ Placeholder canonical for the content block
 `quantum-observable-universe/braids-and-knots/jucys-murphy-central-elements-qou`.
 
 The substantive formalisation lives in the content sibling
-`mass-theory/jucys-murphy-central-elements-qou.lean`
+`mass-archimedean-realisation/jucys-murphy-central-elements-qou.lean`
 (`QOU.BraidKnot.HeckeJMSpectrum` + `jm_elements_commute` + `jm_esymm_central`,
 the Murphy 1992 spectrum equation). This module records the same two
 structural facts over an abstract ring so the `lean.ref` URI

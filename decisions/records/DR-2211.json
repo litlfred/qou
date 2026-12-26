@@ -1,0 +1,79 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2211",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Open and merge the pull requests for nine proved results, with the new condition 3 in the definition of rigid dualizing complex",
+  "decides": "Open and merge the pull requests for nine proved results of the universe chapter and the Foth–Leitner edition, with the new condition 3 (the dualizing property) in the definition of rigid dualizing complex",
+  "statement": "Open and merge the pull requests for nine proved results of the universe chapter and the Foth–Leitner edition, with the new condition 3 (the dualizing property) in the definition of rigid dualizing complex.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1847",
+      "quote": "Open and merge all"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFFck66q41dGwFS8PMmUTPC"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open and merge the pull requests for nine proved results, with the new condition 3 in the definition of rigid dualizing complex",
+  "createdAt": "2026-12-23",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1847",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

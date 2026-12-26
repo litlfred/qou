@@ -71,7 +71,11 @@ def markov3(q, word):
 
 
 def run() -> dict:
-    mp.dps = DPS + 10
+    with mp.workdps(max(DPS + 10, mp.dps)):
+        return _run()
+
+
+def _run() -> dict:
     q = q_at(DPS + 10)
     lq = mp.log(q)
     me = mp.mpf(codata("electron mass energy equivalent in MeV").value_str)

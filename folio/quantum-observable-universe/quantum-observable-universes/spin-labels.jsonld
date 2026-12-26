@@ -23,7 +23,7 @@
     "spin",
     "gauge-group"
   ],
-  "leanRef": "qou:UqSl2Mod.spin_labels",
+  "leanRef": "qou:QOU.SU2.spin_labels",
   "text": "spin-labels.md",
   "leanSource": "spin-labels.lean",
   "provenance": "authored"

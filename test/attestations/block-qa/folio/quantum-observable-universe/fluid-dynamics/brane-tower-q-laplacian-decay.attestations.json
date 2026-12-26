@@ -619,6 +619,24 @@
         "notes": "The referenced Lean file folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.lean is missing, leading to complete divergence.",
         "severity": "minor",
         "evidence": "The referenced Lean file folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.lean is missing, leading to complete divergence."
+      },
+      {
+        "field_hash": {
+          "md": "09d46e92d3ff",
+          "ts": "103b9e0bed9f",
+          "lean": "f205153b6bf8"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The Lean reference resolves to QOU.Observations.BraneTowerResolvent; the missing file named in the old evidence is no longer the reference.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-citation-misuse": [
@@ -747,6 +765,24 @@
         "referee_argument": "The referenced Lean sibling file folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.lean is missing, preventing formal verification of the claims in 'Brane-tower convergence: q-Laplacian exponential decay drives the $\\\\hbar_q^{2n}$ tail bound'.",
         "severity": "critical",
         "evidence": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.lean is missing."
+      },
+      {
+        "field_hash": {
+          "md": "09d46e92d3ff",
+          "ts": "103b9e0bed9f",
+          "lean": "f205153b6bf8"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The Lean reference resolves to QOU.Observations.BraneTowerResolvent; the missing file named in the old evidence is no longer the reference.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "milnor-amalgamated-flow": [

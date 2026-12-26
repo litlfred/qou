@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-10T19:46:14.344269+00:00",
-  "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:54:38.314308+00:00",
+  "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "assertions": [
     {
       "name": "additive corrections close bare residual: |resid_corrected| < 5e-5",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 58,
   "computation": "alpha-em-no-pi-correction-probe",
   "scriptFile": "alpha_em_no_pi_correction_probe.py",
-  "scriptHash": "bdb0c8bc49d5",
-  "scriptCommitSha": "ef295ba724e0bd3fafdf93709b938dabc69f5c91",
+  "scriptHash": "77502d997b6f",
+  "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,15 +39,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -60,11 +57,11 @@
   "data": {
     "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
     "bare_inv_alpha_e_minus_sinh": "136.8232088535825843080461054044414784949299951797473600635303837071519",
-    "residual_bare_rel": "-0.001552806012254991681308216448781222762025680502931893738744306896250931",
+    "residual_bare_rel": "-0.001552806012254991681308216448781222762025680502931893738744306896251168",
     "correction_2_over_3pi": "0.2122065907891937810251783511633524827126128609872752649968897920785291",
     "correction_alpha_over_4pi": "0.0005807048660488322239603520389213557681886921691345477069643483089196055",
-    "corrected_inv_alpha": "137.0359961492378269212952441076437523334107967329037698762342378475394",
-    "residual_corrected_rel": "-0.00000002209464805790157409399976449274931682769333590673531928395186957986713",
+    "corrected_inv_alpha": "137.0359961492378269212952441076437523334107967329037698762342378475393",
+    "residual_corrected_rel": "-0.00000002209464805790157409399976449274931682769333590673531928395186981670675",
     "hopf_periods": {
       "S1_2pi": "6.283185307179586476925286766559005768394338798750211641949889184615633",
       "S2_4pi": "12.56637061435917295385057353311801153678867759750042328389977836923127",

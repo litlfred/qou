@@ -28,7 +28,7 @@ import sys
 
 import mpmath as mp
 
-mp.mp.dps = 60
+_WORK_DPS = 60
 
 
 def _find_repo_root():
@@ -71,6 +71,11 @@ def log_kashaev_4_1(N):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     assertions = []
 
     def check(name, passed):

@@ -82,7 +82,6 @@ import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 60
 HERE = Path(__file__).resolve().parent
 STEM = Path(__file__).stem
 A6_SIDE = HERE / f"{STEM}.a6_exact.json"
@@ -108,6 +107,11 @@ def full_mobius(Ls: dict, A: int):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks: list[tuple[str, bool]] = []
 
     def check(name, ok):

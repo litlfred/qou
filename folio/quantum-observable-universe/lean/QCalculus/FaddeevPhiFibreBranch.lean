@@ -34,7 +34,7 @@ The exact `QOU.MathlibExt.FaddeevQuantumDilogarithm.FaddeevPhi` class is
 **additive-analytic over ℂ**: its `shift_b` is
 `Φ(z − ib/2) = (1 + e^{2πbz})·Φ(z + ib/2)`, an equation on `ℂ → ℂ` with the
 `(1 + e^{2πbz})` multiplier *present*. The cyclic-branch object here is
-**multiplicative-algebraic** in `x` over a generic field at `ζ = ζ_N`: its
+**multiplicative-algebraic** in `x` over a commutative ring at `ζ = ζ_N`: its
 defining shift is the **exact N-periodicity** `D(ζ·x) = D(x)`, in which the
 multiplier is **absorbed** by the cyclic wrap-around (L2 §docstring: `1 − x·ζ^N =
 1 − x` at `ζ^N = 1`, so top and bottom boundary factors cancel).
@@ -51,7 +51,8 @@ functional equation at the root of unity, recorded in this docstring rather than
 faked as a theorem. The defensible deliverable is precisely the faithful
 fibre-branch class `CyclicFaddeevPhi` and its unconditional discharge below.
 
-All results are generic over a field `K` (never specialised to `ℂ`), per §7c.
+All results hold over a commutative ring `K` (§7c); the collapse to `1 − x^N` needs an
+integral domain.
 
 -- Ref: [faddeev1995] Faddeev, "Discrete Heisenberg–Weyl group and modular
 --        group", Lett. Math. Phys. 34 (1995) 249. https://doi.org/10.1007/BF01872779
@@ -64,7 +65,7 @@ namespace QOU.QBeta.FaddeevPhiFibreBranch
 open Finset
 open CyclicQuantumDilog
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **Fibre-branch Faddeev-Φ shift structure** (the root-of-unity / `|q| = 1`
 analog of `QOU.MathlibExt.FaddeevQuantumDilogarithm.FaddeevPhi`).
@@ -130,7 +131,7 @@ theorem cyclicFaddeevPhi_cyclic (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N) :
 (L1/L2 collapse `cyclicDenom_eq`) — evidence the fibre object is non-vacuous:
 `CyclicFaddeevPhi` is realised by an honest, explicitly-computable function, not a
 formal placeholder. -/
-theorem cyclicFaddeevPhi_cyclic_carrier_eq (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N)
+theorem cyclicFaddeevPhi_cyclic_carrier_eq [IsDomain K] (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N)
     (x : K) : (fun x => cyclicDenom ζ x N) x = 1 - x ^ N :=
   cyclicDenom_eq hN hζ x
 

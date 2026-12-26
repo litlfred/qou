@@ -100,7 +100,12 @@ theorem hbarQ_pos : 0 < hbarQ := by
 /-- `c_q · ℏ_q = 1 / q_0`.  Identity `(1 / (q_0 - 1)) · (1 - q_0⁻¹) = 1 / q_0`. -/
 theorem c_q_mul_hbar_q : c_q * hbarQ = 1 / q_0 := by
   unfold c_q hbarQ
-  field_simp [ne_of_gt q_0_sub_one_pos, q_0_ne_zero]
+  have h1 : q_0 - 1 ≠ 0 := ne_of_gt q_0_sub_one_pos
+  have h0 : q_0 ≠ 0 := q_0_ne_zero
+  rw [eq_div_iff h0]
+  apply mul_left_cancel₀ h1
+  rw [← mul_assoc, ← mul_assoc, mul_one_div_cancel h1, one_mul, sub_mul, one_mul,
+    inv_mul_cancel₀ h0, mul_one]
 
 /-- **Markov parameter**, convention D: `z := q_0³ / (q_0² + 1)` (owner
     ruling 2026-08-15, convention C excised).  This is the eigenvalue of the

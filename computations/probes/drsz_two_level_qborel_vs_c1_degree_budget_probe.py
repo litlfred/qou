@@ -78,7 +78,8 @@ def y_series(n=NMAX):
     return sum(q ** C2(k) * x ** k for k in range(n + 1))
 
 
-def trunc(e, n=NMAX, var=x):
+def mod_var_ord(e, n=NMAX, var=x):
+    """Exact projection into the quotient ring Q(q)[var]/(var^{n+1})."""
     e = sp.expand(e)
     return sum(e.coeff(var, k) * var ** k for k in range(n + 1))
 
@@ -107,8 +108,8 @@ def main() -> int:
     inner = x ** 2 * f(q * x) - f(x)                       # (x^2 s - 1) f
     outer = x * inner.subs(x, q * x) - inner               # (x s - 1) inner
     fact_ok = sp.simplify(sp.expand(outer - Delta(f(x)))) == 0
-    Y = trunc(y_series() ** 2)
-    res = trunc(Delta(Y), NMAX - 3)
+    Y = mod_var_ord(y_series() ** 2)
+    res = mod_var_ord(Delta(Y), NMAX - 3)
     a_ok = fact_ok and sp.simplify(res - (1 + x)) == 0
     print(f"A  factorization {fact_ok}; Delta Y = 1 + x through x^{NMAX-3}: {a_ok}")
 
@@ -118,50 +119,59 @@ def main() -> int:
     b_ok = all(sp.simplify(a - b) == 0 for a, b in zip(bY, rhs))
     print(f"B  B(Y)_n = sum_k q^(-k(n-k)) (product rule with B(y)=1/(1-xi)): {b_ok}")
 
-    # C
+    # C: Exact q-binomial coefficient remainder bound for prod_{n=0}^{N_prod-1} (1 - Q^{-n} xi).
+    # By the q-binomial theorem, coeff(xi^k) = (-1)^k Q^{-C(k,2)} (Q^{-N_prod}; Q^{-1})_k / (Q^{-1}; Q^{-1})_k,
+    # so |actual_k - (-1)^k printed_k| <= printed_k * k * Q^{-(N_prod - k + 1)} (proved bound; qou-sdx9).
     Q = sp.Integer(2)
     M = 12
-    prod = sp.Integer(1)
-    for n in range(0, 60):
-        prod = sp.expand(trunc(prod * (1 - Q ** (-n) * xi), M, xi))
+    tol = sp.Rational(1, 2 ** 50)
     def poch_inv(n):
         out = sp.Integer(1)
         for k in range(1, n + 1):
             out *= 1 - Q ** (-k)
         return out
     printed = [Q ** (-C2(n)) / poch_inv(n) for n in range(M + 1)]
+    # Select least N_prod certifying printed[k] * k * Q^{-(N_prod - k + 1)} < tol for all 1 <= k <= M:
+    n_prod = M + 1
+    while any(printed[k] * k * (Q ** (-(n_prod - k + 1))) >= tol for k in range(1, M + 1)):
+        n_prod += 1
+    prod = sp.Integer(1)
+    for n in range(0, n_prod):
+        prod = sp.expand(mod_var_ord(prod * (1 - Q ** (-n) * xi), M, xi))
     actual = [prod.coeff(xi, n) for n in range(M + 1)]
-    # truncating the infinite product at 60 factors perturbs coefficients by < 2^-55
-    tol = sp.Rational(1, 2 ** 50)
+    assert all(
+        abs(actual[k] - ((-1) ** k) * printed[k]) <= printed[k] * k * (Q ** (-(n_prod - k + 1)))
+        for k in range(M + 1)
+    )
     same = all(abs(a - p) < tol for a, p in zip(actual, printed))
     signed = all(abs(a - (-1) ** n * p) < tol for n, (a, p) in enumerate(zip(actual, printed)))
     print(f"C  Ex 4.11(2) printed coefficients match: {same}; with (-1)^n: {signed}")
     sgn = 1 if same else -1
 
     # D (amended: N = 90 terms at 400 dps, m = 0..5)
-    mp.mp.dps = 400
-    qq = mp.mpf(2)
-    N = 90
-    b = [mp.fsum(qq ** (-k * (n - k)) for k in range(n + 1)) for n in range(N)]
-    pinv = [mp.mpf(1)]
-    for k in range(1, N):
-        pinv.append(pinv[-1] * (1 - qq ** (-k)))
-    e = [(sgn ** n) * qq ** (-C2(n)) / pinv[n] for n in range(N)]
-    p = [mp.fsum(b[k] * e[n - k] for k in range(n + 1)) for n in range(N)]
-    pinf = mp.qp(1 / qq, 1 / qq)
-    d_ok = True
-    for m in range(6):
-        lhs = mp.fsum(p[n] * qq ** (m * n) for n in range(N))
-        rhs_v = (-1) ** m * qq ** (mp.mpf(m * (3 * m + 1)) / 2) * pinv[m] * pinf
-        ratio = lhs / rhs_v
-        good = abs(ratio / 2 - 1) < mp.mpf("1e-40")
-        print(f"D  m={m}: P(q^m) / (4.11.5) = {mp.nstr(ratio, 25)}"
-              f"  (D as printed: {abs(ratio - 1) < mp.mpf('1e-40')}; D2 factor 2: {good})")
-        d_ok &= good
-    slopes = [mp.log(abs(p[n]), 2) / n ** 2 for n in (40, 60, 80)]
-    d3 = abs(slopes[-1] + mp.mpf(1) / 6) < mp.mpf("0.02")
-    print(f"D3 log2|p_n|/n^2 at n=40,60,80: {[mp.nstr(v, 6) for v in slopes]} (-> -1/6, order 3): {d3}")
-    d_ok &= d3
+    with mp.workdps(max(400, mp.mp.dps)):
+        qq = mp.mpf(2)
+        N = 90
+        b = [mp.fsum(qq ** (-k * (n - k)) for k in range(n + 1)) for n in range(N)]
+        pinv = [mp.mpf(1)]
+        for k in range(1, N):
+            pinv.append(pinv[-1] * (1 - qq ** (-k)))
+        e = [(sgn ** n) * qq ** (-C2(n)) / pinv[n] for n in range(N)]
+        p = [mp.fsum(b[k] * e[n - k] for k in range(n + 1)) for n in range(N)]
+        pinf = mp.qp(1 / qq, 1 / qq)
+        d_ok = True
+        for m in range(6):
+            lhs = mp.fsum(p[n] * qq ** (m * n) for n in range(N))
+            rhs_v = (-1) ** m * qq ** (mp.mpf(m * (3 * m + 1)) / 2) * pinv[m] * pinf
+            ratio = lhs / rhs_v
+            good = abs(ratio / 2 - 1) < mp.mpf("1e-40")
+            print(f"D  m={m}: P(q^m) / (4.11.5) = {mp.nstr(ratio, 25)}"
+                  f"  (D as printed: {abs(ratio - 1) < mp.mpf('1e-40')}; D2 factor 2: {good})")
+            d_ok &= good
+        slopes = [mp.log(abs(p[n]), 2) / n ** 2 for n in (40, 60, 80)]
+        d3 = abs(slopes[-1] + mp.mpf(1) / 6) < mp.mpf("0.02")
+        print(f"D3 log2|p_n|/n^2 at n=40,60,80: {[mp.nstr(v, 6) for v in slopes]} (-> -1/6, order 3): {d3}")
+        d_ok &= d3
 
     # E
     c1_inf = newton_slopes([(0, 0), (1, 0), (2, -1)])     # v = -deg_x at infinity

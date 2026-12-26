@@ -45,7 +45,11 @@ import json
 import pathlib
 
 from mpmath import (arg, conj, fabs, im, log, mp, mpc, mpf, nstr, pi, polylog,
-                    polyroots, re)
+                    re)
+
+if str(pathlib.Path(__file__).resolve().parent.parent) not in _qou_sys.path:
+    _qou_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from exact_algebraic import real_root_in, upper_half_root  # noqa: E402
 
 SADDLE = [1, -2, 3, -1]
 A_RECORDED = "0.9717306814686482591277741699"
@@ -57,9 +61,9 @@ def main() -> int:
     gates = []
     I = mpc(0, 1)
 
-    roots = polyroots(SADDLE, maxsteps=2000, extraprec=9000)
-    t = re([r for r in roots if fabs(im(r)) < mpf(10) ** -60][0])
-    a = [r for r in roots if im(r) > mpf(10) ** -60][0]
+    # Exact algebraic roots of X^3 - 2X^2 + 3X - 1 over Q (exact_algebraic, sdx8)
+    t = real_root_in(SADDLE, 0, 1).approx()
+    a = upper_half_root(SADDLE).approx()
     b = conj(a)
     th, L = arg(a), log(t)
 

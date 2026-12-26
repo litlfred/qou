@@ -108,10 +108,14 @@ def y_lambda(q, n: int, lam: tuple[int, ...]):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     ap.add_argument("--check", action="store_true", help="verify without writing")
     args = ap.parse_args()
-    mp.mp.dps = DPS
 
     doc = json.loads(TARGET.read_text())
     tables = doc["tables_by_n"]

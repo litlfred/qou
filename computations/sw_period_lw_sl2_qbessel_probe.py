@@ -63,7 +63,11 @@ def qbessel_ratio(q: mp.mpf, a: mp.mpf, k: int) -> mp.mpf:
 
 
 def main() -> int:
-    mp.mp.dps = COMPUTE_DPS
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = sp.Symbol("q", positive=True)
     q0 = sp.Float(Q0, 50)
     q0m = mp.mpf(Q0)

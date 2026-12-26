@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T11:55:58.691869+00:00",
-  "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+  "computedAt": "2026-12-22T23:41:10.075542+00:00",
+  "commitSha": "dff1746b2477f62bb13a75e30b642bbd7bbaff95",
   "assertions": [
     {
       "name": "ew_cleared_fixed_point_cubic_vanishes",
@@ -158,11 +158,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10057,
+  "durationMs": 10238,
   "computation": "fcc-gamow-teller-halflife-selection-probe",
   "scriptFile": "fcc_gamow_teller_halflife_selection_probe.py",
-  "scriptHash": "9a0dd3b9ca8c",
-  "scriptCommitSha": "364642bd5ac00e2bc273d5068d21136ccdeb319a",
+  "scriptHash": "e106cffd1311",
+  "scriptCommitSha": "c33fee28cb61d16e27184870ec37fb4a8ff8cd8f",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 60,
@@ -171,7 +171,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -296,18 +296,18 @@
         "delta_belt": 1,
         "selection_sector": "allowedGT",
         "selection_grade": "spinOrbitBeltCrossed",
-        "transition": "5+ -> 4+ (1f_{7/2} -> 2p_{3/2}, Z'=28 belt crossing)",
-        "S_MJ_fraction": "1/32",
+        "transition": "5+ -> 4+ (1f_{5/2} -> 1f_{7/2}, S_MJ = 1/48, Z'=28 belt crossing)",
+        "S_MJ_fraction": "1/48",
         "Q_beta_endpoint_MeV": "0.31817",
-        "B_eff": "0.00053156616580667087792611830470237003835820457020258",
+        "B_eff": "0.00035437744387111391861741220313491335890546971346838",
         "phase_space_integral": "0.19799519490651410203399823691848148244762471425664",
-        "t_half_pred_s": "59164508.767933999283781522684939951340066403744192",
+        "t_half_pred_s": "88746763.151900998925672284027409927010099605616289",
         "t_half_exp_s": "166352730.0",
         "t_half_exp_unc_s": "15780.0",
-        "rel_err": "-0.64434302480077123301",
-        "rel_pct": "-64.4343024801",
-        "dex_err": "-0.4489686694325173",
-        "z_pull": "-6792.66294246"
+        "rel_err": "-0.46651453720115684951",
+        "rel_pct": "-46.6514537201",
+        "dex_err": "-0.272877410376836",
+        "z_pull": "-4917.99536426"
       },
       "90Sr": {
         "label": "90Sr -> 90Y",
@@ -340,18 +340,18 @@
         "delta_belt": 0,
         "selection_sector": "firstForbiddenUnique",
         "selection_grade": "firstForbiddenParityFlip",
-        "transition": "7/2+ -> 11/2- (1u, 1h_{11/2} -> 2d_{3/2}, S_MJ = 1/48)",
-        "S_MJ_fraction": "1/48",
+        "transition": "7/2+ -> 11/2- (1u, 1h_{11/2} -> 1g_{7/2}, S_MJ = 1/96)",
+        "S_MJ_fraction": "1/96",
         "Q_beta_endpoint_MeV": "0.5139715",
-        "B_eff": "0.032787064310993897536374371229222102733394926599829",
+        "B_eff": "0.016393532155496948768187185614611051366697463299915",
         "phase_space_integral": "0.00018277518020427886194035686564994889352175171931349",
-        "t_half_pred_s": "1039090778.3874681986240174517928621612050729175092",
+        "t_half_pred_s": "2078181556.7749363972480349035857243224101458350184",
         "t_half_exp_s": "949000000.0",
         "t_half_exp_unc_s": "900000.0",
-        "rel_err": "0.094932327067932769888",
-        "rel_pct": "9.49323270679",
-        "dex_err": "0.03938727818144785",
-        "z_pull": "100.100864875"
+        "rel_err": "1.1898646541358655398",
+        "rel_pct": "118.986465414",
+        "dex_err": "0.340417273845429",
+        "z_pull": "1254.64617419"
       },
       "210Bi": {
         "label": "210Bi -> 210Po",
@@ -378,8 +378,8 @@
     },
     "cohort_summary": {
       "n_composite_benchmarks": 6,
-      "mean_abs_dex": "0.2825327112999679",
-      "median_abs_dex": "0.3372564524854977"
+      "mean_abs_dex": "0.3033558340680179",
+      "median_abs_dex": "0.3066473421111325"
     }
   },
   "q0Anchor": "proton",

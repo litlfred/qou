@@ -90,6 +90,17 @@ theorem H2.pull_one : H2.pull r f (1 : H2 U 𝒜) = 1 := rfl
 
 end Pull
 
+/-- Pulling a class back twice is pulling it back along the composite. -/
+theorem H2.pull_pull {C : Type u} [Category.{v} C] {I J L : Type w'} {U : I → C} {V : J → C} {W : L → C}
+    (r : J → I) (f : ∀ j, V j ⟶ U (r j)) (r' : L → J) (f' : ∀ m, W m ⟶ V (r' m))
+    {𝒜 : Cᵒᵖ ⥤ GrpCat.{w}} (z : H2 U 𝒜) :
+    H2.pull r' f' (H2.pull r f z) = H2.pull (r ∘ r') (fun m => f' m ≫ f (r' m)) z := by
+  induction z using Quot.ind with
+  | mk c =>
+    refine congrArg (Quot.mk _) ?_
+    rcases c with ⟨⟨ev, nat⟩, hc⟩
+    simp only [TwoCocycle.pull, pullTwoCochain, Category.assoc, Function.comp_apply]
+
 /-! ### Covers of an object and their refinements -/
 
 /-- A family of arrows into `X`, indexed by a type in universe `w'`. -/

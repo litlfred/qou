@@ -78,6 +78,20 @@ def _codata_mpf(name: str) -> tuple[mp.mpf, mp.mpf]:
     return mp.mpf(entry.value_str), mp.mpf(unc)
 
 
+_HQ_WITNESS = _ROOT / "computations" / "standard_model" / "heavy-quark-unification-rg.witness.json"
+_HQ_MT_POLE_KEY = ("top_sector_arms", "type_b_alpha_s_mid__NH2", "arms", "yt_MR_eq_gU", "mt_pole_1loop_yuk_gbgs2_gev")
+
+
+def _qou_mt_pole_gev() -> mp.mpf:
+    """QOU m_t^pole from the heavy-quark-unification-rg witness (no typed literal)."""
+    import json
+
+    node: Any = json.loads(_HQ_WITNESS.read_text("utf-8"))["data"]
+    for k in _HQ_MT_POLE_KEY:
+        node = node[k]
+    return mp.mpf(str(node))
+
+
 def _binom(n: int, k: int) -> int:
     if k < 0 or k > n:
         return 0
@@ -174,11 +188,13 @@ def _pdg_2loop_alpha_s_anchor(mu_val: mp.mpf, lam_val: mp.mpf, nf: int) -> mp.mp
 
 
 def _cks_2loop_upward_match_u(u_nf_minus_1: mp.mpf) -> mp.mpf:
-    """Chetyrkin-Kniehl-Steinhauser 2-loop MS-bar upward threshold step at mu = m_Q."""
+    """Chetyrkin-Kniehl-Steinhauser 2-loop MS-bar upward threshold step at mu = m_Q:
+    alpha^(nf) = alpha^(nf-1) (1 - (11/72)(alpha/pi)^2), the inverse of decoupling (RunDec), as in
+    strong_coupling_upward_rg_probe._cks_2loop_upward_match_u."""
     one = mp.mpf(1)
     c2_up = mp.mpf(11) / mp.mpf(72)
     a_low = one / (u_nf_minus_1 * mp.pi)
-    return u_nf_minus_1 / (one + c2_up * (a_low ** 2))
+    return u_nf_minus_1 / (one - c2_up * (a_low ** 2))
 
 
 def _b0_pv_degrassi(mass_loop: mp.mpf, mass_h: mp.mpf, mu_scale: mp.mpf) -> mp.mpf:
@@ -687,7 +703,10 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         mh_pdg = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mh_gev"])
         mh_pdg_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mh_unc_gev"])
         vew_pdg = mp.mpf(COMPARISON_BOUNDARY["pdg2024_vew_gev"])
-        mt_pole_ref = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mt_pole_gev"])
+        # QOU top pole mass (owner ruling 2026-12-25, tier-1 remedy #13): read from the
+        # heavy-quark-unification-rg witness arm y_t(M_R) = g_U(q_0) + GBGS 2-loop QCD pole
+        # conversion; the PDG m_t pole stays in COMPARISON_BOUNDARY as a comparison only.
+        mt_pole_ref = _qou_mt_pole_gev()
         lam_pdg_eff = (mh_pdg ** 2) / (two * (vew_pdg ** 2))
 
         # ── Arm A: Closed-Form U_{q_0}(su_2) / H_3(q_0) Plancherel Formulas & Threshold Dressing ──
@@ -952,6 +971,12 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "inv_alpha_EM_MZ_q0_85dps": fmt(sc["inv_alpha_em_MZ"], OUT_DPS),
                 "sin2_theta_W_MSbar_MZ_q0_85dps": fmt(sw2, OUT_DPS),
                 "alpha_s_MZ_pure_q0_2loop_85dps": fmt(as_mz, OUT_DPS),
+                "m_t_pole_input_GeV_85dps": fmt(mt_pole_ref, OUT_DPS),
+                "m_t_pole_input_source": (
+                    "QOU: heavy-quark-unification-rg.witness.json "
+                    + "/".join(_HQ_MT_POLE_KEY)
+                    + " (tier-1 remedy #13, 2026-12-25; replaces PDG 2024 m_t pole, now comparison only)"
+                ),
                 "m_t_MSbar_at_Mt_GBGS_GeV_85dps": fmt(mt_msbar_mt, OUT_DPS),
                 "y_t_MSbar_at_Mt_85dps": fmt(yt_mt, OUT_DPS),
             },
@@ -1117,6 +1142,76 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        _pdg24_cit = (
+            "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+            "Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001"
+        )
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": "Owner Ruling #23: PDG 2024 / LHC Run-2 Higgs, top, and electroweak benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    "m_H_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mh_gev"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_mh_unc_gev"],
+                        "units": "GeV",
+                        "dataset": "PDG 2024 / LHC Run-2 (ATLAS+CMS combination)",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "v_ew_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_vew_gev"],
+                        "uncertainty": "0.00006",
+                        "units": "GeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_t_pole_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mt_pole_gev"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_mt_pole_unc_gev"],
+                        "units": "GeV",
+                        "dataset": "PDG 2024 / LHC+Tevatron",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_W_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mw_gev"],
+                        "uncertainty": "0.0133",
+                        "units": "GeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_Z_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mz_gev"],
+                        "uncertainty": "0.0021",
+                        "units": "GeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "alpha_s_MZ": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_alpha_s_mz"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_alpha_s_mz_unc"],
+                        "units": "dimensionless",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "sin2_thetaW_msbar_MZ": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_sin2_msbar_mz"],
+                        "uncertainty": "0.00004",
+                        "units": "dimensionless",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
         md_path = out_dir / "higgs-quartic-plancherel-rg.md"
         _write_markdown_summary(md_path, data, assertions)

@@ -118,7 +118,11 @@ def main() -> int:
         help="mpmath precision for χ^λ and y_λ evaluations (default: 50)."
     )
     args = parser.parse_args()
-    mp.mp.dps = args.dps
+    with mp.workdps(max(args.dps, mp.mp.dps)):
+        return _main_body(args)
+
+
+def _main_body(args) -> int:
 
     print("=" * 96)
     print("  ρ_K H_{3A} Wedderburn refinement — DEUTERON, Option F")
@@ -539,8 +543,8 @@ def main() -> int:
         )
         .add_assertion(
             name="closure_residual_at_dps",
-            computed=float(closure_err_MeV) if closure_err_MeV is not None else 1.0,
-            expected=0.0,
+            computed=fmt(closure_err_MeV) if closure_err_MeV is not None else "1",
+            expected="0",
             tolerance=fmt(mp.mpf(10) ** -(mp.mp.dps - 10)),
             source="M(D) reconstruction residual after Δ_λ insertion",
         )

@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:observation-energy",
-  lean: { ref: "qou:QOU.QuantumObservableUniverse.observation_energy", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Transcendental.Core.ObservationRemainderSharp.observation_energy_sharp", validation: "not_checked" },
   title:
     "Observation increases quantum energy and deforms the action",
   tags: [
@@ -19,6 +19,7 @@ export default proposition({
   ],
   proofs: ["prf:observation-energy"],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The remainder has the explicit and best constant $L(\\delta q)^2/2$ (it was $O((\\delta q)^2)$, with $L(\\delta q)^2$ in the proof). `lean.ref` moves from `QOU.QuantumObservableUniverse.observation_energy` to `observation_energy_sharp`, which states all three parts for a differentiable action; `quadratic_remainder` (`QOU/Core/ExactJetRemainders.lean`) is the equality case." },
     {
       kind: "note",
       date: "2026-12-08",

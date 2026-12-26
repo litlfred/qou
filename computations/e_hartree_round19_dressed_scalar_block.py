@@ -86,14 +86,18 @@ import sympy as sp
 
 try:
     import mpmath as mp
-    mp.mp.dps = 70
+    _WORK_DPS = 70
     HAVE_MP = True
 except Exception:
     HAVE_MP = False
 
 try:
     from q_parameter import q_at
-    Q0 = str(q_at())
+    if HAVE_MP:
+        with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+            Q0 = str(q_at())
+    else:
+        Q0 = str(q_at())
 except Exception:
     # HARD REFUSAL, replacing a silent fallback (bean qou-9ugp, 2026-09-04).
     # This `except` bound the RETIRED self-certified muon pin A
@@ -141,6 +145,13 @@ def qint(k, q_sym=q, h_sym=h):
 
 
 def main() -> None:
+    if HAVE_MP:
+        with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+            return _main()
+    return _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("e-hartree-round19-dressed-scalar-block", engine="python")
     q0 = mp.mpf(Q0) if HAVE_MP else float(Q0)
 

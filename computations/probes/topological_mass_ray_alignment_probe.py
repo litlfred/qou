@@ -34,8 +34,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 import _path_bridge  # noqa: F401, E402
 from mpmath import mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-mp.dps = 60
+set_compute_dps(max(60, mp.dps))
 
 import mass_endomorphism as me  # noqa: E402  (module import does not run __main__)
 

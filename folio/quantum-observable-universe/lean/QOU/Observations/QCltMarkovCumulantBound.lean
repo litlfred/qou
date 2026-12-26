@@ -60,7 +60,7 @@ open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 
 section Words
 
-variable {K : Type*} [Field K] (δ : K)
+variable {K : Type*} [CommRing K] (δ : K)
 
 /-- The product `e_{i₁} ⋯ e_{i_k}` of a word of generators. -/
 noncomputable def ew {N : ℕ} (l : List (Fin N)) : TLFin K δ N := (l.map (e K δ adjFin)).prod
@@ -130,7 +130,7 @@ end Lists
 
 section Reduction
 
-variable {K : Type*} [Field K] (δ : K)
+variable {K : Type*} [CommRing K] (δ : K)
 
 /-- **Reduction at height `N`.** Every generator word whose letters lie below `N` equals
 `δ^a` times a word of length `≤ |w| − a`, still below `N`, in which the letter of value
@@ -247,7 +247,7 @@ section TraceWords
 open QOU.HeckeTemperleyLieb.TLCable QOU.Observations.QCltMarkovSecondMoment
 open QOU.Observations.QCltMarkovCumulantsAllOrders
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 theorem ew_castSucc (N : ℕ) (l : List (Fin N)) :
     ew δ (l.map Fin.castSucc) = incl δ N (ew δ l) := by

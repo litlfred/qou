@@ -19,8 +19,8 @@
   "q0Anchor": "proton",
   "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own",
   "engine": "python",
-  "computedAt": "2026-12-22T09:46:10.797173+00:00",
+  "computedAt": "2026-12-22T22:53:03.801005+00:00",
   "scriptFile": "beta_q_check_probe.py",
-  "scriptHash": "a717d2703ad7",
-  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2"
+  "scriptHash": "acf834e4d150",
+  "commitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d"
 }

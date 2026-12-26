@@ -62,39 +62,45 @@ exponential `X ↦ e^{−iπX}`. -/
 structure HalfTwist (𝒞 : RingClass.{u, w}) where
   /-- The half-twist of an element. -/
   e : ∀ {X : 𝒞.Obj}, 𝒞.carrier X → 𝒞.carrier X
+  /-- The domain of the half-twist: the laws below are required only here. -/
+  Dom : ∀ X : 𝒞.Obj, AddSubgroup (𝒞.carrier X)
+  /-- The maps of the class preserve the domain. -/
+  dom_map : ∀ {X Y : 𝒞.Obj} (f : 𝒞.carrier X →+* 𝒞.carrier Y), 𝒞.Hom f →
+    ∀ {A : 𝒞.carrier X}, A ∈ Dom X → f A ∈ Dom Y
   /-- `e(0) = 1`. -/
   zero : ∀ {X : 𝒞.Obj}, e (0 : 𝒞.carrier X) = 1
   /-- `e(A + B) = e(A) e(B)` for commuting `A, B`. -/
-  add : ∀ {X : 𝒞.Obj} {A B : 𝒞.carrier X},
+  add : ∀ {X : 𝒞.Obj} {A B : 𝒞.carrier X}, A ∈ Dom X → B ∈ Dom X →
     Commute A B → e (A + B) = e A * e B
   /-- Anything commuting with `A` commutes with `e(A)`. -/
-  commute : ∀ {X : 𝒞.Obj} {c A : 𝒞.carrier X},
+  commute : ∀ {X : 𝒞.Obj} {c A : 𝒞.carrier X}, A ∈ Dom X →
     Commute c A → Commute c (e A)
   /-- Naturality along the maps of the class. -/
   map : ∀ {X Y : 𝒞.Obj} (f : 𝒞.carrier X →+* 𝒞.carrier Y), 𝒞.Hom f →
-    ∀ (A : 𝒞.carrier X), f (e A) = e (f A)
+    ∀ (A : 𝒞.carrier X), A ∈ Dom X → f (e A) = e (f A)
 
 namespace HalfTwist
 
 variable {𝒞 : RingClass.{u, w}} (E : HalfTwist 𝒞)
   {X : 𝒞.Obj}
 
-theorem mul_neg (A : 𝒞.carrier X) : E.e A * E.e (-A) = 1 := by
-  rw [← E.add (Commute.refl A).neg_right, add_neg_cancel, E.zero]
+theorem mul_neg {A : 𝒞.carrier X} (h : A ∈ E.Dom X) : E.e A * E.e (-A) = 1 := by
+  rw [← E.add h (neg_mem h) (Commute.refl A).neg_right, add_neg_cancel, E.zero]
 
-theorem neg_mul (A : 𝒞.carrier X) : E.e (-A) * E.e A = 1 := by
-  rw [← E.add (Commute.refl A).neg_left, neg_add_cancel, E.zero]
+theorem neg_mul {A : 𝒞.carrier X} (h : A ∈ E.Dom X) : E.e (-A) * E.e A = 1 := by
+  rw [← E.add (neg_mem h) h (Commute.refl A).neg_left, neg_add_cancel, E.zero]
 
 end HalfTwist
 
 /-- An **evaluated Drinfeld associator** over a class of rings `𝒞`: a half-twist `e` and a
-rule `Φ(A, B)` on admissible pairs, in every ring of `𝒞`, satisfying the associator laws. -/
-structure Associator (𝒞 : RingClass.{u, w}) extends HalfTwist 𝒞 where
+rule `Φ(A, B)` on admissible pairs, in every ring of `𝒞`, satisfying the associator laws. Which
+arguments are admissible is part of the data, so a formal associator, evaluated on nilpotent
+arguments only, is an example. -/
+structure AssociatorOn (𝒞 : RingClass.{u, w}) extends HalfTwist 𝒞 where
   /-- Admissibility of an argument. -/
   Adm : ∀ {X : 𝒞.Obj}, 𝒞.carrier X → Prop
-  /-- Every non-resonant element is admissible. -/
-  adm_of_nonResonant : ∀ {X : 𝒞.Obj}
-    {A : 𝒞.carrier X}, NonResonant A → Adm A
+  /-- The half-twist is defined on admissible elements. -/
+  dom_of_adm : ∀ {X : 𝒞.Obj} {A : 𝒞.carrier X}, Adm A → A ∈ Dom X
   /-- The associator. -/
   Φ : ∀ {X : 𝒞.Obj} (A B : 𝒞.carrier X), Adm A → Adm B → 𝒞.carrier X
   /-- Inversion: `Φ(B, A) Φ(A, B) = 1 = Φ(A, B) Φ(B, A)`. -/
@@ -131,9 +137,18 @@ structure Associator (𝒞 : RingClass.{u, w}) extends HalfTwist 𝒞 where
     Commute (A + B + C') A → Commute (A + B + C') B → Commute (A + B + C') C' →
     e A * Φ C' A hC' hA * e C' * Φ B C' hB hC' * e B * Φ A B hA hB = e (A + B + C')
 
-namespace Associator
+/-- An evaluated associator whose half-twist is defined everywhere and which admits every
+**non-resonant** element. The Knizhnik–Zamolodchikov associator is of this kind. -/
+structure Associator (𝒞 : RingClass.{u, w}) extends AssociatorOn 𝒞 where
+  /-- The half-twist is defined everywhere. -/
+  mem_dom : ∀ {X : 𝒞.Obj} (A : 𝒞.carrier X), A ∈ Dom X
+  /-- Every non-resonant element is admissible. -/
+  adm_of_nonResonant : ∀ {X : 𝒞.Obj}
+    {A : 𝒞.carrier X}, NonResonant A → Adm A
 
-variable {𝒞 : RingClass.{u, w}} (Ψ : Associator 𝒞)
+namespace AssociatorOn
+
+variable {𝒞 : RingClass.{u, w}} (Ψ : AssociatorOn 𝒞)
   {X : 𝒞.Obj}
 
 /-- `Φ` depends only on its arguments, not on the admissibility proofs. -/
@@ -171,6 +186,62 @@ theorem eq_one_of_commute (A B : 𝒞.carrier X) (hA : Ψ.Adm A) (hB : Ψ.Adm B)
   have := Ψ.shift_right A B (-B) hA hB hB0 hAB.symm.neg_left (Commute.refl B).neg_left
   rw [← this, Ψ.Φ_congr rfl (add_neg_cancel B) hA hB0 hA h0]
   exact Ψ.zero_right A hA h0
+
+/-- The hexagon rearranged, for any associator (for `Φ_KZ`,
+`KZHexagonCentral.hexagon_rearranged`). -/
+theorem hexagon_rearranged (A B C : 𝒞.carrier X) (hA : Ψ.Adm A) (hB : Ψ.Adm B)
+    (hC : Ψ.Adm C) (hTA : Commute (A + B + C) A) (hTB : Commute (A + B + C) B)
+    (hTC : Commute (A + B + C) C)
+    (H : Ψ.e A * Ψ.Φ C A hC hA * Ψ.e C * Ψ.Φ B C hB hC * Ψ.e B * Ψ.Φ A B hA hB =
+      Ψ.e (A + B + C)) :
+    Ψ.Φ B C hB hC * Ψ.e (-(A + C)) * Ψ.Φ A B hA hB =
+      Ψ.e (-C) * Ψ.Φ A C hA hC * Ψ.e (-A) := by
+  have dA := Ψ.dom_of_adm hA
+  have dB := Ψ.dom_of_adm hB
+  have dC := Ψ.dom_of_adm hC
+  have dT := add_mem (add_mem dA dB) dC
+  have dAC := add_mem dA dC
+  set T := A + B + C with hT
+  have hBAC : Commute B (A + C) := by
+    have : A + C = T - B := by rw [hT]; abel
+    rw [this]; exact (hTB.symm).sub_right (Commute.refl B)
+  have heB : Ψ.e B = Ψ.e T * Ψ.e (-(A + C)) := by
+    have : T = B + (A + C) := by rw [hT]; abel
+    rw [this, Ψ.add dB dAC hBAC, mul_assoc, Ψ.mul_neg dAC, mul_one]
+  have hinv := (Ψ.swap_mul A C hA hC).2
+  have H2 : Ψ.Φ B C hB hC * Ψ.e B * Ψ.Φ A B hA hB =
+      Ψ.e (-C) * Ψ.Φ A C hA hC * Ψ.e (-A) * Ψ.e T := by
+    rw [← H]
+    simp only [mul_assoc]
+    rw [← mul_assoc (Ψ.e (-A)) (Ψ.e A), Ψ.neg_mul dA, one_mul, ← mul_assoc (Ψ.Φ A C hA hC),
+      hinv, one_mul, ← mul_assoc (Ψ.e (-C)) (Ψ.e C), Ψ.neg_mul dC, one_mul]
+  have cT : ∀ {Z : 𝒞.carrier X}, Commute T Z → Commute (Ψ.e T) Z :=
+    fun h => (Ψ.commute dT h.symm).symm
+  have c1 : Commute (Ψ.e T) (Ψ.Φ B C hB hC) := cT (Ψ.commute_Φ hB hC hTB hTC)
+  have c2 : Commute (Ψ.e T) (Ψ.e (-C)) := cT (Ψ.commute (neg_mem dC) hTC.neg_right)
+  have c3 : Commute (Ψ.e T) (Ψ.Φ A C hA hC) := cT (Ψ.commute_Φ hA hC hTA hTC)
+  have c4 : Commute (Ψ.e T) (Ψ.e (-A)) := cT (Ψ.commute (neg_mem dA) hTA.neg_right)
+  rw [heB] at H2
+  have H3 : Ψ.e T * (Ψ.Φ B C hB hC * Ψ.e (-(A + C)) * Ψ.Φ A B hA hB) =
+      Ψ.e T * (Ψ.e (-C) * Ψ.Φ A C hA hC * Ψ.e (-A)) := by
+    calc Ψ.e T * (Ψ.Φ B C hB hC * Ψ.e (-(A + C)) * Ψ.Φ A B hA hB)
+        = Ψ.Φ B C hB hC * (Ψ.e T * Ψ.e (-(A + C))) * Ψ.Φ A B hA hB := by
+          rw [← mul_assoc, ← mul_assoc, c1.eq, mul_assoc (Ψ.Φ B C hB hC)]
+      _ = Ψ.e (-C) * Ψ.Φ A C hA hC * Ψ.e (-A) * Ψ.e T := by rw [← H2]
+      _ = _ := by
+          rw [mul_assoc (Ψ.e (-C) * Ψ.Φ A C hA hC), ← c4.eq, ← mul_assoc,
+            mul_assoc (Ψ.e (-C)), ← c3.eq, ← mul_assoc, ← c2.eq]; simp only [mul_assoc]
+  have hu : Ψ.e (-T) * Ψ.e T = 1 := Ψ.neg_mul dT
+  calc _ = Ψ.e (-T) * (Ψ.e T * (Ψ.Φ B C hB hC * Ψ.e (-(A + C)) * Ψ.Φ A B hA hB)) := by
+        rw [← mul_assoc, hu, one_mul]
+    _ = _ := by rw [H3, ← mul_assoc, hu, one_mul]
+
+end AssociatorOn
+
+namespace Associator
+
+variable {𝒞 : RingClass.{u, w}} (Ψ : Associator 𝒞)
+  {X : 𝒞.Obj}
 
 /-- `Φ(A, B)` for non-resonant `A, B`. -/
 def ΦN (A B : 𝒞.carrier X) (hA : NonResonant A) (hB : NonResonant B) : 𝒞.carrier X :=
@@ -229,49 +300,6 @@ theorem hexagon_centralN (A B C' : 𝒞.carrier X) (hA : NonResonant A) (hB : No
       Ψ.e (A + B + C') :=
   Ψ.hexagon A B C' _ _ _ (Ψ.adm_of_nonResonant hC) hTA hTB hTC
 
-/-- The hexagon rearranged, for any associator (for `Φ_KZ`,
-`KZHexagonCentral.hexagon_rearranged`). -/
-theorem hexagon_rearranged (A B C : 𝒞.carrier X) (hA : Ψ.Adm A) (hB : Ψ.Adm B)
-    (hC : Ψ.Adm C) (hTA : Commute (A + B + C) A) (hTB : Commute (A + B + C) B)
-    (hTC : Commute (A + B + C) C)
-    (H : Ψ.e A * Ψ.Φ C A hC hA * Ψ.e C * Ψ.Φ B C hB hC * Ψ.e B * Ψ.Φ A B hA hB =
-      Ψ.e (A + B + C)) :
-    Ψ.Φ B C hB hC * Ψ.e (-(A + C)) * Ψ.Φ A B hA hB =
-      Ψ.e (-C) * Ψ.Φ A C hA hC * Ψ.e (-A) := by
-  set T := A + B + C with hT
-  have hBAC : Commute B (A + C) := by
-    have : A + C = T - B := by rw [hT]; abel
-    rw [this]; exact (hTB.symm).sub_right (Commute.refl B)
-  have heB : Ψ.e B = Ψ.e T * Ψ.e (-(A + C)) := by
-    have : T = B + (A + C) := by rw [hT]; abel
-    rw [this, Ψ.add hBAC, mul_assoc, Ψ.mul_neg, mul_one]
-  have hinv := (Ψ.swap_mul A C hA hC).2
-  have H2 : Ψ.Φ B C hB hC * Ψ.e B * Ψ.Φ A B hA hB =
-      Ψ.e (-C) * Ψ.Φ A C hA hC * Ψ.e (-A) * Ψ.e T := by
-    rw [← H]
-    simp only [mul_assoc]
-    rw [← mul_assoc (Ψ.e (-A)) (Ψ.e A), Ψ.neg_mul, one_mul, ← mul_assoc (Ψ.Φ A C hA hC),
-      hinv, one_mul, ← mul_assoc (Ψ.e (-C)) (Ψ.e C), Ψ.neg_mul, one_mul]
-  have cT : ∀ {Z : 𝒞.carrier X}, Commute T Z → Commute (Ψ.e T) Z := fun h => (Ψ.commute h.symm).symm
-  have c1 : Commute (Ψ.e T) (Ψ.Φ B C hB hC) := cT (Ψ.commute_Φ hB hC hTB hTC)
-  have c2 : Commute (Ψ.e T) (Ψ.e (-C)) := cT (Ψ.commute hTC.neg_right)
-  have c3 : Commute (Ψ.e T) (Ψ.Φ A C hA hC) := cT (Ψ.commute_Φ hA hC hTA hTC)
-  have c4 : Commute (Ψ.e T) (Ψ.e (-A)) := cT (Ψ.commute hTA.neg_right)
-  rw [heB] at H2
-  have H3 : Ψ.e T * (Ψ.Φ B C hB hC * Ψ.e (-(A + C)) * Ψ.Φ A B hA hB) =
-      Ψ.e T * (Ψ.e (-C) * Ψ.Φ A C hA hC * Ψ.e (-A)) := by
-    calc Ψ.e T * (Ψ.Φ B C hB hC * Ψ.e (-(A + C)) * Ψ.Φ A B hA hB)
-        = Ψ.Φ B C hB hC * (Ψ.e T * Ψ.e (-(A + C))) * Ψ.Φ A B hA hB := by
-          rw [← mul_assoc, ← mul_assoc, c1.eq, mul_assoc (Ψ.Φ B C hB hC)]
-      _ = Ψ.e (-C) * Ψ.Φ A C hA hC * Ψ.e (-A) * Ψ.e T := by rw [← H2]
-      _ = _ := by
-          rw [mul_assoc (Ψ.e (-C) * Ψ.Φ A C hA hC), ← c4.eq, ← mul_assoc,
-            mul_assoc (Ψ.e (-C)), ← c3.eq, ← mul_assoc, ← c2.eq]; simp only [mul_assoc]
-  have hu : Ψ.e (-T) * Ψ.e T = 1 := Ψ.neg_mul T
-  calc _ = Ψ.e (-T) * (Ψ.e T * (Ψ.Φ B C hB hC * Ψ.e (-(A + C)) * Ψ.Φ A B hA hB)) := by
-        rw [← mul_assoc, hu, one_mul]
-    _ = _ := by rw [H3, ← mul_assoc, hu, one_mul]
-
 /-- `hexagon_rearranged` on non-resonant arguments. -/
 theorem hexagon_rearrangedN (A B C : 𝒞.carrier X) (hA : NonResonant A) (hB : NonResonant B)
     (hC : NonResonant C) (hTA : Commute (A + B + C) A) (hTB : Commute (A + B + C) B)
@@ -309,11 +337,15 @@ def comap {𝒞 : RingClass.{u, w}} (Ψ : Associator 𝒞) {ι : Type w'} (F : �
     (hH : ∀ {X Y : ι} (f : 𝒞.carrier (F X) →+* 𝒞.carrier (F Y)), H f → 𝒞.Hom f) :
     Associator (𝒞.comap F H) where
   e {X} := Ψ.e (X := F X)
+  Dom X := Ψ.Dom (F X)
+  dom_map f hf := Ψ.dom_map f (hH f hf)
   zero := Ψ.zero
   add := Ψ.add
   commute := Ψ.commute
   map f hf := Ψ.map f (hH f hf)
   Adm {X} := Ψ.Adm (X := F X)
+  dom_of_adm := Ψ.dom_of_adm
+  mem_dom := Ψ.mem_dom
   adm_of_nonResonant := Ψ.adm_of_nonResonant
   Φ {X} := Ψ.Φ (X := F X)
   swap_mul := Ψ.swap_mul

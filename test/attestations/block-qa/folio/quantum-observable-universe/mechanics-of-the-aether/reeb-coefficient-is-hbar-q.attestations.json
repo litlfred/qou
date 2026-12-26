@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/information-theory/reeb-coefficient-is-hbar-q",
-    "path": "folio/quantum-observable-universe/information-theory/reeb-coefficient-is-hbar-q"
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/reeb-coefficient-is-hbar-q",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/reeb-coefficient-is-hbar-q"
   },
   "criteria": {
     "trap-negation-contrast": [
@@ -215,6 +215,21 @@
           "reviewed_at": "2026-12-09T23:26:55.356Z",
           "md": "e6b55681fef7"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5c9b4722f33f",
+          "ts": "cedf033a5924"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

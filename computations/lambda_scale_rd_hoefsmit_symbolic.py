@@ -41,18 +41,24 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from experimental_constants import M_E_MEV, M_P_MEV  # noqa: E402
 from hoefsmit_symbolic import Q, chi_lambda_symbolic  # noqa: E402
 
-mp.mp.dps = 80
-Q_NUM = Q_MP
-H_NUM = Q_NUM - 1/Q_NUM
-HBAR_Q_NUM = (Q_NUM - 1) / Q_NUM
-G_NUM = mp.catalan
-VOL_B3 = 8 * mp.catalan  # = Vol(Borromean rings complement), 8·G via Adams 1985
-M_E = mp.mpf(M_E_MEV)
-M_P = mp.mpf(M_P_MEV)
-LAM_P_TARGET = (M_P / M_E) * HBAR_Q_NUM**2 / VOL_B3
+_WORK_DPS = 80
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q_NUM = Q_MP
+    H_NUM = Q_NUM - 1/Q_NUM
+    HBAR_Q_NUM = (Q_NUM - 1) / Q_NUM
+    G_NUM = mp.catalan
+    VOL_B3 = 8 * mp.catalan  # = Vol(Borromean rings complement), 8·G via Adams 1985
+    M_E = mp.mpf(M_E_MEV)
+    M_P = mp.mpf(M_P_MEV)
+    LAM_P_TARGET = (M_P / M_E) * HBAR_Q_NUM**2 / VOL_B3
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     w = WitnessBuilder("lambda-scale-rd-hoefsmit-symbolic", engine="sympy")
     w.set_description(
         "APPROACH A v2: symbolic χ^λ via canonical hoefsmit_symbolic + "
@@ -185,14 +191,20 @@ def main() -> int:
     })
 
     # Numerical verification at q_0
-    Q0 = float(Q_NUM)
-    tau_num = float(tau_M.subs(Q, Q0))
+    from _precision import fmt
+    Q0_sp = sp.Float(Q_50_DIGIT_STR, 60)
+    tau_num = mp.mpf(str(tau_M.subs(Q, Q0_sp).evalf(60)))
+    h2_num = (
+        mp.mpf(str(h2_coeff.subs(Q, Q0_sp).evalf(60)))
+        if h2_coeff.free_symbols
+        else mp.mpf(str(sp.N(h2_coeff, 60)))
+    )
     print(f"\nAt q_0 (numerical):")
-    print(f"  τ_M(β_Bor)|_{{q_0}} = {tau_num:.10f}")
+    print(f"  τ_M(β_Bor)|_{{q_0}} = {float(tau_num):.10f}")
     print(f"  λ_p_target          = {float(LAM_P_TARGET):.10f}")
-    print(f"  difference          = {tau_num - float(LAM_P_TARGET):.6f}")
-    w.add_data("tau_M_at_q0_numeric", tau_num)
-    w.add_data("lambda_p_target_numeric", float(LAM_P_TARGET))
+    print(f"  difference          = {float(tau_num - LAM_P_TARGET):.6f}")
+    w.add_data("tau_M_at_q0_numeric", fmt(tau_num))
+    w.add_data("lambda_p_target_numeric", fmt(LAM_P_TARGET))
 
     # ── Final analysis ────────────────────────────────────────
     # The FULL Markov trace τ_M(β_Bor) at q=1 gives 5/3, not 5/2.
@@ -204,7 +216,7 @@ def main() -> int:
         "expected_5_2": "5/2",
         "tau_M_h2_coeff": str(h2_coeff),
         "expected_h2_coeff_neg_G": "-G (Catalan)",
-        "h2_coeff_at_q0_numeric": float(h2_coeff.subs(Q, Q0)) if h2_coeff.free_symbols else float(h2_coeff),
+        "h2_coeff_at_q0_numeric": fmt(h2_num),
         "interpretation": (
             "The canonical Markov trace τ_M(β_Bor) does NOT equal "
             "the conjecture's λ_scale at the Borromean braid. "

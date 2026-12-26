@@ -23,9 +23,10 @@ sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 sys.path.insert(0, str(ROOT / "computations"))
 from q_parameter import Q_MP  # noqa: E402
 sys.path.insert(0, str(ROOT / "computations" / "qbeta"))
+from _precision import set_compute_dps  # noqa: E402
 import qbeta_e0  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(max(50, mp.dps))
 q = Q_MP
 h = q - 1 / q
 

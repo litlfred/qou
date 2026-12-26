@@ -26,8 +26,6 @@ import itertools
 import pathlib
 from mpmath import mp
 
-mp.dps = 80
-
 
 def apply_swap(perm, i, j):
     res = list(perm)
@@ -160,4 +158,5 @@ def run_checks():
 
 if __name__ == "__main__":
     import json
-    print(json.dumps(run_checks(), indent=2, default=_mpf_strict_json_default))
+    with mp.workdps(max(80, mp.dps)):
+        print(json.dumps(run_checks(), indent=2, default=_mpf_strict_json_default))

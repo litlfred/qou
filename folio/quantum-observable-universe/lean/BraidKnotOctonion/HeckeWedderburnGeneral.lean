@@ -36,11 +36,11 @@ namespace QOU.SchurWeyl
 open QOU.Mathlib (StandardYoungTableau)
 open TableauCells SeminormalRep
 
-/-- The Hecke algebra is finite-dimensional: the coset family is a finite spanning set. -/
-theorem finiteDimensional_hecke {K : Type*} [Field K] (q qi : K) (n : ℕ) :
-    FiniteDimensional K (Hecke K q qi n) := by
-  rw [FiniteDimensional, Module.finite_def,
-    ← HeckeCoset.span_cosetFam_eq_top (K := K) (q := q) (qi := qi) n]
+/-- The Hecke algebra is a finite module over any commutative ring: the coset family is a finite
+spanning set. -/
+theorem module_finite_hecke {R : Type*} [CommRing R] (q qi : R) (n : ℕ) :
+    Module.Finite R (Hecke R q qi n) := by
+  rw [Module.finite_def, ← HeckeCoset.span_cosetFam_eq_top (K := R) (q := q) (qi := qi) n]
   exact Submodule.fg_span (Set.finite_range _)
 
 /-- The block product has rank `Σ_λ d_λ²`, over any nontrivial commutative ring. -/
@@ -79,15 +79,11 @@ section RingForm
 
 variable {R : Type*} [CommRing R]
 
-/-- **The Wedderburn split of `H_{n+1}(q)` over a commutative ring.**  Needs only the unit
-hypotheses of `heckeProductOf_surjective`: `q * qi = 1`, `GenericUnits q`, and block separation
-by unit differences of the content power sums. -/
-theorem heckeProductOf_bijective (q qi : R) (hqi : q * qi = 1)
+/-- **A surjective product map is bijective**, over any commutative ring. -/
+theorem heckeProductOf_bijective_of_surjective (q qi : R) (hqi : q * qi = 1)
     (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
-    (hsep : ∀ lam lam' : Partition (n + 1), lam ≠ lam' →
-      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m)) :
+    (hsurj : Function.Surjective (heckeProductOf q qi hqi hq2 n)) :
     Function.Bijective (heckeProductOf q qi hqi hq2 n) := by
-  have hsurj := heckeProductOf_surjective q qi hqi hq2 n hsep
   refine ⟨?_, hsurj⟩
   rcases subsingleton_or_nontrivial R with hR | hR
   · haveI := Module.subsingleton R (Hecke R q qi n)
@@ -118,6 +114,17 @@ theorem heckeProductOf_bijective (q qi : R) (hqi : q * qi = 1)
     simp only [hg, LinearMap.coe_comp, Function.comp_apply, hΦ, AlgHom.toLinearMap_apply, hxy]
   rw [hgi this]
 
+/-- **The Wedderburn split of `H_{n+1}(q)` over a commutative ring.**  Needs only the unit
+hypotheses of `heckeProductOf_surjective`: `q * qi = 1`, `GenericUnits q`, and block separation
+by unit differences of the content power sums. -/
+theorem heckeProductOf_bijective (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+    (hsep : ∀ lam lam' : Partition (n + 1), lam ≠ lam' →
+      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m)) :
+    Function.Bijective (heckeProductOf q qi hqi hq2 n) :=
+  heckeProductOf_bijective_of_surjective q qi hqi hq2 n
+    (heckeProductOf_surjective q qi hqi hq2 n hsep)
+
 /-- The ring Wedderburn isomorphism. -/
 noncomputable def heckeWedderburnOf (q qi : R) (hqi : q * qi = 1)
     (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
@@ -128,50 +135,55 @@ noncomputable def heckeWedderburnOf (q qi : R) (hqi : q * qi = 1)
         (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) R) :=
   AlgEquiv.ofBijective (heckeProductOf q qi hqi hq2 n) (heckeProductOf_bijective q qi hqi hq2 n hsep)
 
+/-- **`rank H_{n+1}(q) = (n+1)!` over a nontrivial commutative ring**, under the unit hypotheses
+of `heckeWedderburnOf`: the Wedderburn isomorphism carries the rank of the block product,
+`Σ_λ d_λ² = (n+1)!`. -/
+theorem finrank_heckeOf_eq_factorial [Nontrivial R] (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+    (hsep : ∀ lam lam' : Partition (n + 1), lam ≠ lam' →
+      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m)) :
+    Module.finrank R (Hecke R q qi n) = (n + 1).factorial := by
+  rw [(heckeWedderburnOf q qi hqi hq2 n hsep).toLinearEquiv.finrank_eq,
+    finrank_blocks_eq_factorial n]
+
 end RingForm
+
+section FieldForm
+
+variable {K : Type*} [Field K]
+
+/-- The Hecke algebra is finite-dimensional: the field form of `module_finite_hecke`. -/
+theorem finiteDimensional_hecke (q qi : K) (n : ℕ) :
+    FiniteDimensional K (Hecke K q qi n) :=
+  module_finite_hecke q qi n
 
 /-- **`dim H_{n+1}(q) = (n+1)!`** — the Iwahori–Hecke basis theorem, both bounds.
 
 The upper bound is `HeckeCoset.finrank_le_factorial`.  The lower bound is *not* proved by hand here:
-it is forced by the surjection onto a space of dimension `(n+1)!`.  So the Gröbner–Shirshov route
-(`qou-auq3`) is not on the critical path for this statement. -/
-theorem finrank_hecke_eq_factorial {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
-    Module.finrank K (Hecke K q q⁻¹ n) = (n + 1).factorial := by
-  haveI := finiteDimensional_hecke q q⁻¹ n
-  have hsurj := heckeProduct_surjective q hq0 hq2 n
-  have hle : Module.finrank K (Hecke K q q⁻¹ n) ≤ (n + 1).factorial := by
-    have h := HeckeCoset.finrank_le_factorial (K := K) (q := q) (qi := q⁻¹) n
-    simpa using h
-  have hge : (n + 1).factorial ≤ Module.finrank K (Hecke K q q⁻¹ n) := by
-    have hrange : LinearMap.range (heckeProduct q hq0 hq2 n).toLinearMap = ⊤ :=
-      LinearMap.range_eq_top.mpr hsurj
-    have h1 := LinearMap.finrank_range_le (R := K) (heckeProduct q hq0 hq2 n).toLinearMap
-    rw [hrange] at h1
-    rw [finrank_top] at h1
-    rw [← finrank_blocks_eq_factorial (K := K) n]
-    exact h1
-  omega
+it is forced by the Wedderburn isomorphism onto a space of dimension `(n+1)!`.  So the
+Gröbner–Shirshov route (`qou-auq3`) is not on the critical path for this statement.  Field form of
+`finrank_heckeOf_eq_factorial`. -/
+theorem finrank_hecke_eq_factorial [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
+    Module.finrank K (Hecke K q q⁻¹ n) = (n + 1).factorial :=
+  finrank_heckeOf_eq_factorial q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n
+    (contentPowSumR_separates q hq0 hq2 n)
 
-/-- **The Wedderburn split of `H_{n+1}(q)`, for every `n`.** -/
-theorem heckeProduct_bijective {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
-    Function.Bijective (heckeProduct q hq0 hq2 n) := by
-  haveI := finiteDimensional_hecke q q⁻¹ n
-  refine ⟨?_, heckeProduct_surjective q hq0 hq2 n⟩
-  have hdim : Module.finrank K (Hecke K q q⁻¹ n)
-      = Module.finrank K (∀ lam : Partition (n + 1),
-          Matrix (StandardYoungTableau (QOU.Mathlib.partitionShape lam))
-            (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) K) := by
-    rw [finrank_hecke_eq_factorial q hq0 hq2 n, finrank_blocks_eq_factorial n]
-  have hs : Function.Surjective (heckeProduct q hq0 hq2 n).toLinearMap :=
-    heckeProduct_surjective q hq0 hq2 n
-  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-    (f := (heckeProduct q hq0 hq2 n).toLinearMap) hdim).mpr hs
+/-- **The Wedderburn split of `H_{n+1}(q)`, for every `n`.**  Field form of
+`heckeProductOf_bijective`. -/
+theorem heckeProduct_bijective [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
+    Function.Bijective (heckeProduct q hq0 hq2 n) :=
+  heckeProductOf_bijective q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n
+    (contentPowSumR_separates q hq0 hq2 n)
 
 /-- The isomorphism itself. -/
-noncomputable def heckeWedderburn {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
+noncomputable def heckeWedderburn [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
     Hecke K q q⁻¹ n ≃ₐ[K] (∀ lam : Partition (n + 1),
       Matrix (StandardYoungTableau (QOU.Mathlib.partitionShape lam))
         (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) K) :=
   AlgEquiv.ofBijective (heckeProduct q hq0 hq2 n) (heckeProduct_bijective q hq0 hq2 n)
+
+end FieldForm
 
 end QOU.SchurWeyl

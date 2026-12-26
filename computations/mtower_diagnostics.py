@@ -29,7 +29,6 @@ import mpmath as mp  # noqa: E402
 
 WORK_DPS = 100
 OUT_DPS = 40
-mp.mp.dps = WORK_DPS
 
 from _li_2_q_util import load_q_50dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
@@ -86,6 +85,11 @@ def grab(path: Path, pattern: str, group_names: tuple[str, ...]) -> dict:
 
 
 def main() -> int:
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = load_q_50dps()[0]
     h = q - 1 / q
     f, f1, f1_closed, rem, gauss = slot_function(q)

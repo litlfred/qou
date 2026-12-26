@@ -7,4 +7,4 @@ $$
   \kappa_n(v_q(t)) = 0 \quad \forall n.
 $$
 
-Because $\nu_q [k]_q^2 \sim \varepsilon\, q^{2k}$ grows exponentially in $k$ for fixed $q > 1$, such modes lift cleanly to all jet levels; in the $q \to 1^+$ limit both $\nu_q \to 0$ and $[k]_q^2 \to k^2$ lose this exponential margin.
+Because $\nu_q [k]_q^2 \sim q^{2k+1}/\bigl(2(q-1)(q+1)^2\bigr)$ as $k \to \infty$ grows exponentially in $k$ for fixed $q > 1$, such modes lift cleanly to all jet levels; in the $q \to 1^+$ limit both $\nu_q \to 0$ and $[k]_q^2 \to k^2$ lose this exponential margin.

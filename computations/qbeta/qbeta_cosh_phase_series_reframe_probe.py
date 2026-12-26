@@ -143,13 +143,13 @@ def main() -> int:
 
     # Round-trip consistency: does cos(Φ_1 u + Φ_2 u²) reproduce c_2, c_3?
     c2_rt_p, c3_rt_p = reconstruct_c2_c3(phi1_p, phi2_p)
-    c2_err = float(fabs(c2_rt_p - c2))
-    c3_err_ppm = float(fabs(c3_rt_p - c3_p) / fabs(c3_p) * 1e6)
+    c2_err = fabs(c2_rt_p - c2)
+    c3_err_ppm = fabs(c3_rt_p - c3_p) / fabs(c3_p) * mpf(10) ** 6
     print(f"  Round-trip (proton): cos(Φ_1 u + Φ_2 u²) →")
-    print(f"    c_2 = {float(c2_rt_p):+.8f} (target -1, err {c2_err:.2e})")
+    print(f"    c_2 = {float(c2_rt_p):+.8f} (target -1, err {float(c2_err):.2e})")
     print(f"    c_3 = {float(c3_rt_p):+.8f} (target {float(c3_p):.6f}, "
-          f"err {c3_err_ppm:.2e} ppm)")
-    rt_ok = c2_err < 1e-6 and c3_err_ppm < 1e3
+          f"err {float(c3_err_ppm):.2e} ppm)")
+    rt_ok = c2_err < mpf("1e-6") and c3_err_ppm < mpf("1e3")
     print(f"    consistency: {'CONFIRMED' if rt_ok else 'FAILED'}")
     print()
 
@@ -200,8 +200,8 @@ def main() -> int:
     wb.add_data("phi2_proton_target", fmt(phi2_p))
     wb.add_data("phi2_muon_target", fmt(phi2_m))
     wb.add_data("phi2_cross_anchor_swing", fmt(swing_phi2))
-    wb.add_data("roundtrip_c2_err", c2_err)
-    wb.add_data("roundtrip_c3_err_ppm", c3_err_ppm)
+    wb.add_data("roundtrip_c2_err", fmt(c2_err))
+    wb.add_data("roundtrip_c3_err_ppm", fmt(c3_err_ppm))
     wb.add_data("verdict", verdict)
     wb.add_data("handoff_to_pr", 1871)
     wb.add_data("interpretation", (
@@ -220,8 +220,8 @@ def main() -> int:
     )
     wb.add_assertion(
         "phase_roundtrip_reproduces_c3",
-        computed=1.0 if c3_err_ppm < 1e3 else 0.0, expected=1.0,
-        source=f"cos(Φ_1 u+Φ_2 u²) reproduces c_3 to {c3_err_ppm:.2e} ppm.",
+        computed=1 if c3_err_ppm < mpf("1e3") else 0, expected=1,
+        source=f"cos(Φ_1 u+Φ_2 u²) reproduces c_3 to {float(c3_err_ppm):.2e} ppm.",
     )
     wb.save()
     print()

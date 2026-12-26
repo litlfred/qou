@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/gauss-linking-integral",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/gauss-linking-integral"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f10c32d3c5a1",
+          "ts": "7fd3f2f8fa32",
+          "lean": "31325cffc81f",
+          "lean_statement": "e16145a610a2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T03:17:38.649Z",
+        "reviewed_sha": "f39cf5c816b181fa325fe5eeb22a1530753c2278",
+        "notes": "Read text against gauss_linking and its lemmas. Statement: ClosedCurve = continuous on [0,a], closed, differentiable off a countable set with bounded derivative; clauses 1-3 are the three conjuncts, with X the finite set of pairs (s,t) where eta t = gamma s + cN, c>=0. Proof steps: curl_monoField, cpot_fderiv_apply, exists_dir (dimension of the cone), cpot_sub (transition function, third direction), exists_int_gaussInt, gaussInt_eq_of_close and gaussInt_deform, cpot_jump and sum_of_jumps."
+      }
+    ]
+  }
+}

@@ -210,7 +210,7 @@ def main() -> int:
     # either form lifts the DOUBLE's binary expansion and caps this whole
     # probe at ~17 digits.  Read the pin as the SOURCE STRING and build the
     # mpf here, i.e. AFTER `set_compute_dps()`.  Do NOT substitute the
-    # module-level `Q_MP`: `q_parameter` builds it at `mp.dps = 50`, so it is
+    # module-level `Q_MP`: `q_parameter` builds it at 50-digit precision, so it is
     # a 50-digit cap, which is BELOW `OUTPUT_DPS = 60`.  Measured against the
     # exact 50-digit decimal in `Fraction` arithmetic, `mpf(Q_50_DIGIT_STR)`
     # built at dps 70 sits 4.594e-72 from it and `Q_MP` sits 2.015e-50.
@@ -389,25 +389,25 @@ def main() -> int:
             # run, and the probe has always exited 1 AFTER writing its witness.
             # The norm may also be the "inf" pole marker rather than a number.
             _v = schur_norms[str(lam)]
-            _vs = _v if isinstance(_v, str) else f"{_v:.6e}"
+            _vs = _v if isinstance(_v, str) else mp.nstr(_v, 7)
             print(f"  λ = {str(lam):<14} ⟨P_λ⟩_{{q,t=q}} = {_vs}")
     print()
     print(f"─── Best DIRECT candidate ───")
     print(f"  form:       {best_direct['form']}")
-    print(f"  raw value:  {best_direct['raw_value']:.6e}")
-    print(f"  rel residue (raw): {best_direct['rel_residue_direct']:.4e}")
+    print(f"  raw value:  {mp.nstr(best_direct['raw_value'], 7)}")
+    print(f"  rel residue (raw): {mp.nstr(best_direct['rel_residue_direct'], 5)}")
     print()
     print(f"─── Best GEOM-MULTIPLIED (× π²/6) candidate ───")
     print(f"  form:  {best_geom['form']}")
-    print(f"  value: {best_geom['geom_mult_value']:.6e}")
-    print(f"  rel residue: {best_geom['rel_residue_geom_mult']:.4e}")
+    print(f"  value: {mp.nstr(best_geom['geom_mult_value'], 7)}")
+    print(f"  rel residue: {mp.nstr(best_geom['rel_residue_geom_mult'], 5)}")
     print()
     if n_sub_one_pct > 0:
         print(f"→ {n_sub_one_pct} MATCH(ES) within 1%:")
         for m in sub_one_pct_direct[:5]:
-            print(f"  DIRECT: {m['form']} = {m['raw_value']:.4e} (residue {m['rel_residue_direct']:.4e})")
+            print(f"  DIRECT: {m['form']} = {mp.nstr(m['raw_value'], 5)} (residue {mp.nstr(m['rel_residue_direct'], 5)})")
         for m in sub_one_pct_geom[:5]:
-            print(f"  GEOM:   {m['form']} = {m['geom_mult_value']:.4e} (residue {m['rel_residue_geom_mult']:.4e})")
+            print(f"  GEOM:   {m['form']} = {mp.nstr(m['geom_mult_value'], 5)} (residue {mp.nstr(m['rel_residue_geom_mult'], 5)})")
     else:
         print("→ NULL RESULT: no Macdonald-derived candidate within 1%.")
     return 0

@@ -142,7 +142,11 @@ def selftest() -> int:
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     if "--selftest" in sys.argv:
         return selftest()
     print("y_λ two-row cap gate — convention D (Wenzl r=2) forces y_λ=0 for ℓ(λ)>2")

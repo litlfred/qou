@@ -1,5 +1,5 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Ring.Basic
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -32,7 +32,9 @@ of `τ`, `μ` on the two charge sectors of a three-strand block is
 8-dimensional block space and its 3×3 sector matrices, and the assembled end-to-end statement, are
 in `BlockSectorRestriction` (`readout_pp_eq_nn`, audit §34).
 
-**What is proved here, over any field and for every `τ`, `μ`.** pp = nn
+**What is proved here, over any commutative ring with `q` a unit (and `τ` a unit for the
+energy shifts), and for every `τ`, `μ`.** Inverses are `Ring.inverse`; over a field they are the
+usual `x⁻¹` (`Ring.inverse_eq_inv'`). pp = nn
 (`pairReadout_pp_eq_nn_of_blockData`), and the interaction `pp − pn − np + nn = h²·[2]_q`
 (`pairDE_interaction_of_blockData`). Since `τ`, `μ` are arbitrary, the conclusion holds for every
 weight-preserving `U_q`-commuting core, not only `V = σ₀σ₁⁻¹`. A Coulomb shape `c + κ Q_A Q_B`
@@ -43,52 +45,75 @@ No empirical input. Tower status: the three-strand block only.
 
 namespace QOU.QBeta.QCasimirPairGenericQ
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The surviving (charge-preserving) part of the scaled q-Casimir pair readout in sector
 `(n_A, n_B)`, written through the block data `a`, `cH = h²c` and the block K-scalars `kA`, `kB`. -/
-def pairReadout (q aA aB cA cB kA kB : R) : R :=
-  cA * (kB - 1) * aB + (kA⁻¹ - 1) * aA * cB
-    + (q * (kA * kB - kA - kB) + q⁻¹ * ((kA * kB)⁻¹ - kA⁻¹ - kB⁻¹)) * aA * aB
+noncomputable def pairReadout (q aA aB cA cB kA kB : R) : R :=
+  cA * (kB - 1) * aB + (Ring.inverse kA - 1) * aA * cB
+    + (q * (kA * kB - kA - kB)
+        + Ring.inverse q * (Ring.inverse (kA * kB) - Ring.inverse kA - Ring.inverse kB)) * aA * aB
 
 /-- Block trace of the core in a charge sector with K-scalar `k` (hypothesis `ha`). -/
 def blockA (τ k : R) : R := k * τ
 
 /-- `h²·` block trace with `fe` inserted (hypothesis `hc`). -/
-def blockC (q τ μ k : R) : R := k * (μ - (q * k + (q * k)⁻¹) * τ)
+noncomputable def blockC (q τ μ k : R) : R := k * (μ - (q * k + Ring.inverse (q * k)) * τ)
 
 /-- Readout in sector `(n_A, n_B)` from the K-scalars, under the block-data hypotheses. -/
-def sectorReadout (q τ μ kA kB : R) : R :=
+noncomputable def sectorReadout (q τ μ kA kB : R) : R :=
   pairReadout q (blockA τ kA) (blockA τ kB) (blockC q τ μ kA) (blockC q τ μ kB) kA kB
 
 /-- Identity readout in sector `(n_A, n_B)`. -/
 def sectorNorm (τ kA kB : R) : R := blockA τ kA * blockA τ kB
 
+/-- Normal form of the inverses that occur: products of units are inverted factorwise. -/
+private theorem inverse_units_mul (a b : Rˣ) :
+    Ring.inverse ((a : R) * b) = ((a⁻¹ : Rˣ) : R) * ((b⁻¹ : Rˣ) : R) := by
+  rw [← Units.val_mul, Ring.inverse_unit, mul_inv, Units.val_mul]
+
 /-- pp = nn for the q-Casimir pair coupling, at generic `q`, for every core: the energy shifts
-`T_X/T_1` agree, stated cross-multiplied so no nonvanishing of `τ` is needed. -/
-theorem pairReadout_pp_eq_nn_of_blockData (q τ μ : R) (hq : q ≠ 0) :
-    sectorReadout q τ μ q q * sectorNorm τ q⁻¹ q⁻¹
-      = sectorReadout q τ μ q⁻¹ q⁻¹ * sectorNorm τ q q := by
+`T_X/T_1` agree, stated cross-multiplied so no invertibility of `τ` is needed. Over any
+commutative ring with `q` a unit. -/
+theorem pairReadout_pp_eq_nn_of_blockData (q τ μ : R) (hq : IsUnit q) :
+    sectorReadout q τ μ q q * sectorNorm τ (Ring.inverse q) (Ring.inverse q)
+      = sectorReadout q τ μ (Ring.inverse q) (Ring.inverse q) * sectorNorm τ q q := by
+  obtain ⟨u, rfl⟩ := hq
   unfold sectorReadout pairReadout sectorNorm blockA blockC
-  field_simp
+  simp only [Ring.inverse_unit, inverse_units_mul, inv_inv]
   ring
 
-/-- The energy shift `T_X/T_1` in sector `(kA, kB)`. -/
-def pairDE (q τ μ kA kB : R) : R := sectorReadout q τ μ kA kB / sectorNorm τ kA kB
+/-- The energy shift `T_X/T_1` in sector `(kA, kB)`, with `Ring.inverse` of the identity
+readout (a genuine quotient when `τ` and the K-scalars are units). -/
+noncomputable def pairDE (q τ μ kA kB : R) : R :=
+  sectorReadout q τ μ kA kB * Ring.inverse (sectorNorm τ kA kB)
 
-/-- The pair interaction is `h²·[2]_q`, independent of the core: pp − pn − np + nn. -/
-theorem pairDE_interaction_of_blockData (q τ μ : R) (hq : q ≠ 0) (hτ : τ ≠ 0) :
-    pairDE q τ μ q q - pairDE q τ μ q q⁻¹ - pairDE q τ μ q⁻¹ q + pairDE q τ μ q⁻¹ q⁻¹
-      = (q - q⁻¹) ^ 2 * (q + q⁻¹) := by
+/-- The pair interaction is `h²·[2]_q`, independent of the core: pp − pn − np + nn. Over any
+commutative ring with `q` and `τ` units. -/
+theorem pairDE_interaction_of_blockData (q τ μ : R) (hq : IsUnit q) (hτ : IsUnit τ) :
+    pairDE q τ μ q q - pairDE q τ μ q (Ring.inverse q) - pairDE q τ μ (Ring.inverse q) q
+        + pairDE q τ μ (Ring.inverse q) (Ring.inverse q)
+      = (q - Ring.inverse q) ^ 2 * (q + Ring.inverse q) := by
+  obtain ⟨u, rfl⟩ := hq
+  obtain ⟨t, rfl⟩ := hτ
   unfold pairDE sectorReadout pairReadout sectorNorm blockA blockC
-  field_simp
-  ring
+  simp only [Ring.inverse_unit, ← Units.val_mul]
+  simp only [Units.val_mul, mul_inv, inv_inv]
+  set q := u
+  set v := u⁻¹
+  set w := t⁻¹
+  have e1 : (q : R) * (v : R) = 1 := Units.mul_inv u
+  have e2 : (t : R) * (w : R) = 1 := Units.mul_inv t
+  linear_combination (((q:R) + (v:R))*((q:R)^3*(t:R)^2*(v:R)*(w:R)^2 - 2*(q:R)^2*(t:R)^2*(v:R)^2*(w:R)^2 + (q:R)^2*(t:R)^2*(w:R)^2 + (q:R)*(t:R)^2*(v:R)^3*(w:R)^2 - 2*(q:R)*(t:R)^2*(v:R)*(w:R)^2 + (t:R)^2*(v:R)^2*(w:R)^2 - (t:R)^2*(w:R)^2 + 1)) * e1 + (((q:R) + (v:R))*((t:R)*(w:R) + 1)*((q:R)^2 - (q:R)*(v:R) + (v:R)^2 - 1)) * e2
 
-/-- pp = nn as energy shifts. -/
-theorem pairDE_pp_eq_nn_of_blockData (q τ μ : R) (hq : q ≠ 0) (hτ : τ ≠ 0) :
-    pairDE q τ μ q q = pairDE q τ μ q⁻¹ q⁻¹ := by
+/-- pp = nn as energy shifts, over any commutative ring with `q` and `τ` units. -/
+theorem pairDE_pp_eq_nn_of_blockData (q τ μ : R) (hq : IsUnit q) (hτ : IsUnit τ) :
+    pairDE q τ μ q q = pairDE q τ μ (Ring.inverse q) (Ring.inverse q) := by
+  obtain ⟨u, rfl⟩ := hq
+  obtain ⟨t, rfl⟩ := hτ
   unfold pairDE sectorReadout pairReadout sectorNorm blockA blockC
-  field_simp
+  simp only [Ring.inverse_unit, ← Units.val_mul]
+  simp only [Units.val_mul, mul_inv, inv_inv]
   ring
 
 end QOU.QBeta.QCasimirPairGenericQ

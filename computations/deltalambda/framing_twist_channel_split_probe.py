@@ -3,7 +3,7 @@
 
 Bean ``qou-ulj0`` (stepping stone 4 of ``qou-slz5``).  Exact arithmetic only:
 ``fractions.Fraction`` for the representation-theory checks, ``mpmath`` at
-``mp.dps = 60`` at the proton-pinned ``q0`` (``q_parameter.Q_MP``) for numbers.
+60-digit working precision at the proton-pinned ``q0`` (``q_parameter.Q_MP``) for numbers.
 No float anywhere in a computation.
 
 Setting (six-quark Schur--Weyl, two-row shapes).  Two-nucleon spin ``S`` is the
@@ -44,7 +44,6 @@ import mpmath as mp  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
 N = 6
 SHAPES = {"(4,2)": (4, 2), "(3,3)": (3, 3)}
 
@@ -171,6 +170,11 @@ def ocneanu(lam, qv, zv):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 76)
     print("  RIBBON TWIST ON THE SPIN FACTOR ONLY -- DEUTERON vs SINGLET")
     print("=" * 76)

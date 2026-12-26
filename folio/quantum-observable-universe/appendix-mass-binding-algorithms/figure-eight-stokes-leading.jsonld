@@ -12,7 +12,7 @@
   ],
   "label": "prop:figure-eight-stokes-leading",
   "kind": "proposition",
-  "title": "The leading $4_1$ Stokes matrices are unimodular with Stokes constants $\\pm 3$, and $\\det W_{-1}(0) = 2$",
+  "title": "The $4_1$ Stokes matrices are integral, unimodular and mutually inverse under transposition, with Stokes constants $\\pm 3$, and $\\det W_m(q) = 2$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fivetwo-stokes-unimodular"
   ],
@@ -27,7 +27,7 @@
     "q-series",
     "resurgence"
   ],
-  "leanRef": "qou:QCalculus.FigureEightStokesQSeries.figureEight_stokes_leading",
+  "leanRef": "qou:QCalculus.FigureEightStokesQSeries.figureEight_stokes_all_orders",
   "text": "figure-eight-stokes-leading.md",
   "provenance": "authored"
 }

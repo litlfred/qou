@@ -3,71 +3,71 @@
   "description": "alpha_EM 2/(3pi) vs Bloch-Wigner dilog discriminant probe (#3824 vs #3810)",
   "computation": "computations/alphaem_dilog_bloch_probe.py",
   "targets": {
-    "2/(3pi)": 0.2122065907891938,
-    "1/(8pi)": 0.039788735772973836
+    "2/(3pi)": "0.21220659078919378103",
+    "1/(8pi)": "0.039788735772973833942"
   },
   "candidate_dilog_values": [
     {
       "class": "D(e^{i pi/3}) [4_1]",
-      "D_value": 1.0149416064096537,
-      "ratio_2over3pi": 0.20908256144890205,
+      "D_value": "1.014941606409653625",
+      "ratio_2over3pi": "0.20908256144890206797",
       "clean_rational": null
     },
     {
       "class": "Vol(4_1)",
-      "D_value": 2.0298832128193074,
-      "ratio_2over3pi": 0.10454128072445103,
+      "D_value": "2.02988321281930725",
+      "ratio_2over3pi": "0.10454128072445103398",
       "clean_rational": null
     },
     {
       "class": "D(i)=Catalan",
-      "D_value": 0.915965594177219,
-      "ratio_2over3pi": 0.2316752857729463,
+      "D_value": "0.91596559417721901505",
+      "ratio_2over3pi": "0.23167528577294630902",
       "clean_rational": null
     },
     {
       "class": "D(e^{2pi i/5}) [Bring]",
-      "D_value": 0.9973546913984148,
-      "ratio_2over3pi": 0.21276943159675107,
+      "D_value": "0.99735469139841477867",
+      "ratio_2over3pi": "0.21276943159675106499",
       "clean_rational": null
     },
     {
       "class": "D(e^{4pi i/5}) [Bring]",
-      "D_value": 0.4250778224013279,
-      "ratio_2over3pi": 0.49921821277432715,
+      "D_value": "0.42507782240132791938",
+      "ratio_2over3pi": "0.49921821277432717809",
       "clean_rational": null
     },
     {
       "class": "L_R(1/phi)=pi^2/10",
-      "D_value": 0.9869604401089359,
-      "ratio_2over3pi": 0.21501022955466326,
+      "D_value": "0.98696044010893586188",
+      "ratio_2over3pi": "0.21501022955466326123",
       "clean_rational": null
     },
     {
       "class": "L_R(1/phi^2)=pi^2/15",
-      "D_value": 0.6579736267392906,
-      "ratio_2over3pi": 0.3225153443319949,
+      "D_value": "0.65797362673929057459",
+      "ratio_2over3pi": "0.32251534433199489184",
       "clean_rational": null
     }
   ],
   "arithmetic_signature": {
-    "target_2over3pi": 0.2122065907891938,
-    "target_1over8pi": 0.039788735772973836,
+    "target_2over3pi": "0.21220659078919378103",
+    "target_1over8pi": "0.039788735772973833942",
     "single_pi_power": true,
     "gauge_signature": "1/(4pi) single-pi  (favours #3810)",
     "dilog_signature_would_be": "pi^2 (Rogers) or O(1) real (D)  -- NOT single 1/pi",
-    "D_needed_for_bareD_origin": 2.0943951023931957,
-    "nearest_natural_value_Vol41": 2.0298832128193074,
-    "bareD_mismatch_pct": 3.0802158341648456
+    "D_needed_for_bareD_origin": "2.0943951023931954923",
+    "nearest_natural_value_Vol41": "2.02988321281930725",
+    "bareD_mismatch_pct": "3.0802158341648457719"
   },
   "verdict": "scope-(a) NEGATIVE for the simplest dilog identification: no natural Bring/4_1/golden bare Bloch-Wigner D-value reproduces 2/(3pi) or 1/(8pi) as a clean rational multiple, and 2/(3pi)'s single power of pi is the gauge-loop 1/(4pi) signature, not the dilog pi^2/O(1) signature. Leading order favours #3810 (gauge). Any dilog content must be at the regulator-normalisation or next-order B_n(C) level (NOT evidenced here).",
   "scope": "scope-(a) negative; discriminates AGAINST simplest dilog reading, FOR #3810 gauge at leading order; anti-laundering: numerical, not a derivation",
   "scriptFile": "alphaem_dilog_bloch_probe.py",
-  "scriptHash": "5aab3b335beb",
-  "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "scriptHash": "c93a71e94918",
+  "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+  "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
   "engine": "python",
-  "computedAt": "2026-12-20T21:33:51.897204+00:00",
+  "computedAt": "2026-12-23T03:11:54.353793+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

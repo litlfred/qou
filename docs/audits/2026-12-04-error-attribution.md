@@ -26,6 +26,17 @@ coefficients is a model term or a proposal for one.
 > | Median `Q_β⁻` error (production column) | 176 % | 165 % |
 >
 > The conclusion that the weak vertex is not where the composite β error lives is stronger than before.
+>
+> **Update, 2026-12-23 (`qou-rpl3`).** The probe was updated to import the current production binding
+> pieces (`strong_contact_budget_pieces` with mirror rule, default site-sum `coulomb_energy_mev`, and
+> Richardson-extrapolated `ShellTerm`), restoring `reproduces_production_B_pred = true` (`max_abs_diff
+> = 4.9993e-7 MeV` across all 2,542 nuclides). Key refreshed production-column numbers: binding error
+> **15.92 % mean / 16.32 % median** (shell off: 15.70 %); site-sum Coulomb is **0.967–1.008×** textbook
+> reference at ²⁰⁸Pb (carrying **0.1–1.0 %** of squared error vs **99.0–99.9 %** strong+shell); diagnostic
+> strong scale `s_best = 1.132` (mean 2.36 %); residual RMS **200.0 MeV** (98.5 % volume-shaped);
+> composite `Q_β⁻` (`Bp`) median **189.6 %** (nucleon split share `2.85e-6`); derived `Q_α` (`Bp`)
+> median **126.5 %** with `dB(⁴He) = −8.13 MeV` (⁴He share **34.0 %**, parent–daughter difference
+> **66.0 %**). All precision rows (`m_μ`, `m_τ/m_e`, `α_EM` Form B) and `B_3d_beta` rows are unchanged.
 
 ## Method
 

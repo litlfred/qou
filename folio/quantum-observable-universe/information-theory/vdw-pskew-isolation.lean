@@ -24,7 +24,7 @@ identity piece); the **bar-odd** part `sinh(2λ)·(e₊ − e₋)` is the `P_ske
 Coulomb–EM channel ([`crossing-energy-decomposition`](../observations/crossing-energy-decomposition.md):
 `sinh = antisymmetric/EM`), which the canonical `P_avg` projection **discards**.
 That bar-odd residual is **van der Waals** — small because discarded, sinh /
-h-power suppressed, and (per [`rem-im-q-vs-p-skew`](../mass-theory/rem-im-q-vs-p-skew.md))
+h-power suppressed, and (per [`rem-im-q-vs-p-skew`](../mass-archimedean-realisation/rem-im-q-vs-p-skew.md))
 **real** at real `q`, not imaginary.
 
 LaTeX label: `prop:vdw-pskew-isolation`.

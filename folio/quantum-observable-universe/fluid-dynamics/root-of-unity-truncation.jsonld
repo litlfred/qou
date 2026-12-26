@@ -15,7 +15,8 @@
   "title": "Representation-theoretic truncation at roots of unity and the $q = 1$ accumulation",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-vorticity-lower-bound",
-    "papers/quantum-observable-universe/blocks/prop-q-laplacian-spectral-tower"
+    "papers/quantum-observable-universe/blocks/prop-q-laplacian-spectral-tower",
+    "papers/quantum-observable-universe/blocks/prop-observable-mtc-verlinde"
   ],
   "cites": [
     "references/verlinde1988"

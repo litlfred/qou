@@ -13,7 +13,7 @@ available. The object carrying the parity is not the closed form -- it is the
 COMPLEX VOLUME, and it lives in q-hyperbolic geometry.
 
 WHERE THE DESCRIPTION COMES FROM. `three-calibration-discipline.md:18` cites
-`mass-theory/substrate-cohomology-calibration-story.md`, whose line 11 says:
+`mass-habiro-plancherel/substrate-cohomology-calibration-story.md`, whose line 11 says:
 
   "A crossing has two eigenvalues, q and -q^{-1}. Setting lambda = log q, these
    split as cosh(lambda) +- sinh(lambda). ... The binding observables sit on the

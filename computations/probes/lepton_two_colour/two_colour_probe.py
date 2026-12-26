@@ -15,6 +15,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate"))
 import sympy as sp
 import mpmath as mp
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(40, mp.mp.dps))
 from q_parameter import Q_MP  # noqa: E402
 from two_colour_trace import s, q, qi, word_rep, qtrace
 
@@ -55,7 +57,7 @@ def theta(n):
 
 
 def main():
-    mp.mp.dps = 40
+    set_compute_dps(max(40, mp.mp.dps))
     q0 = Q_MP  # proton pin; display only
     h = sp.symbols("h")
     Cas = lambda n: n * (n + 2)

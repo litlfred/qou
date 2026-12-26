@@ -107,7 +107,7 @@ import sys
 from mpmath import (mp, mpf, pi, zeta, sqrt, log, fabs, nstr, bernoulli,
                     factorial, diff, sinh, polylog, re as mp_re, mpc)
 
-mp.dps = 60
+_WORK_DPS = 60
 
 
 # muon-anchored canonical q0 (computations/ layer, q-pinning-50-digit)
@@ -131,6 +131,11 @@ def L3(z):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = mpf(Q0_STR)
     g = 4
     euler = 2 - 2 * g          # = -6, the UT(Sigma_4) Euler number

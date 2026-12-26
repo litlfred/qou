@@ -59,12 +59,11 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 60
-
 # ── Vol(𝓑₃): 2 × ideal regular octahedron (Catalan-constant closed form) ──
 # v_oct = 4G (ideal regular octahedron); Vol(Borromean) = 2·v_oct = 8G.
-V_OCT = 4 * mp.catalan  # Vol(ideal regular octahedron) = 4G ≈ 3.663862753...
-VOL_BOR = 2 * V_OCT      # Vol(Borromean complement) = 8G ≈ 7.327724753...
+with mp.workdps(max(60, mp.mp.dps)):
+    V_OCT = 4 * mp.catalan  # Vol(ideal regular octahedron) = 4G ≈ 3.663862753...
+    VOL_BOR = 2 * V_OCT      # Vol(Borromean complement) = 8G ≈ 7.327724753...
 
 
 def eval_habiro_at_root(n: int) -> mp.mpf:
@@ -100,6 +99,11 @@ def eval_habiro_at_root(n: int) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print(f"Vol(𝓑₃) = 8G = {mp.nstr(VOL_BOR, 12)}  (2 ideal octahedra)")
     print(f"{'N':>3} {'|J_{B,N}(ζ)|':>18} {'(2π/N)log|J|':>16} {'rel.err vs Vol':>16}")
     NMAX = 40

@@ -41,7 +41,11 @@ DPS = 80
 
 
 def main() -> int:
-    mp.mp.dps = DPS
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = sp.symbols("q", positive=True)
     qi = 1 / q
     I2 = sp.eye(2)

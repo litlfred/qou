@@ -36,13 +36,13 @@ namespace QOU.IwahoriHecke.TensorTemperleyLieb
 open QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix QOU.IwahoriHecke.TensorMarkovModel
 open QOU.MathlibExt.TemperleyLieb
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ## Two and three sites -/
 
 /-- `e = q − Ř` on `V ⊗ V`. -/
 noncomputable def E2 (q : R) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R :=
-  q • 1 - rCheck q q⁻¹
+  q • 1 - rCheck q (Ring.inverse q)
 
 /-- `e ⊗ 1` on `V^{⊗3}`. -/
 noncomputable def F1 (q : R) : Matrix (Fin 2 × Fin 2 × Fin 2) (Fin 2 × Fin 2 × Fin 2) R :=
@@ -62,52 +62,55 @@ theorem castSucc_ne_succ' {N : ℕ} (a : Fin N) : a.castSucc ≠ a.succ := by
 
 variable {q : R}
 
-theorem E2_sq (hq : q ≠ 0) : E2 q * E2 q = (q + q⁻¹) • E2 q := by
-  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+theorem E2_sq (hq : IsUnit q) : E2 q * E2 q = (q + Ring.inverse q) • E2 q := by
+  have h : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  generalize hqi : Ring.inverse q = qi at h
   ext a b
   fin_cases a <;> fin_cases b <;>
-    simp [E2, rCheck, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
+    simp [hqi, E2, rCheck, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
       Prod.ext_iff, Matrix.one_apply]
-  all_goals first | ring1 | (field_simp; done) | (field_simp; ring1)
+  all_goals grind
 
 set_option maxHeartbeats 4000000 in
 /-- The Temperley–Lieb relation `e₁ e₂ e₁ = e₁` on `V^{⊗3}`. -/
-theorem F12F (hq : q ≠ 0) : F1 q * F2 q * F1 q = F1 q := by
-  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+theorem F12F (hq : IsUnit q) : F1 q * F2 q * F1 q = F1 q := by
+  have h : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  generalize hqi : Ring.inverse q = qi at h
   ext a b
   fin_cases a <;> fin_cases b <;>
-    simp [F1, F2, E2, rCheck, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
+    simp [hqi, F1, F2, E2, rCheck, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
       Prod.ext_iff, Matrix.one_apply]
-  all_goals first | ring1 | (field_simp; done) | (field_simp; ring1)
+  all_goals grind
 
 set_option maxHeartbeats 4000000 in
 /-- The Temperley–Lieb relation `e₂ e₁ e₂ = e₂` on `V^{⊗3}`. -/
-theorem F21F (hq : q ≠ 0) : F2 q * F1 q * F2 q = F2 q := by
-  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+theorem F21F (hq : IsUnit q) : F2 q * F1 q * F2 q = F2 q := by
+  have h : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  generalize hqi : Ring.inverse q = qi at h
   ext a b
   fin_cases a <;> fin_cases b <;>
-    simp [F1, F2, E2, rCheck, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
+    simp [hqi, F1, F2, E2, rCheck, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
       Prod.ext_iff, Matrix.one_apply]
-  all_goals first | ring1 | (field_simp; done) | (field_simp; ring1)
+  all_goals grind
 
 /-! ## At every position -/
 
 /-- `eₐ = q − σₐ` on `V^{⊗(N+1)}`. -/
-theorem tlGen_eq {N : ℕ} (a : Fin N) : tlGen q a = q • 1 - strandBraid q q⁻¹ a := by
-  show embedPairHom (R := R) (castSucc_ne_succ' a) (q • 1 - rCheck q q⁻¹) = _
+theorem tlGen_eq {N : ℕ} (a : Fin N) : tlGen q a = q • 1 - strandBraid q (Ring.inverse q) a := by
+  show embedPairHom (R := R) (castSucc_ne_succ' a) (q • 1 - rCheck q (Ring.inverse q)) = _
   rw [map_sub, map_smul, map_one]
   rfl
 
 /-- `eₐ² = (q + q⁻¹) eₐ`. -/
-theorem tlGen_sq (hq : q ≠ 0) {N : ℕ} (a : Fin N) :
-    tlGen q a * tlGen q a = (q + q⁻¹) • tlGen q a := by
+theorem tlGen_sq (hq : IsUnit q) {N : ℕ} (a : Fin N) :
+    tlGen q a * tlGen q a = (q + Ring.inverse q) • tlGen q a := by
   show embedPairHom (R := R) (castSucc_ne_succ' a) (E2 q)
       * embedPairHom (R := R) (castSucc_ne_succ' a) (E2 q)
-      = (q + q⁻¹) • embedPairHom (R := R) (castSucc_ne_succ' a) (E2 q)
+      = (q + Ring.inverse q) • embedPairHom (R := R) (castSucc_ne_succ' a) (E2 q)
   rw [← map_mul, E2_sq hq, map_smul]
 
 /-- `eₐ e_b eₐ = eₐ` and `e_b eₐ e_b = e_b` for `b = a + 1`. -/
-theorem tlGen_adj (hq : q ≠ 0) {N : ℕ} (a b : Fin N) (h : a.val + 1 = b.val) :
+theorem tlGen_adj (hq : IsUnit q) {N : ℕ} (a b : Fin N) (h : a.val + 1 = b.val) :
     tlGen q a * tlGen q b * tlGen q a = tlGen q a ∧
       tlGen q b * tlGen q a * tlGen q b = tlGen q b := by
   have hb : b.castSucc = a.succ := Fin.ext (by simp only [Fin.coe_castSucc, Fin.val_succ]; omega)
@@ -142,9 +145,9 @@ theorem tlGen_comm {N : ℕ} (a b : Fin N) (h : ¬ adjFin a b) :
 
 /-- **`V^{⊗(N+1)}` is a `TL_{N+1}(q + q⁻¹)`-module**: the algebra map out of the presented
 Temperley–Lieb algebra sending `eₐ` to `q − σₐ`. -/
-noncomputable def tlRep (hq : q ≠ 0) (N : ℕ) :
-    TLFin R (q + q⁻¹) N →ₐ[R] Matrix (Fin (N + 1) → Fin 2) (Fin (N + 1) → Fin 2) R :=
-  lift R (q + q⁻¹) (adjFin (n := N)) (tlGen q)
+noncomputable def tlRep (hq : IsUnit q) (N : ℕ) :
+    TLFin R (q + Ring.inverse q) N →ₐ[R] Matrix (Fin (N + 1) → Fin 2) (Fin (N + 1) → Fin 2) R :=
+  lift R (q + Ring.inverse q) (adjFin (n := N)) (tlGen q)
     (fun a => by rw [tlGen_sq hq, Algebra.smul_def])
     (fun a b h => by
       rcases h with h | h
@@ -152,13 +155,13 @@ noncomputable def tlRep (hq : q ≠ 0) (N : ℕ) :
       · exact (tlGen_adj hq b a h).2)
     (fun a b h => tlGen_comm a b h)
 
-@[simp] theorem tlRep_e (hq : q ≠ 0) {N : ℕ} (a : Fin N) :
-    tlRep hq N (e R (q + q⁻¹) (adjFin (n := N)) a) = q • 1 - strandBraid q q⁻¹ a := by
+@[simp] theorem tlRep_e (hq : IsUnit q) {N : ℕ} (a : Fin N) :
+    tlRep hq N (e R (q + Ring.inverse q) (adjFin (n := N)) a) = q • 1 - strandBraid q (Ring.inverse q) a := by
   rw [tlRep, lift_e, tlGen_eq]
 
 /-- **The Hecke generators factor through Temperley–Lieb**: `σₐ = q − ρ(eₐ)`. -/
-theorem S_eq_q_sub_tlRep (hq : q ≠ 0) {N : ℕ} (a : Fin N) :
-    S q N a = q • 1 - tlRep hq N (e R (q + q⁻¹) (adjFin (n := N)) a) := by
+theorem S_eq_q_sub_tlRep (hq : IsUnit q) {N : ℕ} (a : Fin N) :
+    S q N a = q • 1 - tlRep hq N (e R (q + Ring.inverse q) (adjFin (n := N)) a) := by
   rw [tlRep_e, S_of_lt q a.isLt, sub_sub_cancel]
 
 end QOU.IwahoriHecke.TensorTemperleyLieb

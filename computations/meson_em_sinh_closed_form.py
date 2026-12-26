@@ -348,16 +348,16 @@ def main():
     print("  Log-series truncation order vs m_K/m_π error (the fit test)")
     print("-" * 70)
     print()
-    trunc_sweep = []
+    order_sweep = []
     _partial = mp.mpf(0)
     for _N in range(1, 9):
         _partial += (-1) ** (_N + 1) * hbar_q ** _N / _N
         _pred = mp.sqrt(prod_34 + alpha_em / mp.pi * (1 + _partial))
         _err = abs(_pred - m_K / m_pi) / (m_K / m_pi) * mp.mpf(10) ** 9
-        trunc_sweep.append((_N, _err))
+        order_sweep.append((_N, _err))
         print(f"    stop at ℏ^{_N} → {mp.nstr(_err, 8):>12s} ppb")
     _conv = abs(mp.sqrt(prediction) - m_K / m_pi) / (m_K / m_pi) * mp.mpf(10) ** 9
-    trunc_sweep.append((None, _conv))
+    order_sweep.append((None, _conv))
     print(f"    untruncated  → {mp.nstr(_conv, 8):>12s} ppb   ← SHIPPED")
     print()
     print("    Order 2 is the ONLY order below the converged limit. Every")
@@ -388,7 +388,7 @@ def main():
     w.add_data("em_factor_at_q0", str(mp.nstr(em_factor, 20)))
     w.add_data("em_truncation_order_sweep_ppb",
                [{"stop_at_hbar_power": k, "m_K_over_m_pi_err_ppb": fmt(v, 12)}
-                for k, v in trunc_sweep])
+                for k, v in order_sweep])
     w.add_data("em_truncation_order_sweep_note",
                "Order 2 is the ONLY stopping order below the converged "
                "limit (51.4754 ppb) — a non-monotonic dip. That is why the "

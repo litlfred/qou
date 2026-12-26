@@ -134,7 +134,8 @@
   "posthoc_q^20_err_pct": "9.85096"
  },
  "engine": "python",
+ "computedAt": "2026-12-23T06:37:30.282294+00:00",
  "scriptFile": "qbeta_c9_lambda_anchor_probe.py",
- "scriptHash": "ca15ab09f154",
- "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
+ "scriptHash": "55911eb04329",
+ "commitSha": "439a4f133ba70d86a484ac5edd502af6be4ec056"
 }

@@ -107,12 +107,11 @@ from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402  (AME registry)
 from mpmath import nstr as _ame_nstr  # noqa: E402  (AME registry, string form)
 
-mp.dps = 40
-
 # CODATA, MeV. Used only to put the extensive coefficient in energy units;
 # no fit enters through it.
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-M_E_MEV = +_CODATA_M_E
+with mp.workdps(max(40, mp.dps)):
+    M_E_MEV = +_CODATA_M_E
 
 # Strands per nucleon. Not a free parameter: the corpus's ⁴He braid words carry
 # n_strands = 12 at A = 4 (`computations/atom_braid_words.py`), and
@@ -148,6 +147,11 @@ def rebuild_normaliser(n: int) -> sp.Expr:
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     w = WitnessBuilder("braid-nucleus-map-exponent-probe")
     w.set_description(
         "ROAST-M2 exponent-only test of the A-nucleons -> 3A-strands map: does the "

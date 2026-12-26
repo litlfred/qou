@@ -21,8 +21,8 @@ Over any commutative ring `R` with `q · qi = 1`, `(q − qi) · zinv = 1` and a
 Spanning is `IsSkein.mem_span_unknot`, freeness is the existence of `homflyAt`.
 
 That braid closures modulo the Markov moves are the oriented links in the three-sphere up to
-isotopy is Alexander's and Markov's theorems, which stay cited (`AlexanderTheorem`,
-`MarkovTheorem`; beans `qou-1js9`, `qou-37dd`).
+isotopy is Alexander's and Markov's theorems (`GeomBraid.alexanderTheorem_linkTypes`,
+`GeomBraid.markovTheorem_linkTypes`).
 -/
 
 namespace QOU.LinkCarrier

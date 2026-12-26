@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:38:21.686433+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:15:29.777137+00:00",
+  "commitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "assertions": [
     {
       "name": "all_ansatz_forms_scanned",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1088,
+  "durationMs": 2587,
   "computation": "probe-k-ud-fractional-and-alt-ansatz",
   "scriptFile": "probe_k_ud_fractional_and_alt_ansatz.py",
-  "scriptHash": "98f8dc32e64c",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "317740330fcb",
+  "scriptCommitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -60,51 +58,51 @@
     "scan_results": [
       {
         "ansatz": "multiplicative",
-        "best_k_ud": 8.278904248570868,
+        "best_k_ud": "8.2789042485708679032317588416",
         "best_value_at_k": "2.16",
-        "pdg_residual_pct": 6.386944159266023e-30,
+        "pdg_residual_pct": "-8.518495085331021710229697e-30",
         "matches_pdg_within_sigma": true
       },
       {
         "ansatz": "additive (c=1)",
-        "best_k_ud": 20.01,
-        "best_value_at_k": "1.7993530698603787207",
-        "pdg_residual_pct": -16.69661713609358,
+        "best_k_ud": "20.01",
+        "best_value_at_k": "1.79935306986037859035792428427",
+        "pdg_residual_pct": "-16.69661713609358377972573",
         "matches_pdg_within_sigma": false
       },
       {
         "ansatz": "additive (c=10)",
-        "best_k_ud": 1.5108700262738812,
+        "best_k_ud": "1.51087002627388129293579079571",
         "best_value_at_k": "2.16",
-        "pdg_residual_pct": 1.2538463880861384e-29,
+        "pdg_residual_pct": "1.64414691273364123129236e-29",
         "matches_pdg_within_sigma": true
       },
       {
         "ansatz": "geometric (p=1)",
-        "best_k_ud": -7.380706394759342,
+        "best_k_ud": "-7.38070639475934157442131401558",
         "best_value_at_k": "2.16",
-        "pdg_residual_pct": -7.312755925070521e-30,
+        "pdg_residual_pct": "1.806651147573722503036475e-29",
         "matches_pdg_within_sigma": true
       },
       {
         "ansatz": "geometric (p=10)",
-        "best_k_ud": -0.7380706394759342,
+        "best_k_ud": "-0.738070639475934157442131401558",
         "best_value_at_k": "2.16",
-        "pdg_residual_pct": 4.0338317357665443e-29,
+        "pdg_residual_pct": "3.938868098847568587597788e-29",
         "matches_pdg_within_sigma": true
       },
       {
         "ansatz": "bar-twisted",
-        "best_k_ud": -10.0,
-        "best_value_at_k": "0.65392733219391510036",
-        "pdg_residual_pct": -69.72558647250393,
+        "best_k_ud": "-10.0",
+        "best_value_at_k": "0.653927332193915100358249330818",
+        "pdg_residual_pct": "-69.72558647250393053896994",
         "matches_pdg_within_sigma": false
       },
       {
         "ansatz": "9-pair weighted ratio",
-        "best_k_ud": 15.275969852181513,
+        "best_k_ud": "15.2759698521815120088624332446",
         "best_value_at_k": "2.16",
-        "pdg_residual_pct": 2.890131698494873e-29,
+        "pdg_residual_pct": "-1.391465557563599909659972e-29",
         "matches_pdg_within_sigma": true
       }
     ],

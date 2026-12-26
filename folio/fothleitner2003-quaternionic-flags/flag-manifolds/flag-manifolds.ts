@@ -17,7 +17,7 @@ export default chapter({
     section({
       title: "Tetraplectic leaves and Bruhat cells",
       label: "sec:fl-leaves-and-cells",
-      blocks: ["fl-leaves-in-cells", "fl-leaves-in-cells-proof", "fl-leaves-as-orbits", "fl-leaves-are-cells", "fl-leaves-are-cells-proof"],
+      blocks: ["fl-leaves-in-cells", "fl-leaves-in-cells-proof", "fl-leaves-as-orbits", "fl-leaves-are-cells", "fl-leaves-are-cells-proof", "fl-leaves-are-cells-corrected", "fl-leaves-are-cells-corrected-proof", "fl-leaves-are-cells-corrected-scope"],
     }),
   ],
 });

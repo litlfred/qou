@@ -4,7 +4,7 @@ export default proof({
   label: "prf:bn-mtc-action",
   of: "prop:bn-mtc-action",
   title: "Proof of Braid group action on $\\mathbf{V}^{\\otimes n}$ does not factor through $S_n$",
-  uses: ["prop:bn-mtc-action", "def:observable-mtc", "def:braid-group"],
+  uses: ["prop:bn-mtc-action", "def:observable-mtc", "prop:observable-mtc-modular", "def:braid-group"],
   lean: { ref: "qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.braidAut_factors_iff_of_semisimple" },
   authorNotes: [
     { kind: "status", date: "2026-12-22", body: "The proof now says why the outer tensor factors can be cancelled (tensoring with a simple object is faithful), which the earlier text assumed. `lean.ref` points at `braidAut_factors_iff`, which proves the statement for every $n$; the $n = 2$ scope in the note below is superseded." },

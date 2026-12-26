@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "frigerio-moraschini2021",
+  "type": "article-journal",
+  "title": "Ideal simplicial volume of manifolds with boundary",
+  "author": [
+    {
+      "family": "Frigerio",
+      "given": "Roberto"
+    },
+    {
+      "family": "Moraschini",
+      "given": "Marco"
+    }
+  ],
+  "container-title": "International Mathematics Research Notices",
+  "volume": "2021",
+  "issue": "7",
+  "page": "5214-5260",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "DOI": "10.1093/imrn/rny302",
+  "URL": "https://arxiv.org/abs/1802.05223"
+}

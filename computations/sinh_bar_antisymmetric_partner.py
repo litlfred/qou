@@ -162,7 +162,7 @@ def Q_h_expansion(m: int, order: int = 10) -> list:
 
 
 def evaluate_at_substrate(m: int) -> dict:
-    """Numerical Q_m(h_0) at q = q_0 = 1.10970, 50-dps mpmath."""
+    """Numerical Q_m(h_0) at q = q_0, 50-dps mpmath."""
     eta_0 = mp.log(Q_0)
     cosh_eta = mp.cosh(eta_0)
     sinh_form = mp.sinh((2 * m + 1) * eta_0) / (2 * cosh_eta)
@@ -172,11 +172,11 @@ def evaluate_at_substrate(m: int) -> dict:
     return {
         "m": m,
         "k_torus": 2 * m,
-        "Q_m_at_q0_sinh_form": float(sinh_form),
-        "Q_m_at_q0_direct": float(direct),
-        "agreement_delta": float(delta),
-        "P_m_at_q0_for_comparison": float(cosh_partner),
-        "Q_over_P_ratio": float(sinh_form / cosh_partner) if cosh_partner != 0 else None,
+        "Q_m_at_q0_sinh_form": mp.nstr(sinh_form, 50),
+        "Q_m_at_q0_direct": mp.nstr(direct, 50),
+        "agreement_delta": mp.nstr(delta, 30),
+        "P_m_at_q0_for_comparison": mp.nstr(cosh_partner, 50),
+        "Q_over_P_ratio": mp.nstr(sinh_form / cosh_partner, 50) if cosh_partner != 0 else None,
     }
 
 
@@ -239,59 +239,62 @@ def main() -> int:
 
     # Step 4: Numerical evaluation at substrate
     print("\n=== Step 4: Q_m(h_0) at substrate (50-dps mpmath, η_0 = log q_0) ===\n")
-    print(f"  q_0 = {Q_0}, η_0 = log q_0 = {float(mp.log(Q_0)):.8f}")
-    print(f"  h_0 = q_0 - 1/q_0 = {float(Q_0 - 1/Q_0):.8f}")
+    print(f"  q_0 = {Q_0}, η_0 = log q_0 = {mp.nstr(mp.log(Q_0), 10)}")
+    print(f"  h_0 = q_0 - 1/q_0 = {mp.nstr(Q_0 - 1/Q_0, 10)}")
     print()
     substrate = []
     for m in range(0, 7):
         r = evaluate_at_substrate(m)
         substrate.append(r)
         print(f"  m={m:>2}  k_torus={r['k_torus']:>2}  "
-              f"Q_m(h_0) = {r['Q_m_at_q0_sinh_form']:>10.7f}   "
-              f"P_m(h_0) = {r['P_m_at_q0_for_comparison']:>10.7f}   "
-              f"Q/P = {r['Q_over_P_ratio']:>8.5f}   "
-              f"agree to {r['agreement_delta']:.2e}")
-    substrate_all_agree = all(r["agreement_delta"] < 1e-30 for r in substrate)
+              f"Q_m(h_0) = {mp.nstr(mp.mpf(r['Q_m_at_q0_sinh_form']), 9):>10}   "
+              f"P_m(h_0) = {mp.nstr(mp.mpf(r['P_m_at_q0_for_comparison']), 9):>10}   "
+              f"Q/P = {mp.nstr(mp.mpf(r['Q_over_P_ratio']), 7):>8}   "
+              f"agree to {mp.nstr(mp.mpf(r['agreement_delta']), 4)}")
+    substrate_all_agree = all(mp.mpf(r["agreement_delta"]) < mp.mpf("1e-30") for r in substrate)
 
     # Step 5: Electroweak triplet — what Q says
     print("\n=== Step 5: Q-channel values for the EW torus-knot triplet ===\n")
     print(f"  These are the bar-ANTI-symmetric / Coulomb / EM-channel residuals")
     print(f"  that the canonical P_avg projection discards.\n")
     ew_q = []
+    ew_vals = []
+    eta_0 = mp.log(Q_0)
     for particle, m in [("W± (T(2,4))", 2), ("Z (T(2,6))", 3), ("H (T(2,8))", 4)]:
-        eta_0 = mp.log(Q_0)
         Q_val = mp.sinh((2 * m + 1) * eta_0) / (2 * mp.cosh(eta_0))
         P_val = mp.cosh((2 * m + 1) * eta_0) / (2 * mp.cosh(eta_0))
+        ew_vals.append((P_val, Q_val))
         ew_q.append({
             "particle": particle,
             "m": m,
             "two_m_plus_1": 2 * m + 1,
-            "P_m_at_q0": float(P_val),
-            "Q_m_at_q0": float(Q_val),
-            "tanh_argument_2mp1_eta_0": float((2 * m + 1) * eta_0),
-            "Q_over_P_tanh_form": float(mp.tanh((2 * m + 1) * eta_0)),
+            "P_m_at_q0": mp.nstr(P_val, 50),
+            "Q_m_at_q0": mp.nstr(Q_val, 50),
+            "tanh_argument_2mp1_eta_0": mp.nstr((2 * m + 1) * eta_0, 50),
+            "Q_over_P_tanh_form": mp.nstr(mp.tanh((2 * m + 1) * eta_0), 50),
         })
         print(f"  {particle:>15}  m={m}, 2m+1={2*m+1:>2}, "
-              f"Q={float(Q_val):.6f}, P={float(P_val):.6f}, "
-              f"tanh((2m+1)η_0) = {float(mp.tanh((2*m+1)*eta_0)):.6f}")
+              f"Q={mp.nstr(Q_val, 8)}, P={mp.nstr(P_val, 8)}, "
+              f"tanh((2m+1)η_0) = {mp.nstr(mp.tanh((2*m+1)*eta_0), 8)}")
 
     # Step 6: Cross-particle Q-ratios (the bar-anti-symmetric Weinberg-angle analog)
     print("\n=== Step 6: Q-ratios — bar-anti-symmetric analog of Weinberg cosh ratios ===\n")
-    Q_W = ew_q[0]["Q_m_at_q0"]
-    Q_Z = ew_q[1]["Q_m_at_q0"]
-    Q_H = ew_q[2]["Q_m_at_q0"]
+    P_W, Q_W = ew_vals[0]
+    P_Z, Q_Z = ew_vals[1]
+    _, Q_H = ew_vals[2]
+    sm_cos_w = mp.mpf(str(_NI.M_W_GEV_PDG2020)) / mp.mpf(str(_NI.M_Z_GEV_PDG2024))
     Q_ratios = {
-        "Q_W_over_Q_Z": Q_W / Q_Z,
-        "Q_Z_over_Q_H": Q_Z / Q_H,
-        "Q_W_over_Q_H": Q_W / Q_H,
-        "comparison_P_W_over_P_Z": ew_q[0]["P_m_at_q0"] / ew_q[1]["P_m_at_q0"],
-        "comparison_SM_cos_theta_W": _NI.M_W_GEV_PDG2020 / _NI.M_Z_GEV_PDG2024,
+        "Q_W_over_Q_Z": mp.nstr(Q_W / Q_Z, 50),
+        "Q_Z_over_Q_H": mp.nstr(Q_Z / Q_H, 50),
+        "Q_W_over_Q_H": mp.nstr(Q_W / Q_H, 50),
+        "comparison_P_W_over_P_Z": mp.nstr(P_W / P_Z, 50),
+        "comparison_SM_cos_theta_W": mp.nstr(sm_cos_w, 15),
     }
-    print(f"  Q_W / Q_Z = sinh(5η) / sinh(7η) = {Q_ratios['Q_W_over_Q_Z']:.6f}")
-    print(f"  Q_Z / Q_H = sinh(7η) / sinh(9η) = {Q_ratios['Q_Z_over_Q_H']:.6f}")
-    print(f"  Q_W / Q_H = sinh(5η) / sinh(9η) = {Q_ratios['Q_W_over_Q_H']:.6f}")
-    print(f"\n  (For comparison, the bar-symmetric P_W/P_Z = {Q_ratios['comparison_P_W_over_P_Z']:.6f}")
-    print(f"   vs SM m_W/m_Z = {Q_ratios['comparison_SM_cos_theta_W']:.6f} — PR #1129's cosh result)")
+    print(f"  Q_W / Q_Z = sinh(5η) / sinh(7η) = {mp.nstr(Q_W / Q_Z, 8)}")
+    print(f"  Q_Z / Q_H = sinh(7η) / sinh(9η) = {mp.nstr(Q_Z / Q_H, 8)}")
+    print(f"  Q_W / Q_H = sinh(5η) / sinh(9η) = {mp.nstr(Q_W / Q_H, 8)}")
+    print(f"\n  (For comparison, the bar-symmetric P_W/P_Z = {mp.nstr(P_W / P_Z, 8)}")
+    print(f"   vs SM m_W/m_Z = {mp.nstr(sm_cos_w, 8)} — PR #1129's cosh result)")
     print(f"\n  Q-ratios differ from cosh ratios because sinh and cosh have different growth at small η_0.")
 
     all_pass = (
@@ -330,9 +333,9 @@ def main() -> int:
     builder.add_data("verdict", verdict)
     builder.add_assertion(
         name="sinh_bar_antisymmetric_partner_verified",
-        computed=float(all_pass),
-        expected=1.0,
-        tolerance=0.0,
+        computed=1 if all_pass else 0,
+        expected=1,
+        tolerance=0,
         unit="dimensionless (binary)",
         source=(
             "Symbolic verification (sympy) that P_m bar-symmetric + "

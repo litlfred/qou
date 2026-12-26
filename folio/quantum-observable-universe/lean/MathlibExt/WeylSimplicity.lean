@@ -10,7 +10,8 @@ Let `k` be a field of characteristic `0`, and take the weight modules of
 symmetrisable Cartan matrix, with finitely many weights.
 
 **Theorem** (`isSimple_of_casimir`). Let `Y` be an operator on a highest-weight module `M` that
-kills every vector killed by all `E_i`, and that satisfies `[Y, F_i] = d_i F_i H_i`. Then `M` is
+kills every vector killed by all `E_i`, and that satisfies `[Y, F_i] = e_i F_i H_i` for positive
+integers `e_i` with `e_i a_{ij} = e_j a_{ji}`. Then `M` is
 simple.
 
 *Proof.* A stable submodule `L ≠ 0` contains a vector `w ≠ 0` of some weight `μ` killed by all
@@ -18,7 +19,7 @@ simple.
 many weights (`dominant`), so `λ` and `μ` are dominant. The vector `F_{i_1} ⋯ F_{i_r} v`, of weight
 `ν`, is an eigenvector of `Y` for the eigenvalue
 
-  `½ ∑_s d_{i_s} (λ_{i_s} + ν_{i_s} + 2)`.
+  `½ ∑_s e_{i_s} (λ_{i_s} + ν_{i_s} + 2)`.
 
 For `ν = μ` and `r > 0` this is positive. If `μ ≠ λ`, then `w` is a sum of eigenvectors with nonzero
 eigenvalues, and `Y w = 0`, so `w = 0`. Hence `μ = λ`, `w` is a multiple of `v`, and `L = M`. ∎
@@ -247,9 +248,10 @@ lemma two_cas (ha : ∀ i, a i i = 2) (hs : ∀ i j, (d i : ℤ) * a i j = d j *
 
 /-- **Simplicity from a Casimir operator.** -/
 theorem isSimple_of_casimir {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i))
-    (ha : ∀ i, a i i = 2) (hd : ∀ i, 0 < d i) (hs : ∀ i j, (d i : ℤ) * a i j = d j * a j i)
+    (ha : ∀ i, a i i = 2) {e : I → ℕ} (hd : ∀ i, 0 < e i)
+    (hs : ∀ i j, (e i : ℤ) * a i j = e j * a j i)
     (Y : Module.End k M) (hYE : ∀ w, (∀ i, ρ.E i w = 0) → Y w = 0)
-    (hYF : ∀ i μ w, ρ.P μ w = w → Y (ρ.F i w) = ρ.F i (Y w) + ((d i * μ i : ℤ) : k) • ρ.F i w)
+    (hYF : ∀ i μ w, ρ.P μ w = w → Y (ρ.F i w) = ρ.F i (Y w) + ((e i * μ i : ℤ) : k) • ρ.F i w)
     (hv : ρ.IsHighest lam v) : ρ.IsSimple := by
   intro L hL
   refine or_iff_not_imp_left.mpr fun hbot => ?_
@@ -258,7 +260,7 @@ theorem isSimple_of_casimir {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (ro
   have hlam := dominant hht ha hv.P_v hv.E_v hv0
   have hmu := dominant hht ha hPw hEw hw0
   have hspan := mem_span_weight hv hPw
-  have hY : ∀ l, Y (ρ.word v l) = ((cas a d lam l : ℤ) : k) • ρ.word v l := by
+  have hY : ∀ l, Y (ρ.word v l) = ((cas a e lam l : ℤ) : k) • ρ.word v l := by
     intro l
     induction l with
     | nil => rw [cas, Int.cast_zero, zero_smul]; exact hYE v hv.E_v
@@ -275,7 +277,7 @@ theorem isSimple_of_casimir {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (ro
       refine Submodule.span_le.mpr ?_ hspan
       rintro _ ⟨l, hl, rfl⟩
       have hl : μ = wtOf a lam l := hl
-      have hpos : 0 < 2 * cas a d lam l := by
+      have hpos : 0 < 2 * cas a e lam l := by
         rw [two_cas ha hs, ← hl]
         refine List.sum_pos _ (fun z hz => ?_) fun h => hμ ?_
         · obtain ⟨j, -, rfl⟩ := List.mem_map.mp hz
@@ -285,7 +287,7 @@ theorem isSimple_of_casimir {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (ro
           positivity
         · rw [List.map_eq_nil_iff] at h
           rw [hl, h]; rfl
-      have hc : ((cas a d lam l : ℤ) : k) ≠ 0 := Int.cast_ne_zero.mpr (by omega)
+      have hc : ((cas a e lam l : ℤ) : k) ≠ 0 := Int.cast_ne_zero.mpr (by omega)
       exact Submodule.mem_iSup_of_mem _ (Submodule.mem_iSup_of_mem hc
         (Module.End.mem_eigenspace_iff.mpr (hY l)))
     exact (Submodule.mem_bot k).mp

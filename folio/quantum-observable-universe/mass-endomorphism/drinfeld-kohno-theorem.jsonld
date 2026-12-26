@@ -25,6 +25,7 @@
     "r-matrix",
     "classical"
   ],
+  "leanRef": "qou:KZHolonomy.Cabling.drinfeld_kohno",
   "text": "drinfeld-kohno-theorem.md",
   "provenance": "authored"
 }

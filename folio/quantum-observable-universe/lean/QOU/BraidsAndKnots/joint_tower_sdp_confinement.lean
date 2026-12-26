@@ -18,7 +18,7 @@ class was inhabited by `Unit` and zero (bean `qou-z9ws`).
 
 1. The content block's `lean.ref` is `qou:QOU.BraidKnot.joint_tower_sdp_confinement`, and per AGENTS.md §0a
    resolution checks the **sibling first** — so the block already resolves to
-   [`mass-theory/joint-tower-sdp-confinement.lean`](../../mass-theory/joint-tower-sdp-confinement.lean),
+   [`mass-archimedean-realisation/joint-tower-sdp-confinement.lean`](../../mass-archimedean-realisation/joint-tower-sdp-confinement.lean),
    never to this file.
 2. That sibling carries the SDP's data types: `PerParticleSdpVariables`, `TowerEdge`, `JointTowerSdp` and four
    well-formedness predicates. It does **not** encode the SDP constraints or feasibility; until 2026-11-20 its

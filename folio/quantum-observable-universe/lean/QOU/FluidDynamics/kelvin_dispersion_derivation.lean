@@ -9,8 +9,8 @@ import Mathlib.Algebra.Polynomial.AlgebraMap
 
 The `q`-Laplacian `Δ_q = -(z D_q)∘(z D_q)` acts on the monomial `zᵏ` with
 eigenvalue `-[k]_q²` (since `z D_q (zᵏ) = [k]_q zᵏ`); restoring units gives
-the spectrum `λ_k = [k]_q² ℏ_q / L_q²`, and the linearised Kelvin-wave
-equation yields the undamped dispersion `ω_k = Γ_q^{1/2}/(2√π a_q)·[k]_q/L_q`
+the spectrum `λ_k = [k]_q² ℏ_q / L_q²`. The Kelvin-wave model is a hypothesis,
+carried by fields of `KelvinDispersionContext`: the undamped dispersion `ω_k = Γ_q^{1/2}/(2√π a_q)·[k]_q/L_q`
 and the damped decay rate `γ_k = ν_q/2·[k]_q²/L_q²`.
 
 LaTeX label: `prop:kelvin-dispersion-derivation`

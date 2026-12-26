@@ -49,7 +49,7 @@ pub fn tighten_f64(x: f64, q_max: u64) -> (BigInt, BigInt) {
     // 30 iterations is enough for any f64 (the partial-quotient
     // sequence of an f64 has length bounded by O(log denom)).
     for _ in 0..40 {
-        let a = x.trunc();
+        let a = x.floor();
         if a < 0.0 {
             break;
         }
@@ -74,15 +74,13 @@ pub fn tighten_f64(x: f64, q_max: u64) -> (BigInt, BigInt) {
             let mut best_k = k_prev.clone();
             // Compute its approximation error vs original |x|.
             let orig = x_orig.abs();
-            let err_prev = approx_error(&best_h, &best_k, orig);
-            let mut best_err = err_prev;
+            let best_err = (orig - rational_to_f64(&best_h, &best_k)).abs();
             if a_max > BigInt::zero() && a_max < a_bi {
                 let h_semi: BigInt = &a_max * &h_prev + &h_prev2;
                 let k_semi: BigInt = &a_max * &k_prev + &k_prev2;
                 if k_semi > BigInt::zero() && k_semi <= q_max_bi {
-                    let err_semi = approx_error(&h_semi, &k_semi, orig);
+                    let err_semi = (orig - rational_to_f64(&h_semi, &k_semi)).abs();
                     if err_semi < best_err {
-                        best_err = err_semi;
                         best_h = h_semi;
                         best_k = k_semi;
                     }
@@ -112,14 +110,6 @@ pub fn tighten_f64(x: f64, q_max: u64) -> (BigInt, BigInt) {
         BigInt::one()
     };
     (sign_bi * h_prev, k_prev)
-}
-
-/// Internal: |x − num/den| as f64 (sufficient for the candidate
-/// comparison since both candidates are within Stern-Brocot's
-/// guaranteed envelope of f64's representable rationals).
-fn approx_error(num: &BigInt, den: &BigInt, x_abs: f64) -> f64 {
-    let p = rational_to_f64(num, den);
-    (x_abs - p).abs()
 }
 
 /// Element-wise [`tighten_f64`] over an `f64` slice.
@@ -156,14 +146,14 @@ mod tests {
 
     #[test]
     fn tighten_one_third_is_one_over_three() {
-        let (n, d) = tighten_f64(1.0_f64 / 3.0_f64, 100);
+        let (n, d) = tighten_f64(1.0 / 3.0, 100);
         assert_eq!(n, BigInt::from(1));
         assert_eq!(d, BigInt::from(3));
     }
 
     #[test]
     fn tighten_negative_two_thirds() {
-        let (n, d) = tighten_f64(-2.0_f64 / 3.0_f64, 100);
+        let (n, d) = tighten_f64(-2.0 / 3.0, 100);
         assert_eq!(n, BigInt::from(-2));
         assert_eq!(d, BigInt::from(3));
     }
@@ -172,16 +162,17 @@ mod tests {
     fn tighten_pi_at_denom_113_picks_355_113() {
         // Best rational approximation of π with denom ≤ 113 is the
         // Milü 355/113 (Zu Chongzhi).
-        let (n, d) = tighten_f64(std::f64::consts::PI, 113);
+        let pi = "3.14159265358979323846".parse().unwrap();
+        let (n, d) = tighten_f64(pi, 113);
         assert_eq!(n, BigInt::from(355));
         assert_eq!(d, BigInt::from(113));
     }
 
     #[test]
     fn tighten_qou_q0_at_denom_10000() {
-        // q_0 ≈ 1.10997859555418057.  Stern-Brocot at denom ≤ 10_000
+        // Stern-Brocot at denom ≤ 10_000 on the solved proton pin
         // should give a nice small-denom approximation.
-        let q0 = 1.10997859555418057_f64;
+        let q0 = crate::gram::Q_0;
         let (n, d) = tighten_f64(q0, 10_000);
         // At denom ≤ 10_000 we expect a good approximation; sanity
         // check the round-trip drift is small.

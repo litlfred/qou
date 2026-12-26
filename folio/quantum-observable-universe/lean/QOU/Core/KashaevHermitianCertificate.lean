@@ -8,15 +8,15 @@ import Mathlib.Analysis.Complex.Basic
 /-!
 # Per-`N` Hermitian-square certificates for `⟨4₁⟩_N` (bean `qou-pc7n`)
 
-The figure-eight Kashaev sum `kashaevFigureEight (q + q⁻¹) N`
+The figure-eight Kashaev sum `kashaevFigureEight (q + star q) N`
 (`QOU.Core.TarskiSignKashaev`) is, term by term, a **Hermitian square**:
 
   `⟨4₁⟩_N = ∑_{k<N} star((q;q)_k) · (q;q)_k`,   `(q;q)_k = ∏_{j=1}^{k} (1 - q^j)`,
 
-in any field with an involution `star` sending `q` to `q⁻¹`
-(`kashaev_eq_sum_hermitian`). Each term is a finite algebraic certificate,
-so in any star-ordered field every term is `≥ 0` and `⟨4₁⟩_N` dominates each
-of them (`kashaev_ge_term`). At a primitive `N`-th root of unity the last
+in any commutative ring with an involution `star` for which `q` is unitary,
+`star q * q = 1` (`kashaev_eq_sum_hermitian`). Each term is a finite algebraic certificate,
+so in any star-ordered commutative ring every term is `≥ 0` and `⟨4₁⟩_N` dominates each
+of them (`kashaev_ge_term`). In a domain, at a primitive `N`-th root of unity the last
 term is `|N|² = N²` by the cyclotomic identity `∏_{j=1}^{N-1} (1 - q^j) = N`,
 so `⟨4₁⟩_N ≥ 1 + N²` (`kashaev_ge_one_add_sq`). No analysis is done per `N`.
 
@@ -130,47 +130,46 @@ end Cyclotomic
 
 section Star
 
-variable {F : Type*} [Field F] [StarRing F]
+variable {F : Type*} [CommRing F] [StarRing F]
 
 /-- The `q`-Pochhammer symbol `(q;q)_k = ∏_{j=1}^{k} (1 - q^j)`. -/
 def qPoch (q : F) (k : ℕ) : F := ∏ j ∈ range k, (1 - q ^ (j + 1))
 
-theorem star_qPoch {q : F} (hstar : star q = q⁻¹) (k : ℕ) :
-    star (qPoch q k) = ∏ j ∈ range k, (1 - q⁻¹ ^ (j + 1)) := by
-  simp [qPoch, star_prod, star_sub, star_pow, hstar]
+theorem star_qPoch (q : F) (k : ℕ) :
+    star (qPoch q k) = ∏ j ∈ range k, (1 - star q ^ (j + 1)) := by
+  simp [qPoch, star_prod, star_sub, star_pow]
 
 /-- **The Hermitian-square form of the figure-eight Kashaev sum.** -/
-theorem kashaev_eq_sum_hermitian {q : F} (hq : q ≠ 0) (hstar : star q = q⁻¹) (N : ℕ) :
-    kashaevFigureEight (q + q⁻¹) N = ∑ k ∈ range N, star (qPoch q k) * qPoch q k := by
+theorem kashaev_eq_sum_hermitian {q : F} (hstar : star q * q = 1) (N : ℕ) :
+    kashaevFigureEight (q + star q) N = ∑ k ∈ range N, star (qPoch q k) * qPoch q k := by
   unfold kashaevFigureEight
   refine sum_congr rfl fun k _ => ?_
-  rw [star_qPoch hstar, qPoch, ← prod_mul_distrib]
+  rw [star_qPoch, qPoch, ← prod_mul_distrib]
   refine prod_congr rfl fun j _ => ?_
-  rw [mul_comm, kashaev_factor hq]
+  rw [mul_comm, kashaev_factor_of_mul_eq_one (by rw [mul_comm, hstar])]
 
 variable [PartialOrder F] [StarOrderedRing F]
 
-/-- In a star-ordered field each Kashaev term is a nonnegative certificate and
+/-- In a star-ordered commutative ring each Kashaev term is a nonnegative certificate and
 `⟨4₁⟩_N` dominates it. -/
-theorem kashaev_ge_term {q : F} (hq : q ≠ 0) (hstar : star q = q⁻¹) {N k : ℕ} (hk : k < N) :
-    star (qPoch q k) * qPoch q k ≤ kashaevFigureEight (q + q⁻¹) N := by
-  rw [kashaev_eq_sum_hermitian hq hstar]
+theorem kashaev_ge_term {q : F} (hstar : star q * q = 1) {N k : ℕ} (hk : k < N) :
+    star (qPoch q k) * qPoch q k ≤ kashaevFigureEight (q + star q) N := by
+  rw [kashaev_eq_sum_hermitian hstar]
   exact single_le_sum (f := fun i => star (qPoch q i) * qPoch q i)
     (fun i _ => star_mul_self_nonneg _) (mem_range.2 hk)
 
-theorem kashaev_nonneg {q : F} (hq : q ≠ 0) (hstar : star q = q⁻¹) (N : ℕ) :
-    0 ≤ kashaevFigureEight (q + q⁻¹) N := by
-  rw [kashaev_eq_sum_hermitian hq hstar]
+theorem kashaev_nonneg {q : F} (hstar : star q * q = 1) (N : ℕ) :
+    0 ≤ kashaevFigureEight (q + star q) N := by
+  rw [kashaev_eq_sum_hermitian hstar]
   exact sum_nonneg fun i _ => star_mul_self_nonneg _
 
 /-- **Per-`N` lower bound.** At a primitive `(n+1)`-th root of unity with
-`star q = q⁻¹` and `n ≥ 1`: `⟨4₁⟩_{n+1} ≥ 1 + (n+1)²`. The two certificates
+`star q * q = 1` and `n ≥ 1`: `⟨4₁⟩_{n+1} ≥ 1 + (n+1)²`. The two certificates
 used are the `k = 0` term `1` and the `k = n` term `star(n+1)·(n+1)`. -/
-theorem kashaev_ge_one_add_sq {n : ℕ} (hn : 1 ≤ n) {q : F} (hμ : IsPrimitiveRoot q (n + 1))
-    (hstar : star q = q⁻¹) :
-    1 + ((n : F) + 1) ^ 2 ≤ kashaevFigureEight (q + q⁻¹) (n + 1) := by
-  have hq : q ≠ 0 := hμ.ne_zero (Nat.succ_ne_zero n)
-  rw [kashaev_eq_sum_hermitian hq hstar]
+theorem kashaev_ge_one_add_sq [IsDomain F] {n : ℕ} (hn : 1 ≤ n) {q : F} (hμ : IsPrimitiveRoot q (n + 1))
+    (hstar : star q * q = 1) :
+    1 + ((n : F) + 1) ^ 2 ≤ kashaevFigureEight (q + star q) (n + 1) := by
+  rw [kashaev_eq_sum_hermitian hstar]
   have hsub : ({0, n} : Finset ℕ) ⊆ range (n + 1) := by
     intro x hx; simp only [mem_insert, mem_singleton] at hx; rcases hx with rfl | rfl <;> simp
   have hle := sum_le_sum_of_subset_of_nonneg (f := fun i => star (qPoch q i) * qPoch q i) hsub
@@ -195,7 +194,9 @@ theorem kashaev_complex_ge {n : ℕ} (hn : 1 ≤ n) {ζ : ℂ} (hμ : IsPrimitiv
   have hnorm : ‖ζ‖ = 1 := hμ.norm'_eq_one (Nat.succ_ne_zero n)
   have hstar : star ζ = ζ⁻¹ := by
     rw [Complex.inv_def, Complex.normSq_eq_norm_sq, hnorm]; simp
-  exact kashaev_ge_one_add_sq hn hμ hstar
+  have hu : star ζ * ζ = 1 := by
+    rw [hstar, inv_mul_cancel₀ (hμ.ne_zero (Nat.succ_ne_zero n))]
+  simpa only [hstar] using kashaev_ge_one_add_sq hn hμ hu
 
 end Complex
 

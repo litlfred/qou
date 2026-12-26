@@ -1,22 +1,22 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-21T15:32:48.486731+00:00",
-  "commitSha": "e1cca3baaeb1a768682bad3e71ed7f4bfca385d6",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:28:28.248975+00:00",
+  "commitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
   "assertions": [
     {
       "name": "trM_T2_3_symbolic_eq_numeric",
-      "computed": "0.8485266070590095562017497468121070803664289632741731839",
-      "expected": "0.848526607059009556201749746812107080366428963274173183947293",
+      "computed": "0.8485266070590095562017497468121070803664289632741768889",
+      "expected": "0.848526607059009556201749746812107080366428963274176888887557713432031",
       "passed": true,
-      "tolerance": "1.0e-45"
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-45"
     },
     {
       "name": "trM_hopf_wenzl_eq_census",
-      "computed": "1.12808874411435378559315165499924604928348281875520730396076",
-      "expected": "1.12808874411435378559315165499924604928348281875520730396076",
+      "computed": "1.128088744114353785593151654999246049283482818755208765636198359511146",
+      "expected": "1.128088744114353785593151654999246049283482818755208765636198359511146",
       "passed": true,
-      "tolerance": "1.0e-50"
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-50"
     },
     {
       "name": "writhe_T2_3_eq_n",
@@ -134,11 +134,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 192,
+  "durationMs": 139,
   "computation": "lepton-t2n-torus-tower",
   "scriptFile": "lepton_t2n_torus_tower.py",
-  "scriptHash": "44cb65cc8fcd",
-  "scriptCommitSha": "172db58562df57100bd1572f88a8498fffcd0455",
+  "scriptHash": "d5cd2d479a28",
+  "scriptCommitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -146,24 +146,30 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/lepton_t2n_torus_tower.py"
+    ],
+    "reproduce": "python3 -u computations/lepton_t2n_torus_tower.py"
   },
   "description": "Engine: python+mpmath (60 dps numeric) with sympy for the symbolic q trace cross-check. EXPLORATORY group-action map of the lepton T(2,n) torus tower: H_2(q) Markov trace J_{T(2,n)}(q) (symbolic + @ q0 60dps), writhe=n, genus=(n-1)/2, cyclic Z_n, B_2->H_2->Z_2 fermion/boson statistics; S_5-equivariance selection n in {3,5}; RAW direct-trace mass-ratio falsification comparison (miss factors, fit-flags); U(1)-framing ladder q^{n.c}. All RAW; no tuning to any lepton mass ratio, charge, or h^k.",
   "auditOnly": "docs/audits/2026-06-02-lepton-t2n-torus-tower.md",
   "parameters": {
-    "q0": "1.10997858275138080759166909561076887987449912187357763605672",
-    "dps": 60,
-    "Vol_4_1_ref": "2.02988321281930725004240510854904057188337861506059958403498",
-    "CODATA_m_mu_over_m_e": "206.768283",
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+    "dps": 70,
+    "Vol_4_1_ref": "2.029883212819307250042405108549040571883378615060599584034978213553195",
+    "CODATA_m_mu_over_m_e": "206.7682827",
     "CODATA_m_tau_over_m_e": "3477.23"
   },
   "data": {
-    "markov_z_at_q0": "0.61268803714646525159582986394589924802630839154506360847205",
+    "markov_z_at_q0": "0.6126880371464652515958298639458992480263083915450647597242866851041912",
     "lepton_tower_table": {
       "T(2,3)": {
         "particle": "electron",
@@ -179,8 +185,8 @@
         "components": 1,
         "knot_or_link": "knot (1-cpt)",
         "statistics": "fermion (odd n)",
-        "tr_M_at_q0": "0.848526607059009556201749746812107080366428963274173183947293",
-        "abs_tr_M_at_q0": "0.848526607059009556201749746812107080366428963274173183947293"
+        "tr_M_at_q0": "0.848526607059009556201749746812107080366428963274176888887557713432031",
+        "abs_tr_M_at_q0": "0.848526607059009556201749746812107080366428963274176888887557713432031"
       },
       "T(2,5)": {
         "particle": "muon",
@@ -196,8 +202,8 @@
         "components": 1,
         "knot_or_link": "knot (1-cpt)",
         "statistics": "fermion (odd n)",
-        "tr_M_at_q0": "1.12145105780506827759662030618944659382387955832684101183823",
-        "abs_tr_M_at_q0": "1.12145105780506827759662030618944659382387955832684101183823"
+        "tr_M_at_q0": "1.121451057805068277596620306189446593823879558326848139430988322483477",
+        "abs_tr_M_at_q0": "1.121451057805068277596620306189446593823879558326848139430988322483477"
       },
       "T(2,7)": {
         "particle": "tau",
@@ -213,8 +219,8 @@
         "components": 1,
         "knot_or_link": "knot (1-cpt)",
         "statistics": "fermion (odd n)",
-        "tr_M_at_q0": "1.44338988234257268490568443548618007776902076447033391594547",
-        "abs_tr_M_at_q0": "1.44338988234257268490568443548618007776902076447033391594547"
+        "tr_M_at_q0": "1.443389882342572684905684435486180077769020764470345712160904395532321",
+        "abs_tr_M_at_q0": "1.443389882342572684905684435486180077769020764470345712160904395532321"
       },
       "T(2,9)": {
         "particle": "T(2,9) ghost",
@@ -230,8 +236,8 @@
         "components": 1,
         "knot_or_link": "knot (1-cpt)",
         "statistics": "fermion (odd n)",
-        "tr_M_at_q0": "1.82841380607147395286416829626850522802155808770786391981247",
-        "abs_tr_M_at_q0": "1.82841380607147395286416829626850522802155808770786391981247"
+        "tr_M_at_q0": "1.828413806071473952864168296268505228021558087707882102924371167395986",
+        "abs_tr_M_at_q0": "1.828413806071473952864168296268505228021558087707882102924371167395986"
       },
       "T(2,11)": {
         "particle": "T(2,11) ghost",
@@ -247,14 +253,14 @@
         "components": 1,
         "knot_or_link": "knot (1-cpt)",
         "statistics": "fermion (odd n)",
-        "tr_M_at_q0": "2.29335076489227728173241498155568549823063570894134878257053",
-        "abs_tr_M_at_q0": "2.29335076489227728173241498155568549823063570894134878257053"
+        "tr_M_at_q0": "2.293350764892277281732414981555685498230635708941375670821256614944557",
+        "abs_tr_M_at_q0": "2.293350764892277281732414981555685498230635708941375670821256614944557"
       }
     },
     "trM_T2_3_symbolic": "(q**6 + q**2 - 1)/(q**3 + q)",
     "trM_T2_5_symbolic": "(q**10 + q**6 - q**4 + q**2 - 1)/(q**5 + q**3)",
-    "trM_hopf_wenzl_at_q0": "1.12808874411435378559315165499924604928348281875520730396076",
-    "trM_hopf_census_at_q0": "1.12808874411435378559315165499924604928348281875520730396076",
+    "trM_hopf_wenzl_at_q0": "1.128088744114353785593151654999246049283482818755208765636198359511146",
+    "trM_hopf_census_at_q0": "1.128088744114353785593151654999246049283482818755208765636198359511146",
     "S5_element_orders": [
       1,
       2,
@@ -271,40 +277,40 @@
     "mass_ratio_raw_comparison": {
       "method": "DIRECT operator-level |tr_M(T(2,n))| / |tr_M(T(2,3))| in H_2(q)",
       "is_production_path": false,
-      "production_path_note": "Production reads m_mu/m_e from the Skein/Kashaev identity Vol(4_1)/hbar_q^2 (calibrated to CODATA, ident:lepton-mass-tower-canonical). The direct trace ratio below is NOT that path -- it is the RAW operator-level ratio, reported as a falsification reference.",
-      "ratio_mu_e_direct": "1.32164512989405715244161824645489517342350743855863503415723",
-      "CODATA_mu_e": "206.768283",
-      "miss_factor_mu": "156.447656275610466025530700576892900753108145518432037964868",
-      "ratio_tau_e_direct": "1.70105435744125607860641113906509445042461169915352198059352",
+      "production_path_note": "Production reads m_mu/m_e from the Skein/Kashaev identity Vol(4_1)/hbar_q^2 (calibrated to CODATA, conj:lepton-mass-tower-canonical). The direct trace ratio below is NOT that path -- it is the RAW operator-level ratio, reported as a falsification reference.",
+      "ratio_mu_e_direct": "1.321645129894057152441618246454895173423507438558637663392990345616971",
+      "CODATA_mu_e": "206.7682827",
+      "miss_factor_mu": "156.4476560486206385640184346571763348759911496495225495190015527108127",
+      "ratio_tau_e_direct": "1.701054357441256078606411139065094450424611699153528455240986273335541",
       "CODATA_tau_e": "3477.23",
-      "miss_factor_tau": "2044.16160176708642801263240756474522219725787241241901981727",
+      "miss_factor_tau": "2044.16160176708642801263240756474522219725787241241123921597226399322",
       "fit_flag": "NONE -- no coupling tuned; both ratios miss CODATA by ~10^2-10^3x"
     },
     "u1_framing_ladder_c1": {
       "T(2,3)": {
         "particle": "electron",
         "writhe": 3,
-        "framing_q_pow_n_c1_at_q0": "1.36755183695138518796672402990936100071109752077276381077332"
+        "framing_q_pow_n_c1_at_q0": "1.36755183695138518796672402990936100071109752077276787660590747410383"
       },
       "T(2,5)": {
         "particle": "muon",
         "writhe": 5,
-        "framing_q_pow_n_c1_at_q0": "1.68489559691622032007890931933453654876143904310339393945169"
+        "framing_q_pow_n_c1_at_q0": "1.684895596916220320078909319334536548761439043103402288316728685916254"
       },
       "T(2,7)": {
         "particle": "tau",
         "writhe": 7,
-        "framing_q_pow_n_c1_at_q0": "2.07587975519540389127881851565233872480080841124047842901098"
+        "framing_q_pow_n_c1_at_q0": "2.075879755195403891278818515652338724800808411240492829746493386192384"
       },
       "T(2,9)": {
         "particle": "T(2,9) ghost",
         "writhe": 9,
-        "framing_q_pow_n_c1_at_q0": "2.55759274694359848259100250398142520844017905503730091229061"
+        "framing_q_pow_n_c1_at_q0": "2.557592746943598482591002503981425208440179055037323724026866210905703"
       },
       "T(2,11)": {
         "particle": "T(2,11) ghost",
         "writhe": 11,
-        "framing_q_pow_n_c1_at_q0": "3.15108842063097573113437369850435938970605994337703899955712"
+        "framing_q_pow_n_c1_at_q0": "3.151088420630975731134373698504359389706059943377073350425129693928241"
       }
     },
     "lepton_electric_charge_all": -1

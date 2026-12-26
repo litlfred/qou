@@ -19,7 +19,7 @@ namespace QOU.MassTheory.Backing.AomegaFouroneDtCount
 open QOU.QBeta QOU.QBeta.StokesQZeroDTCount
 
 /-- **`thm:aomega-fourone-dt-count`.** -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/aomega-fourone-dt-count.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/aomega-fourone-dt-count.md
 theorem aomega_fourone_dt_count {Knot : Type*} [B : StokesDTBPSBridge Knot] (fourOne : Knot)
     (hGGM : -2 * B.stokesConstant fourOne = sandwich 0 1) :
     B.stokesConstant fourOne = 3 ∧ B.dtInvariant fourOne = 3 ∧ B.bpsDim fourOne = 3 := by

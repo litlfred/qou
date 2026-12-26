@@ -336,7 +336,11 @@ def run_anchors():
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print(__doc__.split("\n")[0])
     print(f"  target 4G = {mp.nstr(VOL_4G, 20)}\n")
     results = run_anchors()

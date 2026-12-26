@@ -696,9 +696,9 @@ mod tests {
         let one = FreeAlg::<usize, L>::one();
 
         // 1. Quadratic and braid relations map to 0 in TL_3(q + q^-1):
-        let quad = &(&s0 * &s0) - &(&s0.scale(&h) + &one);
+        let hecke_rel = &(&s0 * &s0) - &(&s0.scale(&h) + &one);
         let braid = &(&(&s1 * &s0) * &s1) - &(&(&s0 * &s1) * &s0);
-        assert!(tl3.reduce(&quad).is_zero());
+        assert!(tl3.reduce(&hecke_rel).is_zero());
         assert!(tl3.reduce(&braid).is_zero());
 
         // 2. Factoring through BokutShiaoHecke agrees with direct TL reduction:

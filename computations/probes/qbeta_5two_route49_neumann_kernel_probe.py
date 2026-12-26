@@ -67,8 +67,8 @@ import json
 import pathlib
 from itertools import product
 
-from mpmath import (arg, fabs, im, log, mp, mpf, nint, nstr, pi, polylog,
-                    polyroots, pslq, re)
+from mpmath import (arg, fabs, floor, im, log, mp, mpf, nint, nstr, pi, polylog,
+                    re)
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -77,16 +77,46 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import real_root_in, upper_half_root  # noqa: E402
 
 Y_CUBIC = [1, -2, 3, -1]
 EPS = [1, -1, 0]
 
 
 def roots():
-    rs = polyroots(Y_CUBIC, maxsteps=900, extraprec=3500)
-    return [[r for r in rs if im(r) > mpf(10) ** -40][0],
-            [r for r in rs if im(r) < -(mpf(10) ** -40)][0],
-            [r for r in rs if fabs(im(r)) < mpf(10) ** -40][0].real]
+    # Exact algebraic roots of y^3 - 2y^2 + 3y - 1 over Q (exact_algebraic, sdx8)
+    y1 = upper_half_root(Y_CUBIC).approx()
+    y2 = y1.conjugate()
+    y3 = real_root_in(Y_CUBIC, 0, 1).approx()
+    return [y1, y2, y3]
+
+
+def _rational_relation(r, maxcoeff, tol):
+    """Exact continued-fraction rational recognition for r (replaces 2-element pslq([r, 1]), sdx8).
+
+    By Lagrange's theorem, any rational p/q with 1 <= q <= maxcoeff and |q*r - p| < tol
+    (for tol << 1/(2*maxcoeff)) is a convergent of r. Returns [q, -p] or None.
+    """
+    n0 = int(nint(r))
+    if fabs(r - n0) < tol:
+        return [1, -n0]
+    p0, p1 = 0, 1
+    q0, q1 = 1, 0
+    x = r
+    for _ in range(250):
+        a = int(floor(x))
+        p2, q2 = a * p1 + p0, a * q1 + q0
+        if q2 > maxcoeff:
+            break
+        if fabs(q2 * r - p2) < tol:
+            return [q2, -p2]
+        rem = x - a
+        if fabs(rem) < mpf(10) ** -(mp.dps - 5):
+            break
+        x = mpf(1) / rem
+        p0, p1 = p1, p2
+        q0, q1 = q1, q2
+    return None
 
 
 def R_neumann(z, p, q):
@@ -106,7 +136,7 @@ def is_rational_multiple_of_pi(v):
     r = im(v) / pi
     if fabs(r) < mpf(10) ** -30:
         return True, [0, 0]
-    rel = pslq([r, mpf(1)], tol=mpf(10) ** -25, maxcoeff=10 ** 4, maxsteps=8000)
+    rel = _rational_relation(r, maxcoeff=10 ** 4, tol=mpf(10) ** -25)
     return bool(rel), rel
 
 
@@ -192,7 +222,7 @@ def main() -> int:
 
     # ---- G5: and it is NOT torsion -----------------------------------------
     r = arg(y1) / pi
-    rel = pslq([r, mpf(1)], tol=mpf(10) ** -30, maxcoeff=10 ** 8, maxsteps=20000)
+    rel = _rational_relation(r, maxcoeff=10 ** 8, tol=mpf(10) ** -30)
     gates.append({
         "gate": "G5",
         "claim": "R(xi) is NOT torsion in C/pi^2 Z: arg(y_1)/pi = 0.327865386528834... and PSLQ "

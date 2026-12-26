@@ -217,7 +217,7 @@ CASES = [
     # proton / neutron: zero p-n crossings, so the residuals are near-equal
     # but NOT bit-equal (string shift vs internally derived h/2). Structural.
     ("A=1 atom: the conventions coincide", "averaged-crossings",
-     3.31e-07, 3.3100000001e-07, "INDISTINGUISHABLE", 0),
+     3.31e-07, 3.31e-07 * (1 + 1e-10), "INDISTINGUISHABLE", 0),
     ("unknown label still reports the values", "who-knows",
      3.1e-3, 4.2e-6, "UNLABELLED(weighted)"),
     ("nothing measured", "averaged-crossings", None, None, "SKIPPED"),

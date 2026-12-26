@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T11:32:08.410218+00:00",
-  "commitSha": "74887971c02cd91f58e6fa5f360c19502b2a2e63",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T11:33:01.869446+00:00",
+  "commitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
   "assertions": [
     {
       "name": "toy1_geometric_unit_kernel_all_c_k_eq_neg_one",
@@ -14,7 +14,7 @@
     },
     {
       "name": "toy2_depth2_c_4_matches_fit",
-      "computed": 1.7409746223e-06,
+      "computed": "0.0000017409746223000000000000000000000000000000000000000",
       "expected": 0.0,
       "passed": true,
       "tolerance": "0.001",
@@ -22,26 +22,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 59,
   "computation": "qbeta-c-k-recursion-scaffold",
   "scriptFile": "qbeta_c_k_recursion_scaffold.py",
-  "scriptHash": "8d684dc0b6ba",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "b276cc6254e3",
+  "scriptCommitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
-    "guard_digits": 10,
+    "guard_digits": 15,
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

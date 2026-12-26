@@ -3,7 +3,7 @@
 (`qou-3l2l` & `qou-5ipv`, Linked Issue #9369).
 
 Evaluates symbolically over Q(q) (SymPy exact rational/Laurent arithmetic) and numerically
-at 80 decimal places (`mp.mp.dps = 80`, `mpmath 1.4.1`, zero `float64`, zero fitted parameters)
+at 80 decimal places (80-digit working precision via `set_compute_dps(80)`, `mpmath 1.4.1`, zero `float64`, zero fitted parameters)
 at BOTH registered substrate anchors (`q_proton` and `q_muon` via `q0_comparison`):
 
 1. Mathematical Problem 1 — Why `(3, 4)` in `[3]_q * [4]_q = [2]_q + [4]_q + [6]_q`?
@@ -57,7 +57,6 @@ set_compute_dps(80)
 
 import mpmath as mp  # noqa: E402
 from mpmath import mpf, fabs, sqrt, log, polylog, zeta  # noqa: E402
-mp.mp.dps = max(mp.mp.dps, 80)
 
 import sympy as sp  # noqa: E402
 from exact_algebraic import schwinger_branch  # noqa: E402

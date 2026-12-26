@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T17:59:18.817407+00:00",
-  "commitSha": "be5a22a1419f56f332c4daccef0de44f64abc3e6",
+  "computedAt": "2026-12-22T21:30:18.819459+00:00",
+  "commitSha": "8414948d1d4a47a0ff687ed422ea3bc82e47777c",
   "assertions": [
     {
       "name": "symbolic_split_bundle_cyclotomic_and_clasp_identities_hold",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 61,
+  "durationMs": 55,
   "computation": "meson_kaon_pion_derivation_probe",
   "scriptFile": "meson_kaon_pion_derivation_probe.py",
-  "scriptHash": "8585ce398323",
-  "scriptCommitSha": "be5a22a1419f56f332c4daccef0de44f64abc3e6",
+  "scriptHash": "3c823365468f",
+  "scriptCommitSha": "8414948d1d4a47a0ff687ed422ea3bc82e47777c",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,

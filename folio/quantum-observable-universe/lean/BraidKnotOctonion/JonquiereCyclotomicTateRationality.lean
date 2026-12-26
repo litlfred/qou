@@ -5,7 +5,7 @@ import Mathlib.Tactic
 # General Jonquière Tate-Rationality at Every Depth and Cyclotomic Root
 
 Compiled algebraic formalisation of `prop:jonquiere-cyclotomic-tate-rationality`
-over arbitrary fields of characteristic zero.
+over an arbitrary commutative `ℚ`-algebra.
 
 For a primitive `K`-th root of unity `ζ_K` and formal Tate period generator `τ`
 (representing the `2πi` period of the formal exponential, where complex
@@ -23,7 +23,7 @@ This module proves unconditionally:
 1. **`bernoulli_comp_one_sub` / `bernoulli_eval_one_sub`**: the Bernoulli
    polynomial reflection symmetry `B_n(1 - x) = (-1)^n · B_n(x)` for all `n : ℕ`.
 2. **`jonquiere_tate_rationality`**:
-   - exact factorization `jonquiereWrongParityAlg n K τ = (jonquiereTateRationalCoeff n K : F) * τ ^ n`
+   - exact factorization `jonquiereWrongParityAlg n K τ = jonquiereTateRationalCoeff n K • τ ^ n`
      separating the `ℚ`-rational Bernoulli-factorial factor from the formal Tate
      period power `τ ^ n`;
    - Galois root-inversion reciprocity between `1 / K` and `(K - 1) / K`:
@@ -105,57 +105,46 @@ noncomputable def jonquiereTateRationalCoeff (n K : ℕ) : ℚ :=
   jonquiereRationalAt n (1 / (K : ℚ))
 
 /-- Algebraic Jonquière wrong-parity monomial `-(τ^n / n!) · B_n(x)` over any
-characteristic-zero field `F`, carrying the formal Tate period `τ : F`. -/
-noncomputable def jonquiereWrongParityAlg {F : Type*} [Field F] [CharZero F]
+commutative `ℚ`-algebra `F`, carrying the formal Tate period `τ : F`. -/
+noncomputable def jonquiereWrongParityAlg {F : Type*} [CommRing F] [Algebra ℚ F]
     (n : ℕ) (x : ℚ) (τ : F) : F :=
-  -((τ ^ n / (Nat.factorial n : F)) * (((Polynomial.bernoulli n).eval x : ℚ) : F))
+  -(((n.factorial : ℚ)⁻¹ * (Polynomial.bernoulli n).eval x) • τ ^ n)
 
 /-- **Theorem (`prop:jonquiere-cyclotomic-tate-rationality`).**
-For every depth `n ≥ 2`, cyclotomic order `K ≥ 1`, characteristic-zero field `F`,
+For every depth `n ≥ 2`, cyclotomic order `K ≥ 1`, commutative `ℚ`-algebra `F`,
 and formal Tate period `τ : F`:
-1. `jonquiereWrongParityAlg n (1 / K) τ = (jonquiereTateRationalCoeff n K : F) * τ ^ n`
+1. `jonquiereWrongParityAlg n (1 / K) τ = jonquiereTateRationalCoeff n K • τ ^ n`
    (explicit `ℚ`-rationality in `ℚ · τ^n`);
 2. `jonquiereRationalAt n ((K - 1) / K) = (-1)^n * jonquiereTateRationalCoeff n K`
    (Galois conjugate-cusp parity reciprocity `ζ_K ↔ ζ_K⁻¹`);
 3. `jonquiereWrongParityAlg n ((K - 1) / K) (-τ) = jonquiereWrongParityAlg n (1 / K) τ`
    (simultaneous `τ ↦ -τ` and `1/K ↦ (K - 1)/K` conjugation invariance). -/
-theorem jonquiere_tate_rationality {F : Type*} [Field F] [CharZero F]
+theorem jonquiere_tate_rationality {F : Type*} [CommRing F] [Algebra ℚ F]
     (n K : ℕ) (_hn : 2 ≤ n) (hK : 1 ≤ K) (τ : F) :
     jonquiereWrongParityAlg n (1 / (K : ℚ)) τ
-        = (jonquiereTateRationalCoeff n K : F) * τ ^ n
+        = jonquiereTateRationalCoeff n K • τ ^ n
       ∧ jonquiereRationalAt n (((K : ℚ) - 1) / (K : ℚ))
           = (-1 : ℚ) ^ n * jonquiereTateRationalCoeff n K
       ∧ jonquiereWrongParityAlg n (((K : ℚ) - 1) / (K : ℚ)) (-τ)
           = jonquiereWrongParityAlg n (1 / (K : ℚ)) τ := by
   have hK0 : (K : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   have hsub : ((K : ℚ) - 1) / (K : ℚ) = 1 - 1 / (K : ℚ) := by
-    field_simp
+    rw [sub_div, div_self hK0]
   have hrefl :
       (Polynomial.bernoulli n).eval (((K : ℚ) - 1) / (K : ℚ))
         = (-1 : ℚ) ^ n * (Polynomial.bernoulli n).eval (1 / (K : ℚ)) := by
     rw [hsub, bernoulli_eval_one_sub]
   refine ⟨?_, ?_, ?_⟩
-  · unfold jonquiereWrongParityAlg jonquiereTateRationalCoeff jonquiereRationalAt
-    push_cast
+  · rw [jonquiereWrongParityAlg, jonquiereTateRationalCoeff, jonquiereRationalAt, ← neg_smul]
+    congr 1
     ring
   · unfold jonquiereTateRationalCoeff jonquiereRationalAt
     rw [hrefl]
     ring
-  · unfold jonquiereWrongParityAlg
-    rw [hrefl, neg_eq_neg_one_mul τ, mul_pow]
-    push_cast
-    have hsign : ((-1 : F) ^ n) * ((-1 : F) ^ n) = 1 := by
-      rw [← mul_pow]
-      norm_num
-    calc -((-1 : F) ^ n * τ ^ n / (Nat.factorial n : F) *
-            ((-1 : F) ^ n * (((Polynomial.bernoulli n).eval (1 / (K : ℚ)) : ℚ) : F)))
-        = ((-1 : F) ^ n * (-1 : F) ^ n) *
-            -(τ ^ n / (Nat.factorial n : F) *
-              (((Polynomial.bernoulli n).eval (1 / (K : ℚ)) : ℚ) : F)) := by
-          ring
-      _ = -(τ ^ n / (Nat.factorial n : F) *
-            (((Polynomial.bernoulli n).eval (1 / (K : ℚ)) : ℚ) : F)) := by
-          rw [hsign, one_mul]
+  · rw [jonquiereWrongParityAlg, jonquiereWrongParityAlg, hrefl]
+    rcases Nat.even_or_odd n with h | h
+    · rw [h.neg_one_pow, h.neg_pow, one_mul]
+    · rw [h.neg_one_pow, h.neg_pow, neg_one_mul, mul_neg, neg_smul_neg]
 
 /-- Exact rational specialization at `(n, K) = (3, 4)` (`ζ₄ = i`, Catalan depth-3
 constant): `-B₃(1/4) / 3! = -1 / 128`. -/

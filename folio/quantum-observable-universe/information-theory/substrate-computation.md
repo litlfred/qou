@@ -1,4 +1,4 @@
-Discrete time at the Planck scale replaces continuum differential equations with algebraic gate schedules in the Iwahori--Hecke algebra $H_n(q)$. Under the rank-two Ocneanu--Jones Markov weight $z = q^3/(q^2 + 1)$ of [Toffoli LP-dual stability](#prop:toffoli-lp-stability), the off-diagonal target-flip amplitudes are rational functions of the :refterm[aether parameter]{#aether-parameter} $q$ in $\mathbb{Q}(q)$ with no square-root branch:
+Discrete time at the Planck scale replaces continuum differential equations with algebraic gate schedules in the Iwahori--Hecke algebra $H_n(q)$. Under the rank-two Ocneanu--Jones Markov weight $z = q^3/(q^2 + 1)$ of [Toffoli LP-dual stability](#prop:toffoli-lp-stability), the off-diagonal target-flip amplitudes are rational functions of the :refterm[aether deformation parameter]{#aether-parameter} $q$ in $\mathbb{Q}(q)$ with no square-root branch:
 
 $$
   P_{7,6}(q) = -\frac{(q - 1)(q + 1)(q^6 + q^4 + 2q^2 + 1)}{2q(q^2 + 1)^2},

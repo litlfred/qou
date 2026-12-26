@@ -126,23 +126,10 @@ inventory entries.
 
 ## 1a. Migrate any legacy `lean.ref` shapes pulled in from upstream
 
-- **The `bun run migrate-lean-refs` alias no longer exists in qou** — it fails
-  with `Script not found "migrate-lean-refs"`. The pipeline moved to
-  `litlfred/folio-assistant` (`content/pipeline/migrate-lean-refs.ts`) and miga
-  pruned the qou aliases; AGENTS.md §0b has said so since 2026-06-23, and adds
-  that the migration is **corpus-complete** (0 legacy `decl:` shapes remain), so
-  running it is historical rather than routine.
-- What is still worth doing after every rebase is the *verification* below,
-  which needs no script: it is what would catch a legacy shape arriving from
-  upstream. If it ever reports a non-zero count, run the migration from a
-  folio-assistant checkout per that repo's docs.
-- This catches blocks that landed on `origin/main` while the branch was
-  in flight and still use the legacy `lean: { decl: "...", file? }`
-  shape (Zod will hard-fail validation on those).
-- If the script writes any files, stage and amend them into the rebase
-  result before continuing (`git add` + `git commit --amend --no-edit`
-  on the topmost integration commit, or as a follow-up commit if the
-  rebase was non-trivial).
+- The converter for the old shape, `migrate-lean-refs`, is retired (owner card,
+  2026-12-23): no block in the corpus still uses `lean: { decl: "...", file? }`.
+  A branch from before the change can still bring one in, and Zod validation
+  fails on it. Rewrite such a block by hand as `lean: { ref: "<pkg>:<Decl>" }`.
 - **Verify** no legacy shape is present (both counts must be 0):
 
   ```bash
@@ -174,8 +161,8 @@ inventory entries.
   # Expected: 0
   ```
 
-- If any check is non-zero, **do not proceed to Step 2**. Either run
-  the migration with `--write`, register the missing package in
+- If any check is non-zero, **do not proceed to Step 2**. Either
+  rewrite the block by hand, register the missing package in
   `schemas/lean-packages.ts` + root `lakefile.toml`, or
   fix the offending block before continuing.
 

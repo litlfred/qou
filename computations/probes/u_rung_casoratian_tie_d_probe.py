@@ -305,8 +305,7 @@ def _load_dnet_reg_s_series() -> list[Fraction]:
 
 def main() -> int:
     os.environ["QOU_Q0_ANCHOR"] = "proton"
-    set_compute_dps(WORK_DPS)
-    mp.mp.dps = max(int(mp.mp.dps), WORK_DPS)
+    set_compute_dps(max(int(mp.mp.dps), WORK_DPS))
     dps = int(mp.mp.dps)
 
     one = mp.mpf(1)

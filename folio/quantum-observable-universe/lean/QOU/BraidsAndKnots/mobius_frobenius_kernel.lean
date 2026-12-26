@@ -1,4 +1,3 @@
-import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic
@@ -28,7 +27,7 @@ namespace QOU.BraidsAndKnots
 ([`lem:mobius-energy-frobenius-kernel`]), separating the two reductions
 (`kernel_approaches_killing` and `killing_eq_inverse_square`). -/
 class MobiusFrobeniusKernelContext
-    (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (E : Type*) [AddCommGroup E] where
   /-- Knot filament curve `γ : K → E`. -/
   γ : K → E
@@ -46,41 +45,41 @@ class MobiusFrobeniusKernelContext
   /-- **Reduction 2 — the Frobenius pairing reduces to the `SU(2)` Killing form,
       which evaluates to the inverse squared separation.** -/
   killing_eq_inverse_square : ∀ (s t : K), γ s ≠ γ t →
-    killingKernel s t = 1 / distSq (γ s - γ t)
+    killingKernel s t = Ring.inverse (distSq (γ s - γ t))
 
 /-- **Classical limit of the Frobenius–Hopf kernel is the repulsive `1/r²`**
 ([`lem:mobius-energy-frobenius-kernel`]) — resolving declaration for `lean.ref`
 `qou:QOU.BraidsAndKnots.mobius_frobenius_kernel`. -/
 -- Ref: [leitner2026] lem:mobius-energy-frobenius-kernel, quantum-observable-universe/climax-volume-mass/mobius-energy-frobenius-kernel.md
 theorem mobius_frobenius_kernel
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {E : Type*} [AddCommGroup E]
     [ctx : MobiusFrobeniusKernelContext K E] (s t : K)
     (hst : ctx.γ s ≠ ctx.γ t) (ε : K) (hε : 0 < ε) :
     ∃ δ : K, 0 < δ ∧
       ∀ q : K, q ≠ 1 → |q - 1| < δ →
-        |ctx.K_FH q s t - 1 / ctx.distSq (ctx.γ s - ctx.γ t)| < ε := by
+        |ctx.K_FH q s t - Ring.inverse (ctx.distSq (ctx.γ s - ctx.γ t))| < ε := by
   rw [← ctx.killing_eq_inverse_square s t hst]
   exact ctx.kernel_approaches_killing s t hst ε hε
 
 /-- Degenerate `q`-independent context over `ℚ`. -/
-def inverseSquareContext : MobiusFrobeniusKernelContext ℚ ℚ where
+noncomputable def inverseSquareContext : MobiusFrobeniusKernelContext ℚ ℚ where
   γ := id
   distSq x := x ^ 2
-  K_FH := fun _ s t => 1 / (s - t) ^ 2
-  killingKernel := fun s t => 1 / (s - t) ^ 2
+  K_FH := fun _ s t => Ring.inverse ((s - t) ^ 2)
+  killingKernel := fun s t => Ring.inverse ((s - t) ^ 2)
   kernel_approaches_killing := fun _ _ _ ε hε =>
     ⟨1, one_pos, fun _ _ _ => by simpa using hε⟩
   killing_eq_inverse_square := fun _ _ _ => rfl
 
 /-- Genuinely `q`-dependent context over `ℚ`: `K_FH q s t = q * (1 / (s - t)²)`. -/
-def qDeformedMobiusFrobeniusContext : MobiusFrobeniusKernelContext ℚ ℚ where
+noncomputable def qDeformedMobiusFrobeniusContext : MobiusFrobeniusKernelContext ℚ ℚ where
   γ := id
   distSq x := x ^ 2
-  K_FH := fun q s t => q * (1 / (s - t) ^ 2)
-  killingKernel := fun s t => 1 / (s - t) ^ 2
+  K_FH := fun q s t => q * (Ring.inverse ((s - t) ^ 2))
+  killingKernel := fun s t => Ring.inverse ((s - t) ^ 2)
   kernel_approaches_killing := fun s t _ ε hε => by
-    set c : ℚ := 1 / (s - t) ^ 2
+    set c : ℚ := Ring.inverse ((s - t) ^ 2)
     have hden : (0 : ℚ) < |c| + 1 := by linarith [abs_nonneg c]
     refine ⟨ε / (|c| + 1), div_pos hε hden, fun q _ hq => ?_⟩
     have hdiff : q * c - c = (q - 1) * c := by ring

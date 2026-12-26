@@ -120,6 +120,7 @@ enough to characterise a distribution — no distributional statement is made.
 """
 from __future__ import annotations
 
+import json
 import math
 import random
 import sys
@@ -143,6 +144,7 @@ import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 import scipy.sparse as sps  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from hecke_characters import build_seminormal_matrices  # noqa: E402
 from pyhecke.atom import D_PN  # noqa: E402
 from q_parameter import q_at  # noqa: E402
@@ -153,7 +155,7 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 40
+set_compute_dps()
 _Q = q_at(mp.mp.dps)
 _H = _Q - 1 / _Q
 HF, DPN = float(_H), float(D_PN)
@@ -162,6 +164,12 @@ B_N = (0.5, 0.5, 1.0)
 ORDER, NS, A = "pnpnn", 15, 5
 NTRIAL = 12
 ALLB = list(combinations(range(A), 2))
+# Canonical-ordering |c5/c4| reference read live from sibling witness.
+REF_CANONICAL_RATIO_54 = float(
+    json.loads(
+        (HERE / "cumulant_hierarchy_does_not_converge_probe.witness.json").read_text(encoding="utf-8")
+    )["data"]["convergence"]["ratios"][2]
+)
 
 
 def qint(m):
@@ -178,6 +186,9 @@ def weights(n):
 
 
 _C: dict = {}
+_OP_T_CACHE: dict = {}
+_PREFIX_CACHE: dict = {}
+_TRM_CACHE: dict = {}
 
 
 def blocks(n):
@@ -189,21 +200,61 @@ def blocks(n):
     return _C[n]
 
 
-def trM(n, word, chunk=512):
+def _get_op_T(n, bidx, S, d, c, dd, g):
+    key = (n, bidx, c, dd, g)
+    op_t = _OP_T_CACHE.get(key)
+    if op_t is None:
+        op_t = (c * S[g] + dd * sps.identity(d, format="csr")).T.tocsr()
+        _OP_T_CACHE[key] = op_t
+    return op_t
+
+
+def _prefix_chunks(n, bidx, S, d, prefix_word, chunk):
+    key = (n, bidx, prefix_word, chunk)
+    cached = _PREFIX_CACHE.get(key)
+    if cached is not None:
+        return cached
+    ops_t = [_get_op_T(n, bidx, S, d, c, dd, g) for c, dd, g in prefix_word]
+    chunks = []
+    for s in range(0, d, chunk):
+        e = min(s + chunk, d)
+        Y = np.zeros((d, e - s))
+        Y[np.arange(s, e), np.arange(e - s)] = 1.0
+        for op_t in ops_t:
+            Y = op_t @ Y
+        chunks.append((s, e, Y))
+    _PREFIX_CACHE[key] = chunks
+    return chunks
+
+
+def trM(n, word, chunk=64, prefix_len=0):
+    wkey = (n, tuple(word))
+    cached = _TRM_CACHE.get(wkey)
+    if cached is not None:
+        return cached
     tot = 0.0
-    for wt, S in blocks(n):
+    prefix_tuple = tuple(word[:prefix_len]) if prefix_len else ()
+    tail_word = word[prefix_len:] if prefix_len else word
+    for bidx, (wt, S) in enumerate(blocks(n)):
         d = S[0].shape[0]
-        ops = [(c * S[g] + dd * sps.identity(d, format="csr")).tocsr()
-               for c, dd, g in word]
+        tail_ops_t = [_get_op_T(n, bidx, S, d, c, dd, g) for c, dd, g in tail_word]
         acc = 0.0
-        for s in range(0, d, chunk):
-            e = min(s + chunk, d)
-            X = np.zeros((e - s, d))
-            X[np.arange(e - s), np.arange(s, e)] = 1.0
-            for op in ops:
-                X = X @ op
-            acc += float(np.trace(X[:, s:e]))
+        if prefix_len:
+            for s, e, Y0 in _prefix_chunks(n, bidx, S, d, prefix_tuple, chunk):
+                Y = Y0
+                for op_t in tail_ops_t:
+                    Y = op_t @ Y
+                acc += float(np.trace(Y[s:e, :]))
+        else:
+            for s in range(0, d, chunk):
+                e = min(s + chunk, d)
+                Y = np.zeros((d, e - s))
+                Y[np.arange(s, e), np.arange(e - s)] = 1.0
+                for op_t in tail_ops_t:
+                    Y = op_t @ Y
+                acc += float(np.trace(Y[s:e, :]))
         tot += wt * acc
+    _TRM_CACHE[wkey] = tot
     return tot
 
 
@@ -239,11 +290,13 @@ def word(order, S, bo):
 
 
 def hierarchy(order, bo):
-    tf = trM(NS, word(order, set(), bo))
+    base_w = word(order, set(), bo)
+    plen = len(base_w)
+    tf = trM(NS, base_w, prefix_len=plen)
     Ls = {}
     for r in range(2, A + 1):
         for S in combinations(range(A), r):
-            Ls[S] = float(np.log(tf / trM(NS, word(order, set(S), bo))))
+            Ls[S] = float(np.log(tf / trM(NS, word(order, set(S), bo), prefix_len=plen)))
     cum = {}
     for r in range(2, A + 1):
         for S in combinations(range(A), r):
@@ -321,7 +374,7 @@ def main() -> int:
     print(f"     order one and its position relative to 1 is convention-")
     print(f"     dependent, so the hierarchy is neither demonstrably convergent")
     print(f"     nor demonstrably divergent at the only order tested.")
-    ok = ngt == 1 and min(rs) < 1 < max(rs) and abs(rs[0] - 1.3036) < 1e-3
+    ok = ngt == 1 and min(rs) < 1 < max(rs) and abs(rs[0] - REF_CANONICAL_RATIO_54) < 1e-3
     assertions.append(("A3_convergence_claim_is_not_robust", ok,
                        f"|c5/c4| > 1 in only {ngt}/{NTRIAL}, range "
                        f"{min(rs):.4f}..{max(rs):.4f}, straddling 1; the "

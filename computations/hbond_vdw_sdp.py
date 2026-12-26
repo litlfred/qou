@@ -66,7 +66,7 @@ from exact_lp import as_lp_dual_result, simplex_lp_min  # noqa: E402
 from lp_dual_solver import provenance
 from mpmath import mp  # noqa: E402
 from _precision import fmt  # noqa: E402
-mp.dps = 50
+_WORK_DPS = 70
 
 try:
     from q_parameter import q_at
@@ -102,6 +102,11 @@ def sigma1_power_traces(q: float) -> list[float]:
 
 
 def main() -> None:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("hbond-vdw-sdp", engine="python")
     q = Q0
     T = sigma1_power_traces(q)

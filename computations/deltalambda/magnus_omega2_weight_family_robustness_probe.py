@@ -93,7 +93,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+_WORK_DPS = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 #: The 2026-09-05 intra-nucleon ordering ruling (bean qou-hu1f). A source
 #: witness computed BEFORE this carries grouped-era traces, and re-weighting
@@ -115,6 +115,11 @@ WITNESSES = [
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = Q_MP
     wb = WitnessBuilder("magnus-omega2-weight-family-robustness", engine="mpmath")
     wb.set_description(

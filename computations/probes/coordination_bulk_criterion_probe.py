@@ -58,17 +58,17 @@ import mpmath as mp
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import _path_bridge  # noqa: E402, F401
 
-mp.mp.dps = 50
-TOL = mp.mpf(10) ** (-40)
 ROOT = Path(__file__).resolve().parents[2]
 GEOM = ROOT / "computations/probes/geometric_saturation_and_labelling_probe.py"
+with mp.workdps(max(50, mp.mp.dps)):
+    TOL = mp.mpf(10) ** (-40)
 
-# #6780's five analysis variants, verbatim from its recorded output
-P6780 = [("full basis, all nuclides", mp.mpf("0.363999")),
-         ("A >= 16", mp.mpf("0.570005")),
-         ("A >= 40", mp.mpf("0.582326")),
-         ("no pairing column", mp.mpf("0.402725")),
-         ("N = Z +- 1 only", mp.mpf("0.22917"))]
+    # #6780's five analysis variants, verbatim from its recorded output
+    P6780 = [("full basis, all nuclides", mp.mpf("0.363999")),
+             ("A >= 16", mp.mpf("0.570005")),
+             ("A >= 40", mp.mpf("0.582326")),
+             ("no pairing column", mp.mpf("0.402725")),
+             ("N = Z +- 1 only", mp.mpf("0.22917"))]
 
 
 def load_corpus_deltahedron():
@@ -134,6 +134,11 @@ def profile_exponent(pairs, lo=mp.mpf("0.05"), hi=mp.mpf(3)):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks: list[tuple[str, bool]] = []
     EPS = mp.mpf("2.924246314")   # #6611's derived per-bond energy, MeV; a scale only
 

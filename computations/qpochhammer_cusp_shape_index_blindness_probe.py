@@ -22,7 +22,7 @@ three are the corpus-grep discipline catching this probe.
     `tau_arch` is an ESTABLISHED corpus object and it is NOT a seed-to-shape
     map. It is the archimedean evaluation of the fibre functor, typed
     **`tau_arch = pi_inf . tau : C -> R`** -- verified at
-    `QOU/MotivesArchimedean.lean:98` and `mass-theory/vol-through-tau.lean:49`,
+    `QOU/MotivesArchimedean.lean:98` and `mass-archimedean-realisation/vol-through-tau.lean:49`,
     and catalogued in `docs/audits/2026-07-11-archimedean-functor-taxonomy.md`,
     whose TL;DR is that these objects are not functors at all. It is
     REAL-VALUED, so it cannot produce a shape with `Im z > 0`. The
@@ -36,7 +36,7 @@ three are the corpus-grep discipline catching this probe.
 
 (2) **THE CONCLUSION "THE SEED IS NOT THE SHAPE" IS ALREADY A SORRY-FREE
     THEOREM, AND ITS DOCSTRING ALREADY NAMES THESE THREE MANIFOLDS.**
-    `mass-theory/shared-denominator-cusp-holonomy.lean:178`,
+    `mass-archimedean-realisation/shared-denominator-cusp-holonomy.lean:178`,
     `seed_is_not_the_cusp_shape`, proves `shape k != (r : C)` for every real
     `r`. Its docstring: *"`m004`, `m003` and `L6a4`, and concludes the identity
     `q_0^{-k} = z_k` cannot hold. Here it follows from the conjecture itself,
@@ -203,7 +203,7 @@ TWO SMALLER CORRECTIONS TO THE RECORDED NEGATIVE
    holds for every lift.
 
 Bean qou-3kni; conjecture carrier
-folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.md.
+folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.md.
 No fit, no calibration, no q_0 derivation: q_0 enters only as the already-pinned
 substrate value, and every conclusion here is a count or an exact identity.
 """
@@ -215,7 +215,7 @@ from pathlib import Path
 
 from mpmath import almosteq, exp, j, mp, mpc, mpf, nstr, pi
 
-mp.dps = 60
+_WORK_DPS = 60
 
 ROOT = Path(__file__).resolve().parent
 WITNESS = ROOT / "snappy-cusp-seeding.witness.json"
@@ -223,7 +223,8 @@ WITNESS = ROOT / "snappy-cusp-seeding.witness.json"
 # Tolerance for matching SnapPy's output, which the witness stores to 10
 # decimal digits. Not a precision claim about this probe's arithmetic, which is
 # exact: the orbit identities below are rational/algebraic and hold at 60 dps.
-SNAPPY_TOL = mpf("1e-9")
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    SNAPPY_TOL = mpf("1e-9")
 
 
 def orbit(z):
@@ -253,6 +254,11 @@ def dihedral_angles(z):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     if not WITNESS.exists():
         print(f"MISSING: {WITNESS}")
         return 2

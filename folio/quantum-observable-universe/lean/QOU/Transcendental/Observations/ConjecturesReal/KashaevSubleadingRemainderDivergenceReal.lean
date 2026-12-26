@@ -18,6 +18,8 @@ Archimedean step: T3 kashaev_subleading_remainder_divergence_real
 namespace QOU.AppendixSurreals
 
 open SurrealField Polynomial
+universe u
+
 variable (K : Type u) [SurrealField K]
 
 

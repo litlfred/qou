@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T22:18:50.962154+00:00",
-  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T00:13:13.899741+00:00",
+  "commitSha": "6d1672e05f7f3b3bdce008789a4f5bacd3f30422",
   "assertions": [
     {
       "name": "hoefsmit_21_matches_closed_form",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1952,
+  "durationMs": 11264,
   "computation": "gamma-gamma-h3-psd-selector-probe",
   "scriptFile": "gamma_gamma_h3_psd_selector_probe.py",
-  "scriptHash": "d84fc9b55584",
-  "scriptCommitSha": "5c40b2635cbb5e96abe0ce428d8baa77d3616aa9",
+  "scriptHash": "99fca82d9b3a",
+  "scriptCommitSha": "6d1672e05f7f3b3bdce008789a4f5bacd3f30422",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -82,15 +82,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

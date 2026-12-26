@@ -45,17 +45,18 @@ def main() -> int:
     from qou_substrate.constants import q_at, q_muon_at
     from qbeta_utils import substrate_ladder_quantities, c3_target_at
     from substrate import codata_constants as C
-    # The Φ_b evaluator module sets mp.mp.dps = 35 at IMPORT time, and the
-    # substrate-regime module was validated at dps = 40 (its 10/10 battery).
-    # Import them here (after set_compute_dps()) and then re-pin dps to the
-    # validated substrate value so the contour quadrature matches the regime
-    # the b-map was checked in. (Gotcha: importing these before this line
-    # would silently drop dps to 35.)
+    # The Φ_b evaluator module sets working precision to 35 at import time, and
+    # the substrate-regime module was validated at 40 dps (its 10/10 battery).
+    # Import them first, then enter a scoped 40-dps workdps context so the
+    # contour quadrature matches the validated regime without mutating global dps.
     from phi_b_evaluator import phi_b  # noqa: E402  (validated contour evaluator)
     from phi_b_substrate_regime import b_substrate  # noqa: E402  (substrate b-map)
 
-    mp.mp.dps = 40  # validated substrate-regime working precision (arg b = +π/4)
+    with mp.workdps(40):
+        return _main(q_at, q_muon_at, substrate_ladder_quantities, c3_target_at, C, phi_b, b_substrate)
 
+
+def _main(q_at, q_muon_at, substrate_ladder_quantities, c3_target_at, C, phi_b, b_substrate) -> int:
     me = mp.mpf(str(C.M_E_MEV))
     Qcod = mp.mpf(str(C.Q_BETA_MEV))
     Vol41 = 2 * mp.clsin(2, mp.pi / 3)

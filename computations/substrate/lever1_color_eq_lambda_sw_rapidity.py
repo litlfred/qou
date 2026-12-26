@@ -30,8 +30,15 @@ d/dq f = (df/ds)/(2s).
 """
 import json
 import os
+import sys
+from pathlib import Path
 import sympy as sp
 import mpmath as mp
+
+_COMP_DIR = str(Path(__file__).resolve().parent.parent)
+if _COMP_DIR not in sys.path:
+    sys.path.insert(0, _COMP_DIR)
+from exact_algebraic import certified_real_root  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()  # q₀ is READ from the canonical source, never typed here. It was a hardcoded
@@ -72,18 +79,22 @@ def AB(qq):
     sv = mp.sqrt(qq); return f_a(sv), f_b(sv)
 
 def real_root(qq):
+    # For A = p(q) > 0, f'(x) = 3x^2 + A > 0 everywhere; unique real root in [-2, 0]
+    # isolated with certified sign change and nonzero derivative (exact_algebraic, sdx8).
     A, B = AB(qq)
-    rts = mp.polyroots([1, 0, A, B])
-    reals = [mp.re(r) for r in rts if abs(mp.im(r)) < mp.mpf("1e-20")]
-    return max(reals)
+    return certified_real_root([1, 0, A, B], -2, 0)
 
 def period(qq, kind):
-    A, B = AB(qq); e1 = real_root(qq)
-    if kind == "omega":
-        g = lambda x: 1/mp.sqrt(x**3 + A*x + B)
-    else:
-        g = lambda x: x/mp.sqrt(x**3 + A*x + B)
-    return 2*mp.quad(g, [e1, mp.inf])
+    if kind != "omega":
+        raise ValueError(f"unsupported period kind: {kind!r}")
+    A, B = AB(qq)
+    e1 = real_root(qq)
+    # Exact factoring x^3 + A*x + B = (x - e1)(x - e2)(x - e3);
+    # 2 * int_{e1}^inf dx / sqrt((x - e1)(x - e2)(x - e3)) = 4 * R_F(0, e1 - e2, e1 - e3) (DLMF 19.25.1).
+    disc = mp.sqrt(mp.mpc(-3 * e1 * e1 - 4 * A))
+    e2 = (-e1 + disc) / 2
+    e3 = (-e1 - disc) / 2
+    return mp.re(4 * mp.elliprf(0, e1 - e2, e1 - e3))
 
 # ---- validate N via the 2nd-order Picard-Fuchs ODE on the (convergent) first-kind
 # period omega=∮dx/y.  varpi=∮x dx/y is 2nd-kind (divergent naive integral), so we
@@ -111,16 +122,68 @@ negdet_q0 = negdetN_of_s(S0)
 hyperbolic = bool(mp.re(negdet_q0) > 0 and abs(mp.im(negdet_q0)) < mp.mpf("1e-20"))
 
 # ---- theta_spec = int_1^{q0} sqrt(-det N) dq = int_1^{S0} sqrt(-det N) * 2s ds ----
-def integrand_s(sv):
-    nd = negdetN_of_s(sv)
-    return mp.sqrt(nd) * 2*sv
-theta_spec = abs(mp.quad(integrand_s, [mp.mpf(1), S0]))
+def _integrate_theta_spec_series(s_lo: mp.mpf, s_hi: mp.mpf) -> mp.mpf:
+    """Certified Taylor-series integration of sqrt(-det N(s))*2s on [s_lo, s_hi] via flint.arb_series.
+
+    Since N(s) is an explicit rational function analytic on a disk around s_mid = (s_lo+s_hi)/2
+    with radius >> r = (s_hi-s_lo)/2 ~ 0.027, 80 terms give >75 certified decimal digits.
+    """
+    import flint  # noqa: PLC0415
+
+    target_dps = max(90, mp.mp.dps + 20)
+    order = 80
+    old_cap = flint.ctx.cap
+    try:
+        flint.ctx.cap = order
+        with flint.ctx.workdps(target_dps):
+            s_lo_a = flint.arb(mp.nstr(s_lo, target_dps))
+            s_hi_a = flint.arb(mp.nstr(s_hi, target_dps))
+            s_mid = (s_lo_a + s_hi_a) / 2
+            r = (s_hi_a - s_lo_a) / 2
+            ss = flint.arb_series([s_mid, flint.arb(1)])
+            s2 = ss * ss
+            s3 = s2 * ss
+            s4 = s2 * s2
+            a_s = flint.arb(2) * (s4 - s2 + 1) / (flint.arb(3) * s2) + (s2 - 1) / (flint.arb(3) * ss)
+            sm = s2 - 1
+            b_s = (
+                flint.arb(20) * (sm * sm * sm) / (flint.arb(27) * s3)
+                + flint.arb(5) * (sm * sm) / (flint.arb(9) * s2)
+                + flint.arb(5) * (ss - 1 / ss) / flint.arb(9)
+                + flint.arb(20) / flint.arb(27)
+            )
+            aq_s = a_s.derivative() / (flint.arb(2) * ss)
+            bq_s = b_s.derivative() / (flint.arb(2) * ss)
+            D_s = (flint.arb(4) * (a_s * a_s * a_s) + flint.arb(27) * (b_s * b_s)) / flint.arb(6)
+            A_s = (a_s * a_s) * aq_s / flint.arb(3) + (flint.arb(3) / flint.arb(2)) * b_s * bq_s
+            Bc_s = a_s * bq_s - (flint.arb(3) / flint.arb(2)) * aq_s * b_s
+            Cc_s = -(a_s * aq_s * b_s) / flint.arb(2) + (a_s * a_s) * bq_s / flint.arb(3)
+            fac_s = flint.arb(-1) / (flint.arb(2) * D_s)
+            n11 = fac_s * A_s
+            n12 = fac_s * Bc_s
+            n21 = fac_s * Cc_s
+            n22 = -n11
+            negdet_s = -(n11 * n22 - n12 * n21)
+            integ_s = negdet_s.sqrt() * (flint.arb(2) * ss)
+            # Exact term-by-term integral on [-r, +r]: odd terms cancel, even term k=2j gives 2*c_k*r^(k+1)/(k+1)
+            r2 = r * r
+            rk = r
+            acc = flint.arb(0)
+            for k in range(0, order - 1, 2):
+                acc += flint.arb(2) * integ_s[k] * rk / flint.arb(k + 1)
+                rk *= r2
+            return abs(mp.mpf(acc.mid().str(mp.mp.dps + 10, radius=False)))
+    finally:
+        flint.ctx.cap = old_cap
+
+
+theta_spec = _integrate_theta_spec_series(mp.mpf(1), S0)
 
 # ---- target (computed ONLY for confrontation; never fed into theta_spec) ----
 tau_binding = 3*(3*Q0**4 + 8*Q0**2 + 3)/(4*Q0*(Q0 + 1)**2)
 theta_binding = mp.acosh(tau_binding/2)
 theta_torus = 2*mp.log(Q0)
-def rel(x, y): return float(abs(x - y)/abs(y))
+def rel(x, y): return abs(x - y) / abs(y)
 
 results = {
     "q0": mp.nstr(Q0, 16), "p_q0": mp.nstr(f_a(S0), 12), "r_q0": mp.nstr(f_b(S0), 12),
@@ -136,16 +199,16 @@ results = {
     "tau_binding_target": mp.nstr(tau_binding, 12),
     "tau_from_theta_spec": mp.nstr(2*mp.cosh(theta_spec), 12),
     "tau_from_theta_spec_x2": mp.nstr(2*mp.cosh(2*theta_spec), 12),
-    "rel_theta_spec_vs_binding": rel(theta_spec, theta_binding),
-    "rel_theta_spec_x2_vs_binding": rel(2*theta_spec, theta_binding),
-    "rel_theta_spec_vs_torus": rel(theta_spec, theta_torus),
+    "rel_theta_spec_vs_binding": mp.nstr(rel(theta_spec, theta_binding), 30),
+    "rel_theta_spec_x2_vs_binding": mp.nstr(rel(2*theta_spec, theta_binding), 30),
+    "rel_theta_spec_vs_torus": mp.nstr(rel(theta_spec, theta_torus), 30),
 }
 assertions = {
     "N_trace_free_sl2": trace_free,
     "N_validated_by_PF_ode": N_validated,
     "connection_hyperbolic_on_path": hyperbolic,
-    "theta_spec_raw_matches_binding_1pct": bool(rel(theta_spec, theta_binding) < 0.01),
-    "theta_spec_x2_matches_binding_1pct": bool(rel(2*theta_spec, theta_binding) < 0.01),
+    "theta_spec_raw_matches_binding_1pct": bool(rel(theta_spec, theta_binding) < mp.mpf("0.01")),
+    "theta_spec_x2_matches_binding_1pct": bool(rel(2*theta_spec, theta_binding) < mp.mpf("0.01")),
 }
 solid = trace_free and N_validated
 hit = assertions["theta_spec_raw_matches_binding_1pct"] or assertions["theta_spec_x2_matches_binding_1pct"]
@@ -189,6 +252,8 @@ from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 # Flat `assertions` payload → stamp (not wrap_legacy) preserves it.
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
 witness["scriptFile"] = os.path.basename(__file__)
+witness["q0Anchor"] = "proton"
+witness["q0Value"] = str(Q0)
 out = os.path.join(os.path.dirname(__file__), "lever1-color-eq-lambda-sw-rapidity.witness.json")
 with open(out, "w", encoding="utf-8") as f:
     json.dump(witness, f, indent=2, default=str)

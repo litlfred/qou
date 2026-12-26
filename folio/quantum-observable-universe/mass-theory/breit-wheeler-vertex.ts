@@ -4,7 +4,7 @@ export default remark({
   label: "rem:breit-wheeler-vertex",
   title: "Breit--Wheeler vertex: photon polarisation states as Hecke generators on the exceptional divisor",
   interprets: "def:exceptional-divisor",
-  uses: ["def:vertex-operator", "def:photon"],
+  uses: ["def:vertex-operator", "def:photon", "prop:photon-polarization"],
   cites: ["kazhdan-lusztig1979"],
   tags: [
     "breit-wheeler", "photon", "polarisation",

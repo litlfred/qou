@@ -23,43 +23,43 @@
     "2": {
       "V_1": "0.792758848598899",
       "in_convergence_radius": true,
-      "m_tau_dim": 0.6748760911868021,
-      "ratio_m_tau_over_m_e": 1.1666653136864884
+      "m_tau_dim": "0.67487609118680209",
+      "ratio_m_tau_over_m_e": "1.1666653136864884"
     },
     "3": {
       "V_1": "0.7870670240305921",
       "in_convergence_radius": true,
-      "m_tau_dim": 0.6706768225700115,
-      "ratio_m_tau_over_m_e": 1.1594059943802637
+      "m_tau_dim": "0.6706768225700115",
+      "ratio_m_tau_over_m_e": "1.1594059943802636"
     },
     "4": {
       "V_1": "0.7828625118043938",
       "in_convergence_radius": true,
-      "m_tau_dim": 0.6675701509229336,
-      "ratio_m_tau_over_m_e": 1.1540354588123414
+      "m_tau_dim": "0.66757015092293359",
+      "ratio_m_tau_over_m_e": "1.1540354588123414"
     },
     "5": {
       "V_1": "0.7829093994858464",
       "in_convergence_radius": true,
-      "m_tau_dim": 0.667604817835509,
-      "ratio_m_tau_over_m_e": 1.154095387864448
+      "m_tau_dim": "0.66760481783550895",
+      "ratio_m_tau_over_m_e": "1.1540953878644481"
     },
     "6": {
       "V_1": "0.7899678256229096",
       "in_convergence_radius": true,
-      "m_tau_dim": 0.672817865569736,
-      "ratio_m_tau_over_m_e": 1.1631072376684903
+      "m_tau_dim": "0.67281786556973604",
+      "ratio_m_tau_over_m_e": "1.1631072376684905"
     }
   },
-  "timestamp": "2026-12-22T16:20:50+00:00",
+  "timestamp": "2026-12-23T02:04:35+00:00",
   "scriptFile": "t6_tau_h5_embedding_probe.py",
-  "scriptHash": "e68eb2d4bc22",
-  "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "scriptHash": "d3b992ffb0b1",
+  "scriptCommitSha": "4f2d31e2720eff59cc53ce59ac236f68a92c5226",
+  "commitSha": "4f2d31e2720eff59cc53ce59ac236f68a92c5226",
   "engine": "mpmath",
-  "computedAt": "2026-12-22T16:20:51.529237+00:00",
+  "computedAt": "2026-12-23T02:04:35.656089+00:00",
   "durationMs": 0,
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,0 +1,21 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/Knot/MilnorCrofton.lean",
+  "verdicts": {
+    "one_le_maxCount": {
+      "hash": "b6edf44310fc",
+      "pullback": {
+        "result": "unsure",
+        "evidence": "The proof uses only a linear functional with values in a linear order, but the definitions lune, Generic and maxCount are stated over a real inner product space."
+      },
+      "simpler": {
+        "result": "done",
+        "route": "take a vertex of greatest height",
+        "evidence": "The old proof walked round the polygon by induction and compared with the zero sum of the edges. At a highest vertex the edge before goes up and the edge after goes down.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

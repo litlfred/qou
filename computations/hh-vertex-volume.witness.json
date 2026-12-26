@@ -1,29 +1,26 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T07:30:41.755879+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 6,
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T03:12:32.163973+00:00",
+  "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+  "durationMs": 26,
   "computation": "hh-vertex-volume",
   "scriptFile": "hh-vertex-volume.py",
-  "scriptHash": "49846871c0fc",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "8121a3171b1c",
+  "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
   "precisionMetadata": {
-    "compute_dps": 15,
+    "compute_dps": 70,
     "output_dps": 60,
-    "guard_digits": -45,
+    "guard_digits": 10,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -34,17 +31,17 @@
   "description": "H₂ binding via per-generator 3-channel Wedderburn vertex volumes. V̂_full = w_sym·λ_sym + w_std·(z·a+b) + w_alt·λ_alt per generator.",
   "contentBlock": "def:h2-molecular-braid",
   "parameters": {
-    "q": 1.1099785827513808,
-    "w_sym": 0.1654613850336069,
-    "w_std": 0.6690772299327862,
-    "w_alt": 0.1654613850336069,
-    "E_mol_eV": 6.72932460783094
+    "q": "1.1099785827513808076",
+    "w_sym": "0.16546138503360687748",
+    "w_std": "0.66907722993278624503",
+    "w_alt": "0.16546138503360687748",
+    "E_mol_eV": "6.72932460783094"
   },
   "data": {
     "H_gen0_n_crossings": 7,
     "H_gen1_n_crossings": 5,
-    "Phi_H_isolated": -2.705321564825656,
-    "Phi_HH_unbonded": 0.9631318556677939
+    "Phi_H_isolated": "-2.7053215648256590567",
+    "Phi_HH_unbonded": "0.96313185566779311312"
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

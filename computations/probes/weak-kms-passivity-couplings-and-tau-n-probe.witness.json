@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-20T18:19:06.821375+00:00",
-  "commitSha": "bb2cf4ab709598e08489197c1da14e14d34601dd",
+  "computedAt": "2026-12-24T23:31:55.147690+00:00",
+  "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
   "assertions": [
     {
       "name": "qTwoUnit_sq_sub_one_eq_qThreeUnit",
@@ -70,7 +70,7 @@
     },
     {
       "name": "ew_fixed_point_cubic_residual_zero",
-      "computed": "0.0",
+      "computed": "5.618011625630637992587019296630411883898028006553e-96",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-80",
@@ -78,19 +78,19 @@
     },
     {
       "name": "fermi_rate_prefactor_matches_lean_alpha_v_form",
-      "computed": "0.00063686257765761419172780368456771233081088382431197",
-      "expected": "0.00063686257765761419172780368456771233081088382431197",
+      "computed": "0.00063686849636029484851095440982380505421881120125963",
+      "expected": "0.00063686849636029484851095440982380505421881120125963",
       "passed": true,
       "tolerance": "1e-80",
       "source": "WeakDecayKMSPassivityAndCouplings.neutron_lifetime_weak_bridge_derived"
     }
   ],
   "allPassed": true,
-  "durationMs": 710,
+  "durationMs": 2634,
   "computation": "weak-kms-passivity-couplings-and-tau-n-probe",
   "scriptFile": "weak_kms_passivity_couplings_and_tau_n_probe.py",
-  "scriptHash": "cc817b913dbb",
-  "scriptCommitSha": "bb2cf4ab709598e08489197c1da14e14d34601dd",
+  "scriptHash": "2f4e4eceb296",
+  "scriptCommitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -98,15 +98,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -175,31 +172,31 @@
       "tau_p_exp_lower_bound_yr": "3.6e29"
     },
     "neutron_lifetime_and_electroweak_bridge": {
-      "N_v_pred": "262.41877855438714101807548386842465358653860169634",
-      "v_weak_GeV": "246.2202156591911299576852",
-      "G_F_pred_GeV_m2": "0.00001166373348320735471069795",
+      "N_v_pred": "262.41816885860618955742983088045079629390061863184",
+      "v_weak_GeV": "246.2196435986568216065069",
+      "G_F_pred_GeV_m2": "0.00001166378768172102414460263",
       "G_F_exp_GeV_m2": "1.1663787e-5",
       "G_F_exp_unc_GeV_m2": "6.0e-12",
-      "G_F_rel_ppb": "-4588.286175432499",
+      "G_F_rel_ppb": "58.44765719269416",
       "W0_cal3_proxy": "2.530988582762484889438394",
       "f0_bare_phase_space": "1.6360991820482809078412736874370949201629916182873",
       "fC_behrens_buhring": "1.6887",
       "fC_point_dirac_bare_alpha": "1.6925567122576894946551614977999899011284552835228",
-      "tau_n_bare_s": "959.72021402566564884179222318251687584675449182631",
-      "tau_n_bare_rel_err": "0.09257765713304377145",
-      "tau_n_bare_rel_pct": "9.2577657133",
-      "tau_n_bare_z_pull": "162.640428051",
-      "tau_n_behrens_buhring_s": "929.82617229975286213201641850476236671617711940522",
-      "tau_n_behrens_buhring_rel_err": "0.058545278119026482391",
-      "tau_n_behrens_buhring_rel_pct": "5.8545278119",
-      "tau_n_behrens_buhring_z_pull": "102.8523446",
-      "tau_n_point_dirac_s": "927.70744152384549256286521116423752109613818264491",
+      "tau_n_bare_s": "959.71129491813262258823249027653627817488838159412",
+      "tau_n_bare_rel_err": "0.092567503322099980178",
+      "tau_n_bare_rel_pct": "9.25675033221",
+      "tau_n_bare_z_pull": "162.622589836",
+      "tau_n_behrens_buhring_s": "929.8175310108682852894496914093203275088668790023",
+      "tau_n_behrens_buhring_rel_err": "0.058535440586143312033",
+      "tau_n_behrens_buhring_rel_pct": "5.85354405861",
+      "tau_n_behrens_buhring_z_pull": "102.835062022",
+      "tau_n_point_dirac_s": "927.69881992526997421493857042738528807706816583856",
       "rad_corr_input": "1.03993963234",
-      "tau_n_bare_with_rad_corr_s": "922.86146635855181089962018821939273091590470639444",
-      "tau_n_behrens_buhring_with_rad_corr_s": "894.11552688642371405519465357388762783593512083882",
-      "tau_n_point_dirac_rel_pct": "5.61332439934",
-      "tau_n_9strand_bare_s": "964.26586649365099143553123574223710662856714766929",
-      "tau_n_9strand_behrens_buhring_s": "934.23023358046972624849146758815610628331060223598",
+      "tau_n_bare_with_rad_corr_s": "922.85288979578253063218810941671306644961670140604",
+      "tau_n_behrens_buhring_with_rad_corr_s": "894.107217472477124853731383668481688427067375135",
+      "tau_n_point_dirac_rel_pct": "5.61234288767",
+      "tau_n_9strand_bare_s": "964.25690514134435594004873643628193378764652490823",
+      "tau_n_9strand_behrens_buhring_s": "934.22155136268152656260532341599495176075604038948",
       "tau_n_pdg2024_s": "878.4",
       "tau_n_pdg2024_unc_s": "0.5"
     },
@@ -207,11 +204,11 @@
       "P_q_coll_pow_10": "2.175882238305602422641085e-20",
       "P_q_coll_pow_5": "1.475087196848241382850961e-10",
       "P_half_angle_pow_10": "2.190793458604450057979774e-26",
-      "G_F_mp2_sq_eq_inv_2_Nv4": "1.054363505871776378570415e-10",
-      "G_F_me2_sq": "9.275881849368615770974077e-24",
-      "ratio_P_coll_10_to_GF_mp2_sq": "2.06369266973682279e-10",
-      "ratio_P_coll_5_to_GF_mp2_sq": "1.39903096857340413",
-      "ratio_P_half_10_to_GF_me2_sq": "0.00236181690774076801"
+      "G_F_mp2_sq_eq_inv_2_Nv4": "1.054373304632651200961747e-10",
+      "G_F_me2_sq": "9.275968055072473015409267e-24",
+      "ratio_P_coll_10_to_GF_mp2_sq": "2.06367349092140606e-10",
+      "ratio_P_coll_5_to_GF_mp2_sq": "1.399017966755303",
+      "ratio_P_half_10_to_GF_me2_sq": "0.00236179495832398424"
     }
   },
   "q0Anchor": "proton",

@@ -43,5 +43,10 @@
     },
     "q0": "1.1099785827513808076",
     "allHeld": true
-  }
+  },
+  "engine": "python",
+  "computedAt": "2026-12-22T23:55:15.780990+00:00",
+  "scriptFile": "electron_mass_origin_probe.py",
+  "scriptHash": "92ae7629a47c",
+  "commitSha": "4263f0efdb341089537a5f7d27a7850d59420d16"
 }

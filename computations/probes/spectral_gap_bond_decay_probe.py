@@ -113,8 +113,8 @@ import mpmath as mp  # noqa: E402
 from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
-TOL = mp.mpf(10) ** -45
+with mp.workdps(max(50, mp.mp.dps)):
+    TOL = mp.mpf(10) ** -45
 
 ISO = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li")]
 
@@ -124,6 +124,11 @@ def fmt(x, n=9):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps if hasattr(mp, 'mp') else mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     from codata_constants import M_E_MEV as _me
     q = Q_MP
     h = q - 1 / q

@@ -138,7 +138,9 @@ def main() -> int:
     asinh_half = mp.asinh(mp.mpf(1) / 2)
     golden_ok = abs(asinh_half - mp.log(phi)) < mp.mpf(10) ** (-30)
     #   A₀ = -4 ∫₀^{ln φ} ln(2 sinh s) ds = π²/5
-    A0 = -4 * mp.quad(lambda s: mp.log(2 * mp.sinh(s)), [0, mp.log(phi)])
+    #   Exact closed form via u = e^{-2s}: int_0^a ln(2 sinh s) ds = a^2/2 + (Li_2(e^{-2a}) - pi^2/6)/2.
+    _a_lim = mp.log(phi)
+    A0 = -4 * (_a_lim ** 2 / 2 + (mp.polylog(2, mp.exp(-2 * _a_lim)) - mp.pi ** 2 / 6) / 2)
     pi2_5 = mp.pi ** 2 / 5
     a0_ok = abs(A0 - pi2_5) < mp.mpf(10) ** (-25)
     #   Landen value used in the closed form

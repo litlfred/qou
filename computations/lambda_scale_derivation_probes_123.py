@@ -191,11 +191,9 @@ def probe_3_vol_B3_vs_8G():
     out["difference"] = mp.nstr(VOL_B3_LIT - eight_G, 15)
     out["relative_diff_ppm"] = float((VOL_B3_LIT - eight_G)/eight_G * mp.mpf("1e6"))
 
-    # Compute Lobachevsky function at π/4 from definition
-    # Λ(θ) = -∫_0^θ ln(2 sin t) dt
-    # For θ = π/4:
-    from mpmath import quad, log, sin, pi
-    lobachevsky_pi_4 = -quad(lambda t: log(2*sin(t)), [mp.mpf(0), pi/4])
+    # Exact Clausen closed form for Lobachevsky function Λ(θ) = Cl_2(2θ)/2 (qou-sdx9).
+    # For θ = π/4: Λ(π/4) = Cl_2(π/2)/2.
+    lobachevsky_pi_4 = mp.clsin(2, mp.pi / 2) / 2
     out["Lobachevsky_pi_4"] = mp.nstr(lobachevsky_pi_4, 25)
     out["Catalan_G"] = mp.nstr(G, 25)
     out["Lobachevsky_vs_Catalan_relation"] = (
@@ -257,8 +255,7 @@ def main() -> int:
     for k, v in p3.items():
         print(f"  {k}: {v}")
 
-    _lobachevsky_diff = float(abs(VOL_B3_LIT - 16 * (-mp.quad(
-        lambda t: mp.log(2*mp.sin(t)), [mp.mpf(0), mp.pi/4]))))
+    _lobachevsky_diff = float(abs(VOL_B3_LIT - 16 * (mp.clsin(2, mp.pi / 2) / 2)))
     w.add_assertion(
         "probe_3_lobachevsky_matches_Vol_B3_within_1e-25",
         computed=_lobachevsky_diff,

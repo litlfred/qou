@@ -72,7 +72,7 @@
     "q0_pin": "proton",
     "dps": 70,
     "m_e_MeV": "0.51099895069",
-    "E0_MeV": "4.227483355629030624",
+    "E0_MeV": "4.2274833556290305503",
     "E0_role": "carried from the sibling #7165 probe's closed form; R5 and R6 do not use it, R3 and R4 are labelled E_0-dependent (see #7174 / qou-v8ct: a uniform factor is undecidable against a uniform bond rescaling)",
     "strands_per_nucleon": 3,
     "hardy_ramanujan_c": "4.442882938158366247",
@@ -428,17 +428,17 @@
     ]
   },
   "provenance": {
-    "headSha": "fe9fc6e52edf601209995e8fe76ba648d44ba122",
+    "headSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
     "producer": "computations/brng_multiplicity_channel_bound_probe.py",
     "bean": "qou-brng",
-    "elapsed_s": 0.222
+    "elapsed_s": 1.329
   },
   "scriptFile": "brng_multiplicity_channel_bound_probe.py",
-  "scriptHash": "7a38f0f3e172",
-  "scriptCommitSha": "unknown",
-  "commitSha": "fe9fc6e52edf601209995e8fe76ba648d44ba122",
+  "scriptHash": "99ddf4447b95",
+  "scriptCommitSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
+  "commitSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
   "engine": "python",
-  "computedAt": "2026-09-11T15:04:51.588297+00:00",
+  "computedAt": "2026-12-22T23:08:09.266645+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561",

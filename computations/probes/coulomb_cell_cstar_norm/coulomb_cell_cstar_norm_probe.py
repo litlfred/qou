@@ -44,9 +44,11 @@ checks["tr_VtV"] = str(sp.factor(G))
 gap = sp.factor(sp.simplify(q**4 + q**-4 - G))
 checks["q4_plus_qm4_minus_trVtV"] = str(gap)
 
-mp.mp.dps = 60
 from qou_substrate.constants import q_at  # proton pin (default)
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json
+
+set_compute_dps(max(60, mp.mp.dps))
 q0 = mp.mpf(q_at(60))
 hv = q0 - 1/q0
 Gv = mp.mpf(str(sp.N(G.subs(q, sp.Float(str(q0), 60)), 60)))

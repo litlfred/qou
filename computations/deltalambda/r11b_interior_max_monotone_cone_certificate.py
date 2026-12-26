@@ -53,6 +53,15 @@ from math import comb
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+for _d in (HERE.parent, HERE.parent / "substrate"):
+    _p = str(_d)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+
+set_compute_dps()
 WITNESS = HERE / "deuteron-ladder-falsification.witness.json"
 
 
@@ -62,18 +71,18 @@ def load_ladders():
     for key, Al in [("neutron_ladder_A_light_1", 1),
                     ("deuteron_ladder_A_light_2", 2),
                     ("triton_ladder_A_light_3", 3)]:
-        out[Al] = {rec["k"]: rec["miss_MeV"] for rec in w[key].values()}
+        out[Al] = {rec["k"]: mp.mpf(str(rec["miss_MeV"])) for rec in w[key].values()}
     return out
 
 
 # candidate monotone (non-decreasing in k) additive structural basis functions
 def basis(A_light):
     return {
-        "const_1":      lambda k: 1.0,
-        "alpha_count_k": lambda k: float(k),
-        "pair_C(k,2)":  lambda k: float(comb(k, 2)),
-        "triple_C(k,3)": lambda k: float(comb(k, 3)),
-        "core_alpha_kA": lambda k: float(k * A_light),
+        "const_1":       lambda k: 1,
+        "alpha_count_k": lambda k: int(k),
+        "pair_C(k,2)":   lambda k: comb(k, 2),
+        "triple_C(k,3)": lambda k: comb(k, 3),
+        "core_alpha_kA": lambda k: int(k * A_light),
     }
 
 
@@ -90,8 +99,8 @@ def main() -> int:
         interior = (m3 > m2) and (m3 > m4)
         all_interior = all_interior and interior
         falls[Al] = m4 / m3
-        print(f"  A_light={Al}: miss(2)={m2:7.3f} miss(3)={m3:7.3f} miss(4)={m4:7.3f}"
-              f"  interior_max={interior}  Δ(4−3)={m4-m3:+.3f}")
+        print(f"  A_light={Al}: miss(2)={float(m2):7.3f} miss(3)={float(m3):7.3f} miss(4)={float(m4):7.3f}"
+              f"  interior_max={interior}  Δ(4−3)={float(m4-m3):+.3f}")
 
     # (2) the separating functional φ = e_4 − e_3 : ≥0 on every non-decreasing basis fn, <0 on miss
     print("\n--- (2) Farkas certificate  φ = e_{k=4} − e_{k=3} ---")
@@ -116,16 +125,16 @@ def main() -> int:
         phi_miss = lad[Al][4] - lad[Al][3]
         sep = phi_miss < 0
         separated = separated and sep
-        print(f"    A_light={Al}:  φ(miss) = miss(4)−miss(3) = {phi_miss:+.3f} MeV  {'< 0 ⇒ SEPARATED' if sep else ''}")
+        print(f"    A_light={Al}:  φ(miss) = miss(4)−miss(3) = {float(phi_miss):+.3f} MeV  {'< 0 ⇒ SEPARATED' if sep else ''}")
     print(f"\n  ⇒ φ separates miss from the monotone cone on all three ladders: {separated}")
     print("     miss ∉ cone(non-decreasing structural counts)  — scope-(b) EXCLUSION (proved invariant:")
     print("     monotone ⇒ φ ≥ 0; the (k=3,k=4) decrease is the Farkas witness). No fit.")
 
     # (3) the fall is not a separable parity factor either (A_light-dependent)
     print("\n--- (3) the fall miss(4)/miss(3) is A_light-DEPENDENT ⇒ not a separable parity factor ---")
-    print(f"  fall ratios: A_light=1 → {falls[1]:.3f},  A_light=2 → {falls[2]:.3f},  A_light=3 → {falls[3]:.3f}")
-    fall_separable = (max(falls.values()) / min(falls.values())) < 1.15
-    print(f"  spread {max(falls.values())/min(falls.values()):.2f}× ⇒ separable parity factor: {fall_separable}")
+    print(f"  fall ratios: A_light=1 → {float(falls[1]):.3f},  A_light=2 → {float(falls[2]):.3f},  A_light=3 → {float(falls[3]):.3f}")
+    fall_separable = (max(falls.values()) / min(falls.values())) < mp.mpf("1.15")
+    print(f"  spread {float(max(falls.values())/min(falls.values())):.2f}× ⇒ separable parity factor: {fall_separable}")
 
     # (4) conclusion
     print("\n### Net (scope-(b) via explicit certificate):")
@@ -138,41 +147,37 @@ def main() -> int:
     print("    k-profile is natural. Formalize-first target = the R11-b order lemma. No fit.")
 
     ok = all_interior and cone_monotone and separated and (not fall_separable)
-    try:
-        sys.path.insert(0, str(HERE.parent / "substrate"))
-        from witness_base import WitnessBuilder
-        wb = WitnessBuilder("r11b-interior-max-monotone-cone-certificate",
-                            engine="python (exact; witness-fed R10)")
-        wb.set_description(
-            "R11-b (z2bn/round-11): Farkas certificate that the ladder-miss k=3 interior maximum is "
-            "outside the monotone additive cone. For any basis of functions non-decreasing in k "
-            "(const 1, k, C(k,2), C(k,3), k·A_light, …) the functional φ=e_{k=4}−e_{k=3} is ≥0, so "
-            "≥0 on the whole non-negative cone; but miss(4)−miss(3)<0 on all three (kα)+X ladders "
-            "(n −1.46, d −4.19, t −5.37 MeV), so φ separates the miss from the cone. This is a "
-            "scope-(b) exclusion (proved invariant monotone⇒φ≥0; the (k=3,k=4) decrease is the Farkas "
-            "witness), not a scope-(a) near-miss: the missing binding channel is necessarily "
-            "NON-monotone in k (a resonance). The fall ratio miss(4)/miss(3)=0.485/0.281/0.333 is "
-            "A_light-dependent ⇒ not a separable parity factor; with R11-a's A_light-dependent k=2 "
-            "envelope the miss is irreducibly 2D in (k,A_light). Redirects per-isotope closure to the "
-            "operator-valued branching combiner / confinement SDP; formalize-first target = the R11-b "
-            "order lemma. Consumes merged R10 witness (no recompute). No fit; magnitudes not interpreted.")
-        wb.add_data("interior_max_all_ladders", bool(all_interior))
-        wb.add_data("phi_miss_MeV", {f"A{Al}": lad[Al][4] - lad[Al][3] for Al in (1, 2, 3)})
-        wb.add_data("fall_ratio_miss4_over_miss3", {f"A{Al}": falls[Al] for Al in (1, 2, 3)})
-        wb.add_data("cone_phi_nonnegative", bool(cone_monotone))
-        wb.add_data("fall_separable_parity_factor", bool(fall_separable))
-        wb.add_assertion(
-            name="interior_max_outside_monotone_cone",
-            computed=str(int(bool(ok))), expected="1", tolerance=0,
-            source=("Farkas certificate: φ=e_{k=4}−e_{k=3} is ≥0 on every non-decreasing basis "
-                    "function hence on the whole non-negative additive cone, but φ(miss)=miss(4)−"
-                    "miss(3)<0 on all three ladders ⇒ miss ∉ monotone cone (scope-(b), proved "
-                    "invariant). The missing channel is non-monotone (resonant); the fall is "
-                    "A_light-dependent (not separable). No fit."))
-        out = wb.save()
-        print(f"\nWitness: {out}")
-    except Exception as e:
-        print(f"\n(witness skipped: {e})")
+    from witness_base import WitnessBuilder
+    wb = WitnessBuilder("r11b-interior-max-monotone-cone-certificate",
+                        engine="mpmath (exact; witness-fed R10)")
+    wb.set_description(
+        "R11-b (z2bn/round-11): Farkas certificate that the ladder-miss k=3 interior maximum is "
+        "outside the monotone additive cone. For any basis of functions non-decreasing in k "
+        "(const 1, k, C(k,2), C(k,3), k·A_light, …) the functional φ=e_{k=4}−e_{k=3} is ≥0, so "
+        "≥0 on the whole non-negative cone; but miss(4)−miss(3)<0 on all three (kα)+X ladders "
+        "(n −1.46, d −4.19, t −5.37 MeV), so φ separates the miss from the cone. This is a "
+        "scope-(b) exclusion (proved invariant monotone⇒φ≥0; the (k=3,k=4) decrease is the Farkas "
+        "witness), not a scope-(a) near-miss: the missing binding channel is necessarily "
+        "NON-monotone in k (a resonance). The fall ratio miss(4)/miss(3)=0.485/0.281/0.333 is "
+        "A_light-dependent ⇒ not a separable parity factor; with R11-a's A_light-dependent k=2 "
+        "envelope the miss is irreducibly 2D in (k,A_light). Redirects per-isotope closure to the "
+        "operator-valued branching combiner / confinement SDP; formalize-first target = the R11-b "
+        "order lemma. Consumes merged R10 witness (no recompute). No fit; magnitudes not interpreted.")
+    wb.add_data("interior_max_all_ladders", bool(all_interior))
+    wb.add_data("phi_miss_MeV", {f"A{Al}": fmt(lad[Al][4] - lad[Al][3]) for Al in (1, 2, 3)})
+    wb.add_data("fall_ratio_miss4_over_miss3", {f"A{Al}": fmt(falls[Al]) for Al in (1, 2, 3)})
+    wb.add_data("cone_phi_nonnegative", bool(cone_monotone))
+    wb.add_data("fall_separable_parity_factor", bool(fall_separable))
+    wb.add_assertion(
+        name="interior_max_outside_monotone_cone",
+        computed=str(int(bool(ok))), expected="1", tolerance=0,
+        source=("Farkas certificate: φ=e_{k=4}−e_{k=3} is ≥0 on every non-decreasing basis "
+                "function hence on the whole non-negative additive cone, but φ(miss)=miss(4)−"
+                "miss(3)<0 on all three ladders ⇒ miss ∉ monotone cone (scope-(b), proved "
+                "invariant). The missing channel is non-monotone (resonant); the fall is "
+                "A_light-dependent (not separable). No fit."))
+    out = wb.save()
+    print(f"\nWitness: {out}")
     return 0
 
 

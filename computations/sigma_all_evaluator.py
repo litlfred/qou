@@ -66,9 +66,12 @@ __all__ = [
 # Default mpmath precision when the caller does not specify their own.
 DEFAULT_DPS = 50
 
-# Per-A asymptotic decay slope (decimal digits): log10(per-A decay) ≈ -0.589.
-# Used by `precision_digits_required` / `frob_filter_required`.
-_LOG10_PER_A_DECAY = 0.5893
+# Per-A asymptotic decay slope (decimal digits): -1/2 * log10(3(q^4-1)^2/(8 q^4))
+# at canonical q_0 (≈ 0.5893). Used by `precision_digits_required` / `frob_filter_required`.
+from q_parameter import Q_MP as _Q0_DECAY  # noqa: E402
+_LOG10_PER_A_DECAY = -0.5 * math.log10(
+    float(3 * (_Q0_DECAY ** 4 - 1) ** 2 / (8 * _Q0_DECAY ** 4))
+)
 
 
 def a_exponent(A: int) -> int:
@@ -532,8 +535,8 @@ if __name__ == "__main__":
     # of full-precision symbolic evaluations, so the agreement floor is
     # dominated by f64 rounding (~1e-15) once the mpmath result is cast
     # back to float.
-    assert max_rel < 1e-14, f"closed form mismatch (max rel err {max_rel:.2e})"
-    print(f"\nMax relative error vs symbolic table: {max_rel:.2e}  (passes 1e-14)")
+    assert max_rel < 1e-14, f"closed form mismatch (max rel err {float(max_rel):.2e})"
+    print(f"\nMax relative error vs symbolic table: {float(max_rel):.2e}  (passes 1e-14)")
     print(f"Live q_0 (used for the witness below): {mp.nstr(q_hi, 20)}")
 
     # Two-step ratio identity

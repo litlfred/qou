@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-28T00:02:08.496874+00:00",
-  "commitSha": "67bc02974f51cb4f87402a3e74b24af148a89c03",
+  "computedAt": "2026-12-23T00:27:49.231090+00:00",
+  "commitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
   "assertions": [
     {
       "name": "q0_roundtrip_below_1e-80",
@@ -55,20 +55,21 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 41,
   "computation": "q0-80dps-anchor-roundtrip",
   "scriptFile": "q0_80dps_anchor_roundtrip_probe.py",
-  "scriptHash": "1f596d967e3f",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "21633c74ce52",
+  "scriptCommitSha": "e7ad01fbbdd06de49e463d6593104983e4a1fbcf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 120,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 60,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -100,8 +101,8 @@
       ],
       "roundtrip_rel_residual": "1.549e-120",
       "roundtrip_rel_residual_from_50_digit_string": "4.0224e-49",
-      "m_p_MeV_anchor": "938.27208942732424736394000000000000000000000000000103824054260056431891365449575",
-      "m_p_MeV_roundtrip": "938.27208942732424736394000000000000000000000000000103824054260056431891365449575",
+      "m_p_MeV_anchor": "938.27208942732424736394",
+      "m_p_MeV_roundtrip": "938.27208942732424736394",
       "m_p_MeV_rel_residual_vs_anchor": "1.549e-120",
       "rounds_to_Q_50_DIGIT_STR": true,
       "rounds_to_Q_MP_70": true,
@@ -158,6 +159,6 @@
     "A round trip through the defining identity checks arithmetic, not physics. The CODATA ratio is the CAL-2 input of this computation and enters no proof."
   ],
   "q0Anchor": "proton",
-  "q0AnchorReason": "certifies the canonical one-term proton pin q_at(); the two-term pin appears only in the labelled comparison block",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "certifies the canonical one-term proton pin q_at(); the two-term pin appears only in the labelled comparison block"
 }

@@ -69,8 +69,8 @@ from q_parameter import Q_50_DIGIT_STR  # noqa: E402 (bean yfvb: muon under idea
 from qou_substrate import WitnessBuilder  # noqa: E402
 from qou_substrate.precision import COMPUTE_DPS, OUTPUT_DPS  # noqa: E402
 
-mp.mp.dps = COMPUTE_DPS + 15
-TOL = mp.mpf("1e-25")
+with mp.workdps(max(COMPUTE_DPS + 15, mp.mp.dps)):
+    TOL = mp.mpf("1e-25")
 
 # Symbolic q-data
 QS = sp.Symbol("q", positive=True)
@@ -108,6 +108,11 @@ def fold_factorization(ab_pairs, z=ZS):
 
 
 def main() -> int:
+    with mp.workdps(max(COMPUTE_DPS + 15, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = mp.mpf(Q_50_DIGIT_STR)
     z0 = q0**3 / (q0**2 + 1)
     h0 = q0 - 1 / q0

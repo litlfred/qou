@@ -133,16 +133,16 @@ from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
 
-mp.mp.dps = 50
-TOL = mp.mpf(10) ** -40
+with mp.workdps(max(50, mp.mp.dps)):
+    TOL = mp.mpf(10) ** -40
 
-# (label, T, nature is bound?, nature's |B| MeV or None)
-CHANNELS = [
-    ("pp  1S0", 1, False, mp.mpf("0.10")),
-    ("nn  1S0", 1, False, mp.mpf("0.10")),
-    ("pn  1S0", 1, False, mp.mpf("0.066")),
-    ("pn  3S1", 0, True, AME_B_DEUTERON_MEV_VALIDATION),
-]
+    # (label, T, nature is bound?, nature's |B| MeV or None)
+    CHANNELS = [
+        ("pp  1S0", 1, False, mp.mpf("0.10")),
+        ("nn  1S0", 1, False, mp.mpf("0.10")),
+        ("pn  1S0", 1, False, mp.mpf("0.066")),
+        ("pn  3S1", 0, True, AME_B_DEUTERON_MEV_VALIDATION),
+    ]
 
 
 def fmt(x, n=11):
@@ -150,6 +150,11 @@ def fmt(x, n=11):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     from codata_constants import M_E_MEV as _me
     q = Q_MP
     h = q - 1 / q

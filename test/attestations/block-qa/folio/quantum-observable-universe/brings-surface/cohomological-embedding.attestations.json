@@ -177,6 +177,38 @@
         "reviewed_at": "2026-12-14T21:14:22.617Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Only change (line 16): the dated history parenthesis '(Corrected 2026-12-04 ... Lean QOU.BringsSurface.TorusEvaluationBlockRank)' moved to a .ts authorNote (paper keeps no construction history). Item (iii) still states the rank-at-most-4 bound and non-spanning, matching cohomological_embedding_statement in cohomological-embedding.lean:115-127 (rank_le_four_of_support). Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "cc441d6d77bd",
+          "ts": "1edba8ae9f57",
+          "lean": "0f53f92ffdca",
+          "lean_statement": "690f645aaf0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
+        "notes": "RT-3 pass 47 fix (owner card 2026-12-23 'Fix all, one PR'): statement wording corrected and re-read against its Lean; the Lean is unchanged and proves what the statement now says."
+      },
+      {
+        "field_hash": {
+          "md": "cc441d6d77bd",
+          "ts": "1edba8ae9f57",
+          "lean": "0f53f92ffdca",
+          "lean_statement": "690f645aaf0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
+        "notes": "RT-3 pass 47 fix (owner card 2026-12-23 'Fix all, one PR'): (ii) now assumes p does not divide r; (iii) is restricted to g <= 5. The Lean proves the rank bound for the block matrix of g = 4 (4 two-strand rows, 2 three-strand rows); for g <= 5 the same block argument applies with one more two-strand row, whose block still has 2 columns. Items (ii) and (iv) match the Lean."
       }
     ],
     "milnor-amalgamated-flow": [

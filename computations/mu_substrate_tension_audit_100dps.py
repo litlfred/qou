@@ -95,33 +95,37 @@ def vol_4_1_mathlib(dps: int) -> "mp.mpf":
     (bean qou-zdz5); m_p_borromean_verification_50dps.py, which this note
     used to name as an offender, was fixed earlier and reads 2*Cl_2(pi/3).
     """
-    mp.mp.dps = dps + 5
-    return 2 * mp.clsin(2, mp.pi / 3)
+    with mp.workdps(dps + 5):
+        return 2 * mp.clsin(2, mp.pi / 3)
 
 
 def m_mu_predicted(q, m_e, dps: int) -> "mp.mpf":
     """m_μ_pred = m_e · Vol(4_1) / ℏ_q²; ℏ_q = 1 - q⁻¹."""
-    mp.mp.dps = dps + 5
-    vol = vol_4_1_mathlib(dps)
-    hbar_q = 1 - 1 / q
-    return m_e * vol / hbar_q ** 2
+    with mp.workdps(dps + 5):
+        vol = vol_4_1_mathlib(dps)
+        hbar_q = 1 - 1 / q
+        return m_e * vol / hbar_q ** 2
 
 
 def invert_for_q0(m_mu_target, m_e, dps: int) -> "mp.mpf":
     """Find q satisfying m_μ_target = m_e · Vol(4_1) / ℏ_q²."""
-    mp.mp.dps = dps + 5
-    vol = vol_4_1_mathlib(dps)
-    # m_mu / m_e = vol / (1 - 1/q)^2  =>  (1 - 1/q)^2 = vol·m_e/m_mu
-    rhs = vol * m_e / m_mu_target
-    hbar_q = mp.sqrt(rhs)  # positive root; q > 1 means 0 < 1-1/q < 1
-    # 1 - 1/q = hbar_q  =>  q = 1/(1 - hbar_q)
-    return 1 / (1 - hbar_q)
+    with mp.workdps(dps + 5):
+        vol = vol_4_1_mathlib(dps)
+        # m_mu / m_e = vol / (1 - 1/q)^2  =>  (1 - 1/q)^2 = vol·m_e/m_mu
+        rhs = vol * m_e / m_mu_target
+        hbar_q = mp.sqrt(rhs)  # positive root; q > 1 means 0 < 1-1/q < 1
+        # 1 - 1/q = hbar_q  =>  q = 1/(1 - hbar_q)
+        return 1 / (1 - hbar_q)
 
 
 def main() -> int:
     set_compute_dps(100)
     DPS = 100
-    mp.mp.dps = DPS + 10
+    with mp.workdps(max(DPS + 10, mp.mp.dps)):
+        return _main(DPS)
+
+
+def _main(DPS: int) -> int:
 
     w = WitnessBuilder("mu-substrate-tension-audit-100dps", engine="python")
     w.set_description(

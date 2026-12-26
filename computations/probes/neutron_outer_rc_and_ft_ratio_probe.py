@@ -78,7 +78,13 @@ def gbar(M: mp.mpf, Em: mp.mpf) -> mp.mpf:
     one = mp.mpf(1)
     w = lambda E: mp.sqrt(E * E - one) * E * (Em - E) ** 2  # noqa: E731
     num = mp.quad(lambda E: w(E) * sirlin_g(M, Em, E), [one, Em])
-    den = mp.quad(w, [one, Em])
+    # Exact Fermi phase-space integral: int_1^{Em} sqrt(E^2 - 1) E (Em - E)^2 dE
+    # = ((2 Em^4 - 9 Em^2 - 8) sqrt(Em^2 - 1) + 15 Em log(Em + sqrt(Em^2 - 1))) / 60.
+    p_m = mp.sqrt(Em * Em - one)
+    den = (
+        (2 * Em ** 4 - 9 * Em ** 2 - 8) * p_m
+        + 15 * Em * mp.log(Em + p_m)
+    ) / mp.mpf(60)
     return num / den
 
 

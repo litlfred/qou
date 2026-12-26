@@ -7,9 +7,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # QOU.Archimedean.trace_ratio_observable
 
-The physical observable: ratio of Markov-traced generator volumes.
-The beta-decay matrix element squared is proportional to the product
-of |V_i^par / V_i^dau|^2 over affected generators i ≤ p.
+Cancellation in the ratio of parent and daughter Markov traces: the squared
+ratio is the product of |V_i^par / V_i^dau|^2 over affected generators i ≤ p.
+It is not the decay matrix element (`QOU.Nuclear.VolumeRatioReciprocity`).
 
 LaTeX label: `prop:trace-ratio-observable`
 
@@ -49,13 +49,12 @@ theorem generator_cancellation (V_par V_dau : ℕ → ℝ) (i p : ℕ)
     (V_par i / V_dau i) ^ 2 = 1 := by
   rw [heq, div_self hne, one_pow]
 
-/-- The trace ratio observable: the beta-decay matrix element squared
-    is proportional to the product of volume ratios over affected
-    generators, times the Skein amplitude squared.
+/-- The trace ratio: the full product of squared volume ratios equals the
+    product over the affected generators,
 
-    |M_q|² ∝ |skein_amp|² · ∏_{i=0}^{p} |V̂_i^par / V̂_i^dau|².
+    ∏_{i=0}^{A} |V̂_i^par / V̂_i^dau|² = ∏_{i=0}^{p} |V̂_i^par / V̂_i^dau|².
 
-    This is the main proposition: the exponential growth of individual
+    The exponential growth of individual
     Markov traces cancels in the ratio, leaving a finite product over
     only the generators affected by the nucleon conversion. -/
 -- Ref: [leitner2026] Ch. 7, §trace-ratio-observable

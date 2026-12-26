@@ -14,9 +14,10 @@ for _p in (HERE.parents[1] / "substrate", HERE.parents[1]):
     sys.path.insert(0, str(_p))
 from tetrahedral_3d_simplicial_binding import hahn_exton_on_lattice as H  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps(max(40, mp.mp.dps))
 out, ok = {}, True
 for step in (Q_50_DIGIT_STR, "1.5", "2", "3"):
     p = 1 / mp.mpf(step)

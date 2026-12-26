@@ -48,6 +48,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 
+import flint  # noqa: E402
 import sympy as sp  # noqa: E402
 from mpmath import mp  # noqa: E402
 
@@ -58,7 +59,6 @@ from nz_gluing_from_braid_monodromy_probe import (  # noqa: E402
 from two_bridge_layered_nz_probe import pillowcase_layers, glue_layers  # noqa: E402
 
 set_compute_dps()
-mp.dps = 50
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -257,29 +257,121 @@ def _curve_solver(tets, erows, lam_row):
     """Newton solver for the shapes at a prescribed λ-holonomy ℓ = e^s: the independent edge rows
     plus H(λ) = ℓ. Returns solve_at(s, z_guess) → shapes or None (degenerate / not converged)."""
     N = len(tets)
-    zs = sp.symbols(f"y0:{N}")
     base, chosen = [], []
     for r in erows:
         trial = base + [list(r[0]) + list(r[1])]
         if sp.Matrix(trial).rank() > (sp.Matrix(base).rank() if base else 0):
             base = trial; chosen.append(r)
     chosen = chosen[:N - 1]
-    lsym = sp.symbols("ell")
-    eqs = [rect_expr(r, zs) - 1 for r in chosen] + [rect_expr(lam_row, zs) - lsym]
-    f = sp.lambdify([*zs, lsym], eqs, "mpmath")
+    eq_rows = list(chosen) + [lam_row]
 
     def solve_at(s_, z_guess):
         ell = mp.exp(s_)
-        try:
-            sol = mp.findroot(lambda *v: f(*v, ell), z_guess, tol=mp.mpf(10) ** -40, maxsteps=40)
-        except (ValueError, ZeroDivisionError, TypeError, IndexError):
+        work_dps = max(70, mp.dps) + 15
+        out_s = work_dps - 5
+
+        def _eval_f(z, rhs_a, one):
+            F_list, P_list = [], []
+            max_res = flint.arb(0)
+            for (a_, b_, sgn), rhs in zip(eq_rows, rhs_a):
+                P = flint.acb(sgn)
+                for j in range(N):
+                    aj, bj = a_[j], b_[j]
+                    if aj:
+                        P = P * (z[j] ** aj)
+                    if bj:
+                        P = P * ((one - z[j]) ** bj)
+                res = P - rhs
+                abs_r = abs(res)
+                if abs_r > max_res:
+                    max_res = abs_r
+                P_list.append(P)
+                F_list.append(res)
+            return F_list, P_list, max_res
+
+        def _run_newton(z_init, ell_a, maxsteps, tol_exp, damped=False):
+            one = flint.acb(1)
+            half = flint.arb("0.5")
+            tol = flint.arb(10) ** (-tol_exp)
+            tiny = flint.arb(10) ** (-14)
+            huge = flint.arb(10) ** 15
+            rhs_a = [one] * (N - 1) + [ell_a]
+            z = list(z_init)
+            for _ in range(maxsteps):
+                if any(abs(zj) < tiny or abs(one - zj) < tiny or abs(zj) > huge or not zj.is_finite() for zj in z):
+                    return None
+                F_list, P_list, max_res = _eval_f(z, rhs_a, one)
+                if max_res < tol:
+                    return z
+                inv_z = [one / zj for zj in z]
+                inv_1mz = [one / (one - zj) for zj in z]
+                F_vec = [[r] for r in F_list]
+                J_rows = [
+                    [P_list[i] * (eq_rows[i][0][j] * inv_z[j] - eq_rows[i][1][j] * inv_1mz[j]) for j in range(N)]
+                    for i in range(N)
+                ]
+                try:
+                    step = flint.acb_mat(J_rows).solve(flint.acb_mat(F_vec))
+                except ZeroDivisionError:
+                    return None
+                if not damped:
+                    nxt = []
+                    for j in range(N):
+                        val = z[j] - step[j, 0]
+                        if not val.is_finite():
+                            return None
+                        nxt.append(flint.acb(val.real.mid(), val.imag.mid()))
+                    z = nxt
+                else:
+                    scale = flint.arb(1)
+                    accepted = None
+                    for _bt in range(8):
+                        cand = []
+                        ok = True
+                        for j in range(N):
+                            val = z[j] - scale * step[j, 0]
+                            if not val.is_finite() or abs(val) < tiny or abs(one - val) < tiny or abs(val) > huge:
+                                ok = False
+                                break
+                            cand.append(flint.acb(val.real.mid(), val.imag.mid()))
+                        if ok:
+                            _, _, cand_res = _eval_f(cand, rhs_a, one)
+                            if cand_res < max_res or _bt == 7:
+                                accepted = cand
+                                break
+                        scale = scale * half
+                    if accepted is None:
+                        return None
+                    z = accepted
             return None
-        z = [sol[j] for j in range(N)]
-        if any(abs(zj) < mp.mpf(10) ** -8 or abs(zj - 1) < mp.mpf(10) ** -8 or abs(zj) > mp.mpf(10) ** 8 for zj in z):
+
+        with flint.ctx.workdps(30):
+            ell_lo = flint.acb(mp.nstr(mp.re(ell), 28), mp.nstr(mp.im(ell), 28))
+            z0_lo = [flint.acb(mp.nstr(mp.re(zj), 28), mp.nstr(mp.im(zj), 28)) for zj in z_guess]
+            z_lo = _run_newton(z0_lo, ell_lo, maxsteps=35, tol_exp=16, damped=False)
+            if z_lo is None:
+                z_lo = _run_newton(z0_lo, ell_lo, maxsteps=55, tol_exp=16, damped=True)
+        if z_lo is None:
             return None
-        if max(abs(e) for e in f(*z, ell)) > mp.mpf(10) ** -30:
+        with flint.ctx.workdps(work_dps):
+            ell_hi = flint.acb(mp.nstr(mp.re(ell), work_dps), mp.nstr(mp.im(ell), work_dps))
+            z0_hi = [flint.acb(zj.real.mid().str(28, radius=False), zj.imag.mid().str(28, radius=False)) for zj in z_lo]
+            z_hi = _run_newton(z0_hi, ell_hi, maxsteps=12, tol_exp=max(50, mp.dps), damped=False)
+            if z_hi is None:
+                return None
+            z_mp = [
+                mp.mpc(
+                    mp.mpf(zj.real.mid().str(out_s, radius=False)),
+                    mp.mpf(zj.imag.mid().str(out_s, radius=False)),
+                )
+                for zj in z_hi
+            ]
+        if any(abs(zj) < mp.mpf(10) ** -8 or abs(zj - 1) < mp.mpf(10) ** -8 or abs(zj) > mp.mpf(10) ** 8 for zj in z_mp):
             return None
-        return z
+        res_mp = [rect_eval(r, z_mp) - 1 for r in chosen] + [rect_eval(lam_row, z_mp) - ell]
+        if max(abs(e) for e in res_mp) > mp.mpf(10) ** -30:
+            return None
+        return z_mp
     return solve_at
 
 
@@ -524,12 +616,32 @@ def _nullvec_int(pts, monos, term):
         row = [term(t, i, j) for (i, j) in monos]
         m = max(abs(v) for v in row)
         rows.append([v / m for v in row])
-    A = mp.matrix(rows)
-    U, S, V = mp.svd_c(A)
-    sv = [S[k] for k in range(len(monos))]
-    if not (sv[-1] < mp.mpf(10) ** -30 * sv[0] and sv[-1] < mp.mpf(10) ** -8 * sv[-2]):
-        return None
-    vec = [mp.conj(V[len(monos) - 1, k]) for k in range(len(monos))]
+    m_rows = len(rows)
+    n_cols = len(monos)
+    wd = max(160, 2 * mp.dps + 20)
+    src_dps = max(75, mp.dps + 5)
+    with flint.ctx.workdps(wd):
+        A_fl = flint.acb_mat([
+            [flint.acb(mp.nstr(mp.re(v), src_dps), mp.nstr(mp.im(v), src_dps)) for v in r]
+            for r in rows
+        ])
+        AH_fl = flint.acb_mat([[A_fl[i, j].conjugate() for i in range(m_rows)] for j in range(n_cols)])
+        G_fl = AH_fl * A_fl
+        E_fl, V_fl = G_fl.eig(right=True, algorithm="approx")
+        eigs_mp = [mp.mpf(E_fl[k].real.mid().str(wd - 10, radius=False)) for k in range(n_cols)]
+        order = sorted(range(n_cols), key=lambda k: eigs_mp[k], reverse=True)
+        sv = [mp.sqrt(max(mp.mpf(0), eigs_mp[k])) for k in order]
+        if not (sv[-1] < mp.mpf(10) ** -30 * sv[0] and sv[-1] < mp.mpf(10) ** -8 * sv[-2]):
+            return None
+        idx_min = order[-1]
+        out_s = max(75, mp.dps + 5)
+        vec = [
+            mp.mpc(
+                mp.mpf(V_fl[k, idx_min].real.mid().str(out_s, radius=False)),
+                mp.mpf(V_fl[k, idx_min].imag.mid().str(out_s, radius=False)),
+            )
+            for k in range(n_cols)
+        ]
     piv = max(range(len(vec)), key=lambda k: abs(vec[k]))
     vec = [v / vec[piv] for v in vec]
     for den in range(1, 201):

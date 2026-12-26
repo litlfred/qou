@@ -46,7 +46,7 @@ AGENTS.md has RETIRED as the base (owner ruling 2026-09-08).  So the line
 carries no content the corpus still stands behind, and reads as a second,
 independent definition of `E_0` when it is not one.
 
-NO-FLOAT64: mpmath `mp.dps = 60` throughout; `float` appears nowhere.
+NO-FLOAT64: mpmath at 60 dps throughout; `float` appears nowhere.
 
 Run:  python3 computations/audits/step11_qbeta_e0_circularity_probe.py
 """
@@ -62,7 +62,7 @@ sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 
 from mpmath import mp  # noqa: E402
 
-mp.dps = 60
+_WORK_DPS = 60
 
 from qou_substrate.constants import (  # noqa: E402
     M_E_MEV,
@@ -78,7 +78,8 @@ CHECKS = 0
 # probe carried the literal `0.7823334` copied out of AGENTS.md prose; the live
 # table has `0.7823334093099085`, 1.2e-8 relative away, which moves the fourth
 # significant figure of every percentage below.
-QB_CODATA = mp.mpf(str(Q_NEUTRON_MEV))
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    QB_CODATA = mp.mpf(str(Q_NEUTRON_MEV))
 
 
 def check(ok: bool, label: str, detail: str = "") -> None:
@@ -95,16 +96,16 @@ def check(ok: bool, label: str, detail: str = "") -> None:
 # `Q` is a float64; `mpf(str(Q))` would launder 17 digits into a 60-dps
 # computation and the f64-into-mpmath gate correctly flags it.  `Q_50_DIGIT_STR`
 # is the exact decimal the corpus publishes for the proton pin.
-q = Q_MP  # 70 digits, derived by q_at; mpf(Q_50_DIGIT_STR) caps at 50
-m_e = mp.mpf(str(M_E_MEV))
-hbar_q = 1 - 1 / q
-h = q - 1 / q
-dnet = h * (h - 2) / 2                       # the cheat sheet's free-neutron Delta(net)
-
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
-E0_lept = _qbeta_e0.order_zero_scaled(m_e, q)                # step 9, leptonic
-E0_tower = E0_lept / (1 - hbar_q**2)         # production, tower-summed (ruled 2026-09-05)
-E0_had = QB_CODATA / abs(dnet)               # step 9, hadronic -- Q_beta inverted
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    q = Q_MP  # 70 digits, derived by q_at; mpf(Q_50_DIGIT_STR) caps at 50
+    m_e = mp.mpf(str(M_E_MEV))
+    hbar_q = 1 - 1 / q
+    h = q - 1 / q
+    dnet = h * (h - 2) / 2                       # the cheat sheet's free-neutron Delta(net)
+    E0_lept = _qbeta_e0.order_zero_scaled(m_e, q)                # step 9, leptonic
+    E0_tower = E0_lept / (1 - hbar_q**2)         # production, tower-summed (ruled 2026-09-05)
+    E0_had = QB_CODATA / abs(dnet)               # step 9, hadronic -- Q_beta inverted
 
 
 def section1() -> None:
@@ -137,14 +138,14 @@ def section2() -> None:
         "The MATHEMATICAL content is that it is the same number -- E0_had was\n"
         "obtained by dividing that number by |dnet| -- so step 11 recovers its\n"
         "own input and there is no derivation here to be right or wrong.  The\n"
-        "agreement to rounding at mp.dps = 60 is NOT the evidence; the exact\n"
+        "agreement to rounding at 60 dps is NOT the evidence; the exact\n"
         "algebra below is.",
     )
 
     # And it is convention-independent: ANY nonzero Delta gives the same identity.
     #
     # Demonstrated over EXACT RATIONALS, not in mpmath.  A first version of this
-    # asserted bit-equality at mp.dps = 60 for an arbitrary Delta and FAILED on
+    # asserted bit-equality at 60 dps for an arbitrary Delta and FAILED on
     # pi/10 -- correctly, because `|d| * (Q/|d|) == Q` bit-for-bit is a claim
     # about the ARITHMETIC, not about the mathematics: whether the division
     # round-trips depends on the last digit of Q.  The
@@ -231,6 +232,11 @@ def section4() -> None:
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("step 11 Q_beta / E_0 circularity probe")
     print("=" * 72)
     section1()

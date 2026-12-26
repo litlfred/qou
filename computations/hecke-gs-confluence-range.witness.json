@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-15T23:45:27.457281+00:00",
-  "commitSha": "e696746eb44cde11c02ae2a45b78fb506d15d6d5",
+  "computedAt": "2026-12-22T20:48:49.941351+00:00",
+  "commitSha": "658a23a27e08db02e4d7a75531d14d2b8edab5d5",
   "assertions": [
     {
       "name": "compositions_failing_to_reduce_any_rank",
@@ -42,30 +42,39 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9841,
+  "durationMs": 19320,
   "computation": "hecke-gs-confluence-range",
   "scriptFile": "hecke_gs_confluence_range.py",
-  "scriptHash": "4123a3ae7bcb",
-  "scriptCommitSha": "871c16193b8158258eefb76e71d4e43fd34e3b97",
+  "scriptHash": "42cbcda987ec",
+  "scriptCommitSha": "658a23a27e08db02e4d7a75531d14d2b8edab5d5",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/hecke_gs_confluence_range.py"
+    ],
+    "reproduce": "python3 -u computations/hecke_gs_confluence_range.py"
   },
   "description": "Every overlap and inclusion composition of the Bokut-Shiao-completed Hecke rewriting system reduces to zero at every rank from 2 to 12, and the Bokut-Shiao-against-Bokut-Shiao corner obeys two exact closed-form regimes in the two depths. Exact over Z[h], h = q - q^-1; no float is formed.",
   "parameters": {
     "n_min": 2,
     "n_max": 12,
     "deformation_symbol": "h = q - q^{-1}",
-    "lean_module": "UGB.GrobnerShirshov.HeckeCompletion",
+    "lean_module": "QOU.GrobnerShirshov.HeckeCompletion",
     "corner_formula_a_le_b": "2ab - a^2 + 5a + 1 steps, 2 quadratic",
     "corner_formula_a_gt_b": "b^2 + 3b + 5 steps, 0 quadratic",
     "stabilisation_threshold": "a = b + 2"

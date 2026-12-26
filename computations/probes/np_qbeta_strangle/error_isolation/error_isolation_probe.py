@@ -19,11 +19,12 @@ import json
 from qou_substrate.witness import atomic_write_json
 from pathlib import Path
 
-from mpmath import mp, mpf, log, sqrt, atan, catalan, quad, nstr
+from mpmath import mp, mpf, log, sqrt, atan, acosh, catalan, nstr
 
 import qou_substrate.constants as C
+from qou_substrate.precision import set_compute_dps
 
-mp.dps = 60
+set_compute_dps(max(60, mp.dps))
 HERE = Path(__file__).resolve().parent
 
 q = mpf(C.Q_50_DIGIT_STR)           # proton pin
@@ -155,8 +156,9 @@ def needed(route, D_target, em=mpf(0)):
 
 # ---------------------------------------------------------------- tau_n phase space (Fermi fn = 1)
 def f_ps(D):
+    """Exact Fermi phase-space integral int_1^{W0} sqrt(W^2-1) W (W0-W)^2 dW (Wilkinson 1982; qou-sdx9)."""
     W0 = D / me
-    return quad(lambda W: sqrt(W**2 - 1) * W * (W0 - W)**2, [1, W0])
+    return ((2 * W0 ** 4 - 9 * W0 ** 2 - 8) * sqrt(W0 ** 2 - 1)) / 60 + (W0 / 4) * acosh(W0)
 
 
 f_meas = f_ps(D_meas)

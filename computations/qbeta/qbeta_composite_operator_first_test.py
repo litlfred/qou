@@ -172,19 +172,19 @@ def main() -> int:
 
     results = {}
     any_pass = False
-    best_err_ppm = float("inf")
+    best_err_ppm = mp.inf
     best_name = None
 
     for name, formula in candidates.items():
         try:
             value = formula(q_mp)
-            err_ppm = float(abs(value - target_c3) / abs(target_c3) * 1e6)
-            ok = err_ppm <= 10.0
-            err_str = f"{err_ppm:>12.2f} ppm"
+            err_ppm = abs(value - target_c3) / abs(target_c3) * mpf("1e6")
+            ok = bool(err_ppm <= mpf(10))
+            err_str = f"{float(err_ppm):>12.2f} ppm"
             status = "PASS" if ok else "FAIL"
         except Exception as e:
             value = mpf("nan")
-            err_ppm = float("inf")
+            err_ppm = mp.inf
             ok = False
             err_str = "ERROR"
             status = f"ERROR: {e}"
@@ -194,7 +194,7 @@ def main() -> int:
 
         results[name] = {
             "computed": mp.nstr(value, 30) if not mp.isnan(value) else "nan",
-            "err_ppm": err_ppm,
+            "err_ppm": mp.nstr(err_ppm, 30) if mp.isfinite(err_ppm) else "inf",
             "passed": ok,
         }
         if ok:
@@ -207,7 +207,7 @@ def main() -> int:
     print("=" * 76)
     print(" VERDICT")
     print("=" * 76)
-    print(f"  Best candidate: {best_name}  ({best_err_ppm:.2f} ppm)")
+    print(f"  Best candidate: {best_name}  ({float(best_err_ppm):.2f} ppm)")
     print()
     if any_pass:
         print("  POSITIVE — at least one 2-factor composite operator matches within 10")
@@ -247,11 +247,11 @@ def main() -> int:
     wb.add_data("candidates_tested", list(candidates.keys()))
     wb.add_data("per_candidate_results", results)
     wb.add_data("best_candidate_name", best_name)
-    wb.add_data("best_candidate_err_ppm", best_err_ppm)
+    wb.add_data("best_candidate_err_ppm", mp.nstr(best_err_ppm, 30))
     wb.add_data("any_candidate_passes_10_ppm", any_pass)
     wb.add_data("interpretation", (
         f"Composite-operator first-test (6 candidates). Best: '{best_name}' at "
-        f"{best_err_ppm:.2f} ppm. "
+        f"{float(best_err_ppm):.2f} ppm. "
         + ("POSITIVE — composite candidate identified; scaffold matching infra."
            if any_pass else
            "NEGATIVE — simple 2-factor product space exhausted. Search becomes "

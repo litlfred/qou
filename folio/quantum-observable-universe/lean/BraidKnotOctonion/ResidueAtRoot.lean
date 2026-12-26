@@ -23,7 +23,7 @@ Habiro ring and its cyclotomic projections are constructed in
 `QHabiro.instResidueAtRoot`.  The open part of the conjecture
 (membership of `Φ_q · tr_{M,ℓ}` in the Habiro ring) is not encoded here.  The proposition `prop:residue-at-root` is stated
 *conditionally* on this class (content-block sibling
-`mass-theory/residue-at-root.lean`, theorem
+`mass-archimedean-realisation/residue-at-root.lean`, theorem
 `residue_isRingHom_of_residueAtRoot`).
 
 LaTeX label: `conj:gs-residue-at-root-existence` (the class);

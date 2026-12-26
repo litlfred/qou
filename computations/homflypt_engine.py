@@ -48,7 +48,7 @@ from itertools import product as cart_product
 from pathlib import Path
 from typing import Optional
 from _precision import set_compute_dps  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+from qou_substrate.constants import Q_MP as Q0_PROTON_MP  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -688,20 +688,24 @@ def _homflypt_nstrand_numerical(braid_word, n_strands, v, z, q):
         # writhe KEPT). Prefer it for any new HOMFLY consumer. Background:
         # docs/audits/2026-06-04-hidden-fitting-verification-gap-mass-binding-walkthrough.md §2e/§4.2.
         from wedderburn_jones_markov import y_lambda_at
-        y_vals = y_lambda_at(n, q_val=float(q))
-        tr_M_beta = 0.0
-        tr_M_id = 0.0
+        q_mp = mp.mpmathify(q)
+        q_str = mp.nstr(q_mp, 55, strip_zeros=False)
+        y_vals = y_lambda_at(n, q_val=q_mp)
+        tr_M_beta = mp.mpf(0)
+        tr_M_id = mp.mpf(0)
         for lam in partitions_of(n):
             shape = list(lam)
-            chi_val = chi_lambda_braid(shape, hc_word)
+            chi_val = mp.mpf(str(chi_lambda_braid(
+                shape, hc_word, q_value=q_str, precision="mpfr_50dps")))
             # Identity braid: trace = classical dimension f^λ
-            chi_id_val = chi_lambda_braid(shape, [])
-            y_raw = y_vals.get(lam, y_vals.get(tuple(shape), 0))
-            y = float(y_raw) if y_raw else 0.0
+            chi_id_val = mp.mpf(str(chi_lambda_braid(
+                shape, [], q_value=q_str, precision="mpfr_50dps")))
+            y_raw = y_vals.get(lam, y_vals.get(tuple(shape), mp.mpf(0)))
+            y = mp.mpmathify(y_raw) if y_raw else mp.mpf(0)
             tr_M_beta += y * chi_val
             tr_M_id += y * chi_id_val
 
-        if abs(tr_M_id) < 1e-30:
+        if abs(tr_M_id) < mp.mpf("1e-30"):
             return mp.mpf(1)
 
         # P = tr_M(β) / tr_M(identity) · δ^{n-1}
@@ -709,45 +713,47 @@ def _homflypt_nstrand_numerical(braid_word, n_strands, v, z, q):
         # n-component unlink, which by construction equals
         # (const)^{n-1} · 1. The ratio gives the correct
         # normalisation.
-        return mp.mpf(float(delta) ** (n - 1) * tr_M_beta / tr_M_id)
+        return delta ** (n - 1) * tr_M_beta / tr_M_id
 
     # SU(N>2) path: quantum Schur function formula
     # s_λ(SU(N)) = ∏_{(i,j)∈λ} [N + c(i,j)]_q / [h(i,j)]_q
-    q_float = float(q)
-    h_q = q_float - 1.0 / q_float  # q − q⁻¹
+    q_mp = mp.mpmathify(q)
+    q_str = mp.nstr(q_mp, 55, strip_zeros=False)
+    h_q = q_mp - mp.mpf(1) / q_mp  # q − q⁻¹
 
     def q_int(m):
-        if abs(h_q) < 1e-30:
-            return float(m)
-        return (q_float ** m - q_float ** (-m)) / h_q
+        if abs(h_q) < mp.mpf("1e-30"):
+            return mp.mpf(m)
+        return (q_mp ** m - q_mp ** (-m)) / h_q
 
-    total = 0.0
-    total_id = 0.0
+    total = mp.mpf(0)
+    total_id = mp.mpf(0)
     for lam in partitions_of(n):
         shape = list(lam)
-        chi_val = chi_lambda_braid(shape, hc_word, q_value=float(q))
-        chi_id = dim_q(shape, Q0_PROTON)
+        chi_val = mp.mpf(str(chi_lambda_braid(
+            shape, hc_word, q_value=q_str, precision="mpfr_50dps")))
+        chi_id = mp.mpmathify(dim_q(shape, Q0_PROTON_MP))
 
         # Quantum Schur function at SU(N)
-        schur = 1.0
+        schur = mp.mpf(1)
         cells = _cells(lam)
         for (i, j) in cells:
             c = _content(i, j)
             h = _hook_length(lam, i, j)
             numer = q_int(N_detected + c)
             denom = q_int(h)
-            if abs(denom) < 1e-30:
-                schur = 0.0
+            if abs(denom) < mp.mpf("1e-30"):
+                schur = mp.mpf(0)
                 break
             schur *= numer / denom
 
-        total += schur * chi_val / chi_id if abs(chi_id) > 1e-30 else 0
+        total += schur * chi_val / chi_id if abs(chi_id) > mp.mpf("1e-30") else mp.mpf(0)
         total_id += schur
 
-    if abs(total_id) < 1e-30:
+    if abs(total_id) < mp.mpf("1e-30"):
         return mp.mpf(0)
 
-    return mp.mpf(float(delta) ** (n - 1) * total / total_id)
+    return delta ** (n - 1) * total / total_id
 
 
 def homflypt_at_su_n(

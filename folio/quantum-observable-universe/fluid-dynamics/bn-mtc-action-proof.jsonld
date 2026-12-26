@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bn-mtc-action",
     "papers/quantum-observable-universe/blocks/def-observable-mtc",
+    "papers/quantum-observable-universe/blocks/prop-observable-mtc-modular",
     "papers/quantum-observable-universe/blocks/def-braid-group"
   ],
   "leanRef": "qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.braidAut_factors_iff_of_semisimple",

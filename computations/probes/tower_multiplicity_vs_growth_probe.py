@@ -57,14 +57,16 @@ import mpmath as mp  # noqa: E402
 
 import ame_2020_binding_energies as ame  # noqa: E402
 
-mp.mp.dps = 60
-
-
 def _B(Z: int, A: int) -> mp.mpf:
     return mp.mpf(str(ame._binding_mev_exact(Z, A)))
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     # --- the cumulants, inverted from A <= 4 only -------------------------
     b2 = _B(1, 2)
     b3 = (_B(1, 3) + _B(2, 3)) / 2 - 3 * b2

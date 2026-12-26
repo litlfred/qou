@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T17:08:58.784392+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T16:24:57.983520+00:00",
+  "commitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "assertions": [
     {
       "name": "curve_and_u0_controls_exact",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 69,
   "computation": "qbeta-g3-deformed-saddle-exact-bridge",
   "scriptFile": "qbeta_g3_deformed_saddle_exact_bridge.py",
-  "scriptHash": "ddc35d6a516a",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "daa0a37751b7",
+  "scriptCommitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -34,15 +34,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -95,5 +93,8 @@
       }
     },
     "verdict": "Fixed-x deformed saddle data DERIVED exactly (curve xy^2+(x^2-x-1)y+1=0 re-derived from (115), self-certified: (38) at x=1, (119) discriminant identity, gamma(1)^2=-3; iota~(u=0) = Vol/pi exact; saddle residuals ~1e-61) — and the STRUCTURAL FINDING is scope-(a) NEGATIVE for the naive bridge: iota~(u_sub) = 0.4495 (real) does NOT reproduce the corpus's measured tower singularity 0.6310+0.0210i (0.288 rel; u-rescalings also fail). Cause identified: DIFFERENT double-scaling limits — GGM sec-5.1 fixes x = e^u as tau->0, the corpus tower fixes the meridian in J_N(e^(xi/N)) where x~ = e^(u/tau) ~ e^(uN) -> infinity; consistently the measured pole sits near the u=0 value Vol/pi (weak u-dependence, Murakami regime). REDIRECT for part 2: the exact side of the A_omega residual is the Kashaev-limit of the Theorem-14 block factorization, not fixed-x. Im V_b candidates all fail at fixed x (consistent). No identification claimed; no fit; no c_k wired."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates deformed saddle exact bridge at canonical proton anchor q_at(50)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

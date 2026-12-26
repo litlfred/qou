@@ -51,7 +51,7 @@ METHOD.
         - positive control ker(L_hom) (must be exactly 0 -- pipeline gate)
         - C1 solutions, ICs (b_0,b_1) in {(1,0),(0,1),(1,1)}
         - C2/GGM solutions, ICs (y_0,y_1) in {(1,0),(0,1),(1,1)}
-      Reporting at mp.dps = 50 (relative residual |R_m| / sum|terms|).
+      Reporting at 50 decimal digits (relative residual |R_m| / sum|terms|).
 
 KILL CRITERION (pre-stated). A kernel EMBEDS iff R_m == 0 EXACTLY (Fraction)
 for all m = 2..28 and both fundamental ICs (numerically: rel residual < 1e-40
@@ -528,7 +528,7 @@ def main():
                        "(minimality per garoufalidis-le-2005, not re-proved); "
                        "P3 homogenization L3 = (beta_{m+1} - beta_m S) o L; "
                        "P4 exact-rational solution-space membership tests with "
-                       "positive controls; reporting at mp.dps=50",
+                       "positive controls; reporting at 50 decimal digits",
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "parameters": {
             "dps": mp.dps,

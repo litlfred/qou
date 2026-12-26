@@ -502,7 +502,8 @@ def hecke_report(X):
 
 
 import mpmath as mpm  # noqa: E402  read-out only
-mpm.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(40, mpm.mp.dps))
 try:
     from qou_substrate.constants import Q_50_DIGIT_STR as _Q0S
     q0 = mpm.mpf(_Q0S)

@@ -134,8 +134,8 @@ def main() -> int:
         "validation_comparison_only": mp.nstr(m_p_val, 20),
     })
     wb.add_data("error", {
-        "leading_pct": float(err_leading_ppm / 10000),
-        "full_ppm": float(err_full_ppm),
+        "leading_pct": mp.nstr(err_leading_ppm / 10000, 20),
+        "full_ppm": mp.nstr(err_full_ppm, 20),
         "note": ("leading reproduces the +2.89% sweep gap; the derived "
                  "spectral_corr closes it to ~130 ppm; residual is the "
                  "arccos Taylor truncation at h^4 order"),
@@ -147,7 +147,7 @@ def main() -> int:
     )
     wb.add_assertion(
         "spectral_correction_closes_gap_to_sub_200ppm",
-        computed=abs(float(err_full_ppm)), expected=0.0, tolerance=200.0,
+        computed=mp.nstr(mp.fabs(err_full_ppm), 50), expected=0.0, tolerance=200.0,
         unit="ppm",
         source="m_p = Vol(B_3)/hbar^2 * lw_A * arccos(chi/2)/(8 hbar^2)",
     )

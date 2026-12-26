@@ -16,8 +16,9 @@ for p in (COMP / "substrate", COMP, COMP / "probes"):
 import coulomb_energy as ce  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from canonical_mass import nucleon_mass_mev  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(max(50, mp.mp.dps))
 q0 = mp.mpf(Q_50_DIGIT_STR)
 SQ35 = mp.sqrt(mp.mpf(3) / 5)
 LPI = ce.LAMBDA_BAR_PI_FM

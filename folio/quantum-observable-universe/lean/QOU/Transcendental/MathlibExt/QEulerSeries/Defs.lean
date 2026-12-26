@@ -15,15 +15,15 @@ namespace MathlibExt.QEulerSeries
 
 open Filter Topology Finset QOU.Core.QGammaTower QOU.Core.QRothe
 
-variable {𝕜 : Type*} [NormedField 𝕜]
+variable {A : Type*} [NormedCommRing A]
 
 /-- `(z;q)_∞ = ∏_{n ≥ 0} (1 − z qⁿ)`. -/
-noncomputable def pochInf (q z : 𝕜) : 𝕜 := ∏' n : ℕ, (1 - z * q ^ n)
+noncomputable def pochInf (q z : A) : A := ∏' n : ℕ, (1 - z * q ^ n)
 
-/-- The `n`-th term `zⁿ/(q;q)_n`. -/
-noncomputable def recTerm (q z : 𝕜) (n : ℕ) : 𝕜 := z ^ n / qPoch q n
+/-- The `n`-th term `zⁿ/(q;q)_n`; when `(q;q)_n` is not a unit the value is `0`. -/
+noncomputable def recTerm (q z : A) (n : ℕ) : A := z ^ n * Ring.inverse (qPoch q n)
 
 /-- The `n`-th term `(−1)ⁿ q^{n(n−1)/2} zⁿ/(q;q)_n`. -/
-noncomputable def eulerTerm (q z : 𝕜) (n : ℕ) : 𝕜 := (-1) ^ n * q ^ tri n * z ^ n / qPoch q n
+noncomputable def eulerTerm (q z : A) (n : ℕ) : A := (-1) ^ n * q ^ tri n * z ^ n * Ring.inverse (qPoch q n)
 
 end MathlibExt.QEulerSeries

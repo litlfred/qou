@@ -1,0 +1,1360 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/gb-residue-spectral-sum",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/gb-residue-spectral-sum"
+  },
+  "criteria": {
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "8c0fbcc884c4",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "8c0fbcc884c4",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "Statement contains only the bare claim without physical interpretation.",
+        "severity": "minor"
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "The Lean theorem statement matches the mathematical statement in the markdown file.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.lean:1 — Lean file exists",
+        "severity": "minor"
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "The Lean proof contains a sorry placeholder, indicating it is incomplete.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.lean:1 — sorry placeholder present",
+        "severity": "major"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "8c0fbcc884c4",
+          "ts": "00cd9d803fd8",
+          "lean": "063ade19413a",
+          "lean_statement": "c7bed94fb1de"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:26.852Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "The ref resolves to the library QOU/BraidKnot/GBResidueSpectralSum.lean:114, whose body is `s.spectral_decomposition`. That is a class field which is the decomposition itself (self-assuming), and `mass` is also a free field, so any tuple inhabits the class (the sibling's own docstring says so at lean:136-140). The md says r_ℓ = Res_{q=ζ_ℓ}[Φ_q·tr_{M,ℓ}]/(q₀−ζ_ℓ) (md:11-15), but `residue` and `gradedTrace` are independent free data, with \"nothing relates `residue` to `gradedTrace`\" (lean:116-122). The Cauchy kernel and the Habiro coefficients a_m are absent. The sibling .lean has no declaration `gb_residue_spectral_sum`, so the ref and the sibling differ. md:22-24 also carries unproved claims: a Grothendieck-group identity, and the fibre-functor/Picard–Lefschetz correspondence.",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "d9905adedea0",
+          "ts": "d485a9e5d88b",
+          "lean": "ac4d840b1d05",
+          "lean_statement": "c7bed94fb1de"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:54:50.341Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Lean gb_residue_spectral_sum returns a class field (mass = |descended| + sum residue) of an instance-supplied structure: the claim is assumed, and its shape (|tr| + residues) even contradicts the statement (residues inside the modulus). Nothing about the Markov trace on H_n, its pole set {u^4=-1}, pole order <= n-1, or the partial-fraction decomposition is formalised."
+      },
+      {
+        "field_hash": {
+          "md": "535b62ee68df",
+          "ts": "1a997166840f",
+          "lean": "ac4d840b1d05",
+          "lean_statement": "c7bed94fb1de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R1-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:55:40.018Z",
+        "reviewed_sha": "b1eede7b84ac7b4241f37615bab5c089fb8c8baa",
+        "evidence": "R1: folio/quantum-observable-universe/lean/QOU/MassTheory/MarkovTracePoleStructure.lean:832 gb_residue_spectral_sum_decomposition compiled, standard axioms. q=u^2, qi=ui^2, u*ui=1, (u^4+1)w=1, (u^4+1)z=u^6 match .md (z=q^3/(q^2+1), u=q^1/2). Item 1: u^e(u^4+1)^m tr = N(u) (markovTrace_cleared) and tr = P + A ui^e + B w^m with deg A<e, deg B<4m, P,A,B in Z[u] (markovTrace_partialFraction :469, partialFraction_int) = the reworded statement (L = P + A/u^e, B/(u^4+1)^(n-1)). Item 3: m=1 instance plus tr(sigma_1)=u^2-u^2 w (markovTrace_sigma_two). Item 2 is item 1 in K=R at u0>0 plus the definition m = |int_A rho(beta)| of prop:categorical-mass-markov (proof Step 1); the Lean is the generic ring identity. The principal-part reading (PP_zeta, residue formula) is outside the proposition and labelled so; checked n=2 example: Res_zeta(-u^2/(u^4+1)) = -1/(4 zeta) = zeta^3/4, matches. The rewording is declared in the .ts status note. Nits (no change): the split's e in Lean is a fresh existential (narrative reuses e); 'for every q0>0' includes q0=1 where categorical-mass-markov's Let-clause (q not a root of unity) does not apply; stale 2026-12-07 status note; old sibling gb-residue-spectral-sum.lean is the superseded class form."
+      },
+      {
+        "field_hash": {
+          "md": "5a479ce108cd",
+          "ts": "94eaf130a63e",
+          "lean": "ac4d840b1d05",
+          "lean_statement": "c7bed94fb1de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14401",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:40.930Z",
+        "reviewed_sha": "141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7",
+        "notes": "Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Only change: in the 'Reading through principal parts' remark, 'is not part of the proposition or of its Lean proof' became '... or of its proof' (gb-residue-spectral-sum.md:34), original in a .ts authorNote; the remark is still marked as outside the proposition. Statement and prf:gb-residue-spectral-sum unchanged; they match gb_residue_spectral_sum_decomposition (lean/QOU/MassTheory/MarkovTracePoleStructure.lean:832: cleared form N(u)/(u^e (u^4+1)^m), partial fractions P + A u^-e + B (u^4+1)^-m with deg A < e, deg B < 4m, and the n = 2 instance tr(sigma_1) = u^2 - u^2 w), as recorded in the earlier pass."
+      },
+      {
+        "field_hash": {
+          "md": "13e6c398e5a7",
+          "ts": "ead28faadead",
+          "lean": "ac4d840b1d05",
+          "lean_statement": "c7bed94fb1de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14457",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T23:09:02.922Z",
+        "reviewed_sha": "f548b88b33fcfc4a6fc2007edd566e056eabf03c",
+        "evidence": "Only change is inside the principal-parts reading marked 'not part of the proposition or of its proof': the trailing forward pointer to the Habiro/residue-sum equivalence is removed. Statement unchanged.",
+        "notes": "Re-review after PR #14457 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "e0093f602304",
+          "ts": "a37c6d15ef7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rg-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-25T14:45:49.995815Z",
+        "reviewed_sha": "0efa0ec19c25bd6972afb51b0bee41b2a77be096",
+        "evidence": "Re-review at 0efa0ec19c2; only .md change since the 2026-12-14 pass is the link in the confinement-filtration paragraph (5f6f032f9cf, conj:gs-spectral-sum-finite -> prop:graded-trace-residue-vanishing, which exists), outside the proposition. Lean folio/quantum-observable-universe/lean/QOU/MassTheory/MarkovTracePoleStructure.lean:832 gb_residue_spectral_sum_decomposition: any MarkovTraceFamily over CommRing K with q=u^2, u*ui=1, (u^4+1)*w=1, (u^4+1)z=u^6, m=n-1 (Hecke K q qi m = H_{m+1}). Conjunct 1 (markovTrace_cleared :388) = item 1 cleared form / prf Step 2; conjunct 2 (markovTrace_partialFraction :469 via partialFraction_int :446, Bezout + monic division over Z) = item 1 split / prf Step 3; conjunct 3 (markovTrace_sigma_two :493) = item 3 example / Step 5. Item 2 is the K=R instance of these ring identities combined with prop:categorical-mass-markov (prf Step 1/4), as the narrative says. Minor, not a disagreement: the two existentials in the Lean carry separate e, but the decomposition implies the cleared form with its own e, so the statement's shared e follows. File compiles with lean -DautoImplicit=false (v4.24.0, exit 0); #print axioms = [propext, Classical.choice, Quot.sound]; no sorry; hypotheses satisfiable (not vacuous); no measured values in the proof; narrative opens with the mechanism and explains each step."
+      },
+      {
+        "field_hash": {
+          "md": "e0093f602304",
+          "ts": "a37c6d15ef7b",
+          "lean": "14dc7d1b8660",
+          "lean_statement": "a02b34142a3a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "review-gb-residue-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "severity": "major",
+        "evidence": "Independent review at origin/main. Lean gb_residue_spectral_sum_decomposition (QOU/MassTheory/MarkovTracePoleStructure.lean) compiles with lean-direct, no sorry, axioms only propext/Classical.choice/Quot.sound, and is non-vacuous (ocneanuTraceFamily gives a MarkovTraceFamily over any commutative ring at any z). It matches claims 1 and 3: for any Markov trace over a commutative ring with q=u^2, u and u^4+1 units and (u^4+1)z=u^6, u^e(u^4+1)^m tr(x)=N(u), tr(x)=P(u)+A(u)u^-e+B(u)(u^4+1)^-m with deg A<e, deg B<4m (m=n-1), and tr(sigma_1)=u^2-u^2/(u^4+1); the ring-generic hypotheses over the integral Hecke algebra cover braid images (braidWordImage_mem). The narrative proof explains the mechanism and follows the Lean steps (markovTrace_cleared, partialFraction_int, markovTrace_partialFraction, markovTrace_sigma_two). Drift (narrative claims more than the Lean): claim 2, that the categorical mass m_{q0,K} equals |L(u0)+B(u0)/(u0^4+1)^(n-1)|, has no Lean counterpart; the theorem never mentions the mass, the modulus or prop:categorical-mass-markov, and proof Step 1 (int_A = tr_M on the quotient by the radical, specialisation of the generic trace at q0) is not formalised. Only the reality of the cyclotomic term follows, as the instance K=R. Minor: that the n=2 poles are simple (u^4+1 has distinct roots) is stated but not in Lean. Fix: add the mass identification to the Lean (or take it as an explicit hypothesis linked to prop:categorical-mass-markov), or move claim 2 out of the proposition."
+      },
+      {
+        "field_hash": {
+          "md": "09176a5bab38",
+          "ts": "a4c0ec3e790b",
+          "lean": "fd08668be9a9",
+          "lean_statement": "e6f629f37336"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-gbres-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "76b1a6ca411c6f94dee63ba1ee0be41bd8fee3c7",
+        "severity": "medium",
+        "evidence": "Lean gb_residue_spectral_sum_decomposition (QOU/MassTheory/MarkovTracePoleStructure.lean:882), via mass_eq_abs_partialFraction (853) and CategoricalMassMarkovIdentity (842)",
+        "notes": "Claims 1 and 3 and proof Steps 2, 3, 5 match the Lean faithfully: markovTrace_mem_zSpan + clearedBy_coeffRing (u^2 h = u^4-1) + clearedBy_of_mem_zSpan ((u^4+1)z = u^6) give the cleared form; partialFraction_int is exactly the Bezout (-u^3, 1) + monic division argument with B = Na mod (u^4+1)^m, A = Nb mod u^e; markovTrace_σ_two is z = u^2 - u^2/(u^4+1); m = n-1 since Hecke K q qi m = H_{m+1}. Hypotheses are not contradictory (OcneanuTraceAnyRing gives a Markov trace over any ring; K = R, phi = id satisfies all of them); no sorry, no axiom. FAIL on Step 1 / claim 2: the narrative proves, as a step, that the trace computed in H_n(R, q0) equals the evaluation at u0 of the generic trace ('the Markov rules have coefficients in Z[q^{±1}, z], so the value at q0 is the evaluation of the generic trace') and takes only the mass identity and the descent to the quotient as hypotheses. The Lean proves no base-change statement: its hypothesis field quotTrace_eq is intA = phi(T.tr m x), i.e. integral_A rho(beta) equals phi of the trace over K, so the evaluation step is folded into the assumed hypothesis. Claim 2 needs that step to speak of the generic L and B of claim 1 (with K = R, phi = id the Lean gives some integer P, A, B over R, not shown to be the generic ones). Fix either way: (a) narrative says the evaluation identity is part of the hypothesis; or (b) add a Lean lemma phi(T.tr m x) = U.tr m (baseMap phi x) for a Markov trace U over L at phi z (from HeckeCoset.baseMap in HeckeTemperleyLieb/MarkovTraceDescent.lean + markovTrace_unique) and state quotTrace_eq over L. Minor: the docstrings call L 'a lattice-ordered ring', but [CommRing L] [Lattice L] imposes no compatibility; harmless (|.| is only rewritten under) but overstated. Lean not rebuilt by this reviewer (no local olean); status note records axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "09176a5bab38",
+          "ts": "7244698a645d",
+          "lean": "aaebe8f2c7fc",
+          "lean_statement": "f97830d8fe36"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-gbres2-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "9be8e8b649d4f2b546bef214a120e0598a168bbc",
+        "severity": "minor",
+        "evidence": "Compiled lean-direct (lean v4.24.0, Mathlib oleans from lake-cache/qou-v4-24-0): HeckeAlgebra, HeckeInclusion, HeckeCoset, MarkovTraceUnique, MarkovTraceDescent, MarkovTracePoleStructure all rc=0, no sorry; #print axioms gb_residue_spectral_sum_decomposition = [propext, Classical.choice, Quot.sound]. Matched: claim 1 = conjuncts 1-2 (markovTrace_cleared, partialFraction_int, markovTrace_partialFraction; m = n-1; braid images in scope via braidWordImage_mem); claim 2 / Steps 1,4 = conjunct 3 (markovTrace_baseChange proves the evaluation; CategoricalMassMarkovIdentity holds only 𝔪 = |∫_A ρ(β)| and ∫_A ρ(β) = tr_M(T_w) over L, i.e. the mass identity and descent of prop:categorical-mass-markov, as the owner allowed and as proof Step 1 states); claim 3 example = conjunct 4 (markovTrace_σ_two). Non-vacuity: ocneanuTraceFamily gives a Markov trace over any CommRing, so K = Z[u, u^-1, (u^4+1)^-1] with φ(u) = u0 instantiates claim 2 at every q0 > 0; the hypothesis structure is satisfiable (checked: CategoricalMassMarkovIdentity |t| t t := ⟨rfl, rfl⟩); hu, hw, hz jointly satisfiable.",
+        "notes": "FAIL (minor, Class B: narrative claims more than the Lean). The pole statements are presented as proved but are not in the Lean: claim 1 'whose only poles are the four primitive eighth roots of unity, ζ^4 = -1, each of order at most n-1'; claim 3 'so every cyclotomic pole is simple'; proof Step 3 'the roots of u^4+1 are the four primitive eighth roots of unity' and Step 5 'u^4+1 has four distinct roots, so each pole is simple'. The Lean stops at the denominator form B·w^m with deg B < 4m. It has nothing about the roots of u^4+1 (u^4+1 = cyclotomic 8, its separability, roots = primitive 8th roots) or pole orders, and 'order at most n-1' itself needs u^4+1 to be squarefree. Fix, either: (a) add to the Lean X^4+1 = cyclotomic 8 ℤ, its separability and its roots in ℂ being the primitive 8th roots (Mathlib Polynomial.cyclotomic, cyclotomic.roots_eq_primitiveRoots_val, separable), or (b) move the pole and root sentences out of claims 1 and 3 into the 'Reading through principal parts' paragraph, which is marked as not part of the proposition. Everything else in the narrative matches the Lean faithfully and non-vacuously. Minor stylistic note, not a finding: the statement's claim 2 names only the mass identity as its hypothesis; the descent ∫_A ρ(β) = tr_M(T_w) is also assumed, as proof Step 1 says."
+      },
+      {
+        "field_hash": {
+          "md": "09176a5bab38",
+          "ts": "b8d70fe0f5fe",
+          "lean": "a8ced084e4af",
+          "lean_statement": "0b4a50129371"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-gbres3-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "66ba66eb40909a09dbd92a6296ae81b0613b6328",
+        "evidence": "lean-direct (v4.24.0, restored oleans) of MarkovTracePoleStructure.lean at PR #19552 head 35673da1 merged onto main e3e9ea04: exit 0, no sorry; #print axioms gb_residue_spectral_sum_decomposition and mass_eq_abs_partialFraction = [propext, Classical.choice, Quot.sound]. Non-vacuity: instantiated the headline at K=ℝ, u=2, ui=1/2, w=1/17, z=64/17, m=2, x=1 (scalar hypotheses by norm_num) and discharged CategoricalMassMarkovIdentity with φ=id, 𝔪=|tr|, intA=tr; a Markov trace family exists over every commutative ring at every z (HeckeTemperleyLieb.OcneanuTraceAnyRing.ocneanuTraceFamily, no hypotheses), so the theorem covers every q0>0 (K=ℝ, φ=id) and the rational function f_w (K=ℚ(u)).",
+        "notes": "Claim/step map. Claim 1: conjunct 1 (u^e(u^4+1)^m tr = N(u), markovTrace_cleared) and conjunct 2 (tr = P + A u^-e + B w^m, deg A<e, deg B<4m, P,A,B∈ℤ[X]); pole statement = conjunct 3 (u^4+1 = Φ8 over ℤ, squarefree; over any domain with 2≠0 roots = primitive 8th roots, nodup, card 4 once one exists; (u^4+1)^m ≠ 0 off them; (u^4+1)^m = (u-ζ)^m g, g(ζ)≠0, so order ≤ m=n-1). Hecke K q qi m = H_{m+1}, so m = n-1; braid images are in the integral adjoin (braidWordImage_mem, σ_i^-1 = σ_i - h). Claim 2: conjunct 4, with the owner-sanctioned hypothesis CategoricalMassMarkovIdentity holding only 𝔪=|∫_A ρ(β)| and the descent ∫_A ρ(β)=tr_M over L; Step 1's evaluation of the generic trace is proved (markovTrace_baseChange, coset induction over the integral span), Step 4 is the transport along φ; 'cyclotomic term is real' is that it lies in L. Claim 3: conjuncts 5 (n=2: u^4+1 = (u-ζ)g, g(ζ)≠0) and 6 (tr σ1 = u^2 - u^2 w). Proof Step 2 = tr_mem_zSpan + clearedBy_of_mem_zSpan; Step 3 = isCoprime_X_pow_cyc (witness -X^3, 1, as in the narrative) + partialFraction_int (monic division) + cyclotomic lemmas; Step 5 = conjuncts 5-6. The principal-part and confinement paragraphs are flagged as outside the proposition and not claimed proved. Nothing misstated found. Non-blocking: the module docstring still says the trace exists 'over a field with q^2 not a root of unity' (stale: ocneanuTraceFamily gives every ring); pole claims are formalised on the denominator (upper bounds), which matches 'only poles ... at most n-1'."
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-false-claim.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "The Lean sibling contains 'sorry' placeholders, rendering the proof vacuous.",
+        "severity": "major",
+        "evidence": "The Lean sibling contains 'sorry' placeholders, rendering the proof vacuous."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-circular.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-overclaim.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-hidden-dof.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-non-sequitur.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "The Lean proof contains a sorry, representing a divergence from the fully claimed narrative.",
+        "severity": "minor",
+        "evidence": "The Lean proof contains a sorry, representing a divergence from the fully claimed narrative."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-citation-misuse.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-definitional-ambiguity.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-empirical-fragility.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-physical-implausibility.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-reproducibility.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.ts:1",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "Referee verdict: open-objection. Objection: The Lean sibling contains 'sorry' placeholders, rendering the formalization and proof incomplete.",
+        "severity": "major",
+        "verdict": "open-objection",
+        "referee_argument": "The Lean sibling contains 'sorry' placeholders, rendering the formalization and proof incomplete.",
+        "evidence": "Referee verdict: open-objection. Objection: The Lean sibling contains 'sorry' placeholders, rendering the formalization and proof incomplete."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewritten extensively to cut down verbiage and enforce H1-H8. Replaced passives with active voice.",
+        "reviewed_at": "2026-07-07T14:26:57.000981Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.000981Z"
+        },
+        "field_hash": {
+          "md": "2023814be00d",
+          "ts": "00cd9d803fd8",
+          "lean": "89ab3945904a"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:11.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:21:34.000Z",
+        "reviewed_sha": "841e7c9b888badfc0222b00c6d11a17075018acf",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:19:18Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "8c0fbcc884c4",
+          "ts": "00cd9d803fd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:05:08.246Z",
+        "reviewed_sha": "d218911058f1230d36161ecfb620d55b1cf45b5e",
+        "evidence": "'an identity in the Grothendieck group of the filtered algebra, not a convergent complex-analytic equality' is the block's central scope claim — substantive contrast."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "8c0fbcc884c4",
+          "ts": "00cd9d803fd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:05:08.285Z",
+        "reviewed_sha": "d218911058f1230d36161ecfb620d55b1cf45b5e",
+        "evidence": "No setup-then-reframe."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "8c0fbcc884c4",
+          "ts": "00cd9d803fd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:05:08.325Z",
+        "reviewed_sha": "d218911058f1230d36161ecfb620d55b1cf45b5e",
+        "evidence": "Zero em-dashes."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "8c0fbcc884c4",
+          "ts": "00cd9d803fd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:05:08.365Z",
+        "reviewed_sha": "d218911058f1230d36161ecfb620d55b1cf45b5e",
+        "evidence": "No reflex list."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "8c0fbcc884c4",
+          "ts": "00cd9d803fd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:05:08.401Z",
+        "reviewed_sha": "d218911058f1230d36161ecfb620d55b1cf45b5e",
+        "evidence": "Ends on the tau-image statement (jet bundle, Picard-Lefschetz residues), a claim rather than a closer."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "8c0fbcc884c4",
+          "ts": "00cd9d803fd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:05:08.438Z",
+        "reviewed_sha": "d218911058f1230d36161ecfb620d55b1cf45b5e",
+        "evidence": "No narration of emphasis."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "8c0fbcc884c4",
+          "ts": "00cd9d803fd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:05:08.478Z",
+        "reviewed_sha": "d218911058f1230d36161ecfb620d55b1cf45b5e",
+        "evidence": "Each paragraph adds a distinct layer (filtration pairing, formal-symbol caveat, archimedean image)."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "8c0fbcc884c4",
+          "ts": "00cd9d803fd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:05:08.516Z",
+        "reviewed_sha": "d218911058f1230d36161ecfb620d55b1cf45b5e",
+        "evidence": "No personal register."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "8c0fbcc884c4",
+          "ts": "00cd9d803fd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:05:08.552Z",
+        "reviewed_sha": "d218911058f1230d36161ecfb620d55b1cf45b5e",
+        "evidence": "'densely pack S^1, destroying any meromorphic neighborhood' is loose ('meromorphic neighbourhood' is not a defined object) but the underlying claim — no meromorphic continuation across a dense pole set — is correct and is argued properly in the sibling prop:full-pole-structure-mass-trace proof."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "8c0fbcc884c4",
+          "ts": "00cd9d803fd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:05:08.589Z",
+        "reviewed_sha": "d218911058f1230d36161ecfb620d55b1cf45b5e",
+        "evidence": "Short declaratives; the one long object is displayed.",
+        "notes": "CONSISTENCY CHECK PASSED: this block's role — 'the numerators are the stratum residues feeding the cyclotomic coefficients a_m' — matches exactly what prop:full-pole-structure-mass-trace's proof retains it for ('the symbolic feeding lemma ... no longer claimed to define a global C-meromorphic function'), and both blocks agree the Cauchy kernel is formal. Advisory: T_w notation, as elsewhere in this chapter."
+      }
+    ]
+  }
+}

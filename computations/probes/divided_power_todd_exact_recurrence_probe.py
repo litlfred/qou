@@ -40,7 +40,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 def main() -> int:
     set_compute_dps(90)
-    assert mp.mp.dps >= 80, f"mp.mp.dps={mp.mp.dps} < 80"
+    assert mp.mp.dps >= 80, f"working precision ({mp.mp.dps} dps) < 80"
 
     builder = WitnessBuilder(
         "divided-power-todd-exact-recurrence-probe",

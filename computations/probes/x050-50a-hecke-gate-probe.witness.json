@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T16:43:48.409239+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T16:23:35.163371+00:00",
+  "commitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "assertions": [
     {
       "name": "j_invariant_exact",
@@ -20,7 +20,7 @@
     },
     {
       "name": "hasse_bound_all_primes",
-      "computed": 0.7659574468085106,
+      "computed": "0.7659574468085106382978723404255319148936170212766",
       "expected": 0.0,
       "passed": true,
       "tolerance": 1.0,
@@ -51,11 +51,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 42,
   "computation": "x050-50a-hecke-gate-probe",
   "scriptFile": "x050_50a_hecke_gate_probe.py",
-  "scriptHash": "2e46c8d047d8",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "46f041f2be60",
+  "scriptCommitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -65,15 +65,13 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -224,5 +222,7 @@
   },
   "caveats": [
     "Point counts and reduction data are exact and unconditional. The identification {class(E), twin} = {50a, 50b} additionally uses Eichler-Shimura (Jac(X0(50)) ~ product of the two level-50 newform classes) + BDH22's identification of C1 with X0(50); the 13-prime trace identity is the falsifier for that composite claim and it passes. Which class carries the Cremona LABEL 50a is a table convention not derivable from arithmetic; it requires the named lookup. Gate usage: a candidate W-plane family must reproduce ONE of the two recorded signatures exactly (integers, no tolerance); failing both = refuted-as-stated, scope-(a)."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "symbolic Hecke-algebra gate probe; no q0 parameter dependence"
 }

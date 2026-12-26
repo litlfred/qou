@@ -67,7 +67,7 @@ theorem DBor_conditions : DBor.Conditions := by
         smul_left_injective ℂ (hV _ _) (hc.symm.trans h1)
       subst h2
       exact bCuspOver GaussianInt.toComplex i k m hm⟩
-    connected := fun i => ⟨_, (bReach_from_zero i).map (slMap GaussianInt.toComplex)⟩
+    connected := fun i => ⟨_, (bReach_from_zero bA bB bC i).map (slMap GaussianInt.toComplex)⟩
     consistent := bPair_mem_reachOver GaussianInt.toComplex }
 
 end QOU.Archimedean.KnotComplementPoincare

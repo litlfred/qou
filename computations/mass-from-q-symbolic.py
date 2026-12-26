@@ -74,13 +74,10 @@ from witness_polynomial import expose_polynomial  # noqa: E402
 from q_parameter import (
     VOL_FIGURE_EIGHT, VOL_FIGURE_EIGHT_ERR,
     MASS_RATIO_MU_E, MASS_RATIO_MU_E_ERR,
-    Q as Q0, Q_ERR,
-    HBAR_Q as HBAR_Q0, HBAR_Q_SQ as HBAR_Q_SQ0,
-    HA as HA0, HA_ERR,
-    E_CROSS as E_CROSS0, E_CROSS_ERR,
-    S_SKEIN as S_SKEIN0, S_SKEIN_ERR,
-    TWO_Q as TWO_Q0, TWO_Q_ERR,
-    Q_INV as Q_INV0, Q_INV_ERR,
+    Q_ERR,
+    HA_ERR,
+    E_CROSS_ERR,
+    S_SKEIN_ERR,
     HBAR_Q_SQ_MP, VOL_4_1_MP, MASS_RATIO_MU_E_STR,
     HBAR_Q_MP, HA_MP, E_CROSS_MP, S_SKEIN_MP,
 )
@@ -320,18 +317,18 @@ print(f"    Vol(4_1)  = {VOL_FIGURE_EIGHT} ± {VOL_FIGURE_EIGHT_ERR}")
 print(f"    m_μ/m_e   = {MASS_RATIO_MU_E} ± {MASS_RATIO_MU_E_ERR} (CODATA 2022)")
 print()
 print(f"  Derived (with propagated uncertainties):")
-print(f"    ℏ_q²      ≈ {HBAR_Q_SQ0:.15f}")
-print(f"    ℏ_q       ≈ {HBAR_Q0:.15f}")
-print(f"    q₀        ≈ {Q0:.15f} ± {Q_ERR:.2e}")
+print(f"    ℏ_q²      ≈ {mp.nstr(HBAR_Q_SQ_MP, 16)}")
+print(f"    ℏ_q       ≈ {mp.nstr(HBAR_Q_MP, 16)}")
+print(f"    q₀        ≈ {mp.nstr(Q0_MP, 16)} ± {Q_ERR:.2e}")
 
 # ── Step 2: Fundamental quantities ────────────────────────────────
 
 print()
 print("─── Step 2: Fundamental quantities (with error bounds) ───")
 print()
-print(f"    HA(q₀)      ≈ {HA0:.15f} ± {HA_ERR:.2e}")
-print(f"    s(q₀)       ≈ {S_SKEIN0:.15f} ± {S_SKEIN_ERR:.2e}")
-print(f"    E_×(q₀)     ≈ {E_CROSS0:.15f} ± {E_CROSS_ERR:.2e}")
+print(f"    HA(q₀)      ≈ {mp.nstr(HA_MP, 16)} ± {HA_ERR:.2e}")
+print(f"    s(q₀)       ≈ {mp.nstr(S_SKEIN_MP, 16)} ± {S_SKEIN_ERR:.2e}")
+print(f"    E_×(q₀)     ≈ {mp.nstr(E_CROSS_MP, 16)} ± {E_CROSS_ERR:.2e}")
 print(f"    z(q₀)       ≈ {mp.nstr(markov_z(Q0_MP), 15)}")
 
 # ── Step 3: Per-generator volumes ─────────────────────────────────
@@ -368,7 +365,7 @@ print("=" * 72)
 print()
 print(f"  Borromean link (nucleon confinement):")
 print(f"    Vol(𝔅₃) = {VOL_BORROMEAN} ± {VOL_BORROMEAN_ERR}")
-print(f"    ℏ_q²    ≈ {HBAR_Q_SQ0:.15f}")
+print(f"    ℏ_q²    ≈ {mp.nstr(HBAR_Q_SQ_MP, 16)}")
 print(f"    𝔪(𝔅₃)  ≈ {borromean_mass_ratio:.6f} m_e ± {borromean_mass_ratio_err:.2e}")
 # float() for DISPLAY only: mpf has no __format__ for ".3f", and mp.nstr
 # cannot carry the width/alignment these columns need. The VALUES above are
@@ -456,7 +453,7 @@ w.add_parameter("s_skein", S_SKEIN_MP)
 # straight into the witness.  Calling `markov_z` rather than re-spelling z
 # inline is deliberate: every convention detector in this repo keys on how z
 # is WRITTEN, so a private inline spelling is how a site goes blind.
-w.add_parameter("z_markov", f64_repr_strings(float(markov_z(Q0_MP))))  # float64 by construction: Q0 enters via float
+w.add_parameter("z_markov", markov_z(Q0_MP))
 
 # ── Assertions: Fundamental constants ────────────────────────────
 # `q₀ = 1/(1 - ℏ_q)` below IS definitional and stays at 1e-15.

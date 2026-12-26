@@ -21,7 +21,8 @@ namespace QOU.MassTheory
 theorem best_constant_error_lower_bound
     {rmin rmax c : ℝ} (hmin : 0 < rmin) (hle : rmin ≤ rmax) (hc : 0 < c) :
     Real.sqrt (rmax / rmin) ≤ max (rmax / c) (c / rmin) :=
-  best_constant_error_lower_bound_of_sq hmin hle hc (Real.sqrt_nonneg _)
-    (Real.sq_sqrt (div_nonneg (le_trans hmin.le hle) hmin.le))
+  best_constant_error_lower_bound_of_sq hmin hle hc (div_mul_cancel₀ _ hc.ne')
+    (div_mul_cancel₀ _ hmin.ne')
+    (by rw [Real.sq_sqrt (div_nonneg (le_trans hmin.le hle) hmin.le), div_mul_cancel₀ _ hmin.ne'])
 
 end QOU.MassTheory

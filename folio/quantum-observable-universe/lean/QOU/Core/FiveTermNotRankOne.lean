@@ -1,6 +1,5 @@
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum.Prime
 
@@ -158,24 +157,28 @@ theorem sol_values :
     simp [sol, e4, em4, n4, nm4, a2, a3, a5, b2, b3, b5, c2, c3, c5]
 
 include ε in
-/-- **The solutions of the five-term relation are not a module of rank one.** Let `H` be a
-torsion-free algebra over a commutative ring `R` of characteristic zero, with a ring homomorphism
-to `ℚ`. No single map `f₀` has every solution as a multiple `c • f₀`. -/
-theorem not_rank_one {R : Type*} [CommRing R] [CharZero R] [IsDomain R] [Algebra R H]
-    [NoZeroSMulDivisors R H] [Nontrivial H] :
+/-- **The solutions of the five-term relation are not a module of rank one.** Let `H` be an
+algebra over any commutative ring `R`, with a ring homomorphism to `ℚ`. No single map `f₀` has
+every solution as a multiple `c • f₀`. No hypothesis on `R` or on torsion is needed: the
+homomorphism carries the equations to `ℚ`. -/
+theorem not_rank_one {R : Type*} [CommRing R] [Algebra R H] :
     ¬ ∃ f₀ : H → H, ∀ f : H → H, FiveTerm f → ∃ c : R, ∀ x, f x = c • f₀ x := by
   rintro ⟨f₀, hf⟩
   haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   obtain ⟨c₁, h₁⟩ := hf _ (sol_fiveTerm ε 2 3)
   obtain ⟨c₂, h₂⟩ := hf _ (sol_fiveTerm ε 2 5)
   obtain ⟨v1, -, v3, v4⟩ := sol_values ε
-  have two : (2 : H) ≠ 0 := fun h => by
-    have : (2 : R) • (1 : H) = 0 := by rw [← h, ofNat_smul_eq_nsmul]; norm_num
-    exact (smul_eq_zero.mp this).elim two_ne_zero one_ne_zero
-  have hc : c₂ • (2 : H) = 0 := by
-    rw [← v1, h₁, smul_comm, ← h₂, v3, smul_zero]
-  have hc2 : c₂ = 0 := (smul_eq_zero.mp hc).resolve_right two
-  exact two (by rw [← v4, h₂, hc2, zero_smul])
+  have e : ∀ (c : R) (x : H), ε (c • x) = ε (algebraMap R H c) * ε x := fun c x => by
+    rw [Algebra.smul_def, map_mul]
+  have a1 := congrArg ε (h₁ 4)
+  have a3 := congrArg ε (h₂ 4)
+  have a4 := congrArg ε (h₂ (-4))
+  rw [v1, e, map_ofNat] at a1
+  rw [v3, e, map_zero] at a3
+  rw [v4, e, map_ofNat] at a4
+  rcases mul_eq_zero.mp a3.symm with h | h
+  · rw [h, zero_mul] at a4; exact two_ne_zero a4
+  · rw [h, mul_zero] at a1; exact two_ne_zero a1
 
 end Ring
 

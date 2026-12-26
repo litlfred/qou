@@ -39,7 +39,7 @@ open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.HeckeTemperleyLieb.TLCable QOU.Observations.QCltMarkovSecondMoment
 open QOU.Observations.QCltMarkovShift
 
-variable {K : Type*} [Field K] {δ ε : K}
+variable {K : Type*} [CommRing K] {δ ε : K}
 
 variable (δ) in
 /-- Push level `n + 1` up to level `n + m + 1` by iterated `incl`. -/

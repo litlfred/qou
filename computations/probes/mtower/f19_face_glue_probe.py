@@ -32,17 +32,17 @@ print("tau(s0) - z =", sp.simplify(tau(s0, q) - z))
 tp = tau(p0, 0); print("P1 tau(P-) * [2]^2 =", sp.simplify(tp*two**2))
 print("P2 tau(p0 p1 p0)/(tau(p0)/[2]^2) =", sp.simplify(tau(p0*p1*p0, 0)/(tp/two**2)))
 print("P2 tau(p0 p1)*[2]^4 =", sp.simplify(tau(p0*p1, 0)*two**4))
-mp.mp.dps = 50
-Q, Qi, Z = load_q_50dps()
-f = lambda e: mp.mpf(str(sp.N(e.subs(q, sp.Float(str(Q), 50)), 50)))
-me = mp.mpf('0.51099895069')
-tau_e = Q**3*f(y3)
-unit = me/mp.log(tau_e)
-eps = unit*mp.log(f(tp))
-print("P4 tau_e =", mp.nstr(tau_e, 15), " -ln[2]^2 per projector =", mp.nstr(-mp.log(f(tp)), 15))
-print("P4 energy per projector Phi(P-) =", mp.nstr(eps, 12), "MeV")
-AME = {'2H': AME_B_DEUTERON_MEV_VALIDATION, '4He': AME_B_HE4_MEV_VALIDATION}
-for k in (1, 3):
-    for faces4 in (4, 6):
-        print(f"   k={k} proj/face: 2H(1 face)={mp.nstr(k*eps,6)}  4He({faces4} faces)={mp.nstr(k*faces4*eps,6)}  ratio={faces4}")
-print("P3 AME ratio 4He/2H =", mp.nstr(AME['4He']/AME['2H'], 6), "  max face ratio = 6")
+with mp.workdps(max(50, mp.mp.dps)):
+    Q, Qi, Z = load_q_50dps()
+    f = lambda e: mp.mpf(str(sp.N(e.subs(q, sp.Float(str(Q), 50)), 50)))
+    me = mp.mpf('0.51099895069')
+    tau_e = Q**3*f(y3)
+    unit = me/mp.log(tau_e)
+    eps = unit*mp.log(f(tp))
+    print("P4 tau_e =", mp.nstr(tau_e, 15), " -ln[2]^2 per projector =", mp.nstr(-mp.log(f(tp)), 15))
+    print("P4 energy per projector Phi(P-) =", mp.nstr(eps, 12), "MeV")
+    AME = {'2H': AME_B_DEUTERON_MEV_VALIDATION, '4He': AME_B_HE4_MEV_VALIDATION}
+    for k in (1, 3):
+        for faces4 in (4, 6):
+            print(f"   k={k} proj/face: 2H(1 face)={mp.nstr(k*eps,6)}  4He({faces4} faces)={mp.nstr(k*faces4*eps,6)}  ratio={faces4}")
+    print("P3 AME ratio 4He/2H =", mp.nstr(AME['4He']/AME['2H'], 6), "  max face ratio = 6")

@@ -59,30 +59,41 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "computations"))
 import _path_bridge  # noqa: E402,F401 — adds qou-substrate (witness_base) to the path
 
+from decimal import Decimal, localcontext
+
 # Provenance: both values are outputs of the two committed probes above (0 fit).
 ROWS = {
-    "T":   {"deficit_MeV": 1.6524, "sum_abs_dtheta_rad": 8.2233, "n_bonds": 2},
-    "3He": {"deficit_MeV": 1.8017, "sum_abs_dtheta_rad": 8.4937, "n_bonds": 2},
+    "T":   {"deficit_MeV": Decimal("1.6524"), "sum_abs_dtheta_rad": Decimal("8.2233"), "n_bonds": 2},
+    "3He": {"deficit_MeV": Decimal("1.8017"), "sum_abs_dtheta_rad": Decimal("8.4937"), "n_bonds": 2},
 }
-SUM_DTHETA_4HE = 17.2334  # from binding_reeb_phase_decomposition.py (falsification target)
-E0_MEV = 4.1860
+SUM_DTHETA_4HE = Decimal("17.2334")  # from binding_reeb_phase_decomposition.py (falsification target)
+E0_MEV = Decimal("4.1860")
 
 
 def main():
-    ratios = []
-    print("atom   D(MeV)   Sig|dth|(rad)   D/Sig|dth|(MeV/rad)")
-    out_rows = []
-    for atom, v in ROWS.items():
-        r = v["deficit_MeV"] / v["sum_abs_dtheta_rad"]
-        ratios.append(r)
-        print(f"{atom:5s}  {v['deficit_MeV']:7.4f}   {v['sum_abs_dtheta_rad']:8.4f}      {r:8.4f}")
-        out_rows.append({**v, "atom": atom, "ratio_MeV_per_rad": round(r, 6)})
-    mean = sum(ratios) / len(ratios)
-    spread = abs(ratios[0] - ratios[1]) / mean * 100
-    pred_4he = mean * SUM_DTHETA_4HE
-    print(f"\nmean ratio = {mean:.4f} MeV/rad   spread = {spread:.1f}%   (= E0*{mean/E0_MEV:.4f})")
+    with localcontext() as ctx:
+        ctx.prec = 30
+        ratios = []
+        print("atom   D(MeV)   Sig|dth|(rad)   D/Sig|dth|(MeV/rad)")
+        out_rows = []
+        for atom, v in ROWS.items():
+            r = v["deficit_MeV"] / v["sum_abs_dtheta_rad"]
+            ratios.append(r)
+            print(f"{atom:5s}  {float(v['deficit_MeV']):7.4f}   {float(v['sum_abs_dtheta_rad']):8.4f}      {float(r):8.4f}")
+            out_rows.append({
+                "deficit_MeV": str(v["deficit_MeV"]),
+                "sum_abs_dtheta_rad": str(v["sum_abs_dtheta_rad"]),
+                "n_bonds": v["n_bonds"],
+                "atom": atom,
+                "ratio_MeV_per_rad": str(r),
+            })
+        mean = sum(ratios, Decimal(0)) / Decimal(len(ratios))
+        spread = abs(ratios[0] - ratios[1]) / mean * Decimal(100)
+        ratio_over_e0 = mean / E0_MEV
+        pred_4he = mean * SUM_DTHETA_4HE
+    print(f"\nmean ratio = {float(mean):.4f} MeV/rad   spread = {float(spread):.1f}%   (= E0*{float(ratio_over_e0):.4f})")
     print(f"channel: ROTATION/J_nu phase (|chi| cancels it) -- the #2612 |Dtheta_lambda| object")
-    print(f"FALSIFICATION: predicted 4He leading-trace deficit ~ {pred_4he:.3f} MeV")
+    print(f"FALSIFICATION: predicted 4He leading-trace deficit ~ {float(pred_4he):.3f} MeV")
 
     witness = {
         "computation": "reeb-phase-deficit-consistency",
@@ -98,14 +109,14 @@ def main():
             "computations/pairwise-magnitude-gap-decomposition.witness.json",
             "computations/binding-reeb-phase-decomposition.witness.json",
         ],
-        "inputs": {"E0_MeV": E0_MEV, "fit_params": 0},
+        "inputs": {"E0_MeV": str(E0_MEV), "fit_params": 0},
         "data": {
             "rows": out_rows,
-            "mean_ratio_MeV_per_rad": round(mean, 6),
-            "ratio_spread_pct": round(spread, 4),
-            "ratio_as_fraction_of_E0": round(mean / E0_MEV, 6),
-            "falsification_4He_deficit_MeV": round(pred_4he, 4),
-            "sum_abs_dtheta_4He_rad": SUM_DTHETA_4HE,
+            "mean_ratio_MeV_per_rad": str(mean),
+            "ratio_spread_pct": str(spread),
+            "ratio_as_fraction_of_E0": str(ratio_over_e0),
+            "falsification_4He_deficit_MeV": str(pred_4he),
+            "sum_abs_dtheta_4He_rad": str(SUM_DTHETA_4HE),
         },
     }
     from witness_base import WitnessBuilder

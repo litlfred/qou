@@ -34,10 +34,11 @@ check("W4, W5 closed forms", sp.simplify(R["W4 subst W_L"] + (q**6 - q**4 - q**2
 import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
 _cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-mp.mp.dps=40; qq=mp.mpf(str(q_at())); me=+_CODATA_M_E; Qc=mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
-pref=(qq-1/qq)*(qq+1/qq)/2; E00=me/(qq*(qq-1)); E0t=E00/(1-(1-1/qq)**2)
-for k,y in R.items():
-    v=sp.lambdify(q,y,"mpmath")(qq)
-    print("%-16s %s  Qb %s%% / %s%%   %s"%(k,mp.nstr(v,12),mp.nstr((pref*v*E00/Qc-1)*100,6),mp.nstr((pref*v*E0t/Qc-1)*100,6),sp.factor(y)))
-print("\n%d/%d checks" % (sum(checks), len(checks)))
-raise SystemExit(0 if all(checks) else 1)
+with mp.workdps(max(40, mp.mp.dps)):
+    qq=mp.mpf(str(q_at())); me=+_CODATA_M_E; Qc=mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
+    pref=(qq-1/qq)*(qq+1/qq)/2; E00=me/(qq*(qq-1)); E0t=E00/(1-(1-1/qq)**2)
+    for k,y in R.items():
+        v=sp.lambdify(q,y,"mpmath")(qq)
+        print("%-16s %s  Qb %s%% / %s%%   %s"%(k,mp.nstr(v,12),mp.nstr((pref*v*E00/Qc-1)*100,6),mp.nstr((pref*v*E0t/Qc-1)*100,6),sp.factor(y)))
+    print("\n%d/%d checks" % (sum(checks), len(checks)))
+    raise SystemExit(0 if all(checks) else 1)

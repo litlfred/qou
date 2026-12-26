@@ -130,7 +130,8 @@ def solve_h3_delta(Da):
 deut_witness_path = _pb.witness_path("rho-k-h3a-lp-dual.witness.json", HERE)
 if deut_witness_path.exists():
     deut_w = json.load(open(deut_witness_path))
-    deut_target = float(deut_w['data']['target_yc_delta_sum'])
+    deut_target_str = str(deut_w['data']['target_yc_delta_sum'])
+    deut_target = float(deut_target_str)
     deut_per_lambda = deut_w['data']['per_lambda']
     deut_yc = {}
     for entry in deut_per_lambda:
@@ -138,9 +139,9 @@ if deut_witness_path.exists():
         yc_prod = float(entry.get('y_chi_product', entry.get('yc', 0)))
         deut_yc[lam] = yc_prod
 else:
-    print("WARNING: deuteron witness not found; using placeholder")
-    deut_target = -4.353
-    deut_yc = {l: 0.0 for l in PARTS_6}
+    raise FileNotFoundError(
+        f"Required upstream witness not found: {deut_witness_path}"
+    )
 
 # ══════════════════════════════════════════════════════════════════
 #  BRANCHING: propagate H_3 Δ → H_6 Δ
@@ -226,7 +227,7 @@ witness = {
     ),
     "parameters": {
         "q0": str(q0), "m_e": str(m_e),
-        "deut_target": deut_target,
+        "deut_target": deut_target_str,
         "lr_table_size": f"{len(LR)} pairs → {len(PARTS_6)} H_6 partitions",
     },
     "data": {

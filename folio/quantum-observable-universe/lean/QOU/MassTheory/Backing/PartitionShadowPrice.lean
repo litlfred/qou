@@ -32,7 +32,7 @@ and any weights, over an ordered commutative ring.
 
 No other datum enters the program, so for a fixed index set and fixed weights its prices are fixed.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/partition-shadow-prices.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/partition-shadow-prices.md
 -/
 
 set_option autoImplicit false

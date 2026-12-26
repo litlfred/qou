@@ -127,8 +127,10 @@ theorem ocneanuFraction_exact {q : R} (hq0 : q ≠ 0)
 theorem ocneanuFraction_eq {q : R} (hq0 : q ≠ 0)
     (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : R)) ^ k ≠ 1) (z : R) (m j : ℕ) (μ : YLevel m) :
     fraction youngGraph (ocneanuW q z) m j μ
-      = ocneanuWeight q z μ.1 / ∑ ν : YLevel m, ocneanuWeight q z ν.1 :=
-  fraction_eq_of_coherent (ocneanu_coherent hq0 hgen z) m j μ
+      = ocneanuWeight q z μ.1 / ∑ ν : YLevel m, ocneanuWeight q z ν.1 := by
+  rw [fraction_eq_of_coherent (ocneanu_coherent hq0 hgen z), Ring.inverse_eq_inv',
+    ← div_eq_mul_inv]
+  rfl
 
 end FieldPart
 

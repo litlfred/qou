@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/predicted-spectra/ribbon-twist-spin-orbit-eigenvalue",
+    "path": "folio/quantum-observable-universe/predicted-spectra/ribbon-twist-spin-orbit-eigenvalue"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fe6f876264d4",
+          "ts": "3729aefc64ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:15:25.234984Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Stale cause 6d815b5b32c: the θ_n definition citation reshetikhin-turaev1990 -> kauffman-lins1994 (cites[] gained kauffman-lins1994); math unchanged. lean/QOU/Observations/RibbonSpinOrbit.lean ribbon_spin_orbit_statement: ribbonTwistJWUnit A n = (-1)^n A^{n(n+2)} (Nuclear/RibbonTwistSpinOrbitShapeAndWindow.lean:86) = θ_n; item 1 = twist_balance_plus, item 2 = twist_balance_minus (1<=ℓ), item 3 = ZeemanLande.spinOrbit_Qplus/Qminus under hβ: β²=(ℓ-u)(ℓ+u+1), the Landé setting. Reading paragraph is marked not part of the statement. Inline Proof explains the exponent comparison and the eigenvalue step. Compiled lean-direct (overlay built ZeemanLande); #print axioms standard."
+      }
+    ]
+  }
+}

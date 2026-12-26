@@ -24,6 +24,22 @@
         "reviewed_sha": "e53175fac4675365848de6b56c27356044dd4058",
         "evidence": "Head e53175fac4. Derived independently: for u = a + bq in K[x]/(x^2 - dx + 1), u^2 = (a^2 - b^2) + b(2a + db) q, so u^2 = q iff a^2 = b^2 and b(2a + db) = 1; then t = 2a + db is a unit with inverse b, e = ta has e^2 = 1, t^2 = d + 2e; conversely u = t^-1 (q + e). Brute force agrees over all Z/n, n <= 40, and F_2[e]/e^2; 40 pairs (n, d) there need e other than +-1 (first: n = 15, d = 8), so the general e is necessary. Statement items match Lean (QOU/Observations/VacuumRingSqrtQCriterion.lean): 1 = one_add_sq, sub_one_sq with qRoot_relation; 2 = exists_mul_self_eq_qRoot_iff, whose only premises are [CommRing K] and d, with qRoot_isUnit and vacuumRingSqrtQ_iff for \"u is a unit\"; 3 = loopSquare_iff_of_isDomain ([IsDomain K]); 4 = kauffman_root, kauffman_add_two, kauffman_sub_two; 5 = not_vacuumRingSqrtQ_at_A_two. The narrative proof (trace and norm) is correct and gives the same t = tr u, e = N(u) as loopSquare_of_sqrt. Compiled with Lean 4.24.0 with its two QOU imports rebuilt from source: no errors, no sorry; #print axioms on the 14 theorems shows only propext, Classical.choice, Quot.sound.",
         "notes": "Non-blocking: the explicit roots u = t^-1 (q + e) and u = b(1 + q), b(q - 1) are witnesses inside the Lean proofs or one-line consequences of one_add_sq/sub_one_sq, not part of a Lean statement. The remark that the Kauffman model over an ordered field never supplies a root is true but not formalised (Lean has A = 2 over Q). Wording points on conj:vacuum-ring-sqrt-q were sent to the authoring thread."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T16:27:51Z",
+        "reviewed_sha": "94d3d365538e9e725e75f1136525c25cb1c1fc37",
+        "field_hash": {
+          "md": "46feaa3d1af6",
+          "ts": "8fccb0d73860",
+          "proof_md": "c66531093e53"
+        },
+        "result": "pass",
+        "evidence": "PASS; only the second sentence of the last paragraph changed since the pass at 58bddf0ca5. It now says that a braiding that is a multiple of c_q supplies a square root of q when the object has a cup and a cap, which is the hypothesis of thm:vacuum-ring-sqrt-q (its remaining condition, that q^2 - 1 is not a zero divisor, is in the linked theorem). The Lean is unchanged since 58bddf0ca5 and compiles with default options (axioms: propext, Classical.choice, Quot.sound)."
       }
     ]
   }

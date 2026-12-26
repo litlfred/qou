@@ -5,7 +5,7 @@ import QOU.StandardModel.PentagonUvCommutation
 # QOU.StandardModel.pentagon_uv_commutation
 
 **Canonical declaration** for content block
-[`conj:pentagon-uv-commutation`](../../../mass-theory/pentagon-uv-commutation.md):
+[`conj:pentagon-uv-commutation`](../../../mass-archimedean-realisation/pentagon-uv-commutation.md):
 `QOU.StandardModel.pentagon_uv_commutation` (also exported as
 `QOU.QuantumBloch.pentagon_uv_commutation` for backwards compatibility).
 
@@ -76,7 +76,7 @@ class PentagonUvCommutationContext.{w} extends QOU.Shared.MarkovTraceContext.{w}
     reflection `τ̂_n`, (iii) unconditional commutation of scalar level-`n`
     volumes, and (iv) exact transient quantum-torus commutation
     `τ_trans(u * v) = q • τ_trans(v * u)`. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/pentagon-uv-commutation.ts
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/pentagon-uv-commutation.ts
 theorem pentagon_uv_commutation [ctx : PentagonUvCommutationContext] :
     (letI := ctx.ringA;
       ctx.Phi_q ctx.v_tr * ctx.Phi_q ctx.u_tr =

@@ -56,6 +56,7 @@ for _p in (HERE.parents[1] / "tools" / "qou-substrate" / "python", HERE.parent):
     sys.path.insert(0, str(_p))
 
 from qou_substrate import constants as C  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 WORK_DPS = 120
 
@@ -70,7 +71,7 @@ def m_p_over_e_of_q(q, vol):
 
 
 def main() -> int:
-    mp.mp.dps = WORK_DPS
+    set_compute_dps(max(WORK_DPS, mp.mp.dps))
     codata = mp.mpf(str(C.MASS_RATIO_P_E))
     vol_pkg = mp.mpf(str(C.VOL_FIGURE_EIGHT))
     vol_exact = 2 * mp.clsin(2, mp.pi / 3)

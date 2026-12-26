@@ -21,7 +21,7 @@ Counit choices examined (none selected by agreement with any target):
        three-row block for n ≥ 3, so c_λ = 1/0: NO counit exists on H_n with this ε;
        only on the quotient H_n/rad (TL_n), where u = 1.
   (b)  ε = τ_P, the UNWEIGHTED PLANCHEREL FUNCTIONAL, as written in the corpus at
-       mass-theory/frobenius-codim-universal.lean (docstring of
+       mass-habiro-plancherel/frobenius-codim-universal.lean (docstring of
        frobenius_codim_tau_invariant):  τ_P(p_λ) = dim_q(λ)·d_λ/[n]_q!,
        dim_q(λ) = [n]_q!/Π_x [h(x)]_q (balanced).  ε_λ = dim_q(λ)/[n]_q!.
   (bκ) the CANONICAL TRACE: the same with the q^{-κ_λ} content factor that the corpus's
@@ -57,10 +57,11 @@ import os  # noqa: E402
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from y_lambda_su_n import (  # noqa: E402
     y_lambda_su_n_symbolic, partitions_of, f_lambda, q_int_sym)
 
-mp.mp.dps = 70
+set_compute_dps(70)
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent
 q = sp.Symbol("q", positive=True)

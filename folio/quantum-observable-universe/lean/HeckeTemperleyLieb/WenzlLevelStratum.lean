@@ -27,6 +27,7 @@ nothing here is evidence for a physical magnitude.  Base ring is a generic
 `Field K` (§7c) — needed only because the exponent `k + c` is an *integer* and may
 be negative; no ordering, no archimedean construct, and in particular no `ℝ`.
 -/
+import HeckeTemperleyLieb.RingZpow
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Data.List.Basic
@@ -98,14 +99,15 @@ theorem neg_mem_partitionContents_of_lt_length
 /-- **Level-integer vanishing law, algebraic half.**
 At integer level `k`, the principal-specialisation numerator
 `∏_{x ∈ λ} (1 - Q^(k + c(x)))` vanishes for every partition with strictly more than
-`k` rows — for *any* `Q` in *any* field, including `Q = 0`.
+`k` rows — for *any* `Q` in *any* commutative ring, units or not (the powers
+are `ringZpow`, which over a field is the usual integer power).
 
 This is the exact statement that generates the level-integer ladder: raising the
 level past `k` is what re-admits the `(k+1)`-row stratum. -/
 theorem principalSpec_numerator_eq_zero_of_lt_length
-    {K : Type*} [Field K] (Q : K)
+    {K : Type*} [CommRing K] (Q : K)
     (lam : List ℕ) (hpos : ∀ x ∈ lam, 0 < x) (k : ℕ) (hk : k < lam.length) :
-    ((partitionContents lam).map (fun c => 1 - Q ^ ((k : ℤ) + c))).prod = 0 := by
+    ((partitionContents lam).map (fun c => 1 - QInteger.ringZpow Q ((k : ℤ) + c))).prod = 0 := by
   refine prod_eq_zero_of_mem_zero (List.mem_map.mpr ⟨-(k : ℤ), ?_, ?_⟩)
   · exact neg_mem_partitionContents_of_lt_length lam hpos k hk
   · simp

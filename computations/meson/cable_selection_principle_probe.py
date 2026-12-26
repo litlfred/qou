@@ -63,12 +63,13 @@ from _precision import set_compute_dps  # noqa: E402
 from hecke_characters import partitions_of, standard_young_tableaux  # noqa: E402
 
 set_compute_dps()
-mp.mp.dps = 300
+_WORK_DPS = 300
 
 # The α_shift of the atom's interface, pinned by the recorded D(u) exponent
 # 18Z + 21N + 1 = 40 at Z = N = 1 (confinement-nf-partial-proof.md).
 PINNED_ALPHA = 1
-_PTS = [mp.mpf(3) ** -13, mp.mpf(3) ** -15, mp.mpf(3) ** -17]
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    _PTS = [mp.mpf(3) ** -13, mp.mpf(3) ** -15, mp.mpf(3) ** -17]
 
 
 def seminormal(shape, q):
@@ -119,6 +120,11 @@ def alpha_shift_torus(r, s):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 76)
     print("Does the cabling literature supply a selection principle for r?")
     print("=" * 76)

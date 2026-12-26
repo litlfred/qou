@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-20T21:33:06.851519+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "computedAt": "2026-12-23T01:44:47.955019+00:00",
+  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "assertions": [
     {
       "name": "control_intersection_form_unimodular",
@@ -30,8 +30,8 @@
     },
     {
       "name": "control_icosahedral_sum_d2_not_eight",
-      "computed": 3.618033988749895,
-      "expected": 3.618033988749895,
+      "computed": "3.6180339887498948482045868343656381177203091798058",
+      "expected": "3.6180339887498948482045868343656381177203091798058",
       "passed": true,
       "tolerance": "1e-09",
       "source": "Sigma(2,3,5) Sd_i^2=1+phi^2=(5+sqrt5)/2~3.618 != 8 (cross-check vs #3889 genuine S-matrix)"
@@ -48,8 +48,8 @@
   "allPassed": true,
   "computation": "alpha-em-count-carrying-object",
   "scriptFile": "alpha_em_count_carrying_object_probe.py",
-  "scriptHash": "21220d62111d",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "568753d0077f",
+  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
   "candidates": [
     {
       "tag": "A",
@@ -96,7 +96,7 @@
   "contentBlock": "prop:alpha-em-categorical-trace",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-count-carrying-object.md",
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "sympy": "1.14.0"
   },
   "durationMs": 0,

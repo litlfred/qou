@@ -68,8 +68,22 @@ impl LPoly {
         for (&k, &v) in &self.terms { r.insert(k+n, v); }
         LPoly { terms: r }
     }
-    fn eval(&self, t: f64) -> f64 {
-        self.terms.iter().map(|(&k, &v)| (v as f64) * t.powi(k)).sum()
+    #[cfg(feature = "mpfr")]
+    fn eval_mpfr(&self, t: &rug::Float, prec: u32) -> rug::Float {
+        use rug::ops::Pow;
+        let mut sum = rug::Float::with_val(prec, 0u32);
+        let inv_t = rug::Float::with_val(prec, 1u32) / t;
+        for (&k, &v) in &self.terms {
+            if v == 0 { continue; }
+            let c = rug::Float::with_val(prec, v);
+            let tk = if k >= 0 {
+                rug::Float::with_val(prec, t.clone().pow(k as u32))
+            } else {
+                rug::Float::with_val(prec, inv_t.clone().pow((-k) as u32))
+            };
+            sum += c * tk;
+        }
+        sum
     }
     fn has_overflow(&self) -> bool {
         self.terms.values().any(|&v| v == i128::MAX || v == i128::MIN)
@@ -88,6 +102,87 @@ impl LPoly {
             format!("({} terms, degree {}..{})", n,
                 self.terms.keys().next().unwrap(), self.terms.keys().next_back().unwrap())
         }
+    }
+}
+
+fn digits_i128(v: i128) -> usize {
+    if v == 0 { 0 } else { v.unsigned_abs().to_string().len().saturating_sub(1) }
+}
+
+struct EvalAtQ0 {
+    q0_str: String,
+    f_str: String,
+    f_json: String,
+    obs_raw_str: String,
+    color_raw_str: String,
+    color_over_net_str: String,
+    net_by_len: Vec<(usize, String, bool)>,
+}
+
+#[cfg(feature = "mpfr")]
+fn eval_at_proton_q0(
+    tr_alt: &LPoly,
+    net_poly: &LPoly,
+    observable: &LPoly,
+    color: &LPoly,
+    net_by_len: &[LPoly],
+    pn_count: u32,
+) -> EvalAtQ0 {
+    use rug::ops::Pow;
+    const PREC: u32 = 192;
+    let q0 = qou_constants::q0::proton(PREC);
+    let t0 = rug::Float::with_val(PREC, q0.sqrt_ref());
+    let denom = rug::Float::with_val(PREC, rug::Float::with_val(PREC, 2u32).pow(pn_count));
+    let tr_alt_raw = tr_alt.eval_mpfr(&t0, PREC);
+    let net_raw = net_poly.eval_mpfr(&t0, PREC);
+    let obs_raw = observable.eval_mpfr(&t0, PREC);
+    let color_raw = color.eval_mpfr(&t0, PREC);
+    let zero = rug::Float::with_val(PREC, 0u32);
+    let (f_str, f_json, color_over_net_str) = if net_raw == zero {
+        ("0".to_string(), "0".to_string(), "0".to_string())
+    } else {
+        let f_val = rug::Float::with_val(PREC, &tr_alt_raw / &net_raw).abs();
+        let cn_val = rug::Float::with_val(PREC, &color_raw / &net_raw);
+        (
+            f_val.to_string_radix(10, Some(12)),
+            f_val.to_string_radix(10, Some(16)),
+            cn_val.to_string_radix(10, Some(8)),
+        )
+    };
+    let mut by_len = Vec::with_capacity(net_by_len.len());
+    for (l, poly) in net_by_len.iter().enumerate() {
+        let v = rug::Float::with_val(PREC, poly.eval_mpfr(&t0, PREC) / &denom);
+        let nonzero = v != zero;
+        by_len.push((l, v.to_string_radix(10, Some(8)), nonzero));
+    }
+    EvalAtQ0 {
+        q0_str: qou_constants::q0::decimal(&q0, 20),
+        f_str,
+        f_json,
+        obs_raw_str: obs_raw.to_string_radix(10, Some(12)),
+        color_raw_str: color_raw.to_string_radix(10, Some(12)),
+        color_over_net_str,
+        net_by_len: by_len,
+    }
+}
+
+#[cfg(not(feature = "mpfr"))]
+fn eval_at_proton_q0(
+    _tr_alt: &LPoly,
+    _net_poly: &LPoly,
+    _observable: &LPoly,
+    _color: &LPoly,
+    net_by_len: &[LPoly],
+    _pn_count: u32,
+) -> EvalAtQ0 {
+    EvalAtQ0 {
+        q0_str: "mpfr-disabled".to_string(),
+        f_str: "mpfr-disabled".to_string(),
+        f_json: "null".to_string(),
+        obs_raw_str: "mpfr-disabled".to_string(),
+        color_raw_str: "mpfr-disabled".to_string(),
+        color_over_net_str: "mpfr-disabled".to_string(),
+        net_by_len: (0..net_by_len.len()).map(|l| (l, "mpfr-disabled".to_string(), false)).collect(),
     }
 }
 
@@ -481,27 +576,27 @@ impl Eng {
 
             let pt = elem.total_poly_terms();
             let mc = elem.max_coeff();
-            let mb = elem.mem_bytes() as f64 / 1_048_576.0;
-            let elapsed = t0.elapsed().as_secs_f64();
+            let mb = (elem.mem_bytes() + 524_288) / 1_048_576;
+            let elapsed_ms = t0.elapsed().as_millis();
 
             // Strand boundary stripping (always active after strip_after)
             if (k + 1) as usize > strip_after {
                 let n_pre = elem.n_terms();
                 let removed = Self::strip_with_pauli(&mut elem.terms);
                 accum.merge(&removed);
-                let info = format!("  strand {}/{}: {} → {} words (stripped), poly ~10^{:.0}, {:.0}MB, {:.1}s{}",
+                let info = format!("  strand {}/{}: {} → {} words (stripped), poly ~10^{}, {}MB, {}.{}s{}",
                     k, a-1, n_pre, elem.n_terms(),
-                    if mc > 0 { (mc as f64).log10() } else { 0.0 },
-                    mb, elapsed,
+                    digits_i128(mc),
+                    mb, elapsed_ms / 1000, (elapsed_ms % 1000) / 100,
                     if total_mid_strips > 0 { format!(" [{} mid-strips]", total_mid_strips) } else { String::new() });
                 eprintln!("{}", info);
                 log.push(info);
             } else {
-                let info = format!("  strand {}/{}: {} words, {} poly (avg {}), coeff~10^{:.0}, {:.0}MB, {:.1}s",
+                let info = format!("  strand {}/{}: {} words, {} poly (avg {}), coeff~10^{}, {}MB, {}.{}s",
                     k, a-1, elem.n_terms(), pt,
                     if elem.n_terms()>0 { pt/elem.n_terms() } else { 0 },
-                    if mc > 0 { (mc as f64).log10() } else { 0.0 },
-                    mb, elapsed);
+                    digits_i128(mc),
+                    mb, elapsed_ms / 1000, (elapsed_ms % 1000) / 100);
                 eprintln!("{}", info);
                 log.push(info);
             }
@@ -678,24 +773,19 @@ fn main() {
     let color = total.color_content();
     let ms = t_start.elapsed().as_millis();
 
-    // Evaluate at q₀
-    // Substrate anchor from the crate constant (PROTON pin); the previous
-    // truncated 5-digit muon `1.10998` was 1277 ppb off.
-    const Q0: f64 = hecke_engine::gram::Q_0;
-    let t0_val = Q0.sqrt();
-    let denom = 2.0_f64.powi(elem.pn_count as i32);
-    let tr_alt_val = tr_alt.eval(t0_val) / denom;
-    let net_val = net_poly.eval(t0_val) / denom;
-    let obs_val = observable.eval(t0_val) / denom;
-    let color_val = color.eval(t0_val) / denom;
-    let f = if net_val.abs() > 1e-30 { tr_alt_val.abs() / net_val.abs() } else { 0.0 };
+    // Evaluate at q₀ using 192-bit MPFR solved proton pin (feature = "mpfr").
+    let ev = eval_at_proton_q0(
+        &tr_alt, &net_poly, &observable, &color, &total.net_by_len, elem.pn_count,
+    );
+    let mem_bytes = elem.mem_bytes();
 
     println!();
     println!("════════════════════════════════════════════════════════");
-    println!("  {}{}: {} words, {} poly terms, {:.1}MB, {:.1}s",
+    println!("  {}{}: {} words, {} poly terms, {}.{}MB, {}.{}s",
         a, sym, elem.n_terms(), elem.total_poly_terms(),
-        elem.mem_bytes() as f64 / 1e6, ms as f64 / 1000.0);
-    println!("  max coeff: ~10^{:.0}", if elem.max_coeff()>0 { (elem.max_coeff() as f64).log10() } else { 0.0 });
+        mem_bytes / 1_000_000, (mem_bytes % 1_000_000) / 100_000,
+        ms / 1000, (ms % 1000) / 100);
+    println!("  max coeff: ~10^{}", digits_i128(elem.max_coeff()));
     println!("  pn_count = {} (denominator 2^{})", elem.pn_count, elem.pn_count);
     println!();
     println!("  tr_alt(t)     = {}", tr_alt.display_short());
@@ -703,27 +793,25 @@ fn main() {
     println!("  observable(t) = {} ({} terms)", observable.display_short(), observable.n_terms());
     println!("  color(t)      = {} ({} terms)", color.display_short(), color.n_terms());
     println!();
-    println!("  At q₀ = {}:", Q0);
-    println!("  F_Pauli    = {:.10}", f);
-    println!("  Observable = {:+.10e} / 2^{}", obs_val * denom, elem.pn_count);
-    println!("  Color      = {:+.10e} / 2^{}", color_val * denom, elem.pn_count);
-    println!("  Color/Net  = {:.6} (fraction of amplitude in degree ≥ 1)",
-        if net_val.abs() > 1e-30 { color_val / net_val } else { 0.0 });
+    println!("  At q₀ = {}:", ev.q0_str);
+    println!("  F_Pauli    = {}", ev.f_str);
+    println!("  Observable = {} / 2^{}", ev.obs_raw_str, elem.pn_count);
+    println!("  Color      = {} / 2^{}", ev.color_raw_str, elem.pn_count);
+    println!("  Color/Net  = {} (fraction of amplitude in degree ≥ 1)", ev.color_over_net_str);
     println!();
     // Per-length distribution
     let max_len = total.net_by_len.len();
     if max_len > 0 {
         println!("  Degree decomposition (net(ℓ) at q₀ / 2^{}):", elem.pn_count);
-        for l in 0..max_len {
-            let v = total.net_by_len[l].eval(t0_val) / denom;
-            let cnt = total.count_by_len.get(l).copied().unwrap_or(0);
-            if v.abs() > 1e-15 || cnt > 0 {
-                let label = match l {
+        for (l, v_str, nonzero) in &ev.net_by_len {
+            let cnt = total.count_by_len.get(*l).copied().unwrap_or(0);
+            if *nonzero || cnt > 0 {
+                let label = match *l {
                     0 => "  ← identity (bare config)",
                     1 => "  ← single generators (optimal basis)",
                     _ => "",
                 };
-                println!("    ℓ={:>3}: net={:>+14.6e}, {} terms{}", l, v, cnt, label);
+                println!("    ℓ={:>3}: net={:>14}, {} terms{}", l, v_str, cnt, label);
             }
         }
     }
@@ -731,17 +819,17 @@ fn main() {
 
     // Lean witness output — now includes observable and color
     write_lean_witness(z, n, a, sym, &tr_alt, &net_poly, &observable, &color,
-        elem.pn_count, f, ms, dm);
+        elem.pn_count, &ev.f_str, ms, dm);
 
     // JSON checkpoint
     write_json_checkpoint(z, n, a, sym, &tr_alt, &net_poly, &observable, &color,
-        elem.pn_count, f, ms,
+        elem.pn_count, &ev.f_json, ms,
         elem.n_terms(), elem.total_poly_terms(), elem.max_coeff());
 }
 
 fn write_lean_witness(z: usize, n: usize, a: usize, sym: &str,
     tr_alt: &LPoly, net_poly: &LPoly, observable: &LPoly, color: &LPoly,
-    pn_count: u32, f: f64, ms: u128, dm: bool)
+    pn_count: u32, f_str: &str, ms: u128, dm: bool)
 {
     use std::io::Write;
     let lsym = sym.to_lowercase();
@@ -752,13 +840,12 @@ fn write_lean_witness(z: usize, n: usize, a: usize, sym: &str,
     // copy of the same names into the same file -- duplicate definitions, and a
     // witness that no longer compiles. It failed silently: the process still
     // exits 0, and nothing here reads the file back.
-    let mut file = std::fs::OpenOptions::new()
-        .create(true).write(true).truncate(true).open(&filename).unwrap();
+    let mut file = std::fs::File::create(&filename).unwrap();
 
     writeln!(file, "/-- F_Pauli for {}{} (Z={}, N={}, A={}), exact in t = q^{{1/2}}.", a, sym, z, n, a).ok();
     if dm { writeln!(file, "    ★★ DOUBLY MAGIC.").ok(); }
     writeln!(file, "    Computed by hecke-engine {}, {}ms.", env!("CARGO_PKG_VERSION"), ms).ok();
-    writeln!(file, "    F_Pauli(q₀) = {:.10}", f).ok();
+    writeln!(file, "    F_Pauli(q₀) = {}", f_str).ok();
     writeln!(file, "    Denominator: 2^{}. -/", pn_count).ok();
     writeln!(file, "-- Ref: [manuscript] appendix-mass-binding-algorithms (F_Pauli / Markov-trace witnesses)").ok();
 
@@ -812,7 +899,7 @@ fn write_lpoly(file: &mut std::fs::File, poly: &LPoly) {
 
 fn write_json_checkpoint(z: usize, n: usize, a: usize, sym: &str,
     tr_alt: &LPoly, net_poly: &LPoly, observable: &LPoly, color: &LPoly,
-    pn_count: u32, f: f64, ms: u128,
+    pn_count: u32, f_json: &str, ms: u128,
     n_words: usize, n_poly: usize, max_coeff: i128)
 {
     use std::io::Write;
@@ -828,10 +915,10 @@ fn write_json_checkpoint(z: usize, n: usize, a: usize, sym: &str,
     write!(file, "  \"nucleus\": \"{}{}\",\n", a, sym).ok();
     write!(file, "  \"Z\": {}, \"N\": {}, \"A\": {},\n", z, n, a).ok();
     write!(file, "  \"pn_count\": {},\n", pn_count).ok();
-    write!(file, "  \"F_Pauli_at_q0\": {:.15},\n", f).ok();
+    write!(file, "  \"F_Pauli_at_q0\": {},\n", f_json).ok();
     write!(file, "  \"elapsed_ms\": {},\n", ms).ok();
-    write!(file, "  \"n_words\": {}, \"n_poly_terms\": {}, \"max_coeff_log10\": {:.1},\n",
-        n_words, n_poly, if max_coeff > 0 { (max_coeff as f64).log10() } else { 0.0 }).ok();
+    write!(file, "  \"n_words\": {}, \"n_poly_terms\": {}, \"max_coeff_log10\": {},\n",
+        n_words, n_poly, digits_i128(max_coeff)).ok();
     write!(file, "  \"tr_alt_n_terms\": {},\n", tr_alt.n_terms()).ok();
     write!(file, "  \"net_n_terms\": {},\n", net_poly.n_terms()).ok();
 
@@ -930,22 +1017,20 @@ fn batch_witness(a_min: usize, a_max: usize) {
         let color = total_batch.color_content();
         let ms = t0.elapsed().as_millis();
 
-        let t0_val = 1.10998_f64.sqrt();
-        let denom = 2.0_f64.powi(elem.pn_count as i32);
-        let tr_alt_val = tr_alt.eval(t0_val) / denom;
-        let net_val = net_poly.eval(t0_val) / denom;
-        let f = if net_val.abs() > 1e-30 { tr_alt_val.abs() / net_val.abs() } else { 0.0 };
+        let ev = eval_at_proton_q0(
+            &tr_alt, &net_poly, &observable, &color, &total_batch.net_by_len, elem.pn_count,
+        );
 
-        println!("  A={:>2} {}{}: F_Pauli={:.6}, {} poly terms, coeff~10^{:.0}, {:.1}s{}",
-            a, a, sym, f, elem.total_poly_terms(),
-            if elem.max_coeff() > 0 { (elem.max_coeff() as f64).log10() } else { 0.0 },
-            ms as f64 / 1000.0,
+        println!("  A={:>2} {}{}: F_Pauli={}, {} poly terms, coeff~10^{}, {}.{}s{}",
+            a, a, sym, ev.f_str, elem.total_poly_terms(),
+            digits_i128(elem.max_coeff()),
+            ms / 1000, (ms % 1000) / 100,
             if dm { " ★★" } else { "" });
 
         write_lean_witness(z, n, a, sym, &tr_alt, &net_poly, &observable, &color,
-            elem.pn_count, f, ms, dm);
+            elem.pn_count, &ev.f_str, ms, dm);
         write_json_checkpoint(z, n, a, sym, &tr_alt, &net_poly, &observable, &color,
-            elem.pn_count, f, ms,
+            elem.pn_count, &ev.f_json, ms,
             elem.n_terms(), elem.total_poly_terms(), elem.max_coeff());
         } // end for z
     } // end for a

@@ -1,0 +1,21 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular/M21Generators.lean",
+  "verdicts": {
+    "M21_generators": {
+      "hash": "93bd58d48f11",
+      "pullback": {
+        "result": "no",
+        "evidence": "The law under TST needs the inversion formula of the theta function, which is Poisson summation."
+      },
+      "simpler": {
+        "result": "done",
+        "route": "oddness from theta(1/t) = -t theta(t); STS is TST at -tau/(tau-1) with that sign",
+        "evidence": "The old proof repeated the whole theta quotient computation for STS and then read off oddness from the two laws. Oddness needs only the reflection and the shift by tau.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

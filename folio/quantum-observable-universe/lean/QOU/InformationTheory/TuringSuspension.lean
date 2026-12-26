@@ -15,11 +15,10 @@ computable family of words (`exists_flow_reachability_not_computable`).
 The time ring `R` is abstract. The real case is
 `QOU.Transcendental.InformationTheory.TuringSuspensionReal`.
 
-**What this does not prove.** Cardona, Miranda, Peralta-Salas and Presas realise such a return map
-inside a Reeb flow on a closed contact 3-manifold [cardona2021]. That step embeds the symbolic
-space as a Cantor set in a disk, extends the map to an area-preserving diffeomorphism, and realises
-the diffeomorphism as a return map of a contact form. Mathlib has no contact forms, no
-area-preserving extension theorem and no smooth suspension, so that step stays cited.
+**The smooth version.** The flow here lives on a symbolic space, not on a manifold. That a Reeb flow on the
+3-sphere simulates every finite machine is `QOU.InformationTheory.reeb_turing_completeness`, for a machine
+that changes one cell at a time instead of keeping whole configurations. Cardona, Miranda, Peralta-Salas and
+Presas were the first to construct such a Reeb flow, on a closed contact 3-manifold [cardona2021].
 -/
 
 open Turing Function

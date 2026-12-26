@@ -76,7 +76,6 @@ from witness_base import WitnessBuilder
 
 try:
     import mpmath as mp
-    mp.mp.dps = 70
     HAVE_MP = True
 except Exception:
     HAVE_MP = False
@@ -145,14 +144,16 @@ try:
     from qou_substrate.constants import q_at, q_muon_at
     from qou_substrate.witness import resolve_q0_anchor
     _resolved_anchor, _ = resolve_q0_anchor(__file__)
-    if _resolved_anchor == "muon":
-        Q0 = str(q_muon_at(mp.mp.dps if HAVE_MP else 70))
-        Q0_SOURCE = "qou_substrate.constants.q_muon_at() [via resolve_q0_anchor]"
-        Q0_ANCHOR = "muon"
-    else:
-        Q0 = str(q_at())
-        Q0_SOURCE = "qou_substrate.constants.q_at()"
-        Q0_ANCHOR = "proton"
+    from contextlib import nullcontext
+    with (mp.workdps(max(70, mp.mp.dps)) if HAVE_MP else nullcontext()):
+        if _resolved_anchor == "muon":
+            Q0 = str(q_muon_at(mp.mp.dps if HAVE_MP else 70))
+            Q0_SOURCE = "qou_substrate.constants.q_muon_at() [via resolve_q0_anchor]"
+            Q0_ANCHOR = "muon"
+        else:
+            Q0 = str(q_at())
+            Q0_SOURCE = "qou_substrate.constants.q_at()"
+            Q0_ANCHOR = "proton"
 except Exception as _e:  # pragma: no cover - environment-dependent
     # No fallback (bean qou-4bef, 2026-09-03): the retired muon literal this fell
     # back to changed the physics anchor silently; refuse instead.
@@ -203,6 +204,13 @@ def check_minimal_strand(m: int, k: int, name: str = "") -> None:
 
 
 def main() -> None:
+    if HAVE_MP:
+        with mp.workdps(max(70, mp.mp.dps)):
+            return _main()
+    return _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("alpha-k-per-force-assembly", engine="python")
     q = mp.mpf(Q0) if HAVE_MP else float(Q0)
     h = q - 1 / q

@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T19:38:52.122390+00:00",
-  "commitSha": "c6dc6f1bb60c53fed84c4a0fc0d0fcdd8e013a96",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:32:11.655836+00:00",
+  "commitSha": "5f7dad118054dc5f3340337e7ada7c5d77c6a096",
   "assertions": [
     {
       "name": "single_insertions_slot_independent_and_bar_paired",
@@ -34,23 +34,23 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 67,
   "computation": "mu-p-projector-insertion-w-order",
   "scriptFile": "mu_p_projector_insertion_w_order_probe.py",
-  "scriptHash": "d6e6780e21a7",
-  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "scriptHash": "a0f063809aa5",
+  "scriptCommitSha": "5f7dad118054dc5f3340337e7ada7c5d77c6a096",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {

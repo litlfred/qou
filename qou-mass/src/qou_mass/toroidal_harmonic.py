@@ -35,11 +35,11 @@ def toroidal_harmonic_Q(m, n, cosh_eta) -> mp.mpf:
 
 
 if __name__ == "__main__":
-    mp.mp.dps = 80
-    q0 = _canonical_q0()
-    cosh_eta = (q0 + mp.mpf(1) / q0) / mp.mpf(2)
-    print("Testing Toroidal Harmonic P_{n-1/2}^m at cosh(eta) =", mp.nstr(cosh_eta, 12))
-    for n in range(1, 4):
-        for m in range(0, 2):
-            val = toroidal_harmonic_P(m, n, cosh_eta)
-            print(f"  n={n}, m={m}: P_{n-1/2}^{m} = {mp.nstr(val, 12)}")
+    with mp.workdps(max(80, mp.mp.dps)):
+        q0 = _canonical_q0()
+        cosh_eta = (q0 + mp.mpf(1) / q0) / mp.mpf(2)
+        print("Testing Toroidal Harmonic P_{n-1/2}^m at cosh(eta) =", mp.nstr(cosh_eta, 12))
+        for n in range(1, 4):
+            for m in range(0, 2):
+                val = toroidal_harmonic_P(m, n, cosh_eta)
+                print(f"  n={n}, m={m}: P_{n-1/2}^{m} = {mp.nstr(val, 12)}")

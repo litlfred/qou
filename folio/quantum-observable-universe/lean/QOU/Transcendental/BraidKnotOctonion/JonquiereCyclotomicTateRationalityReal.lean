@@ -6,8 +6,8 @@ import Mathlib.NumberTheory.ZetaValues
 /-!
 # Archimedean Specialisation of `JonquiereCyclotomicTateRationality`
 
-The algebraic module proves the Tate-rational factorisation over any field of
-characteristic zero. This file states the complex-analytic form: Jonquière's
+The algebraic module proves the Tate-rational factorisation over any commutative
+`ℚ`-algebra. This file states the complex-analytic form: Jonquière's
 polylogarithm inversion formula at the root `ζ_K = e^{2πi/K}`, with the formal
 Tate period `τ` specialised to `2πi`.
 -/

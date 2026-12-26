@@ -53,18 +53,22 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
 import markov_weights_symbolic as m  # noqa: E402
-from q_parameter import Q as Q_FLOAT  # noqa: E402  — single source of truth
+from _precision import fmt, set_compute_dps  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402  — single source of truth
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps()
 
 # Substrate parameter (q_0 from CODATA / paper).
 Q_SYM = sp.symbols("q", positive=True)
-Q_0 = sp.Float(Q_FLOAT, 30)
+Q_0 = sp.Float(Q_50_DIGIT_STR, 50)
 
 
-def _y_lambda_numeric(n: int) -> dict[tuple, float]:
+def _y_lambda_numeric(n: int) -> dict[tuple, mp.mpf]:
     """Numerical Jones-Markov y_λ(q_0) at H_n via Wenzl's principal
     specialization, with **numerical-q-from-start**: substitutes
     q = q_0 BEFORE the Wenzl normalisation, avoiding the symbolic
@@ -80,7 +84,7 @@ def _y_lambda_numeric(n: int) -> dict[tuple, float]:
         s_vals_num[sh] = (
             m.schur_principal_symbolic(list(sh))
              .subs(Q_SYM, Q_0)
-             .evalf(30)
+             .evalf(50)
         )
     Z = sp.Integer(0)
     for sh in shapes:
@@ -90,10 +94,11 @@ def _y_lambda_numeric(n: int) -> dict[tuple, float]:
             prod *= h
         f_lam = factorial(n) // prod
         Z = Z + s_vals_num[sh] * f_lam
-    return {sh: float(s_vals_num[sh] / Z) for sh in shapes}
+    return {sh: mp.mpf(str((s_vals_num[sh] / Z).evalf(50))) for sh in shapes}
 
 
 def main() -> int:
+    set_compute_dps()
     builder = (
         WitnessBuilder(name="h-3a-vs-h-3-divergence", engine="sympy")
         .set_description(
@@ -109,7 +114,7 @@ def main() -> int:
         .set_audit_only("docs/audits/2026-05-08-p3-h-3a-divergence.md")
     )
 
-    h_3a_tables: dict[int, dict[tuple, float]] = {}
+    h_3a_tables: dict[int, dict[tuple, mp.mpf]] = {}
     for n in (3, 6, 9):
         t0 = time.monotonic()
         ys = _y_lambda_numeric(n)
@@ -124,34 +129,37 @@ def main() -> int:
         9: ["T", "3He"],   # A=3
     }
     h_3 = h_3a_tables[3]
-    h_3_total_y = sum(h_3.values())
+    h_3_total_y = mp.fsum(h_3.values())
 
     rows = []
+    row_divs: list[tuple[dict, mp.mpf, mp.mpf]] = []
     for n in (3, 6, 9):
         h_n = h_3a_tables[n]
-        total_y = sum(h_n.values())
+        total_y = mp.fsum(h_n.values())
         partition_count = len(h_n)
         # Per-atom rows
         for atom in n_to_atom[n]:
             divergence_pct = (
-                100.0 * (total_y - h_3_total_y) / h_3_total_y
+                mp.mpf(100) * (total_y - h_3_total_y) / h_3_total_y
                 if h_3_total_y
-                else 0.0
+                else mp.mpf(0)
             )
             sorted_by_y = sorted(h_n.items(), key=lambda kv: -abs(kv[1]))[:3]
             top_3 = [
-                {"partition": list(lam), "y_at_q0": float(y)}
+                {"partition": list(lam), "y_at_q0": fmt(y)}
                 for lam, y in sorted_by_y
             ]
-            rows.append({
+            row = {
                 "atom": atom,
                 "n_strands": n,
                 "h_3a_partition_count": partition_count,
-                "h_3a_sum_y_at_q0": float(total_y),
-                "h_3_sum_y_at_q0": float(h_3_total_y),
-                "divergence_vs_h_3_pct": float(divergence_pct),
+                "h_3a_sum_y_at_q0": fmt(total_y),
+                "h_3_sum_y_at_q0": fmt(h_3_total_y),
+                "divergence_vs_h_3_pct": fmt(divergence_pct),
                 "top_3_partitions_by_abs_y": top_3,
-            })
+            }
+            rows.append(row)
+            row_divs.append((row, total_y, divergence_pct))
 
         builder.add_assertion(
             name=f"h_n_{n}_partition_count_eq_p_of_n",
@@ -168,12 +176,12 @@ def main() -> int:
         )
 
     # Divergence assertions per atom
-    for row in rows:
+    for row, _total_y, div_pct in row_divs:
         if row["n_strands"] == 3:
             continue  # H_3 vs H_3 = 0
         builder.add_assertion(
             name=f"divergence_above_1ppb_floor[{row['atom']}]",
-            computed=str(abs(row["divergence_vs_h_3_pct"]) > 0.001),
+            computed=str(abs(div_pct) > mp.mpf("0.001")),
             expected="True",
         )
 
@@ -181,14 +189,14 @@ def main() -> int:
     builder.add_data(
         "h_3_jones_markov_table_at_q0",
         [
-            {"partition": list(lam), "y_at_q0": float(y)}
+            {"partition": list(lam), "y_at_q0": fmt(y)}
             for lam, y in sorted(h_3.items(), key=lambda kv: -abs(kv[1]))
         ],
     )
     builder.add_data(
         "h_6_jones_markov_table_at_q0",
         [
-            {"partition": list(lam), "y_at_q0": float(y)}
+            {"partition": list(lam), "y_at_q0": fmt(y)}
             for lam, y in sorted(
                 h_3a_tables[6].items(), key=lambda kv: -abs(kv[1])
             )
@@ -197,7 +205,7 @@ def main() -> int:
     builder.add_data(
         "h_9_jones_markov_table_at_q0",
         [
-            {"partition": list(lam), "y_at_q0": float(y)}
+            {"partition": list(lam), "y_at_q0": fmt(y)}
             for lam, y in sorted(
                 h_3a_tables[9].items(), key=lambda kv: -abs(kv[1])
             )
@@ -241,11 +249,11 @@ def main() -> int:
     out_path = builder.save()
 
     print(f"\n✓ {len(rows)} atomic rows checked", file=sys.stderr)
-    for row in rows:
+    for row, total_y, div_pct in row_divs:
         print(f"  {row['atom']} (n={row['n_strands']}): "
               f"H_n partitions={row['h_3a_partition_count']}, "
-              f"Σ y={row['h_3a_sum_y_at_q0']:.6f}, "
-              f"div vs H_3={row['divergence_vs_h_3_pct']:+.4f}%",
+              f"Σ y={float(total_y):.6f}, "
+              f"div vs H_3={float(div_pct):+.4f}%",
               file=sys.stderr)
     print(f"  Wrote {out_path}", file=sys.stderr)
 

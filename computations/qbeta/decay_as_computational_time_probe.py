@@ -89,8 +89,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
-
 HBAR_EV_S = "6.582119569e-16"      # CODATA, exact by definition of the eV
 T_C_ELECTRON_S = "1.288e-21"       # the corpus's per-operation tick (2026-07-11 audit)
 
@@ -106,6 +104,11 @@ PARTICLES = [
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print(" Decay as computational time — N_ops = m/Gamma   (owner proposal)")
     print("=" * 78)

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-06T09:51:38.391942+00:00",
-  "commitSha": "c1b63ac76d5f84de7e5dae77d937dd69524a453f",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T06:52:21.257665+00:00",
+  "commitSha": "72edfa6a949dcd98d001c0a118a7e1429914d54d",
   "assertions": [
     {
       "name": "stallings_monodromy_is_RL",
@@ -206,11 +206,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4427,
+  "durationMs": 9058,
   "computation": "nz-gluing-from-braid-monodromy",
   "scriptFile": "nz_gluing_from_braid_monodromy_probe.py",
-  "scriptHash": "8abb70ae6d23",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "c99fede9e64f",
+  "scriptCommitSha": "72edfa6a949dcd98d001c0a118a7e1429914d54d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -218,11 +218,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -317,7 +318,7 @@
         0
       ]
     ],
-    "cusp_modulus_knot": "(-6.82113770268061858753065938430437804699101167e-52 + 3.46410161513775458705489268301174473388561051j)",
+    "cusp_modulus_knot": "(-4.87934923687066107493207658909529126196691004e-71 + 3.46410161513775458705489268301174473388561051j)",
     "cusp_modulus_sister": "(0.5 + 0.866025403784438646763723170752936183471402627j)",
     "volume_50dps": "2.02988321281930725004240510854904057188337862",
     "torsion_det": "1.73205080756887729352744634150587236694280525",

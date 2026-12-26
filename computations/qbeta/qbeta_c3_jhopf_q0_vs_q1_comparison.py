@@ -255,9 +255,9 @@ def main() -> int:
     # next-rung coefficient (this script's c_3 = J_Hopf(q=1) = -2 and
     # b = hoefsmit_b(q) = (q-q⁻¹)/(q+q⁻¹)).
     c4_estimate = jhopf_q1 * b ** 4  # c_4 ≈ c_3·b⁴
-    trunc_ppb = abs(c4_estimate * u ** 4) * mp.mpf("1e9")
+    order4_ppb = abs(c4_estimate * u ** 4) * mp.mpf("1e9")
     print(f"      Resolution: ONLY Rule A is structurally legitimate. The "
-          f"swing IS the truncation error |c_4·u⁴| ≈ {mp.nstr(trunc_ppb, 8)} ppb "
+          f"swing IS the truncation error |c_4·u⁴| ≈ {mp.nstr(order4_ppb, 8)} ppb "
           f"(c_4 ≈ c_3·b⁴ ≈ {mp.nstr(c4_estimate, 6)}), and is BOUNDED, "
           f"not 'a sign that c_3 is wrong'.")
 

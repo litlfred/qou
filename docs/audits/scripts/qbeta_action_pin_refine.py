@@ -24,7 +24,7 @@ import sys
 
 import mpmath as mp
 
-mp.mp.dps = 260
+WORK_DPS = 260
 
 
 def _find_repo_root():
@@ -80,6 +80,11 @@ def aitken(seq):
 
 
 def main():
+    with mp.workdps(WORK_DPS):
+        return _main()
+
+
+def _main():
     assertions = []
 
     def check(name, passed):

@@ -116,8 +116,12 @@ def residual(p, T, h, z):
 
 
 def main() -> None:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        _main()
+
+
+def _main() -> None:
     t0 = time.perf_counter()
-    mp.mp.dps = DPS
     q = mp.mpf(Q_STR)
     p = mp.sqrt(q)
 

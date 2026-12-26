@@ -67,6 +67,7 @@ out = dict(bean="qou-zf3b", preregistration="computations/benchmarks/PREREGISTRA
            rows=rows,
            R1_all_pass=all(r["passed"] for r in rows if r["route"].startswith("R1")),
            R2_all_pass=all(r["passed"] for r in rows if r["route"].startswith("R2")))
-(HERE / "isotopologue-rot-zf3b.witness.json").write_text(json.dumps(out, indent=2, default=str) + "\n")
+from qou_substrate.witness import q0_stamped
+(HERE / "isotopologue-rot-zf3b.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=2, default=str) + "\n")
 for r in rows: print(r)
 print(out["R1_all_pass"], out["R2_all_pass"])

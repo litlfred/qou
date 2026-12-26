@@ -170,7 +170,7 @@ def kraus_model(c4: int, c6: int):
     return None
 
 
-def minimize(c4: int, c6: int):
+def minimal_weierstrass_model(c4: int, c6: int):
     """Laska–Kraus–Connell: return (c4_min, c6_min, minimal model). Divides
     out u⁴|c4, u⁶|c6 as far as an integral model still exists (ℚ has class
     number 1, so the global minimal model exists and this procedure finds
@@ -258,7 +258,7 @@ def main():
     j_task = Fraction(c4_s**3, disc_s)
     assert j_task == Fraction(-25, 2), j_task  # = j(5τ₀), BDH22 eq (12)
 
-    c4_m, c6_m, min_model = minimize(c4_s, c6_s)
+    c4_m, c6_m, min_model = minimal_weierstrass_model(c4_s, c6_s)
     assert (c4_m, c6_m) == (25, 1475), (c4_m, c6_m)
     assert min_model == (1, 0, 1, -1, -2), min_model  # y²+xy+y = x³−x−2
     _, _, disc_min = invariants(*min_model)
@@ -490,9 +490,13 @@ def main():
         source="Laska-Kraus-Connell offline; f_2 = 1 (mult I1), f_5 = 2 "
                "(additive IV, tame at p = 5).",
     )
+    import mpmath as _mp
+    _max_hasse_fr = max(Fraction(ap_E[p] * ap_E[p], 4 * p) for p in GOOD_PRIMES)
+    with _mp.workdps(max(60, _mp.mp.dps)):
+        _max_hasse_str = _mp.nstr(_mp.mpf(_max_hasse_fr.numerator) / _mp.mpf(_max_hasse_fr.denominator), 50)
     wb.add_assertion(
         "hasse_bound_all_primes",
-        computed=max(ap_E[p] * ap_E[p] / (4 * p) for p in GOOD_PRIMES),
+        computed=_max_hasse_str,
         expected=0.0, tolerance=1.0,
         source="a_p^2 <= 4p asserted per prime (exact integer check in-loop; "
                "this witness field records max a_p^2/4p < 1).",
@@ -531,7 +535,10 @@ def main():
                "equations are twist-sloppy (identified via j over C only) — "
                "no printed equation pins the Cremona label offline.",
     )
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "symbolic Hecke-algebra gate probe; no q0 parameter dependence",
+    })
     print("\nwitness saved; all assertions passed.")
 
 

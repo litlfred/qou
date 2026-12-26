@@ -7,13 +7,19 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:sm-colour-homfly-level-three",
   title: "The colour point of the Ocneanu trace keeps three rows and the colour singlet",
-  uses: ["prop:sm-colour-schur-weyl-commutant"],
+  uses: ["prop:sm-colour-schur-weyl-commutant", "prop:quantum-schur-weyl-duality"],
   lean: {
     ref: "qou:QOU.SchurWeyl.ocneanuWeight_colourPoint_eq_zero_of_four_rows",
   },
   cites: ["wenzl1988", "orellana1998", "crampe-poulain-dandecy2020"],
   tags: ["appendix", "standard-model", "color", "hecke", "markov-trace"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body:
+        "The reading of level N as the U_q(gl_N) quotient was cited; it is proved. New BraidKnotOctonion/LevelTraceFactors.lean, any commutative ring with q·qi = 1 and the quantum dimension invertible: levelFamily, tr_eq_level, tr_mul_eq_zero_of_jimboEnd_eq_zero. Already on main: QOU.SchurWeyl.JimboGL.jimboTrace_eq_wenzl (Wenzl's weights, any field, q not a root of unity) and QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality.",
+    },
     {
       kind: "status",
       date: "2026-12-13",

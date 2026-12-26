@@ -78,8 +78,12 @@ PURE = [("proton", 1, 0), ("neutron", 0, 1), ("2p", 2, 0), ("2n", 0, 2)]
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     _started = time.monotonic()
-    mp.dps = DPS
     # `q_parameter.Q` is a float64. Carrying it here would cap every
     # printed value at 17 significant digits while the corpus computes
     # these factors at 50 dps -- the committed witnesses record

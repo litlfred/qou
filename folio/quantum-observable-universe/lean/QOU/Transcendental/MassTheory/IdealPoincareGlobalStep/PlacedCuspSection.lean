@@ -64,7 +64,7 @@ theorem placed_cusp_section {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC :
     obtain ⟨d, -, h1, h2⟩ := hpvψ i k x hx; exact ⟨d, h1, h2⟩
   have hβ : ∀ i k, Horiz (D.stdForms i k).β := fun i k => horiz_tetForms_β _ _ _ k
   have hfs : FaceStep D.toGluing D.pair D.stdForms D.g := fun i k p hp =>
-    faceStep_of_conditions D hC i k hp
+    faceStep_of_conditions D hC.toEdgeConditions i k hp
   -- every vertex vector is nonzero
   have hv0 : ∀ i m, D.vtx (i, m) ≠ 0 := by
     intro i m h0
@@ -98,7 +98,7 @@ theorem placed_cusp_section {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC :
         (hC.α_pos _) (hC.β_pos _) (hC.γ_pos _) (hC.angle_sum _) κ hκ m μ hμ hm
     refine ⟨hor, fun p => chimney_iff (fun k => pullSL (D.stdForms i k) (H * D.g i)⁻¹)
       (fun x => shadow (linSL H (D.vtx (i, x)))) m hor (fun k hk => ?_) p⟩
-    exact placed_vertical_face D hC i H (Ne.symm hk) hμ hm
+    exact placed_vertical_face D hC.toEdgeConditions i H (Ne.symm hk) hμ hm
   obtain ⟨⟨i, h⟩, hr⟩ := j
   set g₀ : SL2C := G₀ * h with hg₀def
   have hg₀ : linSL g₀ (D.vtx (i, m)) = (μ₀, 0) := hG₀
@@ -107,7 +107,7 @@ theorem placed_cusp_section {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC :
   set ι : LinkIdx D.toGluing D.pair c₀ → TetIdx D.toGluing D.pair 0 := cuspTet hr' with hι
   have hinf : ∀ k : LinkIdx D.toGluing D.pair c₀, ∃ μ : ℂ, μ ≠ 0 ∧
       linSL (g₀ * k.1.2) (D.vtx (k.1.1.1, k.1.1.2)) = (μ, 0) :=
-    fun k => link_cusp_inf D.vtx g₀ ψ hψ0 hpv' hμ₀ hg₀ k
+    fun k => link_cusp_inf D.vtx g₀ hpv hμ₀ hg₀ k
   have hframe : ∀ k : LinkIdx D.toGluing D.pair c₀,
       G₀ * (ι k).1.2 * D.g (ι k).1.1 = g₀ * k.1.2 * D.g k.1.1.1 := by
     intro k; simp [hι, cuspTet, hg₀def, mul_assoc]
@@ -122,7 +122,7 @@ theorem placed_cusp_section {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC :
       ∀ a, a ≠ k.1.1.2 → qb (B k) (linkVertex D.vtx g₀ k a, 1) = 0 := by
     intro k
     obtain ⟨μ, hμ, hμk⟩ := hinf k
-    exact placed_bottom_face D hC k.1.1.1 (g₀ * k.1.2) hμk (B k) rfl
+    exact placed_bottom_face D hC.toEdgeConditions k.1.1.1 (g₀ * k.1.2) hμk (B k) rfl
   -- **the chimney picture** of the tiles round the cusp
   have chim : ∀ k p, p ∈ upperHalf →
       (p ∈ tetTile D.stdForms D.g G₀ (ι k) ↔
@@ -154,7 +154,7 @@ theorem placed_cusp_section {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC :
   set RL := linkRel (G := D.toGluing) (pair := D.pair) (c₀ := c₀) D.vtx g₀ with hRL
   obtain ⟨hbij, -⟩ := placed_link_tiling D hC g₀ hμ₀ hg₀
   obtain ⟨hloc, -⟩ := devMap_isLocalHomeomorph_isSeparatedMap τL RL
-    (fun y k k' h => linkRel_symm D.vtx g₀ y k k' h) (placed_link_star D hC g₀ hμ₀ hg₀)
+    (fun y k k' h => linkRel_symm D.vtx g₀ y k k' h) (placed_link_star D hC.toEdgeConditions g₀ hμ₀ hg₀)
   set eL := Equiv.ofBijective _ hbij with heL
   have hσ : Continuous eL.symm :=
     (eL.toHomeomorphOfContinuousOpen hloc.continuous hloc.isOpenMap).symm.continuous

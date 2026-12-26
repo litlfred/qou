@@ -95,22 +95,22 @@ def main():
         results[name] = {}
         fam_mpf[name] = dict(fam)
         for N, val in fam.items():
-            results[name][N] = float(val)
+            results[name][N] = mp.nstr(val, 30)
             print(f"    SU({N}): {mp.nstr(val, 14)}")
 
     # ── Proton/neutron ratios per N ──────────────────────────────
     print("\n" + "=" * 70)
     print("Proton/neutron RATIOS per SU(N) channel:")
-    p_fam = results["proton (σ₁σ₂⁻¹)³"]
-    n_fam = results["neutron (σ₁⁻¹σ₂)³"]
+    p_fam_mpf = fam_mpf["proton (σ₁σ₂⁻¹)³"]
+    n_fam_mpf = fam_mpf["neutron (σ₁⁻¹σ₂)³"]
     ratios = {}
     for N in range(2, N_max + 1):
-        p_val = p_fam[N]
-        n_val = n_fam[N]
-        if abs(n_val) > 1e-30:
+        p_val = p_fam_mpf[N]
+        n_val = n_fam_mpf[N]
+        if abs(n_val) > mp.mpf("1e-30"):
             ratio = p_val / n_val
             ratios[N] = ratio
-            print(f"  SU({N}): P(p)/P(n) = {ratio:.10f}")
+            print(f"  SU({N}): P(p)/P(n) = {float(ratio):.10f}")
         else:
             print(f"  SU({N}): P(n) ≈ 0 — ratio undefined")
 
@@ -123,14 +123,11 @@ def main():
     print("\nMirror difference P(proton) − P(neutron) per SU(N):")
     mirror_diffs = {}
     mirror_worst_gap = mp.mpf(0)
-    p_fam_mpf = fam_mpf["proton (σ₁σ₂⁻¹)³"]
-    n_fam_mpf = fam_mpf["neutron (σ₁⁻¹σ₂)³"]
     for N in range(2, N_max + 1):
-        diff = p_fam[N] - n_fam[N]
+        diff = p_fam_mpf[N] - n_fam_mpf[N]
         mirror_diffs[N] = diff
-        mirror_worst_gap = max(mirror_worst_gap,
-                               abs(p_fam_mpf[N] - n_fam_mpf[N]))
-        print(f"  SU({N}): ΔP = {diff:+.10f}")
+        mirror_worst_gap = max(mirror_worst_gap, abs(diff))
+        print(f"  SU({N}): ΔP = {float(diff):+.10f}")
 
     # ── Q_β BACK-SOLVE (a fit, NOT a prediction) ─────────────────
     # ⚠ This block does NOT predict Q_β. It assumes the experimental
@@ -144,12 +141,12 @@ def main():
     Q_beta_target = Q_NEUTRON_MEV  # 0.78233356 MeV
     for N in range(2, N_max + 1):
         dp = mirror_diffs[N]
-        if abs(dp) > 1e-30:
+        if abs(dp) > mp.mpf("1e-30"):
             # back-solved E₀ (would be channel-independent IFF |ΔP| were
             # the right structural quantity — it is not).
             E0_implied = Q_beta_target / abs(dp)
-            print(f"  SU({N}): |ΔP| = {abs(dp):.8f}, "
-                  f"back-solved E₀ = {E0_implied:.4f} MeV "
+            print(f"  SU({N}): |ΔP| = {float(abs(dp)):.8f}, "
+                  f"back-solved E₀ = {float(E0_implied):.4f} MeV "
                   f"(≠ canonical 4.186 ⇒ fit, not prediction)")
 
     # ── Figure-eight amphicheirality check ───────────────────────
@@ -216,8 +213,8 @@ def main():
         w.add_data(f"su_n_family_{name.split()[0]}", {
             str(k): v for k, v in fam.items()
         })
-    w.add_data("proton_neutron_ratios", {str(k): v for k, v in ratios.items()})
-    w.add_data("mirror_differences", {str(k): v for k, v in mirror_diffs.items()})
+    w.add_data("proton_neutron_ratios", {str(k): mp.nstr(v, 30) for k, v in ratios.items()})
+    w.add_data("mirror_differences", {str(k): mp.nstr(v, 30) for k, v in mirror_diffs.items()})
     w.add_data("channels_evaluated", channels)
 
     # ── Was `spike_completed`, computed=1.0 / expected=1.0 ───────────────

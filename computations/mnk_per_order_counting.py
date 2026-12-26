@@ -65,36 +65,38 @@ NUCLEI = {"D": (1, 2, mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION))),
 def main() -> int:
     B_D = NUCLEI["D"][2]
     w2 = B_D / M_E                      # a_D^(2)=1, M_2(D)=C(2,2)=1 ⇒ w_2 pinned by deuteron
-    print(f"  q₀={float(q):.6f}  m_e={float(M_E):.6f}")
-    print(f"  w_2 pinned by the deuteron: w_2 = B(D)/m_e = {float(w2):.4f} "
+    print(f"  q₀={mp.nstr(q, 8)}  m_e={mp.nstr(M_E, 8)}")
+    print(f"  w_2 pinned by the deuteron: w_2 = B(D)/m_e = {mp.nstr(w2, 6)} "
           f"(a_D^(2)=1, C(2,2)=1)\n")
 
     print("### Per-order count M_n=C(A,n) and the deuteron-pinned pairwise backbone")
     print(f"  {'nuc':<5}{'A':>2}{'C(A,2)':>8}{'C(A,3)':>8}{'C(A,4)':>8}"
           f"{'B_2=B(D)·C(A,2)':>17}{'B_AME':>9}{'residual(≥3body)':>18}")
     rows = {}
+    resids_mp = {}
     for nm, (Z, A, B) in NUCLEI.items():
         c2, c3, c4 = comb(A, 2), comb(A, 3), comb(A, 4)
         B2 = B_D * c2
-        resid = float(B - B2)
-        rows[nm] = dict(A=A, C_A2=c2, C_A3=c3, C_A4=c4, B_backbone=float(B2),
-                        B_ame=float(B), residual=resid)
-        print(f"  {nm:<5}{A:>2}{c2:>8}{c3:>8}{c4:>8}{float(B2):>17.3f}"
-              f"{float(B):>9.3f}{resid:>18.3f}")
+        resid = B - B2
+        resids_mp[nm] = resid
+        rows[nm] = dict(A=A, C_A2=c2, C_A3=c3, C_A4=c4, B_backbone=mp.nstr(B2, 25),
+                        B_ame=mp.nstr(B, 25), residual=mp.nstr(resid, 25))
+        print(f"  {nm:<5}{A:>2}{c2:>8}{c3:>8}{c4:>8}{mp.nstr(B2, 6):>17}"
+              f"{mp.nstr(B, 6):>9}{mp.nstr(resid, 6):>18}")
 
     # cross-check: ³H − ³He residual difference should be the Coulomb mirror split
-    mirror_resid = rows["T"]["residual"] - rows["3He"]["residual"]
-    ame_split = float(NUCLEI["T"][2] - NUCLEI["3He"][2])
+    mirror_resid = resids_mp["T"] - resids_mp["3He"]
+    ame_split = NUCLEI["T"][2] - NUCLEI["3He"][2]
     print(f"\n### Cross-checks")
-    print(f"  • A=3 many-body (M_3) residual: ³H {rows['T']['residual']:.3f}, "
-          f"³He {rows['3He']['residual']:.3f} MeV — small (the 3-body term).")
-    print(f"  • ³H−³He residual difference = {mirror_resid:+.3f} MeV ≈ AME mirror split "
-          f"{ame_split:+.3f} (= Coulomb, #3564/#3570). ✓ recovered independently — the")
+    print(f"  • A=3 many-body (M_3) residual: ³H {mp.nstr(resids_mp['T'], 6)}, "
+          f"³He {mp.nstr(resids_mp['3He'], 6)} MeV — small (the 3-body term).")
+    print(f"  • ³H−³He residual difference = {mp.nstr(mirror_resid, 6)} MeV ≈ AME mirror split "
+          f"{mp.nstr(ame_split, 6)} (= Coulomb, #3564/#3570). ✓ recovered independently — the")
     print(f"    equality is exact BY CONSTRUCTION (the pairwise backbone B_2=B(D)·C(3,2) is")
     print(f"    identical for ³H/³He and cancels), verified numerically to <1e-6.")
-    print(f"  • ⁴He residual {rows['4He']['residual']:.3f} MeV — large (doubly-magic 4-body).")
+    print(f"  • ⁴He residual {mp.nstr(resids_mp['4He'], 6)} MeV — large (doubly-magic 4-body).")
 
-    ok = abs(mirror_resid - ame_split) < 1e-6
+    ok = abs(mirror_resid - ame_split) < mp.mpf("1e-6")
     print(f"\n### Verdict — the pairwise C(A,2) backbone holds with ZERO extra parameters (a)")
     print(f"  • M_2=C(A,2), w_2 pinned by the SINGLE deuteron datum ⇒ B_2=B(D)·C(A,2)")
     print(f"    reproduces the A=3 binding to a small (~1–2 MeV) M_3 residual; ⁴He's large")
@@ -118,17 +120,17 @@ def main() -> int:
                 "the Coulomb mirror split (recovering #3564/#3570); ⁴He residual is the magic "
                 "4-body. So M_n=C(A,n) fits the 2-body backbone with zero extra parameters; the "
                 "M_3/M_4 weights + large-A saturation stay open. Scope-(a), no per-isotope fit.")
-            wb.add_data("w2_from_deuteron", float(w2))
+            wb.add_data("w2_from_deuteron", mp.nstr(w2, 25))
             wb.add_data("per_nucleus", rows)
-            wb.add_data("mirror_residual_diff", mirror_resid)
-            wb.add_data("ame_mirror_split", ame_split)
+            wb.add_data("mirror_residual_diff", mp.nstr(mirror_resid, 25))
+            wb.add_data("ame_mirror_split", mp.nstr(ame_split, 25))
             wb.add_assertion(
                 name="pairwise_backbone_recovers_coulomb_mirror_split",
-                computed=str(int(ok)), expected="1", tolerance=1e-6,
+                computed=str(int(ok)), expected="1", tolerance=mp.mpf("1e-6"),
                 source=(f"deuteron-pinned pairwise backbone B_2=B(D)·C(A,2): the ³H−³He residual "
-                        f"difference {mirror_resid:.4f} MeV ≈ AME mirror split {ame_split:.4f} "
+                        f"difference {mp.nstr(mirror_resid, 6)} MeV ≈ AME mirror split {mp.nstr(ame_split, 6)} "
                         "(equal BY CONSTRUCTION — the A=3 backbone B_2=B(D)·C(3,2) is identical for "
-                        "³H/³He and cancels; verified to <1e-6 on floats) ⇒ M_n=C(A,n) inherits the "
+                        "³H/³He and cancels; verified to <1e-6 in mpmath) ⇒ M_n=C(A,n) inherits the "
                         "Coulomb charge structure; the pairwise "
                         "2-body count holds with zero extra parameters. M_3/M_4 weights open."))
             out = wb.save()

@@ -60,42 +60,6 @@ open Complex Set
 
 variable {d : ℕ}
 
-/-! ## The permutation representation and the base point -/
-
-section Perm
-
-variable {R : Type*} [CommRing R] {k : ℕ}
-
-/-- **At `q = 1` the `𝔤𝔩_d` Jimbo generator is the permutation matrix of the adjacent
-transposition**, exactly. This is the base-point match with KZ at coupling `0`. -/
-theorem permRepN_adjSwap {m : ℕ} (j : Fin m) :
-    (permRepN (adjSwap j) : Matrix _ _ R) = strandBraid (d := d) (1 : R) 1 j := by
-  ext a b
-  rw [permRepN_apply, strandBraid, braidAt, embedPair_apply, rCheckN_one_apply]
-  simp only [Prod.mk.injEq]
-  by_cases hb : b = a ∘ adjSwap j
-  · subst hb
-    simp only [if_true, adjSwap, Function.comp_apply, Equiv.swap_apply_left,
-      Equiv.swap_apply_right, and_self]
-    rw [if_pos]
-    intro k hk1 hk2
-    rw [Equiv.swap_apply_of_ne_of_ne hk1 hk2]
-  · rw [if_neg hb]
-    symm
-    rw [ite_eq_right_iff, ite_eq_right_iff]
-    intro hagree h
-    exfalso
-    apply hb
-    funext k
-    simp only [adjSwap, Function.comp_apply]
-    by_cases hk1 : k = j.castSucc
-    · subst hk1; rw [Equiv.swap_apply_left]; exact h.2.symm
-    · by_cases hk2 : k = j.succ
-      · subst hk2; rw [Equiv.swap_apply_right]; exact h.1.symm
-      · rw [Equiv.swap_apply_of_ne_of_ne hk1 hk2]; exact (hagree k hk1 hk2).symm
-
-end Perm
-
 /-! ## The Jimbo generator as a function of `q` -/
 
 section JimboFamily

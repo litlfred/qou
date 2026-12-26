@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+fractions",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T21:12:18.647190+00:00",
-  "commitSha": "60c1eebe5dfe3efce202908b4fe7ed0159bb1dcd",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T22:52:56.161135+00:00",
+  "commitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d",
   "assertions": [
     {
       "name": "proton_q0_inside_1e19_rational_cut",
@@ -81,16 +81,16 @@
   "durationMs": 19,
   "computation": "alpha-em-bloch-suslin-and-schwinger-gap-probe",
   "scriptFile": "alpha_em_bloch_suslin_and_schwinger_gap_probe.py",
-  "scriptHash": "018ac204432c",
-  "scriptCommitSha": "aa3d190c8e7e66d6c3a5cda4180341029fadb860",
+  "scriptHash": "f9aacf9a4ec5",
+  "scriptCommitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 115,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 55,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -270,7 +270,7 @@
           "sigma_vs_codata22": "61.84846234363417920495528069507389824749242248712116402841502190658555450502289599661"
         }
       ],
-      "elapsed_ns": 57953229
+      "elapsed_ns": 78746759
     }
   },
   "q0Anchor": "proton",

@@ -1,5 +1,5 @@
 import HeckeTemperleyLieb.TLGluedJWDim
-import MathlibExt.RibbonHopfLink
+import MathlibExt.RibbonPartialTrace
 
 set_option autoImplicit false
 
@@ -175,24 +175,12 @@ theorem twist_rem (n : ℕ) (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 1))) {c 
   refine MathlibExt.RibbonTrace.twist_eq_smul_of_iso (R := K) (cornerMvnIso _ _ h₁ h₂) ?_
   rwa [cornerM_congr h₂ _ (KJ.yF_mul_xF n hg)]
 
-/-- **The balancing formula for `p_n` and the strand**: with `θ_V = ι A³` and `c` the twist of the
-cap complement `s_n`,
-`θ_n θ_V · sR(p_n, V) = θ_{n+1} dim p_{n+1} + c · dim r_n`. -/
-theorem smul_sR_jw_strand (n : ℕ) (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 1))) {c : K}
-    (hc : letI := braidedCategory (T := T) (hε := hε) hA hδ hι
-      letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
-      MathlibExt.BalancedCategory.twist
-        (cornerM T hε (n + 1) (capI n) (KJ.capI_idem n hg)) = c • 𝟙 _) :
-    letI := braidedCategory (T := T) (hε := hε) hA hδ hι
-    letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
-    ((ι ^ ((n + 1) * (n + 1)) * θjw A n) * (ι * A ^ 3)) •
-        MathlibExt.RibbonTrace.sR (jwM T hε n (fun k hk => hg k (by omega))) (strand T hε) =
-      (ι ^ ((n + 1 + 1) * (n + 1 + 1)) * θjw A (n + 1)) •
-          MathlibExt.RibbonTrace.dimR (jwM T hε (n + 1) hg) +
-        c • MathlibExt.RibbonTrace.dimR (cornerM T hε (n + 1) (rem n) (KJ.rem_idem n hg)) := by
-  letI := braidedCategory (T := T) (hε := hε) hA hδ hι
-  letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
-  have hg' : ∀ k ≤ n, IsUnit (qint δ (k + 1)) := fun k hk => hg k (by omega)
+omit hA hδ hι in
+/-- **Fusion with one strand**: `p_n ⊗ V` splits as `p_{n+1} ⊕ r_n`. -/
+theorem isSplit_rem (n : ℕ) (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 1)))
+    (hg' : ∀ k ≤ n, IsUnit (qint δ (k + 1))) :
+    MathlibExt.RibbonTrace.IsSplit (jwM T hε n hg' ⊗ strand T hε) (jwM T hε (n + 1) hg)
+      (cornerM T hε (n + 1) (rem n) (KJ.rem_idem n hg)) := by
   have hp : (jwM T hε n hg' ⊗ strand T hε).p = glE T hε (n + 1) (iP n) := by
     exact tensHom_glE_id n _
   have hJ := KJ.jw_idem (n + 1) hg
@@ -229,6 +217,27 @@ theorem smul_sR_jw_strand (n : ℕ) (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 
     show glE T hε (n + 1) (jw δ (n + 1)) ≫ glE T hε (n + 1) (jw δ (n + 1)) +
       glE T hε (n + 1) (rem n) ≫ glE T hε (n + 1) (rem n) = _
     rw [glE_idem hJ, glE_idem hR, ← glE_add, ← KJ.fusion_sum n]
+  exact ⟨i₁, r₁, i₂, r₂, h₁, h₂, hW⟩
+
+/-- **The balancing formula for `p_n` and the strand**: with `θ_V = ι A³` and `c` the twist of the
+cap complement `s_n`,
+`θ_n θ_V · sR(p_n, V) = θ_{n+1} dim p_{n+1} + c · dim r_n`. -/
+theorem smul_sR_jw_strand (n : ℕ) (hg : ∀ k ≤ n + 1, IsUnit (qint δ (k + 1))) {c : K}
+    (hc : letI := braidedCategory (T := T) (hε := hε) hA hδ hι
+      letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
+      MathlibExt.BalancedCategory.twist
+        (cornerM T hε (n + 1) (capI n) (KJ.capI_idem n hg)) = c • 𝟙 _) :
+    letI := braidedCategory (T := T) (hε := hε) hA hδ hι
+    letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
+    ((ι ^ ((n + 1) * (n + 1)) * θjw A n) * (ι * A ^ 3)) •
+        MathlibExt.RibbonTrace.sR (jwM T hε n (fun k hk => hg k (by omega))) (strand T hε) =
+      (ι ^ ((n + 1 + 1) * (n + 1 + 1)) * θjw A (n + 1)) •
+          MathlibExt.RibbonTrace.dimR (jwM T hε (n + 1) hg) +
+        c • MathlibExt.RibbonTrace.dimR (cornerM T hε (n + 1) (rem n) (KJ.rem_idem n hg)) := by
+  letI := braidedCategory (T := T) (hε := hε) hA hδ hι
+  letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
+  have hg' : ∀ k ≤ n, IsUnit (qint δ (k + 1)) := fun k hk => hg k (by omega)
+  obtain ⟨i₁, r₁, i₂, r₂, h₁, h₂, hW⟩ := isSplit_rem (T := T) (hε := hε) n hg hg'
   have hV : MathlibExt.BalancedCategory.twist (strand T hε) = (ι * A ^ 3) • 𝟙 _ :=
     mTwist_strand hA hδ hι
   exact MathlibExt.RibbonTrace.smul_sR_eq_split i₁ r₁ i₂ r₂ h₁ h₂ hW

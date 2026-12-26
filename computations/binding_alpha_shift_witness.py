@@ -2,7 +2,7 @@
 """Binding α_shift candidate cross-check — light nuclei A ∈ {2, 3, 4}.
 
 Numerical cross-check of the Lean instance
-[`lightNucleiForceCarrierKnot`](../../folio/quantum-observable-universe/mass-theory/binding-alpha-shift-extension.lean#L251)
+[`lightNucleiForceCarrierKnot`](../../folio/quantum-observable-universe/mass-habiro-plancherel/binding-alpha-shift-extension.lean#L251)
 against experimental binding energies. The §3b-cond instance is
 sorry-free at the structural level; this script reports whether the
 candidate `(p_A, k_A)` identifications, combined with the deuteron-
@@ -22,7 +22,7 @@ where:
 Reference:
   - [audit] docs/audits/2026-05-31-binding-alpha-shift-a4-status.md
   - [audit] docs/audits/2026-05-28-binding-endomorphism-analogy.md
-  - Lean: folio/quantum-observable-universe/mass-theory/binding-alpha-shift-extension.lean
+  - Lean: folio/quantum-observable-universe/mass-habiro-plancherel/binding-alpha-shift-extension.lean
 
 Honest framing: the current candidate identifications were noted in
 the file as "agent-survey hypothesis (2026-05-30) suggests p ∈ {2, 3}
@@ -44,21 +44,22 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-# CODATA 2022 — single source of truth is codata_2022_source.M_E_MEV
-# (= 0.51099895069). float()-cast on import: m_e cancels in the
-# deuteron-pinned B_pred, and the witness is json.dumps'd downstream
-# (an mpf would not serialize). codata_2022_source lives alongside this
-# script in computations/ (on sys.path[0]); it is pure literals — no
-# witness-file loading — so the import is cheap and dependency-free.
-from codata_2022_source import M_E_MEV as _M_E_MEV  # noqa: E402
-M_E_MEV = float(_M_E_MEV)
+import _path_bridge  # noqa: F401, E402
+import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-# Experimental binding energies, AME 2020 / NIST (MeV)
-B_EXP_MEV: dict[str, float] = {
-    "D":   _NI.AME2020_B_H2_MEV,
-    "T":   _NI.AME2020_B_H3_MEV,
-    "³He": _NI.AME2020_B_He3_MEV,
-    "⁴He": _NI.AME2020_B_He4_MEV,
+# CODATA 2022 — single source of truth is codata_2022_source.M_E_MEV
+# (= 0.51099895069). Kept as exact decimal string at module scope and parsed
+# into mpmath inside high-precision functions after set_compute_dps().
+from codata_2022_source import M_E_MEV as _M_E_MEV  # noqa: E402
+M_E_MEV_STR = str(_M_E_MEV)
+
+# Experimental binding energies, AME 2020 / NIST (MeV), exact decimal strings
+B_EXP_MEV: dict[str, str] = {
+    "D":   str(_NI.AME2020_B_H2_MEV),
+    "T":   str(_NI.AME2020_B_H3_MEV),
+    "³He": str(_NI.AME2020_B_He3_MEV),
+    "⁴He": str(_NI.AME2020_B_He4_MEV),
 }
 
 # Map nucleus label -> (Z, N) for the magic_A dispatch. The Candidate
@@ -82,7 +83,7 @@ _RHO_F_BY_NUCLEUS: dict[str, int] = {
 }
 
 
-def _magic_A_prediction(c: "Candidate") -> tuple[float, int, int, int] | None:
+def _magic_A_prediction(c: "Candidate") -> tuple[mp.mpf, int, int, int] | None:
     """Doubly-magic shell-closure binding, or None for non-magic A.
 
     Dispatches to the canonical `magic_A_formula.magic_A_binding(Z, N)`
@@ -105,7 +106,8 @@ def _magic_A_prediction(c: "Candidate") -> tuple[float, int, int, int] | None:
     result = magic_A_binding(Z, N, rho_F=rho_F)
     if not result.get("applicable", False):
         return None
-    return (float(result["B_pred_MeV"]), Z, N, rho_F)
+    b_val = result["B_pred_MeV"]
+    return (b_val if isinstance(b_val, mp.mpf) else mp.mpf(str(b_val)), Z, N, rho_F)
 
 
 @dataclass(frozen=True)
@@ -123,7 +125,7 @@ class Candidate:
 
 
 # Mirrors `lightNucleusP` / `lightNucleusK` in
-# folio/quantum-observable-universe/mass-theory/binding-alpha-shift-extension.lean
+# folio/quantum-observable-universe/mass-habiro-plancherel/binding-alpha-shift-extension.lean
 LIGHT_NUCLEI: list[Candidate] = [
     Candidate(A=2, nucleus="D",   p=2, k=3),
     Candidate(A=3, nucleus="T",   p=2, k=5),
@@ -132,25 +134,28 @@ LIGHT_NUCLEI: list[Candidate] = [
 ]
 
 
-def pin_rho_0_from_deuteron() -> float:
+def pin_rho_0_from_deuteron() -> mp.mpf:
     """Deuteron-pinned dimensionless ρ_0 := B(D) / (m_e · α_shift(T(2,3)))."""
+    set_compute_dps()
     d = next(c for c in LIGHT_NUCLEI if c.nucleus == "D")
-    return B_EXP_MEV[d.nucleus] / (M_E_MEV * d.alpha_shift)
+    return mp.mpf(B_EXP_MEV[d.nucleus]) / (mp.mpf(M_E_MEV_STR) * d.alpha_shift)
 
 
-def predict_binding(c: Candidate, rho_0: float) -> float:
+def predict_binding(c: Candidate, rho_0: mp.mpf) -> mp.mpf:
     """B_pred(A) = m_e · ρ_0 · α_shift(T(p_A, k_A))."""
-    return M_E_MEV * rho_0 * c.alpha_shift
+    set_compute_dps()
+    return mp.mpf(M_E_MEV_STR) * rho_0 * c.alpha_shift
 
 
 def build_witness() -> dict:
+    set_compute_dps()
     rho_0 = pin_rho_0_from_deuteron()
     rows: list[dict] = []
     for c in LIGHT_NUCLEI:
         b_pred = predict_binding(c, rho_0)
-        b_exp = B_EXP_MEV[c.nucleus]
-        ratio = b_pred / b_exp if b_exp != 0 else float("nan")
-        rel_err = (b_pred - b_exp) / b_exp if b_exp != 0 else float("nan")
+        b_exp = mp.mpf(B_EXP_MEV[c.nucleus])
+        ratio = b_pred / b_exp if b_exp != 0 else mp.nan
+        rel_err = (b_pred - b_exp) / b_exp if b_exp != 0 else mp.nan
 
         # Alternate path for doubly-magic A's: dispatched to canonical
         # magic_A_formula.magic_A_binding (no local mirror). See audit
@@ -164,16 +169,16 @@ def build_witness() -> dict:
             "p": c.p,
             "k": c.k,
             "alpha_shift": c.alpha_shift,
-            "B_predicted_MeV": round(b_pred, 6),
-            "B_experimental_MeV": round(b_exp, 6),
-            "ratio_pred_over_exp": round(ratio, 4),
-            "relative_error": round(rel_err, 4),
+            "B_predicted_MeV": mp.nstr(b_pred, 30),
+            "B_experimental_MeV": B_EXP_MEV[c.nucleus],
+            "ratio_pred_over_exp": mp.nstr(ratio, 30),
+            "relative_error": mp.nstr(rel_err, 30),
         }
         if magic is not None:
             b_magic, mZ, mN, mRho_F = magic
-            row["B_predicted_magic_A_MeV"] = round(b_magic, 6)
-            row["ratio_magic_A_over_exp"] = round(b_magic / b_exp, 4)
-            row["relative_error_magic_A"] = round((b_magic - b_exp) / b_exp, 4)
+            row["B_predicted_magic_A_MeV"] = mp.nstr(b_magic, 30)
+            row["ratio_magic_A_over_exp"] = mp.nstr(b_magic / b_exp, 30)
+            row["relative_error_magic_A"] = mp.nstr((b_magic - b_exp) / b_exp, 30)
             row["magic_A_inputs"] = {"Z": mZ, "N": mN, "rho_F": mRho_F}
         rows.append(row)
     return {
@@ -189,11 +194,11 @@ def build_witness() -> dict:
         "generator": "computations/binding_alpha_shift_witness.py",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "inputs": {
-            "m_e_MeV": M_E_MEV,
+            "m_e_MeV": M_E_MEV_STR,
             "m_e_source": "CODATA 2022",
             "B_experimental_source": "AME 2020 / NIST",
             "alpha_shift_inputs": {
-                "rho_0_dimensionless": round(rho_0, 6),
+                "rho_0_dimensionless": mp.nstr(rho_0, 30),
                 "rho_0_pinned_by": "deuteron (D) at α_shift(T(2,3)) = 3",
                 "alpha_shift_formula": "k · (p - 1)",
             },
@@ -222,24 +227,24 @@ def _gap_summary(rows: list[dict]) -> str:
     nontrivial = [r for r in rows if r["nucleus"] != "D"]
     if not nontrivial:
         return "Deuteron is the calibration; no out-of-sample comparison."
-    worst = max(nontrivial, key=lambda r: abs(r["relative_error"]))
-    worst_ratio_pct = 100 * (worst["ratio_pred_over_exp"] - 1)
+    worst = max(nontrivial, key=lambda r: abs(mp.mpf(str(r["relative_error"]))))
+    worst_ratio_pct = 100 * (mp.mpf(str(worst["ratio_pred_over_exp"])) - 1)
     magic_rows = [r for r in rows if "B_predicted_magic_A_MeV" in r]
     magic_clause = ""
     if magic_rows:
         m = magic_rows[0]
-        m_pct = 100 * (m["ratio_magic_A_over_exp"] - 1)
+        m_pct = 100 * (mp.mpf(str(m["ratio_magic_A_over_exp"])) - 1)
         # Gap closure factor: ratio of |relative-errors|. Computed from
         # the row, not hardcoded (Copilot review on PR #1543).
-        alpha_re = abs(m["relative_error"])
-        magic_re = abs(m["relative_error_magic_A"])
-        gap_factor = alpha_re / magic_re if magic_re > 0 else float("inf")
+        alpha_re = abs(mp.mpf(str(m["relative_error"])))
+        magic_re = abs(mp.mpf(str(m["relative_error_magic_A"])))
+        gap_factor = alpha_re / magic_re if magic_re > 0 else mp.inf
         magic_clause = (
             f" For doubly-magic {m['nucleus']} the existing-but-unwired "
             f"magic_A formula B = ρ_F·m_e·A·8G predicts "
-            f"{m['B_predicted_magic_A_MeV']:.3f} MeV ({m_pct:+.1f}% miss), "
-            f"closing the alpha_shift gap by {gap_factor:.1f}× "
-            f"(|rel_err| {alpha_re:.4f} → {magic_re:.4f}) — wiring this in "
+            f"{float(mp.mpf(str(m['B_predicted_magic_A_MeV']))):.3f} MeV ({float(m_pct):+.1f}% miss), "
+            f"closing the alpha_shift gap by {float(gap_factor):.1f}× "
+            f"(|rel_err| {float(alpha_re):.4f} → {float(magic_re):.4f}) — wiring this in "
             f"is the next concrete step (see audit "
             f"docs/audits/2026-05-31-binding-magic-A-wireup.md)."
         )
@@ -248,9 +253,9 @@ def _gap_summary(rows: list[dict]) -> str:
         f"For heavier nuclei the simple alpha_shift proportionality miss "
         f"is substantial: worst case {worst['nucleus']} at "
         f"α_shift = {worst['alpha_shift']} predicts "
-        f"{worst['B_predicted_MeV']:.3f} MeV vs experimental "
-        f"{worst['B_experimental_MeV']:.3f} MeV "
-        f"({worst_ratio_pct:+.0f}% from 1×). "
+        f"{float(mp.mpf(str(worst['B_predicted_MeV']))):.3f} MeV vs experimental "
+        f"{float(mp.mpf(str(worst['B_experimental_MeV']))):.3f} MeV "
+        f"({float(worst_ratio_pct):+.0f}% from 1×). "
         f"Consistent with the file's narrative that ρ may not be "
         f"substrate-universal; per-A scaling (or a richer "
         f"force-carrier identification) is needed for A ≥ 3."
@@ -303,8 +308,9 @@ def main() -> int:
         for row in witness["predictions"]:
             print(
                 f"  {row['A']:>2} {row['nucleus']:<5} {row['torus_knot']:<8} "
-                f"{row['alpha_shift']:>7} {row['B_predicted_MeV']:>10.4f} "
-                f"{row['B_experimental_MeV']:>10.4f} {row['ratio_pred_over_exp']:>9.4f}"
+                f"{row['alpha_shift']:>7} {float(mp.mpf(str(row['B_predicted_MeV']))):>10.4f} "
+                f"{float(mp.mpf(str(row['B_experimental_MeV']))):>10.4f} "
+                f"{float(mp.mpf(str(row['ratio_pred_over_exp']))):>9.4f}"
             )
         print()
         print(f"  {witness['honest_gap_report']}")

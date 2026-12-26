@@ -47,12 +47,16 @@ PDG_G_A_STR = (f"{G_A_PDG:.6f}").rstrip("0").rstrip(".")
 # Precision must be raised BEFORE the module-scope mpf constants below:
 # at import time mp.dps is still mpmath's default 15 (~binary64), and a
 # value built there cannot be recovered by raising dps afterwards.
-mp.mp.dps = DPS
-PDG_G_A_ERR = mp.mpf(str(G_A_PDG_ERR))
+with mp.workdps(max(DPS, mp.mp.dps)):
+    PDG_G_A_ERR = mp.mpf(str(G_A_PDG_ERR))
 
 
 def main() -> None:
-    mp.mp.dps = DPS
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> None:
     q = q_at(DPS)
     qi = 1 / q
     ha = q - qi

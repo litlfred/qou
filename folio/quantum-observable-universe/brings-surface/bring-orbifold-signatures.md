@@ -12,4 +12,4 @@ $$
 
 *(iii) For every subgroup $H$ the quotient $X = \mathcal{B}/H$ satisfies the orbifold Euler characteristic formula $\chi(X) - \sum(1 - 1/m) = \chi(\mathcal{B})/|H| = -6/|H|$.*
 
-*The non-orientable quotients $\mathcal{B}/(H \times \langle c\rangle)$ are described in [the reflecting quotients](#rem:bring-orbifold-reflection-quotients).*
+*The quotients $\mathcal{B}/(H \times \langle c\rangle)$ are described in [the reflecting quotients](#prop:bring-orbifold-reflection-quotients).*

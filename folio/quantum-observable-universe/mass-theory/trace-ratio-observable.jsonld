@@ -12,7 +12,7 @@
   ],
   "label": "prop:trace-ratio-observable",
   "kind": "proposition",
-  "title": "The physical observable: ratio of Markov-traced generator volumes",
+  "title": "Cancellation in the ratio of parent and daughter Markov traces",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"
   ],
@@ -26,8 +26,6 @@
   ],
   "tags": [
     "markov-trace",
-    "observable",
-    "matrix-element",
     "half-life",
     "generator-volume",
     "ratio"

@@ -24,6 +24,23 @@
         "reviewed_at": "2026-12-22T18:16:33.152Z",
         "reviewed_sha": "2a406f89017a8e3b4373de40c7bebfea7b51fb69",
         "evidence": "All three parts match the Lean (exists_conjAut_eq; transition_cocycle_iff, cocycle_eq_coboundary, exists_transition_not_cocycle; fibreFunctors_gerbe_iff). The cited remarks are disclosed as outside the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "e4fa99f207eb",
+          "ts": "762d77dab0f1",
+          "lean": "867c394af1e8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T09:26:20.000Z",
+        "reviewed_sha": "473cbd82504fab21e31b3632486d3425ace9edb6",
+        "evidence": "Compared the changed remark with fibreFunctors_isEquivalence in FibreIsomGerbe.lean; statement parts 1 to 3 and the proof are unchanged.",
+        "notes": "Parts 1 to 3 are as before (exists_conjAut_eq, transition_cocycle_iff, cocycle_eq_coboundary, exists_transition_not_cocycle, fibreFunctors_gerbe_iff). The remark that the condition in part 3 holds over an algebraically closed field was a citation; it is now fibreFunctors_isEquivalence, with the hypotheses named in the remark. The remark on chirality stays a citation of external prior art."
       }
     ]
   }

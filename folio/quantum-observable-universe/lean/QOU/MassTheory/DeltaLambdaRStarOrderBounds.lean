@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 -/
 import Mathlib.Tactic
+import MathlibExt.RingInversePos
 
 set_option autoImplicit false
 
@@ -38,7 +39,8 @@ closure ansätze against an unverified Convention-D `r*` band (`[2.04, 2.16]` re
    establishing algebraically that the C-frame `1.504 vs 1.585` proximity was a frame-dependent
    normalization artifact and rescues none of the six pruned `Δ_λ` ansätze.
 
-Base ring (§7c): generic `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` throughout `§1–§2`,
+Base ring (§7c): any linearly ordered commutative ring in which the denominators are units
+(`x / y` is written `x * Ring.inverse y`) throughout `§1–§2`,
 with explicit `ℝ` archimedean specialisation in `§3`. Zero empirical literals.
 
 -- Ref: [hoefsmit1974] Ch. 2 (H_9 seminormal character evaluation)
@@ -49,47 +51,54 @@ with explicit `ℝ` archimedean specialisation in `§3`. Zero empirical literals
 
 namespace QOU.MassTheory
 
+open MathlibExt.RingInversePos (ringInverse_pos ringInverse_lt_ringInverse)
+
 /-! ## §1. Cabled-Cluster `r*` Target vs. Uncabled Pairwise-Door Extrapolation -/
 
 section DoorVsCabledOrder
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Needed closure ratio `r* = μ / c₃` for residual target `μ` and derived cluster `c₃`. -/
-def rStarTarget (μ c3 : K) : K := μ / c3
+noncomputable def rStarTarget (μ c3 : K) : K := μ * Ring.inverse c3
 
 /-- Door-extrapolated ratio `(μ / c₃_C) * (d_C / d_D)` obtained by scaling `r*_C` by the C-to-D
 ratio of uncabled pairwise supermodularity door magnitudes `d_C / d_D`. -/
-def doorScaledTarget (μ c3C dC dD : K) : K := (μ / c3C) * (dC / dD)
+noncomputable def doorScaledTarget (μ c3C dC dD : K) : K :=
+  (μ * Ring.inverse c3C) * (dC * Ring.inverse dD)
 
 /-- When `0 < μ` and `0 < c₃_C < c₃_D`, the needed ratio `r*` strictly decreases (`r*_D < r*_C`). -/
 theorem rStarTarget_lt_of_cluster_gt {μ c3C c3D : K}
-    (hμ : 0 < μ) (hcC : 0 < c3C) (hc : c3C < c3D) :
+    (hμ : 0 < μ) (hcC : 0 < c3C) (hc : c3C < c3D)
+    (huC : IsUnit c3C) (huD : IsUnit c3D) :
     rStarTarget μ c3D < rStarTarget μ c3C := by
-  unfold rStarTarget
-  exact div_lt_div_of_pos_left hμ hcC hc
+  exact mul_lt_mul_of_pos_left (ringInverse_lt_ringInverse hcC hc huC huD) hμ
 
 /-- When `0 < μ`, `0 < c₃_C`, and `0 < d_D < d_C` (uncabled door shrinks under D), scaling `r*_C`
 by `d_C / d_D > 1` strictly increases the ratio above `r*_C`. -/
 theorem rStarTarget_lt_doorScaledTarget {μ c3C dC dD : K}
-    (hμ : 0 < μ) (hcC : 0 < c3C) (hdD : 0 < dD) (hd : dD < dC) :
+    (hμ : 0 < μ) (hcC : 0 < c3C) (hdD : 0 < dD) (hd : dD < dC)
+    (huC : IsUnit c3C) (hudD : IsUnit dD) :
     rStarTarget μ c3C < doorScaledTarget μ c3C dC dD := by
+  have e := Ring.mul_inverse_cancel _ hudD
+  have h := mul_pos (mul_pos hμ (ringInverse_pos hcC huC))
+    (mul_pos (sub_pos.mpr hd) (ringInverse_pos hdD hudD))
   unfold rStarTarget doorScaledTarget
-  have hrC : 0 < μ / c3C := div_pos hμ hcC
-  have hgt1 : 1 < dC / dD := (one_lt_div hdD).2 hd
-  calc
-    μ / c3C = (μ / c3C) * 1 := (mul_one _).symm
-    _ < (μ / c3C) * (dC / dD) := mul_lt_mul_of_pos_left hgt1 hrC
+  have h' : μ * Ring.inverse c3C * ((dC - dD) * Ring.inverse dD) =
+      μ * Ring.inverse c3C * (dC * Ring.inverse dD) - μ * Ring.inverse c3C := by
+    linear_combination -(μ * Ring.inverse c3C) * e
+  linarith
 
 /-- **Direction-reversal separation (`qou-cds5`, grouped word):**
 Whenever the cabled cluster increases (`0 < c₃_C < c₃_D`) while the uncabled door decreases
 (`0 < d_D < d_C`), the true Convention-D target `r*_D` is strictly smaller than `r*_C` and hence
 strictly below any door-extrapolated band `[doorScaledTarget μ c₃_C dC_lo dD_lo, ...]`. -/
 theorem rStarD_lt_doorScaled_band {μ c3C c3D dC dD : K}
-    (hμ : 0 < μ) (hcC : 0 < c3C) (hc : c3C < c3D) (hdD : 0 < dD) (hd : dD < dC) :
+    (hμ : 0 < μ) (hcC : 0 < c3C) (hc : c3C < c3D) (hdD : 0 < dD) (hd : dD < dC)
+    (huC : IsUnit c3C) (huD : IsUnit c3D) (hudD : IsUnit dD) :
     rStarTarget μ c3D < doorScaledTarget μ c3C dC dD :=
-  lt_trans (rStarTarget_lt_of_cluster_gt hμ hcC hc)
-    (rStarTarget_lt_doorScaledTarget hμ hcC hdD hd)
+  lt_trans (rStarTarget_lt_of_cluster_gt hμ hcC hc huC huD)
+    (rStarTarget_lt_doorScaledTarget hμ hcC hdD hd huC hudD)
 
 /-- **Upper-side separation (`qou-cds5`, Borromean word):**
 Conversely, if a word reordering drops the cabled cluster `c₃_D_bor > 0` strictly below
@@ -97,17 +106,21 @@ Conversely, if a word reordering drops the cabled cluster `c₃_D_bor > 0` stric
 the upper endpoint of the door-extrapolated band. -/
 theorem doorScaled_lt_rStarD_of_cluster_drop {μ c3C c3DBor dC dD : K}
     (hμ : 0 < μ) (hcC : 0 < c3C) (hcBor : 0 < c3DBor) (hdD : 0 < dD)
+    (huC : IsUnit c3C) (huBor : IsUnit c3DBor) (hudD : IsUnit dD)
     (hdrop : c3DBor * dC < c3C * dD) :
     doorScaledTarget μ c3C dC dD < rStarTarget μ c3DBor := by
+  have eC := Ring.mul_inverse_cancel _ huC
+  have eB := Ring.mul_inverse_cancel _ huBor
+  have eD := Ring.mul_inverse_cancel _ hudD
+  have h := mul_pos (mul_pos hμ (sub_pos.mpr hdrop)) (mul_pos (ringInverse_pos hcC huC)
+    (mul_pos (ringInverse_pos hcBor huBor) (ringInverse_pos hdD hudD)))
   unfold doorScaledTarget rStarTarget
-  have hmul : (dC / dD) / c3C < 1 / c3DBor := by
-    rw [div_div, div_lt_div_iff₀ (mul_pos hdD hcC) hcBor]
-    linarith
-  have hscale := mul_lt_mul_of_pos_left hmul hμ
-  calc
-    (μ / c3C) * (dC / dD) = μ * ((dC / dD) / c3C) := by ring
-    _ < μ * (1 / c3DBor) := hscale
-    _ = μ / c3DBor := by ring
+  generalize Ring.inverse c3C = a at *
+  generalize Ring.inverse c3DBor = b at *
+  generalize Ring.inverse dD = d at *
+  have h' : μ * (c3C * dD - c3DBor * dC) * (a * (b * d)) = μ * b - μ * a * (dC * d) := by
+    linear_combination μ * b * (dD * d) * eC + μ * b * eD - μ * a * dC * d * eB
+  linarith
 
 end DoorVsCabledOrder
 
@@ -115,12 +128,13 @@ end DoorVsCabledOrder
 
 section RBothDivergence
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Common-`Σ = 1` rescaled geometric ratio `r_both = (c₃_geom / c₃_y) * S_y`, where `c₃_geom` is
 the `z`-independent Beasley–Witten `d_q² / D²` cluster and `S_y = Σ_λ y_λ` is the unnormalised sum
 of Wenzl block weights. -/
-def rBothNormalized (c3Geom c3y Sy : K) : K := (c3Geom / c3y) * Sy
+noncomputable def rBothNormalized (c3Geom c3y Sy : K) : K :=
+  (c3Geom * Ring.inverse c3y) * Sy
 
 /-- **Opposite-direction divergence of `r_both` and `r*` (`qou-cds5`):**
 When `0 < μ`, `0 < c₃_geom`, `0 < c₃_C < c₃_D`, and the weight-sum growth exceeds the
@@ -129,20 +143,21 @@ cabled-cluster growth (`c₃_D * S_C < c₃_C * S_D`), moving from Convention C 
 already exceeded `r*_D` (or if `r*_C < r_both^D`), `r_both^D > r*_D` strictly overshoots. -/
 theorem rBoth_increases_while_rStar_decreases {μ c3Geom c3C c3D SC SD : K}
     (hμ : 0 < μ) (hgeom : 0 < c3Geom) (hcC : 0 < c3C) (hc : c3C < c3D)
+    (huC : IsUnit c3C) (huD : IsUnit c3D)
     (hgrow : c3D * SC < c3C * SD) :
     rStarTarget μ c3D < rStarTarget μ c3C ∧
       rBothNormalized c3Geom c3C SC < rBothNormalized c3Geom c3D SD := by
-  refine ⟨rStarTarget_lt_of_cluster_gt hμ hcC hc, ?_⟩
+  refine ⟨rStarTarget_lt_of_cluster_gt hμ hcC hc huC huD, ?_⟩
+  have eC := Ring.mul_inverse_cancel _ huC
+  have eD := Ring.mul_inverse_cancel _ huD
+  have h := mul_pos (mul_pos hgeom (sub_pos.mpr hgrow))
+    (mul_pos (ringInverse_pos hcC huC) (ringInverse_pos (hcC.trans hc) huD))
   unfold rBothNormalized
-  have hcD : 0 < c3D := lt_trans hcC hc
-  have hfrac : SC / c3C < SD / c3D := by
-    rw [div_lt_div_iff₀ hcC hcD]
-    linarith
-  have hmul := mul_lt_mul_of_pos_left hfrac hgeom
-  calc
-    (c3Geom / c3C) * SC = c3Geom * (SC / c3C) := by ring
-    _ < c3Geom * (SD / c3D) := hmul
-    _ = (c3Geom / c3D) * SD := by ring
+  generalize Ring.inverse c3C = a at *
+  generalize Ring.inverse c3D = b at *
+  have h' : c3Geom * (c3C * SD - c3D * SC) * (a * b) = c3Geom * b * SD - c3Geom * a * SC := by
+    linear_combination c3Geom * SD * b * eC - c3Geom * SC * a * eD
+  linarith
 
 end RBothDivergence
 
@@ -157,8 +172,9 @@ theorem rStarD_and_rBoth_separation_real {μ c3Geom c3C c3D dC dD SC SD : ℝ}
     (hdD : 0 < dD) (hd : dD < dC) (hgrow : c3D * SC < c3C * SD) :
     rStarTarget μ c3D < doorScaledTarget μ c3C dC dD ∧
       rBothNormalized c3Geom c3C SC < rBothNormalized c3Geom c3D SD :=
-  ⟨rStarD_lt_doorScaled_band hμ hcC hc hdD hd,
-   (rBoth_increases_while_rStar_decreases hμ hgeom hcC hc hgrow).2⟩
+  ⟨rStarD_lt_doorScaled_band hμ hcC hc hdD hd hcC.ne'.isUnit (hcC.trans hc).ne'.isUnit hdD.ne'.isUnit,
+   (rBoth_increases_while_rStar_decreases hμ hgeom hcC hc hcC.ne'.isUnit
+     (hcC.trans hc).ne'.isUnit hgrow).2⟩
 
 end ArchimedeanReal
 

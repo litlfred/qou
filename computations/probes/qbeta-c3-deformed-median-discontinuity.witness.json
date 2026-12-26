@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T15:59:42.834015+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T16:25:11.378170+00:00",
+  "commitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "assertions": [
     {
       "name": "onray_reproduces_committed_resummation",
-      "computed": "0.000000000000322013669562528081300425234226744843888060331861699053776436",
+      "computed": "0.000000000000322013669562721328418104088671453677766573636561855338917364",
       "expected": 0.0,
       "passed": true,
       "tolerance": "0.02",
@@ -14,7 +14,7 @@
     },
     {
       "name": "physical_ray_smooth_no_jump",
-      "computed": 0.002991767257638278,
+      "computed": "0.00299176725763820618542463979237505356599186842417371463086732",
       "expected": 0.0,
       "passed": true,
       "tolerance": "0.25",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 266,
   "computation": "qbeta-c3-deformed-median-discontinuity",
   "scriptFile": "qbeta_c3_deformed_median_discontinuity_probe.py",
-  "scriptHash": "d2f75f61842b",
-  "scriptCommitSha": "e41241384a435c80d161c14047de2cee632f92b5",
+  "scriptHash": "78c43ddc2efd",
+  "scriptCommitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -59,5 +57,8 @@
     "tower_stokes_magnitude_anchor_blind": "0.65605696",
     "anchor_invariance_prune": "Lean-proved QOU.QBeta.SRigidity.no_anchor_invariant_realizes_swing (sorry-free): any anchor-invariant datum g(datum) with datum constant across anchors cannot equal an S that swings. The deformed tower + its Stokes constant are anchor-blind (proton-extracted, blind to 7.9e-9), hence excluded as the swing carrier.",
     "verdict": "DEFORMED MEDIAN RESUMMATION IS ANCHOR-BLIND (try-1 settled, directly). On-ray reproduces the committed 0.0585 |S|-scale; lateral sums around the physical ray give |S_+−S_−|≈0 — the physical resummation is single-valued (no Stokes jump), now DIRECTLY computed, not inferred. The tower's across-singularity Stokes magnitude is a fixed anchor-blind number. Excluded as the swing carrier by the Lean-proved no_anchor_invariant_realizes_swing. The swing is the 1/u³ inversion of a smooth N_odd (BarOddLadderShape); geometric origin (Im 𝔙_q→N_odd) is the open capstone — not a resummation, not a fixed knot's CS. No c_k; no fit."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates C3 deformed median discontinuity at canonical proton anchor q_at(50)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

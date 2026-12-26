@@ -32,11 +32,11 @@
   },
   "exactness_threshold_rel_err": "1e-6",
   "verdict": "honest-negative: no 0-parameter closed-form q-invariant of the trefoil reproduces C_knot to exactness; nearest 0-knob is q0^17 (0.69%, ruled-out numerology #4556 s4); nearest structural single [3]_q! is 3.0% off; objects landing within ~2.5% carry a free level/color knob (= fit).",
-  "scriptHash": "1ece961a82af",
+  "scriptHash": "89ad42651352",
   "scriptFile": "deuteron_trefoil_qinvariant_closed_form_probe.py",
-  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+  "scriptCommitSha": "68e794389b4002bf982dbe4131f1c94653d1b2f6",
+  "commitSha": "68e794389b4002bf982dbe4131f1c94653d1b2f6",
   "engine": "python",
-  "computedAt": "2026-12-19T12:49:23.256985+00:00",
+  "computedAt": "2026-12-22T21:16:37.470164+00:00",
   "durationMs": 0
 }

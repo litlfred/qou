@@ -169,7 +169,7 @@ def main() -> int:
     print("=" * 84)
     nu_conf = {"D": 1, "T": 2, "3He": 2}
     out = {}
-    for label, q in [("q→1⁺ (well-posed)", 1.0005), ("q₀", Q0)]:
+    for label, q in [("q→1⁺ (well-posed)", 1 + 5e-4), ("q₀", Q0)]:
         print(f"\n  {label}   q={q}")
         out[label] = {}
         for nm, Z, N in [("D", 1, 1), ("T", 1, 2), ("3He", 2, 1)]:
@@ -212,7 +212,7 @@ def main() -> int:
                        "aspirational; ρ_F=2 (⁴He) is an underived acknowledged input, "
                        "not a derived structural quantity."),
         "refs": ["PR #2552, #2556 (ν_SDP arc)",
-                 "folio/quantum-observable-universe/mass-theory/kashaev-density-equals-sdp-multiplicity.md",
+                 "folio/quantum-observable-universe/mass-archimedean-realisation/kashaev-density-equals-sdp-multiplicity.md",
                  "computations/deuteron_real_sdp.py"],
         "discipline": "EXPLORATORY — derive-or-refute, no fit, no forced ⁴He number.",
     }

@@ -50,13 +50,11 @@ import sys
 import time
 from pathlib import Path
 
-import mpmath as mp
-
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
 
-from _precision import COMPUTE_DPS  # noqa: E402
+from _precision import COMPUTE_DPS, OUTPUT_DPS  # noqa: E402
 from codata_constants import (  # noqa: E402
     M_E_MEV,
     AME_B_DEUTERON_MEV_VALIDATION as B_D_AME,
@@ -68,6 +66,7 @@ from binding_canonical import binding_canonical_transfer_ball  # noqa: E402
 import certified_cut  # noqa: E402
 from flint import arb, ctx, fmpq  # noqa: E402
 from qou_substrate.exact import q0_ball  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
 
 #: Arb working precision (bits). No mpmath working precision is set: the traces, E_0 and
 #: the logs are certified Arb balls (bean qou-sdx10), and every printed string is certified.
@@ -83,11 +82,6 @@ def _q(x) -> arb:
 def _s(x, n: int) -> str:
     return certified_cut.nstr(x, n, dps=COMPUTE_DPS)
 
-
-def _f(x) -> float:
-    """The float64 display copy of a certified ball (round-to-nearest of its midpoint)."""
-    return float(certified_cut.to_mpf(x, COMPUTE_DPS))  # float64-ok: display ratio, as before
-from witness_base import WitnessBuilder  # noqa: E402
 
 # (name, Z, N, AME binding anchor [MeV] — validation-only, NOT an input)
 ATOMS = [
@@ -113,6 +107,9 @@ def _main() -> int:
     E0 = _qbeta_e0.canonical_scaled(me, q0)  # ruled tower scale (qou-of4i), U-1 class unit m_e/f (owner ruling 2026-12-04)
 
     rows = []
+    log_ratios = []
+    lin_ratios = []
+    b_log_by_atom = {}
     for name, Z, N, B_ame in ATOMS:
         r = binding_canonical_transfer_ball(Z, N, prec=PREC)
         tr_atom = r["tr_M_atom"]
@@ -120,21 +117,28 @@ def _main() -> int:
         B_log = E0 * (abs(tr_free) / abs(tr_atom)).log()     # extensive (on-scale)
         B_lin = r["B_MeV"]                                    # intensive (saturates)
         B_ame_mp = _q(B_ame)
+        ratio_log = B_log / B_ame_mp
+        ratio_lin = B_lin / B_ame_mp
+        log_ratios.append(ratio_log)
+        lin_ratios.append(abs(ratio_lin))
+        b_log_by_atom[name] = B_log
         rows.append({
             "atom": name, "Z": Z, "N": N, "A": Z + N,
             "B_AME_MeV": _s(B_ame_mp, 8),
             "tr_M_free": _s(tr_free, 10),
             "tr_M_atom": _s(tr_atom, 10),
             "B_logfree_MeV": _s(B_log, 8),
-            "ratio_logfree": _f(B_log / B_ame_mp),
+            "ratio_logfree": _s(ratio_log, OUTPUT_DPS),
             "B_linear_MeV": _s(B_lin, 8),
-            "ratio_linear": _f(B_lin / B_ame_mp),
+            "ratio_linear": _s(ratio_lin, OUTPUT_DPS),
         })
 
-    solved = [r for r in rows if "ratio_logfree" in r]
-    log_ratios = [r["ratio_logfree"] for r in solved]
-    lin_ratios = [abs(r["ratio_linear"]) for r in solved]
-    by_atom = {r["atom"]: r for r in solved}
+    min_log = min(log_ratios, key=lambda x: x.mid())
+    max_log = max(log_ratios, key=lambda x: x.mid())
+    min_lin = min(lin_ratios, key=lambda x: x.mid())
+    max_lin = max(lin_ratios, key=lambda x: x.mid())
+    log_range_str = f"{_s(min_log, 4)}-{_s(max_log, 4)}x AME"
+    lin_range_str = f"{_s(min_lin, 4)}-{_s(max_lin, 4)}x AME"
 
     w = WitnessBuilder("binding-log-free-energy", engine="mpmath", start_time=t0)
     w.set_description(
@@ -154,23 +158,24 @@ def _main() -> int:
     w.add_data("functional", "B = E_0 * log(|tr_M_free| / |tr_M_atom|)")
     w.add_data("rows", rows)
     w.add_data("headline", {
-        "logfree_ratio_range": f"{min(log_ratios):.3f}-{max(log_ratios):.3f}x AME",
-        "linear_ratio_range": f"{min(lin_ratios):.3f}-{max(lin_ratios):.3f}x AME",
+        "logfree_ratio_range": log_range_str,
+        "linear_ratio_range": lin_range_str,
         "verdict": "log-free-energy is extensive + on-scale; linear difference "
                    "saturates. Functional wired to canonical tr_M; edge-set open.",
     })
     # Assertion 1: every log-free-energy binding is on-scale (NOT a closure claim).
+    lo_bound = arb(fmpq(4, 10))
+    hi_bound = arb(fmpq(25, 10))
     w.add_assertion(
         name="logfree_binding_on_scale_all_atoms",
-        computed=1 if all(0.4 <= x <= 2.5 for x in log_ratios) else 0,
+        computed=1 if all(bool(lo_bound <= x) and bool(x <= hi_bound) for x in log_ratios) else 0,
         expected=1, tolerance=0,
         source="every B_logfree/B_AME in [0.4, 2.5] over D/T/3He/4He "
-               f"(range {min(log_ratios):.3f}-{max(log_ratios):.3f}); "
+               f"(range {_s(min_log, 4)}-{_s(max_log, 4)}); "
                "on-scale, not a closure.",
     )
     # Assertion 2: the functional is EXTENSIVE — 4He (A=4) more bound than D (A=2).
-    _he4_gt_d = (mp.mpf(by_atom["he4"]["B_logfree_MeV"])
-                 > mp.mpf(by_atom["deuteron"]["B_logfree_MeV"]))
+    _he4_gt_d = bool(b_log_by_atom["he4"] > b_log_by_atom["deuteron"])
     w.add_assertion(
         name="logfree_extensive_he4_gt_deuteron",
         computed=1 if _he4_gt_d else 0,
@@ -187,15 +192,13 @@ def _main() -> int:
     print(f" {'atom':>9}{'A':>3}{'B_AME':>9}{'B_logfree':>11}{'log/AME':>9}"
           f"{'B_linear':>10}{'lin/AME':>9}")
     print(" " + "-" * 90)
-    for r in solved:
-        print(f" {r['atom']:>9}{r['A']:>3}{float(r['B_AME_MeV']):>9.3f}"  # float64-ok: display of a certified string
-              f"{float(r['B_logfree_MeV']):>11.3f}{r['ratio_logfree']:>9.3f}"  # float64-ok: display of a certified string
-              f"{float(r['B_linear_MeV']):>10.3f}{r['ratio_linear']:>9.3f}")  # float64-ok: display of a certified string
+    for r, rl, rlin in zip(rows, log_ratios, lin_ratios):
+        print(f" {r['atom']:>9}{r['A']:>3}{r['B_AME_MeV']:>9}"
+              f"{r['B_logfree_MeV']:>11}{_s(rl, 4):>9}"
+              f"{r['B_linear_MeV']:>10}{_s(rlin, 4):>9}")
     print(" " + "-" * 90)
-    print(f" log-free-energy: {min(log_ratios):.3f}-{max(log_ratios):.3f}x AME "
-          f"(extensive, on-scale)")
-    print(f" linear diff:     {min(lin_ratios):.3f}-{max(lin_ratios):.3f}x AME "
-          f"(intensive, saturates)")
+    print(f" log-free-energy: {log_range_str} (extensive, on-scale)")
+    print(f" linear diff:     {lin_range_str} (intensive, saturates)")
     print(f"\n Witness: {out}")
     return 0
 

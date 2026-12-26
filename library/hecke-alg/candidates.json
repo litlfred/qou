@@ -960,15 +960,13 @@
    "block_id": "lem-page-023-02",
    "block_iri": "library/hecke-alg/blocks/lem-page-023-02",
    "claim_id": "hecke-alg#lemma:3.2",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/GradedFrobeniusHopf.lean:adjoint_dim_implies_channel_separation",
-    "folio/quantum-observable-universe/lean/QOU/ChannelSeparation.lean:kahler_differentials_no_sym_component",
-    "folio/quantum-observable-universe/lean/QOU/IwahoriHecke/BruhatConverse.lean:reflLe_mul_simple_of_ascent",
-    "folio/quantum-observable-universe/lean/QOU/IwahoriHecke/BruhatReflection.lean:reflLe_refl",
-    "folio/quantum-observable-universe/lean/QOU/Interactions/HeckeEnergyPositivity.lean:qIntegerRescaled_eq_canonical"
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MathasYoungEigen.lean:xComp_mul_Tw"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Proved for every composition: m_mu T_w = q^l(w) m_mu for w in the Young subgroup.",
+   "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "proposition",

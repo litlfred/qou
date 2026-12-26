@@ -221,7 +221,7 @@ def main() -> int:
 
         # Root-of-unity SU(2)_{ell-2} MTC verification at q = exp(i * pi / ell)
         levels = [3, 4, 5, 7, 10]
-        max_trunc_zero_err = mp.mpf(0)
+        max_verlinde_zero_err = mp.mpf(0)
         max_global_dim_err = mp.mpf(0)
         max_vac_ratio_err = mp.mpf(0)
         max_s_sq_err = mp.mpf(0)
@@ -230,9 +230,9 @@ def main() -> int:
 
         for ell in levels:
             q_root = mp.expj(mp.pi / mp.mpf(ell))
-            trunc_val = abs(_sym_qint_chebyshev(q_root, ell))
-            if trunc_val > max_trunc_zero_err:
-                max_trunc_zero_err = trunc_val
+            verlinde_zero_val = abs(_sym_qint_chebyshev(q_root, ell))
+            if verlinde_zero_val > max_verlinde_zero_err:
+                max_verlinde_zero_err = verlinde_zero_val
 
             rank = ell - 1
             qdims: list[mp.mpf] = []
@@ -339,7 +339,7 @@ def main() -> int:
                 "classical_sum_k_sq_N30": sum_k_sq_30,
                 "levels_tested": levels,
                 "max_chebyshev_vs_closed_diff": fmt(max_cheb_vs_closed_diff, dps=15),
-                "max_root_truncation_err": fmt(max_trunc_zero_err, dps=15),
+                "max_root_truncation_err": fmt(max_verlinde_zero_err, dps=15),
                 "max_modular_st3_err": fmt(max_modular_st3_err, dps=15),
             },
         )
@@ -402,7 +402,7 @@ def main() -> int:
         )
         wb.add_assertion(
             "root_of_unity_truncation_and_global_dim_formula_80dps",
-            fmt(max(max_trunc_zero_err, max_global_dim_err, max_vac_ratio_err), dps=15),
+            fmt(max(max_verlinde_zero_err, max_global_dim_err, max_vac_ratio_err), dps=15),
             "0",
             "1e-75",
             source="HeckeRealVsRootOfUnityModularity.symQInt_eq_zero_iff_pow_two_mul_eq_one + Verlinde D^2",

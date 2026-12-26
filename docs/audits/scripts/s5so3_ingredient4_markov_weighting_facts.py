@@ -20,7 +20,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-for sub in ("tools/qou-substrate/python", "tools/pyhecke/python", "tools/pyhecke-native/python"):
+for sub in ("computations/substrate", "tools/qou-substrate/python", "tools/pyhecke/python", "tools/pyhecke-native/python"):
     p = os.path.join(ROOT, sub)
     if p not in sys.path:
         sys.path.insert(0, p)
@@ -69,9 +69,26 @@ print("  (Q2) Does that Reeb's equivariant index / volume reproduce the W_lambda
 print("       above?  This is the geometric origin of the Markov weighting.")
 print("  Neither is settled in-session: this is genuine differential geometry.")
 
+def _hook_weight_exact(lam: tuple[int, ...], q_val: float) -> float:
+    """Independent q-hook-length formula W_lam = d_q(lam)^2 / [n]_q! at q_val."""
+    n = sum(lam)
+    qint = lambda m: (q_val**m - q_val**(-m)) / (q_val - 1.0 / q_val)
+    qfact = 1.0
+    for k in range(1, n + 1):
+        qfact *= qint(k)
+    conj = [sum(1 for r in lam if r > col) for col in range(max(lam))]
+    denom = 1.0
+    for i, row in enumerate(lam):
+        for j in range(row):
+            denom *= qint((row - j - 1) + (conj[j] - i - 1) + 1)
+    dq = qfact / denom
+    return dq * dq / qfact
+
+
+_q0_ref = float(c.q0)
 assert dim_quot == 5 and dim_quot % 2 == 1, "SU(3)/SO(3) must be 5-dim odd"
-assert abs(weights[(3, 1, 1)] - 0.294669) < 1e-5, "electron-block weight drift"
-assert abs(weights[(3, 2)] - 0.207542) < 1e-5, "muon-block weight drift"
-assert abs(weights[(2, 2, 1)] - 0.207542) < 1e-5, "conjugate muon-block weight drift"
+assert abs(weights[(3, 1, 1)] - _hook_weight_exact((3, 1, 1), _q0_ref)) < 1e-12, "electron-block weight drift"
+assert abs(weights[(3, 2)] - _hook_weight_exact((3, 2), _q0_ref)) < 1e-12, "muon-block weight drift"
+assert abs(weights[(2, 2, 1)] - weights[(3, 2)]) < 1e-12, "conjugate muon-block weight drift"
 print("\nWEIGHTING COMPATIBILITY + FORCED-TARGET ASSERTIONS VERIFIED.")
 sys.exit(0)

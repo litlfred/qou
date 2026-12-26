@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-observable-mtc-modular",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:observable-mtc-modular",
+  "kind": "proof",
+  "title": "Proof that the truncated category at $q = e^{i\\pi/N}$ is modular",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-observable-mtc-modular",
+    "papers/quantum-observable-universe/blocks/def-observable-mtc"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.isModularFamily_of_isPrimitiveRoot",
+  "leanVerified": true,
+  "text": "observable-mtc-modular-proof.md",
+  "provenance": "authored"
+}

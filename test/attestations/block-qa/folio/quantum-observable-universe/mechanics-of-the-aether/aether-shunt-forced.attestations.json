@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/fluid-dynamics/aether-shunt-forced",
-    "path": "folio/quantum-observable-universe/fluid-dynamics/aether-shunt-forced"
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/aether-shunt-forced",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/aether-shunt-forced"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

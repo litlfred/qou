@@ -17,7 +17,6 @@ import mpmath as mp
 import sympy as sp
 from qou_substrate import constants as C
 
-mp.mp.dps = 70
 q = sp.symbols("q", positive=True)
 results = {}
 
@@ -84,34 +83,35 @@ results["T2_table"] = t2
 results["T2_matches"] = [r for r in t2 if r["equals_E0_over_me"]]
 
 # ---------------- T3: natural first-order weights ----------------
-me = mp.mpf(C.M_E_MEV_STR)
-Q0 = mp.mpf(C.Q_50_DIGIT_STR)
-E0 = me / (Q0 * (Q0 - 1))
-weights = {
-    "q(q-1)": q * (q - 1),
-    "hbar_q=(q-1)/q": (q - 1) / q,
-    "h=q-1/q": q - 1 / q,
-    "u=q+1/q-2": q + 1 / q - 2,
-    "s^2=(q^1/2-q^-1/2)^2": (sp.sqrt(q) - 1 / sp.sqrt(q)) ** 2,
-    "q-1": q - 1,
-}
-t3 = []
-for name, w in weights.items():
-    order = 0
-    f = w
-    while sp.simplify(f.subs(q, 1)) == 0:
-        order += 1
-        f = sp.simplify(f / (q - 1))
-    wv = mp.mpf(sp.N(w.subs(q, q0), 80))
-    lam = me / wv
-    t3.append({"weight": name, "order_at_1": order, "Lambda_MeV": mp.nstr(lam, 12),
-               "vs_E0_pct": mp.nstr(100 * (lam / E0 - 1), 6),
-               "vs_4.155_pct": mp.nstr(100 * (lam / mp.mpf("4.155") - 1), 6)})
-results["T3_table"] = t3
-results["E0_MeV"] = mp.nstr(E0, 15)
-results["me_cq2_MeV"] = mp.nstr(me / (Q0 - 1) ** 2, 15)
-results["tP_info_at_q0"] = mp.nstr(Q0 / (Q0 - 1), 12)
-results["tP_grav_at_q0"] = mp.nstr(mp.sqrt(Q0) * (Q0 - 1), 12)
+with mp.workdps(max(70, mp.mp.dps)):
+    me = mp.mpf(C.M_E_MEV_STR)
+    Q0 = mp.mpf(C.Q_50_DIGIT_STR)
+    E0 = me / (Q0 * (Q0 - 1))
+    weights = {
+        "q(q-1)": q * (q - 1),
+        "hbar_q=(q-1)/q": (q - 1) / q,
+        "h=q-1/q": q - 1 / q,
+        "u=q+1/q-2": q + 1 / q - 2,
+        "s^2=(q^1/2-q^-1/2)^2": (sp.sqrt(q) - 1 / sp.sqrt(q)) ** 2,
+        "q-1": q - 1,
+    }
+    t3 = []
+    for name, w in weights.items():
+        order = 0
+        f = w
+        while sp.simplify(f.subs(q, 1)) == 0:
+            order += 1
+            f = sp.simplify(f / (q - 1))
+        wv = mp.mpf(sp.N(w.subs(q, q0), 80))
+        lam = me / wv
+        t3.append({"weight": name, "order_at_1": order, "Lambda_MeV": mp.nstr(lam, 12),
+                   "vs_E0_pct": mp.nstr(100 * (lam / E0 - 1), 6),
+                   "vs_4.155_pct": mp.nstr(100 * (lam / mp.mpf("4.155") - 1), 6)})
+    results["T3_table"] = t3
+    results["E0_MeV"] = mp.nstr(E0, 15)
+    results["me_cq2_MeV"] = mp.nstr(me / (Q0 - 1) ** 2, 15)
+    results["tP_info_at_q0"] = mp.nstr(Q0 / (Q0 - 1), 12)
+    results["tP_grav_at_q0"] = mp.nstr(mp.sqrt(Q0) * (Q0 - 1), 12)
 
 if __name__ == "__main__":
     import json

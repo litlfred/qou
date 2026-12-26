@@ -398,12 +398,13 @@
     "m_e_H_q_MeV": "6.2893003220583245126"
   },
   "provenance": {
-    "headSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+    "headSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
     "producer": "computations/qbeta/qbeta_isospin_class_singleton_probe.py",
-    "elapsed_s": 0.01
+    "elapsed_s": 0.009
   },
   "engine": "python",
+  "computedAt": "2026-12-22T23:05:29.564834+00:00",
   "scriptFile": "qbeta_isospin_class_singleton_probe.py",
-  "scriptHash": "e8ea891e675d",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82"
+  "scriptHash": "401e130a8bd6",
+  "commitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d"
 }

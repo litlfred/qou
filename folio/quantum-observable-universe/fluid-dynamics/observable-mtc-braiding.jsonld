@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Braiding non-symmetry and the commutative limit of the observable MTC",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-observable-mtc"
+    "papers/quantum-observable-universe/blocks/def-observable-mtc",
+    "papers/quantum-observable-universe/blocks/prop-observable-mtc-modular"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-observable-mtc",
   "cites": [

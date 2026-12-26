@@ -230,6 +230,23 @@
         "severity": "critical",
         "evidence": "Lean: n = 2 only; ρ is a hypothesis (no construction of ρ_n for all n); needs `hV : c² ≠ id`. Statement: \"for any non-trivial simple V\" ρ_n does not factor through S_n. Proof only uses that some V has c² ≠ id. Counterexample: def:observable-mtc is U_q(sl₂) at q = e^{2πi/N}, simples V₀…V_{N−2}. For N = 4 the simple current V₂ has V₂⊗V₂ ≅ V₀ and c_{V₂,V₂} = ±1 (twist θ = e^{2πi·k/4} with k = 2, c² = θ⁻² = 1), so ρ_n factors through S_n. Same for every even N",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "d9675aea43e7",
+          "ts": "ef280b6cf3fa"
+        },
+        "result": "pass",
+        "notes": "[qsb4 triage] The statement now assumes c_{V,V}^2 != id and states the factoring criterion as an if and only if; the simple-current counterexample is in the statement.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        }
       }
     ],
     "da-lean-narrative-divergence": [

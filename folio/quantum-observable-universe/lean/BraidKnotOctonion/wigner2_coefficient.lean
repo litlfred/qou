@@ -18,7 +18,7 @@ class was inhabited by `Unit` and zero (bean `qou-z9ws`).
 
 1. The content block's `lean.ref` is `qou:QOU.BraidKnot.wigner2_coefficient`, and per AGENTS.md §0a
    resolution checks the **sibling first** — so the block already resolves to
-   [`mass-theory/wigner-2-coefficient.lean`](../../mass-theory/wigner-2-coefficient.lean),
+   [`mass-archimedean-realisation/wigner-2-coefficient.lean`](../../mass-archimedean-realisation/wigner-2-coefficient.lean),
    never to this file.
 2. That sibling carries the real formalisation: `a_rho`, `paired_sum_identity`, `sum_involution_double`, `self_conjugate_trace`.
 3. **Nothing imports this module** and nothing else in `content/` names the

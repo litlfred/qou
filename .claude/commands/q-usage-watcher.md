@@ -1,5 +1,5 @@
 ---
-description: "q-usage integration watcher — detects how each content block treats the substrate parameter $q$ (symbolic / generic-R / real-positive / q > 1 / |q| > 1 / unit-circle / root-of-unity / fixed q_0 / n..."
+description: "qou overlay of the folio-assistant-sci `q-usage-watcher` skill: detect how each block treats the parameter q and report where that differs from what its chapter expects. Holds only qou's chapter pr..."
 argument-hint: "[what to run it on]"
 generated: cat-harness-tools/scripts/gen-skill-commands.ts
 ---

@@ -225,6 +225,22 @@
         "reviewed_at": "2026-12-08T00:42:01.234Z",
         "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
         "notes": "observation_energy bundles (i) the hbar difference identity and positivity under q>0, dq>0, (ii) S(q+dq)=S(q)+dq*S'+R2 with |R2|<=L d^2 from the chord-slope bound (ofHasDerivAt derives it from HasDerivAt + Lipschitz derivative near q), (iii) two contexts with equal quantum data and opposite classical sign; matches the statement, sorry-free, and the proof explains each part."
+      },
+      {
+        "field_hash": {
+          "md": "6084360d369d",
+          "ts": "ab3d430d80fe",
+          "lean": "aed3c367afc4",
+          "lean_statement": "a37c3d333686"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:exact-error-bounds-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
+        "evidence": "Statement against observation_energy_sharp: exact increase of hbar and its sign; |S(q+d)-S(q)-d S'(q)| <= L d^2/2 for S differentiable on [q,q+d] with |S'(x)-S'(q)| <= L(x-q), which is all that the Lipschitz hypothesis is used for; classical energies of either sign. Equality case: quadratic_remainder. Reviewed by the thread that made the edit, not independently."
       }
     ],
     "proof-rater-strategy-clarity": [

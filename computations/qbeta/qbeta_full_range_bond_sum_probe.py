@@ -61,14 +61,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 DPS = 30
-mp.mp.dps = DPS
-Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-TWO_Q = Q0 + 1/Q0
-B_PP = Q0**2/TWO_Q
-B_NN = Q0**-2/TWO_Q
-B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
-         + Q0**2 - 2*Q0 + 1)/(12*Q0**5*(Q0**2 + 1)))
-L_PP, L_PN, L_NN = -mp.log(B_PP), -mp.log(B_PN), -mp.log(B_NN)
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    TWO_Q = Q0 + 1/Q0
+    B_PP = Q0**2/TWO_Q
+    B_NN = Q0**-2/TWO_Q
+    B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
+             + Q0**2 - 2*Q0 + 1)/(12*Q0**5*(Q0**2 + 1)))
+    L_PP, L_PN, L_NN = -mp.log(B_PP), -mp.log(B_PN), -mp.log(B_NN)
 AME = ROOT / "qou-mass/src/qou_mass/data/ame2020.json"
 
 
@@ -167,6 +167,11 @@ def _pct(v, n, d=100):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 

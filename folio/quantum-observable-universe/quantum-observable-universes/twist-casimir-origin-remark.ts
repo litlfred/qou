@@ -5,7 +5,7 @@ export default remark({
   title: "Origin of the twist exponent and the spin–spin jet",
   interprets: "prop:dirac-square-varying-parameter",
   cites: ["kassel1995", "egno2015", "chari1994guide"],
-  uses: ["def:quantum-universe", "prop:dirac-square-varying-parameter"],
+  uses: ["def:quantum-universe", "prop:twist-symmetric-power", "prop:dirac-square-varying-parameter"],
   tags: ["twist", "casimir", "sl2", "cartan", "pre-transcription", "heuristic"],
   authorNotes: [
     {

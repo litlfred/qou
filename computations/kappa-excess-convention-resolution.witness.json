@@ -1,7 +1,7 @@
 {
   "engine": "python-stdlib",
   "engineVersion": "3",
-  "computedAt": "2026-12-16T02:08:21.703221+00:00",
+  "computedAt": "2026-12-22T22:34:56.097671+00:00",
   "computation": "kappa-excess-convention-resolution",
   "scriptFile": "probe_kappa_excess_convention_resolution.py",
   "contentBlock": "conj:magic-shell-coupling-kappa",
@@ -159,9 +159,9 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "2e75db159f52",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptHash": "37807b23b90e",
+  "scriptCommitSha": "d42b05da1eea7f2e746a98ff1e29384da4e0cb3c",
+  "commitSha": "d42b05da1eea7f2e746a98ff1e29384da4e0cb3c",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

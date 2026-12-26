@@ -22,6 +22,22 @@
         "reviewed_at": "2026-12-11T14:24:31.177Z",
         "reviewed_sha": "5ea16ab3d2ea0fc1ec1dcf4e82eb8b2a229bda24",
         "evidence": "Statement = quasi_spin_pairing_gap_package: the three eigenvector statements from pairing_eigen at (v,k) = (0,m), (0,m+1), (1,m), and -(E0(m) + E0(m+1) - 2E1(m)) = G Omega, i.e. 2 Delta3 = G Omega with no division (narrative says so). Second difference re-derived: E0(m) - E1(m) = -Gm, E0(m+1) - E1(m) = -G(Omega - m). Particle counts 2m, 2m+2, 2m+1 come from number_iterate in the lemma, as the narrative says. The trailing paragraph on G(A) is labelled a reading (bohr-mottelson-pines1958), not a claim of the proposition. Compiled rc=0, 0 sorry."
+      },
+      {
+        "field_hash": {
+          "md": "c20b037d9a2a",
+          "ts": "ad5af8aa2abd",
+          "lean": "bbd7959257cc",
+          "lean_statement": "41edad7d0cdd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
       }
     ]
   }

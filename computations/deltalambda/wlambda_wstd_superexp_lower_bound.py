@@ -137,6 +137,10 @@ def main() -> int:
     print("=== RIGOROUS super-exponential lower bound on w_std(k) = E_Planch[f^{λ/(2,1)}] ===\n")
     ks = list(range(3, KMAX + 1))
 
+    import mpmath as mp
+    from _precision import fmt, set_compute_dps
+    set_compute_dps()
+
     branch_ok = True
     idB_ok = True
     conj_ok = True
@@ -152,22 +156,23 @@ def main() -> int:
         for l in parts:
             if dim_int(l) != sk(l, (3,)) + 2 * sk(l, (2, 1)) + sk(l, (1, 1, 1)):
                 branch_ok = False
-        wstd = sum(dim_int(l) ** 2 * sk(l, (2, 1)) for l in parts) / kf
-        E3 = sum(dim_int(l) ** 2 * sk(l, (3,)) for l in parts) / kf
-        E111 = sum(dim_int(l) ** 2 * sk(l, (1, 1, 1)) for l in parts) / kf
-        cube = sum(dim_int(l) ** 3 for l in parts) / kf
+        wstd = Fraction(sum(dim_int(l) ** 2 * sk(l, (2, 1)) for l in parts), kf)
+        E3 = Fraction(sum(dim_int(l) ** 2 * sk(l, (3,)) for l in parts), kf)
+        E111 = Fraction(sum(dim_int(l) ** 2 * sk(l, (1, 1, 1)) for l in parts), kf)
+        cube = Fraction(sum(dim_int(l) ** 3 for l in parts), kf)
         # (B) exact identity cube = 2 wstd + 2 E3
-        if abs(cube - (2 * wstd + 2 * E3)) > 1e-9 * max(1, cube):
+        if cube != 2 * wstd + 2 * E3:
             idB_ok = False
         # conjugation symmetry E[f^{λ/(3)}] = E[f^{λ/(1,1,1)}]
-        if abs(E3 - E111) > 1e-9 * max(1, E3):
+        if E3 != E111:
             conj_ok = False
         # (D) dominance
-        if wstd < E3 - 1e-12:
+        if wstd < E3:
             dominates_ok = False
         # (C) rigorous lower bound on the cube moment
-        lb = math.sqrt(kf) / pk ** 1.5
-        if cube < lb - 1e-9:
+        lb = mp.sqrt(mp.mpf(kf)) / (mp.mpf(pk) * mp.sqrt(mp.mpf(pk)))
+        cube_mp = mp.mpf(cube.numerator) / mp.mpf(cube.denominator)
+        if cube_mp < lb - mp.mpf("1e-9"):
             lb_ok = False
         # Sagan–Stanley backbone: Σ_λ f^λ f^{λ/μ} = (k!/3!)·f^μ for every μ⊢3 (classical, exact).
         # ⇒ in the joint (Plancherel λ, uniform SYT) law the first-3-cell shape is Plancherel on
@@ -178,14 +183,17 @@ def main() -> int:
                 ss_ok = False
         rows.append((k, wstd, E3, cube, lb, wstd / cube))
 
+    def _f2mp(x: Fraction) -> mp.mpf:
+        return mp.mpf(x.numerator) / mp.mpf(x.denominator)
+
     print(f"{'k':>3} {'w_std':>12} {'E[f^{λ/3}]':>12} {'Σ(fλ)³/k!':>13} "
           f"{'√(k!)/p^1.5':>12} {'w/cube':>8}")
     for (k, w, e3, cube, lb, frac) in rows:
-        print(f"{k:>3} {w:>12.4f} {e3:>12.4f} {cube:>13.4f} {lb:>12.4f} {frac:>8.4f}")
+        print(f"{k:>3} {float(w):>12.4f} {float(e3):>12.4f} {float(cube):>13.4f} {float(lb):>12.4f} {float(frac):>8.4f}")
 
     # corroboration that the actual w_std is super-exponential: w_std/2^k is INCREASING in the
     # tail (so w_std beats the fixed exponential 2^k; matches the empirical growth probe).
-    wstd_over_2k = [r[1] / 2 ** r[0] for r in rows]
+    wstd_over_2k = [r[1] / (2 ** r[0]) for r in rows]
     wstd_super_exp = all(wstd_over_2k[i] > wstd_over_2k[i - 1] for i in range(len(rows) - 3, len(rows)))
     # (The √(k!)/p(k)^{3/2} → super-exponential limit is the Stirling theorem — √(k!)=(k/e)^{k/2}·
     # poly beats every fixed C^k, p(k)=exp(π√(2k/3))·poly is sub-exponential — NOT something a
@@ -225,8 +233,10 @@ def main() -> int:
         w.add_data("sagan_stanley_backbone_exact", bool(ss_ok))
         w.add_data("D_reformulation", "P(shape3=mu)=(f^mu)^2/6; (D) <=> 2 E[f^lam|shape3=(2,1)] >= E[f^lam|shape3=(3)]")
         w.add_data("cube_ge_sqrt_kfac_over_p32", bool(lb_ok))
-        w.add_data("table", [{"k": r[0], "w_std": r[1], "E_f_lam_3": r[2], "cube_moment": r[3],
-                              "lower_bound_sqrt_kfac_over_p32": r[4], "w_over_cube": r[5]} for r in rows])
+        w.add_data("table", [{"k": r[0], "w_std": fmt(_f2mp(r[1])), "E_f_lam_3": fmt(_f2mp(r[2])),
+                              "cube_moment": fmt(_f2mp(r[3])),
+                              "lower_bound_sqrt_kfac_over_p32": fmt(r[4]),
+                              "w_over_cube": fmt(_f2mp(r[5]))} for r in rows])
         w.add_assertion(
             "wstd_rigorous_super_exponential_lower_bound",
             computed=str(int(ok)), expected="1", tolerance=0,

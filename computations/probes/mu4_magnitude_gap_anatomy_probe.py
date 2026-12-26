@@ -90,7 +90,6 @@ from _precision import fmt  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 HE4 = "computations/deltalambda/helium4-mu4-cluster-moment.witness.json"
 GATE = "computations/deltalambda/a4-interface-magnitude-one-scalar-gate.witness.json"
 
@@ -103,6 +102,11 @@ def committed(path, key=None):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     t0 = time.monotonic()
 
     # ---- (1) anatomy of the gap -------------------------------------------

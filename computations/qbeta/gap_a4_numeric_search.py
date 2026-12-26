@@ -21,7 +21,11 @@ for _p_qp in (_Path_qp(__file__).resolve().parent,
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 def main():
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        _main()
+
+
+def _main():
     q = Q_MP
     from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
     m_e = +_CODATA_M_E

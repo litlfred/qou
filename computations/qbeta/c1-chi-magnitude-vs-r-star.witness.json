@@ -3,13 +3,13 @@
  "engine": "mpmath",
  "engineVersion": "mpmath 1.3.0",
  "scriptFile": "c1_chi_magnitude_vs_r_star.py",
- "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2",
+ "commitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb",
  "q0_pin": "experimental/proton (m_p/m_e); q_parameter.Q; owner directive 2026-08-07",
  "description": "Bean qou-wgnx/qou-wiub. THE DECISIVE A=3 magnitude check: evaluate the closed-form C1 connection cross-ratio chi(P) (E-carrier of the A=3 anti-self-adjoint lift, BirkhoffAmplitudeE.lean E=chi(P)) at the DERIVED substrate parameters (proton q0, alpha=t2/T, theta nome p=sqrt(q0), all fixed by C1's operator L1, NO tuning) and compare its MAGNITUDE to the A=3 lift r* = mu3/c3 ~ 1.585. RESULT: chi(P) on the real axis is a PURE UNIT-MODULUS PHASE, |chi|=1 EXACTLY (dev < 1e-30; matches exp(2i(arg c+ - arg c-)) to 1e-121), and is a z-dependent elliptic function (arg chi = -0.488/-1.921/+1.310/+3.052 at z=0.30/0.45/0.60/0.75) -- not a single number. r* is a real magnitude > 1; a unit phase cannot equal it. So chi(P)|q0 does NOT numerically supply r*: SCOPE-(a) NEGATIVE for the direct identity chi(P)=r*. This does NOT refute the gauge-invariance argument E=chi(P) (BirkhoffAmplitudeWellPosed); it shows the computed VALUE of that cross-ratio is a phase, so the magnitude r* is not chi(P) itself but at most a real functional of it fed through the affine lift factor_sa - slope*E (A3AntiSelfAdjointLift). Consistent with the whole A=3 magnitude program: every trace/cross-ratio object gives modulus 1 (option-e.md: 'r* ~ 1.585 != 1 is NOT supplied'). NOT tuned; NOTHING wired to production.",
  "computation": {
   "script": "computations/qbeta/c1_chi_magnitude_vs_r_star.py",
-  "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
-  "scriptHash": "19f301330624"
+  "scriptCommitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb",
+  "scriptHash": "de5e73dc2a32"
  },
  "results": {
   "q0": "1.1099785827513808075916690956",
@@ -76,9 +76,9 @@
  ],
  "verdict": "SCOPE-(a) NEGATIVE. chi(P)|q0 (proton pin) is a pure unit-modulus phase, |chi|=1 exactly, a z-dependent elliptic function -- NOT the real magnitude r* = mu3/c3 ~ 1.585. The closed form (C1ConnectionPoles.lean) and the direct connection matrix agree. The A=3 magnitude is therefore NOT closed by the naive identity chi(P)=r*: a unit phase cannot equal a real magnitude > 1. This SHARPENS rather than refutes the E=chi(P) well-posedness argument: what remains genuinely open is the bridge from the (now-computed) unit-phase cross-ratio to the real anti-self-adjoint amplitude E that the affine lift factor_sa - (B D^-1/A) E needs, and whether that yields r*. The cross-ratio's numeric value is NO LONGER open (it is a phase); the phase->real-amplitude->lift chain is. Not tuned; nothing wired.",
  "durationMs": 0,
- "scriptHash": "19f301330624",
- "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
- "computedAt": "2026-12-22T09:19:54.732103+00:00",
+ "scriptHash": "de5e73dc2a32",
+ "scriptCommitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb",
+ "computedAt": "2026-12-23T06:37:53.294305+00:00",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

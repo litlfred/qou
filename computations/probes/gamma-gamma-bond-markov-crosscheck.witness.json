@@ -1,9 +1,9 @@
 {
  "schema": "witness/v1",
- "computedAt": "2026-11-22T09:49:44.665566+00:00",
+ "computedAt": "2026-12-23T00:13:10.844170+00:00",
  "engine": "fractions+mpmath",
  "scriptFile": "gamma_gamma_bond_markov_crosscheck_probe.py",
- "commitSha": "6a7c8d47996ff9f993085bd053b28758d664906e",
+ "commitSha": "6d1672e05f7f3b3bdce008789a4f5bacd3f30422",
  "q0Anchor": "proton",
  "q0AnchorReason": "Fraction(Q_50_DIGIT_STR); convention D (z = q^3/(q^2+1))",
  "description": "Independent exact Markov trace at z_D on H_6 against the gamma-gamma probe's y_lambda-weighted trace, and an exact check of the overlap identity mu = tr(V^3 Y^1)/tr Y proved as towerTr_gammaGammaBond. Not a line-by-line port of the Lean trWord; agreement with it follows from markovTrace_unique.",
@@ -75,5 +75,6 @@
    "passed": true
   }
  ],
- "allPassed": true
+ "allPassed": true,
+ "scriptHash": "71d44dc88b75"
 }

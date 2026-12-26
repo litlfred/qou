@@ -22,11 +22,11 @@ So candidate (i) identifies **chirality flip = complex conjugation**.
 The mirror — the chirality operation on knots — is the **bar involution**
 `q ↦ q⁻¹`, in three separate places:
 
-* `mass-theory/archimedean-image-table-table1-data.md` row 4:
+* `mass-archimedean-realisation/archimedean-image-table-table1-data.md` row 4:
   *"J_K̄(q) = J_K(q⁻¹) (mirror; matter/antimatter CPT)"*
 * `mass-theory/hq-bi-filtration.md`: *"Bar involution `∗ : q ↦ q⁻¹` ;
   `∗ : H_q^{(n,K)} → H_q^{(n,K*)}` where `K*` is the **mirror knot**"*
-* `mass-theory/knot-indexed-convolution-grid-table2-data.md`, same row.
+* `mass-archimedean-realisation/knot-indexed-convolution-grid-table2-data.md`, same row.
 
 and `braids-and-knots/knot-notation-convention.md` fixes what the mirror means
 physically: it flips the sign of the writhe, and the weak isospin **is** that

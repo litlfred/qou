@@ -14,11 +14,11 @@ namespace MathlibExt.QEulerSeries
 
 open Filter Topology Finset QOU.Core.QGammaTower QOU.Core.QRothe
 
-variable {𝕜 : Type*} [NormedField 𝕜]
-variable [CompleteSpace 𝕜]
+variable {A : Type*} [NormedCommRing A] [NormOneClass A]
+variable [CompleteSpace A]
 
 /-- `(q;q)_∞ = (q;q)_n (q^{n+1};q)_∞`. -/
-theorem pochInf_self_split {q : 𝕜} (hq : ‖q‖ < 1) (n : ℕ) :
+theorem pochInf_self_split {q : A} (hq : ‖q‖ < 1) (n : ℕ) :
     pochInf q q = qPoch q n * pochInf q (q ^ (n + 1)) := by
   induction n with
   | zero => simp [qPoch]

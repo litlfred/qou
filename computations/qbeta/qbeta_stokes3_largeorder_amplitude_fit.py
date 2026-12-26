@@ -32,7 +32,6 @@ from pathlib import Path as _Path_cr  # noqa: E402
 _sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
 from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
-mp.mp.dps = 60
 
 
 def _repo_root() -> str:
@@ -79,6 +78,11 @@ def accel(seq, rounds=3):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     pi = mp.pi
     Vol = 2 * mp.clsin(2, pi / 3)
     VolPi = Vol / pi

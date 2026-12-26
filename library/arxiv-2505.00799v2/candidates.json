@@ -66,9 +66,13 @@
    "block_id": "cor-sec-002-01",
    "block_iri": "library/arxiv-2505.00799v2/blocks/cor-sec-002-01",
    "claim_id": "arxiv-2505.00799v2#corollary:1.6",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "stated",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence.lean:McSpiritRolenCor16"
+   ],
+   "needs_lean_proof": true,
+   "lean_note": "Named hypothesis; no Lean proof.",
+   "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "definition",

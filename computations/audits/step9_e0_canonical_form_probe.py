@@ -73,8 +73,9 @@ for p in ("computations", "computations/qbeta", "tools/qou-substrate/python"):
     sys.path.insert(0, str(REPO / p))
 
 from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.dps = 60
+set_compute_dps(60)
 
 FAILURES: list[str] = []
 CHECKS = 0

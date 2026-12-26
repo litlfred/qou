@@ -18,7 +18,9 @@ set_option autoImplicit false
 namespace VanDerPutReversat
 
 /-- **van der Put–Reversat, Prop. 1.3 (3)**: every irreducible difference module over `ℂ((z))`
-is `Res E(c z^{t/n})` with `gcd(t, n) = 1` and `|q| < |cⁿ| ≤ 1`, and `(t, n, cⁿ)` is unique. -/
+is `Res E(c z^{t/n})` with `gcd(t, n) = 1` and `|q| < |cⁿ| ≤ 1`, and `(t, n, cⁿ)` is unique.
+
+Cited result: afst-2007-6-16-3-665-0#proposition:1.3 -/
 theorem prop1_3_part3 : Prop1_3_part3 := by
   intro q hq hq1 p hp hpq M _ _ _ _ D hirr
   have hqpos : 0 < ‖q‖ := norm_pos_iff.mpr hq

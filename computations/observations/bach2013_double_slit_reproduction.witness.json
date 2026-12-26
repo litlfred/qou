@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T18:05:11.344992+00:00",
-  "commitSha": "d773a913cdfbe078e0e4e297c4b50cb042f3ec76",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T20:51:00.492841+00:00",
+  "commitSha": "658a23a27e08db02e4d7a75531d14d2b8edab5d5",
   "assertions": [
     {
       "name": "mask_edge_beyond_57th_order",
@@ -30,21 +30,25 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 22,
   "computation": "bach2013_double_slit_reproduction",
   "scriptFile": "bach2013_double_slit_reproduction.py",
-  "scriptHash": "b5522286bc1c",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "011bb3ff9c3b",
+  "scriptCommitSha": "658a23a27e08db02e4d7a75531d14d2b8edab5d5",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 30,
+    "output_dps": 30,
+    "guard_digits": 0,
+    "truncation_bound": "1e-30",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "mpmath": "1.4.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {

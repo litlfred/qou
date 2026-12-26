@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:30:56.898876+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 185,
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T16:07:43.254809+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
+  "durationMs": 4022,
   "computation": "s5-so3-su2-u1-fiber-action",
   "scriptFile": "s5_so3_su2_u1_fiber_action.py",
-  "scriptHash": "8dc79a6cb295",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "bb18146312d8",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -15,15 +15,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -46,7 +44,7 @@
         },
         "dim_check": 1,
         "dim_expected": 1,
-        "max_integrality_residual": 2.074338425953714e-62
+        "max_integrality_residual": "2.0743384259537139024e-62"
       },
       "1": {
         "multiplicities": {
@@ -58,7 +56,7 @@
         },
         "dim_check": 3,
         "dim_expected": 3,
-        "max_integrality_residual": 1.5557538194652854e-61
+        "max_integrality_residual": "1.5557538194652854268e-61"
       },
       "2": {
         "multiplicities": {
@@ -70,7 +68,7 @@
         },
         "dim_check": 5,
         "dim_expected": 5,
-        "max_integrality_residual": 1.5557538194652854e-61
+        "max_integrality_residual": "1.5557538194652854268e-61"
       },
       "3": {
         "multiplicities": {
@@ -82,7 +80,7 @@
         },
         "dim_check": 7,
         "dim_expected": 7,
-        "max_integrality_residual": 2.333630729197928e-61
+        "max_integrality_residual": "2.3336307291979281402e-61"
       },
       "4": {
         "multiplicities": {
@@ -94,7 +92,7 @@
         },
         "dim_check": 9,
         "dim_expected": 9,
-        "max_integrality_residual": 2.0743384259537138e-61
+        "max_integrality_residual": "2.0743384259537139024e-61"
       },
       "5": {
         "multiplicities": {
@@ -106,7 +104,7 @@
         },
         "dim_check": 11,
         "dim_expected": 11,
-        "max_integrality_residual": 1.659470740762971e-61
+        "max_integrality_residual": "1.6594707407629711219e-61"
       },
       "6": {
         "multiplicities": {
@@ -118,7 +116,7 @@
         },
         "dim_check": 13,
         "dim_expected": 13,
-        "max_integrality_residual": 4.667261458395856e-61
+        "max_integrality_residual": "4.6672614583958562804e-61"
       }
     },
     "s3_rotation_subgroup_branching": {
@@ -205,5 +203,7 @@
       "pn_arc": 0
     },
     "comment": "Framed Markov trace carries q^{writhe·c} Reidemeister-I anomaly = natural U(1)_framing. Writhe values RAW; no hypercharge tuning."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates ribbon-twist phases at proton-anchored reference q0 = 1.10998 (m_p-anchored)"
 }

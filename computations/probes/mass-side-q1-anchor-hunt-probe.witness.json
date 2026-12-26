@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T09:13:07.213153+00:00",
-  "commitSha": "ffbc30b347c2e0f3557d4575dedeed0dcf1e70ed",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T04:02:32.491763+00:00",
+  "commitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
   "assertions": [
     {
       "name": "specht_dims_satisfy_schur_weyl_sum",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 19,
   "computation": "mass-side-q1-anchor-hunt-probe",
   "scriptFile": "mass_side_q1_anchor_hunt_probe.py",
-  "scriptHash": "2ce6438b9d71",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "2023a5108a9f",
+  "scriptCommitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -48,17 +46,17 @@
       {
         "numerator": 5,
         "denominator": 2,
-        "decimal": 2.5
+        "decimal": "2.5"
       },
       {
         "numerator": 1,
         "denominator": 1,
-        "decimal": 1.0
+        "decimal": "1"
       },
       {
         "numerator": 9,
         "denominator": 4,
-        "decimal": 2.25
+        "decimal": "2.25"
       }
     ],
     "matches_specht_dim_over_small_int": [

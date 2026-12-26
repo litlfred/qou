@@ -62,7 +62,8 @@ def main():
     args = ap.parse_args()
     global _WANT_DPS
     _WANT_DPS = args.dps
-    mp.mp.dps = args.dps
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(args.dps, mp.mp.dps))
 
     q = base.Q0
     A = args.A
@@ -74,7 +75,7 @@ def main():
 
     shapes = [tuple(s) for s in base.partitions(n)]
     print(f"[census] n={n}: ALL {len(shapes)} shapes from ONE sparse seminormal kernel "
-          f"(mp.dps = {args.dps})")
+          f"(dps={args.dps})")
     print(f"[census] recomputed, not transcribed — a census assembled by quoting printed tables is")
     print(f"[census] only as good as the transcription.\n")
 

@@ -68,20 +68,19 @@ from pyhecke.syt_prefix_cache import (  # noqa: E402
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 50
-
 # The proton pin, IMPORTED rather than hardcoded. The hardcoded literal this
 # replaced carried 17 digits while the probe computes at 50 dps, and a
 # hand-copied pin is exactly the failure `q0_stamp.stamp_q0_anchor` refuses to
 # stamp: a producer can silently drift from the pin its witness declares.
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-Q = Q_MP         # proton pin (experimental layer, per the
-H = Q - 1 / Q                      # 2026-08-07 directive)
+with mp.workdps(max(50, mp.mp.dps)):
+    Q = Q_MP         # proton pin (experimental layer, per the
+    H = Q - 1 / Q                      # 2026-08-07 directive)
 
-Z_C = 1 / (mp.sqrt(Q) + 1 / mp.sqrt(Q))   # sqrt(q)/(q+1)  -- excised
-Z_D = Q ** 3 / (Q ** 2 + 1)               # canonical since 2026-08-15
-TOL = mp.mpf(10) ** -30                   # vs the original's float64 1e-9
+    Z_C = 1 / (mp.sqrt(Q) + 1 / mp.sqrt(Q))   # sqrt(q)/(q+1)  -- excised
+    Z_D = Q ** 3 / (Q ** 2 + 1)               # canonical since 2026-08-15
+    TOL = mp.mpf(10) ** -30                   # vs the original's float64 1e-9
 
 
 def partitions_of(n):
@@ -170,6 +169,11 @@ def run(label, z, cache):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     print("=" * 74)
     print(" Ind_{H3}^{H4} Markov reduction — convention C vs D, at 50 dps")
     print("=" * 74)

@@ -8,10 +8,11 @@ Variants (binding column B_pred_MeV = production strong - corpus Coulomb):
 """
 import json, os, sys
 from mpmath import mp, mpf, pi, nstr
-mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "qou-substrate", "python"))
-from qou_substrate.precision import fmt  # noqa: E402
+from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
+
+set_compute_dps(max(70, mp.dps))  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 def mmed(v):
     v = sorted(v); n = len(v)

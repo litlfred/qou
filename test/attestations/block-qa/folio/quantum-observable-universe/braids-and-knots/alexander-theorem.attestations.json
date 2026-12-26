@@ -25,6 +25,23 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "QOU.LinkCarrier.AlexanderTheorem (QOU/BraidsAndKnots/LinkCarrier.lean:140) is a definition, not a proof: 'def AlexanderTheorem (M : LinkModel) : Prop := Function.Surjective M.close'. No theorem proves it for any model; LinkModel is an arbitrary carrier with an arbitrary close map (no geometry), so for a general M the Prop is false. The narrative asserts every oriented link in S^3 is a closed braid and gives a cited proof sketch; the Lean proves nothing of it (the .ts caveat itself says 'Lean pending'). Narrative proof is a citation plus one-sentence sketch.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "0c5308125ea4",
+          "ts": "866598490145",
+          "lean": "42aa0a4702f9",
+          "lean_statement": "e7ddbb8c7212"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_tree": "e635f3cb72d5082a3337df7caddcf9bb647b003c",
+        "evidence": "Lean alexanderTheorem_linkTypes: AlexanderTheorem linkTypes, i.e. every Δ-class of links in R^3 with a component is the closure of some braid on m+1>=1 strands. Same quantifiers and hypothesis as the statement. The proof steps match: exists_braided (induction on edges not turning positively, general position, pieces clear above or below, apex over -(a+b)), then exists_genClosure and genClosure_word (motion of points one at a time, projected along a level direction, read as letters).",
+        "notes": "The S^3 to R^3 sentence is explanatory and not in Lean, as the author note says. Axioms propext, Classical.choice, Quot.sound."
       }
     ],
     "proof-substantive": [

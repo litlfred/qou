@@ -73,8 +73,8 @@ import pathlib
 
 from mpmath import cos, exp, fabs, log, mp, mpf, nstr, pi, polylog, re
 
-mp.dps = 60
-TOL = mpf(10) ** -50
+with mp.workdps(max(60, mp.dps)):
+    TOL = mpf(10) ** -50
 
 
 def rogers(z):
@@ -86,6 +86,11 @@ def B2(x):
 
 
 def main():
+    with mp.workdps(max(60, mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     gates = []
     z7 = exp(2j * pi / 7)
     ks = (1, 2, 3)

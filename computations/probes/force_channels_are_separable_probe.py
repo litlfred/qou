@@ -144,11 +144,11 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 30
-_Q = q_at(mp.mp.dps)
-_H = _Q - 1 / _Q
-HF = float(_H)
-DPN = float(D_PN)
+with mp.workdps(max(30, mp.mp.dps)):
+    _Q = q_at(mp.mp.dps)
+    _H = _Q - 1 / _Q
+    HF = float(_H)
+    DPN = float(D_PN)
 B_P = (0.0, 0.5, 0.5)
 B_N = (0.5, 0.5, 1.0)
 _B9 = None
@@ -212,6 +212,11 @@ def setup(order):
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     assertions = []
     print("t7qv — force channels: rates, signs, and independence")
     order_3h = ["p", "n", "n"]

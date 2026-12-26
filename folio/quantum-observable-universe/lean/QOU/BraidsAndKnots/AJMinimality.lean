@@ -1,86 +1,24 @@
 import QOU.BraidsAndKnots.AJTorusAnnihilation
 
 /-!
-# QOU.Machinery.AJMinimality — the honest formalizable fragment of NT-T4 `minimality`
+# QOU.Machinery.AJMinimality — the order-three operator of the figure eight knot
 
-**Bean `qou-jshd` (TL-minimality).**  The `minimality` field of
-`QOU.Machinery.StrongAJFigureEight.TransferLemmas` asks that the order-3 AJ
-operator `Â_hom` be the **minimal-order nonzero annihilator** of the `4₁`
-colored-Jones tower, so that `principal_of_division_minimality` makes the
-recurrence ideal principal (`I = span {Â_hom}`).  The Nguyen–Tran figure-eight
-paper obtains this by CITING Tran's transfer machinery.  This file records what
-is honestly formalizable now, and — in the companion audit
-`docs/audits/2026-07-20-tl-minimality-wall.md` — what is a genuine wall.
+Two facts about the homogenised order-3 operator `ajHomElement` that kills the coloured Jones function
+of `4₁`, over a field `K` with a parameter `q`:
 
-## What [Tr4] = arXiv:1404.0331 Lemmas 3.1–3.3 actually prove (honest reading)
+* `hc3_ne_zero`: its `L³` coefficient `hc3 = −feRhs·feCoeff₂` is nonzero wherever `feRhs` and `feCoeff₂`
+  are, so it has order exactly 3 at generic `q`.
+* `figureEight_not_homogAnnihilator`: the triple `(feCoeff₀, feCoeff₁, feCoeff₂)` of the inhomogeneous
+  order-2 recurrence is not a homogeneous recurrence.
 
-Tran, "The strong AJ conjecture for cables of torus knots".  §3 (case `s` odd,
-`q > 2`):
+That no homogeneous recurrence of order at most two holds is
+`QOU.BraidsAndKnots.FigureEightJones.eq_zero_of_order_two` (`StrongAJFigureEightTheorem.lean`), for
+coefficients in `k[t^{±1}][M^{±1}]`. The restriction on the coefficients is needed. With arbitrary
+functions `ℤ → K` as coefficients the statement is false: `c₀(N) = J(N+1)`, `c₁(N) = -J(N)`, `c₂ = 0`
+is a homogeneous recurrence.
 
-* **Lemma 3.1** — for the *torus* knot `T(p,q)`:
-  `(L^{2m} − t^{-4pqm²}M^{-2pqm}) J_T ∈ R[M^{±1}]` for all `m > 0`.  A
-  power-of-the-base annihilation: powers of the order-1 base recurrence still
-  send `J_T` into the coefficient ring.
-* **Proposition 3.2** — builds explicit σ-invariant operators `P₁, P₂` with
-  `Pᵢ Gᵢ ∈ R[M^{±1}]` for the cable pieces `G₁, G₂`.
-* Assembled with **Lemma 2.3** (an *existence*-of-annihilator construction) into
-  an element `R ∈ A^σ_C` with `ε(R) = M^{k}L^{l}(A_C)^{2k}`, which feeds
-  **Lemma 2.2** (`∃ P ∈ A^σ with ε(P) = M^kL^l A^{2m} ⟹ p ⊂ √ε(A^σ)`).
-
-**Two honest facts follow, both material to this bean:**
-
-1. **[Tr4] L3.1–3.3 are an annihilator *construction* (existence), NOT a
-   minimality theorem.**  They exhibit a specific (high-degree, non-minimal)
-   σ-invariant element to feed the radical-inclusion Lemma 2.2.  Nowhere is any
-   operator shown to be minimal-degree.  Tran's whole strong-AJ route works at
-   the level of *radicals of σ-invariant ideals* (`√ε(A^σ_K) = p`); it never
-   proves the recurrence ideal is **principal**.  Principality/minimality is the
-   content of the *plain* AJ conjecture (Garoufalidis's recurrence polynomial =
-   minimal-order generator), which Tran **assumes** as a hypothesis (Lemma 2.1:
-   "Suppose the AJ conjecture holds for `K`").
-2. **[Tr4] §3 is about *cables of torus knots*, not `4₁`.**  The figure eight is
-   hyperbolic — neither a torus knot nor a cable of one — so these lemmas do not
-   literally apply to it.  The figure-eight paper reuses the *method* (build a
-   σ-invariant annihilator, feed Lemma 2.2), not these statements.
-
-So `TransferLemmas.minimality` is **not discharged** by [Tr4] L3.1–3.3.  The
-minimal-order-generator fact is the plain-AJ input, and its Lean-honest status is
-a **wall** (needs the character-variety A-polynomial / holonomic-rank machinery,
-absent from Mathlib 4.24 + corpus).  See the audit doc for the wall analysis.
-
-## What IS formalizable now (sorry-free, this file)
-
-Minimality of the order-3 operator among homogeneous annihilators is
-`NoLowOrderHomogAnnihilator` below: no nonzero order-≤2 homogeneous operator
-annihilates the tower.  Two genuine *ingredients* of it are corpus-provable and
-proved here (they are NECESSARY, not sufficient — full minimality remains the
-wall):
-
-* **Order-exactness (`hc3_ne_zero`).**  The homogenised operator `ajHomElement`
-  genuinely has order 3: its `L³` coefficient `hc3 = −feRhs·feCoeff₂` is nonzero
-  at every colour where `feRhs` and the top figure-eight coefficient `feCoeff₂`
-  are nonzero (the generic-`q` condition).  So `Â_hom` is not a disguised
-  lower-order operator — `topDeg Â_hom = 3`, the reference degree minimality is
-  stated against.
-* **Order-2 obstruction (`figureEight_not_homogAnnihilator`).**  The order-2
-  figure-eight coefficient triple `(feCoeff₀, feCoeff₁, feCoeff₂)` is **not** a
-  homogeneous annihilator: it sends the tower to `feRhs ≠ 0`, not `0`.  This
-  rules out exactly the naive order-2 candidate — the concrete reason the
-  homogenisation to order 3 is forced.
-
-The remaining `NoLowOrderHomogAnnihilator` (rule out *all* order-≤2 triples) is
-the wall.  **No `TransferLemmas` instance is provided and `minimality` is not
-axiomatised** — per the anti-laundering rule this is the honest "open" state.
-
-## Base ring (§7c)
-
-`{K : Type*} [Field K]` throughout (inherited from the tower's `q⁻¹`); no `ℝ`,
-no ordering, no archimedean construct.
-
-  -- Ref: [nguyen-tran-2021] Theorem 1, transfer input `minimality`;
-  --      [Tr4] = arXiv:1404.0331 (Tran) Lemmas 2.1–2.3, 3.1, Prop 3.2;
-  --      QOU.Machinery.AJTorusAnnihilation.ajHomElement_annihilates;
-  --      docs/audits/2026-07-20-tl-minimality-wall.md
+  -- Ref: [nguyen-tran-2021] Theorem 1;
+  --      QOU.Machinery.AJTorusAnnihilation.ajHomElement_annihilates
 -/
 
 noncomputable section
@@ -135,22 +73,12 @@ theorem coeffAt_ajHomElement_three (q : K) :
 def IsHomogAnnihilator (q : K) (c0 c1 c2 : ℤ → K) : Prop :=
   ∀ N : ℤ, c0 N * J41 q N + c1 N * J41 q (N + 1) + c2 N * J41 q (N + 2) = 0
 
-/-- **Minimality of the order-3 operator among homogeneous annihilators.**  The
-    sharp concrete statement that `minimality` reduces to: no *nonzero* order-≤2
-    homogeneous operator annihilates the `4₁` tower.  This is the residual WALL —
-    it needs the holonomic-rank / A-polynomial-degree fact absent from Mathlib +
-    corpus.  It is stated here (as the honest reduction target), **never
-    axiomatised**. -/
-def NoLowOrderHomogAnnihilator (q : K) : Prop :=
-  ∀ c0 c1 c2 : ℤ → K, IsHomogAnnihilator q c0 c1 c2 → c0 = 0 ∧ c1 = 0 ∧ c2 = 0
-
 /-- **Order-2 obstruction (sorry-free).**  The order-2 figure-eight coefficient
     triple `(feCoeff₀, feCoeff₁, feCoeff₂)` is **not** a homogeneous annihilator:
     at any colour `M` where `feRhs q (q^M) ≠ 0` it sends the tower to
     `feRhs ≠ 0`, not `0`.  So the naive order-2 candidate — whose homogenisation
-    is `Â_hom` — fails, which is the concrete reason order 3 is forced.  This
-    rules out ONE triple; ruling out all of them is `NoLowOrderHomogAnnihilator`
-    (the wall). -/
+    is `Â_hom` — fails.  All triples with coefficients in `k[t^{±1}][M^{±1}]` are
+    ruled out by `FigureEightJones.eq_zero_of_order_two`. -/
 theorem figureEight_not_homogAnnihilator {q : K} {M : ℕ}
     (hq : q ≠ 0) (hb : feRhs q (q ^ M) ≠ 0) :
     ¬ IsHomogAnnihilator q (aFn q 0) (aFn q 1) (aFn q 2) := by
@@ -162,24 +90,5 @@ theorem figureEight_not_homogAnnihilator {q : K} {M : ℕ}
   simp only [add_zero] at hact hM
   rw [hM] at hact
   exact hb hact.symm
-
-/-! ### 3. The reduction, stated honestly (no instance provided) -/
-
-/-- **Minimality reduces to `NoLowOrderHomogAnnihilator` (sorry-free logical
-    reduction).**  Given the sharp concrete statement `NoLowOrderHomogAnnihilator`
-    (no nonzero order-≤2 homogeneous operator annihilates the tower), any
-    homogeneous annihilator with a nonzero coefficient is impossible — i.e. the
-    minimal homogeneous annihilation order is `> 2`.  Together with
-    `ajHomElement_annihilates` (order-3 annihilation, corpus-proved) and
-    `hc3_ne_zero` (order-exactness), this pins the minimal order at exactly 3.
-
-    This lemma REDUCES the [Tr4]-cited `minimality` to the single sharp premise
-    `NoLowOrderHomogAnnihilator q` — the smallest honest gap.  That premise is
-    **not** provided here: it is the wall (see the audit doc). -/
-theorem minimal_order_gt_two_of_noLowOrder {q : K}
-    (hno : NoLowOrderHomogAnnihilator q)
-    (c0 c1 c2 : ℤ → K) (hann : IsHomogAnnihilator q c0 c1 c2)
-    (hne : ¬ (c0 = 0 ∧ c1 = 0 ∧ c2 = 0)) : False :=
-  hne (hno c0 c1 c2 hann)
 
 end QOU.Machinery.AJMinimality

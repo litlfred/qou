@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/two-fibre-functors",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/two-fibre-functors"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2b6da77e0523",
+          "ts": "ac63dcdcae84",
+          "lean": "8d63031c8232"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T09:26:20.000Z",
+        "reviewed_sha": "473cbd82504fab21e31b3632486d3425ace9edb6",
+        "evidence": "Read statement, narrative proof, FibreIsom.lean, FibreExact.lean, FibreIsomFlat.lean, FibreIsomPoints.lean, FibreAlternating.lean, FibreRank.lean, FibreIsomPartial.lean, FibreIsomClosed.lean, FibreIsomFunctor.lean and FibreIsomGerbe.lean side by side.",
+        "notes": "Reviewed by the agent that wrote the block. two_fibre_functors: conjunct 1 is item 1 (commutative, faithfully flat), conjunct 2 is item 2 (algebra maps from I to B and structures IsoOver B determine each other), conjunct 3 is item 3 (IsField R and HasRoots R, every monic polynomial of positive degree has a root, give a natural isomorphism that is monoidal). Hypotheses in Lean: C monoidal, abelian, R-linear, braided, with right duals; T, T' braided monoidal, additive, R-linear, faithful, preserving finite limits and colimits; values finitely generated projective. The statement says symmetric; a faithful braided functor to modules forces this. Satisfiable: finite-dimensional spaces with T = T' the inclusion. Proof paragraphs follow tc_eq_zero_iff, flat, faithfullyFlat, ofAlgHom and existsUnique_algHom, Good, map_rk_eq_zero_iff and finrank_range_eq, sum_mul_ne_one, exists_extend_point, exists_partialPoint_ge, nonempty_algHom."
+      }
+    ]
+  }
+}

@@ -41,7 +41,6 @@ NO float64 (mpmath.mpf). Nothing wired; no c_k; L2 unchanged. Gap qou-k5r5 OPEN.
 from __future__ import annotations
 import mpmath as mp
 
-mp.mp.dps = 40
 
 
 def A_hat(k):
@@ -97,59 +96,60 @@ def trace_split(theta):
 
 
 def main():
-    target = 8 / mp.pi ** 2
-    print(f"# Is TV(g'') well-posed? dps={mp.mp.dps}; NO float64")
-    print(f"# TEST 1 -- the leading variance is a MODE sum (IO/Kerov), target 8/pi^2 = {mp.nstr(target,12)}")
-    print("#     K      Sum_{k odd<=K} A_k^2/k        |diff from 8/pi^2|")
-    for K in (1, 3, 5, 11, 51, 501, 5001):
-        s = mode_sum(K)
-        print(f"  {K:>6}  {mp.nstr(s,14):>22}  {mp.nstr(abs(s - target),4):>16}")
-    print("#   => converges to 8/pi^2: V_A is an H^{1/2}-type NONLOCAL mode functional.")
-    print("#")
-    print("# TEST 2 -- the candidate LOCAL density c(rho) = Sum_{k!=0} k^2 S(k;rho)^2 diverges.")
-    print("#   S(k;rho)=sin(pi rho k)/(pi k) so k^2 S^2 = sin^2(pi rho k)/pi^2: terms do NOT decay.")
-    print("#     rho      K=100      K=1000     K=10000    K=100000    ratio(1e5/1e4)")
-    for rho in (mp.mpf('0.25'), mp.mpf('0.5'), mp.mpf('0.75')):
-        vals = [local_density_partial(rho, K) for K in (100, 1000, 10000, 100000)]
-        ratio = vals[3] / vals[2] if vals[2] != 0 else mp.mpf('nan')
-        print(f"  {mp.nstr(rho,3):>7}  {mp.nstr(vals[0],5):>9}  {mp.nstr(vals[1],5):>9}  "
-              f"{mp.nstr(vals[2],5):>9}  {mp.nstr(vals[3],5):>9}  {mp.nstr(ratio,5):>8}")
-    print("#   => partial sums grow LINEARLY (each 10x in K multiplies the sum by ~10):")
-    print("#      c(rho) = +infinity. There is NO local variance density (g')^2 c(rho).")
-    print("#")
-    print("# TEST 3 -- the TRACE SPLIT is exact and well-conditioned (the well-posed reformulation).")
-    print("#   For a projection kernel (K^2=K): V_A = Sum_x g^2 K(x,x) - Sum_{x!=y} g(x)g(y)K(x,y)^2.")
-    print("#   The FIRST term is a clean 1-D sum with the smooth integrand g^2*rho -- directly EM-able.")
-    print("#   theta      A=Sum g^2 K(x,x)     A-B            (1/2)Sum(dg)^2K^2    |diff|      A/(A-B)")
-    for th in (mp.mpf(64), mp.mpf(100)):
-        A, B, V, half = trace_split(th)
-        print(f"  {int(th):>6}  {mp.nstr(A,10):>17}  {mp.nstr(V,10):>13}  {mp.nstr(half,10):>17}  "
-              f"{mp.nstr(abs(V-half),3):>9}  {mp.nstr(A/V,5):>7}")
-    print("#   => the two forms agree to ~1e-36 at dps=40 (K^2=K confirmed), and A/(A-B) grows only like")
-    print("#      sqrt(theta) (4.30 -> 5.35 as theta 64 -> 100, against sqrt(100/64)=1.25 predicted")
-    print("#      and 5.35/4.30=1.244 observed). So the split cancels by only O(sqrt theta) and both")
-    print("#      terms stay computable -- P2 below is numerically viable, not merely formal.")
-    print("#")
-    print("# VERDICT: 'compute TV(g'')' is NOT well-posed as stated -- there is no g to differentiate.")
-    print("#   The theta^{-1} RATE stands (measured, c_1 ~ -0.0678). The h^2 = 1/(4 theta) scaling is")
-    print("#   CONSISTENT with an Euler-Maclaurin mechanism, but consistency is not identification:")
-    print("#   many mechanisms produce theta^{-1}. Choosing a plausible integrand and checking its")
-    print("#   TV against 3.25 would be FITTING A TARGET, not deriving a constant, so it is not done.")
-    print("#")
-    print("# WHAT WOULD MAKE IT WELL-POSED -- two concrete sum-to-integral pairs to try next:")
-    print("#   (P1) the MODE sum. V_A = Sum_{k odd} A_k^2/k is already a 1-D sum in k with a smooth")
-    print("#        summand; if the finite-theta correction is an EM remainder in k, then g is that")
-    print("#        summand and TV(g'') is computable. Requires the finite-theta deformation of A_k.")
-    print("#   (P2) the TRACE SPLIT. For a projection kernel, V_A = Sum_x g(x)^2 K(x,x)")
-    print("#        - Sum_{x,y} g(x)g(y) K(x,y)^2. The FIRST term is a clean 1-D sum in x with a")
-    print("#        smooth integrand g^2 rho, directly EM-able. Measure whether its own remainder")
-    print("#        carries c_1, or whether the cancellation against the double sum does.")
-    print("#        (Note both terms are ~theta^{2.5} while V_A ~ 0.81 theta^2, so the split cancels")
-    print("#         to order sqrt(theta) and needs care -- but it is exact and computable.)")
-    print("RESULT: no local variance density exists (c(rho) diverges); TV(g'') ill-posed until the")
-    print("        sum-to-integral pair is exhibited. Rate theta^{-1} unaffected. qou-k5r5 OPEN.")
-    print("EXIT: 0")
-    return 0
+    with mp.workdps(max(40, mp.mp.dps)):
+        target = 8 / mp.pi ** 2
+        print(f"# Is TV(g'') well-posed? dps={mp.mp.dps}; NO float64")
+        print(f"# TEST 1 -- the leading variance is a MODE sum (IO/Kerov), target 8/pi^2 = {mp.nstr(target,12)}")
+        print("#     K      Sum_{k odd<=K} A_k^2/k        |diff from 8/pi^2|")
+        for K in (1, 3, 5, 11, 51, 501, 5001):
+            s = mode_sum(K)
+            print(f"  {K:>6}  {mp.nstr(s,14):>22}  {mp.nstr(abs(s - target),4):>16}")
+        print("#   => converges to 8/pi^2: V_A is an H^{1/2}-type NONLOCAL mode functional.")
+        print("#")
+        print("# TEST 2 -- the candidate LOCAL density c(rho) = Sum_{k!=0} k^2 S(k;rho)^2 diverges.")
+        print("#   S(k;rho)=sin(pi rho k)/(pi k) so k^2 S^2 = sin^2(pi rho k)/pi^2: terms do NOT decay.")
+        print("#     rho      K=100      K=1000     K=10000    K=100000    ratio(1e5/1e4)")
+        for rho in (mp.mpf('0.25'), mp.mpf('0.5'), mp.mpf('0.75')):
+            vals = [local_density_partial(rho, K) for K in (100, 1000, 10000, 100000)]
+            ratio = vals[3] / vals[2] if vals[2] != 0 else mp.mpf('nan')
+            print(f"  {mp.nstr(rho,3):>7}  {mp.nstr(vals[0],5):>9}  {mp.nstr(vals[1],5):>9}  "
+                  f"{mp.nstr(vals[2],5):>9}  {mp.nstr(vals[3],5):>9}  {mp.nstr(ratio,5):>8}")
+        print("#   => partial sums grow LINEARLY (each 10x in K multiplies the sum by ~10):")
+        print("#      c(rho) = +infinity. There is NO local variance density (g')^2 c(rho).")
+        print("#")
+        print("# TEST 3 -- the TRACE SPLIT is exact and well-conditioned (the well-posed reformulation).")
+        print("#   For a projection kernel (K^2=K): V_A = Sum_x g^2 K(x,x) - Sum_{x!=y} g(x)g(y)K(x,y)^2.")
+        print("#   The FIRST term is a clean 1-D sum with the smooth integrand g^2*rho -- directly EM-able.")
+        print("#   theta      A=Sum g^2 K(x,x)     A-B            (1/2)Sum(dg)^2K^2    |diff|      A/(A-B)")
+        for th in (mp.mpf(64), mp.mpf(100)):
+            A, B, V, half = trace_split(th)
+            print(f"  {int(th):>6}  {mp.nstr(A,10):>17}  {mp.nstr(V,10):>13}  {mp.nstr(half,10):>17}  "
+                  f"{mp.nstr(abs(V-half),3):>9}  {mp.nstr(A/V,5):>7}")
+        print("#   => the two forms agree to ~1e-36 at dps=40 (K^2=K confirmed), and A/(A-B) grows only like")
+        print("#      sqrt(theta) (4.30 -> 5.35 as theta 64 -> 100, against sqrt(100/64)=1.25 predicted")
+        print("#      and 5.35/4.30=1.244 observed). So the split cancels by only O(sqrt theta) and both")
+        print("#      terms stay computable -- P2 below is numerically viable, not merely formal.")
+        print("#")
+        print("# VERDICT: 'compute TV(g'')' is NOT well-posed as stated -- there is no g to differentiate.")
+        print("#   The theta^{-1} RATE stands (measured, c_1 ~ -0.0678). The h^2 = 1/(4 theta) scaling is")
+        print("#   CONSISTENT with an Euler-Maclaurin mechanism, but consistency is not identification:")
+        print("#   many mechanisms produce theta^{-1}. Choosing a plausible integrand and checking its")
+        print("#   TV against 3.25 would be FITTING A TARGET, not deriving a constant, so it is not done.")
+        print("#")
+        print("# WHAT WOULD MAKE IT WELL-POSED -- two concrete sum-to-integral pairs to try next:")
+        print("#   (P1) the MODE sum. V_A = Sum_{k odd} A_k^2/k is already a 1-D sum in k with a smooth")
+        print("#        summand; if the finite-theta correction is an EM remainder in k, then g is that")
+        print("#        summand and TV(g'') is computable. Requires the finite-theta deformation of A_k.")
+        print("#   (P2) the TRACE SPLIT. For a projection kernel, V_A = Sum_x g(x)^2 K(x,x)")
+        print("#        - Sum_{x,y} g(x)g(y) K(x,y)^2. The FIRST term is a clean 1-D sum in x with a")
+        print("#        smooth integrand g^2 rho, directly EM-able. Measure whether its own remainder")
+        print("#        carries c_1, or whether the cancellation against the double sum does.")
+        print("#        (Note both terms are ~theta^{2.5} while V_A ~ 0.81 theta^2, so the split cancels")
+        print("#         to order sqrt(theta) and needs care -- but it is exact and computable.)")
+        print("RESULT: no local variance density exists (c(rho) diverges); TV(g'') ill-posed until the")
+        print("        sum-to-integral pair is exhibited. Rate theta^{-1} unaffected. qou-k5r5 OPEN.")
+        print("EXIT: 0")
+        return 0
 
 
 if __name__ == "__main__":

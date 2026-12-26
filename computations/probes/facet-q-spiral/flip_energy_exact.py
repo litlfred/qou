@@ -43,7 +43,6 @@ lamr = sp.factor(sp.simplify(sp.radsimp(lam/r)))
 print("lambda(q) = r *", lamr, "   i.e. lambda =", sp.factor(sp.simplify(lam)))
 print("lambda(1) =", sp.nsimplify(lam.subs(q, 1)))
 print("bar-invariant:", sp.simplify(lam - lam.subs(q, 1/q)) == 0)
-import mpmath as mp; mp.mp.dps = 60
 for qv in ['1', '1.1', '2']:
     print(f"q={qv}: lambda = {sp.N(lam.subs(q, sp.Rational(qv)), 30)}")
 s_ = q + 1 + 1/q

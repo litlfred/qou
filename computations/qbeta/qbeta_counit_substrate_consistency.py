@@ -77,7 +77,6 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 
 DPS = 50
-mp.mp.dps = DPS + 15
 
 # CODATA 2022 free-neutron β-decay Q-value (the experimental face of Q_β).
 CODATA_QBETA_MEV = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))

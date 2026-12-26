@@ -15,8 +15,9 @@ eigenvector for the same eigenvalue, so `T ⋆ T = g T`. With `S² = T` this say
 multiplication satisfies `μ μ* = g`. Rescaling `T` makes the unit an isometry, and the Frobenius
 relation follows from `haploid_frobenius_of_special`.
 
-Not formalised: the last clause of the theorem, that the Q-system is standard, meaning that its form
-and coevaluation compute the intrinsic dimension of `X`.
+The last clause of the theorem, that the Q-system is standard (its coevaluation `η μ*` attains the
+intrinsic dimension of `X`), holds for every haploid Q-system: `IsQSystem.isStandard` in
+`QOU.Transcendental.OperatorAlgebra.HaploidStandard`, applied with `IsHaploid.ofIso`.
 
 Archimedean step: T3 `haploid_exists_isQSystem`
 -/

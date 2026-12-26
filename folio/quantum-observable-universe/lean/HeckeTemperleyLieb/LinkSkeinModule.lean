@@ -1,0 +1,125 @@
+/-
+Copyright (c) 2026 QOU contributors. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import HeckeTemperleyLieb.SkeinModuleFree
+import QOU.BraidsAndKnots.GenBraid.SkeinTypes
+
+set_option autoImplicit false
+
+/-!
+# The HOMFLYPT skein module of links in space is free on the unknot
+
+Let `R` be a commutative ring with units `a`, `q` and `q - q⁻¹`. The skein module of links in space is the
+free module on the link types, modulo `a [P] - a⁻¹ [N] = (q - q⁻¹) [O]` for every three links that differ
+only at one crossing, positive in `P`, negative in `N`, smoothed in `O` (`SkeinTriple`).
+
+* `QOU.MathlibExt.PL.GeomBraid.skeinTypes_iff`: the skein triples of link types are the triples `β σ_i γ`, `β σ_i⁻¹ γ`, `β γ` of closed
+  braids.
+* `skeinModuleEquiv`: so the skein module of links is the skein module of closed braids.
+* `link_skein_module_free_on_unknot`: it is free of rank one on the unknot, `[L] = P_L [U]`, and the HOMFLYPT
+  polynomial `P` is the only function with the skein relation and `P_U = 1`.
+
+No `sorry`, no axiom, no empirical input.
+-/
+
+namespace QOU.MathlibExt.PL.GeomBraid
+
+open QOU.BraidKnot QOU.LinkCarrier PolygonalLink
+
+variable {R : Type*} [CommRing R] (q qi zinv : R) (a : Rˣ)
+
+/-- **A function with the skein relation** at every crossing of links in space. -/
+def IsLinkSkein {M : Type*} [AddCommGroup M] [Module R M] (f : LinkType → M) : Prop :=
+  ∀ x y z, SkeinTypes x y z → a • f x - a⁻¹ • f y = (q - qi) • f z
+
+/-- **The skein relation of links in space is that of closed braids.** -/
+theorem isLinkSkein_iff {M : Type*} [AddCommGroup M] [Module R M] (f : LinkType → M) :
+    IsLinkSkein q qi a f ↔ IsSkein q qi a (f ∘ braidClosureEquiv) := by
+  constructor
+  · intro h m β γ i
+    exact h _ _ _ ((skeinTypes_iff _ _ _).2 ⟨m, β, γ, i, rfl, rfl, rfl⟩)
+  · intro h x y z hs
+    obtain ⟨m, β, γ, i, rfl, rfl, rfl⟩ := (skeinTypes_iff _ _ _).1 hs
+    exact h m β γ i
+
+/-- The skein relations in the free module on the link types. -/
+def linkSkeinRelations : Submodule R (LinkType →₀ R) :=
+  Submodule.span R {r | ∃ x y z, SkeinTypes x y z ∧
+    r = a • Finsupp.single x 1 - a⁻¹ • Finsupp.single y 1 - (q - qi) • Finsupp.single z 1}
+
+/-- **The HOMFLYPT skein module of links in space.** -/
+abbrev LinkSkeinModule : Type _ := (LinkType →₀ R) ⧸ linkSkeinRelations q qi a
+
+/-- The class of a link type in the skein module. -/
+noncomputable def linkSkeinClass (x : LinkType) : LinkSkeinModule q qi a :=
+  Submodule.Quotient.mk (Finsupp.single x 1)
+
+lemma domLCongr_rel (x y z : BraidClosure) :
+    (Finsupp.domLCongr braidClosureEquiv : (BraidClosure →₀ R) ≃ₗ[R] (LinkType →₀ R))
+      (a • Finsupp.single x 1 - a⁻¹ • Finsupp.single y 1 - (q - qi) • Finsupp.single z 1) =
+    a • Finsupp.single (braidClosureEquiv x) 1 - a⁻¹ • Finsupp.single (braidClosureEquiv y) 1 -
+      (q - qi) • Finsupp.single (braidClosureEquiv z) 1 := by
+  rw [map_sub, map_sub, Units.smul_def, Units.smul_def, map_smul, map_smul, map_smul,
+    Finsupp.domLCongr_single, Finsupp.domLCongr_single, Finsupp.domLCongr_single]
+  rfl
+
+lemma map_skeinRelations : (skeinRelations q qi a).map
+    (Finsupp.domLCongr braidClosureEquiv : (BraidClosure →₀ R) ≃ₗ[R] (LinkType →₀ R)).toLinearMap =
+      linkSkeinRelations q qi a := by
+  rw [skeinRelations, linkSkeinRelations, Submodule.map_span]
+  congr 1; ext r
+  constructor
+  · rintro ⟨_, ⟨m, β, γ, i, rfl⟩, rfl⟩
+    exact ⟨_, _, _, (skeinTypes_iff _ _ _).2 ⟨m, β, γ, i, rfl, rfl, rfl⟩,
+      domLCongr_rel q qi a _ _ _⟩
+  · rintro ⟨x, y, z, hs, rfl⟩
+    obtain ⟨m, β, γ, i, rfl, rfl, rfl⟩ := (skeinTypes_iff _ _ _).1 hs
+    exact ⟨_, ⟨m, β, γ, i, rfl⟩, domLCongr_rel q qi a _ _ _⟩
+
+/-- **The skein module of links in space is the skein module of closed braids.** -/
+noncomputable def skeinModuleEquiv : SkeinModule q qi a ≃ₗ[R] LinkSkeinModule q qi a :=
+  Submodule.Quotient.equiv _ _ (Finsupp.domLCongr braidClosureEquiv) (map_skeinRelations q qi a)
+
+lemma skeinModuleEquiv_class (c : BraidClosure) :
+    skeinModuleEquiv q qi a (skeinClass q qi a c) = linkSkeinClass q qi a (braidClosureEquiv c) := by
+  unfold skeinModuleEquiv skeinClass linkSkeinClass
+  rw [Submodule.Quotient.equiv_apply]
+  simp [Submodule.mapQ_apply]
+
+variable (hqi : q * qi = 1) (hz : (q - qi) * zinv = 1)
+
+/-- **The HOMFLYPT polynomial of a link in space**, with values in `R`. -/
+noncomputable def homflyLink (x : LinkType) : R := homflyAt q qi zinv a hqi hz (braidClosureEquiv.symm x)
+
+/-- **The HOMFLYPT skein module of links in space is free of rank one on the unknot.** `[L] = P_L [U]`, where
+`P` is the only function with the skein relation and `P_U = 1`. -/
+theorem link_skein_module_free_on_unknot :
+    (∃ b : Module.Basis Unit R (LinkSkeinModule q qi a), b () = linkSkeinClass q qi a unknotType) ∧
+    (∀ x, linkSkeinClass q qi a x = homflyLink q qi zinv a hqi hz x • linkSkeinClass q qi a unknotType) ∧
+    IsLinkSkein q qi a (homflyLink q qi zinv a hqi hz) ∧
+    homflyLink q qi zinv a hqi hz unknotType = 1 ∧
+    ∀ P : LinkType → R, IsLinkSkein q qi a P → P unknotType = 1 → P = homflyLink q qi zinv a hqi hz := by
+  obtain ⟨⟨b, hb⟩, h1, h2, h3, h4⟩ := skein_module_free_on_unknot q qi zinv a hqi hz
+  have e : homflyLink q qi zinv a hqi hz ∘ braidClosureEquiv = homflyAt q qi zinv a hqi hz := by
+    funext c; simp [homflyLink]
+  refine ⟨⟨b.map (skeinModuleEquiv q qi a), ?_⟩, fun x => ?_, (isLinkSkein_iff _ _ _ _).2 (e ▸ h2), ?_,
+    fun P hP hU => ?_⟩
+  · rw [Module.Basis.map_apply, hb, skeinModuleEquiv_class]; rfl
+  · have := congrArg (skeinModuleEquiv q qi a) (h1 (braidClosureEquiv.symm x))
+    rwa [map_smul, skeinModuleEquiv_class, skeinModuleEquiv_class, Equiv.apply_symm_apply] at this
+  · exact (congrFun e _).trans h3
+  · have := h4 _ ((isLinkSkein_iff _ _ _ _).1 hP) hU
+    funext x
+    have := congrFun this (braidClosureEquiv.symm x)
+    rwa [Function.comp_apply, Equiv.apply_symm_apply] at this
+
+/-- The skein module over `ℚ(a, q)` with `a L₊ - a⁻¹ L₋ = (q - q⁻¹) L₀` is free of rank one on the unknot. -/
+theorem link_skein_module_free_on_unknot_Qaq :
+    ∃ b : Module.Basis Unit Qaq
+        (LinkSkeinModule (qaqVar 1) (qaqVar 1)⁻¹ (Units.mk0 _ (qaqVar_ne_zero 0))),
+      b () = linkSkeinClass _ _ _ unknotType :=
+  (link_skein_module_free_on_unknot (qaqVar 1) (qaqVar 1)⁻¹ (qaqVar 1 - (qaqVar 1)⁻¹)⁻¹ _
+    (mul_inv_cancel₀ (qaqVar_ne_zero 1)) (mul_inv_cancel₀ qaq_z_ne_zero)).1
+
+end QOU.MathlibExt.PL.GeomBraid

@@ -31,7 +31,7 @@ import json
 import sys
 import mpmath as mp
 
-mp.mp.dps = 60
+_WORK_DPS = 60
 
 
 def qint(m, q):
@@ -100,6 +100,11 @@ def closed_form_C(n):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     print("Cross-check: empirical small-h coeff of 1−Z(n)  vs  C(n) = −n(n−1)(2n−13)/144")
     print("=" * 78)
     rows = []

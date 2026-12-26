@@ -115,7 +115,7 @@ sys.path.insert(0, str(HERE))
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
-from q_parameter import Q as q0  # noqa: E402
+from q_parameter import Q_MP as q0  # noqa: E402
 from codata_constants import M_E_MEV, M_P_MEV_VALIDATION, M_MU_MEV_VALIDATION  # noqa: E402
 
 
@@ -205,7 +205,7 @@ def main():
     })
 
     # Match within 1% — this is the structural near-match
-    near_match = float(abs(rel_err) < mpf("0.01"))
+    near_match = int(abs(rel_err) < mpf("0.01"))
     w.add_assertion(
         name="m_p_equals_2_m_mu_F_Bor_near_match_1pct",
         computed=near_match,

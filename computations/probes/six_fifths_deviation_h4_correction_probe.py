@@ -69,15 +69,15 @@ DELTA = 1 - CORRECTION_NEEDED             # ≈ 0.00350
 # If delta = h_0^4 · C, then C = delta / h_0^4
 C_REQUIRED = DELTA / H_0 ** 4
 
-print(f"Target:      171/143 = {float(TARGET):.10f}")
-print(f"Hypothesis:  6/5 = {float(HYPO_6_5):.10f}")
-print(f"Ratio:       (171/143)/(6/5) = {float(CORRECTION_NEEDED):.10f}")
-print(f"Deviation:   δ = 1 - ratio = {float(DELTA):.10f}")
+print(f"Target:      171/143 = {mp.nstr(TARGET, 12)}")
+print(f"Hypothesis:  6/5 = {mp.nstr(HYPO_6_5, 12)}")
+print(f"Ratio:       (171/143)/(6/5) = {mp.nstr(CORRECTION_NEEDED, 12)}")
+print(f"Deviation:   δ = 1 - ratio = {mp.nstr(DELTA, 12)}")
 print()
-print(f"h_0^4 = {float(H_0 ** 4):.10f}")
-print(f"If δ = h_0^4 · C, then C = {float(C_REQUIRED):.10f}")
+print(f"h_0^4 = {mp.nstr(H_0 ** 4, 12)}")
+print(f"If δ = h_0^4 · C, then C = {mp.nstr(C_REQUIRED, 12)}")
 print()
-print("Searching for substrate-natural C ≈", float(C_REQUIRED))
+print("Searching for substrate-natural C ≈", mp.nstr(C_REQUIRED, 12))
 print("=" * 80)
 
 # Candidate substrate-natural values for C
@@ -108,39 +108,41 @@ print(f"{'candidate C':<45} {'value':>14} {'dev from required':>18}")
 print("-" * 80)
 results = []
 for label, val in C_CANDIDATES:
-    dev_pct = (float(val) - float(C_REQUIRED)) / float(C_REQUIRED) * 100
+    dev_pct = (val - C_REQUIRED) / C_REQUIRED * 100
     marker = "  ★★★ MATCH <1%" if abs(dev_pct) < 1 else "  ★★ <3%" if abs(dev_pct) < 3 else "  ★ <10%" if abs(dev_pct) < 10 else ""
-    print(f"{label:<45} {float(val):>14.6f} {dev_pct:>+17.3f}%{marker}")
+    print(f"{label:<45} {mp.nstr(val, 8):>14} {mp.nstr(dev_pct, 6):>17}%{marker}")
     results.append({
         "label": label,
-        "value": float(val),
-        "deviation_pct_from_required": dev_pct,
+        "value": mp.nstr(val, 50),
+        "deviation_pct_from_required": mp.nstr(dev_pct, 50),
     })
 
 # Best match
-sorted_results = sorted(results, key=lambda r: abs(r["deviation_pct_from_required"]))
+sorted_results = sorted(results, key=lambda r: abs(mpf(r["deviation_pct_from_required"])))
 print("\n" + "=" * 80)
 print("BEST 5 (by abs deviation from required C):")
 print("=" * 80)
 for i, r in enumerate(sorted_results[:5]):
-    print(f"  {i+1}. {r['label']:<45} dev = {r['deviation_pct_from_required']:+.3f}%")
+    print(f"  {i+1}. {r['label']:<45} dev = {mp.nstr(mpf(r['deviation_pct_from_required']), 6)}%")
 
 best = sorted_results[0]
+best_val = mpf(best["value"])
+best_dev = mpf(best["deviation_pct_from_required"])
 print("\n" + "=" * 80)
 print("VERDICT — reframing 0.35% deviation as structural h^4 correction")
 print("=" * 80)
-if abs(best["deviation_pct_from_required"]) < 1:
+if abs(best_dev) < 1:
     print(f"✓ {best['label']} gives required C within 1%.")
     print(f"  Reframed identity: 171/143 = (6/5) · (1 - h_0^4 · {best['label']})")
-    print(f"  Verify: predicted = (6/5) · (1 - h_0^4 · {best['value']:.4f}) = ")
-    pred = (mpf(6) / 5) * (1 - H_0 ** 4 * mpf(str(best["value"])))
-    print(f"    {float(pred):.10f}")
-    print(f"  Target: {float(TARGET):.10f}")
-    print(f"  Match: {(float(pred) - float(TARGET)) / float(TARGET) * 100:+.4f}%")
-elif abs(best["deviation_pct_from_required"]) < 5:
+    print(f"  Verify: predicted = (6/5) · (1 - h_0^4 · {mp.nstr(best_val, 6)}) = ")
+    pred = (mpf(6) / 5) * (1 - H_0 ** 4 * best_val)
+    print(f"    {mp.nstr(pred, 12)}")
+    print(f"  Target: {mp.nstr(TARGET, 12)}")
+    print(f"  Match: {mp.nstr((pred - TARGET) / TARGET * 100, 6)}%")
+elif abs(best_dev) < 5:
     print(f"~ {best['label']} gives required C within 5% — suggestive but not conclusive.")
 else:
-    print(f"✗ Best match {best['label']} is off by {best['deviation_pct_from_required']:.1f}%.")
+    print(f"✗ Best match {best['label']} is off by {mp.nstr(best_dev, 4)}%.")
     print(f"  The 0.35% deviation does NOT have a clean substrate-natural h^4 correction.")
     print(f"  Either (a) the deviation IS measurement noise, OR")
     print(f"  (b) the correction is at higher h-order (h^6, h^8) with a complex coefficient")
@@ -151,7 +153,7 @@ print("Alternative: maybe correction is at h^2 or h^6 order?")
 print("=" * 80)
 for order_label, order_val in [("h^2", H_0 ** 2), ("h^4", H_0 ** 4), ("h^6", H_0 ** 6), ("ℏ_q²", HBAR_Q ** 2)]:
     c_required_this_order = DELTA / order_val
-    print(f"  If δ = {order_label} · C, then C = {float(c_required_this_order):.6f}")
+    print(f"  If δ = {order_label} · C, then C = {mp.nstr(c_required_this_order, 8)}")
     for simple_label, simple_val in [
         ("1", mpf(1)),
         ("2", mpf(2)),
@@ -165,18 +167,17 @@ for order_label, order_val in [("h^2", H_0 ** 2), ("h^4", H_0 ** 4), ("h^6", H_0
         ("Vol(B_3) · 2", 2 * VOL_B3),
         ("Vol(B_3)/h_0 ≈ 35.1", VOL_B3 / H_0),
     ]:
-        sv = float(simple_val)
-        diff_pct = (sv - float(c_required_this_order)) / float(c_required_this_order) * 100
+        diff_pct = (simple_val - c_required_this_order) / c_required_this_order * 100
         if abs(diff_pct) < 3:
-            print(f"    {simple_label} = {sv:.4f} matches required ({diff_pct:+.2f}%)")
+            print(f"    {simple_label} = {mp.nstr(simple_val, 6)} matches required ({mp.nstr(diff_pct, 5)}%)")
 
 # Final verdict + witness
 print("\n" + "=" * 80)
 print("FINAL VERDICT")
 print("=" * 80)
-print(f"Required C at h^4 order: {float(C_REQUIRED):.6f}")
-print(f"Best substrate-natural match: {best['label']} = {best['value']:.6f}")
-print(f"  ({best['deviation_pct_from_required']:+.3f}% from required)")
+print(f"Required C at h^4 order: {mp.nstr(C_REQUIRED, 8)}")
+print(f"Best substrate-natural match: {best['label']} = {mp.nstr(best_val, 8)}")
+print(f"  ({mp.nstr(best_dev, 6)}% from required)")
 
 witness = {
     "compute": "six_fifths_deviation_h4_correction_probe",
@@ -192,14 +193,14 @@ witness = {
         "H_0": str(H_0),
         "TARGET": str(TARGET),
         "HYPO_6_5": str(HYPO_6_5),
-        "DELTA": float(DELTA),
-        "h0_to_4": float(H_0 ** 4),
-        "C_REQUIRED": float(C_REQUIRED),
+        "DELTA": mp.nstr(DELTA, 50),
+        "h0_to_4": mp.nstr(H_0 ** 4, 50),
+        "C_REQUIRED": mp.nstr(C_REQUIRED, 50),
     },
     "candidates": results,
     "best_match": best,
     "verdict": (
-        f"Best match {best['label']} differs from required C by {best['deviation_pct_from_required']:+.3f}%"
+        f"Best match {best['label']} differs from required C by {mp.nstr(best_dev, 5)}%"
     ),
     "interpretation": (
         "If a clean substrate-natural C (matching to <1%) is found, the "

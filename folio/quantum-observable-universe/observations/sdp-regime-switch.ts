@@ -20,4 +20,7 @@ export default remark({
     "shell-closure",
     "isotope-scan",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "Bean qsb4: the text said that the block drops from rank 2 to rank 1 when the coupling vanishes. A diagonal positive definite block has rank 2; the rank drops where the determinant vanishes. Also removed: an end-of-proof mark on a remark, and \"The SDP is solved numerically, with a scalar-LP fallback.\"" },
+  ],
 });

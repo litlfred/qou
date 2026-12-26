@@ -100,8 +100,8 @@ def main():
         A_ = Z_ + N_; n = 3 * A_
         Ra = G.R_factored(M.atom_braid_word_3A(Z_, N_, q=q), n)
         Rf = G.R_factored(M.atom_braid_word_3A(Z_, N_, q=q, include_inter=False), n)
-        dl[nm] = float(h * mp.fsum(mp.log(r) for r in Ra) - h * mp.fsum(mp.log(r) for r in Rf)) / A_
-        dg[nm] = float(mp.fsum(-g(1 / r) for r in Ra) - mp.fsum(-g(1 / r) for r in Rf)) / A_
+        dl[nm] = (h * mp.fsum(mp.log(r) for r in Ra) - h * mp.fsum(mp.log(r) for r in Rf)) / A_
+        dg[nm] = (mp.fsum(-g(1 / r) for r in Ra) - mp.fsum(-g(1 / r) for r in Rf)) / A_
     print(f"  Spearman vs B/A (11 nuclei, slot term only, diagnostic): h ln-chart {X.spearman(dl, X.BA_REF):+.3f}"
           f"   g(1/R)-chart {X.spearman(dg, X.BA_REF):+.3f}  (both are bond-count sums: (A-1)/A-shaped)")
 

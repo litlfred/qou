@@ -21,16 +21,16 @@ namespace QOU.MathlibExt.PL
 open Set
 
 theorem rect_deltaEquiv_unknot {x0 x1 y0 y1 : ℝ} (hx : x0 < x1) (hy : y0 < y1)
-    (hs : (Polygon.ofList [![x1, y0, 0], ![x1, y1, 0], ![x0, y1, 0], ![x0, y0, 0]]
+    (hs : (Polygon.ofList ℝ [![x1, y0, 0], ![x1, y1, 0], ![x0, y1, 0], ![x0, y0, 0]]
       (by simp)).IsSimple) :
     DeltaEquiv (PolygonalLink.single _ hs) unknot := by
   set A : R3 := ![x1, y0, 0]
   set B : R3 := ![x1, y1, 0]
   set C : R3 := ![x0, y1, 0]
   set D : R3 := ![x0, y0, 0]
-  have et : tri A B C = Polygon.ofList [A, B, C] (by simp) :=
+  have et : tri A B C = Polygon.ofList ℝ [A, B, C] (by simp) :=
     Polygon.ext' rfl fun i => by fin_cases i <;> rfl
-  have e : (tri A B C).subdivideLast D = Polygon.ofList [A, B, C, D] (by simp) := by
+  have e : (tri A B C).subdivideLast D = Polygon.ofList ℝ [A, B, C, D] (by simp) := by
     rw [et, Polygon.ofList_subdivideLast]; rfl
   have hQ : ((tri A B C).subdivideLast D).IsSimple := e ▸ hs
   have hlast : (tri A B C).v (Fin.last (tri A B C).n) = C := rfl

@@ -104,5 +104,12 @@
       "virial_check": "0.436011"
     }
   ],
-  "durationMs": 626766
+  "durationMs": 165560,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: exact rational H2+ C5.2 expectation-value intervals in atomic units",
+  "engine": "python",
+  "computedAt": "2026-12-23T09:41:37.618073+00:00",
+  "scriptFile": "certify_c5_expect.py",
+  "scriptHash": "274852dbc523",
+  "commitSha": "78a5dbd3ed9ca0c4bd0d11a58f3382a4b4ff9e64"
 }

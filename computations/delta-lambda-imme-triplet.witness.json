@@ -1,8 +1,8 @@
 {
   "engine": "python+canonical-binding",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-21T15:51:40.994427+00:00",
-  "commitSha": "1e5d7568d07e46298511ea337ec2aa16069d11d5",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-23T06:01:23.640441+00:00",
+  "commitSha": "b7ed8c7616ae31f0ef051acd06263b383a581c65",
   "assertions": [
     {
       "name": "quadratic_c_nonzero",
@@ -27,26 +27,37 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1998655,
+  "durationMs": 25,
   "computation": "delta-lambda-imme-triplet",
   "scriptFile": "delta_lambda_imme_triplet.py",
-  "scriptHash": "8dfb701566b6",
-  "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
+  "scriptHash": "8df155245f9a",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
-  "description": "Isobaric-triplet (IMME) decomposition of the canonical residual log_q0 Δ_λ = a + b·T₃ + c·T₃². Mirror PAIRS (PR #3089) measure only the bar-odd b; the bar-even QUADRATIC c is invisible to them (it cancels in the mirror difference, Lean mirror_baseline_cancels) and needs a TRIPLET. A=6 (⁶He/⁶Li/⁶Be): a=36.12, b=−1.73 (consistent with the mirror b's −1.34@A3,−1.77@A7), c=−1.24 NONZERO. Askey: body-order b-ladder is continuous q-Hermite (3-term recurrence); IMME is the degree-2 T₃ truncation (Wigner rank-≤2 isotensor = Askey–Racah cutoff). SAME-T RESOLUTION: correcting the T₃=0 member to its T=1 isobaric analog state (IAS: ⁶Li 3.563, ⁸Be 16.626 MeV) COLLAPSES the quadratic c: A=6 −1.24→−0.11, A=8 −3.44→−0.10 — small and A-independent. The raw growth was T=0/T=1 structure (Wigner energy), NOT the IMME quadratic; the genuine same-T c≈−0.1 is small vs the linear b, so the cleaned residual is linear(writhe)-dominated. Not wired; near-match; no fit.",
+  "invocation": {
+    "argv": [
+      "computations/delta_lambda_imme_triplet.py"
+    ],
+    "reproduce": "python3 -u computations/delta_lambda_imme_triplet.py"
+  },
+  "description": "Isobaric-triplet (IMME) decomposition of the canonical residual log_q0 Δ_λ = a + b·T₃ + c·T₃². Mirror PAIRS (PR #3089) measure only the bar-odd b; the bar-even QUADRATIC c is invisible to them (it cancels in the mirror difference, Lean mirror_baseline_cancels) and needs a TRIPLET. A=6 (⁶He/⁶Li/⁶Be): a=70.58, b=-2.962, c=-1.225 NONZERO. Askey: body-order b-ladder is continuous q-Hermite (3-term recurrence); IMME is the degree-2 T₃ truncation (Wigner rank-≤2 isotensor = Askey–Racah cutoff). SAME-T RESOLUTION: correcting the T₃=0 member to its T=1 isobaric analog state (IAS: ⁶Li 3.563, ⁸Be 16.626 MeV) COLLAPSES the quadratic c: A=6 -1.225→-0.093, A=8 -3.432→-0.091 — small and A-independent. The raw growth was T=0/T=1 structure (Wigner energy), NOT the IMME quadratic; the genuine same-T c≈−0.1 is small vs the linear b, so the cleaned residual is linear(writhe)-dominated. Not wired; near-match; no fit.",
   "data": {
     "q0": 1.1099785827513808,
     "triplets": [
@@ -57,31 +68,31 @@
             "atom": "6He",
             "Z": 2,
             "N": 4,
-            "B_pred": 0.9575713522148754,
-            "log_q0": 32.7768404168415
+            "B_pred": 0.015467653391230018,
+            "log_q0": 72.31697878266317
           },
           "0": {
             "atom": "6Li",
             "Z": 3,
             "N": 3,
-            "B_pred": 1.0987340092145652,
-            "log_q0": 32.311531988088646
+            "B_pred": 0.020265542876546066,
+            "log_q0": 70.58012627264358
           },
           "1": {
             "atom": "6Be",
             "Z": 4,
             "N": 2,
-            "B_pred": 1.2533297785073425,
-            "log_q0": 29.39617394316381
+            "B_pred": 0.026396322210476872,
+            "log_q0": 66.39334660941302
           }
         },
-        "imme_a": 32.312,
-        "imme_b_linear": -1.69,
+        "imme_a": 70.58,
+        "imme_b_linear": -2.962,
         "imme_c_quadratic": -1.225,
-        "mirror_diff_2b": -3.381,
+        "mirror_diff_2b": -5.924,
         "triplet_2nd_diff_2c": -2.45,
         "ias_ex_MeV": 3.563,
-        "imme_a_sameT": 31.18,
+        "imme_a_sameT": 69.449,
         "imme_c_quadratic_sameT": -0.093
       },
       {
@@ -91,31 +102,31 @@
             "atom": "8Li",
             "Z": 3,
             "N": 5,
-            "B_pred": 1.1007510642649063,
-            "log_q0": 34.73536219136279
+            "B_pred": 0.004697833256504994,
+            "log_q0": 87.03194918719437
           },
           "0": {
             "atom": "8Be",
             "Z": 4,
             "N": 4,
-            "B_pred": 1.2734797548162524,
-            "log_q0": 36.34706238282883
+            "B_pred": 0.006206016372497447,
+            "log_q0": 87.37209755114553
           },
           "1": {
             "atom": "8B",
             "Z": 5,
             "N": 3,
-            "B_pred": 1.4712802989801343,
-            "log_q0": 31.09544683684266
+            "B_pred": 0.008187073312398277,
+            "log_q0": 80.84903185038436
           }
         },
-        "imme_a": 36.347,
-        "imme_b_linear": -1.82,
+        "imme_a": 87.372,
+        "imme_b_linear": -3.091,
         "imme_c_quadratic": -3.432,
-        "mirror_diff_2b": -3.64,
+        "mirror_diff_2b": -6.183,
         "triplet_2nd_diff_2c": -6.863,
         "ias_ex_MeV": 16.626,
-        "imme_a_sameT": 33.007,
+        "imme_a_sameT": 84.032,
         "imme_c_quadratic_sameT": -0.091
       },
       {
@@ -125,31 +136,31 @@
             "atom": "10Be",
             "Z": 4,
             "N": 6,
-            "B_pred": 1.2505107764451626,
-            "log_q0": 37.86137185006482
+            "B_pred": 0.001410103919610541,
+            "log_q0": 102.9139392840827
           },
           "0": {
             "atom": "10B",
             "Z": 5,
             "N": 5,
-            "B_pred": 1.449621391629605,
-            "log_q0": 36.411942184234825
+            "B_pred": 0.0018665114487126345,
+            "log_q0": 100.19320060353796
           },
           "1": {
             "atom": "10C",
             "Z": 6,
             "N": 4,
-            "B_pred": 1.679868400722051,
-            "log_q0": 34.319916839775416
+            "B_pred": 0.002469810983894362,
+            "log_q0": 96.82973637789284
           }
         },
-        "imme_a": 36.412,
-        "imme_b_linear": -1.771,
+        "imme_a": 100.193,
+        "imme_b_linear": -3.042,
         "imme_c_quadratic": -0.321,
-        "mirror_diff_2b": -3.541,
+        "mirror_diff_2b": -6.084,
         "triplet_2nd_diff_2c": -0.643,
         "ias_ex_MeV": 1.7402,
-        "imme_a_sameT": 36.151,
+        "imme_a_sameT": 99.932,
         "imme_c_quadratic_sameT": -0.06
       },
       {
@@ -159,31 +170,31 @@
             "atom": "12B",
             "Z": 5,
             "N": 7,
-            "B_pred": 1.4165597831549646,
-            "log_q0": 38.6087396164959
+            "B_pred": 0.0004220401668430684,
+            "log_q0": 116.4176942257829
           },
           "0": {
             "atom": "12C",
             "Z": 6,
             "N": 6,
-            "B_pred": 1.642912742702313,
-            "log_q0": 38.59543030323752
+            "B_pred": 0.0005589149986834262,
+            "log_q0": 115.13298110344473
           },
           "1": {
             "atom": "12N",
             "Z": 7,
             "N": 5,
-            "B_pred": 1.9052763327449778,
-            "log_q0": 35.07731140825018
+            "B_pred": 0.0007401191250138458,
+            "log_q0": 110.34352346297692
           }
         },
-        "imme_a": 38.595,
-        "imme_b_linear": -1.766,
+        "imme_a": 115.133,
+        "imme_b_linear": -3.037,
         "imme_c_quadratic": -1.752,
-        "mirror_diff_2b": -3.531,
+        "mirror_diff_2b": -6.074,
         "triplet_2nd_diff_2c": -3.505,
         "ias_ex_MeV": 15.11,
-        "imme_a_sameT": 36.879,
+        "imme_a_sameT": 113.417,
         "imme_c_quadratic_sameT": -0.036
       }
     ],
@@ -194,10 +205,10 @@
       "c_quadratic": "bar-EVEN (T₃-even) — cancels in mirror pairs; triplet 2nd diff=2c"
     },
     "b_by_A_linear_coeff": {
-      "6": -1.69,
-      "8": -1.82,
-      "10": -1.771,
-      "12": -1.766
+      "6": -2.962,
+      "8": -3.091,
+      "10": -3.042,
+      "12": -3.037
     },
     "askey": {
       "body_order_n": "b-ladder a(n+2)=2cosh(10η)a(n+1)−a(n): continuous q-Hermite / Al-Salam–Chihara three-term recurrence (Askey q-scheme)",
@@ -223,7 +234,7 @@
         "10": -0.06,
         "12": -0.036
       },
-      "finding": "raw c (−1.24,−3.44, growing) was mostly T=0/T=1 Wigner-energy structure; the clean same-T c≈−0.1 is SMALL and A-INDEPENDENT — the residual is linear(writhe)-dominated once same-T"
+      "finding": "raw c (-1.225,-3.432, growing) was mostly T=0/T=1 Wigner-energy structure; the clean same-T c≈−0.1 is SMALL and A-INDEPENDENT — the residual is linear(writhe)-dominated once same-T"
     }
   },
   "q0Anchor": "proton",

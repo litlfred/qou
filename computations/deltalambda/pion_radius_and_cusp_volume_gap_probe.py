@@ -136,22 +136,35 @@ _VOL4_CANDS = json.loads(
     (_HERE / "he4-vol4-prediction-test.witness.json").read_text(encoding="utf-8")
 )["candidates"]
 
+def _bloch_wigner(z: mp.mpc) -> mp.mpf:
+    return mp.im(mp.polylog(2, z)) + mp.arg(1 - z) * mp.log(abs(z))
+
+
+# L6a5 (magic manifold m129) is arithmetic over Q(sqrt(-7)) with exact volume
+# 6 * Vol(PSL_2(O_{-7}) \ H^3) = 2 * (2*D((1+i*sqrt(7))/2) + D((-1+i*sqrt(7))/2)).
+_VOL_L6A5 = float(
+    2 * (
+        2 * _bloch_wigner((1 + 1j * mp.sqrt(7)) / 2)
+        + _bloch_wigner((-1 + 1j * mp.sqrt(7)) / 2)
+    )
+)
+
 # ── Baked SnapPy 3.3.2 cusp geometry (2026-07-13; --live reproduces) ─────────
 # cusp areas via Manifold(name).cusp_areas(policy='unbiased'); maximal-cusp
 # volume = area/2 (horoball neighborhood). Exact forms noted where recognised.
 CUSP = {
     # name: (n_cusps, complement vol, per-cusp area, corpus role, A-assignment)
-    "4_1":   (1, _NI.VOL_4_1_15DP, 3.464101615137751,   # 2√3 ⇒ cusp vol √3
+    "4_1":   (1, _NI.VOL_4_1_15DP, float(2 * mp.sqrt(3)),   # 2√3 ⇒ cusp vol √3
               "muon anchor (figure-8)", 1),
     "L6a4":  (3, _NI.VOL_BORROMEAN_15DP, 4.000000000000000,   # EXACT 4 ⇒ cusp vol 2
               "3He binding link / B3 nucleon (Borromean)", 3),
     "8_11":  (1, _NI.VOL_8_11_15DP, 10.013094699147005,  # single cusp
               "3H binding link (knot!)", 3),
-    "L8a21": (4, float(_VOL4_CANDS["L8a21"]["volume"]), 3.464101615137757,  # 2√3 per cusp
+    "L8a21": (4, float(_VOL4_CANDS["L8a21"]["volume"]), float(2 * mp.sqrt(3)),  # 2√3 per cusp
               "linear 4-chain (vol4 probe family)", 4),
-    "L8a20": (3, float(_VOL4_CANDS["L8a20"]["volume"]), 4.898979485566350,  # 2√6 per cusp
+    "L8a20": (3, float(_VOL4_CANDS["L8a20"]["volume"]), float(2 * mp.sqrt(6)),  # 2√6 per cusp
               "3-component 8-crossing chain (vol4 family)", 4),
-    "L6a5":  (3, 5.333489566898119, 2.645751311064590,   # √7 per cusp
+    "L6a5":  (3, _VOL_L6A5, float(mp.sqrt(7)),   # √7 per cusp
               "3-chain link (magic manifold)", 3),
 }
 # Hopf link L2a1: SnapPy solution type 'contains degenerate tetrahedra',

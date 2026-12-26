@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9970f4f75d35",
+          "ts": "d05a47466802",
+          "lean": "28e0a8e0abf7",
+          "lean_statement": "11a4053e1b9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ebbe6a3c8fe33b9d539c283dc1193bd279c5982",
+        "evidence": "Hypotheses and conclusion compared clause by clause with lean.ref (exists_relative_simplicialVolume_of_finite) and, for item 2 with an arbitrary family of horoballs, with CuspSystem.exists_relative_simplicialVolume; each proof step compared with the Lean lemma that carries it",
+        "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
+      }
+    ]
+  }
+}

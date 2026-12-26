@@ -56,14 +56,185 @@ def _load(name):
     return mod
 
 
+from _precision import set_compute_dps  # noqa: E402
+
 _dl = _load("qbeta_g3_5two_deformed_loops")     # engine_52 + gates chain
 _st = _dl._st                                    # saddles / saddle_data
 _bs = _load("qbeta_g3_5two_barodd_substrate")    # exact Z52 + circle avg
 
-mp.mp.dps = 60
+set_compute_dps()
+
+
+def _z52_avg_fast(u0, tau, K=16, r=mp.mpf("5e-3")):
+    """Exact Theorem-22 Z52 circle mean using flint.acb ball arithmetic."""
+    try:
+        import flint  # noqa: PLC0415
+    except ImportError:
+        return _bs.Z52_avg(u0, tau, K=K, r=r)
+    acb = flint.acb
+    arb = flint.arb
+    ctx = flint.ctx
+    prev_prec = ctx.prec
+    dps_cur = int(mp.mp.dps)
+    ctx.prec = max(256, dps_cur * 4 + 96)
+    try:
+        dps_s = dps_cur + 12
+        tiny = arb(10) ** (-(dps_cur + 12))
+        one = acb(1)
+        pi_a = arb.pi()
+        i_a = acb(0, 1)
+        euler_cache = {}
+
+        def _to_acb(z):
+            return acb(arb(mp.nstr(mp.re(z), dps_s)), arb(mp.nstr(mp.im(z), dps_s)))
+
+        def _euler_coeffs(q):
+            q_key = (q.real.str(30, radius=False), q.imag.str(30, radius=False))
+            cached = euler_cache.get(q_key)
+            if cached is not None:
+                return cached
+            coeffs = [one]
+            qn = one
+            qtri = one
+            pq = one
+            bound4 = arb(1)
+            for n in range(1, 2000):
+                if n > 1:
+                    qtri = qtri * qn
+                qn = qn * q
+                pq = pq * (one - qn)
+                c = qtri / pq
+                if n & 1:
+                    c = -c
+                coeffs.append(c)
+                bound4 = bound4 * 4
+                if c.abs_upper() * bound4 < tiny:
+                    break
+            euler_cache[q_key] = coeffs
+            return coeffs
+
+        def _qpoch(a, q):
+            if q.abs_lower() > arb("0.5") and a.abs_upper() <= arb(4):
+                coeffs = _euler_coeffs(q)
+                res = acb(0)
+                for c in reversed(coeffs):
+                    res = res * a + c
+                return res
+            prod = one
+            ak = a
+            for _ in range(4000):
+                prod = prod * (one - ak)
+                ak = ak * q
+                if ak.abs_upper() < tiny:
+                    break
+            return prod
+
+        def _theta(x, q):
+            if q.abs_lower() > 1:
+                return one / _theta(x, one / q)
+            rq = q.sqrt()
+            return _qpoch(-rq * x, q) * _qpoch(-rq / x, q)
+
+        def _H_plus(x, y, z, q):
+            s = acb(0)
+            num = one
+            pq = one
+            px = one
+            py = one
+            qn = one
+            q2n = one
+            q2 = q * q
+            for n in range(4000):
+                if n > 0:
+                    qn = qn * q
+                    q2n = q2n * q2
+                    num = num * q2n * z
+                    pq = pq * (one - qn)
+                    px = px * (one - x * qn)
+                    py = py * (one - y * qn)
+                t = num / (pq * px * py)
+                s = s + t
+                if n > 4 and t.abs_upper() < tiny * (1 + s.abs_upper()):
+                    break
+            return _qpoch(q * x, q) * _qpoch(q * y, q) * s
+
+        def _H_minus(x, y, z, q):
+            s = acb(0)
+            num = one
+            pq = one
+            pxi = one
+            pyi = one
+            qn = one
+            w = z / (x * y)
+            inv_x = one / x
+            inv_y = one / y
+            for n in range(4000):
+                if n > 0:
+                    qn = qn * q
+                    num = num * qn * w
+                    pq = pq * (one - qn)
+                    pxi = pxi * (one - qn * inv_x)
+                    pyi = pyi * (one - qn * inv_y)
+                t = num / (pq * pxi * pyi)
+                s = (s - t) if (n & 1) else (s + t)
+                if n > 4 and t.abs_upper() < tiny * (1 + s.abs_upper()):
+                    break
+            return s / (_qpoch(x, q) * _qpoch(y, q))
+
+        def _H(x, y, z, q):
+            if q.abs_upper() < 1:
+                return _H_plus(x, y, z, q)
+            return _H_minus(x, y, z, one / q)
+
+        def _blocks(x, q, qh):
+            inv_x = one / x
+            x2 = x * x
+            inv_x2 = inv_x * inv_x
+            A = _H(x, inv_x, one, q)
+            tB = _theta(-x * qh, q)
+            B = _H(x, x2, x2, q) / (tB * tB)
+            tC = _theta(-x / qh, q)
+            C = _H(inv_x, inv_x2, inv_x2, q) / (tC * tC)
+            return A, B, C
+
+        u0_a = _to_acb(u0)
+        tau_a = _to_acb(tau)
+        r_a = _to_acb(r)
+        ta = tau_a + one / tau_a
+        cA = (i_a * pi_a * (arb(3) / 4 + arb(5) / 12 * ta)).exp()
+        cBC = (i_a * pi_a * (-arb(1) / 4 + arb(1) / 12 * ta)).exp()
+        q_a = (2 * pi_a * i_a * tau_a).exp()
+        inv_qt = (2 * pi_a * i_a / tau_a).exp()
+        qh_a = (pi_a * i_a * tau_a).exp()
+        inv_qth = (pi_a * i_a / tau_a).exp()
+        acc = acb(0)
+        for j in range(K):
+            uj = u0_a + r_a * (2 * pi_a * i_a * j / K).exp()
+            x_a = uj.exp()
+            xt_a = (uj / tau_a).exp()
+            A1, B1, C1 = _blocks(x_a, q_a, qh_a)
+            A2, B2, C2 = _blocks(xt_a, inv_qt, inv_qth)
+            acc = acc + cA * (A1 * A2) + cBC * (B1 * B2 + C1 * C2)
+        res = acc / K
+        return mp.mpc(
+            mp.mpf(res.real.str(dps_s, radius=False)),
+            mp.mpf(res.imag.str(dps_s, radius=False)),
+        )
+    finally:
+        ctx.prec = prev_prec
 
 
 def main() -> int:
+    with mp.workdps(60):
+        wb, ok = _main_body()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates 5_2 phi-odd engine re-extraction at canonical proton anchor q_at(50)",
+    })
+    return 0 if ok else 1
+
+
+def _main_body():
     print("=" * 78)
     print(" W2 part 3 — φ_odd re-extraction: engine 3-loop, sector-"
           "constancy sweep")
@@ -100,7 +271,7 @@ def main() -> int:
         Returns (a_vec, heldout_rel)."""
         taus = [sgn * mp.mpc(0, 1) * s * mp.mpf(f)
                 for f in ("1.0", "1.05", "1.10", "1.15")]
-        zs = [_bs.Z52_avg(u_sub, tt, K=16, r=mp.mpf("5e-3"))
+        zs = [_z52_avg_fast(u_sub, tt, K=16, r=mp.mpf("5e-3"))
               for tt in taus]
         M = mp.matrix([[F(sig, taus[j]) for sig in range(3)]
                        for j in range(3)])
@@ -282,8 +453,7 @@ def main() -> int:
     # `resonance_finding` block written immediately above. Duplicating an
     # `add_data` in assertion form asserts nothing; the finding stays, the
     # constant goes.
-    wb.save()
-    return 0 if ok else 1
+    return wb, ok
 
 
 if __name__ == "__main__":

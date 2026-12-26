@@ -55,12 +55,12 @@ import mpmath as mp
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import _path_bridge  # noqa: E402, F401
 
-mp.mp.dps = 50
 ROOT = Path(__file__).resolve().parents[2]
 AME = ROOT / "qou-mass/src/qou_mass/data/ame2020.json"
 
 # textbook SEMF (Weizsacker, MeV) — the comparison target, not an input
-SEMF_AV, SEMF_AS = mp.mpf("15.75"), mp.mpf("17.8")
+with mp.workdps(max(50, mp.mp.dps)):
+    SEMF_AV, SEMF_AS = mp.mpf("15.75"), mp.mpf("17.8")
 
 
 def _pct(vals, num, den=100):
@@ -103,6 +103,11 @@ def surface_exact(A):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks: list[tuple[str, bool]] = []
     rows = []
     for ent in json.loads(AME.read_text())["entries"]:

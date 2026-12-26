@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gauge-hecke-braid-three-faithful",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gauge-hecke-braid-three-faithful",
+  "kind": "proposition",
+  "title": "The Hecke representation of $B_3$ is faithful at generic $q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization",
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gauge-hecke-braid-three-faithful"
+  ],
+  "cites": [
+    "references/kassel2008",
+    "references/birman1974"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "hecke-algebra",
+    "braid-group",
+    "burau",
+    "faithfulness"
+  ],
+  "leanRef": "qou:QOU.StandardModel.GaugeHeckeBraidThree.heckeBraidThree_injective",
+  "text": "gauge-hecke-braid-three-faithful.md",
+  "provenance": "authored"
+}

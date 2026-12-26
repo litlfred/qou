@@ -81,9 +81,10 @@ for _p in (str(_R), str(_R / "substrate")):
         sys.path.insert(0, _p)
 
 import mpmath as mp                                              # noqa: E402
+from _precision import set_compute_dps                           # noqa: E402
 from substrate.codata_constants import ame_binding_mev as AME    # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(max(50, mp.mp.dps))
 CHECKS = []
 
 
@@ -136,8 +137,9 @@ for k in range(2, 17):
     mark = "   <- earlier window ends here" if k == 7 else ""
     print(f"   {k:>2} {mp.nstr(mu[k], 9):>16} {r}{mark}")
 
+from fractions import Fraction
 check("k=7 ratio reproduces the recorded 2.2468",
-      abs(abs(float(rat[7])) - 2.2468) < 1e-3, True, f"{float(rat[7]):.4f}")
+      abs(abs(float(rat[7])) - Fraction(22468, 10000)) < 1e-3, True, f"{float(rat[7]):.4f}")
 check("k=7 is NOT the limit — |ratio| falls below 2 by k=8",
       abs(float(rat[8])) < 2, True, f"{float(rat[8]):.4f}")
 tail = [float(rat[k]) for k in range(10, 17)]

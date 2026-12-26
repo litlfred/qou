@@ -146,8 +146,9 @@ import mpmath as mp  # noqa: E402
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
+from _precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps(40)
 TOL = mp.mpf(10) ** -25
 BASIS = ["e", "1", "2", "12", "21", "121"]
 
@@ -189,22 +190,87 @@ def charpoly(A, n=6):
     return coeffs
 
 
-def moduli(A):
-    """Eigenvalue moduli via char-poly roots -- robust where mp.eig is not.
+_WEDDERBURN_CACHE = {}
 
-    Escalates precision on NoConvergence and returns None if it still fails,
-    so callers can COUNT AND REPORT the unresolved rather than skip silently.
-    A quietly-dropped word is how an enumeration reports a maximum it never
-    actually searched.
+
+def _wedderburn_basis(q):
+    """Exact Wedderburn-Artin change-of-basis P for H_3(q) -> 1 (+) 1 (+) 2 (+) 2.
+
+    Every element of the 6-dim regular representation of H_3(q) commutes with
+    right multiplication R_1, so ker(R_1 - q I) and ker(R_1 + q^{-1} I) split the
+    4-dim standard isotypic component into two exact 2-dim invariant subspaces.
+    det(P) = -(q^2 + 1)^3 (q^2 - q + 1)^2 (q^2 + q + 1)^2 / q^7 != 0 for real q > 0.
     """
-    cp = charpoly(A)
-    for steps, extra in ((200, 200), (600, 800), (2000, 2400)):
-        try:
-            roots = mp.polyroots(cp, maxsteps=steps, extraprec=extra)
-            return sorted((abs(r) for r in roots), reverse=True)
-        except (mp.libmp.libhyper.NoConvergence, ZeroDivisionError):
-            continue
-    return None
+    key = str(q)
+    cached = _WEDDERBURN_CACHE.get(key)
+    if cached is not None:
+        return cached
+    h = q - 1 / q
+    L1, L2 = gen(1, h), gen(2, h)
+    I6 = mp.eye(6)
+    inv_q = 1 / q
+    v_plus = mp.matrix([1, q, q, q ** 2, q ** 2, q ** 3])
+    v_minus = mp.matrix([1, -inv_q, -inv_q, inv_q ** 2, inv_q ** 2, -inv_q ** 3])
+    u_p = mp.matrix([1, q, 0, 0, 0, 0])
+    w1a = (L2 - q * I6) * u_p
+    w1b = L1 * w1a
+    u_m = mp.matrix([1, -inv_q, 0, 0, 0, 0])
+    w2a = (L2 + inv_q * I6) * u_m
+    w2b = L1 * w2a
+    cols = (v_plus, v_minus, w1a, w1b, w2a, w2b)
+    P = mp.zeros(6, 6)
+    for j, col in enumerate(cols):
+        for i in range(6):
+            P[i, j] = col[i]
+    P_inv = P ** -1
+    # Verify exact block-diagonalization on both generators.
+    off_mask = [
+        (r, c) for r in range(6) for c in range(6)
+        if not (
+            (r == 0 and c == 0)
+            or (r == 1 and c == 1)
+            or (2 <= r < 4 and 2 <= c < 4)
+            or (4 <= r < 6 and 4 <= c < 6)
+        )
+    ]
+    for L in (L1, L2):
+        D = P_inv * L * P
+        assert max(abs(D[r, c]) for r, c in off_mask) < TOL
+    _WEDDERBURN_CACHE[key] = (P, P_inv)
+    return P, P_inv
+
+
+def _eig2x2(D, i):
+    """Exact closed-form quadratic eigenvalues of the 2x2 block D[i:i+2, i:i+2]."""
+    a, b = D[i, i], D[i, i + 1]
+    c, d = D[i + 1, i], D[i + 1, i + 1]
+    tr = a + d
+    det = a * d - b * c
+    disc = mp.sqrt(tr * tr - 4 * det)
+    if tr == 0:
+        return disc / 2, -disc / 2
+    # Cancellation-free sign choice for the larger-magnitude root.
+    if mp.re(tr * mp.conj(disc)) >= 0:
+        r1 = (tr + disc) / 2
+    else:
+        r1 = (tr - disc) / 2
+    r2 = det / r1 if r1 != 0 else mp.mpc(0)
+    return r1, r2
+
+
+def moduli(A, q=None):
+    """Exact eigenvalue moduli via H_3(q) Wedderburn-Artin 1+1+2+2 decomposition.
+
+    Conjugating A by the exact H_3(q) Wedderburn basis P produces two 1x1 blocks
+    and two 2x2 standard-irrep blocks, whose eigenvalues are closed-form quadratic
+    radicals (no numerical polynomial rootfinder and no repeated-root precision loss).
+    """
+    P, P_inv = _wedderburn_basis(Q_MP if q is None else q)
+    D = P_inv * A * P
+    r3, r4 = _eig2x2(D, 2)
+    r5, r6 = _eig2x2(D, 4)
+    roots = (D[0, 0], D[1, 1], r3, r4, r5, r6)
+    return sorted((abs(r) for r in roots), reverse=True)
 
 
 # Noise floor for "is this modulus exactly 1?".  MEASURED, not guessed: a

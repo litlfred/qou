@@ -270,7 +270,7 @@ def main():
     w.add_parameter("q_0_50dps", Q_0_50DPS)
     w.add_data("discipline", "EXPLORATORY-SCAFFOLD")
     w.add_data("production_wired", False)
-    w.add_data("q_0_recorded_for_followups", float(q_0))
+    w.add_data("q_0_recorded_for_followups", Q_0_50DPS)
 
     print(f"  q₀ = {Q_0_50DPS[:18]}...")
     print()
@@ -291,9 +291,9 @@ def main():
     # Sanity assertions
     w.add_assertion(
         "klein_f_leading_coefficient_one",
-        computed=float(degrees["f_leading_ratio"]),
-        expected=1.0,
-        tolerance=1e-9,
+        computed=mp.nstr(mp.mpf(degrees["f_leading_ratio"]), 20),
+        expected="1",
+        tolerance="1e-9",
         source=(
             "f(z) = z·(z^10 + 11z^5 - 1); affine-z leading term z^11 "
             "with coefficient 1 (homogeneous degree 12 with one z₂ factor)."
@@ -301,12 +301,13 @@ def main():
     )
     w.add_assertion(
         "klein_syzygy_at_z0",
-        computed=(
-            float(syzygy["syzygy_check_at_z0"]["lhs"])
-            - float(syzygy["syzygy_check_at_z0"]["rhs"])
+        computed=mp.nstr(
+            mp.mpf(syzygy["syzygy_check_at_z0"]["lhs"])
+            - mp.mpf(syzygy["syzygy_check_at_z0"]["rhs"]),
+            20,
         ),
-        expected=0.0,
-        tolerance=1e-30,
+        expected="0",
+        tolerance="1e-30",
         source=(
             "At z = 0: f = 0, T = 1, H = -1, so LHS = 1728·0 = 0 and "
             "RHS = 1 + (-1) = 0.  Klein syzygy holds trivially."
@@ -314,9 +315,9 @@ def main():
     )
     w.add_assertion(
         "klein_J_at_vertex_orbit_is_zero",
-        computed=float(orbits["J_at_z0"]),
-        expected=0.0,
-        tolerance=1e-30,
+        computed=mp.nstr(mp.mpf(orbits["J_at_z0"]), 20),
+        expected="0",
+        tolerance="1e-30",
         source=(
             "J(z) = 1728 f(z)^5 / H(z)^3; at the vertex orbit (z=0) "
             "f vanishes so J = 0."
@@ -324,9 +325,9 @@ def main():
     )
     w.add_assertion(
         "riemann_hurwitz_for_icosahedral_covering",
-        computed=float(orbits["riemann_hurwitz_branching_sum"]),
-        expected=float(orbits["riemann_hurwitz_lift"]),
-        tolerance=0.0,
+        computed=int(orbits["riemann_hurwitz_branching_sum"]),
+        expected=int(orbits["riemann_hurwitz_lift"]),
+        tolerance=0,
         source=(
             "Riemann-Hurwitz on the icosahedral covering: "
             "2·60 - 2 = 118 = 12·(5-1) + 20·(3-1) + 30·(2-1) = "

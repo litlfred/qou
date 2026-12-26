@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-18T14:44:54.989079+00:00",
-  "commitSha": "fc5e2fd94f67435fca7dde11791d9d5c3c43936f",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T06:30:17.505127+00:00",
+  "commitSha": "2831dcb4a749680dd1ee2fb79d05ea965ca55297",
   "assertions": [
     {
       "name": "symbolic_vewd_and_mkdv_identities_and_schur_exclusion",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 55,
   "computation": "scorecard-vewd-mk-mpi-audit-probe",
   "scriptFile": "scorecard_vewd_mk_mpi_audit_probe.py",
-  "scriptHash": "7662372295c9",
-  "scriptCommitSha": "a5d0a8bcab562b6c63b97cde5941a3bfc46c7085",
+  "scriptHash": "315031af3b76",
+  "scriptCommitSha": "2831dcb4a749680dd1ee2fb79d05ea965ca55297",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -58,13 +58,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

@@ -50,7 +50,6 @@ private theorem trace_seminormalRep_heckeIncl_entries {q : K} (hq0 : q ≠ 0)
     (seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m y)).trace
       = ∑ c : {c : ℕ × ℕ // IsCornerCell μ c},
           (seminormalRep q hq0 hq2 m (card_eraseCorner_of_card c.1 c.2 hN) y).trace := by
-  classical
   have hμ : 0 < μ.cells.card := by omega
   rw [Matrix.trace, ← Equiv.sum_comp (branchEquiv (μ := μ) hμ), Fintype.sum_sigma]
   refine Finset.sum_congr rfl fun c _ => ?_

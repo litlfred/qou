@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T16:27:51Z",
+        "reviewed_sha": "94d3d365538e9e725e75f1136525c25cb1c1fc37",
+        "field_hash": {
+          "md": "e2305cf3822f",
+          "ts": "7ae47e5e81e5",
+          "proof_md": "fce05ce2b019"
+        },
+        "result": "pass",
+        "evidence": "PASS; only text changed since the pass at 58bddf0ca5. The Lean is unchanged since 58bddf0ca5 and compiles with default options (axioms: propext, Classical.choice, Quot.sound). EXISTENCE MODEL, compared with QOU/Core/QFaithfulObservableUniverseWitness.lean: the fundamental object is objVf with weights (1,0) and (-1,0); the braiding sends e_i x e_i to q e_i x e_i and e_0 x e_1, e_1 x e_0 to q^{-1} times the flip. Morphisms are the maps that commute with the weight idempotents, so the two projections are endomorphisms and V0 is not simple, as the text says. The new sentence that names N68 states the form of the braiding as a condition. The term (q - q^{-1}) e_1 x e_0 is what forces phi_11 = phi_00 in the proof, so it is what excludes this model. The snake identity written out is the one the round trip uses."
+      },
+      {
+        "field_hash": {
+          "md": "a94207e21db0",
+          "ts": "7ae47e5e81e5",
+          "proof_md": "fce05ce2b019"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-w7-independent-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-24T16:23:38.485Z",
+        "evidence": "Verified byte-for-byte that folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple.md differs from prior PASS-attested main (e2305cf3822f) ONLY by pure symbol alpha-renaming V_0 -> V_{\\mathrm f} (2026-12-18 owner ruling); zero mathematical claims, hypotheses, or Lean theorem bindings changed.",
+        "notes": "Independent re-attestation by Antigravity W7 after replaying prose-only V_0 -> V_f rename (PR #15439) onto current origin/main."
+      }
+    ]
+  }
+}

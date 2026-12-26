@@ -3,11 +3,10 @@ import MathlibExt.CentralExtensionH2
 set_option autoImplicit false
 
 /-!
-# QOU.YekutieliLifting — lifting in the brane tower: derived and conditional parts
+# QOU.YekutieliLifting — the lifting criterion for central extensions of groups
 
-`prop:yekutieli-lifting` says that the transitions `Aₙ ↪ Aₙ₊₁` of the brane
-tower are central extensions of gerbes banded by an abelian sheaf `𝓑`, and
-that a lift exists iff the obstruction `κₙ ∈ H²(M, 𝓑)` vanishes
+`prop:yekutieli-lifting` says that, for a sequence of central extensions of gerbes banded by
+abelian sheaves `𝓑ₙ`, an object lifts iff its obstruction class `κₙ` vanishes
 (Yekutieli 2010, Thm 4.17).
 
 This file used to carry that criterion as **structure fields**
@@ -27,8 +26,8 @@ what the proposition claims. They are replaced here by:
 The gerbe-level criterion over a site (Thm 4.17) is
 `QOU.LiftingDescent.yekutieli_gerbe_tower_lift_iff`, in `YekutieliGerbeTower.lean`.
 
-**Not formalised** (bean `qou-plof`): that jet prolongation gives a gerbe banded by `𝓑`
-whose Giraud class is `κₙ`. The proposition assumes it.
+The brane tower itself has no such class: its transitions are split extensions, and every torsor
+lifts (`QOU.LiftingDescent.tower_torsor_lifting`, `prop:tangent-torsor-lifting`).
 
 ## References
 

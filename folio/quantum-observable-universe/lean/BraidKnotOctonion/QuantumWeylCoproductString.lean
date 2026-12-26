@@ -17,7 +17,7 @@ that is, `Δ(T) = (T ⊗ T) · Σ_k c_k E^k ⊗ F^k`. This file proves it for ve
 on one column to `M`, `x^{m−b} y^b ↦ F^b w / ([m] ⋯ [m−b+1])` (`strMap`). The tensor product of two such
 maps carries the formula from the columns to `M ⊗ N`. ∎
 
--- Ref: [lusztig1993] 5.3.4; [toledanolaredo2002] §6.
+-- Ref: [lusztig1993] 5.3.4; [toledano-laredo2000] §6.
 -/
 
 namespace QOU.Mass.QuantumSl2

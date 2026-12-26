@@ -125,9 +125,9 @@ def main() -> int:
             result += contrib
             per_lambda.append({
                 "shape": str(shape),
-                "y_lambda_at_q0": float(y_val),
-                "chi_lambda": float(chi),
-                "contribution": float(contrib),
+                "y_lambda_at_q0": mp.nstr(y_val, 30),
+                "chi_lambda": mp.nstr(chi, 30),
+                "contribution": mp.nstr(contrib, 30),
             })
         return result, per_lambda
 
@@ -152,15 +152,15 @@ def main() -> int:
         rhs_expr = markov_trace_of_word(n, word)
         rhs_val = mp.mpf(str(sp.N(rhs_expr.subs(Q_RECURSIVE_SYM,
                                                 q_sympy), 30)))
-        residue = float(mp.fabs(lhs - rhs_val))
-        max_residue = max(max_residue, mp.mpf(residue))
+        residue = mp.fabs(lhs - rhs_val)
+        max_residue = max(max_residue, residue)
         results.append({
             "label": label,
             "n": n,
             "word": word,
-            "lhs_partition_sum": float(lhs),
-            "rhs_recursive_reducer": float(rhs_val),
-            "residue": residue,
+            "lhs_partition_sum": mp.nstr(lhs, 30),
+            "rhs_recursive_reducer": mp.nstr(rhs_val, 30),
+            "residue": mp.nstr(residue, 25),
             "per_lambda_contributions": per_lam,
         })
 
@@ -183,13 +183,13 @@ def main() -> int:
         .set_content_block("prop:q-hecke-seminormal-character-closure")
         .add_parameter("q_0_50dps", Q_50_DIGIT_STR)
         .add_parameter("num_test_cases", len(TESTS))
-        .add_parameter("max_residue_across_tests", float(max_residue))
+        .add_parameter("max_residue_across_tests", mp.nstr(max_residue, 25))
         .add_data("per_test_results", results)
         .add_assertion(
             name="partition_sum_equals_recursive_reducer",
             computed=max_residue,
-            expected=0.0,
-            tolerance=1e-10,
+            expected=0,
+            tolerance=mp.mpf("1e-10"),
             unit=(
                 f"max over {len(TESTS)} test braids of "
                 "|Σ_λ y_λ(q_0)·χ_λ(β) − tr_M(β) via recursive reducer|"
@@ -208,11 +208,11 @@ def main() -> int:
     print(f"{'test':<60} {'n':<3} {'LHS':<20} {'RHS':<20} {'residue':<10}")
     for r in results:
         print(f"  {r['label']:<58} {r['n']:<3} "
-              f"{r['lhs_partition_sum']:<20.12f} "
-              f"{r['rhs_recursive_reducer']:<20.12f} "
-              f"{r['residue']:.2e}")
+              f"{mp.nstr(mp.mpf(r['lhs_partition_sum']), 14):<20} "
+              f"{mp.nstr(mp.mpf(r['rhs_recursive_reducer']), 14):<20} "
+              f"{mp.nstr(mp.mpf(r['residue']), 4)}")
     print()
-    print(f"max residue: {float(max_residue):.2e}")
+    print(f"max residue: {mp.nstr(max_residue, 4)}")
     return 0
 
 

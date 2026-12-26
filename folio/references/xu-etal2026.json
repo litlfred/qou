@@ -1,0 +1,367 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "xu-etal2026",
+  "type": "article-journal",
+  "title": "Beta decay of potassium-54 reveals the role of two-body currents in neutron-rich nuclei",
+  "author": [
+    {
+      "family": "Xu",
+      "given": "Zhengyu"
+    },
+    {
+      "family": "Grzywacz",
+      "given": "Robert"
+    },
+    {
+      "family": "Heinz",
+      "given": "Matthias"
+    },
+    {
+      "family": "Papenbrock",
+      "given": "Thomas"
+    },
+    {
+      "family": "Ong",
+      "given": "Weijia"
+    },
+    {
+      "family": "Allmond",
+      "given": "James"
+    },
+    {
+      "family": "Rasco",
+      "given": "Bertis"
+    },
+    {
+      "family": "Rykaczewski",
+      "given": "Krzysztof"
+    },
+    {
+      "family": "Schatz",
+      "given": "Hendrik"
+    },
+    {
+      "family": "Sherrill",
+      "given": "Bradley"
+    },
+    {
+      "family": "Tarasov",
+      "given": "Oleg"
+    },
+    {
+      "family": "Gysbers",
+      "given": "Peter"
+    },
+    {
+      "family": "Hagen",
+      "given": "Gaute"
+    },
+    {
+      "family": "Navratil",
+      "given": "Petr"
+    },
+    {
+      "family": "Ajayi",
+      "given": "Samuel"
+    },
+    {
+      "family": "Arora",
+      "given": "Honey"
+    },
+    {
+      "family": "Ayangeakaa",
+      "given": "Akaa Daniel"
+    },
+    {
+      "family": "Berg",
+      "given": "Hannah"
+    },
+    {
+      "family": "Berkman",
+      "given": "Jessica"
+    },
+    {
+      "family": "Bleuel",
+      "given": "Darren"
+    },
+    {
+      "family": "Bosmpotinis",
+      "given": "Konstantinos"
+    },
+    {
+      "family": "Braukman",
+      "given": "Nico"
+    },
+    {
+      "family": "Carpenter",
+      "given": "Michael"
+    },
+    {
+      "family": "Cerizza",
+      "given": "Giordano"
+    },
+    {
+      "family": "Chester",
+      "given": "Aaron"
+    },
+    {
+      "family": "Christie",
+      "given": "James"
+    },
+    {
+      "family": "Cox",
+      "given": "Ian"
+    },
+    {
+      "family": "Crawford",
+      "given": "Heather L."
+    },
+    {
+      "family": "Crider",
+      "given": "Benjamin"
+    },
+    {
+      "family": "Davis",
+      "given": "Jacob"
+    },
+    {
+      "family": "Doetsch",
+      "given": "Amelia"
+    },
+    {
+      "family": "Garcia-Duarte",
+      "given": "Jeremias"
+    },
+    {
+      "family": "Estrade",
+      "given": "Alfredo"
+    },
+    {
+      "family": "Fijalkowska",
+      "given": "Aleksandra"
+    },
+    {
+      "family": "Frantzis",
+      "given": "Christoforos"
+    },
+    {
+      "family": "Fukushima",
+      "given": "Kei"
+    },
+    {
+      "family": "Gaballah",
+      "given": "Tawfik"
+    },
+    {
+      "family": "Gray",
+      "given": "Tim"
+    },
+    {
+      "family": "Good",
+      "given": "Erin"
+    },
+    {
+      "family": "Haak",
+      "given": "Kenny"
+    },
+    {
+      "family": "Hanai",
+      "given": "Shutaro"
+    },
+    {
+      "family": "Harke",
+      "given": "Jason"
+    },
+    {
+      "family": "Harris",
+      "given": "Caley"
+    },
+    {
+      "family": "Hartley",
+      "given": "Adam"
+    },
+    {
+      "family": "Hausmann",
+      "given": "Marc"
+    },
+    {
+      "family": "Hermansen",
+      "given": "Kirby"
+    },
+    {
+      "family": "Hoff",
+      "given": "Daniel"
+    },
+    {
+      "family": "Hoskins",
+      "given": "Donnie"
+    },
+    {
+      "family": "Huffman",
+      "given": "James"
+    },
+    {
+      "family": "Jain",
+      "given": "Rahul"
+    },
+    {
+      "family": "Karny",
+      "given": "Marek"
+    },
+    {
+      "family": "King",
+      "given": "Thomas"
+    },
+    {
+      "family": "Kitamura",
+      "given": "Noritaka"
+    },
+    {
+      "family": "Kolos",
+      "given": "Kay"
+    },
+    {
+      "family": "Kwan",
+      "given": "Elaine"
+    },
+    {
+      "family": "Liddick",
+      "given": "Sean"
+    },
+    {
+      "family": "Longfellow",
+      "given": "Brenden"
+    },
+    {
+      "family": "Lubna",
+      "given": "Rebeka"
+    },
+    {
+      "family": "Lyons",
+      "given": "Stephanie"
+    },
+    {
+      "family": "Madurga",
+      "given": "Miguel"
+    },
+    {
+      "family": "Mogannam",
+      "given": "Mejdi"
+    },
+    {
+      "family": "Neupane",
+      "given": "Shree"
+    },
+    {
+      "family": "Ogunbeku",
+      "given": "Timilehin"
+    },
+    {
+      "family": "Owens-Fryar",
+      "given": "Gerard"
+    },
+    {
+      "family": "Palomino",
+      "given": "Jayden"
+    },
+    {
+      "family": "Portillo",
+      "given": "Mauricio"
+    },
+    {
+      "family": "Rajabali",
+      "given": "Mustafa"
+    },
+    {
+      "family": "Richard",
+      "given": "Andrea"
+    },
+    {
+      "family": "Richardson",
+      "given": "Isaiah"
+    },
+    {
+      "family": "Ronning",
+      "given": "Eleanor"
+    },
+    {
+      "family": "Rose",
+      "given": "Gregory"
+    },
+    {
+      "family": "Ruland",
+      "given": "Thomas"
+    },
+    {
+      "family": "Scielzo",
+      "given": "Nicholas"
+    },
+    {
+      "family": "Scriven",
+      "given": "Dustin"
+    },
+    {
+      "family": "Seweryniak",
+      "given": "Darek"
+    },
+    {
+      "family": "Siegl",
+      "given": "Kevin"
+    },
+    {
+      "family": "Smith",
+      "given": "Mallory"
+    },
+    {
+      "family": "Spyrou",
+      "given": "Artemis"
+    },
+    {
+      "family": "Stepaniuk",
+      "given": "Michał"
+    },
+    {
+      "family": "Sweet",
+      "given": "Adriana"
+    },
+    {
+      "family": "Tripathi",
+      "given": "Vandana"
+    },
+    {
+      "family": "Tsantiri",
+      "given": "Artemis"
+    },
+    {
+      "family": "Uthayakumaar",
+      "given": "Sivahami"
+    },
+    {
+      "family": "Walters",
+      "given": "William"
+    },
+    {
+      "family": "Watters",
+      "given": "Shane"
+    },
+    {
+      "family": "Wolinska-Cichocka",
+      "given": "Marzena"
+    },
+    {
+      "family": "Yokoyama",
+      "given": "Rin"
+    }
+  ],
+  "container-title": "Nature Communications",
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "DOI": "10.1038/s41467-026-79731-y",
+  "URL": "https://doi.org/10.1038/s41467-026-79731-y",
+  "note": "arXiv:2610.36218 [nucl-ex]. Accepted for publication in Nature Communications; volume and article number not yet recorded. Read in the arXiv v1 text (2026-12-22). Light ingest: citation only, no full text in the public repository."
+}

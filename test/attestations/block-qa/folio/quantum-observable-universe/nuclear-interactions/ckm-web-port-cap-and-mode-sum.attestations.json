@@ -55,6 +55,22 @@
         "reviewed_at": "2026-12-18T14:39:29.893475Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Change since last verdict: 'substrate parameter' -> 'aether parameter' link text (1dcbf0c1248). lean/QOU/Nuclear/CKMWebPortCapAndModeSum.lean compiles (EXIT 0); ckm_ket_vs_density_port_cap :129, siteIncidentSum_eq_two_mul_unorderedBondSum :158, ckm_discharges_three_strand_port_cap :278, ckm_elliptic_square_reduction :437, mps_s3_s4_k3_k4_invariance :536, orbitalModeSum_finite_identity :577, polylogNegTwoSeries_identities :645, modeSumMultiplierM1_closed :725 all propext/Classical.choice/Quot.sound. Items 1-3 match clause by clause (port counts, neutrality, handshake bound, 2-sum identity, both 3A bounds, K_4/K_5 arithmetic; [2]^2-[3]=1, tadpole/circle traces with K_piv=diag(q^2,1,q^-2), bigon, E_mer^2=[3]E_mer, double-cap values; S_3/S_4 invariance and 1440 count; finite mode-sum identity, Q[[X]] identities, M_1 closed form). Lean adds W_eff symmetric/zero-diagonal in the cap bound (harmless: only i<j entries enter); cap(0)=1 as in the proof. The identification of a baryon ket with a (0,3)-web is definitional (baryonKetWeb). q_0 numerics are labelled as an evaluation outside the proposition. Proof .md explains each step."
+      },
+      {
+        "field_hash": {
+          "md": "684593304030",
+          "ts": "3e46cf3f9885",
+          "lean": "74fd6ef7e581"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

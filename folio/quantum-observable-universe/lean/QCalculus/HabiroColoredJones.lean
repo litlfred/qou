@@ -190,49 +190,51 @@ private theorem tri_succ' (n : ℕ) : (n + 1) * (n + 1 + 1) / 2 = n * (n + 1) / 
   have h : (n + 1) * (n + 1 + 1) = n * (n + 1) + 2 * (n + 1) := by ring
   rw [h, Nat.add_mul_div_left _ _ (by norm_num)]
 
-private theorem prod_neg_inv_pow {K : Type*} [Field K] (x : K) (k : ℕ) :
-    ∏ j ∈ range k, (-(x ^ (j + 1))⁻¹) = (-1) ^ k * x⁻¹ ^ (k * (k + 1) / 2) := by
+private theorem prod_neg_inv_pow {K : Type*} [CommRing K] (y : K) (k : ℕ) :
+    ∏ j ∈ range k, (-y ^ (j + 1)) = (-1) ^ k * y ^ (k * (k + 1) / 2) := by
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [prod_range_succ, ih, tri_succ', pow_succ (-1 : K), inv_pow, inv_pow]
-    simp only [pow_add, pow_one, mul_inv]
+    rw [prod_range_succ, ih, tri_succ', pow_succ (-1 : K)]
+    simp only [pow_add, pow_one]
     ring
 
-private theorem pos_factor {K : Type*} [Field K] {x : K} (hx : x ≠ 0) (N k : ℕ) :
-    x ^ (N * k) * ∏ j ∈ range k, (1 - (x ^ (N + 1 + j))⁻¹) =
-      (-1) ^ k * x⁻¹ ^ (k * (k + 1) / 2) * ∏ j ∈ range k, (1 - x ^ (N + 1 + j)) := by
+private theorem pos_factor {K : Type*} [CommRing K] {x y : K} (h : x * y = 1) (N k : ℕ) :
+    x ^ (N * k) * ∏ j ∈ range k, (1 - y ^ (N + 1 + j)) =
+      (-1) ^ k * y ^ (k * (k + 1) / 2) * ∏ j ∈ range k, (1 - x ^ (N + 1 + j)) := by
   have hc : x ^ (N * k) = ∏ _j ∈ range k, x ^ N := by
     rw [prod_const, card_range, ← pow_mul]
   rw [hc, ← prod_mul_distrib, ← prod_neg_inv_pow, ← prod_mul_distrib]
   refine prod_congr rfl fun j _ => ?_
-  have hN : x ^ N ≠ 0 := pow_ne_zero _ hx
-  have hj : x ^ (j + 1) ≠ 0 := pow_ne_zero _ hx
-  rw [show N + 1 + j = N + (j + 1) by ring, pow_add]
-  field_simp
-  ring
+  have hN : x ^ N * y ^ N = 1 := by rw [← mul_pow, h, one_pow]
+  have hj : x ^ (j + 1) * y ^ (j + 1) = 1 := by rw [← mul_pow, h, one_pow]
+  rw [show N + 1 + j = N + (j + 1) by ring, pow_add x, pow_add y]
+  linear_combination -y ^ (j + 1) * hN - x ^ N * hj
 
-private theorem neg_factor {K : Type*} [Field K] {x : K} (hx : x ≠ 0) {N j : ℕ} (hj : j < N) :
-    1 - x ^ (j + 1) * (x ^ N)⁻¹ = 1 - x⁻¹ ^ (N - 1 - j) := by
-  have hsplit : x ^ N = x ^ (N - 1 - j) * x ^ (j + 1) := by
+private theorem neg_factor {K : Type*} [CommRing K] {x y : K} (h : x * y = 1) {N j : ℕ}
+    (hj : j < N) : 1 - x ^ (j + 1) * y ^ N = 1 - y ^ (N - 1 - j) := by
+  have hsplit : y ^ N = y ^ (N - 1 - j) * y ^ (j + 1) := by
     rw [← pow_add]; congr 1; omega
-  have h1 : x ^ (N - 1 - j) ≠ 0 := pow_ne_zero _ hx
-  have h2 : x ^ (j + 1) ≠ 0 := pow_ne_zero _ hx
-  rw [hsplit, inv_pow]
-  field_simp
+  have h2 : x ^ (j + 1) * y ^ (j + 1) = 1 := by rw [← mul_pow, h, one_pow]
+  rw [hsplit]
+  linear_combination -y ^ (N - 1 - j) * h2
 
 /-- **`coloredJones41` is the cyclotomic polynomial with the figure-eight
-    coefficients** `C_n = (-1)^n q^{-n(n+1)/2}`, over any field. -/
-theorem coloredJones41_eq_coloredJonesAt {K : Type*} [Field K] {x : K} (hx : x ≠ 0) (N : ℕ) :
+    coefficients** `C_n = (-1)^n q^{-n(n+1)/2}`, at any unit `q` of a commutative ring. -/
+theorem coloredJones41_eq_coloredJonesAt {K : Type*} [CommRing K] {x : K} (hx : IsUnit x)
+    (N : ℕ) :
     coloredJones41 x N =
-      coloredJonesAt x x⁻¹ (fun n => (-1) ^ n * x⁻¹ ^ (n * (n + 1) / 2)) N := by
+      coloredJonesAt x (Ring.inverse x)
+        (fun n => (-1) ^ n * Ring.inverse x ^ (n * (n + 1) / 2)) N := by
+  have h := Ring.mul_inverse_cancel x hx
   rw [coloredJones41, coloredJonesAt]
   refine sum_congr rfl fun k hk => ?_
   have hkN : k < N := mem_range.mp hk
-  rw [habiroTerm, pos_factor hx]
+  simp only [habiroTerm, ← Ring.inverse_pow]
+  rw [pos_factor h]
   congr 1
   refine prod_congr rfl fun j hj => ?_
-  exact neg_factor hx (lt_trans (mem_range.mp hj) hkN)
+  exact neg_factor h (lt_trans (mem_range.mp hj) hkN)
 
 end FigureEightTower
 

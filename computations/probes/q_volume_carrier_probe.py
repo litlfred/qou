@@ -53,11 +53,60 @@ def hbar(q):
 
 
 def G(z, q):
-    return mp.nsum(lambda m: (m + 1) * z * q ** (-m) / (1 - z * q ** (-m)), [0, mp.inf])
+    """q-volume via exact head + rearranged tail with proved geometric remainder bound."""
+    qi = 1 / q
+    tol = mp.mpf(10) ** (-(mp.mp.dps + 5))
+    az = abs(z)
+    if az == 0:
+        return mp.mpf(0)
+    M = 0
+    r = az
+    while r > mp.mpf(1) / 4:
+        M += 1
+        r *= qi
+    head = mp.mpf(0)
+    qm = mp.mpf(1)
+    for m in range(M):
+        w = z * qm
+        head += (m + 1) * w / (1 - w)
+        qm *= qi
+    pref = (M + 1) / ((1 - qi) ** 2 * (1 - r))
+    tail = mp.mpf(0)
+    zk = z
+    qkm = qm
+    qk = qi
+    r_pow = r
+    while True:
+        tail += zk * qkm * (M + 1 - M * qk) / ((1 - qk) ** 2)
+        r_pow *= r
+        if pref * r_pow < tol:
+            break
+        zk *= z
+        qkm *= qm
+        qk *= qi
+    return head + tail
 
 
 def G_direct(z, q):  # valid only for |z| < 1
-    return mp.nsum(lambda n: z**n / (1 - q ** (-n)) ** 2, [1, mp.inf])
+    """Direct series sum_{n>=1} z^n / (1 - q^-n)^2 with proved remainder <= |z|^{N+1} / ((1 - q^-1)^2 (1 - |z|))."""
+    qi = 1 / q
+    az = abs(z)
+    if az == 0:
+        return mp.mpf(0)
+    tol = mp.mpf(10) ** (-(mp.mp.dps + 5))
+    denom_floor = ((1 - qi) ** 2) * (1 - az)
+    total = mp.mpf(0)
+    zn = z
+    qn = qi
+    az_pow = az
+    while True:
+        total += zn / ((1 - qn) ** 2)
+        az_pow *= az
+        if az_pow / denom_floor < tol:
+            break
+        zn *= z
+        qn *= qi
+    return total
 
 
 def W_mu(q):

@@ -6,6 +6,6 @@ The dictionary is a change of variables. A positive weight $y_\lambda$ can be wr
 
 *Partition function.* Substituting $e^{-\beta E_\lambda} = y_\lambda$ term by term gives $\sum_\lambda d_\lambda e^{-\beta E_\lambda} = \sum_\lambda d_\lambda y_\lambda$, the same finite sum written in two sets of variables.
 
-*The two inverse temperatures differ.* Write $\hbar_q = 1 - q^{-1}$, so $q = (1 - \hbar_q)^{-1}$ and $\ln q = -\ln(1 - \hbar_q) = \hbar_q + \hbar_q^2/2 + O(\hbar_q^3)$. Dividing by $\hbar_q$ gives $\ln q \cdot t_P = \ln q/\hbar_q = 1 + \hbar_q/2 + O(\hbar_q^2)$, which is not $1$ for $q > 1$; so $\beta = \ln q$ and $\beta_q = 1/\hbar_q$ are different parameters.
+*The two inverse temperatures differ.* Write $\hbar_q = 1 - q^{-1}$, so $q = (1 - \hbar_q)^{-1}$ and $\ln q = -\ln(1 - \hbar_q) = \sum_{k \ge 0}\hbar_q^{k+1}/(k+1)$, which converges because $0 < \hbar_q < 1$. Dividing by $\hbar_q$ gives the stated series for $\ln q \cdot t_P = \ln q/\hbar_q$. After the terms $1 + \hbar_q/2$ the tail is $\sum_{k \ge 2}\hbar_q^k/(k+1)$. Its first term is $\hbar_q^2/3$, and each term is at most $\hbar_q^k/3$, so the tail is at most $\hbar_q^2/\bigl(3(1-\hbar_q)\bigr) = q\hbar_q^2/3$. In particular $\ln q \cdot t_P > 1$ for $q > 1$; so $\beta = \ln q$ and $\beta_q = 1/\hbar_q$ are different parameters.
 
 The weights $y_\lambda > 0$ are taken as given; the argument says nothing about their values. The first three steps hold abstractly, for any maps $\exp$ and $\log$ with the inverse and monotonicity properties used above. $\square$

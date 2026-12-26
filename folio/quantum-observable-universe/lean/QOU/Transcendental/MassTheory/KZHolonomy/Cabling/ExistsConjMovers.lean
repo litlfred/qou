@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.ExistsGauge
+import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.ExistsGaugeCommute
 import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.EventuallyPsiAtEqConj
 import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.ExistsPsiAtEqMul
 
@@ -31,10 +31,10 @@ theorem exists_conj_movers {ι : Type*} [Finite ι] (hΩ : General.FourT Ω)
     {U₀ : ι → ℝ → A} (hU₀ : ∀ i, IsFundSol (fun t => (μ i).coef Ω κ t 0) (U₀ i))
     (hcomm : ∀ i, Commute (P (μ i).perm * U₀ i 1) (κ • clusterSum b Ω))
     {z₀ : Fin N → ℂ} (hz₀ : Chamber z₀) :
-    ∃ C : Aˣ, ∀ i, psiAt P Ω κ z₀ (μ i).perm =
-      C * (P (μ i).perm * U₀ i 1) * (C⁻¹ : Aˣ) * psiAt P Ω κ z₀ 1 := by
-  obtain ⟨H, hH, hH0, hHe⟩ := exists_gauge (analyticAt_radCoef (Ω := Ω) (b := b) (ζ := ζ) κ).1
-    (by rwa [(analyticAt_radCoef κ).2])
+    ∃ C : Aˣ, (∀ i, psiAt P Ω κ z₀ (μ i).perm =
+      C * (P (μ i).perm * U₀ i 1) * (C⁻¹ : Aˣ) * psiAt P Ω κ z₀ 1) ∧
+      ∀ Y : A, (∀ a b, Commute Y (Ω a b)) → Commute Y (C : A) := by
+  obtain ⟨H, hH, hH0, hHe, hHc⟩ := exists_gauge_radCoef (Ω := Ω) (b := b) (ζ := ζ) κ hD
   have hHu : ∀ᶠ e : ℝ in 𝓝[>] 0, IsUnit (H e) := by
     have : Tendsto (fun e : ℝ => (e : ℂ)) (𝓝 0) (𝓝 0) :=
       Complex.continuous_ofReal.tendsto' 0 0 Complex.ofReal_zero
@@ -45,8 +45,8 @@ theorem exists_conj_movers {ι : Type*} [Finite ι] (hΩ : General.FourT Ω)
   have hall := eventually_all.2 fun i => eventually_psiAt_eq_conj (μ i) hΩ hP κ hb hD hH hH0 hHe
     (hreg i) (hU₀ i) (hcomm i)
   obtain ⟨e, h1, h2, h3⟩ := (hall.and (hHu.and (eventually_chamber hb))).exists
-  obtain ⟨T, hT⟩ := exists_psiAt_eq_mul hΩ hP κ hz₀ h3
-  refine ⟨T⁻¹ * h2.unit, fun i => ?_⟩
+  obtain ⟨T, hT, hTc⟩ := exists_psiAt_eq_mul hΩ hP κ hz₀ h3
+  refine ⟨T⁻¹ * h2.unit, fun i => ?_, fun Y hY => (hTc Y hY).units_inv_right.mul_right (hHc Y hY e)⟩
   obtain ⟨Y, hY1, hY2⟩ := h1 i
   have hY : Y = h2.unit * (P (μ i).perm * U₀ i 1) * (h2.unit⁻¹ : Aˣ) := by
     rw [← mul_assoc] at hY2

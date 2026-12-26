@@ -74,7 +74,6 @@ from exact_algebraic import real_root_in  # noqa: E402
 
 from qou_substrate.constants import q_at  # noqa: E402
 
-mp.mp.dps = 70
 
 
 def hdr(s: str) -> None:
@@ -85,6 +84,11 @@ def hdr(s: str) -> None:
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     from pyhecke.constants import (  # noqa: E402
         flavor_split_leading, pn_interface_offset, PN_CONVENTION,
     )

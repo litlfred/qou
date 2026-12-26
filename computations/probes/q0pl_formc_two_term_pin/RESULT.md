@@ -1,5 +1,10 @@
 # q0pl result (2026-12-22): both preregistered predictions held
 
+> **Correction (2026-12-23).** The "two-term pin" below uses adjacent quark pairs with weight 1/3, which the 2026-11-20 16:44 ruling
+> superseded. With the ruled trace (all three pairs, derived weight) the electromagnetic term is 0, the two-term pin equals the
+> one-term pin, and Form C stays at −0.024 ppb. The +76.31 ppb is a comparison at a superseded pin, not a tension of the ruled one.
+> See `docs/audits/2026-12-23-mu-p-pin-premises.md` §A.
+
 Run as preregistered: PREREGISTRATION.md was committed first, in 832909ddb7b. Output: `q0pl_formc_two_term_pin_probe.out`.
 
 - The two-term pin sits +11.17094 ppb above the one-term pin.

@@ -40,7 +40,7 @@ assumption about each operator separately, and the passage between them is now p
 bundled into the same class field.
 
 The scalar hypothesis is per-vector and carries no positivity, ordering, or archimedean content, so
-everything here stays over a generic `[Field R]` and `[Ring A]` per §7c — no `ℝ`.
+everything here stays over a generic `[CommRing R]` and `[Ring A]` per §7c — no `ℝ`.
 
 Refs:
 - [wenzl1988] Hecke algebra representations (seminormal form).
@@ -50,7 +50,7 @@ namespace QOU.BraidKnot.Hecke
 
 open Finset QOU.BraidKnot.Keystone QOU.MathlibExt.QPartitionCombinatorics
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R}
 variable {V : Type*} [AddCommGroup V] [Module A V] [Module R V] [IsScalarTower R A V]
 
 /-- **A Jucys–Murphy weight vector**: every `Lₖ` with `k < n` acts on `v` by a scalar `cₖ`.
@@ -98,30 +98,33 @@ theorem entryIdx_of_lt {m k : ℕ} (h : k < m + 1) : entryIdx m k = ⟨k, h⟩ :
   Fin.ext (Nat.mod_eq_of_lt h)
 
 /-- The JM eigenvalue function attached to a tableau: `k ↦ q^{2·content}` of the cell holding `k`. -/
-noncomputable def jmEigen (q : R) {l : Partition} {m : ℕ}
+noncomputable def jmEigen (q : Rˣ) {l : Partition} {m : ℕ}
     (e : Fin (m + 1) ≃ {c // c ∈ cells l}) : ℕ → R :=
-  fun k => q ^ (2 * cellContent (e (entryIdx m k)).1.1 (e (entryIdx m k)).1.2)
+  fun k => ((q ^ (2 * cellContent (e (entryIdx m k)).1.1 (e (entryIdx m k)).1.2) : Rˣ) : R)
+
+/-- The twist `θ_λ = q^{c(λ)}` of a unit `q` of any commutative ring, as a unit. -/
+def thetaUnit (q : Rˣ) (l : List ℕ) : Rˣ := q ^ contentSum l
+
+/-- Over a field this is `theta`. -/
+theorem theta_eq_thetaUnit {F : Type*} [Field F] (q : Fˣ) (l : List ℕ) :
+    theta (q : F) l = thetaUnit q l := by
+  simp [theta, thetaUnit]
 
 /-- The eigenvalues multiply to `θ_λ²`, for **every** tableau — the same tableau-independence
 `sum_content_of_equiv` supplies, transported through `prod_zpow_eq_zpow_sum`. -/
-theorem prod_jmEigen (q : R) (hq : q ≠ 0) {l : Partition} {m : ℕ}
+theorem prod_jmEigen (q : Rˣ) {l : Partition} {m : ℕ}
     (e : Fin (m + 1) ≃ {c // c ∈ cells l}) :
-    ∏ k ∈ Finset.range (m + 1), jmEigen q e k = (theta q l) ^ 2 := by
+    ∏ k ∈ Finset.range (m + 1), jmEigen q e k = (thetaUnit q l : R) ^ 2 := by
   rw [← Fin.prod_univ_eq_prod_range]
-  have hcast : ∀ i : Fin (m + 1),
-      jmEigen q e i.val = q ^ (2 * cellContent (e i).1.1 (e i).1.2) := by
-    intro i
-    unfold jmEigen
-    rw [entryIdx_val]
-  rw [Finset.prod_congr rfl fun i _ => hcast i, prod_zpow_eq_zpow_sum _ q hq]
-  have hsum : ∑ i : Fin (m + 1), 2 * cellContent (e i).1.1 (e i).1.2 = 2 * contentSum l := by
-    rw [← Finset.mul_sum, sum_content_of_equiv e]
-  rw [hsum]
-  unfold theta
-  rw [← zpow_natCast (q ^ contentSum l) 2, ← zpow_mul]
-  congr 1
-  push_cast
-  ring
+  have hsum : ∑ i : Fin (m + 1), 2 * cellContent (e i).1.1 (e i).1.2 = contentSum l * 2 := by
+    rw [← Finset.mul_sum, sum_content_of_equiv e, mul_comm]
+  simp only [jmEigen, entryIdx_val]
+  have hprod : ∀ (s : Finset (Fin (m + 1))) (f : Fin (m + 1) → ℤ),
+      ∏ i ∈ s, q ^ f i = q ^ ∑ i ∈ s, f i := fun s f => by
+    induction s using Finset.cons_induction with
+    | empty => simp
+    | cons a s ha ih => rw [Finset.prod_cons, Finset.sum_cons, ih, zpow_add]
+  rw [← Units.coe_prod, hprod, hsum, thetaUnit, ← Units.val_pow_eq_pow_val, zpow_mul, zpow_ofNat]
 
 /-- **The general-`λ` twist, from the per-element Jucys–Murphy spectrum.**
 
@@ -131,11 +134,11 @@ If each `Lₖ` acts on `v` by `q^{2·content of the cell holding k}`, then the f
 The remaining assumption is `IsJMWeight` with the content eigenvalues.  That is the seminormal-form
 theorem and it is **not** proved here; what is no longer assumed is the passage from the individual
 eigenvalues to the twist. -/
-theorem fullTwist_smul_eq_theta_sq (H : HeckeGenerators R A q) (hq : q ≠ 0)
+theorem fullTwist_smul_eq_theta_sq {q : Rˣ} (H : HeckeGenerators R A (q : R))
     {l : Partition} {m : ℕ} (e : Fin (m + 1) ≃ {c // c ∈ cells l}) (v : V)
     (hw : IsJMWeight H v (jmEigen q e) (m + 1)) :
-    (delta H m ^ (m + 1)) • v = ((theta q l) ^ 2) • v := by
-  rw [fullTwist_smul_of_weight H v _ m hw, prod_jmEigen q hq e]
+    (delta H m ^ (m + 1)) • v = ((thetaUnit q l : R) ^ 2) • v := by
+  rw [fullTwist_smul_of_weight H v _ m hw, prod_jmEigen q e]
 
 /-- **The twist scalar is pinned, not merely permitted.**
 
@@ -147,13 +150,13 @@ than a separate assumption.
 `NoZeroSMulDivisors R V` is what turns "acts the same way on `v`" into "is the same scalar"; it is
 stated as a hypothesis rather than derived so that nothing here depends on `V` being a vector
 space. -/
-theorem twist_scalar_eq_theta_sq [NoZeroSMulDivisors R V] (H : HeckeGenerators R A q) (hq : q ≠ 0)
+theorem twist_scalar_eq_theta_sq [NoZeroSMulDivisors R V] {q : Rˣ} (H : HeckeGenerators R A (q : R))
     {l : Partition} {m : ℕ} (e : Fin (m + 1) ≃ {c // c ∈ cells l}) (v : V) (hv : v ≠ 0) (s : R)
     (hw : IsJMWeight H v (jmEigen q e) (m + 1))
     (hs : (delta H m ^ (m + 1)) • v = s • v) :
-    s = (theta q l) ^ 2 := by
-  have h := (fullTwist_smul_eq_theta_sq H hq e v hw).symm.trans hs
-  have hz : (s - (theta q l) ^ 2) • v = 0 := by
+    s = (thetaUnit q l : R) ^ 2 := by
+  have h := (fullTwist_smul_eq_theta_sq H e v hw).symm.trans hs
+  have hz : (s - (thetaUnit q l : R) ^ 2) • v = 0 := by
     rw [sub_smul, h, sub_self]
   rcases smul_eq_zero.mp hz with hc | hcv
   · linear_combination (norm := ring_nf) hc
@@ -167,20 +170,20 @@ different argument. -/
 
 /-- The **one-dimensional Hecke representation** `σᵢ ↦ q` — the `+q` root of the Hecke relation,
 the same branch `KeystoneHeckeRootsForceTwist` uses for the one-row block. -/
-def scalarGenerators (q : R) (hq : q ≠ 0) : HeckeGenerators R R q where
+noncomputable def scalarGenerators (q : R) (hq : IsUnit q) : HeckeGenerators R R q where
   σ := fun _ => q
-  σinv := fun _ => q⁻¹
-  mul_σinv := fun _ => mul_inv_cancel₀ hq
-  σinv_mul := fun _ => inv_mul_cancel₀ hq
+  σinv := fun _ => (Ring.inverse q)
+  mul_σinv := fun _ => Ring.mul_inverse_cancel q hq
+  σinv_mul := fun _ => Ring.inverse_mul_cancel q hq
   hecke := fun _ => by
     simp only [Algebra.algebraMap_self, RingHom.id_apply, sub_mul]
-    rw [inv_mul_cancel₀ hq]
+    rw [Ring.inverse_mul_cancel q hq]
     ring
   braid := fun _ => by ring
   far := fun _ _ _ => by ring
 
 /-- In that representation `Lₖ = q^{2k}` — the JM spectrum of the one-row block, on the nose. -/
-theorem scalar_jmRaw (q : R) (hq : q ≠ 0) (k : ℕ) :
+theorem scalar_jmRaw (q : R) (hq : IsUnit q) (k : ℕ) :
     jmRaw (scalarGenerators q hq) k = q ^ (2 * k) := by
   induction k with
   | zero => simp
@@ -208,23 +211,30 @@ def rowTableau (m : ℕ) : Fin (m + 1) ≃ {c // c ∈ cells [m + 1]} where
 
 /-- **The hypothesis is satisfied.**  `v = 1` in the one-dimensional representation is a
 Jucys–Murphy weight vector for the one-row tableau, with exactly the content eigenvalues. -/
-theorem scalar_isJMWeight (q : R) (hq : q ≠ 0) (m : ℕ) :
-    IsJMWeight (scalarGenerators q hq) (1 : R) (jmEigen q (rowTableau m)) (m + 1) := by
+theorem scalar_isJMWeight (q : Rˣ) (m : ℕ) :
+    IsJMWeight (scalarGenerators (q : R) q.isUnit) (1 : R) (jmEigen q (rowTableau m)) (m + 1) := by
   intro k hk
   have hcell : (rowTableau m (entryIdx m k)).1 = (0, k) := by
     rw [entryIdx_of_lt hk]; rfl
   simp only [smul_eq_mul, mul_one, jmEigen, hcell, scalar_jmRaw, cellContent]
   rw [show ((k : ℤ) - (0 : ℕ)) = (k : ℤ) by push_cast; ring]
-  rw [← zpow_natCast q (2 * k)]
-  congr 1
+  rw [← Units.val_pow_eq_pow_val, ← zpow_natCast q (2 * k)]
+  norm_cast
 
 /-- **The falsifiability check.**  Feeding that instance to the general theorem gives
 `q^{n(n−1)}` — which is what `theta_single_row_sq` obtains from the two roots of the Hecke relation,
 with no Jucys–Murphy input at all.  The two routes agree, so the general statement is constrained by
 an independently-proved case rather than free. -/
-theorem scalar_fullTwist_eq_single_row (q : R) (hq : q ≠ 0) (m : ℕ) :
-    (delta (scalarGenerators q hq) m ^ (m + 1)) • (1 : R) = q ^ fullTwistLength (m + 1) := by
-  rw [fullTwist_smul_eq_theta_sq (scalarGenerators q hq) hq (rowTableau m) (1 : R)
-    (scalar_isJMWeight q hq m), theta_single_row_sq, smul_eq_mul, mul_one]
+theorem scalar_fullTwist_eq_single_row (q : Rˣ) (m : ℕ) :
+    (delta (scalarGenerators (q : R) q.isUnit) m ^ (m + 1)) • (1 : R) = (q : R) ^ fullTwistLength (m + 1) := by
+  rw [fullTwist_smul_eq_theta_sq (scalarGenerators (q : R) q.isUnit) (rowTableau m) (1 : R)
+    (scalar_isJMWeight q m), smul_eq_mul, mul_one, thetaUnit,
+    ← Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, ← zpow_natCast, ← zpow_mul,
+    ← zpow_natCast q, mul_comm (contentSum _)]
+  refine congrArg (fun z : ℤ => ((q ^ z : Rˣ) : R)) ?_
+  have h := two_mul_contentSum_single_row (m + 1)
+  simp only [fullTwistLength, Nat.add_sub_cancel]
+  push_cast at h ⊢
+  linear_combination h
 
 end QOU.BraidKnot.Hecke

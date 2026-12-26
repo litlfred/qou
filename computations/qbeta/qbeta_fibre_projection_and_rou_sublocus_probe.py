@@ -155,7 +155,11 @@ def check(name: str, ok: bool, detail: str) -> None:
 
 
 def main() -> int:
-    mp.dps = DPS
+    with mp.workdps(max(DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     qs, phi = sp.symbols("q"), sp.symbols("phi", real=True)
 
     print("=" * 78)
@@ -214,7 +218,6 @@ def main() -> int:
     )
 
     # ---- 3. every admissible phase is degenerate -------------------------
-    mpm.mp.dps = 40
     print("\n[3] every reality-admissible phase is DEGENERATE")
     degen = {}
     for name, ph in (("pi/3", mpm.pi / 3), ("pi", mpm.pi), ("5pi/3", 5 * mpm.pi / 3)):

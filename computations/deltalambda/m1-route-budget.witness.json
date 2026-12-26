@@ -56,10 +56,10 @@
  ],
  "passed": 7,
  "total": 7,
- "ms": 2,
+ "ms": 4,
  "engine": "python",
- "computedAt": "2026-12-22T18:36:01.371911+00:00",
+ "computedAt": "2026-12-23T01:34:56.518848+00:00",
  "scriptFile": "wlambda_covariance_epic_M1_route_budget.py",
- "scriptHash": "a3bb47660b18",
- "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
+ "scriptHash": "21cb17970663",
+ "commitSha": "209ac05900ead4fe4a867dc1adbca95004efd95c"
 }

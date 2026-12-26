@@ -15,7 +15,8 @@
   "title": "The centre and the normalisation of the $q$-Casimir",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-casimir-unique",
-    "papers/quantum-observable-universe/blocks/prop-q-casimir-exists"
+    "papers/quantum-observable-universe/blocks/prop-q-casimir-exists",
+    "papers/quantum-observable-universe/blocks/prop-q-casimir-centre"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-q-casimir-unique",
   "cites": [

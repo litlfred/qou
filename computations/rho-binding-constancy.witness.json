@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:47:36.132220+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T04:06:45.439993+00:00",
+  "commitSha": "dc956ae79414e11136d81b8cac3c49a14613a6b7",
   "assertions": [
     {
       "name": "ratios computed for all 3 atoms",
@@ -15,8 +15,8 @@
   "durationMs": 0,
   "computation": "rho-binding-constancy",
   "scriptFile": "rho_binding_constancy_probe.py",
-  "scriptHash": "bbbc40a84c19",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "27b295152119",
+  "scriptCommitSha": "dc956ae79414e11136d81b8cac3c49a14613a6b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -24,14 +24,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -43,19 +41,19 @@
   "name": "rho-binding-constancy",
   "probe": true,
   "substrate": {
-    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
-    "q0_pin": "muon (computations-layer canonical)"
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "q0_pin": "proton (computations-layer canonical)"
   },
   "ratios_B_over_trM": {
-    "D": 14.638353038854923,
-    "T": 291.0310414370775,
-    "He3": 131.71589510681383
+    "D": "14.6383530388549263959888067512608220147502912435911594038424",
+    "T": "291.030190491292561856828098126702380919319835709917195694157",
+    "He3": "131.715610446977090510379793503388302252997252236854836255240"
   },
-  "relative_spread": 1.8957612085803828,
-  "t_he3_mirror_mismatch": 0.7537140192320372,
+  "relative_spread": "1.89576029405189475993901932559873276756479223726361145691520",
+  "t_he3_mirror_mismatch": "0.753713364819815042275736887834962698388959453528451592821665",
   "witness": {
-    "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
-    "scriptHash": "bbbc40a84c19",
+    "scriptCommitSha": "dc956ae79414e11136d81b8cac3c49a14613a6b7",
+    "scriptHash": "27b295152119",
     "producer": "computations/probes/rho_binding_constancy_probe.py"
   },
   "q0Anchor": "proton",

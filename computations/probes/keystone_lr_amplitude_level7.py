@@ -110,9 +110,9 @@ def run():
             err = abs(d_char - d_poly)
             max_char_vs_poly_err = max(max_char_vs_poly_err, err)
             row["targets"][f"k={k} (t={float(t):+.6f})"] = {
-                "d_char_sin_ratio": float(d_char),
-                "d_poly_target": float(d_poly),
-                "abs_err": float(err),
+                "d_char_sin_ratio": mp.nstr(d_char, 30),
+                "d_poly_target": mp.nstr(d_poly, 30),
+                "abs_err": mp.nstr(err, 30),
             }
         target_rows.append(row)
 
@@ -147,13 +147,13 @@ def run():
         "n_fold_points": len(ks),
         "max_block_degree": 4,
         "target_rows": target_rows,
-        "max_char_vs_poly_err": float(max_char_vs_poly_err),
+        "max_char_vs_poly_err": mp.nstr(max_char_vs_poly_err, 30),
         "char_route_matches_value_poly_targets": char_matches_poly,
         "amplitude_identity_checks": n_identity_checks,
-        "max_amplitude_identity_err": float(max_identity_err),
+        "max_amplitude_identity_err": mp.nstr(max_identity_err, 30),
         "amplitude_identity_holds_at_level7": identity_holds,
-        "level5_anchor_first_err": float(anchor_first_err),
-        "level5_anchor_second_err": float(anchor_second_err),
+        "level5_anchor_first_err": mp.nstr(anchor_first_err, 30),
+        "level5_anchor_second_err": mp.nstr(anchor_second_err, 30),
         "level5_exact_anchor_ok": anchor_ok,
     }
 
@@ -167,18 +167,18 @@ def report(res):
     print("| λ | " + " | ".join(f"k={k}" for k in range(1, N)) + " |")
     print("|---" + "|--:" * (N - 1) + "|")
     for row in res["target_rows"]:
-        cells = [f"{v['d_poly_target']:.4f}" for v in row["targets"].values()]
+        cells = [f"{float(mpf(v['d_poly_target'])):.4f}" for v in row["targets"].values()]
         print(f"| {row['lambda']} | " + " | ".join(cells) + " |")
     print(f"\n- amplitude character `sin(αmπ/7)/sin(mπ/7)` vs value-map polynomial: "
-          f"max |err| = {res['max_char_vs_poly_err']:.2e}. Match: "
+          f"max |err| = {float(mpf(res['max_char_vs_poly_err'])):.2e}. Match: "
           f"**{res['char_route_matches_value_poly_targets']}**.\n")
     print("## (ii) the #4365 amplitude identity A_m(α)²·D²(ζ^m)=4·[α]² at N=7\n")
     print(f"- checked {res['amplitude_identity_checks']} (flat connection m, mark α) pairs; "
-          f"max |err| = {res['max_amplitude_identity_err']:.2e}. Holds: "
+          f"max |err| = {float(mpf(res['max_amplitude_identity_err'])):.2e}. Holds: "
           f"**{res['amplitude_identity_holds_at_level7']}**.\n")
     print("## (iii) level-5 exact anchor (sanity vs #4365)\n")
-    print(f"- sin²(π/5) vs (10−2√5)/16: err {res['level5_anchor_first_err']:.2e}; "
-          f"sin²(2π/5) vs (10+2√5)/16: err {res['level5_anchor_second_err']:.2e}. "
+    print(f"- sin²(π/5) vs (10−2√5)/16: err {float(mpf(res['level5_anchor_first_err'])):.2e}; "
+          f"sin²(2π/5) vs (10+2√5)/16: err {float(mpf(res['level5_anchor_second_err'])):.2e}. "
           f"OK: **{res['level5_exact_anchor_ok']}**.\n")
     print("## Verdict (honest scope-(a))\n")
     print("- The level-7 amplitude computation PASSES: the LR amplitude character reproduces the")

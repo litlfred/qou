@@ -65,6 +65,7 @@ import mpmath as mp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.series_cuts import euler_qexp_value  # noqa: E402
 
 set_compute_dps(85)
 
@@ -77,9 +78,6 @@ Q_PROTON_50 = q_at(85)
 # The NAME says muon, so the muon pin is taken explicitly rather
 # than through the manifest, which would hand this stem proton.
 Q_MUON_50 = mp.mpf(pin_value_for_anchor("muon"))
-
-# Kashaev series truncation (p = q^-1 ≈ 0.90; p^120 ≈ 4e-6, p^200 ≈ 8e-10).
-KASHAEV_TRUNC = 400
 
 
 # ───────────────────────── q-arithmetic ──────────────────────────────
@@ -165,29 +163,20 @@ def q_dim_fake_degree(lam: tuple[int, ...], q: mp.mpf) -> mp.mpf:
 
 
 # ───────────────────────── Kashaev layer ─────────────────────────────
-def rogers_dilog(x: mp.mpf, q: mp.mpf, trunc: int = KASHAEV_TRUNC) -> mp.mpf:
+def qpoch_inf(x: mp.mpf, q: mp.mpf) -> mp.mpf:
+    """(x; q^{-1})_∞ = ∏_{m≥0} (1 − x q^{−m}) via Lean-proved Euler q-exponential cut
+    (`QOU.Core.QExpEulerStep.eulerStepAll`, Arb ball to working precision)."""
+    return euler_qexp_value(mp.mpf(1) / q, x, dps=mp.mp.dps)
+
+
+def rogers_dilog(x: mp.mpf, q: mp.mpf) -> mp.mpf:
     """Rogers q-dilogarithm Li_2^q(x) = Σ_{m≥1} x^m / (m (1 − q^{−m})).
 
-    Base q^{-1} < 1 for q > 1, so 1 − q^{-m} ∈ (0, 1). Converges for
-    |x| < 1; x = q^{−n(λ)} ∈ (0, 1] is in range.
+    Exact Lambert identity for |x| < 1, q > 1:
+      -log(x; q^{-1})_∞ = Σ_{k≥0} Σ_{m≥1} (x q^{-k})^m / m = Σ_{m≥1} x^m / (m (1 − q^{-m})).
+    Evaluated via the certified Euler q-exponential cut `qpoch_inf(x, q)`.
     """
-    s = mp.mpf(0)
-    xm = mp.mpf(1)
-    for m in range(1, trunc + 1):
-        xm *= x
-        denom = m * (1 - q ** (-m))
-        if denom == 0:
-            continue
-        s += xm / denom
-    return s
-
-
-def qpoch_inf(x: mp.mpf, q: mp.mpf, trunc: int = KASHAEV_TRUNC) -> mp.mpf:
-    """(x; q^{-1})_∞ = ∏_{m≥0} (1 − x q^{−m}). Converges (p = q^{-1} < 1)."""
-    p = mp.mpf(1)
-    for m in range(0, trunc + 1):
-        p *= (1 - x * q ** (-m))
-    return p
+    return -mp.log(qpoch_inf(x, q))
 
 
 # ───────────────────────── candidate build ───────────────────────────
@@ -460,7 +449,7 @@ def main() -> int:
     w.add_data("near_1pct_genuine_qmixed_count", str(len(near_genuine)))
     if cross_anchor:
         w.add_data("cross_anchor", cross_anchor)
-    w.add_data("kashaev_truncation", str(KASHAEV_TRUNC))
+    w.add_data("kashaev_truncation", "certified_euler_qexp_cut")
     w.add_data("note_native_engine",
                "hecke-engine not built in sandbox; Wenzl values via closed-form "
                "hook specialisation, cross-checked Σ(f^λ)²=n! and qdim→f^λ at q→1.")

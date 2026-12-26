@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/fluid-dynamics/tower-quantum-pressure",
-    "path": "folio/quantum-observable-universe/fluid-dynamics/tower-quantum-pressure"
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/tower-quantum-pressure",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/tower-quantum-pressure"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

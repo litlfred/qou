@@ -6,7 +6,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 ## What this is for
 
 `QOU.FlavorSplit.topological_flavor_split_of_central`
-(`mass-theory/flavor-split-habiro-derivation.lean`) proves that the proton/neutron
+(`mass-archimedean-realisation/flavor-split-habiro-derivation.lean`) proves that the proton/neutron
 crossing reversal `σ³ − σ⁻³` is the **central scalar** `h(h² + 3) = q³ − q⁻³`, and
 `ident:flavor-split-habiro-derivation` builds on that to propose an `H₄`
 alternating-channel route to the substrate flavour split
@@ -407,7 +407,16 @@ symbolically; here so the sign statement below has something to be about. -/
 theorem flavourSplit_eq_hbarSq_symmetric_div_three {q : ℝ} (hq : q ≠ 0) :
     (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3 = (1 - q⁻¹) ^ 2 * symmetricValue q / 3 := by
   unfold symmetricValue
-  field_simp
+  have h1 : (1 - q⁻¹) * q = q - 1 := by rw [sub_mul, one_mul, inv_mul_cancel₀ hq]
+  have h2 : (q ^ 2 - (q ^ 2)⁻¹) * q ^ 2 = q ^ 4 - 1 := by
+    rw [sub_mul, inv_mul_cancel₀ (pow_ne_zero 2 hq)]; ring
+  have h3 : (1 - (q ^ 4)⁻¹) * q ^ 4 = q ^ 4 - 1 := by
+    rw [sub_mul, one_mul, inv_mul_cancel₀ (pow_ne_zero 4 hq)]
+  apply mul_right_cancel₀ (pow_ne_zero 4 hq)
+  calc (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3 * q ^ 4
+      = (q - 1) ^ 2 * ((1 - (q ^ 4)⁻¹) * q ^ 4) / 3 := by ring
+    _ = ((1 - q⁻¹) * q) ^ 2 * ((q ^ 2 - (q ^ 2)⁻¹) * q ^ 2) / 3 := by rw [h1, h2, h3]
+    _ = (1 - q⁻¹) ^ 2 * (q ^ 2 - (q ^ 2)⁻¹) / 3 * q ^ 4 := by ring
 
 /-- The split built from the symmetric channel. -/
 noncomputable def symmetricSplit (q : ℝ) : ℝ := (1 - q⁻¹) ^ 2 * symmetricValue q / 3

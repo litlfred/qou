@@ -29,8 +29,10 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 70
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(70, mp.mp.dps))
 sys.path.insert(0, str(HERE))
 import tl_bracket as tl  # noqa: E402
 from borromean_jones_cumulant_probe import restrict  # noqa: E402

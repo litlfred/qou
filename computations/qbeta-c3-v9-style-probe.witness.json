@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:45:53.081432+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-23T03:15:44.991969+00:00",
+  "commitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "assertions": [
     {
       "name": "qbeta_c3_v9_style_at_least_one_passes_10_ppm",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 36,
+  "durationMs": 89,
   "computation": "qbeta-c3-v9-style-probe",
   "scriptFile": "qbeta_c3_v9_style_probe.py",
-  "scriptHash": "3b97e30306b0",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "c0640c90ab95",
+  "scriptCommitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,8 +25,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -58,67 +58,67 @@
     "per_candidate_results": {
       "Q1.  -2 × (1 + ℏ_q × q / 5)": {
         "computed": "-2.04399143310055232303666763824",
-        "err_ppm": 161058.70220193322,
+        "err_ppm": "161058.702201933227648417827678",
         "passed": false
       },
       "Q2.  -2 × (1 + ℏ_q × q / 6)": {
         "computed": "-2.0366595275837936025305563652",
-        "err_ppm": 156893.92314948782,
+        "err_ppm": "156893.923149487807533410511711",
         "passed": false
       },
       "Q3.  -2 × (1 + ℏ_q × [3]_q / 25)": {
         "computed": "-2.02412605074207728124865396612",
-        "err_ppm": 149774.4694569413,
+        "err_ppm": "149774.469456941308849260929664",
         "passed": false
       },
       "Q4.  -2 × (1 + ℏ_q² × q / 5)": {
         "computed": "-2.00435874668284891990099679124",
-        "err_ppm": 138545.94862002955,
+        "err_ppm": "138545.948620029545724435562828",
         "passed": false
       },
       "Q5.  -2 × (1 + ℏ_q² × [4]_q)": {
         "computed": "-2.08069103699736624750308895613",
-        "err_ppm": 181905.36221318564,
+        "err_ppm": "181905.362213185636088979150011",
         "passed": false
       },
       "Q6.  -2 × (1 + h × q / 6)": {
         "computed": "-2.07735081805558797708993483785",
-        "err_ppm": 180008.00090001783,
+        "err_ppm": "180008.00090001783803099752992",
         "passed": false
       },
       "Q7.  -2 × (1 + h × [3]_q / 25)": {
         "computed": "-2.05090545035215612111402969991",
-        "err_ppm": 164986.10608785448,
+        "err_ppm": "164986.106087854491903233650124",
         "passed": false
       },
       "Q8.  -(q² + q⁻²) × (1 + ℏ_q² × q / 5)": {
         "computed": "-2.04816020736110142599332535923",
-        "err_ppm": 163426.71194715207,
+        "err_ppm": "163426.711947152084662598120938",
         "passed": false
       },
       "Q9.  -(q² + q⁻²) × (1 + ℏ_q × [3]_q / 25)": {
         "computed": "-2.06835948837699898892262991613",
-        "err_ppm": 174900.61082066878,
+        "err_ppm": "174900.610820668764712870801101",
         "passed": false
       },
       "Q10. -2 × (1 + ℏ_q × b × q / 5)": {
         "computed": "-2.03816626644100695290495652641",
-        "err_ppm": 157749.8035772544,
+        "err_ppm": "157749.803577254402677539522179",
         "passed": false
       },
       "Q11. -2 × (1 + ℏ_q² × J_Hopf'(q))": {
         "computed": "-1.98142910334345727366060949119",
-        "err_ppm": 125521.10834601574,
+        "err_ppm": "125521.108346015741090683937553",
         "passed": false
       },
       "Q12. -2 + ℏ_q² × b × q²  (additive)": {
         "computed": "-1.98950632026976617141542369485",
-        "err_ppm": 130109.25037537735,
+        "err_ppm": "130109.250375377342932156431787",
         "passed": false
       }
     },
     "best_candidate_name": "Q11. -2 × (1 + ℏ_q² × J_Hopf'(q))",
-    "best_candidate_err_ppm": 125521.10834601574,
+    "best_candidate_err_ppm": "125521.108346015741090683937553",
     "any_candidate_passes_10_ppm": false
   },
   "q0Anchor": "proton",

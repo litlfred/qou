@@ -7,7 +7,7 @@ import HeckeTemperleyLieb.SytRowSuperstandard
 # QOU.WedderburnMass.confinement_categorical
 
 Canonical Lean for content block
-[`prop:confinement-categorical`](../../../quantum-observable-universe/mass-theory/confinement-categorical.md).
+[`prop:confinement-categorical`](../../../quantum-observable-universe/mass-habiro-plancherel/confinement-categorical.md).
 
 The proposition says three things about `A = H_{n+1}(q)`:
 
@@ -174,7 +174,7 @@ block size `f^λ` nonzero in `K`, and any trace `τ : A → K`:
 2. `τ (π_Z x) = τ x`, and `τ x = Σ_λ τ(e_λ) · tr(ρ_λ x) / f^λ`
    with `e_λ = Φ⁻¹(Pi.single λ 1)` the block idempotent;
 3. every central `x` satisfies `π_Z x = x`. -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/confinement-categorical.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/confinement-categorical.md
 theorem confinement_categorical
     (hd : ∀ lam : Nat.Partition (n + 1),
       (Fintype.card (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) : K) ≠ 0)

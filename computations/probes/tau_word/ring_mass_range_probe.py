@@ -10,7 +10,6 @@ import itertools
 import sympy as sp
 import mpmath as mp
 
-mp.mp.dps = 30
 q = sp.symbols("q")
 GEN = {1: sp.Matrix([[q, 1], [0, -1 / q]]), 2: sp.Matrix([[-1 / q, 0], [1, q]])}
 INV = {k: v.inv() for k, v in GEN.items()}
@@ -36,15 +35,16 @@ def main(max_len=7):
     rec = all(sp.simplify(fam[k + 2] + q * (q**2 - 1) * fam[k + 1] - q**4 * fam[k]) == 0
               for k in range(4))
     checks.append(("recurrence m_{k+2} = -q(q^2-1) m_{k+1} + q^4 m_k", rec))
-    me = mp.mpf(str(sp.N(e.subs(q, Q0), 30)))
-    for L in range(1, max_len + 1, 2):
-        vals = []
-        for w in itertools.product([1, -1, 2, -2], repeat=L):
-            if any(w[i] == -w[i + 1] for i in range(L - 1)):
-                continue
-            vals.append(abs(mp.mpf(str(sp.N(mass(w).subs(q, Q0), 30)))))
-        print(f"length {L}: |m| at q0 in [{mp.nstr(min(vals), 6)}, {mp.nstr(max(vals), 6)}],"
-              f" max / m_e = {mp.nstr(max(vals) / me, 6)}  (display only)")
+    with mp.workdps(max(30, mp.mp.dps)):
+        me = mp.mpf(str(sp.N(e.subs(q, Q0), 30)))
+        for L in range(1, max_len + 1, 2):
+            vals = []
+            for w in itertools.product([1, -1, 2, -2], repeat=L):
+                if any(w[i] == -w[i + 1] for i in range(L - 1)):
+                    continue
+                vals.append(abs(mp.mpf(str(sp.N(mass(w).subs(q, Q0), 30)))))
+            print(f"length {L}: |m| at q0 in [{mp.nstr(min(vals), 6)}, {mp.nstr(max(vals), 6)}],"
+                  f" max / m_e = {mp.nstr(max(vals) / me, 6)}  (display only)")
     for name, ok in checks:
         print(("PASS " if ok else "FAIL ") + name)
     return all(ok for _, ok in checks)

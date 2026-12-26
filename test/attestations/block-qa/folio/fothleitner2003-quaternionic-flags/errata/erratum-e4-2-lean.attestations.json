@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/fothleitner2003-quaternionic-flags/errata/erratum-e4-2-lean",
+    "path": "folio/fothleitner2003-quaternionic-flags/errata/erratum-e4-2-lean"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8e83892f6f88",
+          "ts": "fa2ec9cabb2f",
+          "lean": "38cf0df9bd67",
+          "lean_statement": "b22de663ddd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5b6d09843fa8e32b36009bbc6a3cc1c8e5bcfa9d",
+        "notes": "aleph_eq_ratio_mul_chi is over any commutative ring with 1+rho^2 invertible and any factor a in place of rho^-3; g_corrected and printed_g_ne are over the reals, as the text says."
+      }
+    ]
+  }
+}

@@ -5,7 +5,7 @@
     "script": "qbeta/cauchymul_order_cancellation_witness.py"
   },
   "witness": {
-    "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77"
+    "scriptCommitSha": "7269f5dee1480df4d4a0e6c4e7bf6a9e14943df9"
   },
   "setup": {
     "q": 2,
@@ -169,11 +169,11 @@
   "wired_to_production": false,
   "is_fit": false,
   "scriptFile": "cauchymul_order_cancellation_witness.py",
-  "scriptHash": "4deca00ed57c",
-  "scriptCommitSha": "unknown",
-  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "scriptHash": "4faa0f7314c2",
+  "scriptCommitSha": "7269f5dee1480df4d4a0e6c4e7bf6a9e14943df9",
+  "commitSha": "7269f5dee1480df4d4a0e6c4e7bf6a9e14943df9",
   "engine": "python",
-  "computedAt": "2026-12-22T19:00:51.903103+00:00",
+  "computedAt": "2026-12-23T06:41:58.673708+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -112,20 +112,21 @@ def derive_kappas(M):
         R += coeff * expand * eps**base_pow
     R = sp.expand(R)
 
-    def trunc(p):
+    def mod_eps_order(p):
+        """Exact reduction in the polynomial quotient ring Q(sqrt(3),pi)[v][eps]/(eps^ORD)."""
         return sp.expand(p + sp.O(eps**ORD, eps)).removeO()
 
-    R = trunc(R)
+    R = mod_eps_order(R)
 
     # exp(R) modulo ε^{2M+1}: R = O(ε), so k ≤ 2M terms suffice.
     expR = sp.Integer(1)
     term = sp.Integer(1)
     for k in range(1, 2 * M + 1):
-        term = trunc(sp.expand(term * R / k))
+        term = mod_eps_order(sp.expand(term * R / k))
         if term == 0:
             break
         expR += term
-    expR = trunc(expR)
+    expR = mod_eps_order(expR)
 
     # Gaussian average over v with weight exp(−√3π v²), a = √3π:
     # ⟨v^{2j}⟩ = (2j−1)!! / (2a)^j;  odd moments vanish.
@@ -138,19 +139,19 @@ def derive_kappas(M):
             continue
         j = p // 2
         F += coeff * sp.factorial2(2 * j - 1) / (2 * a)**j
-    F = trunc(sp.expand(F))
+    F = mod_eps_order(sp.expand(F))
 
     # D-series = log F  (the stripped normalisation eats the Gaussian norm etc.)
     logF = sp.Integer(0)
-    Fm1 = trunc(sp.expand(F - 1))
+    Fm1 = mod_eps_order(sp.expand(F - 1))
     term = sp.Integer(1)
     # log(1+w) = Σ (−1)^{k+1} w^k / k, w = F−1 = O(ε²) ⇒ k ≤ M terms.
     w = Fm1
     poww = sp.Integer(1)
     for k in range(1, M + 1):
-        poww = trunc(sp.expand(poww * w)) if k > 1 else w
+        poww = mod_eps_order(sp.expand(poww * w)) if k > 1 else w
         logF += sp.Integer((-1)**(k + 1)) * poww / k
-    logF = trunc(sp.expand(logF))
+    logF = mod_eps_order(sp.expand(logF))
 
     kappas = {}
     for n in range(1, M + 1):

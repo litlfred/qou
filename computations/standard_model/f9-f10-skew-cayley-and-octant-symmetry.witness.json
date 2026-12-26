@@ -1,0 +1,646 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:24:43.835390+00:00",
+  "commitSha": "899c833cbba41f55fc0b418dfdd6a0a4add3ac53",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_pillars_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F9F10SkewCayleyAndOctantSymmetryBridge exact SymPy checks"
+    },
+    {
+      "name": "dual_mpmath_110dps_vs_flint_115dps_max_rel_diff_below_1e_minus_100",
+      "computed": "1.16467915571e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent 110-dps mpmath vs 115-dps flint.arb/acb across 16 CKM + 2 PMNS branches"
+    },
+    {
+      "name": "all_cleared_identities_ut_closure_and_compensation_below_1e_minus_100",
+      "computed": "7.90051142189e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Exact quadratic compensation, N64 Q-invariants, bilinear Jarlskog, UT closure, universal area & rational sin2beta"
+    },
+    {
+      "name": "f10_quadratic_reactor_compensation_strictly_breaks_binary_pair_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F9F10SkewCayleyAndOctantSymmetryBridge.f10_binary_pair_strictly_broken_for_all_v_gt_one"
+    },
+    {
+      "name": "f10_anticorrelation_octant_cp_product_strictly_opposite_signs_A_vs_B",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F9F10SkewCayleyAndOctantSymmetryBridge.f10_anticorrelation_octant_cp_sign_lock"
+    },
+    {
+      "name": "f9_sixteen_subset_census_11_excluded_5_pos_2_midpoint_1_Q_invariant",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F9F10SkewCayleyAndOctantSymmetryBridge.f9_sixteen_subset_ribbon_dressing_classification"
+    },
+    {
+      "name": "f9_leading_bilinear_jarlskog_and_unitarity_triangle_signs_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F9F10SkewCayleyAndOctantSymmetryBridge.f9_leading_bilinear_jarlskog_lock"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 291,
+  "computation": "f9-f10-skew-cayley-and-octant-symmetry",
+  "scriptFile": "f9_f10_skew_cayley_and_octant_symmetry_probe.py",
+  "scriptHash": "1c2b8a9cab9b",
+  "scriptCommitSha": "899c833cbba41f55fc0b418dfdd6a0a4add3ac53",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 60,
+    "guard_digits": 50,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f9_f10_skew_cayley_and_octant_symmetry_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f9_f10_skew_cayley_and_octant_symmetry_probe.py"
+  },
+  "description": "110/85-dps dual-engine (mpmath + 115-dps python-flint) & SymPy witness certifying QOU.StandardModel.F9F10SkewCayleyAndOctantSymmetryBridge: F10 mu-tau non-protection, exact O((v-1)^2) quadratic reactor-compensation strict breaking for all v > 1, opposite-sign (sin^2 theta_23 - 1/2) sin delta_CP DUNE/Hyper-K discriminator, F9 N64 |Q|-reduction, complete 2^4=16 ribbon-dressing classification, leading bilinear Jarlskog lock, and exact cleared Unitarity Triangle closure (free_parameters=0, selected='none').",
+  "parameters": {
+    "work_dps": 110,
+    "flint_dps": 115,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "metadata": {
+      "title": "F9 Skew-Cayley Texture Reduction & Unitarity Triangle + F10 Surviving Binary-Pair Non-Protection & Quadratic Compensation Bridge",
+      "q0_anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "work_dps": 110,
+      "flint_dps": 115,
+      "out_dps": 85,
+      "lean_module": "QOU.StandardModel.F9F10SkewCayleyAndOctantSymmetryBridge",
+      "elapsed_ms": 14624
+    },
+    "sympy_stage_t2_defects": {
+      "pillar1_f10_mu_tau_tbm_vs_cayley_breaking_defect": 0,
+      "pillar2_f10_quadratic_reactor_compensation_defect": 0,
+      "pillar3_f10_anticorrelation_jarlskog_octant_defect": 0,
+      "pillar4_f9_n64_Q_and_16subset_classification_defect": 0,
+      "pillar5_f9_ut_closure_jarlskog_and_bilinear_defect": 0
+    },
+    "qou_substrate_invariants_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "v0_sqrt_q0": "1.053555211059857464170468698670719182583882973170469125026245901613973026578032427656",
+      "h0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "q2_bracket": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "q3_bracket": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "N64_abs_Q": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "c5_pentagonal": "0.3090169943749474241022934171828190588601545899028814310677243113526302314094512248536"
+    },
+    "f10_binary_pair_symmetry_and_compensation_analysis": {
+      "verdict": "HYPOTHESIS (a) FALSIFIED — NO exact Z_2 S_5 / A_4 / mu-tau reflection symmetry maps Branch A <-> Branch B. Tridiagonal K_e breaks P_mu_tau whenever z_12 != 0, and for EVERY v > 1 the cleared reactor difference v^6(v(2[2][3]-h)-2([2][3]+h)) = (v-1)^2 Q_11(v) > 0 strictly separates them. The 0.21% reactor near-degeneracy is a proven O((v-1)^2) quadratic accidental compensation between ribbon lift v = 1 + t and 2-3 octant-flip drop 1 - t + O(t^2).",
+      "Q11_at_v0_85dps": "8.201354246152361410020849643046240430083572078133041362828032284400250409830195722493",
+      "Psum_at_v0_85dps": "34.64796372285879904548618239939553347774832823073711097339583646232774289256259487632",
+      "reactor_diff_B_minus_A_85dps": "0.00004736226715481388304280293134242356304392094540843964528417875934733566455608901867711",
+      "reactor_rel_diff_pct": "0.2098",
+      "solar_diff_A_minus_B_85dps": "0.002813789532752084388904114475153321712596811531178774560121069845931275545049974397336",
+      "octant_mirror_defect_s23A_plus_s23B_minus_1_85dps": "0.01131304025131578567260844741055243217341070414782134610363589601850077259595997006443",
+      "branch_A_ke0_eps_plus1_full_upper": {
+        "sin2_theta13_85dps": "0.02257494729557165257980628338454966080349844336211720941847881356593529651763006246993",
+        "sin2_theta12_85dps": "0.2991151115969845429486302336438664075403237715985996007007519377913859756840588637784",
+        "sin2_theta23_85dps": "0.5573824096895030973497717545337252508206588747488383360575348060053184757493005983625",
+        "atmospheric_octant": "upper",
+        "J_PMNS_85dps": "-0.03270302088383685601392192088435752569651473305379174002239499305815835306167792315939",
+        "sin_delta_CP_85dps": "-0.9791687468211435034076080687715590780366937915968009297294945867156916864749194280749",
+        "cos_delta_CP_85dps": "-0.2030481845491640299250191174596610462405190098184288799628650082361965112369351540366",
+        "delta_CP_deg_20dps": "258.28473456494001381",
+        "anticorr_s23_minus_half_times_sin_delta_85dps": "-0.056187062185248190121501181155145919829192544738285557422609235096970187496472113798",
+        "cleared_octant_diff_85dps": "-0.229753394078305006094187826418408496200638587968696382629458444440199523882157246184",
+        "cleared_anticorr_product_85dps": "-0.0472803246970971754856034224854083456796773084593465127523648837841677713075939127052",
+        "dual_mpmath_flint_max_rel_diff": "2.30242171322e-110"
+      },
+      "branch_B_ke1_eps_minus1_half_lower": {
+        "sin2_theta13_85dps": "0.0226223095627264664628490863158920843665423643075256490637629923252826321821861514886",
+        "sin2_theta12_85dps": "0.2963013220642324585597261191687130858277269600674208261406308679454547001390088893811",
+        "sin2_theta23_85dps": "0.4539306305618126883228366928768271813527518293989830100461010900131822968466593717019",
+        "atmospheric_octant": "lower",
+        "J_PMNS_85dps": "-0.0328132776717481188605068442311637471323953317484955993647295336730022996669998949831",
+        "sin_delta_CP_85dps": "-0.9818381580757600547178115282980202834944806792751597046006501043370925111129345045833",
+        "cos_delta_CP_85dps": "-0.1897204030841143106757859758976617296410774397961729598848393650961697014536453735428",
+        "delta_CP_deg_20dps": "259.06353230307351783",
+        "anticorr_s23_minus_half_times_sin_delta_85dps": "0.04523266483290154290553005700993234437632973590204852577954503135655829866991044972708",
+        "cleared_octant_diff_85dps": "0.1845625434610253202622551223844931796065092682303747738261044615819391184350724791164",
+        "cleared_anticorr_product_85dps": "0.03815594391975697555412614206711862010018051057329415793757302500542864592003778916267",
+        "dual_mpmath_flint_max_rel_diff": "4.13568241701e-110"
+      },
+      "dune_hyperk_discriminator": "Both branches pre-register third-quadrant delta_CP in [258.29, 259.06] deg (cos delta_CP < 0, J_PMNS ~ -0.0327 to -0.0328) while carrying strictly opposite signs of (sin^2 theta_23 - 1/2) sin delta_CP: -0.05619 (Branch A, sin^2 theta_23 = 0.5574) vs +0.04523 (Branch B, sin^2 theta_23 = 0.4539)."
+    },
+    "f9_skew_cayley_reduction_and_unitarity_triangle": {
+      "classification_summary": {
+        "continuous_parameters_compressed": "4 -> 0 via F16 H_5(q) Jucys-Murphy + N64 |Q| reduction",
+        "total_ribbon_dressing_subsets": 16,
+        "globally_excluded_delta_sigma_le_0": 11,
+        "globally_positive_delta_sigma_ge_1": 5,
+        "surviving_f16_midpoint_2cu_eq_au": [
+          "(0,0,1,0)",
+          "(1,1,1,0)"
+        ],
+        "unique_n64_Q_invariant_cd_eq_q3sq_ausq": "(0,0,1,0)"
+      },
+      "canonical_0010_unitarity_triangle_85dps": {
+        "V_ud_85dps": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
+        "V_us_lambda_85dps": "0.2259447496189256422655797741808507644551039855596786410578938004280398956353851484159",
+        "V_ub_85dps": "0.003789902485457977371843652141452475173498798016627761293186853171062374981174822568958",
+        "V_cb_85dps": "0.04006775504366608699831110565170117685890115382109148622904254802493100803980715689076",
+        "V_td_85dps": "0.00815937141379035933497633654245367564965134519279444038920216906429191834487134348931",
+        "Wolfenstein_A_85dps": "0.7848569389798238485987884352500353506796214312126136556881515227874031109201958201801",
+        "rho_bar_85dps": "0.177326670647560095172383281295698843010841179756414224005887422129514070630921536981",
+        "eta_bar_85dps": "0.3674610816811105799308032510154368622788719664949044117708437920894784902701088170867",
+        "R_u_85dps": "0.4080102874600100968030981923467019400601726189563908236953723251537018470426377755061",
+        "R_t_85dps": "0.9010100184670977797539439470557874973521272868012481243284208315794736716439348192927",
+        "alpha_deg_20dps": "91.691943589397606753",
+        "beta_deg_20dps": "24.068742340569803334",
+        "gamma_deg_20dps": "64.239314070032589913",
+        "sin_2beta_85dps": "0.7447483037411809314256632458872525507793537708235414036736209774894928934755066082883",
+        "J_CKM_85dps": "0.0000300857940939262750240212844710494559303217579714660186018022754825669295856351523109",
+        "step_det_ad_cu_minus_au_cd_85dps": "0.001501447185516308205980657342655709838373429208635333864656980043547929143488911339851",
+        "ut_closure_err": "9.74569665529e-114",
+        "jarlskog_universal_area_err": "2.53794183732e-116",
+        "angle_sum_minus_pi_err": "0.0",
+        "sin2beta_rational_identity_err": "8.31632781252e-112",
+        "dual_mpmath_flint_max_rel_diff": "8.44170254134e-110"
+      },
+      "linear_h_1110_unitarity_triangle_85dps": {
+        "V_ud_85dps": "0.973895572053210315083489598307456541809631280675094756349463709313255589333358389938",
+        "V_us_lambda_85dps": "0.2269623576479630700016405939436293783788825623985974363266008464768042973049349881689",
+        "V_ub_85dps": "0.003937378065202128286115584240623809418570564809658746494770258628807959901913925262279",
+        "V_cb_85dps": "0.04161021207425705786404870660119891392572112016575642505589374707173809289301038039319",
+        "V_td_85dps": "0.008569249247903781942055991863621169575816905156089721819271789403384770970200964896708",
+        "Wolfenstein_A_85dps": "0.8077784463640146249441315768748362192215260234895344661804400951581600934337842727527",
+        "rho_bar_85dps": "0.1711134952833388341494256595415616515218356810302154203164207488621356437720795060418",
+        "eta_bar_85dps": "0.3684724317322238077550306215770323683285161430489653718253667973768425651173861743938",
+        "R_u_85dps": "0.406265628886741483272041495893501109829360019395538803316098155089151749476823899384",
+        "R_t_85dps": "0.9070968915436001468680443783705366187076675170587093752685352223513139545625530003636",
+        "alpha_deg_20dps": "90.942486933298350592",
+        "beta_deg_20dps": "23.967015925596956404",
+        "gamma_deg_20dps": "65.090497141104693005",
+        "sin_2beta_85dps": "0.7423739219285277862396147391231150669238537248785791654615503473389742354814522143136",
+        "J_CKM_85dps": "0.00003282644519878549789628544227849011192337769137728485240141227585000408489786040928186",
+        "step_det_ad_cu_minus_au_cd_85dps": "0.001581857506431863057003876396250506407309252327441833231628575521686603834521423521124",
+        "ut_closure_err": "7.26401340311e-114",
+        "jarlskog_universal_area_err": "5.07588367463e-116",
+        "angle_sum_minus_pi_err": "3.32653112501e-111",
+        "sin2beta_rational_identity_err": "8.31632781252e-112",
+        "dual_mpmath_flint_max_rel_diff": "5.10272008585e-110"
+      },
+      "all_16_ribbon_dressing_subsets": [
+        {
+          "subset_sigma": "(0,0,0,0)",
+          "delta_sigma": 0,
+          "globally_positive_all_v_gt_0": false,
+          "satisfies_f16_2cu_eq_au": true,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": true,
+          "V_us_lambda": "0.215758",
+          "V_cb": "0.0400878",
+          "V_ub": "0.00368373",
+          "V_td": "0.00777914",
+          "J_CKM": "2.79499e-5",
+          "rho_bar": "0.182348",
+          "eta_bar": "0.373991",
+          "sin_2beta": "0.75652",
+          "gamma_deg": "64.0074"
+        },
+        {
+          "subset_sigma": "(0,0,0,1)",
+          "delta_sigma": -1,
+          "globally_positive_all_v_gt_0": false,
+          "satisfies_f16_2cu_eq_au": true,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": false,
+          "V_us_lambda": "0.215754",
+          "V_cb": "0.0406989",
+          "V_ub": "0.00382375",
+          "V_td": "0.0078312",
+          "J_CKM": "2.91998e-5",
+          "rho_bar": "0.193064",
+          "eta_bar": "0.379083",
+          "sin_2beta": "0.769695",
+          "gamma_deg": "63.0105"
+        },
+        {
+          "subset_sigma": "(0,0,1,0)",
+          "delta_sigma": 1,
+          "globally_positive_all_v_gt_0": true,
+          "satisfies_f16_2cu_eq_au": true,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": true,
+          "V_us_lambda": "0.225945",
+          "V_cb": "0.0400678",
+          "V_ub": "0.0037899",
+          "V_td": "0.00815937",
+          "J_CKM": "3.00858e-5",
+          "rho_bar": "0.177327",
+          "eta_bar": "0.367461",
+          "sin_2beta": "0.744748",
+          "gamma_deg": "64.2393"
+        },
+        {
+          "subset_sigma": "(0,0,1,1)",
+          "delta_sigma": 0,
+          "globally_positive_all_v_gt_0": false,
+          "satisfies_f16_2cu_eq_au": true,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": false,
+          "V_us_lambda": "0.22594",
+          "V_cb": "0.0406774",
+          "V_ub": "0.0039353",
+          "V_td": "0.00821339",
+          "J_CKM": "3.1438e-5",
+          "rho_bar": "0.188019",
+          "eta_bar": "0.372566",
+          "sin_2beta": "0.758074",
+          "gamma_deg": "63.2217"
+        },
+        {
+          "subset_sigma": "(0,1,0,0)",
+          "delta_sigma": 1,
+          "globally_positive_all_v_gt_0": true,
+          "satisfies_f16_2cu_eq_au": false,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": true,
+          "V_us_lambda": "0.215756",
+          "V_cb": "0.0416439",
+          "V_ub": "0.00374104",
+          "V_td": "0.00814474",
+          "J_CKM": "2.97211e-5",
+          "rho_bar": "0.172132",
+          "eta_bar": "0.368574",
+          "sin_2beta": "0.743122",
+          "gamma_deg": "64.9663"
+        },
+        {
+          "subset_sigma": "(0,1,0,1)",
+          "delta_sigma": 0,
+          "globally_positive_all_v_gt_0": false,
+          "satisfies_f16_2cu_eq_au": false,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": false,
+          "V_us_lambda": "0.215752",
+          "V_cb": "0.042232",
+          "V_ub": "0.00388089",
+          "V_td": "0.00819536",
+          "J_CKM": "3.10187e-5",
+          "rho_bar": "0.18236",
+          "eta_bar": "0.37404",
+          "sin_2beta": "0.756592",
+          "gamma_deg": "64.0088"
+        },
+        {
+          "subset_sigma": "(0,1,1,0)",
+          "delta_sigma": 2,
+          "globally_positive_all_v_gt_0": true,
+          "satisfies_f16_2cu_eq_au": false,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": true,
+          "V_us_lambda": "0.225943",
+          "V_cb": "0.0416243",
+          "V_ub": "0.00384751",
+          "V_td": "0.00854346",
+          "J_CKM": "3.19847e-5",
+          "rho_bar": "0.167135",
+          "eta_bar": "0.362032",
+          "sin_2beta": "0.731204",
+          "gamma_deg": "65.2192"
+        },
+        {
+          "subset_sigma": "(0,1,1,1)",
+          "delta_sigma": 1,
+          "globally_positive_all_v_gt_0": true,
+          "satisfies_f16_2cu_eq_au": false,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": false,
+          "V_us_lambda": "0.225938",
+          "V_cb": "0.0422109",
+          "V_ub": "0.00399275",
+          "V_td": "0.00859594",
+          "J_CKM": "3.33891e-5",
+          "rho_bar": "0.177338",
+          "eta_bar": "0.367509",
+          "sin_2beta": "0.74482",
+          "gamma_deg": "64.2408"
+        },
+        {
+          "subset_sigma": "(1,0,0,0)",
+          "delta_sigma": -1,
+          "globally_positive_all_v_gt_0": false,
+          "satisfies_f16_2cu_eq_au": false,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": false,
+          "V_us_lambda": "0.216836",
+          "V_cb": "0.0400743",
+          "V_ub": "0.00377149",
+          "V_td": "0.00780484",
+          "J_CKM": "2.87072e-5",
+          "rho_bar": "0.186733",
+          "eta_bar": "0.380562",
+          "sin_2beta": "0.767767",
+          "gamma_deg": "63.864"
+        },
+        {
+          "subset_sigma": "(1,0,0,1)",
+          "delta_sigma": -2,
+          "globally_positive_all_v_gt_0": false,
+          "satisfies_f16_2cu_eq_au": false,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": false,
+          "V_us_lambda": "0.216832",
+          "V_cb": "0.040685",
+          "V_ub": "0.00391349",
+          "V_td": "0.00785766",
+          "J_CKM": "2.99844e-5",
+          "rho_bar": "0.197452",
+          "eta_bar": "0.385666",
+          "sin_2beta": "0.780794",
+          "gamma_deg": "62.8886"
+        },
+        {
+          "subset_sigma": "(1,0,1,0)",
+          "delta_sigma": 0,
+          "globally_positive_all_v_gt_0": false,
+          "satisfies_f16_2cu_eq_au": false,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": false,
+          "V_us_lambda": "0.226964",
+          "V_cb": "0.0400539",
+          "V_ub": "0.00387701",
+          "V_td": "0.00818458",
+          "J_CKM": "3.08701e-5",
+          "rho_bar": "0.181307",
+          "eta_bar": "0.373913",
+          "sin_2beta": "0.755788",
+          "gamma_deg": "64.1316"
+        },
+        {
+          "subset_sigma": "(1,0,1,1)",
+          "delta_sigma": -1,
+          "globally_positive_all_v_gt_0": false,
+          "satisfies_f16_2cu_eq_au": false,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": false,
+          "V_us_lambda": "0.22696",
+          "V_cb": "0.0406631",
+          "V_ub": "0.00402432",
+          "V_td": "0.00823936",
+          "J_CKM": "3.22505e-5",
+          "rho_bar": "0.192003",
+          "eta_bar": "0.37903",
+          "sin_2beta": "0.76898",
+          "gamma_deg": "63.1348"
+        },
+        {
+          "subset_sigma": "(1,1,0,0)",
+          "delta_sigma": 0,
+          "globally_positive_all_v_gt_0": false,
+          "satisfies_f16_2cu_eq_au": true,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": false,
+          "V_us_lambda": "0.216834",
+          "V_cb": "0.0416302",
+          "V_ub": "0.00383154",
+          "V_td": "0.00817106",
+          "J_CKM": "3.05336e-5",
+          "rho_bar": "0.176515",
+          "eta_bar": "0.375134",
+          "sin_2beta": "0.754512",
+          "gamma_deg": "64.8012"
+        },
+        {
+          "subset_sigma": "(1,1,0,1)",
+          "delta_sigma": -1,
+          "globally_positive_all_v_gt_0": false,
+          "satisfies_f16_2cu_eq_au": true,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": false,
+          "V_us_lambda": "0.21683",
+          "V_cb": "0.0422178",
+          "V_ub": "0.00397335",
+          "V_td": "0.00822244",
+          "J_CKM": "3.1859e-5",
+          "rho_bar": "0.186745",
+          "eta_bar": "0.380612",
+          "sin_2beta": "0.767838",
+          "gamma_deg": "63.8654"
+        },
+        {
+          "subset_sigma": "(1,1,1,0)",
+          "delta_sigma": 1,
+          "globally_positive_all_v_gt_0": true,
+          "satisfies_f16_2cu_eq_au": true,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": false,
+          "V_us_lambda": "0.226962",
+          "V_cb": "0.0416102",
+          "V_ub": "0.00393738",
+          "V_td": "0.00856925",
+          "J_CKM": "3.28264e-5",
+          "rho_bar": "0.171113",
+          "eta_bar": "0.368472",
+          "sin_2beta": "0.742374",
+          "gamma_deg": "65.0905"
+        },
+        {
+          "subset_sigma": "(1,1,1,1)",
+          "delta_sigma": 0,
+          "globally_positive_all_v_gt_0": false,
+          "satisfies_f16_2cu_eq_au": true,
+          "satisfies_n64_Q_cd_eq_q3sq_ausq": false,
+          "V_us_lambda": "0.226958",
+          "V_cb": "0.0421964",
+          "V_ub": "0.00408452",
+          "V_td": "0.0086225",
+          "J_CKM": "3.42595e-5",
+          "rho_bar": "0.181319",
+          "eta_bar": "0.373962",
+          "sin_2beta": "0.755859",
+          "gamma_deg": "64.1331"
+        }
+      ]
+    },
+    "honest_status_classification": {
+      "F9": "Open (narrowed further): all 4 continuous parameters collapse to 0 via H_5(q) + N64 |Q|; out of 2^4=16 ribbon-dressing subsets, global positivity kills 11/16 (including uniform, up-only, down-only, 1-2-only, 2-3-only, and unframed); F16's 2c_u=a_u lock uniquely forces sigma_ad=1 and sigma_cd=0 (leaving only (0,0,1,0) and (1,1,1,0)); N64 |Q|-invariance of c_d=[3]_q^2 a_u^2 uniquely isolates (0,0,1,0). Dynamical derivation of the single remaining binary choice sigma_au in {0,1} remains open.",
+      "F10": "Open (symmetry-protection question resolved): exact mu-tau / S_5 / A_4 symmetry protection of the surviving binary pair (A, B) is formally falsified (strict O((v-1)^2) reactor split for all v > 1, octant-mirror defect +0.0113, same-sign cos delta_CP < 0 on both). Dynamical selection between (k_e=0, +full) and (k_e=+1, -half) remains open and pre-registered as an opposite-sign (sin^2 theta_23 - 1/2) sin delta_CP falsifier for DUNE & Hyper-K."
+    },
+    "diagnostic_pulls_vs_comparison_boundary": {
+      "F9_canonical_0010_vs_PDG2024_sigma": {
+        "V_us_lambda": "1.37463",
+        "A_wolfenstein": "-2.74287",
+        "V_ub": "0.643361",
+        "V_cb": "-2.23069",
+        "V_td": "-2.21383",
+        "J_CKM": "-0.476137",
+        "rho_bar": "1.93901",
+        "eta_bar": "2.07686",
+        "alpha_deg": "1.6871",
+        "beta_deg": "2.65484",
+        "gamma_deg": "-0.486895",
+        "sin_2beta": "3.24985"
+      },
+      "F9_linear_h_1110_vs_PDG2024_sigma": {
+        "V_us_lambda": "2.87111",
+        "V_ub": "2.28198",
+        "V_cb": "-0.278213",
+        "V_td": "-0.0565829",
+        "J_CKM": "1.35096"
+      },
+      "F10_branch_A_upper_vs_NuFIT60_IC24_NO_sigma": {
+        "sin2_theta13": "0.732668",
+        "sin2_theta12": "-0.740407",
+        "sin2_theta23": "5.14014",
+        "delta_CP_deg": "1.1289"
+      },
+      "F10_branch_B_lower_vs_NuFIT60_IC24_NO_sigma": {
+        "sin2_theta13": "0.814327",
+        "sin2_theta12": "-0.97489",
+        "sin2_theta23": "-0.945257",
+        "delta_CP_deg": "1.14789"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "All PDG 2024 CKM unitarity-triangle fits and NuFIT 6.0 IC24 PMNS global-fit parameters are strictly isolated comparison targets and never enter QOU zero-fit derivations or assertions.",
+      "targets": {
+        "pdg2024_ckm_lambda": {
+          "value": "0.22501",
+          "uncertainty": "0.00068",
+          "units": "dimensionless",
+          "citation": "Particle Data Group (Navas et al.), Phys. Rev. D 110, 030001 (2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "pdg2024_ckm_A": {
+          "value": "0.826",
+          "uncertainty": "0.015",
+          "units": "dimensionless",
+          "citation": "Particle Data Group (Navas et al.), Phys. Rev. D 110, 030001 (2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "pdg2024_ckm_rhobar": {
+          "value": "0.1591",
+          "uncertainty": "0.0094",
+          "units": "dimensionless",
+          "citation": "Particle Data Group (Navas et al.), Phys. Rev. D 110, 030001 (2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "pdg2024_ckm_etabar": {
+          "value": "0.3523",
+          "uncertainty": "0.0073",
+          "units": "dimensionless",
+          "citation": "Particle Data Group (Navas et al.), Phys. Rev. D 110, 030001 (2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "pdg2024_ckm_J_CP": {
+          "value": "3.08e-5",
+          "uncertainty": "0.15e-5",
+          "units": "dimensionless",
+          "citation": "Particle Data Group (Navas et al.), Phys. Rev. D 110, 030001 (2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "pdg2024_ckm_Vub": {
+          "value": "0.003732",
+          "uncertainty": "0.000090",
+          "units": "dimensionless",
+          "citation": "Particle Data Group (Navas et al.), Phys. Rev. D 110, 030001 (2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "pdg2024_ckm_Vcb": {
+          "value": "0.04183",
+          "uncertainty": "0.00079",
+          "units": "dimensionless",
+          "citation": "Particle Data Group (Navas et al.), Phys. Rev. D 110, 030001 (2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "pdg2024_ckm_Vtd": {
+          "value": "0.00858",
+          "uncertainty": "0.00019",
+          "units": "dimensionless",
+          "citation": "Particle Data Group (Navas et al.), Phys. Rev. D 110, 030001 (2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "pdg2024_ckm_sin2beta": {
+          "value": "0.709",
+          "uncertainty": "0.011",
+          "units": "dimensionless",
+          "citation": "Particle Data Group (Navas et al.), Phys. Rev. D 110, 030001 (2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "pdg2024_ckm_alpha_deg": {
+          "value": "84.1",
+          "uncertainty": "4.5",
+          "units": "degrees",
+          "citation": "Particle Data Group (Navas et al.), Phys. Rev. D 110, 030001 (2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "pdg2024_ckm_beta_deg": {
+          "value": "22.29",
+          "uncertainty": "0.67",
+          "units": "degrees",
+          "citation": "Particle Data Group (Navas et al.), Phys. Rev. D 110, 030001 (2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "pdg2024_ckm_gamma_deg": {
+          "value": "65.7",
+          "uncertainty": "3.0",
+          "units": "degrees",
+          "citation": "Particle Data Group (Navas et al.), Phys. Rev. D 110, 030001 (2024)",
+          "role": "experimental_comparison_target_only"
+        },
+        "nufit60_ic24_NO_sin2_theta12": {
+          "value": "0.308",
+          "uncertainty": "0.012",
+          "units": "dimensionless",
+          "citation": "Esteban, Gonzalez-Garcia, Maltoni, Martinez-Soler, Pinheiro & Schwetz, JHEP 12 (2024) 216 [arXiv:2410.05380] (NuFIT 6.0 IC24 NO)",
+          "role": "experimental_comparison_target_only"
+        },
+        "nufit60_ic24_NO_sin2_theta13": {
+          "value": "0.02215",
+          "uncertainty": "0.00058",
+          "units": "dimensionless",
+          "citation": "Esteban et al., JHEP 12 (2024) 216 [arXiv:2410.05380] (NuFIT 6.0 IC24 NO)",
+          "role": "experimental_comparison_target_only"
+        },
+        "nufit60_ic24_NO_sin2_theta23": {
+          "value": "0.470",
+          "uncertainty": "0.017",
+          "units": "dimensionless",
+          "citation": "Esteban et al., JHEP 12 (2024) 216 [arXiv:2410.05380] (NuFIT 6.0 IC24 NO; upper-octant local min 0.562)",
+          "role": "experimental_comparison_target_only"
+        },
+        "nufit60_ic24_NO_delta_CP_deg": {
+          "value": "212",
+          "uncertainty": "41",
+          "units": "degrees",
+          "citation": "Esteban et al., JHEP 12 (2024) 216 [arXiv:2410.05380] (NuFIT 6.0 IC24 NO)",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    },
+    "dual_engine_verification": {
+      "max_algebraic_and_ut_residual": "7.90051142189e-110",
+      "max_mpmath_vs_flint_rel_diff": "1.16467915571e-109"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

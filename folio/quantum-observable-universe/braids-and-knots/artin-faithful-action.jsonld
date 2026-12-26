@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-artin-faithful-action",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:artin-faithful-action",
+  "kind": "proposition",
+  "title": "Artin's theorem: the braid group acts faithfully on the free group",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-braid-group"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-artin-faithful-action"
+  ],
+  "cites": [
+    "references/artin1925"
+  ],
+  "tags": [
+    "braid-group",
+    "free-group",
+    "artin-action",
+    "faithful",
+    "combing",
+    "word-problem"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BraidWordEquality.artin_theorem",
+  "text": "artin-faithful-action.md",
+  "provenance": "authored"
+}

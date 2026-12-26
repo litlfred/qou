@@ -203,10 +203,12 @@ def _n_v_ew_at(q: mpf) -> mpf:
     (QOU.StandardModel.ElectroweakBringSchwingerBridge):
     1/alpha_v = T_EW(q) + sigma * alpha_v * H(q) * (1 - h^2 * alpha_v), h = q - 1/q, the corpus
     skein contraction (owner ruling 2026-12-18; the former c = hbar_q^2 is excluded).
-    Loop sign sigma = +1, the electromagnetic sign (owner ruling 2026-12-19; Lean `ewLoopSign`).
-    Newton from 1/T_EW converges to the root in the window (0, 2/T_EW), which is unique there;
-    with sigma = +1 the cubic has a second positive root far outside it."""
-    sigma: mpf = mpf(1)
+    Loop sign sigma = -1, custodial SU(2)_L x SU(2)_R bidoublet closure (owner ruling
+    2026-12-24 22:35Z, "promote the σ = -1 custodial"; Lean `ewLoopSign` and
+    `QOU.StandardModel.ElectroweakVevCustodialClosure` PR #18917).
+    With sigma = -1 the characteristic cubic is strictly increasing globally and Newton from
+    1/T_EW converges to the globally unique positive root."""
+    sigma: mpf = mpf(-1)
     h_skein: mpf = q - mpf(1) / q
     q2: mpf = _q_int(2, q)
     t_ew: mpf = q * _q_int(4, q) * _q_int(6, q) * _q_int(8, q) * (q2 / mpf(2)) + mpf(1) / mp.pi
@@ -467,7 +469,7 @@ def compute_master_atlas() -> dict[str, Any]:
         sigma_qmu: mpf = abs(dq_drmu) * sigma_rmu
         dq_mu_minus_p: mpf = q_mu - q_p
 
-        trunc_floor: mpf = mpf("1e-80")
+        precision_floor: mpf = mpf("1e-80")
 
         def eval_obs(
             key: str,
@@ -490,7 +492,7 @@ def compute_master_atlas() -> dict[str, Any]:
                 (d_me * sigma_me) ** 2
                 + (d_q * sigma_qp) ** 2
                 + (d_mpi * sigma_mpi_pm) ** 2
-                + trunc_floor ** 2
+                + precision_floor ** 2
             )
             delta: mpf = mpf(0) if is_calibration_pin else (o_pred - o_exp)
             roundtrip_delta: mpf = o_pred - o_exp

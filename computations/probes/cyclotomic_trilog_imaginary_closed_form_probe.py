@@ -68,9 +68,9 @@ def main() -> int:
         max_residue = max(max_residue, residue)
         results.append({
             "n": n,
-            "Im_Li3_zeta_n_direct": float(im_li3),
-            "closed_form_value": float(closed),
-            "residue": float(residue),
+            "Im_Li3_zeta_n_direct": mp.nstr(im_li3, 30),
+            "closed_form_value": mp.nstr(closed, 30),
+            "residue": mp.nstr(residue, 30),
             "Tate_rational_form":
                 f"({n - 1})({n - 2}) π³ / (3 · {n}³)",
         })
@@ -89,12 +89,12 @@ def main() -> int:
         .set_content_block(
             "prop:cyclotomic-trilog-imaginary-closed-form")
         .add_parameter("n_range_tested", "1..12")
-        .add_parameter("max_residue", float(max_residue))
+        .add_parameter("max_residue", mp.nstr(max_residue, 30))
         .add_data("per_n_results", results)
         .add_assertion(
             name="im_li3_zeta_n_closed_form_all_n_1_to_12",
             computed=max_residue,
-            expected=0.0,
+            expected=0,
             tolerance=1e-40,
             unit=(
                 "max over n ∈ {1, …, 12} of "
@@ -114,9 +114,9 @@ def main() -> int:
     print(f"{'n':<4} {'Im Li_3(ζ_n)':<25} {'(n-1)(n-2)π³/(3n³)':<25} {'residue':<12}")
     for r in results:
         print(f"  {r['n']:<2}   "
-              f"{r['Im_Li3_zeta_n_direct']:<25.20f} "
-              f"{r['closed_form_value']:<25.20f} "
-              f"{r['residue']:<12.2e}")
+              f"{float(mpf(r['Im_Li3_zeta_n_direct'])):<25.20f} "
+              f"{float(mpf(r['closed_form_value'])):<25.20f} "
+              f"{float(mpf(r['residue'])):<12.2e}")
     print()
     print(f"max residue across n = 1…12: {float(max_residue):.2e}")
     return 0

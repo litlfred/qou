@@ -11,7 +11,7 @@ Audit & Pre-registration:
 
 STRICT DISCIPLINE
 -----------------
-- mpmath at 80 dps (mp.mp.dps = 80), zero float64, sympy exact symbolic identities over Q(q).
+- mpmath at 80 dps (scoped working precision), zero float64, sympy exact symbolic identities over Q(q).
 - Zero fitted parameters (CAL-1 m_e and substrate q_0 only).
 - Cross-anchor q0_comparison at BOTH proton (q_p = q_at(80)) and muon (q_mu = q_muon_at(80)) pins,
   with analytic logarithmic q-sensitivity d(ln m_nu)/d(ln q) cross-checked against finite differences
@@ -40,7 +40,6 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from exact_algebraic import schwinger_branch  # noqa: E402
 
-mp.mp.dps = 80
 
 from q_parameter import Q_50_DIGIT_STR, q_at, q_muon_at  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
@@ -258,8 +257,12 @@ def evaluate_pin(
 
 
 def main() -> int:
+    with mp.workdps(max(WORKING_DPS, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     t0 = time.time()
-    mp.mp.dps = WORKING_DPS
 
     q_proton = q_at(WORKING_DPS)
     q_muon = q_muon_at(WORKING_DPS)

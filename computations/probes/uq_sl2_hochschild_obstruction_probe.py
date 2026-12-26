@@ -35,7 +35,6 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 WORK_DPS = int(os.environ.get("QOU_COMPUTE_DPS", "110"))
 OUT_DPS = 85
-mp.dps = WORK_DPS
 
 
 def _zeros(r: int, c: int) -> mp.matrix:
@@ -138,7 +137,11 @@ def _numerical_rank(mat: mp.matrix, tol: mp.mpf) -> int:
 
 
 def main() -> int:
-    mp.dps = WORK_DPS
+    with mp.workdps(max(WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = q_at(WORK_DPS)
     qinv = mp.mpf(1) / q0
     dq = q0 - qinv

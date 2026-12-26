@@ -18,8 +18,9 @@ from pathlib import Path
 
 import mpmath as mp
 
-EXPECT_C = {"T": mp.mpf("-1.769"), "3He": mp.mpf("-1.405")}   # convention C, history
-TOL = mp.mpf("1e-9")                                           # MeV
+with mp.workdps(max(50, mp.mp.dps)):
+    EXPECT_C = {"T": mp.mpf("-1.769"), "3He": mp.mpf("-1.405")}   # convention C, history
+    TOL = mp.mpf("1e-9")                                           # MeV
 SOURCE = "computations/deltalambda/convention-systematic-audit.witness.json"
 
 

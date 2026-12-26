@@ -40,8 +40,8 @@ Ref: conj:depth-stratified-frobenius-reciprocity.md
 -/
 
 import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
@@ -59,7 +59,7 @@ namespace QOU.BraidKnot
 
     §7c: the FR-pullback weight algebra below is pure field arithmetic
     (a `dim_q²·χ / ([n]_q!·Z)` ratio), so it is stated over a generic
-    `{R : Type*} [Field R]`. This module is now wholly on the algebraic
+    `{R : Type*} [CommRing R]`. This module is now wholly on the algebraic
     side of the substrate→archimedean wall: the empirical decimal
     *variance records* (ordered `ℝ` literals) that used to sit further
     down have been split out into the sibling
@@ -83,9 +83,9 @@ noncomputable def chirality_ideal_4_1 {R : Type*} [CommRing R] : DistinguishedKn
     dim_q²(λ) / [n]_q!.  Defined unconditionally as a closed-form
     placeholder; downstream code parametrises by the actual
     partition data. -/
-noncomputable def uniformWedderburnWeight {R : Type*} [Field R]
+noncomputable def uniformWedderburnWeight {R : Type*} [CommRing R]
     (dim_q_sq : R) (n_q_fact : R) : R :=
-  dim_q_sq / n_q_fact
+  dim_q_sq * Ring.inverse n_q_fact
 
 /-- The FR-pulled-back Wedderburn weight at depth k:
     dim_q²(λ) · χ^λ(e_{K_k*}) / ([n]_q! · Z_normalization)
@@ -96,36 +96,37 @@ noncomputable def uniformWedderburnWeight {R : Type*} [Field R]
     Verifiable identity: when χ^λ(e_K) = 1 (trivial projector,
     i.e. K is "transparent"), the FR weight reduces to the
     uniform weight times the depth-sum reciprocal. -/
-noncomputable def frPulledBackWeight {R : Type*} [Field R]
+noncomputable def frPulledBackWeight {R : Type*} [CommRing R]
     (dim_q_sq : R) (n_q_fact : R)
     (chi_lambda_eK : R) (z_normalization : R) : R :=
-  dim_q_sq * chi_lambda_eK / (n_q_fact * z_normalization)
+  dim_q_sq * chi_lambda_eK * Ring.inverse (n_q_fact * z_normalization)
 
 /-- Special case: when the projector character χ^λ(e_K) = 1
     uniformly across the depth stratum (the "transparent"
     projector limit), and Z_normalization = 1 (single-block
     stratum), the FR weight equals the uniform weight.
     **Verified** unconditionally. -/
-theorem fr_weight_transparent_reduces_to_uniform {R : Type*} [Field R]
-    (dim_q_sq n_q_fact : R) (hf : n_q_fact ≠ 0) :
+theorem fr_weight_transparent_reduces_to_uniform {R : Type*} [CommRing R]
+    (dim_q_sq n_q_fact : R) :
     frPulledBackWeight dim_q_sq n_q_fact 1 1 =
       uniformWedderburnWeight dim_q_sq n_q_fact := by
-  unfold frPulledBackWeight uniformWedderburnWeight
-  field_simp
+  simp only [frPulledBackWeight, uniformWedderburnWeight, mul_one]
 
 /-- The FR weight normalisation: if Z_norm = Σ dim_q²(μ) χ^μ(e_K)
     for μ in a depth stratum, then summing the FR weights over
     that stratum gives 1 (after the dim_q² · χ^μ(e_K) / n_q_fact
     normalisation). Stated as a structural property of the
     Z_normalization choice. -/
-theorem fr_weight_normalised {R : Type*} [Field R]
+theorem fr_weight_normalised {R : Type*} [CommRing R]
     (dim_q_sq n_q_fact chi_lambda_eK z_normalization : R)
-    (hf : n_q_fact ≠ 0) (hz : z_normalization ≠ 0) :
+    (hz : IsUnit z_normalization) :
     z_normalization *
       frPulledBackWeight dim_q_sq n_q_fact chi_lambda_eK z_normalization =
-      dim_q_sq * chi_lambda_eK / n_q_fact := by
+      dim_q_sq * chi_lambda_eK * Ring.inverse n_q_fact := by
   unfold frPulledBackWeight
-  field_simp
+  rw [Ring.mul_inverse_rev]
+  linear_combination
+    dim_q_sq * chi_lambda_eK * Ring.inverse n_q_fact * Ring.mul_inverse_cancel _ hz
 
 /-- The DepthStratifiedFrobeniusReciprocity conjecture as a class.
 
@@ -165,7 +166,7 @@ class DepthStratifiedFrobeniusReciprocity (R : Type*) [CommRing R] where
     the generated name `instDepthStratifiedFrobeniusReciprocity`.
 
     Callers name it: `letI := depthStratifiedFR_chiralityIdeal R`. -/
-noncomputable def depthStratifiedFR_chiralityIdeal (R : Type*) [Field R] :
+noncomputable def depthStratifiedFR_chiralityIdeal (R : Type*) [CommRing R] :
     DepthStratifiedFrobeniusReciprocity R where
   knot_ideal_at_k k _h := match k with
     | 3 => chirality_ideal_4_1
@@ -177,40 +178,41 @@ noncomputable def depthStratifiedFR_chiralityIdeal (R : Type*) [Field R] :
 /-! ## Properties of the chirality ideal at k = 3 -/
 
 /-- The chirality ideal at k = 3 is labelled "4_1". -/
-theorem chirality_ideal_4_1_label {R : Type*} [Field R] :
+theorem chirality_ideal_4_1_label {R : Type*} [CommRing R] :
     (chirality_ideal_4_1 (R := R)).knot_label = "4_1" := by
   rfl
 
 /-- The chirality ideal at k = 3 has central projector value 1
     (placeholder; the full Hecke-algebra projector requires the
     q-Hecke representation infrastructure). -/
-theorem chirality_ideal_4_1_value {R : Type*} [Field R] :
+theorem chirality_ideal_4_1_value {R : Type*} [CommRing R] :
     (chirality_ideal_4_1 (R := R)).central_projector_value = 1 := by
   rfl
 
 /-! ## FR-weight algebraic properties -/
 
 /-- The FR-pulled-back weight scales linearly in χ^λ(e_K). -/
-theorem fr_weight_chi_scale {R : Type*} [Field R]
-    (dim_q_sq n_q_fact chi_lambda_eK z_normalization c : R)
-    (hf : n_q_fact ≠ 0) (hz : z_normalization ≠ 0) :
+theorem fr_weight_chi_scale {R : Type*} [CommRing R]
+    (dim_q_sq n_q_fact chi_lambda_eK z_normalization c : R) :
     frPulledBackWeight dim_q_sq n_q_fact (c * chi_lambda_eK) z_normalization =
       c * frPulledBackWeight dim_q_sq n_q_fact chi_lambda_eK z_normalization := by
   unfold frPulledBackWeight
-  field_simp
+  ring
 
 /-- The FR-pulled-back weight is invariant under simultaneous
     rescaling of dim_q_sq and z_normalization by the same factor
     (homogeneity of the ratio).
 
     Provable directly via field arithmetic. -/
-theorem fr_weight_homogeneous {R : Type*} [Field R]
+theorem fr_weight_homogeneous {R : Type*} [CommRing R]
     (dim_q_sq n_q_fact chi_lambda_eK z_normalization c : R)
-    (hf : n_q_fact ≠ 0) (hz : z_normalization ≠ 0) (hc : c ≠ 0) :
+    (hc : IsUnit c) :
     frPulledBackWeight (c * dim_q_sq) n_q_fact chi_lambda_eK (c * z_normalization) =
       frPulledBackWeight dim_q_sq n_q_fact chi_lambda_eK z_normalization := by
   unfold frPulledBackWeight
-  field_simp
+  rw [mul_left_comm n_q_fact c, Ring.mul_inverse_rev c]
+  linear_combination dim_q_sq * chi_lambda_eK * Ring.inverse (n_q_fact * z_normalization) *
+    Ring.mul_inverse_cancel _ hc
 
 /-! ## Empirical variance records — moved to the archimedean sibling
 
@@ -218,6 +220,6 @@ The measured decimal variance scoreboards (`fr_simpler_forms_variance_records`,
 `variance_ordering_records`) live in
 `QOU.BraidKnot.DepthStratifiedFrobeniusReciprocityVariance`. They are ordered
 comparisons of `ℝ` literals, so per §7c they belong on the archimedean side of
-the wall rather than in this generic-`[Field R]` module. -/
+the wall rather than in this generic-`[CommRing R]` module. -/
 
 end QOU.BraidKnot

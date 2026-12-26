@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ihara1966",
+  "type": "article-journal",
+  "title": "On discrete subgroups of the two by two projective linear group over p-adic fields",
+  "author": [
+    {
+      "family": "Ihara",
+      "given": "Yasutaka"
+    }
+  ],
+  "container-title": "Journal of the Mathematical Society of Japan",
+  "issued": {
+    "date-parts": [
+      [
+        1966
+      ]
+    ]
+  },
+  "volume": "18",
+  "issue": "3",
+  "page": "219-235",
+  "DOI": "10.2969/jmsj/01830219",
+  "URL": "https://doi.org/10.2969/jmsj/01830219"
+}

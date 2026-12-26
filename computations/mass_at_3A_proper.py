@@ -1475,7 +1475,7 @@ def phi_q_safe(z_val: float, *, q: float = Q0_PROTON, cap_frac: float = 0.98,
 
 
 def log_phi_q(z_val: float, *, q: float = Q0_PROTON,
-                cap_frac: float = 0.9999, max_k: int = 2000) -> float:
+                cap_frac: float = 1 - 1e-4, max_k: int = 2000) -> float:
     """log Φ_q(|z|) = −Σ_k log(1 − q^{−k} |z|).
 
     Finite for |z| < q (cap prevents log(0)).  Useful for numerical

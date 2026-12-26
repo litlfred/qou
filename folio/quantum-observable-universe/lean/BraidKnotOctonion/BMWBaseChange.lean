@@ -18,7 +18,7 @@ namespace QOU.KohnoBCD.BMWTensor
 
 open TensorProduct HeckeTemperleyLieb.YangBaxterBraidAction PairExtension RMatrixBraid
 
-universe u
+universe u v
 
 /-! ### The algebra -/
 
@@ -91,7 +91,7 @@ end Algebra
 
 section Powers
 
-variable {K L V V' : Type u} [CommRing K] [CommRing L] {σ : K →+* L} [AddCommGroup V] [Module K V]
+variable {K V : Type u} {L V' : Type v} [CommRing K] [CommRing L] {σ : K →+* L} [AddCommGroup V] [Module K V]
   [AddCommGroup V'] [Module L V'] (j : V →ₛₗ[σ] V')
 
 /-- `V^{⊗n} → V'^{⊗n}`, semilinear. -/
@@ -102,7 +102,7 @@ noncomputable def baseMap : (n : ℕ) → (TPow K V n →ₛₗ[σ] TPow L V' n)
 variable {j}
 
 lemma span_map {W V : Type u} [AddCommGroup W] [Module K W] [AddCommGroup V] [Module K V]
-    {W' V' : Type u} [AddCommGroup W'] [Module L W'] [AddCommGroup V'] [Module L V']
+    {W' V' : Type v} [AddCommGroup W'] [Module L W'] [AddCommGroup V'] [Module L V']
     {f : W →ₛₗ[σ] W'} {g : V →ₛₗ[σ] V'} (hf : Submodule.span L (Set.range f) = ⊤)
     (hg : Submodule.span L (Set.range g) = ⊤) :
     Submodule.span L (Set.range (TensorProduct.map f g)) = ⊤ := by
@@ -121,7 +121,7 @@ lemma span_baseMap (hj : Submodule.span L (Set.range j) = ⊤) :
   | 0 => (Ideal.eq_top_iff_one _).mpr (Submodule.subset_span ⟨(1 : K), map_one σ⟩)
   | n + 1 => span_map (span_baseMap hj n) hj
 
-lemma last_map {W W' : Type u} [AddCommGroup W] [Module K W] [AddCommGroup W'] [Module L W']
+lemma last_map {W : Type u} {W' : Type v} [AddCommGroup W] [Module K W] [AddCommGroup W'] [Module L W']
     (f : W →ₛₗ[σ] W') {c : Module.End K (V ⊗[K] V)} {c' : Module.End L (V' ⊗[L] V')}
     (h : ∀ p, c' (TensorProduct.map j j p) = TensorProduct.map j j (c p)) (u) :
     last W' c' (TensorProduct.map (TensorProduct.map f j) j u) =
@@ -139,7 +139,7 @@ lemma last_map {W W' : Type u} [AddCommGroup W] [Module K W] [AddCommGroup W'] [
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul w p => rw [last_assoc_symm, key, key, last_assoc_symm, h]
 
-lemma ext1_map {W W' : Type u} [AddCommGroup W] [Module K W] [AddCommGroup W'] [Module L W']
+lemma ext1_map {W : Type u} {W' : Type v} [AddCommGroup W] [Module K W] [AddCommGroup W'] [Module L W']
     (f : W →ₛₗ[σ] W') {a : Module.End K W} {a' : Module.End L W'} (h : ∀ w, a' (f w) = f (a w))
     (u : W ⊗[K] V) :
     ext1 V' W' a' (TensorProduct.map f j u) = TensorProduct.map f j (ext1 V W a u) := by
@@ -163,7 +163,7 @@ end Powers
 
 section Vector
 
-variable {K L : Type u} [CommRing K] [CommRing L] {σ : K →+* L} {N : ℕ}
+variable {K : Type u} {L : Type v} [CommRing K] [CommRing L] {σ : K →+* L} {N : ℕ}
 
 variable (σ N) in
 /-- `K^N → L^N`, coordinatewise. -/

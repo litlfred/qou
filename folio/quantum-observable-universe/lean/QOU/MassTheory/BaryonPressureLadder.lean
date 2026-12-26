@@ -36,10 +36,12 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- `(q − q⁻¹)² = P(P + 4)` with `P = q + q⁻¹ − 2`, for `q · qi = 1`. -/
-theorem h_sq_eq_pressure (q qi : R) (h : q * qi = 1) :
-    (q - qi) ^ 2 = (q + qi - 2) * ((q + qi - 2) + 4) := by
-  linear_combination (-4 : R) * h
+/-- `h² = P(P + 4)` with `P = δ − 2`, on the vacuum ring: for `δ = [2]` and any `h` with
+`h² = δ² − 4`. At `δ = q + q⁻¹`, `h = q − q⁻¹` (`q · qi = 1`) this is
+`(q − q⁻¹)² = P(P + 4)`; no chiral root is needed. -/
+theorem h_sq_eq_pressure (δ h : R) (hh : h ^ 2 = δ ^ 2 - 4) :
+    h ^ 2 = (δ - 2) * ((δ - 2) + 4) := by
+  linear_combination hh
 
 /-- The quantum pressure is a perfect square over `q`: `q · P = (q − 1)²`. -/
 theorem q_mul_pressure (q qi : R) (h : q * qi = 1) :

@@ -95,14 +95,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 DPS = 40
-mp.mp.dps = DPS
 Q0_STR = "1.1099785827513808075916690956107688798744991218736"
-Q0 = mp.mpf(Q0_STR)
-from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-M_E = +_CODATA_M_E
-E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)
-STRANDS_PER_NUCLEON = 3
-PEAK_B_OVER_A = mp.mpf("8.794555")          # measured, A = 62; see qbeta_strand_multiplicity
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf(Q0_STR)
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    M_E = +_CODATA_M_E
+    E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)
+    STRANDS_PER_NUCLEON = 3
+    PEAK_B_OVER_A = mp.mpf("8.794555")          # measured, A = 62; see qbeta_strand_multiplicity
 
 
 def _head_sha() -> str:
@@ -133,6 +133,11 @@ def _family(q):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 

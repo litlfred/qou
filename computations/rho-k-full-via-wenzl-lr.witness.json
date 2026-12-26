@@ -1,15 +1,15 @@
 {
   "engine": "rust+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T16:57:36.773087+00:00",
-  "commitSha": "2a095cc44df17214b60329489f52ef4f191dec04",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T07:38:05.818785+00:00",
+  "commitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
   "assertions": [],
   "allPassed": true,
   "durationMs": 0,
   "computation": "rho-k-full-via-wenzl-lr",
   "scriptFile": "rho_k_full_via_wenzl_lr.py",
-  "scriptHash": "a4e4d32cf497",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "ceae58df29b5",
+  "scriptCommitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,15 +17,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -38,16 +35,16 @@
   "derivation_inputs": {
     "upstream_witness_hashes": [
       {
-        "path": "/home/claude/qou/computations/y-lambda-at-q0.witness.json",
-        "sha256": "0bef1ba9a702fb5d7f1ed92bc20209ccf98b139e5b3181fbf27b616220901564",
-        "bytes": 48464,
-        "commitSha": "14f16b7d05582cbc533dfa96bbf9a624c728ae5d",
-        "scriptCommitSha": "268feaabe20efb85124ba6cc162a937676269fec",
-        "computedAt": "2026-09-06T06:52:46.418345+00:00"
+        "path": "/home/antigravity/worktrees/w6-gq09-assertions/computations/y-lambda-at-q0.witness.json",
+        "sha256": "3df672015f3ad4eae047acd6cc9acc5d2aa3350fd82b7189db647aae4cbd14c0",
+        "bytes": 48429,
+        "commitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+        "scriptCommitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+        "computedAt": "2026-12-23T00:41:26.634322+00:00"
       }
     ],
     "calibration_anchors": {
-      "Q_0": "1.1099785827513808",
+      "Q_0": "1.1099785827513808075916690956107688798744991218736",
       "note": "q_0 is the CAL-2 substrate parameter; no other calibration enters this consumer."
     }
   },
@@ -58,456 +55,28 @@
       "Z": 1,
       "N": 1,
       "n_strands": 6,
-      "n_partitions": 11,
-      "averaging_denominator": 16,
-      "factor_labels": [
-        "p",
-        "n"
-      ],
-      "tr_M_q0_mp30dps": "0.0474802269700617748302524664249",
-      "abs_tr_M_q0_mp30dps": "0.0474802269700617748302524664249",
-      "chi_lambda_table_top10": [
-        {
-          "lambda": [
-            6
-          ],
-          "chi_q0": "2.02571587193",
-          "y_q0": "0.115324224902",
-          "contribution_q0": "0.233614112802"
-        },
-        {
-          "lambda": [
-            5,
-            1
-          ],
-          "chi_q0": "3.77879306821",
-          "y_q0": "0.0789529624759",
-          "contribution_q0": "0.298346907319"
-        },
-        {
-          "lambda": [
-            4,
-            2
-          ],
-          "chi_q0": "4.15715220705",
-          "y_q0": "0.046032434692",
-          "contribution_q0": "0.191363837476"
-        },
-        {
-          "lambda": [
-            4,
-            1,
-            1
-          ],
-          "chi_q0": "-22.6219795322",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            3,
-            3
-          ],
-          "chi_q0": "2.40407501076",
-          "y_q0": "0.015123810098",
-          "contribution_q0": "0.0363587739242"
-        },
-        {
-          "lambda": [
-            3,
-            2,
-            1
-          ],
-          "chi_q0": "-8.32106887315",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            3,
-            1,
-            1,
-            1
-          ],
-          "chi_q0": "-35.2059210756",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            2,
-            2,
-            2
-          ],
-          "chi_q0": "72.106497522",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            2,
-            2,
-            1,
-            1
-          ],
-          "chi_q0": "61.2756331749",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            2,
-            1,
-            1,
-            1,
-            1
-          ],
-          "chi_q0": "60.8972740361",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        }
-      ],
-      "duration_ms_total": 60
+      "tr_M_q0_unavail_reason": "hecke-tr-m-wenzl-lr binary not built; build via `cargo build --release -p hecke-engine --bin hecke-tr-m-wenzl-lr` to enable this consumer"
     },
     {
       "atom": "T",
       "Z": 1,
       "N": 2,
       "n_strands": 9,
-      "n_partitions": 30,
-      "averaging_denominator": 64,
-      "factor_labels": [
-        "p",
-        "n",
-        "n"
-      ],
-      "tr_M_q0_mp30dps": "0.00895867960128340819613657304198",
-      "abs_tr_M_q0_mp30dps": "0.00895867960128340819613657304198",
-      "chi_lambda_table_top10": [
-        {
-          "lambda": [
-            9
-          ],
-          "chi_q0": "2.51818852214",
-          "y_q0": "0.0221222760303",
-          "contribution_q0": "0.0557080615831"
-        },
-        {
-          "lambda": [
-            8,
-            1
-          ],
-          "chi_q0": "8.25149753204",
-          "y_q0": "0.0166381738807",
-          "contribution_q0": "0.137289850714"
-        },
-        {
-          "lambda": [
-            7,
-            2
-          ],
-          "chi_q0": "15.3515866044",
-          "y_q0": "0.0118812632284",
-          "contribution_q0": "0.182396241421"
-        },
-        {
-          "lambda": [
-            7,
-            1,
-            1
-          ],
-          "chi_q0": "-39.3316702495",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            6,
-            3
-          ],
-          "chi_q0": "19.4300295335",
-          "y_q0": "0.00764363754438",
-          "contribution_q0": "0.14851610323"
-        },
-        {
-          "lambda": [
-            6,
-            2,
-            1
-          ],
-          "chi_q0": "-68.3527968039",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            6,
-            1,
-            1,
-            1
-          ],
-          "chi_q0": "-135.60844959",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            5,
-            4
-          ],
-          "chi_q0": "13.2203467711",
-          "y_q0": "0.00374008627682",
-          "contribution_q0": "0.0494452375333"
-        },
-        {
-          "lambda": [
-            5,
-            3,
-            1
-          ],
-          "chi_q0": "-72.7578607903",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            5,
-            2,
-            2
-          ],
-          "chi_q0": "283.487364012",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        }
-      ],
-      "duration_ms_total": 191
+      "tr_M_q0_unavail_reason": "hecke-tr-m-wenzl-lr binary not built; build via `cargo build --release -p hecke-engine --bin hecke-tr-m-wenzl-lr` to enable this consumer"
     },
     {
       "atom": "3He",
       "Z": 2,
       "N": 1,
       "n_strands": 9,
-      "n_partitions": 30,
-      "averaging_denominator": 64,
-      "factor_labels": [
-        "p",
-        "p",
-        "n"
-      ],
-      "tr_M_q0_mp30dps": "0.0119479763506836862550949352674",
-      "abs_tr_M_q0_mp30dps": "0.0119479763506836862550949352674",
-      "chi_lambda_table_top10": [
-        {
-          "lambda": [
-            9
-          ],
-          "chi_q0": "3.30101389651",
-          "y_q0": "0.0221222760303",
-          "contribution_q0": "0.0730259405984"
-        },
-        {
-          "lambda": [
-            8,
-            1
-          ],
-          "chi_q0": "10.9576309243",
-          "y_q0": "0.0166381738807",
-          "contribution_q0": "0.182314968639"
-        },
-        {
-          "lambda": [
-            7,
-            2
-          ],
-          "chi_q0": "20.527942487",
-          "y_q0": "0.0118812632284",
-          "contribution_q0": "0.243897888226"
-        },
-        {
-          "lambda": [
-            7,
-            1,
-            1
-          ],
-          "chi_q0": "-42.0046583425",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            6,
-            3
-          ],
-          "chi_q0": "26.0226066101",
-          "y_q0": "0.00764363754438",
-          "contribution_q0": "0.198907372887"
-        },
-        {
-          "lambda": [
-            6,
-            2,
-            1
-          ],
-          "chi_q0": "-73.1513079285",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            6,
-            1,
-            1,
-            1
-          ],
-          "chi_q0": "-152.858062913",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            5,
-            4
-          ],
-          "chi_q0": "17.7868399736",
-          "y_q0": "0.00374008627682",
-          "contribution_q0": "0.0665243160934"
-        },
-        {
-          "lambda": [
-            5,
-            3,
-            1
-          ],
-          "chi_q0": "-77.7432854337",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            5,
-            2,
-            2
-          ],
-          "chi_q0": "267.831983168",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        }
-      ],
-      "duration_ms_total": 123
+      "tr_M_q0_unavail_reason": "hecke-tr-m-wenzl-lr binary not built; build via `cargo build --release -p hecke-engine --bin hecke-tr-m-wenzl-lr` to enable this consumer"
     },
     {
       "atom": "4He",
       "Z": 2,
       "N": 2,
       "n_strands": 12,
-      "n_partitions": 77,
-      "averaging_denominator": 256,
-      "factor_labels": [
-        "p",
-        "p",
-        "n",
-        "n"
-      ],
-      "tr_M_q0_mp30dps": "0.00225437195312858154682284447264",
-      "abs_tr_M_q0_mp30dps": "0.00225437195312858154682284447264",
-      "chi_lambda_table_top10": [
-        {
-          "lambda": [
-            12
-          ],
-          "chi_q0": "4.10352479379",
-          "y_q0": "0.00396575801612",
-          "contribution_q0": "0.0162735863453"
-        },
-        {
-          "lambda": [
-            11,
-            1
-          ],
-          "chi_q0": "19.4130469838",
-          "y_q0": "0.00310034854941",
-          "contribution_q0": "0.060187212056"
-        },
-        {
-          "lambda": [
-            10,
-            2
-          ],
-          "chi_q0": "50.5347424519",
-          "y_q0": "0.00237044356293",
-          "contribution_q0": "0.119789754949"
-        },
-        {
-          "lambda": [
-            10,
-            1,
-            1
-          ],
-          "chi_q0": "-62.0626067433",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            9,
-            3
-          ],
-          "chi_q0": "91.6927241521",
-          "y_q0": "0.00174414167712",
-          "contribution_q0": "0.159925101682"
-        },
-        {
-          "lambda": [
-            9,
-            2,
-            1
-          ],
-          "chi_q0": "-204.202676855",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            9,
-            1,
-            1,
-            1
-          ],
-          "chi_q0": "-390.974074042",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            8,
-            4
-          ],
-          "chi_q0": "117.403696784",
-          "y_q0": "0.00119406961116",
-          "contribution_q0": "0.140188186568"
-        },
-        {
-          "lambda": [
-            8,
-            3,
-            1
-          ],
-          "chi_q0": "-378.566995746",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        },
-        {
-          "lambda": [
-            8,
-            2,
-            2
-          ],
-          "chi_q0": "616.14316056",
-          "y_q0": "0.0",
-          "contribution_q0": "0.0"
-        }
-      ],
-      "duration_ms_total": 935
+      "tr_M_q0_unavail_reason": "hecke-tr-m-wenzl-lr binary not built; build via `cargo build --release -p hecke-engine --bin hecke-tr-m-wenzl-lr` to enable this consumer"
     }
   ],
   "workplan_ref": "docs/audits/2026-05-17-1ppb-workplan-v4.md §3 Item 1 (superseded by canonical Rust route in docs/audits/2026-05-17-knot-fusion-step1-audit.md). Canonical consumer: canonical_tr_m_via_rust.py.",

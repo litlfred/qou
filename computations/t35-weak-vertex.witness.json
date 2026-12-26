@@ -1,16 +1,16 @@
 {
   "scriptFile": "t35-weak-vertex.py",
-  "engine": "python",
+  "engine": "mpmath",
   "auditOnly": "docs/audits/2026-05-05-nv-categorical-impasse.md",
   "computation": "t35-weak-vertex",
-  "timestamp": "2026-12-22T17:10:55.566631+00:00",
+  "timestamp": "2026-12-23T03:45:17.834870+00:00",
   "description": "T_{3,5} weak vertex form factor W(q) = tr_Markov((\u03c3\u2081\u03c3\u2082)\u2075) in H\u2083(q). The torus knot T_{3,5} with 10 crossings mediates the weak force. Beta decay inserts T_{3,5} at the converting quark; the 10 crossings partition into electron (3) + neutrino (0) + re-reduction (7).",
   "parameters": {
-    "q": 1.1099785827513808,
-    "q_inv": 0.9009182839557415,
-    "s_skein": 0.10438805825918152,
-    "s_squared": 0.010896866707122274,
-    "z_markov": 0.6126880371464652,
+    "q": "1.1099785827513808075916690956107688798744991218736",
+    "q_inv": "0.90091828395574149216082288248109393601474162661055",
+    "s_skein": "0.10438805825918163783311715935",
+    "s_squared": "0.0108968667071222997524919780919",
+    "z_markov": "0.612688037146465251595829863946",
     "n_strands": 3
   },
   "t35_braid": {
@@ -26,7 +26,7 @@
     "hecke_steps": 38,
     "yang_baxter_steps": 18,
     "far_comm_steps": 0,
-    "total_energy_change": 1.3157096625779967,
+    "total_energy_change": "1.315709662577996351654807",
     "word_histogram": {
       "0": 1,
       "1": 2,
@@ -35,95 +35,96 @@
     }
   },
   "reduced_element": {
-    "1": 0.08932264972933232,
-    "\u03c31": 0.23687135165230538,
-    "\u03c32": 0.2368713516523054,
-    "\u03c31\u00b7\u03c32": 0.13884304528189026,
-    "\u03c32\u00b7\u03c31": 1.13884304528189,
-    "\u03c31\u00b7\u03c32\u00b7\u03c31": 0.47495821898027324
+    "1": "0.08932264972933227675437525",
+    "\u03c31": "0.2368713516523053200660822",
+    "\u03c32": "0.2368713516523053200660822",
+    "\u03c31\u00b7\u03c32": "0.1388430452818901794281952",
+    "\u03c32\u00b7\u03c31": "1.138843045281890179428195",
+    "\u03c31\u00b7\u03c32\u00b7\u03c31": "0.4749582189802730759118774"
   },
   "weak_vertex_form_factor": {
-    "W_q": 1.1874806131459628,
-    "W_q_squared": 1.4101102065975117,
-    "s_squared": 0.010896866707122274,
-    "s_fourth": 0.00011874170403278982,
-    "ratio_W_over_s2": 108.97450111689598,
-    "ratio_W2_over_s4": 11875.441893676363
+    "W_q": "1.18748061314596264610711583008",
+    "W_q_squared": "1.41011020659751139397006503319",
+    "s_squared": "0.0108968667071222997524919780919",
+    "s_fourth": "0.000118741704032790392051423309937",
+    "ratio_W_over_s2": "108.974501116895702117225383766",
+    "ratio_W2_over_s4": "11875.4418936763026282031645744"
   },
   "crossing_budget": {
     "total": 10,
     "electron_T23": 3,
     "neutrino_K01": 0,
     "re_reduction": 7,
-    "trefoil_markov_trace": 0.8485266070590096,
+    "trefoil_markov_trace": "0.848526607059009556201749746812",
     "unknot_markov_trace": 1
   },
   "halflife_correction": {
-    "rate_ratio": 11875.441893676363,
-    "halflife_ratio": 8.42073927819475e-05,
+    "rate_ratio": "11875.4418936763026282031645744",
+    "halflife_ratio": "0.0000842073927819479347897839460738",
     "description": "Half-life correction from replacing s\u00b2 with W(q) as weak coupling. t_new = t_old \u00d7 (s\u2074/|W(q)|\u00b2)."
   },
   "corrected_predictions": [
     {
       "name": "\u00b3H",
-      "old_corr": 12.4,
-      "t35_pred": 0.001044171670496149,
-      "observed": 12.32,
+      "old_corr": "12.4",
+      "t35_pred": "0.001044171670496154391393321",
+      "observed": "12.32",
       "unit": "yr",
-      "old_ratio": 1.0064935064935066,
-      "new_ratio": 8.475419403377832e-05
+      "old_ratio": "1.006493506493506493506494",
+      "new_ratio": "0.00008475419403377876553517215"
     },
     {
       "name": "\u00b9\u2074C",
-      "old_corr": 6690,
-      "t35_pred": 0.5633474577112287,
-      "observed": 5730,
+      "old_corr": "6690.0",
+      "t35_pred": "0.5633474577112316837436546",
+      "observed": "5730.0",
       "unit": "yr",
-      "old_ratio": 1.1675392670157068,
-      "new_ratio": 9.831543764593869e-05
+      "old_ratio": "1.167539267015706806282723",
+      "new_ratio": "0.00009831543764593921182262733"
     },
     {
       "name": "\u2076\u2070Co",
-      "old_corr": 6.17,
-      "t35_pred": 0.0005195596134646161,
-      "observed": 5.2714,
+      "old_corr": "6.17",
+      "t35_pred": "0.0005195596134646187576529669",
+      "observed": "5.2714",
       "unit": "yr",
-      "old_ratio": 1.1704670486018895,
-      "new_ratio": 9.856197849994614e-05
+      "old_ratio": "1.170467048601889441135182",
+      "new_ratio": "0.00009856197849994664750407234"
     },
     {
       "name": "\u2079\u2070Sr",
-      "old_corr": 31.9,
-      "t35_pred": 0.002686215829744125,
-      "observed": 28.79,
+      "old_corr": "31.9",
+      "t35_pred": "0.002686215829744139119794108",
+      "observed": "28.79",
       "unit": "yr",
-      "old_ratio": 1.1080236193122612,
-      "new_ratio": 9.330378012310264e-05
+      "old_ratio": "1.108023619312261201806183",
+      "new_ratio": "0.00009330378012310313024640875"
     },
     {
       "name": "\u00b9\u00b3\u2077Cs",
-      "old_corr": 32.9,
-      "t35_pred": 0.002770423222526073,
-      "observed": 30.17,
+      "old_corr": "32.9",
+      "t35_pred": "0.002770423222526087054583892",
+      "observed": "30.17",
       "unit": "yr",
-      "old_ratio": 1.0904872389791183,
-      "new_ratio": 9.182708725641607e-05
+      "old_ratio": "1.090487238979118329466357",
+      "new_ratio": "0.00009182708725641654141809386"
     },
     {
       "name": "\u00b2\u00b9\u2070Bi",
-      "old_corr": 5.79,
-      "t35_pred": 0.000487560804207476,
-      "observed": 5.012,
+      "old_corr": "5.79",
+      "t35_pred": "0.000487560804207478542432849",
+      "observed": "5.012",
       "unit": "d",
-      "old_ratio": 1.1552274541101357,
-      "new_ratio": 9.727869198074142e-05
+      "old_ratio": "1.155227454110135674381484",
+      "new_ratio": "0.00009727869198074192785970651"
     }
   ],
-  "scriptHash": "10a15096feb4",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-  "computedAt": "2026-12-22T17:10:55.851607+00:00",
+  "scriptHash": "9fc80d7ebe11",
+  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
+  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
+  "computedAt": "2026-12-23T03:45:17.852659+00:00",
   "durationMs": 0,
+  "engineVersion": "mpmath 1.3.0",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

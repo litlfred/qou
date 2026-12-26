@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 # QOU.Conjectures.KnotFactorFrobeniusPairing — binding as a Markov-trace defect
 
 The **binding** carrier of `conj:knot-factor-frobenius-pairing`
-(`folio/quantum-observable-universe/mass-theory/knot-factor-frobenius-pairing.md`):
+(`folio/quantum-observable-universe/mass-archimedean-realisation/knot-factor-frobenius-pairing.md`):
 
   `B_bulk(Z, N) = E₀ · (|tr_M(W_free)| − |tr_M(W_atom)|)`.
 

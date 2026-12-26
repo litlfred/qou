@@ -350,7 +350,10 @@ def main() -> int:
 
     # ── A6. no single distance weight fits both ratios ────────────────
     print("\n  6. and no single distance weight fits both ratios")
-    L_pn, L_pp, L_nn = 0.676821592386, 0.489899384255, 0.907262265533
+    _ext_wit = json.loads((HERE.parent / "bond-extensivity-equal-weight.witness.json").read_text(encoding="utf-8"))
+    L_pn = float(_bonds_wit["data"]["bond_constants"]["L_pn"])
+    L_pp = round(float(_ext_wit["data"]["eps_bond"]["pp"]), 12)
+    L_nn = float(_bonds_wit["data"]["bond_constants"]["L_nn"])
     f_a = (L_pn / e_a - 2 * L_pn) / L_pp
     f_m = (e_m * 2 * L_pn - (L_pn + L_nn)) / (L_pn - e_m * L_pp)
     ok = abs(f_a - f_m) > 1.0 and f_m < 0

@@ -1,0 +1,19 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/MathlibExt/SiegelCovolume.lean",
+  "verdicts": {
+    "exists_isFundamentalDomain_SLZ": {
+      "hash": "b693fb6237ef",
+      "pullback": {
+        "result": "unsure",
+        "evidence": "The part on integral endomorphisms is algebra over any ring map from the integers and the last part holds for any countable subgroup and any set that meets each orbit finitely often; neither was written as a separate lemma."
+      },
+      "simpler": {
+        "result": "no",
+        "evidence": "Each block (coordinates, integral base change, cover, finiteness, selection of a fundamental domain) is used once and cites the general lemma it rests on. No shorter route was found."
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

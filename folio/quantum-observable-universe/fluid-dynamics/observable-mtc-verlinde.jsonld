@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-observable-mtc-verlinde",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:observable-mtc-verlinde",
+  "kind": "proposition",
+  "title": "Fusion rules, Verlinde formulas and the $\\mathrm{SL}_2(\\mathbb{Z})$ relations at $q = e^{i\\pi/N}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-observable-mtc-modular",
+    "papers/quantum-observable-universe/blocks/def-observable-mtc"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-observable-mtc-verlinde"
+  ],
+  "cites": [
+    "references/verlinde1988",
+    "references/turaev1994"
+  ],
+  "tags": [
+    "modular-tensor-category",
+    "root-of-unity",
+    "temperley-lieb",
+    "verlinde",
+    "s-matrix",
+    "fusion-rules"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.fusion_verlinde_sl2",
+  "text": "observable-mtc-verlinde.md",
+  "provenance": "authored"
+}

@@ -53,7 +53,11 @@ def exact_checks() -> list[tuple[str, bool]]:
 
 
 def main() -> int:
-    mp.mp.dps = 50
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     Q_BETA_CODATA = mp.mpf(Q_BETA_CODATA_STR)
     ok = True
     for name, passed in exact_checks():

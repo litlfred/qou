@@ -53,45 +53,45 @@ def _emit_witness() -> None:
     from witness_base import WitnessBuilder
     from q_parameter import Q_50_DIGIT_STR as Qs
 
-    mp.mp.dps = COMPUTE_DPS
-    eta0 = mp.log(mp.mpf(Qs))
-    tol = mp.mpf(10) ** (-(COMPUTE_DPS - 8))
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        eta0 = mp.log(mp.mpf(Qs))
+        tol = mp.mpf(10) ** (-(COMPUTE_DPS - 8))
 
-    # Torus self-validation (m = 1..5 ⇒ P_1..P_5).
-    P = [_torus_P(m, eta0) for m in range(1, 6)]
-    tau = tau_from_three(P[0], P[1], P[2])      # from P_1,P_2,P_3
-    expected = 2 * mp.cosh(2 * eta0)
-    solved_ok = abs(tau - expected) < tol
-    recur_ok = verify_recurrence(P, tau, tol)
+        # Torus self-validation (m = 1..5 ⇒ P_1..P_5).
+        P = [_torus_P(m, eta0) for m in range(1, 6)]
+        tau = tau_from_three(P[0], P[1], P[2])      # from P_1,P_2,P_3
+        expected = 2 * mp.cosh(2 * eta0)
+        solved_ok = abs(tau - expected) < tol
+        recur_ok = verify_recurrence(P, tau, tol)
 
-    w = WitnessBuilder("sl2-tau-solver", engine="mpmath")
-    w.set_audit_only(
-        "docs/workplans/2026-06-06-deriving-bring-M-abelianisation-scalar.md"
-    )
-    w.add_parameter("q_0", Qs)
-    w.add_data("torus_tau_solved", mp.nstr(tau, 16))
-    w.add_data("torus_tau_expected_2cosh2eta", mp.nstr(expected, 16))
-    w.add_data("binding_tau_status",
-               "τ for the binding sector needs a_D^(2),a_D^(3) from #1765 "
-               "(a_D^(4)=Family-A wired); then τ=(a_D^(2)+a_D^(4))/a_D^(3)")
-    w.add_assertion("torus_tau_eq_2cosh2eta", computed=int(solved_ok),
-                    expected=1, source="τ=(P_1+P_3)/P_2 = 2cosh(2η₀)")
-    w.add_assertion("torus_recurrence_det1_holds", computed=int(recur_ok),
-                    expected=1, source="P_{m+2}=τ·P_{m+1}−P_m on all windows (det=1)")
-    out = w.save()
-    print(f"  Witness: {out.name}")
+        w = WitnessBuilder("sl2-tau-solver", engine="mpmath")
+        w.set_audit_only(
+            "docs/workplans/2026-06-06-deriving-bring-M-abelianisation-scalar.md"
+        )
+        w.add_parameter("q_0", Qs)
+        w.add_data("torus_tau_solved", mp.nstr(tau, 16))
+        w.add_data("torus_tau_expected_2cosh2eta", mp.nstr(expected, 16))
+        w.add_data("binding_tau_status",
+                   "τ for the binding sector needs a_D^(2),a_D^(3) from #1765 "
+                   "(a_D^(4)=Family-A wired); then τ=(a_D^(2)+a_D^(4))/a_D^(3)")
+        w.add_assertion("torus_tau_eq_2cosh2eta", computed=int(solved_ok),
+                        expected=1, source="τ=(P_1+P_3)/P_2 = 2cosh(2η₀)")
+        w.add_assertion("torus_recurrence_det1_holds", computed=int(recur_ok),
+                        expected=1, source="P_{m+2}=τ·P_{m+1}−P_m on all windows (det=1)")
+        out = w.save()
+        print(f"  Witness: {out.name}")
 
 
 if __name__ == "__main__":
-    mp.mp.dps = COMPUTE_DPS
-    from q_parameter import Q_50_DIGIT_STR as Qs
-    eta0 = mp.log(mp.mpf(Qs))
-    P = [_torus_P(m, eta0) for m in range(1, 6)]
-    tau = tau_from_three(P[0], P[1], P[2])
-    print("SL₂ τ-solver (det B = 1 ⇒ R = x² − τx + 1)")
-    print(f"  torus τ = (P_1+P_3)/P_2 = {mp.nstr(tau, 12)}")
-    print(f"  expected 2cosh(2η₀)     = {mp.nstr(2*mp.cosh(2*eta0), 12)}")
-    print(f"  recurrence det=1 holds on all windows: "
-          f"{verify_recurrence(P, tau, mp.mpf(10)**(-(COMPUTE_DPS-8)))}")
-    print("  binding τ: needs a_D^(2),a_D^(3) from #1765 (a_D^(4)=Family-A wired)")
-    _emit_witness()
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        from q_parameter import Q_50_DIGIT_STR as Qs
+        eta0 = mp.log(mp.mpf(Qs))
+        P = [_torus_P(m, eta0) for m in range(1, 6)]
+        tau = tau_from_three(P[0], P[1], P[2])
+        print("SL₂ τ-solver (det B = 1 ⇒ R = x² − τx + 1)")
+        print(f"  torus τ = (P_1+P_3)/P_2 = {mp.nstr(tau, 12)}")
+        print(f"  expected 2cosh(2η₀)     = {mp.nstr(2*mp.cosh(2*eta0), 12)}")
+        print(f"  recurrence det=1 holds on all windows: "
+              f"{verify_recurrence(P, tau, mp.mpf(10)**(-(COMPUTE_DPS-8)))}")
+        print("  binding τ: needs a_D^(2),a_D^(3) from #1765 (a_D^(4)=Family-A wired)")
+        _emit_witness()

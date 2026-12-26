@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "A braid word split along one shared strand closes to a connected sum",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
+    "papers/quantum-observable-universe/blocks/def-connected-sum-links",
+    "papers/quantum-observable-universe/blocks/def-polygonal-link-type"
   ],
   "cites": [
     "references/birman1974"
@@ -25,7 +26,7 @@
     "classical",
     "knot-theory"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.closed_braid_connected_sum_complete",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.closed_braid_connected_sum",
   "text": "closed-braid-connected-sum.md",
   "provenance": "authored"
 }

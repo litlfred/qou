@@ -78,14 +78,57 @@ def bare_rescaled_log(x, q, n):
     return (1 - q) * (-s)
 
 
+def _sum_log_1_minus_geom(t0: mp.mpf, r: mp.mpf, count: int) -> mp.mpf:
+    """Exact evaluation of Σ_{j=0}^{count-1} log(1 − t0·r^j) for 0 < t0 < 1, 0 < r < 1.
+
+    Uses direct terms while t0·r^j >= 1/2 (if any), then the exact power series
+        Σ_{j=0}^{M-1} log(1 − u·r^j) = −Σ_{m>=1} u^m (1 − r^{m M}) / (m (1 − r^m)),
+    which converges geometrically at rate u <= 1/2 (~250 terms at 70 dps).
+    """
+    if count <= 0:
+        return mp.mpf(0)
+    s = mp.mpf(0)
+    u = t0
+    done = 0
+    half = mp.mpf("0.5")
+    while done < count and u >= half:
+        s += mp.log(1 - u)
+        u *= r
+        done += 1
+    rem = count - done
+    if rem <= 0:
+        return s
+    tol = mp.mpf(10) ** (-(mp.mp.dps + 5))
+    u_pow = u
+    r_pow = r
+    r_rem = r ** rem
+    r_rem_pow = r_rem
+    m = 1
+    while True:
+        term = u_pow * (1 - r_rem_pow) / (m * (1 - r_pow))
+        s -= term
+        if abs(term) < tol:
+            break
+        m += 1
+        u_pow *= u
+        r_pow *= r
+        r_rem_pow *= r_rem
+    return s
+
+
 def reg_rescaled_log(x, q, ncap=600000):
     """Pole-subtracted (1−q)·log Φ_n: for k with x qᵏ>1 subtract the exact
     algebraic asymptotic log(x qᵏ)+iπ, i.e. keep log(1 − (x qᵏ)⁻¹). Converges."""
-    s = mp.mpc(0)
-    n = int(mp.ceil(90 / mp.log(q)))
-    for k in range(min(n, ncap)):
-        w = x * q ** k
-        s += mp.log(1 - w) if w < 1 else mp.log(1 - 1 / w)
+    n = min(int(mp.ceil(90 / mp.log(q))), ncap)
+    s = mp.mpf(0)
+    w = x
+    k = 0
+    while k < n and w < 1:
+        s += mp.log(1 - w)
+        w *= q
+        k += 1
+    if k < n:
+        s += _sum_log_1_minus_geom(1 / w, 1 / q, n - k)
     return (1 - q) * (-s)
 
 
@@ -106,10 +149,11 @@ def trunc_rescaled_log(x, q):
     (conj:shared-denominator-cusp-holonomy)."""
     kstar = int(mp.floor(mp.log(1 / x) / mp.log(q)))
     s = mp.mpf(0)
-    for k in range(kstar + 1):
-        w = x * q ** k
+    w = x
+    for _ in range(kstar + 1):
         if w < 1:
             s += mp.log(1 - w)
+        w *= q
     return (1 - q) * (-s)
 
 
@@ -129,11 +173,7 @@ def partA_value(x, eps):
     """Part-A anchor: (1−q)log Φ_n at q=e^{−ε}, n=⌈30/ε⌉ → Li₂(x)."""
     q = mp.e ** (-eps)
     n = int(mp.ceil(30 / eps))
-    s = mp.mpf(0)
-    qk = mp.mpf(1)
-    for _ in range(n):
-        s += mp.log(1 - x * qk)
-        qk *= q
+    s = _sum_log_1_minus_geom(x, q, n)
     return (1 - q) * (-s)
 
 
@@ -145,13 +185,13 @@ def main() -> int:
 
     # ---- 0. Part A anchor (q→1⁻ → Li₂) ----
     a_err = max(abs(partA_value(x, mp.mpf("1e-4")) - mp.polylog(2, x)) for x in XS)
-    print(f"\n[A] anchor: max_x |(1−q)logΦ_n − Li₂(x)| at q→1⁻ (ε=1e−4) = {float(a_err):.1e}")
-    wb.add_assertion("partA_anchor_converges_to_Li2", computed=a_err,
-                     expected=0.0, tolerance=1e-3,
+    print(f"\n[A] anchor: max_x |(1−q)logΦ_n − Li₂(x)| at q→1⁻ (ε=1e−4) = {mp.nstr(a_err, 3)}")
+    wb.add_assertion("partA_anchor_converges_to_Li2", computed=fmt(a_err),
+                     expected="0", tolerance="1e-3",
                      source="Part A (proved): q→1⁻ ⇒ (1−q)logΦ_n(x;q)→Li₂(x)")
 
     # ---- 1. Part B obstruction: bare object diverges at q₀>1 ----
-    print(f"\n[B1] obstruction — bare (1−q₀)logΦ_n at q₀={float(Q0)} DIVERGES "
+    print(f"\n[B1] obstruction — bare (1−q₀)logΦ_n at q₀={mp.nstr(Q0, 4)} DIVERGES "
           f"(Re & Im grow with n):")
     x = mp.mpf("0.5")
     kstar = mp.log(1 / x) / mp.log(Q0)
@@ -180,18 +220,18 @@ def main() -> int:
         target = Li2 - pi23
         worst_xdep = max(worst_xdep, abs(mp.re(r) - target))
         offsets.append(mp.re(r) - Li2)
-        print(f"     {float(x):>5} {mp.nstr(mp.re(r),12):>16} {mp.nstr(target,12):>16} "
+        print(f"     {mp.nstr(x, 3):>5} {mp.nstr(mp.re(r),12):>16} {mp.nstr(target,12):>16} "
               f"{mp.nstr(mp.re(r)-Li2,10):>16}")
     # x-independence of the offset
     off_spread = max(offsets) - min(offsets)
-    print(f"     offset spread over x = {float(off_spread):.1e} (x-INDEPENDENT); "
-          f"mean offset vs −π²/3: {float(abs(sum(offsets)/len(offsets)+pi23)):.1e}")
-    wb.add_assertion("partB_reg_reproduces_Li2_xdependence", computed=worst_xdep,
-                     expected=0.0, tolerance=5e-3,
+    print(f"     offset spread over x = {mp.nstr(off_spread, 3)} (x-INDEPENDENT); "
+          f"mean offset vs −π²/3: {mp.nstr(abs(sum(offsets)/len(offsets)+pi23), 3)}")
+    wb.add_assertion("partB_reg_reproduces_Li2_xdependence", computed=fmt(worst_xdep),
+                     expected="0", tolerance="5e-3",
                      source="pole-subtracted reg(x)→Li₂(x)−π²/3 (q→1⁺): the x-dependence "
                             "of Li₂(x) is reproduced EXACTLY up to the universal π²/3")
-    wb.add_assertion("partB_offset_is_x_independent", computed=off_spread,
-                     expected=0.0, tolerance=5e-3,
+    wb.add_assertion("partB_offset_is_x_independent", computed=fmt(off_spread),
+                     expected="0", tolerance="5e-3",
                      source="the offset reg−Li₂ is x-independent (= −π²/3): the "
                             "branch-cut/pole residue is a single universal constant")
 
@@ -201,7 +241,7 @@ def main() -> int:
           f"Euler tail ∫₀^∞log(1−e^{{−s}})ds={mp.nstr(euler_tail,8)} (=−π²/6)")
     decomp_ok = abs(euler_tail + mp.pi ** 2 / 6) < mp.mpf("1e-15")
     wb.add_assertion("pi2_over_3_decomposition", computed=fmt(abs(euler_tail + mp.pi**2/6)),
-                     expected=0.0, tolerance=1e-12,
+                     expected="0", tolerance="1e-12",
                      source="Euler negative-factor tail ∫₀^∞log(1−e^{−s})ds=−π²/6; with "
                             "the Li₂(1)=π²/6 branch point → offset −π²/3")
 
@@ -217,11 +257,11 @@ def main() -> int:
         t = trunc_limit(x)
         tgt = mp.polylog(2, x) - zeta2
         worst_trunc = max(worst_trunc, abs(mp.re(t) - tgt))
-        print(f"     {float(x):>5} {mp.nstr(mp.re(t),12):>16} {mp.nstr(tgt,12):>16}")
+        print(f"     {mp.nstr(x, 3):>5} {mp.nstr(mp.re(t),12):>16} {mp.nstr(tgt,12):>16}")
     print(f"     ⇒ the genuine T_w mechanism leaves the SINGLE regulator constant "
           f"π²/6 = ζ(2) = Li₂(1) (the cusp/branch-point value).")
-    wb.add_assertion("Tw_truncation_reduces_offset_to_zeta2", computed=worst_trunc,
-                     expected=0.0, tolerance=6e-3,
+    wb.add_assertion("Tw_truncation_reduces_offset_to_zeta2", computed=fmt(worst_trunc),
+                     expected="0", tolerance="6e-3",
                      source="the stratified-truncation categorical object Φ^{[≤k*]} → "
                             "Li₂(x)−π²/6: T_w truncation removes the Euler-tail π²/6, "
                             "leaving the single regulator constant ζ(2)=Li₂(1)")
@@ -241,7 +281,7 @@ def main() -> int:
     print(f"     Part B closes numerically: [T_w-trunc bulk: Li₂(x)−ζ(2)] + [cusp ζ(2)] "
           f"= Li₂(x).")
     wb.add_assertion("cusp_zeta2_is_extended_bloch_normalization",
-                     computed=max(eb_re, eb_im), expected=0.0, tolerance=1e-30,
+                     computed=fmt(max(eb_re, eb_im)), expected="0", tolerance="1e-30",
                      source="2·R(e^{iπ/3})−π²/6 = i·Vol(4₁): the residual cusp ζ(2)=π²/6 "
                             "is the extended-Bloch/Rogers-dilog normalization pairing the "
                             "algebraic (Li₂) and geometric (Bloch–Wigner Vol) halves")
@@ -286,11 +326,11 @@ def main() -> int:
         "(∫₀^∞log(1−e^{−s})ds=−π²/6). Reduces gap (2) from a functional obstruction "
         "to fixing one scalar (the T_w Frobenius normalization). Part A anchor "
         "(q→1⁻→Li₂) reproduced. Scope-(a) positive-partial; no fit; nothing wired.")
-    wb.add_data("q0_substrate", float(Q0))
+    wb.add_data("q0_substrate", fmt(Q0))
     wb.add_data("reg_reproduces_Li2_minus_pi2over3", "reg(x) = Li₂(x) − π²/3 (q→1⁺)")
-    wb.add_data("offset_x_independent_spread", float(off_spread))
-    wb.add_data("pi2_over_3", float(pi23))
-    wb.add_data("euler_tail_integral", float(euler_tail))
+    wb.add_data("offset_x_independent_spread", fmt(off_spread))
+    wb.add_data("pi2_over_3", fmt(pi23))
+    wb.add_data("euler_tail_integral", fmt(euler_tail))
     wb.add_data("open_residue", "one universal constant π²/3 (T_w Frobenius "
                 "normalization) + the x→1⁻ edge; block stays kind:conjecture")
     wb.add_data("verdict", verdict)

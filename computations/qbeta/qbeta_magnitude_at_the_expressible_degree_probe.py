@@ -83,7 +83,6 @@ from qbeta_class_b_nonsigndefinite_bond_probe import (  # noqa: E402
     A_A_TARGET, E0, H, MAX_M, Q0, bond_factors,
 )
 
-mp.mp.dps = 50
 
 EXPRESSIBLE_DEGREE = 2      # LinearLayoutNoBulk.degree_le_two
 QUOTED_DEGREE = 12          # the probe's close-packed cell, and AGENTS.md's
@@ -107,6 +106,11 @@ def a_A_eff(delta, k):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     cap = 2 * mp.log(Q0)
     print(f"q0   = {mp.nstr(Q0, 25)}")
     print(f"E_0  = {mp.nstr(E0, 20)} MeV")

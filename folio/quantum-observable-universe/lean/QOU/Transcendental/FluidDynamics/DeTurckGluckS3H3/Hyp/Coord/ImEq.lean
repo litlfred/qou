@@ -1,0 +1,29 @@
+import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Coord.Defs
+
+/-!
+# The coordinates of the hyperboloid along the flows: `im_eq`
+
+Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Coord`.
+
+Archimedean step: T2 `im_eq`
+
+-- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §7.
+-/
+
+set_option autoImplicit false
+
+open MeasureTheory Set Real Topology
+open QOU.FluidDynamics.SingularGroup
+open QOU.FluidDynamics.DeTurckGluck (cross)
+open QOU.Core.HalfSpaceGroup
+
+namespace QOU.FluidDynamics
+
+namespace H3
+
+lemma im_eq (x : H3) : x.z.im = x.t * hy x 1 := by
+  have := x.pos.ne'; simp [hy]; field_simp
+
+end H3
+
+end QOU.FluidDynamics
