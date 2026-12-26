@@ -27,6 +27,13 @@ colour-singlet baryon web is the theta graph, a bigon closed into a loop, so it 
   theta value times `m_e`. **No instance is declared.** From it the constant is `−12 m_e`
   (`constant_of_vacuum`).
 
+* `oneDim_eval_of_balanced`, `singlet_reading_V_cube`: a one-dimensional channel sends each
+  crossing to a unit `λ` and its inverse to `λ⁻¹`, so a braid word with exponent sum `0` acts as `1`.
+  The proton word `V³ = (σ₀σ₁⁻¹)³` has exponent sum `0`, so its colour-singlet reading is `θ(q)` for
+  every `q`, not only at `q = 1` (owner card 2026-12-26 11:06:50Z, *"Yes, add to PR 19745"*).
+  Caveat: `V²` (the figure-eight word) has exponent sum `0` too, so this channel alone does not
+  separate the proton from the muon; that rests on the muon having no colour web.
+
 Nothing here says why the classical value multiplies `m_e`: that is the open step. A colourless
 particle has no colour web and so no such constant. The trace no-go on the three-strand Hecke
 algebra (thread "Find a new proton mass-ratio formula", `ProtonTraceNoGo`) shows that within traces
@@ -86,5 +93,70 @@ class ColourThetaVacuum (mE P₀ : R) : Prop where
 /-- Under the hypothesis the constant is `−12 m_e`. -/
 theorem constant_of_vacuum (mE P₀ : R) [ColourThetaVacuum mE P₀] : P₀ = -12 * mE := by
   rw [ColourThetaVacuum.vacuum (mE := mE) (P₀ := P₀), (theta_classical (R := R)).1]; ring
+
+/-! ### One-dimensional channels and the proton word -/
+
+/-- A braid word as a list of crossings; `true` is a positive crossing, `false` a negative one
+(the strand index plays no role in a one-dimensional channel). -/
+abbrev Word := List (ℕ × Bool)
+
+/-- Reading of a word in a one-dimensional channel: crossing `↦ λ`, inverse `↦ λi`. -/
+def oneDimEval (lam lami : R) : Word → R
+  | [] => 1
+  | (_, true) :: w => lam * oneDimEval lam lami w
+  | (_, false) :: w => lami * oneDimEval lam lami w
+
+/-- Exponent sum of a word. -/
+def expSum : Word → ℤ
+  | [] => 0
+  | (_, true) :: w => expSum w + 1
+  | (_, false) :: w => expSum w - 1
+
+/-- Positive and negative crossings factor: the reading is `λ^p · λi^n`. -/
+theorem oneDimEval_eq (lam lami : R) :
+    ∀ w : Word, oneDimEval lam lami w =
+      lam ^ (w.countP (fun c => c.2 = true)) * lami ^ (w.countP (fun c => c.2 = false))
+  | [] => by simp [oneDimEval]
+  | (_, true) :: w => by
+      simp only [oneDimEval, List.countP_cons, oneDimEval_eq lam lami w]
+      simp; ring
+  | (_, false) :: w => by
+      simp only [oneDimEval, List.countP_cons, oneDimEval_eq lam lami w]
+      simp; ring
+
+theorem expSum_eq : ∀ w : Word,
+    expSum w = (w.countP (fun c => c.2 = true) : ℤ) - (w.countP (fun c => c.2 = false) : ℤ)
+  | [] => by simp [expSum]
+  | (_, true) :: w => by simp only [expSum, List.countP_cons, expSum_eq w]; simp; ring
+  | (_, false) :: w => by simp only [expSum, List.countP_cons, expSum_eq w]; simp; ring
+
+/-- **A balanced word acts as `1` in any one-dimensional channel.** -/
+theorem oneDim_eval_of_balanced {lam lami : R} (h : lam * lami = 1) {w : Word}
+    (hw : expSum w = 0) : oneDimEval lam lami w = 1 := by
+  rw [oneDimEval_eq]
+  have hc : w.countP (fun c => c.2 = true) = w.countP (fun c => c.2 = false) := by
+    rw [expSum_eq] at hw; omega
+  rw [hc, ← mul_pow, h, one_pow]
+
+/-- The proton word `V³ = (σ₀σ₁⁻¹)³`. -/
+def vCube : Word := [(0, true), (1, false), (0, true), (1, false), (0, true), (1, false)]
+
+/-- The figure-eight word `V² = (σ₀σ₁⁻¹)²`. -/
+def vSquare : Word := [(0, true), (1, false), (0, true), (1, false)]
+
+theorem expSum_vCube : expSum vCube = 0 := by decide
+theorem expSum_vSquare : expSum vSquare = 0 := by decide
+
+/-- **Singlet reading of the proton word.** If each crossing acts on the colour-singlet channel by a
+unit `λ`, the channel reads `V³` (closed by the two `ε` vertices) as the theta web itself, for every
+`q`. -/
+theorem singlet_reading_V_cube {q qi lam lami : R} (W : A2SpiderRelations q qi)
+    (h : lam * lami = 1) : oneDimEval lam lami vCube * W.theta = -(qint2 q qi * qint3 q qi) := by
+  rw [oneDim_eval_of_balanced h expSum_vCube, one_mul, theta_eq]
+
+/-- The same holds for `V²`: a one-dimensional channel does not separate the two words. -/
+theorem singlet_reading_V_square {q qi lam lami : R} (W : A2SpiderRelations q qi)
+    (h : lam * lami = 1) : oneDimEval lam lami vSquare * W.theta = W.theta := by
+  rw [oneDim_eval_of_balanced h expSum_vSquare, one_mul]
 
 end QOU.MassTheory.ColourTheta
