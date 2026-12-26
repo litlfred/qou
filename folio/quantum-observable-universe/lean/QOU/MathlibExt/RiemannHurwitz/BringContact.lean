@@ -1,4 +1,5 @@
 import QOU.MathlibExt.BringGenus.WeierstrassPoints
+import MathlibExt.BringOsculatingRoots
 
 /-!
 # The contact of planes with Bring's curve at a Weierstrass point
@@ -22,26 +23,6 @@ namespace RiemannRoch
 
 variable {F : Type*} [Field F] {ν : F → ℤ} (h : IsNormVal ν) {k : Type*} [Field k] [Algebra k F]
   (hk : ∀ c : k, c ≠ 0 → ν (algebraMap k F c) = 0)
-
-section vec
-
-variable {R : Type*} (a b c d e : R)
-
-theorem vec5_0 : (![a, b, c, d, e] : Fin 5 → R) 0 = a := rfl
-theorem vec5_1 : (![a, b, c, d, e] : Fin 5 → R) 1 = b := rfl
-theorem vec5_2 : (![a, b, c, d, e] : Fin 5 → R) 2 = c := rfl
-theorem vec5_3 : (![a, b, c, d, e] : Fin 5 → R) 3 = d := rfl
-theorem vec5_4 : (![a, b, c, d, e] : Fin 5 → R) 4 = e := rfl
-
-end vec
-
-theorem roots_ne {k : Type*} [Field k] [CharZero k] {α β γ : k} (hR : IsRoots 1 α β γ) :
-    α ≠ β ∧ α ≠ γ ∧ β ≠ γ ∧ α ≠ 1 ∧ β ≠ 1 ∧ γ ≠ 1 ∧ α ≠ 0 ∧ β ≠ 0 ∧ γ ≠ 0 := by
-  have h1 := hR.disc
-  have h2 := hR.eval 1
-  have h3 := hR.e3
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> rintro rfl <;>
-    first | (norm_num at h1; done) | (norm_num at h2; done) | norm_num at h3
 
 include h hk
 
