@@ -321,15 +321,6 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
         "f_s(q_0) q_0^{-2} E_C^(bare), Wigner (Z/2Z)^2 sublattice hypergeometric homogenization, and "
         "odd-nucleon singlet surface pairing, with B(1,0) = 0 electromagnetic self-energy subtraction",
     ),
-    # 2026-12-04 (user "Pursue leads"; coordinator: W6 as Conditional): bonds draw one fundamental
-    # port of the 6-port density web instead of a strand pair. Reading, not derived. Bean qou-brng.
-    # Owner card 2026-12-04 16:43Z "Retire W6 to a backup": W6 admits K5..K7 against the K4 = 4He
-    # strand-pair saturation (NuclearBindingConjectures.one_port_admits_seven). Shown as a flagged backup.
-    "binding_w6_fundamental_port": ("Unclassified", "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
-                                    "class BondUsesOneFundamentalPort",
-                                    "BACKUP, retired 2026-12-04 (owner card): one fundamental port per bond, cap min(1, 6/deg); "
-                                    "contradicts the K4 strand-pair saturation; not scored; valence rule: a two-body bond is at least a conjugate "
-                                    "pair and K4 has no single-strand neutral orientation (BondPortNeutrality.lean, PR 11863)"),
     # Owner card 2026-12-04 16:46Z "Add it as a Conditional row" (KG req:math-sci-discipline#conditional-admission):
     # production binding with every simplex on the MIN of its vertex caps (per-nucleon 3-port budget).
     "binding_min_port_budget": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearBindingConjectures.lean",
@@ -636,21 +627,21 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_light_full_bond_share": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:strong-charge-symmetric"],
     "binding_projector_bond_share": ["conj:bond-share-is-projector-trace", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "binding_two_ended_projector_share": ["conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
-    "binding_quartet_cell_law_h": ["conj:quartet-cell-term", "conj:coulomb-radius-law-h", "conj:one-nuclear-density", "conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
+    "binding_quartet_cell_law_h": ["conj:quartet-cell-term", "conj:coulomb-radius-law-h", "conj:one-nuclear-density", "conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
     "binding_quartet_loop_law_h": ["conj:quartet-bonds-close-loop", "conj:closes-only-on-zero-weight", "conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:coulomb-radius-law-h", "conj:one-nuclear-density", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
     "binding_quartet_loop_law_l2": ["conj:quartet-bonds-close-loop", "conj:closes-only-on-zero-weight", "conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:coulomb-radius-law-l2", "conj:one-nuclear-density", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
-    "binding_quartet_cell_law_l2": ["conj:quartet-cell-term", "conj:coulomb-radius-law-l2", "conj:one-nuclear-density", "conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
+    "binding_quartet_cell_law_l2": ["conj:quartet-cell-term", "conj:coulomb-radius-law-l2", "conj:one-nuclear-density", "conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
     # binding_edge_share_unknown_mechanism left this map on 2026-12-17 (Selected); it named: ["conj:edge-share-unknown-mechanism", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "binding_pauli_ladder_edge_share": ["conj:pauli-ladder-fermi-spacing", "conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "rank_two_fermi_hop_qbeta": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:fcc-discrete-poisson-coulomb"],
     "sylvester_blob_qbeta_qalpha": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:watson-fcc-thomson-blob-coulomb"],
-    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
-    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
+    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
+    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
     "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "kashaev_hbar_readout": ["conj:hbar-derivative-reading"],
-    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "q_beta_free_neutron": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
     "m_n": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
     "delta_m_np": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
