@@ -2,14 +2,14 @@
 # qou-f15m
 $schema: bean/1.0.0
 title: 'F15 bar-odd amplitude is not a mass term under the Premise-B adjoint rev∘bar'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-25T22:05:00Z
-updated_at: 2026-12-25T22:05:00Z
+updated_at: 2026-12-26T07:49:00Z
 parent: qou-4iop
 ---
 
@@ -21,3 +21,6 @@ Restate the F15 row (intro-named-choices.md F15; YukawaGenerationSplittingBridge
 
 ## Source
 docs/audits/2026-12-25-yukawa-sandwich-h3-family-nogo.md (qou PR #19550).
+
+## Outcome
+Restated in qou PR #19629 (merged 2026-12-26 07:48Z): F15 row, N5 clause, yukawa_generation_strict_hierarchy docstring.
