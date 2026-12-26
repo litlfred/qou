@@ -10,8 +10,8 @@ set_option autoImplicit false
 
 The leading-order chiral relations are the only relations used to connect the pion decay constant
 `f` to other quantities. Here every hadron mass, the axial coupling, the electroweak couplings and
-the light-quark mass sum are held fixed (`Background`). Each relation then pairs `f` with one
-further unknown (`Unknowns`): the pion-nucleon coupling, the chiral condensate, the pure-glue
+the light-quark mass sum are held fixed (`Background`). Once `f` is given, the relations
+determine every other unknown (`Unknowns`): the pion-nucleon coupling, the chiral condensate, the pure-glue
 susceptibility, two decay widths, a scattering length, and the two vector-channel decay constants
 with the rho coupling.
 
@@ -48,7 +48,7 @@ structure Background (R : Type*) where
 
 /-- The unknowns: pion decay constant `f`, pion-nucleon coupling `g`, condensate `Sig`, pure-glue
 susceptibility `chi`, leptonic width `Glep`, two-photon width `Ggam`, isovector pion-nucleon
-scattering length `a`, squared decay constants `V`, `A` of the rho and the a₁, squared rho
+scattering length `a` in units of `1/mpi`, squared decay constants `V`, `A` of the rho and the a₁, squared rho
 coupling `G`. -/
 @[ext] structure Unknowns (R : Type*) where
   f : R
@@ -74,7 +74,7 @@ structure Relations {R : Type*} [CommRing R] (b : Background R) (u : Unknowns R)
   leptonicWidth : 8 * b.p * u.Glep = b.W * u.f ^ 2
   /-- Anomalous two-photon width, three colours. -/
   twoPhotonWidth : 64 * b.p ^ 3 * u.f ^ 2 * u.Ggam = b.E
-  /-- Weinberg-Tomozawa scattering length. -/
+  /-- Weinberg-Tomozawa scattering length, in units of `1/mpi`. -/
   weinbergTomozawa : 8 * b.p * u.f ^ 2 * (b.mN + b.mpi) * u.a = b.mN * b.mpi ^ 2
   /-- First Weinberg sum rule. -/
   wsr1 : u.V = u.A + u.f ^ 2

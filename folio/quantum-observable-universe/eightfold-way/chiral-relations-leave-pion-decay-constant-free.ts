@@ -7,7 +7,7 @@ export default proposition({
     ref: "qou:QOU.StandardModel.PionDecayConstantUndetermined.existsUnique_solution",
   },
   uses: ["prop:chiral-sum-rules-leave-rho-mass-free"],
-  cites: ["ericson-weise1988", "gellmannoakesrenner1968", "gasser-leutwyler-1985"],
+  cites: ["ericson-weise1988", "gellmannoakesrenner1968", "gasser-leutwyler-1985", "weinberg1967-sum-rules", "kawarabayashi-suzuki1966", "riazuddin-fayyazuddin1966"],
   proofs: ["prf:chiral-relations-leave-pion-decay-constant-free"],
   tags: ["eightfold-way", "pion", "exclusion"],
   authorNotes: [
