@@ -74,7 +74,7 @@ theorem division_terminates_unique (_n : ℕ) (_q : ℝ) (_hq : _q > 1) :
 -- The torus knot T_{2,n} = closure of σⁿ in H₂(q) has crossing
 -- coefficients (c_n, d_n) satisfying the recurrence:
 --   c₁ = 1, d₁ = 0
---   c_{n+1} = c_n(q - q⁻¹) + c_n + d_n
+--   c_{n+1} = c_n(q - q⁻¹) + d_n
 --   d_{n+1} = c_n
 -- ═══════════════════════════════════════════════════════════════════
 
@@ -86,7 +86,7 @@ noncomputable def chebyshev_crossing (q : ℝ) : ℕ → ℝ × ℝ
   | 1 => (1, 0)
   | n + 2 =>
     let (c, d) := chebyshev_crossing q (n + 1)
-    (c * (q - q⁻¹) + c + d, c)
+    (c * (q - q⁻¹) + d, c)
 
 /-- Base case: c₁ = 1, d₁ = 0. -/
 theorem chebyshev_crossing_one (q : ℝ) :

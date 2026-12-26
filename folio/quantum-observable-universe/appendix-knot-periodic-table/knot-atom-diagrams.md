@@ -39,6 +39,6 @@ The nuclear link is encoded by transfer matrices ([transfer matrix operator](#de
 | Li | 7 | 21 | 3 pp, 6 nn, 12 mix | 48 |
 | Be | 9 | 36 | 6 pp, 10 nn, 20 mix | 80 |
 
-The photon-electron transfer matrix eigenvalue $\lambda_+ = 1.1073$ ([shell structure eigenvalues](#prop:shell-structure-eigenvalues)) governs shell structure. Hydrogen features one electron-proton junction ($T_{\gamma e}^1$); helium closes the $1s$ shell ($T_{\gamma e}^1 \otimes T_{\gamma e}^1$); lithium adds the first $2s$ electron ($T_{\gamma e}^2$) at the third junction.
+The photon-electron transfer matrix eigenvalue $\lambda_+ = q$ ([shell structure eigenvalues](#prop:shell-structure-eigenvalues)) governs shell structure. Hydrogen features one electron-proton junction ($T_{\gamma e}^1$); helium closes the $1s$ shell ($T_{\gamma e}^1 \otimes T_{\gamma e}^1$); lithium adds the first $2s$ electron ($T_{\gamma e}^2$) at the third junction.
 
 See the [knot atom diagrams simulator](#sim:knot-atom-diagrams) for an interactive SVG version.
