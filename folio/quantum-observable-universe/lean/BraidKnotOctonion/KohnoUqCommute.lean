@@ -25,6 +25,8 @@ on words `Fin n → Fin d`, with no coordinate matrices. Over any commutative ri
   `K = q^{h_i/2}`. Both are read off, through the reversal, from the corpus facts
   `braidAtE_commute_cartanE`, `braidAtE_commute_raiseE`, `braidAtE_commute_lowerE`: the
   reversal exchanges `E_i` and `F_i` and turns the weight `ki²` into `κ_i` at `(q⁻¹, q)`.
+* `cartanE_δ_apply`, `coprodE_δ_apply`: the word-basis entries of `K^{⊗n}` and `Δ⁽ⁿ⁾(X)`, as
+  products of letter entries over the sites.
 * `kohno_uq_typeA`: the three statements together, at the sites `j, j+1` of `V^{⊗(N+1)}`.
 
 -- Ref: [kohno1987] T. Kohno, Ann. Inst. Fourier 37 (1987) 139–160, Thm 1.2.8, eq. (1.2.9).
@@ -200,6 +202,55 @@ theorem coprodE_eq (k ki : Fin d → R) (hk : ∀ x, k x * ki x = 1) (u v : Fin 
     linear_combination (-(∏ l ∈ Finset.Iio s, k (Function.update b s v l)) *
       (∏ l ∈ Finset.Ioi s, k (b l)) * ∏ l ∈ Finset.Ioi s, (ki (b l) * ki (b l))) * hk v
   · simp
+
+/-! ## Word-basis entries
+
+The entries `A (δ b) a` of `K^{⊗n}` and of `Δ⁽ⁿ⁾(X)` on words, as products over the sites of
+letter entries: the diagonal entry `[x = y] k(x)` of `K` (resp. `K⁻¹`) and the entry
+`[v = x ∧ u = y]` of the letter move `X : e_u ↦ e_v`. They identify the coordinate tables of
+`QOU.Mass.KohnoThm128` with these operators. -/
+
+/-- **The entries of `K^{⊗n}`**: `cartanE c (δ b) a = ∏_k [a_k = b_k] c(a_k)`. -/
+theorem cartanE_δ_apply (c : Fin d → R) (a b : Fin n → Fin d) :
+    cartanE c (δ b) a = ∏ k, if a k = b k then c (a k) else 0 := by
+  rw [cartanE_apply, δ_eval]
+  by_cases h : a = b
+  · subst h; simp
+  · obtain ⟨k, hk⟩ := Function.ne_iff.mp h
+    rw [if_neg h, mul_zero, Finset.prod_eq_zero (Finset.mem_univ k) (if_neg hk)]
+
+/-- **The entries of Kohno's coproduct**: `Δ⁽ⁿ⁾(X) (δ b) a` is the sum over the site `s` of `X`
+of the product of the letter entries of `K` before `s`, of `X : e_u ↦ e_v` at `s`, and of `K⁻¹`
+after `s`. -/
+theorem coprodE_δ_apply (k ki : Fin d → R) (u v : Fin d) (a b : Fin n → Fin d) :
+    coprodE k ki u v (δ b) a = ∑ s, ∏ l,
+      if l < s then (if a l = b l then k (a l) else 0)
+      else if l = s then (if v = a l ∧ u = b l then 1 else 0)
+      else (if a l = b l then ki (a l) else 0) := by
+  rw [coprodE_δ, Finset.sum_apply]
+  refine Finset.sum_congr rfl fun s _ => ?_
+  by_cases hb : b s = u
+  · by_cases ha : a = Function.update b s v
+    · subst ha
+      rw [if_pos hb, Pi.smul_apply, δ_eval, if_pos rfl, smul_eq_mul, mul_one]
+      refine Finset.prod_congr rfl fun l _ => ?_
+      rcases lt_trichotomy l s with h | rfl | h
+      · simp [h, h.ne]
+      · simp [hb]
+      · simp [not_lt.mpr h.le, h.ne']
+    · rw [if_pos hb, Pi.smul_apply, δ_eval, if_neg ha, smul_zero]
+      obtain ⟨l, hl⟩ := Function.ne_iff.mp ha
+      refine (Finset.prod_eq_zero (Finset.mem_univ l) ?_).symm
+      rcases lt_trichotomy l s with h | rfl | h
+      · rw [Function.update_of_ne h.ne] at hl
+        rw [if_pos h, if_neg hl]
+      · rw [Function.update_self] at hl
+        rw [if_neg (lt_irrefl l), if_pos rfl, if_neg fun e => hl e.1.symm]
+      · rw [Function.update_of_ne h.ne'] at hl
+        rw [if_neg (not_lt.mpr h.le), if_neg h.ne', if_neg hl]
+  · rw [if_neg hb, Pi.zero_apply]
+    refine (Finset.prod_eq_zero (Finset.mem_univ s) ?_).symm
+    rw [if_neg (lt_irrefl s), if_pos rfl, if_neg fun e => hb e.2.symm]
 
 /-! ## The `U_q` clause -/
 

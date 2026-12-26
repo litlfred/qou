@@ -46,10 +46,12 @@ theorem HasPoint.comp {k F : Type*} [Field k] [Field F] [Algebra k F] {ν : F �
   refine ⟨z 0 / σ.symm (z (π 0) / y), div_ne_zero (hz 0) hu, fun i => ?_⟩
   have e : σ (z i / (z 0 / σ.symm (z (π 0) / y)) - algebraMap k F (P (π i))) =
       z (π i) / y - algebraMap k F (P (π i)) := by
-    rw [show z i / (z 0 / σ.symm (z (π 0) / y)) = z i / z 0 * σ.symm (z (π 0) / y) by field_simp,
+    rw [show z i / (z 0 / σ.symm (z (π 0) / y)) = z i / z 0 * σ.symm (z (π 0) / y) by
+      rw [div_div_eq_mul_div, mul_div_right_comm],
       map_sub, map_mul, hσ, σ.apply_symm_apply, σ.commutes]
     have := hz (π 0)
-    field_simp
+    simp only [div_eq_mul_inv]
+    linear_combination (z (π i) * y⁻¹) * mul_inv_cancel₀ this
   rcases hP (π i) with h0 | h0
   · exact .inl ((map_eq_zero σ).1 (e.trans h0))
   · exact .inr (by change 1 ≤ ν (σ _); rw [e]; exact h0)

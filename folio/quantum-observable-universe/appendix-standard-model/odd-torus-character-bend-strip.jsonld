@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-odd-torus-character-bend-strip",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:odd-torus-character-bend-strip",
+  "kind": "proposition",
+  "title": "The characters of three odd torus knots bend by less than 25/21",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prose-sm-params-lepton-masses"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-odd-torus-character-bend-strip"
+  ],
+  "cites": [
+    "references/codata2022"
+  ],
+  "tags": [
+    "standard-model",
+    "lepton",
+    "hecke-algebra",
+    "character",
+    "mass-ratio",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.h2_lepton_character_bend_lt_25_over_21",
+  "text": "odd-torus-character-bend-strip.md",
+  "provenance": "authored"
+}
