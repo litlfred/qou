@@ -31,3 +31,4 @@ import Rado.RSCover
 import Rado.RunsNat
 import Rado.SurfaceSegments
 import Rado.Triangulation
+import Rado.TriEdges
