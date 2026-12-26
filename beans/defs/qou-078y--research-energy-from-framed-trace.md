@@ -9,7 +9,7 @@ tags:
     - mass-energy
     - research
 created_at: 2026-11-15T20:26:03Z
-updated_at: 2026-11-29T10:26:29Z
+updated_at: 2026-12-26T01:19:23Z
 parent: qou-6qbv
 ---
 
@@ -162,3 +162,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-13 later: A=4 parked
 - Complete graph K_4 for 4He (12 strands) is blocked on memory: non-fast character path and the fast path both hit MemoryError at n=12 in a 16 GB container (probe `framed_complete_graph.py`, PR 13972). A=3 done (3H 8.364, 3He 8.153 MeV framed). Next: a slimmer A=4 word (fewer conjugations, labelled exploration) or a larger machine. The k4-parallel-streaming patch targets another probe and does not apply.
 - Bond-graph question: no derived rule in the corpus (docs/audits/2026-12-13-which-bond-graph-literature-map-and-complete-graph.md). Bean stays open.
+
+## 2026-12-26 — answered: only the writhe part (PR #19577)
+Lean `HeckeTemperleyLieb/AdditiveBraidEnergy.lean`, sorry-free: every homomorphism from the braid group to an additive group is `a · writhe` (`hom_eq_writhe`); the framed trace supplies it as `−2w log q`; and `log ∫ρ` is not additive (`t₀t₂ − t₁² = AB(q+q⁻¹)²`). The exact convention-D check gives A = (q⁴+q²+1)/(q²+1)², B = q²/(q²+1)², and discriminant = A. Scope (b), invariant B_n^ab = ℤ. Kept open: which energy the mass formula should use is a modelling question that this does not settle. Audit docs/audits/2026-12-19-additive-energy-from-framed-trace.md.
