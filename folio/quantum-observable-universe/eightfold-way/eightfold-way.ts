@@ -102,6 +102,10 @@ export default chapter({
         "knot-holonomy-self-dual-routes",
         "knot-holonomy-self-dual-routes-proof",
         "knot-holonomy-ambient-involution-scope",
+        "obstruction-class-forces-complex-type",
+        "obstruction-class-forces-complex-type-proof",
+        "obstruction-class-scope",
+        "character-extension-obstruction",
       ],
     }),
 
