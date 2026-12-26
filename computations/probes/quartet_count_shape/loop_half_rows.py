@@ -33,7 +33,7 @@ def main():
         p = out["rows"]
         # The quartet-weight rows this test compares against, read from their witness (not retyped).
         _qw = json.load(open(os.path.join(H, "quartet-weight-rows.witness.json")))["rows"]["all"]
-        ref = {"QL-H": _qw["H4"]["mean_abs_pct"], "QL-L2": _qw["L4"]["mean_abs_pct"]}
+        ref = {a: float(_qw[k]["mean_abs_pct"]) for a, k in (("QL-H", "H4"), ("QL-L2", "L4"))}
         out["pred1"] = (mp.mpf(1) / 2 - Delta) / (mp.mpf(1) / 2) < mp.mpf("0.001")
         out["pred2"] = {a: abs(p["all"][a]["mean_abs_pct"] - ref[a]) <= 1 and all(abs(p[k][a]["median_signed_pct"]) <= 3 for k in ("41-60", "61-100", "101-150", "151-300")) for a in ref}
         from qou_substrate.constants import q_at as _q_at_stamp
