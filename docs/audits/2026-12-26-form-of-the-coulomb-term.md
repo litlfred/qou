@@ -1,6 +1,6 @@
 # How much of the ruled Coulomb term follows from the photon term of the action
 
-Date: 2026-12-26. Issue #18808. Lean: `QOU/Electromagnetism/FieldEnergyForm.lean`, over any commutative ring. No measured value enters, and nothing was compared with data.
+Date: 2026-12-26. Issue #18808. Lean: `QOU/Electromagnetism/FieldEnergyForm.lean` and `StarPlaquetteField.lean`, over any commutative ring, and `QOU/Transcendental/Observations/StarPlaquetteCoulomb.lean` over the reals. No measured value enters, and nothing was compared with data.
 
 ## The question
 
@@ -26,6 +26,22 @@ The ruling of 2026-11-22 ([`owner-rulings.md`](../coordination/owner-rulings.md)
 
 Premise 3 replaces two assumptions of #18363 at leading order: equal weights on neighbouring sites, and a rest direction along the lattice.
 
+## From the action to the walk, exactly
+
+The statements above are about long wavelength. For one action the step to #18363 is exact. Take the star lattice with its five steps p₀, …, p₄ of sum zero, one potential A_a(x) per link, and the smallest closed loops, the parallelograms of two steps:
+
+F_ab(x) = A_a(x) + A_b(x + p_a) − A_a(x + p_b) − A_b(x), with action proportional to Σ F_ab².
+
+| Statement | Lean |
+|---|---|
+| F does not see a gradient, and the field equation is div F = J with J conserved | `F_gauge`, `action_add`, `div_div` |
+| For a charge at rest along p₀ the field equation on **all** links reduces to the nearest-neighbour Laplacian with equal weights | `static_equation` |
+| So the full field equation has a static solution equal to 1/(4πr) + O(r⁻³) | `star_plaquette_coulomb` |
+
+Here "nearest neighbours with equal weights" is a consequence of the action and not a hypothesis. The choice of this action, and of a rest direction along p₀, remain.
+
+**One caveat, found on the way.** There are five links per site but only four directions. The fifth component, the sum of the A_a, is gauge invariant and does not belong to the photon. With parallelograms alone it is a second field without mass (`fifth_component`), and it carries one fifth of the static potential, since e₀ = (e₀ − ⅕·𝟏) + ⅕·𝟏 has squared lengths 4/5 and 1/5. The closed loop of the five steps is also gauge invariant and sees exactly this component (`loop_gauge`, `loop_const`). If the action contains the square of that loop, the fifth component gets a mass and only the photon is left at long distance. Then the coefficient of 1/r is 4/5 of the one above; this last sentence is a calculation by hand at long wavelength. The coefficient is free in any case, so the form of the result does not change. But a derivation of the size of α has to say which loops the action contains.
+
 ## What is proved
 
 | Statement | Lean |
@@ -37,11 +53,15 @@ Premise 3 replaces two assumptions of #18363 at leading order: equal weights on 
 | Of \|k\|²\|A\|², (k·A)² and Σ k_i²A_i², gauge invariance excludes the last, anisotropic one, up to 4-torsion | `quartic_excluded` |
 | For point charges Q₁ at x and Q₂ at y, the action takes its two single values minus 2 Q₁Q₂ G(y, x) | `charge_product` |
 
-Read, not proved in Lean: that the three invariants in `quartic_excluded` are all there are of that degree (Sym² of W₄ is 1 + W₄ + a five-dimensional representation, so there are three), and the step from the long-wavelength symbol to a finite walk on the lattice, which is where #18363 takes over.
+Read, not proved in Lean: that the three invariants in `quartic_excluded` are all there are of that degree (Sym² of W₄ is 1 + W₄ + a five-dimensional representation, so there are three), and the step from the long-wavelength symbol to a finite walk for an action other than the one in the section above.
 
 ## The sign
 
 Two conditions enter, and it is worth separating them. In the Euclidean form every component of F has the same sign. For real time the static part changes sign against the magnetic part, by `wick_sign`. With a positive magnetic energy the Lagrangian of a static potential is then +(c/2)|∇φ|² − ρφ with c > 0. Its stationary value has the cross term −Q₁Q₂G/c, and the energy of a static configuration is minus the Lagrangian, so +Q₁Q₂G/c: like charges repel. Without the factor i, as for a scalar field, they would attract. This agrees with the sign that was ruled.
+
+## Reading beside the ruling on virtual photons
+
+The rulings of 2026-11-16 and 2026-11-21 say that the model has no virtual photons. Nothing here needs one. The pair term is the stationary value of a classical action for two fixed sources, not a sum over exchanged quanta.
 
 ## What stays open
 
@@ -52,6 +72,6 @@ Two conditions enter, and it is worth separating them. In the Euclidean form eve
 
 ## Literature
 
-* Kaplan and Ünsal 2005, [arXiv:hep-lat/0503039](https://arxiv.org/abs/hep-lat/0503039), section 3.5.2: the A₄* lattice in four dimensions is chosen because its S₅ symmetry leaves fewer relevant and marginal operators. `energy_unique` is the exact statement for the abelian quadratic term, over a commutative ring. I read that section only.
+* Kaplan and Ünsal 2005, [arXiv:hep-lat/0503039](https://arxiv.org/abs/hep-lat/0503039), section 3.5.2, whose link fields on the A₄* lattice also have a fifth component beside the four of the gauge field: the A₄* lattice in four dimensions is chosen because its S₅ symmetry leaves fewer relevant and marginal operators. `energy_unique` is the exact statement for the abelian quadratic term, over a commutative ring. I read that section only.
 * Fulton and Harris 1991 (`fulton-harris1991`): W₄ and its exterior square are irreducible for S₅. Under A₅ the exterior square splits in two, and then a second term, F ∧ F, is allowed; the odd permutations exclude it.
 * That gauge invariance and symmetry leave only F² at dimension four is standard in effective field theory. The claim here is the version for this lattice.

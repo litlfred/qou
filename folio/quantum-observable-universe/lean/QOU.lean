@@ -3203,6 +3203,7 @@ import QOU.EightfoldWay.beta4_hook
 import QOU.Electromagnetism.FieldEnergyForm
 import QOU.Electromagnetism.HolonomyInTraces
 import QOU.Electromagnetism.PairEnergy
+import QOU.Electromagnetism.StarPlaquetteField
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
 import QOU.FluidDynamics.AetherJonesTrace
@@ -11311,6 +11312,7 @@ import QOU.Transcendental.Observations.SpectralMeasure.Mass
 import QOU.Transcendental.Observations.SpectralMeasure.MemClosureRange
 import QOU.Transcendental.Observations.SpectralMeasure.NormCfcSq
 import QOU.Transcendental.Observations.SpectralMeasure.TendstoAtom
+import QOU.Transcendental.Observations.StarPlaquetteCoulomb
 import QOU.Transcendental.Observations.StaticStarGreen
 import QOU.Transcendental.Observations.UehlingContactIntegral
 import QOU.Transcendental.Observations.collatz_three_forms
