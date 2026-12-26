@@ -43,6 +43,8 @@ A charge takes values in any abelian group `A`, and is taken equal on all genera
    `S` and its complement carry opposite charges, `B - L` included. So the full state is the
    antiparticle of `ν^c`, and the two agree in charge exactly when the determinant is neutral.
 
+In result 5 the couplings' other conserved charge, `B - L`, is not a grading
+(`threeBL_not_grading`). That only gradings restrict mass terms is a premise, not a theorem.
 Result 5 says that the mass term is allowed, not that its coefficient is nonzero. Ring-first; no
 measured value enters.
 
@@ -278,6 +280,14 @@ theorem majorana_of_volume_form (Q : Charge C A) {V W : C} {g : Gen A} {c₀ v w
     (hV : Q.carries v V) (hW : Q.carries w W)
     (f : (V ⊗ V) ⊗ ((W ⊗ W) ⊗ W) ⟶ 𝟙_ C) (hf : f ≠ 0) : (2 : ℤ) • g.n = 0 := by
   rw [hg]; exact (majorana_iff_det hd).2 (det_eq_zero_of_volume_form Q hV hW f hf)
+
+/-- **`B - L` is not a grading** of a category with a joint volume form: no integer charge carries
+`0` on `V` and `-2` on the colour strand, the strand values of `threeBL`. -/
+theorem threeBL_not_grading (Q : Charge C ℤ) {V W : C}
+    (f : (V ⊗ V) ⊗ ((W ⊗ W) ⊗ W) ⟶ 𝟙_ C) (hf : f ≠ 0) :
+    ¬ (Q.carries 0 V ∧ Q.carries (-2) W) := by
+  rintro ⟨hV, hW⟩
+  exact absurd (det_eq_zero_of_volume_form Q hV hW f hf) (by decide)
 
 end Category
 

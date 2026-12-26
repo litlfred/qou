@@ -12,6 +12,8 @@ type `V`, three of colour type). Is its type forced by data already on main, or 
 
 ## Answer
 
+Below, a charge is *conserved* when the Yukawa couplings and the `SU(2)` anomaly vertex preserve it.
+
 Write `v` and `w` for the charge of a `V` strand and a colour strand, and `n` for the charge of `ν^c`.
 
 1. **The couplings leave it free.** The charges conserved by the four Yukawa couplings and the
@@ -29,9 +31,11 @@ Write `v` and `w` for the charge of a `V` strand and a colour strand, and `n` fo
    and the Majorana pair is allowed. Lean: `majorana_of_volume_form`. For every flavoured quantum
    observable universe with `id_𝟙 ≠ 0`: `majorana_of_flavoured`.
 
-So the ruling of 2026-12-25 need not be a separate input. It follows from the volume forms and one
-premise: **every conserved charge is a grading of the strand category.** The Dirac branch needs a
-charge that the category does not see.
+So the ruling of 2026-12-25 need not be a separate input. It is replaced by the volume forms and one
+premise: **only gradings of the strand category restrict mass terms.** The premise is a choice, not a
+theorem. `B − L` is preserved by the couplings but is not a grading, because it is `−6 ≠ 0` on the
+determinant in the units of `threeBL`. The Dirac branch is the choice that `B − L` restricts mass terms
+all the same.
 
 ## How this fits the two dualisations
 
