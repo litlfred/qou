@@ -26,7 +26,7 @@
     "hopf-algebra",
     "matrix-coefficients"
   ],
-  "leanRef": "qou:FormalGroups.FormalGroupLaw.comul_coassoc",
+  "leanRef": "qou:FormalGroups.formalGroupLaw_comultiplication",
   "text": "formal-group-law-comultiplication.md",
   "provenance": "authored"
 }

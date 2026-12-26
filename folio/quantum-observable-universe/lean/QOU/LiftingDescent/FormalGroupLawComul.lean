@@ -167,6 +167,51 @@ theorem affinePolyComul_unique {Δ : P →ₐ[R] P ⊗[R] P}
   IsMatrixCoproduct.unique (affine_present_surjective R) h
     (affinePolyComul_isMatrixCoproduct R)
 
+/-- The inclusion `R[X] ⊗ R[X] → R⟦X ⊗ 1, 1 ⊗ X⟧`: `X_j ⊗ 1 ↦ X (0, j)`, `1 ⊗ X_j ↦ X (1, j)`. -/
+def polyTensorToSeries : P ⊗[R] P →ₐ[R] MvPowerSeries (Fin 2 × Fin 2) R :=
+  Algebra.TensorProduct.lift (MvPolynomial.aeval fun j => MvPowerSeries.X (0, j))
+    (MvPolynomial.aeval fun j => MvPowerSeries.X (1, j)) fun _ _ => Commute.all _ _
+
+/-- **The affine `Δ` restricts to polynomials**: on a polynomial `p`, the power-series
+comultiplication `Δ p = p(F(X ⊗ 1, 1 ⊗ X))` is the image of `affinePolyComul p ∈ R[X] ⊗ R[X]`. -/
+theorem affine_comul_coe (p : P) :
+    (FormalGroupLaw.affine (R := R)).comul (p : MvPowerSeries (Fin 2) R) =
+      polyTensorToSeries R (affinePolyComul R p) := by
+  have key : (FormalGroupLaw.affine (R := R)).comul.comp
+      (MvPolynomial.coeToMvPowerSeries.algHom R) =
+      (polyTensorToSeries R).comp (affinePolyComul R) := by
+    apply MvPolynomial.algHom_ext
+    intro j
+    rw [AlgHom.comp_apply, AlgHom.comp_apply, MvPolynomial.coeToMvPowerSeries.algHom_apply,
+      Algebra.algebraMap_self, MvPowerSeries.map_id, RingHom.id_apply, MvPolynomial.coe_X,
+      FormalGroupLaw.comul_X]
+    fin_cases j <;>
+      simp [affinePolyComul, polyTensorToSeries, FormalGroupLaw.affine, FormalGroupLaw.affineF]
+  have hp := congrArg (fun φ => φ p) key
+  simpa only [AlgHom.comp_apply, MvPolynomial.coeToMvPowerSeries.algHom_apply,
+    Algebra.algebraMap_self, MvPowerSeries.map_id, RingHom.id_apply] using hp
+
+/-! ## The proposition, bundled -/
+
+/-- **`prop:formal-group-law-comultiplication`, items 1–4.** (1) `Δ X_j = F_j`; (2) `Δ` is
+coassociative; (3) `ε` is a two-sided counit; (4) for the affine law, `Δ` restricts to the
+polynomial ring, where it is a matrix-coefficient coproduct for `((1 + X₀, X₁), (0, 1))`, and the
+only one. -/
+theorem formalGroupLaw_comultiplication (G : FormalGroupLaw R ι) :
+    (∀ j, G.comul (MvPowerSeries.X j) = G.F j) ∧
+    G.comulLeft.comp G.comul = G.comulRight.comp G.comul ∧
+    ((FormalGroupLaw.counitRight (R := R) (ι := ι)).comp G.comul = FormalGroupLaw.incl ∧
+      (FormalGroupLaw.counitLeft (R := R) (ι := ι)).comp G.comul = FormalGroupLaw.incl) ∧
+    ((∀ p : MvPolynomial (Fin 2) R, (FormalGroupLaw.affine (R := R)).comul
+        (p : MvPowerSeries (Fin 2) R) = polyTensorToSeries R (affinePolyComul R p)) ∧
+      IsMatrixCoproduct (affineMatrix R) (affinePolyComul R) ∧
+      ∀ Δ : MvPolynomial (Fin 2) R →ₐ[R]
+          TensorProduct R (MvPolynomial (Fin 2) R) (MvPolynomial (Fin 2) R),
+        IsMatrixCoproduct (affineMatrix R) Δ → Δ = affinePolyComul R) :=
+  ⟨G.comul_X, G.comul_coassoc, ⟨G.comul_counit_right, G.comul_counit_left⟩,
+    ⟨affine_comul_coe R, affinePolyComul_isMatrixCoproduct R,
+      fun _ h => affinePolyComul_unique R h⟩⟩
+
 end AffinePoly
 
 end

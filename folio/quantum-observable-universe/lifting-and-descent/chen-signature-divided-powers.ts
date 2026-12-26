@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:chen-signature-divided-powers",
   title: "Chen signatures in divided powers over a commutative ring",
-  lean: { ref: "qou:QOU.Torsion.ChenMultiplicativeIntegralBridge.IsShuffleGroupLikeDP.chenSigMulDP",
+  lean: { ref: "qou:QOU.Torsion.ChenMultiplicativeIntegralBridge.chen_signature_divided_powers",
     validation: "not_checked",
   },
   uses: ["prop:chen-signature-group-like"],
@@ -11,5 +11,6 @@ export default proposition({
   tags: ["chen-signature", "shuffle-algebra", "divided-powers", "hurwitz-series"],
   authorNotes: [
     { kind: "status", date: "2026-12-25", body: "New block for the Lean module QOU/LiftingDescent/ChenDividedPowerSignature.lean (bean qou-wka6, owner ruling 2026-12-07 \"No fractions\"): IsShuffleGroupLikeDP, chenSigMulDP, isShuffleGroupLikeDP_wordProd, IsShuffleGroupLikeDP.chenSigMulDP, isShuffleGroupLikeDP_piecewiseLinearDP, hurwitzLift_isShuffleGroupLike_iff, chenSigMul_hurwitzLift (bean qou-658f; owner tapped \"Style is good, do the rest\" on 2026-12-25). No sorry, no axiom." },
+    { kind: "status", date: "2026-12-26", body: "Re-review fix 2026-12-26 (agreement fail: lean.ref named item 2 only): lean.ref now points at the bundle chen_signature_divided_powers (items 1-3). Item 3 now says that the divided-power signature is defined as the DP Chen product of the segments, which is how the Lean defines piecewiseLinearSigDP." },
   ],
 });

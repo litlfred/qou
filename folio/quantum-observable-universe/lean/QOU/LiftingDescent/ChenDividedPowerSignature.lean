@@ -188,7 +188,8 @@ theorem IsShuffleGroupLikeDP.chenSigMulDP {S₂ S₁ : List α → R}
     ((hurwitzLift_isShuffleGroupLike_iff S₁).mpr h₁)
 
 /-- Divided-power Chen signature of a piecewise-linear path `[x₁, …, x_N]`, over any
-commutative ring: `|w|!` times `piecewiseLinearSig`. -/
+commutative ring: the DP Chen product of its segments `wordProd xᵢ`. (Its agreement with `|w|!`
+times `piecewiseLinearSig` over a `ℚ`-algebra is not proved here.) -/
 def piecewiseLinearSigDP : List (α → R) → (List α → R)
   | [] => chenSigOne
   | x :: xs => chenSigMulDP (piecewiseLinearSigDP xs) (wordProd x)
@@ -199,6 +200,18 @@ theorem isShuffleGroupLikeDP_piecewiseLinearDP (xs : List (α → R)) :
   induction xs with
   | nil => exact isShuffleGroupLikeDP_one
   | cons x xs ih => exact ih.chenSigMulDP (isShuffleGroupLikeDP_wordProd x)
+
+/-- **`prop:chen-signature-divided-powers`, items 1–3, over any commutative ring.** (1) every
+segment `wordProd x` is DP group-like; (2) DP group-likeness is closed under the DP Chen product;
+(3) the DP signature of a piecewise linear path, the DP Chen product of its segments, is DP
+group-like. -/
+theorem chen_signature_divided_powers :
+    (∀ x : α → R, IsShuffleGroupLikeDP (wordProd x)) ∧
+    (∀ S T : List α → R, IsShuffleGroupLikeDP S → IsShuffleGroupLikeDP T →
+      IsShuffleGroupLikeDP (chenSigMulDP S T)) ∧
+    (∀ xs : List (α → R), IsShuffleGroupLikeDP (piecewiseLinearSigDP xs)) :=
+  ⟨isShuffleGroupLikeDP_wordProd, fun _ _ hS hT => hS.chenSigMulDP hT,
+    isShuffleGroupLikeDP_piecewiseLinearDP⟩
 
 end ChenDividedPower
 

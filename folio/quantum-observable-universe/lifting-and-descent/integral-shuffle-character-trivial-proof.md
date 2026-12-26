@@ -6,4 +6,4 @@ using associativity and commutativity in the last term. By induction $u \mathbin
 
 *Part 2.* Group-likeness extends linearly to $\langle S, u \mathbin{\sqcup\!\sqcup} c \rangle = S(u)\langle S, c \rangle$ for any combination $c$. By part 1, $(k+1)\langle S, u^{[k+1]} \rangle = S(u)\langle S, u^{[k]} \rangle$, and $\langle S, u^{[0]} \rangle = 1$. Induction gives $k!\,\langle S, u^{[k]} \rangle = S(u)^k$.
 
-*Part 3.* Let $n = S(w) \in \mathbb{Z}$. By part 2, $k!$ divides $n^k$ for every $k$. If $n \ne 0$, then $|n|^k/k! \to 0$, so for large $k$ the non-zero integer $n^k$ has absolute value less than $k!$, and $k!$ cannot divide it. So $n = 0$.
+*Part 3.* Let $n = S(w) \in \mathbb{Z}$. By part 2, $k!$ divides $n^k$ for every $k$; the factorial grows faster than any power, and one prime makes this exact. Take a prime $p > |n|$. Then $p$ divides $p!$, which divides $n^p$, so $p$ divides $n$ because $p$ is prime. Since $|n| < p$, this forces $n = 0$.
