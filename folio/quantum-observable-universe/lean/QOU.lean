@@ -1928,6 +1928,7 @@ import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
 import QOU.BraidsAndKnots.HeckeLowerCentralFiltration
 import QOU.BraidsAndKnots.HeckeSelfBraidingIndecomposable
+import QOU.StandardModel.F4ElectroweakPrecisionAndTrilinearBridge
 import QOU.BraidsAndKnots.HeckeTraceBrunnianMarkov
 import QOU.BraidsAndKnots.HeckeTraceCommutator
 import QOU.BraidsAndKnots.HeckeTraceMarkovCycles
