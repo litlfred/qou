@@ -1,0 +1,276 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T09:48:29.356963+00:00",
+  "commitSha": "ddd60c6cfca5e56e5515e55c282cae25ade2b93a",
+  "assertions": [
+    {
+      "name": "Exact SymPy Stage-T2 [CommRing R] neutrino triad, 0nubb, and leptogenesis identities",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.NeutrinoMassScaleZeroNuBetaBetaAndLeptogenesisBridge (Theorems 1-7)"
+    },
+    {
+      "name": "Max algebraic identity residual across F3 ratio, KATRIN SOS, 0nubb funnel, and washout scaling",
+      "computed": "2.03035346985251937861921964466443483745889507976087646528485e-115",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-108",
+      "source": "QOU.StandardModel.NeutrinoMassScaleZeroNuBetaBetaAndLeptogenesisBridge"
+    },
+    {
+      "name": "Max 115-dps python-flint (flint.arb) vs 115-dps mpmath cross-certification discrepancy",
+      "computed": "4.02299130929143853579899805440429575504261941794639090629583e-101",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "python-flint 115-dps arb vs mpmath 115-dps independent cross-check"
+    },
+    {
+      "name": "All NO vs IO Sigma m_nu, KATRIN, 0nubb IO floor, NO funnel, and k_R = 14 leptogenesis checks passed",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.NeutrinoMassScaleZeroNuBetaBetaAndLeptogenesisBridge"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 77,
+  "computation": "neutrino-mass-scale-0nubb-leptogenesis",
+  "scriptFile": "neutrino_mass_scale_0nubb_leptogenesis_probe.py",
+  "scriptHash": "a7ad4c1b1e27",
+  "scriptCommitSha": "ddd60c6cfca5e56e5515e55c282cae25ade2b93a",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/neutrino_mass_scale_0nubb_leptogenesis_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/neutrino_mass_scale_0nubb_leptogenesis_probe.py"
+  },
+  "description": "Certified 115/85-dps proton-pinned python-flint + mpmath + SymPy witness for Non-Circular Neutrino Absolute Mass Scale (Sigma m_nu, KATRIN m_beta, 0nubb |m_betabeta|) and Thermal Leptogenesis (k_R = 14 seesaw window, Davidson-Ibarra epsilon_1, washout K, eta_B) (fitted_parameters = 0, free_parameters = 0, selected = 'none', fake_retirements = 0).",
+  "parameters": {
+    "flint_dps": 115,
+    "work_dps": 115,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "free_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.NeutrinoMassScaleZeroNuBetaBetaAndLeptogenesisBridge"
+  },
+  "data": {
+    "sympy_stage_t2_certificates": {
+      "all_exact_identities_zero": true,
+      "thm1_q2_sq_minus_h2_plus_4": "0",
+      "thm1_h2_minus_w2_qi2": "0",
+      "thm3_katrin_no_decomp_residual": "0",
+      "thm3_katrin_io_decomp_residual": "0",
+      "thm3_cauchy_schwarz_sos_residual": "0",
+      "thm4_lagrange_projection_residual": "0",
+      "thm4_heron_cancellation_residual": "0",
+      "thm5_sphaleron_dilution_rational": {
+        "numerator_28x3x43": 3612,
+        "denominator_79x4697": 371063,
+        "di_baryon_numerator_3x3612": 10836
+      },
+      "thm6_kr14_integer_certificates": {
+        "w14_upper_bound_235p14_x_5e8_lt_1000p14": true,
+        "w14_lower_bound_1000p14_lt_229p14_x_1e9": true
+      }
+    },
+    "pillar1_f3_substrate_ratio_at_proton_q0": {
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "qDim2_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "s_r_linear_16_tanh_sq_85dps": "0.172935248125785702001878503695112821131238327993899604865802054548787007390797218024",
+      "r_sq_dm21_over_dm31_85dps": "0.02990660004432706715691995383287188603262293072397978826402562036247505147996123008614",
+      "tanh_vs_rational_residual": "1.2689709186578e-116",
+      "proton_pin_bracket_17_to_18_pct_verified": true
+    },
+    "pillar2_neutrino_triad_and_0nubb_arms": {
+      "selected": "none",
+      "arm_A_linear_u3": {
+        "arm_name": "q0_bring_reactor_shifted_tbm_linear_u3",
+        "pmns_first_row_weights": {
+          "Ue1_sq_85dps": "0.673473476589348257079419078961158076030191035455012652685955673268376445824277140162",
+          "Ue2_sq_85dps": "0.304673419144390748219571253200147769085701984188234292796068928303978413991253908656",
+          "Ue3_sq_85dps": "0.02185310426626099470100966783869415488410698035675305451797539842764514018446895118197"
+        },
+        "dimensionless_triad_normalized_to_m_atm_eq_1": {
+          "NO_m1_zero_Sigma_m_nu_85dps": "1.172935248125785702001878503695112821131238327993899604865802054548787007390797218024",
+          "IO_m3_zero_Sigma_m_nu_85dps": "1.984933195681652783252182666689227075831084618474610694866763556520617898249486592582",
+          "IO_over_NO_Sigma_ratio_85dps": "1.692278579617541116073824745630839562696692090251541598721351476350276822075198821448",
+          "NO_m1_zero_KATRIN_m_beta_85dps": "0.1759683220262951480618298244180740346162174713423067462626761255200918662617078559679",
+          "IO_m3_zero_KATRIN_m_beta_85dps": "0.9787776018222520087137446728149539776663816894986407773930971616604245454882216162277",
+          "NO_m1_zero_mbb_floor_85dps": "0.03083566907080572705963720505791360878103635786286178637119575325954071617483434232626",
+          "NO_m1_zero_mbb_ceiling_85dps": "0.0745418776033277164616565407353019185492503185763678954071465501148309965437722446902",
+          "IO_unconditional_mbb_floor_85dps": "0.3586529643595888033569952738501749884281493400426484716734334577568635854062223845286",
+          "IO_m3_zero_mbb_ceiling_85dps": "0.9679998026483702997961377802504705265995533084191170572655713143648204133887302018407",
+          "IO_thm4_strict_floor_margin_85dps": "0.6640301527362778207280639509974038200431624153749577646834144214331170351334036399743"
+        },
+        "NO_majorana_cancellation_funnel_witness_at_m1_eq_1_over_12_matm": {
+          "heron_discriminant_85dps": "0.000006014509448360219599445854981647108388428313581705289146286266143186743100759918549572",
+          "exact_phase_cancellation_mbb_sq": "0.0",
+          "unit_circle_phase_residual": "2.0303534698525e-115"
+        },
+        "max_identity_residual": "2.0303534698525e-115",
+        "max_flint_vs_mpmath_diff": "4.857871932864e-110"
+      },
+      "arm_B_half_u3": {
+        "arm_name": "q0_bring_reactor_shifted_tbm_half_u3",
+        "pmns_first_row_weights": {
+          "Ue1_sq_85dps": "0.6627857035392537969727063168676809863870598576085886415036527038249731761839822530203",
+          "Ue2_sq_85dps": "0.3153611921944852083262840152936248587288331620346583039783718977473816836315487957977",
+          "Ue3_sq_85dps": "0.02185310426626099470100966783869415488410698035675305451797539842764514018446895118197"
+        },
+        "dimensionless_triad_normalized_to_m_atm_eq_1": {
+          "NO_m1_zero_Sigma_m_nu_85dps": "1.172935248125785702001878503695112821131238327993899604865802054548787007390797218024",
+          "IO_m3_zero_Sigma_m_nu_85dps": "1.984933195681652783252182666689227075831084618474610694866763556520617898249486592582",
+          "IO_over_NO_Sigma_ratio_85dps": "1.692278579617541116073824745630839562696692090251541598721351476350276822075198821448",
+          "NO_m1_zero_KATRIN_m_beta_85dps": "0.1768742075903765647098768668731480294528049299168276726946147321820714680254237798106",
+          "IO_m3_zero_KATRIN_m_beta_85dps": "0.9789408709329142169908007390542552596028290641753075589433624520563728777565281730936",
+          "NO_m1_zero_mbb_floor_85dps": "0.03268396175513589797756057288731505782313190513199602297824347554995425119866410143223",
+          "NO_m1_zero_mbb_ceiling_85dps": "0.07639017028765788737957990856470336759134586584550213201419427240524453156760200379618",
+          "IO_unconditional_mbb_floor_85dps": "0.3374384488445445613592133117873293138928676512521603964249751074726927492666852970214",
+          "IO_m3_zero_mbb_ceiling_85dps": "0.9681608332335149780117813423745790313505339753214770043817189029674561165297828886168",
+          "IO_thm4_strict_floor_margin_85dps": "0.622237965397821118144343519325198163592899022963870785404371386084993126552023035167"
+        },
+        "NO_majorana_cancellation_funnel_witness_at_m1_eq_1_over_12_matm": {
+          "heron_discriminant_85dps": "0.000005849988781898836467453275003278278903239119197879456507471036496457430532092020404399",
+          "exact_phase_cancellation_mbb_sq": "0.0",
+          "unit_circle_phase_residual": "1.0151767349263e-115"
+        },
+        "max_identity_residual": "1.0151767349263e-115",
+        "max_flint_vs_mpmath_diff": "4.857871932864e-110"
+      }
+    },
+    "pillar3_thermal_leptogenesis_and_kr14_window": {
+      "sweedler_seesaw_window_at_proton_q0": {
+        "w0_eq_q0_sq_minus_1_85dps": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+        "M14_over_MZ_85dps": "761717052.5283246657069056605611893851139857936893328836356414953443766433385602752628",
+        "M15_over_MZ_85dps": "3282520994.071963402980424273453008699388702831867610599975875262470543841721204825293",
+        "M15_over_M14_85dps": "4.3093704981088130808444656827765570458028241666730356280353093037337457408706308371",
+        "M14_strictly_in_5e8_to_1e9_MZ_window": true,
+        "M14_above_1e7_MZ_DI_scale_and_below_1e17_MZ_Planck": true,
+        "honest_qk25_note": "Both k_R = 14 (even rung) and k = 15 (N70 un-evenness ceiling) are reported with selected = 'none' and fake_retirements = 0."
+      },
+      "harvey_turner_sphaleron_and_dilution": {
+        "exact_rational": "3612/371063",
+        "d_SM_85dps": "0.009734196079910958516478333867833764077798109754947273104567148974702409024882567111245"
+      },
+      "davidson_ibarra_and_baryon_asymmetry_arms": {
+        "selected": "none",
+        "arms": [
+          {
+            "arm": "hierarchy_M1_over_M3_eq_w2",
+            "M1_over_M3_power_of_w": 2,
+            "eps1_DI_max_85dps": "0.001606918073364218908975020164577798300503169395808556749510315852525227842660179549412",
+            "eta_B_at_kappa_0p01_85dps": "0.000000156420556104800497468563905171224494531048578210721817568209734177784445436181148012",
+            "eta_B_at_kappa_0p05_85dps": "0.00000078210278052400248734281952585612247265524289105360908784104867088892222718090574006"
+          },
+          {
+            "arm": "hierarchy_M1_over_M3_eq_w3",
+            "M1_over_M3_power_of_w": 3,
+            "eps1_DI_max_85dps": "0.0003728892825690950087635733429706223335422578312923699884551293977208545043654994637154",
+            "eta_B_at_kappa_0p01_85dps": "0.00000003629777392624894348544659302624858497760852703255351243050175804560752405300943675171",
+            "eta_B_at_kappa_0p05_85dps": "0.0000001814888696312447174272329651312429248880426351627675621525087902280376202650471837586"
+          },
+          {
+            "arm": "hierarchy_M1_over_M3_eq_w4",
+            "M1_over_M3_power_of_w": 4,
+            "eps1_DI_max_85dps": "0.00008652987315264240403233797430541656306311114128135809189045555196229635432747716427721",
+            "eta_B_at_kappa_0p01_85dps": "0.000000008422987520376441826989076334508280959943660303190170615456821447781493488460113710321",
+            "eta_B_at_kappa_0p05_85dps": "0.00000004211493760188220913494538167254140479971830151595085307728410723890746744230056855161"
+          }
+        ]
+      },
+      "strong_washout_f3_scaling": {
+        "K3_benchmark_w_minus2_85dps": "18.57067408997059976478709896642430754290101291517071851085939509116002594964114575818",
+        "K2_eq_sr_K3_85dps": "3.211524131612165260087246757632657120753220748704146614439741980388090717712208974437",
+        "K2_over_K3_eq_sr_residual": "0.0",
+        "both_in_strong_washout_gt_1": true
+      },
+      "continuum_and_uv_section3b_cond_boundary": "Majorana CP phases (alpha_21, alpha_31), lightest mass m_1, Boltzmann washout efficiency kappa_f, and UV R-matrix / rung assignment remain isolated inside NeutrinoTriadAndLeptogenesisPremise (0 global instances, fake_retirements = 0).",
+      "max_identity_residual": "2.5379418373156e-116",
+      "max_flint_vs_mpmath_diff": "4.0229913092914e-101"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: external experimental datasets carry full published provenance and NEVER enter QOU calculations or pass/fail gates.",
+      "benchmarks": {
+        "nufit60_mass_splittings_and_pmns": {
+          "dm21_sq_eV2": "7.49e-5",
+          "dm31_sq_NO_eV2": "2.513e-3",
+          "r_exp_dm21_over_dm31": "0.029805",
+          "sin2_theta12": "0.308",
+          "sin2_theta13_NO": "0.02215",
+          "citation": "NuFIT 6.0 (I. Esteban et al., JHEP 12 (2024) 216, arXiv:2410.05380)",
+          "doi": "10.1007/JHEP12(2024)216"
+        },
+        "katrin2024_effective_neutrino_mass": {
+          "observable": "m_beta (90% C.L.)",
+          "upper_bound": "0.45",
+          "unit": "eV",
+          "citation": "KATRIN Collaboration (M. Aker et al., Science 388, 180 (2025), arXiv:2406.13516)",
+          "doi": "10.1126/science.adq9592"
+        },
+        "kamland_zen2024_0nubb": {
+          "observable": "|m_betabeta| (90% C.L., NME range)",
+          "upper_bound_range_meV": "28 - 122",
+          "unit": "meV",
+          "citation": "KamLAND-Zen Collaboration (S. Abe et al., arXiv:2406.11438)"
+        },
+        "desi2024_cosmological_neutrino_sum": {
+          "observable": "Sigma m_nu (95% C.L., DESI BAO + CMB)",
+          "upper_bound": "0.072",
+          "unit": "eV",
+          "citation": "DESI Collaboration (JCAP 02 (2025) 021, arXiv:2404.03002)",
+          "doi": "10.1088/1475-7516/2025/02/021"
+        },
+        "planck2018_baryon_asymmetry_and_neutrino_sum": {
+          "eta_B": "6.12e-10",
+          "eta_B_uncertainty": "0.04e-10",
+          "Sigma_m_nu_95CL_eV": "< 0.12",
+          "citation": "Planck 2018 Collaboration (A&A 641, A6 (2020)) & PDG 2024",
+          "doi": "10.1051/0004-6361/201833910"
+        },
+        "projected_juno_legend1000_nexo": {
+          "JUNO_ordering_and_ratio": "3-4 sigma ordering + <0.5% r_inv precision (An et al., J. Phys. G 43, 030401 (2016))",
+          "LEGEND1000_mbb_reach_meV": "9 - 21 (covers entire IO floor)",
+          "nEXO_mbb_reach_meV": "5 - 15 (covers entire IO floor)",
+          "citation": "JUNO (2016), LEGEND-1000 (arXiv:2107.11462), nEXO (J. Phys. G 49, 015104 (2022))"
+        }
+      }
+    },
+    "summary": {
+      "all_passed": true,
+      "fitted_parameters": 0,
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "max_identity_residual": "2.0303534698525e-115",
+      "max_flint_vs_mpmath_diff": "4.0229913092914e-101",
+      "elapsed_ms": 228
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Proton-pinned canonical substrate deformation parameter q_0 = q_at(115).",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
