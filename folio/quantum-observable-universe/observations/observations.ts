@@ -69,8 +69,9 @@ export default chapter({
         // The μ–p residual: the two readings of the two-pin discrepancy,
         // the proved constraints on any correction, and what decides.
         "mu-p-residual-two-readings",
-        "skein-mass-relation",
+        "no-skein-mass-relation",
         "skein-mass-relation-proof",
+        "skein-mass-relation",
         "knot-volumes-verification",
         "knot-volumes-verification-table2-data",
         "knot-volumes-verification-table1-data",
