@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 24710,
-  "literal": 1795
+  "type": 24655,
+  "literal": 1788
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -2349,10 +2349,6 @@
   "lean/QOU/MassTheory/ReebPnMagnitude.lean": {
    "type": 36,
    "literal": 2
-  },
-  "lean/QOU/MassTheory/RossoJonesH4.lean": {
-   "type": 55,
-   "literal": 7
   },
   "lean/QOU/MassTheory/StaticChargeTermNP.lean": {
    "type": 9
