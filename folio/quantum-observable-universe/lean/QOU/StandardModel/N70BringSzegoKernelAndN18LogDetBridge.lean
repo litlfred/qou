@@ -36,7 +36,7 @@ log-determinant & mixed-shape `(2,1)` cable gluing):
      `W₄` as a pure scalar `(T 0 0 - T 0 1) · id_{W₄}`, yielding `Z_n(t) = (1 - t λ_n)^4`,
      normalized Fredholm resolvent `F_n = (1 - λ_n)^{-1}`, exact Fay–Cauchy difference lock
      `(1 - s λ_n)(1 - t λ_n)(K_s - K_t) = λ_n (s - t)`, and exact pole-contraction radius
-     `0 < D_n ↔ n ≤ 15` on the proton-pinned bracket `1106/1000 ≤ q ≤ 1109979/1000000`.
+     `0 < D_n ↔ n ≤ 15` on the exact window `W15`: `q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)`.
 
 2. **Pillar 2 (`N18` — `K`-Normalised Verma Fredholm Log-Determinant, Newton–Girard Traces, & Mixed-Shape `(2,1)` Cable Gluing):**
    - Exact finite-level Verma power-sum trace identity for EVERY `M k : ℕ` over `[CommRing R]`:
@@ -482,116 +482,26 @@ theorem bring_reeb_shift_recurrence {R : Type*} [CommRing R] (q qi : R) (hinv : 
   · ring
   · linear_combination -(q * (q - 1) * q ^ n) * hinv
 
-/-- **Exact pole-contraction radius `n ≤ 15` on the proton-pinned bracket
-`1106/1000 ≤ q ≤ 1109979/1000000`:** over every strictly ordered ring,
-`0 < D_n(q) ↔ n ≤ 15` (`0 < D_{15}(q)` and `D_{16}(q) < 0`). -/
+/-- **Exact pole-contraction radius `n ≤ 15` on the exact window `W15`:** over every strictly
+ordered ring with `q * qi = 1`, `1 < q` and `q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)` (equivalently
+`r₁₆ < q < r₁₅`, `r_n` the root `> 1` of `q^(n-1)(q^2 - 1) = 1`),
+`0 < D_n(q) ↔ n ≤ 15` (`0 < D_{15}(q)` and `D_{16}(q) < 0`). The window is an iff in `q`.
+(The theorem name is historical; no numerical value of `q` is assumed.) -/
 theorem bring_pole_contraction_disk_proton_pin {R : Type*} [CommRing R] [LinearOrder R]
-    [IsStrictOrderedRing R] (q qi : R) (hinv : q * qi = 1)
-    (hlo : (1106 : R) ≤ 1000 * q) (hhi : 1000000 * q ≤ (1109979 : R)) :
+    [IsStrictOrderedRing R] (q qi : R) (hinv : q * qi = 1) (hq1 : 1 < q)
+    (hw15 : q ^ 14 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1)) :
     (0 < bringDenom q qi 15 ∧ bringDenom q qi 16 < 0) ∧
       (∀ n : ℕ, 0 < bringDenom q qi n ↔ n ≤ 15) := by
-  have hq1 : 1 < q := by linarith only [hlo]
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hinv hq1
   have hqi1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
   have hhpos : 0 < q - qi := sub_pos.mpr (lt_trans hqi1 hq1)
-  -- Upper bound for D_15 > 0: multiply by q > 0 to clear qi: q D_15 = q - (q^2 - 1) q^15.
-  -- Using 10^6 * q ≤ 1109979: (10^6)^17 * (q^17 - q^15) = (10^6 q)^15 * ((10^6 q)^2 - 10^12)
-  -- Check exact integers: 1109979^15 * (1109979^2 - 10^12) < 1106 * 10^3 * (10^6)^16?
-  -- Even simpler: (q - qi) q^15 = (q^2 - 1) q^14; we want (q^2 - 1) q^14 < 1.
-  -- Multiply by 10^96 = (10^6)^16:
-  have hq_le_hi : (1000000 : R) * q ≤ 1109979 := hhi
-  have hq_nonneg : (0 : R) ≤ 1000000 * q := by linarith only [hq0]
-  have hpow_le : ∀ k : ℕ, (1000000 * q) ^ k ≤ (1109979 : R) ^ k := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-        rw [pow_succ, pow_succ]
-        have h1 : (1000000 * q) ^ k * (1000000 * q) ≤ (1109979 : R) ^ k * (1000000 * q) :=
-          mul_le_mul_of_nonneg_right ih hq_nonneg
-        have h2 : (1109979 : R) ^ k * (1000000 * q) ≤ (1109979 : R) ^ k * 1109979 :=
-          mul_le_mul_of_nonneg_left hq_le_hi (le_of_lt (pow_pos_of_pos (by norm_num) k))
-        exact le_trans h1 h2
-  have h14_hi : (1000000 * q) ^ 14 ≤ (1109979 : R) ^ 14 := hpow_le 14
-  have h2_hi : (1000000 * q) ^ 2 ≤ (1109979 : R) ^ 2 := hpow_le 2
-  have hq2_sub : (1000000 * q) ^ 2 - (1000000 : R) ^ 2 ≤ (1109979 : R) ^ 2 - 1000000 ^ 2 := by
-    linarith only [h2_hi]
-  have hq2_pos : 0 ≤ (1000000 * q) ^ 2 - (1000000 : R) ^ 2 := by
-    have hq2_1 : (1000000 : R) ≤ 1000000 * q := by linarith only [hq1]
-    nlinarith only [hq2_1]
-  have hprod_hi :
-      ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) * (1000000 * q) ^ 14 ≤
-        ((1109979 : R) ^ 2 - 1000000 ^ 2) * (1109979 : R) ^ 14 := by
-    have h1 :
-        ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) * (1000000 * q) ^ 14 ≤
-          ((1109979 : R) ^ 2 - 1000000 ^ 2) * (1000000 * q) ^ 14 :=
-      mul_le_mul_of_nonneg_right hq2_sub (le_of_lt (pow_pos_of_pos (by linarith only [hq0]) 14))
-    have h2 :
-        ((1109979 : R) ^ 2 - 1000000 ^ 2) * (1000000 * q) ^ 14 ≤
-          ((1109979 : R) ^ 2 - 1000000 ^ 2) * (1109979 : R) ^ 14 :=
-      mul_le_mul_of_nonneg_left h14_hi (by norm_num)
-    exact le_trans h1 h2
-  have hnum_hi : ((1109979 : R) ^ 2 - 1000000 ^ 2) * (1109979 : R) ^ 14 < (1000000 : R) ^ 16 := by
-    norm_num
-  have hD15_scaled :
-      (1000000 : R) ^ 16 * bringDenom q qi 15 =
-        (1000000 : R) ^ 16 - ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) * (1000000 * q) ^ 14 := by
-    simp only [bringDenom]
-    linear_combination (1000000 : R) ^ 16 * q ^ 14 * hinv
   have hD15_pos : 0 < bringDenom q qi 15 := by
-    have hs : 0 < (1000000 : R) ^ 16 * bringDenom q qi 15 := by
-      rw [hD15_scaled]
-      linarith only [hprod_hi, hnum_hi]
-    rcases le_or_gt (bringDenom q qi 15) 0 with hle | hgt
-    · have hnp : (1000000 : R) ^ 16 * bringDenom q qi 15 ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos (by norm_num) hle
-      exact False.elim (not_lt_of_ge hnp hs)
-    · exact hgt
-  -- Lower bound for D_16 < 0: using 1106 ≤ 1000 * q, prove (q^2 - 1) q^15 > 1.
-  have hpow_ge : ∀ k : ℕ, (1106 : R) ^ k ≤ (1000 * q) ^ k := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-        rw [pow_succ, pow_succ]
-        have h1 : (1106 : R) ^ k * 1106 ≤ (1000 * q) ^ k * 1106 :=
-          mul_le_mul_of_nonneg_right ih (by norm_num)
-        have h2 : (1000 * q) ^ k * 1106 ≤ (1000 * q) ^ k * (1000 * q) :=
-          mul_le_mul_of_nonneg_left hlo (le_of_lt (pow_pos_of_pos (by linarith only [hq0]) k))
-        exact le_trans h1 h2
-  have h15_lo : (1106 : R) ^ 15 ≤ (1000 * q) ^ 15 := hpow_ge 15
-  have h2_lo : (1106 : R) ^ 2 ≤ (1000 * q) ^ 2 := hpow_ge 2
-  have hq2_ge : (1106 : R) ^ 2 - 1000 ^ 2 ≤ (1000 * q) ^ 2 - (1000 : R) ^ 2 := by
-    linarith only [h2_lo]
-  have hprod_lo :
-      ((1106 : R) ^ 2 - 1000 ^ 2) * (1106 : R) ^ 15 ≤
-        ((1000 * q) ^ 2 - (1000 : R) ^ 2) * (1000 * q) ^ 15 := by
-    have h1 :
-        ((1106 : R) ^ 2 - 1000 ^ 2) * (1106 : R) ^ 15 ≤
-          ((1000 * q) ^ 2 - (1000 : R) ^ 2) * (1106 : R) ^ 15 :=
-      mul_le_mul_of_nonneg_right hq2_ge (by norm_num)
-    have h2 :
-        ((1000 * q) ^ 2 - (1000 : R) ^ 2) * (1106 : R) ^ 15 ≤
-          ((1000 * q) ^ 2 - (1000 : R) ^ 2) * (1000 * q) ^ 15 :=
-      mul_le_mul_of_nonneg_left h15_lo (by linarith only [hq2_ge, (by norm_num : (0 : R) ≤ (1106 : R) ^ 2 - 1000 ^ 2)])
-    exact le_trans h1 h2
-  have hnum_lo : (1000 : R) ^ 17 < ((1106 : R) ^ 2 - 1000 ^ 2) * (1106 : R) ^ 15 := by
-    norm_num
-  have hD16_scaled :
-      (1000 : R) ^ 17 * bringDenom q qi 16 =
-        (1000 : R) ^ 17 - ((1000 * q) ^ 2 - (1000 : R) ^ 2) * (1000 * q) ^ 15 := by
-    simp only [bringDenom]
-    linear_combination (1000 : R) ^ 17 * q ^ 15 * hinv
+    have e : bringDenom q qi 15 = 1 - q ^ 14 * (q ^ 2 - 1) := by
+      simp only [bringDenom]; linear_combination q ^ 14 * hinv
+    rw [e]; linarith only [hw15]
   have hD16_neg : bringDenom q qi 16 < 0 := by
-    have hs : (1000 : R) ^ 17 * bringDenom q qi 16 < 0 := by
-      rw [hD16_scaled]
-      linarith only [hprod_lo, hnum_lo]
-    rcases le_or_gt 0 (bringDenom q qi 16) with hge | hlt
-    · have hnn : 0 ≤ (1000 : R) ^ 17 * bringDenom q qi 16 :=
-        mul_nonneg (by norm_num) hge
-      exact False.elim (not_lt_of_ge hnn hs)
-    · exact hlt
+    have e : bringDenom q qi 16 = 1 - q ^ 15 * (q ^ 2 - 1) := by
+      simp only [bringDenom]; linear_combination q ^ 15 * hinv
+    rw [e]; linarith only [hw16]
   -- Antitonicity of bringDenom in n: m ≤ n → D_n ≤ D_m
   have hanti : ∀ {m n : ℕ}, m ≤ n → bringDenom q qi n ≤ bringDenom q qi m := by
     intro m n hmn

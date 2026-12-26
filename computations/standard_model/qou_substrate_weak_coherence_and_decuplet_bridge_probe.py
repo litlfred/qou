@@ -165,8 +165,13 @@ def _load_qou_upstream() -> dict[str, str]:
     )["data"]
 
     arm0_qcd = w_qcd["running_and_r_ratio_by_alpha_s_arm"]["arms"][0]["running_alpha_s_85dps"]
-    dm21_list = w_msw["neutrino_mass_scale_anchors"]["anchors"]
-    dm21_qou = str(dm21_list[0]["dm21_eV2_85dps"])
+    # The paper's own splitting (Selected inputs F2, F3) with the Standard Model running included.
+    (dm21_own,) = [
+        a
+        for a in w_msw["neutrino_mass_scale_anchors"]["anchors"]
+        if a["anchor_id"] == "QOU_seesaw_LR_k14_SM_running_x_F3_markov"
+    ]
+    dm21_qou = str(dm21_own["dm21_eV2_85dps"])
 
     return {
         "sin2_thetaW_0": str(w_apv["sin2_thetaW_running_curve"]["sin2_thetaW_0_EFH2018_4L_benchmark_85dps"]),
