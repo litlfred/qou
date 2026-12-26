@@ -1,0 +1,7 @@
+*Let $k$ be a commutative ring and $q$ a unit. Let $\mathrm{J}_n(q)$ be the Jimbo $\mathfrak{gl}_n$ braiding on $k^n \otimes k^n$: $e_i \otimes e_i \mapsto q\, e_i \otimes e_i$, $e_i \otimes e_j \mapsto e_j \otimes e_i$ for $i < j$, and $e_i \otimes e_j \mapsto e_j \otimes e_i + (q - q^{-1})\, e_i \otimes e_j$ for $i > j$.*
+
+1. *Restricting $\mathrm{J}_{n+1}(q)$ to the first $n$ basis vectors gives $\mathrm{J}_n(q)$. For $n = 2$: on the $V \otimes V$ block of the Levi object $W = V \oplus \det^{-1}$, a $\mathfrak{gl}_3$ braiding of Jimbo type is the aether's own $\mathfrak{gl}_2$ braiding.*
+2. *Let $k$ be a domain and $q = s^2$ with $s$ a unit. If the two eigenvalues $x s$ and $-x s^{-3}$ of a braiding on $V \otimes V$ ($x \ne 0$) satisfy $x s = \varepsilon y$ and $-x s^{-3} = -\varepsilon y$ for a sign $\varepsilon$ (the scaled flip has eigenvalues $\pm y$), then $s^4 = 1$, that is $q^2 = 1$.*
+3. *A braiding matrix $R$ on $W \otimes W$ whose diagonal entries at $e_0 \otimes e_2$ and $e_2 \otimes e_0$ are equal, as they are for every scaled flip between $V$ and the line, is not $\mathrm{J}_3(q)$ when $q - q^{-1} \ne 0$.*
+
+So for $q^2 \ne 1$ the aether's braiding never makes the Levi object a Hecke strand. The statement that the colour braiding on $W \otimes W$ equals $\mathrm{J}_3(q)$ is the extra datum the Levi construction adds to the colour clause of the [flavoured universe](#def:flavoured-quantum-observable-universe); it is stated as a hypothesis with no instance.

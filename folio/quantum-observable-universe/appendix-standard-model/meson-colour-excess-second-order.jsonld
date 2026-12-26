@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-meson-colour-excess-second-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:meson-colour-excess-second-order",
+  "kind": "proposition",
+  "title": "The normalised meson colour factor exceeds 1 away from q = 1, but only to second order, and writhe-zero baryon words have singlet factor 1",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-singlet-unique-character",
+    "papers/quantum-observable-universe/blocks/def-labelled-mass-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-meson-colour-excess-second-order"
+  ],
+  "tags": [
+    "colour",
+    "meson",
+    "colour-factor",
+    "borromean"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourContentMesonProbe.meson_colour_excess_double_zero",
+  "text": "meson-colour-excess-second-order.md",
+  "provenance": "authored"
+}

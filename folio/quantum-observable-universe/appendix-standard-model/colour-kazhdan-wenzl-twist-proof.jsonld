@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-colour-kazhdan-wenzl-twist",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:colour-kazhdan-wenzl-twist",
+  "kind": "proof",
+  "title": "Proof of the Kazhdan–Wenzl triality cocycle is a nontrivial class on Z/3 but a coboundary on any integer lift",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-kazhdan-wenzl-twist"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourA2Twist.ColourKazhdanWenzlTwist.pullback_coboundary",
+  "text": "colour-kazhdan-wenzl-twist-proof.md",
+  "provenance": "authored"
+}

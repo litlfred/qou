@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-octonion-colour-triplet-complex-type",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:octonion-colour-triplet-complex-type",
+  "kind": "proposition",
+  "title": "The octonionic colour triple has no invariant bilinear pairing: Sym² of it has no singlet and it is not self-conjugate",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-octonion-colour-triplet-splitting",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-octonion-colour-triplet-complex-type"
+  ],
+  "tags": [
+    "colour",
+    "octonions",
+    "frobenius-schur",
+    "sym2-gate"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourTripletComplexType.colourTriple_not_selfConjugate",
+  "text": "octonion-colour-triplet-complex-type.md",
+  "provenance": "authored"
+}

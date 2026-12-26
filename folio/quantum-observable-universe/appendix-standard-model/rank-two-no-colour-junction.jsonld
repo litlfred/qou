@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-rank-two-no-colour-junction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:rank-two-no-colour-junction",
+  "kind": "proposition",
+  "title": "An odd tensor power of the rank-two fibre has no K-invariant vector, so three weak strands carry no colour junction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-rank-two-no-colour-junction"
+  ],
+  "tags": [
+    "colour",
+    "rank-two",
+    "trivalent-vertex",
+    "weak-isospin"
+  ],
+  "leanRef": "qou:QOU.StandardModel.RankTwoColourJunction.no_K_invariant_odd_tensor",
+  "text": "rank-two-no-colour-junction.md",
+  "provenance": "authored"
+}

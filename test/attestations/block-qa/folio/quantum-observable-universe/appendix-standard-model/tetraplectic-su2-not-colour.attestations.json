@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/tetraplectic-su2-not-colour",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/tetraplectic-su2-not-colour"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1b9a3254e51d",
+          "ts": "25b01361f45a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0fc58f9ecc7529aa195ce494c9461980099937d0",
+        "evidence": "Independent review agent compared statement and proof with the Lean theorem statements (not docstrings); 9 findings (index base, det +1 of the cyclic matrix, converse inclusion of the commutant, Hecke-image overclaim, basis wording, level letter clash, missing cite, wrong test vector, note punctuation) fixed; all refs pass #check."
+      }
+    ]
+  }
+}
