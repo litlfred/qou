@@ -102,6 +102,7 @@ export default chapter({
         "bar-even-vertex-conjugate-mass",
         "charm-lock-coefficient-from-bar-even-mass",
         "charm-lock-coefficient-from-bar-even-mass-proof",
+        "generation-word-mass-not-fixed",
         "heavy-quark-pendleton-ross-georgi-jarlskog-comparison",
       ],
     }),
