@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pair-counts-miss-supermultiplet-term",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pair-counts-miss-supermultiplet-term",
+  "kind": "proposition",
+  "title": "An energy that counts like and unlike pairs cannot give the linear term of the Wigner supermultiplet energy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp",
+    "papers/quantum-observable-universe/blocks/prop-isospin-zero-pairs-exchange-count"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pair-counts-miss-supermultiplet-term"
+  ],
+  "tags": [
+    "wigner-su4",
+    "nucleon-pairs",
+    "symmetry-energy",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NucleonSU4.pairClass_not_su4_even",
+  "text": "pair-counts-miss-supermultiplet-term.md",
+  "provenance": "authored"
+}

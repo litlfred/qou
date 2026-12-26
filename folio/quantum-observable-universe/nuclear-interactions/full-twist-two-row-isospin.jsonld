@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-full-twist-two-row-isospin",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:full-twist-two-row-isospin",
+  "kind": "proposition",
+  "title": "Among two-row blocks with the same number of boxes the full twist varies as $q^{2T(T+1)}$ with the isospin $T$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-uqsu4-casimir-from-full-twist",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-full-twist-two-row-isospin"
+  ],
+  "cites": [
+    "references/ram1997"
+  ],
+  "tags": [
+    "full-twist",
+    "isospin",
+    "jucys-murphy",
+    "two-row"
+  ],
+  "leanRef": "qou:QOU.Nuclear.IsospinCasimirTwist.seminormalRep_murphyProd_twoRow",
+  "text": "full-twist-two-row-isospin.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/raising-a-box-raises-the-content-sum",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/raising-a-box-raises-the-content-sum"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "93b9c6c6eaa2",
+          "ts": "d3faccdf80f9",
+          "lean": "677cc4773fe7",
+          "lean_statement": "82c4a2c91c6b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0fc58f9ecc7529aa195ce494c9461980099937d0",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `WignerContentOrdering.energy_lt_boxMove`, `contentSum_lt_boxMove`, `heckeJM_lt_boxMove`. The Lean statement does not ask that f or f' be a partition."
+      }
+    ]
+  }
+}
