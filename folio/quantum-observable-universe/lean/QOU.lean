@@ -330,6 +330,10 @@ import BraidKnotOctonion.Topology.OneLoop.TwoThreeTriangulation
 import BraidKnotOctonion.Topology.OneLoop.TwoThreeTriangulationCurve
 import BraidKnotOctonion.Topology.OneLoop.TwoThreeTriangulationInvariant
 import BraidKnotOctonion.Topology.OneLoop.TwoThreeTriangulationRows
+import BraidKnotOctonion.Topology.OneLoop.ZeroTwoTriangulation
+import BraidKnotOctonion.Topology.OneLoop.ZeroTwoTriangulationCurve
+import BraidKnotOctonion.Topology.OneLoop.ZeroTwoTriangulationInvariant
+import BraidKnotOctonion.Topology.OneLoop.ZeroTwoTriangulationRows
 import BraidKnotOctonion.Topology.PL.AlexanderTrack
 import BraidKnotOctonion.Topology.PL.BraidClosureComponents
 import BraidKnotOctonion.Topology.PL.BraidClosureSplit
