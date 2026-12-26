@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-triangle-signature-defect",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:triangle-signature-defect",
+  "kind": "proof",
+  "title": "Proof of the triangle-signature classification and the hyperbolic minima",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-triangle-signature-defect"
+  ],
+  "text": "triangle-signature-defect-proof.md",
+  "provenance": "authored"
+}

@@ -175,7 +175,8 @@ theorem zD_sub_bar_eq_h (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
   have hdi : q⁻¹ ^ 2 + 1 ≠ 0 := by
     intro hc
     apply hd
-    have hx : (q⁻¹ ^ 2 + 1) * q ^ 2 = q ^ 2 + 1 := by field_simp; ring
+    have hx : (q⁻¹ ^ 2 + 1) * q ^ 2 = q ^ 2 + 1 := by
+      linear_combination (q * q⁻¹ + 1) * mul_inv_cancel₀ hq
     rw [← hx, hc, zero_mul]
   all_goals try simp only [QStep.stepTwo]
   all_goals try have eq0 := mul_inv_cancel₀ hq

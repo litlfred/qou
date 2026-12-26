@@ -37,24 +37,22 @@ open scoped BigOperators
 
 /-! ## Physical constants (numerical defs, not opaques) -/
 
-/-- Proton rest mass (CODATA 2022, MeV/c²). -/
--- Ref: [codata2022] https://doi.org/10.1103/RevModPhys.97.025002
-noncomputable def m_p : ℝ := 938.27208943
-
-/-- Neutron rest mass (CODATA 2022, MeV/c²). -/
--- Ref: [codata2022] https://doi.org/10.1103/RevModPhys.97.025002
-noncomputable def m_n : ℝ := 939.56542194
-
-/-- Electron rest mass (CODATA 2022, MeV/c²). -/
--- Ref: [codata2022] https://doi.org/10.1103/RevModPhys.97.025002
-noncomputable def m_e : ℝ := 0.51099895069
+/-- The three rest masses that enter a neutral-atom mass. They are arguments of the formula: no
+measured value is stored here. -/
+structure RestMasses where
+  /-- Proton rest mass. -/
+  m_p : ℝ
+  /-- Neutron rest mass. -/
+  m_n : ℝ
+  /-- Electron rest mass. -/
+  m_e : ℝ
 
 /-- Catalan's constant `G` (50-dps rational carrier). -/
 -- Ref: [oeis-A006752] Decimal expansion of Catalan's constant — see folio/schema/references.ts
 noncomputable def catalan_G : ℝ := 0.91596559417721901505460351493238411077414937428167
 
 /-- Binding scale `α = m_e · 8 G`. -/
-noncomputable def alpha_bind : ℝ := m_e * 8 * catalan_G
+noncomputable def alpha_bind (m_e : ℝ) : ℝ := m_e * 8 * catalan_G
 
 /-! ## Hoefsmit-derived data (typeclass-supplied per `(Z, N)`) -/
 
@@ -170,34 +168,37 @@ noncomputable def V_full (Z N : ℕ) [HasHoefsmitData Z N] (i : ℕ) (q : ℝ) :
 
 /-- Parameterized Wedderburn binding term `α · Σᵢ logFn |V̂ᵢ^full|` for an abstract logarithm map
 `logFn : ℝ → ℝ`. -/
-noncomputable def bindingTermWith (logFn : ℝ → ℝ) (Z N : ℕ) [HasHoefsmitData Z N] (q : ℝ) : ℝ :=
-  alpha_bind *
+noncomputable def bindingTermWith (logFn : ℝ → ℝ) (m_e : ℝ) (Z N : ℕ) [HasHoefsmitData Z N]
+    (q : ℝ) : ℝ :=
+  alpha_bind m_e *
     ∑ i ∈ Finset.range (numGenerators Z N), logFn |V_full Z N i q|
 
 /-- Parameterized Wedderburn neutral-atom mass. -/
-noncomputable def wedderburnMassWith (logFn : ℝ → ℝ) (Z N : ℕ) [HasHoefsmitData Z N] (q : ℝ) : ℝ :=
-  (Z : ℝ) * m_p + (N : ℝ) * m_n + (Z : ℝ) * m_e + bindingTermWith logFn Z N q
+noncomputable def wedderburnMassWith (logFn : ℝ → ℝ) (μ : RestMasses) (Z N : ℕ)
+    [HasHoefsmitData Z N] (q : ℝ) : ℝ :=
+  (Z : ℝ) * μ.m_p + (N : ℝ) * μ.m_n + (Z : ℝ) * μ.m_e + bindingTermWith logFn μ.m_e Z N q
 
-theorem wedderburnMassWith_split (logFn : ℝ → ℝ) (Z N : ℕ) [HasHoefsmitData Z N] (q : ℝ) :
-    wedderburnMassWith logFn Z N q
-      = (Z : ℝ) * m_p + (N : ℝ) * m_n + (Z : ℝ) * m_e
-        + bindingTermWith logFn Z N q :=
+theorem wedderburnMassWith_split (logFn : ℝ → ℝ) (μ : RestMasses) (Z N : ℕ)
+    [HasHoefsmitData Z N] (q : ℝ) :
+    wedderburnMassWith logFn μ Z N q
+      = (Z : ℝ) * μ.m_p + (N : ℝ) * μ.m_n + (Z : ℝ) * μ.m_e
+        + bindingTermWith logFn μ.m_e Z N q :=
   rfl
 
-theorem wedderburnMassWith_succ_Z (logFn : ℝ → ℝ) (Z N : ℕ)
+theorem wedderburnMassWith_succ_Z (logFn : ℝ → ℝ) (μ : RestMasses) (Z N : ℕ)
     [HasHoefsmitData Z N] [HasHoefsmitData (Z + 1) N] (q : ℝ) :
-    wedderburnMassWith logFn (Z + 1) N q - wedderburnMassWith logFn Z N q
-      = m_p + m_e
-        + (bindingTermWith logFn (Z + 1) N q - bindingTermWith logFn Z N q) := by
+    wedderburnMassWith logFn μ (Z + 1) N q - wedderburnMassWith logFn μ Z N q
+      = μ.m_p + μ.m_e
+        + (bindingTermWith logFn μ.m_e (Z + 1) N q - bindingTermWith logFn μ.m_e Z N q) := by
   unfold wedderburnMassWith
   push_cast
   ring
 
-theorem wedderburnMassWith_succ_N (logFn : ℝ → ℝ) (Z N : ℕ)
+theorem wedderburnMassWith_succ_N (logFn : ℝ → ℝ) (μ : RestMasses) (Z N : ℕ)
     [HasHoefsmitData Z N] [HasHoefsmitData Z (N + 1)] (q : ℝ) :
-    wedderburnMassWith logFn Z (N + 1) q - wedderburnMassWith logFn Z N q
-      = m_n
-        + (bindingTermWith logFn Z (N + 1) q - bindingTermWith logFn Z N q) := by
+    wedderburnMassWith logFn μ Z (N + 1) q - wedderburnMassWith logFn μ Z N q
+      = μ.m_n
+        + (bindingTermWith logFn μ.m_e Z (N + 1) q - bindingTermWith logFn μ.m_e Z N q) := by
   unfold wedderburnMassWith
   push_cast
   ring
@@ -232,21 +233,15 @@ theorem wedderburn_weights_q_only (q₁ q₂ : ℝ) (hq : q₁ = q₂) :
     (w_sym q₁, w_std q₁, w_alt q₁) = (w_sym q₂, w_std q₂, w_alt q₂) := by
   rw [hq]
 
-/-- **Numerical sanity check.** All three rest masses are positive. -/
--- Ref: [codata2022]
-theorem rest_masses_pos : 0 < m_p ∧ 0 < m_n ∧ 0 < m_e := by
-  refine ⟨?_, ?_, ?_⟩ <;> norm_num [m_p, m_n, m_e]
-
 /-- **Numerical sanity check.** Catalan's constant is positive. -/
 -- Ref: [oeis-A006752]
 theorem catalan_G_pos : 0 < catalan_G := by
   unfold catalan_G; norm_num
 
-/-- **Numerical sanity check.** The binding scale `α > 0`. -/
+/-- The binding scale is positive when the electron mass is. -/
 -- Ref: [leitner2026] particle-interactions/wedderburn-mass-formula
-theorem alpha_bind_pos : 0 < alpha_bind := by
+theorem alpha_bind_pos {m_e : ℝ} (hme : 0 < m_e) : 0 < alpha_bind m_e := by
   unfold alpha_bind
-  have hme : 0 < m_e := rest_masses_pos.2.2
   have hG : 0 < catalan_G := catalan_G_pos
   positivity
 
