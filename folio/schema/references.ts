@@ -3016,6 +3016,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kawarabayashi-suzuki1966" },
   { id: "riazuddin-fayyazuddin1966" },
   { id: "golterman-peris2000" },
+  { id: "chodos-jaffe-johnson-thorn-weisskopf1974" },
+  { id: "degrand-jaffe-johnson-kiskis1975" },
+  { id: "bernotas-simonis2012" },
   { id: "kaplan-manohar1986" },
   { id: "dashen1969" },
 
@@ -4808,6 +4811,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "abel2020-nedm" },
   { id: "ayres2021-n2edm" },
   { id: "takenaka2020-superk" },
+  { id: "aoki2017-proton-decay" },
   { id: "mescia-smith2007" },
   { id: "aker2022-katrin" },
   { id: "adhikari2021-prex2" },
@@ -4815,6 +4819,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "abbott2018-gw170817" },
   { id: "sneden2008-rprocess" },
   { id: "kimura2003" },
+  { id: "atiyah1971" },
+  { id: "johnson1980" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

@@ -1,0 +1,110 @@
+colours (2, 2, 2)
+  J= 4 dimension   1 V3 = 1; nonzero on ['V2', 'e', 'mu', 'tauW', 'tauT']
+  J= 2 dimension   2 V3 depends on q; nonzero on ['V2', 'mu', 'tauW', 'tauT']
+colours (2, 2, 3)
+  J= 5 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 3 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 1 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+colours (2, 2, 4)
+  J= 6 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 4 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 2 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+colours (2, 2, 5)
+  J= 7 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 5 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 3 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 1 dimension   0 V3 = 0; nonzero on none
+colours (2, 3, 3)
+  J= 6 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 4 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 2 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+colours (2, 3, 4)
+  J= 7 dimension   6 V3 = 6; nonzero on none   PASS
+  J= 5 dimension  12 V3 depends on q; nonzero on none
+  J= 3 dimension  12 V3 depends on q; nonzero on none
+  J= 1 dimension   6 V3 = 6; nonzero on none   PASS
+colours (2, 3, 5)
+  J= 8 dimension   6 V3 = 6; nonzero on none   PASS
+  J= 6 dimension  12 V3 depends on q; nonzero on none
+  J= 4 dimension  12 V3 depends on q; nonzero on none
+  J= 2 dimension   6 V3 = 6; nonzero on none   PASS
+colours (2, 4, 4)
+  J= 8 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 6 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 4 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 2 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+colours (2, 4, 5)
+  J= 9 dimension   6 V3 = 6; nonzero on none   PASS
+  J= 7 dimension  12 V3 depends on q; nonzero on none
+  J= 5 dimension  12 V3 depends on q; nonzero on none
+  J= 3 dimension  12 V3 depends on q; nonzero on none
+  J= 1 dimension   6 V3 = 6; nonzero on none   PASS
+colours (2, 5, 5)
+  J=10 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 8 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 6 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 4 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 2 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+colours (3, 3, 3)
+  J= 7 dimension   1 V3 = 1; nonzero on ['V2', 'e', 'mu', 'tauW', 'tauT']
+  J= 5 dimension   2 V3 depends on q; nonzero on ['V2', 'mu', 'tauW', 'tauT']
+  J= 3 dimension   3 V3 depends on q; nonzero on ['V2', 'e', 'mu', 'tauW', 'tauT']
+  J= 1 dimension   1 V3 = 1; nonzero on ['V2', 'e', 'mu', 'tauW', 'tauT']
+colours (3, 3, 4)
+  J= 8 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 6 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 4 dimension   9 V3 depends on q; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 2 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+colours (3, 3, 5)
+  J= 9 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 7 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 5 dimension   9 V3 depends on q; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 3 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 1 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+colours (3, 4, 4)
+  J= 9 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 7 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 5 dimension   9 V3 depends on q; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 3 dimension   9 V3 depends on q; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 1 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+colours (3, 4, 5)
+  J=10 dimension   6 V3 = 6; nonzero on none   PASS
+  J= 8 dimension  12 V3 depends on q; nonzero on none
+  J= 6 dimension  18 V3 depends on q; nonzero on none
+  J= 4 dimension  18 V3 depends on q; nonzero on none
+  J= 2 dimension  12 V3 depends on q; nonzero on none
+colours (3, 5, 5)
+  J=11 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 9 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 7 dimension   9 V3 depends on q; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 5 dimension   9 V3 depends on q; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 3 dimension   9 V3 depends on q; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 1 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+colours (4, 4, 4)
+  J=10 dimension   1 V3 = 1; nonzero on ['V2', 'e', 'mu', 'tauW', 'tauT']
+  J= 8 dimension   2 V3 depends on q; nonzero on ['V2', 'mu', 'tauW', 'tauT']
+  J= 6 dimension   3 V3 depends on q; nonzero on ['V2', 'e', 'mu', 'tauW', 'tauT']
+  J= 4 dimension   4 V3 depends on q; nonzero on ['V2', 'mu', 'tauW', 'tauT']
+  J= 2 dimension   2 V3 depends on q; nonzero on ['V2', 'mu', 'tauW', 'tauT']
+colours (4, 4, 5)
+  J=11 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 9 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 7 dimension   9 V3 depends on q; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 5 dimension  12 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 3 dimension   9 V3 depends on q; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 1 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+colours (4, 5, 5)
+  J=12 dimension   3 V3 = 3; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J=10 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 8 dimension   9 V3 depends on q; nonzero on ['e', 'mu', 'tauW', 'tauT']
+  J= 6 dimension  12 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 4 dimension  12 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+  J= 2 dimension   6 V3 depends on q; nonzero on ['mu', 'tauW', 'tauT']
+colours (5, 5, 5)
+  J=13 dimension   1 V3 = 1; nonzero on ['V2', 'e', 'mu', 'tauW', 'tauT']
+  J=11 dimension   2 V3 depends on q; nonzero on ['V2', 'mu', 'tauW', 'tauT']
+  J= 9 dimension   3 V3 depends on q; nonzero on ['V2', 'e', 'mu', 'tauW', 'tauT']
+  J= 7 dimension   4 V3 depends on q; nonzero on ['V2', 'mu', 'tauW', 'tauT']
+  J= 5 dimension   5 V3 depends on q; nonzero on ['V2', 'e', 'mu', 'tauW', 'tauT']
+  J= 3 dimension   3 V3 depends on q; nonzero on ['V2', 'e', 'mu', 'tauW', 'tauT']
+  J= 1 dimension   1 V3 = 1; nonzero on ['V2', 'e', 'mu', 'tauW', 'tauT']
