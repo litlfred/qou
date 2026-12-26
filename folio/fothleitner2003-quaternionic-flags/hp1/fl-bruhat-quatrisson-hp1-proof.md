@@ -2,7 +2,9 @@ The fact that $\kappa$ is a quatrisson structure on $\mathrm{Sp}(2)$ is nothing 
 
 > **Erratum E4.3** *(settled by the author, 2026-12-22)*. The proposition holds, but the first reason does not: $\dim\mathrm{Sp}(2)=10$, so $\bigwedge^7\chi(\mathrm{Sp}(2))\ne0$. The proof below replaces it.
 
-**Proof (this edition, erratum E4.3).** For $X\in\mathfrak{sp}_2$ let $X^L(g)=L_{g*}X$ and $X^R(g)=R_{g*}X$ be the left- and right-invariant fields.
+**Proof (this edition, erratum E4.3).** The idea is to compute $[\kappa,\kappa]$ on the group. Left- and right-invariant fields commute, so it splits into a left and a right copy of $[\Lambda,\Lambda]$, and this bracket vanishes because $\Lambda$ is a product of only four vectors. On the quotient the bracket has too high a degree; there the work is to see that $\aleph$ is well defined and smooth.
+
+For $X\in\mathfrak{sp}_2$ let $X^L(g)=L_{g*}X$ and $X^R(g)=R_{g*}X$ be the left- and right-invariant fields.
 
 *Brackets of invariant fields.* We need
 $$
@@ -18,12 +20,12 @@ where the bracket on the right is the Schouten bracket of $\bigwedge\mathfrak{sp
 
 *The bracket $[\Lambda,\Lambda]$.* Write $\Lambda=x_0\wedge x_1\wedge x_2\wedge x_3$. By the Leibniz rule $[\Lambda,\Lambda]$ is a sum of terms $\pm[x_i,x_j]\wedge\hat x_i\wedge\hat x_j$, where $\hat x_i$ is the product of the three factors other than $x_i$. The product $\hat x_i\wedge\hat x_j$ has six factors taken from four vectors, so two of them are equal and it is $0$.
 
-*The descent.* Let $\sigma=\mathrm{diag}(\sigma_1,\sigma_2)\in\Sigma$. Then $\mathrm{Ad}_\sigma$ maps the matrix with entry $u\in\mathbb{H}$ at $(1,2)$ and $-\bar u$ at $(2,1)$ to the one with entry $\sigma_1u\bar\sigma_2$. Multiplication by unit quaternions on either side has determinant $1$ on $\mathbb{H}=\mathbb{R}^4$, and $\Lambda$ is the volume element of this copy of $\mathbb{H}$, so $\mathrm{Ad}_\sigma\Lambda=\Lambda$, that is, $\kappa(\sigma)=0$. Let $p(h)=\Sigma h$. Since $\kappa(\sigma h)=L_{\sigma*}\kappa(h)+R_{h*}\kappa(\sigma)=L_{\sigma*}\kappa(h)$ and $p\circ L_\sigma=p$, the value $p_*\kappa(h)$ depends only on $p(h)$. This defines $\aleph(p(h))=p_*\kappa(h)$. In the same way $\kappa(h\sigma)=R_{\sigma*}\kappa(h)$, so $\aleph$ is invariant under $\Sigma$.
+*The descent.* Let $\sigma=\mathrm{diag}(\sigma_1,\sigma_2)\in\Sigma$. Then $\mathrm{Ad}_\sigma$ maps the matrix with entry $u\in\mathbb{H}$ at $(1,2)$ and $-\bar u$ at $(2,1)$ to the one with entry $\sigma_1u\bar\sigma_2$. Multiplication by unit quaternions on either side has determinant $1$ on $\mathbb{H}=\mathbb{R}^4$, and $\Lambda$ is the volume element of this copy of $\mathbb{H}$, so $\mathrm{Ad}_\sigma\Lambda=\Lambda$, that is, $\kappa(\sigma)=0$. Let $p(h)=\Sigma h$. For all $g,h$ we have $\kappa(gh)=L_{g*}\kappa(h)+R_{h*}\kappa(g)$: the terms $L_{g*}R_{h*}\Lambda$ on the right cancel ([Lemma 5.3](#lem:fl-kappa-multiplicative)). So $\kappa(\sigma h)=L_{\sigma*}\kappa(h)$. Since also $p\circ L_\sigma=p$, the value $p_*\kappa(h)$ depends only on $p(h)$. This defines $\aleph(p(h))=p_*\kappa(h)$. In the same way $\kappa(h\sigma)=R_{\sigma*}\kappa(h)$, so $\aleph$ is invariant under $\Sigma$.
 
-*The field $\aleph$ is smooth.* Let $\gamma(X)$ be the vector field on $\mathbb{HP}^1$ whose value at $y$ is the derivative of $t\mapsto y\cdot\exp(tX)$ at $0$, and extend $\gamma$ to products. Then $p_*\Lambda^L(h)=\gamma(\Lambda)(p(h))$, and $p_*\Lambda^R(h)=\gamma(\mathrm{Ad}_{h^{-1}}\Lambda)(p(h))$. For a basis $b_i$ of $\bigwedge^4\mathfrak{sp}_2$ write $\mathrm{Ad}_{h^{-1}}\Lambda=\sum_if_i(h)\,b_i$. The functions $f_i$ are smooth, and they are functions of $p(h)$ because $\mathrm{Ad}_\sigma\Lambda=\Lambda$. So
+*The field $\aleph$ is smooth.* Let $\gamma(X)$ be the vector field on $\mathbb{HP}^1$ whose value at $y$ is the derivative of $t\mapsto y\cdot\exp(tX)$ at $0$, and extend $\gamma$ to products. Then $p_*\Lambda^L(h)=\gamma(\Lambda)(p(h))$, and $p_*\Lambda^R(h)=\gamma(\mathrm{Ad}_{h^{-1}}\Lambda)(p(h))$. For a basis $b_i$ of $\bigwedge^4\mathfrak{sp}_2$ write $\mathrm{Ad}_{h^{-1}}\Lambda=\sum_if_i(h)\,b_i$. The functions $f_i$ are smooth, and they are functions of $p(h)$ because $\mathrm{Ad}_\sigma\Lambda=\Lambda$. A function on $\mathbb{HP}^1$ is smooth when its pull-back along the submersion $p$ is, so the $f_i$ are smooth functions on $\mathbb{HP}^1$, and
 $$
 \aleph=\gamma(\Lambda)-\sum_if_i\,\gamma(b_i)
 $$
 is a smooth $4$-vector field. Its bracket $[\aleph,\aleph]$ is a $7$-vector field on a manifold of dimension $4$, so it is $0$. $\square$
 
-Lean: `FothLeitner2003.QuatrissonAction.prop_4_1_sp2` proves the proposition with these steps, for $\mathrm{Sp}(2)$ as a Lie group and a $4$-dimensional manifold on which it acts smoothly and transitively with stabiliser $\Sigma$. The formula $[\kappa,\kappa]=[\Lambda,\Lambda]^L-[\Lambda,\Lambda]^R$ holds there for every Lie group and every $\Lambda$ (`br_kappaVF`).
+Lean: `FothLeitner2003.QuatrissonAction.prop_4_1_sp2` proves the proposition with these steps, for $\mathrm{Sp}(2)$ as a Lie group and a $4$-dimensional manifold on which it acts smoothly and transitively with stabiliser $\Sigma$, and on which a function is smooth when its pull-back to the group is. The formula $[\kappa,\kappa]=[\Lambda,\Lambda]^L-[\Lambda,\Lambda]^R$ holds there for every Lie group and every $\Lambda$ (`br_kappaVF`).
