@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/uqsl3-colour-ribbon-twist",
+    "path": "folio/quantum-observable-universe/eightfold-way/uqsl3-colour-ribbon-twist"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "18d661e029a2",
+          "ts": "ef26ddf1868f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:57:23.567930Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "UqSl3ConcreteInstance.lean:91 colour_ribbon_twist states all five parts on End(R^3) with only t*ti=1: all generator relations incl. (2,1) Serre and K_i F_j, K1K2; R0 commutes with the six coproducts; Hecke and braid relations; K_2rho and [3]_q; concrete ptr2 twist = t^8. Compiled, axioms propext/Classical.choice/Quot.sound. Proof checked by hand (weight ratios, 2x2 block char poly, partial-trace entries q^3) and is explanatory. r4 fail resolved."
+      }
+    ]
+  }
+}

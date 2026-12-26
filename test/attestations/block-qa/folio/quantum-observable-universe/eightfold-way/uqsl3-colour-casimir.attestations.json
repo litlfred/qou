@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/uqsl3-colour-casimir",
+    "path": "folio/quantum-observable-universe/eightfold-way/uqsl3-colour-casimir"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3b7b964f30ab",
+          "ts": "d6953428ccb7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:57:23.612993Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "uqsl3-colour-casimir.ts:7 lean.ref names casC_fundamental (UqSl3CasimirFundamental.lean:80), which states only part 3; parts 1 (casX_E1..casX_K2i) and 2 (casC_comm_E1..casC_comm_K2i, UqSl3QuantumCasimir.lean:1764) are proved but not in the referenced declaration. Change needed: add a bundle theorem (e.g. UqSl3Casimir.colour_casimir: for UqSl3Rel r, the 8 twisted-centrality identities, and for TwistCompanion M the 8 centrality identities, and casC_fundamental) and repoint lean.ref. The rewritten proof is explanatory and correct (checked parts 1 E1-group and part 3 diagonal by hand); all cited decls compile with propext/Classical.choice/Quot.sound. r3 exposition fail resolved."
+      }
+    ]
+  }
+}

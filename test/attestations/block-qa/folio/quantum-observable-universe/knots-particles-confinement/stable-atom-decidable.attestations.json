@@ -302,6 +302,22 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "1c70ea21ba4f",
+          "ts": "1f3a36f42219",
+          "lean": "86942ccd5222"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:57:23.524739Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "stable-atom-decidable.lean:438 stable_atom_decidable: decideLPStable = true <-> forall v, 0 <= sum_w G v w * x w (LP form of def:stable-atom, LPStable at :387), plus lpOfWord_nf/lpOfWord_congr (verdict depends only on the Hecke element); data given, as the statement says; compiled, axioms propext/Classical.choice/Quot.sound; proof explains the finite sign check. r2 fail (old predicate) resolved."
       }
     ],
     "proof-rater-strategy-clarity": [

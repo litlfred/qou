@@ -302,6 +302,22 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "9b02378d9f38",
+          "ts": "0a10e844e451",
+          "lean": "5d06108c686b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:57:23.656766Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "Judged on content only (not compiled here). r3 sentence moved out, but hadron-exists-proof.md:6 ('is stable') and :27 ('and H_p is crossing-stable') still claim crossing-stability, which needs non-splitness (def:hadron) and is no longer proved: change to 'has negative crossing energy'. Title hadron-exists.ts:10 'Existence of hadrons' claims a hadron (non-split by def:hadron) the statement no longer gives: retitle (e.g. 'A hadron-form composite with negative crossing energy') or prove non-splitness in Lean (bean qou-f3lk). Lean docstrings (hadron-exists.lean module doc 'A stable hadron exists') should match."
       }
     ],
     "proof-rater-strategy-clarity": [
