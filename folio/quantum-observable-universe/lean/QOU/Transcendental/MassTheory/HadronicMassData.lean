@@ -186,7 +186,9 @@ noncomputable def neutron_topological : ℝ :=
     `m_D = 938.27208943 + 939.56542194 − 2.224 = 1875.61351137 MeV`
     NIST CODATA 2022: 1875.61294500(58) MeV → residual 0.567 keV.
 
-    The `L₆` topology represents the proton-neutron bound state.
+    The `L₆` topology represents the proton-neutron bound state. The two nucleon
+    masses and the binding energy are arguments; the numbers above are the
+    comparison with data.
 
     Honesty note (2026-06-17): the binding term `binding_energy_QOU`
     here is the *experimental* mass deficit rounded to 4 sig figs (see
@@ -195,11 +197,12 @@ noncomputable def neutron_topological : ℝ :=
     an independent topological prediction of the deuteron mass.
 
     Ref: Manuscript Table "Terminal Resolution of Hadronic Mass", Row 3. -/
-noncomputable def deuteron_topological : ℝ :=
-  proton_topological + neutron_topological - binding_energy_QOU
+noncomputable def deuteron_topological (m_p m_n B : ℝ) : ℝ :=
+  m_p + m_n - B
 
-theorem row3_deuteron_formula :
-    deuteron_topological = proton_mass_MeV + neutron_mass_MeV - binding_energy_QOU := by
+/-- The mass-deficit identity for arbitrary nucleon masses and binding energy. -/
+theorem row3_deuteron_formula (m_p m_n B : ℝ) :
+    deuteron_topological m_p m_n B = m_p + m_n - B := by
   rfl
 
 /-! ## Section 7: Connection to Substrate Parameter

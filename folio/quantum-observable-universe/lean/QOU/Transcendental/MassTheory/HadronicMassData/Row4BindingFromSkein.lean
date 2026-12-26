@@ -29,18 +29,17 @@ namespace QOU.HadronicMass
 
     Honesty note (2026-06-17): `row4_binding_from_skein` is an
     **algebraic identity** — since `deuteron_topological` is *defined*
-    as `m_p + m_n − binding_energy_QOU`, the statement
-    `(m_p + m_n) − deuteron_topological = binding_energy_QOU` holds by
-    `ring` for any value of the anchor. It does **not** compute the
+    as `m_p + m_n − B`, the statement
+    `(m_p + m_n) − deuteron_topological m_p m_n B = B` holds by
+    `ring` for any value of the anchor `B`. It does **not** compute the
     binding from the Skein polynomial; the anchor is the experimental
     deficit (see `binding_energy_QOU`). A genuine topological prediction
     of the deuteron binding remains open (Option E undershoots by
     ≈ −82.9 %).
 
     Ref: Manuscript Table "Terminal Resolution of Hadronic Mass", Row 4. -/
-theorem row4_binding_from_skein :
-    proton_topological + neutron_topological - deuteron_topological
-      = binding_energy_QOU := by
+theorem row4_binding_from_skein (m_p m_n B : ℝ) :
+    m_p + m_n - deuteron_topological m_p m_n B = B := by
   unfold deuteron_topological
   ring
 

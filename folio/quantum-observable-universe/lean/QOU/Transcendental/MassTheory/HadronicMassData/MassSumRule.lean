@@ -24,9 +24,8 @@ namespace QOU.HadronicMass
 /-- **Mass sum rule**: `m_D + ΔE = m_p + m_n`.
     The deuteron mass plus the binding energy equals the sum of
     constituent nucleon masses. -/
-theorem mass_sum_rule :
-    deuteron_topological + binding_energy_QOU =
-      proton_topological + neutron_topological := by
+theorem mass_sum_rule (m_p m_n B : ℝ) :
+    deuteron_topological m_p m_n B + B = m_p + m_n := by
   unfold deuteron_topological
   ring
 
