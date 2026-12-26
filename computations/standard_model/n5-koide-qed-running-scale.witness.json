@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T15:15:53.722017+00:00",
-  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
+  "computedAt": "2026-12-26T16:11:29.974630+00:00",
+  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
   "assertions": [
     {
       "name": "sympy_stage_t2_zero_defects_all_7_identities",
@@ -102,7 +102,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 19,
   "computation": "n5-koide-qed-running-scale",
   "scriptFile": "n5_koide_qed_running_scale_probe.py",
   "scriptHash": "bf463cdf37c6",
@@ -138,7 +138,7 @@
       "work_dps": 115,
       "output_dps": 85,
       "flint_prec_bits": 450,
-      "elapsed_ms": 914,
+      "elapsed_ms": 1475,
       "lean_module": "QOU.StandardModel.N5KoideQEDRunningScaleBridge",
       "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/N5KoideQEDRunningScaleBridge.lean"
     },

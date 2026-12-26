@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-26T15:14:49.716531+00:00",
-  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
+  "computedAt": "2026-12-26T16:10:02.993612+00:00",
+  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_exact_zero_defect",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 19,
   "computation": "sirlin-delta-r-veltman-top-screening-and-mw-bridge",
   "scriptFile": "sirlin_delta_r_veltman_top_screening_and_mw_probe.py",
   "scriptHash": "f81bfe01bf10",
@@ -98,7 +98,7 @@
     "max_flint_vs_mpmath_rel_diff": "4.55253196978135244393379e-103",
     "sirlin_master_rel_residual": "0e-101",
     "discriminant_rel_residual": "0e-101",
-    "elapsed_ms": 320
+    "elapsed_ms": 554
   },
   "sympy_stage_t2_defects": {
     "sirlin_weinberg_discriminant_defect": "0",
