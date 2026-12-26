@@ -24,6 +24,9 @@ Strict precision and anti-fit invariants (NO FITTING, EXCEPT CAL-1/2/3):
         Stage-T2 identity (2/9) ln(y_t(mu_UV) sqrt(F) / y_t(mu_IR));
       * Self-consistent MS-bar fixed points m_Q(m_Q) use closed-form 1-loop Lambert-W_0 inversion
         dressed by 3 algebraic Halley/Picard steps (verified residual < 1e-88);
+      * The self-consistent alpha_s thresholds (owner card 2026-12-26) are the one iterative solve outside
+        the closed forms: a secant on the scalar G(alpha) - alpha per arm, stopped at |G - alpha| <= 1e-12,
+        with the sampled |G'| (< 0.13 on every admissible arm) recorded in the witness;
       * Pole-to-MS-bar conversion uses exact 2-loop Gray-Broadhurst-Grafe-Schilcher analytical
         rational + zeta(2) + zeta(2) ln(2) + zeta(3) constants (zero typed decimals).
   - Multiple structural boundary arms (Pati-Salam M_{4C}(q_0) = sqrt(M_Z M_R), Left-Right M_R(q_0),
@@ -31,10 +34,14 @@ Strict precision and anti-fit invariants (NO FITTING, EXCEPT CAL-1/2/3):
     are logged unadjusted with selected = "none". These are legacy SM-only arms (no left-right stage).
   - Left-right stage family (owner card 2026-12-25; implements P2 as restated in PR #15476): b-tau, GJ and
     the premise-B norm charm lock y_b^2 y_c = [3]_q^2 y_s^2 y_t at M_U = Lambda_EWB(q_0), G_3221 running
-    Lambda_EWB -> M_R(k_R) with b = (7/5, -7/3, -7), b_BL = 7, SM (N_H = 2) below. k_R is a free named
-    integer (F2): bracket k_R in {12..16} plus the full admissible table; k_R = 14 only as Fit/display.
-    GJ arms: classical 3, -q^{+4}[3]_q, -q^{-4}[3]_q, norm [3]_q. Left-right Yukawa beta functions are
-    not given by QOU; two named conventions (Y_SM, Y_BD) are emitted. selected = "none" on every row.
+    Lambda_EWB -> M_R(k_R), SM below. k_R is a free named integer (F2): bracket k_R in {12..16}; k_R = 14 only
+    as Fit/display. GJ arms: classical 3, -q^{+4}[3]_q, -q^{-4}[3]_q, norm [3]_q. Owner card 2026-12-26
+    ("Both fixes, one PR"): the left-right Yukawa betas are the content-derived bidoublet betas (complex
+    bidoublet, chi doublets, s = 0, y_nu = 0: (5, 4, 2) plus the Phi - Phi~ strange term), with matching
+    options BD-1 / BD-III and gauge contents chi (1,1,0) / Delta (1,0,1, f = 0); the conventions Y_SM, Y_BD
+    are dropped. Every arm's alpha_s(M_Z) uses its own m_c(m_c), m_b(m_b) as thresholds (fixed point of
+    G(alpha)); the seeds (3/4, 12/5) m_tau(q_0) survive only in labelled legacy display keys.
+    selected = "none" on every row.
 """
 
 from __future__ import annotations
@@ -82,17 +89,31 @@ LR_B_BL_RATIONAL = sp.Rational(5, 2) * LR_B_Y_EFF - sp.Rational(3, 2) * LR_B_2
 assert LR_B_BL_RATIONAL == 7
 LR_B_BL_INT = int(LR_B_BL_RATIONAL)  # converted to mpf inside functions, never at import time
 
-# Named, underived choices of the alpha_s(M_Z(q_0)) upward run (A3-rerun defect D3). They are NOT derived
-# and NOT measured: first-pass heavy-flavour threshold seeds m_c^seed = (3/4) m_tau(q_0) and
-# m_b^seed = (12/5) m_tau(q_0), and the arithmetic midpoint of the 2-loop and 4-loop runs. No threshold
-# refinement from the derived m_c, m_b is coded. Values unchanged; recorded in the witness.
+# alpha_s(M_Z(q_0)) upward run. Thresholds (owner card 2026-12-26, decision
+# cmsg_01CLiYvjTLE97k3bqmy2GDQMKkvGmvtkgLCsnoRqnCGQ27, "Both fixes, one PR"): each arm's alpha_s uses that arm's
+# own m_c(m_c), m_b(m_b) as the N_f = 3 -> 4 -> 5 thresholds, solved as the fixed point of the scalar map
+# G(alpha) = alpha_up(m_c(alpha), m_b(alpha)) (F2-as-seeds, 2026-12-26). The matching coefficients used here
+# (CKS 11/72, d3, 89/432) hold at mu_th = m_q(m_q), so this is the consistent choice and adds no input.
+# The first-pass seeds m_c^seed = (3/4) m_tau(q_0), m_b^seed = (12/5) m_tau(q_0) are RETIRED as model
+# thresholds; they survive only in the legacy display keys (alpha_s_MZ_*_85dps, top_sector_arms,
+# bottom_charm_georgi_jarlskog_arms), unchanged so that downstream witnesses that read those keys stay valid.
+# The 2-loop / 4-loop midpoint remains a named averaging convention.
 ALPHA_S_SEED_MC_OVER_MTAU = (3, 4)
 ALPHA_S_SEED_MB_OVER_MTAU = (12, 5)
 ALPHA_S_NAMED_CHOICES: dict[str, str] = {
-    "charm_threshold_seed": "m_c^seed = (3/4) m_tau(q_0): named, underived choice (no derivation stated; not measured)",
-    "bottom_threshold_seed": "m_b^seed = (12/5) m_tau(q_0): named, underived choice (no derivation stated; not measured)",
-    "loop_order_midpoint": "alpha_s(M_Z(q_0)) = arithmetic midpoint of the 2-loop and 4-loop upward runs: named averaging convention",
-    "threshold_refinement": "none coded: the seeds are used once; no self-consistent iteration on the derived m_c, m_b",
+    "charm_threshold_seed": (
+        "RETIRED as a model threshold (owner card 2026-12-26): m_c^seed = (3/4) m_tau(q_0) survives only in the "
+        "legacy display keys; no derivation was ever stated for 3/4"
+    ),
+    "bottom_threshold_seed": (
+        "RETIRED as a model threshold (owner card 2026-12-26): m_b^seed = (12/5) m_tau(q_0) survives only in the "
+        "legacy display keys; no derivation was ever stated for 12/5"
+    ),
+    "loop_order_midpoint": "alpha_s(M_Z(q_0)) = arithmetic midpoint of the 2-loop and 4-loop upward runs: named averaging convention (kept)",
+    "threshold_refinement": (
+        "self-consistent MS-bar fixed point per arm: m_c^thr = m_c(m_c), m_b^thr = m_b(m_b) of the same arm, "
+        "solved by secant iteration on G(alpha) - alpha to |G(alpha*) - alpha*| <= 1e-12 (F2-as-seeds)"
+    ),
 }
 
 # Strictly isolated empirical comparison-boundary table (NEVER fed into any model equation)
@@ -568,14 +589,14 @@ def _bernoulli_top_yukawa_1loop_closed_form(
 
 
 def _route_b_unified_couplings(
-    inv_aem_mz: mp.mpf, mz_gev: mp.mpf, mu_gev: mp.mpf, mr_gev: mp.mpf
+    inv_aem_mz: mp.mpf, mz_gev: mp.mpf, mu_gev: mp.mpf, mr_gev: mp.mpf, slopes: Any = None
 ) -> dict[str, mp.mpf]:
     """One-loop Route-B solve for (1/alpha_U, 1/alpha_1, 1/alpha_2) with SM (N_H = 2) slopes below M_R and
     left-right slopes above, for a general M_R = M_Z (q_0^2 - 1)^{-k_R} (k_R free, F2).
     Cleared-30 1-loop slopes for inv_alpha_i(lo) = inv_alpha_i(hi) + (B_i / (60 pi)) * ln(mu_hi / mu_lo):
     B1_SM(3, 2) = 126, B2_SM(3, 2) = -90, B3_SM(3) = -210; B1_LR = 42, B2_LR = -70. The LR slopes
     (7/5, -7/3) are those of a parity-symmetric Delta_L + Delta_R content (b_2L = b_2R = -7/3, b_BL = 7,
-    b_Y^eff = (3/5)(-7/3) + (2/5)(7) = 7/5), A3-rerun D6."""
+    b_Y^eff = (3/5)(-7/3) + (2/5)(7) = 7/5), A3-rerun D6. `slopes` overrides them for the bidoublet arms."""
     three = mp.mpf(3)
     four = mp.mpf(4)
     five = mp.mpf(5)
@@ -585,10 +606,17 @@ def _route_b_unified_couplings(
     l_uv = mp.log(mu_gev / mr_gev)
     l_ir = mp.log(mr_gev / mz_gev)
 
-    b1_uv = mp.mpf(42) / sixty_pi
-    b2_uv = -mp.mpf(70) / sixty_pi
-    b1_ir = mp.mpf(126) / sixty_pi
-    b2_ir = -mp.mpf(90) / sixty_pi
+    if slopes is None:
+        b1_uv = mp.mpf(42) / sixty_pi
+        b2_uv = -mp.mpf(70) / sixty_pi
+        b1_ir = mp.mpf(126) / sixty_pi
+        b2_ir = -mp.mpf(90) / sixty_pi
+    else:
+        # slopes = (b_Y^eff LR, b_2 LR, b_1 SM, b_2 SM) as exact rationals; inv_alpha slope = b / (2 pi)
+        two_pi = mp.mpf(2) * pi
+        b1_uv, b2_uv, b1_ir, b2_ir = (
+            (mp.mpf(int(sp.Rational(x).p)) / mp.mpf(int(sp.Rational(x).q))) / two_pi for x in slopes
+        )
 
     # Route-B elimination from QOU's internal inv_alpha_EM(M_Z) = (5/3) inv_alpha_1(M_Z) + inv_alpha_2(M_Z)
     five_thirds = five / three
@@ -616,6 +644,109 @@ def _route_b_unified_couplings(
         "g1_mz": mp.sqrt(four_pi / inv_a1_mz),
         "g2_mz": mp.sqrt(four_pi / inv_a2_mz),
     }
+
+
+# ── Upward alpha_s(M_Z(q_0)) run from Lambda^(3) across the heavy-flavour thresholds (module level so the
+# self-consistent threshold fixed point can call it with each arm's own m_c(m_c), m_b(m_b)) ──
+
+
+def _pdg_alpha_s(mu_v: mp.mpf, lam_v: mp.mpf, nf_v: int, loops_v: int) -> mp.mpf:
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    three = mp.mpf(3)
+    four = mp.mpf(4)
+    five = mp.mpf(5)
+    b0, c1, c2, c3 = _betas_api_4loop(nf_v)
+    k1 = c1 / b0
+    lv = mp.log((mu_v / lam_v) ** 2)
+    ll = mp.log(lv)
+    il = one / lv
+    poly = one
+    if loops_v >= 2:
+        poly = poly - k1 * ll * il
+    if loops_v >= 3:
+        poly = poly + (
+            (k1 ** 2) * ((ll - one / two) ** 2 - five / four) + c2 / (b0 ** 2)
+        ) * (il ** 2)
+    if loops_v >= 4:
+        poly = poly + (
+            (k1 ** 3)
+            * (-(ll ** 3) + (five / two) * (ll ** 2) + two * ll - one / two)
+            - three * k1 * (c2 / (b0 ** 2)) * ll
+            + c3 / (two * (b0 ** 3))
+        ) * (il ** 3)
+    return mp.pi * (il / b0) * poly
+
+
+def _upward_alpha_s_mz_2loop_lambertw(
+    lam3_val_mev: mp.mpf, mc_thr_mev: mp.mpf, mb_thr_mev: mp.mpf, mz_gev: mp.mpf
+) -> mp.mpf:
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    thousand = mp.mpf(1000)
+    u3_mc = one / _pdg_alpha_s(mc_thr_mev, lam3_val_mev, 3, 2)
+    u4_mc = _cks_2loop_upward_match_u(u3_mc)
+    c_mb = _phi_2loop(u4_mc, 4) + two * _b0_pdg(4) * mp.log(mb_thr_mev / mc_thr_mev)
+    u4_mb = _inv_phi_2loop_lambertw(c_mb, 4)
+    u5_mb = _cks_2loop_upward_match_u(u4_mb)
+    c_mz = _phi_2loop(u5_mb, 5) + two * _b0_pdg(5) * mp.log((mz_gev * thousand) / mb_thr_mev)
+    u5_mz = _inv_phi_2loop_lambertw(c_mz, 5)
+    return one / u5_mz
+
+
+def _upward_alpha_s_mz_4loop_cks(
+    lam3_val_mev: mp.mpf, mc_thr_mev: mp.mpf, mb_thr_mev: mp.mpf, mz_gev: mp.mpf
+) -> mp.mpf:
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    three = mp.mpf(3)
+    four = mp.mpf(4)
+    thousand = mp.mpf(1000)
+    pi = mp.pi
+
+    def _rev_lam(mu_v: mp.mpf, as_v: mp.mpf, nf_v: int) -> mp.mpf:
+        a = as_v / pi
+        b0, c1, c2, c3 = _betas_api_4loop(nf_v)
+        ln_mu2_lam2 = (
+            one / (b0 * a)
+            + (c1 / b0) * mp.log(b0 * a)
+            + ((c2 - c1 ** 2) / b0) * a
+            + ((c1 ** 3 - two * c1 * c2 + c3) / (two * b0)) * (a ** 2)
+        )
+        return mu_v * mp.exp(-ln_mu2_lam2 / two)
+
+    z3 = mp.zeta(3)
+    d3_up_3 = (
+        mp.mpf(564731) / mp.mpf(124416)
+        - (mp.mpf(82043) / mp.mpf(27648)) * z3
+        - (mp.mpf(2633) / mp.mpf(31104)) * three
+    )
+    d3_up_4 = (
+        mp.mpf(564731) / mp.mpf(124416)
+        - (mp.mpf(82043) / mp.mpf(27648)) * z3
+        - (mp.mpf(2633) / mp.mpf(31104)) * four
+    )
+
+    as3_mc = _pdg_alpha_s(mc_thr_mev, lam3_val_mev, 3, 4)
+    ac = as3_mc / pi
+    as4_mc = as3_mc * (one + (mp.mpf(11) / mp.mpf(72)) * (ac ** 2) + d3_up_3 * (ac ** 3))
+    lam4 = _rev_lam(mc_thr_mev, as4_mc, 4)
+
+    as4_mb = _pdg_alpha_s(mb_thr_mev, lam4, 4, 4)
+    ab = as4_mb / pi
+    as5_mb = as4_mb * (one + (mp.mpf(11) / mp.mpf(72)) * (ab ** 2) + d3_up_4 * (ab ** 3))
+    lam5 = _rev_lam(mb_thr_mev, as5_mb, 5)
+    return _pdg_alpha_s(mz_gev * thousand, lam5, 5, 4)
+
+
+def _alpha_s_mz_upward_runs(
+    lam3_val_mev: mp.mpf, mc_thr_mev: mp.mpf, mb_thr_mev: mp.mpf, mz_gev: mp.mpf
+) -> tuple[mp.mpf, mp.mpf, mp.mpf]:
+    """(2-loop, 4-loop, midpoint) alpha_s(M_Z(q_0)) from Lambda^(3) with thresholds m_c^thr, m_b^thr (MeV).
+    The midpoint is the named averaging convention ALPHA_S_NAMED_CHOICES["loop_order_midpoint"]."""
+    a2 = _upward_alpha_s_mz_2loop_lambertw(lam3_val_mev, mc_thr_mev, mb_thr_mev, mz_gev)
+    a4 = _upward_alpha_s_mz_4loop_cks(lam3_val_mev, mc_thr_mev, mb_thr_mev, mz_gev)
+    return a2, a4, (a2 + a4) / mp.mpf(2)
 
 
 def _derive_qou_scales_and_couplings(
@@ -730,91 +861,13 @@ def _derive_qou_scales_and_couplings(
     g2_mz = route_b["g2_mz"]
 
     # Zero-PDG-input upward QCD strong coupling (#13298) across bare mu_cell and Type-B dressed Lambda^(3):
-    # Threshold seeds (3/4) m_tau(q_0) for charm and (12/5) m_tau(q_0) for bottom are NAMED, UNDERIVED
-    # choices (ALPHA_S_NAMED_CHOICES; A3-rerun D3). No refinement from the derived m_c, m_b is coded.
+    # The keys below use the retired seeds (3/4) m_tau(q_0), (12/5) m_tau(q_0): LEGACY DISPLAY ONLY, kept
+    # unchanged for the downstream consumers of this witness. The model thresholds are each arm's own
+    # m_c(m_c), m_b(m_b) (self-consistent fixed point, _alpha_s_threshold_fixed_point; owner card 2026-12-26).
     mu_cell_bare_mev = mp_mev / q3
     lam3_typeb_mev = ((qv ** 2 + two) / (q3 ** 2)) * mp_mev
 
-    def _pdg_alpha_s(
-        mu_v: mp.mpf, lam_v: mp.mpf, nf_v: int, loops_v: int
-    ) -> mp.mpf:
-        b0, c1, c2, c3 = _betas_api_4loop(nf_v)
-        k1 = c1 / b0
-        lv = mp.log((mu_v / lam_v) ** 2)
-        ll = mp.log(lv)
-        il = one / lv
-        poly = one
-        if loops_v >= 2:
-            poly = poly - k1 * ll * il
-        if loops_v >= 3:
-            poly = poly + (
-                (k1 ** 2) * ((ll - one / two) ** 2 - five / four) + c2 / (b0 ** 2)
-            ) * (il ** 2)
-        if loops_v >= 4:
-            poly = poly + (
-                (k1 ** 3)
-                * (-(ll ** 3) + (five / two) * (ll ** 2) + two * ll - one / two)
-                - three * k1 * (c2 / (b0 ** 2)) * ll
-                + c3 / (two * (b0 ** 3))
-            ) * (il ** 3)
-        return pi * (il / b0) * poly
-
-    def _upward_alpha_s_mz_2loop_lambertw(
-        lam3_val_mev: mp.mpf, mc_thr_mev: mp.mpf, mb_thr_mev: mp.mpf
-    ) -> mp.mpf:
-        u3_mc = one / _pdg_alpha_s(mc_thr_mev, lam3_val_mev, 3, 2)
-        u4_mc = _cks_2loop_upward_match_u(u3_mc)
-        c_mb = _phi_2loop(u4_mc, 4) + two * _b0_pdg(4) * mp.log(mb_thr_mev / mc_thr_mev)
-        u4_mb = _inv_phi_2loop_lambertw(c_mb, 4)
-        u5_mb = _cks_2loop_upward_match_u(u4_mb)
-        c_mz = _phi_2loop(u5_mb, 5) + two * _b0_pdg(5) * mp.log(
-            (mz_gev * thousand) / mb_thr_mev
-        )
-        u5_mz = _inv_phi_2loop_lambertw(c_mz, 5)
-        return one / u5_mz
-
-    def _upward_alpha_s_mz_4loop_cks(
-        lam3_val_mev: mp.mpf, mc_thr_mev: mp.mpf, mb_thr_mev: mp.mpf
-    ) -> mp.mpf:
-        def _rev_lam(mu_v: mp.mpf, as_v: mp.mpf, nf_v: int) -> mp.mpf:
-            a = as_v / pi
-            b0, c1, c2, c3 = _betas_api_4loop(nf_v)
-            ln_mu2_lam2 = (
-                one / (b0 * a)
-                + (c1 / b0) * mp.log(b0 * a)
-                + ((c2 - c1 ** 2) / b0) * a
-                + ((c1 ** 3 - two * c1 * c2 + c3) / (two * b0)) * (a ** 2)
-            )
-            return mu_v * mp.exp(-ln_mu2_lam2 / two)
-
-        z3 = mp.zeta(3)
-        d3_up_3 = (
-            mp.mpf(564731) / mp.mpf(124416)
-            - (mp.mpf(82043) / mp.mpf(27648)) * z3
-            - (mp.mpf(2633) / mp.mpf(31104)) * three
-        )
-        d3_up_4 = (
-            mp.mpf(564731) / mp.mpf(124416)
-            - (mp.mpf(82043) / mp.mpf(27648)) * z3
-            - (mp.mpf(2633) / mp.mpf(31104)) * four
-        )
-
-        as3_mc = _pdg_alpha_s(mc_thr_mev, lam3_val_mev, 3, 4)
-        ac = as3_mc / pi
-        as4_mc = as3_mc * (
-            one + (mp.mpf(11) / mp.mpf(72)) * (ac ** 2) + d3_up_3 * (ac ** 3)
-        )
-        lam4 = _rev_lam(mc_thr_mev, as4_mc, 4)
-
-        as4_mb = _pdg_alpha_s(mb_thr_mev, lam4, 4, 4)
-        ab = as4_mb / pi
-        as5_mb = as4_mb * (
-            one + (mp.mpf(11) / mp.mpf(72)) * (ab ** 2) + d3_up_4 * (ab ** 3)
-        )
-        lam5 = _rev_lam(mb_thr_mev, as5_mb, 5)
-        return _pdg_alpha_s(mz_gev * thousand, lam5, 5, 4)
-
-    # Named, underived first-pass heavy-quark threshold seeds (from m_tau(q_0); values unchanged):
+    # Retired first-pass heavy-quark threshold seeds (from m_tau(q_0); legacy display, values unchanged):
     mc_seed_mev = (
         mp.mpf(ALPHA_S_SEED_MC_OVER_MTAU[0]) / mp.mpf(ALPHA_S_SEED_MC_OVER_MTAU[1])
     ) * mtau_typeb_mev
@@ -822,22 +875,12 @@ def _derive_qou_scales_and_couplings(
         mp.mpf(ALPHA_S_SEED_MB_OVER_MTAU[0]) / mp.mpf(ALPHA_S_SEED_MB_OVER_MTAU[1])
     ) * mtau_typeb_mev
 
-    as_mz_typeb_2l = _upward_alpha_s_mz_2loop_lambertw(
-        lam3_typeb_mev, mc_seed_mev, mb_seed_mev
+    as_mz_typeb_2l, as_mz_typeb_4l, as_mz_typeb_mid = _alpha_s_mz_upward_runs(
+        lam3_typeb_mev, mc_seed_mev, mb_seed_mev, mz_gev
     )
-    as_mz_typeb_4l = _upward_alpha_s_mz_4loop_cks(
-        lam3_typeb_mev, mc_seed_mev, mb_seed_mev
+    as_mz_bare_2l, as_mz_bare_4l, as_mz_bare_mid = _alpha_s_mz_upward_runs(
+        mu_cell_bare_mev, mc_seed_mev, mb_seed_mev, mz_gev
     )
-    # Named averaging convention (ALPHA_S_NAMED_CHOICES["loop_order_midpoint"]):
-    as_mz_typeb_mid = (as_mz_typeb_2l + as_mz_typeb_4l) / two
-
-    as_mz_bare_2l = _upward_alpha_s_mz_2loop_lambertw(
-        mu_cell_bare_mev, mc_seed_mev, mb_seed_mev
-    )
-    as_mz_bare_4l = _upward_alpha_s_mz_4loop_cks(
-        mu_cell_bare_mev, mc_seed_mev, mb_seed_mev
-    )
-    as_mz_bare_mid = (as_mz_bare_2l + as_mz_bare_4l) / two
 
     return {
         "q": qv,
@@ -877,6 +920,179 @@ def _derive_qou_scales_and_couplings(
         "as_mz_bare_4l": as_mz_bare_4l,
         "as_mz_bare_mid": as_mz_bare_mid,
     }
+
+
+# ── Self-consistent alpha_s thresholds: fixed point of G(alpha) = alpha_up(m_c(alpha), m_b(alpha)) per arm ──
+#
+# Every downstream mass depends on the thresholds only through alpha_s(M_Z), so the 2-D threshold map
+# (m_c, m_b) -> (m_c, m_b)(alpha_up(m_c, m_b)) factors through the scalar G; its Jacobian has rank 1 with the
+# single non-zero eigenvalue G'(alpha*), and its fixed points are exactly the roots of G(alpha) - alpha
+# (F2-as-seeds section 2). The iteration is a secant on G - alpha started from the legacy seed alpha (the
+# start point only; it does not enter the result). |G'| is recorded from the secant slopes and from two
+# extra evaluations at alpha* +- FP_CERT_HALF_WIDTH (numerical certificate, not a symbolic bound).
+FP_RESIDUAL_EXPONENT = -12
+FP_MAX_EVALS = 14
+FP_CERT_HALF_WIDTH = (1, 1000)  # delta alpha = 1/1000 for the local |G'| certificate
+FP_EDGE_MC_GEV = 1  # below this m_c^thr the N_f = 3 -> 4 step is not reliable perturbation theory (edge label)
+
+
+def _alpha_s_threshold_fixed_point(
+    lam3_mev: mp.mpf, mz_gev: mp.mpf, alpha_start: mp.mpf, masses_at: Any
+) -> dict[str, Any]:
+    """Solve alpha* = G(alpha*) for one arm. masses_at(alpha) returns a dict with 'mc_gev' (None when the
+    arm has no converged m_c(m_c) at that alpha), 'mb_gev' and any further outputs, or None.
+    Returns status, alpha*, residual, the |G'| record and the arm's outputs at alpha*."""
+    thousand = mp.mpf(1000)
+    tol = mp.mpf(10) ** FP_RESIDUAL_EXPONENT
+
+    def _g(a: mp.mpf) -> tuple[Any, Any]:
+        try:
+            m = masses_at(a)
+        except (ValueError, ZeroDivisionError, TypeError):
+            return None, None
+        if m is None or m.get("mc_gev") is None:
+            return None, m
+        return _alpha_s_mz_upward_runs(lam3_mev, m["mc_gev"] * thousand, m["mb_gev"] * thousand, mz_gev)[2], m
+
+    a0 = alpha_start
+    g0, m0 = _g(a0)
+    if g0 is None:
+        return {
+            "status": "no result",
+            "reason": (
+                "the arm has no converged m_c(m_c) at the start alpha, so G is undefined there; no admissible "
+                "fixed point (F2-as-seeds section 2: where m_c(m_c) exists, near 0.5 GeV, |G'| ~ 10 is not a "
+                "contraction and lies in the non-perturbative region)"
+            ),
+        }
+    a1 = g0
+    g1, m1 = _g(a1)
+    evals = 2
+    slopes: list[mp.mpf] = []
+    while True:
+        if g1 is None:
+            return {
+                "status": "no result",
+                "reason": f"m_c(m_c) stops existing during the iteration (alpha = {mp.nstr(a1, 12)})",
+            }
+        f0, f1 = g0 - a0, g1 - a1
+        if a1 != a0:
+            slopes.append(mp.mpf(1) + (f1 - f0) / (a1 - a0))
+        if mp.fabs(f1) <= tol:
+            break
+        if evals >= FP_MAX_EVALS or f1 == f0:
+            return {"status": "no result", "reason": f"secant did not reach |G - alpha| <= 1e-12 in {evals} evaluations"}
+        a2 = a1 - f1 * (a1 - a0) / (f1 - f0)
+        a0, g0, m0 = a1, g1, m1
+        a1 = a2
+        g1, m1 = _g(a1)
+        evals += 1
+
+    alpha_star, residual, out = a1, mp.fabs(g1 - a1), m1
+    delta = mp.mpf(FP_CERT_HALF_WIDTH[0]) / mp.mpf(FP_CERT_HALF_WIDTH[1])
+    g_lo, _ = _g(alpha_star - delta)
+    g_hi, _ = _g(alpha_star + delta)
+    cert: dict[str, Any] = {"half_width": fmt(delta, 6)}
+    cert_slopes: list[mp.mpf] = []
+    if g_lo is None or g_hi is None:
+        cert["status"] = "m_c(m_c) does not exist on the whole neighbourhood; local certificate incomplete"
+    else:
+        cert_slopes = [(g1 - g_lo) / delta, (g_hi - g1) / delta]
+        cert["status"] = "ok"
+        cert["G_maps_neighbourhood_into_itself"] = bool(
+            mp.fabs(g_lo - alpha_star) < delta and mp.fabs(g_hi - alpha_star) < delta
+        )
+        cert["G_prime_secant_left_right"] = [fmt(x, 12) for x in cert_slopes]
+    all_slopes = [mp.fabs(x) for x in slopes + cert_slopes]
+    max_abs_gp = max(all_slopes) if all_slopes else None
+    contraction = max_abs_gp is not None and max_abs_gp < mp.mpf(1)
+    edge = out["mc_gev"] < mp.mpf(FP_EDGE_MC_GEV)
+    res: dict[str, Any] = {
+        "status": "fixed point" if contraction else "no result",
+        "alpha_s_MZ_star": fmt(alpha_star, 25),
+        "alpha_s_MZ_start_legacy_seed": fmt(alpha_start, 25),
+        "residual_abs_G_minus_alpha": fmt(residual, 6),
+        "secant_evaluations": evals,
+        "G_prime_at_fixed_point_estimate": fmt(slopes[-1], 12) if slopes else None,
+        "max_abs_G_prime_sampled": fmt(max_abs_gp, 12) if max_abs_gp is not None else None,
+        "G_prime_sampling": (
+            "secant slopes of G along the iteration plus left/right secants over alpha* +- 1/1000; numerical "
+            "certificate, not a symbolic bound"
+        ),
+        "local_certificate": cert,
+        "mc_threshold_gev": fmt(out["mc_gev"], 25),
+        "mb_threshold_gev": fmt(out["mb_gev"], 25),
+        "edge": (
+            "edge result: m_c(m_c) < 1 GeV, so the N_f = 3 -> 4 threshold step is not reliable perturbation theory"
+            if edge else None
+        ),
+        "outputs_at_fixed_point": {k: v for k, v in out.items() if k not in ("mc_gev", "mb_gev")},
+    }
+    if not contraction:
+        res["reason"] = "sampled |G'| >= 1: not a contraction, no admissible fixed point"
+    return res
+
+
+def _yt_mut0_from_mr_gu(scales: dict[str, Any], as_mz: mp.mpf, nh_ir: int) -> mp.mpf:
+    """1-loop y_t(mu_t0) of the legacy top arm y_t(M_R) = g_U (the same as _evaluate_top_sector's arm
+    'yt_MR_eq_gU', one Bernoulli evaluation only; used inside the fixed-point iteration)."""
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    four = mp.mpf(4)
+    pi = mp.pi
+    eight_pi2 = mp.mpf(8) * (pi ** 2)
+    mz_gev = scales["mz_gev"]
+    mu_t0_gev = scales["v_ew_gev"] / mp.sqrt(two)
+    as_mut0 = _alpha_s_at_scale_2loop_exact(mu_t0_gev, mz_gev, as_mz, 5)
+    u6_mut0 = _cks_2loop_upward_match_u(one / as_mut0)
+    g3_mut0 = mp.sqrt(four * pi * (one / u6_mut0))
+    b3_sm = -mp.mpf(7)
+    b2_sm = -mp.mpf(19) / mp.mpf(6) if nh_ir == 1 else -mp.mpf(3)
+    b1_sm = mp.mpf(41) / mp.mpf(10) if nh_ir == 1 else mp.mpf(21) / mp.mpf(5)
+    t_mr_to_mt = mp.log(scales["mr_sweedler_k14_gev"] / mu_t0_gev)
+    g3_mr = g3_mut0 / mp.sqrt(one - (b3_sm * (g3_mut0 ** 2) / eight_pi2) * t_mr_to_mt)
+    bern = _bernoulli_top_yukawa_1loop_closed_form(
+        scales["g_u"], g3_mr, scales["g2_mr"], scales["g1_mr"], t_mr_to_mt,
+        b3_sm, b2_sm, b1_sm, mp.mpf(8), mp.mpf(9) / four, mp.mpf(17) / mp.mpf(20),
+    )
+    return bern["yt_lo"]
+
+
+def _top_it_to_scale(
+    scales: dict[str, Any], as_mz: mp.mpf, mu_hi_gev: mp.mpf, yt_t0_val: mp.mpf, nh_v: int
+) -> mp.mpf:
+    """Exact closed-form integral (1 / (16 pi^2)) int_{mu_t0}^{mu_hi} y_t^2 d ln mu along the
+    trajectory passing through y_t(mu_t0) = yt_t0_val via Bernoulli inversion u_hi = F * u_lo - I_F."""
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    eight_pi2 = mp.mpf(8) * (mp.pi ** 2)
+    mz_gev = scales["mz_gev"]
+    mu_t0_gev = scales["v_ew_gev"] / mp.sqrt(two)
+    as5_mut0 = _alpha_s_at_scale_2loop_exact(mu_t0_gev, mz_gev, as_mz, 5)
+    as6_mut0 = one / _cks_2loop_upward_match_u(one / as5_mut0)
+    g3_mut0 = mp.sqrt(mp.mpf(4) * mp.pi * as6_mut0)
+    t_span = mp.log(mu_hi_gev / mu_t0_gev)
+    b3_v = -mp.mpf(7)
+    b2_v = -mp.mpf(3) if nh_v == 2 else -mp.mpf(19) / mp.mpf(6)
+    b1_v = mp.mpf(21) / mp.mpf(5) if nh_v == 2 else mp.mpf(41) / mp.mpf(10)
+    g3_hi = g3_mut0 / mp.sqrt(one - (b3_v * (g3_mut0 ** 2) / eight_pi2) * t_span)
+    g2_hi = scales["g2_mz"] / mp.sqrt(
+        one - (b2_v * (scales["g2_mz"] ** 2) / eight_pi2) * mp.log(mu_hi_gev / mz_gev)
+    )
+    g1_hi = scales["g1_mz"] / mp.sqrt(
+        one - (b1_v * (scales["g1_mz"] ** 2) / eight_pi2) * mp.log(mu_hi_gev / mz_gev)
+    )
+    bern_factors = _bernoulli_top_yukawa_1loop_closed_form(
+        one, g3_hi, g2_hi, g1_hi, t_span, b3_v, b2_v, b1_v,
+        mp.mpf(8), mp.mpf(9) / mp.mpf(4), mp.mpf(17) / mp.mpf(20),
+    )
+    u_lo_val = one / (yt_t0_val ** 2)
+    u_hi_val = bern_factors["F"] * u_lo_val - bern_factors["I_F"]
+    if u_hi_val <= mp.mpf(0):
+        # Above the Landau pole of a desert trajectory, fall back to the direct UV boundary integral
+        return bern_factors["top_yukawa_integral"]
+    yt_hi_val = one / mp.sqrt(u_hi_val)
+    return (two / mp.mpf(9)) * mp.log(yt_hi_val * mp.sqrt(bern_factors["F"]) / yt_t0_val)
 
 
 def _evaluate_top_sector(scales: dict[str, Any], as_mz: mp.mpf, nh_ir: int) -> dict[str, Any]:
@@ -926,7 +1142,7 @@ def _evaluate_top_sector(scales: dict[str, Any], as_mz: mp.mpf, nh_ir: int) -> d
     #   Arm B: y_t(M_R) = g_U(q_0) (unified Lambda_EWB gauge coupling applied directly at M_R)
     #   Arm C: 2-stage Lambda_EWB -> M_R -> mu_t0 starting from y_t(Lambda_EWB) = g_U(q_0)
     #          under LR bidoublet trace (c3=8, c2L+c2R=9/2, cBL=1/4 on g~_BL), SM c_self = 9/2
-    #          (Yukawa convention Y_SM). The 1/4 slot carries g~_BL (GUT normalisation, equal to g_U at
+    #          (SM coefficients continued above M_R: legacy arm, not the derived bidoublet betas). The 1/4 slot carries g~_BL (GUT normalisation, equal to g_U at
     #          Lambda_EWB), whose one-loop slope is b_BL = (5/2)(7/5) - (3/2)(-7/3) = 7 (A3-rerun D4: the
     #          slot previously ran with the hypercharge-like slope 7/5).
     #   Arm D: High-UV probe y_t(M_R) = sqrt(2) * g_U(q_0) (solely to measure Pendleton-Ross contraction!)
@@ -1161,6 +1377,9 @@ def _evaluate_bottom_charm_and_georgi_jarlskog_sector(
     yt_at_mut0: mp.mpf,
     top_it_by_scale: dict[str, mp.mpf],
     nh_ir: int,
+    only_threshold: str | None = None,
+    only_c10: str | None = None,
+    mc_steps: int = 140,
 ) -> dict[str, Any]:
     """Evaluate (m_b(m_b), m_c(m_c), m_s(2 GeV), m_d(2 GeV)) across all three pre-existing QOU
     color-lepton unification thresholds (Pati-Salam M_{4C}(q_0) = sqrt(M_Z M_R), Left-Right M_R(q_0),
@@ -1247,6 +1466,8 @@ def _evaluate_bottom_charm_and_georgi_jarlskog_sector(
     max_gj_product_defect = mp.mpf(0)
 
     for thr_key, (thr_origin, mu_u_gev) in thresholds_gev.items():
+        if only_threshold is not None and thr_key != only_threshold:
+            continue
         as6_u = _alpha_s_at_scale_2loop_exact(mu_u_gev, mu_t0_gev, as6_mut0, 6)
         c6_u = _chetyrkin_mass_c_factor_3loop(as6_u, 6)
 
@@ -1327,6 +1548,8 @@ def _evaluate_bottom_charm_and_georgi_jarlskog_sector(
             ("c10_eq_qOctet_qDim3_sq_minus_1", (scales["q_dim_3"] ** 2) - one),
             ("c10_eq_bare_qDim3_single", scales["q_dim_3"]),
         ):
+            if only_c10 is not None and c10_label != only_c10:
+                continue
             yc_mut0 = c10_val * yc_over_yt_at_mut0_per_c10 * yt_at_mut0
             mc_at_mut0_gev = yc_mut0 * mu_t0_gev
             # Q_c = +2/3 => (3/2) Q_c^2 = 2/3 QED running:
@@ -1337,7 +1560,7 @@ def _evaluate_bottom_charm_and_georgi_jarlskog_sector(
                 * ((mu_t0_gev / mb_msbar_gev) ** ((two / three) * (aem_mz / pi)))
             )
             mc_self_qcd_gev, mc_fp_res = _self_consistent_msbar_mass_closed_form(
-                mc_at_mb_nf4_gev, mb_msbar_gev, as4_at_mb, 4
+                mc_at_mb_nf4_gev, mb_msbar_gev, as4_at_mb, 4, n_steps=mc_steps
             )
             mc_msbar_gev = mc_self_qcd_gev * (
                 (mb_msbar_gev / mc_self_qcd_gev) ** ((two / three) * (aem_mz / pi))
@@ -1388,37 +1611,112 @@ def _evaluate_bottom_charm_and_georgi_jarlskog_sector(
 
 # ── Left-right stage: b-tau, Georgi-Jarlskog and the premise-B charm lock at M_U = Lambda_EWB(q_0) ──
 #
-# Implements P2 as restated in PR #15476 (owner card 2026-12-18, "Fixes, citations and restatements"):
-# y_b = y_tau at M_U = Lambda_EWB(q_0), no separate Pati-Salam stage below M_R. Owner card 2026-12-25
-# ("Producer PR, k_R free, no arm picked"). Stages: boundary at M_U; G_3221 running M_U -> M_R(k_R) with
-# b = (7/5, -7/3, -7), b_BL = 7; SM (N_H = 2) running M_R(k_R) -> M_Z; QCD/QED below M_Z exactly as in
-# _evaluate_bottom_charm_and_georgi_jarlskog_sector. selected = none on every row.
+# Implements P2 as restated in PR #15476 (owner card 2026-12-18): y_b = y_tau at M_U = Lambda_EWB(q_0), no
+# separate Pati-Salam stage below M_R. Owner cards 2026-12-25 ("Producer PR, k_R free, no arm picked") and
+# 2026-12-26 (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMKkvGmvtkgLCsnoRqnCGQ27, "Both fixes, one PR"): the two
+# earlier LR Yukawa conventions Y_SM (9/2, 1/2, 3/2) and Y_BD (5, 0, 2) are DROPPED (neither is the beta
+# function of any QOU-admissible content; F1-lr-betas 2026-12-26) and replaced by the content-derived
+# one-loop bidoublet betas, computed component by component from the general formula (Machacek-Vaughn
+# 1984 eq. (3.3), Luo-Wang-Xiao 2003 eq. (4.3)) for: one COMPLEX bidoublet Phi (N_Phi = 1), chi_L + chi_R
+# doublets breaking G_3221 (no Majorana Yukawa), light-doublet angle s = 0, Dirac neutrino Yukawa y_nu = 0:
+#   16 pi^2 d ln y_t          = 5 y_t^2 - gauge
+#   16 pi^2 d ln(y_b / y_tau) = 4 y_t^2 + 2 g~_BL^2 - 8 g_3^2
+#   16 pi^2 d ln(y_c / y_t)   = -2 y_t^2
+#   16 pi^2 d ln(y_s / y_mu)  = 6 X y_t^2,  X = (y_c / y_t)(y_b / y_s)   (one-loop Phi - Phi~ scalar mixing)
+# (top dominance; X runs as 16 pi^2 d ln X = (2 - 6 X) y_t^2, which integrates in closed form in the top
+# integral I = int y_t^2 d ln mu / (16 pi^2):  X(I) = X_a e^{2 dI} / (1 + 3 X_a (e^{2 dI} - 1)), and
+# ln(y_s / y_mu) shifts by ln(1 + 3 X_a (e^{2 dI} - 1))). Below M_R two matchings are shown (F1 section 5).
+# selected = none on every row.
+LR_BIDOUBLET_YUKAWA: dict[str, Any] = {
+    "c_self": sp.Integer(5),
+    "c_btau": sp.Integer(4),
+    "c_ct": sp.Integer(2),
+    "strange_mixing": sp.Integer(6),
+    "label": (
+        "derived from QOU content (F1-lr-betas 2026-12-26): complex bidoublet, chi_L + chi_R breaking, s = 0, "
+        "y_nu = 0; (c_self, c_btau, c_ct) = (5, 4, 2) plus the strange term 6 X y_t^2 from Phi - Phi~ mixing. "
+        "Replaces the conventions Y_SM (9/2, 1/2, 3/2) and Y_BD (5, 0, 2), which are dropped"
+    ),
+}
 
-# QOU states no Yukawa beta functions for the left-right stage. Two named CONVENTIONS (A3-rerun section 2),
-# neither derived in QOU; both are emitted, none is selected. Coefficients (c_self, c_btau, c_ct) of
-#   16 pi^2 d ln y_t / dt = c_self y_t^2 - gauge,
-#   16 pi^2 d ln(y_b / y_tau) / dt = -8 g_3^2 + 2 g~_BL^2 + c_btau y_t^2,
-#   16 pi^2 d ln(y_c / y_t) / dt = -c_ct y_t^2.
-LR_YUKAWA_CONVENTIONS: dict[str, dict[str, Any]] = {
-    "Y_SM": {
+# Matching onto the Standard-Model stage at M_R (named options; F1 section 4b, 5). Sign convention of c_btau:
+# 16 pi^2 d ln(y_b / y_tau) / dt contains + c_btau y_t^2.
+LR_BIDOUBLET_MATCHING: dict[str, dict[str, Any]] = {
+    "BD1_one_doublet_light": {
+        "N_H": 1,
         "c_self": sp.Rational(9, 2),
-        "c_btau": sp.Rational(1, 2),
+        "c_btau": sp.Rational(-3, 2),
         "c_ct": sp.Rational(3, 2),
+        "strange_mixing": False,
         "label": (
-            "convention (not derived in QOU): SM N_H = 2 Yukawa coefficients continued above M_R; "
-            "this is what the legacy two-stage top arm does (c_self = 9/2)"
+            "BD-1: one bidoublet doublet light (D_2 heavy at M_R); SM N_H = 1 below M_R, Yukawa "
+            "(9/2, -3/2, 3/2), gauge b = (41/10, -19/6, -7); no strange mixing term below M_R"
         ),
     },
-    "Y_BD": {
-        "c_self": sp.Rational(5),
-        "c_btau": sp.Rational(0),
-        "c_ct": sp.Rational(2),
+    "BD3_both_doublets_light": {
+        "N_H": 2,
+        "c_self": sp.Integer(5),
+        "c_btau": sp.Integer(4),
+        "c_ct": sp.Integer(2),
+        "strange_mixing": True,
         "label": (
-            "convention (not derived in QOU): one-loop minimal-bidoublet estimate (gamma_QL = gamma_QR = y_t^2, "
-            "gamma_Phi = 3 y_t^2 common to b, tau, c, SM-type vertex -2 y_t^2 on y_b; A3-rerun section 2, "
-            "not checked against a reference): sensitivity arm"
+            "BD-III: both bidoublet doublets light; type-III two-doublet model below M_R with the same Yukawa "
+            "part (5, 4, 2) and strange term, gauge b = (21/5, -3, -7)"
         ),
     },
+}
+
+# Gauge content of the LR stage (one-loop slopes (b_Y^eff, b_2L = b_2R, b_BL); b_3 = -7). The bidoublet
+# arms above assume chi doublets; the triplet content is shown at f_L = f_R = 0 only (F1 BD-Delta(f): for
+# f != 0 the b-tau slope shifts by -(3/4)(f_L^2 + f_R^2)/y_t^2 and f is not given, so general f is open).
+LR_GAUGE_CONTENTS: dict[str, dict[str, Any]] = {
+    "chi_doublets_1_1_0": {
+        "b_y_eff": sp.Rational(1, 10),
+        "b_2": sp.Rational(-17, 6),
+        "b_bl": sp.Rational(9, 2),
+        "label": (
+            "(N_Phi, N_chi, N_Delta) = (1, 1, 0): chi_L + chi_R doublets, the content the bidoublet betas assume "
+            "(folio F6 reading; Lean F6MinimalFundamentalBreakingPremise is a named premise; F6 open)"
+        ),
+    },
+    "delta_triplets_1_0_1_f_zero": {
+        "b_y_eff": sp.Rational(7, 5),
+        "b_2": sp.Rational(-7, 3),
+        "b_bl": sp.Integer(7),
+        "label": (
+            "(1, 0, 1): Delta_L + Delta_R triplets (the earlier producer slopes) with Majorana couplings "
+            "f_L = f_R = 0 named; general f is open"
+        ),
+    },
+}
+for _gc in LR_GAUGE_CONTENTS.values():
+    assert sp.Rational(3, 5) * _gc["b_2"] + sp.Rational(2, 5) * _gc["b_bl"] == _gc["b_y_eff"]
+LR_SM_STAGE_SLOPES: dict[int, tuple[Any, Any]] = {
+    1: (sp.Rational(41, 10), sp.Rational(-19, 6)),
+    2: (sp.Rational(21, 5), sp.Integer(-3)),
+}
+
+# Open choices of the LR stage, each labelled (none is selected; owner decision needed for each).
+LR_OPEN_CHOICES: dict[str, str] = {
+    "real_vs_complex_bidoublet": (
+        "open: the custodial pages read Phi = V_L (x) V_R, dim_R Phi = 4 (real); the Lean gauge slopes count a "
+        "complex Phi. The arms take the complex bidoublet. A real bidoublet forces y_b = y_t at every scale and is "
+        "excluded internally (F1 section 4c, QOU-derived inputs only)"
+    ),
+    "triplet_vs_doublet_breaking": (
+        "open (F6): chi doublets (1,1,0) or Delta triplets (1,0,1). Both gauge contents are emitted; the triplet "
+        "one only at f_L = f_R = 0, general f is open (no closed form without f)"
+    ),
+    "matching_below_MR": (
+        "open: BD-1 (one doublet light, N_H = 1) and BD-III (both doublets light, type III) are emitted. A type-II "
+        "N_H = 2 stage is incompatible with one bidoublet unless |y_t| = |y_b| (F1 section 4b) and is not emitted"
+    ),
+    "light_doublet_angle_s": "open: s = 0 named; for sc != 0 y_b is not multiplicatively renormalised (F1 BD-s), not emitted",
+    "dirac_neutrino_yukawa_y_nu": "open: y_nu = 0 named; y_nu = kappa y_t gives c_btau = 4 - 4 kappa (F1 BD-nu), not emitted",
+    "md_up_quark_term": (
+        "open: m_d omits the inhomogeneous 6 y_u y_t y_b / y_d term of the bidoublet arms (y_u is not on this "
+        "chain), so m_d is labelled incomplete"
+    ),
 }
 
 
@@ -1451,51 +1749,63 @@ def _lr_gj_arms(qv: mp.mpf, q_dim_3: mp.mpf) -> dict[str, dict[str, Any]]:
     }
 
 
-def _evaluate_lr_stage_bottom_tau_at_mu_family(
+def _rat_mpf(x: Any) -> mp.mpf:
+    r = sp.Rational(x)
+    return mp.mpf(int(r.p)) / mp.mpf(int(r.q))
+
+
+def _lr_bidoublet_arm_at_alpha(
     scales: dict[str, Any],
     as_mz: mp.mpf,
     m_e_mev: mp.mpf,
     mmu_mev: mp.mpf,
     mtau_mev: mp.mpf,
-    k_r_values: list[int],
-) -> dict[str, Any]:
-    """Down-sector masses with b-tau, GJ and the premise-B norm charm lock y_b^2 y_c = [3]_q^2 y_s^2 y_t imposed
-    at M_U = Lambda_EWB(q_0); G_3221 running M_U -> M_R(k_R), SM (N_H = 2) below; P1 top boundary
-    y_t(M_R(k_R)) = g_U(k_R). Returns one row per (Yukawa convention, k_R), each with all four GJ arms.
-    Top running uses the closed-form Bernoulli-Hill solution on both stages (no ODE solver)."""
+    k_r: int,
+    matching_key: str,
+    gauge_key: str,
+    g_val: mp.mpf,
+) -> dict[str, Any] | None:
+    """One left-right bidoublet arm (matching, gauge content, k_R, GJ magnitude G) at a given alpha_s(M_Z).
+    b-tau, GJ and the premise-B norm charm lock at M_U; LR stage M_U -> M_R(k_R) with the bidoublet betas;
+    SM stage per the matching; P1 y_t(M_R(k_R)) = g_U(k_R). Closed-form Bernoulli running on both stages.
+    Returns None when M_R >= M_U or y_t has a Landau pole between M_R and M_U."""
     one = mp.mpf(1)
     two = mp.mpf(2)
     three = mp.mpf(3)
+    four = mp.mpf(4)
     six = mp.mpf(6)
     thousand = mp.mpf(1000)
     pi = mp.pi
     eight_pi2 = mp.mpf(8) * (pi ** 2)
-    four = mp.mpf(4)
 
-    qv = scales["q"]
-    q_dim_3 = scales["q_dim_3"]
+    mt_ch = LR_BIDOUBLET_MATCHING[matching_key]
+    gc = LR_GAUGE_CONTENTS[gauge_key]
+    yk = LR_BIDOUBLET_YUKAWA
+    nh = mt_ch["N_H"]
+    b1_sm, b2_sm = (_rat_mpf(x) for x in LR_SM_STAGE_SLOPES[nh])
+    b2_lr = _rat_mpf(gc["b_2"])
+    b_bl = _rat_mpf(gc["b_bl"])
+    c_self_lr, c_btau_lr, c_ct_lr = _rat_mpf(yk["c_self"]), _rat_mpf(yk["c_btau"]), _rat_mpf(yk["c_ct"])
+    c_self_sm, c_btau_sm, c_ct_sm = _rat_mpf(mt_ch["c_self"]), _rat_mpf(mt_ch["c_btau"]), _rat_mpf(mt_ch["c_ct"])
+
     u0 = scales["u0_sweedler"]
     mz_gev = scales["mz_gev"]
     mu_gev = scales["mu_lambda_ewb_gev"]
     mu_t0_gev = scales["v_ew_gev"] / mp.sqrt(two)
     inv_aem_mz = scales["inv_aem_mz"]
     aem_mz = one / inv_aem_mz
-    c10 = q_dim_3 ** 2  # premise-B norm g gbar = [3]_q^2 (prop:charm-lock-coefficient-from-bar-even-mass)
+    c10 = scales["q_dim_3"] ** 2  # premise-B norm g gbar = [3]_q^2
+    mr_gev = mz_gev * (u0 ** (-k_r))
+    if not mr_gev < mu_gev:
+        return None
 
-    mtau_gev = mtau_mev / thousand
-    mmu_gev = mmu_mev / thousand
-    me_gev = m_e_mev / thousand
-
-    # QCD pieces (identical to the legacy down-sector function)
     as5_mut0 = _alpha_s_at_scale_2loop_exact(mu_t0_gev, mz_gev, as_mz, 5)
     as6_mut0 = one / _cks_2loop_upward_match_u(one / as5_mut0)
     c5_mz = _chetyrkin_mass_c_factor_3loop(as_mz, 5)
     c5_mut0 = _chetyrkin_mass_c_factor_3loop(as5_mut0, 5)
     c6_mut0 = _chetyrkin_mass_c_factor_3loop(as6_mut0, 6)
     g3_mut0 = mp.sqrt(four * pi * as6_mut0)
-    b3 = -mp.mpf(7)  # SM (N_f = 6) and G_3221: same one-loop b_3
-
-    # 3-loop QCD factor M_U -> M_Z (k_R independent: b_3 is the same on both stages)
+    b3 = -mp.mpf(7)
     as6_u = _alpha_s_at_scale_2loop_exact(mu_gev, mu_t0_gev, as6_mut0, 6)
     c6_u = _chetyrkin_mass_c_factor_3loop(as6_u, 6)
     r_qcd_u_to_mz = (c6_mut0 / c6_u) * (c5_mz / c5_mut0)
@@ -1503,177 +1813,170 @@ def _evaluate_lr_stage_bottom_tau_at_mu_family(
     def _r_lep(m_gev: mp.mpf) -> mp.mpf:
         return (one - aem_mz / pi) * ((mz_gev / m_gev) ** (-(three / two) * (aem_mz / pi)))
 
+    mtau_gev, mmu_gev, me_gev = mtau_mev / thousand, mmu_mev / thousand, m_e_mev / thousand
     mtau_mz = mtau_gev * _r_lep(mtau_gev)
     mmu_mz = mmu_gev * _r_lep(mmu_gev)
     me_mz = me_gev * _r_lep(me_gev)
     ymu_over_ytau = mmu_mz / mtau_mz
 
+    rb = _route_b_unified_couplings(
+        inv_aem_mz, mz_gev, mu_gev, mr_gev, slopes=(gc["b_y_eff"], gc["b_2"]) + LR_SM_STAGE_SLOPES[nh]
+    )
+    g_u = rb["g_u"]
+    g3_mr = g3_mut0 / mp.sqrt(one - (b3 * (g3_mut0 ** 2) / eight_pi2) * mp.log(mr_gev / mu_t0_gev))
+    g3_mu = g3_mut0 / mp.sqrt(one - (b3 * (g3_mut0 ** 2) / eight_pi2) * mp.log(mu_gev / mu_t0_gev))
+
+    # SM stage, top: P1 y_t(M_R) = g_U(k_R), closed-form Bernoulli down to mu_t0 with the matching's c_self
+    bern_sm = _bernoulli_top_yukawa_1loop_closed_form(
+        g_u, g3_mr, rb["g2_mr"], rb["g1_mr"], mp.log(mr_gev / mu_t0_gev),
+        b3, b2_sm, b1_sm, mp.mpf(8), mp.mpf(9) / four, mp.mpf(17) / mp.mpf(20), c_self=c_self_sm,
+    )
+    yt_mut0 = bern_sm["yt_lo"]
+    i_sm = bern_sm["top_yukawa_integral"]
+
+    # LR stage, top: closed-form Bernoulli between M_R (y_t = g_U) and M_U; weights (8, 9/2, 1/4) on
+    # (g_3, g_2L = g_2R, g~_BL), slopes (-7, b_2, b_BL) of the gauge content.
+    bern_lr = _bernoulli_top_yukawa_1loop_closed_form(
+        one, g3_mu, g_u, g_u, mp.log(mu_gev / mr_gev),
+        b3, b2_lr, b_bl, mp.mpf(8), mp.mpf(9) / two, one / four, c_self=c_self_lr,
+    )
+    u_hi = bern_lr["F"] * (one / (g_u ** 2)) - bern_lr["I_F"]
+    if u_hi <= mp.mpf(0):
+        return None
+    yt_mu = one / mp.sqrt(u_hi)
+    i_lr = mp.log(yt_mu * mp.sqrt(bern_lr["F"]) / g_u) / c_self_lr
+
+    inv_abl_mr = (mp.mpf(5) / two) * rb["inv_a1_mr"] - (three / two) * rb["inv_a2_mr"]
+    u1_sm = (rb["inv_a1_mz"] / rb["inv_a1_mr"]) ** (-one / b1_sm)
+    u1_lr = (inv_abl_mr / rb["inv_a_u"]) ** (-one / b_bl)
+    top_btau = mp.exp(-c_btau_sm * i_sm - c_btau_lr * i_lr)
+    ct_exp = c_ct_sm * i_sm + c_ct_lr * i_lr
+    common = r_qcd_u_to_mz * u1_sm * u1_lr
+
+    # Strange Phi - Phi~ mixing term in closed form (logistic in the top integral), M_U -> M_R -> mu_t0
+    x_u = (c10 / g_val) * ymu_over_ytau  # X(M_U) = c10 y_s / y_b = (c10 / G)(y_mu / y_tau)
+    s_lr = one + three * x_u * (mp.exp(-two * i_lr) - one)
+    x_r = x_u * mp.exp(-two * i_lr) / s_lr
+    s_sm = one + three * x_r * (mp.exp(-two * i_sm) - one) if mt_ch["strange_mixing"] else one
+    s_factor = s_lr * s_sm
+
+    # Below M_Z: as in the legacy down-sector arms
+    mb_qcd, mb_res = _self_consistent_msbar_mass_closed_form(mtau_mz * common * top_btau, mz_gev, as_mz, 5)
+    mb = mb_qcd * ((mz_gev / mb_qcd) ** ((one / six) * (aem_mz / pi)))
+    as5_mb = _alpha_s_at_scale_2loop_exact(mb, mz_gev, as_mz, 5)
+    as4_mb = one / _cks_2loop_downward_match_u(one / as5_mb)
+    c5_mb = _chetyrkin_mass_c_factor_3loop(as5_mb, 5)
+    c4_mb = _chetyrkin_mass_c_factor_3loop(as4_mb, 4)
+    dec = one + (mp.mpf(89) / mp.mpf(432)) * ((as5_mb / pi) ** 2)
+    as4_2 = _alpha_s_at_scale_2loop_exact(two, mb, as4_mb, 4)
+    c4_2 = _chetyrkin_mass_c_factor_3loop(as4_2, 4)
+    down = (c5_mb / c5_mz) * dec * (c4_2 / c4_mb) * ((mz_gev / two) ** ((one / six) * (aem_mz / pi)))
+    ms = common * (mmu_mz / g_val) * down * thousand * s_factor
+    md = common * (g_val * me_mz) * down * thousand
+    yc_mut0 = (c10 / (g_val ** 2)) * (ymu_over_ytau ** 2) * mp.exp(ct_exp) * yt_mut0
+    mc_mb = (
+        yc_mut0 * mu_t0_gev * (c5_mb / c5_mut0) * dec
+        * ((mu_t0_gev / mb) ** ((two / three) * (aem_mz / pi)))
+    )
+    mc: mp.mpf | None = None
+    try:
+        mc_qcd, mc_res = _self_consistent_msbar_mass_closed_form(mc_mb, mb, as4_mb, 4, n_steps=LR_MC_FIXED_POINT_STEPS)
+        if (not isinstance(mc_qcd, mp.mpc)) and mc_res < mp.mpf(10) ** LR_MC_RESIDUAL_EXPONENT:
+            mc = mc_qcd * ((mb / mc_qcd) ** ((two / three) * (aem_mz / pi)))
+    except (ValueError, ZeroDivisionError, TypeError):
+        mc = None
+
+    # Top pole mass of the same arm (1-loop Yukawa, 2-loop GBGS QCD conversion as in the legacy top column)
+    mt_self, _ = _self_consistent_msbar_mass_closed_form(yt_mut0 * mu_t0_gev, mu_t0_gev, as5_mut0, 5)
+    as_mt = _alpha_s_at_scale_2loop_exact(mt_self, mu_t0_gev, as5_mut0, 5)
+    mt_pole = mt_self * _gbgs_2loop_pole_over_msbar(as_mt, 5)
+
+    return {
+        "mc_gev": mc,
+        "mb_gev": mb,
+        "mb_msbar_mb_gev": fmt(mb, 25),
+        "mb_fixed_point_residual_gev": fmt(mb_res, 10),
+        "mc_msbar_mc_gev": fmt(mc, 25) if mc is not None else None,
+        "mc_at_mb_msbar_nf4_gev": fmt(mc_mb, 25),
+        "ms_msbar_2gev_mev": fmt(ms, 25),
+        "md_msbar_2gev_mev_incomplete": fmt(md, 25),
+        "strange_mixing_factor": fmt(s_factor, 25),
+        "mt_pole_1loop_yuk_gbgs2_gev": fmt(mt_pole, 25),
+        "MR_gev": fmt(mr_gev, 25),
+        "inv_alpha_U": fmt(rb["inv_a_u"], 25),
+        "g_U": fmt(g_u, 25),
+        "yt_mut0_1loop": fmt(yt_mut0, 25),
+        "yt_MU_1loop": fmt(yt_mu, 25),
+        "top_integral_SM_stage": fmt(i_sm, 25),
+        "top_integral_LR_stage": fmt(i_lr, 25),
+    }
+
+
+def _evaluate_lr_bidoublet_family(
+    scales: dict[str, Any],
+    m_e_mev: mp.mpf,
+    mmu_mev: mp.mpf,
+    mtau_mev: mp.mpf,
+    k_r_values: tuple[int, ...],
+) -> dict[str, Any]:
+    """Left-right bidoublet arm family at the self-consistent alpha_s threshold fixed point of every arm
+    (matching x gauge content x k_R x GJ arm). selected = none."""
+    qv = scales["q"]
+    q_dim_3 = scales["q_dim_3"]
     gj_arms = _lr_gj_arms(qv, q_dim_3)
-    b1_sm = mp.mpf(21) / mp.mpf(5)
-    b2_sm = -mp.mpf(3)
-    b2_lr = mp.mpf(LR_B_2.p) / mp.mpf(LR_B_2.q)
-    x_ewb = mp.log(mu_gev / mz_gev) / mp.log(one / u0)
+    lam3 = scales["lam3_typeb_mev"]
+    a_start = scales["as_mz_typeb_mid"]
+    x_ewb = mp.log(scales["mu_lambda_ewb_gev"] / scales["mz_gev"]) / mp.log(mp.mpf(1) / scales["u0_sweedler"])
 
-    def _below_mz(common: mp.mpf, top_btau: mp.mpf, yt_mut0: mp.mpf, ct_exp: mp.mpf) -> dict[str, Any]:
-        mb_at_mz = mtau_mz * common * top_btau
-        mb_qcd, mb_res = _self_consistent_msbar_mass_closed_form(mb_at_mz, mz_gev, as_mz, 5)
-        mb = mb_qcd * ((mz_gev / mb_qcd) ** ((one / six) * (aem_mz / pi)))
-        as5_mb = _alpha_s_at_scale_2loop_exact(mb, mz_gev, as_mz, 5)
-        as4_mb = one / _cks_2loop_downward_match_u(one / as5_mb)
-        c5_mb = _chetyrkin_mass_c_factor_3loop(as5_mb, 5)
-        c4_mb = _chetyrkin_mass_c_factor_3loop(as4_mb, 4)
-        dec = one + (mp.mpf(89) / mp.mpf(432)) * ((as5_mb / pi) ** 2)
-        as4_2 = _alpha_s_at_scale_2loop_exact(two, mb, as4_mb, 4)
-        c4_2 = _chetyrkin_mass_c_factor_3loop(as4_2, 4)
-        down = (c5_mb / c5_mz) * dec * (c4_2 / c4_mb) * ((mz_gev / two) ** ((one / six) * (aem_mz / pi)))
-        per_gj: dict[str, Any] = {}
-        for gj_key, gj in gj_arms.items():
-            g_val = gj["G"]
-            ms = common * (mmu_mz / g_val) * down * thousand
-            md = common * (g_val * me_mz) * down * thousand
-            # premise-B norm charm lock at M_U with y_b = y_tau, y_s = y_mu / G:
-            #   y_c / y_t |_{M_U} = (c10 / G^2) (y_mu / y_tau)^2
-            yc_mut0 = (c10 / (g_val ** 2)) * (ymu_over_ytau ** 2) * mp.exp(ct_exp) * yt_mut0
-            mc_mut0 = yc_mut0 * mu_t0_gev
-            mc_mb = (
-                mc_mut0 * (c5_mb / c5_mut0) * dec
-                * ((mu_t0_gev / mb) ** ((two / three) * (aem_mz / pi)))
-            )
-            row: dict[str, Any] = {
-                "G_magnitude": fmt(g_val, 25),
-                "c10_over_G_sq": fmt(c10 / (g_val ** 2), 25),
-                "ms_msbar_2gev_mev": fmt(ms, 25),
-                "md_msbar_2gev_mev": fmt(md, 25),
-                "mc_at_mb_msbar_nf4_gev": fmt(mc_mb, 25),
-            }
-            try:
-                mc_qcd, mc_res = _self_consistent_msbar_mass_closed_form(
-                    mc_mb, mb, as4_mb, 4, n_steps=LR_MC_FIXED_POINT_STEPS
-                )
-                converged = (not isinstance(mc_qcd, mp.mpc)) and mc_res < mp.mpf(10) ** LR_MC_RESIDUAL_EXPONENT
-            except (ValueError, ZeroDivisionError, TypeError):
-                mc_qcd, mc_res, converged = None, None, False
-            if converged:
-                mc = mc_qcd * ((mb / mc_qcd) ** ((two / three) * (aem_mz / pi)))
-                row["mc_msbar_mc_gev"] = fmt(mc, 25)
-                row["mc_fixed_point_status"] = "converged"
-                row["mc_fixed_point_residual_gev"] = fmt(mc_res, 10)
-            else:
-                row["mc_msbar_mc_gev"] = None
-                row["mc_fixed_point_status"] = (
-                    "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual "
-                    "(m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead"
-                )
-                row["mc_fixed_point_residual_gev"] = (
-                    None if mc_res is None or isinstance(mc_res, mp.mpc) else fmt(mc_res, 10)
-                )
-            per_gj[gj_key] = row
-        return {
-            "mb_msbar_mb_gev": fmt(mb, 25),
-            "mb_fixed_point_residual_gev": fmt(mb_res, 10),
-            "gj_arms": per_gj,
-        }
-
-    conventions_out: dict[str, Any] = {}
-    for conv_key, conv in LR_YUKAWA_CONVENTIONS.items():
-        c_self = mp.mpf(conv["c_self"].p) / mp.mpf(conv["c_self"].q)
-        c_btau = mp.mpf(conv["c_btau"].p) / mp.mpf(conv["c_btau"].q)
-        c_ct = mp.mpf(conv["c_ct"].p) / mp.mpf(conv["c_ct"].q)
-        rows: dict[str, Any] = {}
-        for k_r in k_r_values:
-            mr_gev = mz_gev * (u0 ** (-k_r))
-            if not mr_gev < mu_gev:
-                rows[str(k_r)] = {"status": "inadmissible: M_R(k_R) >= Lambda_EWB(q_0)"}
-                continue
-            rb = _route_b_unified_couplings(inv_aem_mz, mz_gev, mu_gev, mr_gev)
-            g_u = rb["g_u"]
-            g3_mr = g3_mut0 / mp.sqrt(one - (b3 * (g3_mut0 ** 2) / eight_pi2) * mp.log(mr_gev / mu_t0_gev))
-            g3_mu = g3_mut0 / mp.sqrt(one - (b3 * (g3_mut0 ** 2) / eight_pi2) * mp.log(mu_gev / mu_t0_gev))
-
-            # SM stage, top: P1 y_t(M_R) = g_U(k_R), closed-form Bernoulli down to mu_t0 (SM c_self = 9/2)
-            bern_sm = _bernoulli_top_yukawa_1loop_closed_form(
-                g_u, g3_mr, rb["g2_mr"], rb["g1_mr"], mp.log(mr_gev / mu_t0_gev),
-                b3, b2_sm, b1_sm, mp.mpf(8), mp.mpf(9) / four, mp.mpf(17) / mp.mpf(20),
-            )
-            yt_mut0 = bern_sm["yt_lo"]
-            i_sm = bern_sm["top_yukawa_integral"]
-
-            # LR stage, top: closed-form Bernoulli between M_R (y_t = g_U) and M_U; g_2L = g_2R = g_U and
-            # g~_BL = g_U at M_U; gauge weights (8, 9/2, 1/4) on (g_3, g_2, g~_BL), slopes (-7, -7/3, 7).
-            bern_lr = _bernoulli_top_yukawa_1loop_closed_form(
-                one, g3_mu, g_u, g_u, mp.log(mu_gev / mr_gev),
-                b3, b2_lr, mp.mpf(LR_B_BL_INT), mp.mpf(8), mp.mpf(9) / two, one / four, c_self=c_self,
-            )
-            u_lo = one / (g_u ** 2)
-            u_hi = bern_lr["F"] * u_lo - bern_lr["I_F"]
-            if u_hi <= mp.mpf(0):
-                rows[str(k_r)] = {"status": "y_t Landau pole between M_R(k_R) and Lambda_EWB(q_0); no result"}
-                continue
-            yt_mu = one / mp.sqrt(u_hi)
-            i_lr = mp.log(yt_mu * mp.sqrt(bern_lr["F"]) / g_u) / c_self
-
-            # Abelian factors on y_b / y_tau: SM (+2 g_1^2, b_1 = 21/5) and LR (+2 g~_BL^2, b_BL = 7)
-            inv_abl_mr = (mp.mpf(5) / two) * rb["inv_a1_mr"] - (three / two) * rb["inv_a2_mr"]
-            inv_abl_mu = rb["inv_a_u"]
-            u1_sm = (rb["inv_a1_mz"] / rb["inv_a1_mr"]) ** (-one / b1_sm)
-            u1_lr = (inv_abl_mr / inv_abl_mu) ** (-one / mp.mpf(LR_B_BL_INT))
-
-            top_btau = mp.exp(-(one / two) * i_sm - c_btau * i_lr)
-            ct_exp = (three / two) * i_sm + c_ct * i_lr
-            common = r_qcd_u_to_mz * u1_sm * u1_lr
-            row = {
-                "status": "ok",
-                "k_R_parity": "even" if k_r % 2 == 0 else "odd",
-                "label": (
-                    "Fit/display (named choice F2): k_R = 14 display row"
-                    if k_r == K_R_F2_DISPLAY
-                    else "k_R free (F2); not selected"
-                ),
-                "MR_gev": fmt(mr_gev, 25),
-                "inv_alpha_U": fmt(rb["inv_a_u"], 25),
-                "g_U": fmt(g_u, 25),
-                "inv_alpha_3_at_MU": fmt(one / as6_u, 25),
-                "yt_mut0_1loop": fmt(yt_mut0, 25),
-                "yt_MU_1loop": fmt(yt_mu, 25),
-                "top_integral_SM_stage": fmt(i_sm, 25),
-                "top_integral_LR_stage": fmt(i_lr, 25),
-                "u1_factor_SM": fmt(u1_sm, 25),
-                "u1_factor_LR_BL": fmt(u1_lr, 25),
-                "r_qcd_3loop_MU_to_MZ": fmt(r_qcd_u_to_mz, 25),
-                "g3_unification_diagnostic_inv_a3_minus_inv_aU": fmt(one / as6_u - rb["inv_a_u"], 25),
-            }
-            row.update(_below_mz(common, top_btau, yt_mut0, ct_exp))
-            rows[str(k_r)] = row
-        conventions_out[conv_key] = {"label": conv["label"], "rows_by_k_R": rows}
-
-    def _bracket(conv_key: str, getter: Any) -> list[str] | None:
-        vals = []
-        for k_r in K_R_BRACKET:
-            row = conventions_out[conv_key]["rows_by_k_R"].get(str(k_r))
-            if row is None or row.get("status") != "ok":
-                return None
-            v = getter(row)
-            if v is None:
-                return None
-            vals.append(mp.mpf(v))
-        return [fmt(min(vals), 25), fmt(max(vals), 25)]
-
+    table: dict[str, Any] = {}
     brackets: dict[str, Any] = {}
-    for conv_key in LR_YUKAWA_CONVENTIONS:
-        b_conv: dict[str, Any] = {
-            "mb_msbar_mb_gev": _bracket(conv_key, lambda r: r["mb_msbar_mb_gev"]),
-            "gj_arms": {},
-        }
-        for gj_key in gj_arms:
-            b_conv["gj_arms"][gj_key] = {
-                "mc_msbar_mc_gev": _bracket(conv_key, lambda r, g=gj_key: r["gj_arms"][g]["mc_msbar_mc_gev"]),
-                "mc_at_mb_msbar_nf4_gev": _bracket(
-                    conv_key, lambda r, g=gj_key: r["gj_arms"][g]["mc_at_mb_msbar_nf4_gev"]
-                ),
-                "ms_msbar_2gev_mev": _bracket(conv_key, lambda r, g=gj_key: r["gj_arms"][g]["ms_msbar_2gev_mev"]),
-                "md_msbar_2gev_mev": _bracket(conv_key, lambda r, g=gj_key: r["gj_arms"][g]["md_msbar_2gev_mev"]),
+    for m_key, m_def in LR_BIDOUBLET_MATCHING.items():
+        for g_key, g_def in LR_GAUGE_CONTENTS.items():
+            arm_key = f"{m_key}__{g_key}"
+            rows: dict[str, Any] = {}
+            for k_r in k_r_values:
+                per_gj: dict[str, Any] = {}
+                for gj_key, gj in gj_arms.items():
+                    def _masses(a: mp.mpf, k=k_r, g=gj["G"], mk=m_key, gk=g_key) -> dict[str, Any] | None:
+                        return _lr_bidoublet_arm_at_alpha(scales, a, m_e_mev, mmu_mev, mtau_mev, k, mk, gk, g)
+                    per_gj[gj_key] = _alpha_s_threshold_fixed_point(lam3, scales["mz_gev"], a_start, _masses)
+                rows[str(k_r)] = {
+                    "label": (
+                        "Fit/display (named choice F2): k_R = 14 display row"
+                        if k_r == K_R_F2_DISPLAY else "k_R free (F2); not selected"
+                    ),
+                    "gj_arms": per_gj,
+                }
+            table[arm_key] = {
+                "matching": m_def["label"],
+                "gauge_content": g_def["label"],
+                "rows_by_k_R": rows,
             }
-        brackets[conv_key] = b_conv
+            b_arm: dict[str, Any] = {}
+            for gj_key in gj_arms:
+                fps = [rows[str(k)]["gj_arms"][gj_key] for k in k_r_values]
+                ok = [f for f in fps if f["status"] == "fixed point"]
+
+                def _br(getter: Any, ok_rows: list[dict[str, Any]] = ok) -> list[str] | None:
+                    vals = [mp.mpf(getter(f)) for f in ok_rows if getter(f) is not None]
+                    return [fmt(min(vals), 25), fmt(max(vals), 25)] if vals else None
+
+                b_arm[gj_key] = {
+                    "n_fixed_points": f"{len(ok)}/{len(fps)}",
+                    "edge_rows": sum(1 for f in ok if f.get("edge")),
+                    "alpha_s_MZ_star": _br(lambda f: f["alpha_s_MZ_star"]),
+                    "max_abs_G_prime_sampled": (
+                        fmt(max(mp.mpf(f["max_abs_G_prime_sampled"]) for f in ok), 12) if ok else None
+                    ),
+                    "mb_msbar_mb_gev": _br(lambda f: f["mb_threshold_gev"]),
+                    "mc_msbar_mc_gev": _br(lambda f: f["mc_threshold_gev"]),
+                    "ms_msbar_2gev_mev": _br(lambda f: f["outputs_at_fixed_point"]["ms_msbar_2gev_mev"]),
+                    "md_msbar_2gev_mev_incomplete": _br(
+                        lambda f: f["outputs_at_fixed_point"]["md_msbar_2gev_mev_incomplete"]
+                    ),
+                    "mt_pole_1loop_yuk_gbgs2_gev": _br(lambda f: f["outputs_at_fixed_point"]["mt_pole_1loop_yuk_gbgs2_gev"]),
+                }
+            brackets[arm_key] = b_arm
 
     return {
         "selected": "none",
@@ -1682,24 +1985,45 @@ def _evaluate_lr_stage_bottom_tau_at_mu_family(
             "below M_R; with P3 (GJ arms below) and the premise-B norm charm lock y_b^2 y_c = [3]_q^2 y_s^2 y_t "
             "imposed at the same scale, P1 y_t(M_R(k_R)) = g_U(k_R)"
         ),
+        "owner_card": (
+            "2026-12-26, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMKkvGmvtkgLCsnoRqnCGQ27 (Both fixes, one PR): thresholds at "
+            "each arm's own m_c, m_b (unique fixed point); derived bidoublet betas replace Y_SM and Y_BD as arms; no "
+            "arm is selected"
+        ),
+        "dropped_conventions": (
+            "Y_SM (9/2, 1/2, 3/2) and Y_BD (5, 0, 2) are dropped: Y_SM is type-II running continued above M_R (not "
+            "the content of one bidoublet), Y_BD has c_btau = 0 where the general formula gives 4 and misses the "
+            "Phi - Phi~ mixing (F1-lr-betas section 3, 4a)"
+        ),
+        "yukawa_betas": {k: (str(v) if not isinstance(v, str) else v) for k, v in LR_BIDOUBLET_YUKAWA.items()},
+        "matching_labels": {k: v["label"] for k, v in LR_BIDOUBLET_MATCHING.items()},
+        "gauge_content_labels": {k: v["label"] for k, v in LR_GAUGE_CONTENTS.items()},
+        "open_choices": LR_OPEN_CHOICES,
+        "alpha_s_thresholds": (
+            "per arm: m_c^thr = m_c(m_c), m_b^thr = m_b(m_b) of that arm, fixed point of G(alpha) (type-B Lambda^(3), "
+            "2L/4L midpoint), residual <= 1e-12; the legacy seed alpha is only the iteration start"
+        ),
         "stages": {
-            "boundary": "mu = M_U = Lambda_EWB(q_0) = v^5 / (m_e m_p^3); alpha_1 = alpha_2 = alpha_BL = alpha_U(k_R) (Route-B)",
-            "left_right": "G_3221 (g_2L = g_2R), M_R(k_R) -> M_U, b = (7/5, -7/3, -7), b_BL = 7 (GUT normalisation)",
-            "standard_model": "N_H = 2, M_Z -> M_R(k_R), b = (21/5, -3, -7)",
+            "boundary": "mu = M_U = Lambda_EWB(q_0) = v^5 / (m_e m_p^3); alpha_1 = alpha_2 = alpha_BL = alpha_U(k_R) (Route-B with the arm's slopes)",
+            "left_right": "G_3221 (g_2L = g_2R), M_R(k_R) -> M_U, slopes of the gauge content, bidoublet Yukawa betas",
+            "standard_model": "M_Z -> M_R(k_R), N_H and Yukawa coefficients of the matching option",
             "below_MZ": "3-loop QCD mass running, 2-loop alpha_s, QED, as in the legacy down-sector arms",
         },
         "k_R": {
             "status": "free named integer (named choice F2, Fit); no structural fact fixes it",
             "admissible": f"1 <= k_R < x(Lambda_EWB) = {mp.nstr(x_ewb, 8)} (M_R < Lambda_EWB)",
-            "bracket_emitted": list(K_R_BRACKET),
+            "emitted": list(k_r_values),
+            "full_admissible_table": (
+                "not emitted at the fixed point (cost: one fixed-point solve per row); the seeds-based full table "
+                "of the dropped conventions is retired with them"
+            ),
             "display_row": f"k_R = {K_R_F2_DISPLAY}: Fit/display (F2), not selected",
         },
         "charm_lock": "y_b^2 y_c = c10 y_s^2 y_t at M_U, c10 = [3]_q^2 (premise B norm form); with y_b = y_tau, y_s = y_mu / G: y_c / y_t = (c10 / G^2)(y_mu / y_tau)^2",
-        "c10": fmt(c10, 25),
+        "c10": fmt(q_dim_3 ** 2, 25),
         "gj_arm_labels": {k: v["label"] for k, v in gj_arms.items()},
-        "yukawa_convention_labels": {k: v["label"] for k, v in LR_YUKAWA_CONVENTIONS.items()},
         "bracket_k_R_12_16": brackets,
-        "table_by_yukawa_convention": conventions_out,
+        "table_by_arm": table,
     }
 
 
@@ -1754,30 +2078,67 @@ def _write_markdown_report(out_md: Path, data: dict[str, Any]) -> None:
         f"| `Lambda_EWB` (full desert) | `{mu['mb_msbar_mb_gev'][:9]}` | `{mu['mb_rel_pct_vs_pdg'][:8]}%` | `{mu['charm_arms']['c10_eq_qDim3_sq']['mc_msbar_mc_gev'][:9]}` | `{mu['charm_arms']['c10_eq_qDim3_sq']['mc_rel_pct_vs_pdg'][:8]}%` | `{mu['ms_msbar_2gev_mev'][:9]}` | `{mu['md_msbar_2gev_mev'][:9]}` |",
         "",
         "The `M_4C`, `M_R` and `Lambda_EWB` rows above are legacy arms: SM-only running from the boundary, no left–right stage "
-        "(`k in [6, 8]` is F19, `k_R = 14` is F2, both Fit/display).",
+        "(`k in [6, 8]` is F19, `k_R = 14` is F2, both Fit/display). Sections 1–2 are a legacy display at the retired "
+        "`alpha_s` threshold seeds `(3/4, 12/5) m_tau(q_0)`, kept for downstream consumers of this witness.",
         "",
-        "## 3. Left–Right Stage: b–τ, GJ and the Premise-B Charm Lock at `M_U = Lambda_EWB` (`selected = none`)",
+        "## 2b. Self-Consistent `alpha_s` Thresholds (owner card 2026-12-26, `selected = none`)",
+        "",
+        "Each arm's `alpha_s(M_Z(q_0))` uses that arm's own `m_c(m_c)`, `m_b(m_b)` as heavy-flavour thresholds: the fixed "
+        "point of `G(alpha) = alpha_up(m_c(alpha), m_b(alpha))`, residual `<= 1e-12`, sampled `|G'|` recorded per arm. "
+        "Legacy arms, bracket over the five boundary scales:",
+        "",
+        "| sector | `c_10` | fixed points | `alpha_s(M_Z)*` | max `abs(G')` | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV |",
+        "|---|---|---:|---|---:|---|---|---|",
+    ]
+    fpb = data["alpha_s_threshold_fixed_point"]["legacy_arm_brackets_over_5_thresholds"]
+
+    def _b(br: Any, n: int) -> str:
+        return f"[{br[0][:n]}, {br[1][:n]}]" if br else "–"
+
+    for sec_key, per_c10 in fpb.items():
+        for c10_key, g in per_c10.items():
+            if "alpha_s_MZ_star" not in g:
+                lines.append(f"| `{sec_key}` | `{c10_key}` | {g['n_fixed_points']} | no admissible fixed point | – | – | – | – |")
+                continue
+            lines.append(
+                f"| `{sec_key}` | `{c10_key}` | {g['n_fixed_points']} | `{_b(g['alpha_s_MZ_star'], 7)}` | "
+                f"`{g['max_abs_G_prime_sampled'][:6]}` | `{_b(g['mb_msbar_mb_gev'], 5)}` | `{_b(g['mc_msbar_mc_gev'], 5)}` | "
+                f"`{_b(g['ms_msbar_2gev_mev'], 5)}` |"
+            )
+    lines += [
+        "",
+        "## 3. Left–Right Bidoublet Stage: b–τ, GJ and the Premise-B Charm Lock at `M_U = Lambda_EWB` (`selected = none`)",
         "",
         "Implements P2 as restated in PR #15476: `y_b = y_tau` at `M_U = Lambda_EWB(q_0)`; `G_3221` running "
-        "`M_U -> M_R(k_R)` with `b = (7/5, -7/3, -7)`, `b_BL = 7`; SM (`N_H = 2`) below; P1 `y_t(M_R(k_R)) = g_U(k_R)`. "
-        "`k_R` is a free named integer (F2); the bracket is `k_R in {12..16}`, the full admissible table is in the witness. "
-        "The left–right Yukawa β-functions are not given by QOU: `Y_SM` and `Y_BD` are named conventions. No arm is selected.",
+        "`M_U -> M_R(k_R)`; P1 `y_t(M_R(k_R)) = g_U(k_R)`. Left–right Yukawa betas derived from QOU content (complex "
+        "bidoublet, chi doublets, `s = 0`, `y_nu = 0`): `(c_self, c_btau, c_ct) = (5, 4, 2)` plus the strange mixing term "
+        "`6 X y_t^2`. The conventions `Y_SM`, `Y_BD` are dropped. Matching below `M_R`: BD-1 (one doublet light, `N_H = 1`) "
+        "and BD-III (both light, type III). Gauge content: chi doublets `(1,1,0)` and Delta triplets `(1,0,1)` at "
+        "`f = 0`. Every row is at its own `alpha_s` threshold fixed point. `m_d` is incomplete (omits the `y_u` term). "
+        "Open choices are listed in the witness. No arm is selected.",
         "",
     ]
     lr = data["lr_stage_bottom_tau_at_MU_family"]
-    for conv_key, conv in lr["table_by_yukawa_convention"].items():
-        lines.append(f"### Yukawa convention `{conv_key}` — {conv['label']}")
+    for arm_key, arm in lr["table_by_arm"].items():
+        lines.append(f"### `{arm_key}`")
         lines.append("")
-        lines.append("| `k_R` | `m_b(m_b)` GeV | GJ arm | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_d(2 GeV)` MeV |")
-        lines.append("|---:|---:|---|---:|---:|---:|")
+        lines.append(f"{arm['matching']}; gauge content {arm['gauge_content']}.")
+        lines.append("")
+        lines.append("| `k_R` | GJ arm | `alpha_s(M_Z)*` | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_t^pole` GeV |")
+        lines.append("|---:|---|---:|---:|---:|---:|---:|")
         for k_r in K_R_BRACKET:
-            row = conv["rows_by_k_R"][str(k_r)]
+            row = arm["rows_by_k_R"][str(k_r)]
             tag = " (Fit/display, F2)" if k_r == K_R_F2_DISPLAY else ""
-            for gj_key, gj in row["gj_arms"].items():
-                mc_txt = gj["mc_msbar_mc_gev"][:7] if gj["mc_msbar_mc_gev"] else "no converged result"
+            for gj_key, f in row["gj_arms"].items():
+                if f["status"] != "fixed point":
+                    lines.append(f"| `{k_r}`{tag} | `{gj_key}` | no result | – | – | – | – |")
+                    continue
+                o = f["outputs_at_fixed_point"]
+                edge = " (edge)" if f.get("edge") else ""
                 lines.append(
-                    f"| `{k_r}`{tag} | `{row['mb_msbar_mb_gev'][:7]}` | `{gj_key}` | `{mc_txt}` | "
-                    f"`{gj['ms_msbar_2gev_mev'][:7]}` | `{gj['md_msbar_2gev_mev'][:6]}` |"
+                    f"| `{k_r}`{tag} | `{gj_key}` | `{f['alpha_s_MZ_star'][:7]}` | `{f['mb_threshold_gev'][:6]}` | "
+                    f"`{f['mc_threshold_gev'][:6]}`{edge} | `{o['ms_msbar_2gev_mev'][:6]}` | "
+                    f"`{o['mt_pole_1loop_yuk_gbgs2_gev'][:7]}` |"
                 )
         lines.append("")
     lines.append(
@@ -1824,51 +2185,7 @@ def main() -> int:
     top_bare_nh2 = _evaluate_top_sector(scales, scales["as_mz_bare_mid"], 2)
     top_muon_nh2 = _evaluate_top_sector(scales_muon, scales_muon["as_mz_typeb_mid"], 2)
 
-    # Compute exact closed-form top-Yukawa integrals I_t(mu_t0, mu_thr) for each unification threshold
-    mz_gev = scales["mz_gev"]
-    mu_t0_gev = scales["v_ew_gev"] / mp.sqrt(two)
-    as5_mut0 = _alpha_s_at_scale_2loop_exact(mu_t0_gev, mz_gev, scales["as_mz_typeb_mid"], 5)
-    as6_mut0 = one / _cks_2loop_upward_match_u(one / as5_mut0)
-    g3_mut0 = mp.sqrt(mp.mpf(4) * mp.pi * as6_mut0)
-    eight_pi2 = mp.mpf(8) * (mp.pi ** 2)
-
-    def _top_it_to_scale(mu_hi_gev: mp.mpf, yt_t0_val: mp.mpf, nh_v: int) -> mp.mpf:
-        """Exact closed-form integral (1 / (16 pi^2)) int_{mu_t0}^{mu_hi} y_t^2 d ln mu along the
-        trajectory passing through y_t(mu_t0) = yt_t0_val via Bernoulli inversion u_hi = F * u_lo - I_F."""
-        t_span = mp.log(mu_hi_gev / mu_t0_gev)
-        b3_v = -mp.mpf(7)
-        b2_v = -mp.mpf(3) if nh_v == 2 else -mp.mpf(19) / mp.mpf(6)
-        b1_v = mp.mpf(21) / mp.mpf(5) if nh_v == 2 else mp.mpf(41) / mp.mpf(10)
-        g3_hi = g3_mut0 / mp.sqrt(one - (b3_v * (g3_mut0 ** 2) / eight_pi2) * t_span)
-        g2_hi = scales["g2_mz"] / mp.sqrt(
-            one - (b2_v * (scales["g2_mz"] ** 2) / eight_pi2) * mp.log(mu_hi_gev / mz_gev)
-        )
-        g1_hi = scales["g1_mz"] / mp.sqrt(
-            one - (b1_v * (scales["g1_mz"] ** 2) / eight_pi2) * mp.log(mu_hi_gev / mz_gev)
-        )
-        bern_factors = _bernoulli_top_yukawa_1loop_closed_form(
-            one,
-            g3_hi,
-            g2_hi,
-            g1_hi,
-            t_span,
-            b3_v,
-            b2_v,
-            b1_v,
-            mp.mpf(8),
-            mp.mpf(9) / mp.mpf(4),
-            mp.mpf(17) / mp.mpf(20),
-        )
-        u_lo_val = one / (yt_t0_val ** 2)
-        u_hi_val = bern_factors["F"] * u_lo_val - bern_factors["I_F"]
-        if u_hi_val <= mp.mpf(0):
-            # Above the Landau pole of a desert trajectory, fall back to the direct UV boundary integral
-            return bern_factors["top_yukawa_integral"]
-        yt_hi_val = one / mp.sqrt(u_hi_val)
-        return (two / mp.mpf(9)) * mp.log(
-            yt_hi_val * mp.sqrt(bern_factors["F"]) / yt_t0_val
-        )
-
+    # Exact closed-form top-Yukawa integrals I_t(mu_t0, mu_thr) for each unification threshold (legacy display)
     yt_mut0_ref = mp.mpf(top_tb_nh2["arms"]["yt_MR_eq_gU"]["yt_mut0_1loop_bernoulli"])
     yt_mut0_nh1 = mp.mpf(top_tb_nh1["arms"]["yt_MR_eq_gU"]["yt_mut0_1loop_bernoulli"])
 
@@ -1879,11 +2196,12 @@ def main() -> int:
         "MR_LeftRight_Sweedler_k14": scales["mr_sweedler_k14_gev"],
         "MU_Lambda_EWB_cubic": scales["mu_lambda_ewb_gev"],
     }
+    as_tb_seed = scales["as_mz_typeb_mid"]
     top_it_nh2 = {
-        k: _top_it_to_scale(v, yt_mut0_ref, 2) for k, v in thr_scale_map.items()
+        k: _top_it_to_scale(scales, as_tb_seed, v, yt_mut0_ref, 2) for k, v in thr_scale_map.items()
     }
     top_it_nh1 = {
-        k: _top_it_to_scale(v, yt_mut0_nh1, 1) for k, v in thr_scale_map.items()
+        k: _top_it_to_scale(scales, as_tb_seed, v, yt_mut0_nh1, 1) for k, v in thr_scale_map.items()
     }
 
     bc_tb_nh2 = _evaluate_bottom_charm_and_georgi_jarlskog_sector(
@@ -1917,18 +2235,95 @@ def main() -> int:
         1,
     )
 
-    # Left-right stage family (b-tau, GJ, premise-B charm lock at M_U = Lambda_EWB; k_R free, selected = none)
-    k_r_admissible = [
-        k for k in range(1, 64)
-        if scales["mz_gev"] * (scales["u0_sweedler"] ** (-k)) < scales["mu_lambda_ewb_gev"]
-    ]
-    lr_family = _evaluate_lr_stage_bottom_tau_at_mu_family(
+    # Self-consistent alpha_s thresholds for the legacy SM-only arms (owner card 2026-12-26): each
+    # (sector, threshold, c10) arm gets its own alpha* with m_c^thr = m_c(m_c), m_b^thr = m_b(m_b) of that arm.
+    legacy_sectors = {
+        "type_b_alpha_s_mid__type_b_leptons__NH2": (
+            2, scales["mmu_typeb_mev"], scales["mtau_typeb_mev"], scales["lam3_typeb_mev"], scales["as_mz_typeb_mid"]
+        ),
+        "bare_alpha_s_mid__bare_leptons__NH2": (
+            2, scales["mmu_bare_mev"], scales["mtau_bare_mev"], scales["mu_cell_bare_mev"], scales["as_mz_bare_mid"]
+        ),
+        "type_b_alpha_s_mid__type_b_leptons__NH1": (
+            1, scales["mmu_typeb_mev"], scales["mtau_typeb_mev"], scales["lam3_typeb_mev"], scales["as_mz_typeb_mid"]
+        ),
+    }
+    c10_labels = ("c10_eq_qDim3_sq", "c10_eq_classical_9", "c10_eq_qOctet_qDim3_sq_minus_1", "c10_eq_bare_qDim3_single")
+
+    def _legacy_masses_at(alpha: mp.mpf, sector: str, thr: str, c10: str) -> dict[str, Any]:
+        nh_v, mmu_v, mtau_v, _lam, _a0 = legacy_sectors[sector]
+        yt_v = _yt_mut0_from_mr_gu(scales, alpha, nh_v)
+        it_v = {thr: _top_it_to_scale(scales, alpha, thr_scale_map[thr], yt_v, nh_v)}
+        sec = _evaluate_bottom_charm_and_georgi_jarlskog_sector(
+            scales, alpha, m_e_mev, mmu_v, mtau_v, yt_v, it_v, nh_v,
+            only_threshold=thr, only_c10=c10, mc_steps=LR_MC_FIXED_POINT_STEPS,
+        )
+        row = sec["thresholds"][thr]
+        ch = row["charm_arms"][c10]
+        converged = mp.mpf(ch["msbar_fixed_point_residual_gev"]) < mp.mpf(10) ** LR_MC_RESIDUAL_EXPONENT
+        return {
+            "mc_gev": mp.mpf(ch["mc_msbar_mc_gev"]) if converged else None,
+            "mb_gev": mp.mpf(row["mb_msbar_mb_gev"]),
+            "mb_msbar_mb_gev": row["mb_msbar_mb_gev"][:27],
+            "mc_msbar_mc_gev": ch["mc_msbar_mc_gev"][:27],
+            "ms_msbar_2gev_mev": row["ms_msbar_2gev_mev"][:27],
+            "md_msbar_2gev_mev": row["md_msbar_2gev_mev"][:27],
+        }
+
+    legacy_fp: dict[str, Any] = {}
+    for sec_key, (_nh, _mmu, _mtau, lam_v, a0_v) in legacy_sectors.items():
+        legacy_fp[sec_key] = {}
+        for thr in thr_scale_map:
+            legacy_fp[sec_key][thr] = {
+                c10: _alpha_s_threshold_fixed_point(
+                    lam_v, scales["mz_gev"], a0_v, lambda a, s_=sec_key, t_=thr, c_=c10: _legacy_masses_at(a, s_, t_, c_)
+                )
+                for c10 in c10_labels
+            }
+
+    def _legacy_group_bracket(sec_key: str, c10: str) -> dict[str, Any]:
+        fps = [legacy_fp[sec_key][thr][c10] for thr in thr_scale_map]
+        ok = [f for f in fps if f["status"] == "fixed point"]
+        if not ok:
+            return {"n_fixed_points": f"0/{len(fps)}", "status": "no admissible fixed point", "reason": fps[0].get("reason")}
+
+        def _br(getter: Any) -> list[str]:
+            vals = [mp.mpf(getter(f)) for f in ok]
+            return [fmt(min(vals), 25), fmt(max(vals), 25)]
+
+        return {
+            "n_fixed_points": f"{len(ok)}/{len(fps)}",
+            "alpha_s_MZ_star": _br(lambda f: f["alpha_s_MZ_star"]),
+            "max_abs_G_prime_sampled": fmt(max(mp.mpf(f["max_abs_G_prime_sampled"]) for f in ok), 12),
+            "mb_msbar_mb_gev": _br(lambda f: f["mb_threshold_gev"]),
+            "mc_msbar_mc_gev": _br(lambda f: f["mc_threshold_gev"]),
+            "ms_msbar_2gev_mev": _br(lambda f: f["outputs_at_fixed_point"]["ms_msbar_2gev_mev"]),
+        }
+
+    legacy_fp_summary = {sk: {c: _legacy_group_bracket(sk, c) for c in c10_labels} for sk in legacy_sectors}
+
+    # Left-right bidoublet family (b-tau, GJ, premise-B charm lock at M_U = Lambda_EWB; k_R free; each arm at
+    # its own alpha_s threshold fixed point; selected = none)
+    lr_family = _evaluate_lr_bidoublet_family(
         scales,
-        scales["as_mz_typeb_mid"],
         m_e_mev,
         scales["mmu_typeb_mev"],
         scales["mtau_typeb_mev"],
-        k_r_admissible,
+        K_R_BRACKET,
+    )
+
+    all_fp = [f for sec in legacy_fp.values() for thr in sec.values() for f in thr.values()]
+    all_fp += [
+        f for arm in lr_family["table_by_arm"].values() for row in arm["rows_by_k_R"].values()
+        for f in row["gj_arms"].values()
+    ]
+    fp_ok = [f for f in all_fp if f["status"] == "fixed point"]
+    max_fp_residual = max(mp.mpf(f["residual_abs_G_minus_alpha"]) for f in fp_ok)
+    max_fp_gprime = max(mp.mpf(f["max_abs_G_prime_sampled"]) for f in fp_ok)
+    alpha_star_all = [mp.mpf(f["alpha_s_MZ_star"]) for f in fp_ok]
+    yt_helper_defect = mp.fabs(
+        _yt_mut0_from_mr_gu(scales, scales["as_mz_typeb_mid"], 2)
+        - mp.mpf(top_tb_nh2["arms"]["yt_MR_eq_gU"]["yt_mut0_1loop_bernoulli"])
     )
 
     # Proton-vs-muon anchor shift on m_t^(pole)
@@ -1990,6 +2385,25 @@ def main() -> int:
             "tolerance": "1.5",
             "source": "Pendleton-Ross (1981) / Hill (1981) UV-to-IR fractional spread compression across [g_U, 2 g_U] at Lambda_EWB(q_0)",
         },
+        {
+            "name": "alpha_s_threshold_fixed_points_residual_and_contraction",
+            "computed": fmt(max_fp_residual, 6),
+            "expected": "0",
+            "passed": max_fp_residual <= mp.mpf(10) ** FP_RESIDUAL_EXPONENT and max_fp_gprime < one,
+            "tolerance": "1e-12",
+            "source": (
+                f"{len(fp_ok)} of {len(all_fp)} arms reach |G(alpha*) - alpha*| <= 1e-12 with sampled max |G'| = "
+                f"{mp.nstr(max_fp_gprime, 4)} (self-consistent thresholds m_q(m_q), F2-as-seeds); the rest are no result"
+            ),
+        },
+        {
+            "name": "fixed_point_top_helper_reproduces_legacy_top_arm",
+            "computed": fmt(yt_helper_defect, 6),
+            "expected": "0",
+            "passed": yt_helper_defect < ten ** (-84),
+            "tolerance": "1e-84",
+            "source": "_yt_mut0_from_mr_gu at the legacy seed alpha equals top_sector_arms yt_MR_eq_gU yt_mut0_1loop_bernoulli",
+        },
     ]
 
     # Comparison block (owner card 2026-12-18, "Fixes, citations and restatements"): the PDG
@@ -2020,16 +2434,19 @@ def main() -> int:
             "source": "Integer 3-hop (k=6) and 4-hop (k=8) Pati-Salam thresholds simultaneously bracket PDG m_b(m_b), m_c(m_c), and m_s(2 GeV), with geometric half-step k=7 = sqrt(M_Z M_R) landing m_c(m_c) = 1.2757 GeV (+0.21%, +0.59 sigma), m_b(m_b) = 4.106 GeV (-1.84%), m_s(2 GeV) = 95.84 MeV (+2.50%)",
         },
     ]
-    # Left-right family vs PDG: descriptive only, selects nothing (no arm, no k_R, no convention).
-    lr_mb_br = lr_family["bracket_k_R_12_16"]["Y_SM"]["mb_msbar_mb_gev"]
+    # Left-right bidoublet family vs PDG: descriptive only, selects nothing (no arm, no k_R, no matching).
+    lr_br = lr_family["bracket_k_R_12_16"]
+    lr_mb_vals = [
+        mp.mpf(x) for arm in lr_br.values() for gj in arm.values() if gj["mb_msbar_mb_gev"] for x in gj["mb_msbar_mb_gev"]
+    ]
     comparison_checks.append(
         {
-            "name": "lr_stage_bottom_tau_at_MU_mb_bracket_k_R_12_16_vs_pdg",
-            "computed": f"[{lr_mb_br[0][:12]}, {lr_mb_br[1][:12]}]",
+            "name": "lr_bidoublet_bottom_tau_at_MU_mb_range_all_arms_k_R_12_16_vs_pdg",
+            "computed": f"[{mp.nstr(min(lr_mb_vals), 6)}, {mp.nstr(max(lr_mb_vals), 6)}]",
             "expected": COMPARISON_BOUNDARY["pdg2024_mb_msbar_gev"],
-            "within_stated_window": mp.mpf(lr_mb_br[0]) <= pdg_mb <= mp.mpf(lr_mb_br[1]),
-            "tolerance": "bracket",
-            "source": "Left-right stage family, Yukawa convention Y_SM, k_R in {12..16}: descriptive comparison only; no arm, k_R or convention is selected by it",
+            "within_stated_window": min(lr_mb_vals) <= pdg_mb <= max(lr_mb_vals),
+            "tolerance": "range over all arms",
+            "source": "Left-right bidoublet family (BD-1, BD-III; both gauge contents; four GJ arms; k_R in {12..16}; each at its own alpha_s fixed point): descriptive comparison only; nothing is selected by it",
         }
     )
     for c in comparison_checks:
@@ -2081,19 +2498,50 @@ def main() -> int:
             "alpha_s_MZ_bare_2loop_85dps": fmt(scales["as_mz_bare_2l"], OUT_DPS),
             "alpha_s_MZ_bare_4loop_85dps": fmt(scales["as_mz_bare_4l"], OUT_DPS),
             "alpha_s_MZ_bare_midpoint_85dps": fmt(scales["as_mz_bare_mid"], OUT_DPS),
+            "alpha_s_MZ_status": (
+                "legacy display at the retired seed thresholds (3/4, 12/5) m_tau(q_0); the model alpha_s(M_Z) is per arm, "
+                "see alpha_s_threshold_fixed_point"
+            ),
             "proton_vs_muon_anchor_mt_shift_GeV": fmt(anchor_shift_mt_gev, 25),
         },
         "top_sector_arms": {
             "selected": "none",
+            "alpha_s_status": "legacy display at the retired seed thresholds (see alpha_s_threshold_fixed_point)",
             "type_b_alpha_s_mid__NH2": top_tb_nh2,
             "type_b_alpha_s_mid__NH1": top_tb_nh1,
             "bare_alpha_s_mid__NH2": top_bare_nh2,
         },
         "bottom_charm_georgi_jarlskog_arms": {
             "selected": "none",
+            "alpha_s_status": (
+                "legacy display at the retired seed thresholds; the same arms at their own self-consistent thresholds "
+                "are in alpha_s_threshold_fixed_point.legacy_arms"
+            ),
             "type_b_alpha_s_mid__type_b_leptons__NH2": bc_tb_nh2,
             "bare_alpha_s_mid__bare_leptons__NH2": bc_bare_nh2,
             "type_b_alpha_s_mid__type_b_leptons__NH1": bc_tb_nh1,
+        },
+        "alpha_s_threshold_fixed_point": {
+            "selected": "none",
+            "owner_card": "2026-12-26, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMKkvGmvtkgLCsnoRqnCGQ27 (Both fixes, one PR)",
+            "rule": (
+                "each arm's alpha_s(M_Z(q_0)) uses that arm's own m_c(m_c), m_b(m_b) as heavy-flavour thresholds: "
+                "fixed point of G(alpha) = alpha_up(m_c(alpha), m_b(alpha)), secant iteration, residual <= 1e-12; "
+                "rank-1 factorisation => fixed points of the threshold map <-> roots of G - alpha (F2-as-seeds)"
+            ),
+            "legacy_display": (
+                "qou_derived_scales_and_couplings alpha_s_MZ_*_85dps, top_sector_arms and bottom_charm_georgi_jarlskog_arms "
+                "still use the retired seeds (3/4) m_tau(q_0), (12/5) m_tau(q_0); they are kept unchanged ONLY as a "
+                "labelled legacy display for the downstream witnesses that read those keys. The model values are here"
+            ),
+            "n_arms": len(all_fp),
+            "n_fixed_points": len(fp_ok),
+            "alpha_s_MZ_star_range_all_fixed_points": [fmt(min(alpha_star_all), 25), fmt(max(alpha_star_all), 25)],
+            "max_residual_abs_G_minus_alpha": fmt(max_fp_residual, 6),
+            "max_abs_G_prime_sampled_all_arms": fmt(max_fp_gprime, 12),
+            "legacy_arm_brackets_over_5_thresholds": legacy_fp_summary,
+            "legacy_arms": legacy_fp,
+            "lr_bidoublet_arms": "see lr_stage_bottom_tau_at_MU_family (every row carries its own fixed-point record)",
         },
         "lr_stage_bottom_tau_at_MU_family": lr_family,
         "named_underived_choices_alpha_s": ALPHA_S_NAMED_CHOICES,
@@ -2119,8 +2567,9 @@ def main() -> int:
             "gauge-Yukawa Bernoulli-Hill infrared focusing for m_t, 5-bar y_b = y_tau unification for m_b, "
             "trace-free B - L Georgi-Jarlskog adjoint-45 Clebsch ratios (y_mu = 3 y_s, y_d = 3 y_e) for "
             "(m_s, m_d), and bilinear 10 x 10 [3]_{q_0} quadratic charm step for m_c across pre-existing "
-            "QOU derived chiral thresholds (selected = none), plus the left-right-stage family with b-tau, GJ "
-            "and the premise-B charm lock at Lambda_EWB and k_R free (F2), selected = none."
+            "QOU derived chiral thresholds (selected = none), plus the left-right-stage bidoublet family with b-tau, "
+            "GJ and the premise-B charm lock at Lambda_EWB and k_R free (F2); alpha_s thresholds at each arm's own "
+            "m_c(m_c), m_b(m_b) (self-consistent fixed point); selected = none."
         )
         wb.set_content_block("prop:heavy-quark-pendleton-ross-georgi-jarlskog")
         wb.add_parameter("work_dps", WORK_DPS)

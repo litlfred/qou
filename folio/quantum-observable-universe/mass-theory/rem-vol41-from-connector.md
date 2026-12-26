@@ -90,8 +90,11 @@ to the knot.
   $\rho(\tau e^{-1}) = R^{2}(R^{3}L)R^{-2}$ has trace $5$, so it is Anosov
   and its bundle is hyperbolic ([connector monodromies](#prop:lepton-connector-monodromy));
   the tau–muon connector is $\tau\mu^{-1} = \sigma_0^{2}$, sent to the
-  parabolic $R^{2}$ (trace $2$), whose bundle has no volume. Whether the
-  mass of the $\tau$ reads the volume of the $\tau e^{-1}$ bundle, as the
-  muon reads $\mathrm{Vol}(4_1)$, is open.
+  parabolic $R^{2}$ (trace $2$), whose bundle has no volume. The mass of
+  the $\tau$ does not read the volume of the $\tau e^{-1}$ bundle as the
+  muon reads $\mathrm{Vol}(4_1)$: the same rule would force
+  $m_\tau \le 2\,m_\mu$, far below the measured ratio. Why the muon
+  reads a volume and the $\tau$ does not is open.
 
-No measured value and no $q_0$ enter any step above.
+No $q_0$ enters any step above, and no measured value except in the
+comparison for the $\tau$.
