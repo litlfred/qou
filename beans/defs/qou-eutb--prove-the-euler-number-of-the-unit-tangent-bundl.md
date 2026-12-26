@@ -32,3 +32,12 @@ Measured against Radó PR #19785 (branch claude/rado-package-2026-12-26). The ga
 4. **Scope of Radó.** It covers compact connected Riemann surfaces. Going from a smooth oriented surface to a complex structure (isothermal coordinates) is a further theorem in neither package.
 
 The block lem:unit-tangent-euler-number is already restated for triangulated surfaces and proved (owner card 2026-12-23), so this bean tracks only the smooth-surface extension.
+
+## Route A progress, 2026-12-26 15:45Z
+
+Owner/coordinator: route A (Radó triangulation → oriented combinatorial surface, inside the v4.32 package, no new definitions). Branch `claude/rado-closed-surface-2026-12-26` (from Radó PR #19785 head).
+
+- Step 1 done (8c8c052cd9): `Rado/FanEdges.lean` — in a coned cell each spoke lies in exactly two faces, each rim edge in one. Sorry-free, standard axioms.
+- Step 2, open: each segment of the `CellStructure` is a boundary sector of exactly two cell sides. Measured obstacles: the abstract `CellStructure` axioms do not say open cells are open in X, and Mathlib has no invariance of domain or Brouwer, so the abstract route needs "an embedded closed disc does not separate the plane" (not in Schoenflies-lean either; it has arc non-separation). The construction route (`ChartCells.chart_cells`: cells are insides of cycles, disjoint, union = open disc minus in-segments) gives openness for free, but needs a local crosscut argument at an interior point of each segment, and a cross-chart match for segments on a chart circle (inside side from chart m, outside side from another chart, after the deduplication in `GlobalCells`). Estimate: multi-day Lean, ~1–2k lines.
+- Step 3, open: vertex links are single cycles; coherent orientation from the complex charts.
+- Step 4, open: port OrientedTriangulation + the V − E + F tangent-degree theorem (qou cone: 135 modules, ~10.6k lines) to v4.32, or wait for the toolchain bump (PR 16027, parked).
