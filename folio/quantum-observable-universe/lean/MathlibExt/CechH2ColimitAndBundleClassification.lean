@@ -733,28 +733,42 @@ noncomputable instance instAddCommGroup : AddCommGroup (CechH2Colim X A) where
     have hL : (p.1.inter q.1).inter r.1 ≤ 𝒵 := OpenCoverPreorder.le_inter_left _ _
     have hR : p.1.inter (q.1.inter r.1) ≤ 𝒵 := OpenCoverPreorder.le_inter_right _ _
     refine ⟨𝒵, hL, hR, ?_⟩
-    dsimp only [rawAdd]
-    simp only [map_add, ← AddMonoidHom.comp_apply, ← cechH2Transition_trans]
+    change cechH2Transition hL
+        (cechH2Transition (OpenCoverPreorder.le_inter_left (p.1.inter q.1) r.1)
+            (cechH2Transition (OpenCoverPreorder.le_inter_left p.1 q.1) p.2 +
+              cechH2Transition (OpenCoverPreorder.le_inter_right p.1 q.1) q.2) +
+          cechH2Transition (OpenCoverPreorder.le_inter_right (p.1.inter q.1) r.1) r.2) =
+      cechH2Transition hR
+        (cechH2Transition (OpenCoverPreorder.le_inter_left p.1 (q.1.inter r.1)) p.2 +
+          cechH2Transition (OpenCoverPreorder.le_inter_right p.1 (q.1.inter r.1))
+            (cechH2Transition (OpenCoverPreorder.le_inter_left q.1 r.1) q.2 +
+              cechH2Transition (OpenCoverPreorder.le_inter_right q.1 r.1) r.2))
+    simp only [map_add, cechH2Transition_apply_trans]
     exact add_assoc _ _ _
   zero_add a := by
     refine Quotient.inductionOn a fun p => Quotient.sound ?_
     refine ⟨(OpenCoverPreorder.topCover X).inter p.1, le_rfl,
       OpenCoverPreorder.le_inter_right _ _, ?_⟩
     dsimp only [rawAdd]
-    rw [map_zero, zero_add, cechH2Transition_refl, AddMonoidHom.id_apply]
+    rw [map_zero, zero_add, cechH2Transition_refl]
+    rfl
   add_zero a := by
     refine Quotient.inductionOn a fun p => Quotient.sound ?_
     refine ⟨p.1.inter (OpenCoverPreorder.topCover X), le_rfl,
       OpenCoverPreorder.le_inter_left _ _, ?_⟩
     dsimp only [rawAdd]
-    rw [map_zero, add_zero, cechH2Transition_refl, AddMonoidHom.id_apply]
+    rw [map_zero, add_zero, cechH2Transition_refl]
+    rfl
   neg_add_cancel a := by
     refine Quotient.inductionOn a fun p => Quotient.sound ?_
     let 𝒵 := (p.1.inter p.1).inter (OpenCoverPreorder.topCover X)
     have hL : p.1.inter p.1 ≤ 𝒵 := OpenCoverPreorder.le_inter_left _ _
     have hR : OpenCoverPreorder.topCover X ≤ 𝒵 := OpenCoverPreorder.le_inter_right _ _
     refine ⟨𝒵, hL, hR, ?_⟩
-    dsimp only [rawAdd]
+    change cechH2Transition hL
+        (cechH2Transition (OpenCoverPreorder.le_inter_left p.1 p.1) (-p.2) +
+          cechH2Transition (OpenCoverPreorder.le_inter_right p.1 p.1) p.2) =
+      cechH2Transition hR 0
     rw [map_zero, map_add, map_neg, map_neg,
       cechH2Transition_apply_trans (OpenCoverPreorder.le_inter_left p.1 p.1) hL p.2]
     exact neg_add_cancel _
@@ -762,7 +776,12 @@ noncomputable instance instAddCommGroup : AddCommGroup (CechH2Colim X A) where
     refine Quotient.inductionOn₂ a b fun p q => Quotient.sound ?_
     let 𝒵 := (p.1.inter q.1).inter (q.1.inter p.1)
     refine ⟨𝒵, OpenCoverPreorder.le_inter_left _ _, OpenCoverPreorder.le_inter_right _ _, ?_⟩
-    dsimp only [rawAdd]
+    change cechH2Transition (OpenCoverPreorder.le_inter_left (p.1.inter q.1) (q.1.inter p.1))
+        (cechH2Transition (OpenCoverPreorder.le_inter_left p.1 q.1) p.2 +
+          cechH2Transition (OpenCoverPreorder.le_inter_right p.1 q.1) q.2) =
+      cechH2Transition (OpenCoverPreorder.le_inter_right (p.1.inter q.1) (q.1.inter p.1))
+        (cechH2Transition (OpenCoverPreorder.le_inter_left q.1 p.1) q.2 +
+          cechH2Transition (OpenCoverPreorder.le_inter_right q.1 p.1) p.2)
     simp only [map_add, cechH2Transition_apply_trans]
     exact add_comm _ _
   sub_eq_add_neg _ _ := rfl
@@ -778,13 +797,14 @@ def ofCover (𝒰 : OpenCoverPreorder X) : CechH2 𝒰.idxFn A →+ CechH2Colim 
   map_add' x y := Quotient.sound
     ⟨𝒰.inter 𝒰, OpenCoverPreorder.le_inter_left 𝒰 𝒰, le_rfl, by
       dsimp only [rawAdd]
-      rw [cechH2Transition_refl, AddMonoidHom.id_apply, map_add]⟩
+      rw [cechH2Transition_refl]
+      exact map_add _ x y⟩
 
 theorem ofCover_transition {𝒰 𝒱 : OpenCoverPreorder X} (h : 𝒰 ≤ 𝒱) :
     (ofCover 𝒱).comp (cechH2Transition (A := A) h) = ofCover 𝒰 := by
   apply AddMonoidHom.ext
   intro x
-  exact Quotient.sound ⟨𝒱, le_rfl, h, by rw [cechH2Transition_refl, AddMonoidHom.id_apply]⟩
+  exact Quotient.sound ⟨𝒱, le_rfl, h, by rw [cechH2Transition_refl]; rfl⟩
 
 /-- Universal property of `CechH2Colim X A`: a compatible family of `AddMonoidHom`s out of
 `Ȟ²(𝒰; A)` descends to a single `AddMonoidHom` on `CechH2Colim X A`. -/
@@ -794,13 +814,14 @@ def desc {M : Type*} [AddCommGroup M]
     CechH2Colim X A →+ M where
   toFun := Quotient.lift (fun p => φ p.1 p.2) (by
     rintro p q ⟨𝒲, hp, hq, heq⟩
-    dsimp only
     rw [← hφ hp, ← hφ hq, AddMonoidHom.comp_apply, AddMonoidHom.comp_apply, heq])
   map_zero' := map_zero (φ (OpenCoverPreorder.topCover X))
   map_add' a b := by
     refine Quotient.inductionOn₂ a b fun p q => ?_
-    change φ (p.1.inter q.1) (rawAdd p q).2 = φ p.1 p.2 + φ q.1 q.2
-    dsimp only [rawAdd]
+    change φ (p.1.inter q.1)
+        (cechH2Transition (OpenCoverPreorder.le_inter_left p.1 q.1) p.2 +
+          cechH2Transition (OpenCoverPreorder.le_inter_right p.1 q.1) q.2) =
+      φ p.1 p.2 + φ q.1 q.2
     rw [map_add, ← AddMonoidHom.comp_apply, hφ, ← AddMonoidHom.comp_apply, hφ]
 
 @[simp] theorem desc_comp_ofCover {M : Type*} [AddCommGroup M]
