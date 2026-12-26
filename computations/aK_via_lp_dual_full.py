@@ -226,7 +226,7 @@ def solve_atom_lp(atom: str) -> dict:
     # `prop:operator-selection-lp`: minimise total weight subject
     # to reproducing the observable. Active (x_λ > 0) blocks are
     # the ones the LP commits to using.
-    t = np.array([abs(c) for c in contribs], dtype=float)
+    t = np.array([abs(c) for c in contribs], dtype=object)  # mpf, not float64 (qou-lpf6)
     # Use contrib as the Gram-like vector: G[i][j] = contrib[i] * δ_ij
     # for the simple block-diagonal LP.
     G = np.diag([abs(c) for c in contribs])
