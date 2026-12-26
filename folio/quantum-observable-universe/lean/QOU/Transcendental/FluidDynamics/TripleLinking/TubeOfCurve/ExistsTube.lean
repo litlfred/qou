@@ -45,8 +45,10 @@ theorem exists_tube {ξ η : ℝ → E3} (sξ : ContDiff ℝ 1 ξ) (pξ : ∀ s,
     have := ((((c 0).sub_const (ξ s₀ 0)).mul_const (N 1 * M 2 - N 2 * M 1)).add (((c 1).sub_const (ξ s₀ 1)).mul_const (N 2 * M 0 - N 0 * M 2))).add
       (((c 2).sub_const (ξ s₀ 2)).mul_const (N 0 * M 1 - N 1 * M 0)) |>.div_const d
     convert this using 1
+    all_goals try (funext x; rfl)
+    all_goals try (funext x; simp only [h, det3, Pi.add_apply, Pi.sub_apply, Pi.mul_apply])
     exact (div_self hd0).symm
-  have sh : HasStrictDerivAt h 1 s₀ := ch.contDiffAt.hasStrictDerivAt' dh le_rfl
+  have sh : HasStrictDerivAt h 1 s₀ := ch.contDiffAt.hasStrictDerivAt' dh one_ne_zero
   let e := (sh.hasStrictFDerivAt_equiv one_ne_zero).toOpenPartialHomeomorph h
   have ec : ∀ s, e s = h s := fun s => rfl
   have h00 : h s₀ = 0 := by simp [h, det3]
@@ -98,8 +100,8 @@ theorem exists_tube {ξ η : ℝ → E3} (sξ : ContDiff ℝ 1 ξ) (pξ : ∀ s,
   have ng : {σ | σ ∈ e.target ∧ e.symm σ ∈ S ∧ ‖ξ (e.symm σ) - ξ s₀‖ < δ / 2} ∈ 𝓝 (0 : ℝ) := by
     have h1 := e.open_target.mem_nhds et
     have h2 := (e.continuousOn_symm.continuousAt h1).eventually (oS.mem_nhds (by rw [e0]; exact ⟨es, h0⟩))
-    have h3 := ((cg.continuousAt h1).sub (continuousAt_const (y := ξ s₀))).norm.eventually (gt_mem_nhds (b := δ / 2) (by
-      simp only [e0, sub_self, norm_zero]; exact half_pos hδ))
+    have h3 := ((cg.continuousAt h1).sub (continuousAt_const (y := ξ s₀))).norm.eventually (eventually_lt_nhds (b := δ / 2) (by
+      simp only [Pi.sub_apply, e0, sub_self, norm_zero]; exact half_pos hδ))
     filter_upwards [h1, h2, h3] with σ a1 a2 a3 using ⟨a1, a2, a3⟩
   obtain ⟨κ, hκ, hκb⟩ := Metric.mem_nhds_iff.1 ng
   have hκ' : ∀ σ ∈ Ioo (-κ) κ, σ ∈ e.target ∧ e.symm σ ∈ S ∧ ‖ξ (e.symm σ) - ξ s₀‖ < δ / 2 := fun σ hσ =>
