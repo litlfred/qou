@@ -12,7 +12,9 @@ export default remark({
     witness: "computations/audits/dimq-regularisation-schemes.witness.json",
     status: "verified",
   },
+  lean: { ref: "qou:QOU.Information.DimqRegularisation.hadamard_eq_neg_six_iff", validation: "not_checked" },
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "lean.ref added (bean qou-fbit, owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM2h6iSGvSPCo2fXBen72Ejh): QOU.Information.DimqRegularisation.hadamard_eq_neg_six_iff, over a field, -(u^-1)^2 = -6 iff 6u^2 = 1 (lean/QOU/InformationTheory/DimqRegularisationIdentities.lean)." },
     {
       kind: "status",
       date: "2026-09-15",

@@ -25,6 +25,7 @@
     "frobenius-hopf-object",
     "conditional-identification"
   ],
+  "leanRef": "qou:QOU.Information.DimqRegularisation.hadamard_eq_neg_six_iff",
   "text": "euler-characteristic-of-the-regular-representation.md",
   "provenance": "authored"
 }

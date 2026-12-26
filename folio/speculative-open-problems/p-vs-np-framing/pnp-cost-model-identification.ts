@@ -15,7 +15,7 @@ export default identification({
     {
       kind: "status",
       date: "2026-12-16",
-      body: "Separated as an explicit kind: 'identification' block per the 2026-12-15 IdentificationBlock ruling (owner-rulings.md:18) and QOU.InformationTheory.ComplexityDictionaryOptions, isolating the physical-to-computational return-model choice from the proved Hecke algebra and formal conjectures.",
+      body: "Separated as an explicit kind: 'identification' block per the 2026-12-15 IdentificationBlock ruling (owner-rulings.md:18) and QOU.InformationTheory.ComplexityDictionaryOptions (retired to fsh-guts 2026-12-26, owner card), isolating the physical-to-computational return-model choice from the proved Hecke algebra and formal conjectures.",
     },
   ],
   tags: ["P-vs-NP", "identification", "cost-model", "BQP", "rung-1b"],
