@@ -1,5 +1,5 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.DegreeIntegral
-import QOU.Transcendental.HyperbolicVolume.Neumann.CompactCusps
+import QOU.Transcendental.HyperbolicVolume.Neumann.CuspConst
 import QOU.Transcendental.HyperbolicVolume.Neumann.DensityOfLift
 import QOU.Transcendental.HyperbolicVolume.Neumann.DensityMulInv
 import QOU.BraidsAndKnots.NeumannFrames.Stabilizer
@@ -59,36 +59,10 @@ theorem exists_integral_sub_eq {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin
     · exact .inr (by rw [mul_neg, h0])
     · exact .inl (by rw [hn, neg_mul_neg, h0])
   -- outside a compact part `u` is constant
-  have hcusp' : ∀ g : SL2C, ∃ (T : ℝ) (e : SL2C), (∃ b : ℂ, b ≠ 0 ∧ ∃ γ ∈ Γ, γ = g * slMk 1 b 0 1 (by simp) * g⁻¹) →
-      ∀ x y t : ℝ, 0 < t → T < t → SameFrame (u (g • ![x, y, t])) e := fun g => by
-    by_cases hg : ∃ b : ℂ, b ≠ 0 ∧ ∃ γ ∈ Γ, γ = g * slMk 1 b 0 1 (by simp) * g⁻¹
-    · obtain ⟨T, e, hT⟩ := hcusp g hg
-      exact ⟨T, e, fun _ => hT⟩
-    · exact ⟨0, 1, fun h1 => (hg h1).elim⟩
-  choose T e hTe using hcusp'
-  obtain ⟨K, hK, hKU, C, hC, hC1, hcase⟩ := exists_compact_cusps h hvol hfree T
-  have hsmulc : ∀ (γ : SL2C), ∀ p ∈ upperHalfSpace, ContinuousAt (fun q => γ • q) p := fun γ p hp => by
-    obtain ⟨M, hM, -⟩ := hasFDerivAt_poincareExt γ p hp
-    refine hM.continuousAt.congr ?_
-    filter_upwards [hopen.mem_nhds hp] with r hr using (mobiusSMul_of_mem hr).symm
-  have hout : ∀ p ∈ upperHalfSpace, (∀ γ : Γ, γ • p ∉ K) → ∃ a ∈ e '' C, ∀ᶠ q in 𝓝 p, SameFrame (u q) a := fun p hp hp' => by
-    rcases hcase p hp with ⟨γ, hγ⟩ | ⟨g, hg, γ, x, y, t, h0, ht, hx⟩
-    · exact (hp' γ hγ).elim
-    · refine ⟨_, mem_image_of_mem _ hg, ?_⟩
-      have h1 : (g⁻¹ * γ : SL2C) • p = ![x, y, t] := by
-        rw [mul_smul, inv_smul_eq_iff]; exact hx
-      have h2 : ContinuousAt (fun q => ((g⁻¹ * γ : SL2C) • q) 2) p := (continuous_apply 2).continuousAt.comp (hsmulc _ p hp)
-      have h3 : T g < ((g⁻¹ * γ : SL2C) • p) 2 := by rw [h1]; exact ht
-      filter_upwards [hopen.mem_nhds hp, continuousAt_const.eventually_lt h2 h3] with q hq h4
-      have h5 : (g⁻¹ * γ : SL2C) • q ∈ upperHalfSpace := hmem _ q hq
-      have h6 := hTe g (hC1 g hg) (((g⁻¹ * γ : SL2C) • q) 0) (((g⁻¹ * γ : SL2C) • q) 1) (((g⁻¹ * γ : SL2C) • q) 2) h5 h4
-      have h7 : (![((g⁻¹ * γ : SL2C) • q) 0, ((g⁻¹ * γ : SL2C) • q) 1, ((g⁻¹ * γ : SL2C) • q) 2] : Fin 3 → ℝ) = (g⁻¹ * γ : SL2C) • q := by
-        funext i; fin_cases i <;> rfl
-      rw [h7, mul_smul, smul_inv_smul] at h6
-      exact (hinv γ γ.2 q hq).symm.trans h6
+  obtain ⟨K, hK, hKU, E, hE, hout⟩ := exists_compact_const h hvol hfree hopen subset_rfl hinv hcusp
   -- the density of `u`
   obtain ⟨κu, hκu⟩ := exists_of_lift hlift density density_of_lift
-  obtain ⟨n, hn⟩ := exists_integral_density hD h hfree hlift hu hinv hK hKU (hC.image e) hout hκu
+  obtain ⟨n, hn⟩ := exists_integral_density hD h hfree hlift hu hinv hK hKU hE hout hκu
   -- the exact form
   choose! b hbl using hs
   choose! c hcl using hlift
