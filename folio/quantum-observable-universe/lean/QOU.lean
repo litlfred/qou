@@ -3042,6 +3042,7 @@ import QOU.Core.ofWeightDecomposition
 import QOU.Core.substrate_radial_coordinate
 import QOU.Core.volume_from_rigidity
 import QOU.Cosmology.F27EpochFreeInvariantsAndCoupledDriftBridge
+import QOU.Cosmology.F27N28EpochFreeJwstDesiBbnBridge
 import QOU.DiscussionReview.EnergyChartRatio
 import QOU.DiscussionReview.FormalGroupTraceAdditive
 import QOU.DiscussionReview.H3SchurElementsBalanced

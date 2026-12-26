@@ -1,0 +1,490 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T09:50:19.465841+00:00",
+  "commitSha": "64ca3de923337106d951076699225bdcf5d11964",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 19 symbolic Stage-T2 identities vanish identically in SymPy"
+    },
+    {
+      "name": "flint_400bit_vs_mpmath_115dps_agreement",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max_rel_diff=1.99492e-113 (< 1e-105 across 26 observables)"
+    },
+    {
+      "name": "analytical_vs_central_difference_elasticities_agreement",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max_fd_diff=1.87125e-71 (< 1e-65 across 9 analytical elasticities)"
+    },
+    {
+      "name": "jwst_and_21cm_ray_slope_lean_brackets_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "R_21/a=1.072704, R_JWST/a=3.4076089, all 4 forbidden-quadrant sign locks verified"
+    },
+    {
+      "name": "f1_electroweak_nv_elasticity_strictly_gt_one",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "E_Nv_tree=4.8993266, E_Nv_cust=4.893395"
+    },
+    {
+      "name": "n28_palatini_curvature_golden_ratio_maximum_and_vacuum_elasticities",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "H0=0.043706209 < 1, E_Kpiv=0.25429824, E_Q=19.185359, E_Scell=17.185359, K_piv(1)=9/8"
+    },
+    {
+      "name": "bbn_unit_invariance_pathway_a1_amplification_and_same_sign_reinforcement",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "E_Dqcd=42.474964 < E_wp=98.328159, E_Xf(fix MPl/mp)=91.803633, E_taun_mp=-590.94295 < 0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 177,
+  "computation": "f27-n28-epoch-free-jwst-desi-bbn",
+  "scriptFile": "f27_n28_epoch_free_jwst_desi_bbn_probe.py",
+  "scriptHash": "6f8ab9d9d0f7",
+  "scriptCommitSha": "64ca3de923337106d951076699225bdcf5d11964",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f27_n28_epoch_free_jwst_desi_bbn_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f27_n28_epoch_free_jwst_desi_bbn_probe.py"
+  },
+  "parameters": {
+    "workDps": "115",
+    "outDps": "85",
+    "flintPrecBits": "400",
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": "0",
+    "selected": "none",
+    "fake_retirements": "0",
+    "measurement_pass_fail_gates": "0"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "precision_config": {
+      "work_dps": 115,
+      "output_dps": 85,
+      "flint_prec_bits": 400,
+      "max_flint_vs_mpmath_rel_diff": "1.9949223e-113",
+      "max_analytical_vs_fd_diff": "1.8712496e-71"
+    },
+    "sympy_stage_t2_verification": {
+      "defects": {
+        "ray_minor_alpha_mu": "0",
+        "ray_minor_alpha_21": "0",
+        "ray_minor_alpha_jwst": "0",
+        "ray_minor_21_jwst": "0",
+        "qbal_2_elasticity_factorization": "0",
+        "qbal_4_elasticity_factorization": "0",
+        "qbal_6_elasticity_factorization": "0",
+        "qbal_8_elasticity_factorization": "0",
+        "n28_kpiv_golden_ratio_deriv": "0",
+        "n28_kpiv_at_golden_ratio_9_over_8": "0",
+        "vacuum_E_Q_cleared": "0",
+        "vacuum_E_Scell_cleared": "0",
+        "vacuum_E_Scell_eq_EQ_minus_2": "0",
+        "desi_clock_alpha_amplification": "0",
+        "desi_clock_mu_amplification": "0",
+        "bbn_unit_invariance_3_4_1": "0",
+        "pathway_a1_amplification_identity": "0",
+        "bbn_yp_cleared_differential": "0",
+        "bbn_yp_benchmark_32_eq_7": "0"
+      },
+      "all_zero_defects": true,
+      "identity_count": 19
+    },
+    "q0_and_jwst_quasar_1d_ray_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "E_alpha_form_c": "6.833390288734193360544731276352070944662032979644731821294198455543376980029429566215",
+      "E_alpha_form_b": "6.833390292973695059778497766946446769496995495283176147802373829103791484774844906255",
+      "E_alpha_form_a": "6.83339029139918299570276775342535638059012171279624592398656136602471207886857455659",
+      "E_p_proton_over_electron": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+      "kappa_hecke_2strand": "9.618740996217626161688931365553114091605648333346071256070618607467491481741261674199",
+      "R_mu_over_alpha": "3.07270396050923628845982186036492094049245319009917130117275652125295439417838146554",
+      "R_21_over_alpha": "1.07270396050923628845982186036492094049245319009917130117275652125295439417838146554",
+      "R_jwst_over_alpha": "3.407608901261717169481673019308280978999980334963453704811671881442265963820860534681",
+      "forbidden_quadrant_ray_checks": [
+        {
+          "u": "+1e-6",
+          "prod_alpha_mu_pos": true,
+          "prod_alpha_21_neg": true,
+          "prod_alpha_jwst_neg": true,
+          "prod_21_jwst_pos": true,
+          "minor_alpha_mu_rel": "0.0"
+        },
+        {
+          "u": "-1e-6",
+          "prod_alpha_mu_pos": true,
+          "prod_alpha_21_neg": true,
+          "prod_alpha_jwst_neg": true,
+          "prod_21_jwst_pos": true,
+          "minor_alpha_mu_rel": "0.0"
+        },
+        {
+          "u": "+1e-4",
+          "prod_alpha_mu_pos": true,
+          "prod_alpha_21_neg": true,
+          "prod_alpha_jwst_neg": true,
+          "prod_21_jwst_pos": true,
+          "minor_alpha_mu_rel": "1.98277e-118"
+        },
+        {
+          "u": "-1e-4",
+          "prod_alpha_mu_pos": true,
+          "prod_alpha_21_neg": true,
+          "prod_alpha_jwst_neg": true,
+          "prod_21_jwst_pos": true,
+          "minor_alpha_mu_rel": "1.98277e-118"
+        }
+      ]
+    },
+    "f1_electroweak_nv_elasticity_85dps": {
+      "E_qbal_2": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+      "E_qbal_4": "0.5153718645570364081722857253597547113276520746251660379886059462923345229171146644683",
+      "E_qbal_6": "1.185793217112059546472034385458325816463760786178014003887425688966442010015392264919",
+      "E_qbal_8": "2.094197778557854301184841091965775629951607307678653647100035972152872325513649581071",
+      "Nv_tree": "262.1001638206669531779374082812828721072645236803336190114713014168223738333388874288",
+      "E_Nv_tree": "4.899326570279360401505814061320246293309218772643624724823156174067787112713092801717",
+      "Nv_custodial_sigma_minus1": "262.4181688586061895574298308804507962939006186318392877808057344166506292676823873398",
+      "E_Nv_custodial_sigma_minus1": "4.893395007840329307672503729064901782160945144841855997376071104192520726245353695435",
+      "E_GF_mp2": "-9.786790015680658615345007458129803564321890289683711994752142208385041452490707390871",
+      "E_v_over_me": "-16.10359039605858032691139090168134662439226228917943426701285957089574724056835665425"
+    },
+    "n28_palatini_curvature_and_vacuum_elasticities_85dps": {
+      "H0_eq_h0_sq": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "E_H_eq_2_kappa_hecke": "19.2374819924352523233778627311062281832112966666921425121412372149349829634825233484",
+      "K_piv_Pal_at_H0": "1.013981399926853780397664531656250641575354776125868177107742502865804213727042042143",
+      "dln_Kpiv_Pal_dH_at_H0": "0.3024488943144758996343257149821360276780225480325983778564526509245683801815817682851",
+      "E_Kpiv_Pal_at_q0": "0.2542982438521150114859809217518768772887806940215943477392113465216859308322886549983",
+      "golden_ratio_q_star": "1.618033988749894848204586834365638117720309179805762862135448622705260462818902449707",
+      "K_piv_Pal_max_at_H_eq_1": "1.125",
+      "Q_gap": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "E_Q_gap": "19.1853589123004907822079407113147651274302927373358045295998106016987145339497252751",
+      "S_cell": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+      "E_S_cell": "17.1853589123004907822079407113147651274302927373358045295998106016987145339497252751",
+      "m_Pq_sq": "0.0001069765722312020690998830254304230528085396803608140739278375168649471506220964232427",
+      "E_m_Pq_sq": "37.3707178246009815644158814226295302548605854746716090591996212033974290678994505502"
+    },
+    "bbn_freezeout_pathway_a1_and_yp_sensitivity_85dps": {
+      "D_qcd_over_mp": "0.002899643880665579286983565434573024314727317563061870825908747829541728714478181727938",
+      "E_D_qcd_over_mp": "42.4749639848705046467557254622124563664225933333842850242824744298699659269650466968",
+      "D_em_over_mp": "0.001509432862725908376028909266737838845953037482329205543123563505573377548607033389872",
+      "E_D_em_over_mp": "-8.950986280736066902840659106329565649952728316416215769911328706712526871492485096942",
+      "w_p_Delta_m_np_over_mp": "0.00137845716385559407634302522930988394724167001893606163694301053048456865903638583898",
+      "E_wp_Delta_m_np_over_mp": "98.32815927677689345879919743656757955730926171888488982358860765581928010928728183114",
+      "W0_Delta_m_np_over_me": "2.531057806616670801082694916225910102733593943778361618832426591554111214528111711252",
+      "E_W0_Delta_m_np_over_me": "77.33117387287798382421530280582133115075605428486359955919967698073101214247357148146",
+      "E_Xf_fix_MPl_over_mp": "91.80363259965645438190252579781437718109466819242908182708717951689591914096014357056",
+      "E_Xf_fix_MPl_over_me": "98.80262773428942426009715734139645998327907067043617858188348974192534179656471368712",
+      "super_sargent_eps_W0_f0": "6.537229173105129762613546402278757371478152980294562893367280383099546750986064840639",
+      "E_tau_n_times_me": "-569.9459674164774785846104891501462784652041027339664923352083915668583744892912846182",
+      "E_tau_n_times_mp": "-590.9429528203763882191943837808925268717573101679877825995973222419466424561049949679"
+    },
+    "diagnostic_desi_atomic_clock_nogo": {
+      "pure_model_vacuum_amplification": {
+        "S_cell": {
+          "E_Lambda": "17.18535891",
+          "dimensionless_slope_alpha_over_H0_per_1_plus_w0": "1.192885815",
+          "dimensionless_slope_mu_over_H0_per_1_plus_w0": "3.665384967",
+          "max_abs_1_plus_w0_at_epsH_1e_8": "8.383032e-9",
+          "min_E_Lambda_at_1_plus_w0_1_over_6_epsH_1e_8": "3.4166951e+8",
+          "rational_1_plus_w0_benchmarks": {
+            "1_plus_w0_eq_1_over_10": {
+              "implied_alpha_dot_over_H0": "0.11928858",
+              "implied_mu_dot_over_H0": "0.3665385",
+              "exclusion_vs_epsH_1e_8": "11928858.0"
+            },
+            "1_plus_w0_eq_1_over_6": {
+              "implied_alpha_dot_over_H0": "0.1988143",
+              "implied_mu_dot_over_H0": "0.61089749",
+              "exclusion_vs_epsH_1e_8": "19881430.0"
+            },
+            "1_plus_w0_eq_1_over_4": {
+              "implied_alpha_dot_over_H0": "0.29822145",
+              "implied_mu_dot_over_H0": "0.91634624",
+              "exclusion_vs_epsH_1e_8": "29822145.0"
+            },
+            "1_plus_w0_eq_1_over_3": {
+              "implied_alpha_dot_over_H0": "0.3976286",
+              "implied_mu_dot_over_H0": "1.221795",
+              "exclusion_vs_epsH_1e_8": "39762860.0"
+            }
+          }
+        },
+        "Q_gap": {
+          "E_Lambda": "19.18535891",
+          "dimensionless_slope_alpha_over_H0_per_1_plus_w0": "1.068532049",
+          "dimensionless_slope_mu_over_H0_per_1_plus_w0": "3.283282658",
+          "max_abs_1_plus_w0_at_epsH_1e_8": "9.3586337e-9",
+          "min_E_Lambda_at_1_plus_w0_1_over_6_epsH_1e_8": "3.4166951e+8",
+          "rational_1_plus_w0_benchmarks": {
+            "1_plus_w0_eq_1_over_10": {
+              "implied_alpha_dot_over_H0": "0.1068532",
+              "implied_mu_dot_over_H0": "0.32832827",
+              "exclusion_vs_epsH_1e_8": "10685320.0"
+            },
+            "1_plus_w0_eq_1_over_6": {
+              "implied_alpha_dot_over_H0": "0.17808867",
+              "implied_mu_dot_over_H0": "0.54721378",
+              "exclusion_vs_epsH_1e_8": "17808867.0"
+            },
+            "1_plus_w0_eq_1_over_4": {
+              "implied_alpha_dot_over_H0": "0.26713301",
+              "implied_mu_dot_over_H0": "0.82082066",
+              "exclusion_vs_epsH_1e_8": "26713301.0"
+            },
+            "1_plus_w0_eq_1_over_3": {
+              "implied_alpha_dot_over_H0": "0.35617735",
+              "implied_mu_dot_over_H0": "1.0944276",
+              "exclusion_vs_epsH_1e_8": "35617735.0"
+            }
+          }
+        },
+        "mPq_sq": {
+          "E_Lambda": "37.37071782",
+          "dimensionless_slope_alpha_over_H0_per_1_plus_w0": "0.5485624055",
+          "dimensionless_slope_mu_over_H0_per_1_plus_w0": "1.685569876",
+          "max_abs_1_plus_w0_at_epsH_1e_8": "1.8229467e-8",
+          "min_E_Lambda_at_1_plus_w0_1_over_6_epsH_1e_8": "3.4166951e+8",
+          "rational_1_plus_w0_benchmarks": {
+            "1_plus_w0_eq_1_over_10": {
+              "implied_alpha_dot_over_H0": "0.054856241",
+              "implied_mu_dot_over_H0": "0.16855699",
+              "exclusion_vs_epsH_1e_8": "5485624.1"
+            },
+            "1_plus_w0_eq_1_over_6": {
+              "implied_alpha_dot_over_H0": "0.091427068",
+              "implied_mu_dot_over_H0": "0.28092831",
+              "exclusion_vs_epsH_1e_8": "9142706.8"
+            },
+            "1_plus_w0_eq_1_over_4": {
+              "implied_alpha_dot_over_H0": "0.1371406",
+              "implied_mu_dot_over_H0": "0.42139247",
+              "exclusion_vs_epsH_1e_8": "13714060.0"
+            },
+            "1_plus_w0_eq_1_over_3": {
+              "implied_alpha_dot_over_H0": "0.18285414",
+              "implied_mu_dot_over_H0": "0.56185663",
+              "exclusion_vs_epsH_1e_8": "18285414.0"
+            }
+          }
+        },
+        "K_piv_Pal": {
+          "E_Lambda": "0.2542982439",
+          "dimensionless_slope_alpha_over_H0_per_1_plus_w0": "80.6146773",
+          "dimensionless_slope_mu_over_H0_per_1_plus_w0": "247.7050382",
+          "max_abs_1_plus_w0_at_epsH_1e_8": "1.2404689e-10",
+          "min_E_Lambda_at_1_plus_w0_1_over_6_epsH_1e_8": "3.4166951e+8",
+          "rational_1_plus_w0_benchmarks": {
+            "1_plus_w0_eq_1_over_10": {
+              "implied_alpha_dot_over_H0": "8.0614677",
+              "implied_mu_dot_over_H0": "24.770504",
+              "exclusion_vs_epsH_1e_8": "8.0614677e+8"
+            },
+            "1_plus_w0_eq_1_over_6": {
+              "implied_alpha_dot_over_H0": "13.43578",
+              "implied_mu_dot_over_H0": "41.284173",
+              "exclusion_vs_epsH_1e_8": "1.343578e+9"
+            },
+            "1_plus_w0_eq_1_over_4": {
+              "implied_alpha_dot_over_H0": "20.153669",
+              "implied_mu_dot_over_H0": "61.92626",
+              "exclusion_vs_epsH_1e_8": "2.0153669e+9"
+            },
+            "1_plus_w0_eq_1_over_3": {
+              "implied_alpha_dot_over_H0": "26.871559",
+              "implied_mu_dot_over_H0": "82.568346",
+              "exclusion_vs_epsH_1e_8": "2.6871559e+9"
+            }
+          }
+        }
+      },
+      "experimental_clock_ratio_alpha_dot_over_H0": "1.4515895e-8",
+      "experimental_desi_phantom_crossings": {
+        "DESI_DR1_CMB_PantheonPlus": {
+          "w0": "-0.827",
+          "wa": "-0.75",
+          "one_plus_w0": "0.173",
+          "phantom_crossing_a_cross": "0.76933333",
+          "phantom_crossing_z_cross": "0.29982669"
+        },
+        "DESI_DR2_CMB_PantheonPlus": {
+          "w0": "-0.838",
+          "wa": "-0.62",
+          "one_plus_w0": "0.162",
+          "phantom_crossing_a_cross": "0.73870968",
+          "phantom_crossing_z_cross": "0.35371179"
+        },
+        "DESI_DR2_CMB_DESY5": {
+          "w0": "-0.752",
+          "wa": "-0.86",
+          "one_plus_w0": "0.248",
+          "phantom_crossing_a_cross": "0.71162791",
+          "phantom_crossing_z_cross": "0.40522876"
+        },
+        "DESI_DR2_CMB_Union3": {
+          "w0": "-0.66",
+          "wa": "-1.13",
+          "one_plus_w0": "0.34",
+          "phantom_crossing_a_cross": "0.69911504",
+          "phantom_crossing_z_cross": "0.43037975"
+        }
+      }
+    },
+    "diagnostic_bbn_yp_sensitivity": {
+      "benchmark_r_1_over_7_dYp_dlnr": "0.21875",
+      "freezeout_only_dYp_over_dlnq_fix_MPl_mp": "-32.5329123",
+      "freezeout_plus_taun_dYp_over_dlnq_fix_MPl_mp": "-64.85010503",
+      "benchmark_abs_dYp_6e_3_max_abs_dq_fo_only": "0.00018442862",
+      "benchmark_abs_dYp_6e_3_max_abs_dq_fo_plus_taun": "9.2521053e-5",
+      "note": "Both freeze-out (E_Xf > 0) and neutron decay (-E_taun > 0) push Y_p strictly downward for delta_q > 0 (zero cancellation). Nuclear B_d(q) bottleneck elasticity E_tD is kept explicitly parametric alongside contingent cosmic boundary eta_B."
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "Published CODATA 2022, Planck 2018, DESI DR1/DR2 BAO+CMB+SN, PTB optical atomic clock, PDG 2024 BBN primordial 4He (Aver-Olive-Skillman) & D/H (Cooke et al.), and JWST NIRSpec measurements isolated strictly for post-derivation diagnostic comparison (zero fitting, zero measurement-based pass/fail gates, selected = none).",
+      "datasets": {
+        "codata_2022_constants": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+          "alpha_em_inv": "137.035999177",
+          "m_p_over_m_e": "1836.152673426",
+          "Delta_m_np_over_m_e": "2.5309886",
+          "c_m_s": "299792458"
+        },
+        "planck_2018_cosmology": {
+          "citation": "N. Aghanim et al. (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. 641 (2020) A6",
+          "H0_km_s_Mpc": "67.36",
+          "H0_yr_inv_derived": "6.889e-11",
+          "T_CMB0_K": "2.72548",
+          "eta_B_10": "6.104",
+          "Om_m": "0.3153"
+        },
+        "desi_dr1_dr2_cpl_bao": {
+          "citation": "A. G. Adame et al. (DESI Collaboration), JCAP 02 (2025) 021, arXiv:2404.03002; M. Abdul-Karim et al. (DESI Collaboration), DESI DR2 Results II, arXiv:2503.14738",
+          "dr1_cmb_pantheonplus_w0": "-0.827",
+          "dr1_cmb_pantheonplus_wa": "-0.75",
+          "dr2_cmb_pantheonplus_w0": "-0.838",
+          "dr2_cmb_pantheonplus_wa": "-0.62",
+          "dr2_cmb_desy5_w0": "-0.752",
+          "dr2_cmb_desy5_wa": "-0.86",
+          "dr2_cmb_union3_w0": "-0.66",
+          "dr2_cmb_union3_wa": "-1.13"
+        },
+        "optical_atomic_clocks_ptb": {
+          "citation": "R. Lange et al. (PTB), Phys. Rev. Lett. 126 (2021) 011102; M. Filzinger et al. (PTB), Phys. Rev. Lett. 130 (2023) 253001",
+          "alpha_dot_over_alpha_abs_bound_yr_inv": "1.0e-18",
+          "mu_dot_over_mu_abs_bound_yr_inv": "5.0e-17"
+        },
+        "pdg_2024_bbn_primordial_abundances": {
+          "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110 (2024) 030001 (BBN review); E. Aver, K. A. Olive, and E. D. Skillman, JCAP 07 (2015) 011; R. J. Cooke, M. Pettini, and C. C. Steidel, Astrophys. J. 855 (2018) 102",
+          "Y_p_primordial": "0.245",
+          "Y_p_unc": "0.003",
+          "D_over_H_1e5": "2.547",
+          "D_over_H_unc_1e5": "0.025",
+          "tau_n_bottle_s": "878.4"
+        },
+        "jwst_nirspec_high_z_spectroscopy": {
+          "citation": "J. Matthee et al. (EIGER/FRESCO), Astrophys. J. 963 (2024) 129; J. E. Greene et al. (UNCOVER), Astrophys. J. 964 (2024) 39",
+          "quasar_delta_alpha_abs_bound": "1.0e-6",
+          "jwst_lrd_balmer_fwhm_lo_km_s": "1200",
+          "jwst_lrd_balmer_fwhm_hi_km_s": "3700"
+        }
+      }
+    },
+    "honest_scientific_verdict": "COMPLETE_STAGE_T2_F27_N28_BRIDGE_WITH_HONEST_BOUNDARY: (1) Proves JWST/quasar 4-channel 1D ray and strictly forbidden drift quadrants (II & IV of Delta_alpha vs Delta_mu; I & III of Delta_alpha vs Delta_X21 and Delta_JHR), with R_21/alpha = 1.07270 and R_JWST/alpha = 3.40761 (> 3.40x lever amplification), independent of (T_CMB0, H_0, G_N); (2) Proves unconditional F1 E_Nv_tree > 1 for all q > 1 (E_Nv_cust = +4.89340); (3) Discovers N28 Palatini spatial curvature K_piv^Pal(H) has a unique global maximum 9/8 at the golden ratio H = 1 (q = phi), proves DESI phantom crossing forces non-monotonic q(a) turnaround, and certifies > 1.1e7x optical-clock exclusion of unscreened S_cell / |Q| / K_piv^Pal drift explaining DESI 1 + w_0 (requiring static LambdaCDM, local screening, or |E_Lambda| > 2.2e8); (4) Proves BBN freeze-out X_f reference-mass-unit invariance (3 - 4 + 1 = 0), Pathway A1 strong-vs-Cottingham cancellation amplification (E_wp = +98.3282 vs bare strong +42.4750), and same-sign ^4He (Y_p) reinforcement between freeze-out (E_Xf = +91.8036) and neutron decay (E_taun_mp = -590.94); (5) Explicitly isolates contingent cosmic boundaries (T_CMB0, H_0, eta_B, G_N) and any putative q(a) trajectory with fake_retirements = 0."
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "schema": "qou.comparison_boundary_experimental.v1",
+    "role": "experimental_comparison_target_only",
+    "note": "Published CODATA 2022, Planck 2018, DESI DR1/DR2 BAO+CMB+SN, PTB optical atomic clock, PDG 2024 BBN primordial 4He (Aver-Olive-Skillman) & D/H (Cooke et al.), and JWST NIRSpec measurements isolated strictly for post-derivation diagnostic comparison (zero fitting, zero measurement-based pass/fail gates, selected = none).",
+    "datasets": {
+      "codata_2022_constants": {
+        "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+        "alpha_em_inv": "137.035999177",
+        "m_p_over_m_e": "1836.152673426",
+        "Delta_m_np_over_m_e": "2.5309886",
+        "c_m_s": "299792458"
+      },
+      "planck_2018_cosmology": {
+        "citation": "N. Aghanim et al. (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. 641 (2020) A6",
+        "H0_km_s_Mpc": "67.36",
+        "H0_yr_inv_derived": "6.889e-11",
+        "T_CMB0_K": "2.72548",
+        "eta_B_10": "6.104",
+        "Om_m": "0.3153"
+      },
+      "desi_dr1_dr2_cpl_bao": {
+        "citation": "A. G. Adame et al. (DESI Collaboration), JCAP 02 (2025) 021, arXiv:2404.03002; M. Abdul-Karim et al. (DESI Collaboration), DESI DR2 Results II, arXiv:2503.14738",
+        "dr1_cmb_pantheonplus_w0": "-0.827",
+        "dr1_cmb_pantheonplus_wa": "-0.75",
+        "dr2_cmb_pantheonplus_w0": "-0.838",
+        "dr2_cmb_pantheonplus_wa": "-0.62",
+        "dr2_cmb_desy5_w0": "-0.752",
+        "dr2_cmb_desy5_wa": "-0.86",
+        "dr2_cmb_union3_w0": "-0.66",
+        "dr2_cmb_union3_wa": "-1.13"
+      },
+      "optical_atomic_clocks_ptb": {
+        "citation": "R. Lange et al. (PTB), Phys. Rev. Lett. 126 (2021) 011102; M. Filzinger et al. (PTB), Phys. Rev. Lett. 130 (2023) 253001",
+        "alpha_dot_over_alpha_abs_bound_yr_inv": "1.0e-18",
+        "mu_dot_over_mu_abs_bound_yr_inv": "5.0e-17"
+      },
+      "pdg_2024_bbn_primordial_abundances": {
+        "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110 (2024) 030001 (BBN review); E. Aver, K. A. Olive, and E. D. Skillman, JCAP 07 (2015) 011; R. J. Cooke, M. Pettini, and C. C. Steidel, Astrophys. J. 855 (2018) 102",
+        "Y_p_primordial": "0.245",
+        "Y_p_unc": "0.003",
+        "D_over_H_1e5": "2.547",
+        "D_over_H_unc_1e5": "0.025",
+        "tau_n_bottle_s": "878.4"
+      },
+      "jwst_nirspec_high_z_spectroscopy": {
+        "citation": "J. Matthee et al. (EIGER/FRESCO), Astrophys. J. 963 (2024) 129; J. E. Greene et al. (UNCOVER), Astrophys. J. 964 (2024) 39",
+        "quasar_delta_alpha_abs_bound": "1.0e-6",
+        "jwst_lrd_balmer_fwhm_lo_km_s": "1200",
+        "jwst_lrd_balmer_fwhm_hi_km_s": "3700"
+      }
+    }
+  }
+}
