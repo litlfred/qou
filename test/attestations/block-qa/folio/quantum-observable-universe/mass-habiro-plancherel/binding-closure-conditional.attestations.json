@@ -185,6 +185,23 @@
           "id": "agent:independent-review-a56f4df3",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5f31c8b2b542",
+          "ts": "2a53414e6c39",
+          "lean": "eb8e1a12c09f",
+          "lean_statement": "7954a0b3c724"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7d3dfa24693f08a5f5809275aead348748b1ee5f",
+        "evidence": "body_is_series is input (C) as reworded (B(K) = sum of B_n); term_id is input (B); the Lean conclusion is the first displayed formula, proved by factoring m_e out of a finite sum, as in the narrative proof.",
+        "notes": "The Lean covers the first formula only. The residue form is a substitution of prop:sw-period-residue-sum in the narrative and is not in this Lean statement."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 /-!
 # QOU.Mass.bodyorder_eq_jet_total — body order = jet degree
 
-Workplan obligation **(C)** of `conj:binding-manybody-eq-jet-filtration`.
+The trace form of obligation **(C)** of `conj:binding-manybody-eq-jet-filtration`.
 The canonical atomic braid's body-order (cluster) filtration coincides
 with the Gröbner–Shirshov / jet-prefix filtration: the `n`-nucleon
 cluster term is the degree-`n` associated-graded component `gr_n`. Hence
@@ -21,7 +21,7 @@ LaTeX label: `conj:bond-order-eq-jet-degree`.
 
 - [leitner2026] §mass-theory/bond-order-eq-jet-degree
 
-**Ground ring**: `ℝ` (binding energies). See `GroundRingAnnotations.lean`.
+**Ground ring**: `ℝ` (values of the trace at real `q`). See `GroundRingAnnotations.lean`.
 -/
 
 namespace QOU.Mass
@@ -29,7 +29,7 @@ namespace QOU.Mass
 open scoped BigOperators
 
 /-- **Body-order / jet-grading data**: the body-order (cluster) terms, the
-    GB/jet associated-graded components `gr_n`, the total binding, the
+    GB/jet associated-graded components `gr_n`, the total trace, the
     degree-wise match `bodyTerm n = gradedTerm n` (Steps 1–2), and the
     exhaustiveness `total = Σ gr_n`. -/
 structure BodyOrderJetGrading where
@@ -39,14 +39,14 @@ structure BodyOrderJetGrading where
   gradedTerm : ℕ → ℝ
   /-- The `n`-nucleon cluster (body) contribution. -/
   bodyTerm : ℕ → ℝ
-  /-- The total binding. -/
+  /-- The total trace. -/
   total : ℝ
   /-- Step 1–2: the `n`-body term IS the degree-`n` graded component. -/
   body_eq_graded : ∀ n, bodyTerm n = gradedTerm n
   /-- Exhaustiveness: the total is the sum of graded components. -/
   total_eq : total = ∑ n ∈ Finset.range maxOrder, gradedTerm n
 
-/-- **(C).** The total binding is the body-order series — the cluster
+/-- The total trace is the body-order series — the cluster
     filtration coincides with the jet-graded filtration. -/
 -- Ref: [leitner2026] §mass-theory/bond-order-eq-jet-degree
 theorem bodyorder_eq_jet_total (S : BodyOrderJetGrading) :
