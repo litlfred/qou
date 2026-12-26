@@ -1,4 +1,4 @@
-Let $K$ be a commutative ring and $A \in K^\times$. Following \cite{masbaum2003}, §1–§2, put $a = A^2$ and $\{n\} = a^n - a^{-n}$, and suppose that $\{n\}$ is a unit for every $n \ge 1$. Over a field this holds when $A$ is not a root of unity, for instance in $K = \mathbb{Q}(A)$. Put $[n] = \{n\}/\{1\}$ and $[n]! = [1][2]\cdots[n]$, and
+Let $K$ be a commutative ring and $A \in K^\times$. Following \cite{masbaum2003}, §1–§2, put $a = A^2$ and $\{n\} = a^n - a^{-n}$, and suppose that $\{n\}$ is a unit for every $n \ge 1$. If $K$ is a field, this holds when $A$ is not a root of unity, for instance in $K = \mathbb{Q}(A)$. Put $[n] = \{n\}/\{1\}$ and $[n]! = [1][2]\cdots[n]$, and
 $$
   \mu_i = (-1)^i A^{i^2 + 2i}, \qquad \lambda_i = -a^{i+1} - a^{-i-1}, \qquad R_n(z) = \prod_{i=0}^{n-1} \bigl(z - \lambda_{2i}\bigr).
 $$

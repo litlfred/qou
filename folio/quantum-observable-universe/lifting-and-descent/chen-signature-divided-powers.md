@@ -9,4 +9,4 @@ for all $u, v$. Define the DP Chen product $(F \star_{\mathrm{DP}} G)(w) = \sum_
 2. If $\widetilde{S}$ and $\widetilde{T}$ are DP group-like, so is $\widetilde{S} \star_{\mathrm{DP}} \widetilde{T}$.
 3. Hence the divided-power signature of every piecewise linear path is DP group-like.
 
-Over a field of characteristic $0$, dividing by $|w|!$ recovers [the Chen signatures](#prop:chen-signature-group-like). Here no division occurs.
+If the ring contains $\mathbb{Q}$, dividing by $|w|!$ recovers [the Chen signatures](#prop:chen-signature-group-like). Here no division occurs.
