@@ -1217,7 +1217,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/C1RamifiedLeadingBlocks.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "QOU/Nuclear/ChargedCurrentChiralitySelection.lean": {
    "field-class": 3
@@ -1280,7 +1280,7 @@
    "field-class": 2
   },
   "QOU/Nuclear/GramSignature.lean": {
-   "field-class": 6
+   "field-class": 1
   },
   "QOU/Nuclear/HadronChargeLineCoulomb.lean": {
    "field-class": 1
