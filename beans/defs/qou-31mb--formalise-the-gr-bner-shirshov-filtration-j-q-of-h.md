@@ -30,3 +30,8 @@ Waiting for an owner card: keep the conjectures with a note, or withdraw them.
 
 ## 2026-12-24 01:31Z owner card: "Restate on block energies"
 Card cmsg_01H9cBvdoT3vcjHkS7QAyTqg2i5hX35nvvyiSG3zNtwgy9, option C. Redefine the confinement level from where the braid's energy lives among the Wedderburn blocks (proton gets level 1 on 3 strands), then restate the six conjectures on it. Lane 1 thread takes it after carrier batch 2.
+
+## 2026-12-26 — curvature-rank rulings (owner cards, lane 1)
+- 21:38Z "Read it from the trace" (card 2k59Fnj…): the curvature rank gets a trace-read definition.
+- 21:41Z "On the free algebra of words" (card AbNzzZr…): the Hecke curvature cocycle F is zero on H_n (all three relation defects vanish there), so it acts before the relations are imposed.
+- 21:51Z "BMW trace, cup-cap depth" (card Vqfr5v1…): a trace through H_n kills every relation, so the curvature is read by the Kauffman trace on the BMW algebra, where σ² − zσ − 1 is a multiple of the cup-cap e_i; rank = cup-cap depth. Then restate conj:curvature-rank-gb-stratification as level = rank (may be false; a disproof is a result). Not started; owner-rulings rows go in with that PR.
