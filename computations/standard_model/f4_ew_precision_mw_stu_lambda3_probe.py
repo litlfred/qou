@@ -9,7 +9,7 @@ Companion 115/85-dps python-flint (`arb`) + 105-dps `mpmath` (`with mp.workdps(1
   `QOU.StandardModel.F4ElectroweakPrecisionAndTrilinearBridge`
 
 Zero fitted parameters (`fitted_parameters = 0`, `selected = "none"`, `fake_retirements = 0`),
-zero raw float64, zero `mp.dps =`, zero `mp.quad`, zero numeric root-finder library calls,
+zero raw float64, no global mpmath precision setting, zero `mp.quad`, zero numeric root-finder library calls,
 and zero measurement-based pass/fail assertions. All PDG 2024 / CODATA 2022 / HL-LHC / FCC-hh
 benchmarks live strictly inside `comparison_boundary_experimental`
 (`"role": "experimental_comparison_target_only"`) for post-hoc diagnostics ONLY.

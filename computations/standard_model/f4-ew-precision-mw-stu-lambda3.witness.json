@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T10:21:10.089337+00:00",
-  "commitSha": "0d3ae9802603752ff515c576c949f3d2090497ff",
+  "computedAt": "2026-12-26T10:35:47.949370+00:00",
+  "commitSha": "fa2c40cc0781de70702576a5fa6ad8c735c01872",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_zero_defect",
@@ -78,10 +78,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 442,
+  "durationMs": 400,
   "computation": "f4-ew-precision-mw-stu-lambda3",
   "scriptFile": "f4_ew_precision_mw_stu_lambda3_probe.py",
-  "scriptHash": "d58076ba069c",
+  "scriptHash": "ba5a79ed1f2e",
   "scriptCommitSha": "dc7b0b856ef39b7096fb22de2f620be598f00152",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -365,7 +365,7 @@
         "Microscopic 4D effective-action derivation of F4 tree ratio m_H^(0)/v = [3]_q/6 and 1-loop delta_1 = h_0^2/(6*pi)",
         "Continuum 1-loop/2-loop QFT matching formulas for Veltman top Delta_rho_t and Sirlin Delta_r"
       ],
-      "elapsed_seconds": "0.44"
+      "elapsed_seconds": "0.40"
     }
   }
 }
