@@ -1493,7 +1493,7 @@
   },
   "QOU/Nuclear/PairMonodromySymmetry.lean": {
    "field-class": 1,
-   "field-tactic": 5
+   "field-tactic": 1
   },
   "QOU/Nuclear/PairReadoutTensorReduction.lean": {
    "field-class": 3

@@ -53,7 +53,7 @@ theorem loopOnOne_eq_one_iff (w : R) (h3 : (3 : R) ≠ 0) : loopOnOne w = 1 ↔ 
   unfold loopOnOne
   constructor
   · intro h
-    have : w + 2 = 3 := by field_simp at h; exact h
+    have : w + 2 = 3 := by rwa [div_eq_one_iff_eq h3] at h
     rw [eq_sub_of_add_eq this]; norm_num
   · intro h; subst h; norm_num; exact div_self h3
 
@@ -62,7 +62,8 @@ value `t/3`, and the factor is the non-unitality `tr J / 3 = 2`. -/
 theorem loop_classical_ratio (h3 : (3 : R) ≠ 0) :
     loopUnnorm (4 : R) 3 = 2 * ((3 : R) / 3) ∧ loopOnOne (4 : R) = 2 := by
   unfold loopUnnorm loopOnOne
-  constructor <;> (field_simp; ring)
+  constructor <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first | ring1 | linear_combination (2) * mul_inv_cancel₀ h3
 
 end Field
 
