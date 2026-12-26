@@ -2261,6 +2261,7 @@ import QOU.Confinement.WeakIsospinT3Grading
 import QOU.Confinement.WeakScaleFactorisation
 import QOU.Confinement.YukawaStrandOrder
 import QOU.Confinement.YukawaTypeStrength
+import QOU.Confinement.ZeroNetDualH3
 import QOU.Confinement.atomic_lp_stability
 import QOU.Confinement.delta_pre_archimedean
 import QOU.Confinement.demand_stability
