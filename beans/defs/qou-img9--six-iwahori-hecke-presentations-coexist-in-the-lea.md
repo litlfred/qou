@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T04:13:13Z
-updated_at: 2026-12-26T21:37:21Z
+updated_at: 2026-12-26T22:00:03Z
 parent: qou-k4oq
 ---
 
@@ -309,3 +309,18 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 Claimed by 'Complete the Standard Model and isotope results' (notes-only map).
 
 2026-12-26: brick 3 step 1 on PR #20162 (issue #20161): seminormal S(μ) kills the Murphy ideal above λ when μ' ≤lex λ. Next: dimension count, then H^{>λ} = sum of blocks above λ.
+
+
+## 2026-12-26 map on main 7912c7a866 (source scan, no build)
+Full map: /mnt/project-files/milestone-drain-2026-12-22/round5/hecke-presentations.md
+- The canonical pair of the 12-07 ruling: C (SchurWeyl.Hecke) with 479 consumers and A (MathlibExt.IwahoriHecke.HeckeAlgebra) with 16. They are joined over any commutative ring by skeinCoxeterEquivOf.
+- Still to move, per plan docs/plans/2026-12-15-hecke-canonical-presentation-migration.md:
+  - G: only its own equivalence file uses it, so it can go to the bin now;
+  - Hn (3 direct consumers), then S;
+  - P (9) and W (9);
+  - B (127, by transport, last).
+  Every one of them already has a proved isomorphism to A or C.
+- HeckeInf (I) is binned.
+- Found here, not on the plan: the record class IwahoriHeckeAlgebra in lean/HeckeTemperleyLieb/Mathlib/HeckeAlgebra.lean (1 consumer, no isomorphism), to be ported and binned like the IwahoriHeckeAPI record. TwoHecke, RevZeroHecke, InvPolyHecke and HeckeTL are other algebras and out of scope.
+- The C/D convention is a Markov-trace weight, not a property of any presentation.
+- Proposal: keep the ruled pair, with C as the single type-A presentation. No new choice is needed from the owner unless they want one name.
