@@ -179,3 +179,5 @@ statement, proof or witness. No probe was run (all results are exact Lean).
 - `lean -DautoImplicit=false` (v4.24.0, lean-direct) on the new module and on the sibling:
   clean, no warnings.
 - `#print axioms`: standard three only.
+- `bash scripts/kg-update-check.sh --check`: PASS (6234 siblings up to date).
+- `python3 scripts/strangler-ratchet-diff.py --base origin/main`: clean against 5390ce19fb (16 ratchets).
