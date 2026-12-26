@@ -87,12 +87,19 @@ hyperfine theory allow the model value at 2.1σ and 0.3σ. This does not remove 
 shift of about 930 Hz, while the uncalculated terms are estimated at 70 to 85 Hz. A better direct moment ratio (MuSEUM) or
 1S–2S frequency (Mu-MASS) would test the relation without that theory.
 
-## Two remarks on the modules merged today
+## Two remarks on the modules merged earlier
 
-- `MuonFigureEightAndYeClosureBridge` states bounds on the measured gap (211 and 212 in units of 10⁻⁹) as theorem hypotheses. So do
-  `MuonGapBorelPadeAndHVPSchemeBridge`, `MuonProtonGapTriangulationAndRadiativeBridge` and `BorromeanNormaliserAndMuonSeriesBridge`.
-  This conflicts with the rule that measured values stay out of formal proofs. The sizes of the excluded mechanisms are hypotheses there
-  too, so Theorem 5 of the first module compares given numbers and does not derive the exclusions.
+- Four modules had bounds on the measured gap (211 and 212 in units of 10⁻⁹) as theorem hypotheses:
+  `MuonFigureEightAndYeClosureBridge`, `MuonGapBorelPadeAndHVPSchemeBridge`, `MuonProtonGapTriangulationAndRadiativeBridge` and
+  `BorromeanNormaliserAndMuonSeriesBridge`. Measured values stay out of formal proofs, so this change removes them (owner, by decision
+  card, 2026-12-26). What a theorem proved about the terms themselves is kept, now as a bound on the term:
+  - `d_s2 > 386/10⁶`, `V_{4_1}(q) − 1 > 3/110`, `68·δ₆ < δ₄ < δ₂`, and the brackets on δ₁, δ₂, δ₃.
+  - Removed: `zero_fit_muon_gap_mechanism_classification_bounds`, the radiative and hadronic budget comparisons, the resummed-tail and
+    scale-split comparisons, and the comparison of the pins q_α and q_μ. Each took both the gap and the size of the mechanism as
+    hypotheses, so it compared given numbers. The numerical comparisons stay in the four probes in `computations/standard_model/`.
+  - Renamed, because the name stated a dropped claim: `figure_eight_series_term_cascade`, `muon_proton_triangulation_master_certificate`,
+    `qed_twoloop_bekavac_special_values_and_signs`, `dglz_s8_s12_borel_pade_pole_location`; the hadronic theorem is split into
+    `decoupled_kernel_leading_neg` and `hvp_hadronic_model_hierarchy`.
 - That the gap "cannot come from the proton side" is conditional. It rests on the constant 12, which is not derived, and on Form C for α.
 
 ## What stays open
