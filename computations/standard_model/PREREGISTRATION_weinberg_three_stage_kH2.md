@@ -125,3 +125,52 @@ the headline row, nor `k_H`, nor any scale is re-chosen after seeing them.
 The three-stage values replace the two-stage values in `ident:two-stage-weinberg-chiral-threshold-rg` item 1 and in
 `rem:two-stage-weinberg-chiral-threshold-comparison` (owner tap). They stay conditional on the selected rung `k_H = 2`
 and on the unselected `(M_R, M_U)` menu (`selected = none`).
+
+## Amendment 1 (2026-12-26, before any scan number exists): `k_H` is a free named integer, scanned over `1..k_R`
+
+- **Owner ruling (verbatim, Carl's own tap, 2026-12-26 22:48Z, decision `cmsg_01CLiYvjTLE97k3bqmy2GDQMX84hDWvZgkMZPf9N8kojSe`):**
+  option *"Free integer, scan 1 to k_R"*. `k_H` is a free named integer scanned over `1..k_R`; the 1.691 TeV rung
+  (`k_H = 2`) is only a display row.
+- **Committed:** in its own commit, before the scan mode has been written or run. No scan number exists when this
+  amendment is committed. It supersedes the words "selected rung" in §0, §1 and §6 above: `k_H = 2` is not selected;
+  it is the display row of the scan. Everything else in §1–§5 stands (same producer, same precision, same rows).
+- **Producer flag:** `--kH-scan` (implies `--stages 3`). The three-stage witness
+  `weinberg-three-stage-chiral-threshold.witness.json` keeps every §1 output (the 48-row table at `k_H = 2`) and gains
+  a scan section, headline key `triplet_seesaw_three_stage_kH_scan` (under
+  `data.three_stage_chiral_threshold_running.kH_scan`). The `k_H = 2` table and headline keys stay in the witness,
+  labelled `display row (k_H = 2, not selected)`.
+
+### A1. What is scanned (fixed now)
+
+`M_{H₂}^{(k_H)} = M_Z(q₀)(q₀² − 1)^{−k_H}`, with the same internal `M_Z(q₀)` and the same three stages as §1
+(`N_H = 2` on `[M_{H₂}, M_R]`, `N_H = 1` on `[M_Z, M_{H₂}]`).
+
+- **Headline scan:** the pair `(LR_Triplet_Seesaw_DParity, MR_Sweedler_k14_7hop, MU_Lambda_EWB_cubic)`, `k_R = 14`
+  (its `M_R = M_Z(q₀)(q₀² − 1)^{−14}`), for every `k_H = 1, …, 14`.
+- **Like-for-like scans of the other two existing headline pairs:** `(LR_Triplet_Seesaw_DParity, MR_Sweedler_k14_7hop,
+  MU_Sweedler_k21)` for `k_H = 1..14`, and `(LR_Doublet_DParity, MR_Sweedler_k15_color_bring, MU_Seesaw_Sweedler12)`
+  for `k_H = 1..15`.
+- **Per-`k_H` triplet-seesaw span:** for each `k_H = 1..15`, min and max of one-loop Route-B `sin²θ_W(M_Z)` and
+  two-loop leading-log `α_s(M_Z)` over the 16 triplet-seesaw `(M_R, M_U)` rows with `M_{H₂}^{(k_H)} ≤ M_R`; rows with
+  `M_{H₂} > M_R` are counted as `not_applicable` for that `k_H` and left out (the number of rows used is reported).
+- **Per `k_H` outputs (each scanned pair):** `M_{H₂}`, `L_mid`, `L_IR`; Route B one-loop and two-loop leading-log
+  `sin²θ_W(M_Z)` and `α_s(M_Z)`, `α_U^{−1}`; the `T_SM1` triangle value and its Higgs term `−1320 t_mid`
+  (`t_mid = L_mid/30`). Per pair: min and max over `k_H = 1..k_R` of the four Route-B numbers.
+- **No comparison to data:** the scan section carries no PDG residual and no assertion reads a measured value. No
+  `k_H` is selected, ranked or marked closest; the result is the whole table and its range.
+
+### A2. Code error vs result (fixed now)
+
+Code errors (run fails, nothing written, cause fixed, run repeated):
+
+- **S1.** `k_H = 0` (`M_{H₂} = M_Z`) does not reproduce the two-stage `N_H = 2` row of the same pair (all four Route-B
+  numbers) to 10⁻⁸⁰, for each scanned pair.
+- **S2.** `k_H = k_R` (`M_{H₂} = M_R`, `L_mid = 0`) does not reproduce the two-stage `N_H = 1` row of the same pair to
+  10⁻⁸⁰, for each scanned pair.
+- **S3.** The scan point `k_H = 2` differs from the §1 three-stage table row of the same pair by ≥ 10⁻⁸⁰.
+- **S4.** At any scan point the three-stage GQW identity or triangle law of C2 has a residual ≥ 10⁻⁸⁴.
+- **S5.** Any `§3` check C1–C6 fails (the `k_H = 2` table is still produced and checked).
+
+A result: every scan number, whatever it is, and the min/max over `k_H = 1..k_R`. The expectation (stated now, used
+for nothing): `sin²θ_W` and `α_s` are monotone in `k_H` between the `N_H = 2`-to-`M_Z` and `N_H = 1` two-stage values
+of the same pair, since `L_mid` falls and `L_IR` grows linearly in `k_H` at one loop.
