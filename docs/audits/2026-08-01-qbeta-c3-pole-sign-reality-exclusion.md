@@ -34,7 +34,7 @@ Probe [`qbeta_c3_pole_sign_complexification_probe.py`](../../computations/qbeta/
    [`QOU/QBeta/NewtonRealityInvariance.lean`](../../content/quantum-observable-universe/lean/QOU/QBeta/NewtonRealityInvariance.lean)
    (sorry-free, lean-direct exit 0): the Newton step of conjugation-
    equivariant maps preserves the real axis (`MathlibExt.NewtonEquivariance.newtonStep_equivariant`,
-   `iterate_real`); a convergent all-real sequence has a real limit
+   `iterate_fixed`); a convergent all-real sequence has a real limit
    (`limit_real`); hence a real seed — **either sign** — can never converge
    to the cusp shape `e^{iπ/3}` (`real_seed_limit_ne_of_im_ne`). The concrete
    real-coefficient polynomial instance (`MathlibExt.NewtonEquivariance.equivariant_aeval`)
