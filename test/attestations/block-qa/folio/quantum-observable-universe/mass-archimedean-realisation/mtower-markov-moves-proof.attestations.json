@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/mtower-markov-moves-proof",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/mtower-markov-moves-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9b31f41bb2f1",
+          "ts": "0fcc4210cabb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-z1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T17:30:43.396514Z",
+        "reviewed_sha": "1a7745707141db6be6199ce175ce0f1df9c8a8a1",
+        "evidence": "/mnt/project-files/restale-2026-12-26/round3/progress-z1.md:5"
+      }
+    ]
+  }
+}
