@@ -3026,6 +3026,7 @@ import QOU.Core.WoronowiczHeckeWedge
 import QOU.Core.YoungBoundary
 import QOU.Core.YoungBoundaryExcess
 import QOU.Core.YoungContentSecondDifference
+import QOU.Core.PlancherelBranching
 import QOU.Core.YoungDiagramCellsBridges
 import QOU.Core.YoungDiagramPincerCertificate
 import QOU.Core.ZagierCaseCCertificate
