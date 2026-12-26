@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:27Z
-updated_at: 2026-12-26T17:11:00Z
+updated_at: 2026-12-26T17:22:00Z
 parent: qou-qm2d
 ---
 
@@ -49,3 +49,6 @@ Merged: 20000 (spin-isospin), 20004 (vortex-pair rate). Open on an owner tap: 20
 ## 2026-12-26T17:11Z — level filling, isovector pairs, isospin counting drafted
 Branch claude/nuclear-kg-backfill-shells-2026-12-26: 5 results in a new section of nuclear-interactions (sec:level-filling-pairs-isospin), from LevelFillingAnySpectrum, WignerRangeFromPairStrength, IsovectorPairingIsospin, IsospinGroundBlock and IsospinCountLogShape; 11 modules labelled. PR waits for the owner card.
 - Left for a later cluster: WeightSpaceMarkov, PairMonodromySymmetry, LinearSpectralMeasureReduction, ContactWeightWenzlTrace, TwelveQuarkWignerPauliBinding.
+
+## 2026-12-26T17:22Z — FCC cells and shells drafted
+Branch claude/nuclear-kg-backfill-fcc-2026-12-26: 5 results in a new section of nuclear-interactions (sec:fcc-cells-and-shells), from FccUpTetrahedraCounting, FccOctahedralCavities, ClosedLayer/, ClosedShellOscillatorIdentity and UniformSphereVersusSites; 13 modules labelled. PR waits for the owner card.
