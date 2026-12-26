@@ -275,6 +275,180 @@ noncomputable def homOfSections (x y : Torsor.{t} J 𝒩 T) {V : C} (g : V ⟶ T
     show y.smul (x.quot _ (x.smul n w)) _ = _
     rw [x.quot_smul_right, y.mul_smul]
 
+/-- Two restrictions along identities are one. -/
+theorem res_one_one {U : C} {s s' s'' : U ⟶ T} (e : 𝟙 U ≫ s = s') (e' : 𝟙 U ≫ s' = s'')
+    (e'' : 𝟙 U ≫ s = s'') (a : P.Fib s) : P.res (𝟙 U) e' (P.res (𝟙 U) e a) = P.res (𝟙 U) e'' a :=
+  P.res_res' _ _ _ (Category.id_comp _) _ _ _ a
+
+section Prestack
+
+variable {S : C} {f : S ⟶ T} {x : Torsor.{t} J 𝒩 S} {y : Torsor.{t} J 𝒩 T} {R : Sieve S}
+  (b : ∀ {V : C} (g : V ⟶ S), R g → ∀ u : Torsor.{t} J 𝒩 V, Hom g u x → Hom (g ≫ f) u y)
+  (hb : ∀ {V V' : C} (g : V ⟶ S) (hg : R g) (k : V' ⟶ V) (hk : R (k ≫ g))
+    (u : Torsor.{t} J 𝒩 V) (u' : Torsor.{t} J 𝒩 V') (c : Hom k u' u) (a : Hom g u x),
+    b (k ≫ g) hk u' (Hom.comp rfl c a) = Hom.comp (Category.assoc _ _ _).symm c (b g hg u a))
+
+/-- The value of the glued morphism on a section over an arrow of `R`. -/
+def glueVal {W : C} (r : W ⟶ S) (hr : R r) (w : x.Fib r) : y.Fib (r ≫ f) :=
+  y.res (𝟙 W) (by simp) ((b r hr (x.restrict r) (x.restrictHom r)).map (𝟙 W) (x.res (𝟙 W) rfl w))
+
+include hb in
+/-- `b` at any morphism is computed by `glueVal`. -/
+theorem b_map_eq {V W : C} (g : V ⟶ S) (hg : R g) (u : Torsor.{t} J 𝒩 V) (a : Hom g u x)
+    (t' : W ⟶ V) (ht : R (t' ≫ g)) (c : u.Fib t') :
+    (b g hg u a).map t' c = y.res (𝟙 W) (by simp) (glueVal b (t' ≫ g) ht (a.map t' c)) := by
+  obtain ⟨c₁, hc₁, -⟩ := Hom.lift (rfl : t' ≫ g = t' ≫ g) a (x.restrictHom (t' ≫ g))
+  have H := hb g hg t' ht u (x.restrict (t' ≫ g)) c₁ a
+  rw [hc₁] at H
+  have hd : c₁.map (𝟙 W) (x.res (𝟙 W) rfl (a.map t' c)) = u.res (𝟙 W) (by simp) c := by
+    apply a.map_injective
+    have h1 := congrArg (fun m : Hom (t' ≫ g) (x.restrict (t' ≫ g)) x =>
+      m.map (𝟙 W) (x.res (𝟙 W) rfl (a.map t' c))) hc₁
+    simp only [Hom.comp_map] at h1
+    rw [a.map_res (𝟙 W) t' (𝟙 W ≫ t') rfl c]
+    have h2 := congrArg (x.res (𝟙 W) (by simp : 𝟙 W ≫ 𝟙 W ≫ t' ≫ g = (𝟙 W ≫ t') ≫ g)) h1
+    rw [x.res_one_one, x.res_id' _ rfl] at h2
+    rw [h2]
+    exact x.res_one_one _ _ _ _
+    all_goals simp
+  dsimp only [glueVal]
+  rw [H, Hom.comp_map, hd, (b g hg u a).map_res (𝟙 W) t' (𝟙 W ≫ t') rfl c, y.res_one_one,
+    y.res_one_one, y.res_one_one, y.res_id' _ rfl]
+  all_goals simp
+
+theorem glueVal_congr {W : C} (r r' : W ⟶ S) (h : r = r') (hr : R r) (hr' : R r') (w : x.Fib r) :
+    glueVal b r hr w
+      = y.res (𝟙 W) (by subst h; simp) (glueVal b r' hr' (x.res (𝟙 W) (by subst h; simp) w)) := by
+  subst h
+  rw [x.res_id' _ rfl, y.res_id' _ rfl]
+
+include hb in
+theorem glueVal_res {W W' : C} (r : W ⟶ S) (hr : R r) (h : W' ⟶ W) (hr' : R (h ≫ r))
+    (w : x.Fib r) :
+    y.res h (Category.assoc h r f).symm (glueVal b r hr w) = glueVal b (h ≫ r) hr' (x.res h rfl w) := by
+  have e₁ : h ≫ r ≫ f = (h ≫ r) ≫ f := (Category.assoc h r f).symm
+  dsimp only [glueVal]
+  rw [y.res_res' (𝟙 W) h h (Category.comp_id h) _ _ (by simp),
+    y.res_eq_res_res h _ (by simp : h ≫ 𝟙 W ≫ r ≫ f = h ≫ r ≫ f) (by simp),
+    ← (b r hr (x.restrict r) (x.restrictHom r)).map_res h (𝟙 W) h (Category.comp_id h),
+    b_map_eq b hb r hr (x.restrict r) (x.restrictHom r) h hr']
+  show y.res (𝟙 W') _ (y.res (𝟙 W') _ (glueVal b (h ≫ r) hr' (x.res h _ (x.res (𝟙 W) rfl w)))) = _
+  rw [y.res_one_one, x.res_res' (𝟙 W) h h (Category.comp_id h) _ _ rfl, y.res_id' _ rfl]
+  dsimp only [glueVal]
+  all_goals simp
+
+theorem glueVal_smul {W : C} (r : W ⟶ S) (hr : R r) (n : 𝒩.obj (op W)) (w : x.Fib r) :
+    glueVal b r hr (x.smul n w) = y.smul n (glueVal b r hr w) := by
+  dsimp only [glueVal]
+  rw [x.res_smul]
+  erw [Hom.map_smul]
+  rw [y.res_smul]
+  simp
+
+include hb in
+theorem glue_compat {U : C} (s : U ⟶ S) (w : x.Fib s) ⦃W W' : C⦄ (k : W ⟶ U)
+    (hk : (R.pullback s) k) (k' : W' ⟶ W) (hk' : (R.pullback s) (k' ≫ k)) :
+    y.res k' (Category.assoc k' k (s ≫ f)).symm
+        (y.res (𝟙 W) (by simp) (glueVal b (k ≫ s) hk (x.res k rfl w)))
+      = y.res (𝟙 W') (by simp) (glueVal b ((k' ≫ k) ≫ s) hk' (x.res (k' ≫ k) rfl w)) := by
+  rw [y.res_res' (𝟙 W) k' k' (Category.comp_id k') _ _ (by simp),
+    y.res_eq_res_res k' _ (Category.assoc k' (k ≫ s) f).symm (by simp),
+    glueVal_res b hb (k ≫ s) hk k' (by simpa using hk'),
+    glueVal_congr b (k' ≫ k ≫ s) ((k' ≫ k) ≫ s) (by simp) _ hk', y.res_one_one,
+    x.res_res' k k' (k' ≫ k) rfl _ _ (by simp),
+    x.res_res' (k' ≫ k) (𝟙 W') (k' ≫ k) (Category.id_comp _) _ _ rfl]
+
+include hb in
+/-- The value of the glued morphism. -/
+noncomputable def glueElt (hR : R ∈ J S) {U : C} (s : U ⟶ S) (w : x.Fib s) : y.Fib (s ≫ f) :=
+  (y.glue (s ≫ f) (R.pullback s) (J.pullback_stable s hR)
+    (fun W k hk => y.res (𝟙 W) (by simp) (glueVal b (k ≫ s) hk (x.res k rfl w)))
+    (glue_compat b hb s w)).exists.choose
+
+theorem glueElt_spec (hR : R ∈ J S) {U : C} (s : U ⟶ S) (w : x.Fib s) ⦃W : C⦄ (k : W ⟶ U)
+    (hk : R (k ≫ s)) :
+    y.res k rfl (glueElt b hb hR s w)
+      = y.res (𝟙 W) (by simp) (glueVal b (k ≫ s) hk (x.res k rfl w)) :=
+  (y.glue (s ≫ f) (R.pullback s) (J.pullback_stable s hR)
+    (fun W k hk => y.res (𝟙 W) (by simp) (glueVal b (k ≫ s) hk (x.res k rfl w)))
+    (glue_compat b hb s w)).exists.choose_spec k hk
+
+theorem eq_glueElt (hR : R ∈ J S) {U : C} (s : U ⟶ S) (w : x.Fib s) (v : y.Fib (s ≫ f))
+    (hv : ∀ ⦃W : C⦄ (k : W ⟶ U) (hk : R (k ≫ s)),
+      y.res k rfl v = y.res (𝟙 W) (by simp) (glueVal b (k ≫ s) hk (x.res k rfl w))) :
+    v = glueElt b hb hR s w :=
+  (y.glue (s ≫ f) (R.pullback s) (J.pullback_stable s hR)
+    (fun W k hk => y.res (𝟙 W) (by simp) (glueVal b (k ≫ s) hk (x.res k rfl w)))
+    (glue_compat b hb s w)).unique hv (glueElt_spec b hb hR s w)
+
+include hb in
+/-- **The glued morphism.** -/
+noncomputable def glueHom (hR : R ∈ J S) : Hom f x y where
+  map s w := glueElt b hb hR s w
+  map_res := fun {U V} h s s' e w => by
+    symm
+    apply eq_glueElt
+    intro W k hk
+    have hk' : R ((k ≫ h) ≫ s) := by rw [Category.assoc, e]; exact hk
+    rw [y.res_res, y.res_eq_res_res (k ≫ h) _ rfl, glueElt_spec b hb hR s w (k ≫ h) hk',
+      glueVal_congr b ((k ≫ h) ≫ s) (k ≫ s') (by rw [Category.assoc, e]) hk' hk, y.res_one_one,
+      y.res_one_one, x.res_res' (k ≫ h) (𝟙 W) (k ≫ h) (Category.id_comp _),
+      x.res_res' h k (k ≫ h) rfl]
+    all_goals simp [← e]
+  map_smul s n w := by
+    symm
+    apply eq_glueElt
+    intro W k hk
+    rw [y.res_smul, glueElt_spec b hb hR s w k hk, x.res_smul, glueVal_smul, y.res_smul]
+    simp
+
+theorem glueElt_eq (hR : R ∈ J S) {W : C} (r : W ⟶ S) (hr : R r) (w : x.Fib r) :
+    glueElt b hb hR r w = y.res (𝟙 W) (by simp) (glueVal b r hr w) := by
+  have h1 := glueElt_spec b hb hR r w (𝟙 W) (by simpa using hr)
+  rw [glueVal_congr b (𝟙 W ≫ r) r (by simp) _ hr, y.res_one_one, x.res_one_one,
+    x.res_id' _ rfl] at h1
+  have h2 := congrArg (y.res (𝟙 W) (by simp : 𝟙 W ≫ 𝟙 W ≫ r ≫ f = r ≫ f)) h1
+  rw [y.res_one_one, y.res_id' _ rfl, y.res_one_one] at h2
+  · exact h2
+  all_goals simp
+
+/-- Any morphism with the gluing property is computed by `glueVal` on `R`. -/
+theorem map_eq_glueVal (m : Hom f x y)
+    (hm : ∀ {V : C} (g : V ⟶ S) (hg : R g) (u : Torsor.{t} J 𝒩 V) (a : Hom g u x),
+      Hom.comp rfl a m = b g hg u a) {W : C} (r : W ⟶ S) (hr : R r) (w : x.Fib r) :
+    m.map r w = y.res (𝟙 W) (by simp) (glueVal b r hr w) := by
+  dsimp only [glueVal]
+  rw [← hm r hr (x.restrict r) (x.restrictHom r), Hom.comp_map]
+  erw [m.map_res (𝟙 W) r (𝟙 W ≫ r) rfl w]
+  rw [y.res_one_one, y.res_one_one, y.res_one_one, y.res_id' _ rfl]
+  all_goals simp
+
+omit hb in
+/-- Two morphisms agreeing over the arrows of a covering sieve are equal. -/
+theorem Hom.ext_on (hR : R ∈ J S) (m₁ m₂ : Hom f x y)
+    (H : ∀ {W : C} (r : W ⟶ S), R r → ∀ w : x.Fib r, m₁.map r w = m₂.map r w) : m₁ = m₂ :=
+  Hom.ext' fun s w => y.ext_of_res (J.pullback_stable s hR) fun W k hk => by
+    rw [y.res_eq_res_res k rfl (Category.assoc k s f).symm (by simp),
+      y.res_eq_res_res k rfl (Category.assoc k s f).symm (by simp) (m₂.map s w),
+      ← m₁.map_res k s (k ≫ s) rfl, ← m₂.map_res k s (k ≫ s) rfl, H _ hk]
+
+include hb in
+/-- **Morphisms of torsors glue.** -/
+theorem exists_unique_glue (hR : R ∈ J S) :
+    ∃! m : Hom f x y, ∀ {V : C} (g : V ⟶ S) (hg : R g) (u : Torsor.{t} J 𝒩 V) (a : Hom g u x),
+      Hom.comp rfl a m = b g hg u a := by
+  refine ⟨glueHom b hb hR, fun {V} g hg u a => ?_, fun m hm => ?_⟩
+  · refine Hom.ext' fun t' c => ?_
+    rw [Hom.comp_map, b_map_eq b hb g hg u a t' (R.downward_closed hg t')]
+    show y.res _ _ (glueElt b hb hR (t' ≫ g) (a.map t' c)) = _
+    rw [glueElt_eq b hb hR _ (R.downward_closed hg t'), y.res_one_one]
+  · refine Hom.ext_on hR _ _ fun r hr w => ?_
+    rw [map_eq_glueVal b m hm r hr w]
+    show _ = glueElt b hb hR r w
+    rw [glueElt_eq b hb hR r hr]
+
+end Prestack
+
 variable (J 𝒩) in
 /-- **The trivial torsor** over `T`: every fibre is `𝒩(U)`, acted on by left multiplication. -/
 def trivial (h𝒩 : Presheaf.IsSheaf J (𝒩 ⋙ forget GrpCat)) (T : C) : Torsor.{w} J 𝒩 T where
@@ -339,5 +513,9 @@ theorem torsors_locallyConnected {T : C} (x y : (torsors.{t} J 𝒩).Obj T) :
 theorem torsors_locallyNonempty (h𝒩 : Presheaf.IsSheaf J (𝒩 ⋙ forget GrpCat)) (T : C) :
     ∃ R ∈ J T, ∀ ⦃V : C⦄ (g : V ⟶ T), R g → Nonempty ((torsors.{w} J 𝒩).Obj V) :=
   ⟨⊤, J.top_mem T, fun V _ _ => ⟨Torsor.trivial J 𝒩 h𝒩 V⟩⟩
+
+/-- **Torsors form a prestack**: morphisms glue. -/
+theorem torsors_isPrestack : (torsors.{t} J 𝒩).IsPrestack J :=
+  fun _ _ _ _ hR b hb => Torsor.exists_unique_glue b hb hR
 
 end MathlibExt.FibredGerbe
