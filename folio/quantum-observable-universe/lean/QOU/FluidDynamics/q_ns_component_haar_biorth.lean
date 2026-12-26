@@ -202,18 +202,36 @@ theorem match_dg_x {x : K} (hx0 : x ≠ 0) (hx : x ≠ 1) (a m n : ℕ) :
     (jk x⁻¹ (a + n) * jk x (m + n + 1) - (jk x⁻¹ a * x ^ m - x * jk x m)) *
         (x ^ a * (x ^ m)⁻¹) = jk x⁻¹ (m + n) * jk x (a + n + 1) := by
   have hx' : x - 1 ≠ 0 := sub_ne_zero.2 hx
-  simp only [jk_inv_div hx0 hx, jk_eq_div hx, pow_add, pow_one]
-  field_simp
-  ring
+  have e : x * x⁻¹ = 1 := mul_inv_cancel₀ hx0
+  have ew : (x - 1) * (x - 1)⁻¹ = 1 := mul_inv_cancel₀ hx'
+  have ea : x ^ a * x⁻¹ ^ a = 1 := by rw [← mul_pow, e, one_pow]
+  have em : x ^ m * x⁻¹ ^ m = 1 := by rw [← mul_pow, e, one_pow]
+  have en : x ^ n * x⁻¹ ^ n = 1 := by rw [← mul_pow, e, one_pow]
+  have jkx : ∀ k, jk x k = (x ^ k - 1) * (x - 1)⁻¹ := fun k => by
+    linear_combination (-(jk x k)) * ew + (x - 1)⁻¹ * jk_mul_sub_one x k
+  have jku : ∀ k, jk x⁻¹ k = (x⁻¹ ^ k - 1) * (-x * (x - 1)⁻¹) := fun k => by
+    linear_combination (jk x⁻¹ k * (x - 1)⁻¹) * e - jk x⁻¹ k * ew -
+      (x * (x - 1)⁻¹) * jk_mul_sub_one x⁻¹ k
+  simp only [jkx, jku, pow_add, pow_one]
+  linear_combination (-(x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n)*(x) - (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n) + (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a) - (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*(x ^ a)*(x ^ m)*(x ^ n) + (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x ^ a)*(x ^ m) + (x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ n)*(x) + (x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ n) - (x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹) + (x⁻¹ ^ m)*(x⁻¹ ^ n)*(x ^ a)*(x ^ n) + (x⁻¹ ^ m)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n)*(x) + (x⁻¹ ^ m)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n) - (x⁻¹ ^ m)*((x - 1)⁻¹)*(x ^ a) + (x⁻¹ ^ m)*(x ^ a)*(x ^ m)*(x ^ n) - (x⁻¹ ^ m)*(x ^ a) - ((x - 1)⁻¹)*(x ^ a)*(x ^ n)*(x) - ((x - 1)⁻¹)*(x ^ a)*(x ^ n) + ((x - 1)⁻¹) - (x ^ a)*(x ^ n)) * ew + (-(x⁻¹ ^ m)*(((x - 1)⁻¹) + 1)*((x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ m)*(x ^ n) - (x⁻¹ ^ n)*((x - 1)⁻¹) + (x⁻¹ ^ n)*(x ^ m)*(x ^ n) - (x ^ m))) * ea + (-(((x - 1)⁻¹) + 1)*((x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ n) + (x⁻¹ ^ n)*(x ^ n) - ((x - 1)⁻¹)*(x ^ a)*(x ^ n) - (x ^ a)*(x ^ n) - 1)) * em + ((((x - 1)⁻¹) + 1)^2*((x⁻¹ ^ m)*(x ^ a) - 1)) * en
 
 /-- The matching identity behind `α^a γ^m ↔ δ^a β^m`, in `x = q²`. -/
 theorem match_db_x {x : K} (hx0 : x ≠ 0) (hx : x ≠ 1) (a m n : ℕ) :
     (jk x⁻¹ (a + m + n) * jk x (0 + n + 1) - (jk x⁻¹ a * x⁻¹ ^ m + jk x⁻¹ m)) *
         (x ^ a * x ^ m) = jk x⁻¹ (0 + n) * jk x (a + m + n + 1) := by
   have hx' : x - 1 ≠ 0 := sub_ne_zero.2 hx
-  simp only [jk_inv_div hx0 hx, jk_eq_div hx, pow_add, pow_one, zero_add, inv_pow]
-  field_simp
-  ring
+  have e : x * x⁻¹ = 1 := mul_inv_cancel₀ hx0
+  have ew : (x - 1) * (x - 1)⁻¹ = 1 := mul_inv_cancel₀ hx'
+  have ea : x ^ a * x⁻¹ ^ a = 1 := by rw [← mul_pow, e, one_pow]
+  have em : x ^ m * x⁻¹ ^ m = 1 := by rw [← mul_pow, e, one_pow]
+  have en : x ^ n * x⁻¹ ^ n = 1 := by rw [← mul_pow, e, one_pow]
+  have jkx : ∀ k, jk x k = (x ^ k - 1) * (x - 1)⁻¹ := fun k => by
+    linear_combination (-(jk x k)) * ew + (x - 1)⁻¹ * jk_mul_sub_one x k
+  have jku : ∀ k, jk x⁻¹ k = (x⁻¹ ^ k - 1) * (-x * (x - 1)⁻¹) := fun k => by
+    linear_combination (jk x⁻¹ k * (x - 1)⁻¹) * e - jk x⁻¹ k * ew -
+      (x * (x - 1)⁻¹) * jk_mul_sub_one x⁻¹ k
+  simp only [jkx, jku, pow_add, pow_one, zero_add]
+  linear_combination (-(x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n)*(x) - (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n) + (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m) - (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*(x ^ a)*(x ^ m)*(x ^ n) + (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x ^ a)*(x ^ m) + (x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n)*(x) + (x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n) - (x⁻¹ ^ n)*((x - 1)⁻¹) + (x⁻¹ ^ n)*(x ^ a)*(x ^ m)*(x ^ n) - ((x - 1)⁻¹)*(x ^ a)*(x ^ m) + ((x - 1)⁻¹) - (x ^ a)*(x ^ m)) * ew + (-(x⁻¹ ^ m)*(x ^ m)*(((x - 1)⁻¹) + 1)*((x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ n) - (x⁻¹ ^ n)*((x - 1)⁻¹) + (x⁻¹ ^ n)*(x ^ n) - 1)) * ea + (-(((x - 1)⁻¹) + 1)*((x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ n) - (x⁻¹ ^ n)*((x - 1)⁻¹) + (x⁻¹ ^ n)*(x ^ n) - 1)) * em + ((((x - 1)⁻¹) + 1)^2*((x ^ a)*(x ^ m) - 1)) * en
 
 theorem qi_sq : qi * qi = ((q : K) * q)⁻¹ := by
   rw [Units.val_inv_eq_inv_val, mul_inv]
