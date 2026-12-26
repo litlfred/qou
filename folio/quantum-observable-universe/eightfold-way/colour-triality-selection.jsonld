@@ -13,9 +13,6 @@
   "label": "prop:colour-triality-selection",
   "kind": "proposition",
   "title": "Colour-neutral composites are exactly mesons and baryons",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/prop-flavour-colour-object-gates-blind"
-  ],
   "cites": [
     "references/fulton-harris1991"
   ],
@@ -25,7 +22,7 @@
     "triality",
     "confinement"
   ],
-  "leanRef": "qou:QOU.Eightfold.TrialitySelectionRule.neutral_decomposition",
+  "leanRef": "qou:QOU.Eightfold.TrialitySelectionRule.neutral_iff_decomposition",
   "text": "colour-triality-selection.md",
   "provenance": "authored"
 }

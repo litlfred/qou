@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "No fibre functor of one fibre gives the baryon singlet",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-sym2-gate-three-dim-object"
+    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group"
   ],
   "cites": [
     "references/bichon2003"

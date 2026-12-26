@@ -4,9 +4,9 @@ export default proposition({
   label: "prop:colour-triality-selection",
   title: "Colour-neutral composites are exactly mesons and baryons",
   lean: {
-    ref: "qou:QOU.Eightfold.TrialitySelectionRule.neutral_decomposition",
+    ref: "qou:QOU.Eightfold.TrialitySelectionRule.neutral_iff_decomposition",
   },
-  uses: ["prop:flavour-colour-object-gates-blind"],
+  uses: [],
   cites: ["fulton-harris1991"],
   tags: ["eightfold-way", "colour", "triality", "confinement"],
   authorNotes: [

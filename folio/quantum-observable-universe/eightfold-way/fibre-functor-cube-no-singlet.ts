@@ -6,7 +6,7 @@ export default proposition({
   lean: {
     ref: "qou:QOU.Eightfold.FibreFunctorDimension.no_one_dimensional_summand_of_cube",
   },
-  uses: ["prop:sym2-gate-three-dim-object"],
+  uses: ["def:quantum-gauge-group"],
   cites: ["bichon2003"],
   tags: ["eightfold-way", "baryon", "fibre-functor", "exclusion"],
   authorNotes: [
