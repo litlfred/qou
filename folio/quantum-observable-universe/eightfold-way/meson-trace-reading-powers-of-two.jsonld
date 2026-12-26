@@ -15,7 +15,8 @@
   "title": "Readings with power-of-two values at q = 1 are not the kaon-to-pion core",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-meson-label-embedding-readings",
-    "papers/quantum-observable-universe/blocks/def-mass-identity"
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/rem-meson-mass-splitting"
   ],
   "tags": [
     "eightfold-way",

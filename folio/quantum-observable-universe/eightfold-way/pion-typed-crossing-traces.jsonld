@@ -15,8 +15,7 @@
   "title": "Pion traces of the typed crossing words: mirror acts as bar, and the C-average",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
-    "papers/quantum-observable-universe/blocks/def-mass-identity",
-    "papers/quantum-observable-universe/blocks/rem-meson-mass-splitting"
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
   ],
   "tags": [
     "eightfold-way",
