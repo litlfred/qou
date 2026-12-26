@@ -3152,6 +3152,7 @@ import QOU.EightfoldWay.MurphyOctetMiddleOrders
 import QOU.EightfoldWay.MurphyOctetQDeformedGmo
 import QOU.EightfoldWay.MurphyOctetRegisterReading
 import QOU.EightfoldWay.NeutralLeptonFixesCharges
+import QOU.EightfoldWay.NeutralLeptonFixesChargesCleared
 import QOU.EightfoldWay.NonTraceMesonMassCandidates
 import QOU.EightfoldWay.NonetAnnularSingletAndBorromeanDischarge
 import QOU.EightfoldWay.NonetMixingUnconstrained
@@ -3277,6 +3278,8 @@ import QOU.Gravity.PalatiniFrameVariation
 import QOU.Gravity.ContactUnitAndMassUnit
 import QOU.Gravity.PalatiniTraceReversal
 import QOU.Gravity.StressEnergyConservation
+import QOU.Gravity.VacuumCouplingDropsOut
+import QOU.Gravity.ChargedMatterCoupling
 import QOU.GrobnerShirshov.BlockSplayPBW
 import QOU.GrobnerShirshov.ElectricalTL
 import QOU.GrobnerShirshov.FilteredSplayPBW
@@ -5099,6 +5102,7 @@ import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.GeorgiJarlskogTextureExact
 import QOU.StandardModel.GmoNonetEpsilonSize
+import QOU.StandardModel.GmoNonetSusceptibilityPremise
 import QOU.StandardModel.HQEBAndCHadronLifetimeHierarchyBridge
 import QOU.StandardModel.HadronBondMassTowerAndDiracSquareBridges
 import QOU.StandardModel.HadronOctetDecupletSpectrumBridge

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-isospin-zero-pairs-exchange-count",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:isospin-zero-pairs-exchange-count",
+  "kind": "proposition",
+  "title": "A state with $Z \\le N$ and lowest isospin contains $\\tfrac12 Z(N+1)$ pairs of isospin zero",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wigner-coefficient-from-channel-split"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-isospin-zero-pairs-exchange-count"
+  ],
+  "tags": [
+    "isospin",
+    "pair-exchange",
+    "nucleon-pairs",
+    "highest-weight"
+  ],
+  "leanRef": "qou:QOU.Nuclear.IsospinExchange.pairDefect_of_lowerOp_eq_zero",
+  "text": "isospin-zero-pairs-exchange-count.md",
+  "provenance": "authored"
+}
