@@ -211,6 +211,12 @@ export default chapter({
         "s5-free-hypermap-least-genus-four-proof",
         "s5-genus-four-signature",
         "s5-genus-four-signature-proof",
+        "triangle-signature-defect",
+        "triangle-signature-defect-proof",
+        "hurwitz-bound-combinatorial-surface",
+        "hurwitz-bound-combinatorial-surface-proof",
+        "genus-four-large-actions",
+        "genus-four-large-actions-proof",
       ],
     }),
     section({
