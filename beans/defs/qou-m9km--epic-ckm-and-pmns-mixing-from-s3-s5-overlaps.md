@@ -25,3 +25,7 @@ Rules: no empirical values in formal proofs; no fitting; literature first; axiom
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-0uga.
+
+## 2026-12-26
+
+F10 attack A7 at Bring's own modulus fails: weight 2 leaves no free parameter, and all four preregistered arms miss the reactor angle. Audit: `docs/audits/2026-12-26-neutrino-inputs-derivation.md`.

@@ -29,3 +29,7 @@ A structure beyond H₂ and the seesaw relation (e.g. the strand count of a rule
 - five strands of V⊕W / V⊗W: twist eigenvalues ≤ q^20 ≈ 8, but a hierarchy needs c ≈ 98;
 - framing anomaly: the local part is the twist θ_λ = q^{c(λ)}; the global part needs a root of unity.
 Lead not excluded: Dvali–Funcke 1602.03191 (gravitational θ-term). Still open.
+
+## 2026-12-26
+
+PR 19920: published neutrino rows read the paper's own mass scale (exponent 14), marked Selected (owner tap 13:11Z). The scale itself is still not derived. Audit: `docs/audits/2026-12-26-neutrino-inputs-derivation.md`.
