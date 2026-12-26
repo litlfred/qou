@@ -176,6 +176,8 @@ export default chapter({
         "nonet-annular-singlet-and-borromean-discharge-proof",
         "cottingham-charge-sq-and-jucys-murphy-hyperfine",
         "cottingham-charge-sq-and-jucys-murphy-hyperfine-proof",
+        "bag-pressure-balance-leaves-radius-free",
+        "bag-pressure-balance-leaves-radius-free-proof",
       ],
     }),
 

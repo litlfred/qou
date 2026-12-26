@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:48:34.863289+00:00",
-  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
+  "computedAt": "2026-12-26T17:33:14.437730+00:00",
+  "commitSha": "dad91a4f68927b6046b0ce8674a8201fa3ca8f54",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_no_arm_selection",
@@ -141,11 +141,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 9,
   "computation": "kl-mumu-unitarity-and-gim-fcnc-bridge",
   "scriptFile": "kl_mumu_unitarity_and_gim_fcnc_bridge_probe.py",
   "scriptHash": "d9aa4acb1186",
-  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+  "scriptCommitSha": "e2f38c5caf50efe904ece6d984e4ca488d23f9a9",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -160,7 +160,7 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
