@@ -1,0 +1,1 @@
+For a hyperbolic link, $\operatorname{Vol}(\overline{w})$ is the hyperbolic volume of its complement: that volume takes the value $\operatorname{Vol}$ on the cycle $z_w$ \cite[Theorem 7.5]{inoue-kabaya2010}, and the simplicial volume is the hyperbolic volume divided by $v_3$ \cite[Corollary 5]{frigerio-moraschini2021}. The theorem does not use this.

@@ -10,13 +10,17 @@ import Mathlib.Tactic.Ring
 set_option autoImplicit false
 
 /-!
-# Muon–Proton `+211.206 ppb` (`+9.49σ`) Four-Mechanism Triangulation & Radiative Closure Bridge
+# Muon–Proton Four-Mechanism Triangulation & Radiative Structure Bridge
 
 Pure Stage-`T2` ring-first module (`[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]`,
 `0 sorry`, `0` custom axioms, `0 [Field]`, `0 ℝ/ℂ/ℚ`, `0 Matrix`, `0 Classical`, `0` global
-instances) formalizing the exact algebraic obstructions and structural separations across ALL
-FOUR pre-registered first-principles mechanisms for the `+211.206 ± 22.2 ppb` (`+9.49σ`)
-muon–proton mass-ratio gap (`m_μ/m_e = Vol(4_1)/ħ_q²` at proton-pinned `q₀` vs CODATA 2022):
+instances) formalizing the algebraic structure of four pre-registered first-principles
+mechanisms bearing on `m_μ/m_e = Vol(4_1)/ħ_q²` at `q₀`.
+
+No measured value enters this module. The comparison of these terms with the measured
+muon/electron ratio is made outside the proofs, in
+`docs/audits/2026-12-26-muon-figure-eight-ye-closure-audit.md` and
+`docs/audits/2026-12-26-muon-nonperturbative-sectors.md`.
 
 ## Main Results
 
@@ -30,10 +34,7 @@ muon–proton mass-ratio gap (`m_μ/m_e = Vol(4_1)/ħ_q²` at proton-pinned `q�
    - **Opposite-Sign Tandem-Shift Lock:** keeping bare `m_μ/m_e` (`s_μ = 0`) and shifting
      `dq > 0` (`q_p → q_μ`) while holding both `m_p/m_e` and `1/α` fixed (`δ_p = δ_α = 0`)
      necessarily forces **opposite-sign** external counterterms `s_p > 0` AND `s_α < 0` locked
-     by `E_α * s_p = E_p * s_α`,
-   - **Form-B vs Form-C Robustness:** proves that even under pure Form-B (`c_2 = 0`), where
-     `q_α - q_p < 0.1 ppb` while `q_μ - q_p > 11 ppb`, `q_α` stays `> 110×` closer to `q_p`
-     than to `q_μ`.
+     by `E_α * s_p = E_p * s_α`.
 
 2. **Pillar 2 (`dglz_higher_loop_parity_and_double_sided_spectral_gap`):**
    Extends the figure-eight knot `4_1` DGLZ perturbative obstruction to exact higher loops
@@ -44,25 +45,18 @@ muon–proton mass-ratio gap (`m_μ/m_e = Vol(4_1)/ħ_q²` at proton-pinned `q�
    - **Amphicheiral Parity Killing of `S_5 = 49/5832` & `S_7 = -51973/4723920`:** every real
      odd-loop invariant `(r, 0)` is fixed by `pairConj`, forcing its imaginary-channel component
      to vanish identically,
-   - **Double-Sided Even-Loop Spectral Gap:** at `99/1000 < hb < 100/1000`, `202/100 < V < 203/100`,
-     and `211/10^9 < eps_mu < 212/10^9`, proves constructively
-     `0 < 9 * delta_6 < eps_mu < 7 * eps_mu < delta_4 < delta_2`, establishing that surviving
-     even-loop DGLZ terms jump straight across `211.2 ppb` from `+1,524 ppb` (`S_4`, wrong sign)
-     down to `-20.14 ppb` (`S_6`, `10.5×` too small).
+   - **Double-Sided Even-Loop Spectral Gap:** at `99/1000 < hb < 100/1000` and
+     `202/100 < V < 203/100`, proves `1500/10^9 < delta_4 < 1610/10^9`, `19/10^9 < delta_6 < 22/10^9`
+     and `68 * delta_6 < delta_4 < delta_2`: no even-loop term lies between `S_6` and `S_4`.
 
-3. **Pillar 3 (`qed_twoloop_bekavac_special_values_and_radiative_separation`):**
+3. **Pillar 3 (`qed_twoloop_bekavac_special_values_and_signs`):**
    Formalizes the exact Gray–Broadhurst–Grafe–Schilcher (1990) / Bekavac–Grozin–Seidel–Steinhauser
-   (2007, Eq. 15) 2-loop QED pole-mass structure and multi-channel SM radiative separation:
+   (2007, Eq. 15) 2-loop QED pole-mass structure:
    - Exact cleared boundary difference `4 * (c2_1 - c2_0) = pi2 - 3` from `96 * c2_0 = -71 - 8 * pi2`
      and `96 * c2_1 = 16 * pi2 - 143`, proving strict opposite signs `c2_0 < -3/2 < 0 < 1/7 < c2_1`,
-   - Exact factor-of-2 QED-vs-QCD linear electron-recoil identity `d_lin_QED = 2 * d_lin_QCD > 0`
-     (strictly **wrong sign** relative to the needed downward shift `-eps_mu < 0`),
+   - Exact factor-of-2 QED-vs-QCD linear electron-recoil identity `d_lin_QED = 2 * d_lin_QCD > 0`,
    - Exact heavy-decoupling negativity law `150 * x^2 * c2_dec = -(20 * L_x + 19) → c2_dec < 0`
-     (certifying the negative sign of heavy-`τ` and hadronic VP decoupling),
-   - Strict multi-channel radiative separation bracketing `eps_mu ∈ (211/10^9, 212/10^9)`:
-     `150 * d_ew < eps_mu`, `20 * d_tau < eps_mu`, `14 * d_3L < eps_mu`, `3 * d_recoil < eps_mu`,
-     `19 * eps_mu < 10 * d_hvp_qou`, `2 * eps_mu < d_hvp_pdg`, `39 * eps_mu < d_2L_full`,
-     `80000 * eps_mu < d_1L`.
+     (certifying the negative sign of heavy-`τ` and hadronic VP decoupling).
 
 4. **Pillar 4 (`hbar_step_definition_strict_hierarchy_and_exclusion`):**
    Over every `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `r * ri = 1`, `q = r^2`,
@@ -73,12 +67,11 @@ muon–proton mass-ratio gap (`m_μ/m_e = Vol(4_1)/ħ_q²` at proton-pinned `q�
      * `(q + 1)^2 * M(h_half) = 4 * M(hb)`,
      * `M(q - 1) = p^2 * M(hb)` (relative drop identically `hb * (1 + p)`),
    - Strict inverse-square ordering `0 < M(s) < M(h_half) < M(r - ri) < M(hb)` and constructive
-     `> 9%` (`> 420,000 * eps_mu`) exclusion of all alternative step definitions at `99/1000 < hb`.
+     `> 9%` exclusion of all alternative step definitions at `99/1000 < hb`.
 
 5. **Pillar 5 (Honest `§3b-cond` Boundary Structure `MuonProtonGapClosureBoundary` & Master Capstone
-   `muon_proton_211ppb_gap_triangulation_master_certificate`):**
-   Zero global Lean instances; certifies honestly that no pre-registered single mechanism closes
-   the `+211.206 ppb` gap (`selected = "none"`, `fake_retirements = 0`).
+   `muon_proton_triangulation_master_certificate`):**
+   Zero global Lean instances (`selected = "none"`, `fake_retirements = 0`).
 
 -- Ref: [gray1990] N. Gray, D. J. Broadhurst, W. Grafe, K. Schilcher, Z. Phys. C 48 (1990) 673
 -- Ref: [bekavac2007] S. Bekavac, A. Grozin, D. Seidel, M. Steinhauser, JHEP 10 (2007) 006
@@ -173,7 +166,7 @@ end Helpers
 
 /-! ## Section 1: Pillar 1 — Three-Way Pin Triangulation & Opposite-Sign Tandem-Shift Lock -/
 
-/-- **Pillar 1 (Exact Cleared Three-Way Pin Triangulation, Tandem-Shift Lock & Form-B Robustness):**
+/-- **Pillar 1 (Exact Cleared Three-Way Pin Triangulation, Tandem-Shift Lock & Elasticity Ratios):**
 Over every `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, given linearized relative
 responses `delta_mu = E_mu * dq + s_mu`, `delta_p = E_p * dq + s_p`, `delta_alpha = E_alpha * dq + s_alpha`:
 1. Exact division-free `dq`-elimination identities across all three observable pairs:
@@ -183,22 +176,18 @@ responses `delta_mu = E_mu * dq + s_mu`, `delta_p = E_p * dq + s_p`, `delta_alph
 2. **Opposite-Sign Tandem-Shift Lock:** if `s_mu = 0` (keeping bare `m_μ/m_e`), `dq > 0`
    (shifting `q_p → q_μ`), and both `m_p/m_e` and `1/α` remain pinned (`delta_p = delta_alpha = 0`),
    then necessarily `delta_mu < 0`, `0 < s_p`, `s_alpha < 0`, and `E_alpha * s_p = E_p * s_alpha`.
-3. **Elasticity Ratios & Form-B Robustness:** at `181/10 < -E_mu < 182/10`, `209/10 < -E_p < 210/10`,
-   `68/10 < E_alpha < 69/10`, and `0 < dq_alpha_B < 1/100` (in `10⁻⁸` units, i.e., `< 0.1 ppb`
-   even for pure Form-B `c_2 = 0`) while `11/10 < dq_mu` (`> 11 ppb`), proves
-   `11 * (-E_mu) < 10 * (-E_p)`, `3 * E_alpha < -E_p`, `5 * E_alpha < 2 * (-E_mu)`, and
-   `110 * dq_alpha_B < dq_mu`. -/
+3. **Elasticity Ratios:** at `181/10 < -E_mu < 182/10`, `209/10 < -E_p < 210/10` and
+   `68/10 < E_alpha < 69/10`, proves `11 * (-E_mu) < 10 * (-E_p)`, `3 * E_alpha < -E_p` and
+   `5 * E_alpha < 2 * (-E_mu)`. -/
 theorem three_way_pin_sensitivity_and_tandem_lock
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {E_mu E_p E_alpha dq s_mu s_p s_alpha delta_mu delta_p delta_alpha dq_alpha_B dq_mu : R}
+    {E_mu E_p E_alpha dq s_mu s_p s_alpha delta_mu delta_p delta_alpha : R}
     (hmu : delta_mu = E_mu * dq + s_mu)
     (hp : delta_p = E_p * dq + s_p)
     (ha : delta_alpha = E_alpha * dq + s_alpha)
     (hEmu_lo : 181 < 10 * (-E_mu)) (hEmu_hi : 10 * (-E_mu) < 182)
     (hEp_lo : 209 < 10 * (-E_p)) (hEp_hi : 10 * (-E_p) < 210)
-    (hEa_lo : 68 < 10 * E_alpha) (hEa_hi : 10 * E_alpha < 69)
-    (hdqB_pos : 0 < dq_alpha_B) (hdqB_hi : 100 * dq_alpha_B < 1)
-    (hdqmu_lo : 11 < 10 * dq_mu) :
+    (hEa_lo : 68 < 10 * E_alpha) (hEa_hi : 10 * E_alpha < 69) :
     E_p * delta_alpha - E_alpha * delta_p = E_p * s_alpha - E_alpha * s_p
     ∧ E_mu * delta_p - E_p * delta_mu = E_mu * s_p - E_p * s_mu
     ∧ E_mu * delta_alpha - E_alpha * delta_mu = E_mu * s_alpha - E_alpha * s_mu
@@ -207,8 +196,7 @@ theorem three_way_pin_sensitivity_and_tandem_lock
     ∧ 11 * (-E_mu) < 10 * (-E_p)
     ∧ 10 * (-E_p) < 12 * (-E_mu)
     ∧ 3 * E_alpha < -E_p
-    ∧ 5 * E_alpha < 2 * (-E_mu)
-    ∧ 110 * dq_alpha_B < dq_mu := by
+    ∧ 5 * E_alpha < 2 * (-E_mu) := by
   have helim_pa : E_p * delta_alpha - E_alpha * delta_p = E_p * s_alpha - E_alpha * s_p := by
     rw [ha, hp]
     ring
@@ -244,8 +232,7 @@ theorem three_way_pin_sensitivity_and_tandem_lock
   have hrat_pm_hi : 10 * (-E_p) < 12 * (-E_mu) := by linarith
   have hrat_ap : 3 * E_alpha < -E_p := by linarith
   have hrat_am : 5 * E_alpha < 2 * (-E_mu) := by linarith
-  have hformB : 110 * dq_alpha_B < dq_mu := by linarith
-  exact ⟨helim_pa, helim_mp, helim_ma, htandem, hrat_pm_lo, hrat_pm_hi, hrat_ap, hrat_am, hformB⟩
+  exact ⟨helim_pa, helim_mp, helim_ma, htandem, hrat_pm_lo, hrat_pm_hi, hrat_ap, hrat_am⟩
 
 /-! ## Section 2: Pillar 2 — Higher-Loop DGLZ `4_1` Parity & Double-Sided Even-Loop Spectral Gap -/
 
@@ -258,15 +245,14 @@ Over every `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`:
    Every conjugation-even element `w_odd_loop` (`pairConj w = w`) has `w.2 = 0` (vanishes in the
    imaginary volume channel `S_0 = i Vol(4_1)`).
 3. **Constructive Double-Sided Even-Loop Spectral Gap:**
-   At `99/1000 < hb < 100/1000`, `202/100 < V < 203/100`, `88/1000 < b_2 < 89/1000`, and
-   `211/10^9 < eps_mu < 212/10^9`, proves:
-   - `delta_4 = 3 * b_4 * hb^4 / V`: `1500/10^9 < delta_4 < 1610/10^9` (`7 * eps_mu < delta_4`),
-   - `delta_6 = 5 * b_6 * hb^6 / V`: `19/10^9 < delta_6 < 22/10^9` (`9 * delta_6 < eps_mu`),
+   At `99/1000 < hb < 100/1000`, `202/100 < V < 203/100` and `88/1000 < b_2`, proves:
+   - `delta_4 = 3 * b_4 * hb^4 / V`: `1500/10^9 < delta_4 < 1610/10^9`,
+   - `delta_6 = 5 * b_6 * hb^6 / V`: `19/10^9 < delta_6 < 22/10^9`,
    - `delta_2 = b_2 * hb^2 / V`: `420000/10^9 < delta_2` (`delta_4 < delta_2`),
-   establishing the strict double-sided spectral gap `0 < 9 * delta_6 < eps_mu < 7 * eps_mu < delta_4 < delta_2`. -/
+   hence `68 * delta_6 < delta_4 < delta_2`. -/
 theorem dglz_higher_loop_parity_and_double_sided_spectral_gap
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {hb V b_2 b_4 b_6 delta_2 delta_4 delta_6 eps_mu : R}
+    {hb V b_2 b_4 b_6 delta_2 delta_4 delta_6 : R}
     {w_s5 w_s7 : R × R}
     (hs5_even : pairConj w_s5 = w_s5)
     (hs7_even : pairConj w_s7 = w_s7)
@@ -277,8 +263,7 @@ theorem dglz_higher_loop_parity_and_double_sided_spectral_gap
     (hb6_pos : 0 < b_6) (hb6_sq : 161993420467200 * b_6 ^ 2 = 12102420121)
     (hd2 : V * delta_2 = b_2 * hb ^ 2)
     (hd4 : V * delta_4 = 3 * b_4 * hb ^ 4)
-    (hd6 : V * delta_6 = 5 * b_6 * hb ^ 6)
-    (heps_lo : 211 < 1000000000 * eps_mu) (heps_hi : 1000000000 * eps_mu < 212) :
+    (hd6 : V * delta_6 = 5 * b_6 * hb ^ 6) :
     w_s5.2 = 0
     ∧ w_s7.2 = 0
     ∧ 107 < 10000 * b_4
@@ -289,8 +274,7 @@ theorem dglz_higher_loop_parity_and_double_sided_spectral_gap
     ∧ 1000000000 * delta_4 < 1610
     ∧ 19 < 1000000000 * delta_6
     ∧ 1000000000 * delta_6 < 22
-    ∧ 9 * delta_6 < eps_mu
-    ∧ 7 * eps_mu < delta_4
+    ∧ 68 * delta_6 < delta_4
     ∧ delta_4 < delta_2 := by
   have hs5_im : w_s5.2 = 0 := by
     have h2 : -w_s5.2 = w_s5.2 := congrArg Prod.snd hs5_even
@@ -466,33 +450,27 @@ theorem dglz_higher_loop_parity_and_double_sided_spectral_gap
         mul_lt_mul_of_pos_left hprod (by norm_num)
       linarith
     exact lt_of_mul_lt_mul_left_pos (by linarith) hm
-  have hgap_lo : 9 * delta_6 < eps_mu := by linarith
-  have hgap_hi : 7 * eps_mu < delta_4 := by linarith
+  have hgap : 68 * delta_6 < delta_4 := by linarith
   have hd4_lt_d2 : delta_4 < delta_2 := by linarith
   have _ : 0 < b_2 := by linarith
   exact ⟨hs5_im, hs7_im, hb4_lo, hb4_hi, hb6_lo, hb6_hi, hd4_lo, hd4_hi, hd6_lo, hd6_hi,
-    hgap_lo, hgap_hi, hd4_lt_d2⟩
+    hgap, hd4_lt_d2⟩
 
-/-! ## Section 3: Pillar 3 — Exact 2-Loop QED Pole-Mass Structure & Multi-Channel Radiative Exclusion -/
+/-! ## Section 3: Pillar 3 — Exact 2-Loop QED Pole-Mass Structure -/
 
-/-- **Pillar 3 (Gray–Broadhurst–Bekavac Eq. 15 Exact Special Values, Wrong-Sign Recoil, Heavy-Decoupling Negativity & Multi-Channel Separation):**
+/-- **Pillar 3 (Gray–Broadhurst–Bekavac Eq. 15 Exact Special Values, Recoil Sign & Heavy-Decoupling Negativity):**
 Over every `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`:
 1. **Exact Boundary Difference & Opposite Signs:** from `96 * c2_0 = -71 - 8 * pi2` (massless
    electron loop `x = 0`) and `96 * c2_1 = 16 * pi2 - 143` (equal-mass self-loop `x = 1`) with
    `986/100 < pi2 < 987/100`, proves `4 * (c2_1 - c2_0) = pi2 - 3` and `2 * c2_0 < -3 < 0 < 1 < 7 * c2_1`.
-2. **Exact QED-vs-QCD Factor-of-2 Recoil & Wrong-Sign Obstruction:** from
+2. **Exact QED-vs-QCD Factor-of-2 Recoil and its sign:** from
    `4 * d_lin_QED = pi2 * r * a_pi^2` (`C_F T_F = 1`) and `8 * d_lin_QCD = pi2 * r * a_pi^2`
-   with `0 < r`, `0 < a_pi`, proves `d_lin_QED = 2 * d_lin_QCD > 0`, strictly opposite in sign
-   to the required downward correction `-eps_mu < 0`.
+   with `0 < r`, `0 < a_pi`, proves `d_lin_QED = 2 * d_lin_QCD > 0`.
 3. **Exact Heavy-Decoupling Negativity Law:** from `150 * x^2 * c2_dec = -(20 * L_x + 19)`
-   (`-(2/15 ln x + 19/150) / x^2`) with `0 < x` and `0 < L_x`, proves `c2_dec < 0` strictly.
-4. **Multi-Channel Radiative Separation Cascade:** bracketing `eps_mu ∈ (211/10^9, 212/10^9)`,
-   certifies strict separation of every SM radiative channel (1L EW, 2L heavy `τ`, 3L QED, 2L
-   finite-`m_e` recoil, 2L HVP QOU-KSRF & PDG, full 2L QED `e`-loop, and 1L QED `MS-bar→pole`). -/
-theorem qed_twoloop_bekavac_special_values_and_radiative_separation
+   (`-(2/15 ln x + 19/150) / x^2`) with `0 < x` and `0 < L_x`, proves `c2_dec < 0` strictly. -/
+theorem qed_twoloop_bekavac_special_values_and_signs
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {pi2 c2_0 c2_1 r a_pi d_lin_QED d_lin_QCD x L_x c2_dec eps_mu
-     d_ew d_tau d_3L d_recoil d_hvp_qou d_hvp_pdg d_2L_full d_1L : R}
+    {pi2 c2_0 c2_1 r a_pi d_lin_QED d_lin_QCD x L_x c2_dec : R}
     (hpi2_lo : 986 < 100 * pi2) (hpi2_hi : 100 * pi2 < 987)
     (hc20 : 96 * c2_0 = -71 - 8 * pi2)
     (hc21 : 96 * c2_1 = 16 * pi2 - 143)
@@ -500,31 +478,13 @@ theorem qed_twoloop_bekavac_special_values_and_radiative_separation
     (hlinQED : 4 * d_lin_QED = pi2 * r * a_pi ^ 2)
     (hlinQCD : 8 * d_lin_QCD = pi2 * r * a_pi ^ 2)
     (hx_pos : 0 < x) (hLx_pos : 0 < L_x)
-    (hdec : 150 * x ^ 2 * c2_dec = -(20 * L_x + 19))
-    (heps_lo : 211 < 1000000000 * eps_mu) (heps_hi : 1000000000 * eps_mu < 212)
-    (hew_hi : 10000000000 * d_ew < 12)
-    (htau_hi : 1000000000 * d_tau < 10)
-    (h3L_hi : 1000000000 * d_3L < 15)
-    (hrec_hi : 1000000000 * d_recoil < 65)
-    (hhvpQ_lo : 420 < 1000000000 * d_hvp_qou)
-    (hhvpP_lo : 480 < 1000000000 * d_hvp_pdg)
-    (h2L_lo : 8300 < 1000000000 * d_2L_full)
-    (h1L_lo : 18000000 < 1000000000 * d_1L) :
+    (hdec : 150 * x ^ 2 * c2_dec = -(20 * L_x + 19)) :
     4 * (c2_1 - c2_0) = pi2 - 3
     ∧ 2 * c2_0 < -3
     ∧ 1 < 7 * c2_1
     ∧ d_lin_QED = 2 * d_lin_QCD
-    ∧ -eps_mu < 0
     ∧ 0 < d_lin_QED
-    ∧ c2_dec < 0
-    ∧ 150 * d_ew < eps_mu
-    ∧ 20 * d_tau < eps_mu
-    ∧ 14 * d_3L < eps_mu
-    ∧ 3 * d_recoil < eps_mu
-    ∧ 19 * eps_mu < 10 * d_hvp_qou
-    ∧ 2 * eps_mu < d_hvp_pdg
-    ∧ 39 * eps_mu < d_2L_full
-    ∧ 80000 * eps_mu < d_1L := by
+    ∧ c2_dec < 0 := by
   have hdiff : 4 * (c2_1 - c2_0) = pi2 - 3 := by
     have hmul : (24 : R) * (4 * (c2_1 - c2_0)) = 24 * (pi2 - 3) := by
       have hl : (24 : R) * (4 * (c2_1 - c2_0)) = 96 * c2_1 - 96 * c2_0 := by ring
@@ -553,17 +513,7 @@ theorem qed_twoloop_bekavac_special_values_and_radiative_separation
       rw [mul_zero, hdec]
       linarith
     exact lt_of_mul_lt_mul_left_pos hx2_pos hneg
-  have hnegeps : -eps_mu < 0 := by linarith
-  have h1 : 150 * d_ew < eps_mu := by linarith
-  have h2 : 20 * d_tau < eps_mu := by linarith
-  have h3 : 14 * d_3L < eps_mu := by linarith
-  have h4 : 3 * d_recoil < eps_mu := by linarith
-  have h5 : 19 * eps_mu < 10 * d_hvp_qou := by linarith
-  have h6 : 2 * eps_mu < d_hvp_pdg := by linarith
-  have h7 : 39 * eps_mu < d_2L_full := by linarith
-  have h8 : 80000 * eps_mu < d_1L := by linarith
-  exact ⟨hdiff, hc20_neg, hc21_pos, h2x, hnegeps, hlin_pos, hdec_neg,
-    h1, h2, h3, h4, h5, h6, h7, h8⟩
+  exact ⟨hdiff, hc20_neg, hc21_pos, h2x, hlin_pos, hdec_neg⟩
 
 /-! ## Section 4: Pillar 4 — Canonical `ħ_q` Step Hierarchy & Alternative-Step Exclusion -/
 
@@ -580,11 +530,11 @@ Over every `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `r * ri =
    - `(q + 1)^2 * M_hh = 4 * M_hb`,
    - `M_s = p^2 * M_hb` (so `M_hb - M_s = hb * (1 + p) * M_hb`),
    - `0 < M_s < M_hh < M_sh < M_hb`.
-3. **Constructive `> 9%` (`> 420,000 * eps_mu`) Exclusion:** at `99/1000 < hb` and
-   `eps_mu < 212/10^9`, proves `9 * M_hb < 100 * (M_hb - M_sh)` and `420000 * eps_mu < hb`. -/
+3. **Constructive `> 9%` Exclusion:** at `99/1000 < hb`, proves
+   `9 * M_hb < 100 * (M_hb - M_sh)`. -/
 theorem hbar_step_definition_strict_hierarchy_and_exclusion
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {r ri q p hb sh hh s V M_hb M_sh M_hh M_s eps_mu : R}
+    {r ri q p hb sh hh s V M_hb M_sh M_hh M_s : R}
     (hr_gt1 : 1 < r)
     (hr_inv : r * ri = 1)
     (hq : q = r ^ 2) (hp : p = ri ^ 2)
@@ -593,8 +543,7 @@ theorem hbar_step_definition_strict_hierarchy_and_exclusion
     (hV_pos : 0 < V)
     (hMhb : hb ^ 2 * M_hb = V) (hMsh : sh ^ 2 * M_sh = V)
     (hMhh : hh ^ 2 * M_hh = V) (hMs : s ^ 2 * M_s = V)
-    (hhb_lo : 99 < 1000 * hb)
-    (heps_hi : 1000000000 * eps_mu < 212) :
+    (hhb_lo : 99 < 1000 * hb) :
     0 < hb
     ∧ hb < sh
     ∧ sh < hh
@@ -606,8 +555,7 @@ theorem hbar_step_definition_strict_hierarchy_and_exclusion
     ∧ M_s < M_hh
     ∧ M_hh < M_sh
     ∧ M_sh < M_hb
-    ∧ 9 * M_hb < 100 * (M_hb - M_sh)
-    ∧ 420000 * eps_mu < hb := by
+    ∧ 9 * M_hb < 100 * (M_hb - M_sh) := by
   have hr_pos : 0 < r := by linarith
   have hri_pos : 0 < ri := by
     have hm : r * 0 < r * ri := by linarith
@@ -775,16 +723,14 @@ theorem hbar_step_definition_strict_hierarchy_and_exclusion
     have h1 : (90 : R) < 1000 * hb := by linarith
     have hm : (90 : R) * M_hb < (1000 * hb) * M_hb := mul_lt_mul_of_pos_right h1 hMhb_pos
     linarith
-  have h420k : 420000 * eps_mu < hb := by linarith
   exact ⟨hhb_pos, hhb_lt_sh, hsh_lt_hh, hhh_lt_s, hMsh_eq, hMhh_eq, hMs_eq, hdrop_eq,
-    hMs_lt_Mhh, hMhh_lt_Msh, hMsh_lt_Mhb, h9pct, h420k⟩
+    hMs_lt_Mhh, hMhh_lt_Msh, hMsh_lt_Mhb, h9pct⟩
 
 /-! ## Section 5: Honest `§3b-cond` Boundary Structure (Zero Global Instances) & Master Capstone -/
 
-/-- Explicit `§3b-cond` boundary structure isolating the remaining open physics of the
-`+211.206 ± 22.2 ppb` (`+9.49σ`) muon–proton gap after all four pre-registered mechanisms
-(QED/HVP/EW radiative shifts, higher-loop DGLZ `S_4..S_8` & trans-series, 3-way pin
-triangulation, and canonical `ħ_q` step alternatives) are certified with `selected = "none"`
+/-- Explicit `§3b-cond` boundary structure collecting the scales shared by the four
+pre-registered mechanisms (QED radiative structure, higher-loop DGLZ terms, 3-way pin
+triangulation, and canonical `ħ_q` step alternatives), with `selected = "none"`
 and `fake_retirements = 0`. **Zero global Lean instances** are declared in this module. -/
 structure MuonProtonGapClosureBoundary (R : Type*) [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] where
@@ -810,35 +756,25 @@ structure MuonProtonGapClosureBoundary (R : Type*) [CommRing R] [LinearOrder R]
   hV_lo : 202 < 100 * V
   /-- Upper bound `V < 203/100`. -/
   hV_hi : 100 * V < 203
-  /-- Observed bare-QOU muon excess `eps_mu` (`+211.206 ppb`). -/
-  eps_mu : R
-  /-- Lower bound `211/10^9 < eps_mu`. -/
-  heps_lo : 211 < 1000000000 * eps_mu
-  /-- Upper bound `eps_mu < 212/10^9`. -/
-  heps_hi : 1000000000 * eps_mu < 212
 
-/-- **Master Capstone Certificate (`muon_proton_211ppb_gap_triangulation_master_certificate`):**
+/-- **Master Capstone Certificate (`muon_proton_triangulation_master_certificate`):**
 Unites all four pre-registered mechanisms with the honest `§3b-cond` boundary structure
 `MuonProtonGapClosureBoundary`, certifying simultaneously:
-1. Opposite-sign tandem-shift lock (`s_p > 0`, `s_alpha < 0`, `E_alpha * s_p = E_p * s_alpha`)
-   and Form-B robustness (`110 * dq_alpha_B < dq_mu`),
+1. Opposite-sign tandem-shift lock (`s_p > 0`, `s_alpha < 0`, `E_alpha * s_p = E_p * s_alpha`),
 2. Exact DGLZ amphicheiral parity killing of `S_5, S_7` (`w.2 = 0`) and double-sided even-loop
-   spectral gap `0 < 9 * delta_6 < eps_mu < 7 * eps_mu < delta_4 < delta_2`,
+   spectral gap `68 * delta_6 < delta_4 < delta_2`,
 3. Exact Bekavac–Gray–Broadhurst 2-loop QED boundary split `4 * (c2_1 - c2_0) = pi2 - 3`,
-   wrong-sign linear electron recoil (`-eps_mu < 0 < d_lin_QED`), heavy-decoupling negativity
-   (`c2_dec < 0`), and multi-channel SM radiative separation (`150 * d_ew < eps_mu`,
-   `20 * d_tau < eps_mu`, `14 * d_3L < eps_mu`, `3 * d_recoil < eps_mu`,
-   `19 * eps_mu < 10 * d_hvp_qou`, `2 * eps_mu < d_hvp_pdg`, `39 * eps_mu < d_2L_full`),
+   positive linear electron recoil (`0 < d_lin_QED`) and heavy-decoupling negativity
+   (`c2_dec < 0`),
 4. Exact step hierarchy `0 < hb < r - ri < h_half < q - 1`, exact carrier scaling
-   `M(2 sinh(ln q / 2)) = q⁻¹ * M(hb)` (`> 9%`, `> 420,000 * eps_mu` drop). -/
-theorem muon_proton_211ppb_gap_triangulation_master_certificate
+   `M(2 sinh(ln q / 2)) = q⁻¹ * M(hb)` (`> 9%` drop). -/
+theorem muon_proton_triangulation_master_certificate
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (B : MuonProtonGapClosureBoundary R)
-    {E_mu E_p E_alpha dq s_mu s_p s_alpha delta_mu delta_p delta_alpha dq_alpha_B dq_mu : R}
+    {E_mu E_p E_alpha dq s_mu s_p s_alpha delta_mu delta_p delta_alpha : R}
     {b_2 b_4 b_6 delta_2 delta_4 delta_6 : R}
     {w_s5 w_s7 : R × R}
-    {pi2 c2_0 c2_1 r_emu a_pi d_lin_QED d_lin_QCD x_h L_x c2_dec
-     d_ew d_tau d_3L d_recoil d_hvp_qou d_hvp_pdg d_2L_full d_1L : R}
+    {pi2 c2_0 c2_1 r_emu a_pi d_lin_QED d_lin_QCD x_h L_x c2_dec : R}
     {hh M_hb M_sh M_hh M_s : R}
     (hmu : delta_mu = E_mu * dq + s_mu)
     (hp : delta_p = E_p * dq + s_p)
@@ -846,8 +782,6 @@ theorem muon_proton_211ppb_gap_triangulation_master_certificate
     (hEmu_lo : 181 < 10 * (-E_mu)) (hEmu_hi : 10 * (-E_mu) < 182)
     (hEp_lo : 209 < 10 * (-E_p)) (hEp_hi : 10 * (-E_p) < 210)
     (hEa_lo : 68 < 10 * E_alpha) (hEa_hi : 10 * E_alpha < 69)
-    (hdqB_pos : 0 < dq_alpha_B) (hdqB_hi : 100 * dq_alpha_B < 1)
-    (hdqmu_lo : 11 < 10 * dq_mu)
     (hs5_even : pairConj w_s5 = w_s5) (hs7_even : pairConj w_s7 = w_s7)
     (hb2_lo : 88 < 1000 * b_2)
     (hb4_pos : 0 < b_4) (hb4_sq : 10203667200 * b_4 ^ 2 = 1168561)
@@ -862,10 +796,6 @@ theorem muon_proton_211ppb_gap_triangulation_master_certificate
     (hlinQCD : 8 * d_lin_QCD = pi2 * r_emu * a_pi ^ 2)
     (hx_pos : 0 < x_h) (hLx_pos : 0 < L_x)
     (hdec : 150 * x_h ^ 2 * c2_dec = -(20 * L_x + 19))
-    (hew_hi : 10000000000 * d_ew < 12) (htau_hi : 1000000000 * d_tau < 10)
-    (h3L_hi : 1000000000 * d_3L < 15) (hrec_hi : 1000000000 * d_recoil < 65)
-    (hhvpQ_lo : 420 < 1000000000 * d_hvp_qou) (hhvpP_lo : 480 < 1000000000 * d_hvp_pdg)
-    (h2L_lo : 8300 < 1000000000 * d_2L_full) (h1L_lo : 18000000 < 1000000000 * d_1L)
     (hhh : 2 * hh = B.r ^ 2 - B.ri ^ 2)
     (hMhb : B.hb ^ 2 * M_hb = B.V)
     (hMsh : (B.r - B.ri) ^ 2 * M_sh = B.V)
@@ -873,38 +803,31 @@ theorem muon_proton_211ppb_gap_triangulation_master_certificate
     (hMs : (B.r ^ 2 - 1) ^ 2 * M_s = B.V) :
     (s_mu = 0 → 0 < dq → delta_p = 0 → delta_alpha = 0 →
       delta_mu < 0 ∧ 0 < s_p ∧ s_alpha < 0 ∧ E_alpha * s_p = E_p * s_alpha)
-    ∧ 110 * dq_alpha_B < dq_mu
     ∧ w_s5.2 = 0
     ∧ w_s7.2 = 0
-    ∧ 9 * delta_6 < B.eps_mu
-    ∧ 7 * B.eps_mu < delta_4
+    ∧ 68 * delta_6 < delta_4
     ∧ delta_4 < delta_2
     ∧ 4 * (c2_1 - c2_0) = pi2 - 3
     ∧ d_lin_QED = 2 * d_lin_QCD
-    ∧ -B.eps_mu < 0
     ∧ 0 < d_lin_QED
     ∧ c2_dec < 0
-    ∧ 19 * B.eps_mu < 10 * d_hvp_qou
-    ∧ 2 * B.eps_mu < d_hvp_pdg
     ∧ M_sh = B.ri ^ 2 * M_hb
-    ∧ 9 * M_hb < 100 * (M_hb - M_sh)
-    ∧ 420000 * B.eps_mu < B.hb := by
+    ∧ 9 * M_hb < 100 * (M_hb - M_sh) := by
   have hV_pos : 0 < B.V := by linarith [B.hV_lo]
   rcases three_way_pin_sensitivity_and_tandem_lock
-      hmu hp ha hEmu_lo hEmu_hi hEp_lo hEp_hi hEa_lo hEa_hi hdqB_pos hdqB_hi hdqmu_lo with
-    ⟨_, _, _, htandem, _, _, _, _, hformB⟩
+      hmu hp ha hEmu_lo hEmu_hi hEp_lo hEp_hi hEa_lo hEa_hi with
+    ⟨_, _, _, htandem, _, _, _, _⟩
   rcases dglz_higher_loop_parity_and_double_sided_spectral_gap
       hs5_even hs7_even B.hhb_lo B.hhb_hi B.hV_lo B.hV_hi hb2_lo hb4_pos hb4_sq
-      hb6_pos hb6_sq hd2 hd4 hd6 B.heps_lo B.heps_hi with
-    ⟨hs5_im, hs7_im, _, _, _, _, _, _, _, _, hgap_lo, hgap_hi, hd4_lt_d2⟩
-  rcases qed_twoloop_bekavac_special_values_and_radiative_separation
-      hpi2_lo hpi2_hi hc20 hc21 hr_pos hapi_pos hlinQED hlinQCD hx_pos hLx_pos hdec
-      B.heps_lo B.heps_hi hew_hi htau_hi h3L_hi hrec_hi hhvpQ_lo hhvpP_lo h2L_lo h1L_lo with
-    ⟨hdiff, _, _, h2x, hnegeps, hlin_pos, hdec_neg, _, _, _, _, hhvpQ, hhvpP, _, _⟩
+      hb6_pos hb6_sq hd2 hd4 hd6 with
+    ⟨hs5_im, hs7_im, _, _, _, _, _, _, _, _, hgap, hd4_lt_d2⟩
+  rcases qed_twoloop_bekavac_special_values_and_signs
+      hpi2_lo hpi2_hi hc20 hc21 hr_pos hapi_pos hlinQED hlinQCD hx_pos hLx_pos hdec with
+    ⟨hdiff, _, _, h2x, hlin_pos, hdec_neg⟩
   rcases hbar_step_definition_strict_hierarchy_and_exclusion
-      B.hr_gt1 B.hr_inv rfl rfl B.hhb rfl hhh rfl hV_pos hMhb hMsh hMhh hMs B.hhb_lo B.heps_hi with
-    ⟨_, _, _, _, hMsh_eq, _, _, _, _, _, _, h9pct, h420k⟩
-  exact ⟨htandem, hformB, hs5_im, hs7_im, hgap_lo, hgap_hi, hd4_lt_d2, hdiff, h2x,
-    hnegeps, hlin_pos, hdec_neg, hhvpQ, hhvpP, hMsh_eq, h9pct, h420k⟩
+      B.hr_gt1 B.hr_inv rfl rfl B.hhb rfl hhh rfl hV_pos hMhb hMsh hMhh hMs B.hhb_lo with
+    ⟨_, _, _, _, hMsh_eq, _, _, _, _, _, _, h9pct⟩
+  exact ⟨htandem, hs5_im, hs7_im, hgap, hd4_lt_d2, hdiff, h2x,
+    hlin_pos, hdec_neg, hMsh_eq, h9pct⟩
 
 end QOU.MassTheory.MuonProtonGapTriangulationAndRadiativeBridge

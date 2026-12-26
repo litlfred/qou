@@ -56,6 +56,7 @@ export default chapter({
         "aether-qns-intro",
         "madelung-fluid",
         "q-navier-stokes",
+        "q-navier-stokes-viscosity",
         "q-ns-properties",
         "q-navier-stokes-archimedean",
         "discrete-energy-circulation",

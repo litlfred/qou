@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-face-laplacian-spectrum",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-face-laplacian-spectrum",
+  "kind": "proof",
+  "title": "Proof of the minimal polynomial and spectrum of the Bring face Laplacian",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-bring-face-laplacian-spectrum"
+  ],
+  "text": "bring-face-laplacian-spectrum-proof.md",
+  "provenance": "authored"
+}

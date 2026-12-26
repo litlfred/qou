@@ -242,6 +242,7 @@ export default chapter({
         "penrose-ccc",
         "penrose-ccc-table-data",
         "schwinger-measure-unit",
+        "schwinger-measure-unit-canonicity",
       ],
     }),
     section({

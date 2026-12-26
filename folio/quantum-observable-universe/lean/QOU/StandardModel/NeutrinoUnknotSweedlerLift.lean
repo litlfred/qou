@@ -122,7 +122,7 @@ theorem ewCrossingMassLift_three_eq_weinbergSeesaw {me mp vew : K}
   have e2 := mul_inv_cancel₀ hvew
   have e3 := mul_inv_cancel₀ hme
   unfold ewCrossingMassLift weinbergSeesawScale
-  simp only [div_eq_mul_inv, mul_inv, inv_inv, mul_pow, ← inv_pow]
+  simp only [Ring.inverse_eq_inv', div_eq_mul_inv, mul_inv, inv_inv, mul_pow, ← inv_pow]
   linear_combination (-mp^3*me*vew⁻¹^3*(vew*vew⁻¹ + 1)) * e2
 
 /-- **Exact Sweedler-over-Habiro amplification law.** Over any field `K` (`q ≠ 0`),
@@ -130,7 +130,7 @@ theorem ewCrossingMassLift_three_eq_weinbergSeesaw {me mp vew : K}
 `[q(q + 1)]^k` (`≈ 27,234` at `k = 12, q = q₀`) separating `(q² - 1)^k m_e` from `ℏ_q^k m_e`. -/
 theorem sweedlerMassLift_eq_habiro_mul_factor (k : ℕ) (me q : K) (hq : q ≠ 0) :
     sweedlerMassLift k me q = habiroMassLift k me q * (q * (q + 1)) ^ k := by
-  rw [(sweedlerMassLift_eq k me q hq).1]
+  rw [(sweedlerMassLift_eq k me q hq.isUnit).1]
   unfold habiroMassLift
   have hstep : q ^ 2 - 1 = (1 - q⁻¹) * (q * (q + 1)) := by
     linear_combination (q + 1) * mul_inv_cancel₀ hq
