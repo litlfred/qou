@@ -123,12 +123,13 @@ theorem log_borromeanDen {N l : ℕ} (hN : 1 ≤ N) (hsurv : N ≤ 2 * l + 1)
       simp only [Finset.mem_Icc, Finset.mem_map, Function.Embedding.coeFn_mk]
       constructor
       · intro hx
-        exact ⟨x - N, by omega, by omega⟩
+        exact ⟨x - N, by omega, show x - N + N = x by omega⟩
       · rintro ⟨y, hy, rfl⟩
+        change N + 1 ≤ y + N ∧ y + N ≤ 2 * l + 1
         omega
     rw [hmap, Finset.sum_map]
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [Function.Embedding.coeFn_mk]
+    change 2 * Real.log (2 * Real.sin (((i + N : ℕ) : ℝ) * (π / N))) = _
     have hcast : ((i + N : ℕ) : ℝ) * (π / N) = (i : ℝ) * (π / N) + π := by
       push_cast
       field_simp

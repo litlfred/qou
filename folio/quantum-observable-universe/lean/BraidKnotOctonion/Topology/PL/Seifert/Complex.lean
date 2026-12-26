@@ -296,6 +296,7 @@ variable {T : Type} [Fintype T] [DecidableEq T] (Q : Triangles T) {L : Polygonal
 lemma eul_surface : 2 * (Q.surface hfan hL).euler = eul Q.P univ := by
   rw [← SeifertSurface.eul_univ]
   convert (eul_comp (tri := (Q.surface hfan hL).tri) (f := Subtype.val) Subtype.val_injective univ).symm
+  all_goals first | rfl | (obtain rfl := eq_of_heq ‹_ ≍ _›; rfl) | (try simp)
 
 lemma connected_surface (h : Conn Q.P univ) : (Q.surface hfan hL).Connected := by
   obtain ⟨t₀, -⟩ := h.1
@@ -304,8 +305,7 @@ lemma connected_surface (h : Conn Q.P univ) : (Q.surface hfan hL).Connected := b
   have := h.2 hR.toFinset (subset_univ _) ⟨i, hR.mem_toFinset.2 .refl⟩ fun u hu v _ huv => by
     obtain ⟨k, l, e⟩ := huv
     exact hR.mem_toFinset.2 (Relation.ReflTransGen.tail (hR.mem_toFinset.1 hu) ⟨k, l + 1, Subtype.ext (Prod.ext_iff.1 e).1⟩)
-  have hj := mem_univ j
-  rw [← this] at hj
+  have hj : j ∈ hR.toFinset := by rw [this]; exact Finset.mem_univ _
   exact hR.mem_toFinset.1 hj
 
 end Triangles
