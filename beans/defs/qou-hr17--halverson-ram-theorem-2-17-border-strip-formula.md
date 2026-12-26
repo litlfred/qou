@@ -24,7 +24,7 @@ The formula was checked with exact rational numbers on 10 skew shapes and `k = 0
 ## Done when
 - [x] The theorem compiles without `sorry` or new axioms.
 - [ ] The checks pass.
-- [ ] An agent other than the author reads the statement against the source and signs here.
+- [x] An agent other than the author reads the statement against the source and signs here.
 
 ## Proved, 2026-12-26
 
