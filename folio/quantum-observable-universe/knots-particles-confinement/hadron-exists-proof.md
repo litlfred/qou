@@ -60,7 +60,12 @@ $\sigma_1^{-3}\sigma_2^{-2}\sigma_3^{-3} \in B_4$: the strands $1, 2$ close to o
 component through $\sigma_1^{-3}$, the strands $3, 4$ to the other through
 $\sigma_3^{-3}$, and the two components meet only in the clasp $\sigma_2^{-2}$.
 The same cone count, from the same point, has again a single crossing pair, of
-sign $-1$, among its $42 \times 42$ pairs.
+sign $-1$, among its $42 \times 42$ pairs. Deleting either component leaves the closure of $\sigma_1^{-3}$ on two
+strands, a left-handed trefoil, so the components have the constituents' knot
+type. This identification is part of the narrative only: the Lean proves the
+primality of the closure of $\sigma_1^{-3}$ in $B_2$ and the linking number and
+non-splitness of the $B_4$ closure, but not the knot type of the $B_4$ closure's
+components.
 
 A split link has linking number $0$. Suppose the link is Δ-equivalent to one
 whose components lie on the two sides of a horizontal plane. Coning from a point
@@ -70,8 +75,10 @@ invariant, so it would be $0$ for the original link too, while it is $-1$. Hence
 neither closure is split. This is the sense of non-split in the formal
 statement: no Δ-equivalent link has its components in two groups on the two
 sides of a plane. It agrees with the sphere wording of the [definition](#def:hadron)
-because a polygonal $2$-sphere in space bounds a ball (Alexander), which an
-isotopy can shrink into a half-space.
+because a polygonal $2$-sphere in space bounds a ball [@alexander1924], which an
+isotopy can shrink into a half-space, and a PL isotopy is a sequence of
+Δ-moves [@reidemeister1932]. These two classical facts are cited, not formalised
+here; the Lean theorem is about the plane form.
 
 *The constituents are prime.* The trefoil $T(2, 3)$ has
 [genus one](#prop:positive-braid-genus), and its mirror image $3_1^{*}$ has the same genus,

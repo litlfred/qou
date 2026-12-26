@@ -18,6 +18,10 @@
     "papers/quantum-observable-universe/blocks/prop-positive-braid-genus",
     "papers/quantum-observable-universe/blocks/def-hadron"
   ],
+  "cites": [
+    "references/alexander1924",
+    "references/reidemeister1932"
+  ],
   "leanRef": "qou:QOU.HadronExists.hadron_exists_stable",
   "text": "hadron-exists-proof.md",
   "provenance": "authored"
