@@ -868,11 +868,8 @@
   "QOU/BringsSurface/BringConeGauge.lean": {
    "field-class": 1
   },
-  "QOU/BringsSurface/BringHeckeNoOrderThree.lean": {
-   "field-class": 3
-  },
   "QOU/BringsSurface/BringLatticeSpan.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/BringsSurface/BringLatticeSpanFiniteQuotient.lean": {
    "field-class": 1
