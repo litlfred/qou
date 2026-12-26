@@ -131,3 +131,42 @@ elsewhere and a slightly worse Q median. Scope (a): this one replacement of the 
 hand table above 28 unchanged. It does not say the hand table's light amplitude is right; the large
 rms and magic-residual gains, set against a worse median, suggest the full-size gap is right near the
 closures and too large away from them (an amplitude-versus-band-shape question). Not wired.
+
+### Correction to the oxygen addendum above
+
+That addendum said the full-size light gap "is too large away from" the closures, i.e. overbinds there.
+That is wrong in sign. Measured per proton number after the run: reading L **lowers** binding at
+mid-shell (Z = 5, 6 and Z = 22–28 lose 1–4 MeV, and were already underbound), because the spherical
+Strutinsky correction of the model's levels is strongly negative there (−0.41 ħω at M = 12, −0.26 ħω
+at M = 25). The PR and issue comments of 2026-12-26 12:4xZ repeat the wrong wording; this note
+supersedes them.
+
+## Addendum: light bands at the nucleus's own deformation (reading D)
+
+Owner tap "Try a derived band shape" (coordinator relay, 12:57Z). Preregistration
+`computations/probes/beta_light_shell_deformed/PREREGISTRATION.md` (commit 41f9fd871c, pushed before the
+run). Literature: Strutinsky 1967; Brack et al., Rev. Mod. Phys. 44 (1972) 320; Nilsson & Ragnarsson
+(1995): mid-shell nuclei deform and the correction is taken on the deformed levels. Corpus: the dn2m arc
+scored deformed Strutinsky only on bulk-phase nuclides (A ≳ 100) and stage 14's gap cusp only for
+M ≥ 28.
+
+**Test.** As L for the spherical entry; the deformed entry (production's hand value × e^(−θ₂²)) becomes
+the Strutinsky correction of the producer's own 98 Kramers doublets at first order,
+e = e0_unit + β·q_split_unit, at the producer's own `b2_eff`. Same width and order; nothing tuned.
+
+| reading (main, excl. 28/29) | Q median | Q rms | proton-magic mean \|r\| | O→F mean r | binding median |
+|---|---|---|---|---|---|
+| production | 11.750 % | 1.101 MeV | 1.647 MeV | +5.71 MeV | 0.568 % |
+| L: spherical levels | 11.894 % | 0.961 MeV | 1.043 MeV | +2.69 MeV | 0.611 % |
+| D: levels at own β | 12.215 % | 1.287 MeV | 1.322 MeV | −1.12 MeV | 0.681 % |
+
+Including 28/29: D gives Q median 12.62 %, rms 1.373 MeV, binding 0.677 %.
+
+**Result: fails, and worse than L.** P1 (binding better than L) failed; P2 (O → F drop ≥ 2 MeV) and P3
+(binding worse than production) held. Per proton number, D lowers binding further against L in the
+sd shell (Z = 9–13 lose 1–2 MeV more; F now underbound by 2.1 MeV, which is why O → F overshoots to
+−1.1 MeV). At the producer's β the first-order deformed correction is more negative than the spherical
+one damped by e^(−θ₂²): the deformed sd gaps at 10 and 12 that the literature finds near β ≈ 0.3–0.4 do
+not open at these β with diagonal Y₂₀ splittings alone. Two causes are possible and this run does not
+separate them: the producer's FCC-cluster β is smaller than the shell-energy minimum, or first-order
+splittings without ΔN = 2 mixing misplace the gaps. Scope (a): this one band shape. Nothing wired.
