@@ -112,7 +112,7 @@ def run_sympy_stage_t2_certificates() -> dict[str, Any]:
     t5_den = int(79 * 4697)
     t5_di_factor = int(t5_num * 3)
 
-    # Theorem 6: Exact k_R = 14 Sweedler bracket integer certificates
+    # Evaluation near the input q_0 (no Lean): k_R = 14 rung, integer certificates
     t6_ub_ok = bool(sp.Integer(235) ** 14 * sp.Integer(500000000) < sp.Integer(1000) ** 14)
     t6_lb_ok = bool(sp.Integer(1000) ** 14 < sp.Integer(229) ** 14 * sp.Integer(1000000000))
 
@@ -145,7 +145,7 @@ def run_sympy_stage_t2_certificates() -> dict[str, Any]:
             "denominator_79x4697": t5_den,
             "di_baryon_numerator_3x3612": t5_di_factor,
         },
-        "thm6_kr14_integer_certificates": {
+        "eval_kr14_integer_certificates_near_q0": {
             "w14_upper_bound_235p14_x_5e8_lt_1000p14": t6_ub_ok,
             "w14_lower_bound_1000p14_lt_229p14_x_1e9": t6_lb_ok,
         },

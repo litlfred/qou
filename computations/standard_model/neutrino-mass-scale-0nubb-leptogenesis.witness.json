@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-26T09:48:29.356963+00:00",
-  "commitSha": "ddd60c6cfca5e56e5515e55c282cae25ade2b93a",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T10:29:10.288268+00:00",
+  "commitSha": "356079584c8aa90b010fd6bcd63bd3e7d577e1ce",
   "assertions": [
     {
       "name": "Exact SymPy Stage-T2 [CommRing R] neutrino triad, 0nubb, and leptogenesis identities",
@@ -38,10 +38,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 77,
+  "durationMs": 14,
   "computation": "neutrino-mass-scale-0nubb-leptogenesis",
   "scriptFile": "neutrino_mass_scale_0nubb_leptogenesis_probe.py",
-  "scriptHash": "a7ad4c1b1e27",
+  "scriptHash": "5e4eac261736",
   "scriptCommitSha": "ddd60c6cfca5e56e5515e55c282cae25ade2b93a",
   "precisionMetadata": {
     "compute_dps": 115,
@@ -50,9 +50,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -89,7 +88,7 @@
         "denominator_79x4697": 371063,
         "di_baryon_numerator_3x3612": 10836
       },
-      "thm6_kr14_integer_certificates": {
+      "eval_kr14_integer_certificates_near_q0": {
         "w14_upper_bound_235p14_x_5e8_lt_1000p14": true,
         "w14_lower_bound_1000p14_lt_229p14_x_1e9": true
       }
@@ -267,7 +266,7 @@
       "fake_retirements": 0,
       "max_identity_residual": "2.0303534698525e-115",
       "max_flint_vs_mpmath_diff": "4.0229913092914e-101",
-      "elapsed_ms": 228
+      "elapsed_ms": 50
     }
   },
   "q0Anchor": "proton",

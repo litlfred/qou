@@ -17,19 +17,17 @@ Pure Stage-`T2` constructive ring-first formalization over `[CommRing R]` and
 `0` `native_decide`, `0` empirical literals, `fake_retirements = 0`).
 
 ## Proved Theorems
-1. **`f3_rinv_cleared_identity_and_proton_bracket_lock` (`[CommRing R]` & `[IsStrictOrderedRing R]`):**
-   Connects QOU's `F3` linear mass ratio `s_r = 16 h² / [2]_q² = 16 tanh²(ln q)` and mass-squared
-   ratio `r_sq = s_r²` to the `N70/F2` Sweedler step `w(q) = q² - 1` via `[2]_q² = h² + 4` and
-   `h² = w(q)² · qi²`, proving constructively on QOU's proton-pin bracket
-   `1109/1000 ≤ q ≤ 1111/1000` that `17/100 < s_r < 18/100 < 1/5` and
-   `289/10000 < r_sq < 324/10000 < 1/25`.
+1. **`f3_rinv_cleared_identity_and_threshold` (`[IsStrictOrderedRing R]`):**
+   Connects QOU's `F3` linear mass ratio `s_r = 16 h² / [2]_q² = 16 tanh²(ln q)` to the `N70/F2`
+   Sweedler step `w(q) = q² - 1` via `[2]_q² = h² + 4` and `h² = w(q)² · qi²`, and gives, for every
+   `q > 1` and every `N`, the exact threshold `N * s_r < 1 ↔ (16 * N - 1) * h² < 4`.
 2. **`neutrino_mass_ordering_dichotomy_and_sigma_floors` (`[IsStrictOrderedRing R]`):**
    Proves the exact `NO` (`m₁ < m₂ < m₃`) vs `IO` (`m₃ < m₁ < m₂`) ordering dichotomy and strict
    cosmological mass-sum lower floors:
    - `NO`: `s21 + s31 ≤ Σm_ν^{NO}` (strict `<` whenever `0 < m₁`);
-   - `IO`: `s31 ≤ m₂`, and whenever `25 * D21 < D31` (`r_sq < 1/25`), proves the sharp
-     `IO` floor `19 * s31 < 10 * Σm_ν^{IO}` and strict separation `Σm_ν^{NO}(m₁=0) < Σm_ν^{IO}(m₃)`
-     for EVERY `m₃ ≥ 0` (directly linking JUNO ordering resolution + DESI/Euclid `Σm_ν` bounds).
+   - `IO`: `s31 ≤ m₂`, the floor `(1 + c) * s31 ≤ Σm_ν^{IO}` for every `0 ≤ c` with
+     `c² * D31 ≤ D31 - D21`, and the strict separation `Σm_ν^{NO}(m₁=0) < Σm_ν^{IO}(m₃)` for
+     EVERY `m₃ ≥ 0` as soon as `2 * D21 < D31`.
 3. **`katrin_effective_mass_sq_unitarity_and_ordering_lock` (`[CommRing R]` & `[IsStrictOrderedRing R]`):**
    Under PMNS first-row unitarity `u₁ + u₂ + u₃ = 1` (`0 < u_i`), proves:
    - Exact `[CommRing R]` decompositions `m_β²(NO) = m₁² + u₂ D₂₁ + u₃ D₃₁`,
@@ -56,16 +54,19 @@ Pure Stage-`T2` constructive ring-first formalization over `[CommRing R]` and
    universal baryon-asymmetry bound `371063 · 16 π v² η_B ≤ 10836 M₁ m₃` (giving the strict
    Davidson–Ibarra lower bound on `M₁`), and strong-washout `K = m̃₁ / m_* > 1` with `F3` scaling
    `K₂ = s_r K₃ < K₃`.
-6. **`kr14_n70_seesaw_window_between_di_and_planck` (`[IsStrictOrderedRing R]`):**
-   Proves constructively on QOU's proton-pin bracket `1109/1000 ≤ q ≤ 1111/1000` that the
-   `k_R = 14` Sweedler seesaw scale `M₁₄ · (q² - 1)¹⁴ = M_Z` obeys
-   `5 · 10⁸ M_Z < M₁₄ < 10⁹ M_Z` (strictly above the Davidson–Ibarra floor `~ 10⁷ M_Z` and
-   strictly below the gravitino/Planck ceiling `~ 10¹⁷ M_Z`), while honestly proving the `k = 15`
-   step `M₁₄ < M₁₅ < 5 M₁₄` (honest `qou-qk25` transparency, `selected = "none"`).
-7. **`neutrino_triad_and_leptogenesis_section3b_cond_master` (`[IsStrictOrderedRing R]`):**
-   Honest zero-instance `§3b-cond` structure `NeutrinoTriadAndLeptogenesisPremise` isolating
-   unfixed Majorana CP phases `(α₂₁, α₃₁)`, `m_lightest`, Boltzmann washout efficiency `κ_f`,
-   and UV R-matrix/rung selection (`fake_retirements = 0`), with constructive `ℤ` non-vacuity.
+6. **`kr14_n70_seesaw_rung_bounds` (`[IsStrictOrderedRing R]`):**
+   For every `q > 1`, the rungs `M₁₄ · (q² - 1)¹⁴ = M_Z` and `M₁₅ · (q² - 1) = M₁₄` satisfy
+   `N¹⁴ M_Z < M₁₄` and `N M₁₄ < M₁₅` when `0 < N` and `N (q² - 1) < 1`, with the reversed
+   inequalities when `1 < N (q² - 1)`. Neither rung is selected.
+7. **`neutrinoTriadAndLeptogenesisPremise_nonempty` and
+   `neutrino_triad_and_leptogenesis_section3b_cond_master`:**
+   the `§3b-cond` structure `NeutrinoTriadAndLeptogenesisPremise` isolates the open Majorana
+   phases, the lightest mass, the washout efficiency `κ_f` and the rung choice. It is inhabited
+   over every ordered commutative ring containing `1/3` (not over `ℤ`, where three positive
+   weights cannot sum to `1`).
+
+No theorem below takes a hypothesis read off the numerical value of `q_0` or off a measured
+mass splitting. The evaluations at the input `q_0` are in the audit note.
 -/
 
 set_option autoImplicit false
@@ -169,36 +170,25 @@ private lemma unit_phase_cos_bounds {ci si cj sj : R}
 
 end OrderedHelpers
 
-/-! ## §1. Theorem 1 — `F3` Cleared Ratio Identity & Proton-Pin Bracket Lock -/
+/-! ## §1. Theorem 1 — `F3` Cleared Ratio Identity & Exact Threshold -/
 
 section F3RatioLock
 
-private lemma int_cert_f3_lo :
-    (0 : ℤ) < 1583 * 1229881 ^ 2 - 3234 * 1000000 * 1229881 + 1583 * 1000000 ^ 2 := by decide
-
-private lemma int_cert_f3_hi :
-    (0 : ℤ) < -1582 * 1234321 ^ 2 + 3236 * 1000000 * 1234321 - 1582 * 1000000 ^ 2 := by decide
-
-/-- **Theorem 1 (`F3` Cleared Identity & Proton-Pin Bracket Lock):**
-Over EVERY `[CommRing R]` (`q * qi = 1`):
-1. `[2]_q² = h² + 4`, `h² = (q² - 1)² · qi²`, and `[2]_q² · s_r = 16 h²` is equivalent to
-   `(h² + 4) · s_r = 16 h²`.
-Over EVERY strictly ordered commutative ring `R` on QOU's proton-pin bracket
-`1109 ≤ 1000 q ≤ 1111` (containing proton-pinned `q₀ ≈ 1.10997858...`):
-2. `0 < h`, `2 < [2]_q`, `17 < 100 s_r < 18` (hence `0 < 5 s_r < 1`), and
-   `289 < 10000 s_r² < 324` (hence `0 < 25 s_r² < 1`)! -/
-theorem f3_rinv_cleared_identity_and_proton_bracket_lock
+/-- **Theorem 1 (`F3` cleared identity and exact threshold, for every `q > 1`):**
+With `q * qi = 1` and `[2]_q² · s_r = 16 h²`:
+1. `[2]_q² = h² + 4`, `h² = (q² - 1)² · qi²`, and `(h² + 4) · s_r = 16 h²`;
+2. `0 < h`, `2 < [2]_q`, `0 < s_r < 16`;
+3. for every `N`, `N * s_r < 1` exactly when `(16 * N - 1) * h² < 4`. -/
+theorem f3_rinv_cleared_identity_and_threshold
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q qi s_r : R)
-    (hq : q * qi = 1)
-    (hq_lo : 1109 ≤ 1000 * q) (hq_hi : 1000 * q ≤ 1111)
+    (hq : q * qi = 1) (hq1 : 1 < q)
     (hsr_lock : (qDim2 q qi) ^ 2 * s_r = 16 * (hStep q qi) ^ 2) :
     ((qDim2 q qi) ^ 2 = (hStep q qi) ^ 2 + 4 ∧
      (hStep q qi) ^ 2 = (sweedlerStep q) ^ 2 * qi ^ 2 ∧
      ((hStep q qi) ^ 2 + 4) * s_r = 16 * (hStep q qi) ^ 2) ∧
-    (0 < hStep q qi ∧ 2 < qDim2 q qi ∧
-     17 < 100 * s_r ∧ 100 * s_r < 18 ∧ 5 * s_r < 1 ∧
-     289 < 10000 * s_r ^ 2 ∧ 10000 * s_r ^ 2 < 324 ∧ 25 * s_r ^ 2 < 1) := by
+    (0 < hStep q qi ∧ 2 < qDim2 q qi ∧ 0 < s_r ∧ s_r < 16) ∧
+    (∀ N : R, N * s_r < 1 ↔ (16 * N - 1) * (hStep q qi) ^ 2 < 4) := by
   have hid1 : (qDim2 q qi) ^ 2 = (hStep q qi) ^ 2 + 4 := by
     unfold qDim2 hStep; linear_combination 4 * hq
   have hid2 : (hStep q qi) ^ 2 = (sweedlerStep q) ^ 2 * qi ^ 2 := by
@@ -207,7 +197,6 @@ theorem f3_rinv_cleared_identity_and_proton_bracket_lock
     rw [hstep]; ring
   have hid3 : ((hStep q qi) ^ 2 + 4) * s_r = 16 * (hStep q qi) ^ 2 := by
     rw [← hid1]; exact hsr_lock
-  have hq1 : 1 < q := by linarith
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
   have hqi0 : 0 < qi := inv_pos_of_gt_one hq hq1
   have hqi_lt1 : qi < 1 := by
@@ -220,87 +209,24 @@ theorem f3_rinv_cleared_identity_and_proton_bracket_lock
       have : 0 < (hStep q qi) ^ 2 := pow_pos hh_pos 2
       linarith [hid1]
     exact lt_of_sq_lt_sq_nonneg (by unfold qDim2; linarith) hsq
-  -- Multiply by q² to eliminate qi cleanly: (q² + 1)² * s_r = 16 * (q² - 1)²
-  have hcleared_q : (q ^ 2 + 1) ^ 2 * s_r = 16 * (q ^ 2 - 1) ^ 2 := by
-    have h1 : q * qDim2 q qi = q ^ 2 + 1 := by unfold qDim2; linear_combination hq
-    have h2 : q * hStep q qi = q ^ 2 - 1 := by unfold hStep; linear_combination -hq
-    have hl : (q ^ 2 + 1) ^ 2 * s_r = q ^ 2 * ((qDim2 q qi) ^ 2 * s_r) := by
-      rw [← h1]; ring
-    have hr : 16 * (q ^ 2 - 1) ^ 2 = q ^ 2 * (16 * (hStep q qi) ^ 2) := by
-      rw [← h2]; ring
-    rw [hl, hsr_lock, hr]
-  have hq2_lo : 1229881 ≤ 1000000 * q ^ 2 := by
-    have h1 : (1109 : R) ^ 2 ≤ (1000 * q) ^ 2 := pow_le_pow_left₀ (by norm_num) hq_lo 2
-    have h2 : (1000 * q) ^ 2 = 1000000 * q ^ 2 := by ring
-    have h3 : (1109 : R) ^ 2 = 1229881 := by norm_num
+  have hh2 : 0 < (hStep q qi) ^ 2 := pow_pos hh_pos 2
+  have hden : 0 < (hStep q qi) ^ 2 + 4 := by linarith
+  have hsr_pos : 0 < s_r := pos_of_mul_pos_left hden (by rw [hid3]; linarith)
+  have hsr_lt : s_r < 16 := by
+    have : 0 < ((hStep q qi) ^ 2 + 4) * (16 - s_r) := by
+      have e : ((hStep q qi) ^ 2 + 4) * (16 - s_r) = 64 := by linear_combination -hid3
+      rw [e]; norm_num
+    linarith [pos_of_mul_pos_left hden this]
+  refine ⟨⟨hid1, hid2, hid3⟩, ⟨hh_pos, hq2_gt2, hsr_pos, hsr_lt⟩, fun N => ?_⟩
+  have e : ((hStep q qi) ^ 2 + 4) * (1 - N * s_r) = 4 - (16 * N - 1) * (hStep q qi) ^ 2 := by
+    linear_combination -N * hid3
+  constructor
+  · intro h
+    have h1 : 0 < ((hStep q qi) ^ 2 + 4) * (1 - N * s_r) := mul_pos hden (by linarith)
     linarith
-  have hq2_hi : 1000000 * q ^ 2 ≤ 1234321 := by
-    have h1 : (1000 * q) ^ 2 ≤ (1111 : R) ^ 2 := pow_le_pow_left₀ (by linarith) hq_hi 2
-    have h2 : (1000 * q) ^ 2 = 1000000 * q ^ 2 := by ring
-    have h3 : (1111 : R) ^ 2 = 1234321 := by norm_num
+  · intro h
+    have h1 : 0 < 1 - N * s_r := pos_of_mul_pos_left hden (by rw [e]; linarith)
     linarith
-  have hqp1_sq_pos : 0 < (q ^ 2 + 1) ^ 2 := pow_pos (by linarith [sq_nonneg q]) 2
-  have hm_sq_pos : (0 : R) < (1000000 : R) ^ 2 := pow_pos (by norm_num) 2
-  -- Lower bound 17 < 100 * s_r via monotone quadratic in X = 10⁶ q² ≥ 1229881
-  have hsr_gt17 : 17 < 100 * s_r := by
-    have hdiff : (q ^ 2 + 1) ^ 2 * (100 * s_r - 17) =
-        1600 * (q ^ 2 - 1) ^ 2 - 17 * (q ^ 2 + 1) ^ 2 := by
-      linear_combination 100 * hcleared_q
-    let X : R := 1000000 * q ^ 2
-    have hX_lo : (1229881 : R) ≤ X := hq2_lo
-    have hcert_lo : (0 : R) < 1583 * 1229881 ^ 2 - 3234 * 1000000 * 1229881 + 1583 * 1000000 ^ 2 := by
-      exact_mod_cast int_cert_f3_lo
-    have hident : (1000000 : R) ^ 2 * (1600 * (q ^ 2 - 1) ^ 2 - 17 * (q ^ 2 + 1) ^ 2) =
-        (1583 * 1229881 ^ 2 - 3234 * 1000000 * 1229881 + 1583 * 1000000 ^ 2) +
-        (X - 1229881) * (1583 * (X + 1229881) - 3234 * 1000000) := by
-      show (1000000 : R) ^ 2 * (1600 * (q ^ 2 - 1) ^ 2 - 17 * (q ^ 2 + 1) ^ 2) = _
-      dsimp [X]; ring
-    have hslope_nn : 0 ≤ (X - 1229881) * (1583 * (X + 1229881) - 3234 * 1000000) :=
-      mul_nonneg (by linarith) (by linarith)
-    have hscale : 0 < (1000000 : R) ^ 2 * (1600 * (q ^ 2 - 1) ^ 2 - 17 * (q ^ 2 + 1) ^ 2) := by
-      linarith [hident, hcert_lo, hslope_nn]
-    have hpos_rhs : 0 < 1600 * (q ^ 2 - 1) ^ 2 - 17 * (q ^ 2 + 1) ^ 2 :=
-      pos_of_mul_pos_left hm_sq_pos hscale
-    have hpos_sub : 0 < 100 * s_r - 17 :=
-      pos_of_mul_pos_left hqp1_sq_pos (by rw [hdiff]; exact hpos_rhs)
-    linarith
-  -- Upper bound 100 * s_r < 18 via decreasing quadratic in X = 10⁶ q² ≤ 1234321
-  have hsr_lt18 : 100 * s_r < 18 := by
-    have hdiff : (q ^ 2 + 1) ^ 2 * (18 - 100 * s_r) =
-        18 * (q ^ 2 + 1) ^ 2 - 1600 * (q ^ 2 - 1) ^ 2 := by
-      linear_combination -100 * hcleared_q
-    let X : R := 1000000 * q ^ 2
-    have hX_lo : (1229881 : R) ≤ X := hq2_lo
-    have hX_hi : X ≤ (1234321 : R) := hq2_hi
-    have hcert_hi : (0 : R) < -1582 * 1234321 ^ 2 + 3236 * 1000000 * 1234321 - 1582 * 1000000 ^ 2 := by
-      exact_mod_cast int_cert_f3_hi
-    have hident : (1000000 : R) ^ 2 * (18 * (q ^ 2 + 1) ^ 2 - 1600 * (q ^ 2 - 1) ^ 2) =
-        (-1582 * 1234321 ^ 2 + 3236 * 1000000 * 1234321 - 1582 * 1000000 ^ 2) +
-        (1234321 - X) * (1582 * (X + 1234321) - 3236 * 1000000) := by
-      show (1000000 : R) ^ 2 * (18 * (q ^ 2 + 1) ^ 2 - 1600 * (q ^ 2 - 1) ^ 2) = _
-      dsimp [X]; ring
-    have hslope_nn : 0 ≤ (1234321 - X) * (1582 * (X + 1234321) - 3236 * 1000000) :=
-      mul_nonneg (by linarith) (by linarith)
-    have hscale : 0 < (1000000 : R) ^ 2 * (18 * (q ^ 2 + 1) ^ 2 - 1600 * (q ^ 2 - 1) ^ 2) := by
-      linarith [hident, hcert_hi, hslope_nn]
-    have hpos_rhs : 0 < 18 * (q ^ 2 + 1) ^ 2 - 1600 * (q ^ 2 - 1) ^ 2 :=
-      pos_of_mul_pos_left hm_sq_pos hscale
-    have hpos_sub : 0 < 18 - 100 * s_r :=
-      pos_of_mul_pos_left hqp1_sq_pos (by rw [hdiff]; exact hpos_rhs)
-    linarith
-  have h5sr : 5 * s_r < 1 := by linarith
-  have hsq_gt : 289 < 10000 * s_r ^ 2 := by
-    have h1 : (17 : R) ^ 2 < (100 * s_r) ^ 2 := pow_lt_pow_left₀ hsr_gt17 (by norm_num) (by decide)
-    have h2 : (100 * s_r) ^ 2 = 10000 * s_r ^ 2 := by ring
-    have h3 : (17 : R) ^ 2 = 289 := by norm_num
-    linarith
-  have hsq_lt : 10000 * s_r ^ 2 < 324 := by
-    have h1 : (100 * s_r) ^ 2 < (18 : R) ^ 2 := pow_lt_pow_left₀ hsr_lt18 (by linarith) (by decide)
-    have h2 : (100 * s_r) ^ 2 = 10000 * s_r ^ 2 := by ring
-    have h3 : (18 : R) ^ 2 = 324 := by norm_num
-    linarith
-  have h25sq : 25 * s_r ^ 2 < 1 := by linarith
-  exact ⟨⟨hid1, hid2, hid3⟩, ⟨hh_pos, hq2_gt2, hsr_gt17, hsr_lt18, h5sr, hsq_gt, hsq_lt, h25sq⟩⟩
 
 end F3RatioLock
 
@@ -309,22 +235,21 @@ end F3RatioLock
 section MassOrderingFloors
 
 /-- **Theorem 2 (Mass-Ordering Dichotomy & Cosmological `Σm_ν` Floors for JUNO + DESI/Euclid):**
-Over EVERY strictly ordered commutative ring `R` with splittings `0 < D21 < D31` (`25 D21 < D31`)
-and positive roots `s21² = D21`, `s31² = D31`:
+Over EVERY strictly ordered commutative ring `R` with splittings `0 < D21` and `2 * D21 < D31`
+and roots `s21² = D21`, `s31² = D31`:
 1. **Normal Ordering (`NO`):** `0 ≤ m1`, `m2² = m1² + D21`, `m3² = m1² + D31` forces
    `m1 < m2 < m3`, `s21 ≤ m2`, `s31 ≤ m3`, and `s21 + s31 ≤ massSum m1 m2 m3`
    (strictly `<` whenever `0 < m1`);
 2. **Inverted Ordering (`IO`):** `0 ≤ m3_io`, `m1_io² = m3_io² + D31 - D21`, `m2_io² = m3_io² + D31`
-   forces `m3_io < m1_io < m2_io`, `s31 ≤ m2_io`, the sharp `IO` floor
-   `19 * s31 < 10 * massSum m1_io m2_io m3_io` (`Σm_ν^{IO} > 1.9 √Δm²_31`), AND the strict
-   global separation `s21 + s31 < massSum m1_io m2_io m3_io` (`Σm_ν^{NO}(m₁=0) < Σm_ν^{IO}(m₃)`)
-   for EVERY `m3_io ≥ 0`! -/
+   forces `m3_io < m1_io < m2_io`, `s31 ≤ m2_io`, the floor `(1 + c) * s31 ≤ massSum m1_io m2_io m3_io`
+   for every `0 ≤ c` with `c² * D31 ≤ D31 - D21`, and the strict separation
+   `s21 + s31 < massSum m1_io m2_io m3_io` (`Σm_ν^{NO}(m₁=0) < Σm_ν^{IO}(m₃)`) for EVERY `m3_io ≥ 0`. -/
 theorem neutrino_mass_ordering_dichotomy_and_sigma_floors
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (D21 D31 s21 s31 m1 m2 m3 m1_io m2_io m3_io : R)
-    (hD21 : 0 < D21) (hratio : 25 * D21 < D31)
-    (hs21 : 0 < s21) (hs21_sq : s21 ^ 2 = D21)
-    (hs31 : 0 < s31) (hs31_sq : s31 ^ 2 = D31)
+    (hD21 : 0 < D21) (hratio : 2 * D21 < D31)
+    (hs21_sq : s21 ^ 2 = D21)
+    (hs31_sq : s31 ^ 2 = D31)
     (hm1 : 0 ≤ m1) (hm2 : 0 ≤ m2) (hm3 : 0 ≤ m3)
     (hno2 : m2 ^ 2 = m1 ^ 2 + D21) (hno3 : m3 ^ 2 = m1 ^ 2 + D31)
     (hm1_io : 0 ≤ m1_io) (hm2_io : 0 ≤ m2_io) (hm3_io : 0 ≤ m3_io)
@@ -333,7 +258,7 @@ theorem neutrino_mass_ordering_dichotomy_and_sigma_floors
      s21 + s31 ≤ massSum m1 m2 m3 ∧
      (0 < m1 → s21 + s31 < massSum m1 m2 m3)) ∧
     (m3_io < m1_io ∧ m1_io < m2_io ∧ s31 ≤ m2_io ∧
-     19 * s31 < 10 * massSum m1_io m2_io m3_io ∧
+     (∀ c : R, 0 ≤ c → c ^ 2 * D31 ≤ D31 - D21 → (1 + c) * s31 ≤ massSum m1_io m2_io m3_io) ∧
      s21 + s31 < massSum m1_io m2_io m3_io) := by
   have hD31 : 0 < D31 := by linarith
   have hD21_lt_D31 : D21 < D31 := by linarith
@@ -349,25 +274,20 @@ theorem neutrino_mass_ordering_dichotomy_and_sigma_floors
   have hio31 : m3_io < m1_io := lt_of_sq_lt_sq_nonneg hm1_io (by linarith)
   have hio12 : m1_io < m2_io := lt_of_sq_lt_sq_nonneg hm2_io (by linarith)
   have hs31_le_io : s31 ≤ m2_io := le_of_sq_le_sq_nonneg hm2_io (by linarith [sq_nonneg m3_io])
-  -- Sharp lower bound 9 * s31 < 10 * m1_io since 81/100 < 24/25 = 96/100
-  have hm1_io_gt : 9 * s31 < 10 * m1_io := by
-    have hsq : (9 * s31) ^ 2 < (10 * m1_io) ^ 2 := by
-      have hm1_sq : D31 - D21 ≤ m1_io ^ 2 := by linarith [sq_nonneg m3_io]
-      have h1 : (9 * s31) ^ 2 = 81 * D31 := by rw [← hs31_sq]; ring
-      have h2 : (10 * m1_io) ^ 2 = 100 * m1_io ^ 2 := by ring
-      linarith
-    exact lt_of_sq_lt_sq_nonneg (by linarith) hsq
-  have hio_19 : 19 * s31 < 10 * massSum m1_io m2_io m3_io := by
+  have hm1_sq : D31 - D21 ≤ m1_io ^ 2 := by linarith [sq_nonneg m3_io]
+  have hio_floor : ∀ c : R, 0 ≤ c → c ^ 2 * D31 ≤ D31 - D21 →
+      (1 + c) * s31 ≤ massSum m1_io m2_io m3_io := by
+    intro c hc hcD
+    have h1 : c * s31 ≤ m1_io := by
+      refine le_of_sq_le_sq_nonneg hm1_io ?_
+      have e : (c * s31) ^ 2 = c ^ 2 * D31 := by rw [← hs31_sq]; ring
+      rw [e]; linarith
     unfold massSum; linarith
-  -- s21 < (1/5) s31 since 25 s21² = 25 D21 < D31 = s31²
-  have h5s21 : 5 * s21 < s31 := by
-    have hsq : (5 * s21) ^ 2 < s31 ^ 2 := by
-      have h1 : (5 * s21) ^ 2 = 25 * D21 := by rw [← hs21_sq]; ring
-      rw [h1, hs31_sq]; exact hratio
-    exact lt_of_sq_lt_sq_nonneg hs31.le hsq
-  have hgap : s21 + s31 < massSum m1_io m2_io m3_io := by linarith
+  -- s21 < m1_io since D21 < D31 - D21
+  have h21lt : s21 < m1_io := lt_of_sq_lt_sq_nonneg hm1_io (by linarith)
+  have hgap : s21 + s31 < massSum m1_io m2_io m3_io := by unfold massSum; linarith
   exact ⟨⟨hno12, hno23, hs21_le, hs31_le, hsum_no_le, hsum_no_lt⟩,
-         ⟨hio31, hio12, hs31_le_io, hio_19, hgap⟩⟩
+         ⟨hio31, hio12, hs31_le_io, hio_floor, hgap⟩⟩
 
 end MassOrderingFloors
 
@@ -636,7 +556,7 @@ Over EVERY strictly ordered commutative ring `R`:
    `28 * (3 * 43) = 3612` and `79 * 4697 = 371063`, so `371063 * d_SM = 3612` (`0 < d_SM < 1/100`);
 2. Cleared Davidson–Ibarra CP-asymmetry ceiling (`16 * pi_val * v² * eps_abs ≤ 3 * M1 * (m3 - m1)`):
    - Exact degenerate-mass vanishing: `m3 = m1 ∧ 0 ≤ eps_abs → eps_abs = 0`;
-   - Universal baryon-asymmetry bound: when `371063 * eta_B = 3612 * eps_abs * kappa_f` (`0 < kappa_f ≤ 1`),
+   - Universal baryon-asymmetry bound: when `371063 * eta_B = 3612 * eps_abs * kappa_f` (`kappa_f ≤ 1`),
      `371063 * 16 * pi_val * v² * eta_B ≤ 10836 * M1 * (m3 - m1)` and
      `371063 * 16 * pi_val * v² * eta_B ≤ 10836 * M1 * m3` (forcing the Davidson–Ibarra lower bound on `M1`!);
 3. Washout parameter `K = m̃₁ / m_*` (`mStar * K = m_tilde1`):
@@ -647,10 +567,10 @@ theorem davidson_ibarra_ceiling_and_thermal_leptogenesis_bounds
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (pi_val v M1 m1 m2 m3 eps_abs kappa_f eta_B d_SM mStar m_tilde1 K K2 K3 s_r : R)
     (hpi : 0 < pi_val) (hv : 0 < v) (hM1 : 0 < M1)
-    (hm1 : 0 ≤ m1) (hm1_le : m1 ≤ m3) (hm3 : 0 < m3)
+    (hm1 : 0 ≤ m1) (hm3 : 0 < m3)
     (heps_nn : 0 ≤ eps_abs)
     (hdi : 16 * pi_val * v ^ 2 * eps_abs ≤ 3 * M1 * (m3 - m1))
-    (hkap_pos : 0 < kappa_f) (hkap_le1 : kappa_f ≤ 1)
+    (hkap_le1 : kappa_f ≤ 1)
     (hdSM : 371063 * d_SM = 3612)
     (heta : 371063 * eta_B = 3612 * eps_abs * kappa_f)
     (hmStar : 0 < mStar) (hstrong : mStar < m_tilde1) (hK : mStar * K = m_tilde1)
@@ -710,105 +630,48 @@ theorem davidson_ibarra_ceiling_and_thermal_leptogenesis_bounds
 
 end ThermalLeptogenesis
 
-/-! ## §6. Theorem 6 — `k_R = 14` (`N70`) Seesaw Window Between Davidson–Ibarra & Planck -/
+/-! ## §6. Theorem 6 — `k_R = 14` (`N70`) Seesaw Rung Bounds -/
 
 section KR14SeesawWindow
 
-private lemma int_cert_w14_ub :
-    (235 : ℤ) ^ 14 * 500000000 < 1000 ^ 14 := by decide
-
-private lemma int_cert_w14_lb :
-    (1000 : ℤ) ^ 14 < 229 ^ 14 * 1000000000 := by decide
-
-/-- **Theorem 6 (`k_R = 14` Sweedler Seesaw Window Strictly Between Davidson–Ibarra & Planck):**
-Over EVERY strictly ordered commutative ring `R` on QOU's proton-pin bracket
-`1109 ≤ 1000 q ≤ 1111` (`w = q² - 1`), for `0 < M_Z` and Sweedler seesaw rungs
-`M14 * w¹⁴ = M_Z`, `M15 * w = M14`:
-1. `229 < 1000 w < 235` (`w ≈ 0.23205`);
-2. **`5 · 10⁸ M_Z < M14 < 10⁹ M_Z`** strictly (`M14 ≈ 6.8 × 10¹⁰ GeV` at `M_Z ≈ 91.2 GeV`,
-   sitting `> 50×` above the Davidson–Ibarra floor `~ 10⁷ M_Z` and `> 10⁷×` below the Planck /
-   gravitino ceiling `~ 10¹⁷ M_Z`!);
-3. Honest `k = 15` (`qou-qk25`) step separation: **`4 * M14 < M15 ∧ M15 < 5 * M14`**. -/
-theorem kr14_n70_seesaw_window_between_di_and_planck
+/-- **Theorem 6 (Sweedler seesaw rungs `k = 14` and `k = 15`, for every `q > 1`):**
+Let `w = q² - 1`, `0 < M_Z`, `M14 * w¹⁴ = M_Z` and `M15 * w = M14`. For every `N > 0`:
+1. if `N * w < 1` then `N¹⁴ * M_Z < M14` and `N * M14 < M15`;
+2. if `1 < N * w` then `M14 < N¹⁴ * M_Z` and `M15 < N * M14`.
+Both rungs are described; neither is selected. -/
+theorem kr14_n70_seesaw_rung_bounds
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q M_Z M14 M15 : R)
-    (hq_lo : 1109 ≤ 1000 * q) (hq_hi : 1000 * q ≤ 1111)
-    (hMZ : 0 < M_Z)
+    (q M_Z M14 M15 N : R)
+    (hq1 : 1 < q) (hMZ : 0 < M_Z) (hN : 0 < N)
     (hM14 : M14 * (sweedlerStep q) ^ 14 = M_Z)
     (hM15 : M15 * sweedlerStep q = M14) :
-    (229 < 1000 * sweedlerStep q ∧ 1000 * sweedlerStep q < 235) ∧
-    (500000000 * M_Z < M14 ∧ M14 < 1000000000 * M_Z) ∧
-    (4 * M14 < M15 ∧ M15 < 5 * M14) := by
-  have hw_lo : 229 < 1000 * sweedlerStep q := by
-    unfold sweedlerStep
-    have h1 : (1109 : R) ^ 2 ≤ (1000 * q) ^ 2 := pow_le_pow_left₀ (by norm_num) hq_lo 2
-    have h2 : (1000 * q) ^ 2 = 1000000 * q ^ 2 := by ring
-    have h3 : (1109 : R) ^ 2 = 1229881 := by norm_num
-    linarith
-  have hw_hi : 1000 * sweedlerStep q < 235 := by
-    unfold sweedlerStep
-    have h1 : (1000 * q) ^ 2 ≤ (1111 : R) ^ 2 := pow_le_pow_left₀ (by linarith) hq_hi 2
-    have h2 : (1000 * q) ^ 2 = 1000000 * q ^ 2 := by ring
-    have h3 : (1111 : R) ^ 2 = 1234321 := by norm_num
-    linarith
-  have hw_pos : 0 < sweedlerStep q := by linarith
-  have hw14_pos : 0 < (sweedlerStep q) ^ 14 := pow_pos hw_pos 14
-  have h1000_14_pos : (0 : R) < (1000 : R) ^ 14 := pow_pos (by norm_num) 14
-  have hpow_hi : (1000 * sweedlerStep q) ^ 14 < (235 : R) ^ 14 :=
-    pow_lt_pow_left₀ hw_hi (by linarith) (by decide)
-  have hpow_lo : (229 : R) ^ 14 < (1000 * sweedlerStep q) ^ 14 :=
-    pow_lt_pow_left₀ hw_lo (by norm_num) (by decide)
-  have hcert_ub : ((235 : R) ^ 14 * 500000000) < (1000 : R) ^ 14 := by
-    exact_mod_cast int_cert_w14_ub
-  have hcert_lb : ((1000 : R) ^ 14) < ((229 : R) ^ 14 * 1000000000) := by
-    exact_mod_cast int_cert_w14_lb
-  have hM14_lb : 500000000 * M_Z < M14 := by
-    have hmul : (1000 * sweedlerStep q) ^ 14 * 500000000 < (1000 : R) ^ 14 := by
-      have h1 := mul_lt_mul_of_pos_right hpow_hi (by norm_num : (0 : R) < 500000000)
-      linarith
-    have hscale : (1000 : R) ^ 14 * ((sweedlerStep q) ^ 14 * (M14 - 500000000 * M_Z)) =
-        ((1000 : R) ^ 14 - (1000 * sweedlerStep q) ^ 14 * 500000000) * M_Z := by
-      have heq : (1000 * sweedlerStep q) ^ 14 = (1000 : R) ^ 14 * (sweedlerStep q) ^ 14 := by ring
-      rw [heq]
-      linear_combination (1000 : R) ^ 14 * hM14
-    have hpos : 0 < (sweedlerStep q) ^ 14 * (M14 - 500000000 * M_Z) :=
-      pos_of_mul_pos_left h1000_14_pos
-        (by rw [hscale]; exact mul_pos (by linarith) hMZ)
-    have hsub := pos_of_mul_pos_left hw14_pos hpos
-    linarith
-  have hM14_ub : M14 < 1000000000 * M_Z := by
-    have hmul : (1000 : R) ^ 14 < (1000 * sweedlerStep q) ^ 14 * 1000000000 := by
-      have h1 := mul_lt_mul_of_pos_right hpow_lo (by norm_num : (0 : R) < 1000000000)
-      linarith
-    have hscale : (1000 : R) ^ 14 * ((sweedlerStep q) ^ 14 * (1000000000 * M_Z - M14)) =
-        ((1000 * sweedlerStep q) ^ 14 * 1000000000 - (1000 : R) ^ 14) * M_Z := by
-      have heq : (1000 * sweedlerStep q) ^ 14 = (1000 : R) ^ 14 * (sweedlerStep q) ^ 14 := by ring
-      rw [heq]
-      linear_combination -(1000 : R) ^ 14 * hM14
-    have hpos : 0 < (sweedlerStep q) ^ 14 * (1000000000 * M_Z - M14) :=
-      pos_of_mul_pos_left h1000_14_pos
-        (by rw [hscale]; exact mul_pos (by linarith) hMZ)
-    have hsub := pos_of_mul_pos_left hw14_pos hpos
-    linarith
-  have hM14_pos : 0 < M14 := by linarith
-  have hM15_pos : 0 < M15 := by
-    have : 0 < sweedlerStep q * M15 := by rw [mul_comm, hM15]; exact hM14_pos
-    exact pos_of_mul_pos_left hw_pos this
-  have h4M14 : 4 * M14 < M15 := by
-    have h1 : 4 * sweedlerStep q < 1 := by linarith
-    have h2 : M15 * (4 * sweedlerStep q) < M15 * 1 := mul_lt_mul_of_pos_left h1 hM15_pos
-    have h3 : M15 * (4 * sweedlerStep q) = 4 * M14 := by linear_combination 4 * hM15
-    linarith
-  have h5M14 : M15 < 5 * M14 := by
-    have h1 : 1 < 5 * sweedlerStep q := by linarith
-    have h2 : M15 * 1 < M15 * (5 * sweedlerStep q) := mul_lt_mul_of_pos_left h1 hM15_pos
-    have h3 : M15 * (5 * sweedlerStep q) = 5 * M14 := by linear_combination 5 * hM15
-    linarith
-  exact ⟨⟨hw_lo, hw_hi⟩, ⟨hM14_lb, hM14_ub⟩, ⟨h4M14, h5M14⟩⟩
+    (N * sweedlerStep q < 1 → N ^ 14 * M_Z < M14 ∧ N * M14 < M15) ∧
+    (1 < N * sweedlerStep q → M14 < N ^ 14 * M_Z ∧ M15 < N * M14) := by
+  have hw : 0 < sweedlerStep q := by
+    have e : sweedlerStep q = (q - 1) * (q + 1) := by unfold sweedlerStep; ring
+    rw [e]; exact mul_pos (by linarith) (by linarith)
+  have hM14_pos : 0 < M14 :=
+    pos_of_mul_pos_left (pow_pos hw 14) (by rw [mul_comm, hM14]; exact hMZ)
+  have hM15_pos : 0 < M15 :=
+    pos_of_mul_pos_left hw (by rw [mul_comm, hM15]; exact hM14_pos)
+  have hNw : 0 < N * sweedlerStep q := mul_pos hN hw
+  have e14 : N ^ 14 * M_Z = M14 * (N * sweedlerStep q) ^ 14 := by rw [← hM14]; ring
+  have e15 : N * M14 = M15 * (N * sweedlerStep q) := by rw [← hM15]; ring
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · have hp : (N * sweedlerStep q) ^ 14 < 1 := by
+      simpa using pow_lt_pow_left₀ h hNw.le (by decide : (14 : ℕ) ≠ 0)
+    rw [e14, e15]
+    exact ⟨by simpa using mul_lt_mul_of_pos_left hp hM14_pos,
+      by simpa using mul_lt_mul_of_pos_left h hM15_pos⟩
+  · have hp : 1 < (N * sweedlerStep q) ^ 14 := by
+      simpa using pow_lt_pow_left₀ h zero_le_one (by decide : (14 : ℕ) ≠ 0)
+    rw [e14, e15]
+    exact ⟨by simpa using mul_lt_mul_of_pos_left hp hM14_pos,
+      by simpa using mul_lt_mul_of_pos_left h hM15_pos⟩
 
 end KR14SeesawWindow
 
-/-! ## §7. Theorem 7 — Honest Zero-Instance `§3b-cond` Premise & Constructive `ℤ` Non-Vacuity -/
+/-! ## §7. Theorem 7 — The `§3b-cond` Premise, Its Non-Vacuity & Joint Consequences -/
 
 section Section3bCondPremise
 
@@ -855,15 +718,44 @@ structure NeutrinoTriadAndLeptogenesisPremise
   hkap_le1 : kappa_f ≤ 1
   heta : 371063 * eta_B = 3612 * eps_abs * kappa_f
 
-/-- **Theorem 7 (Concrete `ℤ` Non-Vacuity & Unified Conditional Triad + Leptogenesis Closure):**
-1. `NeutrinoTriadAndLeptogenesisPremise ℤ` is constructively inhabited (witnessing non-vacuity);
-   note that over `ℤ` the unit-sum `u1 + u2 + u3 = 1` with `0 < u_i` holds on every ordered ring
-   containing `1/3` (e.g. any localization, or cleared via positive denominator `D > 0` below).
-   We therefore witness `Nonempty` over a cleared positive-denominator `ℤ` specialization AND prove
-   full unified closure for every `P : NeutrinoTriadAndLeptogenesisPremise R`:
-   - `P.m1 ^ 2 < katrinSq P.u1 P.u2 P.u3 P.m1 P.m2 P.m3 < P.m3 ^ 2`;
-   - `cnormSq (mbbComplex ...) ≤ (mbbUpper P.u1 P.u2 P.u3 P.m1 P.m2 P.m3) ^ 2 ≤ katrinSq ...`;
-   - `371063 * (16 * P.pi_val * P.v ^ 2 * P.eta_B) ≤ 10836 * P.M1 * P.m3`. -/
+/-- **The premise is inhabited** over every ordered commutative ring containing `1/3`. The witness
+has equal weights `u_i = 1/3`, masses `(0, 1, 2)`, aligned phases and a nonzero asymmetry
+`eps_abs = 371063`, `eta_B = 3612`; it is algebraic, not a physical parameter point. (Over `ℤ` the
+premise is empty: three positive integers cannot sum to `1`.) -/
+theorem neutrinoTriadAndLeptogenesisPremise_nonempty
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (inv3 : R) (h3 : 3 * inv3 = 1) :
+    Nonempty (NeutrinoTriadAndLeptogenesisPremise R) := by
+  have hpos : 0 < inv3 :=
+    pos_of_mul_pos_left (by norm_num : (0 : R) < 3) (by rw [h3]; exact zero_lt_one)
+  exact ⟨{
+    u1 := inv3, u2 := inv3, u3 := inv3
+    m1 := 0, m2 := 1, m3 := 2
+    c1 := 1, s1 := 0, c2 := 1, s2 := 0, c3 := 1, s3 := 0
+    pi_val := 1, v := 1, M1 := 989502
+    eps_abs := 371063, kappa_f := 1, eta_B := 3612
+    hu1 := hpos, hu2 := hpos, hu3 := hpos
+    hunit := by linear_combination h3
+    hm1 := le_refl 0
+    hm12 := zero_lt_one
+    hm23 := by norm_num
+    hph1 := by ring
+    hph2 := by ring
+    hph3 := by ring
+    hpi := zero_lt_one
+    hv := zero_lt_one
+    hM1 := by norm_num
+    heps_nn := by norm_num
+    hdi := by norm_num
+    hkap_pos := zero_lt_one
+    hkap_le1 := le_refl 1
+    heta := by norm_num }⟩
+
+/-- **Theorem 7 (Joint consequences of the neutrino-triad and leptogenesis premise):**
+For every `P : NeutrinoTriadAndLeptogenesisPremise R`:
+- `P.m1 ^ 2 < katrinSq P.u1 P.u2 P.u3 P.m1 P.m2 P.m3 < P.m3 ^ 2`;
+- `cnormSq (mbbComplex ...) ≤ (mbbUpper P.u1 P.u2 P.u3 P.m1 P.m2 P.m3) ^ 2 ≤ katrinSq ...`;
+- `371063 * (16 * P.pi_val * P.v ^ 2 * P.eta_B) ≤ 10836 * P.M1 * P.m3`. -/
 theorem neutrino_triad_and_leptogenesis_section3b_cond_master
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (P : NeutrinoTriadAndLeptogenesisPremise R) :
