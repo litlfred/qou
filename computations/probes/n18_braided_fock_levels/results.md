@@ -83,7 +83,5 @@ dimensions, so they must be exactly transverse.
 
 This probe checks that rank condition, in effect, for every n ≤ 12 at q = 2 and q = 3. A proof at
 every depth needs that full-rank statement for every n, for these blocks of the Verma q-Racah
-matrix. I did not find it in closed form in the literature checked so far (Berenstein–Zwicknagl prove
-their vanishing for finite V_ℓ by a different, case-based argument), and I have not proved it. That
-is what blocks a proof at every depth. The analogous count explains why the finite modules V₀, V₁, V₂
-escape: there the triple products have too few components for the two subspaces to meet the bound.
+matrix. I did not find it in closed form in the literature checked so far, and I
+have not proved it. That is what blocks a proof at every depth.
