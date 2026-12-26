@@ -735,7 +735,7 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/FuchsianFormal.lean": {
-   "field-class": 4
+   "field-class": 3
   },
   "QOU/BraidsAndKnots/GLnResidues.lean": {
    "field-class": 1
@@ -794,9 +794,6 @@
   },
   "QOU/BraidsAndKnots/QHeckeSeminormalCharacterClosure.lean": {
    "field-class": 2
-  },
-  "QOU/BraidsAndKnots/QuantumTorusAJ.lean": {
-   "field-class": 1
   },
   "QOU/BraidsAndKnots/RationalAssociator/Descent.lean": {
    "field-class": 1
