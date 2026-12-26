@@ -36,3 +36,7 @@ Next candidates: the five-two / four-one Stokes and saddle modules (FiveTwo*, Fo
 Merged: 19958 (alpha), 19973 (neutron-proton split), 19980 (beta decay). Open, each on an owner tap: 20000 (spin-isospin), 20027 (bond network: 6 results, 34 modules labelled), 20025 (quark label).
 - PR 20025 moves prop:colour-factor-nucleon-blind, def:decay-functional-weight-trace and conj:weak-amplitude-weight-trace, with their Lean, to the down quark on K = q. The two notes above on these texts are done when it merges. Still open: QOU.Nuclear.NucleonSplitSingleElement, and the phrase "up to the label sign" in def:sector-labelled-mass.
 - Next: the five-two / four-one Stokes and saddle modules (FiveTwo*, FourOne*, Stokes*).
+
+## 2026-12-26T16:30Z — tetrahedron-index and Stokes cluster drafted
+Branch claude/nuclear-kg-backfill-stokes-2026-12-26: 7 results in a new section of appendix-mass-binding-algorithms (sec:tetrahedron-index-stokes), 39 modules labelled as helpers or working notes. PR waits for the owner card. PR 20025: owner card 16:25Z approved the third text and two sign fixes.
+Next candidates: Wigner contact and range modules (Wigner*, Contact*), DirectURCA and NeutronStar bridges.
