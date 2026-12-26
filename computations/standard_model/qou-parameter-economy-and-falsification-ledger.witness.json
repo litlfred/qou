@@ -1,14 +1,14 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:21:16.027501+00:00",
-  "commitSha": "883e8f608cc5e37019937902fb798a7422e49b40",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:13:14.586889+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "assertions": [
     {
       "name": "all_15_upstream_falsification_witnesses_verified",
-      "computed": "9",
+      "computed": "15",
       "expected": "15",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
       "source": "15/15 upstream witnesses: allPassed=True, 100% assertions pass, SHA match, high-precision engine"
     },
@@ -53,8 +53,8 @@
       "source": "python-flint 115-dps rigorous arb ball radius across all 12 falsification margins"
     }
   ],
-  "allPassed": false,
-  "durationMs": 16,
+  "allPassed": true,
+  "durationMs": 228,
   "computation": "qou-parameter-economy-and-falsification-ledger",
   "scriptFile": "qou_parameter_economy_and_falsification_probe.py",
   "scriptHash": "b0fe3d0c9125",
@@ -68,7 +68,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -77,10 +77,9 @@
   },
   "invocation": {
     "argv": [
-      "computations/standard_model/qou_parameter_economy_and_falsification_probe.py",
-      "--help"
+      "computations/standard_model/qou_parameter_economy_and_falsification_probe.py"
     ],
-    "reproduce": "python3 -u computations/standard_model/qou_parameter_economy_and_falsification_probe.py --help"
+    "reproduce": "python3 -u computations/standard_model/qou_parameter_economy_and_falsification_probe.py"
   },
   "description": "115/85-dps certified python-flint (arb) + SymPy cross-audit witness for QOU Parameter Economy (292 headlines from 1 continuous calibration q_0 + 2 unit scales + 10 discrete N-roots) and Top-12 decisive binary experimental falsification predictions across 15 upstream witnesses.",
   "auditOnly": "docs/audits/2026-12-24-master-qou-parameter-economy-and-falsification-ledger.md",
@@ -99,37 +98,37 @@
     "work_dps": 110,
     "flint_dps": 115,
     "output_dps": 85,
-    "upstream_witnesses_verified": 9,
+    "upstream_witnesses_verified": 15,
     "upstream_witnesses_total": 15,
     "upstream_certified_assertions_total": 164,
-    "accuracy_headlines_count": 360,
+    "accuracy_headlines_count": 359,
     "upstream_witness_audit": [
       {
         "test": "01_hyperk_proton_decay",
         "witness_file": "computations/standard_model/proton-decay-and-seesaw-scale-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 20,
-        "sha_match_and_hex40": false,
+        "sha_match_and_hex40": true,
         "engine": "python-flint",
-        "audit_ok": false
+        "audit_ok": true
       },
       {
         "test": "02_desi_neutrino_mass_sum",
         "witness_file": "computations/standard_model/neutrino-msw-and-majorana-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 4,
-        "sha_match_and_hex40": false,
+        "sha_match_and_hex40": true,
         "engine": "python-flint",
-        "audit_ok": false
+        "audit_ok": true
       },
       {
         "test": "03_cmbs4_tensor_ratio",
         "witness_file": "computations/standard_model/inflation-starobinsky-higgs-and-bicep-keck-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 21,
-        "sha_match_and_hex40": false,
+        "sha_match_and_hex40": true,
         "engine": "python-flint",
-        "audit_ok": false
+        "audit_ok": true
       },
       {
         "test": "04_jlab_moller_weak_running",
@@ -208,18 +207,18 @@
         "witness_file": "computations/standard_model/n28-selection-elimination-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 20,
-        "sha_match_and_hex40": false,
+        "sha_match_and_hex40": true,
         "engine": "python-flint",
-        "audit_ok": false
+        "audit_ok": true
       },
       {
         "test": "09b_gr_pulsar_n28_bounds",
         "witness_file": "computations/standard_model/gr-precision-pulsar-and-n28-bounds-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 20,
-        "sha_match_and_hex40": false,
+        "sha_match_and_hex40": true,
         "engine": "python-flint",
-        "audit_ok": false
+        "audit_ok": true
       },
       {
         "test": "10_lhcb_doubly_heavy_tbb",
@@ -235,9 +234,9 @@
         "witness_file": "computations/standard_model/long-baseline-neutrino-cp-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 5,
-        "sha_match_and_hex40": false,
+        "sha_match_and_hex40": true,
         "engine": "python-flint",
-        "audit_ok": false
+        "audit_ok": true
       }
     ],
     "sympy_exact_checks": {

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:21:17.629233+00:00",
-  "commitSha": "883e8f608cc5e37019937902fb798a7422e49b40",
+  "computedAt": "2026-12-25T18:03:01.256226+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "all_6_upstream_witnesses_verified",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 13,
   "computation": "dirac-large-numbers-eddington-and-dicke-bridge",
   "scriptFile": "dirac_large_numbers_eddington_and_dicke_probe.py",
   "scriptHash": "95239e2d3618",
-  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -77,10 +77,9 @@
   },
   "invocation": {
     "argv": [
-      "computations/standard_model/dirac_large_numbers_eddington_and_dicke_probe.py",
-      "--help"
+      "computations/standard_model/dirac_large_numbers_eddington_and_dicke_probe.py"
     ],
-    "reproduce": "python3 -u computations/standard_model/dirac_large_numbers_eddington_and_dicke_probe.py --help"
+    "reproduce": "python3 -u computations/standard_model/dirac_large_numbers_eddington_and_dicke_probe.py"
   },
   "description": "115/85-dps certified python-flint (arb) + SymPy witness for Dirac Large Numbers (N_1, N_2), Eddington's cosmic proton number (2 N_Edd = Omega_b N_1 N_2), Dicke-Salpeter constant-G resolution (3 N_2 H_0 t_Salp = 2 N_1), >530x-970x varying-G exclusion, Weinberg (1972) pion-Hubble cubic, and Planck-Cosmic / Neutrino-Planck geometric means.",
   "auditOnly": "docs/audits/2026-12-25-master-dirac-large-numbers-eddington-and-dicke-bridge.md",

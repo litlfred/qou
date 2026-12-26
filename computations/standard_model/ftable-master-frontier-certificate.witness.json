@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:21:16.960370+00:00",
-  "commitSha": "883e8f608cc5e37019937902fb798a7422e49b40",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T01:49:10.592374+00:00",
+  "commitSha": "d8189edb73e8e6912bb64b8ab4208b06c8886544",
   "assertions": [
     {
       "name": "sympy_exact_eleven_frontier_identities",
@@ -38,9 +38,9 @@
     },
     {
       "name": "upstream_breakthrough_witnesses_all_passed_and_stamped",
-      "computed": "5",
+      "computed": "9",
       "expected": "9",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
       "source": "9 merged upstream witnesses (#18929..#18992) allPassed & SHA-stamped"
     },
@@ -61,8 +61,8 @@
       "source": "python-flint 110-dps rigorous arb ball radius"
     }
   ],
-  "allPassed": false,
-  "durationMs": 11,
+  "allPassed": true,
+  "durationMs": 84,
   "computation": "ftable-master-frontier-certificate",
   "scriptFile": "ftable_master_frontier_probe.py",
   "scriptHash": "618cfea7d30c",
@@ -76,7 +76,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -85,10 +85,9 @@
   },
   "invocation": {
     "argv": [
-      "computations/standard_model/ftable_master_frontier_probe.py",
-      "--help"
+      "computations/standard_model/ftable_master_frontier_probe.py"
     ],
-    "reproduce": "python3 -u computations/standard_model/ftable_master_frontier_probe.py --help"
+    "reproduce": "python3 -u computations/standard_model/ftable_master_frontier_probe.py"
   },
   "description": "110/85-dps certified python-flint + SymPy master frontier witness covering all 11 remaining non-retired F-table rows ({F1, F2, F3, F4, F6, F7, F9, F10, F15, F16, F20}) and cross-auditing 9 upstream merged breakthrough witnesses with zero fitted parameters.",
   "auditOnly": "docs/audits/2026-12-24-ntable-wave9-ftable-master-frontier.md",
@@ -172,7 +171,7 @@
     },
     "upstream_witness_audit": {
       "count": 9,
-      "allPassedAndShaStamped": false,
+      "allPassedAndShaStamped": true,
       "witnesses": [
         {
           "path": "computations/standard_model/electroweak-f1-f4-f5-custodial-bridge.witness.json",
@@ -199,28 +198,28 @@
           "path": "computations/standard_model/higgs-vacuum-stability-and-rge-bridge.witness.json",
           "exists": true,
           "allPassed": true,
-          "shaMatch": false,
+          "shaMatch": true,
           "assertionCount": 20
         },
         {
           "path": "computations/standard_model/proton-decay-and-seesaw-scale-bridge.witness.json",
           "exists": true,
           "allPassed": true,
-          "shaMatch": false,
+          "shaMatch": true,
           "assertionCount": 20
         },
         {
           "path": "computations/standard_model/neutrino-msw-and-majorana-bridge.witness.json",
           "exists": true,
           "allPassed": true,
-          "shaMatch": false,
+          "shaMatch": true,
           "assertionCount": 4
         },
         {
           "path": "computations/standard_model/long-baseline-neutrino-cp-bridge.witness.json",
           "exists": true,
           "allPassed": true,
-          "shaMatch": false,
+          "shaMatch": true,
           "assertionCount": 5
         },
         {
