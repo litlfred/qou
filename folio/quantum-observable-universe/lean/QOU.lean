@@ -9587,6 +9587,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.KernelSpread
 import QOU.Transcendental.MathlibExt.KhesinClosed.LadderSum
 import QOU.Transcendental.MathlibExt.KhesinClosed.LegQuad
 import QOU.Transcendental.MathlibExt.KhesinClosed.Legs
+import QOU.Transcendental.MathlibExt.KhesinClosed.LineIntegral
 import QOU.Transcendental.MathlibExt.KhesinClosed.Link
 import QOU.Transcendental.MathlibExt.KhesinClosed.LinkMeasurable
 import QOU.Transcendental.MathlibExt.KhesinClosed.LinkStable
@@ -9598,6 +9599,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LocalFlow
 import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldFlow
 import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldLiouville
 import QOU.Transcendental.MathlibExt.KhesinClosed.MeanErgodicMap
+import QOU.Transcendental.MathlibExt.KhesinClosed.MeanHelicity
 import QOU.Transcendental.MathlibExt.KhesinClosed.MeanOfSums
 import QOU.Transcendental.MathlibExt.KhesinClosed.MeasureOfCompacts
 import QOU.Transcendental.MathlibExt.KhesinClosed.MiddlePath
