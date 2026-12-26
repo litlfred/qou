@@ -180,11 +180,13 @@ theorem GV_closed (d k : ℕ) :
     have e2 := denQ_succ' (q := q) (d + 1) k
     rw [denQ_succ] at e2
     have : denQ q (d + 1) (k + 1) = denQ q (d + 1) k * (1 - q ^ (2 * (k + 1 + (d + 1)))) /
-        (1 - q ^ (2 * (k + 1))) := by rw [e2]; field_simp
+        (1 - q ^ (2 * (k + 1))) := by rw [e2, mul_div_assoc, div_self h4.ne', mul_one]
     rw [this, denQ_succ (d + 1) k]
     generalize denQ q (d + 1) k = D at *
-    field_simp
-    ring
+    have eA : (1 - q ^ (2 * (k + 1 + (d + 1)))) * (1 - q ^ (2 * (k + 1 + (d + 1))))⁻¹ = 1 :=
+      mul_inv_cancel₀ h3.ne'
+    simp only [div_eq_mul_inv, mul_inv, inv_inv]
+    linear_combination (-((1 - q ^ 2) * pochQ q d * (-q) ^ k * D⁻¹)) * eA
 
 theorem GW_closed (a k : ℕ) :
     GW q a k = (1 - q ^ 2) * q ^ (2 * a) * pochQ q a * (-q) ^ k * q ^ (2 * a * k) /
@@ -200,11 +202,17 @@ theorem GW_closed (a k : ℕ) :
     have e2 := denQ_succ' (q := q) (a + 1) k
     rw [denQ_succ] at e2
     have : denQ q (a + 1) (k + 1) = denQ q (a + 1) k * (1 - q ^ (2 * (k + 1 + (a + 1)))) /
-        (1 - q ^ (2 * (k + 1))) := by rw [e2]; field_simp
+        (1 - q ^ (2 * (k + 1))) := by rw [e2, mul_div_assoc, div_self h4.ne', mul_one]
     rw [this, denQ_succ (a + 1) k]
     generalize denQ q (a + 1) k = D at *
-    field_simp
-    ring
+    have eA : (1 - q ^ (2 * (k + 1 + (a + 1)))) * (1 - q ^ (2 * (k + 1 + (a + 1))))⁻¹ = 1 :=
+      mul_inv_cancel₀ h3.ne'
+    have eQ : q ^ (2 * a + 1) * (q ^ (2 * a + 1))⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hq)
+    simp only [div_eq_mul_inv, mul_inv, inv_inv]
+    linear_combination
+      (-((1 - q ^ 2) * q ^ (2 * a) * pochQ q a * (-q) ^ k * q ^ (2 * a * k) * D⁻¹)) * eA
+      + (-((1 - q ^ 2) * pochQ q a * (-q) ^ k * (1 - q ^ (2 * (k + 1))) * D⁻¹
+          * (1 - q ^ (2 * (k + 1 + (a + 1))))⁻¹ * q ^ (2 * a) * q ^ (2 * a * k))) * eQ
 
 /-- `c₀ ρ^(i+j) / ∏_{m<A} (1 - q^(2(i+j+n+1+m)))` is a weighted sum of squares. -/
 theorem isWSOS_qPick (s : Finset ℕ) (A n : ℕ) (ρ : K) {c₀ : K} (hc₀ : 0 ≤ c₀) :

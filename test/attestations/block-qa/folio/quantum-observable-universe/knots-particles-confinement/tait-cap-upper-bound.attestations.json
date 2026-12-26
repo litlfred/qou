@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/tait-cap-upper-bound",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/tait-cap-upper-bound"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4c55cc0ef94f",
+          "ts": "ead79a33dba8",
+          "lean": "aa64b418c80d",
+          "lean_statement": "e9cbb1e16af4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "1935a1a17b97cf99bcd7a3ab26795e5752ee10ef",
+        "evidence": "Independent review agent compared statement and narrative proof against the Lean module named in authorNotes (2026-12-26, bean qou-tbue): statement matches hypotheses, quantifiers and base ring; every identity checked; narrative follows the Lean route; review fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "d746fccf6794",
+          "ts": "a9a17ac029ce",
+          "lean": "67abad245215",
+          "lean_statement": "92ddb8782e25"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5f42bb62cca2001c6cf345ffd2757da4fc9d58bf",
+        "evidence": "Part 2 extended to every A <= 12 after PR 19657 added nTait_attained_one/two/three/seven/nine/ten/eleven; narrative checks each new witness and its nTait value (2026-12-26, bean qou-tbue)."
+      }
+    ]
+  }
+}

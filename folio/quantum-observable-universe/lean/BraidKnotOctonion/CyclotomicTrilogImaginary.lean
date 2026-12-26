@@ -62,7 +62,13 @@ theorem imLi3ZetaPredicted_eq_bernoulli3 {K : Type*} [Field K] [CharZero K]
       = (2 * (1 / n) ^ 3 - 3 * (1 / n) ^ 2 + 1 / n) / 2 := by
     rw [eq_div_iff two_ne_zero, mul_comm, h]
   rw [h2]
-  field_simp
-  ring
+  have e2 : (2 : K) * 2⁻¹ = 1 := mul_inv_cancel₀ two_ne_zero
+  have ev : n * n⁻¹ = 1 := mul_inv_cancel₀ hn
+  simp only [div_eq_mul_inv, mul_inv, one_mul, ← inv_pow]
+  generalize (2 : K)⁻¹ = t2 at e2 ⊢
+  generalize (3 : K)⁻¹ = t3
+  generalize n⁻¹ = v at ev ⊢
+  linear_combination (-n^2*p*t3*v^3 + 3*n*p*t3*v^3 - 2*p*t3*v^3) * e2
+    + (2*n*p*t2*t3*v^2 - 6*p*t2*t3*v^2 + 2*p*t2*t3*v) * ev
 
 end QOU.BraidKnot.CyclotomicTrilogImaginary

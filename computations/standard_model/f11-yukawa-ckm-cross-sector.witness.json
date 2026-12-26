@@ -1,0 +1,250 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T11:21:19.452013+00:00",
+  "commitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
+  "assertions": [
+    {
+      "name": "sympy_all_27_stage_t2_identities_zero_defect",
+      "computed": "27",
+      "expected": "27",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F11YukawaCkmCrossSectorBridge Theorems 1-12"
+    },
+    {
+      "name": "flint_105dps_vs_mpmath_95dps_max_rel_diff_lt_1e-85",
+      "computed": "3.18917519078737e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Dual-engine FLINT (360-bit) vs mpmath (95-dps) cross-certification"
+    },
+    {
+      "name": "max_algebraic_cross_sector_identity_residual_lt_1e-85",
+      "computed": "2.99627286700301e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Theorems 3, 5, 8: F11-F15-N5-F16-N64-F19-N32 cleared locks at q_0"
+    },
+    {
+      "name": "f11_all_six_candidate_branches_strictly_separated",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 2: [2]_q^2, 9, [3]_q, gbar^2 < c_10 < (g^2+gbar^2)/2 < g^2"
+    },
+    {
+      "name": "f11_proton_pin_sharp_rational_enclosure",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Evaluation at the input q_0 (no Lean): 3.0437 < [3]_q < 3.0438 and 9.2641 < c_10 < 9.2643"
+    },
+    {
+      "name": "f16_jucys_murphy_axial_increments_strictly_increasing",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 5: 1 < inc_1 < inc_2 < inc_3 < inc_4 in N64 |Q|"
+    },
+    {
+      "name": "f19_n70_maximal_even_pole_safe_rung_kR14_and_256s4_lt_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Evaluation at the input q_0 of the hypotheses of Theorems 8-9: D_14(q_0) > 0, D_16(q_0) < 0, and 256 s_0^4 < 1"
+    },
+    {
+      "name": "f21_hyperbolic_square_and_nakayama_exclusion",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 10: (q_0 - p_0)^2 > 0 (excludes A^2 = -1) and q_0^2 != p_0^2"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "f11-yukawa-ckm-cross-sector",
+  "scriptFile": "f11_yukawa_ckm_cross_sector_probe.py",
+  "scriptHash": "e7468a836a9a",
+  "scriptCommitSha": "99db81155ce167abddfc62a31aa120be9f1ea00e",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f11_yukawa_ckm_cross_sector_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f11_yukawa_ckm_cross_sector_probe.py"
+  },
+  "description": "Pure Stage-T2 Lean 4 (12 theorems) + 105-dps FLINT / 95-dps mpmath / 85-dps witness + SymPy certification of non-circular F11 bilinear uniqueness (c_10 = [3]_q^2), 8-row Yukawa-CKM-N64 cross-sector lock, and complete residual active F-row sweep (F18 circularity no-go, F19-F2-N70 parity no-go & pole rung, F21 exclusion; fitted_parameters=0, selected=none, fake_retirements=0, 0 measurement pass/fail gates).",
+  "parameters": {
+    "flint_dps": 105,
+    "flint_prec_bits": 360,
+    "work_dps": 95,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "measurement_based_pass_fail_gates": 0,
+    "measured_literals_in_model": 0
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "measurement_based_pass_fail_gates": 0,
+    "measured_literals_in_model": 0,
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F11YukawaCkmCrossSectorBridge.lean",
+    "lean_sha256": "256b680c0e0332c1d9e235541f3a09bf23e96f9dd73881ab892dfc7d38088d37",
+    "lean_theorem_count": 12,
+    "precision_config": {
+      "flint_dps": 105,
+      "flint_prec_bits": 360,
+      "mpmath_work_dps": 95,
+      "output_dps": 85
+    },
+    "sympy_stage_t2_verification": {
+      "checks": {
+        "thm1_f11_deck_swap_defect_identity": true,
+        "thm1_f11_framing_twist_defect_identity": true,
+        "thm1_f11_unique_solution_001_gives_c10": true,
+        "thm2_q3_minus_q2_bulk_gap_identity": true,
+        "thm2_c10_minus_9_bulk_gap_identity": true,
+        "thm2_arith_mean_minus_c10_gap_identity": true,
+        "thm3_f11_f15_chirality_sandwich_lock": true,
+        "thm3_f11_n5_frohman_gelca_w8_lock": true,
+        "thm3_f15_f11_f16_y8_sq_lock": true,
+        "thm3_f16_n64_jm_trace_identity": true,
+        "thm3_f11_f4_custodial_higgs_z_margin": true,
+        "thm4_f11_f9_n5_cabibbo_gst_lock": true,
+        "thm4_f11_charm_top_lepton_lock": true,
+        "thm5_f16_inc1_poly_in_Q": true,
+        "thm5_f16_inc2_poly_in_Q": true,
+        "thm5_f16_inc3_poly_in_Q": true,
+        "thm5_f16_inc4_poly_in_Q": true,
+        "thm5_f9_skew_cayley_step_det_identity": true,
+        "q0_evaluation_colour_norm_enclosure": true,
+        "thm7_f18_parametric_weights_kill_111": true,
+        "thm7_f18_parametric_circularity_1320_nh_minus_nhstar": true,
+        "thm7_f18_recovers_115_333_218_at_nhstar_1": true,
+        "thm7_f18_noncircular_weinberg_ratio_monotonicity": true,
+        "thm8_f19_f2_n64_sweedler_bulk_gap_lock": true,
+        "q0_evaluation_256_s4_lt_1_at_q_1110": true,
+        "q0_evaluation_bring_pole_D14_pos_D16_neg": true,
+        "thm10_f21_hyperbolic_square_identity": true
+      },
+      "all_zero_defects": true,
+      "count_passed": 27,
+      "count_total": 27
+    },
+    "cross_certification": {
+      "max_flint_vs_mpmath_rel_diff": "3.18917519078737e-95",
+      "max_algebraic_identity_residual": "2.99627286700301e-95"
+    },
+    "f11_pure_qou_invariants": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "p0": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "Q_gap_N64": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "h0_q_minus_p": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "qInt2": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "qInt3_N34": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "qInt4": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+      "qInt5": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+      "c10_F11_bar_even": "9.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+      "c10_minus_9_q_shift": "0.2641474838594202343624525886712897610006622629366567828291826192950960858291441217783",
+      "c10_squared_GST_factor": "85.82442860269882689175497365732353964074685679903193188529549471898849161662640157684",
+      "cabibbo_gst_enhancement_q3_over_3": "1.014568736177507329800673111892462769922737986904502036345316932285096760122979300788",
+      "gj_coupling_g": "-4.620203730734217886816245580210119738568956740074113109736381620801574708082915920963",
+      "gj_coupling_gbar": "-2.005138306398279069885172049682439507662413122025638096538011939329230317301534429771",
+      "branch_gbar_sq": "4.020579627785758875168245213946186946171587197801538208087999048343317373229372567545",
+      "branch_arith_mean": "12.68343107063807210715479621391635947566055836546507656091233763262291893524916047513",
+      "branch_arith_mean_minus_c10": "3.419283586778651872792343625245069714659896102528419778083155013327822849420016353353",
+      "branch_raw_g_sq": "21.34628251349038533914134721388653200514952953312861491373667621690252049726894838272"
+    },
+    "eight_row_cross_sector_locks": {
+      "W_FG_8_N5": "1.870188586255837843387140511299067074948094592442937993907717428676151085370101027988",
+      "Y_8_F15": "2.830729265810035768513851008853078907719856990414616485058166704888615382471130726358",
+      "jm_trace_21_F16": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "lambda_Pl_F4": "0.1286687150536030588105896192871012466805647536518980108726275363790985567476270016914",
+      "f16_axial_inc1": "1.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "f16_axial_inc2": "1.032809341825399689649527357585525493878973212229373192272018370950668252138221762456",
+      "f16_axial_inc3": "1.065976202675419172358549453418941933596114117872876908398949068903313891060128861815",
+      "f16_axial_inc4": "1.110758864118957083199864463897571207868120223636767656358331956681201634031139455236"
+    },
+    "residual_frows_invariants": {
+      "f18_noncircular_weinberg_ratio_NH0": "2.00000000000000000000000000000",
+      "f18_noncircular_weinberg_ratio_NH1": "1.89565217391304347826086956522",
+      "f18_noncircular_weinberg_ratio_NH2": "1.80000000000000000000000000000",
+      "f19_sweedler_step_s0": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "f19_256_s0_pow4": "0.7423088334503882974677927512506942245701932961438389314326394443626825509064145223522",
+      "f19_M4C_k7_over_MZ": "27599.22195512628333677766738116805878912314532042993807986274867258546581337087500247",
+      "f19_MR_k14_over_MZ": "761717052.5283246657069056605611893851139857936893328836356414953443766433385602752628",
+      "f19_KL_mue_k7_vs_k6_rate_suppression": "344.8699361559053637273846106579139099721698713041829337566565825986694257587157358373",
+      "n70_bring_pole_D14_positive": "0.09910131337311712177105867182116544494791085121324221333395956086071448291518475507463",
+      "n70_bring_pole_D16_negative": "-0.1099544378142654391502529881450647213768981272101549395930556507263740784304800607422",
+      "f21_hyperbolic_A2_plus_1": "1.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "f21_nakayama_q2_minus_p2": "0.4203986998010058731375896913938840599311488851204934939306230554792777786926481943039"
+    },
+    "honest_closure_and_nogo_verdict": {
+      "f11_status": "Non-circular bilinear uniqueness PROVED (Theorem 1): N32 deck-evenness + chiral framing-twist invariance uniquely force (a1,a2,a3)=(0,0,1) -> c_10 = [3]_q^2 with 0 free parameters and 0 mass-fit input, separating all 6 alternative branches (Theorem 2) and unifying 8 rows (F11, N5, F15, F16, F9, N64, N34, F4; Theorems 3-6). Remains honestly §3b-cond conditional on Premise B (physical M^dag M = (g gbar) I_2 operational map) and Premise A (overall y_e > 0).",
+      "residual_frows_sweep": {
+        "F18": "Honest circularity no-go PROVED (Theorem 7): T_{N_H*}(B) = 1320(N_H - N_H*) works for ANY hardcoded N_H*; non-circular Weinberg ratio strictly separates N_H without circularity; dynamical H_2 decoupling & curved xi remain honestly OPEN.",
+        "F19_F2_N70": "Geometric-mean equivalence M_{4C}^2 = M_Z M_R <-> 2 k_{4C} = k_R + odd-k_R parity no-go + maximal even Bring pole-safe rung k_R=14 (k_{4C}=7) PROVED (Theorems 8-9); Pati-Salam geometric-mean premise remains explicit §3b-cond.",
+        "F21": "Hyperbolic square A^2 = |Q|(|Q|+4) > 0 (excluding A^2 = -1) & Nakayama q^2 != p^2 exclusion PROVED on real q > 1 (Theorem 10).",
+        "fake_retirements": 0
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "All published PDG 2024, CODATA 2022, and BNL E871 values below are strictly isolated diagnostic comparison targets; zero measured values enter any model calculation and zero measurement-based pass/fail gates exist (#19239 Section 4).",
+      "references": {
+        "CODATA_2022_Leptons_EW": {
+          "citation": "E. Tiesinga et al. (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)",
+          "m_mu_over_m_e": "206.7682827",
+          "m_tau_over_m_e": "3477.23"
+        },
+        "PDG_2024_CKM_and_Quarks": {
+          "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
+          "V_us": "0.22431",
+          "V_us_unc": "0.00085",
+          "V_cb": "0.0411",
+          "V_cb_unc": "0.0012",
+          "V_ub": "0.00382",
+          "V_ub_unc": "0.00020",
+          "V_td": "0.00857",
+          "V_td_unc": "0.00020",
+          "m_H_GeV": "125.20",
+          "m_Z_GeV": "91.1880",
+          "m_s_over_m_d_MSbar_2GeV": "19.99"
+        },
+        "E871_BNL_1998": {
+          "citation": "D. Ambrose et al. (BNL E871), Phys. Rev. Lett. 81, 5734 (1998)",
+          "BR_KL_to_mu_e_upper_90CL": "4.7e-12",
+          "M_4C_lower_bound_GeV": "1.5e6"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

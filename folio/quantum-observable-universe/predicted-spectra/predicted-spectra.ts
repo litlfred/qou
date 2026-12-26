@@ -280,6 +280,8 @@ export default chapter({
             "bohr-model-intro",
             "bohr-model-from-scale-balance",
             "bohr-model-from-scale-balance-proof",
+            "excitation-words-do-not-give-inverse-square",
+            "excitation-words-do-not-give-inverse-square-proof",
             "bohr-model-physical-scale",
             "bohr-model-closure",
           ],

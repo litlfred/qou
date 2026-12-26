@@ -1,0 +1,3 @@
+This remark explains why the [neutrino](#def:neutrino-knot) has charge $0$.
+
+On the Standard Model content of one generation without a right-handed neutrino, the gravitational anomaly equals $Q(\nu)$, so anomaly freedom gives $Q(\nu) = 0$. On the even half of $\Lambda(V \oplus W^*)$, which includes the right-handed neutrino, every anomaly cancels for every hypercharge scale, so there the anomaly does not force $Q(\nu) = 0$. On $5 = C \oplus V$ a Higgs doublet leaves the photon massless only if one of its members is neutral, which holds exactly when one lepton is neutral ([neutral lepton](#prop:neutral-lepton-fixes-charges)).

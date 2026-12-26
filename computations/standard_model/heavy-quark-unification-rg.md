@@ -28,3 +28,61 @@
 | `M_4C` (`k = 8`, 4-hop) | `4.2378355` | `1.310914%` | `1.2819463` | `0.702780%` | `99.988240` | `4.2670814` |
 | `M_R` (`k = 14` desert) | `4.9430679` | `18.17040%` | `1.3123211` | `3.088855%` | `121.16201` | `5.1706899` |
 | `Lambda_EWB` (full desert) | `5.5478700` | `32.62897%` | `1.3380641` | `5.111084%` | `139.93068` | `5.9716584` |
+
+The `M_4C`, `M_R` and `Lambda_EWB` rows above are legacy arms: SM-only running from the boundary, no left–right stage (`k in [6, 8]` is F19, `k_R = 14` is F2, both Fit/display).
+
+## 3. Left–Right Stage: b–τ, GJ and the Premise-B Charm Lock at `M_U = Lambda_EWB` (`selected = none`)
+
+Implements P2 as restated in PR #15476: `y_b = y_tau` at `M_U = Lambda_EWB(q_0)`; `G_3221` running `M_U -> M_R(k_R)` with `b = (7/5, -7/3, -7)`, `b_BL = 7`; SM (`N_H = 2`) below; P1 `y_t(M_R(k_R)) = g_U(k_R)`. `k_R` is a free named integer (F2); the bracket is `k_R in {12..16}`, the full admissible table is in the witness. The left–right Yukawa β-functions are not given by QOU: `Y_SM` and `Y_BD` are named conventions. No arm is selected.
+
+### Yukawa convention `Y_SM` — convention (not derived in QOU): SM N_H = 2 Yukawa coefficients continued above M_R; this is what the legacy two-stage top arm does (c_self = 9/2)
+
+| `k_R` | `m_b(m_b)` GeV | GJ arm | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_d(2 GeV)` MeV |
+|---:|---:|---|---:|---:|---:|
+| `12` | `5.60337` | `GJ_classical_3` | `1.28574` | `140.949` | `6.0151` |
+| `12` | `5.60337` | `GJ_minus_q_plus4_qdim3` | `0.72215` | `91.5215` | `9.2637` |
+| `12` | `5.60337` | `GJ_minus_q_minus4_qdim3` | `2.39402` | `210.882` | `4.0203` |
+| `12` | `5.60337` | `GJ_norm_qdim3` | `1.25888` | `138.925` | `6.1027` |
+| `13` | `5.58878` | `GJ_classical_3` | `1.31228` | `140.816` | `6.0094` |
+| `13` | `5.58878` | `GJ_minus_q_plus4_qdim3` | `0.73414` | `91.4350` | `9.2549` |
+| `13` | `5.58878` | `GJ_minus_q_minus4_qdim3` | `2.44841` | `210.683` | `4.0165` |
+| `13` | `5.58878` | `GJ_norm_qdim3` | `1.28474` | `138.794` | `6.0969` |
+| `14` (Fit/display, F2) | `5.57506` | `GJ_classical_3` | `1.33738` | `140.700` | `6.0044` |
+| `14` (Fit/display, F2) | `5.57506` | `GJ_minus_q_plus4_qdim3` | `0.74549` | `91.3596` | `9.2473` |
+| `14` (Fit/display, F2) | `5.57506` | `GJ_minus_q_minus4_qdim3` | `2.49984` | `210.509` | `4.0132` |
+| `14` (Fit/display, F2) | `5.57506` | `GJ_norm_qdim3` | `1.30919` | `138.679` | `6.0919` |
+| `15` | `5.56227` | `GJ_classical_3` | `1.36111` | `140.602` | `6.0003` |
+| `15` | `5.56227` | `GJ_minus_q_plus4_qdim3` | `0.75624` | `91.2964` | `9.2409` |
+| `15` | `5.56227` | `GJ_minus_q_minus4_qdim3` | `2.54847` | `210.363` | `4.0105` |
+| `15` | `5.56227` | `GJ_norm_qdim3` | `1.33232` | `138.583` | `6.0877` |
+| `16` | `5.55050` | `GJ_classical_3` | `1.38357` | `140.525` | `5.9970` |
+| `16` | `5.55050` | `GJ_minus_q_plus4_qdim3` | `0.76643` | `91.2464` | `9.2358` |
+| `16` | `5.55050` | `GJ_minus_q_minus4_qdim3` | `2.59449` | `210.248` | `4.0083` |
+| `16` | `5.55050` | `GJ_norm_qdim3` | `1.35420` | `138.507` | `6.0844` |
+
+### Yukawa convention `Y_BD` — convention (not derived in QOU): one-loop minimal-bidoublet estimate (gamma_QL = gamma_QR = y_t^2, gamma_Phi = 3 y_t^2 common to b, tau, c, SM-type vertex -2 y_t^2 on y_b; A3-rerun section 2, not checked against a reference): sensitivity arm
+
+| `k_R` | `m_b(m_b)` GeV | GJ arm | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_d(2 GeV)` MeV |
+|---:|---:|---|---:|---:|---:|
+| `12` | `5.64728` | `GJ_classical_3` | `1.29481` | `140.961` | `6.0156` |
+| `12` | `5.64728` | `GJ_minus_q_plus4_qdim3` | `0.72637` | `91.5294` | `9.2645` |
+| `12` | `5.64728` | `GJ_minus_q_minus4_qdim3` | `2.41240` | `210.900` | `4.0207` |
+| `12` | `5.64728` | `GJ_norm_qdim3` | `1.26772` | `138.937` | `6.1032` |
+| `13` | `5.62963` | `GJ_classical_3` | `1.32093` | `140.827` | `6.0099` |
+| `13` | `5.62963` | `GJ_minus_q_plus4_qdim3` | `0.73816` | `91.4423` | `9.2556` |
+| `13` | `5.62963` | `GJ_minus_q_minus4_qdim3` | `2.46594` | `210.699` | `4.0169` |
+| `13` | `5.62963` | `GJ_norm_qdim3` | `1.29317` | `138.805` | `6.0974` |
+| `14` (Fit/display, F2) | `5.61238` | `GJ_classical_3` | `1.34545` | `140.710` | `6.0049` |
+| `14` (Fit/display, F2) | `5.61238` | `GJ_minus_q_plus4_qdim3` | `0.74924` | `91.3663` | `9.2480` |
+| `14` (Fit/display, F2) | `5.61238` | `GJ_minus_q_minus4_qdim3` | `2.51621` | `210.524` | `4.0135` |
+| `14` (Fit/display, F2) | `5.61238` | `GJ_norm_qdim3` | `1.31707` | `138.689` | `6.0924` |
+| `15` | `5.59562` | `GJ_classical_3` | `1.36847` | `140.611` | `6.0007` |
+| `15` | `5.59562` | `GJ_minus_q_plus4_qdim3` | `0.75967` | `91.3023` | `9.2415` |
+| `15` | `5.59562` | `GJ_minus_q_minus4_qdim3` | `2.56340` | `210.377` | `4.0107` |
+| `15` | `5.59562` | `GJ_norm_qdim3` | `1.33950` | `138.592` | `6.0881` |
+| `16` | `5.57943` | `GJ_classical_3` | `1.39007` | `140.533` | `5.9973` |
+| `16` | `5.57943` | `GJ_minus_q_plus4_qdim3` | `0.76946` | `91.2516` | `9.2363` |
+| `16` | `5.57943` | `GJ_minus_q_minus4_qdim3` | `2.60768` | `210.260` | `4.0085` |
+| `16` | `5.57943` | `GJ_norm_qdim3` | `1.36054` | `138.515` | `6.0847` |
+
+Comparison values (PDG 2024) are in `comparison_boundary_pdg2024` and the non-gating `comparison_checks_not_gating` block only; they select nothing.
