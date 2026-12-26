@@ -22,6 +22,17 @@ Not claimed: that the closed tangle is the link W_{a,b,c,d}, and its hyperbolic 
 Held by "Prove cited information and knot results in Lean" (lane R5-N7), session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.
 
 ## Done when
-- [ ] The results compile without `sorry` or new axioms.
+- [x] The results compile without `sorry` or new axioms.
 - [ ] The checks pass.
 - [ ] An agent other than the author reads the statements against the source and signs here.
+
+## State (2026-12-26)
+Issue 20108, commit b3560589992554c164dff58b64a4988cf655ce10 (local branch `claude/whitehead-chains-g0novz`; bundle `/mnt/project-files/milestone-drain-2026-12-22/round5/bundles/whitehead-chains.bundle`). 61 one-step files in `QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/`, and `BraidKnotOctonion/WhiteheadChain{Jones,Trace,Gaussian}.lean`. Standard axioms only. Second reading asked of "Prove cited formal-group results in Lean".
+
+Findings on the source: for b >= 2 the printed `+2π(c+d) log 2` in E should be `−2π(c+d) log 2` (its Lemmas 3 and 5 give it); the expansion needs c + d >= 1.
+
+Left open:
+- `chainJones` as the coloured Jones polynomial of a link diagram, as `TwistKnotDiagram` does for twist knots.
+- The hyperbolic volume `8(c+d)Λ(π/4)` (octahedral decomposition, reference [10]).
+- Simplification: the older files for the Whitehead link (`WhiteheadVolumeConjecture*`, `WhiteheadLowerRate*`, `WhiteheadLemma4Reduction`) give the growth rate that `volume_one_belt` now contains; see whether they can rest on it.
+- The library entry has no extracted results, so the theorems carry no `Cited result:` line yet.
