@@ -20,8 +20,8 @@ $\mathrm{Sym}^2 V$ is irreducible, for example when $\rho_2$ has Zariski-dense i
 holonomy of a hyperbolic knot does.
 
 A surviving three-dimensional representation must therefore lie in the $\mathrm{PGL}(3, \mathbb{C})$
-character variety away from the image of $\mathrm{PGL}(2, \mathbb{C})$, and must not be conjugate
-into a real form. Amphichirality does not prune further: [the remark on the amphichiral
+character variety away from the image of $\mathrm{PGL}(2, \mathbb{C})$.
+Amphichirality does not prune further: [the remark on the amphichiral
 route](#rem:knot-holonomy-amphichiral-route-fails) shows that the holonomy of the amphichiral knot
 $4_1$ is not isomorphic to its complex conjugate.
 
