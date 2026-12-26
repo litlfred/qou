@@ -36,3 +36,16 @@ choice. The premise is **not forced**, for two reasons:
 
 Stability across strand counts does not force it either (S4, cited). It stays a named premise.
 Nothing is adopted, and no block changes without Carl's card.
+
+## Follow-up: the premise is a choice of readout layer
+Owner tap 2026-12-26 16:35:02Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMAKWDwBD4CtqXnqxvR662sw), option
+"Keep open, add Lean only". `def:quantum-observable-universe` gives two canonical readouts: a closed diagram
+through End(𝟙) ≅ R, and the module trace on a free fibre. Together they cut the one-parameter family of
+TL traces down to two candidates.
+- The closed-diagram readout is the categorical trace, which is the Jones/Markov trace (`closeStruck_eq_jones`).
+- The fibre readout on V^{⊗3} is the module trace (8, 2δ, 2δ, 2, 2). On TL_n it is the member
+  w_n(λ) = (λ+1)/2ⁿ of the family. `fibreTrace_isTrace`; `fibreTrace_markov_iff`: Markov only when δ² = 4.
+- The nucleon (2,1) block character is the module trace on the (2,1) fibre, so it is a fibre readout.
+
+So the Markov premise is equivalent to "g_A^(0) is read as a closed diagram". The axioms do not say which
+layer g_A is read in, so this stays open. Nothing is adopted.

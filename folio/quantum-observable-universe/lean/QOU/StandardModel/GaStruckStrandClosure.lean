@@ -126,4 +126,24 @@ theorem nucleonBlock_ne_closeStruck (δ δi u : R) (hδ : δ * δi = 1)
   simp only [chi21, closeStruck] at h2
   linear_combination δ * h2 + 2 * hδ
 
+/-! ### The two readout layers
+
+`def:quantum-observable-universe` gives two canonical scalar readouts: a closed diagram through
+`End(𝟙) ≅ R` (the categorical trace, which is the Jones trace above), and the module trace on a
+free fibre. On `TL₃` acting on `V^{⊗3}`, `V` of rank 2, the module trace is `(8, 2δ, 2δ, 2, 2)`
+(checked on the R-matrix representation: each `U` is rank one with eigenvalue `δ`). It is a trace,
+and it has the Markov property only when `δ² = 4`. So the premise is a choice of readout layer. -/
+
+/-- The module trace of `TL₃` on `V^{⊗3}`, `V` of rank 2 (unnormalised, `tr 1 = 8`). -/
+def fibreTrace (δ : R) : TL3Word → R
+  | one => 8 | u1 => 2 * δ | u2 => 2 * δ | u12 => 2 | u21 => 2
+
+theorem fibreTrace_isTrace (δ : R) : IsTL3Trace δ (fibreTrace δ) := by
+  intro a b; cases a <;> cases b <;> simp [tl3Mul, fibreTrace] <;> ring
+
+/-- **The fibre readout is Markov only when `δ² = 4`.** -/
+theorem fibreTrace_markov_iff (δ : R) :
+    δ * fibreTrace δ u2 = fibreTrace δ one ↔ 2 * (δ ^ 2 - 4) = 0 := by
+  simp only [fibreTrace]; constructor <;> intro h <;> linear_combination h
+
 end QOU.StandardModel.GaStruckStrandClosure
