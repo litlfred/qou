@@ -26,12 +26,12 @@ namespace QOU.MathlibExt.PL
 open Set PolygonalLink Module
 
 lemma det_reflLinear : LinearMap.det (reflLinear : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)) = -1 := by
-  rw [← LinearMap.det_toMatrix']
-  have : LinearMap.toMatrix' (reflLinear : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)) = Matrix.diagonal ![1, 1, -1] := by
-    ext i j
-    rw [LinearMap.toMatrix'_apply]
-    fin_cases i <;> fin_cases j <;> simp [reflLinear]
-  rw [this, Matrix.det_diagonal, Fin.prod_univ_three]; simp
+  have h : (reflLinear : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)) =
+      LinearMap.pi fun i => ((![1, 1, -1] : Fin 3 → ℝ) i • LinearMap.id) ∘ₗ LinearMap.proj i := by
+    ext x i; fin_cases i <;> simp [reflLinear]
+  rw [h, LinearMap.det_pi, Fin.prod_univ_three]
+  simp only [LinearMap.det_smul, LinearMap.det_id, finrank_self]
+  simp
 
 /-- **A triangle goes to the standard triangle under an affine map of positive determinant.** -/
 theorem exists_affine_corner {a b c : Fin 3 → ℝ} (F : Frame ℝ a b c) :
@@ -192,10 +192,13 @@ lemma exists_vertex_off (hM : M.dedges ⊆ N.dedges) (h1 : M.k = 1) (h2 : N.k = 
 lemma exists_revComps_off (hM : M.dedges ⊆ N.dedges) {C : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ))} (hC : Disjoint M.dedges (Prod.swap '' C))
     (hN : N.dedges = M.dedges ∪ Prod.swap '' C) : ∃ (B : PolygonalLink ℝ (Fin 3 → ℝ)) (s : Fin B.k → Prop) (_ : DecidablePred s),
       B.dedges = M.dedges ∪ C ∧ DeltaEquiv N (B.revComps s) := by
-  haveI : DecidablePred fun i : Fin N.k => ¬ (N.comp i).dedges ⊆ M.dedges := Classical.decPred _
-  let s : Fin N.k → Prop := fun i => ¬ (N.comp i).dedges ⊆ M.dedges
+  have h0 : ∀ i : Fin N.k, ∃ b : Bool, b = true ↔ ¬ (N.comp i).dedges ⊆ M.dedges := fun i => by
+    by_cases h : (N.comp i).dedges ⊆ M.dedges
+    exacts [⟨false, by simp [h]⟩, ⟨true, by simp [h]⟩]
+  choose b hb using h0
+  let s : Fin N.k → Prop := fun i => b i = true
   have hs : ∀ i, s i → ∀ e ∈ (N.comp i).dedges, e ∈ Prod.swap '' C := fun i hi e he =>
-    (hN ▸ (⟨i, he⟩ : e ∈ N.dedges) : e ∈ M.dedges ∪ _).resolve_left fun h => hi (comp_subset_part hM he h)
+    (hN ▸ (⟨i, he⟩ : e ∈ N.dedges) : e ∈ M.dedges ∪ _).resolve_left fun h => (hb i).1 hi (comp_subset_part hM he h)
   refine ⟨N.revComps s, s, inferInstance, ?_, deltaEquiv_of_dedges_eq ?_⟩
   · ext ⟨a, b⟩
     rw [mem_dedges_revComps]
@@ -204,13 +207,13 @@ lemma exists_revComps_off (hM : M.dedges ⊆ N.dedges) {C : Set ((Fin 3 → ℝ)
       · obtain ⟨⟨x, y⟩, h3, h4⟩ := hs i h1 _ h2
         obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 h4
         exact .inr h3
-      · exact .inl (not_not.1 h1 h2)
+      · exact .inl (not_not.1 (mt (hb i).2 h1) h2)
     · rintro (h | h)
       · obtain ⟨i, hi⟩ := hM h
-        exact ⟨i, .inr ⟨not_not.2 (comp_subset_part hM hi h), hi⟩⟩
+        exact ⟨i, .inr ⟨fun h' => (hb i).1 h' (comp_subset_part hM hi h), hi⟩⟩
       · have h' : (b, a) ∈ Prod.swap '' C := ⟨_, h, rfl⟩
         obtain ⟨i, hi⟩ : (b, a) ∈ N.dedges := hN ▸ .inr h'
-        exact ⟨i, .inl ⟨fun h1 => hC.le_bot ⟨h1 hi, h'⟩, hi⟩⟩
+        exact ⟨i, .inl ⟨(hb i).2 fun h1 => hC.le_bot ⟨h1 hi, h'⟩, hi⟩⟩
   · ext ⟨a, b⟩
     rw [mem_dedges_revComps]
     constructor

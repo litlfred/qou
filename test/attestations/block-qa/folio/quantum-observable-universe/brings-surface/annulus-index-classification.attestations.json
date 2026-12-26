@@ -41,6 +41,22 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the run-in label \"Proposition (conditional on hypotheses H1–H3).\" is removed from the .md and \"(conditional on hypotheses H1–H3)\" moves into the .ts title. Hypotheses H1–H3 and the statement are unchanged.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "03d36fe9e635",
+          "ts": "d1408a52c4ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7d5cacf7782d13b17e42a26f98b93c816315ea23",
+        "severity": "info",
+        "evidence": "Statement matches annulusIndex_iff (polygonal links, k = 2, not split, an unknotted component; index 0, 1, 2 for T(2,2), T(2,2k) with k >= 2, all others) and annulusIndex_threeBraid. Steps 1 to 3 of the proof follow boundsAnnulus_antiparallel, boundsAnnulus_parallel_iff and exists_twist_of_boundsAnnulus; the last paragraph follows exists_unknot_comp.",
+        "notes": "Read by the session that wrote the changed sentences, not by an independent reviewer."
       }
     ]
   }
