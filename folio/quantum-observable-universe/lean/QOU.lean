@@ -4931,6 +4931,7 @@ import QOU.StandardModel.CosmologyRelicNeutrinoAndRecombinationBridge
 import QOU.StandardModel.CoupledBeyondSmPredictiveSystem
 import QOU.StandardModel.CrossingDressing
 import QOU.StandardModel.CubeRootFrobeniusSwap
+import QOU.StandardModel.CubicalAreaLawVolumeUniform
 import QOU.StandardModel.CubicalClosedSurfaceAnyDim
 import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.StandardModel.CubicalMinimalSurface
