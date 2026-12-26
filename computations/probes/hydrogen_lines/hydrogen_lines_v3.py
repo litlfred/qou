@@ -4,6 +4,7 @@ import json, sys, os
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 from mpmath import mp, mpf, sqrt
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 with mp.workdps(50):  # scoped precision, no global mp.dps assignment
     def load():
         w = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../master-atlas-80dps.witness.json")))
@@ -66,4 +67,4 @@ with mp.workdps(50):  # scoped precision, no global mp.dps assignment
                resid_rel=mp.nstr(resid_hz / NU_EXP, 4), rows=rows,
                status="diagnostic, scope (a), Conditional on Form C Rydberg row, nothing wired; arms D and L out-of-model")
     print({k: v for k, v in out.items() if k != "rows"})
-    json.dump(q0_stamped(out, "proton"), open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "hydrogen-lines-v3.witness.json"), "w"), indent=1)
+    atomic_write_json(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "hydrogen-lines-v3.witness.json"), q0_stamped(out, "proton"), indent=1, ensure_ascii=True)

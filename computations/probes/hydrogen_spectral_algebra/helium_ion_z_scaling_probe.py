@@ -8,6 +8,7 @@ import mpmath as mp
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 set_compute_dps()
 S = lambda x: mp.nstr(x, 6)
 Lc = {"s": 0, "p": 1, "d": 2, "f": 3, "g": 4, "h": 5, "i": 6, "k": 7}
@@ -73,5 +74,5 @@ out = {"caveat": "all NIST He II values are QED theory, not measurement", "n_lev
               "held": bool(abs(ratio / pred - 1) < mp.mpf("0.03") and abs(ratio / pure - 1) > mp.mpf("0.10"))},
        "Z4": {"n3L": [S(v) for v in n3], "max_rel_dev": S(max(abs(v / mean - 1) for v in n3)), "slope": S(slope),
               "held": bool(max(abs(v / mean - 1) for v in n3) < mp.mpf("0.01") and mp.mpf(-3) <= slope <= mp.mpf("-2.98"))}}
-json.dump(out, open(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", "w"), indent=1)
+atomic_write_json(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", out, indent=1, ensure_ascii=True)
 print(json.dumps({k: ({kk: vv for kk, vv in v.items() if kk != "rows"} if isinstance(v, dict) else v) for k, v in out.items()}, indent=1))

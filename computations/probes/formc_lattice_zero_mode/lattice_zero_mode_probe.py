@@ -33,6 +33,7 @@ for p in (ROOT / "computations", ROOT / "computations" / "substrate",
     sys.path.insert(0, str(p))
 
 from qou_substrate.constants import Q_50_DIGIT_STR, q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 QDPS, PDPS = 30, 80
 T_STAR = 400
@@ -230,7 +231,7 @@ def main():
         "L4_root_IR": ir,
         "wall_seconds": int(time.time() - T0),
     }
-    (HERE / "lattice-zero-mode.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "lattice-zero-mode.witness.json", out, indent=1, ensure_ascii=True)
     log("done")
 
 

@@ -15,6 +15,7 @@ from pathlib import Path
 import mpmath as mp
 
 import probe as P  # same chain, same constants (70 dps, convention D, proton pin)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 HA, Z_D = P.HA, P.Z_D
 
@@ -72,7 +73,7 @@ def main():
             row[ro] = {"Q_avg_MeV": mp.nstr(q, 12), "resid_pct": mp.nstr((q / mp.mpf(qexp) - 1) * 100, 6)}
         print(name, row, flush=True)
         out["rows"].append(row)
-    Path(__file__).with_name("average-result.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(Path(__file__).with_name("average-result.json"), out, indent=1, ensure_ascii=True)
 
 
 if __name__ == "__main__":

@@ -20,6 +20,7 @@ from pathlib import Path
 
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 set_compute_dps()
 
@@ -102,15 +103,15 @@ def main():
         sel = [w for w, a, b in ws if lo <= a and b <= hi]
         if sel:
             bands[f"{lo}-{hi}"] = {"cells": len(sel), "max_gap_Eh": sci(max(sel))}
-    OUT.write_text(json.dumps([{"R0": str(R0), "R1": str(R1), "lo": [str(A), str(B)],
-                                "hi": [[str(a), str(b)] for a, b in ups]} for R0, R1, (A, B), ups in cs]) + "\n")
+    atomic_write_json(OUT, [{"R0": str(R0), "R1": str(R1), "lo": [str(A), str(B)],
+                                "hi": [[str(a), str(b)] for a, b in ups]} for R0, R1, (A, B), ups in cs], indent=None, ensure_ascii=True)
     wmax = max(ws)
     out = {"computation": "h2plus-certified-c2", "issue": 14736, "points": len(pts), "cells": len(cs),
            "bands": bands, "max_gap_Eh": sci(wmax[0]), "worst_cell": [str(wmax[1]), str(wmax[2])],
            "assertions": [{"name": "every_cell_nonnegative_gap", "passed": all(w >= 0 for w, _, _ in ws)}]}
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
-    WIT.write_text(json.dumps(q0_stamped(out, "independent",
-        reason="reads no value of q0: certified Born-Oppenheimer H2+ adiabatic potential envelope in atomic units"), indent=2) + "\n")
+    atomic_write_json(WIT, q0_stamped(out, "independent",
+        reason="reads no value of q0: certified Born-Oppenheimer H2+ adiabatic potential envelope in atomic units"), indent=2, ensure_ascii=True)
     print(json.dumps(out, indent=1))
 
 

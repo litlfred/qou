@@ -37,6 +37,7 @@ import certify_c5_residual as C5  # noqa: E402
 from certified_ritz import xi_moment, eta_moment  # noqa: E402
 import certified_exponent as AD  # noqa: E402  (exponent(R) only)
 from codata_2022_source import MASS_RATIO_P_E  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 MU = F(str(mp.nstr(MASS_RATIO_P_E, 30))) / 2
 INP = json.loads((HERE / "h2plus-inputs.json").read_text())
@@ -126,15 +127,9 @@ if __name__ == "__main__":
                "alpha": "CODATA 2022 (measured input, labelled; prefactor only)", "mu": "M/2 (CAL-2)",
                "cited": ["Hardy inequality 1/r^2 <= 4|grad|^2", "hydrogen ground energy", "Temple inequality"],
                "points": rows, "durationMs": int(1000 * (time.time() - t0))}
-        (HERE / "h2plus-certified-c5-expect.witness.json").write_text(
-            json.dumps(
-                q0_stamped(
+        atomic_write_json(HERE / "h2plus-certified-c5-expect.witness.json", q0_stamped(
                     out,
                     "independent",
                     reason="reads no value of q0: exact rational H2+ C5.2 expectation-value intervals in atomic units",
-                ),
-                indent=2,
-            )
-            + "\n"
-        )
+                ), indent=2, ensure_ascii=True)
         print(json.dumps(out, indent=1))

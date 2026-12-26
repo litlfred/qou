@@ -4,6 +4,7 @@ from mpmath import mpf, log, exp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
 from qou_substrate.constants import q_at
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 q = q_at()
 tgt = mpf("-0.1155") / mpf("0.8409")**2
 ratio = lambda x: (mpf(2) / 3 - 2 * x / 3) / (mpf(2) / 3 - x / 3)
@@ -20,4 +21,4 @@ for _ in range(2000):
 res = {"target_ratio": str(tgt)[:8], "x_needed": str(x_need)[:8], "caseA_ratio": "0", "values": vals,
        "hits_3pct": hits, "null_mean_hits": c / 2000}
 print(res)
-json.dump(res, open("docs/audits/length-dimensional/2026-12-19-neutron-charge-weights-output.json", "w"), indent=1)
+atomic_write_json("docs/audits/length-dimensional/2026-12-19-neutron-charge-weights-output.json", res, indent=1, ensure_ascii=True)

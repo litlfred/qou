@@ -52,6 +52,7 @@ from _precision import set_compute_dps  # noqa: E402
 # (= 0.51099895069). Kept as exact decimal string at module scope and parsed
 # into mpmath inside high-precision functions after set_compute_dps().
 from codata_2022_source import M_E_MEV as _M_E_MEV  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 M_E_MEV_STR = str(_M_E_MEV)
 
 # Experimental binding energies, AME 2020 / NIST (MeV), exact decimal strings
@@ -295,7 +296,7 @@ def main() -> int:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out_path.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(out_path, witness, indent=2, ensure_ascii=False)
     print(f"witness emitted: {out_path}")
 
     if args.print:

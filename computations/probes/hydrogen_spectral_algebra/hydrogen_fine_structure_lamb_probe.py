@@ -8,6 +8,7 @@ import mpmath as mp
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 set_compute_dps()
 S = lambda x: mp.nstr(x, 6)
 LV = json.load(open(os.path.join(ROOT, "computations/data/nist-asd-h-i/levels-labelled.json")))["levels"]
@@ -82,5 +83,5 @@ for k, fz in Z.items():
     R = (fz(H2) - fz(D2)) / (fz(D2) - fz(T2))
     out["F5"][k] = {"R": S(R), "dev_from_3": S(R / 3 - 1), "held": bool(abs(R / 3 - 1) < mp.mpf("0.02")),
                     "closer_to_mass_3.00556": bool(abs(R - mp.mpf("3.00556")) < abs(R - 3))}
-json.dump(out, open(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", "w"), indent=1)
+atomic_write_json(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", out, indent=1, ensure_ascii=True)
 print(json.dumps({k: (v if k in ("F5", "F3", "F4", "bethe_l3_bound", "n_levels") else {a: b for a, b in v.items() if a != "rows"}) for k, v in out.items()}, indent=1))

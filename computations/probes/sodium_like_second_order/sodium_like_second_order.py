@@ -22,6 +22,7 @@ sys.path.insert(0, str(HERE.parent / "one_valence_route_z"))
 import one_valence_second_order as so  # noqa: E402
 from one_valence_route_z import C_coeff, CORE_Ne, L_LETTER, LEVELS as LEVELDIR, CODATA, mul  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 mpm.mp.dps = 80
 WITNESS = HERE / "sodium-like-second-order.witness.json"
@@ -353,7 +354,7 @@ def job(args):
     if f.exists():
         return args, mpm.mpf(json.load(open(f))["delta_extrapolated"])
     x = delta_run(CORE_Ne, val, N, rates_for(n), L)
-    json.dump({"delta_extrapolated": mpm.nstr(x, 60, strip_zeros=False)}, open(f, "w"))
+    atomic_write_json(f, {"delta_extrapolated": mpm.nstr(x, 60, strip_zeros=False)}, indent=None, ensure_ascii=True)
     return args, x
 
 
@@ -445,7 +446,7 @@ def main():
         w["comparison"].append({"spectrum": name, "Z": Z, "levels": rows})
     print(json.dumps(w, indent=1))
     if "--write" in sys.argv:
-        WITNESS.write_text(json.dumps(q0_stamped(w, "independent", "atomic problem at classical coupling; the producer never reads q0"), indent=1) + "\n")
+        atomic_write_json(WITNESS, q0_stamped(w, "independent", "atomic problem at classical coupling; the producer never reads q0"), indent=1, ensure_ascii=True)
 
 
 if __name__ == "__main__":

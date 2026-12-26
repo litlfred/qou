@@ -22,6 +22,7 @@ from soft_edge_probe import DPS, PHASE, SHARP, root, sqrt_quad  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 
 
@@ -125,8 +126,7 @@ def main() -> int:
                "exploratory_210Po_10_nodes": {"needed_S": mp.nstr(po210_ten[0], 6), "depth_MeV": mp.nstr(po210_ten[1], 6),
                                               "ratio_212_210": mp.nstr(need["212Po"] / po210_ten[0], 6)},
                "checks": {k: bool(v) for k, v in checks.items()}}
-        (_HERE / "bond-edge.witness.json").write_text(
-            json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
+        atomic_write_json(_HERE / "bond-edge.witness.json", q0_stamped(out, "proton"), indent=1, ensure_ascii=True)
         print(json.dumps(out, indent=1))
         return 0
 

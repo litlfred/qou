@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "shell_sign_test"))
 import shell_sign_test_probe as T  # noqa: E402
 from mpmath import mp  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 rows = T.load()
 acc = defaultdict(list)
@@ -49,4 +50,4 @@ pred = {"G1": all(x is not None and mp.mpf("0.6") <= x <= mp.mpf("0.9") for x in
         "G3": None not in Nr and max(Nr) / min(Nr) > mp.mpf("1.3"),
         "G4": all(rho(f"Z={m}") is not None and rho(f"N={m}") is not None and abs(rho(f"Z={m}") / rho(f"N={m}") - 1) <= mp.mpf("0.3") for m in (28, 50, 82, 126))}
 print("predictions", pred)
-(HERE / "closure-gap-ratio.result.json").write_text(json.dumps({"label": "comparison only; scope (a); nothing wired", "closures": out, "predictions": pred}, indent=1))
+atomic_write_json(HERE / "closure-gap-ratio.result.json", {"label": "comparison only; scope (a); nothing wired", "closures": out, "predictions": pred}, indent=1, ensure_ascii=True)

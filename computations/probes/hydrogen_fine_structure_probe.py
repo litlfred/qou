@@ -4,6 +4,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools/qou-
 from mpmath import mp, mpf, sqrt
 from qou_substrate.precision import set_compute_dps
 from qou_substrate.codata import value_str
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 set_compute_dps()
 alpha = 1/mpf(value_str("inverse fine-structure constant"))
 rinf = mpf(value_str("Rydberg constant"))/100          # cm^-1
@@ -30,6 +31,6 @@ def flat(key):
 fn, fd = flat("nist"), flat("dirac")
 p2 = fn < 2 and fd < 2
 out = dict(rows=rows, P1=p1, P2=p2, n3S_spread_pct_nist=fn, n3S_spread_pct_dirac=fd)
-json.dump(out, open("computations/probes/hydrogen_fine_structure.out.json", "w"), indent=1)
+atomic_write_json("computations/probes/hydrogen_fine_structure.out.json", out, indent=1, ensure_ascii=True)
 for r in rows: print(r)
 print({k: v for k, v in out.items() if k != "rows"})

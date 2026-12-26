@@ -18,6 +18,7 @@ from pathlib import Path
 import mpmath as mp
 from qou_substrate.constants import q_at
 from qou_substrate.precision import set_compute_dps, fmt
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -138,7 +139,7 @@ def main():
             res["replacement_arm_target_MeV"] = "13.88"
         out[mode] = res
         print(mode, json.dumps(res, indent=1), flush=True)
-    (HERE / "q-jucys-murphy-cells.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "q-jucys-murphy-cells.witness.json", out, indent=1, ensure_ascii=True)
 
 
 if __name__ == "__main__":

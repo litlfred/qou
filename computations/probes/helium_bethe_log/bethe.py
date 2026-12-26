@@ -38,6 +38,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "helium_breit_pauli"))
 sys.path.insert(0, HERE)
 import hylleraas as hy  # noqa: E402
 import expvals as ev  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 try:
     from gmpy2 import mpq as Q
@@ -375,8 +376,7 @@ def main():
     with mp.workdps(DPS):
         if "--helium" in sys.argv[1:]:
             res = [run(False, K, OMEGA_P, True) for K in (3, 4, 5)]
-            json.dump({"probe": "helium_bethe_log", "helium": res},
-                      open(os.path.join(HERE, "helium-bethe-log.helium.json"), "w"), indent=1)
+            atomic_write_json(os.path.join(HERE, "helium-bethe-log.helium.json"), {"probe": "helium_bethe_log", "helium": res}, indent=1, ensure_ascii=True)
             return
         check1 = [run(True, K, OMEGA_P, True) for K in (3, 4, 5)]
         diag = []
@@ -398,7 +398,7 @@ def main():
                           "reason": "check 1 failed at the preregistered basis (see compare.py, "
                                     "FINDINGS.md); PREREGISTRATION.md says stop"}}
         wit.update({"q0Anchor": "independent", "q0AnchorReason": 'atomic problem at classical coupling (Hartree units, exact rationals); the producer never reads q0'})
-        json.dump(wit, open(os.path.join(HERE, "helium-bethe-log.witness.json"), "w"), indent=1)
+        atomic_write_json(os.path.join(HERE, "helium-bethe-log.witness.json"), wit, indent=1, ensure_ascii=True)
 
 if __name__ == "__main__":
     main()

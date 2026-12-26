@@ -23,6 +23,7 @@ from qou_substrate.witness import q0_stamped  # noqa: E402
 from alpha_decay_n126_qalpha_probe import (  # noqa: E402
     AME_JSON_PATH, M_PI_CHARGED_MEV, NUBASE2020_ALPHA_EMITTERS, gamow_wkb_half_life_s,
     load_ame2020_by_za, solve_form_b_alpha_inv)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 DPS = 80
 set_compute_dps(DPS)
@@ -114,8 +115,7 @@ def main() -> int:
                "checks": {k_: bool(v) for k_, v in checks.items()}}
     out = q0_stamped(out, "proton")
     out["q0AnchorReason"] = "reads q_0 through qou_substrate.constants.q_at(), the proton pin"
-    Path(__file__).with_name("alpha-assault-speed.witness.json").write_text(
-        json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    atomic_write_json(Path(__file__).with_name("alpha-assault-speed.witness.json"), out, indent=2, ensure_ascii=True)
     print(json.dumps(out, indent=1))
     return 0
 

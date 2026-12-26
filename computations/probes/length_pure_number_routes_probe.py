@@ -5,6 +5,7 @@ from qou_substrate.precision import set_compute_dps
 set_compute_dps()
 from qou_substrate.constants import q_at
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 q = q_at(); hq = 1 - 1 / q; P = q + 1 / q - 2
 hc = mpf("197.3269804"); me = mpf("0.51099895"); mpi = mpf("139.57039")
 Mr = mpf(_codata_value("proton-electron mass ratio")); M = Mr * me
@@ -34,4 +35,4 @@ for name, fam in (("route2", r2), ("route3", r3), ("route4", r4)):
     null = sum(sum(abs(v / t - 1) < tol for v in fam.values()) for t in ts) / len(ts)
     res[name] = {"n": len(fam), "hits": hit, "closest3": near, "null_mean_hits": null}
     print(name, len(fam), hit, near, null)
-json.dump(res, open("docs/audits/length-dimensional/2026-12-19-pure-number-routes-output.json", "w"), indent=1)
+atomic_write_json("docs/audits/length-dimensional/2026-12-19-pure-number-routes-output.json", res, indent=1, ensure_ascii=True)

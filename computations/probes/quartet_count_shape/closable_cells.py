@@ -6,6 +6,7 @@ import mpmath as mp
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", ".."))
 import tetrahedral_3d_simplicial_binding as T
 from qou_substrate.constants import q_at
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 pts = T.build_fcc_shell_ordering(310)
 tets_cache = {}
 def tets(a):
@@ -112,7 +113,7 @@ def main():
             todo = sorted({(r["Z"], r["N"]) for r in c["rows"]}, key=lambda t: -(t[0] + t[1]))
             with Pool(int(os.environ.get("NPROC", "4"))) as pool:
                 res = pool.map(_both, todo, chunksize=4)
-            json.dump(res, open(CK, "w"))
+            atomic_write_json(CK, res, indent=None, ensure_ascii=True)
             cnt = {(a, b): (x, y) for a, b, x, y in res}
         for r in c["rows"]:
             Z, N = r["Z"], r["N"]; A = Z + N; d = abs(N - Z); nq = min(Z // 2, N // 2)
@@ -141,7 +142,7 @@ def main():
             if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
             if isinstance(o, list): return [_str_f64(v) for v in o]
             return o
-        json.dump(_str_f64(out), open(os.path.join(H, "closable-cells.witness.json"), "w"), indent=0)
+        atomic_write_json(os.path.join(H, "closable-cells.witness.json"), _str_f64(out), indent=0, ensure_ascii=True)
         for g in groups: print(g, {a: (round(v["mean_abs_pct"], 2), round(v["median_signed_pct"], 2)) for a, v in out[g].items()})
         print({k: out[k] for k in ("pred1", "pred2", "pred3", "pred4")}, "viol", viol[:5])
         short = [x for x in counts if x[3] < x[2]]

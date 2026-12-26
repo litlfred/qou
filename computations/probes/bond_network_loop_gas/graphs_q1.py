@@ -6,6 +6,7 @@ from pathlib import Path
 import networkx as nx
 import loop_gas_probe as P
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 w1 = P.cell("p", Fr(1))[2]
 assert w1 == P.cell("n", Fr(1))[2] == Fr(-1, 3)
@@ -26,4 +27,4 @@ for k in (3, 4, 5, 6, 7):
     out["ladders"][2 * k] = mp.nstr((3 * k - l2(S1(G))) / (2 * k), 10)
 out["bound 3/(2 ln 2)"] = mp.nstr(3 / (2 * mp.log(2)), 12)
 print(json.dumps(out, indent=1))
-(Path(__file__).parent / "graphs_q1.out.json").write_text(json.dumps(out, indent=1) + "\n")
+atomic_write_json(Path(__file__).parent / "graphs_q1.out.json", out, indent=1, ensure_ascii=True)

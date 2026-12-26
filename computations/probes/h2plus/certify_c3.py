@@ -24,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import certify_c3_levels as C3  # noqa: E402
 import certify_c3_lower as L  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 CACHE = HERE / "c3-levels.json"
 WIT = HERE / "h2plus-certified-c3.witness.json"
@@ -97,8 +98,8 @@ def assemble():
                           {"name": "lower_le_upper_every_level", "passed": all(a <= b for a, b in lv.values())},
                           {"name": "exploratory_bo_dvr_levels_inside", "passed": inside}]}
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
-    WIT.write_text(json.dumps(q0_stamped(out, "independent",
-        reason="reads no value of q0: certified H2+ rovibrational levels in atomic units and CODATA 2022 constants"), indent=2) + "\n")
+    atomic_write_json(WIT, q0_stamped(out, "independent",
+        reason="reads no value of q0: certified H2+ rovibrational levels in atomic units and CODATA 2022 constants"), indent=2, ensure_ascii=True)
     print(json.dumps(out, indent=1))
 
 
@@ -114,7 +115,7 @@ if __name__ == "__main__":
             fcntl.flock(lk, fcntl.LOCK_EX)
             tab = json.loads(CACHE.read_text()) if CACHE.exists() else {}
             tab[N] = row
-            CACHE.write_text(json.dumps(tab, indent=1) + "\n")
+            atomic_write_json(CACHE, tab, indent=1, ensure_ascii=True)
         print(N, row["seconds"], flush=True)
     else:
         assemble()

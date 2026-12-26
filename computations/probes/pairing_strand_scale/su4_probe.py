@@ -5,6 +5,7 @@ sys.path.insert(0, _os_rr.path.join(_REPO, "tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
 import os, mpmath as mp
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 q = mp.mpf("1.1099785827513808")
 n = lambda k: (q**k - q**-k)/(q - q**-1)
 y11 = q**2/(q**2+1)**2; y2 = 1-y11
@@ -16,4 +17,4 @@ r = {"sym_share": mp.nstr(sym,10), "anti_share": mp.nstr(anti,10),
  "dimq6": mp.nstr(d6,10), "two_n3": mp.nstr(2*n(3),10), "U2_rel": mp.nstr(rel(d6,2*n(3)),5)}
 r["U1_pass"] = bool(rel(sym,y2)<0.02 and rel(anti,y11)<0.02); r["U2_pass"] = bool(rel(d6,2*n(3))<0.01)
 r["U3_pass"] = False if not r["U1_pass"] else None
-print(json.dumps(r, indent=1)); json.dump(q0_stamped(r, "proton"), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "su4.witness.json"), "w"), indent=1)
+print(json.dumps(r, indent=1)); atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "su4.witness.json"), q0_stamped(r, "proton"), indent=1, ensure_ascii=True)

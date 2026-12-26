@@ -2,6 +2,7 @@
 import json, os
 from statistics import median
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 def main():
     with mp.workdps(50):
         H = os.path.dirname(os.path.abspath(__file__))
@@ -35,7 +36,7 @@ def main():
             if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
             if isinstance(o, list): return [_str_f64(v) for v in o]
             return o
-        json.dump(_str_f64(out), open(os.path.join(H, "law-h-check.witness.json"), "w"), indent=1)
+        atomic_write_json(os.path.join(H, "law-h-check.witness.json"), _str_f64(out), indent=1, ensure_ascii=True)
         print(json.dumps(out, indent=1))
 
 

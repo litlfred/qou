@@ -43,6 +43,7 @@ import certify_c3_lower as C3L  # noqa: E402
 from certify_c5_expect import sqrt_up, q, MU  # noqa: E402
 from certified_ritz import matrices, xi_moment, eta_moment  # noqa: E402
 import certified_exponent as AD  # noqa: E402  (exponent(R) only)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 pmul, padd, sc, dx, de, W = C5.pmul, C5.padd, C5.sc, C5.dx, C5.de, C5.W
 XI = {(1, 0): F(1)}
@@ -464,15 +465,9 @@ if __name__ == "__main__":
            "mu": "M/2 (CAL-2)",
            "cited": ["Hardy inequality 1/r^2 <= 4|grad|^2", "hydrogen ground energy", "Temple inequality"],
            "points": rows, "durationMs": int(1000 * (time.time() - t0))}
-    (HERE / "h2plus-certified-c5-dboc.witness.json").write_text(
-        json.dumps(
-            q0_stamped(
+    atomic_write_json(HERE / "h2plus-certified-c5-dboc.witness.json", q0_stamped(
                 out,
                 "independent",
                 reason="reads no value of q0: exact rational H2+ C5.3a DBOC derivative intervals in atomic units",
-            ),
-            indent=2,
-        )
-        + "\n"
-    )
+            ), indent=2, ensure_ascii=True)
     print(json.dumps(out, indent=1))

@@ -3,6 +3,7 @@ import json, pathlib
 from mpmath import mp, mpf, log
 from qou_substrate.constants import Q_50_DIGIT_STR
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 set_compute_dps()
 q = mpf(Q_50_DIGIT_STR); h = q - 1 / q; z = q**3 / (q**2 + 1)
 me = mpf("0.51099895000"); alpha = me / (q * (q - 1)); wr = log(1 - h)
@@ -23,4 +24,4 @@ res = dict(
                 P4=min(dL(t) for t in ts) > 0))
 res["checks"] = {k: bool(v) for k, v in res["checks"].items()}
 print(json.dumps(res, indent=1))
-pathlib.Path(__file__).with_name("fi1p-writhe-sign.result.json").write_text(json.dumps(res, indent=1))
+atomic_write_json(pathlib.Path(__file__).with_name("fi1p-writhe-sign.result.json"), res, indent=1, ensure_ascii=True)

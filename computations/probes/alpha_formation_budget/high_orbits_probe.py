@@ -12,6 +12,7 @@ from math import comb, factorial, prod
 
 import mpmath as mp
 from arm_levels_probe import _HERE, DPS, arm_scale, q0_stamped, solve_bcs_fermi_pair_amplitude, twice_nilsson_centroid
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 NEEDED = {"212Po": (128, "0.118"), "214Po": (130, "0.172")}
 CUTOFFS = (6, 7, 8, 10, 12)
@@ -112,8 +113,7 @@ def main() -> int:
         out = {"id": "alpha-formation-high-orbits", "bean": "qou-o6v0", "prereg": "PREREGISTRATION-high-orbits.md",
                "earlier_part_p5_n6_212Po": old["part_p5_n6_212Po"], "rows": rows, "rise_212Po": mp.nstr(last / first, 8),
                "checks": {k: bool(v) for k, v in checks.items()}}
-        (_HERE / "high-orbits.witness.json").write_text(
-            json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
+        atomic_write_json(_HERE / "high-orbits.witness.json", q0_stamped(out, "proton"), indent=1, ensure_ascii=True)
         print(json.dumps(out, indent=1))
         return 0
 

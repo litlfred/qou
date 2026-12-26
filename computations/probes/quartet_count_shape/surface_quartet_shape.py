@@ -10,6 +10,7 @@ from qou_substrate.precision import set_compute_dps
 from qou_substrate.constants import q_at, M_E_MEV
 import mass_table_comprehensive as M
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator as T
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 q = q_at(30); ev = T(q, mp.mpf(str(M_E_MEV)), M.borromean_mass_prediction(q, 1, 0)["m_p_pred_MeV"], max_a=430)
 c = json.load(open(os.path.join(H, "..", "binding_error_budget", "rows_cache.json")))
 def geom(zn):
@@ -58,5 +59,5 @@ if __name__ == "__main__":
         if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
         if isinstance(o, list): return [_str_f64(v) for v in o]
         return o
-    json.dump(_str_f64(out), open(os.path.join(H, "surface-quartet-shape.witness.json"), "w"), indent=1)
+    atomic_write_json(os.path.join(H, "surface-quartet-shape.witness.json"), _str_f64(out), indent=1, ensure_ascii=True)
     print(json.dumps(out, indent=1))

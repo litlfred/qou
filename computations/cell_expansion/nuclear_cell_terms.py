@@ -50,6 +50,7 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
 
 from mobius_cells import CellExpansion, connected_clusters, subsets  # noqa: E402
 from fcc_shapes import adj, canonical, is_clique, lattice_animals  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 DPS = 40
 mp.mp.dps = DPS
@@ -302,7 +303,7 @@ def main() -> int:
            "model": {k: {kk: js(vv) for kk, vv in v.items() if kk != "shapes"} |
                      {"shapes": [js(s) for s in v["shapes"].values()]} for k, v in model.items()},
            "composition": comp_rows}
-    (Path(args.out) / "nuclear_cell_terms.out.json").write_text(json.dumps(out, indent=1))
+    atomic_write_json(Path(args.out) / "nuclear_cell_terms.out.json", out, indent=1, ensure_ascii=True)
     print("\n".join(lines))
     return 0
 

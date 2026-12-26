@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "probes" / "bond
 import flint, bond_word_cupcap_probe as B
 from flint import arb, arb_mat
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 mp.mp.dps=50
 flint.ctx.prec = 200
 q=B.q; h=q-1/q; two=q+1/q
@@ -59,5 +60,5 @@ for order in ("11","pp","nn","pn"):
     OUT[order]=res
     L.append(f"- {order}: "+"; ".join(f"{k} state {v[0]}, bonds {v[2]}" for k,v in res.items()))
 (_HERE/"trace_bond_exchange_sectors.out.md").write_text("\n".join(L)+"\n")
-(_HERE/"trace_bond_exchange_sectors.out.json").write_text(json.dumps(OUT,indent=1)+"\n")
+atomic_write_json(_HERE/"trace_bond_exchange_sectors.out.json", OUT, indent=1, ensure_ascii=True)
 print("\n".join(L))

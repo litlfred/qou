@@ -7,6 +7,7 @@ the P-state ln k0 stay the n <= 8 table of hydrogen_fine_structure_lamb_probe.py
 Weights: the NIST uncertainties of lamb_n3_probe, so model and measured slopes are the same statistic."""
 import json, os, runpy, sys
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 fs = runpy.run_path(os.path.join(HERE, "hydrogen_fine_structure_lamb_probe.py"), run_name="fs")
 ln3 = json.load(open(os.path.join(HERE, "lamb_n3_probe.out.json")))
@@ -38,5 +39,5 @@ for tag, u in (("table", False), ("so42", True)):
     s = slope(model(u), w); res[tag] = {"slope": mp.nstr(s, 7), "minus_measured": mp.nstr(s - meas, 3), "A3_held": bool(abs(s - meas) < mp.mpf("0.0005"))}
 res["measured"] = mp.nstr(meas, 6)
 res["so42_used_for_n"] = [n for n, v in SO42.items() if v]
-json.dump(res, open(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", "w"), indent=1)
+atomic_write_json(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", res, indent=1, ensure_ascii=True)
 print(json.dumps(res, indent=1))

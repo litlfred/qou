@@ -3,6 +3,7 @@
 against NIST. Measured/CODATA values are labelled inputs of this comparison."""
 import json
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 mp.mp.dps = 30
 # --- labelled measured inputs (comparison only) ---
@@ -35,6 +36,5 @@ for r in wit["results"]:
         row["gap_cm_" + k] = mp.nstr(v * HARTREE_CM - IE_MEAS_CM, 6)
     rows.append(row)
     print(json.dumps(row, indent=1))
-json.dump({"comparison_only": True, "inputs": {"alpha": "CODATA 2022", "hartree_cm": "CODATA 2022",
-           "me_over_malpha": "CODATA 2022", "IE_measured_cm": str(IE_MEAS_CM)}, "rows": rows},
-          open("comparison.json", "w"), indent=1)
+atomic_write_json("comparison.json", {"comparison_only": True, "inputs": {"alpha": "CODATA 2022", "hartree_cm": "CODATA 2022",
+           "me_over_malpha": "CODATA 2022", "IE_measured_cm": str(IE_MEAS_CM)}, "rows": rows}, indent=1, ensure_ascii=True)

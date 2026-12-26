@@ -21,6 +21,7 @@ from pathlib import Path
 from mpmath import log, mp, mpf
 from qou_substrate.constants import M_E_MEV_STR, q_muon_at
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 # Every quantity below is a closed form: R_bare and Delta_shell are log_q of
 # rational functions of q, W is the Lean closed form, and q0 is the muon-pin
@@ -109,7 +110,7 @@ def main() -> None:
         "hbar_q_me_over_3_MeV": mp.nstr(conv, 8), "tau_log_q": taus, "rows": rows,
     }
     path = Path(__file__).with_name("shell-algorithm-qvalue.witness.json")
-    path.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(path, out, indent=2, ensure_ascii=True)
     print(json.dumps(out, indent=2))
 
 

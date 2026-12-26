@@ -9,6 +9,7 @@ set_compute_dps(30)
 import tetrahedral_3d_simplicial_binding as TB
 from q_parameter import q_at
 from codata_constants import M_E_MEV
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 summ = json.load(open(os.path.join(COMPD, "mass-table-comprehensive.witness.json")))["data"]["summary"]
 q = q_at(85)
 ev = TB.TetrahedralSimplicialEvaluator(q, mp.mpf(str(M_E_MEV)), mp.mpf(summ["m_p_pred_MeV"]), max_a=60)
@@ -21,4 +22,4 @@ r = {"dimq27": mp.nstr(d27,10), "b_pair": mp.nstr(bp,10), "w_like": mp.nstr(wl,1
 for k, e in E.items():
     L = d27*e
     r[k] = {"eps": mp.nstr(e,8), "level_MeV": mp.nstr(L,8), "in_window": bool(lo <= L <= hi)}
-print(json.dumps(r, indent=1)); json.dump(q0_stamped(r, "proton"), open(os.path.join(HERE, "eps.witness.json"), "w"), indent=1)
+print(json.dumps(r, indent=1)); atomic_write_json(os.path.join(HERE, "eps.witness.json"), q0_stamped(r, "proton"), indent=1, ensure_ascii=True)

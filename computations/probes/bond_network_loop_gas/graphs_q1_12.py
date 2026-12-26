@@ -8,6 +8,7 @@ import loop_gas_probe as P
 import networkx as nx
 import numpy as np
 import opt_einsum as oe
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 # integer vertex tensor 3*W on edge labels {0, 1, 2, 3}: W(0,0,0) = 1, W(0,i,i) = w = -1/3
 T = np.zeros((4, 4, 4), dtype=np.int64)
@@ -66,4 +67,4 @@ rows = sorted((S(G), sorted(map(list, G.edges()))) for G in gs)
 l = lambda s: mp.nstr((18 - mp.log(mp.mpf(s.numerator) / s.denominator, 2)) / 12, 10)
 out = {"count": len(rows), "max L/A": l(rows[0][0]), "S at max": str(rows[0][0]), "edges at max": rows[0][1], "min L/A": l(rows[-1][0])}
 print(json.dumps(out))
-(Path(__file__).parent / "graphs_q1_12.out.json").write_text(json.dumps(out, indent=1) + "\n")
+atomic_write_json(Path(__file__).parent / "graphs_q1_12.out.json", out, indent=1, ensure_ascii=True)

@@ -39,5 +39,5 @@ for i, (A, Z) in enumerate(sorted(need)):
     if i % 100 == 0: print(i, len(need), f"{time.time()-t0:.0f}s", flush=True)
 dump = dict(description="Cap sums of the faces, tetrahedra and hinges of the committed complex per A, and the mixed-class cap sums per nuclide (mirror rule z_lab = min(Z,N)), for the parents and daughters of the 1009 beta- transitions. Same counting as strong_contact_budget_mev. Emission only; model untouched.",
             w_face_MeV=mp.nstr(ev.b_pair_mev * ev.rho_q1, 25), w_tet_MeV=mp.nstr(ev.b_pair_mev * ev.rho_q1 ** 2, 25), w_hinge_MeV=mp.nstr(ev.w_hinge, 25), per_A=per_a, per_nuclide=cells)
-json.dump(dump, open(os.path.join(HERE, "cell-counts-per-nuclide.json"), "w"), indent=0)
+atomic_write_json(os.path.join(HERE, "cell-counts-per-nuclide.json"), dump, indent=0, ensure_ascii=True)
 print("wrote", len(cells), len(per_a))

@@ -7,6 +7,7 @@ import mpmath as mp
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 set_compute_dps()
 S = lambda x: mp.nstr(x, 6)
 L = {"s": 0, "p": 1, "d": 2, "f": 3, "g": 4, "h": 5}
@@ -76,5 +77,5 @@ pr = (energy(3, 2, 5, Mt) - energy(2, 1, 3, Mt)) / (energy(3, 1, 1, Mt) - energy
 d6 = (num / den) / pr - 1
 u6 = mp.sqrt(2) * mp.mpf("0.00005") * mp.sqrt(1 / num**2 + 1 / den**2)
 out["I6"] = {"dev": S(d6), "rel_unc": S(u6), "in_sigma": S(d6 / u6), "held": bool(abs(d6) < 3 * u6)}
-json.dump(out, open(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", "w"), indent=1)
+atomic_write_json(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", out, indent=1, ensure_ascii=True)
 print(json.dumps({k: {a: b for a, b in v.items() if a != "rows"} if isinstance(v, dict) else v for k, v in out.items()}, indent=1))

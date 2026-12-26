@@ -27,6 +27,7 @@ forms = json.loads((HERE / "s1-channel-ratios.result.json").read_text())
 r0, r1 = sp.sympify(forms["0"]), sp.sympify(forms["1"])
 F = Fraction(5, 4)
 from codata_constants import M_E_MEV  # noqa: E402  (production arm_4 uses the same m_e)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 m_e = mp.mpf(str(M_E_MEV))
 
 
@@ -79,5 +80,5 @@ out["check3_bpair"] = {"probe": mp.nstr(U0 * b1q0, 30), "production": mp.nstr(ev
                        "pass": bool(abs(U0 * b1q0 - ev.b_pair_mev) < mp.mpf(10) ** -30 * ev.b_pair_mev)}
 out["production_b_pair_MeV"] = mp.nstr(ev.b_pair_mev, 12)
 out["production_w_like_over_pn"] = mp.nstr(ev.w_like_ratio, 12)
-(HERE / "s4-production-unit.result.json").write_text(json.dumps(out, indent=1) + "\n")
+atomic_write_json(HERE / "s4-production-unit.result.json", out, indent=1, ensure_ascii=True)
 print(json.dumps(out, indent=1))

@@ -2,6 +2,7 @@
 import json, os
 from statistics import median
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 def main():
     with mp.workdps(50):
         H = os.path.dirname(os.path.abspath(__file__))
@@ -39,7 +40,7 @@ def main():
             if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
             if isinstance(o, list): return [_str_f64(v) for v in o]
             return o
-        json.dump(_str_f64(out), open(os.path.join(H, "quartet-weight-rows.witness.json"), "w"), indent=1)
+        atomic_write_json(os.path.join(H, "quartet-weight-rows.witness.json"), _str_f64(out), indent=1, ensure_ascii=True)
         for k in bands: print(k, {a: (round(v["mean_abs_pct"], 3), round(v["median_signed_pct"], 3)) for a, v in p[k].items()})
         print("pred1", out["pred1"], "pred2", out["pred2"])
 

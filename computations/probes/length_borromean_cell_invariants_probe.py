@@ -5,6 +5,7 @@ from qou_substrate.precision import set_compute_dps
 set_compute_dps()
 import snappy
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 M = snappy.Manifold("6^3_2")
 cn = M.cusp_neighborhood()
 Xs = {"modulus": mpf(2), "tets": mpf(M.num_tetrahedra()), "cusps": mpf(M.num_cusps()),
@@ -21,4 +22,4 @@ nul = sum(sum(abs(v / t - 1) < tol for v in fam.values())
           for t in (exp(log(mpf("0.05")) + mpf(random.random()) * log(1000)) for _ in range(2000))) / 2000
 res = {"n": len(fam), "X": {k: str(v)[:8] for k, v in Xs.items()}, "hits_1pct": hits, "null_mean_hits": nul}
 print(res)
-json.dump(res, open("docs/audits/length-dimensional/2026-12-19-borromean-cell-invariants-output.json", "w"), indent=1)
+atomic_write_json("docs/audits/length-dimensional/2026-12-19-borromean-cell-invariants-output.json", res, indent=1, ensure_ascii=True)

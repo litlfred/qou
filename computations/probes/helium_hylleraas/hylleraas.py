@@ -13,6 +13,7 @@ from math import factorial
 
 import mpmath as mp
 from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 DPS = 50
 mp.mp.dps = DPS
@@ -153,8 +154,7 @@ def main():
            "units": "Hartree", "dps": DPS, "results": out,
            "reference_computed_not_measured": mp.nstr(ref, 22),
            "reference_source": "Schwartz 2006, arXiv:math-ph/0605018"}
-    with open("helium-hylleraas.witness.json", "w") as fh:
-        json.dump(q0_stamped(wit, "independent", "atomic problem at classical coupling; the producer never reads q0"), fh, indent=1)
+    atomic_write_json("helium-hylleraas.witness.json", q0_stamped(wit, "independent", "atomic problem at classical coupling; the producer never reads q0"), indent=1, ensure_ascii=True)
     return out
 
 

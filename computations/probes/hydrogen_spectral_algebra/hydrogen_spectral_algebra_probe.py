@@ -6,6 +6,7 @@ import mpmath as mp
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 set_compute_dps()
 S = lambda x: mp.nstr(x, 12)
 out = {}
@@ -42,4 +43,4 @@ wrong = {"omega_e (charge mu^-1/2)": lambda c: c["omega_e"], "1/B_e (charge mu)"
 out["B2"] = {k: {"r": mp.nstr(r(f), 5), "held": bool(abs(r(f)) > mp.mpf("0.02"))} for k, f in wrong.items()}
 out["B3_held"] = bool(abs(r(charges["B_e"])) > mp.mpf("1e-6"))
 print(json.dumps({k: v for k, v in out.items() if k != "A"} | {"A": {k: v for k, v in out["A"].items() if k != "levels"}}, indent=1))
-json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hydrogen_spectral_algebra_probe.out.json"), "w"), indent=1)
+atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hydrogen_spectral_algebra_probe.out.json"), out, indent=1, ensure_ascii=True)

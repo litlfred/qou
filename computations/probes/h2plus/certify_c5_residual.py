@@ -39,6 +39,7 @@ from certified_ritz import matrices, xi_moment, eta_moment  # noqa: E402
 import certified_separated as CS  # noqa: E402
 import certified_logint as LI  # noqa: E402
 import certified_exponent as AD  # noqa: E402  (exponent(R) only)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 
 def pmul(P, Q):
@@ -187,9 +188,8 @@ def _write_witness(rows, duration_ms):
                            "passed": all(mp.mpf(r["excited_weight_upper"]) < mp.mpf("1e-10") for r in rows)}],
            "durationMs": int(duration_ms)}
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
-    (HERE / "h2plus-certified-c5-residual.witness.json").write_text(
-        json.dumps(q0_stamped(out, "independent",
-            reason="reads no value of q0: exact rational H2+ C5.1 residual bound in atomic units"), indent=2) + "\n")
+    atomic_write_json(HERE / "h2plus-certified-c5-residual.witness.json", q0_stamped(out, "independent",
+            reason="reads no value of q0: exact rational H2+ C5.1 residual bound in atomic units"), indent=2, ensure_ascii=True)
     print(json.dumps(out, indent=1))
 
 
@@ -203,7 +203,7 @@ if __name__ == "__main__":
         dt_ms = int(1000 * (time.time() - t0))
         cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
         cache[str(idx)] = {"row": row, "durationMs": dt_ms}
-        cache_path.write_text(json.dumps(cache, indent=2) + "\n")
+        atomic_write_json(cache_path, cache, indent=2, ensure_ascii=True)
         print(json.dumps(row, indent=1), dt_ms / 1000.0)
     elif len(sys.argv) == 3 and sys.argv[1] == "--assemble":
         cache = json.loads(Path(sys.argv[2]).read_text())

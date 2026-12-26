@@ -15,6 +15,7 @@ sys.path.insert(0, str(_HERE))
 import nuclear_cell_terms as N  # noqa: E402
 import bond_rule_readings as R  # noqa: E402
 import mpmath as mp  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 E = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
 
@@ -124,7 +125,7 @@ def main() -> int:
         lines.append(f"- {rule:8s}: median |err| {d['median_abs_%']:.2f} %; "
                      + "; ".join(f"A {lo}–{hi}: {d[f'A{lo}-{hi}_median']:+.2f} %" for lo, hi in bands))
     (_HERE / "octahedron_reading.out.md").write_text("\n".join(lines) + "\n")
-    (_HERE / "octahedron_reading.out.json").write_text(json.dumps({"summary": summ, "rows": rows}, indent=0))
+    atomic_write_json(_HERE / "octahedron_reading.out.json", {"summary": summ, "rows": rows}, indent=0, ensure_ascii=True)
     print("\n".join(lines))
     return 0
 

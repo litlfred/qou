@@ -115,6 +115,7 @@ from unified_bstarstar_joint_probe import (  # noqa: E402
     precompute_incident_star_polynomials,
 )
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 WORK_DPS = 95
 OUT_DPS = 85
@@ -1190,10 +1191,10 @@ def main() -> int:
     for row_b in bin_tab["rows"]:
         d_sets[f"well_{row_b['bin'][0]}_{row_b['species']}"] = float(row_b["D_F"])
     if phase == "prep":
-        (s8_dir / "inputs.json").write_text(json.dumps({
+        atomic_write_json(s8_dir / "inputs.json", {
             "ck_f": ck_f, "m_needed": m_needed, "pair_list": pair_list, "pk_db": pk_db, "d_sets": d_sets,
             "grid": [[float(mp.nstr(x, 20)) for x in g_] for g_ in grid], "N_MAX": N_MAX_DN2, "GS": GS_DN2, "ORD": ORD_DN2,
-        }))
+        }, indent=None, ensure_ascii=True)
         print("prep written", s8_dir / "inputs.json", d_sets)
         return 0
 
@@ -1349,7 +1350,7 @@ def main() -> int:
                 "th2_old_parent": float(pp["th2_old"]), "th2_old_daughter": float(dd["th2_old"]),
                 "shape_change": pp["gi"] != dd["gi"],
             })
-        (s8_dir / "stage9-diag.json").write_text(json.dumps(rows_d))
+        atomic_write_json(s8_dir / "stage9-diag.json", rows_d, indent=None, ensure_ascii=True)
         print("stage9 diag rows", len(rows_d))
         return 0
 
@@ -1434,7 +1435,7 @@ def main() -> int:
     for arm in arms:
         outs[arm], raws[arm] = score(arm)
     if os.environ.get("DN2M_S19_DUMP"):
-        Path(os.environ["DN2M_S19_DUMP"]).write_text(json.dumps(s19_dump))
+        atomic_write_json(Path(os.environ["DN2M_S19_DUMP"]), s19_dump, indent=None, ensure_ascii=True)
     ref_resid = max(
         abs(arm4_raw["qa"] - mp.mpf(prod_w["qalpha_1051_median_pct"])),
         abs(arm4_raw["b"] - mp.mpf(prod_w["binding_2548_median_pct"])),
