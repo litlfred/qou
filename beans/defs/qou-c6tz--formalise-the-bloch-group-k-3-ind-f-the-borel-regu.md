@@ -32,3 +32,9 @@ Not touched here: the analytic dilogarithm (qou-eao2) and the volume family (qou
 
 ## 2026-12-26 21:22Z claimed
 Claimed by 'Prove Borel's rank theorem in Lean'.
+
+## 2026-12-26 — objects done, two items split off (thread "Prove Bloch group and Borel regulator results")
+On branch `claude/project-thread-9aspad`: Borel's regulator is bijective after tensoring with ℝ
+(`IsNumberOrder.quillenRegulator_bijective`), `RationalKInd R n`, and the Bloch map
+`H_3(GL_2(R); ℤ) → B(R)`. Suslin's isomorphism is qou-ksu3. The left side of
+`conj:depth-2-identification-bloch-suslin` needs a formal model of `G^(2)(H_q)` and of `tau_arch`: that is qou-d61q.
