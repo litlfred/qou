@@ -42,3 +42,5 @@ Seven preregistered principles for the site spacing from the one density. Only t
 2026-12-24 08:35Z correction (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3): N47 counts as given (named choice). PR #18818 is about the scalar lattice Helmholtz operator only, not the twisted Dirac operator nor the bond e = q - sigma. The earlier line "missing statement: how many steps apart" is withdrawn.
 
 2026-12-26 16:10Z (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3): PR #18818 merged (4781437bbb); issue #18813 closed. N47 remains the choice that gives the spacing.
+
+2026-12-26 23:50Z (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3): PR #20274 (issue #20265) ready: an energy of the total isospin gives helium-4 exactly twice the two-nucleon binding at isospin 0; two bonds sharing a strand cannot both be full. Missing: which pairs count, over/under rule, state of the nucleus, ordinary spin.
