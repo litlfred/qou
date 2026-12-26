@@ -184,11 +184,13 @@ follow-up.
 open Classical in
 /-- The q-bracket `[k]_q = (q^k - q^{-k}) / (q - q^{-1})`, the
     standard q-analog of the integer `k`. For the Hoefsmit
-    cell-content formulas. Stated over a `Field R` so `q⁻¹`
-    exists. -/
-noncomputable def qBracket (R : Type v) [Field R] (q : R) (k : ℤ) : R :=
-  if h : q ≠ 1 ∧ q ≠ -1 then
-    (q^k - q^(-k)) / (q - q⁻¹)
+    cell-content formulas. Stated over a commutative ring through the canonical ring
+    quantum integer `qIntBalZ` (`ringZpow` powers, `Ring.inverse` denominator); over a field
+    it is the displayed quotient (`qBracket_eq_formula`). The guard `q ≠ ±1` is kept by
+    name. -/
+noncomputable def qBracket (R : Type v) [CommRing R] (q : R) (k : ℤ) : R :=
+  if q ≠ 1 ∧ q ≠ -1 then
+    QOU.QInteger.qIntBalZ q k
   else
     (k : R)  -- classical limit at q = ±1
 
@@ -201,14 +203,14 @@ rather than through the denominator, and the difference is real: at `q = 0`
 and returns `0`, whereas the denominator-guarded `qIntBalClSing` returns `k`.
 So the tie is to the plain `qIntBalZ` under the guard's own hypotheses, not to
 either classical extension. -/
-theorem qBracket_eq_canonical {R : Type v} [Field R] (q : R) (k : ℤ)
+theorem qBracket_eq_canonical {R : Type v} [CommRing R] (q : R) (k : ℤ)
     (h1 : q ≠ 1) (hm : q ≠ -1) :
     qBracket R q k = QOU.QInteger.qIntBalZ q k := by
-  unfold qBracket; rw [QOU.QInteger.qIntBalZ_def]
-  rw [dif_pos ⟨h1, hm⟩]
+  unfold qBracket
+  rw [if_pos ⟨h1, hm⟩]
 
 /-- **q-bracket at q = 1 limit** (classical case). -/
-theorem qBracket_at_one (R : Type v) [Field R] (k : ℤ) :
+theorem qBracket_at_one (R : Type v) [CommRing R] (k : ℤ) :
     qBracket R 1 k = (k : R) := by
   unfold qBracket
   simp
@@ -218,21 +220,43 @@ theorem qBracket_at_one (R : Type v) [Field R] (k : ℤ) :
     `c = content(T, i+1) - content(T, i)` in the standard Young
     tableau `T`. Stated here as a function of the content
     difference; the concrete formula is
-    `α = (q^c - q^{-c}) / ([2]_q · c)` per Hoefsmit 1974 §III.1. -/
-noncomputable def alphaCoefficient (R : Type v) [Field R] (q : R)
+    `α = (q^c - q^{-c}) / ([2]_q · c)` per Hoefsmit 1974 §III.1.
+    Over a commutative ring the division by `[2]_q` is `Ring.inverse`; over a field it is
+    the quotient (`alphaCoefficient_eq_div`). -/
+noncomputable def alphaCoefficient (R : Type v) [CommRing R] (q : R)
     (contentDiff : ℤ) : R :=
   -- For the trivial content-difference case (c = 1), reduces to
   -- (q - q⁻¹) / [2]_q which is a unit; non-trivial when |c| > 1.
   if contentDiff = 0 then 0
-  else qBracket R q contentDiff / qBracket R q 2
+  else qBracket R q contentDiff * Ring.inverse (qBracket R q 2)
 
 /-- **α coefficient at trivial content difference (c = 0)** is 0.
     This corresponds to the case where swapping `i` and `i+1` in
     the tableau is not a valid SYT operation. -/
-theorem alphaCoefficient_zero_at_zero_diff (R : Type v) [Field R] (q : R) :
+theorem alphaCoefficient_zero_at_zero_diff (R : Type v) [CommRing R] (q : R) :
     alphaCoefficient R q 0 = 0 := by
   unfold alphaCoefficient
   simp
+
+section FieldForms
+
+variable {R : Type v} [Field R]
+
+open Classical in
+/-- Over a field, `qBracket` is the displayed quotient under the guard. -/
+theorem qBracket_eq_formula (q : R) (k : ℤ) :
+    qBracket R q k =
+      if q ≠ 1 ∧ q ≠ -1 then (q ^ k - q ^ (-k)) / (q - q⁻¹) else (k : R) := by
+  unfold qBracket
+  split_ifs <;> simp
+
+/-- Over a field, the α coefficient is the quotient of q-brackets. -/
+theorem alphaCoefficient_eq_div (q : R) (c : ℤ) :
+    alphaCoefficient R q c = if c = 0 then 0 else qBracket R q c / qBracket R q 2 := by
+  unfold alphaCoefficient
+  rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+
+end FieldForms
 
 /-! ### Ring form of the cell-content coefficient
 

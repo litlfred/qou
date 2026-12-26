@@ -450,7 +450,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/IwahoriHecke/Hoefsmit.lean": {
-   "field-class": 5
+   "field-class": 1
   },
   "HeckeTemperleyLieb/JucysMurphy.lean": {
    "field-class": 1
@@ -1342,7 +1342,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/TetrahedralFluxRingAndMajoranaCluster.lean": {
-   "field-class": 4
+   "field-class": 1
   },
   "QOU/Nuclear/ThomaeJacksonCoulombAndAlphaTunneling.lean": {
    "field-class": 2
@@ -1354,7 +1354,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/TwelveQuarkWignerPauliBinding.lean": {
-   "field-class": 4
+   "field-class": 1
   },
   "QOU/Nuclear/TwoRowNormalisation.lean": {
    "field-class": 1
