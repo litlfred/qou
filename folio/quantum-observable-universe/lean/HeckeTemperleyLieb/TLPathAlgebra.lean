@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.TLPathProduct
 import HeckeTemperleyLieb.TLGluedRibbon
 import MathlibExt.CategoryTheory.Monoidal.PresheafAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The closed paths of a graph as a presheaf with a product
 

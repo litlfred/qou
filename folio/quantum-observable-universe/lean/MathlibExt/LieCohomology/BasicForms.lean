@@ -238,7 +238,8 @@ theorem HasCount.finrank_basicAlt [IsDomain R] [IsPrincipalIdealRing R] {S : Typ
     (h.nonempty_invAlt_equiv hD hA)
     (fun n hn => by
       obtain ⟨h₁, h₂, -⟩ := hc.finrank_invAlt hn F
-      exact ⟨h₂, inferInstance⟩)
+      exact ⟨h₂, noZeroSMulDivisors_iff_right_eq_zero_of_smul.mpr fun r hr m hm =>
+        Module.IsTorsionFree.isSMulRegular (IsRegular.of_ne_zero hr) (show r • m = r • 0 by rw [hm, smul_zero])⟩)
     (fun n hn => (hc.finrank_invAlt hn F).2.2) hn
 
 end LieCohomology

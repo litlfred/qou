@@ -38,8 +38,8 @@ theorem proj_intertwines (hW : ρ.Stable W) (hC : ρ.Stable C) (h : IsCompl W C)
   have key : ∀ (T : Module.End K V) (h1 : ∀ x ∈ W, T x ∈ W) (_ : ∀ x ∈ C, T x ∈ C) (x : V),
       Submodule.projectionOnto W C h (T x) = T.restrict h1 (Submodule.projectionOnto W C h x) := fun T h1 h2 x => by
     obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp (h.sup_eq_top ▸ Submodule.mem_top (x := x))
-    rw [map_add, map_add, map_add, Submodule.linearProjOfIsCompl_apply_left h ⟨y, hy⟩, Submodule.linearProjOfIsCompl_apply_right' h z hz,
-      Submodule.linearProjOfIsCompl_apply_right' h _ (h2 z hz), add_zero, add_zero]
+    rw [map_add, map_add, map_add, Submodule.projectionOnto_apply_left h ⟨y, hy⟩, Submodule.projectionOnto_apply_of_mem_right h hz,
+      Submodule.projectionOnto_apply_of_mem_right h (h2 z hz), add_zero, add_zero]
     exact Submodule.linearProjOfIsCompl_apply_left h ⟨T y, h1 y hy⟩
   exact ⟨fun i => key _ (hW.E i) (hC.E i), fun i => key _ (hW.F i) (hC.F i), fun μ => key _ (hW.P μ) (hC.P μ)⟩
 

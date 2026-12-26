@@ -1,5 +1,8 @@
 import BraidKnotOctonion.SiteRMatrix
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The weight module `V₁ ⊕ V₀` of `U_q(sl₂)` and Jimbo's braiding with a trivial letter
 

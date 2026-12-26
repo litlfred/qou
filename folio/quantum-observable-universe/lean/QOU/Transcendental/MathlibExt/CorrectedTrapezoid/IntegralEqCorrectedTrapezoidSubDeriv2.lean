@@ -59,7 +59,8 @@ theorem integral_eq_corrected_trapezoid_sub_deriv2 {g g₁ g₂ : ℝ → ℝ} {
       = -12 * (∫ x in a..b, (x - a) * (b - x) * g₂ x)
         + 2 * (b - a) ^ 2 * (g₁ b - g₁ a) := by
     simp_rw [hpt]
-    rw [integral_add (hw1g.const_mul _) (hg2int.const_mul _),
+    have hw1g' : IntervalIntegrable (fun x => (x - a) * (b - x) * g₂ x) volume a b := hw1g
+    rw [integral_add (hw1g'.const_mul _) (hg2int.const_mul _),
       intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, hftc]
   rw [hsplit]
   linarith [hord1]

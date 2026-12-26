@@ -122,7 +122,7 @@ theorem below_of_ne_zero {D : Finset (Fin (n + 1))} {k : ℕ} (hk : k ≤ n + 1)
     Finset.eq_of_subset_of_card_le (Finset.image_subset_iff.2 fun a _ => mem_col_castLE τ hk _) (by
       rw [Finset.card_image_of_injective _ hr, col_card τ hk, Finset.card_univ, Fintype.card_fin])
   rw [← hC, cnt_image hr, ← image_orderEmb hD, cnt_image (D.orderEmbOfFin hD).injective]
-  exact Finset.card_le_card (Finset.monotone_filter_right _ fun a =>
+  exact Finset.card_le_card (Finset.monotone_filter_right _ fun a _ =>
     (Fin.le_def.1 (hle a)).trans_lt)
 
 theorem setMinor_col_ne_zero [IsDomain K] {k : ℕ} (hk : k ≤ n + 1)

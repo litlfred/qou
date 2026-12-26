@@ -8,6 +8,9 @@ import MathlibExt.EndSemisimpleGeneral
 import MathlibExt.PNeqNpEquivalence
 import Mathlib.RepresentationTheory.Maschke
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `H_n(q)` is semisimple exactly when `[2]_Q, …, [n]_Q` are invertible, `Q = q²`
 
@@ -483,8 +486,11 @@ theorem isSemisimpleRing_monoidAlgebra_aux {R G : Type u} [CommRing R] [IsSemisi
   obtain ⟨J, hJ⟩ := exists_isCompl (I.restrictScalars R)
   set pr := Submodule.projectionOnto (I.restrictScalars R) J hJ
   have hpr : ∀ v : I, pr (I.subtype v) = v := fun v =>
-    Submodule.linearProjOfIsCompl_apply_left hJ v
-  have := LinearMap.equivariantProjection_condition (G := G) pr I.subtype hG hpr
+    Submodule.projectionOnto_apply_left hJ v
+  haveI : IsScalarTower R (MonoidAlgebra R G) ↥(I.restrictScalars R) :=
+    inferInstanceAs (IsScalarTower R (MonoidAlgebra R G) I)
+  have := LinearMap.equivariantProjection_condition (G := G) pr I.subtype
+    (by rwa [Nat.card_eq_fintype_card]) hpr
   exact ⟨_, LinearMap.isCompl_of_proj this⟩
 
 /-- **Maschke's theorem** for `R[G]`, `R` a semisimple commutative ring in which `|G|` is

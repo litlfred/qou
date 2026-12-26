@@ -50,16 +50,16 @@ theorem integral_le_sum_log_sin_Icc {N k : ℕ} (hN : 1 ≤ N) (hk : 1 ≤ k)
     rw [h1, Finset.sum_insert (by simp [Finset.mem_Icc])]
     congr 1
     · norm_num
-    · rw [← Nat.Ico_succ_right,
+    · rw [← Finset.Ico_add_one_right_eq_Icc,
         show Finset.Ico 2 (k + 1)
-          = Finset.map ⟨fun i => i + 1, fun a b h => by simpa using h⟩ (Finset.Ico 1 k) from ?_,
+          = Finset.map (addRightEmbedding 1) (Finset.Ico 1 k) from ?_,
         Finset.sum_map]
       · refine Finset.sum_congr rfl (fun i _ => ?_)
-        simp only [Function.Embedding.coeFn_mk]
+        simp only [addRightEmbedding_apply]
         push_cast
         ring_nf
       · ext x
-        simp only [Finset.mem_Ico, Finset.mem_map, Function.Embedding.coeFn_mk]
+        simp only [Finset.mem_Ico, Finset.mem_map, addRightEmbedding_apply]
         constructor
         · intro hx
           exact ⟨x - 1, by omega, by omega⟩

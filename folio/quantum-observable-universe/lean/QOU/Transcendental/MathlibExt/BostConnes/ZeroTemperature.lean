@@ -1,6 +1,9 @@
 import QOU.Transcendental.MathlibExt.BostConnes.Theorem5
 import Mathlib.Analysis.Normed.Group.Tannery
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The extreme KMS states at zero temperature
 

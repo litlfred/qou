@@ -2,6 +2,9 @@ import QOU.Transcendental.MathlibExt.PrincipalBundle.SU2Connection.LieRowEq
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SU2Connection.MDiffHomeoSymm
 import QOU.Transcendental.MathlibExt.PrincipalBundle.SU2Connection.HomeoOneRow
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The image of the derivative of the first row
 

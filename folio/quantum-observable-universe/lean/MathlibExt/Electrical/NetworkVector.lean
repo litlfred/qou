@@ -243,7 +243,7 @@ theorem isLevel_graph {L : Module.End K (Fin (n + 1) → K)} (hL : N.HasResponse
       have h0 : N.kirchhoff (fun _ => 1) = 0 := funext fun v => by
         rw [Net.kirchhoff_apply]
         exact Finset.sum_eq_zero fun e _ => by rw [sub_self, mul_zero, zero_mul]
-      refine ⟨fun _ => 1, fun v _ => by rw [h0]; rfl, funext fun k => if_pos (Nat.zero_le _), ?_⟩
+      refine ⟨fun _ => 1, fun v _ => by rw [h0]; rfl, funext fun k => by simp [tail], ?_⟩
       rw [h0]; rfl
     rwa [hL] at h1
 

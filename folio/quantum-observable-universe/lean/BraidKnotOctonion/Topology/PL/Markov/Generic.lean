@@ -316,7 +316,8 @@ theorem exists_general_good (hM : 3 ≤ M) (h : PassInjective M σ (angVert d D)
   obtain ⟨p, k, hk, rfl⟩ := he
   rw [hf p k hk]
   have := ((hx' p ⟨k, hk⟩).2 0 ⟨le_rfl, zero_le_one⟩).trans_le (min_le_right _ _)
-  simpa [dirAt, datAt] using this
+  exact (by simpa [dirAt, datAt] using this :
+    dist (angPt (d k) (dataOf x p k)) (angPt (d k) (D p k)) < ε')
 
 end
 

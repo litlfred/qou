@@ -2,6 +2,9 @@ import MathlibExt.DGBimodule.BalTensor
 import MathlibExt.DGBimodule.Cone
 import MathlibExt.DGBimodule.FreeResolution
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A free bimodule resolution of the algebra splits on the right
 

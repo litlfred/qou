@@ -478,7 +478,7 @@ theorem exists_colouring_iff (b : Braid m) {T : Fin 3 → Comp b} (hT : Function
       funext q
       obtain ⟨p, rfl⟩ := (perm m b).surjective q
       have h3 := label_col (Q := labRack R) (fun x : Lab R => x.1) (fun _ _ => rfl) b t₀ p
-      simp only at h3
+      try simp only at h3
       have h4 : (t₀ (perm m b p)).1 = strandTag b T p := strandTag_perm b T p
       have h5 : (t₀ p).1 = strandTag b T p := rfl
       simp only [Function.comp_apply, shift, mer, Equiv.Perm.inv_def, Equiv.symm_apply_apply, h3, h4, h5]

@@ -48,7 +48,7 @@ theorem gauge_cseries {M H : ℕ → R} {r : ℝ} (hbM : BoundedOn M r) (hbH : B
   rw [natCast_mul_eq_csmul n (H n), smul_smul, mul_comm]
 
 /-- `z^A = exp(log z · A)` with the principal logarithm. -/
-noncomputable def cpowA (A : R) (z : ℂ) : R := NormedSpace.exp ℂ (Complex.log z • A)
+noncomputable def cpowA (A : R) (z : ℂ) : R := NormedSpace.exp (Complex.log z • A)
 
 
 end QOU.KZ.KZComplex
