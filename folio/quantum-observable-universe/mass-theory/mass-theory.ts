@@ -175,6 +175,7 @@ export default chapter({
         "flavor-split-substrate",
         "flavor-split-substrate-proof",
         "flavor-split-substrate-mass",
+        "flavor-split-pivot-order",
         "terminal-resolution",
         "terminal-resolution-proof",
         "terminal-resolution-scope",
