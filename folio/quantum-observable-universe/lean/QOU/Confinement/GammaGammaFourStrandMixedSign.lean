@@ -69,7 +69,7 @@ theorem mixed1_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  rw [mixed1_trace hq hn hD]
+  rw [mixed1_trace hq.isUnit hn.isUnit hD.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · exact mul_neg_of_pos_of_neg (by positivity) (mixed1_poly_neg h1 h2)
   · positivity
@@ -80,7 +80,7 @@ theorem mixed2_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  rw [mixed2_trace hq hn hD]
+  rw [mixed2_trace hq.isUnit hn.isUnit hD.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · exact mul_neg_of_pos_of_neg (by positivity) (mixed2_poly_neg h1 h2)
   · positivity
@@ -91,7 +91,7 @@ theorem mixed3_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  rw [mixed3_trace hq hn hD]
+  rw [mixed3_trace hq.isUnit hn.isUnit hD.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · exact mixed3_poly_neg h1 h2
   · positivity
@@ -102,7 +102,7 @@ theorem mixed4_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  rw [mixed4_trace hq hn hD]
+  rw [mixed4_trace hq.isUnit hn.isUnit hD.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · exact mixed4_poly_neg h1 h2
   · positivity
@@ -113,7 +113,7 @@ theorem mixed5_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  rw [mixed5_trace hq hn hD]
+  rw [mixed5_trace hq.isUnit hn.isUnit hD.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · exact mul_neg_of_pos_of_neg (by positivity) (mixed5_poly_neg h1 h2)
   · positivity
@@ -124,7 +124,7 @@ theorem mixed6_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  rw [mixed6_trace hq hn hD]
+  rw [mixed6_trace hq.isUnit hn.isUnit hD.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · exact mul_neg_of_pos_of_neg (by positivity) (mixed6_poly_neg h1 h2)
   · positivity

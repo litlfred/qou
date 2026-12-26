@@ -881,30 +881,11 @@
   "QOU/Confinement/ConventionDLineWeights.lean": {
    "field-class": 1
   },
-  "QOU/Confinement/DecayGammaGammaFourStrand.lean": {
-   "field-class": 4,
-   "field-tactic": 1
-  },
   "QOU/Confinement/DeltaSIsWeakVertexSum.lean": {
    "field-class": 1
   },
-  "QOU/Confinement/FlavourDoubletFourStrands.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
   "QOU/Confinement/FlavourDoubletOnLeftLine.lean": {
    "field-class": 1
-  },
-  "QOU/Confinement/FlavourRoundTrip.lean": {
-   "field-class": 1
-  },
-  "QOU/Confinement/GammaGammaFourStrandFlavour.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
-  "QOU/Confinement/GammaGammaFourStrandMixedTrace.lean": {
-   "field-class": 1,
-   "field-tactic": 1
   },
   "QOU/Confinement/HelicityCommonSource.lean": {
    "field-class": 2

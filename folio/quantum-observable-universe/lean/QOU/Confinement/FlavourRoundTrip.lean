@@ -16,7 +16,7 @@ strand-4 letter `σ₃`. For a flavour pair `(P, P')` and its flipping letter `s
 **round trip** is `tr(P · s · P' · s)`: go from one flavour line to the other through the
 letter and back.
 
-## What is proved (generic field, no `ℝ`, no `sorry`)
+## What is proved (generic commutative ring, `/` read as `Ring.inverse` with unit hypotheses; no `ℝ`, no `sorry`)
 
 * `roundTrip_A`: `tr(Lu σ₂ Ld σ₂) = (q⁴+1)/(q²+1)²`. This is **exactly** the convention-D
   weight `y₃` that `tau_deltaS_conventionD` uses, i.e. the ruled `ε` of 2026-09-08.
@@ -45,76 +45,71 @@ namespace QOU.QuarkState.FlavourRoundTrip
 
 open Matrix QOU.QuarkState.FlavourDoubletFour
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The round trip `tr(P · s · P' · t)`. -/
 def roundTrip (P s P' t : Matrix (Fin 3) (Fin 3) K) : K := Matrix.trace (P * s * P' * t)
 
 section A
 
-variable {q : K} (hq : q ≠ 0) (hn : q ^ 2 + 1 ≠ 0)
+variable {q : K} (hq : IsUnit q) (hn : IsUnit (q ^ 2 + 1))
 include hq hn
 
 /-- Label A: the round trip through `σ₂` is the convention-D weight `y₃`. -/
 theorem roundTrip_A :
-    roundTrip Lu (s2 q) Ld (s2 q) = (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
+    roundTrip Lu (s2 q) Ld (s2 q) = (q ^ 4 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2 := by
   unfold roundTrip Lu Ld s2
+  have e := Ring.mul_inverse_cancel q hq
+  have en := Ring.mul_inverse_cancel _ hn
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination ((q ^ 2 + 1)⁻¹^2*(q^4 + 1)) * (mul_inv_cancel₀ hq)
+  grind
 
 /-- Label A, returning through `σ₂⁻¹`: the same value. -/
 theorem roundTrip_A_inv :
-    roundTrip Lu (s2 q) Ld (s2i q) = (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
+    roundTrip Lu (s2 q) Ld (s2i q) = (q ^ 4 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2 := by
   unfold roundTrip Lu Ld s2 s2i
+  have e := Ring.mul_inverse_cancel q hq
+  have en := Ring.mul_inverse_cancel _ hn
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination ((q ^ 2 + 1)⁻¹^2*(q^4 + 1)) * (mul_inv_cancel₀ hq)
+  grind
 
 end A
 
 section B
 
-variable {q : K} (hq : q ≠ 0) (hn : q ^ 2 + 1 ≠ 0) (hD : q ^ 4 + q ^ 2 + 1 ≠ 0)
+variable {q : K} (hq : IsUnit q) (hn : IsUnit (q ^ 2 + 1)) (hD : IsUnit (q ^ 4 + q ^ 2 + 1))
 include hq hn hD
 
 /-- Label B: the round trip through the strand-4 letter `σ₃` is `cJ/2`. -/
 theorem roundTrip_B :
     roundTrip (Ja q) (s3 q) (Jb q) (s3 q) =
-      (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2 := by
+      (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1) ^ 2 := by
   unfold roundTrip Ja Jb s3
+  have e := Ring.mul_inverse_cancel q hq
+  have en := Ring.mul_inverse_cancel _ hn
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination ((q ^ 4 + q ^ 2 + 1)⁻¹^2*(q^4 + 1)*(2*q^2 + q*q⁻¹
-      + 1)) * (mul_inv_cancel₀ hq)
+  grind
 
 /-- Label B, returning through `σ₃⁻¹`: the same value. -/
 theorem roundTrip_B_inv :
     roundTrip (Ja q) (s3 q) (Jb q) (s3i q) =
-      (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2 := by
+      (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1) ^ 2 := by
   unfold roundTrip Ja Jb s3 s3i
+  have e := Ring.mul_inverse_cancel q hq
+  have en := Ring.mul_inverse_cancel _ hn
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination ((q ^ 4 + q ^ 2 + 1)⁻¹^2*(q^4 + 1)*(2*q^2 + q*q⁻¹
-      + 1)) * (mul_inv_cancel₀ hq)
+  grind
 
 /-- Label B through the strand-4 `γγ` vertex `V₁ = σ₂σ₃⁻¹` and back through
 `V₁⁻¹ = σ₃σ₂⁻¹`: the same value as through the bare letter. -/
 theorem roundTrip_B_gg :
     roundTrip (Ja q) (s2 q * s3i q) (Jb q) (s3 q * s2i q) =
-      (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2 := by
+      (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1) ^ 2 := by
   unfold roundTrip Ja Jb s2 s3i s3 s2i
+  have e := Ring.mul_inverse_cancel q hq
+  have en := Ring.mul_inverse_cancel _ hn
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-(q ^ 4 + q ^ 2 + 1)⁻¹^2*(q^4 + 1)*(q^11*q⁻¹^3*(q ^ 2 + 1)⁻¹^2
-      + q^10*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^10*(q ^ 2 + 1)⁻¹^2 + 4*q^9*q⁻¹^3*(q ^ 2
-      + 1)⁻¹^2 - q^9*q⁻¹*(q ^ 2 + 1)⁻¹^2 + 3*q^8*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 + q^8*(q ^ 2 + 1)⁻¹^2
-      + 6*q^7*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹^3 + 4*q^7*q⁻¹*(q ^ 2 + 1)⁻¹^2 + 7*q^6*q⁻¹^2*(q ^ 2
-      + 1)⁻¹^2 - q^6*q⁻¹^2 + 4*q^5*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - 2*q^5*q⁻¹^3 - q^5*q⁻¹*(q ^ 2
-      + 1)⁻¹^2 - q^5*q⁻¹ - 2*q^4*q⁻¹^2 - q^4 - q^3*q⁻¹^3 + q^3*q⁻¹*(q ^ 2 + 1)⁻¹^2 - 2*q^3*q⁻¹
-      + 2*q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^2*q⁻¹^2 - 2*q^2 + q*q⁻¹^3*(q ^ 2
-      + 1)⁻¹^2 - q*q⁻¹ - 1)) * (mul_inv_cancel₀ hq) + (q^4*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹^2*(q^2
-      + 1)^2*(q^4 + 1)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ hn)
+  grind
 
 end B
 

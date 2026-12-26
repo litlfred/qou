@@ -1,11 +1,12 @@
 /-
-# Exact `Jb` traces of the six mixed-site γγ words (generic field)
+# Exact `Jb` traces of the six mixed-site γγ words (generic commutative ring)
 
 Bean `qou-a1hh`. Companion to `GammaGammaFourStrandFlavour.lean` (PR #7950), on the explicit `(3,1)`
 representation of `H₄(q)` from `FlavourDoubletFourStrands.lean` (PR #7957).
 
 At m = 6 exactly six γγ words pass reading 3 without being pure braids. For each of them:
-* over any field, `tr(Jb · w · Jb)` is an explicit rational function of `q` (`mixedN_trace`);
+* over any commutative ring with `q`, `q² + 1`, `q⁴ + q² + 1` units, `tr(Jb · w · Jb)` is an explicit
+  rational function of `q`, the inverses being `Ring.inverse` (`mixedN_trace`);
 * over `ℝ`, it is **negative for `1 ≤ q ≤ 113/100`**, an interval containing the proton
   `q₀ ≈ 1.10998` (`mixedN_Jb_trace_neg`). The sign comes from one polynomial per word, bounded
   after the substitution `q = 1 + t`, `0 ≤ t ≤ 13/100`.
@@ -23,445 +24,313 @@ namespace QOU.QuarkState.GammaGammaFourStrand
 
 open Matrix QOU.QuarkState.FlavourDoubletFour
 
+set_option hygiene false in
+/-- Entrywise check of a `3 × 3` matrix identity over a commutative ring: the inverses are split
+into `Ring.inverse q` and `Ring.inverse (q² + 1)`, their relations go into the context, and
+`grind` closes each entry. -/
 local macro "mat3" : tactic =>
-  `(tactic| ((try simp only [Matrix.mul_fin_three, Matrix.one_fin_three, Matrix.smul_of,
+  `(tactic| ((try have := Ring.mul_inverse_cancel _ hq) <;>
+    (try have := Ring.mul_inverse_cancel _ hn) <;>
+    (try simp only [Matrix.mul_fin_three, Matrix.one_fin_three, Matrix.smul_of,
       Matrix.smul_vec3, Matrix.of_sub_of, Matrix.of_add_of]) <;> ext i j <;>
-    fin_cases i <;> fin_cases j <;> (try simp) <;> (try field_simp) <;> (try ring) <;> (try simp)))
+    fin_cases i <;> fin_cases j <;> (try simp) <;>
+    (try simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]) <;> grind))
 
 section Generic
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- `B0.V1.B0.V1.B1.V0` -/
-def mixed1 (q : K) : Matrix (Fin 3) (Fin 3) K := B0 q * V1 q * B0 q * V1 q * B1 q * V0 q
+noncomputable def mixed1 (q : K) : Matrix (Fin 3) (Fin 3) K := B0 q * V1 q * B0 q * V1 q * B1 q * V0 q
 
 /-- `B0.V1.B1.V0.B0.V1` -/
-def mixed2 (q : K) : Matrix (Fin 3) (Fin 3) K := B0 q * V1 q * B1 q * V0 q * B0 q * V1 q
+noncomputable def mixed2 (q : K) : Matrix (Fin 3) (Fin 3) K := B0 q * V1 q * B1 q * V0 q * B0 q * V1 q
 
 /-- `V1.B0.V1.B1.V0.B0` -/
-def mixed3 (q : K) : Matrix (Fin 3) (Fin 3) K := V1 q * B0 q * V1 q * B1 q * V0 q * B0 q
+noncomputable def mixed3 (q : K) : Matrix (Fin 3) (Fin 3) K := V1 q * B0 q * V1 q * B1 q * V0 q * B0 q
 
 /-- `V1.B1.V0.B0.V1.B0` -/
-def mixed4 (q : K) : Matrix (Fin 3) (Fin 3) K := V1 q * B1 q * V0 q * B0 q * V1 q * B0 q
+noncomputable def mixed4 (q : K) : Matrix (Fin 3) (Fin 3) K := V1 q * B1 q * V0 q * B0 q * V1 q * B0 q
 
 /-- `B1.V0.B0.V1.B0.V1` -/
-def mixed5 (q : K) : Matrix (Fin 3) (Fin 3) K := B1 q * V0 q * B0 q * V1 q * B0 q * V1 q
+noncomputable def mixed5 (q : K) : Matrix (Fin 3) (Fin 3) K := B1 q * V0 q * B0 q * V1 q * B0 q * V1 q
 
 /-- `B1.V0.B1.V0.B1.V0` -/
-def mixed6 (q : K) : Matrix (Fin 3) (Fin 3) K := B1 q * V0 q * B1 q * V0 q * B1 q * V0 q
+noncomputable def mixed6 (q : K) : Matrix (Fin 3) (Fin 3) K := B1 q * V0 q * B1 q * V0 q * B1 q * V0 q
 
 section
-variable {q : K} (hq : q ≠ 0) (hn : q ^ 2 + 1 ≠ 0) (hD : q ^ 4 + q ^ 2 + 1 ≠ 0)
+variable {q : K} (hq : IsUnit q) (hn : IsUnit (q ^ 2 + 1)) (hD : IsUnit (q ^ 4 + q ^ 2 + 1))
 include hq hn hD
 
 set_option maxHeartbeats 4000000 in
 theorem mixed1_p2 : B0 q * V1 q =
-    !![(2*q^4 - q^2 + 1) / (q^4*(q^2 + 1)), (q^6 - q^4 + q^2 - 1) / (q^2*(q^2 + 1)), (q^6 - q^4 + q^2 - 1) / (q^2*(q^2 + 1));
-     (1 - q^2) / (q^2*(q^2 + 1)), (-q^4 - 1) / (q^2 + 1), (q^2 - 1) / (q^2 + 1);
-     (1 - q^2) / (q^2*(q^2 + 1)), (q^2 - 1) / (q^2 + 1), (-q^4 - 1) / (q^2 + 1)] := by
+    !![(2*q^4 - q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (q^6 - q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (q^6 - q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1));
+     (1 - q^2) * Ring.inverse (q^2*(q^2 + 1)), (-q^4 - 1) * Ring.inverse (q^2 + 1), (q^2 - 1) * Ring.inverse (q^2 + 1);
+     (1 - q^2) * Ring.inverse (q^2*(q^2 + 1)), (q^2 - 1) * Ring.inverse (q^2 + 1), (-q^4 - 1) * Ring.inverse (q^2 + 1)] := by
   rw [B0_eq hq hn hD, V1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed1_p3 : B0 q * V1 q * B0 q =
-    !![(-2*q^8 + 4*q^6 - 4*q^4 + 3*q^2 - 1) / (q^6*(q^2 + 1)), (q^10 - 3*q^8 + 3*q^6 - 4*q^4 + 2*q^2 - 1) / (q^6*(q^2 + 1)), (-q^10 + 3*q^8 - 3*q^6 + 4*q^4 - 2*q^2 + 1) / (q^4*(q^2 + 1));
-     (q^6 - 2*q^4 + 3*q^2 - 1) / (q^4*(q^2 + 1)), (-q^8 + q^6 - 2*q^4 + 2*q^2 - 1) / (q^4*(q^2 + 1)), (-2*q^6 + 2*q^4 - 2*q^2 + 1) / (q^2*(q^2 + 1));
-     (q^6 - 2*q^4 + 3*q^2 - 1) / (q^4*(q^2 + 1)), (2*q^6 - 2*q^4 + 2*q^2 - 1) / (q^4*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - 2*q^2 + 1) / (q^2*(q^2 + 1))] := by
+    !![(-2*q^8 + 4*q^6 - 4*q^4 + 3*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (q^10 - 3*q^8 + 3*q^6 - 4*q^4 + 2*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (-q^10 + 3*q^8 - 3*q^6 + 4*q^4 - 2*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1));
+     (q^6 - 2*q^4 + 3*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^8 + q^6 - 2*q^4 + 2*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (-2*q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1));
+     (q^6 - 2*q^4 + 3*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (2*q^6 - 2*q^4 + 2*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1))] := by
   rw [mixed1_p2 hq hn hD, B0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed1_p4 : B0 q * V1 q * B0 q * V1 q =
-    !![(-2*q^10 + 6*q^8 - 6*q^6 + 6*q^4 - 3*q^2 + 1) / (q^8*(q^2 + 1)), (-q^12 + 3*q^10 - 5*q^8 + 6*q^6 - 5*q^4 + 3*q^2 - 1) / (q^6*(q^2 + 1)), (-q^12 + 3*q^10 - 5*q^8 + 6*q^6 - 5*q^4 + 3*q^2 - 1) / (q^6*(q^2 + 1));
-     (q^8 - 3*q^6 + 4*q^4 - 3*q^2 + 1) / (q^6*(q^2 + 1)), (q^10 - q^8 + 3*q^6 - 3*q^4 + 3*q^2 - 1) / (q^4*(q^2 + 1)), (-2*q^8 + 3*q^6 - 3*q^4 + 3*q^2 - 1) / (q^4*(q^2 + 1));
-     (q^8 - 3*q^6 + 4*q^4 - 3*q^2 + 1) / (q^6*(q^2 + 1)), (-2*q^8 + 3*q^6 - 3*q^4 + 3*q^2 - 1) / (q^4*(q^2 + 1)), (q^10 - q^8 + 3*q^6 - 3*q^4 + 3*q^2 - 1) / (q^4*(q^2 + 1))] := by
+    !![(-2*q^10 + 6*q^8 - 6*q^6 + 6*q^4 - 3*q^2 + 1) * Ring.inverse (q^8*(q^2 + 1)), (-q^12 + 3*q^10 - 5*q^8 + 6*q^6 - 5*q^4 + 3*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (-q^12 + 3*q^10 - 5*q^8 + 6*q^6 - 5*q^4 + 3*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1));
+     (q^8 - 3*q^6 + 4*q^4 - 3*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (q^10 - q^8 + 3*q^6 - 3*q^4 + 3*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (-2*q^8 + 3*q^6 - 3*q^4 + 3*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1));
+     (q^8 - 3*q^6 + 4*q^4 - 3*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (-2*q^8 + 3*q^6 - 3*q^4 + 3*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (q^10 - q^8 + 3*q^6 - 3*q^4 + 3*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1))] := by
   rw [mixed1_p3 hq hn hD, V1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed1_p5 : B0 q * V1 q * B0 q * V1 q * B1 q =
-    !![(q^8 - 3*q^6 + 3*q^4 - 2*q^2 + 1) / (q^2*(q^2 + 1)), (2*q^8 - 2*q^6 + 3*q^4 - 2*q^2 + 1) / (q^10*(q^2 + 1)), (-q^10 + 2*q^8 - 2*q^6 + 3*q^4 - q^2 + 1) / (q^2*(q^2 + 1));
-     (-q^6 + q^4 - 2*q^2 + 1) / (q^2 + 1), (-q^6 + q^4 - 2*q^2 + 1) / (q^8*(q^2 + 1)), (q^8 - q^6 + q^4 - q^2 + 1) / (q^2 + 1);
-     (2*q^4 - 2*q^2 + 1) / (q^2 + 1), (-q^6 + q^4 - 2*q^2 + 1) / (q^8*(q^2 + 1)), (-q^6 + 2*q^4 - q^2 + 1) / (q^2 + 1)] := by
+    !![(q^8 - 3*q^6 + 3*q^4 - 2*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1)), (2*q^8 - 2*q^6 + 3*q^4 - 2*q^2 + 1) * Ring.inverse (q^10*(q^2 + 1)), (-q^10 + 2*q^8 - 2*q^6 + 3*q^4 - q^2 + 1) * Ring.inverse (q^2*(q^2 + 1));
+     (-q^6 + q^4 - 2*q^2 + 1) * Ring.inverse (q^2 + 1), (-q^6 + q^4 - 2*q^2 + 1) * Ring.inverse (q^8*(q^2 + 1)), (q^8 - q^6 + q^4 - q^2 + 1) * Ring.inverse (q^2 + 1);
+     (2*q^4 - 2*q^2 + 1) * Ring.inverse (q^2 + 1), (-q^6 + q^4 - 2*q^2 + 1) * Ring.inverse (q^8*(q^2 + 1)), (-q^6 + 2*q^4 - q^2 + 1) * Ring.inverse (q^2 + 1)] := by
   rw [mixed1_p4 hq hn hD, B1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed1_p6 : B0 q * V1 q * B0 q * V1 q * B1 q * V0 q =
-    !![(-q^16 + 5*q^14 - 10*q^12 + 13*q^10 - 14*q^8 + 10*q^6 - 7*q^4 + 3*q^2 - 1) / (q^8*(q^2 + 1)), (-q^18 + 4*q^16 - 7*q^14 + 10*q^12 - 12*q^10 + 11*q^8 - 9*q^6 + 6*q^4 - 3*q^2 + 1) / (q^10*(q^2 + 1)), (q^16 - 4*q^14 + 8*q^12 - 12*q^10 + 14*q^8 - 12*q^6 + 8*q^4 - 4*q^2 + 1) / (q^6*(q^2 + 1));
-     (q^14 - 3*q^12 + 5*q^10 - 7*q^8 + 7*q^6 - 5*q^4 + 3*q^2 - 1) / (q^6*(q^2 + 1)), (q^16 - 2*q^14 + 4*q^12 - 5*q^10 + 6*q^8 - 6*q^6 + 4*q^4 - 3*q^2 + 1) / (q^8*(q^2 + 1)), (-q^14 + 2*q^12 - 5*q^10 + 6*q^8 - 7*q^6 + 6*q^4 - 4*q^2 + 1) / (q^4*(q^2 + 1));
-     (-2*q^12 + 6*q^10 - 8*q^8 + 7*q^6 - 5*q^4 + 3*q^2 - 1) / (q^6*(q^2 + 1)), (-2*q^14 + 4*q^12 - 6*q^10 + 6*q^8 - 6*q^6 + 4*q^4 - 3*q^2 + 1) / (q^8*(q^2 + 1)), (2*q^12 - 4*q^10 + 7*q^8 - 8*q^6 + 6*q^4 - 4*q^2 + 1) / (q^4*(q^2 + 1))] := by
+    !![(-q^16 + 5*q^14 - 10*q^12 + 13*q^10 - 14*q^8 + 10*q^6 - 7*q^4 + 3*q^2 - 1) * Ring.inverse (q^8*(q^2 + 1)), (-q^18 + 4*q^16 - 7*q^14 + 10*q^12 - 12*q^10 + 11*q^8 - 9*q^6 + 6*q^4 - 3*q^2 + 1) * Ring.inverse (q^10*(q^2 + 1)), (q^16 - 4*q^14 + 8*q^12 - 12*q^10 + 14*q^8 - 12*q^6 + 8*q^4 - 4*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1));
+     (q^14 - 3*q^12 + 5*q^10 - 7*q^8 + 7*q^6 - 5*q^4 + 3*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (q^16 - 2*q^14 + 4*q^12 - 5*q^10 + 6*q^8 - 6*q^6 + 4*q^4 - 3*q^2 + 1) * Ring.inverse (q^8*(q^2 + 1)), (-q^14 + 2*q^12 - 5*q^10 + 6*q^8 - 7*q^6 + 6*q^4 - 4*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1));
+     (-2*q^12 + 6*q^10 - 8*q^8 + 7*q^6 - 5*q^4 + 3*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (-2*q^14 + 4*q^12 - 6*q^10 + 6*q^8 - 6*q^6 + 4*q^4 - 3*q^2 + 1) * Ring.inverse (q^8*(q^2 + 1)), (2*q^12 - 4*q^10 + 7*q^8 - 8*q^6 + 6*q^4 - 4*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1))] := by
   rw [mixed1_p5 hq hn hD, V0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed1_trace : Matrix.trace (Jb q * mixed1 q * Jb q) =
-    (q^4 + 1)*(2*q^10 - 3*q^8 + 3*q^6 - 4*q^4 + 2*q^2 - 2) / ((q^4 + q^2 + 1)*q^4*(q^2 + 1)) := by
-  have := D_ne' hD; have := D_ne'' hD
+    (q^4 + 1)*(2*q^10 - 3*q^8 + 3*q^6 - 4*q^4 + 2*q^2 - 2) * Ring.inverse ((q^4 + q^2 + 1)*q^4*(q^2 + 1)) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have en := Ring.mul_inverse_cancel _ hn
+  have eD := Ring.mul_inverse_cancel _ hD
   unfold mixed1; rw [mixed1_p6 hq hn hD]; unfold Jb
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹^4*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^4 + 1)*(q*q⁻¹
-      + 1)*(2*q^22*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^20*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q^20*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^18*q⁻¹^8*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^18*q⁻¹^8 - q^18*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + 3*q^18*q⁻¹^4*(q ^ 4 + q ^ 2
-      + 1)⁻¹ + q^18*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 4*q^16*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^16*q⁻¹^8 + 2*q^16*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^16*q⁻¹^6 - 4*q^16*q⁻¹^4*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - 2*q^16*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^14*q⁻¹^8*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^14*q⁻¹^8 - 4*q^14*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + 3*q^14*q⁻¹^6
-      + 5*q^14*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^14*q⁻¹^4 + 3*q^14*q⁻¹^2*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 4*q^12*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹ + 4*q^12*q⁻¹^8 + q^12*q⁻¹^6*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^12*q⁻¹^6 - 8*q^12*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^12*q⁻¹^4 - 5*q^12*q⁻¹^2*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^12*q⁻¹^2 - 2*q^10*q⁻¹^8 - 4*q^10*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + 4*q^10*q⁻¹^6
-      + 7*q^10*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - 3*q^10*q⁻¹^4 + 5*q^10*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^10*q⁻¹^2 - 2*q^10 - 2*q^8*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q^8*q⁻¹^8 - 2*q^8*q⁻¹^6 - 9*q^8*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 4*q^8*q⁻¹^4 - 5*q^8*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 3*q^8*q⁻¹^2
-      + 3*q^8 - 2*q^6*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^6*q⁻¹^6 + 4*q^6*q⁻¹^4*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^6*q⁻¹^4 + 5*q^6*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 4*q^6*q⁻¹^2 - 3*q^6 - 5*q^4*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q^4*q⁻¹^4 - 3*q^4*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^4*q⁻¹^2 + 4*q^4
-      + 2*q^2*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^2*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q^2*q⁻¹^2 - 2*q^2 - q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2)) * (mul_inv_cancel₀ hq) + (-q^10*q⁻¹^14*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^4
-      + 1)*(q^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2
-      + 1)⁻¹ - 1)*(2*q^10 - 3*q^8 + 3*q^6 - 4*q^4 + 2*q^2 - 2)) * (mul_inv_cancel₀ hn)
-      + (q^10*q⁻¹^14*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^2 + 1)*(q^4 + 1)*(2*q^10 - 3*q^8
-      + 3*q^6 - 4*q^4 + 2*q^2 - 2)) * (mul_inv_cancel₀ this)
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 set_option maxHeartbeats 4000000 in
 theorem mixed2_p2 : B0 q * V1 q =
-    !![(2*q^4 - q^2 + 1) / (q^4*(q^2 + 1)), (q^6 - q^4 + q^2 - 1) / (q^2*(q^2 + 1)), (q^6 - q^4 + q^2 - 1) / (q^2*(q^2 + 1));
-     (1 - q^2) / (q^2*(q^2 + 1)), (-q^4 - 1) / (q^2 + 1), (q^2 - 1) / (q^2 + 1);
-     (1 - q^2) / (q^2*(q^2 + 1)), (q^2 - 1) / (q^2 + 1), (-q^4 - 1) / (q^2 + 1)] := by
+    !![(2*q^4 - q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (q^6 - q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (q^6 - q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1));
+     (1 - q^2) * Ring.inverse (q^2*(q^2 + 1)), (-q^4 - 1) * Ring.inverse (q^2 + 1), (q^2 - 1) * Ring.inverse (q^2 + 1);
+     (1 - q^2) * Ring.inverse (q^2*(q^2 + 1)), (q^2 - 1) * Ring.inverse (q^2 + 1), (-q^4 - 1) * Ring.inverse (q^2 + 1)] := by
   rw [B0_eq hq hn hD, V1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed2_p3 : B0 q * V1 q * B1 q =
-    !![(-q^4 + q^2) / (q^2 + 1), (q^4 + 1) / (q^6*(q^2 + 1)), (q^6 + q^2) / (q^2 + 1);
-     (q^4) / (q^2 + 1), (1) / (q^4*(q^2 + 1)), (-q^6) / (q^2 + 1);
-     (-q^2) / (q^2 + 1), (1) / (q^4*(q^2 + 1)), (-q^2) / (q^2 + 1)] := by
+    !![(-q^4 + q^2) * Ring.inverse (q^2 + 1), (q^4 + 1) * Ring.inverse (q^6*(q^2 + 1)), (q^6 + q^2) * Ring.inverse (q^2 + 1);
+     (q^4) * Ring.inverse (q^2 + 1), (1) * Ring.inverse (q^4*(q^2 + 1)), (-q^6) * Ring.inverse (q^2 + 1);
+     (-q^2) * Ring.inverse (q^2 + 1), (1) * Ring.inverse (q^4*(q^2 + 1)), (-q^2) * Ring.inverse (q^2 + 1)] := by
   rw [mixed2_p2 hq hn hD, B1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed2_p4 : B0 q * V1 q * B1 q * V0 q =
-    !![(q^10 - 3*q^8 + 3*q^6 - 3*q^4 + q^2 - 1) / (q^4*(q^2 + 1)), (q^12 - 2*q^10 + 2*q^8 - 3*q^6 + 2*q^4 - q^2 + 1) / (q^6*(q^2 + 1)), (-q^10 + 2*q^8 - 3*q^6 + 3*q^4 - 2*q^2 + 1) / (q^2*(q^2 + 1));
-     (-q^8 + 2*q^6 - q^4 + q^2 - 1) / (q^2*(q^2 + 1)), (-q^10 + q^8 - q^6 + q^4 - q^2 + 1) / (q^4*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - q^2 + 1) / (q^2 + 1);
-     (q^6 - 2*q^4 + 2*q^2 - 1) / (q^2*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - q^2 + 1) / (q^4*(q^2 + 1)), (-q^6 + q^4 - 2*q^2 + 2) / (q^2 + 1)] := by
+    !![(q^10 - 3*q^8 + 3*q^6 - 3*q^4 + q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (q^12 - 2*q^10 + 2*q^8 - 3*q^6 + 2*q^4 - q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (-q^10 + 2*q^8 - 3*q^6 + 3*q^4 - 2*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1));
+     (-q^8 + 2*q^6 - q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (-q^10 + q^8 - q^6 + q^4 - q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - q^2 + 1) * Ring.inverse (q^2 + 1);
+     (q^6 - 2*q^4 + 2*q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^6 + q^4 - 2*q^2 + 2) * Ring.inverse (q^2 + 1)] := by
   rw [mixed2_p3 hq hn hD, V0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed2_p5 : B0 q * V1 q * B1 q * V0 q * B0 q =
-    !![(q^10 - 3*q^8 + 4*q^6 - 3*q^4 + 2*q^2 - 1) / (q^4*(q^2 + 1)), (q^12 - 2*q^10 + 3*q^8 - 3*q^6 + 3*q^4 - q^2 + 1) / (q^6*(q^2 + 1)), (q^10 - 2*q^8 + 3*q^6 - 4*q^4 + 2*q^2 - 2) / (q^2 + 1);
-     (-q^8 + 2*q^6 - 2*q^4 + q^2 - 1) / (q^2*(q^2 + 1)), (-q^10 + q^8 - 2*q^6 + q^4 - q^2 + 1) / (q^4*(q^2 + 1)), (-q^10 + q^8 - 2*q^6 + 2*q^4 - q^2) / (q^2 + 1);
-     (q^6 - 2*q^4 + 2*q^2 - 2) / (q^2*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - 2*q^2 + 1) / (q^4*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - 2*q^2 + 1) / (q^2 + 1)] := by
+    !![(q^10 - 3*q^8 + 4*q^6 - 3*q^4 + 2*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (q^12 - 2*q^10 + 3*q^8 - 3*q^6 + 3*q^4 - q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (q^10 - 2*q^8 + 3*q^6 - 4*q^4 + 2*q^2 - 2) * Ring.inverse (q^2 + 1);
+     (-q^8 + 2*q^6 - 2*q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (-q^10 + q^8 - 2*q^6 + q^4 - q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^10 + q^8 - 2*q^6 + 2*q^4 - q^2) * Ring.inverse (q^2 + 1);
+     (q^6 - 2*q^4 + 2*q^2 - 2) * Ring.inverse (q^2*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^2 + 1)] := by
   rw [mixed2_p4 hq hn hD, B0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed2_p6 : B0 q * V1 q * B1 q * V0 q * B0 q * V1 q =
-    !![(q^10 - 3*q^8 + 4*q^6 - 4*q^4 + 2*q^2 - 2) / (q^4*(q^2 + 1)), (-q^12 + 2*q^10 - 3*q^8 + 4*q^6 - 3*q^4 + 2*q^2 - 1) / (q^4*(q^2 + 1)), (q^12 - 2*q^10 + 3*q^8 - 4*q^6 + 3*q^4 - 2*q^2 + 1) / (q^2*(q^2 + 1));
-     (-q^8 + 2*q^6 - 2*q^4 + 2*q^2 - 1) / (q^2*(q^2 + 1)), (q^10 - q^8 + 2*q^6 - 2*q^4 + q^2 - 1) / (q^2*(q^2 + 1)), (-q^10 + q^8 - 2*q^6 + 2*q^4 - 2*q^2) / (q^2 + 1);
-     (q^8 - 2*q^6 + 2*q^4 - 2*q^2 + 1) / (q^4*(q^2 + 1)), (-q^8 + q^6 - 2*q^4 + 2*q^2 - 2) / (q^2*(q^2 + 1)), (q^10 - q^8 + 2*q^6 - 2*q^4 + q^2 - 1) / (q^2*(q^2 + 1))] := by
+    !![(q^10 - 3*q^8 + 4*q^6 - 4*q^4 + 2*q^2 - 2) * Ring.inverse (q^4*(q^2 + 1)), (-q^12 + 2*q^10 - 3*q^8 + 4*q^6 - 3*q^4 + 2*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (q^12 - 2*q^10 + 3*q^8 - 4*q^6 + 3*q^4 - 2*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1));
+     (-q^8 + 2*q^6 - 2*q^4 + 2*q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (q^10 - q^8 + 2*q^6 - 2*q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (-q^10 + q^8 - 2*q^6 + 2*q^4 - 2*q^2) * Ring.inverse (q^2 + 1);
+     (q^8 - 2*q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^8 + q^6 - 2*q^4 + 2*q^2 - 2) * Ring.inverse (q^2*(q^2 + 1)), (q^10 - q^8 + 2*q^6 - 2*q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1))] := by
   rw [mixed2_p5 hq hn hD, V1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed2_trace : Matrix.trace (Jb q * mixed2 q * Jb q) =
-    (q^4 + 1)*(q^6 - q^4 - 2) / ((q^4 + q^2 + 1)*q^4*(q^2 + 1)) := by
-  have := D_ne' hD; have := D_ne'' hD
+    (q^4 + 1)*(q^6 - q^4 - 2) * Ring.inverse ((q^4 + q^2 + 1)*q^4*(q^2 + 1)) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have en := Ring.mul_inverse_cancel _ hn
+  have eD := Ring.mul_inverse_cancel _ hD
   unfold mixed2; rw [mixed2_p6 hq hn hD]; unfold Jb
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹^2*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^4 + 1)*(q*q⁻¹
-      + 1)*(q^12*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^10*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^10*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - q^8*q⁻¹^4 - 3*q^6*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^6*q⁻¹^4 - q^6*q⁻¹^2
-      + q^6*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^4*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - 3*q^4*q⁻¹^2*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + q^4*q⁻¹^2 - q^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^2*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q^2*q⁻¹^4 - 2*q^2*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q⁻¹^2 - (q ^ 4 + q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hq) + (-q^4*q⁻¹^8*(q ^ 2
-      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^4 + 1)*(q^6 - q^4 - 2)*(q^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hn)
-      + (q^4*q⁻¹^8*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^2 + 1)*(q^4
-      + 1)*(q^6 - q^4 - 2)) * (mul_inv_cancel₀ this)
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 set_option maxHeartbeats 4000000 in
 theorem mixed3_p2 : V1 q * B0 q =
-    !![(-2*q^6 + 2*q^4 - 3*q^2 + 1) / (q^4*(q^2 + 1)), (q^8 - 2*q^6 + 2*q^4 - 2*q^2 + 1) / (q^4*(q^2 + 1)), (-q^8 + 2*q^6 - 2*q^4 + 2*q^2 - 1) / (q^2*(q^2 + 1));
-     (q^4 - 2*q^2 + 1) / (q^2*(q^2 + 1)), (-q^6 + q^4 - q^2 + 1) / (q^2*(q^2 + 1)), (-2*q^4 + q^2 - 1) / (q^2 + 1);
-     (-q^4 + 2*q^2 - 1) / (q^4*(q^2 + 1)), (-2*q^4 + q^2 - 1) / (q^4*(q^2 + 1)), (-q^6 + q^4 - q^2 + 1) / (q^2*(q^2 + 1))] := by
+    !![(-2*q^6 + 2*q^4 - 3*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (q^8 - 2*q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^8 + 2*q^6 - 2*q^4 + 2*q^2 - 1) * Ring.inverse (q^2*(q^2 + 1));
+     (q^4 - 2*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1)), (-q^6 + q^4 - q^2 + 1) * Ring.inverse (q^2*(q^2 + 1)), (-2*q^4 + q^2 - 1) * Ring.inverse (q^2 + 1);
+     (-q^4 + 2*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (-2*q^4 + q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^6 + q^4 - q^2 + 1) * Ring.inverse (q^2*(q^2 + 1))] := by
   rw [V1_eq hq hn hD, B0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed3_p3 : V1 q * B0 q * V1 q =
-    !![(-2*q^8 + 4*q^6 - 4*q^4 + 3*q^2 - 1) / (q^6*(q^2 + 1)), (-q^10 + 2*q^8 - 4*q^6 + 3*q^4 - 3*q^2 + 1) / (q^4*(q^2 + 1)), (-q^10 + 2*q^8 - 4*q^6 + 3*q^4 - 3*q^2 + 1) / (q^4*(q^2 + 1));
-     (q^6 - 3*q^4 + 2*q^2 - 1) / (q^4*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - 2*q^2 + 1) / (q^2*(q^2 + 1)), (-2*q^6 + 2*q^4 - 2*q^2 + 1) / (q^2*(q^2 + 1));
-     (-q^6 + 3*q^4 - 2*q^2 + 1) / (q^6*(q^2 + 1)), (2*q^6 - 2*q^4 + 2*q^2 - 1) / (q^4*(q^2 + 1)), (-q^8 + q^6 - 2*q^4 + 2*q^2 - 1) / (q^4*(q^2 + 1))] := by
+    !![(-2*q^8 + 4*q^6 - 4*q^4 + 3*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (-q^10 + 2*q^8 - 4*q^6 + 3*q^4 - 3*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^10 + 2*q^8 - 4*q^6 + 3*q^4 - 3*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1));
+     (q^6 - 3*q^4 + 2*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1)), (-2*q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1));
+     (-q^6 + 3*q^4 - 2*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (2*q^6 - 2*q^4 + 2*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^8 + q^6 - 2*q^4 + 2*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1))] := by
   rw [mixed3_p2 hq hn hD, V1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed3_p4 : V1 q * B0 q * V1 q * B1 q =
-    !![(q^6 - 2*q^4 + 2*q^2 - 1) / (q^2 + 1), (2*q^6 - q^4 + 2*q^2 - 1) / (q^8*(q^2 + 1)), (-q^8 + q^6 - 2*q^4 + q^2 - 1) / (q^2 + 1);
-     (-q^6 + q^4 - q^2) / (q^2 + 1), (-q^4 + q^2 - 1) / (q^6*(q^2 + 1)), (q^8 - q^6 - q^2) / (q^2 + 1);
-     (1 - 2*q^2) / (q^2 + 1), (q^4 - q^2 + 1) / (q^8*(q^2 + 1)), (q^4 - q^2 + 1) / (q^2 + 1)] := by
+    !![(q^6 - 2*q^4 + 2*q^2 - 1) * Ring.inverse (q^2 + 1), (2*q^6 - q^4 + 2*q^2 - 1) * Ring.inverse (q^8*(q^2 + 1)), (-q^8 + q^6 - 2*q^4 + q^2 - 1) * Ring.inverse (q^2 + 1);
+     (-q^6 + q^4 - q^2) * Ring.inverse (q^2 + 1), (-q^4 + q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (q^8 - q^6 - q^2) * Ring.inverse (q^2 + 1);
+     (1 - 2*q^2) * Ring.inverse (q^2 + 1), (q^4 - q^2 + 1) * Ring.inverse (q^8*(q^2 + 1)), (q^4 - q^2 + 1) * Ring.inverse (q^2 + 1)] := by
   rw [mixed3_p3 hq hn hD, B1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed3_p5 : V1 q * B0 q * V1 q * B1 q * V0 q =
-    !![(-q^14 + 4*q^12 - 7*q^10 + 9*q^8 - 8*q^6 + 5*q^4 - 3*q^2 + 1) / (q^6*(q^2 + 1)), (-q^16 + 3*q^14 - 5*q^12 + 7*q^10 - 7*q^8 + 7*q^6 - 4*q^4 + 3*q^2 - 1) / (q^8*(q^2 + 1)), (q^14 - 3*q^12 + 6*q^10 - 8*q^8 + 9*q^6 - 6*q^4 + 4*q^2 - 1) / (q^4*(q^2 + 1));
-     (q^12 - 3*q^10 + 4*q^8 - 4*q^6 + 4*q^4 - 2*q^2 + 1) / (q^4*(q^2 + 1)), (q^14 - 2*q^12 + 3*q^10 - 3*q^8 + 4*q^6 - 3*q^4 + 2*q^2 - 1) / (q^6*(q^2 + 1)), (-q^12 + 2*q^10 - 4*q^8 + 4*q^6 - 4*q^4 + 3*q^2 - 1) / (q^2*(q^2 + 1));
-     (2*q^10 - 5*q^8 + 5*q^6 - 4*q^4 + 2*q^2 - 1) / (q^6*(q^2 + 1)), (2*q^12 - 3*q^10 + 4*q^8 - 4*q^6 + 3*q^4 - 2*q^2 + 1) / (q^8*(q^2 + 1)), (-2*q^10 + 3*q^8 - 5*q^6 + 5*q^4 - 3*q^2 + 1) / (q^4*(q^2 + 1))] := by
+    !![(-q^14 + 4*q^12 - 7*q^10 + 9*q^8 - 8*q^6 + 5*q^4 - 3*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (-q^16 + 3*q^14 - 5*q^12 + 7*q^10 - 7*q^8 + 7*q^6 - 4*q^4 + 3*q^2 - 1) * Ring.inverse (q^8*(q^2 + 1)), (q^14 - 3*q^12 + 6*q^10 - 8*q^8 + 9*q^6 - 6*q^4 + 4*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1));
+     (q^12 - 3*q^10 + 4*q^8 - 4*q^6 + 4*q^4 - 2*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (q^14 - 2*q^12 + 3*q^10 - 3*q^8 + 4*q^6 - 3*q^4 + 2*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (-q^12 + 2*q^10 - 4*q^8 + 4*q^6 - 4*q^4 + 3*q^2 - 1) * Ring.inverse (q^2*(q^2 + 1));
+     (2*q^10 - 5*q^8 + 5*q^6 - 4*q^4 + 2*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (2*q^12 - 3*q^10 + 4*q^8 - 4*q^6 + 3*q^4 - 2*q^2 + 1) * Ring.inverse (q^8*(q^2 + 1)), (-2*q^10 + 3*q^8 - 5*q^6 + 5*q^4 - 3*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1))] := by
   rw [mixed3_p4 hq hn hD, V0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed3_p6 : V1 q * B0 q * V1 q * B1 q * V0 q * B0 q =
-    !![(-q^14 + 4*q^12 - 8*q^10 + 10*q^8 - 10*q^6 + 6*q^4 - 4*q^2 + 1) / (q^6*(q^2 + 1)), (-q^16 + 3*q^14 - 6*q^12 + 8*q^10 - 9*q^8 + 8*q^6 - 5*q^4 + 3*q^2 - 1) / (q^8*(q^2 + 1)), (-q^14 + 3*q^12 - 6*q^10 + 9*q^8 - 10*q^6 + 8*q^4 - 5*q^2 + 2) / (q^2*(q^2 + 1));
-     (q^12 - 3*q^10 + 5*q^8 - 5*q^6 + 4*q^4 - 3*q^2 + 1) / (q^4*(q^2 + 1)), (q^14 - 2*q^12 + 4*q^10 - 4*q^8 + 4*q^6 - 4*q^4 + 2*q^2 - 1) / (q^6*(q^2 + 1)), (q^12 - 2*q^10 + 4*q^8 - 5*q^6 + 5*q^4 - 3*q^2 + 2) / (q^2 + 1);
-     (2*q^10 - 5*q^8 + 6*q^6 - 5*q^4 + 3*q^2 - 1) / (q^6*(q^2 + 1)), (2*q^12 - 3*q^10 + 5*q^8 - 5*q^6 + 4*q^4 - 2*q^2 + 1) / (q^8*(q^2 + 1)), (2*q^10 - 3*q^8 + 5*q^6 - 6*q^4 + 4*q^2 - 2) / (q^2*(q^2 + 1))] := by
+    !![(-q^14 + 4*q^12 - 8*q^10 + 10*q^8 - 10*q^6 + 6*q^4 - 4*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (-q^16 + 3*q^14 - 6*q^12 + 8*q^10 - 9*q^8 + 8*q^6 - 5*q^4 + 3*q^2 - 1) * Ring.inverse (q^8*(q^2 + 1)), (-q^14 + 3*q^12 - 6*q^10 + 9*q^8 - 10*q^6 + 8*q^4 - 5*q^2 + 2) * Ring.inverse (q^2*(q^2 + 1));
+     (q^12 - 3*q^10 + 5*q^8 - 5*q^6 + 4*q^4 - 3*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (q^14 - 2*q^12 + 4*q^10 - 4*q^8 + 4*q^6 - 4*q^4 + 2*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (q^12 - 2*q^10 + 4*q^8 - 5*q^6 + 5*q^4 - 3*q^2 + 2) * Ring.inverse (q^2 + 1);
+     (2*q^10 - 5*q^8 + 6*q^6 - 5*q^4 + 3*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (2*q^12 - 3*q^10 + 5*q^8 - 5*q^6 + 4*q^4 - 2*q^2 + 1) * Ring.inverse (q^8*(q^2 + 1)), (2*q^10 - 3*q^8 + 5*q^6 - 6*q^4 + 4*q^2 - 2) * Ring.inverse (q^2*(q^2 + 1))] := by
   rw [mixed3_p5 hq hn hD, B0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed3_trace : Matrix.trace (Jb q * mixed3 q * Jb q) =
-    (q^14 - 2*q^12 + 4*q^10 - 5*q^8 + 3*q^6 - 5*q^4 + q^2 - 1) / ((q^4 + q^2 + 1)*q^4*(q^2 + 1)) := by
-  have := D_ne' hD; have := D_ne'' hD
+    (q^14 - 2*q^12 + 4*q^10 - 5*q^8 + 3*q^6 - 5*q^4 + q^2 - 1) * Ring.inverse ((q^4 + q^2 + 1)*q^4*(q^2 + 1)) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have en := Ring.mul_inverse_cancel _ hn
+  have eD := Ring.mul_inverse_cancel _ hD
   unfold mixed3; rw [mixed3_p6 hq hn hD]; unfold Jb
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹^4*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q*q⁻¹ + 1)*(q^24*q⁻¹^6*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - q^22*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^22*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^20*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^20*q⁻¹^6 - q^20*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q^20*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^20*(q ^ 4 + q ^ 2 + 1)⁻¹ - 3*q^18*q⁻¹^6*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + 2*q^18*q⁻¹^6 + 3*q^18*q⁻¹^4*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^18*q⁻¹^4 - 3*q^18*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^18*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q^16*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ - 4*q^16*q⁻¹^6 - 3*q^16*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q^16*q⁻¹^4 + 7*q^16*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^16*q⁻¹^2 + 4*q^16*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 7*q^14*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^14*q⁻¹^6 + 2*q^14*q⁻¹^4*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 4*q^14*q⁻¹^4 - 8*q^14*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^14*q⁻¹^2 - 5*q^14*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - q^14 - q^12*q⁻¹^6*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^12*q⁻¹^6 - 7*q^12*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^12*q⁻¹^4
-      + 9*q^12*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 4*q^12*q⁻¹^2 + 7*q^12*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q^12 - 5*q^10*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^10*q⁻¹^6 - q^10*q⁻¹^4*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^10*q⁻¹^4 - 14*q^10*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^10*q⁻¹^2 - 7*q^10*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - 4*q^10 - q^8*q⁻¹^6 - 5*q^8*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^8*q⁻¹^4
-      + 5*q^8*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 3*q^8*q⁻¹^2 + 6*q^8*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 5*q^8 - q^6*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^6*q⁻¹^6 - q^6*q⁻¹^4 - 11*q^6*q⁻¹^2*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + 5*q^6*q⁻¹^2 - 6*q^6*(q ^ 4 + q ^ 2 + 1)⁻¹ - 3*q^6 - q^4*q⁻¹^4*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + q^4*q⁻¹^4 + 3*q^4*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^4*q⁻¹^2 + 3*q^4*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + 5*q^4 - 3*q^2*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^2*q⁻¹^2 - 2*q^2*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - q^2 + q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹
-      + 1)) * (mul_inv_cancel₀ hq) + (-q^8*q⁻¹^12*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^4*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹ - 1)*(q^14 - 2*q^12
-      + 4*q^10 - 5*q^8 + 3*q^6 - 5*q^4 + q^2 - 1)) * (mul_inv_cancel₀ hn) + (q^8*q⁻¹^12*(q ^ 2
-      + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^2 + 1)*(q^14 - 2*q^12 + 4*q^10 - 5*q^8 + 3*q^6 - 5*q^4
-      + q^2 - 1)) * (mul_inv_cancel₀ this)
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 set_option maxHeartbeats 4000000 in
 theorem mixed4_p2 : V1 q * B1 q =
-    !![(-q^4 + q^2) / (q^2 + 1), (-q^4 - 1) / (q^4*(q^2 + 1)), (q^6 + q^2) / (q^2 + 1);
-     (q^4) / (q^2 + 1), (-1) / (q^2*(q^2 + 1)), (-q^6) / (q^2 + 1);
-     (1) / (q^2 + 1), (1) / (q^4*(q^2 + 1)), (1) / (q^2 + 1)] := by
+    !![(-q^4 + q^2) * Ring.inverse (q^2 + 1), (-q^4 - 1) * Ring.inverse (q^4*(q^2 + 1)), (q^6 + q^2) * Ring.inverse (q^2 + 1);
+     (q^4) * Ring.inverse (q^2 + 1), (-1) * Ring.inverse (q^2*(q^2 + 1)), (-q^6) * Ring.inverse (q^2 + 1);
+     (1) * Ring.inverse (q^2 + 1), (1) * Ring.inverse (q^4*(q^2 + 1)), (1) * Ring.inverse (q^2 + 1)] := by
   rw [V1_eq hq hn hD, B1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed4_p3 : V1 q * B1 q * V0 q =
-    !![(q^8 - 3*q^6 + 3*q^4 - 2*q^2 + 1) / (q^2*(q^2 + 1)), (q^10 - 2*q^8 + 2*q^6 - 3*q^4 + q^2 - 1) / (q^4*(q^2 + 1)), (-q^8 + 2*q^6 - 3*q^4 + 2*q^2 - 2) / (q^2 + 1);
-     (-q^6 + 2*q^4 - q^2 + 1) / (q^2 + 1), (-q^8 + q^6 - q^4 + q^2 - 1) / (q^2*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - q^2) / (q^2 + 1);
-     (-q^4 + 2*q^2 - 2) / (q^2*(q^2 + 1)), (-q^6 + q^4 - 2*q^2 + 1) / (q^4*(q^2 + 1)), (q^6 - q^4 + 2*q^2 - 1) / (q^2*(q^2 + 1))] := by
+    !![(q^8 - 3*q^6 + 3*q^4 - 2*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1)), (q^10 - 2*q^8 + 2*q^6 - 3*q^4 + q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^8 + 2*q^6 - 3*q^4 + 2*q^2 - 2) * Ring.inverse (q^2 + 1);
+     (-q^6 + 2*q^4 - q^2 + 1) * Ring.inverse (q^2 + 1), (-q^8 + q^6 - q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - q^2) * Ring.inverse (q^2 + 1);
+     (-q^4 + 2*q^2 - 2) * Ring.inverse (q^2*(q^2 + 1)), (-q^6 + q^4 - 2*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (q^6 - q^4 + 2*q^2 - 1) * Ring.inverse (q^2*(q^2 + 1))] := by
   rw [mixed4_p2 hq hn hD, V0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed4_p4 : V1 q * B1 q * V0 q * B0 q =
-    !![(q^8 - 3*q^6 + 4*q^4 - 2*q^2 + 2) / (q^2*(q^2 + 1)), (q^10 - 2*q^8 + 3*q^6 - 3*q^4 + 2*q^2 - 1) / (q^4*(q^2 + 1)), (q^10 - 2*q^8 + 3*q^6 - 3*q^4 + 2*q^2 - 1) / (q^2 + 1);
-     (-q^6 + 2*q^4 - 2*q^2 + 1) / (q^2 + 1), (-q^8 + q^6 - 2*q^4 + q^2 - 1) / (q^2*(q^2 + 1)), (-q^10 + q^8 - 2*q^6 + 2*q^4) / (q^2 + 1);
-     (-q^6 + 2*q^4 - 2*q^2 + 1) / (q^4*(q^2 + 1)), (-q^6 + q^4 - 2*q^2 + 2) / (q^4*(q^2 + 1)), (-q^8 + q^6 - 2*q^4 + q^2 - 1) / (q^2*(q^2 + 1))] := by
+    !![(q^8 - 3*q^6 + 4*q^4 - 2*q^2 + 2) * Ring.inverse (q^2*(q^2 + 1)), (q^10 - 2*q^8 + 3*q^6 - 3*q^4 + 2*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (q^10 - 2*q^8 + 3*q^6 - 3*q^4 + 2*q^2 - 1) * Ring.inverse (q^2 + 1);
+     (-q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^2 + 1), (-q^8 + q^6 - 2*q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (-q^10 + q^8 - 2*q^6 + 2*q^4) * Ring.inverse (q^2 + 1);
+     (-q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^6 + q^4 - 2*q^2 + 2) * Ring.inverse (q^4*(q^2 + 1)), (-q^8 + q^6 - 2*q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1))] := by
   rw [mixed4_p3 hq hn hD, B0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed4_p5 : V1 q * B1 q * V0 q * B0 q * V1 q =
-    !![(q^10 - 3*q^8 + 4*q^6 - 3*q^4 + 2*q^2 - 1) / (q^4*(q^2 + 1)), (-q^10 + 2*q^8 - 3*q^6 + 4*q^4 - 2*q^2 + 2) / (q^2*(q^2 + 1)), (q^12 - 2*q^10 + 3*q^8 - 3*q^6 + 3*q^4 - q^2 + 1) / (q^2*(q^2 + 1));
-     (-q^6 + 2*q^4 - 2*q^2 + 2) / (q^2 + 1), (q^8 - q^6 + 2*q^4 - 2*q^2 + 1) / (q^2 + 1), (-q^10 + q^8 - 2*q^6 + 2*q^4 - q^2) / (q^2 + 1);
-     (-q^8 + 2*q^6 - 2*q^4 + q^2 - 1) / (q^6*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - 2*q^2 + 1) / (q^4*(q^2 + 1)), (-q^10 + q^8 - 2*q^6 + q^4 - q^2 + 1) / (q^4*(q^2 + 1))] := by
+    !![(q^10 - 3*q^8 + 4*q^6 - 3*q^4 + 2*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^10 + 2*q^8 - 3*q^6 + 4*q^4 - 2*q^2 + 2) * Ring.inverse (q^2*(q^2 + 1)), (q^12 - 2*q^10 + 3*q^8 - 3*q^6 + 3*q^4 - q^2 + 1) * Ring.inverse (q^2*(q^2 + 1));
+     (-q^6 + 2*q^4 - 2*q^2 + 2) * Ring.inverse (q^2 + 1), (q^8 - q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^2 + 1), (-q^10 + q^8 - 2*q^6 + 2*q^4 - q^2) * Ring.inverse (q^2 + 1);
+     (-q^8 + 2*q^6 - 2*q^4 + q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^10 + q^8 - 2*q^6 + q^4 - q^2 + 1) * Ring.inverse (q^4*(q^2 + 1))] := by
   rw [mixed4_p4 hq hn hD, V1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed4_p6 : V1 q * B1 q * V0 q * B0 q * V1 q * B0 q =
-    !![(-q^14 + 4*q^12 - 8*q^10 + 10*q^8 - 10*q^6 + 6*q^4 - 4*q^2 + 1) / (q^6*(q^2 + 1)), (-2*q^14 + 5*q^12 - 8*q^10 + 10*q^8 - 9*q^6 + 6*q^4 - 3*q^2 + 1) / (q^6*(q^2 + 1)), (-q^16 + 3*q^14 - 6*q^12 + 8*q^10 - 9*q^8 + 8*q^6 - 5*q^4 + 3*q^2 - 1) / (q^4*(q^2 + 1));
-     (q^10 - 3*q^8 + 5*q^6 - 6*q^4 + 5*q^2 - 2) / (q^2*(q^2 + 1)), (2*q^10 - 3*q^8 + 5*q^6 - 6*q^4 + 4*q^2 - 2) / (q^2*(q^2 + 1)), (q^12 - 2*q^10 + 4*q^8 - 5*q^6 + 5*q^4 - 3*q^2 + 2) / (q^2 + 1);
-     (q^12 - 3*q^10 + 5*q^8 - 5*q^6 + 4*q^4 - 3*q^2 + 1) / (q^8*(q^2 + 1)), (2*q^12 - 3*q^10 + 5*q^8 - 5*q^6 + 4*q^4 - 2*q^2 + 1) / (q^8*(q^2 + 1)), (q^14 - 2*q^12 + 4*q^10 - 4*q^8 + 4*q^6 - 4*q^4 + 2*q^2 - 1) / (q^6*(q^2 + 1))] := by
+    !![(-q^14 + 4*q^12 - 8*q^10 + 10*q^8 - 10*q^6 + 6*q^4 - 4*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (-2*q^14 + 5*q^12 - 8*q^10 + 10*q^8 - 9*q^6 + 6*q^4 - 3*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (-q^16 + 3*q^14 - 6*q^12 + 8*q^10 - 9*q^8 + 8*q^6 - 5*q^4 + 3*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1));
+     (q^10 - 3*q^8 + 5*q^6 - 6*q^4 + 5*q^2 - 2) * Ring.inverse (q^2*(q^2 + 1)), (2*q^10 - 3*q^8 + 5*q^6 - 6*q^4 + 4*q^2 - 2) * Ring.inverse (q^2*(q^2 + 1)), (q^12 - 2*q^10 + 4*q^8 - 5*q^6 + 5*q^4 - 3*q^2 + 2) * Ring.inverse (q^2 + 1);
+     (q^12 - 3*q^10 + 5*q^8 - 5*q^6 + 4*q^4 - 3*q^2 + 1) * Ring.inverse (q^8*(q^2 + 1)), (2*q^12 - 3*q^10 + 5*q^8 - 5*q^6 + 4*q^4 - 2*q^2 + 1) * Ring.inverse (q^8*(q^2 + 1)), (q^14 - 2*q^12 + 4*q^10 - 4*q^8 + 4*q^6 - 4*q^4 + 2*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1))] := by
   rw [mixed4_p5 hq hn hD, B0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed4_trace : Matrix.trace (Jb q * mixed4 q * Jb q) =
-    (q^16 - q^14 + 2*q^12 - 4*q^10 + 3*q^8 - 5*q^6 + 2*q^4 - 3*q^2 + 1) / ((q^4 + q^2 + 1)*q^6*(q^2 + 1)) := by
-  have := D_ne' hD; have := D_ne'' hD
+    (q^16 - q^14 + 2*q^12 - 4*q^10 + 3*q^8 - 5*q^6 + 2*q^4 - 3*q^2 + 1) * Ring.inverse ((q^4 + q^2 + 1)*q^6*(q^2 + 1)) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have en := Ring.mul_inverse_cancel _ hn
+  have eD := Ring.mul_inverse_cancel _ hD
   unfold mixed4; rw [mixed4_p6 hq hn hD]; unfold Jb
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹^2*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q*q⁻¹ + 1)*(q^24*q⁻¹^8*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + q^22*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^20*q⁻¹^8*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^20*q⁻¹^8 + q^20*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^20*q⁻¹^2*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^18*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^18*q⁻¹^8 + 2*q^18*q⁻¹^6*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^18*q⁻¹^6 + q^18*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^16*q⁻¹^8*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^16*q⁻¹^8 - 3*q^16*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^16*q⁻¹^6
-      + 2*q^16*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^16*q⁻¹^4 + 3*q^16*q⁻¹^2*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 6*q^14*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹ + 4*q^14*q⁻¹^8 + q^14*q⁻¹^6*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^14*q⁻¹^6 - 3*q^14*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + q^14*q⁻¹^4 - 2*q^14*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 3*q^14*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^12*q⁻¹^8 - 6*q^12*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + 4*q^12*q⁻¹^6
-      + q^12*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^12*q⁻¹^4 + 3*q^12*q⁻¹^2*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^12*(q ^ 4 + q ^ 2 + 1)⁻¹ - 6*q^10*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 5*q^10*q⁻¹^8 - 3*q^10*q⁻¹^6 - 6*q^10*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 4*q^10*q⁻¹^4 - 4*q^10*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 3*q^10*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^8*q⁻¹^8 - 6*q^8*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^8*q⁻¹^6 - 3*q^8*q⁻¹^4
-      + 3*q^8*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 4*q^8*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^6*q⁻¹^8*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + 3*q^6*q⁻¹^8 - 2*q^6*q⁻¹^6 - 6*q^6*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 5*q^6*q⁻¹^4 - 3*q^6*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 3*q^6*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + q^4*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^4*q⁻¹^8 - 2*q^4*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^4*q⁻¹^6 - 2*q^4*q⁻¹^4 + q^4*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 3*q^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + q^2*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*q⁻¹^6 - 2*q^2*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^2*q⁻¹^4 - 2*q^2*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^2*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - q⁻¹^4 - 2*(q ^ 4 + q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hq)
-      + (-q^6*q⁻¹^12*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^2*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹ - 1)*(q^16 - q^14 + 2*q^12 - 4*q^10 + 3*q^8 - 5*q^6
-      + 2*q^4 - 3*q^2 + 1)) * (mul_inv_cancel₀ hn) + (q^6*q⁻¹^12*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2
-      + 1)⁻¹*(q^2 + 1)*(q^16 - q^14 + 2*q^12 - 4*q^10 + 3*q^8 - 5*q^6 + 2*q^4 - 3*q^2
-      + 1)) * (mul_inv_cancel₀ this)
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 set_option maxHeartbeats 4000000 in
 theorem mixed5_p2 : B1 q * V0 q =
-    !![(q^6 - 3*q^4 + 2*q^2 - 2) / (q^2 + 1), (q^8 - 2*q^6 + 2*q^4 - 2*q^2 + 1) / (q^2*(q^2 + 1)), (-q^8 + 2*q^6 - 2*q^4 + 2*q^2 - 1) / (q^2 + 1);
-     (q^4 - 2*q^2 + 1) / (q^2 + 1), (q^6 - q^4 + q^2 - 1) / (q^2*(q^2 + 1)), (-q^6 + q^4 - 2*q^2) / (q^2 + 1);
-     (-q^4 + 2*q^2 - 1) / (q^2*(q^2 + 1)), (-q^4 + q^2 - 2) / (q^2*(q^2 + 1)), (q^6 - q^4 + q^2 - 1) / (q^2*(q^2 + 1))] := by
+    !![(q^6 - 3*q^4 + 2*q^2 - 2) * Ring.inverse (q^2 + 1), (q^8 - 2*q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1)), (-q^8 + 2*q^6 - 2*q^4 + 2*q^2 - 1) * Ring.inverse (q^2 + 1);
+     (q^4 - 2*q^2 + 1) * Ring.inverse (q^2 + 1), (q^6 - q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (-q^6 + q^4 - 2*q^2) * Ring.inverse (q^2 + 1);
+     (-q^4 + 2*q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (-q^4 + q^2 - 2) * Ring.inverse (q^2*(q^2 + 1)), (q^6 - q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1))] := by
   rw [B1_eq hq hn hD, V0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed5_p3 : B1 q * V0 q * B0 q =
-    !![(q^8 - 3*q^6 + 3*q^4 - 2*q^2 + 1) / (q^2*(q^2 + 1)), (q^8 - 2*q^6 + 3*q^4 - 2*q^2 + 2) / (q^2*(q^2 + 1)), (q^10 - 2*q^8 + 2*q^6 - 3*q^4 + q^2 - 1) / (q^2 + 1);
-     (q^4 - 2*q^2 + 2) / (q^2 + 1), (q^6 - q^4 + 2*q^2 - 1) / (q^2*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - q^2) / (q^2 + 1);
-     (-q^6 + 2*q^4 - q^2 + 1) / (q^4*(q^2 + 1)), (-q^6 + q^4 - 2*q^2 + 1) / (q^4*(q^2 + 1)), (-q^8 + q^6 - q^4 + q^2 - 1) / (q^2*(q^2 + 1))] := by
+    !![(q^8 - 3*q^6 + 3*q^4 - 2*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1)), (q^8 - 2*q^6 + 3*q^4 - 2*q^2 + 2) * Ring.inverse (q^2*(q^2 + 1)), (q^10 - 2*q^8 + 2*q^6 - 3*q^4 + q^2 - 1) * Ring.inverse (q^2 + 1);
+     (q^4 - 2*q^2 + 2) * Ring.inverse (q^2 + 1), (q^6 - q^4 + 2*q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - q^2) * Ring.inverse (q^2 + 1);
+     (-q^6 + 2*q^4 - q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^6 + q^4 - 2*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^8 + q^6 - q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1))] := by
   rw [mixed5_p2 hq hn hD, B0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed5_p4 : B1 q * V0 q * B0 q * V1 q =
-    !![(q^10 - 3*q^8 + 3*q^6 - 3*q^4 + q^2 - 1) / (q^4*(q^2 + 1)), (-q^10 + 2*q^8 - 3*q^6 + 3*q^4 - 2*q^2 + 1) / (q^2*(q^2 + 1)), (q^12 - 2*q^10 + 2*q^8 - 3*q^6 + 2*q^4 - q^2 + 1) / (q^2*(q^2 + 1));
-     (q^6 - 2*q^4 + 2*q^2 - 1) / (q^2*(q^2 + 1)), (-q^6 + q^4 - 2*q^2 + 2) / (q^2 + 1), (q^8 - q^6 + 2*q^4 - q^2 + 1) / (q^2 + 1);
-     (-q^8 + 2*q^6 - q^4 + q^2 - 1) / (q^6*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - q^2 + 1) / (q^4*(q^2 + 1)), (-q^10 + q^8 - q^6 + q^4 - q^2 + 1) / (q^4*(q^2 + 1))] := by
+    !![(q^10 - 3*q^8 + 3*q^6 - 3*q^4 + q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^10 + 2*q^8 - 3*q^6 + 3*q^4 - 2*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1)), (q^12 - 2*q^10 + 2*q^8 - 3*q^6 + 2*q^4 - q^2 + 1) * Ring.inverse (q^2*(q^2 + 1));
+     (q^6 - 2*q^4 + 2*q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (-q^6 + q^4 - 2*q^2 + 2) * Ring.inverse (q^2 + 1), (q^8 - q^6 + 2*q^4 - q^2 + 1) * Ring.inverse (q^2 + 1);
+     (-q^8 + 2*q^6 - q^4 + q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (q^8 - q^6 + 2*q^4 - q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^10 + q^8 - q^6 + q^4 - q^2 + 1) * Ring.inverse (q^4*(q^2 + 1))] := by
   rw [mixed5_p3 hq hn hD, V1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed5_p5 : B1 q * V0 q * B0 q * V1 q * B0 q =
-    !![(-q^14 + 4*q^12 - 7*q^10 + 9*q^8 - 8*q^6 + 5*q^4 - 3*q^2 + 1) / (q^6*(q^2 + 1)), (-2*q^14 + 5*q^12 - 7*q^10 + 9*q^8 - 7*q^6 + 5*q^4 - 2*q^2 + 1) / (q^6*(q^2 + 1)), (-q^16 + 3*q^14 - 5*q^12 + 7*q^10 - 8*q^8 + 6*q^6 - 5*q^4 + 2*q^2 - 1) / (q^4*(q^2 + 1));
-     (-q^10 + 3*q^8 - 5*q^6 + 5*q^4 - 4*q^2 + 1) / (q^4*(q^2 + 1)), (-2*q^10 + 3*q^8 - 5*q^6 + 5*q^4 - 3*q^2 + 1) / (q^4*(q^2 + 1)), (-q^12 + 2*q^10 - 4*q^8 + 4*q^6 - 4*q^4 + 3*q^2 - 1) / (q^2*(q^2 + 1));
-     (q^12 - 3*q^10 + 4*q^8 - 4*q^6 + 3*q^4 - 3*q^2 + 1) / (q^8*(q^2 + 1)), (2*q^12 - 3*q^10 + 4*q^8 - 4*q^6 + 3*q^4 - 2*q^2 + 1) / (q^8*(q^2 + 1)), (q^14 - 2*q^12 + 3*q^10 - 3*q^8 + 4*q^6 - 3*q^4 + 2*q^2 - 1) / (q^6*(q^2 + 1))] := by
+    !![(-q^14 + 4*q^12 - 7*q^10 + 9*q^8 - 8*q^6 + 5*q^4 - 3*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (-2*q^14 + 5*q^12 - 7*q^10 + 9*q^8 - 7*q^6 + 5*q^4 - 2*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (-q^16 + 3*q^14 - 5*q^12 + 7*q^10 - 8*q^8 + 6*q^6 - 5*q^4 + 2*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1));
+     (-q^10 + 3*q^8 - 5*q^6 + 5*q^4 - 4*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-2*q^10 + 3*q^8 - 5*q^6 + 5*q^4 - 3*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^12 + 2*q^10 - 4*q^8 + 4*q^6 - 4*q^4 + 3*q^2 - 1) * Ring.inverse (q^2*(q^2 + 1));
+     (q^12 - 3*q^10 + 4*q^8 - 4*q^6 + 3*q^4 - 3*q^2 + 1) * Ring.inverse (q^8*(q^2 + 1)), (2*q^12 - 3*q^10 + 4*q^8 - 4*q^6 + 3*q^4 - 2*q^2 + 1) * Ring.inverse (q^8*(q^2 + 1)), (q^14 - 2*q^12 + 3*q^10 - 3*q^8 + 4*q^6 - 3*q^4 + 2*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1))] := by
   rw [mixed5_p4 hq hn hD, B0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed5_p6 : B1 q * V0 q * B0 q * V1 q * B0 q * V1 q =
-    !![(-q^16 + 5*q^14 - 10*q^12 + 13*q^10 - 14*q^8 + 10*q^6 - 7*q^4 + 3*q^2 - 1) / (q^8*(q^2 + 1)), (2*q^16 - 6*q^14 + 10*q^12 - 13*q^10 + 13*q^8 - 10*q^6 + 6*q^4 - 3*q^2 + 1) / (q^6*(q^2 + 1)), (-q^18 + 3*q^16 - 6*q^14 + 10*q^12 - 12*q^10 + 12*q^8 - 10*q^6 + 6*q^4 - 3*q^2 + 1) / (q^6*(q^2 + 1));
-     (-q^12 + 4*q^10 - 7*q^8 + 8*q^6 - 7*q^4 + 4*q^2 - 1) / (q^6*(q^2 + 1)), (2*q^12 - 4*q^10 + 7*q^8 - 8*q^6 + 6*q^4 - 4*q^2 + 1) / (q^4*(q^2 + 1)), (-q^14 + 2*q^12 - 5*q^10 + 6*q^8 - 7*q^6 + 6*q^4 - 4*q^2 + 1) / (q^4*(q^2 + 1));
-     (q^14 - 4*q^12 + 6*q^10 - 6*q^8 + 6*q^6 - 5*q^4 + 3*q^2 - 1) / (q^10*(q^2 + 1)), (-2*q^14 + 4*q^12 - 6*q^10 + 6*q^8 - 6*q^6 + 4*q^4 - 3*q^2 + 1) / (q^8*(q^2 + 1)), (q^16 - 2*q^14 + 4*q^12 - 5*q^10 + 6*q^8 - 6*q^6 + 4*q^4 - 3*q^2 + 1) / (q^8*(q^2 + 1))] := by
+    !![(-q^16 + 5*q^14 - 10*q^12 + 13*q^10 - 14*q^8 + 10*q^6 - 7*q^4 + 3*q^2 - 1) * Ring.inverse (q^8*(q^2 + 1)), (2*q^16 - 6*q^14 + 10*q^12 - 13*q^10 + 13*q^8 - 10*q^6 + 6*q^4 - 3*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (-q^18 + 3*q^16 - 6*q^14 + 10*q^12 - 12*q^10 + 12*q^8 - 10*q^6 + 6*q^4 - 3*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1));
+     (-q^12 + 4*q^10 - 7*q^8 + 8*q^6 - 7*q^4 + 4*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (2*q^12 - 4*q^10 + 7*q^8 - 8*q^6 + 6*q^4 - 4*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^14 + 2*q^12 - 5*q^10 + 6*q^8 - 7*q^6 + 6*q^4 - 4*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1));
+     (q^14 - 4*q^12 + 6*q^10 - 6*q^8 + 6*q^6 - 5*q^4 + 3*q^2 - 1) * Ring.inverse (q^10*(q^2 + 1)), (-2*q^14 + 4*q^12 - 6*q^10 + 6*q^8 - 6*q^6 + 4*q^4 - 3*q^2 + 1) * Ring.inverse (q^8*(q^2 + 1)), (q^16 - 2*q^14 + 4*q^12 - 5*q^10 + 6*q^8 - 6*q^6 + 4*q^4 - 3*q^2 + 1) * Ring.inverse (q^8*(q^2 + 1))] := by
   rw [mixed5_p5 hq hn hD, V1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed5_trace : Matrix.trace (Jb q * mixed5 q * Jb q) =
-    (q^4 + 1)*(q^16 - 2*q^12 + 4*q^10 - 5*q^8 + q^6 - 2*q^4 + 2*q^2 - 1) / ((q^4 + q^2 + 1)*q^8*(q^2 + 1)) := by
-  have := D_ne' hD; have := D_ne'' hD
+    (q^4 + 1)*(q^16 - 2*q^12 + 4*q^10 - 5*q^8 + q^6 - 2*q^4 + 2*q^2 - 1) * Ring.inverse ((q^4 + q^2 + 1)*q^8*(q^2 + 1)) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have en := Ring.mul_inverse_cancel _ hn
+  have eD := Ring.mul_inverse_cancel _ hD
   unfold mixed5; rw [mixed5_p6 hq hn hD]; unfold Jb
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹^4*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^4 + 1)*(q*q⁻¹
-      + 1)*(q^26*q⁻¹^10*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^24*q⁻¹^10*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + q^24*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^22*q⁻¹^10*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^22*q⁻¹^10
-      + q^22*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^22*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q^20*q⁻¹^10*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^20*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^20*q⁻¹^8
-      + q^20*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^20*q⁻¹^4*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^18*q⁻¹^10*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^18*q⁻¹^10 + 2*q^18*q⁻¹^8*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^18*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^18*q⁻¹^6 + q^18*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q^18*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 4*q^16*q⁻¹^10 - 3*q^16*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q^16*q⁻¹^8 + 2*q^16*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^16*q⁻¹^4*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^16*q⁻¹^4 - 3*q^16*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 6*q^14*q⁻¹^10*(q ^ 4 + q ^ 2
-      + 1)⁻¹ + 5*q^14*q⁻¹^10 - 4*q^14*q⁻¹^8 - 3*q^14*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^14*q⁻¹^6
-      + 2*q^14*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^14*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^14*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + q^12*q⁻¹^10*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^12*q⁻¹^10 - 6*q^12*q⁻¹^8*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + 5*q^12*q⁻¹^8 - 4*q^12*q⁻¹^6 - 3*q^12*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 2*q^12*q⁻¹^4 - 6*q^12*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^12*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^10*q⁻¹^10*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^10*q⁻¹^10 + q^10*q⁻¹^8*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^10*q⁻¹^8 - 6*q^10*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^10*q⁻¹^6 - 4*q^10*q⁻¹^4
-      + 8*q^10*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 3*q^10*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^8*q⁻¹^10*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - 2*q^8*q⁻¹^10 - q^8*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^8*q⁻¹^8
-      + q^8*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^8*q⁻¹^6 - 6*q^8*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 5*q^8*q⁻¹^4 - 9*q^8*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 3*q^8*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^6*q⁻¹^10*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^6*q⁻¹^10 + q^6*q⁻¹^8*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^6*q⁻¹^8 - q^6*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^6*q⁻¹^6 + q^6*q⁻¹^4*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - q^6*q⁻¹^4 + 5*q^6*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^6*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^4*q⁻¹^8*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*q⁻¹^8 + q^4*q⁻¹^6*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^4*q⁻¹^6 - q^4*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^4*q⁻¹^4 - 5*q^4*q⁻¹^2*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - 3*q^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^2*q⁻¹^6
-      + q^2*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^2*q⁻¹^4 + 4*q^2*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + q⁻¹^4 - q⁻¹^2*(q ^ 4 + q ^ 2
-      + 1)⁻¹)) * (mul_inv_cancel₀ hq) + (-q^8*q⁻¹^16*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^4
-      + 1)*(q^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2
-      + 1)⁻¹ - 1)*(q^16 - 2*q^12 + 4*q^10 - 5*q^8 + q^6 - 2*q^4
-      + 2*q^2 - 1)) * (mul_inv_cancel₀ hn) + (q^8*q⁻¹^16*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2
-      + 1)⁻¹*(q^2 + 1)*(q^4 + 1)*(q^16 - 2*q^12 + 4*q^10 - 5*q^8 + q^6 - 2*q^4
-      + 2*q^2 - 1)) * (mul_inv_cancel₀ this)
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 set_option maxHeartbeats 4000000 in
 theorem mixed6_p2 : B1 q * V0 q =
-    !![(q^6 - 3*q^4 + 2*q^2 - 2) / (q^2 + 1), (q^8 - 2*q^6 + 2*q^4 - 2*q^2 + 1) / (q^2*(q^2 + 1)), (-q^8 + 2*q^6 - 2*q^4 + 2*q^2 - 1) / (q^2 + 1);
-     (q^4 - 2*q^2 + 1) / (q^2 + 1), (q^6 - q^4 + q^2 - 1) / (q^2*(q^2 + 1)), (-q^6 + q^4 - 2*q^2) / (q^2 + 1);
-     (-q^4 + 2*q^2 - 1) / (q^2*(q^2 + 1)), (-q^4 + q^2 - 2) / (q^2*(q^2 + 1)), (q^6 - q^4 + q^2 - 1) / (q^2*(q^2 + 1))] := by
+    !![(q^6 - 3*q^4 + 2*q^2 - 2) * Ring.inverse (q^2 + 1), (q^8 - 2*q^6 + 2*q^4 - 2*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1)), (-q^8 + 2*q^6 - 2*q^4 + 2*q^2 - 1) * Ring.inverse (q^2 + 1);
+     (q^4 - 2*q^2 + 1) * Ring.inverse (q^2 + 1), (q^6 - q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (-q^6 + q^4 - 2*q^2) * Ring.inverse (q^2 + 1);
+     (-q^4 + 2*q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (-q^4 + q^2 - 2) * Ring.inverse (q^2*(q^2 + 1)), (q^6 - q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1))] := by
   rw [B1_eq hq hn hD, V0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed6_p3 : B1 q * V0 q * B1 q =
-    !![(-q^8 + 3*q^6 - 4*q^4 + 4*q^2 - 2) / (q^2 + 1), (q^10 - 3*q^8 + 3*q^6 - 4*q^4 + 2*q^2 - 1) / (q^4*(q^2 + 1)), (q^10 - 3*q^8 + 3*q^6 - 4*q^4 + 2*q^2 - 1) / (q^2 + 1);
-     (-q^6 + 2*q^4 - 3*q^2 + 1) / (q^2 + 1), (q^8 - 2*q^6 + 2*q^4 - q^2 + 1) / (q^4*(q^2 + 1)), (q^8 - 2*q^6 + 2*q^4 - 2*q^2) / (q^2 + 1);
-     (q^6 - 2*q^4 + 3*q^2 - 1) / (q^2*(q^2 + 1)), (-q^6 + 2*q^4 - 2*q^2 + 2) / (q^4*(q^2 + 1)), (-q^8 + 2*q^6 - 2*q^4 + q^2 - 1) / (q^2*(q^2 + 1))] := by
+    !![(-q^8 + 3*q^6 - 4*q^4 + 4*q^2 - 2) * Ring.inverse (q^2 + 1), (q^10 - 3*q^8 + 3*q^6 - 4*q^4 + 2*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (q^10 - 3*q^8 + 3*q^6 - 4*q^4 + 2*q^2 - 1) * Ring.inverse (q^2 + 1);
+     (-q^6 + 2*q^4 - 3*q^2 + 1) * Ring.inverse (q^2 + 1), (q^8 - 2*q^6 + 2*q^4 - q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (q^8 - 2*q^6 + 2*q^4 - 2*q^2) * Ring.inverse (q^2 + 1);
+     (q^6 - 2*q^4 + 3*q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (-q^6 + 2*q^4 - 2*q^2 + 2) * Ring.inverse (q^4*(q^2 + 1)), (-q^8 + 2*q^6 - 2*q^4 + q^2 - 1) * Ring.inverse (q^2*(q^2 + 1))] := by
   rw [mixed6_p2 hq hn hD, B1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed6_p4 : B1 q * V0 q * B1 q * V0 q =
-    !![(q^12 - 5*q^10 + 10*q^8 - 12*q^6 + 12*q^4 - 6*q^2 + 2) / (q^2*(q^2 + 1)), (q^14 - 4*q^12 + 8*q^10 - 11*q^8 + 11*q^6 - 8*q^4 + 4*q^2 - 1) / (q^4*(q^2 + 1)), (-q^14 + 4*q^12 - 8*q^10 + 11*q^8 - 11*q^6 + 8*q^4 - 4*q^2 + 1) / (q^2*(q^2 + 1));
-     (q^10 - 4*q^8 + 7*q^6 - 7*q^4 + 4*q^2 - 1) / (q^2*(q^2 + 1)), (q^12 - 3*q^10 + 6*q^8 - 6*q^6 + 5*q^4 - 2*q^2 + 1) / (q^4*(q^2 + 1)), (-q^10 + 3*q^8 - 6*q^6 + 6*q^4 - 5*q^2 + 3) / (q^2 + 1);
-     (-q^10 + 4*q^8 - 7*q^6 + 7*q^4 - 4*q^2 + 1) / (q^4*(q^2 + 1)), (-q^10 + 3*q^8 - 6*q^6 + 6*q^4 - 5*q^2 + 3) / (q^4*(q^2 + 1)), (q^12 - 3*q^10 + 6*q^8 - 6*q^6 + 5*q^4 - 2*q^2 + 1) / (q^4*(q^2 + 1))] := by
+    !![(q^12 - 5*q^10 + 10*q^8 - 12*q^6 + 12*q^4 - 6*q^2 + 2) * Ring.inverse (q^2*(q^2 + 1)), (q^14 - 4*q^12 + 8*q^10 - 11*q^8 + 11*q^6 - 8*q^4 + 4*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^14 + 4*q^12 - 8*q^10 + 11*q^8 - 11*q^6 + 8*q^4 - 4*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1));
+     (q^10 - 4*q^8 + 7*q^6 - 7*q^4 + 4*q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (q^12 - 3*q^10 + 6*q^8 - 6*q^6 + 5*q^4 - 2*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^10 + 3*q^8 - 6*q^6 + 6*q^4 - 5*q^2 + 3) * Ring.inverse (q^2 + 1);
+     (-q^10 + 4*q^8 - 7*q^6 + 7*q^4 - 4*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^10 + 3*q^8 - 6*q^6 + 6*q^4 - 5*q^2 + 3) * Ring.inverse (q^4*(q^2 + 1)), (q^12 - 3*q^10 + 6*q^8 - 6*q^6 + 5*q^4 - 2*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1))] := by
   rw [mixed6_p3 hq hn hD, V0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed6_p5 : B1 q * V0 q * B1 q * V0 q * B1 q =
-    !![(-q^14 + 5*q^12 - 12*q^10 + 18*q^8 - 20*q^6 + 16*q^4 - 8*q^2 + 2) / (q^2*(q^2 + 1)), (q^16 - 5*q^14 + 11*q^12 - 16*q^10 + 19*q^8 - 15*q^6 + 10*q^4 - 4*q^2 + 1) / (q^6*(q^2 + 1)), (q^16 - 5*q^14 + 11*q^12 - 16*q^10 + 19*q^8 - 15*q^6 + 10*q^4 - 4*q^2 + 1) / (q^2*(q^2 + 1));
-     (-q^12 + 4*q^10 - 9*q^8 + 11*q^6 - 10*q^4 + 5*q^2 - 1) / (q^2*(q^2 + 1)), (q^14 - 4*q^12 + 8*q^10 - 10*q^8 + 9*q^6 - 6*q^4 + 2*q^2 - 1) / (q^6*(q^2 + 1)), (q^12 - 4*q^10 + 8*q^8 - 10*q^6 + 9*q^4 - 6*q^2 + 3) / (q^2 + 1);
-     (q^12 - 4*q^10 + 9*q^8 - 11*q^6 + 10*q^4 - 5*q^2 + 1) / (q^4*(q^2 + 1)), (-q^12 + 4*q^10 - 8*q^8 + 10*q^6 - 9*q^4 + 6*q^2 - 3) / (q^6*(q^2 + 1)), (-q^14 + 4*q^12 - 8*q^10 + 10*q^8 - 9*q^6 + 6*q^4 - 2*q^2 + 1) / (q^4*(q^2 + 1))] := by
+    !![(-q^14 + 5*q^12 - 12*q^10 + 18*q^8 - 20*q^6 + 16*q^4 - 8*q^2 + 2) * Ring.inverse (q^2*(q^2 + 1)), (q^16 - 5*q^14 + 11*q^12 - 16*q^10 + 19*q^8 - 15*q^6 + 10*q^4 - 4*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (q^16 - 5*q^14 + 11*q^12 - 16*q^10 + 19*q^8 - 15*q^6 + 10*q^4 - 4*q^2 + 1) * Ring.inverse (q^2*(q^2 + 1));
+     (-q^12 + 4*q^10 - 9*q^8 + 11*q^6 - 10*q^4 + 5*q^2 - 1) * Ring.inverse (q^2*(q^2 + 1)), (q^14 - 4*q^12 + 8*q^10 - 10*q^8 + 9*q^6 - 6*q^4 + 2*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (q^12 - 4*q^10 + 8*q^8 - 10*q^6 + 9*q^4 - 6*q^2 + 3) * Ring.inverse (q^2 + 1);
+     (q^12 - 4*q^10 + 9*q^8 - 11*q^6 + 10*q^4 - 5*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (-q^12 + 4*q^10 - 8*q^8 + 10*q^6 - 9*q^4 + 6*q^2 - 3) * Ring.inverse (q^6*(q^2 + 1)), (-q^14 + 4*q^12 - 8*q^10 + 10*q^8 - 9*q^6 + 6*q^4 - 2*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1))] := by
   rw [mixed6_p4 hq hn hD, B1_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed6_p6 : B1 q * V0 q * B1 q * V0 q * B1 q * V0 q =
-    !![(q^18 - 7*q^16 + 22*q^14 - 42*q^12 + 58*q^10 - 62*q^8 + 48*q^6 - 28*q^4 + 10*q^2 - 2) / (q^4*(q^2 + 1)), (q^20 - 6*q^18 + 18*q^16 - 35*q^14 + 51*q^12 - 58*q^10 + 51*q^8 - 35*q^6 + 18*q^4 - 6*q^2 + 1) / (q^6*(q^2 + 1)), (-q^20 + 6*q^18 - 18*q^16 + 35*q^14 - 51*q^12 + 58*q^10 - 51*q^8 + 35*q^6 - 18*q^4 + 6*q^2 - 1) / (q^4*(q^2 + 1));
-     (q^16 - 6*q^14 + 17*q^12 - 29*q^10 + 34*q^8 - 29*q^6 + 17*q^4 - 6*q^2 + 1) / (q^4*(q^2 + 1)), (q^18 - 5*q^16 + 14*q^14 - 24*q^12 + 31*q^10 - 29*q^8 + 21*q^6 - 11*q^4 + 3*q^2 - 1) / (q^6*(q^2 + 1)), (-q^16 + 5*q^14 - 14*q^12 + 24*q^10 - 31*q^8 + 29*q^6 - 21*q^4 + 11*q^2 - 4) / (q^2*(q^2 + 1));
-     (-q^16 + 6*q^14 - 17*q^12 + 29*q^10 - 34*q^8 + 29*q^6 - 17*q^4 + 6*q^2 - 1) / (q^6*(q^2 + 1)), (-q^16 + 5*q^14 - 14*q^12 + 24*q^10 - 31*q^8 + 29*q^6 - 21*q^4 + 11*q^2 - 4) / (q^6*(q^2 + 1)), (q^18 - 5*q^16 + 14*q^14 - 24*q^12 + 31*q^10 - 29*q^8 + 21*q^6 - 11*q^4 + 3*q^2 - 1) / (q^6*(q^2 + 1))] := by
+    !![(q^18 - 7*q^16 + 22*q^14 - 42*q^12 + 58*q^10 - 62*q^8 + 48*q^6 - 28*q^4 + 10*q^2 - 2) * Ring.inverse (q^4*(q^2 + 1)), (q^20 - 6*q^18 + 18*q^16 - 35*q^14 + 51*q^12 - 58*q^10 + 51*q^8 - 35*q^6 + 18*q^4 - 6*q^2 + 1) * Ring.inverse (q^6*(q^2 + 1)), (-q^20 + 6*q^18 - 18*q^16 + 35*q^14 - 51*q^12 + 58*q^10 - 51*q^8 + 35*q^6 - 18*q^4 + 6*q^2 - 1) * Ring.inverse (q^4*(q^2 + 1));
+     (q^16 - 6*q^14 + 17*q^12 - 29*q^10 + 34*q^8 - 29*q^6 + 17*q^4 - 6*q^2 + 1) * Ring.inverse (q^4*(q^2 + 1)), (q^18 - 5*q^16 + 14*q^14 - 24*q^12 + 31*q^10 - 29*q^8 + 21*q^6 - 11*q^4 + 3*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (-q^16 + 5*q^14 - 14*q^12 + 24*q^10 - 31*q^8 + 29*q^6 - 21*q^4 + 11*q^2 - 4) * Ring.inverse (q^2*(q^2 + 1));
+     (-q^16 + 6*q^14 - 17*q^12 + 29*q^10 - 34*q^8 + 29*q^6 - 17*q^4 + 6*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1)), (-q^16 + 5*q^14 - 14*q^12 + 24*q^10 - 31*q^8 + 29*q^6 - 21*q^4 + 11*q^2 - 4) * Ring.inverse (q^6*(q^2 + 1)), (q^18 - 5*q^16 + 14*q^14 - 24*q^12 + 31*q^10 - 29*q^8 + 21*q^6 - 11*q^4 + 3*q^2 - 1) * Ring.inverse (q^6*(q^2 + 1))] := by
   rw [mixed6_p5 hq hn hD, V0_eq hq hn hD]; mat3
 
 set_option maxHeartbeats 4000000 in
 theorem mixed6_trace : Matrix.trace (Jb q * mixed6 q * Jb q) =
-    (q^4 + 1)*(q^18 - 5*q^16 + 11*q^14 - 13*q^12 + 13*q^10 - 13*q^8 + 8*q^6 - 4*q^4 + q^2 - 1) / ((q^4 + q^2 + 1)*q^4*(q^2 + 1)) := by
-  have := D_ne' hD; have := D_ne'' hD
+    (q^4 + 1)*(q^18 - 5*q^16 + 11*q^14 - 13*q^12 + 13*q^10 - 13*q^8 + 8*q^6 - 4*q^4 + q^2 - 1) * Ring.inverse ((q^4 + q^2 + 1)*q^4*(q^2 + 1)) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have en := Ring.mul_inverse_cancel _ hn
+  have eD := Ring.mul_inverse_cancel _ hD
   unfold mixed6; rw [mixed6_p6 hq hn hD]; unfold Jb
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹^4*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^4 + 1)*(q*q⁻¹
-      + 1)*(q^26*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - 4*q^24*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + q^24*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 7*q^22*q⁻¹^4*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^22*q⁻¹^4 - 4*q^22*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^22*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 7*q^20*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^20*q⁻¹^4 + 7*q^20*q⁻¹^2*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^20*q⁻¹^2 - 5*q^20*(q ^ 4 + q ^ 2 + 1)⁻¹ + 11*q^18*q⁻¹^4*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 11*q^18*q⁻¹^4 - 7*q^18*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^18*q⁻¹^2 + 11*q^18*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - q^18 - 13*q^16*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + 13*q^16*q⁻¹^4
-      + 11*q^16*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 11*q^16*q⁻¹^2 - 15*q^16*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 5*q^16 + 8*q^14*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - 13*q^14*q⁻¹^4 - 13*q^14*q⁻¹^2*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + 13*q^14*q⁻¹^2 + 20*q^14*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 11*q^14 - 9*q^12*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + 13*q^12*q⁻¹^4 + 8*q^12*q⁻¹^2*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - 13*q^12*q⁻¹^2 - 24*q^12*(q ^ 4 + q ^ 2 + 1)⁻¹ + 13*q^12
-      + 5*q^10*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹ - 8*q^10*q⁻¹^4 - 9*q^10*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 13*q^10*q⁻¹^2 + 20*q^10*(q ^ 4 + q ^ 2 + 1)⁻¹ - 13*q^10 - 4*q^8*q⁻¹^4*(q ^ 4 + q ^ 2
-      + 1)⁻¹ + 4*q^8*q⁻¹^4 + 5*q^8*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 8*q^8*q⁻¹^2 - 20*q^8*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + 13*q^8 - q^6*q⁻¹^4 - 4*q^6*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 4*q^6*q⁻¹^2
-      + 12*q^6*(q ^ 4 + q ^ 2 + 1)⁻¹ - 8*q^6 - q^4*q⁻¹^4*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + q^4*q⁻¹^4 - q^4*q⁻¹^2 - 8*q^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + 4*q^4 - q^2*q⁻¹^2*(q ^ 4 + q ^ 2
-      + 1)⁻¹ + q^2*q⁻¹^2 + 3*q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2 - (q ^ 4 + q ^ 2 + 1)⁻¹
-      + 1)) * (mul_inv_cancel₀ hq) + (-q^6*q⁻¹^10*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^4
-      + 1)*(q^4*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2
-      + 1)⁻¹ - 1)*(q^18 - 5*q^16 + 11*q^14 - 13*q^12 + 13*q^10 - 13*q^8 + 8*q^6 - 4*q^4
-      + q^2 - 1)) * (mul_inv_cancel₀ hn) + (q^6*q⁻¹^10*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^2
-      + 1)*(q^4 + 1)*(q^18 - 5*q^16 + 11*q^14 - 13*q^12 + 13*q^10 - 13*q^8 + 8*q^6 - 4*q^4
-      + q^2 - 1)) * (mul_inv_cancel₀ this)
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 end
 end Generic
 
