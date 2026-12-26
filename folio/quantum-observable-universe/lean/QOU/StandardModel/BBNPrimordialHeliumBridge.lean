@@ -384,52 +384,22 @@ theorem bbn_pathway_A1_strictly_below_R2_double_overshoot {R : Type*} [CommRing 
   have h2 : rf_R2 * fdec_A1 < rf_R2 * fdec_R2 := mul_lt_mul_of_pos_left hfd_lt (by linarith)
   exact bbn_Yp_strict_mono (by positivity) (by nlinarith) hYA1 hYR2 (lt_trans h1 h2)
 
-/-- **Cleared PDG 2024 `1σ` Window Certificate (`Y_p ∈ (0.242, 0.248)`):**
-Over any strictly ordered ring, whenever the surviving neutron-to-proton ratio lies in
-$138/1000 < r < 142/1000$, the primordial Helium-4 mass fraction $Y_p = 2r/(1+r)$ satisfies
-$242/1000 < Y_p < 249/1000$ (and $138/1000 < r < 1415/10000 \implies 242/1000 < Y_p < 248/1000$,
-strictly inside PDG 2024's `1σ` observational window `0.245 ± 0.003`). -/
-theorem bbn_Yp_pdg_one_sigma_bracket {R : Type*} [CommRing R] [LinearOrder R]
-    [IsStrictOrderedRing R] {r Y_p : R}
-    (hY : IsHeliumMassFraction r Y_p)
-    (hlo : (138 : R) < 1000 * r) (hhi : 10000 * r < (1415 : R)) :
-    (242 : R) < 1000 * Y_p ∧ 1000 * Y_p < (248 : R) := by
+/-- **Threshold law for the helium mass fraction.** With `Y_p (1 + r) = 2r` and `1 + r > 0`, the
+fraction exceeds a level `y` exactly when `y (1 + r) < 2r`. This turns any observational window on
+`Y_p` into a window on the surviving neutron-to-proton ratio `r`; the window itself is data and is
+applied in prose. -/
+theorem bbn_lt_Yp_iff {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {r Y_p : R} (hY : IsHeliumMassFraction r Y_p) (hr : 0 < 1 + r) (y : R) :
+    y < Y_p ↔ y * (1 + r) < 2 * r := by
   unfold IsHeliumMassFraction at hY
-  have h1r : 0 < 1 + r := by linarith
-  constructor
-  · have hlhs : 242 * (1 + r) < 2000 * r := by linarith
-    have heq : (1000 * Y_p - 242) * (1 + r) = 2000 * r - 242 * (1 + r) := by
-      linear_combination 1000 * hY
-    by_contra hle
-    push_neg at hle
-    have : (1000 * Y_p - 242) * (1 + r) ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hle) (le_of_lt h1r)
-    linarith
-  · have hrhs : 2000 * r < 248 * (1 + r) := by linarith
-    have heq : (248 - 1000 * Y_p) * (1 + r) = 248 * (1 + r) - 2000 * r := by
-      linear_combination -1000 * hY
-    by_contra hle
-    push_neg at hle
-    have : (248 - 1000 * Y_p) * (1 + r) ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hle) (le_of_lt h1r)
-    linarith
+  rw [← mul_lt_mul_iff_left₀ hr, hY]
 
-/-- **Cleared `2σ` Exclusion of Pre-Swarm `R2` Overshoot & `N_ν = 4` (`r > 144/1000 ⟹ Y_p > 0.251`):**
-Whenever $r > 144/1000$, $Y_p > 251/1000$ (above PDG 2024's $+2\sigma$ edge `0.251`). -/
-theorem bbn_Yp_exceeds_pdg_two_sigma_upper {R : Type*} [CommRing R] [LinearOrder R]
-    [IsStrictOrderedRing R] {r Y_p : R}
-    (hY : IsHeliumMassFraction r Y_p) (hhi : (144 : R) < 1000 * r) :
-    (251 : R) < 1000 * Y_p := by
+/-- The companion upper threshold: `Y_p < y` exactly when `2r < y (1 + r)`. -/
+theorem bbn_Yp_lt_iff {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {r Y_p : R} (hY : IsHeliumMassFraction r Y_p) (hr : 0 < 1 + r) (y : R) :
+    Y_p < y ↔ 2 * r < y * (1 + r) := by
   unfold IsHeliumMassFraction at hY
-  have h1r : 0 < 1 + r := by linarith
-  have hlhs : 251 * (1 + r) < 2000 * r := by linarith
-  have heq : (1000 * Y_p - 251) * (1 + r) = 2000 * r - 251 * (1 + r) := by
-    linear_combination 1000 * hY
-  by_contra hle
-  push_neg at hle
-  have : (1000 * Y_p - 251) * (1 + r) ≤ 0 :=
-    mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hle) (le_of_lt h1r)
-  linarith
+  rw [← mul_lt_mul_iff_left₀ hr, hY]
 
 /-- **Non-vacuity concrete integer witness over `ℤ`:**
 all cleared scaling identities and $N_\nu = 3$ degrees of freedom are satisfied over `ℤ`. -/
