@@ -116,6 +116,38 @@ def solve_form_b_alpha_inv(q_val: mp.mpf) -> mp.mpf:
         return +(one / a)
 
 
+def solve_form_c_alpha_inv(q_val: mp.mpf) -> mp.mpf:
+    """Solve the canonical Form C cubic for `alpha_EM^{-1}(q)` at 85 dps (owner card 2026-12-15;
+    alpha consumers moved from Form B to Form C on owner tap "All four now", 2026-12-26):
+    (c2 - H h^2) a^3 + H a^2 + T a - 1 = 0, c2 = H (zeta(3) - Li_3(q^-2)) / (8 pi).
+    Conditional on AlphaEmTwoLoopBlochSchwingerClass (bean qou-l4t2)."""
+    with mp.workdps(85):
+        q = +mp.mpf(q_val)
+        one = mp.mpf(1)
+        two = mp.mpf(2)
+        three = mp.mpf(3)
+        four = mp.mpf(4)
+        eight = mp.mpf(8)
+        h = q - one / q
+        h2 = h * h
+        two_q = q + one / q
+        q9 = (q ** 9 - q ** (-9)) / h
+        q10 = (q ** 10 - q ** (-10)) / h
+        t_term = q * q9 * q10 + two / (three * mp.pi)
+        h_term = two_q / (eight * mp.pi)
+        c2 = h_term * (mp.zeta(3) - mp.polylog(3, q ** (-2))) / (eight * mp.pi)
+        c3 = c2 - h_term * h2
+        a = (-t_term + mp.sqrt(t_term * t_term + four * h_term)) / (two * h_term)
+        for _ in range(40):
+            fa = c3 * (a ** 3) + h_term * (a ** 2) + t_term * a - one
+            dfa = three * c3 * (a ** 2) + two * h_term * a + t_term
+            da = fa / dfa
+            a -= da
+            if abs(da) < mp.mpf(10) ** (-82):
+                break
+        return +(one / a)
+
+
 def load_ame2020(path: Path) -> dict[tuple[int, int], dict[str, str]]:
     """Load vendored AME2020 entries with `parse_float=str` (zero float64)."""
     raw = json.loads(path.read_text(encoding="utf-8"), parse_float=str)
@@ -273,7 +305,7 @@ def main() -> int:
         u_mev = codata("atomic mass constant energy equivalent in mev").value
         m_pi_pm_mev = +mp.mpf(str(M_PI_PM_MEV_VALIDATION))
 
-        alpha_q_inv = solve_form_b_alpha_inv(q0)
+        alpha_q_inv = solve_form_c_alpha_inv(q0)
         alpha_q = one / alpha_q_inv
 
         r_pi_fm = hbar_c_mev_fm / m_pi_pm_mev
@@ -589,7 +621,7 @@ def main() -> int:
         wb.add_parameter("hbar_q0", fmt(hbar_q0, dps=OUT_DPS))
         wb.add_parameter("two_q0", fmt(two_q0, dps=OUT_DPS))
         wb.add_parameter("markov_z_q0", fmt(z_markov, dps=OUT_DPS))
-        wb.add_parameter("alpha_EM_inv_FormB", fmt(alpha_q_inv, dps=OUT_DPS))
+        wb.add_parameter("alpha_EM_inv_FormC", fmt(alpha_q_inv, dps=OUT_DPS))
         wb.add_parameter("hbar_c_MeV_fm", fmt(hbar_c_mev_fm, dps=OUT_DPS))
         wb.add_parameter("r_pi_fm", fmt(r_pi_fm, dps=OUT_DPS))
         wb.add_parameter("r0_FCC_fm", fmt(r0_fcc_fm, dps=OUT_DPS))

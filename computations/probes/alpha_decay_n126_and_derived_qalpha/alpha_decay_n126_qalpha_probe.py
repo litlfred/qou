@@ -93,6 +93,36 @@ def solve_form_b_alpha_inv(q_val: mp.mpf) -> mp.mpf:
         return one / a
 
 
+def solve_form_c_alpha_inv(q_val: mp.mpf) -> mp.mpf:
+    """Canonical Form C cubic for `alpha_EM^{-1}(q)` at 85 dps (owner card 2026-12-15; consumers
+    moved from Form B on owner tap "All four now", 2026-12-26). Conditional on
+    AlphaEmTwoLoopBlochSchwingerClass (bean qou-l4t2):
+    (c2 - H h^2) a^3 + H a^2 + T a - 1 = 0, c2 = H (zeta(3) - Li_3(q^-2)) / (8 pi)."""
+    with mp.workdps(85):
+        q = mp.mpf(q_val)
+        one = mp.mpf(1)
+        h = q - one / q
+        h2 = h * h
+        two_q = q + one / q
+        q9 = (q ** 9 - q ** (-9)) / h
+        q10 = (q ** 10 - q ** (-10)) / h
+        t_term = q * q9 * q10 + mp.mpf(2) / (mp.mpf(3) * mp.pi)
+        h_term = two_q / (mp.mpf(8) * mp.pi)
+        c2 = h_term * (mp.zeta(3) - mp.polylog(3, q ** (-2))) / (mp.mpf(8) * mp.pi)
+        c3 = c2 - h_term * h2
+        a = (-t_term + mp.sqrt(t_term * t_term + mp.mpf(4) * h_term)) / (
+            mp.mpf(2) * h_term
+        )
+        for _ in range(35):
+            fa = c3 * (a ** 3) + h_term * (a ** 2) + t_term * a - one
+            dfa = mp.mpf(3) * c3 * (a ** 2) + mp.mpf(2) * h_term * a + t_term
+            da = fa / dfa
+            a -= da
+            if abs(da) < mp.mpf(10) ** (-80):
+                break
+        return one / a
+
+
 def load_ame2020_by_za(path: Path) -> dict[tuple[int, int], dict[str, str]]:
     """Load AME2020 entries with `parse_float=str` so zero Python floats are built."""
     raw = json.loads(path.read_text(encoding="utf-8"), parse_float=str)
@@ -256,7 +286,7 @@ def main() -> int:
         m_n_mev = codata("neutron mass energy equivalent in mev").value
         u_mev = codata("atomic mass constant energy equivalent in mev").value
 
-        alpha_q_inv = solve_form_b_alpha_inv(q0)
+        alpha_q_inv = solve_form_c_alpha_inv(q0)
         alpha_q = one / alpha_q_inv
         hbar_q = one - one / q0
         e0_mev = m_e_mev / (q0 * (q0 - one))
@@ -584,7 +614,7 @@ def main() -> int:
         wb.add_parameter("q0_pin", "proton (qou_substrate.constants.q_at)")
         wb.add_parameter("work_dps", WORK_DPS)
         wb.add_parameter("output_dps", OUT_DPS)
-        wb.add_parameter("alpha_EM_inv_FormB", fmt(alpha_q_inv, dps=OUT_DPS))
+        wb.add_parameter("alpha_EM_inv_FormC", fmt(alpha_q_inv, dps=OUT_DPS))
         wb.add_parameter("r_pi_CAL3_fm", fmt(r_pi_fm, dps=OUT_DPS))
         wb.add_parameter("r0_FCC_fm", fmt(r0_fcc_fm, dps=OUT_DPS))
         wb.add_parameter("E0_MeV", fmt(e0_mev, dps=OUT_DPS))

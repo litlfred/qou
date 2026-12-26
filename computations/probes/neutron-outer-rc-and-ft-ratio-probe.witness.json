@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T20:01:36.475016+00:00",
-  "commitSha": "4f6ea5f98b79c823b7edfd7e208f8acc3df63fce",
+  "computedAt": "2026-12-26T12:43:51.055889+00:00",
+  "commitSha": "ebdca4c9b2bacba87e49097960abe22a8dfd60b3",
   "assertions": [
     {
       "name": "outer_correction_reproduces_cms2019_eq17",
@@ -14,27 +14,27 @@
     },
     {
       "name": "outer_correction_linear_in_alpha",
-      "computed": "1.000000000369532198146982",
-      "expected": "1.000000000369532198146982",
+      "computed": "1.000000000028418559659026",
+      "expected": "1.000000000028418559659026",
       "passed": true,
       "tolerance": "1e-30",
       "source": "NeutronOuterRadiativeCorrection.dressing_ratio (fixed kinematics, linear in alpha)"
     },
     {
       "name": "lifetime_with_outer_divides_by_one_plus_delta",
-      "computed": "929.8261722997528621320164",
-      "expected": "929.8261722997528621320164",
+      "computed": "929.8175310108682852894497",
+      "expected": "929.8175310108682852894497",
       "passed": true,
       "tolerance": "1e-30",
       "source": "NeutronOuterRadiativeCorrection.lifetime_with_outer"
     }
   ],
   "allPassed": true,
-  "durationMs": 343,
+  "durationMs": 50,
   "computation": "neutron-outer-rc-and-ft-ratio-probe",
   "scriptFile": "neutron_outer_rc_and_ft_ratio_probe.py",
-  "scriptHash": "a230671d4f43",
-  "scriptCommitSha": "4f6ea5f98b79c823b7edfd7e208f8acc3df63fce",
+  "scriptHash": "a811547718e9",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 40,
     "output_dps": 40,
@@ -44,10 +44,8 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
-    "sympy": "1.14.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
@@ -70,35 +68,35 @@
       "gbar": "12.9455281296179964324101346729",
       "delta_out_codata_alpha": "0.0150350623568176699593341253223",
       "delta_out_cms2019_eq17": "0.015035",
-      "alpha_inv_model_form_b": "137.035999126950912420172700496",
-      "delta_out_model": "0.0150350623623736096013259037814",
+      "alpha_inv_model_form_c": "137.035999173695760684870828882",
+      "delta_out_model": "0.0150350623572449447758985295529",
       "status": "Conditional on OuterRadiativeDressingClass (no instance)"
     },
     "tau_n_with_outer": {
-      "tau_n_fC_s": "929.826172299752862132016418505",
-      "tau_n_fC_outer_s": "916.053254491222035948734822471",
+      "tau_n_fC_s": "929.817531010868285289449691409",
+      "tau_n_fC_outer_s": "916.044741204827397682030876968",
       "tau_n_pdg2024_s": "878.4",
-      "rel_err_before": "0.058545278119",
-      "rel_err_after": "0.0428657268798",
-      "z_pull_after": "75.3065089824"
+      "rel_err_before": "0.0585354405861",
+      "rel_err_after": "0.0428560350692",
+      "z_pull_after": "75.2894824097"
     },
     "tau_n_miss_attribution": {
       "factor_Vud_sq_exp_over_model": "0.989142256658713",
       "factor_axial_lambda_over_model": "1.02772048071768",
-      "factor_outer": "1.01503506236237",
+      "factor_outer": "1.01503506235724",
       "factor_inner_DeltaRV_literature": "1.02467",
-      "product_of_factors": "1.05730146140108",
-      "tau_fC_over_tau_exp": "1.05854527811903",
-      "unattributed_residual": "1.00117640688427",
+      "product_of_factors": "1.05730146139574",
+      "tau_fC_over_tau_exp": "1.05853544058614",
+      "unattributed_residual": "1.00116710251093",
       "note": "Inner Delta_R^V = 0.02467 is a literature number on the comparison side; it is not derived in the corpus (research bean for the B3(C) gamma-W box)."
     },
     "tau_n_over_Ft_ratio": {
       "Ft_hardy_towner_2020_s": "3072.24",
       "f_n": "1.6887",
-      "one_plus_3lambda2_data": "5.88753902840996",
-      "lambda_eff_data": "1.27639322943075",
+      "one_plus_3lambda2_data": "5.88753902843971",
+      "lambda_eff_data": "1.27639322943463",
       "one_plus_3g2_model": "5.72133726078312",
-      "rel_err_model_vs_data": "-0.0282294124633",
+      "rel_err_model_vs_data": "-0.0282294124682",
       "data_rel_unc": "0.000828621",
       "z_pull": "-34.067956",
       "note": "Free of |V_ud| and Delta_R^V by rate_ratio_eq; delta_RC^lambda is not removed, so this compares to the physical lambda, not to lattice g_A."

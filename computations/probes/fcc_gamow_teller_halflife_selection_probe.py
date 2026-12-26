@@ -25,7 +25,7 @@ formalized in `QOU/Nuclear/FccGamowTellerSelection.lean`:
 
 3. **Zero-Fit Conditional Nuclear Beta Half-Lives & Superallowed `Ft(0+ -> 0+)` (`85-dps`)**:
    - Uses Bring-Schwinger fixed-point `G_F(q_0)`, unitary Cayley `|V_ud(q_0)|`, reflection-depleted
-     `g_A^(0)(q_0)`, Form-B `alpha_EM(q_0)`, and canonical FCC nuclear radius `r_0^FCC = 1.17206 fm`:
+     `g_A^(0)(q_0)`, Form-C `alpha_EM(q_0)`, and canonical FCC nuclear radius `r_0^FCC = 1.17206 fm`:
        * Superallowed `Ft(0+ -> 0+)` (`|M_F|^2 = 2`): `3113.46 s` vs Hardy-Towner `3072.27 +/- 0.72 s`
          (`+1.34%` / `+0.0058 dex`).
        * `3H -> 3He` (`mirrorHalf`, `18.59202 keV`): `3.7712e8 s` vs `3.8878e8 s` (`-3.00%` / `-0.0132 dex`).
@@ -340,7 +340,7 @@ def main() -> int:
     l_bond_fm = (three / two) * r_pi_fm
     r0_fcc_fm = mp.cbrt(three / (four * pi * mp.sqrt(two))) * l_bond_fm
 
-    # Derived proton mass, closed-form Bring-Schwinger G_F, Form-B alpha_EM, g_A^(0), and |V_ud|:
+    # Derived proton mass, closed-form Bring-Schwinger G_F, Form-C alpha_EM, g_A^(0), and |V_ud|:
     mp_pred_mev = +mp.mpf(canonical_mass.proton_mass_mev())
     set_compute_dps(work_dps)
     ew_bare_tree = q0 * q4 * q6 * q8
@@ -355,9 +355,13 @@ def main() -> int:
     g_f_pred_mev_m2 = one / (mp.sqrt(two) * (v_weak_mev ** 2))
 
     t_em = q0 * q9 * q10 + two / (three * pi)
-    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
+    # Canonical Form C alpha cubic (owner card 2026-12-15; consumers moved from Form B on owner tap
+    # "All four now", 2026-12-26): (H h^2 - c2) a^3 - H a^2 - T a + 1 = 0 with
+    # c2 = H (zeta(3) - Li_3(q^-2)) / (8 pi), h = q - 1/q. Conditional on AlphaEmTwoLoopBlochSchwingerClass.
+    q_sub = one / (1 - hbar_q)
+    c2_formc = h_hab * (mp.zeta(3) - mp.polylog(3, q_sub ** (-2))) / (eight * pi)
     alpha_em = solve_real_cubic_closed_form(
-        (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab - c2_formc, -h_hab, -t_em, one, two / t_em
     )
 
     g_a_zero = (five / three) * (q3 / (q2 ** 2))
