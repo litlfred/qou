@@ -3,6 +3,9 @@ import MathlibExt.DGBimodule.FiniteLift
 import MathlibExt.DGBimodule.InjectiveHom
 import MathlibExt.DGBimodule.ReesSetup
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Complexes with one action
 

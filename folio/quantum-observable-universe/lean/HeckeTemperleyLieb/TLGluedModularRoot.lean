@@ -165,6 +165,7 @@ theorem exists_isModularCategory (hk : 1 ≤ k) :
   haveI : CharZero (CyclotomicField (8 * (k + 2)) ℚ) :=
     charZero_of_injective_algebraMap (algebraMap ℚ _).injective
   set F := CyclotomicField (8 * (k + 2)) ℚ
+  haveI : IsCyclotomicExtension {8 * (k + 2)} ℚ F := CyclotomicField.isCyclotomicExtension _ ℚ
   set η : F := IsCyclotomicExtension.zeta (8 * (k + 2)) ℚ F
   have hη : IsPrimitiveRoot η (8 * (k + 2)) := IsCyclotomicExtension.zeta_spec _ _ _
   have hhalf : η ^ (4 * (k + 2)) = -1 := by
@@ -182,7 +183,8 @@ theorem exists_isModularCategory (hk : 1 ≤ k) :
     rw [e]
     exact hη.pow (by omega) (by ring)
   have hℓ : IsUnit (2 * ((k : F) + 2)) := by
-    have : (2 * ((k : F) + 2)) = ((2 * (k + 2) : ℕ) : F) := by push_cast; ring
+    have : (2 * ((k : F) + 2)) = ((2 * (k + 2) : ℕ) : F) := by
+      rw [Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat]
     rw [this]; exact (Nat.cast_ne_zero.2 (by omega)).isUnit
   have hδ0 : A ^ 2 + Ring.inverse A ^ 2 ≠ 0 := by
     have := (qint_of_isPrimitiveRoot hA hζ hℓ).1 1 hk

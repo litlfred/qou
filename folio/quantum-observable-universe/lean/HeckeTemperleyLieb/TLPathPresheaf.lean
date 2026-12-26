@@ -178,7 +178,7 @@ noncomputable def cocone : LinCocone T hε (SingleObj (Module.End K (IPath A →
   Φ N a b :=
     { toFun := fun φ => (op (lvl H N a b φ) : (Module.End K (IPath A → K))ᵐᵒᵖ)
       map_add' := fun φ ψ => by
-        unfold lvl; rw [actQ_add, mul_add, add_mul, op_add]
+        unfold lvl; rw [actQ_add, mul_add, add_mul, MulOpposite.op_add]
       map_smul' := fun r φ => by
         unfold lvl; rw [actQ_smul, mul_smul_comm, smul_mul_assoc, op_smul]; rfl }
   Φ_id N a ha hp := by

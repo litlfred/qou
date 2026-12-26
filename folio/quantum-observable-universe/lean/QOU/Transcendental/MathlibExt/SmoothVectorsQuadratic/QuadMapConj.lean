@@ -22,7 +22,6 @@ theorem quad_map_conj (g : Aˣ) (t : A ⊗[ℝ] A) (v : smoothVectors π) :
     quad π (TensorProduct.map (conj g) (conj g) t) (restrict π g v) =
       restrict π g (quad π t v) := by
   induction t with
-  | zero => simp only [map_zero, LinearMap.zero_apply]
   | tmul x y =>
     rw [TensorProduct.map_tmul, quad_tmul, quad_tmul, lieHom_conj_apply, lieHom_conj_apply]
   | add s t hs ht => simp only [map_add, LinearMap.add_apply, hs, ht]

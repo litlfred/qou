@@ -327,6 +327,11 @@ theorem sq_fcc_as_printed_false :
   have hf : fccWalks 3 = 48 := by decide
   rw [hf, pow_two, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, heunSeries, coeff_mk, heunCoeff, mid, Ring.inverse_eq_inv']
+  have e0 : heunCoeff (-3 : ℚ) 0 (1 / 2) 1 1 1 0 = 1 := rfl
+  have e1 : heunCoeff (-3 : ℚ) 0 (1 / 2) 1 1 1 1 = 0 := by
+    show Ring.inverse ((-3 : ℚ) * 1) * 0 = 0
+    rw [mul_zero]
+  try rw [e0, e1]
   norm_num
 
 end Heun

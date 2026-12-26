@@ -175,7 +175,7 @@ def Iso.twisted (e : Iso A B) (h : A.IsOn U) (h' : B.IsOn U) :
   b := 1
   ψ_θ i j T p q x := by
     refine congrArg (e.θ T) (?_ : x = (A.on h i).conj 1 x)
-    rw [Deformation.conj_apply, inv_one, Deformation.val_one, one_mul, mul_one]
+    erw [Deformation.conj_apply, inv_one, Deformation.val_one, one_mul, mul_one]
   g_θ i j k T p q r := by
     have e1 : (A.twisted h).toTwistedGluing.tw 1 i j k p q r = 1 := by
       change (1 : (A.on h i).gauges.obj (op T)) * (A.twisted h).onGauge i j p q 1 * 1 * 1⁻¹ = 1
@@ -203,7 +203,7 @@ theorem exists_iso (h𝒪 : HasGluing ⊤ (asAlg 𝒪)) (hU : ⨆ i, U i = ⊤) 
     (fun i _ _ f a x => F.symm.map_θ i f a x)
     fun i j _ a b x => (F.θ i a).injective (by
       change F.θ i a ((F.θ i a).symm x) = F.θ i a ((F.θ j b).symm x)
-      rw [AlgEquiv.apply_symm_apply, hF' i j a b, AlgEquiv.apply_symm_apply])
+      erw [AlgEquiv.apply_symm_apply, hF' i j a b, AlgEquiv.apply_symm_apply])
   have fg : ∀ T x, f T (g T x) = x := fun T x => HasGluing.ext B.gluing hU fun i => by
     rw [f1, g1, f2 i (homOfLE inf_le_right), g2 i (homOfLE inf_le_right)]
     exact (F.θ i _).apply_symm_apply _
@@ -267,11 +267,11 @@ theorem OverlapMaps.exists_sheaf {U : I → Opens X} (hU : ⨆ i, U i = ⊤)
     (fun i T T' f a x => by
       change (𝒪.map f.op).hom ((D i).π (op T') (OverlapMaps.sectionsEquiv hM i a x)) =
         (D i).π (op T) (OverlapMaps.sectionsEquiv hM i (f ≫ a) (M.restrict f x))
-      rw [OverlapMaps.sectionsEquiv_restrict, (D i).π_map])
+      rw [OverlapMaps.sectionsEquiv_restrict hM i f a x]; exact ((D i).π_map f.op _).symm)
     (fun i j T a b x => by
       change (D i).π (op T) (OverlapMaps.sectionsEquiv hM i a x) =
         (D j).π (op T) (OverlapMaps.sectionsEquiv hM j b x)
-      rw [OverlapMaps.sectionsEquiv_overlap hM i j a b, M.π_ψ])
+      erw [OverlapMaps.sectionsEquiv_overlap hM i j a b, M.π_ψ])
   let π : ∀ T : Opens X, M.glued.obj (op T) →ₐ[R] 𝒪.obj (op T) := π₀
   have hon : ∀ (i : I) ⦃T : Opens X⦄, (T ⟶ U i) → IsAdicDeformation 𝔞 (π T) := fun i T a =>
     ((D i).formal a).of_equiv (OverlapMaps.sectionsEquiv hM i a) (π T) (π2 i a)
@@ -456,7 +456,7 @@ theorem directLimit_sections (S : 𝒥 ⥤ AlgCat.{w} R) (B : ∀ n, SheafDeform
     ∃ c' : Cocone (sectionsSystem S B e τ h), c'.pt = c.pt ∧ Nonempty (IsColimit c') ∧
       ∃ i : c.pt ≅ c'.pt, ∀ n, (e n).hom ≫ c'.ι.app n = c.ι.app n ≫ i.hom := by
   let E : S ≅ sectionsSystem S B e τ h := NatIso.ofComponents e fun f => h f
-  exact ⟨(Cocones.precompose E.inv).obj c, rfl, ⟨(IsColimit.precomposeInvEquiv E c).symm hc⟩,
+  exact ⟨(Cocone.precompose E.inv).obj c, rfl, ⟨(IsColimit.precomposeInvEquiv E c).symm hc⟩,
     CategoryTheory.Iso.refl _, fun n => (E.hom_inv_id_app_assoc n (c.ι.app n)).trans (Category.comp_id _).symm⟩
 
 end DirectLimit

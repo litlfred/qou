@@ -40,7 +40,7 @@ noncomputable def simplicialZ2ToTwoCocycle (z : SimplicialZ2 T.F G) :
   intro i j k l hne
   have h4 : IsSimplex T.F {i, j, k, l} := (tri_star4_nonempty_iff T i j k l).mp hne
   let q : Simp3 T.F := ⟨(i, j, k, l), h4⟩
-  dsimp only
+  try dsimp only
   rw [dif_pos (simp3_face123 q), dif_pos (simp3_face134 q), dif_pos (simp3_face234 q),
     dif_pos (simp3_face124 q)]
   exact (mem_simplicialZ2_iff T.F G).mp z.2 q

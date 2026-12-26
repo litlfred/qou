@@ -63,7 +63,7 @@ theorem log_partialProductLocal_split {x q z w : ℝ} {K : ℕ} (hx : 1 < x) (hq
   rw [Real.log_mul hxi (px _)] at hf
   have hlin : Real.log (∏ k ∈ range (K + 1), x * q ^ k)
       = ∑ k ∈ range (K + 1), (Real.log x - k * -Real.log q) := by
-    rw [Real.log_prod _ _ hM]
+    rw [Real.log_prod hM]
     refine sum_congr rfl fun k _ => ?_
     rw [Real.log_mul hx0.ne' (pow_pos hq0 k).ne', Real.log_pow]; ring
   simp only [partialProductLocal, Real.log_inv, denomPolyLocal_eq_prod]

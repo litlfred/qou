@@ -81,7 +81,7 @@ theorem finrank_residue :
       1 := by
   set p := Ideal.span {(RatFunc.inftyUnif : RatFunc.inftyRing k)}
   haveI hmax : p.IsMaximal := span_inftyUnif_isMaximal k
-  haveI : Nontrivial (RatFunc.inftyRing k ⧸ p) := Ideal.Quotient.nontrivial hmax.ne_top
+  haveI : Nontrivial (RatFunc.inftyRing k ⧸ p) := Ideal.Quotient.nontrivial_iff.mpr hmax.ne_top
   have hbij : Function.Bijective (Algebra.linearMap k (RatFunc.inftyRing k ⧸ p)) := by
     refine ⟨(algebraMap k (RatFunc.inftyRing k ⧸ p)).injective, fun q => ?_⟩
     obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective q

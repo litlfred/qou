@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Host
 import BraidKnotOctonion.Topology.PL.ConnectedSum.Triangle
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 set_option autoImplicit false
 
@@ -391,7 +392,7 @@ theorem carries_corner_iff {M : PolygonalLink ℝ E} {M₁ : ArcClass E} (h : Is
   · push_neg at hflat
     obtain ⟨lam, hb, hc⟩ : ∃ lam : E →L[ℝ] ℝ, lam (b - a) = 1 ∧ lam (c - a) = 1 := by
       obtain ⟨f, h1, h2⟩ := exists_lam h.ab hflat
-      exact ⟨f.toContinuousLinearMap, h1, h2⟩
+      exact ⟨LinearMap.toContinuousLinearMap f, h1, h2⟩
     set m := turnV a b c 0 with hm
     set m' := turnV a b c 1 with hm'
     have em : m = lineMap a b (1 / 2 : ℝ) := by

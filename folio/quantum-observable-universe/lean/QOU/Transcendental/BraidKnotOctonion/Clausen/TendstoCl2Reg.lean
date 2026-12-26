@@ -47,7 +47,7 @@ theorem tendsto_Cl_2_reg (θ : ℝ) :
     · gcongr
       exact abs_le.mpr ⟨Real.neg_one_le_sin _, Real.sin_le_one _⟩
   have hCl : ∑' n : ℕ, Real.sin (n * θ) / (n : ℝ) ^ 2 = ClausenFunctionMathlibFiller.Cl_2 θ := by
-    rw [tsum_eq_zero_add hsum, ClausenFunctionMathlibFiller.Cl_2]
+    rw [hsum.tsum_eq_zero_add, ClausenFunctionMathlibFiller.Cl_2]
     simp
   rw [← hCl]
   exact Real.tendsto_tsum_powerSeries_nhdsWithin_lt hsum.hasSum.tendsto_sum_nat

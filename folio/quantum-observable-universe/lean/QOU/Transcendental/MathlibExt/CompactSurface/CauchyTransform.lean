@@ -45,7 +45,7 @@ theorem cauchy_differentiableAt {g : ℂ → ℂ} (hg : ContinuousOn g (Metric.c
   have h := hasDerivAt_integral_of_dominated_loc_of_deriv_le
     (x₀ := z) (μ := volume.restrict (Metric.closedBall (0 : ℂ) 1)) (F := fun x w => (x - w)⁻¹ * g w)
     (F' := fun x w => -((x - w) ^ 2)⁻¹ * g w) (bound := fun _ => (ε ^ 2)⁻¹ * C)
-    hε0 ?_ ?_ ?_ ?_ ?_ ?_
+    (Metric.ball_mem_nhds z hε0) ?_ ?_ ?_ ?_ ?_ ?_
   · exact h.2.differentiableAt
   · filter_upwards [Metric.ball_mem_nhds z hε0] with x hx
     exact (hcont x hx).aestronglyMeasurable measurableSet_closedBall

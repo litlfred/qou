@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ.NormKzOmegaLe
+import Mathlib.Analysis.ODE.ExistUnique
 
 /-!
 # `AssociatorKZ`, step 5 of 13: `eqOn_of_isKZSol`

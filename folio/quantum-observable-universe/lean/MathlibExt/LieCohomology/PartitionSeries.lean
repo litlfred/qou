@@ -62,7 +62,8 @@ theorem le_of_mem_parts {n : ℕ} (p : n.Partition) {i : ℕ} (hi : i ∈ p.part
 theorem mem_oddDistincts {n : ℕ} (p : n.Partition) : p ∈ Nat.Partition.oddDistincts n ↔
     p.parts.Nodup ∧ ∀ i ∈ p.parts, i % 2 = 1 := by
   simp only [Nat.Partition.oddDistincts, Nat.Partition.odds, Nat.Partition.distincts,
-    Finset.mem_inter, Finset.mem_filter, Finset.mem_univ, true_and, Nat.not_even_iff]
+    Finset.mem_inter, Finset.mem_filter, Finset.mem_univ, true_and, Nat.not_even_iff,
+    Nat.Partition.restricted]
   exact and_comm
 
 theorem card_oddDistinct {n m : ℕ} (hn : n ≤ m) :

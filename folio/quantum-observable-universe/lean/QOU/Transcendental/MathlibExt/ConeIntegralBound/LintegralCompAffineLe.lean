@@ -28,7 +28,7 @@ theorem lintegral_comp_affine_le {g : E → ℝ≥0∞} (hg : Measurable g) (c :
     lintegral_add_left_eq_self g c, smul_eq_mul]
   refine mul_le_mul_left ?_ _
   rw [abs_of_nonneg (by positivity), ← inv_pow, ENNReal.ofReal_pow (by positivity)]
-  refine pow_le_pow_left₀ (zero_le _) ?_ _
+  refine pow_le_pow_left₀ zero_le ?_ _
   rw [show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by simp]
   refine ENNReal.ofReal_le_ofReal ?_
   rw [inv_le_comm₀ hr0 two_pos]

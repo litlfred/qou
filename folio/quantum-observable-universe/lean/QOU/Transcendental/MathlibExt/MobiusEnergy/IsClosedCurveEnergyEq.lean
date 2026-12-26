@@ -55,7 +55,7 @@ theorem energy_eq : energy p γ = 4 + ∫ t in (0)..p, ∫ s in (0)..p, defect �
     rw [a, b, (h.integral_integrand t).2]; ring
   simp only [e]
   rw [intervalIntegral.integral_sub h.intervalIntegrable_inner
-    ((continuous_const.mul h.contDiff_speed.continuous).intervalIntegrable _ _), intervalIntegral.integral_const_mul]
+    ((continuous_const.fun_mul h.contDiff_speed.continuous).intervalIntegrable _ _), intervalIntegral.integral_const_mul]
   change energy p γ = 4 + (energy p γ - 4 / arcLength γ p * arcLength γ p)
   rw [div_mul_cancel₀ _ ((strictMono_of_hasDerivAt_pos h.arc.hasDeriv h.arc.speed).pos_of_map_add h.arc.per h.arc.pos).ne']; ring
 
