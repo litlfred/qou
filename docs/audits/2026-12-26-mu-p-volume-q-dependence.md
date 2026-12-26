@@ -45,4 +45,4 @@ Murakami and Yokota (math/0401084) is already used in the 2026-07-17 audit. No s
 
 A correction has to act on the muon and not on the proton at all. The count, the grading, an offset, a cutoff and the volume have now each been tested, and none does this.
 Two possibilities remain: a mechanism specific to the muon that is outside these classes, or a measured ratio that is off. The sibling thread found that the 9.5σ rests on the theory of the muonium hyperfine splitting, and that the other determinations of the ratio
-are compatible at 2.1σ and 0.3σ. An independent measurement of the ratio at about 20 parts per billion would settle which it is.
+are compatible at 2.1σ and 0.3σ. That theory would have to be off by about 930 Hz, against an estimated 70 to 85 Hz of uncalculated terms, so an error there is not the likely explanation. An independent measurement of the ratio at about 20 parts per billion would settle which it is.
