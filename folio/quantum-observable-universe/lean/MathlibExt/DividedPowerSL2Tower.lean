@@ -121,7 +121,7 @@ lemma mem_top_pol (P : Pol) : P ∈ (⊤ : Ideal Pol) := Submodule.mem_top
 noncomputable def dp (w i : ℕ) : Pol := dpPol.dpow i (X 0) * dpPol.dpow (w - i) (X 1)
 
 /-- The divided-power lattice `Γ^w(ℤ²)`: the `ℤ`-span of the `dp w i`, `i ≤ w`. -/
-def lattice (w : ℕ) : Submodule ℤ Pol := Submodule.span ℤ {P | ∃ i ≤ w, P = dp w i}
+noncomputable def lattice (w : ℕ) : Submodule ℤ Pol := Submodule.span ℤ {P | ∃ i ≤ w, P = dp w i}
 
 lemma dp_mem (w i : ℕ) (hi : i ≤ w) : dp w i ∈ lattice w :=
   Submodule.subset_span ⟨i, hi, rfl⟩

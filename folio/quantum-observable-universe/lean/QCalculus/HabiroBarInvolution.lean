@@ -95,8 +95,8 @@ noncomputable def bar : Habiro R →+* Habiro R :=
       ((Pi.evalRingHom (fun N => R[X] ⧸ level R N) N))).comp (Habiro R).subtype)
     (Habiro R)
     (fun x N M h => by
-      simp only [RingHom.comp_apply, Pi.ringHom_apply, Pi.evalRingHom_apply,
-        Subring.coe_subtype]
+      change bond h (barLevel M ((x : ∀ N, R[X] ⧸ level R N) M)) =
+        barLevel N ((x : ∀ N, R[X] ⧸ level R N) N)
       rw [bond_barLevel, compat])
 
 theorem bar_apply (x : Habiro R) (N : ℕ) :
