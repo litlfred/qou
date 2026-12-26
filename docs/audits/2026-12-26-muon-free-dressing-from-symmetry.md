@@ -26,8 +26,10 @@ is everything it stays everything. Hence I = 0, or I is all of A from some degre
 
 Lean: `free_or_cutoff` (`QOU/MassTheory/MuonDressingDichotomy.lean`) proves this for any graded ring with irreducible degrees.
 Irreducibility is now proved as well, for the quantum plane itself (`MathlibExt/QuantumPlaneIrreducible.lean`, `eq_bot_or_eq_deg`): the
-raising operator takes any nonzero vector to a multiple of the top one, and the lowering operator then reaches every monomial. The base is a
-field and q is not a root of unity; every real q > 0 other than 1 qualifies. `singlet_free_or_cutoff` puts the two together for a vector m of any
+raising operator takes any nonzero vector to a multiple of the top one, and the lowering operator then reaches every monomial. The proof is
+over a commutative ring in which every q^{2a} − 1 is a unit: a stable part of degree n is an ideal of that ring times all of degree n
+(`coord_smul_mem`), so it is zero or everything once the quotient has no torsion. Over a field there is never torsion, and the condition says
+that q is not a root of unity; every real q > 0 other than 1 qualifies. `singlet_free_or_cutoff` puts the two together for a vector m of any
 module over A with compatible ladder operators that both kill m. At a root of unity there are more ideals. The operators are
 defined by their coefficients, and the four product rules are proved; the commutation relation between them is neither proved nor needed.
 
