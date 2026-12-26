@@ -58,7 +58,8 @@ theorem power_series {a x : ℝ} (ha : 0 < a) (hx : |x| < 1) (k : ℕ) :
   · simp only [tsum_mul_left]
     exact (intervalIntegrable_rpow' (by linarith)).mul_const _
   · obtain ⟨_, h1⟩ := hnorm s hs
-    exact (hasSum_choose_mul_geometric_of_norm_lt_one k
-      (by rw [Real.norm_eq_abs]; linarith)).mul_left _
+    have hg := hasSum_choose_mul_geometric_of_norm_lt_one (𝕜 := ℝ) (r := x * s) k
+      (by rw [Real.norm_eq_abs]; linarith)
+    exact hg.mul_left _
 
 end QOU.Observations.CoulombDipoleResolvent

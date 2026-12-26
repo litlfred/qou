@@ -540,9 +540,7 @@ open Finset
 
 theorem adjoin_singleton_mul_comm {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     (x : A) (a b : Algebra.adjoin R ({x} : Set A)) : a * b = b * a := by
-  letI := Algebra.adjoinCommSemiringOfComm R (s := ({x} : Set A))
-    (by rintro a rfl b rfl; rfl)
-  exact mul_comm a b
+  open scoped IsMulCommutative in exact mul_comm a b
 
 theorem card_subsets_eq_choose (m k : ℕ) : ((range m).powersetCard k).card = m.choose k := by
   rw [card_powersetCard, card_range]

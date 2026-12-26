@@ -368,7 +368,7 @@ theorem fifty {w : k} (hw : 10 * w = 1) : algebraMap k (Chart k) (w ^ 2 * 2) * 5
 /-- The differential of a coordinate is its minor times the generator. -/
 theorem d_cx {w : k} (hw : 10 * w = 1) (j : Fin 4) :
     KaehlerDifferential.D k (Chart k) (cx k j) = minor k j • gen k w := by
-  rw [gen, smul_comm, Finset.smul_sum]
+  rw [gen, smul_smul, mul_comm (minor k j), ← smul_smul, Finset.smul_sum]
   simp only [smul_smul, mul_comm (minor k j)]
   simp only [mul_smul, ← minor_smul (KaehlerDifferential.D k (Chart k)) _ j]
   simp only [← mul_smul, ← Finset.sum_smul]

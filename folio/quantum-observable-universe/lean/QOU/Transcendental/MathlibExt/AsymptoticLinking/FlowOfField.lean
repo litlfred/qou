@@ -91,7 +91,10 @@ lemma dist_flow_le (hK : LipschitzWith K ξ) (t : ℝ) (x y : E) :
       (by simp [h0]) t (right_mem_Icc.2 ht)
     simpa [abs_of_nonneg ht] using this
   · have hr : ∀ z s, HasDerivAt (fun s => g (-s) z) (-ξ (g (-s) z)) s := fun z s => by
-      simpa using (hd z (-s)).scomp s (hasDerivAt_neg s)
+      have h := (hd z (-s)).scomp s (hasDerivAt_neg s)
+      convert h using 1
+      · rfl
+      · simp
     have := dist_le_of_trajectories_ODE (v := fun _ z => -ξ z) (K := K) (a := 0) (b := -t)
       (f := fun s => g (-s) x) (g := fun s => g (-s) y) (δ := dist x y) (fun _ => hK.neg)
       (fun s _ => (hr x s).continuousAt.continuousWithinAt) (fun s _ => (hr x s).hasDerivWithinAt)

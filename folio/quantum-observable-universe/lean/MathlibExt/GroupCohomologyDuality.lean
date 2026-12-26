@@ -240,12 +240,11 @@ section Naturality
 variable {H : Type u} [Group H] {A} {B : Rep k H} (f : G →* H) (φ : A ⟶ (Rep.res f B))
 
 /-- The transpose `Hom(B, E) → Hom(A, E)` of a map `A → B` over a homomorphism `G → H`. -/
-noncomputable def dualRepMap : (Rep.res f (dualRep B E)) ⟶ dualRep A E where
-  hom := ModuleCat.ofHom (LinearMap.lcomp k E φ.hom.hom)
-  comm g := by
-    refine ModuleCat.hom_ext (LinearMap.ext fun x => LinearMap.ext fun a => ?_)
+noncomputable def dualRepMap : (Rep.res f (dualRep B E)) ⟶ dualRep A E :=
+  ConcreteCategory.ofHom (C := Rep k G) ⟨LinearMap.lcomp k E φ.hom.toLinearMap, fun g => by
+    refine LinearMap.ext fun x => LinearMap.ext fun a => ?_
     exact (congrArg (fun b => (show B →ₗ[k] E from x) b) ((Rep.hom_comm_apply φ g⁻¹ a).trans
-      (congrArg (fun h => B.ρ h (φ.hom a)) (map_inv f g)))).symm
+      (congrArg (fun h => B.ρ h (φ.hom a)) (map_inv f g)))).symm⟩
 
 /-- Evaluation is natural: pulling back a cohomology class is the transpose of pushing forward a
 homology class. -/
@@ -292,9 +291,9 @@ variable (G)
 /-- The trivial representation on `E` is `Hom(k, E)` with the action through the trivial
 representation on `k`. -/
 noncomputable def trivialIsoDualRep : Rep.trivial k G E ≅ dualRep (Rep.trivial k G k) E :=
-  Action.mkIso (LinearMap.ringLmapEquivSelf k k E).symm.toModuleIso fun g => by
-    refine ModuleCat.hom_ext (LinearMap.ext fun x => LinearMap.ext fun a => ?_)
-    rfl
+  Rep.mkIso (Representation.Equiv.mk (LinearMap.ringLmapEquivSelf k k E).symm fun g => by
+    refine LinearMap.ext fun x => LinearMap.ext fun a => ?_
+    rfl)
 
 /-- Cohomology with trivial coefficients in an injective module `E` is the module of functionals
 on homology with coefficients in `k`. -/

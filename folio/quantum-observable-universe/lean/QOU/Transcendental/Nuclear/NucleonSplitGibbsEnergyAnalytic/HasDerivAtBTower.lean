@@ -18,12 +18,11 @@ open Real
 theorem hasDerivAt_bTower (q : ℝ) (hq : 0 < q) :
     HasDerivAt (fun x => (x - 1) * (2 * x - 1) / x) ((2 * q ^ 2 - 1) / q ^ 2) q := by
   have hn : HasDerivAt (fun x => (x - 1) * (2 * x - 1)) (1 * (2 * q - 1) + (q - 1) * 2) q := by
-    have := ((hasDerivAt_id q).sub_const 1).mul (((hasDerivAt_id q).const_mul 2).sub_const 1)
+    have := ((hasDerivAt_id' q).sub_const 1).fun_mul (((hasDerivAt_id' q).const_mul 2).sub_const 1)
     convert this using 1
-    simp [id]
-  have := hn.div (hasDerivAt_id q) hq.ne'
+    ring
+  have := hn.fun_div (hasDerivAt_id' q) hq.ne'
   convert this using 1
-  simp only [id]
   field_simp
   ring
 

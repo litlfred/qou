@@ -42,10 +42,11 @@ theorem haagDual_types (X Y : Type u) : HaagDual X Y := by
   · obtain ⟨y₀⟩ := hY
     refine ⟨TypeCat.ofHom fun x => (F (x, y₀)).1, ?_⟩
     ext p
-    obtain ⟨x, y⟩ := p
-    have h := ConcreteCategory.congr_hom (hF (TypeCat.ofHom fun (_ : Y) => y)) (show X ⊗ Y from (x, y₀))
-    simp only [types_comp_apply, whiskerLeft_apply] at h
-    first | exact h.symm | simpa using h.symm | (simp at h ⊢; exact h.symm)
+    all_goals
+      obtain ⟨x, y⟩ := p
+      have h := ConcreteCategory.congr_hom (hF (TypeCat.ofHom fun (_ : Y) => y)) (show X ⊗ Y from (x, y₀))
+      simp only [types_comp_apply, whiskerLeft_apply] at h
+      first | exact (congrArg (fun z : X × Y => z.1) h).symm | exact (congrArg (fun z : X × Y => z.2) h).symm
   · refine ⟨𝟙 X, ?_⟩
     ext p <;> exact (hY ⟨(show X × Y from p).2⟩).elim
 

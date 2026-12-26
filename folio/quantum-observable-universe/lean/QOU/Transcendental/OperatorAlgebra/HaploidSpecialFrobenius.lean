@@ -101,7 +101,7 @@ theorem haploid_frobenius_of_special [CStarCategory C] {X : C} [MonObj X]
       rcases eq_zero_or_eq_zero_of_smul_eq_zero (le_antisymm (neg_nonneg.1 h6) h0) with h7 | h7
       · exact hs h7.ge
       · exact hX1 h7
-    have h5 := CStarAlgebra.norm_le_norm_of_nonneg_of_le hz1 h4
+    have h5 := CStarAlgebra.norm_le_norm_of_le_of_nonneg h4 hz1
     rw [norm_smul, CStarRing.norm_one, _root_.mul_one, Real.norm_of_nonneg hs, ← ht] at h5
     have : 0 < c / (γ * γ) := by positivity
     linarith

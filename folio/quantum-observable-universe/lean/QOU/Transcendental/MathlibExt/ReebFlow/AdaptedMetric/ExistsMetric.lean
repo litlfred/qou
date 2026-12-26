@@ -71,7 +71,7 @@ theorem exists_metric (a : ∀ x, V x →L[ℝ] ℝ) (R : ∀ x, V x) (haR : ∀
         refine (inCoordinates_apply_eq₂ (E₃ := Bundle.Trivial M ℝ) hy hy h3).trans ?_
         have hsy : ∀ u, e.continuousLinearMapAt ℝ y (e.symm y u) = u := fun u => by
           have := e.continuousLinearMapAt_symmL (R := ℝ) hy u
-          simpa using this
+          rwa [e.symmL_apply hy] at this
         simp only [pull_apply, ← he, hsy]
         simp
       · have hP : (P y).1 (P y).2 = 1 := by

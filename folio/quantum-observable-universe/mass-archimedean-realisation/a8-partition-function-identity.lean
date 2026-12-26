@@ -183,18 +183,19 @@ def partsFinset (n : ℕ) : Finset (Multiset ℕ) :=
 theorem mem_partsFinset {n : ℕ} {m : Multiset ℕ} :
     m ∈ partsFinset n ↔ (∀ i ∈ m, 0 < i) ∧ m.sum = n := by
   unfold partsFinset
-  simp only [Finset.mem_filter, Finset.mem_biUnion, Finset.mem_range, Finset.mem_image]
+  simp only [Finset.mem_filter, Finset.mem_biUnion, Finset.mem_range]
   constructor
-  · rintro ⟨⟨k, -, s, hs, rfl⟩, hsum⟩
+  · rintro ⟨⟨k, -, hk⟩, hsum⟩
+    obtain ⟨s, hs, rfl⟩ := Finset.mem_image.mp hk
     refine ⟨fun i hi => ?_, hsum⟩
     have := (Finset.mem_sym_iff.mp hs) i hi
     exact (Finset.mem_Icc.mp this).1
   · rintro ⟨hpos, hsum⟩
-    refine ⟨⟨Multiset.card m, ?_, ⟨m, rfl⟩, ?_, rfl⟩, hsum⟩
+    refine ⟨⟨Multiset.card m, ?_, Finset.mem_image.mpr ⟨(⟨m, rfl⟩ : Sym ℕ (Multiset.card m)), ?_, rfl⟩⟩, hsum⟩
     · have h1 : Multiset.card m • 1 ≤ m.sum :=
         Multiset.card_nsmul_le_sum (fun x hx => hpos x hx)
       simp at h1; omega
-    · rw [Finset.mem_sym_iff]
+    · apply Finset.mem_sym_iff.mpr
       intro i hi
       exact Finset.mem_Icc.mpr ⟨hpos i hi, hsum ▸ Multiset.le_sum_of_mem hi⟩
 

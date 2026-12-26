@@ -358,7 +358,7 @@ theorem ent_rCheck_eq (h : NR s) (hsi : s * s⁻¹ = 1) (d : ℕ) (a b x y : Fin
     unfold rSum
     simp only [map_sum, map_smul]
     unfold ent
-    (try simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.smul_apply, map_sum,
+    (try simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.sum_apply, LinearMap.smul_apply, map_sum,
       LinearEquiv.map_smul, Finsupp.coe_finset_sum, Finsupp.smul_apply, smul_eq_mul])
     refine Finset.sum_congr rfl fun n _ => ?_
     rw [← ent, ent_emb_tmul, irrepE_pow h, irrepF_pow h]

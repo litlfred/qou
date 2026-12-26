@@ -143,7 +143,7 @@ theorem slot_valDiff {k : ℕ} (g : (Fin (k + 1) → W) → A) (x : Fin (k + 1) 
     refine e.ext fun w => ?_
     rw [slot_basis, hF]
     simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.comp_apply,
-      LinearMap.mulRight_apply, FunLike.coe_sum, Finset.sum_apply, LinearMap.smul_apply,
+      LinearMap.mulRight_apply, FunLike.coe_sum, Finset.sum_apply, LinearMap.sum_apply, LinearMap.smul_apply,
       slot_basis, slot_mul]
     unfold valDiff
     rw [Fin.sum_univ_succ]
@@ -165,7 +165,7 @@ theorem slot_valDiff {k : ℕ} (g : (Fin (k + 1) → W) → A) (x : Fin (k + 1) 
     abel
   rw [key, hF]
   simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.comp_apply,
-    LinearMap.mulRight_apply, FunLike.coe_sum, Finset.sum_apply, LinearMap.smul_apply]
+    LinearMap.mulRight_apply, FunLike.coe_sum, Finset.sum_apply, LinearMap.sum_apply, LinearMap.smul_apply]
 
 variable {ι : Type*} [Fintype ι] (a b : ι → A)
 
