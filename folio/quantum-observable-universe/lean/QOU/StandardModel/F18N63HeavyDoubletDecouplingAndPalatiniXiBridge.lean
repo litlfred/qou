@@ -29,7 +29,7 @@ attacking the exact residual open core isolated in `F18NonCircularFlatEftSelecti
      proving `m_h^2 Delta kappa_lam = -2 c_H v^4`, tree-level `Delta kappa_lam^tree <= 0`, and
      1-loop custodial Coleman–Weinberg `3 L16 m_h^2 M_2^2 Delta kappa_lam^{1L} = 2 lam3^3 v^4`.
    - `f18_n63_h2_rung_k2_wilsonian_suppression_hierarchy`: Constructive `16 M_Z < M_2` and
-     `256 M_Z^2 < M_2^2` on `1109/1000 < q < 1110/1000` (`s = q^2 - 1`), strict `N63`
+     `256 M_Z^2 < M_2^2` for `q > 1` with `4 q^2 < 5` (`s = q^2 - 1`), strict `N63`
      `d = 4 + 2n` geometric suppression `eps^{2(n+1)} < eps^{2n}`, and `d = 8` `Delta U` extra
      suppression relative to `d = 6`.
 
@@ -266,7 +266,7 @@ theorem f18_h2_higgs_couplings_kv_kgamma_klambda_decoupling
   exact ⟨hDiff, hUniv, hmhEq, hV3, hV3_kap, hTreeEq, hTreeLe, h1LEq⟩
 
 /-- **Theorem 3 (`N63` Power-Counting Suppression on QOU's `M_{H_2}^{(2)} = M_Z (q^2 - 1)^{-2}` Rung):**
-For `1109/1000 < q < 1110/1000` (enclosing `q_0`), with Sweedler step `s = q^2 - 1` and
+For `q > 1` and `4 q^2 < 5`, with Sweedler step `s = q^2 - 1` and
 `M_2 * s^2 = M_Z`, `0 < M_2`:
 1. `0 < 4 * s < 1`, forcing `16 * M_Z < M_2` and `256 * M_Z^2 < M_2^2`;
 2. For any infrared ratio `0 < eps < 1` (`eps = E / M_2` or `v / M_2`) and every `n : ℕ`,
@@ -275,7 +275,7 @@ For `1109/1000 < q < 1110/1000` (enclosing `q_0`), with Sweedler step `s = q^2 -
    suppressed below `d = 6` `Delta T, Delta S, Delta kappa_V`: `eps^4 < eps^2 < 1`). -/
 theorem f18_n63_h2_rung_k2_wilsonian_suppression_hierarchy
     (q MZ M2 eps : R) (n : ℕ)
-    (hlo : (1109 : R) < 1000 * q) (hhi : 1000 * q < (1110 : R))
+    (hlo : 1 < q) (hhi : 4 * q ^ 2 < 5)
     (hM2 : 0 < M2) (hStep2 : M2 * (q ^ 2 - 1) ^ 2 = MZ)
     (heps0 : 0 < eps) (heps1 : eps < 1) :
     0 < q ^ 2 - 1 ∧
@@ -287,14 +287,7 @@ theorem f18_n63_h2_rung_k2_wilsonian_suppression_hierarchy
   have hs_pos : 0 < q ^ 2 - 1 := by
     have hEq : q ^ 2 - 1 = (q - 1) * (q + 1) := by ring
     rw [hEq]; exact mul_pos (by linarith) (by linarith)
-  have h4s_lt1 : 4 * (q ^ 2 - 1) < 1 := by
-    have hsq : (1000 * q) ^ 2 < (1110 : R) ^ 2 := by
-      have hdiff : (1110 : R) ^ 2 - (1000 * q) ^ 2 = (1110 - 1000 * q) * (1110 + 1000 * q) := by ring
-      have hpos : 0 < (1110 - 1000 * q) * (1110 + 1000 * q) := mul_pos (by linarith) (by linarith)
-      linarith
-    have h1110 : (1110 : R) ^ 2 < 1250000 := by norm_num
-    have hscaled : 1000000 * (4 * (q ^ 2 - 1)) = 4 * (1000 * q) ^ 2 - 4000000 := by ring
-    linarith
+  have h4s_lt1 : 4 * (q ^ 2 - 1) < 1 := by linarith
   have h4s_pos : 0 < 4 * (q ^ 2 - 1) := by linarith
   have h4s2 : (4 * (q ^ 2 - 1)) ^ 2 < 1 := pow_lt_one_of_pos_lt_one h4s_pos h4s_lt1 1
   have h4s4 : (4 * (q ^ 2 - 1)) ^ 4 < 1 := pow_lt_one_of_pos_lt_one h4s_pos h4s_lt1 3
@@ -582,8 +575,8 @@ structure F18N63H2PalatiniXiPremise
   rPal : R
   LamMet : R
   LamPal : R
-  hlo : (1109 : R) < 1000 * q
-  hhi : 1000 * q < (1110 : R)
+  hlo : 1 < q
+  hhi : 4 * q ^ 2 < 5
   hM2 : 0 < M2
   hStep2 : M2 * (q ^ 2 - 1) ^ 2 = MZ
   hL16 : 0 < L16
@@ -602,11 +595,11 @@ structure F18N63H2PalatiniXiPremise
 
 /-- **Theorem 8 (Constructive Non-Vacuity Witness for `F18N63H2PalatiniXiPremise`):**
 Zero global instances; constructs a concrete witness in every ordered commutative ring containing
-`q` in `(1109/1000, 1110/1000)`. -/
+a `q > 1` with `4 q^2 < 5`. -/
 theorem f18N63H2PalatiniXiPremise_nonempty
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q : R)
-    (hlo : (1109 : R) < 1000 * q) (hhi : 1000 * q < (1110 : R)) :
+    (hlo : 1 < q) (hhi : 4 * q ^ 2 < 5) :
     Nonempty (F18N63H2PalatiniXiPremise R) := by
   refine ⟨{
     q := q

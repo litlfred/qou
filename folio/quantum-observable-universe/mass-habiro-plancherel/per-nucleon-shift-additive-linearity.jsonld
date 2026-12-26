@@ -27,7 +27,7 @@
     "canonical-pppnnn-ordering",
     "valuation"
   ],
-  "leanRef": "qou:QOU.Mass.AtomTracePoleOrderCleared.tr_atomWord_cleared",
+  "leanRef": "qou:QOU.Mass.AtomTracePoleOrderCleared.per_nucleon_shift_additive_linearity",
   "text": "per-nucleon-shift-additive-linearity.md",
   "provenance": "authored"
 }

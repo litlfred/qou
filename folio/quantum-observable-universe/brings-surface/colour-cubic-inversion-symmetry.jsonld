@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-cubic-inversion-symmetry",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-cubic-inversion-symmetry",
+  "kind": "proposition",
+  "title": "The colour cubic under inversion of the spacetime ratio",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-color-elliptic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-cubic-inversion-symmetry"
+  ],
+  "tags": [
+    "brings-surface",
+    "elliptic-curves",
+    "discriminant",
+    "symmetry"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.QDiffBranchInvarianceChiralFermionWordsAndFureyIdeals.colorCubic_cleared_palindromic_lift_and_reciprocal_quotient",
+  "text": "colour-cubic-inversion-symmetry.md",
+  "provenance": "authored"
+}

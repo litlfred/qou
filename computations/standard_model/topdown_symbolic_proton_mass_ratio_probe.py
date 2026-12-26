@@ -41,6 +41,11 @@ Certifies at 115/85-dps (flint.arb + independent mpmath inside `with mp.workdps(
 All experimental targets reside strictly in `comparison_boundary_experimental` with
 `"schema": "qou.comparison_boundary_experimental.v1"` and
 `"role": "experimental_comparison_target_only"`.
+
+Measured inputs: the alternative pins q_alpha and q_muon are solved from CODATA values. The
+Standard Model one-loop desert and the left-right benchmark take the PDG alpha_EM(M_Z) and
+sin^2 theta_W(M_Z) as inputs, and the suppression factors divide by the PDG m_p/M_Z. The
+Route A formulas and the T_EW and Kashaev running arms use none of these.
 """
 from __future__ import annotations
 
@@ -989,6 +994,13 @@ def main() -> int:
     if args.dry_run:
         print("DRY RUN OK — SymPy 26/26 exact checks passed, max FLINT vs mpmath diff =", max_rel_diff_str)
     else:
+        wb.add_caveat(
+            "Measured inputs: the alternative pins q_alpha and q_muon are solved from CODATA values. "
+            "The Standard Model one-loop desert and the left-right benchmark take the PDG "
+            "alpha_EM(M_Z) and sin^2 theta_W(M_Z) as inputs, and the suppression factors divide by "
+            "the PDG m_p/M_Z. The Route A formulas and the T_EW and Kashaev running arms use none of "
+            "these."
+        )
         out_path = wb.save({
             "q0Anchor": "comparison",
             "q0AnchorReason": "Cross-pin comparison across independent Form-C alpha pin q_alpha, muon pin q_muon, and reference proton pin q_proton.",
