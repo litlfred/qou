@@ -1264,6 +1264,7 @@ import MathlibExt.LieCohomology.UnitaryFormCount.Product
 import MathlibExt.LieCohomology.UnitaryFormCount.SplitVector
 import MathlibExt.LieCohomology.UnitaryInvariance
 import MathlibExt.LieCohomology.VanishingPlaces
+import MathlibExt.LieRankBaseChange
 import MathlibExt.LieValuedForms
 import MathlibExt.LightConeForm
 import MathlibExt.LineRestriction
@@ -2052,6 +2053,7 @@ import QOU.BraidsAndKnots.TFromTraceCyclicity
 import QOU.BraidsAndKnots.TFromTraceCyclicityAll
 import QOU.BraidsAndKnots.TFromTraceCyclicityH3
 import QOU.BraidsAndKnots.TLWallNumberFiltration
+import QOU.BraidsAndKnots.TensorPowerHighestWeights
 import QOU.BraidsAndKnots.TraceSideCatalan
 import QOU.BraidsAndKnots.TranCables
 import QOU.BraidsAndKnots.TranCablesOrderOne
@@ -2193,6 +2195,9 @@ import QOU.Confinement.AtomicitySelfDualToSymplectic
 import QOU.Confinement.AtomicityTangentForm
 import QOU.Confinement.LieRankEquiv
 import QOU.Confinement.LieRankSlEnd
+import QOU.Confinement.RankGroupLieCompactSU
+import QOU.Confinement.RankGroupLieCompactSU3
+import QOU.Confinement.RankGroupLieQuaternion
 import QOU.Confinement.SkewAdjointRankEnd
 import QOU.Confinement.SkewAdjointRankHyperbolic
 import QOU.Confinement.RankGroupLieEnd
@@ -2478,6 +2483,7 @@ import QOU.Core.EdgeShareTraceAlgebra
 import QOU.Core.EdgeShareUncappedCapped
 import QOU.Core.EdgeShift
 import QOU.Core.EdgeWedge
+import QOU.Core.EigenphaseCarrierClassicalLimit
 import QOU.Core.EisensteinShape
 import QOU.Core.Elaboration
 import QOU.Core.ElectricalFoldingRebound
@@ -3152,6 +3158,7 @@ import QOU.EightfoldWay.MurphyOctetMiddleOrders
 import QOU.EightfoldWay.MurphyOctetQDeformedGmo
 import QOU.EightfoldWay.MurphyOctetRegisterReading
 import QOU.EightfoldWay.NeutralLeptonFixesCharges
+import QOU.EightfoldWay.NeutralLeptonFixesChargesCleared
 import QOU.EightfoldWay.NonTraceMesonMassCandidates
 import QOU.EightfoldWay.NonetAnnularSingletAndBorromeanDischarge
 import QOU.EightfoldWay.NonetMixingUnconstrained
@@ -3769,6 +3776,7 @@ import QOU.MassTheory.MuonUnitRule
 import QOU.MassTheory.MuonVolumeFromAdditivity
 import QOU.MassTheory.MuonVolumeResidue
 import QOU.MassTheory.MuonLevelRatio
+import QOU.MassTheory.MuonMultipletDressing
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
 import QOU.MassTheory.MuonProtonGapTriangulationAndRadiativeBridge
 import QOU.MassTheory.MuonQedEwAndFigureEightFramingBridge
@@ -5101,6 +5109,7 @@ import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.GeorgiJarlskogTextureExact
 import QOU.StandardModel.GmoNonetEpsilonSize
+import QOU.StandardModel.GmoNonetSusceptibilityPremise
 import QOU.StandardModel.HQEBAndCHadronLifetimeHierarchyBridge
 import QOU.StandardModel.HadronBondMassTowerAndDiracSquareBridges
 import QOU.StandardModel.HadronOctetDecupletSpectrumBridge
@@ -5113,6 +5122,7 @@ import QOU.StandardModel.HeckeRelationsFromBraiding
 import QOU.StandardModel.HeckeTypeColourExclusion
 import QOU.StandardModel.HiggsBranchingRatiosAndLoopInterferenceBridge
 import QOU.StandardModel.HiggsCPReadings
+import QOU.StandardModel.HiggsCarrierCriterion
 import QOU.StandardModel.HiggsCPSymmetryTypes
 import QOU.StandardModel.HiggsCovariantShadowObstruction
 import QOU.StandardModel.HiggsGaugeVertexWordsCustodialRho
