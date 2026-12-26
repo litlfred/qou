@@ -99,8 +99,11 @@ logarithm does not exist there. The text now states the range `u ≤ 1`.
 - The geometric bound in the Hoefsmit block had no proof, and a trace that does not depend on the level has no such
   error. The same estimate stands in `rem:universal-braid-branching-comparison` and `rem:hecke-convergence-bound`,
   as a comparison with measured masses. Those two are not changed here.
-- The Hoefsmit block writes the trace weight as `dim_q(λ)²/[k]_q!`. That weight is not a trace weight
-  (`OcneanuCoherentTower`, header): at `k = 2` the two weights add up to `2/[2]_q`, not `1`. Not changed here.
+- The Hoefsmit block wrote the Markov trace with the weights `dim_q(λ)²/[k]_q!`. Their sum at `k = 2` is `2/[2]_q`,
+  not `1`, so they are not the trace weights. The text now has `tr_M = Σ y_λ χ_λ` with `y_λ = s_λ(q, q⁻¹)/[2]_q^k`
+  (`prop:wedderburn-trace-identity`) and the Jones polynomial with its factor `q^{-2e}[2]_q^{k-1}`
+  (`thm:jones-markov-trace`). Checked by exact computation on three strands: `1` for the unknot (two words) and the
+  Jones polynomials of `4₁` and `3₁`. Other blocks that use `dim_q(λ)²/[k]_q!` name it as a separate weight.
 - `conj:diophantine-birthday` is false as stated. The growth `log₂ n + O(1)` holds for every real number, so it cannot
   separate algebraic from transcendental ones. `thm:diophantine-birthday-trajectory` states what is true.
 
