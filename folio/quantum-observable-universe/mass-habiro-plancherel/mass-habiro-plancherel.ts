@@ -353,6 +353,7 @@ export default chapter({
         "plancherel-term-7-formulation",
         "unified-curvature-rank-mass-formula",
         "unified-curvature-rank-mass-formula-table-data",
+        "curvature-rank-mass-free-data",
         "confinement-categorical-proof",
         "plancherel-weight-boundedness",
         "plancherel-weight-boundedness-table-data",
