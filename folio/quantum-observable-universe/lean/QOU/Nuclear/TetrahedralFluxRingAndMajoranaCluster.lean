@@ -1635,30 +1635,36 @@ theorem closedPlaquette_nine_and_twelve_overlap_ring {R : Type*} [CommRing R]
       _ = (q ^ 12 * (q + qinv) ^ 4 + 8 * (q ^ 12 * qinv ^ 12)) * epsNormSqRing qinv ^ 4 := by ring
       _ = (q ^ 12 * (q + qinv) ^ 4 + 8) * epsNormSqRing qinv ^ 4 := by rw [hq12]; ring
 
-/-- **Connected Colour-Octet Cumulant Ratios (`N_c² - 1 = 8`) over `[Field K]`:**
-Subtracting the disconnected singlet tree background `(q³ / [3]_q)^k` from the normalized closed
-`k`-cluster plaquette overlap isolates the pure `8_c` gluon-ring holonomy:
-- `t₃^△(q) - (q³ / [3]_q)³ = -8 / ([2]_q³ [3]_q³)` (`k = 3`),
-- `t₄^□(q) - (q³ / [3]_q)⁴ = +8 / ([2]_q⁴ [3]_q⁴)` (`k = 4`). -/
-theorem closedPlaquette_connected_cumulants_field {K : Type*} [Field K]
-    (q : K) (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0) :
-    let q2 := q + q⁻¹
-    let q3 := q ^ 2 + 1 + q⁻¹ ^ 2
-    ((q ^ 9 * q2 ^ 3 - 8) / (q2 ^ 3 * q3 ^ 3) - (q ^ 3 / q3) ^ 3 =
-      -8 / (q2 ^ 3 * q3 ^ 3)) ∧
-    ((q ^ 12 * q2 ^ 4 + 8) / (q2 ^ 4 * q3 ^ 4) - (q ^ 3 / q3) ^ 4 =
-      8 / (q2 ^ 4 * q3 ^ 4)) := by
-  have _ := hq
-  -- Prove over general `q2 ≠ 0, q3 ≠ 0` so the certificate never expands `q + q⁻¹` or `q² + 1 + q⁻²`.
-  have hgen : ∀ (a b : K), a ≠ 0 → b ≠ 0 →
-      ((q ^ 9 * a ^ 3 - 8) / (a ^ 3 * b ^ 3) - (q ^ 3 / b) ^ 3 = -8 / (a ^ 3 * b ^ 3)) ∧
-      ((q ^ 12 * a ^ 4 + 8) / (a ^ 4 * b ^ 4) - (q ^ 3 / b) ^ 4 = 8 / (a ^ 4 * b ^ 4)) := by
+/-- **Connected Colour-Octet Cumulant Ratios (`N_c² - 1 = 8`), ring form:**
+Over any commutative ring `R`, if `[2]_q = q + q'` and `[3]_q = q² + 1 + q'²` are units, then with
+`x⁻¹ = Ring.inverse x`, subtracting the disconnected singlet background `(q³ · [3]_q⁻¹)^k` from the
+normalized closed `k`-cluster overlap leaves `-8 · ([2]_q³ [3]_q³)⁻¹` (`k = 3`) and
+`+8 · ([2]_q⁴ [3]_q⁴)⁻¹` (`k = 4`). The field statement `closedPlaquette_connected_cumulants_field`
+is the case `q' = q⁻¹`. -/
+theorem closedPlaquette_connected_cumulants_ring {R : Type*} [CommRing R]
+    (q qinv : R) (hq2 : IsUnit (q + qinv)) (hq3 : IsUnit (q ^ 2 + 1 + qinv ^ 2)) :
+    let q2 := q + qinv
+    let q3 := q ^ 2 + 1 + qinv ^ 2
+    ((q ^ 9 * q2 ^ 3 - 8) * Ring.inverse (q2 ^ 3 * q3 ^ 3) - (q ^ 3 * Ring.inverse q3) ^ 3 =
+      -8 * Ring.inverse (q2 ^ 3 * q3 ^ 3)) ∧
+    ((q ^ 12 * q2 ^ 4 + 8) * Ring.inverse (q2 ^ 4 * q3 ^ 4) - (q ^ 3 * Ring.inverse q3) ^ 4 =
+      8 * Ring.inverse (q2 ^ 4 * q3 ^ 4)) := by
+  -- Prove over general units `a, b` so the certificate never expands `[2]_q` or `[3]_q`.
+  have hgen : ∀ (a b : R), IsUnit a → IsUnit b →
+      ((q ^ 9 * a ^ 3 - 8) * Ring.inverse (a ^ 3 * b ^ 3) - (q ^ 3 * Ring.inverse b) ^ 3 =
+        -8 * Ring.inverse (a ^ 3 * b ^ 3)) ∧
+      ((q ^ 12 * a ^ 4 + 8) * Ring.inverse (a ^ 4 * b ^ 4) - (q ^ 3 * Ring.inverse b) ^ 4 =
+        8 * Ring.inverse (a ^ 4 * b ^ 4)) := by
     intro a b ha hb
+    have eB := Ring.mul_inverse_cancel _ hb
+    have eD3 := Ring.mul_inverse_cancel _ ((ha.pow 3).mul (hb.pow 3))
+    have eD4 := Ring.mul_inverse_cancel _ ((ha.pow 4).mul (hb.pow 4))
     refine ⟨?_, ?_⟩
-    · linear_combination (q ^ 9 * b⁻¹ ^ 3 * (a ^ 2 * a⁻¹ ^ 2 + a * a⁻¹ + 1)) * mul_inv_cancel₀ ha
-    · linear_combination (q ^ 12 * b⁻¹ ^ 4 * (a * a⁻¹ + 1) * (a ^ 2 * a⁻¹ ^ 2 + 1)) *
-        mul_inv_cancel₀ ha
-  exact hgen (q + q⁻¹) (q ^ 2 + 1 + q⁻¹ ^ 2) hq2 hq3
+    · linear_combination q ^ 9 * (Ring.inverse b ^ 3 * eD3 - a ^ 3 * Ring.inverse (a ^ 3 * b ^ 3) *
+        (b ^ 2 * Ring.inverse b ^ 2 + b * Ring.inverse b + 1) * eB)
+    · linear_combination q ^ 12 * (Ring.inverse b ^ 4 * eD4 - a ^ 4 * Ring.inverse (a ^ 4 * b ^ 4) *
+        (b ^ 3 * Ring.inverse b ^ 3 + b ^ 2 * Ring.inverse b ^ 2 + b * Ring.inverse b + 1) * eB)
+  exact hgen (q + qinv) (q ^ 2 + 1 + qinv ^ 2) hq2 hq3
 
 end MultiClusterColourReconnection
 
@@ -1700,37 +1706,46 @@ with `k · Δ₈` adiabatic gap for simultaneous `k`-cluster `8_c^{⊗ k}` colou
 def kABlochHorowitzBinding {K : Type*} [Field K] (A : ℕ) (Δ₈ v₂ v₃ v₄ : K) : K :=
   kASimplexBinding A (v₂ ^ 2 / (2 * Δ₈)) (v₃ ^ 2 / (3 * Δ₈)) (v₄ ^ 2 / (4 * Δ₈))
 
-/-- **Strict Super-Pairwise Binding Enhancement from Cyclic `3`- and `4`-Body Plaquettes (`§7c`):**
-Over any `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`, if `0 < Δ₈`, `v₂ ≠ 0`, `v₃ ≠ 0`, `v₄ ≠ 0`:
-1. `kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ = v₂² / (2 Δ₈) > 0` (deuteron untouched);
-2. `3 * kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ < kABlochHorowitzBinding 3 Δ₈ v₂ v₃ v₄`;
-3. `6 * kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ + 4 * (v₃ ^ 2 / (3 * Δ₈)) < kABlochHorowitzBinding 4 Δ₈ v₂ v₃ v₄`. -/
-theorem kABlochHorowitz_super_pairwise_enhancement
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (Δ₈ v₂ v₃ v₄ : K) (hΔ : 0 < Δ₈) (hv₂ : v₂ ≠ 0) (hv₃ : v₃ ≠ 0) (hv₄ : v₄ ≠ 0) :
-    0 < kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ ∧
-    kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ = v₂ ^ 2 / (2 * Δ₈) ∧
-    3 * kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ < kABlochHorowitzBinding 3 Δ₈ v₂ v₃ v₄ ∧
-    6 * kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ + 4 * (v₃ ^ 2 / (3 * Δ₈)) <
-      kABlochHorowitzBinding 4 Δ₈ v₂ v₃ v₄ := by
-  have hd := kASimplexBinding_deuteron_invariance_and_light_nuclei
-    (v₂ ^ 2 / (2 * Δ₈)) (v₃ ^ 2 / (3 * Δ₈)) (v₄ ^ 2 / (4 * Δ₈))
-  unfold kABlochHorowitzBinding
-  rw [hd.1, hd.2.1, hd.2.2]
-  have hb2 : 0 < v₂ ^ 2 / (2 * Δ₈) := div_pos (sq_pos_of_ne_zero hv₂) (by positivity)
-  have hb3 : 0 < v₃ ^ 2 / (3 * Δ₈) := div_pos (sq_pos_of_ne_zero hv₃) (by positivity)
-  have hb4 : 0 < v₄ ^ 2 / (4 * Δ₈) := div_pos (sq_pos_of_ne_zero hv₄) (by positivity)
-  exact ⟨hb2, rfl, by linarith, by linarith⟩
+/-- Ring form of `kABlochHorowitzBinding`, with `Ring.inverse` in place of division. At a field it
+is `kABlochHorowitzBinding` (`kABlochHorowitzBinding_eq_R`). -/
+noncomputable def kABlochHorowitzBindingR {R : Type*} [CommRing R] (A : ℕ) (Δ₈ v₂ v₃ v₄ : R) : R :=
+  kASimplexBinding A (v₂ ^ 2 * Ring.inverse (2 * Δ₈)) (v₃ ^ 2 * Ring.inverse (3 * Δ₈))
+    (v₄ ^ 2 * Ring.inverse (4 * Δ₈))
 
-/-- Archimedean `ℝ` specialization of `kABlochHorowitz_super_pairwise_enhancement` (`§7c` `_real` bridge). -/
-theorem kABlochHorowitz_super_pairwise_enhancement_real
-    (Δ₈ v₂ v₃ v₄ : ℝ) (hΔ : 0 < Δ₈) (hv₂ : v₂ ≠ 0) (hv₃ : v₃ ≠ 0) (hv₄ : v₄ ≠ 0) :
-    0 < kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ ∧
-    kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ = v₂ ^ 2 / (2 * Δ₈) ∧
-    3 * kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ < kABlochHorowitzBinding 3 Δ₈ v₂ v₃ v₄ ∧
-    6 * kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ + 4 * (v₃ ^ 2 / (3 * Δ₈)) <
-      kABlochHorowitzBinding 4 Δ₈ v₂ v₃ v₄ :=
-  kABlochHorowitz_super_pairwise_enhancement (K := ℝ) Δ₈ v₂ v₃ v₄ hΔ hv₂ hv₃ hv₄
+/-- **Strict Super-Pairwise Binding Enhancement from Cyclic `3`- and `4`-Body Plaquettes
+(ordered-ring form):** over any strict ordered commutative ring, if `0 < Δ₈`, `2 Δ₈`, `3 Δ₈`,
+`4 Δ₈` are units and `v₂, v₃, v₄ ≠ 0`, then with `x⁻¹ = Ring.inverse x`:
+1. `kABlochHorowitzBindingR 2 Δ₈ v₂ v₃ v₄ = v₂² · (2 Δ₈)⁻¹ > 0` (deuteron untouched);
+2. `3 * kABlochHorowitzBindingR 2 … < kABlochHorowitzBindingR 3 …`;
+3. `6 * kABlochHorowitzBindingR 2 … + 4 * (v₃² · (3 Δ₈)⁻¹) < kABlochHorowitzBindingR 4 …`.
+The ordered-field statement `kABlochHorowitz_super_pairwise_enhancement` is its corollary. -/
+theorem kABlochHorowitz_super_pairwise_enhancementR
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (Δ₈ v₂ v₃ v₄ : R) (hΔ : 0 < Δ₈) (hu2 : IsUnit (2 * Δ₈)) (hu3 : IsUnit (3 * Δ₈))
+    (hu4 : IsUnit (4 * Δ₈)) (hv₂ : v₂ ≠ 0) (hv₃ : v₃ ≠ 0) (hv₄ : v₄ ≠ 0) :
+    0 < kABlochHorowitzBindingR 2 Δ₈ v₂ v₃ v₄ ∧
+    kABlochHorowitzBindingR 2 Δ₈ v₂ v₃ v₄ = v₂ ^ 2 * Ring.inverse (2 * Δ₈) ∧
+    3 * kABlochHorowitzBindingR 2 Δ₈ v₂ v₃ v₄ < kABlochHorowitzBindingR 3 Δ₈ v₂ v₃ v₄ ∧
+    6 * kABlochHorowitzBindingR 2 Δ₈ v₂ v₃ v₄ + 4 * (v₃ ^ 2 * Ring.inverse (3 * Δ₈)) <
+      kABlochHorowitzBindingR 4 Δ₈ v₂ v₃ v₄ := by
+  have hinv_pos : ∀ x : R, IsUnit x → 0 < x → 0 < Ring.inverse x := by
+    intro x hx hpos
+    refine lt_of_not_ge fun hneg => ?_
+    have hle : x * Ring.inverse x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hpos.le hneg
+    rw [Ring.mul_inverse_cancel x hx] at hle
+    exact absurd hle (not_le.mpr one_pos)
+  have hd := kASimplexBinding_deuteron_invariance_and_light_nuclei
+    (v₂ ^ 2 * Ring.inverse (2 * Δ₈)) (v₃ ^ 2 * Ring.inverse (3 * Δ₈))
+    (v₄ ^ 2 * Ring.inverse (4 * Δ₈))
+  unfold kABlochHorowitzBindingR
+  rw [hd.1, hd.2.1, hd.2.2]
+  have hb2 : 0 < v₂ ^ 2 * Ring.inverse (2 * Δ₈) :=
+    mul_pos (sq_pos_of_ne_zero hv₂) (hinv_pos _ hu2 (by positivity))
+  have hb3 : 0 < v₃ ^ 2 * Ring.inverse (3 * Δ₈) :=
+    mul_pos (sq_pos_of_ne_zero hv₃) (hinv_pos _ hu3 (by positivity))
+  have hb4 : 0 < v₄ ^ 2 * Ring.inverse (4 * Δ₈) :=
+    mul_pos (sq_pos_of_ne_zero hv₄) (hinv_pos _ hu4 (by positivity))
+  exact ⟨hb2, rfl, by linarith, by linarith⟩
 
 /-! ## §5. 3D Jacobi `(A - 1)` Kinetic Factorization & Hall–Post Super-Pairwise Bound (`§7c`) -/
 
@@ -1787,5 +1802,66 @@ theorem hall_post_variational_exceeds_six_deuterons_real
   hall_post_variational_exceeds_six_deuterons (K := ℝ) t₂ b₂ E_var4 ht hb hvar
 
 end SimplexBindingHierarchy
+
+/-! ## §6. Field forms
+
+Each field statement here is the corollary of the ring statement named in its docstring: at a
+field `Ring.inverse x = x⁻¹`, so `a * Ring.inverse b = a / b`. -/
+
+section FieldForms
+
+variable {K : Type*} [Field K]
+
+theorem kABlochHorowitzBinding_eq_R (A : ℕ) (Δ₈ v₂ v₃ v₄ : K) :
+    kABlochHorowitzBinding A Δ₈ v₂ v₃ v₄ = kABlochHorowitzBindingR A Δ₈ v₂ v₃ v₄ := by
+  simp only [kABlochHorowitzBinding, kABlochHorowitzBindingR, Ring.inverse_eq_inv, div_eq_mul_inv]
+
+/-- **Connected Colour-Octet Cumulant Ratios (`N_c² - 1 = 8`) over `[Field K]`:**
+Subtracting the disconnected singlet tree background `(q³ / [3]_q)^k` from the normalized closed
+`k`-cluster plaquette overlap isolates the pure `8_c` gluon-ring holonomy:
+- `t₃^△(q) - (q³ / [3]_q)³ = -8 / ([2]_q³ [3]_q³)` (`k = 3`),
+- `t₄^□(q) - (q³ / [3]_q)⁴ = +8 / ([2]_q⁴ [3]_q⁴)` (`k = 4`). -/
+theorem closedPlaquette_connected_cumulants_field
+    (q : K) (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0) :
+    let q2 := q + q⁻¹
+    let q3 := q ^ 2 + 1 + q⁻¹ ^ 2
+    ((q ^ 9 * q2 ^ 3 - 8) / (q2 ^ 3 * q3 ^ 3) - (q ^ 3 / q3) ^ 3 =
+      -8 / (q2 ^ 3 * q3 ^ 3)) ∧
+    ((q ^ 12 * q2 ^ 4 + 8) / (q2 ^ 4 * q3 ^ 4) - (q ^ 3 / q3) ^ 4 =
+      8 / (q2 ^ 4 * q3 ^ 4)) := by
+  have _ := hq
+  simpa only [div_eq_mul_inv, Ring.inverse_eq_inv] using
+    closedPlaquette_connected_cumulants_ring q q⁻¹ hq2.isUnit hq3.isUnit
+
+/-- **Strict Super-Pairwise Binding Enhancement from Cyclic `3`- and `4`-Body Plaquettes (`§7c`):**
+Over any `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`, if `0 < Δ₈`, `v₂ ≠ 0`, `v₃ ≠ 0`, `v₄ ≠ 0`:
+1. `kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ = v₂² / (2 Δ₈) > 0` (deuteron untouched);
+2. `3 * kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ < kABlochHorowitzBinding 3 Δ₈ v₂ v₃ v₄`;
+3. `6 * kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ + 4 * (v₃ ^ 2 / (3 * Δ₈)) < kABlochHorowitzBinding 4 Δ₈ v₂ v₃ v₄`. -/
+theorem kABlochHorowitz_super_pairwise_enhancement
+    [LinearOrder K] [IsStrictOrderedRing K]
+    (Δ₈ v₂ v₃ v₄ : K) (hΔ : 0 < Δ₈) (hv₂ : v₂ ≠ 0) (hv₃ : v₃ ≠ 0) (hv₄ : v₄ ≠ 0) :
+    0 < kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ ∧
+    kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ = v₂ ^ 2 / (2 * Δ₈) ∧
+    3 * kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ < kABlochHorowitzBinding 3 Δ₈ v₂ v₃ v₄ ∧
+    6 * kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ + 4 * (v₃ ^ 2 / (3 * Δ₈)) <
+      kABlochHorowitzBinding 4 Δ₈ v₂ v₃ v₄ := by
+  simpa only [kABlochHorowitzBinding_eq_R, div_eq_mul_inv, Ring.inverse_eq_inv] using
+    kABlochHorowitz_super_pairwise_enhancementR Δ₈ v₂ v₃ v₄ hΔ
+      (show (0 : K) < 2 * Δ₈ by positivity).ne'.isUnit
+      (show (0 : K) < 3 * Δ₈ by positivity).ne'.isUnit
+      (show (0 : K) < 4 * Δ₈ by positivity).ne'.isUnit hv₂ hv₃ hv₄
+
+/-- Archimedean `ℝ` specialization of `kABlochHorowitz_super_pairwise_enhancement` (`§7c` `_real` bridge). -/
+theorem kABlochHorowitz_super_pairwise_enhancement_real
+    (Δ₈ v₂ v₃ v₄ : ℝ) (hΔ : 0 < Δ₈) (hv₂ : v₂ ≠ 0) (hv₃ : v₃ ≠ 0) (hv₄ : v₄ ≠ 0) :
+    0 < kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ ∧
+    kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ = v₂ ^ 2 / (2 * Δ₈) ∧
+    3 * kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ < kABlochHorowitzBinding 3 Δ₈ v₂ v₃ v₄ ∧
+    6 * kABlochHorowitzBinding 2 Δ₈ v₂ v₃ v₄ + 4 * (v₃ ^ 2 / (3 * Δ₈)) <
+      kABlochHorowitzBinding 4 Δ₈ v₂ v₃ v₄ :=
+  kABlochHorowitz_super_pairwise_enhancement (K := ℝ) Δ₈ v₂ v₃ v₄ hΔ hv₂ hv₃ hv₄
+
+end FieldForms
 
 end QOU.Nuclear.TetrahedralFluxRingAndMajoranaCluster

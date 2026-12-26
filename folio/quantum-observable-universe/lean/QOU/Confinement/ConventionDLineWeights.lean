@@ -71,7 +71,7 @@ theorem zD_trace_Pm (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (τ : A →ₗ[K] K) 
   have h2 : q + q⁻¹ ≠ 0 := by
     intro h
     apply hq1
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
+    have : q * (q + q⁻¹) = q ^ 2 + 1 := by linear_combination mul_inv_cancel₀ hq
     rw [← this, h, mul_zero]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (-q*(q + q⁻¹)⁻¹) * (mul_inv_cancel₀ hq1)
