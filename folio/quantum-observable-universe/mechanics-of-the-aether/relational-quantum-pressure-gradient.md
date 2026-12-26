@@ -15,7 +15,7 @@ On the three-strand braid group $B_3$, the two-dimensional reduced Burau represe
 $$
   Q_A(a) = -\sum_{B \in V} \kappa_{AB}\,\bigl(r_a(A, B) - 1\bigr).
 $$
-On $V \times W$ with product amplitude $(a \otimes u)_{(A, A')} = a_A\,u_{A'}$, the ratio satisfies $r_{a \otimes u}\bigl((A, A'), (B, A')\bigr) = r_a(A, B)$ whenever $u_{A'} \in K^{\times}$, and $r_{a \otimes u}\bigl((A, A'), (A, B')\bigr) = r_u(A', B')$ whenever $a_A \in K^{\times}$. For every $\Phi : V \to K$ and $c \in K$, the osmotic velocity $1$-cochain $\delta\Phi(A, B) := \Phi_B - \Phi_A$ satisfies $\delta\Phi(A, A) = 0$, $\delta\Phi(B, A) = -\delta\Phi(A, B)$, $\delta\Phi(A, B) + \delta\Phi(B, C) = \delta\Phi(A, C)$, and $\delta(\Phi + c)(A, B) = \delta\Phi(A, B)$; for every map $E : K \to K$ satisfying $E(x + y) = E(x)\,E(y)$ with $E(\Phi_A) \in K^{\times}$, the amplitude $a_X = E(\Phi_X)$ satisfies $r_a(A, B) = E\bigl(\delta\Phi(A, B)\bigr)$.
+On $V \times W$ with product amplitude $(a \otimes u)_{(A, A')} = a_A\,u_{A'}$, the ratio satisfies $r_{a \otimes u}\bigl((A, A'), (B, A')\bigr) = r_a(A, B)$ whenever $u_{A'} \in K^{\times}$, and $r_{a \otimes u}\bigl((A, A'), (A, B')\bigr) = r_u(A', B')$ whenever $a_A \in K^{\times}$. For every $\Phi : V \to K$ and $\lambda \in K$, the osmotic velocity $1$-cochain $\delta\Phi(A, B) := \Phi_B - \Phi_A$ satisfies $\delta\Phi(A, A) = 0$, $\delta\Phi(B, A) = -\delta\Phi(A, B)$, $\delta\Phi(A, B) + \delta\Phi(B, C) = \delta\Phi(A, C)$, and $\delta(\Phi + \lambda)(A, B) = \delta\Phi(A, B)$; for every map $\operatorname{exp}_q : K \to K$ satisfying $\operatorname{exp}_q(x + y) = \operatorname{exp}_q(x)\,\operatorname{exp}_q(y)$ with $\operatorname{exp}_q(\Phi_A) \in K^{\times}$, the amplitude $a_X = \operatorname{exp}_q(\Phi_X)$ satisfies $r_a(A, B) = \operatorname{exp}_q\bigl(\delta\Phi(A, B)\bigr)$.
 
 *(b)* (*Exact $1$-coboundary, scale invariance, and zero internal circulation.*) For all $A, B, C \in V$ and every $c \in K^{\times}$, the discrete quantum-pressure gradient satisfies $(\nabla_{\mathrm{rel}} Q)_{AA}(a) = 0$, $(\nabla_{\mathrm{rel}} Q)_{BA}(a) = -(\nabla_{\mathrm{rel}} Q)_{AB}(a)$, $(\nabla_{\mathrm{rel}} Q)_{AB}(a) + (\nabla_{\mathrm{rel}} Q)_{BC}(a) = (\nabla_{\mathrm{rel}} Q)_{AC}(a)$, and $(\nabla_{\mathrm{rel}} Q)_{AB}(c\,a) = (\nabla_{\mathrm{rel}} Q)_{AB}(a)$. Along every finite walk $v_0, v_1, \dots, v_m$ in $V$,
 $$
@@ -40,22 +40,22 @@ $$
   B_2(t) = \begin{pmatrix} 1 & 0 \\ t & -t \end{pmatrix}, \qquad
   B_2^{-1}(t^{-1}) = \begin{pmatrix} 1 & 0 \\ 1 & -t^{-1} \end{pmatrix},
 $$
-and the chiral transfer step $V(t, t^{-1}) := B_1(t)\,B_2^{-1}(t^{-1})$ representing $\sigma_1 \sigma_2^{-1} \in B_3$. Then $(B_i(t) + t\,I_2)(B_i(t) - I_2) = 0$ for $i \in \{1, 2\}$, $B_2(t)\,B_2^{-1}(t^{-1}) = I_2$, $B_1(t) B_2(t) B_1(t) = B_2(t) B_1(t) B_2(t)$,
+and the chiral transfer step $M(t, t^{-1}) := B_1(t)\,B_2^{-1}(t^{-1})$ representing $\sigma_1 \sigma_2^{-1} \in B_3$. Then $(B_i(t) + t\,I_2)(B_i(t) - I_2) = 0$ for $i \in \{1, 2\}$, $B_2(t)\,B_2^{-1}(t^{-1}) = I_2$, $B_1(t) B_2(t) B_1(t) = B_2(t) B_1(t) B_2(t)$,
 $$
-  V(t, t^{-1}) = \begin{pmatrix} 1 - t & -t^{-1} \\ 1 & -t^{-1} \end{pmatrix}, \qquad
-  \det V(t, t^{-1}) = 1, \qquad
-  V(t, t^{-1})^2 - \bigl(\operatorname{tr} V(t, t^{-1})\bigr)\,V(t, t^{-1}) + I_2 = 0,
+  M(t, t^{-1}) = \begin{pmatrix} 1 - t & -t^{-1} \\ 1 & -t^{-1} \end{pmatrix}, \qquad
+  \det M(t, t^{-1}) = 1, \qquad
+  M(t, t^{-1})^2 - \bigl(\operatorname{tr} M(t, t^{-1})\bigr)\,M(t, t^{-1}) + I_2 = 0,
 $$
-$V(1, 1)^3 = I_2$, $\operatorname{tr} V(t, t^{-1}) = 1 - (t + t^{-1})$, and the trace shift from the classical period-$3$ cycle satisfies
+$M(1, 1)^3 = I_2$, $\operatorname{tr} M(t, t^{-1}) = 1 - (t + t^{-1})$, and the trace shift from the classical period-$3$ cycle satisfies
 $$
-  \operatorname{tr} V(t, t^{-1}) - \operatorname{tr} V(1, 1) = 2 - (t + t^{-1}) = -t\,(1 - t^{-1})^2.
+  \operatorname{tr} M(t, t^{-1}) - \operatorname{tr} M(1, 1) = 2 - (t + t^{-1}) = -t\,(1 - t^{-1})^2.
 $$
-At $t = q$, $\operatorname{tr} V(q, q^{-1}) = 1 - [2]_q$ is the boundary quantum pressure $Q_0$ of $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ and $\operatorname{tr} V(q, q^{-1}) - \operatorname{tr} V(1, 1) = 2 - [2]_q = -q\,\hbar_q^2$ is the bulk quantum pressure $Q_{\mathrm{bulk}}$.
+At $t = q$, $\operatorname{tr} M(q, q^{-1}) = 1 - [2]_q$ is the boundary quantum pressure $Q_0$ of $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ and $\operatorname{tr} M(q, q^{-1}) - \operatorname{tr} M(1, 1) = 2 - [2]_q = -q\,\hbar_q^2$ is the bulk quantum pressure $Q_{\mathrm{bulk}}$.
 
-*(g)* (*Elliptic $q$-spiroid versus hyperbolic Arnold cat-map discriminant dichotomy.*) Over $K$, the characteristic discriminants of $V(t, t^{-1})$ and of its sign flip $V(-t, -t^{-1})$ factor as
+*(g)* (*Elliptic $q$-spiroid versus hyperbolic Arnold cat-map discriminant dichotomy.*) Over $K$, the characteristic discriminants of $M(t, t^{-1})$ and of its sign flip $M(-t, -t^{-1})$ factor as
 $$
-  \bigl(\operatorname{tr} V(t, t^{-1})\bigr)^2 - 4 = (t + t^{-1} + 1)\,(t + t^{-1} - 3),
+  \bigl(\operatorname{tr} M(t, t^{-1})\bigr)^2 - 4 = (t + t^{-1} + 1)\,(t + t^{-1} - 3),
   \qquad
-  \bigl(\operatorname{tr} V(-t, -t^{-1})\bigr)^2 - 4 = (t + t^{-1} + 3)\,(t + t^{-1} - 1),
+  \bigl(\operatorname{tr} M(-t, -t^{-1})\bigr)^2 - 4 = (t + t^{-1} + 3)\,(t + t^{-1} - 1),
 $$
-with $V(-1, -1) = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ the classical Arnold cat map. Over any strictly ordered commutative ring $L$, the bounds $2 \leq t + t^{-1} < 3$ imply $\bigl(\operatorname{tr} V(t, t^{-1})\bigr)^2 - 4 < 0$ (elliptic bounded-rotation regime), whereas $1 < t + t^{-1}$ implies $\bigl(\operatorname{tr} V(-t, -t^{-1})\bigr)^2 - 4 > 0$ (hyperbolic Anosov saddle regime).
+with $M(-1, -1) = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ the classical Arnold cat map. Over any strictly ordered commutative ring $L$, the bounds $2 \leq t + t^{-1} < 3$ imply $\bigl(\operatorname{tr} M(t, t^{-1})\bigr)^2 - 4 < 0$ (elliptic bounded-rotation regime), whereas $1 < t + t^{-1}$ implies $\bigl(\operatorname{tr} M(-t, -t^{-1})\bigr)^2 - 4 > 0$ (hyperbolic Anosov saddle regime).
