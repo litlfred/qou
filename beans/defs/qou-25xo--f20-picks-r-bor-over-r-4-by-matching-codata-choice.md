@@ -2,7 +2,7 @@
 # qou-25xo
 $schema: bean/1.0.0
 title: 'F20 picks R_Bor over R_4 by matching CODATA (choice by the miss)'
-status: todo
+status: in-progress
 type: bug
 priority: high
 tags:
@@ -20,3 +20,5 @@ f20_borromean_pion_cloud_and_recoil_bridge_probe.py lines 566-569 eliminate R_4 
 2026-12-25T16:08:12Z: register status changed per owner ruling in https://github.com/litlfred/qou/pull/19344 (bean qou-rg25).
 
 _2026-12-26_ — Note (thread "Derive the Dirac operator follow-ups"): main 4278583f030 (2026-12-26, f20_microscopic_ga_and_rbor_probe.py + Lean bridge) claims a non-empirical R_Bor-vs-R_4 selection via the N47 FCC touching-bag Kepler ceiling. Whether that closes this bean is the owner's call; not claimed.
+
+_2026-12-26T12:05Z_ — Claimed by thread "Derive the Dirac operator follow-ups" (https://claude.ai/code/session_01VQDpPfbmCjxD4Y5mVNx9Cm); the Anti-gravity takeover thread confirmed it is not on it. Finding: the Kepler ceiling of 4278583f030 is non-circular when N47 rests on mechanisms B/C (not A, which uses R_Bor). R_4 (touching diameter 1.6325 λ̄_π) overpacks at every d in the R_Bor-free bracket [1.4208, 1.5764]; R_Bor (1.4965) passes only for d ≥ 1.4965, incl. d = 3/2. One-sided: excludes R_4, does not derive R_Bor. Audit docs/audits/2026-12-26-f20-rbor-kepler-noncircularity.md (docs PR). Relabel of the F20 radius choice goes on an owner card.
