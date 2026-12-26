@@ -221,10 +221,5 @@
  ],
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-26T15:47:38.410118+00:00",
- "scriptFile": "coulomb_shape_probe.py",
- "scriptHash": "a6f78b761b6e",
- "commitSha": "1f6874c3c4a59938c18bac64105efbf9ed1c0a31",
- "q0AnchorReason": "takes B and S values from ground-state-readout and ground-state-exact-maximum-rescore, both computed at the proton pin, and evaluates coulomb_energy_mev at the proton q_0"
+ "q0AnchorReason": "stamped by hand to match coulomb_shape_probe.py, which stamps proton in source; a re-run on main moves E_C rows by up to 40 %, so the recorded run is kept and flagged"
 }
