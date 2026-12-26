@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-confinement-nf-pppnnn-atom-word",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:confinement-nf-pppnnn-atom-word",
+  "kind": "remark",
+  "title": "The canonical $pppnnn$ atom word",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-nf-partial-proof"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-confinement-nf-partial-proof",
+  "text": "confinement-nf-pppnnn-atom-word.md",
+  "provenance": "authored"
+}

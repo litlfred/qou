@@ -23,7 +23,7 @@ $$
 
 *where $\lambda'$ is the conjugate partition. Both hold for every $n$, with no restriction.*
 
-**Why this is a theorem and not a definition**
+**Theorem status, not a definition**
 
 Writing $\Delta_\lambda = (-1)^{n(\lambda)}\dim V_\lambda$ by itself asserts nothing — it names
 a product of a sign and a dimension. The content is that **neither factor is free**:

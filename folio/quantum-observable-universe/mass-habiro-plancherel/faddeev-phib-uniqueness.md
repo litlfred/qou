@@ -19,7 +19,7 @@ which on the branch $\mathrm{Im} b^2 > 0$ converges and equals the Faddeev conto
 integral. It is the canonical solution — it satisfies both hypotheses with $c = 1$, so the
 admissible class is nonempty and the constant is genuinely pinned.
 
-**Why the shift equations alone do not suffice**
+**Insufficiency of the shift equations alone**
 
 The two first-order $q$-difference equations are invariant under multiplication by any function
 elliptic for the aether lattice $\langle ib, i/b\rangle$: the shift multipliers cancel in the
