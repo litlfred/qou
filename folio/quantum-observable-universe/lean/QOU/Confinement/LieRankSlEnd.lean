@@ -1,12 +1,14 @@
 import Mathlib.Algebra.Lie.Rank
 import Mathlib.LinearAlgebra.Trace
 import QOU.Confinement.CommutantDimension
+import QOU.Confinement.GenericDiagonal
 
 /-!
 # `rank 𝔰𝔩(V) = dim V − 1`, basis-free
 
 The Lie algebra `𝔰𝔩(V)` of trace-zero endomorphisms of a finite-dimensional vector space `V`
-over a field of characteristic zero has rank `dim V − 1`. Statement and proof use
+over an infinite field with `2 ≠ 0` (in particular any field of characteristic zero) has rank
+`dim V − 1`. Statement and proof use
 `Module.End K V` and `LinearMap.trace`, with no matrices (owner ruling 2026-12-19: restate
 over `Module.End`).
 
@@ -84,9 +86,8 @@ theorem finrank_sub_one_le_finrank_engel (x : slEnd K V) :
     have := congrArg (fun z : engel K x => ((z : slEnd K V) : Module.End K V)) h
     exact Subtype.ext this)
 
-theorem finrank_sub_one_le_rank [CharZero K] :
+theorem finrank_sub_one_le_rank [Infinite K] :
     finrank K V - 1 ≤ LieAlgebra.rank K (slEnd K V) := by
-  haveI : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
   obtain ⟨x, hx⟩ := LieAlgebra.exists_isRegular K (slEnd K V)
   rw [← (LieAlgebra.isRegular_iff_finrank_engel_eq_rank K x).mp hx]
   exact finrank_sub_one_le_finrank_engel x
@@ -191,38 +192,34 @@ theorem finrank_engel_diagEnd_le [Nonempty ι] (h : slEnd K V) (d : ι → K)
     rw [heq y, heq y']
     exact congrArg (diagEnd b) this)
 
-omit [DecidableEq ι] in
-/-- A regular element of `𝔰𝔩(V)`: `diagEnd b d` with distinct trace-zero eigenvalues. -/
-theorem exists_regular_diagEnd [CharZero K] [Nonempty ι] :
+/-- A regular element of `𝔰𝔩(V)`: `diagEnd b d` with distinct trace-zero eigenvalues, over an
+infinite field with `2 ≠ 0` (`GenericDiagonal.exists_injective_sum_zero`). -/
+theorem exists_regular_diagEnd [Infinite K] (h2 : (2 : K) ≠ 0) :
     ∃ (h : slEnd K V) (d : ι → K), (h : Module.End K V) = diagEnd b d ∧
       Function.Injective d := by
-  let σ := Fintype.equivFin ι
-  let c : K := (∑ i, ((σ i : ℕ) : K)) / Fintype.card ι
-  let d : ι → K := fun i => ((σ i : ℕ) : K) - c
-  have hN : (Fintype.card ι : K) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
-  have htr : ∑ i, d i = 0 := by
-    simp only [d, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, c]
-    field_simp
-    ring
-  refine ⟨⟨diagEnd b d, mem_slEnd.mpr (by rw [trace_diagEnd, htr])⟩, d, rfl, ?_⟩
-  intro i j hij
-  have : ((σ i : ℕ) : K) = ((σ j : ℕ) : K) := by simpa [d] using hij
-  exact σ.injective (Fin.ext (by exact_mod_cast this))
+  obtain ⟨d, hinj, htr⟩ := GenericDiagonal.exists_injective_sum_zero (ι := ι) h2
+  exact ⟨⟨diagEnd b d, mem_slEnd.mpr (by rw [trace_diagEnd, htr])⟩, d, rfl, hinj⟩
 
 end Basis
 
-theorem rank_le_finrank_sub_one [CharZero K] [Nontrivial V] :
+theorem rank_le_finrank_sub_one [Infinite K] (h2 : (2 : K) ≠ 0) [Nontrivial V] :
     LieAlgebra.rank K (slEnd K V) ≤ finrank K V - 1 := by
   let b := Module.finBasis K V
   haveI : Nonempty (Fin (finrank K V)) := Fin.pos_iff_nonempty.mp Module.finrank_pos
-  obtain ⟨h, d, hd, hinj⟩ := exists_regular_diagEnd b
+  obtain ⟨h, d, hd, hinj⟩ := exists_regular_diagEnd b h2
   have := finrank_engel_diagEnd_le b h d hd hinj
   rw [Fintype.card_fin] at this
   exact (LieAlgebra.rank_le_finrank_engel K h).trans this
 
+/-- **`rank 𝔰𝔩(V) = dim V − 1`** over any infinite field with `2 ≠ 0`, basis-free. -/
+theorem rank_slEnd_of_infinite [Infinite K] (h2 : (2 : K) ≠ 0) [Nontrivial V] :
+    LieAlgebra.rank K (slEnd K V) = finrank K V - 1 :=
+  le_antisymm (rank_le_finrank_sub_one h2) finrank_sub_one_le_rank
+
 /-- **`rank 𝔰𝔩(V) = dim V − 1`** over any field of characteristic zero, basis-free. -/
 theorem rank_slEnd [CharZero K] [Nontrivial V] :
     LieAlgebra.rank K (slEnd K V) = finrank K V - 1 :=
-  le_antisymm rank_le_finrank_sub_one finrank_sub_one_le_rank
+  haveI : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+  rank_slEnd_of_infinite two_ne_zero
 
 end QOU.Atomicity.LieRankSlEnd

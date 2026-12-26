@@ -14,7 +14,7 @@ injectivity argument of `SkewAdjointRankEnd` loses at most one dimension, and
 
 For a split basis `e₁, …, e_l, f₁, …, f_l, e₀` (`B eᵢ fⱼ = B fⱼ eᵢ = δᵢⱼ`, `B e₀ e₀ ≠ 0`, all
 other pairings zero) the element `diag(d, −d, 0)` with distinct nonzero `±dᵢ` gives the upper
-bound `l` and has `coeff 1 ≠ 0`, so `rank 𝔰𝔬(B) = l` in characteristic zero.
+bound `l` and has `coeff 1 ≠ 0`, so `rank 𝔰𝔬(B) = l` over any infinite field with `2 ≠ 0`.
 
 Everything is stated over `Module.End K V` (owner ruling 2026-12-19); the basis only names the
 regular element and the torus.
@@ -261,7 +261,7 @@ theorem skewOdd_diag_inr (hS : IsSplitOdd B b) (a : (l ⊕ l) ⊕ Unit → K)
   linear_combination this
 
 omit [FiniteDimensional K V] in
-theorem skewOdd_diag_zero [CharZero K] (hS : IsSplitOdd B b) (a : (l ⊕ l) ⊕ Unit → K)
+theorem skewOdd_diag_zero (h2 : (2 : K) ≠ 0) (hS : IsSplitOdd B b) (a : (l ⊕ l) ⊕ Unit → K)
     (hs : diagEnd b a ∈ skewAdjointLieSubalgebra B) (u : Unit) :
     a (.inr u) = 0 := by
   change diagEnd b a ∈ B.skewAdjointSubmodule at hs
@@ -269,27 +269,27 @@ theorem skewOdd_diag_zero [CharZero K] (hS : IsSplitOdd B b) (a : (l ⊕ l) ⊕ 
   have := hs (b (.inr ())) (b (.inr ()))
   simp only [diagEnd_basis, map_smul, LinearMap.smul_apply, smul_eq_mul, Pi.neg_apply,
     map_neg] at this
-  have h2 : (2 * a (.inr ())) * B (b (.inr ())) (b (.inr ())) = 0 := by
+  have h2' : (2 * a (.inr ())) * B (b (.inr ())) (b (.inr ())) = 0 := by
     linear_combination this
-  rcases mul_eq_zero.mp h2 with h | h
-  · simpa using h
+  rcases mul_eq_zero.mp h2' with h | h
+  · exact (mul_eq_zero.mp h).resolve_left h2
   · exact absurd h hS.oo
 
 omit [FiniteDimensional K V] in
 /-- A diagonal skew endomorphism is determined by its `e`-entries. -/
-theorem diag_skew_ext [CharZero K] (hS : IsSplitOdd B b) (a a' : (l ⊕ l) ⊕ Unit → K)
+theorem diag_skew_ext (h2 : (2 : K) ≠ 0) (hS : IsSplitOdd B b) (a a' : (l ⊕ l) ⊕ Unit → K)
     (hs : diagEnd b a ∈ skewAdjointLieSubalgebra B) (hs' : diagEnd b a' ∈ skewAdjointLieSubalgebra B)
     (he : ∀ i, a (.inl (.inl i)) = a' (.inl (.inl i))) : a = a' := by
   funext p
   rcases p with (i | i) | u
   · exact he i
   · rw [skewOdd_diag_inr hS a hs, skewOdd_diag_inr hS a' hs', he]
-  · rw [skewOdd_diag_zero hS a hs, skewOdd_diag_zero hS a' hs']
+  · rw [skewOdd_diag_zero h2 hS a hs, skewOdd_diag_zero h2 hS a' hs']
 
 omit [FiniteDimensional K V] in
 /-- **Upper bound.** For `d` with `(d, −d, 0)` injective, the Engel subalgebra of
 `diag(d, −d, 0)` has dimension at most `l`. -/
-theorem finrank_engel_oDiag_le [CharZero K] (hS : IsSplitOdd B b)
+theorem finrank_engel_oDiag_le (h2 : (2 : K) ≠ 0) (hS : IsSplitOdd B b)
     (h : skewAdjointLieSubalgebra B) (d : l → K) (hd : (h : Module.End K V) = diagEnd b (oDiag d))
     (hinj : Function.Injective (oDiag d)) :
     finrank K (engel K h) ≤ Fintype.card l := by
@@ -315,40 +315,30 @@ theorem finrank_engel_oDiag_le [CharZero K] (hS : IsSplitOdd B b)
   rw [← Module.finrank_fintype_fun_eq_card (R := K)]
   refine LinearMap.finrank_le_finrank_of_injective (f := φ) fun y y' hyy => ?_
   have hent : ent y = ent y' :=
-    diag_skew_ext hS _ _ (heq y ▸ (y : skewAdjointLieSubalgebra B).2)
+    diag_skew_ext h2 hS _ _ (heq y ▸ (y : skewAdjointLieSubalgebra B).2)
       (heq y' ▸ (y' : skewAdjointLieSubalgebra B).2) (fun i => congrFun hyy i)
   apply Subtype.ext; apply Subtype.ext
   rw [heq y, heq y', hent]
 
-theorem rank_le_card_odd [CharZero K] (hS : IsSplitOdd B b) :
+theorem rank_le_card_odd [Infinite K] (h2 : (2 : K) ≠ 0) (hS : IsSplitOdd B b) :
     LieAlgebra.rank K (skewAdjointLieSubalgebra B) ≤ Fintype.card l := by
-  let σ := Fintype.equivFin l
-  let d : l → K := fun i => ((σ i : ℕ) : K) + 1
-  have hpos : ∀ i j, d i + d j ≠ 0 := by
-    intro i j
-    have : d i + d j = (((σ i : ℕ) + (σ j : ℕ) + 2 : ℕ) : K) := by push_cast [d]; ring
-    rw [this]; exact Nat.cast_ne_zero.mpr (by omega)
-  have hne : ∀ i, d i ≠ 0 := by
-    intro i
-    have : d i = (((σ i : ℕ) + 1 : ℕ) : K) := by push_cast [d]; ring
-    rw [this]; exact Nat.cast_ne_zero.mpr (by omega)
+  obtain ⟨d, hdinj, hpos⟩ := GenericDiagonal.exists_injective_add_ne_zero (ι := l) h2
+  have hne : ∀ i, d i ≠ 0 := fun i h => hpos i i (by rw [h, add_zero])
   have hinj : Function.Injective (oDiag d) := by
     rintro ((i | i) | u) ((j | j) | v) hij <;>
       simp only [oDiag, spDiag, Sum.elim_inl, Sum.elim_inr] at hij
-    · have : ((σ i : ℕ) : K) = ((σ j : ℕ) : K) := by simpa [d] using hij
-      exact congrArg _ (congrArg _ (σ.injective (Fin.ext (by exact_mod_cast this))))
+    · exact congrArg _ (congrArg _ (hdinj hij))
     · exact absurd (by linear_combination hij) (hpos i j)
     · exact absurd hij (hne i)
     · exact absurd (by linear_combination -hij) (hpos i j)
-    · have : ((σ i : ℕ) : K) = ((σ j : ℕ) : K) := by simpa [d] using hij
-      exact congrArg _ (congrArg _ (σ.injective (Fin.ext (by exact_mod_cast this))))
+    · exact congrArg _ (congrArg _ (hdinj (neg_inj.mp hij)))
     · exact absurd (neg_eq_zero.mp hij) (hne i)
     · exact absurd hij.symm (hne j)
     · exact absurd (neg_eq_zero.mp hij.symm) (hne j)
     · rfl
   let h : skewAdjointLieSubalgebra B := ⟨diagEnd b (oDiag d), oDiag_mem_skew hS d⟩
   exact (LieAlgebra.rank_le_finrank_engel K h).trans
-    (finrank_engel_oDiag_le hS h d rfl hinj)
+    (finrank_engel_oDiag_le h2 hS h d rfl hinj)
 
 omit [FiniteDimensional K V] in
 theorem coord_pow_diagEnd {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι K V) (a : ι → K)
@@ -394,20 +384,26 @@ theorem charpoly_oDiag_one_coeff_one :
   rw [← h1]
   exact mt trailingCoeff_eq_zero.mp (LinearMap.charpoly_monic x).ne_zero
 
-/-- **`rank 𝔰𝔬₂ₗ₊₁ = l`.** A symmetric form with a split basis of odd dimension `2l + 1`, over a
-field of characteristic zero: its skew-adjoint Lie algebra (type `B_l`) has rank `l`. -/
-theorem rank_eq_card_odd [CharZero K] (hB : B.Nondegenerate) (hS : IsSplitOdd B b)
-    (hsym : ∀ x y, B y x = B x y) :
+/-- **`rank 𝔰𝔬₂ₗ₊₁ = l`.** A symmetric form with a split basis of odd dimension `2l + 1`, over an
+infinite field with `2 ≠ 0`: its skew-adjoint Lie algebra (type `B_l`) has rank `l`. -/
+theorem rank_eq_card_odd_of_infinite [Infinite K] (h2 : (2 : K) ≠ 0) (hB : B.Nondegenerate)
+    (hS : IsSplitOdd B b) (hsym : ∀ x y, B y x = B x y) :
     LieAlgebra.rank K (skewAdjointLieSubalgebra B) = Fintype.card l := by
-  haveI : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
-  refine le_antisymm (rank_le_card_odd hS) ?_
+  refine le_antisymm (rank_le_card_odd h2 hS) ?_
   have hdim : finrank K V = 2 * Fintype.card l + 1 := by
     rw [Module.finrank_eq_card_basis b, Fintype.card_sum, Fintype.card_sum, Fintype.card_unit]
     ring
   have := finrank_le_two_mul_rank_add_one hB (c := 1) (by ring)
-    (fun x y => by rw [hsym, one_mul]) two_ne_zero
+    (fun x y => by rw [hsym, one_mul]) h2
     ⟨_, oDiag_mem_skew hS (fun _ => (1 : K)), charpoly_oDiag_one_coeff_one (b := b)⟩
   omega
+
+/-- **`rank 𝔰𝔬₂ₗ₊₁ = l`** in characteristic zero. -/
+theorem rank_eq_card_odd [CharZero K] (hB : B.Nondegenerate) (hS : IsSplitOdd B b)
+    (hsym : ∀ x y, B y x = B x y) :
+    LieAlgebra.rank K (skewAdjointLieSubalgebra B) = Fintype.card l :=
+  haveI : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+  rank_eq_card_odd_of_infinite two_ne_zero hB hS hsym
 
 end TypeB
 
@@ -437,7 +433,7 @@ noncomputable def oddToral : Submodule K (Module.End K V) :=
   (LinearMap.range (oDiagLin (l := l) (K := K))).map (diagLin b)
 
 omit [FiniteDimensional K V] in
-theorem mem_oddToral_iff [CharZero K] {B : LinearMap.BilinForm K V} (hS : IsSplitOdd B b)
+theorem mem_oddToral_iff (h2 : (2 : K) ≠ 0) {B : LinearMap.BilinForm K V} (hS : IsSplitOdd B b)
     (A : Module.End K V) :
     A ∈ oddToral b ↔
       (∀ p q, p ≠ q → b.coord p (A (b q)) = 0) ∧ A ∈ skewAdjointLieSubalgebra B := by
@@ -452,7 +448,7 @@ theorem mem_oddToral_iff [CharZero K] {B : LinearMap.BilinForm K V} (hS : IsSpli
     rw [he]
     show diagEnd b _ = diagEnd b d
     congr 1
-    exact diag_skew_ext hS _ _ (oDiag_mem_skew hS _) hs (fun i => rfl)
+    exact diag_skew_ext h2 hS _ _ (oDiag_mem_skew hS _) hs (fun i => rfl)
 
 omit [FiniteDimensional K V] in
 theorem finrank_oddToral : finrank K (oddToral b) = Fintype.card l := by
@@ -464,15 +460,24 @@ noncomputable def oddGroupRank (B : LinearMap.BilinForm K V) :
     AlgebraicGroupRank (IsomEnd B) :=
   ⟨finrank K (oddToral b)⟩
 
-/-- **T4 for the split `SO(B)` of type `B_l`** (characteristic zero): the Lie algebra of the
+/-- **T4 for the split `SO(B)` of type `B_l`** (infinite field, `2 ≠ 0`): the Lie algebra of the
 diagonal torus has dimension `rank 𝔰𝔬(B)`. -/
-theorem rankGroupEqRankLie_odd [CharZero K] {B : LinearMap.BilinForm K V}
+theorem rankGroupEqRankLie_odd_of_infinite [Infinite K] (h2 : (2 : K) ≠ 0)
+    {B : LinearMap.BilinForm K V}
     (hB : B.Nondegenerate) (hS : IsSplitOdd B b) (hsym : ∀ x y, B y x = B x y) :
     @RankGroupEqRankLie K (skewAdjointLieSubalgebra B) (IsomEnd B) _ _ _ _ _ _
       (oddGroupRank b B) := by
   refine @RankGroupEqRankLie.mk _ _ _ _ _ _ _ _ _ (oddGroupRank b B) ?_
   change finrank K (oddToral b) = _
-  rw [finrank_oddToral, rank_eq_card_odd hB hS hsym]
+  rw [finrank_oddToral, rank_eq_card_odd_of_infinite h2 hB hS hsym]
+
+/-- **T4 for the split `SO(B)` of type `B_l`** (characteristic zero). -/
+theorem rankGroupEqRankLie_odd [CharZero K] {B : LinearMap.BilinForm K V}
+    (hB : B.Nondegenerate) (hS : IsSplitOdd B b) (hsym : ∀ x y, B y x = B x y) :
+    @RankGroupEqRankLie K (skewAdjointLieSubalgebra B) (IsomEnd B) _ _ _ _ _ _
+      (oddGroupRank b B) :=
+  haveI : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+  rankGroupEqRankLie_odd_of_infinite b two_ne_zero hB hS hsym
 
 end TypeBGroup
 

@@ -1137,9 +1137,8 @@
   },
   "QOU/Confinement/LieRankSlEnd.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
-   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). rank sl(V) = dim V - 1 is a statement about LieAlgebra.rank over a field; the trace-zero complement uses division by dim V."
+   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). rank sl(V) = dim V - 1 is a statement about LieAlgebra.rank over a field. The regular element is chosen by GenericDiagonal (ring-level), with no division."
   },
   "QOU/Confinement/QBetaIsospinHalfBlind.lean": {
    "field-class": 1,

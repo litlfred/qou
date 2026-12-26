@@ -8,7 +8,7 @@ Let `B` be a nondegenerate bilinear form on `V` with `B y x = c · B x y` (`c² 
 `b : Basis (l ⊕ l) K V` be a hyperbolic basis: `B (eᵢ) (fⱼ) = δᵢⱼ`, `B (fᵢ) (eⱼ) = c δᵢⱼ`, and
 `B` vanishes on pairs of `e`'s and on pairs of `f`'s. For `c = −1` this is a symplectic basis
 and `skewAdjointLieSubalgebra B = 𝔰𝔭(B)`; for `c = 1` it is a split orthogonal basis and the
-Lie algebra is `𝔰𝔬(B)` of type `D_l`. In characteristic zero its rank is `l`.
+Lie algebra is `𝔰𝔬(B)` of type `D_l`. Over an infinite field with `2 ≠ 0` its rank is `l`.
 
 The basis is used only to name one regular element, `diag(d, −d)` in `b`, and to bound its
 Engel subalgebra; the Lie algebra and its rank are basis-free (`Module.End`, owner ruling
@@ -136,22 +136,16 @@ theorem finrank_engel_spDiag_le [FiniteDimensional K V] (hH : IsHyperbolic B c b
   apply Subtype.ext; apply Subtype.ext
   rw [heq y, heq y', hent]
 
-theorem rank_le_card [FiniteDimensional K V] (hH : IsHyperbolic B c b) [CharZero K] :
+theorem rank_le_card [FiniteDimensional K V] (hH : IsHyperbolic B c b) [Infinite K]
+    (h2 : (2 : K) ≠ 0) :
     LieAlgebra.rank K (skewAdjointLieSubalgebra B) ≤ Fintype.card l := by
-  let σ := Fintype.equivFin l
-  let d : l → K := fun i => ((σ i : ℕ) : K) + 1
-  have hpos : ∀ i j, d i + d j ≠ 0 := by
-    intro i j
-    have : d i + d j = (((σ i : ℕ) + (σ j : ℕ) + 2 : ℕ) : K) := by push_cast [d]; ring
-    rw [this]; exact Nat.cast_ne_zero.mpr (by omega)
+  obtain ⟨d, hdinj, hpos⟩ := GenericDiagonal.exists_injective_add_ne_zero (ι := l) h2
   have hinj : Function.Injective (spDiag d) := by
     rintro (i | i) (j | j) hij <;> simp only [spDiag, Sum.elim_inl, Sum.elim_inr] at hij
-    · have : ((σ i : ℕ) : K) = ((σ j : ℕ) : K) := by simpa [d] using hij
-      exact congrArg _ (σ.injective (Fin.ext (by exact_mod_cast this)))
+    · exact congrArg _ (hdinj hij)
     · exact absurd (by linear_combination hij) (hpos i j)
     · exact absurd (by linear_combination -hij) (hpos i j)
-    · have : ((σ i : ℕ) : K) = ((σ j : ℕ) : K) := by simpa [d] using hij
-      exact congrArg _ (σ.injective (Fin.ext (by exact_mod_cast this)))
+    · exact congrArg _ (hdinj (neg_inj.mp hij))
   let h : skewAdjointLieSubalgebra B := ⟨diagEnd b (spDiag d), spDiag_mem_skew hH d⟩
   exact (LieAlgebra.rank_le_finrank_engel K h).trans
     (finrank_engel_spDiag_le hH h d rfl hinj)
@@ -176,20 +170,27 @@ theorem isUnit_diagEnd {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι 
     by rw [diagEnd_mul, h2, diagEnd_one]⟩, rfl⟩
 
 /-- **`rank = l`.** A nondegenerate `±`-symmetric form with a hyperbolic basis indexed by
-`l ⊕ l`, over a field of characteristic zero: the skew-adjoint Lie algebra (`𝔰𝔭` for `c = −1`,
+`l ⊕ l`, over an infinite field with `2 ≠ 0`: the skew-adjoint Lie algebra (`𝔰𝔭` for `c = −1`,
 `𝔰𝔬` of type `D_l` for `c = 1`) has rank `l`. -/
-theorem rank_eq_card [FiniteDimensional K V] [CharZero K] (hB : B.Nondegenerate)
-    (hH : IsHyperbolic B c b) (hc : c * c = 1) (hsym : ∀ x y, B y x = c * B x y) :
+theorem rank_eq_card_of_infinite [FiniteDimensional K V] [Infinite K] (h2 : (2 : K) ≠ 0)
+    (hB : B.Nondegenerate) (hH : IsHyperbolic B c b) (hc : c * c = 1)
+    (hsym : ∀ x y, B y x = c * B x y) :
     LieAlgebra.rank K (skewAdjointLieSubalgebra B) = Fintype.card l := by
-  haveI : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
-  refine le_antisymm (rank_le_card hH) ?_
+  refine le_antisymm (rank_le_card hH h2) ?_
   have hdim : finrank K V = 2 * Fintype.card l := by
     rw [Module.finrank_eq_card_basis b, Fintype.card_sum]; ring
   let d : l → K := fun _ => 1
   have hunit : ∃ u ∈ skewAdjointLieSubalgebra B, IsUnit u :=
     ⟨diagEnd b (spDiag d), spDiag_mem_skew hH d,
       isUnit_diagEnd b _ (by rintro (i | i) <;> simp [spDiag, d])⟩
-  have := finrank_le_two_mul_rank (hB := hB) hc hsym two_ne_zero hunit
+  have := finrank_le_two_mul_rank (hB := hB) hc hsym h2 hunit
   omega
+
+/-- **`rank = l`** in characteristic zero. -/
+theorem rank_eq_card [FiniteDimensional K V] [CharZero K] (hB : B.Nondegenerate)
+    (hH : IsHyperbolic B c b) (hc : c * c = 1) (hsym : ∀ x y, B y x = c * B x y) :
+    LieAlgebra.rank K (skewAdjointLieSubalgebra B) = Fintype.card l :=
+  haveI : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+  rank_eq_card_of_infinite two_ne_zero hB hH hc hsym
 
 end QOU.Atomicity.SkewAdjointRankHyperbolic

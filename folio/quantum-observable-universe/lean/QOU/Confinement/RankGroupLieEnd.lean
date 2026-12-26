@@ -19,7 +19,7 @@ their Lie algebras stated basis-free over `Module.End K V` (owner ruling 2026-12
   The basis is used only here, to name the torus.
 * `finrank_slToral = dim V − 1`, `finrank_isomToral = l`.
 * With the Lie ranks `LieRankSlEnd.rank_slEnd` and `SkewAdjointRankHyperbolic.rank_eq_card`
-  (characteristic zero), the rank datum "dimension of the Lie algebra of the diagonal torus"
+  (over an infinite field with `2 ≠ 0`, e.g. characteristic zero), the rank datum "dimension of the Lie algebra of the diagonal torus"
   satisfies `RankGroupEqRankLie` (`rankGroupEqRankLie_sl`, `rankGroupEqRankLie_isom`).
 * The standard hyperbolic form `hypForm l c` on `l ⊕ l → K` and the corollaries for `SL₃`,
   `Sp₄` and `SO₄`.
@@ -30,7 +30,7 @@ rank datum and the class do not use it.
 
 -- Ref: [leitner2026] T4 (rank G = rank Lie G).
 -- Ref: Milne, *Algebraic Groups*, CUP 2017, §10 (Lie algebras via dual numbers), §17.
-Tier: proved (for `SL(V)`, `Sp(B)`, split `SO(B)` of type `D`, characteristic zero).
+Tier: proved (for `SL(V)`, `Sp(B)`, split `SO(B)` of type `D`, infinite field with `2 ≠ 0`).
 -/
 
 namespace QOU.Atomicity.RankGroupLieEnd
@@ -173,15 +173,23 @@ noncomputable def slGroupRank {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Ba
     AlgebraicGroupRank (SLEnd K V) :=
   ⟨finrank K (slToral b)⟩
 
-/-- **T4 for `SL(V)`** (characteristic zero): the Lie algebra of the diagonal torus has
+/-- **T4 for `SL(V)`** (infinite field, `2 ≠ 0`): the Lie algebra of the diagonal torus has
 dimension `rank 𝔰𝔩(V)`. -/
-theorem rankGroupEqRankLie_sl [FiniteDimensional K V] [CharZero K] [Nontrivial V]
+theorem rankGroupEqRankLie_sl_of_infinite [FiniteDimensional K V] [Infinite K]
+    (h2 : (2 : K) ≠ 0) [Nontrivial V]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι K V) :
     @RankGroupEqRankLie K (slEnd K V) (SLEnd K V) _ _ _ _ _ _ (slGroupRank b) := by
   haveI : Nonempty ι := b.index_nonempty
   refine @RankGroupEqRankLie.mk _ _ _ _ _ _ _ _ _ (slGroupRank b) ?_
   change finrank K (slToral b) = _
-  rw [finrank_slToral, rank_slEnd, Module.finrank_eq_card_basis b]
+  rw [finrank_slToral, rank_slEnd_of_infinite h2, Module.finrank_eq_card_basis b]
+
+/-- **T4 for `SL(V)`** in characteristic zero. -/
+theorem rankGroupEqRankLie_sl [FiniteDimensional K V] [CharZero K] [Nontrivial V]
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι K V) :
+    @RankGroupEqRankLie K (slEnd K V) (SLEnd K V) _ _ _ _ _ _ (slGroupRank b) :=
+  haveI : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+  rankGroupEqRankLie_sl_of_infinite two_ne_zero b
 
 /-- The rank datum of the isometry group of `B` for the torus diagonal in `b`. -/
 noncomputable def isomGroupRank {l : Type*} [Fintype l] [DecidableEq l]
@@ -190,7 +198,8 @@ noncomputable def isomGroupRank {l : Type*} [Fintype l] [DecidableEq l]
 
 /-- **T4 for `Sp(B)` (`c = −1`) and the split `SO(B)` of type `D` (`c = 1`)**, characteristic
 zero, for a nondegenerate form with a hyperbolic basis. -/
-theorem rankGroupEqRankLie_isom [FiniteDimensional K V] [CharZero K]
+theorem rankGroupEqRankLie_isom_of_infinite [FiniteDimensional K V] [Infinite K]
+    (h2 : (2 : K) ≠ 0)
     {l : Type*} [Fintype l] [DecidableEq l] {B : LinearMap.BilinForm K V} {c : K}
     {b : Basis (l ⊕ l) K V} (hB : B.Nondegenerate) (hH : IsHyperbolic B c b)
     (hc : c * c = 1) (hsym : ∀ x y, B y x = c * B x y) :
@@ -198,7 +207,17 @@ theorem rankGroupEqRankLie_isom [FiniteDimensional K V] [CharZero K]
       (isomGroupRank B b) := by
   refine @RankGroupEqRankLie.mk _ _ _ _ _ _ _ _ _ (isomGroupRank B b) ?_
   change finrank K (isomToral b) = _
-  rw [finrank_isomToral, rank_eq_card hB hH hc hsym]
+  rw [finrank_isomToral, rank_eq_card_of_infinite h2 hB hH hc hsym]
+
+/-- **T4 for `Sp(B)` and the split `SO(B)` of type `D`** in characteristic zero. -/
+theorem rankGroupEqRankLie_isom [FiniteDimensional K V] [CharZero K]
+    {l : Type*} [Fintype l] [DecidableEq l] {B : LinearMap.BilinForm K V} {c : K}
+    {b : Basis (l ⊕ l) K V} (hB : B.Nondegenerate) (hH : IsHyperbolic B c b)
+    (hc : c * c = 1) (hsym : ∀ x y, B y x = c * B x y) :
+    @RankGroupEqRankLie K (skewAdjointLieSubalgebra B) (IsomEnd B) _ _ _ _ _ _
+      (isomGroupRank B b) :=
+  haveI : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+  rankGroupEqRankLie_isom_of_infinite two_ne_zero hB hH hc hsym
 
 /-! ## The standard hyperbolic form and the corollaries -/
 
