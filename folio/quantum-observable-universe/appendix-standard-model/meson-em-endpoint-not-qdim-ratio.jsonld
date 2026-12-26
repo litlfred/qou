@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-meson-em-endpoint-not-qdim-ratio",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:meson-em-endpoint-not-qdim-ratio",
+  "kind": "remark",
+  "title": "The meson electromagnetic endpoint 1 + ħ_q is not a ratio of quantum dimensions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-meson-em-sinh-ratio-reading",
+    "papers/quantum-observable-universe/blocks/prop-meson-h4-strand-pair-and-uv-gate"
+  ],
+  "tags": [
+    "standard-model",
+    "meson",
+    "kaon",
+    "electromagnetic",
+    "uv-endpoint",
+    "exclusion",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonEmEndpointNotQDim.endpoint_ne_monomial_qdim_ratio",
+  "text": "meson-em-endpoint-not-qdim-ratio.md",
+  "provenance": "authored"
+}
