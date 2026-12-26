@@ -3,13 +3,13 @@ muon pin   1.109978595642739046681795  (+11.614 ppb)
 gap in m_mu/m_e at the proton pin: 211.21 ppb
 
 1. One grading power
-  M in the muon law  k = -2.024e-6
-  F_Bor              k = +2.322e-6
-  the 6              k = -3.576e-4
+  M in the muon law  k = -2.024e-06
+  F_Bor              k = +2.322e-06
+  the 6              k = -3.576e-04
   one unit of k is a factor 1.1100; half a unit 1.0536
 
 2. A shared scale lambda on both ratios
-  q from m_p/m_mu alone: -75.12 ppb from the proton pin; lambda - 1 = -1.5773e-6 (as q^k: k = -1.51e-5)
+  q from m_p/m_mu alone: -75.12 ppb from the proton pin; lambda - 1 = -1.5773e-06 (as q^k: k = -1.51e-05)
   uncertainty of that q from the muon ratio: 7.91 ppb; distance to the alpha pin 9.5 sigma
 
 3. Joint half-integer gradings (a, b, c), |.| <= 6
