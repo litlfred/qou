@@ -64,7 +64,8 @@ CHAIN = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He")]
 
 # Addendum 28, measured at ²H: uncabled vs 2-cabled at the atom's own convex
 # weights.  Used below as a RATIO and labelled as an extrapolation.
-TRM_2H_UNCABLED = mp.mpf("0.575172243918")
+import json as _json  # noqa: E402
+TRM_2H_UNCABLED = mp.mpf(_json.loads((_HERE.parent / "binding-error-source.witness.json").read_text(encoding="utf-8"))["data"]["isotopes"]["2H"]["tr_atom"])  # read from the witness that computed it
 TRM_2H_2CABLE = mp.mpf("1.657034")
 
 

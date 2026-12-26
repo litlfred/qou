@@ -83,17 +83,15 @@ theorem bRatioKind_shifts (ρ m₁ m₂ m₃ : ℚ) :
 /-- **The forced kind-ratio for the minimal `³He` carrier.**
 
 `³He` is `ppn`: one `pp` pair and two `pn` pairs.  With the minimal Brunnian
-counts `mᵢ = 1` and the `pn` weight as the reference, the measured ratio is
-reproduced **iff**
+counts `mᵢ = 1` and the `pn` weight as the reference, a target ratio `r` is
+reproduced **iff** `ρ_pp = 1 + r`.
 
-    ρ_pp  =  1 + rMeasured  =  2433859 / 1483044  ≈  1.64112 .
-
-Read RIGHT-TO-LEFT only: this is the number `qou-qqm4`'s derived `z + d_kind` at
-the `pp` interface must independently produce.  Computing `ρ_pp` from the left is
+Read RIGHT-TO-LEFT only: `1 + r` is the number `qou-qqm4`'s derived `z + d_kind` at
+the `pp` interface must independently produce.  Computing `ρ_pp` from a measured `r` is
 a one-parameter fit — see the banner above. -/
-theorem kindRatio_forced_at_minimal_carrier (ρ : ℚ) :
-    bRatioKind ρ 1 1 1 1 1 = rMeasured ↔ ρ = 2433859 / 1483044 := by
-  unfold bRatioKind rMeasured
+theorem kindRatio_forced_at_minimal_carrier (ρ r : ℚ) :
+    bRatioKind ρ 1 1 1 1 1 = r ↔ ρ = 1 + r := by
+  unfold bRatioKind
   constructor <;> intro h <;> linarith
 
 /-- **Why the exhaustion cannot see this.**  Its ratio depends only on the *sum*

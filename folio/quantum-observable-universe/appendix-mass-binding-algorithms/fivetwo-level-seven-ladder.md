@@ -28,7 +28,7 @@ The proposition derives those three numerators from three five-term instances
 alone. Summing them gives $\sum_k \mathrm{Re}[2L(w_k)+L(-w_k)] = \pi^{2}/2 =
 3L_1$, which is Route 8's target and hence the sum rule.
 
-**Where the $7$ comes from**
+**Origin of the $7$**
 
 The certificate is
 
@@ -46,7 +46,7 @@ triples are cyclic shifts of $(1,4,2)$, and the $h_B$ coefficient is negative
 in every row. Reading this as the action of $(\mathbb{Z}/7)^{\times}$ on the
 three real conjugates is an observation; the certificate does not prove it.
 
-**Why the cleared form, and not the divided one**
+**Choice of the cleared form over the divided one**
 
 The statement multiplies through by $7$ rather than dividing. The divided form is genuinely unavailable, and for a
 sharper reason. In characteristic $7$ the same hypotheses **force** $3L_1 = 0$,

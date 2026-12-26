@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-triality-selection",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-triality-selection",
+  "kind": "proposition",
+  "title": "Colour-neutral composites are exactly mesons and baryons",
+  "cites": [
+    "references/fulton-harris1991"
+  ],
+  "tags": [
+    "eightfold-way",
+    "colour",
+    "triality",
+    "confinement"
+  ],
+  "leanRef": "qou:QOU.Eightfold.TrialitySelectionRule.neutral_iff_decomposition",
+  "text": "colour-triality-selection.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/uq-sl2-normal-form",
+    "path": "folio/quantum-observable-universe/braids-and-knots/uq-sl2-normal-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "39e6d6cf7078",
+          "ts": "c1cb0134d56b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:15:25.847618Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "QOU/LiftingDescent/UqSl2Center.lean:297 normalForm_unique: every u in Uq q c is, for exactly one f : Z ->0 Cartan R, the sum of cartan(f j) * word E F j (word j = E^j for j>=0, F^{-j} for j<0), with Cartan R = R[T;T^-1][X] (:85) and cartan the algebra map K^{+-1} -> K^{+-1}, X -> FE (:173). That is item 2. Item 1 (cartan is an injective algebra map) is cartan_injective (:290); it follows from item 2 in one line (apply uniqueness to single 0 x), and cartan's type is an AlgHom, so the referenced theorem carries the whole statement. Relations of Uq (UqSl2Bialgebra.lean: K Kinv = Kinv K = 1, KE = q^2 EK, KF = q^-2 FK, EF - FE = c(K - Kinv)) match the md; no hypothesis on R, q (unit), c, as the md says. Proof explains the generalized Weyl algebra structure, spanning by left-ideal stability, and independence via the module Z ->0 A. Compiled with lean -DautoImplicit=false (GeneralizedWeylAlgebra olean built in a private overlay), exit 0; #print axioms: propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}
