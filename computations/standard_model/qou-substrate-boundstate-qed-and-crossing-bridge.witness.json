@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-26T15:15:04.165552+00:00",
-  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
+  "computedAt": "2026-12-26T16:46:08.166657+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 12,
   "computation": "qou-substrate-boundstate-qed-and-crossing-bridge",
   "scriptFile": "qou_substrate_boundstate_qed_and_crossing_bridge_probe.py",
   "scriptHash": "38641d4b9898",
-  "scriptCommitSha": "d1c616ac81475474370cde094c7229cc5ff7bfd0",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 85,
@@ -70,8 +70,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -147,16 +150,16 @@
       "crossing_60deg_M_mol_over_M_bha": "1.777777777777777777777777777777777777777777777777777777777777777777777777777777777778"
     },
     "pillar4_gamma_z_afb_asymmetry_85dps": {
-      "sin2_theta_eff_l_QOU": "0.2315397162982314409960864888919599264015187465077000000000000000000000000000000000000",
-      "v_l_QOU": "-0.03692056740353711800782702221608014719696250698460000000000000000000000000000000000000",
+      "sin2_theta_eff_l_QOU": "0.2315397163479020398998942270469247161713146227308200000000000000000000000000000000000",
+      "v_l_QOU": "-0.03692056730419592020021154590615056765737075453836000000000000000000000000000000000000",
       "a_l_exact": "-0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-      "A_l_chiral_asymmetry_QOU": "0.1468813968604604519625924044398588045106745579752079017356131349555099053758626745961",
-      "A_FB_0_l_Zpole_QOU": "0.01618060855776006113587891025843618199930953073796752992694730275024556293728102076722",
+      "A_l_chiral_asymmetry_QOU": "0.1468813964695369506902869771935785760344873117509934605805411780815834275880526461002",
+      "A_FB_0_l_Zpole_QOU": "0.01618060847163097635180748332386921342711721016856013844762307151938978278614318330493",
       "A_FB_universal_upper_bound": "0.75",
       "sign_flip_scan_regimes": {
-        "below_MZ_PETRA_like": "-0.0933758255014296",
-        "at_MZ_Zpole": "7.65261108550172e-7",
-        "above_MZ_LEP2_like": "0.288352315589140"
+        "below_MZ_PETRA_like": "-0.0933758255014568",
+        "at_MZ_Zpole": "7.65261104432038e-7",
+        "above_MZ_LEP2_like": "0.288352315589659"
       }
     },
     "comparison_boundary_experimental": {

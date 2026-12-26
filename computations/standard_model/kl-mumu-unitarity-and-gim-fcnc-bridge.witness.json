@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:11:46.179916+00:00",
-  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
+  "computedAt": "2026-12-26T16:48:34.863289+00:00",
+  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_no_arm_selection",
@@ -141,11 +141,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 14,
   "computation": "kl-mumu-unitarity-and-gim-fcnc-bridge",
   "scriptFile": "kl_mumu_unitarity_and_gim_fcnc_bridge_probe.py",
   "scriptHash": "d9aa4acb1186",
-  "scriptCommitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -157,8 +157,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -170,7 +173,7 @@
   "parameters": {
     "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
     "alpha_em_inv_form_c_bloch_b3": "137.03599917369576068487082888165490093696745523009713052906372861469357360018624",
-    "sin2_thetaW_MSbar_DGG": "0.23124971629823144099608648889195993",
+    "sin2_thetaW_MSbar_DGG": "0.23124971634790203989989422704692472",
     "G_F_sigma_minus1_GeV_inv2": "1.1663787681654498856283065392360652e-5",
     "M_W_plancherel_torus_link_GeV": "80.239672397422243315977978755644390",
     "x_t_qou": "4.1475578850219023225419296464401911",
@@ -316,9 +319,9 @@
           "top_amplitude_Re_lamt_Yt": "-0.00026560143",
           "charm_amplitude_Re_lamc_YNL": "-5.5399738e-5",
           "charm_over_top_constructive_pct": "20.8582",
-          "BR_SD_direct_QOU_fK_85dps": "5.841698348882337244355415420640930752243824643858286108334047933496799419915885308244e-10",
+          "BR_SD_direct_QOU_fK_85dps": "5.841698346372836604478493812281271319234437273805657139030508958602345696097895204118e-10",
           "BR_SD_direct_QOU_fK_short": "5.8416983e-10",
-          "BR_SD_fK_free_ratio_85dps": "6.639647297932887384142563325451296385002653155097340853476682374807415465240700018185e-10",
+          "BR_SD_fK_free_ratio_85dps": "6.639647295080600575134777226412252933408059504961730514067792718533398375914407738497e-10",
           "BR_SD_fK_free_ratio_short": "6.6396473e-10",
           "BR_SD_fraction_of_PDG_total_pct": "9.70709",
           "fK_free_cancellation_rel_resid": "[+/- 1.57e-113]"
@@ -333,9 +336,9 @@
           "top_amplitude_Re_lamt_Yt": "-0.00027909109",
           "charm_amplitude_Re_lamc_YNL": "-6.9607242e-5",
           "charm_over_top_constructive_pct": "24.9407",
-          "BR_SD_direct_QOU_fK_85dps": "6.893275556672368646917443260949410896356597344535818168246988588666052781265136704344e-10",
+          "BR_SD_direct_QOU_fK_85dps": "6.893275553711127174456455708357599298986110005802531148329273255263425533362352932707e-10",
           "BR_SD_direct_QOU_fK_short": "6.8932756e-10",
-          "BR_SD_fK_free_ratio_85dps": "7.144314168712312579558061426235940754175904614805535472284517177963762076070140595510e-10",
+          "BR_SD_fK_free_ratio_85dps": "7.144314165643228914651689428570974973515289966880491953224022229316383745262321496808e-10",
           "BR_SD_fK_free_ratio_short": "7.1443142e-10",
           "BR_SD_fraction_of_PDG_total_pct": "10.4449",
           "fK_free_cancellation_rel_resid": "[+/- 1.74e-113]"
@@ -350,9 +353,9 @@
           "top_amplitude_Re_lamt_Yt": "-0.00027873211",
           "charm_amplitude_Re_lamc_YNL": "-6.9192909e-5",
           "charm_over_top_constructive_pct": "24.8242",
-          "BR_SD_direct_QOU_fK_85dps": "6.862734904761900834347163797196627790463607280378642907276599686265630329140214812973e-10",
+          "BR_SD_direct_QOU_fK_85dps": "6.862734901813779139891529908795066152530429711888092312074519158002273770087894789730e-10",
           "BR_SD_direct_QOU_fK_short": "6.8627349e-10",
-          "BR_SD_fK_free_ratio_85dps": "7.129852795378047417728539880174508223237808661446005947763775312457961767469287993541e-10",
+          "BR_SD_fK_free_ratio_85dps": "7.129852792315176128653381559617777605124015670055126542897386738342480177407971052224e-10",
           "BR_SD_fK_free_ratio_short": "7.1298528e-10",
           "BR_SD_fraction_of_PDG_total_pct": "10.4238",
           "fK_free_cancellation_rel_resid": "[+/- 1.74e-113]"
@@ -367,9 +370,9 @@
           "top_amplitude_Re_lamt_Yt": "-0.00028407536",
           "charm_amplitude_Re_lamc_YNL": "-6.9598839e-5",
           "charm_over_top_constructive_pct": "24.5001",
-          "BR_SD_direct_QOU_fK_85dps": "7.091410754379178275858606243952225852093495948448854167753807195059762050024232919851e-10",
+          "BR_SD_direct_QOU_fK_85dps": "7.091410751332821075790336502030805193388772506158143713448374926238384725790013527992e-10",
           "BR_SD_direct_QOU_fK_short": "7.0914108e-10",
-          "BR_SD_fK_free_ratio_85dps": "7.349951079812226591898407616388448138554552693322447582620700047939683774573747053014e-10",
+          "BR_SD_fK_free_ratio_85dps": "7.349951076654804582701067507550414850200552078039336147802548064662010526671041421348e-10",
           "BR_SD_fK_free_ratio_short": "7.3499511e-10",
           "BR_SD_fraction_of_PDG_total_pct": "10.7455",
           "fK_free_cancellation_rel_resid": "[+/- 1.73e-113]"
@@ -384,9 +387,9 @@
           "top_amplitude_Re_lamt_Yt": "-0.00030974327",
           "charm_amplitude_Re_lamc_YNL": "-6.9587295e-5",
           "charm_over_top_constructive_pct": "22.4661",
-          "BR_SD_direct_QOU_fK_85dps": "8.157584099805865952181959873880985348556650338117344978584881119670821434019458702758e-10",
+          "BR_SD_direct_QOU_fK_85dps": "8.157584096301497651098881168822213993971073324816120728484400834781330090170843429155e-10",
           "BR_SD_direct_QOU_fK_short": "8.1575841e-10",
-          "BR_SD_fK_free_ratio_85dps": "8.455141447789795883944520905798467156744315140175482680724555526483364443325862945078e-10",
+          "BR_SD_fK_free_ratio_85dps": "8.455141444157601681801587194278435169290635907334885735358291724975205286505141818953e-10",
           "BR_SD_fK_free_ratio_short": "8.4551414e-10",
           "BR_SD_fraction_of_PDG_total_pct": "12.3613",
           "fK_free_cancellation_rel_resid": "[+/- 1.64e-113]"
@@ -401,9 +404,9 @@
           "top_amplitude_Re_lamt_Yt": "-0.00027905276",
           "charm_amplitude_Re_lamc_YNL": "-6.9562897e-5",
           "charm_over_top_constructive_pct": "24.9282",
-          "BR_SD_direct_QOU_fK_85dps": "6.890007056324359965430356887282035439713936318814498901112450972210720495859965021781e-10",
+          "BR_SD_direct_QOU_fK_85dps": "6.890007053364522588700593633982507490101860239936996096687459175141128521928881834033e-10",
           "BR_SD_direct_QOU_fK_short": "6.8900071e-10",
-          "BR_SD_fK_free_ratio_85dps": "7.142767019944569092262556802544606910857038433189878593791863668236647729357114726049e-10",
+          "BR_SD_fK_free_ratio_85dps": "7.142767016876150057843888762562480253269544696833742743967986542052815378300802539825e-10",
           "BR_SD_fK_free_ratio_short": "7.1427670e-10",
           "BR_SD_fraction_of_PDG_total_pct": "10.4426",
           "fK_free_cancellation_rel_resid": "[+/- 1.74e-113]"
@@ -418,9 +421,9 @@
           "top_amplitude_Re_lamt_Yt": "-0.00030999086",
           "charm_amplitude_Re_lamc_YNL": "-6.7071915e-5",
           "charm_over_top_constructive_pct": "21.6367",
-          "BR_SD_direct_QOU_fK_85dps": "8.310063539035779325536296793658227345961088115695078146622404328449263718097692116601e-10",
+          "BR_SD_direct_QOU_fK_85dps": "8.310063535465908284074856756958259594443254134195396378217827139052324952108334502365e-10",
           "BR_SD_direct_QOU_fK_short": "8.3100635e-10",
-          "BR_SD_fK_free_ratio_85dps": "8.476841992311634282080346500981577859211056153812885360878200775658518865092185938324e-10",
+          "BR_SD_fK_free_ratio_85dps": "8.476841988670117871375642363350652361026578084131195113233197311458854680665554626910e-10",
           "BR_SD_fK_free_ratio_short": "8.4768420e-10",
           "BR_SD_fraction_of_PDG_total_pct": "12.3930",
           "fK_free_cancellation_rel_resid": "[+/- 1.57e-113]"

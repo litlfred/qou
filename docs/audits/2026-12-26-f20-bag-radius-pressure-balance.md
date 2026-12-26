@@ -54,8 +54,12 @@ With the length F20 actually uses, packing excludes neither radius. The present 
 
 Their ratio is `4x₀/(M_p R_Bor) = 2.228…`. The first is right only if the `1/r` terms sum to `(3/4) M_p`, which needs `Z = 3.378`; the second assumes `Z = 0`, and its bag then weighs `2.228 M_p`.
 
+## The pressure as an input
+
+An independent value of the pressure would also fix the radius, since the balance gives `M = 4 · (4π/3) B r³`. Main has none: every bag pressure used in a derivation there is computed from `R_Bor` (`qou_substrate_multiscale_and_sz_continuum_bridge_probe.py`, `qou_heavy_light_decay_constants_and_bag_factors_probe.py`, `pseudoscalar_leptonic_helicity_suppression_probe.py`), and the gluon condensate in `hadronic_tau_decay_rtau_bridge_probe.py` is computed from that pressure.
+
 ## Verdict
 
-`R_Bor` is not derived, and the bag model with main's inputs cannot derive it. F20's radius needs one further input, the offset `Z`. F28 and the F20 part of F25 inherit this. Closing the row would take a derivation of `Z` that does not use `R_Bor`.
+`R_Bor` is not derived, and the bag model with main's inputs cannot derive it. F20's radius needs one further input, the offset `Z`. F28 and the F20 part of F25 inherit this. Closing the row would take a derivation of `Z`, or of the pressure `B`, that does not use `R_Bor`.
 
-What to do with the F20 status is the owner's call. The identity, the exclusion at `Z = 0`, the equivalence with `Z` and a proof that no function of `(M, x₀)` gives the radius are formalised in `QOU.Nuclear.BagRadiusUndetermined`, on branch `claude/f20-bag-radius-lean-2026-12-26` (no PR yet).
+The owner chose to correct the F20 status and to open the proposition as a PR (card tap 16:37:54Z). The identity, the exclusion at `Z = 0`, the equivalence with `Z` and a proof that no function of `(M, x₀)` gives the radius are formalised in `QOU.Nuclear.BagRadiusUndetermined`, paper block `prop:bag-pressure-balance-leaves-radius-free`.
