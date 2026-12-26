@@ -2,7 +2,7 @@
 # qou-pgtc
 $schema: bean/1.0.0
 title: Prove cited result arxiv-2211.08164v2#theorem:2 (reyescarocca2022) in Lean
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -52,3 +52,6 @@ The corrected statement is in litlfred/qou#18580. The proof has started on a new
 Proved for function fields: `RiemannRoch.weierstrass_transitive_iff` (PR 18670, issue 18485). Proved for compact Riemann surfaces: `CompactSurface.reyesCaroccaThm2`, only the three standard axioms, on branch claude/compact-surface-functions-17980785804814; its pull request follows 18670.
 
 2026-12-24 08:15Z: the Riemann surface proof is PR 18830; it merges after 18670.
+
+## 2026-12-26 on main
+Both pull requests are merged: 18670 (function fields, 2026-12-24 16:32Z) and 18830 (compact Riemann surfaces, 2026-12-24 19:35Z). The corrected statement `QOU.BringsSurface.ReyesCaroccaCorrected.ReyesCaroccaThm2` is proved as `CompactSurface.reyesCaroccaThm2`, only the three standard axioms. The surfaces exist: 18783 (Bring) and 18796 (the quartics). The old carrier `ReyesCaroccaWeierstrass.ReyesCaroccaThm2` leaves l(nP) free and stays unproved.
