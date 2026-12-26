@@ -136,14 +136,9 @@ its reciprocal, is a plausible Mathlib contribution.
 -- Ref: [faddeev1994] https://doi.org/10.1007/BF02101594 — Faddeev, "Discrete
 --       Heisenberg–Weyl group and modular group" (the quantum dilogarithm).
 
-Note: the physical **quark-ordering volumes** `Φ(uud) ≈ -0.8785`,
-`Φ(udd) ≈ -1.2261` consumed by `QOU.Torsion.neutron_proton_splitting` are a
-**different object** from this `Φ_q` q-Pochhammer.  They are the Hecke
-**traced-volume** `Φ(K) = Σᵢ log|V̂ᵢ(K)|` of the quark orderings
-(`computations/level1-qvalues.py`), which **does** have an exact closed form —
-`log` of a rational function of `q` (e.g.
-`Φ(udd) = log|(q²+1)²(10000q² − 4993q − 10000)/(40000 q³)|`).  Provenance +
-symbolic derivation: `docs/audits/2026-07-11-quark-volume-provenance.md`.
+Note: the per-state traced volumes of the nucleon weight spaces
+(`QOU.NeutronProtonSplitting.deltaPhi`) are logs of quantum traces of braid words and are a
+**different object** from this `Φ_q` q-Pochhammer.
 -/
 
 end QOU.MathlibExt.QuantumDilogarithm

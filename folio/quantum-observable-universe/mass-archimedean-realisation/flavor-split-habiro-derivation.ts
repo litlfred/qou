@@ -21,7 +21,7 @@ export default identification({
     "Habiro element for the flavor split $\\mathfrak{m}_{\\mathfrak{n}} - \\mathfrak{m}_{\\mathfrak{p}}$ via the $H_4$ alternating channel",
   lean: { ref: "qou:QOU.FlavorSplit.topological_flavor_split" },
   uses: [
-    "rem:neutron-proton-splitting",
+    "def:neutron-proton-mass-splitting",
     "prop:alpha-em-habiro-bar-involution",
   ],
   computation: {
