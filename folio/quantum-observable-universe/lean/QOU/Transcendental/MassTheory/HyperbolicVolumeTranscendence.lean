@@ -403,15 +403,4 @@ class BorelZagierQOU where
       (a₁ : ℝ) * vol_4_1 + (a₂ : ℝ) * vol_5_2 + (a₃ : ℝ) * vol_B3 = 0 →
       a₁ = 0 ∧ a₂ = 0 ∧ a₃ = 0
 
-/-- **Tower-noncollapse → independence — typeclass.**
-
-    Conjectural Nesterenko-type bridge: any Yekutieli lifting
-    condition implies algebraic independence of hyperbolic volumes.
-    Bound to a specific Yekutieli witness so the conjectural
-    content is visible at the call site. -/
-class TowerNoncollapseImpliesIndependence
-    (_ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : Prop where
-  /-- The independence witness produced by the bridge. -/
-  independence : HyperbolicVolumeIndependence
-
 end QOU.Archimedean
