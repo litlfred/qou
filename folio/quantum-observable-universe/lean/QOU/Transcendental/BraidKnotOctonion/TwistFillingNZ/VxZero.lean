@@ -28,9 +28,9 @@ set_option autoImplicit false
 namespace QOU.Transcendental.TwistFillingNZ
 open Complex QOU.Archimedean BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller QOU.Transcendental.TwistFillingVolume
 
-/-! ## The Whitehead volume and the filling polynomial -/
+/-! ## The value at the Whitehead point and the filling polynomial -/
 
-/-- `V(0) = 2D(1 + i) + 2D(i) = 4·Cl₂(π/2)` (`= 4G = Vol(W)`). -/
+/-- `V(0) = 2D(1 + i) + 2D(i) = 4·Cl₂(π/2)` (`= 4G`, which is the volume of the Whitehead link complement by Thurston and Neumann–Zagier; that identification is not proved here). -/
 theorem Vx_zero : Vx 0 = 4 * Cl_2 (Real.pi / 2) := by
   have hI : (0 : ℝ) < I.im := by simp
   have hDI : BlochWigner_lob I = Cl_2 (Real.pi / 2) := by

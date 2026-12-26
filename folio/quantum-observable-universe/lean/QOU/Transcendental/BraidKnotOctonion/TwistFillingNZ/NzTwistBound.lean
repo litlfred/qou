@@ -33,8 +33,8 @@ open Complex QOU.Archimedean BlochWignerLobachevsky _root_.ClausenFunctionMathli
 
   `|V(0) − V(x_k) − π²/Q| ≤ 2500/Q²`.
 
-Here `V(0) = 2D(1 + i) + 2D(i)` is the Whitehead volume and `V(x_k)` the volume of the
-`(1, n)` filling. -/
+Here `V(0) = 2D(1 + i) + 2D(i)` and `V(x_k)` are read as the Whitehead volume and the volume of the
+`(1, n)` filling by Thurston's hyperbolic Dehn filling and Neumann–Zagier; those readings are not proved here. -/
 theorem nz_twist_bound {k : ℤ} (hk : (800 : ℝ) ≤ (k : ℝ) ^ 2 + 1) :
     |Vx 0 - Vx (fillRoot k) - Real.pi ^ 2 / (((k : ℝ) ^ 2 + 1) / 4)|
       ≤ 2500 / (((k : ℝ) ^ 2 + 1) / 4) ^ 2 := by

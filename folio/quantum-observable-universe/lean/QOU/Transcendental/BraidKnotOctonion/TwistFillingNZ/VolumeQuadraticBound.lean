@@ -29,7 +29,9 @@ namespace QOU.Transcendental.TwistFillingNZ
 open Complex QOU.Archimedean BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller QOU.Transcendental.TwistFillingVolume
 
 /-- **Quadratic volume law.** For `|x| ≤ 1/4`,
-`|V(x) − V(0) + |x|²| ≤ 16|x|⁴`, where `V(0) = 2D(1 + i) + 2D(i) = Vol(W)`. -/
+`|V(x) − V(0) + |x|²| ≤ 16|x|⁴`, where `V(0) = 2D(1 + i) + 2D(i) = 4·Cl₂(π/2)` (`Vx_zero`).
+That this is the volume of the Whitehead link complement is Thurston's and Neumann–Zagier's
+value; it is not proved here. -/
 theorem volume_quadratic_bound {x : ℂ} (hx : ‖x‖ ≤ 1 / 4) :
     |Vx x - Vx 0 + ‖x‖ ^ 2| ≤ 16 * ‖x‖ ^ 4 := by
   set E : ℝ → ℝ := fun t => Vx ((t : ℂ) * x) + t ^ 2 * ‖x‖ ^ 2 with hE

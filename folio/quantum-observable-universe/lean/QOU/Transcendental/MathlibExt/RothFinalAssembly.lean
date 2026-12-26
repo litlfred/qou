@@ -524,7 +524,9 @@ Everything the contradiction needs is now manufactured here rather than assumed:
 ⚠ **Scope.**  This is Roth for `ψ α₀` with `α₀` an algebraic *integer* of `K`.  Extending to every
 real algebraic number needs one more step — clearing denominators, so that an arbitrary algebraic
 `x` is `ψ α₀ / n` for some `α₀ ∈ 𝓞 K` — and the approximation exponent has to be carried across
-that scaling.  That step is not done here, and the statement below says only what it proves. -/
+that scaling.  That step is taken in `not_approximable_of_isAlgebraic` and
+`finite_approximations_of_isAlgebraic` (section `Algebraic` of this file); the statement below says
+only what it proves. -/
 theorem not_approximable_of_algebraic (α₀ : 𝓞 K) (ψ : K →+* ℝ) {δ : ℝ} (hδ : 0 < δ) :
     ¬ ∀ N : ℕ, ∃ κ : ℚ, N ≤ max κ.num.natAbs κ.den ∧
         |((κ : ℚ) : ℝ) - ψ ((algebraMap (𝓞 K) K) α₀)|
