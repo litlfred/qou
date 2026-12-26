@@ -39,10 +39,10 @@ G_q = q²/(q − 1)⁴ of `def:gravitational-constant`, and nothing relates the 
 4. The metric in |∇_Hψ|²: here its area form is dθ. With dθ(X, JX) = 2|X|² instead, T is 2 or 0 (no charged solution), and the formula for general T still holds for T = 2.
 5. Contact dimension 3. `def:q-yang-mills-levi` is stated for F⁺, which needs dimension 5.
 
-## A slip found on the way
+## A slip found and corrected
 
-In `ex:categorical-reeb-derivation-su2` the stated form and derivation give θ(ξ) = |β|² − |α|², not 1: with ξα = iα and ξβ = −iβ the two terms have opposite signs. With the minus sign in front of the α terms the
-value is 1. This does not affect the scale used above, and the block is not changed here.
+`ex:categorical-reeb-derivation-su2` gave a form with θ(ξ) = |β|² − |α|², not 1: with ξα = iα and ξβ = −iβ the two terms had opposite signs. The sign of the α terms is now reversed, so θ(ξ) = 1, and
+the matrix convention is stated. The scale l = 1 used above is the same.
 
 ## Limits
 
