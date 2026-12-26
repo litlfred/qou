@@ -1,0 +1,8 @@
+*Consider words in $\sigma_0^{\pm1}, \sigma_1^{\pm1}$. Call two words adjacent if one becomes the other by inserting or deleting pairs $\sigma\sigma^{-1}$ and $\sigma^{-1}\sigma$, replacing one letter by its inverse, and inserting or deleting such pairs again. Let $\beta_g = \sigma_0^{2g}\sigma_1^{-1}$ and $\kappa_g = \sigma_0^{2g+1}\sigma_1^{-1}$ for $g \geq 0$.*
+
+1. *$\beta_g$ is joined to $\beta_0$, and $\kappa_g$ to $\kappa_0$, by a chain of $g$ adjacent steps.*
+2. *Every chain from $\beta_g$ to $\beta_0$ has at least $g$ steps.*
+
+The last strand of $\kappa_g$ can be removed by a Markov move, so its closure is the torus knot $T(2, 2g+1)$, and $\kappa_0$ closes to the unknot. In the same way $\beta_g$ closes to the torus link $T(2, 2g)$, and $\beta_0$ to the unlink of two components. [Generation completeness](#thm:generation-completeness) proves that crossing changes connect all knots. Here the route is explicit. For $g \leq 4$ it passes only through $T(2,1), T(2,3), \dots, T(2, 2g+1)$, which stay within the genus bound of Bring's surface.
+
+> **Scope.** Item 2 bounds chains in the relation defined above, where words may be changed by free cancellation only. The braid relation and Markov moves are not allowed, so item 2 is not by itself a statement about the unknotting or unlinking number. The Lean class `GeneralBraidUnknottingCompletenessPremise` asks that every three-strand word be joined in this relation to one fixed word. It cannot be satisfied: each step preserves the parity of the exponent sum of $\sigma_0$, and $\sigma_0$ and the empty word have different parity. For words whose closure is a knot, the correct general statement allows Markov moves and is the theorem cited above. Crossing changes never alter the number of components.

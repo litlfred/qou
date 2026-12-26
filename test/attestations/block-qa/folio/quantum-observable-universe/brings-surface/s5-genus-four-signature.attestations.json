@@ -41,6 +41,22 @@
         "reviewed_tree": "411c46f911bd742e1f69a9a8a7230c339482cd2b",
         "evidence": "Statement (i)-(iv) matches free_hypermap_genus_four_character: V.prod=1, closure=top, orders Perm [2,4,5], 2 - sum fixCount x (orderOf x) g = 2 psi g for g!=1, sum psi^2 = 120; fix_x(g) and psi definitions match ChevalleyWeilS5.fixCount/psi. Narrative route = Lean: euler+Sys.rh, branch_sum_zero_or_ge forces h=0, B=246, orders_genus_four, genus0_product_one + hol_eq_top, filter trivial entries; parity (sign_four, sign_five, cycleType_two) forces transposition/4-cycle/5-cycle; fixCount_conj_c reduces to c1,c2,c3; cwTrace_eq class-representative decide; psi_norm decide. Chevalley-Weil/H^1 trace reading explicitly excluded from the statement.",
         "notes": "Re-review of revised block. Lefschetz/cell-count and W(x)sgn irreducibility interpretations are framed as reading with citations; no overclaim. Arithmetic step 'h>=1 => B<=6 => B=0' correct."
+      },
+      {
+        "field_hash": {
+          "md": "0214c74f51b6",
+          "ts": "60503d7155ff",
+          "lean": "cfb8285dc137",
+          "lean_statement": "e57d9b17af37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6cc0d74bcd29877134cc5d4f51cb2eb844b9d888",
+        "evidence": "Independent re-review 2026-12-26 after the citation fix broughton1991 -> kimura2003 (Carl's card): statement and proof still match the lean.ref; Kimura 2003 classifies genus-4 actions and contains S5 with signature (0;2,4,5)."
       }
     ],
     "proof-substantive": [
@@ -77,6 +93,22 @@
         "reviewed_tree": "411c46f911bd742e1f69a9a8a7230c339482cd2b",
         "evidence": "S5GenusFourSignature + ChevalleyWeilS5 cone sorry/axiom/native_decide-free (comment-stripped scan); kernel decide on finite S5 checks. Conclusion is substantive existence of a concrete branch-data list with proved character identity; not a placeholder.",
         "notes": "Narrative opens with the mechanism (no room in RH at g=4) and connects each step."
+      },
+      {
+        "field_hash": {
+          "md": "0214c74f51b6",
+          "ts": "60503d7155ff",
+          "lean": "cfb8285dc137",
+          "lean_statement": "e57d9b17af37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6cc0d74bcd29877134cc5d4f51cb2eb844b9d888",
+        "evidence": "Independent re-review 2026-12-26 after the citation fix broughton1991 -> kimura2003 (Carl's card): statement and proof still match the lean.ref; Kimura 2003 classifies genus-4 actions and contains S5 with signature (0;2,4,5)."
       }
     ]
   }

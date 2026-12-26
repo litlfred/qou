@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Complex.Order
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import MathlibExt.BostConnes.PeriodicFunctions
+import MathlibExt.BostConnes.Elementary
 
 /-!
 # Periodic functions on the integers, and their states
@@ -28,7 +28,9 @@ namespace Per
 
 export PerR (ext' add_apply sub_apply neg_apply mul_apply smul_apply one_apply zero_apply ev_apply sum_apply
   prod_apply comp comp_apply ofResidue ofResidue_apply exists_eq_ofResidue shift_apply shift_mul_apply
-  shift_of_not_dvd dil_apply ind_apply ind_mul mult_apply cop_apply dil_cop smul_mul_eq)
+  shift_of_not_dvd dil_apply ind_apply ind_mul mult_apply cop_apply dil_cop smul_mul_eq
+  cop_empty cop_insert periodic_apply_eq per per_pos per_spec periodic_mul_right exists_common_period
+  dil_cop_eq_zero exists_pos_class)
 
 /-- `PerR.ev`, `PerR.shift`, `PerR.dil`, `PerR.ind`, `PerR.mult` and `PerR.cop` over `ℂ`. -/
 abbrev ev (x : ℤ) : Per →ₐ[ℂ] ℂ := PerR.ev ℂ x
@@ -38,10 +40,6 @@ abbrev ev (x : ℤ) : Per →ₐ[ℂ] ℂ := PerR.ev ℂ x
 @[inherit_doc ev] noncomputable abbrev mult (p : ℕ) : Per := PerR.mult ℂ p
 @[inherit_doc ev] noncomputable abbrev cop (S : Finset ℕ) : Per := PerR.cop ℂ S
 
-@[simp] theorem cop_empty : cop ∅ = 1 := PerR.cop_empty
-
-theorem cop_insert {S : Finset ℕ} {p : ℕ} (hp : p ∉ S) : cop (insert p S) = (1 - mult p) * cop S :=
-  PerR.cop_insert hp
 
 /-- A periodic function is bounded. -/
 theorem exists_bound (h : Per) : ∃ C : ℝ, 0 ≤ C ∧ ∀ x, ‖h x‖ ≤ C := by

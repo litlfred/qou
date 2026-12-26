@@ -228,6 +228,8 @@ export default chapter({
       blocks: [
         "quantum-universe-explication",
         "quantum-gauge-group",
+        "symplectic-equals-special-linear-rank-two",
+        "symplectic-equals-special-linear-rank-two-proof",
         "oq-su2-pbw-basis",
         "oq-su2-pbw-basis-proof",
         "oq-su2-hopf-bijective-antipode",
@@ -638,6 +640,8 @@ export default chapter({
         "q-dilogarithm-exists-proof",
         "five-term-not-rank-one",
         "five-term-not-rank-one-proof",
+        "formal-q-exponential-psi",
+        "formal-q-exponential-psi-proof",
         "dilog-pentagon-is-associator",
         "generating-functions-solve-reeb-flow",
         "pre-archimedean-figure-eight-bloch-class",
