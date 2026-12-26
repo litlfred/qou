@@ -3035,6 +3035,7 @@ import QOU.Core.VacuumNoetherianRankTwo
 import QOU.Core.VanDerPutReversatAlgebra
 import QOU.Core.VirtualProjection
 import QOU.Core.VolumeConjectureCuts
+import QOU.Core.ZetaPeriodConjectureCuts
 import QOU.Core.WeakSpectralCompleteness
 import QOU.Core.WedderburnBlockDecomposition
 import QOU.Core.WeightFiltration
@@ -6624,6 +6625,7 @@ import QOU.Transcendental.Bridges.Periods.QuantumDilog.HasSumQDilogValue
 import QOU.Transcendental.Bridges.Periods.QuantumDilog.SummableDTerm
 import QOU.Transcendental.Bridges.Periods.VolumeConjectureFourOne
 import QOU.Transcendental.Bridges.Periods.Zeta
+import QOU.Transcendental.Bridges.Periods.ZetaPeriodConjecture
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.DatumHasseOnTable
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.RiemannHypothesis50a1OfPersistence
