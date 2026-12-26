@@ -98,7 +98,7 @@ theorem contMDiff_divRight :
       ⟨ζ.1 * ζ.1⁻¹, mfderiv I I (fun h : G => h * ζ.1⁻¹) ζ.1 ζ.2⟩ := fun ζ => by
     refine congrArg (TotalSpace.mk (ζ.1 * ζ.1⁻¹)) ?_
     refine (mfderiv_prod_eq_add_apply (f := fun p : G × G => p.1 * p.2) (p := (ζ.1, ζ.1⁻¹))
-      ((contMDiff_mul I n).mdifferentiableAt hn1)).trans ?_
+      ((contMDiff_mul I n).mdifferentiableAt (zero_lt_one.trans_le hn1).ne')).trans ?_
     exact (congrArg (_ + ·) (map_zero _)).trans (add_zero _)
   have c := (contMDiff_tangentMul (I := I) (G := G) hm).comp (contMDiff_id.prodMk z)
   exact (contMDiff_fibre c (b := 1) fun ζ => mul_inv_cancel ζ.1).congr fun ζ =>
@@ -130,7 +130,7 @@ theorem contMDiff_Ad :
       ⟨z.1 * 1, mfderiv I I (fun h : G => z.1 * h) 1 z.2⟩ := fun z => by
     refine congrArg (TotalSpace.mk (z.1 * 1)) ?_
     refine (mfderiv_prod_eq_add_apply (f := fun p : G × G => p.1 * p.2) (p := (z.1, 1))
-      ((contMDiff_mul I n).mdifferentiableAt hn1)).trans ?_
+      ((contMDiff_mul I n).mdifferentiableAt (zero_lt_one.trans_le hn1).ne')).trans ?_
     exact (congrArg (· + _) (map_zero _)).trans (zero_add _)
   refine ((contMDiff_divRight hm).comp
     ((contMDiff_tangentMul (I := I) (G := G) hm).comp (z.prodMk w))).congr fun z => ?_
@@ -165,15 +165,15 @@ theorem IsSmoothPrincipalBundle.isCkForm_iff_pull [LieGroup I n G] [IsManifold I
     refine ContMDiff.congr (((contMDiff_Ad (I := I) hm).comp
       ((pr.comp t2).prodMk (ContMDiff.comp h t1))).add ((contMDiff_divRight hm).comp t2)) ?_
     intro W
-    have dΦ : MDifferentiable (IM.prod I) IP Φ := Φ.contMDiff.mdifferentiable hn1
-    have dψ : MDifferentiable IP (IM.prod I) Φ.symm := Φ.symm.contMDiff.mdifferentiable hn1
+    have dΦ : MDifferentiable (IM.prod I) IP Φ := Φ.contMDiff.mdifferentiable (zero_lt_one.trans_le hn1).ne'
+    have dψ : MDifferentiable IP (IM.prod I) Φ.symm := Φ.symm.contMDiff.mdifferentiable (zero_lt_one.trans_le hn1).ne'
     have e : tangentMap (IM.prod I) IP (fun z : M × G => z.2 • s z.1)
         (tangentMap IP (IM.prod I) Φ.symm W) = W := by
       have h1 := tangentMap_comp_at W (dΦ _) (dψ W.1)
       have h2 : ⇑Φ ∘ ⇑Φ.symm = id := funext Φ.apply_symm_apply
       rw [h2, tangentMap_id] at h1
       rw [← hΦf]; exact h1.symm
-    have h3 := hπ.form_apply hn hω (hs.mdifferentiable hn1) (Φ.symm W.1).1 (Φ.symm W.1).2
+    have h3 := hπ.form_apply hn hω (hs.mdifferentiable (zero_lt_one.trans_le hn1).ne') (Φ.symm W.1).1 (Φ.symm W.1).2
       (mfderiv IP (IM.prod I) Φ.symm W.1 W.2).1 (mfderiv IP (IM.prod I) Φ.symm W.1 W.2).2
     refine ((congrArg (fun Z : TangentBundle IP P => (ω Z.1 Z.2 : E)) e).symm.trans h3).trans ?_
     have f1 := tangentMap_prodFst (I := IM) (I' := I) (p := tangentMap IP (IM.prod I) Φ.symm W)

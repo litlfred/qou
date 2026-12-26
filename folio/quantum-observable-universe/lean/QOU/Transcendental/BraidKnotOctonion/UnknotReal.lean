@@ -11,6 +11,9 @@ import BraidKnotOctonion.PLDropVertex
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb.DeltaEquivOfPreconnected
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 
 This file is split into a chain under `UnknotReal/` (strangler ratchet

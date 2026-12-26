@@ -128,7 +128,7 @@ theorem Vanish.of_sw_mul [Infinite K] {F : (ℕ → Fin (n + 1) → K) → K} {m
       (-t) • point c u (u⁻¹ i.succ : Fin (n + 1))) (fun x h1 h2 => by
         simp only [b', c, update_of_ne h1, update_of_ne h2])
       (by simp [b', c]) (by
-        rw [point_coe, point_coe, Perm.inv_def, Equiv.apply_symm_apply, Perm.inv_def, Equiv.apply_symm_apply, hc1, hc2]
+        rw [point_coe, point_coe, Perm.inv_def, Equiv.apply_symm_apply, Equiv.apply_symm_apply, hc1, hc2]
         simp [b', update_of_ne hlt.ne]), hF.col _ _ _ hu] at hv
     exact (mul_eq_zero.1 hv).resolve_left (pow_ne_zero _ (neg_ne_zero.2 ht))
   have hP0 : P = 0 := P.eq_zero_of_infinite_isRoot
@@ -238,7 +238,7 @@ theorem Vanish.translate {F : (ℕ → Fin (n + 1) → K) → K} {m : ℕ → �
   have e : y ((-a) • c i.castSucc + δ • c i.succ) =
       (-a) • point (fun x => y (c x)) u (u⁻¹ i.castSucc : Fin (n + 1)) +
         δ • point (fun x => y (c x)) u (u⁻¹ i.succ : Fin (n + 1)) := by
-    rw [point_coe, point_coe, Perm.inv_def, Equiv.apply_symm_apply, Perm.inv_def, Equiv.apply_symm_apply, map_add, map_smul, map_smul]
+    rw [point_coe, point_coe, Perm.inv_def, Equiv.apply_symm_apply, Equiv.apply_symm_apply, map_add, map_smul, map_smul]
   rw [e, hF.col _ _ _ hu] at hv
   have := (mul_eq_zero.1 hv).resolve_left (pow_ne_zero _ (hc.diag _))
   simpa only [hy, lin_point] using this
@@ -272,6 +272,7 @@ theorem Vanish.of_le [Infinite K] {τ w : Perm (Fin (n + 1))} (hle : Le τ w)
           rw [lin_single, Perm.mul_apply]
           simp [sw]
         · rfl
+      beta_reduce at h2
       rwa [e] at h2
 
 end StandardMonomial

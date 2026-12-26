@@ -251,8 +251,8 @@ lemma near_seg {a b a' b' z : Fin 3 → ℝ} {ε : ℝ} (ha : dist a' a < ε) (h
 lemma eventually_disjoint_seg {a b c d : Fin 3 → ℝ} (h : Disjoint (segment ℝ a b) (segment ℝ c d)) :
     ∀ᶠ q : (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) × (Fin 3 → ℝ) in 𝓝 (a, b, c, d),
       Disjoint (segment ℝ q.1 q.2.1) (segment ℝ q.2.2.1 q.2.2.2) := by
-  have hcp := (Set.toFinite {a, b}).isCompact_convexHull
-  have hcl := ((Set.toFinite {c, d}).isCompact_convexHull).isClosed
+  have hcp := (Set.toFinite {a, b}).isCompact_convexHull (𝕜 := ℝ)
+  have hcl := ((Set.toFinite {c, d}).isCompact_convexHull (𝕜 := ℝ)).isClosed
   rw [convexHull_pair] at hcp hcl
   obtain ⟨δ, hδ, h'⟩ := h.exists_thickenings hcp hcl
   filter_upwards [Metric.ball_mem_nhds (a, b, c, d) hδ] with q hq

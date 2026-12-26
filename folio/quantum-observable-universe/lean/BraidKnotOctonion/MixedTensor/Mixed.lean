@@ -34,7 +34,7 @@ theorem siteOp_cons (f : Module.End R (Fin d → R)) (w : Fin d → R) : ∀ {n 
       rw [Fin.fin_one_eq_zero k]
       rfl
     have h0 : ∀ (v : Tensor R d 0) (a), endOf R d 0 (siteOp f.toMatrix' w) v a = 0 := fun v a => by
-      rw [endOf_apply]; simp [siteOp]
+      first | (rw [endOf_apply]; simp [siteOp]) | simp [endOf_apply, siteOp] | simp [endOf, siteOp]
     rw [h, siteOp_snoc, h0, h0, Fin.prod_univ_zero, one_mul]
     simp only [h]
     exact (congrArg (· + _) (mul_zero _)).trans (add_comm _ _)
@@ -284,8 +284,8 @@ theorem map_sum_mul (f : Tensor R d n →ₗ[R] Tensor R d n) (c : Fin d → R) 
     (b : Fin n → Fin d) : f (fun b => ∑ x, c x * u x b) b = ∑ x, c x * f (u x) b := by
   have h : (fun b => ∑ x, c x * u x b) = ∑ x, c x • u x := by
     funext b
-    rw [sum_apply]; rfl
-  rw [h, map_sum, sum_apply]
+    rw [Finset.sum_apply]; rfl
+  rw [h, map_sum, Finset.sum_apply]
   exact sum_congr rfl fun x _ => by rw [map_smul]; rfl
 
 theorem cap_up (hqi : q * qi = 1) {i j : Fin d} (hij : (j : ℕ) = i + 1)

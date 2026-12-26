@@ -2,6 +2,9 @@ import MathlibExt.FibreCoendAntipode
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import Mathlib.RingTheory.Coalgebra.TensorProduct
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The universal form of the coend of a fibre functor on a braided category
 
@@ -54,7 +57,6 @@ noncomputable def dt {X Y : C} (ψ : Dual R (F.obj X)) (φ : Dual R (F.obj Y)) :
 theorem dtens_eq {X Y : C} (ψ : Dual R (F.obj X)) (φ : Dual R (F.obj Y))
     (u : F.obj X ⊗[R] F.obj Y) : dtens X Y ψ φ (F.mu X Y u) = dt ψ φ u := by
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b => simp
 
@@ -64,7 +66,6 @@ theorem ext_dt {X Y : C} {u v : F.obj X ⊗[R] F.obj Y} (h : ∀ ψ φ, dt ψ φ
   have key : ∀ (ψ : Dual R (F.obj X)) (φ : Dual R (F.obj Y)) (u : F.obj X ⊗[R] F.obj Y),
       dt ψ φ u = φ (TensorProduct.lid R _ (ψ.rTensor (F.obj Y) u)) := fun ψ φ u => by
     induction u with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul a b => simp
   refine F.ext_rTensor fun ψ => (TensorProduct.lid R (F.obj Y)).injective (F.ext_dual fun φ => ?_)
@@ -104,7 +105,6 @@ theorem comul_coeff_tmul (X Y : C) (ψ : Dual R (F.obj X)) (φ : Dual R (F.obj Y
 theorem act₂_conv (Φ Φ' : Dual R (Coend F ⊗[R] Coend F)) (X Y : C) (u : F.obj X ⊗[R] F.obj Y) :
     act₂ (conv Φ Φ') X Y u = act₂ Φ X Y (act₂ Φ' X Y u) := by
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul x y =>
     refine ext_dt fun ψ φ => ?_
@@ -116,7 +116,6 @@ theorem act₂_conv (Φ Φ' : Dual R (Coend F ⊗[R] Coend F)) (X Y : C) (u : F.
 theorem act₂_counit (X Y : C) (u : F.obj X ⊗[R] F.obj Y) :
     act₂ (Coalgebra.counit (R := R) (A := Coend F ⊗[R] Coend F)) X Y u = u := by
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul x y =>
     refine ext_dt fun ψ φ => ?_
@@ -134,7 +133,6 @@ theorem comm_comm' {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] 
 theorem act₂_comp_mul (φ : Dual R (Coend F)) (X Y : C) (u : F.obj X ⊗[R] F.obj Y) :
     F.mu X Y (act₂ (φ ∘ₗ LinearMap.mul' R (Coend F)) X Y u) = act φ (X ⊗ Y) (F.mu X Y u) := by
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul x y =>
     rw [← (F.mu X Y).apply_symm_apply (act φ (X ⊗ Y) _)]
@@ -153,7 +151,6 @@ theorem dt_assoc {X Y Z : C} (χ : Dual R (F.obj Z)) (ψ : Dual R (F.obj X)) (φ
     dtens Z (X ⊗ Y) χ (dtens X Y ψ φ) (F.map (α_ Z X Y).hom (F.mu _ _ (F.mu _ _ u ⊗ₜ y)))
       = dt χ ψ u * φ y := by
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb, add_mul]
   | tmul a b => rw [F.assoc]; simp [mul_assoc]
 
@@ -162,7 +159,6 @@ theorem dt_assoc_inv {X Y Z : C} (χ : Dual R (F.obj Z)) (ψ : Dual R (F.obj X))
     dtens (Y ⊗ Z) X (dtens Y Z φ χ) ψ (F.map (α_ Y Z X).inv (F.mu _ _ (y ⊗ₜ F.mu _ _ u)))
       = φ y * dt χ ψ u := by
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb, mul_add]
   | tmul a b => rw [FibreFunctor.assoc_inv]; simp [mul_assoc]
 
@@ -170,7 +166,6 @@ theorem dt_map {X Y X' Y' : C} (f : X ⟶ X') (g : Y ⟶ Y') (ψ : Dual R (F.obj
     (φ : Dual R (F.obj Y')) (u : F.obj X ⊗[R] F.obj Y) :
     dt ψ φ (TensorProduct.map (F.map f) (F.map g) u) = dt (ψ ∘ₗ F.map f) (φ ∘ₗ F.map g) u := by
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b => simp
 
@@ -209,6 +204,8 @@ noncomputable def ofNat₂ (b : ∀ X Y : C, F.obj X ⊗[R] F.obj Y →ₗ[R] F.
   · intro ψ x x'
     refine coend_ext fun Y φ y => ?_
     simp only [lift_coeff, LinearMap.add_apply, LinearMap.mk₂_apply, TensorProduct.add_tmul, map_add]
+    try (erw [lift_coeff, lift_coeff]; simp only [LinearMap.mk₂_apply])
+    try rfl
   · intro r ψ x
     refine coend_ext fun Y φ y => ?_
     simp only [lift_coeff, LinearMap.smul_apply, LinearMap.mk₂_apply, ← TensorProduct.smul_tmul',
@@ -223,7 +220,6 @@ theorem act₂_ofNat₂ (b : ∀ X Y : C, F.obj X ⊗[R] F.obj Y →ₗ[R] F.obj
       b X' Y' (F.map f x ⊗ₜ F.map g y) = TensorProduct.map (F.map f) (F.map g) (b X Y (x ⊗ₜ y)))
     (X Y : C) (u : F.obj X ⊗[R] F.obj Y) : act₂ (ofNat₂ b hb) X Y u = b X Y u := by
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul x y =>
     refine ext_dt fun ψ φ => ?_
@@ -260,7 +256,6 @@ theorem br_nat {X Y X' Y' : C} (f : X ⟶ X') (g : Y ⟶ Y') (x : F.obj X) (y : 
       F.mu Y' X' (TensorProduct.map (F.map g) (F.map f) u) = F.map (g ⊗ₘ f) (F.mu Y X u) :=
     fun u => by
       induction u with
-      | zero => simp
       | add a b ha hb => simp only [map_add, ha, hb]
       | tmul a b => rw [F.mu_nat, TensorProduct.map_tmul]
   refine (F.mu Y' X').injective ?_
@@ -273,7 +268,6 @@ theorem brInv_nat {X Y X' Y' : C} (f : X ⟶ X') (g : Y ⟶ Y') (x : F.obj X) (y
       br X' Y' (TensorProduct.map (F.map f) (F.map g) u)
         = TensorProduct.map (F.map g) (F.map f) (br X Y u) := fun u => by
       induction u with
-      | zero => simp
       | add a b ha hb => simp only [map_add, ha, hb]
       | tmul a b => rw [TensorProduct.map_tmul, br_nat]
   rw [← brInv_br X' Y' (TensorProduct.map (F.map f) (F.map g) (brInv X Y (y ⊗ₜ x))), h, br_brInv,
@@ -318,7 +312,6 @@ theorem rForm_coeff (X Y : C) (ψ : Dual R (F.obj X)) (φ : Dual R (F.obj Y)) (x
   rw [← dt_act₂, act₂_rForm]
   generalize br X Y (x ⊗ₜ[R] y) = u
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b => simp [mul_comm]
 
@@ -340,7 +333,6 @@ noncomputable def rFlip : Dual R (Coend F ⊗[R] Coend F) :=
 theorem act₂_rFlip (X Y : C) (u : F.obj X ⊗[R] F.obj Y) :
     act₂ rFlip X Y u = br Y X (TensorProduct.comm R _ _ u) := by
   induction u with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul x y =>
     refine ext_dt fun ψ φ => ?_
@@ -485,7 +477,7 @@ theorem rForm_comm (t : Coend F ⊗[R] Coend F) :
     (g := (TensorProduct.rid R _).toLinearMap ∘ₗ TensorProduct.map
       (LinearMap.mul' R (Coend F) ∘ₗ (TensorProduct.comm R _ _).toLinearMap) rForm ∘ₗ
       Coalgebra.comul (R := R)) (TensorProduct.ext (coend_ext₂ fun X ψ x Y φ y => ?_)) t
-  simp only [LinearMap.compr₂_apply, TensorProduct.mk_apply, LinearMap.comp_apply,
+  simp only [LinearMap.compr₂_apply, LinearMap.compr₂ₛₗ_apply, TensorProduct.mk_apply, LinearMap.comp_apply,
     comul_coeff_tmul, map_sum, TensorProduct.map_tmul, LinearEquiv.coe_coe,
     TensorProduct.lid_tmul, TensorProduct.rid_tmul, TensorProduct.comm_tmul, LinearMap.mul'_apply]
   exact rForm_comm_coeff X Y ψ φ x y

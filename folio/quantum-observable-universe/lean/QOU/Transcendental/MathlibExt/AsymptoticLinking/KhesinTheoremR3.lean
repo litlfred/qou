@@ -29,19 +29,19 @@ def FlowOn.ofDivFree (hsD : ∀ x, ξ x ≠ 0 → x ∈ D) (hξ : ContDiff ℝ 1
     (hd : ∀ x t, HasDerivAt (fun s => g s x) (ξ (g t x)) t) : FlowOn ξ D where
   g := g
   cont := by
-    obtain ⟨K, hK⟩ := hξ.lipschitzWith_of_hasCompactSupport hs le_rfl
+    obtain ⟨K, hK⟩ := hξ.lipschitzWith_of_hasCompactSupport hs one_ne_zero
     obtain ⟨Ξ, hΞ⟩ := hs.exists_bound_of_continuous hξ.continuous
     exact continuous_flow h0 hd hK hΞ
   zero := h0
   add s t x := by
-    obtain ⟨K, hK⟩ := hξ.lipschitzWith_of_hasCompactSupport hs le_rfl
+    obtain ⟨K, hK⟩ := hξ.lipschitzWith_of_hasCompactSupport hs one_ne_zero
     exact flow_add h0 hd hK s t x
   deriv := hd
   mem t x hx := by
-    obtain ⟨K, hK⟩ := hξ.lipschitzWith_of_hasCompactSupport hs le_rfl
+    obtain ⟨K, hK⟩ := hξ.lipschitzWith_of_hasCompactSupport hs one_ne_zero
     exact flow_mem h0 hd hK hsD t hx
   pres t := by
-    obtain ⟨K, hK⟩ := hξ.lipschitzWith_of_hasCompactSupport hs le_rfl
+    obtain ⟨K, hK⟩ := hξ.lipschitzWith_of_hasCompactSupport hs one_ne_zero
     obtain ⟨Ξ, hΞ⟩ := hs.exists_bound_of_continuous hξ.continuous
     exact volume_preserving_flow hξ hs hdiv hK hΞ h0 hd t
 
@@ -73,7 +73,7 @@ theorem asymptotic_linking (hD : MeasurableSet D) (hDb : Bornology.IsBounded D)
         ∀ A : E3 → E3, ContDiff ℝ 1 A → (∀ y, curl A y = ξ y) →
           helicity ξ A = ∫ p, lam p ∂ν := by
   refine ⟨?_, ⟨bs ξ, contDiff_bs hξ hs, curl_bs hξ hs hdiv⟩, fun g h0 hd => ?_⟩
-  · obtain ⟨K, hK⟩ := hξ.lipschitzWith_of_hasCompactSupport hs le_rfl
+  · obtain ⟨K, hK⟩ := hξ.lipschitzWith_of_hasCompactSupport hs one_ne_zero
     obtain ⟨Ξ, hΞ⟩ := hs.exists_bound_of_continuous hξ.continuous
     exact exists_flow hK hΞ
   · exact asymptotic_linking_of_flowOn hD hDb hsD hξ hs hdiv

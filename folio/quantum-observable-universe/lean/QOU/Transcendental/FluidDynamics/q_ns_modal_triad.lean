@@ -2,6 +2,7 @@ import QOU.Transcendental.FluidDynamics.q_ns_enstrophy_order_parameter
 import QOU.Transcendental.FluidDynamics.q_ns_enstrophy_order_parameter.PartATrivialOverWeakenedClass
 import QOU.FluidDynamics.q_ns_triad_core
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 # QOU.FluidDynamics.q_ns_modal_triad
@@ -206,7 +207,7 @@ noncomputable def singleMode (w f : ℕ → ℝ) (hw : ∀ n, w n ≠ 0) (n : �
       simp only [transfer, Finset.sum_singleton, kraichnan]
       split_ifs <;> ring
     simp only [if_true, htr, add_zero]
-    have := ((hasDerivAt_id t).const_mul (-(ν * lam m))).exp.const_mul c
+    have := ((hasDerivAt_id' t).const_mul (-(ν * lam m))).exp.const_mul c
     convert this using 1
     simp; ring
 

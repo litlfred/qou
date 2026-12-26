@@ -390,7 +390,7 @@ theorem exists_apex_cone (hL : NoFlat L) (h : IsDelta L L' a₀ b₀ x₀) (hA :
         obtain ⟨ε, hε, h2⟩ := h1 d hd hdX.2 h0
         obtain ⟨ε', hε', h4⟩ := cone_disjoint (O := segment ℝ e.1 e.2) (by
           rw [← convexHull_pair]
-          exact (Set.Finite.isCompact_convexHull (by simp)).isClosed) (h3 d hdX.1)
+          exact (Set.Finite.isCompact_convexHull (𝕜 := ℝ) (by simp)).isClosed) (h3 d hdX.1)
         refine ⟨min ε ε', lt_min hε hε', fun u hu v hv m hm g1 g2 g3 η g4 g5 f hf => ?_⟩
         rw [lt_min_iff] at g1 g2 g3 g5
         rcases hf with rfl | hf
@@ -524,7 +524,7 @@ theorem cls_delta (hL : NoFlat L) (hL' : NoFlat L') (h : IsDelta L L' a₀ b₀ 
   have old : ∀ {e : (Fin 3 → ℝ) × (Fin 3 → ℝ)}, e ∈ L.dedges \ {(a₀, b₀)} → e ∈ L.dedges :=
     fun h => h.1
   refine h.induction_small (N := L.dedges \ {(a₀, b₀)}) (T := T) cls_equivalence hTc
-    (Set.Finite.isCompact_convexHull (by simp)) ?_ ?_ ?_ ?_ hull₁ hull₂ hull₃ hF₀
+    (Set.Finite.isCompact_convexHull (𝕜 := ℝ) (by simp)) ?_ ?_ ?_ ?_ hull₁ hull₂ hull₃ hF₀
   · exact fun M M' a b x hM _ _ _ hx hd => cls_flat (flat_of hM) hd hx
   · intro p hp
     obtain ⟨d, hd, ε, hε, hcone⟩ := exists_apex_cone hL h hA hp

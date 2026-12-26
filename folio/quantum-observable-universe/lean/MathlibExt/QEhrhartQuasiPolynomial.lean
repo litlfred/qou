@@ -226,12 +226,12 @@ theorem exists_poly_mul_at [IsDomain R] {s : Fin n → Fin d → ℤ} (hs : IsVe
   obtain ⟨c, hc⟩ := exists_sign_along ℓ g (nbrs s i) q
   have hval := value_mul_eq hρ hN
   set δ := dropAlong ℓ g (nbrs s i)
-  have hnonneg : ∀ x, N x ≠ 0 → 0 ≤ ℓ x + δ := fun x hx => by
+  have hnonneg : ∀ x, N.coeff x ≠ 0 → 0 ≤ ℓ x + δ := fun x hx => by
     have h1 := neg_dropAlong_le (ℓ := ℓ) (hsupp x hx)
     rw [map_sub, map_smul, ratPts, ratForm_rat, ratForm_rat, smul_eq_mul] at h1
     have h2 : (0 : ℚ) ≤ ℓ x + δ := by linarith
     exact_mod_cast h2
-  let P : ℤ[X] := ∑ x ∈ N.support, C (N x) * X ^ (ℓ x + δ).toNat
+  let P : ℤ[X] := ∑ x ∈ N.coeff.support, C (N.coeff x) * X ^ (ℓ x + δ).toNat
   have hP : ev (q : R) P = (q : R) ^ δ * wt q ℓ N := by
     rw [wt_apply, mul_sum, map_sum]
     refine sum_congr rfl fun x hx => ?_
@@ -261,11 +261,11 @@ theorem exists_poly_mul_at [IsDomain R] {s : Fin n → Fin d → ℤ} (hs : IsVe
       by_contra h4
       have := mul_nonneg h3.le (not_lt.1 h4)
       omega
-    have hNtop : ∀ x, M ≤ ℓ x → N x = ind (· ∈ coneAt s i u) x := fun x hx => by
+    have hNtop : ∀ x, M ≤ ℓ x → N.coeff x = ind (· ∈ coneAt s i u) x := fun x hx => by
       rw [← congrFun hN x]
       exact act_prod_of_top (fun y hy => ind_of_not fun h => absurd (hM ⟨y, h, rfl⟩) (not_le.2 hy))
         _ hgneg x hx
-    have hx₀N : N x₀ = 1 := by rw [hNtop x₀ hx₀M.ge, ind_of hx₀]
+    have hx₀N : N.coeff x₀ = 1 := by rw [hNtop x₀ hx₀M.ge, ind_of hx₀]
     have hM0 := hnonneg x₀ (by rw [hx₀N]; exact one_ne_zero)
     have hcoef : 0 < P.coeff (M + δ).toNat := by
       rw [finset_sum_coeff]

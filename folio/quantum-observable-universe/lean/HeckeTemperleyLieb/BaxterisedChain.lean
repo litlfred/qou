@@ -48,7 +48,6 @@ theorem endTensorEnd_bijective :
   have e : ∀ x, Module.endTensorEndAlgHom (R := k) (S := k) (A := k) (M := V) (N := V) x
       = homTensorHomEquiv k V V V V x := fun x => by
     induction x with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul f g => rw [homTensorHomEquiv_apply]; rfl
   have : ⇑(Module.endTensorEndAlgHom (R := k) (S := k) (A := k) (M := V) (N := V))
@@ -135,7 +134,6 @@ theorem triple_injective : Function.Injective
   have e : ∀ x, Module.endTensorEndAlgHom (R := k) (S := k) (A := k) (M := V) (N := V ⊗[k] V) x
       = homTensorHomEquiv k V (V ⊗[k] V) V (V ⊗[k] V) x := fun x => by
     induction x with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul f g => rw [homTensorHomEquiv_apply]; rfl
   have h1 : Function.Injective
@@ -159,7 +157,6 @@ theorem isHeckeBraid_of_op {h : k} {s : Module.End k (V ⊗[k] V)} (hs : IsHecke
       (Algebra.TensorProduct.map (AlgHom.id k (Module.End k V)) (opEquiv b).toAlgHom) with hΦ
     have e12 : ∀ x, Φ (two leg₁ leg₂ x) = op₁₂ (opEquiv b x) := fun x => by
       induction x with
-      | zero => simp [op₁₂]
       | add x y hx hy =>
         simp only [map_add, hx, hy, op₁₂, LinearMap.rTensor_add, LinearMap.add_comp,
           LinearMap.comp_add]
@@ -171,7 +168,6 @@ theorem isHeckeBraid_of_op {h : k} {s : Module.End k (V ⊗[k] V)} (hs : IsHecke
         rfl
     have e23 : ∀ x, Φ (two leg₂ leg₃ x) = op₂₃ (opEquiv b x) := fun x => by
       induction x with
-      | zero => simp [op₂₃]
       | add x y hx hy => simp only [map_add, hx, hy, op₂₃, LinearMap.lTensor_add]
       | tmul f g =>
         have t : two leg₂ leg₃ (f ⊗ₜ[k] g) = leg₂ f * leg₃ g := rfl

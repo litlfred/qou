@@ -1,5 +1,8 @@
 import BraidKnotOctonion.QuantumWeylProduct
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Monomials of a quantum matrix with two rows, column by column
 

@@ -191,7 +191,7 @@ lemma hasLead_conv_single_single (d e : ι →₀ ℕ) :
   by_contra hn
   refine Finsupp.mem_support_iff.mp hK ?_
   rw [Finsupp.sub_apply, conv_single_single_leading G (by
-    rw [Finsupp.degree_add] at hn; exact not_lt.mp hn), sub_self]
+    rw [map_add] at hn; exact not_lt.mp hn), sub_self]
 
 /-- Leading terms multiply by (5.1.1.1.2): `(a δ_d + ⋯)(b δ_e + ⋯) = a b C(d+e, d) δ_{d+e} + ⋯`. -/
 lemma HasLead.mul {μ ν : Dist R ι} {a b : R} {d e : ι →₀ ℕ} (hμ : HasLead μ a d)
@@ -203,10 +203,10 @@ lemma HasLead.mul {μ ν : Dist R ι} {a b : R} {d e : ι →₀ ℕ} (hμ : Has
       conv G (μ - a • Finsupp.single d 1) ν := by
     rw [conv_sub_left, conv_sub_right, conv_smul_left, conv_smul_right]
     module
-  rw [HasLead, key, Finsupp.degree_add]
+  rw [HasLead, key, map_add]
   refine add_mem (add_mem ?_ ?_) ?_
   · have := hasLead_conv_single_single G d e
-    rw [HasLead, Finsupp.degree_add] at this
+    rw [HasLead, map_add] at this
     exact Submodule.smul_mem _ _ this
   · exact Submodule.smul_mem _ _ (conv_mem_filtLt_right G (single_mem_filt d) hν)
   · exact conv_mem_filtLt_left G hμ hν.mem_filt

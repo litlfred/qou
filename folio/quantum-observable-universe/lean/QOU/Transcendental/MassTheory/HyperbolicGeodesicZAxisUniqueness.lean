@@ -192,7 +192,7 @@ theorem zaxis_minimizer_eq_vseg {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {γ : ℝ 
   -- ### the a.e. core: horizontal collapse + φ' = k
   have hcore : ∀ᵐ t ∂(volume.restrict (Set.Ioc (0 : ℝ) 1)),
       ‖deriv γ t‖ = |(deriv γ t) 2| ∧ (deriv γ t) 2 / (γ t) 2 = k := by
-    rcases le_or_lt 0 k with hkpos | hkneg
+    rcases le_or_gt 0 k with hkpos | hkneg
     · -- k ≥ 0:  g − φ' ≥ 0,  ∫ = c − k = |k| − k = 0
       have hnn : 0 ≤ᵐ[volume.restrict (Set.Ioc (0 : ℝ) 1)]
           (fun t => speedFn γ t - (deriv γ t) 2 / (γ t) 2) := by
@@ -333,8 +333,8 @@ theorem zaxis_minimizer_eq_vseg {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {γ : ℝ 
   intro τ hτ
   ext i
   fin_cases i
-  · simpa [zpt, vseg, EuclideanSpace.single_apply] using recon_zero 0 hd0_ae τ hτ
-  · simpa [zpt, vseg, EuclideanSpace.single_apply] using recon_zero 1 hd1_ae τ hτ
+  · simpa [zpt, vseg, PiLp.single_apply] using recon_zero 0 hd0_ae τ hτ
+  · simpa [zpt, vseg, PiLp.single_apply] using recon_zero 1 hd1_ae τ hτ
   · simpa [vseg_height] using recon_z τ hτ
 
 end QOU.Archimedean

@@ -58,18 +58,18 @@ theorem wtot4_tmul (f : T3 k A) (z : A) :
     LinearMap.id_apply]
 
 theorem wtot_assoc (x : A) (T : A ⊗[k] A) :
-    H.wtot ((Algebra.TensorProduct.assoc k k A A A).symm (x ⊗ₜ[k] T)) =
-      (Algebra.TensorProduct.assoc k k A A A).symm (H.w x ⊗ₜ[k] T) +
-        (Algebra.TensorProduct.assoc k k A A A).symm (x ⊗ₜ[k] H.wtot2 T) := by
+    H.wtot ((Algebra.TensorProduct.assoc k k k A A A).symm (x ⊗ₜ[k] T)) =
+      (Algebra.TensorProduct.assoc k k k A A A).symm (H.w x ⊗ₜ[k] T) +
+        (Algebra.TensorProduct.assoc k k k A A A).symm (x ⊗ₜ[k] H.wtot2 T) := by
   induction T using TensorProduct.induction_on with
   | zero => simp
   | tmul u v => simp [wtot_tmul, wtot2_tmul, TensorProduct.tmul_add, add_assoc]
   | add u v hu hv => simp only [TensorProduct.tmul_add, map_add, hu, hv]; abel
 
 theorem wtot4_assoc (p : A ⊗[k] A) (T : A ⊗[k] A) :
-    H.wtot4 ((Algebra.TensorProduct.assoc k k (A ⊗[k] A) A A).symm (p ⊗ₜ[k] T)) =
-      (Algebra.TensorProduct.assoc k k (A ⊗[k] A) A A).symm (H.wtot2 p ⊗ₜ[k] T) +
-        (Algebra.TensorProduct.assoc k k (A ⊗[k] A) A A).symm (p ⊗ₜ[k] H.wtot2 T) := by
+    H.wtot4 ((Algebra.TensorProduct.assoc k k k (A ⊗[k] A) A A).symm (p ⊗ₜ[k] T)) =
+      (Algebra.TensorProduct.assoc k k k (A ⊗[k] A) A A).symm (H.wtot2 p ⊗ₜ[k] T) +
+        (Algebra.TensorProduct.assoc k k k (A ⊗[k] A) A A).symm (p ⊗ₜ[k] H.wtot2 T) := by
   induction T using TensorProduct.induction_on with
   | zero => simp
   | tmul u v =>
@@ -96,7 +96,7 @@ theorem face2_wt (f : T3 k A) : D.face2 (H.wtot f) = H.wtot4 (D.face2 f) :=
     (fun x y z => by
       simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, wtot_tmul, map_add,
         CasimirData.face2, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, AlgHom.comp_apply,
-        AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, comul_w', wtot4_tmul, wtot_assoc,
+        AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgHom.coe_ofClass, AlgEquiv.coe_algHom, comul_w', wtot4_tmul, wtot_assoc,
         TensorProduct.add_tmul]) f
 
 theorem face3_wt (f : T3 k A) : D.face3 (H.wtot f) = H.wtot4 (D.face3 f) :=
@@ -104,7 +104,7 @@ theorem face3_wt (f : T3 k A) : D.face3 (H.wtot f) = H.wtot4 (D.face3 f) :=
     (fun x y z => by
       simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, wtot_tmul', map_add,
         CasimirData.face3, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, AlgHom.comp_apply,
-        AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, comul_w', wtot4_assoc]) f
+        AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgHom.coe_ofClass, AlgEquiv.coe_algHom, comul_w', wtot4_assoc]) f
 
 theorem face4_wt (f : T3 k A) : D.face4 (H.wtot f) = H.wtot4 (D.face4 f) := by
   simp [CasimirData.face4, omit4, wtot4_tmul, w_one]

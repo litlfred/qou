@@ -227,7 +227,10 @@ theorem ofLim_heckeRep_word {m : ℕ} (ω : List (Fin m × Bool)) :
         = x * ofLimₐ K q qi m (heckeRep q qi hqi m (signedWordBraid ω)) := by
     intro ω
     induction ω with
-    | nil => intro x; simp [signedWordBraid]
+    | nil =>
+      intro x
+      have h1 : signedWordBraid ([] : List (Fin m × Bool)) = 1 := by simp [signedWordBraid]
+      rw [h1, map_one, Units.val_one, map_one, mul_one]; rfl
     | cons l ω ih =>
       intro x
       have hc : signedWordBraid (l :: ω) = (if l.2 then σ l.1 else (σ l.1)⁻¹) * signedWordBraid ω := by
@@ -262,21 +265,22 @@ variable (S : Type*) [CommRing S]
 
 /-- The filtration of `S[T, T⁻¹]` by the symmetric windows `[−j, j]`. -/
 def windowFiltration : ZFiltration S[T;T⁻¹] where
-  D j := {p | ∀ i, p i ≠ 0 → -j ≤ i ∧ i ≤ j}
+  D j := {p | ∀ i, p.coeff i ≠ 0 → -j ≤ i ∧ i ≤ j}
   zero_mem j i h := absurd rfl h
   one_mem i h := by
     rw [← T_zero, T_apply] at h
     have : (0 : ℤ) = i := by by_contra hn; exact h (if_neg hn)
     omega
   add_mem {j x y} hx hy i h := by
-    by_cases hxi : x i = 0
+    by_cases hxi : x.coeff i = 0
     · refine hy i fun hyi => h ?_
-      rw [Finsupp.add_apply, hxi, hyi, add_zero]
+      rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hxi, hyi, add_zero]
     · exact hx i hxi
-  neg_mem {j x} hx i h := hx i fun hxi => h (by rw [Finsupp.neg_apply, hxi, neg_zero])
+  neg_mem {j x} hx i h := hx i fun hxi => h (by rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, hxi, neg_zero])
   mono {j j'} hj x hx i h := by have := hx i h; omega
   mul_mem {j j' x y} hx hy i h := by
-    have hs := AddMonoidAlgebra.support_mul x y (Finsupp.mem_support_iff.2 h)
+    classical
+    have hs := AddMonoidAlgebra.support_coeff_mul_subset x y (Finsupp.mem_support_iff.2 h)
     obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.1 hs
     have h1 := hx a (Finsupp.mem_support_iff.1 ha)
     have h2 := hy b (Finsupp.mem_support_iff.1 hb)
@@ -291,17 +295,18 @@ noncomputable def conwayLaurent : BraidClosure → S[T;T⁻¹] :=
 /-- **The width of the Conway polynomial.** For a word with `k` letters on `m + 1` strands, every
 exponent of `q` in the Conway polynomial of the closure lies in `[−(k − m), k − m]`. -/
 theorem conway_window {m : ℕ} (ω : List (Fin m × Bool)) (i : ℤ)
-    (h : conwayLaurent S (close ⟨m, signedWordBraid ω⟩) i ≠ 0) :
+    (h : (conwayLaurent S (close ⟨m, signedWordBraid ω⟩)).coeff i ≠ 0) :
     -((ω.length : ℤ) - m) ≤ i ∧ i ≤ (ω.length : ℤ) - m := by
   refine conway_word_mem (T 1 : S[T;T⁻¹]) (T (-1)) (T_mul_T_neg S) (windowFiltration S) ?_ ω i h
   intro i hi
   by_contra hn
   refine hi ?_
-  rw [Finsupp.sub_apply, T_apply, T_apply, if_neg (by omega), if_neg (by omega), sub_zero]
+  rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, T_apply, T_apply, if_neg (by omega), if_neg (by omega),
+    sub_zero]
 
 /-- **The bound holds for every braid presentation of the link.** -/
 theorem conway_window_of_closure (c : BraidClosure) {m : ℕ} (ω : List (Fin m × Bool))
-    (hc : close ⟨m, signedWordBraid ω⟩ = c) (i : ℤ) (h : conwayLaurent S c i ≠ 0) :
+    (hc : close ⟨m, signedWordBraid ω⟩ = c) (i : ℤ) (h : (conwayLaurent S c).coeff i ≠ 0) :
     -((ω.length : ℤ) - m) ≤ i ∧ i ≤ (ω.length : ℤ) - m := by
   subst hc; exact conway_window S ω i h
 

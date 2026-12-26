@@ -540,7 +540,9 @@ lemma Jac.swap {p q r : ℕ} {P Q R : B} (hP : P ∈ (⋀[A]^p L)) (hQ : Q ∈ (
     ← low_symm K (br_mem K hP hQ) hR] at h
   rcases neg_one_pow_eq_or A p with hp | hp <;> rcases neg_one_pow_eq_or A q with hq | hq <;>
   rcases neg_one_pow_eq_or A r with hr | hr <;>
-  · split_signs at h ⊢
+  · simp only [mul_add, add_mul, pow_add, pow_mul, zero_mul, mul_zero, one_mul, mul_one,
+      pow_zero, pow_one, one_smul, smul_add, smul_smul, neg_mul, mul_neg, neg_neg, neg_smul,
+      smul_neg, one_pow, add_zero, zero_add] at h ⊢
     simp only [hp, hq, hr, one_pow, one_smul, neg_smul, mul_one, mul_neg, neg_neg] at h ⊢
     first
     | linear_combination (norm := module) (1 : A) • h
@@ -556,7 +558,9 @@ lemma Jac.rotate {p q r : ℕ} {P Q R : B} (hP : P ∈ (⋀[A]^p L)) (hQ : Q ∈
     ← low_symm K (br_mem K hP hQ) hR] at h
   rcases neg_one_pow_eq_or A p with hp | hp <;> rcases neg_one_pow_eq_or A q with hq | hq <;>
   rcases neg_one_pow_eq_or A r with hr | hr <;>
-  · split_signs at h ⊢
+  · simp only [mul_add, add_mul, pow_add, pow_mul, zero_mul, mul_zero, one_mul, mul_one,
+      pow_zero, pow_one, one_smul, smul_add, smul_smul, neg_mul, mul_neg, neg_neg, neg_smul,
+      smul_neg, one_pow, add_zero, zero_add] at h ⊢
     simp only [hp, hq, hr, one_pow, one_smul, neg_smul, mul_one, mul_neg, neg_neg] at h ⊢
     first
     | linear_combination (norm := module) (1 : A) • h

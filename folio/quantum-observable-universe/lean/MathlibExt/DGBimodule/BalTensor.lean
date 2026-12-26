@@ -1,6 +1,9 @@
 import MathlibExt.DGBimodule.HomLeft
 import MathlibExt.DGBimodule.Tensor
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The tensor product over the algebra
 
@@ -28,7 +31,7 @@ variable {R S T : Type u} {G : Type v} [CommRing R] [Ring S] [Algebra R S] [Ring
 /-- The action of `S` on the quotient by a submodule that it preserves. -/
 @[reducible] def quotModule {S : Type u} [Ring S] {V : Type u} [AddCommGroup V] [Module R V] [Module S V]
     [SMulCommClass S R V] (K : Submodule R V) (h : ∀ (a : S), ∀ x ∈ K, a • x ∈ K) : Module S (V ⧸ K) :=
-  letI : SMul S (V ⧸ K) := ⟨fun a => K.mapQ K (DistribMulAction.toLinearMap R V a) (h a)⟩
+  letI : SMul S (V ⧸ K) := ⟨fun a => K.mapQ K (DistribSMul.toLinearMap R V a) (h a)⟩
   Function.Surjective.module S K.mkQ.toAddMonoidHom K.mkQ_surjective fun _ _ => rfl
 
 /-- The quotient of a complex by a graded subcomplex. -/
@@ -107,28 +110,25 @@ theorem balRel_proj (i : ℤ × G) (x : TenX P N) (hx : x ∈ balRel P N) : proj
   refine balRel_map (f := proj (ten P N hL).internal i) (fun b p n => ?_) x hx
   refine induction hL (p := fun b => proj (ten P N hL).internal i (tn (op b • p) n) -
     proj (ten P N hL).internal i (tn p (b • n)) ∈ balRel P N) ?_ ?_ (fun g b hb => ?_) b
-  · simp only [op_zero, zero_smul, zero_tn, tn_zero, map_zero, sub_zero]; exact zero_mem _
+  · simp only [op_zero, zero_smul, zero_tn, tn_zero, map_zero, sub_zero, sub_self]; exact zero_mem _
   · intro a b ha hb
     simp only [op_add, add_smul, add_tn, tn_add]
     have := add_mem ha hb
-    convert this using 1
-    rw [map_add, map_add]; abel
+    exact (congrArg (· ∈ balRel P N) (by rw [map_add, map_add]; abel)).mp this
   refine induction P.internal (p := fun p => proj (ten P N hL).internal i (tn (op b • p) n) -
     proj (ten P N hL).internal i (tn p (b • n)) ∈ balRel P N) ?_ ?_ (fun j p hp => ?_) p
-  · simp only [smul_zero, zero_tn, map_zero, sub_zero]; exact zero_mem _
+  · simp only [smul_zero, zero_tn, map_zero, sub_zero, sub_self]; exact zero_mem _
   · intro a b ha hb
     simp only [smul_add, add_tn]
     have := add_mem ha hb
-    convert this using 1
-    rw [map_add, map_add]; abel
+    exact (congrArg (· ∈ balRel P N) (by rw [map_add, map_add]; abel)).mp this
   refine induction N.internal (p := fun n => proj (ten P N hL).internal i (tn (op b • p) n) -
     proj (ten P N hL).internal i (tn p (b • n)) ∈ balRel P N) ?_ ?_ (fun k n hn => ?_) n
-  · simp only [smul_zero, tn_zero, map_zero, sub_zero]; exact zero_mem _
+  · simp only [smul_zero, tn_zero, map_zero, sub_zero, sub_self]; exact zero_mem _
   · intro a b ha hb
     simp only [smul_add, tn_add]
     have := add_mem ha hb
-    convert this using 1
-    rw [map_add, map_add]; abel
+    exact (congrArg (· ∈ balRel P N) (by rw [map_add, map_add]; abel)).mp this
   have h1 : (tn (op b • p) n : TenX P N) ∈ (ten P N hL).gr (j.1 + k.1, g + j.2 + k.2) :=
     tn_mem (i := (j.1, g + j.2)) (j := k) rfl (P.right_mem (b := op b) hb hp) hn
   have h2 : (tn p (b • n) : TenX P N) ∈ (ten P N hL).gr (j.1 + k.1, g + j.2 + k.2) :=

@@ -39,9 +39,9 @@ theorem braidEnd_eq_jEnd (a : Fin m) :
     braidEnd (d := d) q qi a = jEnd R q qi d a := by
   have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ (i := a)).ne
   refine LinearMap.ext fun f => funext fun c => ?_
-  rw [braidEnd, endOf_apply, jEnd_apply, strandBraid, braidAt,
+  rw [braidEnd]; erw [endOf_apply]; rw [jEnd_apply, strandBraid, braidAt,
     sum_collapse hij c (fun b => embedPair a.castSucc a.succ (rCheckN q qi) c b * f b)
-      (fun b hb => by dsimp only; rw [embedPair_apply, if_neg hb, zero_mul])]
+      (fun b hb => by (try dsimp only); rw [embedPair_apply, if_neg hb, zero_mul])]
   simp only [embedPair_apply_update hij]
   set p : Fin d × Fin d := (c a.castSucc, c a.succ) with hp
   have hself : Function.update (Function.update c a.castSucc p.1) a.succ p.2 = c := by
@@ -88,8 +88,8 @@ theorem endOf_sum_permRepN {G : Type*} [Group G] [Fintype G] (ρ : G →* Equiv.
       MathlibExt.PermSymm.symm (R := R) (G := G) (X := Fin k → Fin d) := by
   letI := siteAction (d := d) ρ
   refine LinearMap.ext fun f => funext fun c => ?_
-  rw [map_sum, MathlibExt.PermSymm.symm, FunLike.coe_sum, FunLike.coe_sum, Finset.sum_apply,
-    Finset.sum_apply, Finset.sum_apply, Finset.sum_apply]
+  rw [map_sum, MathlibExt.PermSymm.symm, LinearMap.sum_apply, LinearMap.sum_apply, Finset.sum_apply,
+    Finset.sum_apply]
   refine Finset.sum_congr rfl fun g _ => ?_
   rw [endOf_perm]
   show f (c ∘ ρ g) = f (c ∘ ρ g⁻¹⁻¹)

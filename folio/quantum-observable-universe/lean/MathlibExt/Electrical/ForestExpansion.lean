@@ -232,7 +232,8 @@ theorem map_bas (hbd : Function.Injective bd) (l : List (Fin (n + 1))) :
   simp only [Pi.single_apply, hbd.eq_iff]
 
 theorem bas_finRange : bas R (List.finRange (n + 1)) = base R n := by
-  rw [bas, base, volList, ← List.map_coe_finRange, List.map_map]
+  rw [bas, base, volList, ← show (List.finRange (n + 1)).map Fin.val = List.range (n + 1) from
+    List.ext_get (by simp) (fun i h1 h2 => by simp), List.map_map]
   congr 1
   exact List.map_congr_left fun k _ => by rw [Function.comp_apply, dl_eq]
 
@@ -316,7 +317,7 @@ def Joined (S : Set E) : V → V → Prop :=
 
 omit [CommRing K] [DecidableEq V] in
 theorem Joined.mono {S T : Set E} (h : S ⊆ T) {x y : V} (hxy : Joined N S x y) : Joined N T x y :=
-  Relation.EqvGen.mono (fun _ _ ⟨e, he, h'⟩ => ⟨e, h he, h'⟩) hxy
+  Relation.EqvGen.mono (fun _ _ ⟨e, he, h'⟩ => ⟨e, h he, h'⟩) x y hxy
 
 /-- The vertex is joined to the boundary. -/
 def Att (x : V) : Prop := ∃ k, Joined N Set.univ x (N.bd k)

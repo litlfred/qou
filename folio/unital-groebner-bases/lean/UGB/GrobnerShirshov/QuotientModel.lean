@@ -29,12 +29,12 @@ variable {A : Type w} [Ring A] [Algebra k A] (φ : G → A)
 
 /-- The value of an element of the free algebra when each generator `g` is replaced by `φ g`. -/
 noncomputable def evalAlg (f : AlgElement G k) : A :=
-  MonoidAlgebra.lift k (FreeMonoid G) A (FreeMonoid.lift φ) (toMA f)
+  MonoidAlgebra.lift k A (FreeMonoid G) (FreeMonoid.lift φ) (toMA f)
 
 omit [DecidableEq G] in
 /-- The value of a word is the product of the values of its letters. -/
 theorem lift_ofW (m : Monomial G) :
-    MonoidAlgebra.lift k (FreeMonoid G) A (FreeMonoid.lift φ) (ofW m) = (m.map φ).prod := by
+    MonoidAlgebra.lift k A (FreeMonoid G) (FreeMonoid.lift φ) (ofW m) = (m.map φ).prod := by
   rw [ofW, MonoidAlgebra.lift_single, one_smul, FreeMonoid.lift_apply, FreeMonoid.toList_ofList]
 
 theorem toMA_ofTerms (L : List (Monomial G × k)) :
@@ -44,7 +44,8 @@ theorem toMA_ofTerms (L : List (Monomial G × k)) :
   | cons t L ih =>
     rw [List.map_cons, List.sum_cons, ← ih]
     refine toMA_ext fun m => ?_
-    rw [Finsupp.add_apply, Finsupp.smul_apply, toMA_apply, toMA_apply, ofW_apply, smul_eq_mul]
+    rw [MonoidAlgebra.coeff_add, MonoidAlgebra.coeff_smul, Finsupp.add_apply, Finsupp.smul_apply, toMA_apply, toMA_apply,
+      ofW_apply, smul_eq_mul]
     simp only [ofTerms_coeff, List.filter_cons, decide_eq_true_eq]
     split_ifs <;> simp
 

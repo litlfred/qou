@@ -1,5 +1,7 @@
 import FothLeitner2003.SchoutenLie
 import Mathlib.LinearAlgebra.ExteriorPower.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Module
 
 /-!
 # Proposition 3.2 of [fothleitner2003] for left-invariant multivectors
@@ -186,10 +188,14 @@ lemma jac_vec {p : ℕ} (u : L) {P : ExteriorAlgebra K L} (hP : P ∈ ⋀[K]^(p 
   unfold Jac at h ⊢
   rw [symm_hom b (ι_mem v) hP, map_smul, symm_hom b huv hP, symm_hom b (ι_mem v) huP] at h
   rcases neg_one_pow_eq_or K p with hp | hp
-  · split_signs at h ⊢
+  · simp only [mul_add, add_mul, pow_add, pow_mul, zero_mul, mul_zero, one_mul, mul_one,
+      pow_zero, pow_one, one_smul, smul_add, smul_smul, neg_mul, mul_neg, neg_neg, neg_smul,
+      smul_neg, one_pow, add_zero, zero_add] at h ⊢
     simp only [hp, one_smul] at h ⊢
     linear_combination (norm := module) (-1 : K) • h
-  · split_signs at h ⊢
+  · simp only [mul_add, add_mul, pow_add, pow_mul, zero_mul, mul_zero, one_mul, mul_one,
+      pow_zero, pow_one, one_smul, smul_add, smul_smul, neg_mul, mul_neg, neg_neg, neg_smul,
+      smul_neg, one_pow, add_zero, zero_add] at h ⊢
     simp only [hp, one_smul, neg_smul, neg_neg] at h ⊢
     linear_combination (norm := module) (1 : K) • h
 
@@ -204,7 +210,9 @@ theorem jac {p q : ℕ} {P Q : ExteriorAlgebra K L} (hP : P ∈ ⋀[K]^(p + 1) L
   rw [symm_hom b (ι_mem u) hPQ, symm_hom b (ι_mem u) hP, symm_hom b (ι_mem u) hQ, map_smul,
     map_smul, LinearMap.smul_apply, symm_hom b hPu hQ] at h
   rcases neg_one_pow_eq_or K p with hp | hp <;> rcases neg_one_pow_eq_or K q with hq | hq <;>
-  · split_signs at h ⊢
+  · simp only [mul_add, add_mul, pow_add, pow_mul, zero_mul, mul_zero, one_mul, mul_one,
+      pow_zero, pow_one, one_smul, smul_add, smul_smul, neg_mul, mul_neg, neg_neg, neg_smul,
+      smul_neg, one_pow, add_zero, zero_add] at h ⊢
     simp only [hp, hq, one_pow, one_smul, neg_smul, mul_one, mul_neg, neg_neg] at h ⊢
     first
     | linear_combination (norm := module) (1 : K) • h
@@ -266,7 +274,7 @@ theorem IsSchouten.unique
     refine ind_vec (C := fun R => B P R = B' P R) (B P) (B' P) (fun _ => Iff.rfl) ?_
       (fun u S hS => ?_) R
     · exact (one h p P hP).trans (one h' p P hP).symm
-    · dsimp only at hS ⊢
+    · (try dsimp only at hS ⊢)
       rw [h.leibniz p 1 P _ S hP (ι_mem u), h'.leibniz p 1 P _ S hP (ι_mem u), hu, hS]
   have vec : ∀ u : L, B (ι K u) = B' (ι K u) := fun u =>
     step 1 _ (ι_mem u) fun v => by rw [h.lie, h'.lie]

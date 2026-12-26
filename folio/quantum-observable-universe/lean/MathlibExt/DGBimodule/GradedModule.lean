@@ -1,6 +1,9 @@
 import MathlibExt.DGBimodule.OneSided
 import Mathlib.Algebra.Module.Injective
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Graded modules, and injective terms at `s = 1`, `t = 1`
 
