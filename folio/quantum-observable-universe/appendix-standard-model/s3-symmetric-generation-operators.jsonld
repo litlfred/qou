@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-s3-symmetric-generation-operators",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:s3-symmetric-generation-operators",
+  "kind": "proposition",
+  "title": "Permutation-symmetric generation operators do not split the doublet",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-s3-symmetric-generation-operators"
+  ],
+  "tags": [
+    "standard-model",
+    "generations",
+    "pmns",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.s3_invariant_overlap_doublet_degeneracy_no_go",
+  "text": "s3-symmetric-generation-operators.md",
+  "provenance": "authored"
+}
