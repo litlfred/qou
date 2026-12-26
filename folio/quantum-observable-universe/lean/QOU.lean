@@ -2829,6 +2829,8 @@ import QOU.Core.PlaneSpeciesCount
 import QOU.Core.PlaneTriangle
 import QOU.Core.PoincareDistanceInvariant
 import QOU.Core.PoincareHeight
+import QOU.Core.PoincareOrigin
+import QOU.Core.SlTwoForm
 import QOU.Core.PolylogArgumentAlgebra
 import QOU.Core.PolylogCoefficientIdentities
 import QOU.Core.PolylogStep
@@ -7424,6 +7426,13 @@ import QOU.Transcendental.HyperbolicVolume.Moebius.SmulVMul
 import QOU.Transcendental.HyperbolicVolume.Moebius.SmulVOne
 import QOU.Transcendental.HyperbolicVolume.Moebius.TSmulH
 import QOU.Transcendental.HyperbolicVolume.Neumann.FrameField
+import QOU.Transcendental.HyperbolicVolume.Neumann.ContinuousSmul
+import QOU.Transcendental.HyperbolicVolume.Neumann.DensityComp
+import QOU.Transcendental.HyperbolicVolume.Neumann.DensitySmul
+import QOU.Transcendental.HyperbolicVolume.Neumann.IntegralDomain
+import QOU.Transcendental.HyperbolicVolume.Neumann.LinkComplementDense
+import QOU.Transcendental.HyperbolicVolume.Neumann.LinkNull
+import QOU.Transcendental.HyperbolicVolume.Neumann.PoincareExtJacobian
 import QOU.Transcendental.HyperbolicVolume.Neumann.OfChernSimonsPart
 import QOU.Transcendental.HyperbolicVolume.Neumann.RealPart
 import QOU.Transcendental.HyperbolicVolume.Neumann.Statement
