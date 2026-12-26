@@ -12,7 +12,7 @@ It is also a different missing premise from the scale s of the muon law m_μ = s
 
 100 blocks mention both the contact side (contact form, Reeb, Webster, Fefferman) and a mass; 29 do so in one sentence. They were found by
 a text search of the paper's Markdown, without the introduction and the notation chapters, so a relation worded differently could be missed. The 29 passages
-were read, and about 30 of the other blocks that looked closest. The ones that could join the two units:
+were read, and the matching lines of 21 of the other blocks, chosen by title. The ones that could join the two units:
 
 | Block | What it says | Verdict |
 |---|---|---|
@@ -21,7 +21,7 @@ were read, and about 30 of the other blocks that looked closest. The ones that c
 | `conj:braid-boost-inertial-equivalence` | inertia of a braid class = its ring mass | would join them; a conjecture, and its Reeb-clock route fails (below) |
 | `rem:madelung-fluid` | chart in which one Reeb step has length ħ_q and the rest energy is 1 | "the mass is fixed by the chart" |
 | `rem:meridian-exceptional-divisor-note` | one knot operation takes ħ/(m_e c²) | takes m_e as the calibration; not derived |
-| `ident:` and `Cottingham` blocks with a Reeb radius | a length ħ/m_p times a function of q | "Reeb" names a q-factor there, not the contact form |
+| neutron–proton (Cottingham) blocks with a Reeb radius | a length ħ/m_p times a function of q | "Reeb" names a q-factor there, not the contact form |
 
 ## The counterexample
 
