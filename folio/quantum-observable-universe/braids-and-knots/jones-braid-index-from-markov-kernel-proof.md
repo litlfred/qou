@@ -1,0 +1,21 @@
+The idea is Jones's \cite{jones1985}: the normalised trace of a braid is an invariant of its Markov class whose size is controlled by the number of strands. On a braid in the kernel of $r_t$ the trace takes its largest possible value, and a braid with fewer strands cannot reach that value, because $\delta^2 > 1$. Four facts make this precise.
+
+*1. The trace invariant.* Write $\rho(b) \in TL_n(\delta)$ for the image of $b \in B_n$ under $\sigma_i \mapsto s^2 e_i - s$, and put $V(b) = (-\delta)^{n-1}\, \tau_n(\rho(b))$. Conjugation does not change $\tau_n(\rho(b))$, since $\tau_n$ is a trace. Stabilisation multiplies it by $-\varepsilon$ in both signs: by the Markov property $\tau_{n+1}\bigl(\rho(b)(s^2 e_n - s)\bigr) = (s^2\varepsilon - s)\,\tau_n(\rho(b))$, and $s^2\varepsilon - s = s(s\varepsilon - \delta\varepsilon) = -\varepsilon$ because $\delta\varepsilon = 1$. For $\sigma_n^{-1} \mapsto s^{-2}e_n - s^{-1}$ the factor is $s^{-2}\varepsilon - s^{-1} = s^{-1}(s^{-1}\varepsilon - \delta\varepsilon) = -\varepsilon$ in the same way. The extra factor $-\delta = (-\varepsilon)^{-1}$ that comes with the extra strand cancels it. So $V$ is constant on Markov classes. No writhe correction is needed in this normalisation.
+
+*2. Positivity at $s = e^{i\pi/k}$.* Let $x \mapsto x^*$ be the conjugate-linear anti-automorphism of $TL_n(\delta)$ that fixes every $e_i$; it is defined because $\delta$ is real. Then $\bar s = s^{-1}$ gives $\rho(b)^* = \rho(b^{-1})$, so $\rho(b)^*\rho(b) = 1$: each $\rho(b)$ is unitary. Next, $\tau_n(x^* x) \ge 0$ for every $x$. The reason is that $\delta = 2\cos(\pi/k)$ is the largest eigenvalue of the path graph with $k - 1$ vertices, whose eigenvector $(\sin(j\pi/k))_{1 \le j \le k-1}$ has positive entries, so that each entry is the square of a nonzero real number. From a graph with such an eigenvalue and positive eigenvector one builds a model of the tower over $\mathbb{R}$ in which the Markov trace is a sum of squares with positive weights. Positivity then passes to $\mathbb{C} = \mathbb{R} + \mathbb{R}i$: for $x = a + ib$ with $a$ and $b$ real, the cross terms cancel, so $\tau(x^*x) = \tau(a^*a) + \tau(b^*b)$. The given $\tau$ agrees with the base change of the real model trace, because both satisfy the Markov axioms with the same $\delta$ and $\varepsilon$, and these axioms determine it on every $TL_n(\delta)$ by induction on $n$. So the positivity holds for every $\tau$ in the statement. Finally, $k > 3$ gives $\pi/k < \pi/3$, so $\delta = 2\cos(\pi/k) > 1$ and $\delta^2 > 1$.
+
+*3. Unitaries have trace of modulus at most one.* Let $u$ be unitary and put $c = \tau_n(u)$. Since $\varepsilon$ is real and the trace is invariant under the involution, $\tau_n(u^*) = \bar c$. Positivity at $x = u - c\cdot 1$ gives
+$$
+  0 \le \tau_n\bigl((u - c)^*(u - c)\bigr) = \tau_n(u^*u) - c\,\tau_n(u^*) - \bar c\,\tau_n(u) + \bar c c = 1 - \bar c c ,
+$$
+so $|\tau_n(u)|^2 \le 1$. This uses only positivity and the order, not a Cauchy–Schwarz inequality.
+
+*4. The kernel gives the extreme value.* If $b \in \ker r_t$, then $\rho(b) - 1 \in R_n$, so $\tau_n\bigl((\rho(b) - 1)\cdot 1\bigr) = 0$ and $\tau_n(\rho(b)) = \tau_n(1) = 1$. Hence $V(b) = (-\delta)^{n-1}$.
+
+*The count.* Let $b' \in B_{n'}$ be Markov equivalent to $b$ and suppose $n' < n$. By step 1, $(-\delta)^{n-1} = V(b) = V(b') = (-\delta)^{n'-1}\tau_{n'}(\rho(b'))$. Taking squared moduli, $\delta$ being real, gives $\delta^{2(n-1)} = \delta^{2(n'-1)}\,|\tau_{n'}(\rho(b'))|^2 \le \delta^{2(n'-1)}$ by step 3. Since $\delta^2 > 1$, the powers $\delta^{2j}$ increase with $j$, and $n - 1 \ge n'$ gives
+$$
+  \delta^{2(n'-1)} \le \delta^{2n'} \le \delta^{2(n-1)} \le \delta^{2(n'-1)} ,
+$$
+so $\delta^{2n'} = \delta^{2(n'-1)}$. Multiplying by $\varepsilon^{2(n'-1)}$ and using $\delta\varepsilon = 1$ gives $\delta^2 = 1$, a contradiction. So $n \le n'$.
+
+The argument in steps 1, 3 and 4 and in the count uses only a Markov trace that is positive at every level, over a star-ordered commutative ring with no zero divisors, with $\bar s = s^{-1}$ and $\delta^2 > 1$ (Lean: `QOU.LinkCarrier.strands_le_of_mem_ker`). The value $s = e^{i\pi/k}$ enters only in step 2, which supplies the positivity and $\delta^2 > 1$.

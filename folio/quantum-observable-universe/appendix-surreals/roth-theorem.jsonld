@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-roth-theorem",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:roth-theorem",
+  "kind": "proposition",
+  "title": "Roth's theorem",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-roth-theorem"
+  ],
+  "cites": [
+    "references/roth1955"
+  ],
+  "tags": [
+    "roth",
+    "diophantine-approximation",
+    "algebraic-number",
+    "algebraic-integer",
+    "auxiliary-polynomial",
+    "siegel-lemma"
+  ],
+  "leanRef": "qou:MvPolynomial.finite_approximations_of_isAlgebraic",
+  "text": "roth-theorem.md",
+  "provenance": "authored"
+}

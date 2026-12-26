@@ -230,6 +230,8 @@ export default chapter({
         "diophantine-birthday",
         "diophantine-birthday-trajectory",
         "diophantine-birthday-trajectory-proof",
+        "roth-theorem",
+        "roth-theorem-proof",
         "infinitesimal-frobenius",
         "surreal-limit-transfer",
         "on-p-modular-hecke",

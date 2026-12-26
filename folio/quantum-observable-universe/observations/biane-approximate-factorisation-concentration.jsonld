@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-biane-approximate-factorisation-concentration",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:biane-approximate-factorisation-concentration",
+  "kind": "proposition",
+  "title": "Biane's concentration theorem: approximately factorising characters of symmetric groups concentrate on few irreducible characters",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-biane-approximate-factorisation-concentration"
+  ],
+  "cites": [
+    "references/biane2000"
+  ],
+  "tags": [
+    "symmetric-group",
+    "characters",
+    "concentration",
+    "approximate-factorisation",
+    "young-diagrams",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.Observations.BianeConcentration.bianeTheorem2",
+  "text": "biane-approximate-factorisation-concentration.md",
+  "provenance": "authored"
+}

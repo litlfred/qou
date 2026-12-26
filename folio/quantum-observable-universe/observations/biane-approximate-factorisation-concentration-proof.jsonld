@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-biane-approximate-factorisation-concentration",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:biane-approximate-factorisation-concentration",
+  "kind": "proof",
+  "title": "Proof: approximately factorising characters of symmetric groups concentrate",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-biane-approximate-factorisation-concentration"
+  ],
+  "cites": [
+    "references/biane2000"
+  ],
+  "text": "biane-approximate-factorisation-concentration-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-kenyon-critical-laplacian-dirac-factorisation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kenyon-critical-laplacian-dirac-factorisation",
+  "kind": "proposition",
+  "title": "Kenyon's factorisation of the critical Laplacian, $\\bar D^{*}\\bar D = \\Delta_G \\oplus \\Delta_{G^{*}}$, for every rotation system over a commutative $*$-ring",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kenyon-critical-laplacian-dirac-factorisation"
+  ],
+  "cites": [
+    "references/kenyon2002"
+  ],
+  "tags": [
+    "kenyon",
+    "isoradial",
+    "discrete-dirac-operator",
+    "graph-laplacian",
+    "rotation-system",
+    "star-ring"
+  ],
+  "leanRef": "qou:QOU.Core.KenyonRotationSystem.kenyon_rotation",
+  "text": "kenyon-critical-laplacian-dirac-factorisation.md",
+  "provenance": "authored"
+}

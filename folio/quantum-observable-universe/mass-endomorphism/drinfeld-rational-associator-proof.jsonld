@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-drinfeld-rational-associator",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:drinfeld-rational-associator",
+  "kind": "proof",
+  "title": "Proof: there is an associator with rational coefficients",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-drinfeld-rational-associator",
+    "papers/quantum-observable-universe/blocks/prop-kz-flat-every-n"
+  ],
+  "cites": [
+    "references/drinfeld1991",
+    "references/drinfeld1990"
+  ],
+  "text": "drinfeld-rational-associator-proof.md",
+  "provenance": "authored"
+}

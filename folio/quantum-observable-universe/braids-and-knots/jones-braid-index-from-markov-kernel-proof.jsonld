@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-jones-braid-index-from-markov-kernel",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:jones-braid-index-from-markov-kernel",
+  "kind": "proof",
+  "title": "Proof: a braid in the kernel of $r_t$ has the fewest strands in its Markov class",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jones-braid-index-from-markov-kernel"
+  ],
+  "cites": [
+    "references/jones1985"
+  ],
+  "text": "jones-braid-index-from-markov-kernel-proof.md",
+  "provenance": "authored"
+}

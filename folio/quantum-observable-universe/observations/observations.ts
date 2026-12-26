@@ -527,6 +527,8 @@ export default chapter({
         "algebraic-gns-embedding-interpretation",
         "non-commutative-probability-dictionary-table-data",
         "q-plancherel-asymptotic-skeleton",
+        "biane-approximate-factorisation-concentration",
+        "biane-approximate-factorisation-concentration-proof",
         "centered-hecke-variance-positive-interpretation",
         "centered-hecke-variance-positive-table-data",
         "centered-hecke-variance-positive-comparison",
