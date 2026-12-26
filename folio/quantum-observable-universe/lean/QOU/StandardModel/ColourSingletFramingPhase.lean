@@ -75,9 +75,85 @@ and the sign `c_{λ'} = −c_λ` are also in
 `QOU/MassTheory/ThreeRowSpringerFintypeAndBraidTwist.lean` (`diagramContentSum`).
 -/
 
+set_option linter.unusedSimpArgs false
+set_option linter.unreachableTactic false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+
 namespace QOU.StandardModel.ColourSingletFraming
 
-open Matrix
+open Finset
+
+/-! ## Operators from kernels
+
+A coordinate kernel `M : m → n → R` gives the operator `kop M : (n → R) →ₗ[R] (m → R)`;
+`ent X i j` reads an entry back.  -/
+
+section Kernel
+
+set_option linter.unusedSectionVars false
+
+variable {R : Type*} [CommRing R]
+variable {m n p m' n' : Type*} [Fintype n] [Fintype p] [Fintype n']
+
+/-- The operator with kernel `M`: `(kop M v) a = Σ_b M a b · v b`. -/
+def kop (M : m → n → R) : (n → R) →ₗ[R] (m → R) :=
+  LinearMap.pi fun a => ∑ b, M a b • LinearMap.proj b
+
+theorem kop_apply (M : m → n → R) (v : n → R) (a : m) : kop M v a = ∑ b, M a b * v b := by
+  simp [kop, LinearMap.sum_apply]
+
+variable [DecidableEq n] [DecidableEq p] [DecidableEq n']
+
+/-- The `(i, j)` entry of an operator on coordinate spaces: the `i`-th coordinate of `X eⱼ`. -/
+def ent (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) : R := X (Pi.single j 1) i
+
+theorem ent_kop (M : m → n → R) (i : m) (j : n) : ent (kop M) i j = M i j := by
+  simp [ent, kop_apply, Pi.single_apply]
+
+theorem single_eq_smul (k : n) (c : R) :
+    (Pi.single k c : n → R) = c • (Pi.single k (1 : R) : n → R) := by
+  ext i; simp [Pi.single_apply]
+
+/-- Every operator is the operator of its entries. -/
+theorem apply_eq_sum (X : (n → R) →ₗ[R] (m → R)) (v : n → R) (i : m) :
+    X v i = ∑ k, ent X i k * v k := by
+  conv_lhs => rw [← Finset.univ_sum_single v, map_sum]
+  rw [Finset.sum_apply]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [single_eq_smul, LinearMap.map_smul, Pi.smul_apply, smul_eq_mul, mul_comm, ent]
+
+/-- Two operators with the same entries are equal. -/
+theorem ext_ent {X Y : (n → R) →ₗ[R] (m → R)} (h : ∀ i j, ent X i j = ent Y i j) : X = Y :=
+  LinearMap.ext fun v => funext fun i => by rw [apply_eq_sum, apply_eq_sum]; simp only [h]
+
+theorem ent_comp (X : (n → R) →ₗ[R] (m → R)) (Y : (p → R) →ₗ[R] (n → R)) (i : m) (j : p) :
+    ent (X ∘ₗ Y) i j = ∑ k, ent X i k * ent Y k j := by
+  rw [ent, LinearMap.comp_apply, apply_eq_sum]; rfl
+
+theorem ent_add (X Y : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (X + Y) i j = ent X i j + ent Y i j := rfl
+
+theorem ent_sub (X Y : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (X - Y) i j = ent X i j - ent Y i j := rfl
+
+theorem ent_neg (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (-X) i j = -ent X i j := rfl
+
+theorem ent_smul (c : R) (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (c • X) i j = c * ent X i j := rfl
+
+theorem ent_zero (i : m) (j : n) : ent (0 : (n → R) →ₗ[R] (m → R)) i j = 0 := rfl
+
+theorem ent_one (i j : n) : ent (1 : Module.End R (n → R)) i j = if i = j then 1 else 0 := by
+  simp [ent, Pi.single_apply]
+
+theorem ent_mul (X Y : Module.End R (n → R)) (i j : n) :
+    ent (X * Y) i j = ∑ k, ent X i k * ent Y k j :=
+  ent_comp X Y i j
+
+end Kernel
+
 open QOU.StandardModel.ThetaQCDFraming (BarInvolution IsCPEven IsPurePhase ColorSectorCPEven)
 
 variable {K : Type*} [Field K]
@@ -101,11 +177,11 @@ theorem fullTwist_111 (q : K) : ((-q⁻¹) * (-q⁻¹)) ^ 3 = (q ^ 6)⁻¹ := by
   rw [neg_mul_neg, inv_mul_eq_div, ← inv_pow]; ring
 
 /-- Seminormal `σ₁` on the Specht module `(2,1)`. -/
-def sig1 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; 0, -q⁻¹]
+def sig1 (q : K) : Module.End K (Fin 2 → K) := kop ![![q, 0], ![0, -q⁻¹]]
 
 /-- Seminormal `σ₂` on the Specht module `(2,1)` (axial distance 2). -/
-def sig2 (q : K) : Matrix (Fin 2) (Fin 2) K :=
-  !![-(q * (q ^ 2 + 1))⁻¹, (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2; 1, q ^ 3 / (q ^ 2 + 1)]
+def sig2 (q : K) : Module.End K (Fin 2 → K) :=
+  kop ![![-(q * (q ^ 2 + 1))⁻¹, (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2], ![1, q ^ 3 / (q ^ 2 + 1)]]
 
 section Specht21
 variable (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
@@ -113,21 +189,21 @@ include hq hq2
 
 omit hq2 in
 theorem sig1_quadratic : sig1 q * sig1 q = (q - q⁻¹) • sig1 q + 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [sig1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+    simp [sig1, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_two] <;> field_simp <;> ring
 
 theorem sig2_quadratic : sig2 q * sig2 q = (q - q⁻¹) • sig2 q + 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [sig2, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+    simp [sig2, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_two] <;> field_simp <;> ring
 
 theorem sig_braid : sig1 q * sig2 q * sig1 q = sig2 q * sig1 q * sig2 q := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [sig1, sig2, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+    simp [sig1, sig2, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_two] <;> field_simp <;> ring
 
 /-- **Full twist on `(2,1)` is the identity**, `q^{2·0}`: content sum `0`. -/
 theorem fullTwist_21 : (sig1 q * sig2 q) ^ 3 = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [sig1, sig2, pow_succ, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+    simp [sig1, sig2, pow_succ, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_two] <;> field_simp <;> ring
 
 end Specht21
 
@@ -150,7 +226,7 @@ theorem normalisation_eq (q ν : K) (hq : q ≠ 0) (hsinglet : ν * (q ^ 6)⁻¹
 theorem framing_phases (q ν : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     (hsinglet : ν * (q ^ 6)⁻¹ = 1) :
     ν * (q * q) ^ 3 = q ^ 12 ∧
-    ν • (sig1 q * sig2 q) ^ 3 = (q ^ 6) • (1 : Matrix (Fin 2) (Fin 2) K) ∧
+    ν • (sig1 q * sig2 q) ^ 3 = (q ^ 6) • (1 : Module.End K (Fin 2 → K)) ∧
     ν * ((-q⁻¹) * (-q⁻¹)) ^ 3 = 1 := by
   have hν := normalisation_eq q ν hq hsinglet
   refine ⟨?_, ?_, ?_⟩
@@ -284,60 +360,60 @@ The computation is short because `σ'_1 σ'_2 σ'_3 σ'_4 σ'_5 = q⁻¹ · P` w
 permutation matrix (rotation of the hexagon on matchings) and `P⁶ = 1`. -/
 
 /-- Temperley–Lieb generator `e_1` on the five matchings. -/
-def tlE0 (q : K) : Matrix (Fin 5) (Fin 5) K :=
-  !![q + q⁻¹, 0, 1, 0, 1; 0, q + q⁻¹, 0, 1, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0]
+def tlE0 (q : K) : Module.End K (Fin 5 → K) :=
+  kop ![![q + q⁻¹, 0, 1, 0, 1], ![0, q + q⁻¹, 0, 1, 0], ![0, 0, 0, 0, 0], ![0, 0, 0, 0, 0], ![0, 0, 0, 0, 0]]
 
 /-- Temperley–Lieb generator `e_2` on the five matchings. -/
-def tlE1 (q : K) : Matrix (Fin 5) (Fin 5) K :=
-  !![0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 1, 0, q + q⁻¹, 0, 0; 0, 1, 0, q + q⁻¹, 1; 0, 0, 0, 0, 0]
+def tlE1 (q : K) : Module.End K (Fin 5 → K) :=
+  kop ![![0, 0, 0, 0, 0], ![0, 0, 0, 0, 0], ![1, 0, q + q⁻¹, 0, 0], ![0, 1, 0, q + q⁻¹, 1], ![0, 0, 0, 0, 0]]
 
 /-- Temperley–Lieb generator `e_3` on the five matchings. -/
-def tlE2 (q : K) : Matrix (Fin 5) (Fin 5) K :=
-  !![q + q⁻¹, 1, 1, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 1, q + q⁻¹]
+def tlE2 (q : K) : Module.End K (Fin 5 → K) :=
+  kop ![![q + q⁻¹, 1, 1, 0, 0], ![0, 0, 0, 0, 0], ![0, 0, 0, 0, 0], ![0, 0, 0, 0, 0], ![0, 0, 0, 1, q + q⁻¹]]
 
 /-- Temperley–Lieb generator `e_4` on the five matchings. -/
-def tlE3 (q : K) : Matrix (Fin 5) (Fin 5) K :=
-  !![0, 0, 0, 0, 0; 1, q + q⁻¹, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 1, q + q⁻¹, 1; 0, 0, 0, 0, 0]
+def tlE3 (q : K) : Module.End K (Fin 5 → K) :=
+  kop ![![0, 0, 0, 0, 0], ![1, q + q⁻¹, 0, 0, 0], ![0, 0, 0, 0, 0], ![0, 0, 1, q + q⁻¹, 1], ![0, 0, 0, 0, 0]]
 
 /-- Temperley–Lieb generator `e_5` on the five matchings. -/
-def tlE4 (q : K) : Matrix (Fin 5) (Fin 5) K :=
-  !![q + q⁻¹, 1, 0, 0, 1; 0, 0, 0, 0, 0; 0, 0, q + q⁻¹, 1, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0]
+def tlE4 (q : K) : Module.End K (Fin 5 → K) :=
+  kop ![![q + q⁻¹, 1, 0, 0, 1], ![0, 0, 0, 0, 0], ![0, 0, q + q⁻¹, 1, 0], ![0, 0, 0, 0, 0], ![0, 0, 0, 0, 0]]
 
 /-- `σ'_1 = e_1 − q⁻¹` on `S^{(2,2,2)}`. -/
-def sc0 (q : K) : Matrix (Fin 5) (Fin 5) K :=
-  !![q, 0, 1, 0, 1; 0, q, 0, 1, 0; 0, 0, -q⁻¹, 0, 0; 0, 0, 0, -q⁻¹, 0; 0, 0, 0, 0, -q⁻¹]
+def sc0 (q : K) : Module.End K (Fin 5 → K) :=
+  kop ![![q, 0, 1, 0, 1], ![0, q, 0, 1, 0], ![0, 0, -q⁻¹, 0, 0], ![0, 0, 0, -q⁻¹, 0], ![0, 0, 0, 0, -q⁻¹]]
 
 /-- `σ'_2 = e_2 − q⁻¹` on `S^{(2,2,2)}`. -/
-def sc1 (q : K) : Matrix (Fin 5) (Fin 5) K :=
-  !![-q⁻¹, 0, 0, 0, 0; 0, -q⁻¹, 0, 0, 0; 1, 0, q, 0, 0; 0, 1, 0, q, 1; 0, 0, 0, 0, -q⁻¹]
+def sc1 (q : K) : Module.End K (Fin 5 → K) :=
+  kop ![![-q⁻¹, 0, 0, 0, 0], ![0, -q⁻¹, 0, 0, 0], ![1, 0, q, 0, 0], ![0, 1, 0, q, 1], ![0, 0, 0, 0, -q⁻¹]]
 
 /-- `σ'_3 = e_3 − q⁻¹` on `S^{(2,2,2)}`. -/
-def sc2 (q : K) : Matrix (Fin 5) (Fin 5) K :=
-  !![q, 1, 1, 0, 0; 0, -q⁻¹, 0, 0, 0; 0, 0, -q⁻¹, 0, 0; 0, 0, 0, -q⁻¹, 0; 0, 0, 0, 1, q]
+def sc2 (q : K) : Module.End K (Fin 5 → K) :=
+  kop ![![q, 1, 1, 0, 0], ![0, -q⁻¹, 0, 0, 0], ![0, 0, -q⁻¹, 0, 0], ![0, 0, 0, -q⁻¹, 0], ![0, 0, 0, 1, q]]
 
 /-- `σ'_4 = e_4 − q⁻¹` on `S^{(2,2,2)}`. -/
-def sc3 (q : K) : Matrix (Fin 5) (Fin 5) K :=
-  !![-q⁻¹, 0, 0, 0, 0; 1, q, 0, 0, 0; 0, 0, -q⁻¹, 0, 0; 0, 0, 1, q, 1; 0, 0, 0, 0, -q⁻¹]
+def sc3 (q : K) : Module.End K (Fin 5 → K) :=
+  kop ![![-q⁻¹, 0, 0, 0, 0], ![1, q, 0, 0, 0], ![0, 0, -q⁻¹, 0, 0], ![0, 0, 1, q, 1], ![0, 0, 0, 0, -q⁻¹]]
 
 /-- `σ'_5 = e_5 − q⁻¹` on `S^{(2,2,2)}`. -/
-def sc4 (q : K) : Matrix (Fin 5) (Fin 5) K :=
-  !![q, 1, 0, 0, 1; 0, -q⁻¹, 0, 0, 0; 0, 0, q, 1, 0; 0, 0, 0, -q⁻¹, 0; 0, 0, 0, 0, -q⁻¹]
+def sc4 (q : K) : Module.End K (Fin 5 → K) :=
+  kop ![![q, 1, 0, 0, 1], ![0, -q⁻¹, 0, 0, 0], ![0, 0, q, 1, 0], ![0, 0, 0, -q⁻¹, 0], ![0, 0, 0, 0, -q⁻¹]]
 
 /-- Prefix product `σ'_1 ⋯ σ'_2` (intermediate certificate). -/
-def scPre1 (q : K) : Matrix (Fin 5) (Fin 5) K :=
-  !![0, 0, q, 0, -q⁻¹; 0, 0, 0, q, 1; -q⁻¹, 0, -1, 0, 0; 0, -q⁻¹, 0, -1, -q⁻¹; 0, 0, 0, 0, q⁻¹ ^ 2]
+def scPre1 (q : K) : Module.End K (Fin 5 → K) :=
+  kop ![![0, 0, q, 0, -q⁻¹], ![0, 0, 0, q, 1], ![-q⁻¹, 0, -1, 0, 0], ![0, -q⁻¹, 0, -1, -q⁻¹], ![0, 0, 0, 0, q⁻¹ ^ 2]]
 
 /-- Prefix product `σ'_1 ⋯ σ'_3` (intermediate certificate). -/
-def scPre2 (q : K) : Matrix (Fin 5) (Fin 5) K :=
-  !![0, 0, -1, -q⁻¹, -1; 0, 0, 0, 0, q; -1, -q⁻¹, 0, 0, 0; 0, q⁻¹ ^ 2, 0, 0, -1; 0, 0, 0, q⁻¹ ^ 2, q⁻¹]
+def scPre2 (q : K) : Module.End K (Fin 5 → K) :=
+  kop ![![0, 0, -1, -q⁻¹, -1], ![0, 0, 0, 0, q], ![-1, -q⁻¹, 0, 0, 0], ![0, q⁻¹ ^ 2, 0, 0, -1], ![0, 0, 0, q⁻¹ ^ 2, q⁻¹]]
 
 /-- Prefix product `σ'_1 ⋯ σ'_4` (intermediate certificate). -/
-def scPre3 (q : K) : Matrix (Fin 5) (Fin 5) K :=
-  !![0, 0, 0, -1, 0; 0, 0, 0, 0, -1; 0, -1, 0, 0, 0; q⁻¹ ^ 2, q⁻¹, 0, 0, q⁻¹; 0, 0, q⁻¹ ^ 2, q⁻¹, 0]
+def scPre3 (q : K) : Module.End K (Fin 5 → K) :=
+  kop ![![0, 0, 0, -1, 0], ![0, 0, 0, 0, -1], ![0, -1, 0, 0, 0], ![q⁻¹ ^ 2, q⁻¹, 0, 0, q⁻¹], ![0, 0, q⁻¹ ^ 2, q⁻¹, 0]]
 
 /-- The rotation permutation matrix. -/
-def rotP : Matrix (Fin 5) (Fin 5) K :=
-  !![0, 0, 0, 1, 0; 0, 0, 0, 0, 1; 0, 1, 0, 0, 0; 1, 0, 0, 0, 0; 0, 0, 1, 0, 0]
+def rotP : Module.End K (Fin 5 → K) :=
+  kop ![![0, 0, 0, 1, 0], ![0, 0, 0, 0, 1], ![0, 1, 0, 0, 0], ![1, 0, 0, 0, 0], ![0, 0, 1, 0, 0]]
 
 section Specht222
 variable (q : K) (hq : q ≠ 0)
@@ -345,143 +421,143 @@ include hq
 
 omit hq in
 theorem sc0_eq : sc0 q = tlE0 q - q⁻¹ • 1 := by
-  ext a b; fin_cases a <;> fin_cases b <;> simp [sc0, tlE0, Matrix.one_apply]
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;> simp [sc0, tlE0, ent_one, ent_kop, ent_smul, ent_sub, ent_add]
 
 omit hq in
 theorem sc1_eq : sc1 q = tlE1 q - q⁻¹ • 1 := by
-  ext a b; fin_cases a <;> fin_cases b <;> simp [sc1, tlE1, Matrix.one_apply]
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;> simp [sc1, tlE1, ent_one, ent_kop, ent_smul, ent_sub, ent_add]
 
 omit hq in
 theorem sc2_eq : sc2 q = tlE2 q - q⁻¹ • 1 := by
-  ext a b; fin_cases a <;> fin_cases b <;> simp [sc2, tlE2, Matrix.one_apply]
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;> simp [sc2, tlE2, ent_one, ent_kop, ent_smul, ent_sub, ent_add]
 
 omit hq in
 theorem sc3_eq : sc3 q = tlE3 q - q⁻¹ • 1 := by
-  ext a b; fin_cases a <;> fin_cases b <;> simp [sc3, tlE3, Matrix.one_apply]
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;> simp [sc3, tlE3, ent_one, ent_kop, ent_smul, ent_sub, ent_add]
 
 omit hq in
 theorem sc4_eq : sc4 q = tlE4 q - q⁻¹ • 1 := by
-  ext a b; fin_cases a <;> fin_cases b <;> simp [sc4, tlE4, Matrix.one_apply]
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;> simp [sc4, tlE4, ent_one, ent_kop, ent_smul, ent_sub, ent_add]
 
 set_option maxHeartbeats 1000000 in
 /-- Hecke quadratic for `σ'_1`. -/
 theorem sc0_quadratic : sc0 q * sc0 q = (q - q⁻¹) • sc0 q + 1 := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc0, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc0, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 /-- Hecke quadratic for `σ'_2`. -/
 theorem sc1_quadratic : sc1 q * sc1 q = (q - q⁻¹) • sc1 q + 1 := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc1, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc1, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 /-- Hecke quadratic for `σ'_3`. -/
 theorem sc2_quadratic : sc2 q * sc2 q = (q - q⁻¹) • sc2 q + 1 := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc2, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 /-- Hecke quadratic for `σ'_4`. -/
 theorem sc3_quadratic : sc3 q * sc3 q = (q - q⁻¹) • sc3 q + 1 := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc3, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 /-- Hecke quadratic for `σ'_5`. -/
 theorem sc4_quadratic : sc4 q * sc4 q = (q - q⁻¹) • sc4 q + 1 := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc4, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 /-- Braid relation for `σ'_1, σ'_2`. -/
 theorem sc_braid0 : sc0 q * sc1 q * sc0 q = sc1 q * sc0 q * sc1 q := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc0, sc1, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc0, sc1, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 /-- Braid relation for `σ'_2, σ'_3`. -/
 theorem sc_braid1 : sc1 q * sc2 q * sc1 q = sc2 q * sc1 q * sc2 q := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc1, sc2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc1, sc2, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 /-- Braid relation for `σ'_3, σ'_4`. -/
 theorem sc_braid2 : sc2 q * sc3 q * sc2 q = sc3 q * sc2 q * sc3 q := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc2, sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc2, sc3, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 /-- Braid relation for `σ'_4, σ'_5`. -/
 theorem sc_braid3 : sc3 q * sc4 q * sc3 q = sc4 q * sc3 q * sc4 q := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc3, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc3, sc4, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 theorem sc_comm02 : sc0 q * sc2 q = sc2 q * sc0 q := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc0, sc2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc0, sc2, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 theorem sc_comm03 : sc0 q * sc3 q = sc3 q * sc0 q := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc0, sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc0, sc3, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 theorem sc_comm04 : sc0 q * sc4 q = sc4 q * sc0 q := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc0, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc0, sc4, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 theorem sc_comm13 : sc1 q * sc3 q = sc3 q * sc1 q := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc1, sc3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc1, sc3, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 theorem sc_comm14 : sc1 q * sc4 q = sc4 q * sc1 q := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc1, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc1, sc4, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 theorem sc_comm24 : sc2 q * sc4 q = sc4 q * sc2 q := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc2, sc4, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc2, sc4, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 theorem scPre1_eq : sc0 q * sc1 q = scPre1 q := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [sc0, sc1, scPre1, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [sc0, sc1, scPre1, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 theorem scPre2_eq : scPre1 q * sc2 q = scPre2 q := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [scPre1, sc2, scPre2, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [scPre1, sc2, scPre2, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
 theorem scPre3_eq : scPre2 q * sc3 q = scPre3 q := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [scPre2, sc3, scPre3, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [scPre2, sc3, scPre3, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
-theorem scPre4_eq : scPre3 q * sc4 q = q⁻¹ • (rotP : Matrix (Fin 5) (Fin 5) K) := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [scPre3, sc4, rotP, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply] <;> field_simp <;> ring
+theorem scPre4_eq : scPre3 q * sc4 q = q⁻¹ • (rotP : Module.End K (Fin 5 → K)) := by
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [scPre3, sc4, rotP, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five] <;> field_simp <;> ring
 
 /-- `σ'_1 ⋯ σ'_5 = q⁻¹ · P`. -/
 theorem sc_product :
-    sc0 q * sc1 q * sc2 q * sc3 q * sc4 q = q⁻¹ • (rotP : Matrix (Fin 5) (Fin 5) K) := by
+    sc0 q * sc1 q * sc2 q * sc3 q * sc4 q = q⁻¹ • (rotP : Module.End K (Fin 5 → K)) := by
   rw [scPre1_eq q hq, scPre2_eq q hq, scPre3_eq q hq, scPre4_eq q hq]
 
 omit hq in
-theorem rotP_pow_six : (rotP : Matrix (Fin 5) (Fin 5) K) ^ 6 = 1 := by
-  ext a b; fin_cases a <;> fin_cases b <;>
-    simp [rotP, pow_succ, Matrix.mul_apply, Fin.sum_univ_five, Matrix.one_apply]
+theorem rotP_pow_six : (rotP : Module.End K (Fin 5 → K)) ^ 6 = 1 := by
+  refine ext_ent fun a b => ?_; fin_cases a <;> fin_cases b <;>
+    simp [rotP, pow_succ, ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_five]
 
 /-- **`hJM6` discharged:** the full twist `(σ'_1 ⋯ σ'_5)⁶` acts on `S^{(2,2,2)}`
     by `q⁻⁶ = q^{2c(2,2,2)}`. -/
 theorem fullTwist_222 :
     (sc0 q * sc1 q * sc2 q * sc3 q * sc4 q) ^ 6 =
-      (q ^ 6)⁻¹ • (1 : Matrix (Fin 5) (Fin 5) K) := by
+      (q ^ 6)⁻¹ • (1 : Module.End K (Fin 5 → K)) := by
   rw [sc_product q hq, smul_pow, rotP_pow_six, inv_pow]
 
 end Specht222
@@ -493,13 +569,13 @@ end Specht222
 theorem su3_normalisation_of_singlets (q κ t : K) (hq : q ≠ 0) (hκ : κ ≠ 0)
     (h3 : κ ^ 6 * t ^ 3 * ((-q⁻¹) * (-q⁻¹)) ^ 3 = 1)
     (h6 : (κ ^ 30 * t ^ 6) • (sc0 q * sc1 q * sc2 q * sc3 q * sc4 q) ^ 6 =
-      (1 : Matrix (Fin 5) (Fin 5) K)) :
+      (1 : Module.End K (Fin 5 → K))) :
     κ ^ 18 = (q ^ 6)⁻¹ ∧ t ^ 9 = q ^ 24 := by
   rw [fullTwist_111] at h3
   rw [fullTwist_222 q hq, smul_smul] at h6
   have h6' : κ ^ 30 * t ^ 6 * (q ^ 6)⁻¹ = 1 := by
-    have := congrFun (congrFun h6 0) 0
-    simpa using this
+    have := congrArg (fun T => ent T 0 0) h6
+    simpa [ent_smul, ent_one] using this
   exact singlet_pair_forces_su3_normalisation q κ t hq hκ h3 h6'
 
 /-! ## 6. Every colour-singlet summand has twist exactly `1` (all baryon numbers)
@@ -560,64 +636,64 @@ variable (q : K) (hq : q ≠ 0)
 include hq
 
 set_option maxHeartbeats 1000000 in
-theorem detSq_step1 : sc2 q *ᵥ detSqVec q = detSqStep1 q := by
+theorem detSq_step1 : sc2 q (detSqVec q) = detSqStep1 q := by
   ext i; fin_cases i <;>
-    simp [sc2, detSqVec, detSqStep1, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc2, detSqVec, detSqStep1, kop_apply, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
-theorem detSq_step2 : sc3 q *ᵥ detSqStep1 q = detSqStep2 q := by
+theorem detSq_step2 : sc3 q (detSqStep1 q) = detSqStep2 q := by
   ext i; fin_cases i <;>
-    simp [sc3, detSqStep1, detSqStep2, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc3, detSqStep1, detSqStep2, kop_apply, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
-theorem detSq_step3 : sc4 q *ᵥ detSqStep2 q = detSqStep3 q := by
+theorem detSq_step3 : sc4 q (detSqStep2 q) = detSqStep3 q := by
   ext i; fin_cases i <;>
-    simp [sc4, detSqStep2, detSqStep3, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc4, detSqStep2, detSqStep3, kop_apply, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
-theorem detSq_step4 : sc1 q *ᵥ detSqStep3 q = detSqStep4 q := by
+theorem detSq_step4 : sc1 q (detSqStep3 q) = detSqStep4 q := by
   ext i; fin_cases i <;>
-    simp [sc1, detSqStep3, detSqStep4, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc1, detSqStep3, detSqStep4, kop_apply, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
-theorem detSq_step5 : sc2 q *ᵥ detSqStep4 q = detSqStep5 q := by
+theorem detSq_step5 : sc2 q (detSqStep4 q) = detSqStep5 q := by
   ext i; fin_cases i <;>
-    simp [sc2, detSqStep4, detSqStep5, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc2, detSqStep4, detSqStep5, kop_apply, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
-theorem detSq_step6 : sc3 q *ᵥ detSqStep5 q = detSqStep6 q := by
+theorem detSq_step6 : sc3 q (detSqStep5 q) = detSqStep6 q := by
   ext i; fin_cases i <;>
-    simp [sc3, detSqStep5, detSqStep6, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc3, detSqStep5, detSqStep6, kop_apply, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
-theorem detSq_step7 : sc0 q *ᵥ detSqStep6 q = detSqStep7 q := by
+theorem detSq_step7 : sc0 q (detSqStep6 q) = detSqStep7 q := by
   ext i; fin_cases i <;>
-    simp [sc0, detSqStep6, detSqStep7, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc0, detSqStep6, detSqStep7, kop_apply, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
-theorem detSq_step8 : sc1 q *ᵥ detSqStep7 q = detSqStep8 q := by
+theorem detSq_step8 : sc1 q (detSqStep7 q) = detSqStep8 q := by
   ext i; fin_cases i <;>
-    simp [sc1, detSqStep7, detSqStep8, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc1, detSqStep7, detSqStep8, kop_apply, Fin.sum_univ_five] <;> field_simp <;> ring
 
 set_option maxHeartbeats 1000000 in
-theorem detSq_step9 : sc2 q *ᵥ detSqStep8 q = detSqStep9 q := by
+theorem detSq_step9 : sc2 q (detSqStep8 q) = detSqStep9 q := by
   ext i; fin_cases i <;>
-    simp [sc2, detSqStep8, detSqStep9, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;> field_simp <;> ring
+    simp [sc2, detSqStep8, detSqStep9, kop_apply, Fin.sum_univ_five] <;> field_simp <;> ring
 
 /-- `detSqVec` is a common `−q⁻¹`-eigenvector of `σ'₁, σ'₂, σ'₄, σ'₅`, so it spans
     the `(1³) ⊗ (1³)` line (`Λ³W ⊗ Λ³W`) in `S^{(2,2,2)}`. -/
 theorem detSq_antisym :
-    sc0 q *ᵥ detSqVec q = (-q⁻¹) • detSqVec q ∧ sc1 q *ᵥ detSqVec q = (-q⁻¹) • detSqVec q ∧
-    sc3 q *ᵥ detSqVec q = (-q⁻¹) • detSqVec q ∧ sc4 q *ᵥ detSqVec q = (-q⁻¹) • detSqVec q := by
+    sc0 q (detSqVec q) = (-q⁻¹) • detSqVec q ∧ sc1 q (detSqVec q) = (-q⁻¹) • detSqVec q ∧
+    sc3 q (detSqVec q) = (-q⁻¹) • detSqVec q ∧ sc4 q (detSqVec q) = (-q⁻¹) • detSqVec q := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> ext i <;> fin_cases i <;>
-    simp [sc0, sc1, sc3, sc4, detSqVec, Matrix.mulVec, dotProduct, Fin.sum_univ_five] <;>
+    simp [sc0, sc1, sc3, sc4, detSqVec, kop_apply, Fin.sum_univ_five] <;>
     field_simp <;> ring
 
 /-- **The block braid acts on `Λ³W ⊗ Λ³W` by `q³`.** -/
 theorem blockBraid_detSq :
-    (sc2 q * sc1 q * sc0 q * sc3 q * sc2 q * sc1 q * sc4 q * sc3 q * sc2 q) *ᵥ detSqVec q =
+    (sc2 q * sc1 q * sc0 q * sc3 q * sc2 q * sc1 q * sc4 q * sc3 q * sc2 q) (detSqVec q) =
       q ^ 3 • detSqVec q := by
-  simp only [← Matrix.mulVec_mulVec]
+  simp only [Module.End.mul_apply]
   rw [detSq_step1 q hq, detSq_step2 q hq, detSq_step3 q hq, detSq_step4 q hq,
     detSq_step5 q hq, detSq_step6 q hq, detSq_step7 q hq, detSq_step8 q hq, detSq_step9 q hq]
   ext i; fin_cases i <;> simp [detSqStep9, detSqVec] <;> ring
