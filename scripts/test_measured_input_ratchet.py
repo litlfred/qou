@@ -177,5 +177,48 @@ class RepoRegressionTests(unittest.TestCase):
         self.assertTrue(any(f.kind == "SELECT" and "r4_eliminated" in f.detail for f in fs))
 
 
+
+class WitnessFlowTests(unittest.TestCase):
+    """A measured value written into one probe's witness and read by another is followed."""
+
+    def setUp(self) -> None:
+        self._td = tempfile.TemporaryDirectory()
+        self.root = Path(self._td.name)
+        self.sm = _mini_repo(self.root)
+
+    def tearDown(self) -> None:
+        self._td.cleanup()
+
+    def _write(self, consumer_key: str) -> dict:
+        (self.sm / "prod_probe.py").write_text(
+            "from mpmath import mpf\n"
+            "EXPERIMENTAL = {'rho0': '775.26'}\n"
+            "f_pi_model = mpf(92) * mpf('1.01')\n"
+            "g_rho = mpf(EXPERIMENTAL['rho0']) / (mpf(2) * f_pi_model)\n"
+            "data = {'g_rho_85dps': str(g_rho), 'f_pi_qou': str(f_pi_model)}\n",
+            encoding="utf-8")
+        (self.sm / "prod.witness.json").write_text(json.dumps(
+            {"scriptFile": "prod_probe.py", "data": {"g_rho_85dps": "5.9", "f_pi_qou": "92.9"}}), encoding="utf-8")
+        (self.sm / "cons_probe.py").write_text(
+            "import json\nfrom mpmath import mpf\n"
+            "w = json.load(open('computations/standard_model/prod.witness.json'))\n"
+            "def model(g, x):\n    return g * x * mpf(3)\n"
+            "x_model = mpf(7) * mpf('1.3')\n"
+            f"g = mpf(w['data']['{consumer_key}'])\n"
+            "y = model(g, x_model)\n",
+            encoding="utf-8")
+        return mod.scan_tree(self.root, mod.load_registry(self.root))
+
+    def test_measured_ratio_crosses_a_witness(self) -> None:
+        out = self._write("g_rho_85dps")
+        fs = out.get(f"{mod.SCAN_DIRS[0]}/cons_probe.py", [])
+        self.assertTrue(any(f.kind in ("FLOW", "MIX") and any(s.startswith("WITNESS:prod.witness.json[g_rho_85dps]")
+                                                             for s in f.sources) for f in fs), fs)
+
+    def test_model_key_of_the_same_witness_stays_clean(self) -> None:
+        out = self._write("f_pi_qou")
+        fs = out.get(f"{mod.SCAN_DIRS[0]}/cons_probe.py", [])
+        self.assertFalse(any(any(s.startswith("WITNESS:") for s in f.sources) for f in fs), fs)
+
 if __name__ == "__main__":
     unittest.main()

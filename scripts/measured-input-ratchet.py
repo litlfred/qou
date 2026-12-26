@@ -20,6 +20,10 @@ A SOURCE is a measured number:
     suffix/prefix (`*_exp`, `*_pdg`, `*_codata`, `*_ame`, `*_obs`, ...);
   * a string literal naming an AME/NUBASE/CODATA/PDG data file.
 Taint follows assignments, tuple unpacking, for-loops and comprehensions.
+Taint also crosses WITNESS files: a scalar witness key that its producer (the
+witness's `scriptFile`) filled from a measured value, or from a measured value
+divided by a model one (`g_rho = m_rho_pdg / (sqrt2 f_pi)`), is a source in every
+probe that names that witness and reads the key (two-pass scan, 2026-12-26).
 
 A taint stops at a COMPARISON: `a - b` or `a / b` where one side is measured and
 the other is a non-constant model value, any `<`/`==`/... comparison, and any call
@@ -508,6 +512,8 @@ class ModuleIndex:
         self._cls: dict[tuple, str] = {}
         self.meta: dict[int, tuple] = {}  # id(tree) -> (funcs, imports, module aliases, tree)
         self._inprogress: set[tuple] = set()
+        # witness basename -> {key: labels of the measured value its producer wrote under that key}
+        self.witness_exports: dict[str, dict[str, frozenset]] = {}
 
     def _stem_index(self) -> dict[str, Path]:
         if self._by_stem is None:
@@ -574,6 +580,15 @@ class FileAnalyzer:
         self.tree, self.reg, self.index, self.path, self.quiet = tree, reg, index, path, quiet
         self.findings: dict[tuple[str, int], Finding] = {}
         self.ratio_ctx: set[int] = set()
+        # WITNESS sources: keys that a producer filled from a measured value, in the witness
+        # files this file names. `exports` collects the keys this file itself fills that way.
+        self.exports: dict[str, frozenset] = {}
+        self.ratio_names: dict[str, frozenset] = {}
+        self.witness_refs = witness_refs(tree)
+        self.witness_keys: dict[str, tuple[str, frozenset]] = {}
+        for w in sorted(self.witness_refs):
+            for k, labs in index.witness_exports.get(w, {}).items():
+                self.witness_keys.setdefault(k, (w, labs))
         meta = index.meta.get(id(tree))
         if meta is None:
             funcs: dict[str, ast.AST] = {}
@@ -606,6 +621,33 @@ class FileAnalyzer:
         key = (kind, getattr(node, "lineno", 0))
         if key not in self.findings:
             self.findings[key] = Finding(kind, key[1], detail, tuple(sorted((v.labels | v.cmp) - {VS}))[:4])
+
+    def _export(self, key: ast.AST | None, v: Val) -> None:
+        """Record a witness key filled from a measured value (a value or a model mix of one)."""
+        if v.tainted and isinstance(key, ast.Constant) and isinstance(key.value, str) and key.value:
+            self.exports[key.value] = self.exports.get(key.value, frozenset()) | v.labels
+
+    def _export_node(self, key: ast.AST | None, node: ast.AST, v: Val, env) -> None:
+        """Export a scalar witness entry. A formatter (`fmt(x)`, `str(x)`) carries its argument's
+        measured provenance into the file; a comparison helper (`rel_pct(a, b)`) and a nested
+        container do not."""
+        if isinstance(node, _CONTAINER_NODES):
+            return
+        if isinstance(node, ast.Call) and not v.tainted:
+            name = _simple_name(node.func)
+            if _RX["comparator_fn_re"].search(name) or not node.args:
+                return
+            if not (_RX["report_fn_re"].search(name) or name in TRANSPARENT):
+                return
+            node = node.args[0]
+            v = self.ev(node, env)
+            if v.cmp:
+                return
+        if not v.tainted and isinstance(node, ast.Name) and node.id in self.ratio_names \
+                and isinstance(key, ast.Constant) and isinstance(key.value, str) \
+                and not _RX["comparison_name_re"].search(key.value):
+            v = Val(frozenset(f"RATIO:{l}" for l in self.ratio_names[node.id]))
+        self._export(key, v)
 
     # ── sources ──
     def literal_source(self, s: str, node: ast.AST) -> Val:
@@ -708,6 +750,10 @@ class FileAnalyzer:
         idx = self.ev(e.slice, env)
         if isinstance(e.slice, ast.Constant) and isinstance(e.slice.value, str):
             k = e.slice.value
+            if not base.tainted and k in self.witness_keys:
+                w, labs = self.witness_keys[k]
+                orig = sorted(l for l in labs if not l.startswith("WITNESS:"))[:1] or sorted(labs)[:1]
+                return Val(frozenset({f"WITNESS:{w}[{k}]<-{orig[0] if orig else '?'}"}), bare=True)
             if base.tainted and (_RX["qou_key_re"].search(k) or _RX["identifier_key_re"].search(k)):
                 return CLEAN
             if not base.tainted and _RX["measured_key_re"].search(k) and not _RX["qou_key_re"].search(k) \
@@ -809,7 +855,9 @@ class FileAnalyzer:
             if isinstance(k, ast.Constant) and isinstance(k.value, str) and _RX["qou_key_re"].search(k.value):
                 self.ev(v, env)
                 continue
-            vals.append(self.ev(v, env))
+            vv = self.ev(v, env)
+            self._export_node(k, v, vv, env)
+            vals.append(vv)
         return _union(vals) if vals else CLEAN  # an empty dict is filled later
 
     @staticmethod
@@ -1039,6 +1087,8 @@ class FileAnalyzer:
         names = [n for t in targets for n in _target_names(t)]
         self._finalize(v, node, names)
         for t in targets:
+            if isinstance(t, ast.Subscript) and getattr(node, "value", None) is not None:
+                self._export_node(t.slice, node.value, v, env)
             if isinstance(t, ast.Subscript) or isinstance(t, ast.Attribute):
                 base = t.value
                 while isinstance(base, (ast.Subscript, ast.Attribute)):
@@ -1061,6 +1111,11 @@ class FileAnalyzer:
                     env[nm] = CLEAN
                 elif v.cmp:
                     env[nm] = CLEAN
+                    if VS in v.cmp and not _RX["status_name_re"].search(nm):
+                        # a measured value divided by a model one, kept as a model quantity
+                        # (`g_rho = m_rho_pdg / (sqrt2 f_pi)`): not a finding here, but a
+                        # witness key filled from it carries the measured value onward
+                        self.ratio_names[nm] = v.cmp - {VS}
                 else:
                     env[nm] = Val(v.labels, frozenset(), v.const, (), v.contam)
 
@@ -1197,6 +1252,53 @@ class FileAnalyzer:
 
 
 # ───────────────────────────── driver ─────────────────────────────────────
+_CONTAINER_NODES = (ast.Dict, ast.DictComp, ast.List, ast.ListComp, ast.Tuple, ast.Set, ast.SetComp)
+_WITNESS_NAME_RE = re.compile(r"([A-Za-z0-9_.\-]+\.witness\.json)")
+
+
+def witness_refs(tree: ast.Module) -> set[str]:
+    """Basenames of witness files that a module names in a string literal."""
+    out: set[str] = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Constant) and isinstance(n.value, str) and ".witness.json" in n.value:
+            out.update(m.group(1) for m in _WITNESS_NAME_RE.finditer(n.value))
+    return out
+
+
+def _scalar_keys(obj, acc: set[str]) -> set[str]:
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if isinstance(v, (dict, list)):
+                _scalar_keys(v, acc)
+            elif isinstance(k, str):
+                acc.add(k)
+    elif isinstance(obj, list):
+        for v in obj:
+            _scalar_keys(v, acc)
+    return acc
+
+
+def witness_producers(root: Path, names: set[str]) -> dict[str, tuple[str, set[str]]]:
+    """witness basename -> (producer script basename from the witness's own `scriptFile` field,
+    the keys that hold a scalar somewhere in the witness). Only scalar keys can carry a value;
+    a key that holds a nested section is a container and is never a WITNESS source."""
+    out: dict[str, tuple[str, set[str]]] = {}
+    base = root / "computations"
+    if not names or not base.is_dir():
+        return out
+    for w in base.rglob("*.witness.json"):
+        if w.name not in names or w.name in out:
+            continue
+        try:
+            data = json.loads(w.read_text(encoding="utf-8", errors="ignore"))
+        except (OSError, ValueError):
+            continue
+        script = data.get("scriptFile") if isinstance(data, dict) else None
+        if isinstance(script, str) and script:
+            out[w.name] = (Path(script).name, _scalar_keys(data, set()))
+    return out
+
+
 def scan_file(p: Path, reg: Registry, index: ModuleIndex) -> list[Finding] | None:
     tree = index.tree(p)
     if tree is None:
@@ -1205,19 +1307,52 @@ def scan_file(p: Path, reg: Registry, index: ModuleIndex) -> list[Finding] | Non
 
 
 def scan_tree(root: Path, reg: Registry | None = None) -> dict[str, list[Finding]]:
+    """Two passes. Pass 1 scans every file and records the witness keys each producer fills
+    from a measured value. Pass 2 rescans the files that read such a key from a witness, so a
+    measured value that crosses probes through a witness JSON file is still followed."""
     reg = reg or load_registry(root)
     index = ModuleIndex(root, reg)
     out: dict[str, list[Finding]] = {}
-    for rel in SCAN_DIRS:
-        d = root / rel
-        if not d.is_dir():
-            continue
-        for p in sorted(d.glob("*.py")):
-            fs = scan_file(p, reg, index)
-            if fs is None:
-                out[p.relative_to(root).as_posix()] = [Finding("UNPARSEABLE", 0, "syntax error", ())]
-            elif fs:
-                out[p.relative_to(root).as_posix()] = fs
+    files = [p for rel in SCAN_DIRS if (root / rel).is_dir() for p in sorted((root / rel).glob("*.py"))]
+    exports: dict[str, dict[str, frozenset]] = {}
+    refs: dict[Path, set[str]] = {}
+
+    def analyze(p: Path) -> list[Finding] | None:
+        tree = index.tree(p)
+        if tree is None:
+            return None
+        fa = FileAnalyzer(tree, reg, index, p)
+        fs = fa.run()
+        exports[p.name] = fa.exports
+        refs[p] = fa.witness_refs
+        return fs
+
+    def record(p: Path, fs: list[Finding] | None) -> None:
+        rel = p.relative_to(root).as_posix()
+        out.pop(rel, None)
+        if fs is None:
+            out[rel] = [Finding("UNPARSEABLE", 0, "syntax error", ())]
+        elif fs:
+            out[rel] = fs
+
+    for p in files:
+        record(p, analyze(p))
+    producers = witness_producers(root, set().union(*refs.values()) if refs else set())
+    by_name = {p.name: p for p in files}
+    for w, (script, scalar) in producers.items():
+        if script not in exports:  # a producer outside the scan dirs: read its exports quietly
+            sp = by_name.get(script) or index._stem_index().get(Path(script).stem)
+            tree = index.tree(sp) if sp else None
+            if tree is not None:
+                fa = FileAnalyzer(tree, reg, index, sp, quiet=True)
+                fa.run()
+                exports[script] = fa.exports
+        ex = {k: v for k, v in (exports.get(script) or {}).items() if k in scalar}
+        if ex:
+            index.witness_exports[w] = ex
+    for p in files:
+        if any(w in index.witness_exports for w in refs.get(p, ())):
+            record(p, analyze(p))
     return out
 
 
