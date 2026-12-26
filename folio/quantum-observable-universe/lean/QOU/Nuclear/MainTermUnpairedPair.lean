@@ -57,6 +57,12 @@ theorem inter_triplet_sub_singlet (c : R) {q p : R} (h : q * p = 1) :
   simp only [inter, level]
   linear_combination (c * (q + p)) * h
 
+/-- The same step in any nucleus: isospin 1 minus isospin 0 at fixed `A`. -/
+theorem inter_one_sub_zero (c : R) {q p : R} (h : q * p = 1) (A : ℕ) :
+    inter c q p A 2 - inter c q p A 0 = c * ((q + p) * (q - p) ^ 2) := by
+  simp only [inter, level]
+  linear_combination (c * (q + p)) * h
+
 /-- Adding `k` neutrons and `k` protons does not change what the last pair gains. -/
 theorem lastPair_low_add (c q p : R) (N Z k : ℕ) :
     lastPair (low c q p) (N + k) (Z + k) = lastPair (low c q p) N Z := by
