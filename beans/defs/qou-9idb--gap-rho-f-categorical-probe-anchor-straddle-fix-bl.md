@@ -2,14 +2,14 @@
 # qou-9idb
 $schema: bean/1.0.0
 title: 'GAP: rho_f_categorical_probe -- anchor straddle fix BLOCKED behind a float64 drain (17 -> 44 raw floats on any re-run)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-25T00:39:16Z
-updated_at: 2026-11-29T10:25:49Z
+updated_at: 2026-12-26T12:50:00Z
 parent: qou-2002
 ---
 
@@ -80,3 +80,13 @@ Both halves are on main. Anchor: the producer was migrated to proton on owner in
 
 ## 2026-12-22 — CORRECTION to the close above: reopened
 The close was wrong. Read again: line 103 still reads `markov-peel-atomic-tr-m-muon.witness.json`, while the manifest now lists the stem under proton and the witness records q0Anchor proton, so the straddle is now proton consumer / muon reference. A plain rerun on main (no edit) also changes the witness wholesale: tr_M_proton 1.14576 -> 0.62933, tr_M_neutron 0.98774 -> 0.47513 (the peel witness moved, likely the C -> D convention change), and every true_rho/delta/err_pct becomes null because `rho-census-wedderburn-experiment.witness.json` is no longer found by witness_path. The parameters block still labels q_0 "muon (ideal 3-CAL)". Needs: point _peel at the proton peel, relocate or regenerate the census input, then rerun. No paper block cites this probe. Not fixed here; released.
+
+## 2026-12-26 — re-measured on main, claimed (thread "Finish mixing and electroweak PRs")
+The float64 drain is already done on main (mpf throughout, witness 0 raw floats, not in the ratchet baseline).
+But the anchor has flipped: the 2026-09-04 migration moved the stem to `physical_proton` and Q0 to the proton pin,
+while the tr_M read still pointed at the `-muon` peel twin (set 2026-08-25 for the old ideal_muon stem). So muon
+tr_M met proton q0 (~3.5e-8 on tr_M(proton)). Fix on branch claude/rho-f-probe-exact-anchor-2026-12-26 (494bcf42ca):
+read the proton peel witness. Regenerated witness also absorbs the convention-D tr_M already on main since 08-30
+(qou-46ab); C2/C3 rows move (3He C3 −0.03 % → +2.10 %, 3H C2 −2.62 % → −4.80 %). No content block consumes it.
+Note: the scoring needs `rho-census-wedderburn-experiment.witness.json`, which is retired to fsh-guts; without the
+fsh-guts mount the probe scores nothing (nan).
