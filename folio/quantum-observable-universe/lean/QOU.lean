@@ -4968,6 +4968,7 @@ import QOU.StandardModel.CubicalAreaLawVolumeUniform
 import QOU.StandardModel.CubicalClosedSurfaceAnyDim
 import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.StandardModel.CubicalMinimalSurface
+import QOU.StandardModel.CubicalNeighbourhoods
 import QOU.StandardModel.CubicalPlaquetteWords
 import QOU.StandardModel.CupLineWordArtefacts
 import QOU.StandardModel.DISSumRulesAndCrewtherBridge
@@ -6721,7 +6722,14 @@ import QOU.Transcendental.Confinement.StabilityIndexBlocks
 import QOU.Transcendental.Confinement.StabilityIndexPhase
 import QOU.Transcendental.Confinement.StrictlyFeasibleOpen
 import QOU.Transcendental.Confinement.HeatBathAverage
+import QOU.Transcendental.Confinement.HeatBathClustering
+import QOU.Transcendental.Confinement.HeatBathDecay
+import QOU.Transcendental.Confinement.HeatBathLimit
+import QOU.Transcendental.Confinement.HeatBathStep
 import QOU.Transcendental.Confinement.HeatBathVariance
+import QOU.Transcendental.Confinement.SU3Clustering
+import QOU.Transcendental.Confinement.SU3InfiniteVolume
+import QOU.Transcendental.Confinement.SU3InfiniteVolumeAreaLaw
 import QOU.Transcendental.Confinement.SU3Susceptibility
 import QOU.Transcendental.Confinement.SU3SusceptibilityExact
 import QOU.Transcendental.Confinement.SU3SusceptibilityUpper
@@ -6729,6 +6737,7 @@ import QOU.Transcendental.Confinement.SU3TraceBound
 import QOU.Transcendental.Confinement.SU3UnitaryDesign
 import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
 import QOU.Transcendental.Confinement.SU3WilsonAreaLawExplicit
+import QOU.Transcendental.Confinement.SU3WilsonRatio
 import QOU.Transcendental.Confinement.TorusChargeExact
 import QOU.Transcendental.Confinement.TorusChargeMean
 import QOU.Transcendental.Confinement.WeakChiralityRootLabelReal
