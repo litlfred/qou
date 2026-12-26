@@ -25,7 +25,7 @@
     "divided-powers",
     "multiplicative-group"
   ],
-  "leanRef": "qou:FormalGroups.GmLog.gmExp_formalLog",
+  "leanRef": "qou:FormalGroups.GmLog.gm_formal_exponential",
   "text": "gm-formal-exponential.md",
   "provenance": "authored"
 }
