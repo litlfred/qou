@@ -190,6 +190,22 @@
           "id": "agent:independent-review-a9000fb0",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a2b8b766b9c3",
+          "ts": "8365dee2d49b",
+          "lean": "60f82c550850"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r8-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:22:21.543657Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Statement and Lean agree: mass-endomorphism/hecke-baer-star-generic.lean:464 hecke_baer_star_generic ([IsSemisimpleRing A], proper star) gives BaerStarRing A (left annihilators A p) and right annihilators p A, H_n(q) as the case with (S),(P) as hypotheses; lean exit 0. FAIL on narrative-proof/Lean drift: hecke-baer-star-generic-proof.md proves it by a different route (Step 1 Wedderburn + finite dimension, Step 3 rank-nullity over R, s = e e*), while the Lean (baerStarRing_of_semisimple_proper, l.375) is ring-first: idempotent generator e of L = l(S), L-perp = l(L*), L meet L-perp = 0 by properness, L + L-perp = A via the idempotent generator h of L + L-perp and y = 1 - h, split 1 = p + (1-p), p self-adjoint from (1-p)p* = 0. The block's own author note (2026-12-07) says the Lean uses 'no field, no dimension count and no Wedderburn', contradicting the narrative proof. The proof is not the human version of the Lean (owner 2026-12-07)."
       }
     ],
     "proof-statement-integrity": [

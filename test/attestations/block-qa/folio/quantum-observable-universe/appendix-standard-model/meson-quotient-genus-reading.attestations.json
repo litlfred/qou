@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/meson-quotient-genus-reading",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/meson-quotient-genus-reading"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e7fcb00928e1",
+          "ts": "13106474126f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r8-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:58:14.293236Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Items 1-5 each match the named Lean in QOU/EightfoldWay/MesonQuotientGenusReading.lean: trivial/transposition/doubleTransposition fixedSum = 1*4, 2*1, 2*2 (decide), candidates_in_table, quotient_index_values 9,3,5; mesonIndex_three_iff_transposition (lean.ref; hypotheses hk, hg as stated); quotientHabiroNorm_four/_one with Ring.inverse; _one_factor, _one_at_one, inv_p_eq_two_torus_measure under IsUnit p, IsUnit 2; meson_genus_one_index_three, mesonEmScale_atUnit/_q under the instance-less classes, which the statement and Scope name as hypotheses. Chevalley-Weil reading cited. Proof explains the genus-1 iff and the unit algebra. Rebuilt stale deps (BringSymmetryQuotientGenus) in a private overlay; lean exit 0; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}
