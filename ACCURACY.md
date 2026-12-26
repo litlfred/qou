@@ -144,12 +144,12 @@ A derived formula cannot be shown more accurate than the data it is compared wit
 | $R_\infty h c$ Form C | — | `0.043 ppb` on [`conj:alpha-em-two-loop-bloch-schwinger`](folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md) | `1.10e-12` | CODATA 2022 |
 | Electroweak scale $v_{\mathrm{weak}}$ | — | `29.224 ppb` (Identification) on [`ident:electroweak-vev-fixed-point`](folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md) | `2.57e-7` | PDG 2024 ($G_F$) |
 | Free-neutron $Q_{\beta^-}$ (scored) | — | `2.20%` on [`conj:decay-energy-scale`](folio/quantum-observable-universe/fluid-dynamics/decay-energy-scale.md), [`conj:weak-amplitude-weight-trace`](folio/quantum-observable-universe/observations/weak-amplitude-weight-trace.md), [`conj:bridge-a-factorizable-action`](folio/quantum-observable-universe/mass-archimedean-realisation/bridge-a-factorizable-action.md) | `4.86e-7` | AME2020 |
-| ${}^3\mathrm{H}$ $Q_{\beta^-}$ | — | `97.69%` (Unclassified) | `3.23e-6` | AME2020 |
-| ${}^{14}\mathrm{C}$ $Q_{\beta^-}$ | — | `8.11%` (Unclassified) | `2.36e-5` | AME2020 |
-| ${}^{60}\mathrm{Co}$ $Q_{\beta^-}$ | — | `96.97%` (Unclassified) | `7.52e-5` | AME2020 |
-| ${}^{90}\mathrm{Sr}$ $Q_{\beta^-}$ | — | `89.96%` (Unclassified) | `2.58e-3` | AME2020 |
-| ${}^{137}\mathrm{Cs}$ $Q_{\beta^-}$ | — | `86.97%` (Unclassified) | `1.47e-4` | AME2020 |
-| ${}^{210}\mathrm{Bi}$ $Q_{\beta^-}$ | — | `54.95%` (Unclassified) | `6.60e-4` | AME2020 |
+| ${}^3\mathrm{H}$ $Q_{\beta^-}$ | — | `9.54%` on [`conj:composite-beta-fns-and-3d-benchmark-qbeta`](folio/quantum-observable-universe/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md) | `3.23e-6` | AME2020 |
+| ${}^{14}\mathrm{C}$ $Q_{\beta^-}$ | — | `2124.90%` on [`conj:composite-beta-fns-and-3d-benchmark-qbeta`](folio/quantum-observable-universe/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md) | `2.36e-5` | AME2020 |
+| ${}^{60}\mathrm{Co}$ $Q_{\beta^-}$ | — | `1.99%` on [`conj:composite-beta-fns-and-3d-benchmark-qbeta`](folio/quantum-observable-universe/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md) | `7.52e-5` | AME2020 |
+| ${}^{90}\mathrm{Sr}$ $Q_{\beta^-}$ | — | `164.64%` on [`conj:composite-beta-fns-and-3d-benchmark-qbeta`](folio/quantum-observable-universe/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md) | `2.58e-3` | AME2020 |
+| ${}^{137}\mathrm{Cs}$ $Q_{\beta^-}$ | — | `22.83%` on [`conj:composite-beta-fns-and-3d-benchmark-qbeta`](folio/quantum-observable-universe/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md) | `1.47e-4` | AME2020 |
+| ${}^{210}\mathrm{Bi}$ $Q_{\beta^-}$ | — | `8.87%` on [`conj:composite-beta-fns-and-3d-benchmark-qbeta`](folio/quantum-observable-universe/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md) | `6.60e-4` | AME2020 |
 | $\theta(\mathrm{CH_4})$ | — | `5.796 ppb` (Unclassified) | `9.13e-5` | as recorded in the witness |
 | $\theta(\mathrm{NH_3})$ | — | `0.20%` (Unclassified) | `4.69e-4` | as recorded in the witness |
 | $\theta(\mathrm{H_2O})$ | — | `0.23%` (Unclassified) | `9.57e-5` | as recorded in the witness |
