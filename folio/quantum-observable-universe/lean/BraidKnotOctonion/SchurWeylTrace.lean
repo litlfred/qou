@@ -1372,7 +1372,7 @@ theorem rhoE_pow_apply (q : R) {n j : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (
   by_cases ha : ones a = j
   · have hP := prod_wRot_weights (fun j => q ^ (n - j))
       (fun j => q ^ (j - 1) * Ring.inverse q ^ 2) (n + 1) a
-    simp only at hP
+    (try simp only at hP)
     rw [hP]
     have hS : lastOnes (n + 1) a = ones a := by
       have := lastOnes_mul a (rot_iterate_self a)
@@ -1471,7 +1471,7 @@ theorem fullTwistE_of_range (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 
       EpowE_eq, map_add, LinearMap.map_smul, pow_succ, Module.End.mul_apply]
   have h2 : EpowE q n (k + 2) y = 0 := by
     have h3 := congrArg (fun x => EmE q n x) h1
-    simp only at h3
+    (try simp only at h3)
     rw [map_add, ← EpowE_succ, LinearMap.map_smul, hE, smul_zero, zero_add,
       ← Module.End.mul_apply, ← gamE_pow_comm_EmE hq n (n + 1), Module.End.mul_apply, hE,
       LinearMap.map_zero] at h3

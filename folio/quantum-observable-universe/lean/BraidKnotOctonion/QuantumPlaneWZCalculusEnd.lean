@@ -264,7 +264,7 @@ theorem casimir_sq (hqi : q * qi = 1) (x : P) :
     (fun r z _ hz => by
       simp only [map_smul, hz, smul_add, smul_comm r]) hx
   obtain ⟨⟨a, b⟩, rfl⟩ := hz
-  dsimp only
+  (try dsimp only)
   rw [dilat_eq, casimir_monomial, LinearMap.map_smul, casimir_monomial, smul_smul, grade_mono,
     grade_mono, smul_smul, smul_smul, ← add_smul, ← add_smul]
   congr 1
@@ -394,33 +394,33 @@ theorem form_decomp (ω : P × P) :
 
 theorem du_du (hq : q ^ 2 = -1) (x : P) : du q (du q x) = 0 := by
   refine left_induction (C := fun x => du q (du q x) = 0)
-    (by dsimp only; rw [du_one, map_zero]) (fun h ih => ?_) (fun h ih => ?_)
+    (by (try dsimp only); rw [du_one, map_zero]) (fun h ih => ?_) (fun h ih => ?_)
     (fun a b ha hb => ?_) (fun r a ha => ?_) x
-  · dsimp only at ih ⊢
+  · (try dsimp only at ih ⊢)
     rw [du_u_mul, map_add, map_add, LinearMap.map_smul, LinearMap.map_smul, du_u_mul, du_v_mul,
       ih, dv_du, hq]
     simp only [mul_zero, smul_zero, add_zero, smul_add, mul_smul_comm, smul_smul]
     linear_combination (norm := module)
-  · dsimp only at ih ⊢
+  · (try dsimp only at ih ⊢)
     rw [du_v_mul, LinearMap.map_smul, du_v_mul, ih, mul_zero, smul_zero, smul_zero]
-  · dsimp only at ha hb ⊢
+  · (try dsimp only at ha hb ⊢)
     rw [map_add, map_add, ha, hb, add_zero]
-  · dsimp only at ha ⊢
+  · (try dsimp only at ha ⊢)
     rw [LinearMap.map_smul, LinearMap.map_smul, ha, smul_zero]
 
 theorem dv_dv (hq : q ^ 2 = -1) (x : P) : dv q (dv q x) = 0 := by
   refine left_induction (C := fun x => dv q (dv q x) = 0)
-    (by dsimp only; rw [dv_one, map_zero]) (fun h ih => ?_) (fun h ih => ?_)
+    (by (try dsimp only); rw [dv_one, map_zero]) (fun h ih => ?_) (fun h ih => ?_)
     (fun a b ha hb => ?_) (fun r a ha => ?_) x
-  · dsimp only at ih ⊢
+  · (try dsimp only at ih ⊢)
     rw [dv_u_mul, LinearMap.map_smul, dv_u_mul, ih, mul_zero, smul_zero, smul_zero]
-  · dsimp only at ih ⊢
+  · (try dsimp only at ih ⊢)
     rw [dv_v_mul, map_add, LinearMap.map_smul, dv_v_mul, ih, hq]
     simp only [mul_zero, smul_zero, add_zero]
     linear_combination (norm := module)
-  · dsimp only at ha hb ⊢
+  · (try dsimp only at ha hb ⊢)
     rw [map_add, map_add, ha, hb, add_zero]
-  · dsimp only at ha ⊢
+  · (try dsimp only at ha ⊢)
     rw [LinearMap.map_smul, LinearMap.map_smul, ha, smul_zero]
 
 /-! ### The bimodule relations of the Wess–Zumino calculus -/

@@ -52,7 +52,7 @@ theorem hom_sigma_eq_succ {n : ℕ} (f : BraidGroup n →* Multiplicative A) (i 
   have : a = b := by
     have : a - b = 0 := by
       have := congrArg (fun t => t - (a + b + b)) e'
-      simp only at this
+      (try simp only at this)
       abel_nf at this ⊢
       exact this
     exact sub_eq_zero.mp this

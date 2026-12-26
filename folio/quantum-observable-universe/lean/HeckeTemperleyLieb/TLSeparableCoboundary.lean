@@ -48,7 +48,7 @@ theorem coboundary_of_separable (μ : A →ₗ[K] A →ₗ[K] A)
     (hf : ∀ a b c, μ a (f b c) - f (μ a b) c + f a (μ b c) - μ (f a b) c = 0) :
     ∃ ψ : A →ₗ[K] A, ∀ a b, μ a (ψ b) - ψ (μ a b) + μ (ψ a) b = f a b := by
   refine ⟨∑ i ∈ s, (μ.flip (y i)) ∘ₗ (f.flip (x i)), fun a b => ?_⟩
-  simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply, LinearMap.flip_apply,
+  simp only [LinearMap.sum_apply, LinearMap.comp_apply, LinearMap.flip_apply,
     map_sum]
   have hs := hsep b (μ ∘ₗ f a)
   simp only [LinearMap.comp_apply] at hs

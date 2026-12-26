@@ -89,7 +89,8 @@ theorem linkNum_eq_sum (hA : Apart P Q) (o : Fin 3 → 𝕜) (f : Fin (Q.n + 1) 
     intro hx
     apply hc
     have := hx.of_near
-    simpa only [Polygon.nearby, st_near] using this
+    simp only [Polygon.nearby, st_near] at this ⊢
+    exact this
   · rw [hf]
     have key : ∀ (a b c d : Fin 3 → 𝕜) (k l m n : ℕ), det4 a b c d ≠ 0 →
         posB (det4 (near a k) (near b l) (near c m) (near d n)) = posB (det4 a b c d) := by
@@ -159,7 +160,7 @@ theorem not_crosses_of_sepZ {p q a b c : Fin 3 → ℝ} {P Q A B C : Fin 3 → �
       w * (2 * ((φ 0 : ℝ) * c 0 + φ 1 * c 1 + φ 2 * c 2)) := by
     linear_combination (2 * (φ 0 : ℝ)) * key 0 + (2 * (φ 1 : ℝ)) * key 1 + (2 * (φ 2 : ℝ)) * key 2
   have hm := congrArg (fun z => z * (m : ℝ)) h1
-  simp only at hm
+  (try simp only at hm)
   nlinarith [mul_le_mul_of_nonneg_left rP hs, mul_le_mul_of_nonneg_left rQ ht,
     mul_le_mul_of_nonneg_left rA hu, mul_le_mul_of_nonneg_left rB hv,
     mul_le_mul_of_nonneg_left rC hw]
@@ -423,7 +424,7 @@ theorem linkNumL_closureLink_eq (r r' : Fin n) (hk : (closureLink w).k = 2)
   set a1 : Fin (closureLink w).k := ⟨1, by omega⟩
   have h01 : a0 ≠ a1 := fun h => by simpa [a0, a1] using congrArg Fin.val h
   have hA := closureComp_apart w a0 a1 h01
-  simp only [closureLink_comp] at hA
+  erw [closureLink_comp, closureLink_comp] at hA
   have hL : linkNumL (closureLink w) = linkNum (closureComp w (repOf w a0))
       (closureComp w (repOf w a1)) := by
     rw [linkNumL, dif_pos hk]; rfl

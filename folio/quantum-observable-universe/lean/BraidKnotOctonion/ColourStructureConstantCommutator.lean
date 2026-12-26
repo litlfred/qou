@@ -206,9 +206,11 @@ theorem permOp_mul (σ τ : Equiv.Perm Idx3) :
   refine ext_ent fun x y => ?_
   simp only [permOp, ent_mul, ent_kop, mul_ite, mul_one, mul_zero, Equiv.Perm.mul_apply]
   rw [Finset.sum_ite_eq']; simp
+  try congr
 
 theorem permOp_one : (permOp 1 : Module.End R (Idx3 → R)) = 1 := by
   refine ext_ent fun x y => ?_; simp [permOp, ent_kop, ent_one]
+  try congr
 
 end Perm
 
@@ -683,13 +685,13 @@ theorem hs_fOp_permOp_swap23 : hs fOp (permOp swap23 : Module.End K (Idx3 → K)
   rw [hs_fOp]; refine mul_eq_zero_of_right _ ?_
   simp only [mulVec_bvec, Fintype.sum_prod_type, Fin.sum_univ_three]
   simp [permOp, ent_kop, swap12, swap23]
-  ring
+  try ring
 
 theorem hs_fOp_permOp_swap13 : hs fOp (permOp swap13 : Module.End K (Idx3 → K)) = 0 := by
   rw [hs_fOp]; refine mul_eq_zero_of_right _ ?_
   simp only [mulVec_bvec, Fintype.sum_prod_type, Fin.sum_univ_three]
   simp [permOp, ent_kop, swap12, swap23, swap13]
-  ring
+  try ring
 
 theorem hs_fOp_cyc_add_cyc_sq :
     hs fOp (permOp (swap12 * swap23) + permOp ((swap12 * swap23) * (swap12 * swap23)) :
