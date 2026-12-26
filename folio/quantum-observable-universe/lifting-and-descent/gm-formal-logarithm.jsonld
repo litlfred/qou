@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gm-formal-logarithm",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gm-formal-logarithm",
+  "kind": "proposition",
+  "title": "The formal logarithm is a homomorphism from the multiplicative to the additive formal group law",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gm-formal-group-law",
+    "papers/quantum-observable-universe/blocks/prop-distribution-algebra"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gm-formal-logarithm"
+  ],
+  "tags": [
+    "formal-group",
+    "logarithm",
+    "multiplicative-group",
+    "power-series"
+  ],
+  "leanRef": "qou:FormalGroups.logOnePlus_subst_mulLaw",
+  "text": "gm-formal-logarithm.md",
+  "provenance": "authored"
+}

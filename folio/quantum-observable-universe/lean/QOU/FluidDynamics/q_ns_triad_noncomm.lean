@@ -164,7 +164,7 @@ theorem phi_sq_eq_symForm (φ : A →ₗ[K] K) (h2 : (2 : K) ≠ 0) (S : Finset 
     rw [← sum_add_distrib, sum_div]
     refine sum_congr rfl fun n _ => ?_
     unfold symForm; ring
-  rw [h3, ← h2', h1]; field_simp; ring
+  rw [h3, ← h2', h1, ← two_mul, mul_div_cancel_left₀ _ h2]
 
 /-- **Parseval** for modes orthogonal under the symmetrised form:
     `φ(u²) = ∑ wₙ aₙ²`, with `wₙ = φ(eₙ²)`. -/
@@ -176,7 +176,7 @@ theorem parsevalNc (φ : A →ₗ[K] K) (e : ℕ → A)
   rw [phi_sq_eq_symForm φ h2]
   refine sum_congr rfl fun m _ => ?_
   rw [sum_eq_single m]
-  · unfold symForm; field_simp; ring
+  · unfold symForm; rw [← two_mul, mul_div_cancel_left₀ _ h2]; ring
   · intro n _ hnm; rw [horth m n (Ne.symm hnm)]; ring
   · intro hm; exact absurd ‹m ∈ S› hm
 

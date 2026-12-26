@@ -341,7 +341,7 @@ geometry.
 
 **Verification on known cases (provable now)**:
 
-4. The figure-eight knot $4_1$ \cite{andersen-hansen2006, murakami2008-acta-vietnam} and the trefoil $3_1$ \cite{murakami2004a, murakami2008-acta-vietnam} have the volume
+4. The figure-eight knot $4_1$ \cite{andersen-hansen2006, murakami2008-acta-vietnam} and the trefoil $3_1$ \cite{kashaev-tirkkonen2014, murakami2008-acta-vietnam} have the volume
  conjecture \cite[Conjecture~5.1]{murakami-murakami2001} proved. Compute $J_K(\zeta_\omega, \omega)$
  directly, take $\mathrm{st}$, and verify equality with the
  known volume.

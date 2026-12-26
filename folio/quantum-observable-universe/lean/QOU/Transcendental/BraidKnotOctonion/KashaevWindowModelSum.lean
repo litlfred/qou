@@ -23,7 +23,7 @@ Archimedean step: T3 abs_window_model_sum_sub_le
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real Polynomial MathlibExt
+open Real Polynomial _root_.MathlibExt
 
 theorem abs_window_model_sum_sub_le {ε c : ℝ} {k₀ W : ℕ} (hε : 0 < ε) (hW : W ≤ k₀)
     (hα : ((k₀ - W : ℕ) : ℝ) - c < 0) (hβ : 0 < ((k₀ - W : ℕ) : ℝ) - c + (2 * W : ℕ)) :

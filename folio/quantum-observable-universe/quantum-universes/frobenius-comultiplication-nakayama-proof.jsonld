@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-frobenius-comultiplication-nakayama",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:frobenius-comultiplication-nakayama",
+  "kind": "proof",
+  "title": "Proof: counit laws, the twisted Frobenius relation, and the dual-number example",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-frobenius-comultiplication-nakayama"
+  ],
+  "text": "frobenius-comultiplication-nakayama-proof.md",
+  "provenance": "authored"
+}

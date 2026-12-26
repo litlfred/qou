@@ -3227,9 +3227,9 @@
         "computations/qbeta-route75-multiknot-gluing-symbolic.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/gluing-certification-mechanical-reach.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/gluing-equations-do-not-detect-hyperbolicity.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/hyperbolic-knot-shape-fields.ts"
+        "folio/quantum-observable-universe/q-geometry/gluing-certification-mechanical-reach.ts",
+        "folio/quantum-observable-universe/q-geometry/gluing-equations-do-not-detect-hyperbolicity.ts",
+        "folio/quantum-observable-universe/q-geometry/hyperbolic-knot-shape-fields.ts"
       ],
       "scriptExists": true
     },
@@ -3544,7 +3544,7 @@
         "folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-functor-uniqueness-context.ts",
         "folio/quantum-observable-universe/mass-archimedean-realisation/figure-8-archimedean-illustration.ts",
         "folio/quantum-observable-universe/mass-archimedean-realisation/mass-from-generators.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/thurston-volume-additivity.ts",
+        "folio/quantum-observable-universe/q-geometry/thurston-volume-additivity.ts",
         "folio/quantum-observable-universe/mass-archimedean-realisation/topological-mass-trefoil.ts",
         "folio/quantum-observable-universe/mass-habiro-plancherel/gs-archimedean-agreement-residue.ts",
         "folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts",

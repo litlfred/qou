@@ -340,7 +340,7 @@ two competing "Planck lengths" as the Reeb *share* (`ℏ_q ≈ 0.0991`) and the
 normalising *total* (`ℓ_P ≡ 1`), rather than as contradictory values. -/
 theorem reeb_coefficient_eq_hbar_q (q : R) (hq : q ≠ 0) :
     1 - q⁻¹ = (q - 1) / q := by
-  field_simp
+  rw [eq_div_iff hq]; linear_combination (-1 : R) * mul_inv_cancel₀ hq
 
 /-- **…and the two Dirac coefficients are a convex combination.**
 

@@ -38,6 +38,21 @@
         "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
         "evidence": "Read statement, narrative proof and QOU/InformationTheory/AdiabaticBoundaryObservationalUncertainty.lean side by side.",
         "notes": "Reviewed by the agent that edited the block. berry_holonomy_nonvanishing_iff: any commutative ring, vanishing exactly when h^2 = 0, as in the text; the other items are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "02403107d7e3",
+          "ts": "656fe33d1641"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T01:53:57.993Z",
+        "reviewed_sha": "dfed577d1c454461fdbb18d4018d66b113922d32",
+        "notes": "RT-3 pass 30 fix (owner card 2026-12-23 01:49Z): wording corrected (basis named, t = 2 quotient, circle-bundle section); the Lean statement is unchanged and matches."
       }
     ]
   }

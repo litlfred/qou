@@ -360,7 +360,9 @@ theorem wordB_capKR (q : R) (hq : q ≠ 0) : wordB q capKR = KBR q := kBR_s0 q h
 /-- The exact orientation sum of the capture alone (weight-space form). -/
 theorem SK_val (q : R) (hq : q ≠ 0) :
     FplusL (KBL q) + FminusL (KAL q) = -((q ^ 2 - 1) ^ 2 * (q ^ 4 + q ^ 2 + 1)) / q ^ 6 := by
-  simp [FplusL, FminusL, KAL, KBL]; field_simp; ring
+  simp [FplusL, FminusL, KAL, KBL]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*q⁻¹^4*(q*q⁻¹ + 1)*(q^4 - q^2 - 1)) * (mul_inv_cancel₀ hq)
 
 set_option hygiene false in
 macro "basisTac" : tactic => `(tactic| (fin_cases k <;> (
@@ -487,7 +489,9 @@ def KR16 (q : R) : Matrix (Fin 16) (Fin 16) R := word16 q capKR
 theorem capture_S (q : R) (hq : q ≠ 0) :
     Fplus16 (KL16 q) + Fminus16 (KL16 q) = -((q - q⁻¹) ^ 2 * (q ^ 2 + 1 + q⁻¹ ^ 2)) / q ^ 2 := by
   rw [KL16, F16_reduction q hq, wordA_capKL q hq, wordB_capKL q hq, SK_val q hq]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q⁻¹^2*(q^7*q⁻¹^3 + q^6*q⁻¹^2 - q^5*q⁻¹^3 + q^5*q⁻¹ - q^4*q⁻¹^2
+      + q^4 - q^3*q⁻¹ + q^2 - q*q⁻¹^3 - 2*q*q⁻¹ + q⁻¹^2)) * (mul_inv_cancel₀ hq)
 
 /-- **(i) The χ_(3) factorisation, for every proton element.**
 `S(N_L(x)·K_L) = χ_(3)(x) · S(K_L)`. -/
@@ -588,7 +592,9 @@ theorem evR16_photon (q a b c : R) :
 
 theorem chi3_photon (q : R) (hq : q ≠ 0) (a b c : R) :
     chi3 q (photonF q a b c) = 1 + q * a + q * b + c := by
-  simp [photonF, sF, sFinv, chi3]; field_simp
+  simp [photonF, sF, sFinv, chi3]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (c) * (mul_inv_cancel₀ hq)
 
 /-- Gluon arm `V = s₀s₁⁻¹`. -/
 def gluonV (q : R) : Proton R := sF 0 * sFinv q 1
@@ -598,7 +604,9 @@ def gluonS1 : Proton R := sF 1
 def gluonS1S0 : Proton R := sF 1 * sF 0
 
 theorem chi3_gluonV (q : R) (hq : q ≠ 0) : chi3 q (gluonV q) = 1 := by
-  simp [gluonV, sF, sFinv, chi3]; field_simp
+  simp [gluonV, sF, sFinv, chi3]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ hq)
 theorem chi3_gluonS1 (q : R) : chi3 q (gluonS1 : Proton R) = q := by simp [gluonS1, sF, chi3]
 theorem chi3_gluonS1S0 (q : R) : chi3 q (gluonS1S0 : Proton R) = q ^ 2 := by
   simp [gluonS1S0, sF, chi3]; ring
@@ -645,6 +653,8 @@ theorem S_arm_S1S0 (q : R) (hq : q ≠ 0) (a b c a' b' c' : R) :
 /-- At the derived γγ weights `φ₀₁ = qh`, `ψ₀₁ = −q⁻¹h` the photon factor is `1`, as for `V³`. -/
 theorem chi3_derived_pair (q : R) (hq : q ≠ 0) :
     chi3 q (photonF q 0 0 (q * (q - q⁻¹)) * photonF q 0 0 (-(q - q⁻¹) / q)) = 1 := by
-  rw [map_mul, chi3_photon q hq, chi3_photon q hq]; field_simp; ring
+  rw [map_mul, chi3_photon q hq, chi3_photon q hq]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(q - q⁻¹)^2) * (mul_inv_cancel₀ hq)
 
 end QOU.BraidsAndKnots.HydrogenCaptureFactorisation

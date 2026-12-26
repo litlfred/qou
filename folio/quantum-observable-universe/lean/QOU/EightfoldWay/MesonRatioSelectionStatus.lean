@@ -66,7 +66,9 @@ theorem p34_eval_eq_qInt (q : K) (hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) :
   obtain ⟨-, -, h3, h4, -⟩ := qIntBal_small_laurent q hq hqdiff
   rw [h3, h4]
   simp only [p34, eval_mul, eval_add, eval_pow, eval_X, eval_one]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^7*q⁻¹ - q^6*q⁻¹^2 - 2*q^6 - 2*q^5*q⁻¹ - q^4*q⁻¹^4 - 2*q^4*q⁻¹^2
+      - 3*q^4 - q^3*q⁻¹^3 - 2*q^3*q⁻¹ - q^2*q⁻¹^2 - 2*q^2 - q*q⁻¹ - 1) * (mul_inv_cancel₀ hq)
 
 /-- **Every function of the clasp words agrees on pion and kaon at `q = 1`.**
 For any monoid `A` with involutive generators `s₁, s₂` and any `f : A → B`, the pion clasp

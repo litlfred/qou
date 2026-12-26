@@ -1,0 +1,5 @@
+*Part 1.* Identify $R[q, q^{-1}] \otimes R[q, q^{-1}]$ with $R[\mathbb{Z} \times \mathbb{Z}]$, so that $\Delta$ sends $q^n$ to $q^{(n,n)}$. Write $p = \sum_n p_n q^n$. Then $p \otimes p = \sum_{m,n} p_m p_n q^{(m,n)}$, while $\Delta p$ is supported on the diagonal. So $p_m p_n = 0$ for $m \neq n$, and $p_n^2 = p_n$. In a domain this forces each $p_n$ to be $0$ or $1$, and at most one $p_n$ to be non-zero. Since $p \neq 0$, $p = q^k$ for one $k$. Conversely, every $q^k$ is group-like.
+
+*Part 2.* An algebra map out of $R[q, q^{-1}]$ is determined by the image $p = \varphi(q)$, which is a unit and in particular non-zero. Both $\Delta\varphi$ and $(\varphi \otimes \varphi)\Delta$ are algebra maps, so they agree exactly when they agree on $q$, that is, when $\Delta p = p \otimes p$. By part 1, $p = q^k$.
+
+*Part 3.* If $\varphi(q) = q^k$, the image of $\varphi$ is spanned by the powers $q^{kn}$. For $q$ to be in the image, $k$ must divide $1$, so $k = \pm 1$. The maps $q \mapsto q$ and $q \mapsto q^{-1}$ are their own inverses.

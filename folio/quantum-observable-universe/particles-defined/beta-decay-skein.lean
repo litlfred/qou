@@ -245,8 +245,9 @@ theorem crossingEnergy_pos : 0 < crossingEnergyAtQ := by
 -- Ref: [leitner2026] beta-decay-matrix.witness.json
 noncomputable def skeinAmplitudeAtQ : ℝ := Real.sqrt 1.110 - 1 / Real.sqrt 1.110
 
-/-- The electron mass m_e = 3 · E_× · μ₀ where E_× = ½(q - q⁻¹).
-    With μ₀ = 1.6296 MeV/Skein: m_e = 3 × 0.10452 × 1.6296 ≈ 0.511 MeV. -/
+/-- The electron mass m_e = 3 · E_× · μ_× where E_× = ½(q - q⁻¹) and μ_× = m_e/(3E_×)
+    is the crossing-count unit (≈ 1.6296 MeV), not the half-life unit μ₀ = E_0
+    (owner ruling 2026-12-22). -/
 -- Ref: [leitner2026] beta-decay-from-q.witness.json
 noncomputable def electronMass_from_q : ℝ := 3 * (1.110 - 1 / 1.110) / 2 * 1.6296
 
