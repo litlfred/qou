@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/weight-block-ladder-q-laplacian",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/weight-block-ladder-q-laplacian"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "80fa019375ab",
+          "ts": "a8af1b6f689c",
+          "lean": "05aa32f8b203",
+          "lean_statement": "5425c7322a89"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `q_ns_block_ladder` (`fieldPlus_alphaGamma_pow`, `fieldPlus_ladder`, `block_mul`), `q_ns_block_ladder_negative` (`fieldMinus_betaDelta_pow`, `fieldMinus_ladder`, `block_mul_neg`), `q_ns_block_weight_lap` (`lap_alphaGamma_pow`, `lap_block`, `blockDiag`, `blockDiag_strictMono`), `q_ns_block_self_adjoint.bdiag_mul_eq` (closed form), `q_ns_block_pair_cascade` (`pair_zetaB_pow`, `pair_coeff_ge`)."
+      }
+    ]
+  }
+}

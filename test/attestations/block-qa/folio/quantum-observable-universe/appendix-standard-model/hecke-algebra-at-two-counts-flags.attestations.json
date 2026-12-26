@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/hecke-algebra-at-two-counts-flags",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/hecke-algebra-at-two-counts-flags"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f05b0125cb65",
+          "ts": "deb72caf0759",
+          "lean": "af9472d9513d",
+          "lean_statement": "ef43dba6dd8c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
+        "evidence": "Independent review agent, 2026-12-26, against the .lean statements; reported wording and scope fixes applied. Items 1 and 3 match Lean; item 2 is in Lean under order hypotheses and is computed directly in the narrative, as the scope note says."
+      }
+    ]
+  }
+}
