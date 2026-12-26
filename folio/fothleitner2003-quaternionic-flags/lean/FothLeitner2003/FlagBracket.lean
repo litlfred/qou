@@ -277,6 +277,7 @@ lemma injective_mfderiv_F [FiniteDimensional ℝ V] (hρ : IsSp J n ρ)
   have h2 := L.finrank_range_add_finrank_ker
   exact LinearMap.ker_eq_bot.1 (Submodule.finrank_eq_zero.1 (by omega : Module.finrank ℝ (LinearMap.ker L) = 0))
 
+omit [FiniteDimensional ℝ E] in
 /-- Every covector at `π(h)` is the differential of a smooth function. -/
 lemma exists_testFn [FiniteDimensional ℝ V] [IsManifold I ∞ P] (hρ : IsSp J n ρ)
     (hV : Module.finrank ℝ V = Module.finrank ℝ (FlagManifold.OffDiag n)) (h : G)
@@ -293,6 +294,7 @@ lemma exists_testFn [FiniteDimensional ℝ V] [IsManifold I ∞ P] (hρ : IsSp J
   refine (congrArg (fun S : V →L[ℝ] ℝ => S v) h1).trans ?_
   exact congrArg φ (LinearMap.congr_fun hT v)
 
+omit [FiniteDimensional ℝ E] in
 /-- If `π_*` kills `Ω^ℓ - Ω^r` at `h` and `Ω = [Λ, Λ]`, then `alephBracket (ρ h) = 0`. -/
 lemma alephBracket_eq_zero (hρ : IsSp J n ρ) {Ω : ExteriorAlgebra ℝ (GroupLieAlgebra J G)}
     (hΩ : map (dρ J ρ 1).toLinearMap (Ω : ExteriorAlgebra ℝ E) = sch n (Lam ℝ n) (Lam ℝ n)) (h : G)
