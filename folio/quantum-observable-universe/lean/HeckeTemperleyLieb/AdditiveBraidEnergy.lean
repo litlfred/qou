@@ -84,7 +84,7 @@ theorem hom_eq_writhe {n : ℕ} (f : BraidGroup n →* Multiplicative A) (i₀ :
   exact hom_sigma_eq f x i₀
 
 /-- The framing factor is the additive part of the framed trace: `q^(−2(w₁+w₂)) = q^(−2w₁) q^(−2w₂)`. -/
-theorem log_framing_additive {R : Type*} [DivisionRing R] (q : R) (hq : q ≠ 0) (w₁ w₂ : ℤ) :
+theorem log_framing_additive {R : Type*} [GroupWithZero R] (q : R) (hq : q ≠ 0) (w₁ w₂ : ℤ) :
     q ^ (-2 * (w₁ + w₂)) = q ^ (-2 * w₁) * q ^ (-2 * w₂) := by
   rw [show -2 * (w₁ + w₂) = -2 * w₁ + -2 * w₂ by ring, zpow_add₀ hq]
 
