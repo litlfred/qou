@@ -30,3 +30,7 @@ Theme: mass, binding and molecule conjectures (card G2).
 ## Owner choice 2026-12-26 08:15Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLQXTwXHJDWuKY8jEgVdk8s, option "B: log of the deep-block trace")
 
 Definition: m^{>=4}_tau(x) := log|tau(E_{>=4} x)|, E_{>=4} = sum of the cell-depth idempotents of depth >= 4 (prop:cell-depth-truncation). alpha is forced by rescaling to 1/W_{>=4}; the conjecture becomes deep-block flatness. Worker W12 (thread Fill in Lean for the Vol drain beans).
+
+## 2026-12-26 (qou PR #20090, W12/W13)
+
+Definition B added (def:deep-block-trace-mass, deepTrace_spec). prop:plancherel-term-7-rescaling proved: alpha forced to 1/W_{>=4}; identity fails for one-signed deep values with two deep blocks, so refuted for n>=5. conj:plancherel-term-7-formulation retired to fsh-guts (retired-blocks/mass-habiro-plancherel-2026-12-26) on owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBLuufrnV6C1jniNANF6p1Z ("Retire it and fix dependents"); dependents fixed. Open: table1 Term 7 prefactor cell (m_e 8G) awaiting owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM4GCenG8gPQV9GfHFMM7spa.
