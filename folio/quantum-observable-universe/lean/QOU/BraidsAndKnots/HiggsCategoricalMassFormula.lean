@@ -254,11 +254,11 @@ theorem higgs_W_Z_prediction_ratio
     higgsMassFormula m_W h
       = higgsMassFromZ m_Z h * (tracePolynomial 3 h / tracePolynomial 2 h) ^ 2 := by
   have hmW : m_W = m_Z * (tracePolynomial 3 h / tracePolynomial 2 h) := by
-    field_simp at hWZ
-    field_simp
-    linarith [hWZ]
+    rw [div_eq_iff hZ] at hWZ
+    rw [hWZ]; ring
   unfold higgsMassFormula higgsMassFromZ
   rw [hmW]
-  field_simp
+  linear_combination (-(m_Z * tracePolynomial 4 h * scalarOverGaugeRatio h
+    * (tracePolynomial 2 h)⁻¹ ^ 2 * tracePolynomial 3 h)) * mul_inv_cancel₀ h3
 
 end QOU.BraidKnot

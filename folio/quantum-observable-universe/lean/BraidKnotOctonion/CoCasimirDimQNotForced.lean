@@ -76,13 +76,13 @@ theorem trace_weight_ratio_n3 (q : R) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
   have hsub : q - q⁻¹ ≠ 0 := by
     intro h
     apply hq1
-    have : q * (q - q⁻¹) = q ^ 2 - 1 := by field_simp
+    have : q * (q - q⁻¹) = q ^ 2 - 1 := by linear_combination -(mul_inv_cancel₀ hq)
     rw [h, mul_zero] at this
     linear_combination -this
   have hadd : q + q⁻¹ ≠ 0 := by
     intro h
     apply hq21
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
+    have : q * (q + q⁻¹) = q ^ 2 + 1 := by linear_combination mul_inv_cancel₀ hq
     rw [h, mul_zero] at this
     exact this.symm
   have hD : (q - q⁻¹) * (q + q⁻¹) ^ 3 ≠ 0 := mul_ne_zero hsub (pow_ne_zero _ hadd)
@@ -104,7 +104,7 @@ theorem hookDim_proportional_to_weight_n3 (q : R) (hq : q ≠ 0) (hq21 : q ^ 2 +
     rw [QOU.Mass.qInt_two]
     intro h
     apply hq21
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
+    have : q * (q + q⁻¹) = q ^ 2 + 1 := by linear_combination mul_inv_cancel₀ hq
     rw [h, mul_zero] at this
     exact this.symm
   rw [QOU.Mass.dimQ_three q h2 h3] at e3
