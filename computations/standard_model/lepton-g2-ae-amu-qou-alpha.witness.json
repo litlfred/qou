@@ -1,0 +1,229 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "python-flint 0.9.0 + mpmath + sympy 1.14.0",
+  "computedAt": "2026-12-26T09:53:50.497342+00:00",
+  "commitSha": "2a88630c04b73d412b9e8ad7bb92a42e899bf306",
+  "assertions": [
+    {
+      "name": "sympy_exact_qed_ew_hvp_and_sweedler_ring_identities",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-90",
+      "source": "LeptonAnomalousMagneticMomentBridge.universal_qed_lepton_equality_and_flavor_splitting"
+    },
+    {
+      "name": "dual_flint_mpmath_115dps_agreement_across_all_22_observables",
+      "computed": "1.66355260501898966141372156409178483789722304507306251190728e-110",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "LeptonAnomalousMagneticMomentBridge.lepton_anomalous_magnetic_moment_capstone"
+    },
+    {
+      "name": "closed_form_cardano_form_c_alpha_and_custodial_ew_residuals",
+      "computed": "2.98844187930641417615774011558955666425764029601246374082746e-106",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "LeptonAnomalousMagneticMomentBridge.electroweak_amu_1loop_bracket_on_qou_scales"
+    },
+    {
+      "name": "electroweak_1loop_exact_m_l_sq_flavor_ratio_identity",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "LeptonAnomalousMagneticMomentBridge.electroweak_one_loop_cleared_identity_and_custodial_minimum"
+    },
+    {
+      "name": "sweedler_uv_m4c_over_mh2_s0_pow_10_suppression_identity",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "LeptonAnomalousMagneticMomentBridge.sweedler_heavy_bsm_suppression_mh2_and_m4c"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 61,
+  "computation": "lepton-g2-ae-amu-qou-alpha",
+  "scriptFile": "lepton_g2_ae_amu_qou_alpha_probe.py",
+  "scriptHash": "14d1b0066f62",
+  "scriptCommitSha": "2a88630c04b73d412b9e8ad7bb92a42e899bf306",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/lepton_g2_ae_amu_qou_alpha_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/lepton_g2_ae_amu_qou_alpha_probe.py"
+  },
+  "description": "115/85-dps dual FLINT (arb) + mpmath + SymPy zero-fit verification of QOU.StandardModel.LeptonAnomalousMagneticMomentBridge: universal QED core (exact analytic 1/2/3-loop + Laporta 4-loop) at QOU Form-C alpha(q_0), strictly sub-unit elasticity d(ln a_e)/d(ln alpha) = 0.998497... < 1, 2-loop mass-dependent VP splitting, cleared 1-loop EW a_mu^{EW,1L}(q_0) in (194, 196)e-11, HVP quadratic enhancement > 42436, and Sweedler M_{H_2}^{(2)} / M_{4C}^{(7)} BSM suppression (< 4e-12 / < 2e-18) committing QOU cleanly to lattice-HVP alignment.",
+  "data": {
+    "audit_metadata_and_zero_fit_contract": {
+      "q0Anchor": "proton",
+      "calibration_triple": "(Cal_e, Cal_q, Cal_pi)",
+      "work_dps": 115,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_assertions": 0,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/LeptonAnomalousMagneticMomentBridge.lean",
+      "lean_theorem_count": 10,
+      "audit_doc": "docs/audits/2026-12-26-lepton-g2-ae-amu-qou-alpha-audit.md",
+      "numeric_engines": [
+        "python-flint (arb ball arithmetic)",
+        "mpmath (with mp.workdps)",
+        "SymPy"
+      ]
+    },
+    "sympy_exact_ring_identities": {
+      "thm2_qed_exact_finite_difference": true,
+      "thm2_qed_tangent_elasticity_identity": true,
+      "thm2_qed_secant_contraction_identity": true,
+      "thm4_ew_1loop_sqrt2_elimination": true,
+      "thm4_f5_gqw_weak_angle_substitution": true,
+      "thm6_dispersive_vs_lattice_hvp_budget": true,
+      "thm7_sweedler_d4c_eq_s0_10_dH2": true
+    },
+    "dual_flint_mpmath_lepton_g2_bridge": {
+      "qou_proton_pin_q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "qou_form_c_alpha_em_inv_0": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "x0_eq_alpha_over_pi": "0.002322819464251337181560645186038594224412567514539372350102514190994846895024957471440",
+      "universal_qed_core": {
+        "C1_schwinger_exact": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "C2_petermann_sommerfield_exact": "-0.3284789655791937845821728169648923924111192986796278218945275875116206743644935532408",
+        "C3_laporta_remiddi_exact": "1.181241456587200006274753982212877853368789390932131668957200115786422744661665278098",
+        "C4_laporta_2017_continuum_input": "-1.912245764926445574152647167439830054060873390658725345171329848006038443980651706143",
+        "a_univ_3loop_analytic_at_q0": "0.001159652231268752530924547719215263965778658600264364024895760000347739708025165394505",
+        "a_univ_4loop_at_q0": "0.001159652175600763359692712953740267716115257132047256578166137287346174232333535971352",
+        "logarithmic_elasticity_d_ln_a_over_d_ln_alpha": "0.9984970806816724648912640001216405800424735364952423037748193494646464696019712504784",
+        "strictly_sub_unit_elasticity_in_0998_to_0999": true
+      },
+      "mass_dependent_vp_splitting_at_q0": {
+        "qou_figure_eight_R_mu_eq_m_mu_over_m_e": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+        "qou_borromean_R_p_eq_m_p_over_m_e": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
+        "qou_koide_R_tau_eq_m_tau_over_m_e": "3477.442306415873022549891358914533052682315760341911815690329108284322521503212675735",
+        "qou_koide_m_tau_over_m_mu": "16.81806090639751544561001455821066213097698009298861396715789595494506088042462672088",
+        "A2_4_mu_e_leading_vp": "1.094259723801046220374579416842220924063424974252744683799894124002392775702622408403",
+        "A2_4_e_mu_leading_vp": "0.0000005197798760869681256862360812992959990478600530616198734269641893243889107813539919562",
+        "Delta_a_mu_e_VP_2loop": "0.000005904064881046811550067393089794228049493223029315099441897778069667018944230612931690",
+        "hvp_quadratic_enhancement_m_mu_over_m_e_sq": "42753.14079012951571157959169348937628900419531551439488967266664163680571677796331418",
+        "tau_over_mu_quadratic_uv_enhancement": "282.8471726512964187868479288565657246372164982583729808786834760729563631453906322257"
+      },
+      "electroweak_1loop_zero_fit_bridge": {
+        "qou_custodial_Nv": "262.4181688586061895574298308804507962939006186318392877808057344166506292676823873398",
+        "qou_v_EW_over_m_e": "481839.8223052852539439857077325427810150961537184069747023062239374843914984802160970",
+        "qou_1loop_running_A_MZ": "129.8988802678265146419775767407711137275834578541972361353103447691780044641099935520",
+        "qou_F5_sin2_theta_W_at_MZ": "0.2336195226685575460458051174394190926906486437774877893526517839292858625990269273562",
+        "ew_angle_factor_5_plus_1m4s2_sq": "5.004293120601694401559913551004499012159672184047971403283815524829278942843958037253",
+        "a_e_EW_1loop_q0": "0.00000000000004549842648373465288495436936069667787051960384549634758318557719491256327364182330371",
+        "a_mu_EW_1loop_q0": "0.000000001945200633188465020874026459564070083370407560060832463801368809928930337766999030160",
+        "a_mu_EW_1loop_q0_in_1e11": "194.5200633188465020874026459564070083370407560060832463801368809928930337766999030160",
+        "a_mu_EW_1loop_custodial_min_s2_quarter_in_1e11": "194.3531869846367604268213279522740926298303916014568824042217066410269575345380183292",
+        "a_tau_EW_1loop_q0": "0.0000005501944993368688803926956287892421633494790673198578774990467467087606639216791387921"
+      },
+      "sweedler_uv_bsm_suppression_commitment": {
+        "s0_eq_q0_sq_minus_1": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+        "s0_pow_4": "0.002899643880665579286983565434573024314727317563061870825908747829541728714478181727938",
+        "s0_pow_10_4C_over_H2_ratio": "0.0000004527533353903499184886193805652649834158608262666249053737126133444606621667317038978",
+        "qou_M_Z_over_m_p": "96.44713930044051454958752264867120885604937124088847603849806970481162768214268588821",
+        "qou_M_H2_k2_over_m_p": "1791.088390858475820551248644665205225406378246827173318415525335569551918293002224710",
+        "qou_M_4C_k7_over_m_p": "2661866.004489840856901993019967069165361611474820883982780502934769286877584841047655",
+        "m_mu_over_M_H2_sq": "0.000000003952905284986858976083408182100588282739084782551430800039758368472138361546927122590",
+        "m_mu_over_M_4C_sq": "0.000000000000001789691052259942088384301456787492276919412460599317911488533962254050609855715052511",
+        "Delta_a_mu_H2_gauge_envelope": "0.000000000002295471334077363771793606772206963243552659199166400300356085722949135440468193790310",
+        "Delta_a_mu_H2_yukawa_scale": "0.000000000000000009219116879827318370616359156700667759823123579743368475360768779899545388278021603416",
+        "Delta_a_mu_4C_gauge_envelope": "0.000000000000000001039282302796462643837795733133296958993195069498872399632524593036123129898278161048",
+        "zero_fit_structural_commitment": "QOU's Sweedler UV spectrum (M_{H_2}^{(2)}/m_p ~ 1791, M_{4C}^{(7)}/m_p ~ 2.66e6) suppresses any heavy-mediator BSM contribution to a_mu below 4e-12 (gauge) / 1e-17 (Yukawa), more than 600x below the ~2.5e-9 dispersive discrepancy; QOU therefore commits cleanly to the lattice-QCD (BMW 2021) HVP alignment with zero large BSM Delta a_mu."
+      },
+      "dual_flint_mpmath_certification": {
+        "max_flint_vs_mpmath_rel_diff": "1.663552605018989661413722e-110",
+        "max_flint_arb_rel_radius": "7.717080578935383013639901e-107",
+        "max_cardano_cubic_residual": "2.988441879306414176157740e-106"
+      }
+    },
+    "honest_section_3b_cond_continuum_matching_scope": {
+      "fake_retirements": 0,
+      "isolated_continuum_premises": [
+        "Multi-loop QED continuum series C_1..C_4 (analytic 1-3L + Laporta 4L + 5L)",
+        "Non-perturbative hadronic vacuum polarization a_l^{HVP} (lattice QCD vs e+e- dispersive) and a_l^{HLbL}",
+        "1-loop EW + 2-loop EW (-41.2e-11) and heavy-mediator EFT matching at M_{H_2}^{(2)} and M_{4C}^{(7)}"
+      ]
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (2026-12-25): published experimental and lattice/dispersive SM benchmarks recorded strictly for passive zero-fit comparison; NEVER used in selection or pass/fail gates.",
+      "passive_qou_alpha_propagation_onto_a_e": {
+        "qou_alpha_inv_0_vs_codata2022_rel_ppb": "-0.0241121992400",
+        "induced_delta_alpha_over_alpha_ppb": "0.0241121992400",
+        "induced_delta_a_e_from_qou_alpha": "2.7919740031437876018e-14",
+        "induced_delta_a_e_in_units_of_fan2023_sigma_1p3e_minus_13": "0.2147672310"
+      },
+      "benchmarks": {
+        "a_e_Fan2023": {
+          "value": "0.00115965218059",
+          "uncertainty": "0.00000000000013",
+          "unit": "dimensionless",
+          "citation": "Fan et al., Phys. Rev. Lett. 130 (2023) 071801 (0.11 ppt Penning trap)"
+        },
+        "a_mu_Fermilab_2023_world_avg": {
+          "value": "0.00116592059",
+          "uncertainty": "0.00000000022",
+          "unit": "dimensionless",
+          "citation": "Muon g-2 Collaboration, Phys. Rev. Lett. 131 (2023) 161802"
+        },
+        "a_mu_Fermilab_2025_final": {
+          "value": "0.001165920715",
+          "uncertainty": "0.000000000145",
+          "unit": "dimensionless",
+          "citation": "Muon g-2 Collaboration (2025 final Run 1-6 world average, 127 ppb)"
+        },
+        "a_mu_HVP_LO_BMW2021_lattice": {
+          "value": "707.5e-10",
+          "uncertainty": "5.5e-10",
+          "unit": "dimensionless",
+          "citation": "Borsanyi et al. (BMW Collaboration), Nature 593 (2021) 51"
+        },
+        "a_mu_HVP_LO_WP2020_dispersive": {
+          "value": "693.1e-10",
+          "uncertainty": "4.0e-10",
+          "unit": "dimensionless",
+          "citation": "Aoyama et al. (Muon g-2 Theory Initiative WP2020), Phys. Rep. 887 (2020) 1"
+        },
+        "a_mu_EW_SM_total_WP2020": {
+          "value": "153.6e-11",
+          "uncertainty": "1.0e-11",
+          "unit": "dimensionless",
+          "citation": "Aoyama et al. (WP2020), Phys. Rep. 887 (2020) 1 (1-loop 194.8e-11 + 2-loop -41.2e-11)"
+        },
+        "a_tau_PDG2024_bound": {
+          "value": "-0.018",
+          "uncertainty": "0.017",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 (Phys. Rev. D 110 (2024) 030001) / CMS & ATLAS Pb-Pb ultraperipheral"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "work_dps": 115,
+  "out_dps": 85,
+  "local_ambient_patch_q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
