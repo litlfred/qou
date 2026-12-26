@@ -1,11 +1,11 @@
 ---
 # qou-c98z
 title: 'What is actually proved in Lean: 4 sorry files corpus-wide, but 182 open conjectures — sorryAx is the wrong detector'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-09-11T14:48:36Z
-updated_at: 2026-12-26T21:17:14Z
+updated_at: 2026-12-26T21:33:17Z
 parent: qou-rtxm
 ---
 
@@ -254,3 +254,13 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-26 21:20Z claimed
 Claimed by 'Complete the Standard Model and isotope results' (restart after litlfred 21:15Z: "Restart your siblings").
+
+
+## 2026-12-26 re-measure on main 7912c7a866 (conjecture carriers, source scan, no build)
+Full table: /mnt/project-files/milestone-drain-2026-12-22/round5/proved-in-lean.md (scripts beside it, in proved-in-lean-scripts/).
+- 371 conjecture blocks. Carried as: a named conjecture class 199, a Prop statement passed in as a hypothesis 35, a lean.ref that is a theorem 80, no Lean carrier found 57. Only 19 of the named conjecture classes have an instance anywhere.
+- 727 Prop classes corpus-wide, and 565 of them have no instance.
+- Of the 1,478 provable-kind blocks with a resolvable lean.ref, 33 bind a class with no instance in the headline signature. For 11 of them, that class is a conjecture block's carrier.
+- Not detected: plain Prop hypotheses that are not conjecture carriers, and hypotheses in structure fields. So 1,445 is an upper bound on unconditional headlines.
+- Follow-ups (content, need the owner): check that the 33 statements name their condition; resolve the 80 conjectures whose ref is a theorem; find carriers for the 57.
+Status stays open until the owner decides on the follow-ups.

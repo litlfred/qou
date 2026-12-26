@@ -1,16 +1,14 @@
 ---
 # qou-tnz2
-$schema: bean/1.0.0
-title: 'Restate conjectures on cuts (periods, volume conjecture, RH, Kontsevich–Zagier, …)'
-status: todo
+title: Restate conjectures on cuts (periods, volume conjecture, RH, Kontsevich–Zagier, …)
+status: in-progress
 type: task
 priority: high
 tags:
     - transcendental
     - strangler
-
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-04T20:40:00Z
+updated_at: 2026-12-26T21:33:19Z
 parent: qou-tnz0
 ---
 
@@ -20,3 +18,8 @@ Rules: qou-lean-rules §7e. Gate: transcendental-per-theorem. Don't edit other t
 
 ## 2026-12-20 — triage (thread "Build a hyperbolic 3-space library in Lean", backlog drain)
 Umbrella over conjecture families. The hyperbolic family (qou-tnz6) is narrowed in its own note today; the volume conjecture (qou-tnz7) stays with the Kashaev lane. Left open.
+
+
+
+## 2026-12-26 21:35Z claimed
+Claimed by 'Work the backlog, lane 3 of 3' (restart after litlfred 21:15Z).

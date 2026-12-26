@@ -1,14 +1,13 @@
 ---
 # qou-524t
-$schema: bean/1.0.0
 title: 'V1 bar-even ArchimedeanLimit core: discharge q→1⁻ × m-sum Tauberian exchange + dilog reflection FE (closes conj items 2-3). Coord #3787; wire to #3773 asymptotic_volume_of_vc. Pure Lean/Mathlib analysis.'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T02:56:27Z
-updated_at: 2026-11-29T10:26:08Z
+updated_at: 2026-12-26T21:33:18Z
 parent: qou-r9ih
 ---
 
@@ -31,3 +30,8 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-26 21:35Z claimed
+Claimed by 'Make error bounds exact and symbolic' (restart after litlfred 21:15Z).

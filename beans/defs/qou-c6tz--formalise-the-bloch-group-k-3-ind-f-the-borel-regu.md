@@ -1,12 +1,11 @@
 ---
 # qou-c6tz
-$schema: bean/1.0.0
 title: Formalise the Bloch group, K_3^ind(F), the Borel regulator and the Goncharov period filtration so the depth-correspondence conjectures can be stated in Lean
 status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-26T21:22:00Z
+updated_at: 2026-12-26T21:33:16Z
 parent: qou-rtxm
 ---
 
@@ -28,3 +27,8 @@ Claimed by the thread "Prove Bloch group and Borel regulator results" (it proved
 Already on main: the Bloch group of a commutative ring (QOU/MassTheory/PreArchimedeanBloch.lean, MathlibExt/BlochSuslinAndGoncharovB3.lean), the Bloch-Wigner regulator on P(C) (QOU/Transcendental/MassTheory/BlochGroupComplex), a period filtration (MathlibExt/MotivicPeriodFiltration.lean), Borel's rank theorem for Quillen's K-groups. qou-me6g and qou-si8d are completed.
 Order of work here: (1) Borel's regulator on K_{2n-1}(R), as an isomorphism after tensoring with the reals; (2) K_3^ind and the map from the homology of GL_2 to the Bloch group over commutative rings; (3) the depth-2 identification stated on these objects (with qou-d61q).
 Not touched here: the analytic dilogarithm (qou-eao2) and the volume family (qou-tnz6).
+
+
+
+## 2026-12-26 21:22Z claimed
+Claimed by 'Prove Borel's rank theorem in Lean'.

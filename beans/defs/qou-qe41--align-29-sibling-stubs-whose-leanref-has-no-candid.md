@@ -1,14 +1,13 @@
 ---
 # qou-qe41
-$schema: bean/1.0.0
 title: Align 29 sibling stubs whose lean.ref has no candidate-2 resolution (MISMATCH/NEEDED)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T00:12:11Z
-updated_at: 2026-12-15T12:45:06Z
+updated_at: 2026-12-26T21:33:19Z
 parent: qou-6qbv
 ---
 
@@ -61,3 +60,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed: lean.ref candidate-2 resolution not re-measured (lean-kg-coverage did not finish here).
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+
+
+## 2026-12-26 21:35Z claimed
+Claimed by 'Complete the Standard Model and isotope results' (restart after litlfred 21:15Z).

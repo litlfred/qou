@@ -1,6 +1,5 @@
 ---
 # qou-q64u
-$schema: bean/1.0.0
 title: Lean-formalize the Milnor = leading-Vassiliev bridge (Habegger–Masbaum 2000; Bar-Natan 1995; Meilhan–Yasuhara)
 status: in-progress
 type: task
@@ -10,7 +9,7 @@ tags:
     - knot-theory
     - reorg-2026-10-04
 created_at: 2026-08-01T19:01:04Z
-updated_at: 2026-12-26T21:30:00Z
+updated_at: 2026-12-26T21:33:17Z
 parent: b9cj
 ---
 
@@ -45,3 +44,8 @@ The class `BrunnianVassilievBridge` on main is misstated:
 - `muBar_realized` holds for a constant, so it says nothing.
 
 The route is put to the owner on a card. The recommended route is to fix the class, then prove the exact order of the Hecke trace deficit at the ring level.
+
+
+
+## 2026-12-26 21:23Z claimed
+Claimed by 'Update the shape-of-a-drum work for the vacuum ring'.

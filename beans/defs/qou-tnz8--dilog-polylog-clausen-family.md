@@ -1,16 +1,14 @@
 ---
 # qou-tnz8
-$schema: bean/1.0.0
-title: 'Dilog / polylog / Clausen family'
-status: todo
+title: Dilog / polylog / Clausen family
+status: in-progress
 type: task
 priority: high
 tags:
     - transcendental
     - strangler
-
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-23T00:05:55Z
+updated_at: 2026-12-26T21:33:18Z
 parent: qou-tnz0
 ---
 
@@ -29,3 +27,8 @@ Slices 1-2 in draft PR #17722 (issue #17721, branch claude/tnz8-dilog-strangler-
 
 ## 2026-12-23T00:05:55Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 PR #17722 merged 2026-12-22 23:52Z (slices 1-2, debt 2054 -> 2012). Remaining slices free for the next claimant; see earlier note for candidates.
+
+
+
+## 2026-12-26 21:35Z claimed
+Claimed by 'Work the backlog, lane 1 of 3' (restart after litlfred 21:15Z).
