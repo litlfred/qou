@@ -9,7 +9,7 @@ tags:
     - witness
     - compute-accuracy
 created_at: 2026-12-26T13:05:00Z
-updated_at: 2026-12-26T13:35:00Z
+updated_at: 2026-12-26T14:40:00Z
 parent: qou-5vkl
 related:
     - qou-dr25
@@ -38,3 +38,7 @@ Done when each is fixed (if a recent merge is in error) or its claim is restated
   - colour tube and radial star: site-sum Coulomb of #12890, owner card 2026-12-07.
   - a3 units: c₃ at convention D, owner card 2026-12-19.
 - Exact before and after text: /mnt/project-files/producer-sweep-2026-12-26/lapsed-claims.md
+
+## 2026-12-26 14:40Z
+
+Owner tapped "Restate all three as drafted" (14:17:34Z). The restatement is PR #19972; the fixes are PR #19897. Close this bean when both merge.
