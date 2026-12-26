@@ -12,7 +12,7 @@ tags:
     - lean
     - cited-sorry
 created_at: 2026-08-01T23:31:01Z
-updated_at: 2026-12-26T22:14:50Z
+updated_at: 2026-12-26T22:15:02Z
 parent: qou-gdcu
 ---
 
@@ -65,4 +65,4 @@ Claimed by 'Prove volume additivity over blocks'.
 
 
 ## 2026-12-26 22:06Z closed: the instance is impossible
-HyperbolicVolumeIndependence uses decimal literals for two volumes and is false as written; main proves this as not_hyperbolicVolumeIndependence. The real statement is a known open problem, already named in the paper as conj:hyperbolic-volume-transcendence, with Lean statement VolumeTripleAlgebraicallyIndependent. Follow-up: qou-hvvc (theorems that take the false class as a hypothesis are vacuous). Checked by 'Prove volume additivity over blocks'.
+HyperbolicVolumeIndependence uses decimal literals for two volumes and is false as written; main proves this as not_hyperbolicVolumeIndependence. The real statement is a known open problem, already named in the paper as conj:hyperbolic-volume-transcendence, with Lean statement VolumeTripleAlgebraicallyIndependent. Follow-up: qou-glnk (theorems that take the false class as a hypothesis are vacuous). Checked by 'Prove volume additivity over blocks'.
