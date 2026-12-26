@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:40:55.979252+00:00",
-  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+  "computedAt": "2026-12-26T17:11:59.651266+00:00",
+  "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
   "assertions": [
     {
       "name": "sympy_all_14_stage_t2_and_bekavac_identities_zero_defects",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 15,
   "computation": "muon-proton-gap-triangulation-and-radiative",
   "scriptFile": "muon_proton_gap_triangulation_and_radiative_probe.py",
-  "scriptHash": "3e5cca08c9bd",
-  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+  "scriptHash": "f4845f01f674",
+  "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -72,11 +72,8 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -110,7 +107,7 @@
       "flint_prec_bits": 400,
       "max_flint_mpmath_diff": "1.47437519889e-110",
       "hvp_acb_integral_max_rad": "[2.3091734e-102 +/- 3.40e-110]",
-      "duration_ms": 874
+      "duration_ms": 1262
     },
     "sympy_stage_t2_verification": {
       "defects": {
@@ -441,6 +438,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: the radiative shifts use the CODATA muon-electron mass ratio and the PDG tau and charged-pion masses, one arm uses the PDG rho mass and width, and q_mu is solved from the CODATA mass ratio. The shifts are external estimates, not predictions from q_0 alone."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "comparison_boundary_experimental": {
