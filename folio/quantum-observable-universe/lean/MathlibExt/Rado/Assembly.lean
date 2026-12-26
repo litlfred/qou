@@ -364,6 +364,219 @@ theorem bd_point (f : C.F) {z : ℂ} (hz : ‖z‖ = 1) :
       | ring
       | (exfalso; exact C.π_zero_ne_one σ (by simp_all))
 
+/-! ### Pushing and pulling simplices -/
+
+theorem vertexVec_nonneg {α : Type*} [DecidableEq α] (a b : α) : 0 ≤ vertexVec a b := by
+  rw [vertexVec_apply]; split_ifs <;> norm_num
+
+theorem sum_vertexVec {α : Type*} [Fintype α] [DecidableEq α] (a : α) :
+    ∑ b, vertexVec a b = 1 := by
+  simp [vertexVec_apply]
+
+/-- Fan coordinates of a fan triangle push to coordinates of its image triangle. -/
+theorem push_mem_simplex (f : C.F) {t : Finset (Option (Fin (C.m f)))}
+    {y : Option (Fin (C.m f)) → ℝ} (hy : y ∈ simplex t) :
+    C.push f y ∈ simplex (t.image (C.ιV f)) := by
+  rw [mem_simplex_iff] at hy ⊢
+  obtain ⟨hnn, hout, hsum⟩ := hy
+  refine ⟨fun v => Finset.sum_nonneg fun o _ => mul_nonneg (hnn o) (vertexVec_nonneg _ _),
+    fun v hv => Finset.sum_eq_zero fun o _ => ?_, ?_⟩
+  · by_cases ho : o ∈ t
+    · rw [vertexVec_apply, if_neg fun (h : v = C.ιV f o) => hv (by rw [h]; exact Finset.mem_image_of_mem _ ho),
+      mul_zero]
+    · rw [hout o ho, zero_mul]
+  · unfold push
+    rw [Finset.sum_comm]
+    simp_rw [← Finset.mul_sum, sum_vertexVec, mul_one]
+    exact hsum
+
+/-- Coordinates on all vertices, read back on the cone vertices of `f`. -/
+noncomputable def pull (f : C.F) (x : C.V → ℝ) : Option (Fin (C.m f)) → ℝ := fun o => x (C.ιV f o)
+
+theorem pull_mem_simplex (f : C.F) {t : Finset (Option (Fin (C.m f)))} {x : C.V → ℝ}
+    (hx : x ∈ simplex (t.image (C.ιV f))) : C.pull f x ∈ simplex t := by
+  rw [mem_simplex_iff] at hx ⊢
+  obtain ⟨hnn, hout, hsum⟩ := hx
+  refine ⟨fun o => hnn _, fun o ho => hout _ fun h => ?_, ?_⟩
+  · obtain ⟨o', ho', he⟩ := Finset.mem_image.1 h
+    exact ho (C.ιV_injective f he ▸ ho')
+  · unfold pull
+    rw [← Finset.sum_subset (Finset.subset_univ t) fun o _ ho => hout _ fun h => by
+      obtain ⟨o', ho', he⟩ := Finset.mem_image.1 h
+      exact ho (C.ιV_injective f he ▸ ho'),
+      ← Finset.sum_image fun a _ b _ h => C.ιV_injective f h,
+      Finset.sum_subset (Finset.subset_univ _) fun v _ hv => hout v hv]
+    exact hsum
+
+theorem push_pull (f : C.F) {t : Finset (Option (Fin (C.m f)))} {x : C.V → ℝ}
+    (hx : x ∈ simplex (t.image (C.ιV f))) : C.push f (C.pull f x) = x := by
+  funext v
+  by_cases hv : ∃ o, C.ιV f o = v
+  · obtain ⟨o, rfl⟩ := hv
+    rw [push_ιV]; rfl
+  · push_neg at hv
+    rw [C.push_notMem f _ v hv]
+    rw [mem_simplex_iff] at hx
+    refine (hx.2.1 v fun h => ?_).symm
+    obtain ⟨o, -, he⟩ := Finset.mem_image.1 h
+    exact hv o he
+
+/-! ### The cones agree where they overlap -/
+
+theorem ι_eq_Φ (g : C.F) (o : Option (Fin (C.m g))) : ∃ w, ‖w‖ ≤ 1 ∧ C.ι g o = C.Φ g w := by
+  cases o with
+  | none => exact ⟨0, by simp, rfl⟩
+  | some i => exact ⟨_, (norm_cis _).le, rfl⟩
+
+theorem interior_case {f g : C.F} {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ ≤ 1)
+    (h : C.push f (Fan.ψ (C.m f) z) = C.push g (Fan.ψ (C.m g) w)) : f = g ∧ HEq z w := by
+  have hpos : C.push g (Fan.ψ (C.m g) w) (C.ιV f none) ≠ 0 := by
+    rw [← h, push_ιV, Fan.ψ_none]; linarith
+  obtain ⟨o, ho⟩ : ∃ o, C.ιV g o = C.ιV f none := by
+    by_contra hn
+    push_neg at hn
+    exact hpos (C.push_notMem g _ _ hn)
+  obtain ⟨w', hw', he⟩ := C.ι_eq_Φ g o
+  have hfg : f = g := C.open_disj f g 0 w' (by simp) hw'
+    ((congrArg Subtype.val ho).symm.trans he)
+  subst hfg
+  have := Fan.ψ_injective (C.three_le f) (C.push_injective f h)
+  exact ⟨rfl, heq_of_eq this⟩
+
+/-- Equal pushed coordinates give the same point. -/
+theorem Φ_eq_of_push_eq {f g : C.F} {z w : ℂ} (hz : ‖z‖ ≤ 1) (hw : ‖w‖ ≤ 1)
+    (h : C.push f (Fan.ψ (C.m f) z) = C.push g (Fan.ψ (C.m g) w)) : C.Φ f z = C.Φ g w := by
+  by_cases hz' : ‖z‖ < 1
+  · obtain ⟨rfl, he⟩ := C.interior_case hz' hw h
+    rw [eq_of_heq he]
+  by_cases hw' : ‖w‖ < 1
+  · obtain ⟨rfl, he⟩ := C.interior_case hw' hz h.symm
+    rw [eq_of_heq he]
+  have hz1 : ‖z‖ = 1 := le_antisymm hz (not_lt.1 hz')
+  have hw1 : ‖w‖ = 1 := le_antisymm hw (not_lt.1 hw')
+  obtain ⟨σ, t, ht, hΦ, h0, h1, hA⟩ := C.bd_point f hz1
+  obtain ⟨σ', t', ht', hΦ', h0', h1', hA'⟩ := C.bd_point g hw1
+  rw [hΦ, hΦ']
+  refine C.π_eq_of_sk ht ht' fun x hx => ?_
+  have hxv : x ∈ C.verts := by
+    rcases hx with rfl | rfl | rfl | rfl
+    exacts [h0, h1, h0', h1']
+  have := congrFun h ⟨x, hxv⟩
+  rw [hA, hA'] at this
+  exact this
+
+/-- The same point gives equal pushed coordinates. -/
+theorem push_eq_of_Φ_eq {f g : C.F} {z w : ℂ} (hz : ‖z‖ ≤ 1) (hw : ‖w‖ ≤ 1)
+    (h : C.Φ f z = C.Φ g w) : C.push f (Fan.ψ (C.m f) z) = C.push g (Fan.ψ (C.m g) w) := by
+  by_cases hz' : ‖z‖ < 1
+  · obtain rfl := C.open_disj f g z w hz' hw h
+    rw [C.Φ_inj f (mem_closedBall_zero_iff.2 hz) (mem_closedBall_zero_iff.2 hw) h]
+  by_cases hw' : ‖w‖ < 1
+  · obtain rfl := C.open_disj g f w z hw' hz h.symm
+    rw [C.Φ_inj g (mem_closedBall_zero_iff.2 hz) (mem_closedBall_zero_iff.2 hw) h]
+  have hz1 : ‖z‖ = 1 := le_antisymm hz (not_lt.1 hz')
+  have hw1 : ‖w‖ = 1 := le_antisymm hw (not_lt.1 hw')
+  obtain ⟨σ, t, ht, hΦ, -, -, hA⟩ := C.bd_point f hz1
+  obtain ⟨σ', t', ht', hΦ', -, -, hA'⟩ := C.bd_point g hw1
+  funext v
+  rw [hA, hA']
+  exact C.sk_eq_of_π ht ht' (hΦ.symm.trans (h.trans hΦ')) v
+
+/-! ### The triangulation -/
+
+theorem m_pos (f : C.F) : 0 < C.m f := by have := C.three_le f; omega
+
+/-- The triangles: the fan triangles of every cell, carried to the common vertex set. -/
+noncomputable def K : Finset (Finset C.V) :=
+  Finset.univ.biUnion fun f => (Fan.faces (C.m f) (C.m_pos f)).image fun t => t.image (C.ιV f)
+
+theorem mem_K {s : Finset C.V} :
+    s ∈ C.K ↔ ∃ f, ∃ t ∈ Fan.faces (C.m f) (C.m_pos f), t.image (C.ιV f) = s := by
+  simp [K]
+
+theorem push_mem_realization (f : C.F) {z : ℂ} (hz : ‖z‖ ≤ 1) :
+    C.push f (Fan.ψ (C.m f) z) ∈ realization C.K := by
+  have h := Fan.ψ_mapsTo (C.three_le f) hz
+  simp only [realization, mem_iUnion] at h ⊢
+  obtain ⟨t, ht, hzt⟩ := h
+  exact ⟨_, C.mem_K.2 ⟨f, t, ht, rfl⟩, C.push_mem_simplex f hzt⟩
+
+theorem exists_of_mem_realization {x : C.V → ℝ} (hx : x ∈ realization C.K) :
+    ∃ f z, ‖z‖ ≤ 1 ∧ C.push f (Fan.ψ (C.m f) z) = x := by
+  simp only [realization, mem_iUnion] at hx
+  obtain ⟨s, hs, hxs⟩ := hx
+  obtain ⟨f, t, ht, rfl⟩ := C.mem_K.1 hs
+  have hp := C.pull_mem_simplex f hxs
+  obtain ⟨z, hz, hzx⟩ := Fan.ψ_surj (C.three_le f)
+    (show C.pull f x ∈ realization (Fan.faces (C.m f) _) from
+      mem_iUnion₂.2 ⟨t, ht, hp⟩)
+  exact ⟨f, z, hz, by rw [hzx, C.push_pull f hxs]⟩
+
+variable [Nonempty X]
+
+/-- The map from the realization: on the cone of a cell, the cell map. -/
+noncomputable def G (x : C.V → ℝ) : X :=
+  if h : ∃ f z, ‖z‖ ≤ 1 ∧ C.push f (Fan.ψ (C.m f) z) = x then
+    C.Φ h.choose h.choose_spec.choose
+  else Classical.arbitrary X
+
+theorem G_push (f : C.F) {z : ℂ} (hz : ‖z‖ ≤ 1) :
+    C.G (C.push f (Fan.ψ (C.m f) z)) = C.Φ f z := by
+  have h : ∃ f' z', ‖z'‖ ≤ 1 ∧ C.push f' (Fan.ψ (C.m f') z') = C.push f (Fan.ψ (C.m f) z) :=
+    ⟨f, z, hz, rfl⟩
+  rw [G, dif_pos h]
+  exact C.Φ_eq_of_push_eq h.choose_spec.choose_spec.1 hz h.choose_spec.choose_spec.2
+
+theorem continuousOn_G {s : Finset C.V} (hs : s ∈ C.K) : ContinuousOn C.G (simplex s) := by
+  obtain ⟨f, t, ht, rfl⟩ := C.mem_K.1 hs
+  have h3 := C.three_le f
+  have hmem : ∀ x : simplex (t.image (C.ιV f)), C.pull f x ∈ realization (Fan.faces (C.m f) _) :=
+    fun x => mem_iUnion₂.2 ⟨t, ht, C.pull_mem_simplex f x.2⟩
+  let r : simplex (t.image (C.ιV f)) → closedBall (0 : ℂ) 1 := fun x =>
+    (Fan.discHomeo h3).symm ⟨C.pull f x, hmem x⟩
+  have hr : Continuous r :=
+    (Fan.discHomeo h3).symm.continuous.comp (Continuous.subtype_mk
+      ((continuous_pi fun o => continuous_apply _).comp continuous_subtype_val) _)
+  have hψ : ∀ x, Fan.ψ (C.m f) (r x : ℂ) = C.pull f x := fun x => by
+    rw [← Fan.discHomeo_apply h3, Homeomorph.apply_symm_apply]
+  rw [continuousOn_iff_continuous_restrict]
+  have heq : (simplex (t.image (C.ιV f))).restrict C.G = fun x => C.Φ f (r x : ℂ) := by
+    funext x
+    have hrx : ‖(r x : ℂ)‖ ≤ 1 := mem_closedBall_zero_iff.1 (r x).2
+    simp only [restrict_apply]
+    rw [← C.G_push f hrx, hψ, C.push_pull f x.2]
+  rw [heq]
+  exact (C.Φ_cont f).comp_continuous (continuous_subtype_val.comp hr) fun x => (r x).2
+
+theorem injOn_G : InjOn C.G (realization C.K) := by
+  intro x hx x' hx' h
+  obtain ⟨f, z, hz, rfl⟩ := C.exists_of_mem_realization hx
+  obtain ⟨g, w, hw, rfl⟩ := C.exists_of_mem_realization hx'
+  rw [C.G_push f hz, C.G_push g hw] at h
+  exact C.push_eq_of_Φ_eq hz hw h
+
+theorem surjOn_G : SurjOn C.G (realization C.K) univ := by
+  intro y _
+  obtain ⟨f, z, hz, rfl⟩ := C.cover y
+  exact ⟨_, C.push_mem_realization f hz, C.G_push f hz⟩
+
+theorem card_K {s : Finset C.V} (hs : s ∈ C.K) : s.card = 3 := by
+  obtain ⟨f, t, ht, rfl⟩ := C.mem_K.1 hs
+  rw [Finset.card_image_of_injective _ (C.ιV_injective f)]
+  exact (Fan.discTriangulation (C.three_le f)).card_face t ht
+
+theorem cov_K (v : C.V) : ∃ s ∈ C.K, v ∈ s := by
+  obtain ⟨f, -, hf⟩ := Finset.mem_biUnion.1 v.2
+  obtain ⟨o, -, ho⟩ := Finset.mem_image.1 hf
+  obtain ⟨t, ht, hot⟩ := (Fan.discTriangulation (C.three_le f)).vertex_mem o
+  exact ⟨_, C.mem_K.2 ⟨f, t, ht, rfl⟩,
+    Finset.mem_image.2 ⟨o, hot, Subtype.ext ho⟩⟩
+
+/-- **Assembly.** A finite cell structure on a Hausdorff space gives a finite triangulation. -/
+noncomputable def triangulation [T2Space X] : FiniteTriangulation X :=
+  FiniteTriangulation.ofPieces C.K (fun _ => C.card_K) C.cov_K C.G
+    (fun _ => C.continuousOn_G) C.injOn_G C.surjOn_G
+
 end CellStructure
 
 end MathlibExt.Rado
