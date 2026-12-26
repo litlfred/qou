@@ -2030,6 +2030,8 @@ import QOU.BraidsAndKnots.RibbonTwistRemainder
 import QOU.BraidsAndKnots.SelfDualBraid
 import QOU.BraidsAndKnots.SeminormalDimSmall
 import QOU.BraidsAndKnots.SeminormalFullTwist
+import QOU.BraidsAndKnots.FullTwistBlockSupport
+import QOU.BraidsAndKnots.MirrorSelfPairing
 import QOU.BraidsAndKnots.SeminormalGeneral
 import QOU.BraidsAndKnots.SeminormalRationalField
 import QOU.BraidsAndKnots.ShapedPachnerMove
@@ -5088,6 +5090,8 @@ import QOU.StandardModel.GaugeCommutantOperatorTensor
 import QOU.StandardModel.GaugeCommutantTensor
 import QOU.StandardModel.GaugeHeckeBraidThreeFaithful
 import QOU.StandardModel.GaugeHeckeCanonicalFaithfulness
+import QOU.StandardModel.BurauTwoBlockEnd
+import QOU.StandardModel.GaugeHeckeBraidThreeFaithful
 import QOU.StandardModel.GaugeHeckeHookExteriorBurau
 import QOU.StandardModel.GaugeSelfCouplingValue
 import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
