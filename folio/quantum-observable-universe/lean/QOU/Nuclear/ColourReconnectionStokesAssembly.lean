@@ -62,8 +62,9 @@ algebraic):
    + `4` hidden-colour `|88⟩`), **`42`** (`9q` = `1 + 41`), and **`462`** (`12q` = `1 + 461`).
 
 2. **Exact `6q` `U_q(𝔰𝔩₃)` Jimbo Braiding Overlap & `q`-Fierz Casimir Eigenvalues
-   (`sixQuark_R23_overlap`, `qFierz_charPoly_roots`):**
-   On `(K³)^{⊗ 6}` over any `[Field K]`, pairing the factorized two-nucleon `q`-singlet
+   (`sixQuark_R23_overlap_ring`, `qFierz_charPoly_roots_ring`; field forms without `_ring`):**
+   On `(K³)^{⊗ 6}` over any commutative ring with `q` and `[3]_q/q` units, pairing the
+   factorized two-nucleon `q`-singlet
    `ε_q ⊗ ε_q` with Jimbo's inter-nucleon braiding `Ř_{2,3}(q)` gives exact overlap ratio
    `q³ / [3]_q` (`1/3` at `q = 1`), hidden-colour leakage norm-squared `[2]_q [4]_q / [3]_q²`
    (`8/9` at `q = 1`), and `q`-Fierz colour-exchange eigenvalues `+[2]_q / (2 [3]_q)` (`+1/3` at
@@ -467,7 +468,7 @@ end SkewHoweSingletMultiplicity
 
 section JimboSixQuarkOverlapAndCasimir
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Six-fold colour tensor `(K³)^{⊗ 6}`. -/
 abbrev T6 (K : Type*) := Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → K
@@ -501,29 +502,32 @@ private theorem epsLeft_orthog (q : K) {d d' : Fin 3} (hne : d ≠ d') :
   all_goals
     simp [eps, Fin.sum_univ_three]
 
-/-- Full norm-squared of the 3-quark `q`-singlet `eps q` equals `(1 + q⁻²)(1 + q⁻² + q⁻⁴) = [3]_q!/q³`. -/
-theorem eps_norm_sq (q : K) :
-    (∑ c : Fin 3, epsRightSq q c) = (1 + q⁻¹ ^ 2) * (1 + q⁻¹ ^ 2 + q⁻¹ ^ 4) := by
+/-- Full norm-squared of the 3-quark `q`-singlet `eps q` equals `(1 + q⁻²)(1 + q⁻² + q⁻⁴) = [3]_q!/q³`,
+with `q⁻¹` read as `Ring.inverse q` (the field form is `eps_norm_sq`). -/
+theorem eps_norm_sq_ring (q : K) :
+    (∑ c : Fin 3, epsRightSq q c) =
+      (1 + Ring.inverse q ^ 2) * (1 + Ring.inverse q ^ 2 + Ring.inverse q ^ 4) := by
   simp [epsRightSq, eps, Fin.sum_univ_three]
   ring
 
-/-- **Exact `6q` `U_q(𝔰𝔩₃)` inter-nucleon braiding overlap (`sixQuark_R23_overlap`).**
-Pairing `eps6 q` with `R23_six q (eps6 q)` over all `3⁶ = 729` colour configurations equals
-`(q³ / (q² + 1 + q⁻²))` times `‖eps q‖⁴` (`= 1/3` at `q = 1`). -/
-theorem sixQuark_R23_overlap (q : K) (hq : q ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0) :
+/-- **Exact `6q` `U_q(𝔰𝔩₃)` inter-nucleon braiding overlap, ring form.** For `q` and
+`[3]_q/q = q² + 1 + q⁻²` units, pairing `eps6 q` with `R23_six q (eps6 q)` over all `3⁶ = 729`
+colour configurations equals `q³ [3]_q⁻¹ q` times `‖eps q‖⁴`. -/
+theorem sixQuark_R23_overlap_ring (q : K) (hq : IsUnit q)
+    (hq3 : IsUnit (q ^ 2 + 1 + Ring.inverse q ^ 2)) :
     (∑ a : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3, ∑ f : Fin 3,
         eps6 q a b c d e f * R23_six q (eps6 q) a b c d e f) =
-      (q ^ 3 / (q ^ 2 + 1 + q⁻¹ ^ 2)) * (∑ c : Fin 3, epsRightSq q c) ^ 2 := by
+      (q ^ 3 * Ring.inverse (q ^ 2 + 1 + Ring.inverse q ^ 2)) * (∑ c : Fin 3, epsRightSq q c) ^ 2 := by
   have hred : ∀ c d : Fin 3,
       (∑ a : Fin 3, ∑ b : Fin 3, ∑ e : Fin 3, ∑ f : Fin 3,
           eps6 q a b c d e f * R23_six q (eps6 q) a b c d e f) =
         if c = d then q * epsRightSq q c * epsLeftSq q c
-        else if d < c then (q - q⁻¹) * epsRightSq q c * epsLeftSq q d
+        else if d < c then (q - Ring.inverse q) * epsRightSq q c * epsLeftSq q d
         else 0 := by
     intro c d
     by_cases hcd : c = d
     · subst hcd
-      simp only [eps6, R23_six, R, Ring.inverse_eq_inv, ↓reduceIte]
+      simp only [eps6, R23_six, R, ↓reduceIte]
       calc (∑ a : Fin 3, ∑ b : Fin 3, ∑ e : Fin 3, ∑ f : Fin 3,
               (eps q a b c * eps q c e f) * (q * (eps q a b c * eps q c e f)))
           = q * (∑ a : Fin 3, ∑ b : Fin 3, eps q a b c * eps q a b c *
@@ -536,7 +540,7 @@ theorem sixQuark_R23_overlap (q : K) (hq : q ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 
               unfold epsRightSq epsLeftSq
               simp_rw [← Finset.sum_mul]
               ring
-    · simp only [eps6, R23_six, R, Ring.inverse_eq_inv, hcd, ↓reduceIte]
+    · simp only [eps6, R23_six, R, hcd, ↓reduceIte]
       have hswap : (∑ a : Fin 3, ∑ b : Fin 3, ∑ e : Fin 3, ∑ f : Fin 3,
             (eps q a b c * eps q d e f) * (eps q a b d * eps q c e f)) = 0 := by
         calc (∑ a : Fin 3, ∑ b : Fin 3, ∑ e : Fin 3, ∑ f : Fin 3,
@@ -552,10 +556,10 @@ theorem sixQuark_R23_overlap (q : K) (hq : q ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 
       · simp_rw [if_pos hdc]
         have hsplit : (∑ a : Fin 3, ∑ b : Fin 3, ∑ e : Fin 3, ∑ f : Fin 3,
               (eps q a b c * eps q d e f) *
-                (eps q a b d * eps q c e f + (q - q⁻¹) * (eps q a b c * eps q d e f))) =
+                (eps q a b d * eps q c e f + (q - Ring.inverse q) * (eps q a b c * eps q d e f))) =
             (∑ a : Fin 3, ∑ b : Fin 3, ∑ e : Fin 3, ∑ f : Fin 3,
               (eps q a b c * eps q d e f) * (eps q a b d * eps q c e f)) +
-            (q - q⁻¹) * epsRightSq q c * epsLeftSq q d := by
+            (q - Ring.inverse q) * epsRightSq q c * epsLeftSq q d := by
           unfold epsRightSq epsLeftSq
           rw [mul_assoc]
           simp_rw [mul_add, Finset.sum_add_distrib]
@@ -595,122 +599,49 @@ theorem sixQuark_R23_overlap (q : K) (hq : q ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 
     exact s1.trans (s2.trans (s3.trans s4))
   rw [hcomm]
   simp_rw [hred]
-  rw [eps_norm_sq]
+  rw [eps_norm_sq_ring]
+  have e0 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have e3 : (q ^ 2 + 1 + Ring.inverse q ^ 2) * Ring.inverse (q ^ 2 + 1 + Ring.inverse q ^ 2) = 1 :=
+    Ring.mul_inverse_cancel _ hq3
+  generalize Ring.inverse (q ^ 2 + 1 + Ring.inverse q ^ 2) = T at e3 ⊢
   simp [epsRightSq, epsLeftSq, eps, Fin.sum_univ_three]
-  have hq3_mul : q ^ 2 * (q ^ 2 + 1 + q⁻¹ ^ 2) = q ^ 4 + q ^ 2 + 1 := by
-    all_goals try simp only [QStep.stepTwo]
-    all_goals try have eq0 := mul_inv_cancel₀ hq
-    all_goals try have eq2 := mul_inv_cancel₀ hq2
-    all_goals try have eqs := mul_inv_cancel₀ hs
-    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
-    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-    all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
-    all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
-    all_goals try have hS : S * (q ^ 2 + 1) = q := by linear_combination q * eqs - S * eq0
-    all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
-    all_goals try subst hST
-    · linear_combination (q*q⁻¹ + 1) * eq0
-  have hq4_ne : q ^ 4 + q ^ 2 + 1 ≠ 0 := by
-    intro hz
-    exact mul_ne_zero (pow_ne_zero 2 hq) hq3 (hq3_mul.trans hz)
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  · linear_combination (-q^12*q⁻¹^12*(q⁻¹^2 + 1)^2*(3*q*q⁻¹^4 + 2*q*q⁻¹^2
-      + q - 2*q⁻¹^3 - q⁻¹)) * (mul_inv_cancel₀ hq3) + ((q⁻¹^2 + 1)^2*(3*q^14*q⁻¹^15*(q ^ 2 + 1
-      + q⁻¹ ^ 2)⁻¹ + 2*q^14*q⁻¹^13*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^14*q⁻¹^11*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
-      + q^13*q⁻¹^14*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^13*q⁻¹^12*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
-      + q^13*q⁻¹^10*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + 3*q^12*q⁻¹^17*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
-      + 5*q^12*q⁻¹^15*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - 3*q^12*q⁻¹^15 + 4*q^12*q⁻¹^13*(q ^ 2 + 1
-      + q⁻¹ ^ 2)⁻¹ - 2*q^12*q⁻¹^13 + 2*q^12*q⁻¹^11*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^12*q⁻¹^11
-      + q^12*q⁻¹^9*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^11*q⁻¹^16*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
-      + 2*q^11*q⁻¹^14*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^11*q⁻¹^14 + 3*q^11*q⁻¹^12*(q ^ 2 + 1
-      + q⁻¹ ^ 2)⁻¹ - q^11*q⁻¹^12 + 2*q^11*q⁻¹^10*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^11*q⁻¹^10
-      + q^11*q⁻¹^8*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^10*q⁻¹^15*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
-      + 2*q^10*q⁻¹^13*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^10*q⁻¹^13 + 3*q^10*q⁻¹^11*(q ^ 2 + 1
-      + q⁻¹ ^ 2)⁻¹ - q^10*q⁻¹^11 + 2*q^10*q⁻¹^9*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^10*q⁻¹^9
-      + q^10*q⁻¹^7*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^9*q⁻¹^14*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
-      + 2*q^9*q⁻¹^12*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^9*q⁻¹^12 + 3*q^9*q⁻¹^10*(q ^ 2 + 1
-      + q⁻¹ ^ 2)⁻¹ - q^9*q⁻¹^10 + 2*q^9*q⁻¹^8*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^9*q⁻¹^8
-      + q^9*q⁻¹^6*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^8*q⁻¹^13*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
-      + 2*q^8*q⁻¹^11*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^8*q⁻¹^11 + 3*q^8*q⁻¹^9*(q ^ 2 + 1
-      + q⁻¹ ^ 2)⁻¹ - q^8*q⁻¹^9 + 2*q^8*q⁻¹^7*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^8*q⁻¹^7
-      + q^8*q⁻¹^5*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^7*q⁻¹^12*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
-      + 2*q^7*q⁻¹^10*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^7*q⁻¹^10 + 3*q^7*q⁻¹^8*(q ^ 2 + 1
-      + q⁻¹ ^ 2)⁻¹ - q^7*q⁻¹^8 + 2*q^7*q⁻¹^6*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^7*q⁻¹^6
-      + q^7*q⁻¹^4*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^6*q⁻¹^11*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
-      + 2*q^6*q⁻¹^9*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^6*q⁻¹^9 + 3*q^6*q⁻¹^7*(q ^ 2 + 1
-      + q⁻¹ ^ 2)⁻¹ - q^6*q⁻¹^7 + 2*q^6*q⁻¹^5*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^6*q⁻¹^5
-      + q^6*q⁻¹^3*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^5*q⁻¹^10*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
-      + 2*q^5*q⁻¹^8*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^5*q⁻¹^8 + 3*q^5*q⁻¹^6*(q ^ 2 + 1
-      + q⁻¹ ^ 2)⁻¹ - q^5*q⁻¹^6 + 2*q^5*q⁻¹^4*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^5*q⁻¹^4
-      + q^5*q⁻¹^2*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + q^4*q⁻¹^9*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹
-      + 2*q^4*q⁻¹^7*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^4*q⁻¹^7 + 3*q^4*q⁻¹^5*(q ^ 2 + 1
-      + q⁻¹ ^ 2)⁻¹ - q^4*q⁻¹^5 + 2*q^4*q⁻¹^3*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^4*q⁻¹^3 + q^4*q⁻¹*(q ^ 2
-      + 1 + q⁻¹ ^ 2)⁻¹ + q^3*q⁻¹^8*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ + 2*q^3*q⁻¹^6*(q ^ 2 + 1
-      + q⁻¹ ^ 2)⁻¹ - q^3*q⁻¹^6 + 3*q^3*q⁻¹^4*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^3*q⁻¹^4
-      + 2*q^3*q⁻¹^2*(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ - q^3*q⁻¹^2 + q^3*(q ^ 2 + 1
-      + q⁻¹ ^ 2)⁻¹ - q^2*q⁻¹^5 - q^2*q⁻¹^3 - q^2*q⁻¹ - q*q⁻¹^4 - q*q⁻¹^2 - q + 2*q⁻¹^3 + q⁻¹)) * eq0
-  try ring
+  generalize Ring.inverse q = p at e0 e3 ⊢
+  linear_combination (p*(p^2 + 1)^2*(p^2 - p + 1)*(p^2 + p + 1)*(p^7*q - p^6 + 2*p^5*q - p^4*q^2
+      - 2*p^4 + 2*p^3*q - p^2*q^2 - p^2 + p*q - q^2)) * e3 + (-(p^2 + 1)^2*(T*p^13 + T*p^11*q^2
+      + 4*T*p^11 - T*p^10*q + 3*T*p^9*q^2 + 7*T*p^9 - T*p^8*q^3 - 3*T*p^8*q + 5*T*p^7*q^2
+      + 7*T*p^7 - 2*T*p^6*q^3 - 4*T*p^6*q + 5*T*p^5*q^2 + 4*T*p^5 - 3*T*p^4*q^3 - 3*T*p^4*q
+      + 3*T*p^3*q^2 + T*p^3 - 2*T*p^2*q^3 - T*p^2*q + T*p*q^2 - T*q^3 - p^11 - 3*p^9 + p^8*q
+      - 4*p^7 + 2*p^6*q - 3*p^5 + 3*p^4*q - 3*p^3 + 2*p^2*q - p + q)) * e0
 
-/-- **Exact hidden-colour transition norm-squared & `q`-Fierz Casimir characteristic polynomial.**
-On the `2`-state `{|11⟩_q, |88⟩_q}` subspace:
-1. Using `Ř² = (q - q⁻¹)Ř + 1`, the squared off-diagonal coupling out of `|11⟩_q` under `Ř_{2,3}(q)`
-   is `v_q² = 1 + (q - q⁻¹)(q³/[3]_q) - (q³/[3]_q)² = [2]_q [4]_q / [3]_q²` (`8/9` at `q = 1`);
-2. The `q`-Fierz colour-exchange operator `𝓕_q = ½(Ř_{2,3}(q) - (q³/[3]_q) I)` has diagonal `(0, -(q³ + q⁻³)/(2[3]_q))`
-   and off-diagonal squared `v_q² / 4`, with characteristic polynomial factoring into exact roots
-   `+[2]_q / (2 [3]_q)` (`+1/3` at `q = 1`) and `-[4]_q / (2 [3]_q)` (`-2/3` at `q = 1`, attractive!). -/
-theorem qFierz_charPoly_roots (q μ : K) (h2 : (2 : K) ≠ 0) (hq : q ≠ 0)
-    (hq3 : q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0) :
-    let q2 := q + q⁻¹
-    let q3 := q ^ 2 + 1 + q⁻¹ ^ 2
-    let q4 := q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3
-    (1 + (q - q⁻¹) * (q ^ 3 / q3) - (q ^ 3 / q3) ^ 2 = (q2 * q4) / q3 ^ 2) ∧
-    ((0 - μ) * (-(q ^ 3 + q⁻¹ ^ 3) / (2 * q3) - μ) - (q2 * q4) / (4 * q3 ^ 2) =
-      (μ - q2 / (2 * q3)) * (μ + q4 / (2 * q3))) := by
+/-- **Exact hidden-colour transition norm-squared & `q`-Fierz Casimir characteristic polynomial,
+ring form**, for `2`, `q` and `q² + 1 + q⁻²` units (inverses are `Ring.inverse`). The field form,
+with its interpretation, is `qFierz_charPoly_roots`. -/
+theorem qFierz_charPoly_roots_ring (q μ : K) (h2 : IsUnit (2 : K)) (hq : IsUnit q)
+    (hq3 : IsUnit (q ^ 2 + 1 + Ring.inverse q ^ 2)) :
+    let q2 := q + Ring.inverse q
+    let q3 := q ^ 2 + 1 + Ring.inverse q ^ 2
+    let q4 := q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3
+    (1 + (q - Ring.inverse q) * (q ^ 3 * Ring.inverse q3) - (q ^ 3 * Ring.inverse q3) ^ 2 =
+        (q2 * q4) * Ring.inverse (q3 ^ 2)) ∧
+    ((0 - μ) * (-(q ^ 3 + Ring.inverse q ^ 3) * Ring.inverse (2 * q3) - μ) -
+        (q2 * q4) * Ring.inverse (4 * q3 ^ 2) =
+      (μ - q2 * Ring.inverse (2 * q3)) * (μ + q4 * Ring.inverse (2 * q3))) := by
   dsimp only
-  set q3 := q ^ 2 + 1 + q⁻¹ ^ 2 with hq3_def
-  have h2q3 : 2 * q3 ≠ 0 := mul_ne_zero h2 hq3
-  have h4q3sq : 4 * q3 ^ 2 ≠ 0 := by
-    have h4 : (4 : K) = 2 * 2 := by norm_num
-    rw [h4]
-    exact mul_ne_zero (mul_ne_zero h2 h2) (pow_ne_zero 2 hq3)
-  have hident1 : q3 ^ 2 + (q - q⁻¹) * q ^ 3 * q3 - q ^ 6 =
-      (q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) := by
-    rw [hq3_def]
-    all_goals try simp only [QStep.stepTwo]
-    all_goals try have eq0 := mul_inv_cancel₀ hq
-    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-    · linear_combination (-q^4 + q^3*q⁻¹ - q^2*q⁻¹^2 - q^2 + q*q⁻¹ - q⁻¹^2 - 1) * eq0
-    try ring
+  have e0 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have e2 : (2 : K) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2
+  have e3 : (q ^ 2 + 1 + Ring.inverse q ^ 2) * Ring.inverse (q ^ 2 + 1 + Ring.inverse q ^ 2) = 1 :=
+    Ring.mul_inverse_cancel _ hq3
+  have h4 : (4 : K) * (q ^ 2 + 1 + Ring.inverse q ^ 2) ^ 2 =
+      (2 * (q ^ 2 + 1 + Ring.inverse q ^ 2)) ^ 2 := by ring
+  rw [h4]
+  simp only [← Ring.inverse_pow, Ring.mul_inverse_rev]
+  generalize Ring.inverse (q ^ 2 + 1 + Ring.inverse q ^ 2) = T at e3 ⊢
+  generalize Ring.inverse q = p at e0 e3 ⊢
+  generalize Ring.inverse (2 : K) = h at e2 ⊢
   constructor
-  · apply mul_right_cancel₀ (pow_ne_zero 2 hq3)
-    calc (1 + (q - q⁻¹) * (q ^ 3 / q3) - (q ^ 3 / q3) ^ 2) * q3 ^ 2
-        = q3 ^ 2 + (q - q⁻¹) * (q ^ 3 / q3 * q3) * q3 - (q ^ 3 / q3 * q3) ^ 2 := by ring
-      _ = q3 ^ 2 + (q - q⁻¹) * q ^ 3 * q3 - q ^ 6 := by rw [div_mul_cancel₀ _ hq3]; ring
-      _ = (q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) := hident1
-      _ = (q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) / q3 ^ 2 * q3 ^ 2 := by
-            rw [div_mul_cancel₀ _ (pow_ne_zero 2 hq3)]
-  · apply mul_right_cancel₀ h4q3sq
-    have hc1 : (-(q ^ 3 + q⁻¹ ^ 3) / (2 * q3)) * (2 * q3) = -(q ^ 3 + q⁻¹ ^ 3) :=
-      div_mul_cancel₀ _ h2q3
-    have hc2 : ((q + q⁻¹) / (2 * q3)) * (2 * q3) = q + q⁻¹ := div_mul_cancel₀ _ h2q3
-    have hc3 : ((q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) / (2 * q3)) * (2 * q3) =
-        q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 := div_mul_cancel₀ _ h2q3
-    have hc4 : ((q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) / (4 * q3 ^ 2)) * (4 * q3 ^ 2) =
-        (q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) := div_mul_cancel₀ _ h4q3sq
-    calc ((0 - μ) * (-(q ^ 3 + q⁻¹ ^ 3) / (2 * q3) - μ) -
-            (q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) / (4 * q3 ^ 2)) * (4 * q3 ^ 2)
-        = (0 - μ * (2 * q3)) * ((-(q ^ 3 + q⁻¹ ^ 3) / (2 * q3)) * (2 * q3) - μ * (2 * q3)) -
-            ((q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) / (4 * q3 ^ 2)) * (4 * q3 ^ 2) := by ring
-      _ = (0 - μ * (2 * q3)) * (-(q ^ 3 + q⁻¹ ^ 3) - μ * (2 * q3)) -
-            (q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) := by rw [hc1, hc4]
-      _ = (μ * (2 * q3) - (q + q⁻¹)) * (μ * (2 * q3) + (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3)) := by ring
-      _ = (μ * (2 * q3) - ((q + q⁻¹) / (2 * q3)) * (2 * q3)) *
-            (μ * (2 * q3) + ((q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) / (2 * q3)) * (2 * q3)) := by
-            rw [hc2, hc3]
-      _ = (μ - (q + q⁻¹) / (2 * q3)) * (μ + (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) / (2 * q3)) *
-            (4 * q3 ^ 2) := by ring
+  · linear_combination (-(1 + (q ^ 2 + 1 + p ^ 2) * T) - (q - p) * q ^ 3 * T) * e3 +
+      T ^ 2 * (-q^4 + q^3*p - q^2*p^2 - q^2 + q*p - p^2 - 1) * e0
+  · ring
 
 end JimboSixQuarkOverlapAndCasimir
 
@@ -728,6 +659,55 @@ noncomputable def schurTrialRayleigh {K : Type*} [CommRing K] {M : ℕ} (E₀ : 
   (E₀ + 2 * (∑ k : Fin M, v k * (-(v k * Ring.inverse (Δ k)))) +
       ∑ k : Fin M, (E₀ + Δ k) * (-(v k * Ring.inverse (Δ k))) ^ 2) *
     Ring.inverse (1 + ∑ k : Fin M, (-(v k * Ring.inverse (Δ k))) ^ 2)
+
+section FieldForm
+
+/-! ### Field forms of §4 and §5
+
+Over a field the unit hypotheses of the ring forms are the non-vanishing conditions, and
+`Ring.inverse` is `⁻¹`. -/
+
+variable {K : Type*} [Field K]
+
+/-- Full norm-squared of the 3-quark `q`-singlet `eps q` equals `(1 + q⁻²)(1 + q⁻² + q⁻⁴) = [3]_q!/q³`. -/
+theorem eps_norm_sq (q : K) :
+    (∑ c : Fin 3, epsRightSq q c) = (1 + q⁻¹ ^ 2) * (1 + q⁻¹ ^ 2 + q⁻¹ ^ 4) := by
+  simpa only [Ring.inverse_eq_inv'] using eps_norm_sq_ring q
+
+/-- **Exact `6q` `U_q(𝔰𝔩₃)` inter-nucleon braiding overlap (`sixQuark_R23_overlap`).**
+Pairing `eps6 q` with `R23_six q (eps6 q)` over all `3⁶ = 729` colour configurations equals
+`(q³ / (q² + 1 + q⁻²))` times `‖eps q‖⁴` (`= 1/3` at `q = 1`). -/
+theorem sixQuark_R23_overlap (q : K) (hq : q ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0) :
+    (∑ a : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3, ∑ d : Fin 3, ∑ e : Fin 3, ∑ f : Fin 3,
+        eps6 q a b c d e f * R23_six q (eps6 q) a b c d e f) =
+      (q ^ 3 / (q ^ 2 + 1 + q⁻¹ ^ 2)) * (∑ c : Fin 3, epsRightSq q c) ^ 2 := by
+  have hq3' : IsUnit (q ^ 2 + 1 + Ring.inverse q ^ 2) := by
+    rw [Ring.inverse_eq_inv']; exact hq3.isUnit
+  have := sixQuark_R23_overlap_ring q hq.isUnit hq3'
+  simp only [Ring.inverse_eq_inv'] at this
+  simpa only [div_eq_mul_inv] using this
+
+/-- **Exact hidden-colour transition norm-squared & `q`-Fierz Casimir characteristic polynomial.**
+On the `2`-state `{|11⟩_q, |88⟩_q}` subspace:
+1. Using `Ř² = (q - q⁻¹)Ř + 1`, the squared off-diagonal coupling out of `|11⟩_q` under `Ř_{2,3}(q)`
+   is `v_q² = 1 + (q - q⁻¹)(q³/[3]_q) - (q³/[3]_q)² = [2]_q [4]_q / [3]_q²` (`8/9` at `q = 1`);
+2. The `q`-Fierz colour-exchange operator `𝓕_q = ½(Ř_{2,3}(q) - (q³/[3]_q) I)` has diagonal `(0, -(q³ + q⁻³)/(2[3]_q))`
+   and off-diagonal squared `v_q² / 4`, with characteristic polynomial factoring into exact roots
+   `+[2]_q / (2 [3]_q)` (`+1/3` at `q = 1`) and `-[4]_q / (2 [3]_q)` (`-2/3` at `q = 1`, attractive!).
+Corollary of `qFierz_charPoly_roots_ring`. -/
+theorem qFierz_charPoly_roots (q μ : K) (h2 : (2 : K) ≠ 0) (hq : q ≠ 0)
+    (hq3 : q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0) :
+    let q2 := q + q⁻¹
+    let q3 := q ^ 2 + 1 + q⁻¹ ^ 2
+    let q4 := q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3
+    (1 + (q - q⁻¹) * (q ^ 3 / q3) - (q ^ 3 / q3) ^ 2 = (q2 * q4) / q3 ^ 2) ∧
+    ((0 - μ) * (-(q ^ 3 + q⁻¹ ^ 3) / (2 * q3) - μ) - (q2 * q4) / (4 * q3 ^ 2) =
+      (μ - q2 / (2 * q3)) * (μ + q4 / (2 * q3))) := by
+  have hq3' : IsUnit (q ^ 2 + 1 + Ring.inverse q ^ 2) := by
+    rw [Ring.inverse_eq_inv']; exact hq3.isUnit
+  have := qFierz_charPoly_roots_ring q μ h2.isUnit hq.isUnit hq3'
+  simp only [Ring.inverse_eq_inv'] at this
+  simpa only [div_eq_mul_inv, neg_mul] using this
 
 /-- **Exact multi-channel Rayleigh–Ritz closed form & strict ground-state lowering, ring form.**
 Over an ordered commutative ring, if every hidden-colour gap is a positive unit, the
@@ -802,7 +782,7 @@ Over any `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`, if all hidden-colo
 2. `schurTrialRayleigh E₀ Δ v < E₀` (hidden-colour reconnection strictly lowers the ground state).
 Corollary of `multiChannel_schur_rayleigh_lt_ring`. -/
 theorem multiChannel_schur_rayleigh_lt
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {M : ℕ}
+    [LinearOrder K] [IsStrictOrderedRing K] {M : ℕ}
     (E₀ : K) (Δ v : Fin M → K) (hΔ : ∀ k, 0 < Δ k) (hv : ∃ k, v k ≠ 0) :
     schurTrialRayleigh E₀ Δ v =
       E₀ - (∑ k : Fin M, v k ^ 2 / Δ k) / (1 + ∑ k : Fin M, (v k / Δ k) ^ 2) ∧
@@ -815,6 +795,8 @@ theorem multiChannel_schur_rayleigh_lt
     hden.isUnit hv
   simp only [Ring.inverse_eq_inv'] at this
   simpa only [div_eq_mul_inv] using this
+
+end FieldForm
 
 /-- Archimedean `ℝ` specialisation of `multiChannel_schur_rayleigh_lt` (prescribed `§7c` `_real` bridge). -/
 theorem multiChannel_schur_rayleigh_lt_real {M : ℕ}
