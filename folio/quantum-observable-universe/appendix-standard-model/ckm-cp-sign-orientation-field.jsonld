@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ckm-cp-sign-orientation-field",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ckm-cp-sign-orientation-field",
+  "kind": "proposition",
+  "title": "Reversing the orientation of the CKM coupling keeps every field of the Hodge-dual premise except the orientation field, and negates the Jarlskog plaquette",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-ckm-hodge-dual-coupling",
+    "papers/quantum-observable-universe/blocks/conj-common-scale-skew-cayley-ckm-texture"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ckm-cp-sign-orientation-field"
+  ],
+  "tags": [
+    "ckm",
+    "cp-phase",
+    "orientation",
+    "jarlskog"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CkmPhaseSignOrientationField.reversed_coupling_data",
+  "text": "ckm-cp-sign-orientation-field.md",
+  "provenance": "authored"
+}

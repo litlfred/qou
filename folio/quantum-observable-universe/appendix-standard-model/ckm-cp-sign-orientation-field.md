@@ -1,0 +1,9 @@
+*Let $R$ be a linearly ordered commutative ring, and let $J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. Suppose the data $(s, \sigma, X, c^u_{12}, c^u_{23}, y^d_{12}, y^d_{23}, \phi_d)$ satisfy the premise of the [Hodge-dual coupling](#conj:ckm-hodge-dual-coupling): $0 < s \ne 1$; $XJ = JX$; $X^{\mathsf T} E_s X = \mu E_s^{\mathsf T}$ for some $\mu$; $\sigma = \begin{pmatrix} a & b \\ b & -a \end{pmatrix}$ with $a^2 + b^2 = 1$; $0 < X_{21}\, c^u_{12}$; $\phi_d, y^d_{12}, y^d_{23} > 0$; and the up and down steps $w_{jk} = (X_{11} + i X_{21})\, c^u_{jk}\phi_d$, $z_{jk} = y^d_{jk}\phi_d$. Put $r = X_{21}$ and $X' = -rJ$. Then:*
+
+1. *$X' = \sigma X \sigma$: the reversed coupling is the conjugate of $X$ by the real structure.*
+2. *$X'$ commutes with $J$, and $X'^{\mathsf T} E_s X' = -r^2 E_s^{\mathsf T}$, so $X'$ is again a mirror map.*
+3. *The complex conjugates $\bar w_{12}, \bar w_{23}$ are the up steps built from $X'$ with the same Clebsches and coupling.*
+4. *$X'_{21}\, c^u_{12} < 0$: the orientation field fails.*
+5. *The Jarlskog plaquette $\operatorname{Im}(V_{11} V_{22} \bar V_{12} \bar V_{21})$ of the unnormalised two-sector matrix built from $(\bar w, z)$ is the negative of the one built from $(w, z)$.*
+
+A model of the premise exists over $\mathbb Z$ ($s = 2$, $X = J$, Clebsches $(1,1)$ and $(2,3)$, $\phi_d = 1$; `vacuumMirrorCouplingPremise_consistent_int`), with plaquettes $-96768$ and $96768$ for it and its reversal (`plaquette_witness_int`). So the orientation field $0 < X_{21} c^u_{12}$ is not implied by the other fields of the premise: the reversed data satisfy all of them, fail only that field, and carry the opposite sign of the plaquette. Among the fields of the premise, only the orientation field separates the data from their reversal. The sign itself is $\operatorname{sign}(r)\cdot\operatorname{sign}(G)$, with $G$ even in $r$ and depending on the Clebsch data (`plaquette_at_premise_hops`, `kappaEvenFactor_even`).

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/residual-s4-tables-differ",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/residual-s4-tables-differ"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2cab287dd5c8",
+          "ts": "e55d1a4b0b4d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4c11d2f0052af7e0123d12199e3dd451683ba17d",
+        "evidence": "Independent review agent checked statement, tables, signs and proof narrative against the cited Lean theorems (CkmPhaseSignOrientationField / FlavourResidualS4Patterns); 12 findings fixed (overclaim on sign of J removed, model cited, projector wording, tactic name, J convention)."
+      }
+    ]
+  }
+}

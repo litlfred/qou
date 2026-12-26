@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ckm-plaquette-vanishes-proportional-equal-hops",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ckm-plaquette-vanishes-proportional-equal-hops",
+  "kind": "proposition",
+  "title": "If the up Clebsches are a common multiple of the down Clebsches and the two down hops are equal, the Jarlskog plaquette of the Hodge-dual texture vanishes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ckm-cp-sign-orientation-field",
+    "papers/quantum-observable-universe/blocks/conj-ckm-hodge-dual-coupling"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ckm-plaquette-vanishes-proportional-equal-hops"
+  ],
+  "tags": [
+    "ckm",
+    "cp-phase",
+    "jarlskog",
+    "clebsch"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CkmPhaseSignOrientationField.plaquette_zero_on_bring_clebsches",
+  "text": "ckm-plaquette-vanishes-proportional-equal-hops.md",
+  "provenance": "authored"
+}
