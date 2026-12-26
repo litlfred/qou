@@ -378,3 +378,6 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+## 2026-12-26 — PR 19988 (thread "Finish mixing and electroweak PRs")
+Live F64_ENGINE_ENTRY census: 28 sites; 6 files deliberate, 14 harmless, 1 actionable. The one actionable site (qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe refusal test, no value kept) is marked `# float64-ok:`. Also fixed a new F64_CAST in delta_lambda_exponent_from_crossings (HA -> HA_MP, counts unchanged). `f64_into_mpmath_audit.py --strict` exits 0 on the branch. Remaining sites are deliberate/harmless per the audit; leave the bean open until PR 19988 merges and the census is re-run on main.
