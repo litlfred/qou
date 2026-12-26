@@ -2382,6 +2382,7 @@ import QOU.Core.ClassicalRankCommRing
 import QOU.Core.ClassicalRankTypeD
 import QOU.Core.ClosedPolygon
 import QOU.Core.ClosureNormalisationDefectAlgebra
+import QOU.Core.ColourCondensationEquivalence
 import QOU.Core.ColourFidelityRealAlgebra
 import QOU.Core.ComplexCutDomains
 import QOU.Core.ComplexDilogDomains
@@ -4900,6 +4901,7 @@ import QOU.StandardModel.ColourAreaLawTraceInputs
 import QOU.StandardModel.ColourBridge
 import QOU.StandardModel.ColourCharacterExpansionOrder
 import QOU.StandardModel.ColourContentMesonProbe
+import QOU.StandardModel.ColourDeterminantCrossing
 import QOU.StandardModel.ColourHaarBalancedAllDegrees
 import QOU.StandardModel.ColourHaarDegreeThree
 import QOU.StandardModel.ColourHaarLinkGluing
