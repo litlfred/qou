@@ -238,7 +238,7 @@ theorem kernel_disjoint_of_dualSlack_posDef
   by_contra hv_ne
   -- For non-zero v, vᵀ S v > 0 by PosDef.
   have h_pos : 0 < dotProduct v ((sdp.dualSlack sc.ystar).mulVec v) :=
-    h_S_posDef.2 v hv_ne
+    by simpa using h_S_posDef.dotProduct_mulVec_pos hv_ne
   -- But S v = 0 ⟹ vᵀ S v = vᵀ 0 = 0.
   have h_zero : dotProduct v ((sdp.dualSlack sc.ystar).mulVec v) = 0 := by
     rw [h_S_v, dotProduct_zero]

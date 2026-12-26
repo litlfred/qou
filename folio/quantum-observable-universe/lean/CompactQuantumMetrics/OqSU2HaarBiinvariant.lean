@@ -943,8 +943,8 @@ theorem antipode_alpha_ne : antipode twoUnit (α twoUnit) ≠ α twoUnit := by
   rw [antipode_alpha]
   intro h
   have := congrArg (diagCharAlgHom twoUnit twoUnit) h
-  simp [diagCharAlgHom, twoUnit] at this
-  norm_num at this
+  simp only [diagCharAlgHom, liftQuadruple_delta, liftQuadruple_alpha] at this
+  norm_num [twoUnit] at this
 
 end NonVacuity
 
