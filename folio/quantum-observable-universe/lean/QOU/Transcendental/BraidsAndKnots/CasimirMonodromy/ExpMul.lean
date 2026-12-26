@@ -23,6 +23,9 @@ namespace QOU.BraidsAndKnots.CasimirFlatness
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
+/-- `ℚ`-scalars by restriction from `ℂ` (needed by `NormedSpace.exp_add_of_commute` in Mathlib 2026). -/
+noncomputable local instance : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℂ A
+
 theorem exp_mul_of_brackets {y u z w : A} (h1 : y * u = u * y + z) (h2 : y * z = z * y + 2 * w)
     (h3 : y * w = w * y) :
     NormedSpace.exp y * u = (u + z + w) * NormedSpace.exp y := by

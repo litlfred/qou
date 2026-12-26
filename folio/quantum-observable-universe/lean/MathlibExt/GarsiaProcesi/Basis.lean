@@ -6,6 +6,7 @@ import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!
 # The Garsia–Procesi monomials are a basis
@@ -219,7 +220,7 @@ lemma mem_Lt {d k : ℕ} {p : MvPolynomial (Fin n) ℚ} (hp : p.IsHomogeneous k)
   rw [show monomial e (p.coeff e) = p.coeff e • monomial e (1 : ℚ) by
     rw [smul_monomial, smul_eq_mul, mul_one]]
   refine Submodule.smul_mem _ _ (Submodule.subset_span ⟨e, ?_, rfl⟩)
-  have : e.degree = k := (congrFun (Finsupp.degree_eq_weight_one (R := ℕ)) e).trans
+  have : e.degree = k := (DFunLike.congr_fun (Finsupp.degree_eq_weight_one (R := ℕ)) e).trans
     (hp (mem_support_iff.1 he))
   show e.degree < d
   omega

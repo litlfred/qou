@@ -7,6 +7,7 @@ import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # Tilted Fourier coefficients and the heat kernel of a walk
@@ -82,11 +83,11 @@ theorem integral_char [DecidableEq ι] (y : ι → ℤ) :
 
 /-- The value of a Laurent polynomial at the tilted point. -/
 noncomputable def tiltEval (l θ : ι → ℝ) : AddMonoidAlgebra ℂ (ι → ℤ) →ₐ[ℂ] ℂ :=
-  AddMonoidAlgebra.lift ℂ (ι → ℤ) ℂ (tiltChar l θ)
+  AddMonoidAlgebra.lift ℂ ℂ (ι → ℤ) (tiltChar l θ)
 
 theorem tiltEval_apply (l θ : ι → ℝ) (p : AddMonoidAlgebra ℂ (ι → ℤ)) :
     tiltEval l θ p =
-      ∑ y ∈ p.support, p y * Complex.exp ((dot y l : ℝ) + (dot y θ : ℝ) * Complex.I) :=
+      ∑ y ∈ p.coeff.support, p.coeff y * Complex.exp ((dot y l : ℝ) + (dot y θ : ℝ) * Complex.I) :=
   (AddMonoidAlgebra.lift_apply (tiltChar l θ) p).trans (Finset.sum_congr rfl fun _ _ => rfl)
 
 theorem continuous_tiltEval (l : ι → ℝ) (p : AddMonoidAlgebra ℂ (ι → ℤ)) :
@@ -97,9 +98,9 @@ theorem continuous_tiltEval (l : ι → ℝ) (p : AddMonoidAlgebra ℂ (ι → �
 theorem integral_tiltEval [DecidableEq ι] (l : ι → ℝ) (x : ι → ℤ)
     (p : AddMonoidAlgebra ℂ (ι → ℤ)) :
     ∫ θ in zone ι, tiltEval l θ p * Complex.exp (-((dot x l : ℝ) + (dot x θ : ℝ) * Complex.I)) =
-      (2 * π : ℂ) ^ Fintype.card ι * p x := by
+      (2 * π : ℂ) ^ Fintype.card ι * p.coeff x := by
   have e (θ : ι → ℝ) : tiltEval l θ p * Complex.exp (-((dot x l : ℝ) + (dot x θ : ℝ) * Complex.I)) =
-      ∑ y ∈ p.support, p y * Complex.exp ((dot (y - x) l : ℝ)) *
+      ∑ y ∈ p.coeff.support, p.coeff y * Complex.exp ((dot (y - x) l : ℝ)) *
         Complex.exp ((dot (y - x) θ : ℝ) * Complex.I) := by
     rw [tiltEval_apply, Finset.sum_mul]
     refine Finset.sum_congr rfl fun y _ => ?_
@@ -119,7 +120,7 @@ theorem integral_tiltEval [DecidableEq ι] (l : ι → ℝ) (x : ι → ℤ)
 /-- **The tilt does not change the Fourier coefficients of `exp p`.** -/
 theorem integral_exp_tiltEval [DecidableEq ι] (l : ι → ℝ) (x : ι → ℤ)
     (p : AddMonoidAlgebra ℂ (ι → ℤ)) :
-    HasSum (fun n : ℕ => (2 * π : ℂ) ^ Fintype.card ι * ((n.factorial : ℂ)⁻¹ • p ^ n) x)
+    HasSum (fun n : ℕ => (2 * π : ℂ) ^ Fintype.card ι * ((n.factorial : ℂ)⁻¹ • p ^ n).coeff x)
       (∫ θ in zone ι, Complex.exp (tiltEval l θ p) *
         Complex.exp (-((dot x l : ℝ) + (dot x θ : ℝ) * Complex.I))) := by
   obtain ⟨C, hC⟩ := isCompact_zone.exists_bound_of_continuousOn

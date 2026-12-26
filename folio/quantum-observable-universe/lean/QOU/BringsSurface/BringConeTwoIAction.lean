@@ -185,8 +185,8 @@ theorem trace_mulLeft_mulRight (a b : BringCone R) :
     toMatrix_mulRight, trace_leftRight]
 
 theorem det_conjEnd : LinearMap.det (conjEnd R) = -1 := by
-  rw [← LinearMap.det_toMatrix (coneBasis R), ← star_coord_det (R := R)]
-  congr 1
+  rw [← LinearMap.det_toMatrix (coneBasis R)]
+  refine Eq.trans (congrArg Matrix.det ?_) (star_coord_det (R := R))
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [LinearMap.toMatrix_apply, coneBasis_repr, coneBasis_apply, conjEnd]
@@ -224,7 +224,7 @@ open BinaryIcosahedral
 def mapQ (σ : R →+* R) (p : BringCone R) : BringCone R := ⟨σ p.re, σ p.imI, σ p.imJ, σ p.imK⟩
 
 theorem mapQ_mul (σ : R →+* R) (p q : BringCone R) : mapQ σ (p * q) = mapQ σ p * mapQ σ q := by
-  ext <;> simp [mapQ]
+  ext <;> simp [mapQ] <;> ring
 
 theorem mapQ_one (σ : R →+* R) : mapQ σ (1 : BringCone R) = 1 := by
   ext <;> simp [mapQ]

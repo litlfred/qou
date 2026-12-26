@@ -133,7 +133,7 @@ noncomputable def gen (P : Module.End k (Fin n → k)) (i : Fin n) : MA (Fin n) 
 
 /-- **The change of generators** `x_i ↦ Σ_j (P e_j)_i x_j`, as an algebra map of the free algebra. -/
 noncomputable def subst (P : Module.End k (Fin n → k)) : MA (Fin n) k →ₐ[k] MA (Fin n) k :=
-  MonoidAlgebra.lift k (FreeMonoid (Fin n)) (MA (Fin n) k) (FreeMonoid.lift (gen P))
+  MonoidAlgebra.lift k (MA (Fin n) k) (FreeMonoid (Fin n)) (FreeMonoid.lift (gen P))
 
 theorem subst_ofW (P : Module.End k (Fin n → k)) (w : List (Fin n)) :
     subst P (ofW w) = (w.map (gen P)).prod := by
@@ -231,7 +231,7 @@ theorem subst_degW (P : Module.End k (Fin n → k)) (d : ℕ) :
 
 theorem subst_comp (P Q : Module.End k (Fin n → k)) :
     (subst Q).comp (subst P) = subst (P * Q) := by
-  refine MonoidAlgebra.algHom_ext' (FreeMonoid.hom_eq fun i => ?_)
+  refine MonoidAlgebra.algHom_ext' (FreeMonoid.hom_eq fun i => ?_) (Subsingleton.elim _ _)
   change subst Q (subst P (ofW [i])) = subst (P * Q) (ofW [i])
   rw [subst_gen, subst_gen, gen, map_sum, gen]
   simp only [map_smul, subst_gen, gen, Finset.smul_sum, smul_smul, Module.End.mul_apply]
@@ -243,7 +243,7 @@ theorem subst_comp (P Q : Module.End k (Fin n → k)) :
   rw [Pi.smul_apply, smul_eq_mul, mul_comm]
 
 theorem subst_one : subst (1 : Module.End k (Fin n → k)) = AlgHom.id k _ := by
-  refine MonoidAlgebra.algHom_ext' (FreeMonoid.hom_eq fun i => ?_)
+  refine MonoidAlgebra.algHom_ext' (FreeMonoid.hom_eq fun i => ?_) (Subsingleton.elim _ _)
   change subst 1 (ofW [i]) = ofW [i]
   rw [subst_gen, gen]
   simp [Pi.single_apply]

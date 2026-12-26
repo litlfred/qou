@@ -112,8 +112,8 @@ theorem flow_le_capacity (hP : IsChain P) (hμ : IsReversible P μ) (hh : IsPote
 /-- The graph of the edges of conductance at least `κ`. -/
 def conductanceGraph (hμ : IsReversible P μ) (κ : R) : SimpleGraph Γ where
   Adj y z := y ≠ z ∧ κ ≤ μ y * P y z
-  symm y z hyz := ⟨hyz.1.symm, by rw [← hμ.symm]; exact hyz.2⟩
-  loopless y hy := hy.1 rfl
+  symm := ⟨fun y z hyz => ⟨hyz.1.symm, by rw [← hμ.symm]; exact hyz.2⟩⟩
+  loopless := ⟨fun y hy => hy.1 rfl⟩
 
 /-- **A path bounds the capacity from below**: `κ` is at most the number of states times the
 capacity when a path from `x` to `J` has only edges of conductance at least `κ`. -/

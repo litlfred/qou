@@ -193,7 +193,7 @@ theorem coeff_alt (α β : Fin N → ℕ) (hα : StrictMono α) (hβ : StrictMon
     exact (hβ.injective this).symm
   rw [sum_eq_single 1]
   · by_cases h : α = β
-    · rw [if_pos h, if_pos (by simpa using h)]; simp
+    · rw [if_pos h, if_pos (by subst h; rfl)]; simp
     · rw [if_neg h, if_neg (fun h' => h (key 1 h').1), mul_zero]
   · intro σ _ hσ
     rw [if_neg (fun h' => hσ (key σ h').2), mul_zero]
@@ -252,7 +252,7 @@ theorem coeff_alt_of_monotone (p β : Fin N → ℕ) (hp : Monotone p) (hβ : St
   · rw [if_neg (fun e : p = β => h (e.symm ▸ hβ.injective))]
     simp only [Function.Injective, not_forall] at h
     obtain ⟨i, j, h1, h2⟩ := h
-    rw [alt_of_tie _ p h2 h1, MvPolynomial.coeff_zero]
+    rw [alt_of_tie _ p h2 h1]; rfl
 
 /-- A strip with nonzero weight is increasing. -/
 theorem monotone_of_stripW_ne_zero (α p : Fin N → ℕ) (hα : StrictMono α) (h : stripW a b α p ≠ 0) :
@@ -500,7 +500,6 @@ theorem murnaghan_nakayama_one (k N : ℕ) (ρ : YoungDiagram) (hρ : ρ.cells.c
     (fun _ => false) (fun _ => true) k 0
   rw [word_true, boxSum_walkF_zero, MvPolynomial.algebraMap_eq, hrun, add_zero] at h
   have h1 := congrArg (fun p => (MvPolynomial.C (q - qi) * p).coeff (Finsupp.equivFunOnFinite.symm (expo N ρ))) h
-  simp only at h1
   rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_sum] at h1
   simp only [MvPolynomial.coeff_C_mul, coeff_altOf N _ ρ hN] at h1
   rw [sum_eq_single (⟨ρ, hρ⟩ : {ρ : YoungDiagram // ρ.cells.card = k + 1})

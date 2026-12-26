@@ -107,13 +107,13 @@ theorem mem_partsLE : ∀ (f m n : ℕ) (l : List ℕ), n ≤ f → l.Pairwise (
 
 /-- The diagram with row lengths `l` (and `⊥` when `l` is not weakly decreasing). -/
 noncomputable def diag (l : List ℕ) : YoungDiagram :=
-  if h : l.Pairwise (· ≥ ·) then YoungDiagram.ofRowLens l h else ⊥
+  if h : l.Pairwise (· ≥ ·) then YoungDiagram.ofRowLens l h.sortedGE else ⊥
 
-theorem diag_eq (l : List ℕ) (h : l.Pairwise (· ≥ ·)) : diag l = YoungDiagram.ofRowLens l h :=
+theorem diag_eq (l : List ℕ) (h : l.Pairwise (· ≥ ·)) : diag l = YoungDiagram.ofRowLens l h.sortedGE :=
   dif_pos h
 
 theorem diag_rowLens (μ : YoungDiagram) : diag μ.rowLens = μ := by
-  rw [diag_eq _ μ.rowLens_sorted, YoungDiagram.ofRowLens_to_rowLens_eq_self]
+  rw [diag_eq _ μ.rowLens_sorted.pairwise, YoungDiagram.ofRowLens_to_rowLens_eq_self]
 
 /-- **A sum over the diagrams with `n` cells is a sum over `partsLE n n n`.** -/
 theorem sum_cards_eq {M : Type*} [AddCommMonoid M] (n : ℕ) (g : YoungDiagram → M) :
@@ -126,7 +126,7 @@ theorem sum_cards_eq {M : Type*} [AddCommMonoid M] (n : ℕ) (g : YoungDiagram �
   · intro μ _
     have hsum : μ.1.rowLens.sum = n := by
       rw [← QOU.Mathlib.card_cells_eq_rowLens_sum, μ.2]
-    exact List.mem_toFinset.2 (mem_partsLE n n n _ le_rfl μ.1.rowLens_sorted
+    exact List.mem_toFinset.2 (mem_partsLE n n n _ le_rfl μ.1.rowLens_sorted.pairwise
       (fun x hx => μ.1.pos_of_mem_rowLens x hx)
       (fun x hx => hsum ▸ List.le_sum_of_mem hx) hsum)
   · intro l _; exact Finset.mem_univ _
@@ -169,7 +169,7 @@ theorem dimBal_uT_eq (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) (X : LaurentPo
     obtain ⟨x, hx, hx0⟩ := List.mem_map.1 h0
     exact qIntL_uT_ne_zero x (one_le_of_mem_hooks hx) hx0
   have h := dimBal_mul_hook uT (diag l)
-  rw [diag_eq l hl, ← QOU.Mass.QHookDiagram.hooks_prod_eq _ l hl,
+  rw [diag_eq l hl, ← QOU.Mass.QHookDiagram.hooks_prod_eq _ l hl.sortedGE,
     QOU.Mathlib.card_cells_ofRowLens] at h
   rw [diag_eq l hl]
   exact mul_right_cancel₀ hne (h.trans hX.symm)

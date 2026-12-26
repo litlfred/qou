@@ -56,7 +56,7 @@ theorem hom_eq_one {A : Type*} [CommGroup A] (hgen : closure {a, b} = (⊤ : Sub
 theorem sylow_eq_one [Finite G]
     (hperf : ∀ (A : Subgroup G) [IsMulCommutative A] (f : G →* A) (x : G), f x = 1)
     {p : ℕ} [Fact p.Prime] (P : Sylow p G)
-    (hP : (P : Subgroup G).normalizer ≤ centralizer (P : Set G)) {x : G} (hx : x ∈ P) :
+    (hP : (Subgroup.normalizer (P : Set G)) ≤ centralizer (P : Set G)) {x : G} (hx : x ∈ P) :
     x = 1 := by
   haveI : IsMulCommutative (P : Subgroup G) :=
     ⟨⟨fun y z => Subtype.ext ((hP (le_normalizer z.2)) y y.2)⟩⟩
@@ -100,7 +100,7 @@ theorem four_dvd_of_perfect [Finite G] (hgen : closure {a, b} = (⊤ : Subgroup 
     have hmin : (Nat.card G).minFac = 2 := (Nat.minFac_eq_two_iff _).2 h2
     haveI : Nontrivial P := Finite.one_lt_card_iff_nontrivial.1 (by omega)
     obtain ⟨⟨x, hx⟩, hne⟩ := exists_ne (1 : P)
-    exact hne (Subtype.ext (sylow_eq_one (fun _ _ f y => hom_eq_one hgen ha hb hc f y) P
+    exact hne (Subtype.ext (sylow_eq_one (fun _ _ f y => by open scoped IsMulCommutative in exact hom_eq_one hgen ha hb hc f y) P
       (hcyc.normalizer_le_centralizer hmin) hx))
   · exfalso
     have ha1 : a = 1 := by
@@ -137,22 +137,22 @@ theorem four_dvd_support {α : Type*} [Fintype α] [DecidableEq α] {σ : Equiv.
 /-- If a Sylow 7-subgroup `P` has a normaliser of order 28 that does not centralise it, then `P`
 commutes with an element of order 2. -/
 theorem exists_involution [Finite G] [Fact (Nat.Prime 7)] (P : Sylow 7 G) (hP : Nat.card P = 7)
-    (hN : Nat.card (P : Subgroup G).normalizer = 28) :
+    (hN : Nat.card (Subgroup.normalizer (P : Set G)) = 28) :
     ∃ t : G, orderOf t = 2 ∧ ∀ x ∈ P, t * x = x * t := by
   have key := card_dvd_of_injective _
     (QuotientGroup.kerLift_injective (P : Subgroup G).normalizerMonoidHom)
   rw [normalizerMonoidHom_ker, ← index] at key
   haveI : IsCyclic P := isCyclic_of_prime_card hP
   rw [IsCyclic.card_mulAut, hP, Nat.totient_prime (by norm_num)] at key
-  have hC := ((centralizer (P : Set G)).subgroupOf (P : Subgroup G).normalizer).card_mul_index
+  have hC := ((centralizer (P : Set G)).subgroupOf (Subgroup.normalizer (P : Set G))).card_mul_index
   rw [hN] at hC
-  have h2 : 2 ∣ Nat.card ((centralizer (P : Set G)).subgroupOf (P : Subgroup G).normalizer) := by
+  have h2 : 2 ∣ Nat.card ((centralizer (P : Set G)).subgroupOf (Subgroup.normalizer (P : Set G))) := by
     have h6 := Nat.le_of_dvd (by norm_num) key
-    generalize ((centralizer (P : Set G)).subgroupOf (P : Subgroup G).normalizer).index = i at *
+    generalize ((centralizer (P : Set G)).subgroupOf (Subgroup.normalizer (P : Set G))).index = i at *
     interval_cases i <;> omega
   haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   obtain ⟨t, ht⟩ := exists_prime_orderOf_dvd_card' 2 h2
-  refine ⟨((t : (P : Subgroup G).normalizer) : G), ?_, fun x hx => ?_⟩
+  refine ⟨((t : (Subgroup.normalizer (P : Set G))) : G), ?_, fun x hx => ?_⟩
   · rw [orderOf_coe, orderOf_coe, ht]
   · exact ((mem_subgroupOf.1 t.2) x hx).symm
 
@@ -194,14 +194,14 @@ theorem no_two_three_seven (hG : Nat.card G = 420) (hgen : closure {a, b} = (⊤
   intro hc
   haveI : Finite G := Nat.finite_of_card_ne_zero (by omega)
   haveI : Fact (Nat.Prime 7) := ⟨by norm_num⟩
-  have perf := fun (A : Subgroup G) [IsMulCommutative A] (f : G →* A) (x : G) =>
-    hom_eq_one hgen ha hb hc f x
+  have perf := fun (A : Subgroup G) [IsMulCommutative A] (f : G →* A) (x : G) => by
+    open scoped IsMulCommutative in exact hom_eq_one hgen ha hb hc f x
   obtain ⟨P⟩ : Nonempty (Sylow 7 G) := inferInstance
   have fac : (420 : ℕ).factorization 7 = 1 :=
     factorization_pow_mul (p := 7) (k := 1) (m := 60) (by norm_num)
   have hP : ∀ Q : Sylow 7 G, Nat.card Q = 7 := fun Q => by
     rw [Q.card_eq_multiplicity, hG, fac, pow_one]
-  have notC : ¬ (P : Subgroup G).normalizer ≤ centralizer (P : Set G) := by
+  have notC : ¬ (Subgroup.normalizer (P : Set G)) ≤ centralizer (P : Set G) := by
     intro h
     haveI : Nontrivial P := Finite.one_lt_card_iff_nontrivial.1 (by rw [hP]; norm_num)
     obtain ⟨⟨x, hx⟩, hne⟩ := exists_ne (1 : P)
@@ -235,8 +235,8 @@ theorem no_two_three_seven (hG : Nat.card G = 420) (hgen : closure {a, b} = (⊤
     unfold Nat.ModEq at h1
     generalize Nat.card (Sylow 7 G) = n at *
     interval_cases n <;> omega
-  have hN : Nat.card (P : Subgroup G).normalizer = 28 := by
-    have := (P : Subgroup G).normalizer.card_mul_index
+  have hN : Nat.card (Subgroup.normalizer (P : Set G)) = 28 := by
+    have := (Subgroup.normalizer (P : Set G)).card_mul_index
     rw [← hidx, hn, hG] at this; omega
   obtain ⟨t, ht, htP⟩ := exists_involution P (hP P) hN
   -- the action on the Sylow 7-subgroups
@@ -258,8 +258,8 @@ theorem no_two_three_seven (hG : Nat.card G = 420) (hgen : closure {a, b} = (⊤
   -- an element of order 7 that normalises a Sylow subgroup lies in it
   have memS : ∀ Q : Sylow 7 G, f c Q = Q → Q = P := by
     intro Q hQ
-    have h1 : c ∈ (Q : Subgroup G).normalizer := Sylow.smul_eq_iff_mem_normalizer.1 hQ
-    have h2 : (P : Subgroup G) ≤ (Q : Subgroup G).normalizer := by rwa [← hgenP, zpowers_le]
+    have h1 : c ∈ (Subgroup.normalizer (Q : Set G)) := Sylow.smul_eq_iff_mem_normalizer.1 hQ
+    have h2 : (P : Subgroup G) ≤ (Subgroup.normalizer (Q : Set G)) := by rwa [← hgenP, zpowers_le]
     have h3 : (P : Subgroup G) ≤ Q := by
       rw [← inf_eq_left, ← P.2.inf_normalizer_sylow Q, inf_eq_left]; exact h2
     exact Sylow.ext (P.3 Q.2 h3)

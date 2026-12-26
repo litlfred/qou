@@ -68,7 +68,7 @@ theorem exists_chart {m : ℕ} {P : Fin m → MvPolynomial (Fin (m + 2)) ℂ} (h
   have hqa : ∀ z ∈ T, aff l (q z) = g z := fun z h0 => funext fun a => by
     rw [aff, hq z h0, proj_div (hne z h0) (by rw [(h2 z h0).2.2.1]; exact one_ne_zero), (h2 z h0).2.2.1, div_one]
   have hcont := continuousOn_aff (I := Set.range P) l
-  refine ⟨l, i, ⟨⟨fun x => aff l x i, q, {x | x.1 l l ≠ 0} ∩ aff l ⁻¹' U, T, ?_, ?_, ?_, ?_⟩, ?_, hT, ?_, ?_⟩, g, ⟨hl, hvU⟩, ?_, hg, ?_⟩
+  refine ⟨l, i, ⟨⟨⟨fun x => aff l x i, q, {x | x.1 l l ≠ 0} ∩ aff l ⁻¹' U, T, ?_, ?_, ?_, ?_⟩, ?_, ?_⟩, ?_, hT⟩, g, ⟨hl, hvU⟩, ?_, hg, ?_⟩
   · exact fun x hx => (h1 _ hx.2 (hz hx.1) (aff_self hx.1)).1
   · exact fun z h0 => ⟨hql z h0, by rw [Set.mem_preimage, hqa z h0]; exact (h2 z h0).1⟩
   · intro x hx
@@ -78,10 +78,10 @@ theorem exists_chart {m : ℕ} {P : Fin m → MvPolynomial (Fin (m + 2)) ℂ} (h
     change aff l (q z) i = z
     rw [hqa z h0]
     exact (h2 z h0).2.2.2
-  · exact hcont.isOpen_inter_preimage (isOpen_coord l) hU
   · exact ((continuous_apply i).comp_continuousOn hcont).mono fun x hx => hx.1
   · refine Topology.IsInducing.subtypeVal.continuousOn_iff.2 ?_
     exact (continuousOn_proj.comp hg.continuousOn hne).congr hq
+  · exact hcont.isOpen_inter_preimage (isOpen_coord l) hU
   · exact fun x hx => ⟨hx.1, rfl, (h1 _ hx.2 (hz hx.1) (aff_self hx.1)).2⟩
   · exact fun z h0 => (h2 z h0).2.2
 

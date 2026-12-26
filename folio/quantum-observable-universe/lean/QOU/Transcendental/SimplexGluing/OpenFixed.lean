@@ -252,7 +252,7 @@ theorem exists_open_fixed {S Z : Type*} [Finite S] [DecidableEq S] [TopologicalS
       rcases sgn t ht with ⟨h, hu⟩ | ⟨u, hu, rfl, h⟩
       · rw [abs_of_nonneg h]; exact gP t hu d ((gκ t hu d).1.symm.trans hz)
       · rw [abs_neg, abs_of_nonneg hu.1]; exact gP u hu d ((gκ u hu d).2.symm.trans hz))
-    (ch.add cg) ch ce h0
+    (ch.fun_add cg) ch ce h0
     (fun t ht d => by
       by_cases hne : t = 0
       · have hz : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩

@@ -342,7 +342,7 @@ theorem der_mul {i : ι} {l : H} (hl : l ∈ 𝒜 i) (hl' : l ∈ primitive k H)
 omit [DecidableEq ι] [GradedAlgebra 𝒜] in
 theorem der_one {l : H} (hl' : l ∈ primitive k H) : der l (1 : Convolution k H A) = 0 := by
   ext x
-  rw [der_apply, one_apply, h.counit_mul, h.counit_primitive hl', zero_mul, map_zero, zero_apply]
+  rw [der_apply, one_apply, h.counit_mul, h.counit_primitive hl', zero_mul, map_zero, Convolution.zero_apply]
 
 variable {F : ℕ → Submodule k H} (hF : IsCoalgebraFiltration F)
   (hF0 : F 0 ≤ Submodule.span k {(1 : H)})
@@ -405,7 +405,7 @@ theorem hasDegree_aug : HasDegree 𝒜 0 (aug (k := k)) := fun j x hx => by
   have := sub_mem (h.hasDegree_one j x hx) (show x ∈ 𝒜 (0 + j) by rwa [zero_add])
   rw [← neg_mem_iff] at this
   convert this using 1
-  rw [aug, sub_apply, neg_sub]; rfl
+  rw [aug, Convolution.sub_apply, neg_sub]; rfl
 
 end Structure
 
@@ -439,7 +439,7 @@ theorem hasDegree_logId : HasDegree 𝒜 0 (h.logId hF hF0) := by
   intro j x hx
   obtain ⟨n, hn⟩ := hF.exhaustive x
   have := log_sub_mem hF (h.aug_mem hF0) n n (Nat.lt_succ_self n) x hn
-  rw [sub_apply, sub_eq_zero] at this
+  rw [Convolution.sub_apply, sub_eq_zero] at this
   rw [logId, this, logSum, Convolution.sum_apply]
   exact sum_mem fun m _ => Submodule.smul_mem _ _ (h.hasDegree_pow h.hasDegree_aug _ j x hx)
 
