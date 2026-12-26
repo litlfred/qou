@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-26. **Bean:** qou-g0n2 (A1b leg of the covariance-kernel epic; feeds qou-ogrk).
 **Probe:** [`computations/probes/covariance_kernel_a2_bessel_cauchy_probe.py`](../../computations/probes/covariance_kernel_a2_bessel_cauchy_probe.py).
-**Status:** preregistration. This section was committed before the probe was first run.
+**Status:** preregistered in `de9a2e8561` before the first run. **Result:** H0, H1, H2 PASS; H3 undecided. See [Result](#result).
 **Exactness:** non-exact diagnostic, admitted by the owner on 2026-12-26 (card "Allow a non-exact
 Bessel-kernel diagnostic probe for bean qou-g0n2?", answer "Allow it as a diagnostic", 14:18:35Z).
 The Bessel values are computed in ball arithmetic (python-flint `acb`), so every arithmetic
@@ -64,3 +64,69 @@ by the trapezoid rule on $|\theta| = n$ with $M$ nodes (aliasing error about $e^
 
 No threshold is tuned after the run. If the largest $n$ does not finish within 3 hours, it is
 dropped and reported as not computed.
+
+## Result
+
+Run of the probe at `76cd54c561`, 320-bit ball arithmetic, about 70 minutes.
+
+| test | outcome |
+|---|---|
+| H1 validation, $n = 12, 24, 36, 48$ | **PASS**: kernel and exact values agree to $4\cdot10^{-46}$, $9\cdot10^{-47}$, $1\cdot10^{-45}$, $2\cdot10^{-46}$ relative |
+| H0 truncation, $n = 128$ | **PASS**: $m^*$ + 30 and $M \times 5/4$ change $A(128)$ by $4\cdot10^{-46}$ relative |
+| H2 sign | **PASS**: $A(n) > 0$ at every computed $n$ |
+| H3 scale law | **undecided** under the preregistered rule |
+
+| n | A(n) | $r_1 = A/n^{3/2}$ | $r_2 = A/(n^{3/2}\sqrt{\ln n})$ |
+|---|---|---|---|
+| 48 | 46.175678904 (exact) | 0.138853 | 0.070571 |
+| 64 | 73.125637712 | 0.142824 | 0.070034 |
+| 96 | 138.16176545 | 0.146886 | 0.068753 |
+| 128 | 216.50136042 | 0.149502 | 0.067871 |
+| 192 | 405.78929891 | 0.152528 | 0.066521 |
+| 256 | 632.32354095 | 0.154376 | 0.065557 |
+| 384 | 1177.8903848 | 0.156534 | 0.064169 |
+| 512 | 1828.2939610 | 0.157812 | 0.063184 |
+
+**H3, against the preregistered rule.** The log law fails its first condition: $r_2(512) = 0.8953\,r_2(48)$,
+outside the $\pm 5\%$ band (it leaves the band at $n = 192$). The pure $n^{3/2}$ law fails its first
+condition: $r_1(512)/r_1(256) - 1 = 2.2\%$, not below $1\%$. So the verdict is *undecided*.
+The qou-ogrk observation that $c(n) = r_2(n) \approx 0.0706$ is stable on $41 \le n \le 48$ does not
+persist: $r_2$ falls steadily from $n = 48$ to $n = 512$. The $\sqrt{\ln n}$ fit is refuted at scope (a)
+as a description of $A(n)$ beyond $n = 48$; the caution recorded in qou-ogrk (PR #19933) was right.
+
+**Post-hoc observation (not preregistered, not evidence).** The increments of $r_1$ per doubling of
+$n$ are $0.00668$ ($64 \to 128$), $0.00487$ ($128 \to 256$), $0.00343$ ($256 \to 512$); successive ratios
+$0.729$ and $0.705$, close to $1/\sqrt 2$. That is the pattern of $r_1(n) = r_\infty - c\,n^{-1/2}$.
+Solving on the pairs $(128, 256)$ and $(256, 512)$ gives the same values to three digits,
+$r_\infty \approx 0.166$ and $c \approx 0.188$, that is $A(n) \approx 0.166\,n^{3/2} - 0.19\,n$. This is a fit to the
+data it was read from; it becomes evidence only through a new preregistered test, for example
+the prediction $r_1(1024) \approx 0.1602$ (within $\pm 0.0005$).
+
+**Deviations from the preregistration, disclosed.**
+
+1. The first run (same day, before any result was recorded) printed H1 **FAIL** at $n = 12$ and
+   $n = 24$ (relative errors $7\cdot10^{-5}$ and $7\cdot10^{-11}$) and was stopped. Two defects, both in the
+   quadrature, neither in the hypotheses or thresholds: (a) the node $\theta = -n$ was built as
+   $n(\cos\pi + i\sin\pi)$ in ball arithmetic, whose imaginary ball straddles the branch cut of
+   $\sqrt\theta$, so that node carried a radius of about $10^{14}$; it is now built exactly as $-n$.
+   (b) The preregistration estimated the aliasing weight as $e^{-M^2/(2n)}$ and set $M \approx 13.6\sqrt n$;
+   that estimate holds only for $M \ll n$ and undercounts $M$ at small $n$. The probe now takes the
+   smallest even $M$ with $n^M n!/(n+M)! < 10^{-50}$, decided in exact integers. The H0 test uses
+   $M \times 5/4$ on that rule, in place of "$M$ by 25 %" on the old one.
+2. Both fixes were committed (with the probe) before the second run, which is the one reported.
+
+## What this does and does not settle
+
+- Positivity of $A(n)$ (the A2 claim) now has numerical support to $n = 512$, with the arithmetic
+  tracked and the truncations checked; it is not a proof and the bean stays open.
+- The constant needed for an asymptotic proof is not $0.0706$ in front of $n^{3/2}\sqrt{\ln n}$. The data
+  favour $A(n) \sim r_\infty n^{3/2}$ with $r_\infty$ near $0.166$, which is the regime a Gaussian
+  (Kerov CLT) computation of $\mathrm{Cov}(\ln f, \omega_3)$ would address. Deriving $r_\infty$ is the next step.
+
+## Reproduce
+
+```
+cd ~/space_cats/qou && git fetch && git switch claude/project-thread-pdf72c && git pull && \
+  python3 -u computations/probes/covariance_kernel_a2_bessel_cauchy_probe.py
+```
+Needs `python-flint` (0.9). Full run about 70 minutes on this container.

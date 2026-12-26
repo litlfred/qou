@@ -923,6 +923,9 @@
   },
   "computations/probes/formc_lattice_zero_mode/a2_naive_extension.py": {
    "*": "Diagnostic probe (qou-l4t2): puts the Dirac zero-mode line of delta = zeta(3) - Li3(q^-2) on naive, Wilson and root-hopping lattices; the lattice sums need numerical quadrature on a mesh grid, so they cannot be exact; feeds no predicted value, paper text or proof. Owner card tap 2026-12-26 13:02:43Z \"Admit them, then merge\", PR #19580."
+  },
+  "computations/probes/covariance_kernel_a2_bessel_cauchy_probe.py": {
+   "*": "Diagnostic probe (qou-g0n2): A(n) = Cov_Planch(ln H, sum c^2) for n up to 512 from the Borodin-Okounkov-Olshanski discrete Bessel kernel and the radius-n contour integral (math/9905032 eq. 1.10); the kernel entries are Bessel values, so they cannot be exact; ball arithmetic (python-flint acb) throughout, window and quadrature truncation checked by preregistered H0; feeds no predicted value, paper text or proof. Owner card tap 2026-12-26 14:18:35Z \"Allow it as a diagnostic\"."
   }
  },
  "rust": {
