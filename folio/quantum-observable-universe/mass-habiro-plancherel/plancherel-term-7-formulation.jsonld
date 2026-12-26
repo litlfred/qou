@@ -15,10 +15,12 @@
   "title": "Universal residue at curvature-rank $k \\geq 4$ (Molien-weighted log functional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse",
-    "papers/quantum-observable-universe/blocks/prop-molien-weight-probability"
+    "papers/quantum-observable-universe/blocks/prop-molien-weight-probability",
+    "papers/quantum-observable-universe/blocks/prop-cell-depth-truncation",
+    "papers/quantum-observable-universe/blocks/def-deep-block-trace-mass",
+    "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-rescaling"
   ],
-  "leanRef": "qou:QOU.WedderburnMass.plancherel_term_7",
+  "leanRef": "qou:QOU.WedderburnMass.PlancherelTerm7.plancherel_term_7_rescaling",
   "text": "plancherel-term-7-formulation.md",
-  "leanSource": "plancherel-term-7-formulation.lean",
   "provenance": "authored"
 }

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-plancherel-term-7-rescaling",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:plancherel-term-7-rescaling",
+  "kind": "proof",
+  "title": "Proof that rescaling fixes the constant and that one-signed deep blocks break the identity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-rescaling"
+  ],
+  "text": "plancherel-term-7-rescaling-proof.md",
+  "provenance": "authored"
+}

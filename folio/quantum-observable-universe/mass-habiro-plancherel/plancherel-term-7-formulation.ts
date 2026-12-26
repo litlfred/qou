@@ -6,14 +6,23 @@ export default conjecture({
   title:
     "Universal residue at curvature-rank $k \\geq 4$ (Molien-weighted log functional)",
   lean: {
-    ref: "qou:QOU.WedderburnMass.plancherel_term_7",
+    ref: "qou:QOU.WedderburnMass.PlancherelTerm7.plancherel_term_7_rescaling",
     validation: "not_checked",
   },
   uses: [
     "prop:spectral-sequence-collapse",
     "prop:molien-weight-probability",
+    "prop:cell-depth-truncation",
+    "def:deep-block-trace-mass",
+    "prop:plancherel-term-7-rescaling",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body: "Restated with the owner's definition B (card 2026-12-26 08:15Z, option \"B: log of the deep-block trace\", bean qou-j4cz): m^{>=4}_tau(x) = log|tau(E_{>=4} x)| (def:deep-block-trace-mass), one grading a(lambda) = sum_i C(lambda_i, 2) for Phi_k and E_k (the grading of the cell-depth idempotents; the old Lean docstring used height - 1), block value tau(e_lambda x), and alpha fixed to 1/W_{>=4} by rescaling. prop:plancherel-term-7-rescaling proves that and refutes the restated identity for n >= 5 on one-signed arguments (x = 1 at n = 5 in Lean). Kept as a conjecture with the counterexample as a remark: retirement needs the owner's consent. lean.ref retargeted from the def QOU.WedderburnMass.plancherel_term_7 (dim_q^2 weight, height - 1 grading) to the theorem plancherel_term_7_rescaling; the old sibling .lean is in fsh-guts under retired-blocks/mass-habiro-plancherel-2026-12-26.",
+    },
+    { kind: "note", date: "2026-12-26", body: "Relocated from prose (restatement under definition B): original wording: \"There is a constant $\\alpha$, independent of the knot $\\mathcal{K}$ and of $\\mathcal{T}$, such that the high-tower part of the mass functional, $\\mathfrak{m}^{\\geq 4}_{q,\\mathcal{K}}(\\mathcal{T})$ (the mass functional minus its contributions from the strata $k \\leq 3$), is ... $= \\alpha \\cdot \\sum_{k \\geq 4}\\Phi_k$. The proposed value of the constant is $\\alpha = m_e \\cdot 8G$. It is a physical normalisation and is not part of the conjecture's formal content.\" Rescaling now forces alpha = 1/W_{>=4}." },
     {
       kind: "status",
       date: "2026-12-11",

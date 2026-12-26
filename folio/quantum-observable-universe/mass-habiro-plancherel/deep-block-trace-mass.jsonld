@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/def-deep-block-trace-mass",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:deep-block-trace-mass",
+  "kind": "definition",
+  "title": "The high-tower mass part $\\mathfrak{m}^{\\geq 4}_\\tau(x) = \\log|\\tau(E_{\\geq 4}x)|$ (log of the deep-block trace)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cell-depth-truncation",
+    "papers/quantum-observable-universe/blocks/prop-molien-weight-probability"
+  ],
+  "tags": [
+    "gb-depth",
+    "a-function",
+    "trace",
+    "molien",
+    "mass",
+    "lean"
+  ],
+  "leanRef": "qou:QOU.MassTheory.DeepBlockTraceMass.deepTrace_spec",
+  "text": "deep-block-trace-mass.md",
+  "leanSource": "deep-block-trace-mass.lean",
+  "provenance": "authored"
+}
