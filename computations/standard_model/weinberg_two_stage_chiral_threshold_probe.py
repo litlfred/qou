@@ -373,7 +373,7 @@ def _three_stage_row(
     return out
 
 
-def run_probe(stages: int = 2) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+def run_probe(stages: int = 2, kh_scan: bool = False) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     set_compute_dps(WORK_DPS)
     sym_check = _verify_symbolic_stage_t2()
 
@@ -781,6 +781,7 @@ def run_probe(stages: int = 2) -> tuple[dict[str, Any], list[dict[str, Any]]]:
             two_stage_table=two_stage_table,
             sin2_pdg=sin2_pdg,
             as_pdg=as_pdg,
+            kh_scan=kh_scan,
         )
 
     assertions = [
@@ -923,10 +924,23 @@ def run_probe(stages: int = 2) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     return data, assertions
 
 
-# Selected (not derived) Sweedler rung of the non-carrier UV hook state H_2 (owner rulings 2026-12-26,
-# PR #20158 / #20160): M_H2 = M_Z(q_0) (q_0^2 - 1)^{-K_H_SELECTED}. Preregistered in
-# computations/standard_model/PREREGISTRATION_weinberg_three_stage_kH2.md.
-K_H_SELECTED = 2
+# Sweedler rung of the non-carrier UV hook state H_2 (owner rulings 2026-12-26, PR #20158 / #20160):
+# M_H2 = M_Z(q_0) (q_0^2 - 1)^{-k_H}. k_H is a free named integer scanned over 1..k_R (owner tap 2026-12-26
+# 22:48Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMX84hDWvZgkMZPf9N8kojSe, "Free integer, scan 1 to k_R");
+# K_H_DISPLAY = 2 (M_H2 ~ 1.69 TeV) is only the display row of the 48-row table, not selected.
+# Preregistered in computations/standard_model/PREREGISTRATION_weinberg_three_stage_kH2.md (Amendment 1).
+K_H_DISPLAY = 2
+DISPLAY_LABEL = "display row (k_H = 2, not selected)"
+# Scanned pairs (Amendment 1 A1): (scan key, LR model, M_R key with its Sweedler exponent k_R, M_U key).
+KH_SCAN_PAIRS: list[tuple[str, str, str, int, str]] = [
+    ("triplet_seesaw_three_stage_kH_scan", "LR_Triplet_Seesaw_DParity", "MR_Sweedler_k14_7hop", 14,
+     "MU_Lambda_EWB_cubic"),
+    ("triplet_seesaw_three_stage_kH_scan_k14_to_Sweedler_k21", "LR_Triplet_Seesaw_DParity", "MR_Sweedler_k14_7hop", 14,
+     "MU_Sweedler_k21"),
+    ("doublet_lr_three_stage_kH_scan_k15_to_Seesaw_k12", "LR_Doublet_DParity", "MR_Sweedler_k15_color_bring", 15,
+     "MU_Seesaw_Sweedler12"),
+]
+KH_SPAN_MAX = 15
 F18_WITNESS_REL = "computations/standard_model/f18-sm-completeness-and-neutral-knot-kernel.witness.json"
 
 
@@ -961,11 +975,13 @@ def _run_three_stage(
     two_stage_table: dict[str, Any],
     sin2_pdg: mp.mpf,
     as_pdg: mp.mpf,
+    kh_scan: bool = False,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Three-stage run (owner tap 2026-12-26 "Recompute with three stages"):
     LR model on [M_R, M_U]; SM with N_H = 2 on [M_H2, M_R]; SM with N_H = 1 on [M_Z, M_H2],
-    M_H2 = M_Z (q_0^2 - 1)^{-2} (selected rung k_H = 2). Every assertion is a code check
-    (preregistration C1-C5); no assertion compares to data."""
+    M_H2 = M_Z (q_0^2 - 1)^{-k_H}. The 48-row table is at the display row k_H = 2 (not selected); with
+    kh_scan the k_H = 1..k_R scan of Amendment 1 is added (owner tap 22:48Z, k_H a free named integer).
+    Every assertion is a code check (preregistration C1-C5, S1-S4); no assertion compares to data."""
     zero = mp.mpf(0)
     two = mp.mpf(2)
     fifteen = mp.mpf(15)
@@ -974,7 +990,7 @@ def _run_three_stage(
     pi = mp.pi
 
     sym3 = _verify_symbolic_three_stage()
-    mh2_gev = mz_qou_gev * (u0_sweedler ** (-K_H_SELECTED))
+    mh2_gev = mz_qou_gev * (u0_sweedler ** (-K_H_DISPLAY))
 
     f18 = json.loads((_ROOT / F18_WITNESS_REL).read_text(encoding="utf-8"))
     mh2_f18 = mp.mpf(f18["data"]["f18_wilsonian_and_direct_detection_portals_85dps"]["M_H2_k2_GeV"])
@@ -1006,7 +1022,7 @@ def _run_three_stage(
             for mu_key, (_, mu_gev) in mu_candidates.items():
                 if mr_gev >= mu_gev:
                     continue
-                row_id = f"{lr_key}__three_stage_kH{K_H_SELECTED}__{mr_key}__{mu_key}"
+                row_id = f"{lr_key}__three_stage_kH{K_H_DISPLAY}__{mr_key}__{mu_key}"
                 if mh2_gev >= mr_gev:
                     not_applicable.append(row_id)
                     continue
@@ -1047,7 +1063,8 @@ def _run_three_stage(
                     "lr_model": lr_key,
                     "lr_description": lr_desc,
                     "higgs_configuration": "N_H = 2 on [M_H2, M_R], N_H = 1 on [M_Z, M_H2]",
-                    "k_H": K_H_SELECTED,
+                    "k_H": K_H_DISPLAY,
+                    "k_H_label": DISPLAY_LABEL,
                     "mr_scale_id": mr_key,
                     "mu_scale_id": mu_key,
                     "MR_GeV": fmt(mr_gev, 30),
@@ -1101,7 +1118,7 @@ def _run_three_stage(
         vals = [mp.mpf(v["route_b_qou_ir_aem"][key]) for v in two_trip]
         return {"rows": len(vals), "min": fmt(min(vals), 30), "max": fmt(max(vals), 30)}
 
-    k = K_H_SELECTED
+    k = K_H_DISPLAY
     headline = {
         f"triplet_seesaw_three_stage_kH{k}":
             table[f"LR_Triplet_Seesaw_DParity__three_stage_kH{k}__MR_Sweedler_k14_7hop__MU_Lambda_EWB_cubic"],
@@ -1163,9 +1180,12 @@ def _run_three_stage(
             "preregistration": "computations/standard_model/PREREGISTRATION_weinberg_three_stage_kH2.md",
             "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/TwoStageWeinbergThreeStageRG.lean",
             "anti_fit_policy": "NO FITTING, EXCEPT CAL-1/2/3 — zero fitted parameters; no assertion compares to data",
-            "selected": "none (M_R, M_U menu); k_H = 2 is a SELECTED rung, not derived",
-            "k_H": K_H_SELECTED,
-            "k_H_status": "selected (chosen elsewhere against the m_b comparison; audit 2026-12-26-h2-second-doublet Q1)",
+            "selected": "none (M_R, M_U menu; k_H is a free named integer, scanned over 1..k_R)",
+            "owner_tap_kH": "Carl, 2026-12-26 22:48Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMX84hDWvZgkMZPf9N8kojSe: "
+                            "\"Free integer, scan 1 to k_R\"",
+            "k_H": K_H_DISPLAY,
+            "k_H_status": DISPLAY_LABEL + "; k_H is a free named integer scanned over 1..k_R (preregistration "
+                          "Amendment 1); the 48-row table and the headline keys are at this display row",
             "two_stage_witness": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
             "two_stage_witness_label": "k_H = 0 configuration: M_H2 = M_Z, N_H = 2 down to M_Z (scan configuration "
                                        "outside the one-doublet electroweak sector)",
@@ -1176,6 +1196,7 @@ def _run_three_stage(
             "MZ_qou_onshell_GeV_85dps": fmt(mz_qou_gev, OUT_DPS),
             "u0_sweedler_single_passage_85dps": fmt(u0_sweedler, OUT_DPS),
             "M_H2_kH2_GeV_85dps": fmt(mh2_gev, OUT_DPS),
+            "M_H2_kH2_label": DISPLAY_LABEL,
             "M_H2_f18_witness_GeV": fmt(mh2_f18, 25),
             "M_H2_f18_rel_diff": fmt(mh2_f18_rel, 15),
             "inv_alpha_EM_MZ_qou_internal_85dps": fmt(inv_aem_mz_qou, OUT_DPS),
@@ -1196,9 +1217,182 @@ def _run_three_stage(
                 "sin2_thetaW_MZ_1loop": span2("sin2_thetaW_MZ_1loop"),
                 "alpha_s_MZ_2loop_ll": span2("alpha_s_MZ_2loop_ll"),
             },
+            "display_row_label": DISPLAY_LABEL,
             "headline_pre_existing_scale_pairs": headline,
             "all_pre_existing_pairs": table,
         },
+    }
+    if kh_scan:
+        scan_data, scan_assertions = _kh_scan(
+            mz_qou_gev=mz_qou_gev, u0_sweedler=u0_sweedler, inv_aem_mz_qou=inv_aem_mz_qou,
+            inv_au_kashaev=inv_au_kashaev, lr_models=lr_models, mr_candidates=mr_candidates,
+            mu_candidates=mu_candidates, two_stage_table=two_stage_table, display_table=table,
+        )
+        data["three_stage_chiral_threshold_running"]["kH_scan"] = scan_data
+        assertions.extend(scan_assertions)
+    return data, assertions
+
+
+def _kh_scan(
+    *,
+    mz_qou_gev: mp.mpf,
+    u0_sweedler: mp.mpf,
+    inv_aem_mz_qou: mp.mpf,
+    inv_au_kashaev: mp.mpf,
+    lr_models: dict[str, tuple[int, int, int, str]],
+    mr_candidates: dict[str, tuple[str, mp.mpf]],
+    mu_candidates: dict[str, tuple[str, mp.mpf]],
+    two_stage_table: dict[str, Any],
+    display_table: dict[str, Any],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """k_H scan, preregistration Amendment 1 (owner tap 2026-12-26 22:48Z, "Free integer, scan 1 to k_R").
+    M_H2 = M_Z (q_0^2 - 1)^{-k_H}, k_H = 1..k_R for each scanned pair; per-k_H span over the 16 triplet-seesaw
+    rows with M_H2 <= M_R. No PDG residual, no selection: the result is the whole table and its range."""
+    zero = mp.mpf(0)
+    two = mp.mpf(2)
+    fifteen = mp.mpf(15)
+    thirty = mp.mpf(30)
+    pi = mp.pi
+    keys4 = ("sin2_thetaW_MZ_1loop", "alpha_s_MZ_1loop", "sin2_thetaW_MZ_2loop_ll", "alpha_s_MZ_2loop_ll")
+    b1_sm2, b1_sm1 = _sm_one_loop_vec(2), _sm_one_loop_vec(1)
+    b2_sm2, b2_sm1 = _sm_two_loop_matrix(2), _sm_two_loop_matrix(1)
+
+    def mh2_of(k_h: int) -> mp.mpf:
+        return mz_qou_gev * (u0_sweedler ** (-k_h)) if k_h > 0 else mz_qou_gev
+
+    def point(lr_key: str, mr_gev: mp.mpf, mu_gev: mp.mpf, mh2: mp.mpf) -> dict[str, Any]:
+        nphi, nchi, ndelta, _ = lr_models[lr_key]
+        b1_uv = _lr_one_loop_vec(nphi, nchi, ndelta)
+        b2_uv = _lr_effective_two_loop_matrix(nphi, nchi, ndelta)
+        l_uv = mp.log(mu_gev / mr_gev) / (two * pi)
+        l_mid = mp.log(mr_gev / mh2) / (two * pi)
+        l_ir = mp.log(mh2 / mz_qou_gev) / (two * pi)
+        stages = [(b1_uv, b2_uv, l_uv), (b1_sm2, b2_sm2, l_mid), (b1_sm1, b2_sm1, l_ir)]
+        r = _three_stage_row(inv_aem_mz_qou, inv_au_kashaev, stages)
+        a1l = r["b"]["a_1l"]
+        gqw = abs((mp.mpf(8) * (3 * a1l[1]) - 3 * (5 * a1l[0] + 3 * a1l[1]))
+                  - (-fifteen * sum(((b[0] - b[1]) * l for b, _, l in stages), zero)))
+        t_uv, t_mid = l_uv / thirty, l_mid / thirty
+        tri = mp.mpf(115) * a1l[0] - mp.mpf(333) * a1l[1] + mp.mpf(218) * a1l[2]
+        tri_exp = -mp.mpf(13860 + 2640 * nphi + 630 * nchi + 1140 * ndelta) * t_uv - mp.mpf(1320) * t_mid
+        rb = r["b"]
+        return {
+            "vals": [rb["sin2_1l"], rb["as_1l"], rb["sin2_2l"], rb["as_2l"]],
+            "inv_au_b": r["inv_au_b"], "l_mid": l_mid, "l_ir": l_ir, "tri": tri,
+            "higgs": -mp.mpf(1320) * t_mid, "res": max(gqw, abs(tri - tri_exp)),
+        }
+
+    max_s1 = zero
+    max_s2 = zero
+    max_s3 = zero
+    max_s4 = zero
+    pairs_out: dict[str, Any] = {}
+    for scan_key, lr_key, mr_key, k_r, mu_key in KH_SCAN_PAIRS:
+        mr_gev = mr_candidates[mr_key][1]
+        mu_gev = mu_candidates[mu_key][1]
+        # S1: k_H = 0 endpoint vs the two-stage N_H = 2 row; S2: k_H = k_R endpoint vs the two-stage N_H = 1 row
+        p0 = point(lr_key, mr_gev, mu_gev, mh2_of(0))
+        ts2 = two_stage_table[f"{lr_key}__NH2__{mr_key}__{mu_key}"]["route_b_qou_ir_aem"]
+        ts1 = two_stage_table[f"{lr_key}__NH1__{mr_key}__{mu_key}"]["route_b_qou_ir_aem"]
+        for x, kk in zip(p0["vals"], keys4):
+            max_s1 = max(max_s1, abs(x - mp.mpf(ts2[kk])))
+        rows: dict[str, Any] = {}
+        cols: list[list[mp.mpf]] = [[], [], [], []]
+        for k_h in range(1, k_r + 1):
+            mh2 = mh2_of(k_h)
+            pt = point(lr_key, mr_gev, mu_gev, mh2)
+            max_s4 = max(max_s4, pt["res"])
+            if k_h == k_r:
+                for x, kk in zip(pt["vals"], keys4):
+                    max_s2 = max(max_s2, abs(x - mp.mpf(ts1[kk])))
+            if k_h == K_H_DISPLAY:
+                disp = display_table[f"{lr_key}__three_stage_kH{K_H_DISPLAY}__{mr_key}__{mu_key}"]["route_b_qou_ir_aem"]
+                for x, kk in zip(pt["vals"], keys4):
+                    max_s3 = max(max_s3, abs(x - mp.mpf(disp[kk])))
+            for i in range(4):
+                cols[i].append(pt["vals"][i])
+            rows[str(k_h)] = {
+                "k_H": k_h,
+                "label": DISPLAY_LABEL if k_h == K_H_DISPLAY else "scan row",
+                "M_H2_GeV": fmt(mh2, 30),
+                "L_mid": fmt(pt["l_mid"], 30),
+                "L_IR": fmt(pt["l_ir"], 30),
+                "inv_alpha_U_1loop": fmt(pt["inv_au_b"], OUT_DPS),
+                "sin2_thetaW_MZ_1loop": fmt(pt["vals"][0], OUT_DPS),
+                "alpha_s_MZ_1loop": fmt(pt["vals"][1], OUT_DPS),
+                "sin2_thetaW_MZ_2loop_ll": fmt(pt["vals"][2], OUT_DPS),
+                "alpha_s_MZ_2loop_ll": fmt(pt["vals"][3], OUT_DPS),
+                "sm1_triangle_shift_1loop": fmt(pt["tri"], 30),
+                "sm1_triangle_higgs_term_minus1320_t_mid": fmt(pt["higgs"], 30),
+            }
+        pairs_out[scan_key] = {
+            "lr_model": lr_key,
+            "mr_scale_id": mr_key,
+            "mu_scale_id": mu_key,
+            "k_R": k_r,
+            "k_H_range": f"1..{k_r}",
+            "selected": "none (k_H free named integer; the table and its range are the result)",
+            "range_over_kH": {
+                kk: {"min": fmt(min(c), 30), "max": fmt(max(c), 30)} for kk, c in zip(keys4, cols)
+            },
+            "per_kH": rows,
+        }
+
+    trip_pairs = [(mr_key, mu_key) for mr_key, (_, mr) in mr_candidates.items()
+                  for mu_key, (_, mu) in mu_candidates.items() if mr < mu]
+    span_by_kh: dict[str, Any] = {}
+    for k_h in range(1, KH_SPAN_MAX + 1):
+        mh2 = mh2_of(k_h)
+        s1, a2 = [], []
+        na = 0
+        for mr_key, mu_key in trip_pairs:
+            mr_gev = mr_candidates[mr_key][1]
+            if mh2 > mr_gev:
+                na += 1
+                continue
+            pt = point("LR_Triplet_Seesaw_DParity", mr_gev, mu_candidates[mu_key][1], mh2)
+            max_s4 = max(max_s4, pt["res"])
+            s1.append(pt["vals"][0])
+            a2.append(pt["vals"][3])
+        span_by_kh[str(k_h)] = {
+            "k_H": k_h,
+            "label": DISPLAY_LABEL if k_h == K_H_DISPLAY else "scan row",
+            "rows_used": len(s1),
+            "not_applicable_rows": na,
+            "sin2_thetaW_MZ_1loop": ({"min": fmt(min(s1), 30), "max": fmt(max(s1), 30)} if s1 else None),
+            "alpha_s_MZ_2loop_ll": ({"min": fmt(min(a2), 30), "max": fmt(max(a2), 30)} if a2 else None),
+        }
+
+    endpoint_tol = mp.mpf(10) ** (-80)
+    tiny = mp.mpf(10) ** (-84)
+    assertions = [
+        {"name": "kH_scan_kH0_endpoint_reproduces_two_stage_NH2_rows", "computed": fmt(max_s1, 15),
+         "expected": "0", "passed": max_s1 < endpoint_tol, "tolerance": "1e-80",
+         "source": "Preregistration Amendment 1 S1; k_H = 0 gives the two-stage N_H = 2-to-M_Z row of each pair"},
+        {"name": "kH_scan_kR_endpoint_reproduces_two_stage_NH1_rows", "computed": fmt(max_s2, 15),
+         "expected": "0", "passed": max_s2 < endpoint_tol, "tolerance": "1e-80",
+         "source": "Preregistration Amendment 1 S2; k_H = k_R (M_H2 = M_R) gives the two-stage N_H = 1 row"},
+        {"name": "kH_scan_display_row_matches_three_stage_table", "computed": fmt(max_s3, 15),
+         "expected": "0", "passed": max_s3 < endpoint_tol, "tolerance": "1e-80",
+         "source": "Preregistration Amendment 1 S3; scan point k_H = 2 equals the 48-row table row"},
+        {"name": "kH_scan_gqw_and_triangle_laws_hold_to_85dps", "computed": fmt(max_s4, 15),
+         "expected": "0", "passed": max_s4 < tiny, "tolerance": "1e-84",
+         "source": "Preregistration Amendment 1 S4; every scan point"},
+    ]
+    data = {
+        "owner_tap": "Carl, 2026-12-26 22:48Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMX84hDWvZgkMZPf9N8kojSe: "
+                     "\"Free integer, scan 1 to k_R\"",
+        "preregistration": "computations/standard_model/PREREGISTRATION_weinberg_three_stage_kH2.md (Amendment 1)",
+        "M_H2_formula": "M_Z(q_0) (q_0^2 - 1)^{-k_H}",
+        "selected": "none",
+        "comparison_to_data": "none (no PDG residual in this section; no assertion reads a measured value)",
+        "display_row": DISPLAY_LABEL,
+        "max_kH0_endpoint_residual": fmt(max_s1, 20),
+        "max_kR_endpoint_residual": fmt(max_s2, 20),
+        "max_display_row_residual": fmt(max_s3, 20),
+        "max_identity_residual": fmt(max_s4, 20),
+        "pairs": pairs_out,
+        "triplet_seesaw_span_by_kH": span_by_kh,
     }
     return data, assertions
 
@@ -1216,12 +1410,24 @@ def main() -> int:
         choices=(2, 3),
         default=2,
         help="2: existing two-stage run (k_H = 0 configuration, N_H = 2 down to M_Z); "
-        "3: three-stage run with N_H = 2 only above M_H2 (selected rung k_H = 2)",
+        "3: three-stage run with N_H = 2 only above M_H2 (48-row table at the display row k_H = 2)",
+    )
+    parser.add_argument(
+        "--kH-scan",
+        dest="kh_scan",
+        action="store_true",
+        help="implies --stages 3: add the k_H = 1..k_R scan (k_H a free named integer, owner tap 2026-12-26 22:48Z; "
+        "preregistration Amendment 1)",
     )
     args = parser.parse_args()
+    if args.kh_scan:
+        args.stages = 3
+    if args.stages == 3:
+        # The three-stage witness always carries the k_H scan (Amendment 1): k_H = 2 alone is only a display row.
+        args.kh_scan = True
 
     t0 = time.perf_counter()
-    data, assertions = run_probe(stages=args.stages)
+    data, assertions = run_probe(stages=args.stages, kh_scan=args.kh_scan)
     elapsed_ms = int(round((time.perf_counter() - t0) * 1000))
 
     passed_cnt = sum(1 for a in assertions if a["passed"])
@@ -1237,14 +1443,17 @@ def main() -> int:
         wb = WitnessBuilder("weinberg-three-stage-chiral-threshold", engine="mpmath", output_dir=out_dir)
         wb.set_description(
             "85-dps proton-pinned zero-fit three-stage Weinberg running (owner tap 2026-12-26): Left-Right model on "
-            "[M_R, M_U], SM with N_H = 2 on [M_H2, M_R], SM with N_H = 1 on [M_Z, M_H2], M_H2 = M_Z (q_0^2-1)^{-2} "
-            "at the selected rung k_H = 2. Preregistered in PREREGISTRATION_weinberg_three_stage_kH2.md."
+            "[M_R, M_U], SM with N_H = 2 on [M_H2, M_R], SM with N_H = 1 on [M_Z, M_H2], M_H2 = M_Z (q_0^2-1)^{-k_H} "
+            "with k_H a free named integer (owner tap 2026-12-26 22:48Z): the k_H = 1..k_R scan (with --kH-scan) is the "
+            "result; the 48-row table is at the display row k_H = 2 (not selected). Preregistered in "
+            "PREREGISTRATION_weinberg_three_stage_kH2.md (Amendment 1)."
         )
         wb.set_content_block("ident:two-stage-weinberg-chiral-threshold-rg")
         wb.add_parameter("work_dps", WORK_DPS)
         wb.add_parameter("out_dps", OUT_DPS)
         wb.add_parameter("stages", 3)
-        wb.add_parameter("k_H", K_H_SELECTED)
+        wb.add_parameter("k_H_display_row", K_H_DISPLAY)
+        wb.add_parameter("kH_scan", bool(args.kh_scan))
         q0_50_str = fmt(mp.mpf(data["scales"]["q0_proton_85dps"]), 50)
         wb.add_parameter("q0", q0_50_str)
         wb.add_parameter("zero_fitting", True)
