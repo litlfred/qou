@@ -39,13 +39,12 @@ algebraic derivation gaps of Open F-Table rows **`F2`** and **`F6`**:
      `q⁴ (q² + 1)⁶ (tr_{M,4}(P_1))² = w¹⁰ (q⁴ + q² + 1)²`;
    - Exact `N32` bar-involution scaling `(tr_{M,4}(P_1)(qi))² = qi⁸ (tr_{M,4}(P_1)(q))²`
      (incompatible with `w(qi)^{28} = qi^{56} w(q)^{28}` at `k_R = 14`);
-   - Exact trapping strictly below `k = 12` on `1109978 ≤ 10⁶ q ≤ 1109979`:
-     `w¹² < (tr_{M,4}(P_1))² < w¹¹`, forcing `M(11) < M_Markov < M(12) < M(14) < M(15)` and
-     `25 * M_Markov < M(14)` (`25.84×` below `k_R = 14`) — retiring `Markov²` unconditionally
-     under EVERY bound that excludes `k ≤ 12`!
+   - Exact thresholds, for every `q > 1`, for `w¹² < (tr_{M,4}(P_1))²`, `(tr_{M,4}(P_1))² < w¹¹` and
+     `25 w¹⁴ < (tr_{M,4}(P_1))²` as polynomial inequalities in `q²`, each equivalent to one ordering
+     among `M(11)`, `M_Markov`, `M(12)`, `M(14)`.
 3. **`f2_bring_even_ceiling_retires_markov_12_15_and_locks_14_7`:**
-   Unifies the exact Bring ceiling (`∀ k, 0 < D_k ↔ k ≤ 15`), `+1.42 ppm` `D_15` knife-edge sign
-   flip vs `+4,466 ppm` `D_14` wide stability, exact even-rung ceiling (`∀ j, 0 < D_{2j} ↔ j ≤ 7`),
+   For `q > 1`, `0 < D_{n+1} ↔ (q² - 1) qⁿ < 1`. When `(q² - 1) q¹⁴ < 1 < (q² - 1) q¹⁵` this gives the
+   exact Bring ceiling (`∀ k, 0 < D_k ↔ k ≤ 15`), the exact even-rung ceiling (`∀ j, 0 < D_{2j} ↔ j ≤ 7`),
    complete algebraic retirement of `{Markov², 12, 15, ≥16}`, AND transparent `qou-qk25` parity
    reconciliation:
    - Gauge-consistent **Majorana bilinear half-rung doubling** (`Option A: M_4C = M_U > M_R`,
@@ -345,20 +344,20 @@ original `F2` rival candidate `M_R^{Markov²} = M_Z / (tr_{M,4}(P_1(q)))²` (whe
 2. **Exact `N32` Bar-Involution Scaling Defect:**
    For `(qi² + 1) * zbar = qi³`, `(typeBMarkovTraceP1 qi q zbar)² = qi⁸ * (typeBMarkovTraceP1 q qi z)²`
    (bar-weight `-8`, incompatible with `w(qi)^{28} = qi^{56} w(q)^{28}` at `k_R = 14`);
-3. **Exact Strict Trapping Below `k = 12` & `> 25×` Gap Below `k = 14`:**
-   On the proton-pin bracket `1109978 ≤ 10⁶ q ≤ 1109979`:
-   - `w¹² < (tr_{M,4}(P_1))² < w¹¹` and `25 * w¹⁴ < (tr_{M,4}(P_1))²`;
-   - For `0 < M_Z`, `M_Markov * (tr_{M,4}(P_1))² = M_Z`, and `M_k * w^k = M_Z` (`k = 11, 12, 14`):
-     **`M_11 < M_Markov < M_12 < M_14`** AND **`25 * M_Markov < M_14`**!
-   Hence `Markov²` sits at non-integer effective rung `11 < k_eff < 12` (`11.7740`), strictly below
-   `k = 12`, and is retired unconditionally by every lower bound excluding `k ≤ 12`. -/
+3. **Exact Thresholds:** for every `q > 1`, writing `T = tr_{M,4}(P_1)` and `w = q² - 1`,
+   - `w¹² < T² ↔ w² q⁴ (q² + 1)⁶ < (q⁴ + q² + 1)²`,
+   - `T² < w¹¹ ↔ (q⁴ + q² + 1)² < w q⁴ (q² + 1)⁶`,
+   - `25 w¹⁴ < T² ↔ 25 w⁴ q⁴ (q² + 1)⁶ < (q⁴ + q² + 1)²`;
+4. **Scale Orderings:** for `0 < M_Z`, `M_Markov T² = M_Z` and `M_k w^k = M_Z` (`k = 11, 12, 14`),
+   the three inequalities on `T²` are equivalent to `M_Markov < M_12`, `M_11 < M_Markov` and
+   `25 M_Markov < M_14` respectively, and `M_12 < M_14` when `q² < 2`. -/
 theorem f2_markov_sq_exact_algebraic_collapse_and_retirement_below_k12
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {q qi z zbar MZ MMark M11 M12 M14 : R}
     (hinv : q * qi = 1)
     (hz : (q ^ 2 + 1) * z = q ^ 3)
     (hzbar : (qi ^ 2 + 1) * zbar = qi ^ 3)
-    (hqlo : (1109978 : R) ≤ 10 ^ 6 * q) (hqhi : 10 ^ 6 * q ≤ 1109979)
+    (hq1 : 1 < q)
     (hMZ : 0 < MZ)
     (hMark : MMark * typeBMarkovTraceP1 q qi z ^ 2 = MZ)
     (hM11 : M11 * sweedlerStep q ^ 11 = MZ)
@@ -368,11 +367,16 @@ theorem f2_markov_sq_exact_algebraic_collapse_and_retirement_below_k12
     q ^ 4 * (q ^ 2 + 1) ^ 6 * typeBMarkovTraceP1 q qi z ^ 2 =
       sweedlerStep q ^ 10 * (q ^ 4 + q ^ 2 + 1) ^ 2 ∧
     typeBMarkovTraceP1 qi q zbar ^ 2 = qi ^ 8 * typeBMarkovTraceP1 q qi z ^ 2 ∧
-    sweedlerStep q ^ 12 < typeBMarkovTraceP1 q qi z ^ 2 ∧
-    typeBMarkovTraceP1 q qi z ^ 2 < sweedlerStep q ^ 11 ∧
-    25 * sweedlerStep q ^ 14 < typeBMarkovTraceP1 q qi z ^ 2 ∧
-    M11 < MMark ∧ MMark < M12 ∧ M12 < M14 ∧ 25 * MMark < M14 := by
-  have hq1 : (1 : R) < q := by linarith
+    (sweedlerStep q ^ 12 < typeBMarkovTraceP1 q qi z ^ 2 ↔
+      sweedlerStep q ^ 2 * (q ^ 4 * (q ^ 2 + 1) ^ 6) < (q ^ 4 + q ^ 2 + 1) ^ 2) ∧
+    (typeBMarkovTraceP1 q qi z ^ 2 < sweedlerStep q ^ 11 ↔
+      (q ^ 4 + q ^ 2 + 1) ^ 2 < sweedlerStep q * (q ^ 4 * (q ^ 2 + 1) ^ 6)) ∧
+    (25 * sweedlerStep q ^ 14 < typeBMarkovTraceP1 q qi z ^ 2 ↔
+      25 * sweedlerStep q ^ 4 * (q ^ 4 * (q ^ 2 + 1) ^ 6) < (q ^ 4 + q ^ 2 + 1) ^ 2) ∧
+    (M11 < MMark ↔ typeBMarkovTraceP1 q qi z ^ 2 < sweedlerStep q ^ 11) ∧
+    (MMark < M12 ↔ sweedlerStep q ^ 12 < typeBMarkovTraceP1 q qi z ^ 2) ∧
+    (25 * MMark < M14 ↔ 25 * sweedlerStep q ^ 14 < typeBMarkovTraceP1 q qi z ^ 2) ∧
+    (q ^ 2 < 2 → M12 < M14) := by
   have hq0 : (0 : R) < q := lt_trans zero_lt_one hq1
   have hqi0 : (0 : R) < qi := inv_pos_of_gt_one hinv hq1
   -- (1) Exact polynomial collapse of z * (z^2 - h*z - 1)
@@ -470,219 +474,63 @@ theorem f2_markov_sq_exact_algebraic_collapse_and_retirement_below_k12
     have hden_pos : 0 < q ^ 4 * (q ^ 2 + 1) ^ 6 :=
       mul_pos (pow_pos_of_pos hq0 4) (pow_pos_of_pos (by linarith only [hq2p, zero_lt_one (α := R)]) 6)
     exact cancel_pos_eq_left hden_pos hmul
-  -- (3) Tight 3-digit bracket 1232 <= 1000 * q^2 <= 1233 (and 232 <= 1000 * w <= 233)
-  have h1m_nn : (0 : R) ≤ 10 ^ 6 * q := by linarith only [hqlo]
-  have hq2_lo : (1232 : R) ≤ 1000 * q ^ 2 := by
-    have hsq : (1109978 : R) ^ 2 ≤ (10 ^ 6 * q) ^ 2 :=
-      pow_le_pow_of_le (by norm_num) hqlo 2
-    have hrew : (10 ^ 6 * q) ^ 2 = (10 ^ 9 : R) * (1000 * q ^ 2) := by ring
-    have hnum : (10 ^ 9 : R) * 1232 ≤ (1109978 : R) ^ 2 := by norm_num
-    rw [hrew] at hsq
-    have h1 : (10 ^ 9 : R) * 1232 ≤ (10 ^ 9 : R) * (1000 * q ^ 2) := le_trans hnum hsq
-    rcases le_or_gt (1232 : R) (1000 * q ^ 2) with hok | hbad
-    · exact hok
-    · have := mul_lt_mul_of_pos_left hbad (by norm_num : (0 : R) < 10 ^ 9)
-      linarith only [h1, this]
-  have hq2_hi : 1000 * q ^ 2 ≤ (1233 : R) := by
-    have hsq : (10 ^ 6 * q) ^ 2 ≤ (1109979 : R) ^ 2 :=
-      pow_le_pow_of_le h1m_nn hqhi 2
-    have hrew : (10 ^ 6 * q) ^ 2 = (10 ^ 9 : R) * (1000 * q ^ 2) := by ring
-    have hnum : (1109979 : R) ^ 2 ≤ (10 ^ 9 : R) * 1233 := by norm_num
-    rw [hrew] at hsq
-    have h1 : (10 ^ 9 : R) * (1000 * q ^ 2) ≤ (10 ^ 9 : R) * 1233 := le_trans hsq hnum
-    rcases le_or_gt (1000 * q ^ 2) (1233 : R) with hok | hbad
-    · exact hok
-    · have := mul_lt_mul_of_pos_left hbad (by norm_num : (0 : R) < 10 ^ 9)
-      linarith only [h1, this]
-  have hw_lo : (232 : R) ≤ 1000 * sweedlerStep q := by unfold sweedlerStep; linarith only [hq2_lo]
-  have hw_hi : 1000 * sweedlerStep q ≤ (233 : R) := by unfold sweedlerStep; linarith only [hq2_hi]
-  have hw_pos : 0 < sweedlerStep q := by linarith only [hw_lo]
-  have hw_lt1 : sweedlerStep q < 1 := by linarith only [hw_hi]
+  -- (3) Clearing the positive factor `q^4 (q^2 + 1)^6` and then `w^10`
   have hq2_pos : 0 < q ^ 2 := pow_pos_of_pos hq0 2
+  have hq2_gt1 : 1 < q ^ 2 := by
+    have h := mul_lt_mul_of_pos_right hq1 hq0
+    rw [sq]; linarith only [h, hq1]
+  have hw_pos : 0 < sweedlerStep q := by unfold sweedlerStep; linarith only [hq2_gt1]
   have hden_pos : 0 < q ^ 4 * (q ^ 2 + 1) ^ 6 :=
-    mul_pos (pow_pos_of_pos hq0 4) (pow_pos_of_pos (by linarith only [hq2_pos, zero_lt_one (α := R)]) 6)
+    mul_pos (pow_pos_of_pos hq0 4)
+      (pow_pos_of_pos (by linarith only [hq2_pos, zero_lt_one (α := R)]) 6)
   have hw10_pos : 0 < sweedlerStep q ^ 10 := pow_pos_of_pos hw_pos 10
-  -- Shared monotonicity bounds on X = 1000 * q^2 in [1232, 1233]
-  have hX_nn : (0 : R) ≤ 1000 * q ^ 2 := by linarith only [hq2_lo]
-  have hX2_lo : (1232 : R) ^ 2 ≤ (1000 * q ^ 2) ^ 2 := pow_le_pow_of_le (by norm_num) hq2_lo 2
-  have hX2_hi : (1000 * q ^ 2) ^ 2 ≤ (1233 : R) ^ 2 := pow_le_pow_of_le hX_nn hq2_hi 2
-  have hXp1_nn : (0 : R) ≤ 1000 * q ^ 2 + 1000 := by linarith only [hX_nn]
-  have hXp1_lo : (2232 : R) ^ 6 ≤ (1000 * q ^ 2 + 1000) ^ 6 :=
-    pow_le_pow_of_le (by norm_num) (by linarith only [hq2_lo]) 6
-  have hXp1_hi : (1000 * q ^ 2 + 1000) ^ 6 ≤ (2233 : R) ^ 6 :=
-    pow_le_pow_of_le hXp1_nn (by linarith only [hq2_hi]) 6
-  have hC_lo : (1232 : R) ^ 2 + 1232 * 1000 + 1000 ^ 2 ≤
-      (1000 * q ^ 2) ^ 2 + 1000 * (1000 * q ^ 2) + 1000 ^ 2 := by linarith only [hX2_lo, hq2_lo]
-  have hC_hi : (1000 * q ^ 2) ^ 2 + 1000 * (1000 * q ^ 2) + 1000 ^ 2 ≤
-      (1233 : R) ^ 2 + 1233 * 1000 + 1000 ^ 2 := by linarith only [hX2_hi, hq2_hi]
-  have hC2_lo : ((1232 : R) ^ 2 + 1232 * 1000 + 1000 ^ 2) ^ 2 ≤
-      ((1000 * q ^ 2) ^ 2 + 1000 * (1000 * q ^ 2) + 1000 ^ 2) ^ 2 :=
-    pow_le_pow_of_le (by norm_num) hC_lo 2
-  have hC2_hi : ((1000 * q ^ 2) ^ 2 + 1000 * (1000 * q ^ 2) + 1000 ^ 2) ^ 2 ≤
-      ((1233 : R) ^ 2 + 1233 * 1000 + 1000 ^ 2) ^ 2 := by
-    have hnn : (0 : R) ≤ (1000 * q ^ 2) ^ 2 + 1000 * (1000 * q ^ 2) + 1000 ^ 2 := by
-      linarith only [hC_lo]
-    exact pow_le_pow_of_le hnn hC_hi 2
-  -- Product upper/lower bounds for X^2 * (X + 1000)^6
-  have hD_lo : (1232 : R) ^ 2 * (2232 : R) ^ 6 ≤
-      (1000 * q ^ 2) ^ 2 * (1000 * q ^ 2 + 1000) ^ 6 :=
-    le_trans (mul_le_mul_of_nonneg_left hXp1_lo (by norm_num))
-      (mul_le_mul_of_nonneg_right hX2_lo (pow_nonneg_of_nonneg hXp1_nn 6))
-  have hD_hi : (1000 * q ^ 2) ^ 2 * (1000 * q ^ 2 + 1000) ^ 6 ≤
-      (1233 : R) ^ 2 * (2233 : R) ^ 6 :=
-    le_trans (mul_le_mul_of_nonneg_left hXp1_hi (pow_nonneg_of_nonneg hX_nn 2))
-      (mul_le_mul_of_nonneg_right hX2_hi (by norm_num))
-  have h1000w_nn : (0 : R) ≤ 1000 * sweedlerStep q := by linarith only [hw_lo]
-  -- (3a) w^12 < tr^2 <=> w^2 * q^4 * (q^2 + 1)^6 < (q^4 + q^2 + 1)^2
-  have hw12_lt : sweedlerStep q ^ 12 < typeBMarkovTraceP1 q qi z ^ 2 := by
-    have hw2_hi : (1000 * sweedlerStep q) ^ 2 ≤ (233 : R) ^ 2 :=
-      pow_le_pow_of_le h1000w_nn hw_hi 2
-    have hprod_hi :
-        (1000 * sweedlerStep q) ^ 2 * ((1000 * q ^ 2) ^ 2 * (1000 * q ^ 2 + 1000) ^ 6) ≤
-          (233 : R) ^ 2 * ((1233 : R) ^ 2 * (2233 : R) ^ 6) :=
-      le_trans (mul_le_mul_of_nonneg_left hD_hi (pow_nonneg_of_nonneg h1000w_nn 2))
-        (mul_le_mul_of_nonneg_right hw2_hi (by norm_num))
-    have hnum : (233 : R) ^ 2 * ((1233 : R) ^ 2 * (2233 : R) ^ 6) <
-        ((1232 : R) ^ 2 + 1232 * 1000 + 1000 ^ 2) ^ 2 * (1000 : R) ^ 6 := by norm_num
-    have hscL : (1000 : R) ^ 10 * (sweedlerStep q ^ 2 * (q ^ 4 * (q ^ 2 + 1) ^ 6)) =
-        (1000 * sweedlerStep q) ^ 2 * ((1000 * q ^ 2) ^ 2 * (1000 * q ^ 2 + 1000) ^ 6) := by ring
-    have hscR : (1000 : R) ^ 10 * (q ^ 4 + q ^ 2 + 1) ^ 2 =
-        ((1000 * q ^ 2) ^ 2 + 1000 * (1000 * q ^ 2) + 1000 ^ 2) ^ 2 * (1000 : R) ^ 6 := by ring
-    have h10 : (1000 : R) ^ 10 * (sweedlerStep q ^ 2 * (q ^ 4 * (q ^ 2 + 1) ^ 6)) <
-        (1000 : R) ^ 10 * (q ^ 4 + q ^ 2 + 1) ^ 2 := by
-      rw [hscL, hscR]
-      have hR_le : ((1232 : R) ^ 2 + 1232 * 1000 + 1000 ^ 2) ^ 2 * (1000 : R) ^ 6 ≤
-          ((1000 * q ^ 2) ^ 2 + 1000 * (1000 * q ^ 2) + 1000 ^ 2) ^ 2 * (1000 : R) ^ 6 :=
-        mul_le_mul_of_nonneg_right hC2_lo (by norm_num)
-      exact lt_of_le_of_lt hprod_hi (lt_of_lt_of_le hnum hR_le)
-    have hcore_lt : sweedlerStep q ^ 2 * (q ^ 4 * (q ^ 2 + 1) ^ 6) < (q ^ 4 + q ^ 2 + 1) ^ 2 :=
-      cancel_pos_left (by norm_num) h10
-    have hmul_lt : q ^ 4 * (q ^ 2 + 1) ^ 6 * sweedlerStep q ^ 12 <
-        q ^ 4 * (q ^ 2 + 1) ^ 6 * typeBMarkovTraceP1 q qi z ^ 2 := by
-      rw [htr_sq]
-      have : q ^ 4 * (q ^ 2 + 1) ^ 6 * sweedlerStep q ^ 12 =
-          sweedlerStep q ^ 10 * (sweedlerStep q ^ 2 * (q ^ 4 * (q ^ 2 + 1) ^ 6)) := by ring
-      rw [this]
-      exact mul_lt_mul_of_pos_left hcore_lt hw10_pos
-    exact cancel_pos_left hden_pos hmul_lt
-  -- (3b) tr^2 < w^11 <=> (q^4 + q^2 + 1)^2 < w * q^4 * (q^2 + 1)^6
-  have htr_lt_w11 : typeBMarkovTraceP1 q qi z ^ 2 < sweedlerStep q ^ 11 := by
-    have hprod_lo :
-        (232 : R) * ((1232 : R) ^ 2 * (2232 : R) ^ 6) ≤
-          (1000 * sweedlerStep q) * ((1000 * q ^ 2) ^ 2 * (1000 * q ^ 2 + 1000) ^ 6) :=
-      le_trans (mul_le_mul_of_nonneg_left hD_lo (by norm_num))
-        (mul_le_mul_of_nonneg_right hw_lo
-          (mul_nonneg (pow_nonneg_of_nonneg hX_nn 2) (pow_nonneg_of_nonneg hXp1_nn 6)))
-    have hnum : ((1233 : R) ^ 2 + 1233 * 1000 + 1000 ^ 2) ^ 2 * (1000 : R) ^ 5 <
-        (232 : R) * ((1232 : R) ^ 2 * (2232 : R) ^ 6) := by norm_num
-    have hscL : (1000 : R) ^ 9 * (q ^ 4 + q ^ 2 + 1) ^ 2 =
-        ((1000 * q ^ 2) ^ 2 + 1000 * (1000 * q ^ 2) + 1000 ^ 2) ^ 2 * (1000 : R) ^ 5 := by ring
-    have hscR : (1000 : R) ^ 9 * (sweedlerStep q * (q ^ 4 * (q ^ 2 + 1) ^ 6)) =
-        (1000 * sweedlerStep q) * ((1000 * q ^ 2) ^ 2 * (1000 * q ^ 2 + 1000) ^ 6) := by ring
-    have h9 : (1000 : R) ^ 9 * (q ^ 4 + q ^ 2 + 1) ^ 2 <
-        (1000 : R) ^ 9 * (sweedlerStep q * (q ^ 4 * (q ^ 2 + 1) ^ 6)) := by
-      rw [hscL, hscR]
-      have hL_le : ((1000 * q ^ 2) ^ 2 + 1000 * (1000 * q ^ 2) + 1000 ^ 2) ^ 2 * (1000 : R) ^ 5 ≤
-          ((1233 : R) ^ 2 + 1233 * 1000 + 1000 ^ 2) ^ 2 * (1000 : R) ^ 5 :=
-        mul_le_mul_of_nonneg_right hC2_hi (by norm_num)
-      exact lt_of_le_of_lt hL_le (lt_of_lt_of_le hnum hprod_lo)
-    have hcore_lt : (q ^ 4 + q ^ 2 + 1) ^ 2 < sweedlerStep q * (q ^ 4 * (q ^ 2 + 1) ^ 6) :=
-      cancel_pos_left (by norm_num) h9
-    have hmul_lt : q ^ 4 * (q ^ 2 + 1) ^ 6 * typeBMarkovTraceP1 q qi z ^ 2 <
-        q ^ 4 * (q ^ 2 + 1) ^ 6 * sweedlerStep q ^ 11 := by
-      rw [htr_sq]
-      have : q ^ 4 * (q ^ 2 + 1) ^ 6 * sweedlerStep q ^ 11 =
-          sweedlerStep q ^ 10 * (sweedlerStep q * (q ^ 4 * (q ^ 2 + 1) ^ 6)) := by ring
-      rw [this]
-      exact mul_lt_mul_of_pos_left hcore_lt hw10_pos
-    exact cancel_pos_left hden_pos hmul_lt
-  -- (3c) 25 * w^14 < tr^2 <=> 25 * w^4 * q^4 * (q^2 + 1)^6 < (q^4 + q^2 + 1)^2
-  have h25_w14_lt : 25 * sweedlerStep q ^ 14 < typeBMarkovTraceP1 q qi z ^ 2 := by
-    have hw4_hi : (1000 * sweedlerStep q) ^ 4 ≤ (233 : R) ^ 4 :=
-      pow_le_pow_of_le h1000w_nn hw_hi 4
-    have hprod_hi :
-        (1000 * sweedlerStep q) ^ 4 * ((1000 * q ^ 2) ^ 2 * (1000 * q ^ 2 + 1000) ^ 6) ≤
-          (233 : R) ^ 4 * ((1233 : R) ^ 2 * (2233 : R) ^ 6) :=
-      le_trans (mul_le_mul_of_nonneg_left hD_hi (pow_nonneg_of_nonneg h1000w_nn 4))
-        (mul_le_mul_of_nonneg_right hw4_hi (by norm_num))
-    have hnum : 25 * ((233 : R) ^ 4 * ((1233 : R) ^ 2 * (2233 : R) ^ 6)) <
-        ((1232 : R) ^ 2 + 1232 * 1000 + 1000 ^ 2) ^ 2 * (1000 : R) ^ 8 := by norm_num
-    have hscL : (1000 : R) ^ 12 * (25 * sweedlerStep q ^ 4 * (q ^ 4 * (q ^ 2 + 1) ^ 6)) =
-        25 * ((1000 * sweedlerStep q) ^ 4 * ((1000 * q ^ 2) ^ 2 * (1000 * q ^ 2 + 1000) ^ 6)) := by
-      ring
-    have hscR : (1000 : R) ^ 12 * (q ^ 4 + q ^ 2 + 1) ^ 2 =
-        ((1000 * q ^ 2) ^ 2 + 1000 * (1000 * q ^ 2) + 1000 ^ 2) ^ 2 * (1000 : R) ^ 8 := by ring
-    have h12 : (1000 : R) ^ 12 * (25 * sweedlerStep q ^ 4 * (q ^ 4 * (q ^ 2 + 1) ^ 6)) <
-        (1000 : R) ^ 12 * (q ^ 4 + q ^ 2 + 1) ^ 2 := by
-      rw [hscL, hscR]
-      have h25_le := mul_le_mul_of_nonneg_left hprod_hi (by norm_num : (0 : R) ≤ 25)
-      have hR_le : ((1232 : R) ^ 2 + 1232 * 1000 + 1000 ^ 2) ^ 2 * (1000 : R) ^ 8 ≤
-          ((1000 * q ^ 2) ^ 2 + 1000 * (1000 * q ^ 2) + 1000 ^ 2) ^ 2 * (1000 : R) ^ 8 :=
-        mul_le_mul_of_nonneg_right hC2_lo (by norm_num)
-      exact lt_of_le_of_lt h25_le (lt_of_lt_of_le hnum hR_le)
-    have hcore_lt : 25 * sweedlerStep q ^ 4 * (q ^ 4 * (q ^ 2 + 1) ^ 6) < (q ^ 4 + q ^ 2 + 1) ^ 2 :=
-      cancel_pos_left (by norm_num) h12
-    have hmul_lt : q ^ 4 * (q ^ 2 + 1) ^ 6 * (25 * sweedlerStep q ^ 14) <
-        q ^ 4 * (q ^ 2 + 1) ^ 6 * typeBMarkovTraceP1 q qi z ^ 2 := by
-      rw [htr_sq]
-      have : q ^ 4 * (q ^ 2 + 1) ^ 6 * (25 * sweedlerStep q ^ 14) =
-          sweedlerStep q ^ 10 * (25 * sweedlerStep q ^ 4 * (q ^ 4 * (q ^ 2 + 1) ^ 6)) := by ring
-      rw [this]
-      exact mul_lt_mul_of_pos_left hcore_lt hw10_pos
-    exact cancel_pos_left hden_pos hmul_lt
-  -- (4) Mass-scale ordering M11 < MMark < M12 < M14 and 25 * MMark < M14
-  have htr_pos : 0 < typeBMarkovTraceP1 q qi z ^ 2 :=
-    lt_trans (pow_pos_of_pos hw_pos 12) hw12_lt
-  have hMMark_pos : 0 < MMark := by
-    rcases le_or_gt MMark 0 with hle | hp
-    · have := mul_nonpos_of_nonpos_of_nonneg hle (le_of_lt htr_pos); linarith only [hMark, hMZ, this]
-    · exact hp
-  have hM12_pos : 0 < M12 := by
-    have hw12p := pow_pos_of_pos hw_pos 12
-    rcases le_or_gt M12 0 with hle | hp
-    · have := mul_nonpos_of_nonpos_of_nonneg hle (le_of_lt hw12p); linarith only [hM12, hMZ, this]
-    · exact hp
-  have hM14_pos : 0 < M14 := by
-    have hw14p := pow_pos_of_pos hw_pos 14
-    rcases le_or_gt M14 0 with hle | hp
-    · have := mul_nonpos_of_nonpos_of_nonneg hle (le_of_lt hw14p); linarith only [hM14, hMZ, this]
-    · exact hp
-  have h11_lt_M : M11 < MMark := by
-    have hmul : MMark * typeBMarkovTraceP1 q qi z ^ 2 < MMark * sweedlerStep q ^ 11 :=
-      mul_lt_mul_of_pos_left htr_lt_w11 hMMark_pos
-    rw [hMark, ← hM11] at hmul
-    exact cancel_pos_left (pow_pos_of_pos hw_pos 11) (by linarith)
-  have hM_lt_12 : MMark < M12 := by
-    have hmul : M12 * sweedlerStep q ^ 12 < M12 * typeBMarkovTraceP1 q qi z ^ 2 :=
-      mul_lt_mul_of_pos_left hw12_lt hM12_pos
-    rw [hM12, ← hMark] at hmul
-    exact cancel_pos_left htr_pos (by linarith)
-  have h12_lt_14 : M12 < M14 := by
-    have hw14_lt_12 : sweedlerStep q ^ 14 < sweedlerStep q ^ 12 :=
-      pow_strict_anti_of_unit hw_pos hw_lt1 (by omega)
-    have hmul : M14 * sweedlerStep q ^ 14 < M14 * sweedlerStep q ^ 12 :=
-      mul_lt_mul_of_pos_left hw14_lt_12 hM14_pos
-    rw [hM14, ← hM12] at hmul
-    exact cancel_pos_left (pow_pos_of_pos hw_pos 12) (by linarith)
-  have h25_lt : 25 * MMark < M14 := by
-    have hmul : M14 * (25 * sweedlerStep q ^ 14) < M14 * typeBMarkovTraceP1 q qi z ^ 2 :=
-      mul_lt_mul_of_pos_left h25_w14_lt hM14_pos
-    have hL : M14 * (25 * sweedlerStep q ^ 14) = 25 * MZ := by
-      calc
-        M14 * (25 * sweedlerStep q ^ 14) = 25 * (M14 * sweedlerStep q ^ 14) := by ring
-        _ = 25 * MZ := by rw [hM14]
-    rw [hL, ← hMark] at hmul
-    exact cancel_pos_left htr_pos (by linarith)
-  exact ⟨hcore, htr_sq, hbar_sq, hw12_lt, htr_lt_w11, h25_w14_lt,
-    h11_lt_M, hM_lt_12, h12_lt_14, h25_lt⟩
+  have h12 : sweedlerStep q ^ 12 < typeBMarkovTraceP1 q qi z ^ 2 ↔
+      sweedlerStep q ^ 2 * (q ^ 4 * (q ^ 2 + 1) ^ 6) < (q ^ 4 + q ^ 2 + 1) ^ 2 := by
+    rw [← mul_lt_mul_iff_right₀ hden_pos, htr_sq,
+      show q ^ 4 * (q ^ 2 + 1) ^ 6 * sweedlerStep q ^ 12 =
+        sweedlerStep q ^ 10 * (sweedlerStep q ^ 2 * (q ^ 4 * (q ^ 2 + 1) ^ 6)) by ring,
+      mul_lt_mul_iff_right₀ hw10_pos]
+  have h11 : typeBMarkovTraceP1 q qi z ^ 2 < sweedlerStep q ^ 11 ↔
+      (q ^ 4 + q ^ 2 + 1) ^ 2 < sweedlerStep q * (q ^ 4 * (q ^ 2 + 1) ^ 6) := by
+    rw [← mul_lt_mul_iff_right₀ hden_pos, htr_sq,
+      show q ^ 4 * (q ^ 2 + 1) ^ 6 * sweedlerStep q ^ 11 =
+        sweedlerStep q ^ 10 * (sweedlerStep q * (q ^ 4 * (q ^ 2 + 1) ^ 6)) by ring,
+      mul_lt_mul_iff_right₀ hw10_pos]
+  have h14 : 25 * sweedlerStep q ^ 14 < typeBMarkovTraceP1 q qi z ^ 2 ↔
+      25 * sweedlerStep q ^ 4 * (q ^ 4 * (q ^ 2 + 1) ^ 6) < (q ^ 4 + q ^ 2 + 1) ^ 2 := by
+    rw [← mul_lt_mul_iff_right₀ hden_pos, htr_sq,
+      show q ^ 4 * (q ^ 2 + 1) ^ 6 * (25 * sweedlerStep q ^ 14) =
+        sweedlerStep q ^ 10 * (25 * sweedlerStep q ^ 4 * (q ^ 4 * (q ^ 2 + 1) ^ 6)) by ring,
+      mul_lt_mul_iff_right₀ hw10_pos]
+  -- (4) Two scales `A a = B b = M_Z > 0` with `a, b > 0` are ordered oppositely to `a, b`
+  have htr_pos : 0 < typeBMarkovTraceP1 q qi z ^ 2 := by
+    have hC : 0 < (q ^ 4 + q ^ 2 + 1) ^ 2 :=
+      pow_pos_of_pos (by linarith only [pow_pos_of_pos hq0 4, hq2_pos]) 2
+    have h := mul_pos hw10_pos hC
+    rw [← htr_sq] at h
+    exact (pos_iff_pos_of_mul_pos h).mp hden_pos
+  have hord : ∀ A B a b : R, 0 < a → 0 < b → A * a = MZ → B * b = MZ → (A < B ↔ b < a) := by
+    intro A B a b ha hb hA hB
+    have hBpos : 0 < B := (pos_iff_pos_of_mul_pos (by rw [hB]; exact hMZ)).mpr hb
+    rw [← mul_lt_mul_iff_left₀ ha, hA, ← hB, mul_lt_mul_iff_right₀ hBpos]
+  refine ⟨hcore, htr_sq, hbar_sq, h12, h11, h14,
+    hord _ _ _ _ (pow_pos_of_pos hw_pos 11) htr_pos hM11 hMark,
+    hord _ _ _ _ htr_pos (pow_pos_of_pos hw_pos 12) hMark hM12, ?_, fun hq2 => ?_⟩
+  · have hM14pos : 0 < M14 :=
+      (pos_iff_pos_of_mul_pos (by rw [hM14]; exact hMZ)).mpr (pow_pos_of_pos hw_pos 14)
+    rw [← mul_lt_mul_iff_left₀ htr_pos, mul_assoc, hMark, ← hM14,
+      show 25 * (M14 * sweedlerStep q ^ 14) = M14 * (25 * sweedlerStep q ^ 14) by ring,
+      mul_lt_mul_iff_right₀ hM14pos]
+  · refine (hord _ _ _ _ (pow_pos_of_pos hw_pos 12) (pow_pos_of_pos hw_pos 14) hM12 hM14).mpr ?_
+    exact pow_strict_anti_of_unit hw_pos (by unfold sweedlerStep; linarith only [hq2]) (by omega)
 
 /-- **Theorem 3 (`f2_bring_even_ceiling_retires_markov_12_15_and_locks_14_7`):**
-Complete genus-4 Bring ceiling, knife-edge `D_15` vs wide `D_14` separation, maximal even rung
-uniqueness `(k_4C, k_R) = (7, 14)`, and honest `qou-qk25` parity reconciliation:
-1. On `1109978 ≤ 10⁶ q ≤ 1109979`: `∀ k, 0 < D_k(q, qi) ↔ k ≤ 15` (`D_14 > 0`, `D_15 > 0`, `D_16 < 0`),
-   and `∀ j, 0 < D_{2j}(q, qi) ↔ j ≤ 7`;
-2. Exact stability contrast: `D_14(1114/1000) > 0` (`+4,466 ppm` safe margin) whereas `D_15` flips
-   sign inside a `1 ppm` bracket (`D_15(1109979/10⁶) > 0 > D_15(1109980/10⁶)`);
+Complete genus-4 Bring ceiling, maximal even rung uniqueness `(k_4C, k_R) = (7, 14)`, and honest
+`qou-qk25` parity reconciliation, for `1 < q` with `(q² - 1) q¹⁴ < 1 < (q² - 1) q¹⁵`:
+1. `∀ k, 0 < D_k(q, qi) ↔ k ≤ 15` (`D_14 > 0`, `D_15 > 0`, `D_16 < 0`), and
+   `∀ j, 0 < D_{2j}(q, qi) ↔ j ≤ 7`;
+2. The two hypotheses are exactly the signs of `D_15` and `D_16`: `0 < D_{n+1} ↔ (q² - 1) qⁿ < 1`
+   for every `n`;
 3. Unique maximal even pole-safe rung:
    `(∃ j, k = 2 * j) ∧ 0 < D_k ∧ (∀ j, 0 < D_{2j} → 2 * j ≤ k) ↔ k = 14`;
 4. **Honest `qou-qk25` Parity Reconciliation:**
@@ -694,71 +542,21 @@ uniqueness `(k_4C, k_R) = (7, 14)`, and honest `qou-qk25` parity reconciliation:
 theorem f2_bring_even_ceiling_retires_markov_12_15_and_locks_14_7
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {q qi : R} (hinv : q * qi = 1)
-    (hqlo : (1109978 : R) ≤ 10 ^ 6 * q) (hqhi : 10 ^ 6 * q ≤ 1109979) :
+    (hq1 : 1 < q) (h15 : (q ^ 2 - 1) * q ^ 14 < 1) (h16 : 1 < (q ^ 2 - 1) * q ^ 15) :
     (0 < bringDenom q qi 14 ∧ 0 < bringDenom q qi 15 ∧ bringDenom q qi 16 < 0) ∧
     (∀ k : ℕ, 0 < bringDenom q qi k ↔ k ≤ 15) ∧
     (∀ j : ℕ, 0 < bringDenom q qi (2 * j) ↔ j ≤ 7) ∧
     (∀ k : ℕ, ((∃ j : ℕ, k = 2 * j) ∧ 0 < bringDenom q qi k ∧
       (∀ j : ℕ, 0 < bringDenom q qi (2 * j) → 2 * j ≤ k)) ↔ k = 14) ∧
-    (∀ q1 qi1 : R, q1 * qi1 = 1 → (1000 : R) * q1 = 1114 → 0 < bringDenom q1 qi1 14) ∧
-    (∀ q2 qi2 : R, q2 * qi2 = 1 → (10 : R) ^ 6 * q2 = 1109980 → bringDenom q2 qi2 15 < 0) ∧
+    (∀ n : ℕ, 0 < bringDenom q qi (n + 1) ↔ (q ^ 2 - 1) * q ^ n < 1) ∧
     (∀ (MZ AR MR : R) (m : ℕ), 0 < MZ →
       AR * sweedlerStep q ^ m = MZ → MR * MZ = AR ^ 2 →
       MR * sweedlerStep q ^ (2 * m) = MZ) ∧
     (∀ MZ MR M4C : R, 0 < MZ → MZ < MR → 0 < M4C → M4C ^ 2 = MZ * MR → M4C < MR) := by
-  have hq1 : (1 : R) < q := by linarith
-  have h1m_nn : (0 : R) ≤ 10 ^ 6 * q := by linarith
-  have hscaled : ∀ (r ri M : R) (n : ℕ), r * ri = 1 →
-      M ^ (n + 2) * bringDenom r ri (n + 1) =
-        M ^ (n + 2) - (M * r) ^ n * ((M * r) ^ 2 - M ^ 2) := by
-    intro r ri M n hr
-    unfold bringDenom
-    have hfac : 1 - (r - ri) * r ^ (n + 1) = 1 - (r ^ 2 - 1) * r ^ n := by
-      rw [pow_succ]; linear_combination r ^ n * hr
-    rw [hfac]
-    have hM : M ^ (n + 2) = M ^ n * M ^ 2 := by rw [pow_add]
-    rw [hM, mul_pow, mul_pow]
-    ring
-  -- D_15 > 0 on q <= 1109979 / 10^6
-  have hD15_pos : 0 < bringDenom q qi 15 := by
-    have hsc : ((10 : R) ^ 6) ^ 16 * bringDenom q qi 15 =
-        ((10 : R) ^ 6) ^ 16 - (10 ^ 6 * q) ^ 14 * ((10 ^ 6 * q) ^ 2 - ((10 : R) ^ 6) ^ 2) :=
-      hscaled q qi (10 ^ 6) 14 hinv
-    have hp14 : (10 ^ 6 * q) ^ 14 ≤ (1109979 : R) ^ 14 := pow_le_pow_of_le h1m_nn hqhi 14
-    have hp2 : (10 ^ 6 * q) ^ 2 - ((10 : R) ^ 6) ^ 2 ≤ (1109979 : R) ^ 2 - ((10 : R) ^ 6) ^ 2 := by
-      have hsq : (10 ^ 6 * q) ^ 2 ≤ (1109979 : R) ^ 2 := pow_le_pow_of_le h1m_nn hqhi 2
-      linarith only [hsq]
-    have hnn14 : (0 : R) ≤ (10 ^ 6 * q) ^ 14 := pow_nonneg_of_nonneg h1m_nn 14
-    have hprod : (10 ^ 6 * q) ^ 14 * ((10 ^ 6 * q) ^ 2 - ((10 : R) ^ 6) ^ 2) ≤
-        (1109979 : R) ^ 14 * ((1109979 : R) ^ 2 - ((10 : R) ^ 6) ^ 2) :=
-      le_trans (mul_le_mul_of_nonneg_left hp2 hnn14)
-        (mul_le_mul_of_nonneg_right hp14 (by norm_num))
-    have hnum : (1109979 : R) ^ 14 * ((1109979 : R) ^ 2 - ((10 : R) ^ 6) ^ 2) <
-        ((10 : R) ^ 6) ^ 16 := by norm_num
-    have hmul : (0 : R) < ((10 : R) ^ 6) ^ 16 * bringDenom q qi 15 := by
-      rw [hsc]; linarith only [hprod, hnum]
-    exact cancel_pos_left (c := ((10 : R) ^ 6) ^ 16) (by norm_num) (by linarith only [hmul] :
-      ((10 : R) ^ 6) ^ 16 * 0 < ((10 : R) ^ 6) ^ 16 * bringDenom q qi 15)
-  -- D_16 < 0 on 1109978 / 10^6 <= q
-  have hD16_neg : bringDenom q qi 16 < 0 := by
-    have hsc : ((10 : R) ^ 6) ^ 17 * bringDenom q qi 16 =
-        ((10 : R) ^ 6) ^ 17 - (10 ^ 6 * q) ^ 15 * ((10 ^ 6 * q) ^ 2 - ((10 : R) ^ 6) ^ 2) :=
-      hscaled q qi (10 ^ 6) 15 hinv
-    have hp15 : (1109978 : R) ^ 15 ≤ (10 ^ 6 * q) ^ 15 := pow_le_pow_of_le (by norm_num) hqlo 15
-    have hp2 : (1109978 : R) ^ 2 - ((10 : R) ^ 6) ^ 2 ≤ (10 ^ 6 * q) ^ 2 - ((10 : R) ^ 6) ^ 2 := by
-      have hsq : (1109978 : R) ^ 2 ≤ (10 ^ 6 * q) ^ 2 := pow_le_pow_of_le (by norm_num) hqlo 2
-      linarith only [hsq]
-    have hnn15 : (0 : R) ≤ (10 ^ 6 * q) ^ 15 := pow_nonneg_of_nonneg h1m_nn 15
-    have hprod : (1109978 : R) ^ 15 * ((1109978 : R) ^ 2 - ((10 : R) ^ 6) ^ 2) ≤
-        (10 ^ 6 * q) ^ 15 * ((10 ^ 6 * q) ^ 2 - ((10 : R) ^ 6) ^ 2) :=
-      le_trans (mul_le_mul_of_nonneg_right hp15 (by norm_num))
-        (mul_le_mul_of_nonneg_left hp2 hnn15)
-    have hnum : ((10 : R) ^ 6) ^ 17 <
-        (1109978 : R) ^ 15 * ((1109978 : R) ^ 2 - ((10 : R) ^ 6) ^ 2) := by norm_num
-    have hmul : ((10 : R) ^ 6) ^ 17 * bringDenom q qi 16 < 0 := by
-      rw [hsc]; linarith only [hprod, hnum]
-    exact cancel_pos_left (c := ((10 : R) ^ 6) ^ 17) (by norm_num) (by linarith only [hmul] :
-      ((10 : R) ^ 6) ^ 17 * bringDenom q qi 16 < ((10 : R) ^ 6) ^ 17 * 0)
+  have hD : ∀ n : ℕ, bringDenom q qi (n + 1) = 1 - (q ^ 2 - 1) * q ^ n := fun n => by
+    unfold bringDenom; rw [pow_succ]; linear_combination q ^ n * hinv
+  have hD15_pos : 0 < bringDenom q qi 15 := by rw [hD 14]; exact sub_pos.mpr h15
+  have hD16_neg : bringDenom q qi 16 < 0 := by rw [hD 15]; exact sub_neg.mpr h16
   have hh0 : 0 < q - qi := h_pos_of_gt_one hinv hq1
   have hanti : ∀ {a b : ℕ}, a ≤ b → bringDenom q qi b ≤ bringDenom q qi a := by
     intro a b hab
@@ -791,32 +589,6 @@ theorem f2_bring_even_ceiling_retires_markov_12_15_and_locks_14_7
       intro j hj
       have hj7 : j ≤ 7 := (heven_ceil j).mp hj
       omega
-  have hD14_wide : ∀ q1 qi1 : R, q1 * qi1 = 1 → (1000 : R) * q1 = 1114 →
-      0 < bringDenom q1 qi1 14 := by
-    intro q1 qi1 h1 hq1114
-    have hsc : (1000 : R) ^ 15 * bringDenom q1 qi1 14 =
-        (1000 : R) ^ 15 - (1000 * q1) ^ 13 * ((1000 * q1) ^ 2 - (1000 : R) ^ 2) :=
-      hscaled q1 qi1 1000 13 h1
-    rw [hq1114] at hsc
-    have hnum : (1114 : R) ^ 13 * ((1114 : R) ^ 2 - (1000 : R) ^ 2) < (1000 : R) ^ 15 := by
-      norm_num
-    have hmul : (0 : R) < (1000 : R) ^ 15 * bringDenom q1 qi1 14 := by
-      rw [hsc]; linarith only [hnum]
-    exact cancel_pos_left (c := (1000 : R) ^ 15) (by norm_num) (by linarith only [hmul] :
-      (1000 : R) ^ 15 * 0 < (1000 : R) ^ 15 * bringDenom q1 qi1 14)
-  have hD15_flip : ∀ q2 qi2 : R, q2 * qi2 = 1 → (10 : R) ^ 6 * q2 = 1109980 →
-      bringDenom q2 qi2 15 < 0 := by
-    intro q2 qi2 h2 hq2
-    have hsc : ((10 : R) ^ 6) ^ 16 * bringDenom q2 qi2 15 =
-        ((10 : R) ^ 6) ^ 16 - (10 ^ 6 * q2) ^ 14 * ((10 ^ 6 * q2) ^ 2 - ((10 : R) ^ 6) ^ 2) :=
-      hscaled q2 qi2 (10 ^ 6) 14 h2
-    rw [hq2] at hsc
-    have hnum : ((10 : R) ^ 6) ^ 16 <
-        (1109980 : R) ^ 14 * ((1109980 : R) ^ 2 - ((10 : R) ^ 6) ^ 2) := by norm_num
-    have hmul : ((10 : R) ^ 6) ^ 16 * bringDenom q2 qi2 15 < 0 := by
-      rw [hsc]; linarith only [hnum]
-    exact cancel_pos_left (c := ((10 : R) ^ 6) ^ 16) (by norm_num) (by linarith only [hmul] :
-      ((10 : R) ^ 6) ^ 16 * bringDenom q2 qi2 15 < ((10 : R) ^ 6) ^ 16 * 0)
   have hbil : ∀ (MZ AR MR : R) (m : ℕ), 0 < MZ →
       AR * sweedlerStep q ^ m = MZ → MR * MZ = AR ^ 2 →
       MR * sweedlerStep q ^ (2 * m) = MZ := by
@@ -842,7 +614,7 @@ theorem f2_bring_even_ceiling_retires_markov_12_15_and_locks_14_7
     · have : MR ^ 2 ≤ M4C ^ 2 := pow_le_pow_of_le (le_of_lt hMR) hge 2
       linarith
   exact ⟨⟨hD14_pos, hD15_pos, hD16_neg⟩, hceil, heven_ceil, huniq14,
-    hD14_wide, hD15_flip, hbil, hgm_conflict⟩
+    fun n => by rw [hD n, sub_pos], hbil, hgm_conflict⟩
 
 end Pillar1_F2
 
@@ -1350,8 +1122,9 @@ structure F2F6SeesawCeilingAndMultipletPremise
   hinv : q * qi = 1
   hz : (q ^ 2 + 1) * z = q ^ 3
   hzbar : (qi ^ 2 + 1) * zbar = qi ^ 3
-  hqlo : (1109978 : R) ≤ 10 ^ 6 * q
-  hqhi : 10 ^ 6 * q ≤ 1109979
+  hq1 : 1 < q
+  bring_rung15 : (q ^ 2 - 1) * q ^ 14 < 1
+  bring_rung16 : 1 < (q ^ 2 - 1) * q ^ 15
   hMZ : 0 < MZ
   half_rung_amp : AR * sweedlerStep q ^ m = MZ
   majorana_bilinear : MR * MZ = AR ^ 2
@@ -1370,8 +1143,9 @@ structure F2F6SeesawCeilingAndMultipletPremise
 /-- **Theorem 9 (`f2_f6_seesaw_ceiling_and_multiplet_uniqueness_capstone`):**
 Unified `F2 + F6` `§3b-cond` master theorem over `F2F6SeesawCeilingAndMultipletPremise`:
 1. Uniquely locks **`k_R = 14`** (`m = 7`, even via gauge-consistent Majorana bilinear doubling
-   with ZERO appeal to withdrawn `F19` geometric mean), strictly retiring `Markov²`
-   (`M_11 < M_Markov < M_12 < M_R` and `25 * M_Markov < M_R`), `k = 12`, `k = 15`, and all `k ≥ 16`,
+   with ZERO appeal to withdrawn `F19` geometric mean), excluding `k = 12`, `k = 15` and all `k ≥ 16`,
+   with `M_12 < M_R`, and with the position of `Markov²` relative to `M_11`, `M_12` and `M_R` given
+   by exact polynomial inequalities in `q²`,
    with strict Bring Hankel concavity `D_14 · D_16 < D_15²`;
 2. Uniquely locks **`(N_H, N_Φ, N_χ, N_Δ) = (1, 1, 1, 0)`** across all of `ℕ⁴`, simultaneously
    achieving exact custodial `ρ_tree = 1` (`v_Δ = 0`), minimal Goldstone saturation (`4 = 3 + 1`),
@@ -1386,15 +1160,20 @@ theorem f2_f6_seesaw_ceiling_and_multiplet_uniqueness_capstone
     (kR = 14 ∧ m = 7) ∧
     (0 < bringDenom q qi 14 ∧ 0 < bringDenom q qi 15 ∧ bringDenom q qi 16 < 0 ∧
       bringDenom q qi 14 * bringDenom q qi 16 < bringDenom q qi 15 ^ 2) ∧
-    (M11 < MMark ∧ MMark < M12 ∧ M12 < MR ∧ 25 * MMark < MR) ∧
+    ((M11 < MMark ↔ (q ^ 4 + q ^ 2 + 1) ^ 2 < sweedlerStep q * (q ^ 4 * (q ^ 2 + 1) ^ 6)) ∧
+      (MMark < M12 ↔ sweedlerStep q ^ 2 * (q ^ 4 * (q ^ 2 + 1) ^ 6) < (q ^ 4 + q ^ 2 + 1) ^ 2) ∧
+      (25 * MMark < MR ↔
+        25 * sweedlerStep q ^ 4 * (q ^ 4 * (q ^ 2 + 1) ^ 6) < (q ^ 4 + q ^ 2 + 1) ^ 2) ∧
+      M12 < MR) ∧
     (NH = 1 ∧ NPhi = 1 ∧ Nchi = 1 ∧ NDel = 0) ∧
     (lr2L_BL_BL (Nchi : R) (NDel : R) = 69 ∧
       lr2L_2_2_eff (NPhi : R) (Nchi : R) (NDel : R) = 158 ∧
       lrB2 (3 : R) (NPhi : R) (Nchi : R) (NDel : R) = -85) := by
-  have hq1 : (1 : R) < q := by linarith [P.hqlo]
-  have hf2 := f2_bring_even_ceiling_retires_markov_12_15_and_locks_14_7 P.hinv P.hqlo P.hqhi
+  have hq1 : (1 : R) < q := P.hq1
+  have hf2 := f2_bring_even_ceiling_retires_markov_12_15_and_locks_14_7 P.hinv hq1
+    P.bring_rung15 P.bring_rung16
   have h2m_lock : MR * sweedlerStep q ^ (2 * m) = MZ :=
-    hf2.2.2.2.2.2.2.1 MZ AR MR m P.hMZ P.half_rung_amp P.majorana_bilinear
+    hf2.2.2.2.2.2.1 MZ AR MR m P.hMZ P.half_rung_amp P.majorana_bilinear
   -- Prove kR = 2 * m from strict anti-monotonicity of w^k on 0 < w < 1
   have hw0 : 0 < sweedlerStep q := by
     unfold sweedlerStep
@@ -1402,16 +1181,14 @@ theorem f2_f6_seesaw_ceiling_and_multiplet_uniqueness_capstone
     have h1 : 1 * q < q * q := mul_lt_mul_of_pos_right hq1 hq0
     have hsq : 1 < q ^ 2 := by rw [sq]; linarith only [hq1, h1]
     linarith only [hsq]
-  have hw1 : sweedlerStep q < 1 := by
-    unfold sweedlerStep
-    have h1m_nn : (0 : R) ≤ 10 ^ 6 * q := by linarith only [P.hqlo]
-    have hsq : (10 ^ 6 * q) ^ 2 ≤ (1109979 : R) ^ 2 := pow_le_pow_of_le h1m_nn P.hqhi 2
-    have hrew : (10 ^ 6 * q) ^ 2 = ((10 : R) ^ 6) ^ 2 * q ^ 2 := by ring
-    have hnum : (1109979 : R) ^ 2 < ((10 : R) ^ 6) ^ 2 * 2 := by norm_num
-    rw [hrew] at hsq
-    have hlt2 : q ^ 2 < 2 := cancel_pos_left (c := ((10 : R) ^ 6) ^ 2) (by norm_num)
-      (lt_of_le_of_lt hsq hnum)
-    linarith only [hlt2]
+  have hq2_lt2 : q ^ 2 < 2 := by
+    have h14 : 1 ≤ q ^ 14 := by
+      have := pow_mono_of_ge_one (le_of_lt hq1) (Nat.zero_le 14)
+      simpa using this
+    have hw0' : 0 < q ^ 2 - 1 := hw0
+    have := mul_le_mul_of_nonneg_left h14 (le_of_lt hw0')
+    linarith only [this, P.bring_rung15]
+  have hw1 : sweedlerStep q < 1 := by unfold sweedlerStep; linarith only [hq2_lt2]
   have hMR_pos : 0 < MR := by
     have hwk := pow_pos_of_pos hw0 kR
     rcases le_or_gt MR 0 with hle | hp
@@ -1433,41 +1210,28 @@ theorem f2_f6_seesaw_ceiling_and_multiplet_uniqueness_capstone
   have hm7 : m = 7 := by omega
   have hMR14 : MR * sweedlerStep q ^ 14 = MZ := by rw [← hkR14]; exact P.rung_lock
   have hmark := f2_markov_sq_exact_algebraic_collapse_and_retirement_below_k12
-    P.hinv P.hz P.hzbar P.hqlo P.hqhi P.hMZ P.markov_lock P.rung11_lock P.rung12_lock hMR14
+    P.hinv P.hz P.hzbar hq1 P.hMZ P.markov_lock P.rung11_lock P.rung12_lock hMR14
   have hhank := bring_sweedler_tower_recurrence_and_hankel_discriminant P.hinv hq1 14 7
   have hf6 := (f6_four_tuple_multiplet_uniqueness_no_free_counts NH NPhi Nchi NDel).1.mp
     ⟨P.ir_ewsb, P.flat_weinberg_triangle, P.dirac_yukawa, P.bl_breaking, P.minimal_rg_det⟩
   rcases hf6 with ⟨hH1, hP1, hC1, hD0⟩
   refine ⟨⟨hkR14, hm7⟩,
     ⟨hf2.1.1, hf2.1.2.1, hf2.1.2.2, hhank.2.2.2.2.2.2.2.2.1⟩,
-    ⟨hmark.2.2.2.2.2.2.1, hmark.2.2.2.2.2.2.2.1, hmark.2.2.2.2.2.2.2.2.1,
-      hmark.2.2.2.2.2.2.2.2.2⟩,
+    ⟨hmark.2.2.2.2.2.2.1.trans hmark.2.2.2.2.1, hmark.2.2.2.2.2.2.2.1.trans hmark.2.2.2.1,
+      hmark.2.2.2.2.2.2.2.2.1.trans hmark.2.2.2.2.2.1, hmark.2.2.2.2.2.2.2.2.2 hq2_lt2⟩,
     ⟨hH1, hP1, hC1, hD0⟩, ?_⟩
   rw [hP1, hC1, hD0]
   unfold lr2L_BL_BL lr2L_2_2_eff lrB2
   norm_num
 
 /-- **Theorem 10 (`nonvacuous_f2_f6_seesaw_ceiling_and_multiplet_int`):**
-Concrete `ℤ` non-vacuity witness certifying ALL cleared integer inequalities and evaluations:
-1. `Markov²` retirement inequalities (`w¹² < tr²`, `tr² < w¹¹`, `25 * w¹⁴ < tr²` on `[1.232, 1.233]`);
-2. `N70` Bring ceiling & knife-edge integer certificates (`D_14(1114/1000) > 0`,
-   `D_15(1109979/10⁶) > 0`, `D_15(1109980/10⁶) < 0`, `D_16(1109978/10⁶) < 0`);
-3. `F6` global multiplet determinant & 2-loop Machacek–Vaughn strict hierarchy:
+Concrete `ℤ` non-vacuity witness for the multiplet and anomaly evaluations:
+1. `F6` global multiplet determinant & 2-loop Machacek–Vaughn strict hierarchy:
    `lrTriDet 1 1 0 = 17130 < 17640 = lrTriDet 1 0 1 < 17760 = lrTriDet 1 2 0 < 19770 = lrTriDet 2 1 0`,
    `lr2L_BL_BL 1 0 = 69 < 96 = lr2L_BL_BL 2 0 < 690 = lr2L_BL_BL 0 1`,
    `lr2L_2_2_eff 1 1 0 = 158 < 184 = lr2L_2_2_eff 1 2 0 < 246 = lr2L_2_2_eff 2 1 0 < 356 = lr2L_2_2_eff 1 0 1`,
    and exact `G_{3221}` anomaly cancellation at `(y_Q, y_QR, y_L, y_LR) = (1, 1, -3, -3)`. -/
 theorem nonvacuous_f2_f6_seesaw_ceiling_and_multiplet_int :
-    ((233 : ℤ) ^ 2 * ((1233 : ℤ) ^ 2 * (2233 : ℤ) ^ 6) <
-      ((1232 : ℤ) ^ 2 + 1232 * 1000 + 1000 ^ 2) ^ 2 * (1000 : ℤ) ^ 6) ∧
-    (((1233 : ℤ) ^ 2 + 1233 * 1000 + 1000 ^ 2) ^ 2 * (1000 : ℤ) ^ 5 <
-      (232 : ℤ) * ((1232 : ℤ) ^ 2 * (2232 : ℤ) ^ 6)) ∧
-    (25 * ((233 : ℤ) ^ 4 * ((1233 : ℤ) ^ 2 * (2233 : ℤ) ^ 6)) <
-      ((1232 : ℤ) ^ 2 + 1232 * 1000 + 1000 ^ 2) ^ 2 * (1000 : ℤ) ^ 8) ∧
-    ((1114 : ℤ) ^ 13 * ((1114 : ℤ) ^ 2 - (1000 : ℤ) ^ 2) < (1000 : ℤ) ^ 15) ∧
-    ((1109979 : ℤ) ^ 14 * ((1109979 : ℤ) ^ 2 - ((10 : ℤ) ^ 6) ^ 2) < ((10 : ℤ) ^ 6) ^ 16) ∧
-    (((10 : ℤ) ^ 6) ^ 16 < (1109980 : ℤ) ^ 14 * ((1109980 : ℤ) ^ 2 - ((10 : ℤ) ^ 6) ^ 2)) ∧
-    (((10 : ℤ) ^ 6) ^ 17 < (1109978 : ℤ) ^ 15 * ((1109978 : ℤ) ^ 2 - ((10 : ℤ) ^ 6) ^ 2)) ∧
     (lrTriDet (1 : ℤ) 1 0 = 17130 ∧ lrTriDet (1 : ℤ) 0 1 = 17640 ∧
       lrTriDet (1 : ℤ) 2 0 = 17760 ∧ lrTriDet (2 : ℤ) 1 0 = 19770) ∧
     (lr2L_BL_BL (1 : ℤ) 0 = 69 ∧ lr2L_BL_BL (2 : ℤ) 0 = 96 ∧ lr2L_BL_BL (0 : ℤ) 1 = 690) ∧
