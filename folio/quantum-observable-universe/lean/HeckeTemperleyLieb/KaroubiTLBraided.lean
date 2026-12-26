@@ -60,6 +60,10 @@ namespace QOU.HeckeTemperleyLieb.KaroubiBraided
 
 open CategoryTheory CategoryTheory.Idempotents MonoidalCategory
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 section Generic
 
 variable {C : Type*} [Category C] [MonoidalCategory C]
@@ -159,6 +163,7 @@ instance monoidal : MonoidalCategory (Karoubi C) where
       P.idem, associator_naturality_assoc]
     simp only [tensorHom_comp_tensorHom, Karoubi.idem]
     rw [tensorHom_comp P.p, id_tensorHom, tensorHom_id, pentagon_assoc]
+    all_goals rfl
   triangle P Q := by
     ext
     simp only [Karoubi.comp_f, tensHom_f, assocHom_f, tensObj_X, Karoubi.id_f, lHom_f,
@@ -256,6 +261,7 @@ theorem toKaroubi_tensorObj (X Y : C) :
   fapply Karoubi.ext
   · rfl
   · simp
+    exact MonoidalCategory.id_tensorHom_id _ _
 
 theorem toKaroubi_tensorHom {X X' Y Y' : C} (f : X ⟶ X') (g : Y ⟶ Y') :
     ((toKaroubi C).map f ⊗ₘ (toKaroubi C).map g).f = f ⊗ₘ g := rfl
@@ -264,10 +270,14 @@ theorem toKaroubi_associator (X Y Z : C) :
     (α_ ((toKaroubi C).obj X) ((toKaroubi C).obj Y) ((toKaroubi C).obj Z)).hom.f =
       (α_ X Y Z).hom := by
   simp
+  erw [MonoidalCategory.id_tensorHom_id, MonoidalCategory.id_tensorHom_id, Category.comp_id]
+  rfl
 
 theorem toKaroubi_braiding [BraidedCategory C] (X Y : C) :
     (β_ ((toKaroubi C).obj X) ((toKaroubi C).obj Y)).hom.f = (β_ X Y).hom := by
   simp
+  erw [MonoidalCategory.id_tensorHom_id, Category.comp_id]
+  rfl
 
 end Generic
 
@@ -306,7 +316,8 @@ theorem karoubiKaufBraided_one_one (A : Kˣ) (hδ : δ = -((A : K) ^ 2 + ((A⁻�
     (((karoubiKaufBraided A hδ).braiding ((toKaroubi _).obj (obj δ 1))
       ((toKaroubi _).obj (obj δ 1))).hom).f = kauf δ A := by
   rw [karoubiKaufBraided_hom_f]
-  simp only [toKaroubi_obj_X, toKaroubi_obj_p, id_tensorHom_id, Category.comp_id]
+  simp only [toKaroubi_obj_X, toKaroubi_obj_p]
+  erw [MonoidalCategory.id_tensorHom_id, Category.comp_id]
   exact kaufBraided_one_one A hδ
 
 end TL
@@ -325,4 +336,6 @@ theorem karoubi_braiding_sq_ne_id :
   intro h
   have h' := congrArg Karoubi.Hom.f h
   rw [Karoubi.comp_f, karoubiKaufBraided_one_one, Karoubi.id_f] at h'
-  exact kauf_sq_ne_id_rat (by simpa using h')
+  change kauf δ2 A2 ≫ kauf δ2 A2 = 𝟙 (obj δ2 1) ⊗ₘ 𝟙 (obj δ2 1) at h'
+  rw [MonoidalCategory.id_tensorHom_id] at h'
+  exact kauf_sq_ne_id_rat h'
