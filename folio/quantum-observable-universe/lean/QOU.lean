@@ -554,6 +554,7 @@ import BraidKnotOctonion.Topology.PL.Seifert.TrianglePotential
 import BraidKnotOctonion.Topology.PL.Seifert.TurningStrands
 import BraidKnotOctonion.Topology.PL.Seifert.TwoStrandForm
 import BraidKnotOctonion.Topology.PL.Seifert.Unfold
+import BraidKnotOctonion.Topology.PL.Seifert.Walled
 import BraidKnotOctonion.Topology.PL.Skein.Affine
 import BraidKnotOctonion.Topology.PL.Skein.Align
 import BraidKnotOctonion.Topology.PL.Skein.Carry
