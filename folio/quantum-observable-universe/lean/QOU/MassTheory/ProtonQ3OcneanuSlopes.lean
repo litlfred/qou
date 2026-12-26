@@ -41,10 +41,19 @@ theorem ocneanu_decomposition (q z : K) (hq : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0)
     yTriv q z * q + ySign q z * (-q⁻¹) + yRefl q z * (q - q⁻¹) = z ∧
     yTriv q z * q ^ 2 + ySign q z * (q⁻¹) ^ 2 + yRefl q z * (-1) = z ^ 2 ∧
     yTriv q z * q ^ 3 + ySign q z * (-(q⁻¹) ^ 3) = z * (1 + (q - q⁻¹) * z) := by
-  have hD : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    rwa [show q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 by ring]
+  have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have ea : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ h1
+  have eb : (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ h3
   unfold yTriv ySign yRefl
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> field_simp <;> ring
+  simp only [div_eq_mul_inv, mul_inv]
+  generalize q⁻¹ = v at ev ⊢
+  generalize (q ^ 2 + 1)⁻¹ = a at ea ⊢
+  generalize (q ^ 4 + q ^ 2 + 1)⁻¹ = b at eb ⊢
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · linear_combination (-2*b*q^3*z + 2*b*q^2*z^2 - 2*b*q^2 + 2*b*q*z + 1) * ea + (a*q^2 + a) * eb
+  · linear_combination (-a*b*q^5*z^2 - a*b*q^4*z - a*b*q^3*z^2 - 2*a*b*q^2*z - a*b*q - b*q^4*z + b*q^3*z^2 - b*q^3 + b*q^2*z + z) * ev + (-b*q^5*v*z + b*q^4*v*z^2 - b*q^4*v + 2*b*q^3*v*z - b*q^2*v*z^2 + b*q^2*v - b*q*v*z + q*v*z) * ea + (a*q^3*v*z + a*q*v*z) * eb
+  · linear_combination (-a*b*q^7*v*z^2 - a*b*q^6*v*z - a*b*q^6*z^2 - a*b*q^5*v*z^2 - a*b*q^5*z - 2*a*b*q^4*v*z - a*b*q^4*z^2 - a*b*q^3*v - 2*a*b*q^3*z - a*b*q^2 + b*q^4*v*z - b*q^3*v*z^2 + b*q^3*v + b*q^3*z - b*q^2*v*z - b*q^2*z^2 + b*q^2 - b*q*z + q*v*z^2 + z^2) * ev + (b*q^5*v^2*z - b*q^4*v^2*z^2 + b*q^4*v^2 - b*q^3*v^2*z + q^2*v^2*z^2) * ea + (a*q^4*v^2*z^2 + a*q^2*v^2*z^2) * eb
+  · linear_combination (-a*b*q^9*v^2*z^2 - a*b*q^8*v^2*z - a*b*q^8*v*z^2 - a*b*q^7*v^2*z^2 - a*b*q^7*v*z - a*b*q^7*z^2 - 2*a*b*q^6*v^2*z - a*b*q^6*v*z^2 - a*b*q^6*z - a*b*q^5*v^2 - 2*a*b*q^5*v*z - a*b*q^5*z^2 - a*b*q^4*v - 2*a*b*q^4*z - a*b*q^3 + q^3*v^2*z^2 + q^2*v^2*z + q^2*v*z^2 - q*v^2*z^2 + q*v*z + q*z^2 - v*z^2 + z) * ev + (q^4*v^3*z^2 + q^3*v^3*z - q^2*v^3*z^2) * ea + (a*q^6*v^3*z^2 + a*q^5*v^3*z + a*q^3*v^3*z - a*q^2*v^3*z^2) * eb
 
 /-- `[3]_q!` in the form used by these weights. -/
 theorem qFact_eq (q : K) (hq : q ≠ 0) :

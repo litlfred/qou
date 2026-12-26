@@ -1,0 +1,323 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T08:47:06.433627+00:00",
+  "commitSha": "61174dc146cf08a355fc83c321f26ebd72c9e5c3",
+  "assertions": [
+    {
+      "name": "sympy_and_combinatorial_all_7_stage_t2_checks",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 7 exact SymPy/combinatorial checks passed (0 defects): complete 10-pair sub-Bring torus-link census over 2<=p<=k<=50, unique N12+N26+N34 doublet ladder {(2,4),(2,6),(2,8)} (sum g=6), Plancherel gap & convexity, simultaneous N18 (s=2,a=1) lock from N32 deck-invariance + unit slope, balanced denominator factorization, finite Euler shift + non-log defects, N32 square separation, and 3-sector countermodel mutual independence."
+    },
+    {
+      "name": "n12_plancherel_ladder_strict_ordering_and_convexity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "At ambient q_0=1.10997858275: 2 < P2=2.043706209 < P4=2.176735067 < P6=2.404900762 < P8=2.738175551; exact convexity P4+P8-2P6=0.1051090942 > 0 (residual=6.6620973e-116 < 1e-100)."
+    },
+    {
+      "name": "n18_n32_verma_lock_convergence_divergence_passivity_and_cpt",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "c1(2,1)=1 (err=0.0), c1(4,2)=0.4972905456 < 1, c1(1,1) deck gap=0.2090602988 > 0; S_1400(q0)=4.78330895804 (tail err=7.1062371e-115 < 1e-100) vs mirror S_100(q0^-1)=5529021100.81 (sq-gap rel err=4.9508642e-115); passivity margin=42.71016348 >= lb=2.391654479; naive-CP q0^6=1.870198027 > 1 vs CPT q0^6*q0^-6=1."
+    },
+    {
+      "name": "global_dual_flint_mpmath_agreement_below_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max relative |flint.arb(400-bit) - mpmath(115-dps)| across all 14 quantities = 3.34955148639e-113 (< 1e-100)."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 184,
+  "computation": "n12-n18-n32-torus-verma-closure",
+  "scriptFile": "n12_n18_n32_torus_verma_closure_probe.py",
+  "scriptHash": "13a762fe85fe",
+  "scriptCommitSha": "61174dc146cf08a355fc83c321f26ebd72c9e5c3",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n12_n18_n32_torus_verma_closure_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n12_n18_n32_torus_verma_closure_probe.py"
+  },
+  "description": "Certified 115-dps dual FLINT (400-bit) + mpmath (115-dps) + exact SymPy unification and non-circular narrowing of active N-table rows N12 (complete 10-pair sub-Bring torus-link census & N26/N34 p=2 uniqueness), N18 (simultaneous (s=2, a=1) Verma shift lock from N32 deck-invariance + unit linear slope), and N32 (6-way chirality/convergence/passivity lock and double-involution CPT restoration).",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 400,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.N12N18N32TorusLinkAndVermaClosureBridge"
+  },
+  "data": {
+    "sympy_and_census": {
+      "checks": {
+        "pillar1_complete_10pair_sub_bring_census_and_n12_n26_n34_lock": true,
+        "pillar1_plancherel_even_twist_gap_and_convexity": true,
+        "pillar2_n18_simultaneous_s2_a1_unique_from_deck_and_unit_slope": true,
+        "pillar2_balanced_shift_denom_factorization": true,
+        "pillar2_finite_euler_shift_and_nonlog_defects": true,
+        "pillar3_n32_telescopes_and_square_separation": true,
+        "pillar4_3sector_countermodel_mutual_independence": true
+      },
+      "all_symbolic_passed": true,
+      "sub_bring_10pair_census": [
+        {
+          "p": 2,
+          "k": 2,
+          "g": 0,
+          "d": 2
+        },
+        {
+          "p": 2,
+          "k": 3,
+          "g": 1,
+          "d": 1
+        },
+        {
+          "p": 2,
+          "k": 4,
+          "g": 1,
+          "d": 2
+        },
+        {
+          "p": 2,
+          "k": 5,
+          "g": 2,
+          "d": 1
+        },
+        {
+          "p": 2,
+          "k": 6,
+          "g": 2,
+          "d": 2
+        },
+        {
+          "p": 2,
+          "k": 7,
+          "g": 3,
+          "d": 1
+        },
+        {
+          "p": 2,
+          "k": 8,
+          "g": 3,
+          "d": 2
+        },
+        {
+          "p": 3,
+          "k": 3,
+          "g": 1,
+          "d": 3
+        },
+        {
+          "p": 3,
+          "k": 4,
+          "g": 3,
+          "d": 1
+        },
+        {
+          "p": 4,
+          "k": 4,
+          "g": 3,
+          "d": 4
+        }
+      ],
+      "positive_pure_pairs": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "positive_doublet_n12_pairs": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "n18_deck_invariant_pairs_s_le_8": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "n18_deck_and_unit_slope_pairs_s_le_8": [
+        [
+          2,
+          1
+        ]
+      ],
+      "truth_table_unique_survivors": {
+        "N12": [
+          "p2CustodialLadder"
+        ],
+        "N18": [
+          "vermaS2A1"
+        ],
+        "N32": [
+          "posRootOpReadout"
+        ]
+      }
+    },
+    "n12_plancherel_ladder_at_q0": {
+      "P2_T2_2_hopf": "2.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "P4_T2_4_W": "2.17673506679437625555841391731651314146423434150964456475728102558451552509126831705",
+      "P6_T2_6_Z": "2.404900761805598711740984376898657794998921559876600532481161737690999219924244131319",
+      "P8_T2_8_H": "2.738175551012317658774587605725564089817403773012986363222824762694695000113735443239",
+      "convexity_P4_plus_P8_minus_2P6": "0.1051090941954964908510327692447616412837949947694298630177823128972120853565154976517",
+      "convexity_identity_residual": "6.66209732295358e-116"
+    },
+    "n18_verma_slope_lock_at_q0": {
+      "c1_s2_a1": "1.0",
+      "c1_s4_a2": "0.497290545604915555995839231664869631848190730328513976348527555077607815289695433289",
+      "c1_s1_a1_pos": "1.90091828395574149216082288248109393601474162661055418069111818572282306465623311877",
+      "c1_s1_a1_mirror": "2.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "c1_s1_a1_deck_asymmetry": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667"
+    },
+    "n32_convergence_passivity_cpt_at_q0": {
+      "levels_positive": 1400,
+      "levels_mirror": 100,
+      "S_pos_1400": "4.783308958041432310259504672880825517912322201994866636764595997115611526104231800451",
+      "S_pos_infinite_limit_1_over_h": "4.783308958041432310259504672880825517912322201994866636764595997115611526104231800451",
+      "S_pos_1400_tail_error": "7.10623714448382e-115",
+      "S_pos_100": "4.783308953903259539509195292079030482955144021202839123316139362566063906142958160776",
+      "S_mir_100": "5529021100.812274100094655739895125757497303396942636904314101823999171542101675121657",
+      "square_gap_relative_error": "4.95086422199938e-115",
+      "P_euler_x1_1400": "51.25989773763044779487880994663098361361950709308786984319715603311822748590714762273",
+      "P_euler_x_half_1400": "8.549734253689148207078121531535406170359895200364393463589503827028187770247115948774",
+      "passivity_margin_x_half": "42.71016348394129958780068841509557744325961189272347637960765220609003971566003167395",
+      "passivity_lower_bound_x_half": "2.391654479020716155129752336440412758956161100997433318382297998557805763052115900225",
+      "naive_cp_q0_pow6": "1.870198026749108017999330883898209914098494807643958095132478281099248926721700509632",
+      "cpt_double_involution_q0_pow6_times_qi0_pow6": "1.0"
+    },
+    "dual_engine_agreement": {
+      "flint_prec_bits": 400,
+      "mpmath_work_dps": 115,
+      "max_rel_diff": "3.34955148639e-113",
+      "per_quantity_rel_diff": {
+        "P2_meson_hopf": "1.98693282e-115",
+        "P4_n12_W": "3.73100705e-115",
+        "P6_n12_Z": "4.854475759e-115",
+        "P8_n12_H": "9.268733104e-115",
+        "n12_convexity_P4_plus_P8_minus_2P6": "3.331048661e-115",
+        "n18_c1_s2_a1_unit_slope": "0.0",
+        "n18_c1_s4_a2_sub_unit": "3.172427297e-116",
+        "n18_c1_s1_a1_deck_asymmetry": "3.902085575e-115",
+        "n32_S_pos_100": "1.634195268e-114",
+        "n32_S_mir_100": "3.349551486e-113",
+        "n32_S_pos_1400": "1.867651733e-114",
+        "n18_P_euler_x1_1400": "6.907810214e-114",
+        "n18_passivity_margin_x_half_1400": "7.568041095e-114",
+        "n32_q0_pow6_naive_cp": "9.227902204e-115"
+      }
+    },
+    "honest_scientific_verdict": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "row_statuses": {
+        "N12": "NARROWED_TO_MINIMAL_ATOM: Complete 10-pair sub-Bring torus-link exhaustion proves {(2,4),(2,6),(2,8)} is the UNIQUE positive-genus doublet/pure sum-6 ladder below g(Sigma_4)=4, unifying N12 with N26+N34; minimal residual atom is the electroweak particle-dictionary assignment {T(2,4),T(2,6),T(2,8)} -> {W,Z,H} (and F4 quartic premise for m_H > m_Z).",
+        "N18": "NARROWED_TO_MINIMAL_ATOM: N32 deck-invariance of the linear Verma slope forces s = 2a and unit linear slope c_1 = 1 simultaneously forces (s, a) = (2, 1) (K_m = q^{-(2m+1)}, shift step q^-2) with zero free exponents; minimal residual atom is adopting internal Verma slot-level log-determinant extensivity.",
+        "N32": "NARROWED_TO_MINIMAL_ATOM: Constructive 6-way equivalence locks q > 1 <-> h > 0 <-> K_{m+1} < K_m <-> S_M(q) < M <-> 1 < q^6, with mirror runaway S_100(q0^-1) > 1e9 vs convergent S_1400(q0) < 1/h0; minimal residual atom is adopting Vac(V)^op opposite-algebra antiparticle readout / CPT mass equality."
+      }
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "All theorems, torus-link censuses, countermodels, and assertions in this probe are pure algebraic, combinatorial, and mathematical-physics identities over N and [CommRing R]. Published mathematical-physics citations and the ambient proton-pinned q_0 benchmark are isolated strictly for illustrative numerical evaluation (ZERO measurement-based gates).",
+      "datasets": {
+        "published_torus_link_and_kms_literature": {
+          "citation": "E. S. Bring, Meletemata quaedam mathematica circa transformationem aequationum algebraicarum, Lund (1786); J. Murakami, Osaka J. Math. 24 (1987) 745-758; S. L. Woronowicz, Commun. Math. Phys. 111 (1987) 613-665; W. Pusz and S. L. Woronowicz, Commun. Math. Phys. 58 (1978) 273-290",
+          "bring_surface_genus": "g(Sigma_4) = 4, -chi(Sigma_4) = 6",
+          "torus_link_seifert_genus": "2 g(T(p, k)) = (p - 1)(k - 1) + 1 - gcd(p, k)",
+          "verma_shift_law": "F(x) - F(q^-2 x) = (q - q^-1) ln(1 + x q^-1)",
+          "cpt_double_involution": "deckSwap(deckSwap(q, q^-1)) = (q, q^-1), q^6 * q^-6 = 1"
+        },
+        "codata_2022_ambient_benchmark_context": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+          "role_note": "Provides ambient patch q_0 via q_at(WORK_DPS) solely for illustrative evaluation."
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "note": "All theorems, torus-link censuses, countermodels, and assertions in this probe are pure algebraic, combinatorial, and mathematical-physics identities over N and [CommRing R]. Published mathematical-physics citations and the ambient proton-pinned q_0 benchmark are isolated strictly for illustrative numerical evaluation (ZERO measurement-based gates).",
+    "datasets": {
+      "published_torus_link_and_kms_literature": {
+        "citation": "E. S. Bring, Meletemata quaedam mathematica circa transformationem aequationum algebraicarum, Lund (1786); J. Murakami, Osaka J. Math. 24 (1987) 745-758; S. L. Woronowicz, Commun. Math. Phys. 111 (1987) 613-665; W. Pusz and S. L. Woronowicz, Commun. Math. Phys. 58 (1978) 273-290",
+        "bring_surface_genus": "g(Sigma_4) = 4, -chi(Sigma_4) = 6",
+        "torus_link_seifert_genus": "2 g(T(p, k)) = (p - 1)(k - 1) + 1 - gcd(p, k)",
+        "verma_shift_law": "F(x) - F(q^-2 x) = (q - q^-1) ln(1 + x q^-1)",
+        "cpt_double_involution": "deckSwap(deckSwap(q, q^-1)) = (q, q^-1), q^6 * q^-6 = 1"
+      },
+      "codata_2022_ambient_benchmark_context": {
+        "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+        "role_note": "Provides ambient patch q_0 via q_at(WORK_DPS) solely for illustrative evaluation."
+      }
+    }
+  }
+}
