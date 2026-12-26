@@ -5304,6 +5304,8 @@ import QOU.StandardModel.PhotonGaugeBlindReadout
 import QOU.StandardModel.PhotonJet
 import QOU.StandardModel.PhotonModeLatticeTrace
 import QOU.StandardModel.PhotonModeNorm
+import QOU.StandardModel.PrescribedCurrentEmission
+import QOU.StandardModel.StrandSumQuantisation
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
 import QOU.StandardModel.PhotonThreading
@@ -12272,6 +12274,7 @@ import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.EmissionInt
 import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.EmissionUnbounded
 import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.NoNonnegDressing
 import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.SoftFactor
+import QOU.Transcendental.StandardModel.PoissonFromFactorialMoments
 import QOU.Transcendental.StandardModel.NeutronOuterRadiativeCorrection
 import QOU.Transcendental.StandardModel.NeutronPhaseSpaceIntegral
 import QOU.Transcendental.StandardModel.OneLoopEdgeLattice
