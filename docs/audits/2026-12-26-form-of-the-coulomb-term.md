@@ -61,7 +61,7 @@ Two conditions enter, and it is worth separating them. In the Euclidean form eve
 
 ## Reading beside the ruling on virtual photons
 
-The rulings of 2026-11-16 and 2026-11-21 say that the model has no virtual photons. Nothing here needs one. The pair term is the stationary value of a classical action for two fixed sources, not a sum over exchanged quanta.
+By the ruling of 2026-11-16, confirmed on 2026-11-21, the model has no virtual photons: an exchange is to be read as prior entangled photons, or as emitters in between that cannot be seen. This note does not choose between those readings, and nothing in it needs a virtual photon. The pair term is the stationary value of a classical action for two fixed sources, not a sum over exchanged quanta.
 
 ## What stays open
 
