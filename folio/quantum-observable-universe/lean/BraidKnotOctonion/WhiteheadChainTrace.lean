@@ -15,8 +15,8 @@ mirror image `X̄`.
 * `chainJones_eq_trace`: over `ℂ`, `chainJones` is this trace divided by `[N]`, up to the sign
   `(−1)^{(N−1)(c+d)}` that comes from the normalisation of the cup and the cap.
 
-That the trace of the composed tangle is the coloured Jones polynomial of the closed link is the
-Reshetikhin–Turaev functor for the tangle decomposition of `W_{a,b,c,d}`. It is not proved here.
+That this trace is the coloured Jones polynomial of the diagram of `W_{a,b,c,d}` is proved in
+`WhiteheadChainLink`.
 
 -- Ref: [vanderveen2008] van der Veen, AGT 8 (2008) 603–624, Lemma 1 and its proof
 -/

@@ -572,7 +572,7 @@ import BraidKnotOctonion.WedderburnTraceIdentityRing
 import BraidKnotOctonion.WedderburnUnconditional
 import BraidKnotOctonion.WeightModuleBraiding
 import BraidKnotOctonion.WeightModuleChebyshev
-import BraidKnotOctonion.WhiteheadChainTrace
+import BraidKnotOctonion.WhiteheadChainLink
 import BraidKnotOctonion.WignerTargetEquivariance
 import BraidKnotOctonion.YoungLatticeCornerCount
 import BraidKnotOctonion.jet_convergence_classical_limit

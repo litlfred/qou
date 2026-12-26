@@ -45,7 +45,7 @@ theorem par_re (p : ℕ) (m : ℤ) (N : ℕ) : (par p m N).re = p / (2 * N) := b
   unfold par
   rw [show kap p m / (N : ℂ) = (((N : ℝ)⁻¹ : ℝ) : ℂ) * kap p m by push_cast; ring,
     Complex.re_ofReal_mul, kap_re]
-  field_simp
+  ring
 
 theorem par_inv_re (p : ℕ) (m : ℤ) (N : ℕ) :
     ((par p m N)⁻¹).re = N * ((kap p m)⁻¹).re := by

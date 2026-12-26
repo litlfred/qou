@@ -18,7 +18,8 @@ The Whitehead chain `W_{a,b,c,d}` is the closure of `a` full twists, `b` belts, 
 mirror clasps. The Whitehead link is `W_{0,1,1,0}`. van der Veen expands the coloured Jones
 polynomial `J_N` of each chain at `t = e^{2πi/N}`. This file and the files in `WhiteheadChains/`
 prove the expansion for `chainJones` (`BraidKnotOctonion/WhiteheadChainJones.lean`), for every
-`a ∈ ℤ`, `b ≥ 1` and `c + d ≥ 1`.
+`a ∈ ℤ`, `b ≥ 1` and `c + d ≥ 1`. `BraidKnotOctonion/WhiteheadChainLink.lean` proves that `chainJones` is the
+coloured Jones polynomial of the diagram of the chain, computed by the coloured `U_q(sl₂)` state sum.
 
 **Lemma 1** (`lemma_1_one_belt`, `lemma_1_even`, `lemma_1_odd`). At `t = e^{2πi/N}` the value is a sum
 of positive numbers `S_{n,k}` with explicit phases `φ_N` and `χ_{N,n}`. With two or more belts it is
