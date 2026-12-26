@@ -11,7 +11,7 @@ def main():
         cL = lambda A: cf + (qs - cf) * mp.mpf(A) ** (-mp.mpf(1) / 3)
         b = mp.mpf("2.278280186514665636950444346915904955056346196806966917169850786521025")
         wl = mp.mpf("0.7880974388970851141435566642891033409380116101672681809783713303708207")
-        ak = {"S": mp.mpf("11.6732"), "S'": mp.mpf("13.14257735557331919837988257233777713344334143436760197256179118241300146231771441085")}
+        ak = {"S": mp.mpf("11.6732"), "S'": mp.mpf(json.load(open(os.path.join(H, "..", "..", "nuclear", "canted-isovector-rmf-2548-binding-collapse.witness.json")))["data"]["derived_constants_85dps"]["a_kin_fcc_MeV"])}
         c = json.load(open(os.path.join(H, "..", "binding_error_budget", "rows_cache.json")))
         groups = {"all": lambda A, d: True, "light |N-Z|>=5": lambda A, d: A <= 20 and d >= 5, "light |N-Z|<=2": lambda A, d: A <= 20 and d <= 2,
                   "21-40": lambda A, d: 21 <= A <= 40, "41-100": lambda A, d: 41 <= A <= 100, "101-150": lambda A, d: 101 <= A <= 150, "151-300": lambda A, d: A >= 151}
