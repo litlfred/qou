@@ -1928,7 +1928,6 @@ import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
 import QOU.BraidsAndKnots.HeckeLowerCentralFiltration
 import QOU.BraidsAndKnots.HeckeSelfBraidingIndecomposable
-import QOU.StandardModel.F4ElectroweakPrecisionAndTrilinearBridge
 import QOU.BraidsAndKnots.HeckeTraceBrunnianMarkov
 import QOU.BraidsAndKnots.HeckeTraceCommutator
 import QOU.BraidsAndKnots.HeckeTraceMarkovCycles
@@ -5009,6 +5008,7 @@ import QOU.StandardModel.F3BringDoubletMeanSelection
 import QOU.StandardModel.F3F6N70SeesawMediatorAndSpectrumBridge
 import QOU.StandardModel.F3F6NeutrinoMassScaleTriadBridge
 import QOU.StandardModel.F3F9F10FlavorMixingAndOctantObstructionBridge
+import QOU.StandardModel.F4ElectroweakPrecisionAndTrilinearBridge
 import QOU.StandardModel.F4F1HiggsQuarticEffectiveActionBridge
 import QOU.StandardModel.F4SpectralActionPlancherelQuartic
 import QOU.StandardModel.F5N34N64WeinbergVolumeBulkBridge

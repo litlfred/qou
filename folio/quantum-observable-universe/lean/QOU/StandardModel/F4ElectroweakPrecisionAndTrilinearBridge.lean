@@ -38,7 +38,7 @@ and the `Z`-boson total width `Γ_Z`:
      `4 μ² = 4 λ v² + 3 c_6 v⁴`, proving `m_H² = 2 λ v² + 3 c_6 v⁴`, `λ_3 v - 3 m_H² = 6 c_6 v⁴`,
      `λ_4 v² - 3 m_H² = 36 c_6 v⁴`, and the exact universal **`6 : 1` lock `κ_4 - 1 = 6 (κ_λ - 1)`**
      (`c_6 = 0 ↔ κ_λ = 1 ↔ κ_4 = 1`).
-   - `f4_kappa_lambda_candidate_strict_hierarchy`: Strict ordering across all five zero-fit `κ_λ`
+   - `f4_kappa_lambda_candidate_strict_hierarchy`: Strict ordering across all six zero-fit `κ_λ`
      hypotheses (`9/[3]_q² < 1 < (1 + δ_1)² < [3]_q/3 < [3]_q²/9 < 1 + h²`) on `q > 1`, `h² < 3`,
      `π > 3`.
 
@@ -299,10 +299,10 @@ theorem f4_dim6_qh_potential_six_to_one_lock
         have := mul_nonpos_of_nonneg_of_nonpos (le_of_lt h6v4pos) hle
         linarith only [hkc, hlhs, this]
 
-/-- **Theorem 4 (Strict Ordering of All Five Zero-Fit `κ_λ` Trilinear Candidates):**
+/-- **Theorem 4 (Strict Ordering of All Six Zero-Fit `κ_λ` Trilinear Candidates):**
 Over every `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `q * qi = 1`, `1 < q`,
 `h² < 3` (covering the entire physical QOU regime `q_0 ≈ 1.11`, `h_0² ≈ 0.0437`), and `3 < π`,
-clearing denominators by `36 π²` gives the strict five-way hierarchy:
+clearing denominators by `36 π²` gives the strict six-way hierarchy:
 - `κ_λ^{(cl/Pl)} < 1` (classical `O(4)` below `F4`),
 - `1 = κ_λ^{(QOU, d=4)} < (1 + δ_1)²` (1-loop Bring–Goldstone shift),
 - `(1 + δ_1)² < μ_{V_1} = [3]_q / 3` (linear Goldstone-triplet shift),
