@@ -64,9 +64,11 @@ published point (masses and sin²θ₁₃), which checks the implementation.
 **Scope.** Weight 2, Weinberg operator, lepton doublet in 3 or 3′. Higher weights have free couplings and could only be fitted,
 so they were not tried.
 
-**Changes after the first run.** Two errors in the code were fixed: sample points are now normalised, and the matrix of S had the
-wrong sign for the action on r. Checks for both were added. The numbers of the first two runs were invalid and are not used.
-The arms, the points and the rule did not change, and every run rejected all four arms.
+**Changes after the first run.** The first version used numerical linear algebra, and two errors in it were fixed: sample points
+were not normalised, and the matrix of S had the wrong sign for the action on r. The numbers of its first two runs were invalid and
+are not used. The committed version replaces it by a finite average over the 120 elements of the binary icosahedral group in ball
+arithmetic, with Bring's point entered through its exact values. The two methods agree on all four arms. The arms, the points and the
+rule did not change, and every run rejected all four arms.
 
 ## Rows changed
 
