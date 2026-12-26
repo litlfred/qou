@@ -51,12 +51,12 @@ theorem hasDerivAt_D_comp {γ : ℝ → ℂ} {γ' : ℂ} {t : ℝ} (hγ : HasDer
     simpa [Function.comp_def, Complex.imCLM_apply] using Complex.imCLM.hasFDerivAt.comp_hasDerivAt t hL
   have hlog := hγ.clog_real (mem_slitPlane_of_im_pos him)
   have hlogre : HasDerivAt (fun s => (Complex.log (γ s)).re) (γ' / γ t).re t := by
-    simpa using Complex.reCLM.hasFDerivAt.comp_hasDerivAt t hlog
+    simpa [Function.comp_def, Pi.sub_def] using Complex.reCLM.hasFDerivAt.comp_hasDerivAt t hlog
   have h1 : HasDerivAt (fun s => 1 - γ s) (-γ') t := by
-    simpa using (hasDerivAt_const t (1 : ℂ)).sub hγ
+    simpa [Function.comp_def, Pi.sub_def] using (hasDerivAt_const t (1 : ℂ)).sub hγ
   have hlog1 := h1.clog_real (one_sub_mem_slitPlane him)
   have hlog1im : HasDerivAt (fun s => (Complex.log (1 - γ s)).im) (-γ' / (1 - γ t)).im t := by
-    simpa using Complex.imCLM.hasFDerivAt.comp_hasDerivAt t hlog1
+    simpa [Function.comp_def, Pi.sub_def] using Complex.imCLM.hasFDerivAt.comp_hasDerivAt t hlog1
   convert hLim.add (hlogre.mul hlog1im) using 1
   have h1z : (1 : ℂ) - γ t ≠ 0 := by
     intro h; have := congrArg Complex.im h; simp at this; linarith

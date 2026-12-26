@@ -36,14 +36,14 @@ theorem inner_exact_coexact (hπ : ∀ g v w, ⟪π g v, π g w⟫_ℝ = ⟪v, w
     (hG : G ∈ coexact π b (n + 1) a) : ⟪F, G⟫_ℝ = 0 := by
   obtain ⟨φ, hφ, h⟩ := hF
   obtain ⟨ψ, hψ, h'⟩ := hG
-  have h₁ := EquivariantFormAdjoint.sum_formD (g := bilinFormOfRealInner (F := smoothVectors π))
+  have h₁ := EquivariantFormAdjoint.sum_formD (g := innerₗ (F := smoothVectors π))
     (e := b) (fun x u w => inner_lieHom_left hπ (x : A) u w) (formD φ) ψ
   rw [EquivariantFormD.formD_formD
     ⟨hKP, hC.lie_KP, hC.lie_PP, fun g => g.elim, fun g => g.elim⟩ (isEquivariant ha hK hφ)] at h₁
   simp only [AlternatingMap.zero_apply, map_zero, LinearMap.zero_apply, Finset.sum_const_zero] at h₁
   refine Eq.trans ?_ ((eq_zero_or_eq_zero_of_smul_eq_zero h₁.symm).resolve_left (Nat.succ_ne_zero _))
   refine (PiLp.inner_apply _ _).trans (Finset.sum_congr rfl fun x _ => ?_)
-  rw [h, h']
+  erw [h, h']
   rfl
 
 end MathlibExt.CasimirDecomposition

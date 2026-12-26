@@ -23,6 +23,6 @@ theorem hasDerivAt_comp_ofReal {e : ℂ → R} {e' : R} {t : ℝ} (h : HasDerivA
     HasDerivAt (fun s : ℝ => e s) e' t := by
   have := (h.hasFDerivAt.restrictScalars ℝ).comp_hasDerivAt t
     (Complex.ofRealCLM.hasDerivAt (x := t))
-  exact this
+  simpa [Function.comp_def] using this
 
 end QOU.KZ.KZCorner
