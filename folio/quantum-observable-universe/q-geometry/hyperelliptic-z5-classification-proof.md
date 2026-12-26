@@ -1,6 +1,6 @@
 Write $K$ for the function field of $X$ and $x$ for the coordinate of $\mathbb{P}^1$ pulled back by $\pi$, so that $K$ has degree $2$ over $k(x)$ and $\iota$ is the nontrivial automorphism of $K$ over $k(x)$.
 
-**The equation.** Take $y_0 \in K$ outside $k(x)$. It satisfies $y_0^2 + b y_0 + c = 0$ with $b, c \in k(x)$, and since $2 \neq 0$ the element $y_1 = y_0 + b/2$ has $y_1^2 \in k(x)$. Write $y_1^2 = p/q$ with polynomials $p, q$, and $pq = a^2 f$ with $f$ squarefree. Then $y = q y_1 / a$ satisfies
+**The equation.** Take $y_0 \in K$ outside $k(x)$. It satisfies $y_0^2 + b y_0 + c = 0$ with $b, c \in k(x)$, and since $2 \neq 0$ the element $y_1 = y_0 + b/2$ has $y_1^2 \in k(x)$. Write $y_1^2 = r_1/r_2$ with polynomials $r_1, r_2$, and $r_1 r_2 = a^2 f$ with $f$ squarefree. Then $y = r_2 y_1 / a$ satisfies
 
 $$
 y^2 = f(x), \qquad K = k(x)(y), \qquad \iota(y) = -y .
