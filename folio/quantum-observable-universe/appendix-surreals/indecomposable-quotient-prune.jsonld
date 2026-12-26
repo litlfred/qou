@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-indecomposable-quotient-prune",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:indecomposable-quotient-prune",
+  "kind": "proposition",
+  "title": "Products vanish in the quotient by the decomposable part",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-k-theory-period-rosetta"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-indecomposable-quotient-prune"
+  ],
+  "tags": [
+    "k-theory",
+    "k_3-indecomposable",
+    "depth-filtration",
+    "linear-algebra",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.Eightfold.IndecomposableQuotient.mkQ_mul_eq_zero",
+  "text": "indecomposable-quotient-prune.md",
+  "provenance": "authored"
+}

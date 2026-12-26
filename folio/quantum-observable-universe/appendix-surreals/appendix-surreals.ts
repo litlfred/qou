@@ -26,6 +26,8 @@ export default chapter({
             "grothendieck-period-proton-pin-bridge",
             "grothendieck-period-proton-pin-bridge-proof",
             "k-theory-period-rosetta",
+            "indecomposable-quotient-prune",
+            "indecomposable-quotient-prune-proof",
             "borel-rank-theorem",
             "borel-rank-theorem-proof",
             "borel-partial-resolution",

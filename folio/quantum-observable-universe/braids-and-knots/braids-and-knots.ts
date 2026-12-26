@@ -159,6 +159,8 @@ export default chapter({
             "connected-sum-links",
             "closed-braid-connected-sum",
             "connected-sum-multiplicativity",
+            "connected-sum-annihilator-toy",
+            "connected-sum-annihilator-toy-proof",
           ],
         }),
         section({
@@ -188,6 +190,8 @@ export default chapter({
         "knot-notation-convention",
         "knot-notation-convention-table2-data",
         "fundamental-knots-operator-basis",
+        "commutative-image-degeneration",
+        "commutative-image-degeneration-proof",
         "a2-from-three-strands",
         "a2-from-three-strands-proof",
       ],

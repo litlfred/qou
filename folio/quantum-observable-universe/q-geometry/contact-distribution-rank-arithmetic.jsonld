@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-contact-distribution-rank-arithmetic",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:contact-distribution-rank-arithmetic",
+  "kind": "proposition",
+  "title": "Contact dimension and complex rank: rank three only in dimension seven",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-brings-qou-4tuple"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-contact-distribution-rank-arithmetic"
+  ],
+  "cites": [
+    "references/blair2010",
+    "references/geiges2008"
+  ],
+  "tags": [
+    "q-geometry",
+    "contact-geometry",
+    "volume-form",
+    "no-go",
+    "arithmetic"
+  ],
+  "leanRef": "qou:QOU.Eightfold.ContactDistributionRank.complexRank_three_iff_dim_seven",
+  "text": "contact-distribution-rank-arithmetic.md",
+  "provenance": "authored"
+}
