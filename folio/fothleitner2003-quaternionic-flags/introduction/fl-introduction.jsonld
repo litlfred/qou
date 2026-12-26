@@ -13,6 +13,11 @@
   "label": "fl-introduction",
   "kind": "prose",
   "title": "Introduction (§1)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/rem-fl-leaves-are-cells-withdrawn",
+    "papers/fothleitner2003-quaternionic-flags/blocks/rem-fl-leaves-are-dressing-orbits-withdrawn",
+    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells-corrected"
+  ],
   "cites": [
     "references/fothleitner2003",
     "references/azcarraga-perelomov-perezbueno1996",
