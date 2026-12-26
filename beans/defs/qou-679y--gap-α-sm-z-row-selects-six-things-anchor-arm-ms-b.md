@@ -49,3 +49,6 @@ So the derived scale raises α_s by +2.47×10⁻⁵ (+0.021 %). This matches the
 ## For the Dirac follow-ups thread
 - The running quark masses there should take α_s at the derived M_Z as the **bracket** (2L 0.1149962, 4L 0.1167295), labelled "Selected: S1–S6", not the midpoint.
 - Running α_s to another scale should reuse the producer's `_evaluate_upward_flow_arms` with the same anchor and thresholds, so no measured quark mass enters.
+
+### Update 2026-12-26T13:40Z
+S5 is a no-go on main: there is no adopted τ-word mass. The W1–W4 candidates in lepton_trace_weight_rule give m_τ ≈ 50–211 MeV, all below Λ = 327 MeV, so the flow cannot run. S6 bracket card posted to Carl: /mnt/project-files/alpha-s-conditional-2026-12-18/alpha-s-row-s5-s6-card-2026-12-26.md. Keep this bean open.
