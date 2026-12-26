@@ -76,7 +76,7 @@ theorem first_braid_whiskered (Y : C) :
         ((α_ X X (X ⊗ Y)).inv ≫ (β_ X X).hom ▷ (X ⊗ Y) ≫ (α_ X X (X ⊗ Y)).hom) ≫
         (X ◁ ((α_ X X Y).inv ≫ (β_ X X).hom ▷ Y ≫ (α_ X X Y).hom)) := by
   have yb := congrArg (· ▷ Y) (BraidedCategory.yang_baxter' X X X)
-  simp only at yb
+  beta_reduce at yb
   calc _ = 𝟙 _ ⊗≫ (((β_ X X).hom ▷ X ⊗≫ X ◁ (β_ X X).hom ⊗≫ (β_ X X).hom ▷ X) ▷ Y) ⊗≫ 𝟙 _ := by
           monoidal
     _ = 𝟙 _ ⊗≫ ((𝟙 _ ⊗≫ (X ◁ (β_ X X).hom ⊗≫ (β_ X X).hom ▷ X ⊗≫ X ◁ (β_ X X).hom) ⊗≫ 𝟙 _)
@@ -103,8 +103,10 @@ theorem crossN_braid : ∀ (n i : ℕ), i + 1 ≤ n →
       rw [crossN_succ_zero, crossN_succ_succ, crossN_succ_zero]
       exact first_braid_whiskered X (tpow X m)
   | m + 1, i + 1, h => by
-      rw [crossN_succ_succ, crossN_succ_succ, ← whiskerLeft_comp, ← whiskerLeft_comp,
-        ← whiskerLeft_comp, ← whiskerLeft_comp, crossN_braid m i (by omega)]
+      have ih := congrArg (X ◁ ·) (crossN_braid m i (by omega))
+      simp only [MonoidalCategory.whiskerLeft_comp] at ih
+      rw [crossN_succ_succ, crossN_succ_succ]
+      exact ih
 
 theorem crossN_far : ∀ (n i j : ℕ), i + 2 ≤ j → j ≤ n →
     crossN X n i ≫ crossN X n j = crossN X n j ≫ crossN X n i
@@ -117,8 +119,10 @@ theorem crossN_far : ∀ (n i j : ℕ), i + 2 ≤ j → j ≤ n →
       exact first_comm_whiskered X (tpow X (m + 1)) _
   | m + 1, i + 1, 0, h, _ => absurd h (by omega)
   | m + 1, i + 1, j + 1, h, h' => by
-      rw [crossN_succ_succ, crossN_succ_succ, ← whiskerLeft_comp, ← whiskerLeft_comp,
-        crossN_far m i j (by omega) (by omega)]
+      have ih := congrArg (X ◁ ·) (crossN_far m i j (by omega) (by omega))
+      simp only [MonoidalCategory.whiskerLeft_comp] at ih
+      rw [crossN_succ_succ, crossN_succ_succ]
+      exact ih
 
 /-- The crossings as elements of the automorphism group (generator `i` of `BraidGroup (n+1)`). -/
 noncomputable def crossAut (n : ℕ) (i : Fin (n + 1)) : Aut (tpow X (n + 1)) := crossIsoN X n i
@@ -171,14 +175,16 @@ noncomputable def conjWhiskerRightAlgY (Y : C) : End (X ⊗ X) →ₐ[K] End (X 
     show (α_ X X Y).inv ≫ ((0 : X ⊗ X ⟶ X ⊗ X) ▷ Y) ≫ (α_ X X Y).hom = 0
     simp
   map_add' f g := by
-    show (α_ X X Y).inv ≫ ((f + g) ▷ Y) ≫ (α_ X X Y).hom =
+    show (α_ X X Y).inv ≫ (((f : X ⊗ X ⟶ X ⊗ X) + g) ▷ Y) ≫ (α_ X X Y).hom =
       (α_ X X Y).inv ≫ (f ▷ Y) ≫ (α_ X X Y).hom + (α_ X X Y).inv ≫ (g ▷ Y) ≫ (α_ X X Y).hom
-    rw [MonoidalPreadditive.add_whiskerRight, Preadditive.add_comp, Preadditive.comp_add]
+    erw [MonoidalPreadditive.add_whiskerRight]
+    rw [Preadditive.add_comp, Preadditive.comp_add]
   commutes' r := by
     simp only [Algebra.algebraMap_eq_smul_one]
     show (α_ X X Y).inv ≫ ((r • 𝟙 (X ⊗ X)) ▷ Y) ≫ (α_ X X Y).hom = r • 𝟙 _
     rw [MonoidalLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul]
-    simp
+    simp only [id_whiskerRight, Category.id_comp, Iso.inv_hom_id]
+    rfl
 
 /-- **Cluster factorization, every `n`.** Each crossing is the image of the one two-body
 braiding under a `K`-algebra map. -/
