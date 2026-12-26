@@ -1,9 +1,10 @@
 import { proposition } from "../../schema/builders";
 
 /**
- * The trace equation of prop:gravity-trace-equation-dim3 and the action behind
- * it fix no value of the gravitational coupling: a constant rescaling of the
- * contact form moves the coupling (owner card 2026-12-26).
+ * The trace equation of prop:gravity-trace-equation-dim3 fixes no value of the
+ * gravitational coupling, and the action depends on the coupling, the weight
+ * coefficient and the contact form only up to a common rescaling (owner card
+ * 2026-12-26).
  */
 export default proposition({
   label: "prop:gravitational-coupling-scale",

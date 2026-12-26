@@ -7,13 +7,15 @@ import Mathlib.Tactic.LinearCombination
 Lean sibling of `prop:scalar-curvature-coupling-no-source`.
 
 At a point of the Fefferman space let `G` be the Einstein tensor, `g` the metric
-and `K` the null fibre generator.  A term `F · R` in the Lagrangian contributes
-`F G - ∇²F + (□F) g` to the source.  Collect everything except `F G` in `T`:
-for fields pulled back from the three-manifold, `T(K, K) = 0`.  The geometric
+and `K` the null fibre generator.  Subtracting `F · R` from the gravitational Lagrangian
+contributes `F G - ∇²F + (□F) g` to the source.  Collect everything except
+`F G` in `T`, the two derivative terms included; `T(K, K) = 0` holds for fields pulled back from the
+three-manifold whose Lagrangian contains the metric only algebraically.  The geometric
 input is `g(K, K) = 0`, `T(K, K) = 0` and that `G(K, K)` is a unit (it is a
 positive number for a Fefferman metric).  The file proves that the field
 equation then says exactly two things: `F = κ⁻¹` at the point, and `Λ g = T`,
-an equation with no Einstein tensor in it.
+an equation with no Einstein tensor in it.  That `F` is then constant on the
+manifold, so that the derivative terms leave `T`, is not part of this file.
 
 Ref: [graham1987]
 -/

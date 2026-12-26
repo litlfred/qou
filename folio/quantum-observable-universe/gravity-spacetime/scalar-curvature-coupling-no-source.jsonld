@@ -12,9 +12,10 @@
   ],
   "label": "prop:scalar-curvature-coupling-no-source",
   "kind": "proposition",
-  "title": "A scalar coupled to the curvature cancels the Einstein tensor",
+  "title": "A function coupled to the scalar curvature supplies no fibre source",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prose-cr-structure-lorentzian-lift"
+    "papers/quantum-observable-universe/blocks/prose-cr-structure-lorentzian-lift",
+    "papers/quantum-observable-universe/blocks/def-q-yang-mills-levi"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-scalar-curvature-coupling-no-source"
