@@ -92,6 +92,21 @@
         },
         "reviewed_tree": "b9ea15330ca1175f4091849f2c617f9f3d13dab4",
         "evidence": "Compared again after an edit to the closing explanatory paragraph only (the group is isomorphic to the knot group by prop:ideal-gluing-presentation); the displayed statement and its proof are unchanged, and VOL_5_2_two_forms gives the two forms of the volume constant."
+      },
+      {
+        "field_hash": {
+          "md": "4517d1181a1c",
+          "ts": "777ab0aead4f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:13:48.723102Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "lean.ref QOU/Transcendental/BraidKnotOctonion/FiveTwoVolumeConstant/VOL52TwoForms.lean:18 VOL_5_2_two_forms states only item 1 (angle form by rfl, dilog form VOL_5_2_eq_dilog). Items 2-4 are separate declarations in the same folder (fiveTwoShape_angles_sum, fiveTwoShape_law_of_sines, fiveTwoTriangulation_volume, fiveTwoTriangulation_middle_shape, edge_zero/edge_one/edge_two) and are not stated by the referenced theorem, so the cited Lean does not say what the 4-item statement says. Needs a bundle theorem. Not compiled here: VOL52EqDilog olean missing from the restored tree."
       }
     ]
   }
