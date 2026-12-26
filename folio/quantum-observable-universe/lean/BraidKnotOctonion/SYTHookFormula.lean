@@ -37,7 +37,7 @@ the Frame–Robinson–Thrall hook dimension `dimHLF l`.  Composes the counting 
 (`n ≤ 4`).  This closes `dimSYT = dimHLF` on the genuine count for the small-`n` range. -/
 theorem numStandardYoungTableaux_eq_dimHLF_le4 (l : List ℕ) (hl : List.Sorted (· ≥ ·) l)
     (hmem : l ∈ shapesLE4) :
-    numStandardYoungTableaux (YoungDiagram.ofRowLens l hl) = dimHLF l := by
+    numStandardYoungTableaux (YoungDiagram.ofRowLens l (List.Pairwise.sortedGE hl)) = dimHLF l := by
   rw [← numSYTenum_eq_numStandardYoungTableaux l hl]
   exact numSYTenum_eq_dimHLF_le4 l hmem
 
