@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-triangle-signature-defect",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:triangle-signature-defect",
+  "kind": "proposition",
+  "title": "Spherical, Euclidean and hyperbolic triangle signatures, and the three smallest hyperbolic defects",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-triangle-signature-defect"
+  ],
+  "cites": [
+    "references/hurwitz1892",
+    "references/farkas-kra1992"
+  ],
+  "tags": [
+    "brings-surface",
+    "triangle-group",
+    "hurwitz-bound",
+    "signature",
+    "riemann-hurwitz"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.HurwitzTriangleStatements.triangle_defect_statement",
+  "text": "triangle-signature-defect.md",
+  "provenance": "authored"
+}

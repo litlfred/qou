@@ -6,4 +6,4 @@ The :refterm[photon]{#photon} is not a link. It is the $B_3$-conjugacy class of 
 
 **The conjecture.** Eating a Goldstone boson is the passage to two linked components: one component for the gauge boson and one for the Goldstone boson it absorbs. The mass of each massive vector boson is then the Markov trace of its two-component link, weighted by the appropriate Hoefsmit projector.
 
-**What is open.** No closed braid is assigned here to the Goldstone bosons, nor to the gauge bosons before the breaking, and the operation that joins them is not constructed. The mass formula depends on that operation.
+**Open questions.** No closed braid is assigned here to the Goldstone bosons, nor to the gauge bosons before the breaking, and the operation that joins them is not constructed. The mass formula depends on that operation.
