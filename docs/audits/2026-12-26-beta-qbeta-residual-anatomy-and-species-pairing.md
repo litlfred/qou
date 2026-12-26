@@ -91,3 +91,43 @@ Both readings fail all three parts of the pass test, as predicted: in neutron-ri
 **Scope (a).** This rules out these two scalings of the existing table. It says nothing about a proton shell term that grows with N − Z.
 
 **What is left.** Every species-split route tried so far (two pairing, two shell, the Otsuka tensor) points the wrong way or overshoots. A derived mechanism that strengthens proton closures with N − Z is the open item; none is in the corpus.
+
+## Addendum: the oxygen anomaly (²¹–²⁵O → F)
+
+Preregistration: `computations/probes/beta_light_shell_levels/PREREGISTRATION.md` (commit e74f560047,
+pushed before the first run). Probe and witness beside it.
+
+**Where the miss sits.** Production arm_4, B_pred − B_AME. Neutron-rich oxygen is underbound by
+−3.0, −4.7, −7.2, −7.4, −7.4 MeV at N = 13–17; fluorine at N = 12–16 is within about ±2 MeV. So the
+O → F Q residual (+4.0 to +7.1 MeV, mean +5.71 MeV over N = 12–18) is an oxygen binding deficit, not a
+fluorine excess. The model's O → F step is symmetry (+12 to +24 MeV), deformation (F gains 1.7–2.2 MeV,
+O ≈ 0), pairing (−3.2 at even N) and Coulomb (−3.3); the shell term contributes 0.0–0.4 MeV.
+
+**Why the shell term was suspect.** The hand shell table gives a flat 0.30 MeV at particle number 8 and
+20. The Strutinsky correction of the model's own levels (`shell_term_from_levels`, L1) is
+S(8) = 0.295 ħω and S(20) = 0.363 ħω, about 4 MeV at A ≈ 24: ten times the hand value. The full-table
+swap to L1 was already scored there and made Q_β worse (11.9 → 14.6 %). A swap restricted to the light
+bands had not been scored.
+
+**Test.** For M ≤ 28 of either species, the shell entry becomes S_L1(M)·ħω(A), computed inside a copy
+of the producer from its own 30 subshell centroids, in mpmath with closed-form Gaussian–Laguerre
+integrals (width 1.2, order 6). The closed form reproduces the earlier float L1 at M = 2, 8, 20, 28
+(0.147, 0.295, 0.363, 0.032). The cut at 28 was chosen after seeing the residual; main scores exclude
+Z or N in {28, 29}, where the two tables join discontinuously.
+
+| reading (main, excl. 28/29) | Q median | Q rms | proton-magic mean \|r\| | O→F mean r | binding median |
+|---|---|---|---|---|---|
+| production | 11.750 % | 1.101 MeV | 1.647 MeV (82) | +5.71 MeV | 0.568 % |
+| L: light bands from levels | 11.894 % | 0.961 MeV | 1.043 MeV (82) | +2.69 MeV | 0.611 % |
+
+Including 28/29 (1009 transitions, 2548 nuclides): L gives Q median 12.21 %, rms 1.093 MeV, binding
+0.611 % against production 11.98 %, 1.120 MeV, 0.557 %.
+
+**Result: fails the preregistered test, as predicted.** P1 held (the O → F residual drops by 3.0 MeV)
+and P3 held (binding median worse, 0.568 → 0.611 %); P2 did not (Q median rises 0.14 points, though the
+rms falls 13 % and the proton-magic residual falls 37 %). So the model's own light shell gaps carry
+about half of the oxygen anomaly and most of the proton-magic Q excess, but at the cost of overbinding
+elsewhere and a slightly worse Q median. Scope (a): this one replacement of the light bands, with the
+hand table above 28 unchanged. It does not say the hand table's light amplitude is right; the large
+rms and magic-residual gains, set against a worse median, suggest the full-size gap is right near the
+closures and too large away from them (an amplitude-versus-band-shape question). Not wired.
