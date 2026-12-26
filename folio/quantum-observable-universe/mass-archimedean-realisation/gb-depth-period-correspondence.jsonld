@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "GS-depth $\\leftrightarrow$ Goncharov period-depth correspondence",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-curvature-rank-no-gb-stratification",
     "papers/quantum-observable-universe/blocks/prop-q-dilogarithm-exists",
     "papers/quantum-observable-universe/blocks/conj-categorical-laplace-unique",
     "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal",

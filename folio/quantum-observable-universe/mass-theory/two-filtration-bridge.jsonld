@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "Two-filtration bridge: iterated-integral depth $\\leftrightarrow$ partition-cellular GB-depth via $e_\\lambda$",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-curvature-rank-no-gb-stratification",
     "papers/quantum-observable-universe/blocks/prop-explicit-central-idempotent",
     "papers/quantum-observable-universe/blocks/prop-cellular-depth-filtration"
   ],
