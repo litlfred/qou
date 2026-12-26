@@ -48,3 +48,5 @@ First piece: the algebra of 3-symmetric spaces. For a Lie algebra over a commuta
 2026-12-26: PR #18801 merged (2026-12-24 13:04Z). Four Lie algebra pieces are on main. Card posted to litlfred on how far to take the rest.
 
 2026-12-26: fifth piece on branch claude/project-thread-e5cdx0-nk5, head 2b5476fc9b: ThreeSymmetricSchur.lean (Schur for the torus, so the strict structure on the flag algebra is unique among all invariant ones) and ThreeSymmetricSphere.lean (tensors of S⁶ from the conjugate cross product). Checks pass; owner card posted for the PR. Left in the algebra: the Lie algebra G₂ behind S⁶ with uniqueness, uniqueness for Sp(2)/U(1)Sp(1) and S³ × S³, the matrix examples.
+
+2026-12-26: PR #20275 (approved by litlfred, DR-2931) is labelled ready-to-merge.
