@@ -54,3 +54,5 @@ Branch `claude/rado-closed-surface-2026-12-26` (stacked on PR 19785), package `t
 
 - `FiniteTriangulation.link_connected` (`Rado/LinkConnected.lean`): in any finite triangulation of a space whose points have small open neighbourhoods with preconnected punctured versions, any two triangles at a vertex are joined by triangles at it sharing edges through it. `link_connected_of_charted` discharges the local hypothesis for any space charted on ℂ (`Rado/PuncturedChart.lean`). With `card_edge` (each edge in two triangles) this makes each vertex link one cycle. Sorry-free, standard axioms.
 - Orientation half, measured: still open and the hardest item left. Neither the cell structure nor `chart_cells` tracks the direction of the bounding cycles, so coherence across a segment (the two sides run it in opposite directions) needs either a left/right-side theory for Jordan cycles in a chart plus the fact that holomorphic chart changes keep that side, or a degree/winding argument. Neither is in Mathlib v4.32 or schoenflies-lean. Multi-day.
+
+- 2026-12-26: owner tapped "open the PR now". Issue #20007, PR #20008 (steps 1–3a, stacked on #19785).
