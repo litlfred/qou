@@ -324,6 +324,7 @@ import BraidKnotOctonion.Topology.ClosedBraidGroup.CoverTransport
 import BraidKnotOctonion.Topology.ClosedBraidGroup.Diagram
 import BraidKnotOctonion.Topology.ClosedBraidGroup.LoopClass
 import BraidKnotOctonion.Topology.ClosedBraidGroup.PolygonalClosure
+import BraidKnotOctonion.Topology.ClosedBraidGroup.Presentations
 import BraidKnotOctonion.Topology.ClosedBraidGroup.Regions
 import BraidKnotOctonion.Topology.ClosedBraidGroup.UniversalColouring
 import BraidKnotOctonion.Topology.ClosedBraidGroup.VerticalChart
