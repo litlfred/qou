@@ -1,13 +1,21 @@
-Part 1 is proved from the relations alone in `UqSl3QuantumCasimir`. For each generator $g$, the
-difference $Xg - c_g\,gX$ is written as an explicit two-sided combination $\sum L\,(\text{relator})\,R$ of
-the defining relators, and every relator vanishes (`casX_E1`, `casX_E2`, `casX_F1`, `casX_F2`, `casX_K1`,
-`casX_K2`, `casX_K1i`, `casX_K2i`). The multipliers are written out in
-the Lean source and checked by `simp`, with no division. Part 2 follows by moving $M$ past each generator
-(`casC_comm_E1` through `casC_comm_K2i`). The first-node $\mathfrak{sl}_2$ Casimir
-$(q - q^{-1})^2F_1E_1 + qK_1 + q^{-1}K_1^{-1}$ is checked the same way (`casimir1_comm_E1`,
-`casimir1_comm_K1`).
+Write $h = q - q^{-1}$, so that $E_i F_i - F_i E_i = (K_i - K_i^{-1})/h$ in cleared form. The element $X$ has three Cartan terms, $1$, $q^{-2}K_1^{-2}$ and $q^{-4}K_1^{-2}K_2^{-2}$, one for each weight $\varepsilon_1, \varepsilon_2, \varepsilon_3$ of the colour triple, and three root terms $F_\alpha E_\alpha$ times a $K$-monomial, one for each positive root $\alpha_1, \alpha_2, \alpha_1 + \alpha_2$. Commuting a generator past $X$ produces, from each Cartan term, a $K$-monomial times the generator; from each root term it produces a commutator $[E_i, F_\alpha]$, which by the relations is again a $K$-monomial, or a $q$-commutator of $E_i$ with $E_\alpha$, which the Serre relations control. The coefficients of $X$ are chosen so that these contributions cancel in groups.
 
-For part 3, `UqSl3CasimirFundamental` checks that the unit-built generators on $W$ satisfy the relations
-(`fundamental_rel`), evaluates $X$ to the diagonal element
-$(1 + q^{-4} + q^{-6})e_{11} + (q^2 + q^{-2} + q^{-4})(e_{22} + e_{33})$ (`casX_fundamental`), checks that
-$M$ is a companion (`fundM_companion`), and multiplies (`casC_fundamental`).
+*Part 1, the $K_i$.* Every term of $X$ has weight zero: the $K$-monomials commute with each $K_i$, and $F_\alpha E_\alpha$ lowers and then raises by the same root. So $X$ commutes with $K_1^{\pm1}$ and $K_2^{\pm1}$.
+
+*Part 1, $XE_1 = q^{-2}E_1X$.* Compute $XE_1 - q^{-2}E_1X$ term by term; it splits into three groups that vanish separately.
+
+- The terms $1$, $q^{-2}K_1^{-2}$ and $h^2 q^{-1} F_1E_1K_1^{-1}$. The first two give $(1 - q^{-2})E_1$ and $(q^{-6} - q^{-4})E_1K_1^{-2}$, using $K_1^{-2}E_1 = q^{-4}E_1K_1^{-2}$. In the third, $E_1$ moves past $K_1^{-1}$ at the cost of $q^{-2}$, and moving it past $F_1$ produces the commutator, $E_1F_1 = F_1E_1 + (K_1 - K_1^{-1})/h$. The terms $F_1E_1^2K_1^{-1}$ cancel, and what remains is $-h q^{-3}(K_1 - K_1^{-1})E_1K_1^{-1} = -(1 - q^{-2})E_1 + (q^{-4} - q^{-6})E_1K_1^{-2}$. This is minus the first two.
+- The term $q^{-4}K_1^{-2}K_2^{-2}$ alone: $K_1^{-2}K_2^{-2}$ moves past $E_1$ with the factor $q^{-4}\cdot q^{2} = q^{-2}$, which is the twist, so it contributes nothing.
+- The terms $h^2q^{-3}F_2E_2K_1^{-2}K_2^{-1}$ and $-h^2q^{-2}F_{12}E_{12}K_1^{-1}K_2^{-1}$. In the first, $E_1$ commutes with $F_2$ but not with $E_2$; the result is $-h^2 q^{-5}F_2E_{12}K_1^{-2}K_2^{-1}$, which is where $E_{12} = E_1E_2 - q^{-1}E_2E_1$ appears. In the second, two facts are used. The Serre relation $E_1^2E_2 - [2]_qE_1E_2E_1 + E_2E_1^2 = 0$ is exactly $E_1E_{12} = q\,E_{12}E_1$, and the commutation relations give $E_1F_{12} = F_{12}E_1 + F_2K_1^{-1}$. With them the $F_{12}E_1E_{12}$ terms cancel and the leftover is $+h^2q^{-5}F_2E_{12}K_1^{-2}K_2^{-1}$, which cancels the first.
+
+*Part 1, $XE_2 = E_2X$.* The same three-group pattern holds with the roles of the two nodes exchanged. The term $1$ commutes with $E_2$. The terms $q^{-2}K_1^{-2}$, $q^{-4}K_1^{-2}K_2^{-2}$ and the $F_2E_2$ term cancel through $E_2F_2 - F_2E_2 = (K_2 - K_2^{-1})/h$. The $F_1E_1$ and $F_{12}E_{12}$ terms cancel through the other Serre relation, which is $E_{12}E_2 = q\,E_2E_{12}$, and the commutator of $E_2$ with $F_{12}$, which is a multiple of $F_1$ times a $K$-monomial.
+
+*Part 1, the $F_i$.* The computation is the mirror image. Moving $F_i$ through $X$ uses the same commutators read from the other side, and the Serre relations for the $F$'s in place of those for the $E$'s; the twist factors are inverted, so $XF_1 = q^2F_1X$ and $XF_2 = F_2X$.
+
+*Part 2.* $M$ twists $E_1$ and $F_1$ by the inverse factors and commutes with the other generators. So $(XM)E_1 = X\,q^2E_1M = q^2 \cdot q^{-2}E_1XM$, the same for $F_1$ with $q^{-2}$ and $q^2$, and $XM$ commutes with $E_2$, $F_2$ and the $K_i^{\pm1}$ because both factors do. Hence $XM$ commutes with all eight generators.
+
+*Part 3.* On $W$, $E_1 = e_{12}$, $E_2 = e_{23}$, $F_1 = e_{21}$, $F_2 = e_{32}$, $K_1 = \mathrm{diag}(q, q^{-1}, 1)$, $K_2 = \mathrm{diag}(1, q, q^{-1})$, and these satisfy the defining relations. Every term of $X$ is diagonal. The Cartan terms give $\mathrm{diag}(1 + q^{-4} + q^{-6},\ 2 + q^{-4},\ 1 + 2q^{-2})$. The root terms are $F_1E_1 = e_{22}$, $F_2E_2 = e_{33}$, $E_{12} = e_{13}$ and $F_{12} = -q\,e_{31}$, so $F_{12}E_{12} = -q\,e_{33}$; with their $K$-monomials they add $h^2$ at $e_{22}$ and $h^2(q^{-2} + 1)$ at $e_{33}$. Since $h^2 = q^2 - 2 + q^{-2}$, the second and third entries both become $q^2 + q^{-2} + q^{-4}$, and
+$$X = (1 + q^{-4} + q^{-6})\,e_{11} + (q^2 + q^{-2} + q^{-4})(e_{22} + e_{33}).$$
+The diagonal $M = m\,\mathrm{diag}(q^2, 1, 1)$ has the companion property (conjugation by it scales $e_{12}$ by $q^2$ and $e_{21}$ by $q^{-2}$, and fixes $e_{23}$, $e_{32}$), and multiplying, $q^2(1 + q^{-4} + q^{-6}) = q^2 + q^{-2} + q^{-4}$, so $XM = m(q^2 + q^{-2} + q^{-4}) \cdot 1$. $\square$
+
+In Lean each identity of part 1 is checked by writing $Xg - c_g\,gX$ as an explicit two-sided combination of the defining relators (`casX_E1` to `casX_K2i`, in `UqSl3QuantumCasimir`), part 2 is `casC_comm_E1` to `casC_comm_K2i`, and part 3 is `casX_fundamental`, `fundM_companion` and `casC_fundamental` in `UqSl3CasimirFundamental`.

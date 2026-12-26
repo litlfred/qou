@@ -79,8 +79,8 @@ theorem isAlgebraic_q0_over_of_isAlgebraic_vol_over (F : IntermediateField ℚ K
         2 * (V / (1 - q₀⁻¹) ^ 2) * (Polynomial.aeval q₀ P / Polynomial.aeval q₀ Q) := by
       linear_combination hpin
     rw [hpin']
-    field_simp [hq0_ne0, hq0_sub1_ne, hsq_ne, hQ]
-    ring
+    simp only [div_eq_mul_inv]
+    linear_combination (-2*((aeval q₀) Q)⁻¹*(aeval q₀) P*(aeval q₀) Q*V*((1 - q₀⁻¹) ^ 2)⁻¹*(q₀*q₀⁻¹ - 2*q₀ + 1)) * mul_inv_cancel₀ hq0_ne0 + (2*((aeval q₀) Q)⁻¹*(aeval q₀) P*(aeval q₀) Q*V*q₀^2) * mul_inv_cancel₀ hsq_ne + (2*(aeval q₀) P*V*q₀^2) * mul_inv_cancel₀ hQ
   have hq0_E : IsAlgebraic E q₀ := ⟨Ψ, hΨ_ne, hΨ_eval⟩
   exact hq0_E.restrictScalars F
 

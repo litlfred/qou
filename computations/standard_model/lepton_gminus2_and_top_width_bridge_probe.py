@@ -41,6 +41,13 @@ from q_parameter import q_at  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 105
 OUT_DPS = 85
 flint.ctx.dps = WORK_DPS
@@ -202,7 +209,7 @@ def main() -> None:
     Vtb_framed = arb(w_ckm["data"]["candidate_arms"]["arms"][2]["moduli_85dps"]["V_tb"])
 
     # Pure-QOU torus-link Plancherel M_W = M_Z / ((P_3/P_2)([2]/2)^2) (F22 drained — zero published EW fit!)
-    M_Z = arb("91.1876")
+    M_Z = arb(_QOU_MZ_STR)
     P2 = arb(1) / arb(2) + (arb(3) / arb(2)) * (h0 ** 2) + (arb(1) / arb(2)) * (h0 ** 4)
     P3 = arb(1) / arb(2) + arb(3) * (h0 ** 2) + (arb(5) / arb(2)) * (h0 ** 4) + (arb(1) / arb(2)) * (h0 ** 6)
     M_W_plancherel = M_Z / ((P3 / P2) * ((q2 / arb(2)) ** 2))
