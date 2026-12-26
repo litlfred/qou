@@ -47,7 +47,7 @@ So the earlier failure of all six left-right contents is removed by adding one f
 contents fit equally well and give different scales. A further independent relation, or a derived content, would be needed to test it.
 
 ## Not checked
-Heavy-state matching constants, three loops, contents without D parity, and proton decay, which may constrain M_U this low.
+Heavy-state matching constants, three loops, and contents without D parity. Proton decay: `2026-12-26-proton-decay-unification-scales.md`.
 
 ## Independent review (2026-12-26, another session, own code written from this note)
 - Confirmed: the three Lean statements; every slope coefficient, rederived from the multiplets; the tables and conclusions of sections 2 and 3
