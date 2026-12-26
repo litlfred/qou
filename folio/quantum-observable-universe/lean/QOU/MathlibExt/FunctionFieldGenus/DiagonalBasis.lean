@@ -139,7 +139,7 @@ theorem finrank_quot_poly_sup_deg (N : ℤ) :
     have h2 : algebraMap k[X] (RatFunc k) (s - p * X ^ m) = d * RatFunc.X ^ m := by
       rw [hψ] at e
       rw [map_sub, map_mul, map_pow, RatFunc.algebraMap_X, eq_sub_iff_add_eq'.2 e]
-      field_simp
+      linear_combination (-(algebraMap k[X] (RatFunc k)) s) * mul_inv_cancel₀ hX
     have h3 : s - p * X ^ m = 0 := by
       have h4 : algebraMap k[X] (RatFunc k) (s - p * X ^ m) ∈ degSub k (-1) := by
         rw [h2, mul_X_pow_mem_degSub]
@@ -174,7 +174,8 @@ theorem finrank_quot_poly_sup_deg (N : ℤ) :
     have h4 : ψ s - c = algebraMap k[X] (RatFunc k) (-p) -
         ((c - algebraMap k[X] (RatFunc k) p) * RatFunc.X ^ m - algebraMap k[X] (RatFunc k) s) *
           (RatFunc.X ^ m)⁻¹ := by
-      rw [hψ, map_neg]; field_simp; ring
+      rw [hψ, map_neg]
+      linear_combination (c - (algebraMap k[X] (RatFunc k)) p) * mul_inv_cancel₀ hX
     rw [h4]
     refine W.sub_mem (Submodule.mem_sup_left ⟨-p, rfl⟩) (Submodule.mem_sup_right ?_)
     have h5 : ((c - algebraMap k[X] (RatFunc k) p) * RatFunc.X ^ m - algebraMap k[X] (RatFunc k) s) *

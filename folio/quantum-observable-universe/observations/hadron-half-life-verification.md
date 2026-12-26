@@ -41,7 +41,7 @@ See [Table 3](#tbl:hadron-half-life-verification-table3-data).
 
 **Full computation with Skein-Coulomb enhancement**
 
-Integrating the Skein-Coulomb Fermi function gives the deviations from the six observed half-lives listed below; these are computed outside Lean, no script in the repository reproduces them, and the Lean check `all_six_agree` covers only the ratios below $1.25$ of Table 3:
+Integrating the Skein-Coulomb Fermi function gives the deviations from the six observed half-lives listed below; these are computed outside Lean, and no script in the repository reproduces them:
 
 See [Table 4](#tbl:hadron-half-life-verification-table4-data).
 

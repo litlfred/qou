@@ -1,4 +1,3 @@
-import QOU.Transcendental.MassTheory.HadronicMassData.Row4BindingFromSkein
 import QOU.Transcendental.MassTheory.HadronicMassData
 import QOU.MassTheory.HadronicMass
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
