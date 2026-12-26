@@ -58,7 +58,7 @@ theorem growth_coneProd [CompleteSpace F] (hU : Convex ℝ (U : Set E)) (hH : �
         (pow_nonneg hH0 _) hM0)
     · rw [show homog U m η l = 0 from Pi.single_eq_of_ne (M := fun n => smoothForms F U n) h η]
       change ‖iteratedFDeriv ℝ i (fun _ => 0) z‖ ≤ _
-      rw [iteratedFDeriv_zero_fun, Pi.zero_apply, norm_zero]
+      simp only [← Pi.zero_def, iteratedFDeriv_zero, Pi.zero_apply, norm_zero]
       exact mul_nonneg hM0 (pow_nonneg hH0 _)
   have hη : (fun l => pull (a x) (a x).contDiff.contDiffOn (ha x) (homog U m η l)) =
       homog U m η := by

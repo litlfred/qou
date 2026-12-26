@@ -32,7 +32,7 @@ theorem quantum_volume_form :
       Coalgebra.comul (R := R) (qdet R q n) = qdet R q n ⊗ₜ[R] qdet R q n ∧
       ∀ a : OqMat R q n, qdet R q n * a = a * qdet R q n) ∧
     ((∀ i j, HopfAlgebra.antipode R (slx R q n i j) = cofactor q (slx R q n) i j) ∧
-      ((Algebra.TensorProduct.assoc R R (OqSL R q n) (OqSL R q n) (Ext R q n)).toAlgHom.comp
+      ((Algebra.TensorProduct.assoc R R R (OqSL R q n) (OqSL R q n) (Ext R q n)).toAlgHom.comp
         (Algebra.TensorProduct.map (Bialgebra.comulAlgHom R (OqSL R q n)) (AlgHom.id R _))).comp
           (slCoaction R q n) =
         (Algebra.TensorProduct.map (AlgHom.id R _) (slCoaction R q n)).comp (slCoaction R q n) ∧

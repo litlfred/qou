@@ -24,8 +24,13 @@ variable {X : Type*} {H : Type*} [Ring H] [StarRing H] [Algebra ℚ H]
 /-- `ℓ²(X)`. -/
 abbrev L2 (X : Type*) : Type _ := lp (fun _ : X => ℂ) 2
 
+private theorem summable_of_finite_support' {Y : Type*} {f : Y → ℝ} (h : (Function.support f).Finite) :
+    Summable f :=
+  summable_of_ne_finset_zero (s := h.toFinset) fun y hy => by
+    simpa [Set.Finite.mem_toFinset, Function.mem_support] using hy
+
 /-- The unit vector at `x`. -/
-noncomputable def pt (x : X) : L2 X := ⟨Set.indicator {x} fun _ => 1, memℓp_gen (summable_of_finite_support
+noncomputable def pt (x : X) : L2 X := ⟨Set.indicator {x} fun _ => 1, memℓp_gen (summable_of_finite_support'
   ((Set.finite_singleton x).subset fun y hy => by
     by_contra h
     refine hy ?_

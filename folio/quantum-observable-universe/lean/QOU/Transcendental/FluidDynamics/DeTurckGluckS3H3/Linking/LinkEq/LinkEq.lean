@@ -61,7 +61,7 @@ theorem link_eq {a b : ℝ} {γ η : ℝ → S3} (hγ : ClosedCurve a γ) (hη :
       have h3 : dot4 (comb (fun s => flat p.v (γ s).v) (fun t => flat p.v (η t).v) p.v cA'.f cB'.f cD'.f σ ρ s t) p.v =
           cA'.f σ ρ * dot4 (flat p.v (γ s).v) p.v - cB'.f σ ρ * dot4 (flat p.v (η t).v) p.v + cD'.f σ ρ * dot4 p.v p.v := by
         simp only [comb, dot4, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
-      simp only at h2
+      (try simp only at h2)
       rw [h3, dot4_flat pp, dot4_flat pp, pp] at h2
       simpa [dot4] using h2
     have h4 : ρ = 1 / 2 := by simp only [cD'] at h1; linarith
