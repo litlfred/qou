@@ -98,6 +98,7 @@ export default table({
   ],
   tags: ["introduction", "standard-model", "lagrangian", "parameters", "summary-table"],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Owner card tap by Carl 2026-12-26 21:09:35Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMFqZW3vDETEpLa9njbVCoe7), verbatim option \"UV hook state, flag its mass\" on \"How should the paper treat the heavy second doublet H₂?\". Basis: docs/audits/2026-12-26-h2-second-doublet.md (H₂ = the H₃(q) (2,1)-hook idempotent, Lean QOU.StandardModel.Sm36HookIdempotent row28_hook; no carrier word; k_H = 2 selected against data, as in docs/audits/2026-12-17-stage-t2-fit-audit.md). Wording only: no number, statement, label or Lean changed. The \"single-doublet\" slice gains a gloss: 1H is the one electroweak Higgs doublet, carried by T(2,8) under N12; the ultraviolet (2,1)-hook state H₂ is not a carrier and lies outside the slice. Former wording: \"On the flat-modulus, single-doublet, mass-dimension $d \\le 4$ slice,\"." },
     { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). The hypercharge coupling was written g_1 (with g_1 = e/cos theta_W); it is g' (the GUT g_1 = sqrt(5/3) g' is a different normalisation)." },
     {
       kind: "status",

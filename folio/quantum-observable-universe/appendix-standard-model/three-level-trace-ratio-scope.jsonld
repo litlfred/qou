@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-three-level-trace-ratio-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:three-level-trace-ratio-scope",
+  "kind": "remark",
+  "title": "Trace ratios across quark, nucleon and nuclear levels: the identities and the missing inputs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+  ],
+  "tags": [
+    "standard-model",
+    "markov-trace",
+    "borromean",
+    "lepton",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading.three_level_character_ratio_telescopes",
+  "text": "three-level-trace-ratio-scope.md",
+  "provenance": "authored"
+}

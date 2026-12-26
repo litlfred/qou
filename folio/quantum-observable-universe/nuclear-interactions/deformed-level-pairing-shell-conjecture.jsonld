@@ -29,7 +29,7 @@
     "deformation",
     "alpha-decay"
   ],
-  "leanRef": "qou:QOU.Nuclear.DeformedLevelPairing.DeformedLevelPairingShell",
+  "leanRef": "qou:QOU.Nuclear.DeformedLevelPairing.DeformedLevelPairingShellOnPremises",
   "text": "deformed-level-pairing-shell-conjecture.md",
   "provenance": "authored"
 }

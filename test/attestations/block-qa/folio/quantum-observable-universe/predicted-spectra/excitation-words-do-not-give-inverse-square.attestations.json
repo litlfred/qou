@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/predicted-spectra/excitation-words-do-not-give-inverse-square",
+    "path": "folio/quantum-observable-universe/predicted-spectra/excitation-words-do-not-give-inverse-square"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "af35d01ed953",
+          "ts": "1d6264a62b8f",
+          "lean": "6b45998de322",
+          "lean_statement": "0153ab95c32a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
+        "evidence": "Items 1-2 = hopf_stabilised_strictly_reduced_vs_sameStrand_nonreduced (item 2 for larger k argued in the narrative); item 3 = affine_sequence_cannot_match_balmer_inv_sq. Independent review agent agreed."
+      }
+    ]
+  }
+}

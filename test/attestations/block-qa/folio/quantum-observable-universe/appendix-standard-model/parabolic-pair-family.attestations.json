@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/parabolic-pair-family",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/parabolic-pair-family"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0b9452b7fc94",
+          "ts": "23503d239a68"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r6-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:52:55.897212Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Compiled lean/QOU/EightfoldWay/ParabolicPairFamily.lean (rc=0); #print axioms on sum_qIntU_even_eq_pairProduct, pairProduct_sym2, alphaEm_tree_is_P9, mesonCore_ne_alphaEm_tree = propext, Classical.choice, Quot.sound. Item 1 = lean.ref :94 (sum_{m<N} [2m+2] = [N][N+1], every N, CommRing, q a unit). Items 2-4 are the declarations the .md names inline, all in the same file: pairProduct_parabolic :106 ([N+2]! = [N]! P_{N+1}), pairProduct_sym2 :111, pairProduct_at_one, pairProduct_index_injective, pairProduct_at_one_injective [CharZero], alphaEm_tree_is_P9, mesonCore_is_P3, mesonCore_ne_alphaEm_tree [CharZero]. Hypotheses match, including char 0 only where the .md says so. The proof explains the two recursions (qIntU_succ_succ_sub, qIntU_two_mul_succ) and the induction. The Scope paragraph correctly says N is selected, not derived. Nit (not a math issue): lean.ref covers item 1 only; a bundle theorem would make the ref cover all four items."
+      }
+    ]
+  }
+}
