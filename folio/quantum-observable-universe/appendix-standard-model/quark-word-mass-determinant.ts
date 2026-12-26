@@ -16,7 +16,7 @@ export default proposition({
     "prose:sm-params-theta-qcd",
   ],
   lean: {
-    ref: "qou:QOU.StandardModel.QuarkWords.det_up_mul_det_down",
+    ref: "qou:QOU.StandardModel.QuarkWords.det_square_of_generation_weights",
   },
   tags: ["standard-model", "quarks", "strong-cp"],
   authorNotes: [
