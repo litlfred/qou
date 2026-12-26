@@ -25,6 +25,8 @@ open Matrix hiding map
 
 variable {K : Type*} [CommRing K]
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-! ### Block embeddings `Sp(m) → Sp(n)` -/
 
 section Block

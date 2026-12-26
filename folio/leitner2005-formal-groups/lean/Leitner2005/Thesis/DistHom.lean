@@ -62,7 +62,7 @@ lemma constantCoeff_embed {τ : Type*} (e : ι → τ) (P : MvPowerSeries ι R) 
     have h2 : (Finsupp.mapDomain e c).degree = c.degree := by
       change (Finsupp.mapDomain e c).sum (fun _ n => n) = c.sum (fun _ n => n)
       exact Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)
-    rw [h2, Finsupp.degree_zero, eq_comm, Finsupp.degree_eq_zero_iff] at h1
+    rw [h2, map_zero, eq_comm, Finsupp.degree_eq_zero_iff] at h1
     rw [h1]
 
 lemma hasSubst_dbl {φ : κ → MvPowerSeries ι R} (h : NoConst φ) : HasSubst (dbl φ) :=

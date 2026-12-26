@@ -35,7 +35,7 @@ theorem exists_local {z₀ a₀ b₀ : ℂ} (h : IsLift (z₀, a₀, b₀)) :
   have e3 : ∀ᶠ z in 𝓝 z₀, (1 - z) / (1 - z₀) ∈ slitPlane :=
     hsub.eventually (near h1')
   have hinner : ∀ z : ℂ, HasDerivAt (fun w : ℂ => 1 - w) (-1) z := fun z => by
-    simpa using (hasDerivAt_const z (1 : ℂ)).sub (hasDerivAt_id z)
+    simpa using (hasDerivAt_const z (1 : ℂ)).fun_sub (hasDerivAt_id' z)
   have hq' : -b₀ = log (1 - z₀) + (-q : ℤ) * (Real.pi * I) := by
     rw [hq]; push_cast; ring
   -- the coordinates

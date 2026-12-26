@@ -39,7 +39,7 @@ lemma degInt_eq_pull (τ : ℝ) : degInt a b (fun s t => Φ (τ, x s, y t)) =
   obtain ⟨B, hB⟩ := ae_rect_reg hx hy
   refine integral_congr_ae ?_
   filter_upwards [hB] with c hc
-  have hd := (hΦ.differentiable one_le_two (τ, x c.1, y c.2)).hasFDerivAt
+  have hd := (hΦ.differentiable two_ne_zero (τ, x c.1, y c.2)).hasFDerivAt
   have h1 : HasDerivAt (fun s => Φ (τ, x s, y c.2)) (fderiv ℝ Φ (τ, x c.1, y c.2) (inU (deriv x c.1))) c.1 :=
     HasFDerivAt.comp_hasDerivAt (l := Φ) (f := fun s => (τ, x s, y c.2)) c.1 hd
       ((hasDerivAt_const _ _).prodMk (hc.1.1.prodMk (hasDerivAt_const _ _)))

@@ -88,8 +88,8 @@ lemma eps_mul_eq (A B : ι →₀ ℕ) :
     · rintro ⟨⟨a, a'⟩, ⟨c, c'⟩⟩ hx ⟨hx1, hx2⟩
       simp only [Finset.mem_product, Finset.mem_antidiagonal] at hx
       obtain ⟨ha, hc⟩ := hx
-      have hd1 : a.degree + a'.degree = A.degree := by rw [← ha, Finsupp.degree_add]
-      have hd2 : c.degree + c'.degree = B.degree := by rw [← hc, Finsupp.degree_add]
+      have hd1 : a.degree + a'.degree = A.degree := by rw [← ha, map_add]
+      have hd2 : c.degree + c'.degree = B.degree := by rw [← hc, map_add]
       have hne : ¬(a' = 0 ∧ c' = 0) := by
         rintro ⟨rfl, rfl⟩
         rw [add_zero] at ha hc; subst ha; subst hc; exact hx1 rfl

@@ -122,10 +122,9 @@ theorem laplace_pos {ω : ℝ} (hω : 0 < ω) (hb : 0 ≤ b)
       _ = _ := mul_one _
   have hzero : ψ ε₀ ≤ 0 := by
     have ht : Tendsto (fun ε : ℝ => ‖u‖ ^ 2 * (2 * ℓ).factorial * ε) (𝓝[>] 0) (𝓝 0) := by
-      have := (continuous_const.mul continuous_id : Continuous fun ε : ℝ =>
+      have := (continuous_const.fun_mul continuous_id' : Continuous fun ε : ℝ =>
         ‖u‖ ^ 2 * (2 * ℓ).factorial * ε).tendsto 0
-      simp only [mul_zero] at this
-      exact this.mono_left nhdsWithin_le_nhds
+      simpa using this.mono_left nhdsWithin_le_nhds
     refine ge_of_tendsto ht ?_
     filter_upwards [Ioo_mem_nhdsGT h0] with ε hε
     exact (hanti hε.1 h0 hε.2.le).trans (hle ε hε.1)

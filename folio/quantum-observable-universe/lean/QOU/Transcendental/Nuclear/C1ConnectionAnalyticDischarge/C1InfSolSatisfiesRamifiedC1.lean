@@ -56,7 +56,7 @@ theorem c1InfSol_satisfiesRamifiedC1 {P : ℝ} (hP : 1 < P) {T z : ℂ}
   have hbr_clr : T ^ 2 * (p ^ 4 * z ^ 2 - 1) * H2 =
       p * (p ^ 2 - 1) * T * z * H1 + p * (p ^ 2 - 1) * z ^ 2 * H0 := by
     have hc := congrArg (fun x => p * z ^ 2 * x) hbr
-    dsimp only at hc
+    try dsimp only at hc
     have hL : p * z ^ 2 * (T ^ 2 / p * (p ^ 4 - (z⁻¹) ^ 2) * H2) =
         T ^ 2 * (p ^ 4 * z ^ 2 - 1) * H2 := by field_simp
     have hR : p * z ^ 2 * ((p ^ 2 - 1) * T * z⁻¹ * H1 + (p ^ 2 - 1) * H0) =

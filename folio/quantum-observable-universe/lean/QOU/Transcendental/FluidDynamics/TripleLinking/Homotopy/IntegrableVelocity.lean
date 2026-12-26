@@ -39,8 +39,8 @@ lemma integrable_velocity {Q : Type*} [TopologicalSpace Q] [MeasurableSpace Q] [
     have hS : MeasurableSet (K ×ˢ (univ : Set (E × E'))) := hK.measurableSet.prod MeasurableSet.univ
     have h1 : Measurable ((K ×ˢ (univ : Set (E × E'))).indicator G) := by
       refine measurable_of_restrict_of_restrict_compl hS ?_ ?_
-      · exact (funext fun q => indicator_of_mem q.2 G : restrict _ (indicator _ G) = restrict _ G) ▸ hG.restrict.measurable
-      · have e : (K ×ˢ (univ : Set (E × E')))ᶜ.restrict ((K ×ˢ univ).indicator G) = fun _ => 0 :=
+      · exact (funext fun q => indicator_of_mem q.2 G : domRestrict _ (indicator _ G) = domRestrict _ G) ▸ hG.restrict.measurable
+      · have e : (K ×ˢ (univ : Set (E × E')))ᶜ.domRestrict ((K ×ˢ univ).indicator G) = fun _ => 0 :=
           funext fun q => indicator_of_notMem (s := K ×ˢ univ) q.2 G
         rw [e]; exact measurable_const
     refine ⟨_, (h1.comp (measurable_id.prodMk (hU.measurable.prodMk hV.measurable))).stronglyMeasurable, ?_⟩

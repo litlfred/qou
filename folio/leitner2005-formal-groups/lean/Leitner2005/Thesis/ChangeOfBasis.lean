@@ -1,4 +1,5 @@
 import Leitner2005.Thesis.DistMultBasis
+import Mathlib.Data.Finsupp.Lex
 
 /-!
 # The change-of-basis procedure of Proposition 5.1.3

@@ -46,7 +46,7 @@ theorem exists_primitive_of_tendsto_lintegral [CompleteSpace F] [FiniteDimension
   have h₀ : Tendsto (fun i => (M : ℝ≥0∞) * ∫⁻ x in C, ‖(d (φ i) - η).1 x‖ₑ ∂ν) l (𝓝 0) := by
     have h := ENNReal.Tendsto.const_mul (hlim C hC hCU) (Or.inr (ENNReal.coe_ne_top (r := M)))
     rwa [mul_zero] at h
-  refine tendsto_iff_edist_tendsto_0.2 (tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h₀ (fun _ => zero_le _)
+  refine tendsto_iff_edist_tendsto_0.2 (tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h₀ (fun _ => zero_le)
     fun i => ?_)
   have h₁ : B.cochain (μ := μ) (q + 1) (homog U (q + 1) (d (φ i))) γ -
       B.cochain (μ := μ) (q + 1) (homog U (q + 1) η) γ =
