@@ -218,5 +218,8 @@
     "shell": "0.938133803603"
    }
   }
- ]
+ ],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "q0AnchorReason": "stamped by hand to match coulomb_shape_probe.py, which stamps proton in source; a re-run on main moves E_C rows by up to 40 %, so the recorded run is kept and flagged"
 }
