@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/splay-integration-any-ring",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/splay-integration-any-ring"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "acc09814a048",
+          "ts": "b3828c49825b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:13:11.780077Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "QOU/LiftingDescent/PBWFormalGroup.lean:124 formalGroup_of_splay: basis B of U indexed by I ->0 N with B J = ordered monomial (part 1), bialgebra U via quotBialgebra from hDelta (strong multiplicativity, Def 1.11) and hepsilon (counit kills brackets) (part 2), and a FormalGroupLaw G with G.F = cartierF B, B.repr(u*v) = conv G, B.repr 1 = one (part 3). Variables (:68-89) match the md hypotheses: nontrivial R, finite nonempty linearly ordered I, b_i(0)=1 (hb1), divided-power coproduct (hcomul), weight bound on products inside a block (hshort), strong filtration (hpiwt, hpi). Extra technical hypotheses rank/rank_inj/hmono (an injective well-ordered rank compatible with block order) are always satisfiable for finite I (lex order on I x N+), so not a hidden restriction; the proof's 'rank that puts earlier blocks first' names it. Proof explains the diamond-lemma PBW argument, descent of Delta, and the Cartier step. Compiled exit 0; #print axioms: propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

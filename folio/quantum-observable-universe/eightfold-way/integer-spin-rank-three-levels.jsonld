@@ -21,7 +21,7 @@
     "su2-level",
     "rank-three"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.FlavourEvenPartLevel.rank_three_no_invertible_iff",
+  "leanRef": "qou:QOU.EightfoldWay.FlavourEvenPartLevel.integer_spin_rank_three_levels",
   "text": "integer-spin-rank-three-levels.md",
   "provenance": "authored"
 }

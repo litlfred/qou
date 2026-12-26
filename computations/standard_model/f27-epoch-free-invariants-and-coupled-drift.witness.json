@@ -1,0 +1,440 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T10:58:20.571354+00:00",
+  "commitSha": "30e3b3e02d8b353c4ac375847e60c29d8f178091",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F27EpochFreeInvariantsAndCoupledDriftBridge"
+    },
+    {
+      "name": "flint_vs_mpmath_agreement_sub_1e_105",
+      "computed": "6.6476291e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "python-flint 400-bit arb vs 115-dps mpmath"
+    },
+    {
+      "name": "analytical_vs_central_difference_elasticities_sub_1e_65",
+      "computed": "6.8558724e-68",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-65",
+      "source": "Analytical implicit derivatives vs central log-differences (h=1e-35)"
+    },
+    {
+      "name": "elasticity_values_at_q0_in_recorded_brackets",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Evaluation at the input q0 (no Lean)"
+    },
+    {
+      "name": "qou_coupled_drift_ratio_R_mu_alpha_bracket_and_gut_separation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F27EpochFreeInvariantsAndCoupledDriftBridge.qou_coupled_drift_ratio_threshold, evaluated at the input q0"
+    },
+    {
+      "name": "qou_lepton_proton_coupled_drift_hierarchy_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F27EpochFreeInvariantsAndCoupledDriftBridge.qou_lepton_proton_coupled_drift_hierarchy"
+    },
+    {
+      "name": "spectral_21cm_sign_lock_and_jwst_hecke_rydberg_lever_arm",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F27EpochFreeInvariantsAndCoupledDriftBridge.differential_q_spectral_channels_and_jwst_lever_arm"
+    },
+    {
+      "name": "bring_schwinger_three_arm_elasticity_universality",
+      "computed": "4.2395017e-9",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-8",
+      "source": "Three-arm Bring-Schwinger implicit differentiation"
+    },
+    {
+      "name": "hecke_elasticity_identity_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F27EpochFreeInvariantsAndCoupledDriftBridge.hecke_elasticity_bounds, evaluated at the input q0"
+    },
+    {
+      "name": "epoch_free_flat_lcdm_transition_cubic_and_cpl_crossing_identities",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F27EpochFreeInvariantsAndCoupledDriftBridge.cpl_eos_redshift_monotonicity_and_phantom_crossing"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 18,
+  "computation": "f27-epoch-free-invariants-and-coupled-drift",
+  "scriptFile": "f27_epoch_free_invariants_and_coupled_drift_probe.py",
+  "scriptHash": "5d215805cc46",
+  "scriptCommitSha": "30e3b3e02d8b353c4ac375847e60c29d8f178091",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f27_epoch_free_invariants_and_coupled_drift_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f27_epoch_free_invariants_and_coupled_drift_probe.py"
+  },
+  "parameters": {
+    "workDps": "115",
+    "outDps": "85",
+    "flintPrecBits": "400",
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": "0",
+    "selected": "none",
+    "fake_retirements": "0",
+    "measurement_pass_fail_gates": "0"
+  },
+  "data": {
+    "sympy_stage_t2_verification": {
+      "defects": {
+        "friedmann_closure_deceleration": "0",
+        "flat_dust_lambda_deceleration": "0",
+        "cpl_statefinder_syzygy": "0",
+        "lcdm_statefinder_r_is_1": "0",
+        "lcdm_statefinder_s_is_0": "0",
+        "cpl_redshift_cleared": "0",
+        "coupled_drift_lock": "0",
+        "spectral_21_syzygy": "0",
+        "spectral_21_minus_rot_equals_fs": "0",
+        "spectral_vib_half_rot": "0",
+        "spectral_hecke_minus_ryd": "0",
+        "hecke_cleared_q_sq": "0",
+        "transition_cubic_factorization": "0",
+        "two_clock_T_homogeneity": "0",
+        "two_clock_Hsq_homogeneity": "0"
+      },
+      "all_zero_defects": true
+    },
+    "qou_exact_elasticities_and_coupled_drift_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_inv_form_c": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "E_alpha_form_c": "6.833390288734193360544731276352070944662032979644731821294198455543376980029429566215",
+      "E_alpha_form_b": "6.833390292973695059778497766946446769496995495283176147802373829103791484774844906255",
+      "E_alpha_form_a": "6.83339029139918299570276775342535638059012171279624592398656136602471207886857455659",
+      "E_alpha_three_arm_max_spread": "4.239501699e-9",
+      "kappa_alpha_form_c": "-6.833390288734193360544731276352070944662032979644731821294198455543376980029429566215",
+      "E_p_proton_over_electron": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+      "E_mu_muon_over_electron": "-18.1853589123004907822079407113147651274302927373358045295998106016987145339497252751",
+      "E_tau_tau_over_electron": "-16.59267599198482160162889909044692693731655603923884068351209115383237119697781988777",
+      "kappa_hecke_2strand": "9.618740996217626161688931365553114091605648333346071256070618607467491481741261674199",
+      "kappa_reeb_hbar_q": "9.092679456150245391103970355657382563715146368667902264799905300849357266974862637551",
+      "R_mu_over_alpha_QOU": "3.07270396050923628845982186036492094049245319009917130117275652125295439417838146554",
+      "R_mu_lep_over_alpha_QOU": "2.661249854597302463958424752334049410082107437077090808856054672104060711924026070767",
+      "R_tau_over_alpha_QOU": "2.42817624793657486495398147478219144480623479687595375222576293369270338262634118582",
+      "R_hecke_over_rydberg_QOU": "-0.7038044506308585847408365096541404894999901674817268524058359407211329819104302673403",
+      "R_21cm_over_fine_structure_QOU": "-0.5363519802546181442299109301824604702462265950495856505863782606264771970891907327699"
+    },
+    "spectral_channel_differential_slopes_85dps": {
+      "kappa_rydberg_balmer": "-13.66678057746838672108946255270414188932406595928946364258839691108675396005885913243",
+      "delta_kappa_fs_minus_rydberg": "-13.66678057746838672108946255270414188932406595928946364258839691108675396005885913243",
+      "delta_kappa_vib_minus_rydberg": "10.49849270194945481729194731537312420327660371701064513219446533754413398340685517484",
+      "delta_kappa_rot_minus_rydberg": "20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+      "delta_kappa_21cm_minus_rydberg": "7.330204826430522913494432078042106517229141474731826621800533764001514006754851217251",
+      "delta_kappa_21cm_minus_rot": "-13.66678057746838672108946255270414188932406595928946364258839691108675396005885913243",
+      "delta_kappa_hecke_minus_rydberg_jwst_lever": "23.28552157368601288277839391825725598092971429263553489865901551855424544180012080663"
+    },
+    "dual_precision_and_finite_difference_audit": {
+      "max_flint_vs_mpmath_rel_diff": "6.64762915e-114",
+      "flint_vs_mpmath_rel_diffs": {
+        "ainv_form_c": "1.4460616e-114",
+        "E_alpha_form_c": "1.2924825e-114",
+        "E_p": "1.4891396e-114",
+        "E_mu": "1.4960792e-114",
+        "E_tau": "1.957831e-114",
+        "k_hecke": "1.7097729e-114",
+        "k_reeb": "1.7193746e-114",
+        "R_mu_over_alpha": "2.8247957e-114",
+        "R_mu_lep_over_alpha": "2.8800694e-114",
+        "R_tau_over_alpha": "2.9892862e-114",
+        "k_21_minus_ryd": "6.6476291e-114",
+        "k_hecke_minus_ryd": "1.0463258e-115",
+        "R_hecke_over_ryd": "2.9749769e-114"
+      },
+      "max_analytical_vs_fd_diff": "6.855872444e-68",
+      "analytical_vs_fd_diffs": {
+        "E_alpha_form_c": "5.2780558e-69",
+        "E_p": "6.8558724e-68",
+        "E_mu": "6.7864643e-68",
+        "E_tau": "6.7464921e-68",
+        "k_hecke": "3.3919639e-68"
+      }
+    },
+    "diagnostic_delta_q_bounds_from_experiments": {
+      "quasar_absorption_alpha_1e_6": {
+        "input_bound_delta_alpha_over_alpha": "1.0e-6",
+        "implied_max_abs_delta_q_over_q": "1.4634024e-7",
+        "implied_max_abs_delta_mu_over_mu": "3.072704e-6"
+      },
+      "optical_atomic_clock_1e_18_yr_inv": {
+        "input_bound_alpha_dot_over_alpha_yr_inv": "1.0e-18",
+        "implied_max_abs_q_dot_over_q_yr_inv": "1.4634024e-19",
+        "implied_max_abs_mu_dot_over_mu_yr_inv": "3.072704e-18"
+      },
+      "oklo_reactor_z0p14_1p1e_8": {
+        "input_bound_delta_alpha_over_alpha": "1.1e-8",
+        "implied_max_abs_delta_q_over_q": "1.6097427e-9",
+        "implied_max_abs_delta_mu_over_mu": "3.3799744e-8"
+      },
+      "th229_nuclear_clock_projected": {
+        "K_alpha_enhancement": "5900.0",
+        "effective_q_amplification_abs_K_E_alpha": "40317.003",
+        "projected_q_dot_over_q_sensitivity_yr_inv": "2.4803431e-24"
+      }
+    },
+    "diagnostic_jwst_lrd_excursion_grid": [
+      {
+        "delta_q_over_q0": "1e-4",
+        "delta_z_balmer": "0.001368037776",
+        "apparent_balmer_velocity_km_s": "410.12741",
+        "delta_z_hecke": "-0.0009609067803",
+        "ratio_hecke_over_balmer": "-0.702397841"
+      },
+      {
+        "delta_q_over_q0": "5e-4",
+        "delta_z_balmer": "0.006867474064",
+        "apparent_balmer_velocity_km_s": "2058.8169",
+        "delta_z_hecke": "-0.00478528464",
+        "ratio_hecke_over_balmer": "-0.6968041809"
+      },
+      {
+        "delta_q_over_q0": "7.3e-4",
+        "delta_z_balmer": "0.0100495145",
+        "apparent_balmer_velocity_km_s": "3012.7687",
+        "delta_z_hecke": "-0.006970457804",
+        "ratio_hecke_over_balmer": "-0.6936113984"
+      },
+      {
+        "delta_q_over_q0": "1e-3",
+        "delta_z_balmer": "0.01380357203",
+        "apparent_balmer_velocity_km_s": "4138.2068",
+        "delta_z_hecke": "-0.009522878822",
+        "ratio_hecke_over_balmer": "-0.6898851108"
+      }
+    ],
+    "diagnostic_cosmology_h0_and_desi_cpl": {
+      "qou_static_vacuum_prediction": {
+        "q_of_z": "constant q_0 (delta_q = 0)",
+        "w0": "-1",
+        "wa": "0",
+        "statefinder_r": "1",
+        "statefinder_s": "0",
+        "honest_status": "QOU static vacuum does NOT derive H_0, T_CMB0, Om, Ob, or DESI wa < 0; F27 remains an irreducible external cosmic-epoch boundary (fake_retirements = 0)."
+      },
+      "planck_2018_epoch_free_diagnostics": {
+        "Om_planck": "0.3153",
+        "OL_flat": "0.6847",
+        "q_dec_0": "-0.52705",
+        "z_transition_acc": "0.6315565"
+      },
+      "h0_tension_varying_q_diagnostic": {
+        "H0_planck_km_s_Mpc": "67.36",
+        "H0_sh0es_km_s_Mpc": "73.04",
+        "fractional_gap_sh0es_vs_planck": "0.084323",
+        "tension_sigma": "4.84709",
+        "order_of_magnitude_recombination_delta_alpha_needed": "0.0527019",
+        "order_of_magnitude_recombination_delta_q_needed": "-0.00771241",
+        "verdict": "Resolving the ~8.4% SH0ES-Planck H_0 tension via a cosmic-background q(z) shift at recombination would require |delta_q/q| ~ 7.7e-3 (|delta_alpha/alpha| ~ 5.3%), which is 4-6 orders of magnitude above quasar/Oklo late-time bounds and excluded by CMB damping-tail alpha bounds unless confined strictly to localized throats (JWST LRDs)."
+      },
+      "desi_dr1_dr2_cpl_diagnostics": {
+        "desi_dr1_cmb_pantheonplus": {
+          "w0": "-0.827",
+          "wa": "-0.75",
+          "w0_plus_wa": "-1.577",
+          "phantom_crossing_a_cross": "0.76933333",
+          "phantom_crossing_z_cross": "0.29982669",
+          "present_statefinder_r0": "-0.21111071",
+          "present_statefinder_s0": "0.47529746"
+        },
+        "desi_dr2_cmb_pantheonplus": {
+          "w0": "-0.838",
+          "wa": "-0.62",
+          "w0_plus_wa": "-1.458",
+          "phantom_crossing_a_cross": "0.73870968",
+          "phantom_crossing_z_cross": "0.35371179",
+          "present_statefinder_r0": "-0.055055599",
+          "present_statefinder_s0": "0.40861893"
+        },
+        "desi_dr2_cmb_union3": {
+          "w0": "-0.66",
+          "wa": "-1.13",
+          "w0_plus_wa": "-1.79",
+          "phantom_crossing_a_cross": "0.69911504",
+          "phantom_crossing_z_cross": "0.43037975",
+          "present_statefinder_r0": "-0.85197656",
+          "present_statefinder_s0": "0.91070707"
+        },
+        "desi_dr2_cmb_desy5": {
+          "w0": "-0.752",
+          "wa": "-0.86",
+          "w0_plus_wa": "-1.612",
+          "phantom_crossing_a_cross": "0.71162791",
+          "phantom_crossing_z_cross": "0.40522876",
+          "present_statefinder_r0": "-0.45788515",
+          "present_statefinder_s0": "0.62920567"
+        }
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "Published CODATA 2022, Planck 2018, SH0ES 2022, DESI DR1/DR2, quasar absorption, optical atomic clock, Oklo, Th-229 nuclear clock, and JWST Little Red Dot measurements isolated strictly for post-derivation diagnostic comparison (zero fitting, zero measurement-based pass/fail gates, selected = none).",
+      "datasets": {
+        "codata_2022_fundamental_constants": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+          "alpha_em_inv": "137.035999177",
+          "alpha_em_inv_unc": "0.000000021",
+          "m_p_over_m_e": "1836.152673426",
+          "m_p_over_m_e_unc": "0.000000032",
+          "m_mu_over_m_e": "206.7682827",
+          "m_mu_over_m_e_unc": "0.0000046",
+          "c_m_s": "299792458"
+        },
+        "planck_2018_base_lcdm": {
+          "citation": "N. Aghanim et al. (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. 641 (2020) A6 (TT,TE,EE+lowE+lensing)",
+          "H0_km_s_Mpc": "67.36",
+          "H0_unc_km_s_Mpc": "0.54",
+          "matter_fraction_Om": "0.3153",
+          "matter_fraction_Om_unc": "0.0073",
+          "z_star": "1089.92",
+          "cmb_monopole_K": "2.72548"
+        },
+        "sh0es_2022_local_distance_ladder": {
+          "citation": "A. G. Riess et al. (SH0ES Collaboration), A Comprehensive Measurement of the Local Value of the Hubble Constant, Astrophys. J. Lett. 934 (2022) L7",
+          "H0_km_s_Mpc": "73.04",
+          "H0_unc_km_s_Mpc": "1.04"
+        },
+        "desi_dr1_2024_and_dr2_2025_cpl_bao": {
+          "citation": "A. G. Adame et al. (DESI Collaboration), DESI 2024 VI: Cosmological Constraints from the Measurements of Baryon Acoustic Oscillations, JCAP 02 (2025) 021, arXiv:2404.03002; M. Abdul-Karim et al. (DESI Collaboration), DESI DR2 Results II, arXiv:2503.14738",
+          "dr1_cmb_pantheonplus_w0": "-0.827",
+          "dr1_cmb_pantheonplus_wa": "-0.75",
+          "dr2_cmb_pantheonplus_w0": "-0.838",
+          "dr2_cmb_pantheonplus_wa": "-0.62",
+          "dr2_cmb_union3_w0": "-0.66",
+          "dr2_cmb_union3_wa": "-1.13",
+          "dr2_cmb_desy5_w0": "-0.752",
+          "dr2_cmb_desy5_wa": "-0.86"
+        },
+        "quasar_absorption_and_oklo_and_clocks": {
+          "citation": "M. T. Murphy et al., Mon. Not. R. Astron. Soc. 464 (2017) 3385; R. Lange et al. (PTB), Phys. Rev. Lett. 126 (2021) 011102; M. Filzinger et al. (PTB), Phys. Rev. Lett. 130 (2023) 253001; Yu. V. Petrov et al., Phys. Rev. C 74 (2006) 064610; C. R. Gould, E. I. Sharapov, and S. K. Lamoreaux, Phys. Rev. C 74 (2006) 024607; C. Zhang et al. (JILA/TU Wien Th-229), Nature 633 (2024) 63; K. Beeks et al., Phys. Rev. Lett. 133 (2024) 013201",
+          "quasar_delta_alpha_abs_bound": "1.0e-6",
+          "quasar_delta_mu_abs_bound_H2": "5.0e-6",
+          "optical_clock_alpha_dot_yr_inv_bound": "1.0e-18",
+          "oklo_delta_alpha_abs_bound": "1.1e-8",
+          "oklo_epoch_redshift": "0.14",
+          "th229_alpha_enhancement_K": "5900",
+          "th229_projected_clock_stability_yr_inv": "1.0e-19"
+        },
+        "jwst_lrd_spectroscopy": {
+          "citation": "J. Matthee et al. (EIGER/FRESCO), Astrophys. J. 963 (2024) 129; J. E. Greene et al. (UNCOVER), Astrophys. J. 964 (2024) 39",
+          "observed_halpha_fwhm_km_s_lo": "1200",
+          "observed_halpha_fwhm_km_s_hi": "3700"
+        }
+      }
+    },
+    "brutal_honesty_contract": {
+      "fake_retirements": "0",
+      "fitted_parameters": "0",
+      "selected": "none",
+      "measurement_pass_fail_gates": "0",
+      "lean_module": "QOU.Cosmology.F27EpochFreeInvariantsAndCoupledDriftBridge",
+      "summary": "Epoch-free coupled-drift lock R_{mu/alpha}^{QOU} = +3.07270396... (same-sign, >9.76x below conventional GUT ~30-40), lepton hierarchy R_tau < R_mu_lep < R_p, 21cm/Rydberg positive sign lock (+7.3302), and JWST Hecke-minus-Rydberg lever arm (+23.2855) are exact parameter-free consequences of QOU's analytical q-elasticities. Cosmic-epoch inputs (T_CMB0, H_0, Om, Ob) and DESI wa < 0 remain honestly external (F27CosmicEpochBoundary / F27EpochFreeAndVaryingQBoundaryPremise)."
+    },
+    "elapsed_seconds": "0.217"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "schema": "qou.comparison_boundary_experimental.v1",
+    "role": "experimental_comparison_target_only",
+    "note": "Published CODATA 2022, Planck 2018, SH0ES 2022, DESI DR1/DR2, quasar absorption, optical atomic clock, Oklo, Th-229 nuclear clock, and JWST Little Red Dot measurements isolated strictly for post-derivation diagnostic comparison (zero fitting, zero measurement-based pass/fail gates, selected = none).",
+    "datasets": {
+      "codata_2022_fundamental_constants": {
+        "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+        "alpha_em_inv": "137.035999177",
+        "alpha_em_inv_unc": "0.000000021",
+        "m_p_over_m_e": "1836.152673426",
+        "m_p_over_m_e_unc": "0.000000032",
+        "m_mu_over_m_e": "206.7682827",
+        "m_mu_over_m_e_unc": "0.0000046",
+        "c_m_s": "299792458"
+      },
+      "planck_2018_base_lcdm": {
+        "citation": "N. Aghanim et al. (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. 641 (2020) A6 (TT,TE,EE+lowE+lensing)",
+        "H0_km_s_Mpc": "67.36",
+        "H0_unc_km_s_Mpc": "0.54",
+        "matter_fraction_Om": "0.3153",
+        "matter_fraction_Om_unc": "0.0073",
+        "z_star": "1089.92",
+        "cmb_monopole_K": "2.72548"
+      },
+      "sh0es_2022_local_distance_ladder": {
+        "citation": "A. G. Riess et al. (SH0ES Collaboration), A Comprehensive Measurement of the Local Value of the Hubble Constant, Astrophys. J. Lett. 934 (2022) L7",
+        "H0_km_s_Mpc": "73.04",
+        "H0_unc_km_s_Mpc": "1.04"
+      },
+      "desi_dr1_2024_and_dr2_2025_cpl_bao": {
+        "citation": "A. G. Adame et al. (DESI Collaboration), DESI 2024 VI: Cosmological Constraints from the Measurements of Baryon Acoustic Oscillations, JCAP 02 (2025) 021, arXiv:2404.03002; M. Abdul-Karim et al. (DESI Collaboration), DESI DR2 Results II, arXiv:2503.14738",
+        "dr1_cmb_pantheonplus_w0": "-0.827",
+        "dr1_cmb_pantheonplus_wa": "-0.75",
+        "dr2_cmb_pantheonplus_w0": "-0.838",
+        "dr2_cmb_pantheonplus_wa": "-0.62",
+        "dr2_cmb_union3_w0": "-0.66",
+        "dr2_cmb_union3_wa": "-1.13",
+        "dr2_cmb_desy5_w0": "-0.752",
+        "dr2_cmb_desy5_wa": "-0.86"
+      },
+      "quasar_absorption_and_oklo_and_clocks": {
+        "citation": "M. T. Murphy et al., Mon. Not. R. Astron. Soc. 464 (2017) 3385; R. Lange et al. (PTB), Phys. Rev. Lett. 126 (2021) 011102; M. Filzinger et al. (PTB), Phys. Rev. Lett. 130 (2023) 253001; Yu. V. Petrov et al., Phys. Rev. C 74 (2006) 064610; C. R. Gould, E. I. Sharapov, and S. K. Lamoreaux, Phys. Rev. C 74 (2006) 024607; C. Zhang et al. (JILA/TU Wien Th-229), Nature 633 (2024) 63; K. Beeks et al., Phys. Rev. Lett. 133 (2024) 013201",
+        "quasar_delta_alpha_abs_bound": "1.0e-6",
+        "quasar_delta_mu_abs_bound_H2": "5.0e-6",
+        "optical_clock_alpha_dot_yr_inv_bound": "1.0e-18",
+        "oklo_delta_alpha_abs_bound": "1.1e-8",
+        "oklo_epoch_redshift": "0.14",
+        "th229_alpha_enhancement_K": "5900",
+        "th229_projected_clock_stability_yr_inv": "1.0e-19"
+      },
+      "jwst_lrd_spectroscopy": {
+        "citation": "J. Matthee et al. (EIGER/FRESCO), Astrophys. J. 963 (2024) 129; J. E. Greene et al. (UNCOVER), Astrophys. J. 964 (2024) 39",
+        "observed_halpha_fwhm_km_s_lo": "1200",
+        "observed_halpha_fwhm_km_s_hi": "3700"
+      }
+    }
+  }
+}

@@ -57,6 +57,22 @@
         "notes": "Not formalised: the passage from τ_arch on B(ℂ) to f, the q→1 limit and c=1 normalisation; the theorem is generic in D, so the claim rests on combining it with the instance. Lean not compiled in this review.",
         "reviewed_at": "2026-12-25T18:08:32.000Z",
         "reviewed_sha": "a9764db2c5a9258e90ce1b605b273be5a2da336b"
+      },
+      {
+        "field_hash": {
+          "md": "7935df00cbc3",
+          "ts": "768074e75f7f",
+          "lean": "361fb90d33b5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T09:32:41.340675Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Change since last agent pass (skf0, 2026-12-25): one voice edit in the orientation remark (afd086bda69). BlochSuslinComplex.lean:86 archimedean_functor_uniqueness_complex takes (C1) as ContinuousOn {0,1}^c, BlochSymmetric, SuslinFiveTerm (line 56, Suslin orientation as printed, x != y) and [BlochSuslinRigidity D], returns exists c, f = c D off {0,1}; proof (mass-archimedean-realisation/archimedean-functor-uniqueness-proof.md) matches. The instance blochSuslinRigidity_blochD (BlochRigidity/Instance.lean) was not compiled here (346-module closure not in the restored cache). Wording nit: (C1) says 'functional on B(C)' but f(z)=tau([z]) needs the pre-Bloch group P(C), which the proof uses. Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
       }
     ],
     "milnor-amalgamated-flow": [

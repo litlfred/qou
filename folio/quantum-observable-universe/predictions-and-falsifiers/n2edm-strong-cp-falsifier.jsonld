@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-n2edm-strong-cp-falsifier",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:n2edm-strong-cp-falsifier",
+  "kind": "prose",
+  "title": "Tree-level strong-CP vanishing without an axion and the n2EDM window at PSI",
+  "text": "n2edm-strong-cp-falsifier.md",
+  "provenance": "authored"
+}

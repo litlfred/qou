@@ -1,6 +1,7 @@
 import QOU.FluidDynamics.q_ns_component_lap_quadrants
 import QOU.FluidDynamics.q_ns_haar_field_invariance_full
 import QOU.QuantumGroup.QuantumPlaneSchurOrthogonality
+import QOU.QuantumGroup.QuantumPlaneSchurPairing
 
 /-!
 # QOU.FluidDynamics.q_ns_component_haar_biorth — Haar biorthogonality of dual components
@@ -346,6 +347,41 @@ theorem haarState_mc_mul_eq_zero {a b a' b' : ℕ} (hk : a + b ≠ a' + b') (j j
       QOU.QuantumGroup.QuantumPlaneCoactionSpectrum.mc (q := q) a' b' j') = 0 :=
   QOU.QuantumGroup.QuantumPlaneSchurOrthogonality.mc_mul_eq_zero hq
     (haarState_isInvariant q hq) hk j j'
+
+/-- `[m+1]_{q²} ≠ 0` when `q` is not a root of unity. -/
+theorem qSqNum_ne_zero (m : ℕ) : qSqNum q m ≠ 0 := by
+  intro h0
+  have g := geom_sum_mul ((q : K) ^ 2) (m + 1)
+  simp only [qSqNum, mul_comm 2] at h0
+  simp only [← pow_mul, mul_comm 2] at g
+  rw [h0, zero_mul] at g
+  exact hq (2 * (m + 1)) (by omega) (by rw [mul_comm]; linear_combination -g)
+
+/-- The Haar moments in division-free form: `[m+1]_{q²} h(ζ^m) = (−q)^m`. -/
+theorem haarState_moment (m : ℕ) : qSqNum q m * haarState q (zetaB q ^ m) = (-(q : K)) ^ m := by
+  rw [haarState_zetaB_pow, haarMoment, mul_left_comm,
+    Ring.mul_inverse_cancel _ (isUnit_iff_ne_zero.2 (qSqNum_ne_zero q hq m)), mul_one]
+
+/-- **Schur orthogonality within one degree for the Haar state.** -/
+theorem haarState_pair_closed (a b : ℕ) {j : ℕ} (hj : j ≤ a + b) :
+    QOU.QuantumGroup.QuantumPlaneSchurPairing.qsqFact q (a + b + 1) *
+        QOU.QuantumGroup.QuantumPlaneSchurPairing.symFact q j *
+        haarState q (QOU.QuantumGroup.QuantumPlaneCoactionSpectrum.mc (q := q) a b j *
+          QOU.QuantumGroup.QuantumPlaneCoactionSpectrum.mc (q := q) b a (a + b - j)) =
+      (-1) ^ j * (∏ i ∈ Finset.range j,
+          QOU.QuantumGroup.QuantumPlaneSchurPairing.ladderRatio q (a + b) i) *
+        ((((q : K) * q) ^ (a * b)) * (-(q : K)) ^ b *
+          QOU.QuantumGroup.QuantumPlaneSchurPairing.qsqFact q a *
+          QOU.QuantumGroup.QuantumPlaneSchurPairing.qsqFact q b) :=
+  QOU.QuantumGroup.QuantumPlaneSchurPairing.pair_closed q (haarState_isInvariant q hq)
+    (haarState_moment q hq) a b hj
+
+/-- Within one degree the Haar state pairs `t_{(a,b),j}` only with `t_{(b,a),a+b-j}`. -/
+theorem haarState_pair_eq_zero_of_ne {a b a' b' j j' : ℕ}
+    (hne : ¬ (a' = b ∧ b' = a ∧ j + j' = a + b)) :
+    haarState q (QOU.QuantumGroup.QuantumPlaneCoactionSpectrum.mc (q := q) a b j *
+      QOU.QuantumGroup.QuantumPlaneCoactionSpectrum.mc (q := q) a' b' j') = 0 :=
+  QOU.QuantumGroup.QuantumPlaneSchurPairing.pair_eq_zero_of_ne q hq (haarState_isInvariant q hq) hne
 
 end IBP
 

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-sdp-weak-duality",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sdp-weak-duality",
+  "kind": "proof",
+  "title": "Proof: weak duality and the zero-slack optimality certificate for a real semidefinite program",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sdp-weak-duality"
+  ],
+  "text": "sdp-weak-duality-proof.md",
+  "provenance": "authored"
+}

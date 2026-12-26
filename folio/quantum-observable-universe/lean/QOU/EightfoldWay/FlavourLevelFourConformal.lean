@@ -90,4 +90,17 @@ theorem no_real_D4_condensation (q : R) (hq : 1 < q) :
     1 < q ^ (4 * (4 + 2)) ∧ 5 * q ^ 4 < 1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8 :=
   ⟨twist_sq_gt_one q hq 4 (by norm_num), dim_L4_gt_five q hq⟩
 
+/-- **`prop:su2-level-four-conformal-embedding`, bundled.** The Dynkin indices of the three
+3-dimensional representations are `4, 1, 0`; the index-4 embedding is conformal (cleared central
+charges equal) exactly at level `ℓ = 1`; the index-1 embedding is never conformal; and at real
+`q > 1` the would-be condensable `L_4` has twist square `> 1` and dimension `> 5`. -/
+theorem su2_level_four_conformal_embedding :
+    (sixDynkin 2 = 6 * 4 ∧ sixDynkin 1 + sixDynkin 0 = 6 * 1 ∧
+      sixDynkin 0 + sixDynkin 0 + sixDynkin 0 = 0) ∧
+    (∀ l : ℕ, 0 < l → (3 * (4 * l) * (l + 3) = 8 * l * (4 * l + 2) ↔ l = 1)) ∧
+    (∀ l : ℕ, 0 < l → 3 * l * (l + 3) ≠ 8 * l * (l + 2)) ∧
+    (∀ q : R, 1 < q →
+      1 < q ^ (4 * (4 + 2)) ∧ 5 * q ^ 4 < 1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8) :=
+  ⟨dynkin_three_dim, conformal_iff_level_one, index_one_never_conformal, no_real_D4_condensation⟩
+
 end QOU.EightfoldWay.FlavourLevelFourConformal

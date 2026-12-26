@@ -26,17 +26,6 @@ in which every term other than $4_1$ again has volume $0$, so
 $b\,\mathfrak{m}(4_1) = 0$.
 
 Since $(a, b) \neq (0, 0)$, $\mathfrak{m}(4_1) = 0$. But the complement of
-$4_1$ is hyperbolic with $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) > 0$,
+$4_1$ is hyperbolic with $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) > 0$ \cite{thurston1978},
 and $m_e$, $\rho(4_1)$ are non-zero, so $\mathfrak{m}(4_1) \neq 0$. Hence no
-such relation exists. The step holds over any field, with the three volumes as inputs.
-
-For $\mathfrak{m} = |\mathrm{tr}_M(\cdot)|$, the Hecke skein relation gives
-$\mathrm{tr}_M(L_+) - \mathrm{tr}_M(L_-) = (q - q^{-1})\,\mathrm{tr}_M(L_0)$ up
-to framing and normalisation; taking absolute values yields only the
-inequality $\bigl|\mathfrak{m}(L_+) - \mathfrak{m}(L_-)\bigr| \le |q - q^{-1}|\,\mathfrak{m}(L_0)$,
-not a linear relation among the masses.
-
-The second paragraph of the remark requires no proof: the relation
-$m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is the second calibration
-([three-calibration discipline](#def:three-calibration-discipline)), the
-equation that defines $q_0$, not a consequence of the formula. $\square$
+such relation exists. The step holds over any field, with the three volumes as inputs. $\square$
