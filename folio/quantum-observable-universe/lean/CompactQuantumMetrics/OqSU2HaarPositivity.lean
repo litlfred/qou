@@ -856,7 +856,8 @@ theorem haarMoment_inv (k : ℕ) : haarMoment q⁻¹ k = haarMoment q k := by
   rw [haarMoment_eq_div, haarMoment_eq_div, ← qSqNum_inv q k, mul_comm, ← div_div, pow_mul, ← div_pow,
     Units.val_inv_eq_inv_val]
   congr 2
-  field_simp
+  rw [div_eq_mul_inv, ← inv_pow]
+  linear_combination ((q : K))⁻¹ * mul_inv_cancel₀ hq
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem Apow_zero : Apow (R := K) q 0 = 1 := pow_zero _

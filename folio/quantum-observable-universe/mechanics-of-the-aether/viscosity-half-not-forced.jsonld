@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-viscosity-half-not-forced",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:viscosity-half-not-forced",
+  "kind": "proposition",
+  "title": "Conditions that do not single out the value of the viscosity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-q-navier-stokes-viscosity",
+    "papers/quantum-observable-universe/blocks/prop-discrete-energy-circulation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-viscosity-half-not-forced"
+  ],
+  "cites": [
+    "references/bredberg2011",
+    "references/bhattacharyya2008",
+    "references/habiro2004cyclotomic"
+  ],
+  "tags": [
+    "viscosity",
+    "stability",
+    "habiro-ring",
+    "jackson-derivative"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.ViscosityRoutes.nu_eq_zero_of_stable_on_unbounded_ladder",
+  "text": "viscosity-half-not-forced.md",
+  "provenance": "authored"
+}

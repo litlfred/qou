@@ -84,3 +84,55 @@ is needed unless a derivation relies on a specific result.
 ## Status
 
 The bean qou-ogrk stays open. A2 is an open conjecture (rule 13a).
+
+## Follow-up: scale law on new n = 41..48 (preregistered)
+
+**Probe:** [`computations/probes/covariance_kernel_a2_scale_law_probe.py`](../../computations/probes/covariance_kernel_a2_scale_law_probe.py),
+preregistered in commit `0b8ab11695` before any run at $n \ge 41$.
+
+After the first run it was noticed that $c(n) = A(n)/(n^{3/2}\sqrt{\ln n})$ was nearly flat on
+$n = 20..40$. That observation was then tested on data that had not yet been computed:
+
+- **H3.** $c(n) \in [0.0700, 0.0725]$ for every $n = 41..48$.
+- **H4.** $d(n) = A(n)/n^{3/2}$ is still rising: $d(48) > d(40)$.
+
+| n | A(n) | c(n) | d(n) |
+|---|---|---|---|
+| 40 | 34.60688 | 0.07122 | 0.13680 |
+| 41 | 36.02197 | 0.07121 | 0.13721 |
+| 44 | 40.17747 | 0.07077 | 0.13766 |
+| 46 | 43.06954 | 0.07056 | 0.13805 |
+| 48 | 46.17541 | 0.07058 | 0.13885 |
+
+The $c$ and $d$ columns are shown to five digits for display only. The band test is decided in exact arithmetic.
+
+- **H3 PASS.** Every $c(n)$ is inside the band, decided exactly by squaring.
+- **H4 PASS.** $d(48) > d(40)$, so the plain $n^{3/2}$ law has not yet set in.
+
+**Reading.** On new data, $A(n) = -\mathrm{Cov}_{\mathrm{Planch}}(\ln f, \omega_3)$ follows
+$c\, n^{3/2}\sqrt{\ln n}$ with $c \approx 0.0706$ to within about 1 %.
+From $n = 41$ to $46$, $c(n)$ drifts down slowly, then levels off at $n = 46$–$48$. The band was
+3.5 % wide, so this does not separate $\sqrt{\ln n}$ from nearby powers such as $(\ln n)^{0.45}$.
+It does say that $\ln f$ and $\omega_3$ keep a correlation that does not vanish. If
+$\mathrm{Var}(\ln f) \sim \kappa \ln n$, the correlation coefficient tends to
+$c\sqrt 3/\sqrt\kappa$.
+
+**What a proof would need next.** Compute the coefficient of the third Kerov–Chebyshev mode
+(the $\omega_3$ direction) in the linear part of $\ln f^\lambda$. That is not in the literature found,
+because $\ln f$ lies outside the algebra of polynomial functions on Young diagrams. If that coefficient
+is non-zero with the right sign and the remainder is controlled, A2 for large $n$ follows. A2 stays
+open (rule 13a).
+
+**Caution on the $\sqrt{\ln n}$ fit (heuristic, not derived).** Suppose $\ln f$ were, to leading order,
+a linear functional $\sum_k a_k \xi_k$ of Kerov's independent Gaussian modes, and $\omega_3 \approx
+n^{3/2}\xi_3/\sqrt3$. Then $\mathrm{Cov}(\ln f, \omega_3) \approx n^{3/2} a_3/\sqrt 3$. That is
+$n^{3/2}$ times a constant, with no $\sqrt{\ln n}$ factor, even though $\mathrm{Var}(\ln f)$ can grow like
+$\ln n$ through the high modes. In that model, the $\sqrt{\ln n}$ shape on $n \le 48$ would just be
+$d(n)$ approaching its limit slowly. So the data fit two different readings: a slow approach of $d(n)$
+to a constant, or a mechanism beyond the Gaussian-linear model. They have different consequences for
+a proof. Separating them needs larger $n$, or a derivation of $a_3$. Neither the first-variation picture
+(refuted above) nor the literature found gives $a_3$.
+
+Literature searched for this step: Kerov, *Gaussian limit for the Plancherel measure*; Ivanov–Olshanski
+(math/0304010); Śniady (math/0501112); Dołęga–Śniady (1704.02352). None treats $\ln f^\lambda$ as a
+fluctuating statistic.
