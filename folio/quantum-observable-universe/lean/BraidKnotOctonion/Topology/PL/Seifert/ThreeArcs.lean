@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import Mathlib.Data.Real.Basic
 import Mathlib.Data.Finite.Defs
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Bounds.Basic
@@ -15,6 +16,8 @@ set_option autoImplicit false
 
 * `ThreeArcs` : a cycle `nx` on a finite set, cut at three elements `w 0`, `w 1`, `w 2`; each arc has a first part `u r = true` and a second
   part `u r = false`,
+* `exists_crossing` : on a cycle, a set `A` that one enters with a negative and leaves with a positive value contains one zero, and the
+  values grow from negative to positive,
 * `ThreeArcs.exists_exponent` : **there is a function that is `0` at the three elements, grows on the first part of each arc, has equal
   values at the two ends of the step between the parts, and falls on the second part.**
 
@@ -22,6 +25,59 @@ No `sorry`, no axiom, no empirical input.
 -/
 
 namespace QOU.MathlibExt.PL
+
+/-- **One crossing.** The function `val` changes its sign only through zero, and `A` has at most one zero. -/
+theorem exists_crossing {I : Type*} {nx : I → I} (hinj : Function.Injective nx) (orbit : ∀ O : Set I, O.Nonempty → (∀ r ∈ O, nx r ∈ O) → O = Set.univ)
+    {A : Set I} (h1 : A.Nonempty) (h2 : A ≠ Set.univ) {val : I → ℝ} (a : ∀ r, r ∉ A → nx r ∈ A → val (nx r) < 0)
+    (b : ∀ r ∈ A, nx r ∉ A → 0 < val r) (c : ∀ r ∈ A, nx r ∈ A → ¬(val r < 0 ∧ 0 < val (nx r)) ∧ ¬(0 < val r ∧ val (nx r) < 0))
+    (d : ∀ r ∈ A, ∀ s ∈ A, val r = 0 → val s = 0 → r = s) :
+    ∃ w ∈ A, val w = 0 ∧ (nx w ∈ A ∧ 0 < val (nx w)) ∧ (∀ r ∈ A, 0 < val r → nx r ∈ A → 0 < val (nx r)) ∧
+      (∀ r ∈ A, val r < 0 → nx r ∈ A ∧ val (nx r) ≤ 0) ∧ ∀ r ∈ A, val r = 0 → r = w := by
+  -- a set that contains the element before each of its elements is everything
+  have back : ∀ O : Set I, O.Nonempty → (∀ r, nx r ∈ O → r ∈ O) → O = Set.univ := by
+    intro O hO h
+    by_contra hne
+    have := orbit Oᶜ (Set.nonempty_compl.2 hne) fun r hr hr' => hr (h r hr')
+    rw [Set.compl_univ_iff] at this
+    exact hO.ne_empty this
+  obtain ⟨p, hp, hp'⟩ : ∃ r ∈ A, nx r ∉ A := by
+    by_contra hcon; push_neg at hcon; exact h2 (orbit A h1 hcon)
+  obtain ⟨n, hn, -⟩ : ∃ r, r ∉ A ∧ nx r ∈ A := by
+    by_contra hcon; push_neg at hcon; exact h2 (back A h1 fun r hr => by_contra fun h => hcon r h hr)
+  have hP : p ∈ {r | r ∈ A ∧ 0 < val r} := ⟨hp, b p hp hp'⟩
+  have ex : ∃ w ∈ A, val w = 0 := by
+    by_contra hcon; push_neg at hcon
+    have := back {r | r ∈ A ∧ 0 < val r} ⟨p, hP⟩ (by
+      rintro r ⟨r1, r2⟩
+      have r3 : r ∈ A := by_contra fun h => (a r h r1).not_gt r2
+      exact ⟨r3, (hcon r r3).symm.lt_of_le (not_lt.1 fun h => (c r r3 r1).1 ⟨h, r2⟩)⟩)
+    exact hn (this.ge (Set.mem_univ n)).1
+  obtain ⟨w, w1, w2⟩ := ex
+  have uniq : ∀ r ∈ A, val r = 0 → r = w := fun r hr h => d r hr w w1 h w2
+  -- the element after the zero is positive
+  have s1 : nx w ∈ A ∧ 0 < val (nx w) := by
+    by_contra hcon
+    have := back {r | r ∈ A ∧ 0 < val r} ⟨p, hP⟩ (by
+      rintro r ⟨r1, r2⟩
+      have r3 : r ∈ A := by_contra fun h => (a r h r1).not_gt r2
+      refine ⟨r3, lt_of_le_of_ne (not_lt.1 fun h => (c r r3 r1).1 ⟨h, r2⟩) fun h => ?_⟩
+      rw [uniq r r3 h.symm] at r1 r2; exact hcon ⟨r1, r2⟩)
+    exact hn (this.ge (Set.mem_univ n)).1
+  -- the element before the zero is not positive
+  have s2 : ∀ r ∈ A, 0 < val r → nx r ≠ w := by
+    intro r hr h e
+    have := back {r | r ∈ A ∧ 0 ≤ val r} ⟨p, hP.1, hP.2.le⟩ (by
+      rintro r' ⟨r1, r2⟩
+      have r3 : r' ∈ A := by_contra fun h => (a r' h r1).not_ge r2
+      refine ⟨r3, ?_⟩
+      rcases r2.lt_or_eq with r2 | r2
+      · exact not_lt.1 fun h => (c r' r3 r1).1 ⟨h, r2⟩
+      · obtain rfl := hinj ((uniq _ r1 r2.symm).trans e.symm); exact h.le)
+    exact hn (this.ge (Set.mem_univ n)).1
+  refine ⟨w, w1, w2, s1, fun r hr h h' => ?_, fun r hr h => ?_, uniq⟩
+  · exact lt_of_le_of_ne (not_lt.1 fun h3 => (c r hr h').2 ⟨h, h3⟩) fun h3 => s2 r hr h (uniq _ h' h3.symm)
+  · have h' : nx r ∈ A := by_contra fun h' => (b r hr h').not_gt h
+    exact ⟨h', not_lt.1 fun h3 => (c r hr h').1 ⟨h, h3⟩⟩
 
 /-- A cycle in three arcs. -/
 structure ThreeArcs {I : Type*} (nx : I → I) (w : Fin 3 → I) (sd : I → Fin 3) (u : I → Bool) : Prop where
