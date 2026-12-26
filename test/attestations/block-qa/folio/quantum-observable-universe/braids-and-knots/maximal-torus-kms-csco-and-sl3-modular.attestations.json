@@ -56,6 +56,21 @@
         "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
         "evidence": "Content matches declarations across the file, but lean.ref names one arithmetic sub-lemma; a bundling theorem is needed.",
         "notes": "Fresh independent referee read, 2026-12-25."
+      },
+      {
+        "field_hash": {
+          "md": "464887070f68",
+          "ts": "ffa69ff9a6ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:13:11.581127Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "lean.ref now names the bundle QOU/BraidsAndKnots/MaximalTorusWeightCompletenessAndSl3ModularN46.lean:1737 maximal_torus_kms_csco_and_sl3_modular (fixes the 2026-12-25 'needs bundling theorem' fail). Checked each conjunct against the md: U_*^T E U_* = E and M_E U_* = I (1740-1746); n=2,3 symmetric-tensor span + 2|pairs| = n(n+1) (1747-1761); degree-5 palindromic W relation (1762-1773); cleared deficit over Z and n^2<=1+n(n+1)/2 iff n=2 (1774-1776); stdIntrinsicClock2 = E_std^{-T}E_std = diag(-qi,-q) (defs 1481-1496); Vandermonde/det(U*-I)/U*v=v=>v=0 over strict ordered S with 1<p (1779-1788); gtMult2 recursion matches Mult_k (1553-1557) and sum identity (1789); item 2 companionE/Inv entries, det, trace, snakes, TL e^2=-(q+qi)e, Hecke (beta-q)(beta+qi)=0, chirality, 3-strand TL+YB, charpoly via charOp3 = xI-M, M_E v0=v0, U_* v0=v0 (companionIntrinsicClock3 = E^{-T}E), F_{2k+2} recurrence (rankThreeSimpleDim = fibNat(2k+2)). Compiled with lean -DautoImplicit=false, exit 0; #print axioms: propext, Classical.choice, Quot.sound. Proof explains each step (Cayley-Hamilton expansion, cubic reduction, Vandermonde factorisation, induction, direct expansion)."
       }
     ]
   }

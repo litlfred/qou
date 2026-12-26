@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/formal-group-law-comultiplication",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/formal-group-law-comultiplication"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9c599087dc75",
+          "ts": "9774d8881584"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:13:48.845878Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "QOU/LiftingDescent/FormalGroupLawComul.lean: comul + comul_X (item 1), comul_coassoc :86 (item 2), comul_counit_left/right :107/:115 (item 3), affinePolyComul_isMatrixCoproduct + affinePolyComul_unique (item 4). lean.ref names only comul_coassoc (item 2). Also item 4 says Delta 'restricts to the polynomial ring'; the Lean defines affinePolyComul separately by the same formulas (:139) and proves no compatibility with comul on polynomials (affine_comul_X gives the values in power series only). Needs a bundle theorem and either a restriction lemma or a restated item 4. Compiled exit 0; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}
