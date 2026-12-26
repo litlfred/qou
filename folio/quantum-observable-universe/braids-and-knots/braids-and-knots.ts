@@ -284,6 +284,7 @@ export default chapter({
         "feynman-eigenbasis-decomposition",
         "feynman-eigenbasis-decomposition-proof",
         "vertex-is-exceptional-divisor",
+        "vertex-localisation-model-scope",
         "feynman-trace-collapse",
       ],
     }),

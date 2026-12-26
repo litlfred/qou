@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-dimensional-anomaly-sign-and-underdetermination",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:dimensional-anomaly-sign-and-underdetermination",
+  "kind": "proposition",
+  "title": "The dimensional anomaly is negative, and the classical limit does not force it",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-z-eq-n-rho-correction"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-dimensional-anomaly-sign-and-underdetermination"
+  ],
+  "tags": [
+    "binding-energy",
+    "quantum-integers",
+    "conjecture-status"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.dimensional_anomaly_and_qfactor_patch_monotonicity",
+  "text": "dimensional-anomaly-sign-and-underdetermination.md",
+  "provenance": "authored"
+}
