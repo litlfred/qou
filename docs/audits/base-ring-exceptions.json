@@ -1158,6 +1158,11 @@
    "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
    "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). The RankGroupEqRankLie instances equate a torus dimension with LieAlgebra.rank, defined over a field."
   },
+  "QOU/Confinement/RankGroupLieQuaternion.lean": {
+   "field-class": 1,
+   "pr": "T4 for every form of SL2 (bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM1etypXvJoTyW8zybgJfZ9N, Carl 2026-12-26)",
+   "reason": "Forms of SL2 (norm-one groups of quaternion algebras) are defined over a field, and the Lie-rank bounds use Mathlib's regular elements and Engel subalgebras (exists_isRegular, isRegular_iff_finrank_engel_eq_rank, rank_le_finrank_engel), stated over a field. The base-change lemma it uses (MathlibExt/LieRankBaseChange) is ring-level. A domain version would need charpoly(ad i) through matrices."
+  },
   "QOU/Confinement/SkewAdjointRankEnd.lean": {
    "field-class": 1,
    "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
