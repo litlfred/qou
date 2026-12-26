@@ -14,7 +14,7 @@ Close a part `P` of the boundary of a connected set `X` of triangles with a cone
 result is still connected and has a boundary when `P` is not all of the boundary of `X`. Hence the Euler characteristic of `X` is at most
 zero.
 
-* `cone tri P` : the triangles and the cone over `P`,
+* `partCone tri P` : the triangles and the cone over `P`,
 * `eul_nonpos` : **a connected set of triangles whose boundary has a proper closed part has Euler characteristic at most zero.**
 
 No `sorry`, no axiom, no empirical input.
@@ -28,7 +28,7 @@ variable {V T : Type*} [DecidableEq V] [DecidableEq T] {tri : T → Fin 3 → V}
 
 variable (tri P) in
 /-- The triangles together with the cone over the edges in `P`. -/
-def cone : T ⊕ {e // e ∈ P} → Fin 3 → Option V
+def partCone : T ⊕ {e // e ∈ P} → Fin 3 → Option V
   | .inl t => fun k => some (tri t k)
   | .inr e => ![none, some e.1.2, some e.1.1]
 
@@ -40,7 +40,7 @@ structure Closed (P : Finset (V × V)) : Prop where
   prev : ∀ {a b}, (a, b) ∈ P → ∃ c, (c, a) ∈ P
 
 /-- The directed edges of the set with the cone. -/
-lemma mem_dirs_cone {e : Option V × Option V} : e ∈ dirs (cone tri P) (X.disjSum univ) ↔
+lemma mem_dirs_partCone {e : Option V × Option V} : e ∈ dirs (partCone tri P) (X.disjSum univ) ↔
     (∃ a b, (a, b) ∈ dirs tri X ∧ e = (some a, some b)) ∨ ∃ v w, (v, w) ∈ P ∧ (e = (none, some w) ∨ e = (some w, some v) ∨ e = (some v, none)) := by
   rw [mem_dirs]
   constructor
@@ -58,10 +58,10 @@ lemma mem_dirs_cone {e : Option V × Option V} : e ∈ dirs (cone tri P) (X.disj
       exacts [⟨0, rfl⟩, ⟨1, rfl⟩, ⟨2, rfl⟩]
 
 /-- The boundary of the set with the cone. -/
-lemma bd_cone (hP : P ⊆ bd tri X) (hc : Closed P) :
-    bd (cone tri P) (X.disjSum univ) = (bd tri X \ P).image (Prod.map some some) := by
+lemma bd_partCone (hP : P ⊆ bd tri X) (hc : Closed P) :
+    bd (partCone tri P) (X.disjSum univ) = (bd tri X \ P).image (Prod.map some some) := by
   ext e
-  rw [mem_bd, mem_dirs_cone, mem_dirs_cone, mem_image]
+  rw [mem_bd, mem_dirs_partCone, mem_dirs_partCone, mem_image]
   constructor
   · rintro ⟨h, h'⟩
     push_neg at h'
@@ -86,14 +86,14 @@ theorem eul_nonpos (hinj : ∀ t, Function.Injective (tri t)) (hcoh : Function.I
   have hne : ∀ {v w}, (v, w) ∈ P → v ≠ w := fun {v w} h2 => by
     obtain ⟨t, ht, c, h3⟩ := exists_is (mem_bd.1 (hP h2)).1
     exact h3.ne hinj
-  have hinj' : ∀ t, Function.Injective (cone tri P t) := by
+  have hinj' : ∀ t, Function.Injective (partCone tri P t) := by
     rintro (t | ⟨⟨v, w⟩, h2⟩)
     · exact fun i j e => hinj t (Option.some.inj e)
     · have := hne h2
       intro i j e
-      fin_cases i <;> fin_cases j <;> simp_all [cone, eq_comm]
-  have hcoh' : Function.Injective fun x : (T ⊕ {e // e ∈ P}) × Fin 3 => (cone tri P x.1 x.2, cone tri P x.1 (x.2 + 1)) := by
-    have mix : ∀ t k (q : {e // e ∈ P}) l, (cone tri P (.inl t) k, cone tri P (.inl t) (k + 1)) ≠ (cone tri P (.inr q) l, cone tri P (.inr q) (l + 1)) := by
+      fin_cases i <;> fin_cases j <;> simp_all [partCone, eq_comm]
+  have hcoh' : Function.Injective fun x : (T ⊕ {e // e ∈ P}) × Fin 3 => (partCone tri P x.1 x.2, partCone tri P x.1 (x.2 + 1)) := by
+    have mix : ∀ t k (q : {e // e ∈ P}) l, (partCone tri P (.inl t) k, partCone tri P (.inl t) (k + 1)) ≠ (partCone tri P (.inr q) l, partCone tri P (.inr q) (l + 1)) := by
       rintro t k ⟨⟨v, w⟩, h2⟩ l e
       obtain ⟨e1, e2⟩ := Prod.mk.inj e
       fin_cases l
@@ -112,16 +112,16 @@ theorem eul_nonpos (hinj : ∀ t, Function.Injective (tri t)) (hcoh : Function.I
       have key : v = v' ∨ w = w' → (v, w) = (v', w') := by
         rintro (rfl | rfl)
         exacts [Prod.ext rfl (hc.out h2 h3), Prod.ext (hc.inn h2 h3) rfl]
-      fin_cases k <;> fin_cases l <;> simp [cone] at e1 e2
+      fin_cases k <;> fin_cases l <;> simp [partCone] at e1 e2
       · have := key (Or.inr e2); obtain ⟨rfl, rfl⟩ := Prod.mk.inj this; rfl
       · obtain ⟨rfl, rfl⟩ := And.intro e1 e2; rfl
       · have := key (Or.inl e1); obtain ⟨rfl, rfl⟩ := Prod.mk.inj this; rfl
-  have hconn : Conn (cone tri P) (X.disjSum univ) := by
+  have hconn : Conn (partCone tri P) (X.disjSum univ) := by
     refine ⟨?_, fun C hC h2 hcl => ?_⟩
     · obtain ⟨t, ht⟩ := h.1; exact ⟨.inl t, inl_mem_disjSum.2 ht⟩
-    · have adj : ∀ {v w} (h3 : (v, w) ∈ P), ∃ t ∈ X, Adj (cone tri P) (.inl t) (.inr ⟨(v, w), h3⟩) := fun {v w} h3 => by
+    · have adj : ∀ {v w} (h3 : (v, w) ∈ P), ∃ t ∈ X, Adj (partCone tri P) (.inl t) (.inr ⟨(v, w), h3⟩) := fun {v w} h3 => by
         obtain ⟨t, ht, c, k, e1, e2, -⟩ := exists_is (mem_bd.1 (hP h3)).1
-        exact ⟨t, ht, k, 1, by simp [cone, e1, e2]⟩
+        exact ⟨t, ht, k, 1, by simp [partCone, e1, e2]⟩
       have h4 : (X.filter fun t => .inl t ∈ C).Nonempty := by
         obtain ⟨t | ⟨⟨v, w⟩, h3⟩, h4⟩ := h2
         · exact ⟨t, mem_filter.2 ⟨inl_mem_disjSum.1 (hC h4), h4⟩⟩
@@ -136,10 +136,10 @@ theorem eul_nonpos (hinj : ∀ t, Function.Injective (tri t)) (hcoh : Function.I
       · exact h6 t (inl_mem_disjSum.1 hx)
       · obtain ⟨t, ht, h7⟩ := adj h3
         exact hcl _ (h6 t ht) _ hx h7
-  have hb := bd_cone hP hc
+  have hb := bd_partCone hP hc
   have hinj2 : Function.Injective (Prod.map (some : V → Option V) (some : V → Option V)) := (Option.some_injective V).prodMap (Option.some_injective V)
   have key := (eul_le_two hinj' hcoh' hconn (free_of_bd (by rw [hb]; exact h1.image _))).1
-  have hv : verts (cone tri P) (X.disjSum univ) = insert none ((verts tri X).image some) := by
+  have hv : verts (partCone tri P) (X.disjSum univ) = insert none ((verts tri X).image some) := by
     ext x
     rw [mem_verts, mem_insert, mem_image]
     constructor
@@ -153,14 +153,14 @@ theorem eul_nonpos (hinj : ∀ t, Function.Injective (tri t)) (hcoh : Function.I
         exact ⟨.inr ⟨e, he⟩, inr_mem_disjSum.2 (mem_univ _), 0, rfl⟩
       · obtain ⟨t, ht, k, e⟩ := mem_verts.1 hv
         exact ⟨.inl t, inl_mem_disjSum.2 ht, k, congrArg some e⟩
-  have c1 : (verts (cone tri P) (X.disjSum univ)).card = (verts tri X).card + 1 := by
+  have c1 : (verts (partCone tri P) (X.disjSum univ)).card = (verts tri X).card + 1 := by
     rw [hv, card_insert_of_notMem (by simp), card_image_of_injective _ (Option.some_injective V)]
-  have c2 : (bd (cone tri P) (X.disjSum univ)).card + P.card = (bd tri X).card := by
+  have c2 : (bd (partCone tri P) (X.disjSum univ)).card + P.card = (bd tri X).card := by
     rw [hb, card_image_of_injective _ hinj2, card_sdiff_add_card_eq_card hP]
   have c3 : (X.disjSum (univ : Finset {e // e ∈ P})).card = X.card + P.card := by rw [card_disjSum, card_univ, Fintype.card_coe]
   unfold eul at key ⊢
   rw [c1, c3] at key
-  have c2' : ((bd (cone tri P) (X.disjSum univ)).card : ℤ) + P.card = (bd tri X).card := by exact_mod_cast c2
+  have c2' : ((bd (partCone tri P) (X.disjSum univ)).card : ℤ) + P.card = (bd tri X).card := by exact_mod_cast c2
   push_cast at key
   linarith
 
