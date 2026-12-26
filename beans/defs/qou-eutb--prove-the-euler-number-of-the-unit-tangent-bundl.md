@@ -41,3 +41,11 @@ Owner/coordinator: route A (Radó triangulation → oriented combinatorial surfa
 - Step 2, open: each segment of the `CellStructure` is a boundary sector of exactly two cell sides. Measured obstacles: the abstract `CellStructure` axioms do not say open cells are open in X, and Mathlib has no invariance of domain or Brouwer, so the abstract route needs "an embedded closed disc does not separate the plane" (not in Schoenflies-lean either; it has arc non-separation). The construction route (`ChartCells.chart_cells`: cells are insides of cycles, disjoint, union = open disc minus in-segments) gives openness for free, but needs a local crosscut argument at an interior point of each segment, and a cross-chart match for segments on a chart circle (inside side from chart m, outside side from another chart, after the deduplication in `GlobalCells`). Estimate: multi-day Lean, ~1–2k lines.
 - Step 3, open: vertex links are single cycles; coherent orientation from the complex charts.
 - Step 4, open: port OrientedTriangulation + the V − E + F tangent-degree theorem (qou cone: 135 modules, ~10.6k lines) to v4.32, or wait for the toolchain bump (PR 16027, parked).
+
+## Route A progress, 2026-12-26 (steps 2 and 2b done)
+
+Branch `claude/rado-closed-surface-2026-12-26` (stacked on PR 19785), package `tools/lean-rado`, all sorry-free, axioms propext / Classical.choice / Quot.sound only, full `lake build` green (2937 jobs).
+
+- Step 2 done (commits 8a61a6945b, 8c7cf643c8): `exists_cellStructure_twoSided`, a cell structure in which every segment borders exactly two cell sides (`Rado/TwoSides.lean`, `SphereSides.lean`, `FaceSides.lean`, `GlobalCellsTwoSided.lean`).
+- Step 2b done (commit 2c38e6f6fe): `CellStructure.card_edge` in `Rado/TriEdges.lean`: for a two-sided cell structure every edge of the assembled triangulation lies in exactly two triangles.
+- Next: step 3 (vertex links are single cycles, orientation), step 4 (port V-E+F Euler theorem to v4.32 or wait for toolchain bump PR 16027). Math PR still needs the owner's card.
