@@ -72,7 +72,7 @@ theorem exists_zeroTwo {s : Fin 3 → Aˣ} (hs : IsShape s) : ∃ w, ZeroTwo w �
 
 section Patterns
 
-variable (N : E → K → Fin 3 → ℤ) (P Q : K → Fin 3 → ℤ) (x y : E → ℤ)
+variable (N : E → K → Fin 3 → ℤ) (P Q : K → Fin 3 → ℤ) (x y : Option (Option E) → ℤ)
 
 /-- **The pattern before the move.** The equation `none` is the one of the edge that the move divides. -/
 def closedPattern : Option E → K → Fin 3 → ℤ
@@ -80,14 +80,16 @@ def closedPattern : Option E → K → Fin 3 → ℤ
   | some e => N e
 
 /-- **The pattern after the move.** The equation `none` is the one of the new edge of degree two; `some none`
-and `some (some none)` are the ones of the two halves of the divided edge. The equation `e` meets the outer
-edges of the two new tetrahedra `x e` and `y e` times. -/
+and `some (some none)` are the ones of the two halves of the divided edge. The equation `some o` meets the outer
+edges of the two new tetrahedra `x o` and `y o` times. -/
 def openPattern : Option (Option (Option E)) → K ⊕ Fin 2 → Fin 3 → ℤ
   | none => Sum.elim (fun _ _ => 0) fun _ q => if q = 0 then 1 else 0
-  | some none => Sum.elim P fun i q => if i = 0 ∧ q = 0 then 1 else 0
-  | some (some none) => Sum.elim Q fun i q => if i = 1 ∧ q = 0 then 1 else 0
+  | some none => Sum.elim P fun i q =>
+      if q = 0 then (if i = 0 then 1 else 0) else if (i = 0 ↔ q = 1) then x none else y none
+  | some (some none) => Sum.elim Q fun i q =>
+      if q = 0 then (if i = 0 then 0 else 1) else if (i = 0 ↔ q = 1) then x (some none) else y (some none)
   | some (some (some e)) => Sum.elim (N e) fun i q =>
-      if q = 0 then 0 else if (i = 0 ↔ q = 1) then x e else y e
+      if q = 0 then 0 else if (i = 0 ↔ q = 1) then x (some (some e)) else y (some (some e))
 
 variable {w : Fin 2 → Fin 3 → Aˣ} (s : K → Fin 3 → Aˣ)
 
@@ -159,9 +161,9 @@ theorem foldPull_row (h : ZeroTwo w) (o : Option (Option (Option E))) :
       iff_true, iff_false, true_iff, false_iff, not_true, not_false_iff, Int.cast_zero, Int.cast_one,
       zeta_two_unit (h.shape _), z0, z1, h0, h1, inv_inv, Units.val_neg, Units.val_mul]
   · linear_combination 0 * a0
-  · linear_combination a0
-  · linear_combination -a0
-  · linear_combination (-(x e : A) * w 0 1 * w 0 0) * a0
+  · linear_combination (1 - (x none : A) * w 0 1 * w 0 0) * a0
+  · linear_combination (-1 - (x (some none) : A) * w 0 1 * w 0 0) * a0
+  · linear_combination (-(x (some (some e)) : A) * w 0 1 * w 0 0) * a0
 
 theorem foldPull_axis (h : ZeroTwo w) :
     foldPull w (gluingRow (withShapes s w) (openPattern N P Q x y none)) (.inr 0) = 1 := by
@@ -220,12 +222,13 @@ theorem gluingProd_open [Fintype K] (h : ZeroTwo w) (o : Option (Option (Option 
       Fin.prod_univ_two, Fin.prod_univ_three, if_true, one_ne_zero, zero_ne_one, if_false, Fin.reduceEq,
       and_true, and_false, true_and, false_and, iff_true, iff_false, true_iff, false_iff, not_true,
       not_false_iff, zpow_zero, zpow_one, prod_const_one, one_mul, mul_one, hx]
-  have e1 : w 1 2 = (w 0 1)⁻¹ := (inv_eq_of_mul_eq_one_right h1).symm
-  have e2 : w 1 1 = (w 0 2)⁻¹ := (inv_eq_of_mul_eq_one_right h2).symm
-  rw [e1, e2, inv_zpow, inv_zpow]
-  apply Additive.ofMul.injective
-  simp only [ofMul_mul, ofMul_inv]
-  abel
+  all_goals
+    have e1 : w 1 2 = (w 0 1)⁻¹ := (inv_eq_of_mul_eq_one_right h1).symm
+    have e2 : w 1 1 = (w 0 2)⁻¹ := (inv_eq_of_mul_eq_one_right h2).symm
+    rw [e1, e2, inv_zpow, inv_zpow]
+    apply Additive.ofMul.injective
+    simp only [ofMul_mul, ofMul_inv]
+    abel
 
 /-- The equation of the undivided edge is the product of the ones of its halves. -/
 theorem gluingProd_closed [Fintype K] :
@@ -247,7 +250,8 @@ theorem IsFlat.restrict {c : E → ℤ} {f : K ⊕ Fin 2 → Fin 3 → ℤ}
   have d := h.sum (some (some none))
   simp only [gluingSum, openPattern, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, Fin.sum_univ_two,
     if_true, one_ne_zero, zero_ne_one, if_false, Fin.reduceEq, and_true, and_false,
-    true_and, false_and, zero_mul, one_mul, add_zero, zero_add, sum_const_zero, Option.elim,
+    true_and, false_and, iff_true, iff_false, true_iff, false_iff, not_true, not_false_iff, zero_mul, one_mul,
+    add_zero, zero_add, sum_const_zero, Option.elim,
     Fin.sum_univ_three (M := ℤ)] at a b d
   refine ⟨fun k => h.tet (.inl k), ?_⟩
   rintro (_ | e)
@@ -257,13 +261,14 @@ theorem IsFlat.restrict {c : E → ℤ} {f : K ⊕ Fin 2 → Fin 3 → ℤ}
     change _ = 2
     rw [hs]
     simp only [gluingSum, Fin.sum_univ_three (M := ℤ)]
-    linarith
+    linear_combination b + d - a - (x none + x (some none)) * h0 -
+      (y none + y (some none)) * (t0 + t1 - a - h0)
   · have he := h.sum (some (some (some e)))
     simp only [gluingSum, openPattern, closedPattern, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr,
       Fin.sum_univ_two, Fin.sum_univ_three, if_true, one_ne_zero, zero_ne_one, if_false, Fin.reduceEq,
       iff_true, iff_false, true_iff, false_iff, not_true, not_false_iff, zero_mul, zero_add, Option.elim]
       at he ⊢
-    linear_combination he - x e * h0 - y e * (t0 + t1 - a - h0)
+    linear_combination he - x (some (some e)) * h0 - y (some (some e)) * (t0 + t1 - a - h0)
 
 /-- **Every flattening of the closed pattern extends** to one of the open pattern. -/
 theorem exists_extend {c : E → ℤ} {g : K → Fin 3 → ℤ}
@@ -288,20 +293,28 @@ theorem exists_extend {c : E → ℤ} {g : K → Fin 3 → ℤ}
       simp only [f, Sum.elim_inr, if_true, one_ne_zero, if_false]
       linarith
     · change _ = 2
-      have : gluingSum (openPattern N P Q x y (some none)) f = gluingSum P g + f (.inr 0) 0 := by
+      have : gluingSum (openPattern N P Q x y (some none)) f = gluingSum P g + f (.inr 0) 0 +
+          y none * (f (.inr 0) 2 + f (.inr 1) 1) := by
         simp [gluingSum, openPattern, f, Fin.sum_univ_three]
-      rw [this]; simp [f]
+        ring
+      rw [this]
+      simp only [f, Sum.elim_inr, if_true, one_ne_zero, if_false, Fin.reduceEq]
+      linear_combination y none * hs
     · change _ = 2
-      have : gluingSum (openPattern N P Q x y (some (some none))) f = gluingSum Q g + f (.inr 1) 0 := by
+      have : gluingSum (openPattern N P Q x y (some (some none))) f = gluingSum Q g + f (.inr 1) 0 +
+          y (some none) * (f (.inr 0) 2 + f (.inr 1) 1) := by
         simp [gluingSum, openPattern, f, Fin.sum_univ_three]
-      rw [this]; simp [f]
+        ring
+      rw [this]
+      simp only [f, Sum.elim_inr, if_true, one_ne_zero, if_false, Fin.reduceEq]
+      linear_combination y (some none) * hs
     · change _ = c e
       have : gluingSum (openPattern N P Q x y (some (some (some e)))) f = gluingSum (N e) g +
-          (y e * f (.inr 0) 2 + y e * f (.inr 1) 1) := by
+          (y (some (some e)) * f (.inr 0) 2 + y (some (some e)) * f (.inr 1) 1) := by
         simp [gluingSum, openPattern, f, Fin.sum_univ_three]
       rw [this, show gluingSum (N e) g = c e from h.sum (some e)]
       simp only [f, Sum.elim_inr, if_true, one_ne_zero, if_false, Fin.reduceEq]
-      linear_combination y e * hs
+      linear_combination y (some (some e)) * hs
   · simp [f]
 
 /-- The product of powers in the 0–2 move, in a commutative group. -/

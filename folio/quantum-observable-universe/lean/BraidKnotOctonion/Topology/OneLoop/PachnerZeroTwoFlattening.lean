@@ -98,7 +98,7 @@ theorem SignEq.symm {a b : Aˣ} (h : SignEq a b) : SignEq b a := by
 
 section Patterns
 
-variable (N : E → K → Fin 3 → ℤ) (P Q : K → Fin 3 → ℤ) (x y : E → ℤ)
+variable (N : E → K → Fin 3 → ℤ) (P Q : K → Fin 3 → ℤ) (x y : Option (Option E) → ℤ)
 variable {w : Fin 2 → Fin 3 → Aˣ} (s : K → Fin 3 → Aˣ)
 
 /-- The product of powers in the 0–2 move, for any sum `m` at the outer corners. -/
@@ -153,22 +153,27 @@ theorem exists_oneLoop_zeroTwo_flattening [DecidableEq K] (h : ZeroTwo w) (hs : 
   have a : f (.inr 0) 0 + f (.inr 1) 0 = 2 := by
     refine Eq.trans ?_ (hf.sum none)
     simp [gluingSum, openPattern, Fin.sum_univ_three]
-  have b : gluingSum P (fun k => f (.inl k)) + f (.inr 0) 0 = 2 := by
+  have b : gluingSum P (fun k => f (.inl k)) + ((f (.inr 0) 0 + x none * f (.inr 0) 1 + y none * f (.inr 0) 2) +
+      (y none * f (.inr 1) 1 + x none * f (.inr 1) 2)) = 2 := by
     refine Eq.trans ?_ (hf.sum (some none))
     simp [gluingSum, openPattern, Fin.sum_univ_three]
-  have d : gluingSum Q (fun k => f (.inl k)) + f (.inr 1) 0 = 2 := by
+  have d : gluingSum Q (fun k => f (.inl k)) + ((x (some none) * f (.inr 0) 1 + y (some none) * f (.inr 0) 2) +
+      (f (.inr 1) 0 + y (some none) * f (.inr 1) 1 + x (some none) * f (.inr 1) 2)) = 2 := by
     refine Eq.trans ?_ (hf.sum (some (some none)))
     simp [gluingSum, openPattern, Fin.sum_univ_three]
-  have he : ∀ e, gluingSum (N e) (fun k => f (.inl k)) + ((x e * f (.inr 0) 1 + y e * f (.inr 0) 2) +
-      (y e * f (.inr 1) 1 + x e * f (.inr 1) 2)) = c e := fun e => by
+  have he : ∀ e, gluingSum (N e) (fun k => f (.inl k)) + ((x (some (some e)) * f (.inr 0) 1 +
+      y (some (some e)) * f (.inr 0) 2) + (y (some (some e)) * f (.inr 1) 1 + x (some (some e)) * f (.inr 1) 2)) =
+        c e := fun e => by
     refine Eq.trans ?_ (hf.sum (some (some (some e))))
     simp [gluingSum, openPattern, Fin.sum_univ_three]
-  have hQ' : ∑ k, pairing (P k) (Q k) = 0 := by
+  have hQ' : ∑ k, pairing (P k) (Q k) + ((x none - y none) + (x (some none) - y (some none))) = 0 := by
     refine Eq.trans ?_ hQ
     simp [openPattern, pairing]
-  have hN' : ∀ e, ∑ k, pairing (P k) (N e k) + (x e - y e) = 0 := fun e => by
+    ring
+  have hN' : ∀ e, ∑ k, pairing (P k) (N e k) + (x (some (some e)) - y (some (some e))) = 0 := fun e => by
     refine Eq.trans ?_ (hN e)
     simp [openPattern, pairing]
+    ring
   have hP' : gluingProd s P * w 0 0 = 1 := by rw [← hP, gluingProd_open N P Q x y s h]
   have hPP : ∑ k, pairing (P k) (P k) = 0 := sum_eq_zero fun k _ => by rw [pairing]; ring
   set m := f (.inr 0) 1 + f (.inr 1) 2 with hm
@@ -184,11 +189,11 @@ theorem exists_oneLoop_zeroTwo_flattening [DecidableEq K] (h : ZeroTwo w) (hs : 
       have : ∑ k, pairing (P k) ((P + Q) k) = ∑ k, pairing (P k) (P k) + ∑ k, pairing (P k) (Q k) := by
         rw [← sum_add_distrib]
         exact sum_congr rfl fun k _ => by simp only [pairing, Pi.add_apply]; ring
-      rw [this, hPP, hQ']
-      linarith
+      rw [this, hPP]
+      linear_combination b + d - a - m * hQ' - (y none + y (some none)) * (t0 + t1 - a)
     · change gluingSum (N e) g = c e
       rw [hg, gluingSum_add_smul, gluingSum_dual]
-      linear_combination he e - m * hN' e - y e * (t0 + t1 - a)
+      linear_combination he e - m * hN' e - y (some (some e)) * (t0 + t1 - a)
   · have h1 : SignEq (zetaPow (withShapes s w) f) (zetaPow s g) := by
       have h2 := signEq_zetaPow_zeroTwo_general s h t0 t1 a hm.symm
       have h3 := ((signEq_iff.2 rfl : SignEq (zetaPow s fun k => f (.inl k)) _).mul

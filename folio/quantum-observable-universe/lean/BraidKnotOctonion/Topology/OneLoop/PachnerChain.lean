@@ -195,7 +195,7 @@ inductive Step : GluingDatum A → GluingDatum A → Prop
       Step ⟨K ⊕ Fin 2, E, twoPattern N m p, c, withShapes s t, σ, h₁⟩
         ⟨K ⊕ Fin 3, Option E, threePattern N m p, fun o => o.elim 2 c, withShapes s w, τ, h₂⟩
   | zeroTwo {K E : Type} [Fintype K] [DecidableEq K] (N : E → K → Fin 3 → ℤ) (P Q : K → Fin 3 → ℤ)
-      (x y : E → ℤ) (c : E → ℤ) (s : K → Fin 3 → Aˣ) {w : Fin 2 → Fin 3 → Aˣ} (_ : ZeroTwo w)
+      (x y : Option (Option E) → ℤ) (c : E → ℤ) (s : K → Fin 3 → Aˣ) {w : Fin 2 → Fin 3 → Aˣ} (_ : ZeroTwo w)
       (σ : K ≃ Option E) (τ : K ⊕ Fin 2 ≃ Option (Option (Option E)))
       (h₁ : IsSolution (closedPattern N P Q) s) (h₂ : IsSolution (openPattern N P Q x y) (withShapes s w)) :
       Step ⟨K, Option E, closedPattern N P Q, fun o => o.elim 2 c, s, σ, h₁⟩
