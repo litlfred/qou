@@ -288,509 +288,179 @@ end GenericHeckeReduction
 
 /-! ## Section 3: Exact `H₃(q)` / `H₂(q)` Trace Identities & Binet Formulas Over `[Field K]` -/
 
-section FieldTraceIdentities
+section RingTraceIdentities
 
-variable {K : Type*} [Field K]
+/-! ### Ring forms of the trace identities
 
-/-- Closed-form Convention-D Markov trace of odd torus powers `σ₁^{2m+1}` (shared by `H₂(q)` and `H₃(q)`). -/
-def tauTorusOdd (q : K) (m : ℕ) : K :=
-  q ^ (2 * m + 1) - (q ^ (2 * m + 1) + (q⁻¹) ^ (2 * m + 1)) / (q + q⁻¹) ^ 2
+Over a commutative ring, with `q⁻¹` read as `Ring.inverse q` and `≠ 0` as `IsUnit`.  The field
+forms below are corollaries through the bridges `tauTorusOdd_eq_R` and `qIntBal_eq_R`. -/
 
-/-- Balanced quantum integer `[n]_q = (q^n - q^{-n}) / (q - q⁻¹)`. -/
-def qIntBal (q : K) (n : ℕ) : K :=
-  (q ^ n - (q⁻¹) ^ n) / (q - q⁻¹)
+variable {K : Type*} [CommRing K]
 
-/-- **Exact Binet formula for all `n`:**
-`f_{n+1}(q - q⁻¹) · (q + q⁻¹) = q^{n+1} - (-q⁻¹)^{n+1}` and
-`f_{2m+1}(q - q⁻¹) · (q + q⁻¹) = q^{2m+1} + (q⁻¹)^{2m+1}`, `f_{2m}(q - q⁻¹) · (q + q⁻¹) = q^{2m} - (q⁻¹)^{2m}`. -/
-theorem heckeCont_binet_odd_even (q : K) (hq : q ≠ 0) (m : ℕ) :
-    heckeCont (q - q⁻¹) (2 * m + 1) * (q + q⁻¹) = q ^ (2 * m + 1) + (q⁻¹) ^ (2 * m + 1) ∧
-    heckeCont (q - q⁻¹) (2 * m) * (q + q⁻¹) = q ^ (2 * m) - (q⁻¹) ^ (2 * m) := by
+/-- `tauTorusOdd` over a commutative ring. -/
+noncomputable def tauTorusOddR (q : K) (m : ℕ) : K :=
+  q ^ (2 * m + 1) -
+    (q ^ (2 * m + 1) + Ring.inverse q ^ (2 * m + 1)) * Ring.inverse ((q + Ring.inverse q) ^ 2)
+
+/-- `qIntBal` over a commutative ring. -/
+noncomputable def qIntBalR (q : K) (n : ℕ) : K :=
+  (q ^ n - Ring.inverse q ^ n) * Ring.inverse (q - Ring.inverse q)
+
+theorem isUnit_q_add_inverse_sq (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    IsUnit ((q + Ring.inverse q) ^ 2) :=
+  (isUnit_q_add_inverse q hq hq2).pow 2
+
+/-- Binet formula for the continuant over a commutative ring with unit `q`. -/
+theorem heckeCont_binet_odd_evenR (q : K) (hq : IsUnit q) (m : ℕ) :
+    heckeCont (q - Ring.inverse q) (2 * m + 1) * (q + Ring.inverse q) =
+        q ^ (2 * m + 1) + Ring.inverse q ^ (2 * m + 1) ∧
+    heckeCont (q - Ring.inverse q) (2 * m) * (q + Ring.inverse q) =
+        q ^ (2 * m) - Ring.inverse q ^ (2 * m) := by
+  have e := Ring.mul_inverse_cancel q hq
   induction m with
-  | zero =>
-      simp [heckeCont]
+  | zero => simp [heckeCont]
   | succ k ih =>
       have h2k2 : 2 * (k + 1) = 2 * k + 2 := by omega
       have h2k3 : 2 * (k + 1) + 1 = 2 * k + 3 := by omega
-      have heven : heckeCont (q - q⁻¹) (2 * k + 2) * (q + q⁻¹) =
-          q ^ (2 * k + 2) - (q⁻¹) ^ (2 * k + 2) := by
+      have heven : heckeCont (q - Ring.inverse q) (2 * k + 2) * (q + Ring.inverse q) =
+          q ^ (2 * k + 2) - Ring.inverse q ^ (2 * k + 2) := by
         calc
-          heckeCont (q - q⁻¹) (2 * k + 2) * (q + q⁻¹)
-              = (q - q⁻¹) * (heckeCont (q - q⁻¹) (2 * k + 1) * (q + q⁻¹)) +
-                  heckeCont (q - q⁻¹) (2 * k) * (q + q⁻¹) := by
+          heckeCont (q - Ring.inverse q) (2 * k + 2) * (q + Ring.inverse q)
+              = (q - Ring.inverse q) * (heckeCont (q - Ring.inverse q) (2 * k + 1) *
+                    (q + Ring.inverse q)) +
+                  heckeCont (q - Ring.inverse q) (2 * k) * (q + Ring.inverse q) := by
                 simp only [heckeCont]; ring
-          _ = (q - q⁻¹) * (q ^ (2 * k + 1) + (q⁻¹) ^ (2 * k + 1)) +
-                (q ^ (2 * k) - (q⁻¹) ^ (2 * k)) := by
-                rw [ih.1, ih.2]
-          _ = q ^ (2 * k + 2) - (q⁻¹) ^ (2 * k + 2) := by
-                have hqk : q ^ (2 * k) ≠ 0 := pow_ne_zero _ hq
-                simp only [pow_add, pow_one, inv_pow]
-                rw [← inv_pow q 2]
-                have e0 := mul_inv_cancel₀ hq
-                have eA := mul_inv_cancel₀ hqk
-                linear_combination (-(q ^ (2 * k))⁻¹ * ((q ^ (2 * k)) - 1) * ((q ^ (2 * k)) + 1)) * e0
-                  + ((q ^ (2 * k)) * (q * q⁻¹ - 1)) * eA
+          _ = (q - Ring.inverse q) * (q ^ (2 * k + 1) + Ring.inverse q ^ (2 * k + 1)) +
+                (q ^ (2 * k) - Ring.inverse q ^ (2 * k)) := by rw [ih.1, ih.2]
+          _ = q ^ (2 * k + 2) - Ring.inverse q ^ (2 * k + 2) := by
+                simp only [pow_add, pow_one]
+                linear_combination (Ring.inverse q ^ (2 * k) - q ^ (2 * k)) * e
       refine ⟨?_, ?_⟩
       · rw [h2k3]
         calc
-          heckeCont (q - q⁻¹) (2 * k + 3) * (q + q⁻¹)
-              = (q - q⁻¹) * (heckeCont (q - q⁻¹) (2 * k + 2) * (q + q⁻¹)) +
-                  heckeCont (q - q⁻¹) (2 * k + 1) * (q + q⁻¹) := by
+          heckeCont (q - Ring.inverse q) (2 * k + 3) * (q + Ring.inverse q)
+              = (q - Ring.inverse q) * (heckeCont (q - Ring.inverse q) (2 * k + 2) *
+                    (q + Ring.inverse q)) +
+                  heckeCont (q - Ring.inverse q) (2 * k + 1) * (q + Ring.inverse q) := by
                 simp only [heckeCont]; ring
-          _ = (q - q⁻¹) * (q ^ (2 * k + 2) - (q⁻¹) ^ (2 * k + 2)) +
-                (q ^ (2 * k + 1) + (q⁻¹) ^ (2 * k + 1)) := by
-                rw [heven, ih.1]
-          _ = q ^ (2 * k + 3) + (q⁻¹) ^ (2 * k + 3) := by
-                have hqk : q ^ (2 * k) ≠ 0 := pow_ne_zero _ hq
-                simp only [pow_add, pow_one, inv_pow]
-                rw [← inv_pow q 2, ← inv_pow q 3]
-                have e0 := mul_inv_cancel₀ hq
-                have eA := mul_inv_cancel₀ hqk
-                linear_combination (-(q ^ (2 * k))⁻¹ * ((q ^ (2 * k)) ^ 2 * q + q⁻¹)) * e0
-                  + ((q ^ (2 * k)) * q * (q * q⁻¹ - 1)) * eA
+          _ = (q - Ring.inverse q) * (q ^ (2 * k + 2) - Ring.inverse q ^ (2 * k + 2)) +
+                (q ^ (2 * k + 1) + Ring.inverse q ^ (2 * k + 1)) := by rw [heven, ih.1]
+          _ = q ^ (2 * k + 3) + Ring.inverse q ^ (2 * k + 3) := by
+                simp only [pow_add, pow_one]
+                linear_combination
+                  (-(Ring.inverse q ^ (2 * k)) * Ring.inverse q - q ^ (2 * k) * q) * e
       · rwa [h2k2]
 
-/-- **Instantiation on `H₃(q)`'s `2 × 2` `(2,1)` hook matrix `r21b q`:**
-`(r21b q)^{n+1} = f_{n+1}(q - q⁻¹) • r21b q + f_n(q - q⁻¹) • 1`. -/
-theorem r21b_pow_succ_eq_continuant (q : K) (hq : q ≠ 0) (n : ℕ) :
-    (r21b q) ^ (n + 1) =
-      heckeCont (q - q⁻¹) (n + 1) • r21b q +
-        heckeCont (q - q⁻¹) n • (1 : Matrix (Fin 2) (Fin 2) K) := by
-  have hs : (r21b q) ^ 2 = algebraMap K (Matrix (Fin 2) (Fin 2) K) (q - q⁻¹) * r21b q + 1 := by
+/-- `(r21bR q)^{n+1} = f_{n+1}(q - q⁻¹) • r21bR q + f_n(q - q⁻¹) • 1` over a commutative ring. -/
+theorem r21bR_pow_succ_eq_continuant (q : K) (hq : IsUnit q) (n : ℕ) :
+    (r21bR q) ^ (n + 1) =
+      heckeCont (q - Ring.inverse q) (n + 1) • r21bR q +
+        heckeCont (q - Ring.inverse q) n • (1 : _) := by
+  have hs : (r21bR q) ^ 2 = algebraMap K _ (q - Ring.inverse q) * r21bR q + 1 := by
     rw [sq, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
-    exact hecke_r21b q hq
+    exact hecke_r21bR q hq
   simpa [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul] using
-    hecke_pow_succ_eq_continuant (q - q⁻¹) (r21b q) hs n
+    hecke_pow_succ_eq_continuant (q - Ring.inverse q) (r21bR q) hs n
 
-/-- **Exact `(2,1)` hook trace of odd powers `σ₁^{2m+1}` in `H₃(q)`:**
-`tr((r21b q)^{2m+1}) = q^{2m+1} - (q⁻¹)^{2m+1}`. -/
-theorem r21b_odd_trace_eq_diff (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (m : ℕ) :
-    ((r21b q) ^ (2 * m + 1)).trace = q ^ (2 * m + 1) - (q⁻¹) ^ (2 * m + 1) := by
-  have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; linear_combination q * h - mul_inv_cancel₀ hq
-  rw [r21b_pow_succ_eq_continuant q hq (2 * m)]
-  have htr : (heckeCont (q - q⁻¹) (2 * m + 1) • r21b q +
-      heckeCont (q - q⁻¹) (2 * m) • (1 : Matrix (Fin 2) (Fin 2) K)).trace =
-      heckeCont (q - q⁻¹) (2 * m + 1) * (q - q⁻¹) + 2 * heckeCont (q - q⁻¹) (2 * m) := by
-    simp [r21b, Matrix.trace_fin_two]
+/-- `tr((r21bR q)^{2m+1}) = q^{2m+1} - q^{-(2m+1)}` for units `q`, `q² + 1`. -/
+theorem r21bR_odd_trace_eq_diff (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (m : ℕ) :
+    ((r21bR q) ^ (2 * m + 1)).trace = q ^ (2 * m + 1) - Ring.inverse q ^ (2 * m + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hs := isUnit_q_add_inverse q hq hq2
+  rw [r21bR_pow_succ_eq_continuant q hq (2 * m)]
+  have htr : (heckeCont (q - Ring.inverse q) (2 * m + 1) • r21bR q +
+      heckeCont (q - Ring.inverse q) (2 * m) • (1 : _)).trace =
+      heckeCont (q - Ring.inverse q) (2 * m + 1) * (q - Ring.inverse q) +
+        2 * heckeCont (q - Ring.inverse q) (2 * m) := by
+    simp [r21bR, Matrix.trace_fin_two]
     ring
   rw [htr]
-  have hb := heckeCont_binet_odd_even q hq m
-  apply mul_right_cancel₀ hs
+  have hb := heckeCont_binet_odd_evenR q hq m
+  apply hs.mul_right_cancel
   calc
-    (heckeCont (q - q⁻¹) (2 * m + 1) * (q - q⁻¹) + 2 * heckeCont (q - q⁻¹) (2 * m)) * (q + q⁻¹)
-        = (heckeCont (q - q⁻¹) (2 * m + 1) * (q + q⁻¹)) * (q - q⁻¹) +
-            2 * (heckeCont (q - q⁻¹) (2 * m) * (q + q⁻¹)) := by ring
-    _ = (q ^ (2 * m + 1) + (q⁻¹) ^ (2 * m + 1)) * (q - q⁻¹) +
-          2 * (q ^ (2 * m) - (q⁻¹) ^ (2 * m)) := by rw [hb.1, hb.2]
-    _ = (q ^ (2 * m + 1) - (q⁻¹) ^ (2 * m + 1)) * (q + q⁻¹) := by
-          have hqm : q ^ (2 * m) ≠ 0 := pow_ne_zero _ hq
-          simp only [pow_add, pow_one, inv_pow]
-          have e0 := mul_inv_cancel₀ hq
-          have eA := mul_inv_cancel₀ hqm
-          linear_combination (-2 * (q ^ (2 * m))⁻¹ * ((q ^ (2 * m)) - 1) * ((q ^ (2 * m)) + 1)) * e0
-            + (2 * (q ^ (2 * m)) * (q * q⁻¹ - 1)) * eA
+    (heckeCont (q - Ring.inverse q) (2 * m + 1) * (q - Ring.inverse q) +
+        2 * heckeCont (q - Ring.inverse q) (2 * m)) * (q + Ring.inverse q)
+        = (heckeCont (q - Ring.inverse q) (2 * m + 1) * (q + Ring.inverse q)) *
+              (q - Ring.inverse q) +
+            2 * (heckeCont (q - Ring.inverse q) (2 * m) * (q + Ring.inverse q)) := by ring
+    _ = (q ^ (2 * m + 1) + Ring.inverse q ^ (2 * m + 1)) * (q - Ring.inverse q) +
+          2 * (q ^ (2 * m) - Ring.inverse q ^ (2 * m)) := by rw [hb.1, hb.2]
+    _ = (q ^ (2 * m + 1) - Ring.inverse q ^ (2 * m + 1)) * (q + Ring.inverse q) := by
+          simp only [pow_add, pow_one]
+          linear_combination (2 * (Ring.inverse q ^ (2 * m) - q ^ (2 * m))) * e
 
-/-- **Exact `H₃(q) ↔ H₂(q)` Convention-D Markov trace agreement for all odd powers `2m + 1`:**
-1. `τ_D^{(3)}(σ₁^{2m+1}) = tauTorusOdd q m`,
-2. `y₂(q) q^{2m+1} + y₁₁(q) (-(q⁻¹)^{2m+1}) = tauTorusOdd q m`, and
-3. `f_{2m+1}(q - q⁻¹) · (q³ / (q² + 1)) + f_{2m}(q - q⁻¹) = tauTorusOdd q m`. -/
-theorem tauD3_sigma1_odd_eq_tauTorusOdd (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (m : ℕ) :
-    tauD3 q (q ^ (2 * m + 1)) ((r21b q) ^ (2 * m + 1)) = tauTorusOdd q m ∧
-    y2 q * q ^ (2 * m + 1) + y11 q * (-(q⁻¹) ^ (2 * m + 1)) = tauTorusOdd q m ∧
-    heckeCont (q - q⁻¹) (2 * m + 1) * (q ^ 3 / (q ^ 2 + 1)) + heckeCont (q - q⁻¹) (2 * m) =
-      tauTorusOdd q m := by
-  have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; linear_combination q * h - mul_inv_cancel₀ hq
-  refine ⟨?_, ?_, ?_⟩
-  · unfold tauD3 y3 y21 tauTorusOdd
-    rw [r21b_odd_trace_eq_diff q hq hq2 m]
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · ring
-  · unfold y2 y11 tauTorusOdd
-    have he : q + q⁻¹ = (q ^ 2 + 1) / q := by
-      rw [eq_div_iff hq]
-      linear_combination (1) * mul_inv_cancel₀ hq
-    rw [he]
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · ring
-  · have hb := heckeCont_binet_odd_even q hq m
-    unfold tauTorusOdd
-    apply mul_right_cancel₀ hs
-    have hz : q ^ 3 / (q ^ 2 + 1) = q ^ 2 / (q + q⁻¹) := by
-      have he : q + q⁻¹ = (q ^ 2 + 1) / q := by
-        rw [eq_div_iff hq]
-        linear_combination (1) * mul_inv_cancel₀ hq
-      rw [he]
-      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-      · ring
-    rw [hz]
-    calc
-      (heckeCont (q - q⁻¹) (2 * m + 1) * (q ^ 2 / (q + q⁻¹)) +
-          heckeCont (q - q⁻¹) (2 * m)) * (q + q⁻¹)
-          = (heckeCont (q - q⁻¹) (2 * m + 1) * (q + q⁻¹)) * (q ^ 2 / (q + q⁻¹)) +
-              heckeCont (q - q⁻¹) (2 * m) * (q + q⁻¹) := by ring
-      _ = (q ^ (2 * m + 1) + (q⁻¹) ^ (2 * m + 1)) * (q ^ 2 / (q + q⁻¹)) +
-            (q ^ (2 * m) - (q⁻¹) ^ (2 * m)) := by rw [hb.1, hb.2]
-      _ = (q ^ (2 * m + 1) - (q ^ (2 * m + 1) + (q⁻¹) ^ (2 * m + 1)) / (q + q⁻¹) ^ 2) *
-            (q + q⁻¹) := by
-            have hqm : q ^ (2 * m) ≠ 0 := pow_ne_zero _ hq
-            simp only [pow_add, pow_one, inv_pow]
-            rw [div_eq_mul_inv, div_eq_mul_inv, ← inv_pow (q + q⁻¹) 2]
-            have e0 := mul_inv_cancel₀ hq
-            have eA := mul_inv_cancel₀ hqm
-            have eC := mul_inv_cancel₀ hs
-            linear_combination (-(q ^ (2 * m))⁻¹ * (q + q⁻¹)⁻¹ ^ 2 * (q + q⁻¹) * (2 * (q ^ (2 * m)) ^ 2 * q
-                + (q ^ (2 * m)) ^ 2 * q⁻¹ - q)) * e0
-              + ((q ^ (2 * m)) * (q + q⁻¹)⁻¹ ^ 2 * (q + q⁻¹) * (2 * q + q⁻¹) * (q * q⁻¹ - 1)) * eA
-              + (2 * (q ^ (2 * m)) * (q + q⁻¹)⁻¹ * q ^ 2 * q⁻¹ + (q ^ (2 * m)) * (q + q⁻¹)⁻¹ * q * q⁻¹ ^ 2
-                - (q ^ (2 * m)) * (q + q⁻¹)⁻¹ * q - (q ^ (2 * m)) * (q + q⁻¹)⁻¹ * q⁻¹ + (q ^ (2 * m)) * q ^ 2
-                + (q ^ (2 * m)) * q * q⁻¹ - (q ^ (2 * m)) - (q ^ (2 * m))⁻¹ * (q + q⁻¹)⁻¹ * q ^ 2 * q⁻¹
-                + (q ^ (2 * m))⁻¹ * (q + q⁻¹)⁻¹ * q + (q ^ (2 * m))⁻¹ * (q + q⁻¹)⁻¹ * q⁻¹ + (q ^ (2 * m))⁻¹) * eC
-
-/-- Classical `q = 1` value of `tauTorusOdd`: `tauTorusOdd 1 m = 1 / 2` for **every** `m : ℕ`. -/
-theorem tauTorusOdd_at_one (h2 : (2 : K) ≠ 0) (m : ℕ) :
-    tauTorusOdd (1 : K) m = 1 / 2 := by
-  unfold tauTorusOdd
-  simp only [one_pow, inv_one]
-  rw [show (1 : K) + 1 = 2 by ring, show (2 : K) ^ 2 = 2 * 2 by ring]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-2⁻¹ - 1) * (mul_inv_cancel₀ h2)
-
-/-- **Toroidal Inhomogeneous Resolvent Bridge (`#9213`):** because every torus knot `T(2, 2m+1)`
-has `Vol = 0`, `InhomogeneousLoopResolvent.eval` reduces identically to `wAlg` (`τ_D / τ_e`), so
-its 3-body excess equals `(tauTorusOdd q 4 - 3 * tauTorusOdd q 1) / tauElectron q`. -/
-theorem toroidal_resolvent_t29_excess {ι : Type*} (R : InhomogeneousLoopResolvent ι K)
-    {x3 x9 : ι} (hv3 : R.vol x3 = 0) (hv9 : R.vol x9 = 0) (q : K)
-    (hw3 : R.wAlg x3 q = tauTorusOdd q 1 / tauElectron q)
-    (hw9 : R.wAlg x9 q = tauTorusOdd q 4 / tauElectron q) :
-    R.eval x9 q - 3 * R.eval x3 q =
-      (tauTorusOdd q 4 - 3 * tauTorusOdd q 1) / tauElectron q := by
-  rw [R.eval_eq_wAlg_of_vol_zero hv9 q, R.eval_eq_wAlg_of_vol_zero hv3 q, hw9, hw3]
+private theorem tauD3R_sigma1_odd_aux1 (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (m : ℕ) : tauD3R q (q ^ (2 * m + 1)) ((r21bR q) ^ (2 * m + 1)) = tauTorusOddR q m := by
+  unfold tauD3R y3R y21R tauTorusOddR
+  rw [r21bR_odd_trace_eq_diff q hq hq2 m]
   ring
 
-end FieldTraceIdentities
+private theorem tauD3R_sigma1_odd_aux2 (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (m : ℕ) :
+    y2R q * q ^ (2 * m + 1) + y11R q * (-(Ring.inverse q) ^ (2 * m + 1)) =
+      tauTorusOddR q m := by
+  have hY : y11R q = Ring.inverse ((q + Ring.inverse q) ^ 2) := by
+    unfold y11R
+    rw [← Ring.inverse_pow]
+    exact (y21R_closed q hq hq2).symm
+  unfold y2R tauTorusOddR
+  rw [hY]
+  ring
 
-/-! ## Section 4: Two-Arm Sign Audit of `E(T_{2,9}) - 3 E(T_{2,3})` Over Ordered Fields -/
+private theorem tauD3R_sigma1_odd_aux3 (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (m : ℕ) :
+    heckeCont (q - Ring.inverse q) (2 * m + 1) * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) +
+        heckeCont (q - Ring.inverse q) (2 * m) = tauTorusOddR q m := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have hs := isUnit_q_add_inverse q hq hq2
+  have eV := Ring.mul_inverse_cancel _ hs
+  have hb := heckeCont_binet_odd_evenR q hq m
+  have hT : Ring.inverse ((q + Ring.inverse q) ^ 2) = Ring.inverse (q + Ring.inverse q) ^ 2 :=
+    (Ring.inverse_pow _ _).symm
+  unfold tauTorusOddR
+  rw [hT]
+  apply hs.mul_right_cancel
+  generalize heckeCont (q - Ring.inverse q) (2 * m + 1) = Ho at hb ⊢
+  generalize heckeCont (q - Ring.inverse q) (2 * m) = He at hb ⊢
+  obtain ⟨h1, h2⟩ := hb
+  simp only [pow_add, pow_one] at h1 h2 ⊢
+  generalize q ^ (2 * m) = a at h1 h2 ⊢
+  generalize Ring.inverse q ^ (2 * m) = b at h1 h2 ⊢
+  linear_combination q ^ 3 * Ring.inverse (q ^ 2 + 1) * h1 + h2 + ((a * q + b * Ring.inverse q) * Ring.inverse (q + Ring.inverse q) + (a * q + b * Ring.inverse q) * q * Ring.inverse (q ^ 2 + 1)) * eV +
+    (-a + b - (a * q + b * Ring.inverse q) * Ring.inverse (q + Ring.inverse q) * Ring.inverse (q ^ 2 + 1)) * e + ((a * q + b * Ring.inverse q) * q - (a * q + b * Ring.inverse q) * Ring.inverse (q + Ring.inverse q)) * e2
 
-section OrderedSignAudit
+/-- `H₃ ↔ H₂` Convention-D trace agreement on odd powers, over a commutative ring. -/
+theorem tauD3R_sigma1_odd_eq_tauTorusOddR (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (m : ℕ) :
+    tauD3R q (q ^ (2 * m + 1)) ((r21bR q) ^ (2 * m + 1)) = tauTorusOddR q m ∧
+    y2R q * q ^ (2 * m + 1) + y11R q * (-(Ring.inverse q) ^ (2 * m + 1)) = tauTorusOddR q m ∧
+    heckeCont (q - Ring.inverse q) (2 * m + 1) * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) +
+        heckeCont (q - Ring.inverse q) (2 * m) = tauTorusOddR q m :=
+  ⟨tauD3R_sigma1_odd_aux1 q hq hq2 m, tauD3R_sigma1_odd_aux2 q hq hq2 m,
+    tauD3R_sigma1_odd_aux3 q hq hq2 m⟩
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/-- Classical `q = 1` value `tauTorusOddR 1 m = ⅟2`. -/
+theorem tauTorusOddR_at_one [Invertible (2 : K)] (m : ℕ) :
+    tauTorusOddR (1 : K) m = ⅟2 := by
+  have e2 : (2 : K) * ⅟2 = 1 := mul_invOf_self _
+  have h4 : ((1 : K) + 1) ^ 2 * (⅟2 * ⅟2) = 1 := by linear_combination (2 * ⅟(2 : K) + 1) * e2
+  have hinv : Ring.inverse (((1 : K) + 1) ^ 2) = ⅟2 * ⅟2 :=
+    Ring.inverse_unit ⟨_, _, h4, by rw [mul_comm]; exact h4⟩
+  unfold tauTorusOddR
+  rw [Ring.inverse_one, hinv]
+  simp only [one_pow]
+  linear_combination (-1 - ⅟(2 : K)) * e2
 
-/-! ### Arm A: Unsubtracted Trace / Continuant / Toroidal Resolvent Crossover -/
-
-/-- **Exact polynomial threshold equivalence for `f₉(h) - 3 f₃(h)` and `(q⁹ + q⁻⁹) - 3(q³ + q⁻³)`:**
-both change sign at the *same* critical locus `(q³ + q⁻³)² = 6 ↔ h⁶ + 6h⁴ + 9h² = 2`. -/
-theorem continuant_and_chebyshev_threshold_iff {q : K} (hq : 1 < q) :
-    let h := q - q⁻¹
-    heckeCont h 9 - 3 * heckeCont h 3 = (h ^ 2 + 1) * (h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2 - 2) ∧
-    (q ^ 9 + (q⁻¹) ^ 9) - 3 * (q ^ 3 + (q⁻¹) ^ 3) =
-      (q ^ 3 + (q⁻¹) ^ 3) * ((q ^ 3 + (q⁻¹) ^ 3) ^ 2 - 6) ∧
-    (q ^ 3 + (q⁻¹) ^ 3) ^ 2 - 6 = h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2 - 2 ∧
-    (3 * heckeCont h 3 < heckeCont h 9 ↔ 2 < h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2) ∧
-    (3 * (q ^ 3 + (q⁻¹) ^ 3) < q ^ 9 + (q⁻¹) ^ 9 ↔ 6 < (q ^ 3 + (q⁻¹) ^ 3) ^ 2) := by
-  have hq0 : 0 < q := by linarith
-  have hfac1 :
-      heckeCont (q - q⁻¹) 9 - 3 * heckeCont (q - q⁻¹) 3 =
-        ((q - q⁻¹) ^ 2 + 1) *
-          ((q - q⁻¹) ^ 6 + 6 * (q - q⁻¹) ^ 4 + 9 * (q - q⁻¹) ^ 2 - 2) := by
-    simp only [heckeCont]; ring
-  have hfac2 :
-      (q ^ 9 + (q⁻¹) ^ 9) - 3 * (q ^ 3 + (q⁻¹) ^ 3) =
-        (q ^ 3 + (q⁻¹) ^ 3) * ((q ^ 3 + (q⁻¹) ^ 3) ^ 2 - 6) := by
-    linear_combination (-3*(q + q⁻¹)*(q^2 - q*q⁻¹ + q⁻¹^2)*(q^2*q⁻¹^2 + q*q⁻¹
-        + 1)) * mul_inv_cancel₀ (by positivity : q ≠ 0)
-  have hfac3 :
-      (q ^ 3 + (q⁻¹) ^ 3) ^ 2 - 6 =
-        (q - q⁻¹) ^ 6 + 6 * (q - q⁻¹) ^ 4 + 9 * (q - q⁻¹) ^ 2 - 2 := by
-    linear_combination (6*q^4 - 15*q^3*q⁻¹ + 22*q^2*q⁻¹^2 + 9*q^2 - 15*q*q⁻¹^3 - 14*q*q⁻¹
-        + 6*q⁻¹^4 + 9*q⁻¹^2 + 4) * mul_inv_cancel₀ (by positivity : q ≠ 0)
-  have hb3_pos : 0 < (q - q⁻¹) ^ 2 + 1 := by positivity
-  have hc3_pos : 0 < q ^ 3 + (q⁻¹) ^ 3 := by positivity
-  refine ⟨hfac1, hfac2, hfac3, ?_, ?_⟩
-  · constructor
-    · intro hlt
-      have hpos : 0 < heckeCont (q - q⁻¹) 9 - 3 * heckeCont (q - q⁻¹) 3 := sub_pos.mpr hlt
-      rw [hfac1] at hpos
-      have hmul := (mul_pos_iff_of_pos_left hb3_pos).mp hpos
-      linarith
-    · intro hgt
-      have hpos : 0 < heckeCont (q - q⁻¹) 9 - 3 * heckeCont (q - q⁻¹) 3 := by
-        rw [hfac1]
-        exact mul_pos hb3_pos (by linarith)
-      linarith
-  · constructor
-    · intro hlt
-      have hpos : 0 < (q ^ 9 + (q⁻¹) ^ 9) - 3 * (q ^ 3 + (q⁻¹) ^ 3) := sub_pos.mpr hlt
-      rw [hfac2] at hpos
-      have hmul := (mul_pos_iff_of_pos_left hc3_pos).mp hpos
-      linarith
-    · intro hgt
-      have hpos : 0 < (q ^ 9 + (q⁻¹) ^ 9) - 3 * (q ^ 3 + (q⁻¹) ^ 3) := by
-        rw [hfac2]
-        exact mul_pos hc3_pos (by linarith)
-      linarith
-
-/-- **Arm A Sub-Additivity (`1 < q ≤ 6/5`) vs Super-Additivity (`4/3 ≤ q`) for `f_n` and `q^n + q⁻ⁿ`:**
-in the low-`q` window `1 < q ≤ 6/5` (which contains the `q ≈ 1.11` substrate regime), unsubtracted
-continuants and Chebyshev sums are **strictly sub-additive** (`E(9) < 3 E(3)`), whereas for `q ≥ 4/3`
-they are **strictly super-additive** (`3 E(3) < E(9)`). -/
-theorem continuant_sub_vs_super_crossover :
-    (∀ q : K, 1 < q → q ≤ 6 / 5 →
-      heckeCont (q - q⁻¹) 9 < 3 * heckeCont (q - q⁻¹) 3 ∧
-      q ^ 9 + (q⁻¹) ^ 9 < 3 * (q ^ 3 + (q⁻¹) ^ 3)) ∧
-    (∀ q : K, 4 / 3 ≤ q →
-      3 * heckeCont (q - q⁻¹) 3 < heckeCont (q - q⁻¹) 9 ∧
-      3 * (q ^ 3 + (q⁻¹) ^ 3) < q ^ 9 + (q⁻¹) ^ 9) := by
-  refine ⟨?_, ?_⟩
-  · intro q hq1 hqle
-    have hq0 : 0 < q := by linarith
-    have hh_pos : 0 < q - q⁻¹ := by
-      have : q - q⁻¹ = (q - 1) * (q + 1) / q := by
-        rw [eq_div_iff (by positivity)]
-        linear_combination (-1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
-      rw [this]
-      have : 0 < q - 1 := sub_pos.mpr hq1
-      positivity
-    have hh_le : q - q⁻¹ ≤ 11 / 30 := by
-      have hdiff : 11 / 30 - (q - q⁻¹) = (6 - 5 * q) * (6 * q + 5) / (30 * q) := by
-        rw [eq_div_iff (by positivity)]
-        linear_combination (30) * mul_inv_cancel₀ (by positivity : q ≠ 0)
-      have h65 : 0 ≤ 6 - 5 * q := by linarith
-      have hnn : 0 ≤ 11 / 30 - (q - q⁻¹) := by rw [hdiff]; positivity
-      linarith
-    have hh2 : (q - q⁻¹) ^ 2 ≤ 1 / 6 := by nlinarith
-    have hh4 : (q - q⁻¹) ^ 4 ≤ 1 / 36 := by nlinarith [sq_nonneg (q - q⁻¹)]
-    have hh6 : (q - q⁻¹) ^ 6 ≤ 1 / 216 := by nlinarith [sq_nonneg (q - q⁻¹)]
-    have hpoly_lt : (q - q⁻¹) ^ 6 + 6 * (q - q⁻¹) ^ 4 + 9 * (q - q⁻¹) ^ 2 < 2 := by linarith
-    have hiff := continuant_and_chebyshev_threshold_iff hq1
-    have hb3_pos : 0 < (q - q⁻¹) ^ 2 + 1 := by positivity
-    have hc3_pos : 0 < q ^ 3 + (q⁻¹) ^ 3 := by positivity
-    have hneg1 : heckeCont (q - q⁻¹) 9 - 3 * heckeCont (q - q⁻¹) 3 < 0 := by
-      rw [hiff.1]
-      exact mul_neg_of_pos_of_neg hb3_pos (by linarith)
-    have hneg2 : (q ^ 9 + (q⁻¹) ^ 9) - 3 * (q ^ 3 + (q⁻¹) ^ 3) < 0 := by
-      rw [hiff.2.1, hiff.2.2.1]
-      exact mul_neg_of_pos_of_neg hc3_pos (by linarith)
-    exact ⟨by linarith, by linarith⟩
-  · intro q hqge
-    have hq1 : 1 < q := by linarith
-    have hq0 : 0 < q := by linarith
-    have hh_ge : 7 / 12 ≤ q - q⁻¹ := by
-      have hdiff : (q - q⁻¹) - 7 / 12 = (3 * q - 4) * (4 * q + 3) / (12 * q) := by
-        rw [eq_div_iff (by positivity)]
-        linear_combination (-12) * mul_inv_cancel₀ (by positivity : q ≠ 0)
-      have h34 : 0 ≤ 3 * q - 4 := by linarith
-      have hnn : 0 ≤ (q - q⁻¹) - 7 / 12 := by rw [hdiff]; positivity
-      linarith
-    have hh2_gt : 1 / 3 < (q - q⁻¹) ^ 2 := by nlinarith
-    have hpoly_gt : 2 < (q - q⁻¹) ^ 6 + 6 * (q - q⁻¹) ^ 4 + 9 * (q - q⁻¹) ^ 2 := by
-      have : 0 ≤ (q - q⁻¹) ^ 6 := by positivity
-      have : 0 ≤ (q - q⁻¹) ^ 4 := by positivity
-      linarith
-    have hiff := continuant_and_chebyshev_threshold_iff hq1
-    have h2 : 6 < (q ^ 3 + (q⁻¹) ^ 3) ^ 2 := by linarith [hiff.2.2.1]
-    exact ⟨hiff.2.2.2.1.mpr hpoly_gt, hiff.2.2.2.2.mpr h2⟩
-
-/-- **Arm A Sub-Additivity (`1 < q ≤ 8/7`) for Convention-D Markov Trace `tauTorusOdd`:**
-in the low-`q` substrate window `1 < q ≤ 8/7` (`8/7 ≈ 1.1428 > q₀`), unsubtracted
-`τ_D(σ₁⁹) < 3 τ_D(σ₁³)` (3-body channel kinematically closed). -/
-theorem tauTorusOdd_subadditive_low_q (q : K) (hq1 : 1 < q) (hqle : q ≤ 8 / 7) :
-    tauTorusOdd q 4 < 3 * tauTorusOdd q 1 := by
-  have hq0 : 0 < q := by linarith
-  have hs2_gt4 : 4 < (q + q⁻¹) ^ 2 := by
-    have hid : (q + q⁻¹) ^ 2 - 4 = (q - 1) ^ 2 * (q + 1) ^ 2 / q ^ 2 := by
-      rw [eq_div_iff (by positivity)]
-      linear_combination (2*q^2 + q*q⁻¹ + 1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
-    have hq1_pos : 0 < q - 1 := sub_pos.mpr hq1
-    have hpos : 0 < (q + q⁻¹) ^ 2 - 4 := by rw [hid]; positivity
-    linarith
-  set S : K := q ^ 3 + (q⁻¹) ^ 3
-  have hS_gt2 : 2 < S := by
-    show 2 < q ^ 3 + (q⁻¹) ^ 3
-    have hid : q ^ 3 + (q⁻¹) ^ 3 - 2 = (q - 1) ^ 2 * (q ^ 2 + q + 1) ^ 2 / q ^ 3 := by
-      rw [eq_div_iff (by positivity)]
-      linear_combination (q^2*q⁻¹^2 + q*q⁻¹ + 1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
-    have hq1_pos : 0 < q - 1 := sub_pos.mpr hq1
-    have hpos : 0 < q ^ 3 + (q⁻¹) ^ 3 - 2 := by rw [hid]; positivity
-    linarith
-  have hnum_lt4 : 3 * (q ^ 3 + (q⁻¹) ^ 3) - (q ^ 9 + (q⁻¹) ^ 9) < 4 := by
-    have hid : 4 - (3 * (q ^ 3 + (q⁻¹) ^ 3) - (q ^ 9 + (q⁻¹) ^ 9)) =
-        (S - 2) * (S ^ 2 + 2 * S - 2) := by
-      dsimp [S]
-      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-      · linear_combination (-3*(q + q⁻¹)*(q^2 - q*q⁻¹ + q⁻¹^2)*(q^2*q⁻¹^2 + q*q⁻¹
-          + 1)) * (mul_inv_cancel₀ hq0.ne')
-    have hS2 : 0 < S ^ 2 + 2 * S - 2 := by nlinarith
-    have hpos : 0 < 4 - (3 * (q ^ 3 + (q⁻¹) ^ 3) - (q ^ 9 + (q⁻¹) ^ 9)) := by
-      rw [hid]; exact mul_pos (by linarith) hS2
-    linarith
-  have hfrac_lt1 :
-      (3 * (q ^ 3 + (q⁻¹) ^ 3) - (q ^ 9 + (q⁻¹) ^ 9)) / (q + q⁻¹) ^ 2 < 1 := by
-    rw [div_lt_one (by linarith)]
-    linarith
-  have hx_gt1 : 1 < q ^ 3 := by
-    have hid : q ^ 3 - 1 = (q - 1) * (q ^ 2 + q + 1) := by ring
-    have hq1_pos : 0 < q - 1 := sub_pos.mpr hq1
-    have hpos : 0 < q ^ 3 - 1 := by rw [hid]; positivity
-    linarith
-  have hx_lt : q ^ 3 < 3 / 2 := by
-    have hq3_le : q ^ 3 ≤ (8 / 7 : K) ^ 3 := by
-      have hid : (8 / 7 : K) ^ 3 - q ^ 3 =
-          (8 / 7 - q) * ((8 / 7) ^ 2 + (8 / 7) * q + q ^ 2) := by ring
-      have hnn : 0 ≤ (8 / 7 : K) ^ 3 - q ^ 3 := by
-        rw [hid]; exact mul_nonneg (by linarith) (by positivity)
-      linarith
-    linarith [show ((8 / 7 : K) ^ 3) < 3 / 2 by norm_num]
-  have hpoly_neg : q ^ 9 - 3 * q ^ 3 + 1 < 0 := by
-    have hid : q ^ 9 - 3 * q ^ 3 + 1 =
-        (q ^ 3 - 3 / 2) * ((q ^ 3) ^ 2 + (3 / 2) * q ^ 3 - 3 / 4) - 1 / 8 := by ring
-    have hquad : 0 < (q ^ 3) ^ 2 + (3 / 2) * q ^ 3 - 3 / 4 := by nlinarith
-    have hmul : (q ^ 3 - 3 / 2) * ((q ^ 3) ^ 2 + (3 / 2) * q ^ 3 - 3 / 4) < 0 :=
-      mul_neg_of_neg_of_pos (by linarith) hquad
-    linarith
-  have hdecomp :
-      tauTorusOdd q 4 - 3 * tauTorusOdd q 1 =
-        (q ^ 9 - 3 * q ^ 3) +
-          (3 * (q ^ 3 + (q⁻¹) ^ 3) - (q ^ 9 + (q⁻¹) ^ 9)) / (q + q⁻¹) ^ 2 := by
-    unfold tauTorusOdd
-    rw [show 2 * 4 + 1 = 9 by omega, show 2 * 1 + 1 = 3 by omega]
-    ring
-  linarith
-
-/-- **Arm A Super-Additivity (`4/3 ≤ q`) for Convention-D Markov Trace `tauTorusOdd`:**
-above the critical window (`q ≥ 4/3`), unsubtracted `3 τ_D(σ₁³) < τ_D(σ₁⁹)`. -/
-theorem tauTorusOdd_superadditive_high_q (q : K) (hqge : 4 / 3 ≤ q) :
-    3 * tauTorusOdd q 1 < tauTorusOdd q 4 := by
-  have hq1 : 1 < q := by linarith
-  have hq0 : 0 < q := by linarith
-  have hs2_gt4 : 4 < (q + q⁻¹) ^ 2 := by
-    have hid : (q + q⁻¹) ^ 2 - 4 = (q - 1) ^ 2 * (q + 1) ^ 2 / q ^ 2 := by
-      rw [eq_div_iff (by positivity)]
-      linear_combination (2*q^2 + q*q⁻¹ + 1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
-    have hq1_pos : 0 < q - 1 := sub_pos.mpr hq1
-    have hpos : 0 < (q + q⁻¹) ^ 2 - 4 := by rw [hid]; positivity
-    linarith
-  have hq9_inv_lt1 : (q⁻¹) ^ 9 < 1 := by
-    have hqi_pos : 0 < q⁻¹ := inv_pos.mpr hq0
-    have hqi_lt1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq1
-    exact pow_lt_one₀ hqi_pos.le hqi_lt1 (by omega)
-  have htau9_lb : (3 / 4 : K) * q ^ 9 - 1 / 4 < tauTorusOdd q 4 := by
-    unfold tauTorusOdd
-    rw [show 2 * 4 + 1 = 9 by omega]
-    have hnum_pos : 0 < q ^ 9 + (q⁻¹) ^ 9 := by positivity
-    have hdiv_lt : (q ^ 9 + (q⁻¹) ^ 9) / (q + q⁻¹) ^ 2 < (q ^ 9 + (q⁻¹) ^ 9) / 4 :=
-      div_lt_div_of_pos_left hnum_pos (by norm_num) hs2_gt4
-    linarith
-  have htau3_ub : tauTorusOdd q 1 < q ^ 3 := by
-    unfold tauTorusOdd
-    rw [show 2 * 1 + 1 = 3 by omega]
-    have hpos : 0 < (q ^ 3 + (q⁻¹) ^ 3) / (q + q⁻¹) ^ 2 := by positivity
-    linarith
-  set d : K := q - 4 / 3
-  have hd : 0 ≤ d := sub_nonneg.mpr hqge
-  have hq_eq : q = d + 4 / 3 := by dsimp [d]; ring
-  have hexp : (3 / 4 : K) * q ^ 9 - 1 / 4 - (3 : K) * q ^ 3 =
-      (3 / 4) * d ^ 9 + 9 * d ^ 8 + 48 * d ^ 7 + (448 / 3) * d ^ 6 +
-        (896 / 3) * d ^ 5 + (3584 / 9) * d ^ 4 +
-        (28429 / 81) * d ^ 3 + (15412 / 81) * d ^ 2 +
-        (12496 / 243) * d + 68959 / 26244 := by
-    rw [hq_eq]; ring
-  have hpos : (0 : K) < (3 / 4) * d ^ 9 + 9 * d ^ 8 + 48 * d ^ 7 + (448 / 3) * d ^ 6 +
-      (896 / 3) * d ^ 5 + (3584 / 9) * d ^ 4 +
-      (28429 / 81) * d ^ 3 + (15412 / 81) * d ^ 2 +
-      (12496 / 243) * d + 68959 / 26244 := by positivity
-  linarith
-
-/-- **Arm A Sub-Additivity (`1 < q ≤ 8/7`) vs Super-Additivity (`4/3 ≤ q`) Summary for `tauTorusOdd`.** -/
-theorem tauTorusOdd_sub_vs_super_crossover :
-    (∀ q : K, 1 < q → q ≤ 8 / 7 → tauTorusOdd q 4 < 3 * tauTorusOdd q 1) ∧
-    (∀ q : K, 4 / 3 ≤ q → 3 * tauTorusOdd q 1 < tauTorusOdd q 4) :=
-  ⟨tauTorusOdd_subadditive_low_q, tauTorusOdd_superadditive_high_q⟩
-
-/-! ### Arm B: Universal Strict Super-Additivity (`3 E(3) < E(9)` for ALL `q > 1`) -/
-
-/-- **Arm B1 — Universal `(2,1)` hook trace super-additivity (`∀ q > 1`):**
-`tr((r21b q)⁹) - 3 tr((r21b q)³) = (q³ - (q⁻¹)³)³ > 0`. -/
-theorem hook21_t29_strict_superadditive {q : K} (hq : 1 < q) :
-    ((r21b q) ^ 9).trace - 3 * ((r21b q) ^ 3).trace = (q ^ 3 - (q⁻¹) ^ 3) ^ 3 ∧
-    3 * ((r21b q) ^ 3).trace < ((r21b q) ^ 9).trace := by
-  have hq0 : 0 < q := by linarith
-  have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
-  have ht3 := r21b_odd_trace_eq_diff q hq0.ne' hq2 1
-  have ht9 := r21b_odd_trace_eq_diff q hq0.ne' hq2 4
-  rw [show 2 * 1 + 1 = 3 by omega] at ht3
-  rw [show 2 * 4 + 1 = 9 by omega] at ht9
-  have hid : ((r21b q) ^ 9).trace - 3 * ((r21b q) ^ 3).trace = (q ^ 3 - (q⁻¹) ^ 3) ^ 3 := by
-    rw [ht9, ht3]
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (3*(q - q⁻¹)*(q^2 + q*q⁻¹ + q⁻¹^2)*(q^2*q⁻¹^2 + q*q⁻¹
-        + 1)) * (mul_inv_cancel₀ hq0.ne')
-  have hdiff_pos : 0 < q ^ 3 - (q⁻¹) ^ 3 := by
-    have he : q ^ 3 - (q⁻¹) ^ 3 = (q - 1) * (q + 1) * (q ^ 4 + q ^ 2 + 1) / q ^ 3 := by
-      rw [eq_div_iff (by positivity)]
-      linear_combination (-q^2*q⁻¹^2 - q*q⁻¹ - 1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
-    have hq1_pos : 0 < q - 1 := sub_pos.mpr hq
-    rw [he]; positivity
-  have hcube_pos : 0 < (q ^ 3 - (q⁻¹) ^ 3) ^ 3 := pow_pos hdiff_pos 3
-  exact ⟨hid, by linarith⟩
-
-/-- **Arm B2 — Universal balanced quantum-integer super-additivity (`∀ q > 1`):**
-`[9]_q - 3 [3]_q = (q - q⁻¹)² [3]_q³ = (q - q⁻¹)² ((q - q⁻¹)² + 3)³ > 0`. -/
-theorem qIntBal_t29_strict_superadditive {q : K} (hq : 1 < q) :
-    qIntBal q 9 - 3 * qIntBal q 3 = (q - q⁻¹) ^ 2 * (qIntBal q 3) ^ 3 ∧
-    qIntBal q 3 = (q - q⁻¹) ^ 2 + 3 ∧
-    3 * qIntBal q 3 < qIntBal q 9 := by
-  have hq0 : 0 < q := by linarith
-  have hh_pos : 0 < q - q⁻¹ := by
-    have he : q - q⁻¹ = (q - 1) * (q + 1) / q := by
-      rw [eq_div_iff (by positivity)]
-      linear_combination (-1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
-    have hq1_pos : 0 < q - 1 := sub_pos.mpr hq
-    rw [he]; positivity
-  have hq3_eq : qIntBal q 3 = (q - q⁻¹) ^ 2 + 3 := by
-    unfold qIntBal
-    rw [div_eq_iff hh_pos.ne']
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (3*(q - q⁻¹)) * (mul_inv_cancel₀ hq0.ne')
-  have hid : qIntBal q 9 - 3 * qIntBal q 3 = (q - q⁻¹) ^ 2 * (qIntBal q 3) ^ 3 := by
-    rw [hq3_eq]
-    unfold qIntBal
-    apply mul_right_cancel₀ hh_pos.ne'
-    rw [sub_mul, div_mul_cancel₀ _ hh_pos.ne']
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (3*(q - q⁻¹)*(3*q^6 - 9*q^5*q⁻¹ + 19*q^4*q⁻¹^2
-        + 9*q^4 - 23*q^3*q⁻¹^3 - 26*q^3*q⁻¹ + 19*q^2*q⁻¹^4 + 37*q^2*q⁻¹^2
-        + 10*q^2 - 9*q*q⁻¹^5 - 26*q*q⁻¹^3 - 17*q*q⁻¹ + 3*q⁻¹^6 + 9*q⁻¹^4 + 10*q⁻¹^2
-        + 3)) * (mul_inv_cancel₀ hq0.ne')
-  have hpos : 0 < (q - q⁻¹) ^ 2 * (qIntBal q 3) ^ 3 := by
-    rw [hq3_eq]; positivity
-  exact ⟨hid, hq3_eq, by linarith⟩
-
-/-- **Arm B3 — Universal subtracted continuant super-additivity (`∀ q > 1`):**
-`(f₉(h) - 1) - 3(f₃(h) - 1) = h²(h⁶ + 7h⁴ + 15h² + 7) > 0`. -/
-theorem deltaContinuant_t29_strict_superadditive {q : K} (hq : 1 < q) :
-    let h := q - q⁻¹
-    (heckeCont h 9 - 1) - 3 * (heckeCont h 3 - 1) =
-      h ^ 2 * (h ^ 6 + 7 * h ^ 4 + 15 * h ^ 2 + 7) ∧
-    3 * (heckeCont h 3 - 1) < heckeCont h 9 - 1 := by
-  have hq0 : 0 < q := by linarith
-  have hh_pos : 0 < q - q⁻¹ := by
-    have he : q - q⁻¹ = (q - 1) * (q + 1) / q := by
-      rw [eq_div_iff (by positivity)]
-      linear_combination (-1) * mul_inv_cancel₀ (by positivity : q ≠ 0)
-    have hq1_pos : 0 < q - 1 := sub_pos.mpr hq
-    rw [he]; positivity
-  have hid :
-      (heckeCont (q - q⁻¹) 9 - 1) - 3 * (heckeCont (q - q⁻¹) 3 - 1) =
-        (q - q⁻¹) ^ 2 *
-          ((q - q⁻¹) ^ 6 + 7 * (q - q⁻¹) ^ 4 + 15 * (q - q⁻¹) ^ 2 + 7) := by
-    simp only [heckeCont]; ring
-  have hpos :
-      0 < (q - q⁻¹) ^ 2 *
-        ((q - q⁻¹) ^ 6 + 7 * (q - q⁻¹) ^ 4 + 15 * (q - q⁻¹) ^ 2 + 7) := by
-    positivity
-  exact ⟨hid, by linarith⟩
+/-- Toroidal resolvent bridge over a commutative ring. -/
+theorem toroidal_resolvent_t29_excessR {ι : Type*} (R : InhomogeneousLoopResolvent ι K)
+    {x3 x9 : ι} (hv3 : R.vol x3 = 0) (hv9 : R.vol x9 = 0) (q : K)
+    (hw3 : R.wAlg x3 q = tauTorusOddR q 1 * Ring.inverse (tauElectronR q))
+    (hw9 : R.wAlg x9 q = tauTorusOddR q 4 * Ring.inverse (tauElectronR q)) :
+    R.evalR x9 q - 3 * R.evalR x3 q =
+      (tauTorusOddR q 4 - 3 * tauTorusOddR q 1) * Ring.inverse (tauElectronR q) := by
+  rw [R.evalR_eq_wAlg_of_vol_zero hv9 q, R.evalR_eq_wAlg_of_vol_zero hv3 q, hw9, hw3]
+  ring
 
 /-- Positive degree-18 Taylor quotient `Q₁₈(q)` in `(Δτ_D(9) - 3 Δτ_D(3)) = (q - 1)² Q₁₈(q) / (q⁷(q²+1)²)`. -/
 def deltaTauQuotientPoly {R : Type*} [CommRing R] (q : R) : R :=
@@ -800,99 +470,519 @@ def deltaTauQuotientPoly {R : Type*} [CommRing R] (q : R) : R :=
     203025 * t ^ 9 + 233329 * t ^ 8 + 221381 * t ^ 7 + 172152 * t ^ 6 +
     108155 * t ^ 5 + 53561 * t ^ 4 + 20055 * t ^ 3 + 5269 * t ^ 2 + 832 * t + 50
 
-/-- **Arm B4 — Universal subtracted Convention-D Markov trace super-additivity (`∀ q > 1`):**
-subtracting the classical `q = 1` transposition baseline `τ_D(σ₁^{2m+1}; 1) = 1/2` gives
-`(τ_D(σ₁⁹) - 1/2) - 3(τ_D(σ₁³) - 1/2) = (q - 1)² Q₁₈(q) / (q⁷ (q² + 1)²) > 0` for **all** `q > 1`. -/
-theorem deltaTauTorus_t29_strict_superadditive {q : K} (hq : 1 < q) :
-    (tauTorusOdd q 4 - 1 / 2) - 3 * (tauTorusOdd q 1 - 1 / 2) =
-      (q - 1) ^ 2 * deltaTauQuotientPoly q / (q ^ 7 * (q ^ 2 + 1) ^ 2) ∧
-    3 * (tauTorusOdd q 1 - 1 / 2) < tauTorusOdd q 4 - 1 / 2 := by
+/-- Threshold 3-body decay width `Γ₉ = g₃² φ₃ (E₉ - 3 E₃)²` when the `(3,3,3)` channel is open. -/
+def threeBodyThresholdWidth {R : Type*} [CommRing R] (g3 φ3 E3 E9 : R) : R :=
+  g3 ^ 2 * φ3 * (E9 - 3 * E3) ^ 2
+
+/-- `resolventInvDenomSq` over a commutative ring with `2` invertible. -/
+noncomputable def resolventInvDenomSqR [Invertible (2 : K)] (E Δ Γ zRe zIm : K) : K :=
+  (zRe - E - Δ) ^ 2 + (zIm + Γ * ⅟2) ^ 2
+
+end RingTraceIdentities
+
+section RingOrderedSignAudit
+
+/-! ### Ordered-ring forms of the sign audit
+
+Over a strictly ordered commutative ring.  Unit hypotheses (`IsUnit q`, `IsUnit (q² + 1)`,
+`IsUnit (q - q⁻¹)`) are automatic over an ordered field; numeral bounds are stated cleared
+(`7q ≤ 8` for `q ≤ 8/7`, `4 ≤ 3q` for `4/3 ≤ q`, `5q ≤ 6` for `q ≤ 6/5`). -/
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+private theorem inv_pos_lt_one {q : K} (hq : 1 < q) (hu : IsUnit q) :
+    0 < Ring.inverse q ∧ Ring.inverse q < 1 := by
+  have e := Ring.mul_inverse_cancel q hu
+  have hqi := ringInverse_pos_of_pos hu (by linarith)
+  refine ⟨hqi, ?_⟩
+  nlinarith
+
+private theorem q_sub_inv_pos {q : K} (hq : 1 < q) (hu : IsUnit q) :
+    0 < q - Ring.inverse q := by
+  have := (inv_pos_lt_one hq hu).2
+  linarith
+
+/-- Threshold equivalence for `f₉ - 3 f₃` and `(q⁹ + q⁻⁹) - 3(q³ + q⁻³)`, over an ordered ring. -/
+theorem continuant_and_chebyshev_threshold_iffR {q : K} (hq : 1 < q) (hu : IsUnit q) :
+    let h := q - Ring.inverse q
+    heckeCont h 9 - 3 * heckeCont h 3 = (h ^ 2 + 1) * (h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2 - 2) ∧
+    (q ^ 9 + Ring.inverse q ^ 9) - 3 * (q ^ 3 + Ring.inverse q ^ 3) =
+      (q ^ 3 + Ring.inverse q ^ 3) * ((q ^ 3 + Ring.inverse q ^ 3) ^ 2 - 6) ∧
+    (q ^ 3 + Ring.inverse q ^ 3) ^ 2 - 6 = h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2 - 2 ∧
+    (3 * heckeCont h 3 < heckeCont h 9 ↔ 2 < h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2) ∧
+    (3 * (q ^ 3 + Ring.inverse q ^ 3) < q ^ 9 + Ring.inverse q ^ 9 ↔
+      6 < (q ^ 3 + Ring.inverse q ^ 3) ^ 2) := by
+  intro h
+  have e := Ring.mul_inverse_cancel q hu
+  have hqi := (inv_pos_lt_one hq hu).1
   have hq0 : 0 < q := by linarith
+  have hfac1 : heckeCont h 9 - 3 * heckeCont h 3 =
+      (h ^ 2 + 1) * (h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2 - 2) := by
+    simp only [heckeCont]; ring
+  have hfac2 : (q ^ 9 + Ring.inverse q ^ 9) - 3 * (q ^ 3 + Ring.inverse q ^ 3) =
+      (q ^ 3 + Ring.inverse q ^ 3) * ((q ^ 3 + Ring.inverse q ^ 3) ^ 2 - 6) := by
+    linear_combination (-3 * (q + Ring.inverse q) * (q ^ 2 - q * Ring.inverse q +
+      Ring.inverse q ^ 2) * (q ^ 2 * Ring.inverse q ^ 2 + q * Ring.inverse q + 1)) * e
+  have hfac3 : (q ^ 3 + Ring.inverse q ^ 3) ^ 2 - 6 = h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2 - 2 := by
+    simp only [h]
+    linear_combination (6 * q ^ 4 - 15 * q ^ 3 * Ring.inverse q +
+      22 * q ^ 2 * Ring.inverse q ^ 2 + 9 * q ^ 2 - 15 * q * Ring.inverse q ^ 3 -
+      14 * q * Ring.inverse q + 6 * Ring.inverse q ^ 4 + 9 * Ring.inverse q ^ 2 + 4) * e
+  have hb3_pos : 0 < h ^ 2 + 1 := by positivity
+  have hc3_pos : 0 < q ^ 3 + Ring.inverse q ^ 3 := by positivity
+  refine ⟨hfac1, hfac2, hfac3, ?_, ?_⟩
+  · constructor
+    · intro hlt
+      have hpos : 0 < heckeCont h 9 - 3 * heckeCont h 3 := sub_pos.mpr hlt
+      rw [hfac1] at hpos
+      have hmul := (mul_pos_iff_of_pos_left hb3_pos).mp hpos
+      linarith
+    · intro hgt
+      have hpos : 0 < heckeCont h 9 - 3 * heckeCont h 3 := by
+        rw [hfac1]; exact mul_pos hb3_pos (by linarith)
+      linarith
+  · constructor
+    · intro hlt
+      have hpos : 0 < (q ^ 9 + Ring.inverse q ^ 9) - 3 * (q ^ 3 + Ring.inverse q ^ 3) :=
+        sub_pos.mpr hlt
+      rw [hfac2] at hpos
+      have hmul := (mul_pos_iff_of_pos_left hc3_pos).mp hpos
+      linarith
+    · intro hgt
+      have hpos : 0 < (q ^ 9 + Ring.inverse q ^ 9) - 3 * (q ^ 3 + Ring.inverse q ^ 3) := by
+        rw [hfac2]; exact mul_pos hc3_pos (by linarith)
+      linarith
+
+/-- Continuant / Chebyshev crossover over an ordered ring: sub-additive for `1 < q`, `5q ≤ 6`;
+super-additive for `4 ≤ 3q`. -/
+theorem continuant_sub_vs_super_crossoverR :
+    (∀ q : K, 1 < q → 5 * q ≤ 6 → IsUnit q →
+      heckeCont (q - Ring.inverse q) 9 < 3 * heckeCont (q - Ring.inverse q) 3 ∧
+      q ^ 9 + Ring.inverse q ^ 9 < 3 * (q ^ 3 + Ring.inverse q ^ 3)) ∧
+    (∀ q : K, 4 ≤ 3 * q → IsUnit q →
+      3 * heckeCont (q - Ring.inverse q) 3 < heckeCont (q - Ring.inverse q) 9 ∧
+      3 * (q ^ 3 + Ring.inverse q ^ 3) < q ^ 9 + Ring.inverse q ^ 9) := by
+  refine ⟨?_, ?_⟩
+  · intro q hq1 hqle hu
+    have e := Ring.mul_inverse_cancel q hu
+    have hqi := (inv_pos_lt_one hq1 hu).1
+    have hh_pos := q_sub_inv_pos hq1 hu
+    have hh_le : 30 * (q - Ring.inverse q) ≤ 11 := by
+      have hdiff : 11 - 30 * (q - Ring.inverse q) = (6 - 5 * q) * (6 * q + 5) * Ring.inverse q := by
+        linear_combination (30 * q - 11) * e
+      have h65 : 0 ≤ 6 - 5 * q := by linarith
+      have hnn : 0 ≤ 11 - 30 * (q - Ring.inverse q) := by
+        rw [hdiff]; exact mul_nonneg (mul_nonneg h65 (by linarith)) hqi.le
+      linarith
+    set x := (q - Ring.inverse q) ^ 2 with hx
+    have hx0 : 0 ≤ x := sq_nonneg _
+    have hx_le : 900 * x ≤ 121 := by nlinarith
+    have hpoly_lt : (q - Ring.inverse q) ^ 6 + 6 * (q - Ring.inverse q) ^ 4 +
+        9 * (q - Ring.inverse q) ^ 2 < 2 := by
+      have h6 : (q - Ring.inverse q) ^ 6 = x ^ 3 := by rw [hx]; ring
+      have h4 : (q - Ring.inverse q) ^ 4 = x ^ 2 := by rw [hx]; ring
+      rw [h6, h4]
+      nlinarith [mul_nonneg hx0 hx0, mul_nonneg (mul_nonneg hx0 hx0) hx0]
+    have hiff := continuant_and_chebyshev_threshold_iffR hq1 hu
+    have hb3_pos : 0 < (q - Ring.inverse q) ^ 2 + 1 := by positivity
+    have hc3_pos : 0 < q ^ 3 + Ring.inverse q ^ 3 := by positivity
+    have hneg1 : heckeCont (q - Ring.inverse q) 9 - 3 * heckeCont (q - Ring.inverse q) 3 < 0 := by
+      rw [hiff.1]
+      exact mul_neg_of_pos_of_neg hb3_pos (by linarith)
+    have hneg2 : (q ^ 9 + Ring.inverse q ^ 9) - 3 * (q ^ 3 + Ring.inverse q ^ 3) < 0 := by
+      rw [hiff.2.1, hiff.2.2.1]
+      exact mul_neg_of_pos_of_neg hc3_pos (by linarith)
+    exact ⟨by linarith, by linarith⟩
+  · intro q hqge hu
+    have hq1 : 1 < q := by linarith
+    have e := Ring.mul_inverse_cancel q hu
+    have hqi := (inv_pos_lt_one hq1 hu).1
+    have hh_ge : 7 ≤ 12 * (q - Ring.inverse q) := by
+      have hdiff : 12 * (q - Ring.inverse q) - 7 = (3 * q - 4) * (4 * q + 3) * Ring.inverse q := by
+        linear_combination (-12 * q + 7) * e
+      have h34 : 0 ≤ 3 * q - 4 := by linarith
+      have hnn : 0 ≤ 12 * (q - Ring.inverse q) - 7 := by
+        rw [hdiff]; exact mul_nonneg (mul_nonneg h34 (by linarith)) hqi.le
+      linarith
+    have hh2_gt : 1 < 3 * (q - Ring.inverse q) ^ 2 := by nlinarith
+    have hpoly_gt : 2 < (q - Ring.inverse q) ^ 6 + 6 * (q - Ring.inverse q) ^ 4 +
+        9 * (q - Ring.inverse q) ^ 2 := by
+      have : 0 ≤ (q - Ring.inverse q) ^ 6 := by positivity
+      have : 0 ≤ (q - Ring.inverse q) ^ 4 := by positivity
+      linarith
+    have hiff := continuant_and_chebyshev_threshold_iffR hq1 hu
+    have h2 : 6 < (q ^ 3 + Ring.inverse q ^ 3) ^ 2 := by linarith [hiff.2.2.1]
+    exact ⟨hiff.2.2.2.1.mpr hpoly_gt, hiff.2.2.2.2.mpr h2⟩
+
+private theorem sq_q_add_inv_gt_four {q : K} (hq1 : 1 < q) (hu : IsUnit q) :
+    4 < (q + Ring.inverse q) ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hu
+  have hh := q_sub_inv_pos hq1 hu
+  have hid : (q + Ring.inverse q) ^ 2 - 4 = (q - Ring.inverse q) ^ 2 := by
+    linear_combination 4 * e
+  have : 0 < (q - Ring.inverse q) ^ 2 := by positivity
+  linarith
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem tauTorusOddR_decomp (q : K) :
+    tauTorusOddR q 4 - 3 * tauTorusOddR q 1 =
+      (q ^ 9 - 3 * q ^ 3) +
+        (3 * (q ^ 3 + Ring.inverse q ^ 3) - (q ^ 9 + Ring.inverse q ^ 9)) *
+          Ring.inverse ((q + Ring.inverse q) ^ 2) := by
+  unfold tauTorusOddR
+  norm_num
+  ring
+
+/-- Sub-additivity of `tauTorusOddR` for `1 < q`, `7q ≤ 8`, over an ordered ring. -/
+theorem tauTorusOddR_subadditive_low_q (q : K) (hq1 : 1 < q) (hqle : 7 * q ≤ 8)
+    (hu : IsUnit q) (hu2 : IsUnit (q ^ 2 + 1)) :
+    tauTorusOddR q 4 < 3 * tauTorusOddR q 1 := by
+  have e := Ring.mul_inverse_cancel q hu
+  have hqi := (inv_pos_lt_one hq1 hu).1
+  have hs2_gt4 := sq_q_add_inv_gt_four hq1 hu
+  have hsu := isUnit_q_add_inverse_sq q hu hu2
+  have eT := Ring.mul_inverse_cancel _ hsu
+  have hT := ringInverse_pos_of_pos hsu (by linarith)
+  set S : K := q ^ 3 + Ring.inverse q ^ 3 with hS
+  have hS_gt2 : 2 < S := by
+    have hid : S - 2 = (q ^ 3 - 1) ^ 2 * Ring.inverse q ^ 3 := by
+      rw [hS]
+      linear_combination (-(q ^ 3 - 2) * (q ^ 2 * Ring.inverse q ^ 2 + q * Ring.inverse q + 1)) * e
+    have hq3 : 0 < q ^ 3 - 1 := by nlinarith
+    have : 0 < (q ^ 3 - 1) ^ 2 * Ring.inverse q ^ 3 := by positivity
+    linarith
+  have hnum_lt4 : 3 * S - (q ^ 9 + Ring.inverse q ^ 9) < 4 := by
+    have hid : 4 - (3 * S - (q ^ 9 + Ring.inverse q ^ 9)) = (S - 2) * (S ^ 2 + 2 * S - 2) := by
+      rw [hS]
+      linear_combination (-3 * (q + Ring.inverse q) * (q ^ 2 - q * Ring.inverse q +
+        Ring.inverse q ^ 2) * (q ^ 2 * Ring.inverse q ^ 2 + q * Ring.inverse q + 1)) * e
+    have hS2 : 0 < S ^ 2 + 2 * S - 2 := by nlinarith
+    have hpos : 0 < 4 - (3 * S - (q ^ 9 + Ring.inverse q ^ 9)) := by
+      rw [hid]; exact mul_pos (by linarith) hS2
+    linarith
+  have hfrac_lt1 : (3 * S - (q ^ 9 + Ring.inverse q ^ 9)) *
+      Ring.inverse ((q + Ring.inverse q) ^ 2) < 1 := by
+    have := mul_lt_mul_of_pos_right (lt_trans hnum_lt4 hs2_gt4) hT
+    linarith
+  have hx_gt1 : 1 < q ^ 3 := by nlinarith
+  have hx_lt : 2 * q ^ 3 < 3 := by
+    have h7 : (7 * q) ^ 3 ≤ 8 ^ 3 := pow_le_pow_left₀ (by linarith) hqle 3
+    nlinarith
+  have hpoly_neg : q ^ 9 - 3 * q ^ 3 + 1 < 0 := by
+    have hid : 8 * (q ^ 9 - 3 * q ^ 3 + 1) =
+        (2 * q ^ 3 - 3) * (4 * (q ^ 3) ^ 2 + 6 * q ^ 3 - 3) - 1 := by ring
+    have hquad : 0 < 4 * (q ^ 3) ^ 2 + 6 * q ^ 3 - 3 := by nlinarith
+    have hmul : (2 * q ^ 3 - 3) * (4 * (q ^ 3) ^ 2 + 6 * q ^ 3 - 3) < 0 :=
+      mul_neg_of_neg_of_pos (by linarith) hquad
+    linarith
+  have hdecomp := tauTorusOddR_decomp q
+  rw [← hS] at hdecomp
+  linarith
+
+/-- Super-additivity of `tauTorusOddR` for `4 ≤ 3q`, over an ordered ring. -/
+theorem tauTorusOddR_superadditive_high_q (q : K) (hqge : 4 ≤ 3 * q)
+    (hu : IsUnit q) (hu2 : IsUnit (q ^ 2 + 1)) :
+    3 * tauTorusOddR q 1 < tauTorusOddR q 4 := by
+  have hq1 : 1 < q := by linarith
+  have e := Ring.mul_inverse_cancel q hu
+  have hqi := inv_pos_lt_one hq1 hu
+  have hq0 : 0 < q := by linarith
+  have hqi0 := hqi.1
+  have hs2_gt4 := sq_q_add_inv_gt_four hq1 hu
+  have hsu := isUnit_q_add_inverse_sq q hu hu2
+  have eT := Ring.mul_inverse_cancel _ hsu
+  have hT := ringInverse_pos_of_pos hsu (by linarith)
+  have hq9_inv_lt1 : Ring.inverse q ^ 9 < 1 := pow_lt_one₀ hqi.1.le hqi.2 (by omega)
+  have htau9_lb : 3 * q ^ 9 - 1 < 4 * tauTorusOddR q 4 := by
+    unfold tauTorusOddR
+    norm_num
+    have hM : 0 < q ^ 9 + Ring.inverse q ^ 9 := by positivity
+    have h4T : 4 * Ring.inverse ((q + Ring.inverse q) ^ 2) < 1 := by
+      have := mul_lt_mul_of_pos_right hs2_gt4 hT
+      linarith
+    have := mul_lt_mul_of_pos_left h4T hM
+    linarith
+  have htau3_ub : tauTorusOddR q 1 < q ^ 3 := by
+    unfold tauTorusOddR
+    norm_num
+    have : 0 < (q ^ 3 + Ring.inverse q ^ 3) * Ring.inverse ((q + Ring.inverse q) ^ 2) := by
+      positivity
+    linarith
+  set d : K := 3 * q - 4 with hd_def
+  have hd : 0 ≤ d := by rw [hd_def]; linarith
+  have hexp : 19683 * (3 * q ^ 9 - 1 - 12 * q ^ 3) =
+      3 * d ^ 9 + 108 * d ^ 8 + 1728 * d ^ 7 + 16128 * d ^ 6 + 96768 * d ^ 5 +
+        387072 * d ^ 4 + 1023444 * d ^ 3 + 1664496 * d ^ 2 + 1349568 * d + 206877 := by
+    have h3 : 3 * q = d + 4 := by rw [hd_def]; ring
+    have : (19683 : K) * (3 * q ^ 9 - 1 - 12 * q ^ 3) =
+        3 * (3 * q) ^ 9 - 19683 - 8748 * (3 * q) ^ 3 := by ring
+    rw [this, h3]; ring
+  have hpos : (0 : K) < 3 * d ^ 9 + 108 * d ^ 8 + 1728 * d ^ 7 + 16128 * d ^ 6 + 96768 * d ^ 5 +
+      387072 * d ^ 4 + 1023444 * d ^ 3 + 1664496 * d ^ 2 + 1349568 * d + 206877 := by
+    positivity
+  linarith
+
+/-- Arm A summary over an ordered ring. -/
+theorem tauTorusOddR_sub_vs_super_crossover :
+    (∀ q : K, 1 < q → 7 * q ≤ 8 → IsUnit q → IsUnit (q ^ 2 + 1) →
+      tauTorusOddR q 4 < 3 * tauTorusOddR q 1) ∧
+    (∀ q : K, 4 ≤ 3 * q → IsUnit q → IsUnit (q ^ 2 + 1) →
+      3 * tauTorusOddR q 1 < tauTorusOddR q 4) :=
+  ⟨tauTorusOddR_subadditive_low_q, tauTorusOddR_superadditive_high_q⟩
+
+/-- Arm B1 over an ordered ring: `tr(r21bR⁹) - 3 tr(r21bR³) = (q³ - q⁻³)³ > 0`. -/
+theorem hook21R_t29_strict_superadditive {q : K} (hq : 1 < q) (hu : IsUnit q)
+    (hu2 : IsUnit (q ^ 2 + 1)) :
+    ((r21bR q) ^ 9).trace - 3 * ((r21bR q) ^ 3).trace = (q ^ 3 - Ring.inverse q ^ 3) ^ 3 ∧
+    3 * ((r21bR q) ^ 3).trace < ((r21bR q) ^ 9).trace := by
+  have e := Ring.mul_inverse_cancel q hu
+  have hqi := inv_pos_lt_one hq hu
+  have ht3 := r21bR_odd_trace_eq_diff q hu hu2 1
+  have ht9 := r21bR_odd_trace_eq_diff q hu hu2 4
+  norm_num at ht3 ht9
+  have hid : ((r21bR q) ^ 9).trace - 3 * ((r21bR q) ^ 3).trace =
+      (q ^ 3 - Ring.inverse q ^ 3) ^ 3 := by
+    rw [ht9, ht3]
+    linear_combination (3 * (q - Ring.inverse q) * (q ^ 2 + q * Ring.inverse q +
+      Ring.inverse q ^ 2) * (q ^ 2 * Ring.inverse q ^ 2 + q * Ring.inverse q + 1)) * e
+  have hdiff_pos : 0 < q ^ 3 - Ring.inverse q ^ 3 := by
+    have h1 : Ring.inverse q ^ 3 < 1 := pow_lt_one₀ hqi.1.le hqi.2 (by omega)
+    have h2 : 1 < q ^ 3 := one_lt_pow₀ hq (by norm_num)
+    linarith
+  have hcube_pos : 0 < (q ^ 3 - Ring.inverse q ^ 3) ^ 3 := pow_pos hdiff_pos 3
+  exact ⟨hid, by linarith⟩
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem qIntBalR_three (q : K) (hu : IsUnit q) (hh : IsUnit (q - Ring.inverse q)) :
+    qIntBalR q 3 = (q - Ring.inverse q) ^ 2 + 3 := by
+  have e := Ring.mul_inverse_cancel q hu
+  have eV := Ring.mul_inverse_cancel _ hh
+  unfold qIntBalR
+  linear_combination ((q - Ring.inverse q) ^ 2 + 3 * q * Ring.inverse q) * eV + 3 * e
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem qIntBalR_nine (q : K) (hu : IsUnit q) (hh : IsUnit (q - Ring.inverse q)) :
+    qIntBalR q 9 - 3 * ((q - Ring.inverse q) ^ 2 + 3) =
+      (q - Ring.inverse q) ^ 2 * ((q - Ring.inverse q) ^ 2 + 3) ^ 3 := by
+  have e := Ring.mul_inverse_cancel q hu
+  have eV := Ring.mul_inverse_cancel _ hh
+  unfold qIntBalR
+  · linear_combination (-q^17*Ring.inverse q^8*Ring.inverse (q - Ring.inverse q)
+      + 9*q^16*Ring.inverse q^9*Ring.inverse (q - Ring.inverse q)
+      + q^16*Ring.inverse q^8 - q^16*Ring.inverse q^7*Ring.inverse (q - Ring.inverse q)
+      - 36*q^15*Ring.inverse q^10*Ring.inverse (q - Ring.inverse q) - 8*q^15*Ring.inverse q^9
+      + q^15*Ring.inverse q^7 - q^15*Ring.inverse q^6*Ring.inverse (q - Ring.inverse q)
+      + 84*q^14*Ring.inverse q^11*Ring.inverse (q - Ring.inverse q) + 28*q^14*Ring.inverse q^10
+      + 27*q^14*Ring.inverse q^9*Ring.inverse (q - Ring.inverse q) + q^14*Ring.inverse q^8
+      + q^14*Ring.inverse q^6 - q^14*Ring.inverse q^5*Ring.inverse (q - Ring.inverse q)
+      - 126*q^13*Ring.inverse q^12*Ring.inverse (q - Ring.inverse q) - 56*q^13*Ring.inverse q^11
+      - 105*q^13*Ring.inverse q^10*Ring.inverse (q - Ring.inverse q) - 26*q^13*Ring.inverse q^9
+      + q^13*Ring.inverse q^7
+      + q^13*Ring.inverse q^5 - q^13*Ring.inverse q^4*Ring.inverse (q - Ring.inverse q)
+      + 126*q^12*Ring.inverse q^13*Ring.inverse (q - Ring.inverse q) + 70*q^12*Ring.inverse q^12
+      + 189*q^12*Ring.inverse q^11*Ring.inverse (q - Ring.inverse q) + 79*q^12*Ring.inverse q^10
+      + 30*q^12*Ring.inverse q^9*Ring.inverse (q - Ring.inverse q) + q^12*Ring.inverse q^8
+      + q^12*Ring.inverse q^6
+      + q^12*Ring.inverse q^4 - q^12*Ring.inverse q^3*Ring.inverse (q - Ring.inverse q)
+      - 84*q^11*Ring.inverse q^14*Ring.inverse (q - Ring.inverse q) - 56*q^11*Ring.inverse q^13
+      - 189*q^11*Ring.inverse q^12*Ring.inverse (q - Ring.inverse q) - 110*q^11*Ring.inverse q^11
+      - 81*q^11*Ring.inverse q^10*Ring.inverse (q - Ring.inverse q) - 29*q^11*Ring.inverse q^9
+      + q^11*Ring.inverse q^7 + q^11*Ring.inverse q^5
+      + q^11*Ring.inverse q^3 - q^11*Ring.inverse q^2*Ring.inverse (q - Ring.inverse q)
+      + 36*q^10*Ring.inverse q^15*Ring.inverse (q - Ring.inverse q) + 28*q^10*Ring.inverse q^14
+      + 105*q^10*Ring.inverse q^13*Ring.inverse (q - Ring.inverse q) + 79*q^10*Ring.inverse q^12
+      + 81*q^10*Ring.inverse q^11*Ring.inverse (q - Ring.inverse q) + 52*q^10*Ring.inverse q^10
+      + 9*q^10*Ring.inverse q^9*Ring.inverse (q - Ring.inverse q) + q^10*Ring.inverse q^8
+      + q^10*Ring.inverse q^6 + q^10*Ring.inverse q^4
+      + q^10*Ring.inverse q^2 - q^10*Ring.inverse q*Ring.inverse (q - Ring.inverse q)
+      - 9*q^9*Ring.inverse q^16*Ring.inverse (q - Ring.inverse q) - 8*q^9*Ring.inverse q^15
+      - 27*q^9*Ring.inverse q^14*Ring.inverse (q - Ring.inverse q) - 26*q^9*Ring.inverse q^13
+      - 30*q^9*Ring.inverse q^12*Ring.inverse (q - Ring.inverse q) - 29*q^9*Ring.inverse q^11
+      - 9*q^9*Ring.inverse q^10*Ring.inverse (q - Ring.inverse q) - 8*q^9*Ring.inverse q^9
+      + q^9*Ring.inverse q^7 + q^9*Ring.inverse q^5 + q^9*Ring.inverse q^3
+      + q^9*Ring.inverse q - q^9*Ring.inverse (q - Ring.inverse q)
+      + q^8*Ring.inverse q^17*Ring.inverse (q - Ring.inverse q) + q^8*Ring.inverse q^16
+      + q^8*Ring.inverse q^14 + q^8*Ring.inverse q^12 + q^8*Ring.inverse q^10
+      + q^8*Ring.inverse q^8 + q^8*Ring.inverse q^6 + q^8*Ring.inverse q^4 + q^8*Ring.inverse q^2
+      + q^8 + q^7*Ring.inverse q^16*Ring.inverse (q - Ring.inverse q) + q^7*Ring.inverse q^15
+      + q^7*Ring.inverse q^13 + q^7*Ring.inverse q^11 + q^7*Ring.inverse q^9
+      + q^7*Ring.inverse q^7 + q^7*Ring.inverse q^5 + q^7*Ring.inverse q^3 + q^7*Ring.inverse q
+      + q^6*Ring.inverse q^15*Ring.inverse (q - Ring.inverse q) + q^6*Ring.inverse q^14
+      + q^6*Ring.inverse q^12 + q^6*Ring.inverse q^10 + q^6*Ring.inverse q^8
+      + q^6*Ring.inverse q^6 + q^6*Ring.inverse q^4 + q^6*Ring.inverse q^2 + 9*q^6
+      + q^5*Ring.inverse q^14*Ring.inverse (q - Ring.inverse q) + q^5*Ring.inverse q^13
+      + q^5*Ring.inverse q^11 + q^5*Ring.inverse q^9 + q^5*Ring.inverse q^7
+      + q^5*Ring.inverse q^5 + q^5*Ring.inverse q^3 - 27*q^5*Ring.inverse q
+      + q^4*Ring.inverse q^13*Ring.inverse (q - Ring.inverse q) + q^4*Ring.inverse q^12
+      + q^4*Ring.inverse q^10 + q^4*Ring.inverse q^8 + q^4*Ring.inverse q^6
+      + q^4*Ring.inverse q^4 + 57*q^4*Ring.inverse q^2 + 27*q^4
+      + q^3*Ring.inverse q^12*Ring.inverse (q - Ring.inverse q) + q^3*Ring.inverse q^11
+      + q^3*Ring.inverse q^9 + q^3*Ring.inverse q^7
+      + q^3*Ring.inverse q^5 - 69*q^3*Ring.inverse q^3 - 78*q^3*Ring.inverse q
+      + q^2*Ring.inverse q^11*Ring.inverse (q - Ring.inverse q) + q^2*Ring.inverse q^10
+      + q^2*Ring.inverse q^8 + q^2*Ring.inverse q^6 + 57*q^2*Ring.inverse q^4
+      + 111*q^2*Ring.inverse q^2 + 30*q^2 + q*Ring.inverse q^10*Ring.inverse (q - Ring.inverse q)
+      + q*Ring.inverse q^9
+      + q*Ring.inverse q^7 - 27*q*Ring.inverse q^5 - 78*q*Ring.inverse q^3 - 51*q*Ring.inverse q
+      + Ring.inverse q^9*Ring.inverse (q - Ring.inverse q) + Ring.inverse q^8
+      + 9*Ring.inverse q^6 + 27*Ring.inverse q^4 + 30*Ring.inverse q^2 + 9) * e
+      + (q^9*Ring.inverse q^9*(q^2 - 2*q*Ring.inverse q + Ring.inverse q^2
+      + 3)*(q^6 - 6*q^5*Ring.inverse q + 15*q^4*Ring.inverse q^2
+      + 6*q^4 - 20*q^3*Ring.inverse q^3 - 24*q^3*Ring.inverse q + 15*q^2*Ring.inverse q^4
+      + 36*q^2*Ring.inverse q^2
+      + 9*q^2 - 6*q*Ring.inverse q^5 - 24*q*Ring.inverse q^3 - 18*q*Ring.inverse q
+      + Ring.inverse q^6 + 6*Ring.inverse q^4 + 9*Ring.inverse q^2 + 3)) * eV
+
+/-- Arm B2 over an ordered ring: `[9] - 3[3] = (q - q⁻¹)² [3]³ > 0`. -/
+theorem qIntBalR_t29_strict_superadditive {q : K} (hq : 1 < q) (hu : IsUnit q)
+    (hh : IsUnit (q - Ring.inverse q)) :
+    qIntBalR q 9 - 3 * qIntBalR q 3 = (q - Ring.inverse q) ^ 2 * (qIntBalR q 3) ^ 3 ∧
+    qIntBalR q 3 = (q - Ring.inverse q) ^ 2 + 3 ∧
+    3 * qIntBalR q 3 < qIntBalR q 9 := by
+  have hh_pos := q_sub_inv_pos hq hu
+  have hq3_eq := qIntBalR_three q hu hh
+  have hid : qIntBalR q 9 - 3 * qIntBalR q 3 =
+      (q - Ring.inverse q) ^ 2 * (qIntBalR q 3) ^ 3 := by
+    rw [hq3_eq]; exact qIntBalR_nine q hu hh
+  have hpos : 0 < (q - Ring.inverse q) ^ 2 * (qIntBalR q 3) ^ 3 := by
+    rw [hq3_eq]; positivity
+  exact ⟨hid, hq3_eq, by linarith⟩
+
+/-- Arm B3 over an ordered ring (no unit hypothesis beyond `IsUnit q`). -/
+theorem deltaContinuantR_t29_strict_superadditive {q : K} (hq : 1 < q) (hu : IsUnit q) :
+    let h := q - Ring.inverse q
+    (heckeCont h 9 - 1) - 3 * (heckeCont h 3 - 1) =
+      h ^ 2 * (h ^ 6 + 7 * h ^ 4 + 15 * h ^ 2 + 7) ∧
+    3 * (heckeCont h 3 - 1) < heckeCont h 9 - 1 := by
+  intro h
+  have hh_pos : 0 < h := q_sub_inv_pos hq hu
+  have hid : (heckeCont h 9 - 1) - 3 * (heckeCont h 3 - 1) =
+      h ^ 2 * (h ^ 6 + 7 * h ^ 4 + 15 * h ^ 2 + 7) := by
+    simp only [heckeCont]; ring
+  have hpos : 0 < h ^ 2 * (h ^ 6 + 7 * h ^ 4 + 15 * h ^ 2 + 7) := by positivity
+  exact ⟨hid, by linarith⟩
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem deltaTauR_identity (q : K) (hu : IsUnit q) (hu2 : IsUnit (q ^ 2 + 1)) :
+    tauTorusOddR q 4 - 3 * tauTorusOddR q 1 + 1 =
+      (q - 1) ^ 2 * deltaTauQuotientPoly q * Ring.inverse (q ^ 7 * (q ^ 2 + 1) ^ 2) := by
+  have e := Ring.mul_inverse_cancel q hu
+  have e2 := Ring.mul_inverse_cancel _ hu2
+  have hT : Ring.inverse ((q + Ring.inverse q) ^ 2) =
+      q ^ 2 * Ring.inverse (q ^ 2 + 1) ^ 2 := y21R_closed q hu hu2
+  have hP : Ring.inverse (q ^ 7 * (q ^ 2 + 1) ^ 2) =
+      Ring.inverse q ^ 7 * Ring.inverse (q ^ 2 + 1) ^ 2 := by
+    rw [Ring.mul_inverse_rev, Ring.inverse_pow, Ring.inverse_pow, mul_comm]
+  rw [tauTorusOddR_decomp, hT, hP]
+  unfold deltaTauQuotientPoly
+  dsimp only
+  · linear_combination (q^21*Ring.inverse q^8*Ring.inverse (q ^ 2 + 1)^2
+      + q^20*Ring.inverse q^7*Ring.inverse (q ^ 2 + 1)^2
+      + 2*q^19*Ring.inverse q^8*Ring.inverse (q ^ 2 + 1)^2
+      + 2*q^18*Ring.inverse q^7*Ring.inverse (q ^ 2 + 1)^2
+      + q^17*Ring.inverse q^8*Ring.inverse (q ^ 2 + 1)^2 - q^17*Ring.inverse q^8
+      + q^17*Ring.inverse q^6*Ring.inverse (q ^ 2 + 1)^2
+      + q^16*Ring.inverse q^7*Ring.inverse (q ^ 2 + 1)^2 - q^16*Ring.inverse q^7
+      + q^16*Ring.inverse q^5*Ring.inverse (q ^ 2
+      + 1)^2 - 3*q^15*Ring.inverse q^8*Ring.inverse (q ^ 2 + 1)^2 - q^15*Ring.inverse q^6
+      + q^15*Ring.inverse q^4*Ring.inverse (q ^ 2
+      + 1)^2 - 3*q^14*Ring.inverse q^7*Ring.inverse (q ^ 2 + 1)^2 - q^14*Ring.inverse q^5
+      + q^14*Ring.inverse q^3*Ring.inverse (q ^ 2
+      + 1)^2 - 6*q^13*Ring.inverse q^8*Ring.inverse (q ^ 2 + 1)^2 - q^13*Ring.inverse q^4
+      + q^13*Ring.inverse q^2*Ring.inverse (q ^ 2 + 1)^2
+      + q^12*Ring.inverse q^8*Ring.inverse (q ^ 2
+      + 1)^2 - 6*q^12*Ring.inverse q^7*Ring.inverse (q ^ 2 + 1)^2 - q^12*Ring.inverse q^3
+      + q^12*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1)^2 - 3*q^11*Ring.inverse q^8*Ring.inverse (q ^ 2 + 1)^2 + 3*q^11*Ring.inverse q^8
+      + q^11*Ring.inverse q^7*Ring.inverse (q ^ 2
+      + 1)^2 - 3*q^11*Ring.inverse q^6*Ring.inverse (q ^ 2 + 1)^2 - q^11*Ring.inverse q^2
+      + q^11*Ring.inverse (q ^ 2 + 1)^2 + 2*q^10*Ring.inverse q^8*Ring.inverse (q ^ 2
+      + 1)^2 - 3*q^10*Ring.inverse q^7*Ring.inverse (q ^ 2 + 1)^2
+      + 3*q^10*Ring.inverse q^7 - 3*q^10*Ring.inverse q^5*Ring.inverse (q ^ 2
+      + 1)^2 - q^10*Ring.inverse q + 2*q^9*Ring.inverse q^7*Ring.inverse (q ^ 2 + 1)^2
+      + 3*q^9*Ring.inverse q^6 - 3*q^9*Ring.inverse q^4*Ring.inverse (q ^ 2 + 1)^2 - q^9
+      + q^8*Ring.inverse q^8*Ring.inverse (q ^ 2 + 1)^2 - q^8*Ring.inverse q^8
+      + 3*q^8*Ring.inverse q^5 - 3*q^8*Ring.inverse q^3*Ring.inverse (q ^ 2 + 1)^2
+      + q^7*Ring.inverse q^7*Ring.inverse (q ^ 2 + 1)^2 - q^7*Ring.inverse q^7
+      + 3*q^7*Ring.inverse q^4 - 3*q^7*Ring.inverse q^2*Ring.inverse (q ^ 2
+      + 1)^2 - q^6*Ring.inverse q^6
+      + 3*q^6*Ring.inverse q^3 - 3*q^6*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1)^2 - 3*q^5*Ring.inverse q^6*Ring.inverse (q ^ 2 + 1)^2 - q^5*Ring.inverse q^5
+      + 3*q^5*Ring.inverse q^2 - 3*q^5*Ring.inverse (q ^ 2
+      + 1)^2 - 3*q^4*Ring.inverse q^5*Ring.inverse (q ^ 2 + 1)^2 - q^4*Ring.inverse q^4
+      + 3*q^4*Ring.inverse q - 3*q^3*Ring.inverse q^4*Ring.inverse (q ^ 2
+      + 1)^2 - q^3*Ring.inverse q^3 + 3*q^3 - 3*q^2*Ring.inverse q^3*Ring.inverse (q ^ 2
+      + 1)^2 - q^2*Ring.inverse q^2 - q*Ring.inverse q^8*Ring.inverse (q ^ 2
+      + 1)^2 - q*Ring.inverse q - Ring.inverse q^7*Ring.inverse (q ^ 2 + 1)^2 - 1) * e
+      + (-q^9*Ring.inverse q^9*(q^9 - 3*q^3 + 1)*(q^2*Ring.inverse (q ^ 2 + 1)
+      + Ring.inverse (q ^ 2 + 1) + 1)) * e2
+
+/-- Arm B4 over an ordered ring: subtracted Convention-D trace super-additivity, stated with
+the two `q = 1` baselines `⅟2` cleared: `τ(9) - 3τ(3) + 1 = (q - 1)² Q₁₈ / (q⁷(q²+1)²) > 0`. -/
+theorem deltaTauTorusR_t29_strict_superadditive {q : K} (hq : 1 < q) (hu : IsUnit q)
+    (hu2 : IsUnit (q ^ 2 + 1)) :
+    tauTorusOddR q 4 - 3 * tauTorusOddR q 1 + 1 =
+      (q - 1) ^ 2 * deltaTauQuotientPoly q * Ring.inverse (q ^ 7 * (q ^ 2 + 1) ^ 2) ∧
+    3 * tauTorusOddR q 1 < tauTorusOddR q 4 + 1 := by
   have ht : 0 < q - 1 := sub_pos.mpr hq
-  have hs : q + q⁻¹ ≠ 0 := by positivity
-  have hid :
-      (tauTorusOdd q 4 - 1 / 2) - 3 * (tauTorusOdd q 1 - 1 / 2) =
-        (q - 1) ^ 2 * deltaTauQuotientPoly q / (q ^ 7 * (q ^ 2 + 1) ^ 2) := by
-    unfold tauTorusOdd deltaTauQuotientPoly
-    rw [show 2 * 4 + 1 = 9 by omega, show 2 * 1 + 1 = 3 by omega]
-    rw [eq_div_iff (by positivity)]
-    simp only [div_eq_mul_inv, ← inv_pow]
-    have e0 := mul_inv_cancel₀ (by positivity : q ≠ 0)
-    have eC := mul_inv_cancel₀ hs
-    linear_combination ((q + q⁻¹)⁻¹^2*(q + q⁻¹)*(q^2 + 1)*(2*q^15 - q^14*q⁻¹ + q^13*q⁻¹^2 - q^13 - q^12*q⁻¹^3 +
-      q^11*q⁻¹^4 + q^11 - q^10*q⁻¹^5 + q^9*q⁻¹^6 - 7*q^9 - q^8*q⁻¹^7 + 3*q^8*q⁻¹ + 4*q^7 -
-      q^6*q⁻¹^7 + 3*q^6*q⁻¹ - q^5*q⁻¹^6 - q^5 - q^4*q⁻¹^5 - q^3*q⁻¹^4 + q^3 - q^2*q⁻¹^3 - q*q⁻¹^2
-      - q - q⁻¹)) * e0 + (-(q^2 + 1)*(q^4 - q^2 + 1)*(q^12 - 4*q^6 + 1)*((q + q⁻¹)⁻¹*q + (q +
-      q⁻¹)⁻¹*q⁻¹ + 1)) * eC
+  have hid := deltaTauR_identity q hu hu2
   have hQ_pos : 0 < deltaTauQuotientPoly q := by
     unfold deltaTauQuotientPoly
     dsimp only
     positivity
-  have hpos : 0 < (q - 1) ^ 2 * deltaTauQuotientPoly q / (q ^ 7 * (q ^ 2 + 1) ^ 2) := by
-    positivity
+  have hDu : IsUnit (q ^ 7 * (q ^ 2 + 1) ^ 2) := (hu.pow 7).mul (hu2.pow 2)
+  have hD := ringInverse_pos_of_pos hDu (by positivity)
+  have hpos : 0 < (q - 1) ^ 2 * deltaTauQuotientPoly q *
+      Ring.inverse (q ^ 7 * (q ^ 2 + 1) ^ 2) := by positivity
   exact ⟨hid, by linarith⟩
 
-end OrderedSignAudit
-
-/-! ## Section 5: Self-Energy Resolvent Second-Sheet Pole Shift & Rule-13a Conditional Carrier -/
-
-section ResolventThresholdInstability
-
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-
-/-- Squared modulus `|z - E - Δ + i Γ / 2|² = (zRe - E - Δ)² + (zIm + Γ / 2)²` of the inverse
-dressed propagator `G_n(z)⁻¹` at complex energy `z = zRe + i zIm`. -/
-def resolventInvDenomSq (E Δ Γ zRe zIm : K) : K :=
-  (zRe - E - Δ) ^ 2 + (zIm + Γ / 2) ^ 2
-
-/-- Threshold 3-body decay width `Γ₉ = g₃² φ₃ (E₉ - 3 E₃)²` when the `(3,3,3)` channel is open. -/
-def threeBodyThresholdWidth (g3 φ3 E3 E9 : K) : K :=
-  g3 ^ 2 * φ3 * (E9 - 3 * E3) ^ 2
-
-/-- **Below-threshold real-axis stability (`n ∈ {3, 5, 7}`, `Γ_n = 0`):** when the 3-knot
-absorptive width vanishes, `G_n(z)⁻¹` has a unique zero on the real energy axis at
-`(zRe, zIm) = (E + Δ, 0)`. -/
-theorem resolvent_stable_below_three_knot_threshold (E Δ zRe zIm : K) :
-    resolventInvDenomSq E Δ 0 zRe zIm = 0 ↔ (zRe = E + Δ ∧ zIm = 0) := by
-  unfold resolventInvDenomSq
-  rw [zero_div, add_zero]
+/-- Below-threshold stability over an ordered ring with `2` invertible. -/
+theorem resolvent_stable_below_three_knot_thresholdR [Invertible (2 : K)] (E Δ zRe zIm : K) :
+    resolventInvDenomSqR E Δ 0 zRe zIm = 0 ↔ (zRe = E + Δ ∧ zIm = 0) := by
+  unfold resolventInvDenomSqR
+  rw [zero_mul, add_zero]
   constructor
   · intro hz
     have h1 : (zRe - E - Δ) ^ 2 = 0 := by nlinarith [sq_nonneg (zRe - E - Δ), sq_nonneg zIm]
     have h2 : zIm ^ 2 = 0 := by nlinarith [sq_nonneg (zRe - E - Δ), sq_nonneg zIm]
-    have hr : zRe - E - Δ = 0 := sq_eq_zero_iff.mp h1
-    have hi : zIm = 0 := sq_eq_zero_iff.mp h2
+    have hr : zRe - E - Δ = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h1
+    have hi : zIm = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h2
     exact ⟨by linarith, hi⟩
   · rintro ⟨rfl, rfl⟩
     ring
 
-/-- **Above-threshold second-sheet instability (`n = 9`, `3 E₃ < E₉`, `g₃ ≠ 0`):**
-1. `0 < Γ₉`,
-2. For **every** real energy `zRe : K`, `0 < (Γ₉ / 2)² ≤ |G₉(zRe + i 0)⁻¹|²` (hence **no** real pole),
-3. The dressed pole moves strictly into the lower half-plane at `(E₉ + Δ₉, -Γ₉ / 2)` (`zIm < 0`). -/
-theorem resolvent_second_sheet_above_threshold {g3 φ3 E3 E9 Δ9 : K}
+/-- Above-threshold second-sheet instability over an ordered ring with `2` invertible. -/
+theorem resolvent_second_sheet_above_thresholdR [Invertible (2 : K)] {g3 φ3 E3 E9 Δ9 : K}
     (hg : g3 ≠ 0) (hφ : 0 < φ3) (hopen : 3 * E3 < E9) :
     let Γ9 := threeBodyThresholdWidth g3 φ3 E3 E9
     0 < Γ9 ∧
-    (∀ zRe : K, (Γ9 / 2) ^ 2 ≤ resolventInvDenomSq E9 Δ9 Γ9 zRe 0 ∧
-      resolventInvDenomSq E9 Δ9 Γ9 zRe 0 ≠ 0) ∧
-    -Γ9 / 2 < 0 ∧
-    resolventInvDenomSq E9 Δ9 Γ9 (E9 + Δ9) (-Γ9 / 2) = 0 := by
-  have hg2 : 0 < g3 ^ 2 := sq_pos_of_ne_zero hg
+    (∀ zRe : K, (Γ9 * ⅟2) ^ 2 ≤ resolventInvDenomSqR E9 Δ9 Γ9 zRe 0 ∧
+      resolventInvDenomSqR E9 Δ9 Γ9 zRe 0 ≠ 0) ∧
+    -Γ9 * ⅟2 < 0 ∧
+    resolventInvDenomSqR E9 Δ9 Γ9 (E9 + Δ9) (-Γ9 * ⅟2) = 0 := by
+  have e2 : (2 : K) * ⅟2 = 1 := mul_invOf_self _
+  have hi2 : (0 : K) < ⅟2 := by
+    by_contra h
+    push_neg at h
+    nlinarith
+  have hg2 : 0 < g3 ^ 2 := by positivity
   have hQ : 0 < E9 - 3 * E3 := sub_pos.mpr hopen
   have hΓ : 0 < threeBodyThresholdWidth g3 φ3 E3 E9 := by
     unfold threeBodyThresholdWidth
     positivity
   refine ⟨hΓ, ?_, ?_, ?_⟩
   · intro zRe
-    unfold resolventInvDenomSq
+    unfold resolventInvDenomSqR
     rw [zero_add]
     have hsq : 0 ≤ (zRe - E9 - Δ9) ^ 2 := sq_nonneg _
-    have hhalf_pos : 0 < (threeBodyThresholdWidth g3 φ3 E3 E9 / 2) ^ 2 := by positivity
+    have hhalf_pos : 0 < (threeBodyThresholdWidth g3 φ3 E3 E9 * ⅟2) ^ 2 := by positivity
     exact ⟨by linarith, by linarith⟩
-  · linarith
-  · unfold resolventInvDenomSq
+  · have := mul_pos hΓ hi2
+    linarith
+  · unfold resolventInvDenomSqR
     ring
+
+end RingOrderedSignAudit
 
 /-- **Rule-13a Conditional Conjecture Carrier (Zero Instances):**
 Isolates the open physical bridge needed for Option 3B (`qou-618l`) to exclude `T(2,9)` as a 4th
@@ -924,10 +1014,230 @@ class CompositeT29DecayExclusionHypothesis (K : Type*) [Field K] [LinearOrder K]
   fundamentalGen_iff_zero_threeKnotWidth :
     ∀ n ∈ admissibleOddTorusSet, fundamentalGenPred n ↔ threeKnotWidth n = 0
 
+/-! ### Field forms (corollaries of the ring forms). -/
+
+section FieldForm
+
+variable {K : Type*} [Field K]
+
+/-- Closed-form Convention-D Markov trace of odd torus powers `σ₁^{2m+1}` (shared by `H₂(q)` and `H₃(q)`). -/
+def tauTorusOdd (q : K) (m : ℕ) : K :=
+  q ^ (2 * m + 1) - (q ^ (2 * m + 1) + (q⁻¹) ^ (2 * m + 1)) / (q + q⁻¹) ^ 2
+
+/-- Balanced quantum integer `[n]_q = (q^n - q^{-n}) / (q - q⁻¹)`. -/
+def qIntBal (q : K) (n : ℕ) : K :=
+  (q ^ n - (q⁻¹) ^ n) / (q - q⁻¹)
+
+theorem tauTorusOdd_eq_R (q : K) (m : ℕ) : tauTorusOdd q m = tauTorusOddR q m := by
+  simp only [tauTorusOdd, tauTorusOddR, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+theorem qIntBal_eq_R (q : K) (n : ℕ) : qIntBal q n = qIntBalR q n := by
+  simp only [qIntBal, qIntBalR, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- **Exact Binet formula for all `n`:**
+`f_{n+1}(q - q⁻¹) · (q + q⁻¹) = q^{n+1} - (-q⁻¹)^{n+1}` and
+`f_{2m+1}(q - q⁻¹) · (q + q⁻¹) = q^{2m+1} + (q⁻¹)^{2m+1}`, `f_{2m}(q - q⁻¹) · (q + q⁻¹) = q^{2m} - (q⁻¹)^{2m}`. -/
+theorem heckeCont_binet_odd_even (q : K) (hq : q ≠ 0) (m : ℕ) :
+    heckeCont (q - q⁻¹) (2 * m + 1) * (q + q⁻¹) = q ^ (2 * m + 1) + (q⁻¹) ^ (2 * m + 1) ∧
+    heckeCont (q - q⁻¹) (2 * m) * (q + q⁻¹) = q ^ (2 * m) - (q⁻¹) ^ (2 * m) := by
+  have h := heckeCont_binet_odd_evenR q (isUnit_iff_ne_zero.mpr hq) m
+  simpa only [Ring.inverse_eq_inv] using h
+
+/-- **Instantiation on `H₃(q)`'s `2 × 2` `(2,1)` hook matrix `r21b q`:**
+`(r21b q)^{n+1} = f_{n+1}(q - q⁻¹) • r21b q + f_n(q - q⁻¹) • 1`. -/
+theorem r21b_pow_succ_eq_continuant (q : K) (hq : q ≠ 0) (n : ℕ) :
+    (r21b q) ^ (n + 1) =
+      heckeCont (q - q⁻¹) (n + 1) • r21b q +
+        heckeCont (q - q⁻¹) n • (1 : Matrix (Fin 2) (Fin 2) K) := by
+  have h := r21bR_pow_succ_eq_continuant q (isUnit_iff_ne_zero.mpr hq) n
+  simpa only [← r21b_eq_R, Ring.inverse_eq_inv] using h
+
+/-- **Exact `(2,1)` hook trace of odd powers `σ₁^{2m+1}` in `H₃(q)`:**
+`tr((r21b q)^{2m+1}) = q^{2m+1} - (q⁻¹)^{2m+1}`. -/
+theorem r21b_odd_trace_eq_diff (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (m : ℕ) :
+    ((r21b q) ^ (2 * m + 1)).trace = q ^ (2 * m + 1) - (q⁻¹) ^ (2 * m + 1) := by
+  have h := r21bR_odd_trace_eq_diff q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2) m
+  simpa only [← r21b_eq_R, Ring.inverse_eq_inv] using h
+
+/-- **Exact `H₃(q) ↔ H₂(q)` Convention-D Markov trace agreement for all odd powers `2m + 1`:**
+1. `τ_D^{(3)}(σ₁^{2m+1}) = tauTorusOdd q m`,
+2. `y₂(q) q^{2m+1} + y₁₁(q) (-(q⁻¹)^{2m+1}) = tauTorusOdd q m`, and
+3. `f_{2m+1}(q - q⁻¹) · (q³ / (q² + 1)) + f_{2m}(q - q⁻¹) = tauTorusOdd q m`. -/
+theorem tauD3_sigma1_odd_eq_tauTorusOdd (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (m : ℕ) :
+    tauD3 q (q ^ (2 * m + 1)) ((r21b q) ^ (2 * m + 1)) = tauTorusOdd q m ∧
+    y2 q * q ^ (2 * m + 1) + y11 q * (-(q⁻¹) ^ (2 * m + 1)) = tauTorusOdd q m ∧
+    heckeCont (q - q⁻¹) (2 * m + 1) * (q ^ 3 / (q ^ 2 + 1)) + heckeCont (q - q⁻¹) (2 * m) =
+      tauTorusOdd q m := by
+  have h := tauD3R_sigma1_odd_eq_tauTorusOddR q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2) m
+  simp only [← r21b_eq_R, ← tauD3_eq_R, ← y2_eq_R, ← y11_eq_R, ← tauTorusOdd_eq_R,
+    Ring.inverse_eq_inv] at h
+  simpa only [div_eq_mul_inv] using h
+
+/-- Classical `q = 1` value of `tauTorusOdd`: `tauTorusOdd 1 m = 1 / 2` for **every** `m : ℕ`. -/
+theorem tauTorusOdd_at_one (h2 : (2 : K) ≠ 0) (m : ℕ) :
+    tauTorusOdd (1 : K) m = 1 / 2 := by
+  letI := invertibleOfNonzero h2
+  rw [tauTorusOdd_eq_R, tauTorusOddR_at_one, invOf_eq_inv, one_div]
+
+/-- **Toroidal Inhomogeneous Resolvent Bridge (`#9213`):** because every torus knot `T(2, 2m+1)`
+has `Vol = 0`, `InhomogeneousLoopResolvent.eval` reduces identically to `wAlg` (`τ_D / τ_e`), so
+its 3-body excess equals `(tauTorusOdd q 4 - 3 * tauTorusOdd q 1) / tauElectron q`. -/
+theorem toroidal_resolvent_t29_excess {ι : Type*} (R : InhomogeneousLoopResolvent ι K)
+    {x3 x9 : ι} (hv3 : R.vol x3 = 0) (hv9 : R.vol x9 = 0) (q : K)
+    (hw3 : R.wAlg x3 q = tauTorusOdd q 1 / tauElectron q)
+    (hw9 : R.wAlg x9 q = tauTorusOdd q 4 / tauElectron q) :
+    R.eval x9 q - 3 * R.eval x3 q =
+      (tauTorusOdd q 4 - 3 * tauTorusOdd q 1) / tauElectron q := by
+  rw [div_eq_mul_inv, tauTorusOdd_eq_R, tauElectron_eq_R, ← Ring.inverse_eq_inv] at hw3
+  rw [div_eq_mul_inv, tauTorusOdd_eq_R, tauElectron_eq_R, ← Ring.inverse_eq_inv] at hw9
+  rw [R.eval_eq_R x9 q, R.eval_eq_R x3 q, div_eq_mul_inv, tauTorusOdd_eq_R, tauTorusOdd_eq_R, tauElectron_eq_R,
+    ← Ring.inverse_eq_inv]
+  exact toroidal_resolvent_t29_excessR R hv3 hv9 q hw3 hw9
+
+/-! ### Ordered-field sign audit -/
+
+/-! ### Arm A: Unsubtracted Trace / Continuant / Toroidal Resolvent Crossover -/
+
+/-- **Exact polynomial threshold equivalence for `f₉(h) - 3 f₃(h)` and `(q⁹ + q⁻⁹) - 3(q³ + q⁻³)`:**
+both change sign at the *same* critical locus `(q³ + q⁻³)² = 6 ↔ h⁶ + 6h⁴ + 9h² = 2`. -/
+theorem continuant_and_chebyshev_threshold_iff [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 1 < q) :
+    let h := q - q⁻¹
+    heckeCont h 9 - 3 * heckeCont h 3 = (h ^ 2 + 1) * (h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2 - 2) ∧
+    (q ^ 9 + (q⁻¹) ^ 9) - 3 * (q ^ 3 + (q⁻¹) ^ 3) =
+      (q ^ 3 + (q⁻¹) ^ 3) * ((q ^ 3 + (q⁻¹) ^ 3) ^ 2 - 6) ∧
+    (q ^ 3 + (q⁻¹) ^ 3) ^ 2 - 6 = h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2 - 2 ∧
+    (3 * heckeCont h 3 < heckeCont h 9 ↔ 2 < h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2) ∧
+    (3 * (q ^ 3 + (q⁻¹) ^ 3) < q ^ 9 + (q⁻¹) ^ 9 ↔ 6 < (q ^ 3 + (q⁻¹) ^ 3) ^ 2) := by
+  have hq0 : (0 : K) < q := by linarith
+  have h := continuant_and_chebyshev_threshold_iffR hq (isUnit_iff_ne_zero.mpr hq0.ne')
+  simpa only [Ring.inverse_eq_inv] using h
+
+/-- **Arm A Sub-Additivity (`1 < q ≤ 6/5`) vs Super-Additivity (`4/3 ≤ q`) for `f_n` and `q^n + q⁻ⁿ`:**
+in the low-`q` window `1 < q ≤ 6/5` (which contains the `q ≈ 1.11` substrate regime), unsubtracted
+continuants and Chebyshev sums are **strictly sub-additive** (`E(9) < 3 E(3)`), whereas for `q ≥ 4/3`
+they are **strictly super-additive** (`3 E(3) < E(9)`). -/
+theorem continuant_sub_vs_super_crossover [LinearOrder K] [IsStrictOrderedRing K] :
+    (∀ q : K, 1 < q → q ≤ 6 / 5 →
+      heckeCont (q - q⁻¹) 9 < 3 * heckeCont (q - q⁻¹) 3 ∧
+      q ^ 9 + (q⁻¹) ^ 9 < 3 * (q ^ 3 + (q⁻¹) ^ 3)) ∧
+    (∀ q : K, 4 / 3 ≤ q →
+      3 * heckeCont (q - q⁻¹) 3 < heckeCont (q - q⁻¹) 9 ∧
+      3 * (q ^ 3 + (q⁻¹) ^ 3) < q ^ 9 + (q⁻¹) ^ 9) := by
+  obtain ⟨h1, h2⟩ := continuant_sub_vs_super_crossoverR (K := K)
+  refine ⟨fun q hq1 hqle => ?_, fun q hqge => ?_⟩
+  · have h := h1 q hq1 (by linarith) (isUnit_iff_ne_zero.mpr (show (0 : K) < q by linarith).ne')
+    simpa only [Ring.inverse_eq_inv] using h
+  · have h := h2 q (by linarith) (isUnit_iff_ne_zero.mpr (show (0 : K) < q by linarith).ne')
+    simpa only [Ring.inverse_eq_inv] using h
+
+/-- **Arm A Sub-Additivity (`1 < q ≤ 8/7`) for Convention-D Markov Trace `tauTorusOdd`:**
+in the low-`q` substrate window `1 < q ≤ 8/7` (`8/7 ≈ 1.1428 > q₀`), unsubtracted
+`τ_D(σ₁⁹) < 3 τ_D(σ₁³)` (3-body channel kinematically closed). -/
+theorem tauTorusOdd_subadditive_low_q [LinearOrder K] [IsStrictOrderedRing K] (q : K) (hq1 : 1 < q) (hqle : q ≤ 8 / 7) :
+    tauTorusOdd q 4 < 3 * tauTorusOdd q 1 := by
+  have hq0 : (0 : K) < q := by linarith
+  rw [tauTorusOdd_eq_R, tauTorusOdd_eq_R]
+  exact tauTorusOddR_subadditive_low_q q hq1 (by linarith) (isUnit_iff_ne_zero.mpr hq0.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+
+/-- **Arm A Super-Additivity (`4/3 ≤ q`) for Convention-D Markov Trace `tauTorusOdd`:**
+above the critical window (`q ≥ 4/3`), unsubtracted `3 τ_D(σ₁³) < τ_D(σ₁⁹)`. -/
+theorem tauTorusOdd_superadditive_high_q [LinearOrder K] [IsStrictOrderedRing K] (q : K) (hqge : 4 / 3 ≤ q) :
+    3 * tauTorusOdd q 1 < tauTorusOdd q 4 := by
+  have hq0 : (0 : K) < q := by linarith
+  rw [tauTorusOdd_eq_R, tauTorusOdd_eq_R]
+  exact tauTorusOddR_superadditive_high_q q (by linarith) (isUnit_iff_ne_zero.mpr hq0.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+
+/-- **Arm A Sub-Additivity (`1 < q ≤ 8/7`) vs Super-Additivity (`4/3 ≤ q`) Summary for `tauTorusOdd`.** -/
+theorem tauTorusOdd_sub_vs_super_crossover [LinearOrder K] [IsStrictOrderedRing K] :
+    (∀ q : K, 1 < q → q ≤ 8 / 7 → tauTorusOdd q 4 < 3 * tauTorusOdd q 1) ∧
+    (∀ q : K, 4 / 3 ≤ q → 3 * tauTorusOdd q 1 < tauTorusOdd q 4) :=
+  ⟨tauTorusOdd_subadditive_low_q, tauTorusOdd_superadditive_high_q⟩
+
+/-! ### Arm B: Universal Strict Super-Additivity (`3 E(3) < E(9)` for ALL `q > 1`) -/
+
+/-- **Arm B1 — Universal `(2,1)` hook trace super-additivity (`∀ q > 1`):**
+`tr((r21b q)⁹) - 3 tr((r21b q)³) = (q³ - (q⁻¹)³)³ > 0`. -/
+theorem hook21_t29_strict_superadditive [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 1 < q) :
+    ((r21b q) ^ 9).trace - 3 * ((r21b q) ^ 3).trace = (q ^ 3 - (q⁻¹) ^ 3) ^ 3 ∧
+    3 * ((r21b q) ^ 3).trace < ((r21b q) ^ 9).trace := by
+  have hq0 : (0 : K) < q := by linarith
+  have h := hook21R_t29_strict_superadditive hq (isUnit_iff_ne_zero.mpr hq0.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+  simpa only [← r21b_eq_R, Ring.inverse_eq_inv] using h
+
+/-- **Arm B2 — Universal balanced quantum-integer super-additivity (`∀ q > 1`):**
+`[9]_q - 3 [3]_q = (q - q⁻¹)² [3]_q³ = (q - q⁻¹)² ((q - q⁻¹)² + 3)³ > 0`. -/
+theorem qIntBal_t29_strict_superadditive [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 1 < q) :
+    qIntBal q 9 - 3 * qIntBal q 3 = (q - q⁻¹) ^ 2 * (qIntBal q 3) ^ 3 ∧
+    qIntBal q 3 = (q - q⁻¹) ^ 2 + 3 ∧
+    3 * qIntBal q 3 < qIntBal q 9 := by
+  have hq0 : (0 : K) < q := by linarith
+  have hh := q_sub_inv_pos hq (isUnit_iff_ne_zero.mpr hq0.ne')
+  have h := qIntBalR_t29_strict_superadditive hq (isUnit_iff_ne_zero.mpr hq0.ne') (isUnit_iff_ne_zero.mpr hh.ne')
+  simpa only [← qIntBal_eq_R, Ring.inverse_eq_inv] using h
+
+/-- **Arm B3 — Universal subtracted continuant super-additivity (`∀ q > 1`):**
+`(f₉(h) - 1) - 3(f₃(h) - 1) = h²(h⁶ + 7h⁴ + 15h² + 7) > 0`. -/
+theorem deltaContinuant_t29_strict_superadditive [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 1 < q) :
+    let h := q - q⁻¹
+    (heckeCont h 9 - 1) - 3 * (heckeCont h 3 - 1) =
+      h ^ 2 * (h ^ 6 + 7 * h ^ 4 + 15 * h ^ 2 + 7) ∧
+    3 * (heckeCont h 3 - 1) < heckeCont h 9 - 1 := by
+  have hq0 : (0 : K) < q := by linarith
+  have h := deltaContinuantR_t29_strict_superadditive hq (isUnit_iff_ne_zero.mpr hq0.ne')
+  simpa only [Ring.inverse_eq_inv] using h
+
+/-- **Arm B4 — Universal subtracted Convention-D Markov trace super-additivity (`∀ q > 1`):**
+subtracting the classical `q = 1` transposition baseline `τ_D(σ₁^{2m+1}; 1) = 1/2` gives
+`(τ_D(σ₁⁹) - 1/2) - 3(τ_D(σ₁³) - 1/2) = (q - 1)² Q₁₈(q) / (q⁷ (q² + 1)²) > 0` for **all** `q > 1`. -/
+theorem deltaTauTorus_t29_strict_superadditive [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 1 < q) :
+    (tauTorusOdd q 4 - 1 / 2) - 3 * (tauTorusOdd q 1 - 1 / 2) =
+      (q - 1) ^ 2 * deltaTauQuotientPoly q / (q ^ 7 * (q ^ 2 + 1) ^ 2) ∧
+    3 * (tauTorusOdd q 1 - 1 / 2) < tauTorusOdd q 4 - 1 / 2 := by
+  have hq0 : (0 : K) < q := by linarith
+  obtain ⟨h1, h2⟩ := deltaTauTorusR_t29_strict_superadditive hq (isUnit_iff_ne_zero.mpr hq0.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+  simp only [← tauTorusOdd_eq_R, Ring.inverse_eq_inv, ← div_eq_mul_inv] at h1 h2
+  exact ⟨by rw [← h1]; ring, by linarith⟩
+
+/-! ### Resolvent threshold instability -/
+
+/-- Squared modulus `|z - E - Δ + i Γ / 2|² = (zRe - E - Δ)² + (zIm + Γ / 2)²` of the inverse
+dressed propagator `G_n(z)⁻¹` at complex energy `z = zRe + i zIm`. -/
+def resolventInvDenomSq (E Δ Γ zRe zIm : K) : K :=
+  (zRe - E - Δ) ^ 2 + (zIm + Γ / 2) ^ 2
+
+theorem resolventInvDenomSq_eq_R [Invertible (2 : K)] (E Δ Γ zRe zIm : K) :
+    resolventInvDenomSq E Δ Γ zRe zIm = resolventInvDenomSqR E Δ Γ zRe zIm := by
+  simp only [resolventInvDenomSq, resolventInvDenomSqR, div_eq_mul_inv, invOf_eq_inv]
+
+/-- **Below-threshold real-axis stability (`n ∈ {3, 5, 7}`, `Γ_n = 0`):** when the 3-knot
+absorptive width vanishes, `G_n(z)⁻¹` has a unique zero on the real energy axis at
+`(zRe, zIm) = (E + Δ, 0)`. -/
+theorem resolvent_stable_below_three_knot_threshold [LinearOrder K] [IsStrictOrderedRing K] (E Δ zRe zIm : K) :
+    resolventInvDenomSq E Δ 0 zRe zIm = 0 ↔ (zRe = E + Δ ∧ zIm = 0) := by
+  letI : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
+  rw [resolventInvDenomSq_eq_R]
+  exact resolvent_stable_below_three_knot_thresholdR E Δ zRe zIm
+
+/-- **Above-threshold second-sheet instability (`n = 9`, `3 E₃ < E₉`, `g₃ ≠ 0`):**
+1. `0 < Γ₉`,
+2. For **every** real energy `zRe : K`, `0 < (Γ₉ / 2)² ≤ |G₉(zRe + i 0)⁻¹|²` (hence **no** real pole),
+3. The dressed pole moves strictly into the lower half-plane at `(E₉ + Δ₉, -Γ₉ / 2)` (`zIm < 0`). -/
+theorem resolvent_second_sheet_above_threshold [LinearOrder K] [IsStrictOrderedRing K] {g3 φ3 E3 E9 Δ9 : K}
+    (hg : g3 ≠ 0) (hφ : 0 < φ3) (hopen : 3 * E3 < E9) :
+    let Γ9 := threeBodyThresholdWidth g3 φ3 E3 E9
+    0 < Γ9 ∧
+    (∀ zRe : K, (Γ9 / 2) ^ 2 ≤ resolventInvDenomSq E9 Δ9 Γ9 zRe 0 ∧
+      resolventInvDenomSq E9 Δ9 Γ9 zRe 0 ≠ 0) ∧
+    -Γ9 / 2 < 0 ∧
+    resolventInvDenomSq E9 Δ9 Γ9 (E9 + Δ9) (-Γ9 / 2) = 0 := by
+  letI : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
+  have h := resolvent_second_sheet_above_thresholdR (Δ9 := Δ9) hg hφ hopen
+  simpa only [resolventInvDenomSq_eq_R, div_eq_mul_inv, invOf_eq_inv] using h
+
 /-- **Conditional 3-Generation Stability Theorem (`qou-618l`):** under
 `CompositeT29DecayExclusionHypothesis`, `n ∈ {3, 5, 7}` have `threeKnotWidth n = 0` (surviving as
 stable generations), while `n = 9` has `0 < threeKnotWidth 9` (excluded), leaving exactly `{3, 5, 7}`. -/
-theorem surviving_generations_eq_three_five_seven_of_hypothesis
+theorem surviving_generations_eq_three_five_seven_of_hypothesis [LinearOrder K] [IsStrictOrderedRing K]
     [ctx : CompositeT29DecayExclusionHypothesis K] :
     ctx.threeKnotWidth 3 = 0 ∧
     ctx.threeKnotWidth 5 = 0 ∧
@@ -961,11 +1271,11 @@ Any model whose single-braid energy satisfies `E(9) ≤ 3 · E(3)` (including th
 colour-fidelity slot tower `ProtonTowerBound`) contradicts `energy_t29_superadditive`. Together
 with the corpus transition to the `N5` Whitehead connector ladder (`MuonN5ConnectorAndFrechet`),
 this formally retires `CompositeT29DecayExclusionHypothesis`. -/
-theorem not_compositeT29DecayExclusion_of_subadditive
+theorem not_compositeT29DecayExclusion_of_subadditive [LinearOrder K] [IsStrictOrderedRing K]
     (ctx : CompositeT29DecayExclusionHypothesis K)
     (hsub : ctx.energyMap 9 ≤ 3 * ctx.energyMap 3) : False :=
   not_lt_of_ge hsub ctx.energy_t29_superadditive
 
-end ResolventThresholdInstability
+end FieldForm
 
 end QOU.StandardModel.CompositeT29ThresholdInstability
