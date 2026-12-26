@@ -14,7 +14,8 @@ algebraic part of a known result (Bloch and Nordsieck 1937, Glauber 1951); nothi
 physics, and no term is fitted. The premises are explicit hypotheses:
 
 * **quantisation**: finitely many modes `a i`, `b i` with `a i * b j - b j * a i = δ_ij`, and a
-  vacuum functional `φ`. The postulates of the paper do not supply this;
+  vacuum functional `φ`. `QOU.StandardModel.StrandSumQuantisation` derives this for neutral strands
+  from the sum over strands;
 * **quadratic action, linear coupling**: the equation of motion `D a = -i (ω a + j)` of one mode,
   with `j` a central element (the prescribed current).
 
