@@ -275,26 +275,48 @@ noncomputable def uF (r : ℕ) (c : Fin r) : (UnivField r)ˣ :=
   Units.mk0 (algebraMap (Univ r) (UnivField r) (uU r c)) (by
     rw [Ne, FaithfulSMul.algebraMap_eq_zero_iff]; exact uU_ne c)
 
-/-- **The parameters of the paper**: for indeterminates `q`, `u₁, …, u_r` the hypothesis `Sep` holds
-for every `n`. -/
+theorem qU_pow_ne (r : ℕ) {d : ℕ} (h0 : 0 < d) : qU r ^ (2 * d) ≠ 1 := fun h1 => by
+  have h2 := congrArg
+    (Units.map (ev (R := ℚ) (Units.mk0 2 two_ne_zero) fun _ => 1).toMonoidHom) h1
+  rw [map_pow, ev_q, map_one] at h2
+  have h3 : (2 : ℚ) ^ (2 * d) = 1 := by simpa using congrArg Units.val h2
+  exact absurd h3 (one_lt_pow₀ (by norm_num) (by omega)).ne'
+
+theorem uU_mul_ne (r : ℕ) {c c' : Fin r} (hc : c ≠ c') (d : ℤ) :
+    uU r c * ((qU r ^ (2 * d) : (Univ r)ˣ) : Univ r) ≠ uU r c' := fun h1 => by
+  have h2 := congrArg (ev (R := ℚ) 1 fun x => if x = c then 0 else 1) h1
+  rw [map_mul, ev_u, ev_u, if_pos rfl, if_neg (Ne.symm hc), zero_mul] at h2
+  exact zero_ne_one h2
+
+/-- **The parameters of the paper, over any coefficients**: let every nonzero element of `R` be a
+unit, and let `q` and the `u_c` be algebraically independent over `ℤ`, for example indeterminates
+over `ℂ`. Then `Sep` holds for every `n`. -/
+theorem sep_of_injective {r : ℕ} {R : Type*} [CommRing R] (hR : ∀ x : R, x ≠ 0 → IsUnit x) (q : Rˣ)
+    (u : Fin r → Rˣ) (h : Function.Injective (ev q fun c => (u c : R))) (n : ℕ) :
+    Sep q u (n + 1) := by
+  refine sep_of_isUnit hR (fun d h0 _ h' => ?_) (fun c c' hc d _ h' => ?_)
+  · refine qU_pow_ne r h0 (Units.map_injective (f := (ev q fun c => (u c : R)).toMonoidHom) h ?_)
+    rw [map_pow, map_one, ev_q]
+    exact h'
+  · refine uU_mul_ne r hc d (h ?_)
+    have h2 := congrArg Units.val h'
+    have e := congrArg Units.val (map_zpow (Units.map (ev q fun c => (u c : R)).toMonoidHom) (qU r)
+      (2 * d))
+    rw [ev_q] at e
+    rw [map_mul, ev_u, ev_u, ← h2, Units.val_mul, ← e]
+    rfl
+
+/-- **The parameters of the paper**: for indeterminates `q`, `u₁, …, u_r` over `ℚ` the hypothesis
+`Sep` holds for every `n`. -/
 theorem sep_univ (r n : ℕ) : Sep (R := UnivField r) (qF r) (uF r) (n + 1) := by
   have inj := FaithfulSMul.algebraMap_injective (Univ r) (UnivField r)
-  refine sep_field (fun d h0 _ h => ?_) (fun c c' hc d _ h => ?_)
-  · have h1 : qU r ^ (2 * d) = 1 := Units.map_injective (f := (algebraMap (Univ r)
-      (UnivField r)).toMonoidHom) inj (by rw [map_pow, map_one]; exact h)
-    have h2 := congrArg
-      (Units.map (ev (R := ℚ) (Units.mk0 2 two_ne_zero) fun _ => 1).toMonoidHom) h1
-    rw [map_pow, ev_q, map_one] at h2
-    have h3 : (2 : ℚ) ^ (2 * d) = 1 := by simpa using congrArg Units.val h2
-    exact absurd h3 (one_lt_pow₀ (by norm_num) (by omega)).ne'
-  · have h1 : uU r c * ((qU r ^ (2 * d) : (Univ r)ˣ) : Univ r) = uU r c' := by
-      apply inj
-      have h2 := congrArg Units.val h
-      rw [qF, ← map_zpow] at h2
-      rw [map_mul]; exact h2
-    have h2 := congrArg (ev (R := ℚ) 1 fun x => if x = c then 0 else 1) h1
-    rw [map_mul, ev_u, ev_u, if_pos rfl, if_neg (Ne.symm hc), zero_mul] at h2
-    exact zero_ne_one h2
+  refine sep_of_isUnit (fun x => IsUnit.mk0 x) (fun d h0 _ h => ?_) (fun c c' hc d _ h => ?_)
+  · exact qU_pow_ne r h0 (Units.map_injective (f := (algebraMap (Univ r)
+      (UnivField r)).toMonoidHom) inj (by rw [map_pow, map_one]; exact h))
+  · refine uU_mul_ne r hc d (inj ?_)
+    have h2 := congrArg Units.val h
+    rw [qF, ← map_zpow] at h2
+    rw [map_mul]; exact h2
 
 /-- The polynomial `∏ (X - u_c)` of the universal ring. -/
 noncomputable def fU (r : ℕ) : (Univ r)[X] := ∏ c, (X - C (uU r c))

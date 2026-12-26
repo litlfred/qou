@@ -13,9 +13,11 @@ Ariki–Koike algebra on `n + 1` strands is the product, over the `r`-partitions
 boxes, of the endomorphism algebras of the free modules on the standard tableaux of `s`; the
 block of `s` is the seminormal representation (2.3).
 
-Over a field this gives Theorem 2.4: the seminormal modules `V s` are simple
-(`isSimpleModule_V`), pairwise non-isomorphic (`V_not_iso`), and every simple module is isomorphic
-to one of them (`halverson_ram_theorem_2_4`).
+Over every such ring the simple modules are the seminormal modules `V s ⊗ N` with coefficients in a
+simple `R`-module `N` (`isSimpleModule_tensor`, `exists_iso_tensor`), and `V s ⊗ N` determines `s`
+and `N` (`tensor_iso`). Over a field this is Theorem 2.4: the `V s` are simple (`isSimpleModule_V`),
+pairwise non-isomorphic (`V_not_iso`), and every simple module is isomorphic to one of them
+(`halverson_ram_theorem_2_4`). "Field" is stated as: `R` is simple as an `R`-module.
 
 The map is surjective by `rep_surjective`. It is injective because the algebra is spanned by
 `r^{n+1} (n+1)!` words and this is the rank of the product (`sum_sq`): a surjective endomorphism of
@@ -128,60 +130,93 @@ omit [Fintype ι] [Nonempty ι] in
 theorem nonempty_tab (s : Shp ι n) : Nonempty (Tab s.1 n) :=
   Fintype.card_pos_iff.1 (N_pos (n + 1) s.1 s.2.1 s.2.2)
 
-section field
+omit [DecidableEq ι] [Fintype ι] [Nonempty ι] in
+/-- The hypothesis on the parameters when every nonzero element is a unit: `q²` has order greater
+than `n + 1`, and no `u_c / u_{c'}` with `c ≠ c'` is a power `q^{2d}` with `|d| ≤ n`. -/
+theorem sep_of_isUnit (hR : ∀ x : R, x ≠ 0 → IsUnit x)
+    (h1 : ∀ d : ℕ, 0 < d → d ≤ n + 1 → q ^ (2 * d) ≠ 1)
+    (h2 : ∀ c c', c ≠ c' → ∀ d : ℤ, |d| ≤ n → u c * q ^ (2 * d) ≠ u c') : Sep q u (n + 1) where
+  unit_q d h0 hd := by
+    refine hR _ (sub_ne_zero.2 ?_)
+    rw [← Units.val_pow_eq_pow_val, ← Units.val_one]
+    exact fun h => h1 d h0 hd (Units.ext h)
+  unit_u c c' hc d hd := by
+    refine hR _ (sub_ne_zero.2 ?_)
+    rw [← Units.val_mul]
+    exact fun h => h2 c c' hc d (by push_cast at hd; omega) (Units.ext h)
+
+/-! ### The simple modules -/
 
 open EndBlockModules
 
-variable {K : Type*} [Field K] {q : Kˣ} {u : ι → Kˣ}
-
-omit [DecidableEq ι] [Fintype ι] [Nonempty ι] in
-/-- The hypothesis on the parameters over a field: `q²` has order greater than `n + 1`, and no
-`u_c / u_{c'}` with `c ≠ c'` is a power `q^{2d}` with `|d| ≤ n`. -/
-theorem sep_field (h1 : ∀ d : ℕ, 0 < d → d ≤ n + 1 → q ^ (2 * d) ≠ 1)
-    (h2 : ∀ c c', c ≠ c' → ∀ d : ℤ, |d| ≤ n → u c * q ^ (2 * d) ≠ u c') : Sep q u (n + 1) where
-  unit_q d h0 hd := by
-    rw [isUnit_iff_ne_zero, sub_ne_zero, ← Units.val_pow_eq_pow_val, ← Units.val_one]
-    exact fun h => h1 d h0 hd (Units.ext h)
-  unit_u c c' hc d hd := by
-    rw [isUnit_iff_ne_zero, sub_ne_zero, ← Units.val_mul]
-    exact fun h => h2 c c' hc d (by push_cast at hd; omega) (Units.ext h)
-
-/-- The seminormal module of the `r`-partition `s`: the space with basis the standard tableaux of
-`s`, with the action (2.3). -/
-abbrev V (S : Sep q u (n + 1)) (s : Shp ι n) : Type _ := Block (blockEquiv S) s
+/-- The seminormal module of the `r`-partition `s`: the free module with basis the standard tableaux
+of `s`, with the action (2.3). -/
+abbrev V (S : Sep q u (n + 1)) (s : Shp ι n) : Type _ := EndBlockModules.Self (blockEquiv S) s
 
 /-- The action on `V S s` is the seminormal representation. -/
-theorem smul_V (S : Sep q u (n + 1)) (s : Shp ι n) (x : Alg q (∏ c, (X - C (u c : K))) n)
+theorem smul_V (S : Sep q u (n + 1)) (s : Shp ι n) (x : Alg q (∏ c, (X - C (u c : R))) n)
     (v : V S s) : x • v = (Alg.lift (seminormalGens (s := s.1) (S.mono (Nat.le_succ n))) x
-      (v : Tab s.1 n →₀ K) : Tab s.1 n →₀ K) := rfl
+      (v : Tab s.1 n →₀ R) : Tab s.1 n →₀ R) := rfl
 
 omit [Fintype ι] [Nonempty ι] in
-theorem nontrivial_block (s : Shp ι n) : Nontrivial (Tab s.1 n →₀ K) :=
+theorem nontrivial_block [Nontrivial R] (s : Shp ι n) : Nontrivial (Tab s.1 n →₀ R) :=
   haveI := nonempty_tab s
   inferInstance
 
-/-- **Halverson–Ram, Theorem 2.4, part 1**: the seminormal modules are simple.
-Cited result: 9511222v1#theorem:2.4 -/
-theorem isSimpleModule_V (S : Sep q u (n + 1)) (s : Shp ι n) :
-    IsSimpleModule (Alg q (∏ c, (X - C (u c : K))) n) (V S s) :=
-  haveI := nontrivial_block (K := K) s
+/-- **Over every commutative ring**, the seminormal module of `s` with coefficients in a simple
+`R`-module `N` is simple. -/
+theorem isSimpleModule_tensor (S : Sep q u (n + 1)) (s : Shp ι n) (N : Type*) [AddCommGroup N]
+    [Module R N] [IsSimpleModule R N] :
+    IsSimpleModule (Alg q (∏ c, (X - C (u c : R))) n) (Block (blockEquiv S) s N) :=
+  haveI := IsSimpleModule.nontrivial R N
+  haveI := Module.nontrivial R N
+  haveI := nontrivial_block (R := R) s
   isSimpleModule_block _ s
 
-/-- **Halverson–Ram, Theorem 2.4, part 2**: the seminormal modules of different `r`-partitions are
-not isomorphic. Cited result: 9511222v1#theorem:2.4 -/
-theorem V_not_iso (S : Sep q u (n + 1)) {s t : Shp ι n} (h : s ≠ t) :
-    IsEmpty (V S s ≃ₗ[Alg q (∏ c, (X - C (u c : K))) n] V S t) :=
-  haveI := nontrivial_block (K := K) s
-  block_not_iso _ h
+/-- **Over every commutative ring**, two such modules are isomorphic only if the `r`-partitions are
+equal and the coefficient modules are isomorphic. -/
+theorem tensor_iso (S : Sep q u (n + 1)) {s t : Shp ι n} {N N' : Type*} [AddCommGroup N]
+    [Module R N] [AddCommGroup N'] [Module R N'] [Nontrivial N]
+    (e : Block (blockEquiv S) s N ≃ₗ[Alg q (∏ c, (X - C (u c : R))) n] Block (blockEquiv S) t N') :
+    s = t ∧ Nonempty (N ≃ₗ[R] N') := by
+  haveI := Module.nontrivial R N
+  haveI := nontrivial_block (R := R) s
+  obtain rfl := block_eq_of_iso _ e
+  exact ⟨rfl, iso_of_block_iso _ e⟩
 
-/-- **Halverson–Ram, Theorem 2.4, part 3**: every simple module of the Ariki–Koike algebra is
-isomorphic to a seminormal module. Cited result: 9511222v1#theorem:2.4 -/
-theorem halverson_ram_theorem_2_4 (S : Sep q u (n + 1)) (M : Type*) [AddCommGroup M]
-    [Module (Alg q (∏ c, (X - C (u c : K))) n) M]
-    [IsSimpleModule (Alg q (∏ c, (X - C (u c : K))) n) M] :
-    ∃ s : Shp ι n, Nonempty (M ≃ₗ[Alg q (∏ c, (X - C (u c : K))) n] V S s) :=
+/-- **Over every commutative ring**, every simple module of the Ariki–Koike algebra is the
+seminormal module of an `r`-partition with coefficients in a simple `R`-module. -/
+theorem exists_iso_tensor (S : Sep q u (n + 1)) (M : Type*) [AddCommGroup M] [Module R M]
+    [Module (Alg q (∏ c, (X - C (u c : R))) n) M]
+    [IsScalarTower R (Alg q (∏ c, (X - C (u c : R))) n) M]
+    [IsSimpleModule (Alg q (∏ c, (X - C (u c : R))) n) M] :
+    ∃ (s : Shp ι n) (N : Submodule R M), IsSimpleModule R N ∧
+      Nonempty (M ≃ₗ[Alg q (∏ c, (X - C (u c : R))) n] Block (blockEquiv S) s N) :=
   exists_iso_block _ M
 
-end field
+/-- **Halverson–Ram, Theorem 2.4, part 1**: the seminormal modules are simple. The hypothesis on
+`R` says that `R` is a field; it is needed, because `I • V` is a submodule for every ideal `I`
+of `R`. Cited result: 9511222v1#theorem:2.4 -/
+theorem isSimpleModule_V [IsSimpleModule R R] (S : Sep q u (n + 1)) (s : Shp ι n) :
+    IsSimpleModule (Alg q (∏ c, (X - C (u c : R))) n) (V S s) :=
+  haveI := IsSimpleModule.nontrivial R R
+  haveI := nontrivial_block (R := R) s
+  isSimpleModule_self _ s
+
+/-- **Halverson–Ram, Theorem 2.4, part 2**: the seminormal modules of different `r`-partitions are
+not isomorphic, over every commutative ring `R ≠ 0`. Cited result: 9511222v1#theorem:2.4 -/
+theorem V_not_iso [Nontrivial R] (S : Sep q u (n + 1)) {s t : Shp ι n} (h : s ≠ t) :
+    IsEmpty (V S s ≃ₗ[Alg q (∏ c, (X - C (u c : R))) n] V S t) :=
+  haveI := nontrivial_block (R := R) s
+  self_not_iso _ h
+
+/-- **Halverson–Ram, Theorem 2.4, part 3**: over a field every simple module of the Ariki–Koike
+algebra is isomorphic to a seminormal module. For every commutative ring see `exists_iso_tensor`.
+Cited result: 9511222v1#theorem:2.4 -/
+theorem halverson_ram_theorem_2_4 [IsSimpleModule R R] (S : Sep q u (n + 1)) (M : Type*)
+    [AddCommGroup M] [Module (Alg q (∏ c, (X - C (u c : R))) n) M]
+    [IsSimpleModule (Alg q (∏ c, (X - C (u c : R))) n) M] :
+    ∃ s : Shp ι n, Nonempty (M ≃ₗ[Alg q (∏ c, (X - C (u c : R))) n] V S s) :=
+  exists_iso_self _ M
 
 end ArikiKoike
