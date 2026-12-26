@@ -1092,7 +1092,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/GPMTThreeRowCumulantBridge.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/MassTheory/GammaGammaSelectionTen.lean": {
    "field-class": 1
@@ -1119,7 +1119,7 @@
    "field-class": 2
   },
   "QOU/MassTheory/H4GPMTModifiedDimensionCumulants.lean": {
-   "field-class": 5
+   "field-class": 2
   },
   "QOU/MassTheory/HeckeSectorRep.lean": {
    "field-class": 1
