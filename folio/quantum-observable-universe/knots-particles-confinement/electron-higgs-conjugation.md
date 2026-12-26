@@ -1,4 +1,4 @@
-*Let $e = \sigma_0\sigma_1\sigma_0$ be the electron word, $V = \sigma_0\sigma_1^{-1}$ the photon vertex, $4_1 = V^2$ and $H = \sigma_0^8$ the Higgs doublet word (the [Higgs boson](#def:higgs-boson) $h$ is its bar-even part $A_+$), all in $H_3(q)$ with $h = q - q^{-1}$. Then:*
+*Let $e = \sigma_0\sigma_1\sigma_0$ be the electron word, $V = \sigma_0\sigma_1^{-1}$ the photon vertex, $4_1 = V^2$ and $H = \sigma_0^8$ the Higgs doublet word (the [Higgs boson](#def:higgs-boson) is its bar-even part $A_+$), all in $H_3(q)$ with $h = q - q^{-1}$. Then:*
 
 1. *$e\,V\,e^{-1} = V^{-1}$, so $e\,4_1\,e^{-1} = 4_1^{-1}$ and $e\,V^3\,e^{-1} = V^{-3}$;*
 2. *$e\,\sigma_0^8\,e^{-1} = \sigma_1^8$;*

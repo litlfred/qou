@@ -11,7 +11,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-26",
-      body: "Statement reworded on the owner taps of 2026-12-26 (13:12:03Z \"The doublet; h is its A+ part\", decision cmsg_01CLiYvjTLE97k3bqmy2GDQM4ZtW16ujmMHUm2HxYRrynC; 14:17:20Z \"Restate both definitions\", decision cmsg_01CLiYvjTLE97k3bqmy2GDQM65R8QtkHasmi3fmeLxMZG1): σ₀⁸ is the Higgs doublet word and h its bar-even part A₊. Former wording: \"H = σ₀⁸ the Higgs boson word\"; \"moves the boson word\". The mathematics of items 1–4 is unchanged.",
+      body: "Statement reworded on the owner taps of 2026-12-26 (13:12:03Z \"The doublet; h is its A+ part\", decision cmsg_01CLiYvjTLE97k3bqmy2GDQM4ZtW16ujmMHUm2HxYRrynC; 14:17:20Z \"Restate both definitions\", decision cmsg_01CLiYvjTLE97k3bqmy2GDQM65R8QtkHasmi3fmeLxMZG1): σ₀⁸ is the Higgs doublet word and the Higgs boson its bar-even part A₊ (no symbol h for the boson here, since h = q − q⁻¹). Former wording: \"H = σ₀⁸ the Higgs boson word\"; \"moves the boson word\". The mathematics of items 1–4 is unchanged.",
     },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): forward link to a later chapter; the word is given in place; original wording: \"Let $e = \\\\sigma_0\\\\sigma_1\\\\sigma_0$ be the [electron](#def:electron-knot) word\"." },
     {
