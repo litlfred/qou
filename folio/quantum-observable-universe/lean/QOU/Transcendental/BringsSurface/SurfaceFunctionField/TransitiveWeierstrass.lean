@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.ExistsBiholoEquiv
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.FinrankPolesLEZero
+import QOU.Transcendental.BringsSurface.SurfaceFunctionField.WeierstrassSetEq
 import QOU.Transcendental.MathlibExt.CompactSurface.Genus
 import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.IsCurveBringIff
 import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.IsCurveKlein
@@ -43,26 +44,7 @@ theorem transitive_weierstrass (X : CompactRiemannSurface) (hg : 2 < genus X)
   obtain ⟨_, _, _, _, _, _, _⟩ := CompactSurface.exists_functionField X.X
   have hG := CompactSurface.genus_eq (X := X)
   set g := genus X
-  have hW : ∀ p, IsWeierstrass g p ↔ IsWeierstrassPoint ℂ g (CompactSurface.ord p) := fun p => by
-    refine e.symm.toEquiv.exists_congr fun f => ?_
-    have h1 : ∀ q, CompactSurface.ord q (e.symm f) = MeroFun.ordAt q f := fun q => by rw [← he, e.apply_symm_apply]
-    refine and_congr (not_congr ⟨?_, ?_⟩) (and_congr (by rw [← h1]; rfl) ⟨fun h ν hν hne => ?_, fun h q hq => ?_⟩)
-    · rintro ⟨c, rfl⟩
-      exact ⟨c, (e.symm.commutes c).symm⟩
-    · rintro ⟨c, hc⟩
-      exact ⟨c, e.symm.injective ((e.symm.commutes c).trans hc)⟩
-    · obtain ⟨q, rfl⟩ := CompactSurface.mem_curvePoints_iff_ord.1 hν
-      exact (h q fun h2 => hne (by rw [h2])).trans_eq (h1 q).symm
-    · rw [← h1]
-      exact h _ (CompactSurface.ord_mem q) fun h2 => hq (CompactSurface.ord_injective h2)
-  have hset : weierstrassSet ℂ (CompactSurface.Mero X.X) g = CompactSurface.ord '' {p : X.X | IsWeierstrass g p} := by
-    ext ν
-    constructor
-    · rintro ⟨h1, h2⟩
-      obtain ⟨p, rfl⟩ := CompactSurface.mem_curvePoints_iff_ord.1 h1
-      exact ⟨p, (hW p).2 h2, rfl⟩
-    · rintro ⟨p, hp, rfl⟩
-      exact ⟨CompactSurface.ord_mem p, (hW p).1 hp⟩
+  have hset := weierstrassSet_eq X
   obtain ⟨hfin, h⟩ := transitive_aut (k := ℂ) (E := CompactSurface.Mero X.X) (by rw [← hG]; exact hg)
     (by rw [← hG, hset, Set.ncard_image_of_injective _ CompactSurface.ord_injective, hcard])
     (by
