@@ -534,6 +534,7 @@ def run_mpmath_crosscheck() -> dict[str, object]:
             }
 
         def solve_mp(fn, target):
+            # reference-literal-intentional: Newton starting point for the root solve, not a reference value; the root is solved to 1e-105.
             q0 = mp.mpf("1.10997858")
             q1 = q0 + mp.mpf("1e-30")
             f0 = fn(q0) - target

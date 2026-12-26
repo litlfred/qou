@@ -10,6 +10,7 @@ from qou_substrate.precision import set_compute_dps
 set_compute_dps()
 S = lambda x: mp.nstr(x, 6)
 L = {"s": 0, "p": 1, "d": 2, "f": 3, "g": 4, "h": 5}
+# reference-literal-intentional: framework Form-B value of 1/alpha (Conditional row, as preregistered), not a CODATA copy.
 ALPHA = 1 / mp.mpf("137.035999127")
 MASS = {"H": mp.mpf("1836.15267343"), "D": mp.mpf("3670.48296788"), "T": mp.mpf("5496.92153573")}
 BL = {0: [None, "2.984128556", "2.811769893", "2.767663612", "2.749811840", "2.740823727", "2.735664207", "2.732429129", "2.730267261"],

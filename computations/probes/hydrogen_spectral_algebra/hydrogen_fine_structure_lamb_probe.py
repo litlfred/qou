@@ -12,6 +12,7 @@ set_compute_dps()
 S = lambda x: mp.nstr(x, 6)
 LV = json.load(open(os.path.join(ROOT, "computations/data/nist-asd-h-i/levels-labelled.json")))["levels"]
 L = {"s": 0, "p": 1, "d": 2, "f": 3, "g": 4, "h": 5}
+# reference-literal-intentional: framework Form-B value of 1/alpha (Conditional row, as preregistered), not a CODATA copy.
 ALPHA_CORPUS = 1 / mp.mpf("137.035999127")   # Form B, Conditional row
 ALPHA_CODATA = 1 / mp.mpf("137.035999177")   # CODATA 2022
 MU = mp.mpf("1836.15267343")                 # m_p/m_e, CODATA 2022; units of m_e

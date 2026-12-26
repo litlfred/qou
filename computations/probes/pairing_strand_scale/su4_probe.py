@@ -5,7 +5,8 @@ sys.path.insert(0, _os_rr.path.join(_REPO, "tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
 import os, mpmath as mp
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
-q = mp.mpf("1.1099785827513808")
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
+q = q_at(mp.mp.dps)
 n = lambda k: (q**k - q**-k)/(q - q**-1)
 y11 = q**2/(q**2+1)**2; y2 = 1-y11
 sym = n(5)/(n(2)*n(4)); anti = n(3)/(n(2)*n(4))
