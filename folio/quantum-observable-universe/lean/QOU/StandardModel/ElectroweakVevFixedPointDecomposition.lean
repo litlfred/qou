@@ -118,6 +118,53 @@ theorem ewShapeCubic_strictMonoOn_ring
   have := mul_pos (sub_pos.mpr hab) hK
   linarith
 
+/-! ## Ring twins of the zero-mode rules and of the hypothesis decomposition -/
+
+section RingTwins
+
+variable {K : Type*} [CommRing K]
+
+/-- Ring twin of `carrierRuleZeroModeP`: `2 · G · (Area(Σ₄))⁻¹` with `Ring.inverse`. -/
+noncomputable def carrierRuleZeroModeR (p G : K) : K := 2 * G * Ring.inverse (gaussBonnetAreaP p 4)
+
+/-- Ring twin of `surfaceRuleZeroModeP`: `b₁(Σ_g) · (Area(Σ_g))⁻¹` with `Ring.inverse`. -/
+noncomputable def surfaceRuleZeroModeR (p g : K) : K :=
+  firstBettiP g * Ring.inverse (gaussBonnetAreaP p g)
+
+theorem carrierRuleR_ew (p : K) :
+    carrierRuleZeroModeR p (ewSeifertGenusSum : K) = ewBringZeroModeP p := rfl
+
+/-- Ring twin of `EwVevHypothesesP` (zero mode stated through `carrierRuleZeroModeR`). -/
+class EwVevHypothesesR [LinearOrder K] [IsStrictOrderedRing K]
+    (p q Nv treeTerm zeroMode s c αloop : K) : Prop where
+  Nv_pos : 0 < Nv
+  assembly : Nv = treeTerm + zeroMode + s * αloop * ewHabiroNormP p q * (1 - c * αloop)
+  tree : treeTerm = ewDressedTreeComplexity q
+  zero_mode : zeroMode = carrierRuleZeroModeR p (ewSeifertGenusSum : K)
+  sign : s = ewLoopSign
+  c_loop : c = ewLoopContraction q
+  self_consistency : αloop * Nv = 1
+
+theorem ewVevHypothesesR_imp_class [LinearOrder K] [IsStrictOrderedRing K]
+    (p q Nv treeTerm zeroMode s c αloop : K)
+    [hyp : EwVevHypothesesR p q Nv treeTerm zeroMode s c αloop] :
+    ElectroweakVevFixedPointClassP p q αloop := by
+  have hNv := hyp.Nv_pos
+  have hsc := hyp.self_consistency
+  have hαpos : 0 < αloop := by
+    by_contra hcon
+    push_neg at hcon
+    nlinarith
+  have hinv : Ring.inverse αloop = Nv := by
+    have e := Ring.mul_inverse_cancel _ (isUnit_of_mul_eq_one _ _ hsc)
+    linear_combination (-Ring.inverse αloop) * hsc + Nv * e
+  refine ⟨hαpos, ?_⟩
+  unfold IsElectroweakVevFixedPointP ewFixedPointConstP
+  rw [hinv, hyp.assembly, hyp.tree, hyp.zero_mode, carrierRuleR_ew, hyp.sign, hyp.c_loop]
+  ring
+
+end RingTwins
+
 /-! ## Field forms: zero-mode rule comparisons, loop-sign datum, `[0, 2/T]` monotonicity, and the
 symbolic decomposition of `ElectroweakVevFixedPointClassP` (one `[Field K]` section, kept so the
 `ℝ` specialisations still unfold these definitions) -/
@@ -133,10 +180,21 @@ def carrierRuleZeroModeP (p G : K) : K := 2 * G / gaussBonnetAreaP p 4
 def surfaceRuleZeroModeP (p g : K) : K := firstBettiP g / gaussBonnetAreaP p g
 
 omit [CharZero K] in
-theorem carrierRuleP_ew (p : K) :
-    carrierRuleZeroModeP p (ewSeifertGenusSum : K) = ewBringZeroModeP p := by
-  unfold carrierRuleZeroModeP ewBringZeroModeP
+/-- Bridge: the field rule is its ring twin (`Ring.inverse = (·)⁻¹` over a field). -/
+theorem carrierRuleZeroModeP_eq_R (p G : K) : carrierRuleZeroModeP p G = carrierRuleZeroModeR p G := by
+  unfold carrierRuleZeroModeP carrierRuleZeroModeR
   rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+
+omit [CharZero K] in
+/-- Bridge: the field rule is its ring twin (`Ring.inverse = (·)⁻¹` over a field). -/
+theorem surfaceRuleZeroModeP_eq_R (p g : K) : surfaceRuleZeroModeP p g = surfaceRuleZeroModeR p g := by
+  unfold surfaceRuleZeroModeP surfaceRuleZeroModeR
+  rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+
+omit [CharZero K] in
+theorem carrierRuleP_ew (p : K) :
+    carrierRuleZeroModeP p (ewSeifertGenusSum : K) = ewBringZeroModeP p :=
+  (carrierRuleZeroModeP_eq_R _ _).trans (carrierRuleR_ew p)
 
 
 theorem surfaceRuleP_em {p : K} (hp : p ≠ 0) :
@@ -227,19 +285,10 @@ theorem ewVevHypothesesP_imp_class [LinearOrder K] [IsStrictOrderedRing K]
     (p q Nv treeTerm zeroMode s c αloop : K)
     [hyp : EwVevHypothesesP p q Nv treeTerm zeroMode s c αloop] :
     ElectroweakVevFixedPointClassP p q αloop := by
-  have hNv := hyp.Nv_pos
-  have hsc := hyp.self_consistency
-  have hαpos : 0 < αloop := by
-    by_contra hcon
-    push_neg at hcon
-    nlinarith
-  have hinv : Ring.inverse αloop = Nv := by
-    have e := Ring.mul_inverse_cancel _ (isUnit_of_mul_eq_one _ _ hsc)
-    linear_combination (-Ring.inverse αloop) * hsc + Nv * e
-  refine ⟨hαpos, ?_⟩
-  unfold IsElectroweakVevFixedPointP ewFixedPointConstP
-  rw [hinv, hyp.assembly, hyp.tree, hyp.zero_mode, carrierRuleP_ew, hyp.sign, hyp.c_loop]
-  ring
+  haveI : EwVevHypothesesR p q Nv treeTerm zeroMode s c αloop :=
+    ⟨hyp.Nv_pos, hyp.assembly, hyp.tree, hyp.zero_mode.trans (carrierRuleZeroModeP_eq_R _ _),
+      hyp.sign, hyp.c_loop, hyp.self_consistency⟩
+  exact ewVevHypothesesR_imp_class p q Nv treeTerm zeroMode s c αloop
 
 end SymbolicCountingRules
 
