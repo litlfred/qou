@@ -1,7 +1,7 @@
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteAtlas
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteOfCover
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.SimplexIsometry
-import QOU.Transcendental.HyperbolicVolume.Angled.Metric.LiftContractible
+import MathlibExt.LiftContractible
 
 /-!
 # A complete structure solves the completeness equations
@@ -41,7 +41,7 @@ theorem completenessEquations_of_completeAtlas {n : ℕ} {G : Gluing n} (h : G.W
           nonneg := fun _ => by norm_num
           sum_eq := by norm_num
           card := by norm_num }⟩
-      exact exists_lift_of_contractible hq.cov hq.surj ⟨_, hpt i⟩
+      exact MathlibExt.exists_lift_of_contractible hq.cov hq.surj ⟨_, hpt i⟩
   choose ψ hψ using hlift
   refine completenessEquations_of_cover h hp hq (φ := fun i => ψ i) (fun i =>
     isIdealTet_of_eventually (hφ i) fun x => ?_) hψ

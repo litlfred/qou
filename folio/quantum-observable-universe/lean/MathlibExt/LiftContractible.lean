@@ -5,13 +5,11 @@ import Mathlib.Topology.Homotopy.Lifting
 # Lifting a map of a contractible space through a covering
 
 A contraction of the space is a homotopy from a constant map, which lifts, to the given map.
-
-Archimedean step: T3 exists_lift_of_contractible
 -/
 
 set_option autoImplicit false
 
-namespace QOU.HyperbolicVolume.Angled
+namespace MathlibExt
 
 open unitInterval
 
@@ -33,4 +31,4 @@ theorem exists_lift_of_contractible {E X A : Type*} [TopologicalSpace E] [Topolo
   rw [H.symm.apply_one]
   rfl
 
-end QOU.HyperbolicVolume.Angled
+end MathlibExt

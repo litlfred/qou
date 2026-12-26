@@ -1218,6 +1218,7 @@ import MathlibExt.KleinIcosahedral.Theorem
 import MathlibExt.LabelledCrossings
 import MathlibExt.LatticeConeCount
 import MathlibExt.LatticePairing
+import MathlibExt.LiftContractible
 import MathlibExt.LaurentCokernel
 import MathlibExt.LaurentReciprocalQuadratic
 import MathlibExt.LaurentSystem
@@ -2634,6 +2635,7 @@ import QOU.Core.HeckeWordAction
 import QOU.Core.HermFormBoundary
 import QOU.Core.HermitianCone
 import QOU.Core.HermitianFrame
+import QOU.Core.HermitianFaceFixed
 import QOU.Core.HermitianRay
 import QOU.Core.HiggsVacuumResidual
 import QOU.Core.HomogeneousLawvereEudoxusSurreal
@@ -7127,12 +7129,10 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CrossFace
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CuspUnit
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.DeckFace
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.DevelopedCover
-import QOU.Transcendental.HyperbolicVolume.Angled.Metric.FixOrReflect
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IdealTet
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IsometryEq
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IsometryLinear
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IsometrySurjective
-import QOU.Transcendental.HyperbolicVolume.Angled.Metric.LiftContractible
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.NoShrink
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.PlacedIsIdealTet
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.SimplexIsometry

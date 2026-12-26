@@ -15,7 +15,6 @@ set_option autoImplicit false
 namespace QOU.Archimedean.IdealPoincare.PlacedIdealGluing
 
 open QOU.Core.IdealGluingCombinatorics
-open scoped Matrix
 
 variable {n : ℕ} (D : PlacedIdealGluing n)
 

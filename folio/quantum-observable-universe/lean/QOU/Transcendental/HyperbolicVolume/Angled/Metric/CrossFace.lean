@@ -1,5 +1,5 @@
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IsometryLinear
-import QOU.Transcendental.HyperbolicVolume.Angled.Metric.FixOrReflect
+import QOU.Core.HermitianFaceFixed
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.VecHomeo
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PoincareExtContinuous
 import QOU.Transcendental.MassTheory.IdealTetSimplex.FrameHomeo

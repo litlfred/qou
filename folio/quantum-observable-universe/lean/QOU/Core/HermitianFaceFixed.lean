@@ -8,16 +8,13 @@ import QOU.Core.HyperbolicVolume.LorentzVectors
 A linear map of Hermitian matrices that preserves the Lorentz form, and maps each edge of the face
 `k` of an ideal tetrahedron into itself, is the identity on the three vertices of the face. So it is
 the identity or the reflection in the plane of the face.
-
-Archimedean step: T1 fix_or_reflect
 -/
 
 set_option autoImplicit false
 
-namespace QOU.HyperbolicVolume.Angled
+namespace QOU.Core.HermitianCone
 
-open QOU.HyperbolicVolume QOU.HyperbolicVolume.TruncatedTetrahedron QOU.Core.HermitianCone
-
+open QOU.HyperbolicVolume QOU.HyperbolicVolume.TruncatedTetrahedron
 open QOU.Core.HermitianCone.Frame (ray)
 
 /-- **The identity or a reflection.** -/
@@ -140,4 +137,4 @@ theorem fix_or_reflect (T : Frame) (k : Fin 4) (A : ℝ × ℂ × ℝ →ₗ[ℝ
   · rw [hm, sub_eq_zero.1 hZ0]
   · rw [h6 m hm]
 
-end QOU.HyperbolicVolume.Angled
+end QOU.Core.HermitianCone
