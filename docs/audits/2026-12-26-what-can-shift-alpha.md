@@ -4,10 +4,14 @@ Issue #18438. Follows [the two-loop note](2026-12-23-two-loop-alpha-independence
 `QOU/Electromagnetism/CouplingShift.lean`, over any commutative ring, no `sorry`.
 No measured value is used. The paper's text is unchanged.
 
+**Every result here is given the added photon field (premise 1), which is conditional.** litlfred said on 2026-12-26, 21:55 UTC, that the
+photon should come out of the Breit–Wheeler γγ calculation or not at all. If the field is dropped, the algebra
+stays true but no longer speaks about `α`, and the three corrections then have no field to come from.
+
 ## Question
 
 The paper writes `1/α = T₀ + 2/(3π) + αH(1 − h²α) + cα²`, with `T₀ = q[9][10]`. The first term is given (α is defined
-as a normalised trace). Which of the other three follow from what is given?
+as a normalised trace). Which of the other three follow, given the added photon field?
 
 ## Premises
 
@@ -19,7 +23,7 @@ as a normalised trace). Which of the other three follow from what is given?
 
 ## Answer
 
-**None of the three follows from these premises. With them alone the strength is exactly the tree value.**
+**Given the added field, none of the three follows. With these premises alone the strength is exactly the tree value.**
 
 | Situation | What `1/α` becomes | Lean |
 |---|---|---|
