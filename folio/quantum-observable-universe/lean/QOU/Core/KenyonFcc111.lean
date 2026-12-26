@@ -111,7 +111,8 @@ theorem tri_cornerBalanced [NeZero n] : (tri n).CornerBalanced := by
         (if w = v then X i w else 0) - (if w = v - dir n i then X i w else 0) := by
       intro w
       simp only [PlaneGraph.sgnV, PlaneGraph.sgnF, tri, hX, eq_sub_iff_add_eq]
-      split_ifs <;> first | ring | (simp_all; done) | (subst_vars; simp_all) | omega
+      by_cases h₁ : w = v <;> by_cases h₂ : w + dir n i = v <;> by_cases h₃ : leftFace n (w, i) = f <;>
+        by_cases h₄ : rightFace n (w, i) = f <;> simp [h₁, h₂, h₃, h₄] <;> (try simp_all) <;> ring
     simp only [h1, sum_sub_distrib, sum_ite_eq', mem_univ, if_true]
   rw [Fintype.sum_prod_type_right, Fin.sum_univ_three, hsplit, hsplit, hsplit]
   have e1 : v - (1, 0) - (0, 1) = v - (1, 1) := by
@@ -119,7 +120,7 @@ theorem tri_cornerBalanced [NeZero n] : (tri n).CornerBalanced := by
   have e2 : v - (0, 1) - (1, 0) = v - (1, 1) := by
     ext <;> simp
   simp only [hX, dir, leftFace, rightFace, e1, e2]
-  ring
+  first | ring | (split_ifs <;> (try simp_all) <;> (try ring))
 
 /-! ### Kenyon's lemma on the layer -/
 

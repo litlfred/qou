@@ -2,6 +2,9 @@ import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison.SphereEquivEqOn
 import QOU.Transcendental.BraidKnotOctonion.CechSphereHemispheres
 import MathlibExt.CechGoodRefinement
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `CechSphereComparison`, step 7 of 7: `sphereEquiv_map`
 

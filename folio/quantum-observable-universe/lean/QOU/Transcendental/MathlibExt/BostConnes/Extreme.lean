@@ -71,7 +71,7 @@ theorem IsUnitState.apply_mul_eq_zero (hτ : IsUnitState τ) {k : Per} (hk : ∀
     (h : Per) : τ (h * k) = 0 := by
   obtain ⟨C, _, hC⟩ := Per.exists_bound h
   have := norm_le_of_le hτ.nonneg (h := h * k) (k := (C : ℂ) • k) fun x => by
-    rw [mul_apply, smul_apply, norm_mul, Complex.ofReal_mul]
+    rw [mul_apply, PerR.smul_apply, norm_mul, Complex.ofReal_mul]
     have e : ((‖k x‖ : ℝ) : ℂ) = k x := Complex.norm_of_nonneg' (hk x)
     rw [e]
     exact mul_le_mul_of_nonneg_right (Complex.real_le_real.2 (hC x)) (hk x)

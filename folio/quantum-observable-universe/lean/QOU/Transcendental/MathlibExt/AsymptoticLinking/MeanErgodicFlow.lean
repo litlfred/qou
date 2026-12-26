@@ -297,11 +297,12 @@ theorem tendsto_avg_nat [IsFiniteMeasure μ] (hf : Measurable f) (hC : ∀ x, |f
     intro n
     refine le_trans (le_of_eq ?_) (eLpNorm_le_eLpNorm_mul_rpow_measure_univ one_le_two
       ((Lp.aestronglyMeasurable _).sub (Lp.aestronglyMeasurable _)))
-    rw [eLpNorm_one_eq_lintegral_enorm]
+    rw [eLpNorm_one_eq_lintegral_enorm ((Lp.aestronglyMeasurable _).sub (Lp.aestronglyMeasurable _))]
     refine lintegral_congr_ae ?_
     filter_upwards [hav n] with x hx
     rw [Pi.sub_apply, hx]
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun _ => zero_le _) hbd
+    all_goals try exact (Lp.aestronglyMeasurable _).sub (Lp.aestronglyMeasurable _)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun _ => zero_le) hbd
   have hne : μ univ ^ (1 / (1 : ℝ≥0∞).toReal - 1 / (2 : ℝ≥0∞).toReal) ≠ ⊤ :=
     ENNReal.rpow_ne_top_of_nonneg (by norm_num) (measure_ne_top μ _)
   simpa using ENNReal.Tendsto.mul_const hlim (Or.inr hne)
@@ -330,7 +331,7 @@ theorem tendsto_avg_bdd {C : ℝ} (hf : Measurable f) (hC : ∀ x, |f x| ≤ C) 
   have hsum := hc.add hfl
   rw [add_zero] at hsum
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hsum
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [eventually_ge_atTop (1 : ℝ)] with T hT
   have hT0 : 0 < T := by linarith
   refine (n1_triangle (h := avg G (⌊T⌋₊ : ℝ) f) (aesm_avg G hf.aestronglyMeasurable hT0.le)
@@ -358,7 +359,7 @@ theorem exists_tendsto_avg (hf : Integrable f μ) :
       ENNReal.one_ne_top hε4
     have hhi : Integrable h μ := memLp_one_iff_integrable.1 hhm
     have hfh : n1 μ (fun x => f x - h x) < ε / 4 := by
-      rw [eLpNorm_one_eq_lintegral_enorm] at hh; exact hh
+      rw [eLpNorm_one_eq_lintegral_enorm (hf.aestronglyMeasurable.sub hhi.aestronglyMeasurable)] at hh; exact hh
     obtain ⟨C, hC⟩ := h.exists_forall_norm_le
     obtain ⟨P, hP, hlim⟩ := tendsto_avg_bdd G h.measurable hC
     obtain ⟨N, hN⟩ := eventually_atTop.1 (hlim.eventually (gt_mem_nhds (pos_iff_ne_zero.2 hε4)))
@@ -370,9 +371,9 @@ theorem exists_tendsto_avg (hf : Integrable f μ) :
         (aesm_avg G hhi.1 hT0.le)).trans_lt ?_
       exact ENNReal.add_lt_add ((n1_avg_sub_le G hf hhi hT0).trans_lt hfh)
         (hN _ (((le_max_left _ _).trans hT).trans (le_max_left _ _)))
-    rw [Lp.edist_toLp_toLp, eLpNorm_one_eq_lintegral_enorm]
+    rw [Lp.edist_toLp_toLp, eLpNorm_one_eq_lintegral_enorm ((hmem S).aestronglyMeasurable.sub (hmem T).aestronglyMeasurable)]
     change n1 μ (fun x => avg G (max S 1) f x - avg G (max T 1) f x) < ε
-    refine (n1_triangle (h := P) (hmem S).1 hP.1).trans_lt ?_
+    refine (n1_triangle (h := P) (hmem S).aestronglyMeasurable hP.aestronglyMeasurable).trans_lt ?_
     have h2 := key T hT
     rw [n1_sub_comm] at h2
     refine (ENNReal.add_lt_add (key S hS) h2).trans_le (le_of_eq ?_)
@@ -383,7 +384,7 @@ theorem exists_tendsto_avg (hf : Integrable f μ) :
   rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm'] at hP
   refine hP.congr' ?_
   filter_upwards [eventually_ge_atTop (1 : ℝ)] with T hT
-  rw [eLpNorm_one_eq_lintegral_enorm]
+  rw [eLpNorm_one_eq_lintegral_enorm ((Lp.aestronglyMeasurable _).sub (Lp.aestronglyMeasurable _))]
   refine lintegral_congr_ae ?_
   filter_upwards [(hmem T).coeFn_toLp] with x hx
   rw [Pi.sub_apply, hx, max_eq_left hT]
@@ -416,7 +417,7 @@ lemma tendsto_integral_of_n1 {ι : Type*} {l : Filter ι} {u : ι → Ω → ℝ
     (hP : Integrable P μ) (hu : ∀ᶠ i in l, Integrable (u i) μ)
     (h : Tendsto (fun i => n1 μ fun x => u i x - P x) l (𝓝 0)) :
     Tendsto (fun i => ∫ x, u i x ∂μ) l (𝓝 (∫ x, P x ∂μ)) :=
-  tendsto_integral_of_L1 P hP hu h
+  tendsto_integral_of_L1 P hP.aestronglyMeasurable hu h
 
 /-- **Two flow times.** For two measure-preserving flows on one finite measure space and
 integrable `f`, the double averages converge in `L¹` as both times tend to infinity
@@ -432,7 +433,7 @@ theorem exists_tendsto_avg₂ (H : MFlow μ) (hf : Integrable f μ) :
     have hs := (hPl.comp tendsto_snd).add (hQl.comp (tendsto_fst (f := atTop) (g := atTop)))
     rw [add_zero] at hs
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hs
-      (Eventually.of_forall fun _ => zero_le _) ?_
+      (Eventually.of_forall fun _ => zero_le) ?_
     filter_upwards [(eventually_gt_atTop (0 : ℝ)).prod_mk (eventually_gt_atTop (0 : ℝ))]
       with p hp
     refine (n1_triangle (h := avg G p.1 P)

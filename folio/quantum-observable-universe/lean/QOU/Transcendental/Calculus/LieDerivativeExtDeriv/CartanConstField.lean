@@ -1,5 +1,8 @@
 import QOU.Transcendental.Calculus.LieDerivativeExtDeriv.ToCECurryLeft
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `LieDerivativeExtDeriv`, step 9 of 9: `cartan_constField`
 

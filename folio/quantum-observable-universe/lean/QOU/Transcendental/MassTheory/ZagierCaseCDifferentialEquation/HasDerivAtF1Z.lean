@@ -36,7 +36,7 @@ theorem hasDerivAt_F1Z {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : HasDerivAt F1Z (F2Z
       have := (hasDerivAt_id x).const_mul (cF s t)
       unfold QF
       convert (hasDerivAt_const x ((1 + uF s t) ^ 2)).fun_sub this using 1
-      all_goals first | ring | simp | (funext y; simp)
+      all_goals first | rfl | ring | (funext y; simp) | simp
     have := (hasDerivAt_const x ((1 + uF s t) * cF s t)).div (hq.pow 2) (pow_ne_zero 2 hQ)
     unfold RxF RxxF
     convert this using 1

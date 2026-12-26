@@ -37,7 +37,7 @@ variable {R : Type*} [CommRing R]
 
 /-- The Euler derivation `X d/dX`. -/
 noncomputable def euler (R : Type*) [CommRing R] : Derivation R R⟦X⟧ R⟦X⟧ :=
-  (X : R⟦X⟧) • d⁄dX R
+  (X : R⟦X⟧) • d⁄dX (R := R)
 
 theorem euler_apply (F : R⟦X⟧) : euler R F = X * d⁄dX F := rfl
 

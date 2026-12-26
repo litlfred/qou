@@ -39,7 +39,7 @@ theorem logDeriv_prod_pow_sub_mul (u : ℂ → ℂ) (S : Finset ℂ) (m : ℂ �
   have hprodne : (∏ a ∈ S, (z - a) ^ (m a)) ≠ 0 := Finset.prod_ne_zero_iff.mpr hne
   have hprodd : DifferentiableAt ℂ (fun w : ℂ => ∏ a ∈ S, (w - a) ^ (m a)) z :=
     DifferentiableAt.fun_finset_prod (fun a ha => hd a ha)
-  erw [logDeriv_mul z hprodne hun hprodd hu]; rw [logDeriv_prod S _ z hne hd]
+  erw [logDeriv_mul z hprodne hun hprodd hu]; rw [← Finset.prod_fn, logDeriv_prod (s := S) (x := z) hne hd]
   congr 1
   refine Finset.sum_congr rfl fun a ha => ?_
   rw [logDeriv_fun_pow (by fun_prop : DifferentiableAt ℂ (fun w : ℂ => w - a) z)]

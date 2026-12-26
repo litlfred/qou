@@ -197,17 +197,17 @@ theorem strong_duality_of_closed [FiniteDimensional ℝ V] (c e : V) (g : ι →
     have hgz : ∀ i, 0 ≤ ⟪homVec e g n (Sum.inl i), z⟫_ℝ := fun i => hz (Sum.inl i)
     simp only [homVec, WithLp.prod_inner_apply] at h0 h1 h2 hgz ⊢
     simp at h0 h1 h2 hgz ⊢
-    have heq : ⟪e, z.1⟫_ℝ = z.2 * n := le_antisymm h2 h1
+    have heq : ⟪e, z.ofLp.1⟫_ℝ = z.ofLp.2 * n := le_antisymm h2 h1
     rcases h0.eq_or_lt with ht | ht
-    · -- recession direction: `x + z.1` is feasible
+    · -- recession direction: `x + z.ofLp.1` is feasible
       rw [← ht] at heq ⊢
-      have := hopt (x + z.1) (by rw [inner_add_right, hx1, heq]; ring)
+      have := hopt (x + z.ofLp.1) (by rw [inner_add_right, hx1, heq]; ring)
         (fun i => by rw [inner_add_right]; exact add_nonneg (hxg i) (hgz i))
       rw [inner_add_right] at this
       linarith
-    · -- `z.1 / t` is feasible
-      have hne : z.2 ≠ 0 := ht.ne'
-      have := hopt (z.2⁻¹ • z.1)
+    · -- `z.ofLp.1 / t` is feasible
+      have hne : z.ofLp.2 ≠ 0 := ht.ne'
+      have := hopt (z.ofLp.2⁻¹ • z.ofLp.1)
         (by rw [inner_smul_right, heq]; field_simp)
         (fun i => by rw [inner_smul_right]; exact mul_nonneg (inv_nonneg.mpr ht.le) (hgz i))
       rw [inner_smul_right] at this
@@ -266,19 +266,19 @@ theorem dual_of_lowerBound [FiniteDimensional ℝ V] (c e : V) (g : ι → V) (n
     have hgz : ∀ i, 0 ≤ ⟪homVec e g n (Sum.inl i), z⟫_ℝ := fun i => hz (Sum.inl i)
     simp only [homVec, WithLp.prod_inner_apply] at h0 h1 h2 hgz ⊢
     simp at h0 h1 h2 hgz ⊢
-    have heq : ⟪e, z.1⟫_ℝ = z.2 * n := le_antisymm h2 h1
+    have heq : ⟪e, z.ofLp.1⟫_ℝ = z.ofLp.2 * n := le_antisymm h2 h1
     rcases h0.eq_or_lt with ht | ht
-    · -- recession direction: `x + s • z.1` is feasible for every `s ≥ 0`
+    · -- recession direction: `x + s • z.ofLp.1` is feasible for every `s ≥ 0`
       rw [← ht] at heq ⊢
       rw [zero_mul]
       by_contra hneg
       push_neg at hneg
-      set d := ⟪c, z.1⟫_ℝ
+      set d := ⟪c, z.ofLp.1⟫_ℝ
       set s := (⟪c, x⟫_ℝ - β + 1) / (-d)
       have hs : 0 ≤ s := by
         have := hlow x hx1 hxg
         exact div_nonneg (by linarith) (by linarith)
-      have := hlow (x + s • z.1)
+      have := hlow (x + s • z.ofLp.1)
         (by rw [inner_add_right, inner_smul_right, hx1, heq]; ring)
         (fun i => by
           rw [inner_add_right, inner_smul_right]
@@ -288,8 +288,8 @@ theorem dual_of_lowerBound [FiniteDimensional ℝ V] (c e : V) (g : ι → V) (n
         have hd : d ≠ 0 := hneg.ne
         simp only [s]; field_simp
       linarith
-    · have hne : z.2 ≠ 0 := ht.ne'
-      have := hlow (z.2⁻¹ • z.1)
+    · have hne : z.ofLp.2 ≠ 0 := ht.ne'
+      have := hlow (z.ofLp.2⁻¹ • z.ofLp.1)
         (by rw [inner_smul_right, heq]; field_simp)
         (fun i => by rw [inner_smul_right]; exact mul_nonneg (inv_nonneg.mpr ht.le) (hgz i))
       rw [inner_smul_right] at this

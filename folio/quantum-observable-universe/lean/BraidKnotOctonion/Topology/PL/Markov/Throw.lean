@@ -154,7 +154,7 @@ theorem fan_wing (hab : turn a b < 0) : ∀ {l κ}, κ ≤ 1 → FanOK b (pt a b
           simp only [penB, pt, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
           ring
       refine ⟨finite_singleton _, ?_, fun z hz => ?_, fun z hz => ⟨_, rfl, ?_⟩⟩
-      · exact (Set.Finite.isCompact_convexHull (by simp)).isClosed
+      · exact (Set.Finite.isCompact_convexHull (𝕜 := ℝ) (by simp)).isClosed
       · obtain ⟨γ, g1, -, g3⟩ := val z hz
         rw [g3]; exact mul_nonneg g1 hB.le
       · obtain ⟨γ, g1, g2, g3⟩ := val z hz
@@ -220,7 +220,7 @@ lemma clear_edge (hab : (a, b) ∈ L.dedges) (h0 : turn a b ≠ 0)
   · obtain ⟨d₀, h⟩ := segment_free ht hpe
     refine ⟨d₀, fun d₁ hd => clear_of_disjoint ?_ (h d₁ hd)⟩
     rw [← convexHull_pair]
-    exact (Set.Finite.isCompact_convexHull (by simp)).isClosed
+    exact (Set.Finite.isCompact_convexHull (𝕜 := ℝ) (by simp)).isClosed
 
 /-- No edge of the link has turn `0`. -/
 def NoFlat (L : PolygonalLink ℝ (Fin 3 → ℝ)) : Prop := ∀ e ∈ L.dedges, turn e.1 e.2 ≠ 0
@@ -344,7 +344,7 @@ theorem leaves_triangle (h0 : turn a b ≠ 0) (hF : Frame ℝ a' b' x)
       (p = a' ∨ p = b') ∧ convexHull ℝ {a', b', x} ∩ segment ℝ a b ⊆ {p}) :
     Leaves (convexHull ℝ {a', b', x}) a b := by
   intro p hp
-  have hcomp := (Set.toFinite {a', b', x}).isCompact_convexHull
+  have hcomp := (Set.toFinite {a', b', x}).isCompact_convexHull (𝕜 := ℝ)
   by_cases hpT : p ∈ convexHull ℝ {a', b', x}
   · obtain ⟨h1, h2⟩ := h p hp hpT
     obtain ⟨u₁, u₂, hF', e⟩ : ∃ u₁ u₂, Frame ℝ p u₁ u₂ ∧

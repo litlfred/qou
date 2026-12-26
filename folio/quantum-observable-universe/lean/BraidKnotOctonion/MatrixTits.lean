@@ -151,7 +151,7 @@ theorem expAt_F [Algebra ℚ R] {a b c : Fin (m + 1)} (hab : a ≠ b) {p : Fin (
       rw [if_neg hab, add_zero, Module.End.mul_apply, Module.End.mul_apply] at e
       rw [Module.End.mul_apply, Module.End.mul_apply]
       first | simp only [LinearMap.neg_apply, map_neg, e] | exact e | simpa using e | (simp only [Module.End.neg_apply, LinearMap.neg_apply, map_neg] at e ⊢; exact e)
-    · first | simp | (rw [neg_zero, mul_zero, zero_mul]) | (erw [neg_zero, mul_zero, zero_mul]) | rfl)
+    · first | simp | (ext v; simp) | exact ((Commute.zero_right _).neg_right).eq | (erw [neg_zero, mul_zero, zero_mul]) | rfl)
 
 /-- **The Tits lift of a transposition.** The three series are finite sums on every monomial. -/
 theorem tits_mon [Algebra ℚ R] {a b : Fin (m + 1)} (hab : a ≠ b) (M : Exps m n) :

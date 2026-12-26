@@ -7,6 +7,9 @@ import Mathlib.Algebra.RingQuot
 import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Data.ZMod.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.BraidsAndKnots.BarrettWestburyBorel — a Hopf algebra whose two traces differ
 

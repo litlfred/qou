@@ -32,7 +32,7 @@ theorem hasDerivAt_rayInt_base (hb : (I * b ^ 3).re < 0) (z s : ℝ) :
   · refine (h.2.const_mul b).congr_deriv ?_
     have r := rayInt_two hb (-(I * s)) z
     have i2 := integrableOn_ray hb le_rfl (-(I * s)) z
-    have i0 := integrableOn_ray hb (zero_le 2) (-(I * s)) z
+    have i0 := integrableOn_ray hb zero_le_two (-(I * s)) z
     rw [integral_add i2 (i0.const_mul (z : ℂ)), integral_const_mul]
     change b * (rayInt b 2 (-(I * s)) z + z * rayInt b 0 (-(I * s)) z) = _
     linear_combination -I * r + b * (rayInt b 2 (-(I * s)) z + z * rayInt b 0 (-(I * s)) z) * I_sq

@@ -360,7 +360,8 @@ theorem χR_injective : Function.Injective (χR x hx) := by
     rcases mul_eq_zero.1 hr with h | h
     · exact h
     · exact absurd h (Units.ne_zero _)
-  rw [evL_injective x hx (ha.trans (map_zero _).symm), IsLocalization.mk'_zero]
+  rw [evL_injective x hx (ha.trans (map_zero _).symm)]
+  first | rw [IsLocalization.mk'_zero] | (dsimp only; rw [IsLocalization.mk'_zero]) | simp
 
 /-- **Its extension to the fraction field.** -/
 noncomputable def χK : K →+* F := IsFractionRing.lift (χR_injective x hx)

@@ -37,7 +37,7 @@ theorem eq_zero_of_inner {q : ℝ} (hq : 0 < q) (k : ℕ) {y : L2}
       (fun r => expPoly q (X ^ k) r * L (y r)) =ᵐ[volume.restrict (Ioi 0)] 0 := by
     intro L hL
     have hLm : AEStronglyMeasurable (fun r => L (y r)) (volume.restrict (Ioi 0)) :=
-      L.continuous.comp_aestronglyMeasurable hy.1
+      L.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable y)
     refine MomentDeterminacy.ae_eq_zero_of_moments (δ := q / 2) (half_pos hq)
       ((expPoly_continuous q _).aestronglyMeasurable.mul hLm) ?_ fun n => ?_
     · have h2 : MemLp (fun r => L (y r)) 2 (volume.restrict (Ioi 0)) := L.comp_memLp' hy

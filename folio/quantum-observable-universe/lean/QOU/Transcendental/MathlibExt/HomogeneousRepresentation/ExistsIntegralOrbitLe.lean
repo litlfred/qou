@@ -92,9 +92,10 @@ theorem exists_integral_orbit_le [IsFiniteMeasure ν] [IsFiniteMeasureOnCompacts
   have h₂ : ∫⁻ a in K, ‖F (a • y₀)‖ₑ ∂l ≤ C * D * ‖F‖ₑ := by
     refine (h _ hF.enorm).trans ?_
     rw [mul_assoc]
-    gcongr C * ?_
+    refine mul_le_mul_right ?_ C
     rw [← eLpNorm_one_eq_lintegral_enorm, Lp.enorm_def, mul_comm]
     exact eLpNorm_le_eLpNorm_mul_rpow_measure_univ Fact.out hF.aestronglyMeasurable
+    all_goals try exact hF.aestronglyMeasurable
   have hm : AEStronglyMeasurable (fun a => F (a • y₀)) (l.restrict K) :=
     (hF.comp_measurable (continuous_id.smul continuous_const).measurable).aestronglyMeasurable
   have hfin : C * D * ‖F‖ₑ ≠ ∞ := ENNReal.mul_ne_top (ENNReal.mul_ne_top hC hD) enorm_ne_top

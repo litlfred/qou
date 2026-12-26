@@ -121,6 +121,16 @@ private lemma coord_of_mem_segment {p q x : Fin 3 → 𝕜} (hx : x ∈ segment 
   obtain rfl : a = 1 - b := by linarith
   simp
 
+private lemma hopfP_next_v0 : (hopfP 𝕜).v ((hopfP 𝕜).next ⟨0, by change _ < 2 + 1; omega⟩) = ![4, 0, 0] := by
+  have : (hopfP 𝕜).next ⟨0, by change _ < 2 + 1; omega⟩ = ⟨1, by change _ < 2 + 1; omega⟩ := by first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfP])
+  rw [this]; rfl
+private lemma hopfP_next_v1 : (hopfP 𝕜).v ((hopfP 𝕜).next ⟨1, by change _ < 2 + 1; omega⟩) = ![0, 4, 0] := by
+  have : (hopfP 𝕜).next ⟨1, by change _ < 2 + 1; omega⟩ = ⟨2, by change _ < 2 + 1; omega⟩ := by first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfP])
+  rw [this]; rfl
+private lemma hopfP_next_v2 : (hopfP 𝕜).v ((hopfP 𝕜).next ⟨2, by change _ < 2 + 1; omega⟩) = ![0, 0, 0] := by
+  have : (hopfP 𝕜).next ⟨2, by change _ < 2 + 1; omega⟩ = ⟨0, by change _ < 2 + 1; omega⟩ := by first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfP])
+  rw [this]; rfl
+
 theorem hopfP_isSimple : (hopfP 𝕜).IsSimple := by
   refine ⟨?_, fun i j hij => ?_⟩
   · intro i j hij
@@ -135,7 +145,8 @@ theorem hopfP_isSimple : (hopfP 𝕜).IsSimple := by
   · ext x
     simp only [Set.mem_inter_iff]
     fin_cases i <;> fin_cases j <;> simp only [ne_eq, not_true_eq_false] at hij <;>
-      simp [Polygon.next, Polygon.edge, hopfP, finRotate_apply] <;>
+      simp only [Polygon.edge, hopfP_next_v0, hopfP_next_v1, hopfP_next_v2] <;>
+      simp [hopfP] <;>
       (constructor
        · rintro ⟨h1, h2⟩
          try simp only [finRotate_three_add] at h1 h2

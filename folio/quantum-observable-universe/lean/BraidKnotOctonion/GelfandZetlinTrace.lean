@@ -44,6 +44,7 @@ noncomputable instance (μ : YoungDiagram) : Fintype (SYT μ) := Fintype.ofFinit
 noncomputable def contentVec {μ : YoungDiagram} (T : SYT μ) (s : ℕ) : ℤ :=
   cellContent (cellOf T (s + 1))
 
+set_option maxHeartbeats 800000 in
 /-- The Gelfand–Zetlin basis of a Specht module. -/
 theorem exists_basis (μ : YoungDiagram) :
     ∃ b : Basis (SYT μ) k (SpechtSubmodule (k := k) μ),
@@ -79,7 +80,7 @@ theorem exists_basis (μ : YoungDiagram) :
     refine Fintype.card_pos_iff.1 ?_
     rw [hcard]
     haveI := spechtSubmodule_nontrivial (k := k) μ
-    exact finrank_pos
+    exact Module.finrank_pos (R := k) (M := SpechtSubmodule (k := k) μ)
   refine ⟨basisOfLinearIndependentOfCardEqFinrank hli hcard, fun T s => ?_⟩
   rw [coe_basisOfLinearIndependentOfCardEqFinrank]
   exact hv T s

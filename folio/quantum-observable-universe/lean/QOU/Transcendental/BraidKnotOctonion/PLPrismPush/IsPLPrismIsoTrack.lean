@@ -41,6 +41,7 @@ theorem isPL_prismIso_track (m : E) :
       ((IsPL.snd ℝ).sub (IsPL.const ℝ m))
   have h := (IsPL.const ℝ m).add ((IsPL.snd ℝ).comp (hpush.comp hin))
   convert h using 1
+  first | rfl | (funext p; rfl) | (funext p; simp [prismIso])
 
 end Prism
 

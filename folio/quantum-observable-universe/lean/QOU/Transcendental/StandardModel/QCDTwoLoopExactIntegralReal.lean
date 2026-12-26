@@ -85,7 +85,7 @@ theorem qcdTwoLoopExactPotential_integrated {r β₀ : ℝ} (hr : 0 < r) (u : �
     have h1 := (qcdTwoLoopExactPotential_hasDerivAt hr (hu t)).comp t (hode t)
     have h2 := h1.sub ((hasDerivAt_id t).const_mul β₀)
     convert h2 using 1
-    all_goals try (funext s; simp [Function.comp_def])
+    all_goals try (first | rfl | (funext s; rfl))
     have hut : u t ≠ 0 := (hu t).ne'
     have hur : u t + r ≠ 0 := (add_pos (hu t) hr).ne'
     field_simp

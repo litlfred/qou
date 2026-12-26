@@ -54,7 +54,7 @@ theorem dePoissonization :
     intro F h0 h1 α
     have hexp : HasSum (fun n : ℕ => |α| ^ n / n.factorial) (Real.exp |α|) := by
       rw [Real.exp_eq_exp_ℝ]
-      exact NormedSpace.expSeries_div_hasSum_exp ℝ |α|
+      exact NormedSpace.expSeries_div_hasSum_exp |α|
     have hbig := hexp.mul_left (Real.exp (-α))
     have hle : ∀ n, |poissonWeight α n * F n| ≤ Real.exp (-α) * (|α| ^ n / n.factorial) := by
       intro n

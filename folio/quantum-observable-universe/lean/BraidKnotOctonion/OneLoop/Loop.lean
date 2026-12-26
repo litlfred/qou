@@ -81,7 +81,7 @@ theorem diff_turns (h : G.WellFormed) {d : Side n} (hd : d.2.1 ≠ d.2.2) (w : L
       ((if e = run G d w then 1 else 0) - if e = d then 1 else 0) +
         ((if cross G e = run G d w then 1 else 0) - if cross G e = d then 1 else 0) := by
   induction w generalizing d with
-  | nil => simp [diff, turns, run]; try (split_ifs <;> simp)
+  | nil => simp [diff, turns, run]; try (by_cases h1 : e = d <;> by_cases h2 : cross G e = d <;> simp [h1, h2])
   | cons b w ih =>
     have h1 := ih (step_ne h b hd)
     have h2 : ∀ e, diff (turns G d (b :: w)) e =

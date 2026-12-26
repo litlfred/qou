@@ -40,7 +40,7 @@ theorem transcendental_exp {α : ℂ} (hα : IsAlgebraic ℚ α) (hα0 : α ≠ 
   let P := minpoly ℚ α
   have hP : P ≠ 0 := minpoly.ne_zero hα.isIntegral
   let L := adjoin ℚ (P.rootSet ℂ)
-  haveI : P.IsSplittingField ℚ L := adjoin_rootSet_isSplittingField (IsAlgClosed.splits_codomain P)
+  haveI : P.IsSplittingField ℚ L := adjoin_rootSet_isSplittingField (IsAlgClosed.splits _)
   haveI : FiniteDimensional ℚ L := IsSplittingField.finiteDimensional L P
   haveI : IsGalois ℚ L :=
     IsGalois.of_separable_splitting_field (p := P) (minpoly.irreducible hα.isIntegral).separable

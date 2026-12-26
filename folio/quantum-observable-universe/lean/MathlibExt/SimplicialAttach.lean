@@ -54,7 +54,7 @@ theorem map_epi_notMem {n : ℕ} (τ : ⦋n⦌ ⟶ ⦋m⦌) [Epi τ] (a : F _⦋
   intro e
   have := isSplitEpi_of_epi τ
   refine h.disjoint (F.map (section_ τ).op a) ?_
-  rw [FunctorToTypes.naturality, e, ← Functor.map_comp_apply, ← op_comp, IsSplitEpi.id]
+  rw [NatTrans.naturality_apply, e, ← Functor.map_comp_apply, ← op_comp, IsSplitEpi.id]
   simp
 
 include h' h w hq in
@@ -62,7 +62,7 @@ theorem relIso_chains :
     RelIso ((chains k).map f') ((chains k).map f) ((chains k).map p) ((chains k).map q)
       (by rw [← Functor.map_comp, w, Functor.map_comp]) := by
   have im {n : ℕ} (τ : ⦋n⦌ ⟶ ⦋m⦌) : q.app _ (K'.map τ.op y') = K.map τ.op y := by
-    rw [FunctorToTypes.naturality, hq]
+    rw [NatTrans.naturality_apply, hq]
   have pre (n : ℕ) (x : K' _⦋n⦌) (b) (hb : q.app _ x = f.app _ b) : ∃ a, f'.app _ a = x := by
     rcases h'.cover n x with ha | ⟨τ, _, rfl⟩
     · exact ha
@@ -172,7 +172,7 @@ theorem IsAttach.exists_app_boundary {F : SSet.{u}} {f : F ⟶ K} {y : K _⦋m�
   obtain ⟨θ, rfl⟩ := stdSimplex.objEquiv.symm.surjective x
   obtain ⟨a, ha⟩ := A.boundary n θ fun h' => hx ((epi_iff_surjective_asOrderHom θ).mp h')
   refine ⟨a, ha.trans ?_⟩
-  rw [← hq, ← FunctorToTypes.naturality]
+  rw [← hq, ← NatTrans.naturality_apply]
   exact congrArg (q.app _) (map_topSimplex θ)
 
 /-- The simplices that do not have `y` as a face. -/
@@ -314,8 +314,8 @@ theorem IsAttach.exists_boundary_map {F : SSet.{u}} {f : F ⟶ K} {y : K _⦋m�
   choose g hg using fun (n : SimplexCategoryᵒᵖ) (x : (SSet.boundary.{u} m : SSet.{u}).obj n) =>
     A.exists_app_boundary _ hq (n := n.unop.len) x
   refine ⟨{ app := g, naturality := fun n l φ => funext fun x => inj l ?_ }, ?_⟩
-  · refine (hg l _).trans (Eq.trans ?_ (FunctorToTypes.naturality _ _ f φ (g n x)).symm)
-    exact (FunctorToTypes.naturality _ _ (yonedaEquiv.symm y) φ x.1).trans
+  · refine (hg l _).trans (Eq.trans ?_ (NatTrans.naturality_apply _ _ f φ (g n x)).symm)
+    exact (NatTrans.naturality_apply _ _ (yonedaEquiv.symm y) φ x.1).trans
       (congrArg (K.map φ) (hg n x).symm)
   · exact NatTrans.ext (funext fun n => funext fun x => (hg n x).symm)
 

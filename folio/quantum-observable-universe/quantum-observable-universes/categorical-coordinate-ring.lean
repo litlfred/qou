@@ -128,14 +128,15 @@ theorem categorical_coordinate_ring_universal
     show (Polynomial.aeval iS) (Polynomial.X ^ 2 + 1) = 0
     rw [map_add, map_pow, Polynomial.aeval_X, map_one, hiS]; ring
   have halg : (algebraMap (LaurentR R) S) = f₁.toRingHom := rfl
-  let ψlift : AdjoinRoot (iPoly R) →ₐ[LaurentR R] S := AdjoinRoot.liftHom (iPoly R) iS haeval
+  let ψlift : AdjoinRoot (iPoly R) →ₐ[LaurentR R] S := AdjoinRoot.liftAlgHom (iPoly R) (Algebra.ofId (LaurentR R) S) iS
+    (by first | exact haeval | simpa [Polynomial.aeval_def] using haeval)
   let φ : CategoricalCoordinateRing R →ₐ[R] S := ψlift.restrictScalars R
   have hφq : φ (q_coord R) = (qS : S) := by
     show ψlift (algebraMap (LaurentR R) (CategoricalCoordinateRing R) (T 1)) = qS
     rw [AlgHom.commutes]; rw [halg]; exact hf1
   have hφi : φ (i_coord R) = iS := by
-    show AdjoinRoot.liftHom (iPoly R) iS haeval (AdjoinRoot.root (iPoly R)) = iS
-    exact AdjoinRoot.liftHom_root (f := iPoly R) (hfx := haeval)
+    show ψlift (AdjoinRoot.root (iPoly R)) = iS
+    exact AdjoinRoot.liftAlgHom_root _ _ _ _
   refine ⟨φ, ⟨hφq, hφi⟩, ?_⟩
   rintro ψ ⟨hψq, hψi⟩
   -- `ψ ∘ (algebraMap LaurentR CCR) = f₁`, as `R`-alg homs `LaurentR R → S`.
@@ -144,6 +145,7 @@ theorem categorical_coordinate_ring_universal
     apply MonoidHom.ext_mint
     show ψ (algebraMap (LaurentR R) (CategoricalCoordinateRing R) (T 1)) = f₁ (T 1)
     rw [hf1]; exact hψq
+    all_goals exact Subsingleton.elim _ _
   have hcommx : ∀ x : LaurentR R, ψ (algebraMap (LaurentR R) (CategoricalCoordinateRing R) x) = f₁ x :=
     fun x => DFunLike.congr_fun hcomm x
   -- View `ψ` as a `LaurentR R`-algebra hom, then apply `AdjoinRoot.algHom_ext`.
@@ -155,7 +157,7 @@ theorem categorical_coordinate_ring_universal
   have hψ'lift : ψ' = ψlift := by
     apply AdjoinRoot.algHom_ext
     have h2 : ψlift (AdjoinRoot.root (iPoly R)) = iS :=
-      AdjoinRoot.liftHom_root (f := iPoly R) (hfx := haeval)
+      AdjoinRoot.liftAlgHom_root _ _ _ _
     rw [h2]; exact hψi
   apply AlgHom.ext
   intro x

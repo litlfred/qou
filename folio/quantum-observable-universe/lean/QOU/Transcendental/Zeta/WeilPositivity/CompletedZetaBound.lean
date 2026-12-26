@@ -21,7 +21,7 @@ theorem completedZeta₀_bound : ∃ A C : ℝ, 0 < C ∧ 0 ≤ A ∧ ∀ s : �
     ‖completedRiemannZeta₀ s‖ ≤ A * Real.exp (C * ‖s‖ ^ 2) := by
   obtain ⟨p, hp, ho⟩ := zetaKernel_isBigO
   have hi := integrableOn_exp_mul (c := p / 2) (half_lt_self hp)
-    ((hurwitzEvenFEPair 0).toStrongFEPair.hasMellin 0).1 ho
+    ((hurwitzEvenFEPair 0).isStrongFEPair_toStrongFEPair.hasMellin 0).1 ho
   have hI := setIntegral_nonneg (μ := volume)
     (f := fun t : ℝ => Real.exp (p / 2 * t) * (t⁻¹ * ‖(hurwitzEvenFEPair 0).f_modif t‖))
     measurableSet_Ioi fun t (ht : 0 < t) => by positivity

@@ -279,7 +279,7 @@ theorem exact_fibre : (KanPi.map p x n).ker = (fibreMap p x n).range := by
     · rw [if_neg h₁, h j hj h₁]
       split_ifs with h2
       · first | rfl | (rw [if_pos h2]; rfl) | simp [h2]
-      · first | rfl | (rw [if_neg h2]; rfl) | (simp [h2]; done) | (erw [one_val]; rfl) | (simp [one_val]; rfl) | (rw [Subtype.ext_iff] at *; simp [one_val, h2]) | (simp [one_val, pt, h2])
+      · first | rfl | (rw [if_neg h2]; rfl) | (simp [h2]; done) | (simp [h2, fibreVertex]; done) | (simp [h2]; rfl) | (simp [h2]; simp [fibreVertex]; done) | (simp [h2]; exact congrArg _ rfl) | (erw [Sphere.one_val]; rfl) | (simp [Sphere.one_val]; rfl) | (simp [Sphere.one_val, pt, h2]) | (simp [Sphere.one_val, pt, h2]; rfl)
   · rintro ⟨b, rfl⟩
     obtain ⟨b, rfl⟩ := KanPi.mk_surjective b
     exact congrArg KanPi.mk (Subtype.ext (mem_fibre.mp b.1.2))

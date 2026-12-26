@@ -50,7 +50,7 @@ theorem exists_metric (a : ∀ x, V x →L[ℝ] ℝ) (R : ∀ x, V x) (haR : ∀
       · exact add_pos_of_pos_of_nonneg (mul_pos hp (h2 v hv)) (mul_nonneg hq (h2' v hv).le)
     · simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul, h3, h3']
       rw [← add_mul, hpq, one_mul]
-  obtain ⟨s, hs⟩ := exists_contMDiffOn_section_forall_mem_convex_of_local (n := (⊤ : ℕ∞)) I
+  obtain ⟨s, hs⟩ := exists_contMDiffSection_forall_mem_convex_of_local (n := (⊤ : ℕ∞)) (I := I)
     (F_fiber := F →L[ℝ] F →L[ℝ] ℝ) (fun x => V x →L[ℝ] V x →L[ℝ] ℝ) t ht (fun x₀ => by
       set e := trivializationAt F V x₀ with he
       let P : M → (F →L[ℝ] ℝ) × F := fun y => ((a y).comp (e.symmL ℝ y), e.continuousLinearMapAt ℝ y (R y))

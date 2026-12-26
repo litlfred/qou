@@ -72,7 +72,7 @@ theorem logGamma_distribution : OddDistribution.IsDistribution (logGamma (N := N
       Complex.ofReal_cpow hpr.le, ← Complex.Gamma_ofReal]
     exact h1
   have hlog := congrArg Real.log hmul
-  rw [Real.log_prod _ _ hG, Real.log_mul (by positivity) (Real.Gamma_pos_of_pos (by positivity)).ne',
+  rw [Real.log_prod hG, Real.log_mul (by positivity) (Real.Gamma_pos_of_pos (by positivity)).ne',
     Real.log_mul (by positivity) (by positivity), Real.log_rpow (by positivity), Real.log_rpow hpr,
     Real.log_mul two_ne_zero Real.pi_ne_zero] at hlog
   have hg : (∑ k ∈ range p, (k : ℝ)) = p * (p - 1) / 2 := by

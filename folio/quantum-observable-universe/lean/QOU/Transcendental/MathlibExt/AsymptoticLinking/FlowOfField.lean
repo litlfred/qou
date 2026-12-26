@@ -1,6 +1,7 @@
 import QOU.Transcendental.FluidDynamics.KhesinHelicityR3.GaugeInvariance
 import Mathlib.Analysis.ODE.PicardLindelof
 import Mathlib.Analysis.ODE.Gronwall
+import Mathlib.Analysis.ODE.ExistUnique
 
 /-!
 # The flow of a bounded Lipschitz field

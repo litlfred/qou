@@ -36,7 +36,7 @@ theorem exists_dbarIn_eq (e : OpenPartialHomeomorph M ℂ) {K O : Set M} (hK : I
   have hK1 : IsCompact (e '' K) := hK.image_of_continuousOn (e.continuousOn.mono (hKO.trans hOe))
   have hO1 : IsOpen (e '' O) := e.isOpen_image_of_subset_source hO hOe
   obtain ⟨C, hC, hKC, hCO⟩ := exists_compact_between hK1 hO1 (image_mono hKO)
-  obtain ⟨χ, hχ, -, h0, h1⟩ := exists_msmooth_zero_iff_one_iff_of_isClosed 𝓘(ℝ, ℂ)
+  obtain ⟨χ, hχ, -, h0, h1⟩ := exists_contMDiff_zero_iff_one_iff_of_isClosed (I := 𝓘(ℝ, ℂ)) (n := ⊤)
     (isOpen_interior (s := C)).isClosed_compl hK1.isClosed
     (disjoint_compl_left_iff_subset.mpr hKC)
   have hχ' : ContDiff ℝ 1 χ := hχ.contDiff.of_le (by exact_mod_cast le_top)

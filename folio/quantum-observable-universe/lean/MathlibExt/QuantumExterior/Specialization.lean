@@ -87,8 +87,8 @@ noncomputable def baseChange : S ⊗[R] QExt q n m ≃ₐ[S] QExt (unitMap S q) 
       (lift (isQExt_gen (q := unitMap S q) (n := n) (m := m)).restrict)
       fun s a => Algebra.commutes s _)
     (lift (isQExt_tensor S q))
-    (algHom_ext fun i j => by first | simp [Algebra.TensorProduct.lift_tmul] | (erw [Algebra.TensorProduct.lift_tmul]; simp) | (erw [Algebra.TensorProduct.lift_tmul, map_one, one_mul]; simp))
-    (Algebra.TensorProduct.ext (Subsingleton.elim _ _) (algHom_ext fun i j => by first | simp [Algebra.TensorProduct.lift_tmul] | (erw [Algebra.TensorProduct.lift_tmul]; simp) | (erw [Algebra.TensorProduct.lift_tmul, map_one, one_mul]; simp)))
+    (algHom_ext fun i j => by first | (change Algebra.ofId S _ 1 * _ = _; simp) | (change lift _ (Algebra.ofId S _ 1 * _) = _; simp) | (change _ = Algebra.TensorProduct.lift _ _ _ (Algebra.ofId S _ 1 * _); simp) | simp [Algebra.TensorProduct.lift_tmul] | (refine (Algebra.TensorProduct.lift_tmul _ _ _ _ _).trans ?_; simp) | (rw [Algebra.TensorProduct.lift_tmul]; simp) | (simp only [Algebra.TensorProduct.lift_tmul, map_one, one_mul]; simp))
+    (Algebra.TensorProduct.ext (Subsingleton.elim _ _) (algHom_ext fun i j => by first | (change Algebra.ofId S _ 1 * _ = _; simp) | (change lift _ (Algebra.ofId S _ 1 * _) = _; simp) | (change _ = Algebra.TensorProduct.lift _ _ _ (Algebra.ofId S _ 1 * _); simp) | simp [Algebra.TensorProduct.lift_tmul] | (refine (Algebra.TensorProduct.lift_tmul _ _ _ _ _).trans ?_; simp) | (rw [Algebra.TensorProduct.lift_tmul]; simp) | (simp only [Algebra.TensorProduct.lift_tmul, map_one, one_mul]; simp)))
 
 theorem baseChange_symm_gen (i : Fin n) (j : Fin m) :
     (baseChange n m S q).symm (gen (unitMap S q) i j) = (1 : S) ⊗ₜ[R] gen q i j :=

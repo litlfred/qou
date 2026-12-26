@@ -1,6 +1,9 @@
 import BraidKnotOctonion.QuantumGLHWBranching
 import BraidKnotOctonion.QuantumGLCommutantEnd
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Representations in coordinates, and direct summands
 
@@ -49,7 +52,7 @@ theorem ext2_apply (f : (B → R) →ₗ[R] (B' → R)) (v : A × B → R) (a : 
 theorem apply_eq_sum_basis [Fintype A] (f : (A → R) →ₗ[R] (A' → R)) (u : A → R) (a' : A') :
     f u a' = ∑ a, u a * f (Pi.basisFun R A a) a' := by
   conv_lhs => rw [← (Pi.basisFun R A).sum_repr u]
-  rw [map_sum, sum_apply]
+  rw [map_sum, Finset.sum_apply]
   exact sum_congr rfl fun a _ => by rw [map_smul, Pi.smul_apply, smul_eq_mul, Pi.basisFun_repr]
 
 /-- Operators on different factors commute. -/
@@ -61,9 +64,9 @@ theorem ext1_ext2 [Finite A] (f : (A → R) →ₗ[R] (A' → R)) (g : (B → R)
   rw [ext1_apply, ext2_apply, h]
   have h2 : (fun b => ext1 B f v (a', b)) = ∑ a, f (Pi.basisFun R A a) a' • fun b => v (a, b) := by
     funext b
-    rw [ext1_apply, h, sum_apply]
+    rw [ext1_apply, h, Finset.sum_apply]
     exact sum_congr rfl fun a _ => mul_comm _ _
-  rw [h2, map_sum, sum_apply]
+  rw [h2, map_sum, Finset.sum_apply]
   refine sum_congr rfl fun a _ => ?_
   rw [map_smul, Pi.smul_apply, smul_eq_mul, mul_comm, ext2_apply]
 
@@ -258,12 +261,12 @@ theorem unitEnd_apply (i j : Fin d) (v : Fin d → R) (x : Fin d) : unitEnd R i 
 theorem raiseOp_eq (q qi : R) {n : ℕ} (i j : Fin d) :
     raiseOp (n := n) q qi i j = siteOp (unitEnd R i j).toMatrix' (kap q qi i j) := by
   rw [raiseOp]; congr 1; ext x y
-  simp [LinearMap.toMatrix'_apply, unitEnd_apply, single_apply', ite_and, eq_comm]
+  simp [LinearMap.toMatrix'_apply, unitEnd_apply, single_apply', ite_and, eq_comm, Pi.single_apply]
 
 theorem lowerOp_eq (q qi : R) {n : ℕ} (i j : Fin d) :
     lowerOp (n := n) q qi i j = siteOp (unitEnd R j i).toMatrix' (kap q qi i j) := by
   rw [lowerOp]; congr 1; ext x y
-  simp [LinearMap.toMatrix'_apply, unitEnd_apply, single_apply', ite_and, eq_comm]
+  simp [LinearMap.toMatrix'_apply, unitEnd_apply, single_apply', ite_and, eq_comm, Pi.single_apply]
 
 /-- `Δ⁽ⁿ⁾(f)` on words, one letter at a time. -/
 theorem siteOp_snoc {n : ℕ} (f : Module.End R (Fin d → R)) (w : Fin d → R) (v : Tensor R d (n + 1))

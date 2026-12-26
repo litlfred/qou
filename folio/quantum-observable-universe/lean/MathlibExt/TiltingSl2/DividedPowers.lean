@@ -4,6 +4,9 @@ import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Algebra.RingQuot
 import Mathlib.LinearAlgebra.Prod
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Divided powers of `U_q(sl₂)` over a commutative ring
 
@@ -265,12 +268,12 @@ noncomputable def DP.univ : DP q (U q) where
   F k := U.gen q (.F k)
   K := U.gen q .K
   Ki := U.gen q .Ki
-  P_mul μ := by first | exact U.rel q (.P_mul μ) | simpa [map_mul, Function.comp_def] using U.rel q (.P_mul μ) | (convert U.rel q (.P_mul μ) using 2 <;> simp [map_mul, Function.comp_def])
-  P_ne μ ν h := by first | exact U.rel q (.P_ne μ ν h) | simpa [map_mul, map_zero, Function.comp_def] using U.rel q (.P_ne μ ν h) | (convert U.rel q (.P_ne μ ν h) using 2 <;> simp [map_mul, map_zero, Function.comp_def])
-  E_zero := by first | exact U.rel q .E_zero | simpa [map_one, Function.comp_def] using U.rel q .E_zero | (convert U.rel q .E_zero using 2 <;> simp [map_one, Function.comp_def])
-  F_zero := by simpa only [map_one] using U.rel q .F_zero
-  E_neg k h := by simpa only [map_zero] using U.rel q (.E_neg k h)
-  F_neg k h := by simpa only [map_zero] using U.rel q (.F_neg k h)
+  P_mul μ := by first | exact U.rel q (.P_mul μ) | simpa [map_mul, Function.comp_def] using U.rel q (.P_mul μ) | (have h := U.rel q (.P_mul μ); simp only [map_mul, map_one, map_zero, map_add, map_sub, map_pow, map_neg] at h; exact h) | (have h := U.rel q (.P_mul μ); erw [map_mul, map_mul] at h; exact h) | (have h := U.rel q (.P_mul μ); erw [map_mul] at h; exact h)
+  P_ne μ ν h := by first | exact U.rel q (.P_ne μ ν h) | simpa [map_mul, map_zero, Function.comp_def] using U.rel q (.P_ne μ ν h) | (have h := U.rel q (.P_ne μ ν h); simp only [map_mul, map_one, map_zero, map_add, map_sub, map_pow, map_neg] at h; exact h) | (have h := U.rel q (.P_ne μ ν h); erw [map_mul, map_mul] at h; exact h) | (have h := U.rel q (.P_ne μ ν h); erw [map_mul] at h; exact h)
+  E_zero := by first | exact U.rel q .E_zero | simpa [map_one, Function.comp_def] using U.rel q .E_zero | (have h := U.rel q .E_zero; simp only [map_mul, map_one, map_zero, map_add, map_sub, map_pow, map_neg] at h; exact h) | (have h := U.rel q .E_zero; erw [map_mul, map_mul] at h; exact h) | (have h := U.rel q .E_zero; erw [map_mul] at h; exact h)
+  F_zero := by first | exact (U.rel q .F_zero).trans (map_one _) | simpa only [map_one] using U.rel q .F_zero
+  E_neg k h := by first | exact (U.rel q (.E_neg k h)).trans (map_zero _) | simpa only [map_zero] using U.rel q (.E_neg k h)
+  F_neg k h := by first | exact (U.rel q (.F_neg k h)).trans (map_zero _) | simpa only [map_zero] using U.rel q (.F_neg k h)
   E_mul a b := by simpa only [map_mul, map_smul] using U.rel q (.E_mul a b)
   F_mul a b := by simpa only [map_mul, map_smul] using U.rel q (.F_mul a b)
   E_P k μ := by simpa only [map_mul] using U.rel q (.E_P k μ)

@@ -49,7 +49,7 @@ theorem wordOf_eq_ofW (i : I) (o : Option (L i)) : wordOf i o = (ofW (wordList i
   cases o <;> rfl
 
 theorem termSum_eq_lc (F : MA (Σ i, L i) R) (Ψ : List (Σ i, L i) → MA (Σ i, L i) R) :
-    termSum F Ψ = Finsupp.linearCombination R (fun p => Ψ (FreeMonoid.toList p)) F := by
+    termSum F Ψ = Finsupp.linearCombination R (fun p => Ψ (FreeMonoid.toList p)) F.coeff := by
   rw [Finsupp.linearCombination_apply]; rfl
 
 /-- `termSum` of an element of `Aᵢ`, computed on the basis. -/
