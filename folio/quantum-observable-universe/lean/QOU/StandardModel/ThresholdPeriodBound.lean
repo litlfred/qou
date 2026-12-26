@@ -73,7 +73,8 @@ theorem ps_colour_slope_reduction (b1 bR bL b4 : R) (h : 5 * b1 = 3 * bR + 2 * b
     5 * b1 + 3 * bL - 8 * b4 = 3 * bR + 3 * bL - 6 * b4 := by linear_combination h
 
 /-- Pati-Salam model with `D` parity, three generations, slopes cleared by `3`. The scalars are `N_Φ`
-of `(1,2,2)`, `N_χ` pairs `(4,2,1) + (4bar,1,2)`, `N_Δ` pairs `(10,3,1) + (10bar,1,3)`, `N_Σ` of `(15,2,2)`
+of complex `(1,2,2)`, `N_χ` pairs `(4,2,1) + (4bar,1,2)`, `N_Δ` pairs `(10,3,1) + (10bar,1,3)`,
+`N_Σ` of complex `(15,2,2)`
 and `N_A` real `(15,1,1)`. The `χ` pairs drop out. -/
 theorem ps_colour_slope (p c d s a : R) :
     6 * (-22 + 12 + p + 2 * c + 20 * d + 15 * s) - 6 * (-44 + 12 + 2 * c + 18 * d + 16 * s + 2 * a)

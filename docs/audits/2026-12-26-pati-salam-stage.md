@@ -5,8 +5,8 @@ Date 2026-12-26. Follow-up to `2026-12-26-unification-period-lower-bound.md` (be
 - The numbers come from a scratch solver outside the repository; they are recorded here and used nowhere. Contents, predictions and
   pass rules were written before the first run. One method change was made after it: the direct four-unknown solve gave complex two-loop
   logs, so the same question is answered by following the solution from "no left-right stage" to "no Pati-Salam stage".
-- Set-up: three generations, `D` parity, continuous matching, all couplings meet at M_U. Scalars: (1,2,2), a breaking pair chi (4,2,1) or
-  Delta (10,3,1), optionally (15,2,2); N_H = 1 or 2. Eight contents. Inputs: main's 1/alpha_EM arms, the alpha_s bracket, s2 = 0.2312497
+- Set-up: three generations, `D` parity, continuous matching, all couplings meet at M_U, no Yukawa couplings in the two-loop running. Scalars: complex (1,2,2), a breaking pair chi (4,2,1) or
+  Delta (10,3,1), optionally a complex (15,2,2); N_H = 1 or 2. Eight contents. Input box: 1/alpha_EM from 127.85666 to 128.80543 (main's extreme arms), alpha_s from 0.114996 to 0.116730, s2 = 0.2312497 +- 0.000143
   (Conditional on conj:wz-carrier-fibre-surface-mass).
 
 ## 1. Not a gauge stage: M_4C^2 = M_Z M_R
@@ -19,7 +19,7 @@ bound ln(M_U/M_Z)/2pi >= 4.618 is unchanged. Scope: these contents; a large enou
 
 ## 3. Direct breaking, SM to Pati-Salam: the scale is an output
 44 ln(M_4C/M_Z)/2pi = 5/alpha_1 - 3/alpha_2 - 2/alpha_3, for every Pati-Salam content and every N_H (one loop, Lean).
-M_4C = 4.6-6.1e13 GeV at one loop, 4.0-5.3e13 at two. The unified coupling is then an output too:
+M_4C = 4.6-6.1e13 GeV at one loop, 4.0-5.3e13 at two. The unified coupling is then an output too (no (15,1,1) here):
 
 | breaking | (15,2,2) | N_H | 1/alpha_U, 1 loop | 1/alpha_U, 2 loop |
 |---|---|---|---|---|
@@ -37,7 +37,8 @@ M_4C = 4.6-6.1e13 GeV at one loop, 4.0-5.3e13 at two. The unified coupling is th
   one order as a pass, so it is formally a pass. It is one hit in sixteen content-and-arm pairs and does not survive the next order.
 
 ## 4. With a left-right stage in between: compatible, but not a test
-SM, left-right, Pati-Salam (with one real (15,1,1)), M_U. There are four unknowns, so 1/alpha_U must be an input and nothing is left to check
+SM, left-right, Pati-Salam, M_U. The Pati-Salam stage also holds one real (15,1,1), which breaks SU(4)_C. The left-right stage holds
+only the bidoublet and the breaking pair, with no fragments of (15,2,2). There are four unknowns, so 1/alpha_U must be an input and nothing is left to check
 except the order of the scales.
 - Six of the eight contents reach both 42.276 and 41.765 with the scales in order, on the whole input box, at one and two loops.
 - The two with chi and no (15,2,2) fail at both orders: they need at least 43.05.
