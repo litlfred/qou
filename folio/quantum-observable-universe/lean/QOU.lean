@@ -9545,6 +9545,7 @@ import QOU.Transcendental.MathlibExt.Kesten.Mean
 import QOU.Transcendental.MathlibExt.Kesten.Norm
 import QOU.Transcendental.MathlibExt.Kesten.SUq2
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
+import QOU.Transcendental.MathlibExt.KhesinClosed.AbsGauss
 import QOU.Transcendental.MathlibExt.KhesinClosed.BentEdges
 import QOU.Transcendental.MathlibExt.KhesinClosed.BrokenChords
 import QOU.Transcendental.MathlibExt.KhesinClosed.CellCrossings
@@ -9553,6 +9554,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ChartSign
 import QOU.Transcendental.MathlibExt.KhesinClosed.ChartTranslation
 import QOU.Transcendental.MathlibExt.KhesinClosed.CircleMap
 import QOU.Transcendental.MathlibExt.KhesinClosed.CircleMapChart
+import QOU.Transcendental.MathlibExt.KhesinClosed.Cones
 import QOU.Transcendental.MathlibExt.KhesinClosed.CurvePieces
 import QOU.Transcendental.MathlibExt.KhesinClosed.CurveRegularity
 import QOU.Transcendental.MathlibExt.KhesinClosed.DiscCrossings
@@ -9561,16 +9563,19 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.DiscIndependence
 import QOU.Transcendental.MathlibExt.KhesinClosed.DivCurl
 import QOU.Transcendental.MathlibExt.KhesinClosed.EdgePieces
 import QOU.Transcendental.MathlibExt.KhesinClosed.EdgeSums
+import QOU.Transcendental.MathlibExt.KhesinClosed.Families
 import QOU.Transcendental.MathlibExt.KhesinClosed.Fill
 import QOU.Transcendental.MathlibExt.KhesinClosed.FiniteCrossings
+import QOU.Transcendental.MathlibExt.KhesinClosed.Gauge
 import QOU.Transcendental.MathlibExt.KhesinClosed.GeneralChords
 import QOU.Transcendental.MathlibExt.KhesinClosed.GridFilling
 import QOU.Transcendental.MathlibExt.KhesinClosed.JoinCrossings
 import QOU.Transcendental.MathlibExt.KhesinClosed.JoinPaths
+import QOU.Transcendental.MathlibExt.KhesinClosed.KernelSpread
+import QOU.Transcendental.MathlibExt.KhesinClosed.Legs
 import QOU.Transcendental.MathlibExt.KhesinClosed.Link
-import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSymmetry
 import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSums
-import QOU.Transcendental.MathlibExt.KhesinClosed.WindingBound
+import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSymmetry
 import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingDiffeo
 import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingLinear
 import QOU.Transcendental.MathlibExt.KhesinClosed.LocalFlow
@@ -9590,6 +9595,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.SmoothApproximation
 import QOU.Transcendental.MathlibExt.KhesinClosed.SmoothChart
 import QOU.Transcendental.MathlibExt.KhesinClosed.SurfaceNull
 import QOU.Transcendental.MathlibExt.KhesinClosed.Winding
+import QOU.Transcendental.MathlibExt.KhesinClosed.WindingBound
 import QOU.Transcendental.MathlibExt.KhesinCorrected
 import QOU.Transcendental.MathlibExt.KhesinLinkingFreeData
 import QOU.Transcendental.MathlibExt.KhesinLinkingFreeData.HelicityEqZeroOfUnlinked

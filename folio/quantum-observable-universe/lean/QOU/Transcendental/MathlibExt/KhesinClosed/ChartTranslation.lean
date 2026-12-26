@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.KhesinClosed.Gauge
 import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitNull
 
 /-!
@@ -35,8 +36,8 @@ structure Moves (I : ModelWithCorners ℝ E3 H) {M : Type*} [TopologicalSpace M]
     ν (V ∩ ρ s ⁻¹' A) ≤ C * ν A
   misses : ∀ (b : ℝ → M) (L : ℝ), PiecewiseC1 I b L →
     ν {x ∈ V | ∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc 0 L, ρ s x = b t} = 0
-  speed : ∀ G : Metric2 I M, IsMetric G → ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ V, ∀ᵐ s : ℝ,
-    s ∈ Icc (0 : ℝ) 1 → len G (ρ s x) (vel (fun s => ρ s x) s) ≤ C
+  speed : ∀ ℓ : Gauge I M, IsGauge ℓ → ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ V, ∀ᵐ s : ℝ,
+    s ∈ Icc (0 : ℝ) 1 → ℓ (ρ s x) (vel (fun s => ρ s x) s) ≤ C
 
 lemma Moves.mono [MeasurableSpace M] {ν : Measure M} {V V' W : Set M} {ρ : ℝ → M → M}
     (h : Moves I ν V W ρ) (hV : V' ⊆ V) : Moves I ν V' W ρ where
@@ -90,16 +91,6 @@ lemma contMDiffOn_line {x₀ : M} {u v : E3} {J : Set ℝ}
   have h2 : ContDiff ℝ 1 fun s : ℝ => u + s • v := by fun_prop
   exact h1.comp h2.contMDiff.contMDiffOn h
 
-omit [IsManifold I ∞ M] in
-/-- On a compact set of a chart the metric is bounded by the Euclidean one. -/
-lemma exists_len_le {G : Metric2 I M} (hG : IsMetric G) {x₀ : M} {K : Set E3} (hK : IsCompact K)
-    (hKt : K ⊆ (extChartAt I x₀).target) (v : E3) :
-    ∃ C : ℝ, ∀ u ∈ K, len G ((extChartAt I x₀).symm u) (chartVec x₀ u v) ≤ C := by
-  have h1 : ContinuousOn (fun u => len G ((extChartAt I x₀).symm u) (chartVec x₀ u v)) K :=
-    Real.continuous_sqrt.comp_continuousOn ((hG.smooth x₀ v v).continuousOn.mono hKt)
-  obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn h1
-  exact ⟨C, fun u hu => (le_abs_self _).trans (hC u hu)⟩
-
 variable [MeasurableSpace M] [BorelSpace M] {μ : ThreeForm I M} {ν : Measure M}
 
 /-- On a compact set of a chart, `ν` and Lebesgue measure are comparable. -/
@@ -143,7 +134,7 @@ variable [T2Space M]
 /-- **Translations.** Let `u` and `u + v` be two points of a ball in the target of the chart at
 `x₀`. The translation by `v` moves a neighbourhood of the first point into any neighbourhood of the
 second. -/
-theorem exists_translation (hμ : IsVolumeForm μ) (hν : IsVolumeMeasure μ ν) {x₀ : M} {r : ℝ}
+theorem exists_translation (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) (hμ : IsVolumeForm μ) (hν : IsVolumeMeasure μ ν) {x₀ : M} {r : ℝ}
     (hr : Metric.ball (extChartAt I x₀ x₀) r ⊆ (extChartAt I x₀).target) {x y : M}
     (hx : x ∈ (extChartAt I x₀).source) (hy : y ∈ (extChartAt I x₀).source)
     (hxr : extChartAt I x₀ x ∈ Metric.ball (extChartAt I x₀ x₀) r)
@@ -287,8 +278,9 @@ theorem exists_translation (hμ : IsVolumeForm μ) (hν : IsVolumeMeasure μ ν)
         rintro z ⟨t, ht, hzV, s, hs, h1⟩
         exact ht.2 (h1 ▸ ⟨_, hVK z hzV s hs, rfl⟩)
   · intro G hG
-    obtain ⟨C, hC⟩ := exists_len_le hG hK hKt v
-    refine ⟨max C 0, le_max_right _ _, fun z hz => Eventually.of_forall fun s hs => ?_⟩
+    obtain ⟨C, hC0, hC⟩ := hG.on_compact hI hK fun u hu =>
+      mem_of_superset (Metric.isOpen_ball.mem_nhds (Metric.closedBall_subset_ball hr'r hu)) hr
+    refine ⟨C * ‖v‖, by positivity, fun z hz => Eventually.of_forall fun s hs => ?_⟩
     have h2 := (hasMFDerivAt_line (I := I) (x₀ := x₀) (u := e z) (v := v) (s := s)
       (mem_of_superset (Metric.isOpen_ball.mem_nhds
         (Metric.closedBall_subset_ball hr'r (hVK z hz s hs))) hr)).mfderiv
@@ -298,7 +290,7 @@ theorem exists_translation (hμ : IsVolumeForm μ) (hν : IsVolumeMeasure μ ν)
       change (1 : ℝ) • chartVec x₀ (e z + s • v) v = _
       rw [one_smul]
     rw [h3]
-    exact (hC _ (hVK z hz s hs)).trans (le_max_left _ _)
+    exact hC _ (hVK z hz s hs) v
 
 end
 

@@ -52,13 +52,6 @@ lemma vel_comp_affine {c : ℝ → M} {k d s : ℝ}
   rw [← map_smul]
   congr 1
   simp
-
-lemma len_smul {G : Metric2 I M} {x : M} (k : ℝ) (v : TangentSpace I x) :
-    len G x (k • v) = |k| * len G x v := by
-  unfold len
-  rw [map_smul, map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul, smul_eq_mul, ← mul_assoc,
-    Real.sqrt_mul (mul_self_nonneg k), Real.sqrt_mul_self_eq_abs]
-
 /-- A piecewise `C¹` curve is differentiable at almost every time. -/
 lemma ae_mdifferentiableAt_of_piecewise {c : ℝ → M} {L : ℝ} (h : PiecewiseC1 I c L) :
     ∀ᵐ s : ℝ, s ∈ Icc 0 L → MDifferentiableAt 𝓘(ℝ, ℝ) I c s := by
@@ -121,10 +114,10 @@ lemma piecewiseC1_join {τ ρ : ℝ → M → M} {x : M} (h1 : PiecewiseC1 I (fu
     rw [joinPath_right (hs2.trans hz.1) h0, sub_eq_add_neg]
 
 /-- The speed of a curve depends only on the curve near the time. -/
-lemma len_vel_congr {G : Metric2 I M} {c c' : ℝ → M} {s : ℝ} (h : c =ᶠ[𝓝 s] c') :
-    len G (c s) (vel c s) = len G (c' s) (vel c' s) := by
+lemma gauge_vel_congr (ℓ : Gauge I M) {c c' : ℝ → M} {s : ℝ} (h : c =ᶠ[𝓝 s] c') :
+    ℓ (c s) (vel c s) = ℓ (c' s) (vel c' s) := by
   have key : ∀ (p q : M) (D : ℝ →L[ℝ] E3), p = q →
-      len G p (D 1 : TangentSpace I p) = len G q (D 1 : TangentSpace I q) := by
+      ℓ p (D 1 : TangentSpace I p) = ℓ q (D 1 : TangentSpace I q) := by
     rintro p _ D rfl; rfl
   unfold vel
   rw [h.mfderiv_eq]
@@ -140,14 +133,14 @@ lemma quasi_affine (d : ℝ) :
   exact (measurePreserving_add_right volume d).quasiMeasurePreserving.comp a1
 
 /-- The speed of two paths, one after the other. -/
-lemma speed_join {G : Metric2 I M} {τ ρ : ℝ → M → M} {x : M} {C D : ℝ} (hC : 0 ≤ C) (hD : 0 ≤ D)
+lemma speed_join {ℓ : Gauge I M} (hℓ : IsGauge ℓ) {τ ρ : ℝ → M → M} {x : M} {C D : ℝ} (hC : 0 ≤ C) (hD : 0 ≤ D)
     (h0 : ρ 0 (τ 1 x) = τ 1 x) (h1 : PiecewiseC1 I (fun s => τ s x) 1)
     (h2 : PiecewiseC1 I (fun s => ρ s (τ 1 x)) 1)
-    (h3 : ∀ᵐ s : ℝ, s ∈ Icc (0 : ℝ) 1 → len G (τ s x) (vel (fun s => τ s x) s) ≤ C)
+    (h3 : ∀ᵐ s : ℝ, s ∈ Icc (0 : ℝ) 1 → ℓ (τ s x) (vel (fun s => τ s x) s) ≤ C)
     (h4 : ∀ᵐ s : ℝ, s ∈ Icc (0 : ℝ) 1 →
-      len G (ρ s (τ 1 x)) (vel (fun s => ρ s (τ 1 x)) s) ≤ D) :
+      ℓ (ρ s (τ 1 x)) (vel (fun s => ρ s (τ 1 x)) s) ≤ D) :
     ∀ᵐ s : ℝ, s ∈ Icc (0 : ℝ) 1 →
-      len G (joinPath τ ρ s x) (vel (fun s => joinPath τ ρ s x) s) ≤ 2 * (C + D) := by
+      ℓ (joinPath τ ρ s x) (vel (fun s => joinPath τ ρ s x) s) ≤ 2 * (C + D) := by
   have f1 := (quasi_affine 0).ae (h3.and (ae_mdifferentiableAt_of_piecewise h1))
   have f2 := (quasi_affine (-1)).ae (h4.and (ae_mdifferentiableAt_of_piecewise h2))
   have f3 : ∀ᵐ s : ℝ, s ≠ 1 / 2 := by simp [ae_iff]
@@ -157,16 +150,16 @@ lemma speed_join {G : Metric2 I M} {τ ρ : ℝ → M → M} {x : M} {C D : ℝ}
     have e : (fun s => joinPath τ ρ s x) =ᶠ[𝓝 s] fun s => τ (2 * s + 0) x := by
       filter_upwards [Iio_mem_nhds h] with z hz
       rw [joinPath_left _ _ (le_of_lt hz), add_zero]
-    refine (len_vel_congr e).trans_le ?_
-    rw [vel_comp_affine (c := fun s => τ s x) (g1.2 hs'), len_smul, abs_two]
+    refine (gauge_vel_congr ℓ e).trans_le ?_
+    rw [vel_comp_affine (c := fun s => τ s x) (g1.2 hs'), hℓ.smul, abs_two]
     have := g1.1 hs'
     linarith
   · have hs' : 2 * s + (-1) ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [hs.2]⟩
     have e : (fun s => joinPath τ ρ s x) =ᶠ[𝓝 s] fun s => ρ (2 * s + (-1)) (τ 1 x) := by
       filter_upwards [Ioi_mem_nhds h] with z hz
       rw [joinPath_right (le_of_lt hz) h0, sub_eq_add_neg]
-    refine (len_vel_congr e).trans_le ?_
-    rw [vel_comp_affine (c := fun s => ρ s (τ 1 x)) (g2.2 hs'), len_smul, abs_two]
+    refine (gauge_vel_congr ℓ e).trans_le ?_
+    rw [vel_comp_affine (c := fun s => ρ s (τ 1 x)) (g2.2 hs'), hℓ.smul, abs_two]
     have := g2.1 hs'
     linarith
 
@@ -265,10 +258,10 @@ theorem Moves.join {V V₂ W : Set M} {τ ρ : ℝ → M → M} (hV₂ : IsOpen 
     · rw [joinPath_right h (h2.zero _ (h1.mem x hx))] at e
       exact Or.inr ⟨hx, subset_toMeasurable ν N ⟨h1.mem x hx, 2 * s - 1,
         ⟨by linarith, by linarith [hs.2]⟩, t, ht, e⟩⟩
-  speed := fun G hG => by
-    obtain ⟨C, hC, h3⟩ := h1.speed G hG
-    obtain ⟨D, hD, h4⟩ := h2.speed G hG
-    exact ⟨2 * (C + D), by positivity, fun x hx => speed_join hC hD (h2.zero _ (h1.mem x hx))
+  speed := fun ℓ hG => by
+    obtain ⟨C, hC, h3⟩ := h1.speed ℓ hG
+    obtain ⟨D, hD, h4⟩ := h2.speed ℓ hG
+    exact ⟨2 * (C + D), by positivity, fun x hx => speed_join hG hC hD (h2.zero _ (h1.mem x hx))
       (h1.path x hx) (h2.path _ (h1.mem x hx)) (h3 x hx) (h4 _ (h1.mem x hx))⟩
 
 variable [IsManifold I ∞ M] [T2Space M] {μ : ThreeForm I M}
@@ -287,7 +280,7 @@ theorem exists_moves [PreconnectedSpace M] (hμ : IsVolumeForm μ) (hν : IsVolu
         ((continuousAt_extChartAt x₀).preimage_mem_nhds (Metric.ball_mem_nhds _ hr)),
       fun a ha b hb' hbS => ?_⟩
     obtain ⟨V₂, hV₂, hbV, ρ, hρ⟩ := hbS
-    obtain ⟨V, hV, haV, τ, hτ⟩ := exists_translation hμ hν hb ha.1 hb'.1 ha.2 hb'.2
+    obtain ⟨V, hV, haV, τ, hτ⟩ := exists_translation hint hμ hν hb ha.1 hb'.1 ha.2 hb'.2
       (hV₂.mem_nhds hbV)
     exact ⟨V, hV, haV, _, hτ.join hV₂ hρ⟩
   have ho : IsOpen S := isOpen_iff_mem_nhds.2 fun x hx => by
@@ -299,7 +292,7 @@ theorem exists_moves [PreconnectedSpace M] (hμ : IsVolumeForm μ) (hν : IsVolu
   have hSne : S.Nonempty := by
     obtain ⟨w, hw⟩ := hne
     obtain ⟨r, hr, hb⟩ := Metric.mem_nhds_iff.1 (target_mem_nhds (hint w))
-    exact ⟨w, exists_translation hμ hν hb (mem_extChartAt_source w) (mem_extChartAt_source w)
+    exact ⟨w, exists_translation hint hμ hν hb (mem_extChartAt_source w) (mem_extChartAt_source w)
       (Metric.mem_ball_self hr) (Metric.mem_ball_self hr) (hW.mem_nhds hw)⟩
   have := IsClopen.eq_univ ⟨hc, ho⟩ hSne
   exact (this ▸ mem_univ x : x ∈ S)
