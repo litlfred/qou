@@ -9,7 +9,7 @@ tags:
     - statement-to-correct
     - stabilization
 created_at: 2026-12-23T17:29:33Z
-updated_at: 2026-12-26T19:55:15Z
+updated_at: 2026-12-26T20:13:58Z
 parent: qou-5vkl
 ---
 
@@ -59,3 +59,7 @@ Remarks, none of which changes the verdict:
 Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 
 2026-12-26: claim released by thread 'Clear stalled milestone items, part 2'. The whole of ChernSimonsPart is handed to thread 'Clear stalled milestone items, part 1', which asked for it. No unmerged work exists on it.
+
+## 2026-12-26 claim
+
+Claimed by thread "Clear stalled milestone items, part 1": `ChernSimonsPart`, released today by "Clear stalled milestone items, part 2". Order: the integral of a special singular frame field does not depend on the fundamental domain; it does not depend on the frame field modulo pi^2 (Meyerhoff); then the deformation (Yoshida) and the rationality (Dupont). Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
