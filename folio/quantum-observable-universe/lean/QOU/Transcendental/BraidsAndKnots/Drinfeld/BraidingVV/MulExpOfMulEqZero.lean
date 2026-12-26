@@ -2,6 +2,9 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braiding
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `BraidingVV`, step 1 of 17: `mul_exp_of_mul_eq_zero`
 

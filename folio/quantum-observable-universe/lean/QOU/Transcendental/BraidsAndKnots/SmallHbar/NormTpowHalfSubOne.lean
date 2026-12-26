@@ -19,7 +19,7 @@ variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] [Nor
 
 omit [NormOneClass R] in
 theorem norm_tpow_half_sub_one (X : R) {a : ℝ} (hX : ‖X‖ ≤ a) (s : ℝ) (hs : |s| = Real.log 2) :
-    ‖NormedSpace.exp ℝ (s • X) - 1‖ ≤ Real.exp (Real.log 2 * a) - 1 := by
+    ‖NormedSpace.exp (s • X) - 1‖ ≤ Real.exp (Real.log 2 * a) - 1 := by
   refine (norm_exp_sub_one_le _).trans ?_
   gcongr
   rw [norm_smul, Real.norm_eq_abs, hs]
