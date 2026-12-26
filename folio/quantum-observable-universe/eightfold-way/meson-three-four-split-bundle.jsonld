@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-meson-three-four-split-bundle",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:meson-three-four-split-bundle",
+  "kind": "proposition",
+  "title": "Further readings of the kaon-to-pion core, and why q = 1 cannot select one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-meson-fusion-reading-not-selected"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "quantum-dimension",
+    "kaon-pion"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonThreeByFourCharacterization.splitBundle_sym2_w3_tensor_v2_eq_3x4R",
+  "text": "meson-three-four-split-bundle.md",
+  "provenance": "authored"
+}

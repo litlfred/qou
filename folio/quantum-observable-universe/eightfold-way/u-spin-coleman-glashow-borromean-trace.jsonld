@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-u-spin-coleman-glashow-borromean-trace",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:u-spin-coleman-glashow-borromean-trace",
+  "kind": "proposition",
+  "title": "A Borromean charge trace satisfies Coleman–Glashow with every splitting nonzero",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-u-spin-coleman-glashow",
+    "papers/quantum-observable-universe/blocks/prop-borromean-decuplet"
+  ],
+  "cites": [
+    "references/colemanglashow1961"
+  ],
+  "tags": [
+    "eightfold-way",
+    "baryon-octet",
+    "u-spin",
+    "coleman-glashow"
+  ],
+  "leanRef": "qou:QOU.Eightfold.USpinColemanGlashowLambdaSigma.coleman_glashow_borromeanV3_connected",
+  "text": "u-spin-coleman-glashow-borromean-trace.md",
+  "provenance": "authored"
+}
