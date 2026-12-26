@@ -1,6 +1,6 @@
 # Confinement (S6): the area law on an explicit range of couplings
 
-Date: 2026-12-26. Lean: `MathlibExt/PeelingAreaBound.lean`, `MathlibExt/CentreSelectionAreaBound.lean`, `QOU/StandardModel/CubicalAreaLawVolumeUniform.lean`. No `sorry`, standard axioms only.
+Date: 2026-12-26. Lean: `MathlibExt/PeelingAreaBound.lean`, `MathlibExt/CentreSelectionAreaBound.lean`, `QOU/StandardModel/CubicalAreaLawVolumeUniform.lean`; for SU(3), `MathlibExt/LinkHolonomy.lean`, `QOU/StandardModel/CubicalPlaquetteWords.lean`, `QOU/Transcendental/Confinement/CompactGaugeHaarModel.lean`, `QOU/Transcendental/Confinement/SU3WilsonAreaLaw.lean`. No `sorry`, standard axioms only.
 
 The earlier files give the leading strong-coupling term. These bound the whole sum, on any finite piece of the lattice, with constants that do not depend on its size.
 
@@ -33,13 +33,26 @@ Positivity of the weights replaces the cluster expansion that `2026-12-25-confin
 
 A term of the expansion of ∏(a + r) survives the integral only if the plaquettes where r was chosen carry a ℤ/3 surface bounded by the loop (`term_eq_zero`). `CentreModel.abelian` shows that the hypotheses can be met, for gauge group ℤ/3 and every positive weight.
 
-For SU(3) with product Haar measure and Wilson weight exp((β/3) Re tr U), Re tr U lies in [−3/2, 3], so x = e^{3β/2} − 1 and x < 7/50 means β < (2/3) log(57/50), about 0.087. This paragraph is a hand calculation: the SU(3) Haar instance is not in Lean.
+### SU(3)
+
+This case is now in Lean. `CompactGaugeHaarModel.haarModel` puts product Haar measure on the links of any compact gauge group with a central ℤ/p. `SU3WilsonAreaLaw.su3_wilson_area_law` applies it to SU(3), the determinant-one unitaries of a 3-dimensional complex inner product space, with Wilson weight exp((β/3) Re tr U). For 0 ≤ β ≤ 1/12, on every finite set of plaquettes in four dimensions,
+
+    |⟨Re tr U_C⟩| ≤ 3 · 2^{2(Rt+Rx)} · ((50/7)(e^{3β/2} − 1))^{Rt·Rx}.
+
+Three facts about SU(3) are needed.
+* **It is compact**, so Haar measure is a probability measure.
+* **Re tr U lies in [−3/2, 3].** If x, y and (xy)⁻¹ are the eigenvalues, then 2 Re tr U + 3 = |1 + x + y⁻¹|² ≥ 0 (`re_trace_ge`). So the weight is a + r with a = e^{−β/2} and 0 ≤ r ≤ (e^{3β/2} − 1) a.
+* **The cube roots of unity are central**, and Re tr averages to 0 over them (`sum_centre`). This is where the loop's triality enters.
+
+The condition is e^{3β/2} ≤ 57/50 (`su3_wilson_area_law_exp`), which is β ≤ (2/3) log(57/50), about 0.087. The value 1/12 is a rational number below it, since (57/50)⁸ > e. For β strictly below the limit the base of the area power is less than 1.
+
+This is a strong-coupling result. Osterwalder and Seiler proved an area law there in 1978. What is added is the explicit range and constants, and the formal proof.
 
 ## What blocks a bound at all couplings
 
 1. **No fixed rate (proved).** (1 − #Λ(1 − x)) Z ≤ Z_W (`cubical_no_decay`). At x = 1 the weight does not see the surface, the sum is topological, and Z_W = Z for every loop. So constants κ and ρ < 1 that work for all x < 1 do not exist (`no_uniform_bound`, then take large squares). Any area law valid up to the topological point must have a tension that goes to 0 there.
 2. **The centre alone is not enough in 4D (cited, not proved here).** For lattice gauge theory on ℤ⁴ with a finite gauge group with at least three elements and a faithful irreducible representation, which includes ℤ/3, Cao (2020, Theorem 1.2.1) shows that at large β the Wilson loop of length ℓ is a sum of terms exp(−c(β) ℓ) up to a small error. Decay is governed by the length and not the area, for loops up to length of order 1/c(β); longer loops fall below the error term. The physics literature calls this phase deconfined. An argument that uses only triality and positivity applies to that theory too, so it cannot be expected to prove confinement for SU(3) at weak coupling. Something specific to the non-abelian group has to enter.
-3. **SU(3) at every coupling is open.** Nothing here addresses it, or the continuum limit.
+3. **SU(3) at weak coupling is open.** Nothing here addresses β above the range stated for SU(3), the infinite-volume limit or the continuum limit.
 
 The Crane–Yetter / Turaev–Viro sums are the topological point of item 1. An area law for the 4D state sum therefore needs a plaquette weight that departs from the topological one, such as the twist weight of `ColourPlaquetteWeightBridge`.
 

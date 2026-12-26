@@ -4935,6 +4935,7 @@ import QOU.StandardModel.CubicalAreaLawVolumeUniform
 import QOU.StandardModel.CubicalClosedSurfaceAnyDim
 import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.StandardModel.CubicalMinimalSurface
+import QOU.StandardModel.CubicalPlaquetteWords
 import QOU.StandardModel.CupLineWordArtefacts
 import QOU.StandardModel.DISSumRulesAndCrewtherBridge
 import QOU.StandardModel.DebyePhononT3DulongPetitAndZPEBridge
@@ -6653,6 +6654,7 @@ import QOU.Transcendental.ConeJacksonLimit
 import QOU.Transcendental.ConeJacksonLimit.ContinuousBlochD
 import QOU.Transcendental.ConeJacksonLimit.FigureEightConeSum
 import QOU.Transcendental.Confinement.BondRuleGeneralN
+import QOU.Transcendental.Confinement.CompactGaugeHaarModel
 import QOU.Transcendental.Confinement.ConfinementPhases
 import QOU.Transcendental.Confinement.FigureEightVolumeBridgeReal
 import QOU.Transcendental.Confinement.KKTMap
@@ -6669,6 +6671,7 @@ import QOU.Transcendental.Confinement.StabilityIndexAnalytic
 import QOU.Transcendental.Confinement.StabilityIndexBlocks
 import QOU.Transcendental.Confinement.StabilityIndexPhase
 import QOU.Transcendental.Confinement.StrictlyFeasibleOpen
+import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
 import QOU.Transcendental.Confinement.WeakChiralityRootLabelReal
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge.CatalanDirichletSeriesLeibniz1213
