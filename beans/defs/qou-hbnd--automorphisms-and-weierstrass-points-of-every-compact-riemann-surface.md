@@ -66,3 +66,5 @@ Read at cf143c100701583254e767ac31a4787ce5ac33d2 against Definition 3.2 of `libr
 One remark, not blocking: the bound 2g + 2 is not printed in this paper. It is the classical bound (Farkas and Kra, Riemann Surfaces, III.5), so the docstring or block should not credit it to the paper.
 
 Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
+
+Ratchets at cf143c1007 against its merge base 5eab06f5c2: clean (16 ratchets). All checks pass at this head. Both new statements are signed by the second reader. The bound 2g+2 is classical and the Lean docstring does not credit it to the Bring paper.
