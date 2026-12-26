@@ -288,7 +288,7 @@ theorem f18_neutral_meson_mixing_dms_dmd_and_epsk_bk_scaling
   exact ⟨hDM, hBR, hGold, heps⟩
 
 /-- **Theorem 5 (`H_2` (`1.693 TeV`) vs `M_{4C}` (`2.51e6 GeV`) 5-Rung Separation & MFV Alignment Obstruction):**
-For `q > 1` with `4 q^2 < 5` with `M_{4C} * s^5 = M_{H2}` (`0 < M_{4C}`):
+For `q > 1` with `4 q^2 < 5`, and `M_{4C} * s^5 = M_{H2}` (`0 < M_{4C}`):
 1. Strict 5-rung hierarchy: `4^5 * M_{H2} < M_{4C}` (`1024 * M_{H2} < M_{4C}`),
    `4^10 * M_{H2}^2 < M_{4C}^2`, and `4^20 * M_{H2}^4 < M_{4C}^4` (`> 10^{12}x` rate separation!);
 2. Under Glashow–Weinberg NFC / MFV alignment (`Gamma_sd = 0`), tree-level `H_2`-mediated
@@ -341,7 +341,7 @@ theorem f18_h2_mfv_alignment_vs_m4c_quartic_suppression
   exact ⟨hB1, hB2, hB3, hZero, hNeg⟩
 
 /-- **Theorem 6 (Seesaw `N_R` (`M_R^{(14)}`) Quartic `mu -> e gamma` Decoupling Beyond `M_{4C}^{(7)}`):**
-For `q > 1` with `4 q^2 < 5` with `M_R * s^7 = M_{4C}` (`0 < M_R`) and `2 M_R^2 eta = v^2 y_nu^2`:
+For `q > 1` with `4 q^2 < 5`, and `M_R * s^7 = M_{4C}` (`0 < M_R`) and `2 M_R^2 eta = v^2 y_nu^2`:
 1. `4^7 * M_{4C} < M_R` and `4^28 * M_{4C}^4 < M_R^4` (`> 7.2e16x` further quartic suppression!);
 2. Exact quartic LFV lock `4 * M_R^4 * eta^2 = v^4 * y_nu^4`. -/
 theorem f18_seesaw_nr_lfv_mu_e_gamma_quartic_lock
@@ -441,7 +441,7 @@ structure F18FcncMesonMixingLfvPremise
 
 /-- **Theorem 8 (Constructive Non-Vacuity Witness for `F18FcncMesonMixingLfvPremise`):**
 Zero global instances; constructs a concrete witness in every ordered commutative ring containing
-a `q > 1` with `4 q^2 < 5` with `inv2` (`2 * inv2 = 1`). -/
+a `q > 1` with `4 q^2 < 5` and `inv2` (`2 * inv2 = 1`). -/
 theorem f18FcncMesonMixingLfvPremise_nonempty
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q inv2 : R)
