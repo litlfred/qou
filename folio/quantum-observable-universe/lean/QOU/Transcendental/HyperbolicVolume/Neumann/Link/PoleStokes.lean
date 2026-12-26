@@ -70,7 +70,7 @@ theorem setIntegral_div_of_poles {Γ : Subgroup SL2C} [Countable Γ] {D : Set (F
     {K : Set (Fin 3 → ℝ)} (hK : IsCompact K) (hKU : K ⊆ upperHalfSpace)
     (hsupp : ∀ p ∈ upperHalfSpace \ Λ, W p ≠ 0 → ∃ γ : Γ, γ • p ∈ K) (hcK : ∀ j x, ∃ γ : Γ, γ • c j x ∈ K)
     {ρ : ι → ℝ → ℂ} (hρc : ∀ j, Continuous (ρ j)) (hρ : ∀ j, Periodic (ρ j) 1) (hP : ∀ j x, Nonempty (PoleChart W Λ (c j) (ρ j) x)) :
-    ∫ p in D, div W p = -∑ j, ∫ x in (0 : ℝ)..1, ρ j x := by
+    IntegrableOn (div W) D ∧ ∫ p in D, div W p = -∑ j, ∫ x in (0 : ℝ)..1, ρ j x := by
   have hUo := isOpen_upperHalfSpace
   have hcont : ∀ γ : Γ, ∀ p ∈ upperHalfSpace, ContinuousAt (fun q => γ • q) p := fun γ p hp => (contDiffAt_smul γ hp).continuousAt
   have hΛΓ : ∀ γ : Γ, ∀ p, γ • p ∈ Λ ↔ p ∈ Λ := fun γ p => by
@@ -190,12 +190,12 @@ theorem setIntegral_div_of_poles {Γ : Subgroup SL2C} [Countable Γ] {D : Set (F
       rw [h2]
       refine (Finset.sum_eq_zero fun p _ => ?_).symm
       rw [e1, h2, h1.self_of_nhds]; simp
-  have hae : ∫ x in D, div W x = ∫ x in D, ∑ p, f p x := by
-    refine integral_congr_ae ?_
+  have hae : div W =ᵐ[volume.restrict D] fun x => ∑ p, f p x := by
     filter_upwards [ae_restrict_of_ae_restrict_of_subset hD (ae_restrict_mem measurableSet_upperHalfSpace),
       ae_restrict_of_ae (measure_eq_zero_iff_ae_notMem.1 hΛ0)] with x h1 h2 using hsum x ⟨h1, h2⟩
-  rw [hae, setIntegral_sum_eq_of_disjoint hD h hfinv (fun p => measurableSet_ball) hNU hdis' hfsupp fun p => (hstep p).1,
-    Finset.sum_congr rfl fun p _ => (hstep p).2, Finset.sum_neg_distrib, Finset.sum_comm]
+  obtain ⟨hint, hval⟩ := setIntegral_sum_eq_of_disjoint hD h hfinv (fun p => measurableSet_ball) hNU hdis' hfsupp fun p => (hstep p).1
+  refine ⟨(integrable_congr hae).2 hint, ?_⟩
+  rw [integral_congr_ae hae, hval, Finset.sum_congr rfl fun p _ => (hstep p).2, Finset.sum_neg_distrib, Finset.sum_comm]
   congr 1
   refine Finset.sum_congr rfl fun j _ => ?_
   have hGc : ∀ p, Continuous fun x => (G p (c j x) : ℂ) := fun p =>

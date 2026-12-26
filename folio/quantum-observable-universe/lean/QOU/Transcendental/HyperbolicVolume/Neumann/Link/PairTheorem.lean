@@ -25,14 +25,14 @@ attribute [local instance] mobiusAction
 variable {Γ : Subgroup SL2C}
 
 /-- **Two sections with disjoint curves give the same value modulo `π² i`.** The sections agree up to constants outside the translates of a
-compact set. -/
+compact set. If one density is integrable, then so is the other. -/
 theorem TurnSection.exists_sub_eq_of_disjoint [Countable Γ] {D : Set (Fin 3 → ℝ)} (hD : D ⊆ upperHalfSpace)
     (h : IsFundamentalDomain Γ D hypVolume) (hfree : ∀ γ : Γ, ∀ p ∈ upperHalfSpace, γ • p = p → γ = 1) (S S' : TurnSection Γ)
     (hd : Disjoint S.link S'.link) {K : Set (Fin 3 → ℝ)} (hK : IsCompact K) (hKU : K ⊆ upperHalfSpace) {E : Set SL2C} (hE : E.Finite)
     (hout : ∀ p ∈ upperHalfSpace \ (S.link ∪ S'.link), (∀ γ : Γ, γ • p ∉ K) → ∃ e ∈ E, ∀ᶠ q in 𝓝 p, SameFrame ((S'.s q)⁻¹ * S.s q) e)
     {κ κ' : (Fin 3 → ℝ) → ℂ} (hκ : ∀ p ∈ upperHalfSpace \ S.link, ∀ β, IsLift S.s p β → κ p = density β p)
-    (hκ' : ∀ p ∈ upperHalfSpace \ S'.link, ∀ β, IsLift S'.s p β → κ' p = density β p) (hi : IntegrableOn κ D) (hi' : IntegrableOn κ' D) :
-    ∃ n : ℤ, (Complex.I * (∫ p in D, κ p) - Real.pi / 2 * S.torsion) - (Complex.I * (∫ p in D, κ' p) - Real.pi / 2 * S'.torsion) =
+    (hκ' : ∀ p ∈ upperHalfSpace \ S'.link, ∀ β, IsLift S'.s p β → κ' p = density β p) (hi : IntegrableOn κ D) :
+    IntegrableOn κ' D ∧ ∃ n : ℤ, (Complex.I * (∫ p in D, κ p) - Real.pi / 2 * S.torsion) - (Complex.I * (∫ p in D, κ' p) - Real.pi / 2 * S'.torsion) =
       n * (Real.pi ^ 2 * Complex.I) := by
   let Λ := S.link ∪ S'.link
   let Ω := upperHalfSpace \ Λ
@@ -110,7 +110,7 @@ theorem TurnSection.exists_sub_eq_of_disjoint [Countable Γ] {D : Set (Fin 3 →
       rwa [hWW] at h5
   have hkG : ∀ j a b, ContDiff ℝ 2 fun x => (k * G j x) a b := fun j => contDiff_mul_left k (g1 j)
   have hkG' : ∀ j a b, ContDiff ℝ 2 fun x => (k⁻¹ * G' j x) a b := fun j => contDiff_mul_left k⁻¹ (g1' j)
-  have hst := setIntegral_div_of_poles hD h hfree (c := c) (by rintro (j | j); exacts [S.continuous_point j, S'.continuous_point j])
+  obtain ⟨hWi, hst⟩ := setIntegral_div_of_poles hD h hfree (c := c) (by rintro (j | j); exacts [S.continuous_point j, S'.continuous_point j])
     (by rintro (j | j) x <;> exact TurnSection.point_mem _)
     (by rintro (j | j); exacts [⟨_, S.point_add_one j⟩, ⟨_, S'.point_add_one j⟩])
     (by
@@ -161,13 +161,17 @@ theorem TurnSection.exists_sub_eq_of_disjoint [Countable Γ] {D : Set (Fin 3 →
     have e2 : ∀ j, ∫ x in (0 : ℝ)..1, ρ (Sum.inr j) x = -_ := fun j => (intervalIntegral.integral_neg).trans (congrArg Neg.neg (hm' j))
     simp only [e1, e2, Finset.sum_neg_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul, ← Finset.mul_sum, TurnSection.torsion]
     push_cast; ring
-  have hfin : ∫ p in D, (2 * κ' p - 2 * κ p + 2 * f p) = ∫ p in D, div W p := by
-    refine integral_congr_ae ?_
+  have hae : (fun p => 2 * κ' p - 2 * κ p + 2 * f p) =ᵐ[volume.restrict D] div W := by
     filter_upwards [ae_restrict_of_ae_restrict_of_subset hD (ae_restrict_mem measurableSet_upperHalfSpace),
       ae_restrict_of_ae (measure_eq_zero_iff_ae_notMem.1 (measure_union_null S.volume_link S'.volume_link))] with p h1 h2 using (hdiv p ⟨h1, h2⟩).symm
+  have hi' : IntegrableOn κ' D := by
+    refine ((((integrable_congr hae).2 hWi).sub (hfi.const_mul 2)).add (hi.const_mul 2)).const_mul (1 / 2 : ℂ) |>.congr (Eventually.of_forall fun p => ?_)
+    show (1 / 2 : ℂ) * (2 * κ' p - 2 * κ p + 2 * f p - 2 * f p + 2 * κ p) = κ' p
+    ring
+  have hfin := integral_congr_ae hae
   rw [integral_add (f := fun p => 2 * κ' p - 2 * κ p) ((hi'.const_mul 2).sub (hi.const_mul 2)) (hfi.const_mul 2),
     integral_sub (hi'.const_mul 2) (hi.const_mul 2), integral_const_mul, integral_const_mul, integral_const_mul, hn, hst, hsum] at hfin
-  refine ⟨2 * n + (∑ j, m j - ∑ j, m' j), ?_⟩
+  refine ⟨hi', 2 * n + (∑ j, m j - ∑ j, m' j), ?_⟩
   push_cast at hfin ⊢
   linear_combination -(Complex.I / 2) * hfin - Real.pi / 2 * (S.torsion - S'.torsion) * Complex.I_sq
 

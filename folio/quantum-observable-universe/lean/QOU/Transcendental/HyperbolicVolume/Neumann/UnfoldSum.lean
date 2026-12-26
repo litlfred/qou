@@ -1,3 +1,4 @@
+import QOU.Transcendental.HyperbolicVolume.Neumann.IntegrableUnfold
 import QOU.Transcendental.HyperbolicVolume.Neumann.IntegralUnfold
 import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.FundamentalDomainVolume
 
@@ -26,7 +27,7 @@ theorem setIntegral_sum_eq_of_disjoint {Γ : Subgroup SL2C} [Countable Γ] {D : 
     {N : κ → Set (Fin 3 → ℝ)} (hN : ∀ k, MeasurableSet (N k)) (hNU : ∀ k, N k ⊆ upperHalfSpace)
     (hdis : ∀ k, ∀ γ : Γ, ∀ p ∈ N k, γ • p ∈ N k → γ = 1)
     (hsupp : ∀ k, ∀ p ∈ upperHalfSpace, f k p ≠ 0 → ∃ γ : Γ, γ • p ∈ N k) (hi : ∀ k, IntegrableOn (f k) (N k)) :
-    ∫ p in D, ∑ k, f k p = ∑ k, ∫ p in N k, f k p := by
+    IntegrableOn (fun p => ∑ k, f k p) D ∧ ∫ p in D, ∑ k, f k p = ∑ k, ∫ p in N k, f k p := by
   let T : ((Fin 3 → ℝ) → ℂ) → (Fin 3 → ℝ) → ℂ := fun f p => (p 2 : ℂ) ^ 3 * f p
   have hlt : ∀ E : Set (Fin 3 → ℝ), ∀ᵐ p ∂(volume.restrict E), hypDensity p < ⊤ := fun E =>
     Eventually.of_forall fun p => ENNReal.ofReal_lt_top
@@ -47,27 +48,32 @@ theorem setIntegral_sum_eq_of_disjoint {Γ : Subgroup SL2C} [Countable Γ] {D : 
     rw [IntegrableOn, hr, integrable_withDensity_iff_integrable_smul' measurable_hypDensity (hlt (N k))]
     exact (integrable_congr (hae (f k) (N k) (hNU k))).2 (hi k)
   have hon' : ∀ k, Integrable ((N k).indicator (T (f k))) hypVolume := fun k => (integrable_indicator_iff (hN k)).2 (hon k)
-  rw [hint _ D hD, Finset.sum_congr rfl fun k _ => (hint (f k) (N k) (hNU k)).trans (integral_indicator (hN k)).symm,
-    ← integral_finset_sum _ fun k _ => hon' k]
-  refine (integral_eq_setIntegral_of_hasSum h (integrable_finset_sum _ fun k _ => hon' k) ?_).symm
-  filter_upwards [ae_restrict_of_ae_restrict_of_subset hD (ae_restrict_mem measurableSet_upperHalfSpace)] with p hp
-  rw [show T (fun p => ∑ k, f k p) p = ∑ k, T (f k) p from Finset.mul_sum _ _ _]
-  refine hasSum_sum fun k _ => ?_
-  have hF : ∀ γ : Γ, T (f k) (γ • p) = T (f k) p := fun γ => hf k γ p hp
-  by_cases h0 : ∃ γ : Γ, γ • p ∈ N k
-  · obtain ⟨γ, hγ⟩ := h0
-    have h1 := hasSum_single (f := fun g : Γ => (N k).indicator (T (f k)) (g⁻¹ • p)) γ⁻¹ fun g hg => by
-      refine indicator_of_notMem (fun hc => hg ?_) _
-      have h2 := hdis k (g⁻¹ * γ⁻¹) (γ • p) hγ (by rw [smul_smul, inv_mul_cancel_right]; exact hc)
-      exact inv_mul_eq_one.1 h2
-    simp only [inv_inv] at h1
-    rwa [indicator_of_mem hγ, hF] at h1
-  · have h2 : f k p = 0 := by
-      by_contra hc
-      exact h0 (hsupp k p hp hc)
-    have h3 : (fun g : Γ => (N k).indicator (T (f k)) (g⁻¹ • p)) = fun _ => 0 :=
-      funext fun g => indicator_of_notMem (fun hc => h0 ⟨_, hc⟩) _
-    rw [h3, show T (f k) p = 0 by simp only [T, h2, mul_zero]]
-    exact hasSum_zero
+  have key : ∀ᵐ p ∂(hypVolume.restrict D), HasSum (fun g : Γ => ∑ k, (N k).indicator (T (f k)) (g⁻¹ • p)) (T (fun p => ∑ k, f k p) p) := by
+    filter_upwards [ae_restrict_of_ae_restrict_of_subset hD (ae_restrict_mem measurableSet_upperHalfSpace)] with p hp
+    rw [show T (fun p => ∑ k, f k p) p = ∑ k, T (f k) p from Finset.mul_sum _ _ _]
+    refine hasSum_sum fun k _ => ?_
+    have hF : ∀ γ : Γ, T (f k) (γ • p) = T (f k) p := fun γ => hf k γ p hp
+    by_cases h0 : ∃ γ : Γ, γ • p ∈ N k
+    · obtain ⟨γ, hγ⟩ := h0
+      have h1 := hasSum_single (f := fun g : Γ => (N k).indicator (T (f k)) (g⁻¹ • p)) γ⁻¹ fun g hg => by
+        refine indicator_of_notMem (fun hc => hg ?_) _
+        have h2 := hdis k (g⁻¹ * γ⁻¹) (γ • p) hγ (by rw [smul_smul, inv_mul_cancel_right]; exact hc)
+        exact inv_mul_eq_one.1 h2
+      simp only [inv_inv] at h1
+      rwa [indicator_of_mem hγ, hF] at h1
+    · have h2 : f k p = 0 := by
+        by_contra hc
+        exact h0 (hsupp k p hp hc)
+      have h3 : (fun g : Γ => (N k).indicator (T (f k)) (g⁻¹ • p)) = fun _ => 0 :=
+        funext fun g => indicator_of_notMem (fun hc => h0 ⟨_, hc⟩) _
+      rw [h3, show T (f k) p = 0 by simp only [T, h2, mul_zero]]
+      exact hasSum_zero
+  refine ⟨?_, ?_⟩
+  · have h1 := integrableOn_of_hasSum h (integrable_finset_sum _ fun k _ => hon' k) key
+    rw [IntegrableOn, hr, integrable_withDensity_iff_integrable_smul' measurable_hypDensity (hlt D)] at h1
+    exact (integrable_congr (hae _ D hD)).1 h1
+  · rw [hint _ D hD, Finset.sum_congr rfl fun k _ => (hint (f k) (N k) (hNU k)).trans (integral_indicator (hN k)).symm,
+      ← integral_finset_sum _ fun k _ => hon' k]
+    exact (integral_eq_setIntegral_of_hasSum h (integrable_finset_sum _ fun k _ => hon' k) key).symm
 
 end QOU.HyperbolicVolume.Neumann

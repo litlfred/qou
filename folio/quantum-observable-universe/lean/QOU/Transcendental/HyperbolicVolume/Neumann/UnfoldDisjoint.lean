@@ -24,7 +24,7 @@ theorem setIntegral_eq_of_disjoint {Γ : Subgroup SL2C} [Countable Γ] {D : Set 
     (hf : ∀ γ : Γ, ∀ p ∈ upperHalfSpace, ((γ • p) 2 : ℂ) ^ 3 * f (γ • p) = (p 2 : ℂ) ^ 3 * f p)
     {N : Set (Fin 3 → ℝ)} (hN : MeasurableSet N) (hNU : N ⊆ upperHalfSpace) (hdis : ∀ γ : Γ, ∀ p ∈ N, γ • p ∈ N → γ = 1)
     (hsupp : ∀ p ∈ upperHalfSpace, f p ≠ 0 → ∃ γ : Γ, γ • p ∈ N) (hi : IntegrableOn f N) : ∫ p in D, f p = ∫ p in N, f p := by
-  simpa using setIntegral_sum_eq_of_disjoint (κ := Unit) hD h (f := fun _ => f) (fun _ => hf) (N := fun _ => N) (fun _ => hN) (fun _ => hNU)
+  simpa using And.right <| setIntegral_sum_eq_of_disjoint (κ := Unit) hD h (f := fun _ => f) (fun _ => hf) (N := fun _ => N) (fun _ => hN) (fun _ => hNU)
     (fun _ => hdis) (fun _ => hsupp) fun _ => hi
 
 end QOU.HyperbolicVolume.Neumann
