@@ -1108,6 +1108,9 @@
   "QOU/Core/ClusterCumulant.lean": {
    "stage": 3
   },
+  "QOU/Core/ColourCondensationEquivalence.lean": {
+   "stage": 3
+  },
   "QOU/Core/ConcaveHermiteHadamardStagedCut.lean": {
    "stage": 4
   },
