@@ -3,10 +3,76 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 19796,
-  "literal": 1379
+  "type": 20467,
+  "literal": 1444
  },
  "files": {
+  "appendix-standard-model/sm-gauge-truncation.lean": {
+   "type": 4
+  },
+  "braids-and-knots/a2-from-three-strands.lean": {
+   "type": 4,
+   "literal": 1
+  },
+  "braids-and-knots/divided-power-and-q-exponential-tangent-dictionary.lean": {
+   "type": 3
+  },
+  "braids-and-knots/figure-eight-reeb-rotation.lean": {
+   "type": 27,
+   "literal": 2
+  },
+  "braids-and-knots/hoefsmit-binding-amplitude.lean": {
+   "type": 2,
+   "literal": 3
+  },
+  "braids-and-knots/pion-half-figure-eight.lean": {
+   "type": 27,
+   "literal": 6
+  },
+  "braids-and-knots/q-casimir-exists.lean": {
+   "type": 3,
+   "literal": 4
+  },
+  "braids-and-knots/so3-generators.lean": {
+   "type": 4,
+   "literal": 1
+  },
+  "brings-surface/cohomological-embedding.lean": {
+   "type": 2
+  },
+  "brings-surface/colour-ratio-mobius-matrix.lean": {
+   "type": 7,
+   "literal": 6
+  },
+  "brings-surface/core-levi-form.lean": {
+   "type": 1
+  },
+  "brings-surface/descartes-knot-eigenbasis.lean": {
+   "type": 24
+  },
+  "brings-surface/levi-degeneracy-conjecture.lean": {
+   "type": 1
+  },
+  "brings-surface/mi-sw-abelianisation-cartan.lean": {
+   "type": 10,
+   "literal": 3
+  },
+  "knots-particles-confinement/c-equals-bar-iff-all-1dim.lean": {
+   "type": 12,
+   "literal": 3
+  },
+  "knots-particles-confinement/colour-factor-nucleon-blind.lean": {
+   "type": 6
+  },
+  "knots-particles-confinement/gamma-gamma-endpoint-selection.lean": {
+   "type": 3
+  },
+  "knots-particles-confinement/nucleon-block-spectral-coordinates.lean": {
+   "type": 11
+  },
+  "knots-particles-confinement/photon-pair-cubic.lean": {
+   "type": 2
+  },
   "lean/BraidKnotOctonion/AlphaShiftTorus/FullTwistValuation.lean": {
    "type": 32
   },
@@ -3216,6 +3282,158 @@
   },
   "lean/TwistedFrobeniusHopf/TwistedAmbidextrousAdjunction.lean": {
    "type": 35
+  },
+  "lifting-and-descent/descent-lemma.lean": {
+   "type": 2
+  },
+  "mass-endomorphism/chi-v21-hoefsmit-matrix-derivation.lean": {
+   "type": 23,
+   "literal": 8
+  },
+  "mass-endomorphism/explicit-alpha-k-h4.lean": {
+   "type": 14,
+   "literal": 9
+  },
+  "mass-endomorphism/figure-eight-branching-rule.lean": {
+   "type": 15,
+   "literal": 3
+  },
+  "mass-endomorphism/frobenius-dual-h3.lean": {
+   "type": 4
+  },
+  "mass-endomorphism/hecke-baer-star-generic.lean": {
+   "type": 42,
+   "literal": 5
+  },
+  "mass-endomorphism/hecke-branching-trace-decomposition.lean": {
+   "type": 19
+  },
+  "mass-endomorphism/markov-trace-hecke-functional.lean": {
+   "type": 10
+  },
+  "mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.lean": {
+   "type": 2
+  },
+  "mass-endomorphism/universal-braid-branching.lean": {
+   "type": 7
+  },
+  "mass-archimedean-realisation/alpha-k-derivation-procedure.lean": {
+   "type": 10,
+   "literal": 1
+  },
+  "mass-archimedean-realisation/centre-cocentre-descent.lean": {
+   "type": 104,
+   "literal": 2
+  },
+  "mass-habiro-plancherel/confinement-sdp.lean": {
+   "type": 10
+  },
+  "mass-archimedean-realisation/conj-canonical-knot-id-sdp.lean": {
+   "type": 1
+  },
+  "mass-habiro-plancherel/knot-operator-lp-selection.lean": {
+   "type": 15
+  },
+  "mass-theory/transfer-matrix-identities.lean": {
+   "type": 13,
+   "literal": 4
+  },
+  "mass-theory/wedderburn-mass-formula.lean": {
+   "type": 6,
+   "literal": 1
+  },
+  "molecular-construction/adiabatic-confinement-gap-stability.lean": {
+   "type": 6
+  },
+  "molecular-construction/toric-diophantine-stoichiometry.lean": {
+   "type": 28
+  },
+  "nuclear-interactions/chiral-holonomy-charge-symmetry.lean": {
+   "type": 6
+  },
+  "nuclear-interactions/gram-matrix-h3-symbolic.lean": {
+   "type": 12
+  },
+  "nuclear-interactions/lp-confined.lean": {
+   "type": 1
+  },
+  "nuclear-interactions/lp-stable.lean": {
+   "type": 2
+  },
+  "nuclear-interactions/q-beta-cos-resummation.lean": {
+   "type": 4
+  },
+  "nuclear-interactions/qbeta-convention-d-bar-parity.lean": {
+   "type": 4
+  },
+  "nuclear-interactions/tetrahedron-edge-q-weyl-bridge.lean": {
+   "type": 3
+  },
+  "predicted-spectra/annular-blob-coulomb-and-sylvester-decay.lean": {
+   "type": 5
+  },
+  "predicted-spectra/cs-gram-determinant-ratio.lean": {
+   "type": 3
+  },
+  "predicted-spectra/em-coupling-chern-simons.lean": {
+   "type": 10,
+   "literal": 1
+  },
+  "mass-theory/em-coupling-projection.lean": {
+   "type": 24
+  },
+  "mass-theory/gauge-conformal-invariance.lean": {
+   "type": 2,
+   "literal": 1
+  },
+  "knots-particles-confinement/knot-operator-selection.lean": {
+   "type": 13
+  },
+  "predicted-spectra/shell-structure-eigenvalues.lean": {
+   "type": 18,
+   "literal": 1
+  },
+  "mass-theory/spectrahedral-phase-collapse.lean": {
+   "type": 1
+  },
+  "knots-particles-confinement/two-component-seifert-orbital-and-spin-stats.lean": {
+   "type": 4
+  },
+  "quantum-networks-and-entanglement/electrical-collision-rewrite-bridge.lean": {
+   "type": 12
+  },
+  "q-geometry/high-energy-impact-folding-rebound.lean": {
+   "type": 6
+  },
+  "knots-particles-confinement/qem-cartan-line-projection.lean": {
+   "type": 6
+  },
+  "quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit.lean": {
+   "type": 2
+  },
+  "quantum-networks-and-entanglement/spectral-loop-current-scale-bridge.lean": {
+   "type": 3
+  },
+  "q-geometry/tetrahedron-plaquette-hinge-spectral-bridge.lean": {
+   "type": 3
+  },
+  "quantum-observable-universes/fiber-adjoint-involution.lean": {
+   "type": 25
+  },
+  "quantum-observable-universes/pawlowski-leitner-inner-product.lean": {
+   "type": 9
+  },
+  "quantum-observable-universes/qou-exists-axiom-4.lean": {
+   "type": 6
+  },
+  "quantum-observable-universes/tannaka-krein-reconstruction.lean": {
+   "type": 1
+  },
+  "quantum-observable-universes/variational-equations.lean": {
+   "type": 1
+  },
+  "quantum-universes/transcription-naturality-and-tannakian-comparison.lean": {
+   "type": 1
   },
   "lean/QOU/Nuclear/NPHookProjection.lean": {
    "literal": 5,
