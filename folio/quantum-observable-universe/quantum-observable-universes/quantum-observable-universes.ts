@@ -228,6 +228,8 @@ export default chapter({
       blocks: [
         "quantum-universe-explication",
         "quantum-gauge-group",
+        "symplectic-equals-special-linear-rank-two",
+        "symplectic-equals-special-linear-rank-two-proof",
         "oq-su2-pbw-basis",
         "oq-su2-pbw-basis-proof",
         "oq-su2-hopf-bijective-antipode",
