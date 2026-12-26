@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
-open MeasureTheory Set Metric
+open Set Metric
 open scoped Pointwise
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.DevelopedTets
 open QOU.FluidDynamics QOU.HyperbolicVolume
