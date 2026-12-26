@@ -46,7 +46,7 @@ theorem tendsto_massClass_all
   rw [QOU.Mass.KohnoWeightedClass.massClass_kz_all c κ w wi hw h0 h1, ← heckeWord_eq]
   simp only [QOU.Mass.KohnoWeighted.kzEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe,
     AlgHom.coe_coe]
-  rw [QOU.Mass.KohnoWeighted.trace_toEnd_mul]
+  erw [QOU.Mass.KohnoWeighted.trace_toEnd_mul]
   refine tendsto_const_nhds.mul (tendsto_const_nhds.mul ?_)
   exact ((continuous_trace_mul _).tendsto _).comp (tendsto_scaledMultInt c κ ℓ)
 

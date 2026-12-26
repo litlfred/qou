@@ -35,7 +35,7 @@ instance ribbon : MathlibExt.RibbonCategory (DH Ψ c) where
     apply eq_of_whiskerRight_comp_evaluation (X := X)
     rw [rightAdjointMate_comp_evaluation]
     apply hom_ext
-    rw [comp_val, comp_val]
+    erw [comp_val, comp_val]
     exact eps_twist c (ε_ X Xᘁ)
 end Ribbon
 section Dimension
