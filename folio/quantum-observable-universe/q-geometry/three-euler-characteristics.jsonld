@@ -39,6 +39,7 @@
     "notation",
     "brings-surface"
   ],
+  "leanRef": "qou:QOU.Information.hhEuler_curve",
   "text": "three-euler-characteristics.md",
   "provenance": "authored"
 }

@@ -3287,9 +3287,7 @@ import QOU.InformationTheory.BeltramiReeb
 import QOU.InformationTheory.BlockRigidity
 import QOU.InformationTheory.BoundedObservationalCompleteness
 import QOU.InformationTheory.CMBFunctor
-import QOU.InformationTheory.ChiMinusSix
 import QOU.InformationTheory.CocenterTraceFactor
-import QOU.InformationTheory.ComplexityDictionaryOptions
 import QOU.InformationTheory.CountingDecisionBarrier
 import QOU.InformationTheory.CountingModuliGrade
 import QOU.InformationTheory.DimqRegularisationIdentities
@@ -3304,8 +3302,6 @@ import QOU.InformationTheory.HochschildH1
 import QOU.InformationTheory.HorizonFunctor
 import QOU.InformationTheory.InformationTheoryRoot
 import QOU.InformationTheory.JetHorizon
-import QOU.InformationTheory.JetHorizonScaffold
-import QOU.InformationTheory.JetHorizonTransfer
 import QOU.InformationTheory.JonesTractableOrders
 import QOU.InformationTheory.MagnitudeAxisBoundary
 import QOU.InformationTheory.MagnitudeTraceCommutator

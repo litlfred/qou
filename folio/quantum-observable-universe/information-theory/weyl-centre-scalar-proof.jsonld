@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-weyl-centre-scalar",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:weyl-centre-scalar",
+  "kind": "proof",
+  "title": "Proof: inner derivations of a commutative algebra vanish; an element commuting with a generating set is central",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-weyl-centre-scalar"
+  ],
+  "text": "weyl-centre-scalar-proof.md",
+  "provenance": "authored"
+}

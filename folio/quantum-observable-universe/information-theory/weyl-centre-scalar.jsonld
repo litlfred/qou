@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-weyl-centre-scalar",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:weyl-centre-scalar",
+  "kind": "lemma",
+  "title": "Inner derivations of a commutative algebra vanish; an element commuting with a generating set is central",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cocenter-trace-and-outer-derivation-wall"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-weyl-centre-scalar"
+  ],
+  "tags": [
+    "derivation",
+    "inner-derivation",
+    "centre",
+    "weyl-algebra"
+  ],
+  "leanRef": "qou:QOU.Information.eq_algebraMap_of_commute_gen",
+  "text": "weyl-centre-scalar.md",
+  "provenance": "authored"
+}

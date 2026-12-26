@@ -12,7 +12,7 @@ export default remark({
     {
       kind: "status",
       date: "2026-12-16",
-      body: "Wires QOU.InformationTheory.CountingDecisionBarrier (transfer_not_entailed_by_toda, separatedCountingDecisionWorld), QOU.InformationTheory.OptionBCountingTransfer (generic_transfer_false), QOU.InformationTheory.ComplexityDictionaryOptions (trace_notInFP_of_sep), HeckeTemperleyLieb.GCTMultiplicityObstruction, and QOU.InformationTheory.GCTPerRankObstruction (schur_obstruction_all_ranks; beans qou-0vqb, qou-2yrn).",
+      body: "Wires QOU.InformationTheory.CountingDecisionBarrier (transfer_not_entailed_by_toda, separatedCountingDecisionWorld), QOU.InformationTheory.OptionBCountingTransfer (generic_transfer_false), QOU.InformationTheory.ComplexityDictionaryOptions (trace_notInFP_of_sep; retired to fsh-guts 2026-12-26, owner card), HeckeTemperleyLieb.GCTMultiplicityObstruction, and QOU.InformationTheory.GCTPerRankObstruction (schur_obstruction_all_ranks; beans qou-0vqb, qou-2yrn).",
     },
   ],
   uses: [

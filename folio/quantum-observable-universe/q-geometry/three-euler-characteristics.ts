@@ -12,7 +12,9 @@ export default remark({
   ],
   cites: ["hartshorne-1977", "loday-1998"],
   tags: ["euler-characteristic", "hochschild-homology", "quantum-dimension", "notation", "brings-surface"],
+  lean: { ref: "qou:QOU.Information.hhEuler_curve", validation: "not_checked" },
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "lean.ref added (bean qou-fbit, owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM2h6iSGvSPCo2fXBen72Ejh): QOU.Information.hhEuler_curve proves that the alternating sum of Hochschild dimensions of a genus-g curve is 2 - 2g (lean/QOU/InformationTheory/EulerCharacteristicOfHochschild.lean)." },
     { kind: "status", date: "2026-12-07", body: "**Derived given named choice N46** (`conj:fibre-polynomial-growth`, owner card 2026-12-07). Polynomial growth of the fibre ranks gives `n = 2`; at `n = 2`, with the rank-one antisymmetric channel of the volume axiom, the rank-naturality condition holds (Lean `QOU.BraidsAndKnots.FibreRankGrowth.rankNaturality_of_polyBounded`), so the argument here, stated under rank-naturality, applies. Supersedes the 2026-12-06 Conditional note." },
     { kind: "status", date: "2026-12-06", body: "**Conditional on `conj:fibre-rank-naturality`.** The rank-two state bundle in the Riemann-Roch rank factor takes `rk V = 2` from the volume axiom, which is conditional on rank-naturality. Nothing here is Derived; no instance of the rank-naturality class is asserted for the framework. See litlfred/qou#12554." },
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): | $w(A)$ | obstruction class of the Wigner axiom | the substrate | pairs to $\\chi_{\\mathrm{eu}}(M_0) = -6$ under the axiom |" },

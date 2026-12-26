@@ -88,6 +88,8 @@ export default chapter({
         "geometry-of-incompleteness-proof",
         "cocenter-trace-and-outer-derivation-wall",
         "cocenter-trace-and-outer-derivation-wall-proof",
+        "weyl-centre-scalar",
+        "weyl-centre-scalar-proof",
         "skein-transseries-grade-and-counting-decision-barrier",
         "skein-transseries-grade-and-counting-decision-barrier-proof",
         "incompleteness-horizon",
