@@ -81,6 +81,25 @@ Not proved: that a probability law for the count exists (it needs positivity of 
 
 So a transition operator exists under that assumption, and the second reason is narrower than stated. Still open: which passage or word is the decay, how the lepton strand is tied to the electron word, and the density of final states. The beta decay thread has asked the owner about the second.
 
+## 4. Do the existing photon and operator supply the rest?
+
+Three questions of the owner, 2026-12-26.
+
+**Does the photon word come out of the γγ calculation?** The enumeration of γγ words of length at most 8 (`computations/probes/beta_pair_creation_word/`) and the linking rule select V^3, V = σ₁σ₂⁻¹, for the decay with the lepton strand. By `prop:borromean-two-photon-factorisation` (Lean) V^3 = γ(0,0,qh) γ(0,0,-q⁻¹h). So photon words appear, and both are used up in the transition. The other two allowed words are V₀V₁V₀V₁ and V₁V₀V₁V₀; neither is V₁^3 with one more vertex inserted. So no emitted photon comes out of that search. The nucleon word factors in the same way, so the factorisation does not single out the decay.
+
+**Is the photon's position missing?** The ruling of 2026-12-07 gives it a wave in (O_q(S²) ⊗ End(V^3))^(U_q)[[x]]: a direction and a formal variable x. Nothing found makes x a distance.
+
+**Can the full twisted Dirac operator give the term quadratic in the curvature?** The action stops at the square by definition (`def:categorical-lagrangian`). `prop:dirac-power-expansion` puts the first such term in tr D^4. The closest known result is Theorem 28 of Marcolli and van Suijlekom: for a Dirac operator on a square lattice in R^4 with a unitary L_e on every edge, tr D^4 is a constant minus 1/4 of the sum over plaquettes of the trace of the holonomy and its adjoint, which is the Wilson form. Its hypotheses against the paper:
+
+| Hypothesis there | Here |
+|---|---|
+| Edges carry unitaries that vary | The connection from the frame coaction is a change of frame of the free one, so it has no curvature (calculation of the first-principles thread) |
+| Gamma matrices that anticommute | `rem:dirac-power-expansion-action-terms` says that the paper's operator carries no Clifford action |
+| A square lattice in R^4 | The lattice of N64, with five steps of sum zero. Its parallelograms are 4-cycles too; the count of cycles has not been redone |
+| The function f(x) = x^4 is chosen | The action uses x^2 |
+
+So the method would supply the form of the photon's energy, given a connection that varies and an action that goes beyond the square. The weight of the fourth power against the square is an input there as well.
+
 ## Literature
 
 The emission law is known: Bloch and Nordsieck (1937), for the soft radiation of an electron, and Glauber (1951), for the Poisson law from a prescribed source. What is added here is only the form over a commutative ring, through factorial moments, and the Lean proof. Building creation and removal operators from a braiding is also known: Pusz and Woronowicz (1989) for the quantum group SU(2), and Bozejko and Speicher (1994) for the sum over permutations.
@@ -89,3 +108,6 @@ The emission law is known: Bloch and Nordsieck (1937), for the soft radiation of
 * R. J. Glauber, Some Notes on Multiple-Boson Processes, Phys. Rev. 84 (1951) 395. https://doi.org/10.1103/PhysRev.84.395
 * W. Pusz, S. L. Woronowicz, Twisted second quantization, Rep. Math. Phys. 27 (1989) 231.
 * M. Bozejko, R. Speicher, Completely positive maps on Coxeter groups, deformed commutation relations, and operator spaces, Math. Ann. 300 (1994) 97. https://arxiv.org/abs/funct-an/9408002
+* M. Marcolli, W. D. van Suijlekom, Gauge networks in noncommutative geometry (2013). https://arxiv.org/abs/1301.3480 (section 4 read)
+* A. H. Chamseddine, A. Connes, The spectral action principle (1996). https://arxiv.org/abs/hep-th/9606001 (abstract read)
+* B. Iochum, C. Levy, A. Sitarz, Spectral action on SU_q(2) (2008). https://arxiv.org/abs/0803.1058 (abstract read)
