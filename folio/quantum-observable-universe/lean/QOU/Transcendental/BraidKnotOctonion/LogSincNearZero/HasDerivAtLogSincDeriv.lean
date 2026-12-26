@@ -45,7 +45,6 @@ theorem hasDerivAt_logSinc_deriv {x : ℝ} (hx : 0 < x) (hxpi : x < π) :
   have h2 : HasDerivAt (fun y : ℝ => 1 / y) (-(1 / x ^ 2)) x := by
     simpa [one_div] using hasDerivAt_inv (ne_of_gt hx)
   have := h1.sub h2
-  convert this using 1
-  ring
+  exact this.congr_deriv (by ring)
 
 end QOU.Knot.FigureEightVolume
