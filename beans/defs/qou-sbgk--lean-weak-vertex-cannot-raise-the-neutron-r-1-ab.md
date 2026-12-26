@@ -41,3 +41,10 @@ Preregistered (7d8c1d9241), then exact probe `computations/probes/neutron_weak_v
 T(3,5)V³ → R(1) = 0 (agrees); V³ ⊗ spectator electron → 3/4, identical to V³ (bean's 3/32 NOT
 reproduced under main's functional; scope a). e⁻V³ and W* loop: no definition on main, still open.
 Counting lemma already on main via #17502; this branch now adds only the probe folder. PR waits on owner card.
+
+## 2026-12-26 12:15Z — candidate words already on main (exploratory, not preregistered, no PR)
+main's bound-electron words (NPBoundElectronMarkovRatios.lean, audit 2026-12-18): γγ clasp V³·σ₂² and
+Hopf loop V³·J, J = σ₂σ₁σ₀σ₀σ₁σ₂ (0-based). Under the convention-D flavour cell (#19798's functional),
+exact sympy: clasp R(1) = 3/4, Hopf loop R(1) = 3/4, inverse clasp R(1) = 3/4. So if e⁻V³ := clasp the
+bean's 1/4 is not reproduced; if the W* loop := Hopf loop the bean's 3/4 is. Using these words as the
+definitions is a reading and waits on an owner card (thread "Finish mixing and electroweak PRs").
