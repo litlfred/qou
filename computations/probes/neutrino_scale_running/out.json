@@ -1,0 +1,155 @@
+{
+  "M_R_GeV": "69359320647.4",
+  "m3_tree_meV": "50.5323681944",
+  "variants": {
+    "one_loop_lambda_running": {
+      "lambda_at_MR": "-0.03693014",
+      "yt_at_MR": "0.53869939",
+      "kappa3_MZ_over_MR": "0.7772247569",
+      "ytau_sq_MR_over_MZ": "1.03404181",
+      "step_halving_change": "6.3e-10",
+      "splitting_ratio_relative_change": "-8.2322e-5",
+      "R1": {
+        "m3_meV": "40.61199993",
+        "dm31_eV2": "0.001649334538"
+      },
+      "R2": {
+        "m3_meV": "39.27500758",
+        "dm31_eV2": "0.001542526221"
+      }
+    },
+    "one_loop_lambda_witness_midpoint": {
+      "lambda_at_MR": "0.065244904",
+      "yt_at_MR": "0.53869939",
+      "kappa3_MZ_over_MR": "0.7575208034",
+      "ytau_sq_MR_over_MZ": "1.03404181",
+      "step_halving_change": "7.77e-10",
+      "splitting_ratio_relative_change": "-8.2322e-5",
+      "R1": {
+        "m3_meV": "39.58241749",
+        "dm31_eV2": "0.001566767775"
+      },
+      "R2": {
+        "m3_meV": "38.27932015",
+        "dm31_eV2": "0.001465306351"
+      }
+    },
+    "two_loop_couplings_lambda_running": {
+      "lambda_at_MR": "-0.018487981",
+      "yt_at_MR": "0.51391111",
+      "kappa3_MZ_over_MR": "0.7892419372",
+      "ytau_sq_MR_over_MZ": "1.01256872",
+      "step_halving_change": "1.5e-9",
+      "splitting_ratio_relative_change": "-8.1531e-5",
+      "R1": {
+        "m3_meV": "40.38353316",
+        "dm31_eV2": "0.001630829751"
+      },
+      "R2": {
+        "m3_meV": "39.88226416",
+        "dm31_eV2": "0.001590594995"
+      }
+    }
+  },
+  "comparison": {
+    "source": "NuFIT 6.0 normal ordering; 3 sigma 2.451-2.578 (1e-3 eV^2)",
+    "tree_as_published": {
+      "dm31_deviation_pct": "1.6124",
+      "dm31_pull_sigma": "1.93",
+      "outside_3sigma": false,
+      "dm21_eV2": "7.63671e-5",
+      "dm21_pull_sigma": "0.7722",
+      "sum_m_nu_NO_meV": "59.2712",
+      "m_bb_NO_meV": [
+        "1.414",
+        "3.696"
+      ],
+      "P_ee_7Be_pull": "-0.08839",
+      "P_ee_8B_pull": "-0.2563"
+    },
+    "one_loop_lambda_running/R1": {
+      "dm31_deviation_pct": "-34.368",
+      "dm31_pull_sigma": "-41.13",
+      "outside_3sigma": true,
+      "dm21_eV2": "4.9326e-5",
+      "dm21_pull_sigma": "-13.46",
+      "sum_m_nu_NO_meV": "47.6352",
+      "m_bb_NO_meV": [
+        "1.137",
+        "2.97"
+      ],
+      "P_ee_7Be_pull": "-0.452",
+      "P_ee_8B_pull": "-1.25"
+    },
+    "one_loop_lambda_running/R2": {
+      "dm31_deviation_pct": "-38.618",
+      "dm31_pull_sigma": "-46.21",
+      "outside_3sigma": true,
+      "dm21_eV2": "4.61317e-5",
+      "dm21_pull_sigma": "-15.14",
+      "sum_m_nu_NO_meV": "46.067",
+      "m_bb_NO_meV": [
+        "1.099",
+        "2.872"
+      ],
+      "P_ee_7Be_pull": "-0.5253",
+      "P_ee_8B_pull": "-1.339"
+    },
+    "one_loop_lambda_witness_midpoint/R1": {
+      "dm31_deviation_pct": "-37.653",
+      "dm31_pull_sigma": "-45.06",
+      "outside_3sigma": true,
+      "dm21_eV2": "4.68567e-5",
+      "dm21_pull_sigma": "-14.76",
+      "sum_m_nu_NO_meV": "46.4276",
+      "m_bb_NO_meV": [
+        "1.108",
+        "2.895"
+      ],
+      "P_ee_7Be_pull": "-0.5078",
+      "P_ee_8B_pull": "-1.319"
+    },
+    "one_loop_lambda_witness_midpoint/R2": {
+      "dm31_deviation_pct": "-41.691",
+      "dm31_pull_sigma": "-49.89",
+      "outside_3sigma": true,
+      "dm21_eV2": "4.38223e-5",
+      "dm21_pull_sigma": "-16.36",
+      "sum_m_nu_NO_meV": "44.8992",
+      "m_bb_NO_meV": [
+        "1.071",
+        "2.8"
+      ],
+      "P_ee_7Be_pull": "-0.5855",
+      "P_ee_8B_pull": "-1.399"
+    },
+    "two_loop_couplings_lambda_running/R1": {
+      "dm31_deviation_pct": "-35.104",
+      "dm31_pull_sigma": "-42.01",
+      "outside_3sigma": true,
+      "dm21_eV2": "4.87726e-5",
+      "dm21_pull_sigma": "-13.75",
+      "sum_m_nu_NO_meV": "47.3673",
+      "m_bb_NO_meV": [
+        "1.13",
+        "2.953"
+      ],
+      "P_ee_7Be_pull": "-0.464",
+      "P_ee_8B_pull": "-1.266"
+    },
+    "two_loop_couplings_lambda_running/R2": {
+      "dm31_deviation_pct": "-36.705",
+      "dm31_pull_sigma": "-43.92",
+      "outside_3sigma": true,
+      "dm21_eV2": "4.75693e-5",
+      "dm21_pull_sigma": "-14.38",
+      "sum_m_nu_NO_meV": "46.7793",
+      "m_bb_NO_meV": [
+        "1.116",
+        "2.917"
+      ],
+      "P_ee_7Be_pull": "-0.491",
+      "P_ee_8B_pull": "-1.3"
+    }
+  }
+}
