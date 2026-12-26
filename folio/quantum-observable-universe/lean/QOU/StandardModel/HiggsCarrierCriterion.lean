@@ -3,8 +3,12 @@ import Mathlib.Tactic
 /-!
 # Which object does the Higgs carrier represent? Four criteria on `4₁`, `T(2,8)`, `L10n36`
 
-Bean `qou-4tee`, research only (owner 2026-12-04: both `4₁` and `T(2,8)` stay open). Audit:
-`docs/audits/2026-12-26-higgs-carrier-criterion.md` (criteria preregistered before this file).
+Bean `qou-4tee`. Audit: `docs/audits/2026-12-26-higgs-carrier-criterion.md` (criteria preregistered
+before this file). Owner ruling 2026-12-26 (card tap "The doublet; h is its A+ part", superseding the
+2026-12-04 "leave both open"): the carrier stands for the doublet `H`, the boson `h` is its bar-even
+`A₊` channel, so K1 is silent (`doublet_never_cp_fixed`) and `t28_unique_K2_K3_K4x` makes `T(2,8)` the
+Higgs carrier; `4₁` stays the Higgs mass mechanism. Used by the N12 row, `def:higgs-boson`,
+`def:higgs-field` and `ident:electroweak-higgs-torus-link-triplet`.
 
 `def:antiparticle` is the CP image: mirror word and dual strand weights. An object is modelled as a
 pair (word, weight), the weight `y` standing for the hypercharge on the strands; CP sends

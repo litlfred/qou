@@ -1,7 +1,7 @@
 **Hyperbolic volumes and the topological mass ansatz.**
 Inertial mass originates in the topology of knot complements. The framework identifies every particle with a knot or link $K$ ([skein decomposition](#rem:skein-decomposition)). Each knot carries a **hyperbolic volume** $\mathrm{Vol}(K)$. This evaluates the volume of the complete hyperbolic metric on the complement $S^3 \setminus K$, computed via the Bloch--Wigner dilogarithm. Torus knots, such as the trefoil $3_1$, have zero hyperbolic volume. Hyperbolic knots have positive volume.
 
-The framework identifies the Higgs boson with the figure-eight knot $4_1$ ([cohomological embedding](#prop:cohomological-embedding)). Its volume is
+The framework reads the figure-eight knot $4_1$ as the Higgs mass mechanism ([cohomological embedding](#prop:cohomological-embedding)); the Higgs doublet itself is carried by $T(2,8)$. Its volume is
 
 $$
   \mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) = 6\,\Lambda(\pi/3)
