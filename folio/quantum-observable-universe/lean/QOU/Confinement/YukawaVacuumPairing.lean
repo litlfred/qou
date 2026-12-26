@@ -73,9 +73,16 @@ namespace QOU.QuarkState.YukawaVacuumPairing
 
 open Matrix
 
-variable {R : Type*} [Field R]
+/-! ## Ring level
 
-/-! ## Part 1: operators commuting with the unbroken grading -/
+Parts 1–4 below are split by the base ring they need: the gradings, projectors, pivotal traces,
+splits and the compressed `Ř` pairing are over any commutative ring; the commutant and idempotent
+statements need an integral domain; the integer-power (`zpow`) statements of Parts 2 and 4 are
+over a field. -/
+
+section RingLevel
+
+variable {R : Type*} [CommRing R]
 
 /-- Doublet grading `diag(a, b)` (slot 0 = `u`, slot 1 = `d`). -/
 def Kg (a b : R) : Matrix (Fin 2) (Fin 2) R := !![a, 0; 0, b]
@@ -85,6 +92,99 @@ def Pu : Matrix (Fin 2) (Fin 2) R := !![1, 0; 0, 0]
 
 /-- Weight projector on the `d` slot. -/
 def Pd : Matrix (Fin 2) (Fin 2) R := !![0, 0; 0, 1]
+
+theorem qtrace_Pu (a b : R) : trace (Kg a b * Pu) = a := by
+  simp [Kg, Pu, Matrix.trace, Fin.sum_univ_two]
+
+theorem qtrace_Pd (a b : R) : trace (Kg a b * Pd) = b := by
+  simp [Kg, Pd, Matrix.trace, Fin.sum_univ_two]
+
+/-- Weight projector on slot `v`. -/
+def Pslot (v : Fin 2) : Matrix (Fin 2) (Fin 2) R := if v = 0 then Pu else Pd
+
+/-- Strand type. -/
+inductive Ty | quark | lepton
+  deriving DecidableEq
+
+/-- Strand flavour (doublet slot): `u` = slot 0, `d` = slot 1. -/
+inductive Fl | u | d
+  deriving DecidableEq
+
+/-- Released energy `E(n ⊗ ν) − E(p ⊗ e⁻)` of a per-strand additive energy, on the states
+`n ⊗ ν = (q u)(q d)(q d)(ℓ u)` and `p ⊗ e⁻ = (q u)(q u)(q d)(ℓ d)` of #8676. -/
+def split (χ : Ty → Fl → R) : R :=
+  (χ .quark .u + χ .quark .d + χ .quark .d + χ .lepton .u) -
+    (χ .quark .u + χ .quark .u + χ .quark .d + χ .lepton .d)
+
+/-- The split reduces to the type × flavour interaction (#8676 `total_eq_iff`). -/
+theorem split_eq_interaction (χ : Ty → Fl → R) :
+    split χ = (χ .quark .d - χ .quark .u) - (χ .lepton .d - χ .lepton .u) := by
+  unfold split; ring
+
+/-- Diagonal per-type energy: `a t` on the vev slot `d`, `b t` on `u`. -/
+def diagEnergy (a b : Ty → R) : Ty → Fl → R
+  | t, .u => b t
+  | t, .d => a t
+
+/-- **General split: four free numbers, one combination enters.** -/
+theorem split_general (a b : Ty → R) :
+    split (diagEnergy a b) = (a .quark - b .quark) - (a .lepton - b .lepton) := by
+  rw [split_eq_interaction]; rfl
+
+/-- **A type-blind energy gives zero split.** -/
+theorem split_typeBlind (ε : Fl → R) : split (fun _ f => ε f) = 0 := by
+  unfold split; ring
+
+/-- Jimbo `Ř` on `V ⊗ V` (`q⁻¹` read as `Ring.inverse q`), basis `uu, ud, du, dd` (first factor = matter, second = Higgs). -/
+noncomputable def Rc (q : R) : Matrix (Fin 4) (Fin 4) R :=
+  !![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - Ring.inverse q, 0; 0, 0, 0, q]
+
+/-- Compression of a `V ⊗ V` operator by a vev in Higgs slot `s` (`0 = u`, `1 = d`):
+`E_{ij} = M_{(i,s),(j,s)}`, index `(i, s) ↦ 2i + s`. -/
+def compress (M : Matrix (Fin 4) (Fin 4) R) (s : Fin 2) : Matrix (Fin 2) (Fin 2) R :=
+  fun i j => M ⟨2 * i.val + s.val, by omega⟩ ⟨2 * j.val + s.val, by omega⟩
+
+/-- **Vev in `d`:** `a·1 + b·Ř` compresses to `diag(a, a + b q)`. -/
+theorem compress_vev_d (q a b : R) :
+    compress (a • (1 : Matrix (Fin 4) (Fin 4) R) + b • Rc q) 1 = !![a, 0; 0, a + b * q] := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [compress, Rc]
+
+/-- **Vev in `u`:** `a·1 + b·Ř` compresses to `diag(a + b q, a + b(q − q⁻¹))`, with `q⁻¹` read as `Ring.inverse q`. -/
+theorem compress_vev_u_ring (q a b : R) :
+    compress (a • (1 : Matrix (Fin 4) (Fin 4) R) + b • Rc q) 0 =
+      !![a + b * q, 0; 0, a + b * (q - Ring.inverse q)] := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [compress, Rc]
+
+/-- **The compressed `Ř` pairing is type-blind, so its split is 0** (vev in `d`). -/
+theorem split_compress_vev_d (q a b : R) :
+    split (fun _ f => match f with | .u => a | .d => a + b * q) = 0 :=
+  split_typeBlind _
+
+/-- `3Q` on a quark strand: `u ↦ 2`, `d ↦ −1`. -/
+def cQuark : Fin 2 → ℤ := ![2, -1]
+
+/-- `3Q` on a lepton strand under premise L: `ν ↦ 0` (slot `u`), `e⁻ ↦ −3` (slot `d`). -/
+def cLepton : Fin 2 → ℤ := ![0, -3]
+
+/-- Flavour → slot. -/
+def slot : Fl → Fin 2
+  | .u => 0
+  | .d => 1
+
+/-- Induced per-strand energy of the vacuum pairing: `χ(t, f) = B_t(vev, f)²`. -/
+def pairEnergy (Bq Bl : Matrix (Fin 2) (Fin 2) R) (v : Fin 2) : Ty → Fl → R
+  | .quark, f => Bq v (slot f) ^ 2
+  | .lepton, f => Bl v (slot f) ^ 2
+
+end RingLevel
+
+/-! ## Part 1 over an integral domain: operators commuting with the unbroken grading -/
+
+section DomainLevel
+
+variable {R : Type*} [CommRing R] [IsDomain R]
 
 /-- **An operator commuting with the grading is weight-diagonal.** -/
 theorem eq_diag_of_commute (a b : R) (hab : a ≠ b) (E : Matrix (Fin 2) (Fin 2) R)
@@ -136,13 +236,19 @@ theorem idem_commute_trace_one (a b : R) (hab : a ≠ b) (e : Matrix (Fin 2) (Fi
     have hy0 : y = 0 := by linear_combination hxy - h1
     rw [hd, h1, hy0]; simp
 
-/-! ## Part 2: the pivotal trace of the vev projector -/
+end DomainLevel
 
-theorem qtrace_Pu (a b : R) : trace (Kg a b * Pu) = a := by
-  simp [Kg, Pu, Matrix.trace, Fin.sum_univ_two]
+/-! ## Field level: integer powers of `q` (Parts 2 and 4) -/
 
-theorem qtrace_Pd (a b : R) : trace (Kg a b * Pd) = b := by
-  simp [Kg, Pd, Matrix.trace, Fin.sum_univ_two]
+section FieldLevel
+
+variable {R : Type*} [Field R]
+
+/-- **Vev in `u`:** `a·1 + b·Ř` compresses to `diag(a + b q, a + b(q − q⁻¹))`. -/
+theorem compress_vev_u (q a b : R) :
+    compress (a • (1 : Matrix (Fin 4) (Fin 4) R) + b • Rc q) 0 =
+      !![a + b * q, 0; 0, a + b * (q - q⁻¹)] := by
+  rw [compress_vev_u_ring, Ring.inverse_eq_inv']
 
 /-- **`tr e_H = 1` iff the vev slot has weight exponent 0**, for `q` not a root of unity. -/
 theorem qtrace_weight_eq_one_iff (q : R) (hq : ∀ n : ℤ, q ^ n = 1 → n = 0) (n : ℤ) :
@@ -160,9 +266,6 @@ theorem no_vev_on_bare_T3 (q : R) (hq : ∀ n : ℤ, q ^ n = 1 → n = 0) :
   exact ⟨fun h => by have := hq 1 h; norm_num at this,
     fun h => by have := hq (-1) h; norm_num at this⟩
 
-/-- Weight projector on slot `v`. -/
-def Pslot (v : Fin 2) : Matrix (Fin 2) (Fin 2) R := if v = 0 then Pu else Pd
-
 /-- **Link to Part 4: `tr e_H = 1` for the charge grading `q^{cH}` puts the vev in a charge-0
 slot.** If the Higgs doublet is graded by `diag(q^{cH 0}, q^{cH 1})` and the vev projector on slot
 `v` has pivotal trace 1, then `cH v = 0`. -/
@@ -177,77 +280,13 @@ theorem vev_charge_zero_of_trace_one (q : R) (hq : ∀ n : ℤ, q ^ n = 1 → n 
     rw [Pslot, if_neg hv, qtrace_Pd] at ht; exact hq _ ht
 
 /-- On an ordered field, `1 < q` means `q` is not a root of unity (for integer powers). -/
-theorem not_root_of_unity_of_one_lt {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L]
-    (q : L) (hq : 1 < q) : ∀ n : ℤ, q ^ n = 1 → n = 0 := by
+theorem not_root_of_unity_of_one_lt [LinearOrder R] [IsStrictOrderedRing R]
+    (q : R) (hq : 1 < q) : ∀ n : ℤ, q ^ n = 1 → n = 0 := by
   intro n h
   have hq0 : 0 < q := lt_trans zero_lt_one hq
   have := zpow_right_injective₀ hq0 (ne_of_gt hq)
   apply this
   simpa using h
-
-/-! ## Part 3: per-strand energies, the general split, and type-blind pairings -/
-
-/-- Strand type. -/
-inductive Ty | quark | lepton
-  deriving DecidableEq
-
-/-- Strand flavour (doublet slot): `u` = slot 0, `d` = slot 1. -/
-inductive Fl | u | d
-  deriving DecidableEq
-
-/-- Released energy `E(n ⊗ ν) − E(p ⊗ e⁻)` of a per-strand additive energy, on the states
-`n ⊗ ν = (q u)(q d)(q d)(ℓ u)` and `p ⊗ e⁻ = (q u)(q u)(q d)(ℓ d)` of #8676. -/
-def split (χ : Ty → Fl → R) : R :=
-  (χ .quark .u + χ .quark .d + χ .quark .d + χ .lepton .u) -
-    (χ .quark .u + χ .quark .u + χ .quark .d + χ .lepton .d)
-
-/-- The split reduces to the type × flavour interaction (#8676 `total_eq_iff`). -/
-theorem split_eq_interaction (χ : Ty → Fl → R) :
-    split χ = (χ .quark .d - χ .quark .u) - (χ .lepton .d - χ .lepton .u) := by
-  unfold split; ring
-
-/-- Diagonal per-type energy: `a t` on the vev slot `d`, `b t` on `u`. -/
-def diagEnergy (a b : Ty → R) : Ty → Fl → R
-  | t, .u => b t
-  | t, .d => a t
-
-/-- **General split: four free numbers, one combination enters.** -/
-theorem split_general (a b : Ty → R) :
-    split (diagEnergy a b) = (a .quark - b .quark) - (a .lepton - b .lepton) := by
-  rw [split_eq_interaction]; rfl
-
-/-- **A type-blind energy gives zero split.** -/
-theorem split_typeBlind (ε : Fl → R) : split (fun _ f => ε f) = 0 := by
-  unfold split; ring
-
-/-- Jimbo `Ř` on `V ⊗ V`, basis `uu, ud, du, dd` (first factor = matter, second = Higgs). -/
-def Rc (q : R) : Matrix (Fin 4) (Fin 4) R :=
-  !![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - q⁻¹, 0; 0, 0, 0, q]
-
-/-- Compression of a `V ⊗ V` operator by a vev in Higgs slot `s` (`0 = u`, `1 = d`):
-`E_{ij} = M_{(i,s),(j,s)}`, index `(i, s) ↦ 2i + s`. -/
-def compress (M : Matrix (Fin 4) (Fin 4) R) (s : Fin 2) : Matrix (Fin 2) (Fin 2) R :=
-  fun i j => M ⟨2 * i.val + s.val, by omega⟩ ⟨2 * j.val + s.val, by omega⟩
-
-/-- **Vev in `d`:** `a·1 + b·Ř` compresses to `diag(a, a + b q)`. -/
-theorem compress_vev_d (q a b : R) :
-    compress (a • (1 : Matrix (Fin 4) (Fin 4) R) + b • Rc q) 1 = !![a, 0; 0, a + b * q] := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [compress, Rc]
-
-/-- **Vev in `u`:** `a·1 + b·Ř` compresses to `diag(a + b q, a + b(q − q⁻¹))`. -/
-theorem compress_vev_u (q a b : R) :
-    compress (a • (1 : Matrix (Fin 4) (Fin 4) R) + b • Rc q) 0 =
-      !![a + b * q, 0; 0, a + b * (q - q⁻¹)] := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [compress, Rc]
-
-/-- **The compressed `Ř` pairing is type-blind, so its split is 0** (vev in `d`). -/
-theorem split_compress_vev_d (q a b : R) :
-    split (fun _ f => match f with | .u => a | .d => a + b * q) = 0 :=
-  split_typeBlind _
-
-/-! ## Part 4: the charge selection rule -/
 
 /-- `B` is invariant under the grading `q^{c}` with integer charges `cH` (Higgs slots) and `cM`
 (matter slots): `B(g x, g y) = B(x, y)` on weight vectors. -/
@@ -275,12 +314,6 @@ theorem pairing_selection (q : R) (hq0 : q ≠ 0) (hq : ∀ n : ℤ, q ^ n = 1 �
   rw [hv, zero_add] at this
   exact hj this
 
-/-- `3Q` on a quark strand: `u ↦ 2`, `d ↦ −1`. -/
-def cQuark : Fin 2 → ℤ := ![2, -1]
-
-/-- `3Q` on a lepton strand under premise L: `ν ↦ 0` (slot `u`), `e⁻ ↦ −3` (slot `d`). -/
-def cLepton : Fin 2 → ℤ := ![0, -3]
-
 /-- **The vacuum pairing with a quark strand vanishes identically.** -/
 theorem pairing_quark_zero (q : R) (hq0 : q ≠ 0) (hq : ∀ n : ℤ, q ^ n = 1 → n = 0)
     (cH : Fin 2 → ℤ) (B : Matrix (Fin 2) (Fin 2) R) (hB : Invariant q cH cQuark B)
@@ -294,16 +327,6 @@ theorem pairing_lepton (q : R) (hq0 : q ≠ 0) (hq : ∀ n : ℤ, q ^ n = 1 → 
     (cH : Fin 2 → ℤ) (B : Matrix (Fin 2) (Fin 2) R) (hB : Invariant q cH cLepton B)
     (v : Fin 2) (hv : cH v = 0) : B v 1 = 0 :=
   pairing_selection q hq0 hq cH cLepton B hB v hv 1 (by decide)
-
-/-- Flavour → slot. -/
-def slot : Fl → Fin 2
-  | .u => 0
-  | .d => 1
-
-/-- Induced per-strand energy of the vacuum pairing: `χ(t, f) = B_t(vev, f)²`. -/
-def pairEnergy (Bq Bl : Matrix (Fin 2) (Fin 2) R) (v : Fin 2) : Ty → Fl → R
-  | .quark, f => Bq v (slot f) ^ 2
-  | .lepton, f => Bl v (slot f) ^ 2
 
 /-- **Split of the charge-conserving vacuum pairing: `B_ℓ(vev, ν)²`.** Three couplings are
 forced to 0; the `ν` coupling is free. -/
@@ -327,5 +350,7 @@ theorem nu_coupling_free (q y : R) (cH : Fin 2 → ℤ) (v : Fin 2) (hv : cH v =
   · obtain ⟨rfl, rfl⟩ := h
     simp [hv, cLepton]
   · simp [h]
+
+end FieldLevel
 
 end QOU.QuarkState.YukawaVacuumPairing
