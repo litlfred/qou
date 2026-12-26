@@ -57,6 +57,23 @@
         },
         "reviewed_tree": "039e8cf6bbde7a33b299cd715d81b5a3fba5aefb",
         "notes": "Fresh referee pass 2026-12-25 (PR #19427): pass. Source: main-health-2026-12-25/result-completeness-reviews.md."
+      },
+      {
+        "field_hash": {
+          "md": "0e61b9141165",
+          "ts": "f15f278e2f63",
+          "lean": "9cf6ddb6ca70",
+          "lean_statement": "c3662236c2de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-halfpow2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "767c59bdd0a50fd6a16b750e9602ce7396b5e473",
+        "evidence": "Read statement .md (a)-(g), proof .md, and lean.ref QOU.FluidDynamics.RelationalQuantumPressureGradient.relational_quantum_pressure_gradient_and_burau_spiroid (RelationalQuantumPressureGradient.lean L550-679, sorry-free, CommRing K, ordered L only in (g)). Bundle conjuncts map one-to-one: (a) weightRatio self/inv/cocycle/smul/boxProd/qp expansion, osmoticCochain identities, exp bridge; (b) qpGrad coboundary, smul, walk telescope, closed walk; (c) stationary force balance; (d) boxProd left/right, starMesh via qpGradOn; (e) Laplacian reciprocity, qp reciprocity, zero monopole; (f) quadratic skein, B2*B2inv=I, braid relation, explicit V, det 1, Cayley-Hamilton, V(1,1)^3=1, trace, trace shift = -t(1-ti)^2; (g) both discriminant factorisations, Arnold cat map, elliptic/hyperbolic inequalities. Narrative proof explains each step with the same hypotheses (unit inverses, t*ti=1, symmetry of kappa, ordered-ring signs).",
+        "notes": "Re-review after half-power rewrite (849d449c8c): only the setup prose changed, q^{1/2} -> s with s^2=q; sympy confirms (T-s)(T+s^{-1}) = (T-q^{1/2})(T+q^{-1/2}) and t = s^2 = q under s^2=q. Statement, proof and Lean unchanged. The (f) remark 'at t=q, tr V = 1-[2]_q = Q_0' is interpretive; Lean proves the general trace identity. Notation note: proof part (g) locally rebinds s := t + t^{-1}, which now collides with the setup's s (s^2=q); not a logical error but worth a follow-up rename. Lean not rebuilt locally (file unchanged by this branch)."
       }
     ]
   }
