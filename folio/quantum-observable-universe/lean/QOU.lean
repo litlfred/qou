@@ -5,6 +5,7 @@ import BraidKnotOctonion.AngleStructureUniqueness
 import BraidKnotOctonion.AntisymmetriserFullTwist
 import BraidKnotOctonion.ArikiKoike.Basis
 import BraidKnotOctonion.ArikiKoike.Characters
+import BraidKnotOctonion.ArikiKoike.SkewDeltaFormula
 import BraidKnotOctonion.BMWAlgebra
 import BraidKnotOctonion.BMWClassicalGenerators
 import BraidKnotOctonion.BarrettWestburyBorel
@@ -906,6 +907,7 @@ import MathlibExt.CommensurableReduction
 import MathlibExt.CommutatorShift
 import MathlibExt.CommutingInvolution
 import MathlibExt.CompactVanishing
+import MathlibExt.CompleteHomogeneousSum
 import MathlibExt.ConcentratedColumnCollapse
 import MathlibExt.ConeSubdivisionChains
 import MathlibExt.ContMDiffChart
