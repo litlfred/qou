@@ -27,6 +27,9 @@ open QOU.Mass.QuantumSl2 QOU.Mass.QuantumSl2.Alg QuantumWeight QuantumWeight.QWt
 
 variable {R : Type*} [CommRing R] {m n : ℕ}
 
+/-- Mathlib no longer finds this instance through the `MFock` abbreviation inside `Module.End`. -/
+noncomputable local instance instAddCommGroupMFock : AddCommGroup (MFock R m n) := Finsupp.instAddCommGroup
+
 /-- An operator on the column `c`. -/
 noncomputable def col1 (c : Fin (m + 1)) (X : Module.End R (Fock R n)) : Module.End R (MFock R m n) :=
   Finsupp.lsum R fun M => LinearMap.toSpanSingleton R _ (Finsupp.lmapDomain R R (Function.update M c) (X (Finsupp.single (M c) 1)))
