@@ -2,7 +2,7 @@
 # qou-0r6z
 $schema: bean/1.0.0
 title: 'External-formula ratchet drains on renames: make it value-based'
-status: in-progress
+status: completed
 type: bug
 priority: high
 tags:

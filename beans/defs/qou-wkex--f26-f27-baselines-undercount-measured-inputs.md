@@ -2,7 +2,7 @@
 # qou-wkex
 $schema: bean/1.0.0
 title: 'F26/F27 baselines undercount measured inputs'
-status: in-progress
+status: completed
 type: bug
 priority: high
 tags:

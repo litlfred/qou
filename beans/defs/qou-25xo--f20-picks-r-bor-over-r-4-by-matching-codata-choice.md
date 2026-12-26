@@ -2,7 +2,7 @@
 # qou-25xo
 $schema: bean/1.0.0
 title: 'F20 picks R_Bor over R_4 by matching CODATA (choice by the miss)'
-status: in-progress
+status: completed
 type: bug
 priority: high
 tags:
