@@ -157,7 +157,7 @@ theorem regTraceGram_stdBasis_eq (K : Type*) [Field K] (ι : Type*) [Fintype ι]
   ext p q
   obtain ⟨i, j⟩ := p
   obtain ⟨k, l⟩ := q
-  rw [BilinForm.toMatrix_apply, Matrix.stdBasis_eq_single, Matrix.stdBasis_eq_single,
+  erw [BilinForm.toMatrix_apply, Matrix.stdBasis_eq_single, Matrix.stdBasis_eq_single,
     regTraceBilin_apply, regTraceForm_single]
   simp [Matrix.submatrix_apply, Matrix.one_apply, Equiv.prodComm]
 

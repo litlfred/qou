@@ -183,7 +183,7 @@ its transition cocycle; the isomorphism is `A`-equivariant (`descentMap_smul`). 
 noncomputable def descentIso : P.carrier ≅ twistedPresheaf (transition P s) :=
   NatIso.ofComponents (fun T => (descentEquiv P s hA hU T.unop).toIso) (by
     intro T T' f
-    funext p
+    ext p
     exact descentMap_natural P s hA f.unop p)
 
 end StackGerbe
