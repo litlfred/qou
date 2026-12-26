@@ -4,6 +4,7 @@ import BraidKnotOctonion.AlternantDiagram
 import BraidKnotOctonion.AngleStructureUniqueness
 import BraidKnotOctonion.AntisymmetriserFullTwist
 import BraidKnotOctonion.ArikiKoike.Basis
+import BraidKnotOctonion.ArikiKoike.Characters
 import BraidKnotOctonion.BMWAlgebra
 import BraidKnotOctonion.BMWClassicalGenerators
 import BraidKnotOctonion.BarrettWestburyBorel
