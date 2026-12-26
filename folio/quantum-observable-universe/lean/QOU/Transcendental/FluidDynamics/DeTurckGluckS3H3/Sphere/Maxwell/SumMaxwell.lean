@@ -64,7 +64,7 @@ theorem sum_maxwell (h : CDiff 1 V) (y : S3) :
     exact ((crossL (bas a)).integral_comp_comm (hK a)).symm
   · exact ((crossL (bas a)).continuous.comp_continuousOn (continuousOn_ker hU 1)).sub
       ((continuousOn_kQ.mul (cont_dot continuous_im hU).continuousOn).smul continuousOn_const)
-  · refine ((crossL (bas a)).continuous.comp_continuousOn (continuousOn_ker' hU (hW a) 1 a)).sub (ContinuousOn.smul ?_ continuousOn_const)
+  · refine ((crossL (bas a)).continuous.comp_continuousOn (continuousOn_ker' hU (hW a) 1 a)).sub (ContinuousOn.fun_smul ?_ continuousOn_const)
     exact ((((continuousOn_const.mul continuousOn_kP).add (continuous_re.continuousOn.mul continuousOn_kP')).mul
       (continuous_im_apply a).neg.continuousOn).mul (cont_dot continuous_im hU).continuousOn).add
       (continuousOn_kQ.mul ((cont_dot (continuous_im' a) hU).add (cont_dot continuous_im (hW a))).continuousOn)

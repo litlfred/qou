@@ -28,8 +28,8 @@ lemma continuous_rot' {U W : S3 → T3} (hU : Continuous U) (hW : Continuous W) 
   have c4 := continuous_crossC c2 hU
   have c5 := (continuous_crossC (continuous_im' a) hU).add (continuous_crossC c2 hW)
   have c7 := (cont_dot (continuous_im' a) hU).add (cont_dot c2 hW)
-  have c8 : Continuous fun z => 2 * re z ^ 2 - 1 := by fun_prop
-  have c9 : Continuous fun z => -(4 * re z * im z a) := by fun_prop
+  have c8 : Continuous fun z => 2 * re z ^ 2 - 1 := (continuous_const.mul (c1.pow 2)).sub continuous_const
+  have c9 : Continuous fun z => -(4 * re z * im z a) := ((continuous_const.mul c1).mul c3).neg
   exact ((((c9.smul hU).add (c8.smul hW)).add ((continuous_const.mul c3.neg).smul c4)).add ((continuous_const.mul c1).smul c5)).add
     ((continuous_const.mul c7).smul c2) |>.add ((continuous_const.mul (cont_dot c2 hU)).smul (continuous_im' a))
 
