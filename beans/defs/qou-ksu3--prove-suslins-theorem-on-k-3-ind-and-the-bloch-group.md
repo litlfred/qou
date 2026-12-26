@@ -2,7 +2,7 @@
 # qou-ksu3
 $schema: bean/1.0.0
 title: "Prove Suslin's theorem: K_3^ind(R) ⊗ ℚ ≅ B(R) ⊗ ℚ for commutative rings with general position"
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -54,3 +54,9 @@ well defined if it is zero on `H_3(Z_1)`. By the vanishing only `C_2` and `C_3` 
 injective; on `H_3(C_2)` the two faces cancel), and for `N = 3` also five lines in `R^3`: there the value is the
 alternating sum of the cross-ratios of four of the lines projected from the fifth, which is zero by the dual
 five-term relation.
+
+## 2026-12-26, 23:05Z, claimed
+Claimed by the thread "Prove Bloch group and Borel regulator results", assigned by "Drain the milestone backlogs".
+https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD
+Slices, one PR each: (a) alternating chains on lines and the vanishing of their homology; (b) N = 2, the kernel and
+image of the Bloch map; (c) surjectivity from GL_2; (d) the extension to GL_N and the theorem.
