@@ -175,6 +175,8 @@ export default chapter({
         "flavor-split-substrate",
         "flavor-split-substrate-proof",
         "flavor-split-substrate-mass",
+        "positive-pair-product-half-ceiling",
+        "positive-pair-product-half-ceiling-proof",
         "terminal-resolution",
         "terminal-resolution-proof",
         "terminal-resolution-scope",
