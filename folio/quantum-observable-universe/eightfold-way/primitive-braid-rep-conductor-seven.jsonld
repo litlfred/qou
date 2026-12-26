@@ -13,12 +13,15 @@
   "label": "prop:primitive-braid-rep-conductor-seven",
   "kind": "proposition",
   "title": "A primitive complex three-dimensional braid representation has conductor seven",
+  "cites": [
+    "references/blichfeldt1917"
+  ],
   "tags": [
     "eightfold-way",
     "braid-group",
     "conductor"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.FlavourLevelSelection.level_eq_seven",
+  "leanRef": "qou:QOU.EightfoldWay.PrimitiveBraidRepConductorSeven.primitive_conductor_seven_steps",
   "text": "primitive-braid-rep-conductor-seven.md",
   "provenance": "authored"
 }

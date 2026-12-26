@@ -22,7 +22,7 @@
     "frobenius-schur",
     "higher-teichmuller"
   ],
-  "leanRef": "qou:QOU.Eightfold.SymSquareHolonomyIsRealType.realType_induced_fails_gate",
+  "leanRef": "qou:QOU.Eightfold.KnotHolonomySelfDualRoutes.knot_holonomy_self_dual_routes",
   "text": "knot-holonomy-self-dual-routes.md",
   "provenance": "authored"
 }
