@@ -195,6 +195,8 @@ export default chapter({
         "bring-face-laplacian-spectrum-proof",
         "ihara-bass-formula",
         "ihara-bass-formula-proof",
+        "hashimoto-trace-walk-count",
+        "hashimoto-trace-walk-count-proof",
         "bring-vertex-graph-ramanujan",
         "bring-vertex-graph-ramanujan-proof",
         "bring-h1-mod-two",
