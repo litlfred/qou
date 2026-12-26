@@ -1,6 +1,9 @@
-# RT-3 blind round-trip audit, pass 23 (bean qou-da6d)
+# RT-3 blind round-trip audit, pass 49 (bean qou-da6d)
 
-Date: 2026-12-26. Epic qou-ncxf. Method as in passes 4–22: four blind legs
+First opened as "pass 23"; renumbered because passes 22–47 had already run
+(see [pass 48](2026-12-26-roundtrip-blind-audit-pass48.md)).
+
+Date: 2026-12-26. Epic qou-ncxf. Method as in passes 4–48: four blind legs
 (A Lean statement, B Lean proof, C narrative proof, D narrative statement),
 each reading only its own packet; findings adjudicated against the real files.
 "verified" = checked against the source by the adjudicator; "agent" = blind-leg
@@ -10,7 +13,8 @@ decisions (§4).
 ## 1. Sample
 
 `scripts/roundtrip-blind-sample.py 22 --offset 0 --unaudited` on a tree that
-includes the pass-22 record; first 20 of 22. Cumulative: 465 of 1,099.
+includes the pass-48 record; first 20 of 22. Second batch of the blocks added
+after pass 47 (population 1,099).
 
 ## 2. Lean proof classes
 
