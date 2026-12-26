@@ -65,9 +65,11 @@ def main() -> int:
 
     w9 = json.loads((_HERE / "qbeta-nine-strand-kms-amplitude.witness.json").read_text())
     base_B0 = abs(h ** 2 / 2 - h * z_d) * E0
-    base_B1 = mp.mpf(str(w9["scored"]["Q_beta_MeV"]))
+    # B1 is the 8G*m_e arm by name. Until 2026-12-03 it was also the scored arm; the owner
+    # card of that day (option B) moved scoring to the ruled electron unit and kept 8G*m_e
+    # as a labelled arm, so the scored value is no longer this base.
+    base_B1 = mp.mpf(str(w9["arms"]["alpha_bind_8G_me"]["with_C9H"]["Q_beta"]["value_MeV"]))
     base_B2 = mp.mpf(str(w9["arms"]["E0_tower"]["with_C9H"]["Q_beta"]["value_MeV"]))
-    assert str(w9["arms"]["alpha_bind_8G_me"]["with_C9H"]["Q_beta"]["value_MeV"]) == str(w9["scored"]["Q_beta_MeV"])
 
     c3 = mp.mpf(-2)
     c4 = -2 * (q ** 4 + q ** 2 + 1) ** 2 / (q ** 2 + 1) ** 4
