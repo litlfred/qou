@@ -10,7 +10,7 @@ LaTeX label: `thm:universe-with-given-loop-value`
 set_option autoImplicit false
 
 open CategoryTheory MonoidalCategory MathlibExt MathlibExt.LinTensor
-open QOU.HeckeTemperleyLieb.TLRect QOU.StrandCategory
+open QOU.HeckeTemperleyLieb.TLRect QOU.StrandUniverse
 
 namespace QOU.QuantumObservableUniverses
 
@@ -22,7 +22,7 @@ variable {R : Type w} [CommRing R]
 category with loop value `-(a² + a⁻²)` and the category of `Q`, its fundamental object is one strand, and its Hopf–Haar object and
 its adjoint object are those of `Q`. -/
 noncomputable def universeOfUnit (a : Rˣ) (Q : QuantumObservableUniverse.{u, v, w} R) :
-    QuantumObservableUniverse.{u, max w v, w} R := (strandTL a).extendQ Q
+    QuantumObservableUniverse.{u, max w v, w} R := extendQ (strandTL a) Q
 
 /-- **A universe with the loop value of any unit.** Let `Q` be a quantum observable universe over a nonzero commutative ring `R`,
 let `a` be a unit of `R`, and let `P` be the universe of `a` and `Q`.
@@ -45,7 +45,7 @@ theorem universe_with_given_loop_value [Nontrivial R] (a : Rˣ) (Q : QuantumObse
     haveI := monoidalPreadditive_of_faithful Q.fibreFunctor
     haveI := monoidalLinearOfFaithful (R := R) Q.fibreFunctor
     exact ⟨(strandTL a).strandBasis Q.C Q.fibreFunctor⟩
-  · change ((strandTL a).extendQ Q).loopScalar ^ 2 - 4 ∈ _ ↔ _
+  · change (extendQ (strandTL a) Q).loopScalar ^ 2 - 4 ∈ _ ↔ _
     rw [hl]
     exact loop_nonZeroDivisor_iff a
 

@@ -12013,6 +12013,7 @@ import MathlibExt.BoseFromQSymmetric
 import MathlibExt.LinearTensorCategory
 import MathlibExt.LinearTensorFibre
 import MathlibExt.LinearTensorUnit
+import MathlibExt.StrandCategory
 import MathlibExt.VacuumSnake
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
 import QOU.Transcendental.Realisation.ConjectureCutRealisation.CutsConvergeIff
