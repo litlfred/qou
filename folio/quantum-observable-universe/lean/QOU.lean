@@ -12927,3 +12927,4 @@ import QOU.StandardModel.F3F6NeutrinoMassScaleTriadBridge
 import MathlibExt.TensorSquareScalar
 import QOU.BraidsAndKnots.HeckeSelfBraidingIndecomposable
 import QOU.StandardModel.N20NonCircularLevelAlgebraBridge
+import QOU.StandardModel.N63N66NonCircularDerivation
