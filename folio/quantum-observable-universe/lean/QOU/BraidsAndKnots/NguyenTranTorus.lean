@@ -245,9 +245,10 @@ theorem liftM_invert (f : k[T;T⁻¹]) : liftM (invM _ f) = invM _ (liftM f) := 
 
 /-- `𝔱 → 𝒯`, additive: `∑ c M^k L^l ↦ ∑ c M^k L^l`. -/
 def lift : Tcl k →+ Torus k :=
-  Finsupp.liftAddHom fun l =>
+  (Finsupp.liftAddHom fun l =>
     (AddMonoidHom.mk' (fun f : Coef k => (single (Multiplicative.ofAdd l) f : Torus k))
-      (single_add _)).comp liftM.toAddMonoidHom
+      (single_add _)).comp liftM.toAddMonoidHom).comp
+    (AddMonoidAlgebra.coeffAddEquiv (R := k[T;T⁻¹]) (M := ℤ)).toAddMonoidHom
 
 theorem lift_C_mul_T (a : k[T;T⁻¹]) (n : ℤ) :
     lift (C a * T n) = (single (Multiplicative.ofAdd n) (liftM a) : Torus k) := by

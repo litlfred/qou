@@ -71,7 +71,7 @@ noncomputable def cechH1EquivSheafTorsor (X : Type) [TopologicalSpace X]
           rw [← Functor.map_comp_apply, ← Functor.map_comp_apply,
             ← op_comp, ← op_comp]
           exact (contTorsor_transition x.adm x.c (ρ.r j) (ρ.r j') (a ≫ ρ.f j) (b ≫ ρ.f j')).symm
-        simpa only [htr_eq] using sheafTorsorIsoRel_descent P h𝒱 s'
+        first | exact sheafTorsorIsoRel_descent P h𝒱 s' | simpa [htr_eq, Function.comp_def] using sheafTorsorIsoRel_descent P h𝒱 s' | (convert sheafTorsorIsoRel_descent P h𝒱 s' using 2 <;> simp [htr_eq, Function.comp_def])
       | coh 𝒰 h𝒰 c₁ c₂ hrel =>
         obtain ⟨h, hh⟩ := hrel
         let P := contTorsor h𝒰 c₁

@@ -515,9 +515,9 @@ theorem trace_condition_fails (h4 : ((4 * r : ℕ) : F) ≠ 0) :
     induction ha using Algebra.adjoin_induction with
     | mem a ha =>
       rcases ha with rfl | rfl
-      · rw [show ρ (X s r) = 0 from lift_X _ _ _ _ _, mul_zero, zero_mul]
-      · rw [← map_mul, ← map_mul, Ki, ← pow_mul, ← pow_succ, ← pow_succ']
-    | algebraMap c => rw [AlgHom.commutes, Algebra.commutes]
+      · erw [show ρ (X s r) = 0 from lift_X _ _ _ _ _]; rw [mul_zero, zero_mul]
+      · erw [← map_mul, ← map_mul]; rw [Ki, ← pow_mul, ← pow_succ, ← pow_succ']; try first | rfl | (congr 1)
+    | algebraMap c => erw [AlgHom.commutes]; first | rw [Algebra.commutes] | exact Algebra.commutes _ _ | exact (Algebra.commutes _ _).symm
     | add a b _ _ ha hb => rw [map_add, mul_add, add_mul, ha, hb]
     | mul a b _ _ ha hb => rw [map_mul, ← mul_assoc, ha, mul_assoc, hb, mul_assoc]
   · have e1 : ρ (Ki s r ^ 2) * ρ (w s r) = 1 := by

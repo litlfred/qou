@@ -227,7 +227,7 @@ theorem nucleon_on_aether (w : List (Fin 2 × Bool)) :
       rhoP q x = (w.map (letterP q)).prod ∧ rhoN q x = (w.map (letterN q)).prod := by
   refine ⟨(w.map (letterT q)).prod, ?_, ?_, ?_⟩
   · induction w with
-    | nil => simp; try rfl
+    | nil => first | (simp only [List.map_nil, List.prod_nil, map_one, Units.val_one]; done) | (rw [List.map_nil, List.prod_nil, List.map_nil, List.prod_nil, map_one, map_one, Units.val_one]) | simp
     | cons a w ih =>
       obtain ⟨i, b⟩ := a
       cases b <;>

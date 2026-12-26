@@ -25,7 +25,7 @@ theorem taylorCoef_hasSum {f : ℂ → ℂ} {R r : ℝ} (hf : DifferentiableOn �
   have e : ∀ n, taylorCoef f r n = taylorCoef f s n := taylorCoef_indep hf hr hrR hs h2
   lift s to NNReal using hs.le
   have h := ((hf.mono (closedBall_subset_ball h2)).hasFPowerSeriesOnBall (by exact_mod_cast hs)).hasSum (y := z)
-    (by simpa [← ofReal_norm_eq_enorm, ENNReal.ofReal_lt_coe_iff, enorm_lt_coe] using (by exact_mod_cast hz' : ‖z‖₊ < s))
+    (by first | simpa using hz' | simpa [← ofReal_norm_eq_enorm, ENNReal.ofReal_lt_coe_iff, enorm_lt_coe] using (by exact_mod_cast hz' : ‖z‖₊ < s))
   rw [zero_add] at h
   convert h using 2 with n
   rw [e n, taylorCoef_eq]

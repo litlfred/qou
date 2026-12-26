@@ -189,7 +189,7 @@ noncomputable def IsSymmetricPair.restrictForms (h : IsSymmetricPair K P T) (n :
       refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) a
       refine congrArg (F : L [⋀^Fin n]→ₗ[S] M) ?_
       ext k
-      rcases eq_or_ne k i with rfl | hk <;> simp [*, IsSymmetricPair.adP]
+      rcases eq_or_ne k i with rfl | hk <;> (simp [*, IsSymmetricPair.adP]; try rfl)
     · ext p
       exact hsymm g F F.2 p⟩
   map_add' _ _ := rfl
@@ -218,7 +218,7 @@ theorem IsSymmetricPair.restrictForms_bijective (h : IsSymmetricPair K P T) (n :
       rw [← hF]
       refine congrArg F ?_
       ext k
-      rcases eq_or_ne k i with rfl | hk <;> simp [*, IsSymmetricPair.adP]
+      rcases eq_or_ne k i with rfl | hk <;> (simp [*, IsSymmetricPair.adP]; try rfl)
     exact ⟨⟨F, hinv⟩, Subtype.ext (AlternatingMap.ext hF)⟩
 
 /-- **Relative cohomology of a symmetric pair whose `P` is an `R`-form of the `S`-Lie algebra `L`.**

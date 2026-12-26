@@ -213,7 +213,7 @@ theorem form_sq_pow_mul (i j : ℕ) :
       simp
     rw [Derivation.leibniz_pow, this]; simp
   induction i with
-  | zero => simpa using form_dot_pow (R := R) (hi 1) j
+  | zero => first | (simpa [sq] using form_dot_pow (R := R) (hi 1) j) | (simp only [sq] at *; simpa using form_dot_pow (R := R) (hi 1) j) | (simp; exact form_dot_pow (R := R) (hi 1) j)
   | succ i ih =>
     have := form_dot_step (hi 0) i (sq (R := R) 1 ^ j) (sq 0 ^ i * sq 1 ^ j) hz
     change form (sq 0 ^ (i + 1) * sq 1 ^ j) (sq 0 ^ i * sq 1 ^ j * sq 0) = _ at this

@@ -119,6 +119,7 @@ theorem homologyMap_classOne (f : G →* H) (g : G) (a : k) :
   refine h.trans (congrArg (H1π (Rep.trivial k H k)) (Subtype.ext ?_))
   refine (coe_mapCycles₁ (A := Rep.trivial k G k) (B := Rep.trivial k H k) f _ _).trans ?_
   simp [cycles₁IsoOfIsTrivial]
+  try rfl
 
 /-- The classes `[g] ⊗ a` generate `H_1(G; k)`. -/
 theorem classOne_induction {C : groupHomology (Rep.trivial k G k) 1 → Prop}

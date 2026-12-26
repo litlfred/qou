@@ -33,6 +33,7 @@ theorem usol_isFundSol (hP : P * P = 1) :
     have h := ((hasDerivAt_cexp_mul (θ * (1 - c)) t).smul_const (eP ℂ P)).add
       ((hasDerivAt_cexp_mul (-(θ * (1 + c))) t).smul_const (eM ℂ P))
     convert h using 1
+    case e'_8 => first | rfl | (funext y; simp only [Usol, Pi.add_apply]; congr 2 <;> ring) | (funext y; simp [Usol]; ring_nf)
     simp only [Usol, mul_add, mul_smul_comm, resid_mul_eP hP, resid_mul_eM hP, smul_smul]
     congr 1 <;> rw [mul_comm]
 

@@ -33,7 +33,7 @@ theorem norm_placed_le [DecidableEq ι] {Φ : Y → κ → ι} (hΦ : Function.I
   have hs : ∀ y (ψ : EuclideanSpace ℂ R), restr (Φ y) (encode hc ψ) =
       encode h₀ (restr (fun b => e.symm (y, b)) ψ) := by
     intro y ψ
-    funext u
+    ext u
     by_cases hu : ∃ b, code₀ b = u
     · obtain ⟨b, rfl⟩ := hu
       have hx := he (e.symm (y, b))

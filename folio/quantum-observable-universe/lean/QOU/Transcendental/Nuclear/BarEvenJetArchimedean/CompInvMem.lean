@@ -80,7 +80,7 @@ noncomputable def realFixedPointJet : FixedPointJet diffAtOne ℝ where
       have hf1 : HasDerivAt f.1 (deriv f.1 1) ((1 : ℝ)⁻¹) := by
         rw [inv_one]; exact f.2.hasDerivAt
       have := (hf1.comp (1 : ℝ) hasDerivAt_inv_one).deriv
-      simpa using this
+      first | exact this | simpa [Function.comp_def] using this | (convert this using 2 <;> simp [Function.comp_def])
 
 
 end QOU.QBeta.BarEvenJet

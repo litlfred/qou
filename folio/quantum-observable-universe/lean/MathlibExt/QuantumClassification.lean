@@ -71,6 +71,7 @@ lemma word_replicate_ne_zero {M : Type*} [AddCommGroup M] [Module K M]
       change ρ.F i (ρ.E i v) + _ = _
       rw [hE, map_zero, zero_add]
       simp [wtOf, qIntZ]
+      try (first | rw [ite_smul, neg_smul] | (by_cases hl : 0 ≤ lam i <;> simp [hl, neg_smul]) | (split_ifs <;> simp [neg_smul]))
     | succ n ih =>
       have := E_F_word hv i i (List.replicate (n + 1) i)
       rw [if_pos rfl, ih, map_smul, hwt] at this

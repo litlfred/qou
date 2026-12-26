@@ -3,6 +3,8 @@ import MathlibExt.ResolutionComparison
 import Mathlib.AlgebraicTopology.DoldKan.Equivalence
 import Mathlib.AlgebraicTopology.DoldKan.HomotopyEquivalence
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Simplicial modules and their homology
 
@@ -86,7 +88,7 @@ theorem exists_homology (V : ℕ → Type u) [∀ n, AddCommGroup (V n)] [∀ n,
       Nonempty (((alternatingFaceMapComplex _).obj G).homology n ≃ₗ[k] V n) := by
   let C : ChainComplex (ModuleCat.{u} k) ℕ :=
     ChainComplex.of (fun n => ModuleCat.of k (V n)) (fun _ => 0) fun _ => Limits.zero_comp
-  have hC (n : ℕ) : C.d (n + 1) n = 0 := ChainComplex.of_d _ _ _
+  have hC (n : ℕ) : C.d (n + 1) n = 0 := (ChainComplex.of_d _ _ n).trans rfl
   let D := Abelian.DoldKan.equivalence (A := ModuleCat.{u} k)
   refine ⟨D.inverse.obj C, fun n => ⟨?_⟩⟩
   let e₁ := LinearEquiv.ofBijective _ (hm_inclusion_bijective (D.inverse.obj C) n)

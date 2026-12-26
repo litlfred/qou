@@ -25,8 +25,8 @@ section Abstract
 variable {G : Type*} [Group G]
 
 theorem conj_mem_zpowers {s t : G} (h : t * s * t⁻¹ = s⁻¹) :
-    ∀ g ∈ Subgroup.zpowers t, g ∈ (Subgroup.zpowers s).normalizer := by
-  have key : t ∈ (Subgroup.zpowers s).normalizer := by
+    ∀ g ∈ Subgroup.zpowers t, g ∈ Subgroup.normalizer (Subgroup.zpowers s : Set G) := by
+  have key : t ∈ Subgroup.normalizer (Subgroup.zpowers s : Set G) := by
     have hinv : t⁻¹ * s * t = s⁻¹ := by
       have h1 : t * s⁻¹ * t⁻¹ = s := by
         have := congrArg (·⁻¹) h
@@ -119,7 +119,7 @@ theorem scaleHom_T (u : Sˣ) (m : ℤ) :
 
 theorem algHom_ext_T {A : Type*} [Semiring A] [Algebra S A] {f g : S[T;T⁻¹] →ₐ[S] A}
     (h : ∀ m : ℤ, f (T m) = g (T m)) : f = g :=
-  AddMonoidAlgebra.algHom_ext h
+  AddMonoidAlgebra.algHom_ext h (Subsingleton.elim _ _)
 
 theorem algHom_C {f : S[T;T⁻¹] →ₐ[S] S[T;T⁻¹]} (a : S) : f (C a) = C a :=
   f.commutes a
@@ -179,7 +179,7 @@ theorem swap_conj_scale (u : Sˣ) :
 theorem C_mul_T_eq_iff (a b : S) (m n : ℤ) :
     (C a * T m : S[T;T⁻¹]) = C b * T n ↔ (m = n ∧ a = b) ∨ (a = 0 ∧ b = 0) := by
   rw [← single_eq_C_mul_T, ← single_eq_C_mul_T]
-  exact Finsupp.single_eq_single_iff m n a b
+  first | exact AddMonoidAlgebra.single_inj | exact Finsupp.single_eq_single_iff m n a b
 
 /-- The swap is not a scaling. -/
 theorem scale_ne_swap [Nontrivial S] (u : Sˣ) : scale u ≠ (swap : S[T;T⁻¹] ≃ₐ[S] S[T;T⁻¹]) := by

@@ -66,7 +66,7 @@ theorem exists_det_one_isSiegel {t u : K} (hu : 1 ≤ 2 * u) (ht : 4 ≤ 3 * t) 
         Pi.single_apply, smul_eq_mul]
       split_ifs with hk
       · subst hk; simp
-      · simp
+      · simp [Pi.single_apply, hk]
     have hdet : LinearMap.det σl = -1 := by
       have : LinearMap.det σl = ∏ i, LinearMap.det (s i • LinearMap.id : ℤ →ₗ[ℤ] ℤ) :=
         LinearMap.det_pi _

@@ -45,8 +45,7 @@ theorem haagDual_types (X Y : Type u) : HaagDual X Y := by
     obtain ⟨x, y⟩ := p
     have h := ConcreteCategory.congr_hom (hF (TypeCat.ofHom fun (_ : Y) => y)) (show X ⊗ Y from (x, y₀))
     simp only [types_comp_apply, whiskerLeft_apply] at h
-    rw [whiskerRight_apply]
-    exact h.symm
+    first | exact h.symm | simpa using h.symm | (simp at h ⊢; exact h.symm)
   · refine ⟨𝟙 X, ?_⟩
     ext p <;> exact (hY ⟨(show X × Y from p).2⟩).elim
 

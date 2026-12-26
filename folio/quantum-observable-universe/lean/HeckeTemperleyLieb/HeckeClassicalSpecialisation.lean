@@ -96,7 +96,6 @@ theorem invBasis_apply (w : Equiv.Perm (Fin (n + 1))) :
     invBasis R n w = MonoidAlgebra.of R _ w⁻¹ := by
   unfold invBasis
   erw [Module.Basis.reindex_apply, MonoidAlgebra.basis_apply]
-  rfl
 
 theorem specialise_toLinearMap :
     (specialise R n).toLinearMap

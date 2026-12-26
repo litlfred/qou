@@ -39,9 +39,13 @@ namespace QOU.MathlibExt.PL
 
 open Polygon
 
+private lemma finRotate_three_add (k : Fin 3) : finRotate 3 k = k + 1 := by fin_cases k <;> decide
 @[simp] private lemma finRotate_three_zero : finRotate 3 0 = 1 := by decide
 @[simp] private lemma finRotate_three_one : finRotate 3 1 = 2 := by decide
 @[simp] private lemma finRotate_three_two : finRotate 3 2 = 0 := by decide
+@[simp] private lemma finRotate_three_zero' : finRotate (2 + 1) 0 = 1 := by decide
+@[simp] private lemma finRotate_three_one' : finRotate (2 + 1) 1 = 2 := by decide
+@[simp] private lemma finRotate_three_two' : finRotate (2 + 1) 2 = 0 := by decide
 
 variable (𝕜 : Type*) [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
@@ -134,11 +138,12 @@ theorem hopfP_isSimple : (hopfP 𝕜).IsSimple := by
       simp [Polygon.next, Polygon.edge, hopfP, finRotate_apply] <;>
       (constructor
        · rintro ⟨h1, h2⟩
+         try simp only [finRotate_three_add] at h1 h2
          obtain ⟨t, ht0, ht1, hx⟩ := coord_of_mem_segment h1
          obtain ⟨s, hs0, hs1, hy⟩ := coord_of_mem_segment h2
          have a0 := hx 0; have a1 := hx 1; have a2 := hx 2
          have b0 := hy 0; have b1 := hy 1; have b2 := hy 2
-         simp at a0 a1 a2 b0 b1 b2
+         simp [finRotate_apply_zero, Fin.isValue] at a0 a1 a2 b0 b1 b2
          funext k; fin_cases k <;> simp <;> linarith
        · rintro rfl
          first
@@ -162,11 +167,12 @@ theorem hopfQ_isSimple : (hopfQ 𝕜).IsSimple := by
       simp [Polygon.next, Polygon.edge, hopfQ, finRotate_apply] <;>
       (constructor
        · rintro ⟨h1, h2⟩
+         try simp only [finRotate_three_add] at h1 h2
          obtain ⟨t, ht0, ht1, hx⟩ := coord_of_mem_segment h1
          obtain ⟨s, hs0, hs1, hy⟩ := coord_of_mem_segment h2
          have a0 := hx 0; have a1 := hx 1; have a2 := hx 2
          have b0 := hy 0; have b1 := hy 1; have b2 := hy 2
-         simp at a0 a1 a2 b0 b1 b2
+         simp [finRotate_apply_zero, Fin.isValue] at a0 a1 a2 b0 b1 b2
          funext k; fin_cases k <;> simp <;> linarith
        · rintro rfl
          first

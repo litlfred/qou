@@ -34,7 +34,7 @@ theorem cocycleExt_word (hΩ : IsMeroCocycle Ω) (hT : Ω T = 1) (hS : CocycleEx
     (hm : m ∈ Submonoid.closure ({T, T * S * T} : Set SL(2, ℤ))) : CocycleExt Ω m := by
   have eT : CocycleExt Ω T := by unfold CocycleExt; rw [hT]; exact ExtTo.one _ _
   have hTl : ∀ h, halfDom (T * h) ⊆ halfDom h := fun h => halfDom_subset fun x hx => by
-    simpa [SL2ZPresentation.mul_entries, ModularGroup.T] using hx
+    first | exact hx | simpa [SL2ZPresentation.mul_entries, ModularGroup.T, Function.comp_def] using hx | (convert hx using 2 <;> simp [SL2ZPresentation.mul_entries, ModularGroup.T, Function.comp_def])
   have eL : CocycleExt Ω (T * S * T) := by
     rw [mul_assoc]
     refine CocycleExt.mul_left_one hΩ hT (hS.mul hΩ eT ?_) (hTl _)

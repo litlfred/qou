@@ -73,6 +73,7 @@ theorem shellMap_C (s : Finset (Fin n)) (r : K) :
     shellMap s (C r : MvPolynomial (Fin n × Fin 4) K) = C r :=
   (shellMap s).commutes r
 
+set_option maxHeartbeats 800000 in
 theorem splitEquiv_shellMap (k : Fin n) {s : Finset (Fin n)} (hk : k ∉ s)
     (g : MvPolynomial (Fin n × Fin 4) K) :
     splitEquiv k (shellMap s g) =
@@ -93,6 +94,7 @@ theorem splitEquiv_shellMap (k : Fin n) {s : Finset (Fin n)} (hk : k ∉ s)
         rfl
   exact DFunLike.congr_fun this g
 
+set_option maxHeartbeats 800000 in
 theorem splitEquiv_shellMap_insert (k : Fin n) {s : Finset (Fin n)} (hk : k ∉ s)
     (g : MvPolynomial (Fin n × Fin 4) K) :
     splitEquiv k (shellMap (insert k s) g) =

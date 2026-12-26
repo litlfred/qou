@@ -111,7 +111,7 @@ theorem tri_cornerBalanced [NeZero n] : (tri n).CornerBalanced := by
         (if w = v then X i w else 0) - (if w = v - dir n i then X i w else 0) := by
       intro w
       simp only [PlaneGraph.sgnV, PlaneGraph.sgnF, tri, hX, eq_sub_iff_add_eq]
-      split_ifs <;> ring
+      split_ifs <;> first | ring | (simp_all; done) | (subst_vars; simp_all) | omega
     simp only [h1, sum_sub_distrib, sum_ite_eq', mem_univ, if_true]
   rw [Fintype.sum_prod_type_right, Fin.sum_univ_three, hsplit, hsplit, hsplit]
   have e1 : v - (1, 0) - (0, 1) = v - (1, 1) := by

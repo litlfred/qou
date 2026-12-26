@@ -240,7 +240,6 @@ theorem Series.eval_map (f : O →ₐ[k] P) (x : Series k O) :
   change PowerSeries.constantCoeff (PowerSeries.map (f : O →+* P) x) = f (PowerSeries.constantCoeff x)
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply]
   exact congrArg f (PowerSeries.coeff_zero_eq_constantCoeff_apply x)
-  rfl
 
 /-- **The undeformed product**: `O[[X]]` is a deformation of `O` over `k[[X]]`, for
 `O` flat over the Noetherian ring `k`. -/

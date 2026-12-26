@@ -15,6 +15,7 @@ open Finset Complex Filter Topology
 namespace OddDistribution
 variable {f : ℕ} [NeZero f] {ψ : DirichletCharacter ℂ f}
 
+set_option maxHeartbeats 2000000 in
 /-- `gen ψ t = G(ψ) Σ_n ψ⁻¹(n) e^{-nt}` for a primitive character. -/
 theorem hasSum_gen (hψ : ψ.IsPrimitive) (h0 : ψ 0 = 0) (hs : ∑ j, ψ j = 0) {t : ℝ} (ht : 0 < t) :
     HasSum (fun n : ℕ => gaussSum ψ ZMod.stdAddChar * ψ⁻¹ (n : ZMod f) * Real.exp (-(n : ℝ) * t))

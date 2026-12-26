@@ -125,11 +125,13 @@ theorem recast_tr {qi' z' : K} (h1 : qK⁻¹ = qi') (h2 : qK ^ 3 / (qK ^ 2 + 1) 
   subst this
   rfl
 
+set_option maxHeartbeats 1000000 in
 theorem trA_ρ (n : ℕ) (x : Hecke R (qU : R) ((qU⁻¹ : Rˣ) : R) n) :
     trA qK qK_ne_zero qK_sq_add_one_ne_zero (ρ n x) =
       UK.tr n (baseMap (algebraMap R K) _ _ n x) := by
   rw [ρ_apply, trA_ψ, UK, recast_tr φ_qinv.symm φ_zD.symm n (cK n) (cK_σ n)]
 
+set_option maxHeartbeats 4000000 in
 theorem trA_mem_range (a : AK) (ha : a ∈ AR) :
     trA qK qK_ne_zero qK_sq_add_one_ne_zero a ∈ LinearMap.range (Algebra.linearMap R K) := by
   obtain ⟨n, x, rfl⟩ := (mem_AR_iff a).1 ha
@@ -352,7 +354,7 @@ theorem χR_q : χR x hx (qU : R) = x := by
 theorem χR_injective : Function.Injective (χR x hx) := by
   rw [injective_iff_map_eq_zero]
   intro r hr
-  obtain ⟨a, s, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers d) r
+  obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers d) r
   rw [χR, IsLocalization.Away.lift, IsLocalization.lift_mk'] at hr
   have ha : evL x hx a = 0 := by
     rcases mul_eq_zero.1 hr with h | h

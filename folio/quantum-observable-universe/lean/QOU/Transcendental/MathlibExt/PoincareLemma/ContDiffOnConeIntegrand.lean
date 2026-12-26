@@ -31,10 +31,10 @@ variable {U : Set E} {p : E}
 theorem contDiffOn_coneIntegrand {m : WithTop ℕ∞} {η : E → E [⋀^Fin (n + 1)]→L[ℝ] F}
     (hη : ContDiffOn ℝ m η U) : ContDiffOn ℝ m (coneIntegrand p η) (ray p ⁻¹' U) := by
   have h : ContDiffOn ℝ m (fun z => η (ray p z)) (ray p ⁻¹' U) :=
-    hη.comp (contDiff_const.add (contDiff_snd.smul
-      (contDiff_fst.sub contDiff_const))).contDiffOn fun _ h => h
-  have h₂ : ContDiff ℝ m (fun z : E × ℝ => z.1 - p) := contDiff_fst.sub contDiff_const
-  have h₃ : ContDiff ℝ m (fun z : E × ℝ => z.2 ^ n) := contDiff_snd.pow n
+    hη.comp (ContDiff.fun_add contDiff_const (ContDiff.fun_smul contDiff_snd
+      (ContDiff.fun_sub contDiff_fst contDiff_const))).contDiffOn fun _ h => h
+  have h₂ : ContDiff ℝ m (fun z : E × ℝ => z.1 - p) := ContDiff.fun_sub contDiff_fst contDiff_const
+  have h₃ : ContDiff ℝ m (fun z : E × ℝ => z.2 ^ n) := ContDiff.fun_pow contDiff_snd n
   exact h₃.contDiffOn.smul (contDiffOn_curryLeft h h₂.contDiffOn)
 
 end MathlibExt.Poincare

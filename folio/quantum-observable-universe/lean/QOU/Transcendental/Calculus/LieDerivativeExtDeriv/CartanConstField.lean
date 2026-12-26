@@ -32,8 +32,9 @@ theorem cartan_constField (x : E) (φ : E → E [⋀^Fin (n + 1)]→L[𝕜] F) (
     (v : Fin (n + 1) → E) (y : E) :
     fderiv 𝕜 φ y x v =
       extDeriv (fun z => (φ z).curryLeft x) y v + extDeriv φ y (Fin.cons x v) := by
-  rw [← ceDAlt_toCE _ (contDiff_curryLeft hφ x) v y, ← ceDAlt_toCE φ hφ (Fin.cons x v) y,
-    ← lieDerivAlt_toCE x φ hφ v y, toCE_curryLeft, ceDAlt_apply, ceDAlt_apply,
+  rw [← ceDAlt_toCE _ (contDiff_curryLeft hφ x) v y]
+  erw [← ceDAlt_toCE φ hφ (Fin.cons x v) y]
+  rw [← lieDerivAlt_toCE x φ hφ v y, toCE_curryLeft, ceDAlt_apply, ceDAlt_apply,
     lieDerivAlt_apply]
   exact (congrArg (fun g : Smooth 𝕜 E F => (g : E → F) y)
     (cartan_formula (ConstVF.of x) (toCE φ hφ) v)).symm

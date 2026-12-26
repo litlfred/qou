@@ -208,8 +208,8 @@ lemma exists_isEv (hG : Gen A B) : ∃ l, IsEv A B l := by
       ∃ l : List (Pr m), l.Pairwise (fun x y => mt A B x < mt A B y) ∧ ∀ x, x ∈ l ↔ x ∈ S := by
     intro S
     induction S using Finset.induction_on_max_value (mt A B) with
-    | h0 => exact fun _ => ⟨[], List.Pairwise.nil, by simp⟩
-    | step a s ha hmax ih =>
+    | empty => exact fun _ => ⟨[], List.Pairwise.nil, by simp⟩
+    | insert a s ha hmax ih =>
       intro hS
       obtain ⟨l, hl, hmem⟩ := ih fun x hx => hS x (mem_insert_of_mem hx)
       refine ⟨l ++ [a], ?_, fun x => by simp [hmem, or_comm]⟩

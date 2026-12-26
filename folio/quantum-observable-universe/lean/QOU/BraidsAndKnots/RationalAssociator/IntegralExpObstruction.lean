@@ -44,7 +44,7 @@ theorem coeffW_int {p : F2} (hp : p ∈ ZForm) (w : List (Fin 2)) : ∃ n : ℤ,
       intro q hq w
       obtain ⟨n, hn⟩ := hq w
       refine ⟨r * n, ?_⟩
-      rw [AlgHom.commutes, ← Algebra.smul_def, ← Int.cast_smul_eq_zsmul (R := ℚ), coeffW_smul, hn]
+      rw [AlgHom.commutes, ← Algebra.smul_def]; erw [← Int.cast_smul_eq_zsmul (R := ℚ)]; rw [coeffW_smul, hn]
       push_cast; ring
     | grade1 i =>
       intro q hq w

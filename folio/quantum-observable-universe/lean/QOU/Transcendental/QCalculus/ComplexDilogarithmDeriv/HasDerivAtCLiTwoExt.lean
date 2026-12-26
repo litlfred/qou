@@ -75,5 +75,7 @@ theorem hasDerivAt_cLiTwoExt {w : ℂ} (hw : w ∈ notCut) :
   have key := intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
     (bound := fun _ : ℝ => δ⁻¹) (Metric.ball_mem_nhds w hε) hmeasF (hint w (mem_closedBall_self hε.le))
     hmeasF' hb hbint hdiff
-  simpa [cLiTwoExt, hF, hF'] using key.2.neg
+  have h := key.2.fun_neg
+  simp [hF, hF'] at h
+  first | exact h | (convert h using 1 <;> first | rfl | (funext z; rfl) | simp [intervalIntegral.integral_neg] | simp [cLiTwoExt])
 end QOU.MathlibExt

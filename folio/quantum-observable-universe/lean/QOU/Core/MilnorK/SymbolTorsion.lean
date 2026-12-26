@@ -38,7 +38,7 @@ theorem torsion_of_rep {K L : Type*} [Field K] [CharZero K] [Field L] [Algebra K
   exact ⟨2 * N, by omega, by rw [mul_nsmul]; exact hNx⟩
 
 set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 4000000 in
 /-- **Proposition 3.2 of Li–Wang, algebraic form**: let `λ, μ` be commuting elements of the knot group
 of a closed braid, and `P` a minimal prime over the kernel of the eigenvalue map (an irreducible
 component of the closure of the set of eigenvalue pairs `(ρ(λ)₁₁, ρ(μ)₁₁)` of the representations with

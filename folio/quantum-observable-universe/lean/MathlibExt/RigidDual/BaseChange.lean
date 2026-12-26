@@ -90,26 +90,30 @@ variable [Module.Finite R A] [Module.Projective R A]
 
 theorem omegaLift_bijective : Function.Bijective (omegaLift hπ) := by
   obtain ⟨n, e, e', he⟩ := exists_dualBasis (R := R) (M := A)
-  let g : Omega S B → S ⊗[R] Omega R A := fun h => ∑ i, h (π (e i)) ⊗ₜ[R] (show Omega R A from e' i)
+  let g : Omega S B → S ⊗[R] Omega R A := fun h => ∑ i, h (π (e i)) ⊗ₜ[R] (e' i : Omega R A)
   have hg : ∀ h h' , g (h + h') = g h + g h' := fun h h' => by
-    simp only [g, Omega.add_apply, add_tmul, Finset.sum_add_distrib]
+    simp only [g, Omega.add_apply]
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => TensorProduct.add_tmul _ _ _
   refine Function.bijective_iff_has_inverse.2 ⟨g, fun z => ?_, fun h => omega_ext_of_isBaseChange hπ fun a => ?_⟩
   · induction z with
     | tmul s f =>
-      have : ∀ i, (omegaLift hπ (s ⊗ₜ f)) (π (e i)) ⊗ₜ[R] (show Omega R A from e' i) =
-          s ⊗ₜ[R] (ev (e i) f • (show Omega R A from e' i)) := fun i => by
+      have : ∀ i, (omegaLift hπ (s ⊗ₜ f)) (π (e i)) ⊗ₜ[R] (e' i : Omega R A) =
+          s ⊗ₜ[R] (ev (e i) f • (e' i : Omega R A)) := fun i => by
         rw [omegaLift_tmul, Omega.smul_apply, omegaMap_apply, mul_comm, ← Algebra.smul_def, tmul_smul, smul_tmul',
           ev_apply]
-      simp only [g, this]
-      rw [← tmul_sum, omega_dualBasis he]
+      simp only [g]
+      rw [Finset.sum_congr rfl fun i _ => this i]
+      erw [← tmul_sum, omega_dualBasis he]
     | add z z' h h' => rw [map_add, hg, h, h']
-  · have hs : ∀ (t : Finset (Fin n)), (omegaLift hπ (∑ i ∈ t, h (π (e i)) ⊗ₜ[R] (show Omega R A from e' i))) (π a) =
+  · have hs : ∀ (t : Finset (Fin n)), (omegaLift hπ (∑ i ∈ t, h (π (e i)) ⊗ₜ[R] (e' i : Omega R A))) (π a) =
         ∑ i ∈ t, h (π (e i)) * algebraMap R S (e' i a) := fun t => by
       induction t using Finset.induction_on with
       | empty => simp
       | insert i t hi ih =>
-        rw [Finset.sum_insert hi, Finset.sum_insert hi, map_add, Omega.add_apply, ih, omegaLift_tmul,
-          Omega.smul_apply, omegaMap_apply]
+        rw [Finset.sum_insert hi, Finset.sum_insert hi, map_add, Omega.add_apply, ih]
+        erw [omegaLift_tmul]
+        rw [Omega.smul_apply, omegaMap_apply]
     refine (hs _).trans ?_
     conv_rhs => rw [← he a, map_sum, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -234,7 +238,7 @@ theorem exists_omega_fibre {R S A B : Type*} [CommRing R] [CommRing S] [Ring A] 
       rw [show σ (f a) = omegaMap hp f (p a) from (omegaMap_apply hp f a).symm,
         show omegaMap hp f = 0 from hf, Omega.zero_apply]
     choose g hg using this
-    refine ⟨∑ i, g (e i) • (show Omega R A from e' i), ?_⟩
+    refine ⟨∑ i, g (e i) • (e' i : Omega R A), ?_⟩
     rw [Finset.smul_sum]
     conv_lhs => rw [← omega_dualBasis he f]
     exact Finset.sum_congr rfl fun i _ => by rw [ev_apply, hg, mul_smul]

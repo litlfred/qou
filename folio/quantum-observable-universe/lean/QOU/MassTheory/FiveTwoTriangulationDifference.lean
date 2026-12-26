@@ -171,8 +171,12 @@ instance : CharZero ShapeOrder := by
 
 theorem shapeOrder_root : (AdjoinRoot.root shapeCubic) ^ 3 - 2 * (AdjoinRoot.root shapeCubic) ^ 2 +
     3 * (AdjoinRoot.root shapeCubic) - 1 = 0 := by
-  have h := AdjoinRoot.eval₂_root shapeCubic
-  simpa [shapeCubic, eval₂_sub, eval₂_add, eval₂_mul, eval₂_pow, eval₂_X, eval₂_C, eval₂_ofNat, eval₂_one] using h
+  have h : AdjoinRoot.mk shapeCubic shapeCubic = 0 := AdjoinRoot.mk_self
+  have e : AdjoinRoot.mk shapeCubic shapeCubic = (AdjoinRoot.root shapeCubic) ^ 3 -
+      2 * (AdjoinRoot.root shapeCubic) ^ 2 + 3 * (AdjoinRoot.root shapeCubic) - 1 := by
+    conv_lhs => arg 2; rw [shapeCubic]
+    simp only [map_sub, map_add, map_mul, map_pow, AdjoinRoot.mk_X, map_one, map_ofNat]
+  rw [← e, h]
 
 /-- Reduction `ℤ[y] → ℤ/5`, `y ↦ 2`. -/
 noncomputable def shapeResidue : ShapeOrder →+* ZMod 5 :=

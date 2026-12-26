@@ -75,9 +75,9 @@ theorem i_coord_sq_eq_neg_one : (i_coord R)^2 = -1 := by
   -- `AdjoinRoot.root` is a root of the defining polynomial `X^2 + 1`,
   -- so `root^2 + 1 = 0`, hence `root^2 = -1`.
   have h : (i_coord R)^2 + 1 = 0 := by
-    have hmap := AdjoinRoot.isRoot_root (iPoly R)
-    simpa [i_coord, iPoly, Polynomial.IsRoot, AdjoinRoot.aeval_eq,
-      map_add, map_pow] using hmap
+    have hm : AdjoinRoot.mk (iPoly R) (iPoly R) = 0 := AdjoinRoot.mk_self
+    conv_lhs at hm => arg 2; rw [iPoly]
+    simpa [i_coord, map_add, map_pow, map_one, AdjoinRoot.mk_X] using hm
   linear_combination h
 
 /-- The categorical coordinate `q` is a unit in `R[i, q^±¹]`.
@@ -119,7 +119,7 @@ theorem categorical_coordinate_ring_universal
   let F : Multiplicative ℤ →* S := (Units.coeHom S).comp (zpowersHom Sˣ qS)
   let f₁ : LaurentR R →ₐ[R] S := AddMonoidAlgebra.lift R S ℤ F
   have hf1 : f₁ (T 1) = (qS : S) := by
-    show AddMonoidAlgebra.lift R S ℤ F (Finsupp.single 1 1) = (qS : S)
+    show AddMonoidAlgebra.lift R S ℤ F (AddMonoidAlgebra.single 1 1) = (qS : S)
     rw [AddMonoidAlgebra.lift_single, one_smul]
     simp [F, zpowersHom_apply]
   -- Make `S` a `LaurentR R`-algebra via `f₁`, then `AdjoinRoot.liftHom`.

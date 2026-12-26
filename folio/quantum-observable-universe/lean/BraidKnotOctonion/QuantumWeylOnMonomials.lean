@@ -51,6 +51,8 @@ lemma commute_weylOp {A : Type*} [Ring A] [Algebra R A] (ρ : Alg.RepIn q qi A) 
 
 /-! ### The space of functions -/
 
+noncomputable instance instAddCommGroupNatFinsupp : AddCommGroup (ℕ →₀ R) := Finsupp.instAddCommGroup
+
 /-- Functions of one column `(x, y)`: polynomials in `x` tensor polynomials in `y`. -/
 abbrev Col (R : Type*) [CommRing R] : Type _ := (ℕ →₀ R) ⊗[R] (ℕ →₀ R)
 

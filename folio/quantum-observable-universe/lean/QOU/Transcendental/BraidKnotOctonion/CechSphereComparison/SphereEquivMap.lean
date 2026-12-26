@@ -35,7 +35,9 @@ theorem sphereEquiv_map [HemiComputesCech G] [HemiComputesCech H] (φ : G →* H
       (cechClass (Cov := SupForm.IsOpenCover (X := S2)) (tetCover hemi) hemi_isOpenCover c)) =
       φ (sphereEquiv (cechClass (Cov := SupForm.IsOpenCover (X := S2)) (tetCover hemi)
         hemi_isOpenCover c))
-    rw [CechH2.map_cechClass, sphereEquiv_cechClass, sphereEquiv_cechClass, deg_map]
+    rw [CechH2.map_cechClass]
+    erw [sphereEquiv_cechClass, sphereEquiv_cechClass]
+    rw [deg_map]
 
 end Conditional
 

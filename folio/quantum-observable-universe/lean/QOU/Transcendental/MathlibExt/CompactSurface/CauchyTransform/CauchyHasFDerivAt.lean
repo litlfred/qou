@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.CompactSurface.CauchyTransform.LocallyIntegrableInv
+import Mathlib.Analysis.Calculus.ContDiff.Convolution
 
 /-!
 # The Cauchy transform on the plane: `cauchy_hasFDerivAt`

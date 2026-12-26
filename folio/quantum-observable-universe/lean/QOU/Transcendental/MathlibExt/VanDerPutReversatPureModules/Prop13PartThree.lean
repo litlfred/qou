@@ -58,7 +58,7 @@ theorem prop1_3_part3 : Prop1_3_part3 := by
       simp
     have hqk : 0 < ‖q‖ ^ (k + 1) := zpow_pos hqpos _
     refine ⟨n, hn, t, ((c * Units.mk0 (p n) (hp n) ^ (k + 1) : ℂˣ) : ℂ), Units.ne_zero _, hg,
-      ?_, ?_, ⟨by simpa only [resE, Units.mk0_val] using e⟩⟩
+      ?_, ?_, ⟨by first | exact e⟩⟩ | simpa [resE, Units.mk0_val, Function.comp_def] using e⟩⟩ | (convert e⟩⟩ using 2 <;> simp [resE, Units.mk0_val, Function.comp_def])
     · rw [hnorm]
       have h1 := mul_lt_mul_of_pos_right hk1 hqk
       rwa [inv_zpow, zpow_add_one₀ hqpos.ne', ← mul_assoc,

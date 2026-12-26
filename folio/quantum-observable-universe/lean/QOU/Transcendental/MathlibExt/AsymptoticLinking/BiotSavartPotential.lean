@@ -1,6 +1,7 @@
 import QOU.Transcendental.MathlibExt.AsymptoticLinking.PolarRepresentation
 import QOU.Transcendental.FluidDynamics.KhesinHelicityR3.GaugeInvariance
 import Mathlib.Analysis.Convolution
+import Mathlib.Analysis.Calculus.ContDiff.Convolution
 
 /-!
 # The Biot–Savart field is a vector potential
@@ -38,7 +39,7 @@ lemma nrm_neg (z : E3) : nrm (-z) = nrm z := by
   simp [nrm]
 
 lemma abs_apply_le_nrm (z : E3) (i : Fin 3) : |z i| ≤ nrm z := by
-  simpa using PiLp.norm_apply_le (WithLp.toLp 2 z) i
+  first | exact PiLp.norm_apply_le (WithLp.toLp 2 z) i | simpa [Function.comp_def] using PiLp.norm_apply_le (WithLp.toLp 2 z) i | (convert PiLp.norm_apply_le (WithLp.toLp 2 z) i using 2 <;> simp [Function.comp_def])
 
 /-- The kernel `K(z) = z / (4π|z|³)`. -/
 noncomputable def bsK (z : E3) : E3 := ((4 * π)⁻¹ * (nrm z)⁻¹ ^ 3) • z
@@ -64,7 +65,7 @@ lemma locallyIntegrable_inv_sq : LocallyIntegrable fun z : E3 => (4 * π)⁻¹ *
   refine (locallyIntegrable_iff).2 fun k hk => ?_
   have hmp := PiLp.volume_preserving_ofLp (Fin 3)
   have hme : MeasurableEmbedding (@WithLp.ofLp 2 (Fin 3 → ℝ)) :=
-    (EuclideanSpace.measurableEquiv (Fin 3)).measurableEmbedding
+    (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).symm.measurableEmbedding
   rw [← hmp.integrableOn_comp_preimage hme]
   have hb : Bornology.IsBounded ((@WithLp.ofLp 2 (Fin 3 → ℝ)) ⁻¹' k) := by
     have : (@WithLp.ofLp 2 (Fin 3 → ℝ)) ⁻¹' k = (WithLp.toLp 2) '' k := by
@@ -135,7 +136,7 @@ lemma sum_pot_fderiv (hf : ContDiff ℝ 1 f) (hs : HasCompactSupport f) (y : E3)
   have key := integral_kernel_fderiv hF hFs (ι.symm y)
   have hmp := PiLp.volume_preserving_ofLp (Fin 3)
   have hme : MeasurableEmbedding (@WithLp.ofLp 2 (Fin 3 → ℝ)) :=
-    (EuclideanSpace.measurableEquiv (Fin 3)).measurableEmbedding
+    (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).symm.measurableEmbedding
   rw [← hmp.integral_comp hme]
   have e0 : F (ι.symm y) = f y := congrArg f (ι.apply_symm_apply y)
   rw [← e0, ← key]

@@ -265,9 +265,9 @@ noncomputable def DP.univ : DP q (U q) where
   F k := U.gen q (.F k)
   K := U.gen q .K
   Ki := U.gen q .Ki
-  P_mul μ := by simpa only [map_mul] using U.rel q (.P_mul μ)
-  P_ne μ ν h := by simpa only [map_mul, map_zero] using U.rel q (.P_ne μ ν h)
-  E_zero := by simpa only [map_one] using U.rel q .E_zero
+  P_mul μ := by first | exact U.rel q (.P_mul μ) | simpa [map_mul, Function.comp_def] using U.rel q (.P_mul μ) | (convert U.rel q (.P_mul μ) using 2 <;> simp [map_mul, Function.comp_def])
+  P_ne μ ν h := by first | exact U.rel q (.P_ne μ ν h) | simpa [map_mul, map_zero, Function.comp_def] using U.rel q (.P_ne μ ν h) | (convert U.rel q (.P_ne μ ν h) using 2 <;> simp [map_mul, map_zero, Function.comp_def])
+  E_zero := by first | exact U.rel q .E_zero | simpa [map_one, Function.comp_def] using U.rel q .E_zero | (convert U.rel q .E_zero using 2 <;> simp [map_one, Function.comp_def])
   F_zero := by simpa only [map_one] using U.rel q .F_zero
   E_neg k h := by simpa only [map_zero] using U.rel q (.E_neg k h)
   F_neg k h := by simpa only [map_zero] using U.rel q (.F_neg k h)

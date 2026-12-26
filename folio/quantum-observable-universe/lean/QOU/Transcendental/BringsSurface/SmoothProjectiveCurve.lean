@@ -61,7 +61,7 @@ theorem exists_surface {m : ℕ} {P : Fin m → MvPolynomial (Fin (m + 2)) ℂ} 
       exact (congrFun h5.2 (i y)).symm
     have h1 : ContDiffOn ℂ ∞ (g x) ((e x).symm ≫ₕ e y).source := fun z hz => (hg x z hz.1).contDiffAt.contDiffWithinAt
     have h2 := ((contDiffOn_pi.1 h1 (i y)).div (contDiffOn_pi.1 h1 (l y)) fun z hz => (key z hz).1).congr fun z hz => (key z hz).2
-    simpa only [mfld_simps] using h2
+    first | exact h2 | (simp only [mfld_simps] at h2 ⊢; exact h2)
   have h1 : (1 : WithTop ℕ∞) ≤ ∞ := by simp
   haveI : IsManifold 𝓘(ℂ) 1 (zeros (Set.range P)) := IsManifold.of_le (n := ∞) h1
   have hgd : ∀ x, ∀ z ∈ (e x).target, DifferentiableAt ℂ (g x) z := fun x z hz =>

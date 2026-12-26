@@ -65,7 +65,7 @@ theorem part_map (f : K ⟶ L) (q : Q) (z : ((chains k).obj (copies Q K)).X n) :
     exact part_single_ne h _
 
 theorem finite_part (z : ((chains k).obj (copies Q K)).X n) : {q | part q n z ≠ 0}.Finite := by
-  refine ((Finsupp.finite_support (show (Q × K _⦋n⦌) →₀ k from z)).image Prod.fst).subset
+  refine (((Finsupp.fun_support_eq (show (Q × K _⦋n⦌) →₀ k from z)) ▸ (Finsupp.support (show (Q × K _⦋n⦌) →₀ k from z)).finite_toSet).image Prod.fst).subset
     fun q hq => ?_
   obtain ⟨x, hx⟩ := Finsupp.ne_iff.mp hq
   exact ⟨(q, x), hx, rfl⟩

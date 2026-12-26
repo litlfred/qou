@@ -27,6 +27,6 @@ theorem eq_of_hasSum {u v : ℕ → ℂ} {g : ℂ → ℂ} (hu : ∀ κ, HasSum 
     ev_eq hκ f ((h κ).congr_fun fun n => by rw [coeff_mk])))
   refine funext fun n => sub_eq_zero.1 ?_
   have := congrArg (fun f : Conv 1 zero_le_one => coeff n f.1) h0
-  simpa only [f, coeff_mk] using this
+  first | exact this | simpa [f, coeff_mk, Function.comp_def] using this | (convert this using 2 <;> simp [f, coeff_mk, Function.comp_def])
 
 end ConvergentSeries

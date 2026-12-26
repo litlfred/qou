@@ -277,7 +277,7 @@ theorem tendsto_avg_nat [IsFiniteMeasure μ] (hf : Measurable f) (hC : ∀ x, |f
         (hF.toLp (avg G 1 f))) : Lp ℝ 2 μ) : Ω → ℝ) =ᵐ[μ]
         fun x => ∑ k ∈ Finset.range n, avg G 1 f ((G.g 1)^[k] x) := by
       induction n with
-      | zero => simpa using Lp.coeFn_zero ℝ 2 μ
+      | zero => first | exact Lp.coeFn_zero ℝ 2 μ | simpa [Function.comp_def] using Lp.coeFn_zero ℝ 2 μ | (convert Lp.coeFn_zero ℝ 2 μ using 2 <;> simp [Function.comp_def])
       | succ n ihn =>
         rw [Finset.sum_range_succ]
         filter_upwards [Lp.coeFn_add (∑ k ∈ Finset.range n, _root_.id (K.toContinuousLinearMap^[k]

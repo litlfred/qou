@@ -8,6 +8,7 @@ import QOU.Transcendental.Nuclear.QTetFccDeficitClosedForm.HalfDeficitQPos
 import QOU.Transcendental.MathlibExt.HyperbolicAngle
 import QOU.Transcendental.MathlibExt.HyperbolicAngle.Napier
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # Content-Block Formalisation: `prop:q-cell-fcc-deficit-closed-form`

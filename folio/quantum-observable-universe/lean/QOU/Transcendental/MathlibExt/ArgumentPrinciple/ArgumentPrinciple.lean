@@ -111,7 +111,7 @@ theorem argument_principle {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
       (fun z => (∑ u ∈ S, (D u : ℂ) * (z - u)⁻¹) + logDeriv g z) (Metric.sphere c R) := by
     intro z hz
     have hzU : z ∈ U := by simpa only [hUdef] using Metric.sphere_subset_closedBall hz
-    have hzdist : dist z c = R := by simpa using hz
+    have hzdist : dist z c = R := by first | exact hz | simpa [Function.comp_def] using hz | (convert hz using 2 <;> simp [Function.comp_def])
     have hznS : z ∉ S := by
       intro h; have := hSball z h; rw [Metric.mem_ball, hzdist] at this; exact lt_irrefl R this
     have hzu : ∀ u ∈ S, z ≠ u := by

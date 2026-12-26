@@ -31,7 +31,7 @@ theorem analyticAt_radCoef (κ : ℂ) : AnalyticAt ℂ (radCoef b ζ Ω κ) 0 �
   constructor
   · unfold radCoef General.kzOpOf
     refine AnalyticAt.const_smul (Finset.analyticAt_fun_sum _ fun x _ =>
-      Finset.analyticAt_fun_sum _ fun y _ => AnalyticAt.fun_smul ?_ analyticAt_const)
+      Finset.analyticAt_fun_sum _ fun y _ => AnalyticAt.fun_smul (𝕜 := ℂ) (A := ℂ) (E := ℂ) ?_ analyticAt_const)
     by_cases h : b x = b y
     · simp only [h, if_true]; exact analyticAt_const
     · simp only [h, if_false]

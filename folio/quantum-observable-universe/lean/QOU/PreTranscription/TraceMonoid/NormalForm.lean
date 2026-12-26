@@ -119,9 +119,10 @@ theorem occurs_stepTrace {S : IndepSet I} {b : E} : Occurs b (stepTrace S) ↔ b
   obtain ⟨S, hS⟩ := S
   unfold stepTrace
   induction S using Finset.induction_on with
-  | empty => simpa [Finset.noncommProd_empty] using not_occurs_one b
+  | empty => first | exact not_occurs_one b | (erw [Finset.noncommProd_empty]; simpa using not_occurs_one b)
   | @insert a S ha ih =>
-    rw [Finset.noncommProd_insert_of_notMem _ _ _ _ ha, occurs_mul, occurs_letter,
+    erw [Finset.noncommProd_insert_of_notMem _ _ _ _ ha]
+    rw [occurs_mul, occurs_letter,
       ih (hS.mono (by simp)), Finset.mem_insert]
 
 /-- A step is a prefix of `u` when each of its letters is. -/

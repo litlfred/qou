@@ -293,7 +293,7 @@ theorem exists_planarHom (hc : fibreCoeff F X b (β_ X X).hom = (r : R) • brai
     rw [strandMap_smul, strandMap_cap, ModuleCat.hom_smul, strandCap_eq b hc' c0 c1 c2, smul_smul, s3, one_smul]
   | whisker _ ih =>
     obtain ⟨f, hf, rfl⟩ := ih
-    exact ⟨f ▷ X, hf.whisker, by rw [strandMap_whisker, whiskerRight_eq b]⟩
+    exact ⟨f ▷ X, hf.whisker, by rw [strandMap_whisker]; erw [whiskerRight_eq b]⟩
   | comp _ _ ih ih' =>
     obtain ⟨f, hf, rfl⟩ := ih
     obtain ⟨g, hg, rfl⟩ := ih'

@@ -51,7 +51,7 @@ theorem outer_bound (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
     have d2 : HasDerivAt (fun h : ℝ => g (shift z (2 * h))) (dx g z * 2) 0 := by
       have d2' := hasDerivAt_shift (f := g) (y := z) (s := 2 * 0) (by simpa using hd)
       have := HasDerivAt.comp (h₂ := fun s => g (shift z s)) 0 d2' ((hasDerivAt_id (0 : ℝ)).const_mul 2)
-      simpa using this
+      first | exact this | simpa [Function.comp_def] using this | (convert this using 2 <;> simp [Function.comp_def])
     have d3 := (d2.mul_const (g z)).sqrt (by simpa using pg.ne')
     have d4 := (d1.div d3 (by simpa using (Real.sqrt_pos.2 (mul_pos pg pg)).ne')).sub_const 1
     refine d4.congr_deriv ?_

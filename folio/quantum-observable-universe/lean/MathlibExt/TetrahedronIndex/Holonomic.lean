@@ -276,7 +276,7 @@ theorem IsSolution.isQHolonomic (hf : IsSolution u f) (hΛ : ∀ k, pw u k ∈ �
     have h2 := layer_mono (N' := 3 * N) (by
       simp only [Int.abs_eq_natAbs] at hN; omega) h1
     convert h2 using 1
-    ext m e
-    (try simp [weylMonomial, pw_zero])
+    all_goals try rfl
+    all_goals (ext m e; (try simp [weylMonomial, pw_zero]))
 
 end TetrahedronIndex

@@ -41,7 +41,7 @@ theorem anti_comp_mul {ω g c : ℂ → ℂ} {g' c' x : ℂ} (hω : Differentiab
     Function.comp_apply, one_mul]
   have hI2 : I * (ω (g x) * (I * c')) = -(ω (g x) * c') := by
     ring_nf; rw [I_sq]; ring
-  simp only [ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul, mul_one] at *
+  simp only [ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul, mul_one, one_mul] at *
   try rw [show c x * fderiv ℝ ω (g x) (I * g') = c x * (fderiv ℝ ω (g x) (I * g')) from rfl]
   linear_combination c x * ha + hI2
 

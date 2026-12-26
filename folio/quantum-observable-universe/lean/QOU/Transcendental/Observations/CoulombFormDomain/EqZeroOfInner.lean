@@ -25,7 +25,7 @@ theorem eq_zero_of_inner {q : ℝ} (hq : 0 < q) (k : ℕ) {y : L2}
   have hy := Lp.memLp y
   have hint : ∀ Q : ℝ[X], Integrable (fun r => (expPoly q Q r : ℂ) * y r)
       (volume.restrict (Ioi 0)) := fun Q => by
-    simpa [mul_comm] using MemLp.integrable_mul (expPoly_memLp hq Q) hy
+    first | exact MemLp.integrable_mul (expPoly_memLp hq Q) hy | simpa [mul_comm, Function.comp_def] using MemLp.integrable_mul (expPoly_memLp hq Q) hy | (convert MemLp.integrable_mul (expPoly_memLp hq Q) hy using 2 <;> simp [mul_comm, Function.comp_def])
   have hI : ∀ Q : ℝ[X], ∫ r in Ioi 0, (expPoly q (X ^ k * Q) r : ℂ) * y r = 0 := by
     intro Q
     rw [← h Q, L2.inner_def]

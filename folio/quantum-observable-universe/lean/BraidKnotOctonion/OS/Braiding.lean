@@ -3,6 +3,8 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import BraidKnotOctonion.OS.Letters
 
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 

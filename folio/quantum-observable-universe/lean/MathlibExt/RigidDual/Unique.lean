@@ -194,7 +194,7 @@ theorem Rigid.existsUnique_iso (h : IsDualizing R A W) (r : Rigid R A W) (r₀ :
     rw [← hφ₀, ← hφ₀, hfg]
   have hsurj : Function.Surjective φ₀ := fun w =>
     ⟨(LinearMap.applyₗ w ∘ₗ J.symm.toLinearMap : A →ₗ[R] R), ext_dual (R := R) fun v => by
-      rw [hφ₀]
+      erw [hφ₀]
       change (J.symm (J v)) w = v w
       rw [J.symm_apply_apply]⟩
   let φ := LinearEquiv.ofBijective φ₀ ⟨hinj, hsurj⟩

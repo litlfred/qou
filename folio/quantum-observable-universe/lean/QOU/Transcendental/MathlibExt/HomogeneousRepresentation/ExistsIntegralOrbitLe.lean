@@ -35,7 +35,7 @@ theorem exists_integral_orbit_le [IsFiniteMeasure ν] [IsFiniteMeasureOnCompacts
   have h₁ : ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ F : Y → ℝ≥0∞, Measurable F →
       ∫⁻ a in K, F (a • y₀) ∂l ≤ C * ∫⁻ y, F y ∂ν := by
     by_cases hK0 : l K = 0
-    · exact ⟨0, ENNReal.zero_ne_top, fun F _ => by rw [setLIntegral_measure_zero _ _ hK0]; exact zero_le _⟩
+    · exact ⟨0, ENNReal.zero_ne_top, fun F _ => by rw [setLIntegral_measure_zero _ _ hK0]; exact zero_le⟩
     have := isOpenPosMeasure_of_mulLeftInvariant_of_compact K hK hK0
     obtain ⟨B, hB, hB1⟩ := exists_compact_mem_nhds (1 : G)
     have hB0 : l B ≠ 0 := (Measure.measure_pos_of_mem_nhds l hB1).ne'
@@ -55,7 +55,7 @@ theorem exists_integral_orbit_le [IsFiniteMeasure ν] [IsFiniteMeasureOnCompacts
       by_cases ha : a ∈ K
       · rw [indicator_of_mem ha, indicator_of_mem (mul_mem_mul hb ha), mul_smul, inv_smul_smul]
       · rw [indicator_of_notMem ha]
-        exact zero_le _
+        exact zero_le
     have h₃ : ∀ a ∈ B * K, ∫⁻ b in B, F (b⁻¹ • a • y₀) ∂l ≤ C * ∫⁻ y, F y ∂ν := by
       intro a ha
       refine le_trans ?_ (h F hF)
@@ -67,7 +67,7 @@ theorem exists_integral_orbit_le [IsFiniteMeasure ν] [IsFiniteMeasureOnCompacts
           simpa using mul_mem_mul (Set.inv_mem_inv.mpr ha) hb
         rw [indicator_of_mem hb, indicator_of_mem hb', mul_inv_rev, mul_smul, inv_smul_smul]
       · rw [indicator_of_notMem hb]
-        exact zero_le _
+        exact zero_le
     rw [mul_assoc, ← ENNReal.mul_le_iff_le_inv hB0 hBt]
     calc l B * ∫⁻ a in K, F (a • y₀) ∂l = ∫⁻ _ in B, ∫⁻ a in K, F (a • y₀) ∂l ∂l := by
           rw [setLIntegral_const, mul_comm]
@@ -92,7 +92,7 @@ theorem exists_integral_orbit_le [IsFiniteMeasure ν] [IsFiniteMeasureOnCompacts
   have h₂ : ∫⁻ a in K, ‖F (a • y₀)‖ₑ ∂l ≤ C * D * ‖F‖ₑ := by
     refine (h _ hF.enorm).trans ?_
     rw [mul_assoc]
-    refine mul_le_mul_right ?_ C
+    gcongr C * ?_
     rw [← eLpNorm_one_eq_lintegral_enorm, Lp.enorm_def, mul_comm]
     exact eLpNorm_le_eLpNorm_mul_rpow_measure_univ Fact.out hF.aestronglyMeasurable
   have hm : AEStronglyMeasurable (fun a => F (a • y₀)) (l.restrict K) :=

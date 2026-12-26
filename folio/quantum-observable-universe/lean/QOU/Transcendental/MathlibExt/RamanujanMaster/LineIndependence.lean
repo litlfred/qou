@@ -59,8 +59,7 @@ theorem Admissible.line_indep (H : Admissible φ A P C δ) {x : ℝ} (hx : 0 < x
     ((hi a ha (hab.trans hb)).congr (ae_of_all _ fun y => (hcan a hap.ne y).symm))
     ((hi b (ha.trans hab) hb).congr (ae_of_all _ fun y => (hcan b hpb.ne' y).symm))
   rw [integral_congr_ae (ae_of_all _ (hcan b hpb.ne')),
-    integral_congr_ae (ae_of_all _ (hcan a hap.ne)), show
-    (fun s : ℂ => (s - p) * R φ x 0 0 s) p = 0 by simp, mul_zero] at key
+    integral_congr_ae (ae_of_all _ (hcan a hap.ne)), sub_self, zero_mul, mul_zero] at key
   exact sub_eq_zero.1 key
 
 end Complex.RamanujanMaster
