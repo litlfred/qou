@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T10:14:57.879974+00:00",
-  "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-25T18:18:28.030787+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
   "assertions": [
     {
       "name": "stage_t2_symbolic_heavy_quark_and_georgi_jarlskog_identities_exact",
@@ -30,10 +30,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 132,
+  "durationMs": 14,
   "computation": "heavy-quark-unification-rg",
   "scriptFile": "heavy_quark_unification_rg_probe.py",
-  "scriptHash": "71cc322c167b",
+  "scriptHash": "6e4769f861c1",
   "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
   "precisionMetadata": {
     "compute_dps": 95,
@@ -42,12 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -55,7 +58,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/heavy_quark_unification_rg_probe.py"
   },
-  "description": "85-dps proton-pinned zero-fit witness for Wave-6B (qou-w6s4): Stage-T2 Pendleton-Ross gauge-Yukawa Bernoulli-Hill infrared focusing for m_t, 5-bar y_b = y_tau unification for m_b, trace-free B - L Georgi-Jarlskog adjoint-45 Clebsch ratios (y_mu = 3 y_s, y_d = 3 y_e) for (m_s, m_d), and bilinear 10 x 10 [3]_{q_0} quadratic charm step for m_c across pre-existing QOU derived chiral thresholds (selected = none).",
+  "description": "85-dps proton-pinned zero-fit witness for Wave-6B (qou-w6s4): Stage-T2 Pendleton-Ross gauge-Yukawa Bernoulli-Hill infrared focusing for m_t, 5-bar y_b = y_tau unification for m_b, trace-free B - L Georgi-Jarlskog adjoint-45 Clebsch ratios (y_mu = 3 y_s, y_d = 3 y_e) for (m_s, m_d), and bilinear 10 x 10 [3]_{q_0} quadratic charm step for m_c across pre-existing QOU derived chiral thresholds (selected = none), plus the left-right-stage family with b-tau, GJ and the premise-B charm lock at Lambda_EWB and k_R free (F2), selected = none.",
   "contentBlock": "prop:heavy-quark-pendleton-ross-georgi-jarlskog",
   "parameters": {
     "work_dps": 95,
@@ -187,19 +190,19 @@
           },
           "yt_MR_eq_two_stage_from_gU_Lambda_EWB": {
             "uv_scale_origin": "Lambda_EWB -> M_R",
-            "yt_UV_input": "0.6393400851007473214263604884151325936693301111479192123910354241541599403574221427720",
-            "yt_mut0_1loop_bernoulli": "1.024247112440691227396790035673271753122109534598043792792762620898071003567452662457",
-            "yt_mut0_2loop_ll": "1.058099456451400483661842578238184721095819559697184297633599421592926205739596001122",
+            "yt_UV_input": "0.6390935043849799902268981288437597375559842448404777764960677699175618925149056675832",
+            "yt_mut0_1loop_bernoulli": "1.024051251993919768039600158909188028475387561346378053214701946814549132950111355500",
+            "yt_mut0_2loop_ll": "1.057902960416308356262029211427170204110736647036199890999008013902221411633359524040",
             "bernoulli_F_contraction_factor": "5.177946142201389012208783881479183363652516758904823761894727879870669898879318737460",
-            "closed_form_top_integral_It": "0.07798392669512413642843068623751920077671312271627558567620153522311261524107057678937",
-            "mt_msbar_mt_1loop_yuk_gev": "178.0205839272726835676823804872514446938231788431007902751575888851289675702547306533",
-            "mt_msbar_mt_2loop_yuk_gev": "183.4798212167776688262263147537224291194008062589899886817742349537922735516327325406",
-            "mt_pole_1loop_yuk_gbgs2_gev": "187.7995663182557258401608434981593400390129981386092274654061930042931780038594721948",
-            "mt_pole_1loop_rel_pct_vs_pdg": "8.8251528760825901606",
-            "mt_pole_1loop_pull_sigma_vs_pdg": "52.515745925019744276",
-            "mt_pole_2loop_yuk_gbgs2_gev": "193.5102922565096692565251055826781058751163443301814420556443000195042392671922806469",
-            "mt_pole_2loop_rel_pct_vs_pdg": "12.134375764333122360",
-            "mt_pole_2loop_pull_sigma_vs_pdg": "72.207904332791962954",
+            "closed_form_top_integral_It": "0.07794070173146831593874181807265183365032942874728785393734007503565113481887464148646",
+            "mt_msbar_mt_1loop_yuk_gev": "177.9889665319522891453479090884568046215138814710853288215465817147903019799240603156",
+            "mt_msbar_mt_2loop_yuk_gev": "183.4481641311416729510178218087797689701017571681867634263492103299723263565001541321",
+            "mt_pole_1loop_yuk_gbgs2_gev": "187.7664895348478347034714204323981140037211859354168859101633286233613914059384965070",
+            "mt_pole_1loop_rel_pct_vs_pdg": "8.8059857071610562111",
+            "mt_pole_1loop_pull_sigma_vs_pdg": "52.401688051199430012",
+            "mt_pole_2loop_yuk_gbgs2_gev": "193.4771796518853038861458960934047805353365106752794684514351347990416048790738034865",
+            "mt_pole_2loop_rel_pct_vs_pdg": "12.115187837912327685",
+            "mt_pole_2loop_pull_sigma_vs_pdg": "72.093722937535530642",
             "msbar_fixed_point_residual_gev": "0.0"
           },
           "yt_Lambda_EWB_eq_gU": {
@@ -304,19 +307,19 @@
           },
           "yt_MR_eq_two_stage_from_gU_Lambda_EWB": {
             "uv_scale_origin": "Lambda_EWB -> M_R",
-            "yt_UV_input": "0.6393400851007473214263604884151325936693301111479192123910354241541599403574221427720",
-            "yt_mut0_1loop_bernoulli": "1.024992085749655859943829322795673622676288564707718901667235206576200041455094339231",
-            "yt_mut0_2loop_ll": "1.058837551473339379501562183711192729259849485613125945479450764416076368958185099982",
+            "yt_UV_input": "0.6390935043849799902268981288437597375559842448404777764960677699175618925149056675832",
+            "yt_mut0_1loop_bernoulli": "1.024796166246892615337207085373848643414167303512168210915624672716245702041294573910",
+            "yt_mut0_2loop_ll": "1.058641017798745178912588496793387440635361751593763503066308601813699726324638943681",
             "bernoulli_F_contraction_factor": "5.187689142219900148912835360352189243317805800242130117557343039240175537004176725925",
-            "closed_form_top_integral_It": "0.07803122890119591599036935580601502107668347232544503474265185240557708307390576817319",
-            "mt_msbar_mt_1loop_yuk_gev": "178.1408402349671199471771357614890161555447617983693120709894833870374090966272709360",
-            "mt_msbar_mt_2loop_yuk_gev": "183.5987310388667397313906819330415177692675088201259156479230669123934318582688958973",
-            "mt_pole_1loop_yuk_gbgs2_gev": "187.9253730806439278110329769013070504367835292939491591118869171292285210906344304974",
-            "mt_pole_1loop_rel_pct_vs_pdg": "8.8980547491707294495",
-            "mt_pole_1loop_pull_sigma_vs_pdg": "52.949562347048026935",
-            "mt_pole_2loop_yuk_gbgs2_gev": "193.6346689852475474028053282626037850273766110704869307440961900763455054710010935754",
-            "mt_pole_2loop_rel_pct_vs_pdg": "12.206448968677955266",
-            "mt_pole_2loop_pull_sigma_vs_pdg": "72.636789604301887596",
+            "closed_form_top_integral_It": "0.07798798585250095548317979214845559121517104544404802745118257684116512747726132492777",
+            "mt_msbar_mt_1loop_yuk_gev": "178.1092147126824275037422362201211341014001407827557031039852236535892952447774958630",
+            "mt_msbar_mt_2loop_yuk_gev": "183.5670692347878893193759152168009514832256718000839493849505389586135779298316251800",
+            "mt_pole_1loop_yuk_gbgs2_gev": "187.8922879229370243071689278310486321115644157016801680666268491831992037923026465096",
+            "mt_pole_1loop_rel_pct_vs_pdg": "8.8788827275523117038",
+            "mt_pole_1loop_pull_sigma_vs_pdg": "52.835475596334566576",
+            "mt_pole_2loop_yuk_gbgs2_gev": "193.6015515670740526293659976756906520147795664278386277226299102471760279924051653965",
+            "mt_pole_2loop_rel_pct_vs_pdg": "12.187258252925799750",
+            "mt_pole_2loop_pull_sigma_vs_pdg": "72.522591610600181481",
             "msbar_fixed_point_residual_gev": "0.0"
           },
           "yt_Lambda_EWB_eq_gU": {
@@ -421,19 +424,19 @@
           },
           "yt_MR_eq_two_stage_from_gU_Lambda_EWB": {
             "uv_scale_origin": "Lambda_EWB -> M_R",
-            "yt_UV_input": "0.6390455266113793998211632068127239845033178613945052492306139241062814991374139826759",
-            "yt_mut0_1loop_bernoulli": "1.020463774572800179358574987117646763850824563146806269692838348115220954473901914670",
-            "yt_mut0_2loop_ll": "1.053669476902706483567880813591013876557423737713457450928113260225856633288713235432",
+            "yt_UV_input": "0.6387990472405105626144229749459048304414464559495297392160939934094102514201381606538",
+            "yt_mut0_1loop_bernoulli": "1.020268155868904960301984922333466806453578997755327778496658671772564192522982632851",
+            "yt_mut0_2loop_ll": "1.053473232247471974386683755579672004529190736785536625981697282933832716384017109420",
             "bernoulli_F_contraction_factor": "5.132086927258484204934698522888903480791569591654674888873680669454103090943769613761",
-            "closed_form_top_integral_It": "0.07771542378718142989877567794678863963257833624435908124945624831080839597175174948242",
-            "mt_msbar_mt_1loop_yuk_gev": "177.4127126900515085950257255733258833236136032979662777677469425744426722338901918520",
-            "mt_msbar_mt_2loop_yuk_gev": "182.7737915163865950310132033481385363648377512572410552856107727569528422346603952088",
-            "mt_pole_1loop_yuk_gbgs2_gev": "187.0379694157355569981779864011283099695110113704421272579023652306155146706746985949",
-            "mt_pole_1loop_rel_pct_vs_pdg": "8.3838265143046630342",
-            "mt_pole_1loop_pull_sigma_vs_pdg": "49.889549709432955166",
-            "mt_pole_2loop_yuk_gbgs2_gev": "192.6435444700483836602649117580057671029398057026646932765489273723861230836189879560",
-            "mt_pole_2loop_rel_pct_vs_pdg": "11.632117094540408912",
-            "mt_pole_2loop_pull_sigma_vs_pdg": "69.219118862235805725",
+            "closed_form_top_integral_It": "0.07767229948102482950030287880104059022827593182550643473112203434504257552490383652598",
+            "mt_msbar_mt_1loop_yuk_gev": "177.3810989779742951924205656395663183843282960406825590966078244937743208053730523278",
+            "mt_msbar_mt_2loop_yuk_gev": "182.7421380285715628340406969768219344924316178533954899685496376642096393772229277251",
+            "mt_pole_1loop_yuk_gbgs2_gev": "187.0049111494385689094840125375070170037232858242195163314104809305249242039285220775",
+            "mt_pole_1loop_rel_pct_vs_pdg": "8.3646700755858891519",
+            "mt_pole_1loop_pull_sigma_vs_pdg": "49.775555687719203136",
+            "mt_pole_2loop_yuk_gbgs2_gev": "192.6104501228801293335606301250408238622533453890317383416674618436535173693380621425",
+            "mt_pole_2loop_rel_pct_vs_pdg": "11.612939747858914837",
+            "mt_pole_2loop_pull_sigma_vs_pdg": "69.105000423724583909",
             "msbar_fixed_point_residual_gev": "0.0"
           },
           "yt_Lambda_EWB_eq_gU": {
@@ -482,6 +485,7 @@
         "thresholds": {
           "M4C_PatiSalam_Sweedler_k6_3hop": {
             "threshold_origin": "M_Z(q_0) * (q_0^2 - 1)^{-6} (3-hop 2*N_c = 6 Pati-Salam SU(4)_C threshold)",
+            "arm_label": "legacy display window k in [6, 8] (named choice F19, Fit); b-tau below M_R, excluded by restated P2",
             "threshold_scale_gev": "583168.6343091862479398302897918457031237449185420765865643306807577579475781698795029",
             "r_qcd_3loop_to_mz": "1.600945529465893615239411",
             "top_yukawa_factor": "0.9836972095256596608384895",
@@ -529,6 +533,7 @@
           },
           "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR": {
             "threshold_origin": "sqrt(M_Z(q_0) * M_R(q_0)) = M_Z(q_0) * (q_0^2 - 1)^{-7} (SU(4)_C -> SU(3)_c x U(1)_{B-L} geometric half-step)",
+            "arm_label": "legacy display window k in [6, 8] (named choice F19, Fit); b-tau below M_R, excluded by restated P2",
             "threshold_scale_gev": "2513089.708114414203010260056833526298114615127641543590570934686669722577136353864287",
             "r_qcd_3loop_to_mz": "1.684241595300373358538767",
             "top_yukawa_factor": "0.9815826525853056756258254",
@@ -576,6 +581,7 @@
           },
           "M4C_PatiSalam_Sweedler_k8_4hop": {
             "threshold_origin": "M_Z(q_0) * (q_0^2 - 1)^{-8} (4-hop dim_R(O) = 8 Pati-Salam SU(4)_C threshold)",
+            "arm_label": "legacy display window k in [6, 8] (named choice F19, Fit); b-tau below M_R, excluded by restated P2",
             "threshold_scale_gev": "10829834.64724914480858304589829307043833366337542031885877923905234824695850269052246",
             "r_qcd_3loop_to_mz": "1.764468202221846261840672",
             "top_yukawa_factor": "0.9796244851253051880148946",
@@ -623,6 +629,7 @@
           },
           "MR_LeftRight_Sweedler_k14": {
             "threshold_origin": "M_Z(q_0) * (q_0^2 - 1)^{-14} (SU(2)_R x U(1)_{B-L} 7-hop Sweedler desert baseline)",
+            "arm_label": "legacy SM-only arm at M_R(k_R = 14) (k_R = 14 is F2, Fit/display); no left-right stage",
             "threshold_scale_gev": "69359320647.39324347764689883801106142410698665105313444989723331680798067053615663400",
             "r_qcd_3loop_to_mz": "2.197252597783272983936534",
             "top_yukawa_factor": "0.9702481759010722752249915",
@@ -670,6 +677,7 @@
           },
           "MU_Lambda_EWB_cubic": {
             "threshold_origin": "v_EW(q_0)^5 / (m_e * m_p(q_0)^3) (full electroweak-baryon desert baseline)",
+            "arm_label": "legacy SM-only arm: b-tau at Lambda_EWB with pure SM running (the 'SM desert'); the left-right stage is in lr_stage_bottom_tau_at_MU_family",
             "threshold_scale_gev": "2143912667635223.271871621801378632931256543817069184932650000163691468839674201269915",
             "r_qcd_3loop_to_mz": "2.635660235118273234039998",
             "top_yukawa_factor": "0.9624903528565060803352180",
@@ -724,6 +732,7 @@
         "thresholds": {
           "M4C_PatiSalam_Sweedler_k6_3hop": {
             "threshold_origin": "M_Z(q_0) * (q_0^2 - 1)^{-6} (3-hop 2*N_c = 6 Pati-Salam SU(4)_C threshold)",
+            "arm_label": "legacy display window k in [6, 8] (named choice F19, Fit); b-tau below M_R, excluded by restated P2",
             "threshold_scale_gev": "583168.6343091862479398302897918457031237449185420765865643306807577579475781698795029",
             "r_qcd_3loop_to_mz": "1.594094602887669897625038",
             "top_yukawa_factor": "0.9836972095256596608384895",
@@ -771,6 +780,7 @@
           },
           "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR": {
             "threshold_origin": "sqrt(M_Z(q_0) * M_R(q_0)) = M_Z(q_0) * (q_0^2 - 1)^{-7} (SU(4)_C -> SU(3)_c x U(1)_{B-L} geometric half-step)",
+            "arm_label": "legacy display window k in [6, 8] (named choice F19, Fit); b-tau below M_R, excluded by restated P2",
             "threshold_scale_gev": "2513089.708114414203010260056833526298114615127641543590570934686669722577136353864287",
             "r_qcd_3loop_to_mz": "1.676562752731905703731657",
             "top_yukawa_factor": "0.9815826525853056756258254",
@@ -818,6 +828,7 @@
           },
           "M4C_PatiSalam_Sweedler_k8_4hop": {
             "threshold_origin": "M_Z(q_0) * (q_0^2 - 1)^{-8} (4-hop dim_R(O) = 8 Pati-Salam SU(4)_C threshold)",
+            "arm_label": "legacy display window k in [6, 8] (named choice F19, Fit); b-tau below M_R, excluded by restated P2",
             "threshold_scale_gev": "10829834.64724914480858304589829307043833366337542031885877923905234824695850269052246",
             "r_qcd_3loop_to_mz": "1.756008187547823332547731",
             "top_yukawa_factor": "0.9796244851253051880148946",
@@ -865,6 +876,7 @@
           },
           "MR_LeftRight_Sweedler_k14": {
             "threshold_origin": "M_Z(q_0) * (q_0^2 - 1)^{-14} (SU(2)_R x U(1)_{B-L} 7-hop Sweedler desert baseline)",
+            "arm_label": "legacy SM-only arm at M_R(k_R = 14) (k_R = 14 is F2, Fit/display); no left-right stage",
             "threshold_scale_gev": "69359320647.39324347764689883801106142410698665105313444989723331680798067053615663400",
             "r_qcd_3loop_to_mz": "2.184781951345349842397907",
             "top_yukawa_factor": "0.9702481759010722752249915",
@@ -912,6 +924,7 @@
           },
           "MU_Lambda_EWB_cubic": {
             "threshold_origin": "v_EW(q_0)^5 / (m_e * m_p(q_0)^3) (full electroweak-baryon desert baseline)",
+            "arm_label": "legacy SM-only arm: b-tau at Lambda_EWB with pure SM running (the 'SM desert'); the left-right stage is in lr_stage_bottom_tau_at_MU_family",
             "threshold_scale_gev": "2143912667635223.271871621801378632931256543817069184932650000163691468839674201269915",
             "r_qcd_3loop_to_mz": "2.619355950630328029221187",
             "top_yukawa_factor": "0.9624903528565060803352180",
@@ -966,6 +979,7 @@
         "thresholds": {
           "M4C_PatiSalam_Sweedler_k6_3hop": {
             "threshold_origin": "M_Z(q_0) * (q_0^2 - 1)^{-6} (3-hop 2*N_c = 6 Pati-Salam SU(4)_C threshold)",
+            "arm_label": "legacy display window k in [6, 8] (named choice F19, Fit); b-tau below M_R, excluded by restated P2",
             "threshold_scale_gev": "583168.6343091862479398302897918457031237449185420765865643306807577579475781698795029",
             "r_qcd_3loop_to_mz": "1.600945529465893615239411",
             "top_yukawa_factor": "1.050646224496253911748161",
@@ -1013,6 +1027,7 @@
           },
           "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR": {
             "threshold_origin": "sqrt(M_Z(q_0) * M_R(q_0)) = M_Z(q_0) * (q_0^2 - 1)^{-7} (SU(4)_C -> SU(3)_c x U(1)_{B-L} geometric half-step)",
+            "arm_label": "legacy display window k in [6, 8] (named choice F19, Fit); b-tau below M_R, excluded by restated P2",
             "threshold_scale_gev": "2513089.708114414203010260056833526298114615127641543590570934686669722577136353864287",
             "r_qcd_3loop_to_mz": "1.684241595300373358538767",
             "top_yukawa_factor": "1.057468420476624444266316",
@@ -1060,6 +1075,7 @@
           },
           "M4C_PatiSalam_Sweedler_k8_4hop": {
             "threshold_origin": "M_Z(q_0) * (q_0^2 - 1)^{-8} (4-hop dim_R(O) = 8 Pati-Salam SU(4)_C threshold)",
+            "arm_label": "legacy display window k in [6, 8] (named choice F19, Fit); b-tau below M_R, excluded by restated P2",
             "threshold_scale_gev": "10829834.64724914480858304589829307043833366337542031885877923905234824695850269052246",
             "r_qcd_3loop_to_mz": "1.764468202221846261840672",
             "top_yukawa_factor": "1.063840262845487539567850",
@@ -1107,6 +1123,7 @@
           },
           "MR_LeftRight_Sweedler_k14": {
             "threshold_origin": "M_Z(q_0) * (q_0^2 - 1)^{-14} (SU(2)_R x U(1)_{B-L} 7-hop Sweedler desert baseline)",
+            "arm_label": "legacy SM-only arm at M_R(k_R = 14) (k_R = 14 is F2, Fit/display); no left-right stage",
             "threshold_scale_gev": "69359320647.39324347764689883801106142410698665105313444989723331680798067053615663400",
             "r_qcd_3loop_to_mz": "2.197252597783272983936534",
             "top_yukawa_factor": "1.095098131217408318562518",
@@ -1154,6 +1171,7 @@
           },
           "MU_Lambda_EWB_cubic": {
             "threshold_origin": "v_EW(q_0)^5 / (m_e * m_p(q_0)^3) (full electroweak-baryon desert baseline)",
+            "arm_label": "legacy SM-only arm: b-tau at Lambda_EWB with pure SM running (the 'SM desert'); the left-right stage is in lr_stage_bottom_tau_at_MU_family",
             "threshold_scale_gev": "2143912667635223.271871621801378632931256543817069184932650000163691468839674201269915",
             "r_qcd_3loop_to_mz": "2.635660235118273234039998",
             "top_yukawa_factor": "1.121949058665194893078362",
@@ -1202,6 +1220,2782 @@
         }
       }
     },
+    "lr_stage_bottom_tau_at_MU_family": {
+      "selected": "none",
+      "premise": "Implements P2 as restated in PR #15476: y_b = y_tau at M_U = Lambda_EWB(q_0), no Pati-Salam stage below M_R; with P3 (GJ arms below) and the premise-B norm charm lock y_b^2 y_c = [3]_q^2 y_s^2 y_t imposed at the same scale, P1 y_t(M_R(k_R)) = g_U(k_R)",
+      "stages": {
+        "boundary": "mu = M_U = Lambda_EWB(q_0) = v^5 / (m_e m_p^3); alpha_1 = alpha_2 = alpha_BL = alpha_U(k_R) (Route-B)",
+        "left_right": "G_3221 (g_2L = g_2R), M_R(k_R) -> M_U, b = (7/5, -7/3, -7), b_BL = 7 (GUT normalisation)",
+        "standard_model": "N_H = 2, M_Z -> M_R(k_R), b = (21/5, -3, -7)",
+        "below_MZ": "3-loop QCD mass running, 2-loop alpha_s, QED, as in the legacy down-sector arms"
+      },
+      "k_R": {
+        "status": "free named integer (named choice F2, Fit); no structural fact fixes it",
+        "admissible": "1 <= k_R < x(Lambda_EWB) = 21.07756 (M_R < Lambda_EWB)",
+        "bracket_emitted": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "display_row": "k_R = 14: Fit/display (F2), not selected"
+      },
+      "charm_lock": "y_b^2 y_c = c10 y_s^2 y_t at M_U, c10 = [3]_q^2 (premise B norm form); with y_b = y_tau, y_s = y_mu / G: y_c / y_t = (c10 / G^2)(y_mu / y_tau)^2",
+      "c10": "9.264147483859420234362453",
+      "gj_arm_labels": {
+        "GJ_classical_3": "classical Clebsch -3 (the q = 1 reference)",
+        "GJ_minus_q_plus4_qdim3": "q-Clebsch g = -q^{+4}[3]_q (coproduct Delta tensor order)",
+        "GJ_minus_q_minus4_qdim3": "q-Clebsch g = -q^{-4}[3]_q (opposite coproduct Delta^op tensor order)",
+        "GJ_norm_qdim3": "norm form [3]_q: |g gbar|^(1/2) with g gbar = [3]_q^2 (premise B, consistent with the norm charm lock)"
+      },
+      "yukawa_convention_labels": {
+        "Y_SM": "convention (not derived in QOU): SM N_H = 2 Yukawa coefficients continued above M_R; this is what the legacy two-stage top arm does (c_self = 9/2)",
+        "Y_BD": "convention (not derived in QOU): one-loop minimal-bidoublet estimate (gamma_QL = gamma_QR = y_t^2, gamma_Phi = 3 y_t^2 common to b, tau, c, SM-type vertex -2 y_t^2 on y_b; A3-rerun section 2, not checked against a reference): sensitivity arm"
+      },
+      "bracket_k_R_12_16": {
+        "Y_SM": {
+          "mb_msbar_mb_gev": [
+            "5.550501143090188167294279",
+            "5.603370334568275075677298"
+          ],
+          "gj_arms": {
+            "GJ_classical_3": {
+              "mc_msbar_mc_gev": [
+                "1.285748359356518764017237",
+                "1.383573590470761382540734"
+              ],
+              "mc_at_mb_msbar_nf4_gev": [
+                "0.9021607589496268058791047",
+                "0.9982257460511412667802149"
+              ],
+              "ms_msbar_2gev_mev": [
+                "140.5257959443435445821038",
+                "140.9494679485190034388602"
+              ],
+              "md_msbar_2gev_mev": [
+                "5.997055414117998581089390",
+                "6.015135969857792849770481"
+              ]
+            },
+            "GJ_minus_q_plus4_qdim3": {
+              "mc_msbar_mc_gev": [
+                "0.7221591570232028593740261",
+                "0.7664359623180305933175636"
+              ],
+              "mc_at_mb_msbar_nf4_gev": [
+                "0.3803681894219908223765791",
+                "0.4208710209275342978634183"
+              ],
+              "ms_msbar_2gev_mev": [
+                "91.24649309913349349286647",
+                "91.52159265893675644395856"
+              ],
+              "md_msbar_2gev_mev": [
+                "9.235872599242605685919183",
+                "9.263717882936854171592760"
+              ]
+            },
+            "GJ_minus_q_minus4_qdim3": {
+              "mc_msbar_mc_gev": [
+                "2.394021080639673228861959",
+                "2.594497591810990114749580"
+              ],
+              "mc_at_mb_msbar_nf4_gev": [
+                "2.019471713589276323219041",
+                "2.234511574493556000824220"
+              ],
+              "ms_msbar_2gev_mev": [
+                "210.2485332247665131827718",
+                "210.8824126975543197927703"
+              ],
+              "md_msbar_2gev_mev": [
+                "4.008308512147064603793578",
+                "4.020393183785341524998499"
+              ]
+            },
+            "GJ_norm_qdim3": {
+              "mc_msbar_mc_gev": [
+                "1.258882922433717587953331",
+                "1.354209601927737907687080"
+              ],
+              "mc_at_mb_msbar_nf4_gev": [
+                "0.8764375615449615439120827",
+                "0.9697634596289422070366975"
+              ],
+              "ms_msbar_2gev_mev": [
+                "138.5079107343569624753133",
+                "138.9254990051839218799109"
+              ],
+              "md_msbar_2gev_mev": [
+                "6.084424932288175668492412",
+                "6.102768898874485715738913"
+              ]
+            }
+          }
+        },
+        "Y_BD": {
+          "mb_msbar_mb_gev": [
+            "5.579430738908271880941649",
+            "5.647286887321437439407598"
+          ],
+          "gj_arms": {
+            "GJ_classical_3": {
+              "mc_msbar_mc_gev": [
+                "1.294818343769340716050379",
+                "1.390072537100428597892325"
+              ],
+              "mc_at_mb_msbar_nf4_gev": [
+                "0.9095416925896722754207199",
+                "1.003574133154792162086143"
+              ],
+              "ms_msbar_2gev_mev": [
+                "140.5337402295742334232710",
+                "140.9615022141995663534989"
+              ],
+              "md_msbar_2gev_mev": [
+                "5.997394443108610876359062",
+                "6.015649542171470673468107"
+              ]
+            },
+            "GJ_minus_q_plus4_qdim3": {
+              "mc_msbar_mc_gev": [
+                "0.7263701466967309269929842",
+                "0.7694643673893419663808822"
+              ],
+              "mc_at_mb_msbar_nf4_gev": [
+                "0.3834801318746604112398761",
+                "0.4231260029789728788410007"
+              ],
+              "ms_msbar_2gev_mev": [
+                "91.25165149843383757844384",
+                "91.52940677258753077505156"
+              ],
+              "md_msbar_2gev_mev": [
+                "9.236394726911690346831801",
+                "9.264508819176739533274404"
+              ]
+            },
+            "GJ_minus_q_minus4_qdim3": {
+              "mc_msbar_mc_gev": [
+                "2.412409488105309083761111",
+                "2.607680215382398501860010"
+              ],
+              "mc_at_mb_msbar_nf4_gev": [
+                "2.035993809632675202599587",
+                "2.246483849237276861004941"
+              ],
+              "ms_msbar_2gev_mev": [
+                "210.2604191159372205972165",
+                "210.9004178381107027763999"
+              ],
+              "md_msbar_2gev_mev": [
+                "4.008535112152416689057194",
+                "4.020736444958428524045911"
+              ]
+            },
+            "GJ_norm_qdim3": {
+              "mc_msbar_mc_gev": [
+                "1.267725986555795746611534",
+                "1.360546082973153064389709"
+              ],
+              "mc_at_mb_msbar_nf4_gev": [
+                "0.8836080435430239627717059",
+                "0.9749593488369586728765126"
+              ],
+              "ms_msbar_2gev_mev": [
+                "138.5157409433387804619451",
+                "138.9373604643945646753210"
+              ],
+              "md_msbar_2gev_mev": [
+                "6.084768900502708720901070",
+                "6.103289953287709583689105"
+              ]
+            }
+          }
+        }
+      },
+      "table_by_yukawa_convention": {
+        "Y_SM": {
+          "label": "convention (not derived in QOU): SM N_H = 2 Yukawa coefficients continued above M_R; this is what the legacy two-stage top arm does (c_self = 9/2)",
+          "rows_by_k_R": {
+            "1": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "392.3963749723607628783271",
+              "inv_alpha_U": "47.84070216676172977096091",
+              "g_U": "0.5125145029237711100227353",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.5396174643821274465310331",
+              "yt_MU_1loop": "0.1889171155202747253222720",
+              "top_integral_SM_stage": "0.001422798246837623922500387",
+              "top_integral_LR_stage": "0.01773022791151909853826627",
+              "u1_factor_SM": "0.9957712416946086694719084",
+              "u1_factor_LR_BL": "0.9283298508958918174669957",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-4.492247140648033289374679",
+              "mb_msbar_mb_gev": "5.799448615767348555667599",
+              "mb_fixed_point_residual_gev": "2.247204650e-95",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "143.2464543827908700138378",
+                  "md_msbar_2gev_mev": "6.113161779562236458394474",
+                  "mc_at_mb_msbar_nf4_gev": "0.5022089869721517410187535",
+                  "mc_msbar_mc_gev": "0.8613716378951248077383167",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "2.809005813e-96"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "93.01307652077947340909767",
+                  "md_msbar_2gev_mev": "9.414684286838425125257387",
+                  "mc_at_mb_msbar_nf4_gev": "0.2117408911782601703655359",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "0.5579209502"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "214.3190630676694143931339",
+                  "md_msbar_2gev_mev": "4.085911619136704207126055",
+                  "mc_at_mb_msbar_nf4_gev": "1.124186386339172045642826",
+                  "mc_msbar_mc_gev": "1.521592830213444694514459",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "141.1895017803196909833873",
+                  "md_msbar_2gev_mev": "6.202222820739099901056021",
+                  "mc_at_mb_msbar_nf4_gev": "0.4878895646495466640850619",
+                  "mc_msbar_mc_gev": "0.8455019101013283124633405",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "2": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "1690.981361870734895433579",
+              "inv_alpha_U": "47.49196380415383912460429",
+              "g_U": "0.5143927844151176541161351",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.5868510412473037923287872",
+              "yt_MU_1loop": "0.2099933182810986532006579",
+              "top_integral_SM_stage": "0.004338135929781455111442500",
+              "top_integral_LR_stage": "0.01890986483829903879767289",
+              "u1_factor_SM": "0.9915311052599174261613136",
+              "u1_factor_LR_BL": "0.9306580983737400245624595",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-4.143508778040142643018057",
+              "mb_msbar_mb_gev": "5.780466954975893564776849",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "142.9890193924531467457476",
+                  "md_msbar_2gev_mev": "6.102175526880204229525092",
+                  "mc_at_mb_msbar_nf4_gev": "0.5498282614487283364606147",
+                  "mc_msbar_mc_gev": "0.9135134736363372305768909",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "92.84591831390740561418747",
+                  "md_msbar_2gev_mev": "9.397764711628987088247134",
+                  "mc_at_mb_msbar_nf4_gev": "0.2318180858850359410812742",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "0.5318383948"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "213.9339001247697701101333",
+                  "md_msbar_2gev_mev": "4.078568633771199655615296",
+                  "mc_at_mb_msbar_nf4_gev": "1.230781332830809191304277",
+                  "mc_msbar_mc_gev": "1.629371952366871697518082",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "140.9357634369644283072337",
+                  "md_msbar_2gev_mev": "6.191076512240163712322648",
+                  "mc_at_mb_msbar_nf4_gev": "0.5341510766813744155328306",
+                  "mc_msbar_mc_gev": "0.8962667153782682638809828",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.745341084e-96"
+                }
+              }
+            },
+            "3": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "7287.065193697607939596307",
+              "inv_alpha_U": "47.14322544154594847824766",
+              "g_U": "0.5162918692144699660263898",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.6302210383717633004846840",
+              "yt_MU_1loop": "0.2306449117696709343630200",
+              "top_integral_SM_stage": "0.007662295902972614992261158",
+              "top_integral_LR_stage": "0.01983335878955366780994290",
+              "u1_factor_SM": "0.9872788996126022952091760",
+              "u1_factor_LR_BL": "0.9330694112986146344013704",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-3.794770415432251996661435",
+              "mb_msbar_mb_gev": "5.761430869992098880722514",
+              "mb_fixed_point_residual_gev": "7.490682168e-96",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "142.7394826431210043972284",
+                  "md_msbar_2gev_mev": "6.091526338213118321454213",
+                  "mc_at_mb_msbar_nf4_gev": "0.5945575838071312068457184",
+                  "mc_msbar_mc_gev": "0.9620812846033726335755434",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "4.681676355e-96"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "92.68388860880661735568419",
+                  "md_msbar_2gev_mev": "9.381364237892666133080811",
+                  "mc_at_mb_msbar_nf4_gev": "0.2506768216377935568934041",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "0.3240811665"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "213.5605541836904662412065",
+                  "md_msbar_2gev_mev": "4.071450935061720860740938",
+                  "mc_at_mb_msbar_nf4_gev": "1.330907170021932944730031",
+                  "mc_msbar_mc_gev": "1.729514400374237432059240",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "140.6898099195395785468464",
+                  "md_msbar_2gev_mev": "6.180272178352882528722925",
+                  "mc_at_mb_msbar_nf4_gev": "0.5776050374399869001919104",
+                  "mc_msbar_mc_gev": "0.9435618711602508836811048",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "1.872670542e-96"
+                }
+              }
+            },
+            "4": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "31402.66376351605520210760",
+              "inv_alpha_U": "46.79448707893805783189104",
+              "g_U": "0.5182121441984751299517589",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.6701335762211082009341794",
+              "yt_MU_1loop": "0.2509558222677096252108775",
+              "top_integral_SM_stage": "0.01134426054350415398357015",
+              "top_integral_LR_stage": "0.02051635767294070112517445",
+              "u1_factor_SM": "0.9830139167719899764395140",
+              "u1_factor_LR_BL": "0.9355687248820093077933847",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-3.446032052824361350304813",
+              "mb_msbar_mb_gev": "5.742446412095072001457213",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "142.4983437435291527869285",
+                  "md_msbar_2gev_mev": "6.081235534779957054889869",
+                  "mc_at_mb_msbar_nf4_gev": "0.6367091051810393998687189",
+                  "mc_msbar_mc_gev": "1.007487009714223027418799",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "92.52731181242785824275264",
+                  "md_msbar_2gev_mev": "9.365515701754618072606664",
+                  "mc_at_mb_msbar_nf4_gev": "0.2684487073104123911695929",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "4.350066927e-5"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "213.1997727371103602941787",
+                  "md_msbar_2gev_mev": "4.064572773672572001446480",
+                  "mc_at_mb_msbar_nf4_gev": "1.425262642984944376441099",
+                  "mc_msbar_mc_gev": "1.822975213820740593033071",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "140.4521336626302957315529",
+                  "md_msbar_2gev_mev": "6.169831450919448948981656",
+                  "mc_at_mb_msbar_nf4_gev": "0.6185546977326500940299290",
+                  "mc_msbar_mc_gev": "0.9877846760591787029774459",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "5": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "135325.7127845267576281330",
+              "inv_alpha_U": "46.44574871633016718553442",
+              "g_U": "0.5201540063918715922474298",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.7069148512329959972690195",
+              "yt_MU_1loop": "0.2709785800839837870250085",
+              "top_integral_SM_stage": "0.01534030483538556626071528",
+              "top_integral_LR_stage": "0.02096982370524010160558269",
+              "u1_factor_SM": "0.9787354308506584684614189",
+              "u1_factor_LR_BL": "0.9381613998162419417165990",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-3.097293690216470703948191",
+              "mb_msbar_mb_gev": "5.723613449819925345013069",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "142.2661472986696556505888",
+                  "md_msbar_2gev_mev": "6.071326358052467759795659",
+                  "mc_at_mb_msbar_nf4_gev": "0.6765184809478332406726665",
+                  "mc_msbar_mc_gev": "1.050049783477717377754352",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "92.37654154878240787542635",
+                  "md_msbar_2gev_mev": "9.350254896659667829431234",
+                  "mc_at_mb_msbar_nf4_gev": "0.2852330997063584602863519",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "3.089391985e-16"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "212.8523705991352811782993",
+                  "md_msbar_2gev_mev": "4.057949683725518959283583",
+                  "mc_at_mb_msbar_nf4_gev": "1.514375262325967450201709",
+                  "mc_msbar_mc_gev": "1.910476626086000396403250",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "5.618011626e-96"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "140.2232714509537155296445",
+                  "md_msbar_2gev_mev": "6.159777910010480566902972",
+                  "mc_at_mb_msbar_nf4_gev": "0.6572289937243071921675338",
+                  "mc_msbar_mc_gev": "1.029243466488928858511387",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "6": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "583168.6343091862479398303",
+              "inv_alpha_U": "46.09701035372227653917780",
+              "g_U": "0.5221178633123221525580278",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.7408399471936095169993170",
+              "yt_MU_1loop": "0.2907445473014315174742417",
+              "top_integral_SM_stage": "0.01961233874267128411087989",
+              "top_integral_LR_stage": "0.02120155819867598200215389",
+              "u1_factor_SM": "0.9744426969869151825359420",
+              "u1_factor_LR_BL": "0.9408532713985679882431214",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-2.748555327608580057591568",
+              "mb_msbar_mb_gev": "5.705026291475503304062666",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "142.0434886956899732642861",
+                  "md_msbar_2gev_mev": "6.061824216673185982277414",
+                  "mc_at_mb_msbar_nf4_gev": "0.7141724965348674352170219",
+                  "mc_msbar_mc_gev": "1.090026752807354302851439",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "92.23196441585305628558063",
+                  "md_msbar_2gev_mev": "9.335620953642827277639717",
+                  "mc_at_mb_msbar_nf4_gev": "0.3011087511257163318849393",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "1.630330092e-26"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "212.5192385619049437908040",
+                  "md_msbar_2gev_mev": "4.051598647834715602316896",
+                  "mc_at_mb_msbar_nf4_gev": "1.598663144088414086539705",
+                  "mc_msbar_mc_gev": "1.992589213047405693775827",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "140.0038101221741872869800",
+                  "md_msbar_2gev_mev": "6.150137334440322657554829",
+                  "mc_at_mb_msbar_nf4_gev": "0.6938093850526767453285757",
+                  "mc_msbar_mc_gev": "1.068187053870514026508438",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "7": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "2513089.708114414203010260",
+              "inv_alpha_U": "45.74827199111438589282118",
+              "g_U": "0.5241041333296772872324260",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.7721491210836637483069285",
+              "yt_MU_1loop": "0.3102702146409303667975091",
+              "top_integral_SM_stage": "0.02412685530868947079664435",
+              "top_integral_LR_stage": "0.02121719008140315783092923",
+              "u1_factor_SM": "0.9701349502145161419802537",
+              "u1_factor_LR_BL": "0.9436507058676340873639909",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-2.399816965000689411234946",
+              "mb_msbar_mb_gev": "5.686774171054673125389799",
+              "mb_fixed_point_residual_gev": "7.490682168e-96",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "141.8310206955922048415161",
+                  "md_msbar_2gev_mev": "6.052756967761692205672617",
+                  "mc_at_mb_msbar_nf4_gev": "0.7498252440241964083886802",
+                  "mc_msbar_mc_gev": "1.127631852775934710883100",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "92.09400426572954377579320",
+                  "md_msbar_2gev_mev": "9.321656774560034170014283",
+                  "mc_at_mb_msbar_nf4_gev": "0.3161406297303949181351034",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "1.782848016e-35"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "212.2013532578042808188490",
+                  "md_msbar_2gev_mev": "4.045538285126020845445639",
+                  "mc_at_mb_msbar_nf4_gev": "1.678471220811091777695895",
+                  "mc_msbar_mc_gev": "2.069780046327792367288969",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "139.7943930639487745930590",
+                  "md_msbar_2gev_mev": "6.140937987171581537610116",
+                  "mc_at_mb_msbar_nf4_gev": "0.7284455701914613844499701",
+                  "mc_msbar_mc_gev": "1.104822692449733941266276",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "8": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "10829834.64724914480858305",
+              "inv_alpha_U": "45.39953362850649524646455",
+              "g_U": "0.5261132460403879436088899",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.8010573155099213273274422",
+              "yt_MU_1loop": "0.3295613213099439775165428",
+              "top_integral_SM_stage": "0.02885421766023343031468082",
+              "top_integral_LR_stage": "0.02102084883484383283066143",
+              "u1_factor_SM": "0.9658114042645735673920104",
+              "u1_factor_LR_BL": "0.9465606652521083216014937",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-2.051078602392798764878324",
+              "mb_msbar_mb_gev": "5.668941715869413624962876",
+              "mb_fixed_point_residual_gev": "7.490682168e-96",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "141.6294610182683816916476",
+                  "md_msbar_2gev_mev": "6.044155240612312087223526",
+                  "mc_at_mb_msbar_nf4_gev": "0.7836079986599449818171635",
+                  "mc_msbar_mc_gev": "1.163047704796570070449036",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.745341084e-96"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.96312712973896763828033",
+                  "md_msbar_2gev_mev": "9.308409530604592892555309",
+                  "mc_at_mb_msbar_nf4_gev": "0.3303840836680811395498463",
+                  "mc_msbar_mc_gev": "0.6671047875329966447652919",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "2.167865469e-43"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "211.8997885078606115857463",
+                  "md_msbar_2gev_mev": "4.039789067589884796263788",
+                  "mc_at_mb_msbar_nf4_gev": "1.754093349924147744973383",
+                  "mc_msbar_mc_gev": "2.142442589852165428458673",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "1.123602325e-95"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "139.5957276900449619391838",
+                  "md_msbar_2gev_mev": "6.132210943728691198033731",
+                  "mc_at_mb_msbar_nf4_gev": "0.7612650813500934224849303",
+                  "mc_msbar_mc_gev": "1.139327481396446429179888",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "1.872670542e-96"
+                }
+              }
+            },
+            "9": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "46669769.92825212916684095",
+              "inv_alpha_U": "45.05079526589860460010793",
+              "g_U": "0.5281456426578286153789131",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.8277598655703412323566129",
+              "yt_MU_1loop": "0.3486157007340791609343786",
+              "top_integral_SM_stage": "0.03376814351992714809667172",
+              "top_integral_LR_stage": "0.02061564114600376022196781",
+              "u1_factor_SM": "0.9614712502941383789170061",
+              "u1_factor_LR_BL": "0.9495907823117464124120431",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-1.702340239784908118521702",
+              "mb_msbar_mb_gev": "5.651609454209455134436122",
+              "mb_fixed_point_residual_gev": "2.247204650e-95",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "141.4396011255257890376846",
+                  "md_msbar_2gev_mev": "6.036052811517039214579472",
+                  "mc_at_mb_msbar_nf4_gev": "0.8156354574816299576072827",
+                  "mc_msbar_mc_gev": "1.196433417570668912860770",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.83984692145748923085993",
+                  "md_msbar_2gev_mev": "9.295931239559929825913215",
+                  "mc_at_mb_msbar_nf4_gev": "0.3438874713990829605102887",
+                  "mc_msbar_mc_gev": "0.6820218734818572796752287",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "1.956685819e-50"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "211.6157284625209547056192",
+                  "md_msbar_2gev_mev": "4.034373570605282266802079",
+                  "mc_at_mb_msbar_nf4_gev": "1.825786278825026202053721",
+                  "mc_msbar_mc_gev": "2.210915978476623409442734",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "139.4085940972458092264896",
+                  "md_msbar_2gev_mev": "6.123990472481532335506563",
+                  "mc_at_mb_msbar_nf4_gev": "0.7923793452256812237417747",
+                  "mc_msbar_mc_gev": "1.171855848875388814537732",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "10": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "201117329.6823355835854652",
+              "inv_alpha_U": "44.70205690329071395375131",
+              "g_U": "0.5302017764193359388657788",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.8524360176281666729683366",
+              "yt_MU_1loop": "0.3674253457682897992294029",
+              "top_integral_SM_stage": "0.03884530923718361421321140",
+              "top_integral_LR_stage": "0.02000399940932767533062061",
+              "u1_factor_SM": "0.9571136555354335191153468",
+              "u1_factor_LR_BL": "0.9527494475026648395786795",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-1.353601877177017472165080",
+              "mb_msbar_mb_gev": "5.634854391944907743813241",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "141.2623164409046216364656",
+                  "md_msbar_2gev_mev": "6.028487039904767700571073",
+                  "mc_at_mb_msbar_nf4_gev": "0.8460098003981423319253206",
+                  "mc_msbar_mc_gev": "1.227929865416440533018517",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.72473207266293557107274",
+                  "md_msbar_2gev_mev": "9.284279437483629863366666",
+                  "mc_at_mb_msbar_nf4_gev": "0.3566938739226065793892132",
+                  "mc_msbar_mc_gev": "0.6961402183644468798559620",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "9.627224487e-57"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "211.3504828920950209822341",
+                  "md_msbar_2gev_mev": "4.029316764446206839838227",
+                  "mc_at_mb_msbar_nf4_gev": "1.893778735524400929439593",
+                  "mc_msbar_mc_gev": "2.275497877008423312999353",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "139.2338551384157689962484",
+                  "md_msbar_2gev_mev": "6.116314477138662363533479",
+                  "mc_at_mb_msbar_nf4_gev": "0.8218876282840945494486110",
+                  "mc_msbar_mc_gev": "1.202544620826383746525358",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "7.490682168e-96"
+                }
+              }
+            },
+            "11": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "866689087.1914808718927640",
+              "inv_alpha_U": "44.35331854068282330739469",
+              "g_U": "0.5322821130108154433021618",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.8752511761826826421778975",
+              "yt_MU_1loop": "0.3859779761131263002085002",
+              "top_integral_SM_stage": "0.04406502915381918677088629",
+              "top_integral_LR_stage": "0.01918794274733254877847816",
+              "u1_factor_SM": "0.9527377618591473894008016",
+              "u1_factor_LR_BL": "0.9560459103420726108936553",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-1.004863514569126825808458",
+              "mb_msbar_mb_gev": "5.618750673162591225819528",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "141.0985782946402274853782",
+                  "md_msbar_2gev_mev": "6.021499378102507294405426",
+                  "mc_at_mb_msbar_nf4_gev": "0.8748234116575977350923870",
+                  "mc_msbar_mc_gev": "1.257663371523987959676209",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.61841328946176247022090",
+                  "md_msbar_2gev_mev": "9.273517963774325690939973",
+                  "mc_at_mb_msbar_nf4_gev": "0.3688422422003716871635877",
+                  "mc_msbar_mc_gev": "0.7095051190773181092112684",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "2.021336876e-62"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "211.1055050582838839117374",
+                  "md_msbar_2gev_mev": "4.024646354995584047427183",
+                  "mc_at_mb_msbar_nf4_gev": "1.958277520610747917409452",
+                  "mc_msbar_mc_gev": "2.336453335380861288355227",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "139.0724681959388161228813",
+                  "md_msbar_2gev_mev": "6.109225013935107180119083",
+                  "mc_at_mb_msbar_nf4_gev": "0.8498796806328839639352796",
+                  "mc_msbar_mc_gev": "1.231516561154287428611942",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "12": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "3734884383.375824455977577",
+              "inv_alpha_U": "44.00458017807493266103807",
+              "g_U": "0.5343871310098196677495521",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.8963584108206748991377144",
+              "yt_MU_1loop": "0.4042582756936502450405937",
+              "top_integral_SM_stage": "0.04940898483365195909663307",
+              "top_integral_LR_stage": "0.01816927572106319833819964",
+              "u1_factor_SM": "0.9483426842445671226696966",
+              "u1_factor_LR_BL": "0.9594903981110726364552788",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-0.6561251519612361794518360",
+              "mb_msbar_mb_gev": "5.603370334568275075677298",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.9494679485190034388602",
+                  "md_msbar_2gev_mev": "6.015135969857792849770481",
+                  "mc_at_mb_msbar_nf4_gev": "0.9021607589496268058791047",
+                  "mc_msbar_mc_gev": "1.285748359356518764017237",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.52159265893675644395856",
+                  "md_msbar_2gev_mev": "9.263717882936854171592760",
+                  "mc_at_mb_msbar_nf4_gev": "0.3803681894219908223765791",
+                  "mc_msbar_mc_gev": "0.7221591570232028593740261",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "1.485730836e-67"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.8824126975543197927703",
+                  "md_msbar_2gev_mev": "4.020393183785341524998499",
+                  "mc_at_mb_msbar_nf4_gev": "2.019471713589276323219041",
+                  "mc_msbar_mc_gev": "2.394021080639673228861959",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "7.490682168e-96"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.9254990051839218799109",
+                  "md_msbar_2gev_mev": "6.102768898874485715738913",
+                  "mc_at_mb_msbar_nf4_gev": "0.8764375615449615439120827",
+                  "mc_msbar_mc_gev": "1.258882922433717587953331",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "13": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "16095000575.56710383336968",
+              "inv_alpha_U": "43.65584181546704201468144",
+              "g_U": "0.5365173223480548645025355",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.9158995360624809851296941",
+              "yt_MU_1loop": "0.4222489020730812264561704",
+              "top_integral_SM_stage": "0.05486098930040920165127006",
+              "top_integral_LR_stage": "0.01694974079772862622700675",
+              "u1_factor_SM": "0.9439275091486309226234611",
+              "u1_factor_LR_BL": "0.9630942555550082559518077",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-0.3073867893533455330952139",
+              "mb_msbar_mb_gev": "5.588784162967767330230045",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.8161931422268100088008",
+                  "md_msbar_2gev_mev": "6.009448356467887707267106",
+                  "mc_at_mb_msbar_nf4_gev": "0.9280997323290677084251474",
+                  "mc_msbar_mc_gev": "1.312289322189683179960223",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.43505439305534208748080",
+                  "md_msbar_2gev_mev": "9.254958572069182961184615",
+                  "mc_at_mb_msbar_nf4_gev": "0.3913045555207451291291608",
+                  "mc_msbar_mc_gev": "0.7341424385447248870883257",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.249903145e-72"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.6830127770596766290839",
+                  "md_msbar_2gev_mev": "4.016591699958647334228265",
+                  "mc_at_mb_msbar_nf4_gev": "2.077535670040136549847190",
+                  "mc_msbar_mc_gev": "2.448418129003377959665697",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.745341084e-96"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.7941379632555848704538",
+                  "md_msbar_2gev_mev": "6.096998424145623387083584",
+                  "mc_at_mb_msbar_nf4_gev": "0.9016369402057288410900479",
+                  "mc_msbar_mc_gev": "1.284745342443158266525302",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.745341084e-96"
+                }
+              }
+            },
+            "14": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "Fit/display (named choice F2): k_R = 14 display row",
+              "MR_gev": "69359320647.39324347764690",
+              "inv_alpha_U": "43.30710345285915136832482",
+              "g_U": "0.5386731927943312053595725",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.9340059482584900021009919",
+              "yt_MU_1loop": "0.4399313309960695394455726",
+              "top_integral_SM_stage": "0.06040677752940667234341517",
+              "top_integral_LR_stage": "0.01553113512352655127686787",
+              "u1_factor_SM": "0.9394912927651981839228727",
+              "u1_factor_LR_BL": "0.9668701101703937870204796",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "0.04135157325454511326140818",
+              "mb_msbar_mb_gev": "5.575062667856445515988215",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.7001077158304194410676",
+                  "md_msbar_2gev_mev": "6.004494314185527001668900",
+                  "mc_at_mb_msbar_nf4_gev": "0.9527126295076399381736119",
+                  "mc_msbar_mc_gev": "1.337382332108299330303018",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.35967756997879158838723",
+                  "md_msbar_2gev_mev": "9.247329010524123630629276",
+                  "mc_at_mb_msbar_nf4_gev": "0.4016818225913536407604713",
+                  "mc_msbar_mc_gev": "0.7454928050131631613835914",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "1.848841258e-76"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.5093308529360856113161",
+                  "md_msbar_2gev_mev": "4.013280519974687930809418",
+                  "mc_at_mb_msbar_nf4_gev": "2.132631227177291153633706",
+                  "mc_msbar_mc_gev": "2.499843271219162882139380",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.6797194697055525476922",
+                  "md_msbar_2gev_mev": "6.091972207728238752091483",
+                  "mc_at_mb_msbar_nf4_gev": "0.9255480529112518576055799",
+                  "mc_msbar_mc_gev": "1.309197298693548734731569",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "15": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "298895010166.7459054120245",
+              "inv_alpha_U": "42.95836509025126072196820",
+              "g_U": "0.5408552624590330769778314",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.9507993268089865616318220",
+              "yt_MU_1loop": "0.4572865753602919081300003",
+              "top_integral_SM_stage": "0.06603381795666784242380009",
+              "top_integral_LR_stage": "0.01391539872263973951064151",
+              "u1_factor_SM": "0.9350330591649651410546787",
+              "u1_factor_LR_BL": "0.9708320688760614018701575",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "0.3900899358624357596180303",
+              "mb_msbar_mb_gev": "5.562277186146857611818026",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.6027350106032401561166",
+                  "md_msbar_2gev_mev": "6.000338852868650705737149",
+                  "mc_at_mb_msbar_nf4_gev": "0.9760669036445563015010972",
+                  "mc_msbar_mc_gev": "1.361116230291652699110550",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.29645132873355627976710",
+                  "md_msbar_2gev_mev": "9.240929317897739101149515",
+                  "mc_at_mb_msbar_nf4_gev": "0.4115284301727633189745041",
+                  "mc_msbar_mc_gev": "0.7562460232928979712876357",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "2.443262583e-80"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.3636460815916820698951",
+                  "md_msbar_2gev_mev": "4.010503095085612964641293",
+                  "mc_at_mb_msbar_nf4_gev": "2.184909377765245980661809",
+                  "mc_msbar_mc_gev": "2.548479783543975794659031",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.5837449913335488675334",
+                  "md_msbar_2gev_mev": "6.087756206591741048217196",
+                  "mc_at_mb_msbar_nf4_gev": "0.9482364295372124030990007",
+                  "mc_msbar_mc_gev": "1.332325256959165971753150",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "16": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "1288049338844.508552350158",
+              "inv_alpha_U": "42.60962672764337007561158",
+              "g_U": "0.5430640663212520029753679",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.9663922606846208542238440",
+              "yt_MU_1loop": "0.4742958031336631517471560",
+              "top_integral_SM_stage": "0.07173114178625313943820514",
+              "top_integral_LR_stage": "0.01210467907934755924615555",
+              "u1_factor_SM": "0.9305517983054804138088406",
+              "u1_factor_LR_BL": "0.9749959534514101369075461",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "0.7388282984703264059746523",
+              "mb_msbar_mb_gev": "5.550501143090188167294279",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.5257959443435445821038",
+                  "md_msbar_2gev_mev": "5.997055414117998581089390",
+                  "mc_at_mb_msbar_nf4_gev": "0.9982257460511412667802149",
+                  "mc_msbar_mc_gev": "1.383573590470761382540734",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.24649309913349349286647",
+                  "md_msbar_2gev_mev": "9.235872599242605685919183",
+                  "mc_at_mb_msbar_nf4_gev": "0.4208710209275342978634183",
+                  "mc_msbar_mc_gev": "0.7664359623180305933175636",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "6.817038815e-84"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.2485332247665131827718",
+                  "md_msbar_2gev_mev": "4.008308512147064603793578",
+                  "mc_at_mb_msbar_nf4_gev": "2.234511574493556000824220",
+                  "mc_msbar_mc_gev": "2.594497591810990114749580",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.5079107343569624753133",
+                  "md_msbar_2gev_mev": "6.084424932288175668492412",
+                  "mc_at_mb_msbar_nf4_gev": "0.9697634596289422070366975",
+                  "mc_msbar_mc_gev": "1.354209601927737907687080",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "17": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "5550681820925.087181645809",
+              "inv_alpha_U": "42.26088836503547942925496",
+              "g_U": "0.5453001547797952984720213",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.9808888334169113293116164",
+              "yt_MU_1loop": "0.4909408695271381923274818",
+              "top_integral_SM_stage": "0.07748918801656757263691674",
+              "top_integral_LR_stage": "0.01010137567812327176048712",
+              "u1_factor_SM": "0.9260464638996252676746950",
+              "u1_factor_LR_BL": "0.9793795842235882796213026",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "1.087566661078217052331274",
+              "mb_msbar_mb_gev": "5.539811502684303036676028",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.4712429144147005908639",
+                  "md_msbar_2gev_mev": "5.994727318117596714347379",
+                  "mc_at_mb_msbar_nf4_gev": "1.019248548714078775382692",
+                  "mc_msbar_mc_gev": "1.404831515696484515044067",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.21107061577029250414322",
+                  "md_msbar_2gev_mev": "9.232287173300417647270476",
+                  "mc_at_mb_msbar_nf4_gev": "0.4297346356504662181784545",
+                  "mc_msbar_mc_gev": "0.7760947585018271017473069",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.701776086e-87"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.1669133737745365248871",
+                  "md_msbar_2gev_mev": "4.006752460656605135024259",
+                  "mc_at_mb_msbar_nf4_gev": "2.281570765327350772118871",
+                  "mc_msbar_mc_gev": "2.638055037240390294191335",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.4541410606191552420828",
+                  "md_msbar_2gev_mev": "6.082062918871348036955379",
+                  "mc_at_mb_msbar_nf4_gev": "0.9901868417368029471013727",
+                  "mc_msbar_mc_gev": "1.374925407636131257764716",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "18": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "23919944483483.47655838464",
+              "inv_alpha_U": "41.91215000242758878289833",
+              "g_U": "0.5475640942293591115491550",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.9943851832514009380315253",
+              "yt_MU_1loop": "0.5072047731004802442879821",
+              "top_integral_SM_stage": "0.08329966273628829160185755",
+              "top_integral_LR_stage": "0.007908167185776608589977771",
+              "u1_factor_SM": "0.9215159711297018399797566",
+              "u1_factor_LR_BL": "0.9840031242927053837805505",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "1.436305023686107698687897",
+              "mb_msbar_mb_gev": "5.530290452894662658482789",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.4413010259012809253546",
+                  "md_msbar_2gev_mev": "5.993449523080666708559953",
+                  "mc_at_mb_msbar_nf4_gev": "1.039191274054927322684623",
+                  "mc_msbar_mc_gev": "1.424962308252621911791692",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.19162868836290859086472",
+                  "md_msbar_2gev_mev": "9.230319282168171753783880",
+                  "mc_at_mb_msbar_nf4_gev": "0.4381428691662648878328907",
+                  "mc_msbar_mc_gev": "0.7852529709881391200328893",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.647905099e-90"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.1221156332627570875120",
+                  "md_msbar_2gev_mev": "4.005898408731180482269599",
+                  "mc_at_mb_msbar_nf4_gev": "2.326212221207801490414988",
+                  "mc_msbar_mc_gev": "2.679300342413499568058165",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.4246291237283844620194",
+                  "md_msbar_2gev_mev": "6.080766507975636069678119",
+                  "mc_at_mb_msbar_nf4_gev": "1.009560942632794310215641",
+                  "mc_msbar_mc_gev": "1.394543085878672278900995",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "19": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "103079903073524.3450040538",
+              "inv_alpha_U": "41.56341163981969813654171",
+              "g_U": "0.5498564676632354318542738",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "1.006970045661633834165989",
+              "yt_MU_1loop": "0.5230720422103461216813235",
+              "top_integral_SM_stage": "0.08915541157833874410018019",
+              "top_integral_LR_stage": "0.005528023376984074360308415",
+              "u1_factor_SM": "0.9169591941929007002761053",
+              "u1_factor_LR_BL": "0.9888895003797229644164156",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "1.785043386293998345044519",
+              "mb_msbar_mb_gev": "5.522027386875133683671311",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.4385186080385445779018",
+                  "md_msbar_2gev_mev": "5.993330781080339093254692",
+                  "mc_at_mb_msbar_nf4_gev": "1.058106748105538627359885",
+                  "mc_msbar_mc_gev": "1.444034039532245346312288",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.18982200318738657080293",
+                  "md_msbar_2gev_mev": "9.230136411423868923131904",
+                  "mc_at_mb_msbar_nf4_gev": "0.4461179939378926518606728",
+                  "mc_msbar_mc_gev": "0.7939397268958840204696193",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "6.138614036e-93"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.1179527016776522374735",
+                  "md_msbar_2gev_mev": "4.005819044020035396119046",
+                  "mc_at_mb_msbar_nf4_gev": "2.368554192320373902224491",
+                  "mc_msbar_mc_gev": "2.718372843596435243275922",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.745341084e-96"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.4218866600948021829217",
+                  "md_msbar_2gev_mev": "6.080646036054432491856553",
+                  "mc_at_mb_msbar_nf4_gev": "1.027937082126698448439175",
+                  "mc_msbar_mc_gev": "1.413128938291473186807594",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "20": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "444209493252961.7790718221",
+              "inv_alpha_U": "41.21467327721180749018509",
+              "g_U": "0.5521778753040093806033234",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "1.018725280216827601777380",
+              "yt_MU_1loop": "0.5385290565434955569604452",
+              "top_integral_SM_stage": "0.09505030439573817314116651",
+              "top_integral_LR_stage": "0.002964203509251322031417244",
+              "u1_factor_SM": "0.9123749636623757471297822",
+              "u1_factor_LR_BL": "0.9940649215737907606521661",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "2.133781748901888991401141",
+              "mb_msbar_mb_gev": "5.515121262668430355917548",
+              "mb_fixed_point_residual_gev": "7.490682168e-96",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.4658296198411540374766",
+                  "md_msbar_2gev_mev": "5.994496301261849029989241",
+                  "mc_at_mb_msbar_nf4_gev": "1.076044885903169056472410",
+                  "mc_msbar_mc_gev": "1.462111038359437919305789",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.20755564442549881788534",
+                  "md_msbar_2gev_mev": "9.231931391654155000631149",
+                  "mc_at_mb_msbar_nf4_gev": "0.4536810550974479633125299",
+                  "mc_msbar_mc_gev": "0.8021828563940996729286950",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "1.779037015e-95"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.1588142398301003027267",
+                  "md_msbar_2gev_mev": "4.006598053740977345905681",
+                  "mc_at_mb_msbar_nf4_gev": "2.408708412638001335454949",
+                  "mc_msbar_mc_gev": "2.755404034839879572827894",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.4488054984433073042723",
+                  "md_msbar_2gev_mev": "6.081828536391976407316012",
+                  "mc_at_mb_msbar_nf4_gev": "1.045363752034528652752037",
+                  "mc_msbar_mc_gev": "1.430745629826274659667508",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "21": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "1914263285204179.345354918",
+              "inv_alpha_U": "40.86593491460391684382847",
+              "g_U": "0.5545289352637961084322131",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "1.029726381193124506174139",
+              "yt_MU_1loop": "0.5535643079134075888693831",
+              "top_integral_SM_stage": "0.1009791313127126571577514",
+              "top_integral_LR_stage": "0.0002202425617472754100418785",
+              "u1_factor_SM": "0.9077620636464150466315365",
+              "u1_factor_LR_BL": "0.9995595244487263100184250",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "2.482520111509779637757763",
+              "mb_msbar_mb_gev": "5.509683453013430647741389",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.5266314303063241281321",
+                  "md_msbar_2gev_mev": "5.997091069177504460703021",
+                  "mc_at_mb_msbar_nf4_gev": "1.093052852824630305268187",
+                  "mc_msbar_mc_gev": "1.479254310909789011650143",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.24703559856304577481751",
+                  "md_msbar_2gev_mev": "9.235927510455588557762607",
+                  "mc_at_mb_msbar_nf4_gev": "0.4608519384677216050707593",
+                  "mc_msbar_mc_gev": "0.8100090174647371469066140",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.2497832422243317669301",
+                  "md_msbar_2gev_mev": "4.008332343255608653563396",
+                  "mc_at_mb_msbar_nf4_gev": "2.446780461064872546185169",
+                  "mc_msbar_mc_gev": "2.790518455856903272200169",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.745341084e-96"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.5087342231290759605206",
+                  "md_msbar_2gev_mev": "6.084461106796836882590988",
+                  "mc_at_mb_msbar_nf4_gev": "1.061886772912579479945091",
+                  "mc_msbar_mc_gev": "1.447452596225858241847082",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            }
+          }
+        },
+        "Y_BD": {
+          "label": "convention (not derived in QOU): one-loop minimal-bidoublet estimate (gamma_QL = gamma_QR = y_t^2, gamma_Phi = 3 y_t^2 common to b, tau, c, SM-type vertex -2 y_t^2 on y_b; A3-rerun section 2, not checked against a reference): sensitivity arm",
+          "rows_by_k_R": {
+            "1": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "392.3963749723607628783271",
+              "inv_alpha_U": "47.84070216676172977096091",
+              "g_U": "0.5125145029237711100227353",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.5396174643821274465310331",
+              "yt_MU_1loop": "0.1907595166098477450360634",
+              "top_integral_SM_stage": "0.001422798246837623922500387",
+              "top_integral_LR_stage": "0.01789824167098636726087428",
+              "u1_factor_SM": "0.9957712416946086694719084",
+              "u1_factor_LR_BL": "0.9283298508958918174669957",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-4.492247140648033289374679",
+              "mb_msbar_mb_gev": "5.843869369972055575628654",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "143.2586191357737798343992",
+                  "md_msbar_2gev_mev": "6.113680920530251049527656",
+                  "mc_at_mb_msbar_nf4_gev": "0.5062196598098635454692099",
+                  "mc_msbar_mc_gev": "0.8666735315059759883772657",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "93.02097536270844825771435",
+                  "md_msbar_2gev_mev": "9.415483799184157787668203",
+                  "mc_at_mb_msbar_nf4_gev": "0.2134318673712621284166015",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "2.494057848"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "214.3372634376051332488659",
+                  "md_msbar_2gev_mev": "4.086258602283833120602706",
+                  "mc_at_mb_msbar_nf4_gev": "1.133164210155904984410814",
+                  "mc_msbar_mc_gev": "1.532366693659470836170142",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "141.2014918530955797672882",
+                  "md_msbar_2gev_mev": "6.202749524934916432538593",
+                  "mc_at_mb_msbar_nf4_gev": "0.4917858816719488932968056",
+                  "mc_msbar_mc_gev": "0.8506685431927157355959746",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "4.681676355e-96"
+                }
+              }
+            },
+            "2": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "1690.981361870734895433579",
+              "inv_alpha_U": "47.49196380415383912460429",
+              "g_U": "0.5143927844151176541161351",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.5868510412473037923287872",
+              "yt_MU_1loop": "0.2121917992930150827149247",
+              "top_integral_SM_stage": "0.004338135929781455111442500",
+              "top_integral_LR_stage": "0.01910185171634298015050973",
+              "u1_factor_SM": "0.9915311052599174261613136",
+              "u1_factor_LR_BL": "0.9306580983737400245624595",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-4.143508778040142643018057",
+              "mb_msbar_mb_gev": "5.827693570762753730108300",
+              "mb_fixed_point_residual_gev": "7.490682168e-96",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "143.0019487936728550522918",
+                  "md_msbar_2gev_mev": "6.102727299848753472127389",
+                  "mc_at_mb_msbar_nf4_gev": "0.5545261757235344231368931",
+                  "mc_msbar_mc_gev": "0.9196572529263247577952866",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "5.618011626e-96"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "92.85431365877090168934169",
+                  "md_msbar_2gev_mev": "9.398614479471590256561393",
+                  "mc_at_mb_msbar_nf4_gev": "0.2337988161806522370403355",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "0.8677893883"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "213.9532445278642369756827",
+                  "md_msbar_2gev_mev": "4.078937427476424048686580",
+                  "mc_at_mb_msbar_nf4_gev": "1.241297535067186782352098",
+                  "mc_msbar_mc_gev": "1.641840697222595806263667",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "140.9485071779833179323761",
+                  "md_msbar_2gev_mev": "6.191636323843521628889721",
+                  "mc_at_mb_msbar_nf4_gev": "0.5387150399113337607016226",
+                  "mc_msbar_mc_gev": "0.9022545924547246728426340",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "7.490682168e-96"
+                }
+              }
+            },
+            "3": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "7287.065193697607939596307",
+              "inv_alpha_U": "47.14322544154594847824766",
+              "g_U": "0.5162918692144699660263898",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.6302210383717633004846840",
+              "yt_MU_1loop": "0.2331905188699441295476696",
+              "top_integral_SM_stage": "0.007662295902972614992261158",
+              "top_integral_LR_stage": "0.02004531243827971663570713",
+              "u1_factor_SM": "0.9872788996126022952091760",
+              "u1_factor_LR_BL": "0.9330694112986146344013704",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-3.794770415432251996661435",
+              "mb_msbar_mb_gev": "5.810803593410953127859344",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "142.7529968133208979124997",
+                  "md_msbar_2gev_mev": "6.092103066685068639980622",
+                  "mc_at_mb_msbar_nf4_gev": "0.5998988657321037136341812",
+                  "mc_msbar_mc_gev": "0.9689995261230310055109950",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "92.69266365704312396281625",
+                  "md_msbar_2gev_mev": "9.382252438905241301877593",
+                  "mc_at_mb_msbar_nf4_gev": "0.2529288080103327752398358",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "0.03277054097"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "213.5807734924884238511751",
+                  "md_msbar_2gev_mev": "4.071836408512220237102801",
+                  "mc_at_mb_msbar_nf4_gev": "1.342863539942462748309099",
+                  "mc_msbar_mc_gev": "1.743544274008666092455265",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "140.7031300325274964966286",
+                  "md_msbar_2gev_mev": "6.180857309029786748376138",
+                  "mc_at_mb_msbar_nf4_gev": "0.5827940240584000691870596",
+                  "mc_msbar_mc_gev": "0.9503052234059121346051890",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "2.809005813e-96"
+                }
+              }
+            },
+            "4": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "31402.66376351605520210760",
+              "inv_alpha_U": "46.79448707893805783189104",
+              "g_U": "0.5182121441984751299517589",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.6701335762211082009341794",
+              "yt_MU_1loop": "0.2538318709067513042734305",
+              "top_integral_SM_stage": "0.01134426054350415398357015",
+              "top_integral_LR_stage": "0.02074376301483098669689294",
+              "u1_factor_SM": "0.9830139167719899764395140",
+              "u1_factor_LR_BL": "0.9355687248820093077933847",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-3.446032052824361350304813",
+              "mb_msbar_mb_gev": "5.793351237727010734270537",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "142.5122754814558413527998",
+                  "md_msbar_2gev_mev": "6.081830083302524478650966",
+                  "mc_at_mb_msbar_nf4_gev": "0.6426366106195844984040523",
+                  "mc_msbar_mc_gev": "1.015098719851544170940364",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "92.53635799658247426168736",
+                  "md_msbar_2gev_mev": "9.366431346855307582139117",
+                  "mc_at_mb_msbar_nf4_gev": "0.2709478567015624145289908",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "3.041221066e-7"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "213.2206167924289882485383",
+                  "md_msbar_2gev_mev": "4.064970157678442815807707",
+                  "mc_at_mb_msbar_nf4_gev": "1.438531264399187032299960",
+                  "mc_msbar_mc_gev": "1.838404670537520027948802",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "140.4658653472662503438955",
+                  "md_msbar_2gev_mev": "6.170434661262586384302406",
+                  "mc_at_mb_msbar_nf4_gev": "0.6243131929465757507779902",
+                  "mc_msbar_mc_gev": "0.9952044963003707764033337",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "2.809005813e-96"
+                }
+              }
+            },
+            "5": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "135325.7127845267576281330",
+              "inv_alpha_U": "46.44574871633016718553442",
+              "g_U": "0.5201540063918715922474298",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.7069148512329959972690195",
+              "yt_MU_1loop": "0.2741607548937459677421451",
+              "top_integral_SM_stage": "0.01534030483538556626071528",
+              "top_integral_LR_stage": "0.02120781204791712610015573",
+              "u1_factor_SM": "0.9787354308506584684614189",
+              "u1_factor_LR_BL": "0.9381613998162419417165990",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-3.097293690216470703948191",
+              "mb_msbar_mb_gev": "5.775470262133802905278083",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "142.2803387547018994150273",
+                  "md_msbar_2gev_mev": "6.071931990261561187309951",
+                  "mc_at_mb_msbar_nf4_gev": "0.6829631510859545426348959",
+                  "mc_msbar_mc_gev": "1.058261930139969246627786",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "92.38575637362087135246771",
+                  "md_msbar_2gev_mev": "9.351187611390303249338155",
+                  "mc_at_mb_msbar_nf4_gev": "0.2879502956024792812292707",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "3.648798926e-18"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "212.8736032332936726341811",
+                  "md_msbar_2gev_mev": "4.058354475839532907175140",
+                  "mc_at_mb_msbar_nf4_gev": "1.528801548238139520079449",
+                  "mc_msbar_mc_gev": "1.927119361216670510235314",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "1.872670542e-96"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "140.2372591242637679792591",
+                  "md_msbar_2gev_mev": "6.160392365515448877518332",
+                  "mc_at_mb_msbar_nf4_gev": "0.6634899077851148920087046",
+                  "mc_msbar_mc_gev": "1.037249008043822616163678",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "6": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "583168.6343091862479398303",
+              "inv_alpha_U": "46.09701035372227653917780",
+              "g_U": "0.5221178633123221525580278",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.7408399471936095169993170",
+              "yt_MU_1loop": "0.2942010276411781383938947",
+              "top_integral_SM_stage": "0.01961233874267128411087989",
+              "top_integral_LR_stage": "0.02144505514833976641074885",
+              "u1_factor_SM": "0.9744426969869151825359420",
+              "u1_factor_LR_BL": "0.9408532713985679882431214",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-2.748555327608580057591568",
+              "mb_msbar_mb_gev": "5.757280827061723785030584",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "142.0577891103431705923547",
+                  "md_msbar_2gev_mev": "6.062434498782202148507385",
+                  "mc_at_mb_msbar_nf4_gev": "0.7210545956533039326519833",
+                  "mc_msbar_mc_gev": "1.098735628196025319029506",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "5.618011626e-96"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "92.24124998992291972635023",
+                  "md_msbar_2gev_mev": "9.336560829535119556935202",
+                  "mc_at_mb_msbar_nf4_gev": "0.3040103754261904049228016",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "2.163307637e-28"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "212.5406342151736966861578",
+                  "md_msbar_2gev_mev": "4.052006547846214884140804",
+                  "mc_at_mb_msbar_nf4_gev": "1.614068607429539328074011",
+                  "mc_msbar_mc_gev": "2.010236903397082700618000",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "140.0179051895099654617004",
+                  "md_msbar_2gev_mev": "6.150756507588378933077932",
+                  "mc_at_mb_msbar_nf4_gev": "0.7004952557357420037322664",
+                  "mc_msbar_mc_gev": "1.076677162144589045230954",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "5.618011626e-96"
+                }
+              }
+            },
+            "7": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "2513089.708114414203010260",
+              "inv_alpha_U": "45.74827199111438589282118",
+              "g_U": "0.5241041333296772872324260",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.7721491210836637483069285",
+              "yt_MU_1loop": "0.3139618645088503169301494",
+              "top_integral_SM_stage": "0.02412685530868947079664435",
+              "top_integral_LR_stage": "0.02146106107078800564487930",
+              "u1_factor_SM": "0.9701349502145161419802537",
+              "u1_factor_LR_BL": "0.9436507058676340873639909",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-2.399816965000689411234946",
+              "mb_msbar_mb_gev": "5.738892433421920397625877",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "141.8452848223578519197740",
+                  "md_msbar_2gev_mev": "6.053365701254875686484377",
+                  "mc_at_mb_msbar_nf4_gev": "0.7570555398190595911025777",
+                  "mc_msbar_mc_gev": "1.136724348271157309508184",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "92.10326627727511276312203",
+                  "md_msbar_2gev_mev": "9.322594265478777233560908",
+                  "mc_at_mb_msbar_nf4_gev": "0.3191890603933285760262349",
+                  "mc_msbar_mc_gev": null,
+                  "mc_fixed_point_status": "no converged m_c(m_c): the self-consistent MS-bar solve does not reach the 1e-40 residual (m_c below about 1 GeV); not a result. m_c(mu = m_b(m_b)) is given instead",
+                  "mc_fixed_point_residual_gev": "2.626958330e-37"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "212.2226946187270626797603",
+                  "md_msbar_2gev_mev": "4.045945150074544123136155",
+                  "mc_at_mb_msbar_nf4_gev": "1.694656116566932312113758",
+                  "mc_msbar_mc_gev": "2.088204937592261801111229",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "139.8084523644742260784503",
+                  "md_msbar_2gev_mev": "6.141555589142429621010319",
+                  "mc_at_mb_msbar_nf4_gev": "0.7354697094624674132954411",
+                  "mc_msbar_mc_gev": "1.113687049464585526123311",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "8": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "10829834.64724914480858305",
+              "inv_alpha_U": "45.39953362850649524646455",
+              "g_U": "0.5261132460403879436088899",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.8010573155099213273274422",
+              "yt_MU_1loop": "0.3334419683690933797889502",
+              "top_integral_SM_stage": "0.02885421766023343031468082",
+              "top_integral_LR_stage": "0.02126004426558762531212740",
+              "u1_factor_SM": "0.9658114042645735673920104",
+              "u1_factor_LR_BL": "0.9465606652521083216014937",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-2.051078602392798764878324",
+              "mb_msbar_mb_gev": "5.720406037799907784229809",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "141.6435480062120290476653",
+                  "md_msbar_2gev_mev": "6.044756414558692185001780",
+                  "mc_at_mb_msbar_nf4_gev": "0.7910889175206265678738594",
+                  "mc_msbar_mc_gev": "1.172402540919265153838675",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.97227412114755346342324",
+                  "md_msbar_2gev_mev": "9.309335379307888072694435",
+                  "mc_at_mb_msbar_nf4_gev": "0.3335381817975134786630739",
+                  "mc_msbar_mc_gev": "0.6714199970032015593855275",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.643442871e-45"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "211.9208648414462250090211",
+                  "md_msbar_2gev_mev": "4.040190879892783249294257",
+                  "mc_at_mb_msbar_nf4_gev": "1.770839261205405905240690",
+                  "mc_msbar_mc_gev": "2.161400006616088340270124",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "139.6096123953796852822148",
+                  "md_msbar_2gev_mev": "6.132820876019692898394139",
+                  "mc_at_mb_msbar_nf4_gev": "0.7685326977026437047375232",
+                  "mc_msbar_mc_gev": "1.148447805746765863246177",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.745341084e-96"
+                }
+              }
+            },
+            "9": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "46669769.92825212916684095",
+              "inv_alpha_U": "45.05079526589860460010793",
+              "g_U": "0.5281456426578286153789131",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.8277598655703412323566129",
+              "yt_MU_1loop": "0.3526325194293827401582708",
+              "top_integral_SM_stage": "0.03376814351992714809667172",
+              "top_integral_LR_stage": "0.02084534138702613032496440",
+              "u1_factor_SM": "0.9614712502941383789170061",
+              "u1_factor_LR_BL": "0.9495907823117464124120431",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-1.702340239784908118521702",
+              "mb_msbar_mb_gev": "5.701915707329407511777557",
+              "mb_fixed_point_residual_gev": "1.498136434e-95",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "141.4533737214570285425393",
+                  "md_msbar_2gev_mev": "6.036640568522369480509158",
+                  "mc_at_mb_msbar_nf4_gev": "0.8232622311542919848590480",
+                  "mc_msbar_mc_gev": "1.205922351282228499775044",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.84878977121081656179908",
+                  "md_msbar_2gev_mev": "9.296836425262860514658763",
+                  "mc_at_mb_msbar_nf4_gev": "0.3471030647001918843962143",
+                  "mc_msbar_mc_gev": "0.6864078067424271446225595",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.862581283e-52"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "211.6363344165650602269633",
+                  "md_msbar_2gev_mev": "4.034766415300696151372140",
+                  "mc_at_mb_msbar_nf4_gev": "1.842858683654317113558110",
+                  "mc_msbar_mc_gev": "2.230146795922795432320787",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "139.4221689250915096418149",
+                  "md_msbar_2gev_mev": "6.124586792363609739849976",
+                  "mc_at_mb_msbar_nf4_gev": "0.7997886576501162668432593",
+                  "mc_msbar_mc_gev": "1.181107073138021626593328",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "1.872670542e-96"
+                }
+              }
+            },
+            "10": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "201117329.6823355835854652",
+              "inv_alpha_U": "44.70205690329071395375131",
+              "g_U": "0.5302017764193359388657788",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.8524360176281666729683366",
+              "yt_MU_1loop": "0.3715193517199863867825813",
+              "top_integral_SM_stage": "0.03884530923718361421321140",
+              "top_integral_LR_stage": "0.02021975873195644871176461",
+              "u1_factor_SM": "0.9571136555354335191153468",
+              "u1_factor_LR_BL": "0.9527494475026648395786795",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-1.353601877177017472165080",
+              "mb_msbar_mb_gev": "5.683510017166889522699196",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "141.2756404191501428385953",
+                  "md_msbar_2gev_mev": "6.029055651776616056998861",
+                  "mc_at_mb_msbar_nf4_gev": "0.8536716105769916864232523",
+                  "mc_msbar_mc_gev": "1.237418884717391746213641",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.73338362507623390886237",
+                  "md_msbar_2gev_mev": "9.285155138380847711156333",
+                  "mc_at_mb_msbar_nf4_gev": "0.3599242392832292225581290",
+                  "mc_msbar_mc_gev": "0.7005337258428936764883561",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "2.297608823e-58"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "211.3704176440315908938007",
+                  "md_msbar_2gev_mev": "4.029696812928112162739542",
+                  "mc_at_mb_msbar_nf4_gev": "1.910929568984605340626472",
+                  "mc_msbar_mc_gev": "2.294730971202597220086579",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "7.490682168e-96"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "139.2469877905175089616733",
+                  "md_msbar_2gev_mev": "6.116891372966859077273162",
+                  "mc_at_mb_msbar_nf4_gev": "0.8293309782231778999562226",
+                  "mc_msbar_mc_gev": "1.211796056314109553107769",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.745341084e-96"
+                }
+              }
+            },
+            "11": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "866689087.1914808718927640",
+              "inv_alpha_U": "44.35331854068282330739469",
+              "g_U": "0.5322821130108154433021618",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.8752511761826826421778975",
+              "yt_MU_1loop": "0.3900846322165356334198625",
+              "top_integral_SM_stage": "0.04406502915381918677088629",
+              "top_integral_LR_stage": "0.01938583049849915609155149",
+              "u1_factor_SM": "0.9527377618591473894008016",
+              "u1_factor_LR_BL": "0.9560459103420726108936553",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-1.004863514569126825808458",
+              "mb_msbar_mb_gev": "5.665273309421164422201074",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "141.1113220512103676864965",
+                  "md_msbar_2gev_mev": "6.022043228530975459041722",
+                  "mc_at_mb_msbar_nf4_gev": "0.8824045324592676719157150",
+                  "mc_msbar_mc_gev": "1.267013879407449910786047",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.62668809116717235177451",
+                  "md_msbar_2gev_mev": "9.274355530367182363323706",
+                  "mc_at_mb_msbar_nf4_gev": "0.3720385873800023560287556",
+                  "mc_msbar_mc_gev": "0.7138408558412281199594221",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "5.997488583e-64"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "211.1245717079949920470593",
+                  "md_msbar_2gev_mev": "4.025009853437941592112702",
+                  "mc_at_mb_msbar_nf4_gev": "1.975247732254735570982966",
+                  "mc_msbar_mc_gev": "2.355408014331789828265933",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "139.0850289580791454438219",
+                  "md_msbar_2gev_mev": "6.109776787576987721767737",
+                  "mc_at_mb_msbar_nf4_gev": "0.8572446418809539213604237",
+                  "mc_msbar_mc_gev": "1.240633052124846133654750",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "12": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "3734884383.375824455977577",
+              "inv_alpha_U": "44.00458017807493266103807",
+              "g_U": "0.5343871310098196677495521",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.8963584108206748991377144",
+              "yt_MU_1loop": "0.4083082042845105362770502",
+              "top_integral_SM_stage": "0.04940898483365195909663307",
+              "top_integral_LR_stage": "0.01834601253286497589761630",
+              "u1_factor_SM": "0.9483426842445671226696966",
+              "u1_factor_LR_BL": "0.9594903981110726364552788",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-0.6561251519612361794518360",
+              "mb_msbar_mb_gev": "5.647286887321437439407598",
+              "mb_fixed_point_residual_gev": "1.498136434e-95",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.9615022141995663534989",
+                  "md_msbar_2gev_mev": "6.015649542171470673468107",
+                  "mc_at_mb_msbar_nf4_gev": "0.9095416925896722754207199",
+                  "mc_msbar_mc_gev": "1.294818343769340716050379",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.52940677258753077505156",
+                  "md_msbar_2gev_mev": "9.264508819176739533274404",
+                  "mc_at_mb_msbar_nf4_gev": "0.3834801318746604112398761",
+                  "mc_msbar_mc_gev": "0.7263701466967309269929842",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "5.630184673e-69"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.9004178381107027763999",
+                  "md_msbar_2gev_mev": "4.020736444958428524045911",
+                  "mc_at_mb_msbar_nf4_gev": "2.035993809632675202599587",
+                  "mc_msbar_mc_gev": "2.412409488105309083761111",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.9373604643945646753210",
+                  "md_msbar_2gev_mev": "6.103289953287709583689105",
+                  "mc_at_mb_msbar_nf4_gev": "0.8836080435430239627717059",
+                  "mc_msbar_mc_gev": "1.267725986555795746611534",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.745341084e-96"
+                }
+              }
+            },
+            "13": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "16095000575.56710383336968",
+              "inv_alpha_U": "43.65584181546704201468144",
+              "g_U": "0.5365173223480548645025355",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.9158995360624809851296941",
+              "yt_MU_1loop": "0.4261686920744997658678673",
+              "top_integral_SM_stage": "0.05486098930040920165127006",
+              "top_integral_LR_stage": "0.01710282735166723540842386",
+              "u1_factor_SM": "0.9439275091486309226234611",
+              "u1_factor_LR_BL": "0.9630942555550082559518077",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "-0.3073867893533455330952139",
+              "mb_msbar_mb_gev": "5.629630194575020913248339",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.8273907803546308841336",
+                  "md_msbar_2gev_mev": "6.009926225003756942113569",
+                  "mc_at_mb_msbar_nf4_gev": "0.9351583299837367756427669",
+                  "mc_msbar_mc_gev": "1.320934504848193850969347",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "5.618011626e-96"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.44232526601706843564279",
+                  "md_msbar_2gev_mev": "9.255694522066590806936766",
+                  "mc_at_mb_msbar_nf4_gev": "0.3942805949717302683907769",
+                  "mc_msbar_mc_gev": "0.7381606220627940136330455",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "1.614186805e-73"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.6997661921614028296179",
+                  "md_msbar_2gev_mev": "4.016911097460878621839447",
+                  "mc_at_mb_msbar_nf4_gev": "2.093336222391591366766268",
+                  "mc_msbar_mc_gev": "2.465947605696209770733756",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.8051748084968537226459",
+                  "md_msbar_2gev_mev": "6.097483254622119232510845",
+                  "mc_at_mb_msbar_nf4_gev": "0.9084942769442364043133552",
+                  "mc_msbar_mc_gev": "1.293174290586708092258803",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "14": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "Fit/display (named choice F2): k_R = 14 display row",
+              "MR_gev": "69359320647.39324347764690",
+              "inv_alpha_U": "43.30710345285915136832482",
+              "g_U": "0.5386731927943312053595725",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.9340059482584900021009919",
+              "yt_MU_1loop": "0.4436444242331881725803778",
+              "top_integral_SM_stage": "0.06040677752940667234341517",
+              "top_integral_LR_stage": "0.01565897090059765550283442",
+              "u1_factor_SM": "0.9394912927651981839228727",
+              "u1_factor_LR_BL": "0.9668701101703937870204796",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "0.04135157325454511326140818",
+              "mb_msbar_mb_gev": "5.612382018284495664882982",
+              "mb_fixed_point_residual_gev": "7.490682168e-96",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.7103435777361874697244",
+                  "md_msbar_2gev_mev": "6.004931138119863316711674",
+                  "mc_at_mb_msbar_nf4_gev": "0.9593251870038852933015333",
+                  "mc_msbar_mc_gev": "1.345457286372940573941179",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.36632394046523422884562",
+                  "md_msbar_2gev_mev": "9.248001749047821844556295",
+                  "mc_at_mb_msbar_nf4_gev": "0.4044698030009915843278020",
+                  "mc_msbar_mc_gev": "0.7492495712975873708135538",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "1.233906762e-77"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.5246453006324454962218",
+                  "md_msbar_2gev_mev": "4.013572484109317714745891",
+                  "mc_at_mb_msbar_nf4_gev": "2.147433326122159859633902",
+                  "mc_msbar_mc_gev": "2.516218652931126340660720",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.6898083493849448945152",
+                  "md_msbar_2gev_mev": "6.092415395635230433693504",
+                  "mc_at_mb_msbar_nf4_gev": "0.9319720673788426978940200",
+                  "mc_msbar_mc_gev": "1.317070324521224158793708",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "15": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "298895010166.7459054120245",
+              "inv_alpha_U": "42.95836509025126072196820",
+              "g_U": "0.5408552624590330769778314",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.9507993268089865616318220",
+              "yt_MU_1loop": "0.4607142123556601286292971",
+              "top_integral_SM_stage": "0.06603381795666784242380009",
+              "top_integral_LR_stage": "0.01401738825468541166967909",
+              "u1_factor_SM": "0.9350330591649651410546787",
+              "u1_factor_LR_BL": "0.9708320688760614018701575",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "0.3900899358624357596180303",
+              "mb_msbar_mb_gev": "5.595621749783085723264281",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.6118858263794784167946",
+                  "md_msbar_2gev_mev": "6.000729371555456229634784",
+                  "mc_at_mb_msbar_nf4_gev": "0.9821092201378086856547240",
+                  "mc_msbar_mc_gev": "1.368475456616581233304524",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.30239315487990073696203",
+                  "md_msbar_2gev_mev": "9.241530743195639204183330",
+                  "mc_at_mb_msbar_nf4_gev": "0.4140759860952010523979208",
+                  "mc_msbar_mc_gev": "0.7596727176183406090985973",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "2.243844354e-81"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.3773371308530300916750",
+                  "md_msbar_2gev_mev": "4.010764109745039000694259",
+                  "mc_at_mb_msbar_nf4_gev": "2.198435001798022680163475",
+                  "mc_msbar_mc_gev": "2.563405612421329826856359",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.5927644056422480550941",
+                  "md_msbar_2gev_mev": "6.088152414642267028405169",
+                  "mc_at_mb_msbar_nf4_gev": "0.9541064622125359758298537",
+                  "mc_msbar_mc_gev": "1.339500485141062586647332",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "16": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "1288049338844.508552350158",
+              "inv_alpha_U": "42.60962672764337007561158",
+              "g_U": "0.5430640663212520029753679",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.9663922606846208542238440",
+              "yt_MU_1loop": "0.4773580058268575392592550",
+              "top_integral_SM_stage": "0.07173114178625313943820514",
+              "top_integral_LR_stage": "0.01218132345243403833808682",
+              "u1_factor_SM": "0.9305517983054804138088406",
+              "u1_factor_LR_BL": "0.9749959534514101369075461",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "0.7388282984703264059746523",
+              "mb_msbar_mb_gev": "5.579430738908271880941649",
+              "mb_fixed_point_residual_gev": "7.490682168e-96",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.5337402295742334232710",
+                  "md_msbar_2gev_mev": "5.997394443108610876359062",
+                  "mc_at_mb_msbar_nf4_gev": "1.003574133154792162086143",
+                  "mc_msbar_mc_gev": "1.390072537100428597892325",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.25165149843383757844384",
+                  "md_msbar_2gev_mev": "9.236394726911690346831801",
+                  "mc_at_mb_msbar_nf4_gev": "0.4231260029789728788410007",
+                  "mc_msbar_mc_gev": "0.7694643673893419663808822",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "8.813127514e-85"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.2604191159372205972165",
+                  "md_msbar_2gev_mev": "4.008535112152416689057194",
+                  "mc_at_mb_msbar_nf4_gev": "2.246483849237276861004941",
+                  "mc_msbar_mc_gev": "2.607680215382398501860010",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.745341084e-96"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.5157409433387804619451",
+                  "md_msbar_2gev_mev": "6.084768900502708720901070",
+                  "mc_at_mb_msbar_nf4_gev": "0.9749593488369586728765126",
+                  "mc_msbar_mc_gev": "1.360546082973153064389709",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "17": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "5550681820925.087181645809",
+              "inv_alpha_U": "42.26088836503547942925496",
+              "g_U": "0.5453001547797952984720213",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.9808888334169113293116164",
+              "yt_MU_1loop": "0.4935574366099063527630882",
+              "top_integral_SM_stage": "0.07748918801656757263691674",
+              "top_integral_LR_stage": "0.01015434740258177269829741",
+              "u1_factor_SM": "0.9260464638996252676746950",
+              "u1_factor_LR_BL": "0.9793795842235882796213026",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "1.087566661078217052331274",
+              "mb_msbar_mb_gev": "5.563893782495032604823501",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.4778608752874577949298",
+                  "md_msbar_2gev_mev": "5.995009745111272014725153",
+                  "mc_at_mb_msbar_nf4_gev": "1.023780777585682464616893",
+                  "mc_msbar_mc_gev": "1.410327532202919351676558",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "1.872670542e-96"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.21536780346489586314471",
+                  "md_msbar_2gev_mev": "9.232722130050363871325388",
+                  "mc_at_mb_msbar_nf4_gev": "0.4316455098187742022146784",
+                  "mc_msbar_mc_gev": "0.7786575429886584109139596",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "6.884094441e-88"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.1768148766059965961803",
+                  "md_msbar_2gev_mev": "4.006941229051198218115553",
+                  "mc_at_mb_msbar_nf4_gev": "2.291716083570157813347785",
+                  "mc_msbar_mc_gev": "2.649204569703427536360910",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.4606639906452578167381",
+                  "md_msbar_2gev_mev": "6.082349460469383599315587",
+                  "mc_at_mb_msbar_nf4_gev": "0.9945898437308342606141093",
+                  "mc_msbar_mc_gev": "1.380284047256061139710096",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "18": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "23919944483483.47655838464",
+              "inv_alpha_U": "41.91215000242758878289833",
+              "g_U": "0.5475640942293591115491550",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "0.9943851832514009380315253",
+              "yt_MU_1loop": "0.5092962630802032858041803",
+              "top_integral_SM_stage": "0.08329966273628829160185755",
+              "top_integral_LR_stage": "0.007940367013844154378580729",
+              "u1_factor_SM": "0.9215159711297018399797566",
+              "u1_factor_LR_BL": "0.9840031242927053837805505",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "1.436305023686107698687897",
+              "mb_msbar_mb_gev": "5.549100797038461385022927",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.4464744459915194357354",
+                  "md_msbar_2gev_mev": "5.993670303092999529762221",
+                  "mc_at_mb_msbar_nf4_gev": "1.042787448660790796533814",
+                  "mc_msbar_mc_gev": "1.429315520114068901469870",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.19498790392465377282262",
+                  "md_msbar_2gev_mev": "9.230659298380388969501962",
+                  "mc_at_mb_msbar_nf4_gev": "0.4396590849959915359667005",
+                  "mc_msbar_mc_gev": "0.7872841003812515577648045",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "9.960453712e-91"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.1298558775248068864136",
+                  "md_msbar_2gev_mev": "4.006045973551185690360158",
+                  "mc_at_mb_msbar_nf4_gev": "2.334262197691066878103851",
+                  "mc_msbar_mc_gev": "2.688132463966858421783306",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.4297282559071759214908",
+                  "md_msbar_2gev_mev": "6.080990504473721834567080",
+                  "mc_at_mb_msbar_nf4_gev": "1.013054579959829592910777",
+                  "mc_msbar_mc_gev": "1.398787497381924335596569",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "19": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "103079903073524.3450040538",
+              "inv_alpha_U": "41.56341163981969813654171",
+              "g_U": "0.5498564676632354318542738",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "1.006970045661633834165989",
+              "yt_MU_1loop": "0.5245607198968096778622966",
+              "top_integral_SM_stage": "0.08915541157833874410018019",
+              "top_integral_LR_stage": "0.005543618188477064996993445",
+              "u1_factor_SM": "0.9169591941929007002761053",
+              "u1_factor_LR_BL": "0.9888895003797229644164156",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "1.785043386293998345044519",
+              "mb_msbar_mb_gev": "5.535148739063630936656767",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.4421307001311660891668",
+                  "md_msbar_2gev_mev": "5.993484930119629559429739",
+                  "mc_at_mb_msbar_nf4_gev": "1.060650094194636675883240",
+                  "mc_msbar_mc_gev": "1.447108133147466160659683",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.19216741410634240895738",
+                  "md_msbar_2gev_mev": "9.230373811412675225584328",
+                  "mc_at_mb_msbar_nf4_gev": "0.4471903171767243492773183",
+                  "mc_msbar_mc_gev": "0.7953748319916474463610463",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "2.511251197e-93"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.1233569554606888539137",
+                  "md_msbar_2gev_mev": "4.005922074067893998493772",
+                  "mc_at_mb_msbar_nf4_gev": "2.374247429843563720844617",
+                  "mc_msbar_mc_gev": "2.724610416075494095739647",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.4254468842213906306332",
+                  "md_msbar_2gev_mev": "6.080802430850408397044977",
+                  "mc_at_mb_msbar_nf4_gev": "1.030407910105394063204321",
+                  "mc_msbar_mc_gev": "1.416126207679132860171107",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "20": {
+              "status": "ok",
+              "k_R_parity": "even",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "444209493252961.7790718221",
+              "inv_alpha_U": "41.21467327721180749018509",
+              "g_U": "0.5521778753040093806033234",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "1.018725280216827601777380",
+              "yt_MU_1loop": "0.5393397803111883862929690",
+              "top_integral_SM_stage": "0.09505030439573817314116651",
+              "top_integral_LR_stage": "0.002968644967428644097529593",
+              "u1_factor_SM": "0.9123749636623757471297822",
+              "u1_factor_LR_BL": "0.9940649215737907606521661",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "2.133781748901888991401141",
+              "mb_msbar_mb_gev": "5.522143855973514225945026",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.4677648254408070894727",
+                  "md_msbar_2gev_mev": "5.994578887773036109662415",
+                  "mc_at_mb_msbar_nf4_gev": "1.077422447016050298993439",
+                  "mc_msbar_mc_gev": "1.463773947551593431255039",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.20881221602651706100143",
+                  "md_msbar_2gev_mev": "9.232058580489853290206992",
+                  "mc_at_mb_msbar_nf4_gev": "0.4542618611468430223948604",
+                  "mc_msbar_mc_gev": "0.8029595554070582824714249",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "8.427017438e-96"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.1617096095811213531505",
+                  "md_msbar_2gev_mev": "4.006653252866701680393620",
+                  "mc_at_mb_msbar_nf4_gev": "2.411792060062927258793027",
+                  "mc_msbar_mc_gev": "2.758778515331009183887134",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "3.745341084e-96"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.4507129153887023883836",
+                  "md_msbar_2gev_mev": "6.081912326084256792310634",
+                  "mc_at_mb_msbar_nf4_gev": "1.046702034918898946330958",
+                  "mc_msbar_mc_gev": "1.432366984865807790397575",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                }
+              }
+            },
+            "21": {
+              "status": "ok",
+              "k_R_parity": "odd",
+              "label": "k_R free (F2); not selected",
+              "MR_gev": "1914263285204179.345354918",
+              "inv_alpha_U": "40.86593491460391684382847",
+              "g_U": "0.5545289352637961084322131",
+              "inv_alpha_3_at_MU": "43.34845502611369648158623",
+              "yt_mut0_1loop": "1.029726381193124506174139",
+              "yt_MU_1loop": "0.5536253376713324551427425",
+              "top_integral_SM_stage": "0.1009791313127126571577514",
+              "top_integral_LR_stage": "0.0002202668347400852907022405",
+              "u1_factor_SM": "0.9077620636464150466315365",
+              "u1_factor_LR_BL": "0.9995595244487263100184250",
+              "r_qcd_3loop_MU_to_MZ": "2.635660235118273234039998",
+              "g3_unification_diagnostic_inv_a3_minus_inv_aU": "2.482520111509779637757763",
+              "mb_msbar_mb_gev": "5.510204377126560104645640",
+              "mb_fixed_point_residual_gev": "0.0",
+              "gj_arms": {
+                "GJ_classical_3": {
+                  "G_magnitude": "3.000000000000000000000000",
+                  "c10_over_G_sq": "1.029349720428824470484717",
+                  "ms_msbar_2gev_mev": "140.5267751478703582772257",
+                  "md_msbar_2gev_mev": "5.997097202444280876613594",
+                  "mc_at_mb_msbar_nf4_gev": "1.093156086815997115248614",
+                  "mc_msbar_mc_gev": "1.479378797958667741682099",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_plus4_qdim3": {
+                  "G_magnitude": "4.620203730734217886816246",
+                  "c10_over_G_sq": "0.4339934823782399076937235",
+                  "ms_msbar_2gev_mev": "91.24712891754143505264657",
+                  "md_msbar_2gev_mev": "9.235936956102935886102685",
+                  "mc_at_mb_msbar_nf4_gev": "0.4608954638882117590415680",
+                  "mc_msbar_mc_gev": "0.8100671886367371694185321",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_minus_q_minus4_qdim3": {
+                  "G_magnitude": "2.005138306398279069885172",
+                  "c10_over_G_sq": "2.304182068634077751080864",
+                  "ms_msbar_2gev_mev": "210.2499982661409995919152",
+                  "md_msbar_2gev_mev": "4.008336442604994237373884",
+                  "mc_at_mb_msbar_nf4_gev": "2.447011548621472680826726",
+                  "mc_msbar_mc_gev": "2.790771094046979190411362",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "0.0"
+                },
+                "GJ_norm_qdim3": {
+                  "G_magnitude": "3.043706208532521989402019",
+                  "c10_over_G_sq": "1.000000000000000000000000",
+                  "ms_msbar_2gev_mev": "138.5088758769755916927948",
+                  "md_msbar_2gev_mev": "6.084467329417558870375797",
+                  "mc_at_mb_msbar_nf4_gev": "1.061987063406002650995927",
+                  "mc_msbar_mc_gev": "1.447573972720010431735227",
+                  "mc_fixed_point_status": "converged",
+                  "mc_fixed_point_residual_gev": "1.872670542e-96"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "named_underived_choices_alpha_s": {
+      "charm_threshold_seed": "m_c^seed = (3/4) m_tau(q_0): named, underived choice (no derivation stated; not measured)",
+      "bottom_threshold_seed": "m_b^seed = (12/5) m_tau(q_0): named, underived choice (no derivation stated; not measured)",
+      "loop_order_midpoint": "alpha_s(M_Z(q_0)) = arithmetic midpoint of the 2-loop and 4-loop upward runs: named averaging convention",
+      "threshold_refinement": "none coded: the seeds are used once; no self-consistent iteration on the derived m_c, m_b"
+    },
     "comparison_boundary_pdg2024": {
       "pdg2024_mt_pole_gev": "172.57",
       "pdg2024_mt_pole_unc_gev": "0.29",
@@ -1239,6 +4033,15 @@
           "within_stated_window": true,
           "tolerance": "0.0064",
           "source": "Integer 3-hop (k=6) and 4-hop (k=8) Pati-Salam thresholds simultaneously bracket PDG m_b(m_b), m_c(m_c), and m_s(2 GeV), with geometric half-step k=7 = sqrt(M_Z M_R) landing m_c(m_c) = 1.2757 GeV (+0.21%, +0.59 sigma), m_b(m_b) = 4.106 GeV (-1.84%), m_s(2 GeV) = 95.84 MeV (+2.50%)",
+          "gates_allPassed": false
+        },
+        {
+          "name": "lr_stage_bottom_tau_at_MU_mb_bracket_k_R_12_16_vs_pdg",
+          "computed": "[5.5505011430, 5.6033703345]",
+          "expected": "4.183",
+          "within_stated_window": false,
+          "tolerance": "bracket",
+          "source": "Left-right stage family, Yukawa convention Y_SM, k_R in {12..16}: descriptive comparison only; no arm, k_R or convention is selected by it",
           "gates_allPassed": false
         }
       ]

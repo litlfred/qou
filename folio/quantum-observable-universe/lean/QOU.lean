@@ -4759,6 +4759,7 @@ import QOU.PreTranscription.T0ChiralityPullback
 import QOU.PreTranscription.T0EvaluationPresheaf
 import QOU.PreTranscription.T0EvaluationUnique
 import QOU.PreTranscription.T0EventMultisetPresheaf
+import QOU.PreTranscription.T0FiniteOrbitPower
 import QOU.PreTranscription.T0LabelledClosurePurity
 import QOU.PreTranscription.T0RingFree
 import QOU.PreTranscription.T0TraceGluing
@@ -5154,6 +5155,7 @@ import QOU.StandardModel.LongBaselineNeutrinoCPBridge
 import QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube
 import QOU.StandardModel.LowQ2HadronicF3Box
 import QOU.StandardModel.MagneticCupTraceWeight
+import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.MatterPairChannelClasses
 import QOU.StandardModel.MirrorInvariantNeutron
