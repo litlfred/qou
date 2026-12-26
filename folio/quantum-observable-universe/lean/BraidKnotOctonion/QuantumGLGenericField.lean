@@ -8,6 +8,9 @@ import CompactQuantumMetrics.Bicommutant
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.RingTheory.Algebraic.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Quantum Schur–Weyl duality at generic `q`: both halves of the double centraliser
 
@@ -70,7 +73,7 @@ variable {K L : Type*} [CommRing K] [CommRing L] (f : K →+* L) {d n : ℕ}
 theorem siteOp_map (X : Matrix (Fin d) (Fin d) K) (w : Fin d → K) :
     (siteOp (n := n) X w).map f = siteOp (X.map f) (f ∘ w) := by
   ext a b
-  simp [siteOp, siteTerm, sum_apply, map_sum, apply_ite, map_prod]
+  simp [siteOp, siteTerm, Matrix.sum_apply, Finset.sum_apply, map_sum, apply_ite, map_prod]
 
 theorem kap_map (q qi : K) (i j : Fin d) : f ∘ kap q qi i j = kap (f q) (f qi) i j := by
   funext x
@@ -209,7 +212,7 @@ theorem cartan_eq_sum_weightProj (c : Fin d → K) (m : ℕ) :
     rw [map_sum, map_one]
     simp only [QuantumGLRing.endOf_weightProj]
     refine LinearMap.ext fun v => ?_
-    rw [FunLike.coe_sum, Finset.sum_apply, Module.End.one_apply]
+    rw [LinearMap.sum_apply, Module.End.one_apply]
     exact (QuantumGLRing.eq_sum_weightEnd v).symm
   conv_lhs => rw [← mul_one (cartan c), ← hsum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun μ _ => cartan_mul_weightProj c μ
@@ -518,7 +521,7 @@ theorem mapRing_endOf {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) {n
       = QuantumGLRing.endOf S d n (f.mapMatrix M) := by
   show LinearMap.toMatrixAlgEquiv'.symm ((LinearMap.toMatrixAlgEquiv'
     (LinearMap.toMatrixAlgEquiv'.symm M)).map f) = _
-  rw [AlgEquiv.apply_symm_apply]
+  erw [AlgEquiv.apply_symm_apply]
   rfl
 
 theorem gensEnd_eq_mapRing (q : K) (hq : q ≠ 0) (m : ℕ) (k : GenIdx d) :

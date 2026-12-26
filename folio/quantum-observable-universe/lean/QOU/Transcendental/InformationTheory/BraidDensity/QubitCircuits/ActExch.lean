@@ -23,7 +23,7 @@ abbrev Two := EuclideanSpace ℂ (Fin 2 × Fin 2)
 
 /-- The gate `U` on the qubits `i` and `j`. -/
 noncomputable def act {m : ℕ} (i j : Fin m) (U : unitary (Two →L[ℂ] Two)) (ψ : Reg m) : Reg m :=
-  fun x => U.1 (restr (fun b : Fin 2 × Fin 2 => update (update x i b.1) j b.2) ψ) (x i, x j)
+  WithLp.toLp 2 fun x => U.1 (restr (fun b : Fin 2 × Fin 2 => update (update x i b.1) j b.2) ψ) (x i, x j)
 
 /-- The exchange of two qubits. -/
 noncomputable def exch : unitary (Two →L[ℂ] Two) :=
@@ -37,12 +37,12 @@ noncomputable def exch : unitary (Two →L[ℂ] Two) :=
       { toFun := restr Prod.swap, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
     have h1 : star S = S := ((ContinuousLinearMap.eq_adjoint_iff S S).2 h).symm
     have h2 : S * S = 1 := ContinuousLinearMap.ext fun _ => rfl
-    exact unitary.mem_iff.2 ⟨by rw [h1, h2], by rw [h1, h2]⟩⟩
+    exact Unitary.mem_iff.2 ⟨by rw [h1, h2], by rw [h1, h2]⟩⟩
 
 theorem act_exch {m : ℕ} {i j : Fin m} (hij : i ≠ j) (ψ : Reg m) (x : Fin m → Fin 2) :
     act i j exch ψ x = ψ (x ∘ Equiv.swap i j) := by
   show ψ (update (update x i (x j)) j (x i)) = _
-  congr 1
+  refine congrArg ψ.ofLp ?_
   funext k
   rw [comp_apply]
   by_cases hj : k = j

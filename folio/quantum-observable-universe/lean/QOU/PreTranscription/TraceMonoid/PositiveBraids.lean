@@ -29,9 +29,9 @@ universe u v
 /-- Generators at distance two or more are independent. -/
 def Far (n : ℕ) (i j : Fin n) : Prop := (i : ℕ) + 2 ≤ j ∨ (j : ℕ) + 2 ≤ i
 
-instance (n : ℕ) : IsSymm (Fin n) (Far n) := ⟨fun _ _ h => h.symm⟩
+instance (n : ℕ) : Std.Symm (Far n) := ⟨fun _ _ h => h.symm⟩
 
-instance (n : ℕ) : IsIrrefl (Fin n) (Far n) := ⟨fun _ h => by unfold Far at h; omega⟩
+instance (n : ℕ) : Std.Irrefl (Far n) := ⟨fun _ h => by unfold Far at h; omega⟩
 
 /-- The relations between positive braids. -/
 inductive BraidRel (n : ℕ) : FreeMonoid (Fin n) → FreeMonoid (Fin n) → Prop
@@ -64,7 +64,7 @@ theorem traceToBraid_surjective (n : ℕ) : Function.Surjective (traceToBraid n)
   | _ w =>
     induction w using FreeMonoid.inductionOn' with
     | one => exact ⟨1, map_one _⟩
-    | mul_of i w ih =>
+    | of_mul i w ih =>
       obtain ⟨u, hu⟩ := ih
       refine ⟨Trace.mk [i] * u, ?_⟩
       rw [map_mul, hu, map_mul]
@@ -112,7 +112,7 @@ theorem sig_injective {n : ℕ} {i j : Fin n} (h : (i : ℕ) + 1 = j) : sig i �
 
 /-- On three or more strands no homomorphism from positive braids to a trace monoid is injective. -/
 theorem not_injective_to_trace {n : ℕ} {i j : Fin n} (h : (i : ℕ) + 1 = j) {E : Type u}
-    [DecidableEq E] {I : E → E → Prop} [IsSymm E I] [IsIrrefl E I] (f : PosBraid n →* Trace I) :
+    [DecidableEq E] {I : E → E → Prop} [Std.Symm I] [Std.Irrefl I] (f : PosBraid n →* Trace I) :
     ¬ Function.Injective f := fun hf => by
   refine sig_injective h (hf (Trace.eq_of_braid ?_))
   rw [← map_mul, ← map_mul, ← map_mul, ← map_mul, sig_braid h]
@@ -126,7 +126,7 @@ theorem not_injective_to_trace {n : ℕ} {i j : Fin n} (h : (i : ℕ) + 1 = j) {
 4. With two or more generators, no homomorphism from positive braids to a trace monoid is
    injective. -/
 theorem trace_normal_form :
-    (∀ {E : Type u} [DecidableEq E] {I : E → E → Prop} [IsSymm E I] [IsIrrefl E I],
+    (∀ {E : Type u} [DecidableEq E] {I : E → E → Prop} [Std.Symm I] [Std.Irrefl I],
       (∀ u : Trace I, ∃! L : List (Trace.IndepSet I),
         Trace.IsFoata L ∧ Trace.foataTrace L = u) ∧
       (∀ a b : Trace I, a * b * a = b * a * b → a = b) ∧
@@ -150,8 +150,8 @@ namespace Nil3
 
 instance : DecidableEq Nil3
   | none, none => isTrue rfl
-  | none, some _ => isFalse (Option.noConfusion ·)
-  | some _, none => isFalse (Option.noConfusion ·)
+  | none, some _ => isFalse (fun h => by cases h)
+  | some _, none => isFalse (fun h => by cases h)
   | some p, some q => decidable_of_iff (p = q) ⟨congrArg some, Option.some.inj⟩
 instance : Fintype Nil3 := inferInstanceAs (Fintype (Option _))
 
@@ -248,7 +248,7 @@ theorem mem_six_of_toNil (u : PosBraid 2) (h : toNil u ≠ zero) : u ∈ six := 
   | _ w =>
     induction w using FreeMonoid.inductionOn' with
     | one => exact List.mem_cons_self
-    | mul_of i w ih =>
+    | of_mul i w ih =>
       set b : PosBraid 2 := PresentedMonoid.mk (BraidRel 2) w with hb
       have e : PresentedMonoid.mk (BraidRel 2) (FreeMonoid.of i * w) = sig i * b := map_mul _ _ _
       rw [e] at h ⊢

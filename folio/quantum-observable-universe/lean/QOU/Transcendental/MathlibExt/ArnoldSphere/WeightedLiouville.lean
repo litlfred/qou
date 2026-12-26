@@ -43,7 +43,7 @@ lemma integral_fderiv_field {ψ : EuclideanSpace ℝ (Fin n) → ℝ} {L : ℝ�
   have hsi : ∀ i, HasCompactSupport fun x => V x i := fun i =>
     hs.comp_left (g := fun v : EuclideanSpace ℝ (Fin n) => v i) rfl
   have hLi : ∀ i, ∃ C, LipschitzWith C fun x => V x i := fun i =>
-    (hVi i).lipschitzWith_of_hasCompactSupport (hsi i) le_rfl
+    (hVi i).lipschitzWith_of_hasCompactSupport (hsi i) one_ne_zero
   choose C hC using hLi
   have hcomp : ∀ i x v, fderiv ℝ (fun x => V x i) x v = fderiv ℝ V x v i := by
     intro i x v
@@ -58,7 +58,7 @@ lemma integral_fderiv_field {ψ : EuclideanSpace ℝ (Fin n) → ℝ} {L : ℝ�
   have hi : ∀ i, Integrable fun x => lineDeriv ℝ ψ x (ee i) * V x i := fun i =>
     ((hVi i).continuous.integrable_of_hasCompactSupport (hsi i)).bdd_mul
       (aestronglyMeasurable_lineDeriv hψ.continuous _)
-      ⟨_, fun x => norm_lineDeriv_le_of_lipschitz ℝ hψ⟩
+      (Filter.Eventually.of_forall fun x => norm_lineDeriv_le_of_lipschitz ℝ hψ)
   have hj : ∀ i, Integrable fun x => fderiv ℝ (fun x => V x i) x (ee i) * ψ x := fun i =>
     ((((hVi i).continuous_fderiv one_ne_zero).clm_apply continuous_const).mul
       hψ.continuous).integrable_of_hasCompactSupport
@@ -173,7 +173,7 @@ lemma hasDerivAt_integral_zero {ψ : EuclideanSpace ℝ (Fin n) → ℝ} {D : �
   have hF' := aesm_fderiv_field ψ hV.continuous
   have h5 := (hasDerivAt_integral_of_dominated_loc_of_lip (𝕜 := ℝ) (μ := volume)
     (F := fun h x => ψ (g h x) * w x) (x₀ := (0 : ℝ)) (F' := fun x => fderiv ℝ ψ x (w x • ξ x))
-    (bound := (tsupport ξ).indicator fun x => (D : ℝ) * Ξ * |w x|) (ε := 1) one_pos (Eventually.of_forall hm) hi
+    (bound := (tsupport ξ).indicator fun x => (D : ℝ) * Ξ * |w x|) (s := Metric.ball (0 : ℝ) 1) (Metric.ball_mem_nhds _ one_pos) (Eventually.of_forall hm) hi
     hF' hl hbi hdf).2
   rwa [integral_fderiv_field hψ hV hcs hdiv] at h5
 

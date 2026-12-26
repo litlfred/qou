@@ -93,11 +93,11 @@ noncomputable def unitPt (ρ : Qcyc →ₐ[ℚ] ℂ) : Per →ₗ[ℂ] ℂ where
   map_add' h k := by
     obtain ⟨N, hN, h1, h2⟩ := exists_common_period h k
     rw [apply_expo_eq ρ (per_pos (h + k)) hN (per_spec _) (h1.add h2),
-      apply_expo_eq ρ (per_pos h) hN (per_spec _) h1, apply_expo_eq ρ (per_pos k) hN (per_spec _) h2,
-      add_apply]
+      apply_expo_eq ρ (per_pos h) hN (per_spec _) h1, apply_expo_eq ρ (per_pos k) hN (per_spec _) h2]
+    first | rw [PerR.add_apply] | rw [_root_.add_apply] | rfl
   map_smul' c h := by
     rw [apply_expo_eq ρ (per_pos (c • h)) (per_pos h) (per_spec _) fun x => by
-      rw [smul_apply, smul_apply, per_spec h x]]
+      rw [PerR.smul_apply, PerR.smul_apply, per_spec h x]]
     rfl
 
 theorem unitPt_apply (ρ : Qcyc →ₐ[ℚ] ℂ) {h : Per} {N : ℕ} (hN : 0 < N)

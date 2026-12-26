@@ -1,6 +1,9 @@
 import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.Twist
 import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.LevelCalculus
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Two associators for the same `R` differ by a twist
 
@@ -110,7 +113,7 @@ theorem thirdCounit_face3 (hl : ∀ a, Algebra.TensorProduct.lid k A
   | zero => simp
   | tmul p z =>
     have h : ∀ T : A ⊗[k] A, thirdCounit ε
-        ((Algebra.TensorProduct.assoc k k (A ⊗[k] A) A A).symm (p ⊗ₜ[k] T)) =
+        ((Algebra.TensorProduct.assoc k k k (A ⊗[k] A) A A).symm (p ⊗ₜ[k] T)) =
           p ⊗ₜ[k] Algebra.TensorProduct.lid k A (Algebra.TensorProduct.map ε (AlgHom.id k A) T) := by
       intro T
       induction T using TensorProduct.induction_on with
@@ -127,7 +130,7 @@ theorem thirdCounit_face2 (hr : ∀ a, Algebra.TensorProduct.rid k k A
     thirdCounit ε (D.face2 f) = f := by
   refine EulerData.ext3 (f := (thirdCounit ε).toLinearMap ∘ₗ (D.face2).toLinearMap)
     (g := LinearMap.id) (fun x y z => ?_) f
-  have h : ∀ T : A ⊗[k] A, rightCounit ε ((Algebra.TensorProduct.assoc k k A A A).symm (x ⊗ₜ[k] T)) =
+  have h : ∀ T : A ⊗[k] A, rightCounit ε ((Algebra.TensorProduct.assoc k k k A A A).symm (x ⊗ₜ[k] T)) =
       x ⊗ₜ[k] Algebra.TensorProduct.rid k k A (Algebra.TensorProduct.map (AlgHom.id k A) ε T) := by
     intro T
     induction T using TensorProduct.induction_on with
@@ -303,7 +306,10 @@ theorem near_twist {n : ℕ} (hn : 1 ≤ n) {F : (A ⊗[k] A)ˣ} {Φ : (T3 k A)�
     (h1.map (cof1 D.Δ)).inv).mul (h1.map cof3).inv)
   simp only [map_one, inv_one, one_mul, mul_one, map_neg, neg_neg, add_zero] at h2
   convert h2 using 1
-  simp only [d2, LinearMap.sub_apply, LinearMap.add_apply, AlgHom.toLinearMap_apply]
+  · rfl
+  show -(((leg23 : A ⊗[k] A →ₐ[k] T3 k A).toLinearMap - (cof1 D.Δ).toLinearMap +
+    (cof2 D.Δ).toLinearMap - (cof3 : A ⊗[k] A →ₐ[k] T3 k A).toLinearMap) u) = _
+  simp only [LinearMap.sub_apply, LinearMap.add_apply, AlgHom.toLinearMap_apply]
   abel
 
 /-- **One step**: if `Φ' ≡ Φ` modulo `c^n` then `Φ' ≡ Φ^F` modulo `c^{n+1}` for the twist

@@ -34,8 +34,9 @@ variable {a b c p q r z : Fin 3 → ℝ} {l l' l₁ l₂ : List ((Fin 3 → ℝ)
 
 /-- `B` is a closed braid obtained from `L` by throwing negatively turning edges. -/
 inductive Red : PolygonalLink ℝ (Fin 3 → ℝ) → PolygonalLink ℝ (Fin 3 → ℝ) → Prop
-  | done {L B} (h : B.IsBraided) (e : L.dedges = B.dedges) : Red L B
-  | step {L L₁ B a b l} (h : Throw L a b l L₁) (h' : Red L₁ B) : Red L B
+  | done {L B : PolygonalLink ℝ (Fin 3 → ℝ)} (h : B.IsBraided) (e : L.dedges = B.dedges) : Red L B
+  | step {L L₁ B : PolygonalLink ℝ (Fin 3 → ℝ)} {a b : Fin 3 → ℝ}
+      {l : List ((Fin 3 → ℝ) × (Fin 3 → ℝ))} (h : Throw L a b l L₁) (h' : Red L₁ B) : Red L B
 
 /-- The negatively turning edges. -/
 def badSet (L : PolygonalLink ℝ (Fin 3 → ℝ)) : Set ((Fin 3 → ℝ) × (Fin 3 → ℝ)) :=

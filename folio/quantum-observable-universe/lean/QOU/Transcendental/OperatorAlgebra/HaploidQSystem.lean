@@ -72,7 +72,7 @@ theorem haploid_exists_isQSystem [CStarCategory C] {X : C} [MonObj X]
       have h1 := IsSelfAdjoint.le_algebraMap_norm_self (a := x) hx.isSelfAdjoint
       rw [Algebra.algebraMap_eq_smul_one] at h1
       exact h1.trans (smul_le_smul_of_nonneg_right (by linarith) zero_le_one)⟩)
-    (fun x y hx hxy => CStarAlgebra.norm_le_norm_of_nonneg_of_le hx hxy) Ψ
+    (fun x y hx hxy => CStarAlgebra.norm_le_norm_of_le_of_nonneg hxy hx) Ψ
     (fun x hx hx0 => by
       obtain ⟨T, rfl⟩ := φ.equiv.surjective x
       rw [hΨ]
@@ -89,7 +89,8 @@ theorem haploid_exists_isQSystem [CStarCategory C] {X : C} [MonObj X]
   have hgT' : conv T T = (g : ℂ) • T := φ.equiv.injective (by rw [hgT, φ.map_smul]; simp)
   -- the square root
   have hunit : IsUnit (φ.equiv T) := by
-    refine CStarAlgebra.isUnit_of_le (a := c • (1 : EndAlg X)) ?_ (smul_nonneg hc.le zero_le_one) hct
+    refine CStarAlgebra.isUnit_of_le (c • (1 : EndAlg X)) hct ?_
+    refine IsUnit.isStrictlyPositive ?_ (smul_nonneg hc.le zero_le_one)
     exact (isUnit_one.smul (Units.mk0 c hc.ne'))
   have key : ∀ T : X ⟶ X, 0 ≤ φ.equiv T → IsUnit (φ.equiv T) → ∃ e : X ≅ X,
       0 ≤ φ.equiv e.inv ∧ dag e.inv = e.inv ∧ dag e.hom = e.hom ∧ e.inv ≫ e.inv = T := by
@@ -165,7 +166,7 @@ theorem haploid_exists_isQSystem [CStarCategory C] {X : C} [MonObj X]
       rw [← cancel_epi (λ_ X).hom, Category.comp_id, ← MonObj.one_mul X, h4]; simp)
   have hγ : 0 < a * g := mul_pos ha (lt_of_le_of_ne hg hg0.symm)
   refine ⟨e, a * g, hγ, he0, ?_⟩
-  have hmon : @IsMonHom C _ _ X X _ (MonObj.ofIso e) e.hom := _root_.isMonHom_ofIso e
+  have hmon : @IsMonHom C _ _ X X _ (MonObj.ofIso e) e.hom := CategoryTheory.isMonHom_ofIso e
   have hX' := @IsHaploid.ofIso ℂ C _ _ _ _ _ X _ X (MonObj.ofIso e) e hmon hX
   have hε' := @IsFrobeniusForm.ofIso C _ _ X _ X (MonObj.ofIso e) e hmon ε hε
   exact @IsQSystem.mk ℂ C _ _ _ _ _ _ _ X (MonObj.ofIso e) _ hη hspec

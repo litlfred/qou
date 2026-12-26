@@ -59,14 +59,12 @@ theorem conv_closed (f g : B →ₗ[R] B) (hf : ∀ x y, f (x * y) = f y * f x) 
       f u * LinearMap.mul' R B (TensorProduct.map f g s) * g v := by
     intro s u v
     induction s with
-    | zero => simp only [zero_mul, map_zero, mul_zero]
     | tmul x y =>
       rw [Algebra.TensorProduct.tmul_mul_tmul, TensorProduct.map_tmul, TensorProduct.map_tmul, LinearMap.mul'_apply,
         LinearMap.mul'_apply, hf, hg]
       simp only [mul_assoc]
     | add s t hs ht => rw [add_mul, map_add, map_add, hs, ht, map_add, map_add, mul_add, add_mul]
   induction t with
-  | zero => simp only [mul_zero, map_zero, smul_zero]
   | tmul u v =>
     rw [key, hs, TensorProduct.map_tmul, LinearMap.mul'_apply, ← Algebra.commutes, mul_assoc, ← Algebra.smul_def]
   | add t t' h h' => rw [mul_add, map_add, map_add, h, h', map_add, map_add, smul_add]
@@ -79,14 +77,12 @@ theorem conv_closed' (f g : B →ₗ[R] B) (hf : ∀ x y, f (x * y) = f y * f x)
       g u * LinearMap.mul' R B (TensorProduct.map g f t) * f v := by
     intro t u v
     induction t with
-    | zero => simp only [zero_mul, map_zero, mul_zero]
     | tmul x y =>
       rw [Algebra.TensorProduct.tmul_mul_tmul, TensorProduct.map_tmul, TensorProduct.map_tmul, LinearMap.mul'_apply,
         LinearMap.mul'_apply, hf, hg]
       simp only [mul_assoc]
     | add s t hs ht => rw [mul_add, map_add, map_add, hs, ht, map_add, map_add, mul_add, add_mul]
   induction s with
-  | zero => simp only [zero_mul, map_zero, smul_zero]
   | tmul u v =>
     rw [key, ht, TensorProduct.map_tmul, LinearMap.mul'_apply, ← Algebra.commutes, mul_assoc, ← Algebra.smul_def]
   | add t t' h h' => rw [add_mul, map_add, map_add, h, h', map_add, map_add, smul_add]

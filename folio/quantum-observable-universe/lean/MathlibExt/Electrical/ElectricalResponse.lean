@@ -710,10 +710,10 @@ theorem exists_mulAction {V : Type*} [AddCommGroup V] [Module K V] {ω : LinearM
     Subtype.ext (graph_injective h)
   refine ⟨{ smul := act, one_smul := fun L => hinj ?_, mul_smul := fun g h L => hinj ?_ },
     fun i t ht L => ?_⟩
-  · change graph (act 1 L).1 = _
-    rw [← hact, map_one]; exact Submodule.map_id _
   · change graph (act (g * h) L).1 = graph (act g (act h L)).1
     rw [← hact, ← hact, ← hact, map_mul, Module.End.mul_eq_comp, Submodule.map_comp]
+  · change graph (act 1 L).1 = _
+    rw [← hact, map_one]; exact Submodule.map_id _
   · change graph (act _ L).1 = _
     rw [← hact, ← hf']; rfl
 

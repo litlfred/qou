@@ -1,6 +1,9 @@
 import QOU.Transcendental.MathlibExt.PrincipalBundle.Connection.MDiffMulLeft
 import QOU.Transcendental.MathlibExt.PrincipalBundle.Connection.PullGauge
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Connections on a trivialised principal bundle
 
@@ -46,13 +49,14 @@ theorem existsUnique_connection [LieGroup I n G] {s : M → P} (hs : ContMDiff I
     ∃! ω : ∀ p : P, TangentSpace IP p →L[ℝ] GroupLieAlgebra I G,
       IsConnectionForm IP I ω ∧ ∀ x, pull IM ω s x = A x := by
   have hn1 : (1 : WithTop ℕ∞) ≤ n := mod_cast hn
-  have ds : MDifferentiable IM IP s := hs.mdifferentiable hn1
+  have hn0 : (n : WithTop ℕ∞) ≠ 0 := (zero_lt_one.trans_le hn1).ne'
+  have ds : MDifferentiable IM IP s := hs.mdifferentiable hn0
   obtain ⟨Φ, hΦ, hΦ'⟩ := hπ.exists_diffeomorph hs hs'
   have hΦf : ⇑Φ = fun z : M × G => z.2 • s z.1 := funext fun z => hΦ z.1 z.2
   have dΦ : MDifferentiable (IM.prod I) IP fun z : M × G => z.2 • s z.1 :=
-    hΦf ▸ Φ.contMDiff.mdifferentiable hn1
+    hΦf ▸ Φ.contMDiff.mdifferentiable hn0
   set ψ : P → M × G := ⇑Φ.symm with hψ
-  have dψ : MDifferentiable IP (IM.prod I) ψ := Φ.symm.contMDiff.mdifferentiable hn1
+  have dψ : MDifferentiable IP (IM.prod I) ψ := Φ.symm.contMDiff.mdifferentiable hn0
   have hΦψ : ∀ p, (ψ p).2 • s (ψ p).1 = p := fun p =>
     (hΦ _ _).symm.trans (Φ.apply_symm_apply p)
   have hψΦ : ∀ x g, ψ (g • s x) = (x, g) := fun x g => by

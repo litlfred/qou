@@ -41,8 +41,8 @@ theorem zoneMean_torusEval (p : Laurent) : zoneMean (fun k => torusEval k p) = c
     change Continuous fun k : Fin 3 → ℝ => Complex.exp (∑ i, (v i : ℂ) * k i * Complex.I)
     fun_prop
   have hS : IsCompact S := isCompact_univ_pi fun _ => isCompact_Icc
-  have e (k : Fin 3 → ℝ) : torusEval k p = ∑ v ∈ p.support, (p v : ℂ) * character k (Multiplicative.ofAdd v) := by
-    refine (AddMonoidAlgebra.lift_apply (k := ℤ) (character k) p).trans (Finset.sum_congr rfl fun v _ => ?_)
+  have e (k : Fin 3 → ℝ) : torusEval k p = ∑ v ∈ p.coeff.support, (p.coeff v : ℂ) * character k (Multiplicative.ofAdd v) := by
+    refine (AddMonoidAlgebra.lift_apply (character k) p).trans (Finset.sum_congr rfl fun v _ => ?_)
     exact zsmul_eq_mul _ _
   rw [zoneMean]
   simp only [e]

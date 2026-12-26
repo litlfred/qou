@@ -216,7 +216,7 @@ theorem length_sw_mul (i : Fin n) (u : Perm (Fin (n + 1))) (h : Asc i u) :
 theorem demPerm_sw_mul {i : Fin n} {u : Perm (Fin (n + 1))} (h : Asc i u)
     (f : MvPolynomial (Fin (n + 1)) ℤ) :
     demPerm (sw i * u) f = dem i.castSucc i.succ (demPerm u f) := by
-  obtain ⟨l, hl, hu⟩ := (permCoxeterSystem n).exists_reduced_word' u
+  obtain ⟨l, hl, hu⟩ := (permCoxeterSystem n).exists_isReduced u
   have hprod : (permCoxeterSystem n).wordProd (i :: l) = sw i * u := by
     rw [CoxeterSystem.wordProd_cons, ← hu, permCoxeterSystem_simple', sw]
   have hred : (permCoxeterSystem n).IsReduced (i :: l) := by
@@ -242,7 +242,7 @@ theorem dem_demPerm (i : Fin n) (u : Perm (Fin (n + 1))) (f : MvPolynomial (Fin 
 /-- Every property that holds at `1` and passes from `u` to a longer `s_i u` holds everywhere. -/
 theorem perm_induction {P : Perm (Fin (n + 1)) → Prop} (h1 : P 1)
     (hs : ∀ i u, Asc i u → P u → P (sw i * u)) (u : Perm (Fin (n + 1))) : P u := by
-  obtain ⟨l, hl, hu⟩ := (permCoxeterSystem n).exists_reduced_word' u
+  obtain ⟨l, hl, hu⟩ := (permCoxeterSystem n).exists_isReduced u
   induction l generalizing u with
   | nil => rw [CoxeterSystem.wordProd_nil] at hu; exact hu ▸ h1
   | cons i l ih =>

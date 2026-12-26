@@ -212,7 +212,8 @@ theorem braidGens (n : ℕ) : BraidGens n (gen n) where
 
 theorem closure_gen (n : ℕ) :
     Subgroup.closure {x | ∃ k, k < n ∧ x = gen n k} = (⊤ : Subgroup (BraidGroup n)) := by
-  rw [eq_top_iff, ← PresentedGroup.closure_range_of (braidRelators n), Subgroup.closure_le]
+  refine eq_top_iff.mpr (le_trans (PresentedGroup.closure_range_of (braidRelators n)).ge ?_)
+  refine (Subgroup.closure_le _).mpr ?_
   rintro _ ⟨i, rfl⟩
   exact Subgroup.subset_closure ⟨i, i.2, by rw [gen_of_lt i.2]; rfl⟩
 
@@ -303,7 +304,7 @@ theorem cross_comm {i j : ℕ} (h : i + 2 ≤ j) : cross i * cross j = cross j *
       = Equiv.swap j (j + 1) (Equiv.swap i (i + 1) x) := fun x => by
     simp only [Equiv.swap_apply_def]; split_ifs <;> omega
   have hp : ∀ p, swapPair i (swapPair j p) = swapPair j (swapPair i p) := fun p => by
-    induction p with | _ a b => simp only [swapPair, Sym2.map_pair_eq, hs]
+    induction p with | _ a b => simp only [swapPair, Sym2.map_mk, hs]
   refine Equiv.ext fun ⟨p, m⟩ => ?_
   simp only [Equiv.Perm.mul_apply, cross_apply, swapPair_eq_iff, e1, e2, hp]
   exact Prod.ext rfl (by ring)
@@ -328,7 +329,7 @@ theorem cross_braid (i : ℕ) :
     · simp only [Equiv.swap_apply_of_ne_of_ne h0 h1, Equiv.swap_apply_of_ne_of_ne h1 h2]
   have hp : ∀ p, swapPair i (swapPair (i + 1) (swapPair i p))
       = swapPair (i + 1) (swapPair i (swapPair (i + 1) p)) := fun p => by
-    induction p with | _ a b => simp only [swapPair, Sym2.map_pair_eq, hs]
+    induction p with | _ a b => simp only [swapPair, Sym2.map_mk, hs]
   refine Equiv.ext fun ⟨p, m⟩ => ?_
   simp only [Equiv.Perm.mul_apply, cross_apply, swapPair_eq_iff, e1, e2, e3, e4, hp]
   exact Prod.ext rfl (by ring)

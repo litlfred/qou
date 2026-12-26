@@ -113,8 +113,8 @@ noncomputable def translateMatrix (α : σ → R) (i n : σ →₀ ℕ) : R :=
 /-- **The equations are linear in `P`'s coefficients**, with `translateMatrix` as the matrix.
 This is the input Siegel's lemma takes. -/
 theorem coeff_translate_eq_sum [DecidableEq σ] (α : σ → R) (P : MvPolynomial σ R) (i : σ →₀ ℕ) :
-    coeff i (translate α P) = ∑ n ∈ P.support, coeff n P * translateMatrix α i n := by
-  have hP : translate α P = ∑ v ∈ P.support, translate α (monomial v (coeff v P)) := by
+    (translate α P).coeff i = ∑ n ∈ P.support, P.coeff n * translateMatrix α i n := by
+  have hP : translate α P = ∑ v ∈ P.support, translate α (monomial v (P.coeff v)) := by
     conv_lhs => rw [P.as_sum]
     simp only [translate, map_sum]
   rw [hP, coeff_sum]

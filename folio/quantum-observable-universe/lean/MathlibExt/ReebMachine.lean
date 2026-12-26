@@ -9,7 +9,7 @@ Used for the machine run by a Reeb flow in `QOU/Transcendental/MathlibExt/ReebFl
 
 set_option autoImplicit false
 
-open Set Turing
+open Set Turing StateTransition
 
 noncomputable section
 
@@ -20,8 +20,8 @@ open MathlibExt.ReebSphere MathlibExt.ReversibleTape MathlibExt.TapeBlocks
 /-- Either the iteration of a partial map stops after finitely many steps, or it goes on for ever. -/
 theorem dom_or {σ : Type*} (f : σ → Option σ) (x : σ) :
     (∃ (P : ℕ → σ) (n : ℕ), P 0 = x ∧ (∀ k < n, f (P k) = some (P (k + 1))) ∧ f (P n) = none ∧
-      (Turing.eval f x).Dom) ∨
-    ∃ P : ℕ → σ, P 0 = x ∧ (∀ k, f (P k) = some (P (k + 1))) ∧ ¬ (Turing.eval f x).Dom := by
+      (StateTransition.eval f x).Dom) ∨
+    ∃ P : ℕ → σ, P 0 = x ∧ (∀ k, f (P k) = some (P (k + 1))) ∧ ¬ (StateTransition.eval f x).Dom := by
   let P : ℕ → σ := fun k => (fun y => (f y).getD y)^[k] x
   have hs : ∀ k, f (P k) ≠ none → f (P k) = some (P (k + 1)) := fun k hk => by
     obtain ⟨y, hy⟩ := Option.ne_none_iff_exists'.1 hk
