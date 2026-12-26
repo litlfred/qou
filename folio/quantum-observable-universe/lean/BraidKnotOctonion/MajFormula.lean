@@ -420,8 +420,8 @@ theorem qFactorial_eq_schurElt_mul_fmaj {F : Type*} [Field F] (μ : YoungDiagram
   simp only [map_mul, map_prod, aeval_qIntPoly hQ1, map_pow, aeval_X] at h
   rw [QOU.SchurWeyl.schurElt_eq]
   have hQn : Q ^ QOU.QBeta.WenzlWeight.nPart μ ≠ 0 := pow_ne_zero _ hQ0
-  field_simp
-  linear_combination (-1 : F) * h
+  linear_combination (-(Q ^ QOU.QBeta.WenzlWeight.nPart μ)⁻¹) * h
+    - (∏ m ∈ range μ.cells.card, (1 - Q ^ (m + 1)) / (1 - Q)) * mul_inv_cancel₀ hQn
 
 /-- The coefficients of `f_μ` count standard tableaux by `maj`; in particular they are `≥ 0`. -/
 theorem coeff_fmaj (μ : YoungDiagram) (d : ℕ) :

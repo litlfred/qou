@@ -352,6 +352,8 @@ export default chapter({
         "collision-augmented-dirichlet-numerics",
         "collision-fusion-bond-gaps",
         "collision-fusion-bond-gaps-proof",
+        "tait-cap-upper-bound",
+        "tait-cap-upper-bound-proof",
       ],
     }),
 
