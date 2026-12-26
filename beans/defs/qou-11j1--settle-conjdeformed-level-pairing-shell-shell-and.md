@@ -8,7 +8,7 @@ tags:
     - conjecture
     - filed-2026-12-22
 created_at: 2026-12-22T11:24:35Z
-updated_at: 2026-12-26T11:55:00Z
+updated_at: 2026-12-26T21:00:00Z
 parent: qou-0uga
 ---
 
@@ -32,3 +32,7 @@ Part taken: remove the numerical premises c1bP inherits from production's LN rul
 - Step counts removed: LN at its fixed point. Stage 20 (#19525); production on Carl's tap "Fixed point, and derive the window" (#19636).
 - Window: stage 21 (#19693) found no limit under the uniform-ladder renormalisation. Stage 22 (#19757) used a density-following (quantile) reference, which makes the drift 2–10× smaller (≈ 0.005 Δ̄ per step at mw 40–128). Stage 23 (#19782) tested the derived 1/mw tail law, which failed narrowly (outcome X). The window stays a named constant (±10) in production. The limit is recorded as it stands.
 - Still open in this bean: G and the 3w/√A pairing term (qou-r6r0), and the modelling identification itself.
+
+## 2026-12-26 stage 24 (owner card "Try deriving the window again")
+
+Smooth cutoff one shell period wide (PR #20115): outcome X. The edge oscillation is gone, but a smooth log-like drift of ~0.01 Δ̄ per step remains, from a density mismatch far from λ. The window stays a named constant. Also: a labelled He-4-dropped Q_α row (owner card, PR #20042).
