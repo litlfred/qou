@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import MathlibExt.NewtonEquivariance
 
 set_option autoImplicit false
 
@@ -24,7 +25,7 @@ invariant is conjugation equivariance plus closedness of the real axis.
 `ConjEquivariant` is an explicit hypothesis. Real-coefficient rational maps —
 in particular the 4₁ gluing polynomial `z(z−1)·w(w−1) − 1` at real meridian
 and its derivative — satisfy it, and the concrete polynomial instance is
-provided (`conjEquivariant_realPolynomial`). Nothing here claims which map
+provided generically (`MathlibExt.NewtonEquivariance.equivariant_aeval`). Nothing here claims which map
 the substrate assigns; the open link `u(q₀)` is untouched.
 
 ## References
@@ -50,29 +51,14 @@ intended reading — kept abstract; division by zero is junk-total as usual). -/
 noncomputable def newtonStep (f g : ℂ → ℂ) (z : ℂ) : ℂ :=
   z - f z / g z
 
-/-- The Newton step of conjugation-equivariant maps is conjugation-equivariant. -/
-theorem conjEquivariant_newtonStep {f g : ℂ → ℂ}
-    (hf : ConjEquivariant f) (hg : ConjEquivariant g) :
-    ConjEquivariant (newtonStep f g) := by
-  intro z
-  simp only [newtonStep, map_sub, map_div₀, hf z, hg z]
+/-! The algebra is ring-first in `MathlibExt.NewtonEquivariance`, for any ring automorphism `σ` of a
+commutative ring:
+* `newtonStep_equivariant`: the Newton step of `σ`-equivariant maps is `σ`-equivariant;
+* `equivariant_fixed`, `iterate_fixed`: every Newton iterate of a `σ`-fixed seed is `σ`-fixed;
+* `equivariant_aeval`: a polynomial over a subring fixed by `σ` is `σ`-equivariant. With `σ` complex
+  conjugation and `R = ℝ`, this covers the 4₁ gluing polynomial and its derivative at real meridian.
 
-/-- A conjugation-equivariant map sends real points to real points. -/
-theorem conjEquivariant_maps_real {f : ℂ → ℂ} (hf : ConjEquivariant f)
-    {z : ℂ} (hz : conj' z = z) : conj' (f z) = f z := by
-  rw [hf z, hz]
-
-/-- All Newton iterates of a real seed are real (conjugation-fixed). -/
-theorem iterate_real {f g : ℂ → ℂ}
-    (hf : ConjEquivariant f) (hg : ConjEquivariant g)
-    {z₀ : ℂ} (hz : conj' z₀ = z₀) (n : ℕ) :
-    conj' ((newtonStep f g)^[n] z₀) = (newtonStep f g)^[n] z₀ := by
-  induction n with
-  | zero => simpa using hz
-  | succ n ih =>
-      rw [iterate_succ_apply']
-      exact conjEquivariant_maps_real
-        (conjEquivariant_newtonStep hf hg) ih
+`real_seed_limit_ne_of_im_ne` uses `iterate_fixed` at `σ = conj` (`Complex.conjAe`). -/
 
 /-- The limit of a convergent sequence of real (conjugation-fixed) complex
 numbers is real: conjugation is continuous, so both `conj ∘ u` and `u` tend
@@ -96,23 +82,19 @@ theorem real_seed_limit_ne_of_im_ne {f g : ℂ → ℂ}
     (hL : Tendsto (fun n => (newtonStep f g)^[n] z₀) atTop (nhds L))
     (hw : w.im ≠ 0) : L ≠ w := by
   have hz' : conj' z₀ = z₀ := Complex.conj_eq_iff_im.mpr hz
-  have hlim : conj' L = L :=
-    limit_real (fun n => iterate_real hf hg hz' n) hL
+  have hstep : newtonStep f g = MathlibExt.NewtonEquivariance.newtonStep f g := by
+    funext z; simp [newtonStep, MathlibExt.NewtonEquivariance.newtonStep, div_eq_mul_inv,
+      Ring.inverse_eq_inv']
+  have e : ∀ {h : ℂ → ℂ}, ConjEquivariant h →
+      MathlibExt.NewtonEquivariance.Equivariant Complex.conjAe.toRingEquiv h := by
+    intro h hh z; simpa using hh z
+  have hreal : ∀ n, conj' ((newtonStep f g)^[n] z₀) = (newtonStep f g)^[n] z₀ := by
+    intro n; rw [hstep]
+    simpa using MathlibExt.NewtonEquivariance.iterate_fixed (e hf) (e hg)
+      (σ := Complex.conjAe.toRingEquiv) (by simpa using hz') n
+  have hlim : conj' L = L := limit_real hreal hL
   have hLim : L.im = 0 := Complex.conj_eq_iff_im.mp hlim
   intro h
   exact hw (h ▸ hLim)
-
-/-- Concrete instance: a real-coefficient polynomial, evaluated over `ℂ`, is
-conjugation-equivariant — so the gluing polynomial and its derivative at real
-meridian qualify, and the exclusion applies to the literal pole-seed Newton. -/
-theorem conjEquivariant_realPolynomial (p : Polynomial ℝ) :
-    ConjEquivariant fun z => (p.map (algebraMap ℝ ℂ)).eval z := by
-  intro z
-  induction p using Polynomial.induction_on' with
-  | add p q hp hq =>
-      simp only [Polynomial.map_add, Polynomial.eval_add, map_add, hp, hq]
-  | monomial n a =>
-      simp [Polynomial.map_monomial, Polynomial.eval_monomial, map_mul,
-        map_pow, Complex.conj_ofReal]
 
 end QOU.QBeta.NewtonRealityInvariance

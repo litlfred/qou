@@ -33,11 +33,11 @@ Probe [`qbeta_c3_pole_sign_complexification_probe.py`](../../computations/qbeta/
 3. **Scope-(b) — the whole real-seed class excluded (proved invariant).**
    [`QOU/QBeta/NewtonRealityInvariance.lean`](../../content/quantum-observable-universe/lean/QOU/QBeta/NewtonRealityInvariance.lean)
    (sorry-free, lean-direct exit 0): the Newton step of conjugation-
-   equivariant maps preserves the real axis (`conjEquivariant_newtonStep`,
+   equivariant maps preserves the real axis (`MathlibExt.NewtonEquivariance.newtonStep_equivariant`,
    `iterate_real`); a convergent all-real sequence has a real limit
    (`limit_real`); hence a real seed — **either sign** — can never converge
    to the cusp shape `e^{iπ/3}` (`real_seed_limit_ne_of_im_ne`). The concrete
-   real-coefficient polynomial instance (`conjEquivariant_realPolynomial`)
+   real-coefficient polynomial instance (`MathlibExt.NewtonEquivariance.equivariant_aeval`)
    ties this to the literal gluing Newton. Invariant cited per
    AGENTS.md §Before declaring "refuted": conjugation equivariance +
    closedness of ℝ. This upgrades the prior probes' computed golden-branch
