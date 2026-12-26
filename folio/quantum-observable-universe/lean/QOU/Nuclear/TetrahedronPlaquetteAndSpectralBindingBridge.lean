@@ -130,14 +130,19 @@ theorem kron_and_hinge_fold_identities {K : Type*} [Field K] [CharZero K] {c : K
     exact (mul_eq_zero.mp this).resolve_left h2
   unfold parallelFrustrationWeight k4EdgeConductance hingeFold122WingConductance
   rw [h4t, h4c]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · field_simp [hc]
-  · field_simp [hc, hsum43]; ring
+  have hc3 : c + 2 * c ≠ 0 := by
+    rw [show c + 2 * c = 3 * c by ring]; exact mul_ne_zero (by norm_num) hc
+  have hc4 : c + c * 2⁻¹ + c * 2⁻¹ ≠ 0 := by
+    rw [show c + c * 2⁻¹ + c * 2⁻¹ = 2 * c by ring]; exact mul_ne_zero h2 hc
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, Nat.cast_ofNat])
+  · linear_combination (c * 3⁻¹) * mul_inv_cancel₀ hc
+  · linear_combination (c * 4⁻¹) * mul_inv_cancel₀ hsum43
   · norm_num
-  · field_simp [hc, hsum2]; ring
+  · linear_combination (2⁻¹ * c) * mul_inv_cancel₀ hsum2 + (-(c + c)⁻¹ * c ^ 2) * mul_inv_cancel₀ h2
   · ring
-  · field_simp [hc]; ring
-  · field_simp [hc]; ring
+  · linear_combination (2 * c * 3⁻¹) * mul_inv_cancel₀ hc3
+  · linear_combination (4 * 3⁻¹) * mul_inv_cancel₀ hc4
+      + (2 * c * 3⁻¹ * (c + c * 2⁻¹ + c * 2⁻¹)⁻¹) * mul_inv_cancel₀ hc3
 
 /-! ## §2. Non-Abelian Yekutieli Stokes Hinge-Fold Factorization & Quadratic `Guard 1` Bound -/
 

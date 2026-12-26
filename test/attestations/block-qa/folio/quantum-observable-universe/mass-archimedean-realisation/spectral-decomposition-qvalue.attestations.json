@@ -156,6 +156,23 @@
         "reviewed_at": "2026-12-24T18:36:56.000Z",
         "reviewed_sha": "1c90695a46b8868828ddd9107c7ed4c4874f91d7",
         "notes": "Independently verified PR #18663 diff on spectral-decomposition-qvalue.md and -proof.md against QOU.Archimedean.spectral_decomposition_qvalue_genus_four in spectral-decomposition-qvalue.lean: the change updates only part (i)/Step 1 readout from z*M[0][0]+M[1][0] to the ruled second-row readout z*M[1][0]+M[1][1], leaving parts (iv)-(v) and Steps 2-4/6 (shell_product_collapse, genus_le_four_iff, degree_three_not_on_genus_four) unchanged and matching the existing authorNotes caveat."
+      },
+      {
+        "field_hash": {
+          "md": "a8ac54a4bb20",
+          "ts": "9a962394eee6",
+          "lean": "5d7383f2a283",
+          "lean_statement": "f882d97318fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:03:18.357Z",
+        "reviewed_sha": "1343235eb60ed9c732020a4a6cba2104af5f1cab",
+        "notes": "Commentary term only: log_q is the base-q logarithm (RT-3 pass 22, owner card 2026-12-22). Formal statement and Lean unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

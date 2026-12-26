@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T02:15:31.930196+00:00",
-  "commitSha": "e690a259108b93b428a5c7147b0caa48422c27d2",
+  "computedAt": "2026-12-25T18:00:46.012327+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "sympy_f4_q3_bar_even_defect",
@@ -142,11 +142,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 52,
+  "durationMs": 23,
   "computation": "f1-f4-f2-f6-custodial-and-sweedler-attack",
   "scriptFile": "f1_f4_f2_f6_custodial_and_sweedler_attack_probe.py",
-  "scriptHash": "79bb49a1e2bb",
-  "scriptCommitSha": "e690a259108b93b428a5c7147b0caa48422c27d2",
+  "scriptHash": "04fe5e6f75c9",
+  "scriptCommitSha": "3eef916d90535ccb6a5d7817048ea75d37dc12ed",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -154,7 +154,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -167,6 +167,9 @@
     ],
     "reproduce": "python3 -u computations/standard_model/f1_f4_f2_f6_custodial_and_sweedler_attack_probe.py"
   },
+  "caveats": [
+    "Measured inputs: uses PDG M_Z (row F22 External input) for the M_k ladder; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "fitted_parameters": 0,
   "selected": "none",

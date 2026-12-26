@@ -7,12 +7,12 @@ import Mathlib.Tactic.LinearCombination
 # On nucleon blocks, the neutral exchange is Coulomb exactly when the `Z` part is removed
 
 `NeutralExchangeSplit.neutralExchange_split` writes the unbroken neutral exchange
-`g²·T₃T₃' + g'²·(Y/2)(Y'/2)` as a photon part `e²·QQ'` plus a `Z` part
+`g²·T₃T₃' + g'²·Y Y'` (`Q = T₃ + Y`) as a photon part `e²·QQ'` plus a `Z` part
 `g_Z²·(T₃ − s²Q)(T₃' − s²Q')`. This file asks what is left when only a fraction `λ` of the
 `Z` part survives (in the Standard Model `λ` is a Yukawa factor set by the `Z` mass and the
 distance; nothing here fixes it):
 
-    E_λ(T, T') = e²·Q Q' + λ·g_Z²·(T − s²Q)(T' − s²Q'),     Q = T + 1/2 (three-quark block, Y = 1).
+    E_λ(T, T') = e²·Q Q' + λ·g_Z²·(T − s²Q)(T' − s²Q'),     Q = T + 1/2 (three-quark block, Y = 1/2).
 
 On the four nucleon pairs (`T = ±1/2`) a Coulomb shape `c + κ·Q_A Q_B` means `pn = np = nn = c`
 and `pp = c + κ`.
@@ -33,7 +33,7 @@ namespace QOU.QBeta.CoulombNeedsZRemoval
 
 variable {K : Type*} [Field K]
 
-/-- Electric charge of a three-quark block (`Y = 1`) with isospin `T`. -/
+/-- Electric charge of a three-quark block (`Y = 1/2`) with isospin `T`. -/
 def q (T : K) : K := T + 1 / 2
 
 /-- Neutral exchange between two three-quark blocks with a surviving fraction `lam` of the
@@ -44,11 +44,17 @@ def exch (g2 gp2 lam T T' : K) : K :=
 
 /-- The neutron block (`T = −1/2`) has charge zero. -/
 theorem q_neutron (h2 : (2 : K) ≠ 0) : q (-1 / 2 : K) = 0 := by
-  unfold q; field_simp; ring
+  unfold q
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · ring
 
 /-- The proton block (`T = 1/2`) has charge one. -/
 theorem q_proton (h2 : (2 : K) ≠ 0) : q (1 / 2 : K) = 1 := by
-  unfold q; field_simp; ring
+  unfold q
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (1) * (mul_inv_cancel₀ h2)
 
 /-- `pn` and `np` agree for every `lam`: the exchange is symmetric in the two blocks. -/
 theorem pn_eq_np (g2 gp2 lam : K) :
@@ -59,8 +65,13 @@ theorem pn_eq_np (g2 gp2 lam : K) :
 theorem pn_sub_nn (g2 gp2 lam : K) (hs : g2 + gp2 ≠ 0) (h2 : (2 : K) ≠ 0) :
     exch g2 gp2 lam (1 / 2) (-1 / 2) - exch g2 gp2 lam (-1 / 2) (-1 / 2) = -(lam * g2 / 2) := by
   unfold exch q
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eqs := mul_inv_cancel₀ hs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+  · linear_combination (-g2*lam*(g2 + gp2)⁻¹*2⁻¹*(g2 + gp2)) * (mul_inv_cancel₀ h2)
+      + (lam*2⁻¹*(2*g2*2⁻¹ - g2 + 2*gp2*2⁻¹)) * eqs
 
 /-- **The `Z` part is never Coulomb-shaped on nucleons.** With `g² ≠ 0`, the neutron–neutron
 and proton–neutron values agree iff the surviving fraction of the `Z` part is zero. -/

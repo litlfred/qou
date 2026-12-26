@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-twisted-induction-coinduction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twisted-induction-coinduction",
+  "kind": "proposition",
+  "title": "Equivariant maps into a twisted induced module are maps of the underlying modules",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-twisted-induction-coinduction"
+  ],
+  "cites": [
+    "references/nakayama1939",
+    "references/kadison1999"
+  ],
+  "tags": [
+    "frobenius-form",
+    "nakayama-automorphism",
+    "adjunction",
+    "induction"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.twistedAmbidextrous_bijective",
+  "text": "twisted-induction-coinduction.md",
+  "provenance": "authored"
+}

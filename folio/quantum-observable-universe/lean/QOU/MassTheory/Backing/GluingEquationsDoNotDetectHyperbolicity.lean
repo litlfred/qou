@@ -12,7 +12,7 @@ are real (flat), and the total Bloch–Wigner volume is `0`. The glued space is 
 
 The gluing is a triangulation of the trefoil complement; that is not used and not proved here.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/gluing-equations-do-not-detect-hyperbolicity.md
+-- Ref: [leitner2026] quantum-observable-universe/q-geometry/gluing-equations-do-not-detect-hyperbolicity.md
 -/
 
 namespace QOU.MassTheory.Backing.GluingEquationsDoNotDetectHyperbolicity

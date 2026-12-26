@@ -260,7 +260,9 @@ theorem facU_borromean (u : ℕ → ℕ → R) (hu : ∀ a b, u a b = u b a)
     (h01 : u 0 1 ≠ 0) (h02 : u 0 2 ≠ 0) (h12 : u 1 2 ≠ 0) :
     facU u borWord [0, 1, 2] = 1 := by
   simp [facU, borWord, pairAt, swapAt, hu 1 0, hu 2 0, hu 2 1]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ h01) + ((u 0 1)*(u 0 1)⁻¹) * (mul_inv_cancel₀ h02)
+      + ((u 0 1)*(u 0 2)*(u 0 1)⁻¹*(u 0 2)⁻¹) * (mul_inv_cancel₀ h12)
 
 /-- **All orders:** the trace of the rescaled `V³` equals the trace of `V³`. -/
 theorem trace_defWordU_borromean (q : R) (u : ℕ → ℕ → R) (hu : ∀ a b, u a b = u b a)

@@ -127,9 +127,18 @@ one. It does **not** exclude a spin lift built on a different Clifford algebra
 ## 7. Scope: what this does not settle
 
 1. **The Clifford algebra.** Heckenberger's `Cl(Γ,σ,g)` quotients by `ker(1 − σ)`
-   using the bicovariant braiding `σ`. A Clifford algebra built from the HS
-   connection's own generalised braiding `σ_∇` is a different object and was not
-   tested.
+   using the bicovariant braiding `σ`. Building it instead from the HS connection's
+   own braiding `σ_∇` was tested (2026-12-26) and does **not** give a new algebra.
+   `σ_∇ = x P₁₁ + y P₃₃ − Pₐ − P_b`, and at the HS point
+   `2q²(y − 1) = (q² − 1)²` and `2q⁴(x − 1) = −(q² − 1)²(q⁴ + q² + 1)`, so for
+   `q² ≠ 1` (and `q⁴ + q² + 1 ≠ 0`) none of its eigenvalues is `1`. Then
+   `ker(1 − σ_∇) = 0`, and `T(Γ)/⟨ρ − g(ρ) : ρ ∈ ker(1 − σ_∇)⟩` has no quadratic
+   relations: it is the tensor algebra, not a Clifford algebra. Reading the
+   symmetric part as the blocks `P₁₁ + P₃₃` instead gives back `ker(1 − σ)`, so
+   the quotient is Heckenberger's `Cl(Γ,σ,g)`, already tested in §5. Lean,
+   sorry-free, ring-first:
+   `QOU/PreTranscription/T2HsBraidingNoUnitEigenvalue.lean`
+   (`hs_y_sub_one`, `hs_x_sub_one`, `hs_no_unit_eigenvalue`).
 2. **The spinor module.** Only `S₀` (one minimal left ideal) was used. Other
    minimal left ideals are isomorphic as left modules, but compatibility was not
    re-checked on them.
@@ -152,7 +161,9 @@ Computed, not formalised. Measured values do not enter any step.
 
 ## 9. Next step
 
-Item 1 of §7 is the honest remaining route to a non-orbital multiplier: build the
-Clifford algebra from `σ_∇` at the HS point and repeat §5. If that also gives only
-the inner lift, `m = 1` is forced on the ruled calculus for every left-covariant
-construction tested.
+The route in §7 item 1 is closed: the HS braiding has no eigenvalue `1` off
+`q = 1`, so it defines no Clifford quotient of its own, and the block reading
+returns Heckenberger's algebra. On the ruled calculus, every left-covariant
+construction tested gives only the inner lift, so `m = 1`. What remains open is
+§7 items 2–5 (other spinor modules, non-left-covariant connections, Beggs–Majid
+bimodule compatibility, the exceptional `q`).

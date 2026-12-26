@@ -82,6 +82,7 @@ export const meqouVolumes: MeqouVolume[] = [
       "lifting-and-descent",
       "braids-and-knots",
       "quantum-networks-and-entanglement",
+      "q-geometry",
       "brings-surface",
       "mass-endomorphism",
       "climax-volume-mass",
