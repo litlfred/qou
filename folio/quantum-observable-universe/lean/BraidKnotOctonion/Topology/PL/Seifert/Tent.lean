@@ -133,12 +133,15 @@ namespace SeifertSurface
 
 variable {L : PolygonalLink ℝ (Fin 3 → ℝ)}
 
-/-- **The image of a surface under a push**, after a subdivision for which the points of `Z` are not inside edges. -/
-theorem exists_push (he : ∀ i, -1 < φ i e) (S : SeifertSurface L) (hs : S.Simple) {Z : Set (Fin 3 → ℝ)} (hZ : Z.Finite) :
+/-- **The image of a surface under a push**, after a subdivision for which the points of `Z` are not inside edges.
+Each triangle of the image is the image of a triangle. -/
+theorem exists_push_image (he : ∀ i, -1 < φ i e) (S : SeifertSurface L) (hs : S.Simple) {Z : Set (Fin 3 → ℝ)} (hZ : Z.Finite) :
     ∃ (K : PolygonalLink ℝ (Fin 3 → ℝ)) (S' : SeifertSurface K) (K' : PolygonalLink ℝ (Fin 3 → ℝ)) (S'' : SeifertSurface K'),
       Refined S S' ∧ (∀ f ∈ S'.pdir, ∀ z ∈ Z, z ∉ openSegment ℝ f.1 f.2) ∧
       K'.dedges = Prod.map (push φ d e) (push φ d e) '' K.dedges ∧ S''.Simple ∧ (S'.Connected → S''.Connected) ∧ S''.euler = S'.euler ∧
-      DeltaEquiv K K' := by
+      DeltaEquiv K K' ∧ (∀ i, S'.OneSide (φ i) (-d i)) ∧
+      ∀ t, ∃ t', convexHull ℝ (Set.range fun k => S''.pos (S''.tri t k)) =
+        push φ d e '' convexHull ℝ (Set.range fun k => S'.pos (S'.tri t' k)) := by
   obtain ⟨L₁, S₁, r₁, h1⟩ := exists_oneSides ((Finset.univ.toList.map fun i => (φ i, -d i)) ++
     ((Finset.univ : Finset (ι × ι)).toList.map fun q => (φ q.1 - φ q.2, d q.2 - d q.1))) S hs
   obtain ⟨K, S', r₂, h2, -⟩ := S₁.exists_vertices hZ r₁.simple
@@ -167,7 +170,7 @@ theorem exists_push (he : ∀ i, -1 < φ i e) (S : SeifertSurface L) (hs : S.Sim
   have hg := hg' e he
   obtain ⟨K', hK'⟩ := (S'.edgeSystem hg).exists_link
   have r := r₁.trans r₂
-  refine ⟨K, S', K', S'.move hg hK', r, h2, ?_, r.simple, id, rfl, ?_⟩
+  refine ⟨K, S', K', S'.move hg hK', r, h2, ?_, r.simple, id, rfl, ?_, h3, fun t => ⟨t, ?_⟩⟩
   · rw [hK', S'.boundary]
     ext f
     constructor
@@ -198,6 +201,21 @@ theorem exists_push (he : ∀ i, -1 < φ i e) (S : SeifertSurface L) (hs : S.Sim
     · rw [hK']
       have h1 : ((1 : unitInterval).1 • e) = e := one_smul _ _
       simp only [h1]; rfl
+  · obtain ⟨ψ, c, h⟩ := exists_affine (fun k => S'.pos (S'.tri t k)) (fun i => h3 i t) fun i j => h4 i j t
+    let A : (Fin 3 → ℝ) →ᵃ[ℝ] (Fin 3 → ℝ) := AffineMap.id ℝ _ + (ψ.smulRight e).toAffineMap + AffineMap.const ℝ _ (c • e)
+    have hA : ∀ x ∈ convexHull ℝ (Set.range fun k => S'.pos (S'.tri t k)), push φ d e x = A x := fun x hx => by
+      rw [push, h x hx, add_smul, ← add_assoc]; rfl
+    rw [Set.image_congr hA, A.image_convexHull, ← Set.range_comp]
+    exact congrArg _ (congrArg Set.range (funext fun k => hA _ (subset_convexHull ℝ _ ⟨k, rfl⟩)))
+
+/-- **The image of a surface under a push**, after a subdivision for which the points of `Z` are not inside edges. -/
+theorem exists_push (he : ∀ i, -1 < φ i e) (S : SeifertSurface L) (hs : S.Simple) {Z : Set (Fin 3 → ℝ)} (hZ : Z.Finite) :
+    ∃ (K : PolygonalLink ℝ (Fin 3 → ℝ)) (S' : SeifertSurface K) (K' : PolygonalLink ℝ (Fin 3 → ℝ)) (S'' : SeifertSurface K'),
+      Refined S S' ∧ (∀ f ∈ S'.pdir, ∀ z ∈ Z, z ∉ openSegment ℝ f.1 f.2) ∧
+      K'.dedges = Prod.map (push φ d e) (push φ d e) '' K.dedges ∧ S''.Simple ∧ (S'.Connected → S''.Connected) ∧ S''.euler = S'.euler ∧
+      DeltaEquiv K K' := by
+  obtain ⟨K, S', K', S'', h1, h2, h3, h4, h5, h6, h7, -⟩ := S.exists_push_image he hs hZ
+  exact ⟨K, S', K', S'', h1, h2, h3, h4, h5, h6, h7⟩
 
 end SeifertSurface
 
