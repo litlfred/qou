@@ -21,7 +21,8 @@
     "references/feng-rowell-ming2022-braided-su-n-k",
     "references/kerler1993-braided-tensorcategories",
     "references/wenzl1988",
-    "references/jimbo1986"
+    "references/jimbo1986",
+    "references/chamseddine-connes-marcolli-2007"
   ],
   "defines": [
     "named-choice-n1",
@@ -85,7 +86,8 @@
     "named-choice-n67",
     "named-choice-n68",
     "named-choice-n69",
-    "named-choice-n70"
+    "named-choice-n70",
+    "named-choice-n71"
   ],
   "text": "intro-named-choices.md",
   "meta": {

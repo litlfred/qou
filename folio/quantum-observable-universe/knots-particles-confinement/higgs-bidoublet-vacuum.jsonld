@@ -15,7 +15,8 @@
   "title": "Higgs bidoublet vacuum $X_H = A^{(H)} \\otimes A^{(H)*}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-higgs-vacuum-residual-idempotent",
-    "papers/quantum-observable-universe/blocks/conj-g-action-on-aether"
+    "papers/quantum-observable-universe/blocks/conj-g-action-on-aether",
+    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
   ],
   "cites": [
     "references/sikivie-susskind-voloshin-zakharov1980",
