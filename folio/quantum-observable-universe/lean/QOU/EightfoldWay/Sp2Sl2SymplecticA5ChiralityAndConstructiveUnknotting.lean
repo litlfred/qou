@@ -61,17 +61,18 @@ hypotheses, `0` `Classical` openings, `0` `noncomputable`, `0` empirical decimal
      flip modulo free braid cancellation `BraidCrossingChangeModFree` and the infinite generation
      ladders `torusLinkBraid g = σ₀^{2g} σ₁⁻¹` and `torusKnotBraid g = σ₀^{2g+1} σ₁⁻¹` (`g ∈ ℕ`).
    - Proves constructively by induction (`0` axioms!) that `g` Skein crossing-sign flips + free
-     cancellations descend `β_g = σ₀^{2g} σ₁⁻¹` step-by-step to `β_0 = σ₁⁻¹` (framed unknot) and
+     cancellations descend `β_g = σ₀^{2g} σ₁⁻¹` step-by-step to `β_0 = σ₁⁻¹` (closure: the 2-component unlink) and
      `κ_g = σ₀^{2g+1} σ₁⁻¹` to `κ_0 = σ₀ σ₁⁻¹` through Bring-embeddable (`g ≤ 4`) intermediates,
      with exact linking number `lk(β_g) = g`, Seifert genus `g(κ_g) = g`, and unknotting bound `≤ g`.
    - Proves free-reduction invariance in the Hecke ring `H₃(R, q)` and the exact Conway–Hecke skein
-     jump `eval(u ++ [σ₀] ++ v) - eval(u ++ [σ₀⁻¹] ++ v) = (q - q⁻¹) · eval(u ++ v)`, instantiates
-     a concrete axiom-free braid `TorusBraidGenerationScheme`.
+     jump `eval(u ++ [σ₀] ++ v) - eval(u ++ [σ₀⁻¹] ++ v) = (q - q⁻¹) · eval(u ++ v)`, and shows that
+     every torus-knot state with `g ≤ 4` is reached from `κ_0`
+     (`constructive_torusKnotBraid_generation_completeness`).
    - Shows that crossing changes and free cancellation never bring all words to one target
      (`no_single_target_for_free_crossing_changes`, parity of the `σ₀`-exponent sum), and that with
      the braid relation added every 3-strand word reaches the standard word of its strand
      permutation in at most `|w| + 1` crossing changes (`crossingChanges_reach_unlinkWord`), with
-     the permutation as complete invariant (`crossingChanges_reach_unlinkWord_iff`). More than
+     the permutation as complete invariant (`crossingChangesTo_iff_strandPerm_eq`). More than
      three strands are not treated.
 
 Across the framework `q(x) > 1` varies locally across spacetime patches; `q_0` enters only in the
@@ -563,7 +564,7 @@ def repeatS0 : Nat → List BraidLetter3
   | n + 1 => .s0Pos :: repeatS0 n
 
 /-- **Infinite two-strand generation ladder `β_g = σ₀^{2g} σ₁⁻¹ ∈ B₃` (`g ∈ ℕ`, `qou-fk8s`):**
-at `g = 0`, `β_0 = [σ₁⁻¹]` (framed unknot); for general `g`, `β_g` has strand-(1, 2) linking `g`. -/
+at `g = 0`, `β_0 = [σ₁⁻¹]` (closure: the 2-component unlink); for general `g`, `β_g` has strand-(1, 2) linking `g`. -/
 def torusLinkBraid (g : Nat) : List BraidLetter3 :=
   repeatS0 (2 * g) ++ [.s1Neg]
 
@@ -1059,6 +1060,28 @@ theorem crossingChanges_reach_unlinkWord_iff (w : List BraidLetter3) (p : Strand
   · rintro rfl
     obtain ⟨n, _, h⟩ := crossingChanges_reach_unlinkWord w
     exact ⟨n, h⟩
+
+theorem CrossingChangesTo.symm {n : Nat} {w₁ w₂ : List BraidLetter3}
+    (h : CrossingChangesTo n w₁ w₂) : CrossingChangesTo n w₂ w₁ := by
+  induction h with
+  | equiv h => exact .equiv h.symm
+  | step _ hf he ih =>
+      have hback := (CrossingChangesTo.step (.equiv he.symm) (rawCrossingFlip3_symm hf)
+        (.refl _)).trans ih
+      simpa [Nat.add_comm] using hback
+
+/-- Two 3-strand words are joined by crossing changes exactly when they permute the strands in the
+same way. -/
+theorem crossingChangesTo_iff_strandPerm_eq (w₁ w₂ : List BraidLetter3) :
+    (∃ n, CrossingChangesTo n w₁ w₂) ↔ strandPerm w₁ = strandPerm w₂ := by
+  constructor
+  · rintro ⟨_, h⟩
+    exact crossingChangesTo_strandPerm h
+  · intro h
+    obtain ⟨m, _, h₁⟩ := crossingChanges_reach_unlinkWord w₁
+    obtain ⟨n, _, h₂⟩ := crossingChanges_reach_unlinkWord w₂
+    rw [← h] at h₂
+    exact ⟨m + n, h₁.trans h₂.symm⟩
 
 end ConstructiveBraidUnknotting
 

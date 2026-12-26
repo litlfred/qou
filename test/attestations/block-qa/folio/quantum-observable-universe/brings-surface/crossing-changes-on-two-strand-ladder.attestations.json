@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "bf9f649cba1d9948c6770fa210b3eb3d17021e01",
         "evidence": "Item 1 = torusLinkBraid_unknots_in_g_steps and torusKnotBraid_unknots_in_g_steps; item 2 = torusLinkBraid_exact_minimum_steps. Statement and proof unchanged since the independent review; only the scope note changed, to cite crossingChanges_reach_unlinkWord and its iff form."
+      },
+      {
+        "field_hash": {
+          "md": "2166c34f21d3",
+          "ts": "52280de3e349",
+          "lean": "d41ca8301572",
+          "lean_statement": "12b48bf63dfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a0c7b498ecd3e185fd3bc1d56f99b1c4bf837f8f",
+        "evidence": "Item 1 = torusLinkBraid_unknots_in_g_steps and torusKnotBraid_unknots_in_g_steps; item 2 = torusLinkBraid_exact_minimum_steps. Statement and proof unchanged since the independent review; only the scope note changed, to cite crossingChanges_reach_unlinkWord and its iff form."
       }
     ]
   }

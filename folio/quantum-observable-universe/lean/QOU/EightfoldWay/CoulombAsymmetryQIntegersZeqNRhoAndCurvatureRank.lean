@@ -381,9 +381,11 @@ theorem valley_ratio_from_stationarity {R : Type*} [CommRing R] (lam a d s Z A c
    the stated `2 r_asym = 3 r_vol` ratio `3 : 2`.
 2. Between the two corpus asymmetry normalisations using the same `a_asym = 3[2]_q[7]_q m_e`
    — `prop:beta-stability` (`a_asym (N - Z)² / A`, valley ratio `2 a_asym c = λ_C`) versus
-   `binding_energy_bw` (`a_asym (N - Z)² / (4A)`, valley ratio `2 a_asym c' = 4 λ_C`, both from
-   `valley_ratio_from_stationarity`) — the valley ratio is multiplied by four:
-   `2 ã_asym · (c' - 4 c) = 0`. -/
+   `binding_energy_bw` (`a_asym (N - Z)² / (4A)`, valley ratio `2 a_asym c' = 4 λ_C`) — the valley
+   ratio is multiplied by four: `2 ã_asym · (c' - 4 c) = 0`. The hypotheses `hc`, `hc_prime` are
+   the stationarity conditions of `valley_ratio_from_stationarity` at `d = 1` and `d = 4`. They
+   concern the Coulomb (`Z²`) and asymmetry terms alone, not the exchange and shell terms or the
+   `Z (Z - 1)` form of the full `binding_energy_bw`. -/
 theorem channel_product_ratio_obstruction_and_dual_normalisation {R : Type*} [CommRing R]
     (q q_inv ell2 Z N c c_prime : R)
     (hc : 2 * asymQFactor q q_inv * c = coulombQFactor q q_inv)

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T11:41:36.560222+00:00",
-  "commitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
+  "computedAt": "2026-12-26T12:02:36.879778+00:00",
+  "commitSha": "c8230585414c0c14444452a26976675423bb9607",
   "assertions": [
     {
       "name": "qou_nxvg_coulomb_telescopes_and_hook_obstruction_exact",
@@ -13,8 +13,8 @@
       "source": "CoulombAsymmetryQIntegersZeqNRhoAndCurvatureRank.coulomb_and_asymmetry_chebyshev_and_laurent_identities"
     },
     {
-      "name": "qou_nxvg_cprime_equals_4c_dual_normalisation_exact",
-      "computed": "0.0",
+      "name": "qou_nxvg_valley_ratios_are_stationary_for_both_denominators",
+      "computed": "3.068183415811079095684857471866422276859509695312155978194718198241940784201072410288e-92",
       "expected": "0.0",
       "passed": true,
       "tolerance": "1e-85",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 16,
   "computation": "eightfold-coulomb-asym-zeqn-curvrank",
   "scriptFile": "eightfold_coulomb_asym_zeqn_curvrank_probe.py",
-  "scriptHash": "2b6fc596e485",
-  "scriptCommitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
+  "scriptHash": "356f271d31f5",
+  "scriptCommitSha": "aaec63f104730adb74b825c356042313c7f1e7cd",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -118,7 +118,7 @@
         "valley_cprime_norm4_at_q0": "0.05806333486634108657946871077500165569624803754530848112879386101550845354552669411201",
         "telescoping_residual": "0.0",
         "chebyshev_27_residual": "0.0",
-        "cprime_minus_4c_residual": "0.0"
+        "valley_stationarity_max_residual": "3.068183415811079095684857471866422276859509695312155978194718198241940784201072410288e-92"
       },
       "valley_of_stability_dual_normalisation_diagnostic": {
         "A_56": {
