@@ -69,5 +69,11 @@ export default identification({
       body:
         "Follow-up to bean qou-mr0u: the bound also covers a Pati-Salam stage for the listed contents (slopes `ps_colour_slope_reduction`, `ps_colour_slope` in `QOU/StandardModel/ThresholdPeriodBound.lean`; `patiSalam_scale_fixed` for direct breaking). Owner card 2026-12-26 \"Yes, Lean, audit and paper remark\". Audit `docs/audits/2026-12-26-pati-salam-stage.md`.",
     },
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body:
+        "Owner tap (Carl, 2026-12-26 22:48Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMX84hDWvZgkMZPf9N8kojSe), verbatim option \"Free integer, scan 1 to k_R\": k_H is a free named integer scanned over 1..k_R; the 1.691 TeV rung (k_H = 2) is only a display row. Preregistration Amendment 1 in computations/standard_model/PREREGISTRATION_weinberg_three_stage_kH2.md; producer --kH-scan; witness key data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan (k_H = 1..14 at (k_R = 14, Lambda_EWB)): one-loop sin^2 theta_W(M_Z) 0.230087-0.231067, two-loop LL alpha_s(M_Z) 0.11081-0.11579; k_H = 14 is the one-doublet run, k_H = 0 the two-stage N_H = 2 run (code checks S1-S2). Old wording of item 1: \"down to $M_{H_2}(q) = M_Z(q)(q^2-1)^{-2}$, the selected rung $k_H = 2$, and the one\". Old numbers paragraph: \"with two doublets above $M_{H_2}(q_0) \\approx 1691\\;\\mathrm{GeV}$ and one below, gives one-loop sin^2 theta_W 0.230992 (-0.0988%) and two-loop leading-log alpha_s 0.11540 (-2.20%) against PDG 2024; ... and $k_H = 2$ is itself selected, this threshold identification ...\"; old span wording \"the one-loop value spans 0.2247-0.2443\". Item 1 is reworded only in M_H2 (the triangle law is k_H-agnostic); the recorded narrative-Lean PASS is stale and needs re-review.",
+    },
   ],
 });
