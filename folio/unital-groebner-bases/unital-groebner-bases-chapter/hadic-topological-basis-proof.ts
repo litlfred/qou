@@ -5,7 +5,7 @@ export default proof({
   of: "lem:ugb-adic-topological-basis",
   title: "Proof of the lifting lemma",
   uses: ["lem:ugb-adic-topological-basis"],
-  lean: { ref: "ugb:AdicCompletion.equivOfForallBijective", validation: "leanok" },
+  lean: { ref: "ugb:AdicCompletion.map_bijective_of_forall", validation: "leanok" },
   authorNotes: [
     {
       kind: "note",

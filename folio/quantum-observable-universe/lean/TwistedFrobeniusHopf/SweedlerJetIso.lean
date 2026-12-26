@@ -268,4 +268,9 @@ theorem jetMap_surjective : Function.Surjective (jetMap k) := by
 noncomputable def jetEquiv : Sweedler k ≃ₐ[k] TrivSqZeroExt (KZ2 k) (OmegaU k) :=
   AlgEquiv.ofBijective (jetMap k) ⟨jetMap_injective k, jetMap_surjective k⟩
 
+/-- The jet map `H₄ → k[ℤ/2] ⋉ Ω¹ᵤ(k[ℤ/2])` is bijective; `jetEquiv` packages it as an
+isomorphism of `k`-algebras. -/
+theorem jetMap_bijective : Function.Bijective (jetMap k) :=
+  ⟨jetMap_injective k, jetMap_surjective k⟩
+
 end QOU.LiftingDescent.Sweedler

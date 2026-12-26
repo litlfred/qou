@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "odlyzko-te-riele1985",
+  "type": "article-journal",
+  "title": "Disproof of the Mertens conjecture",
+  "author": [
+    {
+      "family": "Odlyzko",
+      "given": "Andrew M."
+    },
+    {
+      "family": "te Riele",
+      "given": "Herman J. J."
+    }
+  ],
+  "container-title": "Journal für die reine und angewandte Mathematik",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "volume": "357",
+  "page": "138-160"
+}

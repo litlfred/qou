@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-matrix-block-higman-norm",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:matrix-block-higman-norm",
+  "kind": "proof",
+  "title": "Proof: matrix units sandwich a matrix into its trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-matrix-block-higman-norm"
+  ],
+  "text": "matrix-block-higman-norm-proof.md",
+  "provenance": "authored"
+}

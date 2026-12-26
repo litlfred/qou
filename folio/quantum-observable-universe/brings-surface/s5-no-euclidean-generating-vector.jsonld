@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-s5-no-euclidean-generating-vector",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:s5-no-euclidean-generating-vector",
+  "kind": "lemma",
+  "title": "S5 has no generating vector of Euclidean signature",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-s5-no-euclidean-generating-vector"
+  ],
+  "cites": [
+    "references/farkas-kra1992"
+  ],
+  "tags": [
+    "brings-surface",
+    "symmetric-group",
+    "generating-vector",
+    "euclidean-signature",
+    "least-genus"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.S5EuclideanSignatures.no_euclidean_generating_vector",
+  "text": "s5-no-euclidean-generating-vector.md",
+  "provenance": "authored"
+}

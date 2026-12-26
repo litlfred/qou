@@ -1,4 +1,4 @@
-*The symmetric-channel polynomial is*
+*The :defterm[symmetric-channel polynomial]{#weak-symmetric-normalization} is*
 
 $$
   \mathcal{N}_{\rm sym}(q)

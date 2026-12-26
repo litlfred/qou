@@ -174,7 +174,6 @@ theorem sum_schurPrincipal_addCellOrSelf (Q : F) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1)
         (if IsAddableCell μ (a, μ.rowLen a) then
           QOU.QBeta.WenzlWeight.schurPrincipal r Q (addCellOrSelf μ (a, μ.rowLen a)) else 0))
       = (∑ k ∈ Finset.range r, Q ^ k) * QOU.QBeta.WenzlWeight.schurPrincipal r Q μ := by
-  classical
   have hkey := LagrangeCoeffSum.sum_eq_bracket_mul_of_qratio_scaling
     (s := Finset.range r) (v := fun i => Q ^ betaR r μ i)
     (betaR_pow_injOn hQ0 hgen r μ) (fun i _ => pow_ne_zero _ hQ0) hQ0 hQ1

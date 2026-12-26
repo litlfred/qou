@@ -1,0 +1,48 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-face-laplacian-spectrum",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-face-laplacian-spectrum"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7ca95a8f97fa",
+          "ts": "13b21d6e3835",
+          "lean": "d1beae0cb6ac",
+          "lean_statement": "7de247358c1f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "80e941a92ff82c650d7a0201082526ae3ef974f7",
+        "evidence": "Statement = lap2_symm, dual_min_poly, dual_min_poly_minimal (five omitted-factor products ≠0), trace_pow, multiplicities_unique over Q with p_k = 10,60,400,2800. Entry description of Δ2 matches lap2_eq (BringSpanningTreeCount). Context's passage to the spectrum uses spectral theorem + rational char poly, stated as standard, matching the Lean docstring/authorNote; matrix-tree cited.",
+        "notes": "Minor: proof says 'So the displayed polynomial is the minimal polynomial'; add 'since its five factors are distinct and irreducible over Q, any proper monic divisor divides one of the five shorter products'."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "7ca95a8f97fa",
+          "ts": "13b21d6e3835",
+          "lean": "d1beae0cb6ac",
+          "lean_statement": "7de247358c1f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "80e941a92ff82c650d7a0201082526ae3ef974f7",
+        "evidence": "Recomputed: char poly of Δ2 = x(x-10)(x-6)^5(x-4)^5(x²-10x+20)^6; tr Δ2^k = 24,120,720,4800,34560; p_k from recurrence p_{k+2}=10p_{k+1}-20p_k: 60,400,2800 (also direct). (1,5,5,1,6) satisfies all five equations (k=2: 80+180+100+360=720; k=3: 320+1080+1000+2400=4800; k=4: 1280+6480+10000+16800=34560), unique. 4^5 6^5 10 20^6/24 = 2^25 3^4 5^7."
+      }
+    ]
+  }
+}

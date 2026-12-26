@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-quadratic-action-pairings",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quadratic-action-pairings",
+  "kind": "proof",
+  "title": "Proof: the Taylor identity, polarization, and the degenerate co-pairing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-quadratic-action-pairings"
+  ],
+  "text": "quadratic-action-pairings-proof.md",
+  "provenance": "authored"
+}
