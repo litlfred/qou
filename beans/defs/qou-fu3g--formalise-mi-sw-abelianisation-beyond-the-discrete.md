@@ -8,7 +8,7 @@ tags:
     - lean
     - brings-surface
 created_at: 2026-12-11T21:23:02Z
-updated_at: 2026-12-26T22:00:26Z
+updated_at: 2026-12-26T22:37:37Z
 parent: qou-rtxm
 ---
 
@@ -51,3 +51,8 @@ This is the surface-ordered limit named above as open. Open: the jet prolongatio
 
 ## 2026-12-26 22:00Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+## 2026-12-26 22:38Z so(N) thread
+The jet prolongation step is proved in Lean along closed paths. On any plane curve away from its branch points, every classical jet level n ≥ 1 has trivial multiplicative integral, and the prolonged connection gives exp((∮ X dz) E₀). It waits on the owner's card; the patch is /mnt/project-files/jet-abelianisation/jet-abelianisation.patch. Still open: the Cartan hypothesis, which the conjecture assumes.

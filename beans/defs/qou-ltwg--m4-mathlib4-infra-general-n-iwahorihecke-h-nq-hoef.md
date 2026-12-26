@@ -1,8 +1,7 @@
 ---
 # qou-ltwg
-$schema: bean/1.0.0
 title: 'M4 [Mathlib4 Infra]: General-n Iwahori–Hecke H_n(q), Hoefsmit/Murphy Bases, Ocneanu Markov Trace & Macdonald/Plancherel'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -11,7 +10,7 @@ tags:
     - hecke-algebra
     - representation-theory
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-01T14:59:47Z
+updated_at: 2026-12-26T22:37:38Z
 parent: qou-dxbw
 ---
 
@@ -117,3 +116,8 @@ The build-plan tables above are stale (files moved, several axioms deleted). Liv
 - **This slice (PR 16052):** `LiftingDescent.DirectLimitAlgebra` now has an inhabitant (the Hecke tower).
 - **Still open:** `HasQPlancherelCLT` (Féray–Méliot). Its fields are now class data, so a trivial instance (constant f) would be vacuous; a real one needs the CLT. `trLim` faithfulness: see `HeckeColimitNotFaithful`. Uninhabited carriers `HoefsmitGen`, `HeckeMassElement`, `TopologicalMassDecomposition`, `Torsion.DirectLimitAlgebra` (BraneTower, gauge/Haar data) are model carriers, not Hecke infra.
 Status stays todo: the CLT item is real open mathematics.
+
+
+
+## 2026-12-26 22:38Z claimed
+Claimed by 'Prove so(N) and sp(N) braid relations' for what the last note leaves open, the q-Plancherel CLT (HasQPlancherelCLT, Féray–Méliot). Check qou-fm21, qou-fmn3 and qou-j7ef (completed) first for overlap.
