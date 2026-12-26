@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-levi-scaled-flip-not-hecke",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-levi-scaled-flip-not-hecke",
+  "kind": "proposition",
+  "title": "The aether's braiding does not make the Levi object a Hecke strand unless q squared is 1",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-colour-product-crossing-not-hecke",
+    "papers/quantum-observable-universe/blocks/def-flavoured-quantum-observable-universe"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-levi-scaled-flip-not-hecke"
+  ],
+  "tags": [
+    "colour",
+    "levi-object",
+    "hecke",
+    "jimbo-braiding"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourLeviA2.scaled_flip_not_hecke",
+  "text": "colour-levi-scaled-flip-not-hecke.md",
+  "provenance": "authored"
+}

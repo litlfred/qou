@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-stabilizer-action-dimension-count",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-stabilizer-action-dimension-count",
+  "kind": "proposition",
+  "title": "The colour stabiliser action class is a dimension count, and the tower's real colour triplet has no complex structure",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-sm-colour-stabilizer-action",
+    "papers/quantum-observable-universe/blocks/prop-octonion-colour-triplet-splitting"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-stabilizer-action-dimension-count"
+  ],
+  "tags": [
+    "colour",
+    "colour-bridge",
+    "dimension-count"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourBridgeObstructions.colourStabilizerAction_of_finrank_le",
+  "text": "colour-stabilizer-action-dimension-count.md",
+  "provenance": "authored"
+}

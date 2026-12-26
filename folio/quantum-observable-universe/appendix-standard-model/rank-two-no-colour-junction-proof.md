@@ -1,0 +1,1 @@
+Part 1: $w(s) = 2\#\{i : s_i = +\} - n$ (`weight_eq`), so $w(s) - n$ is even (`weight_parity`, `weight_odd_of_odd`, `weight_ne_zero_of_odd`). Part 2: $K$-invariance means $v_s (q^{w(s)} - 1) = 0$ for each $s$. Since $w(s) \ne 0$, $q^{w(s)} \ne 1$, and in a domain $v_s = 0$ (`no_K_invariant_odd_tensor`). Part 3 is $n = 3$ (`no_trivalent_vertex_rank_two`). $\square$

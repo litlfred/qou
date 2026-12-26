@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tetraplectic-su2-not-colour",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tetraplectic-su2-not-colour",
+  "kind": "proposition",
+  "title": "Three obstructions to reading the tetraplectic SU(2) as colour: a real triplet is self-conjugate, the block SU(2) is not normal, and S5 has trivial centre",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-sm-colour-stabilizer-action"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tetraplectic-su2-not-colour"
+  ],
+  "tags": [
+    "colour",
+    "tetraplectic",
+    "obstruction",
+    "bring"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourObstruction.real_rep_selfConjugate",
+  "text": "tetraplectic-su2-not-colour.md",
+  "provenance": "authored"
+}

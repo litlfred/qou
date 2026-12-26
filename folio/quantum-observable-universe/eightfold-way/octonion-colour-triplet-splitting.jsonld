@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-octonion-colour-triplet-splitting",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:octonion-colour-triplet-splitting",
+  "kind": "proposition",
+  "title": "The colour stabiliser of an imaginary octonion unit acts faithfully and complex-linearly on a six-dimensional triplet",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-octonion-algebra",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-octonion-colour-triplet-splitting"
+  ],
+  "tags": [
+    "colour",
+    "octonions",
+    "colour-triplet",
+    "su3"
+  ],
+  "leanRef": "qou:QOU.StandardModel.su3ToEndTriplet_injective",
+  "text": "octonion-colour-triplet-splitting.md",
+  "provenance": "authored"
+}
