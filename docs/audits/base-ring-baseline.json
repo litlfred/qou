@@ -1252,10 +1252,10 @@
    "field-class": 1
   },
   "QOU/Nuclear/A3AntiSelfAdjointLift.lean": {
-   "field-class": 8
+   "field-class": 2
   },
   "QOU/Nuclear/BirkhoffAmplitudeE.lean": {
-   "field-class": 7
+   "field-class": 2
   },
   "QOU/Nuclear/BlockChargeSectorTrace.lean": {
    "field-class": 1
@@ -1270,7 +1270,7 @@
    "field-class": 3
   },
   "QOU/Nuclear/ChargedCurrentChiralitySelection.lean": {
-   "field-class": 5
+   "field-class": 3
   },
   "QOU/Nuclear/CoefficientPurity.lean": {
    "field-class": 1
@@ -1297,7 +1297,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/DeltaLambdaBindingAssembly.lean": {
-   "field-class": 5
+   "field-class": 1
   },
   "QOU/Nuclear/DilogTheory.lean": {
    "field-class": 4
@@ -1312,7 +1312,7 @@
    "field-class": 2
   },
   "QOU/Nuclear/FiveTwoSumRuleIntegrand.lean": {
-   "field-class": 4
+   "field-class": 1
   },
   "QOU/Nuclear/FlavourWeightSplit.lean": {
    "field-class": 1

@@ -163,16 +163,13 @@ The route is still a dead end for the sum rule: it relates `Σ Li₂(yⱼ)` to a
 sum over a *different* algebraic set, giving one new equation and one new
 unknown. Proving where Landen lands is not proving that it helps. -/
 
-/-- **The Landen image of a 5₂ saddle root is a root of `z³ − z² + 1`.**
-
-From `y² = (1−y)³` one gets `z² = 1−y` and `z³ = −y` for `z = y/(y−1)`, whence
-`z³ = z² − 1`. -/
-theorem landen_image_cubic {R : Type*} [Field R] {y : R} (hy : y - 1 ≠ 0)
+/-- **The Landen image of a 5₂ saddle root is a root of `z³ − z² + 1`**, over any commutative
+ring with `y − 1` a unit and `z = y·(y−1)⁻¹`. -/
+theorem landen_image_cubicR {R : Type*} [CommRing R] {y : R} (hy : IsUnit (y - 1))
     (h : y ^ 2 = (1 - y) ^ 3) :
-    (y / (y - 1)) ^ 3 - (y / (y - 1)) ^ 2 + 1 = 0 := by
-  have e := mul_inv_cancel₀ hy
-  simp only [div_eq_mul_inv] at e ⊢
-  generalize (y - 1)⁻¹ = A at e ⊢
+    (y * Ring.inverse (y - 1)) ^ 3 - (y * Ring.inverse (y - 1)) ^ 2 + 1 = 0 := by
+  have e := Ring.mul_inverse_cancel _ hy
+  generalize Ring.inverse (y - 1) = A at e ⊢
   linear_combination (y * A - 1) * (A ^ 2 * h - (y - 1) * ((y - 1) * A + 1) * e) - y * e
 
 /-! ### The power sums are integers
@@ -260,21 +257,21 @@ theorem disc_eq_neg_23 {R : Type*} [CommRing R] {y₁ y₂ y₃ : R}
 identities were asserted in that proof's docstring; they are recorded here as
 lemmas in their own right, since they are what make the route checkable. -/
 
-/-- `z² = 1 − y` for `z = y/(y−1)`, given `y² = (1−y)³`. -/
-theorem landen_sq {R : Type*} [Field R] {y : R} (hy : y - 1 ≠ 0)
-    (h : y ^ 2 = (1 - y) ^ 3) : (y / (y - 1)) ^ 2 = 1 - y := by
-  have e := mul_inv_cancel₀ hy
-  simp only [div_eq_mul_inv] at e ⊢
-  generalize (y - 1)⁻¹ = A at e ⊢
+/-- `z² = 1 − y` for `z = y·(y−1)⁻¹`, over any commutative ring with `y − 1` a unit. -/
+theorem landen_sqR {R : Type*} [CommRing R] {y : R} (hy : IsUnit (y - 1))
+    (h : y ^ 2 = (1 - y) ^ 3) : (y * Ring.inverse (y - 1)) ^ 2 = 1 - y := by
+  have e := Ring.mul_inverse_cancel _ hy
+  generalize Ring.inverse (y - 1) = A at e ⊢
   linear_combination A ^ 2 * h - (y - 1) * ((y - 1) * A + 1) * e
 
-/-- `z³ = −y` for `z = y/(y−1)`, given `y² = (1−y)³`. -/
-theorem landen_cube {R : Type*} [Field R] {y : R} (hy : y - 1 ≠ 0)
-    (h : y ^ 2 = (1 - y) ^ 3) : (y / (y - 1)) ^ 3 = -y := by
-  have hsq := landen_sq hy h
-  have hsplit : (y / (y - 1)) ^ 3 = (y / (y - 1)) * (y / (y - 1)) ^ 2 := by ring
+/-- `z³ = −y` for `z = y·(y−1)⁻¹`, over any commutative ring with `y − 1` a unit. -/
+theorem landen_cubeR {R : Type*} [CommRing R] {y : R} (hy : IsUnit (y - 1))
+    (h : y ^ 2 = (1 - y) ^ 3) : (y * Ring.inverse (y - 1)) ^ 3 = -y := by
+  have hsq := landen_sqR hy h
+  have hsplit : (y * Ring.inverse (y - 1)) ^ 3
+      = (y * Ring.inverse (y - 1)) * (y * Ring.inverse (y - 1)) ^ 2 := by ring
   rw [hsplit, hsq]
-  linear_combination (-y) * mul_inv_cancel₀ hy
+  linear_combination (-y) * Ring.mul_inverse_cancel _ hy
 
 /-! ### The integrand is bounded: `|log P(z)/z| ≤ 4` on `(0,1]`
 
@@ -404,20 +401,22 @@ theorem fiveTwo_oneLoop_barOdd_factorization (ξ₀ : ℚ) :
   refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
   ring
 
-/-- Exact closed-form identity for the `n = 1` Masbaum cyclotomic-coefficient bar-asymmetry
-ratio `ρ₁(q) = O₁(q) / E₁(q)` of `5₂`: because
-`q⁴ + q² − q⁻² − q⁻⁴ = (q + q⁻¹)(q³ − q⁻³)` and
-`q⁴ + q² + q⁻² + q⁻⁴ = (q + q⁻¹)(q³ + q⁻³)`,
-the factor `q + q⁻¹` cancels identically, giving `ρ₁(q) = (q³ − q⁻³) / (q³ + q⁻³)`. -/
-theorem masbaum_c52_one_barOdd_ratio {F : Type*} [Field F] (q : F)
-    (hq : q ≠ 0) (hden : -((q ^ 4 + (q⁻¹) ^ 4) + (q ^ 2 + (q⁻¹) ^ 2)) ≠ 0)
-    (h3 : q ^ 3 + (q⁻¹) ^ 3 ≠ 0) :
-    (-((q ^ 4 - (q⁻¹) ^ 4) + (q ^ 2 - (q⁻¹) ^ 2))) /
-      (-((q ^ 4 + (q⁻¹) ^ 4) + (q ^ 2 + (q⁻¹) ^ 2)))
-      = (q ^ 3 - (q⁻¹) ^ 3) / (q ^ 3 + (q⁻¹) ^ 3) := by
-  rw [div_eq_div_iff hden h3]
-  have e := mul_inv_cancel₀ hq
-  · linear_combination (-2*q^2*q⁻¹^2*(q - q⁻¹)) * e
+/-- The `n = 1` Masbaum bar-asymmetry ratio of `5₂` over any commutative ring: with `q`, the
+denominator and `q³ + q⁻³` units (`q⁻¹ = Ring.inverse q`), the factor `q + q⁻¹` cancels. -/
+theorem masbaum_c52_one_barOdd_ratioR {F : Type*} [CommRing F] (q : F) (hq : IsUnit q)
+    (hden : IsUnit (-((q ^ 4 + (Ring.inverse q) ^ 4) + (q ^ 2 + (Ring.inverse q) ^ 2))))
+    (h3 : IsUnit (q ^ 3 + (Ring.inverse q) ^ 3)) :
+    (-((q ^ 4 - (Ring.inverse q) ^ 4) + (q ^ 2 - (Ring.inverse q) ^ 2))) *
+      Ring.inverse (-((q ^ 4 + (Ring.inverse q) ^ 4) + (q ^ 2 + (Ring.inverse q) ^ 2)))
+      = (q ^ 3 - (Ring.inverse q) ^ 3) * Ring.inverse (q ^ 3 + (Ring.inverse q) ^ 3) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have eD := Ring.mul_inverse_cancel _ hden
+  have eH := Ring.mul_inverse_cancel _ h3
+  generalize Ring.inverse q = Q at e eD eH ⊢
+  generalize Ring.inverse (-((q ^ 4 + Q ^ 4) + (q ^ 2 + Q ^ 2))) = iD at eD ⊢
+  generalize Ring.inverse (q ^ 3 + Q ^ 3) = iH at eH ⊢
+  linear_combination (-((-((q ^ 4 - Q ^ 4) + (q ^ 2 - Q ^ 2))) * iD)) * eH + (iD * iH * (-2 * q ^ 2 * Q ^ 2 * (q - Q))) * e
+    + ((q ^ 3 - Q ^ 3) * iH) * eD
 
 /-- Discriminant squareclass disjointness between the `5₂` quadratic resolvent `ℚ(√−23)` and
 the retired Alexander-layer field `ℚ(√−7)`: `(-23) · (-7) = 161` lies strictly between
@@ -433,5 +432,49 @@ theorem disc_neg23_neg7_not_int_sq (n : ℤ) : n ^ 2 ≠ (-23 : ℤ) * (-7 : ℤ
     · nlinarith
     · nlinarith
   · nlinarith
+
+/-! ### Field forms (corollaries of the ring forms above) -/
+
+section FieldForm
+
+variable {R : Type*} [Field R]
+
+/-- **The Landen image of a 5₂ saddle root is a root of `z³ − z² + 1`.**
+
+From `y² = (1−y)³` one gets `z² = 1−y` and `z³ = −y` for `z = y/(y−1)`, whence
+`z³ = z² − 1`. -/
+theorem landen_image_cubic {y : R} (hy : y - 1 ≠ 0)
+    (h : y ^ 2 = (1 - y) ^ 3) :
+    (y / (y - 1)) ^ 3 - (y / (y - 1)) ^ 2 + 1 = 0 := by
+  simpa only [div_eq_mul_inv, Ring.inverse_eq_inv'] using
+    landen_image_cubicR (isUnit_iff_ne_zero.mpr hy) h
+
+/-- `z² = 1 − y` for `z = y/(y−1)`, given `y² = (1−y)³`. -/
+theorem landen_sq {y : R} (hy : y - 1 ≠ 0)
+    (h : y ^ 2 = (1 - y) ^ 3) : (y / (y - 1)) ^ 2 = 1 - y := by
+  simpa only [div_eq_mul_inv, Ring.inverse_eq_inv'] using landen_sqR (isUnit_iff_ne_zero.mpr hy) h
+
+/-- `z³ = −y` for `z = y/(y−1)`, given `y² = (1−y)³`. -/
+theorem landen_cube {y : R} (hy : y - 1 ≠ 0)
+    (h : y ^ 2 = (1 - y) ^ 3) : (y / (y - 1)) ^ 3 = -y := by
+  simpa only [div_eq_mul_inv, Ring.inverse_eq_inv'] using landen_cubeR (isUnit_iff_ne_zero.mpr hy) h
+
+/-- Exact closed-form identity for the `n = 1` Masbaum cyclotomic-coefficient bar-asymmetry
+ratio `ρ₁(q) = O₁(q) / E₁(q)` of `5₂`: because
+`q⁴ + q² − q⁻² − q⁻⁴ = (q + q⁻¹)(q³ − q⁻³)` and
+`q⁴ + q² + q⁻² + q⁻⁴ = (q + q⁻¹)(q³ + q⁻³)`,
+the factor `q + q⁻¹` cancels identically, giving `ρ₁(q) = (q³ − q⁻³) / (q³ + q⁻³)`. -/
+theorem masbaum_c52_one_barOdd_ratio (q : R)
+    (hq : q ≠ 0) (hden : -((q ^ 4 + (q⁻¹) ^ 4) + (q ^ 2 + (q⁻¹) ^ 2)) ≠ 0)
+    (h3 : q ^ 3 + (q⁻¹) ^ 3 ≠ 0) :
+    (-((q ^ 4 - (q⁻¹) ^ 4) + (q ^ 2 - (q⁻¹) ^ 2))) /
+      (-((q ^ 4 + (q⁻¹) ^ 4) + (q ^ 2 + (q⁻¹) ^ 2)))
+      = (q ^ 3 - (q⁻¹) ^ 3) / (q ^ 3 + (q⁻¹) ^ 3) := by
+  simpa only [div_eq_mul_inv, Ring.inverse_eq_inv'] using
+    masbaum_c52_one_barOdd_ratioR q (isUnit_iff_ne_zero.mpr hq)
+      (isUnit_iff_ne_zero.mpr (by simpa only [Ring.inverse_eq_inv'] using hden))
+      (isUnit_iff_ne_zero.mpr (by simpa only [Ring.inverse_eq_inv'] using h3))
+
+end FieldForm
 
 end FiveTwo
