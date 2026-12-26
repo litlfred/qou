@@ -2,13 +2,13 @@
 # qou-odi6
 $schema: bean/1.0.0
 title: 'SM gap: instance of EWHiggsTorusLinkTriplet, and the weak carrier reading T(2,4) versus T(3,5) (ledger C6)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:32Z
-updated_at: 2026-12-22T16:47:02Z
+updated_at: 2026-12-26T11:40:00Z
 parent: qou-4iop
 ---
 
@@ -50,3 +50,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** a derivation of the genus budget (genera 1..m totalling 6) and of the sector assignment C_sector.
+
+## 2026-12-26T11:40Z claim (thread "Derive electroweak hypercharge and Higgs", branch claude/odi6-triplet-instance-2026-12-26)
+Attack: derive the genus budget and C_sector from the 12-20 N12 restatement (unique maximiser of the even-twist trace) and Euler additivity on Bring, then build an instance of EWHiggsTorusLinkTriplet, or name the exact residual premise.
