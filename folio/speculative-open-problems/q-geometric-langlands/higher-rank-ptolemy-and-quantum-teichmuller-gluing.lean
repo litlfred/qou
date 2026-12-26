@@ -340,6 +340,14 @@ def subdiagShiftMat3 (R : Type*) [CommRing R] : Matrix (Fin 3) (Fin 3) R :=
     | ⟨2, _⟩, ⟨1, _⟩ => 1
     | _, _ => 0
 
+private theorem gradedDiagMat3_apply (R : Type*) [CommRing R] (q : Rˣ) (i j : Fin 3) :
+    gradedDiagMat3 R q i j = if i = j then (q : R) ^ (2 * (i : ℕ)) else 0 := by
+  fin_cases i <;> fin_cases j <;> simp [gradedDiagMat3] <;> rfl
+
+private theorem subdiagShiftMat3_apply (R : Type*) [CommRing R] (i j : Fin 3) :
+    subdiagShiftMat3 R i j = if (i : ℕ) = (j : ℕ) + 1 then 1 else 0 := by
+  fin_cases i <;> fin_cases j <;> simp [subdiagShiftMat3] <;> rfl
+
 private theorem sum_fin3 {M : Type*} [AddCommMonoid M] (f : Fin 3 → M) :
     (∑ k : Fin 3, f k) = f 0 + f 1 + f 2 := by
   have huniv : (Finset.univ : Finset (Fin 3)) = {0, 1, 2} := by decide
@@ -356,7 +364,7 @@ def gradedShiftWeylPair3 (R : Type*) [CommRing R] (q : Rˣ) :
   weyl := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      (simp [Matrix.mul_apply, sum_fin3, gradedDiagMat3, subdiagShiftMat3]; try ring)
+      (simp [Matrix.mul_apply, sum_fin3, gradedDiagMat3_apply, subdiagShiftMat3_apply]; try ring)
 
 end ExplicitRankThreeMatrixRealizations
 
