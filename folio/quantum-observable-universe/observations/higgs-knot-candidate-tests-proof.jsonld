@@ -12,7 +12,7 @@
   ],
   "label": "prf:higgs-knot-candidate-tests",
   "kind": "proof",
-  "title": "Proof that the two Higgs knot tests point in opposite directions",
+  "title": "Proof of the Higgs knot word tests",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-higgs-knot-candidate-tests"
   ],

@@ -12,7 +12,7 @@
   ],
   "label": "prop:higgs-knot-candidate-tests",
   "kind": "proposition",
-  "title": "Two structural tests of the Higgs knot readings point in opposite directions, and the literal S5 test excludes both",
+  "title": "Self-conjugacy and component count cannot both hold for one Higgs boson word, and the literal S5 test excludes both candidate words",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-higgs-t28",
     "papers/quantum-observable-universe/blocks/def-antiparticle",
