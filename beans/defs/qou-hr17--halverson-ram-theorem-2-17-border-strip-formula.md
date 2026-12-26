@@ -29,3 +29,17 @@ The formula was checked with exact rational numbers on 10 skew shapes and `k = 0
 ## Proved, 2026-12-26
 
 Issue 20232. Head 905eb1b87211a075dfab94a6e4d8a9d2e114aabc on top of qou-hr15; bundle `round5/bundles/halverson-ram-217.bundle`. In `BraidKnotOctonion/ArikiKoike/SkewDeltaFormula.lean`: `halverson_ram_theorem_2_17_block` is part (a), `halverson_ram_theorem_2_17_zero` and `halverson_ram_theorem_2_17_pos` are part (b). Every commutative ring with `Sep`; every `k`, not only `k < r`; components are the connected components of the graph of boxes that share an edge. The source proves this through planar posets (Section 4); here the sum over the fillings is a product over the boxes (`sum_wt`). 818 theorems scanned, standard axioms only.
+
+## Second reading, 2026-12-26, by "Prove cited formal-group results in Lean"
+
+Read at head 905eb1b87211a075dfab94a6e4d8a9d2e114aabc against arXiv math/9511222, pages 6 and 7. **The three statements agree with Theorem 2.17.** Signed.
+
+- `_block` is (a): not a broken border strip means that a `2 × 2` block occurs (`HasBlock`). `_zero` and `_pos` are the two formulas of (b), with the same signs, `(q - q⁻¹)^(cc-1)` for `k = 0` and `(-q + q⁻¹)^(cc-1)` for `k > 0`.
+- `sharp`, `dull`: no box above and none to the left; a box above, a box to the left and none to the north-west. `HasUp` and `HasLeft` ask for row or column at least 1, so the truncated subtraction does no harm.
+- `boxGraph`: edges between boxes that share a side, in one component of the `r`-partition; its connected components are CC. `strip` is the set of boxes of one, and `stripProd` counts its distinct columns and rows. Both counts are at least 1, so `- 1` is not truncated.
+- `efun` is `e_m` over the subsets of `m` elements, `hfun` is `h_n` over the multisets of `n` elements, and the `if` puts `h` of negative degree to zero.
+- By hand: one box gives `ct^k`; two boxes in a row give `q ct^k`; two separate boxes `a`, `b` give `q - q⁻¹`, `0`, `-(q - q⁻¹) ab` for `k = 0, 1, 2`. The formulas give the same.
+- More general than the source: every commutative ring with `Sep q u n` and at most `n + 1` boxes in `t`, and every `k`. The shape must be nonempty in (b): for the empty shape the source's exponent `cc - 1` is `-1`, so nothing is lost.
+- Compiled here with `-DautoImplicit=false`: `CompleteHomogeneousSum`, `SkewResidues`, `BorderStrips`, `SkewDeltaFormula` and what they import. 708 theorems use only propext, Classical.choice and Quot.sound. The ratchets were not run here.
+
+The head contains the corrected order of (2.9) for Theorem 2.15 (qou-hr15).
