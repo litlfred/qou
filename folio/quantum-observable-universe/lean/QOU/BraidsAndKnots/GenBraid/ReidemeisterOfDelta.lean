@@ -108,9 +108,11 @@ theorem markovEquiv_toArtin {a b : AnyBraid} (h : QOU.LinkCarrier.MarkovEquiv a 
     | conj m g b =>
       show QOU.MathlibExt.MarkovMoves.MarkovEquiv artinBraidTower
         ⟨m, toArtin m (g * b * g⁻¹)⟩ ⟨m, toArtin m b⟩
-      convert Relation.EqvGen.rel _ _
+      have h := Relation.EqvGen.rel _ _
         (Move.conj (T := artinBraidTower) m (toArtin m g) (toArtin m b * (toArtin m g)⁻¹))
-        using 3 <;> simp [mul_assoc]
+      rw [QOU.MathlibExt.MarkovMoves.MarkovEquiv]
+      simp only [map_mul, map_inv, mul_assoc, inv_mul_cancel, mul_one] at h ⊢
+      exact h
     | stabPos m b =>
       show QOU.MathlibExt.MarkovMoves.MarkovEquiv artinBraidTower
         ⟨m + 1, toArtin (m + 1) (stab m b * σlast m)⟩ ⟨m, toArtin m b⟩

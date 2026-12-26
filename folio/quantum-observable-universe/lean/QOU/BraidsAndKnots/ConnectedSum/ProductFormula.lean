@@ -52,7 +52,7 @@ lemma left_ofWord {m k : ℕ} (L : List (Fin m × Bool)) :
     FreeGroup.ext_hom _ _ fun i => by
       simpa [σ, PresentedGroup.of] using left_σ m k i
   have e := DFunLike.congr_fun h (FreeGroup.mk L)
-  simpa [FreeGroup.map.mk] using e
+  exact e
 
 lemma right_ofWord {m k : ℕ} (L : List (Fin k × Bool)) :
     right m k (ofWord L) = ofWord (L.map fun x => (x.1.natAdd m, x.2)) := by
@@ -61,7 +61,7 @@ lemma right_ofWord {m k : ℕ} (L : List (Fin k × Bool)) :
     FreeGroup.ext_hom _ _ fun i => by
       simpa [σ, PresentedGroup.of] using right_σ m k i
   have e := DFunLike.congr_fun h (FreeGroup.mk L)
-  simpa [FreeGroup.map.mk] using e
+  exact e
 
 /-- **The split word is a word for the split braid.** -/
 lemma splitWord_toBraidWord {m k : ℕ} (L : List (Fin m × Bool)) (L' : List (Fin k × Bool)) :
@@ -154,8 +154,8 @@ theorem linkJones_connectedSum {L L₁ L₂ : PolygonalLink ℝ (Fin 3 → ℝ)}
     (h : IsConnectedSum L L₁ L₂) (h0 : 0 < L.k) (h1 : 0 < L₁.k) (h2 : 0 < L₂.k) :
     linkJones q qi zinv hqi hz ⟨⟦L⟧, h0⟩ =
       linkJones q qi zinv hqi hz ⟨⟦L₁⟧, h1⟩ * linkJones q qi zinv hqi hz ⟨⟦L₂⟧, h2⟩ := by
-  rw [linkJones, linkHomfly_connectedSum q qi zinv hqi hz h h0 h1 h2, _root_.map_mul]
-  rfl
+  simp only [linkJones]
+  rw [linkHomfly_connectedSum q qi zinv hqi hz h h0 h1 h2, _root_.map_mul]
 
 /-- **The HOMFLY-PT and the Jones polynomial multiply under connected sum**, and so does the
 writhe-normalised Markov trace on braids split along one shared strand

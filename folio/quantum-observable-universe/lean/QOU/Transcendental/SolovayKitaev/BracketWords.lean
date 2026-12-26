@@ -9,6 +9,8 @@ Archimedean step: T3 `exists_short_words_of_brackets`
 
 namespace QOU.InformationTheory
 
+open scoped commutatorElement
+
 variable {𝓡 : Type*} [CStarAlgebra 𝓡] [Nontrivial 𝓡] [FiniteDimensional ℝ 𝓡]
 
 /-- **Solovay–Kitaev for a perfect closed subgroup.** Let `K` be the closure of a subgroup `K₀` of the
