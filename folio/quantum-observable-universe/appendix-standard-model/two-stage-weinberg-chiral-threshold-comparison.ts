@@ -7,6 +7,7 @@ export default remark({
   interprets: "thm:two-stage-weinberg-chiral-threshold-rg",
   uses: [
     "thm:two-stage-weinberg-chiral-threshold-rg",
+    "ident:two-stage-weinberg-chiral-threshold-rg",
     "prop:magnetic-axial-joint-closure",
     "conj:weinberg-angle-categorical",
   ],

@@ -5,7 +5,7 @@ export default identification({
   title:
     "Two-stage Left--Right braided parity threshold identification $(M_R(q_0), M_U(q_0))$ and fixed-$\\mathcal{F}t$ bottle-vs-beam free-neutron lifetime $\\tau_n^\\star(q_0)$ assignment",
   lean: {
-    ref: "qou:QOU.StandardModel.TwoStageWeinbergThresholdRG.TwoStageWeinbergThresholdRGClass",
+    ref: "qou:QOU.StandardModel.TwoStageWeinbergThreeStageRG.ThreeStageWeinbergThresholdRGClass",
   },
   uses: [
     "prop:btest-weinberg-unification-scale-free",
@@ -56,6 +56,12 @@ export default identification({
       date: "2026-12-26",
       body:
         "Owner tap (Carl, 2026-12-26 21:41:59Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQMLfpqu8mWkiRDD9891qEM2F), verbatim option \"Recompute with three stages\" on \"Fix the two-stage Weinberg blocks that run two Higgs doublets down to M_Z how?\"; consequence text: \"Run two doublets only above M_H₂ and one below; the headline sin²θ_W and α_s from that run get a new preregistered witness, and the numbers move.\" Preregistration computations/standard_model/PREREGISTRATION_weinberg_three_stage_kH2.md; producer weinberg_two_stage_chiral_threshold_probe.py --stages 3; witness computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json (key triplet_seesaw_three_stage_kH2); Lean QOU/StandardModel/TwoStageWeinbergThreeStageRG.lean (three_stage_coupling_triangle_shift_law, three_stage_triangle_two_doublets_above_MH2, three_stage_vs_two_stage_triangle_shift). M_H2 = M_Z(q0^2-1)^{-2} ≈ 1690.98 GeV is the SELECTED rung k_H = 2. The two-stage witness is kept as the k_H = 0 configuration (N_H = 2 down to M_Z). Old wording of item 1: \"while infrared running from $M_R(q)$ to $M_Z(q)$ carries the two-channel $(2,1)$-hook Higgs doublet ($N_H = 2$), shifting the minimal-SM coupling triangle by ... - 1320(N_H - 1)t_{IR} < 0\". Old numbers (two-stage, N_H = 2 to M_Z, key triplet_seesaw_NH2_k14_to_Lambda_EWB): one-loop sin^2 theta_W(M_Z) 0.231142 (-0.0336%), two-loop LL alpha_s(M_Z) 0.11617 (-1.55%); span 0.2249-0.2444 over the 16 rows with N_{H,IR} = 2 of 96. New (three-stage): 0.230992 (-0.0988%), 0.11540 (-2.20%); span 0.2247-0.2443 over the 16 triplet-seesaw rows of 48.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body:
+        "QA fix after the independent review of PR 20190 (narrative-Lean disagreement on item 1): lean.ref moved from the two-stage class `TwoStageWeinbergThresholdRGClass` (one infrared stage) to the three-stage zero-instance class `QOU.StandardModel.TwoStageWeinbergThreeStageRG.ThreeStageWeinbergThresholdRGClass` (UV Left-Right on [M_R, M_U], N_H,mid on [M_H2, M_R], N_H,IR on [M_Z, M_H2]). Consequences `threeStageWeinbergThresholdRG_consequences` (GQW identity, triangle law, 218 invA3 relation, neutron-rate relation) and `threeStageWeinbergThresholdRG_two_doublets_above_MH2` (Higgs term -1320 t_mid, via `three_stage_triangle_two_doublets_above_MH2`); non-vacuity `threeStageWeinbergThresholdRG_consistent` over ℤ. The two-stage class is unchanged and is the k_H = 0 configuration.",
     },
   ],
 });
