@@ -22,7 +22,7 @@
     "brings-surface",
     "s5-symmetry"
   ],
-  "leanRef": "qou:QOU.MassTheory.brings_riemann_hurwitz",
+  "leanRef": "qou:QOU.MassTheory.brings_riemann_hurwitz_explicit",
   "text": "brings-riemann-hurwitz.md",
   "provenance": "authored"
 }
