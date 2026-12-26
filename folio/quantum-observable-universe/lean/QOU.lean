@@ -5042,7 +5042,6 @@ import QOU.StandardModel.FeynmanPathIntegrals
 import QOU.StandardModel.FlavourMuTauStructural
 import QOU.StandardModel.FlavourResidualS4Patterns
 import QOU.StandardModel.FormLadderAnchorDominance
-import QOU.StandardModel.FormLadderAnchorDominanceChecks
 import QOU.StandardModel.FortyFourDecadeScaleSpanningClosureCapstone
 import QOU.StandardModel.FramedBraidRibbonTwistHypercharge
 import QOU.StandardModel.FramingIsAChoice
