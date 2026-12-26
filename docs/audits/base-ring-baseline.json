@@ -867,7 +867,7 @@
    "field-class": 2
   },
   "QOU/Confinement/YukawaVacuumPairing.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Confinement/atomic_nf_witness.lean": {
    "field-class": 1
@@ -1428,7 +1428,7 @@
    "field-class": 1
   },
   "QOU/StandardModel/ElectroweakVevGaps.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "QOU/StandardModel/HopfFramingAndHirzebruchDefect.lean": {
    "field-class": 1
