@@ -240,7 +240,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json", "§3.1a, §3.4a, §4 (zero-fit Bring-curve CKM CP & Unitarity Triangle |V_td/V_ts| +0.01 sigma, |V_td| +0.08 sigma, |V_cb| +0.48 sigma, J_CP -0.86 sigma, gamma -0.50 sigma, alpha_UT -0.32 sigma, & heavy-quark 2-loop GBGS m_t^pole -0.195 sigma / m_c(m_c) +0.589 sigma F11 bridge, selected = none, conditional)"),
     ("computations/standard_model/nucleon-cloudy-bag-radii.witness.json", "§3.3a, §4 (zero-fit Cloudy Bag nucleon axial & EM radii: r_A 0.66611 fm +0.008 sigma, M_A 1026.19 MeV +0.009 sigma, r_M^p 0.84983 fm -0.045 sigma, r_E^p & <r_E^2>_n enclosing CODATA/PDG, selected = none, conditional)"),
     ("computations/standard_model/electroweak-f6-f7-running-bridge.witness.json", "§3.3a, §4 (zero-fit two-stage custodial LR running F6 across 4 scalar cells & Bloch-B_3 Form C 1/alpha F7 15.15x collapse -2.383 sigma -> -0.157 sigma, selected = none, conditional)"),
-    ("computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json", "§3.1a, §4 (2-loop ACFW M_W vs Plancherel torus-link, uses measured PDG M_Z and m_tau (F22 External input), 1.2 ppm coincidence & 2L EW + 3L QCD Z-boson widths Gamma_Z -0.61 sigma, Gamma_ll -0.03 sigma, R_l -0.96 sigma, selected = none, conditional)"),
+    ("computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json", "§3.1a, §4 (2-loop ACFW M_W vs Plancherel torus-link, uses the paper's two-stage M_Z (conditional on conj:wz-carrier-fibre-surface-mass) and QOU m_tau; running m_b, m_c typed in, 1.2 ppm coincidence & 2L EW + 3L QCD Z-boson widths Gamma_Z -0.61 sigma, Gamma_ll -0.03 sigma, R_l -0.96 sigma, selected = none, conditional)"),
     ("computations/standard_model/lepton-gminus2-and-top-width-bridge.witness.json", "§3.3a, §4 (zero-fit 5-loop QED + 1L EW electron g-2 a_e -0.564 sigma / -0.063 ppb vs Fan 2023, muon a_mu^EW -0.007 sigma, & NNLO top width Gamma_t -0.18 sigma, selected = none, conditional)"),
     ("computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json", "§3.3a, §4 (zero-fit custodial G_F muon lifetime tau_mu +0.054 sigma / +54 ppb, 4L tau_tau +0.32 sigma, weak running sin^2 theta_W(0) +0.10 sigma, & proton weak charge Q_W(p) -0.19 sigma, selected = none, conditional)"),
     ("computations/standard_model/bound-state-qed-positronium-lamb-bridge.witness.json", "§3.3a, §4 (zero-fit Cloudy Bag muonic-H Lamb shift strictly enclosing CREMA -0.0024%, electronic-H Lamb shift +0.00055 sigma, & positronium o-Ps -0.218 sigma / p-Ps, selected = none, conditional)"),
@@ -279,7 +279,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/dis-sum-rules-and-crewther-bridge.witness.json", "§3.3a, §4 (zero-fit DIS Bjorken & Gross-Llewellyn-Smith sum rules all 8 within <0.71 sigma & exact 4-loop Crewther relation to 2.86e-101, selected = none, conditional)"),
     ("computations/standard_model/mucap-and-radiative-neutron-decay-bridge.witness.json", "§3.4a, §4 (zero-fit MuCap singlet capture rate Lambda_S = 712.714 s^-1 -0.390 sigma & RDK-II radiative neutron decay 486.32x collapse, selected = none, conditional)"),
     ("computations/standard_model/doubly-heavy-baryons-bc-tetraquarks-bridge.witness.json", "§3.1a, §4 (zero-fit doubly-heavy baryons Xi_cc++ -0.69%, Xi_bb +0.36 sigma, B_c+ -0.54%, T_cc+ +0.18%, & T_bb- -212.83 MeV +0.18 sigma, selected = none, conditional)"),
-    ("computations/standard_model/cosmology-relic-neutrino-and-recombination-bridge.witness.json", "§3.1a, §4 (zero-fit primordial cosmology sound horizon r_s(z_*) = 144.402 Mpc -0.11 sigma, r_s(z_d) = 147.060 Mpc -0.12 sigma, 100 theta_* = 1.040760 -0.032%, & Omega_nu h^2, selected = F2, F3, conditional)"),
+    ("computations/standard_model/cosmology-relic-neutrino-and-recombination-bridge.witness.json", "§3.1a, §4 (zero-fit primordial cosmology sound horizon r_s(z_*) = 144.403 Mpc -0.10 sigma, r_s(z_d) = 147.061 Mpc -0.11 sigma, 100 theta_* = 1.040444 -2.15 sigma, & Omega_nu h^2, selected = F2, F3, conditional)"),
     ("computations/standard_model/hadronic-tau-decay-rtau-bridge.witness.json", "§3.3a, §4 (zero-fit hadronic tau decay R_tau = 3.6326 -0.35 sigma, strange R_{tau,S} +0.01/+0.09 sigma, B_e +0.70 sigma, & N_c = 1 excluded -303 sigma, selected = none, conditional)"),
     ("computations/standard_model/quarkonium-radiative-leptonic-decays-bridge.witness.json", "§3.1a, §4 (zero-fit heavy quarkonium OZI Upsilon(1S) -0.35 sigma, Gamma_tot(Upsilon) = 55.66 keV +1.31 sigma, & eta_b -> gamma gamma = 0.5035 keV, selected = none, conditional)"),
     ("computations/standard_model/neutron-beta-correlations-and-fierz-bridge.witness.json", "§3.4a, §4 (zero-fit neutron beta correlations a_0 +0.76 sigma, C_0 -0.76 sigma, exact Mostovoi 0, & Gluck x_C 496.77x collapse, selected = none, conditional)"),
@@ -322,13 +322,13 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/pion-kaon-form-factors-and-amu-hvp-pipi-bridge.witness.json", "§3.1a, §4 (zero-fit pion/kaon VMD charge radii bracketing PDG & Gounaris-Sakurai 2-pion HVP a_mu^{pi pi} within 2.05% of PDG-GS, selected = none, conditional)"),
     ("computations/standard_model/pseudoscalar-hlbl-and-muon-g2-bridge.witness.json", "§3.1a, §4 (zero-fit Knecht-Nyffeler pseudoscalar HLbL pi0/eta/eta' sum -0.64 sigma vs WP20 & -0.041 sigma vs total HLbL with exact N_c^2 = 9 amplification, selected = none, conditional)"),
     ("computations/standard_model/qed-crossing-bhabha-moller-and-annihilation-bridge.witness.json", "§3.3a, §4 (zero-fit QED s-u crossing Bhabha/Moller/annihilation exact 36:9:4:1 90-deg ratio to 0e-119 across LEP-2 energies, selected = none, conditional)"),
-    ("computations/standard_model/qou-parameter-economy-and-falsification-ledger.witness.json", "§3.1a, §4 (zero-fit Parameter-Economy >22x overdetermination & Top-12 experimental falsification ledger cross-auditing 15/15 witnesses / 161/161 assertions, selected = none, conditional)"),
+    ("computations/standard_model/qou-parameter-economy-and-falsification-ledger.witness.json", "§3.1a, §4 (zero-fit Parameter-Economy >22x overdetermination & Top-12 experimental falsification ledger: 11/12 tests pass, the neutrino mass sum fails; cross-auditing 15/15 witnesses, selected = none, conditional)"),
     ("computations/standard_model/quantum-hall-josephson-and-impedance-bridge.witness.json", "§3.3a, §4 (zero-fit SI-2019 metrology triangle closure 0e-109, Form C vacuum impedance Z_0 = 376.730313421 Ohm +0.145 sigma / +0.023 ppb, & Jain FQHE plateaus, selected = none, conditional)"),
     ("computations/standard_model/radiative-pion-decay-and-michel-parameters-bridge.witness.json", "§3.4a, §4 (zero-fit radiative pion decay F_V +0.12 sigma vs PIBETA, exact WSR/KSRF gamma = F_A/F_V = 1/2, & Michel parameter custodial W_R decoupling, selected = none, conditional)"),
     ("computations/standard_model/rare-bs-mumu-and-b-to-xs-gamma-fcnc-bridge.witness.json", "§3.1a, §4 (zero-fit rare B_s -> mu+mu- +0.81 sigma vs HFLAV, NLO B -> X_s gamma -0.22 sigma vs -12.3 sigma bare EW, & 212.1x tau/mu LFU ratio, selected = none, conditional)"),
     ("computations/standard_model/rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json", "§3.1a, §4 (rare kaon golden modes normalised by measured K_l3 via MS07 kappa (F23 External input), K+ -> pi+ nu nubar 7.46e-11 -1.85 sigma vs NA62-24, K_L -> pi0 nu nubar 2.73e-11, & exact Grossman-Nir R_GN = 4.326, selected = none, conditional)"),
     ("computations/standard_model/stellar-fusion-gamow-peak-and-hoyle-bridge.witness.json", "§3.3a, §4 (zero-fit solar pp/CNO Gamow peaks, Borexino pp-neutrino flux -0.29 sigma, & triple-alpha Hoyle state temperature sensitivity, selected = none, conditional)"),
-    ("computations/standard_model/thermal-freeze-out-and-strong-cp-cosmology-bridge.witness.json", "§3.1a, §4 (zero-fit Cowsik-McClelland 188x NO neutrino closure deficit, thermal WIMP freeze-out Lee-Weinberg scale, & tree-level strong-CP theta_bar = 0 cosmology, selected = F2, F3, conditional)"),
+    ("computations/standard_model/thermal-freeze-out-and-strong-cp-cosmology-bridge.witness.json", "§3.1a, §4 (zero-fit Cowsik-McClelland 234x NO neutrino closure deficit, thermal WIMP freeze-out Lee-Weinberg scale, & tree-level strong-CP theta_bar = 0 cosmology, selected = F2, F3, conditional)"),
     ("computations/standard_model/top-helicity-and-w-boson-decays-bridge.witness.json", "§3.1a, §4 (zero-fit NNLO top W-helicity fractions F_0 -0.35 sigma / F_L -0.43 sigma vs ATLAS+CMS & 4L QCD W-boson hadronic BR = 67.52% excluding N_c = 1, selected = none, conditional)"),
     ("computations/standard_model/vector-meson-leptonic-radiative-and-ksrf-bridge.witness.json", "§3.1a, §4 (zero-fit KSRF Gamma(rho -> pi pi) = 145.15 MeV, Sakurai Gamma(rho0 -> e+e-) = 6.88 keV, heavy-quarkonium 4:1 charge ratio, & GMO omega-phi mixing 4.55 deg, selected = none, conditional)"),
     ("computations/standard_model/zpole-asymmetries-sin2theta-eff-bridge.witness.json", "§3.1a, §4 (zero-fit 2-loop LEP/SLD Z-pole sin^2 theta_eff^l = 0.231543 +0.079 sigma vs world average & Zbb vertex shift, selected = none, conditional)"),
@@ -1142,7 +1142,8 @@ def _shifted_consumer_rows(root: Path) -> tuple[list[str], list[str]]:
 
 
 def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[str, Any]], ef: dict[str, Any],
-                                q_sc: mpf, o: mpf, gl_rel: str, es_rows: dict[str, Any]) -> str:
+                                q_sc: mpf, o: mpf, gl_rel: str, es_rows: dict[str, Any],
+                                beta3d: dict[str, mpf] | None = None) -> str:
     """Section 1c: two prediction columns (Derived, Conditional) beside the observational target error."""
     rid_of = {"m_e_MeV": "m_e", "m_mu_MeV": "m_mu", "m_p_MeV": "m_p", "m_n_MeV": "m_n", "delta_m_np_MeV": "delta_m_np",
               "m_pi_pm_MeV": "m_pi", "mk_over_mpi": "mk_over_mpi", "m_k_pm_MeV": "m_k",
@@ -1163,6 +1164,12 @@ def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[
         x = obs[key]
         fl = relfloor(x)
         rid = rid_of.get(key)
+        # The six composite emitters are scored on the binding difference
+        # Q = B(daughter) - B(parent) + m_n - m_p - m_e (owner card 2026-12-26, "Score Q from binding"),
+        # the same production value Table 3.4a shows; the bare skein value is a recorded negative
+        # (PR 19976) and is not scored here.
+        if beta3d and key in beta3d:
+            rid = "beta_3d_sylvester_rows"
         er = es_rows.get(rid, {}) if rid else {}
         st = er.get("status", "Unclassified")
         if st == "Derived":
@@ -1175,7 +1182,10 @@ def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[
         if x.get("is_calibration_pin"):
             cell_d, cell_c = "input", "input"
         else:
-            e = abs(_m(x["rel_ppb"])) / TEN_9
+            if beta3d and key in beta3d:
+                e = abs(beta3d[key] - _m(x["exp"])) / abs(_m(x["exp"]))
+            else:
+                e = abs(_m(x["rel_ppb"])) / TEN_9
             val = f"`{_fmt_rel_human(e, signed=False)}`"
             cell_d, cell_c = "—", "—"
             if st == "Derived":
@@ -2920,7 +2930,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{_fmt_rel_human((_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_GeV']) - mpf('2.4955')) / mpf('2.4955'))}`** ($\\Gamma_Z$) | "
             f"`{_fmt_ppq((_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_GeV']) - mpf('2.4955')) / mpf('2.4955'))}` | "
             f"**`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_pull_sigma']), 2, signed=True)}σ`** ($\\Gamma_Z$); **`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_pull_sigma']), 3, signed=True)}σ`** ($\\Gamma_{{\\ell\\ell}}$) | No | "
-            f"**[Conditional]({gl_rel})** (uses measured PDG $M_Z$ and $m_\\tau$ (row F22, External input), `selected = none`, `QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge`, [witness](computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json)): "
+            f"**[Conditional]({gl_rel})** (uses the paper's two-stage $M_Z$, conditional on `conj:wz-carrier-fibre-surface-mass`, and QOU $m_\\tau$; running $m_b$, $m_c$ typed in, `selected = none`, `QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge`, [witness](computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json)): "
             f"Plancherel torus-link $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_torus_link_GeV']), 4)}\\;\\mathrm{{GeV}}$ (`{_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_pull_sigma_vs_PDG']), 2, signed=True)}σ` PDG) agrees with analytical Sirlin+SVZ-VMD $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_1L_sirlin_ms80_qcd_GeV']), 4)}\\;\\mathrm{{GeV}}$ to **`{_fmt_fixed(abs(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_minus_sirlin1L_MeV'])), 2)} MeV`** (both anchored on the measured PDG $M_Z$, F22 External input); "
             f"2L EW + 3L QCD yields $\\Gamma_Z$ **`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_pull_sigma']), 2, signed=True)}σ`**, "
             f"$\\Gamma_{{\\ell\\ell}} = {_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_MeV']), 3)}\\;\\mathrm{{MeV}}$ (**`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_pull_sigma']), 3, signed=True)}σ`**), "
@@ -3086,7 +3096,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = F2, F3`, `QOU.StandardModel.CosmologyRelicNeutrinoAndRecombinationBridge`, [witness](computations/standard_model/cosmology-relic-neutrino-and-recombination-bridge.witness.json)): "
             f"Peebles recombination from QOU $\\alpha, m_e, m_p, Y_p, \\sum m_\\nu$ hits Planck 2018 $r_s(z_*)$ (**`{_fmt_fixed(_m(cosr['pillar3_recombination_and_cmb_bao_85dps']['r_s_zstar_pull_sigma_vs_planck18']), 2, signed=True)}σ`**), "
             f"$r_s(z_d) = {_fmt_fixed(_m(cosr['pillar3_recombination_and_cmb_bao_85dps']['r_s_zd_Mpc']), 3)}\\;\\mathrm{{Mpc}}$ (**`{_fmt_fixed(_m(cosr['pillar3_recombination_and_cmb_bao_85dps']['r_s_zd_pull_sigma_vs_planck18']), 2, signed=True)}σ`**), "
-            f"$100\\theta_*$ (`-0.032%`), and relic $\\Omega_\\nu h^2(\\mathrm{{NO}}) = {_fmt_fixed(_m(cosr['pillar2_relic_neutrino_density_85dps']['Omega_nu_h2_NO_pure_QOU']), 6)}$; "
+            f"$100\\theta_*$ (**`{_fmt_fixed(_m(cosr['pillar3_recombination_and_cmb_bao_85dps']['100_theta_star_pull_sigma_vs_planck18']), 2, signed=True)}σ`**, outside the earlier bound of `0.0005`), and relic $\\Omega_\\nu h^2(\\mathrm{{NO}}) = {_fmt_fixed(_m(cosr['pillar2_relic_neutrino_density_85dps']['Omega_nu_h2_NO_pure_QOU']), 6)}$ (neutrino mass scale with running included; **that scale is excluded** by the measured larger splitting); "
             f"agreement {_ag(None, _m(cosr['pillar3_recombination_and_cmb_bao_85dps']['r_s_zstar_pull_sigma_vs_planck18']))} |"
         ),
         (
@@ -3377,7 +3387,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`12` upcoming decisive experiments | `—` | "
             f"`2.7e-20` (cross-audit) | `0` | `—` | No | "
             f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.QOUParameterEconomyAndFalsificationLedger`, [witness](computations/standard_model/qou-parameter-economy-and-falsification-ledger.witness.json)): "
-            f"13-conjunct theorem & 115-dps cross-audit certifying `>22x` overdetermination and all `12/12` sharp binary falsification margins (Hyper-K `{_fmt_fixed(_m(pefl['top_12_falsification_margins']['01_proton_decay_1110_over_1101_ratio']), 0)}x`, MOLLER `{_fmt_fixed(_m(pefl['top_12_falsification_margins']['04_moller_amplification_Q0']), 1)}x`, `N28` `{_fmt_fixed(_m(pefl['top_12_falsification_margins']['09_n28_div2_ratio']), 2)}x` / `{_fmt_fixed(_m(pefl['top_12_falsification_margins']['09_n28_dR_from_GR_BM_over_HS']), 2)}x`) |"
+            f"13-conjunct theorem & 115-dps cross-audit certifying `>22x` overdetermination; `{int(pefl['top_12_falsification_margins']['tests_passed'])}/12` falsification tests pass, and the neutrino mass sum fails (`{_fmt_fixed(_m(pefl['top_12_falsification_margins']['02_neutrino_sum_NO_meV']), 1)} meV` with running included, below the `58 meV` that the measured splittings require). Margins (Hyper-K `{_fmt_fixed(_m(pefl['top_12_falsification_margins']['01_proton_decay_1110_over_1101_ratio']), 0)}x`, MOLLER `{_fmt_fixed(_m(pefl['top_12_falsification_margins']['04_moller_amplification_Q0']), 1)}x`, `N28` `{_fmt_fixed(_m(pefl['top_12_falsification_margins']['09_n28_div2_ratio']), 2)}x` / `{_fmt_fixed(_m(pefl['top_12_falsification_margins']['09_n28_dR_from_GR_BM_over_HS']), 2)}x`) |"
         ),
         (
             f"| Quantum Hall ($R_K$), Josephson ($K_J$), SI-2019 metrology triangle, & vacuum impedance $Z_0$ | "
@@ -3436,7 +3446,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`2.2 × 10⁻²⁶ cm³/s` (Steigman 2012); `|d_n| < 1.8e-26` | `—` | "
             f"`0` ($\\bar\\theta_{{\\mathrm{{tree}}}} = 0$) | `0` | `—` | No | "
             f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = F2, F3`, `QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge`, [witness](computations/standard_model/thermal-freeze-out-and-strong-cp-cosmology-bridge.witness.json)): "
-            f"proves QOU NO neutrinos under-close CDM by `{_fmt_fixed(_m(tfcp['pillar1_cowsik_mcclelland_85dps']['closure_over_Sigma_mnu_NO_deficit']), 1)}x`, derives Lee–Weinberg thermal freeze-out scale, and certifies tree-level strong-CP $\\bar\\theta = 0$ |"
+            f"shows that QOU NO neutrinos (mass scale with running included; **that scale is excluded** by the measured larger splitting) under-close CDM by `{_fmt_fixed(_m(tfcp['pillar1_cowsik_mcclelland_85dps']['closure_over_Sigma_mnu_NO_deficit']), 1)}x`, derives Lee–Weinberg thermal freeze-out scale, and certifies tree-level strong-CP $\\bar\\theta = 0$ |"
         ),
         (
             f"| Top-quark NNLO $W$-helicity fractions ($F_0, F_L$) & 4-loop QCD $W$-boson hadronic branching ratio | "
@@ -4624,7 +4634,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _mn_sc_rel = (_m(_mn_o["pred"]) - _m(_mn_o["exp"])) / _m(_mn_o["exp"])
     _vf = json.loads((REPO_ROOT / "computations/probes/neutron_vertex_factor/result.json").read_text())
     _o = _m(_vf["o"])
-    obs_target_section = _observational_target_block(REPO_ROOT, obs, ame, loaded["computations/probes/beta_error_floor/beta-error-floor.witness.json"]["data"], _q_sc, _o, gl_rel, es_rows)
+    _beta3d = {k: _m(_cb_bench[v]["Q_3D_sylvester_wigner_watson_gs_MeV"]) for k, v in _BETA_3D_NUC.items()}
+    obs_target_section = _observational_target_block(REPO_ROOT, obs, ame, loaded["computations/probes/beta_error_floor/beta-error-floor.witness.json"]["data"], _q_sc, _o, gl_rel, es_rows, _beta3d)
     beta_bench_rows.append(
         f"| Electroweak VEV $v_{{\\mathrm{{weak}}}}$ ($N_v = {_fmt_fixed(nv_pred, 6)}$) | "
         f"Bring–Schwinger fixed point $1/\\alpha_v = T_{{\\mathrm{{EW}}}} - \\alpha_v H(1 - h^2 \\alpha_v)$ (custodial loop sign $-1$), $h = q - q^{{-1}}$ | "
@@ -6594,14 +6605,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4). Source:
         # tier-2/3 hand check of the measured-literal triage, 2026-12-25 (#39 ... #128).
         # F22: PDG M_Z as the scale of the QOU alpha_s run / on-shell s^2 / Z propagator.
-        "dis-sum-rules-and-crewther-bridge.witness.json": ("F22",),
-        "qcd-running-alpha-s-and-r-ratio-bridge.witness.json": ("F22",),
+        # Owner tap 2026-12-26 12:56Z ("Swap and cascade", decision
+        # cmsg_01CLiYvjTLE97k3bqmy2GDQMYLLuhL6bd6uvPFKSzk6UfP): the EW precision probe, the qcd-running
+        # anchor and their readers now use the paper's two-stage M_Z/M_W, so dis-sum-rules, qcd-running,
+        # sphaleron, APV, Higgs-BR and hadronic-tau lost their F22 tag. These still type PDG M_Z:
         "lee-quigg-thacker-unitarity-and-ee-ww-bridge.witness.json": ("F22",),
-        "electroweak-sphaleron-and-baryogenesis-bridge.witness.json": ("F22",),
         "lepton-gminus2-and-top-width-bridge.witness.json": ("F22",),
-        "apv-cesium-moller-and-weak-running-bridge.witness.json": ("F22",),
         "ee-mumu-gamma-z-interference-and-z-lineshape-bridge.witness.json": ("F22",),
-        "higgs-branching-ratios-and-loop-interference-bridge.witness.json": ("F22",),
         # F23: FLAG/lattice/Buras-Misiak inputs and PDG meson masses.
         "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": ("F23",),
         "proton-decay-and-seesaw-scale-bridge.witness.json": ("F23",),
@@ -6620,7 +6630,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # cmsg_01CLiYvjTLE97k3bqmy2GDQM1qn5BgjzzzV54huMnUrLMf): rows whose published numbers read the PDG
         # M_Z anchor from another probe's witness (found by scripts/measured-input-ratchet.py, which follows
         # witness files; worklist /mnt/project-files/measured-input-triage-2026-12-26/witness-worklist.md).
-        "hadronic-tau-decay-rtau-bridge.witness.json": ("F22",),
         "drell-yan-color-duality-and-callan-gross-dis-bridge.witness.json": ("F22",),
     }
     # Measured inputs that no External-input row declares (or that a row declares only in part).
@@ -7235,12 +7244,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "rare_b_to_xs_gamma_NLO_sigma": _hv(abs(_m(rkbs["radiative_b_to_xs_gamma"]["BR_B_to_Xs_gamma_NLO_pull_sigma_hflav24"]))),
         "resonance_Kstar_Kpi_sigma": _hv(abs(_m(dokd["headline_summary"]["Kstar_Kpi_KSRF_sigma"]))),
         "resonance_omega_pi0gamma_sigma": _hv(abs(_m(dokd["headline_summary"]["omega_pi0gamma_GT_KSRF1_sigma"]))),
-        # The published rows use the scale with running included. The tree-level sum stays as its own key because the
-        # falsification ledger still reads it (its test 2 asks for a sum above 58 meV, which the published scale fails).
         "neutrino_sum_mnu_NO_with_running_meV": _hv(_m(_nu_scale["NO_minimal_m1_0"]["sum_mnu_meV_85dps"])),
-        "neutrino_sum_mnu_NO_pure_qou_meV": _hv(
-            _m(nmsw["neutrino_mass_scale_anchors"]["anchors"][1]["NO_minimal_m1_0"]["sum_mnu_meV_85dps"])
-        ),
         "she_12_alpha_emitters_median_err_pct": _hv(_m(shea["arms"]["arm5_qhd1_rmf"]["she_alpha_emitters_summary"]["median_Q_alpha_rel_err_pct"])),
         "bbn_Yp_post_swarm_pred": _hv(_m(bbny["bbn_2ode_arms"]["post_swarm_A1_ReebCoester_Bd_N3"]["Y_p"])),
         "bbn_Yp_post_swarm_sigma": _hv(abs(_m(bbny["bbn_2ode_arms"]["post_swarm_A1_ReebCoester_Bd_N3"]["pull_vs_pdg_sigma"]))),
