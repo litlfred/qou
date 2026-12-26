@@ -143,7 +143,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json", "§3.7a–b, §4 (6Li K_4 v K_3 halo 12/12 fusion & touching-2alpha dumbbell R-matrix 8Be width, conditional)"),
     ("computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json", "§3.4a, §4 (3D Sylvester-Watson 6-emitter benchmark Q_beta 16.2% med & composite FNS beta half-lives, conditional)"),
     ("computations/standard_model/electroweak-unitarity-triangle.witness.json", "§3.4a, §4 (3x3 skew-Cayley superallowed Ft* +57 ppm & bottle-vs-beam tau_n* 882.65 s; tau_n* uses the literature Wilkinson f_C (F25 External input), conditional)"),
-    ("computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json", "§3.3a, §4 (two-stage Left-Right Weinberg running sin^2 theta_W(M_Z): one-loop spread 0.22485-0.24442 over the 16 admissible (M_R, M_U) rows, selected = none)"),
+    ("computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json", "§3.3a, §4 (two-stage Left-Right Weinberg running, k_H = 0 configuration with N_H = 2 down to M_Z: kept for the tau_n discriminator and as the k_H = 0 comparison; the sin^2 theta_W row reads the three-stage witness)"),
+    ("computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json", "§3.3a, §4 (three-stage Left-Right Weinberg running, N_H = 2 only above M_H2 at the selected rung k_H = 2 (owner tap 2026-12-26): one-loop sin^2 theta_W(M_Z) spread 0.22470-0.24427 over the 16 admissible (M_R, M_U) rows, selected = none)"),
     ("computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json", "§3.3a (MS-bar sin^2 theta_W(M_Z) from on-shell M_W/M_Z + full-SM kappa-hat, DGG 2015; conditional on conj:wz-carrier-fibre-surface-mass)"),
     ("computations/standard_model/strong-cp-su3-audit.witness.json", "§3.3a, §4 (nearest-neighbor skew-Cayley SU(3) Strong-CP theta_bar_tree = 0, |delta theta_bar_loop| = 2.25e-16, conditional)"),
     ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running, published arm dressed_pure_q0_thresholds: alpha_s(M_Z) 2L/4L bracket; midpoint = 0.11586 & alpha_s(m_tau) = 0.3149, no measured threshold, selected)"),
@@ -1362,6 +1363,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cbhq = loaded["computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json"]["data"]
     ewut = loaded["computations/standard_model/electroweak-unitarity-triangle.witness.json"]["data"]
     w2st = loaded["computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"]["data"]
+    w3st = loaded["computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json"]["data"]
     wkh = loaded["computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json"]["data"]
     scps = loaded["computations/standard_model/strong-cp-su3-audit.witness.json"]["data"]
     scur = loaded["computations/standard_model/strong-coupling-upward-rg-audit.witness.json"]["data"]
@@ -3964,14 +3966,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # 2026-12-18 "Yes, plus Lean and prior art"). The row shows the one-loop spread over the 16 rows
     # admitted by the structural content rules: B-L breaking with a renormalizable Majorana mass
     # (Delta_R, Delta_L by D-parity) and N_H,IR = 2. It is a spread, so it is not scored as one value.
-    w2st_rows = w2st["two_stage_chiral_threshold_running"]["all_pre_existing_pairs"]
+    # Owner card 2026-12-26 21:41:59Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMLfpqu8mWkiRDD9891qEM2F, "Recompute with
+    # three stages"): one electroweak doublet below M_H2, so the row reads the three-stage witness (N_H = 2 on
+    # [M_H2, M_R], N_H = 1 on [M_Z, M_H2], M_H2 at the selected rung k_H = 2). The 16 admissible rows are the
+    # triplet-seesaw rows of that run; it has 48 rows (3 LR contents x 16 scale pairs, one Higgs configuration).
+    w3st_rows = w3st["three_stage_chiral_threshold_running"]["all_pre_existing_pairs"]
     s2w_2st_adm = sorted(
-        _m(r["route_b_qou_ir_aem"]["sin2_thetaW_MZ_1loop"]) for r in w2st_rows.values()
-        if r["lr_model"] == "LR_Triplet_Seesaw_DParity" and int(r["N_H_IR"]) == 2
+        _m(r["route_b_qou_ir_aem"]["sin2_thetaW_MZ_1loop"]) for r in w3st_rows.values()
+        if r["lr_model"] == "LR_Triplet_Seesaw_DParity"
     )
-    s2w_2st_all = sorted(_m(r["route_b_qou_ir_aem"]["sin2_thetaW_MZ_1loop"]) for r in w2st_rows.values())
-    if len(s2w_2st_adm) != 16 or len(s2w_2st_all) != 96:
-        errors.append(f"two-stage sin2 theta_W: expected 16 admissible of 96 rows, got {len(s2w_2st_adm)} of {len(s2w_2st_all)}")
+    s2w_2st_all = sorted(_m(r["route_b_qou_ir_aem"]["sin2_thetaW_MZ_1loop"]) for r in w3st_rows.values())
+    if len(s2w_2st_adm) != 16 or len(s2w_2st_all) != 48:
+        errors.append(f"three-stage sin2 theta_W: expected 16 admissible of 48 rows, got {len(s2w_2st_adm)} of {len(s2w_2st_all)}")
     s2w_2st_lo, s2w_2st_hi = s2w_2st_adm[0], s2w_2st_adm[-1]
     _n_adm = len(s2w_2st_adm)
     s2w_2st_med = (s2w_2st_adm[(_n_adm - 1) // 2] + s2w_2st_adm[_n_adm // 2]) / 2
@@ -4022,10 +4028,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     kh_mt_sens = _m(wkh["sensitivities_shift_of_s2hat_Z"]["m_t_plus_1_GeV"])
     charge_rows.extend([
         (
-            f"| Electroweak mixing $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ (two-stage Left–Right RG) | `{_fmt_fixed(s2w_2st_lo, 5)}–{_fmt_fixed(s2w_2st_hi, 5)}` | "
+            f"| Electroweak mixing $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ (three-stage Left–Right RG, $N_H = 2$ above $M_{{H_2}}$) | `{_fmt_fixed(s2w_2st_lo, 5)}–{_fmt_fixed(s2w_2st_hi, 5)}` | "
             f"`{_fmt_fixed(s2w_2st_exp, 5)} ± {_fmt_fixed(s2w_2st_unc, 5)}` | — | — | — | "
-            f"**[Unclassified]({gl_rel})** (open, `selected = none`: no intrinsic rule selects among the {len(s2w_2st_all)} computed (content, $M_R$, $M_U$) rows; the value shown is the one-loop spread over the {_n_adm} rows admitted by the structural content rules, $B-L$ breaking with a renormalizable Majorana mass ($\\Delta_R$, with $\\Delta_L$ by $D$-parity) and $N_{{H,\\mathrm{{IR}}}}=2$ (named choice F18 open), median `{_fmt_fixed(s2w_2st_med, 5)}`, not compared as one value; all {len(s2w_2st_all)} rows span `{_fmt_fixed(s2w_2st_all[0], 4)}–{_fmt_fixed(s2w_2st_all[-1], 4)}`. "
-            f"The earlier single value `0.231142` at $(M_R^{{(k=14)}}, \\Lambda_{{\\mathrm{{EWB}}}})$ was the closest of the {len(s2w_2st_all)} to the measured value and is withdrawn as a selection; $k=14$ is itself fitted, named choice F2); "
+            f"**[Unclassified]({gl_rel})** (open, `selected = none`: no intrinsic rule selects among the {len(s2w_2st_all)} computed (content, $M_R$, $M_U$) rows; the value shown is the one-loop spread over the {_n_adm} rows admitted by the structural content rules, $B-L$ breaking with a renormalizable Majorana mass ($\\Delta_R$, with $\\Delta_L$ by $D$-parity), with two Higgs doublets on $[M_{{H_2}}, M_R]$ and the one $T(2,8)$ electroweak doublet on $[M_Z, M_{{H_2}}]$, $M_{{H_2}}$ at the selected rung $k_H = 2$ (owner tap 2026-12-26), median `{_fmt_fixed(s2w_2st_med, 5)}`, not compared as one value; all {len(s2w_2st_all)} rows span `{_fmt_fixed(s2w_2st_all[0], 4)}–{_fmt_fixed(s2w_2st_all[-1], 4)}`. "
+            f"The earlier single value `0.231142` at $(M_R^{{(k=14)}}, \\Lambda_{{\\mathrm{{EWB}}}})$ was the closest of the 96 two-stage rows (two doublets down to $M_Z$) to the measured value and is withdrawn as a selection; $k=14$ is itself fitted, named choice F2); "
             f"stated as conditional on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md) (`0` external $\\alpha_{{\\mathrm{{EM}}}}(M_Z)$). "
             f"Eliminating $M_U$ with QOU's own $\\alpha_s(M_Z)$ ([B-test](folio/quantum-observable-universe/appendix-standard-model/btest-weinberg-unification-scale-free.md)) gives, for this content, "
             f"$\\sin^2\\theta_W = \\tfrac14 + (\\alpha_s^{{-1}} - 5L_R)/(3\\alpha_{{\\mathrm{{EM}}}}^{{-1}})$ with $L_R = \\ln(M_R/M_Z)/2\\pi$: `{_fmt_fixed(s2w_btest_k14, 4)}` at $k_R=14$ ($\\alpha_s(M_Z) = {_fmt_fixed(_as_mid_bt, 5)}$, the midpoint of the strong-coupling bracket below), and `{_fmt_fixed(s2w_btest_rung, 4, signed=True)}` per rung of $k_R$, so the rung, which no proved statement fixes, decides the value |"        ),
