@@ -915,9 +915,6 @@
   "QOU/Confinement/NucleonPhotonColourWeights.lean": {
    "field-class": 2
   },
-  "QOU/Confinement/NucleonStateWeightedSelection.lean": {
-   "field-class": 1
-  },
   "QOU/Confinement/OneSidedWeakVertex.lean": {
    "field-class": 1
   },
@@ -1473,9 +1470,6 @@
   "QOU/Nuclear/WeylSymmetricPairNotCoulomb.lean": {
    "field-class": 1
   },
-  "QOU/Observations/BarParityRankOne.lean": {
-   "field-class": 1
-  },
   "QOU/Observations/BlowupCalculus.lean": {
    "field-class": 4
   },
@@ -1500,14 +1494,8 @@
   "QOU/Observations/QPlancherelAsymptoticSkeleton.lean": {
    "field-class": 2
   },
-  "QOU/Observations/SubstrateParameterLocality.lean": {
-   "field-class": 1
-  },
   "QOU/Observations/benzene_threading_emergence.lean": {
    "field-class": 2
-  },
-  "QOU/Observations/centered_hecke_variance_positive.lean": {
-   "field-class": 1
   },
   "QOU/StandardModel/BringGenerationSplitAndCKMTexture.lean": {
    "field-class": 2

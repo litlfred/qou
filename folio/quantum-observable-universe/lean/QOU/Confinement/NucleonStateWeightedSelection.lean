@@ -294,49 +294,63 @@ theorem stateDiff_3 :
 
 end Generic
 
-/-! ### The feasibility threshold (ordered field) -/
+/-! ### The feasibility threshold (ordered commutative ring)
+
+Over an ordered field the unit hypotheses below are automatic (`q ≠ 0`, and `q⁴ + q² + 1 > 0`). -/
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- The ring inverse of a positive unit is positive. -/
+private theorem inverse_pos_of_unit {x : K} (hx : 0 < x) (hu : IsUnit x) : 0 < Ring.inverse x := by
+  by_contra hneg
+  push_neg at hneg
+  have h := mul_nonpos_of_nonneg_of_nonpos hx.le hneg
+  rw [Ring.mul_inverse_cancel _ hu] at h
+  exact absurd h (not_le.mpr zero_lt_one)
 
 theorem D4_pos (q : K) : 0 < q ^ 4 + q ^ 2 + 1 := by positivity
 
 /-- **State-weighted feasibility of a three-strand word is the same for `n` and `p`.** -/
-theorem feasible_iff {q : K} (hq : q ≠ 0) (w : List Letter) :
+theorem feasible_iff {q : K} (hq : IsUnit q) (hD : IsUnit (q ^ 4 + q ^ 2 + 1))
+    (w : List Letter) :
     (∀ b, 0 ≤ isoCharN q b w) ↔ (∀ b, 0 ≤ isoCharP q b w) := by
-  have hD := (D4_pos q).ne'.isUnit
-  simp only [isoChar_eq hq.isUnit hD]
+  simp only [isoChar_eq hq hD]
 
 /-- On `N` both characters of `σ₁σ₃⁻¹` are positive for every `q > 0`. -/
-theorem charN_pos {q : K} (hq : 0 < q) :
+theorem charN_pos {q : K} (hq : 0 < q) (hu : IsUnit q) (hD : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     0 < trace (Pi3N q * wN q) ∧ 0 < trace ((1 - Pi3N q) * wN q) := by
-  have hD := (D4_pos q).ne'.isUnit
-  rw [charN3 hq.ne'.isUnit hD, charN21 hq.ne'.isUnit hD]
-  simp only [Ring.inverse_eq_inv']
+  rw [charN3 hu hD, charN21 hu hD]
+  have hr := inverse_pos_of_unit (D4_pos q) hD
   exact ⟨by positivity, by positivity⟩
 
 /-- On `P` the `(3)`-character of `σ₁σ₃⁻¹` is non-negative exactly when `q⁶ ≤ q² + 1`. -/
-theorem charP3_nonneg_iff {q : K} (hq : 0 < q) :
+theorem charP3_nonneg_iff {q : K} (hu : IsUnit q) (hD : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     0 ≤ trace (Pi3P q * wP q) ↔ q ^ 6 - q ^ 2 - 1 ≤ 0 := by
-  have hD := D4_pos q
-  rw [charP3 hq.ne'.isUnit hD.ne'.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv, neg_div,
-    neg_nonneg, div_nonpos_iff]
+  rw [charP3 hu hD]
+  have hr := inverse_pos_of_unit (D4_pos q) hD
   constructor
-  · rintro (⟨_, h⟩ | ⟨h1, h2⟩)
-    · exact absurd h (not_le.mpr hD)
-    · exact h1
-  · intro h; exact Or.inr ⟨h, hD.le⟩
+  · intro h
+    by_contra hc
+    push_neg at hc
+    have : -(q ^ 6 - q ^ 2 - 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1) < 0 :=
+      mul_neg_of_neg_of_pos (by linarith) hr
+    linarith
+  · intro h
+    exact mul_nonneg (by linarith) hr.le
 
 /-- On `P` the `(2,1)`-character of `σ₁σ₃⁻¹` is positive for `q ≥ 1`. -/
-theorem charP21_pos {q : K} (hq : 1 ≤ q) : 0 < trace ((1 - Pi3P q) * wP q) := by
+theorem charP21_pos {q : K} (hq : 1 ≤ q) (hu : IsUnit q) (hD : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    0 < trace ((1 - Pi3P q) * wP q) := by
   have hq0 : 0 < q := lt_of_lt_of_le one_pos hq
-  have hD := D4_pos q
-  rw [charP21 hq0.ne'.isUnit hD.ne'.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
+  rw [charP21 hu hD]
+  have hr := inverse_pos_of_unit (by positivity : (0 : K) < q ^ 2 * (q ^ 4 + q ^ 2 + 1))
+    ((hu.pow 2).mul hD)
   have : 0 < 2 * q ^ 6 + q ^ 2 - 1 := by
     have h1 : 1 ≤ q ^ 2 := one_le_pow₀ hq
     nlinarith [pow_pos hq0 6, one_le_pow₀ (n := 6) hq]
-  exact div_pos this (by positivity)
+  exact mul_pos this hr
 
 end Ordered
 
