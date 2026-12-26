@@ -22,7 +22,14 @@ ratchet's baseline JSON, which is the other way a regression hides.
     python3 scripts/strangler-ratchet-diff.py               # vs merge-base with origin/main
     python3 scripts/strangler-ratchet-diff.py --base <ref>
     python3 scripts/strangler-ratchet-diff.py --base HEAD --warn   # commit hook: this commit's delta
+    python3 scripts/strangler-ratchet-diff.py --jobs 1      # serial, as before 2026-12-26
     python3 scripts/strangler-ratchet-diff.py --selftest
+
+The ratchets run in a pool of `--jobs` worker processes (default 4; 2026-12-26).
+Head and base runs of every ratchet are independent jobs, started longest first;
+the findings are assembled in the registry order afterwards, so the output and
+the verdict are the same text as a serial run. A ratchet that fails (exit other
+than 0/1, timeout) fails the whole run exactly as before.
 
 Exit 0 clean, 1 growth found, 3 base unavailable (UNKNOWN, never PASS).
 Skill: skills/local/strangler-guard.md.
@@ -30,6 +37,7 @@ Skill: skills/local/strangler-guard.md.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures as cf
 import io
 import json
 import os
@@ -342,6 +350,8 @@ def main() -> int:
     ap.add_argument("--warn", action="store_true", help="report, always exit 0")
     ap.add_argument("--quiet", action="store_true", help="print nothing when clean (hook)")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("-j", "--jobs", type=int, default=4,
+                    help="ratchet processes at once (default 4; 1 = serial, as before 2026-12-26)")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
@@ -355,7 +365,7 @@ def main() -> int:
     bad = []
     rs = ratchets()
     try:
-        bad = check_all(rs, broot, sha)
+        bad = check_all(rs, broot, sha, jobs=max(1, a.jobs))
     except RuntimeError as e:
         print(f"strangler-ratchet-diff: UNKNOWN — {e}")
         return 0 if a.warn else 3
@@ -394,20 +404,60 @@ def new_findings(gid: str, head: dict, base: dict, renamed: dict) -> list:
     return bad
 
 
-def check_all(rs: dict, broot: Path, sha: str | None = None) -> list:
-    bad = []
+# Rough serial seconds per tree (measured 2026-12-26): longest jobs start first,
+# so the wall time is about the longest single job, not the sum.
+WEIGHT = {"transcendental-per-theorem": 341, "proved-result-axiom": 74,
+          "transcendental-boundary": 60, "half-power": 37, "divided-power": 31,
+          "nonexact-compute": 28, "coev-routing": 23, "local-classical": 23,
+          "pre-transcription": 22, "base-ring": 21, "matrix-use": 20, "strangler-dodge": 19,
+          "result-completeness": 7, "mathlibext-namespace": 3, "saddle-exactness": 3}
+
+
+def _base_findings(broot: Path, gid: str, script: str) -> dict:
+    memo = broot / f".findings-{gid}.json"
+    if memo.exists():
+        return {tuple(k.split("\t", 1)): v for k, v in json.loads(memo.read_text()).items()}
+    b = (run_ratchet(broot, script) or ({}, ""))[0]  # absent at base: all new
+    memo.write_text(json.dumps({"\t".join(k): v for k, v in b.items()}))
+    return b
+
+
+def _run_pool(jobs: dict, workers: int) -> dict:
+    """{(gid, side): callable} -> {(gid, side): result}, longest job first.
+    The work is in subprocesses, so threads are enough. The first failure is
+    re-raised after the pool drains, as the serial loop would have raised it."""
+    if workers <= 1:
+        return {k: jobs[k]() for k in jobs}  # registry order, as before
+    reg = list(jobs)
+    order = sorted(reg, key=lambda k: -WEIGHT.get(k[0], 1))
+    out, err = {}, {}
+    with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(jobs[k]): k for k in order}
+        for f in cf.as_completed(futs):
+            try:
+                out[futs[f]] = f.result()
+            except Exception as e:  # noqa: BLE001 - re-raised below
+                err[futs[f]] = e
+    if err:
+        raise err[min(err, key=reg.index)]  # the one a serial run hits first
+    return out
+
+
+def check_all(rs: dict, broot: Path, sha: str | None = None, jobs: int = 1) -> list:
     renamed = renames_since(sha)
+    work = {}
     for gid, script in rs.items():
-        h = run_ratchet(ROOT, script)
+        if not (ROOT / script).exists():
+            continue  # absent at head: not run at all, as before
+        work[(gid, "head")] = (lambda s=script: run_ratchet(ROOT, s))
+        work[(gid, "base")] = (lambda g=gid, s=script: _base_findings(broot, g, s))
+    res = _run_pool(work, jobs)
+    bad = []
+    for gid in rs:
+        h = res.get((gid, "head"))
         if h is None:
             continue
-        memo = broot / f".findings-{gid}.json"
-        if memo.exists():
-            b = ({tuple(k.split("\t", 1)): v for k, v in json.loads(memo.read_text()).items()}, "")
-        else:
-            b = run_ratchet(broot, script) or ({}, "")  # absent at base: all new
-            memo.write_text(json.dumps({"\t".join(k): v for k, v in b[0].items()}))
-        bad += new_findings(gid, h[0], b[0], renamed)
+        bad += new_findings(gid, h[0], res[(gid, "base")], renamed)
     return bad
 
 

@@ -606,8 +606,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 max_hecke_skein_err, OUT_DPS
             ),
             "hecke_torus_link_c0_samples_at_q0_85dps": hecke_beta_c0_samples,
-            "general_unknotting_premise_class": "GeneralBraidUnknottingCompletenessPremise",
-            "general_unknotting_premise_instances": 0,
+            "three_strand_unlinking_theorem": "crossingChanges_reach_unlinkWord",
         },
     }
     return data, assertions

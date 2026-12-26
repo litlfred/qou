@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T17:30:12.516417+00:00",
-  "commitSha": "07cfd72ca7ce8cba8f6c8ca1ab3aa07376b0f192",
+  "computedAt": "2026-12-26T11:41:35.074990+00:00",
+  "commitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
   "assertions": [
     {
       "name": "qou_atsd_sp2_lie_deriv_trace_and_group_det_identity_residual",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 45,
+  "durationMs": 23,
   "computation": "eightfold-sp2sl2-a5chirality-unknotting",
   "scriptFile": "eightfold_sp2sl2_a5chirality_unknotting_probe.py",
-  "scriptHash": "28a04541e9cd",
-  "scriptCommitSha": "07cfd72ca7ce8cba8f6c8ca1ab3aa07376b0f192",
+  "scriptHash": "8a76944f04ea",
+  "scriptCommitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -82,15 +82,13 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -179,8 +177,7 @@
         "g=5": "-0.3065458786649156918699669220552794575400875329499222527899063763847111136645323177580",
         "g=6": "-0.3605917952429116119398662433538951103245472504175465957100371670607190063660426968634"
       },
-      "general_unknotting_premise_class": "GeneralBraidUnknottingCompletenessPremise",
-      "general_unknotting_premise_instances": 0
+      "three_strand_unlinking_theorem": "crossingChanges_reach_unlinkWord"
     }
   },
   "q0Anchor": "proton",

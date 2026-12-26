@@ -709,11 +709,11 @@ def run_probe() -> dict[str, Any]:
             and mp.mpf(96187) <= mp.mpf(10000) * kH_mp <= mp.mpf(96188)
         )
         wb.add_assertion(
-            name="elasticity_brackets_match_lean_stage_t2_hypotheses",
+            name="elasticity_values_at_q0_in_recorded_brackets",
             computed="1" if ok_brackets else "0",
             expected="1",
             tolerance="0",
-            source="F27EpochFreeInvariantsAndCoupledDriftBridge.f27_epoch_free_and_coupled_drift_capstone",
+            source="Evaluation at the input q0 (no Lean)",
         )
         ok_R_gut = (
             mp.mpf(30726) < mp.mpf(10000) * R_p_alpha_mp < mp.mpf(30728)
@@ -724,7 +724,7 @@ def run_probe() -> dict[str, Any]:
             computed="1" if ok_R_gut else "0",
             expected="1",
             tolerance="0",
-            source="F27EpochFreeInvariantsAndCoupledDriftBridge.qou_coupled_drift_ratio_bracket_and_gut_separation",
+            source="F27EpochFreeInvariantsAndCoupledDriftBridge.qou_coupled_drift_ratio_threshold, evaluated at the input q0",
         )
         ok_hier = (
             mp.mpf(242) < mp.mpf(100) * R_tau_alpha_mp < mp.mpf(243)
@@ -763,11 +763,11 @@ def run_probe() -> dict[str, Any]:
             and abs((q0**2 - mp.mpf(1)) * kH_mp - (q0**2 + mp.mpf(1))) < mp.mpf("1e-105")
         )
         wb.add_assertion(
-            name="hecke_q0_rational_enclosure_certified",
+            name="hecke_elasticity_identity_at_q0",
             computed="1" if ok_hecke_q0 else "0",
             expected="1",
             tolerance="0",
-            source="F27EpochFreeInvariantsAndCoupledDriftBridge.hecke_elasticity_q0_sharp_bracket",
+            source="F27EpochFreeInvariantsAndCoupledDriftBridge.hecke_elasticity_bounds, evaluated at the input q0",
         )
         ok_cosmo = (
             abs(Om_pl * ((mp.mpf(1) + z_tr_pl) ** 3) - mp.mpf(2) * OL_pl) < mp.mpf("1e-105")

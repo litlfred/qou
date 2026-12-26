@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-crossing-changes-on-two-strand-ladder",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:crossing-changes-on-two-strand-ladder",
+  "kind": "proposition",
+  "title": "Crossing changes along the two-strand torus ladder",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-generation-completeness"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-crossing-changes-on-two-strand-ladder"
+  ],
+  "tags": [
+    "brings-surface",
+    "braids",
+    "crossing-change",
+    "unknotting"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.torusLinkBraid_exact_minimum_steps",
+  "text": "crossing-changes-on-two-strand-ladder.md",
+  "provenance": "authored"
+}
