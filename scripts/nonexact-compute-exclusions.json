@@ -917,6 +917,12 @@
   },
   "computations/probes/the_torsion_half_is_not_an_invariant_probe.py": {
    "rootfind": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. findroot only places quadrature panel breakpoints at minima of |g' x g''|; the block it supports states a negative result (framing is not an invariant).Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
+  },
+  "computations/probes/formc_lattice_zero_mode/lattice_zero_mode_probe.py": {
+   "*": "Diagnostic probe (qou-l4t2): puts the Dirac zero-mode line of delta = zeta(3) - Li3(q^-2) on naive, Wilson and root-hopping lattices; the lattice sums need numerical quadrature on a mesh grid, so they cannot be exact; feeds no predicted value, paper text or proof. Owner card tap 2026-12-26 13:02:43Z \"Admit them, then merge\", PR #19580."
+  },
+  "computations/probes/formc_lattice_zero_mode/a2_naive_extension.py": {
+   "*": "Diagnostic probe (qou-l4t2): puts the Dirac zero-mode line of delta = zeta(3) - Li3(q^-2) on naive, Wilson and root-hopping lattices; the lattice sums need numerical quadrature on a mesh grid, so they cannot be exact; feeds no predicted value, paper text or proof. Owner card tap 2026-12-26 13:02:43Z \"Admit them, then merge\", PR #19580."
   }
  },
  "rust": {
