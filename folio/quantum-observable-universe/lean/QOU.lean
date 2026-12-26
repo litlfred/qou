@@ -1098,6 +1098,7 @@ import MathlibExt.EquivariantFormD
 import MathlibExt.EulerCharExactSequence
 import MathlibExt.EulerCharFinite
 import MathlibExt.ExistsMinOfFinite
+import MathlibExt.ExteriorPairing
 import MathlibExt.FaceCount
 import MathlibExt.FaddeevNotPole
 import MathlibExt.FibreCoend
@@ -3738,6 +3739,7 @@ import QOU.MassTheory.MuonConditional.TorsionChart
 import QOU.MassTheory.MuonConeBlochMass
 import QOU.MassTheory.MuonFigureEightAndYeClosureBridge
 import QOU.MassTheory.MuonGapBorelPadeAndHVPSchemeBridge
+import QOU.MassTheory.MuonLawWeightGrading
 import QOU.MassTheory.MuonLeptonRelation
 import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
