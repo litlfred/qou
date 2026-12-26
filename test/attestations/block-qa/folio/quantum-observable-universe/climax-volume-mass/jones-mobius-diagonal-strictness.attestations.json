@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/climax-volume-mass/jones-mobius-diagonal-strictness",
+    "path": "folio/quantum-observable-universe/climax-volume-mass/jones-mobius-diagonal-strictness"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b94f5ea2ab20",
+          "ts": "8b319117f0fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:49.460445Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "New remark jones-mobius-diagonal-strictness.md:1-5: states the converse loss of off-diagonal fusion data only as expected ('is expected to lose', 'is not expected to determine') and says explicitly 'This strictness is not proved here', naming what a proof would need. Claims nothing as proved. Text matches the sentence removed from lem:jones-mobius-diagonal and its proof (commit ea95188becd)."
+      }
+    ]
+  }
+}

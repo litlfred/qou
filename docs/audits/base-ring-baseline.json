@@ -605,9 +605,6 @@
   "MathlibExt/ExtensionClass.lean": {
    "field-class": 1
   },
-  "MathlibExt/FinitelyGeneratedConeClosed.lean": {
-   "field-tactic": 1
-  },
   "MathlibExt/FiveTwoFiveTermArguments.lean": {
    "field-class": 1
   },
@@ -622,8 +619,7 @@
    "field-class": 1
   },
   "MathlibExt/KZHolonomy/GaudinCommute.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "MathlibExt/LagrangeCoeffSum.lean": {
    "field-class": 1
@@ -690,8 +686,7 @@
    "field-tactic": 1
   },
   "QCalculus/QDifferenceConfluentObstruction.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QCalculus/ThomaeJacksonCalculus.lean": {
    "field-class": 1
@@ -751,9 +746,6 @@
   "QOU/BraidsAndKnots/JimboGLWeyl.lean": {
    "field-class": 1
   },
-  "QOU/BraidsAndKnots/MassGapKeystone.lean": {
-   "field-tactic": 1
-  },
   "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
    "field-class": 1
   },
@@ -788,8 +780,7 @@
    "field-class": 2
   },
   "QOU/BraidsAndKnots/nsi_q_deformed_kernel.lean": {
-   "field-class": 4,
-   "field-tactic": 1
+   "field-class": 4
   },
   "QOU/BringsSurface/BringConeGauge.lean": {
    "field-class": 1
@@ -1191,7 +1182,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/ColourReconnectionStokesAssembly.lean": {
-   "field-class": 4
+   "field-class": 3
   },
   "QOU/Nuclear/CoshHolonomyAndGPMTBaseBridge.lean": {
    "field-class": 1
@@ -1215,7 +1206,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/DilogTheory.lean": {
-   "field-class": 4
+   "field-class": 3
   },
   "QOU/Nuclear/E0WeightCandidates.lean": {
    "field-class": 2

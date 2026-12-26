@@ -45,14 +45,6 @@ $E_{\mathrm{cat}}$ each depend on the embedding $\varrho$. So, with $\beta_K$ an
 $q^{-2e}\,[2]_q^{\,n-1}(T_{\mathrm{reg}} - E_{\mathrm{cat}})$ to be unchanged
 under isotopy, even though $T_{\mathrm{reg}}$ and $E_{\mathrm{cat}}$ are not.
 
-*Strictness.* The map from the two-point data to its diagonal coefficient
-keeps one number and forgets the off-diagonal part of the kernel. That part
-carries the comultiplication's fusion coefficients,
-$\Delta(e_\lambda) = \sum_{\mu\nu} N^\lambda_{\mu\nu}\, e_\mu \otimes e_\nu$, which
-the single trace $\mathrm{tr}_M(\rho(\beta_K))$ does not determine. So the Jones
-data sits inside the Möbius two-point data as its contact term, and the
-converse map loses information.
-
 *Scope.* This is the fundamental ($N = 2$) case. The $N$-coloured contacts form
 the coloured Markov traces $\mathrm{tr}_M^{(N)}(\rho(\beta_K))$; the lemma is the
 first of these and says nothing about their limit.
