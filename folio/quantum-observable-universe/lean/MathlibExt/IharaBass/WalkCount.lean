@@ -7,12 +7,12 @@ import MathlibExt.IharaBass.Basic
 For a graph `G` (directed edges `E`, start/end maps, reversal), an edge `f` may *follow* `e` when
 `s f = t e` and `f ≠ rev e`. A closed non-backtracking walk of length `n` is a tuple
 `w : Fin (n+1) → E` with `w 0 = w n` in which each edge may follow the previous one; because the
-last edge is `w 0` again, the turn from `w (n-1)` back to `w 0` is non-backtracking too, so such
-walks are exactly the based *tailless* closed non-backtracking walks.
+last edge is `w 0` again, the turn from `w (n-1)` back to `w 0` is non-backtracking too, so for
+`n ≥ 1` such walks are exactly the based *tailless* closed non-backtracking walks.
 
 `trace_hashimoto_pow`: `tr(Bⁿ) = #{closed non-backtracking walks of length n}`, over any commutative
-ring. With `ihara_bass` this identifies `det(1 − uB)` with the walk data
-`N_n = tr(Bⁿ)` that defines the Ihara zeta function.
+ring. Together with the (unformalised) identity `log det(1 − uB)⁻¹ = Σ tr(Bⁿ) uⁿ / n` over a
+`ℚ`-algebra, this ties `det(1 − uB)` to the walk counts that define the Ihara zeta function.
 -/
 
 namespace IharaBass
