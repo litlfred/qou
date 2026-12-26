@@ -1,8 +1,8 @@
-**Where the hypotheses come from**
+**Origin of the hypotheses**
 
 Hypothesis (I) is the statement $\mathrm{tr}_M(T_w) = \mathrm{tr}_M(T_{w^{-1}})$ on the standard basis, and (P) is positivity of the star pairing. For $n = 3$ at the Markov parameter $z = q^3/(q^2+1)$ both are proved: on the normal-form basis the star fixes four basis elements and exchanges $L_+ \leftrightarrow L_-$, which have the same trace $z^2$, so (I) holds, and (P) together with its null cone, the line of the $q$-antisymmetriser, is [the star-positivity proposition](#prop:markov-gram-star-positive). For general $n$ at the same $z$, (I), (P) and the null cone are [the convention-D proposition](#prop:t-beta-markov-frobenius-collapse-convention-d), for $q > 1$: Young's seminormal form is self-adjoint for a positive diagonal form, which avoids the square roots of the orthogonal form, and the Markov weights vanish exactly on the shapes with three or more rows, so the null cone consists of the elements that act by zero on every block with at most two rows, and the minimiser is $S \cdot 1$ up to that null cone \cite{wenzl1988}.
 
-**Why the twist $Y^\dagger$ is needed**
+**Necessity of the twist $Y^\dagger$**
 
 The untwisted form $\mathrm{tr}_M(X \cdot Y)$ is not positive on $H_n$ for $n \ge 3$. In $H_3$ take $X = \sigma_1\sigma_2 - \sigma_2\sigma_1$, the difference $L_+ - L_-$ of the two length-two normal-form words. Then $\mathrm{tr}_M(X) = 0$ and, at $z = q^3/(q^2+1)$,
 $$

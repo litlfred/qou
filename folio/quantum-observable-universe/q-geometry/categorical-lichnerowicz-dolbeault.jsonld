@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-module-connection-twist",
     "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz-reduction",
-    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator"
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+    "papers/quantum-observable-universe/blocks/prop-dolbeault-reading-square"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz-reduction",
   "cites": [

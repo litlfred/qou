@@ -24,7 +24,7 @@ $$
 
 *is strictly invariant under the simultaneous covariant jump $B \mapsto B S$ and contravariant dual jump $\widetilde{B} \mapsto S^{-1}\widetilde{B}$, composes functorially across multiple Stokes walls, and specializes at the leading $q^0$ shear $S^+(0) = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix}$ of $4_1$ to the block jump $(B_0, B_1) \mapsto (B_0,\, 3 B_0 + B_1)$ with unchanged state-integral sum.*
 
-**Why the two-tetrahedron square eliminates the sign and half-integer power**
+**Elimination of the sign and half-integer power by the two-tetrahedron square**
 
 In the punctured product at $X = q^{-m}$, the $m$ factors with $0 \le j < m$ carry negative exponents $j - m = -(m - j)$. Re-indexing by $r = m - j \in \{1, \dots, m\}$ and multiplying by $q^{\sum_{r=1}^m r} = q^{m(m+1)/2}$ turns each factor $q^r(1 - q^{-r}) = -(1 - q^r)$ into a factor of $(-1)^m (q;q)_m$, while the remaining $M - m$ factors with $j > m$ immediately assemble into $(q;q)_{M-m}$. At low pole indices $m = 0, 1, 2$, the normalized single-tetrahedron residue numerator $(-1)^m q^{m(m+1)/2}$ takes the values $1$, $-q$, and $q^3$.
 
