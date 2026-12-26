@@ -231,6 +231,8 @@ export default chapter({
         "embeddable-knot-operator",
         "bond-order-le-three",
         "bond-order-le-three-proof",
+        "framed-q-integer-torus-alexander",
+        "framed-q-integer-torus-alexander-proof",
       ],
     }),
 

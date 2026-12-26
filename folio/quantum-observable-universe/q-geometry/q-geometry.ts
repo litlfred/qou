@@ -196,6 +196,14 @@ export default chapter({
       ],
     }),
     section({
+      title: "$q$-difference modules over $K((z))$",
+      label: "sec:q-difference-modules",
+      blocks: [
+        "van-der-put-reversat-irreducible-q-difference-modules",
+        "van-der-put-reversat-irreducible-q-difference-modules-proof",
+      ],
+    }),
+    section({
       title: "Notes et remarques: $q$-Geometry",
       label: "sec:q-geometry-notes",
       blocks: [
