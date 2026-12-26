@@ -38,12 +38,12 @@ So within the single-scale cell, the remaining work is a derivation of `m`, not 
 |---|---|
 | Walker-Loud, Carlson, Miller, arXiv:1210.7777 (subtracted Cottingham, isovector magnetic polarizability) | `1.30 ± 0.03 ± 0.47` MeV |
 | Gasser, Leutwyler, Rusetsky, arXiv:2003.13612 (spin-2 terms avoided, Reggeon sum rule) | `0.58 ± 0.16` MeV |
-| Borsanyi et al. (BMW), arXiv:1406.4088 (lattice QCD + QED) | split obtained from the competition of the two effects; per-sector values not quoted in the abstract, not reopened here |
+| Borsanyi et al. (BMW), arXiv:1406.4088 (lattice QCD + QED) | `1.00 ± 0.16` MeV, as quoted in `cottingham-np-split-comparison.md`; not in the abstract, not reopened here |
 | Pathway A1 | `1.416` MeV |
 
-A1's EM leg is within `0.3σ` of Walker-Loud–Carlson–Miller and `5.2σ` above Gasser–Leutwyler–Rusetsky, the more recent dispersive analysis. Its total agrees with CODATA to 35 eV, so if the GLR value is right the strong leg must be too large by about the same amount. The A1 audit eliminates the competing arms by consistency theorems, but the choice of subtraction scheme itself is an external input from one of two disagreeing literature values. Read A1's 35 eV as conditional on that choice as well as on `ident:type-b-higgs-pole-split` and `conj:cottingham-np-split`; this note does not change its status.
+A1's EM leg is within `0.3σ` of Walker-Loud–Carlson–Miller, `2.6σ` above the lattice value, and `5.2σ` above Gasser–Leutwyler–Rusetsky, the more recent dispersive analysis. Its total agrees with CODATA to 35 eV, so if the GLR value is right the strong leg must be too large by about the same amount. The A1 audit eliminates the competing arms by consistency theorems, but the choice of subtraction scheme itself is an external input from one of two disagreeing literature values. Read A1's 35 eV as conditional on that choice as well as on `ident:type-b-higgs-pole-split` and `conj:cottingham-np-split`; this note does not change its status.
 
-Abstracts opened 2026-12-26 at export.arxiv.org.
+Abstracts opened 2026-12-26 at export.arxiv.org. The comparison block already cites GLR 2020 and the lattice value but does not state the σ distances; adding them is a content change and is put to the owner.
 
 ## 5. Open
 
