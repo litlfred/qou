@@ -68,29 +68,29 @@ theorem lt_length_filter_iff (j : ℕ) :
         omega
 
 theorem colLen_ofRowLens (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (j : ℕ) :
-    (ofRowLens l hl).colLen j = (l.filter fun r => j < r).length := by
+    (ofRowLens l (List.sortedGE_iff_pairwise.mpr hl)).colLen j = (l.filter fun r => j < r).length := by
   apply le_antisymm
   · by_contra hc
     push_neg at hc
-    have hmem : ((l.filter fun r => j < r).length, j) ∈ ofRowLens l hl :=
+    have hmem : ((l.filter fun r => j < r).length, j) ∈ ofRowLens l (List.sortedGE_iff_pairwise.mpr hl) :=
       mem_iff_lt_colLen.mpr hc
     rw [mem_ofRowLens] at hmem
     exact (lt_irrefl _) ((lt_length_filter_iff j l hl _).mpr hmem)
   · by_contra hc
     push_neg at hc
-    have hmem : ((ofRowLens l hl).colLen j, j) ∈ ofRowLens l hl := by
+    have hmem : ((ofRowLens l (List.sortedGE_iff_pairwise.mpr hl)).colLen j, j) ∈ ofRowLens l (List.sortedGE_iff_pairwise.mpr hl) := by
       rw [mem_ofRowLens]
       exact (lt_length_filter_iff j l hl _).mp hc
     exact (lt_irrefl _) (mem_iff_lt_colLen.mp hmem)
 
 /-- **The two hook encodings agree on every cell.** -/
 theorem hook_ofRowLens (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) {i j : ℕ}
-    (hij : (i, j) ∈ ofRowLens l hl) :
-    hookAt l i j = QOU.QBeta.WenzlWeight.hook (ofRowLens l hl) (i, j) := by
+    (hij : (i, j) ∈ ofRowLens l (List.sortedGE_iff_pairwise.mpr hl)) :
+    hookAt l i j = QOU.QBeta.WenzlWeight.hook (ofRowLens l (List.sortedGE_iff_pairwise.mpr hl)) (i, j) := by
   have hrow := mem_iff_lt_rowLen.mp hij
   have hcol := mem_iff_lt_colLen.mp hij
   obtain ⟨hi, hj⟩ := mem_ofRowLens.mp hij
-  have hr : (ofRowLens l hl).rowLen i = l[i] := rowLen_ofRowLens ⟨i, hi⟩
+  have hr : (ofRowLens l (List.sortedGE_iff_pairwise.mpr hl)).rowLen i = l[i] := rowLen_ofRowLens ⟨i, hi⟩
   have hc := colLen_ofRowLens l hl j
   have hhead : j < l.headI := by
     cases l with
@@ -129,7 +129,7 @@ theorem list_range_flatMap_prod {M : Type*} [CommMonoid M] (f : ℕ → M) (L : 
 
 /-- The cells of `ofRowLens l` as an indexed union of rows. -/
 theorem cells_ofRowLens (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
-    (ofRowLens l hl).cells
+    (ofRowLens l (List.sortedGE_iff_pairwise.mpr hl)).cells
       = (range l.length).biUnion fun i => (range (l.getD i 0)).map ⟨(i, ·), fun _ _ h => by
           simpa using h⟩ := by
   ext ⟨i, j⟩
@@ -145,7 +145,7 @@ theorem cells_ofRowLens (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
 theorem hooks_prod_eq {M : Type*} [CommMonoid M] (f : ℕ → M) (l : List ℕ)
     (hl : List.Sorted (· ≥ ·) l) :
     ((hooks l).map f).prod
-      = ∏ x ∈ (ofRowLens l hl).cells, f (QOU.QBeta.WenzlWeight.hook (ofRowLens l hl) x) := by
+      = ∏ x ∈ (ofRowLens l (List.sortedGE_iff_pairwise.mpr hl)).cells, f (QOU.QBeta.WenzlWeight.hook (ofRowLens l (List.sortedGE_iff_pairwise.mpr hl)) x) := by
   classical
   rw [hooks, list_range_flatMap_prod, cells_ofRowLens l hl, prod_biUnion]
   · refine prod_congr rfl fun i hi => ?_
