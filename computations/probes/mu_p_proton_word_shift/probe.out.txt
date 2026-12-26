@@ -1,0 +1,35 @@
+w = 0.010896867, x = h^2 = 0.043706209; needed 6 - S = 2.2388e-04 = 1.885 w^2 = 0.1172 x^2 = 2.682 x^3
+
+Class A, sl_N, fundamental colours: 1 - tau = x^2 (1 - 1/[N]^2)
+  N= 2: 6(1-tau) = 8.6270e-03 =   38.5 x needed;  m=1:  6.42 x needed
+  N= 3: 6(1-tau) = 1.0224e-02 =   45.7 x needed;  m=1:  7.61 x needed
+  N= 4: 6(1-tau) = 1.0783e-02 =   48.2 x needed;  m=1:  8.03 x needed
+  N=10: 6(1-tau) = 1.1380e-02 =   50.8 x needed;  m=1:  8.47 x needed
+
+Class A, sl_2, colours (a,b,c): x^2 coefficient, and 1 - tau at the pin
+  (1, 2, 2): coefficient  0.00000, formula prod(n^2-1)/36 =  0.00000;  m=1 at the pin     0.00 x needed
+  (2, 2, 2): coefficient  0.75000, formula prod(n^2-1)/36 =  0.75000;  m=1 at the pin     6.42 x needed
+  (2, 2, 3): coefficient  2.00000, formula prod(n^2-1)/36 =  2.00000;  m=1 at the pin    17.44 x needed
+  (2, 3, 3): coefficient  5.33335, formula prod(n^2-1)/36 =  5.33333;  m=1 at the pin    47.35 x needed
+  (3, 3, 3): coefficient 14.22230, formula prod(n^2-1)/36 = 14.22222;  m=1 at the pin   128.25 x needed
+  (2, 2, 4): coefficient  3.75002, formula prod(n^2-1)/36 =  3.75000;  m=1 at the pin    33.53 x needed
+  (2, 3, 4): coefficient 10.00006, formula prod(n^2-1)/36 = 10.00000;  m=1 at the pin    91.03 x needed
+
+Class B: smallest move of an integral lift whose first nonzero term is x^k, coefficients <= H
+  k=1 H= 1: >=  186.299 x needed
+  k=1 H= 6: >=  141.687 x needed
+  k=1 H=12: >=   88.153 x needed
+  k=2 H= 1: >=    8.142 x needed
+  k=2 H= 6: >=    6.193 x needed
+  k=2 H=12: >=    3.853 x needed
+  k=3 H= 1: >=    0.356 x needed
+  k=3 H= 6: >=    0.271 x needed
+  k=3 H=12: >=    0.168 x needed
+
+Look-elsewhere: rationals p/r, r <= 12, within 1 sigma of the needed coefficient
+  w^2: 16 hits: 17/10, 12/7, 19/11, 7/4, 16/9, 9/5, 20/11, 11/6, 13/7, 15/8, 17/9, 19/10, 21/11, 23/12, 2, 25/12
+  x^2: 2 hits: 1/9, 1/8
+  x^3: 28 hits: 12/5, 29/12, 17/7, 22/9, 27/11, 5/2, 28/11, 23/9, 18/7, 31/12, 13/5, 21/8, 29/11, 8/3, 27/10, 19/7, 30/11, 11/4, 25/9, 14/5, 31/11, 17/6, 20/7, 23/8, 26/9, 29/10, 32/11, 35/12
+
+Form C (audit 2026-12-23 part D): proton pin - alpha pin = -0.0035 +- 0.0224 ppb
+  moving the proton pin by +11.614 ppb leaves 518 sigma
