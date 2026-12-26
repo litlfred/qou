@@ -2,10 +2,10 @@
 # qou-j1fx
 $schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic TwistedFrobeniusHopf (18 modules)
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-28T20:58:31Z
-updated_at: 2026-12-25T20:30:00Z
+updated_at: 2026-12-26T07:45:00Z
 parent: qou-qm2d
 ---
 
@@ -25,3 +25,6 @@ All 21 blocks are in PR #19454, in 6 batches, each independently reviewed agains
 
 ## 2026-12-25 19:45Z
 #19454 merged 19:43Z. Only the owner card on the last 4 modules (cmsg_01CLiYvjTLE97k3bqmy2GDQM4Bx9xj8TAz9kgk1Xh4ja4E) remains.
+
+## 2026-12-26 07:45Z — completed
+Owner tap 07:42Z on card cmsg_01CLiYvjTLE97k3bqmy2GDQM4Bx9xj8TAz9kgk1Xh4ja4E: "Mark them as helpers, no blocks". TangentHopf and TangentHopfNoIntegral back prop:jet-prolongation, SplayBialgebra backs prop:skew-poisson-integration, NakayamaGradingObstruction is a bare parity lemma: helpers, no block. HopfCubicOddCarrier (c3) stays with the thread that holds the c3 probes. All 21 blocks and both copy fixes merged in #19454.
