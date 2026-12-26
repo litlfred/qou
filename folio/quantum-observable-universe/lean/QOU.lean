@@ -4808,6 +4808,7 @@ import QOU.PreTranscription.T2ChebyshevKineticErrorOrder
 import QOU.PreTranscription.T2CoactionDefect
 import QOU.PreTranscription.T2ColourFusionNoGo
 import QOU.PreTranscription.T2ColourWeightsNotInLorentzPlane
+import QOU.PreTranscription.T2HyperchargeLineFromLevi
 import QOU.PreTranscription.T2DqVaryingParameter
 import QOU.PreTranscription.T2DualityFixesGenerated
 import QOU.PreTranscription.T2FundamentalCalculusClassicalLimit
