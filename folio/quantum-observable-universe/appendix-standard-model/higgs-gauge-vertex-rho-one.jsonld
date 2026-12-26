@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-higgs-gauge-vertex-rho-one",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:higgs-gauge-vertex-rho-one",
+  "kind": "proposition",
+  "title": "On the bidoublet vacuum the Higgs–gauge vertex words obey ρ = 1, and a triplet vev breaks it",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-higgs-bidoublet-vacuum"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-higgs-gauge-vertex-rho-one"
+  ],
+  "tags": [
+    "higgs",
+    "custodial-symmetry",
+    "rho-parameter",
+    "quaternion"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsGaugeVertexWordsCustodialRho.rho_eq_one_ring_form",
+  "text": "higgs-gauge-vertex-rho-one.md",
+  "provenance": "authored"
+}

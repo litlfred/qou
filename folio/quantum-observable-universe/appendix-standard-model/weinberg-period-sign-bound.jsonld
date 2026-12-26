@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-weinberg-period-sign-bound",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weinberg-period-sign-bound",
+  "kind": "proposition",
+  "title": "In the cleared one-loop law a period with 109 t > 9 α⁻¹ forces a negative sin²θ_W",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weinberg-period-candidates"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "unification-period",
+    "ordered-ring"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeinbergPeriodFiniteLimit.sin2_neg_of_period_large",
+  "text": "weinberg-period-sign-bound.md",
+  "provenance": "authored"
+}

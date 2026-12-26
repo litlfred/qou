@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/second-doublet-odd-direction",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/second-doublet-odd-direction"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d24c40ef7d22",
+          "ts": "ce66775eb6a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0758454cffe36190965e5db4249569df45030763",
+        "evidence": "Independent review agent compared statement and proof narrative with the cited Lean theorems in QOU.StandardModel (2026-12-26); all 12 findings fixed (hypotheses added, one-way vs iff, overclaims removed); every ref checked with #check."
+      }
+    ]
+  }
+}

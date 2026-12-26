@@ -1,0 +1,7 @@
+*Let $G$ be a group with a homomorphism $e : G \to \mathbb{Z}$ and an endomorphism $M$ with $e(M g) = -e(g)$. If $e(\beta) \ne 0$, then $\beta$ is not conjugate to $M\beta$.*
+
+*For the braid groups, with $e$ the exponent sum (a homomorphism $B_n \to \mathbb{Z}$, a standard fact cited, not formalised) and $M$ the mirror $\sigma_i^{\pm1} \mapsto \sigma_i^{\mp1}$, the candidate words have exponent sums: $\sigma_0^6$ (the $Z$, $T(2,6)$): $6$; $\sigma_0^8$ ($T(2,8)$): $8$; $\sigma_0^8\sigma_1 \in B_3$: $9$; the electron $\sigma_0\sigma_1\sigma_0$: $3$; the figure-eight word $\sigma_0\sigma_1^{-1}\sigma_0\sigma_1^{-1}$: $0$; the belted word: $0$. In a two-strand slot with $\sigma^2 = h\sigma + 1$, $h = q - q^{-1}$ and $q\,q^{-1} = 1$, the bar-even part of $\sigma^8$ is the scalar $\sigma^8 + \sigma^{-8} = q^8 + q^{-8}$, and likewise $q^6 + q^{-6}$ for $\sigma^6$.*
+
+By [the antiparticle definition](#def:antiparticle) the CP image is the mirror word with dual weights. So $T(2,6)$ and $T(2,8)$ are not self-conjugate in the strict sense of conjugacy of braids; the figure-eight word is not obstructed by this invariant. This fits the Higgs carrier ruling: $T(2,8)$ carries the Higgs doublet, which is not its own antiparticle, the Higgs scalar $h$ is its bar-even part, a scalar fixed by the bar involution, and $4_1$, amphichiral, is the mass mechanism.
+
+> **Scope.** Exponent sum is one invariant; a zero sum does not prove conjugacy.

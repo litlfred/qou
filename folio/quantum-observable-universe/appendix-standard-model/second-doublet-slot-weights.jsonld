@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-second-doublet-slot-weights",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:second-doublet-slot-weights",
+  "kind": "remark",
+  "title": "Second-doublet term types as Markov-trace weights: only w₃ + w₂₁ = 1 is derived",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-higgs-chain-h-order"
+  ],
+  "tags": [
+    "higgs",
+    "second-doublet",
+    "markov-trace",
+    "named-premise"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Sm36SecondDoublet.slot_weights_sum",
+  "text": "second-doublet-slot-weights.md",
+  "provenance": "authored"
+}

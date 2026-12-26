@@ -1,0 +1,5 @@
+With a second Higgs doublet $H_2$, the 36-row operator table misses term types (six are encoded: the $H_2$ quartic, mass and kinetic mixing, the two odd quartics and the $H_2$ Yukawa), and no selection rule from the Hecke structure forbids the odd ones. A reading, carried by a class with no instance, gives the coefficient of a term with $a$ slots $H$ (block $(3)$) and $b$ slots $H_2$ (block $(2,1)$) as the Convention-D Markov trace of the chain of slot projectors joined by $a + b - 1$ crossings. As part of the reading, that trace is taken to factor, as the Markov property suggests, as $z^{a+b-1}\,w_3^{\,a}\,w_{21}^{\,b}$ with
+$$z = \frac{q^3}{q^2+1}, \qquad w_3 = \frac{q^4+1}{(q^2+1)^2}, \qquad w_{21} = \frac{2q^2}{(q^2+1)^2}.$$
+The only derived content is that the two slot weights sum to one, $(q^4 + 1) + 2q^2 = (q^2+1)^2$ over any commutative ring. Separately, for an idempotent $e$ with $ef = 0$ and $x$ commuting with $e$, $e\,x\,(1 - e - f) = 0$: a term that mixes the two slots through such a projector vanishes.
+
+> **Scope.** The coefficient reading is not derived. Derivative and fermion decorations of a term are not covered.

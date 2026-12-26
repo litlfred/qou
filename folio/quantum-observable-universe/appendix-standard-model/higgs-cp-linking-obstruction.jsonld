@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-higgs-cp-linking-obstruction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:higgs-cp-linking-obstruction",
+  "kind": "proposition",
+  "title": "The mirror negates the linking number, so every T(2,n) carrier and the electron fail P and CP, while the belted word is conjugate to its mirror",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/prop-higgs-cp-exponent-sum"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-higgs-cp-linking-obstruction"
+  ],
+  "cites": [
+    "references/rolfsen"
+  ],
+  "tags": [
+    "higgs",
+    "cp-image",
+    "linking-number",
+    "artin-representation"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsCPSymmetryTypes.torus_mirror_changes_linkSum",
+  "text": "higgs-cp-linking-obstruction.md",
+  "provenance": "authored"
+}

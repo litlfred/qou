@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-a4-singlet-higgs-degenerate-yukawa",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:a4-singlet-higgs-degenerate-yukawa",
+  "kind": "proposition",
+  "title": "A Higgs in a one-dimensional A₄ character gives a Yukawa form with one common mass",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-higgs-bidoublet-vacuum"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-a4-singlet-higgs-degenerate-yukawa"
+  ],
+  "tags": [
+    "yukawa",
+    "flavour",
+    "A4",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.StandardModel.A4SingletHiggsDegenerateYukawa.yukawa_singlet_diagonal",
+  "text": "a4-singlet-higgs-degenerate-yukawa.md",
+  "provenance": "authored"
+}

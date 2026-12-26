@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-weak-carrier-component-count",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weak-carrier-component-count",
+  "kind": "proposition",
+  "title": "The W word σ₀⁴ closes to two components and the weak-table word (σ₀σ₁)⁵ to one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
+  ],
+  "cites": [
+    "references/rolfsen"
+  ],
+  "tags": [
+    "electroweak",
+    "torus-link",
+    "braid-closure",
+    "components"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeakCarrierComponents.w_ne_t35_components",
+  "text": "weak-carrier-component-count.md",
+  "provenance": "authored"
+}
