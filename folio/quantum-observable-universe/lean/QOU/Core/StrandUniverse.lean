@@ -340,6 +340,31 @@ theorem twoStrandChiral_extendQ [S.fibre.Faithful] (Q : QuantumObservableUnivers
   exact S.fibre.map_injective
     (whiskerRight_cancel (Q.fibreFunctor.mapIso (λ_ (𝟙_ Q.C)) ≪≫ (Functor.Monoidal.εIso Q.fibreFunctor).symm) h3))
 
+theorem braiding_eq_inv_strand (D : Type u) [Category.{v} D] [Preadditive D] [Linear R D] [MonoidalCategory D]
+    [MonoidalPreadditive D] [MonoidalLinear R D] [BraidedCategory D] (h : (β_ S.V S.V).hom = (β_ S.V S.V).inv) :
+    (β_ (S.strand D) (S.strand D)).hom = (β_ (S.strand D) (S.strand D)).inv := by
+  have h2 : (β_ (𝟙_ D) (𝟙_ D)).hom = (β_ (𝟙_ D) (𝟙_ D)).inv := by
+    rw [← cancel_epi (β_ (𝟙_ D) (𝟙_ D)).hom, Iso.hom_inv_id, unit_braiding, Category.comp_id]
+  exact congrArg₂ (fun x y => pure (R := R) (X := S.strand D ⊗ S.strand D) (Y := S.strand D ⊗ S.strand D) x y) h h2
+
+/-- The crossing of the fundamental object, if the crossing of `V` is a combination of the identity and of the cap and cup. -/
+theorem braiding_strand (D : Type u) [Category.{v} D] [Preadditive D] [Linear R D] [MonoidalCategory D]
+    [MonoidalPreadditive D] [MonoidalLinear R D] [BraidedCategory D] {x y : R}
+    (h : (β_ S.V S.V).hom = x • 𝟙 _ + y • (S.cap ≫ S.cup)) :
+    (β_ (S.strand D) (S.strand D)).hom = x • 𝟙 _ + y • (S.cap' D ≫ S.cup' D) := by
+  rw [cap', cup', pure_comp, Iso.hom_inv_id, ← pure_smul_left, LinTensor.id_eq, ← pure_smul_left]
+  refine Eq.trans ?_ (pure_add_left (X := S.strand D ⊗ S.strand D) (Y := S.strand D ⊗ S.strand D) (x • 𝟙 (S.V ⊗ S.V))
+    (y • (S.cap ≫ S.cup)) (𝟙 (𝟙_ D ⊗ 𝟙_ D)))
+  exact congrArg₂ (fun x y => pure (R := R) (X := S.strand D ⊗ S.strand D) (Y := S.strand D ⊗ S.strand D) x y) h unit_braiding
+
+/-- The strand passes freely through the objects of the second category: the double crossing is the identity. -/
+theorem double_braiding_strand (D : Type u) [Category.{v} D] [Preadditive D] [Linear R D] [MonoidalCategory D]
+    [MonoidalPreadditive D] [MonoidalLinear R D] [BraidedCategory D] (X : D) :
+    (β_ (S.strand D) (inr R S.C X)).hom ≫ (β_ (inr R S.C X) (S.strand D)).hom = 𝟙 _ := by
+  rw [braiding_hom_eq, braiding_hom_eq, pure_comp]
+  exact congrArg₂ (fun x y => pure (R := R) (X := S.strand D ⊗ inr R S.C X) (Y := S.strand D ⊗ inr R S.C X) x y)
+    (fullTwist_unit S.V) (unit_fullTwist X)
+
 end Chirality
 
 end StrandCategory
@@ -427,6 +452,29 @@ theorem chiral_strandTL (a : Rˣ) (ha : (a : R) ^ 2 ≠ 1) (Q : QuantumObservabl
   haveI : (strandTL a).fibre.Faithful := inferInstanceAs (strandFibre a rfl).Faithful
   exact (strandTL a).twoStrandChiral_extendQ Q (braiding_ne_inv a rfl ha)
 
+theorem braiding_eq_inv (a : Rˣ) {δ : R} (hδ : δ = -((a : R) ^ 2 + ((a⁻¹ : Rˣ) : R) ^ 2)) (ha : (a : R) ^ 2 = 1) :
+    letI := kaufBraided a hδ
+    (β_ (obj δ 1) (obj δ 1)).hom = (β_ (obj δ 1) (obj δ 1)).inv := by
+  letI := kaufBraided a hδ
+  have ha' : a⁻¹ = a := inv_eq_of_mul_eq_one_left (Units.ext (by rw [Units.val_mul, Units.val_one, ← sq, ha]))
+  have h := kauf_comp_kauf_inv a hδ
+  rw [ha'] at h
+  have h2 : (β_ (obj δ 1) (obj δ 1)).hom ≫ (β_ (obj δ 1) (obj δ 1)).hom = 𝟙 _ := by
+    erw [kaufBraided_one_one]
+    exact h
+  rw [← cancel_epi (β_ (obj δ 1) (obj δ 1)).hom, Iso.hom_inv_id, h2]
+
+/-- **The two crossings differ exactly if `a² ≠ 1`.** -/
+theorem chiral_strandTL_iff (a : Rˣ) (Q : QuantumObservableUniverse.{u, v, w} R) :
+    ((strandTL a).extendQ Q).TwoStrandChiral ↔ (a : R) ^ 2 ≠ 1 := by
+  refine ⟨fun hχ ha => hχ ?_, fun ha => chiral_strandTL a ha Q⟩
+  letI := Q.catInst; letI := Q.monInst; letI := Q.preInst; letI := Q.linInst; letI := Q.fibreMonoidal
+  letI := Q.fibreAdditive; letI := Q.fibreLinear; letI := Q.braidedInst
+  haveI := Q.fibreFaithful
+  haveI := monoidalPreadditive_of_faithful Q.fibreFunctor
+  haveI := monoidalLinearOfFaithful (R := R) Q.fibreFunctor
+  exact congrArg _ ((strandTL a).braiding_eq_inv_strand Q.C (braiding_eq_inv a rfl ha))
+
 /-- The square of the loop value minus four is a unit times the square of `a⁴ - 1`. -/
 theorem loop_sq_sub_four (a : Rˣ) :
     (-((a : R) ^ 2 + ((a⁻¹ : Rˣ) : R) ^ 2)) ^ 2 - 4 = ((a⁻¹ : Rˣ) : R) ^ 4 * ((a : R) ^ 4 - 1) ^ 2 := by
@@ -437,6 +485,11 @@ theorem loop_sq_sub_four (a : Rˣ) :
       ((a : R) ^ 2 - ((a⁻¹ : Rˣ) : R) ^ 2) ^ 2 + 4 * (((a : R) * ((a⁻¹ : Rˣ) : R)) ^ 2 - 1) := by ring
   rw [h1, h2, h]
   ring
+
+theorem loop_nonZeroDivisor_iff (a : Rˣ) : (-((a : R) ^ 2 + ((a⁻¹ : Rˣ) : R) ^ 2)) ^ 2 - 4 ∈ nonZeroDivisors R ↔
+    (a : R) ^ 4 - 1 ∈ nonZeroDivisors R := by
+  rw [loop_sq_sub_four, mul_mem_nonZeroDivisors, sq, mul_mem_nonZeroDivisors, and_self]
+  exact and_iff_right ((a⁻¹).isUnit.pow 4).mem_nonZeroDivisors
 
 /-- **A universe for every unit.** Over `R` with a quantum observable universe, a unit `a` such that `a⁴ - 1` is not a zero divisor
 and `R` is not zero gives a quantum observable universe with two different crossings, a fundamental module that is free of rank
