@@ -1,7 +1,7 @@
 ---
 # qou-m3ad
 title: 'M3: H_Ad is the dtMin projection (R1 is dtMax) -- not a re-description; but support is ONE data point and rival H_floor survives'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - route-c
     - reorg-2026-10-04
 created_at: 2026-08-18T21:00:00Z
-updated_at: 2026-12-26T01:20:53Z
+updated_at: 2026-12-26T01:21:52Z
 parent: b9cj
 ---
 
@@ -266,3 +266,15 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-26 — re-claimed (thread 'Build the q-Clifford spin lift on SU_q(2)', session https://claude.ai/code/session_0151ZZK1AQgPjHBPvrXKF3Ma)
 The 12-19 claim was reset on 12-22 after this session went quiet. Checked: git log origin/main since 2026-12-15 has no commit naming m3ad or x3iv. Next: the region matrices M_R(x;q) for the (-2,3,7) blocks, starting from GGM 2012.00062.
+
+
+## Part 12 (2026-12-26): the 'missing region matrices' are already on main; item 1 answered at leading order
+
+Corpus-grep before starting found that this bean's stated missing input (Part 11, also qou-x3iv Part 18/19) is stale. docs/audits/2026-12-11-pretzel-237-stokes-x-deformed.md already holds:
+- the integer region data for regions I, II and IV (Borel-Pade, order 70 at 300 digits; order-110 check at 420 digits);
+- S+ = S_{I->II} at leading order in q-tilde, a 6x6 unipotent matrix whose every entry is Q^c p(sigma), with Q = q-tilde^{1/2}, sigma = x-tilde^{1/2} + x-tilde^{-1/2}, p in Z[sigma], and c odd exactly when p is odd.
+Re-ran the exact checker today (PYTHONPATH=computations python3 computations/probes/aomega_m3_pretzel_stokes_x_exact_probe.py): G1-G5 all True.
+
+Consequence for item 1 (H_Ad's one-sided test). The pretzel's Stokes entries are built from sigma, the fundamental character chi_V, not from s(x) = x + 1 + 1/x. Even entries (c even) lie in Z[s], since sigma^2 = s + 1. Odd entries do not: for example, c <- -1.80 = Q sigma has odd degree in x-tilde^{1/2}, so it is not in Z[s]. So H_Ad's polynomial claim, as stated, fails for the (-2,3,7) pretzel. It survives only in the restated form 'the adjoint enters as chi_V^2 - 1'. This is the fourth independent derivation of the Part 11 ring verdict (block route, operator route qou-lzzi, orthogonality Part 19, and now the Stokes entries themselves). The core count (3 under both H_Ad and H_floor) is unaffected, so H_floor is untouched. Scope (a): numerical Borel-Pade evidence plus exact bookkeeping, no proof.
+
+Qualifications, unchanged from the 12-11 audit: entries are on the q-tilde side (the ring verdict was derived for q); leading order only; signs and thimble orientations not fixed canonically; the region IV -> I transition is not done; GZ entries between two real saddles are unresolved. Those are what remain. Bean released to todo (Rule 13a: the hypothesis stays open).
