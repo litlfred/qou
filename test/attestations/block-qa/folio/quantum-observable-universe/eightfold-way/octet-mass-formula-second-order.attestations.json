@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/octet-mass-formula-second-order",
+    "path": "folio/quantum-observable-universe/eightfold-way/octet-mass-formula-second-order"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e00ab4ec5003",
+          "ts": "1c49b3ae645a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:21:19.757759Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "First review. lean/QOU/EightfoldWay/GellMannOkuboSecondOrder.lean (masses ×16, fourD=4d): item 1 = gmo_second_order (16(4e-3f)), gmo_baryon_second_order (same), gmo_blind_to_Yd; item 2 = decuplet_second_order (8(4e+9f+6g) at scale 16 = ½(4e+9f+6g)) and decuplet_second_differences_equal; item 3 = gmo_zero_decuplet_nonzero, decuplet_zero_gmo_nonzero; item 4 (Field, CharZero) = meson_octet_g_absorbed, decuplet_g_absorbed; item 5 = meson/baryon_octet_second_order_surjective and gmo_combination/gmo_baryon_surjective. State (4d,Y) assignments match I,Y. No measured value in any proof (the ≈6% figures are docstring prose only). prf md explains the scaling, the parity cancellation of g, the absorption shifts and gives the explicit surjectivity coefficients, which match the Lean witnesses. Compiled lean-direct; #print axioms standard."
+      }
+    ]
+  }
+}

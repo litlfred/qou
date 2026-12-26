@@ -24,6 +24,21 @@
         "reviewed_at": "2026-12-08T21:45:06.608Z",
         "reviewed_sha": "26f3d62f13591f0b652263aecd56f46c2400dbf0",
         "notes": "Exposition: ok. Parts (1)-(3) in woronowicz-3d-kostant-quillen-bismut-spinor.md and their narrative proof steps in woronowicz-3d-kostant-quillen-bismut-spinor-proof.md match QOU.QuantumGroup.Woronowicz3DKostantSpinor.woronowicz_3d_kostant_and_quillen_bismut_superconnection (Woronowicz3DKostantSpinor.lean) 1-to-1: (1) leftInvShift_counit, leftInvShift_haar_idem, leftInvShift_comp, and HaarSpinorRankTwoData.internalSpinorIdem_piHalf; (2) qKostantDirac3D_sq_offDiag_upper/lower, twoQLeviCivitaDirac3D_sub_one_sq, classicalRoundS3LeviCivita_charpoly_factor, and classicalRoundS3Offset_cleared_sq; (3) quillen_bismut_superconnection_sq_odd and supertrace_anticomm_odd_eq_zero. 0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 Real."
+      },
+      {
+        "field_hash": {
+          "md": "93c6b70f7702",
+          "ts": "18749740f996"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:16:10.164113Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Stale cause 7f4f32dad77: cite key woronowicz1987 -> woronowicz1987-twisted-su2; math unchanged. Checked lean/QOU/QuantumGroup/Woronowicz3DKostantSpinor.lean woronowicz_3d_kostant_and_quillen_bismut_superconnection: item 1 = leftInvShift_counit/_haar_idem/_comp (≫ diagrammatic, so X_φ≫X_ψ = X_ψ∘X_φ = X_{ψ⋆φ}) and internalSpinorIdem_piHalf with HaarSpinorRankTwoData :225 (norms, orthogonality = stated pair); item 2: Woronowicz3DSpinorData :493 (P idempotent, q2*qi2=1, block conditions, q-commutation laws with qi2², qi2 = md's q_2^{-2}, q_2^{-1}), qKostantDirac3D :914 = family(1,1,-2q2,2qi2), off-diagonal vanishings, LC square, charpoly factor and (2n+3)²; Λ_Kostant=(n+1)² is classicalKostantCasimirDoubled_eq_sq :1039; item 3 decomposition, supertrace vanishing, and Γ-evenness of A_q² (:1190). Proof md explains each part. Compiled lean-direct; #print axioms standard."
       }
     ]
   }

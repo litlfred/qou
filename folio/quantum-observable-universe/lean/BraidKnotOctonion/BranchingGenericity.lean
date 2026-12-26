@@ -229,8 +229,8 @@ theorem sum_wenzlWeight_addCellOrSelf (Q : F) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1)
     · rw [if_neg h, if_neg h, zero_div]
   rw [Finset.sum_congr rfl hrw, ← Finset.sum_div,
     sum_schurPrincipal_addCellOrSelf Q hQ0 hQ1 hgen hrμ,
-    show (∑ k ∈ Finset.range r, Q ^ k) = levelBracket r Q from rfl, wenzlWeight, pow_succ]
-  field_simp
+    show (∑ k ∈ Finset.range r, Q ^ k) = levelBracket r Q from rfl, wenzlWeight, pow_succ,
+    mul_comm (levelBracket r Q ^ _) (levelBracket r Q), ← div_div, mul_div_cancel_left₀ _ hbr]
 
 /-- **The one addable cell the `range r` sum omits carries weight zero.**
 

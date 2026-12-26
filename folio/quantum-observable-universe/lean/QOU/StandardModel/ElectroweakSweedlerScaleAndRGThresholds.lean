@@ -82,7 +82,8 @@ Formalizes the mathematical core of Standard Model Package 3 (`qou-ewsb`, `Q-Gap
 namespace QOU.StandardModel.EWSweedlerRG
 
 open QOU.QBeta.SweedlerWeakDegreeCount (singlePassageAmp multiChannelAmp multiChannelRate
-  singlePassageAmp_eq sweedler_weak_degree_ladder)
+  singlePassageAmp_eq sweedler_weak_degree_ladder multiChannelAmpR multiChannelRateR
+  sweedler_weak_degree_ladderR)
 open QOU.LiftingDescent (Sweedler)
 open QOU.QInteger (qIntBal)
 
@@ -106,14 +107,14 @@ weak decay rate `Γ / m⁵ = gF_dimless²` so that the dimensionless Fermi coupl
 amplitude (equivalently the 2-vertex `W`-exchange squared rate `multiChannelRate 2 q = (q² - 1)⁴`),
 the cleared Fermi relation `2 · gF_dimless² · (v / m)⁴ = 1` (`G_F = 1 / (√2 v²)`) is equivalent to
 `2 · ((v / m) · (q² - 1)²)⁴ = 1`. -/
-theorem fermi_vev_scaling_of_fourHopSquaredRate {K : Type*} [Field K]
-    (q gF_dimless v_over_m : K) (hq : q ≠ 0)
-    (hgF : gF_dimless = multiChannelAmp 4 q) :
-    gF_dimless = multiChannelRate 2 q ∧
-    gF_dimless ^ 2 = multiChannelRate 4 q ∧
+theorem fermi_vev_scaling_of_fourHopSquaredRate {K : Type*} [CommRing K]
+    (q gF_dimless v_over_m : K) (hq : IsUnit q)
+    (hgF : gF_dimless = multiChannelAmpR 4 q) :
+    gF_dimless = multiChannelRateR 2 q ∧
+    gF_dimless ^ 2 = multiChannelRateR 4 q ∧
     (2 * gF_dimless ^ 2 * v_over_m ^ 4 = 1 ↔
       2 * (v_over_m * (q ^ 2 - 1) ^ 2) ^ 4 = 1) := by
-  have hl := sweedler_weak_degree_ladder q hq
+  have hl := sweedler_weak_degree_ladderR q hq
   rcases hl with ⟨_, _, hr2, ha4, hr4⟩
   refine ⟨?_, ?_, ?_⟩
   · rw [hgF, ha4, hr2]
@@ -125,13 +126,13 @@ theorem fermi_vev_scaling_of_fourHopSquaredRate {K : Type*} [Field K]
 Under `#9204`'s direct identification `gF_dimless = multiChannelRate 4 q = (q² - 1)⁸`, the cleared
 Fermi relation `2 · gF_dimless² · (v / m)⁴ = 1` is equivalent to
 `2 · ((v / m) · (q² - 1)⁴)⁴ = 1`. -/
-theorem fermi_vev_scaling_of_fourHopDirectNorm {K : Type*} [Field K]
-    (q gF_dimless v_over_m : K) (hq : q ≠ 0)
-    (hgF : gF_dimless = multiChannelRate 4 q) :
+theorem fermi_vev_scaling_of_fourHopDirectNorm {K : Type*} [CommRing K]
+    (q gF_dimless v_over_m : K) (hq : IsUnit q)
+    (hgF : gF_dimless = multiChannelRateR 4 q) :
     gF_dimless = (q ^ 2 - 1) ^ 8 ∧
     (2 * gF_dimless ^ 2 * v_over_m ^ 4 = 1 ↔
       2 * (v_over_m * (q ^ 2 - 1) ^ 4) ^ 4 = 1) := by
-  have hr4 := (sweedler_weak_degree_ladder q hq).2.2.2.2
+  have hr4 := (sweedler_weak_degree_ladderR q hq).2.2.2.2
   refine ⟨hgF.trans hr4, ?_⟩
   rw [hgF, hr4]
   constructor <;> intro h <;> linear_combination h

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lagrangian-dual-ray-cells",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lagrangian-dual-ray-cells",
+  "kind": "proposition",
+  "title": "Cells and monotonicity of the Lagrangian dual function along the ray to a maximiser, and two polynomial threshold bounds, over an ordered ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lagrangian-dual-function"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lagrangian-dual-ray-cells"
+  ],
+  "tags": [
+    "lagrangian-dual",
+    "concavity",
+    "ordered-ring",
+    "bernoulli-inequality"
+  ],
+  "leanRef": "qou:QOU.Optimization.EDMultiplier.dual_monotoneOn_ray",
+  "text": "lagrangian-dual-ray-cells.md",
+  "provenance": "authored"
+}
