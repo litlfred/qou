@@ -25,7 +25,7 @@ Commit 53c2f33dc3148513463aad6d21fc9f7251418cb6 on the local branch `claude/annu
 
 ## Done when
 - [x] The results compile without `sorry` or new axioms.
-- [ ] The checks pass.
+- [x] The checks pass (at 76b54480a2: KG, deletion guard, paper preflight, 16 ratchets).
 - [x] An agent other than the author reads the statements against the source and signs here.
 
 ## Every commutative ring (added 2026-12-26)
