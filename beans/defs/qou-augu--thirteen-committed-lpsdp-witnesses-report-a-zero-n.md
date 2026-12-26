@@ -432,3 +432,16 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 
 ## 2026-12-24 07:40Z claimed
 Claimed by 'Prove the Wulff stiffness limit' (refill after litlfred asked why threads sit idle). Any PR that changes a printed or predicted number must be marked needs-owner-merge.
+
+## 2026-12-26 resolution (branch claude/zero-dual-witnesses-2026-12-26)
+
+Re-swept main (3e111f7b263): 16 of 51 witnesses report y0* = 0. All 16 producers
+re-run on the exact rational simplex (scripts/zero-net-dual-exact-audit.py):
+y0 = 0 exactly everywhere; no solver artefact. Forced in every case:
+- 13 = H3 trace-form LP, t = G e0 (b0 = 1), radical = q-antisymmetriser.
+  Lean: QOU/Confinement/ZeroNetDualH3.lean `y_0_eq_zero_of_scaled_gram`.
+- 2 (aK-full, habiro) = partition LPs with radicals, sum v != 0, t.v = 0
+  (`y_0_eq_zero_of_cost_perp_radical`). Their y* = 1 +- 1e-17 shows float64 inputs: follow-up.
+- 1 (co-bond-order) has no net constraint; y0 "0" is a placeholder.
+confinement-lp, lp-duality-check, frobenius-repose: no witness on main.
+Audit: docs/audits/2026-12-26-zero-net-dual-witnesses.md. No printed number changes.
