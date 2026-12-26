@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-26T08:13:48.806024Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "QOU/LiftingDescent/ChenDividedPowerSignature.lean: definitions IsShuffleGroupLikeDP and chenSigMulDP match the md; item 1 = isShuffleGroupLikeDP_wordProd, item 2 = IsShuffleGroupLikeDP.chenSigMulDP, item 3 = isShuffleGroupLikeDP_piecewiseLinearDP (piecewiseLinearSigDP is defined recursively as the DP Chen product of segments; its equality with |w|! times piecewiseLinearSig is not proved, so 'the divided-power signature' in item 3 is by definition). Proof explains the Hurwitz lift well. But lean.ref names only item 2; items 1 and 3 are not stated by it. Needs a bundle theorem. Compiled exit 0; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "3dfd742ff453",
+          "ts": "48dfec9e0197"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:59:28.942003Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "Original fail resolved: folio/quantum-observable-universe/lean/QOU/LiftingDescent/ChenDividedPowerSignature.lean:208 chen_signature_divided_powers bundles items 1-3, matches the md definitions (IsShuffleGroupLikeDP :45, chenSigMulDP :51); item 3 now says the DP signature is defined as the DP Chen product of segments (piecewiseLinearSigDP). Compiled exit 0 (/tmp/v1/chen.out), axioms propext/Classical.choice/Quot.sound. NEW FAIL (unproved trailing claim, standing rule case 3): the md's closing sentence 'Over a field of characteristic 0, dividing by |w|! recovers the Chen signatures' is, for paths, exactly the agreement piecewiseLinearSigDP = |w|! * piecewiseLinearSig that the Lean docstring at :191-192 says is NOT proved, and the narrative proof does not prove it. Exact change: either (a) add a Lean lemma over a Q-algebra, piecewiseLinearSigDP xs w = (w.length)! * piecewiseLinearSig xs w (by induction, from chenSigMulDP of |.|!-scaled functions = |.|!-scaling of chenSigMul, i.e. C(n,k) k!(n-k)! = n!), add it to the bundle and a sentence to the proof; or (b) restrict the sentence to segments ('for a segment, P_x(w)/|w|! is the segment signature of [Chen signatures]', true by definition) and move the path statement to a remark."
       }
     ]
   }

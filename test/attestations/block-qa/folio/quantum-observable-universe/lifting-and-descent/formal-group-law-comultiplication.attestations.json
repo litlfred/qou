@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-26T08:13:48.845878Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "QOU/LiftingDescent/FormalGroupLawComul.lean: comul + comul_X (item 1), comul_coassoc :86 (item 2), comul_counit_left/right :107/:115 (item 3), affinePolyComul_isMatrixCoproduct + affinePolyComul_unique (item 4). lean.ref names only comul_coassoc (item 2). Also item 4 says Delta 'restricts to the polynomial ring'; the Lean defines affinePolyComul separately by the same formulas (:139) and proves no compatibility with comul on polynomials (affine_comul_X gives the values in power series only). Needs a bundle theorem and either a restriction lemma or a restated item 4. Compiled exit 0; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "6faf7dea144a",
+          "ts": "5558cdbe10e5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:59:13.259876Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/FormalGroupLawComul.lean:200 formalGroupLaw_comultiplication states items 1-4 (comul_X; coassoc; both counit laws; affine: comul on polynomials = polyTensorToSeries ∘ affinePolyComul (affine_comul_coe :177), affinePolyComul is a matrix-coefficient coproduct for affineMatrix and the unique one). Delta is an AlgHom by type. md item 4 now names Delta_pol and the natural map, matching polyTensorToSeries. Proof explains substitution composition and the generator argument. Original fail (ref named item 2 only; no restriction lemma) resolved. Compiled exit 0 (/tmp/v1/fgl.out); axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }
