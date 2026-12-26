@@ -159,7 +159,8 @@ theorem seminormalRep_jmPowSum {μ : YoungDiagram} [CharZero K] (q : K) (hq0 : q
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
   have h := seminormalRepOf_jmPowSum q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN m
-  simpa only [GenericParameter.rzpow_eq_zpow] using h
+  simp only [GenericParameter.rzpow_eq_zpow] at h
+  exact h
 
 /-- **An equivalence forces every content power sum to agree.**  The unconditional handle on
 pairwise inequivalence: not one number, but a whole family indexed by `m`. -/
