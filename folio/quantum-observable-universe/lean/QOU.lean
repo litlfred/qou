@@ -1217,6 +1217,7 @@ import MathlibExt.KashaevJones.Tensor
 import MathlibExt.KashaevJones.Twisted
 import MathlibExt.KashiwaraOperators
 import MathlibExt.KleinIcosahedral.Theorem
+import MathlibExt.LabelledCrossings
 import MathlibExt.LatticeConeCount
 import MathlibExt.LatticePairing
 import MathlibExt.LaurentCokernel
@@ -1267,6 +1268,7 @@ import MathlibExt.LieCohomology.UnitaryFormCount.Product
 import MathlibExt.LieCohomology.UnitaryFormCount.SplitVector
 import MathlibExt.LieCohomology.UnitaryInvariance
 import MathlibExt.LieCohomology.VanishingPlaces
+import MathlibExt.LieRankBaseChange
 import MathlibExt.LieValuedForms
 import MathlibExt.LightConeForm
 import MathlibExt.LineRestriction
@@ -2056,6 +2058,7 @@ import QOU.BraidsAndKnots.TFromTraceCyclicity
 import QOU.BraidsAndKnots.TFromTraceCyclicityAll
 import QOU.BraidsAndKnots.TFromTraceCyclicityH3
 import QOU.BraidsAndKnots.TLWallNumberFiltration
+import QOU.BraidsAndKnots.TensorPowerHighestWeights
 import QOU.BraidsAndKnots.TraceSideCatalan
 import QOU.BraidsAndKnots.TranCables
 import QOU.BraidsAndKnots.TranCablesOrderOne
@@ -2197,6 +2200,9 @@ import QOU.Confinement.AtomicitySelfDualToSymplectic
 import QOU.Confinement.AtomicityTangentForm
 import QOU.Confinement.LieRankEquiv
 import QOU.Confinement.LieRankSlEnd
+import QOU.Confinement.RankGroupLieCompactSU
+import QOU.Confinement.RankGroupLieCompactSU3
+import QOU.Confinement.RankGroupLieQuaternion
 import QOU.Confinement.SkewAdjointRankEnd
 import QOU.Confinement.SkewAdjointRankHyperbolic
 import QOU.Confinement.RankGroupLieEnd
@@ -2482,6 +2488,7 @@ import QOU.Core.EdgeShareTraceAlgebra
 import QOU.Core.EdgeShareUncappedCapped
 import QOU.Core.EdgeShift
 import QOU.Core.EdgeWedge
+import QOU.Core.EigenphaseCarrierClassicalLimit
 import QOU.Core.EisensteinShape
 import QOU.Core.Elaboration
 import QOU.Core.ElectricalFoldingRebound
@@ -3156,6 +3163,7 @@ import QOU.EightfoldWay.MurphyOctetMiddleOrders
 import QOU.EightfoldWay.MurphyOctetQDeformedGmo
 import QOU.EightfoldWay.MurphyOctetRegisterReading
 import QOU.EightfoldWay.NeutralLeptonFixesCharges
+import QOU.EightfoldWay.NeutralLeptonFixesChargesCleared
 import QOU.EightfoldWay.NonTraceMesonMassCandidates
 import QOU.EightfoldWay.NonetAnnularSingletAndBorromeanDischarge
 import QOU.EightfoldWay.NonetMixingUnconstrained
@@ -3283,6 +3291,7 @@ import QOU.Gravity.PalatiniTraceReversal
 import QOU.Gravity.StressEnergyConservation
 import QOU.Gravity.VacuumCouplingDropsOut
 import QOU.Gravity.ChargedMatterCoupling
+import QOU.Gravity.ChargeFromDeformation
 import QOU.GrobnerShirshov.BlockSplayPBW
 import QOU.GrobnerShirshov.ElectricalTL
 import QOU.GrobnerShirshov.FilteredSplayPBW
@@ -3773,6 +3782,7 @@ import QOU.MassTheory.MuonUnitRule
 import QOU.MassTheory.MuonVolumeFromAdditivity
 import QOU.MassTheory.MuonVolumeResidue
 import QOU.MassTheory.MuonLevelRatio
+import QOU.MassTheory.MuonMultipletDressing
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
 import QOU.MassTheory.MuonProtonGapTriangulationAndRadiativeBridge
 import QOU.MassTheory.MuonQedEwAndFigureEightFramingBridge
@@ -3812,6 +3822,9 @@ import QOU.MassTheory.PretzelBlochClass
 import QOU.MassTheory.PretzelFiveTwoComparison
 import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.ProtonConstantNoGo
+import QOU.MassTheory.ProtonStrandRigidity
+import QOU.MassTheory.ProtonThreeColours
+import QOU.MassTheory.ProtonTraceNoGo
 import QOU.MassTheory.ProtonFreeEndToEndMassLadderBridge
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveAndMuonGapTopDownBridge
@@ -4134,6 +4147,7 @@ import QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay
 import QOU.Nuclear.AomegaM2BPSCohomology
 import QOU.Nuclear.ArrangementComplementSymmetry
 import QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge
+import QOU.Nuclear.BagRadiusUndetermined
 import QOU.Nuclear.BarEvenJet
 import QOU.Nuclear.BarOddAntisymOffDiagonal
 import QOU.Nuclear.BarOddLadderEdgeSuppression
@@ -4911,8 +4925,6 @@ import QOU.StandardModel.BringPrymRiemannRochGenerations
 import QOU.StandardModel.BringS5HyperplaneSchurQuadraticIsotropyN64
 import QOU.StandardModel.BringThreeGenerationsAndTauSatellite
 import QOU.StandardModel.BringTwistFlipsHypercharge
-import QOU.StandardModel.BurauTwoBlockEnd
-import QOU.StandardModel.BurauTwoBlockKernelEnd
 import QOU.StandardModel.CEvNSAndSolarMSWResonanceBridge
 import QOU.StandardModel.CKMRowUnitarityWTwoAndDSemileptonicBridge
 import QOU.StandardModel.CSGramKappaAlgebraic
@@ -4975,6 +4987,7 @@ import QOU.StandardModel.CubicalAreaLawVolumeUniform
 import QOU.StandardModel.CubicalClosedSurfaceAnyDim
 import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.StandardModel.CubicalMinimalSurface
+import QOU.StandardModel.CubicalNeighbourhoods
 import QOU.StandardModel.CubicalPlaquetteWords
 import QOU.StandardModel.CupLineWordArtefacts
 import QOU.StandardModel.DISSumRulesAndCrewtherBridge
@@ -5095,16 +5108,14 @@ import QOU.StandardModel.GaugeCommutantHighestWeightGl3Model
 import QOU.StandardModel.GaugeCommutantHighestWeightModel
 import QOU.StandardModel.GaugeCommutantOperatorTensor
 import QOU.StandardModel.GaugeCommutantTensor
-import QOU.StandardModel.GaugeHeckeBraidThreeFaithful
 import QOU.StandardModel.GaugeHeckeCanonicalFaithfulness
-import QOU.StandardModel.BurauTwoBlockEnd
-import QOU.StandardModel.GaugeHeckeBraidThreeFaithful
 import QOU.StandardModel.GaugeHeckeHookExteriorBurau
 import QOU.StandardModel.GaugeSelfCouplingValue
 import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.GeorgiJarlskogTextureExact
 import QOU.StandardModel.GmoNonetEpsilonSize
+import QOU.StandardModel.GmoNonetSusceptibilityPremise
 import QOU.StandardModel.HQEBAndCHadronLifetimeHierarchyBridge
 import QOU.StandardModel.HadronBondMassTowerAndDiracSquareBridges
 import QOU.StandardModel.HadronOctetDecupletSpectrumBridge
@@ -5117,6 +5128,7 @@ import QOU.StandardModel.HeckeRelationsFromBraiding
 import QOU.StandardModel.HeckeTypeColourExclusion
 import QOU.StandardModel.HiggsBranchingRatiosAndLoopInterferenceBridge
 import QOU.StandardModel.HiggsCPReadings
+import QOU.StandardModel.HiggsCarrierCriterion
 import QOU.StandardModel.HiggsCPSymmetryTypes
 import QOU.StandardModel.HiggsCovariantShadowObstruction
 import QOU.StandardModel.HiggsGaugeVertexWordsCustodialRho
@@ -5175,6 +5187,7 @@ import QOU.StandardModel.LowQ2HadronicF3Box
 import QOU.StandardModel.MagneticCupTraceWeight
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
+import QOU.StandardModel.LabelledStrandVolume
 import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.MatterPairChannelClasses
 import QOU.StandardModel.MirrorInvariantNeutron
@@ -5428,6 +5441,7 @@ import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
 import QOU.StandardModel.TauPositivityThreshold
 import QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge
 import QOU.StandardModel.ThetaQcdFramingCp
+import QOU.StandardModel.ThresholdPeriodBound
 import QOU.StandardModel.TopHelicityAndWBosonDecaysBridge
 import QOU.StandardModel.TopWidthGoldstoneEquivalenceAndNoToponiumBridge
 import QOU.StandardModel.TorusLinkElectroweakSchurRatio
@@ -6728,7 +6742,14 @@ import QOU.Transcendental.Confinement.StabilityIndexBlocks
 import QOU.Transcendental.Confinement.StabilityIndexPhase
 import QOU.Transcendental.Confinement.StrictlyFeasibleOpen
 import QOU.Transcendental.Confinement.HeatBathAverage
+import QOU.Transcendental.Confinement.HeatBathClustering
+import QOU.Transcendental.Confinement.HeatBathDecay
+import QOU.Transcendental.Confinement.HeatBathLimit
+import QOU.Transcendental.Confinement.HeatBathStep
 import QOU.Transcendental.Confinement.HeatBathVariance
+import QOU.Transcendental.Confinement.SU3Clustering
+import QOU.Transcendental.Confinement.SU3InfiniteVolume
+import QOU.Transcendental.Confinement.SU3InfiniteVolumeAreaLaw
 import QOU.Transcendental.Confinement.SU3Susceptibility
 import QOU.Transcendental.Confinement.SU3SusceptibilityExact
 import QOU.Transcendental.Confinement.SU3SusceptibilityUpper
@@ -6736,6 +6757,7 @@ import QOU.Transcendental.Confinement.SU3TraceBound
 import QOU.Transcendental.Confinement.SU3UnitaryDesign
 import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
 import QOU.Transcendental.Confinement.SU3WilsonAreaLawExplicit
+import QOU.Transcendental.Confinement.SU3WilsonRatio
 import QOU.Transcendental.Confinement.TorusChargeExact
 import QOU.Transcendental.Confinement.TorusChargeMean
 import QOU.Transcendental.Confinement.WeakChiralityRootLabelReal

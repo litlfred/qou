@@ -1,8 +1,8 @@
 {
   "engine": "python+flint+mpmath+sympy",
-  "engineVersion": "python-3.13;flint-0.9.0;mpmath-1.3.0;sympy-1.14.0",
-  "computedAt": "2026-12-26T15:15:44.618202+00:00",
-  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
+  "engineVersion": "python-3.13;flint-0.9.0;mpmath-1.4.1;sympy-1.14.0",
+  "computedAt": "2026-12-26T16:38:51.764591+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_nZ_minus_nW_exact_factor_defect_zero",
@@ -222,11 +222,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 13,
   "computation": "n12-electroweak-torus-link-and-mw",
   "scriptFile": "n12_electroweak_torus_link_and_mw_probe.py",
   "scriptHash": "847218989e72",
-  "scriptCommitSha": "6188ba8bd4ab39a822135fc20a0d56b0670748ad",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -240,8 +240,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -415,11 +418,11 @@
       "MW_N12_linear_GeV_85dps": "80.23967239742224331597797875564438998434211255725862849998498094123724171854962756965",
       "MW_N12_sqrt_contrast_GeV_85dps": "85.47717288935601042709759512845563320386298676162014348633549563053694734024574698314",
       "sin2_thetaW_N12_sqrt_contrast_85dps": "0.1187928863213291281739362217836153406098311741298872708634072364285331514072379356048",
-      "sin2_thetaW_F5_MSbar_MZ_85dps": "0.2312497162982314409960864888919599264015187465077000000000000000000000000000000000000",
-      "rho_hat_N12_F5_QOU_85dps": "1.010114719514226465132280895649773051617498291401448182636167943800733856993761066028",
-      "delta_rho_hat_N12_F5_QOU_85dps": "0.01011471951422646513228089564977305161749829140144818263616794380073385699376106602760",
-      "rho_hat_diff_vs_PDG2024": "-7.52805e-5",
-      "rho_hat_pull_vs_PDG2024_sigma": "-0.836450"
+      "sin2_thetaW_F5_MSbar_MZ_85dps": "0.2312497163479020398998942270469247161713146227308200000000000000000000000000000000000",
+      "rho_hat_N12_F5_QOU_85dps": "1.010114719579492136113846943463627773527438761112424885649076675328444689336690773543",
+      "delta_rho_hat_N12_F5_QOU_85dps": "0.01011471957949213611384694346362777352743876111242488564907667532844468933669077354331",
+      "rho_hat_diff_vs_PDG2024": "-7.52804e-5",
+      "rho_hat_pull_vs_PDG2024_sigma": "-0.836449"
     },
     "partB_exact_sirlin_perturbative_ladder_85dps": {
       "da_tot_5f_QOU": "0.05901610181080681103068227639847150791188754041243389429854326654024574756684419396352",
