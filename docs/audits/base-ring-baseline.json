@@ -685,8 +685,7 @@
    "field-class": 2
   },
   "MathlibExt/ZBarParity.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QCalculus/FaddeevPhiEllipticFreedom.lean": {
    "field-tactic": 1
@@ -712,9 +711,6 @@
   },
   "QOU/BraidsAndKnots/BondCutSymmetryNoSignDefinite.lean": {
    "field-class": 2
-  },
-  "QOU/BraidsAndKnots/BondLetterIdentification.lean": {
-   "field-tactic": 2
   },
   "QOU/BraidsAndKnots/BorromeanRingColouredTrace.lean": {
    "field-class": 1
@@ -764,12 +760,10 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/QBetaPerBlockChiClosedForms.lean": {
-   "field-class": 2,
-   "field-tactic": 3
+   "field-class": 2
   },
   "QOU/BraidsAndKnots/QEDHigherOrderCovariance.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/QHeckeSeminormalCharacterClosure.lean": {
    "field-class": 2
