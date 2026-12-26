@@ -1819,6 +1819,7 @@ import QOU.BraidsAndKnots.GenBraid.BraidRelation
 import QOU.BraidsAndKnots.GenBraid.BraidedClosure
 import QOU.BraidsAndKnots.GenBraid.ConjMoves
 import QOU.BraidsAndKnots.GenBraid.Conjugation
+import QOU.BraidsAndKnots.GenBraid.HadronTrefoil
 import QOU.BraidsAndKnots.GenBraid.ConwayGenus
 import QOU.BraidsAndKnots.GenBraid.CrossingNumber
 import QOU.BraidsAndKnots.GenBraid.DiagramConway
