@@ -8,13 +8,14 @@ import mpmath as mp
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 set_compute_dps()
 S = lambda x: mp.nstr(x, 6)
 LV = json.load(open(os.path.join(ROOT, "computations/data/nist-asd-h-i/levels-labelled.json")))["levels"]
 L = {"s": 0, "p": 1, "d": 2, "f": 3, "g": 4, "h": 5}
 ALPHA_CORPUS = 1 / mp.mpf("137.035999127")   # Form B, Conditional row
 ALPHA_CODATA = 1 / mp.mpf("137.035999177")   # CODATA 2022
-MU = mp.mpf("1836.15267343")                 # m_p/m_e, CODATA 2022; units of m_e
+MU = mp.mpf(_codata_value("proton-electron mass ratio"))  # m_p/m_e, CODATA 2022; units of m_e
 q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 # Bethe logs ln k0 (Drake-Swainson 1990, recalled from memory). n>=9 uses the n=8 value; l>=3 uses 0 (bounded below).
 BL = {0: [None, "2.984128556", "2.811769893", "2.767663612", "2.749811840", "2.740823727", "2.735664207", "2.732429129", "2.730267261"],

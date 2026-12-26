@@ -176,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "cbcad406e164f4934f21e9471619f0eddf64e144",
+          "ref": "101a185117851bf641a34552602e9e7f6ad9474b",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -194,9 +194,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-23",
-              "ref": "cbcad406e164f4934f21e9471619f0eddf64e144",
-              "evidence": "cat-harness-tools PR 2647 was merged on litlfred's message of 2026-12-23 15:59Z in the QOU project thread \"Clear the stabilization platform chores\": \"Try all that you can. Merge all that is green and ready for the next 12 hours\", with the limit set at 16:00Z that nothing which affects how the accuracy of the predictive models is computed or derived is merged; none of these does. PR 2732 was merged on the card litlfred answered with \"Merge all three in order\" at 15:56Z. Earlier commits up to 92c89553a760 (PRs 2724, 2726, 2728 and 2730) are merges litlfred approved there the same day at 11:57Z, 12:28Z, 12:46Z and 12:51Z."
+              "on": "2026-12-26",
+              "ref": "101a185117851bf641a34552602e9e7f6ad9474b",
+              "evidence": "Carl, 2026-12-26 21:10Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQM6i23V5qptyETSjRzxSni5r: \"Yes, merge and repin\" (cat-harness-tools PR 2739, allow private-copy.json)"
             }
           }
         }
