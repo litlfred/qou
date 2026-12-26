@@ -58,7 +58,9 @@ theorem quotDeriv_add {p q r s : K[X]} (hq : q ≠ 0) (hs : s ≠ 0) :
   have hq' : ι q ≠ 0 := by simpa using hq
   have hs' : ι s ≠ 0 := by simpa using hs
   simp only [quotDeriv, map_add, map_mul, map_sub, derivative_mul]
-  field_simp
+  rw [div_add_div _ _ (pow_ne_zero 2 hq') (pow_ne_zero 2 hs'),
+    div_eq_div_iff (pow_ne_zero 2 (mul_ne_zero hq' hs'))
+      (mul_ne_zero (pow_ne_zero 2 hq') (pow_ne_zero 2 hs'))]
   ring
 
 theorem quotDeriv_mul {p q r s : K[X]} (hq : q ≠ 0) (hs : s ≠ 0) :
@@ -66,7 +68,10 @@ theorem quotDeriv_mul {p q r s : K[X]} (hq : q ≠ 0) (hs : s ≠ 0) :
   have hq' : ι q ≠ 0 := by simpa using hq
   have hs' : ι s ≠ 0 := by simpa using hs
   simp only [quotDeriv, map_add, map_mul, map_sub, derivative_mul]
-  field_simp
+  rw [div_mul_div_comm, div_mul_div_comm,
+    div_add_div _ _ (mul_ne_zero hq' (pow_ne_zero 2 hs')) (mul_ne_zero hs' (pow_ne_zero 2 hq')),
+    div_eq_div_iff (pow_ne_zero 2 (mul_ne_zero hq' hs'))
+      (mul_ne_zero (mul_ne_zero hq' (pow_ne_zero 2 hs')) (mul_ne_zero hs' (pow_ne_zero 2 hq')))]
   ring
 
 theorem deriv_add (f g : RatFunc K) : formalDeriv (f + g) = formalDeriv f + formalDeriv g := by

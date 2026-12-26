@@ -98,7 +98,8 @@ theorem bringFun_mul : bringFun K * (RatFunc.X ^ 2 * (RatFunc.X - 1)) = -(RatFun
     Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, map_add, map_sub,
     RatFunc.algebraMap_X, map_one, map_neg, zpow_one]
   rw [zpow_neg, zpow_neg, zpow_one, zpow_ofNat]
-  field_simp
+  linear_combination (-(RatFunc.X + 1) * ((RatFunc.X - 1) * (RatFunc.X - 1)⁻¹)) *
+      mul_inv_cancel₀ (pow_ne_zero 2 h1) - (RatFunc.X + 1) * mul_inv_cancel₀ h2
 
 theorem intDegree_bringFun : (bringFun K).intDegree = -2 := by
   have hc : ((-1 : K)) ≠ 0 := neg_ne_zero.2 one_ne_zero
