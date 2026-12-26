@@ -2940,6 +2940,7 @@ import QOU.Core.SpectatorEnergyMap
 import QOU.Core.SpectralDualityAndClarkResolvent
 import QOU.Core.SpectralLISimple
 import QOU.Core.SpectralResolution
+import QOU.Core.SpinChainSymmetric
 import QOU.Core.SpinOrbitSignBookkeeping
 import QOU.Core.SpuriousClosureBinding
 import QOU.Core.SqueezeModulus
