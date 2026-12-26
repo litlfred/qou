@@ -182,7 +182,6 @@ there is one factor `1 − u²` for each undirected edge. -/
 theorem det_one_add_smul_flip (hfix : ∀ e, G.rev e ≠ e) (u : R) :
     2 * (Fintype.card E / 2) = Fintype.card E ∧
       LinearMap.det (1 + u • G.flip R) = (1 - u ^ 2) ^ (Fintype.card E / 2) := by
-  classical
   let idx : E → ℕ := fun e => (Fintype.equivFin E e : ℕ)
   have hidx : ∀ e e', idx e = idx e' → e = e' := fun e e' h =>
     (Fintype.equivFin E).injective (Fin.ext h)
