@@ -23,9 +23,9 @@ theorem norm_exp_sub_one_le (x : R) : ‖NormedSpace.exp x - 1‖ ≤ Real.exp �
   have hs := NormedSpace.expSeries_summable' (𝕂 := ℝ) x
   have hr := Real.summable_pow_div_factorial ‖x‖
   have e1 : NormedSpace.exp x = ∑' n : ℕ, ((n.factorial : ℝ))⁻¹ • x ^ n := by
-    rw [NormedSpace.exp_eq_tsum]
+    rw [NormedSpace.exp_eq_tsum ℝ]
   have e2 : Real.exp ‖x‖ = ∑' n : ℕ, ((n.factorial : ℝ))⁻¹ • ‖x‖ ^ n := by
-    rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum]
+    rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum ℝ]
   rw [e1, e2, hs.tsum_eq_zero_add,
     (NormedSpace.expSeries_summable' (𝕂 := ℝ) ‖x‖).tsum_eq_zero_add]
   simp only [pow_zero, Nat.factorial_zero, Nat.cast_one, inv_one, one_smul, add_sub_cancel_left]

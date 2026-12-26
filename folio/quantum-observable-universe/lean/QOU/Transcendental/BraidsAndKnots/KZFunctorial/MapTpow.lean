@@ -23,7 +23,7 @@ omit [CompleteSpace S] in
 theorem map_tpow (f : R →ₐ[ℂ] S) (hf : Continuous f) (A : R) (t : ℝ) :
     f (tpow A t) = tpow (f A) t := by
   unfold tpow
-  rw [NormedSpace.map_exp f hf, map_real_smul f hf]
+  rw [NormedSpace.map_exp_of_mem_ball (𝕂 := ℂ) f hf _ (by rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _), map_real_smul f hf]
 
 
 end QOU.KZ.KZFunctorial

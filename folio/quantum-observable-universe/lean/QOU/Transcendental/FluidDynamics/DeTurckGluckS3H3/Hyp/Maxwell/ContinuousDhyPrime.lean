@@ -33,8 +33,8 @@ lemma continuous_dhy' (a : Fin 3) : Continuous fun x => dhy' a x (U x) (W x) := 
   have w0 := continuous_coord hW 0; have w1 := continuous_coord hW 1; have w2 := continuous_coord hW 2
   have k0 := continuous_coord (continuous_hy' a) 0; have k1 := continuous_coord (continuous_hy' a) 1
   have k2 := continuous_coord (continuous_hy' a) 2
-  have t' : Continuous fun x : H3 => if a = 2 then x.t else 0 := by split_ifs <;> fun_prop
-  exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => by fin_cases i <;> simp <;> (try split_ifs) <;> fun_prop)
+  have t' : Continuous fun x : H3 => if a = 2 then x.t else 0 := by split_ifs <;> continuity
+  exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => by fin_cases i <;> simp <;> (try split_ifs) <;> continuity)
 
 end fields
 
