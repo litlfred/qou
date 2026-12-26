@@ -228,6 +228,12 @@ export default chapter({
       blocks: [
         "quantum-universe-explication",
         "quantum-gauge-group",
+        "oq-su2-pbw-basis",
+        "oq-su2-pbw-basis-proof",
+        "oq-su2-hopf-bijective-antipode",
+        "oq-su2-hopf-bijective-antipode-proof",
+        "oq-su2-star-bialgebra",
+        "oq-su2-star-bialgebra-proof",
         "quantum-gauge-group-maximal-torus",
         "quantum-gauge-group-maximal-torus-proof",
         "haar-modular-automorphism-pivotal",
