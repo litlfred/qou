@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-scalar-curvature-coupling-no-source",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:scalar-curvature-coupling-no-source",
+  "kind": "proposition",
+  "title": "A scalar coupled to the curvature cancels the Einstein tensor",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prose-cr-structure-lorentzian-lift"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-scalar-curvature-coupling-no-source"
+  ],
+  "cites": [
+    "references/graham1987",
+    "references/cap-gover2006"
+  ],
+  "tags": [
+    "gravity",
+    "newton-constant",
+    "fefferman-metric",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.GravitySpacetime.ScalarCurvatureCoupling.fieldEquation_iff",
+  "text": "scalar-curvature-coupling-no-source.md",
+  "leanSource": "scalar-curvature-coupling-no-source.lean",
+  "provenance": "authored"
+}

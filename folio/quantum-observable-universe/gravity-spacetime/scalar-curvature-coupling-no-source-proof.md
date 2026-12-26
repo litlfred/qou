@@ -1,0 +1,7 @@
+The idea is to evaluate the field equation on the one direction that a field on $M^3$ cannot see, the null fibre generator $K$.
+
+*Every term except the Einstein tensor vanishes on $(K, K)$.* The metric terms vanish because $g_\theta(K, K) = 0$, and $T^{0}(K, K) = 0$ by assumption. For the Hessian, $K$ is a Killing field of constant length, so $\nabla_K K = -\tfrac12 \operatorname{grad} g_\theta(K, K) = 0$. Since $F$ is constant along the fibres, $K F = 0$, and hence $\nabla^2 F(K, K) = K(K F) - (\nabla_K K) F = 0$.
+
+*The Einstein tensor does not.* Because $K$ is null, $G(K, K) = \mathrm{Ric}(K, K)$, and this is positive for every Fefferman metric \cite{graham1987,cap-gover2006}.
+
+*Conclusion.* On $(K, K)$ the field equation is $\kappa^{-1} G(K, K) = F\, G(K, K)$. Dividing by the nonzero number $G(K, K)$ gives $F = \kappa^{-1}$ at each point, so $F$ is constant. Its derivatives then vanish and $F\,G$ cancels $\kappa^{-1} G$, which leaves $\Lambda\, g_\theta = T^{0}$. Conversely, if $F = \kappa^{-1}$ is constant and $\Lambda\, g_\theta = T^{0}$, both sides of the field equation agree term by term. $\square$
