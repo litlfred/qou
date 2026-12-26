@@ -4,7 +4,7 @@
 2. *The $\sigma_1$-traces on $(R^2)^{\otimes 3}$ are $2(3q - q^{-1})$ for $\check R$ and $2(q - 3q^{-1})$ for the twist. Their difference is $4(q + q^{-1})$ (`trace_flavour`, `trace_twist`, `trace_flavour_sub_twist`).*
 3. *If $4(q + q^{-1}) \neq 0$, no invertible change of basis of $(R^2)^{\otimes 3}$ carries $\sigma_1 = \check R$ to $\sigma_1 = h - \check R$ (`not_conj_flavour_twist`). At $q = 1$ this needs only $8 \neq 0$ in $R$ (`not_conj_at_one`).*
 
-So a colour-singlet sector on which the strand swap moves colour with the strand is never the flavour model $\check R$ on that sector, whenever $4(q + q^{-1}) \neq 0$.
+So at $q = 1$, with $8 \neq 0$, a colour-singlet sector on which the strand swap moves colour with the strand is not the flavour model on that sector. At generic $q$ the same conclusion, for $4(q + q^{-1}) \neq 0$, needs the hypotheses of the rigidity step below.
 
 The step from $q = 1$ to generic $q$ is done for $(R^2)^{\otimes 3}$ by the character table of $H_3(q)$. Suppose the traces lie in a ring $A$ with a ring map $\mathrm{ev}: A \to \mathbb Z$, $\mathrm{ev}(q) = \mathrm{ev}(q^{-1}) = 1$, and the module has integer multiplicities $m_3, m_{21}, m_{111}$ of the three irreducibles. If the specialised traces of $1, \sigma_1, \sigma_1\sigma_2$ are $(8, -4, 2)$, then $(m_3, m_{21}, m_{111}) = (0, 2, 4)$ (`multiplicities_sign_twist`), and the generic $\sigma_1$-trace is that of the twist, not of $\check R$ when $4(q + q^{-1}) \neq 0$ (`singlet_trace_is_twist`). For $(8, 4, 2)$ the multiplicities are $(4, 2, 0)$ (`multiplicities_flavour`).
 
