@@ -165,7 +165,8 @@ theorem braidU : crU A hA hδ ha * crU A hA hδ hb * crU A hA hδ ha
 
 theorem braidZ (z : R) : cr A a * (cr A b * (cr A a * z)) = cr A b * (cr A a * (cr A b * z)) := by
   have h := congrArg (· * z) (congrArg Units.val (braidU hA hδ ha hb haba hbab))
-  simpa only [Units.val_mul, mul_assoc] using h
+  simp only [Units.val_mul, mul_assoc] at h
+  exact h
 
 /-- `σ(a)⁻¹ σ(b) σ(a) = σ(b) σ(a) σ(b)⁻¹`. -/
 theorem k1Z (z : R) : crI A a * (cr A b * (cr A a * z)) = cr A b * (cr A a * (crI A b * z)) := by
@@ -177,7 +178,8 @@ theorem k1Z (z : R) : crI A a * (cr A b * (cr A a * z)) = cr A b * (cr A a * (cr
           * (crU A hA hδ hb)⁻¹ := by rw [braidU hA hδ ha hb haba hbab]
       _ = _ := by group
   have h := congrArg (· * z) (congrArg Units.val hU)
-  simpa only [Units.val_mul, mul_assoc] using h
+  simp only [Units.val_mul, mul_assoc] at h
+  exact h
 
 /-- `σ(a) σ(b)⁻¹ σ(a)⁻¹ = σ(b)⁻¹ σ(a)⁻¹ σ(b)`. -/
 theorem r2Z (z : R) : cr A a * (crI A b * (crI A a * z)) = crI A b * (crI A a * (cr A b * z)) := by
@@ -191,7 +193,8 @@ theorem r2Z (z : R) : cr A a * (crI A b * (crI A a * z)) = crI A b * (crI A a * 
           * (crU A hA hδ hb)⁻¹ * (crU A hA hδ ha)⁻¹ := by rw [braidU hA hδ ha hb haba hbab]
       _ = _ := by group
   have h := congrArg (· * z) (congrArg Units.val hU)
-  simpa only [Units.val_mul, mul_assoc] using h
+  simp only [Units.val_mul, mul_assoc] at h
+  exact h
 
 omit ha hb haba hbab in
 theorem capLZ {x y : R} (hx : x * x = δ • x) (hxyx : x * y * x = x) (z : R) :
@@ -567,8 +570,7 @@ theorem sh_commute_cable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
       refine Commute.mul_right ?_ ?_
       · rw [hE]; exact (ih _).map (incl δ (n + m + 1))
       · have := loop_comm_cable hA hδ n (m + 1) (i.val + 1) (by omega) (by omega)
-        convert this using 3
-        omega
+        convert this using 3 <;> first | rfl | omega
     · have hE : (⟨n + 1 + i, by omega⟩ : Fin (n + (m + 1) + 1)) = Fin.last (n + m + 1) :=
         Fin.ext (by simp; omega)
       rw [hE]
