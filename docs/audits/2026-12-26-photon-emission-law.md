@@ -17,11 +17,24 @@ Two reasons were given for pausing the photon part of neutron decay: no postulat
 | `prop:photon-mode-norm` | The vacuum variance of one oscillator | It takes the commutation relation and the vacuum as hypotheses |
 | Rulings | No virtual photons (2026-11-16), with one exception for the Lamb constant | None supplies a field action or its quantisation, by text search of the file |
 
-So the first reason stands. It splits into two separate premises: **(P1)** an abelian field with a quadratic action, and **(P2)** its quantisation, that is, ordinary oscillator modes with a vacuum. P2 does not follow from P1. By `prop:q-gaussian-obstruction-at-q0` the q-deformed Fock space on two or more modes does not exist for real q > 1, so the oscillators would have to be ordinary ones.
+| `prop:heisenberg-commutator` | A commutation relation computed from q: PX - q^-1 XP = J(1 - q^-1), for position and momentum on the fibre | It is not stated for a field. See below |
+
+So no postulate supplies the photon's dynamics. Two separate premises are needed.
+
+**(P1) An abelian field with a quadratic action.** The owner chose on 2026-12-26 (card tap 21:38:36Z, option *"Use the paper's photon field"*) to add the paper's photon field to the derivation of the energies, with N63, N64 and linear coupling. The paper is unchanged, and row 1 stays conditional.
+
+**(P2) How the field is quantised.** That choice did not cover this. The paper contains two relations, and they differ:
+
+| Relation | Where the paper uses it | Emission law |
+|---|---|---|
+| Ordinary oscillators, ab - ba = 1 | hypothesis of `prop:photon-mode-norm`, one factor of the Lamb shift prefactor | section 2 below |
+| Deformed, with parameter q^-1 | position and momentum on the fibre | not known. A shift by numbers changes the relation (`shift_deformed`), so the argument of section 2 fails. No rule is given for several modes |
+
+`prop:q-gaussian-obstruction-at-q0` excludes the q-deformed Fock space with parameter q > 1 on two or more modes. It does not exclude the parameter q^-1 < 1, so it does not decide between the two.
 
 ## 2. What follows if both are given
 
-Add **(P3)**: the field couples linearly to a prescribed current, one that emission does not change. Then, in Lean, with finitely many modes:
+Take ordinary oscillators in P2, and add **(P3)**: the field couples linearly to a prescribed current, one that emission does not change. Then, in Lean, with finitely many modes:
 
 | Statement | Theorem | Ring |
 |---|---|---|

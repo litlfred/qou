@@ -29,6 +29,8 @@ physics, and no term is fitted. The premises are explicit hypotheses:
 * `vacuum_descPochhammer_count`: so the `k`-th factorial moment of the count is the `k`-th power of
   the mean, for every `k`. These are the factorial moments of the Poisson law. The law itself is
   `QOU.Transcendental.StandardModel.PoissonFromFactorialMoments`.
+* `shift_deformed`: with a deformed relation `a b - p b a = c` the shift changes the relation, so
+  this argument does not apply unless `p = 1`.
 
 Ring-first: `R` is any commutative ring, with no order, no division and no completeness.
 
@@ -176,5 +178,25 @@ theorem vacuum_descPochhammer_count {a b : ι → A} {φ : A →ₗ[R] R} (hm : 
   rw [← normalMoment_eq_descPochhammer (hm.shift α β), vacuum_normalMoment h]
 
 end Count
+
+/-! ## The deformed relation -/
+
+section Deformed
+
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+
+/-- **A deformed relation is not kept by the shift.** If `a b - p b a = c` instead, as for the
+paper's position and momentum with `p = q⁻¹`, then shifting by numbers changes the relation by
+`(1 - p) (α b + β a + α β)`. So the argument above needs `p = 1`, the ordinary relation. -/
+theorem shift_deformed {a b : A} {p : R} {c : A} (h : a * b - p • (b * a) = c) (α β : R) :
+    (a + algebraMap R A α) * (b + algebraMap R A β)
+        - p • ((b + algebraMap R A β) * (a + algebraMap R A α))
+      = c + (1 - p) • (α • b + β • a + algebraMap R A (α * β)) := by
+  rw [← h]
+  simp only [add_mul, mul_add, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, mul_smul_comm,
+    one_mul, mul_one]
+  module
+
+end Deformed
 
 end QOU.StandardModel.PrescribedCurrentEmission
