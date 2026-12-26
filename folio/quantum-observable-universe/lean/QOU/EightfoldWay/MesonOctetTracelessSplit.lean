@@ -50,27 +50,27 @@ namespace QOU.EightfoldWay.MesonOctetTracelessSplit
 
 open Matrix
 
-variable {n : ℕ} {R : Type*} [CommRing R]
+variable {n : ℕ} {R : Type*} [CommRing R] (M : Matrix (Fin n) (Fin n) R)
 
 /-- The scalar coefficient extracted from a matrix: `tr M · ν`, where `ν` is the inverse of `n`. -/
-def scalarCoeff (ν : R) (M : Matrix (Fin n) (Fin n) R) : R :=
+def scalarCoeff (ν : R) : R :=
   Matrix.trace M * ν
 
 /-- The traceless part: `M` minus its scalar part. -/
-def tracelessPart (ν : R) (M : Matrix (Fin n) (Fin n) R) : Matrix (Fin n) (Fin n) R :=
-  M - (scalarCoeff ν M) • (1 : Matrix (Fin n) (Fin n) R)
+def tracelessPart (ν : R) : Matrix (Fin n) (Fin n) R :=
+  M - (scalarCoeff M ν) • (1 : Matrix (Fin n) (Fin n) R)
 
 /-- **The splitting exists.**  Every endomorphism is traceless-part plus scalar-part. -/
-theorem traceless_add_scalar (ν : R) (M : Matrix (Fin n) (Fin n) R) :
-    M = tracelessPart ν M + (scalarCoeff ν M) • (1 : Matrix (Fin n) (Fin n) R) := by
+theorem traceless_add_scalar (ν : R) :
+    M = tracelessPart M ν + (scalarCoeff M ν) • (1 : Matrix (Fin n) (Fin n) R) := by
   unfold tracelessPart
   abel
 
 /-- **The first summand is genuinely traceless** — this is where the inverse of `n` is needed.
 Over a nonzero ring in which `n = 0` the scalar matrices are themselves traceless and
 no such splitting exists; the hypothesis is the real content, not bookkeeping. -/
-theorem trace_tracelessPart (ν : R) (hn : (n : R) * ν = 1) (M : Matrix (Fin n) (Fin n) R) :
-    Matrix.trace (tracelessPart ν M) = 0 := by
+theorem trace_tracelessPart (ν : R) (hn : (n : R) * ν = 1) :
+    Matrix.trace (tracelessPart M ν) = 0 := by
   unfold tracelessPart scalarCoeff
   rw [Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin,
     smul_eq_mul]
@@ -79,9 +79,9 @@ theorem trace_tracelessPart (ν : R) (hn : (n : R) * ν = 1) (M : Matrix (Fin n)
 /-- **The scalar coefficient is forced.**  If `M` splits as a traceless matrix plus `c • 1`,
 then `c` is necessarily `tr M · ν`.  Together with `traceless_add_scalar` this makes the
 decomposition *unique*, which is what `⊕` asserts. -/
-theorem scalar_coeff_unique (ν : R) (hn : (n : R) * ν = 1) (M A : Matrix (Fin n) (Fin n) R) (c : R)
+theorem scalar_coeff_unique (ν : R) (hn : (n : R) * ν = 1) (A : Matrix (Fin n) (Fin n) R) (c : R)
     (hA : Matrix.trace A = 0) (hsplit : M = A + c • (1 : Matrix (Fin n) (Fin n) R)) :
-    c = scalarCoeff ν M := by
+    c = scalarCoeff M ν := by
   unfold scalarCoeff
   have h : Matrix.trace M = c * (n : R) := by
     rw [hsplit, Matrix.trace_add, hA, Matrix.trace_smul, Matrix.trace_one,
