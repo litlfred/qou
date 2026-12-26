@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/strange-down-ratio-no-word",
+    "path": "folio/quantum-observable-universe/eightfold-way/strange-down-ratio-no-word"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "774c6927e5cb",
+          "ts": "ecf49957beb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:10.472628Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "strange-down-ratio-no-word.md:1-4 narrowed to two labels, 1-3 colours; T(2,2k) kept with Lean; StrangeDownRatioAnyWord.lean no_word_gives_strange_down_ratio compiles, axioms std; card_fixedLabelling_colour proves (2k)^c via Components equiv, coloured_ratio_ne_target k in [1,3] (k' arbitrary: stronger); ringNum eval 3+(-1)^n, target eval 23; proof explains eval-at-1 + prime 23."
+      }
+    ]
+  }
+}
