@@ -45,6 +45,21 @@
           "reviewed_at": "2026-12-07T19:39:24.494Z",
           "md": "406e6f5dd1e2"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0b77abe938f6",
+          "ts": "15b735818069"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r6-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:52:55.784942Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Compiled lean/QOU/MassTheory/Backing/SubsetCumulantRecursionBundle.lean (rc=0); #print axioms subset_cumulant_recursion = propext, Classical.choice, Quot.sound. Lean :29-40 bundles (1) sum_{T subseteq S} cum L T = L S; (2) L S = f |S| implies cum L S = sizeCum f |S| with sizeCum f k = f k - sum_{j<k} C(k,j) sizeCum f j; (3) additivity across a disjoint split A,B with L empty = 0 implies cum S = 0 for S meeting both. Same three items and hypotheses as the .md, for any CommRing. The proof explains each item: the recursion rearranged, grouping proper subsets by size, sorting subsets into three kinds. The 200-bit numerics in the .md are labelled measurements, not used in the proof."
       }
     ]
   }

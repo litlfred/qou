@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-26T08:11:39.121723Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "FlavourColourDiscriminator.lean: no_object_gate_separates is rw [colour_eq_flavour_data] where both ObjectData are defs with fs := .complex and tri := triality 1 0 hard-coded (lines ~70-85); the colour triple's triality class 1 is asserted in the .md without proof or citation, and the flavour triple's complex type, which the .md and -proof.md say is 'derived' from triality 1 != 0, is hard-coded in the def (fundamental_not_selfDual in TrialitySelectionRule.lean:268 is not used). Definitional laundering of the two substantive inputs; the theorem itself is f x = f x. Fix (case 2): state colour FS type AND triality as cited inputs in the statement; derive flavour fs in Lean from fundamental_not_selfDual."
+      },
+      {
+        "field_hash": {
+          "md": "67c242ec4dd5",
+          "ts": "bc129c7e3206"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r6-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:52:55.678786Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Compiled lean/QOU/EightfoldWay/FlavourColourDiscriminator.lean (rc=0); #print axioms flavour_colour_object_gates_blind = propext, Classical.choice, Quot.sound. Restated .md (owner card 2026-12-26 07:42Z) now names the FS type and triality of both triples as inputs (colour cited to gunaydin-gursey1973), matching colourTripleData/flavourTripleData (:73,:84) where fs and tri are set by hand and only dim is computed ((7-1)/2 and 2*1*3/2). This answers r3's 08:11Z fail, which was on the previous .md hash 4781918b60a6. Lean bundle :190-198 = (forall gate on ObjectData, equal verdicts) and (a channel-reading gate separates colour from the decuplet channel) and (colour channel differs from decuplet and octet); the .md says exactly this, and its Sym^3=10 and Lambda^3=1 claim is tensor_cube_gates_also_blind (:139). The content is near-tautological by design (equal inputs give equal verdicts). The .md Scope paragraph says so ('locates a discriminator and does not establish one'), so nothing is hidden. The inline proof paragraph explains the Lean."
       }
     ]
   }
