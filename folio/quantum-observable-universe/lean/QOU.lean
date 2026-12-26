@@ -1030,6 +1030,7 @@ import MathlibExt.DiscreteWronskian
 import MathlibExt.DividedPowerBialgebra
 import MathlibExt.DividedPowerHurwitzRing
 import MathlibExt.DomainWallZeroMode
+import MathlibExt.TraceNullBlock
 import MathlibExt.DualFamily
 import MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid
 import MathlibExt.DualQuasiBialgebra.Basic
@@ -3777,6 +3778,7 @@ import QOU.MassTheory.MuonLawWeightGrading
 import QOU.MassTheory.MuonLeptonRelation
 import QOU.MassTheory.MuonPoleFromVacuumRing
 import QOU.MassTheory.MuonUnitRule
+import QOU.MassTheory.MuonVersusTau
 import QOU.MassTheory.MuonVolumeFromAdditivity
 import QOU.MassTheory.MuonVolumeResidue
 import QOU.MassTheory.MuonLevelRatio
