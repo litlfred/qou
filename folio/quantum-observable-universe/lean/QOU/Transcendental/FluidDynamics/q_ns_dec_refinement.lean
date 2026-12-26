@@ -183,8 +183,9 @@ theorem partA_fails_dec2d (C : Complex2 ℝ V E F) (ν : ℝ → ℝ)
   exact (tr q).enstrophy_le_initial (hν q hq) ht
 
 /-- The corpus viscosity `ν_q = ½(1 − q⁻¹)` is nonnegative on `q > 1`. -/
-theorem nuQ_nonneg {q : ℝ} (hq : 1 < q) : 0 ≤ nuQ q := by
+theorem nuQ_nonneg {q : ℝ} (hq : 1 < q) : 0 ≤ nuQ q⁻¹ 2⁻¹ := by
   have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  unfold nuQ; linarith
+  have : 0 ≤ 1 - q⁻¹ := by linarith
+  unfold nuQ; positivity
 
 end QOU.FluidDynamics.DEC
