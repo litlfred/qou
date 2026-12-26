@@ -4965,6 +4965,7 @@ import QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds
 import QOU.StandardModel.ElectroweakTriangleAndWeinbergRG
 import QOU.StandardModel.ElectroweakVacuumCount
 import QOU.StandardModel.ElectroweakVacuumHom
+import QOU.StandardModel.ElectroweakVacuumStabilityAndH2PortalBridge
 import QOU.StandardModel.ElectroweakVevCustodialClosure
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
 import QOU.StandardModel.ElectroweakVevGaps
@@ -12955,5 +12956,5 @@ import TwistedFrobeniusHopf.TwistedAmbidextrousAdjunction
 import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
 
+
 import QOU.MassTheory.ChargedLeptonTriadKoideAndTauBridge
-import QOU.StandardModel.ElectroweakVacuumStabilityAndH2PortalBridge
