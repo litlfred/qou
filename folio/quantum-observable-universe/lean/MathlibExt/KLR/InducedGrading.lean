@@ -123,7 +123,6 @@ theorem isInternal_tensorDeg (h₁ : DirectSum.IsInternal G₁) (h₂ : DirectSu
       exact h4 (Submodule.mem_top (x := y))
     refine eq_top_iff.2 fun t _ => ?_
     induction t with
-    | zero => exact T.zero_mem
     | add a b ha hb => exact T.add_mem (ha trivial) (hb trivial)
     | tmul x y =>
       have h4 : ⨆ a, G₁ a ≤ T.comap ((TensorProduct.mk k M N).flip y) :=
@@ -207,7 +206,6 @@ theorem indMk_induction {P : Submodule k (Ind Q S h₁ h₂ W)} (hG : ⨆ d, G d
   refine eq_top_iff.2 fun z _ => ?_
   obtain ⟨t, rfl⟩ := Submodule.Quotient.mk_surjective _ z
   induction t with
-  | zero => exact P.zero_mem
   | add a b ha hb => exact P.add_mem (ha trivial) (hb trivial)
   | tmul r x =>
     have h4 : ⨆ a, KLRAlgebra.homog Q S c a ≤ P.comap ((indMkₗ Q S h₁ h₂).flip x) :=
@@ -239,11 +237,6 @@ theorem indSplit₀_gen (hG : IsGradedPair c Q S₁ S₂ G) (r : KLRAlgebra Q S)
       indSplit₀ S h₁ h₂ hc hQ hG.isInternal (r ⊗ₜ (a • x)) := by
   set δ := indSplit₀ S h₁ h₂ hc hQ hG.isInternal with hδ
   induction a with
-  | zero =>
-    have h0 : (0 : KLRAlgebra Q S₁ ⊗[k] KLRAlgebra Q S₂) • x = 0 :=
-      zero_smul (KLRAlgebra Q S₁ ⊗[k] KLRAlgebra Q S₂) x
-    rw [map_zero, mul_zero, zero_tmul]
-    exact congrArg δ ((congrArg (r ⊗ₜ[k] ·) h0).trans (tmul_zero _ _)).symm
   | add a b ha hb =>
     have h0 : (a + b) • x = a • x + b • x := add_smul a b x
     rw [map_add, mul_add, add_tmul, map_add, ha, hb, ← map_add, ← tmul_add]
@@ -294,7 +287,6 @@ theorem indSplit₀_rel (hG : IsGradedPair c Q S₁ S₂ G) {x : KLRAlgebra Q S 
       intro s
       rw [smul_sub, TensorProduct.smul_tmul', TensorProduct.smul_tmul', smul_eq_mul, smul_eq_mul,
         ← mul_assoc, map_sub, indSplit₀_gen S h₁ h₂ hc hQ hG, sub_self]
-    | zero => intro s; rw [smul_zero, map_zero]
     | add a b _ _ ha hb => intro s; rw [smul_add, map_add, ha, hb, add_zero]
     | smul t a _ ha => intro s; rw [smul_smul]; exact ha _
   simpa using key 1

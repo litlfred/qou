@@ -19,6 +19,8 @@ set_option autoImplicit false
 
 namespace MathlibExt.ArchimedeanPlace
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open LieCohomology
 open scoped InnerProductSpace
 
@@ -41,7 +43,7 @@ theorem lie_eq_zero_of_casimir (e : A ≃⋆ₐ[ℝ] ∀ i, Module.End (𝕜 i) 
       else 2 * Module.finrank (𝕜 i) (V i))
     (hcas : ∀ v, casimir W (R := ℝ) y p (θ v) = 0) (x : A) (v : Fin n → P) : ⁅x, θ v⁆ = 0 := by
   have hinv : Invertible (2 : ℝ) := invertibleOfNonzero two_ne_zero
-  refine lie_eq_zero_of_casimir_places (g := bilinFormOfRealInner)
+  refine lie_eq_zero_of_casimir_places (g := innerₗ _)
     (fun i => (starBasis (stdOrthonormalBasis (𝕜 i) (V i))).2) (fun i => isPlace_re (𝕜 i)) e
     (fun i => ?_) hK hP hskew (fun w => real_inner_self_nonneg)
     (fun w hw => inner_self_eq_zero.mp hw) hyp hθ (fun i => ?_) hcas x v
