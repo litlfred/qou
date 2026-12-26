@@ -36,12 +36,10 @@ theorem binding_rel_error
     (M_free - M_atom * (1 + δ) - B) / B = -δ * (M_atom / B) := by
   rw [hB]; ring
 
-/-- The amplification factor `M_atom / B` for ⁴He exceeds 130, in the
-    cross-multiplied form `130 · B_AME < M_atom` with bound mass
-    `M_atom ≈ 3727.379 MeV` and `B_AME ≈ 28.296 MeV` (CODATA / AME-2020).
-    A `0.7 %` bound-mass error therefore becomes a `~90 %` binding error.
-    The ratio itself carries no framework assumption. -/
-theorem helium4_amplification_gt_130 :
-    (130 : ℝ) * 28.295673 < 3727.379 := by norm_num
+/-- The amplification factor exceeds `k` exactly when `k` bindings fit strictly inside the
+bound-state mass. -/
+theorem lt_amplification_iff {M_atom B k : ℝ} (hB : 0 < B) :
+    k < amplification M_atom B ↔ k * B < M_atom :=
+  lt_div_iff₀ hB
 
 end QOU.MassTheory.BindingErrorAmplification

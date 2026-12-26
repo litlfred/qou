@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:42:20.023018+00:00",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "computedAt": "2026-12-26T13:03:56.373365+00:00",
+  "commitSha": "acc390c44d88d8a4967fd5f51498efba156f0b16",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -66,7 +66,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "Zero-fit Chandrasekhar limit M_Ch(C/O, Y_e=1/2) at QOU G_N, M_Pl"
+      "source": "Zero-fit Chandrasekhar limit M_Ch(C/O, Y_e=1/2) at CODATA 2022 G_N, M_Pl"
     },
     {
       "name": "chandrasekhar_Fe_to_CO_exact_169_over_196_ratio",
@@ -174,11 +174,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 18,
   "computation": "chandrasekhar-limit-and-polytrope-stability-bridge",
   "scriptFile": "chandrasekhar_limit_and_polytrope_stability_bridge_probe.py",
-  "scriptHash": "97d16d963f6b",
-  "scriptCommitSha": "931364313badc56e6c631a08d53fa4888374dd02",
+  "scriptHash": "f1dda67754fd",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -189,7 +189,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
