@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/tau-t26-koide-ladder",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/tau-t26-koide-ladder"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "befdf0f736db",
+          "ts": "516220db7298"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "53c4a74817a9d08fa44c5b4dddc9790d711baa36",
+        "evidence": "Independent review agent compared statement and proof with the Lean theorem statements (not docstrings); findings fixed (part-4 congruence proof steps, part-3 route, domain qualifier, sign-twisted F3 representation and sum-zero ambient, unnormalised Cabibbo entry, equal step vs size, interpretation flagged, title precision); all refs pass #check."
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-yukawa-departure-central-scalar",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:yukawa-departure-central-scalar",
+  "kind": "remark",
+  "title": "The departure of a Yukawa vertex word from its classical section is a single ring element, h or q minus 1",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-yukawa-sandwich-word-divisible-by-h"
+  ],
+  "tags": [
+    "yukawa",
+    "classical-limit",
+    "connected-order"
+  ],
+  "leanRef": "qou:QOU.StandardModel.YukawaDeparture.yukawa_not_zero_divisor",
+  "text": "yukawa-departure-central-scalar.md",
+  "provenance": "authored"
+}
