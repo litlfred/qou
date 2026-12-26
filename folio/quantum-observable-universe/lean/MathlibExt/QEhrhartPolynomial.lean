@@ -215,7 +215,9 @@ theorem sub_one_mul_qz (q : Rˣ) (t : ℕ) : ((q : R) - 1) * qz q t + 1 = (q : R
   rw [qz_natCast, mul_comm, geom_sum_mul, sub_add_cancel]
 
 /-- **Beck and Kunze, Theorem 2.** The weighted count of the lattice points of `t P` is
-`Σᵢ ρᵢ ((q - 1)[t] + 1)^ℓ(sᵢ)`.
+`Σᵢ ρᵢ ((q - 1)[t] + 1)^ℓ(sᵢ)`. Over `ℚ(q)` and for a generic form the `ρᵢ` exist
+(`exists_value`).
+
 Cited result: arxiv-2505.22900v2#theorem:2 -/
 theorem beckKunze [IsDomain R] (hn : 0 < n) {s : Fin n → Fin d → ℤ} (hs : IsVertexList s)
     {ℓ : (Fin d → ℤ) →+ ℤ} (hpos : ∀ i, 0 ≤ ℓ (s i)) {q : Rˣ} {ρ : Fin n → R}
