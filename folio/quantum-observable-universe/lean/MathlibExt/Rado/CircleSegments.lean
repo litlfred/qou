@@ -137,7 +137,7 @@ theorem ang_range {k : ℕ} (hk : k < n) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) 
 
 /-- A turn congruent to a mark, inside `[T 0, T n]`, is a mark. -/
 theorem eq_T_of_congr {u : ℝ} (hu : T 0 ≤ u ∧ u ≤ T 0 + 1) {a : ℕ} (ha : a ≤ n) {m : ℤ}
-    (h : u = T a + m) : ∃ b ≤ n, u = T b := by
+    (h : u = T a + m) : ∃ b ≤ n, (b = a ∨ b = 0 ∨ b = n) ∧ u = T b := by
   have h0 : T 0 ≤ T a := le_of_mono hT (Nat.zero_le a) ha
   have h1 : T a ≤ T 0 + 1 := hn ▸ le_of_mono hT ha le_rfl
   have hm1 : (m : ℝ) ≤ 1 := by linarith
@@ -145,12 +145,12 @@ theorem eq_T_of_congr {u : ℝ} (hu : T 0 ≤ u ∧ u ≤ T 0 + 1) {a : ℕ} (ha
   have hm : -1 ≤ m ∧ m ≤ 1 := ⟨by exact_mod_cast hm2, by exact_mod_cast hm1⟩
   obtain ⟨hl, hr⟩ := hm
   rcases (by omega : m = -1 ∨ m = 0 ∨ m = 1) with rfl | rfl | rfl
-  · refine ⟨0, Nat.zero_le _, ?_⟩
+  · refine ⟨0, Nat.zero_le _, Or.inr (Or.inl rfl), ?_⟩
     push_cast at h
     have : T a = T n := le_antisymm (le_of_mono hT ha le_rfl) (by linarith)
     linarith
-  · exact ⟨a, ha, by simpa using h⟩
-  · refine ⟨n, le_rfl, ?_⟩
+  · exact ⟨a, ha, Or.inl rfl, by simpa using h⟩
+  · refine ⟨n, le_rfl, Or.inr (Or.inr rfl), ?_⟩
     push_cast at h
     have : T a = T 0 := le_antisymm (by linarith) h0
     linarith
@@ -158,7 +158,7 @@ theorem eq_T_of_congr {u : ℝ} (hu : T 0 ≤ u ∧ u ≤ T 0 + 1) {a : ℕ} (ha
 /-- On a segment, a turn congruent to a mark is at an end. -/
 theorem ends_of_congr {k : ℕ} (hk : k < n) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) {a : ℕ}
     (ha : a ≤ n) {m : ℤ} (h : ang T k s = T a + m) : s = 0 ∨ s = 1 := by
-  obtain ⟨b, hb, hu⟩ := eq_T_of_congr hT hn (ang_range hT hn hk hs) ha h
+  obtain ⟨b, hb, -, hu⟩ := eq_T_of_congr hT hn (ang_range hT hn hk hs) ha h
   have hm := ang_mem hT hk hs
   rcases Nat.lt_or_ge b (k + 1) with h1 | h1
   · rcases Nat.lt_or_ge b k with h2 | h2
@@ -261,6 +261,61 @@ theorem exists_seg (h1 : 1 ≤ n) {z : ℂ} (hz : z ∈ Metric.sphere c ρ) :
     ring
 
 end
+
+/-- **Marks from a finite set of turns.** Sort the turns, then add the midpoint of each gap. The
+even marks are the given turns, the odd marks are the midpoints. -/
+theorem exists_marks (M : Finset ℝ) (hM : ∀ u ∈ M, 0 ≤ u ∧ u < 1) (h3 : 3 ≤ M.card) :
+    ∃ (T : ℕ → ℝ) (n : ℕ), 6 ≤ n ∧ n % 2 = 0 ∧ (∀ k < n, T k < T (k + 1)) ∧
+      T n = T 0 + 1 ∧ ∀ u ∈ M, ∃ a ≤ n, a % 2 = 0 ∧ T a = u := by
+  classical
+  set r := M.card with hr
+  have hr0 : 0 < r := by omega
+  set f := M.orderEmbOfFin rfl
+  let B : ℕ → ℝ := fun k => if h : k < r then f ⟨k, h⟩ else f ⟨0, hr0⟩ + 1
+  have hfM : ∀ i, f i ∈ M := fun i => Finset.orderEmbOfFin_mem M rfl i
+  have hB : ∀ k < r, B k < B (k + 1) := by
+    intro k hk
+    simp only [B, dif_pos hk]
+    by_cases h : k + 1 < r
+    · rw [dif_pos h]
+      exact f.strictMono (Fin.mk_lt_mk.2 (Nat.lt_succ_self k))
+    · rw [dif_neg h]
+      have := (hM _ (hfM ⟨k, hk⟩)).2
+      have := (hM _ (hfM ⟨0, hr0⟩)).1
+      linarith
+  let T : ℕ → ℝ := fun j => if j % 2 = 0 then B (j / 2) else (B (j / 2) + B (j / 2 + 1)) / 2
+  refine ⟨T, 2 * r, by omega, by omega, ?_, ?_, ?_⟩
+  · intro j hj
+    have hk : j / 2 < r := by omega
+    have := hB _ hk
+    rcases Nat.mod_two_eq_zero_or_one j with h | h
+    · have h1 : (j + 1) % 2 = 1 := by omega
+      have h2 : (j + 1) / 2 = j / 2 := by omega
+      simp only [T, h, h1, h2, if_true, one_ne_zero, if_false]
+      linarith
+    · have h1 : (j + 1) % 2 = 0 := by omega
+      have h2 : (j + 1) / 2 = j / 2 + 1 := by omega
+      simp only [T, h, h1, h2, if_true, one_ne_zero, if_false]
+      linarith
+  · simp [T, B, hr0]
+  · intro u hu
+    have : u ∈ Set.range f := by rw [Finset.range_orderEmbOfFin]; exact hu
+    obtain ⟨i, rfl⟩ := this
+    refine ⟨2 * i, by omega, by omega, ?_⟩
+    have h1 : 2 * (i : ℕ) / 2 = i := by omega
+    have hi : (i : ℕ) < r := i.isLt
+    simp [T, B, h1, hi]
+
+/-- An odd mark is congruent to no even mark. -/
+theorem odd_not_congr {T : ℕ → ℝ} {n : ℕ} (hT : ∀ k < n, T k < T (k + 1)) (hn : T n = T 0 + 1)
+    (hn2 : n % 2 = 0) {a b : ℕ} (ha : a ≤ n) (hb : b ≤ n) (ha2 : a % 2 = 1) (hb2 : b % 2 = 0)
+    (m : ℤ) : T a ≠ T b + m := by
+  intro h
+  have hr : T 0 ≤ T a ∧ T a ≤ T 0 + 1 :=
+    ⟨le_of_mono hT (Nat.zero_le a) ha, hn ▸ le_of_mono hT ha le_rfl⟩
+  obtain ⟨c, hc, hc', he⟩ := eq_T_of_congr hT hn hr hb h
+  have := eq_of_T_eq hT ha hc he
+  rcases hc' with rfl | rfl | rfl <;> omega
 
 end Arcs
 
