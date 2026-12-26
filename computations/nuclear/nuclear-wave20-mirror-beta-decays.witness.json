@@ -1,8 +1,8 @@
 {
   "engine": "flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:14:09.411792+00:00",
-  "commitSha": "7e461d23461a717423ec70bffb03a27e54c9df2a",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T17:32:05.914928+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
   "assertions": [
     {
       "name": "all_11_mirrors_strictly_below_2Ft0_ceiling_and_schmidt_dichotomy_exact",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 32,
+  "durationMs": 4,
   "computation": "nuclear-wave20-mirror-beta-decays",
   "scriptFile": "nuclear_wave20_mirror_beta_decays_probe.py",
-  "scriptHash": "878a5c39b4fc",
-  "scriptCommitSha": "7e461d23461a717423ec70bffb03a27e54c9df2a",
+  "scriptHash": "ed1dbaf4af43",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -69,7 +69,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -82,7 +82,7 @@
     ],
     "reproduce": "python3 -u computations/nuclear/nuclear_wave20_mirror_beta_decays_probe.py"
   },
-  "description": "Nuclear Wave-20 zero-fit T = 1/2 mirror nuclear beta decays: 6-member LS-closed-shell +/- 1 chain (n, 3H, 15O, 17F, 39Ca, 41Sc) + 5 correlation-measured mirrors (19Ne, 21Na, 29P, 35Ar, 37K), universal mixed-decay ceiling Ft^mirror < 2 Ft_{0+}, exact Schmidt spin-orbit dichotomy, zero-fit QOU Ericson-Figureau-Thevenet Lorentz-Lorenz & 2p-2h GT quenching collapse (22.35% -> 2.89%, 7.73x), and direct mirror |V_ud| closure against QOU Bring-curve CKM (Stage 3A -0.073 sigma, Stage 3B -0.001 sigma!). Zero fitted parameters, zero quadrature.",
+  "description": "Nuclear Wave-20 zero-fit T = 1/2 mirror nuclear beta decays: 6-member LS-closed-shell +/- 1 chain (n, 3H, 15O, 17F, 39Ca, 41Sc) + 5 correlation-measured mirrors (19Ne, 21Na, 29P, 35Ar, 37K), universal mixed-decay ceiling Ft^mirror < 2 Ft_{0+}, exact Schmidt spin-orbit dichotomy, zero-fit QOU Ericson-Figureau-Thevenet Lorentz-Lorenz & 2p-2h GT quenching collapse (21.71% -> 2.23%, 9.73x), and direct mirror |V_ud| closure against QOU Bring-curve CKM (Stage 3A -0.073 sigma, Stage 3B -0.001 sigma!). Zero fitted parameters, zero quadrature. Ft predictions use the Cloudy-Bag g_A (protected_g_A_borromean_m3, Conditional on F20; tier-1 remedy #29 replaced PDG g_A, which stays only in the empirical q_GT^exp extraction).",
   "data": {
     "protocol": {
       "q0Anchor": "proton",
@@ -98,7 +98,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.MirrorBetaDecaysAndGTQuenchingBridge",
-      "elapsed_seconds": "7640347/500000000"
+      "elapsed_seconds": "3293509/1000000000"
     },
     "upstream_qou_scales_85dps": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -133,13 +133,13 @@
         "q_GT_exp_PDG_gA": "1.0005221",
         "q_GT_QOU_armB_LL": "1.0000000",
         "q_GT_QOU_armC_LL_2p2h": "1.0000000",
-        "Ft_armA_bare_Schmidt_s": "1043.9204",
-        "Ft_armB_QOU_LL_s": "1043.9204",
-        "Ft_armC_QOU_LL_2p2h_s": "1043.9204",
+        "Ft_armA_bare_Schmidt_s": "1057.3255",
+        "Ft_armB_QOU_LL_s": "1057.3255",
+        "Ft_armC_QOU_LL_2p2h_s": "1057.3255",
         "Ft_armD_pure_QOU_CB_s": "1057.3255",
-        "rel_err_armA_pct": "-0.0158603",
-        "rel_err_armB_pct": "-0.0158603",
-        "rel_err_armC_pct": "-0.0158603",
+        "rel_err_armA_pct": "1.26805",
+        "rel_err_armB_pct": "1.26805",
+        "rel_err_armC_pct": "1.26805",
         "rel_err_armD_pct": "1.26805"
       },
       {
@@ -159,13 +159,13 @@
         "q_GT_exp_PDG_gA": "0.95129499",
         "q_GT_QOU_armB_LL": "0.86109814",
         "q_GT_QOU_armC_LL_2p2h": "0.86109814",
-        "Ft_armA_bare_Schmidt_s": "1039.3573",
-        "Ft_armB_QOU_LL_s": "1323.5793",
-        "Ft_armC_QOU_LL_2p2h_s": "1323.5793",
+        "Ft_armA_bare_Schmidt_s": "1052.7159",
+        "Ft_armB_QOU_LL_s": "1339.6311",
+        "Ft_armC_QOU_LL_2p2h_s": "1339.6311",
         "Ft_armD_pure_QOU_CB_s": "1339.6311",
-        "rel_err_armA_pct": "-7.98891",
-        "rel_err_armB_pct": "17.1724",
-        "rel_err_armC_pct": "17.1724",
+        "rel_err_armA_pct": "-6.80631",
+        "rel_err_armB_pct": "18.5934",
+        "rel_err_armC_pct": "18.5934",
         "rel_err_armD_pct": "18.5934"
       },
       {
@@ -185,13 +185,13 @@
         "q_GT_exp_PDG_gA": "0.85037122",
         "q_GT_QOU_armB_LL": "0.86109814",
         "q_GT_QOU_armC_LL_2p2h": "0.86109814",
-        "Ft_armA_bare_Schmidt_s": "3965.8872",
-        "Ft_armB_QOU_LL_s": "4365.2482",
-        "Ft_armC_QOU_LL_2p2h_s": "4365.2482",
+        "Ft_armA_bare_Schmidt_s": "3987.4445",
+        "Ft_armB_QOU_LL_s": "4384.5947",
+        "Ft_armC_QOU_LL_2p2h_s": "4384.5947",
         "Ft_armD_pure_QOU_CB_s": "4384.5947",
-        "rel_err_armA_pct": "-9.89078",
-        "rel_err_armB_pct": "-0.816864",
-        "rel_err_armC_pct": "-0.816864",
+        "rel_err_armA_pct": "-9.40097",
+        "rel_err_armB_pct": "-0.377291",
+        "rel_err_armC_pct": "-0.377291",
         "rel_err_armD_pct": "-0.377291"
       },
       {
@@ -211,13 +211,13 @@
         "q_GT_exp_PDG_gA": "0.85469699",
         "q_GT_QOU_armB_LL": "0.86109814",
         "q_GT_QOU_armC_LL_2p2h": "0.86109814",
-        "Ft_armA_bare_Schmidt_s": "1859.6280",
-        "Ft_armB_QOU_LL_s": "2268.3692",
-        "Ft_armC_QOU_LL_2p2h_s": "2268.3692",
+        "Ft_armA_bare_Schmidt_s": "1879.6428",
+        "Ft_armB_QOU_LL_s": "2290.4282",
+        "Ft_armC_QOU_LL_2p2h_s": "2290.4282",
         "Ft_armD_pure_QOU_CB_s": "2290.4282",
-        "rel_err_armA_pct": "-18.8679",
-        "rel_err_armB_pct": "-1.03533",
-        "rel_err_armC_pct": "-1.03533",
+        "rel_err_armA_pct": "-17.9947",
+        "rel_err_armB_pct": "-0.0729360",
+        "rel_err_armC_pct": "-0.0729360",
         "rel_err_armD_pct": "-0.0729360"
       },
       {
@@ -237,13 +237,13 @@
         "q_GT_exp_PDG_gA": "0.64667086",
         "q_GT_QOU_armB_LL": "0.86109814",
         "q_GT_QOU_armC_LL_2p2h": "0.74149000",
-        "Ft_armA_bare_Schmidt_s": "3067.6009",
-        "Ft_armB_QOU_LL_s": "3523.2154",
-        "Ft_armC_QOU_LL_2p2h_s": "3959.2454",
+        "Ft_armA_bare_Schmidt_s": "3091.2237",
+        "Ft_armB_QOU_LL_s": "3546.2946",
+        "Ft_armC_QOU_LL_2p2h_s": "3980.8328",
         "Ft_armD_pure_QOU_CB_s": "3980.8328",
-        "rel_err_armA_pct": "-29.1776",
-        "rel_err_armB_pct": "-18.6587",
-        "rel_err_armC_pct": "-8.59202",
+        "rel_err_armA_pct": "-28.6322",
+        "rel_err_armB_pct": "-18.1259",
+        "rel_err_armC_pct": "-8.09362",
         "rel_err_armD_pct": "-8.09362"
       },
       {
@@ -263,13 +263,13 @@
         "q_GT_exp_PDG_gA": "0.73390679",
         "q_GT_QOU_armB_LL": "0.86109814",
         "q_GT_QOU_armC_LL_2p2h": "0.74149000",
-        "Ft_armA_bare_Schmidt_s": "1953.4535",
-        "Ft_armB_QOU_LL_s": "2371.3873",
-        "Ft_armC_QOU_LL_2p2h_s": "2818.5131",
+        "Ft_armA_bare_Schmidt_s": "1974.0123",
+        "Ft_armB_QOU_LL_s": "2393.8284",
+        "Ft_armC_QOU_LL_2p2h_s": "2841.9931",
         "Ft_armD_pure_QOU_CB_s": "2841.9931",
-        "rel_err_armA_pct": "-31.5250",
-        "rel_err_armB_pct": "-16.8751",
-        "rel_err_armC_pct": "-1.20187",
+        "rel_err_armA_pct": "-30.8044",
+        "rel_err_armB_pct": "-16.0885",
+        "rel_err_armC_pct": "-0.378819",
         "rel_err_armD_pct": "-0.378819"
       }
     ],
@@ -280,13 +280,13 @@
         "39Ca",
         "41Sc"
       ],
-      "armA_bare_Schmidt_mean_abs_err_pct": "22.3653",
-      "armB_QOU_Lorentz_Lorenz_mean_abs_err_pct": "9.34651",
-      "armC_QOU_LL_plus_2p2h_mean_abs_err_pct": "2.91152",
+      "armA_bare_Schmidt_mean_abs_err_pct": "21.7081",
+      "armB_QOU_Lorentz_Lorenz_mean_abs_err_pct": "8.66615",
+      "armC_QOU_LL_plus_2p2h_mean_abs_err_pct": "2.23067",
       "armD_pure_QOU_CloudyBag_mean_abs_err_pct": "2.23067",
-      "collapse_factor_A_to_B": "2.39291",
-      "collapse_factor_A_to_C": "7.68167",
-      "collapse_factor_A_to_D": "10.0263",
+      "collapse_factor_A_to_B": "2.50493",
+      "collapse_factor_A_to_C": "9.73165",
+      "collapse_factor_A_to_D": "9.73165",
       "tritium_3H_Hall_Post_D_only_ft_s": "1144.47515",
       "tritium_3H_full_D_plus_MEC_ft_s": "1108.81506",
       "all_11_mirrors_strictly_below_2Ft0_ceiling": true,
@@ -570,5 +570,8 @@
         }
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): electroweak-vev-custodial-closure, gamow-teller-ikeda-and-solar-capture, neutron-beta-correlations-and-fierz-bridge, nuclear-wave17-cluster-radioactivity, superallowed-ft-and-solar-pp-bridge, tritium-and-mirror-beta-gt-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

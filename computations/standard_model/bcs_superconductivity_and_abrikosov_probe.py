@@ -506,7 +506,7 @@ def main() -> None:
     print(f"  Cross-Engine   : max |flint - mpmath| rel err = {fmt_arb(max_mp_cross_err, 6)}")
 
     if not args.no_write_witness:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): qou-substrate-condensed-matter-continuum-bridge, quantum-metrology-and-alpha-recoil-bridge'})
         print(f"Wrote certified 85-dps witness: {out_path}")
     else:
         for a in wb.assertions:

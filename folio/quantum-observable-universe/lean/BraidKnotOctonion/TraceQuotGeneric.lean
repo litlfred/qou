@@ -123,8 +123,8 @@ theorem numFactor_conventionD {R : Type*} [Field R] (q : R)
     q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 / (q ^ 2 + 1)))
         + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1))
       = (q ^ (2 * j + 4) - q ^ (2 * i)) / (q ^ 2 + 1) := by
-  field_simp
-  ring
+  rw [div_eq_mul_inv, div_eq_mul_inv]
+  linear_combination -(q ^ (2 * i)) * (q ^ 2 - 1) * mul_inv_cancel₀ hq21
 
 theorem numFactor_conventionD_ne_zero {R : Type*} [Field R] (q : R)
     (hq0 : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)

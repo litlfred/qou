@@ -3,7 +3,7 @@ import { lemma } from "../../schema/builders";
 export default lemma({
   label: "lem:ugb-adic-topological-basis",
   title: "Lemma (lifting a basis to a topological basis)",
-  lean: { ref: "ugb:AdicCompletion.equivOfForallBijective", validation: "leanok" },
+  lean: { ref: "ugb:AdicCompletion.map_bijective_of_forall", validation: "leanok" },
   tags: ["h-adic", "completion", "topological-basis"],
   meta: {
     formalStatus: "proved",

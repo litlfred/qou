@@ -123,6 +123,7 @@ export default chapter({
       blocks: [
         "phase-transitions-intro",
         "phase-transition-boundary",
+        "phase-transition-split-channels",
         "noble-gas-characterization",
         "composite-crossing-parity",
         "composite-crossing-sublimation-criteria",
@@ -230,6 +231,7 @@ export default chapter({
         "horizon-functor-remark",
         "cmb-functor",
         "jet-tower-figure",
+        "jet-tower-sim",
         "aeon-boundary-generates-chart",
         "horizon-conformal-invariance",
         "horizon-conformal-invariance-proof",
@@ -240,6 +242,7 @@ export default chapter({
         "penrose-ccc",
         "penrose-ccc-table-data",
         "schwinger-measure-unit",
+        "schwinger-measure-unit-canonicity",
       ],
     }),
     section({

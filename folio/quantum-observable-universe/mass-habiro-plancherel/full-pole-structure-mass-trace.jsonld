@@ -34,6 +34,5 @@
   ],
   "leanRef": "qou:QOU.MassTheory.MarkovTracePoleStructure.full_pole_structure_mass_trace",
   "text": "full-pole-structure-mass-trace.md",
-  "leanSource": "full-pole-structure-mass-trace.lean",
   "provenance": "authored"
 }

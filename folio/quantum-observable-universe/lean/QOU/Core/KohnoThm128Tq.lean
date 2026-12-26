@@ -1,5 +1,6 @@
 import QOU.Core.KohnoAssemblyGL
 import BraidKnotOctonion.TensorEmbeddingGL
+import BraidKnotOctonion.KohnoUqCommute
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.LinearAlgebra.Pi
@@ -28,7 +29,11 @@ follow from the basis-free ones:
 * `kohnoT_eq_rCheckN`: `T(q) = q · Ř^{rev}(q⁻¹)`, against the corpus's Jimbo matrix;
 * `kohnoT_sq` (from `kohnoTEnd_sq`, for every `q`) and `kohnoT_one`: `T(1)` is the flip;
 * `siteProd`, `multiDiag`, `cartanK`, `Tsite`, `Tsite_lin`: the `U_q(sl_d)` diagonal action on
-  `(ℂ^d)^{⊗n}` and `T(q)` at the sites `j, j+1`.
+  `(ℂ^d)^{⊗n}` and `T(q)` at the sites `j, j+1`;
+* `embedPair_kohnoT`, `siteProd_diagonal`, `multiDiag_diagonal`: these tables are the word-basis
+  tables of the operators `kohnoAtE`, `cartanE` and `coprodE` of
+  `BraidKnotOctonion.KohnoUqCommute`, so (`commute_toMatrix'`) the ring-first commutation proved
+  there gives the `U_q` clause in coordinates.
 
 The tables stay in this module under the matrix-use exception of the owner card 2026-12-22
 ("Move them, grant the exception"; issue #13939).
@@ -203,6 +208,115 @@ lemma Tsite_lin (q : ℂ) :
       q • embedPair (0 : Fin 1).castSucc (0 : Fin 1).succ K1 +
       (1 - q ^ 2) • embedPair (0 : Fin 1).castSucc (0 : Fin 1).succ K2 := by
   rw [Tsite, kohnoT_lin, embedPair_add, embedPair_add, embedPair_smul, embedPair_smul]
+
+/-! ## The tables as operators -/
+
+open QOU.SchurWeyl.KohnoUq (kohnoAtE kohnoAtE_δ coprodE coprodE_δ δ_eval)
+open QOU.SchurWeyl.QuantumGLEnd (cartanE cartanE_apply)
+
+theorem toMatrix'_apply_δ {n : ℕ} (f : Module.End ℂ ((Fin n → Fin d) → ℂ))
+    (a b : Fin n → Fin d) : LinearMap.toMatrix' f a b = f (Pi.single b 1) a := by
+  rw [LinearMap.toMatrix'_apply, show (fun x => if x = b then (1 : ℂ) else 0) = Pi.single b 1
+    from by funext x; simp [Pi.single_apply]]
+
+/-- Commuting operators have commuting word-basis tables. -/
+theorem commute_toMatrix' {n : ℕ} {f g : Module.End ℂ ((Fin n → Fin d) → ℂ)}
+    (h : Commute f g) : Commute (LinearMap.toMatrix' f) (LinearMap.toMatrix' g) := by
+  show _ * _ = _ * _
+  rw [← LinearMap.toMatrix'_mul, ← LinearMap.toMatrix'_mul, h.eq]
+
+/-- **`T(q)` at the sites `i, j` is the table of `kohnoAtE q q⁻¹ i j`.** -/
+theorem embedPair_kohnoT {n : ℕ} {i j : Fin n} (hij : i ≠ j) {q : ℂ} (hq : q ≠ 0) :
+    embedPair i j (kohnoT (d := d) q) = LinearMap.toMatrix' (kohnoAtE q q⁻¹ i j) := by
+  ext a b
+  rw [toMatrix'_apply_δ, kohnoAtE_δ (mul_inv_cancel₀ hq), embedPair_apply, kohnoT_apply]
+  by_cases h1 : a = b
+  · subst h1
+    have hoff : ∀ k, k ≠ i → k ≠ j → a k = a k := fun _ _ _ => rfl
+    rw [if_pos hoff]
+    by_cases hb : a i = a j
+    · simp [hb]
+    · have hne : a ≠ a ∘ Equiv.swap i j := fun e => hb (by
+        have := congrFun e i; simpa using this)
+      by_cases hlt : a j < a i
+      · simp [hb, hlt, Ne.symm hne, Prod.ext_iff, Ne.symm hb]
+      · simp [hb, hlt, Ne.symm hne, Prod.ext_iff, Ne.symm hb]
+  · by_cases h2 : a = b ∘ Equiv.swap i j
+    · subst h2
+      have hb : b i ≠ b j := fun e => h1 (by
+        funext k
+        by_cases ki : k = i
+        · subst ki; simp [e]
+        · by_cases kj : k = j
+          · subst kj; simp [e]
+          · simp [Equiv.swap_apply_of_ne_of_ne ki kj])
+      have hoff : ∀ k, k ≠ i → k ≠ j → (b ∘ Equiv.swap i j) k = b k := fun k hi hj => by
+        simp [Equiv.swap_apply_of_ne_of_ne hi hj]
+      rw [if_pos hoff]
+      simp [hb, Ne.symm hb]
+      split_ifs <;> simp [h1]
+    · by_cases hoff : ∀ k, k ≠ i → k ≠ j → a k = b k
+      · have hA : ¬ (a i = b i ∧ a j = b j) := fun ⟨e1, e2⟩ => h1 (by
+          funext k
+          by_cases ki : k = i
+          · subst ki; exact e1
+          · by_cases kj : k = j
+            · subst kj; exact e2
+            · exact hoff k ki kj)
+        have hB : ¬ (b i = a j ∧ b j = a i) := fun ⟨e1, e2⟩ => h2 (by
+          funext k
+          by_cases ki : k = i
+          · subst ki; simp [e2]
+          · by_cases kj : k = j
+            · subst kj; simp [e1]
+            · simp [Equiv.swap_apply_of_ne_of_ne ki kj, hoff k ki kj])
+        rw [if_pos hoff]
+        simp only [Prod.mk.injEq, hA, hB, false_and, and_false, if_false, add_zero]
+        split_ifs <;> simp [h1, h2]
+      · rw [if_neg hoff]
+        split_ifs <;> simp [h1, h2]
+
+/-- **A constant diagonal site product is the table of `cartanE`.** -/
+theorem siteProd_diagonal {n : ℕ} (f : Fin d → ℂ) :
+    siteProd (n := n) (fun _ => diagonal f) = LinearMap.toMatrix' (cartanE f) := by
+  ext a b
+  rw [LinearMap.toMatrix'_apply, cartanE_apply]
+  simp only [siteProd, of_apply, diagonal_apply]
+  by_cases h : a = b
+  · subst h; simp
+  · obtain ⟨k, hk⟩ := Function.ne_iff.mp h
+    rw [Finset.prod_eq_zero (Finset.mem_univ k) (if_neg hk), if_neg h, mul_zero]
+
+/-- **Kohno's multi-diagonal map is the table of `coprodE`.** -/
+theorem multiDiag_diagonal {n : ℕ} (k ki : Fin d → ℂ) (r c : Fin d) :
+    multiDiag (n := n) (diagonal k) (diagonal ki) (single r c 1)
+      = LinearMap.toMatrix' (coprodE k ki c r) := by
+  ext a b
+  rw [toMatrix'_apply_δ, coprodE_δ]
+  simp only [multiDiag, siteProd, sum_apply, of_apply, Finset.sum_apply]
+  refine Finset.sum_congr rfl fun s _ => ?_
+  by_cases hb : b s = c
+  · by_cases ha : a = Function.update b s r
+    · subst ha
+      rw [if_pos hb, Pi.smul_apply, δ_eval, if_pos rfl, smul_eq_mul, mul_one]
+      refine Finset.prod_congr rfl fun l _ => ?_
+      rcases lt_trichotomy l s with h | rfl | h
+      · simp [h, h.ne]
+      · simp [hb]
+      · simp [not_lt.mpr h.le, h.ne']
+    · rw [if_pos hb, Pi.smul_apply, δ_eval, if_neg ha, smul_zero]
+      obtain ⟨l, hl⟩ := Function.ne_iff.mp ha
+      refine Finset.prod_eq_zero (Finset.mem_univ l) ?_
+      rcases lt_trichotomy l s with h | rfl | h
+      · simp [h, Function.update_of_ne h.ne] at hl ⊢; exact diagonal_apply_ne _ hl
+      · simp only [Function.update_self] at hl
+        simp only [lt_irrefl, if_false, if_true]
+        exact single_apply_of_row_ne (Ne.symm hl) _ _ _
+      · simp [not_lt.mpr h.le, h.ne'] at hl ⊢; exact diagonal_apply_ne _ hl
+  · rw [if_neg hb, Pi.zero_apply]
+    refine Finset.prod_eq_zero (Finset.mem_univ s) ?_
+    simp only [lt_irrefl, if_false, if_true]
+    exact single_apply_of_col_ne _ _ (Ne.symm hb) _
 
 end Tq
 

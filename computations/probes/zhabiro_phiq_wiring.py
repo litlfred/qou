@@ -51,7 +51,7 @@ set_compute_dps(max(60, mp.mp.dps))
 # substrate q_0 (proton-pinned) — canonical accessor, with literal fallback.
 try:
     from qou_substrate.constants import q_at  # type: ignore
-    Q0 = mp.mpf(str(q_at()))
+    Q0 = q_at(mp.mp.dps)
     Q0_SOURCE = "qou_substrate.constants.q_at (proton pin)"
 except Exception as _exc:  # pragma: no cover
     # Was: fall back to the literal 1.10997859555733 -- which is the MUON

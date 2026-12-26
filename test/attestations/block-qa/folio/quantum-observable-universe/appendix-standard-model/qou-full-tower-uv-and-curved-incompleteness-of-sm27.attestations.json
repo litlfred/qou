@@ -42,6 +42,22 @@
         "reviewed_sha": "f56c7af3f7a62d83837286a820e746fb87ff10f6",
         "evidence": "PR #13366 edits: physical names become :refterm links; Row 34 adds a cross-reference (the derivation property is Item 3 of prop:tetrahedral-drift-sweedler-mean-and-euler-operator, own Lean) without changing the claimed identities; a Row 36 sentence says it is not among the eight active terms and its population is open (no claim). All proved rows still match qou_full_tower_incompleteness_and_restrictions_package.",
         "notes": "Independent re-review after PR #13366 wording edits (reviewer did not author them)."
+      },
+      {
+        "field_hash": {
+          "md": "b6358baf34a5",
+          "ts": "78424c2abd0e",
+          "lean": "c38781c53af8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

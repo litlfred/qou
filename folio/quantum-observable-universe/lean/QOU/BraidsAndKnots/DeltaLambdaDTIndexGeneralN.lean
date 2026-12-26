@@ -45,6 +45,7 @@
   is `ℤ` (signs) and `ℕ` (dimensions/statistics) — no archimedean `ℝ`, per §7c.
   Nothing is fitted, nothing is wired to production; this is the per-partition
   `Δ_λ` factor, not a binding-energy closure (the many-body magnitude scalar
+  -- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
   `r* ≈ 1.585` stays open, walled — see `docs/coordination/option-e.md`).
 
   Primary sources (as in the anchor file):

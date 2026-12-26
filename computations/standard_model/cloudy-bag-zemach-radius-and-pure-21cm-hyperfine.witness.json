@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T07:24:53.047596+00:00",
-  "commitSha": "18a59ed495e5c1636e56f9ec9bb2c2975ea51c01",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T16:19:09.611717+00:00",
+  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
   "assertions": [
     {
       "name": "sympy_all_four_residue_and_stage_t2_defects_zero",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 56,
+  "durationMs": 13,
   "computation": "cloudy-bag-zemach-radius-and-pure-21cm-hyperfine",
   "scriptFile": "cloudy_bag_zemach_radius_and_pure_21cm_hyperfine_probe.py",
-  "scriptHash": "9664948bf73e",
-  "scriptCommitSha": "18a59ed495e5c1636e56f9ec9bb2c2975ea51c01",
+  "scriptHash": "f8f5422fce9f",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -60,7 +60,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -113,18 +113,18 @@
     },
     "pure_qou_21cm_hyperfine_arms_85dps": {
       "borromean_hbar_q": {
-        "nu_21_pure_qou_MHz": "1432.083531761606995182255190839536652137285136128615705572846656613211112066754303237",
-        "lambda_21_pure_qou_cm": "20.93400638657055703463561328557346819124685027040996258930894260970222701352775341773",
+        "nu_21_pure_qou_MHz": "1432.083531761578506751812414264351606459455311074208070595694516811981454550151128566",
+        "lambda_21_pure_qou_cm": "20.93400638657097347471861519259723216728493578369605948264887082860637404196389422189",
         "delta_Z_ppm": "-40.4343003511"
       },
       "borromean_GT": {
-        "nu_21_pure_qou_MHz": "1429.888470986101209547161293399698011074316626402773647344545381481652284810993335439",
-        "lambda_21_pure_qou_cm": "20.96614275050784994034238350412547953152899181465342329269608054257581239315697010015",
+        "nu_21_pure_qou_MHz": "1429.888470986072764784352353460935900322268326179653102839453954310496453086083499090",
+        "lambda_21_pure_qou_cm": "20.96614275050826701969483488854230194407455572915827360591422264425093831187260493876",
         "delta_Z_ppm": "-40.2513178159"
       },
       "borromean_midpoint": {
-        "nu_21_pure_qou_MHz": "1430.986001595198708762301180917440651145736471842758997160664411122561526398508861233",
-        "lambda_21_pure_qou_cm": "20.95006224140591715364052455163082202711603628770839102408099069617354399806052242637",
+        "nu_21_pure_qou_MHz": "1430.986001595170242165672019978457993868197633825813164843247932830252994631879682487",
+        "lambda_21_pure_qou_cm": "20.95006224140633391311302611016353657938246051297162929613748493728035692790082130181",
         "delta_Z_ppm": "-40.3427245898"
       }
     },
@@ -142,5 +142,8 @@
       "pure_qou_GT_nu21_rel_pct_vs_hmaser": "0.667606",
       "pure_qou_hbar_q_nu21_rel_pct_vs_hmaser": "0.822144"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): bound-state-qed-positronium-lamb-bridge, nucleon-cloudy-bag-radii, nucleon-two-body-pion-cloud-moments, quantum-metrology-and-alpha-recoil-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

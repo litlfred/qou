@@ -1,3 +1,4 @@
+import QOU.MassTheory.HyperbolicElementaryAlgebra
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import QOU.Core.IdealTetrahedronShapeCycle
 
@@ -136,13 +137,6 @@ theorem arg_ne_pi_of_im_ne_zero {z : ℂ} (hz : z.im ≠ 0) : z.arg ≠ Real.pi 
 theorem arg_one_div_of_im_ne_zero {z : ℂ} (hz : z.im ≠ 0) : (1 / z).arg = -z.arg := by
   rw [one_div, Complex.arg_inv, if_neg (arg_ne_pi_of_im_ne_zero hz)]
 
-/-- `1/z` is off the real axis when `z` is: `Im z⁻¹ = −Im z / |z|²`. Needed three
-times below, and again in the `5₂` bridge, because every `hbw`-style hypothesis
-about a dilogarithm has to be applied at both `z` and `1/z`. -/
-theorem one_div_im_ne_zero {z : ℂ} (hz : z.im ≠ 0) : (1 / z).im ≠ 0 := by
-  have hz0 : z ≠ 0 := fun h => hz (by rw [h]; simp)
-  rw [one_div, Complex.inv_im, div_ne_zero_iff]
-  exact ⟨neg_ne_zero.mpr hz, (Complex.normSq_pos.mpr hz0).ne'⟩
 
 /-- **`D` is odd under inversion**: `D(1/z) = −D(z)` for `z` off the real axis.
 

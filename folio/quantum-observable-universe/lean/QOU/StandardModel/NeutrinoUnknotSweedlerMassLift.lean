@@ -78,12 +78,14 @@ namespace QOU.StandardModel.NeutrinoUnknotSweedlerMassLift
 
 open Matrix
 open QOU.Archimedean (Neutrino Antineutrino R_q)
-open QOU.QuarkState.WeakScaleFactorisation (volumeMass)
-open QOU.Braiding.WeakVertexT35 (weakVertexTrace weakVertexTrace_one)
+open QOU.QuarkState.WeakScaleFactorisation (volumeMass volumeMassR volumeMassR_zero)
+open QOU.Braiding.WeakVertexT35 (weakVertexTrace weakVertexTrace_one weakVertexTraceR
+  weakVertexTrace_eq_R)
 open QOU.LiftingDescent (Sweedler)
 open QOU.QBeta.SweedlerWeakDegreeCount
   (leptonF leptonG leptonDiag leptonSweedlerHom singlePassageAmp singlePassageAmp_eq
-    multiChannelAmp sweedler_weak_degree_ladder)
+    multiChannelAmp sweedler_weak_degree_ladder multiChannelAmpR singlePassageAmpR
+    singlePassageAmpR_eq)
 open QOU.StandardModel
   (no_lepton_number_on_amphichiral_carrier mirror_must_move_the_carrier
     chiral_carrier_admits_lepton_number)
@@ -96,17 +98,16 @@ section TreeVanishingAndSelfEnergy
 /-- **Tree-Level Unknot `0₁` Vanishing (`ParticleKnots.Neutrino` & `volumeMass`):**
 the canonical neutrino and antineutrino unknot carriers have zero hyperbolic volume, zero crossing
 number, zero Seifert genus, zero electric charge, and identically zero tree-level volume-channel
-mass `volumeMass me 0 ρ ħ = 0` over any field `K`. -/
-theorem unknot_tree_invariants_and_volumeMass_zero {K : Type*} [Field K] (me ρ ħ : K) :
+mass `volumeMassR me 0 ρ ħ = 0` over any commutative ring `K` (field form:
+`WeakScaleFactorisation.volumeMass_zero`). -/
+theorem unknot_tree_invariants_and_volumeMass_zero {K : Type*} [CommRing K] (me ρ ħ : K) :
     ({} : Neutrino).volume = (0 : R_q) ∧
     ({} : Antineutrino).volume = (0 : R_q) ∧
     ({} : Neutrino).crossing_number = 0 ∧
     ({} : Neutrino).genus = 0 ∧
     ({} : Neutrino).charge = 0 ∧
-    volumeMass me 0 ρ ħ = 0 := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl, ?_⟩
-  unfold volumeMass
-  ring
+    volumeMassR me 0 ρ ħ = 0 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, volumeMassR_zero me ρ ħ⟩
 
 /-- Single-lepton raising transition `E : e⁻ (1) ↦ ν (0)` on `Matrix (Fin 2) (Fin 2) R`,
 conjugate transpose of `SweedlerWeakDegreeCount.leptonF`. -/
@@ -143,33 +144,35 @@ theorem lepton_selfEnergy_zero_bare_nu_eq_Pu {K : Type*} [Field K] (me : K) :
 
 end TreeVanishingAndSelfEnergy
 
-section SweedlerMassLiftGenericField
+section SweedlerMassLiftGenericRing
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Zero-parameter Sweedler `k`-channel weak-jet neutrino mass scale `m_e · (q (q - q⁻¹))^k`. -/
-def sweedlerMassLift (k : ℕ) (me q : K) : K :=
-  me * multiChannelAmp k q
+/-- Zero-parameter Sweedler `k`-channel weak-jet neutrino mass scale `m_e · (q (q - q⁻¹))^k`
+(`q⁻¹ = Ring.inverse q`). -/
+noncomputable def sweedlerMassLift (k : ℕ) (me q : K) : K :=
+  me * multiChannelAmpR k q
 
 /-- Two-vertex `T(3,5)` weak Markov-trace self-energy dressed Sweedler lift
 `m_e · W_{T(3,5)}(q)² · (q (q - q⁻¹))^k`. -/
 noncomputable def t35TwoLoopSweedlerLift (k : ℕ) (me q : K) : K :=
-  me * weakVertexTrace q ^ 2 * multiChannelAmp k q
+  me * weakVertexTraceR q ^ 2 * multiChannelAmpR k q
 
 /-- Dimension-5 Weinberg see-saw mass scale `v_EW² / M_UV`. -/
-def weinbergSeesawScale (vEW mUV : K) : K :=
-  vEW ^ 2 / mUV
+noncomputable def weinbergSeesawScale (vEW mUV : K) : K :=
+  vEW ^ 2 * Ring.inverse mUV
 
-/-- Exact `(q² - 1)^k` closed form for `sweedlerMassLift` and `t35TwoLoopSweedlerLift` (`q ≠ 0`). -/
-theorem sweedlerMassLift_eq (k : ℕ) (me q : K) (hq : q ≠ 0) :
+/-- Exact `(q² - 1)^k` closed form for `sweedlerMassLift` and `t35TwoLoopSweedlerLift`
+(`q` a unit). -/
+theorem sweedlerMassLift_eq (k : ℕ) (me q : K) (hq : IsUnit q) :
     sweedlerMassLift k me q = me * (q ^ 2 - 1) ^ k ∧
-    t35TwoLoopSweedlerLift k me q = me * weakVertexTrace q ^ 2 * (q ^ 2 - 1) ^ k := by
-  unfold sweedlerMassLift t35TwoLoopSweedlerLift multiChannelAmp
-  rw [singlePassageAmp_eq q hq]
+    t35TwoLoopSweedlerLift k me q = me * weakVertexTraceR q ^ 2 * (q ^ 2 - 1) ^ k := by
+  unfold sweedlerMassLift t35TwoLoopSweedlerLift multiChannelAmpR
+  rw [singlePassageAmpR_eq q hq]
   exact ⟨rfl, rfl⟩
 
 /-- Explicit `#9204` `k = 8` (4-hop weak norm) and `k = 12` (6-hop / 2-loop weak radical) scales. -/
-theorem sweedlerMassLift_eight_and_twelve (me q : K) (hq : q ≠ 0) :
+theorem sweedlerMassLift_eight_and_twelve (me q : K) (hq : IsUnit q) :
     sweedlerMassLift 8 me q = me * (q ^ 2 - 1) ^ 8 ∧
     sweedlerMassLift 12 me q = me * (q ^ 2 - 1) ^ 12 :=
   ⟨(sweedlerMassLift_eq 8 me q hq).1, (sweedlerMassLift_eq 12 me q hq).1⟩
@@ -179,10 +182,10 @@ theorem sweedlerMassLift_eight_and_twelve (me q : K) (hq : q ≠ 0) :
 theorem sweedlerMassLift_at_one_eq_zero {k : ℕ} (hk : 1 ≤ k) (me : K) :
     sweedlerMassLift k me 1 = 0 ∧ t35TwoLoopSweedlerLift k me 1 = 0 := by
   have hk0 : k ≠ 0 := Nat.one_le_iff_ne_zero.mp hk
-  unfold sweedlerMassLift t35TwoLoopSweedlerLift multiChannelAmp singlePassageAmp
+  unfold sweedlerMassLift t35TwoLoopSweedlerLift multiChannelAmpR singlePassageAmpR
   simp [zero_pow hk0]
 
-end SweedlerMassLiftGenericField
+end SweedlerMassLiftGenericRing
 
 section SweedlerMassLiftOrderedField
 
@@ -206,7 +209,7 @@ for `0 < me` and `1 < q` in any strict ordered field `F`, `0 < sweedlerMassLift 
 theorem sweedlerMassLift_pos (k : ℕ) {me q : F} (hme : 0 < me) (hq1 : 1 < q) :
     0 < sweedlerMassLift k me q := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  rw [(sweedlerMassLift_eq k me q (ne_of_gt hq0)).1]
+  rw [(sweedlerMassLift_eq k me q (ne_of_gt hq0).isUnit).1]
   have hq2 : 0 < q ^ 2 - 1 := by nlinarith
   exact mul_pos hme (pow_pos hq2 k)
 
@@ -214,7 +217,7 @@ theorem sweedlerMassLift_pos (k : ℕ) {me q : F} (hme : 0 < me) (hq1 : 1 < q) :
 theorem t35TwoLoopSweedlerLift_pos (k : ℕ) {me q : F} (hme : 0 < me) (hq1 : 1 < q) :
     0 < t35TwoLoopSweedlerLift k me q := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  rw [(sweedlerMassLift_eq k me q (ne_of_gt hq0)).2]
+  rw [(sweedlerMassLift_eq k me q (ne_of_gt hq0).isUnit).2, ← weakVertexTrace_eq_R]
   have hw : 0 < weakVertexTrace q := weakVertexTrace_pos_of_one_le q (le_of_lt hq1)
   have hq2 : 0 < q ^ 2 - 1 := by nlinarith
   exact mul_pos (mul_pos hme (pow_pos hw 2)) (pow_pos hq2 k)
@@ -223,6 +226,7 @@ theorem t35TwoLoopSweedlerLift_pos (k : ℕ) {me q : F} (hme : 0 < me) (hq1 : 1 
 theorem weinbergSeesawScale_pos {vEW mUV : F} (hv : vEW ≠ 0) (hm : 0 < mUV) :
     0 < weinbergSeesawScale vEW mUV := by
   unfold weinbergSeesawScale
+  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   exact div_pos (sq_pos_of_ne_zero hv) hm
 
 /-- **Strict Exponential Suppression Across Channel Count `k` (`1 < q`, `q² < 2`):**
@@ -232,8 +236,8 @@ theorem sweedlerMassLift_strictAnti {k₁ k₂ : ℕ} {me q : F}
     (hk : k₁ < k₂) (hme : 0 < me) (hq1 : 1 < q) (hq2 : q ^ 2 < 2) :
     sweedlerMassLift k₂ me q < sweedlerMassLift k₁ me q := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  rw [(sweedlerMassLift_eq k₂ me q (ne_of_gt hq0)).1,
-    (sweedlerMassLift_eq k₁ me q (ne_of_gt hq0)).1]
+  rw [(sweedlerMassLift_eq k₂ me q (ne_of_gt hq0).isUnit).1,
+    (sweedlerMassLift_eq k₁ me q (ne_of_gt hq0).isUnit).1]
   have hs0 : 0 < q ^ 2 - 1 := by nlinarith
   have hs1 : q ^ 2 - 1 < 1 := by linarith
   exact mul_lt_mul_of_pos_left (pow_lt_pow_right_of_lt_one₀ hs0 hs1 hk) hme
@@ -595,11 +599,11 @@ theorem nh_splittings_pos_and_ratios {b ε : F} (hε : 0 < ε) (hb : 2 * ε < b)
   have hdiff : 0 < b ^ 2 - (2 * ε) ^ 2 := by nlinarith
   unfold dm21Sq dm32Sq dm31Sq
   refine ⟨by nlinarith, by nlinarith, ?_, ?_⟩
-  · field_simp [ne_of_gt hb0]
+  · rw [div_pow, div_eq_div_iff (by apply ne_of_gt; nlinarith) (by positivity)]
     ring
   · have hden9 : (3 * b) ^ 2 - (6 * ε) ^ 2 = 9 * (b ^ 2 - (2 * ε) ^ 2) := by ring
     rw [hden9]
-    field_simp [ne_of_gt hdiff]
+    rw [div_eq_div_iff (by apply ne_of_gt; nlinarith) (ne_of_gt hdiff)]
     ring
 
 /-- **Minimal Inverted Hierarchy (`IH`, `m₃ = 0`, `0 < a`, `0 < ε`) Sign Flip & Exact Ratio:**
@@ -612,7 +616,7 @@ theorem ih_splittings_sign_and_ratio {a ε : F} (ha : 0 < a) (hε : 0 < ε) :
   have hsum : 0 < a + 6 * ε := by linarith
   unfold dm21Sq dm32Sq
   refine ⟨by nlinarith, by nlinarith, ?_⟩
-  field_simp [ne_of_gt hsum]
+  rw [div_pow, one_sub_div (by positivity), div_eq_div_iff (by apply ne_of_gt; nlinarith) (by positivity)]
   ring
 
 /-- **Strict Cosmological Mass-Sum Inequality (`∑ m_ν(NH) < ∑ m_ν(IH)` at Matched Splittings):**

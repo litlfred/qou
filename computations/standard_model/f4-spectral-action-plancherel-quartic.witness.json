@@ -1,0 +1,335 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T15:06:00.613574+00:00",
+  "commitSha": "f737bf2376dc272f0d18260de86f87e2ca555616",
+  "assertions": [
+    {
+      "name": "sympy_exact_5_stage_t2_spectral_action_plancherel_and_casimir_locks",
+      "computed": "5",
+      "expected": "5",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F4SpectralActionPlancherelQuartic (exact SymPy SOS, Plancherel integrals, Casimir gaps)"
+    },
+    {
+      "name": "chamseddine_connes_c_half_universal_sub_one_eighth_no_go_all_4_scales",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F4SpectralActionPlancherelQuartic.chamseddine_connes_yukawa_ratio_bracket_quarter_to_third"
+    },
+    {
+      "name": "woronowicz_pivotal_excess_strict_hierarchy_and_6pi_JPl_eq_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F4SpectralActionPlancherelQuartic.woronowicz_pivotal_excess_hierarchy_and_one_over_six_pi"
+    },
+    {
+      "name": "four_way_pivotal_casimir_strict_separation_and_cleared_gap_below_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F4SpectralActionPlancherelQuartic.pivotal_quartic_casimir_strict_separation_from_plancherel"
+    },
+    {
+      "name": "downward_2loop_rge_monotone_ordering_and_above_eighth_overshoot_no_go",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F4SpectralActionPlancherelQuartic.uv_downward_rge_no_go_above_one_eighth"
+    },
+    {
+      "name": "rk4_2loop_step_doubling_convergence_n200_vs_n400_below_1e_10",
+      "computed": "8.561349077e-11",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-10",
+      "source": "Fixed-step 2-loop SM RK4 step-doubling convergence (N=200 vs N=400, upward & downward)"
+    },
+    {
+      "name": "flint_vs_mpmath_cross_engine_rel_diff_below_1e_100",
+      "computed": "1.06741641326e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Dual-engine 115-dps FLINT arb vs 115-dps mpmath across Plancherel, Casimir, and 2-loop RK4"
+    },
+    {
+      "name": "max_flint_arb_rel_radius_below_1e_100",
+      "computed": "3.166994909e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "python-flint 115-dps rigorous interval radius across all certified observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 84,
+  "computation": "f4-spectral-action-plancherel-quartic",
+  "scriptFile": "f4_spectral_action_plancherel_quartic_probe.py",
+  "scriptHash": "1923acfcc4f3",
+  "scriptCommitSha": "f737bf2376dc272f0d18260de86f87e2ca555616",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f4_spectral_action_plancherel_quartic_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f4_spectral_action_plancherel_quartic_probe.py"
+  },
+  "parameters": {
+    "work_dps": 115,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.F4SpectralActionPlancherelQuartic",
+    "honest_root_status": {
+      "F4": "EXHAUSTIVE_SPECTRAL_ACTION_AND_PIVOTAL_CASIMIR_NO_GO_BOUNDARY_ESTABLISHED_UV_ATOM_OPEN",
+      "positive_structural_identifications": [
+        "1/(6 pi) = (1/(2 pi)) * (1/dim V_1) = (1/(3 pi^2)) * int_0^pi sin^2(theta) dtheta arises with zero free parameters as the Schwinger S^1 per-mode Woronowicz pivotal excess tr_{V_1}(K - I_3)/(2 pi dim V_1) = h_0^2/(6 pi) on the 3D Goldstone triplet V_1.",
+        "Downward 2-loop SM RGE from criticality lam(M_R) = 0 (125.73 GeV) or bare Plancherel excess lam(M_R) = h_0^2/(6 pi) (126.44 GeV) lands within ~0.5-1.2 GeV of PDG 2024 m_H (vs huge +11 to +27 GeV overshoots from lam_CC or lam_UV >= 1/8)."
+      ],
+      "sharp_algebraic_and_dynamical_no_gos": [
+        "Canonical Chamseddine-Connes a_4 (c_norm = 1/2: lam_CC = (g_2^2/2)(b/a^2)) obeys b/a^2 in [1/4, 1/3] and stays strictly below 1/8 at ALL scales [m_t, M_U] (g_2^2 < 3/4), YET running it downward from M_R or M_U to m_t overshoots m_H to 136.14-139.18 GeV (+99 to +127 sigma vs PDG 2024 without an extra singlet portal).",
+        "Woronowicz pivotal-trace quartic Casimir ratios on the 4D bidoublet strictly separate from QOU's lam_Pl = [3]_q^2/72: 0 < lam_{1K} (0.124323) < 1/8 < lam_{2K} (0.126351) < lam_Pl (0.128669) by exact positive gap h^2(15 + 10 h^2 + h^4)/(72 [2]_q^2).",
+        "Bare UV boundaries lam(mu_UV) >= 1/8 (classical 1/8 or lam_Pl) strictly increase under downward top-dominated 2-loop RGE flow (overshooting to 150.13-152.13 GeV), proving lam_Pl cannot be a bare UV GUT boundary without a negative threshold jump."
+      ],
+      "remaining_open_f4_dynamical_atom": "First-principles 4D continuum derivation of why the IR electroweak quartic equals lam_Pl(q_0) = [3]_q^2 / 72 (or equivalently why the custodial portal matches onto near-critical lam(M_R) ~ 0) plus the dynamical loop derivation of +h_0^2/(6 pi)."
+    },
+    "sympy_exact_checks": {
+      "chamseddine_connes_quarter_to_third_sos": true,
+      "eight_mode_weighted_cauchy_schwarz_sos": true,
+      "woronowicz_pivotal_excess_identities": true,
+      "su2_plancherel_moments_and_character_orthonormality": true,
+      "four_way_pivotal_casimir_gap_identities": true
+    },
+    "chamseddine_connes_c_half_scale_audit_85dps": [
+      {
+        "scale": "mu_mt",
+        "g2_sq": "0.4192955615451909126238022",
+        "g2_sq_lt_3_over_4": true,
+        "lam_CC_half_PS_rho1_ba2_quarter": "0.05241194519314886407797528",
+        "lam_CC_half_k15_seesaw": "0.06987979464728038862594954",
+        "lam_CC_half_top_rho0_ba2_third": "0.06988259359086515210396704",
+        "strictly_below_one_eighth": true
+      },
+      {
+        "scale": "F2_M4C_k7",
+        "g2_sq": "0.3646352585983911935709420",
+        "g2_sq_lt_3_over_4": true,
+        "lam_CC_half_PS_rho1_ba2_quarter": "0.04557940732479889919636776",
+        "lam_CC_half_k15_seesaw": "0.06077010903266454096010682",
+        "lam_CC_half_top_rho0_ba2_third": "0.06077254309973186559515701",
+        "strictly_below_one_eighth": true
+      },
+      {
+        "scale": "LR_1110_2L_MR",
+        "g2_sq": "0.3145070362106468333581676",
+        "g2_sq_lt_3_over_4": true,
+        "lam_CC_half_PS_rho1_ba2_quarter": "0.03931337952633085416977095",
+        "lam_CC_half_k15_seesaw": "0.05241573992467855594697503",
+        "lam_CC_half_top_rho0_ba2_third": "0.05241783936844113889302794",
+        "strictly_below_one_eighth": true
+      },
+      {
+        "scale": "LR_1110_2L_MU",
+        "g2_sq": "0.2749401202300840341141104",
+        "g2_sq_lt_3_over_4": true,
+        "lam_CC_half_PS_rho1_ba2_quarter": "0.03436751502876050426426380",
+        "lam_CC_half_k15_seesaw": "0.04582151805083235196481314",
+        "lam_CC_half_top_rho0_ba2_third": "0.04582335337168067235235174",
+        "strictly_below_one_eighth": true
+      }
+    ],
+    "plancherel_and_pivotal_excess_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_sq": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "Q0_bulk_gap": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "I2_int_sin2_0_pi": "1.570796326794896619231321691639751442098584699687552910487472296153908203143104499314",
+      "I4_int_sin4_0_pi": "1.178097245096172464423491268729813581573938524765664682865604222115431152357328374486",
+      "J_Pl_eq_1_over_6pi": "0.05305164769729844525629458779083812067815321524681881624922244801963226587807551169670",
+      "delta_Vhalf_Q_over_4pi": "0.0008671451003260092680082746928170973613621035678601847923891728136819885090557677077259",
+      "delta_Phi_h0sq_over_8pi": "0.001739014782939011894451488041206756209671429747634948255309186769574847249176406601358",
+      "delta_V1_h0sq_over_6pi": "0.002318686377252015859268650721609008279561906330179931007078915692766462998901875468478"
+    },
+    "four_way_pivotal_casimir_ew_spectrum_85dps": [
+      {
+        "candidate": "lam_1K_single_pivotal",
+        "lambda_value_85dps": "0.1243226364012288889989598079162174079620476825821284940871318887694019538224238583222",
+        "mH_tree_GeV": "122.775808239995732",
+        "mH_with_V1_h0sq_over_6pi_GeV": "123.060486834017915",
+        "diagnostic_tree_pull_PDG2024_sigma": "-22.03810691",
+        "diagnostic_with_V1_pull_PDG2024_sigma": "-19.45011969"
+      },
+      {
+        "candidate": "lam_0_classical_eighth",
+        "lambda_value_85dps": "0.1250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "mH_tree_GeV": "123.109821799679494",
+        "mH_with_V1_h0sq_over_6pi_GeV": "123.395274866392334",
+        "diagnostic_tree_pull_PDG2024_sigma": "-19.00162000",
+        "diagnostic_with_V1_pull_PDG2024_sigma": "-16.40659212"
+      },
+      {
+        "candidate": "lam_2K_double_pivotal",
+        "lambda_value_85dps": "0.1263510566259827007968896758101180689150877994374523406630140785511623984952406032658",
+        "mH_tree_GeV": "123.773347059812890",
+        "mH_with_V1_h0sq_over_6pi_GeV": "124.060338633507364",
+        "diagnostic_tree_pull_PDG2024_sigma": "-12.96957218",
+        "diagnostic_with_V1_pull_PDG2024_sigma": "-10.36055788"
+      },
+      {
+        "candidate": "lam_Pl_QOU_tree",
+        "lambda_value_85dps": "0.1286687150536030588105896192871012466805647536518980108726275363790985567476270016914",
+        "mH_tree_GeV": "124.903376314338965",
+        "mH_with_V1_h0sq_over_6pi_GeV": "125.192988071471805",
+        "diagnostic_tree_pull_PDG2024_sigma": "-2.696578961",
+        "diagnostic_with_V1_pull_PDG2024_sigma": "-0.06374480480"
+      }
+    ],
+    "twoloop_rge_downward_boundary_audit_85dps": {
+      "LR_1110_2L_MR_10p11p014": [
+        {
+          "bc_id": "BC1_criticality_zero",
+          "lam_UV": "0",
+          "lam_IR_at_mt": "0.1272549461820169068113186",
+          "mH_pole_GeV": "125.73428690013807150",
+          "diagnostic_pull_vs_PDG2024_sigma": "4.857153638"
+        },
+        {
+          "bc_id": "BC2_plancherel_excess_h0sq_over_6pi",
+          "lam_UV": "0.002318686377252015859268651",
+          "lam_IR_at_mt": "0.1286774399664339135572088",
+          "mH_pole_GeV": "126.43508162002637585",
+          "diagnostic_pull_vs_PDG2024_sigma": "11.22801473"
+        },
+        {
+          "bc_id": "BC3b_CC_half_PatiSalam_rho1",
+          "lam_UV": "0.03931337952633085416977095",
+          "lam_IR_at_mt": "0.1491951689918246967717910",
+          "mH_pole_GeV": "136.14251449683478396",
+          "diagnostic_pull_vs_PDG2024_sigma": "99.47740452"
+        },
+        {
+          "bc_id": "BC3a_CC_half_top_rho0",
+          "lam_UV": "0.05241783936844113889302794",
+          "lam_IR_at_mt": "0.1556046997684043797788784",
+          "mH_pole_GeV": "139.03615282711869086",
+          "diagnostic_pull_vs_PDG2024_sigma": "125.7832075"
+        },
+        {
+          "bc_id": "BC4_classical_O4_one_eighth",
+          "lam_UV": "0.1250000000000000000000000",
+          "lam_IR_at_mt": "0.1850239592413059357671200",
+          "mH_pole_GeV": "151.61088128502679253",
+          "diagnostic_pull_vs_PDG2024_sigma": "240.0989208"
+        },
+        {
+          "bc_id": "BC5_QOU_plancherel_q3sq_over_72",
+          "lam_UV": "0.1286687150536030588105896",
+          "lam_IR_at_mt": "0.1862871349199554810526714",
+          "mH_pole_GeV": "152.12753173274767988",
+          "diagnostic_pull_vs_PDG2024_sigma": "244.7957430"
+        }
+      ],
+      "LR_1110_2L_MU_10p16p025": [
+        {
+          "bc_id": "BC1_criticality_zero",
+          "lam_UV": "0",
+          "lam_IR_at_mt": "0.1329649578555954963188468",
+          "mH_pole_GeV": "128.52422310636676803",
+          "diagnostic_pull_vs_PDG2024_sigma": "30.22021006"
+        },
+        {
+          "bc_id": "BC2_plancherel_excess_h0sq_over_6pi",
+          "lam_UV": "0.002318686377252015859268651",
+          "lam_IR_at_mt": "0.1343521431062466853429600",
+          "mH_pole_GeV": "129.19291174209238461",
+          "diagnostic_pull_vs_PDG2024_sigma": "36.29919766"
+        },
+        {
+          "bc_id": "BC3b_CC_half_PatiSalam_rho1",
+          "lam_UV": "0.03436751502876050426426380",
+          "lam_IR_at_mt": "0.1509592615205032992920357",
+          "mH_pole_GeV": "136.94502781061615154",
+          "diagnostic_pull_vs_PDG2024_sigma": "106.7729801"
+        },
+        {
+          "bc_id": "BC3a_CC_half_top_rho0",
+          "lam_UV": "0.04582335337168067235235174",
+          "lam_IR_at_mt": "0.1559354164398793133859194",
+          "mH_pole_GeV": "139.18382564091015869",
+          "diagnostic_pull_vs_PDG2024_sigma": "127.1256876"
+        },
+        {
+          "bc_id": "BC4_classical_O4_one_eighth",
+          "lam_UV": "0.1250000000000000000000000",
+          "lam_IR_at_mt": "0.1814283627110456109388088",
+          "mH_pole_GeV": "150.13051621308691998",
+          "diagnostic_pull_vs_PDG2024_sigma": "226.6410565"
+        },
+        {
+          "bc_id": "BC5_QOU_plancherel_q3sq_over_72",
+          "lam_UV": "0.1286687150536030588105896",
+          "lam_IR_at_mt": "0.1823344862322876632692436",
+          "mH_pole_GeV": "150.50495424939993996",
+          "diagnostic_pull_vs_PDG2024_sigma": "230.0450386"
+        }
+      ]
+    },
+    "precision": {
+      "work_dps": 115,
+      "flint_dps": 115,
+      "output_dps": 85,
+      "jpl_6pi_err": "0",
+      "casimir_gap_err": "3.718084792e-114",
+      "rk4_upward_n200_vs_n400_err": "4.877969487e-11",
+      "rk4_downward_n200_vs_n400_err": "8.561349077e-11",
+      "max_flint_vs_mpmath_rel_diff": "1.06741641326e-112",
+      "max_arb_rel_radius": "3.166994909e-111"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Authoritative external experimental benchmarks isolated strictly for post-hoc diagnostics. Zero values below enter any QOU derivation, assertion, pass/fail gate, or parameter fit.",
+      "datasets": {
+        "pdg2024_higgs_and_ew": {
+          "citation": "Particle Data Group (2024), Phys. Rev. D 110, 030001 (Review of Particle Physics)",
+          "m_H_pole_GeV": "125.20",
+          "m_H_pole_unc_GeV": "0.11",
+          "v_EW_GeV": "246.21965",
+          "m_t_pole_GeV": "172.57"
+        },
+        "ncg_spectral_action_literature": {
+          "citation": "A. H. Chamseddine, A. Connes, M. Marcolli (2007), Adv. Theor. Math. Phys. 11, 991 (arXiv:hep-th/0610241, Eq. 4.16: lam = (g_2^2/2)(b/a^2)); A. H. Chamseddine & A. Connes (2012), JHEP 09 (2012) 104 (Resilience of the Spectral SM)",
+          "canonical_a4_c_norm": "1/2"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

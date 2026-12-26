@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sneden2008-rprocess",
+  "type": "article-journal",
+  "title": "Neutron-Capture Elements in the Early Galaxy",
+  "author": [
+    {
+      "family": "Sneden",
+      "given": "Christopher"
+    },
+    {
+      "family": "Cowan",
+      "given": "John J."
+    },
+    {
+      "family": "Gallino",
+      "given": "Roberto"
+    }
+  ],
+  "container-title": "Annual Review of Astronomy and Astrophysics",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "volume": "46",
+  "page": "241-288",
+  "DOI": "10.1146/annurev.astro.46.060407.145207",
+  "URL": "https://doi.org/10.1146/annurev.astro.46.060407.145207"
+}

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-s5-free-hypermap-least-genus-four",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:s5-free-hypermap-least-genus-four",
+  "kind": "proposition",
+  "title": "A connected free S5-hypermap has genus at least four",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-s5-free-hypermap-least-genus-four"
+  ],
+  "cites": [
+    "references/farkas-kra1992",
+    "references/kimura2003"
+  ],
+  "tags": [
+    "brings-surface",
+    "hypermap",
+    "riemann-hurwitz",
+    "symmetric-group",
+    "least-genus"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.S5MapLeastGenus.s5_free_hypermap_least_genus_four",
+  "text": "s5-free-hypermap-least-genus-four.md",
+  "provenance": "authored"
+}

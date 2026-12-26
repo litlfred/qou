@@ -674,6 +674,22 @@
         "evidence": "Prose is speakable.",
         "notes": "THREE RECOMPUTED FLAGS for the report. (1) THE NUMBER IS WRONG: m(4_1) = Vol(4_1)/hbar_q^2 = 2.02988321/hbar_q^2 evaluates to 206.7683 at the proton pin, 206.768283 at the muon pin and 206.768283 at the old muon value - and 207.7155 at the erroneous 1.1097. The block prints 207.1, which corresponds to q = 1.1098808, a FOURTH value matching no documented pin. Against CODATA m_mu/m_e = 206.7682830 the printed 207.1 is a 0.160 pct miss where the formula itself achieves 2.1e-5 pct, so 'This matches the muon-to-electron mass ratio' understates the agreement by four orders of magnitude while printing a number that is simply not the formula's value. (2) NOTATION: the trefoil is written tau(2,3), but tau is reserved for the fibre functor (AGENTS.md section 7) and every other block in this chapter writes T_{m,p}. (3) SCOPE: prop:topological-mass-formula states the mass formula only for a HYPERBOLIC knot; this block applies it to the trefoil, which its own first line calls non-hyperbolic, via an unstated substitution Vol -> Li_2(q^-2). For the record that substitution gives Li_2(q_0^-2)/hbar_q^2 = 111.90, so the block's two examples stand in ratio 1.85, not m_mu/m_e. And 4_1 is the HIGGS in tbl:topological-field-ansatz-table-data, which this block's own first line repeats before reading its value as the muon ratio."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6f21abe8b944",
+          "ts": "7fbffeb80c39"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "bff7e879f6eb1f92e224e61d8eb8907bc5ce89f5",
+        "notes": "The block matches its sources. The trefoil is correctly framed as the backup electron reading, with the primary word s0 s1 s0. Zero volume for the torus knot and the colored-Jones asymptotics (polynomial growth at the Kashaev point; inverse Alexander versus Chern-Simons phase) match rem:torus-knot-zero-volume-via-reeb and the murakami2004a citation. The dilogarithm is correctly denied as an analytic continuation of the volume and kept only as the natural-units Cal_e unit, as in rem:calibration-inputs (m_e(natural) = Li2(q^-2)/hbar_q^2, about 112). Recomputed at the witness q0 = 1.1099785956: Li2(q^-2)/hbar_q^2 = 111.895 (about 112) and Vol(4_1)/hbar_q^2 = 206.768 (about 206.8). The 4_1 volume reading is marked as a conjecture, and the relation m_mu/m_e = Vol(4_1)/hbar_q^2 is marked as the Cal_q calibration solved for q0 and derived by no result, matching calibration-inputs.md:34 and the witness (under ideal_muon the emitted q is the muon value). 4_1 as the Higgs knot, not the muon, agrees with self-dual-higgs-real-volume and binding-knots-visual-inventory (calibration-inputs calls it the neutral word, with no conflict). Minor, not an error: calibration-inputs notes that active evaluations pin q0 by m_p/m_e, with the muon pin on hold, and this block does not mention that."
+      }
     ]
   }
 }

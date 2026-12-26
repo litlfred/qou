@@ -27,7 +27,7 @@ See [Table 2](#tbl:recomputed-low-isotope-mass-table-table2-data).
 
 **Full $\mathfrak{Q}_\beta$ prediction**
 
-The framework predicts the $\beta$-decay $Q$-value using only the electron mass ($\mathrm{Cal}_e$) and the aether parameter $q_0$ ($\mathrm{Cal}_q$) ([Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md)). One injects no CODATA nucleon masses and does not use $\mathfrak{Q}_\beta$ as an input. Rather, $\mathfrak{Q}_\beta$ becomes an output.
+The framework predicts the $\beta$-decay $Q$-value using only the electron mass ($\mathrm{Cal}_e$) and the aether deformation parameter $q_0$ ($\mathrm{Cal}_q$) ([Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md)). One injects no CODATA nucleon masses and does not use $\mathfrak{Q}_\beta$ as an input. Rather, $\mathfrak{Q}_\beta$ becomes an output.
 
 Evaluating the neutron–proton difference $\Delta$ of the full-twist nucleon words via the Markov trace at $z = q_0^3/(q_0^2+1)$, with the order-zero scale $E_0 = m_e/(q_0(q_0-1))$, gives:
 
@@ -47,7 +47,7 @@ See [Table 3](#tbl:recomputed-low-isotope-mass-table-table3-data).
 
 **Channel decomposition**
 
-The trace of $\Delta$ is a class function, so it splits over characters rather than over basis words: $\mathrm{tr}_M(\Delta) = y_{(3)}\chi_{(3)}(\Delta) + y_{(2,1)}\chi_{(2,1)}(\Delta)$, and $\chi_{(2,1)}(\Delta) = 0$ ([the neutron–proton difference in characters](#prop:deuteron-binding-dressing-proton-net)). The whole single-wrap $Q$-value sits in the symmetric channel.
+The trace of $\Delta$ is a class function, so it splits over characters rather than over basis words: $\mathrm{tr}_M(\Delta) = y_{(3)}\chi_{(3)}(\Delta) + y_{(2,1)}\chi_{(2,1)}(\Delta)$, since $y_{(1,1,1)} = 0$. Both remaining characters are non-zero: $\chi_{(3)}(\Delta) = -q^3(q^2-1)(q^2+1)^2/4$ is the augmentation value of [the counit closed form](#prop:qbeta-counit-closed-form), and $\chi_{(2,1)}(\Delta) = (q^2-1)(q^{12} - 2q^{10} + 2q^8 - 3q^6 + 2q^4 - 2q^2 + 1)/(2q^7)$. The symmetric channel carries ${{ qou.computations.low-isotope-np-channel-table.data.partition_rows.0.y_chi_times_E0_MeV | precision: 4 }}$ MeV and the mixed channel ${{ qou.computations.low-isotope-np-channel-table.data.partition_rows.1.y_chi_times_E0_MeV | precision: 3 }}$ MeV. For the single-wrap words, by contrast, $\chi_{(2,1)}$ of the difference vanishes ([the neutron–proton difference in characters](#prop:deuteron-binding-dressing-proton-net)); that vanishing does not carry over to the fifteen-crossing words.
 
 **Atomic-mass chain**
 

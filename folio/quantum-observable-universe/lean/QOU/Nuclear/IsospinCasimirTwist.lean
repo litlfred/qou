@@ -389,7 +389,10 @@ theorem barEven_strictMono (q : R) (hq : 1 < q) {c c' : ℤ} (h0 : 0 ≤ c) (hc 
   rw [zpow_neg, zpow_neg, ← ha_def, ← hb_def]
   have hprod : 1 < a * b := by nlinarith
   have key : a⁻¹ - b⁻¹ = (b - a) * (a * b)⁻¹ := by
-    field_simp
+    all_goals try simp only [QStep.stepTwo]
+    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+    · linear_combination (b*a⁻¹*b⁻¹ - a⁻¹ + b⁻¹) * (mul_inv_cancel₀ hapos.ne')
+        + (-a*a⁻¹^2) * (mul_inv_cancel₀ hbpos.ne')
   have hinv : (a * b)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hprod
   have hba : 0 < b - a := sub_pos.mpr hab
   have : (b - a) * (a * b)⁻¹ < (b - a) * 1 := mul_lt_mul_of_pos_left hinv hba

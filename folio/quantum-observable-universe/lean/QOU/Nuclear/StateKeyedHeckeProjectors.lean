@@ -30,7 +30,7 @@ strong-sector charge symmetry for the $A = 3$ mirror pair $({}^3\mathrm{H}, {}^3
    - `hecke_spectral_decomp`, `hecke_mul_piPlus`, `hecke_mul_piMinus`:
      `T = q • π₊ - qi • π₋`, `T * π₊ = q • π₊`, `T * π₋ = (-qi) • π₋`.
 
-3. **Markov Trace Weights $(\mu_-, \mu_+)$ (§3):** For any `R`-linear functional `τ : A →ₗ[R] R`
+3. **Markov Trace Weights $(\mu_-, \mu_+)$ (§3):** For any additive, `R`-homogeneous functional `τ : A → R`
    with `τ 1 = 1` and `τ T = z`, the channel weights `μ₊ = τ π₊` and `μ₋ = τ π₋` satisfy
    `μ₊ + μ₋ = 1`, `μ₊ = δi * (z + qi)`, `μ₋ = δi * (q - z)`, and `z = q * μ₊ - qi * μ₋`.
    At the Ocneanu–Jones Markov parameter `z = q² * δi` (i.e. `z = q³/(q² + 1)`), cleared of
@@ -212,47 +212,58 @@ section MarkovWeights
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- Channel weights `μ₊ = τ(π₊)` and `μ₋ = τ(π₋)` under any `R`-linear trace `τ`. -/
-def muPlus (τ : A →ₗ[R] R) (qi δi : R) (T : A) : R :=
+/-- An additive, `R`-homogeneous functional respects subtraction. -/
+private theorem tau_sub (τ : A → R) (hadd : ∀ x y, τ (x + y) = τ x + τ y)
+    (hsmul : ∀ (r : R) x, τ (r • x) = r * τ x) (x y : A) : τ (x - y) = τ x - τ y := by
+  have hneg : τ (-y) = -τ y := by simpa using hsmul (-1) y
+  rw [sub_eq_add_neg, hadd, hneg, sub_eq_add_neg]
+
+/-- Channel weights `μ₊ = τ(π₊)` and `μ₋ = τ(π₋)` under any trace `τ : A → R` (additivity and
+`R`-homogeneity are hypotheses of the theorems below). -/
+def muPlus (τ : A → R) (qi δi : R) (T : A) : R :=
   τ (piPlus qi δi T)
 
-def muMinus (τ : A →ₗ[R] R) (q δi : R) (T : A) : R :=
+def muMinus (τ : A → R) (q δi : R) (T : A) : R :=
   τ (piMinus q δi T)
 
 /-- **Markov channel weights sum to `1`:** `μ₊ + μ₋ = 1`. -/
-theorem markov_weights_sum (τ : A →ₗ[R] R) (h1 : τ 1 = 1)
+theorem markov_weights_sum (τ : A → R) (hadd : ∀ x y, τ (x + y) = τ x + τ y) (h1 : τ 1 = 1)
     {q qi δi : R} (hδ : (q + qi) * δi = 1) (T : A) :
     muPlus τ qi δi T + muMinus τ q δi T = 1 := by
   unfold muPlus muMinus
-  rw [← map_add, piPlus_add_piMinus hδ T, h1]
+  rw [← hadd, piPlus_add_piMinus hδ T, h1]
 
 /-- **Explicit Markov channel weights:** `μ₊ = δ⁻¹ (z + q⁻¹)` and `μ₋ = δ⁻¹ (q - z)`. -/
-theorem markov_weights_explicit (τ : A →ₗ[R] R) (h1 : τ 1 = 1) {T : A} {z : R} (hz : τ T = z)
+theorem markov_weights_explicit (τ : A → R) (hadd : ∀ x y, τ (x + y) = τ x + τ y)
+    (hsmul : ∀ (r : R) x, τ (r • x) = r * τ x) (h1 : τ 1 = 1) {T : A} {z : R} (hz : τ T = z)
     (q qi δi : R) :
     muPlus τ qi δi T = δi * (z + qi) ∧ muMinus τ q δi T = δi * (q - z) := by
+  have hsub := tau_sub τ hadd hsmul
   constructor
   · unfold muPlus piPlus clearedPlus
-    simp only [map_smul, map_add, hz, h1, smul_eq_mul, mul_one]
+    simp only [hsmul, hadd, hz, h1, mul_one]
   · unfold muMinus piMinus clearedMinus
-    simp only [map_smul, map_sub, hz, h1, smul_eq_mul, mul_one]
+    simp only [hsmul, hsub, hz, h1, mul_one]
 
 /-- **Spectral trace identity:** `z = q μ₊ - q⁻¹ μ₋`. -/
-theorem markov_trace_from_weights (τ : A →ₗ[R] R) {T : A} {z : R} (hz : τ T = z)
+theorem markov_trace_from_weights (τ : A → R) (hadd : ∀ x y, τ (x + y) = τ x + τ y)
+    (hsmul : ∀ (r : R) x, τ (r • x) = r * τ x) {T : A} {z : R} (hz : τ T = z)
     {q qi δi : R} (hδ : (q + qi) * δi = 1) :
     z = q * muPlus τ qi δi T - qi * muMinus τ q δi T := by
   unfold muPlus muMinus
   have h := congrArg τ (hecke_spectral_decomp hδ T)
-  rw [hz, map_sub, map_smul, map_smul, smul_eq_mul, smul_eq_mul] at h
+  rw [hz, tau_sub τ hadd hsmul, hsmul, hsmul] at h
   exact h
 
 /-- **Ocneanu–Jones Markov weights (`z = q² δ⁻¹ = q³ / (q² + 1)`):** cleared of denominators,
 `(q + q⁻¹)² μ₊ = [3]_q = q² + 1 + q⁻²` and `(q + q⁻¹)² μ₋ = 1`. -/
-theorem ocneanu_jones_weights_cleared (τ : A →ₗ[R] R) (h1 : τ 1 = 1)
+theorem ocneanu_jones_weights_cleared (τ : A → R) (hadd : ∀ x y, τ (x + y) = τ x + τ y)
+    (hsmul : ∀ (r : R) x, τ (r • x) = r * τ x) (h1 : τ 1 = 1)
     {q qi δi : R} (hq : q * qi = 1) (hδ : (q + qi) * δi = 1)
     {T : A} (hz : τ T = q ^ 2 * δi) :
     (q + qi) ^ 2 * muPlus τ qi δi T = q ^ 2 + 1 + qi ^ 2 ∧
       (q + qi) ^ 2 * muMinus τ q δi T = 1 := by
-  obtain ⟨hp, hm⟩ := markov_weights_explicit τ h1 hz q qi δi
+  obtain ⟨hp, hm⟩ := markov_weights_explicit τ hadd hsmul h1 hz q qi δi
   constructor
   · rw [hp]
     calc

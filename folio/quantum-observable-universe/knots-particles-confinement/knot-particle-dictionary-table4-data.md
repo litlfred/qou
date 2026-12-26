@@ -8,4 +8,4 @@
 | Top              | $\mathfrak{t}$ | $T_3 = +\tfrac12$, $\sigma_i$ | $\leftarrow T(2,6)$                |      3     | $\tau^-$                                         |
 | Hopf${}^2$ color | —              | —                                   | $\leftarrow T_{3,4}$               |      —     | *(force carrier)* |
 
-The generation-3 strand of weight $T_3 = +\tfrac12$, the top quark, is forced by the weight symmetry of the fibre ([the top row from weight symmetry](../appendix-standard-model/quark-top-row-from-weight-symmetry.md)). The $\mathrm{Hopf}^2$ colour carrier, which used the symbol $\mathfrak{t}$ while the top was deprecated, is listed without a quark symbol.
+The generation-3 strand of weight $T_3 = +\tfrac12$, the top quark, is forced by the weight symmetry of the fibre ([the top row from weight symmetry](#prop:quark-top-row-from-weight-symmetry)). The $\mathrm{Hopf}^2$ colour carrier, which used the symbol $\mathfrak{t}$ while the top was deprecated, is listed without a quark symbol.

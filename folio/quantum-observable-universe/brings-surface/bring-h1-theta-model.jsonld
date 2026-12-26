@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bring-h1-theta-model",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-h1-theta-model",
+  "kind": "proposition",
+  "title": "The mod-two cohomology of the Bring map is the theta-characteristic model",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-h1-mod-two",
+    "papers/quantum-observable-universe/blocks/prop-bring-h1-cup-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-h1-theta-model"
+  ],
+  "cites": [
+    "references/braden-disney-hogg-2022"
+  ],
+  "tags": [
+    "brings-surface",
+    "theta-characteristics",
+    "symplectic-form",
+    "characteristic-two",
+    "symmetric-group"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.BringH1ThetaModel.cup_eq_omega",
+  "text": "bring-h1-theta-model.md",
+  "provenance": "authored"
+}

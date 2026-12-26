@@ -94,12 +94,22 @@ theorem molien_cell (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (h : ℕ) :
     have h1 : 1 - (q ^ h) ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm h0)
     have hQ : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr hq2
     have ea : q ^ h - (q ^ h)⁻¹ = ((q ^ h) ^ 2 - 1) / q ^ h := by
-      field_simp
+      rw [div_eq_mul_inv]; linear_combination (-(q ^ h)) * mul_inv_cancel₀ (pow_ne_zero h hq)
     have eq' : q - q⁻¹ = (q ^ 2 - 1) / q := by
-      field_simp
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (-q) * (mul_inv_cancel₀ hq)
     rw [ea, eq']
-    field_simp
-    ring
+    have eC : (1 - (q ^ h) ^ 2) * (1 - (q ^ h) ^ 2)⁻¹ = 1 := mul_inv_cancel₀ h1
+    have eA : ((q ^ h) ^ 2 - 1) * ((q ^ h) ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ hA
+    have ex : q ^ h * (q ^ h)⁻¹ = 1 := mul_inv_cancel₀ hqh
+    have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+    simp only [div_eq_mul_inv, mul_inv, inv_inv]
+    generalize (1 - (q ^ h) ^ 2)⁻¹ = C at eC ⊢
+    generalize ((q ^ h) ^ 2 - 1)⁻¹ = A at eA ⊢
+    generalize (q ^ h)⁻¹ = x at ex ⊢
+    generalize q ^ h = X at eC eA ex ⊢
+    generalize q⁻¹ = v at ev ⊢
+    linear_combination (A*X*q^3*v*x - A*X*q*v*x) * eC + (C*q^2 - C) * eA + (A*C*X^2*q^2 - A*C*X^2 - A*C*q^2 + A*C) * ex + (A*C*X^3*q^2*x - A*C*X^3*x - A*C*X*q^2*x + A*C*X*x) * ev
 
 /-- **The balanced form of the Molien weight**:
 `M_μ(q²) = q^{−κ(μ)} / ∏_{x ∈ μ} [h(x)]_q`. -/

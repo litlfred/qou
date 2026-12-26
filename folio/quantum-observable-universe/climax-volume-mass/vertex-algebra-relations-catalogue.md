@@ -409,12 +409,10 @@ where $\mathrm{vol} = \int_A(\mathrm{vol}) = 1$ normalises the top form. The pai
 
 **C-4: Euler characteristic constraint**
 
-The categorical Euler characteristic $\chi(A) = \mathrm{tr}(\mathrm{id}_A)$ provides the rigidity trace. In knot coordinates, this evaluates to the Jones polynomial of the unknot at strand count $n$:
+The categorical Euler characteristic $\chi(A) = \mathrm{tr}(\mathrm{id}_A)$ provides the rigidity trace. In knot coordinates, the normalised Markov trace has $\mathrm{tr}_M(1) = 1$, and the rank $n!$ of $H_n(R, q)$, counted with the length grading of its standard basis $\{T_w\}$, is the balanced $q$-factorial:
 
 $$
-  \chi(A)
-  = 
-  \mathrm{tr}_M(\mathrm{id}_{H_n(R, q)})
+  \sum_{w \in S_n} q^{\,2\ell(w) - \ell(w_0)}
   = 
   [n]_q!
   = 

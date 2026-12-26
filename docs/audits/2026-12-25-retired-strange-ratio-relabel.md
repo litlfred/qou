@@ -27,12 +27,23 @@ Each audit gets a relabel note under its title. Inline labels now say "retired P
 
 ## How the current-ρ rows were computed
 
-Only the three-flavour topological susceptibility depends on `ρ`. As in the probes (`qcd_axion_mass_theta_potential_and_ksvz_dfsz_probe.py` line 374), that dependence is `χ₃ = f² m_π² / ((1 + z)²/z + 2/ρ)`. At fixed `z` and fixed `f, m_π`, changing `ρ` from 27.1965 to 24.0173 multiplies `χ₃` by
+`computations/probes/retired_rho_relabel_2026_12_25/current_rho_rows.py` (mpmath, 85 digits) reads the committed witnesses of the probes. It modifies none of them, and every input except `ρ` keeps its witnessed 85-digit value. `ρ = 2[3]_{q₀}[4]_{q₀} − 1` is computed from the witnessed `q₀`. The script uses these formulas:
 
-- `0.997876` at `z = 1/2`, so `χ₃^{1/4}` gets `× 0.999469` and `m_a f_a ∝ χ₃^{1/2}` gets `× 0.998937`;
-- `0.997908` at `z = 0.4779`, so `χ₃^{1/4}` gets `× 0.999477`.
+- `χ₃ = χ₂ · I₂ / (I₂ + 2/ρ)` with `I₂ = (1 + z)²/z`. This is an exact identity of the Leutwyler–Smilga formula that the probes use.
+- `m_a f_a ∝ χ₃^{1/2}`, and the photon-coupling slopes are `∝ χ₃^{-1/2}`.
+- The screening ratio `χ_YM/χ₃` is `∝ I₂ + 2/ρ`.
+- In σ_s, each kaon channel is `∝ f_s(K) = ρ/(1 + ρ)` and the η₈ channel is `∝ f_s(η₈) = 4ρ/(2 + 4ρ)`. This is linear in each channel, as in the probe.
 
-Two-flavour quantities, the photon-coupling slopes and `ΔV(π)` are left blank in the new rows. The σ_s audit gets the new `f_s(K) = ρ/(1 + ρ) = 0.960028` and `f_s(η₈) = 4ρ/(2 + 4ρ) = 0.979606`. Each σ_s arm then moves down by between 0.24 % and 0.47 %, given that σ_s is a positive combination of the `f_s` terms. None of the probes was re-run. The rescaled numbers are mpmath at 30 digits, not certified arb balls.
+Before computing each new value, the script reproduces the old value from the witness with the same formula, to 10⁻³⁰ relative accuracy. All 19 checks pass (`reproduces_old: true` in `current_rho_rows.json`). Quantities that do not depend on ρ, namely χ₂, `ΔV(π)` and B_K, are left unchanged.
+
+Every arm, including those not shown in the audits, is listed in `current_rho_rows.json`. Shifts:
+
+| Quantity | old (P7) | current ρ |
+| --- | --- | --- |
+| `χ₃^{1/4}`, `f_π^ħ + m_{π⁰}`, z = 1/2 | 76.600 | 76.559 MeV |
+| `χ₃^{1/4}`, doublet z = 0.4779 | 77.596 | 77.555 MeV |
+| `m_a f_a`, bracket midpoint | 5.7055 | 5.6994 |
+| σ_s, R_Bor, LO f_π, degenerate | 36.783 | 36.616 MeV |
 
 `z = 1/2` (the Stage-3F `m_u/m_d`) came with the same premise. Its status is not changed here and should be checked by the quark-mass thread.
 

@@ -855,8 +855,8 @@ theorem hbar_cube_mul_evalGen3_sub_vol (R : InhomogeneousLoopResolvent ι K) (X 
   have hh : hbarQ q ≠ 0 := hbar_ne_zero q hq1
   have hh3 : hbarQ q ^ 3 ≠ 0 := pow_ne_zero 3 hh
   unfold evalGen3 singPartGen3
-  field_simp
-  ring
+  linear_combination
+    (R.vol X * (1 + R.cTors X * hbarQ q + R.cTwo X * hbarQ q ^ 2)) * mul_inv_cancel₀ hh3
 
 /-- **Exact Tau-to-Muon (`k = 3` vs `k = 2`) Saddle Hierarchy Ratio:**
 Relative to an undressed `CAL-2` muon saddle `(ℏ_q²)⁻¹ Vol(4₁)`, the generation-3 singular saddle
@@ -868,9 +868,14 @@ theorem tau_to_muon_saddle_ratio (R : InhomogeneousLoopResolvent ι K) (tau : ι
         (1 + R.cTors tau * hbarQ q + R.cTwo tau * hbarQ q ^ 2) := by
   have hh : hbarQ q ≠ 0 := hbar_ne_zero q hq1
   have hh2 : hbarQ q ^ 2 ≠ 0 := pow_ne_zero 2 hh
-  have hh3 : hbarQ q ^ 3 ≠ 0 := pow_ne_zero 3 hh
+  have e1 := mul_inv_cancel₀ hh
+  have e2 := mul_inv_cancel₀ hv41
   unfold singPartGen3
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, ← inv_pow]
+  · linear_combination (vol41*(R.vol tau)*vol41⁻¹^2*(hbarQ q)⁻¹*((hbarQ q)*(hbarQ q)⁻¹
+      + 1)*((hbarQ q)^2*(R.cTwo tau) + (hbarQ q)*(R.cTors tau) + 1)) * e1
+      + (-(R.vol tau)*vol41⁻¹*(hbarQ q)⁻¹*((hbarQ q)*(hbarQ q)⁻¹ - 1)*((hbarQ q)*(hbarQ q)⁻¹
+      + 1)*((hbarQ q)^2*(R.cTwo tau) + (hbarQ q)*(R.cTors tau) + 1)) * e2
 
 end GenerationThreeLoopResolvent
 

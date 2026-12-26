@@ -10,9 +10,9 @@ $$
 
 This applies to the canonical :refterm[atomic braid]{#atomic-braid} word $\beta_{{}^4\mathrm{He}}$ of $^4\mathrm{He}$, which has 47 crossings on 12 strands with three operator-valued inter-nucleon interfaces (pp at gen 2, pn at gen 5, nn at gen 8). With $c_\lambda(q) := y_\lambda(q) \cdot \chi^\lambda_q(\beta_{{}^4\mathrm{He}})$, the seven two-row terms add up to the whole trace.
 
-**Evaluation at the aether parameter**
+**Evaluation at the aether deformation parameter**
 
-The proposition does not say how the trace is shared among the seven blocks. At the :refterm[aether parameter]{#aether-parameter} $q_0$ the computed values are as follows, with $\mathrm{tr}_M(\beta_{{}^4\mathrm{He}})(q_0) \approx 0.011237417660$.
+The proposition does not say how the trace is shared among the seven blocks. At the :refterm[aether deformation parameter]{#aether-parameter} $q_0$ the computed values are as follows, with $\mathrm{tr}_M(\beta_{{}^4\mathrm{He}})(q_0) \approx 0.011237417660$.
 
 | rank | $\lambda \vdash 12$ | $\dim_\lambda$ | $y_\lambda(q_0)$ | $\chi^\lambda_q(\beta_{{}^4\mathrm{He}})$ | $c_\lambda$ | $\%$ of $\lvert$total$\rvert$ |
 |---:|---|---:|---:|---:|---:|---:|

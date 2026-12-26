@@ -1,8 +1,8 @@
 {
   "engine": "flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T08:58:41.907448+00:00",
-  "commitSha": "14b9cdd42124e3dc39740a0a1a8fc192605bce7e",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T16:19:00.663900+00:00",
+  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
   "assertions": [
     {
       "name": "universal_master_constant_K_within_2sigma_HT2020",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 44,
+  "durationMs": 4,
   "computation": "nuclear-wave19-superallowed-fermi-beta",
   "scriptFile": "nuclear_wave19_superallowed_fermi_beta_probe.py",
-  "scriptHash": "e6ba46838851",
-  "scriptCommitSha": "14b9cdd42124e3dc39740a0a1a8fc192605bce7e",
+  "scriptHash": "cded212e527d",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -69,7 +69,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -99,7 +99,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.SuperallowedFermiBetaCVCAndVudBridge",
-      "elapsed_seconds": "64249791/1000000000"
+      "elapsed_seconds": "449457/40000000"
     },
     "upstream_qou_scales_85dps": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -109,7 +109,7 @@
       "v_weak_custodial_sigma_minus_1_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
       "V_ud_Bring_Stage3A": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
       "V_ud_Bring_Stage3B": "0.974195936430739859021897987484643501562907161059485117938650639013344130982806482673",
-      "delta_rv_QOU_first_principles_3L_GLS": "0.02474393574093268753207810099062347719280389478960363365135280900287389240405714472921",
+      "delta_rv_QOU_first_principles_3L_GLS": "0.02474393574093255909355572959290347690517901131225437192507749729236873177786230011425",
       "hbar_omega0_QOU_exact_MeV_A13": "43.19686436137828558601925740876587495465721820842439719200181330980401308808396204681",
       "damgaard_prefactor_QOU_pct": "0.00246925291679"
     },
@@ -444,12 +444,12 @@
     "pillar3_nuclear_vud_and_ckm_closure": {
       "qou_first_principles_3L_GLS": {
         "delta_rv_QOU": "0.02474393574",
-        "Ft_QOU_stage3A_s": "3069.092314398481190163603294525374145742141371207124076297429295110836142161526695077",
+        "Ft_QOU_stage3A_s": "3069.092314398481574835000835159335699795678936316204513264860032490156767341435447683",
         "Ft_QOU_stage3A_short_s": "3069.09231",
         "Ft_QOU_stage3B_short_s": "3068.69418",
         "Ft_stage0_legacy_short_s": "3038.28068",
         "pull_Ft_stage3A_vs_HT2020_sigma": "-1.70145",
-        "Vud_nuclear_HT2020": "0.9736335907200330015762098763497649328996564597759734877477488188015485384906919155511",
+        "Vud_nuclear_HT2020": "0.9736335907200330625924576245354602811077449775531804625260038646891237585761524445555",
         "Vud_nuclear_HT2020_short": "0.97363359",
         "Vud_nuclear_13trans_short": "0.97360027",
         "sigma_Vud_nuclear": "0.000311218",
@@ -459,12 +459,12 @@
       },
       "qou_first_principles_2L_GLS": {
         "delta_rv_QOU": "0.02475509970",
-        "Ft_QOU_stage3A_s": "3069.058878879811730020095168158419481050436585138621693972430144482825984416533994457",
+        "Ft_QOU_stage3A_s": "3069.058878879812114849344153680323588747062186872758661985349460738480747960731779556",
         "Ft_QOU_stage3A_short_s": "3069.05888",
         "Ft_QOU_stage3B_short_s": "3068.66075",
         "Ft_stage0_legacy_short_s": "3038.24758",
         "pull_Ft_stage3A_vs_HT2020_sigma": "-1.71952",
-        "Vud_nuclear_HT2020": "0.9736282871922423335666217470104884141392526399180020004014205272020995561149323317880",
+        "Vud_nuclear_HT2020": "0.9736282871922423946082402590683037528454317687897953794401116107634714989721373541239",
         "Vud_nuclear_HT2020_short": "0.97362829",
         "Vud_nuclear_13trans_short": "0.97359496",
         "sigma_Vud_nuclear": "0.000311216",
@@ -518,7 +518,7 @@
       "rel_err_gA_bottle_vs_PDG2024_pct": "-0.00512952",
       "gA_extracted_QOU_A1_and_Ft_short": "1.2746688",
       "pull_gA_QOU_vs_PDG2024_sigma": "-0.562437",
-      "gA_cloudy_bag_18924_ref": "1.2656207792",
+      "gA_cloudy_bag_18924_ref": "1.26562077928",
       "exact_2_ftn_lt_Ft0_holds": true
     },
     "comparison_boundary_experimental": {
@@ -533,8 +533,11 @@
     },
     "precision_and_t2_certification": {
       "max_flint_arb_radius": "3.87436e-99",
-      "max_flint_vs_95dps_mpmath_diff": "7.6704585e-93",
+      "max_flint_vs_95dps_mpmath_diff": "1.5340917e-92",
       "max_stage_t2_cleared_identity_resid": "0"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): electroweak-vev-custodial-closure, neutron-beta-correlations-and-fierz-bridge, neutron-lifetime-pathway-a-closure, nuclear-wave17-cluster-radioactivity, qou-inner-radiative-correction-delta-rv, superallowed-ft-and-solar-pp-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

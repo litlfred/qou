@@ -268,6 +268,91 @@
         "reviewed_sha": "f548b88b33fcfc4a6fc2007edd566e056eabf03c",
         "evidence": "Only change is inside the principal-parts reading marked 'not part of the proposition or of its proof': the trailing forward pointer to the Habiro/residue-sum equivalence is removed. Statement unchanged.",
         "notes": "Re-review after PR #14457 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "e0093f602304",
+          "ts": "a37c6d15ef7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rg-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-25T14:45:49.995815Z",
+        "reviewed_sha": "0efa0ec19c25bd6972afb51b0bee41b2a77be096",
+        "evidence": "Re-review at 0efa0ec19c2; only .md change since the 2026-12-14 pass is the link in the confinement-filtration paragraph (5f6f032f9cf, conj:gs-spectral-sum-finite -> prop:graded-trace-residue-vanishing, which exists), outside the proposition. Lean folio/quantum-observable-universe/lean/QOU/MassTheory/MarkovTracePoleStructure.lean:832 gb_residue_spectral_sum_decomposition: any MarkovTraceFamily over CommRing K with q=u^2, u*ui=1, (u^4+1)*w=1, (u^4+1)z=u^6, m=n-1 (Hecke K q qi m = H_{m+1}). Conjunct 1 (markovTrace_cleared :388) = item 1 cleared form / prf Step 2; conjunct 2 (markovTrace_partialFraction :469 via partialFraction_int :446, Bezout + monic division over Z) = item 1 split / prf Step 3; conjunct 3 (markovTrace_sigma_two :493) = item 3 example / Step 5. Item 2 is the K=R instance of these ring identities combined with prop:categorical-mass-markov (prf Step 1/4), as the narrative says. Minor, not a disagreement: the two existentials in the Lean carry separate e, but the decomposition implies the cleared form with its own e, so the statement's shared e follows. File compiles with lean -DautoImplicit=false (v4.24.0, exit 0); #print axioms = [propext, Classical.choice, Quot.sound]; no sorry; hypotheses satisfiable (not vacuous); no measured values in the proof; narrative opens with the mechanism and explains each step."
+      },
+      {
+        "field_hash": {
+          "md": "e0093f602304",
+          "ts": "a37c6d15ef7b",
+          "lean": "14dc7d1b8660",
+          "lean_statement": "a02b34142a3a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "review-gb-residue-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "severity": "major",
+        "evidence": "Independent review at origin/main. Lean gb_residue_spectral_sum_decomposition (QOU/MassTheory/MarkovTracePoleStructure.lean) compiles with lean-direct, no sorry, axioms only propext/Classical.choice/Quot.sound, and is non-vacuous (ocneanuTraceFamily gives a MarkovTraceFamily over any commutative ring at any z). It matches claims 1 and 3: for any Markov trace over a commutative ring with q=u^2, u and u^4+1 units and (u^4+1)z=u^6, u^e(u^4+1)^m tr(x)=N(u), tr(x)=P(u)+A(u)u^-e+B(u)(u^4+1)^-m with deg A<e, deg B<4m (m=n-1), and tr(sigma_1)=u^2-u^2/(u^4+1); the ring-generic hypotheses over the integral Hecke algebra cover braid images (braidWordImage_mem). The narrative proof explains the mechanism and follows the Lean steps (markovTrace_cleared, partialFraction_int, markovTrace_partialFraction, markovTrace_sigma_two). Drift (narrative claims more than the Lean): claim 2, that the categorical mass m_{q0,K} equals |L(u0)+B(u0)/(u0^4+1)^(n-1)|, has no Lean counterpart; the theorem never mentions the mass, the modulus or prop:categorical-mass-markov, and proof Step 1 (int_A = tr_M on the quotient by the radical, specialisation of the generic trace at q0) is not formalised. Only the reality of the cyclotomic term follows, as the instance K=R. Minor: that the n=2 poles are simple (u^4+1 has distinct roots) is stated but not in Lean. Fix: add the mass identification to the Lean (or take it as an explicit hypothesis linked to prop:categorical-mass-markov), or move claim 2 out of the proposition."
+      },
+      {
+        "field_hash": {
+          "md": "09176a5bab38",
+          "ts": "a4c0ec3e790b",
+          "lean": "fd08668be9a9",
+          "lean_statement": "e6f629f37336"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-gbres-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "76b1a6ca411c6f94dee63ba1ee0be41bd8fee3c7",
+        "severity": "medium",
+        "evidence": "Lean gb_residue_spectral_sum_decomposition (QOU/MassTheory/MarkovTracePoleStructure.lean:882), via mass_eq_abs_partialFraction (853) and CategoricalMassMarkovIdentity (842)",
+        "notes": "Claims 1 and 3 and proof Steps 2, 3, 5 match the Lean faithfully: markovTrace_mem_zSpan + clearedBy_coeffRing (u^2 h = u^4-1) + clearedBy_of_mem_zSpan ((u^4+1)z = u^6) give the cleared form; partialFraction_int is exactly the Bezout (-u^3, 1) + monic division argument with B = Na mod (u^4+1)^m, A = Nb mod u^e; markovTrace_σ_two is z = u^2 - u^2/(u^4+1); m = n-1 since Hecke K q qi m = H_{m+1}. Hypotheses are not contradictory (OcneanuTraceAnyRing gives a Markov trace over any ring; K = R, phi = id satisfies all of them); no sorry, no axiom. FAIL on Step 1 / claim 2: the narrative proves, as a step, that the trace computed in H_n(R, q0) equals the evaluation at u0 of the generic trace ('the Markov rules have coefficients in Z[q^{±1}, z], so the value at q0 is the evaluation of the generic trace') and takes only the mass identity and the descent to the quotient as hypotheses. The Lean proves no base-change statement: its hypothesis field quotTrace_eq is intA = phi(T.tr m x), i.e. integral_A rho(beta) equals phi of the trace over K, so the evaluation step is folded into the assumed hypothesis. Claim 2 needs that step to speak of the generic L and B of claim 1 (with K = R, phi = id the Lean gives some integer P, A, B over R, not shown to be the generic ones). Fix either way: (a) narrative says the evaluation identity is part of the hypothesis; or (b) add a Lean lemma phi(T.tr m x) = U.tr m (baseMap phi x) for a Markov trace U over L at phi z (from HeckeCoset.baseMap in HeckeTemperleyLieb/MarkovTraceDescent.lean + markovTrace_unique) and state quotTrace_eq over L. Minor: the docstrings call L 'a lattice-ordered ring', but [CommRing L] [Lattice L] imposes no compatibility; harmless (|.| is only rewritten under) but overstated. Lean not rebuilt by this reviewer (no local olean); status note records axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "09176a5bab38",
+          "ts": "7244698a645d",
+          "lean": "aaebe8f2c7fc",
+          "lean_statement": "f97830d8fe36"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-gbres2-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "9be8e8b649d4f2b546bef214a120e0598a168bbc",
+        "severity": "minor",
+        "evidence": "Compiled lean-direct (lean v4.24.0, Mathlib oleans from lake-cache/qou-v4-24-0): HeckeAlgebra, HeckeInclusion, HeckeCoset, MarkovTraceUnique, MarkovTraceDescent, MarkovTracePoleStructure all rc=0, no sorry; #print axioms gb_residue_spectral_sum_decomposition = [propext, Classical.choice, Quot.sound]. Matched: claim 1 = conjuncts 1-2 (markovTrace_cleared, partialFraction_int, markovTrace_partialFraction; m = n-1; braid images in scope via braidWordImage_mem); claim 2 / Steps 1,4 = conjunct 3 (markovTrace_baseChange proves the evaluation; CategoricalMassMarkovIdentity holds only 𝔪 = |∫_A ρ(β)| and ∫_A ρ(β) = tr_M(T_w) over L, i.e. the mass identity and descent of prop:categorical-mass-markov, as the owner allowed and as proof Step 1 states); claim 3 example = conjunct 4 (markovTrace_σ_two). Non-vacuity: ocneanuTraceFamily gives a Markov trace over any CommRing, so K = Z[u, u^-1, (u^4+1)^-1] with φ(u) = u0 instantiates claim 2 at every q0 > 0; the hypothesis structure is satisfiable (checked: CategoricalMassMarkovIdentity |t| t t := ⟨rfl, rfl⟩); hu, hw, hz jointly satisfiable.",
+        "notes": "FAIL (minor, Class B: narrative claims more than the Lean). The pole statements are presented as proved but are not in the Lean: claim 1 'whose only poles are the four primitive eighth roots of unity, ζ^4 = -1, each of order at most n-1'; claim 3 'so every cyclotomic pole is simple'; proof Step 3 'the roots of u^4+1 are the four primitive eighth roots of unity' and Step 5 'u^4+1 has four distinct roots, so each pole is simple'. The Lean stops at the denominator form B·w^m with deg B < 4m. It has nothing about the roots of u^4+1 (u^4+1 = cyclotomic 8, its separability, roots = primitive 8th roots) or pole orders, and 'order at most n-1' itself needs u^4+1 to be squarefree. Fix, either: (a) add to the Lean X^4+1 = cyclotomic 8 ℤ, its separability and its roots in ℂ being the primitive 8th roots (Mathlib Polynomial.cyclotomic, cyclotomic.roots_eq_primitiveRoots_val, separable), or (b) move the pole and root sentences out of claims 1 and 3 into the 'Reading through principal parts' paragraph, which is marked as not part of the proposition. Everything else in the narrative matches the Lean faithfully and non-vacuously. Minor stylistic note, not a finding: the statement's claim 2 names only the mass identity as its hypothesis; the descent ∫_A ρ(β) = tr_M(T_w) is also assumed, as proof Step 1 says."
+      },
+      {
+        "field_hash": {
+          "md": "09176a5bab38",
+          "ts": "b8d70fe0f5fe",
+          "lean": "a8ced084e4af",
+          "lean_statement": "0b4a50129371"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-gbres3-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "66ba66eb40909a09dbd92a6296ae81b0613b6328",
+        "evidence": "lean-direct (v4.24.0, restored oleans) of MarkovTracePoleStructure.lean at PR #19552 head 35673da1 merged onto main e3e9ea04: exit 0, no sorry; #print axioms gb_residue_spectral_sum_decomposition and mass_eq_abs_partialFraction = [propext, Classical.choice, Quot.sound]. Non-vacuity: instantiated the headline at K=ℝ, u=2, ui=1/2, w=1/17, z=64/17, m=2, x=1 (scalar hypotheses by norm_num) and discharged CategoricalMassMarkovIdentity with φ=id, 𝔪=|tr|, intA=tr; a Markov trace family exists over every commutative ring at every z (HeckeTemperleyLieb.OcneanuTraceAnyRing.ocneanuTraceFamily, no hypotheses), so the theorem covers every q0>0 (K=ℝ, φ=id) and the rational function f_w (K=ℚ(u)).",
+        "notes": "Claim/step map. Claim 1: conjunct 1 (u^e(u^4+1)^m tr = N(u), markovTrace_cleared) and conjunct 2 (tr = P + A u^-e + B w^m, deg A<e, deg B<4m, P,A,B∈ℤ[X]); pole statement = conjunct 3 (u^4+1 = Φ8 over ℤ, squarefree; over any domain with 2≠0 roots = primitive 8th roots, nodup, card 4 once one exists; (u^4+1)^m ≠ 0 off them; (u^4+1)^m = (u-ζ)^m g, g(ζ)≠0, so order ≤ m=n-1). Hecke K q qi m = H_{m+1}, so m = n-1; braid images are in the integral adjoin (braidWordImage_mem, σ_i^-1 = σ_i - h). Claim 2: conjunct 4, with the owner-sanctioned hypothesis CategoricalMassMarkovIdentity holding only 𝔪=|∫_A ρ(β)| and the descent ∫_A ρ(β)=tr_M over L; Step 1's evaluation of the generic trace is proved (markovTrace_baseChange, coset induction over the integral span), Step 4 is the transport along φ; 'cyclotomic term is real' is that it lies in L. Claim 3: conjuncts 5 (n=2: u^4+1 = (u-ζ)g, g(ζ)≠0) and 6 (tr σ1 = u^2 - u^2 w). Proof Step 2 = tr_mem_zSpan + clearedBy_of_mem_zSpan; Step 3 = isCoprime_X_pow_cyc (witness -X^3, 1, as in the narrative) + partialFraction_int (monic division) + cyclotomic lemmas; Step 5 = conjuncts 5-6. The principal-part and confinement paragraphs are flagged as outside the proposition and not claimed proved. Nothing misstated found. Non-blocking: the module docstring still says the trace exists 'over a field with q^2 not a root of unity' (stale: ocneanuTraceFamily gives every ring); pole claims are formalised on the denominator (upper bounds), which matches 'only poles ... at most n-1'."
       }
     ],
     "proof-rater-strategy-clarity": [

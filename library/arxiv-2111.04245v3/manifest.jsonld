@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2111.04245v3",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Twisted Segre products",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "arXiv abs page via export.arxiv.org (fetch tool)",
+        "result": "export.arxiv.org is blocked by this session's network policy (HTTP 403); the PDF carries no licence notice",
+        "on": "2026-12-18"
+      }
+    ],
+    "note": "PDF not committed to public qou: held in litlfred/qou-private at library/arxiv-2111.04245v3/arxiv-2111.04245v3.pdf (owner upload 2026-12-18T20:32:00Z). Fair-use referenced entry only.",
+    "written_by": "thread 'Ingest the H2 binding papers' (restart 2026-12-25)"
+  },
+  "meta": {
+    "doc_id": "arxiv-2111.04245v3",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-2111.04245v3.pdf",
+    "source_sha256": "a54e4e7c40c4051275a8586f3c05cd08b757c0fdc94ef3cec0a676d41cdeb070",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}
