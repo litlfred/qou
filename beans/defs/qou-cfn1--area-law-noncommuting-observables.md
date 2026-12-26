@@ -1,0 +1,19 @@
+---
+# qou-cfn1
+$schema: bean/1.0.0
+title: 'Area law for quantum group weights at q ≠ 1 (observables do not commute)'
+status: todo
+type: task
+priority: normal
+tags:
+    - sm-8fold-open
+created_at: 2026-12-26T16:40:00Z
+updated_at: 2026-12-26T16:40:00Z
+parent: qou-f2xg
+---
+
+`PeelingAreaBound.CentreModel` asks for a commutative ordered algebra of observables. For a quantum gauge group at q ≠ 1 the link observables do not commute, so the area law does not apply yet.
+
+Done when: a version of `CentreModel` with a positive functional on a noncommutative algebra is stated and the peeling argument is proved for it, or the step that needs commutativity is shown to fail with an example.
+
+Owner thread: "Prove confinement beyond strong coupling". Note: docs/audits/2026-12-26-confinement-volume-uniform-area-law.md. Rules: no fitting, no measured values, literature first.
