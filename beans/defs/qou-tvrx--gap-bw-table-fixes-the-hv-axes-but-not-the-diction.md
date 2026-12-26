@@ -2,12 +2,12 @@
 # qou-tvrx
 $schema: bean/1.0.0
 title: 'GAP: BW table fixes the H/V axes but not the dictionary lambda in [phi1 : lambda phi0]'
-status: todo
+status: completed
 type: task
 tags:
     - quark-state
 created_at: 2026-11-15T08:17:22Z
-updated_at: 2026-12-22T11:00:00Z
+updated_at: 2026-12-26T16:09:00Z
 parent: qou-qs0e
 blocking:
     - qou-qs2u
@@ -30,3 +30,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8462, closed o
 Owner card tap 01:29:09Z, "Prove it and add it". PR #18640, merged 2026-12-24, adds `prop:photon-polarization`: a photon's polarisation is the pair of eigenlines of its own action on the two-dimensional block, with no constant to fix (Lean `QOU/StandardModel/PhotonPolarization.lean`). The match with physical polarisation is stated as a model reading only. PR #18746 (one sentence on the literature page, card tap 07:08:36Z) merged 2026-12-24T16:43Z.
 
 - 2026-12-26: PR #17172 merged on 2026-12-24. The probes photon_eigenline_polarization and photon_quadratic_presentation are now on main. Claim released; the remaining open items are as noted above.
+
+- 2026-12-26: completed again. The one item listed as remaining (naming the polarization points as eigenlines, which needed an owner card) was approved and merged in PR #18640; see the 2026-12-24 entry.
