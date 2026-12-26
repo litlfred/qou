@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+combinatorial",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-07T06:48:58.505594+00:00",
-  "commitSha": "a23d06ce2cb2ed2c353625a1ef00e254c69d47e1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T13:09:36.105422+00:00",
+  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "assertions": [
     {
       "name": "frobenius_distinct_odd_eq_self_conjugate",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2968,
+  "durationMs": 1841,
   "computation": "qbeta-c3-barodd-tetraplectic-reduction",
   "scriptFile": "qbeta_c3_barodd_tetraplectic_reduction_probe.py",
-  "scriptHash": "8bd2390267f0",
-  "scriptCommitSha": "78c74bc5ed41508eeaae49152a2f301530de648d",
+  "scriptHash": "d5c8b0c6c309",
+  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -160,10 +161,10 @@
       "note": "corpus-natural point, NOT S-matched"
     },
     "open_target_S": {
-      "muon": "0.00968298",
-      "proton": "-0.03945936",
+      "muon": "0.31891043",
+      "proton": "0.26942835",
       "Vol_4_1": "2.02988321282",
-      "sign_flips": true,
+      "sign_flips": false,
       "handoff": "derived argument z(q0) via z->c_k evaluation map (PR #3458)"
     }
   }

@@ -563,6 +563,27 @@ def c3_extracted_at_q(q_anchor: mpf | str, dps: int | None = None) -> mpf:
         return +c3
 
 
+def s_leak_targets(dps: int | None = None) -> dict:
+    """`S = c_3 + Vol(4_1)` at the proton and muon pins, from the live extraction.
+
+    Replaces the typed targets `{"proton": -0.03945936, "muon": 0.00968298}`, which
+    were built on retired c_3 values (owner ruling 2026-12-06: old c_3 values are
+    removed from live text). At CODATA-2022 inputs both values are positive
+    (about +0.269 and +0.319), and each lies within the extraction's 1-sigma
+    (about 0.79, see `c3_sigma_at_q`), so S is not resolved from zero.
+    """
+    from mpmath import mp
+    from qou_substrate.constants import q_at, q_muon_at
+
+    d = mp.dps if dps is None else dps
+    with mp.workdps(d + 15):
+        vol41 = 2 * mp.clsin(2, mp.pi / 3)
+        out = {"proton": c3_extracted_at_q(q_at(d + 15), d + 15) + vol41,
+               "muon": c3_extracted_at_q(q_muon_at(d + 15), d + 15) + vol41}
+    with mp.workdps(d):
+        return {k: +v for k, v in out.items()}
+
+
 def c3_sigma_at_q(q_anchor: mpf | str, dps: int | None = None) -> mpf:
     """1-sigma uncertainty of the extracted `c_3` propagated from sigma(Q_beta(n)).
 

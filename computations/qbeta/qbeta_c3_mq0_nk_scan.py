@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """qbeta_c3_mq0_nk_scan.py — the discrete (color N, winding k) menu scan.
 
+Scope (2026-12-19, owner card "Re-scope with a note"): the target this probe
+chases, a sign flip of S = c_3 + Vol(4_1) between the muon and proton pins,
+came from retired c_3 values (-0.0395 proton, +0.0097 muon). From the live
+extraction (`qbeta_utils.s_leak_targets`, CODATA-2022 inputs) S is about +0.269
+(proton) and +0.319 (muon): the same sign at both pins, and each within the
+extraction's 1-sigma of about 0.79, so S is not resolved from zero. The prose
+below describes the flip as given; read the results as a recorded negative.
+
 Executes the deferred "Next compute" of the m(q₀) unified-boundary memo
 (PR #3660, docs/scope/2026-07-12-mq0-unified-boundary-selection.md §5):
 implement the BRANCH-TRACKED complex volume 𝔙(u) = Vol(u) + i·CS(u) for the
@@ -88,7 +96,8 @@ Q_MUON_LIVE_STR = str(_q_muon_at(85))
 # Vol(4_1) EXACT = 2*Cl_2(pi/3); the literal printed 36 digits, correct to 17 (qou-ckbv)
 VOL_4_1 = 2 * mp.clsin(2, mp.pi / 3)
 Z0 = mp.e ** (mp.mpc(0, 1) * mp.pi / 3)                      # complete shape
-S_TARGET = {"muon": mp.mpf("0.00968298"), "proton": mp.mpf("-0.03945936")}
+from qbeta_utils import s_leak_targets  # noqa: E402
+S_TARGET = s_leak_targets()  # live c3 + Vol(4_1); retired typed targets removed (owner ruling 2026-12-06)
 A_PRIME = mp.mpf("2.37")                                     # G3 numerator slope
 U_LAD = mp.mpf("0.00852")                                    # ladder u = b·ℏ_q²
 # substrate anchors (proton; muon; q* the S=0 decay-sector point from upstream witness)

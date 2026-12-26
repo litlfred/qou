@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """qbeta_dladder_ecalle_phib_resummation.py
 
+Scope (2026-12-19, owner card "Re-scope with a note"): the target this probe
+chases, a sign flip of S = c_3 + Vol(4_1) between the muon and proton pins,
+came from retired c_3 values (-0.0395 proton, +0.0097 muon). From the live
+extraction (`qbeta_utils.s_leak_targets`, CODATA-2022 inputs) S is about +0.269
+(proton) and +0.319 (muon): the same sign at both pins, and each within the
+extraction's 1-sigma of about 0.79, so S is not resolved from zero. The prose
+below describes the flip as given; read the results as a recorded negative.
+
 Écalle acceleration ⟺ Φ_b state-integral resummation of the bar-odd Q_β
 D-ladder — the single UNOWNED odd-channel item of the 1ppQ path reassessment
 (docs/audits/2026-07-17-1ppq-path-reassessment.md §2).
@@ -91,7 +99,8 @@ _QSTAR_WIT = json.loads(
     (Path(__file__).resolve().parent / "qbeta-magnitude-taylor-qstar.witness.json").read_text(encoding="utf-8")
 )
 QSTAR = mp.mpf(str(_QSTAR_WIT["data"]["magnitude_taylor_qstar_readout"]["q_star"]))       # A2 (the S=0 decay-sector q₀)
-S_TARGET = {"muon": mp.mpf("0.00968298"), "proton": mp.mpf("-0.03945936")}
+from qbeta_utils import s_leak_targets  # noqa: E402
+S_TARGET = s_leak_targets()  # live c3 + Vol(4_1); retired typed targets removed (owner ruling 2026-12-06)
 # The odd (S-carrier) / even Borel-plane radii measured by the merged conformal
 # probe (#3818, ζ² plane) — context, not re-computed here.
 RHO_ZETA_MERGED = {"odd": mp.mpf("0.152"), "even": mp.mpf("0.254")}
@@ -211,11 +220,11 @@ def main() -> int:
     anchor_blind_pert = dP < mp.mpf("1e-6")
     print(f"   ⇒ |D_opt(muon) − D_opt(proton)| = {mp.nstr(dP,4)}  "
           f"⇒ perturbative sum ANCHOR-BLIND: {anchor_blind_pert}")
-    print(f"     (S sign-flips +0.0097→−0.0395 while D_opt does not ⇒ the flip is NOT")
-    print(f"      in the accelerated perturbative ladder at this meridian.)")
+    print(f"     (S moves {mp.nstr(S_TARGET['muon'],4)}→{mp.nstr(S_TARGET['proton'],4)} between anchors while D_opt does not ⇒ the")
+    print(f"      anchor dependence is NOT in the accelerated perturbative ladder at this meridian.)")
 
     # ---- M4b: magnitude tension — is the anchor-dependent S a Stokes jump? -
-    print("\n M4b — magnitude tension (Stokes jump vs the O(0.01) anchor residual):")
+    print("\n M4b — magnitude tension (Stokes jump vs the anchor residual):")
     # log|term_k| = log|d_k| + k·log ũ; optimal truncation where the term turns
     # around: with log|d_k| ≈ A+Bk+C·k·log k and slope of log-term
     #   d/dk[(B+log ũ)k + C·k·log k] = (B+log ũ) + C(log k + 1) = 0
@@ -235,9 +244,9 @@ def main() -> int:
           f"(≫ 21 ⇒ meridian is deep in the effectively-convergent regime)")
     print(f"   true non-pert scale  exp(−ρ_odd/ũ) = exp(−{RHO_ZETA_MERGED['odd']}/{mp.nstr(u_mer_mu,4)}) "
           f"≈ {mp.nstr(delta_true,3)}")
-    print(f"   anchor residual  |S(muon) − h·D_opt| ≈ {mp.nstr(S_residual,4)}  (O(0.01))")
+    print(f"   anchor residual  |S(muon) − h·D_opt| ≈ {mp.nstr(S_residual,4)}")
     ratio_exp = mp.log(S_residual / delta_true) / mp.log(10)
-    print(f"   ⇒ the O(0.01) anchor residual is ~10^{mp.nstr(ratio_exp,4)} LARGER than a")
+    print(f"   ⇒ the anchor residual is ~10^{mp.nstr(ratio_exp,4)} LARGER than a")
     print(f"     naive Stokes jump exp(−ρ/ũ) at the substrate meridian ⇒ the anchor-")
     print(f"     dependent S is NOT a Stokes ambiguity of THIS ladder at THIS (tiny-ũ)")
     print(f"     meridian. It is the 1/ũ³ c₃-representational amplification (#3636), or a")
@@ -267,7 +276,7 @@ def main() -> int:
     print("    reproducing NEITHER S(muon)=+0.0097 nor S(proton)=−0.0395.")
     print("  • M4b magnitude tension: the meridian ũ≈0.0095 puts optimal truncation")
     print("    at k*~10^13, so a Stokes jump exp(−ρ/ũ) is ~10^{-7}..10^{-27} — far")
-    print("    too small to be the O(0.01) anchor-dependent S. So at the substrate")
+    print("    too small to be the anchor-dependent S. So at the substrate")
     print("    branch the anchor swing is NOT a Stokes ambiguity of this ladder.")
     print("  ⇒ the exact remaining gap: the anchor-dependent c₃ is either the 1/ũ³")
     print("    c₃-representational amplification (#3636) of a smooth tail, or the")
@@ -295,7 +304,7 @@ def main() -> int:
         "differ ~2e-9), and h·D≈−0.0035 reproduces NEITHER S(muon)=+0.0097 NOR "
         "S(proton)=−0.0395. M4b magnitude tension: the substrate meridian ũ≈0.0095 puts "
         "optimal truncation at k*~1e13, so a Stokes jump exp(−ρ/ũ) is ~1e-7..1e-27 — far "
-        "too small to be the O(0.01) anchor-dependent S; on the SUBSTRATE branch the swing "
+        "too small to be the anchor-dependent S; on the SUBSTRATE branch the swing "
         "is not a Stokes ambiguity of this ladder. M5: the Φ_b saddle deficit 0.00940 ≈ "
         "|S(muon)| — a separate anchor-blind geometric handle on the |S| scale (bridge "
         "#3654). VERDICT: acceleration setup complete + two critical times = the two parity "
@@ -330,7 +339,7 @@ def main() -> int:
         "anchor_residual_S_minus_hDopt": mp.nstr(S_residual, 6),
         "residual_over_stokes_log10": mp.nstr(ratio_exp, 6),
         "reading": "meridian ũ≈0.0095 ⇒ optimal truncation at k*~1e13, Stokes jump exp(−ρ/ũ) is "
-                   "~1e-7..1e-27 — far too small to be the O(0.01) anchor S; so on the SUBSTRATE "
+                   "~1e-7..1e-27 — far too small to be the anchor S; so on the SUBSTRATE "
                    "branch the swing is not a Stokes ambiguity of this ladder. It is either the 1/ũ³ "
                    "c₃-representational amplification (#3636) or the fibre-saddle (|q|=1, ũ~O(1)) "
                    "Stokes datum A_ω where the jump is unsuppressed (G0 branch-mismatch)"})

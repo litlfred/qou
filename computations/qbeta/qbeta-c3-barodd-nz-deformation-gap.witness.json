@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-07T06:48:48.952809+00:00",
-  "commitSha": "a23d06ce2cb2ed2c353625a1ef00e254c69d47e1",
+  "computedAt": "2026-12-19T13:09:32.988686+00:00",
+  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "assertions": [
     {
       "name": "vol_4_1_eq_2_cl2_pi3",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 11,
   "computation": "qbeta-c3-barodd-nz-deformation-gap",
   "scriptFile": "qbeta_c3_barodd_nz_deformation_probe.py",
-  "scriptHash": "c3d78a23b6a7",
-  "scriptCommitSha": "9219efdb220a9560808452d396de4f819a344702",
+  "scriptHash": "d415e6c26a65",
+  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -77,7 +78,7 @@
     },
     "smooth_deformation_ruled_out": {
       "ratio_smooth_u_log_q": "0.9999997774",
-      "ratio_measured": "-4.0751256",
+      "ratio_measured": "0.8448402",
       "conclusion": "smooth real u(q0) gives ratio~1, not -4.08 -> phase channel / RoU accumulation"
     },
     "sharpened_gap": {
