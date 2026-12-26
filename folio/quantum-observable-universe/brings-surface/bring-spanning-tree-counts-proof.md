@@ -1,0 +1,7 @@
+The proof turns a count of trees into a determinant and then evaluates the determinant exactly by elimination, without eigenvalues.
+
+*From trees to a determinant.* For a finite simple graph $G$ with Laplacian $L = D - A$ (degree matrix minus adjacency matrix), Kirchhoff's matrix-tree theorem says that deleting the row and column of any one vertex leaves a matrix $L_0$ with $\det L_0 = \tau(G)$ [@biggs1993, Ch. 6]. The theorem holds over any commutative ring, and it is used here over $\mathbb{Z}$. So $\tau(\Gamma)$ is the determinant of a $29 \times 29$ integer matrix, and $\tau(\Gamma^*)$ that of a $23 \times 23$ one. For $\Gamma^*$ the Laplacian is the face Laplacian of the Bring map, $5$ on the diagonal and $-1$ for each pair of pentagons sharing an edge.
+
+*Evaluating the determinants.* Find an upper triangular integer matrix $P$ such that $L_0P$ is lower triangular. Then $\det L_0 \cdot \det P = \det(L_0 P)$, and both $\det P$ and $\det(L_0P)$ are products of diagonal entries. One such $P$ is recorded for each graph. Checking that $L_0P$ is lower triangular, and reading off the two diagonal products, are finite computations with integers; $\det P$ is non-zero, so it can be cancelled. The results are $\det L_0 = 2^{25}3^4 5^3 7^4$ for $\Gamma$ and $2^{25}3^4 5^7$ for $\Gamma^*$.
+
+*The ratio.* Dividing the two values gives $\tau(\Gamma)/\tau(\Gamma^*) = 7^4/5^4$, that is, $5^4\tau(\Gamma) = 7^4\tau(\Gamma^*)$. $\square$

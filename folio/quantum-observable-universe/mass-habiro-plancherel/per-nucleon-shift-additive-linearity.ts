@@ -15,7 +15,7 @@ export default proposition({
   label: "prop:per-nucleon-shift-additive-linearity",
   renamedFrom: ["conj:per-nucleon-shift-additive-linearity"],
   proofs: ["prf:per-nucleon-shift-additive-linearity"],
-  lean: { ref: "qou:QOU.MassTheory.AtomTracePoleOrderCleared" },
+  lean: { ref: "qou:QOU.Mass.AtomTracePoleOrderCleared.tr_atomWord_cleared" },
   title:
     "Per-nucleon additivity of the pole order of the atom trace: $12Z + 20N + 14$ in $u$",
   uses: ["prop:alpha-shift-torus-knot"],

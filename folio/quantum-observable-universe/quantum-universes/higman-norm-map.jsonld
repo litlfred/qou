@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-higman-norm-map",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:higman-norm-map",
+  "kind": "lemma",
+  "title": "The Higman norm map of a Casimir element",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-higman-norm-map"
+  ],
+  "cites": [
+    "references/higman1955"
+  ],
+  "tags": [
+    "casimir-element",
+    "higman-norm",
+    "centre",
+    "trace"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Higman.norm_comm_of_casimir",
+  "text": "higman-norm-map.md",
+  "provenance": "authored"
+}

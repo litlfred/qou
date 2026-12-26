@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-formal-group-law-comultiplication",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:formal-group-law-comultiplication",
+  "kind": "proposition",
+  "title": "The comultiplication of a formal group law",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gm-formal-group-law",
+    "papers/quantum-observable-universe/blocks/prop-matrix-coefficient-coproducts"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-formal-group-law-comultiplication"
+  ],
+  "tags": [
+    "formal-group",
+    "coproduct",
+    "hopf-algebra",
+    "matrix-coefficients"
+  ],
+  "leanRef": "qou:FormalGroups.FormalGroupLaw.comul_coassoc",
+  "text": "formal-group-law-comultiplication.md",
+  "provenance": "authored"
+}

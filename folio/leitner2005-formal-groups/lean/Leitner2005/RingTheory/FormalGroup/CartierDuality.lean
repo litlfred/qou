@@ -1425,4 +1425,11 @@ theorem isCoComm_iff_isCommMul {k : Type v} [CommRing k] (R : InfinitesimalCoGro
     show pair ((coGroupToDvpsObj R).mulCoeff B A) f = pair ((coGroupToDvpsObj R).mulCoeff A B) f
     rw [hcomm B A]
 
+/-- **Proposition 4.2.7 (Cartier Duality), as a statement.** Over any commutative ring `k`, the
+continuous-duality functor `U ↦ U^*` from `DVPSHopfCat k` to `(InfinitesimalCoGroupCat k)ᵒᵖ` is an
+equivalence of categories. The equivalence itself is `cartierDualityEquivalence`. -/
+theorem cartierDuality_isEquivalence (k : Type v) [CommRing k] :
+    (cartierToCoGroupOp : DVPSHopfCat.{u} k ⥤ (InfinitesimalCoGroupCat.{u} k)ᵒᵖ).IsEquivalence :=
+  (cartierDualityEquivalence.{u} k).isEquivalence_functor
+
 end FormalGroup.CartierDuality

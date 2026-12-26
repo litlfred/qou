@@ -49,10 +49,7 @@ export default definition({
     "prop:borromean-markov-trace-closed-form",
     "prop:y-lambda-closed-form-wenzl-bridge",
   ],
-  cites: [
-    "chlouveraki2016-hdr",
-    "wenzl1988c",
-  ],
+  cites: [],
   tags: [
     "borromean",
     "categorical-observable",

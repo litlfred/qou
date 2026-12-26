@@ -1,0 +1,216 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T09:34:31.839273+00:00",
+  "commitSha": "a0f1b14b1fb05f5437a9043b70023a479d9ad05a",
+  "assertions": [
+    {
+      "name": "sympy_all_6_stage_t2_identities_and_tradeoff_table",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 6 exact SymPy checks passed (0 defects): Wigner SU(2)/SU(4) Casimir identities, isobaric & isotopic N=Z cusp discontinuities, 3-regime Q_beta^- & Q_alpha laws, smooth liquid-drop 8Be overbinding no-go, Casten P 7-magic zeros/AM-GM/monotonicity, and 5-arm structural trade-off truth table."
+    },
+    {
+      "name": "exact_strong_mirror_symmetry_across_all_6_arms_and_37_doublets",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max |B_strong(Z, N) - B_strong(N, Z)| across all 6 zero-fit arms and all 37 T=1/2 mirror doublets = 0.0 (< 1e-90)."
+    },
+    {
+      "name": "a5_be8_unbinding_vs_smooth_nogo_and_7_magic_casten_zeros",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "A=5 Pauli unbinding: S_p(5Li)=-25.506702 < S_n(5He)=-24.712543 < 0 MeV; 8Be cluster unbinding Q_alpha=1.3579931 MeV > 0 vs smooth FCC liquid-drop overbinding B_LD(8,4)-2B_LD(4,2)=16.542743 MeV > 0 (a_s/a_C=25.057009 > 4); Casten P=0 at all 7 N43 magic closures [2,8,20,28,50,82,126]."
+    },
+    {
+      "name": "global_dual_flint_105dps_vs_mpmath_95dps_agreement",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max relative |flint.arb(105-dps) - mpmath(95-dps)| across all 14 cross-certified nuclear & algebraic quantities = 2.42490047581e-96 (< 1e-85)."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 59,
+  "computation": "n43-n47-wigner-deformation-qbeta-qalpha",
+  "scriptFile": "n43_n47_wigner_deformation_qbeta_qalpha_probe.py",
+  "scriptHash": "eca037ded3e0",
+  "scriptCommitSha": "a0f1b14b1fb05f5437a9043b70023a479d9ad05a",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/n43_n47_wigner_deformation_qbeta_qalpha_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/n43_n47_wigner_deformation_qbeta_qalpha_probe.py"
+  },
+  "description": "Certified 105/95/85-dps dual FLINT + mpmath + exact SymPy zero-fit nuclear bridge for N43 + N47: Wigner SU(2)/SU(4) |N-Z| cusp algebra and 3-regime Q_beta^-/Q_alpha laws, A=5 (5He/5Li) & 8Be unbinding vs smooth liquid-drop overbinding no-go, Casten valence-product P = N_p N_n / (N_p + N_n) 7-magic-closure algebra, and 6-arm zero-fit ablation across all 2,548 AME2020 nuclides, 1,009 Q_beta^-, 1,051 Q_alpha, and 37 T=1/2 mirror doublets.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "flint_dps": 105,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.Nuclear.N43N47WignerCuspDeformationAndUnbindingBridge"
+  },
+  "data": {
+    "sympy_stage_t2": {
+      "checks": {
+        "pillar1_wigner_su2_su4_casimir_identities": true,
+        "pillar1_isobaric_and_isotopic_nz_cusp": true,
+        "pillar1_qbeta_three_regime_and_qalpha_law": true,
+        "pillar2_a5_be8_smooth_liquid_drop_nogo": true,
+        "pillar3_casten_P_magic_zeros_amgm_and_monotonicity": true,
+        "pillar4_five_arm_structural_tradeoff_table": true
+      },
+      "all_symbolic_passed": true,
+      "seven_magic_distances": {
+        "2": 0,
+        "8": 0,
+        "20": 0,
+        "28": 0,
+        "50": 0,
+        "82": 0,
+        "126": 0
+      },
+      "midshell_distances": {
+        "6": 2,
+        "14": 6,
+        "24": 4,
+        "38": 10,
+        "66": 16,
+        "104": 22
+      },
+      "tradeoff_survivors": [
+        "localizedWignerCluster"
+      ]
+    },
+    "a5_be8_and_casten_85dps": {
+      "B_4He_discrete_MeV": "28.43578034802631836259949002055406293607463755626966656300123304432151856787116321854",
+      "Sn_5He_Pauli_MeV": "-24.71254302506491466206430865595555407318470509291505947286875811890539506960376166239",
+      "Sp_5Li_Pauli_MeV": "-25.50670220327503429771109469057704930659395971961962967089405636142014558235447578828",
+      "Q_alpha_8Be_cluster_MeV": "1.357993092571837035700215290221571062281464194866336620533844012849504741854275515193",
+      "B_8Be_cluster_MeV": "55.51356760348079968949876475088655480986781091767299650546862207579353239388805092189",
+      "a_surf_smooth_MeV": "18.36461196746556303174305688377167025948811740949168208366467045824922805050555397264",
+      "coul_c0_MeV": "0.7329131866442125367885687152697835569236172275216985846624231977155665768948691462614",
+      "a_surf_over_coul_c0": "25.05700852723302484570317426673513534982733547533021770098880967331184362631251100758",
+      "LD_8Be_overbinding_MeV": "16.54274327731427734572754923423671578667586121719640336317724085710798655942898347083",
+      "Casten_P_170Dy_66_104": "9.263157894736842105263157894736842105263157894736842105263157894736842105263157894737"
+    },
+    "zero_fit_2548_ablation_arms": {
+      "arm_1_base_arm4_x2_noWigner": {
+        "binding_2542_median_pct": "0.759292663046",
+        "binding_2548_median_pct": "0.759843635877",
+        "binding_NZ_A_ge_6_median_pct": "0.941913630934",
+        "qbeta_1009_bare_median_pct": "16.0375869743",
+        "qalpha_1051_bare_median_pct": "16.340360853"
+      },
+      "arm_2_base_arm5_bond_SU2_k2": {
+        "binding_2542_median_pct": "0.4343458787",
+        "binding_2548_median_pct": "0.434747821336",
+        "binding_NZ_A_ge_6_median_pct": "0.941913630934",
+        "qbeta_1009_bare_median_pct": "18.1783477799",
+        "qalpha_1051_bare_median_pct": "15.2936158779"
+      },
+      "arm_3_bond_SU4_k4": {
+        "binding_2542_median_pct": "0.235400003839",
+        "binding_2548_median_pct": "0.236270583169",
+        "binding_NZ_A_ge_6_median_pct": "0.941913630934",
+        "qbeta_1009_bare_median_pct": "23.8267648936",
+        "qalpha_1051_bare_median_pct": "14.6692303643"
+      },
+      "arm_4_x2_plus_kin_SU2_k2": {
+        "binding_2542_median_pct": "0.500229706721",
+        "binding_2548_median_pct": "0.500910101268",
+        "binding_NZ_A_ge_6_median_pct": "0.941913630934",
+        "qbeta_1009_bare_median_pct": "18.3103792935",
+        "qalpha_1051_bare_median_pct": "15.3816669377"
+      },
+      "arm_5_x2_plus_kin_SU4_k4": {
+        "binding_2542_median_pct": "0.254700609652",
+        "binding_2548_median_pct": "0.254874487964",
+        "binding_NZ_A_ge_6_median_pct": "0.941913630934",
+        "qbeta_1009_bare_median_pct": "22.0650858263",
+        "qalpha_1051_bare_median_pct": "14.8940619401"
+      },
+      "arm_6_arm5_CastenP_b_like": {
+        "binding_2542_median_pct": "0.414385653929",
+        "binding_2548_median_pct": "0.415858109897",
+        "binding_NZ_A_ge_6_median_pct": "0.713558389564",
+        "qbeta_1009_bare_median_pct": "20.029055743",
+        "qalpha_1051_bare_median_pct": "24.6835870544"
+      }
+    },
+    "mirror_symmetry_audit": {
+      "n_mirror_doublets": 37,
+      "max_strong_mirror_diff_MeV": "0.0"
+    },
+    "dual_engine_agreement": {
+      "flint_dps": 105,
+      "mpmath_work_dps": 95,
+      "max_rel_diff": "2.42490047581e-96",
+      "per_quantity_rel_diff": {
+        "B_4He_discrete": "1.053698133e-96",
+        "B_16O_SU4_k4": "1.7608783e-96",
+        "B_40Ca_SU4_k4": "1.349393698e-96",
+        "B_56Fe_SU4_k4": "1.94086668e-96",
+        "B_120Sn_SU4_k4": "9.383152644e-97",
+        "B_208Pb_SU4_k4": "2.340565632e-96",
+        "B_238U_SU4_k4": "2.135661665e-96",
+        "B_56Fe_SU2_k2": "0.0",
+        "B_208Pb_SU2_k2": "0.0",
+        "Sn_5He_Pauli": "2.424900476e-96",
+        "Sp_5Li_Pauli": "2.349400438e-96",
+        "Q_alpha_8Be_cluster": "0.0",
+        "LD_8Be_overbinding_nogo": "1.811230953e-96",
+        "Casten_P_170Dy_66_104": "0.0"
+      }
+    },
+    "honest_scientific_verdict": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "headline_finding": "Upgrading the canted isovector Casimir from SU(2) D(D+2)/A^2 (arm_2/arm_5: 0.434% binding, 18.18% Q_beta^-, 15.29% Q_alpha) to Wigner SU(4) D(D+4)/A^2 (arm_3) slashes 2,542-nuclide median binding error nearly in half to 0.235% and reduces Q_alpha to 14.67% with 0 fitted parameters, while mathematically proving the exact +2k a_sym/A trade-off that shifts bare neutron-rich Q_beta^- from 16.04% (k=0) -> 18.18% (k=2) -> 23.83% (k=4). Unmodulated Casten P improves N=Z binding (0.942% -> 0.714%) and preserves all 7 N43 magic closures, while jumping across magic closures in Q_alpha (24.68%). Localized N~Z Wigner damping, few-body A=5/8 continuum resonances, and blocked deformed single-particle orbitals remain honestly open (fake_retirements = 0)."
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "All model energies are zero-fit QOU predictions from (Cal_e, Cal_q, Cal_pi) alone. AME2020 binding, Q_beta^-, Q_alpha, and mirror-doublet entries are loaded strictly for post-prediction diagnostic evaluation and NEVER enter any model parameter or pass/fail gate.",
+      "datasets": {
+        "ame2020_atomic_mass_evaluation": {
+          "citation": "M. Wang, W. J. Huang, F. G. Kondev, G. Audi, and S. Naimi, The AME 2020 atomic mass evaluation (II), Chin. Phys. C 45 (2021) 030003",
+          "file": "computations/data/ame2020.json",
+          "cohorts": "2,548 measured nuclides (2,542 Table-3.2b-c), 1,009 Q_beta^-, 1,051 Q_alpha, 37 T=1/2 mirrors"
+        },
+        "codata_2022_calibration_context": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+          "role_note": "Provides (Cal_e, Cal_q, Cal_pi) substrate anchor via qou_substrate."
+        },
+        "nuclear_theory_literature": {
+          "citation": "E. P. Wigner, Phys. Rev. 51 (1937) 106-119; R. F. Casten, Phys. Rev. Lett. 54 (1985) 1991-1994; J. D. Walecka, Ann. Phys. 83 (1974) 491-529; V. M. Strutinsky, Nucl. Phys. A 95 (1967) 420-442; W. Satula et al., Phys. Lett. B 407 (1997) 103-109"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

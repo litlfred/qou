@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sweedler-hopf-algebra",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sweedler-hopf-algebra",
+  "kind": "proposition",
+  "title": "Sweedler's four-dimensional Hopf algebra and its maps into square-zero extensions",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-sweedler-hopf-algebra"
+  ],
+  "cites": [
+    "references/sweedler1969"
+  ],
+  "tags": [
+    "hopf-algebra",
+    "sweedler-algebra",
+    "square-zero-extension",
+    "jet-bundle"
+  ],
+  "leanRef": "qou:QOU.LiftingDescent.Sweedler.antipode_laws",
+  "text": "sweedler-hopf-algebra.md",
+  "provenance": "authored"
+}

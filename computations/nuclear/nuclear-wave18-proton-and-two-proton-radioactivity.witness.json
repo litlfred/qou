@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:40:59.431166+00:00",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "computedAt": "2026-12-25T18:00:07.011273+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "arm_1p_B_langer_collapses_8_emitter_median_below_0p45_dex_and_gt_5x_over_l0",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "nuclear-wave18-proton-and-two-proton-radioactivity",
   "scriptFile": "nuclear_wave18_proton_and_two_proton_radioactivity_probe.py",
-  "scriptHash": "67bf82704a19",
-  "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
+  "scriptHash": "734727204e19",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -68,7 +68,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -79,7 +80,7 @@
     ],
     "reproduce": "python3 -u computations/nuclear/nuclear_wave18_proton_and_two_proton_radioactivity_probe.py"
   },
-  "description": "105-dps working / 85-dps output python-flint Arb + 95-dps mpmath cross-checked zero-fit verification for QOU.Nuclear.ProtonAndTwoProtonDripLineRadioactivityBridge (Nuclear Wave-18): exact closed-form Coulomb + Langer centrifugal WKB radioactivity (0 quadrature) across 8 flagship spherical 1p emitters (ell = 0, 2, 5: 147Tm/147mTm, 151Lu, 161Re/161mRe, 167Ir/167mIr, 185mBi) collapsing bare ell=0 median 5.08x (2.097 -> 0.413 dex, RMS 2.563 -> 0.445 dex) and h11/2 (ell=5) emitters by >2,400x in half-life (3.57 -> 0.19 dex; 167mIr -0.04 dex, 147Tm/147mTm 4.03-dec isomer ratio hit to 3.86 dec); PLUS 3 classic Goldansky 2p emitters (45Fe, 48Ni, 54Zn) certifying S_2p < 0 < S_p^{QOU} from QOU Kramers pairing and collapsing diproton WKB 5.5x (2.18 -> 0.40 dex, 45Fe +0.12 dex) via exact rational Talmi-Moshinsky overlaps (3/70, 1/35, 7/40) + Poenaru inner overlap. Zero fitted parameters, selected = 'none'.",
+  "description": "105-dps working / 85-dps output python-flint Arb + 95-dps mpmath cross-checked verification for QOU.Nuclear.ProtonAndTwoProtonDripLineRadioactivityBridge (Nuclear Wave-18): exact closed-form Coulomb + Langer centrifugal WKB radioactivity (0 quadrature) across 8 flagship spherical 1p emitters (ell = 0, 2, 5: 147Tm/147mTm, 151Lu, 161Re/161mRe, 167Ir/167mIr, 185mBi) collapsing bare ell=0 median 5.08x (2.097 -> 0.413 dex, RMS 2.563 -> 0.445 dex) and h11/2 (ell=5) emitters by >2,400x in half-life (3.57 -> 0.19 dex; 167mIr -0.04 dex, 147Tm/147mTm 4.03-dec isomer ratio hit to 3.86 dec); PLUS 3 classic Goldansky 2p emitters (45Fe, 48Ni, 54Zn) certifying S_2p < 0 < S_p^{QOU} from QOU Kramers pairing and collapsing diproton WKB 5.5x (2.18 -> 0.40 dex, 45Fe +0.12 dex) via exact rational Talmi-Moshinsky overlaps (3/70, 1/35, 7/40) + Poenaru inner overlap. Zero fitted parameters, selected = 'none'.",
   "data": {
     "protocol": {
       "q0Anchor": "proton",
@@ -95,7 +96,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.ProtonAndTwoProtonDripLineRadioactivityBridge",
-      "elapsed_seconds": "56900839/500000000"
+      "elapsed_seconds": "107588741/1000000000"
     },
     "derived_qou_scales": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -434,6 +435,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: at measured Q_2p values (row F30 External input); the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

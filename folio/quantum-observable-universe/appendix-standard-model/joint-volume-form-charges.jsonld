@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-joint-volume-form-charges",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:joint-volume-form-charges",
+  "kind": "proposition",
+  "title": "One joint volume form keeps the crossing relation and allows a neutral neutron",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-separate-volume-forms-nucleon-charges",
+    "papers/quantum-observable-universe/blocks/prop-fusion-rule-semisimple"
+  ],
+  "tags": [
+    "standard-model",
+    "hypercharge",
+    "volume-form"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.JointVolumeForm.nucleon_joint",
+  "text": "joint-volume-form-charges.md",
+  "provenance": "authored"
+}

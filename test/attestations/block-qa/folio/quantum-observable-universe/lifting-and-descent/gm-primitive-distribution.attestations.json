@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/gm-primitive-distribution",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/gm-primitive-distribution"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4088ebce4fb5",
+          "ts": "160704aaf016"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T09:32:41.599024Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "GmDistPrimitive.lean: deltaOne (141) = single (t^1) 1 i.e. f'(0); pair_conv_deltaOne (144): <delta1 * mu, f> = <mu, (1+X) f'> over a comm ring = part 1; pair_conv_deltaOne_log (169) over a Q-algebra (= every positive integer a unit) gives mu 0 = part 2. Proof's X^1-coefficient computation of F(X,Y)^k matches coeff_subst_mulLaw. Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}
