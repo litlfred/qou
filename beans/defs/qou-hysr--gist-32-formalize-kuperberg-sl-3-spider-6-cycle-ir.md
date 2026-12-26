@@ -10,7 +10,7 @@ tags:
     - alpha-em
     - lean
 created_at: 2026-12-08T14:04:42Z
-updated_at: 2026-12-24T13:18:09Z
+updated_at: 2026-12-26T22:28:40Z
 parent: qou-o9iw
 ---
 
@@ -36,3 +36,5 @@ Thread "Clear stalled milestone items, part 2", issue #18685. PROVED in Lean ove
 ## Progress 2026-12-24T13:18:09Z (PR #18769 merged; kept open)
 
 - Paper text PR #18769 (`90a6a0b988`, merged 2026-12-24T13:11:13Z) landed on `origin/main` (alongside Lean PR #18692). Bean kept `in-progress` because linear independence of non-elliptic webs for general `n` and item (3) reference entries (`kuperberg1996`, `martin-saleur1994`, `morrison-walker2012` in `folio/references/`) remain open.
+
+2026-12-26: item (3) is done: `kuperberg1996`, `martin-saleur1994` and `morrison-walker2012` are in `folio/references/` on main. What remains is linear independence of the non-elliptic webs for every n, which the paper does not use.
