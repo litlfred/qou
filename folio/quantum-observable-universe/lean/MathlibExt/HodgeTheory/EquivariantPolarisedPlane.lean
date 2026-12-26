@@ -457,7 +457,7 @@ theorem real_iff (p : ℝˣ × ℍ) : (param p).J * conjR = -(conjR * (param p).
    when `Re τ = 0`. -/
 theorem three_parameters :
     Function.Bijective param ∧
-    (∀ J Q : Matrix V V ℝ,
+    (∀ J Q,
       ((∀ σ, J * actSgn σ = actSgn σ * J) ↔ ∀ σ, J * act σ = act σ * J) ∧
       ((∀ σ, (actSgn σ)ᵀ * Q * actSgn σ = Q) ↔ ∀ σ, (act σ)ᵀ * Q * act σ = Q)) ∧
     (∀ p : ℝˣ × ℍ, (param p).J * conjR = -(conjR * (param p).J) ↔ p.2.re = 0) :=
