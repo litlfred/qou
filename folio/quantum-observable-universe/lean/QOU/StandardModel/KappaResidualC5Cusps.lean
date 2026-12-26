@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import Mathlib.Tactic
 import QOU.StandardModel.ComplexSkewCayleyJarlskog
+import QOU.StandardModel.CkmPhaseSignOrientationField
 
 /-!
 # `κ` at the `C₅`-fixed cusps of Bring: residual symmetry does not fix it
@@ -79,5 +80,47 @@ theorem kappa_flips_with_five_content :
     jarlskogPlaquette1122 (ckmTwoSectorNumer (R := ℤ) ⟨0, 4⟩ ⟨0, 4⟩ ⟨1, 0⟩ ⟨1, 0⟩) = 0 ∧
     jarlskogPlaquette1122 (ckmTwoSectorNumer (R := ℤ) ⟨0, 2⟩ ⟨0, 5⟩ ⟨1, 0⟩ ⟨1, 0⟩) = -1036800 := by
   refine ⟨rfl, rfl, rfl⟩
+
+/-! ## Which fixed multiplet could each sector carry (criteria preregistered Dec 26)
+
+Criteria (`kappa-multiplet-criteria-prereg.md`, fixed before any sign): C1 covariance
+(`Y ∈ 4 ⊗ 4 = 1 + 3 + 3' + 4 + 5`; spinorial `A₅'` multiplets excluded); C2 multiplets on Bring;
+C3 weights/anomaly (not decisive, main assigns no weights); C4 multiplicity one in its weight;
+C5 both single-step hops non-zero at the `C₅`-fixed cusp in each sector.
+
+C4 survivors, from the Lefschetz content (class sums below): `S₂ · 4`, `M₂ · 4`, weight-4 `3`
+and `3'`, and singlets at weights 8 and 10. C5 then removes `M₂ · 4` (trivial fibre character,
+and `4` has no charge-0 line: `fibre_exponent_M2`, `four_restricted_c5`), the singlets (charge 0,
+no hops), and `3`, `3'` (hop pattern `(0, 1)`: no `1 → 2` hop, main's addendum 3). The only
+survivor is `S₂ · 4`, Bring's cubic, in both sectors, where the plaquette vanishes
+(`only_surviving_pair_has_no_cp`). So no fixed multiplet pair defines `κ`. -/
+
+/-- `M₂` (traces `27, −1, 0, 2, 2`) has one `4`. -/
+theorem m2_four_content : (1 * 27 * 4 + 15 * (-1) * 0 + 20 * 0 * 1 + 12 * 2 * (-1) +
+    12 * 2 * (-1) : ℤ) = 1 * 60 := by norm_num
+
+/-- Weight 4 (traces `33, 1, 0, −2, −2`) has one `3`: `χ₃ = 3, −1, 0, φ, 1 − φ`, and the two
+`5`-classes contribute `−2·12·(φ + (1 − φ)) = −24`. -/
+theorem weight4_three_content (φ : ℤ) : (1 * 33 * 3 + 15 * 1 * (-1) + 20 * 0 * 0 + 12 * (-2) * φ +
+    12 * (-2) * (1 - φ) : ℤ) = 1 * 60 := by ring
+
+/-- Weight 4 has one `3'` (`χ₃' = 3, −1, 0, 1 − φ, φ`). -/
+theorem weight4_three'_content (φ : ℤ) : (1 * 33 * 3 + 15 * 1 * (-1) + 20 * 0 * 0 +
+    12 * (-2) * (1 - φ) + 12 * (-2) * φ : ℤ) = 1 * 60 := by ring
+
+/-- Weight 8 (traces `93, 1, 0, −2, −2`) has one singlet. -/
+theorem weight8_singlet_content : (1 * 93 + 15 * 1 + 20 * 0 + 12 * (-2) + 12 * (-2) : ℤ) = 1 * 60 := by
+  norm_num
+
+/-- Weight 10 (traces `123, −1, 0, −2, −2`) has one singlet. -/
+theorem weight10_singlet_content : (1 * 123 + 15 * (-1) + 20 * 0 + 12 * (-2) + 12 * (-2) : ℤ) =
+    1 * 60 := by norm_num
+
+/-- **The only surviving pair gives no CP violation.** Both sectors carry `S₂ · 4` (Bring's
+cubic): up hops `i r λ y φ (1, 1)`, down hops `y φ (1, 1)`; the plaquette vanishes. -/
+theorem only_surviving_pair_has_no_cp {R : Type*} [CommRing R] (r lam y ph : R) :
+    jarlskogPlaquette1122 (ckmTwoSectorNumer ⟨0, r * (lam * y) * ph⟩ ⟨0, r * (lam * y) * ph⟩
+      ⟨y * ph, 0⟩ ⟨y * ph, 0⟩) = 0 :=
+  QOU.StandardModel.CkmPhaseSignOrientationField.plaquette_zero_on_bring_clebsches r lam y ph
 
 end QOU.StandardModel.KappaResidualC5Cusps
