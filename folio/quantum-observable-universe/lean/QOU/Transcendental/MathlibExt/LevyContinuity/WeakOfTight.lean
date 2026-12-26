@@ -4,7 +4,8 @@ Released under CC BY 4.0 as described in the repository LICENSE.
 -/
 import Mathlib.MeasureTheory.Measure.Tight
 import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
-import QOU.Transcendental.MathlibExt.LevyContinuity.TrigPolyApprox
+import QOU.Transcendental.MathlibExt.LevyContinuity.TrigPolyError
+import QOU.Transcendental.MathlibExt.LevyContinuity.TrigPolyIntegral
 
 /-!
 # Tightness and convergence of exponential integrals give weak convergence
@@ -28,52 +29,6 @@ open Filter Topology Set MeasureTheory
 namespace TrigPoly
 
 variable {ι : Type*} [Fintype ι]
-
-theorem continuous_eval (r : ℝ) (c : (ι → ℤ) →₀ ℂ) : Continuous (eval r c) := by
-  unfold eval Finsupp.sum
-  fun_prop
-
-theorem integral_eval (ρ : Measure (ι → ℝ)) [IsProbabilityMeasure ρ] (r : ℝ)
-    (c : (ι → ℤ) →₀ ℂ) :
-    ∫ x, eval r c x ∂ρ =
-      ∑ n ∈ c.support, c n * ∫ x, Complex.exp ((∑ i, r * n i * x i : ℝ) * Complex.I) ∂ρ := by
-  simp only [eval, Finsupp.sum]
-  rw [integral_finset_sum]
-  · exact Finset.sum_congr rfl fun n _ => integral_const_mul _ _
-  · intro n _
-    refine Integrable.const_mul ?_ _
-    refine (integrable_const (1 : ℝ)).mono'
-      (Continuous.aestronglyMeasurable (by fun_prop)) (Eventually.of_forall fun x => ?_)
-    rw [Complex.norm_exp_ofReal_mul_I]
-
-/-- The error of replacing `f` by its trigonometric approximation. -/
-theorem norm_integral_sub_le (ρ : Measure (ι → ℝ)) [IsProbabilityMeasure ρ]
-    (f : BoundedContinuousFunction (ι → ℝ) ℝ) {K : Set (ι → ℝ)} (hKm : MeasurableSet K)
-    {δ : ℝ} (hδ : 0 ≤ δ) (hρ : ρ Kᶜ ≤ ENNReal.ofReal δ) {r : ℝ} {c : (ι → ℤ) →₀ ℂ}
-    (h1 : ∀ x ∈ K, ‖eval r c x - f x‖ ≤ δ) (h2 : ∀ x, ‖eval r c x‖ ≤ ‖f‖ + δ) :
-    ‖∫ x, eval r c x ∂ρ - ((∫ x, f x ∂ρ : ℝ) : ℂ)‖ ≤ δ + (2 * ‖f‖ + δ) * δ := by
-  have hi1 : Integrable (eval r c) ρ :=
-    (integrable_const (‖f‖ + δ)).mono' (continuous_eval r c).aestronglyMeasurable
-      (Eventually.of_forall h2)
-  have hi2 : Integrable (fun x => (f x : ℂ)) ρ := (f.integrable ρ).ofReal
-  rw [← integral_complex_ofReal, ← integral_sub hi1 hi2]
-  have hC : 0 ≤ 2 * ‖f‖ + δ := by positivity
-  have hb : ∀ x, ‖eval r c x - f x‖ ≤ δ + Kᶜ.indicator (fun _ => 2 * ‖f‖ + δ) x := fun x => by
-    by_cases hx : x ∈ K
-    · rw [indicator_of_notMem (notMem_compl_iff.mpr hx), add_zero]
-      exact h1 x hx
-    · rw [indicator_of_mem (mem_compl hx)]
-      have h3 : ‖(f x : ℂ)‖ ≤ ‖f‖ := by rw [Complex.norm_real]; exact f.norm_coe_le_norm x
-      linarith [norm_sub_le (eval r c x) (f x : ℂ), h2 x]
-  have hi3 : Integrable (Kᶜ.indicator fun _ : ι → ℝ => 2 * ‖f‖ + δ) ρ :=
-    (integrable_const _).indicator hKm.compl
-  refine (norm_integral_le_of_norm_le ((integrable_const δ).add hi3)
-    (Eventually.of_forall hb)).trans ?_
-  simp only [Pi.add_apply]
-  rw [integral_add (integrable_const δ) hi3, integral_indicator_const _ hKm.compl, integral_const]
-  simp only [measureReal_univ_eq_one, smul_eq_mul]
-  have h4 : ρ.real Kᶜ ≤ δ := ENNReal.toReal_le_of_le_ofReal hδ hρ
-  nlinarith
 
 /-- **Tightness and convergence of exponential integrals give weak convergence.** -/
 theorem tendsto_of_isTight_of_tendsto_integral_exp {μs : ℕ → ProbabilityMeasure (ι → ℝ)}

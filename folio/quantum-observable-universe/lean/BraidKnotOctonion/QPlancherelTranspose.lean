@@ -5,8 +5,9 @@ import HeckeTemperleyLieb.SeminormalCharacterConnector
 /-!
 # Conjugate diagrams and `q ↦ q⁻¹`
 
-For `q > 0` in an ordered field, `M_{n,q⁻¹}(λ') = M_{n,q}(λ)` (`qPlancherel_inv_transpose`). It
-follows from `{h}_{q⁻¹} = q^{-(h-1)} {h}_q` and `∑_□ h(□) = b(λ) + b(λ') + |λ|`
+Over a commutative ring in which `q` and the q-integers of `q` and `q⁻¹` are units,
+`M_{n,q⁻¹}(λ') = M_{n,q}(λ)` (`qPlancherel_inv_transpose`). It follows from
+`{h}_{q⁻¹} = q^{-(h-1)} {h}_q` and `∑_□ h(□) = b(λ) + b(λ') + |λ|`
 (`sum_hookLength`), the latter by counting the pairs of a box and a box of its hook.
 
 Reference: V. Féray, P.-L. Méliot, *Asymptotics of q-Plancherel measures*, arXiv 1001.2180v2,
@@ -91,24 +92,21 @@ theorem numStandardYoungTableaux_transpose (μ : YoungDiagram) :
   refine le_antisymm ?_ (h μ)
   simpa using h μ.transpose
 
-section Order
+section Ring
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K}
+variable {R : Type*} [CommRing R] {q q' : R}
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-theorem pow_mul_qnum_inv (hq : q ≠ 0) {h : ℕ} (hh : 0 < h) :
-    q ^ (h - 1) * qnum q⁻¹ h = qnum q h := by
+theorem pow_mul_qnum_inv (hqq : q * q' = 1) {h : ℕ} (hh : 0 < h) :
+    q ^ (h - 1) * qnum q' h = qnum q h := by
   rw [qnum, qnum, mul_sum, ← sum_range_reflect (fun i => q ^ i) h]
   refine sum_congr rfl fun i hi => ?_
   have hi' : i ≤ h - 1 := by have := mem_range.mp hi; omega
-  rw [inv_pow, ← div_eq_mul_inv, div_eq_iff (pow_ne_zero _ hq), ← pow_add]
-  congr 1
-  omega
+  rw [← Nat.sub_add_cancel hi', pow_add, mul_assoc, ← mul_pow, hqq, one_pow, mul_one,
+    Nat.sub_add_cancel hi']
 
-omit [IsStrictOrderedRing K] in
-theorem pow_mul_hookProd_inv (h0 : 0 < q) (μ : YoungDiagram) :
-    q ^ (nPart μ + nPart μ.transpose) * hookProd q⁻¹ μ.transpose = hookProd q μ := by
-  have h1 : hookProd q⁻¹ μ.transpose = ∏ c ∈ μ.cells, qnum q⁻¹ (hookLength μ c) := by
+theorem pow_mul_hookProd_inv (hqq : q * q' = 1) (μ : YoungDiagram) :
+    q ^ (nPart μ + nPart μ.transpose) * hookProd q' μ.transpose = hookProd q μ := by
+  have h1 : hookProd q' μ.transpose = ∏ c ∈ μ.cells, qnum q' (hookLength μ c) := by
     refine prod_nbij' Prod.swap Prod.swap ?_ ?_ ?_ ?_ ?_ <;> intro c hc
     · simpa [YoungDiagram.mem_transpose] using hc
     · simpa [YoungDiagram.mem_transpose] using hc
@@ -124,23 +122,26 @@ theorem pow_mul_hookProd_inv (h0 : 0 < q) (μ : YoungDiagram) :
     have h4 := sum_hookLength μ
     omega
   rw [h1, h2, ← prod_pow_eq_pow_sum, ← prod_mul_distrib, hookProd]
-  exact prod_congr rfl fun c hc => pow_mul_qnum_inv h0.ne' (hookLength_pos hc)
+  exact prod_congr rfl fun c hc => pow_mul_qnum_inv hqq (hookLength_pos hc)
 
 /-- **Conjugation and `q ↦ q⁻¹`**: `M_{n,q⁻¹}(λ') = M_{n,q}(λ)`. -/
 -- Ref: [feray-meliot2012] §1.2
-theorem qPlancherel_inv_transpose (h0 : 0 < q) (μ : YoungDiagram) :
-    qPlancherel q⁻¹ μ.transpose = qPlancherel q μ := by
-  have hu : ∀ x : K, 0 < x → ∀ k, 0 < k → IsUnit (qnum x k) := fun x hx k hk =>
-    (qnum_pos hx hk).ne'.isUnit
-  have hH := (hookProd_pos (inv_pos.mpr h0) μ.transpose).ne'
-  have hq := h0.ne'
-  rw [qPlancherel_eq (hu _ (inv_pos.mpr h0)), qPlancherel_eq (hu _ h0), Ring.inverse_eq_inv',
-    numStandardYoungTableaux_transpose, ← pow_mul_hookProd_inv h0 μ]
+theorem qPlancherel_inv_transpose (hqq : q * q' = 1) (hq : ∀ k, 0 < k → IsUnit (qnum q k))
+    (hq' : ∀ k, 0 < k → IsUnit (qnum q' k)) (μ : YoungDiagram) :
+    qPlancherel q' μ.transpose = qPlancherel q μ := by
+  have hu : IsUnit q := isUnit_of_mul_eq_one _ _ hqq
+  rw [qPlancherel_eq hq', qPlancherel_eq hq, numStandardYoungTableaux_transpose]
   congr 1
-  rw [pow_add, inv_pow]
-  field_simp
+  refine (isUnit_hookProd hq μ).mul_right_cancel ?_
+  rw [mul_assoc (q ^ _), Ring.inverse_mul_cancel _ (isUnit_hookProd hq μ), mul_one,
+    ← pow_mul_hookProd_inv hqq μ, pow_add]
+  have e := Ring.inverse_mul_cancel _ (isUnit_hookProd hq' μ.transpose)
+  calc _ = q ^ nPart μ * (q * q') ^ nPart μ.transpose *
+        (Ring.inverse (hookProd q' μ.transpose) * hookProd q' μ.transpose) := by
+        rw [mul_pow]; ring
+    _ = q ^ nPart μ := by rw [hqq, e, one_pow, mul_one, mul_one]
 
-end Order
+end Ring
 
 /-- Conjugation of diagrams with `n` boxes. -/
 def levelTranspose (n : ℕ) : Level n ≃ Level n where
@@ -148,5 +149,16 @@ def levelTranspose (n : ℕ) : Level n ≃ Level n where
   invFun μ := ⟨μ.1.transpose, by rw [card_transpose, μ.2]⟩
   left_inv μ := Subtype.ext μ.1.transpose_transpose
   right_inv μ := Subtype.ext μ.1.transpose_transpose
+
+/-- A sum weighted by `M_{n,q}` is the sum weighted by `M_{n,q⁻¹}` over the conjugate diagrams. -/
+theorem sum_qPlancherel_transpose {R : Type*} [CommRing R] {q q' : R} (hqq : q * q' = 1)
+    (hq : ∀ k, 0 < k → IsUnit (qnum q k)) (hq' : ∀ k, 0 < k → IsUnit (qnum q' k))
+    {M : Type*} [AddCommMonoid M] {n : ℕ} (F : R → YoungDiagram → M) :
+    ∑ μ : Level n, F (qPlancherel q μ.1) μ.1.transpose =
+      ∑ μ : Level n, F (qPlancherel q' μ.1) μ.1 := by
+  rw [← (levelTranspose n).sum_comp fun μ : Level n => F (qPlancherel q' μ.1) μ.1]
+  refine sum_congr rfl fun μ _ => ?_
+  rw [← qPlancherel_inv_transpose hqq hq hq']
+  rfl
 
 end QOU.QPlancherelProcess

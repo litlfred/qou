@@ -31,20 +31,19 @@ variable {ι : Type*} [Fintype ι]
 noncomputable def eval (r : ℝ) (c : (ι → ℤ) →₀ ℂ) (x : ι → ℝ) : ℂ :=
   c.sum fun n a => a * Complex.exp ((∑ i, r * n i * x i : ℝ) * Complex.I)
 
-theorem mFourier_coe (n : ι → ℤ) (r : ℝ) (x : ι → ℝ) :
-    mFourier n (fun i => ((r * x i : ℝ) : UnitAddCircle)) =
-      Complex.exp ((∑ i, 2 * Real.pi * r * n i * x i : ℝ) * Complex.I) := by
-  simp only [mFourier, ContinuousMap.coe_mk, fourier_coe_apply]
-  rw [← Complex.exp_sum, Complex.ofReal_sum, Finset.sum_mul]
-  refine congrArg Complex.exp (Finset.sum_congr rfl fun i _ => ?_)
-  push_cast
-  ring
-
 /-- **Approximation on a compact set, with a global bound.** -/
 theorem exists_trigPoly_approx (f : BoundedContinuousFunction (ι → ℝ) ℝ) {K : Set (ι → ℝ)}
     (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
     ∃ (r : ℝ) (c : (ι → ℤ) →₀ ℂ), (∀ x ∈ K, ‖eval r c x - f x‖ ≤ ε) ∧
       ∀ x, ‖eval r c x‖ ≤ ‖f‖ + ε := by
+  have hF : ∀ (n : ι → ℤ) (r : ℝ) (x : ι → ℝ),
+      mFourier n (fun i => ((r * x i : ℝ) : UnitAddCircle)) =
+        Complex.exp ((∑ i, 2 * Real.pi * r * n i * x i : ℝ) * Complex.I) := fun n r x => by
+    simp only [mFourier, ContinuousMap.coe_mk, fourier_coe_apply]
+    rw [← Complex.exp_sum, Complex.ofReal_sum, Finset.sum_mul]
+    refine congrArg Complex.exp (Finset.sum_congr rfl fun i _ => ?_)
+    push_cast
+    ring
   obtain ⟨R, hR, hKR⟩ : ∃ R : ℝ, 0 < R ∧ ∀ x ∈ K, ‖x‖ ≤ R := by
     obtain ⟨R, hR⟩ := hK.isBounded.exists_norm_le
     exact ⟨max R 1, lt_max_of_lt_right one_pos, fun x hx => (hR x hx).trans (le_max_left _ _)⟩
@@ -81,7 +80,7 @@ theorem exists_trigPoly_approx (f : BoundedContinuousFunction (ι → ℝ) ℝ) 
       (c.sum fun i a => a • mFourier i : C(UnitAddTorus ι, ℂ)) (π' x) := fun x => by
     simp only [eval, Finsupp.sum, ContinuousMap.coe_sum, Finset.sum_apply, ContinuousMap.coe_smul,
       Pi.smul_apply, smul_eq_mul]
-    exact Finset.sum_congr rfl fun n _ => by rw [← mFourier_coe]
+    exact Finset.sum_congr rfl fun n _ => by rw [← hF]
   have hd : ∀ x, ‖eval (2 * Real.pi * s) c x - (h (π' x) : ℂ)‖ ≤ ε := fun x => by
     rw [hev]
     exact ((c.sum (fun i a => a • mFourier i) - H).norm_coe_le_norm (π' x)).trans hgH.le

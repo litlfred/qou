@@ -6,8 +6,8 @@ import MathlibExt.LRSymmetry.BenderKnuth
 /-!
 # Words of a given insertion shape, and the q-Plancherel measure
 
-Fix `0 < q < 1` in an ordered field and give the letter `i` the weight `(1 - q) qⁱ`. The words of
-length `n` over the letters `0, …, m-1` whose insertion tableau has shape `μ` have total weight at
+Fix `0 < q < 1` in an ordered commutative ring in which the q-integers are units, and give the
+letter `i` the weight `(1 - q) qⁱ`. The words of length `n` over the letters `0, …, m-1` whose insertion tableau has shape `μ` have total weight at
 most `M_{n,q}(μ)` (`sum_words_shape_le`).
 
 The proof bounds the words by pairs of tableaux (`Schensted.sum_words_le`), turns semistandard
@@ -76,29 +76,36 @@ theorem bsum_eq_zero {R : Type*} [CommRing R] {μ : YoungDiagram} {m : ℕ} (h :
   | zero => exact (T ⟨_, hm⟩).elim0
   | succ M => have := val_add_row_le T hT (M + 1) 0 hm; omega
 
-section Order
-
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K}
-
-omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- `∏ (1 - q^{h(□)}) = (1 - q)ⁿ ∏ {h(□)}_q`. -/
-theorem prod_one_sub_hook (q : K) (μ : YoungDiagram) :
+theorem prod_one_sub_hook {R : Type*} [CommRing R] (q : R) (μ : YoungDiagram) :
     ∏ c ∈ μ.cells, (1 - q ^ hook μ c) = (1 - q) ^ μ.cells.card * hookProd q μ := by
   rw [hookProd, ← prod_const, ← prod_mul_distrib]
   refine prod_congr rfl fun c hc => ?_
   rw [show c = (c.1, c.2) from rfl, QOU.SchurWeyl.hookLength_eq_hook hc, qnum, mul_neg_geom_sum]
 
+section Order
+
+variable {A : Type*} [CommRing A] [LinearOrder A] [IsStrictOrderedRing A] {q : A}
+
+theorem inverse_hookProd_pos (h0 : 0 < q) (hq : ∀ k, 0 < k → IsUnit (qnum q k))
+    (μ : YoungDiagram) : 0 < Ring.inverse (hookProd q μ) := by
+  have h := Ring.mul_inverse_cancel _ (isUnit_hookProd hq μ)
+  exact pos_of_mul_pos_right (h ▸ one_pos) (hookProd_pos h0 μ).le
+
+theorem qPlancherel_nonneg (h0 : 0 < q) (hq : ∀ k, 0 < k → IsUnit (qnum q k))
+    (μ : YoungDiagram) : 0 ≤ qPlancherel q μ := by
+  rw [qPlancherel_eq hq]
+  exact mul_nonneg (mul_pos (pow_pos h0 _) (inverse_hookProd_pos h0 hq μ)).le (Nat.cast_nonneg _)
+
 /-- The tableaux with entries below `m`, weighted by `q` to the sum of the entries. -/
-theorem bsum_le (h0 : 0 < q) (h1 : q < 1) (μ : YoungDiagram) (m : ℕ) :
-    (1 - q) ^ μ.cells.card * bsum μ m (fun i => q ^ (i : ℕ)) ≤ q ^ nPart μ * (hookProd q μ)⁻¹ := by
-  have hH := hookProd_pos h0 μ
+theorem bsum_mul_hookProd_le (h0 : 0 < q) (h1 : q < 1) (μ : YoungDiagram) (m : ℕ) :
+    (1 - q) ^ μ.cells.card * bsum μ m (fun i => q ^ (i : ℕ)) * hookProd q μ ≤ q ^ nPart μ := by
   rcases lt_or_ge m (μ.colLen 0) with h | h
-  · rw [bsum_eq_zero h, mul_zero]
-    exact mul_nonneg (pow_nonneg h0.le _) (inv_nonneg.mpr hH.le)
+  · rw [bsum_eq_zero h, mul_zero, zero_mul]
+    exact pow_nonneg h0.le _
   · have key := hook_mul_bsum_principal q h0.ne'
       (fun k hk => (sub_pos.mpr (pow_lt_one₀ h0.le h1 hk.ne')).ne') m μ h
     rw [prod_one_sub_hook, eExp_eq_nPart m μ h] at key
-    rw [← div_eq_mul_inv, le_div_iff₀ hH]
     calc (1 - q) ^ μ.cells.card * bsum μ m (fun i => q ^ (i : ℕ)) * hookProd q μ
         = q ^ nPart μ * ∏ i ∈ range m, ∏ t ∈ range (μ.rowLen i), (1 - q ^ (m - i + t)) := by
           rw [← key]; ring
@@ -112,23 +119,24 @@ theorem bsum_le (h0 : 0 < q) (h1 : q < 1) (μ : YoungDiagram) (m : ℕ) :
       _ = q ^ nPart μ := mul_one _
 
 /-- **Words of insertion shape `μ` weigh at most `M_{n,q}(μ)`.** -/
--- Ref: [feray-meliot2012] Definition 1.1
-theorem sum_words_shape_le (h0 : 0 < q) (h1 : q < 1) {n : ℕ} (m : ℕ) (μ : Level n) :
+-- Ref: [feray-meliot2012] Definition 1
+theorem sum_words_shape_le (h0 : 0 < q) (h1 : q < 1) (hq : ∀ k, 0 < k → IsUnit (qnum q k))
+    {n : ℕ} (m : ℕ) (μ : Level n) :
     ∑ w : {w : Fin n → Fin m // pShape (letters w) = μ.1}, ∏ i, (1 - q) * q ^ (w.1 i : ℕ) ≤
       qPlancherel q μ.1 := by
-  have hq : ∀ k, 0 < k → IsUnit (qnum q k) := fun k hk => (qnum_pos h0 hk).ne'.isUnit
   have hx : ∀ i : Fin m, 0 ≤ q ^ (i : ℕ) := fun i => pow_nonneg h0.le _
   have h2 := sum_words_le (n := n) (μ := μ.1) hx
   rw [ssyt_sum_eq_bsum μ.1 m fun i : Fin m => q ^ (i : ℕ)] at h2
-  have h3 : (0 : K) ≤ (1 - q) ^ n := pow_nonneg (sub_nonneg.mpr h1.le) _
+  have h3 : (0 : A) ≤ (1 - q) ^ n := pow_nonneg (sub_nonneg.mpr h1.le) _
   simp only [prod_mul_distrib, prod_const, card_univ, Fintype.card_fin]
-  rw [← mul_sum, qPlancherel_eq hq, Ring.inverse_eq_inv']
+  rw [← mul_sum, qPlancherel_eq hq]
   refine (mul_le_mul_of_nonneg_left h2 h3).trans ?_
-  have h4 := bsum_le h0 h1 μ.1 m
-  rw [μ.2] at h4
+  have hi := inverse_hookProd_pos h0 hq μ.1
+  have h4 := mul_le_mul_of_nonneg_right (bsum_mul_hookProd_le h0 h1 μ.1 m) hi.le
+  rw [μ.2, mul_assoc, Ring.mul_inverse_cancel _ (isUnit_hookProd hq μ.1), mul_one] at h4
   calc (1 - q) ^ n * (numStandardYoungTableaux μ.1 * bsum μ.1 m fun i => q ^ (i : ℕ))
       = numStandardYoungTableaux μ.1 * ((1 - q) ^ n * bsum μ.1 m fun i => q ^ (i : ℕ)) := by ring
-    _ ≤ numStandardYoungTableaux μ.1 * (q ^ nPart μ.1 * (hookProd q μ.1)⁻¹) :=
+    _ ≤ numStandardYoungTableaux μ.1 * (q ^ nPart μ.1 * Ring.inverse (hookProd q μ.1)) :=
         mul_le_mul_of_nonneg_left h4 (Nat.cast_nonneg _)
     _ = _ := mul_comm _ _
 

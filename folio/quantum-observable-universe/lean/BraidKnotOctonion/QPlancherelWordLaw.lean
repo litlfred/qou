@@ -72,7 +72,7 @@ end Ring
 
 section Order
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K}
+variable {A : Type*} [CommRing A] [LinearOrder A] [IsStrictOrderedRing A] {q : A}
 
 theorem letterWeight_nonneg (h0 : 0 < q) (h1 : q < 1) (a : ℕ) : 0 ≤ letterWeight q a :=
   mul_nonneg (sub_nonneg.mpr h1.le) (pow_nonneg h0.le _)
@@ -85,22 +85,23 @@ theorem sum_letterWeight_le (h0 : 0 < q) (m : ℕ) : ∑ a : Fin m, letterWeight
   exact sub_le_self _ (pow_nonneg h0.le _)
 
 /-- Words of insertion shape `μ` weigh at most `M_{n,q}(μ)`. -/
-theorem wordMass_le (h0 : 0 < q) (h1 : q < 1) (m : ℕ) {n : ℕ} (μ : Level n) :
+theorem wordMass_le (h0 : 0 < q) (h1 : q < 1) (hq : ∀ k, 0 < k → IsUnit (qnum q k)) (m : ℕ)
+    {n : ℕ} (μ : Level n) :
     wordMass q m μ ≤ qPlancherel q μ.1 := by
-  refine le_trans (le_of_eq ?_) (sum_words_shape_le h0 h1 m μ)
+  refine le_trans (le_of_eq ?_) (sum_words_shape_le h0 h1 hq m μ)
   rw [wordMass]
   refine sum_subtype _ (fun w => ?_) _
   rw [mem_filter, and_iff_right (mem_univ _), wordShape, Subtype.ext_iff]
 
 /-- **The words miss at most `1 - (1 - q^m)ⁿ` of the q-Plancherel weight of a diagram.** -/
--- Ref: [feray-meliot2012] Definition 1.1
-theorem qPlancherel_sub_wordMass_le (h0 : 0 < q) (h1 : q < 1) (m : ℕ) {n : ℕ} (μ : Level n) :
+-- Ref: [feray-meliot2012] Definition 1
+theorem qPlancherel_sub_wordMass_le (h0 : 0 < q) (h1 : q < 1)
+    (hq : ∀ k, 0 < k → IsUnit (qnum q k)) (m : ℕ) {n : ℕ} (μ : Level n) :
     qPlancherel q μ.1 - wordMass q m μ ≤ 1 - (1 - q ^ m) ^ n := by
-  have hq : ∀ k, 0 < k → IsUnit (qnum q k) := fun k hk => (qnum_pos h0 hk).ne'.isUnit
   have ht : ∑ μ : Level n, qPlancherel q μ.1 = 1 := (feray_meliot_proposition_2_1 hq n).2.2
   rw [← sum_wordMass q n m, ← ht, ← sum_sub_distrib]
   exact single_le_sum (f := fun μ : Level n => qPlancherel q μ.1 - wordMass q m μ)
-    (fun μ _ => sub_nonneg.mpr (wordMass_le h0 h1 m μ)) (mem_univ μ)
+    (fun μ _ => sub_nonneg.mpr (wordMass_le h0 h1 hq m μ)) (mem_univ μ)
 
 end Order
 

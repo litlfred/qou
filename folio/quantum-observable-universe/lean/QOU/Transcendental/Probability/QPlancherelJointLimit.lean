@@ -1,5 +1,7 @@
-import QOU.Transcendental.MathlibExt.LevyContinuity.Multivariate
+import QOU.Transcendental.MathlibExt.LevyContinuity
+import QOU.Transcendental.Probability.QPlancherelCharFun
 import QOU.Transcendental.Probability.QPlancherelGaussianVector
+import QOU.Transcendental.Probability.QPlancherelJointLaw
 
 /-!
 # Second order asymptotics of the q-Plancherel measure
@@ -20,34 +22,6 @@ set_option autoImplicit false
 open Finset Filter Topology MeasureTheory QOU.Mathlib
 
 namespace QOU.QPlancherelProcess
-
-/-- The vector `((λᵢ - n pᵢ) / √n)_{i < k}`. -/
-noncomputable def rowVector (q : ℝ) (k : ℕ) {n : ℕ} (μ : Level n) (i : Fin k) : ℝ :=
-  ((μ.1.rowLen i : ℝ) - n * ((1 - q) * q ^ (i : ℕ))) / √n
-
-/-- The law of `((λᵢ - n pᵢ) / √n)_{i < k}` under the q-Plancherel measure. -/
-noncomputable def jointLaw {q : ℝ} (h0 : 0 < q) (k n : ℕ) : ProbabilityMeasure (Fin k → ℝ) :=
-  ⟨∑ μ : Level n, ENNReal.ofReal (qPlancherel q μ.1) • Measure.dirac (rowVector q k μ), by
-    constructor
-    simp only [Measure.finset_sum_apply, Measure.smul_apply, measure_univ, smul_eq_mul, mul_one]
-    rw [← ENNReal.ofReal_sum_of_nonneg fun μ _ => qPlancherel_nonneg h0 μ, sum_qPlancherel h0,
-      ENNReal.ofReal_one]⟩
-
-theorem sum_mul_rowVector (q : ℝ) {k n : ℕ} (t : Fin k → ℝ) (μ : Level n) :
-    ∑ i, t i * rowVector q k μ i = rowDev q k (extend t) μ / √n := by
-  rw [rowDev, ← Fin.sum_univ_eq_sum_range fun i =>
-    extend t i * ((μ.1.rowLen i : ℝ) - n * letterWeight q i), sum_div]
-  exact sum_congr rfl fun i _ => by rw [extend_coe, rowVector, letterWeight, mul_div_assoc]
-
-theorem integral_exp_jointLaw {q : ℝ} (h0 : 0 < q) {k : ℕ} (n : ℕ) (t : Fin k → ℝ) :
-    ∫ y, Complex.exp ((∑ i, t i * y i : ℝ) * Complex.I) ∂(jointLaw h0 k n : Measure (Fin k → ℝ)) =
-      ∑ μ : Level n, qPlancherel q μ.1 •
-        Complex.exp ((rowDev q k (extend t) μ / √n : ℝ) * Complex.I) := by
-  rw [jointLaw, ProbabilityMeasure.coe_mk, integral_finset_sum_measure fun μ _ =>
-    (integrable_dirac (by finiteness)).smul_measure ENNReal.ofReal_ne_top]
-  refine sum_congr rfl fun μ _ => ?_
-  rw [integral_smul_measure, integral_dirac, ENNReal.toReal_ofReal (qPlancherel_nonneg h0 μ),
-    sum_mul_rowVector]
 
 /-- **Second order asymptotics of the q-Plancherel measure**: the rescaled rows converge jointly in
 law to a Gaussian vector. -/
