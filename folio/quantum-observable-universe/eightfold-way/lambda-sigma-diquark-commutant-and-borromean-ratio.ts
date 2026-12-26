@@ -10,6 +10,6 @@ export default proposition({
   cites: ["jimbo1986"],
   tags: ["eightfold-way", "baryon", "hecke-algebra", "lambda-sigma"],
   authorNotes: [
-    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-8imb cluster 1). Covers LambdaSigmaTwoChannelBracketAndUSpinSynthesis (sections 1 and 2). Inputs flagged: the 2×2 model of σ₁ and V on S^(2,1) is the one of prf:baryon-octet-decomposition; the two-channel operator ασ₁ + βV³ has free coefficients α, β; no identification of a trace with a mass. Sorry-free; CommRing, with LinearOrder and IsStrictOrderedRing for positivity." },
+    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-8imb cluster 1). Covers LambdaSigmaTwoChannelBracketAndUSpinSynthesis (sections 1 and 2). Inputs flagged: the 2×2 model of σ₁ and V on S^(2,1) is an explicit upper-triangular model (HyperbolicMesonClaspAndDiquarkSplit.op21Sigma0), not the diagonal basis of prf:baryon-octet-decomposition; the commutant iff and the unique coordinates need u·[2]_q = 1, without it only the cleared forward direction is proved; the two-channel operator ασ₁ + βV³ has free coefficients α, β; no identification of a trace with a mass. Sorry-free; CommRing, with LinearOrder and IsStrictOrderedRing for positivity." },
   ],
 });
