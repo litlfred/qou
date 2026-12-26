@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:27Z
-updated_at: 2026-12-26T13:53:17Z
+updated_at: 2026-12-26T14:45:00Z
 parent: qou-qm2d
 ---
 
@@ -22,3 +22,8 @@ Branch claude/nuclear-kg-backfill-np-2026-12-26: 8 results in a new section of n
 - Left open: QOU.Nuclear.NucleonSplitSingleElement. Its linear-map theorem (the neutron is lighter) uses the label from before the 2026-12-05 ruling (up quark on K = q). Restate it for the down quark on K = q before it gets a block.
 - prop:colour-factor-nucleon-blind, item 3, still has K = q on the proton. The ruling of 2026-12-18 puts the down quark on K = q everywhere, so p and n should be exchanged there (the conclusion does not change).
 - Next: NucleonBlockBranching / NucleonBlockSpecht / NucleonSpectralVariety, then the neutron beta-cell modules (Neutron*).
+
+## 2026-12-26T14:45Z — neutron beta-decay cluster, and the owner ruling on small files
+PR 19980 (branch claude/nuclear-kg-backfill-beta-2026-12-26): 2 results, 11 exploratory Neutron* modules labelled as working notes, 3 helper labels. PRs open so far: 19958 (alpha), 19973 (neutron-proton split), 19980.
+- Owner card 2026-12-26 14:27Z, "Write only the real results": a small exploratory Lean file gets no result in the paper. Label it `internal` with a reason. This applies to every nuclear cluster.
+- A second text on the old quark label: def:decay-functional-weight-trace (proton on K = q). An owner card is open for it and for prop:colour-factor-nucleon-blind.
