@@ -377,6 +377,12 @@ theorem exists_add_turns (h : G.WellFormed) (he : ∀ φ : Flag n, φ.2.1 ≠ φ
     exact AddSubgroup.subset_closure (.inr ⟨_, _, loop_isClosedCurve h β hd hpm,
       fun j => by rw [loop, loop, segOf_turn, segOf_turn], rfl⟩)
 
+/-- **Finitely many of the curves that span are enough.** -/
+theorem Spans.exists_finite {T : Set ((ℕ → Seg n) × ℕ)} (hT : Spans G T) : ∃ S ⊆ T, S.Finite ∧ Spans G S := by
+  obtain ⟨S, hS, hSf, hSc⟩ := Set.exists_subset_image_finite_and.1
+    (AddSubgroup.exists_finite_closure_eq ((fun c : (ℕ → Seg n) × ℕ => crossings c.1 c.2) '' T))
+  exact ⟨S, hS, hSf, fun s N hs => hSc ▸ hT s N hs⟩
+
 /-- **Curves with holonomy zero that span.** If the holonomy of every closed curve is a multiple of `2 ω`, finitely many
 closed curves with holonomy zero span the homology of the links. -/
 theorem exists_spans_holonomy_eq_zero (h : G.WellFormed)
@@ -401,9 +407,7 @@ theorem exists_spans_holonomy_eq_zero (h : G.WellFormed)
       (AddSubgroup.subset_closure (Set.mem_image_of_mem (fun c : (ℕ → Seg n) × ℕ => crossings c.1 c.2)
         (show (s', N') ∈ T from ⟨hs', e1⟩)))) (AddSubgroup.mem_sup_right e2)
     rwa [sub_sub_cancel] at h1
-  -- finitely many of these curves are enough
-  obtain ⟨S, hS, hSf, hSc⟩ := Set.exists_subset_image_finite_and.1
-    (AddSubgroup.exists_finite_closure_eq ((fun c : (ℕ → Seg n) × ℕ => crossings c.1 c.2) '' T))
-  exact ⟨S, hSf, fun c hc => hS hc, fun s N hs => hSc ▸ hT s N hs⟩
+  obtain ⟨S, hS, hSf, hSs⟩ := hT.exists_finite
+  exact ⟨S, hSf, fun c hc => hS hc, hSs⟩
 
 end QOU.Core.AngledGluing

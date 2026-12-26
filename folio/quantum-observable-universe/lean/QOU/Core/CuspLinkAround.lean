@@ -47,6 +47,14 @@ theorem four_faces : ∀ v k f : Fin 4, k ≠ v → f ≠ v → f = k ∨ f = ro
 
 variable (W : Fin n × Fin 4 → ℂ × ℂ) (g₀ : SL2C)
 
+/-- The weights of the centre of a link triangle. -/
+theorem exists_weight_pos (m : Fin 4) : ∃ w : Fin 4 → ℝ, IsWeight m w ∧ ∀ k, k ≠ m → 0 < w k := by
+  refine ⟨fun k => if k = m then 0 else 1 / 3, ⟨fun k => ?_, if_pos rfl, ?_⟩, fun k hk => ?_⟩
+  · dsimp only; split_ifs <;> norm_num
+  · rw [Fin.sum_univ_four]
+    fin_cases m <;> norm_num [Fin.ext_iff]
+  · dsimp only; rw [if_neg hk]; norm_num
+
 /-- **Two tiles of the same corner with the same vertices are equal.** -/
 theorem eq_of_linkVertex_eq (hwf : G.WellFormed) (hpp : ∀ i k, pair (G.partner i k).1 (G.partner i k).2 = (pair i k)⁻¹)
     (hpv : ∀ i k x, x ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (pair i k) (W (i, x)) =
@@ -55,13 +63,7 @@ theorem eq_of_linkVertex_eq (hwf : G.WellFormed) (hpp : ∀ i k, pair (G.partner
     (hinj : ∀ (z : ℂ) (j j' : LinkIdx G pair c₀), z ∈ linkTile W g₀ j → z ∈ linkTile W g₀ j' → linkRel W g₀ z j j')
     {j j' : LinkIdx G pair c₀} (hc : j'.1.1 = j.1.1)
     (h : ∀ k, k ≠ j.1.1.2 → linkVertex W g₀ j' k = linkVertex W g₀ j k) : j' = j := by
-  obtain ⟨w, hw, hwp⟩ : ∃ w : Fin 4 → ℝ, IsWeight j.1.1.2 w ∧ ∀ k, k ≠ j.1.1.2 → 0 < w k := by
-    refine ⟨fun k => if k = j.1.1.2 then 0 else 1 / 3, ⟨fun k => ?_, if_pos rfl, ?_⟩, fun k hk => ?_⟩
-    · dsimp only; split_ifs <;> norm_num
-    · generalize j.1.1.2 = v
-      rw [Fin.sum_univ_four]
-      fin_cases v <;> norm_num [Fin.ext_iff]
-    · dsimp only; rw [if_neg hk]; norm_num
+  obtain ⟨w, hw, hwp⟩ := exists_weight_pos j.1.1.2
   have hw' : IsWeight j'.1.1.2 w := by rw [hc]; exact hw
   have e2 : linkPoint W g₀ j' w = linkPoint W g₀ j w := Finset.sum_congr rfl fun k _ => by
     obtain rfl | hk := eq_or_ne k j.1.1.2
