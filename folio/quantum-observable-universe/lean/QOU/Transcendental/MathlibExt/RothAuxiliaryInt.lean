@@ -89,7 +89,7 @@ theorem exists_auxiliary_polynomial_int (r : Fin m → ℕ) (α : Fin m → 𝓞
     ∃ P : MvPolynomial (Fin m) ℤ, P ≠ 0 ∧ (∀ h, degreeOf h P ≤ r h) ∧
       ((μ : ℚ) : WithTop ℚ)
         ≤ index r (fun h => (algebraMap (𝓞 K) K) (α h)) (map (algebraMap ℤ K) P) ∧
-      ∀ n, |((coeff n P : ℤ) : ℝ)| ≤ siegelHeight r α μ := by
+      ∀ n, |((P.coeff n : ℤ) : ℝ)| ≤ siegelHeight r α μ := by
   obtain ⟨t, ht0, hteq, htnorm⟩ :=
     Int.Matrix.exists_ne_zero_int_vec_norm_le (auxMatrixInt r α μ) hcount hpos
   set c : (Fin m →₀ ℕ) → ℤ := fun n => if h : n ∈ idxBoxF r then t ⟨n, h⟩ else 0 with hc

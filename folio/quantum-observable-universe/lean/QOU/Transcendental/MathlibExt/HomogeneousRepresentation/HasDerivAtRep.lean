@@ -56,7 +56,7 @@ theorem hasDerivAt_rep [CompleteSpace E] [IsFiniteMeasure ν] [ν.InnerRegularCo
       rep G E ν p (c b) (hF.toLp F) - rep G E ν p (c a) (hF.toLp F) := by
     have hi : Integrable (fun s => (1 : ℝ) • rep G E ν p (c s) (hF'.toLp F'))
         (volume.restrict (Ioc a b)) := by
-      simpa only [one_smul] using (hcont.integrableOn_Icc (a := a) (b := b)).mono_set Ioc_subset_Icc_self
+      simpa only [one_smul] using ((hcont.integrableOn_Icc (a := a) (b := b)).mono_set Ioc_subset_Icc_self).integrable
     have h₁ := integral_smul_rep_ae_eq hc.measurable (integrable_const (1 : ℝ)) (hF'.toLp F') hi
     simp only [one_smul] at h₁
     rw [intervalIntegral.integral_of_le hab]

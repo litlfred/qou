@@ -17,7 +17,7 @@ Archimedean step: T3 exists_reeb_machine
 
 set_option autoImplicit false
 
-open Set Turing
+open Set Turing StateTransition
 
 noncomputable section
 
@@ -34,7 +34,7 @@ theorem exists_reeb_machine {C A : Type*} [Finite C] [Finite A] {κ : C → ℕ}
       ∀ (x : C × (ℤ → A)) (φ : ℝ → E), φ 0 = base N (pt κ d m x) → (∀ t, HasDerivAt φ (K.R (φ t)) t) →
         (∀ x', stepOf r x = some x' → ∃ T, 0 < T ∧ φ T = base N (pt κ d m x') ∧
           ∀ t ∈ Ioo 0 T, φ t ∉ disc) ∧
-        ((∃ t, 0 ≤ t ∧ φ t ∈ U) ↔ (Turing.eval (stepOf r) x).Dom) := by
+        ((∃ t, 0 ≤ t ∧ φ t ∈ U) ↔ (StateTransition.eval (stepOf r) x).Dom) := by
   obtain ⟨M, L, O, hL, hO, hM, hOx, hstep⟩ := exists_flows hκ hdi hd hr
   obtain ⟨N, K, hN, hb, H⟩ := exists_reeb L hL M
   refine ⟨N, K, window N O, hN, isOpen_window N hO, fun x => hb _ (hM x), fun x φ h0 hφ => ?_⟩

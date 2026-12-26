@@ -448,7 +448,7 @@ theorem asymptotic_linking (hF : Integrable Q.pair (μ.prod μ)) :
     have hsum := hb.add hlim
     rw [add_zero] at hsum
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hsum
-      (Eventually.of_forall fun _ => zero_le _) ?_
+      (Eventually.of_forall fun _ => zero_le) ?_
     filter_upwards [hpos] with T hT
     refine (n1_triangle (h := Q.mean T.1 T.2) (hLi T hT).1 (hAi T hT).1).trans ?_
     exact add_le_add (Q.n1_linking_sub_le P hF hMt hM hT.1 hT.2) le_rfl

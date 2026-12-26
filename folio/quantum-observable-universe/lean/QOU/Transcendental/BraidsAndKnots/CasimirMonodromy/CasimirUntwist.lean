@@ -41,7 +41,7 @@ theorem casimir_untwist (hx : GLRelations x) (κ : ℂ) :
   let D0 := D.addWeights (titsResidues_weights hx (expRootUnits hx))
   have hw : D.Weights fun a => x a a := by
     have h := titsResidues_weights hx (expRootUnits hx)
-    exact ⟨fun a b => by simpa using (h.comm a b).neg_left.neg_right, fun c a b => by simpa using (h.res c a b).neg_left,
+    exact ⟨fun a b => by simpa using (h.comm a b).neg_left.neg_right, fun c a b => by simpa [D, casimirBraided] using (h.res c a b).neg_left,
       fun j a => by have := h.carries j a; rwa [mul_neg, neg_mul, neg_inj] at this⟩
   have hw0 : D0.Weights fun a => x a a :=
     ⟨hw.comm, fun c a b => (hw.res c a b).add_right ((hw.comm c a).neg_right.add_right (hw.comm c b).neg_right), hw.carries⟩

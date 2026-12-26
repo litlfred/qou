@@ -37,7 +37,7 @@ theorem kauffman_fusion {R : Type u} [CommRing R] {C : Type u₁} [Category.{v�
       (∀ f g : X ⊗ X ⟶ X ⊗ X, F.map f = F.map g → f = g) →
       (∀ f : X ⊗ X ⟶ X ⊗ X, ∃! p : R × R, f = p.1 • 𝟙 _ + p.2 • (ev ≫ coev)) ∧
       (IsUnit δ → coev ≫ ev = δ • 𝟙 (𝟙_ C) →
-        ∃ φ : End (X ⊗ X) ≃ₐ[R] R × R, φ (ev ≫ coev : X ⊗ X ⟶ X ⊗ X) = (δ, 0)) := by
+        ∃ φ : End (X ⊗ X) ≃ₐ[R] R × R, φ (End.of (ev ≫ coev : X ⊗ X ⟶ X ⊗ X)) = (δ, 0)) := by
   refine ⟨existsUnique_fibreEnd_eq F X b coev ev h hc hδ h4, fun hF =>
     ⟨existsUnique_eq_smul_add_cupCap F X b coev ev h hc hδ h4 hF, ?_⟩⟩
   rintro ⟨d, rfl⟩ hd

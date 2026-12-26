@@ -80,7 +80,7 @@ theorem Corner.val_injective : Function.Injective (Corner.val (k := k) hε) :=
 theorem Corner.val_mul_self (x : Corner k hε) : Corner.val hε x * ε = Corner.val hε x := x.2.2
 
 /-- The elements that commute with `ε` map to the corner, by `x ↦ ε * x`. -/
-def toCorner : Subalgebra.centralizer k {ε} →ₐ[k] Corner k hε :=
+noncomputable def toCorner : Subalgebra.centralizer k {ε} →ₐ[k] Corner k hε :=
   AlgHom.ofLinearMap
     { toFun := fun x => ⟨ε * x, by rw [← mul_assoc, hε], by
         rw [mul_assoc, ← (Subalgebra.mem_centralizer_iff k).1 x.2 ε rfl, ← mul_assoc, hε]⟩

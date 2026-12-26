@@ -53,7 +53,7 @@ theorem ae_exists_level (hf : ∀ e b, Measurable (f e b)) (hi : ∀ e b, Integr
         ((∫ z, truncError f K z ∂(Measure.pi fun _ : Edge I => ν)) / δ)) atTop (𝓝 0) := by
       have := ENNReal.tendsto_ofReal (hlim.div_const δ)
       rwa [zero_div, ENNReal.ofReal_zero] at this
-    refine le_antisymm (ge_of_tendsto hl ?_) (zero_le _)
+    refine le_antisymm (ge_of_tendsto hl ?_) (zero_le)
     filter_upwards [hlim.eventually (eventually_le_nhds hδ)] with K hK
     exact (measure_mono (fun y (hy : y ∈ B) => (show ∀ K : ℕ, ∫ z, truncError f K z ∂(Measure.pi fun _ : Edge I => ν) ≤ δ →
       y ∈ ⋃ M, A K M from hy) K hK)).trans (hA K)

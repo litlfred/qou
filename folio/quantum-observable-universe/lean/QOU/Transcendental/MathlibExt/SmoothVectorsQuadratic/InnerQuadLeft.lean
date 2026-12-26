@@ -21,8 +21,6 @@ theorem inner_quad_left (hπ : ∀ g v w, ⟪π g v, π g w⟫_ℝ = ⟪v, w⟫_
     (v w : smoothVectors π) : ⟪(quad π t v : H), w⟫_ℝ =
       ⟪(v : H), quad π (TensorProduct.comm ℝ A A t) w⟫_ℝ := by
   induction t with
-  | zero => simp only [map_zero, LinearMap.zero_apply, Submodule.coe_zero, inner_zero_left,
-      inner_zero_right]
   | tmul x y =>
     rw [TensorProduct.comm_tmul, quad_tmul, quad_tmul, inner_lieHom_left hπ,
       inner_lieHom_left hπ, neg_neg]

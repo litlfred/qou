@@ -102,7 +102,7 @@ theorem BraidSkein.eq_zero_of_increasing : ∀ {m : ℕ} {g : Braid m → R}, Br
           simpa only [_root_.map_mul, _root_.map_inv, stab_σ, mul_assoc] using this)
         (fun i hi u => by
           have hcomm : QOU.LinkCarrier.stab m (σ i) * σlast m = σlast m * QOU.LinkCarrier.stab m (σ i) := by
-            rw [stab_σ, σlast]; exact σ_comm _ _ (by simpa using hi)
+            rw [stab_σ, σlast]; exact σ_comm _ _ (by simp at hi ⊢; omega)
           simp only [_root_.map_mul]
           rw [mul_assoc, hs, mul_assoc, ← hcomm, mul_assoc]) fun k w hw => h0 (k + 1) _ hw.top
     rw [← hh.act b]

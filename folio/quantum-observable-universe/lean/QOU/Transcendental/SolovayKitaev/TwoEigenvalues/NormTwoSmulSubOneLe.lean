@@ -24,6 +24,6 @@ theorem norm_two_smul_sub_one_le {P : 𝓡} (hP : P * P = P) (hs : star P = P) :
     module
   have hst : star ((2 : ℂ) • P - 1) = (2 : ℂ) • P - 1 := by
     rw [star_sub, star_smul, hs, star_one]; simp
-  exact (CStarRing.norm_of_mem_unitary (unitary.mem_iff.2 ⟨by rw [hst, h], by rw [hst, h]⟩)).le
+  exact (CStarRing.norm_of_mem_unitary (Unitary.mem_iff.2 ⟨by rw [hst, h], by rw [hst, h]⟩)).le
 
 end QOU.InformationTheory

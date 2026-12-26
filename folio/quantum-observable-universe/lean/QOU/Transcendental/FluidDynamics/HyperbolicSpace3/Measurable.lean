@@ -41,7 +41,7 @@ instance : hyperbolicSpace.IsMeasurable := by
     have ha' : Measurable fun p : (H3 × H3) × T3 => axis p.1.1 p.1.2 := ha.comp measurable_fst
     have hf : Measurable fun p : (H3 × H3) × T3 => H3.flip p.2 := by
       unfold H3.flip
-      exact ((measurable_const.mul (measurable_const.inner measurable_snd)).smul
+      exact ((measurable_const.mul (measurable_const.inner (𝕜 := ℝ) measurable_snd)).smul
         measurable_const).sub measurable_snd
     exact (((measurable_const.mul (ha'.inner hf)).div (ha'.norm.pow_const 2)).smul ha').sub hf
   · change Measurable fun p : H3 × H3 => H3.gradDist p.1 p.2

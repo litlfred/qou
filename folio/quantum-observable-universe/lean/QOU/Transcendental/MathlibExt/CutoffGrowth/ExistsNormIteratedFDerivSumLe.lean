@@ -29,7 +29,7 @@ theorem exists_norm_iteratedFDeriv_sum_le {ι : Type*} (T : Finset ι) {u : ι �
     (f := fun i => u i x) (u := T)
     fun i hi => ((hu i hi x).of_le (by exact_mod_cast le_top)).contDiffWithinAt
   simp only [iteratedFDerivWithin_univ] at h
-  rw [h, Finset.sum_mul]
+  rw [← Finset.sum_fn, h, Finset.sum_mul]
   exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun i hi => hC i hi j x)
 
 end Composition

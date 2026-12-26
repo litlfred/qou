@@ -31,7 +31,7 @@ include hΦ
 
 lemma continuousOn_dpull : ContinuousOn (fun q : L × L × L × L => dpull Φ q.1 q.2.1 q.2.2.1 q.2.2.2) {q | Φ q.1 ≠ 0} := by
   have c0 : Continuous fun q : L × L × L × L => Φ q.1 := hΦ.continuous.comp continuous_fst
-  have c1 : Continuous (fderiv ℝ Φ) := hΦ.continuous_fderiv one_le_two
+  have c1 : Continuous (fderiv ℝ Φ) := hΦ.continuous_fderiv two_ne_zero
   have c2 : Continuous (fderiv ℝ (fderiv ℝ Φ)) := (hΦ.fderiv_right (m := 1) le_rfl).continuous_fderiv one_ne_zero
   have d1 : ∀ {f : L × L × L × L → L}, Continuous f → Continuous fun q : L × L × L × L => fderiv ℝ Φ q.1 (f q) := fun hf =>
     (c1.comp continuous_fst).clm_apply hf

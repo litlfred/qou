@@ -20,7 +20,7 @@ theorem hasDerivAt_branch {z₀ c z : ℂ} (h0 : z₀ ≠ 0) (hz : z / z₀ ∈ 
     simp at hz
   have h := (((hasDerivAt_id z).div_const z₀).clog hz).add_const c
   convert h using 1
-  simp only [id]
-  field_simp
+  all_goals (try simp only [id_eq, id])
+  all_goals field_simp
 
 end ExtendedBloch

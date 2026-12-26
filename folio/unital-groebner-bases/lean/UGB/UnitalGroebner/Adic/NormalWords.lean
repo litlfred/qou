@@ -251,7 +251,7 @@ theorem span_eq_top_of_subsingleton [Subsingleton R₀] (D : HAdicData h ρ π b
 theorem subsingleton_mod_top {N : Type*} [AddCommGroup N] [Module R N] {J : Ideal R}
     (hJ : J = ⊤) : Subsingleton (N ⧸ (J • ⊤ : Submodule R N)) := by
   rw [hJ, Submodule.top_smul]
-  exact (Submodule.Quotient.subsingleton_iff _).mpr fun _ => Submodule.mem_top
+  exact Submodule.Quotient.subsingleton_iff.mpr rfl
 
 /-- The degenerate case `R₀ = 0` (`h` a unit): reduction modulo `h` kills everything, so every
 map is bijective modulo `h`. -/
@@ -307,7 +307,7 @@ theorem adicCompletion_free_noTorsion {N : Type*} (hreg : ∀ r : R, h * r = 0 �
   have h1 : h • z ∈ ((Ideal.span {h}) ^ (n + 1) • ⊤ : Submodule R (N →₀ R)) := by
     rw [← Submodule.Quotient.mk_eq_zero, Submodule.Quotient.mk_smul, hz]
     have := congrArg (fun y : AdicCompletion (Ideal.span {h}) (N →₀ R) => y.val (n + 1)) hx
-    simpa using this
+    simpa [AdicCompletion.val_smul_apply] using this
   obtain ⟨w, hw⟩ := (mem_span_singleton_pow_smul_top h (n + 1) _).mp h1
   have hzw : z = h ^ n • w := by
     ext k

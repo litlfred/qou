@@ -26,8 +26,8 @@ lemma lkConeV_update_inr (c : Idx P.n Q.n → E3) (a : Fin (Q.n + 1)) (z : E3) :
     show (⟨Q.n, Q.two_le, _⟩ : Polygon ℝ E3) = ⟨Q.n, Q.two_le, _⟩
     congr 1; funext k
     by_cases hk : k = a
-    · subst hk; simp
-    · rw [Function.update_of_ne hk, Function.update_of_ne (by simpa using hk)]; rfl
+    · subst hk; rw [Function.update_self]; exact (Function.update_self k z (Q.withV fun j => c (some (Sum.inr j))).v).symm
+    · rw [Function.update_of_ne (by simpa using hk)]; exact (Function.update_of_ne hk z (Q.withV fun j => c (some (Sum.inr j))).v).symm
   have h2 : (P.withV fun i => Function.update c (some (.inr a)) z (some (.inl i))) =
       P.withV fun i => c (some (.inl i)) := by
     congr 1

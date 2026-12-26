@@ -39,7 +39,7 @@ theorem sum_log_sin_le_integral_Icc {N k : ℕ} (hN : 1 ≤ N) (hk : 1 ≤ k)
       ≤ ∫ u in ((π : ℝ) / N)..(((k : ℝ) + 1) * (π / N)),
           Real.log (2 * Real.sin u) := by
   have h := sum_log_sin_le_integral hN hk hhalf
-  rwa [Nat.Ico_succ_right] at h
+  rwa [Finset.Ico_add_one_right_eq_Icc] at h
 
 
 end QOU.Knot

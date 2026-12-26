@@ -373,7 +373,7 @@ theorem carries {p' q' : E} {R₀ : Set (E × E)} (hX : ArcSplit X R₀ s t p' q
   have hNR : N.dedges \ {(p, q)} = R := by rw [hN]; exact insert_diff_self_of_notMem hpR
   have bd : ∀ x y : E, Bornology.IsBounded (segment ℝ x y) := fun x y => by
     rw [← convexHull_pair]
-    exact ((finite_singleton y).insert x).isCompact_convexHull.isBounded
+    exact (Set.Finite.isCompact_convexHull (𝕜 := ℝ) ((finite_singleton y).insert x)).isBounded
   obtain ⟨C, hC, hsub⟩ := (Bornology.isBounded_iUnion.2 fun i => bd (s i) (t i)).subset_ball_lt 0 p'
   intro ε hε
   set κ : ℝ := min 1 (ε / C)

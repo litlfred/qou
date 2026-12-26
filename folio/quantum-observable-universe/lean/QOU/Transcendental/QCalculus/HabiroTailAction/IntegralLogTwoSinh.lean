@@ -3,6 +3,7 @@ import QOU.Transcendental.QCalculus.HabiroTailAction.ClassicalDilogInstance
 import QOU.Transcendental.QCalculus.HabiroTailAction.HabiroActionEqPiSqDivFive
 import QOU.Transcendental.QCalculus.HabiroTailAction.TwoSinhLogPhi
 import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut.ReCLiTwoExtOne
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # The integral of `ln(2 sinh s)` over `[0, ln φ]`

@@ -35,7 +35,7 @@ include hΦ
 lemma hasDerivAt_pull {p : ℝ → L} {u : L} {s : ℝ} (hp : HasDerivAt p u s) (h0 : Φ (p s) ≠ 0) (v w : L) :
     HasDerivAt (fun s => pull Φ (p s) v w) (dpull Φ (p s) u v w) s := by
   have h1 : HasDerivAt (fun s => Φ (p s)) (fderiv ℝ Φ (p s) u) s :=
-    (hΦ.differentiable one_le_two (p s)).hasFDerivAt.comp_hasDerivAt s hp
+    (hΦ.differentiable two_ne_zero (p s)).hasFDerivAt.comp_hasDerivAt s hp
   have h2 : HasDerivAt (fun s => bsK (Φ (p s))) (dK (Φ (p s)) (fderiv ℝ Φ (p s) u)) s :=
     HasFDerivAt.comp_hasDerivAt (l := bsK) (l' := dK (Φ (p s))) s (hasFDerivAt_bsK h0).differentiableAt.hasFDerivAt h1
   have h3 : ∀ c : L, HasDerivAt (fun s => fderiv ℝ Φ (p s) c) (fderiv ℝ (fderiv ℝ Φ) (p s) u c) s := fun c =>

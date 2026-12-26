@@ -85,7 +85,7 @@ theorem corner_free (hf : V.Finite) (hV : p ∈ V) (hp : p ∉ convexHull ℝ (V
     ∃ M : ℝ, ∀ d, d < M → ∀ s ∈ segment ℝ p y, ∀ t ∈ segment ℝ p y, ∀ m ∈ segment ℝ p y, ∀ η > 0,
       convexHull ℝ {s, t, beyond d m η} ∩ convexHull ℝ V ⊆ {p} := by
   obtain ⟨g, r, hg, hr, hne⟩ := separate_axis (convex_convexHull ℝ _)
-    ((hf.diff.insert _).isCompact_convexHull) (corner_not_mem hV hp hy h)
+    (Set.Finite.isCompact_convexHull (𝕜 := ℝ) (hf.diff.insert _)) (corner_not_mem hV hp hy h)
   have hyp : g y < g p := by
     have := hr _ (subset_convexHull ℝ _ (mem_insert _ _))
     rw [map_sub, map_smul, smul_eq_mul] at this
@@ -141,7 +141,7 @@ theorem leaves_hull (hf : V.Finite) (hab : a ≠ b)
       (p = a ∨ p = b) ∧ convexHull ℝ V ∩ segment ℝ a b ⊆ {p}) :
     Leaves (convexHull ℝ V) a b := by
   intro p hp
-  have hcomp := hf.isCompact_convexHull
+  have hcomp := Set.Finite.isCompact_convexHull (𝕜 := ℝ) hf
   by_cases hpT : p ∈ convexHull ℝ V
   · obtain ⟨hV, hx, he, hi⟩ := h p hp hpT
     obtain ⟨y, hy, hs⟩ : ∃ y, y ≠ p ∧ segment ℝ p y = segment ℝ a b := by

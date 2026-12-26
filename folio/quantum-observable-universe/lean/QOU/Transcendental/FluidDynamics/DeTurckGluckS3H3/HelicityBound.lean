@@ -43,11 +43,12 @@ theorem abs_helicityM_le [SecondCountableTopology X.M] [X.IsMeasurable] {Ω : Se
     exact MemLp.of_bound hVm C ((ae_restrict_iff' hm).mpr (Filter.Eventually.of_forall hC))
   have hsq := lintegral_sq_biotSavartM_le X hΩ hR hRπ hvol hV
   have hBL : MemLp (biotSavartM X Ω V) 2 (X.vol.restrict Ω) := by
-    refine ⟨aestronglyMeasurable_biotSavartM hVm, ?_⟩
+    refine memLp_iff.mpr ?_
     rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (by norm_num) (by norm_num)]
     refine lt_of_le_of_lt ?_ (lt_of_le_of_lt hsq ENNReal.ofReal_lt_top)
     refine le_of_eq (lintegral_congr fun x => ?_)
     simp
+    all_goals exact aestronglyMeasurable_biotSavartM hVm
   refine ⟨hBL, ?_⟩
   by_cases hΩ0 : 0 < X.vol Ω
   · exact helicity_bound_of_norm_bound (normBound_nonneg hR hRπ) hBL hVL

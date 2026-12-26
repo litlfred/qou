@@ -32,7 +32,7 @@ lemma hasDerivAt_flow (a : Fin 3) (x : H3) :
   fin_cases a <;> simp [mul_z, mul_t, flow]
   · exact ⟨by simpa using hid.add_const x.z.re, hasDerivAt_const _ _, hasDerivAt_const _ _⟩
   · exact ⟨hasDerivAt_const _ _, by simpa using hid.add_const x.z.im, hasDerivAt_const _ _⟩
-  · exact ⟨by simpa using he.mul_const x.z.re, by simpa using he.mul_const x.z.im, by simpa using he.mul_const x.t⟩
+  · exact ⟨(by first | exact he.mul_const x.z.re | simpa [Real.exp] using he.mul_const x.z.re | convert he.mul_const x.z.re using 1), (by first | exact he.mul_const x.z.im | simpa [Real.exp] using he.mul_const x.z.im | convert he.mul_const x.z.im using 1), (by first | exact he.mul_const x.t | simpa [Real.exp] using he.mul_const x.t | convert he.mul_const x.t using 1)⟩
 
 end H3
 
