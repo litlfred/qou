@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/complexified-cartan-hitchin-context",
+    "path": "folio/quantum-observable-universe/brings-surface/complexified-cartan-hitchin-context"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ae6ef07f4847",
+          "ts": "3c029a1b4764"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R14-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "93f21137e0c4a6c6d7f7e8ca0bcd933c37f5c70a",
+        "evidence": "Remark adds: theta characteristics = quadratic refinements of the mod-2 intersection form, parity of h^0 = Arf invariant, cited \\cite{atiyah1971,johnson1980}; both references real and correctly cited (Atiyah, Riemann surfaces and spin structures, Ann. Sci. ENS (4) 4 (1971) 47–62, doi 10.24033/asens.1205; Johnson, Spin structures and quadratic forms on surfaces, J. London Math. Soc. (2) 22 (1980) 365–373, doi 10.1112/jlms/s2-22.2.365) — Atiyah for theta chars/spin structures and parity as quadratic form, Johnson for spin ↔ quadratic forms with Arf = parity. The identification stays cited, not claimed proved; consistent with item 4 of the proposition."
+      }
+    ]
+  }
+}

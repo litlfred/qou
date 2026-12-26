@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin-proof",
+    "path": "folio/quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4ced35327633",
+          "ts": "6616ed1b8f7f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R14-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "93f21137e0c4a6c6d7f7e8ca0bcd933c37f5c70a",
+        "evidence": "New Arf paragraph explains ThetaArfCount.lean: hyperbolic-plane decomposition, refinement determined by basis values (IsRefinement.eq_qOf: difference additive, vanishes on basis), existence via explicit Q (qOf_isRefinement), Arf = Σ a_i b_i, signed count factors as product of one-plane sums 1+1+1−1=2 (signed_count), N0+N1=4^g, N0−N1=2^g (arfC_counts), solve. Explanatory, not a copy."
+      }
+    ]
+  }
+}
