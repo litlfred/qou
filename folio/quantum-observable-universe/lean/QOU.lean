@@ -9545,6 +9545,7 @@ import QOU.Transcendental.MathlibExt.Kesten.Mean
 import QOU.Transcendental.MathlibExt.Kesten.Norm
 import QOU.Transcendental.MathlibExt.Kesten.SUq2
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
+import QOU.Transcendental.MathlibExt.KhesinClosed.BrokenChords
 import QOU.Transcendental.MathlibExt.KhesinCorrected
 import QOU.Transcendental.MathlibExt.KhesinLinkingFreeData
 import QOU.Transcendental.MathlibExt.KhesinLinkingFreeData.HelicityEqZeroOfUnlinked
