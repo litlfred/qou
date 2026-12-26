@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Beta decay: the weak vertex is not a nucleon word",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-beta-decay-skein"
+    "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
+    "papers/quantum-observable-universe/blocks/prop-gamma-gamma-generates-particles"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
   "text": "beta-decay-skein-separation.md",
