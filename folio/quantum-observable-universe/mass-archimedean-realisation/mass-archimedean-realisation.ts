@@ -697,12 +697,6 @@ export default chapter({
           label: "sec:meson-seifert-ratios-muon-connector",
           blocks: [
             "meson-seifert-ratios-muon-connector-intro",
-            "meson-kaon-pion-hecke-seifert",
-            "meson-kaon-pion-hecke-seifert-comparison",
-            "meson-kaon-pion-hecke-seifert-proof",
-            "gen3-meson-phi-hecke-seifert",
-            "gen3-meson-phi-hecke-seifert-proof",
-            "gen3-meson-phi-hecke-seifert-identification",
             "muon-n5-connector-and-frechet",
             "muon-n5-connector-and-frechet-proof",
             "type-b-muon-equipartition-discharge",
