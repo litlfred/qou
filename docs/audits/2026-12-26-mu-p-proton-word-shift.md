@@ -30,6 +30,10 @@ every `t_ij`, so `Tr(K L) = 0`. The first contribution is `½ Tr(L²)`, of order
 whose square traces to `C_A C₁ C₂ C₃/(dim g)²` up to a constant. The constant 8 and the sign follow from the exact sl_N result below. This argument is
 a proof sketch from the literature, not formalised; the cases used in the verdict are exact.
 
+*Exact form.* In the braid group `(σ₀σ₁⁻¹)³ = σ₀²σ₁²σ₀⁻²σ₁⁻²`, a commutator of two full twists (found in the proton-formula thread; Lean in PR 19739, `ProtonStrandRigidity.lean`;
+checked here in the Burau representation, which is faithful on three strands). In the Hecke algebra it gives `ψ(V³) = ψ(1) + h⁴ ψ(z)` for every trace ψ, which proves the missing `x` term for the fundamental of sl_N
+without the sketch.
+
 *Exact cases.* For the fundamental of sl_N, `1 − τ = x² (1 − 1/[N]²)` for every N (Lean, `h3Bor_universal_homfly_markov_trace`), so `c = 1 − 1/N²`. For
 sl₂ with strands of dimension `n₁, n₂, n₃` the formula reads `c = ∏(nᵢ² − 1)/36`. The probe computes seven colourings from the exact R-matrix, and all agree.
 If one strand is trivial the shift vanishes, as it must for a Brunnian link.
