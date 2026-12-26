@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import sympy as sp
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (q0-anchor refill ratchet)
 
 g, gp, v, h, W1, W2, W3, B, Z, A, vT = sp.symbols("g gp v h W1 W2 W3 B Z A vT")
 
@@ -74,6 +75,7 @@ out["E6"] = pell == [(2, 1), (7, 4), (26, 15), (97, 56), (362, 209)]
 out["E6_triplets_fail"] = all(n * n - 1 != 3 * m * m for (n, m) in [(3, 0), (3, 2)])
 
 print(json.dumps(out, indent=1, default=str))
+out = q0_stamped(out, "independent", "symbolic sympy identities in a formal q; reads no numerical q0")
 Path(__file__).with_name("huev_rho_custodial.witness.json").write_text(
     json.dumps(out, indent=1, default=str) + "\n")
 sys.exit(0)

@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:15:56.846259+00:00",
-  "commitSha": "972abf1be45bda024d665c5eb336de5ef46f08e6",
+  "computedAt": "2026-12-26T17:32:27.344759+00:00",
+  "commitSha": "675caa3dcda9f03128f15ac166ab3bcd822a412c",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "0720b0b70137",
-  "scriptCommitSha": "6f68b94202e6bbcecc0323b11d390af221da230c",
+  "scriptHash": "e40a49156389",
+  "scriptCommitSha": "675caa3dcda9f03128f15ac166ab3bcd822a412c",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -32,11 +32,9 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
+    "mpmath": "1.3.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -780,12 +778,6 @@
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
           },
           {
-            "label": "conj:bond-uses-one-fundamental-port",
-            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
-            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
-          },
-          {
             "label": "conj:strong-charge-symmetric",
             "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
@@ -1057,12 +1049,6 @@
             "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
-          },
-          {
-            "label": "conj:bond-uses-one-fundamental-port",
-            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
-            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
           },
           {
             "label": "conj:strong-charge-symmetric",
@@ -1353,14 +1339,6 @@
           }
         ]
       },
-      "binding_w6_fundamental_port": {
-        "status": "Unclassified",
-        "derivation_status": "unclassified",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
-        "basis_excerpt": "class BondUsesOneFundamentalPort",
-        "gloss": "BACKUP, retired 2026-12-04 (owner card): one fundamental port per bond, cap min(1, 6/deg); contradicts the K4 strand-pair saturation; not scored; valence rule: a two-body bond is at least a conjugate pair and K4 has no single-strand neutral orientation (BondPortNeutrality.lean, PR 11863)"
-      },
       "binding_min_port_budget": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1406,12 +1384,6 @@
             "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
-          },
-          {
-            "label": "conj:bond-uses-one-fundamental-port",
-            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
-            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
           },
           {
             "label": "conj:strong-charge-symmetric",
@@ -1479,12 +1451,6 @@
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
           },
           {
-            "label": "conj:bond-uses-one-fundamental-port",
-            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
-            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
-          },
-          {
             "label": "conj:strong-charge-symmetric",
             "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
@@ -1541,12 +1507,6 @@
             "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
             "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
             "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
-          },
-          {
-            "label": "conj:bond-uses-one-fundamental-port",
-            "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
-            "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
           },
           {
             "label": "conj:strong-charge-symmetric",
@@ -2872,7 +2832,7 @@
       "Selected": 14,
       "Conditional": 74,
       "Identification": 1,
-      "Unclassified": 7
+      "Unclassified": 6
     },
     "conditional_without_paper_conjecture": [
       "charge_Q",

@@ -28,6 +28,8 @@ export default chapter({
       blocks: [
         "intro-sm-hecke-realization",
         "gauge-hecke-realization",
+        "gauge-hecke-braid-three-faithful",
+        "gauge-hecke-braid-three-faithful-proof",
         "hecke-image-of-braid-words",
         "sm-hypercharge-invariant",
         "sm-gauge-truncation",

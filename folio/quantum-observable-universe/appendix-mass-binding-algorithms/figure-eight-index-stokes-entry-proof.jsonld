@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-figure-eight-index-stokes-entry",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:figure-eight-index-stokes-entry",
+  "kind": "proof",
+  "title": "Proof: The index of the figure-eight knot is its first Stokes entry, to all orders",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-index-stokes-entry",
+    "papers/quantum-observable-universe/blocks/prop-ggm-figure-eight-wronskian-all-indices"
+  ],
+  "leanRef": "qou:QOU.QBeta.FourOneIndex.rotIndex_eq_stokes",
+  "text": "figure-eight-index-stokes-entry-proof.md",
+  "provenance": "authored"
+}

@@ -4,7 +4,7 @@ export default remark({
   interprets: "conj:levi-degeneracy",
   label: "rem:crow-approach-amplification",
   title:
-    "Crow amplification during the pair approach is a bounded power law $(d_0^2/V_{1,0})^{s^*/3}$",
+    "Crow amplification during the pair approach is a bounded power law $(d_0^2/V_{1,0})^{s^*/4}$",
   lean: {
     ref: "qou:QOU.FluidDynamics.CrowDispersion.crow_band_and_engage_summary",
     validation: "leanok",
@@ -30,6 +30,17 @@ export default remark({
   authorNotes: [
     {
       kind: "note",
+      date: "2026-12-26",
+      body:
+        "Corrected the strain-race exponent from $s^*/3$ to $s^*/4$. $V_1$ is a " +
+        "squared core radius, so a strain $\\alpha$ stretches it at the rate " +
+        "$2\\alpha$, as in `rem:townsend-biot-savart-strain`. The earlier race used " +
+        "$V_1' = \\alpha V_1$, which gave $d^2_{\\mathrm{ov}} = d_0^2 " +
+        "(V_{1,0}/d_0^2)^{2/3}$. The viscous cap does not use this rate and is unchanged. " +
+        "Notes below dated earlier quote the old exponent.",
+    },
+    {
+      kind: "note",
       date: "2026-11-28",
       body:
         "Provenance & formalisation (`qou-7fi2`): symmetric-mode dispersion " +
@@ -38,7 +49,7 @@ export default remark({
         "Rankine-matched cutoff $\\delta/a = \\tfrac{1}{2}e^{1/4}$, certified to " +
         "85 digits in `computations/qns_crow_efolds_probe.py` ($\\beta^* = " +
         "0.738198\\ldots$, $s^* = 0.826952\\ldots$, $\\theta^* = 47.666^\\circ$ at " +
-        "$a/d = 0.1$). Algebraic dispersion, cube-square strain-race exponent " +
+        "$a/d = 0.1$). Algebraic dispersion, strain-race exponent " +
         "identity, and core-ratio-independent viscous cap $(r+4\\nu)/(4\\nu)$ " +
         "formalised over generic ordered fields in " +
         "`QOU/FluidDynamics/CrowInstabilityDispersion.lean`.",
