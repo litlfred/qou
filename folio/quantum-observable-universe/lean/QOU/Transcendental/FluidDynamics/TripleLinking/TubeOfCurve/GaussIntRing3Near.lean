@@ -33,7 +33,8 @@ lemma gaussInt_ring3_near {ξ : ℝ → E3} (hξ : ClosedCurve 1 ξ) {s₀ : ℝ
     have e : π + 2 * π * (1 / 2) = 2 * π := by ring
     rw [e, sin_two_pi, cos_two_pi] at h2
     convert h2 using 1
-    simp; ring_nf
+    all_goals try (funext w; rfl)
+    all_goals (try simp) <;> ring_nf
   have key := gaussInt_eq_sum_crossings hξ (closedCurve_ring3 (ξ s₀) N M ρ) hdis hN (X := {(s₀, 1 / 2)}) (fun s hs t ht => ?_) (fun p hp => ?_)
     (fun p hp => ?_) fun p hp => ?_
   · rw [key, Finset.sum_singleton, hd.deriv, hm.deriv, dot_cross_eq]
