@@ -233,7 +233,7 @@ theorem card_patSet_eq_skewSYTCount (c₂ c₃ : ℕ × ℕ) {ν : YoungDiagram}
         (removeCorner_preserves_containment_proved P N hcont hskew)
 
 theorem cellsRel_ofRowLens (lam : List ℕ) (hlam : lam.Pairwise (· ≥ ·)) :
-    CellsRel ⟨lam, hlam⟩ (YoungDiagram.ofRowLens lam hlam) := by
+    CellsRel ⟨lam, hlam⟩ (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam)) := by
   intro i j
   rw [mem_cells_iff_part, YoungDiagram.mem_ofRowLens]
   simp only [Archimedean.SkewSYT.Partition.part]
@@ -260,19 +260,19 @@ theorem card_patSet_ofRowLens (c₂ c₃ : ℕ × ℕ) {ν : YoungDiagram}
     (hex : ∀ μ : YoungDiagram, μ.cells.card = 3 → (∀ x, x ∈ ν → x ∈ μ) →
       ∃ T : StandardYoungTableau μ, cellOf T 2 = c₂ ∧ cellOf T 3 = c₃)
     (lam : List ℕ) (hlam : lam.Pairwise (· ≥ ·))
-    (h3 : 3 ≤ (YoungDiagram.ofRowLens lam hlam).cells.card) :
-    (patSet (YoungDiagram.ofRowLens lam hlam) c₂ c₃).card
+    (h3 : 3 ≤ (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam)).cells.card) :
+    (patSet (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam)) c₂ c₃).card
       = if (⟨lam, hlam⟩ : Archimedean.SkewSYT.Partition).contains N
         then skewSYTCount ⟨lam, hlam⟩ N else 0 := by
   have hP := cellsRel_ofRowLens lam hlam
   split_ifs with hc
   · exact card_patSet_eq_skewSYTCount c₂ c₃ hν hN hνcard hex
-      ((YoungDiagram.ofRowLens lam hlam).cells.card - 3) _ _ (by omega) hP hc
+      ((YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam)).cells.card - 3) _ _ (by omega) hP hc
   · rw [Finset.card_eq_zero]
     refine Finset.eq_empty_of_forall_notMem fun T hT => hc (contains_of_subset hP hN ?_)
     simp only [patSet, Finset.mem_filter, Finset.mem_univ, true_and] at hT
-    have hm : ∀ k ∈ Set.Icc 1 (YoungDiagram.ofRowLens lam hlam).cells.card,
-        cellOf T k ∈ YoungDiagram.ofRowLens lam hlam := fun k hk =>
+    have hm : ∀ k ∈ Set.Icc 1 (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam)).cells.card,
+        cellOf T k ∈ YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam) := fun k hk =>
       (YoungDiagram.mem_cells _).mp (cellOf_mem T hk)
     intro x hx
     rcases (hν x).mp hx with rfl | rfl | rfl
@@ -421,22 +421,22 @@ def pHook : Archimedean.SkewSYT.Partition := ⟨[2, 1], by decide⟩
 
 variable (lam : List ℕ) (hlam : lam.Pairwise (· ≥ ·))
 
-theorem card_classR (h3 : 3 ≤ (YoungDiagram.ofRowLens lam hlam).cells.card) :
-    (classR (YoungDiagram.ofRowLens lam hlam)).card = skewCount lam hlam pRow :=
+theorem card_classR (h3 : 3 ≤ (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam)).cells.card) :
+    (classR (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam))).card = skewCount lam hlam pRow :=
   card_patSet_ofRowLens (0, 1) (0, 2) mem_nuRow (cellsRel_ofRowLens [3] (by decide)) card_nuRow
     hex_row lam hlam h3
 
-theorem card_classC (h3 : 3 ≤ (YoungDiagram.ofRowLens lam hlam).cells.card) :
-    (classC (YoungDiagram.ofRowLens lam hlam)).card = skewCount lam hlam pCol :=
+theorem card_classC (h3 : 3 ≤ (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam)).cells.card) :
+    (classC (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam))).card = skewCount lam hlam pCol :=
   card_patSet_ofRowLens (1, 0) (2, 0) mem_nuCol (cellsRel_ofRowLens [1, 1, 1] (by decide))
     card_nuCol hex_col lam hlam h3
 
-theorem card_classX (h3 : 3 ≤ (YoungDiagram.ofRowLens lam hlam).cells.card) :
-    (classX (YoungDiagram.ofRowLens lam hlam)).card = skewCount lam hlam pHook :=
+theorem card_classX (h3 : 3 ≤ (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam)).cells.card) :
+    (classX (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam))).card = skewCount lam hlam pHook :=
   card_patSet_ofRowLens (0, 1) (1, 0) mem_nuHook (cellsRel_ofRowLens [2, 1] (by decide))
     card_nuHook hex_hook lam hlam h3
 
-theorem card_ofRowLens : (YoungDiagram.ofRowLens lam hlam).cells.card = lam.sum :=
+theorem card_ofRowLens : (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam)).cells.card = lam.sum :=
   (cellsRel_ofRowLens lam hlam).size_eq.symm
 
 /-- **The figure-eight character in skew tableau counts.** For a partition `λ` of at least
@@ -448,7 +448,7 @@ three, over a commutative ring with `q` and `1 - q⁴` units,
 representation of `H₃` under these hypotheses, and of `H_n` for generic `q`) and `f^{λ/ν}` is the
 corner-recursion count of standard tableaux of skew shape `λ/ν`. No branching hypothesis. -/
 theorem fig8Trace_ofRowLens {K : Type*} [CommRing K] {q : K} (hq : IsUnit q)
-    (h4 : IsUnit (1 - q ^ 4)) (hn : 3 ≤ (YoungDiagram.ofRowLens lam hlam).cells.card) :
+    (h4 : IsUnit (1 - q ^ 4)) (hn : 3 ≤ (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.mpr hlam)).cells.card) :
     fig8Trace q hn = ((skewCount lam hlam pRow + skewCount lam hlam pCol : ℕ) : K)
       + (skewCount lam hlam pHook : K)
         * (-1 + 2 * (q - Ring.inverse q) ^ 2 + (q - Ring.inverse q) ^ 4) := by

@@ -49,6 +49,10 @@ open QOU.AlgebraicSubstrate Coproduct
 open QOU.MassTheory.BridgeAFusionSemisimple
 open QOU.MassTheory.BridgeAFusionFreeness
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 universe u
 
 variable {K : Type u} [CommRing K] {q δ : K} (hq : IsUnit q) (hδ : δ = -(q + Ring.inverse q))
