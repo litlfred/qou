@@ -26,7 +26,7 @@ and `B_K^{QOU}` / MFV flavor structure:
    operator — identically forbidding `Delta B = 1` proton decay (`p -> e+ pi0`, `Delta(3B + L) = -4 != 0`)
    while mediating `Delta(3B) = 0, Delta L = 0` LFV (`K_L -> mu e`, `B_s -> mu e`) and `B_s -> mu+ mu-`.
 3. **Theorem 3 (`f18_pati_salam_m4c_quartic_lfv_suppression_kl_bs`)**:
-   On QOU's proton-pinned window `1109/1000 < q < 1110/1000` (`s = q^2 - 1`, `0 < 4 s < 1`),
+   For `q > 1` with `4 q^2 < 5` (`s = q^2 - 1`, `0 < 4 s < 1`),
    proves `4^7 M_Z < M_{4C}^{(7)}`, `4^28 M_Z^4 < (M_{4C}^{(7)})^4`, `> 256x` `k=7` vs `k=6`
    E871 separation (`256 M_{4C,6}^4 < M_{4C,7}^4`), Option-A `> 4^52` further rate suppression,
    and exact `M_{4C}^{-4}` cancellation in the `B_s -> mu e` to `K_L -> mu e` rate ratio.
@@ -83,20 +83,13 @@ private lemma lt_of_mul_lt_mul_pos_left {a b c : R} (ha : 0 < a) (h : a * b < a 
   · have hle : a * c ≤ a * b := mul_le_mul_of_nonneg_left hge (le_of_lt ha)
     exact False.elim (not_lt_of_ge hle h)
 
-private lemma four_s_bounds_of_proton_patch {q : R}
-    (hlo : (1109 : R) < 1000 * q) (hhi : 1000 * q < (1110 : R)) :
+private lemma four_s_bounds {q : R}
+    (hlo : 1 < q) (hhi : 4 * q ^ 2 < 5) :
     0 < q ^ 2 - 1 ∧ 4 * (q ^ 2 - 1) < 1 := by
   have hs_pos : 0 < q ^ 2 - 1 := by
     have hEq : q ^ 2 - 1 = (q - 1) * (q + 1) := by ring
     rw [hEq]; exact mul_pos (by linarith) (by linarith)
-  have h4s_lt1 : 4 * (q ^ 2 - 1) < 1 := by
-    have hsq : (1000 * q) ^ 2 < (1110 : R) ^ 2 := by
-      have hdiff : (1110 : R) ^ 2 - (1000 * q) ^ 2 = (1110 - 1000 * q) * (1110 + 1000 * q) := by ring
-      have hpos : 0 < (1110 - 1000 * q) * (1110 + 1000 * q) := mul_pos (by linarith) (by linarith)
-      linarith
-    have h1110 : (1110 : R) ^ 2 < 1250000 := by norm_num
-    have hscaled : 1000000 * (4 * (q ^ 2 - 1)) = 4 * (1000 * q) ^ 2 - 4000000 := by ring
-    linarith
+  have h4s_lt1 : 4 * (q ^ 2 - 1) < 1 := by linarith
   exact ⟨hs_pos, h4s_lt1⟩
 
 end ConstructiveHelpers
@@ -200,7 +193,7 @@ section Section2QuarticLFVMesonMixingAndH2Hierarchy
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **Theorem 3 (Pati–Salam `M_{4C}^{(7)}` Quartic LFV Suppression & `B_s -> mu e` / `K_L -> mu e` Ratio):**
-On QOU's proton-pinned window `1109/1000 < q < 1110/1000` (`s = q^2 - 1`), with
+For `q > 1` with `4 q^2 < 5` (`s = q^2 - 1`), with
 `M_{4C,7} * s^7 = M_Z`, `M_{4C,7} * s = M_{4C,6}`, `M_U * s^13 = M_{4C,7}`, and `0 < M_U`:
 1. `4^7 * M_Z < M_{4C,7}` (`16384 * M_Z < M_{4C,7}`) and `4^28 * M_Z^4 < M_{4C,7}^4`;
 2. `256 * M_{4C,6}^4 < M_{4C,7}^4` (`> 256x` E871 rate separation between `k = 7` and `k = 6`);
@@ -210,7 +203,7 @@ On QOU's proton-pinned window `1109/1000 < q < 1110/1000` (`s = q^2 - 1`), with
    `K_KL * BR_Bs = K_Bs * BR_KL`! -/
 theorem f18_pati_salam_m4c_quartic_lfv_suppression_kl_bs
     (q MZ M4C6 M4C7 MU BR_KL BR_Bs K_KL K_Bs : R)
-    (hlo : (1109 : R) < 1000 * q) (hhi : 1000 * q < (1110 : R))
+    (hlo : 1 < q) (hhi : 4 * q ^ 2 < 5)
     (hMU : 0 < MU)
     (hStepU : MU * (q ^ 2 - 1) ^ 13 = M4C7)
     (hStep7 : M4C7 * (q ^ 2 - 1) ^ 7 = MZ)
@@ -222,7 +215,7 @@ theorem f18_pati_salam_m4c_quartic_lfv_suppression_kl_bs
     (256 : R) * M4C6 ^ 4 < M4C7 ^ 4 ∧
     (4 : R) ^ 52 * M4C7 ^ 4 < MU ^ 4 ∧
     K_KL * BR_Bs = K_Bs * BR_KL := by
-  have ⟨hs_pos, h4s_lt1⟩ := four_s_bounds_of_proton_patch hlo hhi
+  have ⟨hs_pos, h4s_lt1⟩ := four_s_bounds hlo hhi
   have h4s_pos : 0 < 4 * (q ^ 2 - 1) := by linarith
   have hM4C7_pos : 0 < M4C7 := by rw [← hStepU]; exact mul_pos hMU (pow_pos_of_pos hs_pos 13)
   have hM4C7_4 : 0 < M4C7 ^ 4 := pow_pos_of_pos hM4C7_pos 4
@@ -295,7 +288,7 @@ theorem f18_neutral_meson_mixing_dms_dmd_and_epsk_bk_scaling
   exact ⟨hDM, hBR, hGold, heps⟩
 
 /-- **Theorem 5 (`H_2` (`1.693 TeV`) vs `M_{4C}` (`2.51e6 GeV`) 5-Rung Separation & MFV Alignment Obstruction):**
-On `1109/1000 < q < 1110/1000` with `M_{4C} * s^5 = M_{H2}` (`0 < M_{4C}`):
+For `q > 1` with `4 q^2 < 5`, and `M_{4C} * s^5 = M_{H2}` (`0 < M_{4C}`):
 1. Strict 5-rung hierarchy: `4^5 * M_{H2} < M_{4C}` (`1024 * M_{H2} < M_{4C}`),
    `4^10 * M_{H2}^2 < M_{4C}^2`, and `4^20 * M_{H2}^4 < M_{4C}^4` (`> 10^{12}x` rate separation!);
 2. Under Glashow–Weinberg NFC / MFV alignment (`Gamma_sd = 0`), tree-level `H_2`-mediated
@@ -304,7 +297,7 @@ On `1109/1000 < q < 1110/1000` with `M_{4C} * s^5 = M_{H2}` (`0 < M_{4C}`):
    certifying why MFV/NFC Yukawa alignment is an explicit `§3b-cond` structural premise (`fake_retirements = 0`). -/
 theorem f18_h2_mfv_alignment_vs_m4c_quartic_suppression
     (q MH2 M4C Gam_sd C4 : R)
-    (hlo : (1109 : R) < 1000 * q) (hhi : 1000 * q < (1110 : R))
+    (hlo : 1 < q) (hhi : 4 * q ^ 2 < 5)
     (hM4C : 0 < M4C) (hStep5 : M4C * (q ^ 2 - 1) ^ 5 = MH2)
     (hC4 : MH2 ^ 2 * C4 = -(Gam_sd ^ 2)) :
     (4 : R) ^ 5 * MH2 < M4C ∧
@@ -312,7 +305,7 @@ theorem f18_h2_mfv_alignment_vs_m4c_quartic_suppression
     (4 : R) ^ 20 * MH2 ^ 4 < M4C ^ 4 ∧
     (Gam_sd = 0 → C4 = 0) ∧
     (Gam_sd ≠ 0 → C4 < 0) := by
-  have ⟨hs_pos, h4s_lt1⟩ := four_s_bounds_of_proton_patch hlo hhi
+  have ⟨hs_pos, h4s_lt1⟩ := four_s_bounds hlo hhi
   have h4s_pos : 0 < 4 * (q ^ 2 - 1) := by linarith
   have hMH2_pos : 0 < MH2 := by rw [← hStep5]; exact mul_pos hM4C (pow_pos_of_pos hs_pos 5)
   have hMH2_2 : 0 < MH2 ^ 2 := pow_pos_of_pos hMH2_pos 2
@@ -348,20 +341,20 @@ theorem f18_h2_mfv_alignment_vs_m4c_quartic_suppression
   exact ⟨hB1, hB2, hB3, hZero, hNeg⟩
 
 /-- **Theorem 6 (Seesaw `N_R` (`M_R^{(14)}`) Quartic `mu -> e gamma` Decoupling Beyond `M_{4C}^{(7)}`):**
-On `1109/1000 < q < 1110/1000` with `M_R * s^7 = M_{4C}` (`0 < M_R`) and `2 M_R^2 eta = v^2 y_nu^2`:
+For `q > 1` with `4 q^2 < 5`, and `M_R * s^7 = M_{4C}` (`0 < M_R`) and `2 M_R^2 eta = v^2 y_nu^2`:
 1. `4^7 * M_{4C} < M_R` and `4^28 * M_{4C}^4 < M_R^4` (`> 7.2e16x` further quartic suppression!);
 2. Exact quartic LFV lock `4 * M_R^4 * eta^2 = v^4 * y_nu^4`. -/
 theorem f18_seesaw_nr_lfv_mu_e_gamma_quartic_lock
     (q M4C MR eta v ynu : R)
-    (hlo : (1109 : R) < 1000 * q) (hhi : 1000 * q < (1110 : R))
+    (hlo : 1 < q) (hhi : 4 * q ^ 2 < 5)
     (hMR : 0 < MR) (hStep7R : MR * (q ^ 2 - 1) ^ 7 = M4C)
     (hEta : 2 * MR ^ 2 * eta = v ^ 2 * ynu ^ 2) :
     (4 : R) ^ 7 * M4C < MR ∧
     (4 : R) ^ 28 * M4C ^ 4 < MR ^ 4 ∧
     4 * MR ^ 4 * eta ^ 2 = v ^ 4 * ynu ^ 4 := by
-  have ⟨_, h4s_lt1⟩ := four_s_bounds_of_proton_patch hlo hhi
+  have ⟨_, h4s_lt1⟩ := four_s_bounds hlo hhi
   have h4s_pos : 0 < 4 * (q ^ 2 - 1) := by
-    have ⟨hs_pos, _⟩ := four_s_bounds_of_proton_patch hlo hhi
+    have ⟨hs_pos, _⟩ := four_s_bounds hlo hhi
     linarith
   have h7 : (4 * (q ^ 2 - 1)) ^ 7 < 1 := pow_lt_one_of_pos_lt_one h4s_pos h4s_lt1 6
   have h28 : (4 * (q ^ 2 - 1)) ^ 28 < 1 := pow_lt_one_of_pos_lt_one h4s_pos h4s_lt1 27
@@ -436,8 +429,8 @@ structure F18FcncMesonMixingLfvPremise
   eta : R
   v : R
   ynu : R
-  hlo : (1109 : R) < 1000 * q
-  hhi : 1000 * q < (1110 : R)
+  hlo : 1 < q
+  hhi : 4 * q ^ 2 < 5
   hMU : 0 < MU
   hStepU6 : MU * (q ^ 2 - 1) ^ 6 = MR
   hStep7R : MR * (q ^ 2 - 1) ^ 7 = M4C7
@@ -448,11 +441,11 @@ structure F18FcncMesonMixingLfvPremise
 
 /-- **Theorem 8 (Constructive Non-Vacuity Witness for `F18FcncMesonMixingLfvPremise`):**
 Zero global instances; constructs a concrete witness in every ordered commutative ring containing
-`q` in `(1109/1000, 1110/1000)` with `inv2` (`2 * inv2 = 1`). -/
+a `q > 1` with `4 q^2 < 5` and `inv2` (`2 * inv2 = 1`). -/
 theorem f18FcncMesonMixingLfvPremise_nonempty
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q inv2 : R)
-    (hlo : (1109 : R) < 1000 * q) (hhi : 1000 * q < (1110 : R))
+    (hlo : 1 < q) (hhi : 4 * q ^ 2 < 5)
     (h2 : 2 * inv2 = 1) :
     Nonempty (F18FcncMesonMixingLfvPremise R) := by
   refine ⟨{
@@ -495,7 +488,7 @@ theorem f18_fcnc_meson_mixing_and_lfv_master_bridge
     (4 : R) ^ 20 * P.MH2 ^ 4 < P.M4C7 ^ 4 ∧
     (4 : R) ^ 28 * P.M4C7 ^ 4 < P.MR ^ 4 ∧
     4 * P.MR ^ 4 * P.eta ^ 2 = P.v ^ 4 * P.ynu ^ 4 := by
-  have ⟨hs_pos, _⟩ := four_s_bounds_of_proton_patch P.hlo P.hhi
+  have ⟨hs_pos, _⟩ := four_s_bounds P.hlo P.hhi
   have hStepU13 : P.MU * (P.q ^ 2 - 1) ^ 13 = P.M4C7 := by
     calc
       P.MU * (P.q ^ 2 - 1) ^ 13 = (P.MU * (P.q ^ 2 - 1) ^ 6) * (P.q ^ 2 - 1) ^ 7 := by ring

@@ -1,0 +1,3 @@
+Item 1 is a finite computation, checked by `decide`, and table membership is checked by `simp`. For item 2, $N(g) = 3$ is the same as $g = 1$ (`mesonIndex_three_iff_genus_one`). On the transposition distribution, $\mathrm{fixedSum} = 2$ forces $g = 1$. On the double-transposition distribution, $\mathrm{fixedSum} = 4$ forces $g = 2$, so $N(g) \ne 3$.
+
+Items 3 and 4 unfold the definitions with $b_1 = 2g$. For units $2$ and $p$, $(2p)^{-1} = 2^{-1} p^{-1}$ (`inverse_two_mul`), which gives the factor form `quotientHabiroNorm_one_factor`. At $q = 1$, $[2]_1 = 2$ and $2 \cdot 2^{-1} = 1$. Item 5 rewrites with the field of each hypothesis class and applies items 1 and 4. $\square$

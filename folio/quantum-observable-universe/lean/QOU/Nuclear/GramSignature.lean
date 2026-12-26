@@ -562,10 +562,13 @@ theorem antisym_weight_closed_form (q z y₃ y₂₁ y₁₃ : R) (hq : q ≠ 0)
     (he : q ^ 3 * y₃ + (-(q⁻¹ ^ 3)) * y₁₃ = (q - q⁻¹) * z ^ 2 + z) :
     y₁₃ * ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))
       = q ^ 2 * (z - q) * (z * (q ^ 2 + 1) - q ^ 3) := by
-  field_simp at hz he ⊢
-  linear_combination (norm := (field_simp; ring))
-    q ^ 6 * hone - (2 * q ^ 6 / (q ^ 2 - 1)) * hz
-      + ((q ^ 2 + 1) / (q ^ 2 - 1)) * he
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have hz2 : q ^ 2 * y₃ + (q ^ 2 - 1) * y₂₁ - y₁₃ = q * z := by
+    linear_combination q * hz + (y₂₁ + y₁₃) * e
+  have he2 : q ^ 6 * y₃ - y₁₃ = (q ^ 2 - 1) * q ^ 2 * z ^ 2 + q ^ 3 * z := by
+    linear_combination q ^ 3 * he + (q ^ 2 * y₁₃ * q⁻¹ ^ 2 - q ^ 2 * z ^ 2 + q * y₁₃ * q⁻¹ + y₁₃) * e
+  apply mul_left_cancel₀ hq1
+  linear_combination q ^ 6 * (q ^ 2 - 1) * hone - 2 * q ^ 6 * hz2 + (q ^ 2 + 1) * he2
 
 /-- **Convention D is exactly the trace that annihilates the sign block.**
 

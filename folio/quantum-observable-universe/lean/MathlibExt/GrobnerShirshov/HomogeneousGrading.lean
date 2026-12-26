@@ -1,5 +1,7 @@
 import UGB.GrobnerShirshov.Quotient
 import Mathlib.LinearAlgebra.Basis.Basic
+import Mathlib.LinearAlgebra.Dimension.Free
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
 /-!
 # Homogeneous rewriting systems: the degree pieces of the quotient
@@ -12,10 +14,11 @@ of the words of length `d`.
 Main result (`exists_degPart_basis`): if the normal words are a basis of `A`
 (`NormalFormBasis`), then the normal words **of length `d`** are a basis of `degPart sys d`. So the
 Hilbert series of a homogeneous quotient with a normal-form basis is the generating function of
-its normal words by length.
+its normal words by length: `degRank sys d`, the rank of the degree-`d` piece, is the number of
+normal words of length `d` (`degRank_eq_card`).
 -/
 
-namespace QOU.GrobnerShirshov.HomogeneousGrading
+namespace MathlibExt.GrobnerShirshov.HomogeneousGrading
 
 open UGB.GrobnerShirshov
 
@@ -164,4 +167,15 @@ theorem exists_degPart_basis {ord : AdmissibleOrder G} {sys : RewritingSystem G 
       · simp
   exact ⟨(Module.Basis.span hli).map (LinearEquiv.ofEq _ _ hspan)⟩
 
-end QOU.GrobnerShirshov.HomogeneousGrading
+/-- **The rank of the degree-`d` piece.** -/
+noncomputable def degRank (sys : RewritingSystem G k) (d : ℕ) : ℕ := Module.finrank k (degPart sys d)
+
+/-- **The rank of the degree-`d` piece is the number of normal words of length `d`.** -/
+theorem degRank_eq_card [Nontrivial k] {ord : AdmissibleOrder G} {sys : RewritingSystem G k}
+    (hs : Homogeneous sys) (hB : NormalFormBasis ord sys) (d : ℕ) :
+    degRank sys d = Nat.card {m : {m : Monomial G // NormalFormMonomial ord sys m} //
+      m.val.length = d} := by
+  obtain ⟨B⟩ := exists_degPart_basis hs hB d
+  exact Module.finrank_eq_nat_card_basis B
+
+end MathlibExt.GrobnerShirshov.HomogeneousGrading
