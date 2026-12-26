@@ -2844,9 +2844,9 @@
    "reason": "Upstream-bound on SeminormalRep: murphyProd_twoRow_pauli evaluates HeckeTemperleyLieb.SeminormalRep.seminormalRep, which is defined over a field; every other theorem in the file is over a (strictly ordered) CommRing."
   },
   "QOU/StandardModel/BringPrymRiemannRochGenerations.lean": {
-   "field-class": 8,
-   "pr": "#11896 (base-ring sweep final batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (45 errors; first: failed to synthesize StrongRankCondition F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+   "field-class": 6,
+   "pr": "base-ring BringPrym triage 2026-12-26",
+   "reason": "Hand-reviewed 2026-12-26. The ring-level results (Hadamard decomposition, Klein-four vanishing, S4/A5/S5 pairing obstruction) are restated over a CommRing with 2 invertible; their field forms sit in one FieldForm section. The other five binders state Module.finrank or FiniteDimensional facts (finrank_bringStdSubmodule, s5_protects_fourth_lepton_s4_unlocks_pairing, h0K_a4_unlocks_pairing_and_s4_sign_equivariance, the conjecture class BringKummerGenerationClosureHypothesis and its theorem), so they stay over a field by statement."
   },
   "QOU/StandardModel/ColourContentMesonProbe.lean": {
    "field-class": 5,
