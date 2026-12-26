@@ -1,0 +1,48 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "zhang2024-th229",
+  "type": "article-journal",
+  "title": "Frequency ratio of the 229mTh nuclear isomeric transition and the 87Sr atomic clock",
+  "author": [
+    {
+      "family": "Zhang",
+      "given": "Chuankun"
+    },
+    {
+      "family": "Ooi",
+      "given": "Tian"
+    },
+    {
+      "family": "Higgins",
+      "given": "Jacob S."
+    },
+    {
+      "family": "Doyle",
+      "given": "Jack F."
+    },
+    {
+      "family": "von der Wense",
+      "given": "Lars"
+    },
+    {
+      "family": "Beeks",
+      "given": "Kjeld"
+    },
+    {
+      "family": "Ye",
+      "given": "Jun"
+    }
+  ],
+  "container-title": "Nature",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "volume": "633",
+  "page": "63-70",
+  "DOI": "10.1038/s41586-024-07839-6",
+  "URL": "https://doi.org/10.1038/s41586-024-07839-6"
+}

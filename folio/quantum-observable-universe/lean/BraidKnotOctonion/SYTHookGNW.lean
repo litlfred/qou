@@ -140,7 +140,9 @@ private theorem numSYTenum_eq_div_aux :
               * ((corners l).map (fun c => (prodHooks (removeCorner l c) : ℚ)⁻¹)).sum := by
             rw [sum_map_const_mul]
         _ = ((sz l).factorial : ℚ) / (prodHooks l : ℚ) := by
-            rw [hSval, hsz, hfact]; field_simp
+            rw [hSval, hsz, hfact]
+            try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+            · ring
 
 /-- **#SYT(λ) = n!/∏h_λ over `ℚ`** — conditional on `cornerRecursion` + `gnwHookIdentity`. -/
 theorem numSYTenum_eq_factorial_div (l : List ℕ) (hl : List.Sorted (· ≥ ·) l)

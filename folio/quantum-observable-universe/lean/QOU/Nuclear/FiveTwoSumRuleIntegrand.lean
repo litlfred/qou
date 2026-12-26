@@ -54,6 +54,7 @@ worked was the complex five-term identity (Routes 51–70).
 -- Ref: [leitner2026] bean qou-0yqu Route 5; docs/coordination/1ppq-qbeta.md
 -/
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Tactic.LinearCombination
 
 namespace FiveTwo
 
@@ -169,8 +170,10 @@ From `y² = (1−y)³` one gets `z² = 1−y` and `z³ = −y` for `z = y/(y−1
 theorem landen_image_cubic {R : Type*} [Field R] {y : R} (hy : y - 1 ≠ 0)
     (h : y ^ 2 = (1 - y) ^ 3) :
     (y / (y - 1)) ^ 3 - (y / (y - 1)) ^ 2 + 1 = 0 := by
-  field_simp
-  linear_combination h
+  have e := mul_inv_cancel₀ hy
+  simp only [div_eq_mul_inv] at e ⊢
+  generalize (y - 1)⁻¹ = A at e ⊢
+  linear_combination (y * A - 1) * (A ^ 2 * h - (y - 1) * ((y - 1) * A + 1) * e) - y * e
 
 /-! ### The power sums are integers
 
@@ -260,8 +263,10 @@ lemmas in their own right, since they are what make the route checkable. -/
 /-- `z² = 1 − y` for `z = y/(y−1)`, given `y² = (1−y)³`. -/
 theorem landen_sq {R : Type*} [Field R] {y : R} (hy : y - 1 ≠ 0)
     (h : y ^ 2 = (1 - y) ^ 3) : (y / (y - 1)) ^ 2 = 1 - y := by
-  field_simp
-  linear_combination h
+  have e := mul_inv_cancel₀ hy
+  simp only [div_eq_mul_inv] at e ⊢
+  generalize (y - 1)⁻¹ = A at e ⊢
+  linear_combination A ^ 2 * h - (y - 1) * ((y - 1) * A + 1) * e
 
 /-- `z³ = −y` for `z = y/(y−1)`, given `y² = (1−y)³`. -/
 theorem landen_cube {R : Type*} [Field R] {y : R} (hy : y - 1 ≠ 0)
@@ -269,8 +274,7 @@ theorem landen_cube {R : Type*} [Field R] {y : R} (hy : y - 1 ≠ 0)
   have hsq := landen_sq hy h
   have hsplit : (y / (y - 1)) ^ 3 = (y / (y - 1)) * (y / (y - 1)) ^ 2 := by ring
   rw [hsplit, hsq]
-  field_simp
-  ring
+  linear_combination (-y) * mul_inv_cancel₀ hy
 
 /-! ### The integrand is bounded: `|log P(z)/z| ≤ 4` on `(0,1]`
 
@@ -412,8 +416,8 @@ theorem masbaum_c52_one_barOdd_ratio {F : Type*} [Field F] (q : F)
       (-((q ^ 4 + (q⁻¹) ^ 4) + (q ^ 2 + (q⁻¹) ^ 2)))
       = (q ^ 3 - (q⁻¹) ^ 3) / (q ^ 3 + (q⁻¹) ^ 3) := by
   rw [div_eq_div_iff hden h3]
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  · linear_combination (-2*q^2*q⁻¹^2*(q - q⁻¹)) * e
 
 /-- Discriminant squareclass disjointness between the `5₂` quadratic resolvent `ℚ(√−23)` and
 the retired Alexander-layer field `ℚ(√−7)`: `(-23) · (-7) = 161` lies strictly between
