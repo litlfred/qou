@@ -354,7 +354,6 @@ export default chapter({
         "molien-weight-probability",
         "molien-weight-probability-proof",
         "deep-block-trace-mass",
-        "plancherel-term-7-formulation",
         "plancherel-term-7-rescaling",
         "plancherel-term-7-rescaling-proof",
         "unified-curvature-rank-mass-formula",
@@ -365,7 +364,6 @@ export default chapter({
         "plancherel-weight-boundedness-table-data",
         "plancherel-weight-boundedness-proof",
         "spectral-sequence-collapse-proof",
-        "plancherel-term-7-formulation-proof",
       ],
     }),
     section({
@@ -489,7 +487,6 @@ export default chapter({
         "plancherel-weight-boundedness-interpretation",
         "spectral-sequence-collapse-centre-projection",
         "spectral-sequence-collapse-strata",
-        "plancherel-term-7-formulation-comparison",
         "confinement-curvature-rank",
         "chirality-residue-mass-term-interpretation",
         "unified-curvature-rank-mass-formula-proof",

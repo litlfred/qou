@@ -5,15 +5,14 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 /-!
 # Rescaling fixes the constant of the high-tower residue identity, and one-signed deep blocks break it
 
-`prop:plancherel-term-7-rescaling`, the proved part of `conj:plancherel-term-7-formulation`
-under the owner's definition B (`def:deep-block-trace-mass`):
+`prop:plancherel-term-7-rescaling`, under the owner's definition B (`def:deep-block-trace-mass`):
 `m^{≥4}_τ(x) = log |τ(E_{≥4} x)|`.
 
 Write `D` for the deep blocks (`a(λ) ≥ 4`), `w_λ > 0` for their Molien weights,
 `W = Σ_{λ ∈ D} w_λ` for the deep Molien mass (`stratumMass` summed over `k ≥ 4`), and
 `P_λ = τ(e_λ x)` for the deep block values, so that `τ(E_{≥4} x) = Σ_{λ ∈ D} P_λ`
 (`deepTrace_spec`, item 1) and `Σ_{k ≥ 4} Φ_k = Σ_{λ ∈ D} w_λ log |P_λ|` (`sum_deep_stratumPhi`).
-The identity of the conjecture at one `x` is then `residueIdentity α D w P`:
+The high-tower residue identity at one `x` is then `residueIdentity α D w P`:
 `log |Σ_D P_λ| = α · Σ_D w_λ log |P_λ|`.
 
 * `alpha_forced`: if the identity holds at `P` and at `c · P` for one `c` with `|c| ≠ 1`, then
@@ -48,7 +47,7 @@ open Finset
 
 variable {ι : Type*}
 
-/-- The high-tower residue identity of `conj:plancherel-term-7-formulation` at one argument:
+/-- The high-tower residue identity (remark in `prop:plancherel-term-7-rescaling`) at one argument:
 `log |Σ_D P_λ| = α · Σ_D w_λ log |P_λ|`. -/
 def residueIdentity (α : ℝ) (D : Finset ι) (w P : ι → ℝ) : Prop :=
   Real.log |∑ i ∈ D, P i| = α * ∑ i ∈ D, w i * Real.log |P i|

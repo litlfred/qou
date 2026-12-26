@@ -71,7 +71,7 @@ family `e` with a grading bounded by `K`, and every `x`:
 1. `τ(E_{≥4} x) = Σ_{depth λ ≥ 4} τ(e_λ x)` (the deep blocks contribute one term each);
 2. `τ(E_{≥4} x) = Σ_{4 ≤ k ≤ K} τ(E_k x)` (the same number read stratum by stratum);
 3. if `τ` is `R`-linear, `τ(E_{≥4}(c • x)) = c · τ(E_{≥4} x)` (the rescaling used to fix the
-   constant of `conj:plancherel-term-7-formulation`). -/
+   constant of the high-tower residue identity in `prop:plancherel-term-7-rescaling`). -/
 theorem deepTrace_spec [Algebra R A] (τ : A →+ R) (hsmul : ∀ (c : R) (y : A), τ (c • y) = c * τ y)
     (e : ι → A) (depth : ι → ℕ) (K : ℕ) (hK : ∀ i, depth i ≤ K) (x : A) :
     deepTrace τ e depth x = ∑ i ∈ univ.filter (fun i => 4 ≤ depth i), τ (e i * x) ∧
