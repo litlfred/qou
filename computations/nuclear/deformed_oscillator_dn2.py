@@ -356,7 +356,10 @@ _LN_FP_TOL = 1e-12
 _LN_FP_CAP = 20000
 # Stage 22 (PREREGISTRATION_dn2m_stage22_ln_smooth_reference.md): DN2M_LN_REF=quantile replaces the uniform ladder by
 # the quantiles of the smoothed doublet-counting function (same Gaussian and width as g_tilde) and renormalises G on it.
-_LN_REF_Q = os.environ.get("DN2M_LN_REF", "") == "quantile"
+_LN_REF_Q = os.environ.get("DN2M_LN_REF", "") in ("quantile", "quantile6")
+# Stage 25 (PREREGISTRATION_dn2m_stage25_ln_far_reference.md): DN2M_LN_REF=quantile6 inverts the order-6
+# curvature-corrected counting function (same Hermite terms as _occ_and_energy) instead of the order-0 one.
+_LN_REF_ORDER = 6 if os.environ.get("DN2M_LN_REF", "") == "quantile6" else 0
 # Stage 24 (PREREGISTRATION_dn2m_stage24_ln_smooth_cutoff.md): DN2M_LN_CUT=smooth weights each level's gap by
 # f = erfc((|xi| - mw d_tilde)/width)/2 (state-dependent gap f Delta) instead of the sharp +-mw window.
 _LN_CUT_S = os.environ.get("DN2M_LN_CUT", "") == "smooth"
@@ -367,13 +370,31 @@ def ln_quantile_levels(eps_all: np.ndarray, j_max: int, width: float) -> np.ndar
     tgt = np.arange(j_max) + 0.5
     lo = np.full(j_max, float(eps_all.min()) - 40.0 * width)
     hi = np.full(j_max, float(eps_all.max()) + 40.0 * width)
+    a = [(-1) ** m / (4 ** m * np.prod(range(1, m + 1))) for m in range(_LN_REF_ORDER // 2 + 1)]
+
+    def count(e_pts: np.ndarray) -> np.ndarray:
+        x = (e_pts[:, None] - eps_all[None, :]) / width
+        n_k = 0.5 * (1.0 + erf(x))
+        if _LN_REF_ORDER:
+            ex = np.exp(-x * x) / np.sqrt(np.pi)
+            for m in range(1, len(a)):
+                n_k = n_k - a[m] * ex * _hermite(2 * m - 1, x)
+        return n_k.sum(axis=1)
+
     for _ in range(200):
         mid = 0.5 * (lo + hi)
-        n = 0.5 * (1.0 + erf((mid[:, None] - eps_all[None, :]) / width)).sum(axis=1)
+        n = count(mid)
         below = n < tgt
         lo, hi = np.where(below, mid, lo), np.where(below, hi, mid)
         if np.max(hi - lo) < 1e-15 * max(1.0, float(np.max(np.abs(mid)))):
             break
+    if _LN_REF_ORDER:
+        # Stage 25 void rule: every quantile bracket must straddle its target, and N6 must increase along the
+        # quantiles (a non-monotone count would make the bisection meaningless).
+        assert (count(lo) < tgt).all() and (count(hi) >= tgt).all(), "stage 25 void: N6 bracket"
+        q = 0.5 * (lo + hi)
+        grid = np.linspace(float(q.min()) - 2.0 * width, float(q.max()) + 2.0 * width, 40 * j_max + 1)
+        assert (np.diff(count(grid)) > 0).all(), "stage 25 void: N6 not increasing"
     return 0.5 * (lo + hi)
 
 
