@@ -64,6 +64,8 @@ export default chapter({
         "meson-mass-splitting",
         "octet-mass-formula-second-order",
         "octet-mass-formula-second-order-proof",
+        "mass-ansatz-content-dichotomy",
+        "mass-ansatz-content-dichotomy-proof",
         "vector-meson-nonet",
         "strange-fusion-pair-selection-and-dashen-shift",
         "strange-down-ratio-no-word",
