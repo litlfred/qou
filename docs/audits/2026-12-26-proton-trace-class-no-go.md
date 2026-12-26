@@ -20,13 +20,16 @@ pairing)". Nothing is wired. q₀, the pin, the defaults and the content blocks 
 **No replacement was found.** All three routes in the request read the proton word through a trace.
 For uncoloured strands, however many, none can work, by results 1 and 2. For coloured strands, result 3 shows
 that no trace makes a constant-free law equal to the present one, and result 4 shows that a trace which
-supplies the constant as a separate term must have its weights chosen by hand. The first two results are:
+supplies the constant as a separate term must have its weights chosen by hand. Those results are for strands of equal
+colour. For three strands of three different colours, result 10 gives a trace that is exactly 6 on the proton word and 0
+on the muon and lepton words, for every `q`. That is a source for the constant, not a derivation of the law. The first two results are:
 
 1. Changing the trace cannot absorb the 12. The most that any state can take off the pole term at the
    α pin is 2.72 m_e.
 2. A trace cannot produce the 12 as a separate term either, once the muon is required to have no constant.
 
-What survives is the classical point `q = 1`. That is where every reading of the 12 on record lives.
+What survives is the classical point `q = 1`, where the earlier readings of the 12 live, and the trace of result 10, which
+is constant in `q`.
 
 ## Setting
 
@@ -151,7 +154,7 @@ of monodromy trace 3, with invariant proportional to `Σ_{a=1}^{r−1} (t^{5a²}
 unity. By quadratic reciprocity for Gauss sums this vanishes exactly when `r ≡ ±1 (mod 5)`. So the constants allowed by
 the muon are `r − 1 ≡ 0 or 3 (mod 5)`: 3, 5, 8, 10, 13, 15, … Neither 6 nor 12 is on the list. The electron
 also fails, since zero-framed surgery on the Hopf link is the 3-sphere, with a nonzero invariant. In addition this reading needs
-`q` at a root of unity, while the law has `q` real. Other gauge groups were not tested.
+`q` at a root of unity, while the law has `q` real. Result 9 treats the other groups SU(N).
 
 ## Result 6: no general principle tested forces a subtraction at `q = 1`
 
@@ -270,6 +273,54 @@ Owner, 2026-12-26: "γγ (two-photon) production" (11:11:40Z), and "All the step
 4. The muon mass law is read on `V²`, while the muon's own word is `σ₀⁴σ₁⁻¹`. That word does not occur in the chain.
 
 
+## Result 9: the Kirby colour fails for every gauge group
+
+Preregistered with result 10: [`PREREGISTRATION.md`](../../computations/probes/proton_unequal_colours/PREREGISTRATION.md);
+[`kirby_sun.py`](../../computations/probes/proton_unequal_colours/kirby_sun.py),
+[output](../../computations/probes/proton_unequal_colours/kirby_sun.out.txt). This extends P7 of result 5 from SU(2) to SU(N).
+
+- **The electron excludes every group at once.** Zero-framed surgery on the Hopf link gives the 3-sphere, whose
+  invariant is nonzero for every modular category. So this reading always gives the electron a constant.
+- **The muon excludes 6 and 12 for SU(N), N ≤ 12.** All levels up to 24 with at most 400 colours were computed, with zero decided exactly.
+  The number of colours is 6 or 12 for SU(2) at levels 5 and 11, SU(3) at level 2, SU(6) at level 1 and SU(12) at level 1. The
+  muon invariant is nonzero in all five cases. For SU(3) the smallest constant that passes the muon test is 28.
+
+## Result 10: three different colours give the constant 6 for every `q`
+
+[`unequal.py`](../../computations/probes/proton_unequal_colours/unequal.py),
+[output](../../computations/probes/proton_unequal_colours/unequal.out.txt). Let the three strands carry three different colours
+`a, b, c`. Sum over the `3!` orders, and take the trace `Ψ` on the part of total charge `J`, where `J` occurs once in
+`V_a ⊗ V_b ⊗ V_c`.
+
+**Statement.** For every `q` at which the crossings are defined, `Ψ(V³) = 6`, and `Ψ = 0` on every word whose permutation is not the identity. In particular
+`Ψ` is 0 on the muon word `V²`, on the electron, on `σ₀⁴σ₁⁻¹` and on both tau words.
+
+**Why.** A word sends the order `(a, b, c)` to its image under the permutation of the word. If that permutation moves
+anything, no order is sent to itself, because the colours are different, and the trace has no diagonal terms. `V²` is a 3-cycle and the
+lepton words are transpositions, so they give 0. The proton word returns every order to itself. By the identity of result 3 it is
+`X Y X⁻¹ Y⁻¹` with `X = σ₀²`, `Y = σ₁²`, and `X` and `Y` also return every order to itself. On each order the space is
+one-dimensional, so `X` and `Y` are numbers, they commute, and the commutator is 1. The six orders give 6. ∎
+
+The argument was written down before the run, and the run is a check of it: all 7 cases with different colours of dimension at most 5 and
+multiplicity one give 6 and 0. Where the multiplicity is larger the value depends on `q`. With only two different colours the constant is 3
+and the leptons are not zero. The proof is on paper; it is not in Lean.
+
+**What it adds.** Result 5 found the same number at `q = 1` only, as the regular trace of S₃. This trace has that value and those zeros
+for every `q`. It does not contradict result 2, which is about strands of one colour.
+
+**Where the different colours come from.** They are already on main: `def:borromean-quark` puts the three components in the
+red, green and blue colour tubes and lets S₃ act on the assignment `(r, g, b)`. The Borromean closure has three
+components and can carry three colours. The figure-eight has one component and cannot.
+
+**What it does not give.** These are open, and each would be an assumption today:
+
+1. The minus sign, and why this number is subtracted from the pole term.
+2. The factor 2 in `12 = 2·6`. It is the overall factor in `m_p/m_e = 2 (v s tr_M(V³)/ħ² − 6)`, which is itself not derived.
+3. Why the pole term is read with uncoloured strands and the constant with coloured ones.
+4. The channel of multiplicity one. The singlet has it when it occurs, and main reads baryons as singlets, but `U_q(sl₂)` colours here
+   are not the SU(3) colours of the paper.
+5. The number does not see the braid. The unlinked state of three strands, and every commutator of pure braids, gives 6 too.
+
 ## The scored candidates
 
 Preregistered: 14 constant-free formulas, no free parameter, pass at 1 ppm, at the q₀ from the fine-structure
@@ -313,7 +364,8 @@ these colours. It is not a lead.
 - A constant that comes from `q = 1`. `ProtonConstantNoGo` already shows it must be supplied as the value at
   zero volume; the colour-theta reading (audit 2026-12-25) and the tetrahedron reading are of this kind.
 - A coloured trace (N ≥ 3) whose weights are fixed by a principle other than the seven of result 5.
-- Strands of unequal colour in result 4, and colours above 4. Result 3 covers every colour.
+- Colours above 4 in result 4. Result 3 covers every colour.
+- The constant of result 10, together with a reason for its sign and its factor 2.
 - Pairs of formulas that agree at one value of `q` only. If a constant-free `2 v G(q)/ħ²`, `G` rational in
   `q` over ℚ, were equal to the law for all `q`, then `v` would be rational. Whether Vol(4₁) is irrational is
   open, so this route is not excluded by proof.
@@ -334,6 +386,10 @@ these colours. It is not a lead.
   [On the Witten–Reshetikhin–Turaev invariants of torus bundles](https://arxiv.org/abs/1206.2552). Haar projection by
   the Kirby colour: `kirby-moves-chain-surgery` on main. Trace weights as Plancherel weights:
   [audit 2026-12-19](2026-12-19-contact-weight-as-trace-weight.md).
+- Different colours on the strands, and colour antisymmetry: [audit 2026-08-29](2026-08-29-colour-antisymmetry-from-milnor-mu-bar.md)
+  uses the same assignment `(r, g, b)` with Milnor's triple number. It does not compute a trace. The groupoid of coloured braids:
+  Rohozhkin, [Invariants of the Colored Braid Groupoid](https://arxiv.org/abs/2606.20473) (abstract read only). No source was found that
+  relates such a trace to a mass formula.
 - Heat-trace expansion, zero modes and the constant term: Vassilevich,
   [Heat kernel expansion: user's manual](https://arxiv.org/abs/hep-th/0306138); Polterovich,
   [Heat invariants of Riemannian manifolds](https://arxiv.org/abs/math/9905073).
