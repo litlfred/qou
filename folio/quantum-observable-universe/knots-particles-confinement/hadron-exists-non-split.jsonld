@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-hadron-exists-non-split",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hadron-exists-non-split",
+  "kind": "remark",
+  "title": "The witness of the existence of hadrons is non-split",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hadron-exists",
+    "papers/quantum-observable-universe/blocks/def-hadron"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-hadron-exists",
+  "tags": [
+    "hadron",
+    "linking-number",
+    "non-split"
+  ],
+  "text": "hadron-exists-non-split.md",
+  "provenance": "authored"
+}

@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:strange-ratio-from-kaon-pion-core",
   lean: {
-    ref: "qou:QOU.StandardModel.StrangeRatioFromKaonPionCore.gmor_n40_strange_law_of_regular",
+    ref: "qou:QOU.StandardModel.StrangeRatioFromKaonPionCore.strange_ratio_from_kaon_pion_core",
     validation: "not_checked",
   },
   title:
@@ -30,6 +30,12 @@ export default proposition({
     "conditional",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-26",
+      body:
+        "lean.ref repointed from `gmor_n40_strange_law_of_regular` (the regular-B half of item 1 only) to the bundle `strange_ratio_from_kaon_pion_core`, which states all three items: item 1 in both forms (`gmor_n40_strange_law` at r = [3]_q[4]_q, and `gmor_n40_strange_law_of_regular`), item 2 (`gmor_n40charged_strange_law` at r = [3]_q[4]_q) and item 3 (`n40_p7_incompatible_q` and the value 4 at q = 1 from `obstruction_at_one`). Agreement review restale-review-r2 (2026-12-26) failed the block for naming only one item. Compiled with lean-direct (exit 0); axioms propext, Classical.choice, Quot.sound. Statement text unchanged.",
+    },
     {
       kind: "status",
       date: "2026-12-18",

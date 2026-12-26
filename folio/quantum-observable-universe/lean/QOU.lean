@@ -3108,6 +3108,7 @@ import QOU.EightfoldWay.IntertwinerFromGenerators
 import QOU.EightfoldWay.JointVolumeForm
 import QOU.EightfoldWay.KaonChannelRangeFromStrands
 import QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes
+import QOU.EightfoldWay.KnotHolonomySelfDualRoutes
 import QOU.EightfoldWay.KuperbergA2SpiderCoendAndQcdScaleBridge
 import QOU.EightfoldWay.KuperbergWebFaceCount
 import QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis
@@ -3147,6 +3148,7 @@ import QOU.EightfoldWay.PionKaonMassLaws
 import QOU.EightfoldWay.PionOffsetFusionRules
 import QOU.EightfoldWay.PionTypedCrossingReduction
 import QOU.EightfoldWay.PointwiseAgreementOnReduced
+import QOU.EightfoldWay.PrimitiveBraidRepConductorSeven
 import QOU.EightfoldWay.PtolemyTwist
 import QOU.EightfoldWay.QDiffBranchInvarianceChiralFermionWordsAndFureyIdeals
 import QOU.EightfoldWay.QGaussianWedderburnJucysAndQuantumWeights
@@ -5614,6 +5616,7 @@ import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.FiveTwoTriangu
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.FiveTwoTriangulationTetZero
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.FiveTwoTriangulationVolume
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.FiveTwoTriangulationVolumeDilog
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.FiveTwoVolumeConstantItems
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.OneSubFiveTwoShapeNeZero
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.VOL52EqDilog
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.VOL52TwoForms

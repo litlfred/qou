@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "blichfeldt1917",
+  "type": "book",
+  "title": "Finite Collineation Groups",
+  "author": [
+    {
+      "family": "Blichfeldt",
+      "given": "Hans Frederick"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1917
+      ]
+    ]
+  },
+  "publisher": "University of Chicago Press",
+  "publisher-place": "Chicago"
+}

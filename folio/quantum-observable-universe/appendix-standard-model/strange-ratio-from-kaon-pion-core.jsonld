@@ -36,7 +36,7 @@
     "strange-quark",
     "conditional"
   ],
-  "leanRef": "qou:QOU.StandardModel.StrangeRatioFromKaonPionCore.gmor_n40_strange_law_of_regular",
+  "leanRef": "qou:QOU.StandardModel.StrangeRatioFromKaonPionCore.strange_ratio_from_kaon_pion_core",
   "text": "strange-ratio-from-kaon-pion-core.md",
   "leanSource": "strange-ratio-from-kaon-pion-core.lean",
   "provenance": "authored"

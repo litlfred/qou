@@ -17,14 +17,15 @@
     "papers/quantum-observable-universe/blocks/prop-integer-spin-rank-three-levels"
   ],
   "cites": [
-    "references/kirillov-ostrik2002"
+    "references/kirillov-ostrik2002",
+    "references/fuchs-schellekens-schweigert1996"
   ],
   "tags": [
     "eightfold-way",
     "local-modules",
     "su3-level-one"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.FlavourLocalModuleSU3LevelOne.S_sq_eq_C",
+  "leanRef": "qou:QOU.EightfoldWay.FlavourLocalModuleSU3LevelOne.local_module_modular_data",
   "text": "su2-level-four-local-modules.md",
   "provenance": "authored"
 }
