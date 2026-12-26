@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:11:59.363795+00:00",
-  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
+  "computedAt": "2026-12-26T17:08:37.441052+00:00",
+  "commitSha": "7266331ac05e3c542eb943d9db13801fba5e5d18",
   "assertions": [
     {
       "name": "sympy_all_eight_lean_theorems_zero_defects",
@@ -102,7 +102,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 19,
   "computation": "n5-koide-s3-circulant-and-radiative-stability",
   "scriptFile": "n5_koide_s3_circulant_and_radiative_stability_probe.py",
   "scriptHash": "d0c74b6d1c5a",
@@ -118,8 +118,9 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -400,5 +401,7 @@
         }
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

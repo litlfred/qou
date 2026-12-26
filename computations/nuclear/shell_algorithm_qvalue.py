@@ -248,6 +248,9 @@ def main() -> None:
     out = {
         "q0": q.show(40), "z": Cut.of_ball(pt.z).show(12), "log_q_W": lw.show(6),
         "hbar_q_me_over_3_MeV": conv.show(8), "tau_log_q": taus, "rows": rows,
+        # Top-level stamp: this producer reads the MUON pin (q_muon_ball), so it records that.
+        "q0Anchor": "muon", "q0Value": q.show(50),
+        "q0AnchorReason": "evaluates at qou_substrate.exact.q_muon_ball (the muon pin)",
     }
     path = Path(__file__).with_name("shell-algorithm-qvalue.witness.json")
     path.write_text(json.dumps(out, indent=2) + "\n")

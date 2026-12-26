@@ -118,5 +118,8 @@
       "Q_AME2020_MeV": "1.1611549",
       "rel_error_percent": "-67.34"
     }
-  ]
+  ],
+  "q0Anchor": "muon",
+  "q0Value": "1.109978595642739046681795129380001752700065561029",
+  "q0AnchorReason": "evaluates at qou_substrate.exact.q_muon_ball (the muon pin)"
 }
