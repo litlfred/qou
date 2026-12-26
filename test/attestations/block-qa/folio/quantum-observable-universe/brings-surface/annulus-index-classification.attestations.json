@@ -57,6 +57,22 @@
         "severity": "info",
         "evidence": "Statement matches annulusIndex_iff (polygonal links, k = 2, not split, an unknotted component; index 0, 1, 2 for T(2,2), T(2,2k) with k >= 2, all others) and annulusIndex_threeBraid. Steps 1 to 3 of the proof follow boundsAnnulus_antiparallel, boundsAnnulus_parallel_iff and exists_twist_of_boundsAnnulus; the last paragraph follows exists_unknot_comp.",
         "notes": "Read by the session that wrote the changed sentences, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "d80a651b09d3",
+          "ts": "4d87f814b31a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a2774328ecf0bedf0da9526d4d5938f5352267ab",
+        "severity": "info",
+        "evidence": "annulusIndex_iff, annulusIndex_threeBraid, annulusIndex_values, not_isSplit_whitehead, IsSplit.conway_eq_zero, conway_of_boundsAnnulus, exists_twist_of_boundsAnnulus, boundsAnnulus_antiparallel, boundsAnnulus_parallel_iff",
+        "notes": "Read by the session that wrote the changed sentences, not by an independent reviewer."
       }
     ]
   }

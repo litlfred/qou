@@ -17,7 +17,8 @@ set_option autoImplicit false
 * `annulusIndex_eq_two_of_conway` : **a link with an unknotted component, whose Conway polynomial has a term of degree at least `2` and no
   term of degree `1`, has the orientation-annulus index `2`,**
 * `annulusIndex_whitehead` : the index of the Whitehead link is `2`, and it is not split,
-* `annulusIndex_values` : **on the non-split closed braids on three strands with two components the index takes each of the values `0`, `1`, `2`.**
+* `annulusIndex_values` : **on the non-split closed braids on three strands with two components the index takes each of the values `0`, `1`, `2`,**
+* `annulusIndex_classification` : the classification and the three values in one statement.
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -253,5 +254,21 @@ theorem annulusIndex_values {v : ℕ} (hv : v ≤ 2) :
   · exact ⟨_, twist 1 one_ne_zero⟩
   · exact ⟨_, twist 2 two_ne_zero⟩
   · exact ⟨_, hasConway_whitehead.1, not_isSplit_whitehead, annulusIndex_whitehead⟩
+
+/-- **The classification of two-component links with an unknotted component by the orientation-annulus index.**
+1. For a non-split link with two components, one of them unknotted, the index is `0` exactly for the Hopf link, `1` exactly for `T(2, 2 k)` with
+   `k ≥ 2`, and `2` for all other links.
+2. This holds for every closed braid on three strands that has two components and is not split.
+3. On these closed braids the index takes each of its three values. -/
+theorem annulusIndex_classification :
+    (∀ (L M : PolygonalLink ℝ (Fin 3 → ℝ)) (i : Fin L.k), ¬ IsSplit L → L.k = 2 → M.dedges = (L.comp i).dedges → DeltaEquiv PL.unknot M →
+      (annulusIndex L = 0 ↔ IsTorusTwo L 1) ∧ (annulusIndex L = 1 ↔ ∃ k, 2 ≤ k ∧ IsTorusTwo L k) ∧
+        (annulusIndex L = 2 ↔ ∀ k, k ≠ 0 → ¬ IsTorusTwo L k)) ∧
+    (∀ w : BraidWord 3, components w = 2 → ¬ IsSplit (closureLink w) →
+      (annulusIndex (closureLink w) = 0 ↔ IsTorusTwo (closureLink w) 1) ∧
+        (annulusIndex (closureLink w) = 1 ↔ ∃ k, 2 ≤ k ∧ IsTorusTwo (closureLink w) k) ∧
+        (annulusIndex (closureLink w) = 2 ↔ ∀ k, k ≠ 0 → ¬ IsTorusTwo (closureLink w) k)) ∧
+    ∀ v ≤ 2, ∃ w : BraidWord 3, components w = 2 ∧ ¬ IsSplit (closureLink w) ∧ annulusIndex (closureLink w) = v :=
+  ⟨fun _ _ _ hs hk hM hu => annulusIndex_iff hs hk hM hu, annulusIndex_threeBraid, fun _ => annulusIndex_values⟩
 
 end QOU.MathlibExt.PL.GeomBraid
