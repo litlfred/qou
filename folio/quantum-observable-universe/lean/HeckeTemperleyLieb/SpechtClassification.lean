@@ -105,6 +105,10 @@ open QOU.BraidKnot
 open QOU.BraidKnot.Specht
 open Equiv (Perm)
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for submodule instance synonyms inside
+-- elaboration and `rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 variable {k : Type} [Field k] [CharZero k]
 
 /-! ## 1. The index set: partitions of `n` ↔ Young diagrams of size `n` -/
@@ -163,7 +167,7 @@ theorem sorted_parts_pos (n : ℕ) (p : Nat.Partition n) :
   p.parts_pos (by rwa [Multiset.mem_sort] at hx)
 
 /-- `YoungDiagram.ofRowLens` depends only on the underlying list, not the sortedness proof. -/
-theorem ofRowLens_congr {w₁ w₂ : List ℕ} {h₁ : w₁.Sorted (· ≥ ·)} {h₂ : w₂.Sorted (· ≥ ·)}
+theorem ofRowLens_congr {w₁ w₂ : List ℕ} {h₁ : w₁.SortedGE} {h₂ : w₂.SortedGE}
     (hw : w₁ = w₂) : YoungDiagram.ofRowLens w₁ h₁ = YoungDiagram.ofRowLens w₂ h₂ := by
   subst hw; rfl
 
@@ -195,7 +199,8 @@ noncomputable def partitionEquivYoungIndex (n : ℕ) :
     apply Subtype.ext
     dsimp only
     have hsort : ((μ.val.rowLens : Multiset ℕ).sort (· ≥ ·)) = μ.val.rowLens := by
-      rw [Multiset.coe_sort, List.mergeSort_eq_self]; exact μ.val.rowLens_sorted
+      rw [Multiset.coe_sort, List.mergeSort_eq_self]
+      exact List.sortedGE_iff_pairwise.mp μ.val.rowLens_sorted
     rw [ofRowLens_congr (h₂ := μ.val.rowLens_sorted) hsort]
     exact YoungDiagram.ofRowLens_to_rowLens_eq_self
 
@@ -506,7 +511,7 @@ theorem dom_of_kapCross {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nOf �
           = θ ((Equiv.Perm.sign (π : Perm (Fin (Specht.nOf μ))) : ℤ) •
               spechtRep (k := k) μ (π : Perm (Fin (Specht.nOf μ))) y) := by
       intro π
-      rw [map_zsmul, hθ]
+      rw [LinearMap.map_smul_of_tower, hθ]
     rw [Finset.sum_congr rfl (fun π _ => hterm π), ← map_sum, hsum, map_nsmul]
   -- `|C_t| ≠ 0` in char 0, so `κ_t` does not kill `θ y`
   have hne : SpechtCrossKappa.kapCross (k := k) h t (θ y) ≠ 0 := by
@@ -619,7 +624,9 @@ combinatorics it rests on; the ingredients are built in
 
 `#print axioms` reports `[propext, Classical.choice, Quot.sound]`. -/
 theorem spechtIso_imp_dom_both {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nOf ν)
-    (hiso : IsRepIso (k := k) (spechtRep (k := k) μ) (spechtRepOn (k := k) h)) :
+    (hiso : IsRepIso (k := k) (V := SpechtSubmodule (k := k) μ) (V' := SpechtSubmodule (k := k) ν)
+      (spechtRep (k := k) μ)
+      (spechtRepOn (k := k) h)) :
     partitionDom μ ν ∧ partitionDom ν μ := by
   -- Ref: [sagan2001] Thm 2.4.4 / [james1984representation] §II.
   obtain ⟨e, he⟩ := hiso.exists_intertwiner
@@ -651,7 +658,9 @@ isomorphism gives dominance both ways, and the proved `partitionDom_antisymm`
 turns that into `μ = ν`, contradicting `μ ≠ ν`. -/
 theorem specht_pairwise_noniso {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nOf ν)
     (hμν : μ ≠ ν) :
-    ¬ IsRepIso (k := k) (spechtRep (k := k) μ) (spechtRepOn (k := k) h) := by
+    ¬ IsRepIso (k := k) (V := SpechtSubmodule (k := k) μ) (V' := SpechtSubmodule (k := k) ν)
+      (spechtRep (k := k) μ)
+      (spechtRepOn (k := k) h) := by
   intro hiso
   obtain ⟨hd1, hd2⟩ := spechtIso_imp_dom_both (k := k) h hiso
   exact hμν (partitionDom_antisymm μ ν hd1 hd2)
@@ -792,7 +801,7 @@ theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Modu
     (ρ : Representation k (Perm (Fin n)) W)
     (hsimple : IsSimpleModule (MonoidAlgebra k (Perm (Fin n))) ρ.asModule) :
     ∃ (μ : YoungDiagram) (h : Specht.nOf μ = n),
-      IsRepIso (k := k) ρ
+      IsRepIso (k := k) (V' := SpechtSubmodule (k := k) μ) ρ
         ((spechtRep (k := k) μ).comp (transportPermHom h.symm)) := by
   by_contra hcon
   push_neg at hcon
@@ -827,7 +836,8 @@ theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Modu
   -- the characters of the Specht modules together with that of `ρ`
   set χ : Option (PartitionIndex n) → (Perm (Fin n) → k) := fun o =>
     Option.rec (RepresentationCharacter.charOf ρ)
-      (fun i => RepresentationCharacter.charOf (spechtRepAt (k := k) i.property)) o with hχ
+      (fun i => RepresentationCharacter.charOf (V := SpechtSubmodule (k := k) i.val)
+        (spechtRepAt (k := k) i.property)) o with hχ
   -- simplicity, in the stable-subspace form Schur wants
   have hsimpW : ∀ p : Submodule k W, (∀ g v, v ∈ p → ρ g v ∈ p) → p = ⊥ ∨ p = ⊤ :=
     RepresentationCharacter.stable_eq_bot_or_top ρ
