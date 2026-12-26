@@ -71,7 +71,7 @@ theorem form_add_right (u v v' : H →₀ R) : form φ u (v + v') = form φ u v 
 theorem form_zero_left (v : H →₀ R) : form φ 0 v = 0 := rfl
 
 theorem form_zero_right (u : H →₀ R) : form φ u 0 = 0 := by
-  simp only [form, map_zero, mul_zero, sum_zero]
+  simp only [form, map_zero, mul_zero, Finset.sum_const_zero]
 
 theorem form_smul_right (r : R) (u v : H →₀ R) : form φ u (r • v) = r * form φ u v := by
   rw [form, form, Finsupp.mul_sum]

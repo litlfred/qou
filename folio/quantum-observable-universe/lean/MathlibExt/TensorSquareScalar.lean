@@ -1,6 +1,8 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.RingTheory.Nilpotent.Defs
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # An endomorphism with `f ⊗ f = f² ⊗ 1` on a free module over a reduced ring is a scalar

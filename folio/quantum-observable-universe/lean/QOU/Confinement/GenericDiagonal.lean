@@ -58,7 +58,7 @@ theorem exists_eval_ne_zero_all_of_card {σ α : Type*} [Fintype α] (p : α →
 
 omit [CommRing K] [IsDomain K] in
 theorem nat_le_mk_of_infinite [Infinite K] (N : ℕ) : ((N : ℕ) : Cardinal) ≤ #K :=
-  (Cardinal.nat_lt_aleph0 N).le.trans (Cardinal.aleph0_le_mk K)
+  (Cardinal.natCast_lt_aleph0 (n := N)).le.trans (Cardinal.aleph0_le_mk K)
 
 section Infinite
 

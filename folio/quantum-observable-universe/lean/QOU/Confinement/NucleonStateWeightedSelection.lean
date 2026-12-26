@@ -145,7 +145,7 @@ theorem trace_eq_sum (X : Module.End R (n → R)) : LinearMap.trace R _ X = ∑ 
   refine Finset.sum_congr rfl fun i _ => ?_
   have hs : (fun j' => if j' = i then (1 : R) else 0) = Pi.single i 1 := by
     funext j; simp [Pi.single_apply]
-  rw [LinearMap.toMatrix'_apply, ent, hs]
+  rw [LinearMap.toMatrix'_apply, ent]
 
 end Kernel
 

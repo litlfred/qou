@@ -6,6 +6,7 @@ import Mathlib.Algebra.Algebra.Hom
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import MathlibExt.BostConnes.PeriodicFunctions
+import Mathlib.Data.ZMod.Units
 
 /-!
 # Elementary facts used in the Bost–Connes and type `III₁` proofs

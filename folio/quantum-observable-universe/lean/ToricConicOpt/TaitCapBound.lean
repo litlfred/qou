@@ -5,6 +5,9 @@ import Mathlib.Data.Fintype.Powerset
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Tait bond cap is the maximal size of a properly 3-edge-coloured graph
 

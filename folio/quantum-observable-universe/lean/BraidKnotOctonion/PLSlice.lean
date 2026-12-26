@@ -164,7 +164,7 @@ lemma crossPt_mem_segment {u v : E} (hu : ψ u < c) (hv : c < ψ v) :
     crossPt ψ c u v ∈ segment 𝕜 u v := by
   have hd : 0 < ψ v - ψ u := by linarith
   refine ⟨(ψ v - c) / (ψ v - ψ u), (c - ψ u) / (ψ v - ψ u), div_nonneg (by linarith) hd.le,
-    div_nonneg (by linarith) hd.le, by rw [div_add_div_same, div_eq_one_iff_eq hd.ne']; ring, ?_⟩
+    div_nonneg (by linarith) hd.le, by rw [← add_div, div_eq_one_iff_eq hd.ne']; ring, ?_⟩
   simp only [crossPt, div_eq_inv_mul, mul_smul]
   module
 

@@ -9,6 +9,7 @@ import Mathlib.Data.Fintype.Pi
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
