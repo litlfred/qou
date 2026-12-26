@@ -85,7 +85,9 @@ So a transition operator exists under that assumption, and the second reason is 
 
 Three questions of the owner, 2026-12-26.
 
-**Does the photon word come out of the γγ calculation?** The enumeration of γγ words of length at most 8 (`computations/probes/beta_pair_creation_word/`) and the linking rule select V^3, V = σ₁σ₂⁻¹, for the decay with the lepton strand. By `prop:borromean-two-photon-factorisation` (Lean) V^3 = γ(0,0,qh) γ(0,0,-q⁻¹h). So photon words appear, and both are used up in the transition. The other two allowed words are V₀V₁V₀V₁ and V₁V₀V₁V₀; neither is V₁^3 with one more vertex inserted. So no emitted photon comes out of that search. The nucleon word factors in the same way, so the factorisation does not single out the decay.
+**Does the photon word come out of the γγ calculation?** Inside the decay word, yes. As an emitted photon, not tested yet. The search in `computations/probes/beta_pair_creation_word/` lists the 30 products of V₀ and V₁ with at most 8 crossings on four strands, three for the nucleon and one for the lepton. It is an enumeration, not an integer programme and not a Gröbner–Shirshov reduction. Three words pass its two conditions, V₁³, V₀V₁V₀V₁ and V₁V₀V₁V₀, and V₁³ is the shortest. By `prop:borromean-two-photon-factorisation` (Lean) V^3 = γ(0,0,qh) γ(0,0,-q⁻¹h). So photon words appear, and both are used up in the transition. The nucleon word factors in the same way, so the factorisation does not single out the decay.
+
+The search has no strands for an emitted photon and reads no output as proton, electron, antineutrino and photon. So it cannot show an emitted photon, and its silence is not evidence against one. A test first needs a definition of the final state with a photon, which the paper does not give.
 
 **Is the photon's position missing?** The ruling of 2026-12-07 gives it a wave in (O_q(S²) ⊗ End(V^3))^(U_q)[[x]]: a direction and a formal variable x. Nothing found makes x a distance.
 
@@ -93,7 +95,7 @@ Three questions of the owner, 2026-12-26.
 
 | Hypothesis there | Here |
 |---|---|
-| Edges carry unitaries that vary | The connection from the frame coaction is a change of frame of the free one, so it has no curvature (calculation of the first-principles thread) |
+| Edges carry unitaries that vary | The connection from the frame coaction is a change of frame of the free one, so it has no curvature (calculation of the first-principles thread). By a further result of that thread, not in this repository, letting charge hop between nucleons does not force one either. Local charge symmetry, each site choosing its own phase, would have to be assumed |
 | Gamma matrices that anticommute | `rem:dirac-power-expansion-action-terms` says that the paper's operator carries no Clifford action |
 | A square lattice in R^4 | The lattice of N64, with five steps of sum zero. Its parallelograms are 4-cycles too; the count of cycles has not been redone |
 | The function f(x) = x^4 is chosen | The action uses x^2 |
