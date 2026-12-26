@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/vertex-words-carry-no-strand-sign",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/vertex-words-carry-no-strand-sign"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1db3e9332793",
+          "ts": "7f8a2dfca087",
+          "lean": "46c4e24799e3",
+          "lean_statement": "7f647840baa0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "be9fb70957c10bbe41ea2f16b6e3caf69323ba0f",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `NucleonDownQuarkStrand.wordChar_gammaGamma` and `GammaGammaWordSelection.writhe_eq_zero` (a), `quark_letter_not_gammaGamma` (b), `core_pure`, `core_linking_zero`, `core_strand_writhe_zero` (c). The Lean indices start at 0."
+      }
+    ]
+  }
+}
