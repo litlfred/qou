@@ -56,13 +56,13 @@ $$
     \frac{\chi_\lambda(\beta)}{\dim(\lambda)}
 $$
 
-*At Hecke level $k$, this sum truncates to $p(k)$ partitions. The truncation error satisfies:*
+*The level at which the trace is read does not matter. If $\beta \in B_n$, then for every $k \ge n$ the Markov trace of $\beta$, read in $H_k$ through the inclusions $H_n \subset H_{n+1} \subset \cdots \subset H_k$, equals its Markov trace in $H_n$:*
 
 $$
-  \mathrm{MAE}(k) \leq C_0 \times [2]_q^{-2(k-3)}
+  \mathrm{tr}_M^{(k)}(\beta) = \mathrm{tr}_M^{(n)}(\beta) \qquad (k \ge n),
 $$
 
-*with convergence rate $[2]_q^2 \approx 4.04$ per level.*
+*so no truncation error arises at any level $k \ge n$.*
 
 *Proof.*
 Each stage proves separately:
@@ -73,8 +73,6 @@ Each stage proves separately:
 
 **Stage 3** uses the $\mathrm{Geom}(K)$ alignment. The observation frame $\tau$ is the fibre functor of the Tannakian category $(\mathbf{C}, A, \tau)$. On the $\tau$-image (geometric) side, its evaluation on the knot complement is determined by $\tau$-image Thurston geometrization and the Yekutieli :refterm[rigid dualizing complex]{#rigid-dualizing-complex}: the UNIQUE non-degenerate pairing $\langle \omega_A^\bullet, S^3 \setminus K \rangle_{\mathrm{Frob}}$ yields $\mathrm{Vol}(K)/\hbar_q^2$ for hyperbolic $K$ and $\mathrm{CS}(K) \cdot \hbar_q^2$ for torus $K$. On the algebraic side this is the algebraic-quantum-volume pairing in $\mathbb{Z}[q^{\pm 1/2}]$; the geometric reading appears only after applying $\tau_{\mathrm{arch}}$. The universality follows from the rigidity of $\omega_A^\bullet$ (Yekutieli): the pairing is unique up to the scalar $\hbar_q^2$, and the scalar is fixed by requiring that $\mathrm{Geom}(\bigcirc) = 0$ (vacuum normalisation) and $\mathrm{Geom}(4_1) \cdot \hbar_q^2 = \mathrm{Vol}(4_1)$ (the figure-eight knot defines $q_0$).
 
-**Stage 4** uses the topological mass formula. The convergence bound follows by induction on $k$ using the Pieri rule for skew tableaux counts: each level $k$ introduces $p(k) - p(k-1)$ new partitions whose total Wedderburn--Artin weight is $O([2]_q^{-2})$ of the previous level's weight, by Plancherel concentration. $\square$
-
-*Formal asymptotic content. The truncation $\mathrm{MAE}(k) \leq C_0 \cdot [2]_q^{-2(k-3)}$ has $\mathrm{ordw}\bigl(\mathrm{MAE}(k)\bigr) = -2(k-3)\,\mathrm{ordw}([2]_q)$; see Big-O via $\mathrm{ordw}$ and the body asymptotics catalog.*
+**Stage 4** uses the topological mass formula. The independence of the level is the compatibility of the Markov trace with the inclusions $H_k \subset H_{k+1}$: adding a strand without crossings does not change the normalised trace, and one repeats this $k - n$ times. $\square$
 
 **Archimedean specialisation.** The scattering-amplitude vanishing test is stated over real inputs $v_1,v_2,v_3 : \mathbb{R}$ with real coefficients. These form the archimedean evaluations of the generic Hoefsmit pipeline over $[\mathrm{Field}\ R]$.

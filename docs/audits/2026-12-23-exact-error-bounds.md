@@ -82,15 +82,27 @@ logarithm does not exist there. The text now states the range `u ≤ 1`.
 `archimedean-remainder-exponential-decay` was listed here by mistake: the block already gives `C = ħ²/(1-ħ²)` and
 `c = -2 ln ħ`.
 
-## E2. Still estimates
+## E2. The last five (2026-12-26)
 
-| Block | What is there | What is missing |
-|---|---|---|
-| `kashaev-surreal` | explicit error for the `1/N` term | a proof that it is `o(1/N)` along a choice of cut points, which would give `r_N ~ 11√3π²/(54N²)` |
-| `hoefsmit-scattering-pipeline` | `MAE(k) ≤ C₀[2]^{-2(k-3)}` | `C₀` is never fixed and the induction is a sketch; the bound itself needs a proof |
-| `jet-convergence-classical-limit` | `O(1/√k)` | stronger than the best proved `q = 1` rate the block cites (`n^{-1/4}`) |
-| `fcc-missing-bond-quadrupole-stiffness` | `O(R⁻²)` from a cited theorem | constants in the cited covariogram expansion |
-| `diophantine-birthday` | `O(log n)` | constants depend on the number (Roth's theorem is ineffective) |
+| Block | Before | Exact form | Lean |
+|---|---|---|---|
+| `kashaev-surreal` | `r_N ≈ 11√3π²/(54N²)`, order of the error not proved | `r_N = 11√3π²/(54N²) + ρ_N`, `|ρ_N| ≤ (2π/N)·4·10⁶(log N)^{5/2}/N^{3/2}` for `N ≥ 10¹⁴`; `N²r_N → 11√3π²/54` | `abs_log_kashaev_remainder_second_le`, `tendsto_kashaev_log_remainder` (from `abs_kashaev_sub_oneOverN_log`, already there) |
+| `fcc-missing-bond-quadrupole-stiffness` | `vol(Ω∖(Ω−e)) = \|e\|P + O(\|e\|³/R)` | `vol(Ω∖(Ω−e)) = ∫₀^{\|e\|} area{chord > t} dt`; ball: `πR²e − πe³/12` | `volume_diff_translate_eq_lintegral_min`, `lintegral_min_eq_lintegral_layers`, `volume_ball_diff_translate` |
+| `hoefsmit-scattering-pipeline` | `MAE(k) ≤ C₀[2]^{-2(k-3)}` | the Markov trace of `β ∈ B_n` is the same at every level `k ≥ n`: error `0` | `tr_heckeInclLE` (already there) |
+| `jet-convergence-classical-limit` | `O(1/√k)` | trace weights and Kerov's weights: the share of a channel is the same at every level; for `d_q²/[k]_q!` no rate is proved | `fraction_exact`, `ocneanuFraction_exact` (already there) |
+| `diophantine-birthday` | `O(log n)` for algebraic numbers, faster for transcendental ones | a dyadic `a/2ᵏ`, `a` odd, `k ≥ 1`, `j < \|a/2ᵏ\| < j+1`, is born on day `j + k + 1`; the nearest dyadics of level `k` to any `r` with `\|r\| ≤ j` are born by day `j + k` | `birthday_odd_div_two_pow`, `birthday_nearest_dyadic_le` |
+
+**Corrections found.**
+
+- The stated remainder `O(|e|³/R)` in the fcc block cannot be right: the ball loses exactly `πe³/12`, which does not
+  fall with `R`. The relative error `O(R⁻²)`, which is all the block uses, is right.
+- The geometric bound in the Hoefsmit block had no proof, and a trace that does not depend on the level has no such
+  error. The same estimate stands in `rem:universal-braid-branching-comparison` and `rem:hecke-convergence-bound`,
+  as a comparison with measured masses. Those two are not changed here.
+- The Hoefsmit block writes the trace weight as `dim_q(λ)²/[k]_q!`. That weight is not a trace weight
+  (`OcneanuCoherentTower`, header): at `k = 2` the two weights add up to `2/[2]_q`, not `1`. Not changed here.
+- `conj:diophantine-birthday` is false as stated. The growth `log₂ n + O(1)` holds for every real number, so it cannot
+  separate algebraic from transcendental ones. `thm:diophantine-birthday-trajectory` states what is true.
 
 Left to their owners: the `N = 64` table, the `q`-beta gate and its ladder bound, and the fine-structure and
 Lamb results of #18304.
