@@ -235,6 +235,178 @@ theorem mem_sieve_iff {T : C} (f : T ⟶ X) :
   · rintro ⟨k, a, rfl⟩
     exact ⟨_, a, _, ⟨k⟩, rfl⟩
 
+/-- The pointwise quotient of two descent sections does not depend on the chart. -/
+theorem DSec.quot_indep {V : C} {s : V ⟶ X} (σ τ : DSec.{t} x g s) {W : C} (t' : W ⟶ V)
+    (k l : 𝒰.ι) (a : W ⟶ 𝒰.obj k) (b : W ⟶ 𝒰.obj l) (ha : a ≫ 𝒰.arr k = t' ≫ s)
+    (hb : b ≫ 𝒰.arr l = t' ≫ s) :
+    (x k).quot (σ.1 t' k a ha) (τ.1 t' k a ha) = (x l).quot (σ.1 t' l b hb) (τ.1 t' l b hb) := by
+  symm
+  apply (x l).quot_eq
+  rw [← σ.2.2 t' k l a b ha hb, ← τ.2.2 t' k l a b ha hb, ← tau_smul, (x k).quot_smul]
+
+/-- **The descent sections form an `𝒩`-torsor fibre**: the action is free and transitive. -/
+theorem DSec.regular (h𝒩 : Presheaf.IsSheaf J (𝒩 ⋙ forget GrpCat)) (h𝒰 : 𝒰.sieve ∈ J X)
+    {V : C} {s : V ⟶ X} (σ τ : DSec.{t} x g s) :
+    ∃! n : 𝒩.obj (op V), DSec.smul.{t} g n σ = τ := by
+  have hS : (𝒰.sieve).pullback s ∈ J V := J.pullback_stable s h𝒰
+  have H := (isSheaf_iff_isSheaf_of_type J (𝒩 ⋙ forget GrpCat)).mp h𝒩 _ hS
+  have hm : ∀ {W : C} (f : W ⟶ V), (𝒰.sieve).pullback s f →
+      ∃ (k : 𝒰.ι) (a : W ⟶ 𝒰.obj k), a ≫ 𝒰.arr k = f ≫ s :=
+    fun f hf => (mem_sieve_iff (f ≫ s)).mp hf
+  let fam : Presieve.FamilyOfElements (𝒩 ⋙ forget GrpCat) ((𝒰.sieve).pullback s).arrows :=
+    fun _ f hf => (x (hm f hf).choose).quot
+      (σ.1 f _ (hm f hf).choose_spec.choose (hm f hf).choose_spec.choose_spec)
+      (τ.1 f _ (hm f hf).choose_spec.choose (hm f hf).choose_spec.choose_spec)
+  have hfam : ∀ {W : C} (f : W ⟶ V) (hf : (𝒰.sieve).pullback s f) (k : 𝒰.ι) (a : W ⟶ 𝒰.obj k)
+      (ha : a ≫ 𝒰.arr k = f ≫ s), fam f hf = (x k).quot (σ.1 f k a ha) (τ.1 f k a ha) :=
+    fun f hf k a ha => DSec.quot_indep.{t} g σ τ f _ k _ a _ ha
+  have hcomp : fam.Compatible := by
+    rw [Presieve.compatible_iff_sieveCompatible]
+    intro W W' f k' hf
+    obtain ⟨l, a, ha⟩ := hm f hf
+    rw [hfam f hf l a ha, hfam (k' ≫ f) (((𝒰.sieve).pullback s).downward_closed hf k') l (k' ≫ a)
+      (by rw [Category.assoc, ha, Category.assoc]), ← σ.2.1, ← τ.2.1, (x l).quot_res]
+    rfl
+  obtain ⟨n, hn', hu⟩ := H fam hcomp
+  have key : ∀ {W : C} (t' : W ⟶ V) (k : 𝒰.ι) (a : W ⟶ 𝒰.obj k) (ha : a ≫ 𝒰.arr k = t' ≫ s),
+      𝒩.map t'.op n = (x k).quot (σ.1 t' k a ha) (τ.1 t' k a ha) := by
+    intro W t' k a ha
+    have ht : (𝒰.sieve).pullback s t' := (mem_sieve_iff (t' ≫ s)).mpr ⟨k, a, ha⟩
+    rw [← hfam t' ht k a ha]
+    exact hn' t' ht
+  refine ⟨n, DSec.ext.{t} g fun t' k a ha => ?_, fun m hm' => hu m fun W f hf => ?_⟩
+  · show (x k).smul (𝒩.map t'.op n) _ = _
+    rw [key t' k a ha, (x k).quot_smul]
+  · obtain ⟨k, a, ha⟩ := hm f hf
+    rw [hfam f hf k a ha]
+    symm
+    apply (x k).quot_eq
+    have := congrArg (fun ρ : DSec.{t} x g s => ρ.1 f k a ha) hm'
+    exact this
+
+include hn hc in
+/-- **The descent sections are locally nonempty.** -/
+theorem DSec.locally (h𝒰 : 𝒰.sieve ∈ J X) {V : C} (s : V ⟶ X) :
+    ∃ R ∈ J V, ∀ ⦃W : C⦄ (f : W ⟶ V), R f → Nonempty (DSec.{t} x g (f ≫ s)) := by
+  let R : Sieve V :=
+    { arrows := fun W f => ∃ (k : 𝒰.ι) (a : W ⟶ 𝒰.obj k), a ≫ 𝒰.arr k = f ≫ s ∧
+        Nonempty ((x k).Fib a)
+      downward_closed := by
+        rintro W W' f ⟨k, a, ha, ⟨w⟩⟩ h
+        exact ⟨k, h ≫ a, by rw [Category.assoc, ha, Category.assoc], ⟨(x k).res h rfl w⟩⟩ }
+  refine ⟨R, J.transitive (J.pullback_stable s h𝒰) R fun W f hf => ?_,
+    fun W f ⟨k, a, ha, ⟨w⟩⟩ => ⟨secOf.{t} g hn hc k a _ ha w⟩⟩
+  obtain ⟨k, a, ha⟩ := (mem_sieve_iff (f ≫ s)).mp hf
+  obtain ⟨R', hR', hne⟩ := (x k).locally a
+  refine J.superset_covering ?_ hR'
+  intro W' h hh
+  obtain ⟨w⟩ := hne h hh
+  exact ⟨k, h ≫ a, by rw [Category.assoc, ha, Category.assoc], ⟨w⟩⟩
+
+/-- Restriction of a component, with the arrows written in any form. -/
+theorem DSec.val_res_gen {V : C} {s : V ⟶ X} (σ : DSec.{t} x g s) {W W' : C} (t' : W ⟶ V)
+    (k : 𝒰.ι) (a : W ⟶ 𝒰.obj k) (ha : a ≫ 𝒰.arr k = t' ≫ s) (h : W' ⟶ W) {a' : W' ⟶ 𝒰.obj k}
+    (e : h ≫ a = a') {t'' : W' ⟶ V} (et : h ≫ t' = t'') (ha' : a' ≫ 𝒰.arr k = t'' ≫ s) :
+    (x k).res h e (σ.1 t' k a ha) = σ.1 t'' k a' ha' := by
+  subst e et; exact σ.2.1 t' k a ha h
+
+section Glue
+
+variable {U : C} {s : U ⟶ X} {R : Sieve U}
+  (b : ∀ ⦃V : C⦄ (f : V ⟶ U), R f → DSec.{t} x g (f ≫ s))
+  (hb : ∀ ⦃V V' : C⦄ (f : V ⟶ U) (hf : R f) (k' : V' ⟶ V) (hk : R (k' ≫ f)),
+    DSec.res.{t} g k' (Category.assoc k' f s).symm (b f hf) = b (k' ≫ f) hk)
+
+include hb in
+theorem bval {W W' : C} (f : W ⟶ U) (hf : R f) (h : W' ⟶ W) {f' : W' ⟶ U} (hf' : R f')
+    (hh : h ≫ f = f') (k : 𝒰.ι) (a : W' ⟶ 𝒰.obj k) (ha : a ≫ 𝒰.arr k = h ≫ f ≫ s)
+    (ha' : a ≫ 𝒰.arr k = 𝟙 W' ≫ f' ≫ s) :
+    (b f hf).1 h k a ha = (b f' hf').1 (𝟙 W') k a ha' := by
+  subst hh
+  have := congrArg (fun ρ : DSec.{t} x g ((h ≫ f) ≫ s) => ρ.1 (𝟙 W') k a
+    (by rw [ha', Category.assoc])) (hb f hf h hf')
+  refine (DSec.val_congr.{t} g (b f hf) (Category.id_comp h).symm k a ha _).trans (this.trans ?_)
+  exact DSec.val_congr.{t} g _ rfl k a _ _
+
+/-- The family to glue for one component. -/
+def bfam {W : C} (t' : W ⟶ U) (k : 𝒰.ι) (a : W ⟶ 𝒰.obj k) (ha : a ≫ 𝒰.arr k = t' ≫ s) :
+    ∀ ⦃W' : C⦄ (h : W' ⟶ W), R.pullback t' h → (x k).Fib (h ≫ a) :=
+  fun W' h hh => (b (h ≫ t') hh).1 (𝟙 W') k (h ≫ a) (by simp [ha])
+
+include hb in
+theorem bfam_compat {W : C} (t' : W ⟶ U) (k : 𝒰.ι) (a : W ⟶ 𝒰.obj k)
+    (ha : a ≫ 𝒰.arr k = t' ≫ s) ⦃V V' : C⦄ (h : V ⟶ W) (hh : R.pullback t' h) (k' : V' ⟶ V)
+    (hk : R.pullback t' (k' ≫ h)) :
+    (x k).res k' (Category.assoc k' h a).symm (bfam.{t} g b t' k a ha h hh)
+      = bfam.{t} g b t' k a ha (k' ≫ h) hk := by
+  dsimp only [bfam]
+  rw [DSec.val_res_gen.{t} g (b (h ≫ t') hh) (𝟙 V) k (h ≫ a) _ k' (Category.assoc k' h a).symm
+    (Category.comp_id k')]
+  · exact bval.{t} g b hb (h ≫ t') hh k' hk (Category.assoc _ _ _).symm k _ _ _
+  · simp [ha]
+
+variable (hR : R ∈ J U)
+
+include hb in
+/-- The glued component. -/
+noncomputable def gval {W : C} (t' : W ⟶ U) (k : 𝒰.ι) (a : W ⟶ 𝒰.obj k)
+    (ha : a ≫ 𝒰.arr k = t' ≫ s) : (x k).Fib a :=
+  ((x k).glue a (R.pullback t') (J.pullback_stable t' hR) (bfam.{t} g b t' k a ha)
+    (bfam_compat.{t} g b hb t' k a ha)).exists.choose
+
+theorem gval_spec {W : C} (t' : W ⟶ U) (k : 𝒰.ι) (a : W ⟶ 𝒰.obj k)
+    (ha : a ≫ 𝒰.arr k = t' ≫ s) ⦃W' : C⦄ (h : W' ⟶ W) (hh : R.pullback t' h) :
+    (x k).res h rfl (gval.{t} g b hb hR t' k a ha) = bfam.{t} g b t' k a ha h hh :=
+  ((x k).glue a (R.pullback t') (J.pullback_stable t' hR) (bfam.{t} g b t' k a ha)
+    (bfam_compat.{t} g b hb t' k a ha)).exists.choose_spec h hh
+
+theorem gval_spec_gen {W W' : C} (t' : W ⟶ U) (k : 𝒰.ι) (a : W ⟶ 𝒰.obj k)
+    (ha : a ≫ 𝒰.arr k = t' ≫ s) (h : W' ⟶ W) {a' : W' ⟶ 𝒰.obj k} (e : h ≫ a = a')
+    {f : W' ⟶ U} (hf : R f) (ef : h ≫ t' = f) (ha' : a' ≫ 𝒰.arr k = 𝟙 W' ≫ f ≫ s) :
+    (x k).res h e (gval.{t} g b hb hR t' k a ha) = (b f hf).1 (𝟙 W') k a' ha' := by
+  subst e ef
+  exact gval_spec.{t} g b hb hR t' k a ha h hf
+
+include hn in
+/-- **The glued descent section.** -/
+noncomputable def gsec : DSec.{t} x g s :=
+  ⟨fun t' k a ha => gval.{t} g b hb hR t' k a ha,
+    fun t' k a ha h => by
+      apply (x k).ext_of_res (J.pullback_stable (h ≫ t') hR)
+      intro W'' h₂ hh₂
+      rw [(x k).res_res, gval_spec.{t} g b hb hR (h ≫ t') k (h ≫ a) (by simp [ha]) h₂ hh₂]
+      exact gval_spec_gen.{t} g b hb hR t' k a ha (h₂ ≫ h) (Category.assoc _ _ _) hh₂
+        (Category.assoc _ _ _) _,
+    fun t' k l a b' ha hb' => by
+      apply (x l).ext_of_res (J.pullback_stable t' hR)
+      intro W'' h hh
+      rw [tau_res.{t} g hn, gval_spec.{t} g b hb hR t' k a ha h hh,
+        gval_spec.{t} g b hb hR t' l b' hb' h hh]
+      exact (b (h ≫ t') hh).2.2 (𝟙 _) k l (h ≫ a) (h ≫ b') _ _⟩
+
+theorem gsec_res ⦃V : C⦄ (f : V ⟶ U) (hf : R f) :
+    DSec.res.{t} g f rfl (gsec.{t} g hn b hb hR) = b f hf := by
+  refine DSec.ext.{t} g fun t' k a ha => ?_
+  show gval.{t} g b hb hR (t' ≫ f) k a _ = _
+  refine ((x k).res_id' (𝟙 _) rfl (Category.id_comp a) _).symm.trans ?_
+  rw [gval_spec_gen.{t} g b hb hR (t' ≫ f) k a _ (𝟙 _) (Category.id_comp a)
+    (R.downward_closed hf t') (Category.id_comp _) (by simp [ha])]
+  exact (bval.{t} g b hb f hf t' (R.downward_closed hf t') rfl k a ha _).symm
+
+theorem gsec_unique (σ' : DSec.{t} x g s)
+    (H : ∀ ⦃V : C⦄ (f : V ⟶ U) (hf : R f), DSec.res.{t} g f rfl σ' = b f hf) :
+    σ' = gsec.{t} g hn b hb hR := by
+  refine DSec.ext.{t} g fun t' k a ha => ?_
+  apply (x k).ext_of_res (J.pullback_stable t' hR)
+  intro W'' h hh
+  show _ = (x k).res h rfl (gval.{t} g b hb hR t' k a ha)
+  rw [gval_spec.{t} g b hb hR t' k a ha h hh, σ'.2.1]
+  dsimp only [bfam]
+  rw [← H (h ≫ t') hh]
+  exact DSec.val_congr.{t} g σ' (Category.id_comp _).symm k _ _ _
+
+end Glue
+
 end Descent
 
 end Torsor
