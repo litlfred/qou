@@ -42,7 +42,7 @@ than through a homomorphism `B₃ → H₄`, on the grounds that
 * If `A² = ±B³` with `B` Hecke-shaped of determinant `1`, then `AB = BA`
   (`commute_of_sq_eq_pm_cube`).
 
-**Base ring (§7c, bean `qou-dk7p`).** Purely algebraic over `[Field K] [CharZero K]` with
+**Base ring (§7c, bean `qou-dk7p`).** Purely algebraic over a commutative domain `[CommRing K] [IsDomain K] [CharZero K]` with
 `rt2 ^ 2 = 2`; zero `ℝ` completion or `Real.sqrt` imports.
 -/
 
@@ -54,7 +54,7 @@ open Matrix
 
 section Commutant
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- Diagonal-and-off-diagonal criterion for scalar `2 × 2` matrices. -/
 theorem eq_smul_one_of_entries (G : Matrix (Fin 2) (Fin 2) K) (h01 : G 0 1 = 0) (h10 : G 1 0 = 0)
@@ -125,7 +125,7 @@ end Commutant
 
 section Cube
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- `M³ = (t² − 1) M − t` for `det M = 1`, `t = tr M`. -/
 theorem cube_eq (M : Matrix (Fin 2) (Fin 2) K) (hdet : M.det = 1) :
@@ -141,13 +141,20 @@ theorem scalar_of_cube_scalar (M : Matrix (Fin 2) (Fin 2) K) (hdet : M.det = 1)
     (ht : M.trace ^ 2 ≠ 1) (c : K) (h : M ^ 3 = c • (1 : Matrix (Fin 2) (Fin 2) K)) :
     ∃ μ : K, M = μ • (1 : Matrix (Fin 2) (Fin 2) K) := by
   have hne : M.trace ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr ht
-  refine ⟨(M.trace ^ 2 - 1)⁻¹ * (c + M.trace), ?_⟩
   have key : (M.trace ^ 2 - 1) • M = (c + M.trace) • (1 : Matrix (Fin 2) (Fin 2) K) := by
     have e := cube_eq M hdet
     rw [h] at e
     rw [add_smul, e]
     abel
-  rw [MulAction.mul_smul, ← key, smul_smul, inv_mul_cancel₀ hne, one_smul]
+  have e := fun i j => congrFun (congrFun key i) j
+  have e00 := e 0 0
+  have e01 := e 0 1
+  have e10 := e 1 0
+  have e11 := e 1 1
+  simp only [smul_apply, smul_eq_mul, one_apply_eq, one_apply_ne (show (0 : Fin 2) ≠ 1 by decide),
+    one_apply_ne (show (1 : Fin 2) ≠ 0 by decide), mul_zero, mul_one] at e00 e01 e10 e11
+  refine ⟨M 0 0, eq_smul_one_of_entries M ((mul_eq_zero.mp e01).resolve_left hne)
+    ((mul_eq_zero.mp e10).resolve_left hne) (mul_left_cancel₀ hne (e00.trans e11.symm))⟩
 
 /-- Determinant of a scalar `2 × 2` matrix. -/
 theorem det_smul_one (μ : K) : (μ • (1 : Matrix (Fin 2) (Fin 2) K)).det = μ ^ 2 := by
@@ -168,7 +175,7 @@ end Cube
 
 section Shapes
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [IsDomain K] [CharZero K]
 
 /-- `[[a, b·rt2], [c·rt2, d]]` with integer `a, b, c, d`. -/
 def EvenShape (rt2 : K) (M : Matrix (Fin 2) (Fin 2) K) : Prop :=
