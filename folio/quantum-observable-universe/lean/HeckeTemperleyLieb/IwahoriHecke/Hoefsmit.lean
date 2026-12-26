@@ -242,13 +242,16 @@ section FieldForms
 
 variable {R : Type v} [Field R]
 
-open Classical in
-/-- Over a field, `qBracket` is the displayed quotient under the guard. -/
-theorem qBracket_eq_formula (q : R) (k : ℤ) :
-    qBracket R q k =
-      if q ≠ 1 ∧ q ≠ -1 then (q ^ k - q ^ (-k)) / (q - q⁻¹) else (k : R) := by
+/-- Over a field, under the guard, `qBracket` is the displayed quotient. -/
+theorem qBracket_eq_formula (q : R) (k : ℤ) (h1 : q ≠ 1) (hm : q ≠ -1) :
+    qBracket R q k = (q ^ k - q ^ (-k)) / (q - q⁻¹) := by
+  rw [qBracket_eq_canonical q k h1 hm, QOU.QInteger.qIntBalZ_def]
+
+/-- Over a field, at `q = 1` or `q = −1`, `qBracket` is the classical value `k`. -/
+theorem qBracket_eq_of_not (q : R) (k : ℤ) (h : ¬ (q ≠ 1 ∧ q ≠ -1)) :
+    qBracket R q k = (k : R) := by
   unfold qBracket
-  split_ifs <;> simp
+  rw [if_neg h]
 
 /-- Over a field, the α coefficient is the quotient of q-brackets. -/
 theorem alphaCoefficient_eq_div (q : R) (c : ℤ) :
