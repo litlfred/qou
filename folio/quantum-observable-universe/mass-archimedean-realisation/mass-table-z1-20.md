@@ -36,7 +36,7 @@ $z = q^{3}/(q^{2}+1)$, which is fixed structurally by Temperley–Lieb factorisa
 $\lvert\Delta\rvert/\mathfrak{m}$ is $0.1827\%$ and
 the maximum is $0.3214\%$ (compared with $0.1787\%$ mean before replacing legacy recorded nucleon base masses with CODATA 2022 \cite{codata2022} values, and $0.0746\%$ mean / $0.1909\%$ maximum on an earlier baseline evaluated at the half-argument weight $\sqrt{q}/(q+1)$). Replacing the legacy recorded nucleon base masses with the exact CODATA values makes agreement slightly **worse** ($0.1787\% \to 0.1827\%$), indicating that the earlier input offset had absorbed a small part of the residual.
 
-**What is derived, and what is not**
+**Derived and underived parts**
 
 The invariants $\Phi_{2}$ and $\Phi_{3}$ are derived directly from the strand content and the per-crossing
 values,
