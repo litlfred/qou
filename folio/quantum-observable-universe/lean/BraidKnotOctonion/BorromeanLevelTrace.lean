@@ -202,8 +202,49 @@ theorem wenzl_borromean_two (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotR
           / (q ^ 4 * (q ^ 2 + 1) ^ 2) := by
   have h1 := q21_ne_zero hq2
   rw [trLevel_eq q hq0 hq2 (by norm_num), levelBracket_two_sq]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^16*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 + 5*q^15*q⁻¹^7*(q ^ 2
+      + 1)⁻¹^2 - q^15*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - 10*q^14*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 + 4*q^14*q⁻¹^6*(q ^ 2
+      + 1)⁻¹^2 + q^14*q⁻¹^6*(q ^ 2 + 1)⁻¹ - q^14*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + 10*q^13*q⁻¹^9*(q ^ 2
+      + 1)⁻¹^2 - 5*q^13*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - 5*q^13*q⁻¹^7*(q ^ 2 + 1)⁻¹ + 3*q^13*q⁻¹^5*(q ^ 2
+      + 1)⁻¹^2 + q^13*q⁻¹^5*(q ^ 2 + 1)⁻¹ - q^13*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - 5*q^12*q⁻¹^10*(q ^ 2
+      + 1)⁻¹^2 + 10*q^12*q⁻¹^8*(q ^ 2 + 1)⁻¹ - q^12*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - 5*q^12*q⁻¹^6*(q ^ 2
+      + 1)⁻¹ + 3*q^12*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + q^12*q⁻¹^4*(q ^ 2 + 1)⁻¹ - q^12*q⁻¹^2*(q ^ 2
+      + 1)⁻¹^2 + q^11*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 + 5*q^11*q⁻¹^9*(q ^ 2
+      + 1)⁻¹^2 - 10*q^11*q⁻¹^9*(q ^ 2 + 1)⁻¹ - 6*q^11*q⁻¹^7*(q ^ 2 + 1)⁻¹^2
+      + 10*q^11*q⁻¹^7*(q ^ 2 + 1)⁻¹ - 3*q^11*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - 5*q^11*q⁻¹^5*(q ^ 2 + 1)⁻¹
+      + 4*q^11*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 + q^11*q⁻¹^3*(q ^ 2 + 1)⁻¹ - 4*q^10*q⁻¹^10*(q ^ 2 + 1)⁻¹^2
+      + 5*q^10*q⁻¹^10*(q ^ 2 + 1)⁻¹ + 9*q^10*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - 10*q^10*q⁻¹^8*(q ^ 2 + 1)⁻¹
+      + 2*q^10*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 + 10*q^10*q⁻¹^6*(q ^ 2 + 1)⁻¹ - 3*q^10*q⁻¹^4*(q ^ 2
+      + 1)⁻¹^2 - 5*q^10*q⁻¹^4*(q ^ 2 + 1)⁻¹ + q^10*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^9*q⁻¹^11*(q ^ 2
+      + 1)⁻¹^2 - q^9*q⁻¹^11*(q ^ 2 + 1)⁻¹ - 5*q^9*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 + 5*q^9*q⁻¹^9*(q ^ 2
+      + 1)⁻¹ - 3*q^9*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - 10*q^9*q⁻¹^7*(q ^ 2 + 1)⁻¹ + 2*q^9*q⁻¹^5*(q ^ 2
+      + 1)⁻¹^2 + 10*q^9*q⁻¹^5*(q ^ 2 + 1)⁻¹ + q^9*q⁻¹^5 - 5*q^9*q⁻¹^3*(q ^ 2 + 1)⁻¹
+      + q^9*q⁻¹*(q ^ 2 + 1)⁻¹ + q^8*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 - q^8*q⁻¹^10*(q ^ 2 + 1)⁻¹
+      + 3*q^8*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 + 5*q^8*q⁻¹^8*(q ^ 2 + 1)⁻¹ + q^8*q⁻¹^6*(q ^ 2
+      + 1)⁻¹^2 - 10*q^8*q⁻¹^6*(q ^ 2 + 1)⁻¹ - 4*q^8*q⁻¹^6 - 2*q^8*q⁻¹^4*(q ^ 2 + 1)⁻¹^2
+      + 10*q^8*q⁻¹^4*(q ^ 2 + 1)⁻¹ + q^8*q⁻¹^4 - 5*q^8*q⁻¹^2*(q ^ 2 + 1)⁻¹ - q^7*q⁻¹^9*(q ^ 2
+      + 1)⁻¹^2 - q^7*q⁻¹^9*(q ^ 2 + 1)⁻¹ - 3*q^7*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 + 5*q^7*q⁻¹^7*(q ^ 2
+      + 1)⁻¹ + 6*q^7*q⁻¹^7 + 4*q^7*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - 10*q^7*q⁻¹^5*(q ^ 2
+      + 1)⁻¹ - 4*q^7*q⁻¹^5 + 10*q^7*q⁻¹^3*(q ^ 2 + 1)⁻¹ + q^7*q⁻¹^3 + 3*q^6*q⁻¹^8*(q ^ 2
+      + 1)⁻¹^2 - q^6*q⁻¹^8*(q ^ 2 + 1)⁻¹ - 4*q^6*q⁻¹^8 - 3*q^6*q⁻¹^6*(q ^ 2 + 1)⁻¹^2
+      + 5*q^6*q⁻¹^6*(q ^ 2 + 1)⁻¹ + 6*q^6*q⁻¹^6 + 4*q^6*q⁻¹^4*(q ^ 2
+      + 1)⁻¹^2 - 10*q^6*q⁻¹^4*(q ^ 2 + 1)⁻¹ - 4*q^6*q⁻¹^4 + q^6*q⁻¹^2 - q^5*q⁻¹^9*(q ^ 2 + 1)⁻¹^2
+      + q^5*q⁻¹^9 + 3*q^5*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^5*q⁻¹^7*(q ^ 2
+      + 1)⁻¹ - 4*q^5*q⁻¹^7 - 2*q^5*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + 5*q^5*q⁻¹^5*(q ^ 2 + 1)⁻¹
+      + 5*q^5*q⁻¹^5 - 4*q^5*q⁻¹^3 + q^5*q⁻¹ - q^4*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 + q^4*q⁻¹^8
+      + 3*q^4*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - q^4*q⁻¹^6*(q ^ 2 + 1)⁻¹ - 4*q^4*q⁻¹^6 - 2*q^4*q⁻¹^4*(q ^ 2
+      + 1)⁻¹^2 + 5*q^4*q⁻¹^4 - 4*q^4*q⁻¹^2 + q^4 - q^3*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 + q^3*q⁻¹^7
+      + 3*q^3*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - 4*q^3*q⁻¹^5 + 5*q^3*q⁻¹^3 - 4*q^3*q⁻¹ - q^2*q⁻¹^6*(q ^ 2
+      + 1)⁻¹^2 + q^2*q⁻¹^6 + 3*q^2*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - 4*q^2*q⁻¹^4
+      + 5*q^2*q⁻¹^2 - q*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + q*q⁻¹^5 - 4*q*q⁻¹^3 - q*q⁻¹ - q⁻¹^4*(q ^ 2
+      + 1)⁻¹^2 + q⁻¹^4 - 1) * (mul_inv_cancel₀ hq0) + (q^6*q⁻¹^6*(q^9*q⁻¹*(q ^ 2
+      + 1)⁻¹ - 5*q^8*q⁻¹^2*(q ^ 2 + 1)⁻¹ + 10*q^7*q⁻¹^3*(q ^ 2 + 1)⁻¹ - 10*q^6*q⁻¹^4*(q ^ 2
+      + 1)⁻¹ + q^6*(q ^ 2 + 1)⁻¹ + 5*q^5*q⁻¹^5*(q ^ 2 + 1)⁻¹ - 4*q^5*q⁻¹*(q ^ 2
+      + 1)⁻¹ - q^4*q⁻¹^6*(q ^ 2 + 1)⁻¹ + 6*q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^4*(q ^ 2 + 1)⁻¹
+      + q^4 - 4*q^3*q⁻¹^3*(q ^ 2 + 1)⁻¹ - 4*q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - 4*q^3*q⁻¹ + q^2*q⁻¹^4*(q ^ 2
+      + 1)⁻¹ + 6*q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹ + 6*q^2*q⁻¹^2 - q^2*(q ^ 2 + 1)⁻¹ - 4*q*q⁻¹^3*(q ^ 2
+      + 1)⁻¹ - 4*q*q⁻¹^3 + q⁻¹^4*(q ^ 2 + 1)⁻¹ + q⁻¹^4 - (q ^ 2 + 1)⁻¹ - 1)) * (mul_inv_cancel₀ h1)
 
 /-- **Level 3**: `tr⁽³⁾(β_Bor) = −(q¹⁶ − 2q¹⁴ − q¹² − 5q⁸ − q⁴ − 2q² + 1) / (q⁴ Φ₆² Φ₃²)`,
 `Φ₃ = q² + q + 1`, `Φ₆ = q² − q + 1`. -/
@@ -217,9 +258,12 @@ theorem wenzl_borromean_three (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.No
   have h3' : q ^ 2 + q + 1 ≠ 0 := fun h => h3 (by rw [← h63, h, mul_zero])
   rw [trLevel_eq q hq0 hq2 (by norm_num), levelBracket_three_sq, mul_assoc, ← mul_pow, h63]
   generalize hD : q ^ 4 + q ^ 2 + 1 = D at h3 ⊢
-  field_simp
-  subst hD
-  ring
+  have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+  have eD : (q ^ 4 + q ^ 2 + 1) * D⁻¹ = 1 := by rw [hD]; exact mul_inv_cancel₀ h3
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  generalize D⁻¹ = iD at eD ⊢
+  generalize q⁻¹ = v at ev ⊢
+  linear_combination (-iD^2*q^19*v^5 - iD^2*q^18*v^4 + 3*iD^2*q^17*v^5 - iD^2*q^17*v^3 + 3*iD^2*q^16*v^4 - iD^2*q^16*v^2 - 4*iD^2*q^15*v^5 + 4*iD^2*q^15*v^3 - 4*iD^2*q^14*v^4 + 5*iD^2*q^13*v^5 + iD^2*q^12*v^4 + 5*iD^2*q^9*v^5 + 5*iD^2*q^8*v^4 + iD^2*q^5*v^5 + iD^2*q^4*v^4 + 2*iD^2*q^3*v^5 + 2*iD^2*q^2*v^4 - iD^2*q*v^5 - iD^2*v^4 + iD*q^15*v^5 + iD*q^14*v^4 - 5*iD*q^13*v^5 + iD*q^13*v^3 - 5*iD*q^12*v^4 + iD*q^12*v^2 + 10*iD*q^11*v^5 - 5*iD*q^11*v^3 + iD*q^11*v + 10*iD*q^10*v^4 - 5*iD*q^10*v^2 - 10*iD*q^9*v^5 + 10*iD*q^9*v^3 - 10*iD*q^8*v^4 + 5*iD*q^7*v^5 + q^9*v^5 + q^8*v^4 - 4*q^7*v^5 + q^7*v^3 - 4*q^6*v^4 + q^6*v^2 + 5*q^5*v^5 - 4*q^5*v^3 + q^5*v + 5*q^4*v^4 - 4*q^4*v^2 + q^4 - 4*q^3*v^5 + 5*q^3*v^3 - 4*q^3*v - 4*q^2*v^4 + 5*q^2*v^2 + q*v^5 - 4*q*v^3 - q*v + v^4 - 1) * ev + (iD*q^16*v^6 - 4*iD*q^14*v^6 + 7*iD*q^12*v^6 - 8*iD*q^10*v^6 + 2*iD*q^8*v^6 + iD*q^6*v^6 - 3*iD*q^4*v^6 + iD*q^2*v^6 + q^10*v^6 - 4*q^8*v^6 + 5*q^6*v^6 - 4*q^4*v^6 + q^2*v^6) * eD
 
 /-- **The level-3 minus level-2 Borromean trace** (`docs/audits/2026-10-10-level3-su3-channel-test.md`
 §5.2), over any field with `q` not a root of unity:
@@ -243,9 +287,14 @@ theorem wenzl_borromean_three_sub_two (q : K) (hq0 : q ≠ 0)
       = q ^ 2 * (q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1) ^ 2 by rw [← h63]; ring,
     mul_assoc (q ^ 4), ← mul_pow, h63]
   generalize hD : q ^ 4 + q ^ 2 + 1 = D at h3 ⊢
-  field_simp
-  subst hD
-  ring
+  have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+  have eD : (q ^ 4 + q ^ 2 + 1) * D⁻¹ = 1 := by rw [hD]; exact mul_inv_cancel₀ h3
+  have eE : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ h1
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  generalize D⁻¹ = iD at eD ⊢
+  generalize (q ^ 2 + 1)⁻¹ = iE at eE ⊢
+  generalize q⁻¹ = v at ev ⊢
+  linear_combination (-iD^2*iE^2*q^17*v^3 - iD^2*iE^2*q^16*v^2 + 3*iD^2*iE^2*q^15*v^3 + 3*iD^2*iE^2*q^14*v^2 - 3*iD^2*iE^2*q^13*v^3 - 3*iD^2*iE^2*q^12*v^2 + iD^2*iE^2*q^11*v^3 + iD^2*iE^2*q^10*v^2 + iD^2*iE^2*q^7*v^3 + iD^2*iE^2*q^6*v^2 - 3*iD^2*iE^2*q^5*v^3 - 3*iD^2*iE^2*q^4*v^2 + 3*iD^2*iE^2*q^3*v^3 + 3*iD^2*iE^2*q^2*v^2 - iD^2*iE^2*q*v^3 - iD^2*iE^2*v^2) * ev + (-iD*iE^2*q^16*v^4 + 2*iD*iE^2*q^14*v^4 + 5*iD*iE^2*q^10*v^4 + 5*iD*iE^2*q^6*v^4 + 2*iD*iE^2*q^2*v^4 - iD*iE^2*v^4 - iE^2*q^12*v^4 + 3*iE^2*q^10*v^4 - 2*iE^2*q^8*v^4 + 4*iE^2*q^6*v^4 - 2*iE^2*q^4*v^4 + 3*iE^2*q^2*v^4 - iE^2*v^4) * eD + (iD^2*iE*q^18*v^4 - iD^2*iE*q^16*v^4 - 3*iD^2*iE*q^14*v^4 - iD^2*iE*q^12*v^4 - 5*iD^2*iE*q^10*v^4 - 5*iD^2*iE*q^8*v^4 - iD^2*iE*q^6*v^4 - 3*iD^2*iE*q^4*v^4 - iD^2*iE*q^2*v^4 + iD^2*iE*v^4 + iD^2*q^16*v^4 - 2*iD^2*q^14*v^4 - iD^2*q^12*v^4 - 5*iD^2*q^8*v^4 - iD^2*q^4*v^4 - 2*iD^2*q^2*v^4 + iD^2*v^4) * eE
 
 end Levels
 

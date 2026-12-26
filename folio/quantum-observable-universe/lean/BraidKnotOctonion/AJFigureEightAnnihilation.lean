@@ -140,8 +140,16 @@ theorem certW_local_step_zero {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) :
       = -((q * x - 1) ^ 2 * (q * x + 1) * (q * x ^ 2 - 1)
           * (q ^ 3 * x ^ 2 - 1)) / (q ^ 2 * x ^ 8) - -feRhs q x
   simp only [feCoeff, feRhs, Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-x⁻¹^6*(q*x
+      + 1)*(q^5*x^5*q⁻¹^2*x⁻¹^2 - q^5*x^4*q⁻¹^2*x⁻¹ - q^4*x^4*q⁻¹*x⁻¹ - q^4*x^3*q⁻¹^2*x⁻¹^2
+      + q^4*x^2*q⁻¹^2*x⁻¹ + q^3*x^2*q⁻¹*x⁻¹ + 2*q^3*x^2*q⁻¹ - q^3*x*q⁻¹ - q^2*x^3*q⁻¹^2*x⁻¹^2
+      + q^2*x^2*q⁻¹^2*x⁻¹ + 2*q^2*x^2 - 2*q^2*x*q⁻¹ - q^2*x + q*x^2*q⁻¹*x⁻¹
+      + q*x*q⁻¹^2*x⁻¹^2 - q*x*q⁻¹ - 2*q*x - q*q⁻¹^2*x⁻¹ + 2*q*q⁻¹ - x - q⁻¹*x⁻¹
+      + 2)) * (mul_inv_cancel₀ hq) + (q^2*q⁻¹^2*x⁻¹^6*(q*x
+      + 1)*(q^4*x^4*q⁻¹*x⁻¹ - q^3*x^2*q⁻¹*x⁻¹ - 2*q^2*x^3*x⁻¹ + q^2*x^2*x⁻¹ - 2*q^2*x^2
+      + q^2*x - q*x^2*q⁻¹*x⁻¹ + 2*q*x^2*x⁻¹ + 2*q*x + x^2*x⁻¹ - 2*x*x⁻¹ + x
+      + q⁻¹*x⁻¹ - 2)) * (mul_inv_cancel₀ hx)
 
 /-- Local step at `k = 1`: the three ladder factors are the explicit
     `Λ_M − λ₁`, and `certW 2` is the explicit cleared form. -/
@@ -402,8 +410,9 @@ theorem figureEightOperator_annihilates_field {q : K} (hq : q ≠ 0) :
         show (0 + 2 : ℕ) = 2 from rfl, hJ0, hJ1, coloredJones41_two hq.isUnit,
         pow_zero]
       simp only [feCoeff, feRhs, Ring.inverse_eq_inv', ← div_eq_mul_inv]
-      field_simp
-      ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (-(q - 1)^2*(q + 1)*(q^3*q⁻¹ - 2*q^2*q⁻¹ + q^2 - q - 2*q⁻¹
+          + 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) h3))
   | (M + 1) =>
       have hN : 1 ≤ M + 1 := by omega
       have hx : (q : K) ^ (M + 1) ≠ 0 := pow_ne_zero _ hq

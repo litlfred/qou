@@ -5,6 +5,7 @@ export default remark({
   label: "rem:skein-mass-relation",
   title: "The Jones polynomial obeys the skein relation; the mass does not",
   uses: [
+    "prop:no-skein-mass-relation",
     "rem:skein-decomposition",
     "thm:weight-decomposition-exists",
     "conj:categorical-reeb-exists",

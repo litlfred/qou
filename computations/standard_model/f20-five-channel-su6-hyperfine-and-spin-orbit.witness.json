@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T14:02:42.285067+00:00",
-  "commitSha": "501fb957fd08f98764f2db4c720253741c5c9953",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T10:49:41.649036+00:00",
+  "commitSha": "1164cf2df21de9a245706790f4882535144561dd",
   "assertions": [
     {
       "name": "sympy_64dim_su6_5channel_weights_and_casimirs_exact",
@@ -66,7 +66,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "F20FiveChannelSU6HyperfineAndSpinOrbitBridge.f20_proton_patch_hbar_q_bracket"
+      "source": "F20FiveChannelSU6HyperfineAndSpinOrbitBridge.f20_hbar_q_bounds"
     },
     {
       "name": "flint_vs_mpmath_independent_agreement_100dps",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 79,
+  "durationMs": 20,
   "computation": "f20-five-channel-su6-hyperfine-and-spin-orbit",
   "scriptFile": "f20_five_channel_su6_hyperfine_and_spin_orbit_probe.py",
-  "scriptHash": "2f60a6e1a4cc",
-  "scriptCommitSha": "501fb957fd08f98764f2db4c720253741c5c9953",
+  "scriptHash": "e790a117cb2e",
+  "scriptCommitSha": "1164cf2df21de9a245706790f4882535144561dd",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -98,7 +98,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -115,7 +115,7 @@
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "fitted_parameters": 0,
   "selected": "none",
-  "durationMs_internal": 53101,
+  "durationMs_internal": 7739,
   "lean_module": "QOU.StandardModel.F20FiveChannelSU6HyperfineAndSpinOrbitBridge",
   "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/F20FiveChannelSU6HyperfineAndSpinOrbitBridge.lean",
   "honest_scientific_verdict": {
