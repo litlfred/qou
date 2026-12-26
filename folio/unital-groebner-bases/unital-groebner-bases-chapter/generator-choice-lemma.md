@@ -23,10 +23,12 @@ $$
 *Editorial note.* The source writes "we may choose $h_i \in I$ so that
 $h_i = g_{\gamma_i}$ for some $\gamma_i \in \Gamma$". The algorithm also asks that
 $\LT(h_i) \mid f_{i-1}$, which uses only the leading monomial of $h_i$, and this
-can fail for a generator. Take the words in $u, y, z$ with $u \cdot y = 0$,
-ordered by length and then alphabetically with $y > z$, and
-$\mathcal{G} = \{ y + z \}$. For $f = u \cdot z = u \cdot (y + z)$ the leading
-term $y$ does not divide $f$, although $\LT(u \cdot (y + z)) = \LT(f)$. So the
+can fail for a generator. Let $A$ be the free $R$-module on the words in $z, y, u$
+that do not contain $uy$, with $u \cdot y = 0$. Order the words by length and then
+alphabetically with $z < y < u$. This is a monomial ordering, and
+$\mathcal{G} = \{ y + z \}$ is a unital Gröbner basis of the ideal it generates.
+For $f = u \cdot z = u \cdot (y + z)$ the leading term $y$ does not divide $f$,
+although $\LT(u \cdot (y + z)) = \LT(f)$. So the
 lemma is stated for the equation that the algorithm uses to subtract.
 
 The source attributes this lemma to \cite{madlenerreinert1993}.
