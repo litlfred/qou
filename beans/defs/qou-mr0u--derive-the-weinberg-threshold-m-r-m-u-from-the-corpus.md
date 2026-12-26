@@ -2,7 +2,7 @@
 # qou-mr0u
 $schema: bean/1.0.0
 title: Derive the electroweak threshold M_R / M_U (sin^2 theta_W running scale) instead of listing candidates
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - electroweak
     - zero-fit
 created_at: 2026-12-11T00:30:00Z
-updated_at: 2026-12-22T16:47:02Z
+updated_at: 2026-12-26T17:45:00Z
 parent: qou-d69e
 ---
 
@@ -31,3 +31,10 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** a derivation of premise P-gen (running length = q-dimension of H^{1,0} of Bring's curve), or a proof that no candidate threshold is forced.
+
+## 2026-12-26 completed: negative result recorded (PR #20086, merged 17:41Z)
+Thread "Derive the electroweak unification threshold". Lean `QOU/StandardModel/ThresholdPeriodBound.lean`; audit `docs/audits/2026-12-26-unification-period-lower-bound.md`.
+- One loop, SM or left-right stages, every coupling of the top stage meeting at M_U: the period is at least 4.618 at the corpus's own alpha_EM and alpha_s. Sweedler, 4, [2]^2 and [4] all lie below it, so P-gen fails under these premises.
+- alpha_EM and alpha_s alone leave M_R free (`intermediate_scale_free`); a third coupling fixes M_R and M_U (`two_stage_thresholds_unique`). They are outputs, so neither k = 14 nor a listed period can be derived as an input.
+- Not settled here: the electroweak-only reading (alpha_s not meeting at M_U), an SU(4)_C stage, and the choice of left-right content and N_H (F18).
+- Tension: with alpha_U (Kashaev 42.276) and the W/Z sin^2 theta_W all six contents fail; the closest (triplet, N_H = 2) by 0.27 at two loops, 0.45 with SO(10) matching constants. The heavy spectrum is not derived, so tuning it would be a fit.
