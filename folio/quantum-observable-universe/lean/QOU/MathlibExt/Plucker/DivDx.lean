@@ -117,7 +117,8 @@ section ratFuncFinite
 
 variable {k : Type*} [Field k] [IsAlgClosed k]
 
-theorem isDx_derivation : IsDx (k := k) (F := RatFunc k) (RatFunc.derivation k) := fun _ => rfl
+theorem isDx_derivation : IsDx (k := k) (F := RatFunc k) (RatFunc.derivation k) := fun f =>
+  RatFunc.derivation_apply f
 
 /-- At a finite place of `k(x)` there is a uniformizer `τ` with `ord (dτ/dx) = 0`. -/
 theorem exists_unif_finite (v : HeightOneSpectrum (chart₁ k (RatFunc k))) :
@@ -140,7 +141,8 @@ theorem exists_unif_finite (v : HeightOneSpectrum (chart₁ k (RatFunc k))) :
   set pl : Place (chart₁ k (RatFunc k)) (chart₂ k (RatFunc k)) := Sum.inl v
   have hD := isDx_derivation (k := k)
   have hτ' : pord pl τ = 1 := hτ
-  have hne : RatFunc.formalDeriv τ ≠ 0 := hD.deriv_unif_ne_zero pl hτ'
+  have hne : RatFunc.formalDeriv τ ≠ 0 := by
+    rw [← RatFunc.derivation_apply]; exact hD.deriv_unif_ne_zero pl hτ'
   refine ⟨τ, hτ, hne, le_antisymm ?_ ?_⟩
   · have hX : algebraMap k[X] (RatFunc k) X ∈ (isNormVal_pord pl).valRing :=
       (isNormVal_pord pl).mem_of_nonneg (Or.inr (pord_x_nonneg (k := k) (F := RatFunc k) v))
@@ -148,8 +150,9 @@ theorem exists_unif_finite (v : HeightOneSpectrum (chart₁ k (RatFunc k))) :
       (residueIs_pord pl) (hD.boundedBelow pl) hD.exists_ne_zero hX
     rw [hD.x] at hm
     rcases (isNormVal_pord pl).nonneg_of_mem hm with h0 | h0
-    · exact absurd h0 (one_div_ne_zero (show RatFunc.derivation k τ ≠ 0 from hne))
-    · change 0 ≤ pord pl (1 / RatFunc.formalDeriv τ) at h0
+    · exact absurd h0 (one_div_ne_zero (show RatFunc.derivation k τ ≠ 0 by rw [RatFunc.derivation_apply]; exact hne))
+    · rw [RatFunc.derivation_apply] at h0
+      change 0 ≤ pord pl (1 / RatFunc.formalDeriv τ) at h0
       rw [one_div, (isNormVal_pord pl).inv hne] at h0
       change 0 ≤ -ord (RatFunc k) v (RatFunc.formalDeriv τ) at h0
       omega

@@ -2145,8 +2145,8 @@
   },
   "QOU/MathlibExt/Plucker/RatFuncDeriv.lean": {
    "field-class": 1,
-   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
-   "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The constant field K must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24; reason rewritten on branch claude/project-thread-dvvvf6 (2026-12-26)",
+   "reason": "Reviewed 2026-12-26: d/dx on K(x) (RatFunc.derivation) and its uniqueness are stated over [CommRing K] [IsDomain K], as instances of Derivation.extendLocalization and Derivation.ext_of_isLocalization in MathlibExt/DerivationLocalization.lean, which hold for every localisation of a commutative ring. The one remaining [Field K] binder is the quotient-rule section (RatFunc.formalDeriv and its lemmas), which is written with RatFunc.num and RatFunc.denom; these are defined only over a field, because a reduced fraction needs the normalised gcd of K[x]. RatFunc.derivation_apply identifies the two over a field."
   },
   "QOU/MathlibExt/Plucker/Weight.lean": {
    "field-class": 2,
