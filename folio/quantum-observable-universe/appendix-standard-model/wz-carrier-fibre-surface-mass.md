@@ -3,7 +3,7 @@ Let $q$ be the deformation parameter, $h = q - q^{-1}$ and $D = [2]_q/2 = \cosh\
 *Conjecture.* The masses of the $W$ and $Z$ carriers satisfy the three premises
 
 1. *Carrier mass on the fibre surface*: the mass of the carrier $T(2,2k)$ is read on its fibre surface $F_k$ with the raw Euler weight $D^{-\chi(F_k)}$;
-2. *Step from the Hecke trace*: the trace factor of that carrier is $2P_k(h)$;
+2. *Carrier read with one extra twist* (a $W$/$Z$-only orientation bit): the trace factor of that carrier is $2P_k(h)$. On the two-strand Hecke algebra ($g^2 = 1 + hg$) the symmetrising trace $\tau_0$ gives $\tau_0(g^{2k}) = 2P_{k-1}(h)$, so $2P_k(h) = \tau_0(g^{2k}\cdot g^2)$: the carrier word is read with one extra positive full twist $g^2$, which acts by $q^2$ on the symmetric and $q^{-2}$ on the antisymmetric channel. Equivalently, the word is read against the trace of the mirrored generator. This bit is not the positive-versus-mirror bit that the charged leptons share with the root choice $q > 1$; read with that shared bit, the trace factor would be $2P_{k-1}(h)$;
 3. *Mass linear in the weight*: $m_k = c\cdot 2P_k(h)\cdot D^{-\chi(F_k)}$, with one scale $c$ for every carrier.
 
 *Consequence.* Under the three premises
@@ -16,5 +16,7 @@ $$
 *Proof of the consequence from the premises.* By premise 3 the masses are $m_k = c\cdot 2P_k(h)\cdot D^{2k-2}$ with the same $c$, so the ratio of two masses is the ratio of their trace factors times the ratio of their weights; the scale cancels. Premise 1 gives $D^{4}/D^{2} = D^{2}$ for the weights of $Z$ and $W$, and premise 2 gives $2P_3/2P_2$ for the trace factors. With denominators cleared this is $m_Z\cdot 2P_2 = m_W\cdot 2P_3\cdot D^2$, or $4\, m_Z\cdot 2P_2 = m_W\cdot 2P_3\cdot(q+q^{-1})^2$, which is a :refterm[ring]{#ring} identity and needs no division.
 
 *What the same rule says about the Higgs.* Applied to $H = T(2,8)$ the three premises give $M_H/M_W = (P_4/P_2)\,D^{4}$ and $M_H/M_Z = (P_4/P_3)\,D^{2}$. These are not the dressings $D^{+1}$ and $D^{-1}$ of the anchor formulas in [the Higgs-as-$T(2,8)$ conjecture](#conj:higgs-t28), so the two cannot both hold; the negative is recorded there. The Higgs row of the accuracy scorecard rests on $m_H = [3]_{q_0} v/6$ and does not use either.
+
+*The other reading of the bit.* If the $W$ and $Z$ carriers were read with the leptons' bit, premise 2 would give $2P_{k-1}$ and premises 1 and 3 would give $M_Z/M_W = (P_2(h)/P_1(h))\,D^2$. With the proton-pinned $q_0$ this reading gives $\hat s^2(M_Z) = 0.17928$; the reading stated in premise 2 gives $0.2312497$. Both are consequences of the premises, and neither is chosen by comparison with measurement; the bit itself is not derived.
 
 *What it feeds.* With the proton-pinned $q_0$ the ratio fixes the on-shell (OS) angle $s^2_{\mathrm{OS}} = 1 - M_W^2/M_Z^2$. The modified minimal-subtraction (MS) angle $\hat s^2(M_Z)$ follows from it by the Standard Model relation $\hat s^2 = 1 - c^2_{\mathrm{OS}}(1 - \Delta\hat\rho)$ at full one loop with the higher orders of Degrassi, Gambino and Giardino \cite{degrassi-gambino-giardino2015}, so $\hat s^2(M_Z)$ is a corollary of this conjecture and carries no information beyond $s^2_{\mathrm{OS}}$.
