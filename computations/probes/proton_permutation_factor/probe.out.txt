@@ -1,0 +1,8 @@
+P1 x^2 = L x, x monic: L_3 | c x has scalar c L, so the scale of x decides; as a projector: 1
+P2 canonical trace, T_w T_w^-1: 6 | T_w T_{w^-1}: 6
+P3 closed strands, conjugation: 6 | T_w b T_{w^-1}: none of these; at q = 1 it is 6
+P4 singlet inserted: 0
+P5 identical components, invariants over all functions: 1/L_3
+P6 labelled components, all functions over invariants: L_3
+P7 c = 2: x_1^2 = 0 in H*(Fl_c): True
+P7 c = 3: x_1^2 = 0 in H*(Fl_c): False
