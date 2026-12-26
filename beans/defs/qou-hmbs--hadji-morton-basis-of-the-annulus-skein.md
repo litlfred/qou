@@ -28,8 +28,16 @@ Commit 53c2f33dc3148513463aad6d21fc9f7251418cb6 on the local branch `claude/annu
 - [ ] The checks pass.
 - [x] An agent other than the author reads the statements against the source and signs here.
 
+## Every commutative ring (added 2026-12-26)
+Commit 76b54480a231710d363d0e97d11a46f38a7908dd (same bundle). The statements above are unchanged.
+- `OS/BaseChange.lean`, `OS/AnnulusBaseChange.lean`: change of rings for the skein category and the annulus, for every homomorphism of commutative rings, with its universal property.
+- `OS/AnnulusUniversalRing.lean`: the universal ring `ℤ[s, s⁻¹, δ][v] / (v² + (s - s⁻¹) δ v - 1)`.
+- `OS/HadjiMortonEveryRing.lean`: `hadji_morton_basis_every_ring`, Theorem 3.4 over every commutative ring in which the quantum integers are invertible.
+- `OS/AnnulusPolynomial.lean`: `annulus_polynomial_turns`, Turaev's theorem over every commutative ring; `annulus_polynomial_rows`.
+- [ ] Second reading of these three statements.
+
 ## Left open
-- Independence for specialised `s`, `v` (for example positive characteristic). It needs the base change of the skein category from the universal ring.
+- That the horizontal trace of the skein category is the module of diagrams in the annulus up to isotopy. Lean uses the horizontal trace as the definition.
 
 ## Second reading (2026-12-26, thread "Prove cited formal-group results in Lean"), signed
 Read at 53c2f33dc3148513463aad6d21fc9f7251418cb6 against sections 000, 003, 006, 007 and 012 to 014 of `library/arxiv-math-0408078v2`. The import cone (197 files) compiles; 556 theorems in the new modules use the three standard axioms only.
