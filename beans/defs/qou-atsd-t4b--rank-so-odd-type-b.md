@@ -8,7 +8,7 @@ priority: normal
 tags:
     - 8f-atomicity
 created_at: 2026-12-25T18:30:00Z
-updated_at: 2026-12-26T12:50:00Z
+updated_at: 2026-12-26T13:20:00Z
 parent: qou-atsd
 ---
 
@@ -25,4 +25,13 @@ rank_eq_card_odd, rankGroupEqRankLie_odd, so5_groupRank_eq_two.
 Dec 25: type B done, folded into PR #15656 (ready, with the merge thread).
 Dec 26: characteristic p. Branch claude/t4-infinite-field (0279c5c0975, stacked on #15656) proves
 every T4 rank and instance over any infinite field with 2 != 0 (GenericDiagonal, ring-level).
-Open: finite fields (regular elements need |K| large), char 2, non-split forms.
+PR #19875 (stacked on #15656, owner tap Dec 26).
+Dec 26: finite fields. Branch claude/t4-finite-field (6ca20a80169, stacked on #19875): every T4 rank and
+instance holds over any field with 2 != 0 and |K| >= n^2 + n (n = dim V), via
+IsHomogeneous.eq_zero_of_forall_eval_eq_zero_of_le_card; examples SL3/F_13, SO5/F_31. The bound is crude (sharp
+bounds would be about n; not needed).
+Char 2 FAILS (counterexample, not in Lean): sl2 in char 2 is the Heisenberg algebra ([h,e]=[h,f]=0, [e,f]=h);
+every x has (ad x)^2 = 0, so every Engel subalgebra is all of sl2 and LieAlgebra.rank sl2 = 3, while the diagonal
+torus of SL2 has dimension 1. So RankGroupEqRankLie with this datum is false for SL2 over every field of char 2
+with |K| >= 3.
+Open: non-split forms; a Lean proof of the char-2 counterexample.
