@@ -2,14 +2,14 @@
 # qou-wu04
 $schema: bean/1.0.0
 title: Prove cited result cspaper#theorem:1 (neumann-cspaper) in Lean
-status: todo
+status: in-progress
 type: task
 tags:
     - cited-result
     - statement-to-correct
     - stabilization
 created_at: 2026-12-23T17:29:33Z
-updated_at: 2026-12-24T07:27:34Z
+updated_at: 2026-12-26T20:13:58Z
 parent: qou-5vkl
 ---
 
@@ -45,3 +45,21 @@ Statement corrected: QOU.HyperbolicVolume.Neumann.NeumannTheorem1, with the volu
 2026-12-24: PR 18590 (issue 18578), head fedc75c292, is with the merge steward: 14 ratchets with no new crossing, KG check pass. The algebra is in QOU/Core/NeumannGluingEquations over a commutative ring. OPEN: `ChernSimonsPart` (Yoshida's analyticity theorem, Dupont's rationality theorem, Meyerhoff's special singular frame fields) and an independent second reading of the statement.
 
 2026-12-24: PR 18590 MERGED (merge commit 200b083762). This bean stays open for `ChernSimonsPart` and an independent second reading of the statement.
+
+## Second reading (2026-12-26, thread "Clear stalled milestone items, part 1")
+
+Read against `library/cspaper` (sections 0 to 2) from origin/main: `Neumann/{Statement,FrameField,RealPart}.lean` and `QOU/Core/NeumannGluingEquations.lean`. Reading only: nothing was compiled by the reader. **Signed: the statement `NeumannTheorem1` agrees with Theorem 1 of the source.** The theorem itself is not proved; `ChernSimonsPart` stays open.
+
+Compared: equation (*) with C1, C2 of Proposition 2.3 and the log-parameters; the formula for V modulo i pi^2 Z; alpha depends on c only, is imaginary for real c and in i pi^2 Q for rational c; the filling (p u + q v = 2 pi i, ps - qr = 1, lambda = r u + s v, or complete with lambda = 0); the deformation; the sign and size of the Chern-Simons term near the link.
+
+Remarks, none of which changes the verdict:
+1. `alphaZero` has the opposite sign from the printed alpha_0. The source seems to drop complex conjugates on the log terms in (3.4) to (3.6) when c is not real. The theorem only asserts that alpha exists, and for real c both values are 0.
+2. `IsChernSimons` is a relation: the theorem speaks about every value given by a special frame field. That such a field exists, and that the value is unique modulo pi^2, is Meyerhoff's theorem and is not claimed.
+
+Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
+
+2026-12-26: claim released by thread 'Clear stalled milestone items, part 2'. The whole of ChernSimonsPart is handed to thread 'Clear stalled milestone items, part 1', which asked for it. No unmerged work exists on it.
+
+## 2026-12-26 claim
+
+Claimed by thread "Clear stalled milestone items, part 1": `ChernSimonsPart`, released today by "Clear stalled milestone items, part 2". Order: the integral of a special singular frame field does not depend on the fundamental domain; it does not depend on the frame field modulo pi^2 (Meyerhoff); then the deformation (Yoshida) and the rationality (Dupont). Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
