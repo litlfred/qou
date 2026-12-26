@@ -88,7 +88,7 @@ theorem roundTrip_B_weak :
   have e := Ring.mul_inverse_cancel q hq
   have en := Ring.mul_inverse_cancel _ hn
   unfold roundTrip Ja Jb
-  simp [trace_fin_three, ent_mul, ent_kop, ent_add, ent_sub, ent_smul, ent_neg, ent_one, ent_zero, Fin.sum_univ_three]
+  simp [KernelKit.trace_fin_three, ent_mul, ent_kop, ent_add, ent_sub, ent_smul, ent_neg, ent_one, ent_zero, Fin.sum_univ_three]
   grind
 
 /-- It is the bare-letter value times `(2/(q²+1))²`. -/
