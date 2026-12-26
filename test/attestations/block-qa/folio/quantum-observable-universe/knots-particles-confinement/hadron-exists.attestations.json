@@ -334,6 +334,22 @@
         "reviewed_at": "2026-12-26T11:57:23.656766Z",
         "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
         "evidence": "Judged on content only (not compiled here). r3 sentence moved out, but hadron-exists-proof.md:6 ('is stable') and :27 ('and H_p is crossing-stable') still claim crossing-stability, which needs non-splitness (def:hadron) and is no longer proved: change to 'has negative crossing energy'. Title hadron-exists.ts:10 'Existence of hadrons' claims a hadron (non-split by def:hadron) the statement no longer gives: retitle (e.g. 'A hadron-form composite with negative crossing energy') or prove non-splitness in Lean (bean qou-f3lk). Lean docstrings (hadron-exists.lean module doc 'A stable hadron exists') should match."
+      },
+      {
+        "field_hash": {
+          "md": "9b02378d9f38",
+          "ts": "e15ce3932fc8",
+          "lean": "febe00a6dbac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-w2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:09:48.599407Z",
+        "reviewed_sha": "e334a786f8499b98e041ecf1b038ce8b821118b9",
+        "evidence": "Judged on content (Lean changes comment-only, hadron-exists.lean:9-13,26). v3 asks done: proof says 'has negative crossing energy' (no stability claim), title 'A hadron-form composite with negative crossing energy', module docstring matches; statement md:3 sends non-splitness to rem:hadron-exists-non-split. Statement matches hadron_exists_stable (:154-163): two components, energy -2qi<0, constituents leftTrefoil with -3qi<0 and prime."
       }
     ],
     "proof-rater-strategy-clarity": [

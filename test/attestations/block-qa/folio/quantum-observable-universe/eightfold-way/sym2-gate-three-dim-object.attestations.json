@@ -54,6 +54,21 @@
         "reviewed_at": "2026-12-26T11:56:10.427281Z",
         "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
         "evidence": "sym2-gate-three-dim-object.md:1-6 generic q, classical dim, CG/FS cited (fulton-harris1991), root of unity in scope note; Sym2GateMultiplicity.lean:227 dimOfMult_ne_three_of_gate compiles, axioms std; count model (line ~160 sym2SingletCount) matches displayed count; proof derives count from Sym2(M(x)V)=Sym2M(x)Sym2V+L2M(x)L2V, explains. Nit (non-blocking): md:5 quantifier order, prefer 'Every object W whose Sym^2 W contains no singlet has even dimension'."
+      },
+      {
+        "field_hash": {
+          "md": "bda4c2d5037b",
+          "ts": "3ce61429a2fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-w2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:09:48.767005Z",
+        "reviewed_sha": "e334a786f8499b98e041ecf1b038ce8b821118b9",
+        "evidence": "Only the quantifier-order nit changed (md:5): 'Every object W of this category whose Sym^2 W has no singlet has even dimension' - correct. Lean unchanged; dimOfMult_ne_three_of_gate axioms propext/Classical.choice/Quot.sound."
       }
     ]
   }
