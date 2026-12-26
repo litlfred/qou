@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:22:01.424668+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T14:42:43.810615+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "gtgr_ias_su4_restoration_monotonic_and_sub_1sigma_median",
@@ -380,7 +380,7 @@
       "mpmath_vs_flint_P_ee_8B_diff": "1.66026779899e-86",
       "mpmath_vs_flint_208Pb_NGK_diff_MeV": "5.24617243062e-89",
       "mpmath_vs_flint_Q_GT_90Zr_surf_diff": "8.05228469216e-87",
-      "elapsed_ms": 25
+      "elapsed_ms": 31
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",

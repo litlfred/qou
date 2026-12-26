@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T15:58:10.439893+00:00",
-  "commitSha": "3f101c4e290bdb90309456bd3a31bf25966be4c6",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T14:43:09.915713+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "sympy_all_pivotal_and_bidoublet_identities_zero_defects",
@@ -78,7 +78,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 164,
+  "durationMs": 13,
   "computation": "f1-f5-ribbon-electroweak-unification",
   "scriptFile": "f1_f5_ribbon_electroweak_unification_probe.py",
   "scriptHash": "c377a27d3153",
@@ -90,12 +90,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -113,7 +116,7 @@
       "f5_already_retired_on_c_selection": true,
       "measurement_based_assertions": 0,
       "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F1F5RibbonElectroweakUnificationBridge.lean",
-      "elapsed_sec_str": "96.821"
+      "elapsed_sec_str": "15.538"
     },
     "sympy_exact_pivotal_unification_audit": {
       "gl5_total_distinct_nu_e_slots": 20,

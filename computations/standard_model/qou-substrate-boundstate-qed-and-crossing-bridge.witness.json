@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-26T13:25:45.774962+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T14:49:41.839292+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 22,
   "computation": "qou-substrate-boundstate-qed-and-crossing-bridge",
   "scriptFile": "qou_substrate_boundstate_qed_and_crossing_bridge_probe.py",
   "scriptHash": "38641d4b9898",
@@ -102,7 +102,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "lean_module": "QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge",
-      "elapsed_ms": 191
+      "elapsed_ms": 325
     },
     "symbolic_verification": {
       "p1_positronium_ratio_cleared": 0,
@@ -150,16 +150,16 @@
       "crossing_60deg_M_mol_over_M_bha": "1.777777777777777777777777777777777777777777777777777777777777777777777777777777777778"
     },
     "pillar4_gamma_z_afb_asymmetry_85dps": {
-      "sin2_theta_eff_l_QOU": "0.2315397101387269645922306983138169382722786644628100000000000000000000000000000000000",
-      "v_l_QOU": "-0.03692057972254607081553860337236612345544267107438000000000000000000000000000000000000",
+      "sin2_theta_eff_l_QOU": "0.2315397163479020398998942270469247161713146227308200000000000000000000000000000000000",
+      "v_l_QOU": "-0.03692056730419592020021154590615056765737075453836000000000000000000000000000000000000",
       "a_l_exact": "-0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-      "A_l_chiral_asymmetry_QOU": "0.1468814453377306265588937725162694373969473691034861774853261121840197588492251129699",
-      "A_FB_0_l_Zpole_QOU": "0.01618061923837556251013502444993363418470459737751152266696418033563672379923190710675",
+      "A_l_chiral_asymmetry_QOU": "0.1468813964695369506902869771935785760344873117509934605805411780815834275880526461002",
+      "A_FB_0_l_Zpole_QOU": "0.01618060847163097635180748332386921342711721016856013844762307151938978278614318330493",
       "A_FB_universal_upper_bound": "0.75",
       "sign_flip_scan_regimes": {
-        "below_MZ_PETRA_like": "-0.0933758254980591",
-        "at_MZ_Zpole": "7.65261619227870e-7",
-        "above_MZ_LEP2_like": "0.288352315524854"
+        "below_MZ_PETRA_like": "-0.0933758255014568",
+        "at_MZ_Zpole": "7.65261104432038e-7",
+        "above_MZ_LEP2_like": "0.288352315589659"
       }
     },
     "comparison_boundary_experimental": {

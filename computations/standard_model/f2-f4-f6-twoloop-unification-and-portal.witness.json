@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T18:01:07.270646+00:00",
-  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+  "computedAt": "2026-12-26T14:41:35.935801+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "sympy_exact_6_stage_t2_twoloop_portal_and_majorana_checks",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 12,
   "computation": "f2-f4-f6-twoloop-unification-and-portal",
   "scriptFile": "f2_f4_f6_twoloop_unification_and_portal_probe.py",
   "scriptHash": "86118adf7df8",
-  "scriptCommitSha": "bcc1a17ccbd7ecb08de3c5b6e6a10198851c8f85",
+  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
   "precisionMetadata": {
     "compute_dps": 125,
     "output_dps": 85,
@@ -102,8 +102,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

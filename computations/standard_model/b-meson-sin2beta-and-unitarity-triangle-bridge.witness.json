@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:45:50.758608+00:00",
-  "commitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
+  "computedAt": "2026-12-26T14:42:44.580315+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "stage_t2_sympy_identities_exact",
@@ -132,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 12,
   "computation": "b-meson-sin2beta-and-unitarity-triangle-bridge",
   "scriptFile": "b_meson_sin2beta_and_unitarity_triangle_bridge_probe.py",
   "scriptHash": "24418c5b1589",
-  "scriptCommitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -145,7 +145,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",

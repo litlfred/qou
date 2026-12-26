@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T13:28:21.363185+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T14:42:24.871856+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_exact_zero_defect",
@@ -70,7 +70,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 13,
   "computation": "running-qed-alpha-mz-and-leptonic-vp-bridge",
   "scriptFile": "running_qed_alpha_mz_and_leptonic_vp_probe.py",
   "scriptHash": "537cb8f13588",
@@ -108,7 +108,7 @@
     "output_dps": 85,
     "max_flint_vs_mpmath_rel_diff": "6.68880873196977687143414e-103",
     "dyson_resummation_rel_residual": "0e-102",
-    "elapsed_ms": 392
+    "elapsed_ms": 277
   },
   "sympy_stage_t2_defects": {
     "dyson_inverse_linearity_defect": "0",

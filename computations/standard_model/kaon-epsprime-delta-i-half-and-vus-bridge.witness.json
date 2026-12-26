@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:45:56.657888+00:00",
-  "commitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
+  "computedAt": "2026-12-26T14:41:52.651696+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "stage_t2_sympy_identities_exact",
@@ -145,7 +145,7 @@
   "computation": "kaon-epsprime-delta-i-half-and-vus-bridge",
   "scriptFile": "kaon_epsprime_delta_i_half_and_vus_bridge_probe.py",
   "scriptHash": "fffd28aa404c",
-  "scriptCommitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -154,7 +154,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T13:29:09.879536+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T14:42:27.116960+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "sympy_all_9_stage_t2_identities_zero_defect",
@@ -94,7 +94,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 21,
   "computation": "top-helicity-and-w-boson-decays-bridge",
   "scriptFile": "top_helicity_and_w_boson_decays_probe.py",
   "scriptHash": "a6239f31d8ac",
@@ -134,7 +134,7 @@
     "rk4_as_MW_conv": "1.99545416376595584626213e-22",
     "rk4_as_mt_conv": "4.11879383521784842441442e-19",
     "fgkm_nlo_sum_rule_res": "0e-118",
-    "elapsed_ms": 212
+    "elapsed_ms": 344
   },
   "sympy_stage_t2_defects": {
     "kallen_chirality_product_defect": "0",

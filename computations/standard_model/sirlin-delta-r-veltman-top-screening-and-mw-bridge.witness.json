@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T13:28:36.212208+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T14:42:25.916440+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_exact_zero_defect",
@@ -70,7 +70,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 12,
   "computation": "sirlin-delta-r-veltman-top-screening-and-mw-bridge",
   "scriptFile": "sirlin_delta_r_veltman_top_screening_and_mw_probe.py",
   "scriptHash": "2645211d30d2",
@@ -109,7 +109,7 @@
     "max_flint_vs_mpmath_rel_diff": "5.66366836539396185983034e-103",
     "sirlin_master_rel_residual": "0e-101",
     "discriminant_rel_residual": "0e-101",
-    "elapsed_ms": 382
+    "elapsed_ms": 363
   },
   "sympy_stage_t2_defects": {
     "sirlin_weinberg_discriminant_defect": "0",
@@ -128,7 +128,7 @@
     "m_H_custodial_1L_GeV": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
     "alpha_s_MZ_QOU": "0.11795",
     "da_had5_QOU_SVZ_VMD_MZ": "0.02753353072459400105270553662676186730178291547789229598312820687542250755942415985242",
-    "sin2_theta_eff_l_Wave29": "0.23153971013872696459223069831381694"
+    "sin2_theta_eff_l_Wave29": "0.23153971634790203989989422704692472"
   },
   "three_tier_sirlin_mw_collapse_85dps": {
     "A0_GeV": "37.28037732532169343725370157700078167174547408806287421348006410674328574019235778074",
@@ -197,11 +197,11 @@
   },
   "onshell_to_effective_mixing_shift_85dps": {
     "sW2_onshell": "0.2236106654891421488349821073174115109772096838857009150034560970585750110405980584728",
-    "sin2_theta_eff_l_Wave29": "0.23153971013872696459223069831381694",
-    "total_shift_s2eff_minus_sW2": "0.007929044649584815757248590996405429022790316114299084996543902941424988959401941527173",
+    "sin2_theta_eff_l_Wave29": "0.23153971634790203989989422704692472",
+    "total_shift_s2eff_minus_sW2": "0.007929050858759891064912119729513209022790316114299084996543902941424988959401941527173",
     "veltman_cW2_drho_part": "0.006403631419450778337759711564396145048982873750505486440185187653445772205308245494829",
-    "remainder_dkap_part": "0.001525413230134037419488879432009283973807442363793598556358715287979216754093696032343",
-    "veltman_drho_share_pct": "80.7617021022"
+    "remainder_dkap_part": "0.001525419439309112727152408165117063973807442363793598556358715287979216754093696032343",
+    "veltman_drho_share_pct": "80.7616388584"
   },
   "comparison_boundary_experimental": {
     "source": "PDG 2024 (PRD 110, 030001); Sirlin (PRD 22 (1980) 971); Veltman (Nucl. Phys. B 123 (1977) 89); Steinhauser (PLB 429 (1998) 158); Djouadi & Verzegnassi (PLB 195 (1987) 265)",

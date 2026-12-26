@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:19:18.826801+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T14:41:53.799767+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_no_arm_selection",
@@ -92,7 +92,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Stage-3 ribbon BR_SD = 7.1116001e-10 (f_K-free) / 6.8617110e-10 (direct QOU F_K)"
+      "source": "Stage-3 ribbon BR_SD = 7.1115997e-10 (f_K-free) / 6.8617106e-10 (direct QOU F_K)"
     },
     {
       "name": "sweedler_k6_excluded_over_200x_by_bnl_e871",
@@ -141,7 +141,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 12,
   "computation": "kl-mumu-unitarity-and-gim-fcnc-bridge",
   "scriptFile": "kl_mumu_unitarity_and_gim_fcnc_bridge_probe.py",
   "scriptHash": "d9aa4acb1186",
@@ -173,7 +173,7 @@
   "parameters": {
     "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
     "alpha_em_inv_form_c_bloch_b3": "137.03599917369576068487082888165490093696745523009713052906372861469357360018624",
-    "sin2_thetaW_MSbar_DGG": "0.23124971013872696459223069831381694",
+    "sin2_thetaW_MSbar_DGG": "0.23124971634790203989989422704692472",
     "G_F_sigma_minus1_GeV_inv2": "1.1663787681654498856283065392360652e-5",
     "M_W_plancherel_torus_link_GeV": "80.355161799285167991726373382484398",
     "x_t_qou": "4.1356444061335175484872584649075802",
@@ -306,7 +306,7 @@
       "P_c_Y_qou_pull_vs_GH06_sigma": "0.481728",
       "F_K_qou_pdg_MeV_short": "153.3426809",
       "alpha_inv_MZ_qou_short": "128.9500083",
-      "sin2_thetaW_qou_short": "0.2312497101",
+      "sin2_thetaW_qou_short": "0.2312497163",
       "ps_ratio_KL_over_Kp": "1.002284502",
       "arms": {
         "stage2_wave14_jm_h5_unframed": {
@@ -319,10 +319,10 @@
           "top_amplitude_Re_lamt_Yt": "-0.00026500892",
           "charm_amplitude_Re_lamc_YNL": "-5.5254482e-5",
           "charm_over_top_constructive_pct": "20.8500",
-          "BR_SD_direct_QOU_fK_85dps": "5.815072280982113711152457040876723425988046265850465145178294378596102402328800300648e-10",
-          "BR_SD_direct_QOU_fK_short": "5.8150723e-10",
-          "BR_SD_fK_free_ratio_85dps": "6.609384232428637122410718325036601982536855641210161408695727407428698740111534097570e-10",
-          "BR_SD_fK_free_ratio_short": "6.6093842e-10",
+          "BR_SD_direct_QOU_fK_85dps": "5.815071968706691681031596840438836147648675064779456968900437589210759193262074706319e-10",
+          "BR_SD_direct_QOU_fK_short": "5.8150720e-10",
+          "BR_SD_fK_free_ratio_85dps": "6.609383877497838189624851625637758679795113037830927177275106838396889891999235616215e-10",
+          "BR_SD_fK_free_ratio_short": "6.6093839e-10",
           "BR_SD_fraction_of_PDG_total_pct": "9.66284",
           "fK_free_cancellation_rel_resid": "[+/- 1.60e-113]"
         },
@@ -336,10 +336,10 @@
           "top_amplitude_Re_lamt_Yt": "-0.00027846849",
           "charm_amplitude_Re_lamc_YNL": "-6.9424734e-5",
           "charm_over_top_constructive_pct": "24.9309",
-          "BR_SD_direct_QOU_fK_85dps": "6.861711016614046221003321724000999961753373846575197851449769997781839009751834414565e-10",
-          "BR_SD_direct_QOU_fK_short": "6.8617110e-10",
-          "BR_SD_fK_free_ratio_85dps": "7.111600114426570289364518504977279557912593365275778373953267137757546203450060970317e-10",
-          "BR_SD_fK_free_ratio_short": "7.1116001e-10",
+          "BR_SD_direct_QOU_fK_85dps": "6.861710648133036867153865965758653768635769050724691857318909589722250150355959171583e-10",
+          "BR_SD_direct_QOU_fK_short": "6.8617106e-10",
+          "BR_SD_fK_free_ratio_85dps": "7.111599732526256804878732576707981039364580732322827730316284552459156912861955084908e-10",
+          "BR_SD_fK_free_ratio_short": "7.1115997e-10",
           "BR_SD_fraction_of_PDG_total_pct": "10.3971",
           "fK_free_cancellation_rel_resid": "[+/- 1.78e-113]"
         },
@@ -353,10 +353,10 @@
           "top_amplitude_Re_lamt_Yt": "-0.00027811031",
           "charm_amplitude_Re_lamc_YNL": "-6.9011488e-5",
           "charm_over_top_constructive_pct": "24.8144",
-          "BR_SD_direct_QOU_fK_85dps": "6.831314213400085919974647897690680138034350465809830913132517486065988590034246106584e-10",
-          "BR_SD_direct_QOU_fK_short": "6.8313142e-10",
-          "BR_SD_fK_free_ratio_85dps": "7.097209118003404696177737019407130757619376673438720660518157462331940907834436873964e-10",
-          "BR_SD_fK_free_ratio_short": "7.0972091e-10",
+          "BR_SD_direct_QOU_fK_85dps": "6.831313846551416474100135444923556812420687394304508468322292660449108403504481457966e-10",
+          "BR_SD_direct_QOU_fK_short": "6.8313138e-10",
+          "BR_SD_fK_free_ratio_85dps": "7.097208736875902668597695115995739653929124249887703227015657055093672178123497857722e-10",
+          "BR_SD_fK_free_ratio_short": "7.0972087e-10",
           "BR_SD_fraction_of_PDG_total_pct": "10.3760",
           "fK_free_cancellation_rel_resid": "[+/- 1.76e-113]"
         },
@@ -370,12 +370,12 @@
           "top_amplitude_Re_lamt_Yt": "-0.00028344163",
           "charm_amplitude_Re_lamc_YNL": "-6.9416354e-5",
           "charm_over_top_constructive_pct": "24.4905",
-          "BR_SD_direct_QOU_fK_85dps": "7.058954621908019251564132096004869224769345564454289196343059480248911035883895831575e-10",
-          "BR_SD_direct_QOU_fK_short": "7.0589546e-10",
-          "BR_SD_fK_free_ratio_85dps": "7.316311654010299817571754064432392404707969081483927159178922882111141676952896235232e-10",
-          "BR_SD_fK_free_ratio_short": "7.3163117e-10",
+          "BR_SD_direct_QOU_fK_85dps": "7.058954242834823402052531679603195749982413899860174870127679466252874832447162734205e-10",
+          "BR_SD_direct_QOU_fK_short": "7.0589542e-10",
+          "BR_SD_fK_free_ratio_85dps": "7.316311261116764008573720449133045879817511518233940099042208250112943226425841682421e-10",
+          "BR_SD_fK_free_ratio_short": "7.3163113e-10",
           "BR_SD_fraction_of_PDG_total_pct": "10.6964",
-          "fK_free_cancellation_rel_resid": "[+/- 1.76e-113]"
+          "fK_free_cancellation_rel_resid": "[+/- 1.75e-113]"
         },
         "stage3_wave15_ribbon_down_and_cu": {
           "arm_id": "stage3_wave15_ribbon_down_and_cu",
@@ -387,10 +387,10 @@
           "top_amplitude_Re_lamt_Yt": "-0.00030905228",
           "charm_amplitude_Re_lamc_YNL": "-6.9404840e-5",
           "charm_over_top_constructive_pct": "22.4573",
-          "BR_SD_direct_QOU_fK_85dps": "8.120333215464353644523468626438891317541663909649871363068724094018444702185921684880e-10",
-          "BR_SD_direct_QOU_fK_short": "8.1203332e-10",
-          "BR_SD_fK_free_ratio_85dps": "8.416531794207402530671589645569148253542377366581275860452350425644477926246460943581e-10",
-          "BR_SD_fK_free_ratio_short": "8.4165318e-10",
+          "BR_SD_direct_QOU_fK_85dps": "8.120332779394024789373153475175772431851202370200197423147178512732634485950321096647e-10",
+          "BR_SD_direct_QOU_fK_short": "8.1203328e-10",
+          "BR_SD_fK_free_ratio_85dps": "8.416531342230902313866951689534124334809790647485418388649405737063149929206864092201e-10",
+          "BR_SD_fK_free_ratio_short": "8.4165313e-10",
           "BR_SD_fraction_of_PDG_total_pct": "12.3049",
           "fK_free_cancellation_rel_resid": "[+/- 1.67e-113]"
         },
@@ -404,12 +404,12 @@
           "top_amplitude_Re_lamt_Yt": "-0.00027843024",
           "charm_amplitude_Re_lamc_YNL": "-6.9380506e-5",
           "charm_over_top_constructive_pct": "24.9185",
-          "BR_SD_direct_QOU_fK_85dps": "6.858457912278341766946795709368474817271576133110879144751583514370599906532351135554e-10",
-          "BR_SD_direct_QOU_fK_short": "6.8584579e-10",
-          "BR_SD_fK_free_ratio_85dps": "7.110060495298483059930366826245133263882763049286074381969993527455285694305072857793e-10",
-          "BR_SD_fK_free_ratio_short": "7.1100605e-10",
+          "BR_SD_direct_QOU_fK_85dps": "6.858457543972027495162348079163965691996552345704618942956840211908072366501001522467e-10",
+          "BR_SD_direct_QOU_fK_short": "6.8584575e-10",
+          "BR_SD_fK_free_ratio_85dps": "7.110060113480848721937990598720261595804163192658407763896676168468972584408927451828e-10",
+          "BR_SD_fK_free_ratio_short": "7.1100601e-10",
           "BR_SD_fraction_of_PDG_total_pct": "10.3948",
-          "fK_free_cancellation_rel_resid": "[+/- 1.78e-113]"
+          "fK_free_cancellation_rel_resid": "[+/- 1.77e-113]"
         },
         "pdg2024_reference_benchmark": {
           "arm_id": "pdg2024_reference_benchmark",
@@ -421,10 +421,10 @@
           "top_amplitude_Re_lamt_Yt": "-0.00030929933",
           "charm_amplitude_Re_lamc_YNL": "-6.6896055e-5",
           "charm_over_top_constructive_pct": "21.6283",
-          "BR_SD_direct_QOU_fK_85dps": "8.272152481583629909285390026594556211986472639812847254052107063263656233770030744919e-10",
-          "BR_SD_direct_QOU_fK_short": "8.2721525e-10",
-          "BR_SD_fK_free_ratio_85dps": "8.438170080565865928505003488305730300058932919075621194934060380797180185463427991626e-10",
-          "BR_SD_fK_free_ratio_short": "8.4381701e-10",
+          "BR_SD_direct_QOU_fK_85dps": "8.272152037360448757741401024327214089502986332022226917820772051798843795081976719269e-10",
+          "BR_SD_direct_QOU_fK_short": "8.2721520e-10",
+          "BR_SD_fK_free_ratio_85dps": "8.438169627427367256978397740385736112776974049122781616294717889540592538759990571069e-10",
+          "BR_SD_fK_free_ratio_short": "8.4381696e-10",
           "BR_SD_fraction_of_PDG_total_pct": "12.3365",
           "fK_free_cancellation_rel_resid": "[+/- 1.61e-113]"
         }

@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:07:49.138961+00:00",
-  "commitSha": "6d76e59c3448ce68cf49b97dbf30fcc90d179d07",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T14:43:38.056444+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "sympy_all_23_exact_identities_zero_defect",
@@ -94,11 +94,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 62,
+  "durationMs": 12,
   "computation": "n64-a4star-isotropy-and-n34-bring-bridge",
   "scriptFile": "n64_a4star_isotropy_and_n34_bring_bridge_probe.py",
   "scriptHash": "60a1651de876",
-  "scriptCommitSha": "6d76e59c3448ce68cf49b97dbf30fcc90d179d07",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -108,12 +108,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -746,7 +749,7 @@
         "detail": "max_rad=1.1536063652395e-111"
       }
     ],
-    "elapsed_ms": 2095
+    "elapsed_ms": 628
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

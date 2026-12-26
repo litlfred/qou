@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T13:18:30.419962+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T14:40:56.556070+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "sympy_fermion_bottom_tau_ratio_defect",
@@ -102,7 +102,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 20,
   "computation": "higgs-branching-ratios-and-loop-interference-bridge",
   "scriptFile": "higgs_branching_ratios_and_loop_interference_probe.py",
   "scriptHash": "53e7a0a56ab9",
@@ -167,64 +167,64 @@
     "alpha_em_inv_0": "137.0359991736957606848708"
   },
   "total_width_and_branching_ratios_85dps": {
-    "Gamma_H_total_MeV": "4.043903427637662423502116",
+    "Gamma_H_total_MeV": "4.043903427001817053893787",
     "lhchwg_SM_Gamma_H_MeV": "4.07",
-    "rel_diff_Gamma_H_percent": "-0.641193424136",
+    "rel_diff_Gamma_H_percent": "-0.641193439759",
     "simplex_sum_residual": "0e-89",
     "channels": {
       "bb": {
         "partial_width_MeV": "2.404602479625697607900226",
-        "BR_percent": "59.46241107519227996552658",
+        "BR_percent": "59.46241108454188472993608",
         "lhchwg_SM_BR_percent": "58.24",
-        "rel_diff_vs_lhchwg_percent": "2.09892011537"
+        "rel_diff_vs_lhchwg_percent": "2.09892013142"
       },
       "WW": {
         "partial_width_MeV": "0.7977473361373670885377288",
-        "BR_percent": "19.72716090807809481853672",
+        "BR_percent": "19.72716091117990576564426",
         "lhchwg_SM_BR_percent": "21.37",
-        "rel_diff_vs_lhchwg_percent": "-7.68759518915"
+        "rel_diff_vs_lhchwg_percent": "-7.68759517464"
       },
       "gg": {
         "partial_width_MeV": "0.3609847785079713558674066",
-        "BR_percent": "8.926641918322188327413724",
+        "BR_percent": "8.926641919725773757277707",
         "lhchwg_SM_BR_percent": "8.19",
-        "rel_diff_vs_lhchwg_percent": "8.99440681712"
+        "rel_diff_vs_lhchwg_percent": "8.99440683426"
       },
       "tautau": {
         "partial_width_MeV": "0.2591369059581742756974307",
-        "BR_percent": "6.408088387747552013535311",
+        "BR_percent": "6.408088388755131299970223",
         "lhchwg_SM_BR_percent": "6.27",
-        "rel_diff_vs_lhchwg_percent": "2.20236663074"
+        "rel_diff_vs_lhchwg_percent": "2.20236664681"
       },
       "cc": {
         "partial_width_MeV": "0.1190882909885350461644248",
-        "BR_percent": "2.944884642265138429706999",
+        "BR_percent": "2.944884642728178978922896",
         "lhchwg_SM_BR_percent": "2.89",
-        "rel_diff_vs_lhchwg_percent": "1.89912256973"
+        "rel_diff_vs_lhchwg_percent": "1.89912258575"
       },
       "ZZ": {
-        "partial_width_MeV": "0.08603295604702714038224755",
-        "BR_percent": "2.127473061276471578319849",
+        "partial_width_MeV": "0.08603295548704219236946598",
+        "BR_percent": "2.127473047763351917395141",
         "lhchwg_SM_BR_percent": "2.62",
-        "rel_diff_vs_lhchwg_percent": "-18.7987381192"
+        "rel_diff_vs_lhchwg_percent": "-18.7987386350"
       },
       "gamgam": {
         "partial_width_MeV": "0.009164092235079089394698607",
-        "BR_percent": "0.2266150119324808153384802",
+        "BR_percent": "0.2266150119681127508240996",
         "lhchwg_SM_BR_percent": "0.227",
-        "rel_diff_vs_lhchwg_percent": "-0.169598267630"
+        "rel_diff_vs_lhchwg_percent": "-0.169598251933"
       },
       "Zgam": {
-        "partial_width_MeV": "0.006229306696053093495319430",
-        "BR_percent": "0.1540419252714965000924560",
+        "partial_width_MeV": "0.006229306620192671899771480",
+        "BR_percent": "0.1540419234197966635814994",
         "lhchwg_SM_BR_percent": "0.153",
-        "rel_diff_vs_lhchwg_percent": "0.680996909475"
+        "rel_diff_vs_lhchwg_percent": "0.680995699214"
       },
       "mumu": {
         "partial_width_MeV": "0.0009172814417577260626338805",
-        "BR_percent": "0.02268306991429755152987464",
+        "BR_percent": "0.02268306991786413644810088",
         "lhchwg_SM_BR_percent": "0.0218",
-        "rel_diff_vs_lhchwg_percent": "4.05077942338"
+        "rel_diff_vs_lhchwg_percent": "4.05077943974"
       }
     }
   },

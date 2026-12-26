@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T11:56:08.507744+00:00",
-  "commitSha": "5acef36932dd59f89cb7b0e5b68ab5ac9290660a",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T14:44:31.350449+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "all_4_upstream_witnesses_verified",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 59,
+  "durationMs": 12,
   "computation": "bekenstein-kss-landauer-and-margolus-levitin-bridge",
   "scriptFile": "bekenstein_kss_landauer_and_margolus_levitin_probe.py",
   "scriptHash": "c5021639829f",
-  "scriptCommitSha": "5acef36932dd59f89cb7b0e5b68ab5ac9290660a",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 85,
@@ -66,12 +66,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

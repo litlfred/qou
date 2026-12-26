@@ -55,15 +55,6 @@ namespace QOU.BraidKnot.MassFormulaCategorical
 
 open QOU.HeckeAlgebra
 
-/-- The CODATA electron-mass scale in MeV: `m_e = 0.51099895069`.
-    The only CAL input in the QOU mass-prediction chain. -/
-def m_e_MeV_codata : ℝ := 0.51099895069
-
-/-- The CODATA electron-mass scale is positive. -/
-theorem m_e_MeV_codata_pos : 0 < m_e_MeV_codata := by
-  unfold m_e_MeV_codata
-  norm_num
-
 /-- **Categorical mass formula**: `M(T_w) = ρ · m_e · |tr_M(T_w)|`
     in cat units.  At this abstraction level, `T_w : HeckeElement n`,
     `ρ : ℕ`, and `m_e : ℝ` (the cat-unit electron mass, distinct
@@ -96,18 +87,18 @@ theorem categoricalMass_pos {n : ℕ} {rho : ℕ} {m_e : ℝ}
   · exact h_me
   · exact abs_pos.mpr h_tr
 
-/-- **Mass conversion cat-units → MeV**: multiply by the CODATA
-    electron-mass scale.  Implements
-    `M(K)_MeV := M(K)_cat · M_E_MEV_CODATA`. -/
-noncomputable def categoricalMassMeV {n : ℕ} (rho : ℕ) (m_e : ℝ) (T_w : HeckeElement n) : ℝ :=
-  categoricalMass rho m_e T_w * m_e_MeV_codata
+/-- **Mass conversion from cat units**: multiply by a unit scale `s`,
+    the electron mass in the chosen unit. The scale is an argument; its
+    measured value in MeV is applied in the compute, not here. -/
+noncomputable def categoricalMassMeV {n : ℕ} (s : ℝ) (rho : ℕ) (m_e : ℝ) (T_w : HeckeElement n) :
+    ℝ :=
+  categoricalMass rho m_e T_w * s
 
-/-- **MeV mass is non-negative**. -/
-theorem categoricalMassMeV_nonneg {n : ℕ} {rho : ℕ} {m_e : ℝ}
-    (h_me : 0 ≤ m_e) (T_w : HeckeElement n) :
-    0 ≤ categoricalMassMeV rho m_e T_w := by
+/-- **The converted mass is non-negative** for a non-negative scale. -/
+theorem categoricalMassMeV_nonneg {n : ℕ} {s : ℝ} {rho : ℕ} {m_e : ℝ}
+    (hs : 0 ≤ s) (h_me : 0 ≤ m_e) (T_w : HeckeElement n) :
+    0 ≤ categoricalMassMeV s rho m_e T_w := by
   unfold categoricalMassMeV
-  exact mul_nonneg (categoricalMass_nonneg h_me T_w)
-    (le_of_lt m_e_MeV_codata_pos)
+  exact mul_nonneg (categoricalMass_nonneg h_me T_w) hs
 
 end QOU.BraidKnot.MassFormulaCategorical

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T10:31:14.220737+00:00",
-  "commitSha": "6a7339f346792c33b3663d5f59d8fdf280b2e77c",
+  "computedAt": "2026-12-26T14:47:37.640772+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "sympy_all_60_bh_kss_kerr_and_suq2_identities_zero_defects",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 12,
   "computation": "n28-f26-bh-thermo-kss-area-spectrum",
   "scriptFile": "n28_f26_bh_thermo_kss_area_spectrum_probe.py",
   "scriptHash": "383c32734497",
-  "scriptCommitSha": "69fed67acf7a6d1b1c3009bf8bf1bcf8ec821187",
+  "scriptCommitSha": "3c483b35e4cae126b4b33fb1b4cb07f0a9751f03",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -51,10 +51,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -81,7 +85,7 @@
         "F14",
         "F5"
       ],
-      "elapsed_sec_str": "3.055"
+      "elapsed_sec_str": "2.961"
     },
     "sympy_exact_bh_and_suq2_audit": {
       "identities_checked": 60,

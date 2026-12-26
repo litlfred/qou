@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T13:29:14.209158+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T14:42:03.031339+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "peskin_takeuchi_2x2_inversion_roundtrip_under_1e_105",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 12,
   "computation": "peskin-takeuchi-stu-oblique-and-4th-gen-bridge",
   "scriptFile": "peskin_takeuchi_stu_oblique_and_4th_gen_probe.py",
   "scriptHash": "da222c9b31f9",
@@ -211,6 +211,6 @@
     "mpmath_work_dps": 105,
     "max_rel_diff": "5.18603573755e-102"
   },
-  "elapsed_ms": 261,
+  "elapsed_ms": 263,
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:29:02.397300+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T14:41:49.513242+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "Stage-T2 exact n_f=3 2-loop FOPT identity |48 g_2 - (769 - 432 zeta_3)|",
@@ -38,7 +38,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 4,
   "computation": "hadronic-tau-decay-rtau-bridge",
   "scriptFile": "hadronic_tau_decay_rtau_bridge_probe.py",
   "scriptHash": "9a46254bc7bf",
@@ -624,7 +624,7 @@
       "max_cipt_N256_vs_N160_convergence": "7.09651629487e-97",
       "max_Be_closure_residual": "0.0"
     },
-    "elapsed_ms": 16787
+    "elapsed_ms": 9188
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

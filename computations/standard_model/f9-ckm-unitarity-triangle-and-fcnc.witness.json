@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:29:16.441804+00:00",
-  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+  "computedAt": "2026-12-26T14:43:24.084378+00:00",
+  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
   "assertions": [
     {
       "name": "sympy_all_six_lean_theorems_zero_defects",
@@ -94,7 +94,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 12,
   "computation": "f9-ckm-unitarity-triangle-and-fcnc",
   "scriptFile": "f9_ckm_unitarity_triangle_and_fcnc_probe.py",
   "scriptHash": "9c7ea0ad66f2",
