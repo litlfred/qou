@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-26T21:33:16Z
+updated_at: 2026-12-26T23:02:49Z
 parent: qou-rtxm
 ---
 
@@ -38,3 +38,8 @@ On branch `claude/project-thread-9aspad`: Borel's regulator is bijective after t
 (`IsNumberOrder.quillenRegulator_bijective`), `RationalKInd R n`, and the Bloch map
 `H_3(GL_2(R); ℤ) → B(R)`. Suslin's isomorphism is qou-ksu3. The left side of
 `conj:depth-2-identification-bloch-suslin` needs a formal model of `G^(2)(H_q)` and of `tau_arch`: that is qou-d61q.
+
+
+
+## 2026-12-26 23:03Z Borel thread
+The Lean is done on claude/project-thread-9aspad, and all merge checks pass. It proves the Borel regulator is an isomorphism after ⊗ℝ for Quillen's K-groups of orders in number fields, defines K₃^ind ⊗ ℚ for every commutative ring, and constructs H₃(GL₂(R)) → Bloch group. A card asks litlfred whether to open the PR. Split off: Suslin's theorem as qou-ksu3, and the depth-2 conjecture's left side (G^(2)(H_q), tau_arch) as qou-d61q.
