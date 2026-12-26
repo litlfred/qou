@@ -139,9 +139,12 @@ theorem schurPrincipal_mul_const {R : Type*} [Field R] (Q : R) {r : ℕ} {μ : Y
       = ∏ c ∈ μ.cells, (1 - Q ^ (r - c.1 + c.2)) :=
     Finset.prod_congr rfl fun c hc => by rw [schurNumExponent hr hc, zpow_natCast]
   have hkey := contentProd_mul_descFactF_eq (fun n => 1 - Q ^ n) hr
-  rw [QOU.QBeta.WenzlWeight.schurPrincipal_def, Finset.prod_div_distrib, hnum]
-  field_simp
-  linear_combination (Q ^ QOU.QBeta.WenzlWeight.nPart μ) * hkey
+  simp only at hkey
+  rw [QOU.QBeta.WenzlWeight.schurPrincipal_def, Finset.prod_div_distrib, hnum, div_eq_mul_inv]
+  linear_combination (Q ^ QOU.QBeta.WenzlWeight.nPart μ
+      * (∏ c ∈ μ.cells, (1 - Q ^ QOU.QBeta.WenzlWeight.hook μ c))⁻¹) * hkey
+    + (Q ^ QOU.QBeta.WenzlWeight.nPart μ * ∏ i ∈ Finset.range r, ∏ k ∈ Finset.range (r - (i + 1)),
+        (1 - Q ^ (betaR r μ i - betaR r μ (i + 1 + k)))) * mul_inv_cancel₀ hD
 
 /-! ## Two facts for the branching ratio
 

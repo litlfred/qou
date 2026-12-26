@@ -40,6 +40,21 @@
         "reviewed_at": "2026-12-14T21:14:43.770Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Only change (line 33, after the proof): two raw labels (def:iterated-confinement-layer, sec:knot-notation-convention) became readable link text with the same targets. Statement, proof and the 'every q > 1' scope unchanged; lean.ref QOU.BringsSurface.LeptonConfinementChirality.confinement_chirality unchanged. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "582a7d900229",
+          "ts": "70c2083651a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:10:01.879138Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Latest edits: 'ruled word'->'lepton word' and the sentence 'holds for every q>1, independent of q_0'. Statement vs LeptonConfinementChirality.lean: mirror law = chi_mirror (eval_mirror via gen_neg, conjugation by diag(1,-1), as the inline proof says); chi(e)=0 chi_e; mu=s0^4 s1^-1, tau=s0^6 s1^-1 values = chi_mu/chi_muBar/chi_tau/chi_tauBar with q^5, q^7 cleared (factorisations rechecked: (q^2-1)(q^8+q^4+1), (q^2-1)(q^12+q^8+q^4+1)); signs = confinement_chirality:221 over a strict ordered ring, q a unit >1. Electron word s0 s1 s0 per the model rulings. lean-direct exit 0; axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }
