@@ -43,8 +43,7 @@
    "field-tactic": 1
   },
   "BraidKnotOctonion/BorromeanLevelTrace.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/BraidGroupNStrand.lean": {
    "field-class": 1
@@ -60,8 +59,7 @@
    "field-class": 2
   },
   "BraidKnotOctonion/CoCasimirDimQNotForced.lean": {
-   "field-class": 2,
-   "field-tactic": 3
+   "field-class": 2
   },
   "BraidKnotOctonion/CoCasimirDimQTraces.lean": {
    "field-class": 1
@@ -213,16 +211,13 @@
    "field-class": 1
   },
   "BraidKnotOctonion/Model/GLnCrossCheck.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/MolienBalancedForm.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/MolienSymmetrisingTrace.lean": {
-   "field-class": 2,
-   "field-tactic": 2
+   "field-class": 2
   },
   "BraidKnotOctonion/MurphyGarnirFactor.lean": {
    "field-class": 1
@@ -326,9 +321,6 @@
   "BraidKnotOctonion/SchurWeylTrace.lean": {
    "field-class": 2
   },
-  "BraidKnotOctonion/SecondMomentKernelVanishes.lean": {
-   "field-tactic": 1
-  },
   "BraidKnotOctonion/SeminormalBaseExists.lean": {
    "field-class": 1
   },
@@ -364,8 +356,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/SpinSectorMeasure.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "BraidKnotOctonion/TLCarrierBridge.lean": {
    "field-class": 2
@@ -431,9 +422,6 @@
   },
   "BraidKnotOctonion/YoungDiagramKernelPincer.lean": {
    "field-tactic": 3
-  },
-  "BraidKnotOctonion/YoungDiagramTailFirstInstance.lean": {
-   "field-tactic": 1
   },
   "BraidKnotOctonion/YoungDiagramTailSecondInstance.lean": {
    "field-tactic": 1
