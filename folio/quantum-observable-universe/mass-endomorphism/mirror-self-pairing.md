@@ -6,4 +6,4 @@ $$
 
 *On the block $[2,1]$ the character of $\beta\beta^{*}$ is $-1 - h^2 = 2 - [3]_q$.*
 
-For the Ocneanu trace this is the self-pairing $a(\beta)$ of [the chirality factor](#def:frobenius-self-pairing-chirality) under the mirror reading. At the Jones values of $z$ it is not $1 - h^2$, which refutes the figure-eight value in [the self-pairing conjecture](#conj:chirality-from-frobenius-self-pairing).
+For the Ocneanu trace this is the self-pairing $a(\beta)$ of [the chirality factor](#def:frobenius-self-pairing-chirality) under the mirror reading. At the Jones values of $z$ it is not $1 - h^2$. The self-pairing values under each reading of the star are collected in [the exact self-pairing values](#prop:chirality-self-pairing-values).
