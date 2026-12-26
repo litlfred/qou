@@ -1,0 +1,15 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:lambda-sigma-diquark-commutant-and-borromean-ratio",
+  title: "The diquark projectors span the commutant of σ₁, and the Borromean splitting is a fixed multiple of the one-crossing splitting",
+  lean: {
+    ref: "qou:QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis.commutant_h2_iff_unique_diquark_projector_comb",
+  },
+  uses: ["prop:baryon-octet-decomposition", "prf:baryon-octet-decomposition"],
+  cites: ["jimbo1986"],
+  tags: ["eightfold-way", "baryon", "hecke-algebra", "lambda-sigma"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-8imb cluster 1). Covers LambdaSigmaTwoChannelBracketAndUSpinSynthesis (sections 1 and 2). Inputs flagged: the 2×2 model of σ₁ and V on S^(2,1) is the one of prf:baryon-octet-decomposition; the two-channel operator ασ₁ + βV³ has free coefficients α, β; no identification of a trace with a mass. Sorry-free; CommRing, with LinearOrder and IsStrictOrderedRing for positivity." },
+  ],
+});
