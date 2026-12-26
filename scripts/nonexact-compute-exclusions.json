@@ -850,73 +850,73 @@
    "quadrature": "Scope (a) probe: ln k0 (Bethe logarithm) has no closed form, so its continuum moment is a quadrature; the structural facts it tests (continuation identity, threshold bound) are exact in Lean QOU/StandardModel/LambVermaContinuum.lean; nothing wired. Owner card tap 2026-12-14 20:52Z \"Admit it (exclusion line)\", PR #14383."
   },
   "computations/probes/qbeta_route75_multiknot_gluing_symbolic_probe.py": {
-   "identify": "Guess, then verify exactly: the numerical step only proposes the shape-field coordinates; every gluing equation is then checked as an exact identity in Q(theta) (PARI polmod / sympy reduction mod the minimal polynomial), so no committed value rests on the numerics. Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Guess, then verify exactly: the numerical step only proposes the shape-field coordinates; every gluing equation is then checked as an exact identity in Q(theta) (PARI polmod / sympy reduction mod the minimal polynomial), so no committed value rests on the numerics. Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/probes/two_bridge_layered_nz_probe.py": {
-   "*": "Guess, then verify exactly: findroot finds a numerical gluing solution and PSLQ proposes the cubic shape relation for 5_2; both are then verified as exact zeros in Q(theta) (each edge row reduced modulo the minimal polynomial). Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "*": "Guess, then verify exactly: findroot finds a numerical gluing solution and PSLQ proposes the cubic shape relation for 5_2; both are then verified as exact zeros in Q(theta) (each edge row reduced modulo the minimal polynomial). Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/alpha/alpha_em_4pi_b4_pslq.py": {
-   "identify": "Negative integer-relation search: PSLQ is run to test whether a target lies in a small lattice, and the recorded outcome is the absence of a relation up to a stated height (a refutation), never an identification; feeds no paper value, proof or wired constant. Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Negative integer-relation search: PSLQ is run to test whether a target lies in a small lattice, and the recorded outcome is the absence of a relation up to a stated height (a refutation), never an identification; feeds no paper value, proof or wired constant. Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/alpha/alpha_em_4pi_bring_cm_modular_pslq.py": {
-   "identify": "Negative integer-relation search: PSLQ is run to test whether a target lies in a small lattice, and the recorded outcome is the absence of a relation up to a stated height (a refutation), never an identification; feeds no paper value, proof or wired constant. Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Negative integer-relation search: PSLQ is run to test whether a target lies in a small lattice, and the recorded outcome is the absence of a relation up to a stated height (a refutation), never an identification; feeds no paper value, proof or wired constant. Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/alpha/alpha_em_4pi_q_hyperbolic_b3_pslq.py": {
-   "identify": "Negative integer-relation search: PSLQ is run to test whether a target lies in a small lattice, and the recorded outcome is the absence of a relation up to a stated height (a refutation), never an identification; feeds no paper value, proof or wired constant. Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Negative integer-relation search: PSLQ is run to test whether a target lies in a small lattice, and the recorded outcome is the absence of a relation up to a stated height (a refutation), never an identification; feeds no paper value, proof or wired constant. Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/alpha/alpha_em_pslq_uniqueness.py": {
-   "identify": "Negative integer-relation search: PSLQ is run to test whether a target lies in a small lattice, and the recorded outcome is the absence of a relation up to a stated height (a refutation), never an identification; feeds no paper value, proof or wired constant. Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Negative integer-relation search: PSLQ is run to test whether a target lies in a small lattice, and the recorded outcome is the absence of a relation up to a stated height (a refutation), never an identification; feeds no paper value, proof or wired constant. Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/qbeta/qbeta_residue_followup_pslq_periods.py": {
-   "identify": "Negative integer-relation search: PSLQ is run to test whether a target lies in a small lattice, and the recorded outcome is the absence of a relation up to a stated height (a refutation), never an identification; feeds no paper value, proof or wired constant. Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Negative integer-relation search: PSLQ is run to test whether a target lies in a small lattice, and the recorded outcome is the absence of a relation up to a stated height (a refutation), never an identification; feeds no paper value, proof or wired constant. Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/probes/qbeta_5two_route47_rogers_closed_form_probe.py": {
-   "identify": "Negative integer-relation search: PSLQ is run to test whether a target lies in a small lattice, and the recorded outcome is the absence of a relation up to a stated height (a refutation), never an identification; feeds no paper value, proof or wired constant. (The one relation it finds, for P, is reported as numerical; the gate records that Q and R have none.)Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Negative integer-relation search: PSLQ is run to test whether a target lies in a small lattice, and the recorded outcome is the absence of a relation up to a stated height (a refutation), never an identification; feeds no paper value, proof or wired constant. (The one relation it finds, for P, is reported as numerical; the gate records that Q and R have none.)Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/probes/qbeta_ck_basis_constrained_pslq.py": {
-   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Its own output is tiered 'near-match at best; NEVER a derivation; NOT wired'.Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Its own output is tiered 'near-match at best; NEVER a derivation; NOT wired'.Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/probes/qbeta_qsqrt3_borel_pslq_probe.py": {
-   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Rational recognition of Borel coefficients, each gated by a relative-error check and reported as a candidate.Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Rational recognition of Borel coefficients, each gated by a relative-error check and reported as a candidate.Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/probes/qbeta_kappa_large_order_bridge_probe.py": {
-   "*": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. The two findroot calls are cross-checked against the closed form beta = A r - m to 1e-30, and the PSLQ is a kill-criterion test.Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "*": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. The two findroot calls are cross-checked against the closed form beta = A r - m to 1e-30, and the PSLQ is a kill-criterion test.Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/qbeta/qbeta_h4_sign_block_proof_search.py": {
-   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Each relation it finds is printed as 'numerically identified by PSLQ, not proved'.Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Each relation it finds is printed as 'numerically identified by PSLQ, not proved'.Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/audits/chunk_s_li3_zeta5.py": {
-   "identify": "Conjecture-audit scratch (2026-11-28 chunk S): prints PSLQ outcomes for the audit note docs/audits/2026-11-28-conjecture-audit-S.md; writes no witness and feeds no value. Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Conjecture-audit scratch (2026-11-28 chunk S): prints PSLQ outcomes for the audit note docs/audits/2026-11-28-conjecture-audit-S.md; writes no witness and feeds no value. Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/habiro/habiro_neutron_cross_check.py": {
-   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. A cross-check of a Habiro factor against a small basis.Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. A cross-check of a Habiro factor against a small basis.Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/habiro/habiro_sub_ppm_third_factor.py": {
-   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Exploratory search for a third Habiro factor.Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Exploratory search for a third Habiro factor.Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/probes/xq_habiro_2param_probe.py": {
-   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Exploratory, uses the measured alpha only as a comparison basis element; prints only.Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Exploratory, uses the measured alpha only as a comparison basis element; prints only.Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/probes/xq_habiro_multiblock_probe.py": {
-   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Exploratory, uses the measured alpha only as a comparison basis element; prints only.Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "identify": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Exploratory, uses the measured alpha only as a comparison basis element; prints only.Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/a_operator/A_operator_extract_at_level.py": {
-   "fit": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. lstsq tests whether the extracted linear system is consistent (residual check); the documented outcome is that the extracts are underdetermined (docs/audits/2026-05-18-recursive-rho-xi-blocked-by-underdetermined-extracts.md).Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "fit": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. lstsq tests whether the extracted linear system is consistent (residual check); the documented outcome is that the extracts are underdetermined (docs/audits/2026-05-18-recursive-rho-xi-blocked-by-underdetermined-extracts.md).Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/meson/deuteron_negative_occupation_locality_probe.py": {
-   "fit": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Locates where LP occupations are negative; a retraction probe (bean qou-6tcn).Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "fit": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Locates where LP occupations are negative; a retraction probe (bean qou-6tcn).Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/qbeta/qbeta_c3_barodd_knot_operator_gram_probe.py": {
-   "fit": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. argmin only picks the negative-norm eigenvector of an indefinite Gram form for display.Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "fit": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. argmin only picks the negative-norm eigenvector of an indefinite Gram form for display.Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/qbeta/qbeta_ck_local_taylor_around_u0_probe.py": {
-   "rootfind": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Local Taylor coefficients by multidimensional Newton, printed for comparison.Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "rootfind": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Local Taylor coefficients by multidimensional Newton, printed for comparison.Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/probes/qbeta_5two_v3_from_borel_poles_probe.py": {
-   "rootfind": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Poles of a Pade approximant built from float series coefficients; no integer polynomial exists to replace it.Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "rootfind": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. Poles of a Pade approximant built from float series coefficients; no integer polynomial exists to replace it.Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
   "computations/probes/the_torsion_half_is_not_an_invariant_probe.py": {
-   "rootfind": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. findroot only places quadrature panel breakpoints at minima of |g' x g''|; the block it supports states a negative result (framing is not an invariant).Pending owner card (qou-sdx8 remainder, 2026-12-26)."
+   "rootfind": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. findroot only places quadrature panel breakpoints at minima of |g' x g''|; the block it supports states a negative result (framing is not an invariant).Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   }
  },
  "rust": {
