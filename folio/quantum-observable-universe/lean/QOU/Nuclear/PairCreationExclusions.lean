@@ -167,7 +167,8 @@ theorem writhe_mirrorW (i : ℕ) : writhe (mirrorW i) = 0 := by
 theorem altChar_mirrorW {R : Type*} [Field R] {q : R} (hq : q ≠ 0) (i : ℕ) :
     altChar q (mirrorW i) = 1 := by
   simp [altChar, mirrorW]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ hq)
 
 /-- The ruled grammar is not closed under the bar involution. -/
 theorem gammaGamma_not_bar_closed : ¬ ∀ w, GammaGammaWord w → GammaGammaWord (barW w) := by

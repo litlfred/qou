@@ -36,8 +36,9 @@ theorem neutralExchange_split (g2 gp2 T Y T' Y' : K) (hs : g2 + gp2 ≠ 0) :
         (g2 + gp2) * (T - gp2 / (g2 + gp2) * charge T Y) *
           (T' - gp2 / (g2 + gp2) * charge T' Y') := by
   unfold charge
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-gp2*(gp2*T*T'*(g2 + gp2)⁻¹ + gp2*T*Y'*(g2 + gp2)⁻¹ + gp2*T'*Y*(g2
+      + gp2)⁻¹ + gp2*Y*Y'*(g2 + gp2)⁻¹ - T*T' + Y*Y')) * (mul_inv_cancel₀ hs)
 
 /-- Unbroken neutral exchange between two three-quark blocks (`Y = 1/2`), proton `T₃ = 1/2`,
 neutron `T₃ = −1/2`: the proton pair and the neutron pair give the same value. -/
