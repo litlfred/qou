@@ -1103,14 +1103,8 @@
   "QOU/MassTheory/AltCharShiftMultiset.lean": {
    "field-class": 2
   },
-  "QOU/MassTheory/ArchimedeanMassFormula.lean": {
-   "field-tactic": 2
-  },
   "QOU/MassTheory/B3ExtensiveCellSumCarrier.lean": {
    "field-class": 1
-  },
-  "QOU/MassTheory/BalancedMomentConfluence.lean": {
-   "field-tactic": 1
   },
   "QOU/MassTheory/BlochRigidity/Algebra.lean": {
    "field-class": 1
@@ -1143,15 +1137,13 @@
    "field-class": 1
   },
   "QOU/MassTheory/ChainTraceFactor.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/MassTheory/ColourCubicProjectiveIso.lean": {
    "field-class": 1
   },
   "QOU/MassTheory/DeuteronTwoBodyKernel.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/MassTheory/EmFermionLoopFourTopology.lean": {
    "field-class": 5
@@ -1184,8 +1176,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/H4GPMTCumulantRatio.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/MassTheory/H4GPMTModifiedDimensionCumulants.lean": {
    "field-class": 5
@@ -1197,8 +1188,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/InfinitesimalPureBraid.lean": {
-   "field-class": 5,
-   "field-tactic": 4
+   "field-class": 5
   },
   "QOU/MassTheory/IrreducibleCubicNoQuadraticRoot.lean": {
    "field-class": 1
@@ -1210,12 +1200,10 @@
    "field-class": 2
   },
   "QOU/MassTheory/LagrangianKZIdentification.lean": {
-   "field-class": 6,
-   "field-tactic": 1
+   "field-class": 6
   },
   "QOU/MassTheory/LagrangianKZInputs.lean": {
-   "field-class": 3,
-   "field-tactic": 1
+   "field-class": 3
   },
   "QOU/MassTheory/NeutronFourStrand.lean": {
    "field-class": 1
@@ -1248,8 +1236,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/ProtonQ3OcneanuSlopes.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/MassTheory/ProtonQ3SchurElement.lean": {
    "field-class": 5
