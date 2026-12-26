@@ -2,6 +2,7 @@ import Mathlib.Algebra.Lie.Rank
 import Mathlib.LinearAlgebra.Trace
 import QOU.Confinement.CommutantDimension
 import QOU.Confinement.GenericDiagonal
+import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
 /-!
 # `rank 𝔰𝔩(V) = dim V − 1`, basis-free
@@ -85,6 +86,13 @@ theorem finrank_sub_one_le_finrank_engel (x : slEnd K V) :
   exact LinearMap.finrank_le_finrank_of_injective (f := φ) (fun a b h => by
     have := congrArg (fun z : engel K x => ((z : slEnd K V) : Module.End K V)) h
     exact Subtype.ext this)
+
+open Cardinal in
+theorem finrank_sub_one_le_rank_of_card (hK : (finrank K (slEnd K V) : Cardinal) ≤ #K) :
+    finrank K V - 1 ≤ LieAlgebra.rank K (slEnd K V) := by
+  obtain ⟨x, hx⟩ := LieAlgebra.exists_isRegular_of_finrank_le_card K (slEnd K V) hK
+  rw [← (LieAlgebra.isRegular_iff_finrank_engel_eq_rank K x).mp hx]
+  exact finrank_sub_one_le_finrank_engel x
 
 theorem finrank_sub_one_le_rank [Infinite K] :
     finrank K V - 1 ≤ LieAlgebra.rank K (slEnd K V) := by
@@ -200,7 +208,41 @@ theorem exists_regular_diagEnd [Infinite K] (h2 : (2 : K) ≠ 0) :
   obtain ⟨d, hinj, htr⟩ := GenericDiagonal.exists_injective_sum_zero (ι := ι) h2
   exact ⟨⟨diagEnd b d, mem_slEnd.mpr (by rw [trace_diagEnd, htr])⟩, d, rfl, hinj⟩
 
+open Cardinal in
+/-- The same regular element over a domain with at least `(#ι)²` elements. -/
+theorem exists_regular_diagEnd_of_card (h2 : (2 : K) ≠ 0)
+    (hK : ((Fintype.card ι ^ 2 : ℕ) : Cardinal) ≤ #K) :
+    ∃ (h : slEnd K V) (d : ι → K), (h : Module.End K V) = diagEnd b d ∧
+      Function.Injective d := by
+  obtain ⟨d, hinj, htr⟩ := GenericDiagonal.exists_injective_sum_zero_of_card (ι := ι) h2 hK
+  exact ⟨⟨diagEnd b d, mem_slEnd.mpr (by rw [trace_diagEnd, htr])⟩, d, rfl, hinj⟩
+
 end Basis
+
+open Cardinal in
+theorem rank_le_finrank_sub_one_of_card (h2 : (2 : K) ≠ 0) [Nontrivial V]
+    (hK : ((finrank K V ^ 2 : ℕ) : Cardinal) ≤ #K) :
+    LieAlgebra.rank K (slEnd K V) ≤ finrank K V - 1 := by
+  let b := Module.finBasis K V
+  haveI : Nonempty (Fin (finrank K V)) := Fin.pos_iff_nonempty.mp Module.finrank_pos
+  obtain ⟨h, d, hd, hinj⟩ := exists_regular_diagEnd_of_card b h2 (by rwa [Fintype.card_fin])
+  have := finrank_engel_diagEnd_le b h d hd hinj
+  rw [Fintype.card_fin] at this
+  exact (LieAlgebra.rank_le_finrank_engel K h).trans this
+
+open Cardinal in
+/-- **`rank 𝔰𝔩(V) = dim V − 1`** over any field with `2 ≠ 0` and at least `(dim V)² + dim V`
+elements (all finite fields `𝔽_q`, `q` odd, `q ≥ n² + n`), basis-free. -/
+theorem rank_slEnd_of_card (h2 : (2 : K) ≠ 0) [Nontrivial V]
+    (hK : ((finrank K V ^ 2 + finrank K V : ℕ) : Cardinal) ≤ #K) :
+    LieAlgebra.rank K (slEnd K V) = finrank K V - 1 := by
+  have hsl : finrank K (slEnd K V) ≤ finrank K V ^ 2 := by
+    have := Submodule.finrank_le (slEnd K V).toSubmodule
+    rw [Module.finrank_linearMap, ← sq] at this
+    exact this
+  refine le_antisymm (rank_le_finrank_sub_one_of_card h2
+    ((Nat.cast_le.mpr (by omega)).trans hK)) (finrank_sub_one_le_rank_of_card ?_)
+  exact (Nat.cast_le.mpr (by omega)).trans hK
 
 theorem rank_le_finrank_sub_one [Infinite K] (h2 : (2 : K) ≠ 0) [Nontrivial V] :
     LieAlgebra.rank K (slEnd K V) ≤ finrank K V - 1 := by

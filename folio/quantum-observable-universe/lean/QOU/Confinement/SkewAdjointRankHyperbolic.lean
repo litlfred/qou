@@ -136,10 +136,11 @@ theorem finrank_engel_spDiag_le [FiniteDimensional K V] (hH : IsHyperbolic B c b
   apply Subtype.ext; apply Subtype.ext
   rw [heq y, heq y', hent]
 
-theorem rank_le_card [FiniteDimensional K V] (hH : IsHyperbolic B c b) [Infinite K]
-    (h2 : (2 : K) ≠ 0) :
+open Cardinal in
+theorem rank_le_card_of_card [FiniteDimensional K V] (hH : IsHyperbolic B c b)
+    (h2 : (2 : K) ≠ 0) (hK : ((2 * Fintype.card l ^ 2 : ℕ) : Cardinal) ≤ #K) :
     LieAlgebra.rank K (skewAdjointLieSubalgebra B) ≤ Fintype.card l := by
-  obtain ⟨d, hdinj, hpos⟩ := GenericDiagonal.exists_injective_add_ne_zero (ι := l) h2
+  obtain ⟨d, hdinj, hpos⟩ := GenericDiagonal.exists_injective_add_ne_zero_of_card (ι := l) h2 hK
   have hinj : Function.Injective (spDiag d) := by
     rintro (i | i) (j | j) hij <;> simp only [spDiag, Sum.elim_inl, Sum.elim_inr] at hij
     · exact congrArg _ (hdinj hij)
@@ -169,22 +170,35 @@ theorem isUnit_diagEnd {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι 
   exact ⟨⟨diagEnd b x, diagEnd b x⁻¹, by rw [diagEnd_mul, h1, diagEnd_one],
     by rw [diagEnd_mul, h2, diagEnd_one]⟩, rfl⟩
 
+open Cardinal in
 /-- **`rank = l`.** A nondegenerate `±`-symmetric form with a hyperbolic basis indexed by
-`l ⊕ l`, over an infinite field with `2 ≠ 0`: the skew-adjoint Lie algebra (`𝔰𝔭` for `c = −1`,
+`l ⊕ l`, over a field with `2 ≠ 0` and at least `(dim V)² + dim V` elements: the skew-adjoint
+Lie algebra (`𝔰𝔭` for `c = −1`,
 `𝔰𝔬` of type `D_l` for `c = 1`) has rank `l`. -/
-theorem rank_eq_card_of_infinite [FiniteDimensional K V] [Infinite K] (h2 : (2 : K) ≠ 0)
+theorem rank_eq_card_of_card [FiniteDimensional K V] (h2 : (2 : K) ≠ 0)
+    (hK : ((finrank K V ^ 2 + finrank K V : ℕ) : Cardinal) ≤ #K)
     (hB : B.Nondegenerate) (hH : IsHyperbolic B c b) (hc : c * c = 1)
     (hsym : ∀ x y, B y x = c * B x y) :
     LieAlgebra.rank K (skewAdjointLieSubalgebra B) = Fintype.card l := by
-  refine le_antisymm (rank_le_card hH h2) ?_
+  have hdim0 : finrank K V = 2 * Fintype.card l := by
+    rw [Module.finrank_eq_card_basis b, Fintype.card_sum]; ring
+  refine le_antisymm (rank_le_card_of_card hH h2 ((Nat.cast_le.mpr ?_).trans hK)) ?_
+  · rw [hdim0]; nlinarith
   have hdim : finrank K V = 2 * Fintype.card l := by
     rw [Module.finrank_eq_card_basis b, Fintype.card_sum]; ring
   let d : l → K := fun _ => 1
   have hunit : ∃ u ∈ skewAdjointLieSubalgebra B, IsUnit u :=
     ⟨diagEnd b (spDiag d), spDiag_mem_skew hH d,
       isUnit_diagEnd b _ (by rintro (i | i) <;> simp [spDiag, d])⟩
-  have := finrank_le_two_mul_rank (hB := hB) hc hsym h2 hunit
+  have := finrank_le_two_mul_rank_of_card (hB := hB) hc hsym h2 hK hunit
   omega
+
+/-- **`rank = l`** over any infinite field with `2 ≠ 0`. -/
+theorem rank_eq_card_of_infinite [FiniteDimensional K V] [Infinite K] (h2 : (2 : K) ≠ 0)
+    (hB : B.Nondegenerate) (hH : IsHyperbolic B c b) (hc : c * c = 1)
+    (hsym : ∀ x y, B y x = c * B x y) :
+    LieAlgebra.rank K (skewAdjointLieSubalgebra B) = Fintype.card l :=
+  rank_eq_card_of_card h2 (GenericDiagonal.nat_le_mk_of_infinite _) hB hH hc hsym
 
 /-- **`rank = l`** in characteristic zero. -/
 theorem rank_eq_card [FiniteDimensional K V] [CharZero K] (hB : B.Nondegenerate)

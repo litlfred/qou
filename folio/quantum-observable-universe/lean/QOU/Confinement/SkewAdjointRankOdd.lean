@@ -162,6 +162,48 @@ theorem finrank_ker_le_one_of_coeff_one (x : Module.End K V) (hx : x.charpoly.co
   exact Module.End.eigenspace_le_maxGenEigenspace
 
 include hB in
+open Cardinal in
+/-- **Lower bound, odd form, finite fields.** As `finrank_le_two_mul_rank_add_one`, over any
+field with at least `(dim V)² + dim V` elements. -/
+theorem finrank_le_two_mul_rank_add_one_of_card {c : K} (hc : c * c = 1)
+    (hsym : ∀ x y, B y x = c * B x y) (h2 : (2 : K) ≠ 0)
+    (hK : ((finrank K V ^ 2 + finrank K V : ℕ) : Cardinal) ≤ #K)
+    (hw : ∃ u ∈ skewAdjointLieSubalgebra B, (LinearMap.charpoly u).coeff 1 ≠ 0) :
+    finrank K V ≤ 2 * LieAlgebra.rank K (skewAdjointLieSubalgebra B) + 1 := by
+  let L := skewAdjointLieSubalgebra B
+  let b := Module.Free.chooseBasis K L
+  let incl : L →ₗ[K] Module.End K V := L.toSubmodule.subtype
+  let D := (LinearMap.polyCharpoly incl b).coeff 1
+  have hev : ∀ y : L, MvPolynomial.eval (b.repr y) D =
+      (LinearMap.charpoly (y : Module.End K V)).coeff 1 := by
+    intro y
+    rw [LinearMap.polyCharpoly_coeff_eval]; rfl
+  have hD : D ≠ 0 := by
+    obtain ⟨u, hu, huu⟩ := hw
+    intro h
+    apply huu
+    have := hev ⟨u, hu⟩
+    rw [h, map_zero] at this
+    exact this.symm
+  have hpos : 1 ≤ finrank K V := by
+    by_contra h0
+    obtain ⟨u, hu, huu⟩ := hw
+    have h0' : finrank K V = 0 := by omega
+    apply huu
+    rw [Polynomial.coeff_eq_zero_of_natDegree_lt]
+    rw [LinearMap.charpoly_natDegree, h0']; exact zero_lt_one
+  have hDh : D.IsHomogeneous (finrank K V - 1) :=
+    LinearMap.polyCharpoly_coeff_isHomogeneous _ b _ _ (by omega)
+  have hL : finrank K L ≤ finrank K V ^ 2 := finrank_le_sq_of_submodule L.toSubmodule
+  obtain ⟨x, hreg, hx⟩ := exists_isRegular_eval_ne_zero_of_card b D _ hDh hD
+    ((Nat.cast_le.mpr (by omega)).trans hK)
+  rw [hev] at hx
+  rw [← (LieAlgebra.isRegular_iff_finrank_engel_eq_rank K x).mp hreg]
+  exact (finrank_le_two_mul_finrank_skewCommutant_add_one hB hc hsym (x : Module.End K V)
+    x.2 (finrank_ker_le_one_of_coeff_one _ hx) h2).trans
+    (Nat.add_le_add_right (Nat.mul_le_mul_left 2 (finrank_skewCommutant_le_finrank_engel x)) 1)
+
+include hB in
 /-- **Lower bound, odd form.** If the skew-adjoint Lie algebra of `B` contains an element whose
 characteristic polynomial has a nonzero linear coefficient, then over an infinite field with
 `2 ≠ 0`, `dim V ≤ 2 · rank + 1`. -/
@@ -320,9 +362,11 @@ theorem finrank_engel_oDiag_le (h2 : (2 : K) ≠ 0) (hS : IsSplitOdd B b)
   apply Subtype.ext; apply Subtype.ext
   rw [heq y, heq y', hent]
 
-theorem rank_le_card_odd [Infinite K] (h2 : (2 : K) ≠ 0) (hS : IsSplitOdd B b) :
+open Cardinal in
+theorem rank_le_card_odd_of_card (h2 : (2 : K) ≠ 0)
+    (hK : ((2 * Fintype.card l ^ 2 : ℕ) : Cardinal) ≤ #K) (hS : IsSplitOdd B b) :
     LieAlgebra.rank K (skewAdjointLieSubalgebra B) ≤ Fintype.card l := by
-  obtain ⟨d, hdinj, hpos⟩ := GenericDiagonal.exists_injective_add_ne_zero (ι := l) h2
+  obtain ⟨d, hdinj, hpos⟩ := GenericDiagonal.exists_injective_add_ne_zero_of_card (ι := l) h2 hK
   have hne : ∀ i, d i ≠ 0 := fun i h => hpos i i (by rw [h, add_zero])
   have hinj : Function.Injective (oDiag d) := by
     rintro ((i | i) | u) ((j | j) | v) hij <;>
@@ -384,19 +428,29 @@ theorem charpoly_oDiag_one_coeff_one :
   rw [← h1]
   exact mt trailingCoeff_eq_zero.mp (LinearMap.charpoly_monic x).ne_zero
 
-/-- **`rank 𝔰𝔬₂ₗ₊₁ = l`.** A symmetric form with a split basis of odd dimension `2l + 1`, over an
-infinite field with `2 ≠ 0`: its skew-adjoint Lie algebra (type `B_l`) has rank `l`. -/
-theorem rank_eq_card_odd_of_infinite [Infinite K] (h2 : (2 : K) ≠ 0) (hB : B.Nondegenerate)
+open Cardinal in
+/-- **`rank 𝔰𝔬₂ₗ₊₁ = l`.** A symmetric form with a split basis of odd dimension `2l + 1`, over a
+field with `2 ≠ 0` and at least `(dim V)² + dim V` elements (every infinite field, and `𝔽_q`
+for odd `q ≥ (2l+1)(2l+2)`): its skew-adjoint Lie algebra (type `B_l`) has rank `l`. -/
+theorem rank_eq_card_odd_of_card (h2 : (2 : K) ≠ 0)
+    (hK : ((finrank K V ^ 2 + finrank K V : ℕ) : Cardinal) ≤ #K) (hB : B.Nondegenerate)
     (hS : IsSplitOdd B b) (hsym : ∀ x y, B y x = B x y) :
     LieAlgebra.rank K (skewAdjointLieSubalgebra B) = Fintype.card l := by
-  refine le_antisymm (rank_le_card_odd h2 hS) ?_
   have hdim : finrank K V = 2 * Fintype.card l + 1 := by
     rw [Module.finrank_eq_card_basis b, Fintype.card_sum, Fintype.card_sum, Fintype.card_unit]
     ring
-  have := finrank_le_two_mul_rank_add_one hB (c := 1) (by ring)
-    (fun x y => by rw [hsym, one_mul]) h2
+  refine le_antisymm (rank_le_card_odd_of_card h2 ((Nat.cast_le.mpr ?_).trans hK) hS) ?_
+  · rw [hdim]; nlinarith
+  have := finrank_le_two_mul_rank_add_one_of_card hB (c := 1) (by ring)
+    (fun x y => by rw [hsym, one_mul]) h2 hK
     ⟨_, oDiag_mem_skew hS (fun _ => (1 : K)), charpoly_oDiag_one_coeff_one (b := b)⟩
   omega
+
+/-- **`rank 𝔰𝔬₂ₗ₊₁ = l`** over any infinite field with `2 ≠ 0`. -/
+theorem rank_eq_card_odd_of_infinite [Infinite K] (h2 : (2 : K) ≠ 0) (hB : B.Nondegenerate)
+    (hS : IsSplitOdd B b) (hsym : ∀ x y, B y x = B x y) :
+    LieAlgebra.rank K (skewAdjointLieSubalgebra B) = Fintype.card l :=
+  rank_eq_card_odd_of_card h2 (GenericDiagonal.nat_le_mk_of_infinite _) hB hS hsym
 
 /-- **`rank 𝔰𝔬₂ₗ₊₁ = l`** in characteristic zero. -/
 theorem rank_eq_card_odd [CharZero K] (hB : B.Nondegenerate) (hS : IsSplitOdd B b)
@@ -460,16 +514,26 @@ noncomputable def oddGroupRank (B : LinearMap.BilinForm K V) :
     AlgebraicGroupRank (IsomEnd B) :=
   ⟨finrank K (oddToral b)⟩
 
-/-- **T4 for the split `SO(B)` of type `B_l`** (infinite field, `2 ≠ 0`): the Lie algebra of the
-diagonal torus has dimension `rank 𝔰𝔬(B)`. -/
-theorem rankGroupEqRankLie_odd_of_infinite [Infinite K] (h2 : (2 : K) ≠ 0)
+open Cardinal in
+/-- **T4 for the split `SO(B)` of type `B_l`** (`2 ≠ 0`, at least `(dim V)² + dim V` elements):
+the Lie algebra of the diagonal torus has dimension `rank 𝔰𝔬(B)`. -/
+theorem rankGroupEqRankLie_odd_of_card (h2 : (2 : K) ≠ 0)
+    (hK : ((finrank K V ^ 2 + finrank K V : ℕ) : Cardinal) ≤ #K)
     {B : LinearMap.BilinForm K V}
     (hB : B.Nondegenerate) (hS : IsSplitOdd B b) (hsym : ∀ x y, B y x = B x y) :
     @RankGroupEqRankLie K (skewAdjointLieSubalgebra B) (IsomEnd B) _ _ _ _ _ _
       (oddGroupRank b B) := by
   refine @RankGroupEqRankLie.mk _ _ _ _ _ _ _ _ _ (oddGroupRank b B) ?_
   change finrank K (oddToral b) = _
-  rw [finrank_oddToral, rank_eq_card_odd_of_infinite h2 hB hS hsym]
+  rw [finrank_oddToral, rank_eq_card_odd_of_card h2 hK hB hS hsym]
+
+/-- **T4 for the split `SO(B)` of type `B_l`** (infinite field, `2 ≠ 0`). -/
+theorem rankGroupEqRankLie_odd_of_infinite [Infinite K] (h2 : (2 : K) ≠ 0)
+    {B : LinearMap.BilinForm K V}
+    (hB : B.Nondegenerate) (hS : IsSplitOdd B b) (hsym : ∀ x y, B y x = B x y) :
+    @RankGroupEqRankLie K (skewAdjointLieSubalgebra B) (IsomEnd B) _ _ _ _ _ _
+      (oddGroupRank b B) :=
+  rankGroupEqRankLie_odd_of_card b h2 (GenericDiagonal.nat_le_mk_of_infinite _) hB hS hsym
 
 /-- **T4 for the split `SO(B)` of type `B_l`** (characteristic zero). -/
 theorem rankGroupEqRankLie_odd [CharZero K] {B : LinearMap.BilinForm K V}
@@ -547,6 +611,28 @@ theorem so5_groupRank_eq_two {F : Type} [Field F] [CharZero F] :
   have h : LieAlgebra.rank F (skewAdjointLieSubalgebra (oddForm F (Fin 2))) = 2 := by
     rw [rank_eq_card_odd oddForm_nondegenerate oddForm_isSplitOdd oddForm_symm, Fintype.card_fin]
   exact ⟨((rankGroupEqRankLie_odd _ oddForm_nondegenerate oddForm_isSplitOdd
+    oddForm_symm).rank_group_eq_rank_lie).trans h, h⟩
+
+set_option synthInstance.maxHeartbeats 200000 in
+/-- **`SO₅` over the finite field `𝔽₃₁`** (split, type `B₂`): group rank `= rank 𝔰𝔬₅ = 2`.
+Here `31 ≥ 5² + 5`, the explicit bound of `rank_eq_card_odd_of_card`. -/
+theorem so5_groupRank_eq_two_zmod31 :
+    haveI : Fact (Nat.Prime 31) := ⟨by norm_num⟩
+    @groupRank (IsomEnd (oddForm (ZMod 31) (Fin 2)))
+        (oddGroupRank (Pi.basisFun (ZMod 31) ((Fin 2 ⊕ Fin 2) ⊕ Unit)) _) = 2 ∧
+      LieAlgebra.rank (ZMod 31) (skewAdjointLieSubalgebra (oddForm (ZMod 31) (Fin 2))) = 2 := by
+  have h2 : (2 : ZMod 31) ≠ 0 := by decide
+  haveI : Fact (Nat.Prime 31) := ⟨by norm_num⟩
+  have hK : ((Module.finrank (ZMod 31) ((Fin 2 ⊕ Fin 2) ⊕ Unit → ZMod 31) ^ 2 +
+      Module.finrank (ZMod 31) ((Fin 2 ⊕ Fin 2) ⊕ Unit → ZMod 31) : ℕ) : Cardinal) ≤
+      Cardinal.mk (ZMod 31) := by
+    rw [Cardinal.mk_fintype, ZMod.card, Module.finrank_fintype_fun_eq_card]
+    simp only [Fintype.card_sum, Fintype.card_fin, Fintype.card_unit]
+    norm_num
+  have h : LieAlgebra.rank (ZMod 31) (skewAdjointLieSubalgebra (oddForm (ZMod 31) (Fin 2))) = 2 := by
+    rw [rank_eq_card_odd_of_card h2 hK oddForm_nondegenerate oddForm_isSplitOdd oddForm_symm,
+      Fintype.card_fin]
+  exact ⟨((rankGroupEqRankLie_odd_of_card _ h2 hK oddForm_nondegenerate oddForm_isSplitOdd
     oddForm_symm).rank_group_eq_rank_lie).trans h, h⟩
 
 end QOU.Atomicity.SkewAdjointRankOdd
