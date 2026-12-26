@@ -2,8 +2,6 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Coord.ContinuousCh
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Coord.ContinuousHyApply
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Coord.Defs
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The coordinates of the hyperboloid along the flows: `continuous_hy'`
@@ -31,7 +29,8 @@ lemma continuous_hy' (a : Fin 3) : Continuous (hy' a) := by
   have h : hy' a = fun x => !₂[hy' a x 0, hy' a x 1, hy' a x 2] := funext fun x => by ext i; fin_cases i <;> rfl
   rw [h]
   refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => ?_)
-  fin_cases a <;> fin_cases i <;> simp [hy'] <;> fun_prop
+  fin_cases a <;> fin_cases i <;> simp [hy'] <;>
+    first | exact continuous_const | exact h1 | exact h2 | exact h3 | exact h4 | exact h1.sub h4
 
 end H3
 
