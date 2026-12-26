@@ -12,7 +12,7 @@
   ],
   "label": "prop:lowering-operator-pivotal-weight",
   "kind": "proposition",
-  "title": "The $\\beta^-$ transition operator has weight $q^{-2}$ on one leg, and $q^{-4}$ or $1$ on two",
+  "title": "The down-to-up operator has weight $q^{-2}$ on one leg, and $q^{-4}$ or $1$ on two",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
     "papers/quantum-observable-universe/blocks/def-down-quark"

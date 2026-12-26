@@ -12,7 +12,7 @@
   ],
   "label": "prf:lowering-operator-pivotal-weight",
   "kind": "proof",
-  "title": "Proof: The $\\beta^-$ transition operator has weight $q^{-2}$ on one leg, and $q^{-4}$ or $1$ on two",
+  "title": "Proof: The down-to-up operator has weight $q^{-2}$ on one leg, and $q^{-4}$ or $1$ on two",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-lowering-operator-pivotal-weight"
   ],

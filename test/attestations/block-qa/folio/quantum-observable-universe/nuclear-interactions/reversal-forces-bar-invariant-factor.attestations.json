@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/reversal-forces-bar-invariant-factor",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/reversal-forces-bar-invariant-factor"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9e10bd624213",
+          "ts": "a102bf8fb993",
+          "lean": "8d359b0fefba",
+          "lean_statement": "78bafcca9a92"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "351351212bbf3ce6d4ea86043dbc3a2bffb4e058",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `NeutronStaticReading.static_factor_bar_invariant` (a), `factor_split`, `factor_bar` (b), `inv_part_ge_one` (c)."
+      }
+    ]
+  }
+}

@@ -15,7 +15,8 @@
   "title": "A factor that respects decay reversal must be invariant under $q \\mapsto q^{-1}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-decay-energy-scale",
-    "papers/quantum-observable-universe/blocks/def-beta-decay-skein"
+    "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
+    "papers/quantum-observable-universe/blocks/def-decay-functional-weight-trace"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-reversal-forces-bar-invariant-factor"

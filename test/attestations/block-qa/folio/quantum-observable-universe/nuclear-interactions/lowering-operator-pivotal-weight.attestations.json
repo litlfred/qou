@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/lowering-operator-pivotal-weight",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/lowering-operator-pivotal-weight"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "489d88e74c50",
+          "ts": "d93b188eb34d",
+          "lean": "4215a6668789",
+          "lean_statement": "1da5e1bdc912"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "351351212bbf3ce6d4ea86043dbc3a2bffb4e058",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free, on function kernels: `NeutronTransitionLegs.ad_F`, `ad_E`, `ad_dual_F`, `one_leg`, `dual_both_legs` (a), `hermitian_both_legs` (b). The Lean operator `E` is the transpose of `F`, entry by entry."
+      }
+    ]
+  }
+}
