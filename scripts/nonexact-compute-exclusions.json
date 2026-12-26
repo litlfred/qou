@@ -19,6 +19,9 @@
   "computations/probes/formc_lattice_zero_mode/lattice_zero_mode_probe.py": {
    "*": "Exploratory probe, outside production: integrates Bessel-subordination kernels and lattice symbols that have no closed form (mp.quad over the lattice symbols, mp.dps polylog tails); preregistered in docs/audits/2026-12-19-qou-l4t2-lattice-zero-mode-preregistration.md, already run, and feeds no formal proof or production compute. Owner card tap 2026-12-26 12:19:20Z \"Mark them exploratory, non-exact\", bean qou-l4t2, PR #19580."
   },
+  "computations/deltalambda/rev_excess_off_triangular_limit_points_probe.py": {
+   "precision": "Exploratory probe (qou-fxym): eps(x) = -log(1 - q0^{-2x}) is a logarithm, so no exact form exists; values are lower bounds with smallest margin 0.019 above kappa against 60-dps arithmetic and bulk-independence 7e-37. Not used in the paper or Lean. Owner card tap 2026-12-26 16:06:19Z \"Admit it\", PR #19906."
+  },
   "computations/mpf_context_dps_audit.py": {
    "*": "QA tool that audits mp.dps usage; names the pattern, computes nothing"
   },
