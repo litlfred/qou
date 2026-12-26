@@ -5,7 +5,7 @@ Released under CC BY 4.0 as described in the repository LICENSE.
 import Mathlib.Tactic
 
 /-!
-# The quark-doublet hypercharge from the two volume forms and one neutral lepton
+# The quark-doublet hypercharge from the joint volume form and one neutral lepton
 
 Beans `qou-serz`, `qou-jbnv` (the neutron inner `γW` box needs `6 Q̄ = 1`), `qou-h0zz` (sign of
 hypercharge), PR #11766 (`NeutronInnerRadiativeBox`), PR #11648 (`HyperchargeWittClass`).

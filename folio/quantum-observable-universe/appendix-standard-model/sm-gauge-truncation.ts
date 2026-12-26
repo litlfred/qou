@@ -24,7 +24,9 @@ export default conjecture({
     "color",
     "open-problem",
   ],
+  cites: ["tong2017", "bilson-thompson2005", "baez-huerta2010"],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Owner card tap 2026-12-26 10:11:41Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMBJkDwNkWhdA2yowudjXoyA), verbatim option \"Hypercharge is a fibre derivation\". Added to the structural-constraint paragraph: the U(1) factor is a fibre derivation, not a monoidal gauge automorphism, preserving only the joint Λ⁵ form; cites baez-huerta2010. No wording removed." },
     { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Old wording 'the proton and neutron share Y = +1'; the nucleon value is the Gell-Mann–Nishijima (strong) hypercharge, now written Y_s = B + S = +1." },
     { kind: "status", date: "2026-12-15", body: "Restated (issue #14953, PR #14954). Owner card tap 17:42:41Z 2026-12-15, verbatim option \"Pin G_arch to the image\" on \"Fix SM gauge truncation, which is vacuous (any G_arch works)?\". G_arch is now the Tannaka group Aut⊗(τ|obs) of the truncation, not an arbitrary receiving group; the SU(3) paragraph now records that the colour input V = K³ (Jimbo gl₃, Lusztig identification) must be supplied, as thm:su2-emergence forbids deriving it from SU_q(2) data. The Lean carrier QOU.StandardModel.StandardModelTruncation is still stated over a free group and needs the same pinning (follow-up). Old wording in fsh-guts at retired-blocks/appendix-standard-model/sm-gauge-truncation.md." },
     { kind: "status", date: "2026-12-07", body: "Tracked by bean qou-ny41 (open work on this conjecture)." },

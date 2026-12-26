@@ -12,7 +12,7 @@ what the corpus objects searched for such a line do and do not supply.
 Matter is a half of `Λ(V ⊕ W*)`. A `U(1)` acts on it as the derivation induced by charges on the
 five lines: `± h + yV` on the two lines of `V` (`h` the isospin weight) and `yW` on each of the
 three lines of `W*`. The charge of a wedge of a set `S` of lines is the sum over `S`
-(`setCharge`). The axiom data `Λ²V ≅ 𝟙`, `Λ³W ≅ 𝟙` make the charge of all five lines zero.
+(`setCharge`). The axiom data `Λ²V ≅ 𝟙`, `Λ³W ≅ 𝟙` make the total charge of the five lines zero (`DetTrivial`).
 
 ## What is proved
 

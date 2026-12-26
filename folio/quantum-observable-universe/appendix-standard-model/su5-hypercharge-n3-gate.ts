@@ -16,6 +16,7 @@ export default remark({
     "scope",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Owner card tap 2026-12-26 10:11:41Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMBJkDwNkWhdA2yowudjXoyA), verbatim option \"Hypercharge is a fibre derivation\". Added: the abelian charge on 5 = W ⊕ V is a fibre derivation commuting with sl(W) ⊕ sl(V), not a monoidal gauge automorphism, and preserves only the joint Λ⁵ form (gauge group S(U(3)×U(2))). No wording removed." },
     {
       kind: "caveat",
       date: "2026-08-25",
