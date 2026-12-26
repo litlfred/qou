@@ -188,11 +188,13 @@ def _pdg_2loop_alpha_s_anchor(mu_val: mp.mpf, lam_val: mp.mpf, nf: int) -> mp.mp
 
 
 def _cks_2loop_upward_match_u(u_nf_minus_1: mp.mpf) -> mp.mpf:
-    """Chetyrkin-Kniehl-Steinhauser 2-loop MS-bar upward threshold step at mu = m_Q."""
+    """Chetyrkin-Kniehl-Steinhauser 2-loop MS-bar upward threshold step at mu = m_Q:
+    alpha^(nf) = alpha^(nf-1) (1 - (11/72)(alpha/pi)^2), the inverse of decoupling (RunDec), as in
+    strong_coupling_upward_rg_probe._cks_2loop_upward_match_u."""
     one = mp.mpf(1)
     c2_up = mp.mpf(11) / mp.mpf(72)
     a_low = one / (u_nf_minus_1 * mp.pi)
-    return u_nf_minus_1 / (one + c2_up * (a_low ** 2))
+    return u_nf_minus_1 / (one - c2_up * (a_low ** 2))
 
 
 def _b0_pv_degrassi(mass_loop: mp.mpf, mass_h: mp.mpf, mu_scale: mp.mpf) -> mp.mpf:
