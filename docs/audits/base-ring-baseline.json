@@ -1298,7 +1298,7 @@
   },
   "QOU/Nuclear/BlockChargeSectorTrace.lean": {
    "field-class": 1,
-   "field-tactic": 6
+   "field-tactic": 1
   },
   "QOU/Nuclear/BlockSectorRestriction.lean": {
    "field-class": 1,
@@ -1328,8 +1328,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/CrossingWeightAffine.lean": {
-   "field-class": 1,
-   "field-tactic": 7
+   "field-class": 1
   },
   "QOU/Nuclear/DFrameRungOnePhase.lean": {
    "field-class": 1
@@ -1357,8 +1356,7 @@
    "field-class": 2
   },
   "QOU/Nuclear/FiveTwoSumRuleIntegrand.lean": {
-   "field-class": 4,
-   "field-tactic": 4
+   "field-class": 4
   },
   "QOU/Nuclear/FlavourWeightSplit.lean": {
    "field-class": 1
@@ -1398,8 +1396,7 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/InterfaceScalar.lean": {
-   "field-class": 8,
-   "field-tactic": 9
+   "field-class": 8
   },
   "QOU/Nuclear/K2TensorSquareGGMGauge.lean": {
    "field-class": 3
@@ -1425,8 +1422,7 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/ModularDoubleReciprocity.lean": {
-   "field-class": 4,
-   "field-tactic": 3
+   "field-class": 4
   },
   "QOU/Nuclear/NeutralExchangeSplit.lean": {
    "field-class": 1
