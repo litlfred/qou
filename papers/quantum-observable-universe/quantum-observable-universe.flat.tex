@@ -341,7 +341,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/78a8d06c4089122ffb75cf0b178edc7e99ae8aed}{\texttt{78a8d06c4}})}
+\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/736b5f71131fff3b92e17ff796d5dbf82f05f070}{\texttt{736b5f711}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/78a8d06c4089122ffb75cf0b178edc7e99ae8aed}{\texttt{78a8d06c4}})}
+{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/736b5f71131fff3b92e17ff796d5dbf82f05f070}{\texttt{736b5f711}})}
 \end{center}
 
 \vspace{0.8em}
@@ -9560,6 +9560,110 @@ Over any \hyperref[def:aether-parameter]{aether algebra} $R$ (in particular over
 dual to the monoidal endomorphism algebra $\mathrm{End}^{\otimes}(\tau)$, defines the \textbf{\defterm{quantum-gauge-group}{quantum gauge group}} $G_q = \mathrm{SU}_q(2)$ \cite{woronowicz1987, klimyk-schmudgen1997}. Its deformation unit $q \in R^{\times}$ is fixed categorically by the chiral Hecke braiding on the rank-two fundamental object; the braiding becomes symmetric only at the classical limit $\delta = 2$, $q = 1$, where $\mathcal{O}_1(\mathrm{SU}(2)) =\allowbreak{} \mathcal{O}(\mathrm{SU}(2))$ is the commutative coordinate ring of $\mathrm{SU}(2)$.
 \end{definition}
 
+\begin{proposition}[{PBW basis of O\_q(SU(2)) over any commutative ring}]
+  \label{prop:oq-su2-pbw-basis}
+  \blockannot[compiled]{prop:oq-su2-pbw-basis}{QOU.AlgebraicSubstrate.OqSU2.pbw_basis_statement}{quantum-observable-universe/quantum-observable-universes/oq-su2-pbw-basis.md}
+  \uses{def:quantum-gauge-group}
+\emph{Let $R$ be a commutative ring, $q \in R^\times$, and let $\mathcal{O}_q(\mathrm{SU}(2))$ be the $R$-algebra on $\alpha, \beta, \gamma, \delta$ with the relations $\alpha\beta = q\beta\alpha$, $\alpha\gamma = q\gamma\alpha$, $\beta\delta = q\delta\beta$, $\gamma\delta = q\delta\gamma$, $\beta\gamma = \gamma\beta$, $\alpha\delta -\allowbreak{} q\beta\gamma =\allowbreak{} 1 =\allowbreak{} \delta\alpha -\allowbreak{} q^{-1}\beta\gamma$, the coordinate algebra of the \hyperref[def:quantum-gauge-group]{quantum gauge group}. For $(a,b,c) \in \mathbb{Z} \times \mathbb{N} \times \mathbb{N}$ put $m(a,b,c) = \alpha^a\beta^b\gamma^c$ if $a \ge 0$ and $m(a,b,c) =\allowbreak{} \delta^{-a}\beta^b\gamma^c$ if $a < 0$. Then the ordered monomials $m(a,b,c)$ form a basis of $\mathcal{O}_q(\mathrm{SU}(2))$ as an $R$-module. Moreover the action $\pi$ of $\mathcal{O}_q(\mathrm{SU}(2))$ on the free module with basis $e(a,b,c)$, given on generators by rewriting a generator times an ordered monomial as a combination of ordered monomials, is faithful.}
+
+Over a field this is the Poincaré–Birkhoff–Witt theorem for $\mathcal{O}_q(\mathrm{SU}(2))$ [@klimyk-schmudgen1997, §4.1; @woronowicz1987-twisted-su2]. Here there is no hypothesis on $q$ beyond being a unit, and no hypothesis on $R$. So the coordinate algebra is a free $R$-module at every value of the deformation parameter, roots of unity included. The model action is the one used to build \hyperref[def:quantum-gauge-group]{the Haar functional} of the coordinate algebra.
+\end{proposition}
+
+\begin{proof}[{Proof: PBW basis of O\_q(SU(2)) over any commutative ring}]
+  \label{prf:oq-su2-pbw-basis}
+  \blockannot[drafted]{prf:oq-su2-pbw-basis}{}{quantum-observable-universe/quantum-observable-universes/oq-su2-pbw-basis-proof.md}
+  \uses{prop:oq-su2-pbw-basis}
+The proof has two halves. Spanning is a rewriting argument in the algebra. Independence is read off from an explicit action on a free module.
+
+\emph{Spanning.} Let $W$ be the $R$-span of the ordered monomials. It contains $1 = m(0,0,0)$. It suffices to show that $W$ is stable under left multiplication by each generator, because the set of $x$ with $xW \subseteq W$ is then a subalgebra containing the generators, hence everything, and $x = x \cdot 1 \in W$.
+
+\begin{itemize}
+  \item Multiplying $\beta^b\gamma^c$ on the left by $\beta$ or $\gamma$ gives $\beta^{b+1}\gamma^c$ or $\beta^b\gamma^{c+1}$, since $\beta\gamma = \gamma\beta$.
+  \item To pass $\beta$ or $\gamma$ across $\alpha^n$ or $\delta^n$, use $\beta\alpha = q^{-1}\alpha\beta$, $\gamma\alpha = q^{-1}\alpha\gamma$, $\beta\delta = q\,\delta\beta$, $\gamma\delta = q\,\delta\gamma$, raised to the $n$-th power. Each costs only a power of $q$.
+  \item Left multiplication of $\alpha^n\beta^b\gamma^c$ by $\alpha$, and of $\delta^n\beta^b\gamma^c$ by $\delta$, gives an ordered monomial directly.
+  \item The only products that are not already ordered are $\alpha\,\delta^{n+1}$ and $\delta\,\alpha^{n+1}$. Here the determinant relations give $\alpha\delta^{n+1} =\allowbreak{} \delta^n +\allowbreak{} r\,\delta^n\beta\gamma$ and $\delta\alpha^{n+1} =\allowbreak{} \alpha^n +\allowbreak{} r'\,\alpha^n\beta\gamma$, for units $r, r'$ that are powers of $q$. Both right sides lie in $W$.
+\end{itemize}
+
+\emph{Independence.} The action $\pi$ on the free module $M$ with basis $e(a,b,c)$ is defined by the formulas that the rewriting above gives for left multiplication. These four maps satisfy the seven relations on basis vectors, so $\pi$ is an algebra map. Each check is the same rewriting read backwards. For instance, take $n \ge 0$ and the vector $e(-n,b,c)$. The generator $\delta$ sends it to $e(-n-1,b,c)$, and $\alpha$ sends that to $e(-n,b,c) + q^{2n+1}e(-n,b+1,c+1)$, by the formula for $\alpha\delta^{n+1}$. Passing $\beta\gamma$ across $\delta^n$ costs $q^{2n}$, so $q\beta\gamma$ sends $e(-n,b,c)$ to $q^{2n+1}e(-n,b+1,c+1)$. The difference is $e(-n,b,c)$, which is the relation $\alpha\delta - q\beta\gamma = 1$ on this vector. Applying the ordered monomial $m(a,b,c)$ to $e(0,0,0)$ builds it up one factor at a time: first $\gamma^c$, then $\beta^b$, then $\alpha^a$ or $\delta^{-a}$. No correction terms arise: while $\gamma^c$ and $\beta^b$ act, the first index is $0$, so their scalar factors $q^{-a}$ equal $1$, and afterwards every intermediate vector has the sign of $a$ that the next factor needs. So $\pi(m(a,b,c))\,e(0,0,0) = e(a,b,c)$. The linear map $x \mapsto \pi(x)e(0,0,0)$ therefore sends the ordered monomials to a basis of $M$, so they are linearly independent.
+
+\emph{Faithfulness.} Spanning and independence make the ordered monomials a basis, and $x \mapsto \pi(x)e(0,0,0)$ sends this basis to the basis $e(a,b,c)$. So this map is the coordinate isomorphism. If $\pi(x) = \pi(y)$, then $\pi(x)e(0,0,0) = \pi(y)e(0,0,0)$, and hence $x = y$.
+\end{proof}
+
+\begin{proposition}[{O\_q(SU(2)) is a Hopf algebra with bijective antipode over any commutative ring}]
+  \label{prop:oq-su2-hopf-bijective-antipode}
+  \blockannot[compiled]{prop:oq-su2-hopf-bijective-antipode}{QOU.AlgebraicSubstrate.OqSU2.hopf_statement}{quantum-observable-universe/quantum-observable-universes/oq-su2-hopf-bijective-antipode.md}
+  \uses{def:quantum-gauge-group}
+\emph{Let $R$ be a commutative ring and $q \in R^\times$. On $A = \mathcal{O}_q(\mathrm{SU}(2))$, with the relations of \hyperref[prop:oq-su2-pbw-basis]{the PBW basis}, the algebra maps $\Delta \colon A \to A \otimes_R A$ and $\varepsilon \colon A \to R$ with}
+
+\[
+  \Delta\begin{pmatrix} \alpha & \beta \\ \gamma & \delta \end{pmatrix} = \begin{pmatrix} \alpha\otimes\alpha + \beta\otimes\gamma & \alpha\otimes\beta + \beta\otimes\delta \\ \gamma\otimes\alpha + \delta\otimes\gamma & \gamma\otimes\beta + \delta\otimes\delta \end{pmatrix}, \qquad \varepsilon\begin{pmatrix} \alpha & \beta \\ \gamma & \delta \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix},
+\]
+
+\emph{make $A$ a bialgebra: $\Delta$ is coassociative and $\varepsilon$ is a two-sided counit. The anti-multiplicative map $S$ with $S(\alpha, \beta, \gamma, \delta) =\allowbreak{} (\delta, -q^{-1}\beta, -q\gamma, \alpha)$ is an antipode, $m(S \otimes \mathrm{id})\Delta =\allowbreak{} \varepsilon(\cdot)1 =\allowbreak{} m(\mathrm{id} \otimes S)\Delta$, so $A$ is a Hopf algebra. The anti-multiplicative map $T$ with $T(\alpha, \beta, \gamma, \delta) =\allowbreak{} (\delta, -q\beta, -q^{-1}\gamma, \alpha)$ is a two-sided inverse of $S$, and it is the antipode for the opposite coproduct: $\sum T(a_{(2)})a_{(1)} =\allowbreak{} \varepsilon(a) =\allowbreak{} \sum a_{(2)}T(a_{(1)})$.}
+
+These are Woronowicz's structure maps of $\mathrm{SU}_q(2)$ [@woronowicz1987-twisted-su2; @woronowicz1987], whose Hopf algebra structure over a field is in Klimyk–Schmüdgen [@klimyk-schmudgen1997, §4.1]. Here they hold over any commutative ring and for every unit $q$, roots of unity included, so the \hyperref[def:quantum-gauge-group]{quantum gauge group} is a Hopf algebra with bijective antipode over every aether algebra.
+\end{proposition}
+
+\begin{proof}[{Proof: O\_q(SU(2)) is a Hopf algebra with bijective antipode over any commutative ring}]
+  \label{prf:oq-su2-hopf-bijective-antipode}
+  \blockannot[drafted]{prf:oq-su2-hopf-bijective-antipode}{}{quantum-observable-universe/quantum-observable-universes/oq-su2-hopf-bijective-antipode-proof.md}
+  \uses{prop:oq-su2-hopf-bijective-antipode}
+Every identity here is between maps that are multiplicative or anti-multiplicative. Each is checked on the four generators and then carried to all of $A$.
+
+\emph{Coassociativity and counit.} The maps $(\Delta \otimes \mathrm{id})\Delta$ and $(\mathrm{id} \otimes \Delta)\Delta$, after the associator, are algebra maps $A \to A \otimes A \otimes A$. An algebra map out of $A$ is determined by the images of the generators. On $u_{ij}$, with $u$ the generator matrix, both give $\sum_{k,l} u_{ik} \otimes u_{kl} \otimes u_{lj}$, so they agree. Likewise $(\varepsilon \otimes \mathrm{id})\Delta$ and $(\mathrm{id} \otimes \varepsilon)\Delta$ are algebra maps that send $u_{ij}$ to $\sum_k \delta_{ik}u_{kj} = u_{ij}$, so they are the identity. $\Delta$ and $\varepsilon$ exist because the matrix formulas respect the seven relations.
+
+\emph{The maps $S$ and $T$.} For a unit $w$, the assignment $(\alpha, \beta, \gamma, \delta) \mapsto\allowbreak{} (\delta, w^{-1}\beta, w\gamma, \alpha)$ respects the relations when read in the opposite algebra. So it defines an anti-multiplicative map $S_w$, and $S = S_{-q}$, $T = S_{(-q)^{-1}}$. When $wv = 1$, the composite $S_w S_v$ is multiplicative and fixes each generator: $\beta \mapsto\allowbreak{} v^{-1}\beta \mapsto\allowbreak{} w^{-1}v^{-1}\beta =\allowbreak{} \beta$, and similarly for the others. So $S_wS_v = \mathrm{id}$, and $S$ and $T$ are inverse to each other.
+
+\emph{The antipode laws.} Fix a character $\chi$ (here $\chi = \varepsilon$) and maps $f, g$ with $f$ anti-multiplicative and $g$ multiplicative. The set of $x$ with $\sum f(x_{(1)})\,g(x_{(2)}) =\allowbreak{} \chi(x)1$ contains the scalars, because $f(1) = g(1) = 1$ and $\chi(1) = 1$, and is closed under sums. It is also closed under products: if it holds for $x$ and $y$, then
+
+\[
+  \sum f(x_{(1)}y_{(1)})\,g(x_{(2)}y_{(2)}) = \sum f(y_{(1)})\,f(x_{(1)})\,g(x_{(2)})\,g(y_{(2)}) = \chi(x)\chi(y).
+\]
+
+The same holds with the roles reversed. So each law needs only the four generators. For $m(S \otimes \mathrm{id})\Delta$:
+
+\begin{itemize}
+  \item on $\alpha$: $S(\alpha)\alpha +\allowbreak{} S(\beta)\gamma =\allowbreak{} \delta\alpha -\allowbreak{} q^{-1}\beta\gamma =\allowbreak{} 1$;
+  \item on $\beta$: $S(\alpha)\beta +\allowbreak{} S(\beta)\delta =\allowbreak{} \delta\beta -\allowbreak{} q^{-1}\beta\delta =\allowbreak{} 0$, because $\beta\delta = q\delta\beta$;
+  \item on $\gamma$: $S(\gamma)\alpha +\allowbreak{} S(\delta)\gamma =\allowbreak{} -q\gamma\alpha +\allowbreak{} \alpha\gamma =\allowbreak{} 0$;
+  \item on $\delta$: $S(\gamma)\beta +\allowbreak{} S(\delta)\delta =\allowbreak{} -q\gamma\beta +\allowbreak{} \alpha\delta =\allowbreak{} 1$.
+\end{itemize}
+
+These are the counit values. The right law $m(\mathrm{id} \otimes S)\Delta$ and the two laws for $T$ with the opposite coproduct are checked the same way, each time using a determinant relation (together with $\beta\gamma = \gamma\beta$) or one $q$-commutation relation per generator.
+\end{proof}
+
+\begin{proposition}[{The real-form star makes O\_q(SU(2)) a *-bialgebra}]
+  \label{prop:oq-su2-star-bialgebra}
+  \blockannot[compiled]{prop:oq-su2-star-bialgebra}{QOU.AlgebraicSubstrate.OqSU2.star_bialgebra_statement}{quantum-observable-universe/quantum-observable-universes/oq-su2-star-bialgebra.md}
+  \uses{def:quantum-gauge-group}
+\emph{Let $R$ be a commutative ring and $q \in R^\times$. There is an $R$-linear anti-multiplicative map $x \mapsto x^*$ on $A = \mathcal{O}_q(\mathrm{SU}(2))$ with}
+
+\[
+  \alpha^* = \delta,\qquad \beta^* = -q\,\gamma,\qquad \gamma^* = -q^{-1}\beta,\qquad \delta^* = \alpha .
+\]
+
+\emph{It is involutive, $(x^*)^* = x$, and the coproduct and counit of \hyperref[prop:oq-su2-hopf-bijective-antipode]{the Hopf structure} are $*$-maps: $\Delta(x^*) =\allowbreak{} (* \otimes *)\,\Delta(x)$ and $\varepsilon(x^*) = \varepsilon(x)$. So $(A, \Delta, \varepsilon, *)$ is a $*$-bialgebra.}
+
+Under the dictionary $\beta = -q\gamma^*$, $\delta = \alpha^*$ this is Woronowicz's involution on $\mathrm{SU}_q(2)$ [@woronowicz1987-twisted-su2; @klimyk-schmudgen1997, §4.1]. The star here is $R$-linear, so it is the real form: take $R$ real, or any ring with trivial conjugation. A conjugate-linear star over $\mathbb{C}$ is not part of the statement.
+\end{proposition}
+
+\begin{proof}[{Proof: the real-form star makes O\_q(SU(2)) a *-bialgebra}]
+  \label{prf:oq-su2-star-bialgebra}
+  \blockannot[drafted]{prf:oq-su2-star-bialgebra}{}{quantum-observable-universe/quantum-observable-universes/oq-su2-star-bialgebra-proof.md}
+  \uses{prop:oq-su2-star-bialgebra}
+\emph{Existence and involutivity.} The assignment on generators respects the seven relations when read in the opposite algebra. For example, $\alpha\beta = q\beta\alpha$ becomes $\beta^*\alpha^* =\allowbreak{} q\,\alpha^*\beta^*$, that is $-q\gamma\delta =\allowbreak{} q\cdot\delta(-q\gamma)$, which is $\gamma\delta = q\delta\gamma$. Each determinant relation is sent to itself, since $\delta^*\alpha^* = \alpha\delta$ and $\gamma^*\beta^* =\allowbreak{} (-q^{-1}\beta)(-q\gamma) =\allowbreak{} \beta\gamma$, using $\beta\gamma = \gamma\beta$. So the assignment defines an algebra map $A \to A^{\mathrm{op}}$, that is, an anti-multiplicative $R$-linear map. The composite $x \mapsto (x^*)^*$ is multiplicative and fixes each generator, for instance $\beta \mapsto\allowbreak{} -q\gamma \mapsto\allowbreak{} -q(-q^{-1}\beta) =\allowbreak{} \beta$, so it is the identity.
+
+\emph{The coproduct is a $*$-map.} Both $x \mapsto \Delta(x^*)$ and $x \mapsto (* \otimes *)\Delta(x)$ are anti-multiplicative maps $A \to A \otimes A$. The first is a multiplicative map after an anti-multiplicative one. For the second, $* \otimes *$ reverses products in $A \otimes A$, as it does on each factor. Both send scalars to scalars, so the set where they agree is closed under sums and products and contains the scalars. It remains to check the generators:
+
+\begin{itemize}
+  \item $\Delta(\alpha^*) =\allowbreak{} \Delta\delta =\allowbreak{} \gamma \otimes \beta +\allowbreak{} \delta \otimes \delta$, and $(*\otimes*)(\alpha\otimes\alpha +\allowbreak{} \beta\otimes\gamma) =\allowbreak{} \delta\otimes\delta +\allowbreak{} (-q\gamma)\otimes(-q^{-1}\beta)$, which is the same;
+  \item $\Delta(\beta^*) =\allowbreak{} -q\,\Delta\gamma =\allowbreak{} -q(\gamma\otimes\alpha +\allowbreak{} \delta\otimes\gamma)$, and $(*\otimes*)(\alpha\otimes\beta +\allowbreak{} \beta\otimes\delta) =\allowbreak{} \delta\otimes(-q\gamma) +\allowbreak{} (-q\gamma)\otimes\alpha$, which is the same;
+  \item $\gamma$ and $\delta$ are checked in the same way.
+\end{itemize}
+
+\emph{The counit.} For the diagonal characters $\chi_u$, $(\alpha, \beta, \gamma, \delta) \mapsto\allowbreak{} (u, 0, 0, u^{-1})$, both $x \mapsto \chi_u(x^*)$ and $\chi_{u^{-1}}$ are algebra maps $A \to R$; the first is a character because $R$ is commutative. They agree on generators, since $\chi_u(\alpha^*) =\allowbreak{} \chi_u(\delta) =\allowbreak{} u^{-1}$ and $\chi_u(\beta^*) =\allowbreak{} 0 =\allowbreak{} \chi_u(\gamma^*)$. So $\chi_u(x^*) = \chi_{u^{-1}}(x)$, and $u = 1$ gives $\varepsilon(x^*) = \varepsilon(x)$, because $\varepsilon = \chi_1$.
+\end{proof}
+
 \begin{proposition}[{Diagonal character classification and maximal-torus points of $\mathcal{O}_q(\mathrm{SU}(2))$}]
   \label{prop:quantum-gauge-group-maximal-torus}
   \blockannot[compiled]{prop:quantum-gauge-group-maximal-torus}{QOU.AlgebraicSubstrate.OqSU2.characters_eq_maximal_torus}{quantum-observable-universe/quantum-observable-universes/quantum-gauge-group-maximal-torus.md}
@@ -9609,6 +9713,155 @@ On the matrix generators $U =\allowbreak{} \bigl(\begin{smallmatrix}\alpha & \be
 \]
 
 Specialising to $u = v = q^{-1}$ yields $(q^{-2}\alpha, \beta, \gamma, q^2\delta)$, which agrees with $\sigma$ on all four generators $(\alpha, \beta, \gamma, \delta)$. By universal uniqueness of $R$-algebra homomorphisms out of $\mathcal{O}_q(\mathrm{SU}(2))$, $\sigma =\allowbreak{} L_{\chi_{q^{-1}}} \circ R_{\chi_{q^{-1}}}$.
+\end{proof}
+
+\begin{proposition}[{The Haar functional of O\_q(SU(2)) over a ring: moments, torus invariance and modularity}]
+  \label{prop:oq-su2-haar-functional}
+  \blockannot[compiled]{prop:oq-su2-haar-functional}{QOU.AlgebraicSubstrate.OqSU2.haar_functional_statement}{quantum-observable-universe/quantum-observable-universes/oq-su2-haar-functional.md}
+  \uses{prop:haar-modular-automorphism-pivotal}
+\emph{Let $R$ be a commutative ring and $q \in R^\times$, and let $\mathcal{O}_q(\mathrm{SU}(2))$ be the $R$-algebra generated by $\alpha, \beta, \gamma, \delta$ with the relations}
+
+\[
+  \alpha\beta = q\,\beta\alpha,\quad \alpha\gamma = q\,\gamma\alpha,\quad \beta\delta = q\,\delta\beta,\quad \gamma\delta = q\,\delta\gamma,\quad \beta\gamma = \gamma\beta,\quad \alpha\delta - q\,\beta\gamma = 1 = \delta\alpha - q^{-1}\beta\gamma .
+\]
+
+\emph{Put $[k+1]_{q^2} = \sum_{j=0}^{k} q^{2j}$ and assume that every $[k+1]_{q^2}$ is a unit of $R$. Let $\pi$ be the left regular action of $\mathcal{O}_q(\mathrm{SU}(2))$ on the free $R$-module with basis $e(a,b,c)$, $(a,b,c) \in \mathbb{Z} \times \mathbb{N} \times \mathbb{N}$, standing for the ordered monomials $\alpha^a\beta^b\gamma^c$ ($a \ge 0$) and $\delta^{-a}\beta^b\gamma^c$ ($a < 0$). Define $h \colon \mathcal{O}_q(\mathrm{SU}(2)) \to\allowbreak{} R$ by expanding $\pi(x)\,e(0,0,0)$ in this basis and pairing each coefficient of $e(0,b,b)$ with}
+
+\[
+  \lambda_b \;=\; (-q)^b\,[b+1]_{q^2}^{-1},
+\]
+
+\emph{all other coefficients being discarded. Then:}
+
+\emph{(i) $h(1) = 1$ and $h\bigl((\beta\gamma)^k\bigr) =\allowbreak{} (-q)^k\,[k+\allowbreak{}1]_{q^2}^{-1}$ for every $k \ge 0$;}
+
+\emph{(ii) $h \circ \theta_{u,v} = h$ for all $u, v \in R^\times$, where $\theta_{u,v}$ is the torus automorphism $(\alpha, \beta, \gamma, \delta) \mapsto\allowbreak{} (u\alpha, v\beta, v^{-1}\gamma, u^{-1}\delta)$;}
+
+\emph{(iii) $h(xy) = h\bigl(y\,\sigma(x)\bigr)$ for all $x, y$, where $\sigma$ is the modular endomorphism $(\alpha, \beta, \gamma, \delta) \mapsto\allowbreak{} (q^{-2}\alpha, \beta, \gamma, q^{2}\delta)$.}
+
+The values $h((\beta\gamma)^k)$ are those of Woronowicz's Haar state [@woronowicz1987]; its algebraic construction over a field is in Koornwinder [@koornwinder1989] and Klimyk–Schmüdgen [@klimyk-schmudgen1997, §4.3.2]. Here no field is used: the only hypothesis is that the $q^2$-integers are units, which holds for instance when $q$ is not a root of unity in a field, or over $\mathbb{Z}[q, q^{-1}]$ localised at the $[k+1]_{q^2}$. By \hyperref[prop:haar-modular-automorphism-pivotal]{the pivotal torus identity}, $\sigma$ is two-sided convolution by the torus character $\chi_{q^{-1}}$, so (iii) is the modular relation that remark records. Invariance of $h$ under the full coproduct is proved separately in Lean (\texttt{haar\allowbreak{}State\_\allowbreak{}biinvariant}) and is not part of this statement.
+\end{proposition}
+
+\begin{proof}[{Proof of the moments, torus invariance and modularity of the Haar functional}]
+  \label{prf:oq-su2-haar-functional}
+  \blockannot[drafted]{prf:oq-su2-haar-functional}{}{quantum-observable-universe/quantum-observable-universes/oq-su2-haar-functional-proof.md}
+  \uses{prop:oq-su2-haar-functional}
+The proof never uses that the ordered monomials are linearly independent in $\mathcal{O}_q(\mathrm{SU}(2))$ (the PBW theorem). Everything is computed in the model module $M$ with basis $e(a,b,c)$.
+
+\emph{The model.} Define four $R$-linear maps of $M$ by the effect of left multiplication on ordered monomials:
+
+\begin{itemize}
+  \item $\beta$ and $\gamma$ act by $e(a,b,c) \mapsto q^{-a} e(a,b+1,c)$ and $e(a,b,c) \mapsto q^{-a} e(a,b,c+1)$;
+  \item $\alpha$ sends $e(a,b,c)$ to $e(a+1,b,c)$ when $a \ge 0$, and to $e(a+\allowbreak{}1,b,c) +\allowbreak{} q^{-2a-1} e(a+\allowbreak{}1,b+\allowbreak{}1,c+\allowbreak{}1)$ when $a < 0$;
+  \item $\delta$ sends $e(a,b,c)$ to $e(a-1,b,c)$ when $a \le 0$, and to $e(a-\allowbreak{}1,b,c) +\allowbreak{} q^{1-2a} e(a-\allowbreak{}1,b+\allowbreak{}1,c+\allowbreak{}1)$ when $a > 0$.
+\end{itemize}
+
+The extra terms come from rewriting $\alpha\delta^{n}$ and $\delta\alpha^{n}$ with the determinant relations. A direct check on basis vectors shows that these four maps satisfy the seven defining relations. By the universal property of the presentation they define an algebra map $\pi \colon \mathcal{O}_q(\mathrm{SU}(2)) \to\allowbreak{} \mathrm{End}_R(M)$, and $h(x) = \Lambda(\pi(x)\,e(0,0,0))$, where $\Lambda$ reads $\lambda_b$ off $e(0,b,b)$ and kills every other basis vector.
+
+\emph{Part (i).} $\pi(1)e(0,0,0) = e(0,0,0)$ and $\lambda_0 = 1$, so $h(1) = 1$. Applying $\beta\gamma$ $k$ times to $e(0,0,0)$ gives $e(0,k,k)$, because $a = 0$ throughout, so $h((\beta\gamma)^k) = \lambda_k$.
+
+\emph{Part (ii).} Let $D_{u,v}$ be the diagonal map $e(a,b,c) \mapsto\allowbreak{} u^a v^{b-c} e(a,b,c)$. On each generator one checks $\pi(\theta_{u,v}(g))\,D_{u,v} =\allowbreak{} D_{u,v}\,\pi(g)$. The set of $x$ satisfying this identity is a subalgebra, and it contains the generators, so it is everything. Since $D_{u,v}$ fixes $e(0,0,0)$, and $\Lambda \circ D_{u,v} = \Lambda$ because $\Lambda$ only sees vectors with $a = 0$ and $b = c$, we get $h(\theta_{u,v}x) =\allowbreak{} \Lambda(\pi(\theta_{u,v}x) D_{u,v} e(0,0,0)) =\allowbreak{} \Lambda(D_{u,v}\pi(x)e(0,0,0)) =\allowbreak{} h(x)$.
+
+\emph{Part (iii).} There are also four maps $r_\alpha, r_\beta, r_\gamma, r_\delta$ of $M$, describing right multiplication by the generators, and each commutes with every $\pi(y)$. Suppose a generator $g$ has a map $T$ of $M$ such that:
+
+\begin{enumerate}
+  \item $T$ commutes with $\pi$;
+  \item $T\,e(0,0,0) =\allowbreak{} \pi(\sigma(g))\,e(0,0,0)$;
+  \item $\Lambda \circ \pi(g) =\allowbreak{} \Lambda \circ T$.
+\end{enumerate}
+
+Then
+
+\[
+  h(gy) = \Lambda(\pi(g)\pi(y)e_0) = \Lambda(T\pi(y)e_0) = \Lambda(\pi(y)Te_0) = \Lambda(\pi(y)\pi(\sigma g)e_0) = h(y\,\sigma(g)).
+\]
+
+Take $T = r_\beta$ for $\beta$ and $T = r_\gamma$ for $\gamma$. Here condition 3 is immediate, because both sides vanish unless the target has $a = 0$ and $b = c$, and there they agree. Take $T = q^{-2}r_\alpha$ for $\alpha$. Condition 3 only has content on $e(-1,b,b)$, which $\pi(\alpha)$ sends to $e(0,b,b) + q\,e(0,b+1,b+1)$ and $q^{-2}r_\alpha$ sends to $q^{-2-2b}(e(0,b,b) +\allowbreak{} q^{-1}e(0,b+\allowbreak{}1,b+\allowbreak{}1))$. So condition 3 is the recursion
+
+\[
+  \lambda_b + q\,\lambda_{b+1} \;=\; q^{-2-2b}\bigl(\lambda_b + q^{-1}\lambda_{b+1}\bigr).
+\]
+
+The case of $\delta$, with $T = q^{2}r_\delta$, reduces to the same recursion. The moments satisfy it: using $[b+\allowbreak{}2]_{q^2} =\allowbreak{} 1 +\allowbreak{} q^2[b+\allowbreak{}1]_{q^2} =\allowbreak{} [b+\allowbreak{}1]_{q^2} +\allowbreak{} q^{2(b+1)}$, both sides equal $(-q)^b\,[b+\allowbreak{}1]_{q^2}^{-1}[b+\allowbreak{}2]_{q^2}^{-1}$. Finally, the set of $x$ with $h(xy) = h(y\,\sigma(x))$ for all $y$ is a subalgebra. For products, $h(x_1x_2y) =\allowbreak{} h(x_2 y\,\sigma(x_1)) =\allowbreak{} h(y\,\sigma(x_1)\sigma(x_2))$, because $\sigma$ is an algebra map. This subalgebra contains the generators, so it is everything.
+\end{proof}
+
+\begin{proposition}[{Averaging with an invariant functional: every finite free corepresentation of O\_q(SU(2)) is a summand of tensor powers}]
+  \label{prop:oq-su2-cosemisimple-averaging}
+  \blockannot[compiled]{prop:oq-su2-cosemisimple-averaging}{QOU.AlgebraicSubstrate.OqSU2.exists_tpowSum_summand}{quantum-observable-universe/quantum-observable-universes/oq-su2-cosemisimple-averaging.md}
+  \uses{prop:oq-su2-haar-functional}
+\emph{Let $K$ be a commutative ring, $p \in K^\times$, and $A = \mathcal{O}_p(\mathrm{SU}(2))$ with coproduct $\Delta$ and counit $\varepsilon$ given on the matrix $u =\allowbreak{} \begin{pmatrix}\alpha & \beta \\ \gamma & \delta\end{pmatrix}$ by $\Delta u_{ij} =\allowbreak{} \sum_k u_{ik} \otimes u_{kj}$ and $\varepsilon(u_{ij}) = \delta_{ij}$. A corepresentation on $K^\iota$, for a finite set $\iota$, is a matrix $C = (C_{ij})$ over $A$ with $\Delta C_{ij} =\allowbreak{} \sum_k C_{ik} \otimes C_{kj}$ and $\varepsilon(C_{ij}) = \delta_{ij}$. A comodule map $T \colon C \to D$ is a matrix $T$ over $K$ with $T\,C = D\,T$. Let $h \colon A \to K$ be $K$-linear with $h(1) = 1$ and $(\mathrm{id} \otimes h)\Delta =\allowbreak{} h(\cdot)\,1$. Then for every corepresentation $C$ on $K^\iota$ there are finitely many $N_b \ge 0$ and comodule maps}
+
+\[
+  I \colon C \longrightarrow \bigoplus_b u^{\otimes N_b}, \qquad P \colon \bigoplus_b u^{\otimes N_b} \longrightarrow C, \qquad P \circ I = \mathrm{id},
+\]
+
+\emph{where $u^{\otimes N}$ is the corepresentation of $A$ on $(K^2)^{\otimes N}$ with matrix entries $u_{v_1w_1}\cdots u_{v_Nw_N}$. So $C$ is a comodule direct summand of a finite sum of tensor powers of the fundamental corepresentation, and $I \circ P$ is an idempotent comodule endomorphism of that sum.}
+
+This is the averaging half of the dual Maschke theorem: a Hopf algebra with a normalised invariant integral is cosemisimple [@larson-sweedler1969; @sweedler1969, §14]. The argument here is the algebraic average $T \mapsto h(D\,T\,S(C))$, so no positivity or unitarity is used, and it runs over any commutative ring. In Lean the hypothesis on $h$ is met by the Haar functional of \hyperref[prop:oq-su2-haar-functional]{the Haar functional result} whenever $p^n - 1$ is a unit for every $n > 0$ (\texttt{haar\allowbreak{}State\_\allowbreak{}biinvariant}, \texttt{exists\_\allowbreak{}tpow\allowbreak{}Sum\_\allowbreak{}summand\_\allowbreak{}haar}), which recovers, over such rings, the cosemisimplicity that \hyperref[rem:haar-integral-hypotheses]{the Haar-integral remark} cites from Klimyk–Schmüdgen [@klimyk-schmudgen1997] for finite free comodules.
+\end{proposition}
+
+\begin{proof}[{Proof by averaging that finite free corepresentations are summands of tensor powers}]
+  \label{prf:oq-su2-cosemisimple-averaging}
+  \blockannot[drafted]{prf:oq-su2-cosemisimple-averaging}{}{quantum-observable-universe/quantum-observable-universes/oq-su2-cosemisimple-averaging-proof.md}
+  \uses{prop:oq-su2-cosemisimple-averaging}
+The proof imitates the averaging trick for compact groups, $T \mapsto \int g\,T\,g^{-1}\,dg$, with the antipode in place of $g^{-1}$ and $h$ in place of the integral.
+
+\emph{The antipode.} There is an algebra map $S \colon A \to A^{\mathrm{op}}$ with $S(\alpha) = \delta$, $S(\beta) = -p^{-1}\beta$, $S(\gamma) = -p\,\gamma$, $S(\delta) = \alpha$. It respects the seven relations, so it exists by the universal property. The two antipode identities $m(S \otimes \mathrm{id})\Delta =\allowbreak{} \varepsilon(\cdot)1 =\allowbreak{} m(\mathrm{id} \otimes S)\Delta$ hold on the generators, by the determinant relations. They are carried to products by the formulas for $S(xy) = S(y)S(x)$, and the generators are never commuted except by the defining relations. Applied to the entries of a corepresentation $C$, they say that $S(C)$ is a two-sided inverse of $C$: $\sum_k S(C_{ik})C_{kj} =\allowbreak{} \delta_{ij} =\allowbreak{} \sum_k C_{ik}S(C_{kj})$. Uniqueness of two-sided inverses then gives $\Delta S(C_{lb}) =\allowbreak{} \sum_j S(C_{jb}) \otimes S(C_{lj})$.
+
+\emph{Averaging.} For any $K$-matrix $T$ from $K^\iota$ to $K^\kappa$ and corepresentations $C$, $D$, put $X_{ab} =\allowbreak{} \sum_{k,l} D_{ak}\,T_{kl}\,S(C_{lb})$ and $\mathrm{avg}(T)_{ab} = h(X_{ab})$. The coproduct formulas give $\Delta X_{ab} =\allowbreak{} \sum_{i,j} D_{ai}\,S(C_{jb}) \otimes X_{ij}$. Apply $\mathrm{id} \otimes h$ and use invariance: $\sum_{i,j} \mathrm{avg}(T)_{ij}\,D_{ai}S(C_{jb}) =\allowbreak{} \mathrm{avg}(T)_{ab}\,1$. Multiplying on the right by $C$ and using $S(C)C = 1$ gives $D\,\mathrm{avg}(T) =\allowbreak{} \mathrm{avg}(T)\,C$, so $\mathrm{avg}(T)$ is a comodule map. Two more properties follow directly. Averaging commutes with precomposition by a comodule map $F$, since $F\,S(C') = S(C)\,F$. And $\mathrm{avg}(\mathrm{id}) =\allowbreak{} \mathrm{id}$, because $C\,S(C) = 1$ and $h(1) = 1$.
+
+\emph{Spanning.} The entries of the tensor powers $u^{\otimes N}$ span $A$. Products of such entries are again entries, of the concatenated tensor power, so their span is a subalgebra, and it contains the four generators.
+
+\emph{The retraction.} Expand each entry as $C_{ij} = \sum_t c_{ij}(t)\,u_t$, where $u_t = (u^{\otimes N_t})_{v_t w_t}$ runs over finitely many tensor-power entries. Take one block $(K^2)^{\otimes N_t}$ for each pair $(i, t)$, and define two $K$-linear maps:
+
+\begin{itemize}
+  \item $I_0$ sends $e_j$ to $\sum_{i,t} c_{ij}(t)\,e_{w_t}$, placed in block $(i,t)$;
+  \item $P_0$ reads the coordinate $v_t$ of block $(i,t)$ into $e_i$.
+\end{itemize}
+
+Neither map is a comodule map. But inside $h$, $P_0 \circ \mathrm{avg}(I_0) =\allowbreak{} \mathrm{id}$. Reading coordinate $v_t$ turns $(u^{\otimes N_t})_{v_t w_t}$ back into $u_t$. Summing over $t$ then reassembles $\sum_l C_{al}\,S(C_{lb}) =\allowbreak{} \delta_{ab}$, before $h$ is applied, and $h(1) = 1$. Put $I = \mathrm{avg}(I_0)$ and $P = \mathrm{avg}(P_0)$. Both are comodule maps. Since $I$ is a comodule map, averaging commutes with composing by it, so $P \circ I =\allowbreak{} \mathrm{avg}(P_0 \circ I) =\allowbreak{} \mathrm{avg}(\mathrm{id}) =\allowbreak{} \mathrm{id}$. Finally, $(IP)(IP) = I(PI)P = IP$, so $I \circ P$ is idempotent.
+\end{proof}
+
+\begin{proposition}[{Positivity of the Haar functional of O\_q(SU(2)) over an ordered field}]
+  \label{prop:oq-su2-haar-positive}
+  \blockannot[compiled]{prop:oq-su2-haar-positive}{QOU.AlgebraicSubstrate.OqSU2.haarState_star_mul_self_nonneg}{quantum-observable-universe/quantum-observable-universes/oq-su2-haar-positive.md}
+  \uses{prop:oq-su2-haar-functional}
+\emph{Let $K$ be a linearly ordered field and $q \in K$ with $q > 0$ and $q \ne 1$. Equip $\mathcal{O}_q(\mathrm{SU}(2))$ over $K$ with the star, the $K$-linear anti-multiplicative involution with}
+
+\[
+  \alpha^* = \delta,\qquad \beta^* = -q\,\gamma,\qquad \gamma^* = -q^{-1}\beta,\qquad \delta^* = \alpha,
+\]
+
+\emph{and let $h$ be the Haar functional of \hyperref[prop:oq-su2-haar-functional]{the Haar functional result}. Then $h(x^*x) \ge 0$ for every $x \in \mathcal{O}_q(\mathrm{SU}(2))$.}
+
+Over $\mathbb{C}$ with $0 < q < 1$ this is part of Woronowicz's construction of the Haar state of $\mathrm{SU}_q(2)$ [@woronowicz1987; @klimyk-schmudgen1997, §4.3.2], where it comes from the $C^*$-completion. Here it is a finite identity: on each weight block the Gram matrix of $h$ is a weighted sum of squares, with no limits, completions or numerical values. Faithfulness, $h(x^*x) = 0 \Rightarrow x = 0$, is not part of the statement; it needs the linear independence of the ordered monomials, which is not used.
+\end{proposition}
+
+\begin{proof}[{Proof of positivity of the Haar functional by weight blocks and Pick-kernel sums of squares}]
+  \label{prf:oq-su2-haar-positive}
+  \blockannot[drafted]{prf:oq-su2-haar-positive}{}{quantum-observable-universe/quantum-observable-universes/oq-su2-haar-positive-proof.md}
+  \uses{prop:oq-su2-haar-positive, prop:oq-su2-haar-functional}
+The idea is to write $x$ in ordered monomials. Monomials of different weight are orthogonal for $h$. On each weight block the Gram matrix is an explicit kernel, and that kernel is a weighted sum of squares. The case $0 < q < 1$ is done directly, and $q > 1$ is moved to $q^{-1} < 1$.
+
+\emph{Step 1: monomials span.} Write $m(a,b,c) = A_a\beta^b\gamma^c$ with $A_a = \alpha^a$ for $a \ge 0$ and $A_a = \delta^{-a}$ for $a < 0$. Reading the model vector $\pi(x)e(0,0,0)$ of \hyperref[prop:oq-su2-haar-functional]{the Haar functional result} back into the algebra returns $x$. So every $x$ is a finite combination $\sum_I c_I\,m(I)$ of ordered monomials, and $h(x^*x) =\allowbreak{} \sum_{I,J} c_I c_J\,h(m(I)^*m(J))$. Note that $c_I$ is not conjugated, since the star is $K$-linear.
+
+\emph{Step 2: weight orthogonality.} The torus automorphism $\theta_{u,v}$ scales $m(a,b,c)$ by $u^a v^{b-c}$, and it scales the star of a monomial by the inverse factors. So $\theta_{u,v}$ multiplies $m(a,b,c)^*\,m(a',b',c')$ by $u^{a'-a} v^{(b'-c')-(b-c)}$. Since $h$ is torus invariant, $h(m^*m') = 0$ unless the two weights $(a, b - c)$ and $(a', b' - c')$ agree: take $u$ or $v$ equal to $2$, and note that $2^z \ne 1$ for $z \ne 0$ in an ordered field.
+
+\emph{Step 3: one weight block.} When the weights agree, the relations give
+
+\[
+  m(a,b,c)^*\,m(a,b',c') = (-q^{-1})^c(-q)^b\,N_a\,\zeta^{b+c'},
+\]
+with $\zeta = \beta\gamma$ and $N_a = A_a^*A_a$. Here $N_a = \delta^a\alpha^a$ or $\alpha^{\vert a\vert }\delta^{\vert a\vert }$, which is a product of factors $1 + q^{\pm(2s+1)}\zeta$. The twisted moments $h(N_a\zeta^k)$ satisfy one-step recursions in $a$. Their closed form is a non-negative constant $C_a$ times $(-q\,\rho_a)^k$, with $\rho_a$ equal to $q^{2a}$ or $1$, divided by $\prod_{m < \vert a\vert +1} (1 -\allowbreak{} q^{2(k+1+m)})$. After the sign prefactor is absorbed, the Gram kernel of the block becomes $(i, j) \mapsto\allowbreak{} c\,\tau^{\,i+j} / \prod_m (1 -\allowbreak{} q^{2(i+j+n+1+m)})$, up to a factor $r_ir_j$ that does not affect positivity.
+
+\emph{Step 4: sums of squares.} Call a kernel $P$ on a finite index set a weighted sum of squares if $P(i,j) = \sum_t w_t\,g_t(i)\,g_t(j)$ with finitely many $w_t \ge 0$. Such a kernel has a non-negative quadratic form, and the class is closed under sums, Hadamard products and rescaling by $r_ir_j$. Each factor $1/(1 - q^{2(i+j+n+1+m)})$ is a Pick kernel $1/(1 - x_ix_j)$ at the points $x_i = q^{2i+n+1+m}$, which lie in $(0,1)$ when $0 < q < 1$. A Pick kernel on finitely many points with $\vert x_i\vert  < 1$ is a weighted sum of squares. This follows from the identity
+
+\[
+  \frac{1}{1-xy} = (1-a^2)\,\frac{1}{1-xa}\,\frac{1}{1-ya} + \frac{\varphi(x)\varphi(y)}{1-xy}, \qquad \varphi(x) = \frac{x-a}{1-xa},
+\]
+taken at $a = x_k$ for one of the points. The first term is a square times $1 - a^2 \ge 0$. The remainder is the same Pick kernel rescaled by $\varphi(x_i)\varphi(x_j)$, and it vanishes in the row and column of $x_k$ because $\varphi(x_k) = 0$, so by induction on the number of points it is a weighted sum of squares. No series and no limits are needed. So each block kernel, a rescaled Hadamard product of Pick kernels with $c \ge 0$, is a weighted sum of squares. By step 2 the whole Gram form is the sum of the block forms, so $h(x^*x) \ge 0$ for $0 < q < 1$.
+
+\emph{Step 5: $q > 1$.} The assignment $\alpha \mapsto \delta'$, $\beta \mapsto q\beta'$, $\gamma \mapsto q^{-1}\gamma'$, $\delta \mapsto \alpha'$ respects the relations of $\mathcal{O}_q$ written in the generators $\alpha', \beta', \gamma', \delta'$ of $\mathcal{O}_{q^{-1}}$, so it defines an algebra map $\varphi \colon \mathcal{O}_q \to\allowbreak{} \mathcal{O}_{q^{-1}}$, and it intertwines the two stars. The Haar moments are symmetric under $q \mapsto q^{-1}$: $(-q)^k/[k+\allowbreak{}1]_{q^2} =\allowbreak{} (-q^{-1})^k/[k+\allowbreak{}1]_{q^{-2}}$, since $[k+1]_{q^2} = q^{2k}[k+1]_{q^{-2}}$. Together with the description of both functionals on monomials, this gives $h_q = h_{q^{-1}} \circ \varphi$. Hence, for $q > 1$, $h_q(x^*x) =\allowbreak{} h_{q^{-1}}(\varphi(x)^*\varphi(x)) \ge\allowbreak{} 0$ by the case $q^{-1} < 1$.
 \end{proof}
 
 \begin{proposition}[{Classical specialization forces fibre rank two and rational emergent unitarity}]
@@ -52787,7 +53040,7 @@ The \hyperref[def:octonion-algebra]{octonion algebra} is taken as an external in
 
 With the framed generators, \hyperref[thm:garside-amphichirality-and-strong-cp-vanishing]{the Garside theorem} proves that every power of the zero-writhe gluon unit is conjugate to its mirror and that the bar-odd part of its trace vanishes at every level $N$; \hyperref[rem:garside-amphichirality-and-strong-cp-vanishing-scope]{its scope} limits the consequence for strong CP to tree level. \hyperref[thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge]{The Kuperberg theorem} computes the quantum dimensions and web projectors of the rank-two spider and substitutes the $q = 1$ values into the one- and two-loop beta coefficients. \hyperref[rem:kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison]{The comparison remark} sets these against measured couplings for Volume III, and \hyperref[rem:kuperberg-a2-web-space-dimension-readings]{the dimension remark} counts matrix coefficients in the coend slices. \hyperref[prop:uqsl3-colour-casimir]{The quantum Casimir proposition} builds a central element of $U_q(\mathfrak{sl}_3)$ from its relations alone and evaluates it on the colour triple; \hyperref[rem:uqsl3-colour-casimir-scope]{its scope remark} records the classical value $C = 8/3$ behind the colour twist. \hyperref[thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge]{The Kuperberg theorem} computes the quantum dimensions and web projectors of the rank-two spider and substitutes the $q = 1$ values into the one- and two-loop beta coefficients. \hyperref[rem:kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison]{The comparison remark} sets these against measured couplings for Volume III, and \hyperref[rem:kuperberg-a2-web-space-dimension-readings]{the dimension remark} counts matrix coefficients in the coend slices.
 
-The section closes with a screen on knot-theoretic sources of a three-dimensional complex-type object. \hyperref[prop:knot-holonomy-self-dual-routes]{The holonomy proposition} shows that the symmetric square of a hyperbolic holonomy, and the holonomy of an amphichiral knot, are self-dual and so fail the symmetric-square gate, and \hyperref[rem:knot-holonomy-ambient-involution-scope]{its scope remark} shows that an outer automorphism of the ambient group does not by itself make a representation complex.
+The section closes with a screen on knot-theoretic sources of a three-dimensional complex-type object. \hyperref[prop:knot-holonomy-self-dual-routes]{The holonomy proposition} shows that the symmetric square of a hyperbolic holonomy, and the holonomy of an amphichiral knot, are self-dual and so fail the symmetric-square gate, and \hyperref[rem:knot-holonomy-ambient-involution-scope]{its scope remark} shows that an outer automorphism of the ambient group does not by itself make a representation complex. \hyperref[prop:obstruction-class-forces-complex-type]{The obstruction-class proposition} gives the surviving search a test: granted its two hypotheses, a representation in a non-trivial obstruction class cannot be self-dual, and \hyperref[rem:obstruction-class-scope]{its scope remark} lists what is left to computation.
 
 \begin{definition}[{The octonion algebra $\mathbb{O}$}]
   \label{def:octonion-algebra}
@@ -53584,7 +53837,48 @@ hypothesis $\bar\rho_K \cong\allowbreak{} \rho_{\mathrm{mirror}\,K}$ with $\math
 input.
 \end{proof}
 
-\phantomsection\label{rem:knot-holonomy-ambient-involution-scope}\section{Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet}
+\phantomsection\label{rem:knot-holonomy-ambient-involution-scope}\begin{proposition}[{A non-trivial obstruction class forbids self-duality}]
+  \label{prop:obstruction-class-forces-complex-type}
+  \blockannot[compiled]{prop:obstruction-class-forces-complex-type}{QOU.Eightfold.not_selfDual_of_obs_ne_zero}{quantum-observable-universe/eightfold-way/obstruction-class-forces-complex-type.md}
+  \uses{prop:knot-holonomy-self-dual-routes}
+\emph{Let a class of representations carry an isomorphism relation, a duality $\rho \mapsto \rho^{*}$ and an obstruction class
+$\sigma(\rho) \in \mathbb Z/3$ such that duality negates the class, $\sigma(\rho^{*}) = -\sigma(\rho)$, and isomorphic representations
+have equal classes. Then a self-dual representation has $\sigma(\rho) = 0$. Equivalently, every representation in a
+non-trivial obstruction class is not isomorphic to its dual.}
+
+\emph{At the level of cocycles this holds without hypotheses. Let $\Gamma$ act trivially on $\mathbb Z/3$, and let $c$ be a $2$-cocycle.
+If $c$ is cohomologous to $-c$, then its class in $H^2(\Gamma; \mathbb Z/3)$ is $0$.}
+
+The intended application is a boundary-unipotent $\mathrm{PGL}(3, \mathbb C)$ representation $\rho$ of a knot group. Lifting each
+generator to $\mathrm{SL}(3, \mathbb C)$, the failure of the relations is a $2$-cocycle valued in the centre $\mu_3$, and its class is
+the obstruction to lifting. Inverse-transpose $\rho \mapsto {}^t\rho^{-1}$ is a homomorphism, so if it inverts the centre the dual lift's cocycle is
+inverted; and because the cocycle is central, conjugating the lift leaves it unchanged. So a search for a complex-type representation, which \hyperref[prop:knot-holonomy-self-dual-routes]{the holonomy proposition}
+leaves open off the geometric locus, reduces, granted the two hypotheses and the computational step in \hyperref[rem:obstruction-class-scope]{the scope remark}, to finding any point of the Ptolemy variety in a non-trivial class. No
+decomposition of the variety is needed.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified): Proof that a non-trivial obstruction class forbids self-duality}]
+  \label{prf:obstruction-class-forces-complex-type}
+  \blockannot[compiled]{prf:obstruction-class-forces-complex-type}{QOU.Eightfold.ObstructionH2.cls_eq_zero_of_cohomologous_neg}{quantum-observable-universe/eightfold-way/obstruction-class-forces-complex-type-proof.md}
+  \uses{prop:obstruction-class-forces-complex-type}
+If $\rho \cong \rho^{*}$, then $\sigma(\rho) =\allowbreak{} \sigma(\rho^{*}) =\allowbreak{} -\sigma(\rho)$, so $2\sigma(\rho) = 0$, and $2$ is invertible in $\mathbb Z/3$, so
+$\sigma(\rho) = 0$ (\texttt{obs\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}self\allowbreak{}Dual}). The second form is the contrapositive (\texttt{not\_\allowbreak{}self\allowbreak{}Dual\_\allowbreak{}of\_\allowbreak{}obs\_\allowbreak{}ne\_\allowbreak{}zero}).
+
+The cocycle statement is proved in \texttt{Obstruction\allowbreak{}H2}. There $Z^2$ and $B^2$ are the $\mathbb Z/3$-submodules of cocycles and
+coboundaries for the trivial action, and $H^2 = Z^2/B^2$. Changing the lift by $t \colon \Gamma \to \mathbb Z/3$ shifts the cocycle by
+the coboundary $t(g) + t(h) - t(gh)$, so the class does not depend on the lift (\texttt{twist\_\allowbreak{}mem\_\allowbreak{}B2}). Negating a cocycle negates its
+class, and cohomologous cocycles have equal classes (\texttt{obs\_\allowbreak{}dual\_\allowbreak{}holds}, \texttt{obs\_\allowbreak{}congr\_\allowbreak{}holds}). A cocycle cohomologous to its
+negation therefore has a class $x$ with $x = -x$ in a $\mathbb Z/3$-module, so $x = 0$ (\texttt{eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}eq\_\allowbreak{}neg\_\allowbreak{}module},
+\texttt{cls\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}cohomologous\_\allowbreak{}neg}).
+
+The group theory behind the two hypotheses is also checked (\texttt{cocycle\_\allowbreak{}map}, \texttt{cocycle\_\allowbreak{}dual}, \texttt{cocycle\_\allowbreak{}conj\_\allowbreak{}of\_\allowbreak{}comm},
+\texttt{obs\_\allowbreak{}neg\_\allowbreak{}of\_\allowbreak{}inv}). Inverse-transpose is a homomorphism, so the dual lift's cocycle is the image of the original. Given that it
+inverts the centre (a hypothesis of \texttt{cocycle\_\allowbreak{}dual}), inversion in $\mu_3$ is negation in $\mathbb Z/3$. A conjugate lift has the same
+cocycle provided the cocycle commutes with the conjugator (a hypothesis of \texttt{cocycle\_\allowbreak{}conj\_\allowbreak{}of\_\allowbreak{}comm}, met because the cocycle is
+central). These lemmas do not build an instance of the hypothesis class.
+\end{proof}
+
+\phantomsection\label{rem:obstruction-class-scope}\phantomsection\label{rem:character-extension-obstruction}\section{Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet}
 \label{sec:baryon-multiplets}
 \sectionannot{sec:baryon-multiplets}
 \phantomsection\label{prose:baryon-multiplets-intro}
