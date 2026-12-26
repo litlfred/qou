@@ -29,3 +29,5 @@ Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: n
 Theme: structural carriers and constructions (card G2).
 
 2026-12-26: claimed by thread "Drain the exposition backlog lane" (https://claude.ai/code/session_01Qmmkt6oyMs5hky7zCh9q6w), branch `claude/chart-swap-torus`.
+
+2026-12-26: proved for SU_q(2) in PR #20264 (issue #20263), approved by litlfred, waiting for the merge manager. Close when it merges.

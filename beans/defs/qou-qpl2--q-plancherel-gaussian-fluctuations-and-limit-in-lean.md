@@ -25,3 +25,5 @@ Tracks conj:q-plancherel-asymptotic-skeleton. The law of large numbers with rate
 Clause 2 cites nothing, and clause 3 is stated with K_q and iota_n defined, then proved or refuted.
 
 2026-12-26: item 1 is taken. The project thread "Prove so(N) and sp(N) braid relations" has finished Lean proofs of the law of large numbers and the central limit theorem of Feray and Meliot, waiting for its pull request. Do not start item 1 here; item 2 is open.
+
+The proofs of this thread are PR #20272 (issue #20271).
