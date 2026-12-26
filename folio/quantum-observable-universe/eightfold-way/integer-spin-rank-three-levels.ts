@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:integer-spin-rank-three-levels",
   title: "Integer-spin parts of rank three: levels four and five",
   lean: {
-    ref: "qou:QOU.EightfoldWay.FlavourEvenPartLevel.rank_three_no_invertible_iff",
+    ref: "qou:QOU.EightfoldWay.FlavourEvenPartLevel.integer_spin_rank_three_levels",
   },
   uses: ["prop:primitive-braid-rep-conductor-seven"],
   cites: [],

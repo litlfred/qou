@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-mirror-frobenius-from-antipode",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:mirror-frobenius-from-antipode",
+  "kind": "lemma",
+  "title": "The two one-sided forms of the Frobenius relation, exchanged by an involution",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-frobenius-relation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mirror-frobenius-from-antipode"
+  ],
+  "tags": [
+    "frobenius-relation",
+    "antipode",
+    "involution"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MirrorFrobeniusFromAntipode.mirror_of_antipode",
+  "text": "mirror-frobenius-from-antipode.md",
+  "provenance": "authored"
+}

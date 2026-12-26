@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-conditioned-expectation-scale-free",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:conditioned-expectation-scale-free",
+  "kind": "lemma",
+  "title": "Conditioned expectations do not see a rescaling of the trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-frobenius-form-scale-free"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-conditioned-expectation-scale-free"
+  ],
+  "tags": [
+    "trace",
+    "expectation",
+    "normalisation",
+    "scale"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.expectation_framing_invariant",
+  "text": "conditioned-expectation-scale-free.md",
+  "provenance": "authored"
+}

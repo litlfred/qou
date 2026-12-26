@@ -1,0 +1,48 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-h1-theta-model",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-h1-theta-model"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1ad96c3cb268",
+          "ts": "a7d117c3c363",
+          "lean": "df26a8fb980b",
+          "lean_statement": "339241e9f5b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "916b818cd27e7b2c927c255dee0b3cd37b7f87f6",
+        "evidence": "Statement matches thetaEquiv (bijection), thetaEquiv_equivariant, cup_eq_omega; ρ, ρ*, Φ, ω match rho/rhoDual/Phi/omega in BringThetaCharacteristicsSymplectic (incl appends Σu, permAct x(g⁻¹k), rhoDual i = rho(g⁻¹)e_i · v). Proof follows jm_jm, toModel_tgt on S,A + closure_S_A, omega_toModel + cupZ_periods",
+        "notes": "The step 'the standard representation, reduced mod 2, is ρ' is true for the Lean stdR (basis e_j − e_4) but is only deducible from prop:bring-h1-mod-two once that statement fixes the basis (see its fail). Optional: drop the unused 'Write x = …, y = …' sentence. Context: the theta-characteristic ↔ quadratic-refinement correspondence is covered by the Braden–Disney-Hogg citation (§5 cites Atiyah 1971); citing atiyah directly would be cleaner."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "1ad96c3cb268",
+          "ts": "a7d117c3c363",
+          "lean": "df26a8fb980b",
+          "lean_statement": "339241e9f5b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "916b818cd27e7b2c927c255dee0b3cd37b7f87f6",
+        "evidence": "(J−I)^2 = 4J−2J+I = I over F2 (also checked numerically); (J−I)ρ(σ) = ρ*(σ)(J−I) verified for all 120 σ by script; Σ_{a≠b,j≠k} z_{a,j}w_{b,k} = z0·(J−I)w1 + w0·(J−I)z1 = ω((z0,(J−I)z1),(w0,(J−I)w1)) using symmetry of J−I"
+      }
+    ]
+  }
+}

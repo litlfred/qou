@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-strange-down-ratio-subword-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:strange-down-ratio-subword-scope",
+  "kind": "remark",
+  "title": "A quark as a sum of subwords does not give the ratio either",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-strange-down-ratio-no-word"
+  ],
+  "tags": [
+    "eightfold-way",
+    "strange-quark",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.StrangeDownRatioSumOfWords.subwordMass_ratio_ne_target",
+  "text": "strange-down-ratio-subword-scope.md",
+  "provenance": "authored"
+}

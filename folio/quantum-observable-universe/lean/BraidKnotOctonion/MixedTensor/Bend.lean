@@ -12,7 +12,8 @@ Let every operator on `V^{⊗(m+1)} ⊗ W^{⊗n}` that commutes with `U_q(gl_d)`
 
 The step from `T ∘ coev` to `T e T'` is in `Transpose`.
 
-The base ring is a field and `q ≠ 0` is not a root of unity.
+The base ring is any commutative ring; `q` is a unit and generic (`GenericUnits`: `1 − q^k` is a unit for
+`k ≠ 0`). Over a field this is `q ≠ 0` not a root of unity (`notRootOfUnity_iff_genericUnits`).
 -/
 
 set_option autoImplicit false
@@ -22,7 +23,7 @@ namespace QOU.SchurWeyl.MixedTensor
 open Finset QOU.IwahoriHecke.TensorEmbedGL QOU.SchurWeyl.QuantumGLRing QOU.SchurWeyl.QuantumGL
 open HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
 
-variable {K : Type*} [Field K] {d : ℕ} {m n : ℕ}
+variable {K : Type*} [CommRing K] {d : ℕ} {m n : ℕ}
 
 /-! ## Weights -/
 
@@ -35,6 +36,23 @@ theorem apply_eq_sum {R A B : Type*} [CommRing R] [Fintype A] [DecidableEq A] (f
   rw [show (Pi.single a (v a) : A → R) = v a • Pi.single a 1 by rw [← Pi.single_smul, smul_eq_mul, mul_one], map_smul]
   rfl
 
+/-- For a unit generic `q`, `q^k c = q^l c` with `c ≠ 0` forces `k = l`. -/
+private theorem pow_eq_of_mul_eq {q c : K} (hq : IsUnit q) (hgen : GenericParameter.GenericUnits q) (hc : c ≠ 0)
+    {k l : ℕ} (h : q ^ k * c = q ^ l * c) : k = l := by
+  have key : ∀ k l : ℕ, k ≤ l → q ^ k * c = q ^ l * c → k = l := by
+    intro k l hkl h
+    obtain ⟨e, rfl⟩ := Nat.exists_eq_add_of_le hkl
+    rcases Nat.eq_zero_or_pos e with rfl | he
+    · rfl
+    have hu : IsUnit (1 - q ^ e) := by
+      have := hgen (e : ℤ) (by exact_mod_cast he.ne')
+      rwa [GenericParameter.rzpow_natCast] at this
+    have h0 : (q ^ k * (1 - q ^ e)) * c = 0 := by linear_combination h
+    exact absurd ((((hq.pow k).mul hu).mul_right_eq_zero).1 h0) hc
+  rcases le_total k l with hkl | hkl
+  · exact key k l hkl h
+  · exact (key l k hkl h.symm).symm
+
 section Weight
 
 variable {A B : Type*} [Finite A] {q : K} {S : URep K d A} {T : URep K d B} {κ : A → Fin d → ℕ} {κ' : B → Fin d → ℕ}
@@ -44,8 +62,8 @@ include hS hT
 
 omit [Finite A] in
 /-- A map that commutes with the weights of the invertible diagonal elements preserves the exponents of the weights. -/
-theorem exponent_of_wt [DecidableEq A] (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfUnity q)
-    (H : ∀ h : Fin d → K, (∀ x, h x ≠ 0) → ∀ v, f (fun a => S.wt h a * v a) = fun b => T.wt h b * f v b) {a : A} {b : B}
+theorem exponent_of_wt [DecidableEq A] (hq : IsUnit q) (hgen : GenericParameter.GenericUnits q)
+    (H : ∀ h : Fin d → K, (∀ x, IsUnit (h x)) → ∀ v, f (fun a => S.wt h a * v a) = fun b => T.wt h b * f v b) {a : A} {b : B}
     (hab : f (Pi.single a 1) b ≠ 0) : κ a = κ' b := funext fun x => by
   have h1 := congrFun (H (fun y => if y = x then q else 1) (fun y => by by_cases hy : y = x <;> simp [hy, hq]) (Pi.single a 1)) b
   have h2 : (fun a' => S.wt (fun y => if y = x then q else 1) a' * (Pi.single a (1 : K) : A → K) a') =
@@ -54,10 +72,9 @@ theorem exponent_of_wt [DecidableEq A] (hq : q ≠ 0) (hgen : GenericParameter.N
     · subst h3; rfl
     · simp [Pi.single_eq_of_ne h3]
   rw [h2, map_smul] at h1
-  have h3 := mul_right_cancel₀ hab h1
-  rw [hS, hT] at h3
-  simp only [ite_pow, one_pow, prod_ite_eq', mem_univ, if_true] at h3
-  exact GenericParameter.pow_left_injective hq hgen h3
+  rw [hS, hT] at h1
+  simp only [ite_pow, one_pow, prod_ite_eq', mem_univ, if_true, smul_eq_mul] at h1
+  exact pow_eq_of_mul_eq hq hgen hab h1
 
 /-- A map that preserves the exponents of the weights commutes with the weights. -/
 theorem wt_of_exponent [DecidableEq A] (H : ∀ a b, f (Pi.single a 1) b ≠ 0 → κ a = κ' b) (h : Fin d → K) (v : A → K) :
@@ -148,12 +165,12 @@ theorem tens_wt (q qi : K) (h : Fin d → K) (p : ((Fin m → Fin d) × (Fin n �
   simp only [pow_add, prod_mul_distrib, pow_ite, pow_one, pow_zero, prod_ite_eq', mem_univ, if_true]
 
 theorem bend_wt (hqi : q * qi = 1) {T : Module.End K ((Fin (m + 1) → Fin d) × (Fin (n + 1) → Fin d) → K)}
-    (hT : T ∈ com (mixed q qi (m + 1) (n + 1))) (h : Fin d → K) (hD : (∏ y, h y) ≠ 0)
+    (hT : T ∈ com (mixed q qi (m + 1) (n + 1))) (h : Fin d → K) (hD : IsUnit (∏ y, h y))
     (u : ((Fin m → Fin d) × (Fin n → Fin d)) × Fin d → K) :
     bend q qi T (fun p => (tens q qi (mixed q qi m n) letter).wt h p * u p) =
       fun p => (mixed q qi (m + 1) n).wt h p * bend q qi T u p := by
   funext ⟨a, b⟩
-  refine mul_left_cancel₀ hD ?_
+  refine hD.mul_left_cancel ?_
   change (∏ y, h y) * ∑ y, cf qi y * T (cup q m n fun r => (mixed q qi m n).wt h r * h y * u (r, y)) (a, Fin.snoc b y) =
     (∏ y, h y) * ((mixed q qi (m + 1) n).wt h (a, b) * ∑ y, cf qi y * T (cup q m n fun r => u (r, y)) (a, Fin.snoc b y))
   rw [mul_sum, mul_sum, mul_sum]
@@ -247,16 +264,17 @@ theorem bend_dn (hqi : q * qi = 1) {T : Module.End K ((Fin (m + 1) → Fin d) ×
     (mixed q qi (m + 1) n).dn i j (fun p => T (cup q m n fun r => u (r, y)) (p.1, Fin.snoc p.2 y)) (a, b) *
     kap_mul_kap hqi i j y
 
-theorem isHom_bend [NeZero d] (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfUnity q) (hqi : q * qi = 1)
+theorem isHom_bend [NeZero d] (hq : IsUnit q) (hgen : GenericParameter.GenericUnits q) (hqi : q * qi = 1)
     {T : Module.End K ((Fin (m + 1) → Fin d) × (Fin (n + 1) → Fin d) → K)} (hT : T ∈ com (mixed q qi (m + 1) (n + 1))) :
     IsHom (tens q qi (mixed q qi m n) letter) (mixed q qi (m + 1) n) (bend q qi T) where
   up _ _ hij u := bend_up hqi hT hij u
   dn _ _ hij u := bend_dn hqi hT hij u
   wt := wt_of_exponent (tens_wt q qi) (mixed_wt q qi) fun _ _ hab => exponent_of_wt (tens_wt q qi) (mixed_wt q qi) hq hgen
-    (fun h hh u => bend_wt hqi hT h (prod_ne_zero_iff.2 fun x _ => hh x) u) hab
+    (fun h hh u => bend_wt hqi hT h
+      (Finset.prod_induction _ IsUnit (fun _ _ => IsUnit.mul) isUnit_one fun x _ => hh x) u) hab
 
 /-- **Bending**: `T ∘ coev = b ∘ coev` with `b` in `gen`. -/
-theorem exists_mul_cup [NeZero d] (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfUnity q) (hqi : q * qi = 1)
+theorem exists_mul_cup [NeZero d] (hq : IsUnit q) (hgen : GenericParameter.GenericUnits q) (hqi : q * qi = 1)
     (H : com (mixed (d := d) q qi (m + 1) n) ≤ gen d q qi (m + 1) n)
     {T : Module.End K ((Fin (m + 1) → Fin d) × (Fin (n + 1) → Fin d) → K)} (hT : T ∈ com (mixed q qi (m + 1) (n + 1))) :
     ∃ b ∈ gen d q qi (m + 1) (n + 1), ∀ v, T (cup q m n v) = b (cup q m n v) := by

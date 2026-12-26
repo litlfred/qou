@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/flavour-colour-object-gates-blind",
+    "path": "folio/quantum-observable-universe/eightfold-way/flavour-colour-object-gates-blind"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4781918b60a6",
+          "ts": "52c01c5f7ff6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:11:39.121723Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "FlavourColourDiscriminator.lean: no_object_gate_separates is rw [colour_eq_flavour_data] where both ObjectData are defs with fs := .complex and tri := triality 1 0 hard-coded (lines ~70-85); the colour triple's triality class 1 is asserted in the .md without proof or citation, and the flavour triple's complex type, which the .md and -proof.md say is 'derived' from triality 1 != 0, is hard-coded in the def (fundamental_not_selfDual in TrialitySelectionRule.lean:268 is not used). Definitional laundering of the two substantive inputs; the theorem itself is f x = f x. Fix (case 2): state colour FS type AND triality as cited inputs in the statement; derive flavour fs in Lean from fundamental_not_selfDual."
+      }
+    ]
+  }
+}

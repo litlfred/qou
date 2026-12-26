@@ -1,0 +1,246 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T09:35:58.635001+00:00",
+  "commitSha": "a64b657fc15df3f575e583b089b82287c98d7da4",
+  "assertions": [
+    {
+      "name": "sympy_all_seven_lean_theorems_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ChargedLeptonTriadKoideAndTauBridge exact SymPy ring checks (7/7 theorems)"
+    },
+    {
+      "name": "pure_algebraic_koide_euler_weight_pivotal_residuals",
+      "computed": "2.2323972485981933246e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "koideQuad=0, E_{tau,mu}+E_{tau,e}=1, W_e+W_mu+W_tau=0, Q_piv-2/3=-h^2/(3(h^2+2))"
+    },
+    {
+      "name": "structural_bounds_11over3_elasticity_universal_lock_and_pivotal_deficit",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorems 1-6: 11(se+sm)<3*st, 9/10<E_{tau,mu}<1, 9<d(ln m_tau)/dQ<6*sqrt(3), s_piv<s_k, 2/3-Q_piv>5/1000"
+    },
+    {
+      "name": "dual_engine_mpmath_vs_flint_arb_agreement",
+      "computed": "8.1084592779774037689e-99",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "105-dps mpmath vs 115-dps flint.arb across all 25 pure dimensionless triad & deformed-Koide quantities"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii",
+      "computed": "1.8980771789951029632e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-88",
+      "source": "Rigorous python-flint Arb ball radii across all derived triad quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 112,
+  "computation": "charged-lepton-triad-koide-tau",
+  "scriptFile": "charged_lepton_triad_koide_tau_probe.py",
+  "scriptHash": "d83278feb147",
+  "scriptCommitSha": "a64b657fc15df3f575e583b089b82287c98d7da4",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 60,
+    "guard_digits": 45,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/charged_lepton_triad_koide_tau_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/charged_lepton_triad_koide_tau_probe.py"
+  },
+  "description": "Zero-fit dual 115-dps python-flint + 105-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.MassTheory.ChargedLeptonTriadKoideAndTauBridge: Koide Q=2/3 45-deg cone & 11/3 heavy-branch bound, elasticity Jacobian (E_{tau,mu}, E_{tau,e}, E_{tau/mu,mu}) & universal (9, 6*sqrt(3)) sensitivity lock, general deformed Koide Q=N/D monotonicity & Q_piv(q)/O(h^2)/O(h^4) exclusion, and flavor-non-universal rank-2 mu-tau residual decomposition (0 measurement-based gates, selected='none', fake_retirements=0).",
+  "data": {
+    "protocol": {
+      "working_dps_mpmath": 105,
+      "working_dps_flint_arb": 115,
+      "output_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_assertions": 0,
+      "sympy_total_defects": 0,
+      "sympy_per_theorem": {
+        "thm1_cone_quad_disc_11over3_defects": 0,
+        "thm2_jacobian_and_9over10_bracket_defects": 0,
+        "thm3_universal_9_to_6sqrt3_lock_defects": 0,
+        "thm4_deformed_koide_disc_boundaries_defects": 0,
+        "thm5_heavy_branch_monotonicity_defects": 0,
+        "thm6_pivotal_q_h_factorization_and_bound_defects": 0,
+        "thm7_rank2_residual_decomposition_defects": 0
+      },
+      "global_max_algebraic_residual": "2.2323972485981933246e-103",
+      "global_max_dual_mp_vs_arb_rel_diff": "8.1084592779774037689e-99",
+      "global_max_flint_arb_radius": "1.8980771789951029632e-105"
+    },
+    "pillar1_koide_triad_and_jacobian": {
+      "verdict": "EXACT_KOIDE_JACOBIAN_LOCKED_IN_9_TO_6SQRT3_AND_TAU_MU_RATIO_ANTI_TILTED",
+      "r_mu_QOU_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+      "r_mu_CODATA_anchor_85dps": "206.7682827",
+      "r_tau_QOU_koide_85dps": "3477.442306415873022549891358914533052682315760341911815690329108284322521503212675735",
+      "r_tau_CODATA_koide_85dps": "3477.441636283848627026876648285161938011888266748704011336563917094296586103142132732",
+      "r_tau_over_mu_QOU_koide_85dps": "16.81806090639751544561001455821066213097698009298861396715789595494506088042462672088",
+      "r_tau_over_mu_CODATA_koide_85dps": "16.81806121748985550300204069105595922237588070246474031065966732572904705999738001757",
+      "E_tau_mu_85dps": "0.9124194948256761661172847984557871322212699905032192420201430309485493693608618431931",
+      "E_tau_e_85dps": "0.08758050517432383388271520154421286777873000949678075797985696905145063063913815680694",
+      "E_taumu_mu_85dps": "-0.08758050517432383388271520154421286777873000949678075797985696905145063063913815680694",
+      "sensitivity_d_ln_mtau_dQ_85dps": "9.968435317988712336420119392440030561337334558593371747417753103960423791476856865601",
+      "dQ_dln_me_85dps": "-0.008785782560707287606894059938721096130561349341875089008180173229512052479904611849178",
+      "dQ_dln_mmu_85dps": "-0.09153086374339549440956668884415684211905636423082596722989741208306357861634151881148",
+      "dQ_dln_mtau_85dps": "0.1003166463041027820164607487828779382496177135727010562380775853125756310962461306607",
+      "delta_mu_QOU_minus_CODATA_ppb_85dps": "211.2058644586770057185850133093863443135857218496173818651713242098419240527665363975",
+      "delta_tau_koide_induced_ppb_85dps": "192.7083455271607081592221030366068171400890031244510948697698973547551984832632763324",
+      "delta_taumu_koide_induced_ppb_85dps": "-18.49751502473264642333814864622781076773487737413469344410812350186511543592783946064"
+    },
+    "pillar2_q_deformed_koide_and_pivotal_exclusion": {
+      "verdict": "Q_PIV_AND_ALL_O_H2_O_HB2_O_H4_O_HB4_DEFORMATIONS_STRICTLY_EXCLUDED",
+      "Q_piv_q0_85dps": "0.6595380803186473133795616298346944521828301236123486715512662032771228872765943953456",
+      "delta_Q_piv_q0_85dps": "-0.007128586348019353287105036831972214483836543054317995115400463389543779390072271321049",
+      "r_tau_Q_piv_q0_85dps": "3239.200935797157845443503438142056929791988373763949751042746092174884887221064233334",
+      "r_tau_Q_piv_rel_shift_pct_85dps": "-6.851051710596618631034556904894357513564837625215046107173433053998626056980591354185",
+      "h_sq_q0_85dps": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "hb_sq_q0_85dps": "0.009817186454275073810569057179564252889049284575397946170427499242360121525678616489173",
+      "h_4_q0_85dps": "0.001910232664288297950336574606959902391378498655620128613477838163354403615516707594638",
+      "hb_4_q0_85dps": "0.00009637714987800199589001308595080023972331501538157792793523028560862369950348801770801"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: CODATA 2022 and PDG 2024 published lepton masses enter strictly as post-derivation comparison targets; zero measured literals enter any derivation or pass/fail assertion.",
+      "sources": {
+        "CODATA_2022_lepton_anchors": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025): m_e, m_p/m_e, and m_mu/m_e via qou_substrate.constants",
+          "role": "Substrate anchor q_p and diagnostic muon anchor q_mu via NIST table in qou_substrate"
+        },
+        "PDG_2024_tau_mass": {
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)",
+          "role": "Post-derivation experimental comparison target only",
+          "m_tau_MeV": "1776.93",
+          "m_tau_sigma_MeV": "0.09"
+        },
+        "Koide_1983_and_Brannen_2006": {
+          "citation": "Y. Koide, Phys. Rev. D 28, 252 (1983); C. A. Brannen, The Lepton Masses (2006)",
+          "role": "Exact mathematical definitions of Q = 2/3 and S_3-circulant parameterization"
+        }
+      },
+      "diagnostic_post_derivation_comparisons": {
+        "m_tau_QOU_koide_MeV_85dps": "1776.969369663524569283273192578824567311985843453966453446270852314052194665676638764",
+        "m_tau_CODATA_koide_MeV_85dps": "1776.969027226763279405531141701781938220801729054110567710378026065301709282354865938",
+        "m_tau_Q_piv_q0_MeV_85dps": "1655.228279266413717705931454567998414281949058962057848532729986437464197341502813299",
+        "m_tau_QOU_koide_minus_PDG2024_ppm": "22.15600138",
+        "m_tau_QOU_koide_pull_PDG2024_sigma": "0.4374407058",
+        "m_tau_CODATA_koide_minus_PDG2024_ppm": "21.9632888",
+        "m_tau_CODATA_koide_pull_PDG2024_sigma": "0.4336358529",
+        "muon_211ppb_induced_mtau_shift_keV": "0.3424367613",
+        "muon_211ppb_induced_mtau_shift_sigma_PDG2024": "0.003804852903",
+        "Q_exp_CODATA_minus_2over3": "-2.20326028176e-6",
+        "Q_exp_QOU_mu_minus_2over3": "-2.22259214449e-6",
+        "dQ_shift_from_muon_211ppb": "-1.93318627215e-8",
+        "deformed_koide_exclusion_table": {
+          "Q_piv_minus": {
+            "delta_Q_85dps": "-0.007128586348019353287105036831972214483836543054317995115400463389543779390072271321049",
+            "r_tau_over_e_85dps": "3239.200935797157845443503438142056929791988373763949751042746092174884887221064233334",
+            "rel_shift_vs_exact_koide_pct": "-6.851051711",
+            "m_tau_MeV_comparison_85dps": "1655.228279266413717705931454567998414281949058962057848532729986437464197341502813299",
+            "shift_vs_exact_koide_MeV": "-121.741090397",
+            "pull_vs_PDG2024_sigma": "-1352.241341"
+          },
+          "Q_piv_plus_inv": {
+            "delta_Q_85dps": "0.007128586348019353287105036831972214483836543054317995115400463389543779390072271321049",
+            "r_tau_over_e_85dps": "3733.981309843326695523106932842320519660526755960772476133678001472952917355536488856",
+            "rel_shift_vs_exact_koide_pct": "7.377232484",
+            "m_tau_MeV_comparison_85dps": "1908.060531226011709711172763331090084771184687308624438106142526923015215184453435467",
+            "shift_vs_exact_koide_MeV": "131.091161562",
+            "pull_vs_PDG2024_sigma": "1457.005903"
+          },
+          "plus_h2_over_3": {
+            "delta_Q_85dps": "0.01456873617750732980067311189246276992273798690450203634531693228509676012297930078798",
+            "r_tau_over_e_85dps": "4023.174886960072173183111262930954284106509776912182760797672129519041494886332445666",
+            "rel_shift_vs_exact_koide_pct": "15.69350495",
+            "m_tau_MeV_comparison_85dps": "2055.838145678956244423237812587238333098786640200351379045117725578887978261484880558",
+            "shift_vs_exact_koide_MeV": "278.868776015",
+            "pull_vs_PDG2024_sigma": "3098.979396"
+          },
+          "minus_h2_over_3": {
+            "delta_Q_85dps": "-0.01456873617750732980067311189246276992273798690450203634531693228509676012297930078798",
+            "r_tau_over_e_85dps": "3008.340083819542621887693423555149479093829938890539586540326641798970135268151537529",
+            "rel_shift_vs_exact_koide_pct": "-13.48986356",
+            "m_tau_MeV_comparison_85dps": "1537.258626150452927100342766461095113163047190826372551490013361329125233044672797453",
+            "shift_vs_exact_koide_MeV": "-239.710743513",
+            "pull_vs_PDG2024_sigma": "-2663.015265"
+          },
+          "plus_hb2_over_3": {
+            "delta_Q_85dps": "0.003272395484758357936856352393188084296349761525132648723475833080786707175226205496391",
+            "r_tau_over_e_85dps": "3592.832501474654108484318808681396167401930177680249055573527784963356670700537620035",
+            "rel_shift_vs_exact_koide_pct": "3.318249014",
+            "m_tau_MeV_comparison_85dps": "1835.933638258476127066184337555624304066573904275252525735936194257835218828186591057",
+            "shift_vs_exact_koide_MeV": "58.964268595",
+            "pull_vs_PDG2024_sigma": "655.5959806"
+          },
+          "minus_hb2_over_3": {
+            "delta_Q_85dps": "-0.003272395484758357936856352393188084296349761525132648723475833080786707175226205496391",
+            "r_tau_over_e_85dps": "3365.905381728975607725840457288472973308741682972523690632462641411708449413723744442",
+            "rel_shift_vs_exact_koide_pct": "-3.207441414",
+            "m_tau_MeV_comparison_85dps": "1719.974118185330433516509530872759451993191377403224246014354592212008757930619779095",
+            "shift_vs_exact_koide_MeV": "-56.9952514782",
+            "pull_vs_PDG2024_sigma": "-632.8431313"
+          },
+          "plus_h4_over_3": {
+            "delta_Q_85dps": "0.0006367442214294326501121915356533007971261662185400428711592793877848012051722358648794",
+            "r_tau_over_e_85dps": "3499.587959948469320068956882935125916039595124185449459492878796840392643024904543166",
+            "rel_shift_vs_exact_koide_pct": "0.6368374104",
+            "m_tau_MeV_comparison_85dps": "1788.285775381025569026894725622702510439258148951204914766888724712790327993321969095",
+            "shift_vs_exact_koide_MeV": "11.3164057175",
+            "pull_vs_PDG2024_sigma": "126.175282"
+          },
+          "minus_h4_over_3": {
+            "delta_Q_85dps": "-0.0006367442214294326501121915356533007971261662185400428711592793877848012051722358648794",
+            "r_tau_over_e_85dps": "3455.442518662948584365921165093511660653989065226334278479763677752688068884220007046",
+            "rel_shift_vs_exact_koide_pct": "-0.6326427821",
+            "m_tau_MeV_comparison_85dps": "1765.7275012063774683924066543580467143214677714933907836583374877307989005267188627",
+            "shift_vs_exact_koide_MeV": "-11.2418684571",
+            "pull_vs_PDG2024_sigma": "-124.4722088"
+          },
+          "plus_hb4_over_3": {
+            "delta_Q_85dps": "0.00003212571662600066529667102865026674657443833846052597597841009520287456650116267256934",
+            "r_tau_over_e_85dps": "3478.556119094443846585643899587649357723618984464702282412061601032783504423742966705",
+            "rel_shift_vs_exact_koide_pct": "0.03202965227",
+            "m_tau_MeV_comparison_85dps": "1777.538526773539478614391371907288545480421748090826277655811520327393791050473629109",
+            "shift_vs_exact_koide_MeV": "0.569157110015",
+            "pull_vs_PDG2024_sigma": "6.761408595"
+          },
+          "minus_hb4_over_3": {
+            "delta_Q_85dps": "-0.00003212571662600066529667102865026674657443833846052597597841009520287456650116267256934",
+            "r_tau_over_e_85dps": "3476.328865038300223896995633876017831012902963744125296533181334008408051647604216431",
+            "rel_shift_vs_exact_koide_pct": "-0.03201897485",
+            "m_tau_MeV_comparison_85dps": "1776.400402287930041072556831554156529203323154324039140180340756445790926029273080249",
+            "shift_vs_exact_koide_MeV": "-0.568967375595",
+            "pull_vs_PDG2024_sigma": "-5.884419023"
+          }
+        }
+      }
+    }
+  }
+}

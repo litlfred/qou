@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gm-formal-group-law",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gm-formal-group-law",
+  "kind": "proof",
+  "title": "Proof of the description of the points of the multiplicative formal group law",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gm-formal-group-law"
+  ],
+  "text": "gm-formal-group-law-proof.md",
+  "provenance": "authored"
+}

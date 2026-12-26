@@ -96,6 +96,7 @@
        computations/qbeta/qbeta_d_frame_ladder_structure_probe.py
 -/
 
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
@@ -242,7 +243,10 @@ nothing archimedean is involved.  The `ℝ` corollary is the specialisation.
 theorem zD_eq_qsq_div_bracketTwo {R : Type*} [Field R] (q : R)
     (hq : q ≠ 0) (hden : q ^ 2 + 1 ≠ 0) :
     q ^ 3 / (q ^ 2 + 1) = q ^ 2 / (q + q⁻¹) := by
-  field_simp
+  have h : q + q⁻¹ = (q ^ 2 + 1) * q⁻¹ := by
+    linear_combination (-q) * mul_inv_cancel₀ hq
+  rw [h, div_eq_mul_inv, div_eq_mul_inv, mul_inv, inv_inv]
+  ring
 
 /-- **`z_D(q) = q²/[2]_q`** — the archimedean specialisation of
 `zD_eq_qsq_div_bracketTwo`, matching the definition `zD`. -/

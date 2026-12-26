@@ -307,8 +307,11 @@ theorem nnFactor_eq_ppFactor_div_q_pow_four (q : ℝ) (hq : 0 < q) :
     q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) = (q ^ 3 / (q ^ 2 + 1)) / q ^ 4 := by
   have hq0 : q ≠ 0 := ne_of_gt hq
   have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^6*q⁻¹^3*(q ^ 2 + 1)⁻¹ + q^5*q⁻¹^4*(q ^ 2 + 1)⁻¹ - q^5*q⁻¹^2*(q ^ 2
+      + 1)⁻¹ + q^4*q⁻¹^3 - q^4*q⁻¹*(q ^ 2 + 1)⁻¹ + q^3*q⁻¹^4*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹^4
+      + q^3*q⁻¹^2 - q^3*(q ^ 2 + 1)⁻¹ - q^2*q⁻¹^3 + q^2*q⁻¹ - q*q⁻¹^2
+      + q - q⁻¹) * (mul_inv_cancel₀ hq0) + (q^4*q⁻¹^4*(q - q⁻¹)) * (mul_inv_cancel₀ hq2)
 
 /-- **`1 − q⁻⁴` is the relative gap between the like-pair bond factors**, i.e.
 `h / z_D` exactly.
@@ -328,8 +331,8 @@ theorem flavorSplit_eq_bondGap (q : ℝ) (hq : 0 < q) :
       = (q - 1) ^ 2 * ((q - q⁻¹) / (q ^ 3 / (q ^ 2 + 1))) / 3 := by
   have hq0 : q ≠ 0 := ne_of_gt hq
   have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-3⁻¹*(q - 1)^2*(q^2*q⁻¹^2 - q*q⁻¹^3 + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq0)
 
 /-- **The like-pair bond product collapses to a power of `z` alone.**
 
@@ -408,8 +411,10 @@ theorem nnFactor_mul_q_pow_four (q : ℝ) (hq : 0 < q) :
     (q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹)) * q ^ 4 = q ^ 3 / (q ^ 2 + 1) := by
   have hq0 : q ≠ 0 := ne_of_gt hq
   have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*(q^4*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - q^2 - q*q⁻¹*(q ^ 2
+      + 1)⁻¹ + q*q⁻¹ - (q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hq0)
+      + (q^5*q⁻¹*(q - q⁻¹)) * (mul_inv_cancel₀ hq2)
 
 /-- **The mirror-pair law, at the canonical `z_D`.** With `a` proton-proton and
 `b` neutron-neutron bonds, the like-pair product is `z_D^(a+b)` once the `b`

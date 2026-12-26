@@ -30,8 +30,8 @@ $X = \tfrac13 \operatorname{tr}(X)\,\mathrm{id} + (X - \tfrac13\operatorname{tr}
 $w_d = (0,1)$, $w_s = (-1,-1)$, and those of $V^*$ are their negatives. The
 weight of $x\bar y$ is $w_x - w_y$. The six ordered pairs with $x \neq y$ give
 the six table rows $(1,-1), (-1,1), (2,1), (1,2), (-2,-1), (-1,-2)$; applying
-$I_3 = \tfrac12(\lambda_1 - \lambda_2)$ and $Y = \tfrac13(\lambda_1 + \lambda_2)$
-gives the stated $(I_3, Y)$ entries. The three diagonal pairs $u\bar u, d\bar d,
+$I_3 = \tfrac12(\lambda_1 - \lambda_2)$ and $Y_s = \tfrac13(\lambda_1 + \lambda_2)$
+gives the stated $(I_3, Y_s)$ entries. The three diagonal pairs $u\bar u, d\bar d,
 s\bar s$ all have weight $(0,0)$; the trace vector
 $u\bar u + d\bar d + s\bar s$ spans $\operatorname{im} c$, and its orthogonal
 complement in the weight-zero space is two-dimensional, spanned by
