@@ -57,6 +57,21 @@
           "id": "agent:independent-review-a2229c52",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c9223bd9d693",
+          "ts": "66b66169beb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r8-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:21:53.195637Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Statement P_f = Lean QOU/MassTheory/Backing/MtowerVermaOrigin.lean mtower_verma_origin: levelSeries_closed ((1-t^2n)S=t^n as power series, no limit), c_n=(q-q^-1)phi(S) gives c_n(q^n-q^-n)=q-q^-1 (slot_coeff_eq), and s^(n+1)c'=s^(n+1)c_n for any solution c' of the barred equation (slot_coeff_bar_invariant_any_statistic), s free. h=q-q^-1 and q>1 come from prop:mtower-radial-trace-log; the Lean's unit hypothesis on q^n-q^-n holds for q>1, as the inline proof says. Inline proof explains the same closed-form-then-bar argument. lean exit 0."
       }
     ],
     "proof-substantive": [

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/murphy-octet-middle-orders",
+    "path": "folio/quantum-observable-universe/eightfold-way/murphy-octet-middle-orders"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8be0c3051b77",
+          "ts": "993bac0a4a84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r8-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:58:14.394835Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Closed forms in items 1-2 checked against QOU/EightfoldWay/MurphyOctetMiddleOrders.lean (sigma0_minus_lambda{USD,RevUSD,DSU,RevDSU,SUD,RevSUD}, gmo{USD,RevUSD,DSU,RevDSU,SUD,RevSUD}): all factors agree ((q-1)(q+1)=q^2-1, (q^2-q+1)(q^2+q+1)=q^4+q^2+1). Items 3-5 = lambda_order_of_orientation (lean.ref), gmo_lock_fails_USD, gmo_lock_DSU_rev, gmo_lock_fails_SUD over CommRing+LinearOrder+IsStrictOrderedRing with 1<q, 0<delta. Isospin tables checked to intertwine (isoE/F*_intertwines_*), octet projectors from Hecke sums (octetProj6*_hecke); Lusztig-root-vector origin cited, as Scope says. Proof explains substitution and the positivity of each factor. Rebuilt stale MurphyOctetQDeformedGmo; lean exit 0; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

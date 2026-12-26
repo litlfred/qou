@@ -108,6 +108,21 @@
         },
         "reviewed_tree": "7d5308f091432c2e9ded3215835bc1abdc16a2bb",
         "evidence": "Merge with main: main's statement and proof with the explicit bounds are unchanged; the closing scope paragraph points to the proved coloured Jones formulas instead of citing them."
+      },
+      {
+        "field_hash": {
+          "md": "7023d91c1300",
+          "ts": "268ff47e8c44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r8-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T14:19:21.357270Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Statement = Lean QOU/Transcendental/BraidKnotOctonion/VolumeConjectureFigureEightBorromean.lean volume_conjecture_figureEight_borromean: kashaev N = sum_{k<N} prod_{j<=k} |1-zeta^j|^2; (2pi/N)log kashaev -> 2 Cl2(pi/3); (2pi/N) log borromeanKashaev -> 8 Cl2(pi/2); band [-3,4] for N>=36 (log_kashaev_three_halves_band); |.|<=5 for N>=400 (abs_log_borromean_three_halves_le). Vol identifications cited (thurston1978), as the .md says. borromeanKashaev is defined as the explicit positive sum (BorromeanVolume.lean:69); its identification with Habiro's formula at zeta_N is the cited/linked thm:coloured-jones-borromean-rings, which the scope paragraph states. Inline proof describes the Riemann-sum squeeze, saddle locations and the sqrt N Gaussian window that the band files carry. Built 329 stale/missing modules in a private overlay (base oleans predate the 2026-12-20 chain split); lean exit 0; axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }

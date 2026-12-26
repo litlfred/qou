@@ -61,6 +61,21 @@
         },
         "reviewed_tree": "fc3a35bfc1cc88786fc51ccc511f1ef22e7a5a5f",
         "evidence": "Read 2026-12-23 against the Lean: the six bounds for beta, beta 2 = 1 and beta(omega) < omega are the clauses of birthday_axioms_underdetermine; the only change is that the axiom class asks the average bound for finite birthdays, and beta satisfies the unrestricted bound."
+      },
+      {
+        "field_hash": {
+          "md": "06577bf92a95",
+          "ts": "58de4868dc0c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r8-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:22:21.484071Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Italic claim and Lean agree (QOU/MassTheory/Backing/BirthdayAxiomsUnderdetermine.lean birthday_axioms_underdetermine: beta satisfies the six BirthdayField axioms, avg bound even without the finiteness premise; beta 2 = 1; beta omega = 1 < omega0; lean exit 0). FAIL on the statement's description of the corpus: .md line 3 says 'The surreal-field axiom system used in this corpus ... constrained by six axioms', and the Consequences paragraph says theorems from these axioms say nothing about birthdays and the surreal material is weaker than its vocabulary suggests. Since PR 04007ded71f (2026-12-23) QOU/Observations/Basic.lean:130 class SurrealField extends BirthdayField with birthday_natCast and simplicity, which beta fails (beta 2 = 1); the six axioms are BirthdayField only (Basic.lean:72-80 docstring says exactly this). The limit-transfer paragraph's 'honest repair is to weaken the class's carrier' is also done (SurrealBase). The statement now misdescribes the corpus."
       }
     ]
   }
