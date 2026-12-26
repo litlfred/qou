@@ -5151,6 +5151,7 @@ import QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube
 import QOU.StandardModel.LowQ2HadronicF3Box
 import QOU.StandardModel.MagneticCupTraceWeight
 import QOU.StandardModel.MajoranaPairDeterminant
+import QOU.StandardModel.NeutralChargeExtension
 import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.MatterPairChannelClasses
 import QOU.StandardModel.MirrorInvariantNeutron
