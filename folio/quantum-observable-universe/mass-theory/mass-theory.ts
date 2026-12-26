@@ -270,8 +270,10 @@ export default chapter({
       blocks: [
         "mass-algebraic-bifiltration-adelic-intro",
         "lusztig-vs-hermitian-bar",
+        "lusztig-vs-hermitian-bar-significance",
         "lusztig-vs-hermitian-bar-proof",
         "q-zero-complex-extension",
+        "q-zero-complex-extension-significance",
         "q-zero-complex-extension-proof",
         "cellular-depth-filtration",
         "cellular-depth-filtration-proof",
@@ -292,6 +294,7 @@ export default chapter({
         "hq-bi-filtration-axes-grid",
         "bring-trilog-depth-3-witness",
         "joint-galois-braid-action",
+        "joint-galois-braid-action-significance",
         "archimedean-realization-functor",
         "quantum-dilogarithm-volume",
         "quantum-dilogarithm-volume-derivation",
