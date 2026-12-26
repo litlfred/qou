@@ -49,8 +49,8 @@ open Matrix QOU.MathlibExt.SDP QOU.MathlibExt.SDPRealUniqueness
 
 /-! ## Positive-(semi)definiteness helpers
 
-`Matrix.PosDef.one` and `Matrix.posSemidef_diagonal_iff` both require a
-`StarOrderedRing ℝ` instance, so these are proved by hand. -/
+`Matrix.PosDef.one` and `Matrix.posSemidef_diagonal_iff` both need a
+`StarOrderedRing ℝ` instance, which `Mathlib.Data.Real.StarOrdered` supplies. -/
 
 /-- The identity matrix is positive-definite over `ℝ`. -/
 theorem posdef_one (n : ℕ) : (1 : Matrix (Fin n) (Fin n) ℝ).PosDef :=
