@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-theta-framing-phase-cp",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:theta-framing-phase-cp",
+  "kind": "proposition",
+  "title": "A CP-even pure framing phase is ±1, so a CP-even colour sector puts θ in {0, π}",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prose-sm-params-theta-qcd"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-theta-framing-phase-cp"
+  ],
+  "tags": [
+    "strong-cp",
+    "theta-qcd",
+    "framing-phase",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ThetaQCDFraming.framingPhase_eq_pm_one",
+  "text": "theta-framing-phase-cp.md",
+  "provenance": "authored"
+}

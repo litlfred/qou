@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-strong-beta-coefficients",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strong-beta-coefficients",
+  "kind": "proposition",
+  "title": "One- and two-loop strong beta coefficients from the colour group data, and the asymptotic-freedom window",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prose-sm-params-strong-coupling"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-strong-beta-coefficients"
+  ],
+  "cites": [
+    "references/gross-wilczek1973",
+    "references/politzer1973"
+  ],
+  "tags": [
+    "strong-coupling",
+    "beta-function",
+    "asymptotic-freedom",
+    "casimir"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrongBetaCoefficients.af_iff",
+  "text": "strong-beta-coefficients.md",
+  "provenance": "authored"
+}

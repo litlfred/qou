@@ -1,0 +1,10 @@
+*Work with $3 \times 3$ matrices over $R[i]$, $R$ a commutative ring.*
+
+1. *For skew-Hermitian $K$, $\det(I - K) = \overline{\det(I + K)}$, so, when $d = \det(I + K)$ is invertible, the Cayley factor $(I - K)(I + K)^{-1}$ has determinant $\bar d/d$. For the zero-diagonal generator $K_{ij} = -z_{ij}$, $K_{ji} = \bar z_{ij}$ ($i < j$), over an ordered ring, $\det(I + K)$ is real if and only if the triangle flux $\Phi = \mathrm{Im}(z_{12}z_{23}\bar z_{13})$ vanishes; $z_{13} = 0$ is sufficient but not necessary.*
+2. *For unitary $U_L, U_R$ and $d_1d_2d_3 > 0$, over an ordered ring, $\det(U_L\,\mathrm{diag}(d_i)\,U_R^\dagger)$ is real and positive if and only if $\det U_L\,\overline{\det U_R} = 1$.*
+3. *For a flow direction $Y' = (A + cI)Y$ with $A$ Hermitian and $c \in R$, the linear coefficient of $\det(Y + tY')$ is $\det Y\cdot\tau$ with $\tau = \mathrm{tr}A + 3c$ real; and $\mathrm{tr}([A,B]^3) = 3\det[A,B]$.*
+4. *If $\kappa^6q^2 = 1$ then $(\kappa^9q^3)^2 = 1$, and over a domain $\kappa^9q^3 = \pm 1$. With $\kappa q^3$ a unit and $\varepsilon^2 = 1$, the duality relation $\kappa^4q^4\varepsilon = \kappa q^3$ is equivalent to $\kappa^3q = \varepsilon$, and both signs satisfy every relation listed.*
+
+Part 1 says the [nearest-neighbour texture](#ident:strong-cp-nearest-neighbor-su3-coupling) has real $\det(I + K)$ exactly when a gauge-invariant plaquette vanishes. Part 2 says requiring $SU(3)$ factors is the same as requiring $\arg\det M = 0$ in that axial frame, so it is $\bar\theta_{\text{tree}} = 0$ restated [@branco-lavoura-mota1989]. Part 3 says the one-loop Yukawa flow keeps $\arg\det Y$ fixed; with Teranishi's theorem, any perturbative shift is a multiple of the Jarlskog invariant. Part 4 says that transparency of $\Lambda^3W$ alone gives $0$ or $\pi$; the sign $+1$ is the boson condition on $\Lambda^3W$, which $\Lambda^3W \cong \mathbb{1}$ supplies, and nothing weaker here fixes it.
+
+> **Scope.** The divisibility of CP-odd invariants by $\det[H_u, H_d]$ is cited, not proved.

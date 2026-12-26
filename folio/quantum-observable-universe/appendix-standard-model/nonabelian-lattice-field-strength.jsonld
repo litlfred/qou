@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-nonabelian-lattice-field-strength",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nonabelian-lattice-field-strength",
+  "kind": "proposition",
+  "title": "The non-abelian lattice field strength is the abelian curvature plus g times one commutator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prose-sm-params-strong-coupling"
+  ],
+  "tags": [
+    "yang-mills",
+    "lattice-gauge",
+    "lie-algebra"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Sm36YangMillsNonAbelian.Fna_sub_abelian",
+  "text": "nonabelian-lattice-field-strength.md",
+  "provenance": "authored"
+}

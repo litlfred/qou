@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-strong-cp-texture-frame",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strong-cp-texture-frame",
+  "kind": "proposition",
+  "title": "The nearest-neighbour texture is a frame, not a mechanism: the flux condition, the axial-frame circularity, the one-loop shape of θ̄ and the sign of the singlet framing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ident-strong-cp-nearest-neighbor-su3-coupling",
+    "papers/quantum-observable-universe/blocks/prop-colour-singlet-framing-phase"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-strong-cp-texture-frame"
+  ],
+  "cites": [
+    "references/branco-lavoura-mota1989"
+  ],
+  "tags": [
+    "strong-cp",
+    "theta-qcd",
+    "cayley-transform",
+    "jarlskog"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrongCPTextureAndRadiativeShape.skewGen3_det_im_eq_zero_iff_flux",
+  "text": "strong-cp-texture-frame.md",
+  "provenance": "authored"
+}

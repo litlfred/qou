@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-singlet-framing-phase",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-singlet-framing-phase",
+  "kind": "proposition",
+  "title": "On three colour strands the singlet framing phase is exactly 1, while the octet and decuplet phases are not CP-even",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-theta-framing-phase-cp"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-singlet-framing-phase"
+  ],
+  "tags": [
+    "strong-cp",
+    "theta-qcd",
+    "full-twist",
+    "colour-singlet"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourSingletFraming.singlet_theta_zero",
+  "text": "colour-singlet-framing-phase.md",
+  "provenance": "authored"
+}

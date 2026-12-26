@@ -1,0 +1,1 @@
+Part 1 substitutes $C_A = N$, $2T_F = 1$ and $2NC_F = N^2 - 1$ and compares polynomials (`b0x3_casimir`, `b1x3N_casimir`). Part 2 is evaluation (`b0_corpus`, `b1_corpus`, `corpus_below_conformal_window`). Part 3: $33 - 2n_f > 0$ iff $n_f \le 16$, and $918 - 24n_f - 90n_f < 0$ iff $n_f \ge 9$ (`af_iff`, `b1_neg_iff`, by `omega`). $\square$

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-volume-form-strand-count",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-volume-form-strand-count",
+  "kind": "proposition",
+  "title": "The volume-form degrees fix the strand count: the rank of W, the count 5 and the least anomaly-free chiral count are one datum",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-sm-colour-stabilizer-action"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-volume-form-strand-count"
+  ],
+  "tags": [
+    "colour",
+    "volume-form",
+    "strand-count",
+    "named-premise"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourVolumeFormStrandCount.three_premises_coincide",
+  "text": "colour-volume-form-strand-count.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/colour-volume-form-strand-count",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/colour-volume-form-strand-count"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fa054e2c1fa4",
+          "ts": "21e6c0c05f33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0758454cffe36190965e5db4249569df45030763",
+        "evidence": "Independent review agent compared statement and proof narrative with the cited Lean theorems in QOU.StandardModel (2026-12-26); all wording findings fixed (hypotheses added, unformalised steps marked); every ref checked with #check."
+      }
+    ]
+  }
+}

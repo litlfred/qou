@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-single-fibre-no-action",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-single-fibre-no-action",
+  "kind": "proposition",
+  "title": "Colour cannot act on the single-fibre three-strand states while commuting with the braiding and the fibre gauge algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-sm-colour-stabilizer-action"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-single-fibre-no-action"
+  ],
+  "tags": [
+    "colour",
+    "commutant",
+    "exclusion",
+    "three-strand"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourOnSingleFibre.no_colour_action_commuting_with_braiding_and_su2",
+  "text": "colour-single-fibre-no-action.md",
+  "provenance": "authored"
+}

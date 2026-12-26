@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pontryagin-coboundary",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pontryagin-coboundary",
+  "kind": "proposition",
+  "title": "The abelian lattice theta density is a coboundary of the Chern–Simons cochain",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prose-sm-params-theta-qcd"
+  ],
+  "tags": [
+    "theta-qcd",
+    "lattice-gauge",
+    "cochain",
+    "topological-term"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Sm36ThetaCup.pontryagin_eq_dCS",
+  "text": "pontryagin-coboundary.md",
+  "provenance": "authored"
+}
