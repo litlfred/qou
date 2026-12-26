@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fibre-functor-cube-no-singlet",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fibre-functor-cube-no-singlet",
+  "kind": "proposition",
+  "title": "No fibre functor of one fibre gives the baryon singlet",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sym2-gate-three-dim-object"
+  ],
+  "cites": [
+    "references/bichon2003"
+  ],
+  "tags": [
+    "eightfold-way",
+    "baryon",
+    "fibre-functor",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.Eightfold.FibreFunctorDimension.no_one_dimensional_summand_of_cube",
+  "text": "fibre-functor-cube-no-singlet.md",
+  "provenance": "authored"
+}
