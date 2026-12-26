@@ -30,15 +30,15 @@ $$
 
 The $\mathbf{8}$ (adjoint representation) has weights forming a
 regular hexagon with double multiplicity at the origin, sitting in the
-$(I_3, Y)$ plane.  Weights are recorded in the quark-count coordinates
+$(I_3, Y_s)$ plane.  Weights are recorded in the quark-count coordinates
 $(\lambda_1, \lambda_2) = (n_u - n_s,\; n_d - n_s)$ used for the
 $\mathbf{3}$ in [the $A_2$ proposition](#prop:a2-from-three-strands), so
 that the charge formulas
 $I_3 = \tfrac{1}{2}(\lambda_1 - \lambda_2)$ and
-$Y = \tfrac{1}{3}(\lambda_1 + \lambda_2)$
+$Y_s = \tfrac{1}{3}(\lambda_1 + \lambda_2)$
 of that proposition apply verbatim to every row below:
 
-| Weight | $I_3$ | $Y$ | Meson identification |
+| Weight | $I_3$ | $Y_s$ | Meson identification |
 |---|---|---|---|
 | $(1, -1)$ | $+1$ | $0$ | $\pi^+\ (u\bar{d})$ |
 | $(-1, 1)$ | $-1$ | $0$ | $\pi^-\ (d\bar{u})$ |

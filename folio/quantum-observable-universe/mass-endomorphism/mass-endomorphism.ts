@@ -106,7 +106,6 @@ export default chapter({
         "topological-mass-categorical-proof",
         "drinfeld-kohno-theorem",
         "pentagon-pachner-moebius",
-        "tetrahedral-net-symmetry",
         "quantum-six-j-identities",
         "quantum-six-j-identities-proof",
         "quantum-six-j-root-of-unity",
@@ -219,8 +218,6 @@ export default chapter({
       blocks: [
         "complex-volume-intro",
         "binding-qbeta-complex-volume",
-        "figure-eight-leading-complex-volume",
-        "figure-eight-quartic-complex-volume",
         "q-tetrahedron-algebra-leonard-hinge-bridge",
         "q-tetrahedron-algebra-leonard-hinge-bridge-proof",
         "whipple-rotation-intertwining",

@@ -45,7 +45,7 @@ theorem beta3_from_jonquiere {K : Type*} [Field K] [CharZero K] (pi3 : K) :
   unfold imLi3ZetaPredicted beta3
   have h192 : (3 : K) * (4 : K) ^ 3 ≠ 0 := by norm_num
   have h32 : (32 : K) ≠ 0 := by norm_num
-  field_simp
+  rw [div_eq_div_iff h192 h32]
   ring
 
 /-! ## Conditional-class wrappers for Theorems A and B -/
@@ -85,8 +85,8 @@ instance defaultTheoremB {K : Type*} [Field K] [CharZero K] (zeta3 : K) : Theore
     unfold cl3OrbitSumPredicted
     have h25 : ((5 : ℕ) : K) ^ 2 ≠ 0 := by norm_num
     have h25' : (25 : K) ≠ 0 := by norm_num
-    field_simp
-    ring
+    rw [show ((5 : ℕ) : K) ^ 2 = 25 by norm_num]
+    norm_num
 
 /-- **The predicted closed-form value at `n = 4` is `pi3 / 32`.** -/
 theorem beta3_via_class {K : Type*} [Field K] [CharZero K] (pi3 : K) :

@@ -256,7 +256,8 @@ theorem normalised_pow_eq (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter
   congr 2
   rw [← inv_pow, ← mul_pow]
   congr 1
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 end Powers
 

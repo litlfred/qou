@@ -14,8 +14,8 @@ Stage-`T2` pre-fibre `[CommRing R]` formalization (`0 Matrix`, `0 [Field]`, `0 f
 
 1. **Split-Bundle `F = V₂ ⊕ W₃*` (`z₃ = q³ / [3]_q`), Framed Quark/Antiquark Charges, and Quantum `3 ⊗ 3 ⊗ 3 = 10 ⊕ 8 ⊕ 8 ⊕ 1` (`qou-3oi0`):**
    - Proves over `[CommRing R]` the `sl₅` traceless centralizer relation `2 y₂ + 3 y₃ = 0 ↔ 3 y₃ = -2 y₂`
-     and cleared Killing-trace Weinberg identity `8 · tr((6 T₃)²) = 3 · (tr((6 T₃)²) + tr((3 Y_F)²))`
-     (together with exact `ℚ` values `1 + (-2/3) = 1/3` and `(1/2) / (1/2 + 5/6) = 3/8`).
+     and cleared Killing-trace Weinberg identity `8 · tr((6 T₃)²) = 3 · (tr((6 T₃)²) + tr((6 Y_F)²))`
+     (weak hypercharge, `Q = T₃ + Y`; together with exact `ℚ` values `1/2 + (-1/3) = 1/6` and `(1/2) / (1/2 + 5/6) = 3/8`).
    - Lifts single-strand quark/antiquark labels (`Quark × Bool`) to `(V₂, W₃*)`-framed sixth-charges
      `6 Q = 3 · weakSign + trialitySign` (`framedSixCharge`) and rational charges `framedStrandChargeRat`,
      separating `ū` (`-2/3`) from `d` (`-1/3`) despite identical weak sign `-1`
@@ -70,7 +70,8 @@ def splitBundleHyperchargeTrace {R : Type*} [CommRing R] (y2 y3 : R) : R :=
 def splitBundleSixIsospinSqTrace (R : Type*) [CommRing R] : R :=
   (3 : R) ^ 2 + (-3 : R) ^ 2
 
-/-- Cleared squared trace `tr((6 · (Y_F / 2))²) = 3² + 3² + (-2)² + (-2)² + (-2)² = 30` at `(y₂, y₃) = (1, -2/3)`. -/
+/-- Cleared squared trace `tr((6 Y_F)²) = 3² + 3² + (-2)² + (-2)² + (-2)² = 30` at `(y₂, y₃) = (1/2, -1/3)`
+(weak hypercharge, `Q = T₃ + Y`). -/
 def splitBundleSixHalfHyperchargeSqTrace (R : Type*) [CommRing R] : R :=
   (3 : R) ^ 2 + (3 : R) ^ 2 + (-2 : R) ^ 2 + (-2 : R) ^ 2 + (-2 : R) ^ 2
 
@@ -86,7 +87,7 @@ theorem splitBundle_killing_traces {R : Type*} [CommRing R] :
       splitBundleSixHalfHyperchargeSqTrace R = 30 ∧
       8 * splitBundleSixIsospinSqTrace R =
         3 * (splitBundleSixIsospinSqTrace R + splitBundleSixHalfHyperchargeSqTrace R) ∧
-      ((1 : ℚ) + (-(2 / 3 : ℚ)) = 1 / 3 ∧
+      ((1 / 2 : ℚ) + (-(1 / 3 : ℚ)) = 1 / 6 ∧
         (1 / 2 : ℚ) / ((1 / 2 : ℚ) + 5 / 6) = 3 / 8) := by
   unfold splitBundleSixIsospinSqTrace splitBundleSixHalfHyperchargeSqTrace
   refine ⟨by ring, by ring, by ring, ?_⟩
