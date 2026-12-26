@@ -46,7 +46,9 @@ theorem epsN_V3B_eq {q : ℝ} (hq : q ≠ 0) :
     epsN q (borromeanV3B q) = epsP q (borromeanV3A q) / q ^ 2 := by
   simp only [epsN_eq, epsP_eq]
   rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q⁻¹*Ring.inverse q^6*(qd2 q)⁻¹^3*(q^12 - 3*q^10 + 3*q^8 - 5*q^6
+      + 3*q^4 - 3*q^2 + 1)) * (mul_inv_cancel₀ hq)
 
 /-- `f = q/[2]⁴ < q⁻²` for `q > 1`. -/
 theorem leptonFactor_lt_inv_sq {q : ℝ} (hq1 : 1 < q) : leptonFactor q < 1 / q ^ 2 := by

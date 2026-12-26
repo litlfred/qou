@@ -337,8 +337,8 @@ theorem rational_bigBang_heatDeath_endpoints :
       linarith
     have hle_eps : 1 - (1 + epsilonSurreal K)⁻¹ ≤ epsilonSurreal K := by
       have hprod : (1 - (1 + epsilonSurreal K)⁻¹) * (1 + epsilonSurreal K) = epsilonSurreal K := by
-        field_simp [ne_of_gt h1eps_pos]
-        ring
+        try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+        · linear_combination (-1) * (mul_inv_cancel₀ h1eps_pos.ne')
       have hge : 1 - (1 + epsilonSurreal K)⁻¹ ≤
           (1 - (1 + epsilonSurreal K)⁻¹) * (1 + epsilonSurreal K) := by
         nlinarith [epsilonSurreal_pos K]
@@ -710,7 +710,8 @@ theorem kashaev_subleading_remainder_divergence
       δ = (logOmega / omegaSurreal K) * (3 * SurrealField.ofReal piSym) -
         epsilonSurreal K * (SurrealField.ofReal piSym * SurrealField.ofReal logThreeSym / 2) := by
     dsimp [δ, epsilonSurreal]
-    field_simp [hω_ne]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   have h3pi_fin : SurrealField.IsFinite (3 * SurrealField.ofReal (K := K) piSym) := by
     have h3 : SurrealField.IsFinite (3 : K) := by
       have : (3 : K) = SurrealField.ofReal 3 := (map_ofNat SurrealField.ofReal 3).symm
@@ -734,7 +735,9 @@ theorem kashaev_subleading_remainder_divergence
         SurrealField.ofReal (piSym * logThreeSym / 2) := by
     dsimp [δ]
     rw [hc_const]
-    field_simp [hω_ne]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (3*logOmega*(ofReal piSym)
+        - (ofReal (piSym * logThreeSym * 2⁻¹))) * (mul_inv_cancel₀ hω_ne)
   have hωδ_gt : ∀ n : ℕ, (n : K) < omegaSurreal K * δ := by
     intro n
     rw [hωδ_eq]

@@ -47,7 +47,8 @@ noncomputable def minCrossingEnergy (q : ℝ) : ℝ :=
 theorem minCrossingEnergy_eq {q : ℝ} (hq : q ≠ 0) :
     minCrossingEnergy q = (q ^ 2 - 1) / (2 * q) := by
   unfold minCrossingEnergy
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*2⁻¹) * (mul_inv_cancel₀ hq)
 
 /-- The minimum crossing energy is strictly positive for `q > 1`. -/
 theorem minCrossingEnergy_pos {q : ℝ} (hq : 1 < q) :
