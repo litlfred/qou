@@ -18,6 +18,11 @@ Strict precision, anti-fit, and Owner Ruling #23 / #19239 §4 invariants:
     Planck, DESI DR1/DR2, KATRIN, Project 8, KamLAND-Zen, and LEGEND/nEXO comparisons are
     strictly diagnostic with full Gold-Standard `qou.comparison_boundary_experimental.v1`
     provenance.
+
+Measured inputs: the arm nufit60_dm31_anchored_f3_bring_pmns takes the NuFIT 6.0 splitting
+Delta m^2_31 as its mass scale and is not a prediction. The arm
+qou_zero_fit_f6_optiona_d5_seesaw reads m_3 from the F6 Option A witness and inherits the
+inputs listed there.
 """
 
 from __future__ import annotations
@@ -647,6 +652,12 @@ def main() -> int:
 
         all_ok = all(a.passed for a in wb.assertions)
         if not args.no_write_witness:
+            wb.add_caveat(
+                "Measured inputs: the arm nufit60_dm31_anchored_f3_bring_pmns takes the NuFIT 6.0 "
+                "splitting Delta m^2_31 as its mass scale and is not a prediction. The arm "
+                "qou_zero_fit_f6_optiona_d5_seesaw reads m_3 from the F6 Option A witness and inherits "
+                "the inputs listed there."
+            )
             out_path = wb.save({"q0Anchor": "proton", "q0Value": arb_str(q0_a)})
             print(f"Wrote certified witness: {out_path}")
 

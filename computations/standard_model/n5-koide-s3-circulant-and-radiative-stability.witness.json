@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T15:32:16.133233+00:00",
-  "commitSha": "654d86aa33b84266b53e0155bc433ae54ab53334",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T12:58:44.028871+00:00",
+  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
   "assertions": [
     {
       "name": "sympy_all_eight_lean_theorems_zero_defects",
@@ -110,10 +110,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 136,
+  "durationMs": 14,
   "computation": "n5-koide-s3-circulant-and-radiative-stability",
   "scriptFile": "n5_koide_s3_circulant_and_radiative_stability_probe.py",
-  "scriptHash": "71c841f47a3d",
+  "scriptHash": "be2767f38983",
   "scriptCommitSha": "654d86aa33b84266b53e0155bc433ae54ab53334",
   "precisionMetadata": {
     "compute_dps": 160,
@@ -122,7 +122,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -408,5 +408,8 @@
         }
       }
     }
-  }
+  },
+  "caveats": [
+    "Measured inputs: none in the model values beyond m_e (CAL-1) and the q_0 pin. The CODATA muon-electron mass ratio and the measured tau masses enter only the comparison block."
+  ]
 }

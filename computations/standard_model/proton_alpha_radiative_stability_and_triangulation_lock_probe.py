@@ -41,6 +41,11 @@ All experimental metrology (CODATA 2022, Fan 2023, Morel 2020, Parker 2018, BMW 
 GLR 2020) lives strictly in `comparison_boundary_experimental`
 (`"role": "experimental_comparison_target_only"`) except the canonical substrate anchor read via
 `q_parameter` and CODATA comparison targets.
+
+Measured inputs: the vacuum-polarisation comparison scales use the CODATA electron and muon
+masses and the self-energies use the CODATA proton mass (the q_0 pin); q_alpha and q_mu are
+solved from measured values. These are external size estimates, not predictions from q_0
+alone.
 """
 from __future__ import annotations
 
@@ -998,6 +1003,12 @@ def run_probe(write_witness: bool) -> dict[str, Any]:
                     tolerance="0",
                     source=detail,
                 )
+            wb.add_caveat(
+                "Measured inputs: the vacuum-polarisation comparison scales use the CODATA electron and "
+                "muon masses and the self-energies use the CODATA proton mass (the q_0 pin); q_alpha and "
+                "q_mu are solved from measured values. These are external size estimates, not predictions "
+                "from q_0 alone."
+            )
             out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
             payload["witness_path"] = str(out_path)
 

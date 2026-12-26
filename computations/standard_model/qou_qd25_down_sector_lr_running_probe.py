@@ -32,6 +32,10 @@ Scientific integrity policy:
     dimensional unit anchor Cal_e (m_e), with ZERO PDG/FLAG/Buttazzo inputs.
   - Experimental benchmarks (PDG 2024, FLAG 2024, CODATA 2022, Buttazzo et al. 2013,
     Huang & Zhou 2021) are strictly isolated inside `comparison_boundary_experimental`.
+
+Measured inputs: none in the model arms beyond m_e (CAL-1) and the q_0 pin. The Buttazzo
+diagnostic arm runs the couplings of Buttazzo et al. (2013) and is an external cross-check,
+not a prediction.
 """
 
 from __future__ import annotations
@@ -1938,6 +1942,11 @@ def main() -> int:
                 tolerance="0",
                 source=f"{a['value']} | {a['bound']}",
             )
+        wb.add_caveat(
+            "Measured inputs: none in the model arms beyond m_e (CAL-1) and the q_0 pin. The Buttazzo "
+            "diagnostic arm runs the couplings of Buttazzo et al. (2013) and is an external cross- "
+            "check, not a prediction."
+        )
         out_path = wb.save(
             {
                 "q0Anchor": "proton",

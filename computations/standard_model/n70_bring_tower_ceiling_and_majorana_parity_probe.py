@@ -20,6 +20,10 @@ Strict precision, anti-fit, and Owner Ruling #23 / #19239 invariants:
     are strictly diagnostic fields backed by `comparison_boundary_experimental`.
   - `selected = "none"`, `fitted_parameters = 0`, `fake_retirements = 0`.
   - Zero float64 entry points, zero `import math`, zero 4+ sig-digit float literals.
+
+Measured inputs: the column m_D_GeV_for_NuFIT60_0p05013eV_diag is solved from the NuFIT 6.0
+splitting and is not a prediction. The other Option A columns use the scales and couplings
+derived in the paper.
 """
 
 from __future__ import annotations
@@ -45,9 +49,11 @@ import flint  # noqa: E402
 from flint import arb  # noqa: E402
 from mpmath import mp  # noqa: E402
 import sympy as sp  # noqa: E402
-from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.constants import q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.precision import fmt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+
+from derived_sm_reference_state import derived_scales  # noqa: E402
 
 WORK_DPS = 115
 FLINT_DPS = 115
@@ -313,13 +319,13 @@ def main() -> int:
         )
 
         # 3. Honest Diagnostic Option A (M_4C = M_U > M_R) Scan across k_R in {12, 13, 14, 15, 16}
-        # NOTE: Benchmarks from COMPARISON_BOUNDARY_EXPERIMENTAL are used STRICTLY for diagnostic
-        # tables and NEVER in any pass/fail assertion (#19239 §4)!
-        MZ_diag = mp.mpf("91.1876")
-        uEM_diag = mp.mpf("127.951")
-        s2W_diag = mp.mpf("0.23122")
-        u2_diag = s2W_diag * uEM_diag
-        mt_diag = mp.mpf("172.57")
+        # The scales and couplings are the paper's derived values; the table feeds no assertion
+        # except the algebraic monotonicity in k_R.
+        sc = derived_scales(q0_mp, vol_4_1_at(WORK_DPS))
+        MZ_diag = sc["M_Z_GeV"]
+        uEM_diag = sc["inv_alpha_em_MZ"]
+        u2_diag = sc["sin2_theta_W_MZ"] * uEM_diag
+        mt_diag = sc["m_t_pole_GeV"]
 
         # Pure algebraic Option A monotonicity check on dimensionless C = 9 u_EM - 24 u_2
         C_diag = mp.mpf(9) * uEM_diag - mp.mpf(24) * u2_diag
@@ -527,6 +533,11 @@ def main() -> int:
         )
         wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
 
+        wb.add_caveat(
+            "Measured inputs: the column m_D_GeV_for_NuFIT60_0p05013eV_diag is solved from the NuFIT "
+            "6.0 splitting and is not a prediction. The other Option A columns use the scales and "
+            "couplings derived in the paper."
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_str_85})
         passed_cnt = sum(1 for a in assertions if a["passed"])
         print(f"✓ Witness: {Path(out_path).name}  ({passed_cnt}/{len(assertions)} pure-algebraic assertions passed)")

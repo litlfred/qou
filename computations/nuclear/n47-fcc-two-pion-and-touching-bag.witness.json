@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T17:34:33.627881+00:00",
-  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
+  "computedAt": "2026-12-26T12:58:40.157646+00:00",
+  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_7_defects_zero",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 13,
   "computation": "n47-fcc-two-pion-and-touching-bag",
   "scriptFile": "n47_fcc_two_pion_and_touching_bag_probe.py",
-  "scriptHash": "ea6e6313f0f5",
-  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
+  "scriptHash": "47ad3ed2896b",
+  "scriptCommitSha": "730d0b8e26d95d30f09a36dd5656dccb6b7e9346",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -113,7 +113,7 @@
     ],
     "reproduce": "python3 -u computations/nuclear/n47_fcc_two_pion_and_touching_bag_probe.py"
   },
-  "description": "Zero-fit 115/85-dps three-mechanism non-circular attack on N47 (d = (3/2) bar_lambda_pi, a/d = 1/3 on close-packed FCC D_3): (A) touching Borromean MIT/Cloudy-Bag packing (2 R_bag/bar_lambda_pi = 1.49652, -0.232%, 99.31% Kepler), (B) strictly non-circular multi-shell D_3 FCC two-Yukawa equilibrium & 2-pion screening (96.72% by shell 4), and (C) two-pion threshold a_{2pi} = bar_lambda_pi/2 + regular K_4 simplex ratio 3.",
+  "description": "Zero-fit 115/85-dps three-mechanism attack on N47 (d = (3/2) bar_lambda_pi, a/d = 1/3 on close-packed FCC D_3): (A) touching Borromean MIT/Cloudy-Bag packing (2 R_bag/bar_lambda_pi = 1.49652, -0.232%, 99.31% Kepler), (B) KSRF-coupled multi-shell D_3 FCC two-Yukawa equilibrium & 2-pion screening (96.72% by shell 4), and (C) two-pion threshold a_{2pi} = bar_lambda_pi/2 + regular K_4 simplex ratio 3.",
   "data": {
     "q0Anchor": "proton-pinned q_0 (115-dps internal flint.arb + mpmath, 85-dps output)",
     "fitted_parameters": 0,
@@ -205,10 +205,10 @@
     },
     "honest_n47_verdict": {
       "status": "NARROWED_AND_STRUCTURALLY_EXPLAINED_NOT_UNCONDITIONALLY_RETIRED",
-      "mechanismA_finding": "Non-circular QOU Borromean MIT/Cloudy-Bag touching diameter lands at 2 R_bag^MIT(R_Bor) / bar_lambda_pi = 1.49652 (-0.232% vs 3/2, 99.31% of Kepler FCC close-packing), tightly bracketed above by uniform-sphere R_4 (1.5363) and rE_p (1.5437).",
-      "mechanismB_finding": "Strictly non-circular QOU Sakurai chiral-VMD omega + Cloudy-Bag OPE pi encloses 3/2 between NN pair (1.5764) and 4-shell FCC static (1.4208, E = -12.1 MeV) pure-OPE arms. The former F20-dressed arms (CODATA-required delta_G) were removed by tier-1 remedy #2 (2026-12-25). Honestly: bare 1x 1S0 OPE + Fermi T_F does not bind without 2-pion/spin-isospin attraction, and unscreened 1-pion 200-shell sum pulls inward to 1.271 (-15.3%), whereas 2-pion (x=3) is 96.72% converged by shell 4.",
+      "mechanismA_finding": "QOU Borromean MIT/Cloudy-Bag touching diameter lands at 2 R_bag^MIT(R_Bor) / bar_lambda_pi = 1.49652 (-0.232% vs 3/2, 99.31% of Kepler FCC close-packing), tightly bracketed above by uniform-sphere R_4 (1.5363) and rE_p (1.5437).",
+      "mechanismB_finding": "QOU Sakurai chiral-VMD omega + Cloudy-Bag OPE pi encloses 3/2 between NN pair (1.5764) and 4-shell FCC static (1.4208, E = -12.1 MeV) pure-OPE arms. The former F20-dressed arms (CODATA-required delta_G) were removed by tier-1 remedy #2 (2026-12-25). Honestly: bare 1x 1S0 OPE + Fermi T_F does not bind without 2-pion/spin-isospin attraction, and unscreened 1-pion 200-shell sum pulls inward to 1.271 (-15.3%), whereas 2-pion (x=3) is 96.72% converged by shell 4.",
       "mechanismC_finding": "Exact two-pion scalar-isoscalar threshold range a_{2pi} = bar_lambda_pi / 2 combined with the exact regular K_4 simplex aspect ratio R_circ / r_in = 3 structurally explains d = 3 a_{2pi} = (3/2) bar_lambda_pi.",
-      "what_remains_conditional": "Exact rational 3/2 is NOT claimed unconditionally derived: Mechanism A depends on the MIT 1s_{1/2} cavity profile relation (giving 1.4965, -0.232% from 3/2), Mechanism B spans a ~5% hadronic coupling band, and Mechanism C's identification d/a_{2pi} = R_circ/r_in = 3 is a structural postulate connecting N48 simplex geometry to the two-pion threshold."
+      "what_remains_conditional": "Exact rational 3/2 is NOT claimed unconditionally derived: Mechanism A depends on the MIT 1s_{1/2} cavity profile relation (giving 1.4965, -0.232% from 3/2), Mechanism B's range is a truncation effect (one and four shells) whose converged sum misses 3/2, and Mechanism C's identification d/a_{2pi} = R_circ/r_in = 3 is a structural postulate connecting N48 simplex geometry to the two-pion threshold."
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
@@ -274,6 +274,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: mechanism B takes g_rho from the KSRF relation with the PDG rho mass (row F30), and lambda_pi comes from Cal_pi. Its range around 3/2 comes from cutting the lattice sum at one and at four shells; the converged 200-shell sum gives a spacing of about 1.27 pion Compton lengths, so mechanism B does not support 3/2."
+  ],
   "q0Anchor": "proton",
   "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

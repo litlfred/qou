@@ -17,6 +17,10 @@ CRITICAL PROTOCOL (#19239 §4):
   All published experimental values (PDG 2024, CKMfitter, UTfit, HFLAV 2024, FLAG 2024) and
   post-hoc diagnostic comparisons (including NNLO charm-box QCD short-distance benchmarks) are
   strictly isolated inside `comparison_boundary_experimental` (`role = "experimental_comparison_target_only"`).
+
+Measured inputs: epsilon_K uses the PDG K0 mass, the measured Delta m_K and kappa_epsilon =
+0.94, and Delta m_s, Delta m_d use the PDG B_s and B_d masses. Those numbers are not
+predictions from q_0 alone; the CKM angles use none of these.
 """
 
 from __future__ import annotations
@@ -979,6 +983,11 @@ def main() -> None:
         if args.dry_run:
             print(f"Dry-run OK: {len(wb.assertions)}/{len(wb.assertions)} assertions passed.")
         else:
+            wb.add_caveat(
+                "Measured inputs: epsilon_K uses the PDG K0 mass, the measured Delta m_K and "
+                "kappa_epsilon = 0.94, and Delta m_s, Delta m_d use the PDG B_s and B_d masses. Those "
+                "numbers are not predictions from q_0 alone; the CKM angles use none of these."
+            )
             out_path = wb.save()
             print(f"Wrote certified 85-dps witness: {out_path}")
 

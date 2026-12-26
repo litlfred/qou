@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:43:02.734625+00:00",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "computedAt": "2026-12-26T12:58:45.591436+00:00",
+  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
   "assertions": [
     {
       "name": "sympy_all_ring_elasticity_and_cottingham_defects_zero",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 14,
   "computation": "proton-alpha-radiative-stability-and-triangulation-lock",
   "scriptFile": "proton_alpha_radiative_stability_and_triangulation_lock_probe.py",
-  "scriptHash": "1b29aa8c23f3",
-  "scriptCommitSha": "fcabc2ce9101d3fa99fac6f4c07b1d00d7626269",
+  "scriptHash": "6401ac540d0e",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -91,7 +91,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -117,7 +118,7 @@
       "witness_output_dps": 85,
       "max_flint_mpmath_rel_diff": "3.2510487e-111",
       "max_algebraic_residual": "4.7411856e-116",
-      "elapsed_seconds": "0.391655"
+      "elapsed_seconds": "0.377867"
     },
     "sympy_exact_verification": {
       "sympy_checks_count": 21,
@@ -294,6 +295,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: the vacuum-polarisation comparison scales use the CODATA electron and muon masses and the self-energies use the CODATA proton mass (the q_0 pin); q_alpha and q_mu are solved from measured values. These are external size estimates, not predictions from q_0 alone."
+  ],
   "q0Anchor": "proton",
   "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

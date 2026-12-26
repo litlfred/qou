@@ -23,9 +23,8 @@ Pure Stage-`T2` ring-first formalization (`[CommRing R]` / `[IsStrictOrderedRing
    - At `g_3 = g_2 = g_1 = g_{BL} = g_U > 0` and `y_t = g_U`:
      * In SM: `gammaYtOverG3SM20 = +8 g_U^2 > 0` (`y_t = g_U` sits slightly ABOVE the SM fixed point `√(41/45) g_U`),
      * In LR: `gammaYtOverG3LR4  = -3 g_U^2 < 0` (`y_t = g_U` sits BELOW the LR fixed point `√(23/20) g_U`,
-       driving `y_t / g_3` UPWARD when running down from `M_U^{2L,LR}` to `M_R` and explaining
-       mechanistically why `y_t(M_U) = g_U` overshoots `m_t` by `+11.3%` and `m_b` by `+30.3%`
-       while `y_t(M_R) = g_U` closes all four observables within `≤ 3.25%`!).
+       driving `y_t / g_3` UPWARD when running down from `M_U^{2L,LR}` to `M_R`, which is why
+       imposing `y_t = g_U` at `M_U` gives a heavier top than imposing it at `M_R`).
 2. **Pillar 2 (`canonical_gauge_yukawa_boundary_ordering`):**
    Over every strictly ordered commutative ring `R` (`1 < q < 6/5`, `q * p = 1`, `gU2 > 0`),
    proves the strict ordering of the four pre-registered canonical UV gauge–Yukawa squared
@@ -39,8 +38,7 @@ Pure Stage-`T2` ring-first formalization (`[CommRing R]` / `[IsStrictOrderedRing
    identities linking `(m_t^pole, m_b(m_b), m_τ^pole, m_e^pole, y_e^pole)` directly to
    `(y_t(M_R), h_0^2 / [3]_q, R_t, R_{b,MR→4C}, R_{b,4C→Mt}, R_τ, K_t, C_b, R_QED, r_τ)`, plus
    three exact `v`-independent and `y_t(M_R)`-independent cross-ratio invariants (`m_b/m_t`,
-   `m_τ/m_b`, and `m_e/m_t`) explaining why `m_b` (`+3.25%`) and `m_τ` (`-2.50%`) split with
-   opposite signs at `M_{4C}(k = 7)`.
+   `m_τ/m_b`, and `m_e/m_t`).
 4. **Pillar 4 (`monotonic_four_fermion_propagation`):**
    Proves strict monotonicity of all four observables with respect to the UV top anchor
    `y_t(M_R)` (holding RG factors fixed at linear order): raising `y_t(M_R)` strictly raises

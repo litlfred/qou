@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:43:01.414986+00:00",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "computedAt": "2026-12-26T12:58:44.940050+00:00",
+  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
   "assertions": [
     {
       "name": "sympy_all_three_stage_t2_polynomial_defects_zero",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 14,
   "computation": "n64-bulk-gap-universality-and-thermal-hub",
   "scriptFile": "n64_bulk_gap_universality_and_thermal_hub_probe.py",
-  "scriptHash": "50bd9c15158d",
-  "scriptCommitSha": "67a234b4fc5df507680778994c2c0dc0956ae322",
+  "scriptHash": "5f30214c3cbf",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -67,7 +67,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -183,8 +184,8 @@
         "N12_slope_13G": "0.0015436421524262750966685030291816007",
         "N12_slope_26G": "0.0030872843048525501933370060583632015",
         "post_hoc_observables": {
-          "F4_custodial_mH_GeV": "123.129311605",
-          "F4_custodial_mH_pull_vs_PDG2024_sigma": "-18.82443995",
+          "F4_custodial_mH_GeV": "123.129313405",
+          "F4_custodial_mH_pull_vs_PDG2024_sigma": "-18.82442359",
           "nuclear_bulk_gap_mp_times_G_MeV": "0.111412026745",
           "nuclear_cell_energy_mp_times_Scell_MeV": "0.0904279897893",
           "nuclear_cell_vs_AME2020_Fe56_BA_pct": "-98.97128159"
@@ -205,8 +206,8 @@
         "N12_slope_13G": "0.11497827605756764919069825080504947",
         "N12_slope_26G": "0.22995655211513529838139650161009894",
         "post_hoc_observables": {
-          "F4_custodial_mH_GeV": "124.564820326",
-          "F4_custodial_mH_pull_vs_PDG2024_sigma": "-5.774360669",
+          "F4_custodial_mH_GeV": "124.564822147",
+          "F4_custodial_mH_pull_vs_PDG2024_sigma": "-5.774344118",
           "nuclear_bulk_gap_mp_times_G_MeV": "8.29853133197",
           "nuclear_cell_energy_mp_times_Scell_MeV": "6.73553411131",
           "nuclear_cell_vs_AME2020_Fe56_BA_pct": "-23.37584913"
@@ -227,8 +228,8 @@
         "N12_slope_13G": "0.14153081691835049652355909008544042",
         "N12_slope_26G": "0.28306163383670099304711818017088084",
         "post_hoc_observables": {
-          "F4_custodial_mH_GeV": "124.901743759",
-          "F4_custodial_mH_pull_vs_PDG2024_sigma": "-2.711420371",
+          "F4_custodial_mH_GeV": "124.901745585",
+          "F4_custodial_mH_pull_vs_PDG2024_sigma": "-2.711403775",
           "nuclear_bulk_gap_mp_times_G_MeV": "10.2149550237",
           "nuclear_cell_energy_mp_times_Scell_MeV": "8.2910065957",
           "nuclear_cell_vs_AME2020_Fe56_BA_pct": "-5.680629066"
@@ -249,8 +250,8 @@
         "N12_slope_13G": "0.14165926719258989678239571519421661",
         "N12_slope_26G": "0.28331853438517979356479143038843321",
         "post_hoc_observables": {
-          "F4_custodial_mH_GeV": "124.903374488",
-          "F4_custodial_mH_pull_vs_PDG2024_sigma": "-2.69659556",
+          "F4_custodial_mH_GeV": "124.903376314",
+          "F4_custodial_mH_pull_vs_PDG2024_sigma": "-2.696578964",
           "nuclear_bulk_gap_mp_times_G_MeV": "10.2242258935",
           "nuclear_cell_energy_mp_times_Scell_MeV": "8.29853133197",
           "nuclear_cell_vs_AME2020_Fe56_BA_pct": "-5.595026867"
@@ -271,8 +272,8 @@
         "N12_slope_13G": "0.28331853438517979356479143038843321",
         "N12_slope_26G": "0.56663706877035958712958286077686643",
         "post_hoc_observables": {
-          "F4_custodial_mH_GeV": "126.70667449",
-          "F4_custodial_mH_pull_vs_PDG2024_sigma": "13.69704082",
+          "F4_custodial_mH_GeV": "126.706676342",
+          "F4_custodial_mH_pull_vs_PDG2024_sigma": "13.69705765",
           "nuclear_bulk_gap_mp_times_G_MeV": "20.4484517871",
           "nuclear_cell_energy_mp_times_Scell_MeV": "16.5970626639",
           "nuclear_cell_vs_AME2020_Fe56_BA_pct": "88.80994627"
@@ -293,8 +294,8 @@
         "N12_slope_13G": "0.56818071092278586222625136380604803",
         "N12_slope_26G": "1.1363614218455717244525027276120961",
         "post_hoc_observables": {
-          "F4_custodial_mH_GeV": "130.36242742",
-          "F4_custodial_mH_pull_vs_PDG2024_sigma": "46.93115837",
+          "F4_custodial_mH_GeV": "130.362429326",
+          "F4_custodial_mH_pull_vs_PDG2024_sigma": "46.93117569",
           "nuclear_bulk_gap_mp_times_G_MeV": "41.0083156009",
           "nuclear_cell_energy_mp_times_Scell_MeV": "33.2845533177",
           "nuclear_cell_vs_AME2020_Fe56_BA_pct": "278.6486109"
@@ -352,14 +353,17 @@
         }
       },
       "canonical_N64_post_hoc_summary": {
-        "F4_custodial_mH_GeV": "124.903374488",
-        "F4_custodial_mH_pull_vs_PDG2024_sigma": "-2.69659556",
+        "F4_custodial_mH_GeV": "124.903376314",
+        "F4_custodial_mH_pull_vs_PDG2024_sigma": "-2.696578964",
         "nuclear_bulk_gap_mp_times_G_MeV": "10.2242258935",
         "nuclear_cell_energy_mp_times_Scell_MeV": "8.29853133197",
         "nuclear_cell_vs_AME2020_Fe56_BA_pct": "-5.595026867"
       }
     }
   },
+  "caveats": [
+    "Measured inputs: the energies E_bulk and E_cell use the proton mass of the q_0 pin. The Higgs-mass column uses the vev derived in the paper; PDG and AME2020 values are compared only."
+  ],
   "q0Anchor": "proton",
   "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

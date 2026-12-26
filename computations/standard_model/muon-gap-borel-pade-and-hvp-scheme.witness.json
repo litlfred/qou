@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T14:53:58.235678+00:00",
-  "commitSha": "4946ad03e303672a3a2e38f22559befc6a36826b",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T12:58:42.579603+00:00",
+  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
   "assertions": [
     {
       "name": "sympy_all_7_scheme_catalan_and_pade_identities_zero_defects",
@@ -54,10 +54,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 158,
+  "durationMs": 13,
   "computation": "muon-gap-borel-pade-and-hvp-scheme",
   "scriptFile": "muon_gap_borel_pade_and_hvp_scheme_probe.py",
-  "scriptHash": "4c0cd5c14379",
+  "scriptHash": "13ebf128cf5b",
   "scriptCommitSha": "4946ad03e303672a3a2e38f22559befc6a36826b",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -68,7 +68,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -109,7 +109,7 @@
       "max_flint_mpmath_diff": "6.65955938112e-112",
       "hvp_acb_integral_max_rad": "[9.2995532e-102 +/- 1.50e-111]",
       "borel_laplace_max_rad": "[1.5973317e-98 +/- 4.93e-106]",
-      "duration_ms": 13189
+      "duration_ms": 1648
     },
     "sympy_stage_t2_verification": {
       "defects": {
@@ -307,6 +307,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: the vacuum-polarisation shifts use the CODATA muon-electron mass ratio and the PDG charged-pion and tau masses, and one arm uses the PDG rho mass and width; the electroweak shift uses the measured G_F. The shifts are external estimates, not predictions from q_0 alone."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "comparison_boundary_experimental": {

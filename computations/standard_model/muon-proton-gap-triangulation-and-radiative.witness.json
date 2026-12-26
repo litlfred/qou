@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T14:33:37.479851+00:00",
-  "commitSha": "527134ca66461e5e83c449b143248071c1ae902d",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T12:58:41.917156+00:00",
+  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
   "assertions": [
     {
       "name": "sympy_all_14_stage_t2_and_bekavac_identities_zero_defects",
@@ -54,10 +54,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 189,
+  "durationMs": 15,
   "computation": "muon-proton-gap-triangulation-and-radiative",
   "scriptFile": "muon_proton_gap_triangulation_and_radiative_probe.py",
-  "scriptHash": "3e5cca08c9bd",
+  "scriptHash": "f4845f01f674",
   "scriptCommitSha": "527134ca66461e5e83c449b143248071c1ae902d",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -68,7 +68,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -107,7 +107,7 @@
       "flint_prec_bits": 400,
       "max_flint_mpmath_diff": "1.47437519889e-110",
       "hvp_acb_integral_max_rad": "[2.3091734e-102 +/- 3.40e-110]",
-      "duration_ms": 5452
+      "duration_ms": 948
     },
     "sympy_stage_t2_verification": {
       "defects": {
@@ -438,6 +438,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: the radiative shifts use the CODATA muon-electron mass ratio and the PDG tau and charged-pion masses, one arm uses the PDG rho mass and width, and q_mu is solved from the CODATA mass ratio. The shifts are external estimates, not predictions from q_0 alone."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "comparison_boundary_experimental": {

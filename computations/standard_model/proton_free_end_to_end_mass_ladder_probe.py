@@ -22,6 +22,11 @@ single zero-proton-input global scorecard and Cal_q switch-preservation audit.
 
 All experimental benchmarks (CODATA 2022, PDG 2024, Buttazzo et al. 2013) reside strictly
 inside `comparison_boundary_experimental` (`"role": "experimental_comparison_target_only"`).
+
+Measured inputs: q_alpha and the two q_mu pins are solved from the CODATA fine-structure
+constant and muon-electron mass ratio, which are not CAL-1, CAL-2 or CAL-3. M_W uses the PDG
+M_Z, and the W7 row y_e uses the PDG M_Z and top mass and the Buttazzo et al. (2013)
+couplings. No pin is adopted here.
 """
 from __future__ import annotations
 
@@ -1240,6 +1245,12 @@ def main() -> int:
     if args.dry_run:
         print(f"DRY RUN OK — SymPy {sym_report['count']}/{sym_report['count']} exact, FLINT vs mpmath max rel diff = {max_rel_diff_str}")
     else:
+        wb.add_caveat(
+            "Measured inputs: q_alpha and the two q_mu pins are solved from the CODATA fine-structure "
+            "constant and muon-electron mass ratio, which are not CAL-1, CAL-2 or CAL-3. M_W uses the "
+            "PDG M_Z, and the W7 row y_e uses the PDG M_Z and top mass and the Buttazzo et al. (2013) "
+            "couplings. No pin is adopted here."
+        )
         out_path = wb.save({
             "q0Anchor": "comparison",
             "q0AnchorReason": (

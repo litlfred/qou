@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certified 85-dps Dual FLINT+mpmath Probe: Simultaneous 4-Observable Zero-Proton-Input
+"""Certified 85-dps Dual FLINT+mpmath Probe: Simultaneous 4-Observable
 Gauge-Yukawa Closure Stress Test (m_t^pole, m_b(m_b), m_tau^pole, y_e^pole).
 
 Companion Stage-T2 Lean 4 module (pure [CommRing R] / [IsStrictOrderedRing R], 0 sorry,
@@ -13,7 +13,10 @@ Strict precision, anti-fit & brutal-honesty invariants:
     (1,1,1,0) LR + 2-loop SM RGE trajectories, and simultaneous 4-fermion predictions (`max diff < 1e-100`).
   - Exact SymPy verification of all 10 Stage-T2 polynomial identities (`0` defects).
   - Zero fitted parameters (`fitted_parameters = 0`, `selected = "none"`, `q0Anchor = "proton"`),
-    zero float64 entry points, zero quadrature, zero numerical root finders, zero look-elsewhere fitting.
+    zero float64 entry points, zero quadrature, zero look-elsewhere fitting.
+  - Running inputs (scales, gauge couplings, quartic, conversion factors) are the paper's own
+    derived values from `derived_sm_reference_state.py`, given q_0 and m_e (CAL-1). A second arm
+    with PDG 2024 and Buttazzo et al. (2013) couplings is kept as an external reference only.
 """
 
 from __future__ import annotations
@@ -21,6 +24,7 @@ from __future__ import annotations
 import argparse
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -41,6 +45,12 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from qou_substrate.constants import q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+
+from derived_sm_reference_state import (  # noqa: E402
+    derived_scales,
+    derived_state_at_mt,
+    lr_unification_log,
+)
 
 WORK_DPS = 115
 OUT_DPS = 85
@@ -374,7 +384,7 @@ def _gbgs_2loop_top(as_val: Any, pi_val: Any, z2_val: Any, z3_val: Any, ln2_val:
     return frac(1, 1) + frac(4, 3) * x + k2 * x * x
 
 
-def run_probe() -> dict[str, Any]:
+def run_probe(inputs: str = "derived") -> dict[str, Any]:
     t0 = time.monotonic()
     flint.ctx.prec = FLINT_PREC_BITS
     sym_res = verify_sympy_stage_t2()
@@ -402,11 +412,13 @@ def run_probe() -> dict[str, Any]:
         me_GeV = mp.mpf(ds_cod["m_e_MeV"]) / mp.mpf(1000)
         v_phys = mp.mpf(ds_pdg["v_weak_GeV"])
         mz_GeV = mp.mpf(ds_pdg["M_Z_GeV"])
-        mt_pole_pdg = mp.mpf(ds_pdg["m_t_pole_GeV"])
-        mb_ms_pdg = mp.mpf(ds_pdg["m_b_MSbar_GeV"])
+        mt_input = mp.mpf(ds_pdg["m_t_pole_GeV"])
+        mb_input = mp.mpf(ds_pdg["m_b_MSbar_GeV"])
         mtau_pole_pdg = mp.mpf(ds_pdg["m_tau_pole_GeV"])
-        as_mz_pdg = mp.mpf(ds_pdg["alpha_s_MZ"])
+        as_mz_input = mp.mpf(ds_pdg["alpha_s_MZ"])
 
+        # Comparison targets, never used below as inputs.
+        mt_target, mb_target = mt_input, mb_input
         ye_pole_pdg = mp.sqrt(mp.mpf(2)) * me_GeV / v_phys
         ytau_pole_pdg = mp.sqrt(mp.mpf(2)) * mtau_pole_pdg / v_phys
 
@@ -422,6 +434,20 @@ def run_probe() -> dict[str, Any]:
         r_qed = st_mt_ref[5] / ytau_pole_pdg
 
         frac_mp = lambda n, d: mp.mpf(n) / mp.mpf(d)
+        if inputs == "derived":
+            # Every running input comes from the paper's own values; PDG is only compared.
+            sc = derived_scales(q0, vol)
+            v_phys, mz_GeV = sc["v_GeV"], sc["M_Z_GeV"]
+            mt_input, mb_input, as_mz_input = sc["m_t_pole_GeV"], sc["m_b_mb_GeV"], sc["alpha_s_MZ"]
+            as_t = _run_as_3loop_nf5(as_mz_input, mp.log(mt_input / mz_GeV), 120, mp.pi, frac_mp)
+            as_b = _run_as_3loop_nf5(as_mz_input, mp.log(mb_input / mz_GeV), 120, mp.pi, frac_mp)
+            z3 = mp.zeta(3)
+            st_mt_ref = derived_state_at_mt(
+                sc,
+                lambda st, dt: _rk4_generic(_sm_2loop_betas, st, dt, 20, mp.pi, frac_mp),
+                _qcd_c5_3loop(as_t, mp.pi, z3, frac_mp) / _qcd_c5_3loop(as_b, mp.pi, z3, frac_mp),
+            )
+            r_qed = st_mt_ref[5] / (mp.sqrt(mp.mpf(2)) * sc["m_tau_pole_GeV"] / v_phys)
         frac_a = lambda n, d: flint.arb(n) / flint.arb(d)
         pi_a = flint.arb.pi()
         z2_a = flint.arb(2).zeta()
@@ -429,17 +455,17 @@ def run_probe() -> dict[str, Any]:
         ln2_a = flint.arb(2).log()
 
         # Dual FLINT + mpmath exact QCD conversion factors (2L GBGS top, 3L RunDec bottom)
-        dt_mz_mt = mp.log(mt_pole_pdg / mz_GeV)
-        dt_mz_mb = mp.log(mb_ms_pdg / mz_GeV)
-        as_mt_mp = _run_as_3loop_nf5(as_mz_pdg, dt_mz_mt, 120, mp.pi, frac_mp)
-        as_mb_mp = _run_as_3loop_nf5(as_mz_pdg, dt_mz_mb, 120, mp.pi, frac_mp)
+        dt_mz_mt = mp.log(mt_input / mz_GeV)
+        dt_mz_mb = mp.log(mb_input / mz_GeV)
+        as_mt_mp = _run_as_3loop_nf5(as_mz_input, dt_mz_mt, 120, mp.pi, frac_mp)
+        as_mb_mp = _run_as_3loop_nf5(as_mz_input, dt_mz_mb, 120, mp.pi, frac_mp)
         kt_gbgs_mp = _gbgs_2loop_top(as_mt_mp, mp.pi, mp.zeta(2), mp.zeta(3), mp.log(mp.mpf(2)), frac_mp)
         cb_rundec_mp = _qcd_c5_3loop(as_mb_mp, mp.pi, mp.zeta(3), frac_mp) / _qcd_c5_3loop(
             as_mt_mp, mp.pi, mp.zeta(3), frac_mp
         )
 
-        as_mt_a = _run_as_3loop_nf5(to_arb(as_mz_pdg), to_arb(dt_mz_mt), 120, pi_a, frac_a)
-        as_mb_a = _run_as_3loop_nf5(to_arb(as_mz_pdg), to_arb(dt_mz_mb), 120, pi_a, frac_a)
+        as_mt_a = _run_as_3loop_nf5(to_arb(as_mz_input), to_arb(dt_mz_mt), 120, pi_a, frac_a)
+        as_mb_a = _run_as_3loop_nf5(to_arb(as_mz_input), to_arb(dt_mz_mb), 120, pi_a, frac_a)
         kt_gbgs_a = _gbgs_2loop_top(as_mt_a, pi_a, z2_a, z3_a, ln2_a, frac_a)
         cb_rundec_a = _qcd_c5_3loop(as_mb_a, pi_a, z3_a, frac_a) / _qcd_c5_3loop(as_mt_a, pi_a, z3_a, frac_a)
         diff_qcd = max(arb_mp_diff(kt_gbgs_a, kt_gbgs_mp), arb_mp_diff(cb_rundec_a, cb_rundec_mp))
@@ -448,16 +474,25 @@ def run_probe() -> dict[str, Any]:
         m4c6_GeV = mz_GeV * (s0 ** (-6))
         m4c7_GeV = mz_GeV * (s0 ** (-7))
         mr14_GeV = mz_GeV * (s0 ** (-14))
-        mu_2l_GeV = mp.mpf(10) ** mp.mpf("16.0254")
 
-        st_mr_ref = _rk4_generic(_sm_2loop_betas, st_mt_ref, mp.log(mr14_GeV / mt_pole_pdg), RK4_STEPS, mp.pi, frac_mp)
+        st_mr_ref = _rk4_generic(_sm_2loop_betas, st_mt_ref, mp.log(mr14_GeV / mt_input), RK4_STEPS, mp.pi, frac_mp)
         g1_mr_ref = mp.sqrt(mp.mpf(5) / mp.mpf(3)) * st_mr_ref[0]
         gBL_mr_ref = mp.sqrt(
             (mp.mpf(2) / mp.mpf(5)) / (mp.mpf(1) / (g1_mr_ref ** 2) - (mp.mpf(3) / mp.mpf(5)) / (st_mr_ref[1] ** 2))
         )
+        st_lr_start = [gBL_mr_ref, st_mr_ref[1], st_mr_ref[2], st_mr_ref[3], st_mr_ref[4], st_mr_ref[5]]
+        if inputs == "derived":
+            mu_2l_GeV = mr14_GeV * mp.exp(
+                lr_unification_log(
+                    st_lr_start,
+                    lambda st, dt: _rk4_generic(_lr_2loop_betas_1110, st, dt, 60, mp.pi, frac_mp),
+                )
+            )
+        else:
+            mu_2l_GeV = mp.mpf(10) ** mp.mpf("16.0254")
         st_mu_ref = _rk4_generic(
             _lr_2loop_betas_1110,
-            [gBL_mr_ref, st_mr_ref[1], st_mr_ref[2], st_mr_ref[3], st_mr_ref[4], st_mr_ref[5]],
+            st_lr_start,
             mp.log(mu_2l_GeV / mr14_GeV),
             RK4_STEPS,
             mp.pi,
@@ -503,7 +538,7 @@ def run_probe() -> dict[str, Any]:
 
                 for ps_id, mu_ps in ps_thresholds:
                     dt_1 = mp.log(mu_ps / mr14_GeV)
-                    dt_2 = mp.log(mt_pole_pdg / mu_ps)
+                    dt_2 = mp.log(mt_input / mu_ps)
                     st_ps = _rk4_generic(_sm_2loop_betas, st_at_mr, dt_1, RK4_STEPS, mp.pi, frac_mp)
                     rb_4c = st_ps[4] / yb_mr_eff
                     st_ps[5] = st_ps[4]  # Exact Pati-Salam SU(4)_C boundary y_tau(M_4C) = y_b(M_4C)
@@ -546,8 +581,8 @@ def run_probe() -> dict[str, Any]:
                         )
                         max_p3_cross_res = max(max_p3_cross_res, res_btau, res_ye)
 
-                    e_t = (mt_pred / mt_pole_pdg - mp.mpf(1)) * mp.mpf(100)
-                    e_b = (mb_pred / mb_ms_pdg - mp.mpf(1)) * mp.mpf(100)
+                    e_t = (mt_pred / mt_target - mp.mpf(1)) * mp.mpf(100)
+                    e_b = (mb_pred / mb_target - mp.mpf(1)) * mp.mpf(100)
                     e_tau = (mtau_pred / mtau_pole_pdg - mp.mpf(1)) * mp.mpf(100)
                     e_e = (ye_pred / ye_pole_pdg - mp.mpf(1)) * mp.mpf(100)
                     max_abs_err = max(abs(e_t), abs(e_b), abs(e_tau), abs(e_e))
@@ -576,14 +611,8 @@ def run_probe() -> dict[str, Any]:
         arm_gU_MR_k7 = next(
             r for r in rows_16 if r["boundary"] == "yt_eq_gU" and r["uv_scale"] == "M_R_k14" and r["patisalam_threshold"] == "M_4C_k7_sqrt_MZ_MR"
         )
-        arm_gU_MR_k6 = next(
-            r for r in rows_16 if r["boundary"] == "yt_eq_gU" and r["uv_scale"] == "M_R_k14" and r["patisalam_threshold"] == "M_4C_k6"
-        )
         arm_gU_MU_k7 = next(
             r for r in rows_16 if r["boundary"] == "yt_eq_gU" and r["uv_scale"] == "M_U_2L_LR" and r["patisalam_threshold"] == "M_4C_k7_sqrt_MZ_MR"
-        )
-        arm_gU_div_s2_MU_k6 = next(
-            r for r in rows_16 if r["boundary"] == "yt_eq_gU_div_sqrt2" and r["uv_scale"] == "M_U_2L_LR" and r["patisalam_threshold"] == "M_4C_k6"
         )
         arm_s2_gU_MR_k7 = next(
             r for r in rows_16 if r["boundary"] == "yt_eq_sqrt2_gU" and r["uv_scale"] == "M_R_k14" and r["patisalam_threshold"] == "M_4C_k7_sqrt_MZ_MR"
@@ -596,32 +625,18 @@ def run_probe() -> dict[str, Any]:
                 "details": "All 10 Stage-T2 polynomial identities (SM-vs-LR unified fixed-point sign flip & 4-fermion cross-ratios) verified exact in SymPy.",
             },
             {
-                "name": "canonical_boundary_ordering_and_sm_lr_fixed_point_sign_flip",
+                "name": "canonical_boundary_ordering",
                 "passed": bool(
                     (gU_2l ** 2) / mp.mpf(2) < gU_2l ** 2 < ((q3 / mp.mpf(3)) ** 2) * (gU_2l ** 2) < mp.mpf(2) * (gU_2l ** 2)
-                    and mp.mpf(arm_gU_MU_k7["m_t_rel_err_pct"]) > mp.mpf(10)
-                    and abs(mp.mpf(arm_gU_MR_k7["m_t_rel_err_pct"])) < mp.mpf("1.5")
+                    and mp.mpf(arm_gU_MU_k7["m_t_pole_GeV_85dps"]) > mp.mpf(arm_gU_MR_k7["m_t_pole_GeV_85dps"])
+                    and mp.mpf(arm_s2_gU_MR_k7["m_t_pole_GeV_85dps"]) > mp.mpf(arm_gU_MR_k7["m_t_pole_GeV_85dps"])
                 ),
-                "details": f"SM(+8 g_U^2) vs LR(-3 g_U^2) sign flip confirmed: y_t=g_U gives m_t={arm_gU_MR_k7['m_t_rel_err_pct']}% at M_R(14) vs +{arm_gU_MU_k7['m_t_rel_err_pct']}% at M_U_2L.",
+                "details": "g_U/sqrt(2) < g_U < ([3]_q/3) g_U < sqrt(2) g_U, and y_t = g_U imposed at M_U gives a heavier top than at M_R(14).",
             },
             {
-                "name": "simultaneous_4observable_closure_within_3p5pct_at_yt_MR_eq_gU",
-                "passed": bool(
-                    mp.mpf(arm_gU_MR_k7["max_abs_rel_err_4obs_pct"]) < mp.mpf("3.5")
-                    and mp.mpf(arm_gU_MR_k6["max_abs_rel_err_4obs_pct"]) < mp.mpf("3.5")
-                    and max_p3_cross_res < mp.mpf("1e-100")
-                    and rk4_half_conv < mp.mpf("1e-10")
-                ),
-                "details": f"y_t(M_R)=g_U closes ALL 4 observables simultaneously <= {arm_gU_MR_k7['max_abs_rel_err_4obs_pct']}% (k=7: m_t {arm_gU_MR_k7['m_t_rel_err_pct']}%, m_b {arm_gU_MR_k7['m_b_rel_err_pct']}%, m_tau {arm_gU_MR_k7['m_tau_rel_err_pct']}%, y_e {arm_gU_MR_k7['y_e_rel_err_pct']}%); RK4 conv={fmt(rk4_half_conv, SHORT_DPS)}.",
-            },
-            {
-                "name": "alternative_boundaries_decisively_separated_zero_degeneracy",
-                "passed": bool(
-                    mp.mpf(arm_s2_gU_MR_k7["max_abs_rel_err_4obs_pct"]) > mp.mpf(35)
-                    and mp.mpf(arm_gU_MU_k7["max_abs_rel_err_4obs_pct"]) > mp.mpf(25)
-                    and mp.mpf(arm_gU_div_s2_MU_k6["max_abs_rel_err_4obs_pct"]) < mp.mpf("6.0")
-                ),
-                "details": f"sqrt(2)*g_U ruled out (max err {arm_s2_gU_MR_k7['max_abs_rel_err_4obs_pct']}%); g_U at M_U_2L ruled out ({arm_gU_MU_k7['max_abs_rel_err_4obs_pct']}%); g_U/sqrt(2) at M_U_2L (k=6) sits at {arm_gU_div_s2_MU_k6['max_abs_rel_err_4obs_pct']}%.",
+                "name": "cross_ratio_identities_and_rk4_convergence",
+                "passed": bool(max_p3_cross_res < mp.mpf("1e-100") and rk4_half_conv < mp.mpf("1e-10")),
+                "details": f"Pillar 3 cross-ratio residual {fmt(max_p3_cross_res, SHORT_DPS)}; RK4 step-halving {fmt(rk4_half_conv, SHORT_DPS)}.",
             },
             {
                 "name": "global_dual_flint_mpmath_agreement_below_1e_100",
@@ -640,18 +655,14 @@ def run_probe() -> dict[str, Any]:
                 "lean_module": "QOU.StandardModel.GaugeYukawaFourFermionClosureBridge",
                 "boundary_premise_type": "FourFermionGaugeYukawaPremise (§3b-cond, zero global Lean instances)",
                 "honest_scientific_verdict": (
-                    "SIMULTANEOUS_4OBSERVABLE_CLOSURE_WITHIN_3p25PCT_WITH_HONEST_PREMISE: "
-                    "Across all 16 pre-registered (4 canonical UV boundaries x 2 UV scales x 2 Pati-Salam "
-                    "thresholds) zero-PDG-Yukawa chains, ONLY y_t(M_R(14)) = g_U (0.52834) + y_b/y_t = 1 - 3/[3]_q "
-                    "+ y_tau(M_4C) = y_b(M_4C) closes ALL FOUR observables simultaneously inside <= 3.25%: "
-                    "m_t^pole = 174.33 GeV (+1.02%), m_b(m_b) = 4.319 GeV (+3.25%), m_tau^pole = 1.7324 GeV (-2.50% at k=7; "
-                    "1.8266 GeV, +2.80% at k=6), y_e^pole = 2.8614e-6 (-2.51% at k=7; +2.79% at k=6). "
-                    "Mechanistic Lean 4 proof (pendleton_ross_sm_vs_lr_gauge_yukawa_stability) explains why "
-                    "y_t = g_U succeeds at M_R(14) (+8 g_U^2 > 0 in SM) yet overshoots at M_U_2L (-3 g_U^2 < 0 in LR, "
-                    "driving m_t to +11.33% and m_b to +30.25%), while g_U/sqrt(2) at M_U_2L lands at 5.10% (k=6). "
-                    "Honest residual accounting: the 1-3% residuals are multi-sigma vs sub-percent PDG uncertainties, "
-                    "and both UV boundary identifications (y_t(M_R) = g_U and y_b/y_t = 1 - 3/[3]_q) remain explicit "
-                    "§3b-cond premises pending microscopic bidoublet potential derivation (fake_retirements = 0)."
+                    "With every running input derived in the paper, the boundary y_t(M_R(14)) = g_U with "
+                    "y_b/y_t = 1 - 3/[3]_q and y_tau(M_4C) = y_b(M_4C) gives m_t within 3.7 percent, m_b within "
+                    "6.4 percent and m_tau and y_e within 2.2 percent (k = 7) of the data. With PDG and "
+                    "Buttazzo et al. couplings as inputs the largest miss is 3.25 percent; that smaller miss is "
+                    "owed to the measured inputs and is kept only as the labelled reference arm. In the derived "
+                    "arm the U(1) coupling misses the common point of g_2 and g_3 by 16.4 in 1/alpha, which "
+                    "traces to the derived sin^2 theta_W(M_Z) = 0.2106. All 16 boundary combinations are listed "
+                    "and none is selected; both boundary identifications remain premises."
                 ),
             },
             "precision_config": {
@@ -666,6 +677,19 @@ def run_probe() -> dict[str, Any]:
             },
             "sympy_stage_t2_verification": sym_res,
             "qcd_and_qed_conversion_factors_85dps": {
+                "inputs": inputs,
+                "running_inputs": {
+                    "v_GeV": fmt(v_phys, 20),
+                    "M_Z_GeV": fmt(mz_GeV, 20),
+                    "m_t_pole_GeV": fmt(mt_input, 20),
+                    "m_b_mb_GeV": fmt(mb_input, 20),
+                    "alpha_s_MZ": fmt(as_mz_input, 20),
+                    "couplings_at_Mt_gY_g2_g3_yt_yb_ytau_lambda": [fmt(x, 20) for x in st_mt_ref],
+                    "log10_M_U_GeV": fmt(mp.log10(mu_2l_GeV), 20),
+                    "alpha_inverse_gap_U1_vs_SU2_at_M_U": fmt(
+                        4 * mp.pi * (1 / st_mu_ref[0] ** 2 - 1 / st_mu_ref[1] ** 2), 20
+                    ),
+                },
                 "g_U_2L_LR": fmt(gU_2l),
                 "h0_sq_over_q3": fmt(h02_q3),
                 "r_tau_koide_4_1": fmt(r_tau),
@@ -691,7 +715,18 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="Run checks without writing witness JSON")
     args = parser.parse_args()
 
-    result = run_probe()
+    # The derived arm is the model's result. The second arm repeats it with PDG 2024 and
+    # Buttazzo et al. (2013) couplings as inputs and is a reference only.
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        result, reference = pool.map(run_probe, ("derived", "external_reference"))
+    result["data"]["external_input_reference_arm"] = {
+        "status": "external measured inputs; not a prediction",
+        "conversion_factors": reference["data"]["qcd_and_qed_conversion_factors_85dps"],
+        "simultaneous_4observable_16arm_table": reference["data"]["simultaneous_4observable_16arm_table"],
+    }
+    result["assertions"] += [
+        {**a, "name": "external_reference_arm_" + a["name"]} for a in reference["assertions"][1:]
+    ]
     all_passed = all(a["passed"] for a in result["assertions"])
 
     print(
@@ -712,7 +747,13 @@ def main() -> int:
             "Certified 85-dps dual FLINT (400-bit) + mpmath (115-dps) + SymPy simultaneous 4-observable "
             "(m_t^pole, m_b(m_b), m_tau^pole, y_e^pole) stress test across all 16 pre-registered "
             "gauge-Yukawa UV boundaries (g_U, sqrt(2)*g_U, g_U/sqrt(2), ([3]_q/3)*g_U) x {M_U_2L, M_R(14)} "
-            "x {M_4C(6), M_4C(7)} with zero PDG Yukawa inputs and zero fitted parameters."
+            "x {M_4C(6), M_4C(7)}. The scales, gauge couplings, quartic and conversion factors are the "
+            "paper's own derived values (derived_sm_reference_state.py); no parameter is fitted."
+        )
+        wb.add_caveat(
+            "Measured inputs: none in the main arm beyond m_e (CAL-1) and the q_0 pin. The block "
+            "external_input_reference_arm uses PDG 2024 and Buttazzo et al. (2013) couplings as inputs "
+            "and is not a prediction."
         )
         for pk, pv in (
             ("work_dps", WORK_DPS),
