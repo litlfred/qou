@@ -158,6 +158,49 @@ theorem local_stokes_lift_forces_positive_dimR {R : Type*} [CommRing R] [LinearO
   · exact absurd hlift (pureIsoclinic_local_stokes_cannot_liftR A B D Csa coeff v h0 hsa)
   · exact hpos
 
+/-! ### Part 5 — the OPEN successor: `E` from the GLOBAL Birkhoff matrix (§3b, no instance). -/
+
+/-- **§3b dependent conjecture — the amplitude `E` is supplied by the GLOBAL Birkhoff
+    connection matrix, not by local Stokes data.**
+
+    `@conjecture: dependent` (its content depends on the open construction of the global
+    `0↔∞` q-monodromy / Birkhoff connection matrix of the carrier module — theta-valued,
+    un-started; #4790's successor W2 and
+    `docs/audits/2026-08-01-branch-selection-birkhoff-connection-matrix.md`).
+
+    Distinct from `A3AntiSelfAdjointLift.DerivedAmplitudeGivesLift` (which names the DM
+    q-cubic prolongation symbol): this carrier records the WALL's positive branch — a
+    **multi-slope** carrier whose local Stokes moduli is nonempty (necessary, by
+    `local_stokes_lift_forces_positive_dim`), with the amplitude pinned by the **global**
+    Birkhoff datum rather than any local Stokes constant.
+
+    **Content-bearing, not self-assuming.**  `multislope` carries the RSZ necessary
+    condition (`1 ≤ dim`, an INPUT the geometry must satisfy); `birkhoff_pins` is the forced
+    `E ≠ 0` (tied to the lift by `amplitude_nonzero`); `gives_lift` carries the physical
+    lift as a hypothesis.  **No instance is supplied**: building the theta-valued Birkhoff
+    matrix and reading `E` off it is the open successor; discharging this by *choosing* `E`
+    to hit `κ` (`stokesAmplitude_surjective_of_dim_pos` / `amplitude_surjective`) is the
+    forbidden fit and is not done.
+
+    **Base ring (Carl's card, Dec 26).**  Stated over a strictly ordered commutative ring
+    with the ring forms (`evenFaceCorrectionR`, `crossTermR`); over a field this is a
+    STRONGER conjecture than the old field statement, which is recovered exactly by
+    `globalBirkhoffSuppliesAmplitude_iff_fieldForm`. -/
+class GlobalBirkhoffSuppliesAmplitude {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (A B D Csa E κ : R) : Prop where
+  /-- The carrier module has ≥ 2 distinct Newton slopes: its local isoformal moduli is
+      nonempty (`1 ≤ dim`).  Necessary for any local Stokes freedom
+      (`local_stokes_lift_forces_positive_dim`); it is precisely what C1's pure-isoclinic
+      `∞` (`rszIsoformalDim_one = 0`) fails to have. -/
+  multislope : ∃ (k : ℕ) (r μ : Fin k → ℤ), 1 ≤ (rszIsoformalDim k r μ).toNat
+  /-- The amplitude `E` — pinned by the GLOBAL Birkhoff connection matrix, not any local
+      Stokes constant — breaks graded self-adjointness (`E ≠ 0`; forced by the strict lift
+      via `amplitude_nonzero`). -/
+  birkhoff_pins : E ≠ 0
+  /-- and it drives the even-face correction to the physical lift `κ > 1` (unreachable by the
+      self-adjoint branching Schur complement, `A3OffBlockDerivation.magnitudeFactor_le_one`). -/
+  gives_lift : evenFaceCorrectionR A (crossTermR B (Csa + E) D) = κ ∧ 1 < κ
+
 section FieldForm
 
 /-! Field forms of Parts 2–3, corollaries of the ring forms through `crossTerm_eq_R` and
@@ -197,6 +240,18 @@ theorem local_stokes_lift_forces_positive_dim [LinearOrder R] [IsStrictOrderedRi
   rw [crossTerm_eq_R, evenFaceCorrection_eq_R] at hsa hlift
   exact local_stokes_lift_forces_positive_dimR A B D Csa coeff v hsa hlift
 
+
+/-- **Field form of `GlobalBirkhoffSuppliesAmplitude`**: over an ordered field the ring-form
+    conjecture is exactly the original field statement. -/
+theorem globalBirkhoffSuppliesAmplitude_iff_fieldForm [LinearOrder R] [IsStrictOrderedRing R]
+    (A B D Csa E κ : R) :
+    GlobalBirkhoffSuppliesAmplitude A B D Csa E κ ↔
+      ((∃ (k : ℕ) (r μ : Fin k → ℤ), 1 ≤ (rszIsoformalDim k r μ).toNat) ∧ E ≠ 0 ∧
+        (evenFaceCorrection A (crossTerm B (Csa + E) D) = κ ∧ 1 < κ)) := by
+  rw [crossTerm_eq_R, evenFaceCorrection_eq_R]
+  exact ⟨fun h => ⟨h.multislope, h.birkhoff_pins, h.gives_lift⟩,
+    fun h => ⟨h.1, h.2.1, h.2.2⟩⟩
+
 end FieldForm
 
 /-! ### Part 4 — even in the multi-slope branch, local data does NOT pin `E`. -/
@@ -214,43 +269,6 @@ theorem stokesAmplitude_surjective_of_dim_pos {R : Type*} [CommRing R] {d : ℕ}
   rw [Finset.sum_ite_eq' Finset.univ (⟨0, hd⟩ : Fin d) (fun _ => t)]
   simp
 
-/-! ### Part 5 — the OPEN successor: `E` from the GLOBAL Birkhoff matrix (§3b, no instance). -/
-
-/-- **§3b dependent conjecture — the amplitude `E` is supplied by the GLOBAL Birkhoff
-    connection matrix, not by local Stokes data.**
-
-    `@conjecture: dependent` (its content depends on the open construction of the global
-    `0↔∞` q-monodromy / Birkhoff connection matrix of the carrier module — theta-valued,
-    un-started; #4790's successor W2 and
-    `docs/audits/2026-08-01-branch-selection-birkhoff-connection-matrix.md`).
-
-    Distinct from `A3AntiSelfAdjointLift.DerivedAmplitudeGivesLift` (which names the DM
-    q-cubic prolongation symbol): this carrier records the WALL's positive branch — a
-    **multi-slope** carrier whose local Stokes moduli is nonempty (necessary, by
-    `local_stokes_lift_forces_positive_dim`), with the amplitude pinned by the **global**
-    Birkhoff datum rather than any local Stokes constant.
-
-    **Content-bearing, not self-assuming.**  `multislope` carries the RSZ necessary
-    condition (`1 ≤ dim`, an INPUT the geometry must satisfy); `birkhoff_pins` is the forced
-    `E ≠ 0` (tied to the lift by `amplitude_nonzero`); `gives_lift` carries the physical
-    lift as a hypothesis.  **No instance is supplied**: building the theta-valued Birkhoff
-    matrix and reading `E` off it is the open successor; discharging this by *choosing* `E`
-    to hit `κ` (`stokesAmplitude_surjective_of_dim_pos` / `amplitude_surjective`) is the
-    forbidden fit and is not done. -/
-class GlobalBirkhoffSuppliesAmplitude {R : Type*} [Field R] [LinearOrder R]
-    [IsStrictOrderedRing R] (A B D Csa E κ : R) : Prop where
-  /-- The carrier module has ≥ 2 distinct Newton slopes: its local isoformal moduli is
-      nonempty (`1 ≤ dim`).  Necessary for any local Stokes freedom
-      (`local_stokes_lift_forces_positive_dim`); it is precisely what C1's pure-isoclinic
-      `∞` (`rszIsoformalDim_one = 0`) fails to have. -/
-  multislope : ∃ (k : ℕ) (r μ : Fin k → ℤ), 1 ≤ (rszIsoformalDim k r μ).toNat
-  /-- The amplitude `E` — pinned by the GLOBAL Birkhoff connection matrix, not any local
-      Stokes constant — breaks graded self-adjointness (`E ≠ 0`; forced by the strict lift
-      via `amplitude_nonzero`). -/
-  birkhoff_pins : E ≠ 0
-  /-- and it drives the even-face correction to the physical lift `κ > 1` (unreachable by the
-      self-adjoint branching Schur complement, `A3OffBlockDerivation.magnitudeFactor_le_one`). -/
-  gives_lift : evenFaceCorrection A (crossTerm B (Csa + E) D) = κ ∧ 1 < κ
 
 /-- Linearity of `stokesAmplitude d coeff` in the coordinate vector `v`:
 `stokesAmplitude d coeff (v + w) = stokesAmplitude d coeff v + stokesAmplitude d coeff w`. -/
