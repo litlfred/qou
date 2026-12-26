@@ -1,0 +1,61 @@
+{
+  "computation": "beta-species-pairing",
+  "scriptFile": "beta_species_pairing_probe.py",
+  "preregistration": "computations/probes/beta_species_pairing/PREREGISTRATION.md",
+  "producer": "computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py",
+  "arm": "arm_4_combined_ln_shared_hf_pauli_y1",
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "w_tet_MeV": "3.3930589042201713083678090247",
+  "readings": {
+    "baseline": {
+      "qbeta_1009_median_pct": "11.9825238564",
+      "qbeta_1009_rms_MeV": "1.11973274784",
+      "mean_resid_oddZ_parent_A_ge_40_MeV": "-0.452147597962",
+      "mean_resid_evenZ_parent_A_ge_40_MeV": "0.0790069767917",
+      "proton_staggering_gap_MeV": "-0.531154574754",
+      "binding_2548_median_pct": "0.557105062061",
+      "n_transitions": 1009
+    },
+    "R1_seniority": {
+      "qbeta_1009_median_pct": "13.9767875898",
+      "qbeta_1009_rms_MeV": "1.19420391452",
+      "mean_resid_oddZ_parent_A_ge_40_MeV": "-0.56622828409",
+      "mean_resid_evenZ_parent_A_ge_40_MeV": "0.225235390945",
+      "proton_staggering_gap_MeV": "-0.791463675036",
+      "binding_2548_median_pct": "0.557752431043",
+      "n_transitions": 1009
+    },
+    "R2_madland_nix": {
+      "qbeta_1009_median_pct": "12.050704605",
+      "qbeta_1009_rms_MeV": "1.09249495887",
+      "mean_resid_oddZ_parent_A_ge_40_MeV": "-0.387539957283",
+      "mean_resid_evenZ_parent_A_ge_40_MeV": "-0.00180145197603",
+      "proton_staggering_gap_MeV": "-0.385738505307",
+      "binding_2548_median_pct": "0.559070232227",
+      "n_transitions": 1009
+    }
+  },
+  "verdicts": {
+    "R1_seniority": {
+      "gap_shrinks": false,
+      "binding_median_not_worse": false,
+      "passes": false
+    },
+    "R2_madland_nix": {
+      "gap_shrinks": true,
+      "binding_median_not_worse": false,
+      "passes": false
+    }
+  },
+  "prediction_matched": {
+    "R1_seniority": true,
+    "R2_madland_nix": false
+  },
+  "scope": "a: tests these two readings on the production arm only; not a statement about pairing in general",
+  "engine": "python",
+  "computedAt": "2026-12-26T12:11:52.767635+00:00",
+  "scriptHash": "7c0c6d3a3efa",
+  "commitSha": "400f61811f7b3125d108157d9e532d9be33b2548"
+}

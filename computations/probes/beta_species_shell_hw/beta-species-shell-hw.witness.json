@@ -1,0 +1,65 @@
+{
+  "computation": "beta-species-shell-hw",
+  "scriptFile": "beta_species_shell_hw_probe.py",
+  "preregistration": "computations/probes/beta_species_shell_hw/PREREGISTRATION.md",
+  "producer": "computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py",
+  "arm": "arm_4_combined_ln_shared_hf_pauli_y1",
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "readings": {
+    "baseline": {
+      "qbeta_1009_median_pct": "11.9825238564",
+      "qbeta_1009_rms_MeV": "1.11973274784",
+      "proton_magic_mean_abs_resid_MeV": "1.62560871763",
+      "n_proton_magic": 111,
+      "neutron_magic_mean_abs_resid_MeV": "1.20020495652",
+      "n_neutron_magic": 80,
+      "binding_2548_median_pct": "0.557105062061",
+      "n_transitions": 1009
+    },
+    "S1": {
+      "qbeta_1009_median_pct": "12.3242578719",
+      "qbeta_1009_rms_MeV": "1.12861569243",
+      "proton_magic_mean_abs_resid_MeV": "1.68370423464",
+      "n_proton_magic": 111,
+      "neutron_magic_mean_abs_resid_MeV": "1.20389750735",
+      "n_neutron_magic": 80,
+      "binding_2548_median_pct": "0.560351985287",
+      "n_transitions": 1009
+    },
+    "S2": {
+      "qbeta_1009_median_pct": "12.4295617033",
+      "qbeta_1009_rms_MeV": "1.14104855027",
+      "proton_magic_mean_abs_resid_MeV": "1.74713976254",
+      "n_proton_magic": 111,
+      "neutron_magic_mean_abs_resid_MeV": "1.21464607552",
+      "n_neutron_magic": 80,
+      "binding_2548_median_pct": "0.562699960713",
+      "n_transitions": 1009
+    }
+  },
+  "verdicts": {
+    "S1": {
+      "q_median_lower": false,
+      "proton_magic_lower": false,
+      "binding_median_not_worse": false,
+      "passes": false
+    },
+    "S2": {
+      "q_median_lower": false,
+      "proton_magic_lower": false,
+      "binding_median_not_worse": false,
+      "passes": false
+    }
+  },
+  "prediction_matched": {
+    "S1": true,
+    "S2": true
+  },
+  "scope": "a: tests these two species scalings of the production shell table only",
+  "engine": "python",
+  "computedAt": "2026-12-26T12:36:25.191867+00:00",
+  "scriptHash": "c5c89776a1a4",
+  "commitSha": "2706b12da73d4d9f4f148ab1f4ae2634c79b8628"
+}
