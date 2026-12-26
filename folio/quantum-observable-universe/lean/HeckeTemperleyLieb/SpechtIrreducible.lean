@@ -228,14 +228,13 @@ basis.) -/
 
 /-- The form-orthogonal complement `(S^μ)ᗮ` of the Specht module inside `M^μ`. -/
 noncomputable def spechtPerp (μ : YoungDiagram) : Submodule k (Mtab (k := k) μ) :=
-  Submodule.orthogonalBilin (SpechtSubmodule (k := k) μ) (bilinM (k := k) μ)
+  Submodule.orthogonalBilin (bilinM (k := k) μ) (SpechtSubmodule (k := k) μ)
 
 theorem mem_spechtPerp_iff (μ : YoungDiagram) (x : Mtab (k := k) μ) :
     x ∈ spechtPerp (k := k) μ ↔
       ∀ y ∈ SpechtSubmodule (k := k) μ, bilinM (k := k) μ y x = 0 := by
   unfold spechtPerp
   rw [Submodule.mem_orthogonalBilin_iff]
-  rfl
 
 /-! ## 3.5. The column antisymmetrizer `κ_t` (sorry-free)
 
@@ -419,7 +418,7 @@ theorem kap_of_mem_line_clash (μ : YoungDiagram) (t s : Tableau μ)
       · rw [Equiv.swap_apply_of_ne_of_ne hla hlb]
   -- `τ` fixes the tabloid `{s}` (it stabilizes the row pattern of `s`).
   have hτrow : Tabloid.mk (τ • s) = Tabloid.mk s := by
-    rw [Tabloid.mk, Tabloid.mk, Quotient.eq, rowEquiv_iff]
+    erw [Tabloid.mk, Tabloid.mk, Quotient.eq, rowEquiv_iff]
     funext l
     show rowPattern (τ • s) l = rowPattern s l
     rw [rowPattern_smul]
@@ -684,7 +683,7 @@ theorem noclash_match_exists {μ : YoungDiagram} (t s : Tableau μ)
     rw [Equiv.symm_symm]
     exact hP1 l
   · -- `{ρ.symm • s} = {t}`: `ρ` matches `s`-rows to `t`-rows (P2).
-    rw [Tabloid.mk, Tabloid.mk, Quotient.eq, rowEquiv_iff]
+    erw [Tabloid.mk, Tabloid.mk, Quotient.eq, rowEquiv_iff]
     funext l
     show rowPattern (ρ.symm • s) l = rowPattern t l
     rw [rowPattern_smul]
@@ -957,7 +956,7 @@ theorem bilinM_polytabloid_self {k : Type} [CommRing k] (μ : YoungDiagram)
     intro π σ
     constructor
     · intro heq
-      rw [Tabloid.mk, Tabloid.mk, Quotient.eq, rowEquiv_iff,
+      erw [Tabloid.mk, Tabloid.mk, Quotient.eq, rowEquiv_iff,
           rowPattern_smul, rowPattern_smul] at heq
       have hrow : (σ : Equiv.Perm (Fin (nOf μ)))⁻¹ * (π : Equiv.Perm (Fin (nOf μ)))
           ∈ rowStab t := by

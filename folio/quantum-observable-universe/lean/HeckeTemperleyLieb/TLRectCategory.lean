@@ -267,7 +267,7 @@ theorem toEnd_comp_cupH (m : ℕ) (x : TLFin K δ m) :
     change (r • 𝟙 (obj δ (m + 1))) ≫ cupH (m + 1) = cupH (m + 1) ≫ (r • 𝟙 (obj δ (m + 3)))
     rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, Category.comp_id]
   | add y z _ _ hy hz =>
-    rw [map_add, map_add, map_add, Preadditive.add_comp, Preadditive.comp_add, hy, hz]
+    erw [map_add, map_add, map_add, Preadditive.add_comp, Preadditive.comp_add, hy, hz]
   | mul y z _ _ hy hz =>
     rw [toEnd_mul, map_mul (incl2 m), toEnd_mul, Category.assoc, hy, ← Category.assoc, hz,
       Category.assoc]
@@ -286,7 +286,7 @@ theorem toEnd_comp_capH (m : ℕ) (x : TLFin K δ m) :
     change (r • 𝟙 (obj δ (m + 3))) ≫ capH (m + 1) = capH (m + 1) ≫ (r • 𝟙 (obj δ (m + 1)))
     rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, Category.comp_id]
   | add y z _ _ hy hz =>
-    rw [map_add, map_add, map_add, Preadditive.add_comp, Preadditive.comp_add, hy, hz]
+    erw [map_add, map_add, map_add, Preadditive.add_comp, Preadditive.comp_add, hy, hz]
   | mul y z _ _ hy hz =>
     rw [map_mul (incl2 m), toEnd_mul, toEnd_mul, Category.assoc, hy, ← Category.assoc, hz,
       Category.assoc]

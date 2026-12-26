@@ -485,7 +485,7 @@ theorem descend {N a b : ℕ} (ha : a ≤ N) (hb : b ≤ N) :
 /-- **The legs are faithful.** -/
 instance leg_faithful (N : ℕ) : (leg T hε N).Faithful where
   map_injective {X Y} {f g} h := by
-    rw [leg_map, leg_map, mk_eq_iff] at h
+    erw [leg_map, leg_map, mk_eq_iff] at h
     obtain ⟨M0, hM⟩ := h
     exact lhom_ext (ext_inj T hε M0 (hM (N + 2 * M0) (by omega)))
 
@@ -496,7 +496,7 @@ instance leg_full (N : ℕ) : (leg T hε N).Full where
     obtain ⟨N0, hs⟩ := compat_of_mem s
     obtain ⟨φ, hφ, hφs⟩ := descend T hε X.le Y.le N0 _ (hs (N + 2 * N0) (by omega)).1
     refine ⟨lmk φ hφ, ?_⟩
-    rw [leg_map, mk_eq_iff]
+    erw [leg_map, mk_eq_iff]
     refine ⟨N + 2 * N0, agree T hε (fun M hM => ext_compat T hε φ M (by omega))
       (fun M hM => (hs M (by omega)).2) hφs ?_⟩
     show ext T hε N φ (N + 2 * N0 + 1) = s.1 (N + 2 * N0 + 1)
@@ -514,8 +514,9 @@ noncomputable def stabL (N : ℕ) : LObj T hε N ⥤ LObj T hε (N + 1 + 1) wher
 /-- **The legs form a cocone**: adding two strands and then gluing is gluing. -/
 theorem stabL_comp_leg (N : ℕ) : stabL T hε N ⋙ leg T hε (N + 1 + 1) = leg T hε N := by
   refine CategoryTheory.Functor.ext (fun X => rfl) (fun X Y f => ?_)
-  simp only [eqToHom_refl, Category.id_comp, Category.comp_id, Functor.comp_map]
-  rw [leg_map, leg_map, mk_eq_iff]
+  simp only [eqToHom_refl, Functor.comp_map]
+  erw [Category.id_comp, Category.comp_id]
+  erw [leg_map, leg_map, mk_eq_iff]
   refine ⟨N + 1 + 1, agree T hε (ext_compat T hε _)
     (fun M hM => ext_compat T hε _ M (by omega)) ?_ ?_⟩
   · show ext T hε (N + 1 + 1) (capQ T hε N (lval f)) (N + 1 + 1) = ext T hε N (lval f) (N + 1 + 1)
@@ -546,11 +547,11 @@ noncomputable def toEndL (a : ℕ) : Q T a →ₗ[K] End (GObj.mk a : GObj T hε
   toFun := toEnd T hε a
   map_add' x y := by
     show (⟪_⟫ : GHom T hε a a) = (⟪_⟫ : GHom T hε a a) + ⟪_⟫
-    rw [← Submodule.Quotient.mk_add, mk_eq_iff]
+    erw [← Submodule.Quotient.mk_add, mk_eq_iff]
     exact ⟨a, ext_add_ev T hε x y⟩
   map_smul' c x := by
     show (⟪_⟫ : GHom T hε a a) = c • (⟪_⟫ : GHom T hε a a)
-    rw [← Submodule.Quotient.mk_smul, mk_eq_iff]
+    erw [← Submodule.Quotient.mk_smul, mk_eq_iff]
     exact ⟨a, ext_smul_ev T hε c x⟩
 
 variable (T hε) in
@@ -806,9 +807,9 @@ theorem desc_unique (G : GObj T hε ⥤ D) [G.Additive] (hobj : ∀ X, G.obj X =
     let Y' : LObj T hε (X.a + 2 * Y.a) := ⟨Y.a, by omega, by omega⟩
     obtain ⟨f, hf⟩ := (leg T hε (X.a + 2 * Y.a)).map_surjective (X := X') (Y := Y')
       (show GHom T hε X.a Y.a from φ)
-    have e : G.map φ = G.map ((leg T hε (X.a + 2 * Y.a)).map f) := by rw [hf]
-    have e' : (desc C).map φ = (desc C).map ((leg T hε (X.a + 2 * Y.a)).map f) := by rw [hf]
-    rw [e, e', hmap, desc_leg]
+    have e : G.map φ = G.map ((leg T hε (X.a + 2 * Y.a)).map f) := by rw [hf]; rfl
+    have e' : (desc C).map φ = (desc C).map ((leg T hε (X.a + 2 * Y.a)).map f) := by rw [hf]; rfl
+    rw [e, e', hmap, desc_leg]; rfl
   · rw [hom_eq_zero_of_parity h φ, G.map_zero, (desc C).map_zero, Limits.zero_comp,
       Limits.comp_zero]
 
