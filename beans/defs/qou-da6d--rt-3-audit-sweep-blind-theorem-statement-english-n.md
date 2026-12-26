@@ -132,3 +132,4 @@ Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/r
 - 2026-12-26 pass 50 done (proof-sketches thread): 20 blocks added after pass 47 (--unaudited). Lean G19 W1 (P20 gm-formal-group-law rfl witness). Set aside: P09 strand count, P13 exists_perfect is a theorem. Open: P18 cup/cap 'duality maps' fail snake? PR #19600.
 - 2026-12-26 pass 51 claimed (proof-sketches thread). Renumber fix for 48/49 is PR #19601.
 - 2026-12-26 pass 51 done: G17 T1 W2 (P20 conductor-seven T; P02, P05 W). Set aside P06 (IsDomain kept), P19 (23 derived). PR #19603.
+- 2026-12-26 pass 52 claimed (proof-sketches thread). 19600, 19601 merged.
