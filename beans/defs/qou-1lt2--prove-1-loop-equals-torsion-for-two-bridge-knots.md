@@ -58,3 +58,12 @@ Claimed by thread "Complete the surreals appendix results" (2026-12-23 06:4xZ, A
 (`OneLoopTorsion.exists_oneLoop_twoThree`) and the 0–2 move (`OneLoopTorsion.exists_oneLoop_zeroTwo`), over any
 commutative ring, up to the sign. The owner card to open the pull request is open. Still cited for
 Garoufalidis–Yoon Theorem 1.1: these moves connect all essential triangulations (Kalelkar–Schleimer–Segerman).
+
+2026-12-26 (later): branch `claude/project-thread-dj3ne9`, head fa5dbb4926 (main merged in). The moves are now proved
+for ideal triangulations given by their face pairings, over any commutative ring: 2–3 (`IsTwoThree`), 0–2
+(`IsZeroTwo`), new numberings (`IsRelabel`), with every closed curve carried through a move in the forward direction.
+Any chain of moves in either direction keeps the 1-loop invariant (`CuspedSolution.hasOneLoop_iff_of_eqvGen`,
+`CuspedSolution.exists_oneLoop_eq`, files `BraidKnotOctonion/Topology/OneLoop/Triangulation*`, `TwoThree*`, `ZeroTwo*`).
+In a chain the curves at the two ends of each move are part of the hypothesis. Example: figure-eight knot, two to four
+tetrahedra. Still cited for Theorem 1.1: the moves connect all essential triangulations (Kalelkar–Schleimer–Segerman,
+arXiv 2405.03539), and that an essential triangulation exists. The owner card to open the pull request is open.
