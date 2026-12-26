@@ -321,52 +321,41 @@ end PhaseSpaceCanonicalLegendre
 
 section WorldlineLegendreMassEnergy
 
-/-- Spatial weight `α_space(q) = q⁻¹` in `𝒟_∇ = q⁻¹ ∇ + (1 - q⁻¹) ι_ξ∇`. -/
-def diracSpaceWeight {K : Type*} [Field K] (q : K) : K := q⁻¹
+/-- Spatial weight `α_space(q) = q⁻¹` in `𝒟_∇ = q⁻¹ ∇ + (1 - q⁻¹) ι_ξ∇`
+(`q⁻¹` is `Ring.inverse q`; over a field this is the usual inverse). -/
+noncomputable def diracSpaceWeight {K : Type*} [CommRing K] (q : K) : K := Ring.inverse q
 
 /-- Temporal (Reeb) weight `α_time(q) = 1 - q⁻¹ = ħ_q` in `𝒟_∇ = q⁻¹ ∇ + (1 - q⁻¹) ι_ξ∇`. -/
-def diracTimeWeight {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
+noncomputable def diracTimeWeight {K : Type*} [CommRing K] (q : K) : K :=
+  QStep.stepBwd (Ring.inverse q)
 
 /-- Causal-cone / Lieb–Robinson lightcone speed `c_q = 1 / (q - 1)`. -/
-def lightconeSpeed {K : Type*} [Field K] (q : K) : K := 1 / (q - 1)
+noncomputable def lightconeSpeed {K : Type*} [CommRing K] (q : K) : K := Ring.inverse (q - 1)
 
-/-- **Dirac Causal-Cone Speed Theorem (`α_space / α_time = c_q`):**
-Over any field `K` (`q ≠ 0`, `q ≠ 1`), the ratio of spatial to Reeb weights in `CategoricalDiracOperator`
-equals `1 / (q - 1) = lightconeSpeed q`. -/
-theorem dirac_lightcone_speed_eq_cq {K : Type*} [Field K] {q : K}
-    (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
-    diracSpaceWeight q / diracTimeWeight q = lightconeSpeed q := by
-  have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  have htime : 1 - q⁻¹ ≠ 0 := by
-    intro h
-    have hqinv : q⁻¹ = 1 := by linear_combination -h
-    exact hq1 (inv_eq_one.mp hqinv)
-  have e := mul_inv_cancel₀ hq0
-  have es := mul_inv_cancel₀ hsub
-  have et := mul_inv_cancel₀ htime
-  unfold diracSpaceWeight diracTimeWeight lightconeSpeed
-  simp only [QStep.stepBwd, div_eq_mul_inv, one_mul]
-  generalize (1 - q⁻¹)⁻¹ = T at *
-  generalize (q - 1)⁻¹ = C at *
-  linear_combination T * C * e - q⁻¹ * T * es + C * et
-
-/-- Direct instantiation on a `CategoricalDiracOperator K C fh` (`D.q ≠ 0`, `D.q ≠ 1`):
-`D.qinv / (1 - D.qinv) = lightconeSpeed D.q` follows from `D.q_unit` alone. -/
-theorem categoricalDirac_weight_ratio_eq_cq
-    {K : Type*} [Field K]
-    {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
-    [Preadditive C] [Linear K C] {fh : FrobeniusHopfData C}
-    (D : CategoricalDiracOperator K C fh)
-    (hq0 : D.q ≠ 0) (hq1 : D.q ≠ 1) :
-    D.qinv / (1 - D.qinv) = lightconeSpeed D.q := by
-  have hqinv : D.qinv = D.q⁻¹ := eq_inv_of_mul_eq_one_right D.q_unit
-  rw [hqinv]
-  exact dirac_lightcone_speed_eq_cq hq0 hq1
+/-- **Dirac Causal-Cone Speed Theorem, ring form (`α_space · α_time⁻¹ = c_q`):**
+over any commutative ring `K` with `q` and `q - 1` units, the ratio of spatial to Reeb weights
+equals `(q - 1)⁻¹ = lightconeSpeed q`. -/
+theorem dirac_lightcone_speed_eq_cq_ring {K : Type*} [CommRing K] {q : K}
+    (hq0 : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    diracSpaceWeight q * Ring.inverse (diracTimeWeight q) = lightconeSpeed q := by
+  have e := Ring.mul_inverse_cancel q hq0
+  have es := Ring.mul_inverse_cancel (q - 1) hq1
+  have ht : diracTimeWeight q = (q - 1) * Ring.inverse q := by
+    unfold diracTimeWeight QStep.stepBwd
+    linear_combination -e
+  have hinv : Ring.inverse ((q - 1) * Ring.inverse q) = q * Ring.inverse (q - 1) :=
+    Ring.inverse_unit ⟨(q - 1) * Ring.inverse q, q * Ring.inverse (q - 1),
+      by linear_combination ((q - 1) * Ring.inverse (q - 1)) * e + es,
+      by linear_combination ((q - 1) * Ring.inverse (q - 1)) * e + es⟩
+  unfold diracSpaceWeight lightconeSpeed
+  rw [ht, hinv]
+  linear_combination Ring.inverse (q - 1) * e
 
 /-- Strict positivity `0 < lightconeSpeed q` for `1 < q` over `ℝ`. -/
 theorem lightconeSpeed_pos {q : ℝ} (hq : 1 < q) : 0 < lightconeSpeed q := by
   unfold lightconeSpeed
-  exact one_div_pos.mpr (sub_pos.mpr hq)
+  rw [Ring.inverse_eq_inv']
+  exact inv_pos.mpr (sub_pos.mpr hq)
 
 /-- Strict positivity `0 < lightconeSpeed q ^ 2 - v ^ 2` inside the causal cone `|v| < c_q`. -/
 theorem lightcone_cone_interior_pos {q v : ℝ} (hq : 1 < q) (hv : |v| < lightconeSpeed q) :
@@ -485,36 +474,81 @@ theorem kantorovich_lp_attained_on_min_sector {K : Type*} [CommRing K] {ι : Typ
     ring
 
 /-- Full Reeb-circuit Planck tick `t_P(q) = q / (q - 1) = ħ_q⁻¹`. -/
-def planckTickChart {K : Type*} [Field K] (q : K) : K := q / (q - 1)
+noncomputable def planckTickChart {K : Type*} [CommRing K] (q : K) : K := q * Ring.inverse (q - 1)
 
 /-- Per-step Reeb share / quantum Planck constant `ħ_q = 1 - q⁻¹`. -/
-def hbarQ {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
+noncomputable def hbarQ {K : Type*} [CommRing K] (q : K) : K := QStep.stepBwd (Ring.inverse q)
 /-- Electronic / hadronic per-tick energy scale `E₀(q) = m_e / (q * (q - 1))`. -/
-def hadronicScaleChart {K : Type*} [Field K] (m_e q : K) : K := m_e / (q * (q - 1))
+noncomputable def hadronicScaleChart {K : Type*} [CommRing K] (m_e q : K) : K :=
+  m_e * Ring.inverse (q * (q - 1))
+
+/-- **Three-Unit-Chart Bridge Theorem, ring form (`E₀ = (m_e c_q²) t_P⁻¹ = m_e c_q² ħ_q`):**
+over any commutative ring `K` with `q` and `q - 1` units, dividing the causal-cone rest energy
+`m_e * c_q²` by the Planck circuit tick `t_P = q / (q - 1)` (equivalently multiplying by
+`ħ_q = 1 - q⁻¹`) recovers the hadronic energy scale `E₀ = m_e / (q * (q - 1))`. -/
+theorem three_unit_chart_bridge_ring {K : Type*} [CommRing K] (m_e q : K)
+    (hq0 : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    (m_e * lightconeSpeed q ^ 2) * Ring.inverse (planckTickChart q) =
+        m_e * lightconeSpeed q ^ 2 * hbarQ q ∧
+      m_e * lightconeSpeed q ^ 2 * hbarQ q = hadronicScaleChart m_e q ∧
+      hadronicScaleChart m_e q = QOU.CategoricalLagrangianTwoTermBridge.hadronicScale m_e q := by
+  have e := Ring.mul_inverse_cancel q hq0
+  have es := Ring.mul_inverse_cancel (q - 1) hq1
+  have hP : Ring.inverse (planckTickChart q) = (q - 1) * Ring.inverse q :=
+    Ring.inverse_unit ⟨q * Ring.inverse (q - 1), (q - 1) * Ring.inverse q,
+      by linear_combination ((q - 1) * Ring.inverse (q - 1)) * e + es,
+      by linear_combination ((q - 1) * Ring.inverse (q - 1)) * e + es⟩
+  have hE : Ring.inverse (q * (q - 1)) = Ring.inverse (q - 1) * Ring.inverse q := by
+    rw [Ring.mul_inverse_rev]
+  refine ⟨?_, ?_, rfl⟩
+  · rw [hP]
+    unfold lightconeSpeed hbarQ QStep.stepBwd
+    linear_combination (m_e * Ring.inverse (q - 1) ^ 2) * e
+  · unfold lightconeSpeed hbarQ hadronicScaleChart QStep.stepBwd
+    rw [hE]
+    linear_combination (-(m_e * Ring.inverse (q - 1) ^ 2)) * e
+      + (m_e * Ring.inverse (q - 1) * Ring.inverse q) * es
+
+end KantorovichShadowPriceAndUnitCharts
+
+/-! ## Field corollaries of the ring forms -/
+
+section FieldCorollaries
+
+variable {K : Type*} [Field K]
+
+/-- **Dirac Causal-Cone Speed Theorem (`α_space / α_time = c_q`):**
+Over any field `K` (`q ≠ 0`, `q ≠ 1`), the ratio of spatial to Reeb weights in `CategoricalDiracOperator`
+equals `1 / (q - 1) = lightconeSpeed q`. -/
+theorem dirac_lightcone_speed_eq_cq {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
+    diracSpaceWeight q / diracTimeWeight q = lightconeSpeed q := by
+  rw [div_eq_mul_inv, ← Ring.inverse_eq_inv']
+  exact dirac_lightcone_speed_eq_cq_ring hq0.isUnit (sub_ne_zero.mpr hq1).isUnit
+
+/-- Direct instantiation on a `CategoricalDiracOperator K C fh` (`D.q ≠ 0`, `D.q ≠ 1`):
+`D.qinv / (1 - D.qinv) = lightconeSpeed D.q` follows from `D.q_unit` alone. -/
+theorem categoricalDirac_weight_ratio_eq_cq
+    {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+    [Preadditive C] [Linear K C] {fh : FrobeniusHopfData C}
+    (D : CategoricalDiracOperator K C fh)
+    (hq0 : D.q ≠ 0) (hq1 : D.q ≠ 1) :
+    D.qinv / (1 - D.qinv) = lightconeSpeed D.q := by
+  have hqinv : D.qinv = D.q⁻¹ := eq_inv_of_mul_eq_one_right D.q_unit
+  rw [hqinv]
+  have h := dirac_lightcone_speed_eq_cq hq0 hq1
+  simpa only [diracSpaceWeight, diracTimeWeight, QStep.stepBwd, Ring.inverse_eq_inv'] using h
 
 /-- **Three-Unit-Chart Bridge Theorem (`E₀ = (m_e c_q²) / t_P = m_e c_q² ħ_q = m_e / (q (q - 1))`):**
 Proves over any field `K` (`q ≠ 0`, `q ≠ 1`) that dividing the causal-cone rest energy `m_e * c_q²`
 by the Planck circuit tick `t_P = q / (q - 1)` (equivalently multiplying by `ħ_q = 1 - q⁻¹`) recovers
 the hadronic energy scale `E₀ = m_e / (q * (q - 1))` (`CategoricalLagrangianTwoTermBridge.hadronicScale`). -/
-theorem three_unit_chart_bridge {K : Type*} [Field K] (m_e q : K)
-    (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
+theorem three_unit_chart_bridge (m_e q : K) (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
     (m_e * lightconeSpeed q ^ 2) / planckTickChart q = m_e * lightconeSpeed q ^ 2 * hbarQ q ∧
       m_e * lightconeSpeed q ^ 2 * hbarQ q = hadronicScaleChart m_e q ∧
       hadronicScaleChart m_e q = QOU.CategoricalLagrangianTwoTermBridge.hadronicScale m_e q := by
-  have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  have e := mul_inv_cancel₀ hq0
-  have es := mul_inv_cancel₀ hsub
-  refine ⟨?_, ?_, by simp only [hadronicScaleChart,
-    QOU.CategoricalLagrangianTwoTermBridge.hadronicScale, Ring.inverse_eq_inv', div_eq_mul_inv]⟩
-  · unfold lightconeSpeed planckTickChart hbarQ
-    simp only [QStep.stepBwd, div_eq_mul_inv, one_mul, mul_inv, inv_inv]
-    generalize (q - 1)⁻¹ = C at *
-    · linear_combination (C^2*m_e) * e
-  · unfold lightconeSpeed hbarQ hadronicScaleChart
-    simp only [QStep.stepBwd, div_eq_mul_inv, one_mul, mul_inv]
-    generalize (q - 1)⁻¹ = C at *
-    · linear_combination (-C^2*m_e) * e + (C*m_e*q⁻¹) * es
+  rw [div_eq_mul_inv, ← Ring.inverse_eq_inv']
+  exact three_unit_chart_bridge_ring m_e q hq0.isUnit (sub_ne_zero.mpr hq1).isUnit
 
-end KantorovichShadowPriceAndUnitCharts
+end FieldCorollaries
 
 end QOU.Core.CategoricalHamiltonianLegendre

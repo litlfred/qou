@@ -32,6 +32,7 @@ theorem worldlineEnergy_rest (m_in q : ℝ) (hq : 1 < q) :
   refine ⟨hrest, ?_⟩
   rw [hrest]
   unfold lightconeSpeed
+  rw [Ring.inverse_eq_inv']
   have hsub : q - 1 ≠ 0 := ne_of_gt (sub_pos.mpr hq)
   field_simp [hsub]
 end QOU.Core.CategoricalHamiltonianLegendre
