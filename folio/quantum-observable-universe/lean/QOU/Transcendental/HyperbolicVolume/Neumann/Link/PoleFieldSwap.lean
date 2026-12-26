@@ -68,7 +68,10 @@ theorem sphereCoeff_conj_inv {ψ : ℝ → ℝ} {k : SL2C} (hk : IsUnitary k) {v
       rw [h5.fderiv_eq, hc]
       refine (congrArg (fun T : (Fin 3 → ℝ) →L[ℝ] ℝ => T (Pi.single n 1)) h4.fderiv).trans ?_
       simp [dX]
-    exact funext fun i => h3 i _ _ _ fun x => rotVec_linear _ x i
+    have h7 := fun i => h3 i _ _ _ fun x => rotVec_linear _ x i
+    funext i
+    fin_cases i
+    exacts [h7 0, h7 1, h7 2]
   simp only [sphereCoeff, h1.self_of_nhds.1, h1.self_of_nhds.2, h2]
   have h6 : ∀ a b c : Fin 3 → ℝ, tri (fun i => -a i) (fun i => -b i) (fun i => -c i) = -tri a b c := fun a b c => by simp only [tri]; ring
   rw [h6, tri_rotVec hdot]; ring
