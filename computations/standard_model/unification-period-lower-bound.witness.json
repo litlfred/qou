@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-26T16:59:29.263145+00:00",
-  "commitSha": "0fad5808b3441252f99058d4e78058dff579ad90",
+  "computedAt": "2026-12-26T17:04:26.911593+00:00",
+  "commitSha": "6ac181322e4b729ca35c1ca72043be99c98b842b",
   "assertions": [
     {
       "name": "sweedler_4hop_below_bound",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 40,
+  "durationMs": 46,
   "computation": "unification-period-lower-bound",
   "scriptFile": "unification_period_lower_bound_probe.py",
-  "scriptHash": "151f4fe45c62",
-  "scriptCommitSha": "0fad5808b3441252f99058d4e78058dff579ad90",
+  "scriptHash": "aab0091b202a",
+  "scriptCommitSha": "6ac181322e4b729ca35c1ca72043be99c98b842b",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -140,7 +140,7 @@
     ]
   },
   "caveats": [
-    "One loop, and only if alpha_s meets the other two couplings at M_U.",
+    "One loop; SM or left-right stages only; every coupling of the top stage meets at M_U. SU(4)_C is not covered.",
     "alpha_s(M_Z) comes from the Selected row (dressed infrared anchor)."
   ],
   "q0Anchor": "proton",
