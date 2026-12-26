@@ -1,4 +1,4 @@
-Replace the isospin Casimir term of the decuplet mass formula by four polynomials $d^c_\Delta, d^c_{\Sigma^*}, d^c_{\Xi^*}, d^c_\Omega$ in $q$, cleared by $q^2(q+1)^2$:
+Replace the term $I(I+1) - Y^2/4$ of the first-order decuplet mass formula by four polynomials $d^c_\Delta, d^c_{\Sigma^*}, d^c_{\Xi^*}, d^c_\Omega$ in $q$, cleared by $q^2(q+1)^2$:
 $d^c_\Delta = q^6 + 2q^5 + 3q^4 + 2q^3 + 3q^2 + 2q + 1$, $d^c_{\Sigma^*} = q(q^2+1)(q+1)^2$, $d^c_{\Xi^*} = q^2(q^2+1)$ and $d^c_\Omega = -q^2(q+1)^2$. Take the cleared mass $q^2(q+1)^2(M_0 + aY) + c\,d^c$ at $Y = 1, 0, -1, -2$. Over every commutative ring, `qCasimir_decuplet_second_differences_and_ratio` proves:
 
 1. At $q = 1$ the four polynomials take the values $14, 8, 2, -4$, which are $4$ times the classical values $I(I+1) - Y^2/4 = \tfrac72, 2, \tfrac12, -1$.
