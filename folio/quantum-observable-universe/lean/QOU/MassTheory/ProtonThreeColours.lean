@@ -3,9 +3,8 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.MassTheory.ProtonStrandRigidity
-import Mathlib.Algebra.Module.LinearMap.End
+import MathlibExt.LabelledCrossings
 import Mathlib.Data.Fintype.Perm
-import Mathlib.LinearAlgebra.Trace
 import Mathlib.RingTheory.Idempotents
 
 /-!
@@ -21,7 +20,7 @@ another. This is all that is used of the crossings, so the results hold for ever
   It is the commutator of the two double crossings, and these are numbers on each order.
 * `three_colours`: with three different colours the trace is `6` on the proton word, and `0` on the
   figure-eight word, on the electron, on the muon and on both tau words.
-* `crossing_braid`, `three_colours_model`: a model over any commutative ring, in which exchanging colours
+* `three_colours_model`: a model over any commutative ring, in which exchanging colours
   `i` and `j` has an arbitrary invertible weight `r i j`.
 
 The number `6` counts orders. It is also the value on three unlinked strands (`trace_one`), so it does not
@@ -31,7 +30,7 @@ measured value appears.
 
 namespace QOU.MassTheory.ProtonThreeColours
 
-open Equiv QOU.MassTheory.ProtonStrandRigidity
+open Equiv MathlibExt.LabelledCrossings QOU.MassTheory.ProtonStrandRigidity
 
 section General
 
@@ -102,9 +101,6 @@ theorem trace_one {B : Type*} [Ring B] (hP : CompleteOrthogonalIdempotents P) {�
 
 end General
 
-/-- An order: the colour on each strand, all different. -/
-abbrev Order := Perm (Fin 3)
-
 /-- Exchange the colours on the strands `i` and `j`. -/
 def exchange (i j : Fin 3) : Perm Order := Equiv.mulRight (swap i j)
 
@@ -136,97 +132,16 @@ theorem three_colours {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {P : Ord
   · push_cast
     exact trace_eq_zero hP cyc ((ha.pow 6).mul hc) (by decide)
 
-section Model
-
-variable {R : Type*} [CommRing R] (r : Fin 3 → Fin 3 → Rˣ)
-
-/-- The crossing of strands `i` and `j` on one state per order, with weight `r` of the two colours. -/
-def crossing (i j : Fin 3) : (Module.End R (Order → R))ˣ where
-  val :=
-    { toFun := fun f x ↦ r (x j) (x i) * f (x * swap i j)
-      map_add' := fun f g ↦ by ext x; exact mul_add _ _ _
-      map_smul' := fun c f ↦ by ext x; exact mul_left_comm _ _ _ }
-  inv :=
-    { toFun := fun f x ↦ ↑(r (x i) (x j))⁻¹ * f (x * swap i j)
-      map_add' := fun f g ↦ by ext x; exact mul_add _ _ _
-      map_smul' := fun c f ↦ by ext x; exact mul_left_comm _ _ _ }
-  val_inv := LinearMap.ext fun f ↦ funext fun x ↦ by simp [mul_assoc]
-  inv_val := LinearMap.ext fun f ↦ funext fun x ↦ by simp [mul_assoc]
-
-/-- The projection on one order. -/
-def proj (x : Order) : Module.End R (Order → R) where
-  toFun f y := if y = x then f y else 0
-  map_add' f g := funext fun y ↦ by by_cases h : y = x <;> simp [h]
-  map_smul' c f := funext fun y ↦ by by_cases h : y = x <;> simp [h]
-
-/-- The two crossings satisfy the braid relation, whatever the weights. -/
-theorem crossing_braid :
-    crossing r 0 1 * crossing r 1 2 * crossing r 0 1 =
-      crossing r 1 2 * crossing r 0 1 * crossing r 1 2 := by
-  refine Units.ext <| LinearMap.ext fun f ↦ funext fun x ↦ ?_
-  have e : x * swap 0 1 * swap 1 2 * swap 0 1 = x * swap 1 2 * swap 0 1 * swap 1 2 := by
-    simp only [mul_assoc]; congr 1; decide
-  have h1 : swap (0 : Fin 3) 1 2 = 2 := by decide
-  have h2 : swap (1 : Fin 3) 2 0 = 0 := by decide
-  simp only [crossing, Units.val_mul, Module.End.mul_apply, LinearMap.coe_mk, AddHom.coe_mk,
-    Perm.mul_apply, swap_apply_left, swap_apply_right, h1, h2, e]
-  ring
-
-theorem proj_complete : CompleteOrthogonalIdempotents (proj (R := R)) where
-  idem x := LinearMap.ext fun f ↦ funext fun y ↦ by by_cases h : y = x <;> simp [proj, h]
-  ortho x x' h := LinearMap.ext fun f ↦ funext fun y ↦ by
-    by_cases hy : y = x
-    · subst hy; simp [proj, h]
-    · simp [proj, hy]
-  complete := LinearMap.ext fun f ↦ funext fun y ↦ by simp [proj, LinearMap.sum_apply]
-
-theorem crossing_carries (i j : Fin 3) :
-    Carries proj (crossing r i j : Module.End R (Order → R)) (exchange i j) := fun x ↦
-  LinearMap.ext fun f ↦ funext fun y ↦ by
-    have e : y * swap i j = x ↔ y = x * swap i j :=
-      ⟨fun e ↦ by rw [← e, mul_assoc, swap_mul_self, mul_one],
-        fun e ↦ by rw [e, mul_assoc, swap_mul_self, mul_one]⟩
-    simp [crossing, proj, exchange, e]
-
-theorem proj_multiplicity_one (x : Order) (z : Module.End R (Order → R)) :
-    ∃ c : R, proj x * z * proj x = c • proj x :=
-  ⟨z (Pi.single x 1) x, LinearMap.ext fun f ↦ funext fun y ↦ by
-    have e : proj x f = f x • (Pi.single x 1 : Order → R) := funext fun w ↦ by
-      by_cases h : w = x
-      · subst h; simp [proj]
-      · simp [proj, h]
-    rw [Module.End.mul_apply, Module.End.mul_apply, e, map_smul]
-    by_cases h : y = x
-    · subst h; simp [proj, mul_comm]
-    · simp [proj, h]⟩
-
-/-- **The model.** For every commutative ring and all invertible weights, the trace of the proton word
-on the six orders is `6`, and that of the figure-eight word and of the lepton words is `0`. -/
-theorem three_colours_model :
+/-- **A model.** For every commutative ring and all invertible weights `r i j` of the exchange of colours
+`i` and `j`, the hypotheses of `three_colours` hold on the functions on the six orders. -/
+theorem three_colours_model {R : Type*} [CommRing R] (r : Fin 3 → Fin 3 → Rˣ) :
     let a := crossing r 0 1
     let b := crossing r 1 2
-    let ψ := LinearMap.trace R (Order → R)
-    ψ ((a * b⁻¹) ^ 3 : (Module.End R (Order → R))ˣ) = 6 ∧
-      ψ ((a * b⁻¹) ^ 2 : (Module.End R (Order → R))ˣ) = 0 ∧
-      ψ (a * b * a : (Module.End R (Order → R))ˣ) = 0 ∧
-      ψ (a ^ 4 * b⁻¹ : (Module.End R (Order → R))ˣ) = 0 ∧
-      ψ (a ^ 2 * b⁻¹ * a * b⁻¹ : (Module.End R (Order → R))ˣ) = 0 ∧
-      ψ (a ^ 6 * b⁻¹ : (Module.End R (Order → R))ˣ) = 0 := by
-  refine three_colours (ψ := (LinearMap.trace R (Order → R)).toAddMonoidHom) proj_complete
-    proj_multiplicity_one (crossing_braid r) (crossing_carries r 0 1) (crossing_carries r 1 2)
-    (fun y z ↦ LinearMap.trace_mul_comm R y z) fun x ↦ ?_
-  have : (proj x : Module.End R (Order → R)) =
-      dualTensorHom R (Order → R) (Order → R) (LinearMap.proj x ⊗ₜ Pi.single x 1) :=
-    LinearMap.ext fun f ↦ by
-      rw [dualTensorHom_apply, LinearMap.proj_apply]
-      funext w
-      by_cases h : w = x
-      · subst h; simp [proj]
-      · simp [proj, h]
-  change LinearMap.trace R (Order → R) (proj x) = 1
-  rw [this, LinearMap.trace_eq_contract_apply, contractLeft_apply, LinearMap.proj_apply,
-    Pi.single_eq_same]
-
-end Model
+    readout ((a * b⁻¹) ^ 3 : (Op R)ˣ).val = 6 ∧ readout ((a * b⁻¹) ^ 2 : (Op R)ˣ).val = 0 ∧
+      readout (a * b * a : (Op R)ˣ).val = 0 ∧ readout (a ^ 4 * b⁻¹ : (Op R)ˣ).val = 0 ∧
+      readout (a ^ 2 * b⁻¹ * a * b⁻¹ : (Op R)ˣ).val = 0 ∧
+      readout (a ^ 6 * b⁻¹ : (Op R)ˣ).val = 0 :=
+  three_colours proj_complete proj_multiplicity_one (crossing_braid r) (crossing_mul_proj r 0 1)
+    (crossing_mul_proj r 1 2) readout_mul_comm readout_proj
 
 end QOU.MassTheory.ProtonThreeColours

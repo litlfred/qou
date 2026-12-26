@@ -1213,6 +1213,7 @@ import MathlibExt.KashaevJones.Tensor
 import MathlibExt.KashaevJones.Twisted
 import MathlibExt.KashiwaraOperators
 import MathlibExt.KleinIcosahedral.Theorem
+import MathlibExt.LabelledCrossings
 import MathlibExt.LatticeConeCount
 import MathlibExt.LatticePairing
 import MathlibExt.LaurentCokernel
