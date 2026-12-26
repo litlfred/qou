@@ -25,7 +25,7 @@ That the deuteron and helium-4 have isospin 0 is a hypothesis.
 ## 2. Two bonds that share a strand
 | Statement | Lean |
 |---|---|
-| Both full on one state: `d (d² − 1) v = 0` | `two_full_bonds` |
+| Both full on one state `x`, an element of the algebra: `d (d² − 1) x = 0` | `two_full_bonds` |
 | `S = e₁ + e₂` satisfies `((S − d)² − 1) S = 0`; its values are 0, `d − 1`, `d + 1`, not `2d` | `bond_sum_cubic`, `bond_sum_value` |
 
 So the full bond energy per contact does not follow. An equal, smaller share is not excluded.

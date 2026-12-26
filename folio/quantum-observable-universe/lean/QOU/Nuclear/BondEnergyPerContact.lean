@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Quantum Observable Universe Formalization
 -/
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
@@ -23,10 +22,11 @@ isospin `1/2`. The binding of `A` nucleons is `A * E 1 b - E n b`. No scale, sig
 * `all_pairs_touch`: to leading order at `q = 1`, keeping only touching pairs changes nothing up to four nucleons.
 
 Part 2. `e₁`, `e₂` are the bonds of three neighbouring strands: `eᵢ² = d eᵢ`, `e₁ e₂ e₁ = e₁`, `e₂ e₁ e₂ = e₂`.
+A state is an element `x` of the algebra that the bonds multiply from the left, so no vector space is needed.
 
-* `two_full_bonds`: a vector on which both bonds are full satisfies `d (d² - 1) v = 0`.
+* `two_full_bonds`: a state on which both bonds are full satisfies `d (d² - 1) x = 0`.
 * `bond_sum_cubic`: `S = e₁ + e₂` satisfies `((S - d)² - 1) S = 0`, so its values are `0`, `d - 1` and `d + 1`, not `2 d`.
-* `bond_sum_value`: a value of `S` on a vector, over a commutative ring.
+* `bond_sum_value`: the same for a value `s` of `S` on a state `x`.
 
 An equal but smaller share of each bond is not excluded.
 -/
@@ -72,18 +72,16 @@ theorem all_pairs_touch {σ₂ σ₄ : R} (h2 : 3 * 2 + (2 * 1 - 4 * σ₂) = 0)
 
 section Bonds
 
-variable {M : Type*} [AddCommGroup M] [Module R M]
-
-theorem two_full_bonds {d : R} {e₁ e₂ : Module.End R M} (h : e₁ * e₂ * e₁ = e₁) {v : M}
-    (h₁ : e₁ v = d • v) (h₂ : e₂ v = d • v) : (d * (d ^ 2 - 1)) • v = 0 := by
-  have key : e₁ (e₂ (e₁ v)) = e₁ v := by
-    simpa [Module.End.mul_apply] using LinearMap.congr_fun h v
-  simp only [h₁, h₂, map_smul, smul_smul] at key
-  have : (d * (d ^ 2 - 1)) • v = (d * (d * d)) • v - d • v := by
-    rw [← sub_smul]; congr 1; ring
-  rw [this, ← mul_assoc, sub_eq_zero.mpr key]
-
 variable {A : Type*} [Ring A] [Algebra R A]
+
+/-- Both bonds full on `x`. -/
+theorem two_full_bonds {d : R} {e₁ e₂ x : A} (h : e₁ * e₂ * e₁ = e₁) (h₁ : e₁ * x = d • x) (h₂ : e₂ * x = d • x) :
+    (d * (d ^ 2 - 1)) • x = 0 := by
+  have key : e₁ * e₂ * e₁ * x = (d * d * d) • x := by
+    rw [mul_assoc, h₁, mul_smul_comm, mul_assoc, h₂, mul_smul_comm, h₁, smul_smul, smul_smul]
+  rw [h, h₁] at key
+  have : (d * (d ^ 2 - 1)) • x = (d * d * d) • x - d • x := by module
+  rw [this, ← key, sub_self]
 
 theorem bond_sum_cubic {d : R} {e₁ e₂ : A} (h11 : e₁ * e₁ = d • e₁) (h22 : e₂ * e₂ = d • e₂)
     (h121 : e₁ * e₂ * e₁ = e₁) (h212 : e₂ * e₁ * e₂ = e₂) :
@@ -97,14 +95,13 @@ theorem bond_sum_cubic {d : R} {e₁ e₂ : A} (h11 : e₁ * e₁ = d • e₁) 
   rw [sq, add_mul, smul_mul_assoc, sq, cu]
   module
 
-theorem bond_sum_value {d s : R} {e₁ e₂ : Module.End R M} (h11 : e₁ * e₁ = d • e₁) (h22 : e₂ * e₂ = d • e₂)
-    (h121 : e₁ * e₂ * e₁ = e₁) (h212 : e₂ * e₁ * e₂ = e₂) {v : M} (hv : (e₁ + e₂) v = s • v) :
-    (s * ((s - d) ^ 2 - 1)) • v = 0 := by
+theorem bond_sum_value {d s : R} {e₁ e₂ x : A} (h11 : e₁ * e₁ = d • e₁) (h22 : e₂ * e₂ = d • e₂)
+    (h121 : e₁ * e₂ * e₁ = e₁) (h212 : e₂ * e₁ * e₂ = e₂) (hx : (e₁ + e₂) * x = s • x) :
+    (s * ((s - d) ^ 2 - 1)) • x = 0 := by
   have h := bond_sum_cubic h11 h22 h121 h212
-  generalize e₁ + e₂ = S at h hv
-  have h' := LinearMap.congr_fun h v
-  simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.mul_apply, hv, map_smul,
-    LinearMap.zero_apply] at h'
+  generalize e₁ + e₂ = S at h hx
+  have h' := congrArg (· * x) h
+  simp only [add_mul, sub_mul, smul_mul_assoc, mul_assoc, hx, mul_smul_comm, zero_mul] at h'
   rw [← h']
   module
 
