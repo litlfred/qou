@@ -9,7 +9,7 @@ tags:
     - witness
     - compute-accuracy
 created_at: 2026-12-26T13:05:00Z
-updated_at: 2026-12-26T13:05:00Z
+updated_at: 2026-12-26T13:35:00Z
 parent: qou-5vkl
 related:
     - qou-dr25
@@ -27,3 +27,14 @@ Found by the producer self-check sweep (thread "Diagonalise the ΔN=2 deformed o
 | computations/qbeta/qbeta_delta_element_fork_pricing_probe.py | mixed ratio 92.116476 against the hard-coded 92.1058337 |
 
 Done when each is fixed (if a recent merge is in error) or its claim is restated on an owner card, with before and after text.
+
+## 2026-12-26 13:35Z: causes found
+
+- Fixed in PR #19897 (readers left behind by a correct change; no claim moves):
+  - f18: missed by the F22 strangler; now reads the Plancherel M_W.
+  - qbeta_cds1: reads the 8G·m_e arm by name.
+  - fork pricing: reads the baseline ratio moved by #17730.
+- Restatement drafted, waiting on the owner's card:
+  - colour tube and radial star: site-sum Coulomb of #12890, owner card 2026-12-07.
+  - a3 units: c₃ at convention D, owner card 2026-12-19.
+- Exact before and after text: /mnt/project-files/producer-sweep-2026-12-26/lapsed-claims.md
