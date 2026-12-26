@@ -89,9 +89,9 @@ theorem T_dual (n : ℤ) : T q δ S (2 * (δ - c) - n) = (q : ℚ) ^ (δ - c - n
   rw [show -2 * c - (2 * (δ - c) - n - 2 * δ) = n by ring,
     show 2 * ((δ : ℤ) - c) - n - 2 * δ + c = (δ - c - n) - δ by ring, zpow_sub₀ hq,
     zpow_natCast] at e2
-  rw [T, T, e0, e1, e2]
-  field_simp
-  ring
+  rw [T, T, e0, e1, e2, div_eq_mul_inv]
+  linear_combination ((q : ℚ) ^ ((δ : ℤ) - c - n) * (S n : ℚ)) *
+    mul_inv_cancel₀ (pow_ne_zero δ hq)
 
 theorem T_large (n : ℤ) (hn : 2 * (δ - c) < n) : T q δ S n = 0 := by
   have := H.T_dual n
@@ -188,8 +188,9 @@ theorem coeff_numer_dual {m n : ℕ} (hm : (m : ℤ) = δ - c) (hn : n ≤ 2 * m
   have : (q : ℚ) ^ n * ((zetaNumer q δ c A).coeff (2 * m - n) : ℚ) =
       (q : ℚ) ^ m * ((zetaNumer q δ c A).coeff n : ℚ) := by
     refine mul_left_cancel₀ H.qe_ne ?_
-    rw [mul_left_comm, h1]
-    field_simp
+    rw [mul_left_comm, h1, div_eq_mul_inv]
+    linear_combination ((q : ℚ) ^ m * ((q : ℚ) ^ e - 1) * ((zetaNumer q δ c A).coeff n : ℚ)) *
+      mul_inv_cancel₀ h4
   exact_mod_cast this
 
 theorem coeff_numer_top {m : ℕ} (hm : (m : ℤ) = δ - c) :
@@ -231,8 +232,9 @@ theorem eval_one_numer : ((q : ℤ) ^ e - 1) * (zetaNumer q δ c A).eval 1 = ((q
       show n - δ + c = n + c - δ by ring, zpow_sub₀ H.q_ne, zpow_natCast]
     simp only [dvd_add_self_right]
     have := pow_ne_zero δ H.q_ne
-    field_simp
-    ring
+    rw [div_eq_mul_inv]
+    linear_combination (-((q : ℚ) ^ (n + c) * (if (δ : ℤ) ∣ -2 * c - n then (h : ℚ) else 0))) *
+      mul_inv_cancel₀ this
   have h1 : ∑ i ∈ range (δ + K), G (i - δ) = ∑ i ∈ range δ, G (i - δ) + ∑ i ∈ range K, G i := by
     rw [sum_range_add]
     congr 1

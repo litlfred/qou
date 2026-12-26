@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "The Jones polynomial obeys the skein relation; the mass does not",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-no-skein-mass-relation",
     "papers/quantum-observable-universe/blocks/rem-skein-decomposition",
     "papers/quantum-observable-universe/blocks/thm-weight-decomposition-exists",
     "papers/quantum-observable-universe/blocks/conj-categorical-reeb-exists",

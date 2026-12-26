@@ -7,6 +7,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import QOU.BraidsAndKnots.NucleonIdempotentModifiedTrace
 import QOU.Nuclear.HolonomySpectrumSignObstruction
+import Mathlib.Tactic.LinearCombination
 
 /-
 Copyright (c) 2026 QOU Contributors. All rights reserved.
@@ -257,8 +258,11 @@ theorem one_le_kdFullTwistChar {q : K} (hq : 0 < q) :
     have hq0 : q ≠ 0 := ne_of_gt hq
     unfold kdFullTwistChar
     simp only [Ring.inverse_eq_inv']
-    field_simp
-    ring
+    all_goals try simp only [QStep.stepTwo]
+    all_goals try have eqn2K : (2 : K) * 2⁻¹ = 1 := mul_inv_cancel₀ (by norm_num)
+    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+    · linear_combination (-(q*q⁻¹ + 1)*(q^6*2⁻¹ - 1)*(q^2*q⁻¹^2 - q*q⁻¹ + 1)*(q^2*q⁻¹^2 + q*q⁻¹
+        + 1)) * (mul_inv_cancel₀ hq0) + (q^6*q⁻¹^6) * eqn2K
   have hpos : 0 ≤ (q ^ 6 - 1) ^ 2 / (2 * q ^ 6) :=
     div_nonneg (sq_nonneg _) (mul_nonneg (by norm_num) (pow_nonneg hq.le 6))
   linarith
@@ -272,8 +276,12 @@ theorem kdSingleWrap_lt_kdFullTwistChar {q : K} (hq : 1 < q) :
     have hq0' : q ≠ 0 := ne_of_gt hq0
     unfold kdFullTwistChar
     simp only [Ring.inverse_eq_inv']
-    field_simp
-    ring
+    all_goals try simp only [QStep.stepTwo]
+    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+    · linear_combination (-2⁻¹*(q^11*q⁻¹^5 + q^10*q⁻¹^4 + q^9*q⁻¹^3 + q^8*q⁻¹^2
+        + q^7*q⁻¹ - q^6*q⁻¹^5
+        + q^6 - q^5*q⁻¹^4 - q^4*q⁻¹^5 - q^4*q⁻¹^3 - q^3*q⁻¹^4 - q^3*q⁻¹^2 - q^2*q⁻¹^3 - q^2*q⁻¹
+        - q*q⁻¹^2 - q - q⁻¹)) * (mul_inv_cancel₀ hq0')
   have hq5 : 1 < q ^ 5 := one_lt_pow₀ hq (by norm_num)
   have hq7 : 1 < q ^ 7 := one_lt_pow₀ hq (by norm_num)
   have hnum : 0 < (q ^ 5 - 1) * (q ^ 7 - 1) :=
