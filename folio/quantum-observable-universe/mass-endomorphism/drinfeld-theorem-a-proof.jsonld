@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-drinfeld-theorem-a",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:drinfeld-theorem-a",
+  "kind": "proof",
+  "title": "Proof: Drinfeld's Theorem A along a tower of nilpotent parameters",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-drinfeld-theorem-a"
+  ],
+  "text": "drinfeld-theorem-a-proof.md",
+  "provenance": "authored"
+}

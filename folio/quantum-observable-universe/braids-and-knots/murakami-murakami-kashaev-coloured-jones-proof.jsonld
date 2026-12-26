@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-murakami-murakami-kashaev-coloured-jones",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:murakami-murakami-kashaev-coloured-jones",
+  "kind": "proof",
+  "title": "Proof that Kashaev's invariant of links is the coloured Jones polynomial",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-murakami-murakami-kashaev-coloured-jones",
+    "papers/quantum-observable-universe/blocks/prop-alexander-theorem",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
+  ],
+  "cites": [
+    "references/murakami-murakami2001",
+    "references/kashaev1997"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.KashaevJones.murakami_murakami",
+  "text": "murakami-murakami-kashaev-coloured-jones-proof.md",
+  "provenance": "authored"
+}

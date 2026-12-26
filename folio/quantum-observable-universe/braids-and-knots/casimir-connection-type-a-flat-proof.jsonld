@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-casimir-connection-type-a-flat",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:casimir-connection-type-a-flat",
+  "kind": "proof",
+  "title": "Proof: the type-A Casimir connection is flat for every number of points",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-casimir-connection-type-a-flat"
+  ],
+  "text": "casimir-connection-type-a-flat-proof.md",
+  "provenance": "authored"
+}

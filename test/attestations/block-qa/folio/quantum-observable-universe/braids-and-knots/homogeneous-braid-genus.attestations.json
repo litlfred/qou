@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/homogeneous-braid-genus",
+    "path": "folio/quantum-observable-universe/braids-and-knots/homogeneous-braid-genus"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4f7569e62164",
+          "ts": "6809328b334c",
+          "lean": "0512d3aecf13",
+          "lean_statement": "dd1a98d74a25"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b470d2e5aacb079635f533103f264cd8d8cd3670",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-bun3, fix-list-braids-a/b/c.md) checked statement against the lean.ref theorem and the narrative proof against the Lean route; found a transposed substitution matrix, a factor-2 title, a misattributed Drinfeld (2.15), Kohno's method misdescribed, and classical readings (Kashaev invariant at e^{2 pi i/N}, linking numbers, Iwahori-Hecke action) stated as formalised; all fixed and rechecked against the Lean."
+      }
+    ]
+  }
+}

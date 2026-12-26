@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/murakami-murakami-kashaev-coloured-jones",
+    "path": "folio/quantum-observable-universe/braids-and-knots/murakami-murakami-kashaev-coloured-jones"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bbaca01d3def",
+          "ts": "22ad8b2f7f14",
+          "lean": "9fd3ec3b1b08",
+          "lean_statement": "3c167733cea0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b470d2e5aacb079635f533103f264cd8d8cd3670",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-bun3, fix-list-braids-a/b/c.md) checked statement against the lean.ref theorem and the narrative proof against the Lean route; found a transposed substitution matrix, a factor-2 title, a misattributed Drinfeld (2.15), Kohno's method misdescribed, and classical readings (Kashaev invariant at e^{2 pi i/N}, linking numbers, Iwahori-Hecke action) stated as formalised; all fixed and rechecked against the Lean."
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-pure-braid-first-order-linking",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-pure-braid-first-order-linking",
+  "kind": "proof",
+  "title": "Proof: twice the first-order part of a pure braid in the Hecke algebra is its signed crossing count; the Markov trace modulo $h$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-pure-braid-first-order-linking"
+  ],
+  "text": "hecke-pure-braid-first-order-linking-proof.md",
+  "provenance": "authored"
+}

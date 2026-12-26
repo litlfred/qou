@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bryson-ono-pitman-rhoades2012",
+  "type": "article-journal",
+  "title": "Unimodal sequences and quantum and mock modular forms",
+  "author": [
+    {
+      "family": "Bryson",
+      "given": "Jennifer"
+    },
+    {
+      "family": "Ono",
+      "given": "Ken"
+    },
+    {
+      "family": "Pitman",
+      "given": "Sarah"
+    },
+    {
+      "family": "Rhoades",
+      "given": "Robert C."
+    }
+  ],
+  "container-title": "Proceedings of the National Academy of Sciences of the United States of America",
+  "volume": "109",
+  "issue": "40",
+  "page": "16063-16067",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "note": "U(-1; zeta) = F(zeta^{-1}) at roots of unity, with U(x; q) the generating function of strongly unimodal sequences and F Kontsevich's strange function (theorem number in the paper not checked); that this was first shown by Bryson, Ono, Pitman and Rhoades is stated in library/arxiv-1710.04865v2/sections/sec-000-1-introduction.md. Authors, title, journal, volume, issue and pages agree with two library copies of the reference: library/cjdoubletwistfinal/sections/page-023.md ref [4] and library/arxiv-2605.15740v1/sections/sec-010-references.md ref [6]. Cited by prop:strange-and-fine-identities-root-of-unity (lean/QOU/BraidsAndKnots/StrangeFineRootOfUnity.lean, bopr_root_of_unity). Added 2026-12-26 (bean qou-bun3); no DOI recorded, because none could be checked against a library copy or the publisher record."
+}

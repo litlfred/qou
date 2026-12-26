@@ -250,6 +250,8 @@ export default chapter({
         "oq-su2-haar-positive-proof",
         "transcription-fibre-rank-two",
         "transcription-fibre-rank-two-proof",
+        "cup-algebra-hilbert-series-koszul",
+        "cup-algebra-hilbert-series-koszul-proof",
         "fusion-rule-semisimple",
         "fusion-rule-semisimple-proof",
         "fusion-from-simple-fundamental-object",

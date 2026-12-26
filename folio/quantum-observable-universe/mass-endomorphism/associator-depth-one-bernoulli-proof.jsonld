@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-associator-depth-one-bernoulli",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:associator-depth-one-bernoulli",
+  "kind": "proof",
+  "title": "Proof: the hexagon forces the even depth-one coefficients of an associator to be Bernoulli numbers",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-associator-depth-one-bernoulli"
+  ],
+  "text": "associator-depth-one-bernoulli-proof.md",
+  "provenance": "authored"
+}

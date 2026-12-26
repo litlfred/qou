@@ -1,0 +1,32 @@
+Both items rest on one observation: when the relation has a leading word $x_a x_b$ with $a \ne b$ and a unit coefficient, the words that do not contain $x_a x_b$ form a basis of $A_E$. Item 1 counts these words and then shows that every left-separating form can be brought to this shape. Item 2 reads exactness off the same basis.
+
+**Normal words.** Suppose $E_{ab}$ is a unit, $a \ne b$, and there is an order on words, compatible with multiplication and refining length, in which $x_a x_b$ is larger than every other $x_i x_j$ with $E_{ij} \ne 0$. Dividing the relation by $E_{ab}$ turns it into a single rewriting rule
+$$
+  x_a x_b \;\longmapsto\; -E_{ab}^{-1} \sum_{(i,j) \ne (a,b)} E_{ij}\, x_i x_j ,
+$$
+which replaces a word by smaller ones and generates the same two-sided ideal. The diamond lemma says that the words with no factor $x_a x_b$ form a basis of the quotient as soon as every overlap of the leading word with itself resolves. The word $x_a x_b$ overlaps itself only if its last letter equals its first, $b = a$, which is excluded, so there is nothing to check and the normal words are a basis, over every nontrivial commutative ring. The rule is homogeneous of degree two, so the normal words of length $d$ are a basis of $(A_E)_d$.
+
+**Counting.** Let $c_d$ be the number of words of length $d$ with no factor $ab$, and $e_d(x)$ the number of such words of length $d + 1$ that begin with the letter $x$. A word of length $d + 2$ is a first letter $x$ followed by a normal word beginning with some $y$, and it is normal unless $x = a$ and $y = b$. Summing over $x$,
+$$
+  c_{d+2} = \sum_x \sum_y e_d(y) - e_d(b) = n\, c_{d+1} - e_d(b).
+$$
+A normal word beginning with $b$ is $b$ followed by an arbitrary normal word, since $b \ne a$ means that no forbidden factor is created at the front; so $e_d(b) = c_d$. With $c_0 = 1$ and $c_1 = n$ this is the recursion of item 1. Hence item 1 holds for every $E$ that has such a leading word.
+
+**Changing the generators.** Over a field, let $P$ be an invertible linear map of $k^n$. Substituting $x_i \mapsto \sum_j P_{ij}\, x_j$, where $P_{ij}$ is the $i$-th coordinate of $P e_j$, is an algebra endomorphism of the free algebra that preserves length, and it sends the relation of the form $B$ to the relation of the form $B(P\,\cdot, P\,\cdot)$. It therefore induces a map from $A_E$ to the cup algebra of $B(P\,\cdot, P\,\cdot)$ that maps degree $d$ into degree $d$. The substitution by $Q = P^{-1}$ induces a map back, because it sends the relation of $B(P\,\cdot,P\,\cdot)$ to that of $B(PQ\,\cdot, PQ\,\cdot) = B$, and the composite is induced by the identity substitution. So the first map is injective, and $\dim (A_E)_d$ can only go up. The inverse substitution gives the opposite inequality, and the two Hilbert functions are equal.
+
+**Reaching a leading word.** It remains to find, for a left-separating $B$, an invertible change of generators after which $E_{11} = 0$ and $E_{12} \ne 0$; then $x_1x_2$ is the leading word in the degree-lexicographic order that ranks $x_1$ first and $x_2$ second, because every other word with a nonzero coefficient either begins with a letter after $x_1$, or is $x_1 x_j$ with $j \ne 1, 2$. Three cases cover everything.
+
+- If $E_{11} = 0$: since $B$ is left-separating, $B(e_1, \cdot) \ne 0$, so some $E_{1j} \ne 0$ with $j \ne 1$. Exchanging $x_2$ and $x_j$ gives $E_{12} \ne 0$.
+- If $E_{11} \ne 0$ but $E_{22} = 0$: exchange $x_1$ and $x_2$, then apply the first case.
+- If $E_{11}$ and $E_{22}$ are both nonzero: the quadratic $E_{22}\,s^2 + (E_{12} + E_{21})\,s + E_{11}$ has degree two, and since $k$ is algebraically closed it has a root $s$. After the shear $x_1 \mapsto x_1 + s\,x_2$ the new coefficient is $B(e_1 + s e_2, e_1 + s e_2) = E_{11} + s(E_{12} + E_{21}) + s^2 E_{22} = 0$, and the first case applies.
+
+Each step is invertible, so left-separation and the Hilbert function survive it, and item 1 follows from the count. Algebraic closure is used only for the root $s$, that is, for an isotropic vector $e_1 + s e_2$.
+
+**Item 2.** Order the words degree-lexicographically with $x_a$ first and $x_b$ second. Since $E_{aa} = 0$, the leading word is $x_a x_b$, and the normal words are a basis of $A_E$ as above. Write $\mathrm{N}$ for the set of normal words. The relation reads $\sum_j \ell_j\, x_j = 0$, so $\varphi \circ \psi = 0$, and $\varepsilon \circ \varphi = 0$ because $\varepsilon$ kills every $x_j$. Exactness is then proved term by term, using only how right multiplication by a letter acts on $\mathrm{N}$: appending $x_i$ to a normal word $w$ gives a normal word unless $w$ ends in $x_a$ and $i = b$.
+
+- *$\varepsilon$ is onto*, since it sends $c \cdot 1$ to $c$.
+- *Exactness at $A_E$.* Every normal word other than $1$ is a shorter normal word followed by its last letter. Splitting an element along this decomposition gives $y = \varepsilon(y) + \sum_j y_j\, x_j$, so $\ker \varepsilon = \sum_j A_E\, x_j = \operatorname{im}\varphi$.
+- *Exactness at $A_E^n$.* Write $y \in A_E$ as $y = y' + y''x_a$, where $y'$ collects the normal words that do not end in $x_a$. Given $f$ with $\varphi(f) = 0$, choose $z = E_{ab}^{-1}\,(f_b)''$. Because $E_{bb} = 0$ and $E_{ab}$ is the coefficient of $x_a$ in $\ell_b$, subtracting $\psi(z)$ removes from the $b$-entry all normal words ending in $x_a$, and $f - \psi(z)$ still lies in $\ker\varphi$. For a tuple $g$ whose $b$-entry has no normal word ending in $x_a$, each product $g_j\, x_j$ is a combination of normal words ending in $x_j$, with no rewriting needed: for $j \ne b$ appending $x_j$ keeps a word normal, and for $j = b$ the words of $g_b$ do not end in $x_a$. Distinct pairs (word, $j$) give distinct normal words. So $\sum_j g_j x_j = 0$ forces $g = 0$. Hence $f = \psi(z)$, and $\ker \varphi = \operatorname{im}\psi$.
+- *$\psi$ is injective.* The hypothesis on $\gamma$ gives $\sum_j \gamma_j \ell_j = \sum_i \bigl(\sum_j E_{ij}\gamma_j\bigr) x_i = x_a$. If $y\,\ell_j = 0$ for every $j$, then $y\, x_a = 0$. Appending $x_a$ never creates the factor $x_a x_b$, because $a \ne b$, so right multiplication by $x_a$ maps $\mathrm{N}$ injectively into $\mathrm{N}$ and $y = 0$.
+
+No step divides, so item 2 holds over every nontrivial commutative ring. For the quantum plane, $E = \begin{pmatrix} 0 & 1 \\ -q & 0 \end{pmatrix}$ with $a = 0$, $b = 1$ and $\gamma = (0, 1)$ satisfies all the hypotheses for every $q$. $\square$

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-strong-aj-figure-eight",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:strong-aj-figure-eight",
+  "kind": "proof",
+  "title": "Proof: the strong AJ conjecture for the figure-eight knot",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-strong-aj-figure-eight"
+  ],
+  "text": "strong-aj-figure-eight-proof.md",
+  "provenance": "authored"
+}

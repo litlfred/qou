@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-homogeneous-braid-genus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:homogeneous-braid-genus",
+  "kind": "proposition",
+  "title": "The genus of closed homogeneous braids",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus",
+    "papers/quantum-observable-universe/blocks/def-polygonal-link-type",
+    "papers/quantum-observable-universe/blocks/prop-alexander-theorem"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-homogeneous-braid-genus"
+  ],
+  "cites": [
+    "references/cromwell1989"
+  ],
+  "tags": [
+    "genus",
+    "seifert-surface",
+    "conway-polynomial",
+    "homogeneous-braid",
+    "figure-eight-knot"
+  ],
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.two_mul_seifertGenus_homogeneous",
+  "text": "homogeneous-braid-genus.md",
+  "provenance": "authored"
+}
