@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-residual-s4-tribimaximal-table",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:residual-s4-tribimaximal-table",
+  "kind": "proposition",
+  "title": "In the cube group S4, the residual pair of a three-fold rotation and the Klein group of a face half-turn and an edge half-turn gives tribimaximal moduli",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tm1-mixing-laws"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-residual-s4-tribimaximal-table"
+  ],
+  "tags": [
+    "pmns",
+    "residual-symmetry",
+    "s4",
+    "tribimaximal"
+  ],
+  "leanRef": "qou:QOU.StandardModel.FlavourResidualS4.table_tbm",
+  "text": "residual-s4-tribimaximal-table.md",
+  "provenance": "authored"
+}
