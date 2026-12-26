@@ -5,8 +5,8 @@ f20_borromean_pion_cloud_and_recoil_bridge_probe.py — Derivation Attack on Fre
 Status (owner card 2026-12-26, "Relabel as conditional on N47"; supersedes the 2026-12-25
 "Selected" label): F20 is Conditional. The classical R_4 arms are excluded by the FCC packing
 ceiling eta_bag <= pi/(3 sqrt 2), conditional on named choice N47 (d = 3/2 lbar_pi, through its
-R_Bor-free mechanisms B/C) and the MIT 1s_{1/2} bag profile: R_4 bags overpack at every spacing in
-the R_Bor-free N47 bracket [1.4208, 1.5764] (audit docs/audits/2026-12-26-f20-rbor-kepler-noncircularity.md,
+mechanism C; mechanism B feeds the PDG rho mass through g_rho^KSRF1 and is not used) and the MIT
+1s_{1/2} bag profile: R_4 bags overpack at d = 3/2 (touching diameter 1.6325 > 1.5) (audit docs/audits/2026-12-26-f20-rbor-kepler-noncircularity.md,
 Lean QOU.Nuclear.F20MicroscopicAxialChargeAndBorromeanRadiusBridge). R_Bor is the remaining arm; it is
 not derived. The R_4 arms also fall -10.9% to -15.8% below the CODATA-required delta G, but that
 comparison no longer decides the choice.
@@ -73,9 +73,10 @@ FLINT_DPS = 110
 
 # Owner card 2026-12-26 ("Relabel as conditional on N47"): why R_4 is dropped.
 F20_RADIUS_STATUS = (
-    "conditional on named choice N47 (spacing d = 3/2 lbar_pi via its R_Bor-free mechanisms B/C) and "
+    "conditional on named choice N47 (spacing d = 3/2 lbar_pi via its mechanism C, the two-pion range "
+    "plus K_4 simplex; mechanism B feeds the PDG rho mass through g_rho^KSRF1 and is not used) and "
     "the MIT 1s_{1/2} bag profile, R_4 is excluded by the FCC packing ceiling (its bags overpack at "
-    "every d in the R_Bor-free N47 bracket [1.4208, 1.5764]; "
+    "d = 3/2: touching diameter 1.6325 > 1.5; "
     "docs/audits/2026-12-26-f20-rbor-kepler-noncircularity.md); R_Bor is the remaining arm, not derived"
 )
 OUT_DPS = 85
