@@ -1,6 +1,6 @@
 Write $c \equiv c'$ if $c - c' \in R_3 + \partial C_4$. If $c \equiv c'$ over the integers, then the same representatives serve for both, so the norms agree. The first part of the proof therefore compares cycles, and only the last step uses hyperbolic geometry.
 
-**The base points.** For any points $p, r \in S$ in place of $x_1$ the cycle changes by an element of $R_3 + \partial C_4$. To see this, add a second point to the front of each simplex and take the boundary. The simplices that keep both moving points are translated by the group from one crossing to the next, so they cancel in pairs, and since $w$ is closed nothing is left at the ends.
+**The base points.** For any points $p, r \in S$ in place of $x_1$ the cycle changes by an element of $R_3 + \partial C_4$. To see this, add a second point to the front of each simplex and take the boundary. When $r$ changes, the simplices that keep both moving points cancel in pairs at each crossing, up to translation by the inverse of the meridian $b$. When $p$ changes, the simplices that keep both fixed points do not depend on the region, so the four at each crossing cancel. In both cases there remain the simplices in which $a$ or $b$ is left out. Their sums telescope from crossing to crossing, and since $w$ is closed the two ends agree and cancel.
 
 **Step 1: the braid relations.** Two words are *alike* if they change every colouring in the same way and their chains are equivalent, for every group and every colouring. This is compatible with putting words one after another. A letter followed by its inverse is like the empty word, and letters far apart can be exchanged, because the chains are equal term by term. For $\sigma_i \sigma_{i+1} \sigma_i$ and $\sigma_{i+1} \sigma_i \sigma_{i+1}$ let $a, b, e$ be the colours of the three strands. Take the chain of the crossing of $a$ and $b$, before and after the strand $e$ has passed over both, and add the vertex $e$ to each simplex. The boundary of the difference consists of the six chains of the two words, and of terms in which $p$ or $r$ is left out. The first kind of term is moved by the group, so it cancels against its translate. The second does not depend on the place in the braid, and its four simplices cancel. So the two words are alike, and words of the same braid have equivalent cycles.
 
@@ -12,7 +12,7 @@ A single strand without crossings has the cycle $0$. So joining it by one crossi
 
 **Step 4: unlinks and two strands.** The trivial braid has the empty chain, so its norm is $0$. A braid on two strands is $\sigma_1^{k}$. Since the chain of the inverse word is minus that of the word for the same colouring, let $k > 0$. The colours of the crossings form one sequence $y_0, y_1, y_2, \dots$, in which the $j$-th crossing has the colours $(y_j, y_{j+1})$. The product $\zeta = y_j y_{j+1}$ does not depend on $j$, and $y_{j+2} = \zeta^{-1} \cdot y_j$. Because the braid is closed, $y_{j+k} = y_j$.
 
-Two of the four simplices of each crossing cancel with two of the next. With $r = x_1 = y_0$, what remains is
+Of the four simplices of each crossing, one cancels with a simplex of the next crossing and one with a simplex of the previous crossing. With $r = x_1 = y_0$, what remains is
 $$
 z_w \;\equiv\; \sum_{j=0}^{k-1} (p,\, r,\, y_j,\, y_{j+1}) \;-\; \sum_{j=0}^{k-1} (p,\, \zeta^{-1} \!\cdot r,\, y_j,\, y_{j+1}) .
 $$

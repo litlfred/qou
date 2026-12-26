@@ -104,8 +104,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-22T18:56:27.208594+00:00",
+ "computedAt": "2026-12-26T15:48:27.858166+00:00",
  "scriptFile": "hydrogen_lines_v2.py",
- "scriptHash": "4558db5bce06",
- "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
+ "scriptHash": "080b09105321",
+ "commitSha": "2f00c11b8fcbbe155d75d15ab97810a14b8c5d3b"
 }

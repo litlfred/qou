@@ -29,60 +29,137 @@
 | `M_R` (`k = 14` desert) | `4.9430679` | `18.17040%` | `1.3123211` | `3.088855%` | `121.16201` | `5.1706899` |
 | `Lambda_EWB` (full desert) | `5.5478700` | `32.62897%` | `1.3380641` | `5.111084%` | `139.93068` | `5.9716584` |
 
-The `M_4C`, `M_R` and `Lambda_EWB` rows above are legacy arms: SM-only running from the boundary, no left–right stage (`k in [6, 8]` is F19, `k_R = 14` is F2, both Fit/display).
+The `M_4C`, `M_R` and `Lambda_EWB` rows above are legacy arms: SM-only running from the boundary, no left–right stage (`k in [6, 8]` is F19, `k_R = 14` is F2, both Fit/display). Sections 1–2 are a legacy display at the retired `alpha_s` threshold seeds `(3/4, 12/5) m_tau(q_0)`, kept for downstream consumers of this witness.
 
-## 3. Left–Right Stage: b–τ, GJ and the Premise-B Charm Lock at `M_U = Lambda_EWB` (`selected = none`)
+## 2b. Self-Consistent `alpha_s` Thresholds (owner card 2026-12-26, `selected = none`)
 
-Implements P2 as restated in PR #15476: `y_b = y_tau` at `M_U = Lambda_EWB(q_0)`; `G_3221` running `M_U -> M_R(k_R)` with `b = (7/5, -7/3, -7)`, `b_BL = 7`; SM (`N_H = 2`) below; P1 `y_t(M_R(k_R)) = g_U(k_R)`. `k_R` is a free named integer (F2); the bracket is `k_R in {12..16}`, the full admissible table is in the witness. The left–right Yukawa β-functions are not given by QOU: `Y_SM` and `Y_BD` are named conventions. No arm is selected.
+Each arm's `alpha_s(M_Z(q_0))` uses that arm's own `m_c(m_c)`, `m_b(m_b)` as heavy-flavour thresholds: the fixed point of `G(alpha) = alpha_up(m_c(alpha), m_b(alpha))`, residual `<= 1e-12`, sampled `|G'|` recorded per arm. Legacy arms, bracket over the five boundary scales:
 
-### Yukawa convention `Y_SM` — convention (not derived in QOU): SM N_H = 2 Yukawa coefficients continued above M_R; this is what the legacy two-stage top arm does (c_self = 9/2)
+| sector | `c_10` | fixed points | `alpha_s(M_Z)*` | max `abs(G')` | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV |
+|---|---|---:|---|---:|---|---|---|
+| `type_b_alpha_s_mid__type_b_leptons__NH2` | `c10_eq_qDim3_sq` | 5/5 | `[0.11718, 0.11805]` | `0.0749` | `[3.956, 5.526]` | `[1.274, 1.329]` | `[91.87, 138.9]` |
+| `type_b_alpha_s_mid__type_b_leptons__NH2` | `c10_eq_classical_9` | 5/5 | `[0.11727, 0.11814]` | `0.0768` | `[3.959, 5.530]` | `[1.249, 1.302]` | `[91.98, 139.1]` |
+| `type_b_alpha_s_mid__type_b_leptons__NH2` | `c10_eq_qOctet_qDim3_sq_minus_1` | 5/5 | `[0.11754, 0.11842]` | `0.0829` | `[3.967, 5.541]` | `[1.179, 1.228]` | `[92.30, 139.6]` |
+| `type_b_alpha_s_mid__type_b_leptons__NH2` | `c10_eq_bare_qDim3_single` | 0/5 | no admissible fixed point | – | – | – | – |
+| `bare_alpha_s_mid__bare_leptons__NH2` | `c10_eq_qDim3_sq` | 5/5 | `[0.11586, 0.11670]` | `0.0706` | `[3.918, 5.472]` | `[1.252, 1.307]` | `[90.35, 136.4]` |
+| `bare_alpha_s_mid__bare_leptons__NH2` | `c10_eq_classical_9` | 5/5 | `[0.11594, 0.11679]` | `0.0724` | `[3.920, 5.475]` | `[1.227, 1.280]` | `[90.44, 136.5]` |
+| `bare_alpha_s_mid__bare_leptons__NH2` | `c10_eq_qOctet_qDim3_sq_minus_1` | 5/5 | `[0.11620, 0.11705]` | `0.0780` | `[3.928, 5.486]` | `[1.157, 1.206]` | `[90.74, 137.0]` |
+| `bare_alpha_s_mid__bare_leptons__NH2` | `c10_eq_bare_qDim3_single` | 0/5 | no admissible fixed point | – | – | – | – |
+| `type_b_alpha_s_mid__type_b_leptons__NH1` | `c10_eq_qDim3_sq` | 5/5 | `[0.11693, 0.11794]` | `0.0747` | `[4.179, 6.298]` | `[1.274, 1.328]` | `[91.79, 138.7]` |
+| `type_b_alpha_s_mid__type_b_leptons__NH1` | `c10_eq_classical_9` | 5/5 | `[0.11702, 0.11803]` | `0.0766` | `[4.182, 6.302]` | `[1.249, 1.302]` | `[91.90, 138.8]` |
+| `type_b_alpha_s_mid__type_b_leptons__NH1` | `c10_eq_qOctet_qDim3_sq_minus_1` | 5/5 | `[0.11728, 0.11830]` | `0.0827` | `[4.190, 6.314]` | `[1.179, 1.227]` | `[92.21, 139.4]` |
+| `type_b_alpha_s_mid__type_b_leptons__NH1` | `c10_eq_bare_qDim3_single` | 0/5 | no admissible fixed point | – | – | – | – |
 
-| `k_R` | `m_b(m_b)` GeV | GJ arm | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_d(2 GeV)` MeV |
-|---:|---:|---|---:|---:|---:|
-| `12` | `5.60337` | `GJ_classical_3` | `1.28574` | `140.949` | `6.0151` |
-| `12` | `5.60337` | `GJ_minus_q_plus4_qdim3` | `0.72215` | `91.5215` | `9.2637` |
-| `12` | `5.60337` | `GJ_minus_q_minus4_qdim3` | `2.39402` | `210.882` | `4.0203` |
-| `12` | `5.60337` | `GJ_norm_qdim3` | `1.25888` | `138.925` | `6.1027` |
-| `13` | `5.58878` | `GJ_classical_3` | `1.31228` | `140.816` | `6.0094` |
-| `13` | `5.58878` | `GJ_minus_q_plus4_qdim3` | `0.73414` | `91.4350` | `9.2549` |
-| `13` | `5.58878` | `GJ_minus_q_minus4_qdim3` | `2.44841` | `210.683` | `4.0165` |
-| `13` | `5.58878` | `GJ_norm_qdim3` | `1.28474` | `138.794` | `6.0969` |
-| `14` (Fit/display, F2) | `5.57506` | `GJ_classical_3` | `1.33738` | `140.700` | `6.0044` |
-| `14` (Fit/display, F2) | `5.57506` | `GJ_minus_q_plus4_qdim3` | `0.74549` | `91.3596` | `9.2473` |
-| `14` (Fit/display, F2) | `5.57506` | `GJ_minus_q_minus4_qdim3` | `2.49984` | `210.509` | `4.0132` |
-| `14` (Fit/display, F2) | `5.57506` | `GJ_norm_qdim3` | `1.30919` | `138.679` | `6.0919` |
-| `15` | `5.56227` | `GJ_classical_3` | `1.36111` | `140.602` | `6.0003` |
-| `15` | `5.56227` | `GJ_minus_q_plus4_qdim3` | `0.75624` | `91.2964` | `9.2409` |
-| `15` | `5.56227` | `GJ_minus_q_minus4_qdim3` | `2.54847` | `210.363` | `4.0105` |
-| `15` | `5.56227` | `GJ_norm_qdim3` | `1.33232` | `138.583` | `6.0877` |
-| `16` | `5.55050` | `GJ_classical_3` | `1.38357` | `140.525` | `5.9970` |
-| `16` | `5.55050` | `GJ_minus_q_plus4_qdim3` | `0.76643` | `91.2464` | `9.2358` |
-| `16` | `5.55050` | `GJ_minus_q_minus4_qdim3` | `2.59449` | `210.248` | `4.0083` |
-| `16` | `5.55050` | `GJ_norm_qdim3` | `1.35420` | `138.507` | `6.0844` |
+## 3. Left–Right Bidoublet Stage: b–τ, GJ and the Premise-B Charm Lock at `M_U = Lambda_EWB` (`selected = none`)
 
-### Yukawa convention `Y_BD` — convention (not derived in QOU): one-loop minimal-bidoublet estimate (gamma_QL = gamma_QR = y_t^2, gamma_Phi = 3 y_t^2 common to b, tau, c, SM-type vertex -2 y_t^2 on y_b; A3-rerun section 2, not checked against a reference): sensitivity arm
+Implements P2 as restated in PR #15476: `y_b = y_tau` at `M_U = Lambda_EWB(q_0)`; `G_3221` running `M_U -> M_R(k_R)`; P1 `y_t(M_R(k_R)) = g_U(k_R)`. Left–right Yukawa betas derived from QOU content (complex bidoublet, chi doublets, `s = 0`, `y_nu = 0`): `(c_self, c_btau, c_ct) = (5, 4, 2)` plus the strange mixing term `6 X y_t^2`. The conventions `Y_SM`, `Y_BD` are dropped. Matching below `M_R`: BD-1 (one doublet light, `N_H = 1`) and BD-III (both light, type III). Gauge content: chi doublets `(1,1,0)` and Delta triplets `(1,0,1)` at `f = 0`. Every row is at its own `alpha_s` threshold fixed point. `m_d` is incomplete (omits the `y_u` term). Open choices are listed in the witness. No arm is selected.
 
-| `k_R` | `m_b(m_b)` GeV | GJ arm | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_d(2 GeV)` MeV |
-|---:|---:|---|---:|---:|---:|
-| `12` | `5.64728` | `GJ_classical_3` | `1.29481` | `140.961` | `6.0156` |
-| `12` | `5.64728` | `GJ_minus_q_plus4_qdim3` | `0.72637` | `91.5294` | `9.2645` |
-| `12` | `5.64728` | `GJ_minus_q_minus4_qdim3` | `2.41240` | `210.900` | `4.0207` |
-| `12` | `5.64728` | `GJ_norm_qdim3` | `1.26772` | `138.937` | `6.1032` |
-| `13` | `5.62963` | `GJ_classical_3` | `1.32093` | `140.827` | `6.0099` |
-| `13` | `5.62963` | `GJ_minus_q_plus4_qdim3` | `0.73816` | `91.4423` | `9.2556` |
-| `13` | `5.62963` | `GJ_minus_q_minus4_qdim3` | `2.46594` | `210.699` | `4.0169` |
-| `13` | `5.62963` | `GJ_norm_qdim3` | `1.29317` | `138.805` | `6.0974` |
-| `14` (Fit/display, F2) | `5.61238` | `GJ_classical_3` | `1.34545` | `140.710` | `6.0049` |
-| `14` (Fit/display, F2) | `5.61238` | `GJ_minus_q_plus4_qdim3` | `0.74924` | `91.3663` | `9.2480` |
-| `14` (Fit/display, F2) | `5.61238` | `GJ_minus_q_minus4_qdim3` | `2.51621` | `210.524` | `4.0135` |
-| `14` (Fit/display, F2) | `5.61238` | `GJ_norm_qdim3` | `1.31707` | `138.689` | `6.0924` |
-| `15` | `5.59562` | `GJ_classical_3` | `1.36847` | `140.611` | `6.0007` |
-| `15` | `5.59562` | `GJ_minus_q_plus4_qdim3` | `0.75967` | `91.3023` | `9.2415` |
-| `15` | `5.59562` | `GJ_minus_q_minus4_qdim3` | `2.56340` | `210.377` | `4.0107` |
-| `15` | `5.59562` | `GJ_norm_qdim3` | `1.33950` | `138.592` | `6.0881` |
-| `16` | `5.57943` | `GJ_classical_3` | `1.39007` | `140.533` | `5.9973` |
-| `16` | `5.57943` | `GJ_minus_q_plus4_qdim3` | `0.76946` | `91.2516` | `9.2363` |
-| `16` | `5.57943` | `GJ_minus_q_minus4_qdim3` | `2.60768` | `210.260` | `4.0085` |
-| `16` | `5.57943` | `GJ_norm_qdim3` | `1.36054` | `138.515` | `6.0847` |
+### `BD1_one_doublet_light__chi_doublets_1_1_0`
+
+BD-1: one bidoublet doublet light (D_2 heavy at M_R); SM N_H = 1 below M_R, Yukawa (9/2, -3/2, 3/2), gauge b = (41/10, -19/6, -7); no strange mixing term below M_R; gauge content (N_Phi, N_chi, N_Delta) = (1, 1, 0): chi_L + chi_R doublets, the content the bidoublet betas assume (folio F6 reading; Lean F6MinimalFundamentalBreakingPremise is a named premise; F6 open).
+
+| `k_R` | GJ arm | `alpha_s(M_Z)*` | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_t^pole` GeV |
+|---:|---|---:|---:|---:|---:|---:|
+| `12` | `GJ_classical_3` | `0.11732` | `5.7565` | `1.2655` | `137.59` | `162.955` |
+| `12` | `GJ_minus_q_plus4_qdim3` | `0.12003` | `5.8758` | `0.7524` (edge) | `93.477` | `164.215` |
+| `12` | `GJ_minus_q_minus4_qdim3` | `0.11516` | `5.6622` | `2.3097` | `197.92` | `161.938` |
+| `12` | `GJ_norm_qdim3` | `0.11741` | `5.7604` | `1.2405` | `135.82` | `162.997` |
+| `13` | `GJ_classical_3` | `0.11721` | `5.8102` | `1.2916` | `137.44` | `166.489` |
+| `13` | `GJ_minus_q_plus4_qdim3` | `0.11994` | `5.9313` | `0.7639` (edge) | `93.363` | `167.792` |
+| `13` | `GJ_minus_q_minus4_qdim3` | `0.11507` | `5.7162` | `2.3640` | `197.91` | `165.457` |
+| `13` | `GJ_norm_qdim3` | `0.11730` | `5.8141` | `1.2659` | `135.67` | `166.532` |
+| `14` (Fit/display, F2) | `GJ_classical_3` | `0.11711` | `5.8704` | `1.3163` | `137.36` | `169.779` |
+| `14` (Fit/display, F2) | `GJ_minus_q_plus4_qdim3` | `0.11985` | `5.9932` | `0.7747` (edge) | `93.275` | `171.117` |
+| `14` (Fit/display, F2) | `GJ_minus_q_minus4_qdim3` | `0.11499` | `5.7766` | `2.4154` | `197.99` | `168.734` |
+| `14` (Fit/display, F2) | `GJ_norm_qdim3` | `0.11720` | `5.8743` | `1.2900` | `135.58` | `169.822` |
+| `15` | `GJ_classical_3` | `0.11701` | `5.9372` | `1.3397` | `137.34` | `172.845` |
+| `15` | `GJ_minus_q_plus4_qdim3` | `0.11976` | `6.0616` | `0.7849` (edge) | `93.213` | `174.212` |
+| `15` | `GJ_minus_q_minus4_qdim3` | `0.11491` | `5.8434` | `2.4640` | `198.18` | `171.790` |
+| `15` | `GJ_norm_qdim3` | `0.11710` | `5.9411` | `1.3127` | `135.56` | `172.888` |
+| `16` | `GJ_classical_3` | `0.11692` | `6.0108` | `1.3618` | `137.37` | `175.704` |
+| `16` | `GJ_minus_q_plus4_qdim3` | `0.11967` | `6.1367` | `0.7946` (edge) | `93.181` | `177.096` |
+| `16` | `GJ_minus_q_minus4_qdim3` | `0.11483` | `5.9169` | `2.5099` | `198.47` | `174.641` |
+| `16` | `GJ_norm_qdim3` | `0.11700` | `6.0148` | `1.3343` | `135.59` | `175.748` |
+
+### `BD1_one_doublet_light__delta_triplets_1_0_1_f_zero`
+
+BD-1: one bidoublet doublet light (D_2 heavy at M_R); SM N_H = 1 below M_R, Yukawa (9/2, -3/2, 3/2), gauge b = (41/10, -19/6, -7); no strange mixing term below M_R; gauge content (1, 0, 1): Delta_L + Delta_R triplets (the earlier producer slopes) with Majorana couplings f_L = f_R = 0 named; general f is open.
+
+| `k_R` | GJ arm | `alpha_s(M_Z)*` | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_t^pole` GeV |
+|---:|---|---:|---:|---:|---:|---:|
+| `12` | `GJ_classical_3` | `0.11726` | `5.7555` | `1.2844` | `137.46` | `165.475` |
+| `12` | `GJ_minus_q_plus4_qdim3` | `0.11998` | `5.8757` | `0.7607` (edge) | `93.440` | `166.752` |
+| `12` | `GJ_minus_q_minus4_qdim3` | `0.11511` | `5.6620` | `2.3494` | `197.70` | `164.459` |
+| `12` | `GJ_norm_qdim3` | `0.11735` | `5.7595` | `1.2590` | `135.69` | `165.517` |
+| `13` | `GJ_classical_3` | `0.11715` | `5.8118` | `1.3087` | `137.34` | `168.719` |
+| `13` | `GJ_minus_q_plus4_qdim3` | `0.11989` | `5.9336` | `0.7713` (edge) | `93.333` | `170.035` |
+| `13` | `GJ_minus_q_minus4_qdim3` | `0.11503` | `5.7184` | `2.3998` | `197.73` | `167.688` |
+| `13` | `GJ_norm_qdim3` | `0.11724` | `5.8157` | `1.2826` | `135.57` | `168.762` |
+| `14` (Fit/display, F2) | `GJ_classical_3` | `0.11706` | `5.8741` | `1.3315` | `137.28` | `171.719` |
+| `14` (Fit/display, F2) | `GJ_minus_q_plus4_qdim3` | `0.11981` | `5.9974` | `0.7813` (edge) | `93.252` | `173.066` |
+| `14` (Fit/display, F2) | `GJ_minus_q_minus4_qdim3` | `0.11495` | `5.7808` | `2.4471` | `197.86` | `170.675` |
+| `14` (Fit/display, F2) | `GJ_norm_qdim3` | `0.11715` | `5.8780` | `1.3047` | `135.51` | `171.762` |
+| `15` | `GJ_classical_3` | `0.11697` | `5.9426` | `1.3528` | `137.28` | `174.495` |
+| `15` | `GJ_minus_q_plus4_qdim3` | `0.11972` | `6.0673` | `0.7906` (edge) | `93.197` | `175.869` |
+| `15` | `GJ_minus_q_minus4_qdim3` | `0.11488` | `5.8492` | `2.4914` | `198.09` | `173.441` |
+| `15` | `GJ_norm_qdim3` | `0.11705` | `5.9465` | `1.3255` | `135.51` | `174.538` |
+| `16` | `GJ_classical_3` | `0.11688` | `6.0174` | `1.3728` | `137.34` | `177.068` |
+| `16` | `GJ_minus_q_plus4_qdim3` | `0.11964` | `6.1435` | `0.7994` (edge) | `93.172` | `178.464` |
+| `16` | `GJ_minus_q_minus4_qdim3` | `0.11481` | `5.9237` | `2.5330` | `198.41` | `176.006` |
+| `16` | `GJ_norm_qdim3` | `0.11697` | `6.0213` | `1.3450` | `135.56` | `177.112` |
+
+### `BD3_both_doublets_light__chi_doublets_1_1_0`
+
+BD-III: both bidoublet doublets light; type-III two-doublet model below M_R with the same Yukawa part (5, 4, 2) and strange term, gauge b = (21/5, -3, -7); gauge content (N_Phi, N_chi, N_Delta) = (1, 1, 0): chi_L + chi_R doublets, the content the bidoublet betas assume (folio F6 reading; Lean F6MinimalFundamentalBreakingPremise is a named premise; F6 open).
+
+| `k_R` | GJ arm | `alpha_s(M_Z)*` | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_t^pole` GeV |
+|---:|---|---:|---:|---:|---:|---:|
+| `12` | `GJ_classical_3` | `0.11773` | `4.6310` | `1.2739` | `131.39` | `160.727` |
+| `12` | `GJ_minus_q_plus4_qdim3` | `0.12047` | `4.7291` | `0.7564` (edge) | `90.871` | `161.971` |
+| `12` | `GJ_minus_q_minus4_qdim3` | `0.11555` | `4.5543` | `2.3268` | `184.22` | `159.728` |
+| `12` | `GJ_norm_qdim3` | `0.11782` | `4.6342` | `1.2487` | `129.80` | `160.768` |
+| `13` | `GJ_classical_3` | `0.11767` | `4.5602` | `1.3014` | `130.58` | `164.002` |
+| `13` | `GJ_minus_q_plus4_qdim3` | `0.12043` | `4.6575` | `0.7685` (edge) | `90.475` | `165.287` |
+| `13` | `GJ_minus_q_minus4_qdim3` | `0.11551` | `4.4855` | `2.3839` | `182.73` | `162.990` |
+| `13` | `GJ_norm_qdim3` | `0.11775` | `4.5634` | `1.2755` | `129.01` | `164.044` |
+| `14` (Fit/display, F2) | `GJ_classical_3` | `0.11761` | `4.4926` | `1.3276` | `129.83` | `167.034` |
+| `14` (Fit/display, F2) | `GJ_minus_q_plus4_qdim3` | `0.12038` | `4.5890` | `0.7800` (edge) | `90.100` | `168.351` |
+| `14` (Fit/display, F2) | `GJ_minus_q_minus4_qdim3` | `0.11547` | `4.4198` | `2.4382` | `181.31` | `166.011` |
+| `14` (Fit/display, F2) | `GJ_norm_qdim3` | `0.11770` | `4.4957` | `1.3010` | `128.26` | `167.076` |
+| `15` | `GJ_classical_3` | `0.11755` | `4.4284` | `1.3526` | `129.12` | `169.843` |
+| `15` | `GJ_minus_q_plus4_qdim3` | `0.12034` | `4.5237` | `0.7909` (edge) | `89.747` | `171.188` |
+| `15` | `GJ_minus_q_minus4_qdim3` | `0.11544` | `4.3572` | `2.4900` | `179.97` | `168.811` |
+| `15` | `GJ_norm_qdim3` | `0.11764` | `4.4313` | `1.3253` | `127.57` | `169.885` |
+| `16` | `GJ_classical_3` | `0.11751` | `4.3674` | `1.3764` | `128.46` | `172.449` |
+| `16` | `GJ_minus_q_plus4_qdim3` | `0.12030` | `4.4616` | `0.8013` (edge) | `89.420` | `173.816` |
+| `16` | `GJ_minus_q_minus4_qdim3` | `0.11541` | `4.2978` | `2.5394` | `178.71` | `171.411` |
+| `16` | `GJ_norm_qdim3` | `0.11759` | `4.3703` | `1.3485` | `126.92` | `172.492` |
+
+### `BD3_both_doublets_light__delta_triplets_1_0_1_f_zero`
+
+BD-III: both bidoublet doublets light; type-III two-doublet model below M_R with the same Yukawa part (5, 4, 2) and strange term, gauge b = (21/5, -3, -7); gauge content (1, 0, 1): Delta_L + Delta_R triplets (the earlier producer slopes) with Majorana couplings f_L = f_R = 0 named; general f is open.
+
+| `k_R` | GJ arm | `alpha_s(M_Z)*` | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_t^pole` GeV |
+|---:|---|---:|---:|---:|---:|---:|
+| `12` | `GJ_classical_3` | `0.11768` | `4.5901` | `1.2935` | `131.04` | `163.139` |
+| `12` | `GJ_minus_q_plus4_qdim3` | `0.12043` | `4.6880` | `0.7649` (edge) | `90.740` | `164.399` |
+| `12` | `GJ_minus_q_minus4_qdim3` | `0.11552` | `4.5145` | `2.3676` | `183.50` | `162.142` |
+| `12` | `GJ_norm_qdim3` | `0.11777` | `4.5932` | `1.2678` | `129.46` | `163.180` |
+| `13` | `GJ_classical_3` | `0.11762` | `4.5226` | `1.3191` | `130.27` | `166.129` |
+| `13` | `GJ_minus_q_plus4_qdim3` | `0.12039` | `4.6197` | `0.7762` (edge) | `90.353` | `167.425` |
+| `13` | `GJ_minus_q_minus4_qdim3` | `0.11548` | `4.4489` | `2.4209` | `182.06` | `165.118` |
+| `13` | `GJ_norm_qdim3` | `0.11771` | `4.5257` | `1.2928` | `128.70` | `166.170` |
+| `14` (Fit/display, F2) | `GJ_classical_3` | `0.11757` | `4.4589` | `1.3434` | `129.55` | `168.876` |
+| `14` (Fit/display, F2) | `GJ_minus_q_plus4_qdim3` | `0.12035` | `4.5549` | `0.7869` (edge) | `89.990` | `170.202` |
+| `14` (Fit/display, F2) | `GJ_minus_q_minus4_qdim3` | `0.11545` | `4.3868` | `2.4712` | `180.72` | `167.855` |
+| `14` (Fit/display, F2) | `GJ_norm_qdim3` | `0.11766` | `4.4619` | `1.3164` | `127.99` | `168.918` |
+| `15` | `GJ_classical_3` | `0.11752` | `4.3987` | `1.3663` | `128.87` | `171.405` |
+| `15` | `GJ_minus_q_plus4_qdim3` | `0.12031` | `4.4937` | `0.7969` (edge) | `89.651` | `172.756` |
+| `15` | `GJ_minus_q_minus4_qdim3` | `0.11542` | `4.3283` | `2.5187` | `179.45` | `170.375` |
+| `15` | `GJ_norm_qdim3` | `0.11761` | `4.4017` | `1.3387` | `127.33` | `171.448` |
+| `16` | `GJ_classical_3` | `0.11748` | `4.3423` | `1.3880` | `128.25` | `173.736` |
+| `16` | `GJ_minus_q_plus4_qdim3` | `0.12028` | `4.4361` | `0.8064` (edge) | `89.339` | `175.107` |
+| `16` | `GJ_minus_q_minus4_qdim3` | `0.11539` | `4.2733` | `2.5636` | `178.27` | `172.700` |
+| `16` | `GJ_norm_qdim3` | `0.11757` | `4.3451` | `1.3598` | `126.73` | `173.779` |
 
 Comparison values (PDG 2024) are in `comparison_boundary_pdg2024` and the non-gating `comparison_checks_not_gating` block only; they select nothing.
