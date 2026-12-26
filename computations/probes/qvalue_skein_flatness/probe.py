@@ -21,12 +21,13 @@ import time
 import mpmath as mp
 
 from qou_substrate.constants import q_at, _E_MEV
+from qou_substrate.precision import COMPUTE_DPS, set_compute_dps
 
-mp.mp.dps = 70
+set_compute_dps()   # shared working precision (70 dps by default)
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 
-Q0 = q_at(70)
+Q0 = q_at(COMPUTE_DPS)
 QI = 1 / Q0
 H = Q0 - QI
 Z_D = Q0 ** 3 / (Q0 ** 2 + 1)
@@ -159,7 +160,7 @@ def main():
     qe = [r["q_exp"] for r in rows]
     res = {
         "prereg": "PREREGISTRATION.md",
-        "convention": "D", "q0_anchor": "proton", "readout": "second_row", "dps": 70,
+        "convention": "D", "q0_anchor": "proton", "readout": "second_row", "dps": COMPUTE_DPS,
         "n": len(rows),
         "reproduction": repro,
         "H1_rho_Qbare_Qexp": spearman([r["qb"] for r in rows], qe),
