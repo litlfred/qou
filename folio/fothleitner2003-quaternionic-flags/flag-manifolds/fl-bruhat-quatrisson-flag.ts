@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:fl-bruhat-quatrisson-flag",
-  title: "Proposition 5.1, corrected (The Bruhat $4$-vector field on $F_n$)",
+  title: "Proposition 5.1, corrected (The Bruhat quatrisson structure on $F_n$)",
   proofs: ["prf:fl-bruhat-quatrisson-flag"],
   lean: { ref: "fothleitner2003:FothLeitner2003.FlagManifold.prop_5_1", validation: "leanok" },
   authorNotes: [
