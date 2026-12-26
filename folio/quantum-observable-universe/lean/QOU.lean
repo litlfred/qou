@@ -3271,6 +3271,7 @@ import QOU.Gravity.EinsteinBianchiHalf
 import QOU.Gravity.N28F26BlackHoleThermoKssAndAreaSpectrumBridge
 import QOU.Gravity.N28PalatiniBicovariantUniquenessBridge
 import QOU.Gravity.PalatiniFrameVariation
+import QOU.Gravity.ContactUnitAndMassUnit
 import QOU.Gravity.PalatiniTraceReversal
 import QOU.Gravity.StressEnergyConservation
 import QOU.GrobnerShirshov.BlockSplayPBW
