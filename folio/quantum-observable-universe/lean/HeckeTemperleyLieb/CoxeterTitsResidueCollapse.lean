@@ -70,7 +70,7 @@ lemma two_le_length_of_eta {w t₁ t₂ : W} (h12 : t₁ ≠ t₂)
     _ ≤ (cs.rightInvSeq ω).toFinset.card := Finset.card_le_card hsub
     _ ≤ (cs.rightInvSeq ω).length := List.toFinset_card_le _
     _ = ω.length := cs.length_rightInvSeq ω
-    _ = ℓ (π ω) := hlen
+    _ = ℓ (π ω) := Eq.symm hlen
 
 /-- Three pairwise-distinct elements with `η = 1` force `ℓ(w) ≥ 3`. -/
 lemma three_le_length_of_eta {w t₁ t₂ t₃ : W} (h12 : t₁ ≠ t₂)
@@ -92,7 +92,7 @@ lemma three_le_length_of_eta {w t₁ t₂ t₃ : W} (h12 : t₁ ≠ t₂)
     _ ≤ (cs.rightInvSeq ω).toFinset.card := Finset.card_le_card hsub
     _ ≤ (cs.rightInvSeq ω).length := List.toFinset_card_le _
     _ = ω.length := cs.length_rightInvSeq ω
-    _ = ℓ (π ω) := hlen
+    _ = ℓ (π ω) := Eq.symm hlen
 
 /-! ## The `m = 3` collapse -/
 

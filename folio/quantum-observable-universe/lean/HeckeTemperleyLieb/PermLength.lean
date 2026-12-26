@@ -126,7 +126,7 @@ theorem invCount_wordProd_le (ω : List (Fin n)) :
 theorem invCount_le_length (w : Perm (Fin (n + 1))) :
     invCount w ≤ (permCoxeterSystem n).length w := by
   obtain ⟨ω, hlen, hw⟩ := (permCoxeterSystem n).exists_reduced_word w
-  rw [← hlen, hw]
+  rw [hw, hlen]
   exact invCount_wordProd_le ω
 
 /-- **Coxeter length is the inversion count.** -/
