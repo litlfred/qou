@@ -29,6 +29,10 @@ Lean: `QOU/Nuclear/NucleonExclusionIsospin.lean`, any algebra over a commutative
   Cauchy decomposition. That is not a nucleon. An isospin 1/2 triple that obeys strand exclusion needs one more factor, such as ordinary spin. The paper says on the same page that antisymmetry of the three
   quarks and the colour singlet are inputs. No independent spin action follows from the operator (`2026-12-26-two-nucleon-hamiltonian-levels`, project note, section 4).
 
+* **It has to be one factor per strand.** A factor carried by the whole particle, such as the second action found on the aether factor, is not touched when two strands are
+  exchanged, so isospin stays symmetric and equal to 3/2. By argument, not Lean. The paper does use quark spin, as Dirac quark fields and as `V_spin`; it does not derive it. The weak-coupling thread needs
+  the same statement for its `g_A`.
+
 ## 3. What exclusion would then leave
 Assume exclusion for nucleons, levels with `M` states for each kind, spin independent of isospin, and the lowest levels filled.
 
