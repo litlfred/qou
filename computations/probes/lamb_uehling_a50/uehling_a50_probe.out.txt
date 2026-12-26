@@ -1,0 +1,39 @@
+{
+  "q0Anchor": "independent",
+  "contact_moment": "2/5",
+  "J": "5*pi/64",
+  "J_by_s": "5*pi/64",
+  "A": "pi/16",
+  "B": "pi/32",
+  "cert_L2": [
+    true,
+    "2*pi",
+    true,
+    "12*pi"
+  ],
+  "cert_L2_F2_as_preregistered": false,
+  "coefficients": {
+    "1S": {
+      "Za4": "-4/15",
+      "Za5": "5*pi/48"
+    },
+    "2S": {
+      "Za4": "-4/15",
+      "Za5": "5*pi/48"
+    },
+    "3S": {
+      "Za4": "-4/15",
+      "Za5": "5*pi/48"
+    },
+    "2P": {
+      "Za4": "0",
+      "Za5": "0"
+    }
+  },
+  "dE5_2S_minus_2P_MHz": "0.242546911455",
+  "lamb_derived_before_MHz": "1050.559",
+  "lamb_derived_after_MHz": "1050.801547",
+  "experiment_MHz": "1057.845(9)",
+  "P2_held": true,
+  "P3_held": true
+}
