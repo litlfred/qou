@@ -1,6 +1,6 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.DensityQuat
 import QOU.Transcendental.HyperbolicVolume.Neumann.DetFinThreeApply
-import QOU.BraidsAndKnots.NeumannFrames.LiftBasic
+import QOU.Transcendental.HyperbolicVolume.Neumann.LiftFunction
 
 /-!
 # The density in the coordinates `xᵢ / x₀`

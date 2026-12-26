@@ -1,17 +1,17 @@
 import QOU.Transcendental.HyperbolicVolume.ThickThin.ExistsCuspSystem
 
 /-!
-# Outside small horoballs the quotient is compact
+# Outside small horoballs around finitely many cusps the quotient is compact
 
-Let `Γ` be discrete, act freely on `H³`, and have finite covolume. Let `N` be an invariant set that contains, for every parabolic element
-`γ`, the points that `γ` moves by a deviation less than some `ε(γ) > 0`. These points form a horoball, which may be as small as we like. Then
-the points outside `N` lie in the translates of one compact set.
+Let `Γ` be discrete, act freely on `H³`, and have finite covolume. Choose a number `ε(γ) > 0` for every parabolic element `γ`. The points
+that `γ` moves by a deviation less than `ε(γ)` form a horoball, which may be as small as we like. Then there are finitely many parabolic
+elements, such that every point lies in a translate of one of their horoballs or in a translate of one compact set.
 
 **Why.** Suppose that a parabolic element has a small deviation at `y`. Move away from its ideal point, up to the point `y'` where the least
 deviation of a parabolic element is `1/100`. Then `y'` lies in a translate of a fixed compact set, so up to conjugation there are finitely
 many such elements, and one number `ε` is enough for all of them.
 
-Archimedean step: T3 Kleinian.exists_isCompact_compl
+Archimedean step: T3 Kleinian.exists_isCompact_finite
 -/
 
 set_option autoImplicit false
@@ -22,11 +22,11 @@ namespace QOU.HyperbolicVolume
 
 open QOU.FluidDynamics
 
-/-- **Outside small horoballs the quotient is compact.** -/
-theorem Kleinian.exists_isCompact_compl {Γ : Type*} [Group Γ] {φ : Γ →* SL2} (h : Kleinian φ) {F : Set H3} (hF : MeasurableSet F)
-    (hFt : H3.vol F ≠ ⊤) (hcov : ∀ y, ∃ γ, smulH (φ γ) y ∈ F) {N : Set H3} (hN : ∀ γ y, smulH (φ γ) y ∈ N → y ∈ N)
-    (hpar : ∀ γ, trE (ent (φ γ)) = 2 → γ ≠ 1 → ∃ ε > 0, ∀ y, dev (φ γ) y < ε → y ∈ N) :
-    ∃ A : Set H3, IsCompact A ∧ ∀ y ∉ N, ∃ γ, smulH (φ γ) y ∈ A := by
+/-- **Outside small horoballs around finitely many cusps the quotient is compact.** -/
+theorem Kleinian.exists_isCompact_finite {Γ : Type*} [Group Γ] {φ : Γ →* SL2} (h : Kleinian φ) {F : Set H3} (hF : MeasurableSet F)
+    (hFt : H3.vol F ≠ ⊤) (hcov : ∀ y, ∃ γ, smulH (φ γ) y ∈ F) {ε₀ : Γ → ℝ} (hpar : ∀ γ, trE (ent (φ γ)) = 2 → γ ≠ 1 → 0 < ε₀ γ) :
+    ∃ A : Set H3, IsCompact A ∧ ∃ P : Set Γ, P.Finite ∧ (∀ γ ∈ P, trE (ent (φ γ)) = 2 ∧ γ ≠ 1) ∧
+      ∀ y, (∃ γ, smulH (φ γ) y ∈ A) ∨ ∃ γ ∈ P, ∃ k, dev (φ γ) (smulH (φ k) y) < ε₀ γ := by
   -- a compact set for the points at which all parabolic elements have deviation at least `ε`
   have hcpt : ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 100 → ∃ A : Set H3, IsCompact A ∧
       ∀ y, (∀ γ, trE (ent (φ γ)) = 2 → γ ≠ 1 → ε ≤ dev (φ γ) y) → ∃ γ, smulH (φ γ) y ∈ A := fun ε h0 h1 => by
@@ -38,26 +38,15 @@ theorem Kleinian.exists_isCompact_compl {Γ : Type*} [Group Γ] {φ : Γ →* SL
     exact ⟨γ, Metric.mem_cthickening_of_dist_le _ _ _ _ hγ (by rwa [dist_smulH])⟩
   obtain ⟨A, hA, hA'⟩ := hcpt (1 / 100) (by norm_num) le_rfl
   -- one `ε` for the elements that move a point of `A` a little
-  obtain ⟨ε, h0, h1, hε⟩ : ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 / 100 ∧ ∀ γ, trE (ent (φ γ)) = 2 → γ ≠ 1 → (∃ y ∈ A, dist y (smulH (φ γ) y) ≤ 4) →
-      ∀ y, dev (φ γ) y < ε → y ∈ N := by
-    have hfin := h.finite_dist_le hA.isBounded 4
-    obtain ⟨ε, h0, h1, h2⟩ : ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 / 100 ∧ ∀ γ ∈ {γ : Γ | ∃ y ∈ A, dist y (smulH (φ γ) y) ≤ 4},
-        trE (ent (φ γ)) = 2 → γ ≠ 1 → ∀ y, dev (φ γ) y < ε → y ∈ N := by
-      refine Set.Finite.induction_on _ hfin ⟨1 / 100, by norm_num, le_rfl, by simp⟩ fun {γ s} _ _ ih => ?_
-      obtain ⟨ε, h0, h1, h2⟩ := ih
-      by_cases hγ : trE (ent (φ γ)) = 2 ∧ γ ≠ 1
-      · obtain ⟨ε', h0', h2'⟩ := hpar γ hγ.1 hγ.2
-        refine ⟨min ε ε', lt_min h0 h0', (min_le_left _ _).trans h1, fun γ' hγ' t n y hy => ?_⟩
-        rcases hγ' with rfl | hγ'
-        · exact h2' y (hy.trans_le (min_le_right _ _))
-        · exact h2 γ' hγ' t n y (hy.trans_le (min_le_left _ _))
-      · refine ⟨ε, h0, h1, fun γ' hγ' t n y hy => ?_⟩
-        rcases hγ' with rfl | hγ'
-        · exact (hγ ⟨t, n⟩).elim
-        · exact h2 γ' hγ' t n y hy
-    exact ⟨ε, h0, h1, fun γ t n hy => h2 γ hy t n⟩
+  let P : Set Γ := {γ : Γ | (∃ y ∈ A, dist y (smulH (φ γ) y) ≤ 4) ∧ trE (ent (φ γ)) = 2 ∧ γ ≠ 1}
+  have hPf : P.Finite := (h.finite_dist_le hA.isBounded 4).subset fun γ hγ => hγ.1
+  obtain ⟨ε, h0, h1, hε⟩ : ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 / 100 ∧ ∀ γ ∈ P, ε ≤ ε₀ γ := by
+    obtain ⟨ε, h1, h2⟩ := (((Filter.eventually_all_finite hPf).2 fun γ hγ => (Ioo_mem_nhdsGT (hpar γ hγ.2.1 hγ.2.2) :
+      ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), _)).and (Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1 / 100) :
+        ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), _)).exists
+    exact ⟨ε, h2.1, h2.2.le, fun γ hγ => (h1 γ hγ).2.le⟩
   obtain ⟨B, hB, hB'⟩ := hcpt ε h0 h1
-  refine ⟨B, hB, fun y hy => hB' y fun γ htr hne => ?_⟩
+  refine ⟨B, hB, P, hPf, fun γ hγ => hγ.2, fun y => or_iff_not_imp_right.2 fun hy => hB' y fun γ htr hne => ?_⟩
   by_contra hlt
   have hlt := not_le.1 hlt
   refine hy ?_
@@ -114,20 +103,23 @@ theorem Kleinian.exists_isCompact_compl {Γ : Type*} [Group Γ] {φ : Γ →* SL
     · have := h.one_le_dev_mul hβ₀ e₀ hc (smulH g x')
       rw [hx'] at this
       linarith
-  refine hN k _ (hε (k * γ₀ * k⁻¹) ?_ ?_ ⟨_, hk, ?_⟩ _ ?_)
-  · rw [map_mul, map_mul, map_inv, trE_conj]
-    have h2 : φ γ₀ = g * Tm β₀ * g⁻¹ := by rw [← e₀]; group
-    rw [h2, trE_conj]
-    show (1 : ℂ) + 1 = 2
-    norm_num
-  · intro h2
-    refine hne₀ ?_
-    calc γ₀ = k⁻¹ * (k * γ₀ * k⁻¹) * k := by group
-      _ = 1 := by rw [h2]; group
-  · refine dist_le_of_dev_le ?_
-    rw [map_mul, map_mul, map_inv, dev_smulH, hx']
-    norm_num
-  · rw [map_mul, map_mul, map_inv, dev_smulH]
-    exact hsmall
+  have hmem : k * γ₀ * k⁻¹ ∈ P := by
+    refine ⟨⟨_, hk, ?_⟩, ?_, ?_⟩
+    rotate_left
+    · rw [map_mul, map_mul, map_inv, trE_conj]
+      have h2 : φ γ₀ = g * Tm β₀ * g⁻¹ := by rw [← e₀]; group
+      rw [h2, trE_conj]
+      show (1 : ℂ) + 1 = 2
+      norm_num
+    · intro h2
+      refine hne₀ ?_
+      calc γ₀ = k⁻¹ * (k * γ₀ * k⁻¹) * k := by group
+        _ = 1 := by rw [h2]; group
+    · refine dist_le_of_dev_le ?_
+      rw [map_mul, map_mul, map_inv, dev_smulH, hx']
+      norm_num
+  refine ⟨_, hmem, k, ?_⟩
+  rw [map_mul, map_mul, map_inv, dev_smulH]
+  exact hsmall.trans_le (hε _ hmem)
 
 end QOU.HyperbolicVolume

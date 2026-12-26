@@ -25,7 +25,7 @@ variable {Γ : Subgroup SL2C}
 theorem FrameField.IsDensity.setIntegral_eq [Countable Γ] {S : FrameField Γ} {κ : (Fin 3 → ℝ) → ℂ} (hκ : S.IsDensity κ)
     {D D' : Set (Fin 3 → ℝ)} (hD : D ⊆ upperHalfSpace) (hD' : D' ⊆ upperHalfSpace) (h : IsFundamentalDomain Γ D hypVolume)
     (h' : IsFundamentalDomain Γ D' hypVolume) :
-    ∫ p in D, κ p = ∫ p in D', κ p ∧ (IntegrableOn κ D ↔ IntegrableOn κ D') := by
+    (∫ p in D, κ p) = (∫ p in D', κ p) ∧ (IntegrableOn κ D ↔ IntegrableOn κ D') := by
   let F : (Fin 3 → ℝ) → ℂ := (upperHalfSpace \ S.link).indicator fun p => κ p * (p 2 : ℂ) ^ 3
   have hm : ∀ p ∈ upperHalfSpace \ S.link, F p = κ p * (p 2 : ℂ) ^ 3 := fun p hp => indicator_of_mem hp _
   have hn : ∀ p ∉ upperHalfSpace \ S.link, F p = 0 := fun p hp => indicator_of_notMem hp _
