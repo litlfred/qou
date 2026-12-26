@@ -39,7 +39,7 @@ Tier: proved.
 
 open Module Polynomial
 
-namespace QOU.MathlibExt.CartanCriterion
+namespace LieAlgebra.CartanCriterion
 
 section Interp
 
@@ -488,4 +488,4 @@ theorem exists_abelian_cartan_of_isSemisimple [IsSemisimple K L] :
 
 end Consequences
 
-end QOU.MathlibExt.CartanCriterion
+end LieAlgebra.CartanCriterion
