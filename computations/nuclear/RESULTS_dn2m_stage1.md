@@ -790,3 +790,34 @@ still move by more than 0.01 points between 40, 48 and 98 (c1bP Q_β domain 12.6
 before levelling. Nothing is adopted. The ±10 window stays the named constant in production. The quantile reference
 also changes c1bP at mw 10 (B 0.559 → 0.571 %, Q_β domain 13.48 → 13.16 %). These are reported only: by the
 preregistration, the miss against data plays no part in choosing between the references.
+
+## Stage 23: the 1/mw tail law fails narrowly (outcome X)
+
+Preregistered in `PREREGISTRATION_dn2m_stage23_ln_tail_law.md` (commit 6f8cab35a8, before any number). The derivation
+there predicted δP(mw) = δP∞ + c/mw, from the shell oscillation of the levels about the smoothed counting function
+in the gap equation. New c1bP tables at mw = 56, 64, 80 and 128 (quantile reference, LN at its fixed point). Tests are
+on per-entry δP/Δ̄, M ≥ 48. The script is `dn2m_stage23_tail_law_tests.py`.
+
+| pair (a, b) | median abs step (Δ̄) | s(a, b) = step / (1/a − 1/b) | vs median s |
+|---|---|---|---|
+| (40, 48) | 0.0055 | 1.3231 | -19.7% |
+| (48, 56) | 0.0045 | 1.5002 | -8.9% |
+| (56, 64) | 0.0036 | 1.5992 | -2.9% |
+| (64, 80) | 0.0053 | 1.6941 | +2.9% |
+| (80, 98) | 0.0044 | 1.9340 | +17.5% |
+| (98, 128) | 0.0053 | 2.2216 | +34.9% |
+
+- **T1 (tail law): FAIL.** s must stay within ±30 % of its median. It rises steadily from 1.32 to 2.22, and the last
+  pair is at +34.9 %. The log-divergence alternative predicts a factor of about 3.2 over this range. The observed
+  factor is 1.68, roughly s ∝ mw^0.45. So the drift falls off faster than the uniform ladder's log mw, but slower than
+  the derived 1/mw.
+- **T2 (limit): PASS.** The median |δP∞(64, 98) − δP∞(98, 128)| is 0.0062 Δ̄ (95th percentile 0.027, max 0.064).
+  The raw 98 → 128 step is 0.0053 Δ̄.
+
+**Reading: outcome (X).** The preregistered rule puts T1 first, so the 1/mw derivation is not confirmed. T2's pass
+does not rescue it, because the extrapolation assumes that law. Step 2 of the derivation needs the offsets δ_j to be
+bounded and to have a stable mean. The steady growth of s suggests they are not, at these j. Two candidate reasons,
+neither tested here, are: (i) above the Fermi surface the spectrum leaves the shell regime, as the N_max = 26 basis
+thins out; (ii) from mw ≈ jf the window is clipped at the bottom, so only the upper side grows. The window limit is
+recorded as it stands. With the density-following reference, the drift per step is ≈ 0.005 Δ̄ at mw 40–128, against
+0.035–0.04 Δ̄ with the uniform ladder. Nothing is adopted; production keeps ±10.
