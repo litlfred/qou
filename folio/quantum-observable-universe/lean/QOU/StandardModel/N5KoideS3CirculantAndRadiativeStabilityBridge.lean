@@ -39,18 +39,6 @@ private theorem pos_mul_cancel_left
   · exact heq
   · exact absurd h.symm (ne_of_lt (mul_lt_mul_of_pos_left hgt ha))
 
-/-- Constructive positivity of the right factor when `0 < a` and `0 < a * b`. -/
-private theorem pos_of_mul_pos_left
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_trichotomy b 0 with hneg | hzero | hpos
-  · have hmul : a * b < a * 0 := mul_lt_mul_of_pos_left hneg ha
-    rw [mul_zero] at hmul
-    exact absurd hab (not_lt_of_ge (le_of_lt hmul))
-  · rw [hzero, mul_zero] at hab
-    exact absurd hab (lt_irrefl 0)
-  · exact hpos
-
 /-- Elementary symmetric sum `e₁(s₁, s₂, s₃) = s₁ + s₂ + s₃`. -/
 def symE1 {R : Type*} [CommRing R] (s1 s2 s3 : R) : R := s1 + s2 + s3
 

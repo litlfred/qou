@@ -21,6 +21,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Group.Invertible.Basic
+import QOU.Core.RingInverse
 
 namespace QOU.BraidKnot
 
@@ -77,16 +78,11 @@ through `Ring.inverse_eq_inv'` and `invOf_eq_inv`. -/
 
 variable {R : Type*} [CommRing R]
 
-/-- `Ring.inverse a = b` from `a * b = 1`. -/
-private theorem ringInverse_eq_of_mul_eq_one {a b : R} (h : a * b = 1) :
-    Ring.inverse a = b :=
-  Ring.inverse_unit ⟨a, b, h, by rw [mul_comm]; exact h⟩
-
 /-- `d = 0` over a commutative ring: the ratio is `-q^2`. -/
 theorem symAltRatio_zero_ring (q : R) (hq : IsUnit q) :
     (1 * q + 0) * Ring.inverse (-Ring.inverse q + 0) = -q ^ 2 := by
   have hq' := Ring.mul_inverse_cancel q hq
-  rw [ringInverse_eq_of_mul_eq_one (a := -Ring.inverse q + 0) (b := -q)
+  rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (a := -Ring.inverse q + 0) (b := -q)
     (by linear_combination hq')]
   ring
 
@@ -96,7 +92,7 @@ theorem symAltRatio_full_ring (q : R) (hq : IsUnit q) :
         * Ring.inverse (-Ring.inverse q + -(q - Ring.inverse q))
       = -Ring.inverse q ^ 2 := by
   have hq' := Ring.mul_inverse_cancel q hq
-  rw [ringInverse_eq_of_mul_eq_one (a := -Ring.inverse q + -(q - Ring.inverse q))
+  rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (a := -Ring.inverse q + -(q - Ring.inverse q))
     (b := -Ring.inverse q) (by linear_combination hq')]
   ring
 
@@ -112,7 +108,7 @@ theorem symAltRatio_half_ring [Invertible (2 : R)] (q : R) (hq : IsUnit q)
   have i2 : (2 : R) * ⅟2 = 1 := mul_invOf_self 2
   generalize Ring.inverse (q ^ 2 + 1) = w at hw
   generalize (⅟2 : R) = t at i2 ⊢
-  rw [ringInverse_eq_of_mul_eq_one (a := -Ring.inverse q + -((q - Ring.inverse q) * t))
+  rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (a := -Ring.inverse q + -((q - Ring.inverse q) * t))
     (b := -(2 * q * w))
     (by linear_combination (-2 * w * (t - 1)) * hq' + (2 * t) * hw + (1 - 2 * w) * i2)]
   linear_combination (-2 * t * w) * hq' + (2 * (t - 1)) * hw + (1 - 2 * w) * i2

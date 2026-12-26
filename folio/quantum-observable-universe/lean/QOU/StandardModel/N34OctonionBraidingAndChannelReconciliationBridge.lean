@@ -73,16 +73,6 @@ namespace QOU.StandardModel.N34OctonionBraidingAndChannelReconciliationBridge
 
 /-! ## §0. Shared Ordered-Ring Positivity Helpers -/
 
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hmul_le
-    exact not_lt_of_ge hmul_le hab
-
 private lemma zero_of_pos_mul_eq_zero
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {a b : R} (ha : 0 < a) (hab : a * b = 0) : b = 0 := by
@@ -200,11 +190,11 @@ theorem octonion_classical_split_braid_obstruction
       _ = (q ^ 2 + 1) * (q ^ 2 - 1) ^ 2 := by rw [hqd, hqh]
   have hfac2 : (q ^ 2 + 1) * (q ^ 2 - 1) ^ 2 = (q ^ 4 - 1) * (q ^ 2 - 1) := by ring
   have hq_pos : 0 < q := lt_trans zero_lt_one hq
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hinv]; exact zero_lt_one)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; exact zero_lt_one) hq_pos.le
   have hqi_lt1 : qi < 1 := by
     have hmul : q * qi < q * 1 := by rw [hinv, mul_one]; exact hq
     have hdiff : 0 < q * (1 - qi) := by linarith only [hmul]
-    have h1 : 0 < 1 - qi := pos_of_pos_mul_pos hq_pos hdiff
+    have h1 : 0 < 1 - qi := pos_of_mul_pos_right hdiff hq_pos.le
     linarith only [h1]
   have hdh2_pos : 0 < (q + qi) * (q - qi) ^ 2 :=
     mul_pos (by linarith only [hq_pos, hqi_pos]) (pow_pos (by linarith only [hq, hqi_lt1]) 2)
@@ -286,7 +276,7 @@ theorem jimbo_uq_sl3_hecke_ybe_and_unique_baryon_line
       (∀ i j k, jimboR1 q qi w i j k = -qi * w i j k) →
       (∀ i j k, jimboR2 q qi w i j k = -qi * w i j k) →
       ∀ i j k, w i j k = w .r .g .b * baryonEps3 qi i j k) := by
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hinv]; exact zero_lt_one)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; exact zero_lt_one) hq_pos.le
   have hq_plus_qi_pos : 0 < q + qi := by linarith only [hq_pos, hqi_pos]
   have hq2qi : q ^ 2 * qi = q := by linear_combination q * hinv
   have hqqi2 : q * qi ^ 2 = qi := by linear_combination qi * hinv
@@ -419,7 +409,7 @@ theorem kazhdan_wenzl_six_braiding_triality_collapse
   have hcyc_pos : 0 < η ^ 2 + η + 1 := by
     have hsq : 0 ≤ (2 * η + 1) ^ 2 := sq_nonneg _
     have h4gt : 0 < 4 * (η ^ 2 + η + 1) := by linarith only [h4pos, hsq]
-    exact pos_of_pos_mul_pos (by norm_num : (0 : R) < 4) h4gt
+    exact pos_of_mul_pos_right h4gt (le_of_lt (by norm_num : (0 : R) < 4))
   have hcube_iff : η ^ 3 = 1 ↔ η = 1 := by
     constructor
     · intro h3
@@ -431,7 +421,7 @@ theorem kazhdan_wenzl_six_braiding_triality_collapse
   have hqi_lt1 : qi < 1 := by
     have hmul : q * qi < q * 1 := by rw [hinv, mul_one]; exact hq
     have hdiff : 0 < q * (1 - qi) := by linarith only [hmul]
-    have h1 : 0 < 1 - qi := pos_of_pos_mul_pos hq_pos hdiff
+    have h1 : 0 < 1 - qi := pos_of_mul_pos_right hdiff hq_pos.le
     linarith only [h1]
   have hh_pos : 0 < q - qi := by linarith only [hq, hqi_lt1]
   refine ⟨⟨hω3, hω6⟩, ?_, h4pos, hcyc_pos, hcube_iff, ?_, ⟨hh_pos, by ring, by ring⟩⟩
@@ -529,27 +519,27 @@ theorem ribbon_trace_antisymmetrizer_cutoff_and_zN_hierarchy
         (-2 * q ^ 6 * z - q ^ 6 * z ^ 3) * h3 + 4 * q ^ 5 * z ^ 2 * h4 +
         (-q ^ 4 * z - 2 * q ^ 4 * z ^ 3) * h5 + 3 * q ^ 3 * z ^ 2 * h6 +
         -2 * q ^ 2 * z ^ 3 * h7 + q * z ^ 2 * h8 - z ^ 3 * h9
-  have hz5_pos : 0 < z5 := pos_of_pos_mul_pos hd5_pos (by rw [hz5]; exact hq9_pos)
+  have hz5_pos : 0 < z5 := pos_of_mul_pos_right (by rw [hz5]; exact hq9_pos) hd5_pos.le
   have hz5_lt_z3 : z5 < z3 := by
     have hdiff : (q ^ 4 + q ^ 2 + 1) * (q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1) * (z3 - z5) =
         q ^ 5 * (q ^ 2 + 1) := by
       linear_combination (q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1) * hz3 - (q ^ 4 + q ^ 2 + 1) * hz5
     have hpos : 0 < z3 - z5 :=
-      pos_of_pos_mul_pos (mul_pos hd3_pos hd5_pos) (by rw [hdiff]; exact mul_pos hq5_pos hd2_pos)
+      pos_of_mul_pos_right (by rw [hdiff]; exact mul_pos hq5_pos hd2_pos) (le_of_lt (mul_pos hd3_pos hd5_pos))
     linarith only [hpos]
   have hz3_lt_z2 : z3 < z2 := by
     have hdiff : (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * (z2 - z3) = q ^ 3 := by
       linear_combination (q ^ 4 + q ^ 2 + 1) * hz2 - (q ^ 2 + 1) * hz3
     have hpos : 0 < z2 - z3 :=
-      pos_of_pos_mul_pos (mul_pos hd2_pos hd3_pos) (by rw [hdiff]; exact hq3_pos)
+      pos_of_mul_pos_right (by rw [hdiff]; exact hq3_pos) (le_of_lt (mul_pos hd2_pos hd3_pos))
     linarith only [hpos]
   have hz2_lt_q : z2 < q := by
     have hdiff : (q ^ 2 + 1) * (q - z2) = q := by linear_combination -hz2
-    have hpos : 0 < q - z2 := pos_of_pos_mul_pos hd2_pos (by rw [hdiff]; exact hq_pos)
+    have hpos : 0 < q - z2 := pos_of_mul_pos_right (by rw [hdiff]; exact hq_pos) hd2_pos.le
     linarith only [hpos]
   have ha2_z2 : 0 < tauA2 qi z2 := by
     have h := (hfac z2).1
-    exact pos_of_pos_mul_pos hq_pos (by rw [h]; linarith only [hz2_lt_q])
+    exact pos_of_mul_pos_right (by rw [h]; linarith only [hz2_lt_q]) hq_pos.le
   have ha3_z2 : tauA3 q qi z2 = 0 := by
     have h := (hfac z2).2.1
     rw [hz2] at h
@@ -562,7 +552,7 @@ theorem ribbon_trace_antisymmetrizer_cutoff_and_zN_hierarchy
     exact zero_of_pos_mul_eq_zero hq9_pos h0
   have ha2_z3 : 0 < tauA2 qi z3 := by
     have h := (hfac z3).1
-    exact pos_of_pos_mul_pos hq_pos (by rw [h]; linarith only [hz3_lt_z2, hz2_lt_q])
+    exact pos_of_mul_pos_right (by rw [h]; linarith only [hz3_lt_z2, hz2_lt_q]) hq_pos.le
   have ha3_z3_eq : (q ^ 4 + q ^ 2 + 1) ^ 2 * tauA3 q qi z3 = q ^ 2 + 1 := by
     have h := (hfac z3).2.1
     have h1 : (q ^ 4 + q ^ 2 + 1) * (q - z3) = q * (q ^ 2 + 1) := by linear_combination -hz3
@@ -579,7 +569,7 @@ theorem ribbon_trace_antisymmetrizer_cutoff_and_zN_hierarchy
       zero_of_pos_mul_eq_zero hq4_pos (by linear_combination hmul)
     linarith only [h0]
   have ha3_z3_pos : 0 < tauA3 q qi z3 :=
-    pos_of_pos_mul_pos (pow_pos hd3_pos 2) (by rw [ha3_z3_eq]; exact hd2_pos)
+    pos_of_mul_pos_right (by rw [ha3_z3_eq]; exact hd2_pos) (le_of_lt (pow_pos hd3_pos 2))
   have ha4_z3 : tauA4 qi z3 = 0 := by
     have h := (hfac z3).2.2
     rw [hz3] at h
@@ -587,7 +577,7 @@ theorem ribbon_trace_antisymmetrizer_cutoff_and_zN_hierarchy
     exact zero_of_pos_mul_eq_zero hq9_pos h0
   have ha2_z5 : 0 < tauA2 qi z5 := by
     have h := (hfac z5).1
-    exact pos_of_pos_mul_pos hq_pos (by rw [h]; linarith only [hz5_lt_z3, hz3_lt_z2, hz2_lt_q])
+    exact pos_of_mul_pos_right (by rw [h]; linarith only [hz5_lt_z3, hz3_lt_z2, hz2_lt_q]) hq_pos.le
   have hq3_gt_d2z5 : 0 < q ^ 3 - (q ^ 2 + 1) * z5 := by
     have hsub : q ^ 3 - (q ^ 2 + 1) * z5 = (q ^ 2 + 1) * (z2 - z5) := by linear_combination -hz2
     rw [hsub]
@@ -600,11 +590,10 @@ theorem ribbon_trace_antisymmetrizer_cutoff_and_zN_hierarchy
   have hq_gt_z5 : 0 < q - z5 := by linarith only [hz5_lt_z3, hz3_lt_z2, hz2_lt_q]
   have ha3_z5 : 0 < tauA3 q qi z5 := by
     have h := (hfac z5).2.1
-    exact pos_of_pos_mul_pos hq4_pos (by rw [h]; exact mul_pos hq_gt_z5 hq3_gt_d2z5)
+    exact pos_of_mul_pos_right (by rw [h]; exact mul_pos hq_gt_z5 hq3_gt_d2z5) hq4_pos.le
   have ha4_z5 : 0 < tauA4 qi z5 := by
     have h := (hfac z5).2.2
-    exact pos_of_pos_mul_pos hq9_pos
-      (by rw [h]; exact mul_pos (mul_pos hq_gt_z5 hq3_gt_d2z5) hq5_gt_d3z5)
+    exact pos_of_mul_pos_right (by rw [h]; exact mul_pos (mul_pos hq_gt_z5 hq3_gt_d2z5) hq5_gt_d3z5) hq9_pos.le
   -- Exact N32 mirror shifts:
   have hmir2 : (q ^ 2 + 1) * (z2 - (q - qi)) = qi := by linear_combination hz2 + q * hinv
   have hmir3 : (q ^ 4 + q ^ 2 + 1) * (z3 - (q - qi)) = qi := by

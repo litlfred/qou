@@ -87,17 +87,6 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.BosonLadderWeinbergBarGradingAndPlancherelN12
 
-/-- Constructive strict-ordered-ring helper: deduce `0 < b` from `0 < a` and `0 < a * b`. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hle : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hle
-    exact not_lt_of_ge hle hab
-
 /-- Constructive strict-ordered-ring helper: if `0 ≤ t` and `t ≤ 1`, then `t ^ k ≤ 1`. -/
 private lemma pow_le_one_of_unit_interval
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -642,7 +631,7 @@ theorem plancherelTwoP_steps_and_strict_monotonicity_2_4_6_8
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
   have hsub : q * (1 - qi) = q - 1 := by linear_combination -hq
-  have hqi_lt1 : qi < 1 := sub_pos.mp (pos_of_pos_mul_pos hq_pos (by rw [hsub]; linarith))
+  have hqi_lt1 : qi < 1 := sub_pos.mp (pos_of_mul_pos_right (by rw [hsub]; linarith) hq_pos.le)
   have hh_ne : q - qi ≠ 0 := ne_of_gt (by linarith)
   obtain ⟨_, h01, h12, h23, h34⟩ := hmono (q - qi) hh_ne
   exact ⟨h01, h12, h23, h34⟩
@@ -672,9 +661,9 @@ theorem ocneanuTwoRowCleared_partition_and_strict_monotonicity
     linear_combination -2 * hq
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hsub : q * (1 - qi) = q - 1 := by linear_combination -hq
-  have hqi_lt1 : qi < 1 := sub_pos.mp (pos_of_pos_mul_pos hq_pos (by rw [hsub]; linarith))
+  have hqi_lt1 : qi < 1 := sub_pos.mp (pos_of_mul_pos_right (by rw [hsub]; linarith) hq_pos.le)
   have hq2_gt1 : 1 < q ^ 2 := by
     have hm := mul_lt_mul hq_gt1 (le_of_lt hq_gt1) h1 (le_of_lt hq_pos)
     simpa [sq] using hm
@@ -739,7 +728,7 @@ theorem ocneanuTwoRowCleared_partition_and_strict_monotonicity
           ((q ^ 2 + 1 + qi ^ 2) * q ^ (2 * n) + qi ^ (2 * n))) := by
       rw [hdiff_q2]
       exact mul_pos (by linarith) hinner_pos
-    have hstep_pos := pos_of_pos_mul_pos (lt_trans h1 hq2_gt1) hscaled_pos
+    have hstep_pos := pos_of_mul_pos_right hscaled_pos (le_of_lt (lt_trans h1 hq2_gt1))
     exact ⟨hpos, sub_pos.mp hstep_pos⟩
   exact ⟨hpart, hall, ⟨(hall 1).2, (hall 2).2, (hall 3).2⟩⟩
 
@@ -978,7 +967,7 @@ theorem zh_swap_falsification_certificate
     have hscaled :
         0 < 625 * (5 * (plancherelTwoP 4 h * (4 + h ^ 2)) ^ 2 - 128 * (plancherelTwoP 2 h) ^ 2) := by
       linarith
-    have hpos := pos_of_pos_mul_pos h625_pos hscaled
+    have hpos := pos_of_mul_pos_right hscaled h625_pos.le
     linarith
   · intro h hh h16
     obtain ⟨_, hp2, hp3, _⟩ := plancherelTwoP_binomial_closed_forms h
@@ -1026,7 +1015,7 @@ theorem zh_swap_falsification_certificate
         0 < (16 : R) ^ 8 *
           (128 * (plancherelTwoP 2 h) ^ 2 - 5 * (plancherelTwoP 3 h * (4 + h ^ 2)) ^ 2) := by
       linarith
-    have hlow_pos := pos_of_pos_mul_pos h16_8_pos hscaled_can
+    have hlow_pos := pos_of_mul_pos_right hscaled_can h16_8_pos.le
     exact ⟨by linarith, hup⟩
 
 /-- **Non-Vacuous Conditional Premise Carrier (`0` Global Instances, `selected = "none"`):**

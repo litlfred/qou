@@ -69,17 +69,6 @@ Way (`qou-8lxd`) colour-action and strong-CP derivation-gap beans (`qou-ni4b`, `
 
 namespace QOU.EightfoldWay.Su3ColourK0K4LevelThreeChannelAndStrongCpFraming
 
-/-- Helper: deduce `0 < b` from `0 < a` and `0 < a * b` in a strict ordered commutative ring. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hmul_le
-    exact not_lt_of_ge hmul_le hab
-
 /-! ## Section 1: `qou-ni4b` & `qou-pa2f` — Commutant Bound & `K0` vs `K4` Classification -/
 
 /-- **`H_3(q)` Wedderburn Dimension & Derived Regular-Commutant Bound (`qou-ni4b`, `qou-pa2f`).**
@@ -273,8 +262,8 @@ theorem k4_transported_4x4_yang_baxter_iff_p2_q2_eq_one
         ((k4TransportGen1 p pi q qi).mul (k4TransportGen0 p pi q qi)).mul (k4TransportGen1 p pi q qi) ↔
       p ^ 2 = 1 ∧ q ^ 2 = 1 := by
   have h1 : (0 : R) < 1 := zero_lt_one
-  have hpi_pos : 0 < pi := pos_of_pos_mul_pos hp_pos (by rw [hp]; exact h1)
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hpi_pos : 0 < pi := pos_of_mul_pos_right (by rw [hp]; exact h1) hp_pos.le
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   constructor
   · intro hbraid
     have hdef02 : (k4YangBaxterDefect p pi q qi).m02 = 0 := by
@@ -395,11 +384,10 @@ theorem level3_z3_vs_level2_zD_exact_and_ordered
   have hdiff : (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * (zD - z3) = q ^ 3 := by
     linear_combination (q ^ 4 + q ^ 2 + 1) * hzD - (q ^ 2 + 1) * hz3
   have hz3_pos : 0 < z3 :=
-    pos_of_pos_mul_pos hd3_pos (by rw [hz3]; exact pow_pos hq_pos 5)
+    pos_of_mul_pos_right (by rw [hz3]; exact pow_pos hq_pos 5) hd3_pos.le
   have hz3_lt_zD : z3 < zD := by
     have hpos : 0 < zD - z3 :=
-      pos_of_pos_mul_pos (mul_pos hd2_pos hd3_pos)
-        (by rw [hdiff]; exact pow_pos hq_pos 3)
+      pos_of_mul_pos_right (by rw [hdiff]; exact pow_pos hq_pos 3) (le_of_lt (mul_pos hd2_pos hd3_pos))
     exact sub_pos.mp hpos
   exact ⟨hzD_laur, hz3_laur, hdiff, hz3_pos, hz3_lt_zD⟩
 
@@ -470,7 +458,7 @@ theorem single_t29_bar_asymmetric_vs_balanced_3x3_singlet_cp_even
       (∀ Θ Θbar : R, Θ * Θbar = 1 → Θbar = Θ → (Θ - 1) * (Θ + 1) = 0) := by
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hpow_gt1 : ∀ n : Nat, 1 < q ^ (n + 1) := by
     intro n
     induction n with
@@ -491,7 +479,7 @@ theorem single_t29_bar_asymmetric_vs_balanced_3x3_singlet_cp_even
   have hqi9_lt1 : qi ^ 9 < 1 := by
     have hsub : q ^ 9 * (1 - qi ^ 9) = q ^ 9 - 1 := by linear_combination -hq69
     have hpos : 0 < 1 - qi ^ 9 :=
-      pos_of_pos_mul_pos (lt_trans h1 hq9_gt1) (by rw [hsub]; linarith)
+      pos_of_mul_pos_right (by rw [hsub]; linarith) (le_of_lt (lt_trans h1 hq9_gt1))
     exact sub_pos.mp hpos
   have hq6_lt_q12 : q ^ 6 < q ^ 12 := by
     have hm : q ^ 6 * 1 < q ^ 6 * q ^ 6 :=

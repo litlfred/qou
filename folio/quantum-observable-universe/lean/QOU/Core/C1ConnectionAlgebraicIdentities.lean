@@ -6,6 +6,7 @@ import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import QOU.Nuclear.C1ZeroSideExponents
+import QOU.Core.RingInverse
 
 set_option autoImplicit false
 
@@ -55,18 +56,11 @@ namespace QOU.QBeta.C1ConnectionAlgebra
 open scoped BigOperators Matrix Polynomial
 open Polynomial Matrix
 
-/-- A right inverse is the `Ring.inverse` (commutative monoid with zero). -/
-theorem ringInverse_eq_of_mul_eq_one {R : Type*} [CommRing R] {a b : R} (h : a * b = 1) :
-    Ring.inverse a = b := by
-  have hu : IsUnit a := isUnit_of_mul_eq_one a b h
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
-    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hu, one_mul]
-
 /-- `Ring.inverse` of a unit times anything splits. -/
 theorem ringInverse_unit_mul {R : Type*} [CommRing R] {u : R} (hu : IsUnit u) (x : R) :
     Ring.inverse (u * x) = Ring.inverse u * Ring.inverse x := by
   by_cases hx : IsUnit x
-  · apply ringInverse_eq_of_mul_eq_one
+  · apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     have h1 := Ring.mul_inverse_cancel u hu
     have h2 := Ring.mul_inverse_cancel x hx
     linear_combination (x * Ring.inverse x) * h1 + h2
@@ -77,7 +71,7 @@ theorem ringInverse_unit_mul {R : Type*} [CommRing R] {u : R} (hu : IsUnit u) (x
 theorem map_ringInverse {R S : Type*} [CommRing R] [CommRing S] (σ : R →+* S) {x : R}
     (hx : IsUnit x) : σ (Ring.inverse x) = Ring.inverse (σ x) := by
   symm
-  apply ringInverse_eq_of_mul_eq_one
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
   rw [← map_mul, Ring.mul_inverse_cancel x hx, map_one]
 
 /-! ## §1. Companion system and Casoratian propagation -/
@@ -225,7 +219,7 @@ theorem casoratian_ratio_elliptic {R : Type*} [CommRing R] {p z : R}
   have h2 : W0 * Ring.inverse W0 = 1 := Ring.mul_inverse_cancel _ hW0
   have h3 : Ring.inverse d * d = 1 := Ring.inverse_mul_cancel _ hden
   have hinv : Ring.inverse (m * W0 * Ring.inverse d) = Ring.inverse m * Ring.inverse W0 * d := by
-    apply ringInverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     linear_combination (W0 * Ring.inverse W0 * (Ring.inverse d * d)) * h1
       + (Ring.inverse d * d) * h2 + h3
   rw [hinv]
@@ -365,7 +359,7 @@ theorem chi_reflection_law {R : Type*} [CommRing R] (σ : R →+* R)
     linear_combination (σ (P 0 1) * σ (P 1 0) * Ring.inverse (σ (P 0 1) * σ (P 1 0))) * k1 + k2
   refine ⟨?_, hprod⟩
   symm
-  apply ringInverse_eq_of_mul_eq_one
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
   rw [mul_comm]
   exact hprod
 

@@ -79,12 +79,6 @@ private lemma inv_pos_of_gt_one {v vi : R} (hv : v * vi = 1) (hv1 : 1 < v) : 0 <
     exact False.elim (not_lt_of_ge h1 zero_lt_one)
   · exact hpos
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 private lemma pow_pos_of_pos {x : R} (hx : 0 < x) : ∀ n : ℕ, 0 < x ^ n
   | 0 => by simp [zero_lt_one]
   | n + 1 => by
@@ -96,7 +90,7 @@ private lemma inv_lt_one_of_gt_one {v vi : R} (hv : v * vi = 1) (hv1 : 1 < v) : 
   have hmul : v * (1 - vi) = v - 1 := by
     calc v * (1 - vi) = v - v * vi := by ring
       _ = v - 1 := by rw [hv]
-  have hsub : 0 < 1 - vi := pos_of_mul_pos_left hvpos (by rw [hmul]; linarith)
+  have hsub : 0 < 1 - vi := pos_of_mul_pos_right (by rw [hmul]; linarith) hvpos.le
   linarith
 
 end Helpers
@@ -334,7 +328,7 @@ theorem f9_branch1_vs_branch0_jarlskog_strict_sandwich {R : Type*}
     have : 0 < q2 * v := mul_pos hq2pos hvpos
     linarith
   have hJ0_pos : 0 < J0 := by
-    apply pos_of_mul_pos_left hden_pos
+    refine pos_of_mul_pos_right ?_ hden_pos.le
     rw [hJ0_clr]
     have ht : 0 < 2 * v * q3 ^ 2 * h := mul_pos (mul_pos (by linarith) hq3sq) hhpos
     exact mul_pos (mul_pos (by linarith) (by linarith)) hfac_pos
@@ -352,7 +346,7 @@ theorem f9_branch1_vs_branch0_jarlskog_strict_sandwich {R : Type*}
     have hpos : 0 < q2 ^ 6 * q3 ^ 3 * (J1 - v * J0) := by
       rw [hmul]
       exact mul_pos (mul_pos (mul_pos (mul_pos (by linarith) hh4pos) hfac_pos) hq2pos) hv2_sub1
-    exact sub_pos.mp (pos_of_mul_pos_left hden_pos hpos)
+    exact sub_pos.mp (pos_of_mul_pos_right hpos hden_pos.le)
   have hub : J1 < v ^ 3 * J0 := by
     have hmul : q2 ^ 6 * q3 ^ 3 * (v ^ 3 * J0 - J1) =
         4 * v ^ 2 * h ^ 5 * q3 ^ 2 * (2 * h + q2 * v) * (v ^ 2 - 1) := by
@@ -366,7 +360,7 @@ theorem f9_branch1_vs_branch0_jarlskog_strict_sandwich {R : Type*}
       rw [hmul]
       exact mul_pos (mul_pos (mul_pos (mul_pos (show 0 < 4 * v ^ 2 by linarith) hh5pos) hq3sq) hfac_pos)
         hv2_sub1
-    exact sub_pos.mp (pos_of_mul_pos_left hden_pos hpos)
+    exact sub_pos.mp (pos_of_mul_pos_right hpos hden_pos.le)
   exact ⟨hdiff, hJ0_pos, hlb, hub⟩
 
 end Pillar1F9FinalBinaryBit
@@ -521,13 +515,13 @@ theorem strong_cp_cdvw_reduced_mass_and_radiative_hierarchy {R : Type*}
      mc ^ 2 * ms ^ 2 * mt ^ 2 < mc ^ 2 * MW ^ 4) := by
   have hsum_pos : 0 < mu + md := by linarith
   have hmd_pos : 0 < md := lt_trans hmu hmud
-  have hmstar_pos : 0 < m_star := pos_of_mul_pos_left hsum_pos (by rw [hmstar]; exact mul_pos hmu hmd_pos)
+  have hmstar_pos : 0 < m_star := pos_of_mul_pos_right (by rw [hmstar]; exact mul_pos hmu hmd_pos) hsum_pos.le
   have hmstar_lt_mu : m_star < mu := by
     have hmul : (mu + md) * (mu - m_star) = mu ^ 2 := by
       calc (mu + md) * (mu - m_star) = mu ^ 2 + mu * md - (mu + md) * m_star := by ring
         _ = mu ^ 2 + mu * md - mu * md := by rw [hmstar]
         _ = mu ^ 2 := by ring
-    exact sub_pos.mp (pos_of_mul_pos_left hsum_pos (by rw [hmul]; exact pow_pos_of_pos hmu 2))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [hmul]; exact pow_pos_of_pos hmu 2) hsum_pos.le)
   have hamhm_id : (mu + md) * (mu + md - 4 * m_star) = (md - mu) ^ 2 := by
     calc (mu + md) * (mu + md - 4 * m_star)
         = (mu + md) ^ 2 - 4 * ((mu + md) * m_star) := by ring
@@ -535,7 +529,7 @@ theorem strong_cp_cdvw_reduced_mass_and_radiative_hierarchy {R : Type*}
       _ = (md - mu) ^ 2 := by ring
   have hamhm_lt : 4 * m_star < mu + md := by
     have hdiff_pos : 0 < (md - mu) ^ 2 := pow_pos_of_pos (by linarith) 2
-    exact sub_pos.mp (pos_of_mul_pos_left hsum_pos (by rw [hamhm_id]; exact hdiff_pos))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [hamhm_id]; exact hdiff_pos) hsum_pos.le)
   have hmc_pos : 0 < mc := lt_trans hms hmsc
   have hmb_pos : 0 < mb := lt_trans hmc_pos hmcb
   have hMW_pos : 0 < MW := lt_trans hmb_pos hmbW

@@ -75,16 +75,6 @@ namespace QOU.StandardModel.N64A4StarIsotropyAndN34BringBridge
 
 /-! ## §0. Shared Ordered-Ring Positivity Helpers -/
 
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hmul_le
-    exact not_lt_of_ge hmul_le hab
-
 private lemma nonneg_of_pos_mul_nonneg
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {a b : R} (ha : 0 < a) (hab : 0 ≤ a * b) : 0 ≤ b := by
@@ -667,7 +657,7 @@ theorem q_dilation_kinetic_symbol_and_continuum_defect_bounds
     lam ^ 4 ≤ 12 * (qGap q qi - lam ^ 2) ∧
     lam ^ 2 < qGap q qi := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hinv]; exact zero_lt_one)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; exact zero_lt_one) hq_pos.le
   have hQ_eq : qGap q qi = (q - 1) ^ 2 * qi := by
     unfold qGap
     linear_combination -(q - 2) * hinv
@@ -730,7 +720,7 @@ private lemma reebTower_pos_of_pos
     ∀ n : ℕ, 1 ≤ n → 0 < reebTower q qi n := by
   intro n hn
   have hq_pos : 0 < q := lt_trans zero_lt_one hq
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hinv]; exact zero_lt_one)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; exact zero_lt_one) hq_pos.le
   have hqn_gt1 : 1 < q ^ n := one_lt_pow₀ hq (by omega)
   have hfac : reebTower q qi n = (q ^ n - 1) ^ 2 * qi ^ n := by
     unfold reebTower
@@ -761,7 +751,7 @@ theorem reeb_tower_strict_convexity_and_quadratic_lower_bound
     (∀ n : ℤ, ((n : R) ^ 2) * qGap q qi ≤ reebTowerZ q qi n) ∧
     (∀ n : ℤ, 2 ≤ n.natAbs → ((n : R) ^ 2) * qGap q qi < reebTowerZ q qi n) := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hinv]; exact zero_lt_one)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; exact zero_lt_one) hq_pos.le
   have hQ_pos : 0 < qGap q qi := by
     have hQ_eq : qGap q qi = (q - 1) ^ 2 * qi := by
       unfold qGap; linear_combination -(q - 2) * hinv
@@ -884,7 +874,7 @@ theorem n64_s4_hyperplane_split_and_f14_cell_action_lock
     unfold sumSq2 proj4P3
     linear_combination -8 * v.x5 * hv
   have hq_pos : 0 < q := lt_trans zero_lt_one hq
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hinv]; exact zero_lt_one)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; exact zero_lt_one) hq_pos.le
   have hF14_eq : q ^ 2 * f14CellAction q qi = qGap q qi := by
     unfold f14CellAction qGap
     have h2 : q ^ 2 * qi ^ 2 = 1 := pow_mul_inv_pow hinv 2
@@ -977,11 +967,11 @@ theorem n34_irreducible_chirality_countermodels_g21_and_psl27
     (q ^ 2 - qi ^ 2 = (q - qi) * (q + qi) ∧ 0 < q ^ 2 - qi ^ 2) := by
   dsimp only
   have hq_pos : 0 < q := lt_trans zero_lt_one hq
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hinv]; exact zero_lt_one)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; exact zero_lt_one) hq_pos.le
   have hqi_lt1 : qi < 1 := by
     have hmul : q * qi < q * 1 := by rw [hinv, mul_one]; exact hq
     have hdiff : 0 < q * (1 - qi) := by linarith
-    have h1 : 0 < 1 - qi := pos_of_pos_mul_pos hq_pos hdiff
+    have h1 : 0 < 1 - qi := pos_of_mul_pos_right hdiff hq_pos.le
     linarith
   have hbraid_pos : 0 < q ^ 2 - qi ^ 2 := by
     have hfac : q ^ 2 - qi ^ 2 = (q - qi) * (q + qi) := by ring

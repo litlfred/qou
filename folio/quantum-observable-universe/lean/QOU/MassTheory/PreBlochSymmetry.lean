@@ -1,4 +1,5 @@
 import QOU.MassTheory.TriangulationBlochClass
+import QOU.Core.RingInverse
 
 /-!
 # The symmetry relations of the pre-Bloch group over a commutative ring
@@ -31,12 +32,6 @@ noncomputable section
 
 variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
 
-omit [Nontrivial F] [DecidableEq F] in
-theorem inverse_eq {a b : F} (h : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
-    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel _ ha, one_mul]
-
 /-- The five-term relation with its three composite arguments given by their equations:
 `t = y/x`, `s = (1 − x)/(1 − y)`, and the fourth argument is `t·s`. -/
 theorem five_term {x y t s : F} (h : Admissible x y) (ht : t * x = y)
@@ -52,7 +47,7 @@ theorem five_term {x y t s : F} (h : Admissible x y) (ht : t * x = y)
   have hw : (1 - Ring.inverse y) * (-(y * Ring.inverse (1 - y))) = 1 := by
     linear_combination Ring.inverse (1 - y) * eY + eB
   have h4 : (1 - Ring.inverse x) * Ring.inverse (1 - Ring.inverse y) = t * s := by
-    rw [inverse_eq hw, ← h3, ← h5]
+    rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hw, ← h3, ← h5]
     linear_combination (y * Ring.inverse (1 - y)) * eX
   rwa [h3, h4, h5] at e
 
@@ -69,7 +64,7 @@ theorem reflSum_one_sub (x : F) : reflSum (1 - x) = reflSum x := by
   simp only [reflSum, sub_sub_cancel, add_comm]
 
 theorem invSum_eq {x x' : F} (h : x * x' = 1) : invSum x = cls x + cls x' := by
-  rw [invSum, inverse_eq h]
+  rw [invSum, QOU.Core.RingInverse.inverse_eq_of_mul_eq_one h]
 
 theorem invSum_inv {x x' : F} (h : x * x' = 1) : invSum x' = invSum x := by
   rw [invSum_eq h, invSum_eq ((mul_comm _ _).trans h), add_comm]
@@ -185,7 +180,7 @@ theorem three_smul_reflSum :
   have r1 := reflSum_inv ha h2
   have r2 := reflSum_inv hb h3
   rw [reflSum_one_sub] at r2
-  rw [inverse_eq ha, invSum_eq ha, invSum_eq hb,
+  rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one ha, invSum_eq ha, invSum_eq hb,
     invSum_eq (show (1 - a) * (1 - b) = 1 by linear_combination a * hb + b * ha)]
   simp only [reflSum] at r1 r2 ⊢
   linear_combination (norm := module) -r1 - r2

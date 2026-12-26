@@ -83,20 +83,10 @@ namespace QOU.StandardModel.N28LinearizedGravitonDispersionAndCtBridge
 
 /-! ## §0. Shared Ordered-Ring Positivity Helpers -/
 
-private lemma pos_of_mul_pos_left
-    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {a b : K} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hmul : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hmul
-    exact not_lt_of_ge hmul hab
-
 private lemma lt_of_mul_pos_sub
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {a b c : K} (ha : 0 < a) (h : 0 < a * (c - b)) : b < c := by
-  have hcb : 0 < c - b := pos_of_mul_pos_left ha h
+  have hcb : 0 < c - b := pos_of_mul_pos_right h ha.le
   linarith
 
 private lemma nonneg_of_mul_pos_nonneg
@@ -318,7 +308,7 @@ theorem pivotal_ordering_and_directional_envelope
      directionalPivotalSpeedSq q qi n1 n2 n3 ≤ q ^ 2) := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
   have hqi_pos : 0 < qi := by
-    apply pos_of_mul_pos_left hq_pos
+    refine pos_of_mul_pos_right ?_ hq_pos.le
     rw [hq]; exact zero_lt_one
   have hqi_lt1 : qi < 1 := by
     apply lt_of_mul_pos_sub hq_pos
@@ -442,7 +432,7 @@ theorem woronowicz_isotropic_lichnerowicz_dispersion_hierarchy
   have hdBM1 : (H + 2) - kBMNum H = H * (2 * H ^ 2 + 6 * H + 3) := by
     unfold kBMNum; ring
   have hkPal_pos : 0 < kPal := by
-    apply pos_of_mul_pos_left hD2
+    refine pos_of_mul_pos_right ?_ hD2.le
     rw [hkPal]; unfold kPalNum
     have hp : 0 < H + 2 := by linarith
     have hp3 : 0 < (H + 2) ^ 3 := cube_pos_ring hp
@@ -499,7 +489,7 @@ theorem woronowicz_isotropic_lichnerowicz_dispersion_hierarchy
       linear_combination homGR - homPal
     rw [heq]; linarith
   have hcg_pos : 0 < cgPal2 := by
-    apply pos_of_mul_pos_left homPal2_pos
+    refine pos_of_mul_pos_right ?_ homPal2_pos.le
     rw [hcg]; exact hk2
   have hcg_lt1 : cgPal2 < 1 := by
     apply lt_of_mul_pos_sub homPal2_pos
@@ -543,7 +533,7 @@ theorem bare_pivotal_tensor_speed_exceeds_one
     0 < H ∧ 1 < cT ∧ ∀ ε : K, 0 ≤ ε → (ε < cT - 1 ↔ 3 * ε * (ε + 2) < H) := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
   have hqi_pos : 0 < qi := by
-    apply pos_of_mul_pos_left hq_pos
+    refine pos_of_mul_pos_right ?_ hq_pos.le
     rw [hq]; exact zero_lt_one
   have hqi_lt : qi < 1 := by
     have h := mul_lt_mul_of_pos_right hq1 hqi_pos
@@ -560,7 +550,7 @@ theorem bare_pivotal_tensor_speed_exceeds_one
       linarith
     · intro h
       have h0 : 0 < cT - 1 - ε :=
-        pos_of_mul_pos_left hsum (by rw [hid]; linarith)
+        pos_of_mul_pos_right (by rw [hid]; linarith) hsum.le
       linarith
   refine ⟨hH_pos, ?_, hiff⟩
   have h := (hiff 0 le_rfl).2 (by linarith)
@@ -651,7 +641,7 @@ theorem a4_star_uv_dispersion_envelope_and_scale_suppression
       show N ^ 2 * (13 * (a ^ 2 * S2)) = 13 * (N ^ 2 * (a ^ 2 * S2)) by ring]
   have hlam2 : 0 < lam ^ 2 := sq_pos_ring hlam
   have hHeff_pos : 0 < Heff := by
-    apply pos_of_mul_pos_left hlam2
+    refine pos_of_mul_pos_right ?_ hlam2.le
     rw [hHeff]; exact mul_pos hH0_pos ha2
   have hHeff_hi : N ^ 2 * Heff ≤ H0 := by
     have h1 := mul_le_mul_of_nonneg_left hscale_sq hH0_pos.le

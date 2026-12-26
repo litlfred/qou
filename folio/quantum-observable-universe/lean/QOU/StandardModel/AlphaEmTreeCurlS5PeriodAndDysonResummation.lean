@@ -79,17 +79,6 @@ solar/galactic patch benchmark):
 
 namespace QOU.StandardModel.AlphaEmTreeCurlS5PeriodAndDysonResummation
 
-/-- Constructive ordered-ring helper: deduce `0 < b` from `0 < a` and `0 < a * b`. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hle : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le ha.le
-    rw [mul_zero] at hle
-    exact not_lt_of_ge hle hab
-
 /-- Constructive ordered-ring helper: deduce `b ≤ c` from `0 < a` and `a * b ≤ a * c`. -/
 private lemma le_of_pos_mul_le
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -360,7 +349,7 @@ theorem zpowUnit_pos_and_strictMono_of_one_lt
     (∀ {s₁ s₂ : ℤ}, s₁ < s₂ → zpowUnit q qi s₁ < zpowUnit q qi s₂) := by
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hb9 : 0 < qIntBal9 q qi := by unfold qIntBal9; positivity
   have hb10 : 0 < qIntBal10 q qi := by unfold qIntBal10; positivity
   have hP9 : 0 < P9 q qi := mul_pos hb9 hb10
@@ -880,7 +869,7 @@ private lemma qpow_add_qipow_cleared_ge
   have ha0 : (0 : R) ≤ (a : R) := Nat.cast_nonneg a
   have hb0 : (0 : R) ≤ (b : R) := Nat.cast_nonneg b
   have hba : (b : R) ≤ (a : R) := Nat.cast_le.mpr hab.le
-  have hq_pos : 0 < q := pos_of_pos_mul_pos hqi_pos (by rw [mul_comm, hq]; exact zero_lt_one)
+  have hq_pos : 0 < q := pos_of_mul_pos_right (by rw [mul_comm, hq]; exact zero_lt_one) hqi_pos.le
   have hbaq : (b : R) ≤ (a : R) * q := by
     have h1 : (b : R) * q ≤ (a : R) * q := mul_le_mul_of_nonneg_right hba hq_pos.le
     linarith
@@ -1141,7 +1130,7 @@ theorem dyson_resum_minus_trunc_sub_1e10_ring
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq1 : 1 < q := by linarith
   have hq_pos : 0 < q := lt_trans h1 hq1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   set h : R := q - qi
   set h2 : R := h ^ 2
   have hh_pos : 0 < h := by
@@ -1212,7 +1201,7 @@ theorem dyson_resum_minus_trunc_sub_1e10_ring
       linarith
     rw [← hEq] at hRhs
     have hAtr2 : 0 < A_tr ^ 2 := sq_pos_of_pos (by linarith)
-    have := pos_of_pos_mul_pos hAtr2 hRhs
+    have := pos_of_mul_pos_right hRhs hAtr2.le
     linarith
   obtain ⟨hP128, hP137⟩ := tree_P9_lower_bounds_on_window hq hqi_pos
   have hSecEq := hSecant hF hG

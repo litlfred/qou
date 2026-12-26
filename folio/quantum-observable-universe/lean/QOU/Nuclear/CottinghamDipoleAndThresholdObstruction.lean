@@ -114,12 +114,6 @@ section OrderedCommRingLayer
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_pos_mul_pos {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  by_contra hnb
-  have hmul : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left (le_of_not_gt hnb) (le_of_lt ha)
-  rw [mul_zero] at hmul
-  exact not_lt_of_ge hmul hab
-
 /-- **Pauli `F₂²` enhancement positivity on every physical patch `1 < q < 5` (`pauli_shift_pos_on_patch`).**
 With `q · μ_p = 3`, `q · μ_n = -2`, `pref > 0`, and `I_{F2} > 0`, Walker-Loud full Born
 strictly exceeds Gasser–Leutwyler causal Born (`Δm_EM^{GL} < Δm_EM^{WL,full}`). -/
@@ -136,7 +130,7 @@ theorem pauli_shift_pos_on_patch {q μ_p μ_n pref IE IM IF2 : R}
     mul_pos (mul_pos (mul_pos hpref hIF2) (sub_pos.mpr hq1)) (sub_pos.mpr hq5)
   have hdiff : 0 < dmEM_WL_full pref IE IM IF2 (μ_p ^ 2 - μ_n ^ 2) ((1 - μ_p) ^ 2 - μ_n ^ 2) -
       dmEM_GL pref IE IM (μ_p ^ 2 - μ_n ^ 2) :=
-    pos_of_pos_mul_pos hq2_pos (by rw [hcl]; exact hrhs)
+    pos_of_mul_pos_right (by rw [hcl]; exact hrhs) hq2_pos.le
   exact sub_pos.mp hdiff
 
 /-- **Option-4 neutron-stability obstruction (`option4_cottingham_neutron_stability_obstruction`).**

@@ -77,15 +77,9 @@ section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_pos_mul_pos {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb
-  · exact hb
-  · have hle : a * b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hb
-    exact False.elim (not_lt_of_ge hle hab)
-
 private lemma lt_of_pos_mul_lt {a b c : R} (ha : 0 < a) (h : a * b < a * c) : b < c := by
   have hpos : 0 < a * (c - b) := by linarith
-  have hcb := pos_of_pos_mul_pos ha hpos
+  have hcb := pos_of_mul_pos_right hpos ha.le
   linarith
 
 private lemma eq_of_pos_mul_eq {a b c : R} (ha : 0 < a) (h : a * b = a * c) : b = c := by
@@ -177,7 +171,7 @@ theorem wigner_nz_cusp_discontinuity
     have hA2 : 1 < A ^ 2 := by nlinarith
     linarith
   have hnum : 0 < 2 * A * cW := mul_pos (by linarith) hcW
-  have hpos : 0 < Δiso := pos_of_pos_mul_pos hden (by rw [h3]; exact hnum)
+  have hpos : 0 < Δiso := pos_of_mul_pos_right (by rw [h3]; exact hnum) hden.le
   exact ⟨h1, h2, h3, hpos⟩
 
 /-- **Exact Three-Regime `Q_β⁻` Step Law Across `N = Z` & `Q_α` Amplification (`wigner_qbeta_and_qalpha_laws`):**
@@ -217,7 +211,7 @@ theorem wigner_qbeta_and_qalpha_laws
     exact mul_pos hD (by linarith)
   have hden : 0 < A * (A - 4) := mul_pos (by linarith) (by linarith)
   have hnum : 0 < 4 * wignerPoly k D * aSym := mul_pos (by linarith) haSym
-  have h5b : 0 < ΔQa := pos_of_pos_mul_pos hden (by rw [h5a]; exact hnum)
+  have h5b : 0 < ΔQa := pos_of_mul_pos_right (by rw [h5a]; exact hnum) hden.le
   exact ⟨h1, h2, h3, h4, h5a, h5b⟩
 
 end Pillar1WignerSU4
@@ -340,7 +334,7 @@ theorem casten_P_magic_zero_mirror_and_bounds
     exact eq_of_pos_mul_eq hsum hmul
   · intro hNp hNn
     have hsum : 0 < Np + Nn := add_pos hNp hNn
-    have hP_pos : 0 < P := pos_of_pos_mul_pos hsum (by rw [hP]; exact mul_pos hNp hNn)
+    have hP_pos : 0 < P := pos_of_mul_pos_right (by rw [hP]; exact mul_pos hNp hNn) hsum.le
     have hP_lt_Np : P < Np := by
       have h1 : (Np + Nn) * P < (Np + Nn) * Np := by
         rw [hP]
@@ -389,7 +383,7 @@ theorem casten_P_magic_zero_mirror_and_bounds
     have hNn2 : 0 < Nn ^ 2 := by rw [sq]; exact mul_pos hNn hNn
     have hpos : 0 < (Np + Nn) * (Np' + Nn) * (P' - P) := by
       rw [hid]; exact mul_pos hNn2 (by linarith)
-    have hdiff := pos_of_pos_mul_pos (mul_pos hsum1 hsum2) hpos
+    have hdiff := pos_of_mul_pos_right hpos (le_of_lt (mul_pos hsum1 hsum2))
     exact ⟨hid, by linarith⟩
 
 /-- **Exact Above-Closure `α`-Emission Casten Jump (`casten_P_above_closure_qalpha_jump`):**

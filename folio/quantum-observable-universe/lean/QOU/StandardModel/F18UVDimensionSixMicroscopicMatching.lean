@@ -60,12 +60,6 @@ section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 private lemma nonneg_of_mul_nonneg_left {a x : R} (ha : 0 < a) (hax : 0 ≤ a * x) : 0 ≤ x := by
   rcases le_or_gt 0 x with hge | hneg
   · exact hge
@@ -313,7 +307,7 @@ theorem f18_h2_one_loop_custodial_dichotomy_and_signs
   have h24 : 0 < 24 * L16 * M2 ^ 2 := mul_pos (by linarith) hM2
   have hcH_nn : 0 ≤ cH_tree := nonneg_of_mul_nonneg_left hM2 (by rw [hcH]; exact sq_nonneg lam6)
   have hcH_pos : lam6 ≠ 0 → 0 < cH_tree := fun hne =>
-    pos_of_mul_pos_left hM2 (by rw [hcH]; exact sq_pos_of_ne_zero hne)
+    pos_of_mul_pos_right (by rw [hcH]; exact sq_pos_of_ne_zero hne) hM2.le
   have hcHBox_np : cHBox_1L ≤ 0 := by
     have hsos : 0 ≤ lam3 ^ 2 + (lam3 + lam4) ^ 2 + lam5 ^ 2 := by
       have h1 := sq_nonneg lam3
@@ -390,7 +384,7 @@ theorem f18_pati_salam_seesaw_signs_and_e871_gap
     have hm : 0 < (4 * M4C_7 ^ 2) * (-c_lq1) := by
       have : (4 * M4C_7 ^ 2) * (-c_lq1) = -(4 * M4C_7 ^ 2 * c_lq1) := by ring
       rw [this, h1]; linarith
-    have hp := pos_of_mul_pos_left h4M7 hm
+    have hp := pos_of_mul_pos_right hm h4M7.le
     linarith
   have hced_eq : c_ed = 2 * c_lq1 := by
     have hm : (4 * M4C_7 ^ 2) * c_ed = (4 * M4C_7 ^ 2) * (2 * c_lq1) := by
@@ -408,14 +402,14 @@ theorem f18_pati_salam_seesaw_signs_and_e871_gap
         _ = -4 * (4 * M4C_7 ^ 2 * c_lq1) := by rw [h1]
         _ = (4 * M4C_7 ^ 2) * (-4 * c_lq1) := by ring
     exact pos_mul_cancel_left h4M7 hm
-  have hcledq_pos : 0 < c_ledq := pos_of_mul_pos_left hM4C7_sq (by rw [hledq]; exact hg4sq)
+  have hcledq_pos : 0 < c_ledq := pos_of_mul_pos_right (by rw [hledq]; exact hg4sq) hM4C7_sq.le
   -- Seesaw N_R
   have hMRsq : 0 < MR ^ 2 := by
     have : MR ^ 2 = MR * MR := by ring
     rw [this]; exact mul_pos hMR hMR
   have h4MR : 0 < 4 * MR ^ 2 := by linarith
   have hysq : 0 < y_nu ^ 2 := sq_pos_of_ne_zero hy
-  have hc1_pos : 0 < cHl1 := pos_of_mul_pos_left h4MR (by rw [hc1]; exact hysq)
+  have hc1_pos : 0 < cHl1 := pos_of_mul_pos_right (by rw [hc1]; exact hysq) h4MR.le
   have hc13_sum : cHl1 + cHl3 = 0 := by
     have h0 : (4 * MR ^ 2) * (cHl1 + cHl3) = 0 := by
       calc (4 * MR ^ 2) * (cHl1 + cHl3) = 4 * MR ^ 2 * cHl1 + 4 * MR ^ 2 * cHl3 := by ring

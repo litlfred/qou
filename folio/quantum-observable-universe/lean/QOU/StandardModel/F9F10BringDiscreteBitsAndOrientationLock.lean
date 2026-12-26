@@ -86,12 +86,6 @@ private lemma inv_lt_one_of_gt_one {v vi : R} (hv : v * vi = 1) (hv1 : 1 < v) : 
     linarith
   · linarith
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 end Helpers
 
 /-! ## §1. Pure `[CommRing R]` Cleared Identities for `F9` & `F10` -/
@@ -341,19 +335,19 @@ theorem f9_framing_global_positivity_uniquely_selects_k_plus_one
   have hk1_pos : 0 < v * q2 - 2 * h := by
     have hmul : 0 < v ^ 2 * (v * q2 - 2 * h) := by
       rw [hids.2.2.2.1]; exact hsos_pos
-    exact pos_of_mul_pos_left hv2pos hmul
+    exact pos_of_mul_pos_right hmul hv2pos.le
   have hk0_neg : (3 : R) - (2 : R) ^ 4 < 0 := by norm_num
   have hkm1_neg : (-2 : R) * (2 : R) ^ 5 + (2 : R) ^ 4 + 2 * (2 : R) + 1 < 0 := by norm_num
   have had_m_pos : 0 < ad_m := by
     have : 0 < q2 * ad_m := by rw [had_m]; exact mul_pos hvipos hhpos
-    exact pos_of_mul_pos_left hq2pos this
+    exact pos_of_mul_pos_right this hq2pos.le
   have had_m_lt_0 : ad_m < ad_0 := by
     have hmul : q2 * (ad_0 - ad_m) = (1 - vi) * h := by
       calc q2 * (ad_0 - ad_m) = q2 * ad_0 - q2 * ad_m := by ring
         _ = h - vi * h := by rw [had_0, had_m]
         _ = (1 - vi) * h := by ring
     have hpos : 0 < q2 * (ad_0 - ad_m) := by rw [hmul]; exact mul_pos (by linarith) hhpos
-    have hsub := pos_of_mul_pos_left hq2pos hpos
+    have hsub := pos_of_mul_pos_right hpos hq2pos.le
     linarith
   have had_0_lt_p : ad_0 < ad_p := by
     have hmul : q2 * (ad_p - ad_0) = (v - 1) * h := by
@@ -361,7 +355,7 @@ theorem f9_framing_global_positivity_uniquely_selects_k_plus_one
         _ = v * h - h := by rw [had_p, had_0]
         _ = (v - 1) * h := by ring
     have hpos : 0 < q2 * (ad_p - ad_0) := by rw [hmul]; exact mul_pos (by linarith) hhpos
-    have hsub := pos_of_mul_pos_left hq2pos hpos
+    have hsub := pos_of_mul_pos_right hpos hq2pos.le
     linarith
   have hq3pos : 0 < v ^ 4 + 1 + vi ^ 4 := by
     have h4a : 0 ≤ v ^ 4 := by
@@ -371,7 +365,7 @@ theorem f9_framing_global_positivity_uniquely_selects_k_plus_one
       have : vi ^ 4 = (vi ^ 2) ^ 2 := by ring
       rw [this]; exact sq_nonneg _
     linarith
-  have haupos : 0 < au := pos_of_mul_pos_left (mul_pos hq2pos hq3pos) (by rw [hau]; exact hhpos)
+  have haupos : 0 < au := pos_of_mul_pos_right (by rw [hau]; exact hhpos) (le_of_lt (mul_pos hq2pos hq3pos))
   have hcupos : 0 < cu := by linarith
   have hdet_m_0 : ad_m * cu - au * cd < ad_0 * cu - au * cd := by
     have : (ad_0 * cu - au * cd) - (ad_m * cu - au * cd) = (ad_0 - ad_m) * cu := by ring

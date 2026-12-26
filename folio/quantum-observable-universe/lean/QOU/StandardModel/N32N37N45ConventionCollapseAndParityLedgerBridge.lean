@@ -175,11 +175,6 @@ section OrderedHelpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · exact False.elim (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle) hax)
-  · exact hpos
-
 private lemma eq_zero_of_ne_zero_mul_eq_zero {a x : R} (ha : a ≠ 0) (hax : a * x = 0) : x = 0 := by
   rcases lt_trichotomy a 0 with hal | rfl | hag
   · rcases lt_trichotomy x 0 with hxl | rfl | hxg
@@ -224,7 +219,7 @@ private lemma pow_gt_one_of_gt_one {a : R} (ha : 1 < a) : ∀ n : ℕ, 1 < a ^ (
 private lemma inv_bounds_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq : 1 < q) :
     0 < qi ∧ qi < 1 := by
   have hq0 : (0 : R) < q := by linarith
-  have hqi0 : 0 < qi := pos_of_mul_pos_left hq0 (by rw [hinv]; norm_num)
+  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; norm_num) hq0.le
   have h1 : q * qi < q * 1 := by
     have : 0 < (q - 1) * qi := mul_pos (by linarith) hqi0
     nlinarith
@@ -441,15 +436,15 @@ theorem n45_positivity_uniquely_kills_sign_bit
     (hzInv : (q ^ 2 + 1) * zInv = qi) :
     (0 < qi ∧ 0 < qInt q qi 2 ∧ 0 < z2 ∧ 0 < zInv) ∧
     (-q < 0 ∧ qInt (-q) (-qi) 2 < 0 ∧ -z2 < 0 ∧ -zInv < 0) := by
-  have hqi : 0 < qi := pos_of_mul_pos_left hq (by rw [hinv]; norm_num)
+  have hqi : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; norm_num) hq.le
   have h2 : qInt q qi 2 = q + qi := by simp [qInt]
   have h2pos : 0 < qInt q qi 2 := by rw [h2]; linarith
   have hq2p1 : 0 < q ^ 2 + 1 := by
     have : 0 < q ^ 2 := sq_pos_of_ne_zero (ne_of_gt hq)
     linarith
   have hq3 : 0 < q ^ 3 := pow_pos_of_pos hq 3
-  have hz2_pos : 0 < z2 := pos_of_mul_pos_left hq2p1 (by rw [hz2]; exact hq3)
-  have hzInv_pos : 0 < zInv := pos_of_mul_pos_left hq2p1 (by rw [hzInv]; exact hqi)
+  have hz2_pos : 0 < z2 := pos_of_mul_pos_right (by rw [hz2]; exact hq3) hq2p1.le
+  have hzInv_pos : 0 < zInv := pos_of_mul_pos_right (by rw [hzInv]; exact hqi) hq2p1.le
   have h2neg : qInt (-q) (-qi) 2 = -qInt q qi 2 := by
     have := qInt_neg_sign q qi 1
     simpa using this
@@ -961,7 +956,7 @@ theorem n32_seven_sector_unified_parity_ledger
       calc
         q * (q + qi - 2) = q ^ 2 + q * qi - 2 * q := by ring
         _ = (q - 1) ^ 2 := by rw [hinv]; ring
-    exact pos_of_mul_pos_left hq0 (by rw [hqQ]; exact sq_pos_of_ne_zero (ne_of_gt (by linarith)))
+    exact pos_of_mul_pos_right (by rw [hqQ]; exact sq_pos_of_ne_zero (ne_of_gt (by linarith))) hq0.le
   exact ⟨hgap_pos, ⟨hqi6_lt, hq6_gt, hwFG_pos, hckm_neg, hckm_pos⟩,
     ⟨hq3_sq_gt9, hg_diff_pos⟩, hθ0, ⟨hc1_0, hgrad_pos⟩,
     ⟨hpal_pos, hholst_neg, hh5_pos⟩, ⟨hQgap_pos, hH_pos⟩⟩
@@ -1041,7 +1036,7 @@ theorem n32_nonvacuous_bar_even_blindness_and_fixed_root_obstruction
     exact mul_pos (by linarith) P.hmPart_pos
   have hp6_pos : 0 < P.p ^ 6 := pow_pos_of_pos hp_pos 6
   have hlt : mAntiFixed < P.mPart := by
-    have hsub := pos_of_mul_pos_left hp6_pos hdiff
+    have hsub := pos_of_mul_pos_right hdiff hp6_pos.le
     linarith
   refine ⟨⟨hwit⟩, ⟨by norm_num, by norm_num⟩, ?_, P.hOppositeAlgebraCPT, hlt⟩
   rw [add_comm]

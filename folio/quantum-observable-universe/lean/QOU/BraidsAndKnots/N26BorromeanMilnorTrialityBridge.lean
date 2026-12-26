@@ -115,16 +115,6 @@ namespace QOU.BraidsAndKnots.N26BorromeanMilnorTrialityBridge
 
 /-! ## §0. Constructive Ordered-Ring Helpers -/
 
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb
-  · exact hb
-  · exfalso
-    have hle : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb (le_of_lt ha)
-    rw [mul_zero] at hle
-    exact not_lt_of_ge hle hab
-
 /-! ## §1. Pillar 1 — Exact `H₃(q)` Algebra, Four Chiral Cubes, `V₄^{Bor}`, & Universal HOMFLY/Markov Trace -/
 
 section Pillar1Hecke
@@ -355,7 +345,7 @@ theorem h3Bor_markov_strictly_below_unlink
     have heq : dN ^ 2 * (1 - tauN) = h ^ 4 * (dN ^ 2 - 1) := by linarith
     rw [heq]
     exact mul_pos hh4_pos hd2_gt1
-  have hdiff : 0 < 1 - tauN := pos_of_pos_mul_pos hd2_pos hprod
+  have hdiff : 0 < 1 - tauN := pos_of_mul_pos_right hprod hd2_pos.le
   linarith
 
 end Pillar1Hecke
@@ -652,7 +642,7 @@ theorem uSeq_strictMono_step
     {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
     {q qi : S} (hq : q * qi = 1) (hq1 : 1 < q) :
     ∀ n : ℕ, 0 < uSeq q qi (n + 1) ∧ uSeq q qi n < uSeq q qi (n + 1) := by
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos (a := q) (by linarith) (by linarith)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (a := q) (by linarith) (by linarith)
   have hqi_lt1 : qi < 1 := by nlinarith
   have hh_pos : 0 < q - qi := by linarith
   have hq2_gt2 : 2 < q ^ 2 + qi ^ 2 := by

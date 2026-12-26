@@ -32,18 +32,6 @@ namespace QOU.StandardModel.F9RareFcncGoldenModesAndGrossmanNirBridge
 
 section Helpers
 
-/-- Constructive positivity of the right factor when `0 < a` and `0 < a * b`. -/
-private theorem pos_of_mul_pos_left
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_trichotomy b 0 with hneg | hzero | hpos
-  · have hmul : a * b < a * 0 := mul_lt_mul_of_pos_left hneg ha
-    rw [mul_zero] at hmul
-    exact absurd hab (not_lt_of_ge (le_of_lt hmul))
-  · rw [hzero, mul_zero] at hab
-    exact absurd hab (lt_irrefl 0)
-  · exact hpos
-
 /-- Non-negativity of `x ^ n` for `0 ≤ x`. -/
 private theorem pow_nonneg_of_nonneg
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -150,7 +138,7 @@ theorem f9_inami_lim_x0_rational_bounds_on_4_to_5
               9 * x * (x - 2) * (x ^ 2 - 1)) -
             14 * 8 * (x - 1) ^ 2 * (x ^ 2 + 4 * x + 1) := by linarith
         _ > 0 := hpoly_pos
-    have hpos := pos_of_mul_pos_left hfac_pos hdiff_pos
+    have hpos := pos_of_mul_pos_right hdiff_pos hfac_pos.le
     linarith
   -- Upper bound: 10 * X0 < 17
   have h17 : 10 * X0 < 17 := by
@@ -192,7 +180,7 @@ theorem f9_inami_lim_x0_rational_bounds_on_4_to_5
         _ = (x - 1) * (17 * 8 * (x - 1) * 2 * (x + 1) -
               10 * (2 * x * (x + 2) * (x + 1) + (x - 2) * (x ^ 2 + 10 * x + 1))) := by ring
         _ > 0 := hpoly_mul
-    have hpos := pos_of_mul_pos_left hfac_pos hdiff_pos
+    have hpos := pos_of_mul_pos_right hdiff_pos hfac_pos.le
     linarith
   exact ⟨hden_pos, h14, h17, by linarith⟩
 
@@ -267,7 +255,7 @@ theorem f9_inami_lim_y0_bounds_and_three_way_loop_ordering
         _ > 10 * (x * (x - 4) * (x - 1) * (x ^ 2 + 4 * x + 1) + 9 * x ^ 2 * (x ^ 2 - 1)) -
             9 * 8 * (x - 1) ^ 2 * (x ^ 2 + 4 * x + 1) := by linarith
         _ > 0 := hpoly_pos
-    have hpos := pos_of_mul_pos_left hfac_pos hdiff_pos
+    have hpos := pos_of_mul_pos_right hdiff_pos hfac_pos.le
     linarith
   -- Upper bound: 100 * Y0 < 115
   have h115 : 100 * Y0 < 115 := by
@@ -309,7 +297,7 @@ theorem f9_inami_lim_y0_bounds_and_three_way_loop_ordering
         _ = (x - 1) * (115 * 8 * (x - 1) * 2 * (x + 1) -
               100 * (2 * x * (x - 4) * (x + 1) + x * (x ^ 2 + 10 * x + 1))) := by ring
         _ > 0 := hpoly_mul
-    have hpos := pos_of_mul_pos_left hfac_pos hdiff_pos
+    have hpos := pos_of_mul_pos_right hdiff_pos hfac_pos.le
     linarith
   exact ⟨hdiff_XY, ⟨h90, h115⟩, ⟨by linarith, by linarith, by linarith⟩⟩
 
@@ -378,7 +366,7 @@ theorem f9_grossman_nir_inequality_deficit_and_jarlskog_lock
       linarith
     have h2 : (10 * kL) * BRp < (44 * kpEff) * BRp := mul_lt_mul_of_pos_right hRgn_hi hBRp_pos
     have h3 : 0 < kpEff * (44 * BRp - 10 * BRL) := by linarith
-    have h4 := pos_of_mul_pos_left hkp h3
+    have h4 := pos_of_mul_pos_right h3 hkp.le
     linarith
   exact ⟨hdef, hgn, hJlock, h44⟩
 
@@ -427,7 +415,7 @@ theorem f9_f18_heavy_scale_decoupling_16_decades
       have hm := mul_le_mul_of_nonneg_left hdC_bound (show (0 : R) ≤ 10000000000000000 by norm_num)
       linarith
     have h2 : 0 < MR ^ 2 * (1 - 10000000000000000 * dC_ratio) := by linarith
-    have h3 := pos_of_mul_pos_left hMR2_pos h2
+    have h3 := pos_of_mul_pos_right h2 hMR2_pos.le
     linarith
   exact ⟨hdecR, hdecU, hdC_lt⟩
 

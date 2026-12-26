@@ -30,18 +30,6 @@ namespace QOU.StandardModel.F9CkmUnitarityTriangleAndFcncBridge
 
 section Helpers
 
-/-- Constructive positivity of the right factor when `0 < a` and `0 < a * b`. -/
-private theorem pos_of_mul_pos_left
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_trichotomy b 0 with hneg | hzero | hpos
-  · have hmul : a * b < a * 0 := mul_lt_mul_of_pos_left hneg ha
-    rw [mul_zero] at hmul
-    exact absurd hab (not_lt_of_ge (le_of_lt hmul))
-  · rw [hzero, mul_zero] at hab
-    exact absurd hab (lt_irrefl 0)
-  · exact hpos
-
 /-- Non-negativity of `x ^ n` for `0 ≤ x` in any strictly ordered ring. -/
 private theorem pow_nonneg_of_nonneg
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -256,7 +244,7 @@ theorem f9_inami_lim_s0_positivity_and_rational_bounds_on_4_to_5
               18 * x ^ 3 * (x ^ 2 - 1)) -
             218 * 4 * (x - 1) ^ 3 * (x ^ 2 + 4 * x + 1) := by linarith
         _ > 0 := hpoly_pos
-    have hpos : 0 < 100 * S0 - 218 := pos_of_mul_pos_left hfac_pos hdiff_pos
+    have hpos : 0 < 100 * S0 - 218 := pos_of_mul_pos_right hdiff_pos hfac_pos.le
     linarith
   -- Upper bound: 100 * S0 < 292
   -- Multiply by positive factor `4 * (x - 1)^3 * (x + 1)`:
@@ -299,7 +287,7 @@ theorem f9_inami_lim_s0_positivity_and_rational_bounds_on_4_to_5
         _ = (x - 1) * (292 * 4 * (x - 1) ^ 2 * (x + 1) -
               100 * (x * (4 - 11 * x + x ^ 2) * (x + 1) + x ^ 2 * (x ^ 2 + 10 * x + 1))) := by ring
         _ > 0 := hpoly_mul
-    have hpos : 0 < 292 - 100 * S0 := pos_of_mul_pos_left hfac_pos hdiff_pos
+    have hpos : 0 < 292 - 100 * S0 := pos_of_mul_pos_right hdiff_pos hfac_pos.le
     linarith
   have hS0_pos : 0 < S0 := by linarith
   exact ⟨hden_pos, h218, h292, hS0_pos⟩
@@ -389,7 +377,7 @@ theorem f9_stage3a_vs_stage3b_step_ordering_and_o_v_minus_1_cubed_identity
     have e : v ^ 2 = v * v := by ring
     linarith
   have hq0 : 0 < q := by linarith
-  have hqi0 : 0 < qi := pos_of_mul_pos_left hq0 (by rw [hinv]; norm_num)
+  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; norm_num) hq0.le
   have hq2_pos : 0 < q2 := by dsimp only [q2]; linarith
   have hq2v_pos : 0 < q2 * v := mul_pos hq2_pos hv0
   have hv2qi : v ^ 2 * qi = 1 := by rw [← hq_def]; exact hinv
@@ -402,7 +390,7 @@ theorem f9_stage3a_vs_stage3b_step_ordering_and_o_v_minus_1_cubed_identity
       _ = (v - 1) ^ 3 * (v + 1) := by ring
   have hrhs_pos : 0 < (v - 1) ^ 3 * (v + 1) :=
     mul_pos (pow_pos_of_pos (by linarith) 3) (by linarith)
-  have hsub_pos : 0 < ad3A - ad3B := pos_of_mul_pos_left hq2v_pos (by rw [hdiff]; exact hrhs_pos)
+  have hsub_pos : 0 < ad3A - ad3B := pos_of_mul_pos_right (by rw [hdiff]; exact hrhs_pos) hq2v_pos.le
   exact ⟨hdiff, hq2v_pos, by linarith⟩
 
 end PartA3_FCNCAndStage3AB

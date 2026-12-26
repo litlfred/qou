@@ -64,12 +64,6 @@ section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 private lemma eq_zero_of_pos_mul_eq_zero {a x : R} (ha : 0 < a) (hax : a * x = 0) : x = 0 := by
   rcases lt_trichotomy x 0 with hlt | rfl | hgt
   · have h1 : a * x < 0 := mul_neg_of_pos_of_neg ha hlt
@@ -87,14 +81,14 @@ private lemma pos_mul_cancel_left {a x y : R} (ha : 0 < a) (h : a * x = a * y) :
 
 private lemma inv_pos_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  exact pos_of_mul_pos_left hq0 (by rw [hq]; exact zero_lt_one)
+  exact pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
 
 private lemma inv_lt_one_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
   have hmul : q * (1 - qi) = q - 1 := by
     calc q * (1 - qi) = q - q * qi := by ring
       _ = q - 1 := by rw [hq]
-  have hpos : 0 < 1 - qi := pos_of_mul_pos_left hq0 (by rw [hmul]; linarith)
+  have hpos : 0 < 1 - qi := pos_of_mul_pos_right (by rw [hmul]; linarith) hq0.le
   linarith
 
 end Helpers
@@ -466,7 +460,7 @@ theorem n64_competing_spectral_gap_strict_separation
       calc q * (q + qi - 2) = q ^ 2 + q * qi - 2 * q := by ring
         _ = q ^ 2 + 1 - 2 * q := by rw [hq]
         _ = (q - 1) ^ 2 := by ring
-    exact pos_of_mul_pos_left hq0 (by rw [hqQ]; exact pow_pos (sub_pos.mpr hq1) 2)
+    exact pos_of_mul_pos_right (by rw [hqQ]; exact pow_pos (sub_pos.mpr hq1) 2) hq0.le
   have hSc_pos : 0 < Sc := mul_pos hqi2_pos hQ_pos
   have hSc_lt_Q : Sc < Q := by
     unfold Sc gravityCell
@@ -494,7 +488,7 @@ theorem n64_competing_spectral_gap_strict_separation
       have hd : 0 < Q * (qi ^ 2 - Q) := by
         have : Q * (qi ^ 2 - Q) = qi ^ 2 * Q - Q ^ 2 := by ring
         linarith
-      have hp := pos_of_mul_pos_left hQ_pos hd
+      have hp := pos_of_mul_pos_right hd hQ_pos.le
       linarith
     · intro hlt
       have hd : 0 < Q * (qi ^ 2 - Q) := mul_pos hQ_pos (sub_pos.mpr hlt)
@@ -529,12 +523,12 @@ theorem n64_competing_spectral_gap_strict_separation
       have hlt_q2 : q ^ 2 * Q < q ^ 2 * qi ^ 2 := by rw [hq2qi2]; linarith
       have hdist_q2 : q ^ 2 * (qi ^ 2 - Q) = q ^ 2 * qi ^ 2 - q ^ 2 * Q := by ring
       have hdiff_pos : 0 < q ^ 2 * (qi ^ 2 - Q) := by rw [hdist_q2]; linarith
-      have hp := pos_of_mul_pos_left hq2_pos hdiff_pos
+      have hp := pos_of_mul_pos_right hdiff_pos hq2_pos.le
       linarith
     exact ⟨pow_pos hQ_pos 2, hQ2_iff.mpr hQ_lt_qi2, hSc_lt_Q, by linarith, by linarith⟩
   have hlam : 0 < 12 * (Q - lam ^ 2) → lam ^ 2 < Q := by
     intro h12
-    have hp := pos_of_mul_pos_left (by norm_num : (0 : R) < 12) h12
+    have hp := pos_of_mul_pos_right h12 (le_of_lt (by norm_num : (0 : R) < 12))
     linarith
   have hdist : c ≠ 1 → 0 ≤ c →
       c * Q ≠ Q ∧ (c * Q) * (c * Q + 4) ≠ Q * (Q + 4) ∧
