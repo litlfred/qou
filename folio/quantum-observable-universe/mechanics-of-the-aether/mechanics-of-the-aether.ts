@@ -128,6 +128,8 @@ export default chapter({
         "quantum-peter-weyl-proof",
         "quantum-peter-weyl-casimir",
         "quantum-peter-weyl-casimir-proof",
+        "oq-su2-little-q-jacobi-basis",
+        "oq-su2-little-q-jacobi-basis-proof",
         "p1-spectral-sobolev-proof",
         "quantum-peter-weyl-interpretation",
         "p1-nonlinear-uniqueness",

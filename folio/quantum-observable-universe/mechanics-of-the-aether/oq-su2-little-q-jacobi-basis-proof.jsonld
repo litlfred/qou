@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-oq-su2-little-q-jacobi-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:oq-su2-little-q-jacobi-basis",
+  "kind": "proof",
+  "title": "Proof: the little q-Jacobi polynomials are an orthogonal eigenbasis of the Cartan block",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-little-q-jacobi-basis"
+  ],
+  "text": "oq-su2-little-q-jacobi-basis-proof.md",
+  "provenance": "authored"
+}

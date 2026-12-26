@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/oq-su2-little-q-jacobi-basis",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/oq-su2-little-q-jacobi-basis"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fc1b23c2b7af",
+          "ts": "135e3a96995a",
+          "lean": "63c720bcae66",
+          "lean_statement": "11b835627f8e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
+        "evidence": "Independent review agent (2026-12-26) checked the statement and proof against little_q_jacobi_basis_statement (OqSU2LittleQJacobiStatements.lean) and the source modules; formulas verified by hand. Review fixes applied: Casimir comparison corrected (λ_n = q·[n][n+1], no shift), q-Legendre precision in the citation, symmetry closed form added, ring renamed R."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "fc1b23c2b7af",
+          "ts": "135e3a96995a",
+          "lean": "63c720bcae66",
+          "lean_statement": "11b835627f8e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
+        "evidence": "Independent review agent (2026-12-26) checked the statement and proof against little_q_jacobi_basis_statement (OqSU2LittleQJacobiStatements.lean) and the source modules; formulas verified by hand. Review fixes applied: Casimir comparison corrected (λ_n = q·[n][n+1], no shift), q-Legendre precision in the citation, symmetry closed form added, ring renamed R."
+      }
+    ]
+  }
+}
