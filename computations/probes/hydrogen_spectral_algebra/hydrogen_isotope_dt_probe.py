@@ -1,17 +1,21 @@
 """H / D / T isotope relations read off NIST ASD level tables.
 Preregistered: docs/audits/hydrogen-spectral-algebra/2026-12-13-isotope-dt-preregistration.md (8da103e36, before this run).
-Scope (a): empirical comparison only; mpmath throughout. Mass ratios are CODATA values quoted from memory (m_p/m_e 2022;
-m_d/m_e, m_t/m_e 2018), entering the comparison only. Energy model = the F2 model of hydrogen_fine_structure_lamb_probe."""
+Scope (a): empirical comparison only; mpmath throughout. Mass ratios are read from the CODATA 2022 table
+(qou_substrate.codata), entering the comparison only. Energy model = the F2 model of hydrogen_fine_structure_lamb_probe."""
 import json, os, sys
 import mpmath as mp
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 set_compute_dps()
 S = lambda x: mp.nstr(x, 6)
 L = {"s": 0, "p": 1, "d": 2, "f": 3, "g": 4, "h": 5}
+# reference-literal-intentional: framework Form-B value of 1/alpha (Conditional row, as preregistered), not a CODATA copy.
 ALPHA = 1 / mp.mpf("137.035999127")
-MASS = {"H": mp.mpf("1836.15267343"), "D": mp.mpf("3670.48296788"), "T": mp.mpf("5496.92153573")}
+MASS = {"H": mp.mpf(_codata_value("proton-electron mass ratio")),
+        "D": mp.mpf(_codata_value("deuteron-electron mass ratio")),
+        "T": mp.mpf(_codata_value("triton-electron mass ratio"))}
 BL = {0: [None, "2.984128556", "2.811769893", "2.767663612", "2.749811840", "2.740823727", "2.735664207", "2.732429129", "2.730267261"],
       1: [None, None, "-0.030016709", "-0.038190229", "-0.041954895", "-0.044034695", "-0.045312274", "-0.046155789", "-0.046741190"],
       2: [None, None, None, "-0.005232148", "-0.006740939", "-0.007600729", "-0.008147204", "-0.008519631", "-0.008785490"]}
