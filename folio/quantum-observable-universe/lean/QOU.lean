@@ -2602,6 +2602,7 @@ import QOU.Core.HeckeBlockTLHecke32
 import QOU.Core.HeckeBlockTLHecke33
 import QOU.Core.HeckeBlockTLHecke41
 import QOU.Core.HeckeBlockTLHecke51
+import QOU.Core.HeckeBraidSurjection
 import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.HeckeDirectLimitAlgebra
 import QOU.Core.HeckeGoldmanIwahori
