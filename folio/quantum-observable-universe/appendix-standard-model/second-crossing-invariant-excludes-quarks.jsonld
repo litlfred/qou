@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-second-crossing-invariant-excludes-quarks",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:second-crossing-invariant-excludes-quarks",
+  "kind": "proposition",
+  "title": "A second crossing invariant cannot give the quark charges",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments",
+    "papers/quantum-observable-universe/blocks/prop-writhe-charge-leaves-no-hypercharge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-second-crossing-invariant-excludes-quarks"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "hypercharge",
+    "no-go",
+    "milnor-invariant"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HyperchargeClassInstances.not_of_up_quark",
+  "text": "second-crossing-invariant-excludes-quarks.md",
+  "provenance": "authored"
+}

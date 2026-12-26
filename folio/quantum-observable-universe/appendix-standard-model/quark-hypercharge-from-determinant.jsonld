@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quark-hypercharge-from-determinant",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quark-hypercharge-from-determinant",
+  "kind": "proposition",
+  "title": "The quark-doublet hypercharge from the trivialised determinant and one neutral lepton",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-anomaly-free-neutral-forces-hypercharge",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-glue-witt-class",
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quark-hypercharge-from-determinant"
+  ],
+  "cites": [
+    "references/georgi-glashow1974",
+    "references/geng-marshak1989",
+    "references/marciano-sirlin2006"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "hypercharge",
+    "determinant",
+    "nucleon-charge"
+  ],
+  "leanRef": "qou:QOU.StandardModel.QuarkHyperchargeFromDeterminant.neutral_lepton_iff_six_yQ",
+  "text": "quark-hypercharge-from-determinant.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-lepton-number-needs-chiral-carrier",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:lepton-number-needs-chiral-carrier",
+  "kind": "remark",
+  "title": "Lepton number cannot live on an amphichiral carrier",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-lepton-number-categorical-properties",
+    "papers/quantum-observable-universe/blocks/prop-lepton-number-from-quark-blindness"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "lepton-number",
+    "chirality",
+    "mirror"
+  ],
+  "leanRef": "qou:QOU.StandardModel.mirror_must_move_the_carrier",
+  "text": "lepton-number-needs-chiral-carrier.md",
+  "provenance": "authored"
+}

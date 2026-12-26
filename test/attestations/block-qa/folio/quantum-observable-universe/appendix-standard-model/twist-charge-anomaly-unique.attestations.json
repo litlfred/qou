@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/twist-charge-anomaly-unique",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/twist-charge-anomaly-unique"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7dc1ca26eee0",
+          "ts": "3fcd1da46a75"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "084acd9fae068952823f151cb609007d07992676",
+        "evidence": "Independent review agent 2026-12-26 compared each claim with the Lean statements (bean qou-oz1r cluster A); defects found were fixed in the same branch."
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-reeb-chirality-grading-iff-free",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:reeb-chirality-grading-iff-free",
+  "kind": "proposition",
+  "title": "A chirality grading odd under an involution exists exactly when the involution is free (given a transversal)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-archimedean-chirality",
+    "papers/quantum-observable-universe/blocks/conj-type-b-folding-cpt"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-reeb-chirality-grading-iff-free"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "chirality",
+    "involution"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Chirality.reeb_odd_grading_iff_free",
+  "text": "reeb-chirality-grading-iff-free.md",
+  "provenance": "authored"
+}

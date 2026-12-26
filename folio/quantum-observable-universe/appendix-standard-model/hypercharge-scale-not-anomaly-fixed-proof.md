@@ -1,0 +1,3 @@
+Each anomaly condition is a homogeneous polynomial of degree $1$ or $3$, so it is multiplied by $s$ or $s^3$ under rescaling (`anomalyFree_smul`, `anomalyFree_smul_iff`). The solution $(1/6, -2/3, 1/3, -1/2, 1)$ has $y_L = -1/2$, and its double has $y_L = -1 \neq \pm 1/2$ (`neutral_lepton_not_scale_invariant`).
+
+For part 2, $6Q_n$ is $3t - 3n$ on the line of $V$ with $T_3 = t/2$, $t = \pm 1$, and $2n$ on $W$. Then $6 \mid 3 \pm 3 - 3n$ iff $n$ is odd, $6 \nmid 2n$ iff $3 \nmid n$, and $3t = 3n$ iff $n = t$ (`V_integral_iff`, `W_fractional_iff`, `neutral_iff`). The least faithful $|n|$ is $1$ (`neutral_iff_least`, `three_not_faithful_five_not_neutral`). $\square$

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-chirality-unit-polarization-line",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chirality-unit-polarization-line",
+  "kind": "proposition",
+  "title": "Choosing the chirality unit is choosing which polarization line is left-handed",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-reeb-bundle",
+    "papers/quantum-observable-universe/blocks/rem-breit-wheeler-vertex",
+    "papers/quantum-observable-universe/blocks/rem-archimedean-chirality"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chirality-unit-polarization-line"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "chirality",
+    "polarization",
+    "hopf-fibration",
+    "quaternion"
+  ],
+  "leanRef": "qou:QOU.Tetraplectic.orth_pair_chirality",
+  "text": "chirality-unit-polarization-line.md",
+  "provenance": "authored"
+}

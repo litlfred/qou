@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hypercharge-ckm-one-orientation-bit",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hypercharge-ckm-one-orientation-bit",
+  "kind": "proposition",
+  "title": "One orientation bit carries both the hypercharge sign and the CKM CP sign",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-ckm-hodge-dual-coupling",
+    "papers/quantum-observable-universe/blocks/def-neutrino-knot",
+    "papers/quantum-observable-universe/blocks/prop-twist-charge-anomaly-unique"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hypercharge-ckm-one-orientation-bit"
+  ],
+  "cites": [
+    "references/jarlskog1985"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "hypercharge",
+    "ckm",
+    "cp-violation",
+    "sign-bit"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HyperchargeCkmOneOrientationBit.signJ_eq_kappa_mul_signY",
+  "text": "hypercharge-ckm-one-orientation-bit.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-anomaly-free-neutral-forces-hypercharge",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:anomaly-free-neutral-forces-hypercharge",
+  "kind": "proposition",
+  "title": "Anomaly freedom and one neutral lepton force the hypercharges",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic",
+    "papers/quantum-observable-universe/blocks/conj-sm-hypercharge-invariant"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-anomaly-free-neutral-forces-hypercharge"
+  ],
+  "cites": [
+    "references/geng-marshak1989",
+    "references/minahan-ramond-warner1990"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "hypercharge",
+    "anomaly"
+  ],
+  "leanRef": "qou:QOU.StandardModel.AnomalyFreeHypercharge.anomalyFree_neutral_forces_hypercharge",
+  "text": "anomaly-free-neutral-forces-hypercharge.md",
+  "provenance": "authored"
+}

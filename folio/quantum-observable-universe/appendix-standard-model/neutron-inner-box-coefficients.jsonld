@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-neutron-inner-box-coefficients",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:neutron-inner-box-coefficients",
+  "kind": "remark",
+  "title": "Leading-log coefficients of the inner radiative box in integer units",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quark-hypercharge-from-determinant"
+  ],
+  "cites": [
+    "references/marciano-sirlin2006"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "hypercharge",
+    "radiative-correction",
+    "neutron"
+  ],
+  "leanRef": "qou:QOU.StandardModel.NeutronInnerRadiativeBox.leadingLogCoeff_eq_four_iff",
+  "text": "neutron-inner-box-coefficients.md",
+  "provenance": "authored"
+}

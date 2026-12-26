@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-framed-braid-twist-hypercharge",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:framed-braid-twist-hypercharge",
+  "kind": "proposition",
+  "title": "Framed-braid self-linking, the Z/6 hypercharge group, and the twist-normalised anomaly solution",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twist-charge-anomaly-unique",
+    "papers/quantum-observable-universe/blocks/prop-anomaly-free-neutral-forces-hypercharge",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-glue-witt-class"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-framed-braid-twist-hypercharge"
+  ],
+  "cites": [
+    "references/geng-marshak1989",
+    "references/bilson-thompson2005"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "hypercharge",
+    "framing",
+    "twist",
+    "anomaly"
+  ],
+  "leanRef": "qou:QOU.StandardModel.FramedBraidRibbonTwistHypercharge.chiral_twist_excludes_vectorlike_and_derives_gmn",
+  "text": "framed-braid-twist-hypercharge.md",
+  "provenance": "authored"
+}
