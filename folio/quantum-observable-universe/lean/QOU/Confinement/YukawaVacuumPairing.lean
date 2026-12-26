@@ -135,7 +135,8 @@ theorem split_general (a b : Ty → R) :
 theorem split_typeBlind (ε : Fl → R) : split (fun _ f => ε f) = 0 := by
   unfold split; ring
 
-/-- Jimbo `Ř` on `V ⊗ V` (`q⁻¹` read as `Ring.inverse q`), basis `uu, ud, du, dd` (first factor = matter, second = Higgs). -/
+/-- Jimbo `Ř` on `V ⊗ V` (`q⁻¹` read as `Ring.inverse q`),
+basis `uu, ud, du, dd` (first factor = matter, second = Higgs). -/
 noncomputable def Rc (q : R) : Matrix (Fin 4) (Fin 4) R :=
   !![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - Ring.inverse q, 0; 0, 0, 0, q]
 
@@ -150,7 +151,8 @@ theorem compress_vev_d (q a b : R) :
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [compress, Rc]
 
-/-- **Vev in `u`:** `a·1 + b·Ř` compresses to `diag(a + b q, a + b(q − q⁻¹))`, with `q⁻¹` read as `Ring.inverse q`. -/
+/-- **Vev in `u`:** `a·1 + b·Ř` compresses to `diag(a + b q, a + b(q − q⁻¹))`, with `q⁻¹`
+read as `Ring.inverse q`. -/
 theorem compress_vev_u (q a b : R) :
     compress (a • (1 : Matrix (Fin 4) (Fin 4) R) + b • Rc q) 0 =
       !![a + b * q, 0; 0, a + b * (q - Ring.inverse q)] := by
