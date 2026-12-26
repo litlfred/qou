@@ -1105,6 +1105,9 @@
   "QOU/Core/ClusterCumulant.lean": {
    "stage": 3
   },
+  "QOU/Core/ColourCondensationEquivalence.lean": {
+   "stage": 3
+  },
   "QOU/Core/ConcaveHermiteHadamardStagedCut.lean": {
    "stage": 4
   },
@@ -4258,9 +4261,6 @@
   "QOU/StandardModel/KoideSingletDoubletEquipartition.lean": {
    "stage": 4
   },
-  "QOU/StandardModel/LeptonFramedGNSAndStrainOrder.lean": {
-   "stage": 4
-  },
   "QOU/StandardModel/LowCrossingThreeBraidTauSelection.lean": {
    "stage": 4
   },
@@ -4347,6 +4347,18 @@
   },
   "QOU/StandardModel/RankTwoColourJunction/DeligneFactor.lean": {
    "stage": 3
+  },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactorDegenerate.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactorInstance.lean": {
+   "stage": 4
+  },
+  "QOU/StandardModel/RankTwoColourJunction/NineProductCrossings.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/RankTwoColourJunction/RankOneSplit.lean": {
+   "stage": 4
   },
   "QOU/StandardModel/RankTwoProductFormGlue.lean": {
    "stage": 3

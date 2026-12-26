@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-q-legendre-triads-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:q-legendre-triads-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-q-laplacian-eigenbasis",
+    "papers/quantum-observable-universe/blocks/conj-regularity-breakdown"
+  ],
+  "text": "q-legendre-triads-intro.md",
+  "provenance": "authored"
+}

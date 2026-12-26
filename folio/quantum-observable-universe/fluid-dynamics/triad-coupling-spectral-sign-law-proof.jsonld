@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-triad-coupling-spectral-sign-law",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:triad-coupling-spectral-sign-law",
+  "kind": "proof",
+  "title": "Proof: The triad coupling of the q-Laplacian: an exact law and its signs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-triad-coupling-spectral-sign-law",
+    "papers/quantum-observable-universe/blocks/prop-haar-energy-budget-q-laplacian"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.GammaSignLaw.gamma_pos_top",
+  "text": "triad-coupling-spectral-sign-law-proof.md",
+  "provenance": "authored"
+}

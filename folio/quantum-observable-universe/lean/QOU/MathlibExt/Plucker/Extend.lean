@@ -45,8 +45,7 @@ theorem exists_derivation_extend (D₀ : Derivation k K K) :
   let d' : Derivation k K[X] K[X] := dC + U • (Polynomial.derivative' (R := K)).restrictScalars k
   have hd'f : φ (d' (minpoly K θ)) = 0 := by
     change φ (dC (minpoly K θ) + U * derivative (minpoly K θ)) = 0
-    rw [map_add, map_mul, hU, hφ, hφ]
-    field_simp
+    rw [map_add, map_mul, hU, hφ, hφ, neg_div, neg_mul, div_mul_cancel₀ _ hf']
     ring
   have hd : ∀ p, φ p = 0 → φ (d' p) = 0 := by
     intro p hp

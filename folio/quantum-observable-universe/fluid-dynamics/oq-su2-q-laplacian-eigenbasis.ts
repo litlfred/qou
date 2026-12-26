@@ -1,0 +1,14 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:oq-su2-q-laplacian-eigenbasis",
+  title: "A biorthogonal eigenbasis of the q-Laplacian on O_q(SU(2))",
+  lean: { ref: "qou:QOU.FluidDynamics.ComponentLap.peterWeylBasis_repr_apply" },
+  proofs: ["prf:oq-su2-q-laplacian-eigenbasis"],
+  uses: ["prop:weight-block-ladder-q-laplacian", "prop:oq-su2-haar-functional"],
+  cites: ["klimyk-schmudgen1997"],
+  tags: ["q-laplacian", "peter-weyl", "little-q-jacobi", "quantum-su2"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-r6wy). Lean, sorry-free: `q_ns_component_lap` (`lap_mono_zeta_pow`, `cdiag_injective`, `lap_compPoly`, `compPoly_span`), `q_ns_component_lap_quadrants` (`lap_ag_zeta_pow`, `lap_db_zeta_pow`, `lap_dg_zeta_pow`), `q_ns_component_haar_biorth` (`haar_lap_transpose`), `q_ns_peter_weyl_haar_complete` (`lap_peterWeylVec`, `torus_peterWeylVec`, `haarState_peterWeylVec_eq_zero_of_ne_dual`, `haarState_peterWeylVec_dual_ne_zero`, `peterWeylBasis`, `peterWeylBasis_repr_apply`), `q_ns_block_pairing_nondegenerate`, `q_ns_block_self_adjoint` (`lap_block_self_adjoint`, `blockPoly_orthogonal`, `blockPoly_norm_ne_zero`, the last sentence)." },
+  ],
+});
