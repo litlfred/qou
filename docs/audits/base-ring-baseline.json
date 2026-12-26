@@ -7,15 +7,13 @@
  "excluded_analytic": [],
  "files": {
   "BraidKnotOctonion/AJFigureEightAnnihilation.lean": {
-   "field-class": 1,
-   "field-tactic": 5
+   "field-class": 1
   },
   "BraidKnotOctonion/AJTrefoil.lean": {
    "field-class": 2
   },
   "BraidKnotOctonion/AJTrefoilAnnihilation.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/AJTrefoilRootEval.lean": {
    "field-class": 1
@@ -149,7 +147,7 @@
   },
   "BraidKnotOctonion/HydrogenCaptureWeightSpace.lean": {
    "field-class": 1,
-   "field-tactic": 5
+   "field-tactic": 2
   },
   "BraidKnotOctonion/IdentityBWedderburn.lean": {
    "field-class": 1
@@ -164,8 +162,7 @@
    "field-class": 4
   },
   "BraidKnotOctonion/JimboGL.lean": {
-   "field-class": 4,
-   "field-tactic": 2
+   "field-class": 4
   },
   "BraidKnotOctonion/JimboKernelGeneric.lean": {
    "field-class": 2
@@ -238,9 +235,6 @@
   },
   "BraidKnotOctonion/PLMaps.lean": {
    "field-class": 1
-  },
-  "BraidKnotOctonion/PLSlice.lean": {
-   "field-tactic": 3
   },
   "BraidKnotOctonion/PieceASpechtCharacter.lean": {
    "field-class": 1
@@ -381,8 +375,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/UnitModulusEigenvalue.lean": {
-   "field-class": 1,
-   "field-tactic": 4
+   "field-class": 1
   },
   "BraidKnotOctonion/WLambdaMTCLocalizationObligation.lean": {
    "field-class": 2
@@ -399,20 +392,11 @@
   "BraidKnotOctonion/WenzlNormalisation.lean": {
    "field-class": 1
   },
-  "BraidKnotOctonion/WhiteheadLemma1Derived.lean": {
-   "field-tactic": 2
-  },
   "BraidKnotOctonion/WtraceTwistedPositivity.lean": {
    "field-class": 1
   },
   "BraidKnotOctonion/YLambdaRecipeNormaliser.lean": {
    "field-class": 1
-  },
-  "BraidKnotOctonion/YoungDiagramKernelPincer.lean": {
-   "field-tactic": 3
-  },
-  "BraidKnotOctonion/YoungDiagramTailSecondInstance.lean": {
-   "field-tactic": 1
   },
   "BraidKnotOctonion/jet_filtered_knot_factor.lean": {
    "field-class": 1
