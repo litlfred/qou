@@ -215,8 +215,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1387 | 1370 | **1370 sorry-free (98.8%)** |
-| | Conjectures (open) | 345 | 302 | **225 class-axiomatised (65.2%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1449 | 1432 | **1432 sorry-free (98.8%)** |
+| | Conjectures (open) | 346 | 303 | **226 class-axiomatised (65.3%)** |
 | | Definitions | 358 | 351 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -686,6 +686,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.IndecomposableRank` | `IndecomposableRank.lean` |
 | `MathlibExt.IndependentDet` | `IndependentDet.lean` |
 | `MathlibExt.IndiscreteChains` | `IndiscreteChains.lean` |
+| `MathlibExt.InfluenceVariance` | `InfluenceVariance.lean` |
 | `MathlibExt.InjectionMeasurable` | `InjectionMeasurable.lean` |
 | `MathlibExt.InjectionPairs` | `InjectionPairs.lean` |
 | `MathlibExt.InjectiveIntertwiner` | `InjectiveIntertwiner.lean` |
@@ -779,6 +780,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.LocalMayerVietoris` | `LocalMayerVietoris.lean` |
 | `MathlibExt.LocalSections` | `LocalSections.lean` |
 | `MathlibExt.LocalSmallChains` | `LocalSmallChains.lean` |
+| `MathlibExt.LocalWeightRatio` | `LocalWeightRatio.lean` |
 | `MathlibExt.LongExactSequence` | `LongExactSequence.lean` |
 | `MathlibExt.LoopWeightRealSymmReduction` | `LoopWeightRealSymmReduction.lean` |
 | `MathlibExt.LorentzBoostPhase` | `LorentzBoostPhase.lean` |

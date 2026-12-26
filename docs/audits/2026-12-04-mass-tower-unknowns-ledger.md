@@ -1112,3 +1112,7 @@ give context, not a weight.
 standard theory as well, so the U-mb datum is a premise to name, not a missing derivation from the bond
 weights. No candidate weight is proposed here, and none is fitted. A premise for it would be an owner
 decision.
+
+**U-mb premise, not adopted (2026-12-26).** The exact form, cell locality plus covariance by cell type, is
+in `docs/audits/2026-12-26-many-body-coupler-premise.md`. Carl chose "Don't add it, record it" (owner
+card, 14:15Z). U-mb stays an open unknown and the register count is unchanged.

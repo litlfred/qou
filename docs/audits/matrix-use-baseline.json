@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 21906,
+  "type": 21759,
   "literal": 1596
  },
  "files": {
@@ -402,9 +402,6 @@
   },
   "lean/BraidKnotOctonion/SeminormalRangeTop.lean": {
    "type": 9
-  },
-  "lean/BraidKnotOctonion/SeminormalSimpleSpectrum.lean": {
-   "type": 1
   },
   "lean/BraidKnotOctonion/SkeinFromHecke.lean": {
    "type": 7,
@@ -2277,6 +2274,10 @@
   "lean/QOU/MassTheory/PhotonBarClosure.lean": {
    "type": 3
   },
+  "lean/QOU/MassTheory/PhotonCartanSplit.lean": {
+   "type": 52,
+   "literal": 10
+  },
   "lean/QOU/MassTheory/PhotonTraceLemmas.lean": {
    "type": 10
   },
@@ -2635,10 +2636,6 @@
   "lean/QOU/Nuclear/TensorCouplingCannotUnbindSinglet.lean": {
    "type": 16,
    "literal": 6
-  },
-  "lean/QOU/Nuclear/TermCompletenessClebschGordan.lean": {
-   "type": 199,
-   "literal": 10
   },
   "lean/QOU/Nuclear/TetrahedralFluxRingAndMajoranaCluster.lean": {
    "type": 48
