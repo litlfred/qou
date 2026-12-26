@@ -29,7 +29,6 @@
     "non-abelian-stokes",
     "loop-current"
   ],
-  "leanRef": "qou:QOU.Nuclear.TetrahedronPlaquetteAndSpectralBinding.k4_plaquette_and_hinge_enclosures",
   "text": "tetrahedron-loop-routing-numerical-comparison.md",
   "provenance": "authored"
 }

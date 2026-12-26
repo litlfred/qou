@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bring-theta-characteristic-orbits",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-theta-characteristic-orbits",
+  "kind": "proposition",
+  "title": "The odd and even theta characteristics of Bring's curve under S5",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-h1-theta-model"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-theta-characteristic-orbits"
+  ],
+  "cites": [
+    "references/braden-disney-hogg-2022"
+  ],
+  "tags": [
+    "brings-surface",
+    "theta-characteristics",
+    "spin-structures",
+    "symmetric-group",
+    "orbits"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.bring_odd_tritangent_orbits_bdh",
+  "text": "bring-theta-characteristic-orbits.md",
+  "provenance": "authored"
+}

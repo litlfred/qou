@@ -123,7 +123,7 @@ theorem unramified_slope_not_integral :
     ¬ ∃ n : ℤ, ((vInf 2 - vInf 0 : ℤ) : ℚ) / 2 = (n : ℚ) := by
   rintro ⟨n, hn⟩
   rw [unramified_slope] at hn
-  have h2 : (2 : ℚ) * (n : ℚ) = -1 := by field_simp at hn; linarith
+  have h2 : (2 : ℚ) * (n : ℚ) = -1 := by linear_combination -2 * hn
   have : (2 * n : ℤ) = -1 := by exact_mod_cast h2
   omega
 

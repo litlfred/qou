@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-murphy-octet-q-deformed-gmo",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:murphy-octet-q-deformed-gmo",
+  "kind": "proposition",
+  "title": "For the weighted Murphy operator the time orientation fixes the signs of the octet defect and of the Λ–Σ⁰ gap",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold"
+  ],
+  "cites": [
+    "references/jimbo1986",
+    "references/gellmann1962",
+    "references/okubo1962"
+  ],
+  "tags": [
+    "eightfold-way",
+    "baryon",
+    "mass-formula",
+    "hecke-algebra",
+    "lambda-sigma"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MurphyOctetQDeformedGmo.signs_of_orientation",
+  "text": "murphy-octet-q-deformed-gmo.md",
+  "provenance": "authored"
+}

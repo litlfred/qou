@@ -18,7 +18,7 @@ ranks, are in `CupChangeOfGenerators`.
 namespace QOU.BraidsAndKnots.CupCongruence
 
 open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov
-  QOU.GrobnerShirshov.Quadratic QOU.GrobnerShirshov.HomogeneousGrading
+  QOU.GrobnerShirshov.Quadratic MathlibExt.GrobnerShirshov.HomogeneousGrading
   QOU.BraidsAndKnots.CupAlgebraHilbertInstance Finset
 
 variable {n : ℕ} {R : Type*} [CommRing R]
