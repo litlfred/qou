@@ -172,6 +172,11 @@
    "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-24: the modules D^lambda as a system of simple modules. The ring statement is false: over Z the module D^(1) = Z is not simple. The theory of such systems (MathlibExt/ModularBranching) is over a commutative ring."
   },
+  "BraidKnotOctonion/MurphySpechtSeminormal.lean": {
+   "field-class": 1,
+   "pr": "brick 4 of the Hecke core (issue #20185)",
+   "reason": "Hand-reviewed 2026-12-26: one file-level binder. The theorem is S^λ ≅ S(λ') at generic q, with S(λ') the seminormal module HeckeSimpleModules.SeminormalModule, which is built from heckeWedderburn over a field of characteristic zero. The proof uses simplicity of S(λ') and a dimension count (LinearMap.injective_iff_surjective_of_finrank_eq_finrank), both field statements. The vanishing of H^{>λ} on S(μ) is over a CommRing in MurphyBlockCount.lean."
+  },
   "BraidKnotOctonion/MurphyStable.lean": {
    "field-class": 1,
    "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
