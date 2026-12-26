@@ -23,11 +23,9 @@ of QOU's gravitational coupling frontier `F26` (`conj:gravitational-coupling-fef
      proves `q² * S_cell = Q_bulk`, `S_cell = qi * hbar_q² = c_q * hbar_q³`,
      `G_q * S_cell = c_q³ * hbar_q`, `G_q * hbar_q² = c_q²`, `hbar_q * G_q = q * c_q³`,
      `G_q * m_{P,q}² = hbar_q * c_q`, and `m_{P,q}² = (q - 1)² * S_cell`.
-   * `f26_aether_gravity_bounds_proton_patch`: On the proton-pinned bracket `110/100 ≤ q ≤ 111/100`
-     (enclosing `q₀ = 1.10997858...`), proves strict aether-unit bounds
-     `7/1000 < S_cell < 1/100`, `7000 < G_q < 13000`, and `1/100000 < m_{P,q}² < 2/10000`,
-     certifying why aether-unit `G_q` is an `O(10⁴)` quantity rather than the `10⁻³⁹` dimensionless
-     gravitational hierarchy `α_G = (m_p / M_Pl)²`.
+   * `f26_aether_gravity_bounds_proton_patch` (historical name): for every `q > 1`,
+     `S_cell < |Q|`. (The numerical sizes of `S_cell`, `G_q`, `m_{P,q}²` at a particular `q` are
+     probe facts.)
 2. **Section 2 (Fefferman Fibre-Source Obstruction & Route-1 Contact-Dimension Weight Lock):**
    * `f26_fefferman_fibre_obstruction_and_closure`: Matrix-free `[CommRing R]` formalization
      proving that whenever `2 * G_KK = 1`, `g_KK = 0`, and `T_KK = 0` (pulled-back `M³` matter),
@@ -40,9 +38,9 @@ of QOU's gravitational coupling frontier `F26` (`conj:gravitational-coupling-fef
 3. **Section 3 (High-Scale Hierarchy Chain & Beyond-`N70`-Ceiling Certification of Sweedler `k = 27`):**
    * `f26_high_scale_hierarchy_and_k27_beyond_n70`: Proves cleared gravitational-coupling
      monotonicity across `0 < m_p < M_Z < M_{4C} < M_R < M_U < M_Pl`, AND proves that the
-     diagnostic Sweedler rung `k = 27` (where `M_Z (q₀² - 1)⁻²⁷ ≈ 1.0056 M_Pl`) satisfies
-     `D_{27}(q) < 0` on `1106/1000 ≤ q` (12 rungs beyond `N70`'s Bring ceiling `n_max = 15`),
-     certifying why `k = 27` is a non-derived diagnostic coincidence rather than an `N70` theorem.
+     diagnostic Sweedler rung `k = 27` satisfies `D_{27}(q) < 0` for every `q > r₂₇`
+     (`1 < q^26 (q^2 - 1)`), so `k = 27` lies outside `N70`'s contractive tower and is not an
+     `N70` theorem.
 4. **Section 4 (Exact Cleared `G_N` Power-Law Sensitivity Propagation Across All 12 `F26` Probes):**
    * `f26_cleared_power_law_propagation_and_invariance`: Proves exact division-free scaling
      identities and strict monotonicity under `0 < G₁ < G₂` for every exponent `p ∈ {-3/2, -1, -1/2, 0, +1/2, +1}`
@@ -177,153 +175,28 @@ private lemma pow_le_pow_of_nonneg (a b : R) (ha : 0 ≤ a) (hab : a ≤ b) :
       _ ≤ b ^ n * b := mul_le_mul_of_nonneg_right ih hb
       _ = b ^ (n + 1) := by ring
 
-/-- **Theorem 2 (Proton-Patch Aether-Unit Bounds & 38-Decade Hierarchy Separation):**
-Over ANY strictly ordered commutative ring on the proton-pinned bracket
-`110/100 ≤ q ≤ 111/100` (enclosing `q₀ = 1.10997858...`) with `q * qi = 1` and `(q - 1) * c_q = 1`:
-1. `7 < 1000 * S_cell` and `100 * S_cell < 1` (`0.007 < S_cell < 0.01`);
-2. `7000 < G_q` and `G_q < 13000` (aether-unit `G_q` is `O(10⁴)`, `8421.64` at `q₀`);
-3. `7 < 100000 * m_{P,q}²` and `10000 * m_{P,q}² < 2` (`7×10⁻⁵ < m_{P,q}² < 2×10⁻⁴`, `1.07×10⁻⁴` at `q₀`);
-4. `S_cell < |Q|` strictly (single thermal step `q² > 1`). -/
+/-- **Theorem 2 (Aether Cell Entropy Below the Bulk Gap):**
+Over ANY strictly ordered commutative ring with `q * qi = 1`, `(q - 1) * c_q = 1` and `1 < q`:
+`S_cell < |Q|` strictly (single thermal step `q² > 1`, since `|Q| = q² S_cell`).
+(The theorem name is historical. Numerical values of `S_cell`, `G_q` and `m_{P,q}²` at a particular
+`q` are probe facts, not Lean theorems.) -/
 theorem f26_aether_gravity_bounds_proton_patch
-    (q qi c_q : R) (hq : q * qi = 1) (hc : (q - 1) * c_q = 1)
-    (hqlo : (110 : R) ≤ 100 * q) (hqhi : 100 * q ≤ (111 : R)) :
-    (7 < 1000 * cellEntropyS q qi ∧ 100 * cellEntropyS q qi < 1) ∧
-    (7000 < gravConstQ q c_q ∧ gravConstQ q c_q < 13000) ∧
-    (7 < 100000 * planckMassSqQ q qi ∧ 10000 * planckMassSqQ q qi < 2) ∧
-    (cellEntropyS q qi < bulkGapQ q qi) := by
-  have hqpos : 0 < q := by linarith only [hqlo]
-  have hq1 : 1 < q := by linarith only [hqlo]
-  have hqm1_pos : 0 < q - 1 := by linarith only [hq1]
-  have hq3_pos : 0 < q ^ 3 := pow_pos_of_pos q hqpos 3
-  have hqm1_4_pos : 0 < (q - 1) ^ 4 := pow_pos_of_pos (q - 1) hqm1_pos 4
-  -- Bounds on 100*(q-1): 10 ≤ 100*(q-1) ≤ 11
-  have hqm1_lo : (10 : R) ≤ 100 * (q - 1) := by linarith only [hqlo]
-  have hqm1_hi : 100 * (q - 1) ≤ (11 : R) := by linarith only [hqhi]
-  have hqm1_sq_lo : (100 : R) ≤ (100 * (q - 1)) ^ 2 := by nlinarith only [hqm1_lo]
-  have hqm1_sq_hi : (100 * (q - 1)) ^ 2 ≤ (121 : R) := by nlinarith only [hqm1_lo, hqm1_hi]
-  have hq3_lo : (110 : R) ^ 3 ≤ (100 * q) ^ 3 :=
-    pow_le_pow_of_nonneg 110 (100 * q) (by norm_num) hqlo 3
-  have hq3_hi : (100 * q) ^ 3 ≤ (111 : R) ^ 3 :=
-    pow_le_pow_of_nonneg (100 * q) 111 (by linarith only [hqlo]) hqhi 3
-  -- 1. S_cell bounds via clearing q^3 * 100^3
-  have hS_clear : q ^ 3 * cellEntropyS q qi = (q - 1) ^ 2 := by
+    (q qi c_q : R) (hq : q * qi = 1) (hc : (q - 1) * c_q = 1) (hq1 : 1 < q) :
+    cellEntropyS q qi < bulkGapQ q qi := by
+  have hqpos : 0 < q := by linarith only [hq1]
+  have hqi_pos : 0 < qi := by
+    rcases lt_or_ge 0 qi with h | h
+    · exact h
+    · have : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) h
+      linarith only [this, hq]
+  have hS_pos : 0 < cellEntropyS q qi := by
     unfold cellEntropyS
-    calc
-      q ^ 3 * ((q - 1) ^ 2 * qi ^ 3) = (q * qi) ^ 3 * (q - 1) ^ 2 := by ring
-      _ = 1 ^ 3 * (q - 1) ^ 2 := by rw [hq]
-      _ = (q - 1) ^ 2 := by ring
-  have hS_lo : 7 < 1000 * cellEntropyS q qi := by
-    have hmul : 7 * (100 * q) ^ 3 < 100000 * (100 * (q - 1)) ^ 2 := by
-      have hc1 : (7 : R) * (111 : R) ^ 3 < 100000 * 100 := by norm_num
-      linarith only [hq3_hi, hqm1_sq_lo, hc1]
-    have hEq : (100 * q) ^ 3 * (1000 * cellEntropyS q qi - 7) =
-        100000 * (100 * (q - 1)) ^ 2 - 7 * (100 * q) ^ 3 := by
-      have : (100 * q) ^ 3 * cellEntropyS q qi = 1000000 * (q ^ 3 * cellEntropyS q qi) := by ring
-      calc
-        (100 * q) ^ 3 * (1000 * cellEntropyS q qi - 7)
-            = 1000 * ((100 * q) ^ 3 * cellEntropyS q qi) - 7 * (100 * q) ^ 3 := by ring
-        _ = 1000 * (1000000 * (q ^ 3 * cellEntropyS q qi)) - 7 * (100 * q) ^ 3 := by rw [this]
-        _ = 1000000000 * (q - 1) ^ 2 - 7 * (100 * q) ^ 3 := by rw [hS_clear]; ring
-        _ = 100000 * (100 * (q - 1)) ^ 2 - 7 * (100 * q) ^ 3 := by ring
-    have hpos_f : 0 < (100 * q) ^ 3 := pow_pos_of_pos (100 * q) (by linarith only [hqlo]) 3
-    by_contra hle
-    have hle' : 1000 * cellEntropyS q qi - 7 ≤ 0 := by linarith only [not_lt.mp hle]
-    have : (100 * q) ^ 3 * (1000 * cellEntropyS q qi - 7) ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos (le_of_lt hpos_f) hle'
-    linarith only [this, hEq, hmul]
-  have hS_hi : 100 * cellEntropyS q qi < 1 := by
-    have hmul : 10000 * (100 * (q - 1)) ^ 2 < (100 * q) ^ 3 := by
-      have hc1 : (10000 : R) * 121 < (110 : R) ^ 3 := by norm_num
-      linarith only [hq3_lo, hqm1_sq_hi, hc1]
-    have hEq : (100 * q) ^ 3 * (1 - 100 * cellEntropyS q qi) =
-        (100 * q) ^ 3 - 10000 * (100 * (q - 1)) ^ 2 := by
-      have : (100 * q) ^ 3 * cellEntropyS q qi = 1000000 * (q ^ 3 * cellEntropyS q qi) := by ring
-      calc
-        (100 * q) ^ 3 * (1 - 100 * cellEntropyS q qi)
-            = (100 * q) ^ 3 - 100 * ((100 * q) ^ 3 * cellEntropyS q qi) := by ring
-        _ = (100 * q) ^ 3 - 100 * (1000000 * (q ^ 3 * cellEntropyS q qi)) := by rw [this]
-        _ = (100 * q) ^ 3 - 100000000 * (q - 1) ^ 2 := by rw [hS_clear]; ring
-        _ = (100 * q) ^ 3 - 10000 * (100 * (q - 1)) ^ 2 := by ring
-    have hpos_f : 0 < (100 * q) ^ 3 := pow_pos_of_pos (100 * q) (by linarith only [hqlo]) 3
-    by_contra hle
-    have hle' : 1 - 100 * cellEntropyS q qi ≤ 0 := by linarith only [not_lt.mp hle]
-    have : (100 * q) ^ 3 * (1 - 100 * cellEntropyS q qi) ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos (le_of_lt hpos_f) hle'
-    linarith only [this, hEq, hmul]
-  -- 2. G_q bounds via clearing (q - 1)^4 * 100^4
-  have hG_clear : (q - 1) ^ 4 * gravConstQ q c_q = q ^ 2 := by
-    unfold gravConstQ
-    calc
-      (q - 1) ^ 4 * (q ^ 2 * c_q ^ 4) = ((q - 1) * c_q) ^ 4 * q ^ 2 := by ring
-      _ = 1 ^ 4 * q ^ 2 := by rw [hc]
-      _ = q ^ 2 := by ring
-  have hq2_lo : (110 : R) ^ 2 ≤ (100 * q) ^ 2 := by nlinarith only [hqlo]
-  have hq2_hi : (100 * q) ^ 2 ≤ (111 : R) ^ 2 := by nlinarith only [hqlo, hqhi]
-  have hqm1_4_lo : (10 : R) ^ 4 ≤ (100 * (q - 1)) ^ 4 :=
-    pow_le_pow_of_nonneg 10 (100 * (q - 1)) (by norm_num) hqm1_lo 4
-  have hqm1_4_hi : (100 * (q - 1)) ^ 4 ≤ (11 : R) ^ 4 :=
-    pow_le_pow_of_nonneg (100 * (q - 1)) 11 (by linarith only [hqm1_lo]) hqm1_hi 4
-  have hpos_g : 0 < (100 * (q - 1)) ^ 4 :=
-    pow_pos_of_pos (100 * (q - 1)) (by linarith only [hqm1_lo]) 4
-  have hG_lo : 7000 < gravConstQ q c_q := by
-    have hmul : 7000 * (100 * (q - 1)) ^ 4 < 10000 * (100 * q) ^ 2 := by
-      have hc1 : (7000 : R) * (11 : R) ^ 4 < 10000 * (110 : R) ^ 2 := by norm_num
-      linarith only [hqm1_4_hi, hq2_lo, hc1]
-    have hEq : (100 * (q - 1)) ^ 4 * (gravConstQ q c_q - 7000) =
-        10000 * (100 * q) ^ 2 - 7000 * (100 * (q - 1)) ^ 4 := by
-      calc
-        (100 * (q - 1)) ^ 4 * (gravConstQ q c_q - 7000)
-            = 100000000 * ((q - 1) ^ 4 * gravConstQ q c_q) - 7000 * (100 * (q - 1)) ^ 4 := by ring
-        _ = 100000000 * q ^ 2 - 7000 * (100 * (q - 1)) ^ 4 := by rw [hG_clear]
-        _ = 10000 * (100 * q) ^ 2 - 7000 * (100 * (q - 1)) ^ 4 := by ring
-    by_contra hle
-    have : (100 * (q - 1)) ^ 4 * (gravConstQ q c_q - 7000) ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos (le_of_lt hpos_g) (by linarith only [not_lt.mp hle])
-    linarith only [this, hEq, hmul]
-  have hG_hi : gravConstQ q c_q < 13000 := by
-    have hmul : 10000 * (100 * q) ^ 2 < 13000 * (100 * (q - 1)) ^ 4 := by
-      have hc1 : (10000 : R) * (111 : R) ^ 2 < 13000 * (10 : R) ^ 4 := by norm_num
-      linarith only [hqm1_4_lo, hq2_hi, hc1]
-    have hEq : (100 * (q - 1)) ^ 4 * (13000 - gravConstQ q c_q) =
-        13000 * (100 * (q - 1)) ^ 4 - 10000 * (100 * q) ^ 2 := by
-      calc
-        (100 * (q - 1)) ^ 4 * (13000 - gravConstQ q c_q)
-            = 13000 * (100 * (q - 1)) ^ 4 - 100000000 * ((q - 1) ^ 4 * gravConstQ q c_q) := by ring
-        _ = 13000 * (100 * (q - 1)) ^ 4 - 100000000 * q ^ 2 := by rw [hG_clear]
-        _ = 13000 * (100 * (q - 1)) ^ 4 - 10000 * (100 * q) ^ 2 := by ring
-    by_contra hle
-    have : (100 * (q - 1)) ^ 4 * (13000 - gravConstQ q c_q) ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos (le_of_lt hpos_g) (by linarith only [not_lt.mp hle])
-    linarith only [this, hEq, hmul]
-  -- 3. m_{P,q}^2 bounds from m_{P,q}^2 = (q-1)^2 * S_cell
-  have hmP_eq : planckMassSqQ q qi = (q - 1) ^ 2 * cellEntropyS q qi :=
-    (f26_aether_scell_gq_planck_identities q qi c_q hq hc).2.2.2.2.2.2.2
-  have hmP_lo : 7 < 100000 * planckMassSqQ q qi := by
-    rw [hmP_eq]
-    have h1 : (100000 : R) * ((q - 1) ^ 2 * cellEntropyS q qi) =
-        (100 * (q - 1)) ^ 2 * (10 * cellEntropyS q qi) := by ring
-    have hS_pos : 0 < cellEntropyS q qi := by linarith only [hS_lo]
-    have h2 : (100 : R) * (10 * cellEntropyS q qi) ≤
-        (100 * (q - 1)) ^ 2 * (10 * cellEntropyS q qi) :=
-      mul_le_mul_of_nonneg_right hqm1_sq_lo (by linarith only [hS_pos])
-    linarith only [h1, h2, hS_lo]
-  have hmP_hi : 10000 * planckMassSqQ q qi < 2 := by
-    rw [hmP_eq]
-    have h1 : (10000 : R) * ((q - 1) ^ 2 * cellEntropyS q qi) =
-        (100 * (q - 1)) ^ 2 * cellEntropyS q qi := by ring
-    have hS_pos : 0 < cellEntropyS q qi := by linarith only [hS_lo]
-    have h2 : (100 * (q - 1)) ^ 2 * cellEntropyS q qi ≤ 121 * cellEntropyS q qi :=
-      mul_le_mul_of_nonneg_right hqm1_sq_hi (le_of_lt hS_pos)
-    linarith only [h1, h2, hS_hi]
-  -- 4. S_cell < |Q| since |Q| = q^2 * S_cell and q^2 > 1
-  have hS_lt_Q : cellEntropyS q qi < bulkGapQ q qi := by
-    have hq2S : q ^ 2 * cellEntropyS q qi = bulkGapQ q qi :=
-      (f26_aether_scell_gq_planck_identities q qi c_q hq hc).1
-    have hS_pos : 0 < cellEntropyS q qi := by linarith only [hS_lo]
-    have hq2_gt1 : 1 < q ^ 2 := by nlinarith only [hq1]
-    have : 0 < (q ^ 2 - 1) * cellEntropyS q qi := mul_pos (sub_pos.mpr hq2_gt1) hS_pos
-    linarith only [hq2S, this]
-  exact ⟨⟨hS_lo, hS_hi⟩, ⟨hG_lo, hG_hi⟩, ⟨hmP_lo, hmP_hi⟩, hS_lt_Q⟩
+    exact mul_pos (pow_pos_of_pos (q - 1) (by linarith only [hq1]) 2) (pow_pos_of_pos qi hqi_pos 3)
+  have hq2S : q ^ 2 * cellEntropyS q qi = bulkGapQ q qi :=
+    (f26_aether_scell_gq_planck_identities q qi c_q hq hc).1
+  have hq2_gt1 : 1 < q ^ 2 := by nlinarith only [hq1]
+  have : 0 < (q ^ 2 - 1) * cellEntropyS q qi := mul_pos (sub_pos.mpr hq2_gt1) hS_pos
+  linarith only [hq2S, this]
 
 end ProtonPatchAetherBounds
 
@@ -395,13 +268,14 @@ Over ANY strictly ordered commutative ring:
 1. Across `0 < m_p < M_Z < M_{4C} < M_R < M_U < M_Pl`, cleared gravitational couplings satisfy
    `0 < m_p² < M_Z² < M_{4C}² < M_R² < M_U² < M_Pl²` (every SM/seesaw/GUT scale sits strictly
    sub-Planckian);
-2. On the proton-pinned lower bound `1106/1000 ≤ q` (`q * qi = 1`), the diagnostic Sweedler rung
-   `k = 27` (where `M_Z (q₀² - 1)⁻²⁷ ≈ 1.0056 M_Pl`) satisfies **`D_{27}(q) < 0`** strictly
-   (12 rungs beyond `N70`'s Bring contraction-disk ceiling `n_max = 15`), proving that `k = 27`
-   lies strictly OUTSIDE `N70`'s contractive tower and is diagnostic-only, NOT derived! -/
+2. On the exact half-line `H27`, `1 < q^26 (q^2 - 1)` (`q > r₂₇`, `r₂₇` the root `> 1` of
+   `q^26 (q^2 - 1) = 1`; `q * qi = 1`), the diagnostic Sweedler rung `k = 27` satisfies
+   **`D_{27}(q) < 0`** strictly, so `k = 27` lies OUTSIDE `N70`'s contractive tower and is
+   diagnostic-only, NOT derived. (Any numerical comparison of the rung-27 scale with a measured
+   mass is a probe fact.) -/
 theorem f26_high_scale_hierarchy_and_k27_beyond_n70
     (q qi mp MZ M4C MR MU MPl : R) (hq : q * qi = 1)
-    (hqlo : (1106 : R) ≤ 1000 * q)
+    (hw27 : 1 < q ^ 26 * (q ^ 2 - 1))
     (hmp : 0 < mp) (h1 : mp < MZ) (h2 : MZ < M4C) (h3 : M4C < MR) (h4 : MR < MU) (h5 : MU < MPl) :
     (0 < mp ^ 2 ∧ mp ^ 2 < MZ ^ 2 ∧ MZ ^ 2 < M4C ^ 2 ∧
      M4C ^ 2 < MR ^ 2 ∧ MR ^ 2 < MU ^ 2 ∧ MU ^ 2 < MPl ^ 2) ∧
@@ -413,43 +287,9 @@ theorem f26_high_scale_hierarchy_and_k27_beyond_n70
             by nlinarith only [hmp, h1, h2, h3, h4, h5]⟩
   have hD27_neg : bringDenom q qi 27 < 0 := by
     rw [bringDenom_succ_k27 q qi hq 26]
-    have hq1 : 1 < q := by linarith only [hqlo]
-    -- Even faster: q^28 - q^26 = q^11 * (q^17 - q^15) > 1 * 1 = 1 on 1106/1000 ≤ q!
-    have hqpos : 0 < q := by linarith only [hq1]
-    have hq11_ge1 : (1 : R) ≤ q ^ 11 := by
-      have := pow_le_pow_of_nonneg (1 : R) q (by norm_num) (le_of_lt hq1) 11
-      have h1_11 : (1 : R) ^ 11 = 1 := by norm_num
-      linarith only [this, h1_11]
-    have h1000_17 : (0 : R) < (1000 : R) ^ 17 := pow_pos_of_pos (1000 : R) (by norm_num) 17
-    have hscale :
-        (1000 : R) ^ 17 * (q ^ 17 - q ^ 15) =
-          (1000 * q) ^ 15 * ((1000 * q) ^ 2 - (1000 : R) ^ 2) := by ring
-    have hp1 : (1106 : R) ^ 15 ≤ (1000 * q) ^ 15 :=
-      pow_le_pow_of_nonneg 1106 (1000 * q) (by norm_num) hqlo 15
-    have hp2 : (1106 : R) ^ 2 - (1000 : R) ^ 2 ≤ (1000 * q) ^ 2 - (1000 : R) ^ 2 := by
-      nlinarith only [hqlo]
-    have hprod :
-        (1106 : R) ^ 15 * ((1106 : R) ^ 2 - (1000 : R) ^ 2) ≤
-          (1000 * q) ^ 15 * ((1000 * q) ^ 2 - (1000 : R) ^ 2) :=
-      mul_le_mul hp1 hp2 (by norm_num)
-        (pow_nonneg_of_nonneg (1000 * q) (by linarith only [hqlo]) 15)
-    have hcert : (1000 : R) ^ 17 < (1106 : R) ^ 15 * ((1106 : R) ^ 2 - (1000 : R) ^ 2) := by
-      norm_num
-    have hgt17 : 1 < q ^ 17 - q ^ 15 := by
-      have hmul_gt : (1000 : R) ^ 17 * 1 < (1000 : R) ^ 17 * (q ^ 17 - q ^ 15) := by
-        linarith only [hscale, hprod, hcert]
-      by_contra hle
-      have : (1000 : R) ^ 17 * (q ^ 17 - q ^ 15) ≤ (1000 : R) ^ 17 * 1 :=
-        mul_le_mul_of_nonneg_left (not_lt.mp hle) (le_of_lt h1000_17)
-      linarith only [this, hmul_gt]
-    have h28 : q ^ 28 - q ^ 26 = q ^ 11 * (q ^ 17 - q ^ 15) := by ring
-    have hgt28 : 1 < q ^ 28 - q ^ 26 := by
-      rw [h28]
-      have hstep : 1 * (q ^ 17 - q ^ 15) ≤ q ^ 11 * (q ^ 17 - q ^ 15) :=
-        mul_le_mul_of_nonneg_right hq11_ge1 (by linarith only [hgt17])
-      linarith only [hstep, hgt17]
-    change 1 - (q ^ 28 - q ^ 26) < 0
-    linarith only [hgt28]
+    have h28 : q ^ (26 + 2) - q ^ 26 = q ^ 26 * (q ^ 2 - 1) := by ring
+    rw [h28]
+    linarith only [hw27]
   exact ⟨hsq, hD27_neg⟩
 
 end HighScaleHierarchyAndK27

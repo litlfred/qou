@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/enstrophy-step-bounds",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/enstrophy-step-bounds"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6fb4cb598991",
+          "ts": "6ce7236d7e87",
+          "lean": "67b84d40021a",
+          "lean_statement": "afbab5a5f84a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `surreal_enstrophy_finite_modes` (`discrete_gronwall`, `gronwall_finite_horizon`, `local_bootstrap`, `local_persistence`, `global_persistence_subthreshold`, `global_finiteness_subthreshold`, `riccati_lower_growth`, `split_gronwall`, `split_persistence`, `damping_threshold`)."
+      }
+    ]
+  }
+}

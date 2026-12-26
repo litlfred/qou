@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jones-trace-from-link-states",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jones-trace-from-link-states",
+  "kind": "proposition",
+  "title": "Jones's trace on the Temperley–Lieb tower from link states",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-aether-shunt-forced"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jones-trace-from-link-states"
+  ],
+  "cites": [
+    "references/jones1983",
+    "references/goodman-delaharpe-jones1989",
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "markov-trace",
+    "cell-module",
+    "fusion-graph"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.AetherTLCell.tl_markov",
+  "text": "jones-trace-from-link-states.md",
+  "provenance": "authored"
+}
