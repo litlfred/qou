@@ -59,6 +59,13 @@ from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 95
 OUT_DPS = 85
 SHORT_DPS = 12
@@ -434,7 +441,7 @@ def main() -> int:
 
     # 1. Exact closed-form 2-loop QCD common-scale (mu_c = 2 GeV) running via Lambert W_{-1}
     # Empirical PDG 2024 inputs enter ONLY in the mass-anchored comparison arms (never in Arm A).
-    mz_gev = mp.mpf("91.1876")
+    mz_gev = mp.mpf(_QOU_MZ_STR)
     alpha_s_mz = mp.mpf("0.1180")
     mu_2gev = mp.mpf("2")
     m_u_2gev = mp.mpf("0.00216")
