@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "temam1977",
+  "type": "book",
+  "title": "Navier--Stokes Equations: Theory and Numerical Analysis",
+  "author": [
+    {
+      "family": "Temam",
+      "given": "Roger"
+    }
+  ],
+  "collection-title": "Studies in Mathematics and its Applications",
+  "collection-number": "2",
+  "publisher": "North-Holland",
+  "publisher-place": "Amsterdam",
+  "issued": {
+    "date-parts": [
+      [
+        1977
+      ]
+    ]
+  }
+}

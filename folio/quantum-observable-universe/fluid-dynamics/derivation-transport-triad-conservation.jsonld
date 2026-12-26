@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-derivation-transport-triad-conservation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:derivation-transport-triad-conservation",
+  "kind": "proposition",
+  "title": "Transport by derivations gives energy-conserving triads, without a trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twisted-transport-energy-budget"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-derivation-transport-triad-conservation"
+  ],
+  "tags": [
+    "triad",
+    "energy-conservation",
+    "galerkin",
+    "derivation"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.ModalTriad.transfer_eq_advection_nc",
+  "text": "derivation-transport-triad-conservation.md",
+  "provenance": "authored"
+}
