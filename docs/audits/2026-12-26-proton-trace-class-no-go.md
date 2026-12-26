@@ -209,6 +209,28 @@ commutator `V³ = X Y X⁻¹ Y⁻¹`, `X = σ₀²`, `Y = σ₁²`. They do not,
 - *The contrast with the muon is not there.* The muon relation is read on `V²`, which is not a full twist: its permutation is
   a 3-cycle.
 
+## Result 7: the muon inside the proton, on any number of strands
+
+Owner, 2026-12-26 11:11Z: where is the muon in the proton, over all strands? Counted as follows
+([`PREREGISTRATION.md`](../../computations/probes/proton_muon_content/PREREGISTRATION.md), [`content.py`](../../computations/probes/proton_muon_content/content.py), [output](../../computations/probes/proton_muon_content/content.out.txt)): expand the proton
+word modulo commutators, which is all that a trace sees, in the identity, the muon word and a third word. The
+answer is exact, for uncoloured strands:
+
+    (1 − h²) ( [V³] − [1] ) = h⁴ ( [V²] − [1] ),   h = q − q⁻¹.
+
+- **The figure-eight, the word of the muon mass law, is in the proton,** always as the difference "muon minus
+  identity", with multiplicity `h⁴/(1 − h²)`.
+- **The electron word and the muon carrier `σ₀⁴σ₁⁻¹` do not occur:** their coefficients are exactly 0.
+- **The multiplicity does not depend on the number of strands.** The inclusion of the 3-strand algebra in the `n`-strand algebra
+  sends commutators to commutators, so the relation persists. It was also checked for `n = 4, 5`. Going up the tower adds no muons.
+- **It is not 12.** It is 0 at `q = 1`, as preregistered. So the difference "muon minus identity" is real, but this count does not
+  produce the 12 units.
+
+The relation is special to uncoloured strands. For colours 3 and 4 the ratio differs from block to block
+([`coloured_check.py`](../../computations/probes/proton_muon_content/coloured_check.py), [output](../../computations/probes/proton_muon_content/coloured_check.out.txt)).
+
+This counts words under traces. A count of particle pairs produced in a process is a different question and is not addressed.
+
 ## The scored candidates
 
 Preregistered: 14 constant-free formulas, no free parameter, pass at 1 ppm, at the q₀ from the fine-structure

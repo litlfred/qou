@@ -1,0 +1,16 @@
+M1
+  [1]  (q**8 - 3*q**6 + 3*q**4 - 3*q**2 + 1)/(q**2*(q**2 - q - 1)*(q**2 + q - 1))
+        near q = 1 + x: 1 - 16*x**4 + O(x**5)
+  [V2]  -(q - 1)**4*(q + 1)**4/(q**2*(q**2 - q - 1)*(q**2 + q - 1))
+        near q = 1 + x: 16*x**4 + O(x**5)
+  [e]  0
+        near q = 1 + x: 0
+M2
+  [1]  (q**8 - 3*q**6 + 3*q**4 - 3*q**2 + 1)/(q**2*(q**2 - q - 1)*(q**2 + q - 1))
+        near q = 1 + x: 1 - 16*x**4 + O(x**5)
+  [mu]  0
+        near q = 1 + x: 0
+  [V2]  -(q - 1)**4*(q + 1)**4/(q**2*(q**2 - q - 1)*(q**2 + q - 1))
+        near q = 1 + x: 16*x**4 + O(x**5)
+4 strands: expansion holds on every weight space (q = 3/2)
+5 strands: expansion holds on every weight space (q = 3/2)
