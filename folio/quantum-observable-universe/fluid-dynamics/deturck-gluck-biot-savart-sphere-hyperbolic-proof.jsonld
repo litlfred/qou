@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-deturck-gluck-biot-savart-sphere-hyperbolic",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:deturck-gluck-biot-savart-sphere-hyperbolic",
+  "kind": "proof",
+  "title": "Proof: the Biot–Savart operator on the 3-sphere and in hyperbolic 3-space",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-deturck-gluck-biot-savart-sphere-hyperbolic"
+  ],
+  "text": "deturck-gluck-biot-savart-sphere-hyperbolic-proof.md",
+  "provenance": "authored"
+}

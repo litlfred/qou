@@ -113,6 +113,8 @@ export default chapter({
         "helicity-asymptotic-linking",
         "helicity-asymptotic-linking-proof",
         "helicity-asymptotic-linking-scope",
+        "deturck-gluck-biot-savart-sphere-hyperbolic",
+        "deturck-gluck-biot-savart-sphere-hyperbolic-proof",
         "gauss-linking-integral",
         "gauss-linking-integral-proof",
         "arnold-sphere-asymptotic-linking",

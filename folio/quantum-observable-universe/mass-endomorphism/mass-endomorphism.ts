@@ -105,6 +105,8 @@ export default chapter({
         "topological-mass-cat-descended-mass-reading",
         "topological-mass-categorical-proof",
         "drinfeld-kohno-theorem",
+        "drinfeld-rational-associator",
+        "drinfeld-rational-associator-proof",
         "pentagon-pachner-moebius",
         "quantum-six-j-identities",
         "quantum-six-j-identities-proof",

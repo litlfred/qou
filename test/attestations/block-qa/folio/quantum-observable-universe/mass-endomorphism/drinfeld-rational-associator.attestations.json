@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/drinfeld-rational-associator",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/drinfeld-rational-associator"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f0f6e7747977",
+          "ts": "d96935fd1af0",
+          "lean": "53db6cc96b06",
+          "lean_statement": "2d43631fd237"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "871b108fd2f708fc28bfd533d9de82988406e5d7",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-whlc, fix-list-core456a/b.md) checked statement against the lean.ref theorem and the narrative proof against the Lean route; found Drinfeld hexagon step, GW state-integral kernel, DeTurck-Gluck frame index and source attribution, Roth slack budget, and that full Roth is proved (block restated in full); all fixed and rechecked against the Lean."
+      }
+    ]
+  }
+}

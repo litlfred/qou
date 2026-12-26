@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-roth-theorem",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:roth-theorem",
+  "kind": "proof",
+  "title": "Proof: Roth's theorem",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-roth-theorem"
+  ],
+  "text": "roth-theorem-proof.md",
+  "provenance": "authored"
+}

@@ -3001,6 +3001,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "rothlemma-chapter" },
 
+  { id: "roth1955" },
+
 
   // ── Chiral perturbation theory — thirteen-document library tranche (2026-08-24) ──
   // All thirteen were ingested together under library/; metadata below was read

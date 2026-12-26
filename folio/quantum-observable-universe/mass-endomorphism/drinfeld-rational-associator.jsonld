@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-drinfeld-rational-associator",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:drinfeld-rational-associator",
+  "kind": "proposition",
+  "title": "Drinfeld's theorem: there is an associator with rational coefficients",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kz-flat-every-n"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-drinfeld-rational-associator"
+  ],
+  "cites": [
+    "references/drinfeld1991"
+  ],
+  "tags": [
+    "drinfeld-associator",
+    "rational-associator",
+    "kz-connection",
+    "pentagon",
+    "hexagon",
+    "grothendieck-teichmuller",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.RationalAssociator.exists_formal_rational_associator",
+  "text": "drinfeld-rational-associator.md",
+  "provenance": "authored"
+}
