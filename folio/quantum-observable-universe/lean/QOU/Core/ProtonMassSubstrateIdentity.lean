@@ -26,11 +26,12 @@ opaque F_Bor (q : ℝ) : ℝ
 def m_p_predicted (m_μ m_e q : ℝ) : ℝ :=
   2 * m_μ * F_Bor q - 12 * m_e
 
-/-- **The identity in electron units.** Only the ratio `m_μ / m_e` enters, for every value of the
-two masses. The comparison with the measured proton mass is made in the block prose. -/
-theorem m_p_predicted_div_m_e {m_μ m_e : ℝ} (he : m_e ≠ 0) (q : ℝ) :
-    m_p_predicted m_μ m_e q / m_e = 2 * (m_μ / m_e) * F_Bor q - 12 := by
+/-- **The identity in electron units.** If the muon weighs `r` electron masses, the predicted
+proton weighs `2 r F_Bor(q) − 12` electron masses. Only the ratio `r` enters, for every value of
+the two masses. The comparison with the measured proton mass is made in the block prose. -/
+theorem m_p_predicted_eq_m_e_mul (r m_e q : ℝ) :
+    m_p_predicted (r * m_e) m_e q = m_e * (2 * r * F_Bor q - 12) := by
   unfold m_p_predicted
-  field_simp
+  ring
 
 end QOU.Substrate.ProtonMassSubstrateIdentity
