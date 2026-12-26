@@ -84,10 +84,11 @@ and shows `—` for a chapter that has not been published.
 | I.5 | Lifting and Descent | [`lifting-and-descent/`](folio/quantum-observable-universe/lifting-and-descent/) | [lifting-and-descent.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/lifting-and-descent.pdf) |
 | I.6 | Braids and Knots | [`braids-and-knots/`](folio/quantum-observable-universe/braids-and-knots/) | [braids-and-knots.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/braids-and-knots.pdf) |
 | I.7 | Quantum Networks and Entanglement | [`quantum-networks-and-entanglement/`](folio/quantum-observable-universe/quantum-networks-and-entanglement/) | [quantum-networks-and-entanglement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-networks-and-entanglement.pdf) |
-| I.8 | Bring's Surface | [`brings-surface/`](folio/quantum-observable-universe/brings-surface/) | [brings-surface.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/brings-surface.pdf) |
-| I.9 | The Mass Endomorphism | [`mass-endomorphism/`](folio/quantum-observable-universe/mass-endomorphism/) | [mass-endomorphism.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-endomorphism.pdf) |
-| I.10 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/quantum-observable-universe/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/climax-volume-mass.pdf) |
-| I.11 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/quantum-observable-universe/mechanics-of-the-aether/) | [mechanics-of-the-aether.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mechanics-of-the-aether.pdf) |
+| I.8 | $q$-Geometry | [`q-geometry/`](folio/quantum-observable-universe/q-geometry/) | [q-geometry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/q-geometry.pdf) |
+| I.9 | Bring's Surface | [`brings-surface/`](folio/quantum-observable-universe/brings-surface/) | [brings-surface.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/brings-surface.pdf) |
+| I.10 | The Mass Endomorphism | [`mass-endomorphism/`](folio/quantum-observable-universe/mass-endomorphism/) | [mass-endomorphism.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-endomorphism.pdf) |
+| I.11 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/quantum-observable-universe/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/climax-volume-mass.pdf) |
+| I.12 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/quantum-observable-universe/mechanics-of-the-aether/) | [mechanics-of-the-aether.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mechanics-of-the-aether.pdf) |
 
 #### Vol II · Elements
 
@@ -213,7 +214,7 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1291 | 1275 | **1275 sorry-free (98.8%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1292 | 1276 | **1276 sorry-free (98.8%)** |
 | | Conjectures (open) | 345 | 302 | **226 class-axiomatised (65.5%)** |
 | | Definitions | 358 | 351 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |

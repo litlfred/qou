@@ -96,8 +96,12 @@ theorem T_pn_sq (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Matrix.smul_apply,
           Fin.sum_univ_two, smul_eq_mul] <;>
-    field_simp <;>
-    ring
+    (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first
+      | ring1
+      | linear_combination (-16*(2)⁻¹^2*(4)⁻¹) * mul_inv_cancel₀ hq + ((4)⁻¹*(2*q⁻¹^2*(2)⁻¹ - 3*q⁻¹^2 + 4*q⁻¹*(2)⁻¹*q + 10*q⁻¹*q + 2*(2)⁻¹*q^2 - 8*(2)⁻¹ - 3*q^2 - 4)) * mul_inv_cancel₀ h2 + (-q⁻¹^2*(2)⁻¹^2 + 2*q⁻¹^2*(2)⁻¹ - q⁻¹^2 + 2*q⁻¹*(2)⁻¹^2*q - 4*q⁻¹*(2)⁻¹*q + 2*q⁻¹*q - (2)⁻¹^2*q^2 + 2*(2)⁻¹*q^2 - q^2 - 1) * mul_inv_cancel₀ h4
+      | linear_combination (q⁻¹ - q) * mul_inv_cancel₀ h2
+      | linear_combination (-16*(2)⁻¹^2*(4)⁻¹) * mul_inv_cancel₀ hq + ((4)⁻¹*(2*(2)⁻¹ + 1)*(q⁻¹ + q - 2)*(q⁻¹ + q + 2)) * mul_inv_cancel₀ h2 + (-q⁻¹^2*(2)⁻¹^2 + 2*q⁻¹*(2)⁻¹^2*q - (2)⁻¹^2*q^2 - 1) * mul_inv_cancel₀ h4
 
 /-- Unimodularity of the pp crossing: `det T_pp = −1` (forced by the
 Hecke eigenvalues `q·(−q⁻¹) = −1`). -/

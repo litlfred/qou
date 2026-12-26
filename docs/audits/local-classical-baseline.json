@@ -3,15 +3,15 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 423,
-  "open": 88,
+  "tactic": 386,
+  "open": 86,
   "constant": 61
  },
  "files": {
   "appendix-standard-model/sm-hypercharge-invariant.lean": {
    "tactic": 2
   },
-  "brings-surface/brings-is-qou.lean": {
+  "q-geometry/brings-is-qou.lean": {
    "tactic": 1
   },
   "mechanics-of-the-aether/q-exponential-taylor.lean": {
@@ -23,17 +23,11 @@
   "knots-particles-confinement/electroweak-triplet-charge-spin-from-involution.lean": {
    "open": 1
   },
-  "lean/BraidKnotOctonion/AddableCellIndexing.lean": {
-   "tactic": 3
-  },
   "lean/BraidKnotOctonion/BarrettWestburySpherical.lean": {
    "tactic": 1
   },
   "lean/BraidKnotOctonion/BraidingTrace.lean": {
    "tactic": 2
-  },
-  "lean/BraidKnotOctonion/BranchingGenericity.lean": {
-   "tactic": 1
   },
   "lean/BraidKnotOctonion/CentralIdempotentInvolution.lean": {
    "tactic": 1
@@ -145,9 +139,6 @@
   "lean/BraidKnotOctonion/QuantumGLHWBranching.lean": {
    "tactic": 1
   },
-  "lean/BraidKnotOctonion/QuantumGLHWDim.lean": {
-   "tactic": 1
-  },
   "lean/BraidKnotOctonion/QuantumGLHWRestrict.lean": {
    "tactic": 2
   },
@@ -160,9 +151,6 @@
   "lean/BraidKnotOctonion/QuantumGLIsotypic.lean": {
    "tactic": 3,
    "constant": 1
-  },
-  "lean/BraidKnotOctonion/QuantumGLJantzen.lean": {
-   "tactic": 1
   },
   "lean/BraidKnotOctonion/QuantumGLSl2Pair.lean": {
    "tactic": 2
@@ -204,9 +192,6 @@
    "tactic": 2
   },
   "lean/BraidKnotOctonion/WenzlMarkovTraceInstance.lean": {
-   "tactic": 1
-  },
-  "lean/BraidKnotOctonion/WenzlNormalisation.lean": {
    "tactic": 1
   },
   "lean/BraidKnotOctonion/WtraceTwistedPositivity.lean": {
@@ -308,9 +293,6 @@
    "open": 1,
    "constant": 4
   },
-  "lean/HeckeTemperleyLieb/SeminormalCharBranching.lean": {
-   "tactic": 1
-  },
   "lean/HeckeTemperleyLieb/SeminormalCharacterConnector.lean": {
    "open": 1
   },
@@ -334,9 +316,6 @@
   },
   "lean/HeckeTemperleyLieb/TauDualBasis.lean": {
    "tactic": 3
-  },
-  "lean/HeckeTemperleyLieb/TauSchurElement.lean": {
-   "tactic": 1
   },
   "lean/HeckeTemperleyLieb/TemperleyLiebMarkovNondegenerate.lean": {
    "tactic": 1
@@ -397,9 +376,6 @@
   "lean/MathlibExt/MvGenWronskian.lean": {
    "tactic": 1
   },
-  "lean/MathlibExt/MvPolynomialHeight.lean": {
-   "tactic": 5
-  },
   "lean/MathlibExt/PermRestrict.lean": {
    "tactic": 4,
    "open": 2
@@ -412,9 +388,6 @@
   },
   "lean/MathlibExt/RothAssembly.lean": {
    "tactic": 1
-  },
-  "lean/MathlibExt/RothIndex.lean": {
-   "tactic": 15
   },
   "lean/MathlibExt/RothInductionHypothesis.lean": {
    "tactic": 8
@@ -434,17 +407,11 @@
   "lean/MathlibExt/RothVariableSplit.lean": {
    "tactic": 4
   },
-  "lean/MathlibExt/SeparatedHeight.lean": {
-   "tactic": 4
-  },
   "lean/MathlibExt/SeparatedIndex.lean": {
    "tactic": 4
   },
   "lean/MathlibExt/SeparatedRepresentation.lean": {
    "tactic": 10
-  },
-  "lean/MathlibExt/TensorTraceCharacter.lean": {
-   "tactic": 3
   },
   "lean/MathlibExt/TowerMittagLeffler.lean": {
    "constant": 3
@@ -620,7 +587,7 @@
    "open": 1
   },
   "lean/QOU/Transcendental/BraidKnotOctonion/PLAlexander.lean": {
-   "tactic": 2
+   "tactic": 1
   },
   "lean/QOU/Transcendental/BraidKnotOctonion/PLC1Bridge.lean": {
    "tactic": 2
@@ -723,9 +690,6 @@
   },
   "molecular-construction/palindromicity-orbital-type.lean": {
    "open": 1
-  },
-  "observations/diagrammatic-double-magic-lr-fusion.lean": {
-   "open": 2
   }
  }
 }

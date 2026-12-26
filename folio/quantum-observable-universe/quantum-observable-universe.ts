@@ -140,6 +140,7 @@ export default paper({
     chapterRef({ dir: "lifting-and-descent" }), // Yekutieli tower / brane tower (descent, jets, Gröbner-Shirshov filtration)
     chapterRef({ dir: "braids-and-knots" }), // Braids, knots, Hecke quotient, Jones-Markov trace, quantum groups
     chapterRef({ dir: "quantum-networks-and-entanglement" }), // Quantum Networks and Entanglement: electrical networks, Kron reduction (Schur complement), Kron-exact Kennelly refinement, network towers (owner, 2026-11-30)
+    chapterRef({ dir: "q-geometry" }), // q-Geometry: quantum integers, q-tetrahedra, q-geodesics, Podleś sphere, Bring's surface, ideal tetrahedra and knot volumes (owner card 2026-12-19)
     chapterRef({ dir: "brings-surface" }), // Bring's surface (deep): χ = −6, S_5/A_5 action, cohomological defect
     chapterRef({ dir: "mass-endomorphism" }), // The Mass Endomorphism: categorical mass identity, topological mass decomposition, complex volume, Markov-trace endomorphism, χ-character closed forms
     chapterRef({ dir: "climax-volume-mass" }), // q-Hyperbolic Geometry: Möbius energy, crossing energy & skein asymmetry, Lagrange resolvents, knot-operator energy, spectral filter

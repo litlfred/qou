@@ -44,11 +44,17 @@ def exch (g2 gp2 lam T T' : K) : K :=
 
 /-- The neutron block (`T = −1/2`) has charge zero. -/
 theorem q_neutron (h2 : (2 : K) ≠ 0) : q (-1 / 2 : K) = 0 := by
-  unfold q; field_simp; ring
+  unfold q
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · ring
 
 /-- The proton block (`T = 1/2`) has charge one. -/
 theorem q_proton (h2 : (2 : K) ≠ 0) : q (1 / 2 : K) = 1 := by
-  unfold q; field_simp; ring
+  unfold q
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (1) * (mul_inv_cancel₀ h2)
 
 /-- `pn` and `np` agree for every `lam`: the exchange is symmetric in the two blocks. -/
 theorem pn_eq_np (g2 gp2 lam : K) :
@@ -59,8 +65,13 @@ theorem pn_eq_np (g2 gp2 lam : K) :
 theorem pn_sub_nn (g2 gp2 lam : K) (hs : g2 + gp2 ≠ 0) (h2 : (2 : K) ≠ 0) :
     exch g2 gp2 lam (1 / 2) (-1 / 2) - exch g2 gp2 lam (-1 / 2) (-1 / 2) = -(lam * g2 / 2) := by
   unfold exch q
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eqs := mul_inv_cancel₀ hs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+  · linear_combination (-g2*lam*(g2 + gp2)⁻¹*2⁻¹*(g2 + gp2)) * (mul_inv_cancel₀ h2)
+      + (lam*2⁻¹*(2*g2*2⁻¹ - g2 + 2*gp2*2⁻¹)) * eqs
 
 /-- **The `Z` part is never Coulomb-shaped on nucleons.** With `g² ≠ 0`, the neutron–neutron
 and proton–neutron values agree iff the surviving fraction of the `Z` part is zero. -/
