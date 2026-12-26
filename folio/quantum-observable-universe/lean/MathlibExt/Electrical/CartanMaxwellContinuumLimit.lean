@@ -257,7 +257,8 @@ theorem qem_values_and_anomaly_neutrality {K : Type*} [Field K]
     exact mul_ne_zero h2 h3
   have hT3sq : (∑ f : GenWeyl, (t3Gen (K := K) f) ^ 2) = 2 := by
     simp only [sum_genWeyl, t3Gen, GenWeyl.channel, t3Channel]
-    field_simp [h2]; norm_num
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (2*(2*2⁻¹ + 1)) * (mul_inv_cancel₀ h2)
   have hQsq : (∑ f : GenWeyl, (qemGen (K := K) f) ^ 2) = 16 / 3 := by
     simp only [sum_genWeyl, qemGen, GenWeyl.channel, qemChannel, t3Channel, hyperchargeChannel]
     field_simp [h2, h3, h6]; norm_num
@@ -272,15 +273,23 @@ theorem qem_values_and_anomaly_neutrality {K : Type*} [Field K]
   · simp only [sum_genWeyl, qemGen, GenWeyl.channel, qemChannel, t3Channel, hyperchargeChannel]
     field_simp [h2, h3, h6]; norm_num
   · simp only [sum_genWeyl, t3Gen, hyperchargeGen, GenWeyl.channel, t3Channel, hyperchargeChannel]
-    field_simp [h2, h3, h6]; norm_num
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   · simp only [sum_genWeyl, t3Gen, hyperchargeGen, GenWeyl.channel, t3Channel, hyperchargeChannel]
-    field_simp [h2, h3, h6]; norm_num
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-2*2⁻¹^2*(24*2⁻¹^3*6⁻¹ - 4*2⁻¹^3 + 12*2⁻¹^2*6⁻¹ - 2*2⁻¹^2
+        + 6*2⁻¹*6⁻¹ - 2⁻¹ + 3*6⁻¹)) * (mul_inv_cancel₀ h2) + (16*2⁻¹^6) * (mul_inv_cancel₀ h6)
   · simp only [sum_genWeyl, hyperchargeGen, GenWeyl.channel, hyperchargeChannel,
       SMChannel.chiralitySign]
-    field_simp [h2, h3, h6]; norm_num
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-(4*2⁻¹^2 + 2*2⁻¹ + 1)*(11664*2⁻¹^3*3⁻¹^3*6⁻¹^3 - 2*2⁻¹^3 - 21*3⁻¹^3
+        + 6*6⁻¹^3 + 1)) * (mul_inv_cancel₀ h2) + (8*2⁻¹^3*(9*3⁻¹^2 + 3*3⁻¹
+        + 1)*(2*2⁻¹^3 - 4536*3⁻¹^3*6⁻¹^3 + 21*3⁻¹^3 - 6*6⁻¹^3 - 1)) * (mul_inv_cancel₀ h3)
+        + (216*2⁻¹^3*3⁻¹^3*(2*2⁻¹^3 + 21*3⁻¹^3 - 1)*(36*6⁻¹^2 + 6*6⁻¹ + 1)) * (mul_inv_cancel₀ h6)
   · rw [hT3sq, hQsq]
-    field_simp [h3, h8, h16]
-    norm_num
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-3*(16*8⁻¹*16⁻¹ - 8⁻¹ + 2*16⁻¹)) * (mul_inv_cancel₀ h8)
+        + (24*8⁻¹^2) * (mul_inv_cancel₀ h16)
 
 /-- Tensor embedding `Q_EW ⊗ I_3` of an electroweak operator `Q_EW ∈ M_m(R)` into `M_{m × 3}(R)`. -/
 def ewTensorId {R m : Type*} [CommRing R] [DecidableEq m]
