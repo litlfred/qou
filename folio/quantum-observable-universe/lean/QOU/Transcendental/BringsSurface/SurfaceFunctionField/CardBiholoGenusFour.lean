@@ -23,7 +23,7 @@ open scoped Manifold ContDiff
 namespace RiemannSurfaceField
 
 /-- **Genus 4.** A compact Riemann surface of genus 4 has at most 120 biholomorphic maps to itself. It has 120 exactly when it is
-Bring's curve, and then they form the symmetric group `S₅`.
+Bring's curve, and then they form the symmetric group `S₅`. The bound is attained: `BringSurface.exists_bring_surface`.
 
 Cited result: s40879-023-00706-0#proposition:2.11 -/
 theorem card_biholo_genus_four (X : CompactRiemannSurface) (hg : genus X = 4) :
