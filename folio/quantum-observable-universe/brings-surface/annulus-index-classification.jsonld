@@ -23,7 +23,7 @@
     "torus-link",
     "three-braid"
   ],
-  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.annulusIndex_iff",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.annulusIndex_classification",
   "text": "annulus-index-classification.md",
   "provenance": "authored"
 }
