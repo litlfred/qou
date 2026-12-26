@@ -91,7 +91,8 @@ theorem airyACoeff_nonneg_le {K : Type*} [Field K] [LinearOrder K] [IsStrictOrde
     calc airyACoeff k * (((k + 1 : ℕ) : K) * (k ! : K))
         ≤ (1 / (k ! : K)) * (((k + 1 : ℕ) : K) * (k ! : K)) :=
           mul_le_mul_of_nonneg_right h1 (by positivity)
-      _ = ((k + 1 : ℕ) : K) := by field_simp [hfac.ne']
+      _ = ((k + 1 : ℕ) : K) := by
+        rw [one_div, mul_comm ((k + 1 : ℕ) : K), inv_mul_cancel_left₀ hfac.ne']
       _ ≤ 1 * (((3 * k + 2 : ℕ) : K) * ((3 * k + 3 : ℕ) : K)) := by linarith
 
 /-- Factorial upper bound `0 ≤ airyBCoeff k ≤ 1 / k!` over any strict ordered field `K`. -/
@@ -112,7 +113,8 @@ theorem airyBCoeff_nonneg_le {K : Type*} [Field K] [LinearOrder K] [IsStrictOrde
     calc airyBCoeff k * (((k + 1 : ℕ) : K) * (k ! : K))
         ≤ (1 / (k ! : K)) * (((k + 1 : ℕ) : K) * (k ! : K)) :=
           mul_le_mul_of_nonneg_right h1 (by positivity)
-      _ = ((k + 1 : ℕ) : K) := by field_simp [hfac.ne']
+      _ = ((k + 1 : ℕ) : K) := by
+        rw [one_div, mul_comm ((k + 1 : ℕ) : K), inv_mul_cancel_left₀ hfac.ne']
       _ ≤ 1 * (((3 * k + 3 : ℕ) : K) * ((3 * k + 4 : ℕ) : K)) := by linarith
 
 end MathlibExt.BesselAiry

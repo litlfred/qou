@@ -585,7 +585,6 @@
   },
   "MathlibExt/BesselAiry.lean": {
    "field-class": 8,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (10 errors; first: typeclass instance problem is stuck, it is often due to metavariables HDiv (?m.47 k) K K /home/user/qou/folio/). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -606,7 +605,6 @@
   },
   "MathlibExt/CellularHodgeAndDolbeaultSplit.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (4 errors; first: typeclass instance problem is stuck, it is often due to metavariables FiniteDimensional ?m.240 ?m.241 /home/us). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
