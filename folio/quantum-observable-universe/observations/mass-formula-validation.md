@@ -10,7 +10,7 @@ The hadronic scale is $E_0 = m_e/(q_0(q_0 - 1)) \approx 4.186$ MeV. The neutron 
 
 The derivation chain yields:
 
-- **Mass ratios**: $m_\mu/m_e = 206.768$ (definitional).
+- **Mass ratios**: $m_\mu/m_e = 206.768$, :refterm[conditional]{#estimate-status-conditional} on the [lepton relation](#conj:muon-lepton-relation).
 - **$Q$-values**: mass differences predicting higher-order spectral components.
 - **Half-life ratios**: $\log_q(ft)$ values.
 

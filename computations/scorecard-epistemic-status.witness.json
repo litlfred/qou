@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T22:18:25.028836+00:00",
-  "commitSha": "83a0634016ecad24878730302af50f082c666de4",
+  "computedAt": "2026-12-26T23:01:52.940799+00:00",
+  "commitSha": "03a5e4e0b7bc0e5142f690b5cea9e2d8b5b16626",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f053f28bcf05",
-  "scriptCommitSha": "83a0634016ecad24878730302af50f082c666de4",
+  "scriptHash": "85c533578775",
+  "scriptCommitSha": "03a5e4e0b7bc0e5142f690b5cea9e2d8b5b16626",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -498,7 +498,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean",
         "basis_excerpt": "class DeformedLevelPairingShell",
-        "gloss": "production core with its shell and pairing replaced by Strutinsky shell plus ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator levels (D_Thomas), minimised over a deformation grid containing the sphere; uses production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A), LN window and step counts); stated as conditional on conj:deformed-level-pairing-shell",
+        "gloss": "production core with its shell and pairing replaced by Strutinsky shell plus ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator levels (D_Thomas), minimised over a deformation grid containing the sphere; uses production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A) and the LN window; LN solved at its fixed point); stated as conditional on conj:deformed-level-pairing-shell",
         "name": "binding with pairing on deformed levels"
       },
       "q_alpha_he4_pairing_dropped": {
