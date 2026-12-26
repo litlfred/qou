@@ -49,6 +49,13 @@ import sympy as sp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 115
 OUT_DPS = 85
 SHORT_DPS = 12
@@ -314,7 +321,7 @@ def main() -> int:
         hbar_SI_m = h_SI_m / (two * pi_m)
         m_p_GeV_m = mp.mpf(ds_cod["codata2022_m_p_GeV"])
         m_e_GeV_m = mp.mpf(ds_cod["codata2022_m_e_GeV"])
-        M_Z_GeV_m = mp.mpf(ds_pdg["M_Z_GeV"])
+        M_Z_GeV_m = mp.mpf(_QOU_MZ_STR)
 
         newton_G_ref_a = flint.arb(ds_cod["codata2022_newton_G_m3_kg_s2"])
         h_SI_a = flint.arb(ds_cod["si2019_h_J_s"])
@@ -323,7 +330,7 @@ def main() -> int:
         hbar_SI_a = h_SI_a / (a_two * pi_a)
         m_p_GeV_a = flint.arb(ds_cod["codata2022_m_p_GeV"])
         m_e_GeV_a = flint.arb(ds_cod["codata2022_m_e_GeV"])
-        M_Z_GeV_a = flint.arb(ds_pdg["M_Z_GeV"])
+        M_Z_GeV_a = flint.arb(_QOU_MZ_STR)
 
         M_Pl_kg_m = mp.sqrt(hbar_SI_m * c_SI_m / newton_G_ref_m)
         M_Pl_GeV_m = M_Pl_kg_m * (c_SI_m**2) / (mp.mpf("1e9") * e_SI_m)
