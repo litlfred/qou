@@ -12,9 +12,14 @@
   ],
   "label": "prf:primitive-braid-rep-conductor-seven",
   "kind": "proof",
-  "title": "Proof: a primitive complex three-dimensional braid representation has conductor seven",
+  "title": "Proof: a primitive non-self-dual three-dimensional braid representation has conductor seven",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-primitive-braid-rep-conductor-seven"
+  ],
+  "cites": [
+    "references/blichfeldt1917",
+    "references/schur1911",
+    "references/atlas1985"
   ],
   "text": "primitive-braid-rep-conductor-seven-proof.md",
   "provenance": "authored"

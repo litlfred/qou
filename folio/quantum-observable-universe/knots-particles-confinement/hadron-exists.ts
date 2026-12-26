@@ -7,7 +7,7 @@ export default proposition({
   ],
   label: "prop:hadron-exists",
   uses: ["def:hadron", "def:crossing-energy", "prop:positive-braid-genus"],
-  title: "Existence of hadrons",
+  title: "A hadron-form composite with negative crossing energy",
   lean: { ref: "qou:QOU.HadronExists.hadron_exists_stable",
     validation: "not_checked",
   },

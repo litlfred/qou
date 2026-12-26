@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-integral-shuffle-character-trivial"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-integral-shuffle-character-trivial",
+  "cites": [
+    "references/ree1958"
+  ],
   "tags": [
     "shuffle-algebra",
     "lie-series",

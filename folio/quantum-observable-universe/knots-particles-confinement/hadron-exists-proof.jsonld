@@ -12,7 +12,7 @@
   ],
   "label": "prf:hadron-exists",
   "kind": "proof",
-  "title": "Proof of existence of hadrons",
+  "title": "Proof that a hadron-form composite with negative crossing energy exists",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hadron-exists",
     "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"

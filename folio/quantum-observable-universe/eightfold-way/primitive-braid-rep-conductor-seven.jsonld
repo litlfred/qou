@@ -12,9 +12,11 @@
   ],
   "label": "prop:primitive-braid-rep-conductor-seven",
   "kind": "proposition",
-  "title": "A primitive complex three-dimensional braid representation has conductor seven",
+  "title": "A primitive non-self-dual three-dimensional braid representation has conductor seven",
   "cites": [
-    "references/blichfeldt1917"
+    "references/blichfeldt1917",
+    "references/schur1911",
+    "references/atlas1985"
   ],
   "tags": [
     "eightfold-way",

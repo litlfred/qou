@@ -3,7 +3,7 @@ linking braid, $q$ for a positive crossing and $-q^{-1}$ for a negative one.
 A linking with only negative crossings therefore has energy
 $-n_-\,q^{-1}$, a negative multiple of $q^{-1}$, and $q^{-1}$ is positive
 whenever $q$ is. So any composite whose linking has at least one crossing, all
-negative, is stable, and the smallest example is enough.
+negative, has negative crossing energy, and the smallest example is enough.
 
 *The energy of an all-negative linking.* Summing the per-crossing weights over a
 braid word whose $n_-$ crossings are all negative gives
@@ -24,7 +24,7 @@ $$
   \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}_p) = -2\,q^{-1} < 0,
 $$
 
-and $\mathfrak{H}_p$ is crossing-stable. The constituents' words
+and $\mathfrak{H}_p$ has negative crossing energy. The constituents' words
 $\sigma_1^{-3}$ are all-negative as well, so the same two steps give each of them
 energy $-3\,q^{-1} < 0$: counting their crossings too would not change the sign.
 

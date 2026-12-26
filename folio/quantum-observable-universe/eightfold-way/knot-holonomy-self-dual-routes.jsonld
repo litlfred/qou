@@ -12,7 +12,7 @@
   ],
   "label": "prop:knot-holonomy-self-dual-routes",
   "kind": "proposition",
-  "title": "Self-dual knot holonomies cannot supply a complex three-dimensional object",
+  "title": "The symmetric square of a knot holonomy cannot supply a complex three-dimensional object",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2"
   ],

@@ -1,7 +1,9 @@
 *Take as inputs Blichfeldt's list of the finite primitive subgroups of $\mathrm{PGL}_3(\mathbb{C})$
 \cite{blichfeldt1917}, namely $A_5$, $A_6$, $\mathrm{PSL}(2,7)$ and the Hessian groups
 $(\mathbb{Z}/3)^2 \rtimes H$ with $H = \mathbb{Z}/4$, $Q_8$, $\mathrm{SL}(2,3)$, and the fact that
-every three-dimensional projective representation of $A_5$ is linear with real character. Let
+every three-dimensional projective representation of $A_5$ is linear with real character
+(the Schur multiplier of $A_5$ is $\mathbb{Z}/2$ \cite{schur1911}; character tables of $A_5$ and
+$2.A_5$ in \cite{atlas1985}). Let
 $\rho$ be an irreducible three-dimensional representation of the three-strand braid group with
 finite primitive projective image. If $\rho$ is not projectively self-dual, that is
 $\rho^{*} \not\cong \rho \otimes \lambda$ for every character $\lambda$ of $B_3$, then $\rho$ has

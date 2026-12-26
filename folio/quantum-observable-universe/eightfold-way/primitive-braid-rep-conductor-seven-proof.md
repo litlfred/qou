@@ -16,7 +16,12 @@ a Knuth--Bendix rewriting certificate for $\langle x, y \mid x^2, y^3, (xy)^N\ra
 $|G| \le 60$. Of Blichfeldt's groups only $A_5$ (order $60$) and the Hessian group of order $36$ are
 that small, and the Hessian groups are excluded below. So $G = A_5$. By the cited input, the
 projective representation $B_3 \to A_5 \subset \mathrm{PGL}_3$ comes from a linear representation
-$\rho_0$ of $A_5$ with real character, so $\rho_0^{*} \cong \rho_0$. Two linear representations of
+$\rho_0$ of $A_5$ with real character, so $\rho_0^{*} \cong \rho_0$. The input is classical:
+the Schur multiplier of $A_5$ is $\mathbb{Z}/2$ \cite{schur1911}, so every projective
+representation lifts to a linear one of the double cover $2.A_5 \cong \mathrm{SL}(2,5)$; the
+irreducible representations of $2.A_5$ that are not trivial on the centre have dimensions $2, 2, 4,
+6$, so a three-dimensional one factors through $A_5$, and the two three-dimensional characters of
+$A_5$ take values in $\mathbb{Q}(\sqrt{5}) \subset \mathbb{R}$ \cite{atlas1985}. Two linear representations of
 $B_3$ with the same projectivisation differ by a character: $\rho = \lambda \otimes \rho_0$. Then
 $\rho^{*} \cong \lambda^{-1} \otimes \rho_0 \cong \rho \otimes \lambda^{-2}$, and $\rho$ is
 projectively self-dual, against the hypothesis.
@@ -31,7 +36,7 @@ elements, read in $\mathrm{SL}(2, \mathbb{Z}/7)$ up to sign, satisfy $g^3 = \pm 
 $g^7 = \pm 1$, so $N$ divides $3$, $4$ or $7$; with $N \ge 6$ this forces $N = 7$.
 
 Blichfeldt's list and the linearity and reality of the projective representations of $A_5$ are cited,
-not formalised. Every other step is checked in Lean and collected in
+not formalised. The finite-group steps are checked in Lean and collected in
 `PrimitiveBraidRepConductorSeven.primitive_conductor_seven_steps`: the spherical bounds
 (`T2.card_le` to `T5.card_le`), the Hessian exclusions (`zmod4_two_three`,
 `q8_not_two_three_generated`, `sl23_unique_involution`), the $A_6$ facts (`a6_orders_le_five`,
