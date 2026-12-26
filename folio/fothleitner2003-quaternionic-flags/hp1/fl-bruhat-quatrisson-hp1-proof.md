@@ -28,4 +28,4 @@ $$
 $$
 is a smooth $4$-vector field. Its bracket $[\aleph,\aleph]$ is a $7$-vector field on a manifold of dimension $4$, so it is $0$. $\square$
 
-Lean: `FothLeitner2003.QuatrissonAction.prop_4_1_sp2` proves the proposition with these steps, for $\mathrm{Sp}(2)$ as a Lie group and a $4$-dimensional manifold on which it acts smoothly and transitively with stabiliser $\Sigma$, and on which a function is smooth when its pull-back to the group is. The formula $[\kappa,\kappa]=[\Lambda,\Lambda]^L-[\Lambda,\Lambda]^R$ holds there for every Lie group and every $\Lambda$ (`br_kappaVF`).
+Lean: `FothLeitner2003.QuatrissonAction.prop_4_1_sp2` proves the proposition with these steps, for $\mathrm{Sp}(2)$ as a Lie group and a $4$-dimensional manifold on which it acts smoothly and transitively with stabiliser $\Sigma$, and on which a function is smooth when its pull-back to the group is. The group and the manifold enter as hypotheses; no Lean instance of them is constructed. The formula $[\kappa,\kappa]=[\Lambda,\Lambda]^L-[\Lambda,\Lambda]^R$ holds there for every Lie group and every $\Lambda$ (`br_kappaVF`).
