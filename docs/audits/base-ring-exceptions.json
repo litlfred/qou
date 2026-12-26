@@ -618,7 +618,6 @@
   },
   "MathlibExt/Electrical/CartanMaxwellContinuumLimit.lean": {
    "field-class": 16,
-   "field-tactic": 12,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (48 errors; first: failed to synthesize HDiv ℕ ℕ K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
