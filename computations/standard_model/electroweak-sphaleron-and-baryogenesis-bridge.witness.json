@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:08:23.075229+00:00",
-  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
+  "computedAt": "2026-12-26T13:25:04.649268+00:00",
+  "commitSha": "73c7674050329dd78f572c01b8b1c51b0feaaa1e",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_five_defects_zero",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 12,
   "computation": "electroweak-sphaleron-and-baryogenesis-bridge",
   "scriptFile": "electroweak_sphaleron_and_baryogenesis_bridge_probe.py",
-  "scriptHash": "d0ae125f1297",
-  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
+  "scriptHash": "1a14ce07b79f",
+  "scriptCommitSha": "5f6ace0bba4a36011e3fefe8ddd876e07624b49d",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

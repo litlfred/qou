@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:18:53.127387+00:00",
-  "commitSha": "8df51ca85c8d849c434964d4d062294e9e2b59cb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:13:11.347517+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "assertions": [
     {
       "name": "all_22_witnesses_across_all_8_regimes_verified",
@@ -38,7 +38,7 @@
     },
     {
       "name": "max_flint_arb_ball_radius_below_1e_80",
-      "computed": "2.1777369e-115",
+      "computed": "2.2796132e-115",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-80",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 222,
   "computation": "forty-four-decade-scale-spanning-closure-capstone",
   "scriptFile": "forty_four_decade_scale_spanning_closure_probe.py",
   "scriptHash": "4ac30d063dda",
@@ -68,7 +68,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -104,7 +104,7 @@
     "regimes_covered": 8,
     "upstream_witnesses_verified": 22,
     "upstream_witnesses_total": 22,
-    "upstream_certified_assertions_total": 331,
+    "upstream_certified_assertions_total": 333,
     "sympy_exact_checks": {
       "r1_starobinsky_attractor_exact": true,
       "r2_sirlin_mw_difference_factorization": true,
@@ -117,11 +117,11 @@
     },
     "closure_certification_85dps": {
       "coupling_hierarchy_85dps": {
-        "alpha_G_proton": "5.9061494292505056563e-39",
-        "alpha_EM_0": "0.0072973525645073802492",
+        "alpha_G_proton": "5.9061494292503881996e-39",
+        "alpha_EM_0": "0.0072973525645074165302",
         "alpha_W_MZ": "0.033754391759439886698",
         "alpha_s_MZ": "0.11800000000000000000",
-        "alpha_EM_over_alpha_G": "1.2355516317225010016e+36"
+        "alpha_EM_over_alpha_G": "1.2355516317225317161e+36"
       },
       "scale_spans_85dps": {
         "l_Pl_m": "1.6162550244237052865e-35",
@@ -140,7 +140,7 @@
       },
       "cross_regime_lock_residuals_85dps": {
         "planck_mass_rel_res": "3.208964353e-86",
-        "Z0_2alpha_RK_rel_res": "6.748298384e-87",
+        "Z0_2alpha_RK_rel_res": "2.859637795e-86",
         "qhe_lorenz_rel_res": "0e-114",
         "debye_blackbody_rel_res": "2.309846007e-85",
         "eddington_chandrasekhar_960_rel_res": "3.978032935e-85",
@@ -198,8 +198,8 @@
         "path": "computations/standard_model/sirlin-delta-r-veltman-top-screening-and-mw-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 7,
-        "assertions_total": 7,
+        "assertions_passed": 8,
+        "assertions_total": 8,
         "sha_present": true,
         "ok": true
       },
@@ -218,8 +218,8 @@
         "path": "computations/standard_model/rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json",
         "exists": true,
         "allPassed": true,
-        "assertions_passed": 14,
-        "assertions_total": 14,
+        "assertions_passed": 15,
+        "assertions_total": 15,
         "sha_present": true,
         "ok": true
       },
@@ -385,7 +385,7 @@
       }
     ],
     "max_cross_regime_lock_residual": "3.9780329e-85",
-    "max_flint_arb_radius": "2.1777369e-115",
+    "max_flint_arb_radius": "2.2796132e-115",
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
       "role": "experimental_comparison_target_only",
