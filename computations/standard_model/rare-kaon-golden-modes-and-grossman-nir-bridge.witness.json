@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T17:33:18.211297+00:00",
-  "commitSha": "50cd5c901ae5b0fbcd1afb123ec93606a53d43d0",
+  "computedAt": "2026-12-26T18:19:56.929323+00:00",
+  "commitSha": "719aeb2ed806b26288eb03c81f0edcf4967c27a6",
   "assertions": [
     {
       "name": "stage_t2_sympy_identities_exact",

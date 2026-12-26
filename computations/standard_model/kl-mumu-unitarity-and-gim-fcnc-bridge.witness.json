@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T17:33:14.634881+00:00",
-  "commitSha": "50cd5c901ae5b0fbcd1afb123ec93606a53d43d0",
+  "computedAt": "2026-12-26T17:33:14.437730+00:00",
+  "commitSha": "dad91a4f68927b6046b0ce8674a8201fa3ca8f54",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_no_arm_selection",
@@ -141,11 +141,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 9,
   "computation": "kl-mumu-unitarity-and-gim-fcnc-bridge",
   "scriptFile": "kl_mumu_unitarity_and_gim_fcnc_bridge_probe.py",
   "scriptHash": "d9aa4acb1186",
-  "scriptCommitSha": "8f80db1aa597f41f137108d433ffe1531db3b6d4",
+  "scriptCommitSha": "e2f38c5caf50efe904ece6d984e4ca488d23f9a9",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,

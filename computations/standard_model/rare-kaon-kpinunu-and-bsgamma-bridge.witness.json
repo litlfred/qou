@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T17:33:24.171454+00:00",
-  "commitSha": "50cd5c901ae5b0fbcd1afb123ec93606a53d43d0",
+  "computedAt": "2026-12-26T18:20:02.109410+00:00",
+  "commitSha": "719aeb2ed806b26288eb03c81f0edcf4967c27a6",
   "assertions": [
     {
       "name": "Stage-T2 Grossman-Nir exact deficit identity residual across all CKM arms",
@@ -38,7 +38,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "rare-kaon-kpinunu-and-bsgamma-bridge",
   "scriptFile": "rare_kaon_kpinunu_and_bsgamma_bridge_probe.py",
   "scriptHash": "ce8b742c8c76",
@@ -217,7 +217,7 @@
       "flint_prec_bits": 384,
       "max_abs_diff_overall": "3.10344031277e-90"
     },
-    "elapsed_ms": 29
+    "elapsed_ms": 32
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T17:33:15.564587+00:00",
-  "commitSha": "50cd5c901ae5b0fbcd1afb123ec93606a53d43d0",
+  "computedAt": "2026-12-26T17:33:15.408504+00:00",
+  "commitSha": "dad91a4f68927b6046b0ce8674a8201fa3ca8f54",
   "assertions": [
     {
       "name": "sympy_stage_t2_identities_exact",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 238,
+  "durationMs": 245,
   "computation": "qou-kaon-bag-parameter-bk-and-topological-bridge",
   "scriptFile": "qou_kaon_bag_parameter_bk_and_topological_bridge_probe.py",
   "scriptHash": "959ab342496e",
-  "scriptCommitSha": "8f80db1aa597f41f137108d433ffe1531db3b6d4",
+  "scriptCommitSha": "e2f38c5caf50efe904ece6d984e4ca488d23f9a9",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
