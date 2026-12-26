@@ -163,11 +163,6 @@
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative ring with the q-Casimir cleared of denominators; the module tokens are the weight modules on which the q-rotor Hamiltonian acts, whose eigenvalues are the content.",
    "pr": "qou-aq30 first half"
   },
-  "QOU/GrobnerShirshov/HomogeneousGrading.lean": {
-   "gratuitous_post_tau_fibre": 14,
-   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative ring; the degree pieces degPart sys d are Submodules of the quotient algebra and the main result is a basis of them, so the module tokens are the content.",
-   "pr": "qou-aq30 first half"
-  },
   "QOU/MassTheory/AveragedLetterSpectrum.lean": {
    "chiral_q_on_bar_even": 1,
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): the flagged declaration is the definition qTwo q = q + q^-1, the map from the chiral unit q to the vacuum-ring parameter delta. The theorems that use it evaluate the averaged letter on the eigenvalues q and -q^-1 of the Hecke generator, which need the chiral root, so the definition stays on units.",

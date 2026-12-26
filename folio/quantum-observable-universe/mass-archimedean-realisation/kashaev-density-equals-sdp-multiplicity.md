@@ -133,14 +133,14 @@ in QOU compute and content (per
 The present convention consolidates around the canonical $\nu_{\mathrm{SDP}}$ name,
 removing the third unnamed $\rho$.
 
-**Where $\nu_{\mathrm{SDP}}$ is used**
+**Uses of $\nu_{\mathrm{SDP}}$**
 
 - the atom assignment of the binding computation, which reads
   $\nu_{\mathrm{SDP}}$ and emits $B_{\mathrm{pred}} = \nu_{\mathrm{SDP}} \cdot m_e \cdot \mathrm{Vol}(K)$
 - [`atom-word-mass-derivation`](#conj:atom-word-mass-derivation)
   §Algorithm step 3 — supplies $\nu_{\mathrm{SDP}}$ via joint-tower SDP
 
-**What remains open**
+**Open questions**
 
 1. **${}^{4}\mathrm{He}$ resolved (negative).** The binding-arbiter probe
    found $\rho_F(⁴\mathrm{He}) \approx 1.889$ — not an integer, and no

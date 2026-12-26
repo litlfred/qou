@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-one-link-transfer-dissipation-scales",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:one-link-transfer-dissipation-scales",
+  "kind": "proposition",
+  "title": "Transfer against dissipation on one triad link: two scales",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-raising-coupling-range-near-one"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-one-link-transfer-dissipation-scales"
+  ],
+  "tags": [
+    "triad",
+    "dissipation-window",
+    "viscosity",
+    "model"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.QLegendreClassical.rho_crossover_bounds",
+  "text": "one-link-transfer-dissipation-scales.md",
+  "provenance": "authored"
+}
