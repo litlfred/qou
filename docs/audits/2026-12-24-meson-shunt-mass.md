@@ -126,6 +126,9 @@ Here the partner of the quark is another constituent, and not a closed extra str
 kaon's word, against the ruling of 2026-12-14. The operator is read by closing the braid, `<P> = tr_q(β P) / tr_q(β)`, a candidate
 of the first-principles thread that is not adopted (`chain.md`, section 5c).
 
+**Status.** The first-principles thread has since dropped this state as a candidate: separate groups do not add in it, and its value
+changes when a strand is added. The results below are statements about that state and not a route to masses.
+
 **Meson.** The only other constituent is the antiquark, so the word is `σ_0^(2g)`. Lean:
 `QOU/EightfoldWay/GenerationCrossingClosure.lean`, sorry-free. Let the operator be `f(2)` on spin 1 and `f(0)` on spin 0, with `q` and
 `-q⁻¹` the values of `σ_0`.

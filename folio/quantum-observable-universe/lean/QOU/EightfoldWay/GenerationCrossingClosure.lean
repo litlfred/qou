@@ -13,7 +13,7 @@ The quark and the antiquark make `g` full twists around each other, and an opera
 commutes with braids is read by closing the braid, `tr (σ^(2g) X) / tr (σ^(2g))`. On two strands
 `σ = q e - p (1 - e)`, with `p = q⁻¹` and `e` the projection on spin 1; `X` is `a` on spin 1 and `b` on
 spin 0. The quantum traces of `e` and `1 - e` are `[3]` and `1`. No measured value appears here.
-That a particle's energy is this closure value is an assumption, and the paper does not make it.
+These are statements about this closure value. It is not an energy: separate groups do not add in it.
 
 * `closure`: numerator and denominator in closed form.
 * `value_eq`: with `b = 0` the value is `a [3] q^(4g)` over `[3] q^(4g) + 1`, cleared.
