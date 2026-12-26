@@ -12,7 +12,7 @@
   ],
   "label": "prop:fl-bruhat-quatrisson-flag",
   "kind": "proposition",
-  "title": "Proposition 5.1, corrected (The Bruhat $4$-vector field on $F_n$)",
+  "title": "Proposition 5.1, corrected (The Bruhat quatrisson structure on $F_n$)",
   "uses": [
     "papers/fothleitner2003-quaternionic-flags/blocks/fl-flag-lambda",
     "papers/fothleitner2003-quaternionic-flags/blocks/def-fl-quatrisson",
