@@ -1,0 +1,5 @@
+1. *In $A_5$, with class sizes $1, 15, 20, 12, 12$ (summing to $60$), the character $(6, -2, 0, 1, 1)$ of $\Lambda^2 V$ for the four-dimensional standard representation $V$ has norm $120/60 = 2$; so $\Lambda^2 V$ is a sum of two distinct irreducible representations ($3 \oplus 3'$).*
+2. *Over a commutative ring, if $x^3 = 1$ then $x^2 + 1 + x^4 = 1 + x + x^2$: the three exponents $2, 0, 4$ give the regular character of $\mathbb Z/3$.*
+3. *On the sign-twisted representation $V_{\mathrm{std}} \otimes \mathrm{sgn}$ of $S_5$ over $\mathbb F_3$ (vectors in $\mathbb F_3^5$ with coordinate sum $0$, $\sigma$ acting by $\mathrm{sgn}(\sigma)$ times the permutation), a vector $v$ satisfies $\sigma \cdot v = \mathrm{sgn}(\sigma)\, v$ for every $\sigma$ fixing the fifth point (equivalently, $v$ is fixed by the permutation action of $S_4$) exactly when $v = (a, a, a, a, 2a)$ for some $a \in \mathbb F_3$. A nonzero such $v$ has $a \ne 0$: two classes, negatives of each other.*
+
+So the hypothesis that the order-three Prym class of [Bring's surface](#def:brings-surface) is $S_4$-invariant up to sign places it on the $A_4$ line; whether the hypothesis holds is open.

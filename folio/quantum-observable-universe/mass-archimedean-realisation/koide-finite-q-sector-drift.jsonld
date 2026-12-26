@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-koide-finite-q-sector-drift",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:koide-finite-q-sector-drift",
+  "kind": "proposition",
+  "title": "At finite q the trace-weighted sector balance misses Koide's two thirds by a gap proportional to (q squared minus 1) squared",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-koide-from-fibre-dimension",
+    "papers/quantum-observable-universe/blocks/prop-koide-fibre-generation-weight"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-koide-finite-q-sector-drift"
+  ],
+  "tags": [
+    "koide",
+    "finite-q",
+    "schur-weyl",
+    "temperley-lieb"
+  ],
+  "leanRef": "qou:QOU.StandardModel.KoideFiniteQSectorDriftExclusion.finite_q_sector_drift_strictly_breaks_koide",
+  "text": "koide-finite-q-sector-drift.md",
+  "provenance": "authored"
+}

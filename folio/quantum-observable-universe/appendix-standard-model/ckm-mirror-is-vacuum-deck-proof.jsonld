@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-ckm-mirror-is-vacuum-deck",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ckm-mirror-is-vacuum-deck",
+  "kind": "proof",
+  "title": "Proof of the CKM mirror condition is the deck q to q inverse on the rank-two vacuum algebra, and the deck does not fix the sign of the coupling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ckm-mirror-is-vacuum-deck"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CkmVacuumMirrorDeck.vacuumMirrorCoupling_is_deck",
+  "text": "ckm-mirror-is-vacuum-deck-proof.md",
+  "provenance": "authored"
+}

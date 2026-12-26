@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-flavour-mu-tau-structural",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:flavour-mu-tau-structural",
+  "kind": "proposition",
+  "title": "Structural facts behind the PMNS probes: the Hecke mode recursion, the Baxterised diagonal, and the forced charged-lepton subgroup of S4",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-ckm-coupling-line-stabiliser",
+    "papers/quantum-observable-universe/blocks/prop-spin-labels"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-flavour-mu-tau-structural"
+  ],
+  "tags": [
+    "pmns",
+    "mu-tau",
+    "hecke",
+    "s4"
+  ],
+  "leanRef": "qou:QOU.StandardModel.FlavourMuTau.forced_charged_lepton_subgroup",
+  "text": "flavour-mu-tau-structural.md",
+  "provenance": "authored"
+}

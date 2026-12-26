@@ -1,0 +1,6 @@
+1. *In a ring, if $\sigma^2 = h\sigma + 1$ and $h$ commutes with $\sigma$, then $\sigma^{m+2} = h\sigma^{m+1} + \sigma^m$ for all $m$.*
+2. *In a commutative ring, if $QQ^{-1} = 1$ then $h(Q - Q^{-1}) = Qh(1 - Q^{-2})$: at the spectral parameter $u = Q^{-2}$ the Baxterised subtraction $h/(1 - u)$ equals the seminormal diagonal entry $Qh/(Q - Q^{-1})$, cross-multiplied.*
+3. *In a monoid, for a word of involutions, the product along the word times the product along the reversed word is $1$.*
+4. *Over an $R$-algebra, if $s$ commutes with an element $e$, then $s$ commutes with $a e + b(1 - e)$ for all scalars $a, b$.*
+5. *In a domain with $2 \ne 0$, a vector $(x, y, z)$ that the $\mu$–$\tau$ exchange sends to its negative ($x = -x$, $z = -y$) has $x = 0$.*
+6. *In $S_4$, with strands $0, 1, 2$ (colour) and $3$ (weak) and $G_\nu = \langle (0\,1) \rangle$: an element $c$ of order three whose subgroup is normalised by $(0\,1)$ (that is, $(0\,1) c (0\,1) \in \{c, c^2\}$) and which moves strand $3$ fixes strand $2$. With $G_\nu = \langle (2\,3) \rangle$ instead, the same conditions force $c$ to fix strand $0$ or strand $1$; and of the three adjacent transpositions only $(2\,3)$ moves strand $3$.*

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bring-not-torus-knot-fibre",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-not-torus-knot-fibre",
+  "kind": "proposition",
+  "title": "The genus-four Milnor fibres of the saturating torus knots are not Bring's curve: S5 has no element of order 9, 15 or 18",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-brings-surface"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-not-torus-knot-fibre"
+  ],
+  "tags": [
+    "brings-surface",
+    "torus-knot",
+    "milnor-fibre",
+    "automorphism-group"
+  ],
+  "leanRef": "qou:QOU.AlphaEM.Saturation.no_overgroup_of_perm5",
+  "text": "bring-not-torus-knot-fibre.md",
+  "provenance": "authored"
+}

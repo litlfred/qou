@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-ckm-mirror-weight-lines",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ckm-mirror-weight-lines",
+  "kind": "proof",
+  "title": "Proof of off the classical point, the mirror maps of the vacuum algebra are exactly the maps that swap its two weight lines",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ckm-mirror-weight-lines"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CkmMirrorWeightLines.mirror_swaps_weight_lines",
+  "text": "ckm-mirror-weight-lines-proof.md",
+  "provenance": "authored"
+}
