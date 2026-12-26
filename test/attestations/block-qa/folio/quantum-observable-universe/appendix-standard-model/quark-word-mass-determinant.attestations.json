@@ -57,6 +57,21 @@
         "reviewed_at": "2026-12-26T13:47:40.000Z",
         "reviewed_sha": "76d0507e246a4ab4ae95b618c4c8b7a7f55c9009",
         "notes": "Independent review of PR 19943 at 76d0507e24. Item 1 (per-generation dual weights x_k in R^x, det M_u det M_d = (prod m_k)^2) = det_square_of_generation_weights; item 2 = det_product_nonneg/pos_of_generation_weights; item 3 (n=3, generation index 1 = generation-2: m_c m_s = m_1^2, m_c = x_1^2 m_s) = charm_mul_strange_of_generation_weights, charm_eq_sq_mul_strange; item 4 shared weights = det_up_mul_det_down, constant case = massUp_eq_massUpGen_const / massDown_eq_massDownGen_const, equal up/down ratios = CharmStrangeLabelCollapse.up_down_cross_ratio_generation_blind; item 5 = det_missing_top / det_missing_top_can_be_negative (unchanged). Proof explains the pairing x_k x_k^-1 = 1. Statement claims nothing beyond the Lean. Non-blocking: lean.ref still names det_up_mul_det_down (now item 4); the interpretation's orderings m_u<m_d (conditional in the chiral law) and m_t>m_b are physical readings, outside the proof. Pass."
+      },
+      {
+        "field_hash": {
+          "md": "ba2c2224bbba",
+          "ts": "d8ab3fd5d77e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-generations-thread-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T14:44:55.000Z",
+        "reviewed_sha": "e14ac18a282f0d42d1726a89431ac740c85eefcd",
+        "notes": "Independent re-review of PR 19985 at e14ac18a28. Statement and proof unchanged from the 19943 review (pass). lean.ref now det_square_of_generation_weights, which is item 1 exactly (exists, QuarkWordMassDeterminant.lean l.153). Interpretation now marks m_u<m_d as conditional on the chiral law's hypotheses and m_t>m_b as a physical reading; nothing claimed beyond the Lean. Pre-existing, outside this PR: the 'Where the words come from' paragraph reads K = q^{2T_3}, while the Lean docstring and the 2026-12-18 owner ruling use K = q^{-2T_3}; the constant case 'x_k = q' is convention-sensitive. Pass."
       }
     ]
   }
