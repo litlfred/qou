@@ -1928,7 +1928,6 @@ import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
 import QOU.BraidsAndKnots.HeckeLowerCentralFiltration
 import QOU.BraidsAndKnots.HeckeSelfBraidingIndecomposable
-import QOU.StandardModel.F4ElectroweakPrecisionAndTrilinearBridge
 import QOU.BraidsAndKnots.HeckeTraceBrunnianMarkov
 import QOU.BraidsAndKnots.HeckeTraceCommutator
 import QOU.BraidsAndKnots.HeckeTraceMarkovCycles
@@ -3520,6 +3519,7 @@ import QOU.MassTheory.CategoricalMassMarkov
 import QOU.MassTheory.CayleyMengerGram
 import QOU.MassTheory.CentreFusionDataProcessing
 import QOU.MassTheory.ChainBindingNoSaturationPeak
+import QOU.MassTheory.ChargedLeptonTriadKoideAndTauBridge
 import QOU.MassTheory.ClassicalMarkovTrace
 import QOU.MassTheory.ClassicalTraceFloor
 import QOU.MassTheory.ClassicalTraceFloorParity
@@ -3600,6 +3600,7 @@ import QOU.MassTheory.HabiroPochhammerMuonGapAndYeBridge
 import QOU.MassTheory.HadronTetrahedronVacuum
 import QOU.MassTheory.HadronicMass
 import QOU.MassTheory.HahnExtonSecondOrder
+import QOU.MassTheory.HeavyQuarkTriadAndYukawaThresholdBridge
 import QOU.MassTheory.HeckeBranchingLittlewoodRichardson
 import QOU.MassTheory.HeliumBrunnianDeficitMeasured
 import QOU.MassTheory.HodgeWeilRealStructure
@@ -5009,6 +5010,7 @@ import QOU.StandardModel.F3BringDoubletMeanSelection
 import QOU.StandardModel.F3F6N70SeesawMediatorAndSpectrumBridge
 import QOU.StandardModel.F3F6NeutrinoMassScaleTriadBridge
 import QOU.StandardModel.F3F9F10FlavorMixingAndOctantObstructionBridge
+import QOU.StandardModel.F4ElectroweakPrecisionAndTrilinearBridge
 import QOU.StandardModel.F4F1HiggsQuarticEffectiveActionBridge
 import QOU.StandardModel.F4SpectralActionPlancherelQuartic
 import QOU.StandardModel.F5N34N64WeinbergVolumeBulkBridge
@@ -12957,4 +12959,3 @@ import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
 
 
-import QOU.MassTheory.ChargedLeptonTriadKoideAndTauBridge
