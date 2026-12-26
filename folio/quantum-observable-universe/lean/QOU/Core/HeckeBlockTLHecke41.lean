@@ -363,14 +363,24 @@ theorem hoefsmitD_mul_inv (q : K) (hq : 1 < q) : hoefsmitD q * hoefsmitDInv q = 
   have bm3 : hB (-3) q ≠ 0 := (hB_m3_pos q hq).ne'
   have bm2 : hB (-2) q ≠ 0 := (hB_m2_pos q hq).ne'
   rw [hoefsmitD, hoefsmitDInv, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-  congr 1; funext i; fin_cases i <;> simp <;> field_simp
+  congr 1; funext i; fin_cases i <;> simp [bm4, bm3, bm2]
+  · linear_combination (1) * (mul_inv_cancel₀ bm4)
+      + ((hB (-4) q)*(hB (-4) q)⁻¹) * (mul_inv_cancel₀ bm3)
+      + ((hB (-4) q)*(hB (-3) q)*(hB (-4) q)⁻¹*(hB (-3) q)⁻¹) * (mul_inv_cancel₀ bm2)
+  · linear_combination (1) * (mul_inv_cancel₀ bm3)
+      + ((hB (-3) q)*(hB (-3) q)⁻¹) * (mul_inv_cancel₀ bm2)
 
 theorem hoefsmitD_inv_mul (q : K) (hq : 1 < q) : hoefsmitDInv q * hoefsmitD q = 1 := by
   have bm4 : hB (-4) q ≠ 0 := (hB_m4_pos q hq).ne'
   have bm3 : hB (-3) q ≠ 0 := (hB_m3_pos q hq).ne'
   have bm2 : hB (-2) q ≠ 0 := (hB_m2_pos q hq).ne'
   rw [hoefsmitD, hoefsmitDInv, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-  congr 1; funext i; fin_cases i <;> simp <;> field_simp
+  congr 1; funext i; fin_cases i <;> simp [bm4, bm3, bm2]
+  · linear_combination (1) * (mul_inv_cancel₀ bm4)
+      + ((hB (-4) q)*(hB (-4) q)⁻¹) * (mul_inv_cancel₀ bm3)
+      + ((hB (-4) q)*(hB (-3) q)*(hB (-4) q)⁻¹*(hB (-3) q)⁻¹) * (mul_inv_cancel₀ bm2)
+  · linear_combination (1) * (mul_inv_cancel₀ bm3)
+      + ((hB (-3) q)*(hB (-3) q)⁻¹) * (mul_inv_cancel₀ bm2)
 
 /-- Hoefsmit's orthogonal `σ_{k+1}` on `(4,1)`, exactly as in `hoefsmit_mpmath.py`. -/
 noncomputable def orth (k : Fin 4) (q : K) : Matrix (Fin 4) (Fin 4) K :=
