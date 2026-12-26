@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-units-see-only-the-sign-of-s5",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:units-see-only-the-sign-of-s5",
+  "kind": "proposition",
+  "title": "Unit-valued characters of S₅ are trivial on even permutations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-twist-flips-hypercharge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-units-see-only-the-sign-of-s5"
+  ],
+  "tags": [
+    "standard-model",
+    "brings-surface",
+    "chirality",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.s5_hom_to_units_even_odd_dichotomy",
+  "text": "units-see-only-the-sign-of-s5.md",
+  "provenance": "authored"
+}
