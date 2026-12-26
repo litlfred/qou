@@ -23,7 +23,7 @@ open Set Metric Complex Arcs Schoenflies
 namespace Segs
 
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] {ι : Type} (d : ι → ChartDisc X)
-  (hfin : ∀ i j, i ≠ j → ((d i).γ ∩ (d j).γ).Finite) [Finite ι]
+  (hfin : Good d) [Finite ι]
 
 include hfin in
 /-- A cycle of the chart system has at least three edges. -/
@@ -86,7 +86,7 @@ theorem dense_compl_Γ : Dense (Γ d)ᶜ := by
 include hfin in
 /-- **The cell structure of a good cover.** -/
 theorem exists_cellStructure (hnot : ∀ i j, i ≠ j → ¬ (d i).γ ⊆ (d j).E)
-    (hcov : ⋃ i, (d i).E = univ) : Nonempty (CellStructure X) := by
+    (hcov : ⋃ i, (d i).E = univ) : ∃ C : CellStructure X, Finite C.F := by
   classical
   haveI := Fintype.ofFinite ι
   -- the cells of every disc
@@ -212,7 +212,8 @@ theorem exists_cellStructure (hnot : ∀ i j, i ≠ j → ¬ (d i).γ ⊆ (d j).
     Φ_bd := fun f i s hs => ?_
     open_disj := fun f f' z w hz hw he => ?_
     open_seg := fun f z σ s hz hs he => ?_
-    cover := fun x => ?_ }⟩
+    cover := fun x => ?_
+    locFin := locallyFinite_of_finite _ }, Finite.of_fintype 𝒰⟩
   · rw [hΦ f _ (by rw [mem_closedBall_zero_iff, CellStructure.norm_cis]), ← g_orient d hfin _ _ hs]
     congr 1
     exact hΨ f i i.isLt s hs
