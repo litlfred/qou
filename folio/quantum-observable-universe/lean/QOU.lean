@@ -4915,8 +4915,6 @@ import QOU.StandardModel.BringPrymRiemannRochGenerations
 import QOU.StandardModel.BringS5HyperplaneSchurQuadraticIsotropyN64
 import QOU.StandardModel.BringThreeGenerationsAndTauSatellite
 import QOU.StandardModel.BringTwistFlipsHypercharge
-import QOU.StandardModel.BurauTwoBlockEnd
-import QOU.StandardModel.BurauTwoBlockKernelEnd
 import QOU.StandardModel.CEvNSAndSolarMSWResonanceBridge
 import QOU.StandardModel.CKMRowUnitarityWTwoAndDSemileptonicBridge
 import QOU.StandardModel.CSGramKappaAlgebraic
@@ -5100,10 +5098,7 @@ import QOU.StandardModel.GaugeCommutantHighestWeightGl3Model
 import QOU.StandardModel.GaugeCommutantHighestWeightModel
 import QOU.StandardModel.GaugeCommutantOperatorTensor
 import QOU.StandardModel.GaugeCommutantTensor
-import QOU.StandardModel.GaugeHeckeBraidThreeFaithful
 import QOU.StandardModel.GaugeHeckeCanonicalFaithfulness
-import QOU.StandardModel.BurauTwoBlockEnd
-import QOU.StandardModel.GaugeHeckeBraidThreeFaithful
 import QOU.StandardModel.GaugeHeckeHookExteriorBurau
 import QOU.StandardModel.GaugeSelfCouplingValue
 import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
