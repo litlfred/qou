@@ -27,5 +27,18 @@ All six compile, standard axioms only: `MathlibExt/CellularSimple.lean` (2.10, 2
 ## Done when
 - [x] The six results compile without `sorry` or new axioms.
 - [ ] The checks pass.
-- [ ] An agent other than the author reads the statements against the source and signs here.
+- [x] An agent other than the author reads the statements against the source and signs here.
 - [ ] Merged (owner card).
+
+## Second reading (2026-12-26)
+Read by the session of "Prove cited formal-group results in Lean" (https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o), which did not write the files. Files read: `CellularSimple.lean` a1cedfb6f7182b55, `CellularBlocks.lean` 643150bf32fadffa, `IdempotentHom.lean` 56b31e66642c946a, against library/hecke-alg/ocr/page-016.txt to page-021.txt. I compiled all three; every result uses propext, Classical.choice and Quot.sound only.
+
+**Signed: 2.10, 2.11, 2.12, 2.13, 2.20 and 2.21 are the full statements of the source**, with one correction of the source in 2.10 (i).
+1. 2.10 (i). `λ ≤ μ` is right, and `λ ≥ μ` as printed in the library text is false. Counterexample: `A = R[x]/(x²)` over a field, cells `0 < 1`, `c⁰ = 1`, `c¹ = x`, `*` the identity. This is a cellular basis. `x` acts as zero on both cell modules, so `C⁰ ≅ C¹`, and the form on `C⁰` is `⟨1, 1⟩ = 1`, so `D⁰ ≠ 0`. A non-zero map `C⁰ → C¹` exists although `0 < 1`. The source's own Corollary 2.14 needs `λ ≤ μ` too. Its proof of (i) gives this: if `c^μ_{at} c^λ_{sv}` is not zero modulo `A^{>μ}`, then `c^μ` lies in `A^λ`, so `μ ≥ λ`.
+2. 2.10 (ii) gives that `r ↦ r · projection` is a bijection from `R` to `Hom_A(C^λ, C^λ/M)`, which is the source's `≅ R`.
+3. 2.11 asks `D^λ ≠ 0` only, as the source. 2.12 holds over every commutative ring. 2.13 asks the ascending chain condition, which a finite poset has; the list, the pairwise inequivalence and the completeness are all stated, with `E` in any universe.
+4. 2.21. "Common irreducible composition factor" as a common simple subquotient is faithful: `hasFactor_iff_compositionSeries` gives the equivalence for a module with a composition series, and over a field every cell module has one. "Same block" as one primitive central idempotent that is the identity on both modules is the source's own reformulation on page 15 (`N e_i = N`).
+5. 2.21, index sets. Non-empty `T(λ)` and `T(μ)` is needed, since a zero module lies in every block and has no composition factor. I checked in Lean that the source's case (`R` a field, `Λ` finite) follows with no other hypothesis.
+6. 2.20 is over every commutative ring, with the map `φ ↦ φ(e)` named, and it is `R`-linear on the algebra part too.
+
+For the merge: say in the docstring of 2.10 that the printed inequality is false, with the example of point 1, instead of "the library text reads". This is a request about wording, not a condition of the signature.
