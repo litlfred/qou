@@ -830,10 +830,13 @@ theorem projFree_of_isLocalRing (A : Type u) [CommRing A] [IsLocalRing A] : Proj
 
 theorem projFree_of_pid (A : Type u) [CommRing A] [IsDomain A] [IsPrincipalIdealRing A] :
     ProjFree A := fun P _ _ _ _ => by
-  obtain ⟨s, hs⟩ := Module.projective_def'.1 (inferInstanceAs (Module.Projective A P))
+  obtain ⟨s, hs⟩ := (Module.projective_def' (R := A) (P := P)).1 inferInstance
   have hi : Function.Injective s := fun x y h => by
     rw [← LinearMap.id_apply (R := A) x, ← LinearMap.id_apply (R := A) y, ← hs,
       LinearMap.comp_apply, LinearMap.comp_apply, h]
+  haveI : NoZeroSMulDivisors A (P →₀ A) :=
+    noZeroSMulDivisors_iff_right_eq_zero_of_smul.mpr fun r hr m hm =>
+      Module.IsTorsionFree.isSMulRegular (IsRegular.of_ne_zero hr) (show r • m = r • 0 by rw [hm, smul_zero])
   have := hi.noZeroSMulDivisors s (map_zero s) (map_smul s)
   exact Module.free_of_finite_type_torsion_free'
 
