@@ -147,17 +147,22 @@ section Ordered
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
 
-/-- **Dissipation**, for self-adjoint `u` fixed by `T` and `σ`. -/
-theorem energy_rate_full_dissipates (hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠ 1)
-    (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (s : Kˣ) (hs : s ^ 2 = q⁻¹) (ν : K) (hν : 0 ≤ ν)
-    (u : OqSU2 K q) (hu : compactStar q u = u)
-    (hT : torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ u = u) (hσ : modularAut q u = u) :
-    haarState q ((-ν) • lap q u * u) + haarState q (u * ((-ν) • lap q u)) ≤ 0 := by
-  have hneg := haarState_plusMinus_nonpos q hq0 hq1 s hs u hu
-  have hq' : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1) := fun n hn =>
+/-- **Dissipation**, for self-adjoint `u` fixed by `T` and `σ`, at the parameter `q = s⁻²`
+(bean `qou-ewqp`: no square root of `q` is adjoined). -/
+theorem energy_rate_full_dissipates (s : Kˣ)
+    (hq : ∀ n : ℕ, 0 < n → ((((s ^ 2)⁻¹ : Kˣ) : K)) ^ n ≠ 1)
+    (hq1 : (((s ^ 2)⁻¹ : Kˣ) : K) ≠ 1) (ν : K) (hν : 0 ≤ ν)
+    (u : OqSU2 K (s ^ 2)⁻¹) (hu : compactStar (s ^ 2)⁻¹ u = u)
+    (hT : torusScaleAlgHom (s ^ 2)⁻¹ (s ^ 2)⁻¹⁻¹ (s ^ 2)⁻¹⁻¹⁻¹ u = u)
+    (hσ : modularAut (s ^ 2)⁻¹ u = u) :
+    haarState (s ^ 2)⁻¹ ((-ν) • lap (s ^ 2)⁻¹ u * u) +
+      haarState (s ^ 2)⁻¹ (u * ((-ν) • lap (s ^ 2)⁻¹ u)) ≤ 0 := by
+  have hneg := haarState_plusMinus_nonpos s hq1 u hu
+  have hq' : ∀ n : ℕ, 0 < n → IsUnit ((((s ^ 2)⁻¹ : Kˣ) : K) ^ n - 1) := fun n hn =>
     (sub_ne_zero.2 (hq n hn)).isUnit
-  have h2 : (0 : K) ≤ 2 * ν * ((q : K) * q) := by positivity
-  exact (energy_rate_full_of_fixed q hq' ν u hT hσ).trans_le
+  have h2 : (0 : K) ≤ 2 * ν * ((((s ^ 2)⁻¹ : Kˣ) : K) * (((s ^ 2)⁻¹ : Kˣ) : K)) :=
+    mul_nonneg (by positivity) (mul_self_nonneg _)
+  exact (energy_rate_full_of_fixed (s ^ 2)⁻¹ hq' ν u hT hσ).trans_le
     (mul_nonpos_of_nonneg_of_nonpos h2 hneg)
 
 end Ordered

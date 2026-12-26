@@ -15,7 +15,7 @@ the identities hold for those functionals with no invariance hypothesis left.
 ## Results (sorry-free)
 
 * `zeroWeight_cartan_eq_neg_square`: the Cartan direction, any moments `lam`, any `R`.
-* `zeroWeight_field_pair_eq_neg_square`: the off-diagonal pairs, for `s² = q⁻¹`.
+* `zeroWeight_field_pair_eq_neg_square`: the off-diagonal pairs, at the parameter `q = s⁻²`.
 * `haarState_cartan_eq_neg_square`, `haarState_field_pair_eq_neg_square`: the Haar case
   over a field `K`.
 
@@ -48,13 +48,14 @@ theorem zeroWeight_cartan_eq_neg_square (lam : ℕ → R) (s : Rˣ) (cinv : R)
             (diagCharAlgHom q (s ^ 2)).toLinearMap)) a)) :=
   cartanField_sq_eq_neg_square q s cinv a ha _ (zeroWeightFunctional_torus q lam s⁻¹ s)
 
+/-- At the parameter `q = s⁻²` (bean `qou-ewqp`: no square root of `q` is adjoined). -/
 theorem zeroWeight_field_pair_eq_neg_square (lam : ℕ → R) (s0 sp sm : R) (s : Rˣ)
-    (hs : s ^ 2 = q⁻¹) (a : OqSU2 R q) (ha : compactStar q a = a) :
-    zeroWeightFunctional q lam (field q s0 sp sm a * field q s0 sm sp a) =
-      -zeroWeightFunctional q lam
-        (compactStar q (torusScaleAlgHom q s⁻¹ s (field q s0 sm sp a)) *
-          torusScaleAlgHom q s⁻¹ s (field q s0 sm sp a)) :=
-  field_pair_eq_neg_square q s0 sp sm s hs a ha _ (zeroWeightFunctional_torus q lam s⁻¹ s)
+    (a : OqSU2 R (s ^ 2)⁻¹) (ha : compactStar (s ^ 2)⁻¹ a = a) :
+    zeroWeightFunctional (s ^ 2)⁻¹ lam (field (s ^ 2)⁻¹ s0 sp sm a * field (s ^ 2)⁻¹ s0 sm sp a) =
+      -zeroWeightFunctional (s ^ 2)⁻¹ lam
+        (compactStar (s ^ 2)⁻¹ (torusScaleAlgHom (s ^ 2)⁻¹ s⁻¹ s (field (s ^ 2)⁻¹ s0 sm sp a)) *
+          torusScaleAlgHom (s ^ 2)⁻¹ s⁻¹ s (field (s ^ 2)⁻¹ s0 sm sp a)) :=
+  field_pair_eq_neg_square s0 sp sm s a ha _ (zeroWeightFunctional_torus (s ^ 2)⁻¹ lam s⁻¹ s)
 
 end Generic
 
@@ -75,12 +76,14 @@ theorem haarStateUnits_cartan_eq_neg_square (uSq : ℕ → Rˣ) (s : Rˣ) (cinv 
             (diagCharAlgHom q (s ^ 2)).toLinearMap)) a)) :=
   zeroWeight_cartan_eq_neg_square q _ s cinv a ha
 
-theorem haarStateUnits_field_pair_eq_neg_square (uSq : ℕ → Rˣ) (s0 sp sm : R) (s : Rˣ)
-    (hs : s ^ 2 = q⁻¹) (a : OqSU2 R q) (ha : compactStar q a = a) :
-    haarStateUnits q uSq (field q s0 sp sm a * field q s0 sm sp a) =
-      -haarStateUnits q uSq (compactStar q (torusScaleAlgHom q s⁻¹ s (field q s0 sm sp a)) *
-          torusScaleAlgHom q s⁻¹ s (field q s0 sm sp a)) :=
-  zeroWeight_field_pair_eq_neg_square q _ s0 sp sm s hs a ha
+/-- At the parameter `q = s⁻²`. -/
+theorem haarStateUnits_field_pair_eq_neg_square (s : Rˣ) (uSq : ℕ → Rˣ) (s0 sp sm : R)
+    (a : OqSU2 R (s ^ 2)⁻¹) (ha : compactStar (s ^ 2)⁻¹ a = a) :
+    haarStateUnits (s ^ 2)⁻¹ uSq (field (s ^ 2)⁻¹ s0 sp sm a * field (s ^ 2)⁻¹ s0 sm sp a) =
+      -haarStateUnits (s ^ 2)⁻¹ uSq
+        (compactStar (s ^ 2)⁻¹ (torusScaleAlgHom (s ^ 2)⁻¹ s⁻¹ s (field (s ^ 2)⁻¹ s0 sm sp a)) *
+          torusScaleAlgHom (s ^ 2)⁻¹ s⁻¹ s (field (s ^ 2)⁻¹ s0 sm sp a)) :=
+  zeroWeight_field_pair_eq_neg_square _ s0 sp sm s a ha
 
 end Haar
 
