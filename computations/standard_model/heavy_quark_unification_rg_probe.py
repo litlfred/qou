@@ -41,6 +41,10 @@ Strict precision and anti-fit invariants (NO FITTING, EXCEPT CAL-1/2/3):
     options BD-1 / BD-III and gauge contents chi (1,1,0) / Delta (1,0,1, f = 0); the conventions Y_SM, Y_BD
     are dropped. Every arm's alpha_s(M_Z) uses its own m_c(m_c), m_b(m_b) as thresholds (fixed point of
     G(alpha)); the seeds (3/4, 12/5) m_tau(q_0) survive only in labelled legacy display keys.
+    Owner card 2026-12-26 21:41Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA, "Exclude it, add
+    scanned 3-stage arm"): BD-III is excluded by the N12 one-electroweak-doublet count (display arm only, out of
+    every bracket); the three-stage arm BD-3stage keeps both doublets light on M_H2 -> M_R and one below
+    M_H2 = M_Z (q_0^2 - 1)^{-k_H}, scanning every rung 1 <= k_H <= k_R. No rung is picked.
     selected = "none" on every row.
 """
 
@@ -589,14 +593,23 @@ def _bernoulli_top_yukawa_1loop_closed_form(
 
 
 def _route_b_unified_couplings(
-    inv_aem_mz: mp.mpf, mz_gev: mp.mpf, mu_gev: mp.mpf, mr_gev: mp.mpf, slopes: Any = None
+    inv_aem_mz: mp.mpf,
+    mz_gev: mp.mpf,
+    mu_gev: mp.mpf,
+    mr_gev: mp.mpf,
+    slopes: Any = None,
+    mh2_gev: mp.mpf | None = None,
+    slopes_low: Any = None,
 ) -> dict[str, mp.mpf]:
     """One-loop Route-B solve for (1/alpha_U, 1/alpha_1, 1/alpha_2) with SM (N_H = 2) slopes below M_R and
     left-right slopes above, for a general M_R = M_Z (q_0^2 - 1)^{-k_R} (k_R free, F2).
     Cleared-30 1-loop slopes for inv_alpha_i(lo) = inv_alpha_i(hi) + (B_i / (60 pi)) * ln(mu_hi / mu_lo):
     B1_SM(3, 2) = 126, B2_SM(3, 2) = -90, B3_SM(3) = -210; B1_LR = 42, B2_LR = -70. The LR slopes
     (7/5, -7/3) are those of a parity-symmetric Delta_L + Delta_R content (b_2L = b_2R = -7/3, b_BL = 7,
-    b_Y^eff = (3/5)(-7/3) + (2/5)(7) = 7/5), A3-rerun D6. `slopes` overrides them for the bidoublet arms."""
+    b_Y^eff = (3/5)(-7/3) + (2/5)(7) = 7/5), A3-rerun D6. `slopes` overrides them for the bidoublet arms.
+    Three-stage arms (owner card 2026-12-26, decision cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA):
+    with `mh2_gev` and `slopes_low` = (b_1, b_2) the stage below M_R splits at M_H2 (M_Z <= M_H2 <= M_R):
+    `slopes` then gives the M_H2 -> M_R slopes and `slopes_low` the M_Z -> M_H2 slopes."""
     three = mp.mpf(3)
     four = mp.mpf(4)
     five = mp.mpf(5)
@@ -605,6 +618,10 @@ def _route_b_unified_couplings(
     sixty_pi = mp.mpf(60) * pi
     l_uv = mp.log(mu_gev / mr_gev)
     l_ir = mp.log(mr_gev / mz_gev)
+    l_low = mp.mpf(0)
+    if mh2_gev is not None:
+        l_ir = mp.log(mr_gev / mh2_gev)
+        l_low = mp.log(mh2_gev / mz_gev)
 
     if slopes is None:
         b1_uv = mp.mpf(42) / sixty_pi
@@ -618,20 +635,37 @@ def _route_b_unified_couplings(
             (mp.mpf(int(sp.Rational(x).p)) / mp.mpf(int(sp.Rational(x).q))) / two_pi for x in slopes
         )
 
+    if mh2_gev is not None:
+        two_pi = mp.mpf(2) * pi
+        b1_low, b2_low = ((mp.mpf(int(sp.Rational(x).p)) / mp.mpf(int(sp.Rational(x).q))) / two_pi for x in slopes_low)
+    else:
+        b1_low, b2_low = mp.mpf(0), mp.mpf(0)
+
     # Route-B elimination from QOU's internal inv_alpha_EM(M_Z) = (5/3) inv_alpha_1(M_Z) + inv_alpha_2(M_Z)
     five_thirds = five / three
     inv_a_u = (
         inv_aem_mz
-        - five_thirds * (b1_uv * l_uv + b1_ir * l_ir)
-        - (b2_uv * l_uv + b2_ir * l_ir)
+        - five_thirds * (b1_uv * l_uv + b1_ir * l_ir + b1_low * l_low)
+        - (b2_uv * l_uv + b2_ir * l_ir + b2_low * l_low)
     ) / (eight / three)
     inv_a1_mr = inv_a_u + b1_uv * l_uv
     inv_a2_mr = inv_a_u + b2_uv * l_uv
-    inv_a1_mz = inv_a1_mr + b1_ir * l_ir
-    inv_a2_mz = inv_a2_mr + b2_ir * l_ir
+    inv_a1_mh2 = inv_a1_mr + b1_ir * l_ir
+    inv_a2_mh2 = inv_a2_mr + b2_ir * l_ir
+    inv_a1_mz = inv_a1_mh2 + b1_low * l_low
+    inv_a2_mz = inv_a2_mh2 + b2_low * l_low
 
     four_pi = four * pi
+    extra: dict[str, mp.mpf] = {}
+    if mh2_gev is not None:
+        extra = {
+            "inv_a1_mh2": inv_a1_mh2,
+            "inv_a2_mh2": inv_a2_mh2,
+            "g1_mh2": mp.sqrt(four_pi / inv_a1_mh2),
+            "g2_mh2": mp.sqrt(four_pi / inv_a2_mh2),
+        }
     return {
+        **extra,
         "inv_a_u": inv_a_u,
         "inv_a1_mr": inv_a1_mr,
         "inv_a2_mr": inv_a2_mr,
@@ -1666,6 +1700,38 @@ LR_BIDOUBLET_MATCHING: dict[str, dict[str, Any]] = {
     },
 }
 
+# Owner card 2026-12-26 21:41Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA, option "Exclude it,
+# add scanned 3-stage arm": BD-III (both bidoublet doublets light from M_R down to M_Z) is EXCLUDED. Reason
+# (structural, no comparison): the N12 carrier reading allows exactly one electroweak Higgs doublet (F18 audit;
+# Lean no_fourth_carrier; PR #20158, docs/audits/2026-12-26-h2-second-doublet.md on branch
+# claude/h2-uv-hook-state-2026-12-26). Two light doublets down to M_Z is that count violated. Its numbers stay in
+# the witness as an excluded display arm and are left out of every bracket.
+OWNER_DECISION_THREE_STAGE = "cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA"
+OWNER_EXCLUSION_BD3: dict[str, str] = {
+    "status": "excluded",
+    "reason": "N12 one-electroweak-doublet count",
+    "detail": (
+        "the N12 carrier reading allows exactly one electroweak Higgs doublet (F18 audit, Lean no_fourth_carrier; "
+        "PR #20158, docs/audits/2026-12-26-h2-second-doublet.md); BD-III keeps two doublets light down to M_Z. "
+        "Structural reason; no comparison with data enters"
+    ),
+    "owner_decision": (
+        f"2026-12-26 21:41Z, decision {OWNER_DECISION_THREE_STAGE}, option 'Exclude it, add scanned 3-stage arm'"
+    ),
+    "display": "numbers kept as an excluded display arm; left out of every bracket and comparison range",
+}
+LR_BIDOUBLET_MATCHING["BD3_both_doublets_light"]["excluded"] = OWNER_EXCLUSION_BD3
+LR_BIDOUBLET_MATCHING["BD1_one_doublet_light"]["excluded"] = None
+
+# Three-stage arm BD-3stage (same decision): G_3221 above M_R; both doublets light (BD-III running) on
+# M_H2 -> M_R; one light doublet (BD-1 running, SM N_H = 1 Yukawa and gauge) below M_H2, with
+# M_H2^(k_H) = M_Z(q_0) (q_0^2 - 1)^{-k_H}. k_H = 0 (M_H2 = M_Z) is two doublets at M_Z, excluded with BD-III;
+# every rung 1 <= k_H with M_H2 <= M_R(k_R), i.e. 1 <= k_H <= k_R, is scanned. k_H = k_R leaves the two-doublet
+# stage empty and coincides with BD-1. No rung is picked (k_H = 2 is not marked).
+THREE_STAGE_MID_MATCHING = "BD3_both_doublets_light"
+THREE_STAGE_LOW_MATCHING = "BD1_one_doublet_light"
+THREE_STAGE_K_H_MIN = 1
+
 # Gauge content of the LR stage (one-loop slopes (b_Y^eff, b_2L = b_2R, b_BL); b_3 = -7). The bidoublet
 # arms above assume chi doublets; the triplet content is shown at f_L = f_R = 0 only (F1 BD-Delta(f): for
 # f != 0 the b-tau slope shifts by -(3/4)(f_L^2 + f_R^2)/y_t^2 and f is not given, so general f is open).
@@ -1708,8 +1774,10 @@ LR_OPEN_CHOICES: dict[str, str] = {
         "one only at f_L = f_R = 0, general f is open (no closed form without f)"
     ),
     "matching_below_MR": (
-        "open: BD-1 (one doublet light, N_H = 1) and BD-III (both doublets light, type III) are emitted. A type-II "
-        "N_H = 2 stage is incompatible with one bidoublet unless |y_t| = |y_b| (F1 section 4b) and is not emitted"
+        "open between BD-1 (one doublet light, N_H = 1) and BD-3stage (both doublets light on M_H2 -> M_R, one below "
+        "M_H2; k_H scanned, none picked). BD-III (both light down to M_Z) is EXCLUDED by the N12 one-electroweak-doublet "
+        f"count (owner decision {OWNER_DECISION_THREE_STAGE}) and kept only as a display arm. A type-II N_H = 2 stage "
+        "is incompatible with one bidoublet unless |y_t| = |y_b| (F1 section 4b) and is not emitted"
     ),
     "light_doublet_angle_s": "open: s = 0 named; for sc != 0 y_b is not multiplicatively renormalised (F1 BD-s), not emitted",
     "dirac_neutrino_yukawa_y_nu": "open: y_nu = 0 named; y_nu = kappa y_t gives c_btau = 4 - 4 kappa (F1 BD-nu), not emitted",
@@ -1764,10 +1832,14 @@ def _lr_bidoublet_arm_at_alpha(
     matching_key: str,
     gauge_key: str,
     g_val: mp.mpf,
+    k_h: int | None = None,
 ) -> dict[str, Any] | None:
     """One left-right bidoublet arm (matching, gauge content, k_R, GJ magnitude G) at a given alpha_s(M_Z).
     b-tau, GJ and the premise-B norm charm lock at M_U; LR stage M_U -> M_R(k_R) with the bidoublet betas;
     SM stage per the matching; P1 y_t(M_R(k_R)) = g_U(k_R). Closed-form Bernoulli running on both stages.
+    With k_h (three-stage arm BD-3stage, owner decision cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA)
+    the stage below M_R splits at M_H2 = M_Z (q_0^2 - 1)^{-k_H}: both doublets light (BD-III running) on
+    M_H2 -> M_R and one light doublet (BD-1 running, SM N_H = 1) below M_H2; matching_key is then ignored.
     Returns None when M_R >= M_U or y_t has a Landau pole between M_R and M_U."""
     one = mp.mpf(1)
     two = mp.mpf(2)
@@ -1778,6 +1850,9 @@ def _lr_bidoublet_arm_at_alpha(
     pi = mp.pi
     eight_pi2 = mp.mpf(8) * (pi ** 2)
 
+    three_stage = k_h is not None
+    if three_stage:
+        matching_key = THREE_STAGE_MID_MATCHING
     mt_ch = LR_BIDOUBLET_MATCHING[matching_key]
     gc = LR_GAUGE_CONTENTS[gauge_key]
     yk = LR_BIDOUBLET_YUKAWA
@@ -1798,6 +1873,14 @@ def _lr_bidoublet_arm_at_alpha(
     mr_gev = mz_gev * (u0 ** (-k_r))
     if not mr_gev < mu_gev:
         return None
+    mh2_gev = mr_gev
+    if three_stage:
+        if not (1 <= k_h <= k_r):
+            return None
+        mh2_gev = mz_gev * (u0 ** (-k_h))
+        lo_ch = LR_BIDOUBLET_MATCHING[THREE_STAGE_LOW_MATCHING]
+        b1_lo, b2_lo = (_rat_mpf(x) for x in LR_SM_STAGE_SLOPES[lo_ch["N_H"]])
+        c_self_lo, c_btau_lo, c_ct_lo = _rat_mpf(lo_ch["c_self"]), _rat_mpf(lo_ch["c_btau"]), _rat_mpf(lo_ch["c_ct"])
 
     as5_mut0 = _alpha_s_at_scale_2loop_exact(mu_t0_gev, mz_gev, as_mz, 5)
     as6_mut0 = one / _cks_2loop_upward_match_u(one / as5_mut0)
@@ -1820,19 +1903,33 @@ def _lr_bidoublet_arm_at_alpha(
     ymu_over_ytau = mmu_mz / mtau_mz
 
     rb = _route_b_unified_couplings(
-        inv_aem_mz, mz_gev, mu_gev, mr_gev, slopes=(gc["b_y_eff"], gc["b_2"]) + LR_SM_STAGE_SLOPES[nh]
+        inv_aem_mz, mz_gev, mu_gev, mr_gev, slopes=(gc["b_y_eff"], gc["b_2"]) + LR_SM_STAGE_SLOPES[nh],
+        mh2_gev=mh2_gev if three_stage else None,
+        slopes_low=LR_SM_STAGE_SLOPES[lo_ch["N_H"]] if three_stage else None,
     )
     g_u = rb["g_u"]
     g3_mr = g3_mut0 / mp.sqrt(one - (b3 * (g3_mut0 ** 2) / eight_pi2) * mp.log(mr_gev / mu_t0_gev))
     g3_mu = g3_mut0 / mp.sqrt(one - (b3 * (g3_mut0 ** 2) / eight_pi2) * mp.log(mu_gev / mu_t0_gev))
 
     # SM stage, top: P1 y_t(M_R) = g_U(k_R), closed-form Bernoulli down to mu_t0 with the matching's c_self
+    # (three-stage: down to M_H2 with the two-doublet c_self, then to mu_t0 with the one-doublet c_self)
     bern_sm = _bernoulli_top_yukawa_1loop_closed_form(
-        g_u, g3_mr, rb["g2_mr"], rb["g1_mr"], mp.log(mr_gev / mu_t0_gev),
+        g_u, g3_mr, rb["g2_mr"], rb["g1_mr"], mp.log(mr_gev / (mh2_gev if three_stage else mu_t0_gev)),
         b3, b2_sm, b1_sm, mp.mpf(8), mp.mpf(9) / four, mp.mpf(17) / mp.mpf(20), c_self=c_self_sm,
     )
     yt_mut0 = bern_sm["yt_lo"]
     i_sm = bern_sm["top_yukawa_integral"]
+    i_lo = mp.mpf(0)
+    yt_mh2 = None
+    if three_stage:
+        yt_mh2 = yt_mut0
+        g3_mh2 = g3_mut0 / mp.sqrt(one - (b3 * (g3_mut0 ** 2) / eight_pi2) * mp.log(mh2_gev / mu_t0_gev))
+        bern_lo = _bernoulli_top_yukawa_1loop_closed_form(
+            yt_mh2, g3_mh2, rb["g2_mh2"], rb["g1_mh2"], mp.log(mh2_gev / mu_t0_gev),
+            b3, b2_lo, b1_lo, mp.mpf(8), mp.mpf(9) / four, mp.mpf(17) / mp.mpf(20), c_self=c_self_lo,
+        )
+        yt_mut0 = bern_lo["yt_lo"]
+        i_lo = bern_lo["top_yukawa_integral"]
 
     # LR stage, top: closed-form Bernoulli between M_R (y_t = g_U) and M_U; weights (8, 9/2, 1/4) on
     # (g_3, g_2L = g_2R, g~_BL), slopes (-7, b_2, b_BL) of the gauge content.
@@ -1847,10 +1944,18 @@ def _lr_bidoublet_arm_at_alpha(
     i_lr = mp.log(yt_mu * mp.sqrt(bern_lr["F"]) / g_u) / c_self_lr
 
     inv_abl_mr = (mp.mpf(5) / two) * rb["inv_a1_mr"] - (three / two) * rb["inv_a2_mr"]
-    u1_sm = (rb["inv_a1_mz"] / rb["inv_a1_mr"]) ** (-one / b1_sm)
     u1_lr = (inv_abl_mr / rb["inv_a_u"]) ** (-one / b_bl)
-    top_btau = mp.exp(-c_btau_sm * i_sm - c_btau_lr * i_lr)
-    ct_exp = c_ct_sm * i_sm + c_ct_lr * i_lr
+    if three_stage:
+        u1_sm = (
+            (rb["inv_a1_mz"] / rb["inv_a1_mh2"]) ** (-one / b1_lo)
+            * (rb["inv_a1_mh2"] / rb["inv_a1_mr"]) ** (-one / b1_sm)
+        )
+        top_btau = mp.exp(-c_btau_lo * i_lo - c_btau_sm * i_sm - c_btau_lr * i_lr)
+        ct_exp = c_ct_lo * i_lo + c_ct_sm * i_sm + c_ct_lr * i_lr
+    else:
+        u1_sm = (rb["inv_a1_mz"] / rb["inv_a1_mr"]) ** (-one / b1_sm)
+        top_btau = mp.exp(-c_btau_sm * i_sm - c_btau_lr * i_lr)
+        ct_exp = c_ct_sm * i_sm + c_ct_lr * i_lr
     common = r_qcd_u_to_mz * u1_sm * u1_lr
 
     # Strange Phi - Phi~ mixing term in closed form (logistic in the top integral), M_U -> M_R -> mu_t0
@@ -1858,6 +1963,7 @@ def _lr_bidoublet_arm_at_alpha(
     s_lr = one + three * x_u * (mp.exp(-two * i_lr) - one)
     x_r = x_u * mp.exp(-two * i_lr) / s_lr
     s_sm = one + three * x_r * (mp.exp(-two * i_sm) - one) if mt_ch["strange_mixing"] else one
+    # three-stage: the M_H2 -> M_R stage is BD-III (strange term on); below M_H2 BD-1 has none
     s_factor = s_lr * s_sm
 
     # Below M_Z: as in the legacy down-sector arms
@@ -1909,6 +2015,131 @@ def _lr_bidoublet_arm_at_alpha(
         "yt_MU_1loop": fmt(yt_mu, 25),
         "top_integral_SM_stage": fmt(i_sm, 25),
         "top_integral_LR_stage": fmt(i_lr, 25),
+        **(
+            {
+                "k_H": k_h,
+                "MH2_gev": fmt(mh2_gev, 25),
+                "yt_MH2_1loop": fmt(yt_mh2, 25),
+                "top_integral_SM_stage_note": "M_H2 -> M_R two-doublet stage only",
+                "top_integral_one_doublet_stage": fmt(i_lo, 25),
+            }
+            if three_stage else {}
+        ),
+    }
+
+
+def _lr_fixed_point_bracket(fps: list[dict[str, Any]]) -> dict[str, Any]:
+    """[min, max] over the fixed-point rows of one bracket group (selected = none)."""
+    ok = [f for f in fps if f["status"] == "fixed point"]
+
+    def _br(getter: Any) -> list[str] | None:
+        vals = [mp.mpf(getter(f)) for f in ok if getter(f) is not None]
+        return [fmt(min(vals), 25), fmt(max(vals), 25)] if vals else None
+
+    return {
+        "n_fixed_points": f"{len(ok)}/{len(fps)}",
+        "edge_rows": sum(1 for f in ok if f.get("edge")),
+        "alpha_s_MZ_star": _br(lambda f: f["alpha_s_MZ_star"]),
+        "max_abs_G_prime_sampled": (
+            fmt(max(mp.mpf(f["max_abs_G_prime_sampled"]) for f in ok), 12) if ok else None
+        ),
+        "mb_msbar_mb_gev": _br(lambda f: f["mb_threshold_gev"]),
+        "mc_msbar_mc_gev": _br(lambda f: f["mc_threshold_gev"]),
+        "ms_msbar_2gev_mev": _br(lambda f: f["outputs_at_fixed_point"]["ms_msbar_2gev_mev"]),
+        "md_msbar_2gev_mev_incomplete": _br(lambda f: f["outputs_at_fixed_point"]["md_msbar_2gev_mev_incomplete"]),
+        "mt_pole_1loop_yuk_gbgs2_gev": _br(lambda f: f["outputs_at_fixed_point"]["mt_pole_1loop_yuk_gbgs2_gev"]),
+    }
+
+
+def _evaluate_lr_three_stage_family(
+    scales: dict[str, Any],
+    m_e_mev: mp.mpf,
+    mmu_mev: mp.mpf,
+    mtau_mev: mp.mpf,
+    k_r_values: tuple[int, ...],
+) -> dict[str, Any]:
+    """BD-3stage (owner decision cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA): LR stage above M_R(k_R),
+    both bidoublet doublets light on M_H2^(k_H) -> M_R, one light doublet below M_H2. Every admissible rung
+    1 <= k_H <= k_R (M_H2 <= M_R) for every k_R, gauge content and GJ arm, each at its own alpha_s threshold
+    fixed point. Brackets over (k_H, k_R). selected = none; no rung is picked."""
+    gj_arms = _lr_gj_arms(scales["q"], scales["q_dim_3"])
+    lam3 = scales["lam3_typeb_mev"]
+    a_start = scales["as_mz_typeb_mid"]
+    u0 = scales["u0_sweedler"]
+    mz_gev = scales["mz_gev"]
+
+    table: dict[str, Any] = {}
+    brackets: dict[str, Any] = {}
+    all_rows: dict[str, list[dict[str, Any]]] = {gj: [] for gj in gj_arms}
+    for g_key, g_def in LR_GAUGE_CONTENTS.items():
+        rows_r: dict[str, Any] = {}
+        per_gj_rows: dict[str, list[dict[str, Any]]] = {gj: [] for gj in gj_arms}
+        for k_r in k_r_values:
+            mr_gev = mz_gev * (u0 ** (-k_r))
+            k_h_values = [k for k in range(THREE_STAGE_K_H_MIN, k_r + 1) if mz_gev * (u0 ** (-k)) <= mr_gev]
+            rows_h: dict[str, Any] = {}
+            for k_h in k_h_values:
+                per_gj: dict[str, Any] = {}
+                for gj_key, gj in gj_arms.items():
+                    def _masses(a: mp.mpf, k=k_r, kh=k_h, g=gj["G"], gk=g_key) -> dict[str, Any] | None:
+                        return _lr_bidoublet_arm_at_alpha(
+                            scales, a, m_e_mev, mmu_mev, mtau_mev, k, THREE_STAGE_MID_MATCHING, gk, g, k_h=kh
+                        )
+                    fp = _alpha_s_threshold_fixed_point(lam3, mz_gev, a_start, _masses)
+                    per_gj[gj_key] = fp
+                    per_gj_rows[gj_key].append(fp)
+                    all_rows[gj_key].append(fp)
+                rows_h[str(k_h)] = {
+                    "M_H2_gev": fmt(mz_gev * (u0 ** (-k_h)), 25),
+                    "label": (
+                        "k_H = k_R: two-doublet stage empty, coincides with BD-1; not selected"
+                        if k_h == k_r else "k_H scanned; not selected"
+                    ),
+                    "gj_arms": per_gj,
+                }
+            rows_r[str(k_r)] = {
+                "label": (
+                    "Fit/display (named choice F2): k_R = 14 display row"
+                    if k_r == K_R_F2_DISPLAY else "k_R free (F2); not selected"
+                ),
+                "k_H_scanned": k_h_values,
+                "rows_by_k_H": rows_h,
+            }
+        arm_key = f"BD3stage__{g_key}"
+        table[arm_key] = {"gauge_content": g_def["label"], "rows_by_k_R": rows_r}
+        brackets[arm_key] = {gj: _lr_fixed_point_bracket(v) for gj, v in per_gj_rows.items()}
+
+    return {
+        "selected": "none",
+        "owner_decision": (
+            f"2026-12-26 21:41Z, decision {OWNER_DECISION_THREE_STAGE}, option 'Exclude it, add scanned 3-stage arm': "
+            "the partner doublet stays light from M_R down to M_H2 and every k_H rung is scanned; no rung is picked"
+        ),
+        "stages": {
+            "boundary": "mu = M_U = Lambda_EWB(q_0); b-tau, GJ and the premise-B norm charm lock as in the bidoublet family",
+            "left_right": "G_3221, M_R(k_R) -> M_U, bidoublet betas (5, 4, 2) + strange term, slopes of the gauge content",
+            "two_doublet": (
+                "M_H2(k_H) -> M_R(k_R): both bidoublet doublets light, BD-III running (Yukawa (5, 4, 2) + strange term, "
+                "gauge b = (21/5, -3, -7))"
+            ),
+            "one_doublet": (
+                "M_Z -> M_H2(k_H): one light doublet, BD-1 running (SM N_H = 1, Yukawa (9/2, -3/2, 3/2), "
+                "gauge b = (41/10, -19/6, -7), no strange term)"
+            ),
+            "below_MZ": "as in the bidoublet family",
+        },
+        "k_H": {
+            "rung": "M_H2^(k_H) = M_Z(q_0) (q_0^2 - 1)^{-k_H}",
+            "excluded": "k_H = 0 (M_H2 = M_Z): two doublets light at M_Z, excluded with BD-III (N12 one-electroweak-doublet count)",
+            "scanned": "every k_H with 1 <= k_H and M_H2 <= M_R(k_R), i.e. 1 <= k_H <= k_R",
+            "k_H_equals_k_R": "empty two-doublet stage; reproduces BD-1 (checked in the assertions)",
+            "selection": "none; no rung is marked (k_H = 2 included)",
+        },
+        "alpha_s_thresholds": "per row, as in the bidoublet family (own m_c(m_c), m_b(m_b), fixed point of G(alpha))",
+        "gj_arm_labels": {k: v["label"] for k, v in gj_arms.items()},
+        "bracket_over_k_H_and_k_R_12_16": brackets,
+        "bracket_over_k_H_k_R_and_gauge_contents": {gj: _lr_fixed_point_bracket(v) for gj, v in all_rows.items()},
+        "table_by_arm": table,
     }
 
 
@@ -1952,30 +2183,12 @@ def _evaluate_lr_bidoublet_family(
                 "gauge_content": g_def["label"],
                 "rows_by_k_R": rows,
             }
+            if m_def.get("excluded"):
+                table[arm_key]["excluded"] = m_def["excluded"]
+                continue  # excluded display arm: rows kept, left out of the brackets
             b_arm: dict[str, Any] = {}
             for gj_key in gj_arms:
-                fps = [rows[str(k)]["gj_arms"][gj_key] for k in k_r_values]
-                ok = [f for f in fps if f["status"] == "fixed point"]
-
-                def _br(getter: Any, ok_rows: list[dict[str, Any]] = ok) -> list[str] | None:
-                    vals = [mp.mpf(getter(f)) for f in ok_rows if getter(f) is not None]
-                    return [fmt(min(vals), 25), fmt(max(vals), 25)] if vals else None
-
-                b_arm[gj_key] = {
-                    "n_fixed_points": f"{len(ok)}/{len(fps)}",
-                    "edge_rows": sum(1 for f in ok if f.get("edge")),
-                    "alpha_s_MZ_star": _br(lambda f: f["alpha_s_MZ_star"]),
-                    "max_abs_G_prime_sampled": (
-                        fmt(max(mp.mpf(f["max_abs_G_prime_sampled"]) for f in ok), 12) if ok else None
-                    ),
-                    "mb_msbar_mb_gev": _br(lambda f: f["mb_threshold_gev"]),
-                    "mc_msbar_mc_gev": _br(lambda f: f["mc_threshold_gev"]),
-                    "ms_msbar_2gev_mev": _br(lambda f: f["outputs_at_fixed_point"]["ms_msbar_2gev_mev"]),
-                    "md_msbar_2gev_mev_incomplete": _br(
-                        lambda f: f["outputs_at_fixed_point"]["md_msbar_2gev_mev_incomplete"]
-                    ),
-                    "mt_pole_1loop_yuk_gbgs2_gev": _br(lambda f: f["outputs_at_fixed_point"]["mt_pole_1loop_yuk_gbgs2_gev"]),
-                }
+                b_arm[gj_key] = _lr_fixed_point_bracket([rows[str(k)]["gj_arms"][gj_key] for k in k_r_values])
             brackets[arm_key] = b_arm
 
     return {
@@ -2113,16 +2326,24 @@ def _write_markdown_report(out_md: Path, data: dict[str, Any]) -> None:
         "`M_U -> M_R(k_R)`; P1 `y_t(M_R(k_R)) = g_U(k_R)`. Left–right Yukawa betas derived from QOU content (complex "
         "bidoublet, chi doublets, `s = 0`, `y_nu = 0`): `(c_self, c_btau, c_ct) = (5, 4, 2)` plus the strange mixing term "
         "`6 X y_t^2`. The conventions `Y_SM`, `Y_BD` are dropped. Matching below `M_R`: BD-1 (one doublet light, `N_H = 1`) "
-        "and BD-III (both light, type III). Gauge content: chi doublets `(1,1,0)` and Delta triplets `(1,0,1)` at "
+        "and BD-III (both light, type III; **excluded** by the N12 one-electroweak-doublet count, owner decision "
+        f"`{OWNER_DECISION_THREE_STAGE}`, shown only as a display arm and left out of every bracket); the three-stage arm "
+        "BD-3stage is in section 3b. Gauge content: chi doublets `(1,1,0)` and Delta triplets `(1,0,1)` at "
         "`f = 0`. Every row is at its own `alpha_s` threshold fixed point. `m_d` is incomplete (omits the `y_u` term). "
         "Open choices are listed in the witness. No arm is selected.",
         "",
     ]
     lr = data["lr_stage_bottom_tau_at_MU_family"]
     for arm_key, arm in lr["table_by_arm"].items():
-        lines.append(f"### `{arm_key}`")
+        excl = arm.get("excluded")
+        lines.append(f"### `{arm_key}`" + (" — EXCLUDED (display only)" if excl else ""))
         lines.append("")
         lines.append(f"{arm['matching']}; gauge content {arm['gauge_content']}.")
+        if excl:
+            lines.append("")
+            lines.append(
+                f"Excluded: {excl['reason']} ({excl['detail']}); owner {excl['owner_decision']}. Not in any bracket."
+            )
         lines.append("")
         lines.append("| `k_R` | GJ arm | `alpha_s(M_Z)*` | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_t^pole` GeV |")
         lines.append("|---:|---|---:|---:|---:|---:|---:|")
@@ -2141,6 +2362,47 @@ def _write_markdown_report(out_md: Path, data: dict[str, Any]) -> None:
                     f"`{o['mt_pole_1loop_yuk_gbgs2_gev'][:7]}` |"
                 )
         lines.append("")
+    ts = data["lr_three_stage_bidoublet_family"]
+    lines += [
+        "## 3b. Three-Stage Bidoublet Arm BD-3stage: `k_H` Scanned (`selected = none`)",
+        "",
+        f"Owner decision `{OWNER_DECISION_THREE_STAGE}` (2026-12-26, \"Exclude it, add scanned 3-stage arm\"). "
+        "`G_3221` above `M_R(k_R)` with the bidoublet betas; both bidoublet doublets light on `M_H2 -> M_R` "
+        "(BD-III running); one light doublet below `M_H2` (BD-1 running, SM `N_H = 1`). "
+        "`M_H2^(k_H) = M_Z(q_0) (q_0^2 - 1)^(-k_H)`; `k_H = 0` (two doublets at `M_Z`) is excluded with BD-III; every rung "
+        "`1 <= k_H <= k_R` (`M_H2 <= M_R`) is computed, each row at its own `alpha_s` fixed point. `k_H = k_R` empties the "
+        "two-doublet stage and reproduces BD-1. No rung is picked.",
+        "",
+        "Bracket over `k_H` and `k_R in {12..16}`, per gauge content and GJ arm:",
+        "",
+        "| arm | GJ arm | fixed points | `alpha_s(M_Z)*` | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_t^pole` GeV |",
+        "|---|---|---:|---|---|---|---|---|",
+    ]
+    for arm_key, per_gj in ts["bracket_over_k_H_and_k_R_12_16"].items():
+        for gj_key, g in per_gj.items():
+            lines.append(
+                f"| `{arm_key}` | `{gj_key}` | {g['n_fixed_points']} | `{_b(g['alpha_s_MZ_star'], 7)}` | "
+                f"`{_b(g['mb_msbar_mb_gev'], 5)}` | `{_b(g['mc_msbar_mc_gev'], 5)}` | `{_b(g['ms_msbar_2gev_mev'], 5)}` | "
+                f"`{_b(g['mt_pole_1loop_yuk_gbgs2_gev'], 6)}` |"
+            )
+    lines += [
+        "",
+        "Per `k_R`, range over the scanned `k_H` rungs:",
+        "",
+        "| arm | `k_R` | `k_H` | GJ arm | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV |",
+        "|---|---:|---|---|---|---|---|",
+    ]
+    for arm_key, arm in ts["table_by_arm"].items():
+        for k_r, row in arm["rows_by_k_R"].items():
+            khs = row["k_H_scanned"]
+            gj_keys = list(next(iter(row["rows_by_k_H"].values()))["gj_arms"])
+            for gj_key in gj_keys:
+                g = _lr_fixed_point_bracket([rh["gj_arms"][gj_key] for rh in row["rows_by_k_H"].values()])
+                lines.append(
+                    f"| `{arm_key}` | `{k_r}` | `{khs[0]}..{khs[-1]}` | `{gj_key}` | `{_b(g['mb_msbar_mb_gev'], 5)}` | "
+                    f"`{_b(g['mc_msbar_mc_gev'], 5)}` | `{_b(g['ms_msbar_2gev_mev'], 5)}` |"
+                )
+    lines.append("")
     lines.append(
         "Comparison values (PDG 2024) are in `comparison_boundary_pdg2024` and the non-gating "
         "`comparison_checks_not_gating` block only; they select nothing."
@@ -2312,15 +2574,54 @@ def main() -> int:
         K_R_BRACKET,
     )
 
+    # Three-stage arm BD-3stage (owner decision cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA): every
+    # admissible k_H rung for every k_R; no rung is picked.
+    three_stage = _evaluate_lr_three_stage_family(
+        scales,
+        m_e_mev,
+        scales["mmu_typeb_mev"],
+        scales["mtau_typeb_mev"],
+        K_R_BRACKET,
+    )
+    lr_family["three_stage_arm"] = "see lr_three_stage_bidoublet_family (BD-3stage, k_H scanned)"
+
+    # k_H = k_R leaves the two-doublet stage empty: those rows must reproduce BD-1 at the same (gauge, k_R, GJ).
+    max_kh_eq_kr_defect = mp.mpf(0)
+    n_kh_eq_kr = 0
+    for g_key in LR_GAUGE_CONTENTS:
+        for k_r in K_R_BRACKET:
+            row3 = three_stage["table_by_arm"][f"BD3stage__{g_key}"]["rows_by_k_R"][str(k_r)]["rows_by_k_H"][str(k_r)]
+            row1 = lr_family["table_by_arm"][f"BD1_one_doublet_light__{g_key}"]["rows_by_k_R"][str(k_r)]
+            for gj_key, f3 in row3["gj_arms"].items():
+                f1 = row1["gj_arms"][gj_key]
+                if f1["status"] != f3["status"]:
+                    max_kh_eq_kr_defect = mp.mpf(1)
+                    continue
+                if f1["status"] != "fixed point":
+                    continue
+                n_kh_eq_kr += 1
+                for fld in ("alpha_s_MZ_star", "mb_threshold_gev", "mc_threshold_gev"):
+                    d = mp.fabs(mp.mpf(f1[fld]) - mp.mpf(f3[fld]))
+                    max_kh_eq_kr_defect = max(max_kh_eq_kr_defect, d)
+
     all_fp = [f for sec in legacy_fp.values() for thr in sec.values() for f in thr.values()]
     all_fp += [
         f for arm in lr_family["table_by_arm"].values() for row in arm["rows_by_k_R"].values()
         for f in row["gj_arms"].values()
     ]
+    all_fp += [
+        f for arm in three_stage["table_by_arm"].values() for row in arm["rows_by_k_R"].values()
+        for rh in row["rows_by_k_H"].values() for f in rh["gj_arms"].values()
+    ]
     fp_ok = [f for f in all_fp if f["status"] == "fixed point"]
     max_fp_residual = max(mp.mpf(f["residual_abs_G_minus_alpha"]) for f in fp_ok)
     max_fp_gprime = max(mp.mpf(f["max_abs_G_prime_sampled"]) for f in fp_ok)
     alpha_star_all = [mp.mpf(f["alpha_s_MZ_star"]) for f in fp_ok]
+    excluded_fp_ids = {
+        id(f) for arm in lr_family["table_by_arm"].values() if arm.get("excluded")
+        for row in arm["rows_by_k_R"].values() for f in row["gj_arms"].values()
+    }
+    alpha_star_admissible = [mp.mpf(f["alpha_s_MZ_star"]) for f in fp_ok if id(f) not in excluded_fp_ids]
     yt_helper_defect = mp.fabs(
         _yt_mut0_from_mr_gu(scales, scales["as_mz_typeb_mid"], 2)
         - mp.mpf(top_tb_nh2["arms"]["yt_MR_eq_gU"]["yt_mut0_1loop_bernoulli"])
@@ -2386,6 +2687,17 @@ def main() -> int:
             "source": "Pendleton-Ross (1981) / Hill (1981) UV-to-IR fractional spread compression across [g_U, 2 g_U] at Lambda_EWB(q_0)",
         },
         {
+            "name": "three_stage_k_H_equals_k_R_reproduces_BD1",
+            "computed": fmt(max_kh_eq_kr_defect, 6),
+            "expected": "0",
+            "passed": n_kh_eq_kr > 0 and max_kh_eq_kr_defect < mp.mpf(10) ** (-60),
+            "tolerance": "1e-60",
+            "source": (
+                f"BD-3stage rows with k_H = k_R (empty two-doublet stage), {n_kh_eq_kr} fixed-point rows: alpha*, "
+                "m_b(m_b), m_c(m_c) equal to the BD-1 rows at the same gauge content, k_R and GJ arm"
+            ),
+        },
+        {
             "name": "alpha_s_threshold_fixed_points_residual_and_contraction",
             "computed": fmt(max_fp_residual, 6),
             "expected": "0",
@@ -2446,7 +2758,19 @@ def main() -> int:
             "expected": COMPARISON_BOUNDARY["pdg2024_mb_msbar_gev"],
             "within_stated_window": min(lr_mb_vals) <= pdg_mb <= max(lr_mb_vals),
             "tolerance": "range over all arms",
-            "source": "Left-right bidoublet family (BD-1, BD-III; both gauge contents; four GJ arms; k_R in {12..16}; each at its own alpha_s fixed point): descriptive comparison only; nothing is selected by it",
+            "source": "Left-right bidoublet family (BD-1; BD-III is excluded and left out; both gauge contents; four GJ arms; k_R in {12..16}; each at its own alpha_s fixed point): descriptive comparison only; nothing is selected by it",
+        }
+    )
+    ts_br = three_stage["bracket_over_k_H_k_R_and_gauge_contents"]
+    ts_mb_vals = [mp.mpf(x) for gj in ts_br.values() if gj["mb_msbar_mb_gev"] for x in gj["mb_msbar_mb_gev"]]
+    comparison_checks.append(
+        {
+            "name": "lr_three_stage_bidoublet_mb_range_all_k_H_k_R_12_16_vs_pdg",
+            "computed": f"[{mp.nstr(min(ts_mb_vals), 6)}, {mp.nstr(max(ts_mb_vals), 6)}]",
+            "expected": COMPARISON_BOUNDARY["pdg2024_mb_msbar_gev"],
+            "within_stated_window": min(ts_mb_vals) <= pdg_mb <= max(ts_mb_vals),
+            "tolerance": "range over all rows",
+            "source": "BD-3stage (every k_H rung, k_R in {12..16}, both gauge contents, four GJ arms): descriptive comparison only; no k_H, k_R or arm is selected by it",
         }
     )
     for c in comparison_checks:
@@ -2537,13 +2861,22 @@ def main() -> int:
             "n_arms": len(all_fp),
             "n_fixed_points": len(fp_ok),
             "alpha_s_MZ_star_range_all_fixed_points": [fmt(min(alpha_star_all), 25), fmt(max(alpha_star_all), 25)],
+            "alpha_s_MZ_star_range_admissible_fixed_points": [
+                fmt(min(alpha_star_admissible), 25), fmt(max(alpha_star_admissible), 25)
+            ],
+            "admissible_note": (
+                "admissible = every fixed point except the excluded BD-III display arm (N12 one-electroweak-doublet count, "
+                f"owner decision {OWNER_DECISION_THREE_STAGE})"
+            ),
             "max_residual_abs_G_minus_alpha": fmt(max_fp_residual, 6),
             "max_abs_G_prime_sampled_all_arms": fmt(max_fp_gprime, 12),
             "legacy_arm_brackets_over_5_thresholds": legacy_fp_summary,
             "legacy_arms": legacy_fp,
             "lr_bidoublet_arms": "see lr_stage_bottom_tau_at_MU_family (every row carries its own fixed-point record)",
+            "lr_three_stage_arms": "see lr_three_stage_bidoublet_family (every row carries its own fixed-point record)",
         },
         "lr_stage_bottom_tau_at_MU_family": lr_family,
+        "lr_three_stage_bidoublet_family": three_stage,
         "named_underived_choices_alpha_s": ALPHA_S_NAMED_CHOICES,
         "comparison_boundary_pdg2024": COMPARISON_BOUNDARY,
         "comparison_checks_not_gating": {
