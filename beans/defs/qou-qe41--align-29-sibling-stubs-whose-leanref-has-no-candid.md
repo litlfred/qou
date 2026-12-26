@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T00:12:11Z
-updated_at: 2026-12-26T21:33:19Z
+updated_at: 2026-12-26T21:37:20Z
 parent: qou-6qbv
 ---
 
@@ -65,3 +65,11 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-26 21:35Z claimed
 Claimed by 'Complete the Standard Model and isotope results' (restart after litlfred 21:15Z).
+
+
+## 2026-12-26 re-measure on main 7912c7a866 (source scan, no build)
+Full table: /mnt/project-files/milestone-drain-2026-12-22/round5/lean-ref-resolution.md
+- The original scope is drained. No `: True := trivial` stub is left in code under folio/. The one paper file still headed "Sibling-resolution stub", appendix-surreals/os-reflection-positivity-from-reeb.lean, holds the real conjecture class.
+- Wider measure of all qou lean.refs: 734 resolve to the sibling, 802 to candidate 2, 1,114 only by the grep fallback (a file named differently from the declaration), and 109 to no declaration of that full name.
+- Of the 109: 98 have a unique declaration with the same leaf name, mostly QOU.Observations.X refs whose class is declared in QOU.AppendixSurreals; 6 are ambiguous; 5 are genuinely needed.
+- Proposed next step: repoint the 98 refs. That is a .ts metadata edit, checked by an unchanged validator warning set apart from the removed "no Lean declaration yet" warnings. It is offered to the owner on a card.
