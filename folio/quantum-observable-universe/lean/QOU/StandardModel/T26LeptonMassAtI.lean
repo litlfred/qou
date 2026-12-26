@@ -1,5 +1,4 @@
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Notation
+import QOU.StandardModel.NeutrinoKnotWordRingMass
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.LinearCombination
@@ -11,7 +10,9 @@ Draft analogue of `QOU.Observations.LeptonMassAtI` (about the excluded word `C0`
 
 **In words.** Write the `N = 2` ring masses as `m = (q² + 1)·J`. At a square root of `−1`
 the reduced masses of `e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, `τ = σ₀⁶σ₁⁻¹` are `−2, 4, −6`
-(`reduced_at_i_tau6`). Their absolute values are `|2 − tr ρ(β)|` with `ρ : B₃ → SL(2, ℤ)`,
+(`reduced_at_i_tau6`). Their absolute values are `|2 − tr ρ(β)|` with `ρ : B₃ → SL(2, ℤ)`
+(written as `2 × 2` integer arrays with the ring-level product `mul2` and trace `tr2` of
+`NeutrinoKnotWordRingMass`),
 traces `0, 6, 8`, i.e. the determinants `2, 4, 6` of `T(2,2), T(2,4), T(2,6)`, which are
 `2·lk`. So at `q = i` the ladder is **arithmetic**, `J = (−1)ᵏ·2k`, not doubling:
 `2·J_τ(i) = −3·J_μ(i)` (`ladder_at_i_arithmetic`), where the `C0` ladder had `J_C0 = −2·J_μ`.
@@ -22,18 +23,20 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.T26.LeptonMassAtI
 
-open Matrix
+open QOU.StandardModel.NeutrinoKnotWordRingMass (mk2 mul2 tr2)
 
-/-- `B₃ → SL(2, ℤ)` on signed generators (copied from `LeptonChargeClassTrace.genZ`). -/
-def genZ : Fin 2 → Bool → Matrix (Fin 2) (Fin 2) ℤ
-  | 0, true => !![1, 1; 0, 1]
-  | 0, false => !![1, -1; 0, 1]
-  | 1, true => !![1, 0; -1, 1]
-  | 1, false => !![1, 0; 1, 1]
+/-- `B₃ → SL(2, ℤ)` on signed generators (the entries of `LeptonChargeClassTrace.genZ`, as
+`2 × 2` integer arrays). -/
+def genZ : Fin 2 → Bool → Fin 2 → Fin 2 → ℤ
+  | 0, true => mk2 1 1 0 1
+  | 0, false => mk2 1 (-1) 0 1
+  | 1, true => mk2 1 0 (-1) 1
+  | 1, false => mk2 1 0 1 1
 
-def imgZ : List (Fin 2 × Bool) → Matrix (Fin 2) (Fin 2) ℤ
-  | [] => 1
-  | (i, s) :: w => genZ i s * imgZ w
+/-- The image of a signed word, `ρ(g₁ ⋯ gₙ) = ρ(g₁) ⋯ ρ(gₙ)`. -/
+def imgZ : List (Fin 2 × Bool) → Fin 2 → Fin 2 → ℤ
+  | [] => mk2 1 0 0 1
+  | (i, s) :: w => mul2 (genZ i s) (imgZ w)
 
 def wE : List (Fin 2 × Bool) := [(0, true), (1, true), (0, true)]
 def wMu : List (Fin 2 × Bool) := [(0, true), (0, true), (0, true), (0, true), (1, false)]
@@ -41,7 +44,7 @@ def wMu : List (Fin 2 × Bool) := [(0, true), (0, true), (0, true), (0, true), (
 def wTau6 : List (Fin 2 × Bool) := List.replicate 6 (0, true) ++ [(1, false)]
 
 theorem traces_tau6 :
-    trace (imgZ wE) = 0 ∧ trace (imgZ wMu) = 6 ∧ trace (imgZ wTau6) = 8 := by
+    tr2 (imgZ wE) = 0 ∧ tr2 (imgZ wMu) = 6 ∧ tr2 (imgZ wTau6) = 8 := by
   refine ⟨?_, ?_, ?_⟩ <;> decide
 
 variable {F : Type*} [CommRing F]
@@ -68,9 +71,9 @@ theorem reduced_at_i_tau6 {i : F} (hi : i * i = -1) :
 
 /-- `J(i) = ±(2 − tr ρ(β))` on `e`, `μ`, `τ` (traces `0, 6, 8`). -/
 theorem reduced_eq_two_sub_trace_tau6 {i : F} (hi : i * i = -1) :
-    Je i = -(2 - ((trace (imgZ wE) : ℤ) : F)) ∧
-    Jmu i = -(2 - ((trace (imgZ wMu) : ℤ) : F)) ∧
-    Jtau6 i = (2 - ((trace (imgZ wTau6) : ℤ) : F)) := by
+    Je i = -(2 - ((tr2 (imgZ wE) : ℤ) : F)) ∧
+    Jmu i = -(2 - ((tr2 (imgZ wMu) : ℤ) : F)) ∧
+    Jtau6 i = (2 - ((tr2 (imgZ wTau6) : ℤ) : F)) := by
   obtain ⟨h1, h2, h3⟩ := reduced_at_i_tau6 hi
   obtain ⟨t1, t2, t3⟩ := traces_tau6
   rw [h1, h2, h3, t1, t2, t3]; norm_num

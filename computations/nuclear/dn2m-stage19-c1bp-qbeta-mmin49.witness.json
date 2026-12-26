@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-25T17:00:45.042163+00:00",
-  "commitSha": "054a93b4e9274b2b32e8dd034b15df1ffdb39fb3",
+  "computedAt": "2026-12-25T20:21:22.121636+00:00",
+  "commitSha": "6e0593ba8f6a777fff79dd160698cdea06b8a0f0",
   "assertions": [
     {
       "name": "arm4_reference_reproduces_production_witness",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 15,
   "computation": "dn2m-stage19-c1bp-qbeta-mmin49",
   "scriptFile": "dn2m_stage19_c1bp_qbeta_probe.py",
-  "scriptHash": "1de081323583",
-  "scriptCommitSha": "3b045d2ebbeb528bcd9ea3229407c007daa43dc3",
+  "scriptHash": "caf38f3254fd",
+  "scriptCommitSha": "438c9f13f2921fec26b7f6ddb3995821d7167f9a",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 85,
@@ -47,7 +47,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 29914
+    "duration_ms": 40332
   },
   "data": {
     "anti_fit_protocol": {

@@ -104,7 +104,7 @@ needs only `Field`.
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Algebra.CharZero.Defs
 import Mathlib.Algebra.Group.Prod
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
@@ -222,8 +222,8 @@ theorem unique_up_to_scale_of_atomic (g : M)
     exact haT' (by rw [hzero, mul_zero])
   refine ⟨T' g / T g, div_ne_zero hT'g hTg, fun a => ?_⟩
   obtain ⟨n, rfl⟩ := hgen a
-  rw [map_nsmul_of_additive T haddT g n, map_nsmul_of_additive T' haddT' g n]
-  field_simp
+  rw [map_nsmul_of_additive T haddT g n, map_nsmul_of_additive T' haddT' g n, div_eq_mul_inv]
+  linear_combination (-((n : K) * T' g)) * mul_inv_cancel₀ hTg
 
 /-- **Conditional clock-level core (proved, sorry-free).** GIVEN the
 one-clock conjecture, the binding side's Borel/jet-level counter `Tb` and

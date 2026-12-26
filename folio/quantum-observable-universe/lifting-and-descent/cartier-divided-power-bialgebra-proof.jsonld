@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cartier-divided-power-bialgebra",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cartier-divided-power-bialgebra",
+  "kind": "proof",
+  "title": "Proof of the Cartier step",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cartier-divided-power-bialgebra"
+  ],
+  "text": "cartier-divided-power-bialgebra-proof.md",
+  "provenance": "authored"
+}

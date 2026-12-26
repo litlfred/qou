@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gram-distance-euclidean",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gram-distance-euclidean",
+  "kind": "proposition",
+  "title": "The distance read off a Gram matrix is the Euclidean distance of the realising vectors",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gram-degeneracy-blocks-connes"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gram-distance-euclidean"
+  ],
+  "tags": [
+    "gram-matrix",
+    "euclidean-distance",
+    "pseudometric",
+    "inner-product-space",
+    "sdp"
+  ],
+  "leanRef": "qou:QOU.Optimization.GramNearness.gramDistSq_eq",
+  "text": "gram-distance-euclidean.md",
+  "provenance": "authored"
+}

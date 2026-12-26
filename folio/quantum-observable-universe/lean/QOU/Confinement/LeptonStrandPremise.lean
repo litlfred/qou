@@ -13,8 +13,8 @@ is a fourth strand carrying the same doublet `V`, `ν = u`, `e⁻ = d`) and leav
 `2T³` of a strand is `w u = 1`, `w d = −1`; `n = udd` has `−1`, `p = uud` has `+1`.
 * `lepton_assignment_forced` : `w(n) + w(ℓ) = w(p) + w(ℓ')` iff `ℓ = u ∧ ℓ' = d`.
 * `singlet_lepton_excluded` : a lepton strand with no weight change cannot balance `n → p`.
-* `gmn_forces_order` : with `Q = (w + Y)/2` and one `Y` for the lepton doublet, `Q(ℓ) − Q(ℓ') = 1`
-  (`= Q(ν) − Q(e⁻) = 0 − (−1)`) iff `ℓ = u ∧ ℓ' = d`; and then `Q(ν) = 0` fixes `Y = −1`.
+* `gmn_forces_order` : with `Q = (w + 2Y)/2 = T³ + Y` and one `Y` for the lepton doublet, `Q(ℓ) − Q(ℓ') = 1`
+  (`= Q(ν) − Q(e⁻) = 0 − (−1)`) iff `ℓ = u ∧ ℓ' = d`; and then `Q(ν) = 0` fixes `Y = −1/2`.
 * The conservation law itself: `Rc_commute_Kt` (`Ř` commutes with `K ⊗ K`) and
   `entry_eq_zero_of_commute_diagonal` + `zpow_ne_of_ne` (for `1 < q`, an operator commuting with the
   weight operator has no matrix element between different total weights).
@@ -103,8 +103,8 @@ theorem lepton_assignment_forced (ℓ ℓ' : Fl) :
 theorem singlet_lepton_excluded (a : ℤ) : wNeutron + a ≠ wProton + a := by
   simp [wNeutron, wProton, w]
 
-/-- `Q = T³ + Y/2`, with `2T³ = w`. -/
-def charge (ℓ : Fl) (Y : ℚ) : ℚ := ((w ℓ : ℚ) + Y) / 2
+/-- `Q = T³ + Y`, with `2T³ = w`. -/
+def charge (ℓ : Fl) (Y : ℚ) : ℚ := ((w ℓ : ℚ) + 2 * Y) / 2
 
 /-- **Gell-Mann–Nishijima with one `Y` per doublet forces the same order:** `Q(ℓ) − Q(ℓ') = 1`
 (the value `Q(ν) − Q(e⁻) = 0 − (−1)`) iff `ℓ = u ∧ ℓ' = d`. -/
@@ -112,8 +112,8 @@ theorem gmn_forces_order (Y : ℚ) (ℓ ℓ' : Fl) :
     charge ℓ Y - charge ℓ' Y = 1 ↔ ℓ = .u ∧ ℓ' = .d := by
   cases ℓ <;> cases ℓ' <;> norm_num [charge, w] <;> (try ring_nf) <;> (try norm_num) <;> (try decide)
 
-/-- With `ν = u` and `Q(ν) = 0` the lepton hypercharge is `−1`, and then `Q(e⁻) = −1`. -/
-theorem lepton_hypercharge (Y : ℚ) (h : charge .u Y = 0) : Y = -1 ∧ charge .d Y = -1 := by
+/-- With `ν = u` and `Q(ν) = 0` the lepton hypercharge is `−1/2`, and then `Q(e⁻) = −1`. -/
+theorem lepton_hypercharge (Y : ℚ) (h : charge .u Y = 0) : Y = -1 / 2 ∧ charge .d Y = -1 := by
   simp [charge, w] at h ⊢
   constructor <;> linarith
 

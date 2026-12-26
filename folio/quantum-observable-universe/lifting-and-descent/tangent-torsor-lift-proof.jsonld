@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tangent-torsor-lift",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tangent-torsor-lift",
+  "kind": "proof",
+  "title": "Proof that torsors lift to the tangent group and that averaging makes the lift unique",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tangent-torsor-lift"
+  ],
+  "text": "tangent-torsor-lift-proof.md",
+  "provenance": "authored"
+}

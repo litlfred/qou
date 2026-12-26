@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-relaxed-vertex-rounding",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:relaxed-vertex-rounding",
+  "kind": "proposition",
+  "title": "Comparing value-zero mixtures on edges by slopes, over an ordered ring",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-relaxed-vertex-rounding"
+  ],
+  "cites": [
+    "references/schrijver1986theory"
+  ],
+  "tags": [
+    "linear-programming",
+    "lp-relaxation",
+    "rounding",
+    "ordered-ring"
+  ],
+  "leanRef": "qou:QOU.Optimization.RelaxedVertexRounding.crossVal_le_of_margin",
+  "text": "relaxed-vertex-rounding.md",
+  "provenance": "authored"
+}

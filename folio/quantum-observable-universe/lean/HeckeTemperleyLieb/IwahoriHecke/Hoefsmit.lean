@@ -234,4 +234,29 @@ theorem alphaCoefficient_zero_at_zero_diff (R : Type v) [Field R] (q : R) :
   unfold alphaCoefficient
   simp
 
+/-! ### Ring form of the cell-content coefficient
+
+`alphaCoefficient` divides by the field `qBracket`.  Over any commutative ring the same
+coefficient is `[c]_q · [2]_q⁻¹` with the ring quantum integer `qIntBalZ` and `Ring.inverse`;
+it is the coefficient one actually solves for when `[2]_q` is a unit.  Over a field with
+`q ≠ ±1` the two agree, since `qBracket_eq_canonical` identifies `qBracket` with `qIntBalZ`. -/
+
+/-- **The cell-content coefficient over a commutative ring**: `0` at content difference `0`,
+otherwise `[c]_q · [2]_q⁻¹` (`Ring.inverse`). -/
+noncomputable def alphaCoefficientOf {R : Type v} [CommRing R] (q : R) (contentDiff : ℤ) : R :=
+  if contentDiff = 0 then 0
+  else QOU.QInteger.qIntBalZ q contentDiff * Ring.inverse (QOU.QInteger.qIntBalZ q 2)
+
+/-- The ring coefficient vanishes at content difference `0`. -/
+theorem alphaCoefficientOf_zero {R : Type v} [CommRing R] (q : R) :
+    alphaCoefficientOf q 0 = 0 := by
+  simp [alphaCoefficientOf]
+
+/-- **Defining property.** When `[2]_q` is a unit, the ring coefficient times `[2]_q` is
+`[c]_q` for every non-zero content difference `c`. -/
+theorem alphaCoefficientOf_mul_qIntBalZ_two {R : Type v} [CommRing R] (q : R) {c : ℤ}
+    (hu : IsUnit (QOU.QInteger.qIntBalZ q 2)) (hc : c ≠ 0) :
+    alphaCoefficientOf q c * QOU.QInteger.qIntBalZ q 2 = QOU.QInteger.qIntBalZ q c := by
+  rw [alphaCoefficientOf, if_neg hc, mul_assoc, Ring.inverse_mul_cancel _ hu, mul_one]
+
 end QOU.IwahoriHecke.Hoefsmit

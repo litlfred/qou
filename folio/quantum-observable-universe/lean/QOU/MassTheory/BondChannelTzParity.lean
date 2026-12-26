@@ -154,7 +154,7 @@ theorem hq_eq_zero_iff {q : ℝ} (hq0 : 0 < q) : hq q = 0 ↔ q = 1 := by
   constructor
   · intro h
     have hne : q ≠ 0 := ne_of_gt hq0
-    have : q * q = 1 := by field_simp at h; linarith [h]
+    have : q * q = 1 := by linear_combination q * h + mul_inv_cancel₀ hne
     nlinarith
   · intro h; subst h; norm_num
 
@@ -371,8 +371,10 @@ theorem markovDefect_ne_zero {q : ℝ} (hq0 : 0 < q) : markovDefect q ≠ 0 := b
   have hq0' : q ≠ 0 := ne_of_gt hq0
   have key : markovDefect q = -((q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2) := by
     unfold markovDefect zD hq
-    field_simp
-    ring
+    simp only [div_eq_mul_inv, mul_inv, ← inv_pow, QStep.stepTwo]
+    have e1 := mul_inv_cancel₀ hq0'
+    have e2 := mul_inv_cancel₀ hne
+    linear_combination (q^2*(q ^ 2 + 1)⁻¹^2*(q^2 + 1)) * e1 + (q^4*(q ^ 2 + 1)⁻¹ - q^3*(q ^ 2 + 1)⁻¹*q⁻¹ + q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1) * e2
   rw [key]
   have hnum : (0:ℝ) < q ^ 4 + q ^ 2 + 1 := by positivity
   have : (0:ℝ) < (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by positivity
@@ -449,11 +451,15 @@ theorem bondOfTz_parity_ratio_eq {q : ℝ} (hq0 : 0 < q) (tz : ℝ) :
     linarith [this]
   rw [hodd, heven]
   have hev : zD q - hq q / 2 = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
-    unfold zD hq; field_simp; ring
+    unfold zD hq; simp only [div_eq_mul_inv, mul_inv, QStep.stepTwo]
+    have e1 := mul_inv_cancel₀ hqne
+    have e2 : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
+    linear_combination (-q*(q ^ 2 + 1)⁻¹*(q - 1)*(q + 1)/2) * e1 + ((q - q⁻¹)/2) * e2
   rw [hev]
   unfold parityRatioSlope hq
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, QStep.stepTwo]
+  have e1 := mul_inv_cancel₀ hqne
+  linear_combination (-tz*(q ^ 4 + 1)⁻¹*(q^2 + 1)) * e1
 
 /-- The slope is strictly positive for `q > 1`, and strictly below `1` for every
 `q` — so the ratio is bounded by `1` in magnitude on `|T_z| ≤ 1`, whatever `q` is. -/
@@ -513,7 +519,9 @@ theorem parityRatioSlope_at_one_and_cayley (q : ℝ) :
       (1 - parityRatioSlope q) * (q ^ 4 + 1) = 2 := by
   have h4 : (q ^ 4 + 1 : ℝ) ≠ 0 := by positivity
   refine ⟨by unfold parityRatioSlope; norm_num, ?_, ?_⟩
-  · unfold parityRatioSlope; field_simp; ring
-  · unfold parityRatioSlope; field_simp; ring
+  · unfold parityRatioSlope; simp only [div_eq_mul_inv]
+    linear_combination ((q - 1)*(q + 1)*(q^2 + 1)) * mul_inv_cancel₀ h4
+  · unfold parityRatioSlope; simp only [div_eq_mul_inv]
+    linear_combination (-(q - 1)*(q + 1)*(q^2 + 1)) * mul_inv_cancel₀ h4
 
 end QOU.MassTheory.BondChannelTzParity

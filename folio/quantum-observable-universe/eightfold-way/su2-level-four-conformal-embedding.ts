@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:su2-level-four-conformal-embedding",
   title: "Why level four: the conformal embedding into SU(3) at level one",
   lean: {
-    ref: "qou:QOU.EightfoldWay.FlavourLevelFourConformal.conformal_iff_level_one",
+    ref: "qou:QOU.EightfoldWay.FlavourLevelFourConformal.su2_level_four_conformal_embedding",
   },
   uses: ["prop:su2-level-four-local-modules"],
   cites: ["kirillov-ostrik2002"],

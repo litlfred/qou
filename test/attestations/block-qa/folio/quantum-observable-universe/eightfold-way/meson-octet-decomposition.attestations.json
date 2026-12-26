@@ -361,6 +361,22 @@
         },
         "reviewed_tree": "d16382d85a78c506e9c9c7f01c0b3e97b74e9c29",
         "evidence": "Same argument: idempotent splitting; SL(V) by elementary conjugations (special_stable_iff); SU(3) by rotations (special_unitary_irreducible); U_q(sl_n) by isolating one coordinate with E_iE_jE_iE_j and two ideals (meson_octet, stable_eq); rank by coordinates."
+      },
+      {
+        "field_hash": {
+          "md": "700429af61c8",
+          "ts": "3995b614a85d",
+          "lean": "bec2418cb297",
+          "lean_statement": "70fb29dda7c9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s1-independent-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "7940de33e3dedbef0f53e558242d0249ad0b4abb",
+        "evidence": "Independent review 2026-12-25. Change is the rename Y -> Y_s in the plane, the formula Y_s=(lambda1+lambda2)/3 and the table header; values unchanged. Lean meson_octet_decomposition untouched and still matches. Non-blocking: the block says the formulas of prop:a2-from-three-strands 'apply verbatim', but that block still writes Y, not Y_s."
       }
     ]
   }

@@ -56,6 +56,22 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "The Lean theorem only re-applies the 'unique' field of an assumed class MarkovTraceFamilyOneDim (the claim carried as a hypothesis); SchurWeylSetup and FibreFunctorMarkovTrace are typeclass stubs with no link to an aether, H_n(R,q) or the Wenzl closed form. The categorical claim (trace fixed by (C, A, tau), equal to the Wenzl closed form) is not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "d3163b89be04",
+          "ts": "b85e0993d886",
+          "lean": "ce845f744efb",
+          "lean_statement": "13a8ac04d857"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R12-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "581e57f930fd5c9eafcc591734cf476482fce5d8",
+        "evidence": "Narrowed conjecture is honest: it now asserts exactly the hypotheses of prop:wenzl-bridge-ribbon-trace for the aether (linear ribbon, End(1)=R, Hecke relation with eigenvalues q, -q^{-1}, scalar twist and dimension, ratio z_d = (q^2)^d/(q[d]_{q^2}), z_2 = q^3/(q^2+1) checked) and derives the rest from the two proved propositions. Still tracked: tracking [qou-11n7] (wenzl-bridge-applicability-qou.ts:7), bean qou-11n7 exists, status todo. lean.ref (wenzl_bridge_applicability_qou, not_checked) unchanged and is not claimed as a proof."
       }
     ],
     "milnor-amalgamated-flow": [
