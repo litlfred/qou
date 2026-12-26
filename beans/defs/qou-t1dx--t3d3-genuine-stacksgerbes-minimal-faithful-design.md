@@ -64,3 +64,12 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-26 11:3xZ claim (thread "Prove TL normal forms are a basis", coordinator relay)
 Claimed after qou-skn4 (branch claude/banded-gerbe-giraud-2026-12-26 adds Giraud neutrality over FibredGerbe). Measuring main first: remaining are effective descent of objects as a genuine stack and the Čech obstruction comparison.
+
+## 2026-12-26 progress (thread "Prove TL normal forms are a basis")
+- Branch `claude/torsor-gerbe-fibred-2026-12-26`, head c2f44a3736, file
+  `MathlibExt/FibredGerbe/Torsor.lean`, sorry-free (propext, Classical.choice, Quot.sound).
+- Torsors as sheaves on C/T with regular action; maps bijective on fibres; `torsors J 𝒩 : FibredGroupoid C`.
+- Proved: `torsors_locallyNonempty` (𝒩 a sheaf, fibres in universe w), `torsors_locallyConnected`,
+  `torsors_isPrestack` (morphisms glue).
+- OPEN: object descent (IsStack second half), then IsGerbe. Needs fibres in universe ≥ max u v w'.
+- Owner math-PR card: cmsg_011bkBLBMGfXd4kzKFRJBWKu6VZz1w3MQ37EsRCrmhWdiY (no PR yet).
