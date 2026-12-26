@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:27Z
-updated_at: 2026-12-26T13:15:20Z
+updated_at: 2026-12-26T13:53:17Z
 parent: qou-qm2d
 ---
 
@@ -16,3 +16,9 @@ Thread "Write paper blocks for the physics clusters". The topic now has 669 unco
 
 ## 2026-12-26T13:33Z — alpha cluster drafted
 Branch claude/nuclear-kg-backfill-alpha-2026-12-26: 8 results, 3 helper labels, and a fix to scripts/lean-decl-modules.py (names with a universe list), which removes 5 modules already in the paper from the backlog. PR waits for the owner card. Next cluster: nucleon and neutron modules.
+
+## 2026-12-26T14:10Z — neutron-proton split cluster drafted
+Branch claude/nuclear-kg-backfill-np-2026-12-26: 8 results in a new section of nuclear-interactions, 4 helper labels. PR waits for the owner card.
+- Left open: QOU.Nuclear.NucleonSplitSingleElement. Its linear-map theorem (the neutron is lighter) uses the label from before the 2026-12-05 ruling (up quark on K = q). Restate it for the down quark on K = q before it gets a block.
+- prop:colour-factor-nucleon-blind, item 3, still has K = q on the proton. The ruling of 2026-12-18 puts the down quark on K = q everywhere, so p and n should be exchanged there (the conclusion does not change).
+- Next: NucleonBlockBranching / NucleonBlockSpecht / NucleonSpectralVariety, then the neutron beta-cell modules (Neutron*).
