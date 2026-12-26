@@ -12,14 +12,11 @@ export default lemma({
     formalStatus: "proved",
   },
   uses: ["def:division-algorithm", "def:groebner-basis", "def:unital"],
+  tracking: ["qou-v62n", "qou-93to"],
+  provedIn: { cite: "madlenerreinert1993", locator: "§3 (reduction by unital Gröbner generators)" },
   cites: ["madlenerreinert1993"],
   proofs: ["prf:generator-choice"],
   authorNotes: [
-    {
-      kind: "status",
-      date: "2026-12-26",
-      body: "`provedIn` (madlenerreinert1993) removed: the lemma is proved here. The proof block now has a proof of this edition that follows the Lean step by step, over any commutative ring. The source's argument shows that $h$ itself has a representation with one top term; the division step needs this for $u \\cdot h \\cdot v$, which is what the new proof treats.",
-    },
     {
       kind: "status",
       date: "2026-12-22",
