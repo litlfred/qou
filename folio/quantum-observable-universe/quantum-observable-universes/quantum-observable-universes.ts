@@ -333,6 +333,8 @@ export default chapter({
         "qou-exists-axiom-4-proof",
         "quantum-volume-form",
         "quantum-volume-form-proof",
+        "q-weighted-determinant-block-sum",
+        "q-weighted-determinant-block-sum-proof",
         "quantum-observable-universe-exists",
         "quantum-observable-universe-exists-proof",
       ],
@@ -463,6 +465,8 @@ export default chapter({
       blocks: [
         "variational-equations-intro",
         "palatini-trace-reversal",
+        "macdowell-mansouri-decomposition",
+        "macdowell-mansouri-decomposition-proof",
         "variational-equations",
         "variational-equations-proof",
         "quadratic-action-pairings",

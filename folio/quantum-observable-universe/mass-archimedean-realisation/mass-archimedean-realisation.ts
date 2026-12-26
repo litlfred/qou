@@ -262,6 +262,8 @@ export default chapter({
         "lepton-equipartition",
         "koide-balance-not-rational",
         "koide-balance-not-rational-proof",
+        "koide-ordering-bound",
+        "koide-ordering-bound-proof",
         "lepton-mass-tower-canonical",
         "h3-character-sum-of-sigma-power",
         "h3-character-sum-of-sigma-power-proof",

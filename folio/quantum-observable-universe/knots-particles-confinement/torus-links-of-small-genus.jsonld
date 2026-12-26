@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-torus-links-of-small-genus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:torus-links-of-small-genus",
+  "kind": "proposition",
+  "title": "The torus links of genus below four, listed exactly",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-genus-four-unique"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-torus-links-of-small-genus"
+  ],
+  "tags": [
+    "torus-links",
+    "seifert-genus",
+    "classification"
+  ],
+  "leanRef": "qou:QOU.StandardModel.N12N18N32TorusLinkAndVermaClosureBridge.sub_bring_complete_exhaustive_census",
+  "text": "torus-links-of-small-genus.md",
+  "provenance": "authored"
+}

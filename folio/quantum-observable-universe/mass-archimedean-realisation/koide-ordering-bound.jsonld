@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-koide-ordering-bound",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:koide-ordering-bound",
+  "kind": "proposition",
+  "title": "In an increasing positive triple satisfying Koide's balance, the largest entry exceeds three and a half times the middle one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-koide-balance-not-rational"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-koide-ordering-bound"
+  ],
+  "tags": [
+    "koide",
+    "inequality",
+    "leptons"
+  ],
+  "leanRef": "qou:QOU.StandardModel.N18N26N5TraceExtensivityAndFGOrderingAttack.n5_koide_forces_tau_over_mu_gt_49_over_4",
+  "text": "koide-ordering-bound.md",
+  "provenance": "authored"
+}
