@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-27T22:16:00Z
-updated_at: 2026-12-22T17:22:39Z
+updated_at: 2026-12-26T12:20:00Z
 parent: qou-wxhi
 ---
 
@@ -43,3 +43,11 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
 Stays open. Missing: a value-reading origin of the slope Vol(4₁)/ħ_q² in the proton pin. The owner's card keeps q₀ until then.
+
+## 2026-12-26 muon-side result (thread "Explain the muon–proton 211 ppb gap", PRs #19809, #19821)
+Stays open: the residue reading does not settle the slope in the proton pin.
+- Muon arm: 1/ħ_q² follows from an additive mass on the two-letter vacuum ring, if the muon is freely dressed (#19809). Vol(4₁) with coefficient 1 follows if the undressed mass is the residue at q = 1 (#19821). Both are conditional; the premises are listed in docs/audits/2026-12-26-muon-volume-as-residue.md.
+- Not a value reading: this mass is a second, additive kind. def:mass-identity gives the muon word a ratio of at most 1 for q ≥ 1, so it cannot supply the volume.
+- Proton pin: the same slope would carry over only if the proton contains two copies of that dressed connector state. Nothing derives that, nor the factor F_Bor or the offset 12.
+Missing: a reason for the slope inside the proton law itself.
+- Follow-up on the proton side: PR #19856, docs/audits/2026-12-26-proton-slope-from-gluing.md. It reports that the pole carries over to the proton word, but the factor 2·F_Bor does not.
