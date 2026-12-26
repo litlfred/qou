@@ -14,7 +14,7 @@ Evaluating the dimensionless diffusivity ratio and simplicial kinetic invariants
 
 | Self-consistent $3\mathrm{D}$ $\Lambda_{\mathrm{FCC}}$ formulation ($0$ fitted parameters) | $2{,}542$-nuclide binding mean / median / weighted error | $1{,}009$ composite $Q_{\beta^-}$ exothermic count | $1{,}009$ composite $Q_{\beta^-}$ median / mean error |
 |---|---:|---:|---:|
-| Three-strand port-capped contact network (corpus Coulomb baseline) | $5.84\%$ / $5.41\%$ / $4.50\%$ | $455 / 1{,}009$ ($45.1\%$) | $121.6\%$ / $381.4\%$ |
+| Three-strand port-capped contact network (ball-Coulomb baseline, $c = q_0^2$) | $5.84\%$ / $5.41\%$ / $4.50\%$ | $455 / 1{,}009$ ($45.1\%$) | $121.6\%$ / $381.4\%$ |
 | Discrete site-by-site one-cell edge share + shell term | $2.71\%$ / $1.75\%$ / $2.09\%$ | $463 / 1{,}009$ ($45.9\%$) | $122.2\%$ / $376.8\%$ |
 | $O_h$ vertex-star one-cell + $a_{\mathrm{kin}}^{\mathrm{sphere}}(\bar\lambda_\pi)$ + Kramers pairing (no shell) | $3.34\%$ / $2.93\%$ / $2.51\%$ | $979 / 1{,}009$ ($97.0\%$) | $38.0\%$ / $231.0\%$ |
 | $O_h$ vertex-star one-cell + $a_{\mathrm{kin}}^{\mathrm{sphere}}(\bar\lambda_\pi)$ + Kramers pairing + shell term | $3.52\%$ / $2.86\%$ / $2.66\%$ | $975 / 1{,}009$ ($96.6\%$) | $41.2\%$ / $238.9\%$ |

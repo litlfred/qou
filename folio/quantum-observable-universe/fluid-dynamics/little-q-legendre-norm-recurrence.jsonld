@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-little-q-legendre-norm-recurrence",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:little-q-legendre-norm-recurrence",
+  "kind": "proposition",
+  "title": "Haar norms, recurrence and raising coupling of the little q-Legendre modes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-q-laplacian-eigenbasis",
+    "papers/quantum-observable-universe/blocks/prop-haar-energy-budget-q-laplacian"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-little-q-legendre-norm-recurrence"
+  ],
+  "cites": [
+    "references/koornwinder1990",
+    "references/gasper-rahman-2004"
+  ],
+  "tags": [
+    "little-q-legendre",
+    "haar-state",
+    "three-term-recurrence",
+    "quantum-su2"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.QLegendreNorm.H_eq_prod",
+  "text": "little-q-legendre-norm-recurrence.md",
+  "provenance": "authored"
+}
