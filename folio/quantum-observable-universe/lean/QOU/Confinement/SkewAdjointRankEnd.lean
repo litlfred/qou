@@ -3,6 +3,8 @@ import Mathlib.Algebra.Lie.SkewAdjoint
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.LinearAlgebra.Charpoly.BaseChange
+import Mathlib.RingTheory.MvPolynomial.Homogeneous
+import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import QOU.Confinement.CommutantDimension
 
 /-!
@@ -198,6 +200,76 @@ theorem exists_isRegular_eval_ne_zero {L : Type*} [LieRing L] [LieAlgebra K L]
     have := hcon x hreg
     rw [hx] at this
     rw [this, mul_zero]
+
+open Cardinal in
+/-- Over a field with at least `dim L + m` elements, a regular element can avoid the zero set of
+a nonzero homogeneous polynomial of degree `m` in the coordinates of a basis. -/
+theorem exists_isRegular_eval_ne_zero_of_card {L : Type*} [LieRing L] [LieAlgebra K L]
+    [Module.Finite K L] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Basis ι K L) (D : MvPolynomial ι K) (m : ℕ) (hDh : D.IsHomogeneous m) (hD : D ≠ 0)
+    (hK : ((finrank K L + m : ℕ) : Cardinal) ≤ #K) :
+    ∃ x : L, LieAlgebra.IsRegular K x ∧ MvPolynomial.eval (b.repr x) D ≠ 0 := by
+  let P := (LinearMap.polyCharpoly (LieAlgebra.ad K L).toLinearMap b).coeff (LieAlgebra.rank K L)
+  have hP : P ≠ 0 := LieAlgebra.polyCharpoly_coeff_rank_ne_zero K L b
+  have hPh : P.IsHomogeneous (finrank K L - LieAlgebra.rank K L) :=
+    LinearMap.polyCharpoly_coeff_isHomogeneous _ b _ _
+      (by have := LieAlgebra.rank_le_finrank K L; omega)
+  have hle : finrank K L - LieAlgebra.rank K L + m ≤ finrank K L + m := by omega
+  obtain ⟨c, hc⟩ : ∃ c : ι → K, MvPolynomial.eval c (P * D) ≠ 0 := by
+    by_contra hcon
+    push_neg at hcon
+    exact mul_ne_zero hP hD ((hPh.mul hDh).eq_zero_of_forall_eval_eq_zero_of_le_card hcon
+      ((Nat.cast_le.mpr hle).trans hK))
+  rw [map_mul] at hc
+  let x : L := b.equivFun.symm c
+  have hx : (b.repr x : ι → K) = c := by
+    funext i
+    rw [← Basis.equivFun_apply, LinearEquiv.apply_symm_apply]
+  refine ⟨x, ?_, by rw [hx]; exact right_ne_zero_of_mul hc⟩
+  rw [LieAlgebra.isRegular_iff_coeff_polyCharpoly_rank_ne_zero K b x, hx]
+  exact left_ne_zero_of_mul hc
+
+theorem finrank_le_sq_of_submodule (L : Submodule K (Module.End K V)) :
+    finrank K L ≤ finrank K V ^ 2 := by
+  have := Submodule.finrank_le L
+  rwa [Module.finrank_linearMap, ← sq] at this
+
+include hB in
+open Cardinal in
+/-- **Lower bound, finite fields.** As `finrank_le_two_mul_rank`, over any field with at least
+`(dim V)² + dim V` elements. -/
+theorem finrank_le_two_mul_rank_of_card {c : K} (hc : c * c = 1)
+    (hsym : ∀ x y, B y x = c * B x y) (h2 : (2 : K) ≠ 0)
+    (hK : ((finrank K V ^ 2 + finrank K V : ℕ) : Cardinal) ≤ #K)
+    (hunit : ∃ u ∈ skewAdjointLieSubalgebra B, IsUnit u) :
+    finrank K V ≤ 2 * LieAlgebra.rank K (skewAdjointLieSubalgebra B) := by
+  let L := skewAdjointLieSubalgebra B
+  let b := Module.Free.chooseBasis K L
+  let incl : L →ₗ[K] Module.End K V := L.toSubmodule.subtype
+  let D := (LinearMap.polyCharpoly incl b).coeff 0
+  have hDh : D.IsHomogeneous (finrank K V) :=
+    LinearMap.polyCharpoly_coeff_isHomogeneous _ b _ _ (zero_add _)
+  have hdet : ∀ y : L, MvPolynomial.eval (b.repr y) D = 0 →
+      ¬ IsUnit (y : Module.End K V) := by
+    intro y hy hu
+    rw [LinearMap.polyCharpoly_coeff_eval] at hy
+    have := (LinearMap.isUnit_iff_isUnit_det _).mp hu
+    rw [LinearMap.det_eq_sign_charpoly_coeff] at this
+    exact this.ne_zero (by rw [show (LinearMap.charpoly (y : Module.End K V)).coeff 0 = 0 from hy, mul_zero])
+  have hD : D ≠ 0 := by
+    obtain ⟨u, hu, huu⟩ := hunit
+    intro h
+    exact hdet ⟨u, hu⟩ (by rw [h, map_zero]) huu
+  have hL : finrank K L ≤ finrank K V ^ 2 := finrank_le_sq_of_submodule L.toSubmodule
+  have hLK : ((finrank K L + finrank K V : ℕ) : Cardinal) ≤ #K :=
+    (Nat.cast_le.mpr (by omega)).trans hK
+  obtain ⟨x, hreg, hx⟩ := exists_isRegular_eval_ne_zero_of_card b D _ hDh hD hLK
+  have hux : IsUnit (x : Module.End K V) := by
+    rw [LinearMap.polyCharpoly_coeff_eval] at hx
+    rw [LinearMap.isUnit_iff_isUnit_det, LinearMap.det_eq_sign_charpoly_coeff, isUnit_iff_ne_zero]
+    exact mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)) (by simpa [incl] using hx)
+  rw [← (LieAlgebra.isRegular_iff_finrank_engel_eq_rank K x).mp hreg]
+  exact finrank_le_two_mul_finrank_engel (hB := hB) hc hsym x hux h2
 
 include hB in
 /-- **Lower bound.** If the skew-adjoint Lie algebra of `B` contains an invertible element, then
