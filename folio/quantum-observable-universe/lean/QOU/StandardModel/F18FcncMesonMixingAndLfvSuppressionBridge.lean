@@ -13,7 +13,8 @@ import Mathlib.Tactic.Ring
 Pure Stage-`T2` constructive ring-first formalization (`0 sorry`, `0` custom axioms, `0 Matrix`,
 `0 [Field]`, `0 ℝ`/`ℂ`/`ℚ`, `0 Classical`, `0 by_contra`, `0 grind`, `0` global instances,
 `fake_retirements = 0`) uniting QOU's Pati–Salam `M_{4C}^{(7)}` vector leptoquark `X_mu`,
-heavy `(2,1)`-hook doublet `H_2` (`M_{H_2}^{(2)} ≈ 1.693 TeV`), seesaw `N_R` (`M_R^{(14)}`),
+heavy `(2,1)`-hook doublet `H_2` (`M_{H_2}^{(2)} ≈ 1.691 TeV`, a selected rung; a non-carrier
+Hecke `(2,1)`-hook state of `H_3(q)` in the ultraviolet threshold sector), seesaw `N_R` (`M_R^{(14)}`),
 and `B_K^{QOU}` / MFV flavor structure:
 
 1. **Theorem 1 (`f18_gim_tree_level_z_fcnc_exact_cancellation`)** (pure `[CommRing R]`):
@@ -287,7 +288,7 @@ theorem f18_neutral_meson_mixing_dms_dmd_and_epsk_bk_scaling
     rw [heps1, heps2]; exact mul_lt_mul_of_pos_left hBK12 hKeps
   exact ⟨hDM, hBR, hGold, heps⟩
 
-/-- **Theorem 5 (`H_2` (`1.693 TeV`) vs `M_{4C}` (`2.51e6 GeV`) 5-Rung Separation & MFV Alignment Obstruction):**
+/-- **Theorem 5 (`H_2` (`1.691 TeV`) vs `M_{4C}` (`2.51e6 GeV`) 5-Rung Separation & MFV Alignment Obstruction):**
 For `q > 1` with `4 q^2 < 5`, and `M_{4C} * s^5 = M_{H2}` (`0 < M_{4C}`):
 1. Strict 5-rung hierarchy: `4^5 * M_{H2} < M_{4C}` (`1024 * M_{H2} < M_{4C}`),
    `4^10 * M_{H2}^2 < M_{4C}^2`, and `4^20 * M_{H2}^4 < M_{4C}^4` (`> 10^{12}x` rate separation!);

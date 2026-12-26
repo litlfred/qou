@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T16:38:50.401286+00:00",
-  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+  "computedAt": "2026-12-26T21:21:30.603529+00:00",
+  "commitSha": "e473fce4dc16efd553f404362c147c32849fd32a",
   "assertions": [
     {
       "name": "sympy_exact_muonium_positronium_and_1s2s_all_identities",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 11,
   "computation": "muonium-positronium-hfs-and-hydrogen-1s2s-bridge",
   "scriptFile": "muonium_positronium_hfs_and_hydrogen_1s2s_probe.py",
-  "scriptHash": "1eb939ff8db9",
-  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+  "scriptHash": "5680bee4c3ad",
+  "scriptCommitSha": "d8a23feee6843de3958e1802b6040eb53ba1759a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -77,7 +77,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
