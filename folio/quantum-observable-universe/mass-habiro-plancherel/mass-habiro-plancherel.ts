@@ -451,6 +451,8 @@ export default chapter({
         "q-beta-c-k-recursion-from-habiro-q-difference-comparison",
         "q-beta-c-k-recursion-from-habiro-q-difference-interpretation",
         "hahn-exton-connection-prior-art",
+        "q-hankel-lattice-orthogonality-inversion",
+        "q-hankel-lattice-orthogonality-inversion-proof",
         "q-beta-radius-of-convergence-gate-proof",
         "q-beta-direction-sanity-gate-proof",
         "q-beta-c-k-leading-bias-correction-identity-comparison",

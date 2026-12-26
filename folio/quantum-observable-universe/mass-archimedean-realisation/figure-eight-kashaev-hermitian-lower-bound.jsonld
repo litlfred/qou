@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/cor-figure-eight-kashaev-hermitian-lower-bound",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:figure-eight-kashaev-hermitian-lower-bound",
+  "kind": "corollary",
+  "title": "The figure-eight Kashaev invariant is a sum of Hermitian squares and is at least $N^2 + (N-1)^2$ at every primitive root",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-kashaev-habiro-reading",
+    "papers/quantum-observable-universe/blocks/thm-volume-conjecture-figure-eight-borromean",
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-kashaev-asymptotic-constant"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-figure-eight-kashaev-hermitian-lower-bound"
+  ],
+  "cites": [
+    "references/kashaev1997"
+  ],
+  "tags": [
+    "kashaev",
+    "figure-eight",
+    "root-of-unity",
+    "hermitian-square",
+    "total-positivity"
+  ],
+  "leanRef": "qou:QOU.Core.KashaevHermitianCertificate.kashaev_complex_ge_sq_add_sq",
+  "text": "figure-eight-kashaev-hermitian-lower-bound.md",
+  "provenance": "authored"
+}
