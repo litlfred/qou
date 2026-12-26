@@ -130,3 +130,4 @@ Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/r
 - 2026-12-26 (proof-sketches thread): pass 24 claimed (--unaudited, after pass 23).
 - 2026-12-26 CORRECTION (proof-sketches thread): this bean has no entries for passes 22-47, which ran 2026-12-22/23 (records on main, pass 47 covered the 938-block population). My "pass 22/23" of 2026-12-26 are renumbered pass 48 (PR #19597, merged) and pass 49 (PR #19599); their blocks are new since pass 47 (--unaudited), no overlap. Population now 1,099. The "pass 24" claim above is pass 50.
 - 2026-12-26 pass 50 done (proof-sketches thread): 20 blocks added after pass 47 (--unaudited). Lean G19 W1 (P20 gm-formal-group-law rfl witness). Set aside: P09 strand count, P13 exists_perfect is a theorem. Open: P18 cup/cap 'duality maps' fail snake? PR #19600.
+- 2026-12-26 pass 51 claimed (proof-sketches thread). Renumber fix for 48/49 is PR #19601.
