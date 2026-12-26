@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-26T17:00:18Z
-updated_at: 2026-12-26T17:00:18Z
+updated_at: 2026-12-26T19:53:05Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +41,13 @@ Read against the TeX source of arXiv 2208.13692 (Proposition of Wiman in 2.3; Th
 Answers. (1) Yes, `g^3 - g` is the number of points. With weights counted it would hold for every surface and say nothing. (2) No, the last case of 3.4 asks only for an isomorphism `Aut X = S4`.
 
 GitHub issue 20093. 2026-12-26: all dependents compile. Commit 447f40a42e adds one sentence to a docstring after the reading (where the bound 120 is attained), as the reader asked; the statements are unchanged.
+
+## Another reading (2026-12-26, thread "Clear stalled milestone items, part 1")
+
+Read at 0d3b02c54d against `library/s40879-023-00706-0` (journal version). Reading only: nothing was compiled by the reader. **Signed**: `card_biholo_genus_four` with `exists_bring_surface` = Proposition 2.11; `transitive_weierstrass` = Theorem 3.4; `card_biholo_le` = Hurwitz's bound; `riemann_hurwitz_quotient`; `le_ncard_weierstrassSet` as a statement about function fields. The changed files contain no `sorry`, `axiom` or `native_decide`.
+
+`bring_fixed_points` (Proposition 4.1): I recomputed the six genera from the fixed points with Riemann-Hurwitz and the six quotients N/<pi> by hand. All agree with the Lean, so the 0 printed for (123)(45) is a misprint and the genus is 1.
+
+**One gap between the title and the Lean:** the bound 2g + 2 is stated for the points of a function field over an algebraically closed field of characteristic 0 (`weierstrassSet k F`), not for `{p : X.X | IsWeierstrass (genus X) p}` of a `CompactRiemannSurface`. The other bounds have such a version. The step is already inside the proof of `transitive_weierstrass` (`hset`), so it can be split off as a lemma and used twice.
+
+Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
