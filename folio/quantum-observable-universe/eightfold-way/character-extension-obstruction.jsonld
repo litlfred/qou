@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-character-extension-obstruction",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:character-extension-obstruction",
+  "kind": "remark",
+  "title": "The obstruction to extending a character is a well-defined class",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-obstruction-class-forces-complex-type"
+  ],
+  "tags": [
+    "eightfold-way",
+    "obstruction",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.Eightfold.not_extends_of_not_isPow",
+  "text": "character-extension-obstruction.md",
+  "provenance": "authored"
+}
