@@ -1,5 +1,5 @@
 import MathlibExt.SpinLabelsClassification
-import QOU.Transcendental.Representations.SU2Group.SpinRepIrreducible
+import QOU.Transcendental.Representations.SU2Group
 import QOU.Transcendental.Representations.SU2Group.ExistsIsoSpinRep
 
 /-!
@@ -42,7 +42,7 @@ theorem spin_labels (q : ℂˣ) (hq : ∀ n : ℕ, 0 < n → (q : ℂ) ^ n ≠ 1
           ∃ φ : (Fin (n + 1) → ℂ) ≃ₗ[ℂ] W,
             UqSl2Mod.QIntertwines (UqSl2Mod.V q n hε) ρ φ.toLinearMap) ∧
       (∀ (n : ℕ) (ε : ℂ) (hε : ε * ε = 1), (UqSl2Mod.V q n hε).IsSimple) := by
-  refine ⟨?_, fun _ p hp => spinRep_irreducible p hp, (UqSl2Mod.spin_labels ℂ q hq).2.2⟩
+  refine ⟨?_, fun _ p hp => isSU2.eq_bot_or_top p hp, (UqSl2Mod.spin_labels ℂ q hq).2.2⟩
   intro W _ _ _ _ π hπ hirr
   obtain ⟨n, ⟨T, hT⟩, hn⟩ := exists_iso_spinRep π hπ hirr
   exact ⟨n, ⟨by rw [← T.finrank_eq, Module.finrank_fin_fun], T, hT⟩, fun m hm => hn m hm.2⟩

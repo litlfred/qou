@@ -114,13 +114,16 @@ sys.path.insert(0, str(COMP / "substrate"))
 sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
 
+from decimal import Decimal, ROUND_HALF_EVEN  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 
 from hecke_characters import build_seminormal_matrices  # noqa: E402
 from nucleus_real_sdp import load_cost  # noqa: E402
 from q_parameter import q_at  # noqa: E402
-from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402
 
 try:
     from witness_base import WitnessBuilder  # noqa: E402
@@ -128,12 +131,15 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 40
-_Q = q_at(mp.mp.dps)
-LQ = float(mp.log(_Q))
 WORD = [3, 2, 1, 4, 3, 2, 5, 4, 3]      # block swap {0,1,2} <-> {3,4,5}
 R_QCD = 2
-R_NUC = AME_B_DEUTERON_MEV_VALIDATION / 0.066
+
+
+def _fmt_fixed(val, places: int) -> str:
+    """Format an mpf or numeric value to fixed decimal places (mpmath 1.3+ safe)."""
+    s = mp.nstr(mp.mpf(val), max(places + 25, 35))
+    q = Decimal(10) ** (-places)
+    return str(Decimal(s).quantize(q, rounding=ROUND_HALF_EVEN))
 
 
 def perm_of(word, n=6):
@@ -145,6 +151,14 @@ def perm_of(word, n=6):
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
+    _Q = q_at(mp.mp.dps)
+    LQ = float(mp.log(_Q))
+    R_NUC = AME_B_DEUTERON_MEV_VALIDATION / mp.mpf("0.066")
     assertions = []
     print("t7qv — lifting the (T,S) grading to three strands per nucleon")
 
@@ -234,14 +248,14 @@ def main() -> int:
     print(f"     {'target':<26s} {'needs':>9s} {'short by':>10s}")
     print(f"     {'QCD colour 3bar/6':<26s} {R_QCD:>9.4f} "
           f"{R_QCD / best:>9.4f}x")
-    print(f"     {'nuclear deuteron/1S0':<26s} {R_NUC:>9.4f} "
-          f"{R_NUC / best:>9.4f}x")
+    print(f"     {'nuclear deuteron/1S0':<26s} {_fmt_fixed(R_NUC, 4):>9s} "
+          f"{_fmt_fixed(R_NUC / best, 4):>9s}x")
     print(f"     the lift helps and does not close. Worth knowing WHICH it")
     print(f"     nearly reaches: the quark target, not the nuclear one.")
     ok = best < R_QCD < R_NUC
     assertions.append(("A5_three_halves_still_misses_both_targets", ok,
                        f"QCD 2 short by {R_QCD / best:.4f}x, nuclear "
-                       f"{R_NUC:.2f} short by {R_NUC / best:.2f}x"))
+                       f"{_fmt_fixed(R_NUC, 2)} short by {_fmt_fixed(R_NUC / best, 2)}x"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     # ── A6. the Pauli identification does not survive ──────────────────
@@ -339,8 +353,8 @@ def main() -> int:
         wb.add_data("targets",
                     {"QCD_colour_ratio": R_QCD,
                      "QCD_short_by": f"{R_QCD / best:.6f}",
-                     "nuclear_ratio": f"{R_NUC:.6f}",
-                     "nuclear_short_by": f"{R_NUC / best:.6f}"})
+                     "nuclear_ratio": _fmt_fixed(R_NUC, 6),
+                     "nuclear_short_by": _fmt_fixed(R_NUC / best, 6)})
         wb.add_data("parity_structure",
                     {"both_parities_at_q_pow": both,
                      "single_parity": [{"k": kk, "sign": s} for kk, s in pure]})

@@ -49,7 +49,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 from hoefsmit_mpfr import build_hoefsmit_mpfr  # noqa: E402
 from q_parameter import Q_MP, Q_50_DIGIT_STR  # noqa: E402
 from hecke_character_symbolic import standard_young_tableaux  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 
 def _matrix_max_abs(M, dim: int) -> "mp.mpf":
@@ -108,9 +108,8 @@ def main() -> int:
         # repeated here for self-containment).
         I = mp.eye(dim)
         s1 = sigmas[0]
-        hecke_resid = float(_matrix_max_abs(s1 * s1 - h * s1 - I, dim))
-        max_hecke_residue = max(max_hecke_residue,
-                                 mp.mpf(hecke_resid))
+        hecke_resid = _matrix_max_abs(s1 * s1 - h * s1 - I, dim)
+        max_hecke_residue = max(max_hecke_residue, hecke_resid)
 
         # Eigenvalue structure check.
         if dim == 1:
@@ -122,22 +121,20 @@ def main() -> int:
                 expected_eig = q
             else:  # (1,1,1)
                 expected_eig = -1 / q
-            eig_resid = float(mp.fabs(scalar - expected_eig))
-            eigenvalues_found = [float(scalar)]
+            eig_resid = mp.fabs(scalar - expected_eig)
+            eigenvalues_found = [scalar]
         else:
             # Standard block (2,1) — σ_1 has eigenvalues {+q, −q⁻¹}.
             e1, e2 = _eigenvalues_2x2(s1)
             # Pair them up to the expected set, allowing either order.
-            expected_set = {float(q), float(-1 / q)}
-            got_set = sorted([float(e1), float(e2)])
-            exp_sorted = sorted(expected_set)
+            got_set = sorted([e1, e2])
+            exp_sorted = sorted([q, -1 / q])
             eig_resid = max(
-                abs(got_set[0] - exp_sorted[0]),
-                abs(got_set[1] - exp_sorted[1]),
+                mp.fabs(got_set[0] - exp_sorted[0]),
+                mp.fabs(got_set[1] - exp_sorted[1]),
             )
             eigenvalues_found = got_set
-        max_eigenvalue_residue = max(max_eigenvalue_residue,
-                                       mp.mpf(eig_resid))
+        max_eigenvalue_residue = max(max_eigenvalue_residue, eig_resid)
 
         total_dim += dim
         sum_squared_dims += dim * dim
@@ -148,9 +145,9 @@ def main() -> int:
             "dim_V_lambda": dim,
             "dim_squared_contribution": dim * dim,
             "eigenvalue_description": eig_desc,
-            "eigenvalues_found": eigenvalues_found,
-            "eigenvalue_residue": eig_resid,
-            "hecke_quadratic_residue": hecke_resid,
+            "eigenvalues_found": [fmt(v) for v in eigenvalues_found],
+            "eigenvalue_residue": fmt(eig_resid),
+            "hecke_quadratic_residue": fmt(hecke_resid),
         })
 
     expected_dim_h3 = 6  # = |S_3| = 3!
@@ -174,10 +171,8 @@ def main() -> int:
         .add_parameter("sum_squared_dims", sum_squared_dims)
         .add_parameter("expected_dim_h3", expected_dim_h3)
         .add_parameter("dim_h3_matches", dim_h3_check)
-        .add_parameter("max_eigenvalue_residue",
-                       float(max_eigenvalue_residue))
-        .add_parameter("max_hecke_quadratic_residue",
-                       float(max_hecke_residue))
+        .add_parameter("max_eigenvalue_residue", fmt(max_eigenvalue_residue))
+        .add_parameter("max_hecke_quadratic_residue", fmt(max_hecke_residue))
         .add_data("per_block_structure", per_block)
         .add_assertion(
             name="dim_h3_equals_sum_of_squared_block_dims",
@@ -188,7 +183,7 @@ def main() -> int:
         )
         .add_assertion(
             name="eigenvalue_structure_per_block",
-            computed=max_eigenvalue_residue,
+            computed=fmt(max_eigenvalue_residue),
             expected=0.0, tolerance=1e-40,
             unit=(
                 "max over λ ∈ {(3), (2,1), (1^3)} of |σ_1 eigenvalues "
@@ -203,7 +198,7 @@ def main() -> int:
         )
         .add_assertion(
             name="hecke_quadratic_per_block",
-            computed=max_hecke_residue,
+            computed=fmt(max_hecke_residue),
             expected=0.0, tolerance=1e-40,
             unit="max over the 3 blocks of |σ² − hσ − 𝟙|_∞",
             source="Defining relation of H_3(q).",
@@ -216,14 +211,14 @@ def main() -> int:
     print(f"H_3(R, q) Wedderburn decomposition:")
     print(f"{'shape':<13} {'sector':<35} {'dim':<5} {'dim²':<6} {'eigenvalues':<35} {'eig_res':<10}")
     for p in per_block:
-        eig_str = (f"[{p['eigenvalues_found'][0]:.4f}, "
-                   f"{p['eigenvalues_found'][1]:.4f}]"
-                   if len(p['eigenvalues_found']) == 2
-                   else f"{p['eigenvalues_found'][0]:.4f}")
+        eigs_mp = [mp.mpf(v) for v in p['eigenvalues_found']]
+        eig_str = (f"[{mp.nstr(eigs_mp[0], 5)}, {mp.nstr(eigs_mp[1], 5)}]"
+                   if len(eigs_mp) == 2
+                   else f"{mp.nstr(eigs_mp[0], 5)}")
         print(f"  {p['shape']:<11} {p['physical_sector']:<35} "
               f"{p['dim_V_lambda']:<5} "
               f"{p['dim_squared_contribution']:<6} "
-              f"{eig_str:<35} {p['eigenvalue_residue']:.2e}")
+              f"{eig_str:<35} {mp.nstr(mp.mpf(p['eigenvalue_residue']), 3)}")
     print()
     print(f"  Σ dim²   = {sum_squared_dims}  (expected dim H_3 = "
           f"{expected_dim_h3}: {'✓' if dim_h3_check else '✗'})")

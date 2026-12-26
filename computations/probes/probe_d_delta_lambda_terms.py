@@ -247,7 +247,10 @@ def main() -> int:
             computed=bool(1e-6 < barconj_max < 1e-2), expected=True,
             source="χ^λ(β_D, q⁻¹) vs (−1)^L χ^{λ'}(β_D, q): residual ≈2.6e-4 "
                    "= colour-weighting / flavor-split symmetry breaking")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates deuteron delta_lambda term decomposition from proton-anchored chi-deuteron witnesses",
+    })
     print("\nwitness → probe-d-delta-lambda-terms.witness.json (audit-only)")
     return 0
 

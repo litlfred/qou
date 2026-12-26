@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-van-der-put-reversat-irreducible-q-difference-modules",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:van-der-put-reversat-irreducible-q-difference-modules",
+  "kind": "proof",
+  "title": "Proof: classification of irreducible $q$-difference modules over $K(\\!(z)\\!)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-van-der-put-reversat-irreducible-q-difference-modules"
+  ],
+  "text": "van-der-put-reversat-irreducible-q-difference-modules-proof.md",
+  "provenance": "authored"
+}

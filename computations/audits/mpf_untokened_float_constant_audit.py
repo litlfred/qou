@@ -76,9 +76,9 @@ sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
 
 import qou_substrate.constants as C  # noqa: E402
 from mpmath import mp, mpf  # noqa: E402
-from qou_substrate.precision import COMPUTE_DPS, fmt  # noqa: E402
+from qou_substrate.precision import COMPUTE_DPS, fmt, set_compute_dps  # noqa: E402
 
-mp.dps = COMPUTE_DPS
+set_compute_dps(COMPUTE_DPS)
 
 
 def _float_constants() -> set[str]:

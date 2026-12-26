@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:confinement-level-all-braids",
-  title: "All braids on $n$ strands have the same confinement level",
+  title: "All braids on $n$ strands lie in the same filtration levels",
   proofs: ["prf:confinement-level-all-braids"],
   lean: {
     ref: "qou:QOU.SchurWeyl.ConfinementLevelOfBraids.braid_mem_iff",
@@ -11,6 +11,7 @@ export default proposition({
   uses: ["def:confinement-level", "prop:confinement-level-exists"],
   tags: ["confinement", "filtration", "braid"],
   authorNotes: [
+    { kind: "status", date: "2026-12-24", body: "Reworded as the reason the confinement level is read from the trace: the statement about membership in J^\u2113 is unchanged (owner card 2026-12-24 01:31Z, \"Restate on block energies\", then \"Go ahead, merge on pass\"; bean qou-31mb)." },
     {
       kind: "status",
       date: "2026-12-23",

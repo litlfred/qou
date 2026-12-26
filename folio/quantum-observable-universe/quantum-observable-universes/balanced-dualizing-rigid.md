@@ -1,0 +1,1 @@
+Let $R$ be a commutative ring and $L = \bigoplus_{n \ge 0} L_n$ a graded $R$-algebra that is noetherian on the left, with $L_0 = R$ and every $L_n$ projective over $R$. Then every [balanced dualizing complex](#def:graded-dualizing-complexes) over $L$ is perfect over $R$ in each degree and rigid. In particular it is a rigid dualizing complex.

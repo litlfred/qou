@@ -107,7 +107,10 @@ def main() -> int:
         "source_module",
         "computations/codata_constants.py",
     )
-    w.save()
+    w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "records experimental CODATA particle masses (m_e, m_p, m_n) directly; no q0 evaluation",
+    })
 
     ok = e_in_window and p_in_window and n_in_window
     print(

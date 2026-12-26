@@ -83,6 +83,10 @@ def _block(tup: tuple) -> int:
 
 
 def main() -> int:
+    import mpmath as mp
+    from _precision import fmt, set_compute_dps
+    set_compute_dps()
+
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--max-A", type=int, default=7)
     args = ap.parse_args()
@@ -90,25 +94,37 @@ def main() -> int:
     rows = []
     print(f"{'A':>2} {'n':>3} {'p(n)':>5} {'Sigma|active|':>13} "
           f"{'maxblk':>7} {'LRcost':>14} {'n!(f64)':>11} {'speedup':>10}")
+    cur: dict[tuple, dict[tuple, int]] = {mu: {(mu,): 1} for mu in P3}
     for A in range(2, args.max_A + 1):
         n = 3 * A
         t0 = time.time()
-        ml = multi_lr(A)
+        lr = get_lr_table(3 * (A - 1), 3)
+        nxt: dict[tuple, dict[tuple, int]] = {}
+        for (xi, nu, lam), c in lr.items():
+            if c == 0 or xi not in cur or nu not in _DIM3:
+                continue
+            tgt = nxt.setdefault(lam, {})
+            for tup, m in cur[xi].items():
+                key = tup + (nu,)
+                tgt[key] = tgt.get(key, 0) + m * c
+        cur = nxt
+        ml = cur
         tot_active = sum(len(t) for t in ml.values())
         maxblk = max((_block(t) for tup in ml.values() for t in tup),
                      default=1)
         lrcost = sum(_block(t) ** 2 for tup in ml.values() for t in tup)
         fact = math.factorial(n)
+        speedup_mp = mp.mpf(fact) / mp.mpf(max(lrcost, 1))
         rows.append({
             "A": A, "n": n, "p_n": len(ml),
             "active_tuples_total": tot_active,
             "max_block_dim": maxblk,
             "lr_block_cost": lrcost,
             "f64_cost_n_factorial": str(fact),
-            "speedup_vs_f64": fact / max(lrcost, 1),
+            "speedup_vs_f64": fmt(speedup_mp),
         })
         print(f"{A:>2} {n:>3} {len(ml):>5} {tot_active:>13,} {maxblk:>7} "
-              f"{lrcost:>14,} {fact:>11.2e} {fact / max(lrcost, 1):>10.2e} "
+              f"{lrcost:>14,} {mp.nstr(mp.mpf(fact), 4):>11} {mp.nstr(speedup_mp, 4):>10} "
               f" [{time.time() - t0:.1f}s]")
 
     w = WitnessBuilder("active-set-lr-scaling-profile", engine="python")
@@ -128,8 +144,8 @@ def main() -> int:
     last = rows[-1]
     w.add_assertion(
         f"max_block_dim_eq_2_pow_A_at_A{last['A']}",
-        computed=float(last["max_block_dim"]),
-        expected=float(2 ** last["A"]),
+        computed=int(last["max_block_dim"]),
+        expected=int(2 ** last["A"]),
         tolerance=0,
         unit="block dim",
         source="multi_lr enumeration (this script)",

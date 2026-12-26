@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/su2-level-four-local-modules",
+    "path": "folio/quantum-observable-universe/eightfold-way/su2-level-four-local-modules"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1008239f465d",
+          "ts": "fc10b7b3dea7",
+          "lean": "62491d73c39e",
+          "lean_statement": "bc1af3aad958"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Lean S_sq_eq_C checks a hard-coded SU(3)_1 table; SU(2)_4 local modules and the fixed-point resolution are cited inputs stated as proved; FSS96 missing from cites.",
+        "notes": "Fresh independent referee read, 2026-12-25."
+      },
+      {
+        "field_hash": {
+          "md": "1008239f465d",
+          "ts": "fc10b7b3dea7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:06:51.017438Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Unchanged since the 2026-12-25 fail (last change 240ba75a278). lean.ref S_sq_eq_C (lean/QOU/EightfoldWay/FlavourLocalModuleSU3LevelOne.lean:139) and siblings prove identities of a hard-coded 3x3 table S(ω,r), T, fusion over a CommRing with ω²+ω+1=0, 3r²=1 (compiles; propext/Classical.choice/Quot.sound). Not proved anywhere in Lean or proof: that A=L0⊕L4 in SU(2)_4 has exactly three local modules 1,f+,f-, that L2 splits, and that S_ff=-r and the fixed-point formula (S_ff±x)/2 give this table — the proof md cites FSS 1996 for it, but FSS96 is not in cites[] and the statement presents it as proved. prf:su2-level-four-local-modules-proof.md is a list of Lean names, not an explanatory proof (req-narrative-proof-exposition). Hidden cited hypothesis -> standing rule case (2)."
+      }
+    ]
+  }
+}

@@ -146,7 +146,13 @@ theorem isKlein_or_quadratic [IsAlgClosed k] {x y : E} (hx : Transcendental k x)
     · rw [Set.pair_comm]; exact hg
   · -- `w = z / (x - 1)`, `s = 1 / (x - 1)`
     have e : (z / (x - 1)) ^ 7 = ((x - 1)⁻¹) ^ 2 + (x - 1)⁻¹ := by
-      rw [div_pow, hz]; field_simp; ring
+      rw [div_pow, hz]
+      simp only [div_eq_mul_inv, ← inv_pow]
+      have e := mul_inv_cancel₀ hx1
+      linear_combination ((x - 1)⁻¹ * (1 + (x - 1) * (x - 1)⁻¹ + ((x - 1) * (x - 1)⁻¹) ^ 2
+          + ((x - 1) * (x - 1)⁻¹) ^ 3 + ((x - 1) * (x - 1)⁻¹) ^ 4 + ((x - 1) * (x - 1)⁻¹) ^ 5)
+        + (x - 1)⁻¹ ^ 2 * (1 + (x - 1) * (x - 1)⁻¹ + ((x - 1) * (x - 1)⁻¹) ^ 2
+          + ((x - 1) * (x - 1)⁻¹) ^ 3 + ((x - 1) * (x - 1)⁻¹) ^ 4)) * e
     refine .inr ⟨z / (x - 1), (x - 1)⁻¹, -1, 1, ?_, ?_, ?_⟩
     · refine transcendental_of_pow (x := (x - 1)⁻¹) (fun h0 => hx ?_) (n := 7) (q := X ^ 2 + X) ?_
         (by rw [e]; simp)
@@ -166,7 +172,12 @@ theorem isKlein_or_quadratic [IsAlgClosed k] {x y : E} (hx : Transcendental k x)
         rwa [div_mul_cancel₀ _ hx1] at this
   · -- `w = z / x`, `s = 1 / x`
     have e : (z / x) ^ 7 = x⁻¹ - (x⁻¹) ^ 2 := by
-      rw [div_pow, hz]; field_simp
+      rw [div_pow, hz]
+      simp only [div_eq_mul_inv, ← inv_pow]
+      have e := mul_inv_cancel₀ hx0
+      linear_combination (x⁻¹ * (1 + x * x⁻¹ + (x * x⁻¹) ^ 2 + (x * x⁻¹) ^ 3 + (x * x⁻¹) ^ 4
+          + (x * x⁻¹) ^ 5) - x⁻¹ ^ 2 * (1 + x * x⁻¹ + (x * x⁻¹) ^ 2 + (x * x⁻¹) ^ 3
+          + (x * x⁻¹) ^ 4)) * e
     refine .inr ⟨z / x, x⁻¹, 1, -1, ?_, ?_, ?_⟩
     · refine transcendental_of_pow (x := x⁻¹) (fun h0 => hx (IsAlgebraic.inv_iff.1 h0)) (n := 7)
         (q := X - X ^ 2) ?_ (by rw [e]; simp)

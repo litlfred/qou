@@ -18,6 +18,6 @@ variable {z : ℂ}
 
 theorem sin_tetAngle₃_pos (hz : 0 < z.im) : 0 < Real.sin (tetAngle₃ z) := by
   rw [sin_tetAngle₃ hz]
-  exact div_pos hz (mul_pos (norm_pos_iff.mpr (ne_zero_of_im_pos hz))
-    (norm_pos_iff.mpr (one_sub_ne_zero hz)))
+  exact div_pos hz (mul_pos (norm_pos_iff.mpr (QOU.Core.PositiveImaginaryPart.ne_zero_of_map_pos Complex.imAddGroupHom hz))
+    (norm_pos_iff.mpr (QOU.Core.PositiveImaginaryPart.one_sub_ne_zero_of_map_pos Complex.imAddGroupHom Complex.one_im hz)))
 end QOU.Knot.IdealTet

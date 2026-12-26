@@ -1,30 +1,30 @@
 {
   "engine": "mpmath (chi_general_word)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-21T23:30:09.169322+00:00",
-  "commitSha": "005005c454ac11e2979de03ae089714f0b701a47",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T15:21:55.291800+00:00",
+  "commitSha": "a4ce00b57407df14a8d4646a676bac823a38e063",
   "assertions": [
     {
       "name": "cable_crossing_moves_letters",
-      "computed": "1.4935e-59",
+      "computed": "9.99750000000000000000000000000000000000000000000000000000000e-69",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-50"
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-50"
     },
     {
       "name": "relabelled_word_equals_W_in_every_character",
-      "computed": "2.1781e-60",
+      "computed": "9.96120000000000000000000000000000000000000000000000000000000e-70",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-50"
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-50"
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 140,
   "computation": "he4-order-conjugation",
   "scriptFile": "order_conjugation_probe.py",
-  "scriptHash": "cfd7bca5bc08",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "78d5be2adfe6",
+  "scriptCommitSha": "a4ce00b57407df14a8d4646a676bac823a38e063",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,14 +32,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "db052d35b0334597"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -54,67 +53,67 @@
         "k": 0,
         "g": 0,
         "image": 3,
-        "worst_chi_gap": "9.9568e-60"
+        "worst_chi_gap": "1.0142e-69"
       },
       {
         "k": 0,
         "g": 1,
         "image": 4,
-        "worst_chi_gap": "9.9568e-60"
+        "worst_chi_gap": "1.0142e-69"
       },
       {
         "k": 0,
         "g": 3,
         "image": 0,
-        "worst_chi_gap": "6.223e-60"
+        "worst_chi_gap": "1.0142e-69"
       },
       {
         "k": 0,
         "g": 4,
         "image": 1,
-        "worst_chi_gap": "1.2446e-59"
+        "worst_chi_gap": "1.0142e-69"
       },
       {
         "k": 0,
         "g": 7,
         "image": 7,
-        "worst_chi_gap": "1.4935e-59"
+        "worst_chi_gap": "9.9975e-69"
       },
       {
         "k": 1,
         "g": 3,
         "image": 6,
-        "worst_chi_gap": "9.9568e-60"
+        "worst_chi_gap": "9.9975e-69"
       },
       {
         "k": 1,
         "g": 4,
         "image": 7,
-        "worst_chi_gap": "1.4935e-59"
+        "worst_chi_gap": "1.0142e-69"
       },
       {
         "k": 1,
         "g": 6,
         "image": 3,
-        "worst_chi_gap": "9.9568e-60"
+        "worst_chi_gap": "1.0142e-69"
       },
       {
         "k": 1,
         "g": 7,
         "image": 4,
-        "worst_chi_gap": "9.9568e-60"
+        "worst_chi_gap": "1.0142e-69"
       },
       {
         "k": 1,
         "g": 0,
         "image": 0,
-        "worst_chi_gap": "9.9568e-60"
+        "worst_chi_gap": "1.0142e-69"
       },
       {
         "k": 1,
         "g": 1,
         "image": 1,
-        "worst_chi_gap": "9.9568e-60"
+        "worst_chi_gap": "9.8526e-69"
       }
     ],
     "atoms": [
@@ -124,8 +123,8 @@
         "swap_k": 0,
         "new_order": "npn",
         "tr_W": "0.02914404236097206535725421879186984406584",
-        "relabelled_vs_W_worst_chi_gap": "1.5558e-60",
-        "PWP_vs_W_worst_chi_gap": "9.3345e-61",
+        "relabelled_vs_W_worst_chi_gap": "9.9612e-70",
+        "PWP_vs_W_worst_chi_gap": "9.9612e-70",
         "naive_chain_new_order_tr": "0.03669685976296649046244552551212280986474",
         "naive_minus_W_tr": "0.007552817402"
       },
@@ -135,8 +134,8 @@
         "swap_k": 1,
         "new_order": "pnn",
         "tr_W": "0.02914404236097206535725421879186984406584",
-        "relabelled_vs_W_worst_chi_gap": "1.7113e-60",
-        "PWP_vs_W_worst_chi_gap": "9.7235e-61",
+        "relabelled_vs_W_worst_chi_gap": "9.9612e-70",
+        "PWP_vs_W_worst_chi_gap": "3.0563e-71",
         "naive_chain_new_order_tr": "0.02914404236097206535725421879186984406584",
         "naive_minus_W_tr": "0.0"
       },
@@ -146,8 +145,8 @@
         "swap_k": 0,
         "new_order": "ppn",
         "tr_W": "0.05859625365443638021895671545213025683088",
-        "relabelled_vs_W_worst_chi_gap": "1.2446e-60",
-        "PWP_vs_W_worst_chi_gap": "7.7788e-61",
+        "relabelled_vs_W_worst_chi_gap": "1.9922e-70",
+        "PWP_vs_W_worst_chi_gap": "9.9612e-71",
         "naive_chain_new_order_tr": "0.05859625365443638021895671545213025683088",
         "naive_minus_W_tr": "0.0"
       },
@@ -157,8 +156,8 @@
         "swap_k": 1,
         "new_order": "pnp",
         "tr_W": "0.05859625365443638021895671545213025683088",
-        "relabelled_vs_W_worst_chi_gap": "2.1781e-60",
-        "PWP_vs_W_worst_chi_gap": "9.3345e-61",
+        "relabelled_vs_W_worst_chi_gap": "1.0188e-70",
+        "PWP_vs_W_worst_chi_gap": "9.9612e-71",
         "naive_chain_new_order_tr": "0.0486060765797865105206697506620928519107",
         "naive_minus_W_tr": "-0.009990177075"
       }

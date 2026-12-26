@@ -17,7 +17,7 @@ reported. Controls:
   (2) for N <= 14, every conjugate is checked against galois-total-positivity.result.json
       (independent route: exact Habiro c_k).
 
-Arithmetic: mpmath at mp.dps = 60, no float. a and N - a give complex-conjugate
+Arithmetic: mpmath at 60 dps, no float. a and N - a give complex-conjugate
 values, so a <= N/2 suffices.
 
 Run: python3 -u computations/probes/weaving_kashaev_root_of_unity/galois_conjugate_state_sum_probe.py Nmin Nmax
@@ -42,7 +42,8 @@ import mpmath as mp
 
 import weaving_kashaev_probe as W
 
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 HERE = Path(__file__).resolve().parent
 
 

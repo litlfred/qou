@@ -10,7 +10,7 @@ export default proof({
     "thm:buchberger",
     "def:division-algorithm",
   ],
-  lean: { ref: "ugb:UGB.Adic.hAdicNormalEquiv", validation: "leanok" },
+  lean: { ref: "ugb:UGB.Adic.hAdic_groebner_basis_theorem", validation: "leanok" },
   authorNotes: [
     {
       kind: "note",

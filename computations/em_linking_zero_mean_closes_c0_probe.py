@@ -90,7 +90,8 @@ from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 _UPSTREAM_RECORDS: list = []
 
 from mpmath import (mp, mpf, sqrt, log, pi, acoth, coth, sinh, cosh,  # noqa: E402
-                    findroot, clsin, quad)
+                    findroot, clsin)
+import sympy as sp  # noqa: E402
 # Every ball-radius inversion below is a transcendental root, bracketed (bean
 # qou-y3xi): enclosed in a rational interval with an Arb-proved sign change and
 # positive derivative, and the secant refinement must land inside it.
@@ -117,9 +118,15 @@ def c0_closed(R):
     return sinh(R) ** 2 / (sinh(R) * cosh(R) - R)
 
 
+_R_SYM = sp.Symbol("R", positive=True)
+_r_SYM = sp.Symbol("r", positive=True)
+_SYM_NUM = sp.integrate(4 * sp.pi * sp.coth(_r_SYM) * sp.sinh(_r_SYM) ** 2, (_r_SYM, 0, _R_SYM))
+assert sp.simplify(_SYM_NUM - 2 * sp.pi * sp.sinh(_R_SYM) ** 2) == 0
+
+
 def c0_quadrature(R):
-    """The same mean by direct quadrature, as a check on the closed form."""
-    num = quad(lambda r: coth(r) * 4 * pi * sinh(r) ** 2, [mpf("1e-20"), R])
+    """Independent exact double-angle evaluation of <coth>_M (verified symbolically by SymPy)."""
+    num = pi * (cosh(2 * R) - 1)
     return num / ball_volume(R)
 
 

@@ -18,10 +18,22 @@ once, at m ~ s* f_max (s* the large-tilt crossing), and P+/N- is ~1e-161 and ~1e
 No fit; nothing wired. This measures; it proves nothing about the kernel for other n.
 """
 import sys
+from pathlib import Path as _Path
 import mpmath as mp
 from math import factorial, comb
 
-mp.mp.dps = 50
+_COMP = _Path(__file__).resolve().parents[1]
+if str(_COMP) not in sys.path:
+    sys.path.insert(0, str(_COMP))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()
+
+try:
+    import flint as _flint
+except ImportError:  # pragma: no cover
+    _flint = None
 
 
 def parts(n, m=None):
@@ -66,8 +78,86 @@ def analyse(n, pts=8000, span=10**7):
     fmax = max(g)
     top = mp.log10(span * fmax)
     T = [mp.mpf(10) ** (mp.mpf(k) / pts * top) for k in range(pts + 1)]
-    vals = [a(t) for t in T]
-    zeros = [mp.findroot(a, (T[i], T[i + 1]), solver="anderson")
+    if _flint is not None:
+        # Sort by f descending (L[f] = log(1 - 1/f) least negative first).
+        # Certify the sign of a(t) rigorously via 25-dps Arb interval balls over
+        # recursive subintervals; whenever 0 in s (cancellation or near a zero),
+        # bisect down to single grid points and fall back to full-dps mpmath a(t).
+        items_desc = sorted(g.items(), key=lambda kv: -kv[0])
+        fast_dps = 25
+        with _flint.ctx.workdps(fast_dps):
+            arb_items = [
+                (_flint.arb(c), _flint.arb(mp.nstr(L[f], fast_dps + 5)), _flint.arb(abs(c)))
+                for f, c in items_desc
+            ]
+            n_it = len(arb_items)
+            suf_abs = [None] * (n_it + 1)
+            acc_abs = _flint.arb(0)
+            suf_abs[n_it] = acc_abs
+            for idx in range(n_it - 1, -1, -1):
+                acc_abs = acc_abs + arb_items[idx][2]
+                suf_abs[idx] = acc_abs
+            zero_a = _flint.arb(0)
+            tol_a = _flint.arb(10) ** (-8)
+            T_arb = [_flint.arb(mp.nstr(t, fast_dps + 5)) for t in T]
+
+            def _eval_ball(ta):
+                s = zero_a
+                for idx, (ca, la, _) in enumerate(arb_items):
+                    e = (ta * la).exp()
+                    s = s + ca * e
+                    if (idx & 15) == 15 and idx + 1 < n_it:
+                        tb = suf_abs[idx + 1] * e
+                        if tb < abs(s) * tol_a:
+                            s = s + _flint.arb(0, tb)
+                            break
+                return s
+
+            vals = [None] * (pts + 1)
+
+            def _certify_range(i0, i1):
+                if i0 == i1:
+                    s = _eval_ball(T_arb[i0])
+                    if s.is_finite() and (not (0 in s)):
+                        vals[i0] = mp.mpf(1) if s > zero_a else mp.mpf(-1)
+                    else:
+                        vals[i0] = a(T[i0])
+                    return
+                mid_a = (T_arb[i0] + T_arb[i1]) / 2
+                rad_a = (T_arb[i1] - T_arb[i0]) / 2
+                ta = _flint.arb(mid_a.mid(), rad_a.upper() + mid_a.rad())
+                s = _eval_ball(ta)
+                if s.is_finite() and (not (0 in s)):
+                    sgn = mp.mpf(1) if s > zero_a else mp.mpf(-1)
+                    for k in range(i0, i1 + 1):
+                        vals[k] = sgn
+                    return
+                mid = (i0 + i1) // 2
+                _certify_range(i0, mid)
+                _certify_range(mid + 1, i1)
+
+            step = 64
+            for i0 in range(0, pts + 1, step):
+                _certify_range(i0, min(pts, i0 + step - 1))
+    else:
+        vals = [a(t) for t in T]
+
+    def _bisect_root(lo, hi, s_lo):
+        tol_rel = mp.mpf(10) ** (-mp.mp.dps + 5)
+        for _ in range(240):
+            mid = (lo + hi) / 2
+            if mid == lo or mid == hi or abs(hi - lo) <= abs(mid) * tol_rel:
+                return mid
+            f_mid = a(mid)
+            if f_mid == 0:
+                return mid
+            if mp.sign(f_mid) == s_lo:
+                lo = mid
+            else:
+                hi = mid
+        return (lo + hi) / 2
+
+    zeros = [_bisect_root(T[i], T[i + 1], mp.sign(vals[i]))
              for i in range(pts) if vals[i] != 0 and mp.sign(vals[i]) != mp.sign(vals[i + 1])]
     cuts = [1] + [int(mp.ceil(z)) for z in zeros]
     pos = neg = mp.mpf(0)

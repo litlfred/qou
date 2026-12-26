@@ -23,16 +23,16 @@ integral holomorphic off the reals) in the Garoufalidis–Zagier shape.
 
 The results, generic-first per §7c:
 
-* `abs_inv_lt_one_iff` / `not_mem_ball_and_inv_mem_ball` — for `q ≠ 0` in a
-  linear ordered field, `|q| < 1` and `|q⁻¹| < 1` are mutually exclusive. So no
+* `abs_inv_lt_one_iff` / `not_mem_ball_and_inv_mem_ball` — for a unit `q` of an
+  ordered commutative ring, `|q| < 1` and `|q⁻¹| < 1` are mutually exclusive. So no
   point of the open unit ball has its bar-partner in the ball.
 
 * `bar_pair_not_formable_of_subset_ball` — the statement as used: if a carrier's
-  domain `S` sits inside the open unit ball, then for every nonzero `q` at most
+  domain `S` sits inside the open unit ball, then for every unit `q` at most
   one of `q`, `q⁻¹` lies in `S`. The projections above are undefined throughout.
 
 * `bar_modulus_stable_iff_abs_eq_one` — **the positive half, and the reason the
-  Habiro ring is built where it is.** A nonzero point has `|q⁻¹| = |q|` if and
+  Habiro ring is built where it is.** A unit has `|q⁻¹| = |q|` if and
   only if `|q| = 1`. The bar involution's modulus-fixed locus is exactly the
   unit circle — precisely where the roots of unity live, precisely where
   `HabiroEvaluationTrichotomy.qPoch_eq_zero_of_pow_eq_one` says the evaluation
@@ -60,56 +60,55 @@ arguments in its domain by construction and is untouched. Nothing here bears on
 (H1) `c₃^even = −Vol(4₁)` one way or the other.
 -/
 
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 
 namespace QOU.QBeta.BarInvolutionDomainObstruction
 
 /-! ## The involution does not preserve the unit ball -/
 
-/-- For a nonzero `q` in a linear ordered field, `|q⁻¹| < 1 ↔ 1 < |q|`.
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-Generic per §7c: this is order-and-field content, no archimedean input beyond
-the ordering itself, so it is stated over `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`
-rather than `ℝ`. -/
-theorem abs_inv_lt_one_iff {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : q ≠ 0) :
-    |q⁻¹| < 1 ↔ 1 < |q| := by
-  have hpos : 0 < |q| := abs_pos.mpr hq
-  rw [abs_inv]
+/-- `|q| |q⁻¹| = 1` for a unit `q` of an ordered commutative ring. -/
+theorem abs_mul_abs_inv (q : Rˣ) : |(q : R)| * |(↑q⁻¹ : R)| = 1 := by
+  rw [← abs_mul, q.mul_inv, abs_one]
+
+theorem abs_unit_pos (q : Rˣ) : 0 < |(q : R)| := abs_pos.mpr q.ne_zero
+
+/-- For a unit `q` of an ordered commutative ring, `|q⁻¹| < 1 ↔ 1 < |q|`.
+
+Generic per §7c: only the ordering is used, no archimedean input and no division. -/
+theorem abs_inv_lt_one_iff (q : Rˣ) : |(↑q⁻¹ : R)| < 1 ↔ 1 < |(q : R)| := by
+  have h := abs_mul_abs_inv q
+  have hp := abs_unit_pos q
+  have hp' := abs_unit_pos q⁻¹
   constructor
-  · intro h
-    -- |q|⁻¹ < 1 with |q| > 0 gives 1 < |q|
-    have := (inv_lt_one_iff₀ (a := |q|)).mp h
-    rcases this with h0 | h1
-    · linarith
-    · exact h1
-  · intro h
-    exact inv_lt_one_of_one_lt₀ h
+  · intro h1
+    have := mul_lt_mul_of_pos_left h1 hp
+    linarith
+  · intro h1
+    have := mul_lt_mul_of_pos_right h1 hp'
+    linarith
 
-/-- **The obstruction, pointwise.** For `q ≠ 0`, the point and its bar-partner
+/-- **The obstruction, pointwise.** A unit and its bar-partner
 are never both in the open unit ball. -/
-theorem not_mem_ball_and_inv_mem_ball {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K}
-    (hq : q ≠ 0) : ¬ (|q| < 1 ∧ |q⁻¹| < 1) := by
+theorem not_mem_ball_and_inv_mem_ball (q : Rˣ) : ¬ (|(q : R)| < 1 ∧ |(↑q⁻¹ : R)| < 1) := by
   rintro ⟨h1, h2⟩
-  have : 1 < |q| := (abs_inv_lt_one_iff hq).mp h2
-  linarith
+  exact lt_asymm h1 ((abs_inv_lt_one_iff q).mp h2)
 
 /-- **The obstruction, as used.** If a carrier's domain `S` is contained in the
-open unit ball, then for every nonzero `q` at most one of `q`, `q⁻¹` lies in `S`.
+open unit ball, then for every unit `q` at most one of `q`, `q⁻¹` lies in `S`.
 
 Consequently `F(q) + F(q⁻¹)` — hence the bar-even and bar-odd projections — is
 not formable anywhere on `S`. Not divergent: undefined. -/
-theorem bar_pair_not_formable_of_subset_ball {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (S : Set K) (hS : ∀ x ∈ S, |x| < 1) {q : K} (hq : q ≠ 0) :
-    ¬ (q ∈ S ∧ q⁻¹ ∈ S) := by
+theorem bar_pair_not_formable_of_subset_ball (S : Set R) (hS : ∀ x ∈ S, |x| < 1) (q : Rˣ) :
+    ¬ ((q : R) ∈ S ∧ (↑q⁻¹ : R) ∈ S) := by
   rintro ⟨hqS, hiS⟩
-  exact not_mem_ball_and_inv_mem_ball hq ⟨hS q hqS, hS q⁻¹ hiS⟩
+  exact not_mem_ball_and_inv_mem_ball q ⟨hS _ hqS, hS _ hiS⟩
 
 /-! ## The positive half: the modulus-fixed locus is the unit circle -/
 
-/-- **A nonzero point is modulus-stable under the bar involution iff it lies on
+/-- **A unit is modulus-stable under the bar involution iff it lies on
 the unit circle.**
 
 This is the structural reason the Habiro ring is built at roots of unity and not
@@ -117,45 +116,32 @@ at an archimedean anchor: `|q| = 1` is exactly the locus where `q` and `q⁻¹`
 have the same modulus, so a domain can contain both. Pairs with
 `HabiroEvaluationTrichotomy.qPoch_eq_zero_of_pow_eq_one`, which says the
 evaluation exists there. -/
-theorem bar_modulus_stable_iff_abs_eq_one {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : q ≠ 0) : |q⁻¹| = |q| ↔ |q| = 1 := by
-  have hpos : 0 < |q| := abs_pos.mpr hq
-  rw [abs_inv]
+theorem bar_modulus_stable_iff_abs_eq_one (q : Rˣ) : |(↑q⁻¹ : R)| = |(q : R)| ↔ |(q : R)| = 1 := by
+  have h := abs_mul_abs_inv q
   constructor
-  · intro h
-    -- |q|⁻¹ = |q| with |q| > 0 forces |q|^2 = 1, hence |q| = 1 by positivity
-    have hne : |q| ≠ 0 := ne_of_gt hpos
-    have hsq : |q| * |q| = 1 := by
-      field_simp at h
-      linarith [h]
-    nlinarith [hpos, hsq]
-  · intro h
-    rw [h]
-    simp
+  · intro e
+    rw [e] at h
+    exact (mul_self_eq_one_iff.1 h).resolve_right fun h' => by linarith [abs_unit_pos q]
+  · intro e
+    rw [e, one_mul] at h
+    rw [h, e]
 
 /-! ## Instantiated at the substrate -/
 
-/-- **The substrate bar-pair straddles the unit circle.** For real `q > 1` the
+/-- **The substrate bar-pair straddles the unit circle.** For a unit `q > 1` the
 anchor is outside the closed unit ball and its bar-partner is strictly inside.
 
 So neither member sits on the modulus-fixed locus of
 `bar_modulus_stable_iff_abs_eq_one`, and by
 `not_mem_ball_and_inv_mem_ball` no ball-shaped domain holds both. -/
-theorem substrate_pair_straddles_unit_circle {q : ℝ} (hq : 1 < q) :
-    1 < |q| ∧ |q⁻¹| < 1 := by
-  have hq0 : q ≠ 0 := by linarith
-  have habs : |q| = q := abs_of_pos (by linarith)
-  refine ⟨by rw [habs]; exact hq, ?_⟩
-  exact (abs_inv_lt_one_iff hq0).mpr (by rw [habs]; exact hq)
+theorem substrate_pair_straddles_unit_circle {q : Rˣ} (hq : 1 < (q : R)) :
+    1 < |(q : R)| ∧ |(↑q⁻¹ : R)| < 1 := by
+  have h : 1 < |(q : R)| := hq.trans_le (le_abs_self _)
+  exact ⟨h, (abs_inv_lt_one_iff q).mpr h⟩
 
 /-- Neither member of a substrate bar-pair is modulus-stable. -/
-theorem substrate_pair_not_bar_stable {q : ℝ} (hq : 1 < q) :
-    |q⁻¹| ≠ |q| := by
-  have hq0 : q ≠ 0 := by linarith
-  intro h
-  have habs : |q| = q := abs_of_pos (by linarith)
-  have : |q| = 1 := (bar_modulus_stable_iff_abs_eq_one hq0).mp h
-  rw [habs] at this
-  linarith
+theorem substrate_pair_not_bar_stable {q : Rˣ} (hq : 1 < (q : R)) :
+    |(↑q⁻¹ : R)| ≠ |(q : R)| := fun h =>
+  (substrate_pair_straddles_unit_circle hq).1.ne' ((bar_modulus_stable_iff_abs_eq_one q).mp h)
 
 end QOU.QBeta.BarInvolutionDomainObstruction

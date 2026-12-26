@@ -794,6 +794,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "freedman1994" },
 
   // ── Birman 1974 ───────────────────────────────────────────────
+  { id: "bellingeri2004" },
   { id: "birman1974" },
 
   // ── Kassel 1995 ───────────────────────────────────────────────
@@ -1656,6 +1657,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "townsend1951" },
 
   { id: "saffman1992" },
+  { id: "temam1977" },
 
   { id: "crow1970" },
 
@@ -1768,6 +1770,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kashiwara1990-cmp2" },
 
   { id: "alizadeh-haeberly-overton-1997" },
+  { id: "bartl2012" },
   { id: "farkas1902" },
   { id: "kantorovich1939" },
   { id: "rattazzi-rychkov-tonni-vichi2008" },
@@ -2491,6 +2494,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Borodin–Okounkov–Olshanski 2000 (descent DPP / discrete Bessel kernel) ──
   { id: "borodin-okounkov-olshanski2000" },
+  { id: "borodin2007periodic-schur" },
   { id: "brundan2017" },
   { id: "tonini2014" },
   { id: "tonini2020" },
@@ -3008,6 +3012,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "antusch-drees-kersten-lindner-ratz2001" },
   { id: "weinberg1977-quark-masses" },
   { id: "gasser-leutwyler1982" },
+  { id: "weinberg1967-sum-rules" },
+  { id: "kawarabayashi-suzuki1966" },
+  { id: "riazuddin-fayyazuddin1966" },
+  { id: "golterman-peris2000" },
   { id: "kaplan-manohar1986" },
   { id: "dashen1969" },
 
@@ -3842,6 +3850,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "vanrietvelde-hohn-giroud-castro-ruiz2020" },
   { id: "toen-vaquie2009" },
   { id: "bigelow1999" },
+  { id: "magnus-peluso1969" },
   { id: "cooper-long1997" },
   // Electrical networks, Kramers/Bovier metastability, & reactance (collision open issues, 2026-12-01)
   { id: "doyle-snell1984" },
@@ -4278,6 +4287,10 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-18: alpha_s prior art (thread 'Attack the alpha_s conditional').
   { id: "gross-wilczek1973" },
   { id: "politzer1973" },
+  { id: "creutz1980" },
+  { id: "migdal1975" },
+  { id: "rusakov1990" },
+  { id: "fukuma-hosono-kawai1994" },
   { id: "jones1974" },
   { id: "gardi-grunberg-karliner1998" },
   { id: "vanritbergen-vermaseren-larin1997" },
@@ -4416,6 +4429,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "niu2009" },
   { id: "moller2015" },
   { id: "moller2016epj" },
+  // Owner uploads 2026-12-18, ingested 2026-12-25 (referenced entries).
+  { id: "bergeron2018" },
+  { id: "pain2011" },
+  { id: "kashcheyevs2011" },
+  { id: "heueyama2022" },
+  { id: "hertzog2026" },
   // 2026-12-11: Euler number of the tangent bundle = Euler characteristic (Cor. 11.12), cited by lem:unit-tangent-euler-number.
   { id: "milnor-stasheff1974" },
   // 2026-12-12: five entries on disk that ORDER did not list (main failed to load references.ts).
@@ -4477,6 +4496,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "lande1921" },
   { id: "dirac1928" },
   { id: "foldy-wouthuysen1950" },
+  { id: "aharonov-bohm1959" },
+  { id: "lawson-michelsohn1989" },
   // 2026-12-18: alpha_s conditional literature ingest (referenced entries under library/).
   { id: "deur-brodsky-deteramond2015-lfh" },
   { id: "connes-kreimer2001" },
@@ -4748,6 +4769,52 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "szigeti2007jordan" },
 
   { id: "du-parshall-scott1998" },
+  { id: "inoue-kabaya2010" },
+  { id: "majid-markl1996-glueing" },
+  { id: "lopatkin2026" },
+  { id: "kerler1993-braided-tensorcategories" },
+  { id: "hasse1930" },
+  { id: "sondow1994" },
+  { id: "calegari2005" },
+  { id: "beukers2008" },
+  { id: "kim-sarnak2003" },
+  { id: "ihara1990" },
+  { id: "belyi1979" },
+  { id: "enriquez2006" },
+  { id: "enriquez2007" },
+  { id: "wintner1935" },
+  { id: "ingham1942" },
+  { id: "odlyzko-te-riele1985" },
+  { id: "rubinstein-sarnak1994" },
+  { id: "sarnak2003" },
+  { id: "kowalski2008" },
+  { id: "takeuchi1977" },
+  { id: "clark-voight2019" },
+  { id: "horie-yamauchi2025" },
+  { id: "sarnak1987" },
+  { id: "lubotzky-phillips-sarnak1988" },
+  { id: "ihara1966" },
+  { id: "bass1992" },
+  { id: "abi-dune2020" },
+  { id: "abe-hyperk2018" },
+  { id: "tarasov2018-60ca" },
+  { id: "ringle2013-lebit" },
+  { id: "an-juno2016" },
+  { id: "flambaum2006-th229" },
+  { id: "fadeev2020-th229" },
+  { id: "tiedau2024-th229" },
+  { id: "zhang2024-th229" },
+  { id: "filzinger2023-yb-clock" },
+  { id: "abel2020-nedm" },
+  { id: "ayres2021-n2edm" },
+  { id: "takenaka2020-superk" },
+  { id: "mescia-smith2007" },
+  { id: "aker2022-katrin" },
+  { id: "adhikari2021-prex2" },
+  { id: "adhikari2022-crex" },
+  { id: "abbott2018-gw170817" },
+  { id: "sneden2008-rprocess" },
+  { id: "kimura2003" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

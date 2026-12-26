@@ -1,0 +1,389 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T13:47:47.593797+00:00",
+  "commitSha": "ccbb34265354fe22d5f872affb3e01a20b8b145e",
+  "assertions": [
+    {
+      "name": "sympy_exact_4_stage_t2_neutral_kernel_burau_and_sweedler_locks",
+      "computed": "4",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F18SMCompletenessAndNeutralKnotKernelBridge (exact SymPy Lambda(5), lattice, Burau, Sweedler checks)"
+    },
+    {
+      "name": "borromean_n26_vertex_cube_burau_defect_strictly_negative_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F18SMCompletenessAndNeutralKnotKernelBridge.borromean_n26_vertex_cube_outside_hecke_kernel"
+    },
+    {
+      "name": "f18_wilsonian_hbar_q_irrelevant_portal_ladder_strictly_decreasing",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F18SMCompletenessAndNeutralKnotKernelBridge.f18_wilsonian_irrelevant_portal_suppression_ladder"
+    },
+    {
+      "name": "sweedler_mh2_to_m4c_portal_step_d5_s10_and_d6_s20_exact_lock",
+      "computed": "1.360239756e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "F18SMCompletenessAndNeutralKnotKernelBridge.portal_cross_section_uv_scale_monotonicity"
+    },
+    {
+      "name": "direct_detection_portal_cross_sections_strictly_monotone_in_Lambda_and_D",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F18SMCompletenessAndNeutralKnotKernelBridge.portal_cross_section_uv_scale_monotonicity"
+    },
+    {
+      "name": "octahedral_hyperbolic_volume_cleared_mass_lock_2mChi_eq_k_mp",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F18SMCompletenessAndNeutralKnotKernelBridge.f18_branch_i_vs_branch_ii_ir_cutoff_dichotomy"
+    },
+    {
+      "name": "branch_ii_octahedral_knot_candidates_k1_to_k12_strictly_below_MH2_cutoff",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F18SMCompletenessAndNeutralKnotKernelBridge.f18_sm_completeness_conditional_capstone"
+    },
+    {
+      "name": "flint_vs_mpmath_cross_engine_rel_diff_below_1e_100",
+      "computed": "1.11890784868e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Dual-engine 115-dps FLINT arb vs 115-dps mpmath across Burau, Wilsonian, portals, and hyperbolic volumes"
+    },
+    {
+      "name": "max_flint_arb_rel_radius_below_1e_100",
+      "computed": "1.466875193e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "python-flint 115-dps rigorous ball radius across all certified observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 304,
+  "computation": "f18-sm-completeness-and-neutral-knot-kernel",
+  "scriptFile": "f18_sm_completeness_and_neutral_knot_kernel_probe.py",
+  "scriptHash": "2ab88c4557bd",
+  "scriptCommitSha": "ccbb34265354fe22d5f872affb3e01a20b8b145e",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f18_sm_completeness_and_neutral_knot_kernel_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f18_sm_completeness_and_neutral_knot_kernel_probe.py"
+  },
+  "parameters": {
+    "work_dps": 115,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.F18SMCompletenessAndNeutralKnotKernelBridge",
+    "honest_root_status": {
+      "F18": "WILSONIAN_PORTAL_SUPPRESSION_AND_EXTERIOR_KERNEL_PROVED_UV_COMPLETION_CONDITIONAL",
+      "qou_l3ai_conj_physics_sm_completeness": "OPEN_FAITHFULNESS_OF_B_n_TO_H_n_FOR_n_GE_4_AND_IR_PROJECTOR",
+      "qou_1xdg_branch_i_ir_complete": "CONSISTENT_IF_ALL_n_GE_4_NEUTRAL_KNOTS_GE_MH2_OR_KER_TRIVIAL",
+      "qou_otzi_branch_ii_ir_incomplete": "CONSISTENT_IF_STABLE_n_GE_4_NEUTRAL_KNOT_BELOW_MH2_WITH_D_GE_5_6_PORTAL",
+      "headline_summary": "On Lambda(5) = Lambda(W + V) (32 states), (0,0) (nu_R^c / vacuum 1) is the unique G_SM-singlet on Lambda^{even}(5), and general multi-strand neutrality requires (P, R) = (3m, 2m) (total net strands 5m; balanced-conjugate m=0 at even n=2(a+b)). On ker(B_n -> H_n(q)), 1D characters force zero writhe (ruling out n=2), reduced Burau proves N26 Borromean defect (V^3)_{22} - 1 = -(q_0^2-1)^2 q_0^2 = -0.066344 < 0 (ruling out V^3 on n=3), leaving n >= 4 (6, 10, 15 linking channels for n=4,5,6) as the exact Branch I vs Branch II frontier. F18's Wilsonian ratio hbar_q = 1 - q_0^{-1} = 0.09908 suppresses irrelevant D=5,6,8 portals exponentially; stepping from M_{H_2}^{(2)} (1.69 TeV) to M_{4C}^{(7)} (2.51e6 GeV) suppresses sigma_SI by s^{10} = 4.528e-7 (D=5) and s^{20} = 2.050e-13 (D=6). At 40 GeV with O(1) couplings, LZ 2024 (< 2.2e-48 cm^2) excludes both D=5/D=6 portals at M_{H_2} (~1e-40 cm^2) and D=5 at M_{4C} (1.79e-46 cm^2), whereas D=6 at M_{4C} (2.35e-53 cm^2) and D=5 at M_R^{(14)} (2.34e-55 cm^2) sit deep below LZ 2024 and the neutrino fog. Under Branch II, octahedral hyperbolic-volume scaling 2 m_chi = k m_p places the Planck 2018 asymmetric dark-to-baryon mass target m_chi = 5.033 GeV strictly in the 10 < k_eff = 10.73 < 12 window."
+    },
+    "sympy_exact_checks": {
+      "exterior5_32states_unique_even_00_odd_32": true,
+      "multistrand_gsm_neutral_lattice_5m_grid": true,
+      "h3_reduced_burau_hecke_braid_and_borromean_v3_defect": true,
+      "sweedler_d5_s10_and_d6_s20_portal_identities": true
+    },
+    "ker_gsm_neutral_knot_and_burau_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_q_wilsonian_a_over_xi": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "s0_sweedler_q0_sq_minus_1": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "borromean_n26_burau_v3_22_defect": "-0.06634398127918007417491503188129881970661521153464747037453238019644945259164883197308",
+      "pairwise_linking_channels_n4_n5_n6": {
+        "n4": 6,
+        "n5": 10,
+        "n6": 15
+      },
+      "exterior5_unique_even_gsm_singlet": [
+        0,
+        0
+      ],
+      "exterior5_unique_odd_gsm_singlet": [
+        3,
+        2
+      ]
+    },
+    "f18_wilsonian_and_direct_detection_portals_85dps": {
+      "mH_QOU_tree_GeV": "124.9033763139827671373811",
+      "M_H2_k2_GeV": "1690.981361870734895433579",
+      "M_4C_k7_GeV": "2513089.708114414203010260",
+      "M_R_k14_GeV": "69359320647.39324347764690",
+      "Lambda_15_N70_GeV": "298895010166.7459054120245",
+      "sweedler_MH2_to_M4C_D5_ratio_s10": "4.527533353903499184886194e-7",
+      "sweedler_MH2_to_M4C_D6_ratio_s20": "2.049855827070866799777742e-13",
+      "fN_qcd_trace_anomaly_gluonic_floor": "2/9",
+      "wilsonian_hbar_q_ladder": [
+        {
+          "operator_dimension_D": 4,
+          "exponent_D_minus_4": 0,
+          "hbar_q_pow_D_minus_4": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "operator_dimension_D": 5,
+          "exponent_D_minus_4": 1,
+          "hbar_q_pow_D_minus_4": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959"
+        },
+        {
+          "operator_dimension_D": 6,
+          "exponent_D_minus_4": 2,
+          "hbar_q_pow_D_minus_4": "0.009817186454275073810569057179564252889049284575397946170427499242360121525678616489173"
+        },
+        {
+          "operator_dimension_D": 7,
+          "exponent_D_minus_4": 3,
+          "hbar_q_pow_D_minus_4": "0.0009727036806160238728230378868681399473829242283741565195770891453969595544154269951350"
+        },
+        {
+          "operator_dimension_D": 8,
+          "exponent_D_minus_4": 4,
+          "hbar_q_pow_D_minus_4": "9.637714987800199589001308595080023972331501538157792793523028560862369950348801770801e-5"
+        }
+      ],
+      "direct_detection_portal_benchmarks": [
+        {
+          "benchmark_arm": "octahedral_k10_5mp_4p69GeV",
+          "m_chi_GeV": "4.691360447150000000000000",
+          "mu_chi_p_GeV": "0.7818934078583333333333333",
+          "uv_portal_ladder": [
+            {
+              "uv_scale_name": "M_H2_k2",
+              "sweedler_rung_k": 2,
+              "Lambda_GeV": "1690.981361870734895433579",
+              "sigma_SI_D5_Higgs_portal_cm2": "2.869602760218402557525228e-40",
+              "sigma_SI_D6_contact_portal_cm2": "8.340755630470401101708715e-41"
+            },
+            {
+              "uv_scale_name": "M_4C_k7",
+              "sweedler_rung_k": 7,
+              "Lambda_GeV": "2513089.708114414203010260",
+              "sigma_SI_D5_Higgs_portal_cm2": "1.299222220934236289838047e-46",
+              "sigma_SI_D6_contact_portal_cm2": "1.709734653129389310862445e-53"
+            },
+            {
+              "uv_scale_name": "M_R_k14",
+              "sweedler_rung_k": 14,
+              "Lambda_GeV": "69359320647.39324347764690",
+              "sigma_SI_D5_Higgs_portal_cm2": "1.705649383352782877657041e-55",
+              "sigma_SI_D6_contact_portal_cm2": "2.946736873815874390139228e-71"
+            },
+            {
+              "uv_scale_name": "Lambda_15_N70",
+              "sweedler_rung_k": 15,
+              "Lambda_GeV": "298895010166.7459054120245",
+              "sigma_SI_D5_Higgs_portal_cm2": "9.184639044815002636986521e-57",
+              "sigma_SI_D6_contact_portal_cm2": "8.544487544091819449618495e-74"
+            }
+          ]
+        },
+        {
+          "benchmark_arm": "lz_peak_benchmark_40GeV",
+          "m_chi_GeV": "40.00000000000000000000000",
+          "mu_chi_p_GeV": "0.9167676519227159585180223",
+          "uv_portal_ladder": [
+            {
+              "uv_scale_name": "M_H2_k2",
+              "sweedler_rung_k": 2,
+              "Lambda_GeV": "1690.981361870734895433579",
+              "sigma_SI_D5_Higgs_portal_cm2": "3.944983943098323771843429e-40",
+              "sigma_SI_D6_contact_portal_cm2": "1.146644667745174846310102e-40"
+            },
+            {
+              "uv_scale_name": "M_4C_k7",
+              "sweedler_rung_k": 7,
+              "Lambda_GeV": "2513089.708114414203010260",
+              "sigma_SI_D5_Higgs_portal_cm2": "1.786104638299140481239235e-46",
+              "sigma_SI_D6_contact_portal_cm2": "2.350456253757184647927905e-53"
+            },
+            {
+              "uv_scale_name": "M_R_k14",
+              "sweedler_rung_k": 14,
+              "Lambda_GeV": "69359320647.39324347764690",
+              "sigma_SI_D5_Higgs_portal_cm2": "2.344840032621855569104580e-55",
+              "sigma_SI_D6_contact_portal_cm2": "4.051023999870498413341388e-71"
+            },
+            {
+              "uv_scale_name": "Lambda_15_N70",
+              "sweedler_rung_k": 15,
+              "Lambda_GeV": "298895010166.7459054120245",
+              "sigma_SI_D5_Higgs_portal_cm2": "1.262657468038936335541467e-56",
+              "sigma_SI_D6_contact_portal_cm2": "1.174652695165388918218218e-73"
+            }
+          ]
+        }
+      ]
+    },
+    "hyperbolic_volumes_and_branch_ii_mass_ratio_85dps": {
+      "v_tet_gieseking_Cl2_pi_over_3": "1.014941606409653625021202554274520285941689307530299792017489106776597476258244022136",
+      "vol_4_1_figure_eight": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "V_oct_regular_ideal_octahedron_4G": "3.663862376708876060218414059729536443096597497126688537065992478487052079105019077917",
+      "V_Bor_borromean_proton_baseline_8G": "7.327724753417752120436828119459072886193194994253377074131984956974104158210038155835",
+      "m_p_CAL2_GeV": "0.9382720894300000000000000",
+      "octahedral_neutral_knot_mass_ladder": [
+        {
+          "k_ideal_octahedra": 1,
+          "V_chi_hyperbolic": "3.663862376708876060218414",
+          "mass_ratio_m_chi_over_m_p": "1/2",
+          "m_chi_GeV": "0.4691360447150000000000000",
+          "below_MH2_IR_cutoff": true
+        },
+        {
+          "k_ideal_octahedra": 2,
+          "V_chi_hyperbolic": "7.327724753417752120436828",
+          "mass_ratio_m_chi_over_m_p": "2/2",
+          "m_chi_GeV": "0.9382720894300000000000000",
+          "below_MH2_IR_cutoff": true
+        },
+        {
+          "k_ideal_octahedra": 3,
+          "V_chi_hyperbolic": "10.99158713012662818065524",
+          "mass_ratio_m_chi_over_m_p": "3/2",
+          "m_chi_GeV": "1.407408134145000000000000",
+          "below_MH2_IR_cutoff": true
+        },
+        {
+          "k_ideal_octahedra": 4,
+          "V_chi_hyperbolic": "14.65544950683550424087366",
+          "mass_ratio_m_chi_over_m_p": "4/2",
+          "m_chi_GeV": "1.876544178860000000000000",
+          "below_MH2_IR_cutoff": true
+        },
+        {
+          "k_ideal_octahedra": 5,
+          "V_chi_hyperbolic": "18.31931188354438030109207",
+          "mass_ratio_m_chi_over_m_p": "5/2",
+          "m_chi_GeV": "2.345680223575000000000000",
+          "below_MH2_IR_cutoff": true
+        },
+        {
+          "k_ideal_octahedra": 6,
+          "V_chi_hyperbolic": "21.98317426025325636131048",
+          "mass_ratio_m_chi_over_m_p": "6/2",
+          "m_chi_GeV": "2.814816268290000000000000",
+          "below_MH2_IR_cutoff": true
+        },
+        {
+          "k_ideal_octahedra": 8,
+          "V_chi_hyperbolic": "29.31089901367100848174731",
+          "mass_ratio_m_chi_over_m_p": "8/2",
+          "m_chi_GeV": "3.753088357720000000000000",
+          "below_MH2_IR_cutoff": true
+        },
+        {
+          "k_ideal_octahedra": 10,
+          "V_chi_hyperbolic": "36.63862376708876060218414",
+          "mass_ratio_m_chi_over_m_p": "10/2",
+          "m_chi_GeV": "4.691360447150000000000000",
+          "below_MH2_IR_cutoff": true
+        },
+        {
+          "k_ideal_octahedra": 11,
+          "V_chi_hyperbolic": "40.30248614379763666240255",
+          "mass_ratio_m_chi_over_m_p": "11/2",
+          "m_chi_GeV": "5.160496491865000000000000",
+          "below_MH2_IR_cutoff": true
+        },
+        {
+          "k_ideal_octahedra": 12,
+          "V_chi_hyperbolic": "43.96634852050651272262097",
+          "mass_ratio_m_chi_over_m_p": "12/2",
+          "m_chi_GeV": "5.629632536580000000000000",
+          "below_MH2_IR_cutoff": true
+        }
+      ],
+      "post_hoc_asymmetric_relic_comparison_only": {
+        "role": "post_hoc_comparison_only_not_asserted",
+        "planck2018_omega_c_over_omega_b": "5.36432722396",
+        "asymmetric_m_chi_target_GeV": "5.03319851281",
+        "effective_ideal_octahedra_k_eff": "10.7286544479",
+        "strictly_inside_10_to_12_bracket": true
+      }
+    },
+    "precision": {
+      "work_dps": 115,
+      "flint_dps": 115,
+      "output_dps": 85,
+      "step_d5_s10_err": "1.420002306e-116",
+      "step_d6_s20_err": "4.442627763e-116",
+      "max_octahedral_mass_lock_err": "0",
+      "max_flint_vs_mpmath_rel_diff": "1.11890784868e-112",
+      "max_arb_rel_radius": "1.466875193e-113"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Authoritative external experimental values isolated strictly for post-hoc comparison. Zero values below enter any QOU derivation, assertion, or parameter fit.",
+      "datasets": {
+        "planck2018_cosmology": {
+          "citation": "Planck Collaboration (2020), A&A 641, A6 (Planck 2018 VI: Cosmological parameters, TT,TE,EE+lowE+lensing)",
+          "omega_c_h2": "0.1200",
+          "omega_c_h2_unc": "0.0012",
+          "omega_b_h2": "0.02237",
+          "omega_b_h2_unc": "0.00015",
+          "omega_c_over_omega_b": "5.3643",
+          "omega_c_over_omega_b_unc": "0.0646"
+        },
+        "lz2024_direct_detection": {
+          "citation": "LZ Collaboration (2024), arXiv:2410.17036 (4.2 tonne-year WIMP-nucleon spin-independent search)",
+          "sigma_SI_min_90CL_cm2_at_40GeV": "2.2e-48",
+          "sigma_SI_90CL_cm2_at_10GeV": "1.0e-46",
+          "sigma_SI_90CL_cm2_at_100GeV": "3.8e-48",
+          "sigma_SI_90CL_cm2_at_1TeV": "3.2e-47",
+          "neutrino_fog_floor_cm2_approx": "1.0e-49"
+        },
+        "pdg2024_electroweak_and_sm": {
+          "citation": "Particle Data Group (2024), Phys. Rev. D 110, 030001 (Review of Particle Physics)",
+          "M_Z_GeV": "91.1876",
+          "m_H_GeV": "125.20",
+          "m_p_GeV": "0.93827208816",
+          "sm_massive_nu_operator_count": 27
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

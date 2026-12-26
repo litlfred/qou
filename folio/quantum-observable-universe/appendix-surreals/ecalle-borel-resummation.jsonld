@@ -14,8 +14,7 @@
   "kind": "definition",
   "title": "Écalle–Borel resummation: the Borel transform $\\mathcal{B}$ and its lateral and median sums",
   "cites": [
-    "references/ecalle1981",
-    "references/arxiv-2302.08363v2"
+    "references/ecalle1981"
   ],
   "tags": [
     "archimedean-bridge",

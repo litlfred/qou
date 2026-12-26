@@ -12,7 +12,7 @@
   ],
   "label": "rem:aether-parameter-interpolation",
   "kind": "remark",
-  "title": "The aether parameter as the interpolation field of the differential",
+  "title": "The aether deformation parameter as the interpolation field of the differential",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-aether-parameter-exists",
     "papers/quantum-observable-universe/blocks/def-aether-parameter"

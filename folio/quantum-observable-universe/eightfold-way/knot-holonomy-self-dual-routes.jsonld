@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-knot-holonomy-self-dual-routes",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:knot-holonomy-self-dual-routes",
+  "kind": "proposition",
+  "title": "Self-dual knot holonomies cannot supply a complex three-dimensional object",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2"
+  ],
+  "tags": [
+    "eightfold-way",
+    "holonomy",
+    "frobenius-schur",
+    "higher-teichmuller"
+  ],
+  "leanRef": "qou:QOU.Eightfold.SymSquareHolonomyIsRealType.realType_induced_fails_gate",
+  "text": "knot-holonomy-self-dual-routes.md",
+  "provenance": "authored"
+}

@@ -51,11 +51,11 @@ h_q = q - q_inv
 
 # CODATA-fit ρ_K values per atom (from atomic-mass-gb-nf.md table)
 RHO_K_CODATA = {
-    "proton":  (1, 1723.6),
-    "neutron": (1, 1991.6),
-    "D":       (2, 9453.0),
-    "T":       (3, 52828.5),
-    "³He":     (3, 26609.2),
+    "proton":  (1, "1723.6"),
+    "neutron": (1, "1991.6"),
+    "D":       (2, "9453.0"),
+    "T":       (3, "52828.5"),
+    "³He":     (3, "26609.2"),
 }
 
 

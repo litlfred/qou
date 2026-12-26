@@ -210,7 +210,7 @@ private theorem one_le_hookLength {lam : List ℕ} {i j : ℕ}
 regime. Numerator `[n]_q! > 0` (`qFactorial_pos`); the denominator is a product of
 `qBracket q h > 0` over genuine cells (`qBracket_pos`, hooks `≥ 1`). -/
 theorem qDim_pos {q : ℝ} (hq : 1 < q) (lam : List ℕ) : 0 < qDim q lam := by
-  unfold qDim
+  rw [qDim_eq_div]
   apply div_pos (qFactorial_pos hq _)
   apply foldl_mul_pos
   intro i _

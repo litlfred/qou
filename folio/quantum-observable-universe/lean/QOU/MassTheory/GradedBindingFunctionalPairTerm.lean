@@ -275,33 +275,34 @@ theorem smul_additive {S : Type*} [AddCommMonoid S] {A : Type*} [Monoid A]
 
 section Log
 
-variable {K : Type*} [Field K]
+/-! Over a commutative ring in which `2` is invertible; `/ 2` is `* ⅟2`. The field forms
+(with `/ 2`) follow in `LogField`. -/
 
-/-- The formal logarithm of a unital 2-jet, `log (1 + b h + c h²) = b h + (c − b²/2) h²`. -/
-def logJet (f : Jet2 K) : Jet2 K := ⟨0, f.c1, f.c2 - f.c1 ^ 2 / 2⟩
+variable {K : Type*} [CommRing K] [Invertible (2 : K)]
+
+/-- The formal logarithm of a unital 2-jet, `log (1 + b h + c h²) = b h + (c − b² ⅟2) h²`. -/
+def logJet (f : Jet2 K) : Jet2 K := ⟨0, f.c1, f.c2 - f.c1 ^ 2 * ⅟2⟩
 
 @[simp] theorem logJet_c0 (f : Jet2 K) : (logJet f).c0 = 0 := rfl
 @[simp] theorem logJet_c1 (f : Jet2 K) : (logJet f).c1 = f.c1 := rfl
-@[simp] theorem logJet_c2 (f : Jet2 K) : (logJet f).c2 = f.c2 - f.c1 ^ 2 / 2 := rfl
+@[simp] theorem logJet_c2 (f : Jet2 K) : (logJet f).c2 = f.c2 - f.c1 ^ 2 * ⅟2 := rfl
 
 theorem logJet_one : logJet (1 : Jet2 K) = 0 := by
   ext <;> simp
 
 /-- `log (f·g) = log f + log g` on unital jets: the cross term `b b'` produced by
 the product is cancelled exactly by `−(b + b')²/2`. -/
-theorem logJet_mul [NeZero (2 : K)] {f g : Jet2 K} (hf : f.IsUnital) (hg : g.IsUnital) :
+theorem logJet_mul {f g : Jet2 K} (hf : f.IsUnital) (hg : g.IsUnital) :
     logJet (f * g) = logJet f + logJet g := by
   unfold IsUnital at hf hg
   ext
   · simp
   · simp [hf, hg, add_comm]
   · simp only [logJet_c2, mul_c2, mul_c1, hf, hg, add_c2]
-    have h2 : (2 : K) ≠ 0 := NeZero.ne _
-    field_simp
-    ring
+    linear_combination (-(f.c1 * g.c1)) * invOf_mul_self (2 : K)
 
 /-- `log` of a product of unital jets is the sum of the logs. -/
-theorem logJet_prod [NeZero (2 : K)] (l : List (Jet2 K)) (h : ∀ f ∈ l, f.IsUnital) :
+theorem logJet_prod (l : List (Jet2 K)) (h : ∀ f ∈ l, f.IsUnital) :
     logJet l.prod = (l.map logJet).sum := by
   induction l with
   | nil => simpa using logJet_one
@@ -314,13 +315,12 @@ theorem logJet_prod [NeZero (2 : K)] (l : List (Jet2 K)) (h : ∀ f ∈ l, f.IsU
 /-- **The `h²` coefficient of `log ∏ fᵢ` is `Σᵢ (cᵢ − bᵢ²/2)`** — per-factor, no pair
 term. Compare `prod_c2`: the difference between the two is exactly `e₂(b)`, and the
 identity that removes it is `sq_sum_eq`. -/
-theorem logJet_c2_prod [NeZero (2 : K)] (l : List (Jet2 K)) (h : ∀ f ∈ l, f.IsUnital) :
-    (logJet l.prod).c2 = (l.map fun f => f.c2 - f.c1 ^ 2 / 2).sum := by
+theorem logJet_c2_prod (l : List (Jet2 K)) (h : ∀ f ∈ l, f.IsUnital) :
+    (logJet l.prod).c2 = (l.map fun f => f.c2 - f.c1 ^ 2 * ⅟2).sum := by
   rw [logJet_c2, prod_c2 l h, prod_c1 l h, sq_sum_eq]
-  have h2 : (2 : K) ≠ 0 := NeZero.ne _
   have hsum : ∀ (m : List (Jet2 K)),
-      (m.map fun f => f.c2 - f.c1 ^ 2 / 2).sum
-        = (m.map Jet2.c2).sum - ((m.map Jet2.c1).map fun b => b ^ 2).sum / 2 := by
+      (m.map fun f => f.c2 - f.c1 ^ 2 * ⅟2).sum
+        = (m.map Jet2.c2).sum - ((m.map Jet2.c1).map fun b => b ^ 2).sum * ⅟2 := by
     intro m
     induction m with
     | nil => simp
@@ -328,18 +328,17 @@ theorem logJet_c2_prod [NeZero (2 : K)] (l : List (Jet2 K)) (h : ∀ f ∈ l, f.
       simp only [List.map_cons, List.sum_cons, ih]
       ring
   rw [hsum]
-  field_simp
-  ring
+  linear_combination (-e2 (l.map Jet2.c1)) * invOf_mul_self (2 : K)
 
 /-- The census form: the type-two piece of `log` of the chain product is **linear**
 in `(n_pp, n_pn, n_nn)`, with no cross term — for `+log` (this statement) and,
 by `neg_c2`, for `−log`. -/
-theorem logJet_c2_census [NeZero (2 : K)] (npp npn nnn : ℕ) (fpp fpn fnn : Jet2 K)
+theorem logJet_c2_census (npp npn nnn : ℕ) (fpp fpn fnn : Jet2 K)
     (hpp : fpp.IsUnital) (hpn : fpn.IsUnital) (hnn : fnn.IsUnital) :
     (logJet (List.replicate npp fpp ++ List.replicate npn fpn
         ++ List.replicate nnn fnn).prod).c2
-      = (npp : K) * (fpp.c2 - fpp.c1 ^ 2 / 2) + (npn : K) * (fpn.c2 - fpn.c1 ^ 2 / 2)
-        + (nnn : K) * (fnn.c2 - fnn.c1 ^ 2 / 2) := by
+      = (npp : K) * (fpp.c2 - fpp.c1 ^ 2 * ⅟2) + (npn : K) * (fpn.c2 - fpn.c1 ^ 2 * ⅟2)
+        + (nnn : K) * (fnn.c2 - fnn.c1 ^ 2 * ⅟2) := by
   have hall : ∀ f ∈ List.replicate npp fpp ++ List.replicate npn fpn
       ++ List.replicate nnn fnn, f.IsUnital := by
     intro f hf
@@ -352,15 +351,48 @@ theorem logJet_c2_census [NeZero (2 : K)] (npp npn nnn : ℕ) (fpp fpn fnn : Jet
 
 /-- The same for `−log`: still linear in the counts. The sign convention the bean
 asks about changes the sign of every term and creates no cross term. -/
-theorem neg_logJet_c2_census [NeZero (2 : K)] (npp npn nnn : ℕ) (fpp fpn fnn : Jet2 K)
+theorem neg_logJet_c2_census (npp npn nnn : ℕ) (fpp fpn fnn : Jet2 K)
+    (hpp : fpp.IsUnital) (hpn : fpn.IsUnital) (hnn : fnn.IsUnital) :
+    (-logJet (List.replicate npp fpp ++ List.replicate npn fpn
+        ++ List.replicate nnn fnn).prod).c2
+      = -((npp : K) * (fpp.c2 - fpp.c1 ^ 2 * ⅟2) + (npn : K) * (fpn.c2 - fpn.c1 ^ 2 * ⅟2)
+        + (nnn : K) * (fnn.c2 - fnn.c1 ^ 2 * ⅟2)) := by
+  rw [neg_c2, logJet_c2_census npp npn nnn fpp fpn fnn hpp hpn hnn]
+
+end Log
+
+section LogField
+
+/-! The field forms, with `/ 2`. -/
+
+variable {K : Type*} [Field K] [Invertible (2 : K)]
+
+theorem logJet_c2_div (f : Jet2 K) : (logJet f).c2 = f.c2 - f.c1 ^ 2 / 2 := by
+  rw [logJet_c2, invOf_eq_inv, div_eq_mul_inv]
+
+theorem logJet_c2_prod_div (l : List (Jet2 K)) (h : ∀ f ∈ l, f.IsUnital) :
+    (logJet l.prod).c2 = (l.map fun f => f.c2 - f.c1 ^ 2 / 2).sum := by
+  simpa only [invOf_eq_inv, div_eq_mul_inv] using logJet_c2_prod l h
+
+theorem logJet_c2_census_div (npp npn nnn : ℕ) (fpp fpn fnn : Jet2 K)
+    (hpp : fpp.IsUnital) (hpn : fpn.IsUnital) (hnn : fnn.IsUnital) :
+    (logJet (List.replicate npp fpp ++ List.replicate npn fpn
+        ++ List.replicate nnn fnn).prod).c2
+      = (npp : K) * (fpp.c2 - fpp.c1 ^ 2 / 2) + (npn : K) * (fpn.c2 - fpn.c1 ^ 2 / 2)
+        + (nnn : K) * (fnn.c2 - fnn.c1 ^ 2 / 2) := by
+  simpa only [invOf_eq_inv, div_eq_mul_inv] using
+    logJet_c2_census npp npn nnn fpp fpn fnn hpp hpn hnn
+
+theorem neg_logJet_c2_census_div (npp npn nnn : ℕ) (fpp fpn fnn : Jet2 K)
     (hpp : fpp.IsUnital) (hpn : fpn.IsUnital) (hnn : fnn.IsUnital) :
     (-logJet (List.replicate npp fpp ++ List.replicate npn fpn
         ++ List.replicate nnn fnn).prod).c2
       = -((npp : K) * (fpp.c2 - fpp.c1 ^ 2 / 2) + (npn : K) * (fpn.c2 - fpn.c1 ^ 2 / 2)
         + (nnn : K) * (fnn.c2 - fnn.c1 ^ 2 / 2)) := by
-  rw [neg_c2, logJet_c2_census npp npn nnn fpp fpn fnn hpp hpn hnn]
+  simpa only [invOf_eq_inv, div_eq_mul_inv] using
+    neg_logJet_c2_census npp npn nnn fpp fpn fnn hpp hpn hnn
 
-end Log
+end LogField
 
 /-! ## 5. Pure order-4 (`γγ` `V³`) bond jets: vanishing lower orders and `O(h⁴)` additivity
 

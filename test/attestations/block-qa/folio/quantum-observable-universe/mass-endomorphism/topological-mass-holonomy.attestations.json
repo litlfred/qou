@@ -206,6 +206,21 @@
         "reviewed_at": "2026-12-09T23:26:57.551Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.LiftingDescent.tm_descended_is_holonomy (QOU/LiftingDescent/tm_descended_is_holonomy.lean:121, sorry-free): derives MI(tau_hat alpha, Sigma) = hol from premises (a)-(d), locality, and blow-up centres off Sigma_0."
+      },
+      {
+        "field_hash": {
+          "md": "d7b465f6ef83",
+          "ts": "3e0de3ca9d3a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:14:12.208524Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Stale cause dab7d2a6cc4 rewrote premise (d) as 'connection-curvature pair (vanishing fake curvature) for (G,G,Ad,id), so that nonabelian Stokes applies'. Lean lean/QOU/LiftingDescent/tm_descended_is_holonomy.lean tm_descended_is_holonomy (compiles; axioms propext, Quot.sound) does not take that premise: its hd is Stokes' conclusion 'MI α Sig0 = hol' for the integrand α itself. The md's (d) only yields MI∫_{Σ0}(curvature) = Hol; the step to MI∫_{Σ0} α needs α|Σ0 to be the curvature 2-form of ∇_A, which neither the statement nor the proof md states (proof md, final paragraph, silently identifies them). Two more Lean hypotheses are not in the statement: hloc (MI depends only on the integrand's values on the surface) and hcentre (each centre c_i lies off Σ0; the proof md asserts it as fact). Hidden hypotheses -> standing rule case (2)."
       }
     ],
     "proof-rater-strategy-clarity": [

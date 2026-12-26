@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The weak-current loop is a unit change, not a new strong count
@@ -43,14 +44,16 @@ def loopOnOne (w : R) : R := (w + 2) / 3
 theorem loop_unnormalised_eq_unit_times_state (w t : R) (hw : w + 2 ≠ 0) :
     loopUnnorm w t = loopOnOne w * loopState w t := by
   unfold loopUnnorm loopOnOne loopState
-  field_simp
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-3⁻¹*(w + t - 1)) * (mul_inv_cancel₀ hw)
 
 /-- The unnormalised reading is unital only if `tr J = 3`, i.e. `w = 1`. -/
 theorem loopOnOne_eq_one_iff (w : R) (h3 : (3 : R) ≠ 0) : loopOnOne w = 1 ↔ w = 1 := by
   unfold loopOnOne
   constructor
   · intro h
-    have : w + 2 = 3 := by field_simp at h; exact h
+    have : w + 2 = 3 := by rwa [div_eq_one_iff_eq h3] at h
     rw [eq_sub_of_add_eq this]; norm_num
   · intro h; subst h; norm_num; exact div_self h3
 
@@ -59,7 +62,8 @@ value `t/3`, and the factor is the non-unitality `tr J / 3 = 2`. -/
 theorem loop_classical_ratio (h3 : (3 : R) ≠ 0) :
     loopUnnorm (4 : R) 3 = 2 * ((3 : R) / 3) ∧ loopOnOne (4 : R) = 2 := by
   unfold loopUnnorm loopOnOne
-  constructor <;> (field_simp; ring)
+  constructor <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first | ring1 | linear_combination (2) * mul_inv_cancel₀ h3
 
 end Field
 

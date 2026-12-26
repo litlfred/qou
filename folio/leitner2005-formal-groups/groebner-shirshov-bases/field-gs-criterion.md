@@ -1,3 +1,5 @@
 We also have the following (\cite{li2002} 2.4 Prop. 4.2).
 
 **Proposition 3.1.6.** Let $k$ be a field. Let $A$ be a $k$-algebra with an admissible system $(\mathcal{B}, <)$. Let $I$ be a two sided ideal in $A$. If $G\subseteq I$ satisfies $(\mathrm{LM}(g) \mid g\in G) = (\mathrm{LM}(f) \mid f\in I)$ then $G$ is a Gröbner–Shirshov basis for $I$.
+
+**Over a commutative ring (this edition).** Let $k$ be any commutative ring, let $I$ be a two-sided ideal of $A$, and let $G\subseteq I$ be unital (3.1.1.8). If for every $0\ne f\in I$ the monomial $\mathrm{LM}(f)$ is divisible by $\mathrm{LM}(g)$ for some $g\in G$, that is, $\mathrm{LM}(f) = \mathrm{LM}(u\cdot\mathrm{LM}(g)\cdot v)$ with $u, v\in\mathcal{B}$, then $G$ generates $I$ and is a Gröbner–Shirshov basis for $I$. The converse holds when no product of basis monomials vanishes, as in the free algebra $TX$. Over a field a set $G$ with $0\notin G$ is always unital, and the proposition is this statement with the equality of the two ideals read as divisibility.

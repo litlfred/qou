@@ -18,7 +18,17 @@ denominators are cleared, so no division is needed. Proved here:
 * the rational bracket `2/5 < t < 9/20` (as `2 < 5t`, `20t < 9`);
 * `Im z < Re z`, as `t·s < t² − 2t + 2`;
 * `Re y₁ < Im y₁`, as `2 − t < s`;
-* `13/10 < Im y₁ < 33/25`, as `13 < 5s` and `25s < 66`.
+* `13/10 < Im y₁ < 33/25`, as `13 < 5s` and `25s < 66`;
+* with `x = t² − 2t + 2` and `y = t·s`, so `2z = x + y·i`: `0 < x`, `0 < y`, `y < x`,
+  `x² < 3y²` (the argument of `z` lies between `π/6` and `π/4`) and `3x < 4`
+  (that is `Re z < 2/3`, which rests on `3/7 < t`).
+
+Over any commutative ring, with no order:
+
+* `z³ = z − 1` for `z = 1 − y₁⁻¹`, and `z⁹ = −3z² + 4z − 2`;
+* with a formal `i`, `i² = −1`: `y₁` times `t(2 − t − s·i)/2` is `1` (`shape_mul_inv`), and
+  `4z⁹ = (−3(x² − y²) + 8x − 8) + y(8 − 6x)·i` (`four_mul_pow_nine`), so the sign of
+  `Im z⁹` is the sign of `4 − 3x`.
 
 Extracted from `QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower` and
 `...FiveTwoShapeBounds`, where `fiveTwoShape` is built with `Real.sqrt`. The one bridge
@@ -29,6 +39,39 @@ No `sorry`, no axiom, no empirical input.
 -/
 
 namespace QOU.Core.FiveTwoShapeRoot
+
+section Ring
+
+variable {A : Type*} [CommRing A]
+
+/-- `z³ = z − 1` for `z = 1 − y⁻¹`, where `y³ − 2y² + 3y − 1 = 0`. The inverse is stated as
+`y (1 − z) = 1`; the claim is the cubic of `y` times `(1 − z)³`. -/
+theorem landen_cubic {y z : A} (hyz : y * (1 - z) = 1)
+    (hy : y ^ 3 - 2 * y ^ 2 + 3 * y - 1 = 0) : z ^ 3 - z + 1 = 0 := by
+  have h2 : y ^ 2 * (1 - z) ^ 2 = 1 := by rw [← mul_pow, hyz, one_pow]
+  have h3 : y ^ 3 * (1 - z) ^ 3 = 1 := by rw [← mul_pow, hyz, one_pow]
+  linear_combination (1 - z) ^ 3 * hy - h3 + 2 * (1 - z) * h2 - 3 * (1 - z) ^ 2 * hyz
+
+/-- `z⁹ = −3z² + 4z − 2` when `z³ = z − 1`: cube the relation and reduce once more. -/
+theorem pow_nine {z : A} (h : z ^ 3 - z + 1 = 0) : z ^ 9 = -3 * z ^ 2 + 4 * z - 2 := by
+  linear_combination (z ^ 6 + z ^ 4 - z ^ 3 + z ^ 2 - 2 * z + 2) * h
+
+/-- The inverse of the shape, denominators cleared. If `2y = (2 − t) + s·i` and
+`2w = t((2 − t) − s·i)` with `i² = −1`, `s² = 3t² − 4t + 8` and `t` a root of the cubic, then
+`4(y w) = 4`: the product is `t((2 − t)² + s²) = 4(t³ − 2t² + 3t)`. -/
+theorem shape_mul_inv {i t s y w : A} (hi : i ^ 2 = -1)
+    (ht : t ^ 3 - 2 * t ^ 2 + 3 * t - 1 = 0) (hs : s ^ 2 = 3 * t ^ 2 - 4 * t + 8)
+    (hy : 2 * y = (2 - t) + s * i) (hw : 2 * w = t * ((2 - t) - s * i)) :
+    4 * (y * w) = 4 := by
+  linear_combination 2 * w * hy + (2 - t + s * i) * hw - t * s ^ 2 * hi + t * hs + 4 * ht
+
+/-- The real and imaginary parts of `4z⁹` when `2z = x + y·i`, `i² = −1` and `z³ = z − 1`. -/
+theorem four_mul_pow_nine {i x y z : A} (hi : i ^ 2 = -1) (hz : z ^ 3 - z + 1 = 0)
+    (h : 2 * z = x + y * i) :
+    4 * z ^ 9 = (-3 * (x ^ 2 - y ^ 2) + 8 * x - 8) + y * (8 - 6 * x) * i := by
+  linear_combination 4 * pow_nine hz + (-3 * (2 * z + x + y * i) + 8) * h - 3 * y ^ 2 * hi
+
+end Ring
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
@@ -114,6 +157,44 @@ theorem s_bounds : 13 < 5 * d.s ∧ 25 * d.s < 66 := by
     exact lt_of_pow_lt_pow_left₀ 2 (by positivity) hsq
   · have hsq : (25 * d.s) ^ 2 < (66 : R) ^ 2 := by rw [mul_pow, hs]; linarith
     exact lt_of_pow_lt_pow_left₀ 2 (by norm_num) hsq
+
+/-- `3/7 < t`. The bracket `2/5 < t` is not enough for `three_x_lt_four`. -/
+theorem three_lt_seven_t : 3 < 7 * d.t := by
+  have hc := d.cubic
+  have h0 := d.t_pos
+  by_contra h
+  push_neg at h
+  nlinarith [sq_nonneg d.t, sq_nonneg (7 * d.t - 3), sq_nonneg (7 * d.t + 3),
+    mul_nonneg h0.le (sub_nonneg.2 h)]
+
+/-- `x = 2 Re z = t² − 2t + 2`, for `z = 1 − y₁⁻¹`. -/
+def x : R := d.t ^ 2 - 2 * d.t + 2
+
+/-- `y = 2 Im z = t·s`, for `z = 1 − y₁⁻¹`. -/
+def y : R := d.t * d.s
+
+theorem x_pos : 0 < d.x := by
+  unfold x; nlinarith [sq_nonneg (d.t - 1)]
+
+theorem y_pos : 0 < d.y := mul_pos d.t_pos d.s_pos
+
+/-- `Im z < Re z`. -/
+theorem y_lt_x : d.y < d.x := d.t_mul_s_lt
+
+/-- `Re z < √3·Im z`, squared: `3y² − x² = (8t² − 8t + 4) + (8t + 8)·(cubic)`, and
+`8t² − 8t + 4 = 2(2t − 1)² + 2`. -/
+theorem x_sq_lt : d.x ^ 2 < 3 * d.y ^ 2 := by
+  have e : 3 * d.y ^ 2 - d.x ^ 2 = 2 * (2 * d.t - 1) ^ 2 + 2 := by
+    unfold x y
+    linear_combination 3 * d.t ^ 2 * d.s_sq + (8 * d.t + 8) * d.cubic
+  nlinarith [sq_nonneg (2 * d.t - 1)]
+
+/-- `Re z < 2/3`: `4 − 3x = −3t² + 6t − 2`, positive for `3/7 < t < 9/20`. -/
+theorem three_x_lt_four : 3 * d.x < 4 := by
+  have hlo := d.three_lt_seven_t
+  have hhi := d.twenty_t_lt_nine
+  unfold x
+  nlinarith [mul_pos (sub_pos.2 hlo) (sub_pos.2 hhi)]
 
 end RootData
 

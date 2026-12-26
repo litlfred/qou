@@ -1,0 +1,516 @@
+{
+ "K": 2,
+ "n_classes": 75,
+ "n_sm_classes": 18,
+ "n_phi_dressed": 52,
+ "gravity_classes": [
+  {
+   "class": "CL CL",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "CL CL phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "CL CL phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H H+ R",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H H+ R phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H H+ R phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "R",
+   "count": 1,
+   "dim": 2.0
+  },
+  {
+   "class": "R R",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "R R phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "R R phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "R phi",
+   "count": 1,
+   "dim": 2.0
+  },
+  {
+   "class": "R phi D^2",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "R phi phi",
+   "count": 1,
+   "dim": 2.0
+  },
+  {
+   "class": "R phi phi D^2",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "Ric0 Ric0",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "Ric0 Ric0 phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "Ric0 Ric0 phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "Ric0 phi D^2",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "Ric0 phi phi D^2",
+   "count": 2,
+   "dim": 4.0
+  }
+ ],
+ "phi_only_classes": [
+  {
+   "class": "",
+   "count": 1,
+   "dim": 0.0
+  },
+  {
+   "class": "phi",
+   "count": 1,
+   "dim": 0.0
+  },
+  {
+   "class": "phi phi",
+   "count": 1,
+   "dim": 0.0
+  },
+  {
+   "class": "phi phi D^2",
+   "count": 1,
+   "dim": 2.0
+  }
+ ],
+ "row34_gradient": [
+  {
+   "class": "phi phi D^2",
+   "count": 1,
+   "dim": 2.0
+  }
+ ],
+ "row33_einstein_hilbert": [
+  {
+   "class": "R",
+   "count": 1,
+   "dim": 2.0
+  }
+ ],
+ "classes": [
+  {
+   "class": "",
+   "count": 1,
+   "dim": 0.0
+  },
+  {
+   "class": "CL CL",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "CL CL phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "CL CL phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "FL_B FL_B",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "FL_B FL_B phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "FL_B FL_B phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "FL_G FL_G",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "FL_G FL_G phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "FL_G FL_G phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "FL_Wb FL_Wb",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "FL_Wb FL_Wb phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "FL_Wb FL_Wb phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H H H+ H+",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H H H+ H+ phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H H H+ H+ phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H H+",
+   "count": 1,
+   "dim": 2.0
+  },
+  {
+   "class": "H H+ D^2",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H H+ R",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H H+ R phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H H+ R phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H H+ phi",
+   "count": 1,
+   "dim": 2.0
+  },
+  {
+   "class": "H H+ phi D^2",
+   "count": 3,
+   "dim": 4.0
+  },
+  {
+   "class": "H H+ phi phi",
+   "count": 1,
+   "dim": 2.0
+  },
+  {
+   "class": "H H+ phi phi D^2",
+   "count": 4,
+   "dim": 4.0
+  },
+  {
+   "class": "H L nuc",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H L nuc phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H L nuc phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H L+ ec+",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H L+ ec+ phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H L+ ec+ phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H Q phi phi uc",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H Q phi uc",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H Q uc",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H Q+ dc+",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H Q+ dc+ phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "H Q+ dc+ phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "L L+ D^1",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "L L+ phi D^1",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "L L+ phi phi D^1",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "Q Q+ D^1",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "Q Q+ phi D^1",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "Q Q+ phi phi D^1",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "R",
+   "count": 1,
+   "dim": 2.0
+  },
+  {
+   "class": "R R",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "R R phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "R R phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "R phi",
+   "count": 1,
+   "dim": 2.0
+  },
+  {
+   "class": "R phi D^2",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "R phi phi",
+   "count": 1,
+   "dim": 2.0
+  },
+  {
+   "class": "R phi phi D^2",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "Ric0 Ric0",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "Ric0 Ric0 phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "Ric0 Ric0 phi phi",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "Ric0 phi D^2",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "Ric0 phi phi D^2",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "dc dc+ D^1",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "dc dc+ phi D^1",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "dc dc+ phi phi D^1",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "ec ec+ D^1",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "ec ec+ phi D^1",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "ec ec+ phi phi D^1",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "nuc nuc",
+   "count": 1,
+   "dim": 3.0
+  },
+  {
+   "class": "nuc nuc phi",
+   "count": 1,
+   "dim": 3.0
+  },
+  {
+   "class": "nuc nuc phi phi",
+   "count": 1,
+   "dim": 3.0
+  },
+  {
+   "class": "nuc nuc+ D^1",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "nuc nuc+ phi D^1",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "nuc nuc+ phi phi D^1",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "phi",
+   "count": 1,
+   "dim": 0.0
+  },
+  {
+   "class": "phi phi",
+   "count": 1,
+   "dim": 0.0
+  },
+  {
+   "class": "phi phi D^2",
+   "count": 1,
+   "dim": 2.0
+  },
+  {
+   "class": "phi phi D^4",
+   "count": 1,
+   "dim": 4.0
+  },
+  {
+   "class": "phi phi uc uc+ D^1",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "phi uc uc+ D^1",
+   "count": 2,
+   "dim": 4.0
+  },
+  {
+   "class": "uc uc+ D^1",
+   "count": 1,
+   "dim": 4.0
+  }
+ ]
+}

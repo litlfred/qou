@@ -1,0 +1,125 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-24T02:11:15.017801+00:00",
+  "commitSha": "4b8cd82b10e5437386a92c33092cb1ee1f91b746",
+  "assertions": [
+    {
+      "name": "P1: hinge, octahedron and second neighbour are absent from the alpha particle",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md prediction 1"
+    },
+    {
+      "name": "P2: edge, triangle and tetrahedron need an alpha weight over twice the bulk weight",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md prediction 2"
+    },
+    {
+      "name": "P3: only a one-site term has weights within 25 percent",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md prediction 3"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "missing-volume-cell-probe",
+  "scriptFile": "missing_volume_cell_probe.py",
+  "scriptHash": "36897367f892",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 60,
+    "output_dps": 60,
+    "guard_digits": 0,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/missing_volume_cell/missing_volume_cell_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/missing_volume_cell/missing_volume_cell_probe.py"
+  },
+  "description": "Weight a single kind of cell would need to supply the bulk deficit (0.32-0.36 MeV per nucleon) and the alpha-particle deficit (1.65 MeV); preregistered, exploration only.",
+  "parameters": {
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281"
+  },
+  "data": {
+    "cells": {
+      "site": {
+        "w_bulk_MeV": [
+          "0.320000000000000000000000000000000000000000000000000000000000",
+          "0.360000000000000000000000000000000000000000000000000000000000"
+        ],
+        "w_alpha_MeV": "0.412500000000000000000000000000000000000000000000000000000000",
+        "alpha_over_bulk": "1.21323529411764705882352941176470588235294117647058823529412"
+      },
+      "edge": {
+        "w_bulk_MeV": [
+          "0.107247832891046522653466238831566016847426173252487088894076",
+          "0.120653812002427337985149518685511768953354444909047975005836"
+        ],
+        "w_alpha_MeV": "0.275000000000000000000000000000000000000000000000000000000000",
+        "alpha_over_bulk": "2.41332176543561960997980803602069086043974913247661194404432"
+      },
+      "triangle": {
+        "w_bulk_MeV": [
+          "0.160000000000000000000000000000000000000000000000000000000000",
+          "0.180000000000000000000000000000000000000000000000000000000000"
+        ],
+        "w_alpha_MeV": "0.412500000000000000000000000000000000000000000000000000000000",
+        "alpha_over_bulk": "2.42647058823529411764705882352941176470588235294117647058823"
+      },
+      "tetrahedron": {
+        "w_bulk_MeV": [
+          "0.640000000000000000000000000000000000000000000000000000000000",
+          "0.720000000000000000000000000000000000000000000000000000000000"
+        ],
+        "w_alpha_MeV": "1.65000000000000000000000000000000000000000000000000000000000",
+        "alpha_over_bulk": "2.42647058823529411764705882352941176470588235294117647058823"
+      },
+      "hinge": {
+        "w_bulk_MeV": [
+          "0.213333333333333333333333333333333333333333333333333333333333",
+          "0.240000000000000000000000000000000000000000000000000000000000"
+        ],
+        "w_alpha_MeV": "absent",
+        "alpha_over_bulk": "absent"
+      },
+      "octahedron": {
+        "w_bulk_MeV": [
+          "1.28000000000000000000000000000000000000000000000000000000000",
+          "1.44000000000000000000000000000000000000000000000000000000000"
+        ],
+        "w_alpha_MeV": "absent",
+        "alpha_over_bulk": "absent"
+      },
+      "second_neighbour": {
+        "w_bulk_MeV": [
+          "0.106666666666666666666666666666666666666666666666666666666667",
+          "0.120000000000000000000000000000000000000000000000000000000000"
+        ],
+        "w_alpha_MeV": "absent",
+        "alpha_over_bulk": "absent"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

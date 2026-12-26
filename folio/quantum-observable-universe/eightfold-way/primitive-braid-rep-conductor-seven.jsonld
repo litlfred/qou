@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-primitive-braid-rep-conductor-seven",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:primitive-braid-rep-conductor-seven",
+  "kind": "proposition",
+  "title": "A primitive complex three-dimensional braid representation has conductor seven",
+  "tags": [
+    "eightfold-way",
+    "braid-group",
+    "conductor"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.FlavourLevelSelection.level_eq_seven",
+  "text": "primitive-braid-rep-conductor-seven.md",
+  "provenance": "authored"
+}

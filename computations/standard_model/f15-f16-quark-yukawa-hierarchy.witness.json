@@ -1,0 +1,482 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:03:45.511279+00:00",
+  "commitSha": "9da1c019259dd65ca1dee5c7a69424667e8bbf42",
+  "assertions": [
+    {
+      "name": "sympy_all_20_pillar1_2_3_identities_zero_defect",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "20/20 exact SymPy identities verified with 0 defect"
+    },
+    {
+      "name": "f16_h5_all_seven_partitions_strict_total_order_and_41_selector",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "Z5(1^5)<...<Z5(3,1,1)=0.22044127532690<...<Z5(4,1)=1.4318574851000<Z5(5), JM lock err=4.9489865827655e-115"
+    },
+    {
+      "name": "f11_f15_c10_proton_pin_strict_separation_above_9",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "[3]^2-1=8.2641474838594 < 9 < c10=[3]^2=9.2641474838594"
+    },
+    {
+      "name": "qou_typeB_dashen_strictly_lowers_mu_over_md_vs_LO",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "Type-B m_u/m_d=0.51584314543966 < LO=0.55851429138160"
+    },
+    {
+      "name": "pure_qou_4loop_qcd_all_6_quark_hierarchy_and_fixed_points",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "0 < m_u < m_d < m_s < m_c < m_b < m_t across k in {6,7,8}, max fp resid=0"
+    },
+    {
+      "name": "georgi_jarlskog_common_scale_reciprocity_invariant",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "max |9*(m_s m_e)/(m_d m_mu) - 1| at common scale = 0"
+    },
+    {
+      "name": "dual_flint_arb_vs_mpmath_115dps_agreement",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "max_arb_rad=6.2964512076723e-108, max_flint_vs_mpmath_diff=1.5481445207625e-114"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 271,
+  "computation": "f15-f16-quark-yukawa-hierarchy",
+  "scriptFile": "f15_f16_quark_yukawa_hierarchy_probe.py",
+  "scriptHash": "70e5e394309c",
+  "scriptCommitSha": "9da1c019259dd65ca1dee5c7a69424667e8bbf42",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f15_f16_quark_yukawa_hierarchy_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f15_f16_quark_yukawa_hierarchy_probe.py"
+  },
+  "description": "Certified 115/85-dps dual FLINT+mpmath+SymPy witness for F15 & F16: complete p(5)=7 Bring H_5(q) partition strict total order under Z_5, unique 4D (4,1) 3-generation Jucys-Murphy content tower, Type-B Weinberg-Dashen light-quark chiral ratio, and pure-QOU 4-loop MS-bar QCD running of all 6 quark masses & 7 dimensionless ratios (fitted_parameters=0, selected='none', fake_retirements=0).",
+  "parameters": {
+    "flint_dps": 115,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "schema_family": "f15_f16_quark_yukawa_hierarchy",
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "provenance": {
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F15F16QuarkYukawaHierarchyAndH5PartitionBridge.lean",
+      "upstream_anchors": [
+        "computations/standard_model/heavy-quark-unification-rg.witness.json",
+        "computations/standard_model/weinberg-dim5-rg-and-chiral-ckm-alpha.witness.json"
+      ],
+      "working_dps": 115,
+      "output_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "honest_status": {
+        "F15": "narrowed_not_retired (complete H_5(q) cross-word locks, Georgi-Jarlskog & 10x10 charm algebra, Type-B chiral light-quark extraction, and 4-loop QCD RG invariance proved unconditionally; physical identification of 3-generation Yukawa matrices and Pati-Salam UV boundary unification at M_4C remain explicit Readings via F15F16QuarkSectorYukawaPremise)",
+        "F16": "narrowed_not_retired (complete p(5)=7 strict total order under Z_5, N32-palindromic gaps, unique 4D (4,1) positive-content 3-generation selector, and exact (e_1, e_2, e_3) ratio tower proved unconditionally; assigning physical flavour covariant-derivative vertices to Bring's (4,1) Jucys-Murphy tower remains an explicit Reading via F15F16QuarkSectorYukawaPremise)"
+      }
+    },
+    "precision_certification": {
+      "flint_working_dps": 115,
+      "mpmath_working_dps": 115,
+      "max_flint_arb_ball_radius": "6.2964512076723e-108",
+      "max_flint_vs_mpmath_abs_diff": "1.5481445207625e-114",
+      "sympy_identities_checked": 20,
+      "sympy_all_zero_defect": true
+    },
+    "sympy_exact_certificates": {
+      "01_h5_burnside_sum_120": "0",
+      "02_h5_z5_n32_deck_conjugation_all_7": "0",
+      "03_h5_z5_311_bulk_gap_polynomial": "0",
+      "04_h5_z5_41_minus_2111_eq_W4_plus_W6": "0",
+      "05_h5_gap_p5_minus_p41": "0",
+      "06_h5_gap_p41_minus_p32": "0",
+      "07_h5_gap_p32_minus_p311": "0",
+      "08_h5_gap_p311_minus_p221": "0",
+      "09_h5_gap_p221_minus_p2111": "0",
+      "10_h5_gap_p2111_minus_p11111": "0",
+      "11_bring_41_e2_over_e1_eq_q_qInt2": "0",
+      "12_bring_41_e3_over_e1_eq_q2_qInt3": "0",
+      "13_bring_41_e3_sq_eq_q4_c10_e1_sq": "0",
+      "14_f15_f16_Y8_to_e2_master_lock": "0",
+      "15_f15_f11_n64_Y8_sq_bulk_gap_lock": "0",
+      "16_gj_det_and_reciprocity_9_ys_ye_eq_yd_ymu": "0",
+      "17_f11_bilinear_charm_lock_equivalence": "0",
+      "18_qou_typeB_weinberg_dashen_4B_mu_md_ms": "0",
+      "19_qou_typeB_vs_LO_dashen_shift_identity": "0",
+      "20_qcd_4loop_c_factor_rg_taylor_match": "0"
+    },
+    "pillar1_f16_h5_seven_partition_spectrum": {
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "Q_bulk_gap_q0_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990753",
+      "qInt3_q0_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "c10_eq_qInt3_sq_q0_85dps": "9.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+      "Y8_higgs_yukawa_amp_q0_85dps": "2.830729265810035768513851008853078907719856990414616485058166704888615382471130726354",
+      "all_7_partitions": [
+        {
+          "partition_id": "p5",
+          "young_diagram": "(5)",
+          "hook_dim": 1,
+          "non_root_contents": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "Z5_casimir_q0_85dps": "2.924385799368295637897109638722435320951705922802075288301652716486997750824834156571"
+        },
+        {
+          "partition_id": "p41",
+          "young_diagram": "(4,1)",
+          "hook_dim": 4,
+          "non_root_contents": [
+            1,
+            2,
+            3,
+            -1
+          ],
+          "Z5_casimir_q0_85dps": "1.431857485099975944948460402351871863487489277870619417289045491489580958921060774990"
+        },
+        {
+          "partition_id": "p32",
+          "young_diagram": "(3,2)",
+          "hook_dim": 5,
+          "non_root_contents": [
+            1,
+            2,
+            -1,
+            0
+          ],
+          "Z5_casimir_q0_85dps": "0.5616594583508679269491295184536619493889944702266613221565672103903320321993602653596"
+        },
+        {
+          "partition_id": "p311",
+          "young_diagram": "(3,1,1)",
+          "hook_dim": 6,
+          "non_root_contents": [
+            1,
+            2,
+            -1,
+            -2
+          ],
+          "Z5_casimir_q0_85dps": "0.2204412753268982449604332529939014512324483022231506737932318224398058054602062194138"
+        },
+        {
+          "partition_id": "p221",
+          "young_diagram": "(2,2,1)",
+          "hook_dim": 5,
+          "non_root_contents": [
+            1,
+            -1,
+            0,
+            -2
+          ],
+          "Z5_casimir_q0_85dps": "-0.2975119744914476925866769297823721883883322072900045393273845910952359463702161435820"
+        },
+        {
+          "partition_id": "p2111",
+          "young_diagram": "(2,1,1,1)",
+          "hook_dim": 4,
+          "non_root_contents": [
+            1,
+            -1,
+            -2,
+            -3
+          ],
+          "Z5_casimir_q0_85dps": "-0.7628092394349569988450234367819243074879054550573621019787011345034856531676725218949"
+        },
+        {
+          "partition_id": "p11111",
+          "young_diagram": "(1^5)",
+          "hook_dim": 1,
+          "non_root_contents": [
+            -1,
+            -2,
+            -3,
+            -4
+          ],
+          "Z5_casimir_q0_85dps": "-1.560868211223481022421104403104311984902932287689337718804434393661497725326648362602"
+        }
+      ],
+      "bring_41_3gen_jm_eigenvalues_85dps": {
+        "e0_fission_anchor_qi2_minus_1": "-0.1883462456342419418677851778582478750814674622034936924473361293119937491618551459698",
+        "e1_gen1_q2_minus_1": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483336",
+        "e2_gen2_q4_minus_1": "0.5179532498183459375471101827762736396207805095131552131206164135350417518304223629958",
+        "e3_gen3_q6_minus_1": "0.8701980267491080179993308838982099140984948076439580951324782810992489267217005096308",
+        "ratio_e2_over_e1_eq_q_qInt2": "2.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+        "ratio_e3_over_e1_eq_q2_qInt3": "3.750005703985109868816914696311909824470461932430155014603903339702325781361215411329",
+        "jm_cross_word_lock_residual": "4.9489865827655e-115"
+      }
+    },
+    "pillar2_3_pure_qou_4loop_qcd_six_quark_arms": {
+      "selected": "none",
+      "N_H_IR": 1,
+      "alpha_s_MZ_qou_4loop_85dps": "0.1183969738765389446425173091216105554395750620229301881324482668785921861962230333445",
+      "qou_typeB_dashen_eps_qInt3_over_2_85dps": "1.521853104266260994701009667838694154884106980356753054517975398427645140184468951182",
+      "qou_typeB_Q_kaplan_manohar_85dps": "22.86452813053342375444522608252754835308316531193971579748901080036672846931515053175",
+      "qou_typeB_ms_over_mhat_85dps": "25.86324546066156816792085197298010235597318375618612974649470278217189521905125000059",
+      "arms_by_pati_salam_threshold": {
+        "M4C_k6_3hop": {
+          "threshold_scale_GeV_85dps": "583168.6343091862479398302897918457031237449185420765865643306807577579475781698795029",
+          "r_qcd_4loop_uv_to_mz_85dps": "1.604668439617786165915020754327466961649801944359289713458811258941122231182227176113",
+          "masses_85dps": {
+            "m_t_pole_GeV": "172.6346643413036085876320471715396715198635898635407055797402003584029081855653111710",
+            "m_t_msbar_mt_GeV": "163.5282621196929187786780399972527925964444094051812346905951429248539284603786838469",
+            "m_b_msbar_mb_GeV": "4.197377664219784005762824623159068508473771406453498482118513410469134899776959667973",
+            "m_c_msbar_mc_GeV": "1.339470620865711983547970678655001424945675196305872221444654571170375678851546416368",
+            "m_c_msbar_2GeV_GeV": "1.171167981104213399016651708693653260340553745022308170280676053934268547376727364472",
+            "m_s_msbar_2GeV_MeV": "93.11004471697344394338313408777807187295590461937709049186511250045240444276580711187",
+            "m_d_msbar_2GeV_MeV": "3.973548728376163622715718784128944552953198859545022729911840968857904609622773770044",
+            "m_u_msbar_2GeV_MeV": "2.049727874603332061786780880266400610305155936561124215160415715634498274346279938718"
+          },
+          "dimensionless_ratios_85dps": {
+            "m_t_msbar_over_m_b_msbar": "38.95962555708930751357837171862285887203583166694554217564310181352398765771317042844",
+            "m_b_msbar_over_m_c_msbar": "3.133609351959493398976903736658636220240839024544582844266785786983632739223978465586",
+            "m_c_over_m_s_common_2GeV": "12.57832046654270354652595650287877646256389522375194202165078125644757846752405437623",
+            "m_c_mc_over_m_s_2GeV": "14.38588741888482768463012425686876561881127613196165707935412850269179308979177663880",
+            "m_s_over_m_d_GJ_2GeV": "23.43246580872406573784723809318799388318481576052807269949065248402706442043775910061",
+            "m_s_over_m_d_TypeB_chiral": "19.60231167518365451837150810093840853083914653148362967364897088475082967373045350287",
+            "m_u_over_m_d_TypeB_chiral": "0.5158431454396626781331687134519222102187484759704033446548746774649947555787684171767",
+            "m_b_msbar_over_m_tau": "2.362231369723246162519212734669647102411406269624756164323193892101557123066705620356",
+            "georgi_jarlskog_ms_me_over_md_mmu_2GeV": "0.1133341108493329183327971302378346413889245027228956210701479593099471194039692544620",
+            "georgi_jarlskog_common_scale_9x_defect": "2.5379418373156e-116"
+          },
+          "fixed_point_residuals": {
+            "mb_GeV": "0",
+            "mc_GeV": "2.5379418373156e-116"
+          }
+        },
+        "M4C_k7_sqrt_MZ_MR": {
+          "threshold_scale_GeV_85dps": "2513089.708114414203010260056833526298114615127641543590570934686669722577136353864287",
+          "r_qcd_4loop_uv_to_mz_85dps": "1.688376246126035925468589344780676272496800420409592838395013425713506582460582822042",
+          "masses_85dps": {
+            "m_t_pole_GeV": "172.6346643413036085876320471715396715198635898635407055797402003584029081855653111710",
+            "m_t_msbar_mt_GeV": "163.5282621196929187786780399972527925964444094051812346905951429248539284603786838469",
+            "m_b_msbar_mb_GeV": "4.387505216167951644200264916747264613354618552634807207325801899668708375287362804459",
+            "m_c_msbar_mc_GeV": "1.340532624310792615293251426995472173295743076381903261955859624345380514408092620550",
+            "m_c_msbar_2GeV_GeV": "1.171866774638105980856241542306731537006666790150048303844895975076291885103903618004",
+            "m_s_msbar_2GeV_MeV": "97.55380958871540847924159338791091343912930327272344061262997730143141858167523356749",
+            "m_d_msbar_2GeV_MeV": "4.163190096383090182478402911482378054309555266292183040913390505437565459612539814038",
+            "m_u_msbar_2GeV_MeV": "2.147553074381505671901557464971309953321195753953022613975672748993073935732658602105"
+          },
+          "dimensionless_ratios_85dps": {
+            "m_t_msbar_over_m_b_msbar": "37.27135446291698118292567547194672145037370049143265056314370265227413139345965762946",
+            "m_b_msbar_over_m_c_msbar": "3.272956686469079827385838587206842460849918523154616092878159761800120520573605056540",
+            "m_c_over_m_s_common_2GeV": "12.01251678000755724310414731832233859724437536201986696557368200852845442974839912639",
+            "m_c_mc_over_m_s_2GeV": "13.74146873363989546183392668660248538123430712838870300569270757417002979820589900505",
+            "m_s_over_m_d_GJ_2GeV": "23.43246580872406573784723809318799388318481576052807269949065248402706442043775910061",
+            "m_s_over_m_d_TypeB_chiral": "19.60231167518365451837150810093840853083914653148362967364897088475082967373045350287",
+            "m_u_over_m_d_TypeB_chiral": "0.5158431454396626781331687134519222102187484759704033446548746774649947555787684171767",
+            "m_b_msbar_over_m_tau": "2.469232765211000510230142289234416174151503487006388610480208238006112895422365924367",
+            "georgi_jarlskog_ms_me_over_md_mmu_2GeV": "0.1133341108493329183327971302378346413889245027228956210701479593099471194039692544620",
+            "georgi_jarlskog_common_scale_9x_defect": "0"
+          },
+          "fixed_point_residuals": {
+            "mb_GeV": "1.0151767349263e-115",
+            "mc_GeV": "2.5379418373156e-116"
+          }
+        },
+        "M4C_k8_4hop": {
+          "threshold_scale_GeV_85dps": "10829834.64724914480858304589829307043833366337542031885877923905234824695850269052246",
+          "r_qcd_4loop_uv_to_mz_85dps": "1.768992516235137659200920927489767208596733495147408613168676571484197733147775197618",
+          "masses_85dps": {
+            "m_t_pole_GeV": "172.6346643413036085876320471715396715198635898635407055797402003584029081855653111710",
+            "m_t_msbar_mt_GeV": "163.5282621196929187786780399972527925964444094051812346905951429248539284603786838469",
+            "m_b_msbar_mb_GeV": "4.568656168034323491466909615244940199452924587599148152337244241175592643188818816511",
+            "m_c_msbar_mc_GeV": "1.341512789718472753880221731991602412337172275057007287465808001635153259474420482668",
+            "m_c_msbar_2GeV_GeV": "1.172517495988616697607482623702433623646265437703376879310700093275145040497036928261",
+            "m_s_msbar_2GeV_MeV": "101.7763360971103557081110527401508274812247950477846585732798604377334610940927776393",
+            "m_d_msbar_2GeV_MeV": "4.343389932920262126583826281049040098012314598521683034715794052714737757338561530892",
+            "m_u_msbar_2GeV_MeV": "2.240507924868553499685755511372832814949580004911753278447537595207322255857597203790"
+          },
+          "dimensionless_ratios_85dps": {
+            "m_t_msbar_over_m_b_msbar": "35.79351478972237693226694595971752909665517042516274183012983118224846638688860783916",
+            "m_b_msbar_over_m_c_msbar": "3.405600157560251606106513689952129826609967787131715150062218061812935817057258217985",
+            "m_c_over_m_s_common_2GeV": "11.52053159852260525598425152004806338144524116709249286770607357047359681050890892669",
+            "m_c_mc_over_m_s_2GeV": "13.18098922757901405887949953401997266040790163199677531591919664338358545940490580094",
+            "m_s_over_m_d_GJ_2GeV": "23.43246580872406573784723809318799388318481576052807269949065248402706442043775910061",
+            "m_s_over_m_d_TypeB_chiral": "19.60231167518365451837150810093840853083914653148362967364897088475082967373045350287",
+            "m_u_over_m_d_TypeB_chiral": "0.5158431454396626781331687134519222102187484759704033446548746774649947555787684171767",
+            "m_b_msbar_over_m_tau": "2.571182243048495034997606295266764577797692583267387632867223820484937910913514105936",
+            "georgi_jarlskog_ms_me_over_md_mmu_2GeV": "0.1133341108493329183327971302378346413889245027228956210701479593099471194039692544620",
+            "georgi_jarlskog_common_scale_9x_defect": "1.2689709186578e-116"
+          },
+          "fixed_point_residuals": {
+            "mb_GeV": "1.0151767349263e-115",
+            "mc_GeV": "2.5379418373156e-116"
+          }
+        }
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "PDG 2024 and FLAG 2024 experimental/lattice quark masses and dimensionless ratios strictly isolated on the comparison boundary; ZERO empirical quark masses enter any QOU derivation or 4-loop QCD RG evolution.",
+      "pdg2024_quark_masses": {
+        "m_t_pole_GeV": {
+          "value": "172.57",
+          "uncertainty": "0.29",
+          "source": "PDG 2024"
+        },
+        "m_t_msbar_mt_GeV": {
+          "value": "162.5",
+          "uncertainty": "1.5",
+          "source": "PDG 2024"
+        },
+        "m_b_msbar_mb_GeV": {
+          "value": "4.183",
+          "uncertainty": "0.007",
+          "source": "PDG 2024"
+        },
+        "m_c_msbar_mc_GeV": {
+          "value": "1.2730",
+          "uncertainty": "0.0046",
+          "source": "PDG 2024"
+        },
+        "m_s_msbar_2GeV_MeV": {
+          "value": "93.5",
+          "uncertainty": "0.8",
+          "source": "PDG 2024"
+        },
+        "m_d_msbar_2GeV_MeV": {
+          "value": "4.70",
+          "uncertainty": "0.07",
+          "source": "PDG 2024"
+        },
+        "m_u_msbar_2GeV_MeV": {
+          "value": "2.16",
+          "uncertainty": "0.07",
+          "source": "PDG 2024"
+        }
+      },
+      "pdg2024_flag2024_dimensionless_ratios": {
+        "m_t_msbar_over_m_b_msbar": {
+          "value": "38.85",
+          "uncertainty": "0.37",
+          "source": "PDG 2024"
+        },
+        "m_b_msbar_over_m_c_msbar": {
+          "value": "3.2859",
+          "uncertainty": "0.0131",
+          "source": "PDG 2024"
+        },
+        "m_c_over_m_s_common_scale": {
+          "value": "11.76",
+          "uncertainty": "0.13",
+          "source": "FLAG 2024 (N_f=2+1+1)"
+        },
+        "m_s_over_m_d": {
+          "value": "19.89",
+          "uncertainty": "0.34",
+          "source": "PDG 2024"
+        },
+        "m_u_over_m_d": {
+          "value": "0.474",
+          "uncertainty": "0.056",
+          "source": "PDG 2024"
+        },
+        "m_s_over_m_hat": {
+          "value": "27.33",
+          "uncertainty": "0.14",
+          "source": "FLAG 2024 (N_f=2+1+1)"
+        },
+        "Q_kaplan_manohar": {
+          "value": "22.5",
+          "uncertainty": "0.5",
+          "source": "FLAG 2024"
+        },
+        "m_b_msbar_over_m_tau": {
+          "value": "2.3541",
+          "uncertainty": "0.0039",
+          "source": "PDG 2024"
+        },
+        "georgi_jarlskog_ms_me_over_md_mmu": {
+          "value": "0.0962",
+          "uncertainty": "0.0017",
+          "source": "PDG 2024 (vs exact GJ 1/9 = 0.1111)"
+        }
+      }
+    },
+    "assertion_summary": [
+      {
+        "name": "sympy_all_20_pillar1_2_3_identities_zero_defect",
+        "passed": true,
+        "detail": "20/20 exact SymPy identities verified with 0 defect"
+      },
+      {
+        "name": "f16_h5_all_seven_partitions_strict_total_order_and_41_selector",
+        "passed": true,
+        "detail": "Z5(1^5)<...<Z5(3,1,1)=0.22044127532690<...<Z5(4,1)=1.4318574851000<Z5(5), JM lock err=4.9489865827655e-115"
+      },
+      {
+        "name": "f11_f15_c10_proton_pin_strict_separation_above_9",
+        "passed": true,
+        "detail": "[3]^2-1=8.2641474838594 < 9 < c10=[3]^2=9.2641474838594"
+      },
+      {
+        "name": "qou_typeB_dashen_strictly_lowers_mu_over_md_vs_LO",
+        "passed": true,
+        "detail": "Type-B m_u/m_d=0.51584314543966 < LO=0.55851429138160"
+      },
+      {
+        "name": "pure_qou_4loop_qcd_all_6_quark_hierarchy_and_fixed_points",
+        "passed": true,
+        "detail": "0 < m_u < m_d < m_s < m_c < m_b < m_t across k in {6,7,8}, max fp resid=0"
+      },
+      {
+        "name": "georgi_jarlskog_common_scale_reciprocity_invariant",
+        "passed": true,
+        "detail": "max |9*(m_s m_e)/(m_d m_mu) - 1| at common scale = 0"
+      },
+      {
+        "name": "dual_flint_arb_vs_mpmath_115dps_agreement",
+        "passed": true,
+        "detail": "max_arb_rad=6.2964512076723e-108, max_flint_vs_mpmath_diff=1.5481445207625e-114"
+      }
+    ],
+    "elapsed_ms": 55941
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

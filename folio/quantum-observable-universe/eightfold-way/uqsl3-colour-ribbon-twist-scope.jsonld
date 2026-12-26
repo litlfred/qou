@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-uqsl3-colour-ribbon-twist-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:uqsl3-colour-ribbon-twist-scope",
+  "kind": "remark",
+  "title": "The partial trace is supplied concretely; the Drinfeld element is an interpretation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-uqsl3-colour-ribbon-twist"
+  ],
+  "tags": [
+    "eightfold-way",
+    "colour",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.UqSl3.concrete_ribbon_twist",
+  "text": "uqsl3-colour-ribbon-twist-scope.md",
+  "provenance": "authored"
+}

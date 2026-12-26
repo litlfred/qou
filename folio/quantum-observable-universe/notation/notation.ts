@@ -125,6 +125,7 @@ export default chapter({
         "glossary-wedderburn-decomposition",
         "glossary-groebner-shirshov-basis",
         "gs-graph-moves-figure",
+        "gs-graph-moves-sim",
         "glossary-bratteli-diagram",
       ],
     }),

@@ -1,23 +1,23 @@
 {
   "engine": "pyhecke+scipy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T12:28:02.551228+00:00",
-  "commitSha": "7226bc9c3308d4ddd3ef7eaf98b2cf855443c4a2",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T15:59:43.985941+00:00",
+  "commitSha": "f0585203d0e057c9b2120eb96a32c11a09e65b66",
   "assertions": [
     {
       "name": "lp_dual_trivial_binding_not_activated",
-      "computed": 2.9950456540216347e-47,
-      "expected": 0.0,
+      "computed": "1.4182051572414404118716221780767403066957447263906e-49",
+      "expected": "0",
       "passed": true,
-      "tolerance": "1e-06",
+      "tolerance": "1e-6",
       "source": "operator-selection LP dual: binding channels have zero shadow price"
     },
     {
       "name": "decay_ghost_traceless",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": "0.0",
+      "expected": "0",
       "passed": true,
-      "tolerance": "1e-09",
+      "tolerance": "1e-9",
       "source": "tr_M(½(L₊−L₋))=0 (tr_M L₊ = tr_M L₋)"
     },
     {
@@ -30,23 +30,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 52,
   "computation": "qbeta-c3-barodd-binding-sdp-dual",
   "scriptFile": "qbeta_c3_barodd_binding_sdp_dual_probe.py",
-  "scriptHash": "0d51ae2ae2c8",
-  "scriptCommitSha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf",
+  "scriptHash": "0e989f6e83d1",
+  "scriptCommitSha": "f0585203d0e057c9b2120eb96a32c11a09e65b66",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_c3_barodd_binding_sdp_dual_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_c3_barodd_binding_sdp_dual_probe.py"
   },
   "description": "decay=binding route for c₃ bar-odd S. Canonical operator-selection LP (t=TR_M,G=Gram,n_target=|tr_M(4₁)|) gives a TRIVIAL dual (active={γ}, binding shadow 0) because the decay ghost ½(L₊−L₋) is TRACELESS (tr_M=0) — invisible to a linear trace-target LP. It has negative Gram norm (−0.4275), so binding is a QUADRATIC (SDP) quantity: mass=linear tr_M, binding=quadratic Gram (mass defect). S is the SDP negative-norm binding form on the ghost; value needs z(q₀). Scope-(a); C14; no c_k wired; no SDP tuned to S.",
   "contentBlock": "prop:phi-b-unitary-bar-odd",
@@ -67,41 +77,71 @@
       "active_channels": [
         "γ"
       ],
-      "y0_star": 5.728069872461329e-46,
+      "y0_star": 5.364331343616613e-46,
       "y_star": [
         1.0,
-        2.724950501893356e-47,
-        2.724950501893356e-47,
-        9.765887615664978e-48,
-        9.765887615664978e-48,
-        1.0418681308886392e-47
+        1.1732166866499931e-49,
+        1.1732166866499931e-49,
+        4.81455280860812e-50,
+        4.81455280860812e-50,
+        4.5529459551981645e-50
       ],
-      "primal_obj": 3.5032461608120427e-44,
-      "dual_obj": 2.9779210019492442e-46,
-      "duality_gap": 3.4734669507925503e-44,
-      "binding_channel_shadow_price": 2.9950456540216347e-47,
+      "primal_obj": 7.542808074644554e-46,
+      "dual_obj": 2.7888198512331196e-46,
+      "duality_gap": 4.3318822657786743e-44,
+      "binding_channel_shadow_price": 1.4182051572414404e-49,
       "backend": "clarabel-mpfr",
       "precision_bits": 167,
       "x_star_str": [
-        "-265027.8410539021327256514694950067860526434216319115",
-        "225673.3983068549360321677513213094456100934898703079",
-        "225673.3983068549360321677513213094456100934898703079",
-        "-185683.3425799641781975193642158932244626018197284015",
-        "-185683.3425799641781975193642158932244626018197285515",
-        "185048.2494822219625909546952841743437576600813482451"
+        "-245153.45889159033585211011414930361161897038242768",
+        "206295.91480444520412554200001035584952097927705295",
+        "206295.91480444520412554200001035585524565688551909",
+        "-171149.00021109051271720807500922335524558691591412",
+        "-171149.00021109051271720807500922335525381045811451",
+        "174860.14958698229857004226414703861735173159388427"
       ],
-      "y0_star_str": "5.728069872461329249229690674221584053892393171056948e-46",
+      "y0_star_str": "5.3643313436166129708059514951276548749984975055890e-46",
       "y_star_str": [
-        "9.999999999999999999999999999999999999999999991105627e-1",
-        "2.724950501893355849692686765033617322586161901999835e-47",
-        "2.724950501893355849692686765033617322586161901622469e-47",
-        "9.765887615664977979966931733008328722425369859811137e-48",
-        "9.765887615664977979966931733008328722425369858216675e-48",
-        "1.041868130888639243196777915441634956906302535425896e-47"
+        "9.9999999999999999999999999999999999999999999914319e-1",
+        "1.1732166866499932293207454056202548164604815888452e-49",
+        "1.1732166866499932293207454056202453617135243662941e-49",
+        "4.8145528086081195082040360490000424143273050121495e-50",
+        "4.8145528086081195082040360490000401909290548517285e-50",
+        "4.5529459551981645610858439202518945655234294434462e-50"
       ],
-      "primal_obj_str": "3.503246160812042677309323958224790328200654854691289e-44",
-      "dual_obj_str": "2.977921001949244223495260636895305132726559947115240e-46",
-      "duality_gap_str": "3.473466950792550235074371351855837276873389255220135e-44"
+      "primal_obj_str": "7.5428080746445542852476459958334926884865217549279e-46",
+      "dual_obj_str": "2.7888198512331197748504786428133026071054474312195e-46",
+      "duality_gap_str": "4.3318822657786741251787598919898895733382014390161e-44",
+      "residual_primal_str": "-7.2035939217241837553447990433714628793125325193107e-45",
+      "residual_dual_str": "5.5866843807544714573508377285284833421313028910251e-45",
+      "gap_recomputed_str": "-1.6169095409697122979939613148429795371812296282856e-45",
+      "kkt_primal_residual_str": "2.0000000001129585857803119135448145823993259796988e-45",
+      "kkt_dual_residual_str": "3.2014548156556706513119063062297382252215829678834e-46",
+      "min_slack_str": "7.5428080746445542852476459958334926884865217549279e-46",
+      "u_identified": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "y_star_masked_str": [
+        "9.9999999999999999999999999999999999999999999914319e-1",
+        "1.1732166866499932293207454056202548164604815888452e-49",
+        "1.1732166866499932293207454056202453617135243662941e-49",
+        "4.8145528086081195082040360490000424143273050121495e-50",
+        "4.8145528086081195082040360490000401909290548517285e-50",
+        "4.5529459551981645610858439202518945655234294434462e-50"
+      ],
+      "y_star_intervals": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
     },
     "why_lp_trivial": {
       "decay_ghost_tr_M": 0.0,

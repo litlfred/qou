@@ -1,0 +1,117 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2807",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Open the Lean proofs that the Riemann surface of Bring's curve exists and that its meromorphic functions form its function field as one pull request, and merge it when checks pass",
+  "decides": "Open the Lean proofs that the Riemann surface of Bring's curve exists and that its meromorphic functions form its function field as one pull request, and merge it when checks pass",
+  "statement": "Open the Lean proofs that the Riemann surface of Bring's curve exists and that its meromorphic functions form its function field as one pull request, and merge it when checks pass. Five new files about a field of functions (`QOU/MathlibExt/FunctionPoints/{Basic,Finite,Points,Separates}.lean`, `QOU/MathlibExt/RiemannHurwitz/BringOrbitsAndQuotients.lean`) join the base-ring exceptions and the pre-transcription baseline.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open it, merge when checks pass",
+      "chosen": true
+    },
+    {
+      "label": "Do not open it",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2005",
+      "url": "https://github.com/litlfred/qou/blob/533b966d8/docs/coordination/owner-rulings.md#L2005",
+      "quote": "Open it, merge when checks pass"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2rnmkVUYnPT3KMNMmndM19"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "issue",
+      "ref": "#18743",
+      "url": "https://github.com/litlfred/qou/issues/18743"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-rsff"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-brx1"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/base-ring-exceptions.json`, `docs/audits/pre-transcription-baseline.json`; issue #18743; beans qou-rsff, qou-brx1"
+    }
+  ],
+  "decidedAt": "2026-12-24",
+  "raisedAt": "2026-12-24",
+  "history": [
+    {
+      "at": "2026-12-24",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-24",
+      "transition": "clean",
+      "by": "agent:ledger-keeper",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "record written with the ledger row; both options of the card listed"
+    }
+  ],
+  "summary": "Open the Lean proofs that the Riemann surface of Bring's curve exists and that its meromorphic functions form its function field as one pull request, and merge it when checks pass",
+  "createdAt": "2026-12-24",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2005",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

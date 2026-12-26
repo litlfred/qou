@@ -1,0 +1,480 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:42:48.579746+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "assertions": [
+    {
+      "name": "sympy_all_four_stage_t2_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N12P2TorusLinkUniquenessAndN5N26Lock exact SymPy ring checks"
+    },
+    {
+      "name": "dual_mpmath_flint_all_checks_rel_diff_below_1e_minus_100",
+      "computed": "6.0795267641250440066e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "110-dps mpmath vs 115-dps flint.arb across Borromean grid & Koide roots"
+    },
+    {
+      "name": "all_cleared_identities_residuals_below_1e_minus_100",
+      "computed": "4.5739802968837556562e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Borromean core, N32 oddness, Plancherel gaps & Koide quadratic residuals"
+    },
+    {
+      "name": "n12_torus_link_two_seifert_genus_even_and_p_ge_5_cutoff_ge_6",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N12P2TorusLinkUniquenessAndN5N26Lock.torus_link_two_seifert_genus_even & census"
+    },
+    {
+      "name": "n12_complete_sub_saturating_multicomponent_census_exact_five_links",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N12P2TorusLinkUniquenessAndN5N26Lock.n12_complete_sub_saturating_torus_link_census"
+    },
+    {
+      "name": "n12_genus_two_impossible_for_p_ge_3_and_T26_unique_multicomponent_Z",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N12P2TorusLinkUniquenessAndN5N26Lock.n12_genus_two_forces_p2_and_unique_multicomponent_Z"
+    },
+    {
+      "name": "n12_p2_unique_strand_count_for_three_sub_saturating_genera_sum_6",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N12P2TorusLinkUniquenessAndN5N26Lock.n12_p2_unique_sub_saturating_strand_count_and_triplet"
+    },
+    {
+      "name": "n26_n5_n32_borromean_delta_np_strictly_positive_and_strictly_increasing_on_1_to_6_5",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N12P2TorusLinkUniquenessAndN5N26Lock.n26_n5_n32_borromean_monotonic_sign_lock"
+    },
+    {
+      "name": "n26_n5_n32_simultaneous_four_channel_orientation_lock",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N12P2TorusLinkUniquenessAndN5N26Lock.n26_n5_n32_borromean_monotonic_sign_lock"
+    },
+    {
+      "name": "n26_specht_21_electron_vs_pure_meson_separation_and_plancherel_ladder",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N12P2TorusLinkUniquenessAndN5N26Lock.n26_electron_specht_21_separation_and_minimal_pure_ground_state"
+    },
+    {
+      "name": "n5_koide_universal_obstruction_49_over_4_and_sharp_bracket_16_to_2916_over_169",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N12P2TorusLinkUniquenessAndN5N26Lock.n5_koide_two_rule_obstruction_and_sharp_algebraic_bracket"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 16,
+  "computation": "n12-p2-torus-link-uniqueness-and-n5-n26",
+  "scriptFile": "n12_p2_torus_link_uniqueness_and_n5_n26_probe.py",
+  "scriptHash": "1a5054092c1d",
+  "scriptCommitSha": "7adf922b683e4043a7f93468ee7976ffe24a4082",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 60,
+    "guard_digits": 50,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n12_p2_torus_link_uniqueness_and_n5_n26_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n12_p2_torus_link_uniqueness_and_n5_n26_probe.py"
+  },
+  "description": "Zero-fit 110-dps mpmath + 115-dps python-flint (85-dps output) & exact SymPy witness certifying N12P2TorusLinkUniquenessAndN5N26Lock.lean: N12 unconditional p = 2 torus-link uniqueness below Bring genus g(Sigma_4) = 4, universal genus-2 impossibility for p >= 3, N5-N26-N32 Borromean monotonic orientation sign-lock on (1, 6/5], N26 Specht (2,1) electron-vs-meson separation, and N5 Koide two-rule obstruction + sharp algebraic bracket.",
+  "data": {
+    "lean_companion": "QOU.StandardModel.N12P2TorusLinkUniquenessAndN5N26Lock",
+    "anti_fit_contract": {
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "sympy_defects": {
+        "pillar2_borromean_core_oddness_and_secant_defect": 0,
+        "pillar3_specht_and_plancherel_identities_defect": 0,
+        "pillar3_koide_convexity_and_sharp_bracket_defect": 0,
+        "pillar1_n12_plancherel_partition_gaps_defect": 0
+      },
+      "working_dps_mpmath": 110,
+      "working_dps_flint": 115,
+      "output_dps": 85,
+      "global_max_cleared_residual": "4.5739802968837556562e-111",
+      "global_max_mpmath_vs_flint_rel_diff": "6.0795267641250440066e-109"
+    },
+    "pillar1_n12_torus_link_census": {
+      "bring_genus_ceiling": 4,
+      "bring_euler_capacity_minus_chi": 6,
+      "sub_saturating_all_torus_links_2_to_25": [
+        {
+          "p": 2,
+          "k": 3,
+          "components_d": 1,
+          "seifert_genus": 1
+        },
+        {
+          "p": 2,
+          "k": 4,
+          "components_d": 2,
+          "seifert_genus": 1
+        },
+        {
+          "p": 2,
+          "k": 5,
+          "components_d": 1,
+          "seifert_genus": 2
+        },
+        {
+          "p": 2,
+          "k": 6,
+          "components_d": 2,
+          "seifert_genus": 2
+        },
+        {
+          "p": 2,
+          "k": 7,
+          "components_d": 1,
+          "seifert_genus": 3
+        },
+        {
+          "p": 2,
+          "k": 8,
+          "components_d": 2,
+          "seifert_genus": 3
+        },
+        {
+          "p": 3,
+          "k": 3,
+          "components_d": 3,
+          "seifert_genus": 1
+        },
+        {
+          "p": 3,
+          "k": 4,
+          "components_d": 1,
+          "seifert_genus": 3
+        },
+        {
+          "p": 4,
+          "k": 4,
+          "components_d": 4,
+          "seifert_genus": 3
+        }
+      ],
+      "sub_saturating_multicomponent_all_2_to_25": [
+        {
+          "p": 2,
+          "k": 4,
+          "components_d": 2,
+          "seifert_genus": 1
+        },
+        {
+          "p": 2,
+          "k": 6,
+          "components_d": 2,
+          "seifert_genus": 2
+        },
+        {
+          "p": 2,
+          "k": 8,
+          "components_d": 2,
+          "seifert_genus": 3
+        },
+        {
+          "p": 3,
+          "k": 3,
+          "components_d": 3,
+          "seifert_genus": 1
+        },
+        {
+          "p": 4,
+          "k": 4,
+          "components_d": 4,
+          "seifert_genus": 3
+        }
+      ],
+      "genus_2_all_torus_links": [
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "genus_2_multicomponent_unique": [
+        [
+          2,
+          6
+        ]
+      ],
+      "p_ge_5_minimum_seifert_genus": 6,
+      "p_values_with_3_distinct_sub_saturating_genera": [
+        2
+      ],
+      "p_values_with_genus_sum_6": [
+        2
+      ],
+      "p_values_with_3_multicomponent_sub_saturating_links": [
+        2
+      ],
+      "plancherel_partition_order_at_q0_85dps": {
+        "T_222": "7.214702285416796135222953130695973384996764679629801597443485213072997659772732393957",
+        "T_321": "7.319811379612292626073985899940735026280559674399231460461267525970209745129247891609",
+        "T_411": "7.544595745438986774838543699332065487385168384121740115180605771126475221840117242807",
+        "T_321_minus_T_222": "0.1051090941954964908510327692447616412837949947694298630177823128972120853565154976517",
+        "T_411_minus_T_321": "0.2247843658266941487645577993913304611046087097225086547193382451562654767108693511989"
+      }
+    },
+    "pillar2_n5_n26_n32_borromean_monotonic_grid_85dps": {
+      "min_secant_slope_dDelta_dh": "2.8210156099239405099",
+      "rigorous_lower_bound_125_over_64": "1.953125",
+      "grid_points": {
+        "q_1p05": {
+          "q": "1.05",
+          "h_q_minus_qinv": "0.09761904761904761904761904761904761904761904761904761904761904761904761904761904761905",
+          "borromean_core_t": "2.999726701739868640847124239185307214721766418700456325872543541989033175465636367069",
+          "borromean_delta_np": "0.2928304637412728911303145090633276090561724361112350222875578219560722861764073596424",
+          "borromean_delta_np_N32_dual": "-0.2928304637412728911303145090633276090561724361112350222875578219560722861764073596424",
+          "burau_defect_cleared": "-0.000019703125",
+          "W_FG_1_2_3": [
+            "0.09761904761904761904761904761904761904761904761904761904761904761904761904761904761905",
+            "0.1954705215419501133786848072562358276643990929705215419501133786848072562358276643991",
+            "0.2937874014685239175035093402440341215851419933052586113810603606521973868912644422849"
+          ],
+          "P_2_4_6_8": [
+            "2.009529478458049886621315192743764172335600907029478458049886621315192743764172335601",
+            "2.03820872479188198332999110452949131277605524447118227487518060890266915534165291211",
+            "2.086311037261627649278903496171874206599596593624655124603338420773396059266805362458",
+            "2.154294805817749710230297955711450527527978769727578344311418068728703908632023004497"
+          ],
+          "local_max_resid": "0.0",
+          "local_max_dual_diff": "2.7049911414371392197e-110"
+        },
+        "q_1p10": {
+          "q": "1.1",
+          "h_q_minus_qinv": "0.1909090909090909090909090909090909090909090909090909090909090909090909090909090909091",
+          "borromean_core_t": "2.995966593066228032791419544684038540022048351707900546467211685061931257235850190877",
+          "borromean_delta_np": "0.5719572586762798971692710039851346303678455944169628315982858671481868763813895818947",
+          "borromean_delta_np_N32_dual": "-0.5719572586762798971692710039851346303678455944169628315982858671481868763813895818947",
+          "burau_defect_cleared": "-0.000331",
+          "W_FG_1_2_3": [
+            "0.1909090909090909090909090909090909090909090909090909090909090909090909090909090909091",
+            "0.3835537190082644628099173553719008264462809917355371900826446280991735537190082644628",
+            "0.5796851990984222389181066867017280240420736288504883546205860255447032306536438767844"
+          ],
+          "P_2_4_6_8": [
+            "2.036446280991735537190082644628099173553719008264462809917355371900826446280991735537",
+            "2.147113455365070691892630284816610887234478519226828768526739976777542517587596475651",
+            "2.336034930053777431316223375881496601020230181179197329360942129568216956683964029463",
+            "2.610096190209733414310928409819418678529115852214212668893340602948939633623110768151"
+          ],
+          "local_max_resid": "3.3265311250063677499e-111",
+          "local_max_dual_diff": "2.8216392632391507981e-110"
+        },
+        "q0_proton_pin": {
+          "q": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "h_q_minus_qinv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+          "borromean_core_t": "2.99418581297996408672819936801871670008913958251181483468282894849667651424274711274",
+          "borromean_delta_np": "0.6259653807112555105128255584994443680987642661496195677070615759679642563971637197237",
+          "borromean_delta_np_N32_dual": "-0.6259653807112555105128255584994443680987642661496195677070615759679642563971637197237",
+          "burau_defect_cleared": "-0.0004889257988638655048916681793011001798710684579443125637445737044084444089878460723491",
+          "W_FG_1_2_3": [
+            "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+            "0.4203986998010058731375896913938840599311488851204934939306230554792777786926481943039",
+            "0.6363181294019515139253712488142545739471077114432856525408475083536769452157110667038"
+          ],
+          "P_2_4_6_8": [
+            "2.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+            "2.17673506679437625555841391731651314146423434150964456475728102558451552509126831705",
+            "2.404900761805598711740984376898657794998921559876600532481161737690999219924244131319",
+            "2.738175551012317658774587605725564089817403773012986363222824762694695000113735443239"
+          ],
+          "local_max_resid": "3.3265311250063677499e-111",
+          "local_max_dual_diff": "6.0795267641250440066e-109"
+        },
+        "q_1p15": {
+          "q": "1.15",
+          "h_q_minus_qinv": "0.2804347826086956521739130434782608695652173913043478260869565217391304347826086956522",
+          "borromean_core_t": "2.980959123352184107024209514491448759428870657168816677961112524544639307026419789326",
+          "borromean_delta_np": "0.8359646237226777169698326681943410651441832929886464162108337297092575447965394626587",
+          "borromean_delta_np_N32_dual": "-0.8359646237226777169698326681943410651441832929886464162108337297092575447965394626587",
+          "burau_defect_cleared": "-0.001757953125",
+          "W_FG_1_2_3": [
+            "0.2804347826086956521739130434782608695652173913043478260869565217391304347826086956522",
+            "0.5663563327032136105860113421550094517958412098298676748582230623818525519848771266541",
+            "0.863358767568011835292183775786964740692035834634667543354976575984219610421632284047"
+          ],
+          "P_2_4_6_8": [
+            "2.078643667296786389413988657844990548204158790170132325141776937618147448015122873346",
+            "2.320759495593033186702448890620030660267794926404636918821759499144156860502928448655",
+            "2.745388361536556284841171183833671576762037751534697103078835160033388930436996936601",
+            "3.385924636385229823131320365847766787721767676018674558093637172047931138326651747902"
+          ],
+          "local_max_resid": "3.3265311250063677499e-111",
+          "local_max_dual_diff": "1.8479250132247018849e-110"
+        },
+        "q_1p20_upper_6_over_5": {
+          "q": "1.2",
+          "h_q_minus_qinv": "0.3666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "borromean_core_t": "2.943343949245541838134430727023319615912208504801097393689986282578875171467764060357",
+          "borromean_delta_np": "1.079226114723365340649291266575217192501143118427069044352994970278920896204846822131",
+          "borromean_delta_np_N32_dual": "-1.079226114723365340649291266575217192501143118427069044352994970278920896204846822131",
+          "burau_defect_cleared": "-0.005824",
+          "W_FG_1_2_3": [
+            "0.3666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+            "0.7455555555555555555555555555555555555555555555555555555555555555555555555555555555556",
+            "1.149296296296296296296296296296296296296296296296296296296296296296296296296296296296"
+          ],
+          "P_2_4_6_8": [
+            "2.134444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+            "2.55585308641975308641975308641975308641975308641975308641975308641975308641975308642",
+            "3.320881976680384087791495198902606310013717421124828532235939643347050754458161865569",
+            "4.532384999361377838744093888126809937509525986892242036274958085657674135040390184423"
+          ],
+          "local_max_resid": "0.0",
+          "local_max_dual_diff": "2.0260496700975795249e-110"
+        }
+      }
+    },
+    "pillar3_n26_specht_and_n5_koide_85dps": {
+      "specht_21_electron_trace": "0",
+      "specht_21_electron_det": "-1",
+      "specht_21_pure_sigma0_sq_trace_at_q0": "2.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "specht_21_pure_sigma0_sq_det": "1",
+      "koide_universal_lower_bound_m_tau_over_m_mu": "49/4 = 12.25",
+      "koide_sharp_bracket_for_13_lt_b_over_a_lt_15": "16 < m_tau / m_mu < 2916/169 = 17.25443787...",
+      "algebraic_koide_triplets": {
+        "algebraic_ratio_1_to_2": {
+          "a": "1.0",
+          "b": "2.0",
+          "c_koide": "12.24499799839839820584689312093979446107295997799165630845297193060961120058351450063",
+          "m_tau_over_m_mu_koide": "37.4849939951951946175406793628193833832188799339749689253589157918288336017505435019",
+          "koide_identity_resid": "0.0",
+          "dual_mpmath_flint_rel_diff": "1.1953237519469134062e-110"
+        },
+        "algebraic_ratio_1_to_14_in_13_15": {
+          "a": "1.0",
+          "b": "14.0",
+          "c_koide": "57.54995462791182166269214489867198379708999576135387237211035236158641399962915381808",
+          "m_tau_over_m_mu_koide": "16.89794529425872091715065660163428075421122319225118542003378133517951448968239402594",
+          "koide_identity_resid": "0.0",
+          "dual_mpmath_flint_rel_diff": "1.4173926878662280195e-110"
+        },
+        "algebraic_ratio_1000_to_14379_in_13_15": {
+          "a": "1000.0",
+          "b": "14379.0",
+          "c_koide": "58968.19182848638482473071805944530049854278862361337504912299248737285285913407684621",
+          "m_tau_over_m_mu_koide": "16.81815127608135465033398944672487608436452858362495840934202131807000330637891457226",
+          "koide_identity_resid": "0.0",
+          "dual_mpmath_flint_rel_diff": "1.4241175327105548159e-110"
+        }
+      }
+    },
+    "honest_derivation_status": {
+      "N12_collapsed_into_Bring_genus_4": "p = 2 (two-strand torus links) and d = 2 ({T(2,4), T(2,6), T(2,8)}) are derived unconditionally from Bring's Riemann-Hurwitz ceiling g(Sigma_4) = 4 without assuming p = 2 or d = 2: NO torus link or knot with p >= 3 ever has genus 2, p = 3 supplies only 2 sub-saturating genera {1, 3} (sum 4 < 6), p = 4 supplies only {3} (sum 3 < 6), and p >= 5 supplies 0 (all g >= 6).",
+      "N12_honest_irreducible_reading": "Particle-dictionary assignment of {T(2,4), T(2,6), T(2,8)} to {W, Z, H} and the conditional F4 quartic premise for m_H > m_Z remain honest Readings / premises. Not fake-retired.",
+      "N5_N26_N32_unified_orientation_bit": "Delta_np(q) = (q - q^-1)(3 - 3 h^4 - h^6) is strictly odd under N32, strictly positive and strictly increasing across the entire window 1 < q <= 6/5 (secant slope >= 125/64), simultaneously locking N5 (W_FG ladder), N26 (Borromean core & Burau defect), and N32 (q > 1) into ONE single shared orientation bit.",
+      "N5_N26_honest_irreducible_readings": "N26: like-strand constituent rule, non-pure electron exception sigma_0 sigma_1 sigma_0 (strictly separated on Specht (2,1)), and multi-nucleon trace-to-mass-direction map. N5: lepton particle-name Reading, neutrino unknot sigma_0^{+/-1}, and the two-rule volume-vs-Koide mass hypothesis (provably separated by > 6.125x from any single volume rule m_tau <= 2 m_mu). Not fake-retired."
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative published experimental benchmarks strictly isolated from all probe assertions and derivation inputs.",
+      "sources": {
+        "PDG_2024_electroweak_and_leptons": {
+          "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
+          "m_W_GeV": {
+            "value": "80.3692",
+            "uncertainty": "0.0133"
+          },
+          "m_Z_GeV": {
+            "value": "91.1880",
+            "uncertainty": "0.0020"
+          },
+          "m_H_GeV": {
+            "value": "125.20",
+            "uncertainty": "0.11"
+          },
+          "m_tau_MeV": {
+            "value": "1776.93",
+            "uncertainty": "0.09"
+          },
+          "m_tau_over_m_mu": {
+            "value": "16.8176",
+            "uncertainty": "0.0009"
+          },
+          "m_n_minus_m_p_MeV": {
+            "value": "1.29333236",
+            "uncertainty": "0.00000046"
+          }
+        },
+        "CODATA_2022_lepton_and_nucleon_masses": {
+          "citation": "E. Tiesinga et al. (CODATA 2022), Rev. Mod. Phys. / NIST SP 959 (2024)",
+          "m_e_MeV": {
+            "value": "0.51099895069",
+            "uncertainty": "0.00000000016"
+          },
+          "m_mu_MeV": {
+            "value": "105.6583755",
+            "uncertainty": "0.0000023"
+          },
+          "m_mu_over_m_e": {
+            "value": "206.7682827",
+            "uncertainty": "0.0000046"
+          },
+          "sqrt_m_mu_over_m_e": {
+            "value": "14.37943958",
+            "uncertainty": "0.00000016"
+          },
+          "m_p_MeV": {
+            "value": "938.27208943",
+            "uncertainty": "0.00000029"
+          },
+          "m_n_MeV": {
+            "value": "939.56542194",
+            "uncertainty": "0.00000048"
+          }
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

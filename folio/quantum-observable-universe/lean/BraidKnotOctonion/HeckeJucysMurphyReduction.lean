@@ -44,7 +44,7 @@ Refs:
 
 namespace QOU.BraidKnot.Hecke
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R}
 
 /-- **The commutator reduction.**  For `j > i`, `[Lᵢ, L_{j+1}] = σⱼ [Lᵢ, Lⱼ] σⱼ`.
 

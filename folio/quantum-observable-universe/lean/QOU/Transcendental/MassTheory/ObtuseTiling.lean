@@ -116,22 +116,14 @@ The whole thing rests on one observation: `verticalHalfSpaceThrough b c i` is a
 product of two signed areas sharing the edge `b c`, so swapping `b` and `c`
 negates both and changes nothing. -/
 
-/-- **The oriented half-space does not care which end of its edge is first.**
-Both factors of `sarea b c i * sarea b c (p 0, p 1)` flip under the swap. -/
-theorem verticalHalfSpaceThrough_swap (b c i : ℝ × ℝ) :
-    verticalHalfSpaceThrough c b i = verticalHalfSpaceThrough b c i := by
-  ext p
-  simp only [verticalHalfSpaceThrough, Set.mem_setOf_eq, sarea_swap b c i,
-    sarea_swap b c (p 0, p 1), neg_mul_neg]
-
 /-- **The ideal tetrahedron is invariant under cycling its vertices.**  Its three
 vertical faces are the same three half-spaces, listed in a different order, once
-`verticalHalfSpaceThrough_swap` is used to align the two that appear with their
+`verticalHalfSpaceThrough_swap` (of `QOU/Core/SignedAreaVerticalPlane.lean`) is used to align the two that appear with their
 edge reversed. -/
 theorem idealTetrahedron_cyclic (P₁ P₂ P₃ : ℝ × ℝ) :
     idealTetrahedron P₂ P₃ P₁ = idealTetrahedron P₁ P₂ P₃ := by
-  simp only [idealTetrahedron, verticalHalfSpaceThrough_swap P₁ P₃ P₂,
-    verticalHalfSpaceThrough_swap P₁ P₂ P₃]
+  simp only [idealTetrahedron, QOU.Core.SignedAreaVerticalPlane.verticalHalfSpaceThrough_swap P₁ P₃ P₂,
+    QOU.Core.SignedAreaVerticalPlane.verticalHalfSpaceThrough_swap P₁ P₂ P₃]
   ext p
   simp only [Set.mem_inter_iff]
   tauto

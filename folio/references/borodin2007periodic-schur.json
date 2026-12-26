@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "borodin2007periodic-schur",
+  "library": {
+    "docId": "arxiv-math-0601019v1",
+    "dir": "library/arxiv-math-0601019v1",
+    "stage": "sections",
+    "pages": 62,
+    "sections": 39,
+    "arxiv": "math/0601019v1"
+  },
+  "type": "article-journal",
+  "title": "Periodic Schur process and cylindric partitions",
+  "author": [
+    {
+      "family": "Borodin",
+      "given": "Alexei"
+    }
+  ],
+  "container-title": "Duke Mathematical Journal",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0601019",
+  "note": "Theorem A / Theorem 2.2: correlation kernel of the shift-mixed periodic Schur process, generating series expressible by Jacobi theta functions (Remark 2.4); t = 0 gives the Schur process kernel (Okounkov–Reshetikhin), whose Plancherel specialisation is the discrete Bessel kernel. The proof (§2) is algebraic, as identities of formal series, from the L-ensemble lemma K = L(1+L)^{-1} (Macchi), proved over any commutative ring in MathlibExt/LEnsembleRing.lean. Published version: Project Euclid euclid.dmj/1194547695. PDF supplied by the owner 2026-12-24; not committed (public-repository PDF policy)."
+}

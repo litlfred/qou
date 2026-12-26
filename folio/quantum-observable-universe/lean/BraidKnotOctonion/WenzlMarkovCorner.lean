@@ -302,7 +302,14 @@ theorem wenzlWeight_markov_corner (q : K) (hq : q ≠ 0)
       sum_wenzlWeight_node_weighted (q ^ 2 : K) hQ0 hQ1 hgen hrν hcr
         (fun i hi hic => betaR_succ_ne_of_corner hc hcr hi hic)]
     have hQm1 : (q ^ 2 : K) - 1 ≠ 0 := sub_ne_zero.mpr hQ1
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-(wenzlWeight r (q ^ 2) ν)*(levelBracket r (q ^ 2))⁻¹*(q^2*q⁻¹*(q ^ 2
+        - 1)⁻¹ + q*(q ^ 2 - 1)⁻¹ - q⁻¹*(q ^ 2 - 1)⁻¹
+        - q⁻¹)*(q^2)^r) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hQ0))
+        + (-q*(wenzlWeight r (q ^ 2) ν)*q⁻¹^2*(levelBracket r (q ^ 2))⁻¹*(q^2*(q ^ 2 - 1)⁻¹
+        - (q ^ 2 - 1)⁻¹ - 1)*(q^2)^r) * (mul_inv_cancel₀ hbr)
+        + (q*(wenzlWeight r (q ^ 2) ν)*(levelBracket r (q ^ 2))*q⁻¹^2*(levelBracket r (q ^ 2))⁻¹^2*
+        (q^2)^r) * (mul_inv_cancel₀ hQm1)
   · push_neg at hrν
     have hz : wenzlWeight r (q ^ 2 : K) ν = 0 := (wenzlWeight_eq_zero_iff hQ0 hgen hbr ν).mpr hrν
     rw [hz, mul_zero]

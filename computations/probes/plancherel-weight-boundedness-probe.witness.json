@@ -1,8 +1,8 @@
 {
   "engine": "python (Fraction)",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T03:44:20.754222+00:00",
-  "commitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
+  "computedAt": "2026-12-24T16:06:54.540022+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "assertions": [
     {
       "name": "all_plancherel_weights_in_unit_interval",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 65,
+  "durationMs": 878,
   "computation": "plancherel-weight-boundedness-probe",
   "scriptFile": "plancherel_weight_boundedness_probe.py",
-  "scriptHash": "59a64829de5a",
-  "scriptCommitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
+  "scriptHash": "792859b9c59e",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -41,7 +41,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -684,5 +685,7 @@
         ]
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "checks algebraic Plancherel weight boundedness across parametric q values; no physical q0 pin"
 }

@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pain2011",
+  "library": {
+    "docId": "arxiv-1106.0734v1",
+    "dir": "library/arxiv-1106.0734v1",
+    "stage": "candidates"
+  },
+  "type": "article",
+  "title": "Generating functions for canonical systems of fermions",
+  "author": [
+    {
+      "family": "Pain",
+      "given": "Jean-Christophe"
+    },
+    {
+      "family": "Gilleron",
+      "given": "Franck"
+    },
+    {
+      "family": "Porcherot",
+      "given": "Quentin"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "number": "arXiv:1106.0734v1",
+  "URL": "https://arxiv.org/abs/1106.0734",
+  "note": "Ingested at library/arxiv-1106.0734v1/ as a referenced (fair-use) entry; PDF held in litlfred/qou-private library/arxiv-1106.0734v1/ (owner upload 2026-12-18). Intake table: docs/external/2026-12-25-dec18-uploads-intake.md."
+}

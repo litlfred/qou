@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-length-spectrum-traces",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-length-spectrum-traces",
+  "kind": "proof",
+  "title": "Proof of the trace conditions behind Bring's length spectrum",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-length-spectrum-traces"
+  ],
+  "text": "bring-length-spectrum-traces-proof.md",
+  "provenance": "authored"
+}

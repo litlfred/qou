@@ -18,4 +18,12 @@ and put $u_e(a) = 1 + a\,e$ and $u_f(b) = 1 + b\,f$ for $a, b \in k$. Let $a, b,
    $$
    At $t = 1$ this is item 1. At $t = 0$ it is Lusztig's relation of total positivity, $S_0 = a + c$.
 
+4. *Kron form.* Let $a$ and $c$ also be units. Take the star on four vertices with centre $o$, terminals $1$, $2$ and ground $0$, and arm conductances $a^{-1}$ (to $1$), $c^{-1}$ (to $2$) and $b$ (to $0$). The degree of the centre is $a^{-1} + c^{-1} + b = S\,(ac)^{-1}$, a unit with inverse $ac\,S^{-1}$. Eliminating the centre (one Schur complement of the Laplacian, Kennelly's star–mesh step) leaves conductances
+   $$
+   S^{-1} \text{ between } 1 \text{ and } 2, \qquad bc\,S^{-1} \text{ between } 1 \text{ and } 0, \qquad ab\,S^{-1} \text{ between } 2 \text{ and } 0 .
+   $$
+   These are the three parameters on the right of item 1, at the positions where they occur there.
+
+A pair $e, f$ with $e^2 = f^2 = 0$, $efe = e$, $fef = f$ is the same thing as a pair of Temperley–Lieb generators with loop value $0$. The sign change $e \mapsto -e$, $f \mapsto -f$ takes loop value $d$ to $-d$, so at loop value $0$ it changes only the signs of the parameters.
+
 Read as two-port transfer matrices, the left side of item 1 is a T-section: series $a$, shunt $b$, series $c$. The right side is a Π-section: shunt $bc/S$, series $S$, shunt $ab/S$. Item 1 is therefore Kennelly's star–triangle (Y–Δ) transformation \cite{kennelly1899}, written as a relation of braid shape: the generator $u_e$ appears twice on the left and $u_f$ twice on the right, as $\sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2$, but the parameters change. The new parameters $bc/S_t$, $S_t$, $ab/S_t$ use no subtraction when $t = 0$ or $t = 1$, so for those two values the relation makes sense over a semifield of positive conductances as well as over a ring. At $t = -1$ the parameter map $(a, b, c) \mapsto (bc/S_{-1}, S_{-1}, ab/S_{-1})$ is the one of Ohm's law as a [local Yang–Baxter operator](#prop:ohm-local-yang-baxter), and a subtraction appears.

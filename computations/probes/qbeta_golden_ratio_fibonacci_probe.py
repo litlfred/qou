@@ -240,7 +240,10 @@ def main() -> None:
             "bar-invariant sector at golden ratio"
         ),
     )
-    w.save()
+    w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "pure algebraic golden-ratio Fibonacci c_k benchmark; no q0 dependence",
+    })
 
 
 if __name__ == "__main__":

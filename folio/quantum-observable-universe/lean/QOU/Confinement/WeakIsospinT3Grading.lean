@@ -43,7 +43,7 @@ orthogonal to the generation by construction: charm (`T₃ = +½`) and strange
 (`charm_strange_differ_T3`, `T3_orthogonal_to_generation`).
 
 **Gell-Mann–Nishijima consistency check.** With the SM electric charges `Q`
-and the left-doublet hypercharge `Y = 1/3`, the relation `Q = T₃ + Y/2` holds
+and the left-doublet hypercharge `Y = 1/6`, the relation `Q = T₃ + Y` holds
 for all six quarks (`gellMannNishijima`). A wrong sign or a wrong `½` would
 break it. It is a consistency check of the imported weight, not a derivation
 of it.
@@ -189,28 +189,28 @@ def emCharge : Quark → ℚ
   | .up | .charm | .top       => 2/3
   | .down | .strange | .bottom => -1/3
 
-/-- The weak hypercharge of the **left-handed** quark doublet, `Y = 1/3`
+/-- The weak hypercharge of the **left-handed** quark doublet, `Y = 1/6`
     (the same for both members of a doublet). Entered as SM data here; its
     topological derivation is the sibling hypercharge-twist attack (#4561).
-    In the GMN normalisation `Q = T₃ + Y/2`, `Y = 2(Q − T₃)` gives `1/3`
+    In the normalisation `Q = T₃ + Y`, `Y = Q − T₃` gives `1/6`
     for every left quark. -/
-def hyperchargeLeft : Quark → ℚ := fun _ => 1/3
+def hyperchargeLeft : Quark → ℚ := fun _ => 1/6
 
 /-- **Gell-Mann–Nishijima holds for the strand weight `T₃`.**
-    `Q = T₃ + Y/2` for every quark, with `T₃ = sign(κ)/2` and the SM `Q`, `Y`.
+    `Q = T₃ + Y` for every quark, with `T₃ = sign(κ)/2` and the SM `Q`, `Y`.
     A consistency check: had the sign or the `½` normalisation been wrong, it
     would fail.  It does not. -/
 theorem gellMannNishijima (q : Quark) :
-    emCharge q = T3 q + hyperchargeLeft q / 2 := by
+    emCharge q = T3 q + hyperchargeLeft q := by
   cases q <;>
     simp only [emCharge, T3, hyperchargeLeft, writheSign_up, writheSign_charm,
       writheSign_top, writheSign_down, writheSign_strange, writheSign_bottom] <;>
     norm_num
 
-/-- **GMN inverted: `T₃` equals the SM value `Q − Y/2`** for all six
+/-- **GMN inverted: `T₃` equals the SM value `Q − Y`** for all six
     quarks. -/
-theorem T3_eq_charge_minus_halfY (q : Quark) :
-    T3 q = emCharge q - hyperchargeLeft q / 2 := by
+theorem T3_eq_charge_minus_Y (q : Quark) :
+    T3 q = emCharge q - hyperchargeLeft q := by
   have := gellMannNishijima q; linarith
 
 /-! ### How WIDE the GMN check actually is — two rows, not six
@@ -221,7 +221,7 @@ make the collapse machine-checked so that no summary can widen it by accident.
 
 `hyperchargeLeft` is a **constant** function, and both `emCharge` and `T3` are
 functions of `weakType` alone.  Every one of the three quantities entering
-`Q = T₃ + Y/2` therefore depends only on the up/down-type bit, so the six cases
+`Q = T₃ + Y` therefore depends only on the up/down-type bit, so the six cases
 supply exactly **two** distinct arithmetic rows:
 
     up-type:    2/3 = +1/2 + 1/6
@@ -252,10 +252,10 @@ theorem gmn_data_factors_through_weakType (q q' : Quark)
       writheSign_down, writheSign_strange, writheSign_bottom]
 
 /-- The up-type GMN row. -/
-def gmnRowUp : ℚ × ℚ × ℚ := (2/3, 1/2, 1/3)
+def gmnRowUp : ℚ × ℚ × ℚ := (2/3, 1/2, 1/6)
 
 /-- The down-type GMN row. -/
-def gmnRowDown : ℚ × ℚ × ℚ := (-1/3, -1/2, 1/3)
+def gmnRowDown : ℚ × ℚ × ℚ := (-1/3, -1/2, 1/6)
 
 /-- **The GMN check has exactly two distinct rows.**  Every one of the six
 quarks maps onto one of `gmnRowUp` / `gmnRowDown`, and those two are distinct.

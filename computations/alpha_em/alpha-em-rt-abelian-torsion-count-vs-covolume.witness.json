@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T08:50:12.803002+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T13:41:23.613312+00:00",
+  "commitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "assertions": [
     {
       "name": "abelian_rs_torsion_is_covolume_not_count",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 503,
   "computation": "alpha-em-rt-abelian-torsion-count-vs-covolume",
   "scriptFile": "alpha_em_rt_abelian_torsion_count_vs_covolume_probe.py",
-  "scriptHash": "37236bf1179e",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "302220b6f98f",
+  "scriptCommitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -76,5 +75,7 @@
       "abelian_rt_route": "PRUNED — RS torsion is a covolume (1/Area category), not 1/(π b₁)",
       "residual": "the b₁-democratic per-mode weight 1/b₁ ⇒ nonabelian RT S-matrix (Front 2/W_λ) or independent prescription"
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "abelian Reidemeister/Ray-Singer torsion vs covolume scaling on flat torus; no q0 dependence"
 }

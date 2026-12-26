@@ -115,7 +115,7 @@ def main() -> int:
     # entry (7)'s "EXACT -1/4"
     import mpmath as mp
     with mp.workdps(max(50, mp.mp.dps)):
-        q0 = mp.mpf(str(q_at()))
+        q0 = q_at(mp.mp.dps)
         hm = q0 - 1 / q0
         lg = 2 * mp.log(q0)
         REQ = mp.mpf("0.99839767")

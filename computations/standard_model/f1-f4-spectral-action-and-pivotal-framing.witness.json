@@ -1,0 +1,300 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T12:23:26.483662+00:00",
+  "commitSha": "66446c722c2f391310ba7dffcf5950c1da7ac596",
+  "assertions": [
+    {
+      "name": "woronowicz_pivotal_4x4_hecke_trace_and_partial_trace_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge.woronowicz_pivotal_hecke_trace_identities"
+    },
+    {
+      "name": "f1_pivotal_framing_parity_obstruction_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge.f1_pivotal_framing_parity_obstruction"
+    },
+    {
+      "name": "yukawa_pati_salam_minimum_and_7_8_mode_cauchy_schwarz_sos",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge.spectral_action_yukawa_pati_salam_minimum_and_bounds"
+    },
+    {
+      "name": "spectral_action_quarter_convention_strictly_below_lam0_all_4_scales",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge.spectral_action_quartic_separation_quarter_convention"
+    },
+    {
+      "name": "spectral_action_sm_convention_threshold_separation_and_ps_below_lam0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge.spectral_action_sm_convention_threshold_separation"
+    },
+    {
+      "name": "n28_quillen_bismut_supertrace_annihilates_Phi2_Phi4_Phi6",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge.quillen_bismut_supertrace_annihilates_odd_even_powers"
+    },
+    {
+      "name": "n28_quillen_bismut_ungraded_q4_bar_asymmetry_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge.quillen_bismut_ungraded_q4_bar_asymmetry"
+    },
+    {
+      "name": "f4_3d_contact_casimir_delta1_sympy_gap_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge.f4_3d_contact_casimir_delta1_lock"
+    },
+    {
+      "name": "f4_3d_contact_casimir_delta1_ordering_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge.f4_3d_contact_casimir_delta1_lock"
+    },
+    {
+      "name": "dual_engine_115dps_flint_vs_mpmath_agreement",
+      "computed": "8.45893671987943204e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Dual python-flint (115-dps) vs mpmath (115-dps) cross-verification"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 67,
+  "computation": "f1-f4-spectral-action-and-pivotal-framing",
+  "scriptFile": "f1_f4_spectral_action_and_pivotal_framing_probe.py",
+  "scriptHash": "0ff953065678",
+  "scriptCommitSha": "66446c722c2f391310ba7dffcf5950c1da7ac596",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f1_f4_spectral_action_and_pivotal_framing_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f1_f4_spectral_action_and_pivotal_framing_probe.py"
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge",
+  "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/F1F4SpectralActionAndPivotalFramingBridge.lean",
+  "honest_scientific_verdict": {
+    "F1_retired": false,
+    "F1_status": "OPEN_SHARPENED_BY_PIVOTAL_FRAMING_PARITY_OBSTRUCTION",
+    "F1_summary": "Woronowicz SU_q(2)-bicovariant pivotal trace K_V alone is strictly bar-even (n = 0, [2]_q/2, excluded by > 365,760 sigma on PDG 2024 G_F). Proved exact Pivotal-Framing Parity Obstruction: tr_V(q^n K_V) is bar-even iff n = 0; achieving 1 + q^2 = q [2]_q = tr_{V x V}(K S_+)/[3]_q strictly requires positive chiral ribbon framing (n = +1, Reidemeister-I curl ptr_2(T) = q^2 id_V, N32 orientation bit q > 1).",
+    "F4_retired": false,
+    "F4_status": "OPEN_SHARPENED_BY_SPECTRAL_ACTION_AND_QUILLEN_BISMUT_SEPARATION",
+    "F4_summary": "Three independent algebraic obstructions now constrain F4: (i) Gauge-Bogomolnyi No-Go & Pure-O(4) 1-Loop Sign No-Go (PR #19176); (ii) Connes-Chamseddine Spectral-Action Quartic Separation — lambda_CC^(1/4) = (g_2^2/4)(b/a^2) < 1/8 strictly everywhere (3.23x-5.46x too small at top dominance), while SM-normalized g_2^2(b/a^2) misses lambda_0 = 1/8 at all 4 QOU scales (M_Z +23.8%, M_4C +4.03%, M_R -10.3%, M_U -26.7%; Pati-Salam b/a^2 = 1/4 strictly below 1/8 everywhere); (iii) N28 Quillen-Bismut Z_2-graded supertrace identically annihilates Phi^2 and Phi^4, while ungraded q^4 rescaling breaks bar-evenness. By contrast, the 3D-contact Woronowicz adjoint excess ([3]_q - 3)/(2 pi * [3]_1) = h_0^2/(6 pi) cleanly matches the positive sign and scale of delta_1^BG, with exact q-normalized sibling h_0^2/(2 pi [3]_{q_0}) differing by only 4.16 MeV (0.038 sigma vs PDG 2024). Both 8 lambda_0 = 1 and the 1/(2 pi) loop normalization remain honestly open."
+  },
+  "precision": {
+    "work_dps": 115,
+    "output_dps": 85,
+    "flint_dps": 115,
+    "elapsed_ms": 2105,
+    "max_rel_diff_flint_vs_mpmath": "8.45893671987943204e-115",
+    "per_observable_rel_diff": {
+      "z_Markov": "6.213460236e-116",
+      "tr_V_qK": "9.096351952e-116",
+      "tr_VV_Splus": "5.827726164e-115",
+      "g2sq_MZ": "1.366175146e-116",
+      "g2sq_4C": "4.879149475e-116",
+      "g2sq_R": "9.432955853e-116",
+      "g2sq_U": "6.926275394e-116",
+      "lambda_Pl": "3.944924508e-115",
+      "delta1_BG": "2.351594191e-115",
+      "delta1_q3": "8.45893672e-115",
+      "mH_BG": "1.167680811e-115",
+      "mH_q3": "3.243665557e-115"
+    },
+    "q0_flint_radius": "2.94936600825834711e-117"
+  },
+  "exact_sympy_and_matrix_verification": {
+    "pivotal_hecke_4x4_and_partial_trace_exact": true,
+    "quillen_bismut_supertrace_annihilation_Phi2_Phi4_Phi6": true,
+    "yukawa_pati_salam_and_cauchy_schwarz_sos_exact": true,
+    "casimir_3d_contact_delta1_gap_exact": true,
+    "partial_trace_T_curl_eigenvalue": "q^2 (positive Reidemeister-I ribbon writhe)",
+    "partial_trace_Tinv_curl_eigenvalue": "q^-2 (negative mirror writhe)"
+  },
+  "partI_f1_woronowicz_pivotal_framing_85dps": {
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "h0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+    "H0_eq_h0_sq": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+    "z_Markov": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+    "tr_V_K_bar_even_n0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+    "tr_V_qK_positive_n1": "2.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+    "tr_V_qiK_mirror_nm1": "1.811653754365758058132214822141752124918532537796506307552663870688006250838144854030",
+    "chiral_gap_n1_minus_nm1": "0.4203986998010058731375896913938840599311488851204934939306230554792777786926481943039",
+    "tr_VV_T": "2.477530419702765995558393125520129880585596642646346612678721714285628507781513866625",
+    "tr_VV_TIwahori": "2.750005703985109868816914696311909824470461932430155014603903339702325781361215411331",
+    "tr_VV_Splus": "6.793711912517631858218934031989298134238675893143661123639854136557616061730153313694",
+    "tr_VV_Sminus": "1.811653754365758058132214822141752124918532537796506307552663870688006250838144854030"
+  },
+  "partII_f4_spectral_action_and_quillen_bismut_85dps": {
+    "lambda_0_O4_equipartition": "0.1250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "lambda_Pl_q3sq_over_72": "0.1286687150536030588105896192871012466805647536518980108726275363790985567476270016914",
+    "lambda_UV_h0sq_over_24": "0.001821092022188416225084138986557846240342248363062754543164616535637095015372412598498",
+    "q0_pow4_ungraded_QB": "1.517953249818345937547110182776273639620780509513155213120616413535041751830422362997",
+    "qi0_pow4_mirror_QB": "0.6587818169760303180113037345402395018434538319964893516366646120494737732608459540539",
+    "SM_top_exact_crossing_u2_32pi_over_3": "33.51032163829112787693486275498136409810",
+    "SM_top_exact_crossing_scale_GeV": "33068186.554270484402",
+    "SM_top_exact_crossing_log10_GeV": "7.5194103790362260545",
+    "log10_M4C_GeV": "6.4002079915944477009",
+    "log10_MR_GeV": "10.841104830711907001",
+    "log10_MU_1110_GeV": "16.481496202404536338",
+    "four_scale_spectral_action_table": {
+      "M_Z": {
+        "scale_GeV": "91.056541818478059306",
+        "alpha2_inv": "27.05793009891633463933965236990811576930",
+        "g2_sq": "0.4644246832045165899691256758817317345885",
+        "lambda_CC_quarter_top_1_over_3": "0.03870205693370971583076047299014431121571",
+        "lambda_CC_quarter_PatiSalam_1_over_4": "0.02902654270028228687307035474260823341178",
+        "lambda_CC_quarter_ceiling_1": "0.1161061708011291474922814189704329336471",
+        "lambda_CC_SM_top_1_over_3": "0.1548082277348388633230418919605772448628",
+        "lambda_CC_SM_PatiSalam_1_over_4": "0.1161061708011291474922814189704329336471",
+        "rel_dev_SM_top_vs_lam0_pct": "23.8465821879",
+        "rel_dev_SM_top_vs_lamPl_pct": "20.3153600083",
+        "ratio_lam0_over_quarter_top": "3.22980249381"
+      },
+      "M_4C": {
+        "scale_GeV": "2513089.7081144142030",
+        "alpha2_inv": "32.21150812412182974660973421973579935723",
+        "g2_sq": "0.3901205297788820994030759667623982337920",
+        "lambda_CC_quarter_top_1_over_3": "0.03251004414824017495025633056353318614933",
+        "lambda_CC_quarter_PatiSalam_1_over_4": "0.02438253311118013121269224792264988961200",
+        "lambda_CC_quarter_ceiling_1": "0.09753013244472052485076899169059955844799",
+        "lambda_CC_SM_top_1_over_3": "0.1300401765929606998010253222541327445973",
+        "lambda_CC_SM_PatiSalam_1_over_4": "0.09753013244472052485076899169059955844799",
+        "rel_dev_SM_top_vs_lam0_pct": "4.03214127437",
+        "rel_dev_SM_top_vs_lamPl_pct": "1.06588578178",
+        "ratio_lam0_over_quarter_top": "3.84496555680"
+      },
+      "M_R": {
+        "scale_GeV": "69359320647.393243478",
+        "alpha2_inv": "37.36508614932732485387981606956348294516",
+        "g2_sq": "0.3363131711817397339365533013751120267115",
+        "lambda_CC_quarter_top_1_over_3": "0.02802609759847831116137944178125933555929",
+        "lambda_CC_quarter_PatiSalam_1_over_4": "0.02101957319885873337103458133594450166947",
+        "lambda_CC_quarter_ceiling_1": "0.08407829279543493348413832534377800667788",
+        "lambda_CC_SM_top_1_over_3": "0.1121043903939132446455177671250373422372",
+        "lambda_CC_SM_PatiSalam_1_over_4": "0.08407829279543493348413832534377800667788",
+        "rel_dev_SM_top_vs_lam0_pct": "-10.3164876849",
+        "rel_dev_SM_top_vs_lamPl_pct": "-12.8736225063",
+        "ratio_lam0_over_quarter_top": "4.46012861979"
+      },
+      "M_U_1110": {
+        "scale_GeV": "30303737992151890.222",
+        "alpha2_inv": "45.72636630407670159399210424767728338627",
+        "g2_sq": "0.2748167333217296809141419818648188535708",
+        "lambda_CC_quarter_top_1_over_3": "0.02290139444347747340951183182206823779757",
+        "lambda_CC_quarter_PatiSalam_1_over_4": "0.01717604583260810505713387386655117834817",
+        "lambda_CC_quarter_ceiling_1": "0.06870418333043242022853549546620471339270",
+        "lambda_CC_SM_top_1_over_3": "0.09160557777390989363804732728827295119026",
+        "lambda_CC_SM_PatiSalam_1_over_4": "0.06870418333043242022853549546620471339270",
+        "rel_dev_SM_top_vs_lam0_pct": "-26.7155377809",
+        "rel_dev_SM_top_vs_lamPl_pct": "-28.8050885285",
+        "ratio_lam0_over_quarter_top": "5.45818292019"
+      }
+    }
+  },
+  "partIII_f4_3d_contact_casimir_delta1_85dps": {
+    "delta1_BG_h0sq_over_6pi": "0.002318686377252015859268650721609008279561906330179931007078915692766462998901875468478",
+    "delta1_q3_h0sq_over_2pi_q3": "0.002285391117005937569653978623025935183122876347947095971808118798020639299076959849386",
+    "delta1_gap_BG_minus_q3": "3.329526024607828961467209858307309643902998223283503527079689474582369982491561909166e-5",
+    "relative_delta1_gap_h0sq_over_q3": "0.01435953588753045010850860971447590877689",
+    "mH_tree_Plancherel_GeV": "124.9033763139827671373810719773994824563037100132116264364521666682644273714562651926",
+    "mH_with_delta1_BG_GeV": "125.1929880711147810858626047594006121331202016200513479786644339290203136627175371678",
+    "mH_with_delta1_q3_GeV": "125.1888293806947931787848035743383666484995064331279348098334721446192390901567661674",
+    "mH_BG_minus_q3_MeV": "4.1586904199879070778"
+  },
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "benchmarks": {
+      "role": "experimental_comparison_target_only",
+      "provenance_note": "Authoritative experimental metrology (CODATA 2022, PDG 2024) and published spectral-action reference benchmarks (Chamseddine-Connes-Marcolli 2007, Chamseddine-Connes 2012) strictly isolated for post-hoc comparison; ZERO external values enter QOU derivations or assertions.",
+      "authoritative_sources": [
+        "CODATA 2022 (E. Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025))",
+        "PDG 2024 (S. Navas et al., Phys. Rev. D 110, 030001 (2024))",
+        "Chamseddine, Connes & Marcolli (2007), Adv. Theor. Math. Phys. 11, 991, arXiv:hep-th/0610241",
+        "Chamseddine & Connes (2012), Resilience of the Spectral Standard Model, JHEP 09 (2012) 104, arXiv:1208.1030"
+      ],
+      "PDG_2024_mH_GeV": {
+        "value": "125.20",
+        "unc": "0.11",
+        "source": "ATLAS+CMS / PDG 2024"
+      },
+      "PDG_2024_GF_GeV_m2": {
+        "value": "1.1663788e-5",
+        "unc": "0.0000006e-5",
+        "source": "MuLan / PDG 2024"
+      },
+      "PDG_2024_MZ_GeV": {
+        "value": "91.1876",
+        "unc": "0.0021",
+        "source": "LEP / PDG 2024"
+      },
+      "CODATA_2022_alpha_inv": {
+        "value": "137.035999177",
+        "unc": "0.000000021",
+        "source": "CODATA 2022"
+      },
+      "CCM_2007_top_dominance_mH_GeV": {
+        "value": "170",
+        "unc": "10",
+        "source": "Chamseddine-Connes-Marcolli 2007 (top-dominance boundary at M_U without sigma singlet)"
+      },
+      "CC_2012_sigma_singlet_mH_GeV": {
+        "value": "125.5",
+        "unc": "1.5",
+        "source": "Chamseddine-Connes 2012 (with real scalar sigma field restoring m_H ~ 125 GeV)"
+      }
+    },
+    "post_hoc_higgs_mass_pulls_vs_PDG2024": {
+      "mH_tree_pull_sigma": "-2.696578964",
+      "mH_BG_h0sq_over_6pi_pull_sigma": "-0.06374480805",
+      "mH_q3_h0sq_over_2pi_q3_pull_sigma": "-0.1015510846",
+      "BG_vs_q3_separation_sigma": "0.03780627655"
+    },
+    "post_hoc_f1_reference_note": "Upstream f1-f4-custodial-effective-action.witness.json confirms n = +1 (S_+) sits at -0.053 sigma on PDG 2024 G_F while bar-even n = 0 ([2]_q/2) is excluded by > 365,760 sigma.",
+    "upstream_f1_z_Markov_check_85dps": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878480"
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

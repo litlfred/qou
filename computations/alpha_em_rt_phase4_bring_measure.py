@@ -258,7 +258,10 @@ def main() -> int:
                "dim H¹(M_Bring) = 2g = 8 — same Bring cohomology object "
                "used in the n=2 leading shift dim H¹/Area = 2/(3π).",
     )
-    builder.save()
+    builder.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Bring's curve RT 2-loop measure geometry; no q0 dependence",
+    })
     return 0
 
 

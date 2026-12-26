@@ -30,6 +30,23 @@ turn** after another agent has advanced `origin/main`, open PRs, and
 
 ---
 
+## 0. Turn-0 Remote Cold-Pickup Checklist (EXECUTE BEFORE CLONING OR SPAWNING)
+
+When taking over a stalled swarm on a fresh remote VM, complete these 6 steps in order before spawning workers:
+
+1. **Verify remote GitHub write scope first:** `gh auth status` and `gh repo clone` succeed read-only even when `<project_resources>` is absent, causing silent `HTTP 403 Resource not accessible by integration` on the first `git push` / `gh pr create` / `gh pr merge` / issue update. Confirm this conversation is inside its project (e.g. `qou-swarm`) with **every** target repository attached (`litlfred/qou`, plus companion repos such as `litlfred/quantum-topology`) before spawning workers.
+2. **Read the Target Repos & Toolchains header** at the top of the living handover (`qou-hd24` / Issue `#18883` / `swarm_handover.md`) so companion repos and distinct Lean toolchains (e.g. `litlfred/qou@v4.24.0`, `litlfred/quantum-topology@v4.33.1`) are installed in parallel from Turn 0.
+3. **NEVER run bare `gh repo clone litlfred/qou`:** a full multi-branch clone downloads `7+ GB` of historical `cat/folio-assistant-sci/lake-cache/*` orphan branches. Always use a single-branch clone:
+   ```bash
+   gh repo clone litlfred/qou <dir> -- --single-branch --branch main
+   ```
+   (If using `--depth=N` for speed, serialize all concurrent fetches across shared worktrees with `flock -w 60 /tmp/qou-git-fetch.lock git fetch -q --no-tags origin ...` to prevent `.git/shallow.lock` contention.)
+4. **Run `bash scripts/swarm-vm-bootstrap.sh` once on `main`:** mounts `cat-harness`/`folio-assistant` via `.github/mount-from-lock.sh`, runs `bun install`, restores base Lean/Mathlib oleans (`scripts/lean-cache-restore.sh`), adds the 6 mounted platform directories to `.git/info/exclude`, creates isolated worker worktrees with symlinked shared mounts/`node_modules`/`.lake` + `0`-byte `cp -aln` hardlinked QOU oleans, and **pre-warms `/tmp/strangler-ratchet-base-*` once on `main`** so sibling workers never trigger a cold ratchet thundering herd.
+5. **Arm the 10-minute monitor / 20-minute report timer on Turn 1:** On hosts with a `600 s` non-daemon command timeout, chain `sleep 590` ticks (10-min silent orphan/disk sweep -> re-arm -> 20-min full status report updating `swarm_handover.md`, Issue `#18883`, and bean `qou-hd24`).
+6. **Enforce single-job throttling in every worker launch prompt:** `LEAN_NUM_THREADS=1`, `-j 1` / `--jobs 1`, `nice -n 15`, no `--delete-branch`, no `git gc`, and no staging of `qou-v0t8` contended audit witnesses (`swarm-sibling-launch.md` §2).
+
+---
+
 ## 1. Outgoing Readiness — Write-Ahead Epic Checkpointing (`STRICT`)
 
 Coordinators and research managers MUST checkpoint to `origin/cat/cat-harness/beans`

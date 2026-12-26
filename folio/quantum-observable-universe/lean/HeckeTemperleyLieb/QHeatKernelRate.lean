@@ -10,7 +10,7 @@ since landed:
 
 * `qJM`, `barSymJMSum` and its centrality — `HeckeTemperleyLieb.QJucysMurphy`;
 * `barSymJMSum_block_eigenvalue_of_pos` — `HeckeTemperleyLieb.QJucysMurphyEigen`
-  (Ram 1997, Thm 4.1), for every `λ ⊢ N`, `N ≥ 1`, at generic `q`.
+  (Ram 1997, Thm 3.22), for every `λ ⊢ N`, `N ≥ 1`, at generic `q`.
 
 This file does the next, purely algebraic step. Nothing here is evaluated at any anchor,
 and no number from measurement enters.

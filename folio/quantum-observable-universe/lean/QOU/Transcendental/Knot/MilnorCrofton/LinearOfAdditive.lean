@@ -1,3 +1,4 @@
+import QOU.Core.ClosedPolygon
 import QOU.Transcendental.Knot.MilnorCrofton.SineRule
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
@@ -127,8 +128,8 @@ section Crofton
 variable [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
 variable {n : ℕ}
 
-/-- The `i`-th edge vector `p (i+1) - p i` of the closed polygon `p`. -/
-def edge (p : Fin n → V) (i : Fin n) : V := p (finRotate n i) - p i
+/-! The edges of a closed polygon are in `QOU/Core/ClosedPolygon.lean`, over any commutative group. -/
+export QOU.Core.ClosedPolygon (edge sum_edge)
 
 /-- The number of vertices of `p` at which the height `⟪u, ·⟫` has a strict local
 maximum: the height rises along edge `i` and falls along edge `i+1`. -/

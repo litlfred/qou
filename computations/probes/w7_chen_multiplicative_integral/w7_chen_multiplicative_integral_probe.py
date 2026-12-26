@@ -162,72 +162,133 @@ class SpectralPicardChenSolver:
                         prod *= xl - nodes[r]
                 denom.append(prod)
 
-            def lagrange_eval(ell: int, u: mpf) -> mpf:
-                num = mpf(1)
-                for r in range(s_nodes):
-                    if r != ell:
-                        num *= u - nodes[r]
-                return num / denom[ell]
-
             # Exact spectral integration matrix S_{m, ell} = int_0^{x_m} L_ell(u) du
             # Degree(L_ell) = s - 1 <= 2s - 1, so s-point Gauss-Legendre is exact.
+            # Precompute nodal product P(u) = prod_r (u - nodes[r]) per (m, k) for O(s^3) build.
             s_mat: list[list[mpf]] = []
+            inv_denom = [mpf(1) / d for d in denom]
             for m in range(s_nodes):
                 xm = nodes[m]
-                row_m = []
-                for ell in range(s_nodes):
-                    acc = mpf(0)
-                    for k in range(s_nodes):
-                        acc += weights[k] * lagrange_eval(ell, xm * nodes[k])
-                    row_m.append(+xm * acc)
-                s_mat.append(row_m)
+                acc_row = [mpf(0)] * s_nodes
+                for k in range(s_nodes):
+                    u = xm * nodes[k]
+                    wk = weights[k]
+                    diffs = [u - nodes[r] for r in range(s_nodes)]
+                    zero_idx = -1
+                    for r, dr in enumerate(diffs):
+                        if dr == 0:
+                            zero_idx = r
+                            break
+                    if zero_idx >= 0:
+                        acc_row[zero_idx] += wk
+                    else:
+                        p_u = mpf(1)
+                        for dr in diffs:
+                            p_u *= dr
+                        wk_pu = wk * p_u
+                        for ell in range(s_nodes):
+                            acc_row[ell] += wk_pu * inv_denom[ell] / diffs[ell]
+                s_mat.append([+xm * a for a in acc_row])
 
         self.nodes = [+x for x in nodes]
         self.weights = [+w for w in weights]
         self.s_mat = [[+v for v in row] for row in s_mat]
+        import flint as _flint
+        _flint_dps = WORK_DPS + GUARD_DPS + 12
+        _old_dps = _flint.ctx.dps
+        _flint.ctx.dps = _flint_dps
+        try:
+            self._flint = _flint
+            self._flint_dps = _flint_dps
+            self._w_acb = _flint.acb_mat(1, s_nodes, [_flint.acb(mp.nstr(w, _flint_dps)) for w in weights])
+            self._s_acb = _flint.acb_mat(
+                s_nodes,
+                s_nodes,
+                [_flint.acb(mp.nstr(s_mat[m][ell], _flint_dps)) for m in range(s_nodes) for ell in range(s_nodes)],
+            )
+        finally:
+            _flint.ctx.dps = _old_dps
 
     def integrate_interval(
         self, a_func, d: int, t0: mpf, t1: mpf, n_sub: int = 1
     ) -> list[list[mpc]]:
         """Integrate Phi'(t) = A(t) Phi(t), Phi(t0) = I_d, across [t0, t1] via n_sub subintervals."""
-        tol = mpf(10) ** (-(WORK_DPS + 12))
-        h = (t1 - t0) / mpf(n_sub)
-        h_c = mpc(h)
-        total = mat_eye(d)
-        s = self.s
-        weights = self.weights
-        s_mat = self.s_mat
-        for step in range(n_sub):
-            a_left = t0 + mpf(step) * h
-            b_nodes = [mat_scale(h_c, a_func(a_left + h * self.nodes[m])) for m in range(s)]
-            j_cur = [mat_eye(d) for _ in range(s)]
-            phi_step = mat_eye(d)
-            for _ in range(160):
-                bj = [mat_mul(b_nodes[ell], j_cur[ell]) for ell in range(s)]
-                # Transpose bj[ell][r][c] -> bj_rc[r][c][ell] for tight 1D dot products
-                bj_rc = [
-                    [[bj[ell][r][c] for ell in range(s)] for c in range(d)]
-                    for r in range(d)
-                ]
-                end_term = [
-                    [sum(weights[ell] * bj_rc[r][c][ell] for ell in range(s)) for c in range(d)]
-                    for r in range(d)
-                ]
-                phi_step = mat_add(phi_step, end_term)
-                if mat_inf_norm(end_term) < tol:
-                    break
-                j_cur = [
-                    [
+        _flint = self._flint
+        _flint_dps = self._flint_dps
+        _old_dps = _flint.ctx.dps
+        _flint.ctx.dps = _flint_dps
+        try:
+            _acb = _flint.acb
+            _acb_mat = _flint.acb_mat
+            _arb = _flint.arb
+            tol_arb = _arb(10) ** (-(WORK_DPS + 12))
+            h = (t1 - t0) / mpf(n_sub)
+            h_c = mpc(h)
+            s = self.s
+            dd = d * d
+            w_acb = self._w_acb
+            s_acb = self._s_acb
+            eye_d = _acb_mat(d, d, [1 if r == c else 0 for r in range(d) for c in range(d)])
+            total = eye_d
+
+            def _to_acb(z: mpc):
+                return _acb(mp.nstr(z.real, _flint_dps), mp.nstr(z.imag, _flint_dps))
+
+            for step in range(n_sub):
+                a_left = t0 + mpf(step) * h
+                b_nodes = [
+                    _acb_mat(
+                        d,
+                        d,
                         [
-                            sum(s_mat[m][ell] * bj_rc[r][c][ell] for ell in range(s))
+                            _to_acb(h_c * row[c])
+                            for row in a_func(a_left + h * self.nodes[m])
                             for c in range(d)
-                        ]
-                        for r in range(d)
-                    ]
+                        ],
+                    )
                     for m in range(s)
                 ]
-            total = mat_mul(phi_step, total)
-        return total
+                j_cur = [eye_d for _ in range(s)]
+                phi_step = eye_d
+                for _ in range(160):
+                    bj_entries = []
+                    for ell in range(s):
+                        prod = b_nodes[ell] * j_cur[ell]
+                        for r in range(d):
+                            for c in range(d):
+                                bj_entries.append(prod[r, c])
+                    bj_flat = _acb_mat(s, dd, bj_entries)
+                    end_flat = w_acb * bj_flat
+                    end_mat = _acb_mat(d, d, [end_flat[0, idx] for idx in range(dd)])
+                    phi_step = phi_step + end_mat
+                    # Infinity norm of end_mat in FLINT
+                    max_row = _arb(0)
+                    for r in range(d):
+                        rs = _arb(0)
+                        for c in range(d):
+                            rs += abs(end_mat[r, c])
+                        if rs > max_row:
+                            max_row = rs
+                    if max_row < tol_arb:
+                        break
+                    j_flat = s_acb * bj_flat
+                    j_cur = [
+                        _acb_mat(d, d, [j_flat[m, r * d + c] for r in range(d) for c in range(d)])
+                        for m in range(s)
+                    ]
+                total = phi_step * total
+            return [
+                [
+                    mpc(
+                        mpf(total[r, c].real.mid().str(_flint_dps, radius=False)),
+                        mpf(total[r, c].imag.mid().str(_flint_dps, radius=False)),
+                    )
+                    for c in range(d)
+                ]
+                for r in range(d)
+            ]
+        finally:
+            _flint.ctx.dps = _old_dps
 
     def integrate_scalar_1form(self, f_func, t0: mpf, t1: mpf) -> mpc:
         h = t1 - t0
@@ -634,11 +695,11 @@ def main() -> int:
             p_invs[name][j] = mat_inv(p_j)
 
             # Hecke quadratic (P - q_0 I)(P + q_0^{-1} I) = 0
-            quad = mat_mul(
+            quad_rel = mat_mul(
                 mat_sub(p_j, mat_scale(mpc(q0), mat_eye(d))),
                 mat_add(p_j, mat_scale(mpc(qi0), mat_eye(d))),
             )
-            q_err = mat_inf_norm(quad)
+            q_err = mat_inf_norm(quad_rel)
             if q_err > max_quad_err:
                 max_quad_err = q_err
 

@@ -1,0 +1,319 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T17:50:34.031955+00:00",
+  "commitSha": "730d0b8e26d95d30f09a36dd5656dccb6b7e9346",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge (exact SymPy ring verification)"
+    },
+    {
+      "name": "sirlin_A0_sq_sqrt2_cancellation_exact",
+      "computed": "1389.826533518359861072691899754645466318850898433501956253974602733342779515015763077",
+      "expected": "1389.826533518359861072691899754645466318850898433501956253974602733342779515015763077",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.sirlin_A0_sq_eq_pi_alpha_vsq"
+    },
+    {
+      "name": "ew_vev_sigma_minus1_cubic_residual_zero",
+      "computed": "0e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakBringSchwingerBridge.ewFixedPoint_iff_cubicP (promoted sigma=-1)"
+    },
+    {
+      "name": "sirlin_1L_cleared_quadratic_residual_zero",
+      "computed": "0e-92",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.sirlin_cleared_quadratic_and_discriminant"
+    },
+    {
+      "name": "sirlin_plancherel_cleared_quadratic_residual_zero",
+      "computed": "0e-92",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.sirlin_cleared_quadratic_and_discriminant"
+    },
+    {
+      "name": "sirlin_completed_square_discriminant_exact",
+      "computed": "20369529.45572472498722221310222240729064234042971811421248034517087569506876232422307",
+      "expected": "20369529.45572472498722221310222240729064234042971811421248034517087569506876232422307",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.sirlin_cleared_quadratic_and_discriminant"
+    },
+    {
+      "name": "sirlin_upper_branch_difference_identity_exact",
+      "computed": "4844.077662457096746053020418805435925373314662576913220884004504794788771179872554776",
+      "expected": "4844.077662457096746053020418805435925373314662576913220884004504794788771179872554776",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.sirlin_upper_branch_difference_identity"
+    },
+    {
+      "name": "sirlin_monotonicity_order_born_gt_plancherel_gt_1L",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.sirlin_monotone_in_dr"
+    },
+    {
+      "name": "sirlin_upper_branch_condition_cW2_gt_half",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.sirlin_upper_branch_unique"
+    },
+    {
+      "name": "sirlin_veltman_drho_positive_and_qcd_reduces",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.sirlin_veltman_top_raises_MW"
+    },
+    {
+      "name": "custodial_tree_rho_equals_one_at_T_zero",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.custodial_tree_rho_one_iff_T_zero"
+    },
+    {
+      "name": "z_channel_born_weights_sum_exact",
+      "computed": "43.80638073943395666226275800801174295491012806088586829861923877398581964628827759687",
+      "expected": "43.80638073943395666226275800801174295491012806088586829861923877398581964628827759687",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.z_channel_born_weights_identities"
+    },
+    {
+      "name": "z_channel_weights_strictly_positive_sos",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.z_channel_weights_strictly_positive"
+    },
+    {
+      "name": "z_nnu_generation_lock_exact_three_armA",
+      "computed": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.z_nnu_generation_lock_unique"
+    },
+    {
+      "name": "z_nnu_generation_lock_exact_three_armB",
+      "computed": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.z_nnu_generation_lock_unique"
+    },
+    {
+      "name": "z_Rl_qcd_strictly_exceeds_born",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.z_Rl_qcd_monotonicity"
+    },
+    {
+      "name": "z_bb_top_vertex_suppresses_rho_b",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.z_bb_top_vertex_reduces_rho_b"
+    },
+    {
+      "name": "higgs_custodial_width_channel_sum_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakPrecisionMWAndZWidthBridge.higgs_width_channel_sum_positive"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 13,
+  "computation": "electroweak-precision-mw-and-zwidth-bridge",
+  "scriptFile": "electroweak_precision_mw_and_zwidth_bridge_probe.py",
+  "scriptHash": "ca912494784b",
+  "scriptCommitSha": "730d0b8e26d95d30f09a36dd5656dccb6b7e9346",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/electroweak_precision_mw_and_zwidth_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/electroweak_precision_mw_and_zwidth_bridge_probe.py"
+  },
+  "description": "100-dps flint.arb (85-dps output) + exact SymPy verification of QOU/StandardModel/ElectroweakPrecisionMWAndZWidthBridge.lean: Sirlin Delta r & M_W, custodial (S,T,U) protection, Z-boson partial/total widths (Gamma_Z, Gamma_ll, Gamma_inv, R_l, N_nu = 3), and custodial Higgs width Gamma_H atop promoted sigma = -1 v_weak (#18946), custodial m_H (#18929), 2L m_t (#18944), and Form C 1/alpha (#18950); uses measured PDG M_Z and m_tau (row F22, External input; tier-1 remedy #9).",
+  "parameters": {
+    "work_dps": 105,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "measured_inputs": "PDG M_Z = 91.1876 GeV, PDG m_tau (row F22, External input)"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge",
+    "qou_substrate_electroweak_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
+      "strangler_lane": "F29-Wave-5-Electroweak-Continuum-Substrate-Bridges",
+      "pillars_used": [
+        "Pillar1_Fermi_VA_EW_Radiative",
+        "Pillar4_ZPole_Neutral_Current"
+      ]
+    },
+    "sympy_stage_t2_defects": {
+      "sirlin_discriminant_defect": 0,
+      "sirlin_difference_defect": 0,
+      "z_had6_poly_defect": 0,
+      "z_tot6_poly_defect": 0,
+      "z_lep_sos_defect": 0,
+      "z_had_sos_defect": 0,
+      "z_tot_sos_defect": 0,
+      "z_quarter_ratio_defect": 0,
+      "custodial_rho_T_defect": 0
+    },
+    "qou_zero_fit_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_inv_formC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "v_weak_sigma_minus1_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+      "G_F_sigma_minus1_GeV_inv2": "1.166378768165449885628306539236065163919796382496677638006352223419393997024011372472e-5",
+      "m_H_custodial_1L_GeV": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
+      "m_H_custodial_tree_GeV": "124.9033763143389650273011690892112902729368439634445604127210931448851850860055951496",
+      "m_t_pole_2L_GeV": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_s_MZ_upward": "0.1179500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_s_MZ_cks_comparison": "0.1170698993483193243700000000000000000000000000000000000000000000000000000000000000000",
+      "sin2_thetaW_MSbar_DGG": "0.2312471578664886739376013054297275995461621323463200000000000000000000000000000000000",
+      "M_Z_anchor_GeV": "91.18760000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "sirlin_mw_bridge_85dps": {
+      "A0_GeV": "37.28037732532169343725370157700078167174547408806287421348006410674328574019235778074",
+      "Delta_alpha_lep_1L_2L": "0.03149843499042106737410478337165461004818560768185962917934889841359288501082109419826",
+      "Delta_alpha_had5_QOU_SVZ_VMD": "0.02753353072459400105270553662676186730178291547789229598312820687542250755942415985242",
+      "Delta_alpha_tot": "0.05900632644722438168580791110201761428884381724322067273358343534670865103072769142654",
+      "Delta_rho_1L_Veltman": "0.009326152198024788221615717044309275041306949018147221091414871040713518764208167583429",
+      "Delta_rho_1L_2L_3L_QCD": "0.008247964178288468194171794453086923544189062293721784247189498554349253827780807075353",
+      "M_W_born_dr0_GeV": "80.93886375742246908979081088033693921987869091159158900956689475659506868226319919236",
+      "M_W_1L_sirlin_ms80_qcd_GeV": "80.34809157329370148610220535259512408125352751649010174408936749560587016904380538785",
+      "Delta_r_1L_sirlin_ms80_qcd": "0.03724240627436823971799306536363379643809457760684779567666901795730665281630222993893",
+      "M_W_plancherel_torus_link_GeV": "80.35516179928516799172637338248439776660695882591349149941596628744949040273735002324",
+      "Delta_r_plancherel_QOU": "0.03682324714686603896852848115932668276152924364629736408752209204181973389231345673133",
+      "sW2_on_shell_plancherel": "0.2234740228021060312613284474229852805928914045449397436443563452787769862402089556136",
+      "M_W_plancherel_minus_sirlin1L_MeV": "7.0702259914665",
+      "M_W_1L_pull_sigma_vs_PDG": "-1.5870997523533",
+      "M_W_plancherel_pull_sigma_vs_PDG": "-1.0555038131453",
+      "M_W_born_pull_sigma_vs_PDG": "42.831861460336",
+      "T_oblique_implied_vs_PDG_MW": "0.032893125683567"
+    },
+    "z_boson_widths_bridge_85dps": {
+      "Born_Gamma_Z_GeV": "2.422238842944738379888673089256436890367206942278258737797906239597710186393991339954",
+      "Born_R_l": "20.07442085763203942663252109730460062426352296092250866292882811213493918205502351309",
+      "R_QCD_3L": "1.038855392984964914004377648500274565281489147982363232890990318871180222956318021357",
+      "arm_A_pure_1L_top_higgs_plus_3L_QCD": {
+        "rho_f": "1.0083641108610",
+        "rho_b": "0.99582523463574",
+        "Gamma_nu_MeV": "167.27006494925",
+        "Gamma_inv_MeV": "501.81019484774",
+        "Gamma_inv_pull_sigma": "1.8734632318266",
+        "Gamma_ll_MeV": "84.261331640614",
+        "Gamma_ll_pull_sigma": "3.2247865187707",
+        "Gamma_had_MeV": "1747.8271213232",
+        "Gamma_had_pull_sigma": "1.7135606615854",
+        "Gamma_Z_GeV": "2.502421311092753478401704653803937989853325068840483489038307223499721456883244098163",
+        "Gamma_Z_pull_sigma": "3.0092656925015",
+        "R_l": "20.74293258001053758454178572799578197192641379890857901066530612026507988337838987589",
+        "R_l_pull_sigma": "-0.96269679957850",
+        "N_nu": "3.0000000000000"
+      },
+      "arm_B_full_2L_EW_rho_plus_3L_QCD": {
+        "rho_f": "1.0050100000000",
+        "rho_b": "0.99251283170595",
+        "Gamma_nu_MeV": "166.71367630400",
+        "Gamma_inv_MeV": "500.14102891199",
+        "Gamma_inv_pull_sigma": "0.76068594132885",
+        "Gamma_ll_MeV": "83.981054065708",
+        "Gamma_ll_pull_sigma": "-0.034255049906834",
+        "Gamma_had_MeV": "1742.0133424832",
+        "Gamma_had_pull_sigma": "-1.1933287583994",
+        "Gamma_Z_GeV": "2.494097533592318453444099887532235342580859432582510543567757136685297853882943705303",
+        "Gamma_Z_pull_sigma": "-0.60976800333980",
+        "R_l": "20.74293258001053758454178572799578197192641379890857901066530612026507988337838987589",
+        "R_l_pull_sigma": "-0.96269679957850",
+        "N_nu": "3.0000000000000"
+      }
+    },
+    "higgs_custodial_width_sanity_check": {
+      "m_H_GeV": "125.19298807147",
+      "Gamma_bb_MeV": "2.3642901637920",
+      "Gamma_WW_MeV": "0.79774733613737",
+      "Gamma_gg_MeV": "0.34181488145799",
+      "Gamma_tautau_MeV": "0.25912554503651",
+      "Gamma_cc_MeV": "0.11759654507552",
+      "Gamma_ZZ_MeV": "0.086059367270894",
+      "Gamma_H_total_MeV": "3.9666338387703",
+      "BR_bb_pct": "59.604446991885",
+      "BR_WW_pct": "20.111443822722",
+      "BR_gg_pct": "8.6172532013682",
+      "BR_tautau_pct": "6.5326308292888",
+      "BR_cc_pct": "2.9646433186275",
+      "BR_ZZ_pct": "2.1695818361085",
+      "PDG2024_HXSWG_SM_MeV": "4.0700000000000"
+    },
+    "comparison_boundary_pdg2024": {
+      "M_W_GeV": "80.3692",
+      "M_W_unc_GeV": "0.0133",
+      "M_Z_GeV": "91.1876",
+      "M_Z_unc_GeV": "0.0021",
+      "Gamma_Z_GeV": "2.4955",
+      "Gamma_Z_unc_GeV": "0.0023",
+      "Gamma_ll_MeV": "83.984",
+      "Gamma_ll_unc_MeV": "0.086",
+      "Gamma_inv_MeV": "499.0",
+      "Gamma_inv_unc_MeV": "1.5",
+      "Gamma_had_MeV": "1744.4",
+      "Gamma_had_unc_MeV": "2.0",
+      "R_l": "20.767",
+      "R_l_unc": "0.025",
+      "Gamma_H_SM_MeV": "4.07"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -1,0 +1,260 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T08:15:52.882053+00:00",
+  "commitSha": "f7d5f6acd0197f4172c4ee4ad542075c7763cfea",
+  "assertions": [
+    {
+      "name": "sympy_all_8_stage_t2_identities_and_3clause_independence",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 8 exact SymPy checks passed (0 defects): QuadAlg2 associativity & gr=exterior, single-idempotent multi-level collapse, BMW cubic expansion, unpolarised rank-2 N36 gap & q->-q swap, bosonic N18 level-shift law, Borromean depressed cubic -(u^3-3u-1), sharp integer bracket 157/100 < q_* < 158/100, and complete 5x2 3-clause independence table."
+    },
+    {
+      "name": "exact_closed_form_borromean_zero_q_star_via_2cos_pi_over_9",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact algebraic root q_* = 1.57334424119898 in (1.57, 1.58) with |t(q_*)| = 5.075883675e-116 < 1e-100 while H_3(q_*) remains 100% semisimple ([2]_{q_*}=2.208933055 > 2, [3]_{q_*}=3.879385242 > 3)."
+    },
+    {
+      "name": "physical_domain_boson_convergence_and_countermodel_separation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "At physical boundary x=1, q_0=1.10997858275: bosonic Verma Fock space is strictly positive and convergent (floor hbar_q0=0.09908171604 > 0, P_bos_denom=0.0005312454239, P_bos=1882.369156); global-total countermodels strictly separate: P_ext=51.25989774 < P_Gentile2=189.8649977 < P_N36_rank2=2627.577116; at x=q_0 pole wall: boson=0, ext=2, Gentile2=3, rank2-N36=4; Koszul residual=1.5862136e-117."
+    },
+    {
+      "name": "global_dual_flint_mpmath_agreement_below_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max |flint.arb(400-bit) - mpmath(115-dps)| across all 13 quantities = 3.7527429254e-110 (< 1e-100); max FLINT ball rad = [1.0670546043035823465160875333700647242096884739720490454897666971545925298523628478517058889989634738353511112881142334e-113 +/- 2.98e-232]."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 826,
+  "computation": "n20-noncircular-level-algebra",
+  "scriptFile": "n20_noncircular_level_algebra_probe.py",
+  "scriptHash": "fdc0fcdbd0b5",
+  "scriptCommitSha": "f7d5f6acd0197f4172c4ee4ad542075c7763cfea",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n20_noncircular_level_algebra_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n20_noncircular_level_algebra_probe.py"
+  },
+  "description": "Certified 115-dps dual FLINT (400-bit) + mpmath (115-dps) + exact SymPy non-circular audit of reopened Named Choice N20: decomposing Clause A (one-generator quadratic level algebra vs single-idempotent collapse and cubic BMW Gentile r=2), Clause B (N36 extension to slot levels: unpolarised rank-d (1+y)^d obstruction vs rank-1 polarised lock), and Clause C (generic q > 1 semisimplicity vs physical [0, 1] bosonic convergence and exact closed-form Borromean zero q_* via u_* = 2 cos(pi/9)).",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 400,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.N20NonCircularLevelAlgebraBridge"
+  },
+  "data": {
+    "sympy_and_independence": {
+      "checks": {
+        "clauseA_quad_alg2_associative_and_gr_exterior": true,
+        "clauseA_single_idempotent_multi_level_collapse": true,
+        "clauseA_bmw_cubic_polynomial_expansion": true,
+        "clauseB_unpolarised_rank2_gap_and_q_sign_swap": true,
+        "clauseC_bosonic_n18_level_shift_law": true,
+        "clauseC_borromean_depressed_cubic_u3_minus_3u_minus_1": true,
+        "clauseC_sharp_integer_bracket_157_158_over_100": true,
+        "three_clause_mutual_independence_truth_table": true
+      },
+      "all_symbolic_passed": true,
+      "integer_bracket_numerators": {
+        "N_157_100_positive": "993374285690916582030399",
+        "N_158_100_negative": "-2106197641544471035662336"
+      },
+      "truth_table_passing_sets": {
+        "route1_quad_global_core": [
+          [
+            "exterior",
+            "fidelity"
+          ]
+        ],
+        "route2_polarised_n36_core": [
+          [
+            "exterior",
+            "fidelity"
+          ]
+        ],
+        "drop_clauseA_quadratic": [
+          [
+            "exterior",
+            "fidelity"
+          ],
+          [
+            "gentile2",
+            "fidelity"
+          ],
+          [
+            "spinDoubled",
+            "fidelity"
+          ],
+          [
+            "trivialEmpty",
+            "fidelity"
+          ]
+        ],
+        "drop_clauseC1_keep_phys_unit_interval": [
+          [
+            "exterior",
+            "fidelity"
+          ],
+          [
+            "boson",
+            "fidelity"
+          ]
+        ],
+        "drop_clauseC2_core_totality": [
+          [
+            "exterior",
+            "fidelity"
+          ],
+          [
+            "exterior",
+            "inverse"
+          ]
+        ],
+        "unpolarised_n36_global_core": [
+          [
+            "exterior",
+            "fidelity"
+          ],
+          [
+            "spinDoubled",
+            "fidelity"
+          ]
+        ]
+      }
+    },
+    "exact_closed_form_borromean_zero": {
+      "formula": "u_* = 2*cos(pi/9), h_* = sqrt(u_* - 1), q_* = (h_* + sqrt(u_* + 3))/2",
+      "u_star": "1.879385241571816768108218554649462939872416268528929266180573325548442421991778917899",
+      "h_star": "0.9377554273752921170603763306836099648351503943957203827542286212412530428524947554317",
+      "q_star": "1.573344241198984535140076226259311038893941005160335043969003905366960925252597760108",
+      "t_core_residual_mpmath": "5.0758836746313e-116",
+      "t_core_residual_flint_ball": "[+/- 9.69e-119]",
+      "qInt2_at_q_star": "2.208933055022676953219776121835012112952731615924949705183779189492668807652700764784",
+      "qInt3_at_q_star": "3.879385241571816768108218554649462939872416268528929266180573325548442421991778917899"
+    },
+    "slot_product_countermodels_at_x1_q0": {
+      "levels_M": 1400,
+      "q0_ambient": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "boson_uniform_floor_hbar_q0": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "slot_exterior_1_plus_y": "51.25989773763044779487880994663098361361950709308786984319715603311822748590714762273",
+      "slot_boson_denom_1_minus_y": "0.0005312454238565938938014011125625473815697240242802729049616178597187204039325175581843",
+      "slot_boson_val_1_over_1_minus_y": "1882.369155748141053266154524590870797783918991746220482812789082566242682135546413369",
+      "slot_gentile2_bmw_cubic": "189.8649977158740802933237595009784647638021460237008357813517805844220843001935081447",
+      "slot_unpolarised_N36_rank2_V": "2627.577116072331100157407364767192849440887137664871380906535915262054065330357800796",
+      "slot_koszul_sq_product": "0.02723158610047314565540830757256253594982477506733961325169136061313810124296276779267",
+      "koszul_product_residual_mpmath": "1.58621364832228e-117",
+      "koszul_product_residual_flint": "[+/- 1.53e-118]",
+      "at_m0_pole_wall_x_eq_q0": {
+        "boson_factor": "0",
+        "exterior_factor": "2",
+        "gentile2_factor": "3",
+        "unpolarised_N36_rank2_factor": "4"
+      }
+    },
+    "dual_engine_agreement": {
+      "flint_prec_bits": 400,
+      "mpmath_work_dps": 115,
+      "max_abs_diff": "3.7527429254e-110",
+      "max_flint_ball_radius": "[1.0670546043035823465160875333700647242096884739720490454897666971545925298523628478517058889989634738353511112881142334e-113 +/- 2.98e-232]",
+      "per_quantity_abs_diff": {
+        "u_star_2cos_pi_over_9": "2.537941837e-115",
+        "h_star_borromean_zero": "1.268970919e-116",
+        "q_star_borromean_zero": "3.045530205e-115",
+        "t_core_at_q_star": "5.07232089e-116",
+        "qInt2_at_q_star": "4.568295307e-115",
+        "qInt3_at_q_star": "2.537941837e-115",
+        "boson_phys_floor_hbar_q0": "1.617937921e-115",
+        "slot_exterior_x1_q0": "3.540936451e-112",
+        "slot_boson_denom_x1_q0": "7.224707476e-117",
+        "slot_boson_val_x1_q0": "2.570265065e-110",
+        "slot_gentile2_x1_q0": "1.789959619e-111",
+        "slot_unpolarised_N36_rank2_x1_q0": "3.752742925e-110",
+        "slot_koszul_sq_x1_q0": "1.78052482e-115"
+      }
+    },
+    "honest_scientific_verdict": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "n20_status": "REOPENED_VINDICATED_IRREDUCIBLE_STRUCTURAL_CHOICE",
+      "clause_verdicts": {
+        "clauseA_one_generator_quadratic_level_algebra": "INDEPENDENT PREMISE: While single non-homogeneous quadratic operators (Hecke/TL) have associated graded algebra R[psi]/(psi^2), a single idempotent collapses multi-level products to an affine expression (Obstruction A1), and spin-1 BMW braiding yields cubic non-quadratic Gentile r=2 (1+y+y^2, Obstruction A2).",
+        "clauseB_n36_extension_to_slot_levels": "REQUIRES RANK-1 POLARISATION + EXTENSION PREMISE: Unpolarised N36 on a rank-d framing fibre yields (1+x K_m)^d != 1+x K_m for all d >= 2 (Obstruction B1); only rank-1 polarised N36 (d = 1) kills double occupation and recovers 1+x K_m.",
+        "clauseC_totality_vs_generic_semisimplicity": "INDEPENDENT PREMISE: Generic q > 1 semisimplicity ([2]_q > 2, [3]_q > 3) neither rules out bosons on the physical fidelity interval x in [0, 1] (where 1 - x K_m >= 1 - q^-1 > 0 and Sym(M(-rho)) is strictly convergent and N18+P_f admissible!) nor prevents the Borromean core zero q_* = 1.57334424... (from u_* = 2 cos(pi/9))."
+      },
+      "minimal_noncircular_closure_routes": {
+        "route1": "Homogeneous 1-gen quadratic level algebra AND global totality on [0, inf) AND core totality on (1, inf)",
+        "route2": "Rank-1 polarisation of framing levels AND N36 extended to slot modes AND core totality on (1, inf)"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "All theorems, countermodels, and assertions in this probe are pure algebraic and mathematical-physics identities over [CommRing R] and ordered rings. Published literature citations and the ambient proton-pinned q_0 benchmark are isolated strictly for illustrative numerical evaluation (ZERO measurement-based pass/fail gates).",
+      "datasets": {
+        "published_statistics_and_quadratic_algebra_literature": {
+          "citation": "G. Gentile, Nuovo Cimento 17 (1940) 493-497; S. Doplicher, R. Haag, and J. E. Roberts, Commun. Math. Phys. 23 (1971) 199-230; J. Murakami, Osaka J. Math. 24 (1987) 745-758; A. Polishchuk and L. Positselski, Quadratic Algebras, AMS (2005)",
+          "gentile_r2_character": "1 + y + y^2 (non-quadratic cubic relation psi^3 = 0)",
+          "bmw_cubic_polynomial": "(S - q)(S + q^-1)(S - q^-2) = 0",
+          "unpolarised_N36_rank_d": "(1 + y)^d for rank-d framing fibre (d = 2 for V, 3 for W, 5 for 5)",
+          "borromean_core_depressed_cubic": "t(q, q^-1) = -(u^3 - 3*u - 1) with u = (q - q^-1)^2 + 1, u_* = 2 cos(pi/9)"
+        },
+        "codata_2022_ambient_benchmark_context": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+          "role_note": "Provides ambient patch q_0 ~ 1.10997858 solely for illustrative evaluation."
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "note": "All theorems, countermodels, and assertions in this probe are pure algebraic and mathematical-physics identities over [CommRing R] and ordered rings. Published literature citations and the ambient proton-pinned q_0 benchmark are isolated strictly for illustrative numerical evaluation (ZERO measurement-based pass/fail gates).",
+    "datasets": {
+      "published_statistics_and_quadratic_algebra_literature": {
+        "citation": "G. Gentile, Nuovo Cimento 17 (1940) 493-497; S. Doplicher, R. Haag, and J. E. Roberts, Commun. Math. Phys. 23 (1971) 199-230; J. Murakami, Osaka J. Math. 24 (1987) 745-758; A. Polishchuk and L. Positselski, Quadratic Algebras, AMS (2005)",
+        "gentile_r2_character": "1 + y + y^2 (non-quadratic cubic relation psi^3 = 0)",
+        "bmw_cubic_polynomial": "(S - q)(S + q^-1)(S - q^-2) = 0",
+        "unpolarised_N36_rank_d": "(1 + y)^d for rank-d framing fibre (d = 2 for V, 3 for W, 5 for 5)",
+        "borromean_core_depressed_cubic": "t(q, q^-1) = -(u^3 - 3*u - 1) with u = (q - q^-1)^2 + 1, u_* = 2 cos(pi/9)"
+      },
+      "codata_2022_ambient_benchmark_context": {
+        "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+        "role_note": "Provides ambient patch q_0 ~ 1.10997858 solely for illustrative evaluation."
+      }
+    }
+  }
+}

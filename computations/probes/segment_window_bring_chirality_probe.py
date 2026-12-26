@@ -32,18 +32,107 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
-mp.mp.dps = 60
 import composition_feasibility_a2_probe as cf  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
+try:
+    import flint as _flint
+    _HAS_FLINT = hasattr(_flint, "arb") and hasattr(_flint, "arb_mat")
+except Exception:
+    _flint = None
+    _HAS_FLINT = False
+
 C = HERE.parent
 TWO_ROW_9 = [(9,), (8, 1), (7, 2), (6, 3), (5, 4)]
 
 
 def to_word(triples):
     return [(mp.mpf(c), mp.mpf(d), int(g)) for c, d, g in triples]
+
+
+def _mpf_to_arb(val: mp.mpf, dps: int):
+    return _flint.arb(mp.nstr(val, dps + 15))
+
+
+def _arb_to_mpf_checked(val, dps: int):
+    if not val.is_finite():
+        return None
+    rad = val.rad()
+    if rad > 0:
+        mag = abs(val.mid())
+        tol = _flint.arb(10) ** (-(dps + 8))
+        if rad > tol * max(_flint.arb(1), mag):
+            return None
+    return mp.mpf(val.mid().str(dps + 15, radius=False))
+
+
+def _sparse_gen_rows(mat):
+    """Extract nonzero (col, val) pairs per row of a 2-sparse Hoefsmit generator."""
+    return [[(j, v) for j, v in enumerate(row) if v != 0] for row in mat]
+
+
+def _word_mat_mp(shape, word):
+    """Exact sparse-generator right multiplication in mpmath."""
+    mats, dim = cf.sigmas(shape)
+    sp_mats = [_sparse_gen_rows(m) for m in mats]
+    M = [[mp.mpf(1) if i == j else mp.mpf(0) for j in range(dim)] for i in range(dim)]
+    for c, d, g in word:
+        sp = sp_mats[g]
+        # M_new[i][k] = sum_j M[i][j] * (c*S[j][k] + d*delta_{j,k})
+        M2 = [[d * M[i][k] if d != 0 else mp.mpf(0) for k in range(dim)] for i in range(dim)]
+        for i in range(dim):
+            Mi = M[i]
+            M2i = M2[i]
+            for j in range(dim):
+                v = Mi[j]
+                if v == 0:
+                    continue
+                cv = c * v
+                for k, sval in sp[j]:
+                    M2i[k] += cv * sval
+        M = M2
+    return M
+
+
+def _prepare_flint_sigmas(shape, dps: int):
+    mats, dim = cf.sigmas(shape)
+    f_mats = []
+    for m in mats:
+        fm = _flint.arb_mat(dim, dim)
+        for i, row in enumerate(m):
+            for j, v in enumerate(row):
+                if v != 0:
+                    fm[i, j] = _mpf_to_arb(v, dps)
+        f_mats.append(fm)
+    return f_mats, dim
+
+
+def _word_mat_flint(f_mats, dim: int, word, dps: int):
+    eye = _flint.arb_mat(dim, dim)
+    for i in range(dim):
+        eye[i, i] = _flint.arb(1)
+    M = eye
+    for c, d, g in word:
+        fc = _mpf_to_arb(c, dps)
+        fd = _mpf_to_arb(d, dps)
+        op = fc * f_mats[g]
+        if d != 0:
+            op = op + fd * eye
+        M = M * op
+    return M
+
+
+def _trace_product_flint(W, X, dim: int, dps: int):
+    acc = _flint.arb(0)
+    for i in range(dim):
+        for j in range(dim):
+            acc += W[i, j] * X[j, i]
+    return _arb_to_mpf_checked(acc, dps)
+
+
+def _trace_product_mp(W, X, dim: int):
+    return mp.fsum(W[i][j] * X[j][i] for i in range(dim) for j in range(dim))
 
 
 def reduced_words(gens):
@@ -65,39 +154,109 @@ def reduced_words(gens):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = []
 
     def check(name, ok, src):
         checks.append((name, bool(ok), src))
         print(f"  [{'PASS' if ok else 'FAIL'}] {name}")
 
+    dps = mp.mp.dps
     TOL = mp.mpf("1e-40")
     y9 = cf.load_y(9)
     supp = [l for l in cf.partitions_of(9) if y9[l] != 0]
     check("convention_D_support_at_n9_is_the_two_row_blocks", sorted(supp) == sorted(TWO_ROW_9), "y-lambda-at-q0 n=9")
 
+    use_flint = _HAS_FLINT
+    f_sigs = {}
+    if use_flint:
+        _flint.ctx.prec = max(280, int(dps * 3.33) + 80)
+        for l in TWO_ROW_9:
+            f_sigs[l] = _prepare_flint_sigmas(l, dps)
+
     atoms = {}
+    W_mats_flint = {}
+    W_mats_mp = {}
     for tag, (Z, N) in (("t", (1, 2)), ("3he", (2, 1))):
         w = to_word(atom_braid_word_3A(Z, N, include_inter=True))
         com = json.loads((C / f"atom-chi-rust-{tag}.witness.json").read_text(encoding="utf-8"))["data"]["atom"]
         cmap = {tuple(e["partition"]): mp.mpf(e["chi_lambda"]) for e in com["by_partition"]}
-        chis = {l: cf.chi(l, w) for l in TWO_ROW_9}
+        chis = {}
+        W_mats_flint[tag] = {}
+        W_mats_mp[tag] = {}
+        for l in TWO_ROW_9:
+            val = None
+            if use_flint:
+                fm, dim = f_sigs[l]
+                Wm = _word_mat_flint(fm, dim, w, dps)
+                tr_a = _flint.arb(0)
+                for i in range(dim):
+                    tr_a += Wm[i, i]
+                val = _arb_to_mpf_checked(tr_a, dps)
+                if val is not None:
+                    W_mats_flint[tag][l] = Wm
+            if val is None:
+                Wm_mp = _word_mat_mp(l, w)
+                W_mats_mp[tag][l] = Wm_mp
+                val = mp.fsum(Wm_mp[i][i] for i in range(len(Wm_mp)))
+            chis[l] = val
         dev = max(abs(chis[l] - cmap[l]) for l in TWO_ROW_9)
         print(f"{tag}: validation worst |χ − χ_committed| on two-row blocks = {mp.nstr(dev, 5)}")
         check(f"{tag}_word_reproduces_committed_atom_characters_two_row", dev < TOL, f"atom-chi-rust-{tag}")
         atoms[tag] = (w, mp.fsum(y9[l] * chis[l] for l in TWO_ROW_9))
 
     # ── W: the k-segment window ──
+    x_cache_flint = {}
+    x_cache_mp = {}
+
+    def get_x_flint(l, x_tup):
+        key = (l, x_tup)
+        if key in x_cache_flint:
+            return x_cache_flint[key]
+        fm, dim = f_sigs[l]
+        if not x_tup:
+            res = _flint.arb_mat(dim, dim)
+            for i in range(dim):
+                res[i, i] = _flint.arb(1)
+        else:
+            res = get_x_flint(l, x_tup[:-1]) * fm[x_tup[-1]]
+        x_cache_flint[key] = res
+        return res
+
+    def get_x_mp(l, x_tup):
+        key = (l, x_tup)
+        if key in x_cache_mp:
+            return x_cache_mp[key]
+        res = _word_mat_mp(l, [(mp.mpf(1), mp.mpf(0), g) for g in x_tup])
+        x_cache_mp[key] = res
+        return res
+
     window = {}
     for k in (1, 2, 3, 4):
         gens = list(range(9 - k, 8))
         basis = reduced_words(gens) if gens else [[]]
         worst, rows = mp.mpf(0), []
         for x in basis:
-            xw = [(mp.mpf(1), mp.mpf(0), g) for g in x]
+            x_tup = tuple(x)
             phi = {}
             for tag, (w, tr_a) in atoms.items():
-                phi[tag] = mp.fsum(y9[l] * cf.chi(l, w + xw) for l in TWO_ROW_9) / tr_a
+                terms = []
+                for l in TWO_ROW_9:
+                    val = None
+                    if use_flint and l in W_mats_flint[tag]:
+                        _, dim = f_sigs[l]
+                        val = _trace_product_flint(W_mats_flint[tag][l], get_x_flint(l, x_tup), dim, dps)
+                    if val is None:
+                        if l not in W_mats_mp[tag]:
+                            W_mats_mp[tag][l] = _word_mat_mp(l, w)
+                        Xm = get_x_mp(l, x_tup)
+                        val = _trace_product_mp(W_mats_mp[tag][l], Xm, len(Xm))
+                    terms.append(y9[l] * val)
+                phi[tag] = mp.fsum(terms) / tr_a
             sep = abs(phi["t"] - phi["3he"])
             worst = max(worst, sep)
             rows.append({"x": x, "phi_T": mp.nstr(phi["t"], 25), "phi_3He": mp.nstr(phi["3he"], 25), "sep": mp.nstr(sep, 8)})

@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T16:56:56.136529+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "computedAt": "2026-12-24T16:08:10.976417+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "assertions": [
     {
       "name": "shift_proton_h3_finite",
@@ -36,11 +36,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 401,
   "computation": "shift-from-nf-basis",
   "scriptFile": "shift_from_nf_basis.py",
-  "scriptHash": "829b0aad7e6a",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "cf5666d7f4b5",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -50,15 +50,13 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -110,5 +108,7 @@
   },
   "caveats": [
     "Predictions may differ from the standalone-empirical shifts (20 for proton, 16 for neutron) due to (a) different trace conventions (this script uses canonical Markov via TR_M_SYM, while the standalone witness uses Schur-Weyl-weighted trace) and (b) the embedded-vs-standalone H-context shift difference.  The empirical n-context shifts (18 for proton, 21 for neutron) in the atomic-braid embedding require Littlewood-Richardson branching analysis (see Sub-lemma 2.1 in docs/audits/2026-05-04-sub-lemma-2-1-categorical-proof.md)."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symbolic normal-form basis shift computation in formal indeterminate q; no physical q0 pin"
 }

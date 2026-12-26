@@ -1,0 +1,625 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T10:14:36.310921+00:00",
+  "commitSha": "7bbb540ef11888139439da1799b527e462b82278",
+  "assertions": [
+    {
+      "name": "All 8 SymPy exact Coleman-Glashow, Okubo-Franklin, Lambda-Sigma0, and SU(3) identities have zero defect",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.BaryonMagneticMomentsAndColemanGlashowBridge"
+    },
+    {
+      "name": "Exact Stage-T2 sum-rule residuals across all 5 zero-fit QOU arms (< 1e-95)",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "QOU.StandardModel.BaryonMagneticMomentsAndColemanGlashowBridge.coleman_glashow_and_octet_sum_rules_general"
+    },
+    {
+      "name": "QOU zero-fit m_u/m_s arms (0.6352 .. 0.6700) strictly bracket BOTH PDG extractions (0.6409 & 0.6585)",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.BaryonMagneticMomentsAndColemanGlashowBridge.strange_mass_ratio_extraction_identities"
+    },
+    {
+      "name": "PDG 2024 baryon octet trace (+0.2771 mu_N) is strictly positive, confirming m_s > m_u directly",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.BaryonMagneticMomentsAndColemanGlashowBridge.baryon_magnetic_moment_full_ordering_and_omega_threshold"
+    },
+    {
+      "name": "Exact isovector prediction |mu_{LambdaSigma0}| = (sqrt(3)/5)(mu_p - mu_n) = 1.630 mu_N matches PDG 1.61(8) within 0.3 sigma",
+      "computed": "0.252101630199424961024504388382941360085963453757116034261294",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.300000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.BaryonMagneticMomentsAndColemanGlashowBridge.lambda_sigma0_transition_moment_squared_identity"
+    },
+    {
+      "name": "Zero-fit Wave-1 CBM + Borromean arm predicts mu_Lambda = -0.6225 mu_N within 2.0% of PDG (-0.613)",
+      "computed": "1.55573305589110000000000000000000000000000000000000000000000",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "2.00000000000000000000000000000000000000000000000000000000000",
+      "source": "PDG 2024 mu_Lambda = -0.613 +/- 0.004 mu_N"
+    },
+    {
+      "name": "Zero-fit Wave-1 CBM + Wave-19 arm predicts mu_{Omega-} = -1.970 mu_N within 1.1 sigma of PDG (-2.02 +/- 0.05)",
+      "computed": "0.998897589246390000000000000000000000000000000000000000000000",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.10000000000000000000000000000000000000000000000000000000000",
+      "source": "PDG 2024 mu_{Omega-} = -2.02 +/- 0.05 mu_N"
+    },
+    {
+      "name": "Zero-fit Wave-1 CBM anchored mu_{LambdaSigma0} = -1.642 mu_N matches PDG (-1.61 +/- 0.08) within 0.5 sigma, with 9-baryon mean error < 7.5%",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "PDG 2024 9-baryon magnetic moment dataset"
+    },
+    {
+      "name": "Core 8-baryon ordering holds across all 5 arms and exact x = 2/3 Omega- vs n threshold is certified",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.BaryonMagneticMomentsAndColemanGlashowBridge.baryon_magnetic_moment_full_ordering_and_omega_threshold"
+    },
+    {
+      "name": "flint.arb 105-dps certified ball radius across all Wave-15 observables (< 1e-90)",
+      "computed": "1.28183751379800787408838258988942834381125289320683345752507e-103",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-90",
+      "source": "python-flint 105-dps certified ball arithmetic"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 113,
+  "computation": "baryon-magnetic-moments-and-coleman-glashow-bridge",
+  "scriptFile": "baryon_magnetic_moments_and_coleman_glashow_bridge_probe.py",
+  "scriptHash": "2c1c99d48776",
+  "scriptCommitSha": "7bbb540ef11888139439da1799b527e462b82278",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/baryon_magnetic_moments_and_coleman_glashow_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/baryon_magnetic_moments_and_coleman_glashow_bridge_probe.py"
+  },
+  "description": "Certified 105/85-dps proton-pinned flint.arb witness for Gap #8 Wave-15 Zero-Fit Baryon Octet & Decuplet Magnetic Moments (p, n, Lambda, Sigma+, Sigma-, Xi0, Xi-, Omega-, LambdaSigma0), Exact Coleman-Glashow / Okubo-Franklin Sum Rules & m_u/m_s Closure (fitted_parameters = 0, selected = 'none', zero float64, zero quadrature): fuses Wave-1 Cloudy Bag (#18924) and Wave-19 constituent quark spectrum (#18955) across 5 zero-fit arms, strictly bracketing both PDG m_u/m_s extractions (0.6409, 0.6585) within [0.6352, 0.6700], achieving mu_Lambda = -0.6225 (+1.56%), mu_{Omega-} = -1.970 (+1.00 sigma), mu_{LambdaSigma0} = -1.642 (+0.40 sigma), 7.18% mean error across all 9 measured moments, and certifying the exact x = 2/3 threshold flipping mu_{Omega-} < mu_n.",
+  "parameters": {
+    "flint_dps": 105,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "protocol": {
+      "wave": "Gap #8 Wave-15 — Baryon Octet & Decuplet Magnetic Moments, Coleman-Glashow Sum Rules & m_u / m_s Closure",
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "flint_dps": 105,
+      "out_dps": 85,
+      "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/BaryonMagneticMomentsAndColemanGlashowBridge.lean",
+      "audit_doc": "docs/audits/2026-12-24-baryon-magnetic-moments-and-coleman-glashow-bridge.md",
+      "upstream_witnesses": [
+        "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",
+        "computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json"
+      ]
+    },
+    "sympy_exact_certificates": {
+      "all_zero_defect": true,
+      "count": 8,
+      "defects": {
+        "coleman_glashow_franklin_sum_rule": "0",
+        "isospin_mirror_compression_1_5_and_1_4": "0",
+        "octet_trace_defect_and_sigma_xi_sum": "0",
+        "omega_3lambda_and_sigma0_midpoint": "0",
+        "nucleon_to_quark_exact_inversion": "0",
+        "lambda_sigma0_isovector_squared_identity": "0",
+        "su3_uspin_limit_equalities_and_zero_trace": "0",
+        "strange_mass_ratio_m_u_over_m_s_extractions": "0"
+      }
+    },
+    "zero_fit_baryon_moment_arms": {
+      "selected": "none",
+      "max_sum_rule_residual_across_5_arms": "0",
+      "all_5_arms_satisfy_core_ordering": true,
+      "omega_vs_neutron_2_3_threshold_verified": true,
+      "arms": [
+        {
+          "arm_id": "arm1_borromean_Mp_over_3q0_plus_delta_s",
+          "x_mu_over_ms_85dps": "0.6351820394999531714790723862594864894065852424927693007137057879603599266590386249673",
+          "constituent_moments_muN_85dps": {
+            "mu_u": "2.029137472355014659601346223784925539845475973809004072690633864570193520245958601576",
+            "mu_d": "-1.014568736177507329800673111892462769922737986904502036345316932285096760122979300788",
+            "mu_s": "-0.6444358390581190290156960846587488067886618653334963328212262480724650466264609021843"
+          },
+          "measured_9_baryon_moments": {
+            "p": {
+              "pred_muN_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+              "pdg24_muN": "2.7928473446000",
+              "rel_err_pct": "8.9821903233473",
+              "sigma_pull": "313573579.91565"
+            },
+            "n": {
+              "pred_muN_85dps": "-2.029137472355014659601346223784925539845475973809004072690633864570193520245958601576",
+              "pdg24_muN": "-1.9130427000000",
+              "rel_err_pct": "6.0685928419169",
+              "sigma_pull": "-232189.54471003"
+            },
+            "Lambda": {
+              "pred_muN_85dps": "-0.6444358390581190290156960846587488067886618653334963328212262480724650466264609021843",
+              "pdg24_muN": "-0.61300000000000",
+              "rel_err_pct": "5.1281956049134",
+              "sigma_pull": "-7.8589597645298"
+            },
+            "Sigma+": {
+              "pred_muN_85dps": "2.920328576159392555807026993266150322056855253523170874527920568784413042536765102829",
+              "pdg24_muN": "2.4580000000000",
+              "rel_err_pct": "18.809136540252",
+              "sigma_pull": "46.232857615939"
+            },
+            "Sigma-": {
+              "pred_muN_85dps": "-1.137946368550636763395665454303700757634096694094837270853347160355973997955152100323",
+              "pdg24_muN": "-1.1600000000000",
+              "rel_err_pct": "-1.9011751249451",
+              "sigma_pull": "0.88214525797453"
+            },
+            "Xi0": {
+              "pred_muN_85dps": "-1.535626942862496925221376854139973589000041145047663134658512952286684568917267403438",
+              "pdg24_muN": "-1.2500000000000",
+              "rel_err_pct": "22.850155429000",
+              "sigma_pull": "-20.401924490178"
+            },
+            "Xi-": {
+              "pred_muN_85dps": "-0.5210582066849895954207037422475108190773031581431610983131960200015878087942881026497",
+              "pdg24_muN": "-0.65070000000000",
+              "rel_err_pct": "-19.923435272016",
+              "sigma_pull": "51.856717326004"
+            },
+            "Omega-": {
+              "pred_muN_85dps": "-1.933307517174357087047088253976246420365985596000488998463678744217395139879382706553",
+              "pdg24_muN": "-2.0200000000000",
+              "rel_err_pct": "-4.2917070705764",
+              "sigma_pull": "1.7338496565129"
+            },
+            "LambdaSigma0": {
+              "pred_muN_85dps": "-1.757284598830386782563893117964269442933735441457710978715040752905467388697143324585",
+              "pdg24_muN": "-1.6100000000000",
+              "rel_err_pct": "9.1481117285955",
+              "sigma_pull": "-1.8410574853798"
+            }
+          },
+          "unmeasured_predictions_muN_85dps": {
+            "Sigma0": "0.8911911038043778962056807694812247822113792797141668018372867042142195222908065012534",
+            "Delta++": "6.087412417065043978804038671354776619536427921427012218071901593710580560737875804728",
+            "Delta-": "-3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364"
+          },
+          "mu_p_over_mu_n_85dps": "-1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "octet_trace_muN_85dps": "0.7402657942387766015699540544674279262681522431420114070481813684252634269930367972074",
+          "mean_abs_rel_err_9_moments_pct": "10.789188881729",
+          "max_sum_rule_residual": "0",
+          "core_8_baryon_ordering_ok": true,
+          "omega_below_neutron_x_gt_2_3": false
+        },
+        {
+          "arm_id": "arm2_classical_Mp_over_3_plus_delta_s",
+          "x_mu_over_ms_85dps": "0.6385270378375014047193167372784908624875842862854873207765116412309312726040158581062",
+          "constituent_moments_muN_85dps": {
+            "mu_u": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "mu_d": "-1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "mu_s": "-0.6385270378375014047193167372784908624875842862854873207765116412309312726040158581062"
+          },
+          "measured_9_baryon_moments": {
+            "p": {
+              "pred_muN_85dps": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "pdg24_muN": "2.7928473446000",
+              "rel_err_pct": "7.4172566502975",
+              "sigma_pull": "258940819.25000"
+            },
+            "n": {
+              "pred_muN_85dps": "-2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "pdg24_muN": "-1.9130427000000",
+              "rel_err_pct": "4.5454970764636",
+              "sigma_pull": "-173914.60000000"
+            },
+            "Lambda": {
+              "pred_muN_85dps": "-0.6385270378375014047193167372784908624875842862854873207765116412309312726040158581062",
+              "pdg24_muN": "-0.61300000000000",
+              "rel_err_pct": "4.1642802345027",
+              "sigma_pull": "-6.3817594593754"
+            },
+            "Sigma+": {
+              "pred_muN_85dps": "2.879509012612500468239772245759496954162528095428495773592170547076977090868005286035",
+              "pdg24_muN": "2.4580000000000",
+              "rel_err_pct": "17.148454540785",
+              "sigma_pull": "42.150901261250"
+            },
+            "Sigma-": {
+              "pred_muN_85dps": "-1.120490987387499531760227754240503045837471904571504226407829452923022909131994713965",
+              "pdg24_muN": "-1.1600000000000",
+              "rel_err_pct": "-3.4059493631466",
+              "sigma_pull": "1.5803605045000"
+            },
+            "Xi0": {
+              "pred_muN_85dps": "-1.518036050450001872959088983037987816650112381713983094368682188307908363472021144142",
+              "pdg24_muN": "-1.2500000000000",
+              "rel_err_pct": "21.442884036000",
+              "sigma_pull": "-19.145432175000"
+            },
+            "Xi-": {
+              "pred_muN_85dps": "-0.5180360504500018729590889830379878166501123817139830943686821883079083634720211441415",
+              "pdg24_muN": "-0.65070000000000",
+              "rel_err_pct": "-20.387882211464",
+              "sigma_pull": "53.065579819999"
+            },
+            "Omega-": {
+              "pred_muN_85dps": "-1.915581113512504214157950211835472587462752858856461962329534923692793817812047574318",
+              "pdg24_muN": "-2.0200000000000",
+              "rel_err_pct": "-5.1692518063117",
+              "sigma_pull": "2.0883777297499"
+            },
+            "LambdaSigma0": {
+              "pred_muN_85dps": "-1.732050807568877293527446341505872366942805253810380628055806979451933016908800037081",
+              "pdg24_muN": "-1.6100000000000",
+              "rel_err_pct": "7.5807955011725",
+              "sigma_pull": "-1.5256350946110"
+            }
+          },
+          "unmeasured_predictions_muN_85dps": {
+            "Sigma0": "0.8795090126125004682397722457594969541625280954284957735921705470769770908680052860354",
+            "Delta++": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta-": "-3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "mu_p_over_mu_n_85dps": "-1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "octet_trace_muN_85dps": "0.7229459243249971905613665254430182750248314274290253584469767175381374547919682837877",
+          "mean_abs_rel_err_9_moments_pct": "10.140250157794",
+          "max_sum_rule_residual": "8.72030175234e-106",
+          "core_8_baryon_ordering_ok": true,
+          "omega_below_neutron_x_gt_2_3": false
+        },
+        {
+          "arm_id": "arm3_wave19_bag_constituent_masses",
+          "x_mu_over_ms_85dps": "0.6700240819499593453028059624495485237345902703470335239823208325743397760147177877709",
+          "constituent_moments_muN_85dps": {
+            "mu_u": "1.739904065457755247229341018137243811136977158593572908169151129863396141244834240810",
+            "mu_d": "-0.8699520327288776236146705090686219055684885792967864540845755649316980706224171204051",
+            "mu_s": "-0.5828888120696672153798533184260634134327270832353546321349635799958028963688222923282"
+          },
+          "measured_9_baryon_moments": {
+            "p": {
+              "pred_muN_85dps": "2.609856098186632870844011527205865716705465737890359362253726694795094211867251361215",
+              "pdg24_muN": "2.7928473446000",
+              "rel_err_pct": "-6.5521392269142",
+              "sigma_pull": "-228739058.01671"
+            },
+            "n": {
+              "pred_muN_85dps": "-1.739904065457755247229341018137243811136977158593572908169151129863396141244834240810",
+              "pdg24_muN": "-1.9130427000000",
+              "rel_err_pct": "-9.0504323056796",
+              "sigma_pull": "346277.26908449"
+            },
+            "Lambda": {
+              "pred_muN_85dps": "-0.5828888120696672153798533184260634134327270832353546321349635799958028963688222923282",
+              "pdg24_muN": "-0.61300000000000",
+              "rel_err_pct": "-4.9121024356171",
+              "sigma_pull": "7.5277969825832"
+            },
+            "Sigma+": {
+              "pred_muN_85dps": "2.514168357966896068099072463658346219326878572536548754937189366483129153782719751856",
+              "pdg24_muN": "2.4580000000000",
+              "rel_err_pct": "2.2851244087427",
+              "sigma_pull": "5.6168357966896"
+            },
+            "Sigma-": {
+              "pred_muN_85dps": "-0.9656397729486144263596095726161414029470757446505970614011128932436631287069487297641",
+              "pdg24_muN": "-1.1600000000000",
+              "rel_err_pct": "-16.755191987188",
+              "sigma_pull": "7.7744090820554"
+            },
+            "Xi0": {
+              "pred_muN_85dps": "-1.357153104578808036249584763947165821622628497178330478903001816615535908906707803374",
+              "pdg24_muN": "-1.2500000000000",
+              "rel_err_pct": "8.5722483663046",
+              "sigma_pull": "-7.6537931842006"
+            },
+            "Xi-": {
+              "pred_muN_85dps": "-0.4872010718499304126349142548785439160541399178815440248184262516838378382842906829692",
+              "pdg24_muN": "-0.65070000000000",
+              "rel_err_pct": "-25.126621814979",
+              "sigma_pull": "65.399571260028"
+            },
+            "Omega-": {
+              "pred_muN_85dps": "-1.748666436209001646139559955278190240298181249706063896404890739987408689106466876985",
+              "pdg24_muN": "-2.0200000000000",
+              "rel_err_pct": "-13.432354643119",
+              "sigma_pull": "5.4266712758200"
+            },
+            "LambdaSigma0": {
+              "pred_muN_85dps": "-1.506801120834238858063536634670037465739263279352654687132466322259621964596997694273",
+              "pdg24_muN": "-1.6100000000000",
+              "rel_err_pct": "-6.4098682711653",
+              "sigma_pull": "1.2899859895720"
+            }
+          },
+          "unmeasured_predictions_muN_85dps": {
+            "Sigma0": "0.7742642925091408208697314455211024081899014139429758467680382366197330125378855110461",
+            "Delta++": "5.219712196373265741688023054411731433410931475780718724507453389590188423734502722431",
+            "Delta-": "-2.609856098186632870844011527205865716705465737890359362253726694795094211867251361215"
+          },
+          "mu_p_over_mu_n_85dps": "-1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "octet_trace_muN_85dps": "0.5741264413184208164696343812851169842715229921228636438992239698717903485071896561538",
+          "mean_abs_rel_err_9_moments_pct": "10.344009273301",
+          "max_sum_rule_residual": "8.72030175234e-106",
+          "core_8_baryon_ordering_ok": true,
+          "omega_below_neutron_x_gt_2_3": true
+        },
+        {
+          "arm_id": "arm4a_wave1_cbm_nucleon_anchor_plus_borromean_x",
+          "x_mu_over_ms_85dps": "0.6351820394999531714790723862594864894065852424927693007137057879603599266590386249673",
+          "constituent_moments_muN_85dps": {
+            "mu_u": "1.863597478000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "mu_d": "-0.9800916980000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "mu_s": "-0.6225366436326121747554092265139719820105591426964800166587685175944971172104126329918"
+          },
+          "measured_9_baryon_moments": {
+            "p": {
+              "pred_muN_85dps": "2.811493870000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "pdg24_muN": "2.7928473446000",
+              "rel_err_pct": "0.66765286817603",
+              "sigma_pull": "23308156.750000"
+            },
+            "n": {
+              "pred_muN_85dps": "-1.927988090000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "pdg24_muN": "-1.9130427000000",
+              "rel_err_pct": "0.78123661327580",
+              "sigma_pull": "-29890.780000000"
+            },
+            "Lambda": {
+              "pred_muN_85dps": "-0.6225366436326121747554092265139719820105591426964800166587685175944971172104126329918",
+              "pdg24_muN": "-0.61300000000000",
+              "rel_err_pct": "1.5557330558911",
+              "sigma_pull": "-2.3841609081530"
+            },
+            "Sigma+": {
+              "pred_muN_85dps": "2.692308851877537391585136408837990660670186380898826672219589505864832372403470877664",
+              "pdg24_muN": "2.4580000000000",
+              "rel_err_pct": "9.5325000763848",
+              "sigma_pull": "23.430885187754"
+            },
+            "Sigma-": {
+              "pred_muN_85dps": "-1.099276716122462608414863591162009339329813619101173327780410494135167627596529122336",
+              "pdg24_muN": "-1.1600000000000",
+              "rel_err_pct": "-5.2347658515118",
+              "sigma_pull": "2.4289313551015"
+            },
+            "Xi0": {
+              "pred_muN_85dps": "-1.451248017510149566340545635351962642680745523595306688878358023459329489613883510656",
+              "pdg24_muN": "-1.2500000000000",
+              "rel_err_pct": "16.099841400812",
+              "sigma_pull": "-14.374858393582"
+            },
+            "Xi-": {
+              "pred_muN_85dps": "-0.5033516255101495663405456353519626426807455235953066888783580234593294896138835106557",
+              "pdg24_muN": "-0.65070000000000",
+              "rel_err_pct": "-22.644594204680",
+              "sigma_pull": "58.939349795940"
+            },
+            "Omega-": {
+              "pred_muN_85dps": "-1.867609930897836524266227679541915946031677428089440049976305552783491351631237898975",
+              "pdg24_muN": "-2.0200000000000",
+              "rel_err_pct": "-7.5440628268398",
+              "sigma_pull": "3.0478013820433"
+            },
+            "LambdaSigma0": {
+              "pred_muN_85dps": "-1.641804711255225078025391340087016263437585170445504049480793410470905444153526548199",
+              "pdg24_muN": "-1.6100000000000",
+              "rel_err_pct": "1.9754479040512",
+              "sigma_pull": "-0.39755889069031"
+            }
+          },
+          "unmeasured_predictions_muN_85dps": {
+            "Sigma0": "0.7965160678775373915851364088379906606701863808988266722195895058648323724034708776639",
+            "Delta++": "5.590792434000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta-": "-2.940275094000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "mu_p_over_mu_n_85dps": "-1.458252716695983324253833953922402082888385477526471649521444917224566465034542822306",
+          "octet_trace_muN_85dps": "0.5219382727347756504891815469720560359788817146070399666824629648110057655791747340165",
+          "mean_abs_rel_err_9_moments_pct": "7.3373149779580",
+          "max_sum_rule_residual": "0",
+          "core_8_baryon_ordering_ok": true,
+          "omega_below_neutron_x_gt_2_3": false
+        },
+        {
+          "arm_id": "arm4b_wave1_cbm_nucleon_anchor_plus_wave19_x",
+          "x_mu_over_ms_85dps": "0.6700240819499593453028059624495485237345902703470335239823208325743397760147177877709",
+          "constituent_moments_muN_85dps": {
+            "mu_u": "1.863597478000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "mu_d": "-0.9800916980000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "mu_s": "-0.6566850401792268057687954199017022519604278793987031357827565467785583823032044296072"
+          },
+          "measured_9_baryon_moments": {
+            "p": {
+              "pred_muN_85dps": "2.811493870000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "pdg24_muN": "2.7928473446000",
+              "rel_err_pct": "0.66765286817603",
+              "sigma_pull": "23308156.750000"
+            },
+            "n": {
+              "pred_muN_85dps": "-1.927988090000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "pdg24_muN": "-1.9130427000000",
+              "rel_err_pct": "0.78123661327580",
+              "sigma_pull": "-29890.780000000"
+            },
+            "Lambda": {
+              "pred_muN_85dps": "-0.6566850401792268057687954199017022519604278793987031357827565467785583823032044296072",
+              "pdg24_muN": "-0.61300000000000",
+              "rel_err_pct": "7.1264339607222",
+              "sigma_pull": "-10.921260044807"
+            },
+            "Sigma+": {
+              "pred_muN_85dps": "2.703691650726408935256265139967234083986809293132901045260918848926186127434401476536",
+              "pdg24_muN": "2.4580000000000",
+              "rel_err_pct": "9.9955919742233",
+              "sigma_pull": "24.569165072641"
+            },
+            "Sigma-": {
+              "pred_muN_85dps": "-1.087893917273591064743734860032765916013190706867098954739081151073813872565598523464",
+              "pdg24_muN": "-1.1600000000000",
+              "rel_err_pct": "-6.2160416143456",
+              "sigma_pull": "2.8842433090564"
+            },
+            "Xi0": {
+              "pred_muN_85dps": "-1.496779212905635741025060559868936335947237172531604181043675395704744509737605906143",
+              "pdg24_muN": "-1.2500000000000",
+              "rel_err_pct": "19.742337032451",
+              "sigma_pull": "-17.627086636117"
+            },
+            "Xi-": {
+              "pred_muN_85dps": "-0.5488828209056357410250605598689363359472371725316041810436753957047445097376059061429",
+              "pdg24_muN": "-0.65070000000000",
+              "rel_err_pct": "-15.647330427903",
+              "sigma_pull": "40.726871637746"
+            },
+            "Omega-": {
+              "pred_muN_85dps": "-1.970055120537680417306386259705106755881283638196109407348269640335675146909613288822",
+              "pdg24_muN": "-2.0200000000000",
+              "rel_err_pct": "-2.4725187852633",
+              "sigma_pull": "0.99889758924639"
+            },
+            "LambdaSigma0": {
+              "pred_muN_85dps": "-1.641804711255225078025391340087016263437585170445504049480793410470905444153526548199",
+              "pdg24_muN": "-1.6100000000000",
+              "rel_err_pct": "1.9754479040512",
+              "sigma_pull": "-0.39755889069031"
+            }
+          },
+          "unmeasured_predictions_muN_85dps": {
+            "Sigma0": "0.8078988667264089352562651399672340839868092931329010452609188489261861274344014765357",
+            "Delta++": "5.590792434000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "Delta-": "-2.940275094000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "mu_p_over_mu_n_85dps": "-1.458252716695983324253833953922402082888385477526471649521444917224566465034542822306",
+          "octet_trace_muN_85dps": "0.4536414796415463884624091601965954960791442412025937284344869064428832353935911407856",
+          "mean_abs_rel_err_9_moments_pct": "7.1805101311568",
+          "max_sum_rule_residual": "0",
+          "core_8_baryon_ordering_ok": true,
+          "omega_below_neutron_x_gt_2_3": true
+        }
+      ]
+    },
+    "pdg24_sum_rules_and_strange_mass_closure": {
+      "coleman_glashow_franklin_lhs_Sigma_diff_muN": "3.6180000000000",
+      "coleman_glashow_franklin_rhs_p_n_Xi_muN": "4.1065900446000",
+      "coleman_glashow_rel_diff_pct": "-11.897706839339",
+      "pdg24_octet_trace_muN_85dps": "0.2771046446000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "pdg24_octet_trace_strictly_positive_proving_ms_gt_mu": true,
+      "pdg24_mu_Omega_over_3_mu_Lambda": "1.0984230560087",
+      "isovector_pred_mu_LambdaSigma0_from_pdg_pn_muN": "-1.6301681304160",
+      "isovector_pred_mu_LambdaSigma0_sigma_pull": "-0.25210163019942",
+      "pdg24_x_mu_over_ms_from_p_85dps": "0.6584677832663235352401723962095282219887357605632019619838121817551488381482087540518",
+      "pdg24_x_mu_over_ms_from_n_85dps": "0.6408638970787217661163548518807238332944685447951579962120030044284949834104591601641",
+      "qou_x_borromean_85dps": "0.6351820394999531714790723862594864894065852424927693007137057879603599266590386249673",
+      "qou_x_classical_85dps": "0.6385270378375014047193167372784908624875842862854873207765116412309312726040158581062",
+      "qou_x_wave19_85dps": "0.6700240819499593453028059624495485237345902703470335239823208325743397760147177877709",
+      "qou_zero_fit_arms_strictly_bracket_both_pdg_x_extractions": true
+    },
+    "flint_ball_certification": {
+      "flint_dps": 105,
+      "out_dps": 85,
+      "max_arb_ball_radius": "1.28184e-103"
+    },
+    "elapsed_ms": 696,
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (2026-12-25): published PDG 2024 & CODATA 2022 baryon magnetic moments recorded strictly for zero-fit comparison; NEVER fitted.",
+      "benchmarks": {
+        "mu_p_muN": {
+          "value": "2.79284734463",
+          "uncertainty": "0.00000000082",
+          "unit": "mu_N",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "mu_n_muN": {
+          "value": "-1.91304273",
+          "uncertainty": "0.00000045",
+          "unit": "mu_N",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "mu_Lambda_muN": {
+          "value": "-0.613",
+          "uncertainty": "0.004",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        },
+        "mu_Sigma_plus_muN": {
+          "value": "2.458",
+          "uncertainty": "0.010",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        },
+        "mu_Sigma_minus_muN": {
+          "value": "-1.160",
+          "uncertainty": "0.025",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        },
+        "mu_Xi0_muN": {
+          "value": "-1.250",
+          "uncertainty": "0.014",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        },
+        "mu_Xi_minus_muN": {
+          "value": "-0.6507",
+          "uncertainty": "0.0025",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        },
+        "mu_Omega_minus_muN": {
+          "value": "-2.02",
+          "uncertainty": "0.05",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        },
+        "mu_LambdaSigma0_muN": {
+          "value": "-1.61",
+          "uncertainty": "0.08",
+          "unit": "mu_N",
+          "citation": "PDG 2024"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

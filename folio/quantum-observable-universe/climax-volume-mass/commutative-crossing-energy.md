@@ -17,7 +17,7 @@ $$
    \mathrm{U}_q(1).
 $$
 
-Each inclusion identifies a different categorical coordinate on $\mathrm{End}(\mathbf{1})$. The value $-1$ generates $\mathbb{Z}_2$; $i$ generates $\mathrm{U}(1)$ at the quarter-turn $\varTheta = \pi/2$; and $q$ generates $\mathrm{U}_q(1)$ off-locus. The standard non-commutative deformation $\mathrm{SU}(2) \rightsquigarrow \mathrm{SU}_q(2)$ acts on the second inclusion. The commutative-limit *enlargement* $\mathbb{Z}_2 \hookrightarrow \mathrm{U}(1)$ acts on the first. These are the two mechanisms to escape the $q = 1$ degeneracy of $q - q^{-1}$.
+Each inclusion identifies a different categorical coordinate on $\mathrm{End}(\mathbf{1})$. The value $-1$ generates $\mathbb{Z}_2$; $i$ generates the quarter-turn subgroup $\mu_4 = \{\pm 1, \pm i\} \subset \mathrm{U}(1)$, at $\varTheta = \pi/2$; and $q$ generates $\mathrm{U}_q(1)$ off-locus. The standard non-commutative deformation $\mathrm{SU}(2) \rightsquigarrow \mathrm{SU}_q(2)$ acts on the second inclusion. The commutative-limit *enlargement* $\mathbb{Z}_2 \hookrightarrow \mathrm{U}(1)$ acts on the first. These are the two mechanisms to escape the $q = 1$ degeneracy of $q - q^{-1}$.
 
 **Three categorical readings of $i$ on $\mathbb{P}(V)$.**
 

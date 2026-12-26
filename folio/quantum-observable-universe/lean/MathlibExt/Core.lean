@@ -238,7 +238,7 @@ theorem add_inv_ge_two (t : ℝ) (ht : 0 < t) : t + 1 / t ≥ 2 := by
     rw [ge_iff_le, sub_nonneg, ← sub_le_iff_le_add']
     have h_div : (t^2 - 2*t + 1) / t ≥ 0 := div_nonneg h_sq ht.le
     have h_simp : (t^2 - 2*t + 1) / t = t - 2 + 1/t := by
-      field_simp
+      rw [add_div, sub_div, sq, mul_div_cancel_right₀ _ h_t_ne, mul_div_cancel_right₀ _ h_t_ne]
     rw [h_simp] at h_div
     linarith
   linarith

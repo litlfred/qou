@@ -1,0 +1,264 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:46:00.803017+00:00",
+  "commitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
+  "assertions": [
+    {
+      "name": "stage_t2_sympy_identities_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "defects",
+      "source": "All 10 Stage-T2 SymPy identities matching CloudyBagHQETIsgurWiseAndKaonRGBridge.lean vanish identically"
+    },
+    {
+      "name": "dirac_1s_cavity_bc_and_ball_radius_below_1e_90",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "1S1/2 cavity BC resid=[+/- 3.66e-115] (< 1e-100) and max Arb ball rad=[5.317100493067734901482175895533660367662579502182556578887704172999632083596340711758234230283484455844603621015296e-113 +/- 2.72e-228] (< 1e-90)"
+    },
+    {
+      "name": "flint_vs_mpmath_crosscheck_below_1e_82",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "flint.arb vs 115-dps mpmath max diff = 6.681636115e-91 (< 1e-82)"
+    },
+    {
+      "name": "bjorken_uraltsev_window_and_slope_ordering_certified",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "3/4 < rho^2_bag_B=0.989163 < rho^2_D=1.11116 < rho^2_D*=1.23916 < 5/4"
+    },
+    {
+      "name": "cloudy_bag_slopes_within_1p5sigma_of_hflav",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "QOU Cloudy-Bag slopes: rho^2_D=1.11116 (-0.4517s), rho^2_D*=1.23916 (1.237s vs HFLAV)"
+    },
+    {
+      "name": "hqet_zero_recoil_strict_ordering_certified",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Strict HQET ordering R2(1)=0.839083 < 1 < R0(1)=1.17800 < R1(1)=1.30325"
+    },
+    {
+      "name": "bsg_8x8_expm_matches_exact_dipole_blocks_below_1e_90",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "8x8 expm U_77 diff=[+/- 1.79e-112], U_78 diff=[+/- 2.80e-113] (< 1e-90)"
+    },
+    {
+      "name": "qou_charm_rg_Pc_X_and_Pc_Y_within_1sigma_of_nnlo",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "P_c^LL(X)=0.385018 (-0.7909s), P_c^SD(X)=0.360432 (-0.3806s), P_c(Y)=0.121189 (0.4817s)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 12,
+  "computation": "qou-cloudy-bag-hqet-isgur-wise-and-kaon-rg",
+  "scriptFile": "qou_cloudy_bag_hqet_isgur_wise_and_kaon_rg_probe.py",
+  "scriptHash": "a0da3265781e",
+  "scriptCommitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_cloudy_bag_hqet_isgur_wise_and_kaon_rg_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_cloudy_bag_hqet_isgur_wise_and_kaon_rg_probe.py"
+  },
+  "description": "115/85-dps certified flint.arb + mpmath proton-pinned zero-fit witness for F23 Part 3 strangler drain: first-principles QOU Cloudy-Bag/Bjorken-Uraltsev Isgur-Wise slopes, HQET zero-recoil ratios, exact 8x8 rational LO QCD anomalous-dimension RG evolution for b -> s gamma, and 1L/2L QCD RG charm loop functions P_c^{QOU}(X) and P_c^{QOU}(Y) at QOU's alpha_s(M_Z), m_t, m_b, m_c, m_tau, and M_W^{Planch}.",
+  "parameters": {
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "working_dps": 115,
+    "arb_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "protocol": {
+      "strangler_target": "F23 Part 3 (Heavy-to-light Isgur-Wise slopes & Kaon/radiative QCD RG inputs)",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "working_dps": 115,
+      "output_dps": 85,
+      "lean_module": "QOU.StandardModel.CloudyBagHQETIsgurWiseAndKaonRGBridge",
+      "elapsed_ms": 181
+    },
+    "stage_t2_symbolic_verification": {
+      "uraltsev_sharpened_slope_resid": "0",
+      "bag_radius_sq_pos_decomp_resid": "0",
+      "bag_radius_sq_sub_unity_gap_resid": "0",
+      "cloudy_bag_slope_splitting_resid": "0",
+      "conformal_z_dipole_exact_resid": "0",
+      "conformal_z_recoil_eight_z_resid": "0",
+      "hqet_R1_plus_R2_eps_c_cancel_resid": "0",
+      "bsg_exact_g1_313063_over_363036_resid": "0",
+      "bsg_exact_h1_626126_over_272277_resid": "0",
+      "charm_zpenguin_color_trace_resid": "0"
+    },
+    "qou_cloudy_bag_isgur_wise_slopes_85dps": {
+      "dirac_1s_massless_x0_85dps": "2.042786942738410977259838304105869296719323135105288859305037348000390549033134008357",
+      "dirac_1s_bc_residual": "[+/- 3.66e-115]",
+      "bag_r2_over_R2_closed_form_85dps": "0.5313920528848388215805252141268412440879806356028636535488173214025601909207952966371",
+      "R_Bor_fm_85dps": "0.7711762399141977374644322413440418250592791826531129306708202267215979160537963401690",
+      "r_bag_rms_fm_85dps": "0.5621615888278954264691107092100219051654354254899928125167929362703263971571566535688",
+      "rE_p_cloudy_bag_fm_85dps": "0.8414333236076794573566085245269091320153637061431163405484607731367463983394367234539",
+      "alpha_s_bar_sqrt_mb_mc_85dps": "0.2874459886632394421410532702712965892533407808752039422325340008332501946191929308641",
+      "rho2_bag_bjorken_85dps": "0.9891625360880291717644203951525907409099916433950350184392981658456815494699543185839",
+      "rho2_D_qou_cloudy_bag_nlo_85dps": "1.111158402668539745772255796327208479184181460206963395993713090958370965452016431895",
+      "rho2_Dstar_qou_cloudy_bag_85dps": "1.239162536088029171764420395152590740909991643395035018439298165845681549469954318584",
+      "rho2_BU_midpoint_nlo_85dps": "1.121995866580510574007835401174617738274189816811928377554414925112689415982062113311",
+      "rho2_Lambda_c_diquark_qou_85dps": "1.978325072176058343528840790305181481819983286790070036878596331691363098939908637168",
+      "rho2_D_pull_vs_hflav_sigma": "-0.45173",
+      "rho2_Dstar_pull_vs_hflav_sigma": "1.2370",
+      "bar_Lambda_MeV_85dps": "601.1687766400000000000000000000000000000000000000000000000000000000000000000000000000",
+      "R1_1_qou_85dps": "1.303245660297387194159350244489913840886650778954769328792391537686335668567094264675",
+      "R2_1_qou_85dps": "0.8390828507132084755164577235471401870999040073258137783544258749451353167453115341881",
+      "R0_1_qou_85dps": "1.177996147413697712121329299289362669100718566024369639274181943241154147485542769226",
+      "Delta_D_1_qou_85dps": "1.007136649260180744996014988333666576147751111453978568951345603551361468008351771112"
+    },
+    "qou_qcd_rg_bsgamma_and_kaon_charm_85dps": {
+      "M_W_plancherel_GeV_85dps": "80.35516179928516799172637338248439776660695882591349149941596628744949040273735002324",
+      "M_Z_GeV_85dps": "91.05654181847805930563912661745209272321689098626978484037884043350332618784375659974",
+      "alpha_s_MZ_85dps": "0.1177021193209977889959059757215829328768831737964453386984532302410902755452298271673",
+      "alpha_s_MW_planch_85dps": "0.1199588001522893737407106163384582030530556447866755705340517706625836447406928575715",
+      "alpha_s_mb_85dps": "0.2237109509476213041070316016811919816505287222908396299343867388158779203061270886991",
+      "alpha_s_mc_85dps": "0.3693390781657920588345701933405740214862831623861004556944170512974617538542320619573",
+      "eta5_MW_over_mb_85dps": "0.5362222977648331502840178799336825761930085139122325224950570455719774912611901612721",
+      "eta4_mb_over_mc_85dps": "0.6057061496406292391008552344480930307390367130771084044409842486957028733176365021439",
+      "bsg_U77_exact_85dps": "0.6482136467899153740287021287592831868207729386768361996049703556096896921481234304703",
+      "bsg_U78_exact_85dps": "0.09625909412316921482067802726124053925267867978883153580100099273435221215491914490608",
+      "bsg_C7_rg_mix_from_Q2_85dps": "-0.1852778698751784532862825530619495197342599484904532666484798707555231087587963473856",
+      "bsg_C8_rg_mix_from_Q2_85dps": "-0.08524181360564181135831916708286315486516793958682669240489378964584460227043201440612",
+      "semileptonic_g_z_qou_85dps": "2.505024113750910228103760435707753247238080600146663184814259251978941045211568298509",
+      "semileptonic_kappa_z_qou_85dps": "0.8810791450012705103134967292716681293494144067369493928608072040905814594565269051239",
+      "charm_I_box_85dps": "2.425762009665904631570981434668029590959550740798876257563858528657492232993499981888",
+      "charm_I_plus_85dps": "2.112268741122371998588833786772076772402696809043778113882579511841565259250746357933",
+      "charm_I_minus_85dps": "3.263388078868699348756073913407572608218548218777259189869290728913324008346310451402",
+      "charm_I_Z_85dps": "0.9611494033760446484215936601365809365868453993102970378958682947698065101551822644647",
+      "P_c_X_qou_LL_3flv_85dps": "0.3850181429326235915546817507804250771511623961270662516066340303650507049858326115295",
+      "P_c_X_qou_SD_match_3flv_85dps": "0.3604322559133701150035996532753049537990985796934483506825847368470903871187910272647",
+      "P_c_Y_qou_85dps": "0.1211893741689406956284718095690313390977577898385924949638328265863233509721046740383",
+      "P_c_X_LL_pull_vs_nnlo_ld_sigma": "-0.79091",
+      "P_c_X_SD_pull_vs_nnlo_sd_sigma": "-0.38065",
+      "P_c_Y_pull_vs_nnlo_sigma": "0.48173",
+      "C_plus_mc_85dps": "0.7535935794618404628125140888972539975650000439402490240386644970440906643592993332815",
+      "C_minus_mc_85dps": "1.760863213726557090853303590102211980241410934037670164850492820087512744450962546795",
+      "delta_i_half_C_minus_over_C_plus_mc_85dps": "2.336621836645732062957256169931066324165120796474644462515821586925306436290422572584"
+    },
+    "certification_residuals": {
+      "max_arb_ball_radius": "[5.317100493067734901482175895533660367662579502182556578887704172999632083596340711758234230283484455844603621015296e-113 +/- 2.72e-228]",
+      "flint_vs_mpmath_max_diff": "6.681636115e-91",
+      "u77_expm_vs_exact_diff": "[+/- 1.79e-112]",
+      "u78_expm_vs_exact_diff": "[+/- 2.80e-113]"
+    },
+    "comparison_boundary_experimental": {
+      "hflav_rho_D_sq_ref": {
+        "value": "1.122",
+        "uncertainty": "0.024",
+        "citation": "HFLAV 2024 (PRD 107, 052008) / conformal dispersion benchmark (NPB 530, 153 (1998))"
+      },
+      "hflav_rho_Dstar_sq_ref": {
+        "value": "1.207",
+        "uncertainty": "0.026",
+        "citation": "HFLAV 2024 (PRD 107, 052008) / conformal dispersion benchmark (NPB 530, 153 (1998))"
+      },
+      "hflav_R1_1_ref": {
+        "value": "1.406",
+        "uncertainty": "0.033",
+        "citation": "HFLAV 2024 (PRD 107, 052008)"
+      },
+      "hflav_R2_1_ref": {
+        "value": "0.853",
+        "uncertainty": "0.020",
+        "citation": "HFLAV 2024 (PRD 107, 052008)"
+      },
+      "hflav_R0_1_ref": {
+        "value": "1.14",
+        "uncertainty": "0.07",
+        "citation": "Fajfer-Kamenik-Nisandzic (PRD 85, 094025 (2012))"
+      },
+      "flag2024_fK_over_fpi": {
+        "value": "1.1932",
+        "uncertainty": "0.0021",
+        "citation": "FLAG 2024 lattice review (EPJC 82, 869 / 2024 update)"
+      },
+      "flag2024_fplus_0": {
+        "value": "0.9698",
+        "uncertainty": "0.0017",
+        "citation": "FLAG 2024 lattice review (EPJC 82, 869 / 2024 update)"
+      },
+      "charm_Pc_X_nnlo_sd_ref": {
+        "value": "0.365",
+        "uncertainty": "0.012",
+        "citation": "NNLO short-distance charm RG (JHEP 11 (2006) 002; JHEP 11 (2015) 033)"
+      },
+      "charm_Pc_X_nnlo_plus_ld_ref": {
+        "value": "0.404",
+        "uncertainty": "0.024",
+        "citation": "NNLO + long-distance charm benchmark (JHEP 11 (2015) 033; EPJC 82, 615 (2022))"
+      },
+      "charm_Pc_Y_nnlo_ref": {
+        "value": "0.113",
+        "uncertainty": "0.017",
+        "citation": "Gorbahn-Haisch NNLO charm K_L -> mu+ mu- (PRL 97, 122002 (2006))"
+      },
+      "na62_2024_BR_Kp_pinunu": {
+        "value": "13.0e-11",
+        "uncertainty_hi": "3.3e-11",
+        "uncertainty_lo": "3.0e-11",
+        "citation": "NA62 Collaboration 2024 5-sigma observation (CERN/JHEP 2024)"
+      },
+      "hflav2024_BR_B_to_Xs_gamma": {
+        "value": "3.49e-4",
+        "uncertainty": "0.19e-4",
+        "citation": "HFLAV 2024 world average (E_gamma > 1.6 GeV); NNLO SM ref PRL 114, 221801 (2015)"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

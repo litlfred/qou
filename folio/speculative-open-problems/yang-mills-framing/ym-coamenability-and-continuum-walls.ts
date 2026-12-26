@@ -2,6 +2,12 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:ym-coamenability-and-continuum-walls",
+  computation: {
+    engine: "mpmath",
+    script: "computations/q_pinning_50_digit.py",
+    witness: "computations/q-pinning-50-digit.witness.json",
+    status: "verified",
+  },
   title: "The four bridge walls: signed tower transport, physical $q(x) > 1$ continuum and doubling, Bichon coamenability, and dimensional transmutation",
   interprets: "conj:yang-mills-mass-gap",
   lean: {

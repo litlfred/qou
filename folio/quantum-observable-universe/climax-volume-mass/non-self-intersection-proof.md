@@ -1,7 +1,7 @@
 The obstruction comes from the pole of the deformed kernel. At $q \neq 1$ the
-pairwise kernel of the categorical mass has a pole at separation $\hbar_q$
+pairwise kernel of the categorical mass has a pole at separation $\lvert \hbar_q \rvert$
 rather than at $0$, so the divergence that forbids a crossing sets in when two
-non-adjacent strands come down to the distance $\hbar_q$ from each other. The
+non-adjacent strands come down to the distance $\lvert \hbar_q \rvert$ from each other. The
 proof shows that this approach makes the two-point integral diverge
 at least logarithmically. It is conditional on the three hypotheses of the statement: the kernel
 identification (K) of [the $q$-deformed kernel lemma](#lem:nsi-q-deformed-kernel);
@@ -54,8 +54,8 @@ tip, $r$ grows linearly in $\lvert\sigma\rvert + \lvert\tau\rvert$ in the limit,
 integral of the kernel near the closest pair stays bounded.
 
 *Reading.* A filament that starts with all non-adjacent strands farther apart
-than $\hbar_q$ cannot be deformed, at finite categorical mass, into one where
-two of them meet: they would first have to pass through separation $\hbar_q$.
+than $\lvert \hbar_q \rvert$ cannot be deformed, at finite categorical mass, into one where
+two of them meet: they would first have to pass through separation $\lvert \hbar_q \rvert$.
 The same mechanism is classical at $q = 1$, where the Möbius energy itself
 diverges at a double point; the deformation moves the barrier from $r = 0$ out
-to the finite radius $\hbar_q$. $\square$
+to the finite radius $\lvert \hbar_q \rvert$. $\square$

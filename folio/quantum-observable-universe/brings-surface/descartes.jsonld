@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-brings-is-qou",
     "papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage",
-    "papers/quantum-observable-universe/blocks/prop-genus-maximal-descent"
+    "papers/quantum-observable-universe/blocks/prop-genus-maximal-descent",
+    "papers/quantum-observable-universe/blocks/lem-riemann-hurwitz"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-descartes"
@@ -30,7 +31,7 @@
     "terminal-object",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.Archimedean.descartes_elementary_steps",
+  "leanRef": "qou:QOU.BringsSurface.DescartesTheorem.descartes",
   "text": "descartes.md",
   "leanSource": "descartes.lean",
   "provenance": "authored"

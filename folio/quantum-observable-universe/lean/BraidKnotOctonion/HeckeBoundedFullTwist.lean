@@ -39,7 +39,7 @@ unbounded counterpart through `HeckeGenerators.toBelow`, so the port strictly ge
 
 namespace QOU.BraidKnot.Hecke
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
 
 /-! ## §1  Runs and ascending words -/
 
@@ -278,9 +278,9 @@ theorem jmProd_eq_delta_pow_of_below (H : HeckeGenerators R A q) (k : ℕ) :
 
 section StdThree
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-theorem stdTwoBelow3_deltaB_two (q : K) (hq : q ≠ 0) :
+theorem stdTwoBelow3_deltaB_two (q : K) (hq : IsUnit q) :
     deltaB (stdTwoBelow3 q hq) 2 = stdTwo0 q * stdTwo1 q := by
   rw [deltaB_succ, deltaB_succ, deltaB_zero, one_mul]
   rfl
@@ -291,7 +291,7 @@ theorem stdTwoBelow3_deltaB_two (q : K) (hq : q ≠ 0) :
 `HeckeStableScalarCascade.stdTwo_no_stable_extension` proves the *unbounded* presentation cannot
 host this representation at all, so this instance of `∏Lᵢ = Δ²` is unreachable from
 `jmProd_eq_delta_pow`.  It is exactly the content the bounded port adds. -/
-theorem stdTwoBelow3_jmProd_eq_fullTwist (q : K) (hq : q ≠ 0) :
+theorem stdTwoBelow3_jmProd_eq_fullTwist (q : K) (hq : IsUnit q) :
     jmProdB (stdTwoBelow3 q hq) 3 = (stdTwo0 q * stdTwo1 q) ^ 3 := by
   have h := jmProdB_eq_deltaB_pow (stdTwoBelow3 q hq) 2 (by omega)
   rwa [stdTwoBelow3_deltaB_two] at h

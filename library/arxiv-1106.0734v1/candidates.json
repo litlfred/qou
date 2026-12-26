@@ -1,0 +1,68 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1106.0734v1",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "06712985bc9e3cb7a5864298054ef399bd51d1529d2a6a16bb1bf682fbc94cb5",
+    "file": "arxiv-1106.0734v1.pdf"
+  },
+  "provenance": {
+    "title": "Generating functions for canonical systems of fermions",
+    "authors": "Jean-Christophe Pain, Franck Gilleron, Quentin Porcherot",
+    "document_number": "arXiv:1106.0734v1",
+    "url": "https://arxiv.org/abs/1106.0734"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "supporting",
+    "group": "nuclear",
+    "rationale": "Recursion relations for the canonical partition function of non-interacting fermions, obtained from generating functions instead of Pratt's diagrams, with any number of conservation laws (particle number, energy, angular momentum). The exact canonical recursion is the algebraic core behind fixed-N occupations, relevant to pairing-free shell filling at fixed nucleon number."
+  },
+  "summary": {
+    "candidates": 2,
+    "by_kind": {
+      "result": 2
+    },
+    "formalization_candidates": 1
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "The canonical partition function Z_N of N fermions obeys a Newton-identity recursion in the one-body traces Z_1(k beta), from the generating function prod_i (1 + x e^{-beta e_i}).",
+      "section_file": null,
+      "section_title": "Secs. 2-3",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": true,
+      "formalization_note": "This is the Newton identity between elementary and power-sum symmetric functions: algebraic, in Mathlib (MvPolynomial.psum / esymm).",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "The same recursion extends to several conserved quantities (energy, M) by adding one counting variable per law.",
+      "section_file": null,
+      "section_title": "Sec. 4",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Method.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

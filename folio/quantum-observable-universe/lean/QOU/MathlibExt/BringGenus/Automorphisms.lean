@@ -119,7 +119,7 @@ variable {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k F] [Algebra k[X]
   [IsScalarTower k (RatFunc k) F]
 
 /-- The point of the curve in Fourier coordinates. -/
-def fourierPt {F : Type*} [Field F] (x t : F) : Fin 4 → F := tens 1 (-(x * t ^ 2)) 1 t
+def fourierPt {F : Type*} [CommRing F] (x t : F) : Fin 4 → F := tens 1 (-(x * t ^ 2)) 1 t
 
 theorem cu_fourierPt {x t : F} (hm : IsBringModel k x t) : cu (fourierPt x t) = 0 := by
   rw [fourierPt, cu_tens]

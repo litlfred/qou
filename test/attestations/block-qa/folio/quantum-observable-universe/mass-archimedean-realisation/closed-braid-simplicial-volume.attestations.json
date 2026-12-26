@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/closed-braid-simplicial-volume",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/closed-braid-simplicial-volume"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8dc50749de5a",
+          "ts": "ff662b6588f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c01331b984a5699f98f4e1cd5d2494e6badf6820",
+        "severity": "info",
+        "evidence": "Definitions compared with LinkGroup, mer, K, Kl and linkVol (colour rule, base points, signs of the four simplices, inverse crossings); part 1 with the type of volume (a function on closed braids up to the Markov moves) and braidVol_markov, parts 2 to 4 clause by clause with volume_values; each proof step compared with the Lean lemma that carries it",
+        "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
+      }
+    ]
+  }
+}

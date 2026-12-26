@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath+sympy",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T09:02:32.316775+00:00",
-  "commitSha": "fcecc6803902caf7657b7eb7ec526378c3af6a24",
+  "computedAt": "2026-12-24T16:24:54.066455+00:00",
+  "commitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "assertions": [
     {
       "name": "habiro_infrastructure_reproduces_witness",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1885,
+  "durationMs": 6492,
   "computation": "qbeta-habiro-element-probe",
   "scriptFile": "qbeta_habiro_element_probe.py",
-  "scriptHash": "412d41f3252f",
-  "scriptCommitSha": "fcecc6803902caf7657b7eb7ec526378c3af6a24",
+  "scriptHash": "959af39ea355",
+  "scriptCommitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,7 +31,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -178,5 +179,8 @@
         "computedAt": "2026-12-23T03:12:26.706913+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates Habiro element probe at canonical proton anchor Q_50_DIGIT_STR",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

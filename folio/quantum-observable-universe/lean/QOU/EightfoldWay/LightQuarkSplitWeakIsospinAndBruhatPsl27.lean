@@ -50,9 +50,9 @@ while `q₀` denotes solely our local ambient patch benchmark):
      (including generation index `g`, 3-strand ruled lepton linking sums `{2, 2, 4}`, and torus
      winding `{3, 5, 7}`).
    - `gellMannNishijima_hypercharge_and_anomaly_lock`: verifies across all 3 quark and lepton
-     generations the cleared Gell-Mann–Nishijima law `6 Q = 3 (2 T₃) + (3 Y)` (`Y = 2(Q - T₃)`),
-     the left-doublet `B - L` identity `3 Y_L = 3 B - 3 L`, the cleared tree-level electroweak
-     trace ratio `8 · (9 Tr_G((2 T₃)²)) = 3 · (9 Tr_G((2 T₃)²) + Tr_G((3 Y)²))`
+     generations the cleared charge law `6 Q = 3 (2 T₃) + 6 Y` (`Q = T₃ + Y`),
+     the left-doublet `B - L` identity `6 Y_L = 3 B - 3 L`, the cleared tree-level electroweak
+     trace ratio `8 · (9 Tr_G((2 T₃)²)) = 3 · (9 Tr_G((2 T₃)²) + Tr_G((6 Y)²))`
      (`sin² θ_W⁰ = 3/8`), and exact cancellation of all four per-generation chiral gauge anomalies
      (`[SU(3)_c]² U(1)_Y`, `[SU(2)_L]² U(1)_Y`, `[Grav]² U(1)_Y`, `[U(1)_Y]³`), isolating the
      zero-instance `BraidWeakIsospinSignGradingPremise`.
@@ -268,9 +268,9 @@ def slotTwoT3 {R : Type*} [CommRing R] : ChiralFermionSlot → R
   | .dL | .eL => -1
   | .uR | .dR | .nuR | .eR => 0
 
-/-- Cleared weak hypercharge `3 Y` in the `Y = 2(Q - T₃)` (`Q = T₃ + Y/2`) normalization:
-`3 Y(Q_L) = +1`, `3 Y(L_L) = -3`, `3 Y(u_R) = +4`, `3 Y(d_R) = -2`, `3 Y(ν_R) = 0`, `3 Y(e_R) = -6`. -/
-def slotThreeY {R : Type*} [CommRing R] : ChiralFermionSlot → R
+/-- Cleared weak hypercharge `6 Y` in the `Y = Q - T₃` (`Q = T₃ + Y`) normalization:
+`6 Y(Q_L) = +1`, `6 Y(L_L) = -3`, `6 Y(u_R) = +4`, `6 Y(d_R) = -2`, `6 Y(ν_R) = 0`, `6 Y(e_R) = -6`. -/
+def slotSixY {R : Type*} [CommRing R] : ChiralFermionSlot → R
   | .uL | .dL => 1
   | .nuL | .eL => -3
   | .uR => 4
@@ -287,56 +287,56 @@ def slotThreeL {R : Type*} [CommRing R] : ChiralFermionSlot → R
   | .uL | .dL | .uR | .dR => 0
   | .nuL | .eL | .nuR | .eR => 3
 
-/-- **Cleared Gell-Mann–Nishijima Lock, `Y_L = B - L`, `sin² θ_W⁰ = 3/8`, & Chiral Anomaly
+/-- **Cleared Gell-Mann–Nishijima Lock, `2 Y_L = B - L`, `sin² θ_W⁰ = 3/8`, & Chiral Anomaly
 Cancellation (`qou-20sx`):**
-1. Every chiral fermion slot `ψ` (across all 3 generations) obeys `6 Q(ψ) = 3 (2 T₃(ψ)) + 3 Y(ψ)`.
-2. Every left-handed doublet slot `ψ ∈ {u_L, d_L, ν_L, e_L}` obeys `3 Y(ψ) = 3 B(ψ) - 3 L(ψ)`
-   (`Y_L = B - L`).
+1. Every chiral fermion slot `ψ` (across all 3 generations) obeys `6 Q(ψ) = 3 (2 T₃(ψ)) + 6 Y(ψ)`.
+2. Every left-handed doublet slot `ψ ∈ {u_L, d_L, ν_L, e_L}` obeys `6 Y(ψ) = 3 B(ψ) - 3 L(ψ)`
+   (`2 Y_L = B - L`).
 3. Weighting quark slots by `N_c = 3` colors and lepton slots by `1`, the one-generation quadratic
-   traces `Tr_G((2 T₃)²) = 8` (`Tr_G(T₃²) = 2`) and `Tr_G((3 Y)²) = 120` (`Tr_G((Y/2)²) = 10/3`)
-   satisfy `8 · (9 Tr_G((2 T₃)²)) = 3 · (9 Tr_G((2 T₃)²) + Tr_G((3 Y)²))` (`sin² θ_W⁰ = 3/8`).
+   traces `Tr_G((2 T₃)²) = 8` (`Tr_G(T₃²) = 2`) and `Tr_G((6 Y)²) = 120` (`Tr_G(Y²) = 10/3`)
+   satisfy `8 · (9 Tr_G((2 T₃)²)) = 3 · (9 Tr_G((2 T₃)²) + Tr_G((6 Y)²))` (`sin² θ_W⁰ = 3/8`).
 4. All four per-generation chiral gauge anomalies (`[SU(3)_c]² U(1)_Y`, `[SU(2)_L]² U(1)_Y`,
    `[Grav]² U(1)_Y`, and `[U(1)_Y]³`) cancel identically to `0`. -/
 theorem gellMannNishijima_hypercharge_and_anomaly_lock
     {R : Type*} [CommRing R] :
     (∀ s : ChiralFermionSlot,
-      sixChargeQ (R := R) s = 3 * slotTwoT3 s + slotThreeY s) ∧
-    (slotThreeY (R := R) .uL = slotThreeB .uL - slotThreeL .uL ∧
-      slotThreeY (R := R) .dL = slotThreeB .dL - slotThreeL .dL ∧
-      slotThreeY (R := R) .nuL = slotThreeB .nuL - slotThreeL .nuL ∧
-      slotThreeY (R := R) .eL = slotThreeB .eL - slotThreeL .eL) ∧
+      sixChargeQ (R := R) s = 3 * slotTwoT3 s + slotSixY s) ∧
+    (slotSixY (R := R) .uL = slotThreeB .uL - slotThreeL .uL ∧
+      slotSixY (R := R) .dL = slotThreeB .dL - slotThreeL .dL ∧
+      slotSixY (R := R) .nuL = slotThreeB .nuL - slotThreeL .nuL ∧
+      slotSixY (R := R) .eL = slotThreeB .eL - slotThreeL .eL) ∧
     (let trTwoT3Sq : R :=
         3 * (slotTwoT3 .uL ^ 2 + slotTwoT3 .dL ^ 2) +
           (slotTwoT3 .nuL ^ 2 + slotTwoT3 .eL ^ 2)
       let trThreeYSq : R :=
-        3 * (slotThreeY .uL ^ 2 + slotThreeY .dL ^ 2 +
-              slotThreeY .uR ^ 2 + slotThreeY .dR ^ 2) +
-          (slotThreeY .nuL ^ 2 + slotThreeY .eL ^ 2 +
-            slotThreeY .nuR ^ 2 + slotThreeY .eR ^ 2)
+        3 * (slotSixY .uL ^ 2 + slotSixY .dL ^ 2 +
+              slotSixY .uR ^ 2 + slotSixY .dR ^ 2) +
+          (slotSixY .nuL ^ 2 + slotSixY .eL ^ 2 +
+            slotSixY .nuR ^ 2 + slotSixY .eR ^ 2)
       trTwoT3Sq = 8 ∧
       trThreeYSq = 120 ∧
       8 * (9 * trTwoT3Sq) = 3 * (9 * trTwoT3Sq + trThreeYSq)) ∧
-    ((slotThreeY (R := R) .uL + slotThreeY .dL - slotThreeY .uR - slotThreeY .dR = 0) ∧
-      (3 * slotThreeY (R := R) .uL + slotThreeY .nuL = 0) ∧
-      (3 * (slotThreeY (R := R) .uL + slotThreeY .dL - slotThreeY .uR - slotThreeY .dR) +
-        (slotThreeY .nuL + slotThreeY .eL - slotThreeY .nuR - slotThreeY .eR) = 0) ∧
-      (3 * (slotThreeY (R := R) .uL ^ 3 + slotThreeY .dL ^ 3 -
-              slotThreeY .uR ^ 3 - slotThreeY .dR ^ 3) +
-        (slotThreeY .nuL ^ 3 + slotThreeY .eL ^ 3 -
-          slotThreeY .nuR ^ 3 - slotThreeY .eR ^ 3) = 0)) := by
+    ((slotSixY (R := R) .uL + slotSixY .dL - slotSixY .uR - slotSixY .dR = 0) ∧
+      (3 * slotSixY (R := R) .uL + slotSixY .nuL = 0) ∧
+      (3 * (slotSixY (R := R) .uL + slotSixY .dL - slotSixY .uR - slotSixY .dR) +
+        (slotSixY .nuL + slotSixY .eL - slotSixY .nuR - slotSixY .eR) = 0) ∧
+      (3 * (slotSixY (R := R) .uL ^ 3 + slotSixY .dL ^ 3 -
+              slotSixY .uR ^ 3 - slotSixY .dR ^ 3) +
+        (slotSixY .nuL ^ 3 + slotSixY .eL ^ 3 -
+          slotSixY .nuR ^ 3 - slotSixY .eR ^ 3) = 0)) := by
   refine ⟨?_, ⟨?_, ?_, ?_, ?_⟩, ?_, ⟨?_, ?_, ?_, ?_⟩⟩
   · intro s
-    cases s <;> (dsimp [sixChargeQ, slotTwoT3, slotThreeY]; ring)
-  · dsimp [slotThreeY, slotThreeB, slotThreeL]; ring
-  · dsimp [slotThreeY, slotThreeB, slotThreeL]; ring
-  · dsimp [slotThreeY, slotThreeB, slotThreeL]; ring
-  · dsimp [slotThreeY, slotThreeB, slotThreeL]; ring
-  · dsimp [slotTwoT3, slotThreeY]
+    cases s <;> (dsimp [sixChargeQ, slotTwoT3, slotSixY]; ring)
+  · dsimp [slotSixY, slotThreeB, slotThreeL]; ring
+  · dsimp [slotSixY, slotThreeB, slotThreeL]; ring
+  · dsimp [slotSixY, slotThreeB, slotThreeL]; ring
+  · dsimp [slotSixY, slotThreeB, slotThreeL]; ring
+  · dsimp [slotTwoT3, slotSixY]
     refine ⟨by ring, by ring, by ring⟩
-  · dsimp [slotThreeY]; ring
-  · dsimp [slotThreeY]; ring
-  · dsimp [slotThreeY]; ring
-  · dsimp [slotThreeY]; ring
+  · dsimp [slotSixY]; ring
+  · dsimp [slotSixY]; ring
+  · dsimp [slotSixY]; ring
+  · dsimp [slotSixY]; ring
 
 /-- Zero-instance hypothesis carrier (`0` global instances, `selected = "none"`) isolating the
 topological braid-label map `State → WeakIsospinSign` orthogonal to `GenIndex3`. -/

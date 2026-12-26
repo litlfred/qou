@@ -254,7 +254,7 @@ theorem graviton_ne_zero [Nontrivial K] (half : K) (h2 : 2 * half = 1) (τ : I �
       apply hτij
       rw [← hk.2, ← hk.1, hτ]
   simp only [SymmetricResidualDuality.graviton, SymmetricResidualDuality.P0,
-    UnitPointCopoint.proj, ModuleCat.hom_sub, ModuleCat.hom_smul, ModuleCat.hom_comp,
+    PointCopoint.proj, ModuleCat.hom_sub, ModuleCat.hom_smul, ModuleCat.hom_comp,
     ModuleCat.hom_zero, LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.comp_apply,
     LinearMap.zero_apply, Pi.sub_apply, Pi.smul_apply] at hv
   simp only [duality, ModuleCat.hom_ofHom] at hv

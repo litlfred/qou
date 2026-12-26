@@ -12,6 +12,7 @@ source (the honest wall recorded in
 `S5So3WLambdaLift.lean` (#4376) + `s5so3_wlambda_borromean_lift_probe.py` re-weighted
 the `H₉` cabled-Borromean cluster with the **q-Plancherel proxy**
 `W^{raw}_λ = d_q(λ)² / [n]_q!` and measured the re-weight ratio
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 `r_raw = c₃(W^{raw})/c₃(y_λ) = 52.62` vs the needed `r* = μ₃/v_y ≈ 1.585` — a
 **33× overshoot, WALL(scope-a)**.
 
@@ -89,7 +90,7 @@ theorem reweight_is_coefficient_ratio {E0 h κ_W κ_y : ℝ}
     clusterMag E0 h κ_W / clusterMag E0 h κ_y = κ_W / κ_y := by
   unfold clusterMag
   have h4 : h ^ 4 ≠ 0 := pow_ne_zero 4 hh
-  field_simp
+  rw [mul_div_mul_left _ _ hE, mul_div_mul_left _ _ h4]
 
 /-! ### The genuine geometric normalizer `D²`, and the `S`-correction of the ratio -/
 
@@ -106,7 +107,7 @@ theorem geom_ratio_eq_raw_ratio_div_sum {κ_raw κ_y S : ℝ}
     (hS : S ≠ 0) (hy : κ_y ≠ 0) :
     geomCoeff κ_raw S / κ_y = (κ_raw / κ_y) / S := by
   unfold geomCoeff
-  field_simp
+  exact div_right_comm κ_raw S κ_y
 
 /-- **C1 — the genuine geometric measure sums to `1`.**  With `D² = Σ_λ d_q²` and the raw
 sum `S = D²/[n]_q!`, the genuine measure `W^{geom}_λ = (d_q²/[n]_q!)/S` has total mass

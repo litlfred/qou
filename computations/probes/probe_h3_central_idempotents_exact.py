@@ -210,7 +210,7 @@ def main() -> int:
     wb.add_assertion("A5_traces_match_lean_weights", str(ok_tr), "True",
                      source="tr_C(pi_l) = d_l * w_l(t) exactly (the Lean "
                             "wq3/wq21/wq111 closed forms)")
-    path = wb.save()
+    path = wb.save(extra={"q0Anchor": "independent", "q0AnchorReason": "exact symbolic/rational verification of H_3 central idempotents; no physical q0 pin"})
     print(f"witness: {path}")
     ok = ok_idem and ok_orth and ok_cent and ok_comp and ok_tr
     print("ALL ASSERTIONS PASS" if ok else "ASSERTION FAILURE")

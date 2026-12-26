@@ -6,7 +6,7 @@ export default definition({
   tags: ["generation", "two-component-link", "annulus", "orientation", "seifert-surface", "leptons"],
   defines: ["orientation-annulus-index"],
   lean: { ref: "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.genIndex", validation: "not_checked" },
-  uses: ["rem:knot-particle-dictionary"],
+  uses: [],
   authorNotes: [
     {
       kind: "status",

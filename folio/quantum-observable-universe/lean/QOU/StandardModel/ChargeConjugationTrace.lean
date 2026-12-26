@@ -24,7 +24,7 @@ namespace QOU.AlphaEM.ChargeConj
 
 open QOU.AlphaEM.IotaOdd Matrix
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Crossing reversal on a letter. -/
 def flip : Letter → Letter
@@ -73,36 +73,40 @@ theorem tauIota_eq_sign_tau_flip (q w3 w21 w111 : K) (w : List Letter) :
   ring
 
 /-- **No nonzero block functional is `C`-odd on every word.** -/
-theorem C_odd_iff [CharZero K] (q w3 w21 w111 : K) (hq : q ≠ 0)
-    (h1 : q + q⁻¹ ≠ 0) (h3 : q ^ 2 + 1 + (q ^ 2)⁻¹ ≠ 0) :
+theorem C_odd_iff (q w3 w21 w111 : K) (hq : IsUnit q) (h2 : IsUnit (2 : K))
+    (h1 : IsUnit (q + Ring.inverse q)) (h3 : IsUnit (q ^ 2 + 1 + Ring.inverse (q ^ 2))) :
     (∀ w, tau q w3 w21 w111 (w.map flip) = -tau q w3 w21 w111 w) ↔
       (w3 = 0 ∧ w21 = 0 ∧ w111 = 0) := by
   constructor
   · intro h
+    have e := Ring.mul_inverse_cancel q hq
+    have ex : Ring.inverse (q ^ 2) = Ring.inverse q ^ 2 := (Ring.inverse_pow q 2).symm
     have e0 := h []
     have e1 := h [(0, true)]
     have e2 := h [(0, true), (1, false)]
     simp [tau, symWord, altWord, hookWord, hookLetter, symLetter, altLetter, flip,
-      hookGen, hookGenInv, Matrix.trace_fin_two,
-      mul_inv_cancel₀ hq, inv_mul_cancel₀ hq] at e0 e1 e2
-    have h2 : (2 : K) ≠ 0 := two_ne_zero
-    have hA : w3 + w111 + 2 * w21 = 0 := by
-      apply mul_left_cancel₀ h2; linear_combination e0
-    have hB : (w3 - w111) * (q + q⁻¹) = 0 := by linear_combination e1
-    have hab : w3 = w111 := sub_eq_zero.1 ((mul_eq_zero.1 hB).resolve_right h1)
-    have hC : w21 * (q ^ 2 + 1 + (q ^ 2)⁻¹) = 0 := by
-      linear_combination (-1 / 2 : K) * e2 + hA
-    have h21 : w21 = 0 := (mul_eq_zero.1 hC).resolve_right h3
-    have h3' : w3 = 0 := by
-      apply mul_left_cancel₀ h2; linear_combination hA - 2 * h21 + hab
+      hookGen, hookGenInv, Matrix.trace_fin_two] at e0 e1 e2
+    have hA : w3 + w111 + 2 * w21 = 0 := h2.mul_right_eq_zero.mp (by linear_combination e0)
+    have hB : (w3 - w111) * (q + Ring.inverse q) = 0 := by linear_combination e1
+    have hab : w3 = w111 := sub_eq_zero.1 (h1.mul_left_eq_zero.mp hB)
+    have hC : w21 * (q ^ 2 + 1 + Ring.inverse (q ^ 2)) = 0 := by
+      refine h2.mul_right_eq_zero.mp ?_
+      rw [ex]
+      linear_combination -e2 + 2 * hA + 2 * (w3 + w111) * e
+    have h21 : w21 = 0 := h3.mul_left_eq_zero.mp hC
+    have h3' : w3 = 0 :=
+      h2.mul_right_eq_zero.mp (by linear_combination hA - 2 * h21 + hab)
     exact ⟨h3', h21, by rw [← hab, h3']⟩
   · rintro ⟨rfl, rfl, rfl⟩ w; simp [tau]
 
 /-- **The `ι` split of a block functional.** Any weights `(a, c, b)` decompose as
 an `ι`-odd part `((a − b)/2)·τ` plus an `ι`-even remainder. -/
-theorem tau_iota_split [CharZero K] (q a c b : K) (w : List Letter) :
-    tau q a c b w = ((a - b) / 2) * tau q 1 0 (-1) w + tau q ((a + b) / 2) c ((a + b) / 2) w := by
-  simp only [tau]; field_simp; ring
+theorem tau_iota_split (h2 : IsUnit (2 : K)) (q a c b : K) (w : List Letter) :
+    tau q a c b w = ((a - b) * Ring.inverse 2) * tau q 1 0 (-1) w
+      + tau q ((a + b) * Ring.inverse 2) c ((a + b) * Ring.inverse 2) w := by
+  have e := Ring.mul_inverse_cancel (2 : K) h2
+  simp only [tau]
+  linear_combination (-(a * symWord q w + b * altWord q w)) * e
 
 /-- **Sign of the `ι`-odd part of the convention-D trace.** With
 `y₃ = (q⁴+1)/(q²+1)²` and `y₁₁₁ = 0`, the coefficient `(y₃ − y₁₁₁)/2` of `τ` is

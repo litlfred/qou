@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-03T22:55:51.126895+00:00",
-  "commitSha": "8e4cc4f329f9fcd7f739ca31edb36898baa1acb6",
+  "computedAt": "2026-12-23T12:15:33.554257+00:00",
+  "commitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
   "assertions": [
     {
       "name": "universal_scalar_wn_kernel_refuted_by_mirror_split",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 74,
   "computation": "theta-wn-kernel-derive-or-refute",
   "scriptFile": "theta_wn_kernel_derive_or_refute.py",
-  "scriptHash": "57c77f4e7c56",
-  "scriptCommitSha": "8e4cc4f329f9fcd7f739ca31edb36898baa1acb6",
+  "scriptHash": "9f634d9043b0",
+  "scriptCommitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,26 +26,32 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "clarabel": "0.11.1"
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/theta_wn_kernel_derive_or_refute.py"
+    ],
+    "reproduce": "python3 -u computations/theta_wn_kernel_derive_or_refute.py"
   },
   "description": "Closure option 2: extract per-body-order weights w_n from the AME anchors; the ³H/³He mirror split refutes a universal scalar q-difference kernel R(q,x) and shows w_n(K) carries isospin (T₃) structure (IMME degree-2). Points closure to option 1 (per-sub-link hyperbolic volume). No fit, no production wiring.",
   "data": {
     "a_D": {
-      "2": 1.0,
-      "3": 1.336965623039692,
-      "4": 2.5327796636746758
+      "2": "1.00000000000000000000000000000000000000000000000000000000000",
+      "3": "1.33696562223570743325083065936395427196308024949471097225464",
+      "4": "2.53277965639939149205151450175804123232616047053512958177696"
     },
     "weights": {
-      "w2": 4.3533674521174195,
-      "w3_T": 9.158869477830988,
-      "w3_He": 8.040941695253638,
-      "w4": 15.604233140615488
+      "w2": "4.35336745211741914154418671962928918631983580678456050314517",
+      "w3_T": "9.15886948333867550571258501090987826060823822724512656339413",
+      "w3_He": "8.04094170008905992338231192209945052153752263675843926422023",
+      "w4": "15.6042331854378763118400345261208128703352750249016466367105"
     },
-    "mirror_split_frac": 0.12999302972892574
+    "mirror_split_frac": "0.129993029728925748074597245956589879944157768125492710857849"
   }
 }

@@ -50,16 +50,11 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from q_parameter import q_muon_at, q_at  # noqa: E402
 from qou_substrate.witness import q0_comparison  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 
-_spec = importlib.util.spec_from_file_location(
-    "qbeta_g3_5two_masbaum_barodd_profile",
-    _HERE / "qbeta_g3_5two_masbaum_barodd_profile.py")
-_mb = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_mb)
-
-mp.mp.dps = 60
+set_compute_dps()
 
 S_MUON = mp.mpf("0.00968298")
 S_PROTON = mp.mpf("-0.03945936")
@@ -72,6 +67,19 @@ T_ODD_B3IX = mp.mpf("0.01916053432")
 # 2026-08-30 ruling: both pins are read here on purpose.
 Q0_MUON = q_muon_at(50)
 N_COEF = 44
+
+
+def _c52_eval(n: int, a):
+    """Exact evaluation of C_{5_2, n}(a) via the O(n) q-binomial product."""
+    q = a * a
+    acc = mp.mpf(0)
+    qbinom = mp.mpf(1)
+    for k in range(n + 1):
+        if k > 0:
+            qbinom *= (1 - q ** (n - k + 1)) / (1 - q ** k)
+        exp_a = 3 * n * n + 5 * n + 2 * k * k - 2 * k - 4 * n * k
+        acc += qbinom * (a ** exp_a)
+    return -acc if (n % 2 == 1) else acc
 
 
 def theta_Q(Q, w, M=60):
@@ -91,7 +99,7 @@ def pipeline(t, deltas):
     for n in range(N_COEF):
         if n > 0:
             poch *= (1 - qbar ** n)
-        Th.append(_mb.leval(_mb.C52(n), ainv) * poch ** 2
+        Th.append(_c52_eval(n, ainv) * poch ** 2
                   * a0 ** (5 * n * n + 7 * n))
     # convergent side
     q0i = a0 * a0
@@ -100,7 +108,7 @@ def pipeline(t, deltas):
     for n in range(40):
         if n > 0:
             poch *= (1 - q0i ** n)
-        term = _mb.leval(_mb.C52(n), a0) * poch ** 2
+        term = _c52_eval(n, a0) * poch ** 2
         F_conv += term
         if abs(term) < mp.mpf("1e-42") and n > 6:
             break

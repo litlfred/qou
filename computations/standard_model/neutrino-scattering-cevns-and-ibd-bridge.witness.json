@@ -1,0 +1,385 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T08:28:03.135660+00:00",
+  "commitSha": "3ac6e34f74fe22f5f9c40cb5f95cfd89e9e03b36",
+  "assertions": [
+    {
+      "name": "stage_t2_symbolic_identities_exact_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "defects",
+      "source": "All 6 Stage-T2 SymPy identities matching Lean NeutrinoScatteringCEvNSAndIBDBridge vanish identically"
+    },
+    {
+      "name": "ibd_threshold_Pathway_A1_matches_CODATA_within_40eV",
+      "computed": "1.8061018",
+      "expected": "1.806066358",
+      "passed": true,
+      "tolerance": "0.00004",
+      "unit": "MeV",
+      "source": "Pathway A1 E_th = 1.8061018 MeV (+35.4 eV), collapsing R2 (-17.3 keV) by 487.46x"
+    },
+    {
+      "name": "ibd_threshold_Pathway_A1_collapse_gt_400x_vs_R2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "IBD threshold error collapses by 487.455x from R2 to Pathway A1"
+    },
+    {
+      "name": "ibd_sigma0_CloudyBag_gA_matches_VogelBeacom_9p52e_44_within_0p1pct",
+      "computed": "9.5188649",
+      "expected": "9.52",
+      "passed": true,
+      "tolerance": "0.01",
+      "unit": "1e-44 cm^2 / MeV^2",
+      "source": "Zero-fit QOU custodial G_F + Stage 3A V_ud + Weinberg ln3 dRV + Cloudy Bag g_A=1.26562 matches Vogel-Beacom (1999) 9.52e-44 to -0.034%"
+    },
+    {
+      "name": "ibd_neutron_lifetime_cancellation_certified_arb_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "115-dps flint.arb certifies tau_n * sigma_IBD independent of (G_F, V_ud, g_A, Delta_R^V) to < 1e-100"
+    },
+    {
+      "name": "cevns_proton_coupling_suppressed_gt_20x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Proton weak charge 1 - 4*s2W(0) = 0.0454145 suppressed by 22.019x relative to neutron"
+    },
+    {
+      "name": "cevns_all_four_targets_within_N_squared_coherence_band",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "All 4 COHERENT targets satisfy 529/625 < Q_W^2/N^2 < 1 (exact Lean N^2 coherence theorem)"
+    },
+    {
+      "name": "cevns_helm_integrals_certified_acb_lt_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "flint.acb.integral certifies all 4 COHERENT Helm cross sections to max rad [2.277e-139 +/- 1.56e-143] cm^2"
+    },
+    {
+      "name": "cevns_neutron_skin_strictly_lowers_coherent_rate",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Positive QOU neutron skin Delta r_np > 0 strictly lowers Helm CEvNS cross section for all 4 targets"
+    },
+    {
+      "name": "nu_e_sin2thetaW_strictly_inside_1_8_to_1_4_window",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "QOU sin^2(theta_W(0)) = 0.238646 lies strictly inside (1/8, 1/4) window"
+    },
+    {
+      "name": "nu_e_strict_four_channel_hierarchy_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "sigma(nu_e e) > sigma(nubar_e e) > sigma(nu_mu e) > sigma(nubar_mu e) verified at QOU sin^2(theta_W(0))"
+    },
+    {
+      "name": "charm2_nu_mu_e_slope_within_1sigma",
+      "computed": "1.5042344",
+      "expected": "1.53",
+      "passed": true,
+      "tolerance": "0.05",
+      "unit": "1e-45 cm^2 / MeV",
+      "source": "CHARM-II (1994) Phys. Lett. B 335, 246: 1.53(5)e-45 cm^2/MeV"
+    },
+    {
+      "name": "charm2_nubar_mu_e_slope_within_1sigma",
+      "computed": "1.3737990",
+      "expected": "1.34",
+      "passed": true,
+      "tolerance": "0.05",
+      "unit": "1e-45 cm^2 / MeV",
+      "source": "CHARM-II (1994) Phys. Lett. B 335, 246: 1.34(5)e-45 cm^2/MeV"
+    },
+    {
+      "name": "charm2_ratio_R_mu_within_1sigma",
+      "computed": "1.0949451",
+      "expected": "1.14",
+      "passed": true,
+      "tolerance": "0.08",
+      "unit": "dimensionless",
+      "source": "CHARM-II (1994) R_mu = sigma(nu_mu e)/sigma(nubar_mu e) = 1.14(8) (-0.56 sigma)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 116,
+  "computation": "neutrino-scattering-cevns-and-ibd-bridge",
+  "scriptFile": "neutrino_scattering_cevns_and_ibd_bridge_probe.py",
+  "scriptHash": "f6fdbd404745",
+  "scriptCommitSha": "3ac6e34f74fe22f5f9c40cb5f95cfd89e9e03b36",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/neutrino_scattering_cevns_and_ibd_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/neutrino_scattering_cevns_and_ibd_bridge_probe.py"
+  },
+  "description": "Zero-fit neutrino detection cross-section bridge uniting reactor IBD (Vogel-Beacom threshold, cross section & tau_n*sigma_IBD cancellation), CEvNS COHERENT weak charges & neutron-skin Helm form factors (40Ar, 72Ge, 127I, 133Cs), and elastic nu_{e,mu} e^- scattering (Borexino & CHARM-II) at 115/85-dps.",
+  "parameters": {
+    "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
+    "G_F_custodial_sigma_minus_1_GeV_inv2": "0.00001166378768165449885628306539236065163919796382496677638006352223419393997024011372472",
+    "V_ud_Stage3A_ribbon_framed": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
+    "dm_np_Pathway_A1_MeV": "1.293367883316851718414418818108837517487136605883281641150739731230604046979426567957",
+    "g_A_cloudy_bag_borromean_m3": "1.2656207792",
+    "sin2_thetaW_0_analytic": "0.2386463761861830678256973170046231758035113219497696501134959489744662817291319081789",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "anti_fit_and_boundary_declaration": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "upstream_qou_witnesses": [
+        "computations/master-atlas-80dps.witness.json",
+        "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
+        "computations/standard_model/bring-curve-ckm-closure.witness.json",
+        "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json",
+        "computations/standard_model/np-two-sector-pathway-a.witness.json",
+        "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",
+        "computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json",
+        "computations/nuclear/superheavy-magic-and-charge-radii.witness.json"
+      ],
+      "external_comparison_boundary": {
+        "Vogel_Beacom_1999_sigma0_1e44_cm2": "9.52",
+        "COHERENT_pi_DAR_mono_E_nu_MeV": "29.79",
+        "CHARM_II_1994_nu_mu_e_1e45_cm2_MeV": "1.53 +- 0.05",
+        "CHARM_II_1994_nubar_mu_e_1e45_cm2_MeV": "1.34 +- 0.05",
+        "CHARM_II_1994_R_mu": "1.14 +- 0.08",
+        "Borexino_7Be_E_nu_MeV": "0.8618",
+        "PDG_2024_g_A": "1.2754 +- 0.0013"
+      }
+    },
+    "stage_t2_symbolic_verification": {
+      "all_exact_zero": true,
+      "defects": {
+        "ibd_neutron_lifetime_cancellation_defect": "0",
+        "ibd_recoil_threshold_elevation_defect": "0",
+        "nu_e_diff_nuMu_minus_nubarMu_defect": "0",
+        "nu_e_diff_nubarE_minus_nuMu_defect": "0",
+        "nu_e_diff_nuE_minus_nubarE_defect": "0",
+        "nu_e_cc_nc_interference_sum_rule_defect": "0"
+      }
+    },
+    "reactor_ibd_vogel_beacom": {
+      "E_th_CODATA_MeV": "1.80606635830484",
+      "E_th_Pathway_A1_MeV": "1.80610179964654",
+      "E_th_pre_swarm_R2_MeV": "1.78879028352547",
+      "E_th_err_Pathway_A1_eV": "35.441342",
+      "E_th_err_R2_eV": "-17276.075",
+      "E_th_collapse_factor_A1_vs_R2": "487.45544",
+      "sigma0_PDG_gA_1e44_cm2_MeV2": "9.641097649",
+      "sigma0_CloudyBag_gA_1e44_cm2_MeV2": "9.518864882",
+      "energy_grid_2_to_8_MeV": [
+        {
+          "E_nu_MeV": 2,
+          "p_e_E_e_Pathway_A1_MeV2": "0.3448835453",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "3.3250559",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "3.2828999",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "3.5787276",
+          "kinematic_err_pct_Pathway_A1": "-0.015497",
+          "kinematic_err_pct_R2": "7.61241"
+        },
+        {
+          "E_nu_MeV": 3,
+          "p_e_E_e_Pathway_A1_MeV2": "2.77896796",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "26.792301",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "26.452621",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "27.364389",
+          "kinematic_err_pct_Pathway_A1": "-0.00434937",
+          "kinematic_err_pct_R2": "2.13083"
+        },
+        {
+          "E_nu_MeV": 4,
+          "p_e_E_e_Pathway_A1_MeV2": "7.194112837",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "69.359144",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "68.479788",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "70.263929",
+          "kinematic_err_pct_Pathway_A1": "-0.00266208",
+          "kinematic_err_pct_R2": "1.30179"
+        },
+        {
+          "E_nu_MeV": 5,
+          "p_e_E_e_Pathway_A1_MeV2": "13.60793538",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "131.19543",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "129.5321",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "132.43329",
+          "kinematic_err_pct_Pathway_A1": "-0.00192711",
+          "kinematic_err_pct_R2": "0.941578"
+        },
+        {
+          "E_nu_MeV": 6,
+          "p_e_E_e_Pathway_A1_MeV2": "22.02143889",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "212.31084",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "209.6191",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "213.88184",
+          "kinematic_err_pct_Pathway_A1": "-0.00151207",
+          "kinematic_err_pct_R2": "0.738428"
+        },
+        {
+          "E_nu_MeV": 7,
+          "p_e_E_e_Pathway_A1_MeV2": "32.43482738",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "312.70734",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "308.74274",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "314.61149",
+          "kinematic_err_pct_Pathway_A1": "-0.00124473",
+          "kinematic_err_pct_R2": "0.607672"
+        },
+        {
+          "E_nu_MeV": 8,
+          "p_e_E_e_Pathway_A1_MeV2": "44.84816434",
+          "sigma_IBD_A1_PDG_gA_1e44_cm2": "432.38553",
+          "sigma_IBD_A1_CloudyBag_gA_1e44_cm2": "426.90362",
+          "sigma_IBD_R2_PDG_gA_1e44_cm2": "434.62284",
+          "kinematic_err_pct_Pathway_A1": "-0.00105795",
+          "kinematic_err_pct_R2": "0.516371"
+        }
+      ],
+      "tau_n_times_sigma_IBD_4MeV_cm2_s": "6.0915401700405158996e-40",
+      "tau_n_sigma_IBD_cancel_resid_armA": "[+/- 8.89e-115]",
+      "tau_n_sigma_IBD_cancel_resid_armB": "[+/- 8.96e-115]",
+      "tau_n_sigma_IBD_cross_arm_invariance": "[+/- 1.28e-114]"
+    },
+    "cevns_coherent_targets": {
+      "sin2_thetaW_0_QOU": "0.23864637618618306783",
+      "proton_weak_charge_1_minus_4s2W": "0.0454144952553",
+      "proton_suppression_factor_vs_neutron": "22.019401",
+      "CsI_avg_sigma_helm_skin_30MeV_1e39_cm2": "16.011861",
+      "targets": {
+        "40Ar": {
+          "Z": 18,
+          "N": 22,
+          "A": 40,
+          "experiment": "COHERENT CENNS-10 LAr (2020)",
+          "Q_W_tree_0_85dps": "21.18253908540518088345020682433286865785281518038341480817170832616157228449749738888",
+          "Q_W_short": "21.18253909",
+          "Q_W_sq_over_N_sq": "0.92706604",
+          "R_p_sharp_FCC_fm": "3.9536940",
+          "R_n_sharp_FCC_fm": "4.0531401",
+          "Delta_r_np_QOU_fm": "0.077030616",
+          "sigma_point_30MeV_1e39_cm2": "1.6785653",
+          "sigma_helm_skin_30MeV_1e39_cm2": "1.4863116",
+          "sigma_helm_noskin_30MeV_1e39_cm2": "1.4932281",
+          "form_factor_suppression_ratio": "0.88546545",
+          "neutron_skin_rate_shift_pct": "-0.463196",
+          "helm_arb_ball_rad_cm2": "[1.041288642979135904659221201416988994479338710630475682869793837176020635265860538724953286697697903294846931146367e-151 +/- 3.37e-267]"
+        },
+        "72Ge": {
+          "Z": 32,
+          "N": 40,
+          "A": 72,
+          "experiment": "COHERENT Ge-Mini (2024)",
+          "Q_W_tree_0_85dps": "38.54673615183143268168925657659176650284944920957051521452748146873168406132888424690",
+          "Q_W_short": "38.54673615",
+          "Q_W_sq_over_N_sq": "0.92865679",
+          "R_p_sharp_FCC_fm": "4.8102273",
+          "R_n_sharp_FCC_fm": "4.9285583",
+          "Delta_r_np_QOU_fm": "0.091658761",
+          "sigma_point_30MeV_1e39_cm2": "5.5585073",
+          "sigma_helm_skin_30MeV_1e39_cm2": "4.7030811",
+          "sigma_helm_noskin_30MeV_1e39_cm2": "4.7343246",
+          "form_factor_suppression_ratio": "0.84610505",
+          "neutron_skin_rate_shift_pct": "-0.659936",
+          "helm_arb_ball_rad_cm2": "[2.497567203716757976428748996893588979479956819391944130657730685209068759094651786644005227238061211886068983097577e-151 +/- 3.61e-266]"
+        },
+        "127I": {
+          "Z": 53,
+          "N": 74,
+          "A": 127,
+          "experiment": "COHERENT CsI[Na] (2017/2021)",
+          "Q_W_tree_0_85dps": "71.59303175147081037904783120498011327034440025335116582406114118258685172657596453393",
+          "Q_W_short": "71.59303175",
+          "Q_W_sq_over_N_sq": "0.93600478",
+          "R_p_sharp_FCC_fm": "5.7826409",
+          "R_n_sharp_FCC_fm": "5.9692787",
+          "Delta_r_np_QOU_fm": "0.14456906",
+          "sigma_point_30MeV_1e39_cm2": "19.174528",
+          "sigma_helm_skin_30MeV_1e39_cm2": "15.212312",
+          "sigma_helm_noskin_30MeV_1e39_cm2": "15.401099",
+          "form_factor_suppression_ratio": "0.79336041",
+          "neutron_skin_rate_shift_pct": "-1.22581",
+          "helm_arb_ball_rad_cm2": "[2.138076813612601609697648024366946602386070753453872943666129012903723468351949004536472774875381294987274511360028e-139 +/- 1.18e-254]"
+        },
+        "133Cs": {
+          "Z": 55,
+          "N": 78,
+          "A": 133,
+          "experiment": "COHERENT CsI[Na] (2017/2021)",
+          "Q_W_tree_0_85dps": "75.50220276096027492165340974101709867677249082894932302496910877438258198040901979936",
+          "Q_W_short": "75.50220276",
+          "Q_W_sq_over_N_sq": "0.93697939",
+          "R_p_sharp_FCC_fm": "5.8677668",
+          "R_n_sharp_FCC_fm": "6.0638183",
+          "Delta_r_np_QOU_fm": "0.15186088",
+          "sigma_point_30MeV_1e39_cm2": "21.325658",
+          "sigma_helm_skin_30MeV_1e39_cm2": "16.811411",
+          "sigma_helm_noskin_30MeV_1e39_cm2": "17.033524",
+          "form_factor_suppression_ratio": "0.78831852",
+          "neutron_skin_rate_shift_pct": "-1.30397",
+          "helm_arb_ball_rad_cm2": "[2.277155742091779453490256824413942019318084594618540625566713614509514587343690799984961164942235929217368568654591e-139 +/- 6.36e-255]"
+        }
+      }
+    },
+    "elastic_nu_e_scattering": {
+      "slope_nu_e_1e45_cm2_MeV": "9.729257444",
+      "slope_nubar_e_1e45_cm2_MeV": "4.115473343",
+      "slope_nu_mu_1e45_cm2_MeV": "1.504234416",
+      "slope_nubar_mu_1e45_cm2_MeV": "1.373799001",
+      "CHARM_II_ratio_R_mu_pred": "1.094945050",
+      "CHARM_II_ratio_pull_sigma": "-0.563187",
+      "Borexino_7Be_862keV_sigma_nu_e_1e45_cm2": "6.066650542",
+      "Borexino_7Be_862keV_sigma_nu_mu_1e45_cm2": "1.224385685",
+      "Borexino_7Be_nu_e_over_nu_mu_ratio": "4.9548526"
+    },
+    "flint_arb_ball_certification": {
+      "arb_working_dps": 115,
+      "max_cevns_helm_acb_rad_cm2": "[2.277155742091779453490256824413942019318084594618540625566713614509514587343690799984961164942235929217368568654591e-139 +/- 6.36e-255]",
+      "ibd_tau_n_cancellation_cross_invariance": "[+/- 1.28e-114]"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483"
+}

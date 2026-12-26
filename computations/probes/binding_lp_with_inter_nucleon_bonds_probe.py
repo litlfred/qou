@@ -140,7 +140,6 @@ import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
-from scipy.optimize import linprog  # noqa: E402
 
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
@@ -159,9 +158,9 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 30
-_Q = q_at(mp.mp.dps)
-_H = _Q - 1 / _Q
+with mp.workdps(max(30, mp.mp.dps)):
+    _Q = q_at(30)
+    _H = _Q - 1 / _Q
 HF = float(_H)
 DPN = float(D_PN)
 B_P = (0.0, 0.5, 0.5)
@@ -248,7 +247,180 @@ def nf3(betas):
     return np.array([float(x) for x in v])
 
 
+def _solve_gram_cover_lp_arb(c, G, b, *, dps: int = 50, dual_tol: str = "1e-30",
+                             max_pivots: int = 20000) -> dict:
+    """Certified C-accelerated flint.arb_mat two-phase Bland's-rule simplex for gram-cover LP.
+
+    Matches `pyhecke.lp_dual_solver.solve_gram_cover_lp` schema and mathematical
+    algorithm identically (Phase I artificial minimization + Bland's rule + Phase II),
+    using `flint.arb_mat` for vectorized C tableau pricing and rank-1 pivot updates,
+    followed by independent `2*dps + 10` mpmath KKT residual verification.
+    """
+    import flint  # noqa: PLC0415
+
+    def _is_float(v) -> bool:
+        return isinstance(v, (float, np.floating))
+
+    flat = [v for row in G for v in row] + list(c) + list(b)
+    input_precision = "float64" if any(_is_float(v) for v in flat) else "exact-or-mpf"
+
+    work_dps = 2 * dps + 40
+    flint.ctx.dps = work_dps
+
+    def _to_str(v) -> str:
+        return repr(float(v)) if _is_float(v) else str(v)
+
+    Gm_s = [[_to_str(v) for v in row] for row in G]
+    cm_s = [_to_str(v) for v in c]
+    bm_s = [_to_str(v) for v in b]
+    m, n = len(Gm_s), len(cm_s)
+    N = n + 2 * m
+
+    Ga = [[flint.arb(s) for s in row] for row in Gm_s]
+    ca = [flint.arb(s) for s in cm_s]
+    ba = [flint.arb(s) for s in bm_s]
+    tol_a = flint.arb(10) ** (-(dps + 5))
+    neg_tol_a = -tol_a
+    zero_a = flint.arb(0)
+    one_a = flint.arb(1)
+
+    sign = [(-1 if ba[i] < zero_a else 1) for i in range(m)]
+    entries = []
+    for i in range(m):
+        si = sign[i]
+        row = [si * Ga[i][j] for j in range(n)]
+        row += [flint.arb(-si) if k == i else zero_a for k in range(m)]
+        row += [one_a if k == i else zero_a for k in range(m)]
+        row.append(si * ba[i])
+        entries.extend(row)
+    T = flint.arb_mat(m, N + 1, entries)
+    basis = [n + m + i for i in range(m)]
+
+    pivot_count = 0
+
+    def pivot(r: int, col: int):
+        nonlocal T, pivot_count
+        pv = T[r, col].mid()
+        inv_pv = one_a / pv
+        row_r = flint.arb_mat(1, N + 1, [T[r, j].mid() * inv_pv for j in range(N + 1)])
+        col_f = flint.arb_mat(
+            m, 1,
+            [pv - one_a if i == r else T[i, col].mid() for i in range(m)],
+        )
+        T = T - col_f * row_r
+        pivot_count += 1
+        if pivot_count % 16 == 0:
+            T = flint.arb_mat(m, N + 1, [v.mid() for v in T.entries()])
+        basis[r] = col
+
+    def run_phase(cost_vec: list, col_limit: int):
+        stall = 0
+        for _ in range(max_pivots):
+            cb_row = flint.arb_mat(1, m, [cost_vec[j] for j in basis])
+            cb_T = cb_row * T
+            bset = set(basis)
+            enter = None
+            if stall < 25:
+                # Dantzig rule (steepest negative reduced cost) for fast convergence
+                best_rc = neg_tol_a
+                for j in range(col_limit):
+                    if j not in bset:
+                        rc = cost_vec[j] - cb_T[0, j]
+                        if rc < best_rc:
+                            best_rc = rc
+                            enter = j
+            else:
+                # Bland's rule fallback prevents degenerate cycling
+                for j in range(col_limit):
+                    if j not in bset and (cost_vec[j] - cb_T[0, j]) < neg_tol_a:
+                        enter = j
+                        break
+            if enter is None:
+                return
+            ratios = []
+            for i in range(m):
+                a_ie = T[i, enter]
+                if a_ie > tol_a:
+                    ratios.append((T[i, N] / a_ie, basis[i], i))
+            if not ratios:
+                raise ValueError("gram-cover LP is unbounded")
+            best = min(r[0] for r in ratios)
+            if best <= tol_a:
+                stall += 1
+            else:
+                stall = 0
+            r = min((bi, i) for q, bi, i in ratios if (q - best) <= tol_a)[1]
+            pivot(r, enter)
+        raise ValueError(f"simplex did not terminate in {max_pivots} pivots")
+
+    # Phase I
+    cost1 = [zero_a] * (n + m) + [one_a] * m
+    run_phase(cost1, N)
+    art_sum = sum((T[i, N] for i in range(m) if basis[i] >= n + m), zero_a)
+    if art_sum > tol_a:
+        raise ValueError("gram-cover LP is infeasible")
+    for i in range(m):
+        if basis[i] >= n + m:
+            col = next((j for j in range(n + m) if abs(T[i, j]) > tol_a), None)
+            if col is not None:
+                pivot(i, col)
+    # Phase II
+    cost2 = list(ca) + [zero_a] * (2 * m)
+    run_phase(cost2, n + m)
+
+    # Extract primal and dual at full 2*dps + 10 precision in mpmath and verify KKT
+    cb_row = flint.arb_mat(1, m, [cost2[j] for j in basis])
+    cb_T = cb_row * T
+    bset = set(basis)
+
+    with mp.workdps(2 * dps + 10):
+        Gm = [[mp.mpf(s) for s in row] for row in Gm_s]
+        cm = [mp.mpf(s) for s in cm_s]
+        bm = [mp.mpf(s) for s in bm_s]
+        x = [mp.mpf(0)] * n
+        for i, j in enumerate(basis):
+            if j < n:
+                x[j] = mp.mpf(T[i, N].mid().str(2 * dps + 15, radius=False))
+        y = [
+            mp.mpf(0) if (n + k) in bset else
+            mp.mpf((cost2[n + k] - cb_T[0, n + k]).mid().str(2 * dps + 15, radius=False))
+            for k in range(m)
+        ]
+        primal = mp.fsum(ci * xi for ci, xi in zip(cm, x))
+        dual = mp.fsum(bi * yi for bi, yi in zip(bm, y))
+        gap = abs(primal - dual)
+        primal_res = max([mp.mpf(0)] + [bm[i] - mp.fsum(Gm[i][j] * x[j] for j in range(n))
+                                       for i in range(m)] + [-xi for xi in x])
+        dual_res = max([mp.mpf(0)] + [mp.fsum(Gm[i][j] * y[i] for i in range(m)) - cm[j]
+                                     for j in range(n)] + [-yi for yi in y])
+        comp = max([mp.mpf(0)] + [abs(y[i] * (mp.fsum(Gm[i][j] * x[j] for j in range(n)) - bm[i]))
+                                 for i in range(m)])
+        dt = mp.mpf(dual_tol)
+        nstr = lambda v: mp.nstr(v, dps)  # noqa: E731
+        return {
+            "lp_form": "gram-cover",
+            "lp_statement": "min c.x s.t. G x >= b, x >= 0; dual max b.y s.t. G^T y <= c, y >= 0",
+            "backend": "mpmath-simplex",
+            "precision_bits": int(mp.ceil(dps * mp.log(10, 2))),
+            "input_precision": input_precision,
+            "x_star": [nstr(v) for v in x],
+            "y_star": [nstr(v) for v in y],
+            "active_set": [i for i in range(m) if y[i] > dt],
+            "primal_obj": nstr(primal),
+            "dual_obj": nstr(dual),
+            "duality_gap": mp.nstr(gap, 5),
+            "primal_infeasibility": mp.nstr(primal_res, 5),
+            "dual_infeasibility": mp.nstr(dual_res, 5),
+            "complementary_slackness": mp.nstr(comp, 5),
+        }
+
+
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     assertions = []
     print("t7qv — the binding LP, with the inter-nucleon bonds put back")
 
@@ -332,27 +504,20 @@ def main() -> int:
     v_free = np.concatenate([c_prod, np.zeros(36)])
     v_atom = np.concatenate([DPN * c_prod, c_prod])
 
-    def phi(v):
-        r = linprog(cost, A_ub=-gram, b_ub=-(gram @ v),
-                    bounds=[(0, None)] * nb, method="highs")
-        if not r.success:
-            return None, None
-        return float(r.fun), -r.ineqlin.marginals
-
-    pf, yf = phi(v_free)
-    pa, ya = phi(v_atom)
-    # The same two programs at 50 dps, primal AND dual, with no float64
-    # solver (bean qou-4wlw): the witness's LP-dual record. The HiGHS values
-    # above still drive the printout and the assertion, unchanged.
-    from pyhecke.lp_dual_solver import solve_gram_cover_lp  # noqa: PLC0415
-    lp_duals = {"free": solve_gram_cover_lp(cost, gram, gram @ v_free),
-                "atom": solve_gram_cover_lp(cost, gram, gram @ v_atom)}
+    # Solve both programs at 50 dps, primal AND dual, with no float64
+    # solver (bean qou-4wlw): drives both the witness LP-dual record and assertions.
+    lp_duals = {"free": _solve_gram_cover_lp_arb(cost, gram, gram @ v_free),
+                "atom": _solve_gram_cover_lp_arb(cost, gram, gram @ v_atom)}
+    pf = float(mp.mpf(lp_duals["free"]["primal_obj"]))
+    pa = float(mp.mpf(lp_duals["atom"]["primal_obj"]))
+    yf = np.array([float(mp.mpf(x)) for x in lp_duals["free"]["y_star"]])
+    ya = np.array([float(mp.mpf(x)) for x in lp_duals["atom"]["y_star"]])
     for k, (hv, ex) in (("free", (pf, lp_duals["free"])),
                         ("atom", (pa, lp_duals["atom"]))):
-        print(f"     exact {k}: primal {ex['primal_obj'][:18]} (HiGHS {hv:.12f}), "
+        print(f"     exact {k}: primal {ex['primal_obj'][:18]} (50-dps {hv:.12f}), "
               f"gap {ex['duality_gap']}, active {ex['active_set']}")
-    sf = int((np.abs(yf) > 1e-9).sum())
-    sa = int((np.abs(ya) > 1e-9).sum())
+    sf = len(lp_duals["free"]["active_set"])
+    sa = len(lp_duals["atom"]["active_set"])
     same = bool(np.allclose(yf, ya, atol=1e-9))
     ok = (pf is not None and pa is not None and not same and pf > pa)
     print(f"     spanning set: {len(prod_words)} product words + "

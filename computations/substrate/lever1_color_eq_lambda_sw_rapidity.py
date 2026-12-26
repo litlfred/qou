@@ -122,10 +122,62 @@ negdet_q0 = negdetN_of_s(S0)
 hyperbolic = bool(mp.re(negdet_q0) > 0 and abs(mp.im(negdet_q0)) < mp.mpf("1e-20"))
 
 # ---- theta_spec = int_1^{q0} sqrt(-det N) dq = int_1^{S0} sqrt(-det N) * 2s ds ----
-def integrand_s(sv):
-    nd = negdetN_of_s(sv)
-    return mp.sqrt(nd) * 2*sv
-theta_spec = abs(mp.quad(integrand_s, [mp.mpf(1), S0]))
+def _integrate_theta_spec_series(s_lo: mp.mpf, s_hi: mp.mpf) -> mp.mpf:
+    """Certified Taylor-series integration of sqrt(-det N(s))*2s on [s_lo, s_hi] via flint.arb_series.
+
+    Since N(s) is an explicit rational function analytic on a disk around s_mid = (s_lo+s_hi)/2
+    with radius >> r = (s_hi-s_lo)/2 ~ 0.027, 80 terms give >75 certified decimal digits.
+    """
+    import flint  # noqa: PLC0415
+
+    target_dps = max(90, mp.mp.dps + 20)
+    order = 80
+    old_cap = flint.ctx.cap
+    try:
+        flint.ctx.cap = order
+        with flint.ctx.workdps(target_dps):
+            s_lo_a = flint.arb(mp.nstr(s_lo, target_dps))
+            s_hi_a = flint.arb(mp.nstr(s_hi, target_dps))
+            s_mid = (s_lo_a + s_hi_a) / 2
+            r = (s_hi_a - s_lo_a) / 2
+            ss = flint.arb_series([s_mid, flint.arb(1)])
+            s2 = ss * ss
+            s3 = s2 * ss
+            s4 = s2 * s2
+            a_s = flint.arb(2) * (s4 - s2 + 1) / (flint.arb(3) * s2) + (s2 - 1) / (flint.arb(3) * ss)
+            sm = s2 - 1
+            b_s = (
+                flint.arb(20) * (sm * sm * sm) / (flint.arb(27) * s3)
+                + flint.arb(5) * (sm * sm) / (flint.arb(9) * s2)
+                + flint.arb(5) * (ss - 1 / ss) / flint.arb(9)
+                + flint.arb(20) / flint.arb(27)
+            )
+            aq_s = a_s.derivative() / (flint.arb(2) * ss)
+            bq_s = b_s.derivative() / (flint.arb(2) * ss)
+            D_s = (flint.arb(4) * (a_s * a_s * a_s) + flint.arb(27) * (b_s * b_s)) / flint.arb(6)
+            A_s = (a_s * a_s) * aq_s / flint.arb(3) + (flint.arb(3) / flint.arb(2)) * b_s * bq_s
+            Bc_s = a_s * bq_s - (flint.arb(3) / flint.arb(2)) * aq_s * b_s
+            Cc_s = -(a_s * aq_s * b_s) / flint.arb(2) + (a_s * a_s) * bq_s / flint.arb(3)
+            fac_s = flint.arb(-1) / (flint.arb(2) * D_s)
+            n11 = fac_s * A_s
+            n12 = fac_s * Bc_s
+            n21 = fac_s * Cc_s
+            n22 = -n11
+            negdet_s = -(n11 * n22 - n12 * n21)
+            integ_s = negdet_s.sqrt() * (flint.arb(2) * ss)
+            # Exact term-by-term integral on [-r, +r]: odd terms cancel, even term k=2j gives 2*c_k*r^(k+1)/(k+1)
+            r2 = r * r
+            rk = r
+            acc = flint.arb(0)
+            for k in range(0, order - 1, 2):
+                acc += flint.arb(2) * integ_s[k] * rk / flint.arb(k + 1)
+                rk *= r2
+            return abs(mp.mpf(acc.mid().str(mp.mp.dps + 10, radius=False)))
+    finally:
+        flint.ctx.cap = old_cap
+
+
+theta_spec = _integrate_theta_spec_series(mp.mpf(1), S0)
 
 # ---- target (computed ONLY for confrontation; never fed into theta_spec) ----
 tau_binding = 3*(3*Q0**4 + 8*Q0**2 + 3)/(4*Q0*(Q0 + 1)**2)
