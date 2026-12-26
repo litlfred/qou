@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-polar-cap-hexadecapole-sign",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:polar-cap-hexadecapole-sign",
+  "kind": "proposition",
+  "title": "The hexadecapole moment of a double polar cap changes sign at $\\cos^2\\theta = 3/7$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-polar-cap-hexadecapole-sign"
+  ],
+  "tags": [
+    "deformation",
+    "hexadecapole",
+    "legendre-polynomial"
+  ],
+  "leanRef": "qou:QOU.Nuclear.HexadecapoleAndHeavyMonopoleQAlpha.kramers_polar_cap_p4_sign_transition",
+  "text": "polar-cap-hexadecapole-sign.md",
+  "provenance": "authored"
+}

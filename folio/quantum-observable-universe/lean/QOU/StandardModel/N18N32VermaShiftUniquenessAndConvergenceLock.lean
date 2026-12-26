@@ -34,8 +34,8 @@ convergence-side lock).
      `h (S_M(q⁻¹) - S_M(q)) = (q^M - q^{-M})² > 0`, forcing the mirrored Euler product
      `P_M(x; q⁻¹) ≥ 1 + x S_M(q⁻¹) ≥ 1 + M x q` to diverge for every `x > 0`.
   3. Applying the deck involution once (naïve CP at fixed `q > 1`) simultaneously hits the
-     divergent `q⁻¹` Verma side and the chiral electron mass ratio `q⁶ > 1` (`q₀⁶ ∈ (1.87, 1.88)`
-     on the proton pin), whereas reading the CP-mirrored antiparticle in the reversed category
+     divergent `q⁻¹` Verma side and the chiral electron mass ratio `q⁶ > 1` (so `q⁶ ≠ q⁻⁶` for
+     every `q > 1`), whereas reading the CP-mirrored antiparticle in the reversed category
      `Vac(V)^op` composes the involution twice (`(q⁻¹)⁻¹ = q`), simultaneously restoring
      convergent positive-side Verma slot sums and exact CPT mass equality (`q⁶ qi⁶ = 1`).
   4. Exact finite-level `N18 + N24` passivity: for every `0 ≤ x < 1` and every `M ≥ 1`,
@@ -818,81 +818,34 @@ theorem n18_n24_finite_level_passivity_and_monotonicity
             L (vermaEulerProd 1 qi M) - L (vermaEulerProd x qi M) := by linarith
       exact mul_lt_mul_of_pos_left hsub hhpos
 
-/-- **Theorem 3B (`N32` Exact Proton-Pin Bracket on the Chiral Electron Mass Ratio `q₀⁶`):**
-Over every ordered commutative ring, ANY proton-pinned `q` in the certified bracket
-`110997 / 100000 ≤ q ≤ 110998 / 100000` (cleared: `110997 ≤ 100000 * q` and `100000 * q ≤ 110998`)
-satisfies **`187 < 100 * q^6 < 188`** (`1.87 < q₀⁶ < 1.88`) — proving constructively that
-naïve CP readout at fixed `q₀` violates CPT mass equality by more than `87%`! -/
-theorem n32_proton_pin_q6_bracket
-    {q : R} (hlo : (110997 : R) ≤ 100000 * q) (hhi : 100000 * q ≤ (110998 : R)) :
-    (187 : R) < 100 * q ^ 6 ∧ 100 * q ^ 6 < (188 : R) := by
-  have h100k : (0 : R) < (100000 : R) := by norm_num
-  have hqnn : 0 ≤ 100000 * q := le_trans (by norm_num) hlo
-  have hlo2 : (110997 : R) ^ 2 ≤ (100000 * q) ^ 2 := by
-    have h := mul_le_mul hlo hlo (by norm_num) hqnn
-    have hl : (110997 : R) * 110997 = (110997 : R) ^ 2 := by ring
-    have hr : (100000 * q) * (100000 * q) = (100000 * q) ^ 2 := by ring
-    linarith
-  have hlo3 : (110997 : R) ^ 3 ≤ (100000 * q) ^ 3 := by
-    have h := mul_le_mul hlo2 hlo (by norm_num) (pow_nonneg hqnn 2)
-    have hl : (110997 : R) ^ 2 * 110997 = (110997 : R) ^ 3 := by ring
-    have hr : (100000 * q) ^ 2 * (100000 * q) = (100000 * q) ^ 3 := by ring
-    linarith
-  have hlo6 : (110997 : R) ^ 6 ≤ (100000 * q) ^ 6 := by
-    have h := mul_le_mul hlo3 hlo3 (by norm_num) (pow_nonneg hqnn 3)
-    have hl : (110997 : R) ^ 3 * (110997 : R) ^ 3 = (110997 : R) ^ 6 := by ring
-    have hr : (100000 * q) ^ 3 * (100000 * q) ^ 3 = (100000 * q) ^ 6 := by ring
-    linarith
-  have hhi2 : (100000 * q) ^ 2 ≤ (110998 : R) ^ 2 := by
-    have h := mul_le_mul hhi hhi hqnn (by norm_num)
-    have hl : (100000 * q) * (100000 * q) = (100000 * q) ^ 2 := by ring
-    have hr : (110998 : R) * 110998 = (110998 : R) ^ 2 := by ring
-    linarith
-  have hhi3 : (100000 * q) ^ 3 ≤ (110998 : R) ^ 3 := by
-    have h := mul_le_mul hhi2 hhi hqnn (by norm_num)
-    have hl : (100000 * q) ^ 2 * (100000 * q) = (100000 * q) ^ 3 := by ring
-    have hr : (110998 : R) ^ 2 * 110998 = (110998 : R) ^ 3 := by ring
-    linarith
-  have hhi6 : (100000 * q) ^ 6 ≤ (110998 : R) ^ 6 := by
-    have h := mul_le_mul hhi3 hhi3 (pow_nonneg hqnn 3) (by norm_num)
-    have hl : (100000 * q) ^ 3 * (100000 * q) ^ 3 = (100000 * q) ^ 6 := by ring
-    have hr : (110998 : R) ^ 3 * (110998 : R) ^ 3 = (110998 : R) ^ 6 := by ring
-    linarith
-  have hscale : (0 : R) < (100000 : R) ^ 6 := pow_pos_of_pos h100k 6
-  have hlo_num : (187 : R) * (100000 : R) ^ 6 < 100 * (110997 : R) ^ 6 := by norm_num
-  have hhi_num : 100 * (110998 : R) ^ 6 < (188 : R) * (100000 : R) ^ 6 := by norm_num
-  constructor
-  · have hmul : (100000 : R) ^ 6 * (187 : R) < (100000 : R) ^ 6 * (100 * q ^ 6) := by
-      have h1 : 100 * (110997 : R) ^ 6 ≤ 100 * (100000 * q) ^ 6 := by linarith
-      have h2 : (100000 : R) ^ 6 * (100 * q ^ 6) = 100 * (100000 * q) ^ 6 := by ring
-      linarith
-    have hdiff : 0 < (100000 : R) ^ 6 * (100 * q ^ 6 - 187) := by linarith
-    have := pos_of_mul_pos_left hscale hdiff
-    linarith
-  · have hmul : (100000 : R) ^ 6 * (100 * q ^ 6) < (100000 : R) ^ 6 * (188 : R) := by
-      have h1 : 100 * (100000 * q) ^ 6 ≤ 100 * (110998 : R) ^ 6 := by linarith
-      have h2 : (100000 : R) ^ 6 * (100 * q ^ 6) = 100 * (100000 * q) ^ 6 := by ring
-      linarith
-    have hdiff : 0 < (100000 : R) ^ 6 * (188 - 100 * q ^ 6) := by linarith
-    have := pos_of_mul_pos_left hscale hdiff
-    linarith
+/-- **Theorem 3B (`N32` Naïve CP Mass Asymmetry for Every `q > 1`):**
+Over every ordered commutative ring with `q * qi = 1` and `1 < q`, the chiral electron mass
+ratio and its single-involution mirror differ: **`qi^6 < q^6`**, hence `q^6 ≠ q^{-6}`.
+So naïve CP readout at fixed `q > 1` violates CPT mass equality for every such `q`; no value
+of `q` is needed. (The size of the gap at a particular numerical `q` is a probe fact.) -/
+theorem n32_naive_cp_q6_ne_qi6
+    {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) :
+    qi ^ 6 < q ^ 6 ∧ q ^ 6 ≠ qi ^ 6 := by
+  have hqi_pos : 0 < qi := inv_pos_of_gt_one hinv hq1
+  have hqi_lt1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hlt : qi < q := lt_trans hqi_lt1 hq1
+  have h6 : qi ^ 6 < q ^ 6 := pow_lt_pow_left₀ hlt (le_of_lt hqi_pos) (by decide)
+  exact ⟨h6, ne_of_gt h6⟩
 
 /-! ## §5. Master Capstone Certificate (`N18` + `N32` Unified) -/
 
 /-- **Master Capstone Certificate (`N18` & `N32`):**
-Simultaneously certifies over every strictly ordered commutative ring (`q * qi = 1`, `1 < q`,
-proton-pin bracket `110997 ≤ 100000 * q ≤ 110998`):
+Simultaneously certifies over every strictly ordered commutative ring (`q * qi = 1`, `1 < q`):
 1. `N18` additive Verma shift formal series uniqueness (`c 1 = 1`, `k [k]_q c k = (-1)^(k-1)`)
    + multiplicative Euler-product uniqueness (`a n > 0`, `h a 1 = 1`)
    + strict elimination of non-Verma valuations & unique step exponent `s = 2`;
 2. `N18 ↔ N32` convergence-side dichotomy (`h S_M(q) < 1` uniformly vs
    `h S_M(q⁻¹) ≥ 2 M (q - 1)` and `P_M(x; q⁻¹) ≥ 1 + M x q` unboundedly divergent, with exact
    square gap `(q^M - qi^M)² > 0`) + opposite-algebra double-involution CPT cancellation;
-3. `N18 + N24` finite-level passivity (`P_M(x; q) < P_M(1; q)`) + proton-pin chiral electron
-   CPT obstruction `187 < 100 q⁶ < 188`. -/
+3. `N18 + N24` finite-level passivity (`P_M(x; q) < P_M(1; q)`) + chiral electron
+   naïve-CP obstruction `q⁶ ≠ q⁻⁶` for every `q > 1`. -/
 theorem n18_n32_verma_shift_uniqueness_and_convergence_master
     {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q)
-    (hlo : (110997 : R) ≤ 100000 * q) (hhi : 100000 * q ≤ (110998 : R))
     (c c' a b : ℕ → R)
     (hc0 : c 0 = 0) (hc'0 : c' 0 = 0)
     (hshift : ∀ k : ℕ, 0 < k →
@@ -910,16 +863,16 @@ theorem n18_n32_verma_shift_uniqueness_and_convergence_master
     (∀ M : ℕ, (q - qi) * vermaGeomSum qi M < 1 ∧
       ((2 * M : ℕ) : R) * (q - 1) ≤ (q - qi) * vermaMirrorSum q M) ∧
     (∀ M : ℕ, 0 < M → ∀ x : R, 0 ≤ x → x < 1 → vermaEulerProd x qi M < vermaEulerProd 1 qi M) ∧
-    (187 : R) < 100 * q ^ 6 ∧ 100 * q ^ 6 < (188 : R) ∧
+    q ^ 6 ≠ qi ^ 6 ∧
     q ^ 6 * qi ^ 6 = 1 ∧
     deckSwap (deckSwap (q, qi)) = (q, qi) := by
   have h1a := n18_verma_shift_additive_uniqueness hinv hq1 c c' hc0 hc'0 hshift hshift'
   have h1b := n18_verma_euler_product_recurrence_unique hinv hq1 a b ha0 hb0 hrecA hrecB
   have h1c := n18_shift_invariance_eliminates_non_verma_alternatives hinv hq1
   have h3a := n18_n24_finite_level_passivity_and_monotonicity hinv hq1
-  have h3b := n32_proton_pin_q6_bracket hlo hhi
+  have h3b := n32_naive_cp_q6_ne_qi6 hinv hq1
   have hmul6 : q ^ 6 * qi ^ 6 = 1 := by rw [← mul_pow, hinv, one_pow]
-  refine ⟨h1a.1, h1a.2.2.1, h1b.1, h1b.2.1, h1c.2.2.2.2, ?_, ?_, h3b.1, h3b.2, hmul6, rfl⟩
+  refine ⟨h1a.1, h1a.2.2.1, h1b.1, h1b.2.1, h1c.2.2.2.2, ?_, ?_, h3b.2, hmul6, rfl⟩
   · intro M
     exact ⟨(n18_positive_side_uniformly_bounded hinv hq1 M).2.1,
       (n32_mirror_side_unbounded_divergence hinv hq1 M).1⟩

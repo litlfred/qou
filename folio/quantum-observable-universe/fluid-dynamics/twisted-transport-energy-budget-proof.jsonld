@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-twisted-transport-energy-budget",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:twisted-transport-energy-budget",
+  "kind": "proof",
+  "title": "Proof: A twisted transport has a first-order energy defect; the balanced difference has none",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twisted-transport-energy-budget",
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-haar-positive"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.ModalTriad.twisted_energy_budget",
+  "text": "twisted-transport-energy-budget-proof.md",
+  "provenance": "authored"
+}
