@@ -51,3 +51,17 @@ Compiled here with `-DautoImplicit=false`: every changed file and all that the t
 ## Additions, 2026-12-26, head e8a9efc575
 
 Both missing steps are done: `futer_gueritaud_proposition_2_5` (`Angled/Metric/GluedMetric.lean`) starts from any shapes with positive imaginary part that solve the edge equations; its completeness condition is holonomy zero on a finite set of closed normal curves that spans the homology of the links (`Spans`, `QOU/Core/AngledGluingSpan.lean`). The label stays "part": on simple curves only "a multiple of 2 pi i" is proved. That step is bean qou-fgsc.
+
+## Second reading of the two additions, 2026-12-26, by "Prove cited formal-group results in Lean"
+
+Read at head e8a9efc5759393c51a72dda95b4bdd18bd072cc1. **`futer_gueritaud_proposition_2_5` is right, and the label "part" is right.** Signed as that statement.
+
+- `IsShape`: (2.1) of the source, in the order of the edge labels. `isAngled_arg` closes the step from arbitrary shapes to angles.
+- `boundaries` is the right subgroup. The triangles, sides and vertices of the links give the dual cell structure: the first family makes a crossing and the opposite crossing cancel, the second is the group of the boundaries of the dual 2-cells. So the chains modulo `boundaries` are the first homology on cycles, and `Spans` says that `S` generates H₁ of all links together.
+- The limit is stated correctly. Definition 2.4 asks for `2k` *simple* closed curves with `H = 0` that span. "Equations imply complete" is proved for every spanning family, so also for the source's. "Complete implies equations" gives spanning curves with `H = 0`, but not that they can be taken simple, or `2k` in number.
+- The text on "complete" says what is needed.
+- **One contradiction to remove:** `Angled/Statement.lean` still calls `futer_gueritaud_proposition_2_5` "the whole proposition". It should say what the label says.
+
+To finish 2.5: a simple closed normal curve that is not a boundary has total turning 0 on a flat torus, by the combinatorial Gauss–Bonnet formula for the annulus that is left when the torus is cut along the curve. With `CompletenessEquations` this gives `H = 0` on every such curve, so the source's form follows for any two simple curves that generate the homology.
+
+Compiled here with `-DautoImplicit=false`: all files that changed since 083ea63db6. 259 theorems of the `Angled` files use only propext, Classical.choice and Quot.sound. The ratchets were not run here.
