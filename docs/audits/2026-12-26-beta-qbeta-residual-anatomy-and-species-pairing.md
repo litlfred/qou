@@ -170,3 +170,60 @@ one damped by e^(−θ₂²): the deformed sd gaps at 10 and 12 that the literat
 not open at these β with diagonal Y₂₀ splittings alone. Two causes are possible and this run does not
 separate them: the producer's FCC-cluster β is smaller than the shell-energy minimum, or first-order
 splittings without ΔN = 2 mixing misplace the gaps. Scope (a): this one band shape. Nothing wired.
+
+## Addendum: full deformed levels — VOID by its own validity checks; indicative separation only
+
+Coordinator relay 13:14Z ("separate the two causes using the full deformed-level library").
+Preregistration `computations/probes/beta_light_shell_full_levels/PREREGISTRATION.md` (commit
+db79fbae3c, pushed before the run). Levels: `computations/nuclear/deformed_oscillator_dn2.py`, ΔN = 0, ±2
+mixing, γ = 0, β₄ = 0, the producer's own C_K and D_Thomas, N_max 14 (checked against 16), β grid
+−0.40…0.60. Spectra binary64, a-posteriori eigenvalue bound 1.6 × 10⁻¹¹ ħω.
+
+**Both preregistered validity checks failed, so the run is void as preregistered.**
+
+- V1 (full at β = 0 against S_L1, limit 10⁻⁶ ħω): max 9.3 × 10⁻⁴ ħω, at M = 28, growing smoothly from
+  M = 14. Diagnosed after the run: the reference S_L1 is computed from the producer's own 98 doublets,
+  which stop near the eighth oscillator shell, and the order-6 smoothing polynomial still weights the
+  missing levels at the 10⁻⁴ level near M = 28. So the deviation is a truncation of the reference used
+  by readings L and D (about 0.01 MeV at A ≈ 50), not of the full library.
+- V2 (N_max 14 against 16, limit 10⁻⁴ ħω): max 4.9 × 10⁻³ ħω, at β = 0.60; 3.2 × 10⁻⁴ for |β| ≤ 0.5 and
+  8.7 × 10⁻⁵ for |β| ≤ 0.45.
+
+The thresholds were set before the run without measuring the library's accuracy on light levels; they
+are not changed here. Everything below is **indicative only**. Both deviations are at least 70 times
+smaller than the separation signal, but that comparison was not preregistered.
+
+**Indicative separation.** The producer's median β for the sd nuclides is large: 0.48–0.49 at
+M = 10–13 and 0.46–0.47 at M = 14–15.
+
+| M | β* (largest −δe_full) | −δe_full at β* | at producer median β | first order at that β | at β = 0 |
+|---|---|---|---|---|---|
+| 10 | 0.44 | +0.182 ħω | +0.168 ħω (β 0.49) | −0.166 ħω | −0.256 ħω |
+| 12 | 0.43 | +0.108 ħω | +0.091 ħω (β 0.48) | −0.251 ħω | −0.406 ħω |
+| 24 | 0.30 | +0.212 ħω | +0.181 ħω (β 0.36) | +0.106 ħω | −0.253 ħω |
+
+- C-FO (full − first order at the producer's β, sd Z = 9–13, 75 nuclides): +0.367 ħω, about +5.1 MeV.
+  This would support C-FO by a wide margin: the full spectrum does open the sd gaps at the producer's β.
+  P1 ("C-FO not supported") failed.
+- C-β (gain at β* over the producer's median β, M = 10 and 12): 0.013 and 0.017 ħω, and β* is smaller
+  than the producer's β, not larger. This would not support C-β. P2 failed.
+
+So, indicatively: **the producer's β is not too small; first order is the problem.** At β ≈ 0.48 the
+first-order splitting is far outside its range of validity.
+
+**Scored reading F (indicative):** full levels at the producer's β for M ≤ 28.
+
+| reading (main, excl. 28/29) | Q median | Q rms | proton-magic mean \|r\| | O→F mean r | binding median |
+|---|---|---|---|---|---|
+| production | 11.750 % | 1.101 MeV | 1.647 MeV | +5.71 MeV | 0.568 % |
+| L: spherical levels | 11.894 % | 0.961 MeV | 1.043 MeV | +2.69 MeV | 0.611 % |
+| D: first order at own β | 12.215 % | 1.287 MeV | 1.322 MeV | −1.12 MeV | 0.681 % |
+| F: full levels at own β | 12.691 % | 1.251 MeV | 1.552 MeV | +3.74 MeV | 0.616 % |
+
+F fails the pass test (P3 held), with the worst Q median of the four. Correct deformed gaps raise sd
+binding, but production's combination `max(sh_sph, sh_d + db_def)` then adds its own deformation gain
+`db_def` on top, which a Strutinsky treatment would count as a cost. Scope (a). Nothing wired.
+
+**What a valid rerun needs (not run):** an amendment written before it, with V1 taken against a
+spherical reference on the same N ≤ 14 levels, and V2 with N_max 18 against 20 or limited to the β
+actually used (|β| ≤ 0.5).

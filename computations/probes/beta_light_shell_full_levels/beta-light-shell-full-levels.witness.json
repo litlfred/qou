@@ -1,0 +1,308 @@
+{
+  "computation": "beta-light-shell-full-levels",
+  "scriptFile": "beta_light_shell_full_levels_probe.py",
+  "preregistration": "computations/probes/beta_light_shell_full_levels/PREREGISTRATION.md",
+  "producer": "computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py",
+  "levels_library": "computations/nuclear/deformed_oscillator_dn2.py",
+  "arm": "arm_4_combined_ln_shared_hf_pauli_y1",
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "the cut M <= 28 (inherited from reading L; look-elsewhere hazard)",
+  "float64_declared": "full spectra binary64 with a-posteriori eigenvalue bound (library's declared deviation)",
+  "validity": {
+    "V1_beta0_full_vs_first_max_hw": "0.000930775",
+    "V1_pass": false,
+    "V2_nmax14_vs_16_max_hw": "0.00492085",
+    "V2_pass": false,
+    "eig_bound_max": 1.594056137308086e-11
+  },
+  "separation": {
+    "C_FO_mean_full_minus_first_sd_hw": "0.366678",
+    "C_FO_mean_full_minus_first_sd_MeV_at_41A^-1/3": "5.10176",
+    "n_sd": 75,
+    "C_FO_supported": true,
+    "C_beta_supported": false,
+    "C_beta_per_M_10_12": [
+      false,
+      false
+    ]
+  },
+  "per_M": {
+    "8": {
+      "beta_star": "0.0",
+      "minus_de_at_beta_star_hw": "0.294502",
+      "minus_de_at_0_hw": "0.294502",
+      "producer_median_beta": "0.09273",
+      "minus_de_at_median_hw": "0.28198",
+      "first_order_at_median_hw": "0.224961",
+      "gain_hw": "0.0125215",
+      "n_nuclides": 12
+    },
+    "9": {
+      "beta_star": "0.28",
+      "minus_de_at_beta_star_hw": "0.0679099",
+      "minus_de_at_0_hw": "-0.0345589",
+      "producer_median_beta": "0.4598",
+      "minus_de_at_median_hw": "-0.0398876",
+      "first_order_at_median_hw": "-0.184142",
+      "gain_hw": "0.107798",
+      "n_nuclides": 14
+    },
+    "10": {
+      "beta_star": "0.44",
+      "minus_de_at_beta_star_hw": "0.181805",
+      "minus_de_at_0_hw": "-0.256431",
+      "producer_median_beta": "0.4928",
+      "minus_de_at_median_hw": "0.168449",
+      "first_order_at_median_hw": "-0.166472",
+      "gain_hw": "0.0133556",
+      "n_nuclides": 21
+    },
+    "11": {
+      "beta_star": "0.44",
+      "minus_de_at_beta_star_hw": "0.0973154",
+      "minus_de_at_0_hw": "-0.378356",
+      "producer_median_beta": "0.4894",
+      "minus_de_at_median_hw": "0.0795145",
+      "first_order_at_median_hw": "-0.230166",
+      "gain_hw": "0.0178009",
+      "n_nuclides": 25
+    },
+    "12": {
+      "beta_star": "0.43",
+      "minus_de_at_beta_star_hw": "0.107973",
+      "minus_de_at_0_hw": "-0.406428",
+      "producer_median_beta": "0.4803",
+      "minus_de_at_median_hw": "0.0908538",
+      "first_order_at_median_hw": "-0.250954",
+      "gain_hw": "0.0171189",
+      "n_nuclides": 30
+    },
+    "13": {
+      "beta_star": "0.43",
+      "minus_de_at_beta_star_hw": "0.0204248",
+      "minus_de_at_0_hw": "-0.345843",
+      "producer_median_beta": "0.4791",
+      "minus_de_at_median_hw": "0.00341492",
+      "first_order_at_median_hw": "-0.257463",
+      "gain_hw": "0.0170099",
+      "n_nuclides": 26
+    },
+    "14": {
+      "beta_star": "0.6",
+      "minus_de_at_beta_star_hw": "0.0949585",
+      "minus_de_at_0_hw": "-0.20109",
+      "producer_median_beta": "0.4698",
+      "minus_de_at_median_hw": "0.00672083",
+      "first_order_at_median_hw": "-0.1783",
+      "gain_hw": "0.0882376",
+      "n_nuclides": 29
+    },
+    "15": {
+      "beta_star": "0.6",
+      "minus_de_at_beta_star_hw": "0.144589",
+      "minus_de_at_0_hw": "-0.244213",
+      "producer_median_beta": "0.4618",
+      "minus_de_at_median_hw": "-0.0203723",
+      "first_order_at_median_hw": "-0.103204",
+      "gain_hw": "0.164962",
+      "n_nuclides": 27
+    },
+    "16": {
+      "beta_star": "0.59",
+      "minus_de_at_beta_star_hw": "0.274698",
+      "minus_de_at_0_hw": "-0.210588",
+      "producer_median_beta": "0.4575",
+      "minus_de_at_median_hw": "0.0102403",
+      "first_order_at_median_hw": "0.0424021",
+      "gain_hw": "0.264458",
+      "n_nuclides": 30
+    },
+    "17": {
+      "beta_star": "0.6",
+      "minus_de_at_beta_star_hw": "0.117063",
+      "minus_de_at_0_hw": "-0.170767",
+      "producer_median_beta": "0.4404",
+      "minus_de_at_median_hw": "-0.0875538",
+      "first_order_at_median_hw": "-0.0940253",
+      "gain_hw": "0.204616",
+      "n_nuclides": 27
+    },
+    "18": {
+      "beta_star": "-0.28",
+      "minus_de_at_beta_star_hw": "0.129041",
+      "minus_de_at_0_hw": "-0.0601643",
+      "producer_median_beta": "0.3999",
+      "minus_de_at_median_hw": "-0.0992429",
+      "first_order_at_median_hw": "-0.134425",
+      "gain_hw": "0.228283",
+      "n_nuclides": 29
+    },
+    "19": {
+      "beta_star": "-0.1",
+      "minus_de_at_beta_star_hw": "0.144679",
+      "minus_de_at_0_hw": "0.118629",
+      "producer_median_beta": "0.3592",
+      "minus_de_at_median_hw": "-0.211344",
+      "first_order_at_median_hw": "-0.128029",
+      "gain_hw": "0.356023",
+      "n_nuclides": 29
+    },
+    "20": {
+      "beta_star": "0.0",
+      "minus_de_at_beta_star_hw": "0.363227",
+      "minus_de_at_0_hw": "0.363227",
+      "producer_median_beta": "0.1352",
+      "minus_de_at_median_hw": "0.26131",
+      "first_order_at_median_hw": "-0.121772",
+      "gain_hw": "0.101917",
+      "n_nuclides": 9
+    },
+    "21": {
+      "beta_star": "-0.09",
+      "minus_de_at_beta_star_hw": "0.159844",
+      "minus_de_at_0_hw": "0.118705",
+      "producer_median_beta": "0.3265",
+      "minus_de_at_median_hw": "-0.115613",
+      "first_order_at_median_hw": "-0.105008",
+      "gain_hw": "0.275457",
+      "n_nuclides": 33
+    },
+    "22": {
+      "beta_star": "0.21",
+      "minus_de_at_beta_star_hw": "0.111603",
+      "minus_de_at_0_hw": "-0.0642582",
+      "producer_median_beta": "0.3517",
+      "minus_de_at_median_hw": "-0.0345874",
+      "first_order_at_median_hw": "-0.080852",
+      "gain_hw": "0.14619",
+      "n_nuclides": 35
+    },
+    "23": {
+      "beta_star": "0.26",
+      "minus_de_at_beta_star_hw": "0.119088",
+      "minus_de_at_0_hw": "-0.187557",
+      "producer_median_beta": "0.3553",
+      "minus_de_at_median_hw": "0.0396991",
+      "first_order_at_median_hw": "-0.0159693",
+      "gain_hw": "0.0793891",
+      "n_nuclides": 37
+    },
+    "24": {
+      "beta_star": "0.3",
+      "minus_de_at_beta_star_hw": "0.212162",
+      "minus_de_at_0_hw": "-0.252956",
+      "producer_median_beta": "0.3552",
+      "minus_de_at_median_hw": "0.180812",
+      "first_order_at_median_hw": "0.1056",
+      "gain_hw": "0.0313504",
+      "n_nuclides": 37
+    },
+    "25": {
+      "beta_star": "0.28",
+      "minus_de_at_beta_star_hw": "0.137391",
+      "minus_de_at_0_hw": "-0.262097",
+      "producer_median_beta": "0.3521",
+      "minus_de_at_median_hw": "0.131759",
+      "first_order_at_median_hw": "0.128993",
+      "gain_hw": "0.00563187",
+      "n_nuclides": 36
+    },
+    "26": {
+      "beta_star": "0.38",
+      "minus_de_at_beta_star_hw": "0.141969",
+      "minus_de_at_0_hw": "-0.216508",
+      "producer_median_beta": "0.3454",
+      "minus_de_at_median_hw": "0.128957",
+      "first_order_at_median_hw": "0.168133",
+      "gain_hw": "0.0130121",
+      "n_nuclides": 35
+    },
+    "27": {
+      "beta_star": "0.36",
+      "minus_de_at_beta_star_hw": "0.141773",
+      "minus_de_at_0_hw": "-0.117616",
+      "producer_median_beta": "0.3147",
+      "minus_de_at_median_hw": "0.119871",
+      "first_order_at_median_hw": "-0.0984703",
+      "gain_hw": "0.0219023",
+      "n_nuclides": 33
+    },
+    "28": {
+      "beta_star": "0.34",
+      "minus_de_at_beta_star_hw": "0.201871",
+      "minus_de_at_0_hw": "0.0332462",
+      "producer_median_beta": "0.1527",
+      "minus_de_at_median_hw": "-0.0237201",
+      "first_order_at_median_hw": "0.0460969",
+      "gain_hw": "0.225591",
+      "n_nuclides": 13
+    }
+  },
+  "readings": {
+    "baseline": {
+      "main_excluding_28_29": {
+        "qbeta_1009_median_pct": "11.7496695686",
+        "qbeta_1009_rms_MeV": "1.10116535049",
+        "n_transitions": 951,
+        "proton_magic_mean_abs_resid_MeV": "1.64728272616",
+        "n_proton_magic": 82,
+        "oxygen_to_fluorine_mean_resid_MeV": "5.71246468007",
+        "n_oxygen_to_fluorine": 7,
+        "binding_median_pct": "0.568232916016",
+        "n_nuclides": 2476
+      },
+      "all": {
+        "qbeta_1009_median_pct": "11.9825238564",
+        "qbeta_1009_rms_MeV": "1.11973274784",
+        "n_transitions": 1009,
+        "proton_magic_mean_abs_resid_MeV": "1.62560871763",
+        "n_proton_magic": 111,
+        "oxygen_to_fluorine_mean_resid_MeV": "5.71246468007",
+        "n_oxygen_to_fluorine": 7,
+        "binding_median_pct": "0.557105062061",
+        "n_nuclides": 2548
+      }
+    },
+    "F": {
+      "main_excluding_28_29": {
+        "qbeta_1009_median_pct": "12.6914247539",
+        "qbeta_1009_rms_MeV": "1.25068458226",
+        "n_transitions": 951,
+        "proton_magic_mean_abs_resid_MeV": "1.5516485604",
+        "n_proton_magic": 82,
+        "oxygen_to_fluorine_mean_resid_MeV": "3.73558473696",
+        "n_oxygen_to_fluorine": 7,
+        "binding_median_pct": "0.616463227571",
+        "n_nuclides": 2476
+      },
+      "all": {
+        "qbeta_1009_median_pct": "13.1549123363",
+        "qbeta_1009_rms_MeV": "1.42567341062",
+        "n_transitions": 1009,
+        "proton_magic_mean_abs_resid_MeV": "2.12012407611",
+        "n_proton_magic": 111,
+        "oxygen_to_fluorine_mean_resid_MeV": "3.73558473696",
+        "n_oxygen_to_fluorine": 7,
+        "binding_median_pct": "0.607663361936",
+        "n_nuclides": 2548
+      }
+    }
+  },
+  "verdict": {
+    "q_median_lower": false,
+    "proton_magic_lower": true,
+    "binding_median_not_worse": false,
+    "passes": false
+  },
+  "predictions_held": {
+    "P1_C_FO_not_supported": false,
+    "P2_C_beta_supported": false,
+    "P3_F_fails": true
+  },
+  "scope": "a: separates two causes for this one light-band reading; nothing wired",
+  "engine": "python",
+  "computedAt": "2026-12-26T13:33:04.278585+00:00",
+  "scriptHash": "1c8895d12f6b",
+  "commitSha": "db79fbae3c65f08850bcebb67588ca4a8e22ad8d"
+}
