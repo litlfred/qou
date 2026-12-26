@@ -414,7 +414,7 @@ def main() -> int:
 
     check("calibration_reproduces_the_published_mixed_ratio",
           abs(ratio_mixed
-              - mp.mpf("92.1058337158958078293820971505915498676663"))
+              - mp.mpf(str(_trace_base_w["data"]["gap_over_ladder_ratio"])))
           < mp.mpf("1e-30"),
           f"{mp.nstr(ratio_mixed, 10)}x reproduces the committed "
           f"gap_over_ladder_ratio exactly - confirming it is net(Delta_S) "
