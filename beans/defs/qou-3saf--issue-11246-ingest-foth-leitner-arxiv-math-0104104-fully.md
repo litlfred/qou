@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-23T09:07:00Z
+updated_at: 2026-12-26T17:01:11Z
 parent: qou-5vkl
 ---
 
@@ -71,3 +71,5 @@ Still open here: Lean for the rank 7+8(n-2) (E5.5, E7.1); Prop 3.2 on manifolds 
 2026-12-23 06:50Z: both open parts are done, each on its own branch with an owner card. Prop 3.2: claude/schouten-bracket-proved (read, all checks passed, card posted). Thm 6.1: claude/quatrisson-action-smooth, `QuatrissonAction.theorem_6_1_smooth`, for a differentiable action of a real Lie group on either side, with the existence of one-parameter subgroups. Still open: the E5.1 wording (a left action exists), which needs the owner.
 
 2026-12-23 09:07Z: Thm 6.1 (https://github.com/litlfred/qou/pull/18055) and Prop 3.2 (https://github.com/litlfred/qou/pull/18056) are merged. Still open: the E5.1 wording, which needs the owner.
+
+2026-12-26: Propositions 4.1 and 5.4 of fothleitner2003 proved on the Lie group (Lean prop_4_1_sp2, prop_5_4_sp), issue 20081, PR 20088. Lemma 6 of the unital Groebner bases paper is false read literally (LT(g) need not divide f); wording question is with the owner.

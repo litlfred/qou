@@ -1,11 +1,11 @@
 ---
 $schema: bean/1.0.0
 title: 'Prove that a bundle of finite CW complexes has the product cell structure (prop:euler-char-stability)'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2026-12-24T08:00:08Z
+updated_at: 2026-12-26T17:01:11Z
 parent: qou-pcit
 ---
 qou-e4fb was closed while part of the result stayed cited. This bean holds that part.
@@ -26,3 +26,5 @@ Register: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results
 Claimed by thread "Clear stalled milestone items, part 2". Already on main (PRs 18115, 18117, 18190): the product formula over a triangulated base, in singular homology. Missing: the tower's own bases, which are bundles and not triangulated. In progress: `MathlibExt.OpenInduction`, a Mayer-Vietoris induction that passes from base and fibre to the total space, and from it chi(S_n) = 2^n chi(M_0). Branch claude/brane-tower-euler-2026-12-24.
 
 2026-12-24: PR 18679 MERGED; paper text is PR 18769.
+
+2026-12-26: Lean in PR 18679, paper text in PR 18769, both merged; closed.
