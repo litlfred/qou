@@ -28,6 +28,7 @@ export default chapter({
       blocks: [
         "intro-sm-hecke-realization",
         "gauge-hecke-realization",
+        "hecke-image-of-braid-words",
         "sm-hypercharge-invariant",
         "sm-gauge-truncation",
         "sm-gauge-truncation-numerical-test",
@@ -35,6 +36,12 @@ export default chapter({
         "hypercharge-fermat-cubic-proof",
         "exact-two-loop-qcd-upward-compression",
         "exact-two-loop-qcd-upward-compression-proof",
+        "flavour-blind-slope-is-not-beta-zero",
+        "flavour-blind-slope-is-not-beta-zero-proof",
+        "heat-step-and-reflection-form-scope",
+        "plaquette-loop-area-law",
+        "plaquette-loop-area-law-proof",
+        "three-level-trace-ratio-scope",
       ],
     }),
     section({

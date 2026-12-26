@@ -4281,6 +4281,10 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-18: alpha_s prior art (thread 'Attack the alpha_s conditional').
   { id: "gross-wilczek1973" },
   { id: "politzer1973" },
+  { id: "creutz1980" },
+  { id: "migdal1975" },
+  { id: "rusakov1990" },
+  { id: "fukuma-hosono-kawai1994" },
   { id: "jones1974" },
   { id: "gardi-grunberg-karliner1998" },
   { id: "vanritbergen-vermaseren-larin1997" },
@@ -4803,6 +4807,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "adhikari2022-crex" },
   { id: "abbott2018-gw170817" },
   { id: "sneden2008-rprocess" },
+  { id: "kimura2003" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

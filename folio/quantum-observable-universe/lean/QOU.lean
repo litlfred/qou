@@ -2137,6 +2137,7 @@ import QOU.BringsSurface.HoefsmitBarSelfDual
 import QOU.BringsSurface.HomogeneousThreeBraidGenus
 import QOU.BringsSurface.HqBiFiltration.BiFiltration
 import QOU.BringsSurface.HurwitzBoundAndTriangleGroups
+import QOU.BringsSurface.HurwitzTriangleStatements
 import QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5
 import QOU.BringsSurface.IcosahedralBranchedCoversG2
 import QOU.BringsSurface.IcosahedralExtensions
@@ -2186,6 +2187,14 @@ import QOU.Confinement.AtomicityRankOneToSingleObject
 import QOU.Confinement.AtomicitySelfDualChain
 import QOU.Confinement.AtomicitySelfDualToSymplectic
 import QOU.Confinement.AtomicityTangentForm
+import QOU.Confinement.LieRankEquiv
+import QOU.Confinement.LieRankSlEnd
+import QOU.Confinement.SkewAdjointRankEnd
+import QOU.Confinement.SkewAdjointRankHyperbolic
+import QOU.Confinement.RankGroupLieEnd
+import QOU.Confinement.SkewAdjointRankOdd
+import QOU.Confinement.CommutantDimension
+import QOU.Confinement.GenericDiagonal
 import QOU.Confinement.BetaEntangledSectorTrace
 import QOU.Confinement.CartanEnergyTransport
 import QOU.Confinement.ChainILPOptimum
@@ -2595,6 +2604,7 @@ import QOU.Core.HeckeBlockTLHecke32
 import QOU.Core.HeckeBlockTLHecke33
 import QOU.Core.HeckeBlockTLHecke41
 import QOU.Core.HeckeBlockTLHecke51
+import QOU.Core.HeckeBraidSurjection
 import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.HeckeDirectLimitAlgebra
 import QOU.Core.HeckeGoldmanIwahori
@@ -3567,6 +3577,7 @@ import QOU.MassTheory.ExteriorSquarePermIrreducible
 import QOU.MassTheory.ExtremalPrincipleDoesNotDetermine
 import QOU.MassTheory.FeynmanHistoryVsSpectralCollapse
 import QOU.MassTheory.FigureEightGluingFromMonodromy
+import QOU.MassTheory.FiveTermPoleExclusion
 import QOU.MassTheory.FiveTwoAPolynomialFromFareyWord
 import QOU.MassTheory.FiveTwoGluingFromFareyWord
 import QOU.MassTheory.FiveTwoOffset.Bounds
@@ -4940,9 +4951,11 @@ import QOU.StandardModel.CosmologyRelicNeutrinoAndRecombinationBridge
 import QOU.StandardModel.CoupledBeyondSmPredictiveSystem
 import QOU.StandardModel.CrossingDressing
 import QOU.StandardModel.CubeRootFrobeniusSwap
+import QOU.StandardModel.CubicalAreaLawVolumeUniform
 import QOU.StandardModel.CubicalClosedSurfaceAnyDim
 import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.StandardModel.CubicalMinimalSurface
+import QOU.StandardModel.CubicalPlaquetteWords
 import QOU.StandardModel.CupLineWordArtefacts
 import QOU.StandardModel.DISSumRulesAndCrewtherBridge
 import QOU.StandardModel.DebyePhononT3DulongPetitAndZPEBridge
@@ -5044,7 +5057,6 @@ import QOU.StandardModel.FeynmanPathIntegrals
 import QOU.StandardModel.FlavourMuTauStructural
 import QOU.StandardModel.FlavourResidualS4Patterns
 import QOU.StandardModel.FormLadderAnchorDominance
-import QOU.StandardModel.FormLadderAnchorDominanceChecks
 import QOU.StandardModel.FortyFourDecadeScaleSpanningClosureCapstone
 import QOU.StandardModel.FramedBraidRibbonTwistHypercharge
 import QOU.StandardModel.FramingIsAChoice
@@ -5070,6 +5082,7 @@ import QOU.StandardModel.GaugeSelfCouplingValue
 import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.GeorgiJarlskogTextureExact
+import QOU.StandardModel.GmoNonetEpsilonSize
 import QOU.StandardModel.HQEBAndCHadronLifetimeHierarchyBridge
 import QOU.StandardModel.HadronBondMassTowerAndDiracSquareBridges
 import QOU.StandardModel.HadronOctetDecupletSpectrumBridge
@@ -6666,6 +6679,7 @@ import QOU.Transcendental.ConeJacksonLimit
 import QOU.Transcendental.ConeJacksonLimit.ContinuousBlochD
 import QOU.Transcendental.ConeJacksonLimit.FigureEightConeSum
 import QOU.Transcendental.Confinement.BondRuleGeneralN
+import QOU.Transcendental.Confinement.CompactGaugeHaarModel
 import QOU.Transcendental.Confinement.ConfinementPhases
 import QOU.Transcendental.Confinement.FigureEightVolumeBridgeReal
 import QOU.Transcendental.Confinement.KKTMap
@@ -6682,6 +6696,9 @@ import QOU.Transcendental.Confinement.StabilityIndexAnalytic
 import QOU.Transcendental.Confinement.StabilityIndexBlocks
 import QOU.Transcendental.Confinement.StabilityIndexPhase
 import QOU.Transcendental.Confinement.StrictlyFeasibleOpen
+import QOU.Transcendental.Confinement.SU3TraceBound
+import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
+import QOU.Transcendental.Confinement.SU3WilsonAreaLawExplicit
 import QOU.Transcendental.Confinement.WeakChiralityRootLabelReal
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge.CatalanDirichletSeriesLeibniz1213

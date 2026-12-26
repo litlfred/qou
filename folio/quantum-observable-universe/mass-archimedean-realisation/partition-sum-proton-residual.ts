@@ -32,6 +32,11 @@ export default conjecture({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-26",
+      body: "**Measured nucleon masses retired from the Lean sibling (owner card 2026-12-26, \"Clean all, keep comparisons as prose\").** The definitions holding the CODATA and tower masses and the numeric witness theorems for the neutron moved to fsh-guts retired-lean/q0-windows-main-2026-12-26/. `proton_tower_residual_frobenius` is unchanged; the comparison with data is prose.",
+    },
+    {
+      kind: "status",
       date: "2026-12-11",
       body: "**Algebraic part in Lean, comparison in prose (owner card 2026-12-11).** `proton_tower_residual_frobenius q m` now states m·(2 + 1/[2]_q) = m·(2 + q/(q²+1)) for q > 0, and (5/2)·m at q = 1. The measured residual 1.2779 MeV and the decimal q₀ = 1.10998 are retired to fsh-guts retired-lean/q0-measured-comparisons-2026-12-11/; the 0.14 % match (1.2761 vs 1.2779 MeV) stays in prose as the conjecture.",
     },
