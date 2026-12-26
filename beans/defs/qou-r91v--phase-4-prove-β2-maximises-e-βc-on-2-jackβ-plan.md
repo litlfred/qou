@@ -1,6 +1,5 @@
 ---
 # qou-r91v
-$schema: bean/1.0.0
 title: 'Phase 4: prove β=2 maximises E_β[C₂] on [2,∞) (Jack/β-Plancherel concentration or lit match)'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:31:07Z
-updated_at: 2026-12-22T17:22:39Z
+updated_at: 2026-12-26T01:07:09Z
 parent: qou-m6dn
 ---
 
@@ -112,3 +111,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
 Stays open. Missing: a proof of Cov_β(C₂, ln f) ≤ 0 on [2,3] for every k. Lean covers 3 ≤ k ≤ 20; FKG, Chebyshev, Kerov-mode and class-uniform routes are ruled out.
+
+2026-12-26: PR 16056 merged (route elimination). Claim released; the conjecture stays open. qou-v8t7 thread is on the s=1 route.
