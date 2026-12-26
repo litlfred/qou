@@ -31,7 +31,7 @@ premise is that the line's Fock space *is* the `q`-symmetric algebra (the `q`-ei
 braiding), not the `q`-exterior one.
 -/
 
-namespace QOU.Transcendental.BoseFromQSymmetric
+namespace MathlibExt.BoseFromQSymmetric
 
 open Finset
 
@@ -100,4 +100,4 @@ theorem qplane_not_fermi :
     ¬ NewtonLog (fun n => 2 * (-1) ^ (n + 1)) (fun k => (QuantumPlane.gradedRank q k : ℤ)) :=
   fun h => by have := qplane_weights_eq_two q h 1; norm_num at this
 
-end QOU.Transcendental.BoseFromQSymmetric
+end MathlibExt.BoseFromQSymmetric
