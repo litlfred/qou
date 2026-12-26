@@ -3263,7 +3263,7 @@ import QOU.GrobnerShirshov.FilteredSplayPBW
 import QOU.GrobnerShirshov.FlagPanelQuadratic
 import QOU.GrobnerShirshov.Flatness
 import QOU.GrobnerShirshov.HeckeCommRing
-import QOU.GrobnerShirshov.HomogeneousGrading
+import MathlibExt.GrobnerShirshov.HomogeneousGrading
 import QOU.GrobnerShirshov.LiePBW
 import QOU.GrobnerShirshov.LocalConfluenceRefutation
 import QOU.GrobnerShirshov.LocalConfluenceSupportRefutation
