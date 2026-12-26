@@ -59,8 +59,20 @@ The Crane–Yetter / Turaev–Viro sums are the topological point of item 1. An 
 ## Premises that remain
 
 * The plaquette weight (named premise 4 of `2026-12-25-confinement-inputs-after-19416.md`), here only required to be positive.
-* The colour W centre: that physical colour carries the ℤ/3 grading. Here it enters as the hypotheses of `CentreModel`. The colour-sector branch `claude/colour-condensed-sector-2026-12-26` states it as a homomorphism from weights to ℤ/3. There Λ³W ≅ 𝟙 is a clause of the definition of the flavoured universe, not derived.
+* That physical colour carries the ℤ/3 grading. In the flavoured universe the colour weights now supply the centre (next section), but Λ³W ≅ 𝟙 is a clause of its definition. It is equivalent to the determinant being transparent, and the scalars of W alone do not force it (`ColourCondensationEquivalence`, PR 19837).
 * For quantum group weights at q ≠ 1 the observables do not commute, and `CentreModel` asks for a commutative algebra. The ℤ/3 state sum has no such restriction.
+
+## The colour weights supply the centre
+
+`CentreModel` asks for a central ℤ/3 over which the loop observable averages to zero. The weights of the flavoured universe provide one. `ColourCondensation.triality` is an additive map from weights to ℤ/3, equal to 1 on each colour weight of W and 0 on V and on Λ³W. Let 𝕋 be the torus whose characters are the weights. Triality defines a copy of ℤ/3 in 𝕋, and its element v multiplies the character of a weight x by ω^{v·triality(x)}. If triality(x) ≠ 0, these three factors are 1, ω, ω² in some order and add up to 0. So the average vanishes, and the area law follows as before.
+
+In Lean, `ColourWeightAreaLaw.weight_area_law`: for finitely many weights of nonzero triality, any continuous plaquette factor f on 𝕋 with a ≤ f ≤ (1 + (7/50)ρ)a and 0 ≤ ρ ≤ 1, on any finite piece of the 4D lattice,
+
+    |⟨Re Σ_i char(w_i)⟩| ≤ (number of weights) · 2^{2(R_t+R_x)} · ρ^{R_t R_x}.
+
+`W` satisfies the hypothesis (`triality_wtW`). For V and Λ³W the triality is 0, the central ℤ/3 fixes the observable, and the argument says nothing.
+
+The gauge group in this statement is the abelian torus of weights. It is not SU(3), whose own centre is used in `SU3WilsonAreaLaw`, and it is not the quantum group. It shows that the grading of the model has exactly the property the area law uses. It adds no information at weak coupling.
 
 ## Literature
 
