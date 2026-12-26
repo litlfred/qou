@@ -456,7 +456,8 @@ theorem isChannel_unit (hk : 2 ≤ k) :
         exact ⟨c, by rw [← cancel_mono (λ_ (𝟙_ (TLMonObj T hε))).hom, hc, Linear.smul_comp,
           Iso.inv_hom_id]⟩
       · have := congrArg (· ≫ (λ_ (𝟙_ (TLMonObj T hε))).hom) h
-        simpa only [Linear.smul_comp, Iso.inv_hom_id] using this
+        simp only [Linear.smul_comp, Iso.inv_hom_id] at this
+        exact this
     have hc := closeCup_insertCup_unit (K := K) (λ_ (𝟙_ (TLMonObj T hε))).inv
       (strand_loop (T := T) (hε := hε))
     let L : (𝟙_ (TLMonObj T hε) ⟶ strand T hε ⊗ strand T hε) →ₗ[K]
