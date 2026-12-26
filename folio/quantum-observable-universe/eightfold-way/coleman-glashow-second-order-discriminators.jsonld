@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-coleman-glashow-second-order-discriminators",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:coleman-glashow-second-order-discriminators",
+  "kind": "proposition",
+  "title": "Two-body models leave Coleman–Glashow at zero; a three-body term or a strange-rung ladder moves it",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-u-spin-coleman-glashow",
+    "papers/quantum-observable-universe/blocks/prop-crossing-energy-second-order-discriminators"
+  ],
+  "cites": [
+    "references/colemanglashow1961",
+    "references/gellmann1962"
+  ],
+  "tags": [
+    "eightfold-way",
+    "baryon",
+    "coleman-glashow",
+    "mass-formula",
+    "second-order"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GammaGammaQuarkHookAndColemanGlashow.coleman_glashow_qCheb_second_order_zero_parameter_law",
+  "text": "coleman-glashow-second-order-discriminators.md",
+  "provenance": "authored"
+}
