@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T15:16:12.572376+00:00",
-  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
+  "computedAt": "2026-12-26T16:11:46.179916+00:00",
+  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_no_arm_selection",
@@ -101,7 +101,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Sweedler k=6 (M=584008.0 GeV): BR_VW=1.23224e-9 (262.178x excluded by E871)"
+      "source": "Sweedler k=6 (M=583168.6 GeV): BR_VW=1.23935e-9 (263.691x excluded by E871)"
     },
     {
       "name": "sweedler_k7_strictly_safe_below_bnl_e871",
@@ -110,7 +110,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Sweedler k=7 (M_4C=2.516707e+6 GeV): BR_VW=3.57305e-12 < 4.7e-12 (1.3154x safe)"
+      "source": "Sweedler k=7 (M_4C=2.513090e+6 GeV): BR_VW=3.59366e-12 < 4.7e-12 (1.3079x safe)"
     },
     {
       "name": "sweedler_k8_deeply_safe_by_over_400x",
@@ -119,7 +119,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Sweedler k=8 (M=1.084542e+7 GeV): BR_VW=1.03606e-14 (453.64x below E871)"
+      "source": "Sweedler k=8 (M=1.082983e+7 GeV): BR_VW=1.04203e-14 (451.04x below E871)"
     },
     {
       "name": "sweedler_quartic_rung_drop_exceeds_256x_and_matches_s_inv_4",
@@ -128,7 +128,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "BR(k=6)/BR(k=7) = 344.86994x (> 256x, rel diff vs s^-4 = [1.461e-25 +/- 2.37e-29])"
+      "source": "BR(k=6)/BR(k=7) = 344.86994x (> 256x, rel diff vs s^-4 = [1.605e-25 +/- 2.15e-29])"
     },
     {
       "name": "f29_wave18_substrate_two_photon_unitarity_bridge_cross_certified",
@@ -141,7 +141,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 18,
   "computation": "kl-mumu-unitarity-and-gim-fcnc-bridge",
   "scriptFile": "kl_mumu_unitarity_and_gim_fcnc_bridge_probe.py",
   "scriptHash": "d9aa4acb1186",
@@ -176,7 +176,7 @@
     "x_t_qou": "4.1475578850219023225419296464401911",
     "P_c_Y_qou_1L2L_rg": "0.1215079632035445618445034",
     "F_K_qou_pdg_MeV": "153.3426808889721306109659",
-    "M_4C_Sweedler_k7_GeV": "2516706.811955273474400747",
+    "M_4C_Sweedler_k7_GeV": "2513089.708114414203010260",
     "fitted_parameters": 0,
     "selected": "none"
   },
@@ -430,51 +430,51 @@
     "pati_salam_sweedler_KL_mue_exclusion": {
       "s_sweedler_q0sq_minus_1": "0.232052454167",
       "quartic_jump_s_inv_4": "344.869936156",
-      "rung_drop_k6_to_k7_rel_resid": "[1.46123693427999569109497665145611086125076695221083636144182181447092572065438728201570053e-25 +/- 4.54e-115]",
+      "rung_drop_k6_to_k7_rel_resid": "[1.60478545580270793469027468625044071505479826176437886953705981063934065305368229293087886e-25 +/- 5.42e-115]",
       "E871_90CL_upper_bound": "4.7e-12",
       "rungs": {
         "k5": {
-          "M_4C_GeV_85dps": "135520.4878273353947282071000000000000000000000000000000000000000000000000000000000000",
-          "M_4C_GeV_short": "135520.4878",
-          "log10_M_4C_GeV": "5.132004956300818",
-          "BR_KL_mue_ValenciaWillenbrock_85dps": "4.249613977671048181927772490569624565852142336194881929978476603218056427704218225365e-7",
-          "BR_KL_mue_ValenciaWillenbrock_short": "4.2496140e-7",
-          "BR_KL_mue_conservative_short": "7.0541237e-8",
-          "ratio_to_E871_bound_VW": "90417.319",
-          "ratio_to_E871_bound_cons": "15008.774",
+          "M_4C_GeV_85dps": "135325.7127845267576281330000000000000000000000000000000000000000000000000000000000000",
+          "M_4C_GeV_short": "135325.7128",
+          "log10_M_4C_GeV": "5.131380323275174",
+          "BR_KL_mue_ValenciaWillenbrock_85dps": "4.274132820480298735081887097638267010460624281847782097633059245821640685896290182708e-7",
+          "BR_KL_mue_ValenciaWillenbrock_short": "4.2741328e-7",
+          "BR_KL_mue_conservative_short": "7.0948236e-8",
+          "ratio_to_E871_bound_VW": "90938.996",
+          "ratio_to_E871_bound_cons": "15095.369",
           "status_vs_E871_4p7e_12": "EXCLUDED"
         },
         "k6": {
-          "M_4C_GeV_85dps": "584007.9921324336697909576000000000000000000000000000000000000000000000000000000000000",
-          "M_4C_GeV_short": "584007.9921",
-          "log10_M_4C_GeV": "5.766418790460455",
-          "BR_KL_mue_ValenciaWillenbrock_85dps": "1.232236716554476655512568837817012783273147767664939281735365721782371314976712710393e-9",
-          "BR_KL_mue_ValenciaWillenbrock_short": "1.2322367e-9",
-          "BR_KL_mue_conservative_short": "2.0454447e-10",
-          "ratio_to_E871_bound_VW": "262.17802",
-          "ratio_to_E871_bound_cons": "43.520099",
+          "M_4C_GeV_85dps": "583168.6343091862479398303000000000000000000000000000000000000000000000000000000000000",
+          "M_4C_GeV_short": "583168.6343",
+          "log10_M_4C_GeV": "5.765794157434811",
+          "BR_KL_mue_ValenciaWillenbrock_85dps": "1.239346307805761116288028139274315536338997576468691592783874589150795683417606182044e-9",
+          "BR_KL_mue_ValenciaWillenbrock_short": "1.2393463e-9",
+          "BR_KL_mue_conservative_short": "2.0572462e-10",
+          "ratio_to_E871_bound_VW": "263.69070",
+          "ratio_to_E871_bound_cons": "43.771195",
           "status_vs_E871_4p7e_12": "EXCLUDED"
         },
         "k7": {
-          "M_4C_GeV_85dps": "2516706.811955273474400747000000000000000000000000000000000000000000000000000000000000",
-          "M_4C_GeV_short": "2516706.812",
-          "log10_M_4C_GeV": "6.400832624620092",
-          "BR_KL_mue_ValenciaWillenbrock_85dps": "3.573047654688634155959187409856197423068698099451428054248325368318185071691656451053e-12",
-          "BR_KL_mue_ValenciaWillenbrock_short": "3.5730477e-12",
-          "BR_KL_mue_conservative_short": "5.9310611e-13",
-          "ratio_to_E871_bound_VW": "0.76022291",
-          "ratio_to_E871_bound_cons": "0.12619279",
+          "M_4C_GeV_85dps": "2513089.708114414203010260000000000000000000000000000000000000000000000000000000000000",
+          "M_4C_GeV_short": "2513089.708",
+          "log10_M_4C_GeV": "6.400207991594448",
+          "BR_KL_mue_ValenciaWillenbrock_85dps": "3.593662937454454681461622588309353222200409608078254391830072760617061916846613755216e-12",
+          "BR_KL_mue_ValenciaWillenbrock_short": "3.5936629e-12",
+          "BR_KL_mue_conservative_short": "5.9652813e-13",
+          "ratio_to_E871_bound_VW": "0.76460914",
+          "ratio_to_E871_bound_cons": "0.12692088",
           "status_vs_E871_4p7e_12": "SAFE"
         },
         "k8": {
-          "M_4C_GeV_85dps": "10845422.08782953982789564000000000000000000000000000000000000000000000000000000000000",
-          "M_4C_GeV_short": "10845422.09",
-          "log10_M_4C_GeV": "7.035246458779729",
-          "BR_KL_mue_ValenciaWillenbrock_85dps": "1.036056576724439784625200049267035717394888246956612638899796511687310147091534242503e-14",
-          "BR_KL_mue_ValenciaWillenbrock_short": "1.0360566e-14",
-          "BR_KL_mue_conservative_short": "1.7197965e-15",
-          "ratio_to_E871_bound_VW": "0.0022043757",
-          "ratio_to_E871_bound_cons": "0.00036591415",
+          "M_4C_GeV_85dps": "10829834.64724914480858305000000000000000000000000000000000000000000000000000000000000",
+          "M_4C_GeV_short": "10829834.65",
+          "log10_M_4C_GeV": "7.034621825754085",
+          "BR_KL_mue_ValenciaWillenbrock_85dps": "1.042034274576449991140772791716812981806788408088168428127974263118291916063700605067e-14",
+          "BR_KL_mue_ValenciaWillenbrock_short": "1.0420343e-14",
+          "BR_KL_mue_conservative_short": "1.7297191e-15",
+          "ratio_to_E871_bound_VW": "0.0022170942",
+          "ratio_to_E871_bound_cons": "0.00036802535",
           "status_vs_E871_4p7e_12": "SAFE"
         }
       }
