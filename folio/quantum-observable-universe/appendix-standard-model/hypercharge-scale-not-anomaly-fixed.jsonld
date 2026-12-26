@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hypercharge-scale-not-anomaly-fixed",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hypercharge-scale-not-anomaly-fixed",
+  "kind": "proposition",
+  "title": "Anomaly freedom does not fix the hypercharge scale; the neutral line is the least faithful glue",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-anomaly-free-neutral-forces-hypercharge",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-glue-witt-class"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hypercharge-scale-not-anomaly-fixed"
+  ],
+  "cites": [
+    "references/geng-marshak1989",
+    "references/minahan-ramond-warner1990"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "hypercharge",
+    "anomaly",
+    "named-choice"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HyperchargeScaleNotAnomalyFixed.neutral_iff_least",
+  "text": "hypercharge-scale-not-anomaly-fixed.md",
+  "provenance": "authored"
+}

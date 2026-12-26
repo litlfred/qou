@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-writhe-charge-leaves-no-hypercharge",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:writhe-charge-leaves-no-hypercharge",
+  "kind": "proposition",
+  "title": "A writhe charge and a writhe isospin leave no room for a hypercharge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge",
+    "papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments",
+    "papers/quantum-observable-universe/blocks/conj-sm-hypercharge-invariant"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-writhe-charge-leaves-no-hypercharge"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "hypercharge",
+    "writhe",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WritheChargeHypercharge.hypercharge_factors_of_charge_and_isospin_factor",
+  "text": "writhe-charge-leaves-no-hypercharge.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,9 @@
+*Give the five Weyl multiplets of one generation, $Q = (3,2)$, $u^c = (\bar 3,1)$, $d^c = (\bar 3,1)$, $L = (1,2)$, $e^c = (1,1)$, independent abelian charges $y_Q, y_u, y_d, y_L, y_e$ in a commutative ring $K$, and impose all four perturbative anomaly conditions: $[SU(3)]^2U(1)$, $[SU(2)]^2U(1)$, mixed gravitational and $U(1)^3$.*
+
+1. *If $K$ is a domain with $18 \neq 0$, the four conditions hold exactly when the charges are chiral, $y_L = -3y_Q$, $y_e = 6y_Q$, $\{y_u, y_d\} = \{-4y_Q, 2y_Q\}$, or vector-like, $y_Q = y_L = y_e = 0$, $y_d = -y_u$. The cubic condition factors as $-18\,y_Q(y_u + 4y_Q)(y_u - 2y_Q)$ once the three linear ones hold.*
+2. *Every chiral solution, with $u^c$ the singlet of charge $-4y_Q$, is the $\bar 5 \oplus \Lambda^2 5$ pattern; conversely that pattern is anomaly-free.*
+3. *If moreover $K$ has characteristic zero and $6$ is a unit, then an anomaly-free charge whose lepton doublet has a member of zero electric charge $T_3 + Y$ is chiral, has $y_Q = \pm 1/6$, and has weak trace ratio $\operatorname{Tr} T_3^2 / \operatorname{Tr} (T_3 + Y)^2 = 3/8$ over the $15$ states. At $y_Q = 1/6$ the electric charges are $2/3, -1/3, -2/3, 1/3, 0, -1, 1$ on $u, d, u^c, d^c, \nu, e, e^c$.*
+
+This is the classical uniqueness of Standard Model hypercharge [@geng-marshak1989; @minahan-ramond-warner1990], kept here with the gravitational condition imposed. [The Fermat-cubic proposition](#prop:hypercharge-fermat-cubic) shows that over $\mathbb{Q}$ the gravitational condition is implied by the other three. Part 3 supplies the charge pattern asked for by [the hypercharge invariant](#conj:sm-hypercharge-invariant), up to the $u \leftrightarrow d$ label of the two $\bar 3$ singlets.
+
+> **Scope.** The representation content and anomaly freedom are inputs, not derived from braid words or from the axioms; the neutral lepton is a third input and is what fixes the scale. No measured number enters.

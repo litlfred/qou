@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-writhe-charge-leaves-no-hypercharge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:writhe-charge-leaves-no-hypercharge",
+  "kind": "proof",
+  "title": "Proof that a writhe charge and a writhe isospin leave no room for a hypercharge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-writhe-charge-leaves-no-hypercharge"
+  ],
+  "leanRef": "qou:QOU.StandardModel.NucleonWritheCharge.charge_not_writhe_on_nucleons",
+  "text": "writhe-charge-leaves-no-hypercharge-proof.md",
+  "provenance": "authored"
+}
