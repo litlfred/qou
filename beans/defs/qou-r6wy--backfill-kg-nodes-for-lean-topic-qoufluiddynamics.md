@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.FluidDynamics (52 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:30Z
-updated_at: 2026-11-28T20:58:30Z
+updated_at: 2026-12-26T13:13:04Z
 parent: qou-qm2d
 ---
 
@@ -19,3 +19,6 @@ Thread "Write paper blocks for the physics clusters". The topic has grown to 97 
 4. Quantum pressure, bond length and the bound-knot gas
 5. Discrete geometry: Stokes, Lichnerowicz, Weyl conjugation, stochastic ticks, viscosity choices
 6. Self-similar profiles, finite-mode enstrophy and the q-to-classical bridges
+
+## 2026-12-26T13:13Z — PR 19914 open
+33 results; every module of the topic is covered or labelled as a helper. Complete when it merges. Follow-up: the Crow remark stretches cores at half the Townsend rate (branch claude/crow-core-stretch-rate-2026-12-26, own card).
