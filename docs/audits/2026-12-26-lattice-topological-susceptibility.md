@@ -1,16 +1,16 @@
 # Topological susceptibility of the SU(3) lattice weight: what holds at strong coupling
 
-Date: 2026-12-26. Follows `2026-12-26-confinement-volume-uniform-area-law.md` (S6, `qou-f2xg`). Status: proofs on paper, below. **None of this is in Lean yet.** The upper bound uses a published inequality. No measured values enter.
+Date: 2026-12-26. Follows `2026-12-26-confinement-volume-uniform-area-law.md` (S6, `qou-f2xg`). Status: **the lower bound is in Lean** (`SU3WilsonAreaLaw.su3_susceptibility_lower_bound`, no `sorry`, standard axioms only). The exact value at β = 0 and the upper bound are proved on paper only, and the upper bound uses a published inequality. No measured values enter.
 
 ## Answer
 
 With the charge fixed below, on the periodic lattice of even side L ≥ 4 with V = L⁴ sites and Wilson weight exp((β/3) Re tr U), let χ = ⟨Q²⟩/V in lattice units.
 
-| Statement | Range | Uniform in V |
-|---|---|---|
-| χ = 1/(24π⁴) exactly | β = 0 | yes |
-| χ ≥ e^{−18β}/(144π⁴) > 0 | every β ≥ 0 | yes |
-| χ ≤ 54/(π⁴(3 − 16β)) | 0 ≤ β < 3/16, which contains [0, 1/12] | yes |
+| Statement | Range | Uniform in V | Lean |
+|---|---|---|---|
+| χ = 1/(24π⁴) exactly | β = 0 | yes | no |
+| χ ≥ e^{−18β}/(144π⁴) > 0 | every β ≥ 0 | yes | yes |
+| χ ≤ 54/(π⁴(3 − 16β)) | 0 ≤ β < 3/16, which contains [0, 1/12] | yes | no |
 
 **This does not give the number that ε needs.** The positivity comes from the contact term: at β = 0, where nothing propagates, all of χ is ⟨q_x²⟩. See "What does not carry over".
 
@@ -53,6 +53,23 @@ Different products are orthogonal. A nonzero expectation needs the plaquettes, c
     E‖M_e‖² ≥ E[Var_f(M_e)] ≥ e^{−9β} · 4/3.
 
 Together χ ≥ (1/2) · e^{−18β} · (4/3)/6 /(16π⁴) = e^{−18β}/(144π⁴). ∎
+
+### In Lean
+
+The formal statement is about the second moment around any constant c, which gives the variance: for L even, L > 2, β ≥ 0,
+
+    e^{−18β} (L⁴/9) ⟨1⟩ ≤ ⟨(Q′ + c)²⟩,    Q′ = 4π² Q.
+
+Directions are numbered 0 to 3 there, and ⟨·⟩ is the unnormalised integral with the Wilson weight. The formal proof replaces the two conditional Haar integrals by finite averages. The 27 elements of SU(3) made from the cyclic shift, the diagonal cube roots of unity and the centre have the same first and second trace moments as Haar measure (`exists_design`). Haar measure enters only through positivity and invariance under multiplying links, so the averages can be taken at each configuration.
+
+| Step | Lean |
+|---|---|
+| Variance of a sum of independent finite variables, no division | `ProductWeightVariance.sum_sq_lower_bound` |
+| The averages, for any trace and finite family with these moments | `UnitaryDesign.Design.sum_sq`, `UnitaryDesign.Design.sum_hs_ge` |
+| 27 elements of SU(3) with these moments | `SU3WilsonAreaLaw.exists_design` |
+| Q′ is a sum of independent terms, and the weight a product | `TorusPlaquetteCharge.charge_move`, `TorusPlaquetteCharge.weight_move` |
+| The bound for any invariant mean | `TorusChargeMean.mean_charge_sq_ge` |
+| SU(3) with Haar measure and the Wilson weight | `SU3WilsonAreaLaw.su3_susceptibility_lower_bound` |
 
 ## Upper bound, for β < 3/16
 
