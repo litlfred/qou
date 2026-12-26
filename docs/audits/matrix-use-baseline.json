@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 20467,
-  "literal": 1444
+  "type": 20226,
+  "literal": 1360
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -1507,30 +1507,9 @@
   "lean/QOU/Confinement/ConfinementSDP.lean": {
    "type": 5
   },
-  "lean/QOU/Confinement/DecayGammaGammaFourStrand.lean": {
-   "type": 24
-  },
   "lean/QOU/Confinement/ElectronHalfTwistDressing.lean": {
    "type": 13,
    "literal": 2
-  },
-  "lean/QOU/Confinement/FlavourDoubletFourStrands.lean": {
-   "type": 50,
-   "literal": 17
-  },
-  "lean/QOU/Confinement/FlavourRoundTrip.lean": {
-   "type": 13
-  },
-  "lean/QOU/Confinement/GammaGammaFourStrandFlavour.lean": {
-   "type": 19,
-   "literal": 14
-  },
-  "lean/QOU/Confinement/GammaGammaFourStrandMixedSign.lean": {
-   "type": 7
-  },
-  "lean/QOU/Confinement/GammaGammaFourStrandMixedTrace.lean": {
-   "type": 31,
-   "literal": 30
   },
   "lean/QOU/Confinement/GammaGammaFourStrandPureBound.lean": {
    "type": 170,
@@ -1585,8 +1564,8 @@
    "type": 5
   },
   "lean/QOU/Confinement/QBetaLabelBDecayChannel.lean": {
-   "type": 39,
-   "literal": 5
+   "type": 37,
+   "literal": 4
   },
   "lean/QOU/Confinement/QBetaNineStrandBlindExpectation.lean": {
    "type": 9,
@@ -2419,10 +2398,6 @@
    "type": 8,
    "literal": 2
   },
-  "lean/QOU/Nuclear/HydrogenFlavourSplit.lean": {
-   "type": 95,
-   "literal": 22
-  },
   "lean/QOU/Nuclear/IsospinCasimirTwist.lean": {
    "type": 17
   },
@@ -2734,7 +2709,7 @@
    "literal": 2
   },
   "lean/QOU/StandardModel/CompositeT29ThresholdInstability.lean": {
-   "type": 5
+   "type": 3
   },
   "lean/QOU/StandardModel/ElectronTwoOneInvolution.lean": {
    "type": 9,

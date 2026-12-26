@@ -163,7 +163,8 @@ No further parameters exist because:
 
 **From $q_0$ + $m_e$ (in MeV):**
 - Muon mass: $m_\mu = m_e \times \mathrm{Vol}(4_1)/\hbar_q^2$
-  (first prediction, by construction matches calibration input)
+  (:refterm[conditional]{#estimate-status-conditional} on the [lepton relation](#conj:muon-lepton-relation); at the proton pin it is
+  $211$ ppb above the measured value)
 - Proton mass: via Skein pair formula + dressed quark masses
   from Skein resolution tree (tractable computation)
 - Neutron mass: $m_n = m_p + \mathfrak{Q}_\beta$ (Hecke engine)

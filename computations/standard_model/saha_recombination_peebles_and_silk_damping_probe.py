@@ -635,7 +635,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
         e_SI = mp.mpf(1602176634) / (mp.mpf(10) ** 28)
         hbar_SI = h_SI / (mp.mpf(2) * mp.pi)
         G_N_SI = mp.mpf(66743) / (mp.mpf(10) ** 15)  # CODATA 2022 exact rational 6.67430e-11
-        Mpc_m = mp.mpf("3.0856775814913673") * (mp.mpf(10) ** 22)
+        Mpc_m = mp.mpf(149597870700) * 648000 / mp.pi * (mp.mpf(10) ** 6)  # Mpc, exact: IAU 2012 au x 648000/pi
 
         # QOU zero-fit atomic inputs from #18978
         alpha_inv = mp.mpf(upstream["alpha_inv_formC"])
