@@ -94,8 +94,8 @@ theorem bolza_of_genus_two (h2 : (2 : k) ≠ 0) (h5k : (5 : k) ≠ 0) (hg : genu
     intro w hw
     refine no_three hW0 hdW hhW w fun p hp l => ?_
     have := (Fintype.linearIndependent_iff.1 hw) (fun l => algebraMap k[X] (RatFunc k) (p l))
-      (by simpa only [Algebra.smul_def, Rebase.algebraMap_ratFunc, Rebase.lift_algebraMap]
-        using hp) l
+      (by simp only [Algebra.smul_def, Rebase.algebraMap_ratFunc, Rebase.lift_algebraMap] at hp ⊢
+          exact hp) l
     exact (map_eq_zero_iff _ (IsFractionRing.injective k[X] (RatFunc k))).1 this
   have hrank : Module.rank (RatFunc k) (Rebase k F h) ≤ 2 := by
     refine rank_le fun s hs => ?_
@@ -106,7 +106,7 @@ theorem bolza_of_genus_two (h2 : (2 : k) ≠ 0) (h5k : (5 : k) ≠ 0) (hg : genu
     obtain ⟨e⟩ : Nonempty (Fin 3 ↪ s) := Function.Embedding.nonempty_of_card_le hc'
     exact hnot3 (fun i => (e i : Rebase k F h)) (hs.comp e e.injective)
   haveI : FiniteDimensional (RatFunc k) (Rebase k F h) :=
-    Module.rank_lt_aleph0_iff.1 (lt_of_le_of_lt hrank (Cardinal.nat_lt_aleph0 2))
+    Module.rank_lt_aleph0_iff.1 (lt_of_le_of_lt hrank (Cardinal.natCast_lt_aleph0))
   have hle : Module.finrank (RatFunc k) (Rebase k F h) ≤ 2 := by
     have := Module.finrank_eq_rank (R := RatFunc k) (M := Rebase k F h)
     exact_mod_cast this ▸ hrank
@@ -123,7 +123,7 @@ theorem bolza_of_genus_two (h2 : (2 : k) ≠ 0) (h5k : (5 : k) ≠ 0) (hg : genu
       obtain ⟨u, hu⟩ := Algebra.mem_bot.1 hz
       rw [Rebase.algebraMap_ratFunc] at hu
       have hzu : z = Rebase.lift h u := hu.symm
-      rw [hzu, Rebase.lift, RatFunc.liftAlgHom_apply]
+      rw [hzu, Rebase.lift]; erw [RatFunc.liftAlgHom_apply]
       have hm : ∀ p : k[X], aeval h p ∈ IntermediateField.adjoin k {h} := fun p =>
         IntermediateField.algebra_adjoin_le_adjoin k _ (Polynomial.aeval_mem_adjoin_singleton k _)
       exact div_mem (hm _) (hm _)
@@ -145,7 +145,7 @@ theorem bolza_of_genus_two (h2 : (2 : k) ≠ 0) (h5k : (5 : k) ≠ 0) (hg : genu
       algebraMap k[X] (RatFunc k) (C a + C b * X), ?_⟩
     rw [map_div₀, Rebase.lift_algebraMap, Rebase.lift_algebraMap]
     simp only [map_add, map_mul, aeval_C, aeval_X]
-    rw [eq_div_iff hne, mul_comm]; exact he
+    erw [eq_div_iff hne]; rw [mul_comm]; exact he
   -- the restriction of an automorphism to `k(h)`
   have hρ : ∀ σ' : F ≃ₐ[k] F, ∃ ρ : RatFunc k →ₐ[k] RatFunc k,
       ∀ u, σ' (Rebase.lift h u) = Rebase.lift h (ρ u) := by

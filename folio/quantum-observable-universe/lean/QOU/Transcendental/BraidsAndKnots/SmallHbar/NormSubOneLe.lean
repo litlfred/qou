@@ -32,9 +32,9 @@ theorem norm_Φ_sub_one_le (A B : R) (hA : NonResonant A) (hB : NonResonant B) {
   have hG := hΦ (1 / 2) ht
   set S₀ := series (H0 A B hA) (1 / 2)
   set S₁ := series (H0 B A hB) (1 / 2)
-  set TA := NormedSpace.exp ℝ (Real.log (1 / 2) • A)
-  set TB := NormedSpace.exp ℝ (Real.log (1 / 2) • B)
-  set TB' := NormedSpace.exp ℝ ((-Real.log (1 / 2)) • B)
+  set TA := NormedSpace.exp (Real.log (1 / 2) • A)
+  set TB := NormedSpace.exp (Real.log (1 / 2) • B)
+  set TB' := NormedSpace.exp ((-Real.log (1 / 2)) • B)
   have hG' : S₀ * TA = S₁ * TB * Φ A B hA hB := by
     have e : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
     simpa only [G₀, G₁, tpow, e] using hG

@@ -26,10 +26,11 @@ theorem integral_dir (h : CDiff 1 V) (hs : HasCompactSupport V) (hd : ∀ x, div
   have hV := h.hasFlow y
   have hf : ∀ a, HasFlow (fun _ : Unit => flow a) (fun x => rot x (V (y * x)) a • g x)
       fun _ x => rot x (V (y * x)) a • g' a x + rot' a x (V (y * x)) (D V (y * x) (fr a x)) a • g x := fun a =>
-    ⟨(continuous_coord (continuous_rot hV.cont) a).smul hg.cont, fun _ => ((continuous_coord (continuous_rot hV.cont) a).smul (hg.cont' a)).add
-      ((continuous_coord (continuous_rot' hV.cont (hV.cont' a) a) a).smul hg.cont), fun _ x => by
+    ⟨(continuous_coord (continuous_rot hV.cont) a).fun_smul hg.cont, fun _ => ((continuous_coord (continuous_rot hV.cont) a).fun_smul (hg.cont' a)).fun_add
+      ((continuous_coord (continuous_rot' hV.cont (hV.cont' a) a) a).fun_smul hg.cont), fun _ x => by
         have := (hasDerivAt_coord' (hasDerivAt_rot a x (hV.deriv a x)) a).smul (hg.deriv a x)
-        simpa only [flow_zero] using this⟩
+        simp only [flow_zero] at this
+        exact this⟩
   have hfl : ∀ a, Flows fun _ : Unit => flow a := fun a => ⟨fun _ => flows.add a, fun _ => flows.cont a⟩
   have hsr : ∀ a, HasCompactSupport fun x => rot x (V (y * x)) a • g x := fun a => supp_of (isCompact_tsupport_mul hs y) fun x hx => by
     rw [hx]; fin_cases a <;> simp [rot]

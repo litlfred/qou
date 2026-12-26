@@ -21,6 +21,6 @@ open scoped Quaternion
 namespace QOU.TripleLinking
 
 lemma IsUI.eq_circ {g v : ℍ[ℝ]} (h : IsUI g) (c : v * g = g * v) : v = circ v.re (-(v * g).re) g :=
-  eq_circ_of_comm (isRegular_of_ne_zero two_ne_zero) h.im h.sq_sum c
+  eq_circ_of_comm (IsRegular.of_ne_zero two_ne_zero) h.im h.sq_sum c
 
 end QOU.TripleLinking

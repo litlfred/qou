@@ -151,7 +151,7 @@ theorem continuous_kzHeckeN_σ (c : ℂ) (j : Fin m) :
   have hk := continuous_kzBraidRep_σ (A := MatN d m) (permRepN (R := ℂ) (d := d) (k := m + 1)) c j
   have hc : Continuous (fun κ : ℂ => Complex.exp (2 * κ * (Real.pi * I) * c) •
       ((kzBraidRep permRepN κ c (σ j) : (MatN d m)ˣ) : MatN d m)) := by
-    refine Continuous.smul ?_ hk
+    refine Continuous.fun_smul ?_ hk
     exact Complex.continuous_exp.comp
       (((continuous_const.mul continuous_id).mul continuous_const).mul continuous_const)
   simpa only [kzHeckeN_σ] using hc
