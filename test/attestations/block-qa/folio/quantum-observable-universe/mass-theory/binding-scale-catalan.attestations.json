@@ -56,6 +56,22 @@
         "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
         "severity": "major",
         "evidence": "Lean proves only |bindingScale 0.510999 - 3.7445| < 0.001 with an empirical m_e and a decimal Catalan constant. The md claims Vol_q(B_3) at q_0 equals the hyperbolic volume 8G and alpha_q lies in Z[q^{+-1/2}]; neither is encoded, and identifying an algebraic quantum volume with a hyperbolic volume is unproved. Empirical constants in a formal proof."
+      },
+      {
+        "field_hash": {
+          "md": "f4ca084908eb",
+          "ts": "deb71247c9f9",
+          "lean": "b8d23007a014",
+          "lean_statement": "b9da7c78a9fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R20-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "740f15194040dd00fb9a1ec25348b659d953d5d8",
+        "evidence": "binding-scale-catalan.md:33 new paragraph is a caveat consistent with prop:plancherel-term-7-rescaling (tail prefactor forced to 1/W_{>=4} under def:deep-block-trace-mass, no constant for n>=5), and m_e*8G does not supply it; conjectured value and the 3.7445 MeV comparison boundary unchanged; .ts caveat authorNote matches. Lean binding-scale-catalan.lean:35 bindingScale_value (unchanged) proves only the 8G factorisation, as the narrative says ('the conjectural content is the identification'). Separate pre-existing Lean-rules issue, not from this diff: catalanConstant is a 16-digit decimal literal, not the series the narrative defines."
       }
     ],
     "milnor-amalgamated-flow": [
