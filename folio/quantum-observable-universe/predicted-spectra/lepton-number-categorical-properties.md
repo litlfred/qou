@@ -4,7 +4,7 @@ Each :refterm[beta decay]{#beta-decay-skein} applies the Skein relation at one c
 
 Each smoothing $L_0^{\pm}$ contributes:
 - One charged lepton ($e^- = \sigma_0\sigma_1\sigma_0$, or $e^+$, its mirror word with dual strand weights by [antiparticle](#def:antiparticle)) with lepton number $\pm 1$.
-- One :refterm[neutrino]{#neutrino-knot} or antineutrino ($\nu_e = \sigma_1$, or $\nu_e^{\sigma}$, its mirror word $\sigma_1^{-1}$ with dual strand weights) with lepton number $\mp 1$.
+- One :refterm[neutrino]{#neutrino-knot} or antineutrino ($\nu_e = \sigma_0$, or $\nu_e^{\sigma}$, its mirror word $\sigma_0^{-1}$ with dual strand weights) with lepton number $\mp 1$.
 
 The net lepton number of each $L_0^{\pm}$ pair is zero.
 
@@ -50,9 +50,9 @@ unknot is amphichiral. It is also the convention of
 $\sigma_i \mapsto \sigma_i^{-1}$ on braid words, records that it
 *preserves the knot type*, and notes that it agrees with braid inversion on traces.
 
-The braid words are $\nu_e = \sigma_1$ and, under the three-strand electron assignment
+The braid words are $\nu_e = \sigma_0 \in B_2$ and, under the three-strand electron assignment
 ([electron](#def:electron-knot)), $e^- = \sigma_0\sigma_1\sigma_0$, with
-mirrors $\sigma_1^{-1}$ and $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ --- distinct braid words
+mirrors $\sigma_0^{-1}$ and $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ --- distinct braid words
 (the neutrino words close to the unknot, the electron words to the positive and
 negative Hopf links), which is exactly how the mirror acts freely. Both electron
 words have writhe $\pm 3$, as $\sigma_1^{\pm 3}$ did, so the signs below are unchanged.
@@ -76,7 +76,7 @@ above, which requires $\Delta L = 0$ under Markov moves
 *Minimal-level normal forms.* The escape from the first refutation was that
 states are Gröbner--Shirshov normal forms, with the observable evaluated at the
 lowest level of the :refterm[aether]{#aether} tower. That closes the escape rather than opening
-it. The neutrino words $\sigma_1^{\pm 1}$ close to $K_{0_1} = T_{2,1}$, the **unknot**, whose
+it. The neutrino words $\sigma_0^{\pm 1} \in B_2$ close to $K_{0_1} = T_{2,1}$, the **unknot**, whose
 braid index is $1$: its minimal-level normal form is the *empty* word, and so is
 its mirror's. At the level where the framework says observables live, $\nu_e$
 and $\nu_e^{\sigma}$ are the **same state**, and no function of the state can
@@ -99,8 +99,8 @@ crossing sum.
 |----------|-----------|:---:|--------|
 | $e^-$ | $\sigma_0\sigma_1\sigma_0$ (closure: positive Hopf link) | $+1$ | $L_0^{-}$ charged component ($\beta^-$) |
 | $e^+$ | $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ with dual weights (closure: negative Hopf link) | $-1$ | $L_0^{+}$ charged component ($\beta^+$) |
-| $\nu_e$ | $\sigma_1$ (closure: unknot, framing $+1$) | $+1$ | $L_0^{+}$ neutral component ($\beta^+$) |
-| $\nu_e^{\sigma}$ | $\sigma_1^{-1}$ with dual weights (closure: :refterm[mirror unknot]{#antineutrino-knot}, framing $-1$) | $-1$ | $L_0^{-}$ neutral component ($\beta^-$) |
+| $\nu_e$ | $\sigma_0$ (closure: unknot, framing $+1$) | $+1$ | $L_0^{+}$ neutral component ($\beta^+$) |
+| $\nu_e^{\sigma}$ | $\sigma_0^{-1}$ with dual weights (closure: :refterm[mirror unknot]{#antineutrino-knot}, framing $-1$) | $-1$ | $L_0^{-}$ neutral component ($\beta^-$) |
 
 The charged lepton carries $L = \pm 1$. The neutrino carries $L = \mp 1$. Each pair sums to zero.
 
