@@ -96,7 +96,8 @@ carry the same Coxeter data they had in `H_{m+1}(q)`. -/
 theorem coxA_castSucc (a b : Fin m) :
     coxA (m + 1) a.castSucc b.castSucc = coxA m a b := by
   unfold coxA
-  simp [Fin.ext_iff]
+  simp only [Fin.ext_iff, Fin.coe_castSucc]
+  congr 1
 
 /-- **The tower map** `H_{m+1}(q) → H_{m+2}(q)`, adding a strand on the right. -/
 noncomputable def tower (hqi : q * qi = 1) :

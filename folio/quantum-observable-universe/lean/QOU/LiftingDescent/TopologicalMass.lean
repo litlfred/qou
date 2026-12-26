@@ -60,6 +60,7 @@ theorem qNumber_pos {q : ℝ} {n : ℕ} (hq : 0 < q) (hn : 0 < n) :
         linarith
       · linarith
 
+universe vTM
 /-- **Topological Decomposition of Mass** (conjecture carrier).
     LaTeX: `\label{conj:topological-mass}` (demoted from `thm:` 2026-11-20,
     bean `qou-27ys`; the label in this docstring read `thm:` until bean
@@ -94,7 +95,7 @@ theorem qNumber_pos {q : ℝ} {n : ℕ} (hq : 0 < q) (hn : 0 < n) :
 structure TopologicalMassDecomposition (M : Type*) where
   mi : ArchimedeanMassIdentity M
   di : DescentInvolution (M → ℝ)
-  bb : BraneBoundary M
+  bb : BraneBoundary.{_, vTM} M
   numBlowups : ℕ
   baselineHolonomy : ℝ
   baseline_nonneg : 0 ≤ baselineHolonomy
