@@ -81,5 +81,9 @@ be singular at q = 1. The N70 tower has poles, so E2 does not exclude it.
 
 ## Open
 
-- Whether the four rows adopt the running. The numbers above are not in ACCURACY.md; that needs the owner's tap.
+- Adopted: owner tap 14:17Z on 2026-12-26, "Include it, mark scale excluded". The four rows of PR 19920 now use the headline variant and say the
+  scale is excluded. The gallium row moves from −0.58 σ to −0.91 σ, and its improvement factor over no oscillation from 28.0 to 17.8. The producer's
+  check asked for a factor above 20, a figure from the scale without running; it now asks for 10.
+- Not covered by that tap, still on the scale without running: the relic-neutrino density in the cosmology row, the falsification ledger (its test 2
+  asks for a mass sum above 58 meV; 47.6 meV fails it), and the mass scales in the predictions chapter, which come from a different seesaw arm.
 - The exponent itself (`conj:majorana-condensate-scale`, bean `qou-mrsc`) stays a conjecture with no instance.

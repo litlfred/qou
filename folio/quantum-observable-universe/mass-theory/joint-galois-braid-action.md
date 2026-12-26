@@ -99,21 +99,3 @@ For the figure-8 ($\lambda_K = (2, 2)$ self-conjugate cell):
 Joint action stabilises the entire stratum trivially —
 **consistent with the prediction** that the figure-8 is the
 canonical fixed point for both groups in $\mathcal{H}_q^{(2, K)}$.
-
-**Significance**
-
-If discharged, the joint action gives:
-
-1. **Symmetry-organised period generation.** Periods at depth $n$
- for knot $K$ generate a $G_{\mathrm{mot}} \rtimes B_{n_K}$-module;
- the irreducible decomposition predicts which periods are
- independent vs forced by $q$-rational structure.
-2. **Cross-axis dictionaries.** Galois orbits on $\mathcal{P}_n$
- correspond to braid orbits on cells: each pair $(g, \beta)$
- gives a relation among period values.
-3. **Sharpness of the depth correspondence via representation theory.** The correspondence's
- sharpness condition (image generates $\mathcal{P}_n / \mathcal{P}_{n-1}$
- non-trivially) reduces to non-vanishing of certain
- $G_{\mathrm{mot}} \rtimes B_n$-invariants — a representation-
- theoretic question, much more tractable than
- transcendence-theoretic ones.

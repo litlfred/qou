@@ -82,7 +82,7 @@ BCCK_WITNESS = COMP / "standard_model" / "bring-curve-ckm-closure.witness.json"
 NMSW_WITNESS = COMP / "standard_model" / "neutrino-msw-and-majorana-bridge.witness.json"
 # The paper's own neutrino mass scale (Selected inputs F2, F3; no oscillation data). The witness also
 # carries the same arm on the measured NuFIT 6.0 Delta m^2_31, kept there for comparison only.
-NU_ANCHOR = "QOU_pure_seesaw_LR_k14_ribbon_q0_x_F3_markov"
+NU_ANCHOR = "QOU_seesaw_LR_k14_SM_running_x_F3_markov"
 
 
 def _arb(val: Any) -> flint.arb:
@@ -516,7 +516,7 @@ def run_probe() -> dict[str, Any]:
                 "solar SNU: GS98 / AGSS09 standard-solar-model rates x (QOU/PDG)^2 x P_ee",
                 ],
             "selected_inputs": [
-                "neutrino mass scale: seesaw exponent k=14, sqrt(q0) framing on m_tau, tree level (F2; Selected, not derived)",
+                "neutrino mass scale: seesaw exponent k=14, sqrt(q0) framing on m_tau, Standard Model running included (F2; Selected, not derived; excluded by the measured larger splitting)",
                 "Delta m^2_21 / Delta m^2_31 = (16 h^2/[2]^2)^2 (F3; Selected state normalisation)",
                 "PMNS arm A (F10; Selected)",
             ],
@@ -683,7 +683,7 @@ def main() -> int:
     )
     c4 = (
         abs(_arb_key(_arb(sol["Ga71_GALLEX_GNO_SAGE"]["GS98_QOU_MSW_zone_pull_sigma"]))) < mp.mpf("1.0")
-        and _arb_key(_arb(sol["Ga71_GALLEX_GNO_SAGE"]["collapse_factor_GS98_zone"])) > mp.mpf("20.0")
+        and _arb_key(_arb(sol["Ga71_GALLEX_GNO_SAGE"]["collapse_factor_GS98_zone"])) > mp.mpf("10.0")
         and _arb_key(_arb(sol["Ga71_GALLEX_GNO_SAGE"]["pp_channel_share_of_total_pct"])) > mp.mpf("50.0")
     )
     c5 = (
@@ -697,7 +697,7 @@ def main() -> int:
     wb.add_assertion("gtgr_ias_su4_restoration_monotonic_and_sub_1sigma_median", 1 if c1 else 0, 1, 0)
     wb.add_assertion("ikeda_exact_sum_rule_and_lorentz_lorenz_90Zr_sub_1sigma", 1 if c2 else 0, 1, 0)
     wb.add_assertion("cl37_homestake_bracket_and_pp_threshold_blocking", 1 if c3 else 0, 1, 0)
-    wb.add_assertion("ga71_gallex_sage_sub_1sigma_and_20x_snp_collapse", 1 if c4 else 0, 1, 0)
+    wb.add_assertion("ga71_gallex_sage_sub_1sigma_and_10x_snp_collapse", 1 if c4 else 0, 1, 0)
     wb.add_assertion("lean_identities_and_95dps_mpmath_crosscheck_lt_1e80", 1 if c5 else 0, 1, 0)
 
     for k, v in data.items():

@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-26T13:01:22.818981+00:00",
-  "commitSha": "37df769236495257af975a06f007d4397cf99de6",
+  "computedAt": "2026-12-26T14:20:16.697648+00:00",
+  "commitSha": "883e8f608cc5e37019937902fb798a7422e49b40",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
@@ -54,10 +54,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 18,
   "computation": "qou-substrate-weak-coherence-and-decuplet-bridge",
   "scriptFile": "qou_substrate_weak_coherence_and_decuplet_bridge_probe.py",
-  "scriptHash": "a2f56215cd81",
+  "scriptHash": "2402eb325a1e",
   "scriptCommitSha": "37df769236495257af975a06f007d4397cf99de6",
   "precisionMetadata": {
     "compute_dps": 110,
@@ -99,7 +99,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "lean_module": "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge",
-      "elapsed_ms": 139
+      "elapsed_ms": 156
     },
     "symbolic_verification": {
       "p1_cevns_weak_charge_and_n2_lock": 0,
@@ -127,8 +127,8 @@
         "133Cs": "75.50457473062750826627228719454007190015566911619040000000000000000000000000000000000"
       },
       "coherence_ratio_133Cs_over_40Ar": "12.70453189770541180867115996492807812474883292920149793946435825120995174765593851523",
-      "V_CC_solar_core_eV": "7.632466670806030439592624378939839954190660554194897061650728516090285120542497453550e-12",
-      "E_MSW_res_tbm_solar_core_MeV": "1.667593446019411140404597305119059156581888882226123057292658823393221607396146907406"
+      "V_CC_solar_core_eV": "7.632466670805976091736388708309698446026885659129566539394372645224334206017574932467e-12",
+      "E_MSW_res_tbm_solar_core_MeV": "1.077020267208611941743416887681291413422743744667088353123329957832552965794650747931"
     },
     "pillar2_neutron_beta_correlations_85dps": {
       "g_A_borromean_QOU": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",

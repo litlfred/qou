@@ -96,9 +96,10 @@ def main():
                    "step_halving_change": mp.nstr(abs(coarse[7] - y[7]), 3),
                    # kappa_2/kappa_3 is lowered towards M_Z by exp(-(y8 - y7)); the ratio of squares by its square
                    "splitting_ratio_relative_change": mp.nstr(mp.exp(-2 * (y[8] - y[7])) - 1, 5)}
+            row["dm21_over_dm31_factor"] = mp.nstr(mp.exp(-2 * (y[8] - y[7])), 15)
             for arm, factor in (("R1", down * tau), ("R2", down)):
                 m3 = m3_tree * factor
-                row[arm] = {"m3_meV": mp.nstr(m3, 10), "dm31_eV2": mp.nstr((m3 / 1000) ** 2, 10)}
+                row[arm] = {"m3_meV": mp.nstr(m3, 15), "dm31_eV2": mp.nstr((m3 / 1000) ** 2, 10)}
             out["variants"][name] = row
 
         # --- comparison only: NuFIT 6.0 and the published neutrino numbers ---
