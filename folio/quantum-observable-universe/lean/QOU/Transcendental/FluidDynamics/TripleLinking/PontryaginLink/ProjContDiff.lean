@@ -24,7 +24,7 @@ local infixl:74 " ⨯₃ " => crossProduct
 namespace Link3
 variable (L : Link3)
 
-lemma proj_contDiff (i : Fin 3) {X : ℝ → S3} (hX : Knot X) : ContDiff ℝ 1 fun x : E3 => (X (x i)).v := hX.smooth.comp (contDiff_apply ℝ ℝ i)
+lemma proj_contDiff (i : Fin 3) {X : ℝ → S3} (hX : Knot X) : ContDiff ℝ 1 fun x : E3 => (X (x i)).v := hX.smooth.comp (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff
 
 end Link3
 

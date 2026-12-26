@@ -27,6 +27,7 @@ theorem hasDerivAt_Lob {t : ℝ} (h0 : 0 < t) (hπ : t < π) :
   have hfun : Lob = fun s => Cl_2 (2 * s) / 2 := rfl
   rw [hfun]
   convert h3 using 1
+  all_goals try (funext w; rfl)
   rw [show 2 * t / 2 = t by ring]
   ring
 

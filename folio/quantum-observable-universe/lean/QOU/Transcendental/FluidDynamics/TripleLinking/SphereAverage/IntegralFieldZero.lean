@@ -51,7 +51,7 @@ lemma integral_field_zero {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 2 f) (p : IsP
     integral_div_periodic (by intro i; fin_cases i <;> exact cHf.mul (cV _ _)) (by
       intro i; fin_cases i <;> intro x k <;> simp only [W, V, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, p x k, pA _ x k])
-  rw [← hW]
+  refine Eq.trans ?_ hW
   congr 1; ext x
   have im := fun i => isIm_logL f1 h1 i x
   have imd : ∀ k i, IsIm (pDer (logL f i) k x) := fun k i => by

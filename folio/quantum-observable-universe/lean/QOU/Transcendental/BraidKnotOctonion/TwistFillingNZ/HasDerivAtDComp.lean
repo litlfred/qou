@@ -48,7 +48,7 @@ theorem hasDerivAt_D_comp {γ : ℝ → ℂ} {γ' : ℂ} {t : ℝ} (hγ : HasDer
   have hL := (QOU.MathlibExt.hasDerivAt_cLiTwoExt' hnot hz0).comp t hγ
   have hLim : HasDerivAt (fun s => (QOU.MathlibExt.cLiTwoExt (γ s)).im)
       ((-(Complex.log (1 - γ t) / γ t)) * γ').im t := by
-    simpa [Function.comp] using Complex.imCLM.hasFDerivAt.comp_hasDerivAt t hL
+    simpa [Function.comp_def, Complex.imCLM_apply] using Complex.imCLM.hasFDerivAt.comp_hasDerivAt t hL
   have hlog := hγ.clog_real (mem_slitPlane_of_im_pos him)
   have hlogre : HasDerivAt (fun s => (Complex.log (γ s)).re) (γ' / γ t).re t := by
     simpa using Complex.reCLM.hasFDerivAt.comp_hasDerivAt t hlog
