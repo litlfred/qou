@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:15:56.846259+00:00",
-  "commitSha": "972abf1be45bda024d665c5eb336de5ef46f08e6",
+  "computedAt": "2026-12-26T16:17:29.687268+00:00",
+  "commitSha": "7c688cf6211d15536149c8e7fec1b210fd665609",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,10 +14,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "0720b0b70137",
+  "scriptHash": "5b53a4975e14",
   "scriptCommitSha": "6f68b94202e6bbcecc0323b11d390af221da230c",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -35,7 +35,7 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
+    "cvxpy": "absent",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -500,6 +500,16 @@
         "basis_excerpt": "class DeformedLevelPairingShell",
         "gloss": "production core with its shell and pairing replaced by Strutinsky shell plus ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator levels (D_Thomas), minimised over a deformation grid containing the sphere; uses production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A), LN window and step counts); stated as conditional on conj:deformed-level-pairing-shell",
         "name": "binding with pairing on deformed levels"
+      },
+      "q_alpha_he4_pairing_dropped": {
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuasiSpinSeniorityStaggering.lean",
+        "basis_excerpt": "def pairingEnergy (G Ω v : R) (k : ℕ) : R",
+        "gloss": "production arm_4 Q_alpha with the (3/4) w_tet pairing term removed from He-4 only, on the labelled premise that the He-4 like edge is the one-slot pair interaction (issue 18788); every other nucleus keeps production's selected pairing constants",
+        "depends_on": [],
+        "name": "alpha-decay Q-values, helium-4 pairing term dropped"
       },
       "q_alpha_deformed_level_pairing": {
         "status": "Selected",
@@ -2869,7 +2879,7 @@
     "counts": {
       "Calibration": 3,
       "Derived": 0,
-      "Selected": 14,
+      "Selected": 15,
       "Conditional": 74,
       "Identification": 1,
       "Unclassified": 7
