@@ -1,7 +1,7 @@
 # Audit: Wave-3 Non-Circular Epoch-Free Cosmology & Astrophysics Bridge (`F27 + N28`) — JWST Differential-`q` Redshift Lever Arm, DESI Varying-`q(a)` Dark Energy vs Optical Clocks, & BBN (`X_f`, `Y_p`, `D/H`) Sensitivity
 
 **Date:** 2026-12-26
-**Lean 4 Module:** `folio/quantum-observable-universe/lean/QOU/Cosmology/F27N28EpochFreeJwstDesiBbnBridge.lean` (`14` pure Stage-`T2` constructive theorems; `0 sorry`, `0` custom axioms, `0 [Field]`, `0 ℝ/ℂ/ℚ`, `0 Matrix`, `0 Classical`, `0 by_contra`, `0 grind`, `0` global instances, `0` unpinned `: Prop` fields, `0/0/0` lint)
+**Lean 4 Module:** `folio/quantum-observable-universe/lean/QOU/Cosmology/F27N28EpochFreeJwstDesiBbnBridge.lean` (`14` numbered Stage-`T2` theorems, all symbolic in `q`; `0 sorry`, `0` custom axioms, `0 [Field]`, `0 ℝ/ℂ/ℚ`, `0 Matrix`, `0 Classical`, `0 by_contra`, `0 grind`, `0` global instances, `0` unpinned `: Prop` fields, `0/0/0` lint)
 **Certified Witness Probe:** `computations/standard_model/f27_n28_epoch_free_jwst_desi_bbn_probe.py` → `computations/standard_model/f27-n28-epoch-free-jwst-desi-bbn.witness.json` (120-dps `flint.arb` + 115-dps `mpmath` + exact SymPy; 85-dps output; `max |flint - mpmath| = 1.99e-113`; `max |analytical - FD| = 1.87e-71`; `19/19` SymPy zero-defect identities; `fitted_parameters = 0`, `selected = "none"`, `fake_retirements = 0`)
 
 ---
@@ -12,7 +12,7 @@ This Wave-3 bridge extends `QOU.Cosmology.F27EpochFreeInvariantsAndCoupledDriftB
 
 | Pillar | Exact Stage-`T2` Algebraic Result | Certified 85-dps Value at `q_0` | Observational / Epistemic Implication |
 | :--- | :--- | :--- | :--- |
-| **§1. JWST / Quasar 4-Channel 1D Ray & Forbidden Quadrants** | All 6 `2×2` minors of `(Δα/α, Δμ/μ, ΔX_21/X_21, ΔJ_HR)` vanish; Quadrants II & IV of `(Δα/α, Δμ/μ)` and Quadrants I & III of `(Δα/α, ΔX_21)` and `(Δα/α, ΔJ_HR)` are strictly forbidden (`∂/∂T_CMB0 = ∂/∂H_0 = ∂/∂G_N = 0`) | `R_{μ/α} = +3.07270396`, `R_{21/α} = +1.07270396`, `R_{JWST/α} = +3.40760880` (`10726 < 10^4 R_{21/α} < 10728`, `34075 < 10^4 R_{JWST/α} < 34077`) | **Clean zero-parameter astrophysical falsifier**: JWST Hecke-vs-Rydberg lever arm is `3.41×` larger than fine-structure `Δα/α` and `3.18×` larger than 21-cm-minus-Rydberg, with cosmological and peculiar redshifts canceling identically. |
+| **§1. JWST / Quasar 4-Channel 1D Ray & Forbidden Quadrants** | All 6 `2×2` minors of `(Δα/α, Δμ/μ, ΔX_21/X_21, ΔJ_HR)` vanish; Quadrants II & IV of `(Δα/α, Δμ/μ)` and Quadrants I & III of `(Δα/α, ΔX_21)` and `(Δα/α, ΔJ_HR)` are strictly forbidden (`∂/∂T_CMB0 = ∂/∂H_0 = ∂/∂G_N = 0`) | `R_{μ/α} = +3.07270396`, `R_{21/α} = +1.07270396`, `R_{JWST/α} = +3.40760880` (evaluated by the probe; `Theorem 2` gives the exact thresholds `N < R` as linear inequalities in the elasticities) | **Clean zero-parameter astrophysical falsifier**: JWST Hecke-vs-Rydberg lever arm is `3.41×` larger than fine-structure `Δα/α` and `3.18×` larger than 21-cm-minus-Rydberg, with cosmological and peculiar redshifts canceling identically. |
 | **§2. `F1` Electroweak `N_v(q)` Positivity Lock** | `n(q^n+q^{-n}) - [2]_q [n]_q = h^2 P_n(q, q^{-1})` (`P_n > 0` for `n ∈ {2,4,6,8}`) ⇒ `E_{N_v^tree} > 1` & `E_{G_F m_p^2} < -2` for EVERY `q > 1` | `E_{N_v^tree} = +4.89932657`, `E_{N_v^{cust}} = +4.89339501`, `E_{G_F m_p^2} = -9.78679002` | Establishes the unconditional sign of the electroweak VEV and Fermi-coupling elasticities entering BBN freeze-out. |
 | **§3. `N28` Golden-Ratio Curvature Maximum & DESI vs Atomic-Clock No-Go** | `(H+2)(H+3)(H^2+3H+4) d ln K_piv^Pal/dH = (1-H)(3H+8)` (unique global max `9/8` at golden ratio `H = 1, q = φ`); `3(1+w_0) = -E_Λ u_a`; `E_Λ (α̇/α / H_0) = 3 E_α (1+w_0)`; phantom crossing forces `u_a(a_cross) = 0` | `H_0 = 0.04370621 < 1`, `E_{K_piv} = +0.25429824`, `E_{|Q|} = +19.18535891`, `E_{S_cell} = +17.18535891`, `E_{m_{P,q}^2} = +37.37071782` | **Sharp Honest No-Go:** Unscreened varying-`q(a)` dark energy driven by `S_cell`, `|Q|`, `m_{P,q}^2`, or `K_piv^Pal` explaining DESI DR2 `1 + w_0 = 0.162` violates PTB optical atomic clocks (`|α̇/α| ≤ 10^{-18} yr^{-1}`) by `6.1 × 10^6×` to `9.0 × 10^8×`. Surviving clocks without local screening requires `|E_Λ| ≥ 2.29 × 10^8`, or static `ΛCDM` (`|1 + w_0| ≤ 1.22 × 10^{-8}` for `S_cell`). |
 | **§4. BBN `X_f` Unit Invariance, Pathway A1 Amplification, & `Y_p` Reinforcement** | `3 E_{X_f} = 3 E_{Δm} - 4 E_v + E_{M_Pl}` is invariant under ANY reference-mass shift (`3 - 4 + 1 = 0`); `Δm (E_Δm - E_QCD) = D_EM (E_QCD - E_EM) > 0`; `(1+r)^2 δY_p = 2r δln r` (`32 δY_p = 7 δln r` at `r = 1/7`) | `E_{D_QCD/m_p} = +42.474964`, `E_{D_EM/m_p} = -8.950986`, `E_{w_p} = +98.328159`, `E_{X_f}^{(M_Pl/m_p)} = +91.803633`, `E_{τ_n m_p} = -590.94295` | **Same-Sign BBN Reinforcement (Zero Cancellation):** Both freeze-out (`E_{X_f} > 0`) and neutron decay (`-E_{τ_n} > 0`) push `Y_p` strictly downward for `δq > 0` (`dY_p/d ln q ≈ -32.53` freeze-out only, `-64.85` with `τ_n`), giving a diagnostic `2σ` BBN bound `|δq/q_0| ≲ 9.25 × 10^{-5}` at `z ~ 10^9`. |
@@ -70,10 +70,20 @@ Conversely, optical atomic clocks constrain unscreened `S_cell` / `|Q|` drift to
 
 ## 3. Honest `§3b-cond` Boundary Accounting (`fake_retirements = 0`)
 
-`F27N28CosmicBoundaryPremise` (`Theorem 13`, zero global instances, zero unpinned `: Prop` fields, constructively inhabited over `ℤ` by `ofStaticVacuum` with `u_a = 0`) explicitly preserves the four contingent cosmological boundary inputs:
+`F27N28CosmicBoundaryPremise` (`Theorem 13`, zero global instances, zero unpinned `: Prop` fields, inhabited over every strictly ordered commutative ring by the static vacuum `u_a = 0`; rescaling the four epoch inputs keeps `(u_a, E_Λ)`, so they stay independent inputs) explicitly preserves the four contingent cosmological boundary inputs:
 1. `T_CMB0 > 0` (present-day CMB monopole epoch clock),
 2. `H_0 > 0` (present-day Hubble expansion rate),
 3. `η_B > 0` (primordial baryon-to-photon ratio setting Saha deuterium bottleneck `T_D` and `D/H`),
 4. `G_N > 0` (external gravity-scale `M_Pl` boundary shared with `F26`),
 
 together with any putative cosmic modulus trajectory `u_a = d ln q / d ln a` (`u_a = 0` in QOU's static vacuum) and nuclear deuteron-binding elasticity `E_{t_D}`. Neither `F27` nor `N28` is prematurely retired (`fake_retirements = 0`).
+
+---
+
+## Evaluation at the input `q_0` (no Lean)
+
+The Lean statements above hold for every `q > 1`, or on a region cut out by polynomial inequalities. The numbers below come from the probe at the input `q_0`; no theorem depends on them (owner ruling, 2026-12-11).
+
+- `R_{21/α}(q_0) = 1.07270396` and `R_{JWST/α}(q_0) = 3.40760880`.
+- `H_0 = 0.04370621 < 1`, so `q_0` lies on the rising side of the curvature maximum.
+- Pathway A1: `D_QCD ≈ 5.324 m_e`, `D_EM ≈ 2.772 m_e`, `E_QCD ≈ +42.47`, `E_EM ≈ -8.95`.

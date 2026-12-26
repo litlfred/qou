@@ -1045,7 +1045,7 @@ def run_probe(write_witness: bool = True) -> dict[str, Any]:
                 "source": f"max_fd_diff={fmt_short(max_fd_diff, 6)} (< 1e-65 across {len(fd_diffs)} analytical elasticities)",
             },
             {
-                "name": "jwst_and_21cm_ray_slope_lean_brackets_certified",
+                "name": "jwst_and_21cm_ray_slope_evaluated_at_input_q0",
                 "passed": bool(
                     mp.mpf(10726) < ten_k * R_21_a_mp < mp.mpf(10728)
                     and mp.mpf(34075) < ten_k * R_jwst_a_mp < mp.mpf(34077)

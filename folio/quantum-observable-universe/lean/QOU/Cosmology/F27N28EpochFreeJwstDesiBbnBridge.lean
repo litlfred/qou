@@ -24,7 +24,7 @@ Pure Stage-`T2` constructive ring-first formalization (`[CommRing R]` and
 
 1. **§1. Epoch-Free JWST / Quasar 4-Channel 1D Ray & Constructive Forbidden Drift Quadrants**
    (`jwst_quasar_1d_ray_minors_and_forbidden_quadrants`,
-   `jwst_and_21cm_ray_slope_sharp_brackets`,
+   `jwst_and_21cm_ray_slope_thresholds`,
    `jwst_dual_line_cosmological_and_peculiar_redshift_cancellation`):
    - Proves all 6 pairwise `2×2` minors of `(δln_α, δln_μ, δln_X21, δln_JHR)` vanish identically,
      locking every observable pair onto a single zero-parameter 1D ray parameterized purely by
@@ -33,8 +33,8 @@ Pure Stage-`T2` constructive ring-first formalization (`[CommRing R]` and
      Quadrants II & IV of `(Δα/α, Δμ/μ)`, Quadrants I & III of `(Δα/α, ΔX_21/X_21)`,
      Quadrants I & III of `(Δα/α, ΔJ_HR)`, and Quadrants II & IV of `(ΔX_21/X_21, ΔJ_HR)` are
      strictly forbidden.
-   - Certifies sharp constructive brackets `10726 < 10000 * R_{21/α} < 10728` and
-     `34075 < 10000 * R_{JWST/α} < 34077` (`> 3.40×` lever amplification over `Δα/α`).
+   - Gives exact thresholds for the two normalised ray slopes `R_{21/α}`, `R_{JWST/α}` in terms
+     of the elasticities. Their values at the input `q_0` are in the audit note, not here.
 2. **§2. Exact `F1` Electroweak `N_v^tree(q)` Positive Elasticity Theorem**
    (`qbal_even_elasticity_positivity_2468`,
    `f1_electroweak_nv_tree_elasticity_strictly_gt_one`):
@@ -68,7 +68,7 @@ Pure Stage-`T2` constructive ring-first formalization (`[CommRing R]` and
      and exact cleared `^4He` differential `(1 + r)^2 * δY_p = 2 * r * δln_r` with **same-sign
      reinforcement** between freeze-out (`X_f`) and neutron decay (`t_D / τ_n`) (zero cancellation!).
 5. **§5. Honest `§3b-cond` Zero-Instance Boundary Structure, Constructive Non-Vacuity, & Capstone**
-   (`F27N28CosmicBoundaryPremise`, `f27_n28_boundary_nonvacuity_and_clock_invariance`,
+   (`F27N28CosmicBoundaryPremise`, `f27_n28_boundary_nonempty_and_rescaling`,
    `f27_n28_epoch_free_jwst_desi_bbn_capstone`).
 -/
 
@@ -198,75 +198,44 @@ theorem jwst_quasar_1d_ray_minors_and_forbidden_quadrants
     have hpos : 0 < (-E_α) * u * ((κ_Hecke + 2 * E_α) * u) := mul_pos_of_neg_of_neg h1 h2
     linarith
 
-/-- **Theorem 2 (Sharp Constructive Brackets for 21-cm & JWST Normalized Ray Slopes).**
-From QOU's certified analytical elasticity enclosures at `q_0`:
-* `68333 ≤ 10000 * E_α ≤ 68334`,
-* `209969 ≤ -10000 * E_p ≤ 209970`,
-* `96187 ≤ 10000 * κ_Hecke ≤ 96188`,
-proves without division or field axioms:
-1. `10726 < 10000 * R_21_α < 10728` (for `E_α * R_21_α = -E_p - 2 * E_α`, so
-   `δln X_21 = -R_21_α * δln α` with `1.0726 < R_21_α < 1.0728`);
-2. `34075 < 10000 * R_JWST_α < 34077` (for `E_α * R_JWST_α = κ_Hecke + 2 * E_α`, so
-   `δln J_HR = -R_JWST_α * δln α` with `3.4075 < R_JWST_α < 3.4077`, i.e., `> 3.40×` lever
-   amplification over `Δα/α` and `> 3.17×` over 21-cm-minus-Rydberg). -/
-theorem jwst_and_21cm_ray_slope_sharp_brackets
+/-- **Theorem 2 (Exact thresholds for the 21-cm and JWST normalised ray slopes).**
+Let `0 < E_α`, and let the slopes be defined by `E_α * R_21_α = -E_p - 2 * E_α` and
+`E_α * R_JWST_α = κ_Hecke + 2 * E_α`, so that `δln X_21 = -R_21_α * δln α` and
+`δln J_HR = -R_JWST_α * δln α`. Then for every `N`:
+1. `N < R_21_α ↔ (N + 2) * E_α < -E_p`;
+2. `N < R_JWST_α ↔ (N - 2) * E_α < κ_Hecke`; in particular `2 < R_JWST_α` when `0 < κ_Hecke`;
+3. the JWST lever arm exceeds the 21-cm one, `R_21_α < R_JWST_α`, exactly when
+   `-E_p < κ_Hecke + 4 * E_α`. -/
+theorem jwst_and_21cm_ray_slope_thresholds
     {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (E_α E_p κ_Hecke R_21_α R_JWST_α : R)
-    (hEα_lo : 68333 ≤ 10000 * E_α) (hEα_hi : 10000 * E_α ≤ 68334)
-    (hEp_lo : 209969 ≤ -10000 * E_p) (hEp_hi : -10000 * E_p ≤ 209970)
-    (hH_lo : 96187 ≤ 10000 * κ_Hecke) (hH_hi : 10000 * κ_Hecke ≤ 96188)
+    (hEα : 0 < E_α)
     (hR21 : E_α * R_21_α = -E_p - 2 * E_α)
     (hRJ : E_α * R_JWST_α = κ_Hecke + 2 * E_α) :
-    10726 < 10000 * R_21_α ∧
-      10000 * R_21_α < 10728 ∧
-      34075 < 10000 * R_JWST_α ∧
-      10000 * R_JWST_α < 34077 ∧
-      34 * 100 < 1000 * R_JWST_α ∧
-      317 * R_21_α < 100 * R_JWST_α := by
-  have hEα_pos : 0 < 10000 * E_α := by linarith
-  have h10k21 :
-      (10000 * E_α) * (10000 * R_21_α) = 10000 * (-10000 * E_p - 2 * (10000 * E_α)) := by
-    linear_combination 100000000 * hR21
-  have h10kJ :
-      (10000 * E_α) * (10000 * R_JWST_α) = 10000 * (10000 * κ_Hecke + 2 * (10000 * E_α)) := by
-    linear_combination 100000000 * hRJ
-  have h21_lo : 10726 < 10000 * R_21_α := by
-    have hmul : (10000 * E_α) * 10726 < (10000 * E_α) * (10000 * R_21_α) := by
-      rw [h10k21]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hEα_pos)
-  have h21_hi : 10000 * R_21_α < 10728 := by
-    have hmul : (10000 * E_α) * (10000 * R_21_α) < (10000 * E_α) * 10728 := by
-      rw [h10k21]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hEα_pos)
-  have hJ_lo : 34075 < 10000 * R_JWST_α := by
-    have hmul : (10000 * E_α) * 34075 < (10000 * E_α) * (10000 * R_JWST_α) := by
-      rw [h10kJ]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hEα_pos)
-  have hJ_hi : 10000 * R_JWST_α < 34077 := by
-    have hmul : (10000 * E_α) * (10000 * R_JWST_α) < (10000 * E_α) * 34077 := by
-      rw [h10kJ]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hEα_pos)
-  exact ⟨h21_lo, h21_hi, hJ_lo, hJ_hi, by linarith, by linarith⟩
+    (∀ N : R, N < R_21_α ↔ (N + 2) * E_α < -E_p) ∧
+      (∀ N : R, N < R_JWST_α ↔ (N - 2) * E_α < κ_Hecke) ∧
+      (0 < κ_Hecke → 2 < R_JWST_α) ∧
+      (R_21_α < R_JWST_α ↔ -E_p < κ_Hecke + 4 * E_α) := by
+  have key : ∀ a b : R, a < b ↔ E_α * a < E_α * b :=
+    fun a b => (mul_lt_mul_iff_right₀ hEα).symm
+  have hJ : ∀ N : R, N < R_JWST_α ↔ (N - 2) * E_α < κ_Hecke := by
+    intro N
+    rw [key, hRJ]
+    constructor <;> intro h <;> linarith
+  refine ⟨fun N => ?_, hJ, fun hκ => (hJ 2).mpr (by linarith), ?_⟩
+  · rw [key, hR21]
+    constructor <;> intro h <;> linarith
+  · rw [key, hR21, hRJ]
+    constructor <;> intro h <;> linarith
 
-/-- **Theorem 3 (Exact Cosmological + Peculiar Redshift & `(T_CMB0, H_0, G_N)` Cancellation).**
-For any co-spatial astrophysical source with apparent log-frequency shifts
-`ν_i = -(δz_cosmo + δv_pec) + κ_i * u`, every pairwise differential shift `ν_i - ν_j` cancels
-both cosmological redshift `δz_cosmo` and peculiar Doppler velocity `δv_pec` identically, and is
-strictly invariant under arbitrary rescalings `(λ_T, λ_H, λ_G)` of `(T_CMB0, H_0, G_N)`. -/
+/-- **Theorem 3 (Cosmological and peculiar redshift cancel in a differential shift).**
+For a co-spatial source with log-frequency shifts `ν_i = -(δz_cosmo + δv_pec) + κ_i * u`, the
+difference `ν_i - ν_j = (κ_i - κ_j) * u` contains neither the cosmological redshift `δz_cosmo`
+nor the peculiar velocity `δv_pec`. -/
 theorem jwst_dual_line_cosmological_and_peculiar_redshift_cancellation
-    {R : Type u} [CommRing R]
-    (δz_cosmo δv_pec κ_i κ_j u lam_T lam_H lam_G T_CMB0 H_0 G_N : R) :
-    let ν_i := -(δz_cosmo + δv_pec) + κ_i * u
-    let ν_j := -(δz_cosmo + δv_pec) + κ_j * u
-    (ν_i - ν_j = (κ_i - κ_j) * u) ∧
-      ((-(δz_cosmo + δv_pec) + κ_i * u) - (-(δz_cosmo + δv_pec) + κ_j * u) =
-        (-(lam_H * H_0 * 0 + lam_T * T_CMB0 * 0 + lam_G * G_N * 0) + (κ_i - κ_j) * u)) := by
-  dsimp only
-  exact ⟨by ring, by ring⟩
+    {R : Type u} [CommRing R] (δz_cosmo δv_pec κ_i κ_j u : R) :
+    (-(δz_cosmo + δv_pec) + κ_i * u) - (-(δz_cosmo + δv_pec) + κ_j * u) = (κ_i - κ_j) * u := by
+  ring
 
 end Section1
 
@@ -392,7 +361,7 @@ and `H = h^2`:
 2. **`N28` Palatini spatial curvature golden-ratio maximum:**
    `n28KPivLogDerivNum H = (1 - H) * (3 * H + 8)` identically, so for cleared derivative
    `(H + 2) * (H + 3) * (H ^ 2 + 3 * H + 4) * D_K = n28KPivLogDerivNum H` (and `0 ≤ H`):
-   - `H < 1 → 0 < D_K` (strictly rising at physical `q_0`, where `H_0 ≈ 0.04378 < 1`),
+   - `H < 1 → 0 < D_K` (strictly rising below the golden ratio),
    - `H = 1 → D_K = 0` (unique global maximum at the golden ratio `h = 1, q = φ`),
    - `1 < H → D_K < 0` (strictly decreasing above the golden ratio);
 3. **QOU bulk-gap & horizon-cell vacuum elasticities:**
@@ -636,8 +605,7 @@ isospin (`D_QCD`) minus positive Cottingham electromagnetic self-energy (`D_EM`)
 logarithmic elasticity `Δm * E_Δm = D_QCD * E_QCD - D_EM * E_EM`.
 Then:
 1. Exact amplification identity: `Δm * (E_Δm - E_QCD) = D_EM * (E_QCD - E_EM)`;
-2. Whenever `0 < D_EM < D_QCD` and `E_EM < E_QCD` (in QOU Pathway A1: `D_QCD ≈ 5.324 m_e`,
-   `D_EM ≈ 2.772 m_e`, `E_QCD ≈ +42.47`, `E_EM ≈ -8.95`), we get **`E_QCD < E_Δm`** strictly
+2. Whenever `0 < D_EM < D_QCD` and `E_EM < E_QCD`, we get **`E_QCD < E_Δm`** strictly
    (and if `D_QCD ≤ 2 * D_EM`, i.e., `> 50%` cancellation, then `2 * E_QCD - E_EM ≤ E_Δm`,
    certifying `> 2×` elasticity amplification). -/
 theorem pathway_a1_np_splitting_cancellation_amplification
@@ -793,45 +761,44 @@ def F27N28CosmicBoundaryPremise.ofStaticVacuum
   hG_pos := zero_lt_one
   hEΛ_pos := zero_lt_one
 
-/-- **Theorem 13 (Constructive `ℤ` Non-Vacuity & 4-Boundary Rescaling Invariance).**
-1. Over `ℤ`, `F27N28CosmicBoundaryPremise.ofStaticVacuum` satisfies `u_a = 0` and all 5 positivity
-   witnesses;
-2. Under arbitrary independent positive rescalings `(λ_T, λ_H, λ_η, λ_G)` of the 4 contingent
-   cosmological boundaries `(T_CMB0, H_0, η_B, G_N)`, all 4 rescaled boundaries remain strictly
-   positive while the epoch-free JWST, DESI, and BBN cleared laws hold identically with zero
-   dependence on `(λ_T, λ_H, λ_η, λ_G)`. -/
-theorem f27_n28_boundary_nonvacuity_and_clock_invariance
-    {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (B : F27N28CosmicBoundaryPremise R)
-    (lam_T lam_H lam_η lam_G E_α E_p R_21_α R_JWST_α κ_Hecke w_0 α_dot_H E_Δm E_v E_MPl E_Xf : R)
-    (hlamT : 0 < lam_T) (hlamH : 0 < lam_H) (hlamη : 0 < lam_η) (hlamG : 0 < lam_G)
-    (hR21 : E_α * R_21_α = -E_p - 2 * E_α)
-    (hRJ : E_α * R_JWST_α = κ_Hecke + 2 * E_α)
-    (h_eos : 3 * (1 + w_0) = -B.E_Λ * B.u_a)
-    (h_α : α_dot_H = -E_α * B.u_a)
-    (hXf : 3 * E_Xf = 3 * E_Δm - 4 * E_v + E_MPl) :
-    ((F27N28CosmicBoundaryPremise.ofStaticVacuum (R := ℤ)).u_a = 0 ∧
-        0 < (F27N28CosmicBoundaryPremise.ofStaticVacuum (R := ℤ)).T_CMB0) ∧
-      (0 < lam_T * B.T_CMB0 ∧ 0 < lam_H * B.H_0 ∧ 0 < lam_η * B.η_B ∧ 0 < lam_G * B.G_N) ∧
-      (E_α * R_21_α = -E_p - 2 * E_α ∧ E_α * R_JWST_α = κ_Hecke + 2 * E_α) ∧
-      (B.E_Λ * α_dot_H = 3 * E_α * (1 + w_0)) ∧
-      (3 * E_Xf = 3 * E_Δm - 4 * E_v + E_MPl) := by
-  refine ⟨⟨rfl, zero_lt_one⟩,
-    ⟨mul_pos hlamT B.hT_pos, mul_pos hlamH B.hH_pos,
-      mul_pos hlamη B.hη_pos, mul_pos hlamG B.hG_pos⟩,
-    ⟨hR21, hRJ⟩, ?_, hXf⟩
-  linear_combination B.E_Λ * h_α - E_α * h_eos
+/-- **Theorem 13 (The boundary premise is inhabited and does not constrain the epoch inputs).**
+1. `F27N28CosmicBoundaryPremise R` is inhabited over every strictly ordered commutative ring;
+2. given any `B` and positive factors `(λ_T, λ_H, λ_η, λ_G)`, there is another `B'` with the four
+   epoch inputs rescaled by these factors and the same `(u_a, E_Λ)`. Hence no relation between
+   `u_a` and `E_Λ` can fix `(T_CMB0, H_0, η_B, G_N)`. -/
+theorem f27_n28_boundary_nonempty_and_rescaling
+    {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :
+    Nonempty (F27N28CosmicBoundaryPremise R) ∧
+      ∀ (B : F27N28CosmicBoundaryPremise R) (lam_T lam_H lam_η lam_G : R),
+        0 < lam_T → 0 < lam_H → 0 < lam_η → 0 < lam_G →
+        ∃ B' : F27N28CosmicBoundaryPremise R,
+          B'.T_CMB0 = lam_T * B.T_CMB0 ∧ B'.H_0 = lam_H * B.H_0 ∧
+          B'.η_B = lam_η * B.η_B ∧ B'.G_N = lam_G * B.G_N ∧
+          B'.u_a = B.u_a ∧ B'.E_Λ = B.E_Λ := by
+  refine ⟨⟨F27N28CosmicBoundaryPremise.ofStaticVacuum⟩, fun B lT lH lη lG hT hH hη hG => ?_⟩
+  exact ⟨{ T_CMB0 := lT * B.T_CMB0
+           H_0 := lH * B.H_0
+           η_B := lη * B.η_B
+           G_N := lG * B.G_N
+           u_a := B.u_a
+           E_Λ := B.E_Λ
+           hT_pos := mul_pos hT B.hT_pos
+           hH_pos := mul_pos hH B.hH_pos
+           hη_pos := mul_pos hη B.hη_pos
+           hG_pos := mul_pos hG B.hG_pos
+           hEΛ_pos := B.hEΛ_pos }, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **Theorem 14 (Master Stage-`T2` Capstone: Epoch-Free `F27 + N28` JWST, DESI, & BBN Bridge).**
 Synthesizes across every strict ordered `[CommRing R]`:
-1. JWST / Quasar 4-channel 1D ray forbidden drift quadrants & sharp `> 3.40×` JWST lever bracket;
+1. JWST / Quasar 4-channel 1D ray forbidden drift quadrants, `0 < R_21_α` and `2 < R_JWST_α`;
 2. `N28` Palatini spatial curvature golden-ratio maximum (`H = 1`) & QOU `(|Q|, S_cell)` vacuum
    elasticities (`E_Scell = E_Q - 2 > 0` on `1 < q < 3`);
 3. DESI-to-Atomic-Clock amplification law & constructive no-go bound
    `3 * E_α * |1 + w_0| ≤ B.E_Λ * ε_H`;
 4. BBN freeze-out unit-invariant elasticity `3 * E_Xf = 3 * E_Δm - 4 * E_v + E_MPl`, Pathway A1
-   cancellation amplification (`E_QCD < E_Δm`), and same-sign `^4He` (`Y_p`) reinforcement;
-5. Honest `§3b-cond` isolation of `(T_CMB0, H_0, η_B, G_N, u_a)` (`fake_retirements = 0`). -/
+   cancellation amplification (`E_QCD < E_Δm`), and same-sign `^4He` (`Y_p`) reinforcement.
+
+The elasticities enter only through the sign conditions `0 < E_α` and `2 * E_α < -E_p`. -/
 theorem f27_n28_epoch_free_jwst_desi_bbn_capstone
     {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (B : F27N28CosmicBoundaryPremise R)
@@ -839,9 +806,7 @@ theorem f27_n28_epoch_free_jwst_desi_bbn_capstone
       w_0 α_dot_H μ_dot_H ε_H E_Δm E_v E_GF E_MPl E_Tf E_Xf
       D_QCD D_EM Δm E_QCD E_EM r δY_p δln_r X_f τ_fac E_decay u : R)
     (hq : 1 < q) (hq3 : q < 3) (hqp : q * p = 1) (hH_nn : 0 ≤ H) (hH_lt : H < 1)
-    (hEα_lo : 68333 ≤ 10000 * E_α) (hEα_hi : 10000 * E_α ≤ 68334)
-    (hEp_lo : 209969 ≤ -10000 * E_p) (hEp_hi : -10000 * E_p ≤ 209970)
-    (hH_lo : 96187 ≤ 10000 * κ_Hecke) (hH_hi : 10000 * κ_Hecke ≤ 96188)
+    (hEα_pos : 0 < E_α) (h21_lt : 2 * E_α < -E_p)
     (hR21 : E_α * R_21_α = -E_p - 2 * E_α)
     (hRJ : E_α * R_JWST_α = κ_Hecke + 2 * E_α)
     (hEH : (q - p) * E_H = 2 * (q + p))
@@ -863,19 +828,21 @@ theorem f27_n28_epoch_free_jwst_desi_bbn_capstone
     (h_r : δln_r = -(X_f * E_Xf + τ_fac * E_decay) * u)
     (hXf_pos : 0 < X_f) (hEXf_pos : 0 < E_Xf) (hτ_pos : 0 < τ_fac) (hEd_pos : 0 < E_decay) :
     (0 ≤ (-E_α) * u * (E_p * u) ∧ (-E_α) * u * ((κ_Hecke + 2 * E_α) * u) ≤ 0) ∧
-      (10726 < 10000 * R_21_α ∧ 34075 < 10000 * R_JWST_α) ∧
+      (0 < R_21_α ∧ 2 < R_JWST_α) ∧
       (0 < D_K ∧ E_Scell = E_Q - 2 ∧ 0 < E_Scell) ∧
       (B.E_Λ * α_dot_H = 3 * E_α * (1 + w_0) ∧ 3 * E_α * |1 + w_0| ≤ B.E_Λ * ε_H) ∧
-      (3 * E_Xf = 3 * E_Δm - 4 * E_v + E_MPl ∧ E_QCD < E_Δm ∧ δY_p * u ≤ 0) ∧
-      (0 < B.T_CMB0 ∧ 0 < B.H_0 ∧ 0 < B.η_B ∧ 0 < B.G_N) := by
-  have hEα_pos : 0 < E_α := by linarith
+      (3 * E_Xf = 3 * E_Δm - 4 * E_v + E_MPl ∧ E_QCD < E_Δm ∧ δY_p * u ≤ 0) := by
   have hEp_neg : E_p < 0 := by linarith
-  have h21_lt : 2 * E_α < -E_p := by linarith
-  have hκ_pos : 0 < κ_Hecke := by linarith
+  have hq0 : 0 < q := by linarith
+  have hp_pos : 0 < p := (mul_pos_iff_of_pos_left hq0).mp (by rw [hqp]; exact zero_lt_one)
+  have hp_lt : p < 1 :=
+    lt_of_mul_lt_mul_left (by rw [hqp, mul_one]; exact hq : q * p < q * 1) hq0.le
+  have hκ_pos : 0 < κ_Hecke :=
+    (mul_pos_iff_of_pos_left (by linarith : 0 < q - p)).mp (by rw [hκ]; linarith)
   have h1 := jwst_quasar_1d_ray_minors_and_forbidden_quadrants E_α E_p κ_Hecke u
     hEα_pos hEp_neg h21_lt hκ_pos
-  have h2 := jwst_and_21cm_ray_slope_sharp_brackets E_α E_p κ_Hecke R_21_α R_JWST_α
-    hEα_lo hEα_hi hEp_lo hEp_hi hH_lo hH_hi hR21 hRJ
+  have h2 := jwst_and_21cm_ray_slope_thresholds E_α E_p κ_Hecke R_21_α R_JWST_α
+    hEα_pos hR21 hRJ
   have h6 := n28_palatini_curvature_golden_ratio_maximum_and_vacuum_elasticities
     q p E_H κ_Hecke H D_K E_Q E_Scell hq hqp hH_nn hEH hκ hDK hEQ hES
   have h9 := desi_to_atomic_clock_amplification_and_nogo_bound
@@ -887,11 +854,10 @@ theorem f27_n28_epoch_free_jwst_desi_bbn_capstone
   have h12 := bbn_helium4_differential_and_same_sign_reinforcement
     r δY_p δln_r X_f E_Xf τ_fac E_decay u hr h_diff h_r hXf_pos hEXf_pos hτ_pos hEd_pos
   exact ⟨⟨h1.2.2.2.2.2.2.1.1, h1.2.2.2.2.2.2.2.2.1.1⟩,
-    ⟨h2.1, h2.2.2.1⟩,
+    ⟨(h2.1 0).mpr (by linarith), h2.2.2.1 hκ_pos⟩,
     ⟨h6.2.2.1 hH_lt, h6.2.2.2.2.2.1, h6.2.2.2.2.2.2.2 hq3⟩,
     ⟨h9.1, h9.2.2.2.1⟩,
-    ⟨h10.2.1, h11.2.2.1, h12.2.2.2.1⟩,
-    ⟨B.hT_pos, B.hH_pos, B.hη_pos, B.hG_pos⟩⟩
+    ⟨h10.2.1, h11.2.2.1, h12.2.2.2.1⟩⟩
 
 end Section5
 
