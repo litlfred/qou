@@ -539,6 +539,21 @@
         "reviewed_at": "2026-12-26T17:08:30.789282Z",
         "reviewed_sha": "ea431933bb98266d435c6f46ddccb2bef1cca704",
         "evidence": "Lean is sound (decide +kernel at ClosureLinkingNumber.lean:475-476,545-546; axioms clean), and the narrative explains the lk count (hadron-exists-proof.md:37-63) and split => lk 0 (65-70). Fails on two points. (1) hadron-exists-proof.md:72-74: the plane-versus-sphere correspondence rests on Alexander's PL sphere theorem, and on PL isotopy being realised by Delta-moves (Reidemeister). Neither is cited (no \\cite; references.bib has only alexander1923, the braid lemma, not the 1924 sphere theorem), and the step is not labelled as not formalised. (2) hadron-exists-proof.md:58-61: nothing says that the trefoil type of the two components of the closure of sigma_1^-3 sigma_2^-2 sigma_3^-3 is argued only in the narrative (deleting the other component leaves the closure of sigma^-3) and is not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "86e47f06ade5",
+          "ts": "0f05a1dbd24e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nonsplit-review-z2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T17:28:41.234876Z",
+        "reviewed_sha": "f560f2489aa1f01f2f02c602ed27fd381def65ef",
+        "evidence": "Re-review at f560f2489aa of y2's two fails. (1) Plane-vs-sphere step now cites alexander1924 (polyhedral 2-sphere bounds a ball) and reidemeister1932 (PL isotopy = Delta-moves) and says both are cited, not formalised, the Lean being about the plane form; argument (shrink ball into half-space, ambient move avoids the outer components) is sound. alexander1924.json checked against PMC1085499: Alexander, 'On the Subdivision of 3-Space by a Polyhedron', PNAS 10(1) 6-8, 1924, doi 10.1073/pnas.10.1.6 - matches. (2) Proof now says the knot type of the B4 closure's components is narrative only, and lists what the Lean does prove. lk explained: cone over P from o=(-3,-3,-11), plane-separated pairs contribute 0, remaining pairs already in general position with nonzero half-integer orientation determinants, one crossing pair of sign -1, so lk=-1, = half the signed count of the two negative inter-component crossings; same for the B4 word sigma1^-3 sigma2^-2 sigma3^-3 (42x42 pairs); lk!=0 => not split via cone-below-plane argument. Narrative covers every conjunct of hadron_exists_stable (components=2, both closures lk=-1 and not split, B4 closure k=2, energy -2qi<0, constituents=[leftTrefoil,leftTrefoil], each -3qi<0 and prime via genus one). Lean unchanged since y2's compile; content-only judgement."
       }
     ]
   }
