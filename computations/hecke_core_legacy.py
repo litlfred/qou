@@ -65,7 +65,7 @@ from q_parameter import Q as q0, Q_INV as qi, HA as h, q_int, E_CROSS
 # EXACT twins of q0/qi/h.  The float64 names above stay for the many
 # call sites that are display or float-domain; the seminormal builder
 # uses ONLY these (AGENTS.md: never compute in float).
-from q_parameter import Q_MP as _Q_MP, Q_INV_MP as _QI_MP, HA_MP as _H_MP
+from q_parameter import Q_MP as _Q_MP, Q_INV_MP as _QI_MP, HA_MP as _H_MP, E_CROSS_MP as _E_CROSS_MP
 from mpmath import mp as _mp
 
 
@@ -841,11 +841,12 @@ def knot_factor(Z, N):
 def _crossing_coeff(ti, tj):
     """Crossing coefficient d for strand pair (ti, tj). c=1 always.
     Returns None for identity crossings (ne)."""
-    if ti == 'p' and tj == 'p': return 0.0
-    if ti == 'n' and tj == 'n': return -h
-    if (ti, tj) in (('p','n'), ('n','p')): return -h/2
-    if (ti, tj) in (('p','e'), ('e','p')): return -h
-    if ti == 'e' and tj == 'e': return 0.0
+    # mpf over `_H_MP` (bean qou-oiz3): these feed the Φ₁ transfer matrix.
+    if ti == 'p' and tj == 'p': return _mp.mpf(0)
+    if ti == 'n' and tj == 'n': return -_H_MP
+    if (ti, tj) in (('p','n'), ('n','p')): return -_H_MP / 2
+    if (ti, tj) in (('p','e'), ('e','p')): return -_H_MP
+    if ti == 'e' and tj == 'e': return _mp.mpf(0)
     return None  # ne: identity
 
 
@@ -859,29 +860,39 @@ def _phi1_from_ordering(ordering):
     T(c,d) = [[c·h + d, c], [c, d]]  (Hecke transfer matrix)
     V̂ᵢ = z·M[0][0] + M[1][0]       (Markov-traced volume)
     """
+    # PRECISION (bean qou-oiz3, owner directive 2026-09-12 "excise float64"):
+    # this ran on the float64 `h`, `z` and `math.log`.  It now carries mpf
+    # end to end at `_EXACT_COEFF_DPS` over `_Q_MP`, the module's single mpf q,
+    # with the convention-D Markov parameter z = q³/(q²+1) built from it.  The
+    # zero guard matches the exact mirror `hecke_core_symbolic._phi1_from_ordering_sym`.
     n = len(ordering)
     if n <= 1:
-        return 0.0
-    phi = 0.0
-    for i in range(n - 1):
-        # 2×2 transfer matrix product (start with identity)
-        M00, M01, M10, M11 = 1.0, 0.0, 0.0, 1.0
-        for j in range(i + 1, n):
-            d = _crossing_coeff(ordering[i], ordering[j])
-            if d is None:
-                continue
-            # T = [[h+d, 1], [1, d]]  (c=1 always)
-            t00, t01, t10, t11 = h + d, 1.0, 1.0, d
-            # M = M × T
-            n00 = M00*t00 + M01*t10
-            n01 = M00*t01 + M01*t11
-            n10 = M10*t00 + M11*t10
-            n11 = M10*t01 + M11*t11
-            M00, M01, M10, M11 = n00, n01, n10, n11
-        V = z * M10 + M11  # second row: [a,b]=[0,1]×M → (M₁₀, M₁₁)
-        if abs(V) > 1e-300:
-            phi += math.log(abs(V))
-    return phi
+        return _mp.mpf(0)
+    with _mp.workdps(_EXACT_COEFF_DPS):
+        hq = _H_MP
+        zq = _Q_MP**3 / (_Q_MP**2 + 1)
+        one, zero = _mp.mpf(1), _mp.mpf(0)
+        tiny = _mp.mpf(10) ** (-(_EXACT_COEFF_DPS - 5))
+        phi = zero
+        for i in range(n - 1):
+            # 2×2 transfer matrix product (start with identity)
+            M00, M01, M10, M11 = one, zero, zero, one
+            for j in range(i + 1, n):
+                d = _crossing_coeff(ordering[i], ordering[j])
+                if d is None:
+                    continue
+                # T = [[h+d, 1], [1, d]]  (c=1 always)
+                t00, t01, t10, t11 = hq + d, one, one, d
+                # M = M × T
+                n00 = M00*t00 + M01*t10
+                n01 = M00*t01 + M01*t11
+                n10 = M10*t00 + M11*t10
+                n11 = M10*t01 + M11*t11
+                M00, M01, M10, M11 = n00, n01, n10, n11
+            V = zq * M10 + M11  # second row: [a,b]=[0,1]×M → (M₁₀, M₁₁)
+            if abs(V) > tiny:
+                phi += _mp.log(abs(V))
+        return +phi
 
 
 def _alternating_ordering(Z, N):
@@ -927,14 +938,15 @@ def _phi1_nuclear(Z, N):
         # For trefoil σ₁³ on 2 strands: 3 crossings, all (c=1, d=0) on gen 0.
         # V_std = z×M[0][0] + M[1][0] where M = T(1,0)³
         # T(1,0) = [[h, 1],[1, 0]] → T³ = specific matrix
-        _t = [[h, 1.0], [1.0, 0.0]]
-        _M = [[1.0, 0.0], [0.0, 1.0]]
+        # mpf (bean qou-oiz3): was float64 `h`, `z`.
+        _t = [[_H_MP, _mp.mpf(1)], [_mp.mpf(1), _mp.mpf(0)]]
+        _M = [[_mp.mpf(1), _mp.mpf(0)], [_mp.mpf(0), _mp.mpf(1)]]
         for _ in range(3):
             _M = [[_M[0][0]*_t[0][0]+_M[0][1]*_t[1][0],
                    _M[0][0]*_t[0][1]+_M[0][1]*_t[1][1]],
                   [_M[1][0]*_t[0][0]+_M[1][1]*_t[1][0],
                    _M[1][0]*_t[0][1]+_M[1][1]*_t[1][1]]]
-        _V_std = z * _M[0][0] + _M[1][0]
+        _V_std = (_Q_MP**3 / (_Q_MP**2 + 1)) * _M[0][0] + _M[1][0]
         # Convention D (owner, 2026-11-18): the Markov trace of a*sigma+b is z*a+b.
         _V_e = _V_std
         CATALAN_G = _NI.CATALAN
@@ -978,7 +990,7 @@ def compute_phi1_full(Z, N):
     """
     A = Z + N
     if A <= 1 and Z == 0:
-        return 0.0
+        return _mp.mpf(0)
 
     # Nucleon ordering
     nuc_ordering = None
@@ -1090,14 +1102,16 @@ def magic_proximity(x, sigma=None):
 #   diag = h / [ρ]_q,  off-diagonal = √(diag·(h-diag)+1).
 #
 # All entries are q-rational (computed from q₀ via q_int).
-_M22_S1 = ((q0,    0.0    ),
-           (0.0,   -qi    ))
-_M22_S3 = ((q0,    0.0    ),
-           (0.0,   -qi    ))
-_diag_T1 = h / q_int(-2)                          # = -h/[2]_q
-_diag_T2 = h - _diag_T1                            # h([2]_q+1)/[2]_q
-_bc_22 = _diag_T1 * _diag_T2 + 1.0
-_off_22 = math.sqrt(abs(_bc_22)) * (1.0 if _bc_22 > 0 else -1.0)
+# mpf over `_Q_MP` (bean qou-oiz3): these used the float64 q0, qi, h,
+# `q_int` and `math.sqrt`.
+with _mp.workdps(_EXACT_COEFF_DPS):
+    _M22_S1 = ((_Q_MP,       _mp.mpf(0)),
+               (_mp.mpf(0),  -_QI_MP   ))
+    _M22_S3 = _M22_S1
+    _diag_T1 = _H_MP / _q_int_mp(-2)                   # = -h/[2]_q
+    _diag_T2 = _H_MP - _diag_T1                         # h([2]_q+1)/[2]_q
+    _bc_22 = _diag_T1 * _diag_T2 + 1
+    _off_22 = _mp.sqrt(abs(_bc_22)) * (1 if _bc_22 > 0 else -1)
 _M22_S2 = ((_diag_T1, _off_22),
            (_off_22,  _diag_T2))
 
@@ -1121,7 +1135,7 @@ def _chain_M22(chain):
     A pure (c, d) tuple is interpreted as j = 1 (default generator).
     Returns the 2×2 matrix product.
     """
-    M = ((1.0, 0.0), (0.0, 1.0))
+    M = ((_mp.mpf(1), _mp.mpf(0)), (_mp.mpf(0), _mp.mpf(1)))
     for entry in chain:
         if len(entry) == 2:
             c, d = entry
@@ -3086,15 +3100,15 @@ def q_value_beta(Z_parent, N_parent):
     """
     Z_d, N_d = Z_parent + 1, N_parent - 1
     if N_parent <= 0:
-        return 0.0
+        return _mp.mpf(0)
 
     # Transfer matrix on nuclear strands only (matches
     # all-nuclei-transfer-matrix.py which gives 9.5% for ¹⁴C)
     phi_parent = _phi1_nuclear(Z_parent, N_parent)
     phi_daughter = _phi1_nuclear(Z_d, N_d)
     delta_phi = phi_daughter - phi_parent
-    mu_0 = M_E_MEV / (3.0 * E_CROSS)
-    return E_CROSS * mu_0 * abs(delta_phi)
+    mu_0 = M_E_MEV / (3 * _E_CROSS_MP)
+    return _E_CROSS_MP * mu_0 * abs(delta_phi)
 
 
 def atom_mass(Z, N):
