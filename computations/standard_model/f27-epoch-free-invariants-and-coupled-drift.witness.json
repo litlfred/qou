@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-26T08:09:20.541410+00:00",
-  "commitSha": "c5ddbf0b116c07309d87ced0c401b3e2ef85c68f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T10:58:20.571354+00:00",
+  "commitSha": "30e3b3e02d8b353c4ac375847e60c29d8f178091",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_zero_defects",
@@ -29,12 +29,12 @@
       "source": "Analytical implicit derivatives vs central log-differences (h=1e-35)"
     },
     {
-      "name": "elasticity_brackets_match_lean_stage_t2_hypotheses",
+      "name": "elasticity_values_at_q0_in_recorded_brackets",
       "computed": "1",
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "F27EpochFreeInvariantsAndCoupledDriftBridge.f27_epoch_free_and_coupled_drift_capstone"
+      "source": "Evaluation at the input q0 (no Lean)"
     },
     {
       "name": "qou_coupled_drift_ratio_R_mu_alpha_bracket_and_gut_separation",
@@ -42,7 +42,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "F27EpochFreeInvariantsAndCoupledDriftBridge.qou_coupled_drift_ratio_bracket_and_gut_separation"
+      "source": "F27EpochFreeInvariantsAndCoupledDriftBridge.qou_coupled_drift_ratio_threshold, evaluated at the input q0"
     },
     {
       "name": "qou_lepton_proton_coupled_drift_hierarchy_certified",
@@ -69,12 +69,12 @@
       "source": "Three-arm Bring-Schwinger implicit differentiation"
     },
     {
-      "name": "hecke_q0_rational_enclosure_certified",
+      "name": "hecke_elasticity_identity_at_q0",
       "computed": "1",
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "F27EpochFreeInvariantsAndCoupledDriftBridge.hecke_elasticity_q0_sharp_bracket"
+      "source": "F27EpochFreeInvariantsAndCoupledDriftBridge.hecke_elasticity_bounds, evaluated at the input q0"
     },
     {
       "name": "epoch_free_flat_lcdm_transition_cubic_and_cpl_crossing_identities",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 244,
+  "durationMs": 18,
   "computation": "f27-epoch-free-invariants-and-coupled-drift",
   "scriptFile": "f27_epoch_free_invariants_and_coupled_drift_probe.py",
-  "scriptHash": "7adc8264aaf6",
-  "scriptCommitSha": "c5ddbf0b116c07309d87ced0c401b3e2ef85c68f",
+  "scriptHash": "5d215805cc46",
+  "scriptCommitSha": "30e3b3e02d8b353c4ac375847e60c29d8f178091",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -98,7 +98,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -376,7 +376,7 @@
       "lean_module": "QOU.Cosmology.F27EpochFreeInvariantsAndCoupledDriftBridge",
       "summary": "Epoch-free coupled-drift lock R_{mu/alpha}^{QOU} = +3.07270396... (same-sign, >9.76x below conventional GUT ~30-40), lepton hierarchy R_tau < R_mu_lep < R_p, 21cm/Rydberg positive sign lock (+7.3302), and JWST Hecke-minus-Rydberg lever arm (+23.2855) are exact parameter-free consequences of QOU's analytical q-elasticities. Cosmic-epoch inputs (T_CMB0, H_0, Om, Ob) and DESI wa < 0 remain honestly external (F27CosmicEpochBoundary / F27EpochFreeAndVaryingQBoundaryPremise)."
     },
-    "elapsed_seconds": "2.495"
+    "elapsed_seconds": "0.217"
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
