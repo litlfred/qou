@@ -599,7 +599,7 @@
   },
   "MathlibExt/CartanCriterion.lean": {
    "field-class": 7,
-   "pr": "Cartan's criterion (bean qou-atsd-t4b; owner card PENDING)",
+   "pr": "Cartan's criterion (bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMUHcmFuYzRH4XighYf1vcGn, Carl 2026-12-26)",
    "reason": "Cartan's criterion is a statement over a field of characteristic zero: it uses eigenvalues over the algebraic closure, Jordan-Chevalley decomposition (perfect field), Engel's theorem and Mathlib's Killing form, radical and IsKilling, all stated over a field. The Q-linear functional argument needs K to be a Q-vector space."
   },
   "MathlibExt/CategoryTheory/Linear/Regular.lean": {
