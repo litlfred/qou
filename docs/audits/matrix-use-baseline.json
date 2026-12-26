@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 22548,
-  "literal": 1791
+  "type": 22339,
+  "literal": 1789
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -1294,10 +1294,6 @@
   "lean/QOU/BraidsAndKnots/NucleonIsospinExclusions.lean": {
    "type": 35,
    "literal": 1
-  },
-  "lean/QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
-   "type": 209,
-   "literal": 2
   },
   "lean/QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
    "type": 24,
