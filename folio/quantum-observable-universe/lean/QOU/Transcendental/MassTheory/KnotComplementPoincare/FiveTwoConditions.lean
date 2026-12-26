@@ -98,6 +98,7 @@ theorem D52_conditions : D52.Conditions := by
     consistent := fun i k => by
       have hr := ftReach_to_zero u₀ _ _ (Reach.step k (ftReach_from_zero u₀ i))
       have := Subgroup.inv_mem _ (Subgroup.subset_closure hr)
-      simpa using this }
+      simp at this
+      exact this }
 
 end QOU.Archimedean.KnotComplementPoincare

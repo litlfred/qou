@@ -311,12 +311,12 @@ theorem exists_isBring (k : Type u) [Field k] :
   have hsp := SplittingField.splits P
   obtain ⟨l, hl⟩ := Quot.exists_rep (P.map (algebraMap (RatFunc k) P.SplittingField)).roots
   have hl5 : l.length = 5 := by
-    have h1 := splits_iff_card_roots.1 ((splits_id_iff_splits _).2 hsp)
+    have h1 := splits_iff_card_roots.1 hsp
     rw [← hl, natDegree_map, hP] at h1
     exact h1
   obtain ⟨r, rfl⟩ := exists_ofFn 5 l hl5
   have hprod : P.map (algebraMap (RatFunc k) P.SplittingField) = ∏ i, (X - C (r i)) := by
-    rw [eq_prod_roots_of_monic_of_splits_id (hPm.map _) ((splits_id_iff_splits _).2 hsp), ← hl]
+    rw [hsp.eq_prod_roots_of_monic (hPm.map _), ← hl]
     change (Multiset.map (fun a => X - C a) (List.ofFn r : Multiset P.SplittingField)).prod = _
     rw [Multiset.map_coe, Multiset.prod_coe, List.map_ofFn, List.prod_ofFn]
     rfl
