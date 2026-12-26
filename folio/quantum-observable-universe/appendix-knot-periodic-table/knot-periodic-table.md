@@ -78,7 +78,7 @@ The orbital shells in the table arise from the eigenvalues of the
 photon-electron transfer matrix $T_{\gamma e}(q)$
 ([shell structure eigenvalues](#prop:shell-structure-eigenvalues)).
 At the :refterm[aether deformation parameter]{#aether-parameter} $q$, the dominant eigenvalue
-$\lambda_+ = 1.1073$ governs shell energy scaling via the
+$\lambda_+ = q$ governs shell energy scaling via the
 Chebyshev recurrence
 $\hat{V}(n+1, q) = (q - q^{-1}) \hat{V}(n, q) + \hat{V}(n-1, q)$,
 giving the geometric ladder $\mathfrak{E}_{\mathrm{bind}} \propto \lambda_+^{-n}$, which is not the Rydberg ladder $1/n^2$.  Sub-shell

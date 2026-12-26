@@ -30,7 +30,7 @@ the Borromean baryon.
    $T_{\gamma e}(q)$
    ([shell structure eigenvalues](#prop:shell-structure-eigenvalues)):
    at the :refterm[aether deformation parameter]{#aether-parameter} $q$, the larger eigenvalue
-   $\lambda_+ \approx 1.1073$ governs shell energy scaling via a
+   $\lambda_+ = q$ governs shell energy scaling via a
    Chebyshev recurrence.
 
 3. **Color coding**: $k_\alpha$ (number of $\alpha$ sub-links
