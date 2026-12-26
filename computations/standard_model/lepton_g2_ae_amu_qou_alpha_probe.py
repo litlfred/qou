@@ -535,8 +535,8 @@ def _verify_dual_flint_mpmath_physics() -> dict[str, Any]:
             _arb_to_mpf(ew_res_arb) + _arb_rad_mpf(ew_res_arb),
         )
 
-        # Verify ALL Lean theorem numerical brackets hold cleanly (pure dimensionless checks!)
-        lean_brackets_ok = (
+        # Evaluation at the input q_0 (no Lean): the Lean statements are symbolic
+        evaluation_brackets_ok = (
             mp.mpf(1159) < mp.mpf(10**6) * a_4l_mp < mp.mpf(1160)
             and mp.mpf("0.998") < elast_mp < mp.mpf("0.999")
             and mp.mpf(194) < mp.mpf(10**11) * a_ew_mu_mp < mp.mpf(196)
@@ -553,7 +553,7 @@ def _verify_dual_flint_mpmath_physics() -> dict[str, Any]:
             "a_inv_mp": a_inv_mp,
             "a_4l_mp": a_4l_mp,
             "elast_mp": elast_mp,
-            "lean_brackets_ok": lean_brackets_ok,
+            "evaluation_brackets_ok": evaluation_brackets_ok,
             "max_dual_rel": max_dual_rel,
             "max_arb_rel_rad": max_arb_rel_rad,
             "max_cardano_res": max_cardano_res,
@@ -708,7 +708,7 @@ def main() -> None:
         )
         wb.add_assertion(
             name="dual_flint_mpmath_115dps_agreement_across_all_22_observables",
-            computed=phys_res["max_dual_rel"] if phys_res["lean_brackets_ok"] else mp.mpf(1),
+            computed=phys_res["max_dual_rel"] if phys_res["evaluation_brackets_ok"] else mp.mpf(1),
             expected=mp.mpf(0),
             tolerance=mp.mpf("1e-95"),
             source=(
@@ -723,7 +723,7 @@ def main() -> None:
             tolerance=mp.mpf("1e-95"),
             source=(
                 "LeptonAnomalousMagneticMomentBridge."
-                "electroweak_amu_1loop_bracket_on_qou_scales"
+                "electroweak_one_loop_two_sided_bound"
             ),
         )
         wb.add_assertion(

@@ -5111,6 +5111,7 @@ import QOU.StandardModel.LambVermaContinuum
 import QOU.StandardModel.LandauLevelsCyclotronDHVAAndAharonovBohmBridge
 import QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65
 import QOU.StandardModel.LeeQuiggThackerUnitarityAndEEWWBridge
+import QOU.StandardModel.LeptonAnomalousMagneticMomentBridge
 import QOU.StandardModel.LeptonFramedGNSAndStrainOrder
 import QOU.StandardModel.LeptonGFactorClass
 import QOU.StandardModel.LeptonGFactorTree
@@ -12957,4 +12958,3 @@ import TwistedFrobeniusHopf.frobenius_relation
 
 
 import QOU.MassTheory.ChargedLeptonTriadKoideAndTauBridge
-import QOU.StandardModel.LeptonAnomalousMagneticMomentBridge

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "python-flint 0.9.0 + mpmath + sympy 1.14.0",
-  "computedAt": "2026-12-26T09:53:50.497342+00:00",
-  "commitSha": "2a88630c04b73d412b9e8ad7bb92a42e899bf306",
+  "computedAt": "2026-12-26T10:30:16.092523+00:00",
+  "commitSha": "7bc0e0508f70ab95feb1cc758c0015513e55bb4a",
   "assertions": [
     {
       "name": "sympy_exact_qed_ew_hvp_and_sweedler_ring_identities",
@@ -26,7 +26,7 @@
       "expected": "0.0",
       "passed": true,
       "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
-      "source": "LeptonAnomalousMagneticMomentBridge.electroweak_amu_1loop_bracket_on_qou_scales"
+      "source": "LeptonAnomalousMagneticMomentBridge.electroweak_one_loop_two_sided_bound"
     },
     {
       "name": "electroweak_1loop_exact_m_l_sq_flavor_ratio_identity",
@@ -46,10 +46,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 61,
+  "durationMs": 16,
   "computation": "lepton-g2-ae-amu-qou-alpha",
   "scriptFile": "lepton_g2_ae_amu_qou_alpha_probe.py",
-  "scriptHash": "14d1b0066f62",
+  "scriptHash": "2649704da899",
   "scriptCommitSha": "2a88630c04b73d412b9e8ad7bb92a42e899bf306",
   "precisionMetadata": {
     "compute_dps": 115,
@@ -58,9 +58,8 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
