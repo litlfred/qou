@@ -25,24 +25,19 @@ namespace QOU.Interactions.WedderburnCatalanBridge
 
 /-- **Certified Lean agreement between `QOU.Interactions.catalan_G`, `8 * catalan_G` (`vol_B3`), and
 `alpha_bind` against the exact Dirichlet series (`qou-zsw6`).** The last bound is relative to the
-electron mass, for every positive value of it. -/
+electron mass, for every positive value of it. Since `catalan_G` and `catalanDirichletSeries` are
+both aliases of `QOU.Transcendental.Volumes.catalanConstant`, every difference here is `0`; the
+bounds are kept as stated for their importers. -/
 theorem wedderburn_catalan_and_alpha_bind_error_bounds {m_e : ℝ} (hme : 0 < m_e) :
     |QOU.Interactions.catalan_G - catalanDirichletSeries| < 9 / 10000 ∧
       |8 * QOU.Interactions.catalan_G - 8 * catalanDirichletSeries| < 8 / 1000 ∧
       |QOU.Interactions.alpha_bind m_e - m_e * (8 * catalanDirichletSeries)| <
         8 / 1000 * m_e := by
-  obtain ⟨hGs_lo, hGs_hi⟩ := catalanDirichletSeries_leibniz_12_13
-  have hG_lo :
-      QOU.Interactions.catalan_G - (102476291858462752 / 111983464450883025 : ℝ) <
-        9 / 10000 := by
-    unfold QOU.Interactions.catalan_G; norm_num
-  have hG_hi :
-      ((102476291858462752 / 111983464450883025 : ℝ) + 1 / 625) -
-        QOU.Interactions.catalan_G < 9 / 10000 := by
-    unfold QOU.Interactions.catalan_G; norm_num
+  -- Both sides are the series `QOU.Transcendental.Volumes.catalanConstant`: the difference is 0.
+  have heq : QOU.Interactions.catalan_G = catalanDirichletSeries := rfl
   have habsG : |QOU.Interactions.catalan_G - catalanDirichletSeries| < 9 / 10000 := by
-    rw [abs_lt]
-    constructor <;> linarith
+    rw [heq, sub_self, abs_zero]
+    norm_num
   refine ⟨habsG, ?_, ?_⟩
   · have h8 : 8 * QOU.Interactions.catalan_G - 8 * catalanDirichletSeries =
         8 * (QOU.Interactions.catalan_G - catalanDirichletSeries) := by ring

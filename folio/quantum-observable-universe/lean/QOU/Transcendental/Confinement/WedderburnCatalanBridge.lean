@@ -10,25 +10,25 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 /-!
-# Certified Leibniz Enclosure for `QOU.Interactions.catalan_G` (`qou-zsw6`)
+# Leibniz enclosures for `QOU.Interactions.catalan_G` (`qou-zsw6`)
 
-Discharges the Lean cross-check obligation of bean `qou-zsw6` (*Cross-check `[oeis-A006752]` at
-`QOU.Interactions.WedderburnMassFormula.catalan_G`*):
+`QOU.Interactions.catalan_G` (`QOU/Confinement/WedderburnMassFormula.lean`) was a 50-digit decimal
+carrier; it is now a definitional alias of the one series definition
+`QOU.Transcendental.Volumes.catalanConstant = ∑' k, (-1)^k / (2k + 1)^2`, and so is
+`catalanDirichletSeries` below. The 50-digit rational
+`r₅₀ = 91596559417721901505460351493238411077414937428167 / 10 ^ 50` is kept only as a rational
+approximation, and the theorems of this chain are proved from the series:
 
-1. Proves the exact 50-digit rational identity for `QOU.Interactions.catalan_G` in
-   `QOU/Confinement/WedderburnMassFormula.lean:80`:
-   `catalan_G = 91596559417721901505460351493238411077414937428167 / 10 ^ 50`
-   (paired with the 100-dps 3-method numerical witness in
-   `computations/probes/catalan_g_wedderburn_crosscheck_probe.py`, which certifies
-   `|G_exact − catalan_G| = 2.134266498… × 10⁻⁵¹ < 5 × 10⁻⁵¹` without any external `.txt` file).
-
-2. Certifies in Lean 4 (`0 sorry`, standard axioms only) via the alternating Dirichlet-beta series
-   `catalanDirichletSeries := ∑' k : ℕ, (-1)^k / (2k + 1)^2` and its 12-term / 13-term Leibniz
-   partial sums `S₁₂ ≤ catalanDirichletSeries ≤ S₁₃` (`S₁₃ − S₁₂ = 1/625 = 0.0016`) that:
-   - `QOU.Interactions.catalan_G` lies strictly inside the certified Leibniz interval `[S₁₂, S₁₃]`;
-   - `|QOU.Interactions.catalan_G − catalanDirichletSeries| < 9 / 10000`;
-   - `|8 * QOU.Interactions.catalan_G − 8 * catalanDirichletSeries| < 8 / 1000` (`vol_B3 = 8 G`);
-   - `|alpha_bind m_e − m_e * (8 * catalanDirichletSeries)| < 8 / 1000 * m_e` for every `m_e > 0`.
+1. `wedderburn_catalan_G_eq_rat50` — `|catalan_G − r₅₀| < 1 / 625`, from the Leibniz bracket
+   `S₁₄ ≤ G ≤ S₁₅` (the name is kept from the decimal era, when `catalan_G = r₅₀` held by
+   definition; the equality is no longer claimed: `r₅₀` is a truncation of `G`, not `G`). The 100-dps cross-check of `r₅₀` against `G`
+   (`computations/probes/catalan_g_wedderburn_crosscheck_probe.py`, `|G − r₅₀| ≈ 2.13 × 10⁻⁵¹`)
+   is numerical evidence only and does not enter the Lean.
+2. `catalanDirichletSeries_leibniz_12_13` — `S₁₂ ≤ catalanDirichletSeries ≤ S₁₃`
+   (`S₁₃ − S₁₂ = 1/625`).
+3. `wedderburn_catalan_G_mem_leibniz_12_13` — `S₁₂ < catalan_G < S₁₃` (strict, via `S₁₄`, `S₁₅`).
+4. `wedderburn_catalan_and_alpha_bind_error_bounds` — the three error bounds against the series,
+   which now hold with difference `0`, because both sides are the same definition.
 
 -- Ref: [oeis-A006752] OEIS Foundation, Decimal expansion of Catalan's constant, https://oeis.org/A006752
 -- Ref: [lewin1981] L. Lewin, Polylogarithms and Associated Functions, North-Holland (1981), §1.7.8.
@@ -43,17 +43,54 @@ open scoped BigOperators
 
 namespace QOU.Interactions.WedderburnCatalanBridge
 
-/-- Exact alternating Dirichlet-beta series representation of Catalan's constant
-`G = β(2) = ∑_{k=0}^∞ (-1)^k / (2k + 1)^2`. -/
+/-- Catalan's constant as the alternating Dirichlet-beta series
+`G = β(2) = ∑_{k=0}^∞ (-1)^k / (2k + 1)^2`: a definitional alias of
+`QOU.Transcendental.Volumes.catalanConstant`. -/
 noncomputable def catalanDirichletSeries : ℝ :=
-  ∑' k : ℕ, ((-1 : ℝ) ^ k) / ((2 * (k : ℝ) + 1) ^ 2)
+  QOU.Transcendental.Volumes.catalanConstant
 
-/-- Exact 50-digit rational representation of `QOU.Interactions.catalan_G`. -/
+set_option maxHeartbeats 800000 in
+/-- The 50-digit rational `r₅₀` approximates `QOU.Interactions.catalan_G` (the series) to within
+`1/625`: `G` lies in the Leibniz bracket `[S₁₄, S₁₅]` and so does `r₅₀`, whose distance to either
+end is below `1/625`. (Name kept from the decimal carrier, when this was an equality by
+definition.) -/
 theorem wedderburn_catalan_G_eq_rat50 :
-    QOU.Interactions.catalan_G =
-      (91596559417721901505460351493238411077414937428167 : ℝ) / 10 ^ 50 := by
-  unfold QOU.Interactions.catalan_G
-  norm_num
-
+    |QOU.Interactions.catalan_G -
+      (91596559417721901505460351493238411077414937428167 : ℝ) / 10 ^ 50| < 1 / 625 := by
+  set f : ℕ → ℝ := fun k => ((2 * (k : ℝ) + 1) ^ 2)⁻¹ with hf_def
+  have hfs : Summable f := by
+    refine Summable.of_nonneg_of_le (fun k => by positivity) (fun k => ?_)
+      QOU.Transcendental.Volumes.summable_inv_succ_sq
+    have hk : (0 : ℝ) ≤ (k : ℝ) := k.cast_nonneg
+    simp only [hf_def]
+    rw [one_div]
+    gcongr
+    nlinarith
+  have hfl := hfs.tendsto_alternating_series_tsum
+  have hGeq : (∑' k : ℕ, (-1 : ℝ) ^ k * f k) = QOU.Interactions.catalan_G := by
+    unfold QOU.Interactions.catalan_G QOU.Transcendental.Volumes.catalanConstant
+    exact tsum_congr (fun k => by simp only [hf_def, div_eq_mul_inv])
+  rw [hGeq] at hfl
+  have hf_anti : Antitone f := by
+    intro a b hab
+    have hab' : (a : ℝ) ≤ (b : ℝ) := Nat.cast_le.mpr hab
+    simp only [hf_def]
+    gcongr
+  have hlow := hf_anti.alternating_series_le_tendsto hfl 7
+  have hup := hf_anti.tendsto_le_alternating_series hfl 7
+  have h14 : (91596559417721901505460351493238411077414937428167 : ℝ) / 10 ^ 50 - 1 / 625 <
+      ∑ i ∈ Finset.range (2 * 7), (-1 : ℝ) ^ i * f i := by
+    norm_num [hf_def, Finset.sum_range_succ]
+  have h15 : ∑ i ∈ Finset.range (2 * 7 + 1), (-1 : ℝ) ^ i * f i <
+      (91596559417721901505460351493238411077414937428167 : ℝ) / 10 ^ 50 + 1 / 625 := by
+    norm_num [hf_def, Finset.sum_range_succ]
+  -- `linarith` treats the two partial sums as opaque atoms that it does not unify, so chain
+  -- them by transitivity first.
+  have hlo := lt_of_lt_of_le h14 hlow
+  have hhi := lt_of_le_of_lt hup h15
+  rw [abs_lt]
+  constructor
+  · linarith
+  · linarith
 
 end QOU.Interactions.WedderburnCatalanBridge

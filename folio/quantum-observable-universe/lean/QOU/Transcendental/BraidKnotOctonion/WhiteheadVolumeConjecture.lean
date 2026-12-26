@@ -58,6 +58,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements.SummableInvSuccSq
 
 namespace QOU.Knot.WhiteheadVC
 
@@ -65,8 +66,10 @@ namespace QOU.Knot.WhiteheadVC
 
 open Real Finset
 
-/-- Catalan's constant `G = Σ (-1)ⁿ/(2n+1)²`.  `Vol(Whitehead) = 4G`. -/
-noncomputable def catalanG : ℝ := ∑' n : ℕ, (-1 : ℝ) ^ n / (2 * n + 1) ^ 2
+/-- Catalan's constant `G = Σ (-1)ⁿ/(2n+1)²`.  `Vol(Whitehead) = 4G`.
+    A definitional alias of the one series definition
+    `QOU.Transcendental.Volumes.catalanConstant`. -/
+noncomputable def catalanG : ℝ := QOU.Transcendental.Volumes.catalanConstant
 
 /-- van der Veen's positive-sum kernel for the Whitehead colored Jones
     (arXiv:math/0611181, Lemma 1):
