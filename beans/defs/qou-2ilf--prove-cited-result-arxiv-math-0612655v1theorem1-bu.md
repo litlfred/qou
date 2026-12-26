@@ -44,3 +44,5 @@ First piece: the algebra of 3-symmetric spaces. For a Lie algebra over a commuta
 2026-12-24: PRs #18575 and #18584 merged. Third piece in PR #18638: MathlibExt/ThreeSymmetricUnique.lean, the metric is unique up to scale once it is diagonal on the three parts (flag algebra). Left there: Schur for the torus, and uniqueness of J.
 
 2026-12-24: PR #18638 merged. Fourth piece in PR #18801: MathlibExt/ThreeSymmetricComplex.lean, uniqueness of metric and J together for the flag algebra, among the structures that are cᵢ g and ±K on the three parts. Left there: Schur for the torus. Next: matrix examples, G₂/SU(3), Lemma 5.1, manifolds.
+
+2026-12-26: PR #18801 merged (2026-12-24 13:04Z). Four Lie algebra pieces are on main. Card posted to litlfred on how far to take the rest.
