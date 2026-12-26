@@ -7,7 +7,12 @@ export default prose({
     {
       kind: "note",
       date: "2026-12-26",
-      body: "Lean anchors: QOU.StandardModel.ProtonDecayAndSeesawScaleBridge, QOU.StandardModel.F18UVDimensionSixMicroscopicMatchingBridge, and QOU.StandardModel.F9RareFCNCGoldenModesAndGrossmanNirBridge. Witnesses: computations/standard_model/proton-decay-and-seesaw-scale-bridge.witness.json, proton-lifetime-derived-couplings.witness.json, f18-uv-d6-microscopic-matching.witness.json, and f9-rare-fcnc-golden-modes-and-grossman-nir.witness.json.",
+      body: "Lean anchors: QOU.StandardModel.ProtonDecayAndSeesawScaleBridge, QOU.StandardModel.F18UVDimensionSixMicroscopicMatchingBridge, and QOU.StandardModel.F9RareFCNCGoldenModesAndGrossmanNirBridge. Witnesses: computations/standard_model/proton-decay-and-seesaw-scale-bridge.witness.json, proton-lifetime-derived-couplings.witness.json, proton-lifetime-unification-scales.witness.json, f18-uv-d6-microscopic-matching.witness.json, and f9-rare-fcnc-golden-modes-and-grossman-nir.witness.json.",
+    },
+    {
+      kind: "note",
+      date: "2026-12-26",
+      body: "Two-loop running added to the lifetime table, and the statuses changed to match. Owner card 2026-12-26 22:48Z \"Yes, and fix the falsifiers chapter\". Audit docs/audits/2026-12-26-proton-decay-unification-scales.md.",
     },
   ],
 });

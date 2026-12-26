@@ -66,10 +66,10 @@ The doublet without (15,2,2) does not reach either value of 1/alpha_U in chain C
 
 The loop order matters more than any input: going from one to two loops shortens the lifetime by a factor of about 6 to 100.
 
-## Two points for the falsifiers chapter (not edited here)
-- Its table is one-loop. It calls the triplet (1,1,0,1) "Allowed", while the F6 row of the named-choices table calls the same cell excluded at two loops. This run agrees with
-  F6: 0.10 to 0.60 at two loops.
-- It says the SU(5) normalisation leaves the triplet (2,1,0,1) open. By the (3,2,2) argument above, that normalisation does not apply to a chain with a left-right stage.
+## Two points corrected in the falsifiers chapter (owner card 2026-12-26 22:48Z)
+- Its table ran the couplings at one loop and called the triplet (1,1,0,1) "Allowed", while the F6 row of the named-choices table excludes the same cell at two loops. This run
+  agrees with F6: 0.10 to 0.60 at two loops. The table now shows two-loop running as well.
+- It said the SU(5) normalisation leaves the triplet (2,1,0,1) open. By the (3,2,2) argument above, that normalisation does not apply to a chain with a left-right stage.
 
 ## Not covered
 Coloured scalar exchange from the breaking multiplets, heavy-state thresholds (which can move M_U, and tau with its fourth power), flavour rotations, three loops, other
