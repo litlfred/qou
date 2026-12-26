@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T16:20:30.324156+00:00",
-  "commitSha": "0703fca1195ef971cc53d187ec23ad3f84ce41aa",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T10:44:40.286540+00:00",
+  "commitSha": "655cb2d23b5a1319407352d145bbf55634473f65",
   "assertions": [
     {
       "name": "sympy_16_exact_stage_t2_strong_field_identities_zero_defect",
@@ -37,14 +37,6 @@
       "source": "Exact dual-number Leaver (1985) 650-term continued fraction root for Schwarzschild s=-2, l=2, n=0"
     },
     {
-      "name": "a4star_uv_horizon_and_echo_separation_mathematical_hierarchy",
-      "computed": "1",
-      "expected": "1",
-      "passed": true,
-      "tolerance": "0",
-      "source": "Theorems 3 & 4: A4* UV shifts <1e-40 (30 M_sun) & <1e-56 (M87*); echo delay >16 (nuc) & >32 (Planck) damping times"
-    },
-    {
       "name": "dual_engine_flint_vs_mpmath_agreement_below_1e_105",
       "computed": "6.53056046661e-114",
       "expected": "0",
@@ -54,10 +46,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 235,
+  "durationMs": 15,
   "computation": "n28-strong-field-shadow-qnm-and-echo",
   "scriptFile": "n28_strong_field_shadow_qnm_and_echo_probe.py",
-  "scriptHash": "d527eb282778",
+  "scriptHash": "c2474051ffe1",
   "scriptCommitSha": "0703fca1195ef971cc53d187ec23ad3f84ce41aa",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -68,9 +60,8 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -81,7 +72,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/n28_strong_field_shadow_qnm_and_echo_probe.py"
   },
-  "description": "115/85-dps dual FLINT/mpmath + exact 16/16 SymPy certification of Active Root N28 + N64 Part 3: G_N-free strong-field Schwarzschild/Kerr shadow diameters, exact dual-number Leaver l=2 n=0 QNM vs eikonal spectrum, bare-K_V oblateness vs SO(3) central-metric soldering, A4* UV horizon shifts, and discrete-horizon echo separation (>16 to >39 ringdown damping times).",
+  "description": "115/85-dps dual FLINT/mpmath + exact 16/16 SymPy certification of Active Root N28 + N64 Part 3: G_N-free strong-field Schwarzschild/Kerr shadow diameters, exact dual-number Leaver l=2 n=0 QNM vs eikonal spectrum. Evaluations with no Lean and no gate: K_V oblateness at q0, A4* UV horizon shifts and discrete-horizon echo delays for named black holes (external masses).",
   "parameters": {
     "flint_dps": "115",
     "mpmath_dps": "115",
@@ -178,12 +169,11 @@
         "centroid_shift_over_M": "2.500000000000000000000000000000000000000000000000000000000000000000000000000000000000"
       }
     },
-    "part_b_bare_kv_oblateness_vs_so3_soldering_and_a4star_uv": {
+    "evaluation_at_q0_kv_oblateness_and_a4star_uv": {
       "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
       "H0_eq_h0_sq": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
       "bare_kv_double_pivotal_oblateness": "0.01086750084581361750457354316095883904792670761116249769129576118460237111565823727553",
       "bare_kv_directional_oblateness_q0_minus_1": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
-      "so3_soldered_l2_quadrupole_oblateness": "0",
       "pure_qou_n47_nuclear_spacing_a_nuc_m": "7.069084655395118757898848729247307929153782512328794788857551474291526773667481663253e-16",
       "a4star_uv_drph_nuclear_30_msun": "6.896688880731943586539313454162345434582343615608781693956949144903658815441544930063e-42",
       "a4star_uv_drph_nuclear_sgra": "3.356985187793194118200239980509135036342004147862326875846552396367431453713388272820e-52",
@@ -191,7 +181,7 @@
       "a4star_uv_drph_planck_30_msun": "3.605238768091721482282682763603129599138180259245204917856320534360102270092770553079e-81",
       "a4star_uv_drph_planck_m87": "7.679985261049849211628287902296331415737543316476918197530878135093406898704600642140e-98"
     },
-    "part_b_discrete_horizon_echo_delays": {
+    "evaluation_external_masses_horizon_echo_delays": {
       "delta_t_echo_over_M_nuclear_30_msun": "185.1099801927189456117487268903280255802662559337196417320962574658252575026183093611",
       "delta_t_echo_over_M_nuclear_sgra": "232.6016782894323397270469588526730843201043838189092397234823705406194187482291075779",
       "delta_t_echo_over_M_nuclear_m87": "261.8854141005172989527748276347911833050807185987858198256432659666923420376008644114",
@@ -210,9 +200,9 @@
       "mpmath_leaver_M_omega_I_220_abs": "0.08896231568893569828046092718452256844488324448106689964365994937711178606085242088577",
       "mpmath_kerr_07_d_sh": "10.04710620565419067531112918023465689777035820691735480799966351445490859374180355298",
       "mpmath_echo_nuc_30_over_M": "185.1099801927189456117487268903280255802662559337196417320962574658252575026183093611",
-      "n28_status": "HONESTLY_OPEN_STRONG_FIELD_HORIZON_SOLDERING_ISOLATED",
-      "f26_status": "HONESTLY_OPEN_ZERO_G_N_INPUTS_USED",
-      "runtime_seconds": "5.626"
+      "n28_status": "OPEN",
+      "f26_status": "OPEN",
+      "runtime_seconds": "0.896"
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",

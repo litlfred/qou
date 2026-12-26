@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# polynomial_q_not_applicable: 115-dps python-flint arb/acb + 115-dps mpmath + exact SymPy certification of Active Root N28 + N64 Part 3: G_N-free strong-field Schwarzschild/Kerr shadow, exact Leaver l=2 n=0 QNM vs eikonal spectrum, bare-K_V oblateness vs SO(3) soldering, A4* UV horizon shift, and discrete-horizon echo bounds.
+# polynomial_q_not_applicable: 115-dps python-flint arb/acb + 115-dps mpmath + exact SymPy certification of Active Root N28 + N64 Part 3: G_N-free strong-field Schwarzschild/Kerr shadow, exact Leaver l=2 n=0 QNM vs eikonal spectrum; evaluations of the K_V oblateness, A4* UV horizon shift and horizon echo delays.
 """
 n28_strong_field_shadow_qnm_and_echo_probe.py — 115/85-dps dual-engine witness producer
 backing Stage-T2 Lean module `QOU/StandardModel/N28StrongFieldShadowQnmAndEchoBridge.lean`.
@@ -18,14 +18,14 @@ using purely dimensionless `G_N`-free geometrized ratios (`c = G = 1`, zero `F26
      exact 3-term recurrence at 115 dps in BOTH `flint.acb` and `mpmath.mpc` (zero external tables!),
      comparing transparently against eikonal `5/(6 sqrt(3)) - i/(6 sqrt(3))` (`22.33%` Re / `7.55%` Im
      honest eikonal-to-Leaver correction).
-3. **Bare-`K_V` Oblate Shadow Shift vs `SO(3)` Soldering & `N64` `A_4*` UV Horizon Shift:**
-   - Quantifies bare unscreened `K_V` oblate shadow distortion (`1.087%` double-pivotal, `11.00%`
-     directional at `q_0`) vs zero `l = 2` quadrupole after `C_3 subset SO(3)` soldering, plus exact
-     `A_4*` UV horizon/QNM shifts `< 10^-40` (stellar `30 M_sun`) and `< 10^-56` (M87*).
-4. **Discrete-Lattice Horizon-Echo Delay `Delta t_echo / M = 4 ln(r_s / a_UV)`:**
-   - Evaluates exact echo delays and separation in ringdown damping times (`16.5` to `39.4` damping
-     times) across `30 M_sun`, Sgr A*, and M87* for both pure-QOU `N47` nuclear spacing `a_nuc` and
-     comparison-boundary CODATA 2022 Planck length `ell_Pl`.
+3. **Evaluation at the input q0 (no Lean):** the oblateness of the unaveraged `K_V` shadow
+   (`1.087%` double-pivotal, `11.00%` directional) and the `A_4*` UV shift of the horizon. The Lean
+   module proves the sign and the bounds for every `q > 1`. That averaging the frame removes the
+   oblateness is not proved.
+4. **Evaluation for named black holes (no Lean):** the echo delay `4 ln(r_s / a_UV)` for `30 M_sun`,
+   Sgr A* and M87*. The masses, the pion mass and the Planck length are external inputs. The Lean
+   module proves only the general criterion: the delay exceeds `N` eikonal damping times exactly
+   when `27 N^2 < 4 L^2`.
 
 Strict anti-fit, zero-measurement-gate & honesty contract:
   - `fitted_parameters = 0`, `selected = "none"`, `fake_retirements = 0`, `measurement_gates = 0`.
@@ -513,8 +513,8 @@ def main() -> None:
     wb.set_description(
         "115/85-dps dual FLINT/mpmath + exact 16/16 SymPy certification of Active Root N28 + N64 Part 3: "
         "G_N-free strong-field Schwarzschild/Kerr shadow diameters, exact dual-number Leaver l=2 n=0 "
-        "QNM vs eikonal spectrum, bare-K_V oblateness vs SO(3) central-metric soldering, A4* UV "
-        "horizon shifts, and discrete-horizon echo separation (>16 to >39 ringdown damping times)."
+        "QNM vs eikonal spectrum. Evaluations with no Lean and no gate: K_V oblateness at q0, A4* UV "
+        "horizon shifts and discrete-horizon echo delays for named black holes (external masses)."
     )
     wb.add_parameter("flint_dps", str(FLINT_DPS))
     wb.add_parameter("mpmath_dps", str(WORK_DPS))
@@ -558,20 +558,7 @@ def main() -> None:
         tolerance="1e-95",
         source="Exact dual-number Leaver (1985) 650-term continued fraction root for Schwarzschild s=-2, l=2, n=0",
     )
-    wb.add_assertion(
-        name="a4star_uv_horizon_and_echo_separation_mathematical_hierarchy",
-        computed="1"
-        if bool(
-            fl["drph_nuc_30"] < flint.arb("1e-40")
-            and fl["drph_nuc_m87"] < flint.arb("1e-56")
-            and fl["echo_nuc_30_over_tau"] > flint.arb(16)
-            and fl["echo_pl_30_over_tau"] > flint.arb(32)
-        )
-        else "0",
-        expected="1",
-        tolerance="0",
-        source="Theorems 3 & 4: A4* UV shifts <1e-40 (30 M_sun) & <1e-56 (M87*); echo delay >16 (nuc) & >32 (Planck) damping times",
-    )
+    # The UV shifts and echo delays depend on external masses, so they are data and gate nothing.
     wb.add_assertion(
         name="dual_engine_flint_vs_mpmath_agreement_below_1e_105",
         computed=_fmt_arb(max_rel_diff, 12),
@@ -615,13 +602,12 @@ def main() -> None:
         },
     )
     wb.add_data(
-        "part_b_bare_kv_oblateness_vs_so3_soldering_and_a4star_uv",
+        "evaluation_at_q0_kv_oblateness_and_a4star_uv",
         {
             "q0": _fmt_arb(fl["q0"]),
             "H0_eq_h0_sq": _fmt_arb(fl["H0"]),
             "bare_kv_double_pivotal_oblateness": _fmt_arb(fl["eps_k2_oblate"]),
             "bare_kv_directional_oblateness_q0_minus_1": _fmt_arb(fl["eps_dir_oblate"]),
-            "so3_soldered_l2_quadrupole_oblateness": "0",
             "pure_qou_n47_nuclear_spacing_a_nuc_m": _fmt_arb(fl["a_nuc_m"]),
             "a4star_uv_drph_nuclear_30_msun": _fmt_arb(fl["drph_nuc_30"]),
             "a4star_uv_drph_nuclear_sgra": _fmt_arb(fl["drph_nuc_sgra"]),
@@ -631,7 +617,7 @@ def main() -> None:
         },
     )
     wb.add_data(
-        "part_b_discrete_horizon_echo_delays",
+        "evaluation_external_masses_horizon_echo_delays",
         {
             "delta_t_echo_over_M_nuclear_30_msun": _fmt_arb(fl["echo_nuc_30_over_M"]),
             "delta_t_echo_over_M_nuclear_sgra": _fmt_arb(fl["echo_nuc_sgra_over_M"]),
@@ -654,8 +640,8 @@ def main() -> None:
             "mpmath_leaver_M_omega_I_220_abs": _fmt_mp(mm["omI_leav_220"]),
             "mpmath_kerr_07_d_sh": _fmt_mp(mm["d_sh_kerr_07"]),
             "mpmath_echo_nuc_30_over_M": _fmt_mp(mm["echo_nuc_30_over_M"]),
-            "n28_status": "HONESTLY_OPEN_STRONG_FIELD_HORIZON_SOLDERING_ISOLATED",
-            "f26_status": "HONESTLY_OPEN_ZERO_G_N_INPUTS_USED",
+            "n28_status": "OPEN",
+            "f26_status": "OPEN",
             "runtime_seconds": f"{time.perf_counter() - t0:.3f}",
         },
     )
