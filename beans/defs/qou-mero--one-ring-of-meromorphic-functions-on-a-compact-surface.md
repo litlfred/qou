@@ -2,14 +2,14 @@
 # qou-mero
 $schema: bean/1.0.0
 title: 'One ring of meromorphic functions on a compact Riemann surface: rebuild RiemannSurfaceField on CompactSurface.Mero'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - strangler
     - simplify
 created_at: 2026-12-24T07:46:00Z
-updated_at: 2026-12-24T07:46:00Z
+updated_at: 2026-12-26T16:55:00Z
 parent: qou-5vkl
 ---
 
@@ -26,3 +26,5 @@ Held by "Prove cited information and knot results in Lean" (lane R5-N7), session
 - [ ] One definition is used by both groups of theorems.
 - [ ] The statements that lose the hypothesis of an embedding say so.
 - [ ] Merged.
+
+2026-12-26: both definitions are on main. In progress: `exists_mero_equiv` (the two fields are isomorphic, with the same orders), `exists_functionField_and_points` and `exists_biholo_equiv` for every compact Riemann surface, and `riemann_hurwitz_quotient` for every compact Riemann surface and every finite group.
