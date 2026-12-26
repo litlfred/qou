@@ -5,6 +5,7 @@ export default conjecture({
   renamedFrom: ["prop:q-plancherel-asymptotic-skeleton"],
   title:
     "Asymptotic skeleton of the q-Plancherel measure $\\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space",
+  tracking: ["qou-qpl2"],
   cites: [
     "vershik-kerov1977",
     "biane1998",
