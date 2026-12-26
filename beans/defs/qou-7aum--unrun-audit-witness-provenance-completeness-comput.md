@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-23T06:00:37Z
+updated_at: 2026-12-26T01:15:00Z
 parent: qou-trd0
 ---
 
@@ -149,3 +149,6 @@ Parts are in /mnt/project-files/milestone-drain-2026-12-22/sodium-parts/. To fin
 
 ## 2026-12-23 — codata-masses witness is out of date on main
 computations/codata-masses.witness.json still stores the neutron mass 939.56542179 (AME-derived); its producer on main gives 939.56542194 (CODATA 2022) since a3db1b01f2 (#17730). Found while merging main into #17641, which carries the same old value. Prepared merges for the 14 conflicting Antigravity PRs are in /mnt/project-files/milestone-drain-2026-12-22/antigravity-merges/ (prep.bundle, branches prep/<PR>).
+
+## 2026-12-26 batches 8 and 9 merged
+PR #16039 (batch 8) and PR #16043 (batch 9, baseline 81 -> 69) merged 2026-12-21. Open leftovers unchanged: xbot-lnatural (rounding noise at dps 25, needs dps 50 and the relaxation probe) and ground-state-ordering-argmin-sweep (import-cone drift, owning thread to decide).
