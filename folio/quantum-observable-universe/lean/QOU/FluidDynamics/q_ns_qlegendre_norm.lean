@@ -417,15 +417,14 @@ theorem alg_step (P z : K) (h1 : P - 1 ≠ 0) (h2 : P ^ 2 - 1 ≠ 0)
     show P ^ 2 * (z * P) ^ 2 - 1 = P ^ 4 * z ^ 2 - 1 by ring,
     show P ^ 2 * (z * P * P) ^ 2 - 1 = P ^ 6 * z ^ 2 - 1 by ring,
     show P * (z * P) ^ 2 - 1 = P ^ 3 * z ^ 2 - 1 by ring]
-  generalize hd3 : P ^ 3 * z ^ 2 - 1 = d3 at *
-  generalize hd4 : P ^ 4 * z ^ 2 - 1 = d4 at *
-  generalize hd5 : P ^ 5 * z ^ 2 - 1 = d5 at *
-  generalize hd6 : P ^ 6 * z ^ 2 - 1 = d6 at *
-  generalize he2 : P ^ 2 - 1 = e2 at *
-  generalize he1 : P - 1 = e1 at *
-  field_simp
-  subst hd3 hd4 hd5 hd6 he2 he1
-  ring
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  have e0 : (P - 1) * (P - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
+  have e1 : (P^4*z^2 - 1) * (P ^ 4 * z ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
+  have e2 : (P^2 - 1) * (P ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
+  have e3 : (P^3*z^2 - 1) * (P ^ 3 * z ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
+  have e4 : (P^6*z^2 - 1) * (P ^ 6 * z ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
+  have e5 : (P^5*z^2 - 1) * (P ^ 5 * z ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
+  linear_combination (P^3*(P ^ 4 * z ^ 2 - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹*(P ^ 5 * z ^ 2 - 1)⁻¹*z*(P - 1)*(P + 1)*(P^2*z - 1)^3*(P^3*z - 1)*(2*P^8*(P - 1)⁻¹*z^4 + P^6*z^3 - 2*P^5*(P - 1)⁻¹*z^2 - P^4*z^2 - 2*P^3*(P - 1)⁻¹*z^2 + P^3*z^2 - P*z + 2*(P - 1)⁻¹)) * e0 + (-P*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹*(P ^ 5 * z ^ 2 - 1)⁻¹*(P^2*z - 1)^2*(P^3*z - 1)*(P^13*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^5 - P^11*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^5 - P^10*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 - P^10*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 - 2*P^10*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 + P^9*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^8*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 + 2*P^8*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 + P^8*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^7*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^7*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 - P^7*z^3 + P^6*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 - P^6*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^6*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 + P^5*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z + P^5*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^4*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - 2*P^4*(P ^ 4 * z ^ 2 - 1)⁻¹*z + P^4*z^2 + P^4*z - P^3*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^3*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z - P^3*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^2*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹ + 2*P^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z - P + (P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹)) * e1 + (P*(P ^ 4 * z ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹*(P ^ 5 * z ^ 2 - 1)⁻¹*(P^2*z - 1)^2*(P^3*z - 1)*(P^15*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^7 - 2*P^13*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^6 + P^12*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^6 - P^12*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^5 + P^11*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^5 - P^11*(P - 1)⁻¹^2*z^5 - 3*P^10*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^5 + 2*P^10*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 + P^10*(P ^ 4 * z ^ 2 - 1)⁻¹*z^5 - P^9*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 + 3*P^8*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 - P^8*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^8*(P - 1)⁻¹^2*z^4 + P^8*(P - 1)⁻¹^2*z^3 - 2*P^8*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 - P^7*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 + 3*P^7*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^7*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 - P^6*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^6*(P - 1)⁻¹^2*z^3 + P^6*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + 2*P^5*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 - 3*P^5*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^5*(P - 1)⁻¹^2*z^2 - 2*P^5*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^4*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^3*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 + P^3*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z - P^3*(P - 1)⁻¹^2*z^2 - P^3*(P - 1)⁻¹^2*z + P^3*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - 2*P^2*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z + (P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹ + (P - 1)⁻¹^2)) * e2 + (P*(P - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹*(P ^ 5 * z ^ 2 - 1)⁻¹*(P^2*z - 1)^2*(P^3*z - 1)*(P^12*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^5 - 2*P^10*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^4 + P^9*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^4 + P^8*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^3 - P^8*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 - 3*P^7*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^3 + 3*P^5*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^2 + P^5*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^4*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^2 + P^4*(P ^ 2 - 1)⁻¹*z - P^3*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z + P^3*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z + 2*P^2*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z - P*(P ^ 2 - 1)⁻¹ - (P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2 - (P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹)) * e3 + (P*(P ^ 4 * z ^ 2 - 1)⁻¹*(P ^ 5 * z ^ 2 - 1)⁻¹*(P^2*z - 1)^2*(P^9*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 - P^8*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^4 - 2*P^7*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + 2*P^7*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^3 + P^7*(P ^ 4 * z ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^4 - P^6*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^2 + P^5*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - 2*P^5*(P ^ 4 * z ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^3 - P^4*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 + P^3*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^2 + P^3*(P ^ 4 * z ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^2 + 2*P^2*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z - 2*P^2*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z + P*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹ - (P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹)) * e4 + (-P*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*(P^2*z - 1)^2*(P^6*(P - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹*z^2 - P^4*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - 2*P^3*(P - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹*z + P^3*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^2 + 2*P^2*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z - 2*P^2*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z + P*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹ - (P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹ + (P - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹)) * e5
 
 omit hp in
 theorem alg_zero (P : K) (h1 : P - 1 ≠ 0) (h2 : P ^ 2 - 1 ≠ 0) (h3 : P ^ 3 - 1 ≠ 0)
@@ -434,13 +433,12 @@ theorem alg_zero (P : K) (h1 : P - 1 ≠ 0) (h2 : P ^ 2 - 1 ≠ 0) (h3 : P ^ 3 -
   unfold ex dx nf
   simp only [one_pow, mul_one]
   rw [show P ^ 2 * P ^ 2 - 1 = P ^ 4 - 1 by ring]
-  generalize hd3 : P ^ 3 - 1 = d3 at *
-  generalize hd4 : P ^ 4 - 1 = d4 at *
-  generalize he2 : P ^ 2 - 1 = e2 at *
-  generalize he1 : P - 1 = e1 at *
-  field_simp
-  subst hd3 hd4 he2 he1
-  ring
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  have e0 : (P - 1) * (P - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
+  have e1 : (P^4 - 1) * (P ^ 4 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
+  have e2 : (P^2 - 1) * (P ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
+  have e3 : (P^3 - 1) * (P ^ 3 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
+  linear_combination (2*P^2*(P - 1)⁻¹*(P ^ 4 - 1)⁻¹*(P ^ 2 - 1)⁻¹^2*(P ^ 3 - 1)⁻¹*(P - 1)^5*(P + 1)*(P^2 + P + 1)) * e0 + (P*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹^2*(P ^ 3 - 1)⁻¹*(P - 1)^4*(P^3*(P - 1)⁻¹ + P - (P - 1)⁻¹)) * e1 + (-P*(P - 1)⁻¹*(P ^ 4 - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 - 1)⁻¹*(P - 1)^4*(P + 1)^2*(P^3*(P - 1)⁻¹ - P - (P - 1)⁻¹)) * e2 + (-P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P - 1)^4*(P^2*(P ^ 4 - 1)⁻¹ + 2*P*(P ^ 4 - 1)⁻¹ + (P ^ 4 - 1)⁻¹ - (P ^ 2 - 1)⁻¹)) * e3
 
 /-! ## The norm -/
 
@@ -491,7 +489,10 @@ theorem haarState_jacobiPoly_sq_eq (n : ℕ) :
   have hc := coeff_jacobiPoly_ne_zero q hp n
   rw [← H_eq_prod q hp, H, mp, map_smul, smul_mul_assoc, mul_smul_comm, map_smul, map_smul,
     smul_eq_mul, smul_eq_mul]
-  field_simp
+  have e := mul_inv_cancel₀ hc
+  generalize (jacobiPoly q n).coeff n = c at e ⊢
+  generalize haarState q (ev q (jacobiPoly q n) * ev q (jacobiPoly q n)) = h
+  linear_combination (-h * (c * c⁻¹ + 1)) * e
 
 /-! ## The raising coupling, normalised -/
 
@@ -513,7 +514,14 @@ theorem coupling_raise_sq (s : ℕ) :
     rw [haarState_jacobiPoly_sq_eq q hp, H_eq_prod q hp]
   have h2 : H q (s + 2) = nf PP (PP ^ (s + 1)) * H q (s + 1) := step_factor q hp (s + 1)
   rw [coupling_raise q hp, hn (s + 2), hn (s + 1), h2]
-  field_simp
+  have e := mul_inv_cancel₀ c2
+  simp only [div_eq_mul_inv]
+  generalize (jacobiPoly q (s + 2)).coeff (s + 2) = b at e ⊢
+  generalize (jacobiPoly q (s + 1)).coeff (s + 1) = a
+  generalize kap q s * (Units.val (q⁻¹)) = k
+  generalize nf ((q : K) * q) (((q : K) * q) ^ (s + 1)) = N
+  generalize H q (s + 1) = h
+  linear_combination (k ^ 2 * a ^ 2 * b ^ 2 * N ^ 2 * h ^ 2 * (b * b⁻¹ + 1)) * e
 
 /-! ## Positivity over an ordered field
 

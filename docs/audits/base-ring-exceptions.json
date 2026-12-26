@@ -1473,7 +1473,6 @@
   },
   "QOU/FluidDynamics/q_ns_qlegendre_norm.lean": {
    "field-class": 1,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (37 errors; first: failed to synthesize IsDomain K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
