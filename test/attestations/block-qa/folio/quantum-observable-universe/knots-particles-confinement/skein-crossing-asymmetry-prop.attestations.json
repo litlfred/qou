@@ -235,6 +235,22 @@
           "id": "agent:independent-review-ae73965b",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4ae707c1cd58",
+          "ts": "fd5214599ebd",
+          "lean": "532c67a6201c",
+          "lean_statement": "09fa2b8c3ff8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "310abfe7d2c38c58e16c91ba765286f3f092a848",
+        "evidence": "Re-reviewed 2026-12-26 after the (H) restatement: an independent review agent checked the statement and proof against skein_crossing_asymmetry / skein_crossing_asymmetry_ratio; neither theorem depends on the skein convention. Review flagged the weight attribution (relation coefficients vs symmetric-channel eigenvalues); fixed before this verdict."
       }
     ],
     "proof-rater-strategy-clarity": [
