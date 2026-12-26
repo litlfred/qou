@@ -207,6 +207,8 @@ export default chapter({
         "brings-realisations",
         "brings-is-qou-verification",
         "brings-qou-4tuple",
+        "brings-contact-manifold-not-s3",
+        "brings-contact-manifold-not-s3-proof",
         "brings-qou-axiom-map",
         "four-colourability",
         "four-colour-theorem",

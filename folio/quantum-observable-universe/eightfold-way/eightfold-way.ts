@@ -102,6 +102,9 @@ export default chapter({
         "knot-holonomy-self-dual-routes",
         "knot-holonomy-self-dual-routes-proof",
         "knot-holonomy-ambient-involution-scope",
+        "mirror-swap-compatibility",
+        "duality-intertwiner-hermitian",
+        "duality-intertwiner-hermitian-proof",
       ],
     }),
 
