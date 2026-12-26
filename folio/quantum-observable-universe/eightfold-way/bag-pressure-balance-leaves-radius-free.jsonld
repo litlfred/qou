@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bag-pressure-balance-leaves-radius-free",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bag-pressure-balance-leaves-radius-free",
+  "kind": "proposition",
+  "title": "The pressure balance of a bag leaves its radius free",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bag-pressure-balance-leaves-radius-free"
+  ],
+  "cites": [
+    "references/chodos-jaffe-johnson-thorn-weisskopf1974",
+    "references/degrand-jaffe-johnson-kiskis1975",
+    "references/bernotas-simonis2012"
+  ],
+  "tags": [
+    "eightfold-way",
+    "bag-model",
+    "charge-radius",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BagRadiusUndetermined.bag_radius_not_function",
+  "text": "bag-pressure-balance-leaves-radius-free.md",
+  "provenance": "authored"
+}

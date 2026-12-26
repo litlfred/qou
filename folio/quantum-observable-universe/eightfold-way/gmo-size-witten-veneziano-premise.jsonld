@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-gmo-size-witten-veneziano-premise",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:gmo-size-witten-veneziano-premise",
+  "kind": "conjecture",
+  "title": "The nonet singlet amplitude is fixed by the pure-glue topological susceptibility",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-meson-mass-splitting"
+  ],
+  "tags": [
+    "gell-mann-okubo",
+    "eta-prime",
+    "u1a",
+    "topological-susceptibility",
+    "named-premise"
+  ],
+  "leanRef": "qou:QOU.StandardModel.GmoNonet.WittenVenezianoSingletPremise",
+  "text": "gmo-size-witten-veneziano-premise.md",
+  "provenance": "authored"
+}
