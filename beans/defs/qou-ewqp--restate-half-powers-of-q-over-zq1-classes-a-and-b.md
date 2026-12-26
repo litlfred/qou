@@ -2,14 +2,14 @@
 # qou-ewqp
 $schema: bean/1.0.0
 title: 'Restate half-powers of q over Z[q^±1]: classes (a) and (b) of the 2026-12-11 survey'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - strangler
     - half-power
 created_at: 2026-12-11T21:44:32Z
-updated_at: 2026-12-15T00:39:32Z
+updated_at: 2026-12-26T11:50:00Z
 parent: qou-dk7p
 ---
 
