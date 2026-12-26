@@ -923,24 +923,21 @@
    "field-class": 4
   },
   "QOU/Confinement/ConventionDLineWeights.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Confinement/DecayGammaGammaFourStrand.lean": {
    "field-class": 4,
-   "field-tactic": 3
+   "field-tactic": 1
   },
   "QOU/Confinement/DeltaSIsWeakVertexSum.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Confinement/FlavourDoubletFourStrands.lean": {
    "field-class": 1,
    "field-tactic": 1
   },
   "QOU/Confinement/FlavourDoubletOnLeftLine.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/Confinement/FlavourRoundTrip.lean": {
    "field-class": 1
@@ -952,12 +949,6 @@
   "QOU/Confinement/GammaGammaFourStrandMixedTrace.lean": {
    "field-class": 1,
    "field-tactic": 1
-  },
-  "QOU/Confinement/GammaGammaFourStrandPureBound.lean": {
-   "field-tactic": 5
-  },
-  "QOU/Confinement/GramMatrixH3Symbolic.lean": {
-   "field-tactic": 5
   },
   "QOU/Confinement/GramQuotientDetD.lean": {
    "field-tactic": 1
@@ -998,8 +989,7 @@
    "field-tactic": 1
   },
   "QOU/Confinement/WeakChiralityRootLabel.lean": {
-   "field-class": 4,
-   "field-tactic": 1
+   "field-class": 4
   },
   "QOU/Confinement/WeakScaleFactorisation.lean": {
    "field-class": 1
@@ -1011,8 +1001,7 @@
    "field-class": 1
   },
   "QOU/Confinement/WeakVertexMidpoint.lean": {
-   "field-class": 2,
-   "field-tactic": 2
+   "field-class": 2
   },
   "QOU/Confinement/YukawaVacuumPairing.lean": {
    "field-class": 2
@@ -1021,15 +1010,13 @@
    "field-class": 1
   },
   "QOU/Confinement/qbeta_counit_vs_trace.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/Confinement/silver_ratio_beta_decay_null.lean": {
    "field-class": 1
   },
   "QOU/Confinement/transfer_matrix_identities.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Core/CategoricalHamiltonianLegendre.lean": {
    "field-class": 9
@@ -1643,8 +1630,7 @@
    "field-class": 2
   },
   "QOU/Observations/centered_hecke_variance_positive.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/StandardModel/BringGenerationSplitAndCKMTexture.lean": {
    "field-class": 2
