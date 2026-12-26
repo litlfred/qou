@@ -212,6 +212,12 @@ export default chapter({
         "unit-modulus-eigenvalue-proof",
         "centered-hecke-variance-positive",
         "centered-hecke-variance-positive-proof",
+        "markov-trace-cumulants-eventually-affine",
+        "markov-trace-cumulants-eventually-affine-proof",
+        "markov-trace-top-window-tangent-numbers",
+        "markov-trace-top-window-tangent-numbers-proof",
+        "markov-trace-cumulant-tree-bound",
+        "markov-trace-cumulant-tree-bound-proof",
       ],
     }),
     section({

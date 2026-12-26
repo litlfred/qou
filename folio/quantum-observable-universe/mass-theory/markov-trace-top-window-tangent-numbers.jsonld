@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-markov-trace-top-window-tangent-numbers",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:markov-trace-top-window-tangent-numbers",
+  "kind": "proposition",
+  "title": "The top-window cumulant sum of the centred Temperley–Lieb generator sum is a tangent number",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-cumulants-eventually-affine"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-trace-top-window-tangent-numbers"
+  ],
+  "tags": [
+    "q-clt",
+    "cumulant",
+    "markov-trace",
+    "temperley-lieb",
+    "tangent-numbers",
+    "chord-diagram"
+  ],
+  "leanRef": "qou:QOU.Observations.QCltMarkovTopWindow.topWindow_tangent",
+  "text": "markov-trace-top-window-tangent-numbers.md",
+  "provenance": "authored"
+}

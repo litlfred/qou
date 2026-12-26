@@ -216,6 +216,8 @@ export default chapter({
         "qbeta-c8-c10-silver-rationals",
         "qbeta-c8-c10-silver-rationals-proof",
         "coloured-jones-q-holonomic",
+        "knot-convolution-log-additive",
+        "knot-convolution-log-additive-proof",
         "coloured-jones-twist-knots",
         "habiro-cyclotomic-series",
         "habiro-cyclotomic-series-proof",

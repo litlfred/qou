@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-isotropic-vector-transverse-space",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:isotropic-vector-transverse-space",
+  "kind": "proposition",
+  "title": "The transverse space of an isotropic vector",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-isotropic-vector-transverse-space"
+  ],
+  "cites": [
+    "references/wigner1939"
+  ],
+  "tags": [
+    "bilinear-form",
+    "isotropic-vector",
+    "transverse-space",
+    "gauge-invariance",
+    "photon-polarisation"
+  ],
+  "leanRef": "qou:QOU.Observations.PhotonPolarisationCount.two_polarisations",
+  "text": "isotropic-vector-transverse-space.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-markov-trace-cumulants-eventually-affine",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-trace-cumulants-eventually-affine",
+  "kind": "proof",
+  "title": "Proof: every cumulant of the centred Temperley–Lieb generator sum is eventually affine",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-cumulants-eventually-affine"
+  ],
+  "text": "markov-trace-cumulants-eventually-affine-proof.md",
+  "provenance": "authored"
+}

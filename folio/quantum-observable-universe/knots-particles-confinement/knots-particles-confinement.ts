@@ -169,6 +169,8 @@ export default chapter({
             "closed-braid-alexander",
             "closed-braid-alexander-proof",
             "lepton-ladder-burau-alexander",
+            "three-braid-trace-full-twist",
+            "three-braid-trace-full-twist-proof",
             "lepton-ladder-confinement-chirality",
             "cohomological-embedding-hadron-remark",
             "torus-knot-generators-interpretation",

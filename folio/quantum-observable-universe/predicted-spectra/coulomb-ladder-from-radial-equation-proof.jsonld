@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-coulomb-ladder-from-radial-equation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:coulomb-ladder-from-radial-equation",
+  "kind": "proof",
+  "title": "Proof: the Coulomb ladder from the radial equation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-coulomb-ladder-from-radial-equation"
+  ],
+  "text": "coulomb-ladder-from-radial-equation-proof.md",
+  "provenance": "authored"
+}

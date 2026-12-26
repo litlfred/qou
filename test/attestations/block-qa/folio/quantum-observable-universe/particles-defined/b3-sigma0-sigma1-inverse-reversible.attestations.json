@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particles-defined/b3-sigma0-sigma1-inverse-reversible",
+    "path": "folio/quantum-observable-universe/particles-defined/b3-sigma0-sigma1-inverse-reversible"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "38a8a48a07a5",
+          "ts": "a42348f08bcb",
+          "lean": "5fb39a17ccda",
+          "lean_statement": "ddcca495cd6b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b98740cea08f58e007bd72a0e97ac9c38b9370d4",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-qzlg) checked statement against the lean.ref theorem (hypotheses, base ring, quantifiers) and every identity of the narrative proof by hand; proof follows the Lean route. Review fixes applied."
+      }
+    ]
+  }
+}

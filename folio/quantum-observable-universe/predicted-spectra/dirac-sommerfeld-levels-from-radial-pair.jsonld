@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-dirac-sommerfeld-levels-from-radial-pair",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:dirac-sommerfeld-levels-from-radial-pair",
+  "kind": "proposition",
+  "title": "The Dirac–Sommerfeld levels from the radial Dirac pair",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-coulomb-ladder-from-radial-equation",
+    "papers/quantum-observable-universe/blocks/prop-dirac-coulomb-first-order"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-dirac-sommerfeld-levels-from-radial-pair"
+  ],
+  "cites": [
+    "references/dirac1928",
+    "references/bethesalpeter1957"
+  ],
+  "tags": [
+    "hydrogen",
+    "dirac",
+    "fine-structure",
+    "radial-equation",
+    "laguerre-polynomial",
+    "quantisation",
+    "classical-recovery"
+  ],
+  "leanRef": "qou:QOU.Observations.DiracCoulombStates.dirac_level",
+  "text": "dirac-sommerfeld-levels-from-radial-pair.md",
+  "provenance": "authored"
+}

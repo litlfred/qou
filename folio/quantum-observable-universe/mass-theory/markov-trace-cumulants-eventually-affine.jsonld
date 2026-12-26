@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-markov-trace-cumulants-eventually-affine",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:markov-trace-cumulants-eventually-affine",
+  "kind": "proposition",
+  "title": "Every cumulant of the centred Temperley–Lieb generator sum is affine in $n$ from $n = \\lfloor r/2 \\rfloor - 1$ on",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-glossary-temperley-lieb-algebra",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-centered-hecke-variance-positive"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-trace-cumulants-eventually-affine"
+  ],
+  "cites": [
+    "references/jones1983"
+  ],
+  "tags": [
+    "q-clt",
+    "cumulant",
+    "markov-trace",
+    "temperley-lieb",
+    "cluster-property"
+  ],
+  "leanRef": "qou:QOU.Observations.QCltMarkovCumulantSlopeSharp.kap_affine_sharp",
+  "text": "markov-trace-cumulants-eventually-affine.md",
+  "provenance": "authored"
+}

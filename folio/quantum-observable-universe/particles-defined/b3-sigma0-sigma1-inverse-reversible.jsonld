@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-b3-sigma0-sigma1-inverse-reversible",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:b3-sigma0-sigma1-inverse-reversible",
+  "kind": "proposition",
+  "title": "σ₀σ₁⁻¹ is conjugate to its inverse in B₃, and conjugation-invariant homogeneous functions vanish on it",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/def-muon",
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/prop-lepton-connector-monodromy"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-b3-sigma0-sigma1-inverse-reversible"
+  ],
+  "tags": [
+    "braid-group",
+    "three-braid",
+    "reversible-element",
+    "quasimorphism",
+    "exponent-sum",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Observations.ConnectorObstructions.homogeneous_vanish_V_pow_and_g",
+  "text": "b3-sigma0-sigma1-inverse-reversible.md",
+  "provenance": "authored"
+}
