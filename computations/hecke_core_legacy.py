@@ -925,7 +925,7 @@ def _phi1_nuclear(Z, N):
     if A == 2:
         # V̂_e = V_std, the convention-D Markov trace (was the w_sym/w_std/w_alt mixture)
         # For trefoil σ₁³ on 2 strands: 3 crossings, all (c=1, d=0) on gen 0.
-        # V_std = z×M[0][0] + M[1][0] where M = T(1,0)³
+        # V_std = z×M[1][0] + M[1][1] where M = T(1,0)³
         # T(1,0) = [[h, 1],[1, 0]] → T³ = specific matrix
         _t = [[h, 1.0], [1.0, 0.0]]
         _M = [[1.0, 0.0], [0.0, 1.0]]
@@ -934,7 +934,14 @@ def _phi1_nuclear(Z, N):
                    _M[0][0]*_t[0][1]+_M[0][1]*_t[1][1]],
                   [_M[1][0]*_t[0][0]+_M[1][1]*_t[1][0],
                    _M[1][0]*_t[0][1]+_M[1][1]*_t[1][1]]]
-        _V_std = z * _M[0][0] + _M[1][0]
+        # Second-row readout, as in `_phi1_from_ordering`: T^3 = [[a4, a3], [a3, a2]]
+        # with sigma^3 = a3*sigma + a2, so tr(sigma^3) = z*M[1][0] + M[1][1]
+        # = (q^6 + q^2 - 1)/(q(q^2 + 1)).  This read z*M[0][0] + M[1][0] until
+        # 2026-12-26, which is tr(sigma^4); the mirror
+        # hecke_core_symbolic._phi1_nuclear_sym and the recorded closed form
+        # "m3 <s2^3>" in alpha-em-rt-phase3b-exact-vertex-moments.witness.json
+        # both give the sigma^3 value.
+        _V_std = z * _M[1][0] + _M[1][1]
         # Convention D (owner, 2026-11-18): the Markov trace of a*sigma+b is z*a+b.
         _V_e = _V_std
         CATALAN_G = _NI.CATALAN
