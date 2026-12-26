@@ -21,3 +21,6 @@ Measured on main 63191e01e9: 381 python files, rootfind 479, fit 165, identify 1
 - **2026-12-23 (Post-Merge Non-Prec Batch 1, PR #18379, Ready):** Drained `fit: 2->0` (`x050_50a_hecke_gate_probe`) & `rootfind: 1->0` (`qbeta_c3_deformed_median_discontinuity_probe`, exact quadratic roots; both bit-identical witnesses, `KG-UPDATE: PASS`).
 - **2026-12-23 (Batch 73, PR #18389, Ready):** Drained `fit: 1->0` in `whitehead_p_extend.py` (replaced `np.linalg.lstsq` with exact `mp.lu_solve` normal equations; `KG-UPDATE: PASS`).
 - **2026-12-23 (Batch 80, PR #18461, Ready):** Bonus drain of `rootfind: 1->0` in `two_bridge_cusp_rows_apoly_probe.py` via analytical-Jacobian `flint.acb_mat.solve` (`20/20 PASS`, `KG-UPDATE: PASS`).
+
+## 2026-12-26 claim: the remainder after the 8 slices
+Claimed by thread "Prove the n = 2 Koszul dual ranks" (coordinator pick). Measured on main 4a695cb33f: 23 python files left, rootfind 6, fit 4, identify 21 (a_operator, alpha PSLQ, audits/chunk_s_li3_zeta5, habiro, meson, probes, qbeta). Plan: exact roots where the polynomial is explicit, exact normal equations for fits, prove or label each PSLQ identification, exclusions with reasons otherwise. One PR, values checked unchanged.
