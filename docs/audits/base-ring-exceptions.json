@@ -195,7 +195,6 @@
   },
   "BraidKnotOctonion/PLSlice.lean": {
    "field-class": 3,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
   },
@@ -436,7 +435,7 @@
   },
   "BraidKnotOctonion/WeightSpaceY3IsHeckeIdempotent.lean": {
    "field-class": 1,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (6 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -447,7 +446,6 @@
   },
   "CompactQuantumMetrics/HaarMomentKernel.lean": {
    "field-class": 1,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (18 errors; first: failed to synthesize HPow K ℤ ?m.8). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -458,13 +456,11 @@
   },
   "CompactQuantumMetrics/OqSU2HaarPositivity.lean": {
    "field-class": 5,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (26 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "CompactQuantumMetrics/OqSU2TwistedDerivations.lean": {
    "field-class": 3,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (13 errors; first: failed to synthesize NoZeroDivisors K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -505,7 +501,6 @@
   },
   "HeckeTemperleyLieb/MixedCumulantTiltBounds.lean": {
    "field-class": 2,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (13 errors; first: failed to synthesize HDiv K K ?m.54). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -580,7 +575,7 @@
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] sn_wedderburnArtin(_alg), _algClosed, sn_block_finrank_sq, sn_sum_sq_eq_factorial: Wedderburn–Artin decomposition of k[S_n], algebraic closure, Σ dim² = n!."
   },
   "HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean": {
-   "field-class": 4,
+   "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -683,7 +678,6 @@
   },
   "MathlibExt/Electrical/LadderContinuedFraction.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (33 errors; first: failed to synthesize HDiv K K ?m.58). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -719,7 +713,6 @@
   },
   "MathlibExt/Electrical/SeriesSubdivision.lean": {
    "field-class": 2,
-   "field-tactic": 2,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
@@ -743,13 +736,11 @@
   },
   "MathlibExt/Electrical/StellarRefinement.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
   "MathlibExt/Electrical/StellarTower.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
@@ -1049,7 +1040,6 @@
   },
   "QCalculus/HabiroTrefoil.lean": {
    "field-class": 1,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (48 errors; first: failed to synthesize HDiv K K ?m.20). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1060,7 +1050,6 @@
   },
   "QCalculus/MasbaumTwistCoefficients.lean": {
    "field-class": 1,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (44 errors; first: failed to synthesize Nontrivial K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1111,7 +1100,6 @@
   },
   "QOU/BringsSurface/BringChiralityBits.lean": {
    "field-class": 4,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (32 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1130,6 +1118,16 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Free K L'). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "QOU/Confinement/CommutantDimension.lean": {
+   "field-class": 1,
+   "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
+   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). The commutant bound dim C(x) >= dim V uses the PID structure theorem for K[X]-modules, which needs K a field."
+  },
+  "QOU/Confinement/LieRankSlEnd.lean": {
+   "field-class": 2,
+   "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
+   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). rank sl(V) = dim V - 1 is a statement about LieAlgebra.rank over a field. The regular element is chosen by GenericDiagonal (ring-level), with no division."
+  },
   "QOU/Confinement/QBetaIsospinHalfBlind.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 4)",
@@ -1137,14 +1135,33 @@
   },
   "QOU/Confinement/QBetaLabelBDecayChannel.lean": {
    "field-class": 1,
-   "field-tactic": 1,
-   "pr": "#11896 (base-ring sweep batch 4)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (85 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+   "pr": "#11896 (base-ring sweep batch 4); weak-vertex and identification sections restated over CommRing (base-ring phase 3, gg cone)",
+   "reason": "The one remaining [Field K] binder is the lepton-strand Block section, built on NeutronFourStrand's letters, which are defined over a field (upstream-bound, backlog). The weak-vertex and identification sections are over CommRing with unit hypotheses."
   },
   "QOU/Confinement/QBetaNineStrandBlindExpectation.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 4)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (23 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/Confinement/RankGroupLieEnd.lean": {
+   "field-class": 4,
+   "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
+   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). The RankGroupEqRankLie instances equate a torus dimension with LieAlgebra.rank, defined over a field."
+  },
+  "QOU/Confinement/SkewAdjointRankEnd.lean": {
+   "field-class": 1,
+   "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
+   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). The lower bound uses leftAdjointOfNondegenerate (a nondegenerate form over a field) and regular elements over an infinite field."
+  },
+  "QOU/Confinement/SkewAdjointRankHyperbolic.lean": {
+   "field-class": 1,
+   "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
+   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). rank sp/so(2l) = l is a statement about LieAlgebra.rank over a field of characteristic zero."
+  },
+  "QOU/Confinement/SkewAdjointRankOdd.lean": {
+   "field-class": 2,
+   "pr": "#15656 (T4 rank G = rank Lie G, bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMSjL8j3RqqHs2hZhMoPGZnR, Carl 2026-12-26)",
+   "reason": "Hand-reviewed 2026-12-25 under the ring-first rule: the statements are about Mathlib's LieAlgebra.rank, Engel subalgebras and regular elements (polyCharpoly, isRegular_iff_finrank_engel_eq_rank), which Mathlib states over a field, and finrank of subspaces of End(V). rank so(2l+1) = l uses the generalized 0-eigenspace dimension (finrank_maxGenEigenspace_zero_eq) and regular elements, both over a field."
   },
   "QOU/Core/BracketCut.lean": {
    "field-class": 1,
@@ -1196,7 +1213,7 @@
   },
   "QOU/Core/HeckeBlockBondCubicY221.lean": {
    "field-class": 1,
-   "field-tactic": 9,
+   "field-tactic": 2,
    "pr": "#11587",
    "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
@@ -1303,7 +1320,6 @@
   },
   "QOU/Core/QStepIdentities.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11549",
    "reason": "p_down_rate is a ratio bound over a strictly ordered field. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
   },
@@ -1314,13 +1330,13 @@
   },
   "QOU/Core/Suq2NetworkElectrodynamics.lean": {
    "field-class": 6,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep batch 4)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (35 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Core/TarskiSignBernstein.lean": {
    "field-class": 3,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "#11549",
    "reason": "Tarski sign certificates in the Bernstein basis over a strictly ordered field: the change of basis divides by binomial weights inside sign conditions. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
   },
@@ -1347,19 +1363,16 @@
   },
   "QOU/FluidDynamics/CrowInstabilityDispersion.lean": {
    "field-class": 2,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (22 errors; first: failed to synthesize HDiv K K ?m.17). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/FluidDynamics/HeckeStochasticTick.lean": {
    "field-class": 1,
-   "field-tactic": 11,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (43 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/FluidDynamics/q_ns_block_ladder_negative.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (1 errors; first: field_simp made no progress on goal /home/user/qou/folio/quantum-observable-universe/lean/QOU/FluidDynamics/q_). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1370,13 +1383,11 @@
   },
   "QOU/FluidDynamics/q_ns_block_self_adjoint.lean": {
    "field-class": 4,
-   "field-tactic": 7,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (61 errors; first: failed to synthesize Nontrivial K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/FluidDynamics/q_ns_block_viscous_dissipation.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (3 errors; first: Type mismatch Ne.isUnit ?m.152 has type @IsUnit ?m.149 (@MonoidWithZero.toMonoid ?m.149 GroupWithZero.toMonoid). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1392,7 +1403,6 @@
   },
   "QOU/FluidDynamics/q_ns_component_haar_biorth.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (28 errors; first: failed to synthesize HDiv K K ?m.25). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1408,7 +1418,6 @@
   },
   "QOU/FluidDynamics/q_ns_eigenvalue_cut.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (24 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1429,43 +1438,36 @@
   },
   "QOU/FluidDynamics/q_ns_qlegendre_band_edge.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (21 errors; first: failed to synthesize HDiv K K K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/FluidDynamics/q_ns_qlegendre_classical_limit.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (21 errors; first: failed to synthesize HDiv K K ?m.93). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/FluidDynamics/q_ns_qlegendre_dissipation_window.lean": {
    "field-class": 1,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (35 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/FluidDynamics/q_ns_qlegendre_link_flux.lean": {
    "field-class": 1,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (24 errors; first: failed to synthesize HDiv K K K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/FluidDynamics/q_ns_qlegendre_norm.lean": {
    "field-class": 1,
-   "field-tactic": 8,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (37 errors; first: failed to synthesize IsDomain K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/FluidDynamics/q_ns_qlegendre_recurrence.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (44 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/FluidDynamics/q_ns_qlegendre_scales.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (24 errors; first: failed to synthesize HDiv ℕ ℕ K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1511,7 +1513,6 @@
   },
   "QOU/GrobnerShirshov/QSerreGS.lean": {
    "field-class": 2,
-   "field-tactic": 6,
    "pr": "#11549",
    "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
   },
@@ -1522,7 +1523,6 @@
   },
   "QOU/GrobnerShirshov/QSerreStandard.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "#11549",
    "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
   },
@@ -1533,7 +1533,6 @@
   },
   "QOU/InformationTheory/ToffoliAllOrderingsConeAndRadical.lean": {
    "field-class": 5,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (97 errors; first: failed to synthesize HDiv F F F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1548,7 +1547,6 @@
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22 (bean cjqh). Applies the multisum theorem, which counts dimensions over a field, to the state sum. The version over Z[q,q^-1] is in ColouredJonesIntegralHolonomic.lean."
   },
   "QOU/MassTheory/CyclotomicJets.lean": {
-   "field-tactic": 6,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
   },
@@ -1574,7 +1572,6 @@
   },
   "QOU/MassTheory/InvariantsBeyondMassTrace.lean": {
    "field-class": 9,
-   "field-tactic": 11,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (70 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1605,7 +1602,6 @@
   },
   "QOU/MassTheory/MTower/KenyonChainKron.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (54 errors; first: failed to synthesize Field ℕ). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1616,7 +1612,6 @@
   },
   "QOU/MassTheory/MTower/TriangularStrip.lean": {
    "field-class": 1,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1627,7 +1622,6 @@
   },
   "QOU/MassTheory/ProtonNormaliserBarSchur.lean": {
    "field-class": 1,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1719,13 +1713,11 @@
   "QOU/MathlibExt/BringGenus/Coordinate.lean": {
    "bean": "qou-stm1",
    "field-class": 8,
-   "field-tactic": 5,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
   "QOU/MathlibExt/BringGenus/CurveOfModel.lean": {
    "field-class": 2,
-   "field-tactic": 2,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field F."
   },
@@ -1754,7 +1746,6 @@
   "QOU/MathlibExt/BringGenus/KummerModel.lean": {
    "bean": "qou-stm1",
    "field-class": 11,
-   "field-tactic": 1,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -1776,7 +1767,6 @@
   "QOU/MathlibExt/BringGenus/Model.lean": {
    "bean": "qou-stm1",
    "field-class": 4,
-   "field-tactic": 4,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -1807,7 +1797,6 @@
   },
   "QOU/MathlibExt/BringGenus/PointsAtPlaces.lean": {
    "field-class": 8,
-   "field-tactic": 6,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -1838,13 +1827,11 @@
   },
   "QOU/MathlibExt/BringGenus/WeierstrassPoints.lean": {
    "field-class": 7,
-   "field-tactic": 1,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
   "QOU/MathlibExt/BringGenus/WeierstrassTransitive.lean": {
    "field-class": 7,
-   "field-tactic": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -1946,7 +1933,6 @@
   },
   "QOU/MathlibExt/CurveZeta/Main.lean": {
    "field-class": 6,
-   "field-tactic": 3,
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
   },
@@ -1995,7 +1981,6 @@
   "QOU/MathlibExt/FunctionFieldGenus/DiagonalBasis.lean": {
    "bean": "qou-stm1",
    "field-class": 3,
-   "field-tactic": 2,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -2029,6 +2014,26 @@
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
+  "QOU/MathlibExt/FunctionPoints/Basic.lean": {
+   "field-class": 4,
+   "pr": "#18783 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-26 11:21Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV)",
+   "reason": "Owner-approved 2026-12-26 (bean qou-fbrh, card cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV): function fields of curves are fields by definition and their places are normalised valuations. The file divides functions and works with the normalised valuations of the curvePoints of F; the IsCurveOn structure itself is over [CommRing k], and isField proves that k is then a field. The function field (F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
+  },
+  "QOU/MathlibExt/FunctionPoints/Finite.lean": {
+   "field-class": 2,
+   "pr": "#18783 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-26 11:21Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV)",
+   "reason": "Owner-approved 2026-12-26 (bean qou-fbrh, card cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV): function fields of curves are fields by definition and their places are normalised valuations. The file works over RatFunc k (Frac k[X]) and bounds the rank of F over it by the degree of a divisor. The function field (F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
+  },
+  "QOU/MathlibExt/FunctionPoints/Points.lean": {
+   "field-class": 3,
+   "pr": "#18783 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-26 11:21Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV)",
+   "reason": "Owner-approved 2026-12-26 (bean qou-fbrh, card cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV): function fields of curves are fields by definition and their places are normalised valuations. The file restricts the curvePoints valuations to subfields K of F and works over RatFunc k. The function field (F, K) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
+  },
+  "QOU/MathlibExt/FunctionPoints/Separates.lean": {
+   "field-class": 3,
+   "pr": "#18783 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-26 11:21Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV)",
+   "reason": "Owner-approved 2026-12-26 (bean qou-fbrh, card cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV): function fields of curves are fields by definition and their places are normalised valuations. The file shows every curvePoints valuation of K comes from a point, by Riemann's inequality over RatFunc k. The function field (F, K) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
+  },
   "QOU/MathlibExt/HasseWeil/CoprimeForms.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
@@ -2036,7 +2041,7 @@
   },
   "QOU/MathlibExt/HasseWeil/DegreeRecurrence.lean": {
    "field-class": 3,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22: the points P0 - nQ live on the curve over the function field L of the curve, a field by construction; the chord law divides by x1 - x2 there (field_simp). F[X] is a Euclidean domain only over a field."
   },
@@ -2065,28 +2070,26 @@
   "QOU/MathlibExt/Hyperelliptic/BolzaEquation.lean": {
    "bean": "qou-stm1",
    "field-class": 2,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
   "QOU/MathlibExt/Hyperelliptic/CanonicalPencil.lean": {
    "bean": "qou-stm1",
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
   "QOU/MathlibExt/Hyperelliptic/CurveIsomorphism.lean": {
    "bean": "qou-stm1",
    "field-class": 4,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
   "QOU/MathlibExt/Hyperelliptic/Equation.lean": {
    "bean": "qou-stm1",
    "field-class": 3,
-   "field-tactic": 2,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -2111,7 +2114,6 @@
   "QOU/MathlibExt/Hyperelliptic/Mobius.lean": {
    "bean": "qou-stm1",
    "field-class": 4,
-   "field-tactic": 1,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -2123,7 +2125,6 @@
   },
   "QOU/MathlibExt/Plucker/Adapted.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The constant field K, k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -2139,13 +2140,11 @@
   },
   "QOU/MathlibExt/Plucker/Extend.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field K must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
   "QOU/MathlibExt/Plucker/Local.lean": {
    "field-class": 2,
-   "field-tactic": 4,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The constant field K, k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -2156,13 +2155,11 @@
   },
   "QOU/MathlibExt/Plucker/Places.lean": {
    "field-class": 6,
-   "field-tactic": 1,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
   "QOU/MathlibExt/Plucker/RatFuncDeriv.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The constant field K must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -2173,19 +2170,21 @@
   },
   "QOU/MathlibExt/Plucker/Wronskian.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The constant field K must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
   "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
    "field-class": 2,
-   "field-tactic": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
+  "QOU/MathlibExt/RiemannHurwitz/BringOrbitsAndQuotients.lean": {
+   "field-class": 2,
+   "pr": "#18783 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-26 11:21Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV)",
+   "reason": "Owner-approved 2026-12-26 (bean qou-fbrh, card cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV): function fields of curves are fields by definition and their places are normalised valuations. The file counts orbits of E ≃ₐ[k] E on the curvePoints valuations of Bring's function field. The function field (E) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
+  },
   "QOU/MathlibExt/RiemannHurwitz/BringPoints.lean": {
    "field-class": 2,
-   "field-tactic": 4,
    "pr": "#18830 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 08:05Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
@@ -2238,7 +2237,6 @@
   },
   "QOU/MathlibExt/RiemannHurwitz/CyclicStabilizer.lean": {
    "field-class": 3,
-   "field-tactic": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -2281,7 +2279,6 @@
   },
   "QOU/MathlibExt/RiemannHurwitz/FourPointCover.lean": {
    "field-class": 2,
-   "field-tactic": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
@@ -2305,7 +2302,6 @@
   "QOU/MathlibExt/RiemannHurwitz/GaloisFormula.lean": {
    "bean": "qou-stm1",
    "field-class": 3,
-   "field-tactic": 1,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -2341,13 +2337,11 @@
   },
   "QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean": {
    "field-class": 8,
-   "field-tactic": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
   "QOU/MathlibExt/RiemannHurwitz/KleinQuartic.lean": {
    "field-class": 2,
-   "field-tactic": 6,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
@@ -2383,25 +2377,22 @@
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticCanonical.lean": {
    "field-class": 21,
-   "field-tactic": 3,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticCurves.lean": {
    "field-class": 4,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticDifferentials.lean": {
    "field-class": 6,
-   "field-tactic": 1,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticFamily.lean": {
    "field-class": 7,
-   "field-tactic": 10,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
@@ -2412,19 +2403,16 @@
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticOrbit.lean": {
    "field-class": 8,
-   "field-tactic": 3,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticPoints.lean": {
    "field-class": 7,
-   "field-tactic": 5,
    "pr": "#18830 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 08:05Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize HDiv k k."
   },
   "QOU/MathlibExt/RiemannHurwitz/QuarticSymmetricPoints.lean": {
    "field-class": 4,
-   "field-tactic": 2,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field E."
   },
@@ -2567,7 +2555,6 @@
   },
   "QOU/MathlibExt/RiemannRoch/Riemann.lean": {
    "field-class": 4,
-   "field-tactic": 1,
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
   },
@@ -2755,19 +2742,16 @@
   },
   "QOU/Observations/ConditionalRowConjectures.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "The conjecture class SeifertIsGramJacobian states gramJac = q^8/(alexT29*alexT35), a quotient by Alexander values, and its consequence is cleared by field_simp. Tried CommRing: fails."
   },
   "QOU/Observations/ConnectorStokesJacobian.lean": {
    "field-class": 12,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Pure ordered-field algebra on Taylor polynomials and the Stokes-connector Jacobian: terms E/x^2 - 1/(1-E^-1)^2 - 1/12 with rational coefficients 1/24, 1/12, 1/1152 and nonnegative-numerator arguments. Tried CommRing: 79 errors."
   },
   "QOU/Observations/ElectronMassChartWeight.lean": {
    "field-class": 1,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "w_e(q) = 3 + 4q^2(q^2-1)/((q^4+1)(q^2+1)) and the bar identity w_e(q^-1) = 6 - w_e(q) divide by q^4+1 and q^2+1 and are proved with field_simp. Tried CommRing: 22 errors."
   },
@@ -2778,37 +2762,31 @@
   },
   "QOU/Observations/ElectronWeightAdditivity.lean": {
    "field-class": 5,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "tauE is defined over a CommRing; the theorems tauE_eq_div, tauE_eq_trace and tauE_eq_framing_mul_y3 identify it with q^3(q^4+1)/(q^2+1)^2 and the Markov trace, which divides by q^2+1 and is cleared with field_simp. Tried CommRing: 18 errors."
   },
   "QOU/Observations/LeptonLinkLadderReadings.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Lepton mass readings mE, mMu, mTau are quotients (q^2+1)(q^4+1)/q^6 etc. with the nonvanishing hypotheses q ne 0, q^2+1 ne 0, proved by field_simp. Tried CommRing: 25 errors."
   },
   "QOU/Observations/LeptonMassGrowthBound.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "The Hecke 2-dimensional representation inverse bInv and mass bounds use q^-1 and division with field_simp, over a field R (the Laurent-ring part of the file is already ring-generic). Tried CommRing: fails."
   },
   "QOU/Observations/LeptonUniversalityLadder.lean": {
    "field-class": 2,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "The two-dimensional Hecke representation (eigenvalues q, -q^-1) and the identity q + q^-1 = (q^2+1)/q are proved with field_simp over a field R; the braid-algebra part (delta swap lemmas) is already generic."
   },
   "QOU/Observations/MassReadingForced.lean": {
    "field-class": 1,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "The mass reading is forced from the 2x2 Hecke matrices r21b and its inverse !![-q,0;1,q^-1], with q ne 0 and field_simp; quotients (q^2+1)(q^4+1)/q^6. Tried CommRing: 34 errors."
   },
   "QOU/Observations/MesonElectronMassCoincidence.lean": {
    "field-class": 1,
-   "field-tactic": 7,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Ocneanu weights y2 = (q^4+q^2+1)/(q^2+1)^2 and y11 = q^2/(q^2+1)^2 on H2(q) are quotients by (q^2+1)^2, cleared with field_simp. Tried CommRing: 53 errors."
   },
@@ -2824,7 +2802,6 @@
   },
   "QOU/Observations/QCltMarkovJonesFaithful.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Ordered-field argument: the AM-GM bound 2 <= q + q^-1 and delta ne 0 for q > 0 divide by q and field_simp over a LinearOrder field K; it feeds the field-bound TL Markov trace (TLSpinChainMarkovTrace). Tried CommRing in place of Field: fails (inverses)."
   },
@@ -2850,7 +2827,6 @@
   },
   "QOU/Observations/RingMassLinkingNumber.lean": {
    "field-class": 1,
-   "field-tactic": 10,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "tr_D on H2(q): ([3] q^n + (-q^-1)^n)/[2]^2, forced Ocneanu weights ocneanu_weights_forced; division by (q+q^-1)^2 and q^2+1 with field_simp. Tried CommRing: 38 errors."
   },
@@ -2866,13 +2842,11 @@
   },
   "QOU/StandardModel/ColourContentMesonProbe.lean": {
    "field-class": 5,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (11 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/StandardModel/ColourSingletFramingPhase.lean": {
    "field-class": 3,
-   "field-tactic": 41,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -2903,7 +2877,6 @@
   },
   "QOU/StandardModel/TransferMatrixLie.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },

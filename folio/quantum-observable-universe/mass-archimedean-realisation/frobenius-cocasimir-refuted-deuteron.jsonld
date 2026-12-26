@@ -21,7 +21,7 @@
     "deuteron",
     "formalize-the-refutation"
   ],
-  "leanRef": "qou:QOU.BraidKnot.DeltaLambdaRefutation.coCasimir_refuted_deuteron",
+  "leanRef": "qou:QOU.BraidKnot.DeltaLambdaRefutation.positive_sum_misses_negative_target",
   "text": "frobenius-cocasimir-refuted-deuteron.md",
   "provenance": "authored"
 }

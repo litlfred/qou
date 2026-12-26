@@ -394,29 +394,6 @@ theorem n5_koide_linear_weight_sum_rule_and_1l_qed_scale_invariance
     linarith
   exact ⟨hsum0, hcancel, ⟨hW1, hW2, hW3⟩, hdrift⟩
 
-/-- **Theorem 5 (4-Tier Scale Separation: Muon `+211 ppb` ≪ 1L EW ≪ PDG `m_τ` Uncertainty ≪ 1L/2L QED):**
-Over ANY strictly ordered commutative ring `R`, given ppb-scaled magnitudes:
-- `dQ_mu` (`|ΔQ/Q|` from QOU's `+211.206 ppb` muon offset: `0 < dQ_mu < 30`),
-- `dQ_ew` (`|ΔQ/Q|` from exact 1-loop EW `W/Z/H` Passarino–Veltman mass breaking: `430 < dQ_ew < 450`),
-- `dQ_pdg` (`|Q_PDG24 - 2/3| / (2/3)`: `3200 < dQ_pdg < 3400`),
-- `sig_pdg` (PDG 2024 `1σ` uncertainty on `Q`: `7500 < sig_pdg < 7700`),
-- `dQ_qed` (1L+2L QED pole-to-MSbar shift: `1720000 < dQ_qed < 1750000`):
-1. `100 * dQ_mu < dQ_pdg` and `250 * dQ_mu < sig_pdg` (muon `+211 ppb` is `> 100×` smaller than PDG residual and `> 250×` below `1σ`);
-2. `7 * dQ_ew < dQ_pdg` and `16 * dQ_ew < sig_pdg` (`1L EW` is `> 7×` smaller than PDG residual and `> 16×` below `1σ`);
-3. `3800 * dQ_ew < dQ_qed` and `220 * sig_pdg < dQ_qed` (QED pole-to-MSbar is `> 3,800×` larger than `1L EW` and `> 220σ` UV-excluded!). -/
-theorem n5_muon_211ppb_and_1l_ew_decoupling_hierarchy
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {dQ_mu dQ_ew dQ_pdg sig_pdg dQ_qed : R}
-    (hmu_hi : dQ_mu < 30)
-    (hew_lo : 430 < dQ_ew) (hew_hi : dQ_ew < 450)
-    (hpdg_lo : 3200 < dQ_pdg)
-    (hsig_lo : 7500 < sig_pdg) (hsig_hi : sig_pdg < 7700)
-    (hqed_lo : 1720000 < dQ_qed) :
-    (100 * dQ_mu < dQ_pdg ∧ 250 * dQ_mu < sig_pdg) ∧
-    (7 * dQ_ew < dQ_pdg ∧ 16 * dQ_ew < sig_pdg) ∧
-    (3800 * dQ_ew < dQ_qed ∧ 220 * sig_pdg < dQ_qed) := by
-  refine ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
-
 /-- **Theorem 6 (`S_3` Phase Blindness & Exact `e₃` Cubic Separation on the Koide Manifold):**
 Over ANY commutative ring `R`:
 1. Write `s_k = v₀ + d_k` (`k = 1, 2, 3`) with traceless doublet deviations `d₁ + d₂ + d₃ = 0`
