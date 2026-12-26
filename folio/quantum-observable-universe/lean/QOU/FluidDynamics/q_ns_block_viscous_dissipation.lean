@@ -27,8 +27,8 @@ block, the flow `q_ns_block_heat_loss` treats mode by mode, and proves, over the
   `−2νλ h(u·u)`, which is the modal law `e(t) = e(0) exp(−2νλt)` that
   `q_ns_block_heat_loss` takes as its definition.
 
-Hypotheses: `hs : s ^ 2 = q⁻¹` for some `s : Kˣ` is the twist hypothesis of
-`haarState_plusMinus_nonpos`; it is carried, not derived.
+Hypotheses: the parameter is `q = s⁻²` for a unit `s`, as in `haarState_plusMinus_nonpos`
+(bean `qou-ewqp`: no square root of `q` is adjoined).
 
 ## Not established
 
@@ -133,26 +133,28 @@ theorem qSqNum_ne_zero (n : ℕ) : qSqNum q n ≠ 0 := by
   rw [qSqNum_eq_jk]
   exact (jk_pos (mul_self_nonneg (q : K)) n).ne'
 
-/-- **`L` is nonnegative for the Haar form on the block.** -/
-theorem haarState_block_lap_nonneg (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (s : Kˣ)
-    (hs : s ^ 2 = q⁻¹) (P : Polynomial K) :
-    0 ≤ haarState q (ev q P * lap q (ev q P)) := by
-  have hb := haarState_budget_poly q (fun n => (qSqNum_ne_zero q n).isUnit) P P
+/-- **`L` is nonnegative for the Haar form on the block**, at the parameter `q = s⁻²`
+(bean `qou-ewqp`). -/
+theorem haarState_block_lap_nonneg (s : Kˣ) (hq1 : (((s ^ 2)⁻¹ : Kˣ) : K) ≠ 1)
+    (P : Polynomial K) :
+    0 ≤ haarState (s ^ 2)⁻¹ (ev (s ^ 2)⁻¹ P * lap (s ^ 2)⁻¹ (ev (s ^ 2)⁻¹ P)) := by
+  have hb := haarState_budget_poly (s ^ 2)⁻¹ (fun n => (qSqNum_ne_zero (s ^ 2)⁻¹ n).isUnit) P P
   simp only [qi_eq_inv] at hb
-  have hn := haarState_plusMinus_nonpos q hq0 hq1 s hs (ev q P) (compactStar_ev q P)
+  have hn := haarState_plusMinus_nonpos s hq1 (ev (s ^ 2)⁻¹ P) (compactStar_ev (s ^ 2)⁻¹ P)
   rw [hb] at hn
-  have hpos : 0 < (q : K)⁻¹ * (q : K)⁻¹ := by positivity
+  simp only [inv_inv] at hn
+  have hpos : 0 < ((s ^ 2 : Kˣ) : K) * ((s ^ 2 : Kˣ) : K) := mul_self_pos.2 (Units.ne_zero _)
   nlinarith
 
 /-- **The linear block flow dissipates.** For `ν ≥ 0`, the Haar energy rate of
-`u̇ = −νLu` on `K[ζ]` is `≤ 0`. -/
-theorem block_viscous_dissipates (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (s : Kˣ)
-    (hs : s ^ 2 = q⁻¹) (ν : K) (hν : 0 ≤ ν) (P : Polynomial K) :
-    haarState q ((-ν) • lap q (ev q P) * ev q P) +
-        haarState q (ev q P * ((-ν) • lap q (ev q P))) ≤ 0 := by
-  rw [block_viscous_energy_rate q (qSqNum_ne_zero q) ν P]
-  exact mul_nonpos_of_nonneg_of_nonpos (by positivity)
-    (haarState_plusMinus_nonpos q hq0 hq1 s hs (ev q P) (compactStar_ev q P))
+`u̇ = −νLu` on `K[ζ]` is `≤ 0`, at the parameter `q = s⁻²`. -/
+theorem block_viscous_dissipates (s : Kˣ) (hq1 : (((s ^ 2)⁻¹ : Kˣ) : K) ≠ 1)
+    (ν : K) (hν : 0 ≤ ν) (P : Polynomial K) :
+    haarState (s ^ 2)⁻¹ ((-ν) • lap (s ^ 2)⁻¹ (ev (s ^ 2)⁻¹ P) * ev (s ^ 2)⁻¹ P) +
+        haarState (s ^ 2)⁻¹ (ev (s ^ 2)⁻¹ P * ((-ν) • lap (s ^ 2)⁻¹ (ev (s ^ 2)⁻¹ P))) ≤ 0 := by
+  rw [block_viscous_energy_rate (s ^ 2)⁻¹ (qSqNum_ne_zero (s ^ 2)⁻¹) ν P]
+  exact mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by positivity) (mul_self_nonneg _))
+    (haarState_plusMinus_nonpos s hq1 (ev (s ^ 2)⁻¹ P) (compactStar_ev (s ^ 2)⁻¹ P))
 
 end Ordered
 
