@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-meson-label-embedding-readings",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:meson-label-embedding-readings",
+  "kind": "proposition",
+  "title": "Readings of the kaon-to-pion core with classical ratio other than 12",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-meson-fusion-reading-not-selected",
+    "papers/quantum-observable-universe/blocks/thm-strange-fusion-pair-selection-and-dashen-shift"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "kaon-pion",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonLabelEmbeddings.classical_ratio_ne_p34",
+  "text": "meson-label-embedding-readings.md",
+  "provenance": "authored"
+}

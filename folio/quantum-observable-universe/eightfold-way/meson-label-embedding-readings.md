@@ -1,0 +1,10 @@
+*Write $p_{34}(q) = (q^4 + q^2 + 1)(q^6 + q^4 + q^2 + 1)$, which is $q^5[3]_q[4]_q$ with negative powers cleared, and whose value at $q = 1$ is $12$.*
+
+1. *Let $K$ be a field, $r \in K$ with $r \neq 12$, and $N, D \in K[q]$ with $N(1) = r\,D(1)$ and $D(1) \neq 0$. Then $q^5 N \neq p_{34}\,D$ in $K[q]$* (`classical_ratio_ne_p34`).
+2. *Give the pion the quark labels $(3, 3)$ and the kaon the labels $(3, 5)$. The kaon-to-pion ratio of label products is $15/9 = 5/3$, of label sums is $8/6 = 4/3$, and of the factorials of the label sums is $8!/6! = 56$. None of $5/3$, $4/3$, $56$ and $1$ equals $12$* (`label_embedding_ratios_ne_twelve`).
+3. *The half-sums of the labels are $3$ for the pion and $4$ for the kaon, and their product is $12$* (`half_sum_product_eq_twelve`).
+4. *If $a, b, c, d \in \{3, 5, 7\}$, then $a + b \neq 12(c + d)$ and $ab \neq 12\,cd$* (`no_meson_total_ratio_twelve`).
+
+Item 1 says that a ratio of polynomial readings $N/D$ whose classical ratio is not $12$ is not the core $[3]_q[4]_q$ as an identity in $q$. Item 2 lists the classical ratios for four ways of letting the labels enter: as colour dimensions, as a strand count, as the dimension $(n_1 + n_2)!$ of the Hecke algebra on that strand count, and as exponents of the clasp generators, where the ratio is $1$ (see [the unit-ratio remark](#rem:meson-unit-ratio-reading)). Item 3 shows that $12$ appears as the product of a pion number and a kaon number, which is the $\mathfrak{sl}_2$ fusion reading of [the fusion remark](#rem:meson-fusion-reading-not-selected), not as a kaon-to-pion ratio. Item 4 shows that no ratio of label sums or label products of two mesons with labels in $\{3, 5, 7\}$ is $12$.
+
+> **Scope.** The quark labels and the generation label set $\{3, 5, 7\}$ are definitions of the corpus. Item 2 covers only the four embeddings listed; it does not exclude every possible definition of the kaon and pion readings. The reading of the strong core of $m_K^2/m_\pi^2$ as $[3]_q[4]_q$ is the named choice :refterm[N40]{#named-choice-n40}. The measured ratio $m_K^2/m_\pi^2 \approx 12$ is only the comparator that motivates the number $12$; nothing here proves it.

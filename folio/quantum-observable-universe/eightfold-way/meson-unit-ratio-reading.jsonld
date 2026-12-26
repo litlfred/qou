@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-meson-unit-ratio-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:meson-unit-ratio-reading",
+  "kind": "remark",
+  "title": "A reading with classical ratio 1 is not the kaon-to-pion core",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-meson-label-embedding-readings",
+    "papers/quantum-observable-universe/blocks/rem-meson-fusion-reading-not-selected"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "kaon-pion",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonRatioSelectionStatus.unit_ratio_reading_ne_p34",
+  "text": "meson-unit-ratio-reading.md",
+  "provenance": "authored"
+}
