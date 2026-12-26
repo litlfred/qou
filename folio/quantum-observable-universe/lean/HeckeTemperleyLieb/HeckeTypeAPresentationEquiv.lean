@@ -53,19 +53,19 @@ theorem strandMatrix_self (i : Fin n) : strandMatrix (n + 1) i i = 1 := by
 
 theorem strandMatrix_adjacent {i j : Fin n} (h : (i : ℕ) + 1 = (j : ℕ)) :
     strandMatrix (n + 1) i j = 3 := by
-  simp only [strandMatrix, CoxeterMatrix.Aₙ, Matrix.of_apply, Fin.ext_iff]
-  rw [if_neg (by omega), if_pos (by omega)]
+  simp only [strandMatrix, CoxeterMatrix.Aₙ, CoxeterMatrix.A, Matrix.of_apply, Fin.ext_iff]
+  split_ifs <;> omega
 
 theorem strandMatrix_adjacent' {i j : Fin n} (h : (i : ℕ) + 1 = (j : ℕ)) :
     strandMatrix (n + 1) j i = 3 := by
-  simp only [strandMatrix, CoxeterMatrix.Aₙ, Matrix.of_apply, Fin.ext_iff]
-  rw [if_neg (by omega), if_pos (by omega)]
+  simp only [strandMatrix, CoxeterMatrix.Aₙ, CoxeterMatrix.A, Matrix.of_apply, Fin.ext_iff]
+  split_ifs <;> omega
 
 theorem strandMatrix_far {i j : Fin n} (hne : (i : ℕ) ≠ (j : ℕ))
     (h1 : (j : ℕ) + 1 ≠ (i : ℕ)) (h2 : (i : ℕ) + 1 ≠ (j : ℕ)) :
     strandMatrix (n + 1) i j = 2 := by
-  simp only [strandMatrix, CoxeterMatrix.Aₙ, Matrix.of_apply, Fin.ext_iff]
-  rw [if_neg hne, if_neg (by omega)]
+  simp only [strandMatrix, CoxeterMatrix.Aₙ, CoxeterMatrix.A, Matrix.of_apply, Fin.ext_iff]
+  split_ifs <;> omega
 
 /-! ## Their generators satisfy my relations -/
 

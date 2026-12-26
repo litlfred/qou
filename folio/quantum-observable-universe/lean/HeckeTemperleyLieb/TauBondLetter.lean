@@ -92,7 +92,7 @@ theorem PreservesBlock.mul_swap_self_ne_one {i : Fin n} {w : Equiv.Perm (Fin (n 
     have := congrArg (· * Equiv.swap i.castSucc i.succ) h
     simpa [mul_assoc] using this
   rw [hw', Equiv.swap_apply_left, Equiv.swap_apply_right] at hlt
-  exact absurd hlt (not_lt.mpr (le_of_lt (Fin.castSucc_lt_succ i)))
+  exact absurd hlt (not_lt.mpr (le_of_lt (Fin.castSucc_lt_succ (i := i))))
 
 /-! ### The span of the block-preserving `T_w` -/
 

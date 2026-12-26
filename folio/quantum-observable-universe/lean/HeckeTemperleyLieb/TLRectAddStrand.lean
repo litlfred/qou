@@ -563,9 +563,9 @@ theorem addStrand_toEnd (n : ℕ) (x : TLFin K δ n) :
     rw [addStrand_map_smul, CategoryTheory.Functor.map_id]
     rfl
   | add y z _ _ hy hz =>
-    rw [map_add, map_add, map_add, CategoryTheory.Functor.map_add, hy, hz]
+    erw [map_add, map_add, map_add, CategoryTheory.Functor.map_add, hy, hz]; rfl
   | mul y z _ _ hy hz =>
-    rw [toEnd_mul, map_mul, toEnd_mul, CategoryTheory.Functor.map_comp, hy, hz]
+    rw [toEnd_mul, map_mul, toEnd_mul, CategoryTheory.Functor.map_comp, hy, hz]; rfl
 
 variable (K δ) in
 /-- **The strand-adding functor on the Karoubi envelope**: `(X, e) ↦ (X + 1, e ⊔ |)`, the

@@ -87,7 +87,7 @@ theorem Tw_simple_mul_self (i : Fin n) :
       = (q - 1) • Tw K q n (s n i) + q • (1 : QOU.Hecke.IwahoriHecke K q n) := by
   have hnot : ¬ (s n i) i.castSucc < (s n i) i.succ := by
     simp only [s, Equiv.swap_apply_left, Equiv.swap_apply_right]
-    exact not_lt.mpr (le_of_lt (Fin.castSucc_lt_succ i))
+    exact not_lt.mpr (le_of_lt (Fin.castSucc_lt_succ (i := i)))
   have hcancel : s n i * Equiv.swap i.castSucc i.succ = 1 := s_mul_self n i
   nth_rewrite 1 [Tw_simple K q n i]
   rw [σ_mul_Tw, if_neg hnot, hcancel, Tw_one]

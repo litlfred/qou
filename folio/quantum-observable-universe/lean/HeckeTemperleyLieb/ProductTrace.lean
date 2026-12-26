@@ -75,8 +75,8 @@ theorem comp_sw_sw_sw_ne (T : SYT μ (m + 1)) (i j k : Fin m) :
     simpa [Equiv.Perm.mul_apply] using congrArg Fin.val this
   have hs := congrArg Equiv.Perm.sign hid
   simp only [Equiv.Perm.sign_mul, Equiv.Perm.sign_one] at hs
-  rw [Equiv.Perm.sign_swap (Fin.castSucc_lt_succ _).ne, Equiv.Perm.sign_swap
-    (Fin.castSucc_lt_succ _).ne, Equiv.Perm.sign_swap (Fin.castSucc_lt_succ _).ne] at hs
+  rw [Equiv.Perm.sign_swap (Fin.castSucc_lt_succ (i := _)).ne, Equiv.Perm.sign_swap
+    (Fin.castSucc_lt_succ (i := _)).ne, Equiv.Perm.sign_swap (Fin.castSucc_lt_succ (i := _)).ne] at hs
   exact absurd hs (by decide)
 
 variable {R : Type*} [CommRing R] (D : SeminormalData R)

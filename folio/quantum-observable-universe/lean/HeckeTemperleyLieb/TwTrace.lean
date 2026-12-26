@@ -68,7 +68,7 @@ theorem repr_σ_mul_Tw_diag (i : Fin n) (w : Equiv.Perm (Fin (n + 1))) :
     intro h
     have : Equiv.swap i.castSucc i.succ = (1 : Equiv.Perm (Fin (n + 1))) := by
       simpa using congrArg (fun u => w⁻¹ * u) h
-    exact (Fin.castSucc_lt_succ i).ne (Equiv.swap_eq_one_iff.mp this)
+    exact (Fin.castSucc_lt_succ (i := i)).ne (Equiv.swap_eq_one_iff.mp this)
   rw [σ_mul_Tw]
   by_cases h : w i.castSucc < w i.succ
   · rw [if_pos h, if_pos h, repr_Tw, if_neg hne]
@@ -100,7 +100,7 @@ theorem card_descent_eq_card_ascent (i : Fin n) :
   · intro w hw
     simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and] at hw ⊢
     have hne : w i.castSucc ≠ w i.succ := fun h =>
-      (Fin.castSucc_lt_succ i).ne (w.injective h)
+      (Fin.castSucc_lt_succ (i := i)).ne (w.injective h)
     simpa [Equiv.Perm.mul_apply] using lt_of_le_of_ne (not_lt.mp hw) hne.symm
   · intro w hw
     simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and] at hw ⊢

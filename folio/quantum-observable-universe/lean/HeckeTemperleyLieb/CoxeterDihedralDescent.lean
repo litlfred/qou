@@ -241,7 +241,8 @@ theorem exists_reduced_alternating_tail
     rw [hprod, hwuv, hlu]
     have hAlen : A.length = ℓ v := by
       have := hA; unfold CoxeterSystem.IsReduced at this; rw [hAv] at this; omega
-    simp only [List.length_append, hl₁len, hAlen]
+    simp only [List.length_append, hAlen]
+    rw [← hl₁len, ← hl₁]
   exact ⟨hmpos, l₁, (hkey _ hredA hprodA).1, (hkey _ hredA hprodA).2,
     (hkey _ hredB hprodB).1, (hkey _ hredB hprodB).2⟩
 

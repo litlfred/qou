@@ -96,7 +96,7 @@ theorem symTrace_word_mul_stdElt (m : ℕ) (u : List (Fin m))
         -- `v = w'⁻¹` makes `i` a descent of `w'`
         have hd : w' i.succ < w' i.castSucc := by
           have hv' : ¬ w' i.castSucc < w' i.succ := by rw [h, inv_inv] at hv; exact hv
-          exact lt_of_le_of_ne (not_lt.mp hv') (w'.injective.ne (Fin.castSucc_lt_succ i).ne')
+          exact lt_of_le_of_ne (not_lt.mp hv') (w'.injective.ne (Fin.castSucc_lt_succ (i := i)).ne')
         have h' : (w' * adjT i) i.castSucc < (w' * adjT i) i.succ := by
           simpa [adjT, Perm.mul_apply, swap_apply_left, swap_apply_right] using hd
         have e := ninv_mul_adjT_of_lt (w' * adjT i) i h'
