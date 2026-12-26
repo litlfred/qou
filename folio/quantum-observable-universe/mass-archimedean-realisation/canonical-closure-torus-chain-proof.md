@@ -16,8 +16,8 @@ every branch closure has $\mu = A+1$ components. This is proved, for every $A$.
 **Step 3: connected sum.** Cut $W$ just before an interface letter
 $\sigma_{3k+2}^{\varepsilon}$. The left part acts on strands up to $3k+2$, and
 the right part from $3k+2$ on, so the two parts share exactly that strand. By
-the [shared-strand decomposition](#prop:closed-braid-connected-sum)
-\cite{birman1974}, the closure is the connected sum of the two closures along
+the [shared-strand decomposition](#prop:closed-braid-connected-sum), the
+closure is the connected sum of the two closures along
 the components through that strand. The interface letter itself closes to
 $T(2, \pm 1)$, the unknot, and summing with an unknot changes nothing. Cutting
 at every interface gives $L = N_0 \# \cdots \# N_{A-1}$. A connected sum of
@@ -43,10 +43,8 @@ the $A-1$ interface bands leaves a closed braid on $2A + 1$ strands.
 \cite{milnor1950} states that the infimum of total curvature over the isotopy
 class is $2\pi\,b(L)$. With Step 5 this gives $2\pi(2A+1)$.
 
-Steps 1 and 2 are proved. Steps 3 to 6 rest on inputs that are not
-proved here, which is why the result is a conjecture: the
-shared-strand decomposition, whose locator in the cited source is unchecked;
-the identification of the four nucleon links and their non-two-bridge status,
+Steps 1 to 3 are proved. Steps 4 to 6 rest on inputs that are not
+proved here, which is why the result is a conjecture: the identification of the four nucleon links and their non-two-bridge status,
 which is computational; the fact that two-bridge links are alternating;
 additivity of bridge number for connected sums of links, which Schubert proved
 for knots and whose link case still needs a checked source; and Milnor's

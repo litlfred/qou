@@ -165,5 +165,5 @@ $q \ge 1$; and that $-\log$ of a product of positive factors is the sum of the
 $-\log$s. The factorisation of the $H_{3A}$ trace is checked at $A \le 4$ and
 rests on the chain form (verified through $A = 12$) plus the
 [connected-sum multiplicativity](#prop:connected-sum-multiplicativity) of the
-Markov trace, which is classical \cite{birman1974}. Nothing here says which prime closure would carry
+Markov trace. Nothing here says which prime closure would carry
 many-body binding, or that one exists in the framework.

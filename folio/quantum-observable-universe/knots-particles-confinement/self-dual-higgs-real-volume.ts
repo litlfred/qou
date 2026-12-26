@@ -5,7 +5,6 @@ export default proposition({
   title:
     "The self-dual Higgs ($4_1$) has a real complex volume ($\\mathrm{CS}=0$)",
   cites: [
-    "rolfsen",
     "witten2011",
     "neumann-zagier1985",
     "neumann-reid",
@@ -21,6 +20,7 @@ export default proposition({
   },
   proofs: ["prf:self-dual-higgs-real-volume"],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "That the figure-eight knot is isotopic to its mirror image is `QOU.MathlibExt.PL.GeomBraid.figureEight_amphichiral`, for knots in space. This replaces the citation of Rolfsen's table." },
     {
       kind: "refined-framing",
       date: "2026-12-07",
