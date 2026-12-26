@@ -27,7 +27,7 @@ theorem lintegral_fanTri {θ : ℝ} (h0 : 0 < θ) (hθ : θ < π / 2) :
     ← Measure.prod_restrict]
   have hmeas : Measurable fun p : ℝ × ℝ =>
       ENNReal.ofReal p.1 • (fanTri θ).indicator shadowDensity (Complex.polarCoord.symm p) := by
-    refine Measurable.smul (by fun_prop) ?_
+    refine Measurable.smul (ENNReal.measurable_ofReal.comp measurable_fst) ?_
     have e : (fun p : ℝ × ℝ => Complex.polarCoord.symm p)
         = fun p : ℝ × ℝ => (p.1 : ℂ) * (Real.cos p.2 + Real.sin p.2 * Complex.I) :=
       funext Complex.polarCoord_symm_apply

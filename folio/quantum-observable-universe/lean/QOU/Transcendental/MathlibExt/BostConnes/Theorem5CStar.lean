@@ -74,7 +74,10 @@ theorem continuous_evolution (B : HeckeBasis μ e) (x : Env hb) : Continuous fun
   refine mem_of_mon B (orbitSub σ) isClosed_orbitSub (fun a b ha hb' γ => ?_) x
   show Continuous fun t => σ t _
   simp only [hσ.mon _ a b ha hb' γ]
-  exact Continuous.smul (by fun_prop) continuous_const
+  first
+    | fun_prop
+    | exact Continuous.smul (f := fun t : ℝ => cexp ((Real.log (a / b) : ℝ) * t * Complex.I))
+        (by fun_prop) continuous_const
 
 omit [StarModule ℚ H] in
 /-- **The restriction of a KMS state is KMS.** -/

@@ -140,7 +140,9 @@ theorem exists_univ_hom (q qi : R) (hqi : q * qi = 1) (n : ℕ)
     rw [HeckeSplit.denom, map_prod]
     refine IsUnit.prod_iff.2 fun m hm => ?_
     have h := hN (m + 1) (by omega) (by have := mem_range.1 hm; omega)
-    simpa [evalAt, u] using h
+    have e : ∀ k : ℕ, ((u ^ (2 * (k : ℤ)) : Rˣ) : R) = q ^ (2 * k) := fun k => by
+      rw [show (2 * (k : ℤ)) = ((2 * k : ℕ) : ℤ) by push_cast; ring, zpow_natCast, Units.val_pow_eq_pow_val]
+    simpa [evalAt, e] using h
   exact ⟨IsLocalization.Away.lift (HeckeSplit.denom n) hd,
     (IsLocalization.Away.lift_eq (HeckeSplit.denom n) hd _).trans (by simp [evalAt, u]),
     (IsLocalization.Away.lift_eq (HeckeSplit.denom n) hd _).trans (by simp [evalAt, u])⟩
