@@ -345,4 +345,69 @@ def exampleKnot : AtomWord :=
 
 end Computed
 
+/-! ## The LP form of `def:stable-atom`: a finite sign check on `G(q) x(K, q)`
+
+`def:stable-atom` (restated for the LP definition): `K` is stable at `q` iff
+`G(q) x(K, q) ≥ 0` coordinatewise, where `x(K, q)` is the coordinate vector of `T_K` in the
+normal-form basis `{T_w}` and `G(q)` is the Markov-trace Gram matrix of that basis. The data are
+the two finite arrays; the check needs only a decidable order on `R`. -/
+
+section LPForm
+
+variable {R : Type u} [CommRing R] [LinearOrder R] {σ : Type w} [Fintype σ]
+
+/-- `x` is LP-stable for the Gram matrix `G`: every coordinate of `G x` is nonnegative. -/
+def StableLP (G : σ → σ → R) (x : σ → R) : Prop := ∀ v, 0 ≤ ∑ w, G v w * x w
+
+instance (G : σ → σ → R) (x : σ → R) : Decidable (StableLP G x) := by
+  unfold StableLP; infer_instance
+
+/-- The finite check: compute the coordinates of `G x` and test each for `0 ≤`. -/
+def decideStableLP (G : σ → σ → R) (x : σ → R) : Bool :=
+  decide (StableLP G x)
+
+theorem decideStableLP_iff (G : σ → σ → R) (x : σ → R) :
+    decideStableLP G x = true ↔ StableLP G x := by
+  simp [decideStableLP]
+
+end LPForm
+
+section LPFromWord
+
+open QOU.Core.HeckeNormalForm QOU.Core.HeckeNormalFormBasis
+
+variable {R : Type u} [CommRing R] [LinearOrder R]
+
+/-- The verdict for the braid word `l` in `H_{n+1}(q)`: the coordinates are the computable Hecke
+    normal form, the Gram matrix `G` of the normal-form basis is supplied. -/
+def decideStableLPWord (q qi : R) {n : ℕ} (l : List (Fin n))
+    (G : Equiv.Perm (Fin (n + 1)) → Equiv.Perm (Fin (n + 1)) → R) : Bool :=
+  decideStableLP G (nf (q - qi) l)
+
+/-- **`prop:stable-atom-decidable`, LP form.** The finite check on the word returns `true` exactly
+    when the element `σ_{i₁} ⋯ σ_{i_k}` of `H_{n+1}(q)`, read in the standard basis, satisfies
+    `G x ≥ 0`. -/
+theorem decideStableLPWord_iff (q qi : R) {n : ℕ} (l : List (Fin n))
+    (G : Equiv.Perm (Fin (n + 1)) → Equiv.Perm (Fin (n + 1)) → R) :
+    decideStableLPWord q qi l G = true ↔ StableLP G (ev q qi n (word q qi n l)) := by
+  rw [decideStableLPWord, decideStableLP_iff, ev_word]
+
+/-- Words equal in `H_{n+1}(q)` get the same verdict: the check is a function of the element. -/
+theorem decideStableLPWord_congr (q qi : R) {n : ℕ} (l₁ l₂ : List (Fin n))
+    (G : Equiv.Perm (Fin (n + 1)) → Equiv.Perm (Fin (n + 1)) → R)
+    (h : word q qi n l₁ = word q qi n l₂) :
+    decideStableLPWord q qi l₁ G = decideStableLPWord q qi l₂ G := by
+  simp only [decideStableLPWord, (nf_eq_iff q qi n l₁ l₂).1 h]
+
+end LPFromWord
+
+-- Non-vacuity of the check (a toy Gram matrix on two coordinates, not the Markov Gram matrix).
+/-- info: true -/
+#guard_msgs in
+#eval decideStableLP (R := ℚ) (fun v w : Fin 2 => if v = w then 1 else 0) ![1, 2]
+
+/-- info: false -/
+#guard_msgs in
+#eval decideStableLP (R := ℚ) (fun v w : Fin 2 => if v = w then 1 else -1) ![1, 2]
+
 end QOU.BraidKnot.StableAtomDecidable

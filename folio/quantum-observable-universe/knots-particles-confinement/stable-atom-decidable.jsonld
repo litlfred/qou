@@ -27,7 +27,7 @@
     "ilp",
     "atom"
   ],
-  "leanRef": "qou:QOU.BraidKnot.StableAtomDecidable.StabilityDatum.decideStable_iff",
+  "leanRef": "qou:QOU.BraidKnot.StableAtomDecidable.decideStableLPWord_iff",
   "text": "stable-atom-decidable.md",
   "leanSource": "stable-atom-decidable.lean",
   "provenance": "authored"
