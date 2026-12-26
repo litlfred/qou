@@ -14,4 +14,4 @@ same $2$-torsion locus on which the
 degeneration recorded in this section: whatever physical data is
 carried by the *choice* among $\sigma$, $\sigma^{-1}$, and their
 average is invisible at the symmetric point and is restored only at
-positive order in $h = q - 1$. $\square$
+positive order in $q - 1$. $\square$
