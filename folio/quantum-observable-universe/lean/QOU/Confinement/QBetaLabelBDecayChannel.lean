@@ -42,7 +42,8 @@ So the `n ↔ p` round trip that the model actually has gives a different number
 `LabelBDecayChannel q y₃` carries the identification as a hypothesis; `y3_of_labelB` derives the
 value from it. Nothing here asserts the class.
 
-Scope: model statements about `H₄(q)` over a generic field. No measured number appears.
+Scope: model statements about `H₄(q)` over a generic commutative ring with unit hypotheses
+(the lepton-strand block over a field, as `NeutronFourStrand` is). No measured number appears.
 No `sorry`, no axiom, no `native_decide`.
 
 -- Ref: [humphreys1990] §7.4 (Hecke algebra, generic q)
@@ -55,70 +56,60 @@ namespace QOU.QuarkState.QBetaLabelBDecayChannel
 
 open Matrix QOU.QuarkState.FlavourDoubletFour QOU.QuarkState.FlavourRoundTrip
 
-/-- Entrywise check of a `3 × 3` matrix identity over a field. -/
+/-- Entrywise check of a `3 × 3` matrix identity: `grind` closes each entry. -/
 local macro "mat3" : tactic =>
   `(tactic| ((try simp only [Matrix.mul_fin_three, Matrix.one_fin_three, Matrix.smul_of,
       Matrix.smul_vec3, Matrix.of_sub_of, Matrix.of_add_of]) <;> ext i j <;>
-    fin_cases i <;> fin_cases j <;> (try simp) <;> (try field_simp) <;> (try ring) <;> (try simp)))
-
-variable {K : Type*} [Field K]
+    fin_cases i <;> fin_cases j <;> (try simp) <;> grind))
 
 /-! ## O2: the weak vertex at site 3 -/
 
 section Weak
 
-variable {q : K} (hq : q ≠ 0) (hn : q ^ 2 + 1 ≠ 0) (hD : q ^ 4 + q ^ 2 + 1 ≠ 0)
+variable {K : Type*} [CommRing K]
+variable {q : K} (hq : IsUnit q) (hn : IsUnit (q ^ 2 + 1)) (hD : IsUnit (q ^ 4 + q ^ 2 + 1))
 include hq hn hD
 
-/-- The label-B round trip through the weak vertex of `σ₃` is `4(q⁴+1)/(q⁴+q²+1)²`. -/
-theorem weakAt_s3 : weakAt q (s3 q) = !![q⁻¹, 0, 0; 0, -q⁻¹, 0; 0, 0, q⁻¹] := by
-  have h2 : q + q⁻¹ ≠ 0 := by
-    intro h
-    apply hn
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by linear_combination mul_inv_cancel₀ hq
-    rw [← this, h, mul_zero]
+/-- The weak vertex of `σ₃` is diagonal: `diag(q⁻¹, −q⁻¹, q⁻¹)`. -/
+theorem weakAt_s3 :
+    weakAt q (s3 q) = !![Ring.inverse q, 0, 0; 0, -Ring.inverse q, 0; 0, 0, Ring.inverse q] := by
+  have e := Ring.mul_inverse_cancel q hq
+  have h2 : IsUnit (q + Ring.inverse q) := by
+    rw [show q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q by linear_combination -q * e]
+    exact hn.mul hq.ringInverse
+  have eS := Ring.mul_inverse_cancel _ h2
   unfold weakAt letterPL s3
   ext i j
-  have eS := mul_inv_cancel₀ h2
-  fin_cases i <;> fin_cases j <;> simp
-  all_goals first
-    | linear_combination (-(q - q⁻¹)) * eS
+  fin_cases i <;> fin_cases j <;> simp <;> grind
 
 /-- The label-B round trip through the weak vertex of `σ₃` is `4(q⁴+1)/(q⁴+q²+1)²`. -/
 theorem roundTrip_B_weak :
     roundTrip (Ja q) (weakAt q (s3 q)) (Jb q) (weakAt q (s3 q)) =
-      4 * (q ^ 4 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2 := by
+      4 * (q ^ 4 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1) ^ 2 := by
   rw [weakAt_s3 hq hn hD]
+  have e := Ring.mul_inverse_cancel q hq
+  have en := Ring.mul_inverse_cancel _ hn
   unfold roundTrip Ja Jb
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try have e := mul_inv_cancel₀ hq
-  all_goals try have en := mul_inv_cancel₀ hn
-  all_goals try have eD := mul_inv_cancel₀ hD
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  all_goals try generalize (q + q⁻¹)⁻¹ = S at *
-  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at *
-  all_goals try generalize (q ^ 4 + q ^ 2 + 1)⁻¹ = D at *
-  · linear_combination (4*D^2*(q^4 + 1)*(q*q⁻¹ + 1)) * e
+  grind
 
 /-- It is the bare-letter value times `(2/(q²+1))²`. -/
 theorem roundTrip_B_weak_ratio :
     roundTrip (Ja q) (weakAt q (s3 q)) (Jb q) (weakAt q (s3 q)) =
-      (2 / (q ^ 2 + 1)) ^ 2 * roundTrip (Ja q) (s3 q) (Jb q) (s3 q) := by
+      (2 * Ring.inverse (q ^ 2 + 1)) ^ 2 * roundTrip (Ja q) (s3 q) (Jb q) (s3 q) := by
   rw [roundTrip_B_weak hq hn hD, roundTrip_B hq hn hD]
-  all_goals try have e := mul_inv_cancel₀ hq
-  all_goals try have en := mul_inv_cancel₀ hn
-  all_goals try have eD := mul_inv_cancel₀ hD
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  all_goals try generalize (q + q⁻¹)⁻¹ = S at *
-  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at *
-  all_goals try generalize (q ^ 4 + q ^ 2 + 1)⁻¹ = D at *
-  · linear_combination (-4*D^2*(q^4 + 1)*(q^2*T + T + 1)) * en
+  have en := Ring.mul_inverse_cancel _ hn
+  grind
 
 end Weak
 
 /-! ## O3: the lepton-strand block -/
 
 section Block
+
+/-! The block lives on `NeutronFourStrand`, whose letters are defined over a field. -/
+
+variable {K : Type*} [Field K]
 
 open QOU.MassTheory QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 
@@ -262,16 +253,22 @@ theorem npRoundTrip_sym_ne_cJ :
 
 /-! ## O1: the identification, as a class -/
 
+section Identification
+
+variable {K : Type*} [CommRing K]
+
 /-- Conjecture (label B as the decay channel): the `y₃` of the decay functional is the `J₄`
 round trip through the bare strand-4 letter `σ₃`. Open; no instance is given. -/
 class LabelBDecayChannel (q y₃ : K) : Prop where
   is_roundTrip : y₃ = roundTrip (Ja q) (s3 q) (Jb q) (s3 q)
 
 /-- Conditional on `LabelBDecayChannel`, `y₃ = cJ/2`. -/
-theorem y3_of_labelB {q y₃ : K} [LabelBDecayChannel q y₃] (hq : q ≠ 0) (hn : q ^ 2 + 1 ≠ 0)
-    (hD : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    y₃ = (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2 := by
+theorem y3_of_labelB {q y₃ : K} [LabelBDecayChannel q y₃] (hq : IsUnit q)
+    (hn : IsUnit (q ^ 2 + 1)) (hD : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    y₃ = (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1) ^ 2 := by
   have h : y₃ = roundTrip (Ja q) (s3 q) (Jb q) (s3 q) := LabelBDecayChannel.is_roundTrip
   rw [h, roundTrip_B hq hn hD]
+
+end Identification
 
 end QOU.QuarkState.QBetaLabelBDecayChannel
