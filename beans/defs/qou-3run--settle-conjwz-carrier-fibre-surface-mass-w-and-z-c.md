@@ -2,13 +2,13 @@
 # qou-3run
 $schema: bean/1.0.0
 title: 'Settle conj:wz-carrier-fibre-surface-mass: $W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\,([2]_q/2)^2$'
-status: in-progress
+status: todo
 type: task
 tags:
     - conjecture
     - filed-2026-12-22
 created_at: 2026-12-22T11:24:28Z
-updated_at: 2026-12-26T17:30:00Z
+updated_at: 2026-12-26T18:00:00Z
 parent: qou-0uga
 ---
 
@@ -25,3 +25,6 @@ PR 20076 merged: premise 2 now names CarrierMirrorWord (one extra full twist und
 
 ## 2026-12-26 re-claimed
 Re-claimed by the sin2 thread (coordinator ask 17:21Z): round 7, derive the extra twist from the balancing axiom for a spin-1 closure; preregistered in the project folder sin2-thetaw-2026-12-18/round7/.
+
+## 2026-12-26 round 7 result: no-go, claim released
+Balancing θ_{V⊗V} = c²(θ_V⊗θ_V) holds for every framing shift f of the two-strand carrier, so it cannot force the extra twist (Lean, CommRing, 0 sorry: project folder sin2-thetaw-2026-12-18/lean/round7/BalancingDoesNotFixTwist.lean). CarrierMirrorWord = cable framing k+1 versus k (closure of σ^{2k} is 0-framed per component). A literal spin-1 (V₂) closure gives a third factor q^{2k} (M_Z/M_W = q²D², s²_OS 0.3554, recorded); main's framing-corrected Markov trace gives a fourth, not bar-even. Premise stays named. Would decide it: a rule on main fixing a massive carrier's closure framing (vertex/propagator twist per loop, or the band's self-linking on Bring). Lit: Turaev (cabling), Kirby–Melvin 1991, Witten 1989.
