@@ -36,7 +36,10 @@ denominators `q` and `[c]_{q²} − [d]_{q²}` (`|c|, |d| ≤ n`). Those are **n
 (`map_jmProjIn`), and is continuous wherever the `ρ(σ_i)` are — up to and including `q = 1`,
 where `heckeWedderburn` itself is not defined. See `QOU.SchurWeyl.JMProjectorContinuity`.
 
-Base ring (§7c): generic `[Field K]` (`[CharZero K]` where `heckeWedderburn` is used).
+Base ring (§7c): `qInt2`, the additive JM elements and the projector are defined over any
+`[CommRing K] [Inv K]`, and `sq_sub_one_smul_jmAddR` holds there whenever `q * q⁻¹ = 1`. The
+`q²`-integer identities (which use `zpow`) and everything about the seminormal representation are
+over a field (`[CharZero K]` where `heckeWedderburn` is used).
 
 Refs: the JM-Lagrange form of the seminormal idempotents is classical — [murphy1981] (`q = 1`),
 [ram1997] §4 (Hecke). Everything here is proved from the corpus' seminormal representation.
