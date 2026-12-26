@@ -23,7 +23,7 @@ open Set Metric Complex Arcs Schoenflies
 namespace Segs
 
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] {ι : Type} (d : ι → ChartDisc X)
-  (hfin : Good d) [Finite ι]
+  (hfin : Good d)
 
 include hfin in
 /-- A cycle of the chart system has at least three edges. -/
@@ -68,9 +68,8 @@ theorem interior_γ_eq_empty (i : ι) : interior (d i).γ = ∅ := by
   exact this ⟨x, hx, rfl⟩
 
 include hfin in
-theorem dense_compl_Γ : Dense (Γ d)ᶜ := by
+theorem dense_compl_Γ (hlf : LocallyFinite fun i => (d i).E) : Dense (Γ d)ᶜ := by
   classical
-  haveI := Fintype.ofFinite ι
   have h : ∀ s : Finset ι, Dense (⋂ i ∈ s, (d i).γᶜ) := by
     intro s
     induction s using Finset.induction_on with
@@ -79,16 +78,23 @@ theorem dense_compl_Γ : Dense (Γ d)ᶜ := by
       rw [Finset.set_biInter_insert]
       exact (interior_eq_empty_iff_dense_compl.1 (interior_γ_eq_empty d hfin a)).inter_of_isOpen_left
         ih (d a).isCompact_γ.isClosed.isOpen_compl
-  have := h Finset.univ
-  simp only [Finset.mem_univ, iInter_true] at this
-  rwa [Γ, compl_iUnion]
+  rw [dense_iff_inter_open]
+  rintro W hW ⟨x, hxW⟩
+  obtain ⟨U, hU, hUf⟩ := hlf x
+  obtain ⟨y, ⟨hyW, hyU⟩, hy⟩ := (h hUf.toFinset).inter_open_nonempty (W ∩ interior U)
+    (hW.inter isOpen_interior) ⟨x, hxW, mem_interior_iff_mem_nhds.2 hU⟩
+  refine ⟨y, hyW, ?_⟩
+  simp only [Γ, mem_compl_iff, mem_iUnion, not_exists]
+  intro i hi
+  have hiU : i ∈ hUf.toFinset :=
+    hUf.mem_toFinset.2 ⟨y, (d i).γ_subset_E hi, interior_subset hyU⟩
+  exact (mem_iInter₂.1 hy i hiU) hi
 
 include hfin in
 /-- **The cell structure of a good cover.** -/
-theorem exists_cellStructure (hnot : ∀ i j, i ≠ j → ¬ (d i).γ ⊆ (d j).E)
-    (hcov : ⋃ i, (d i).E = univ) : ∃ C : CellStructure X, Finite C.F := by
+theorem exists_cellStructure (hlf : LocallyFinite fun i => (d i).E) (hnot : ∀ i j, i ≠ j → ¬ (d i).γ ⊆ (d j).E)
+    (hcov : ⋃ i, (d i).E = univ) : ∃ C : CellStructure X, (Finite ι → Finite C.F) := by
   classical
-  haveI := Fintype.ofFinite ι
   -- the cells of every disc
   have hcells := fun m => chart_cells d hfin m (fun j hj => hnot j m hj)
   choose 𝒞 h𝒞fin hcyc hdisj hunion using hcells
@@ -97,8 +103,6 @@ theorem exists_cellStructure (hnot : ∀ i j, i ≠ j → ¬ (d i).γ ⊆ (d j).
     rw [← hunion m]; exact subset_biUnion_of_mem (u := fun C => inside (Chain.pset (pm d hfin m) C)) hC
   -- the faces: the distinct open cells
   set 𝒰 : Set (Set X) := ⋃ m, cellOpen d hfin m '' 𝒞 m with h𝒰
-  have h𝒰fin : 𝒰.Finite := finite_iUnion fun m => (h𝒞fin m).image _
-  haveI : Fintype 𝒰 := h𝒰fin.fintype
   have hrep : ∀ f : 𝒰, ∃ m, ∃ C ∈ 𝒞 m, f.1 = cellOpen d hfin m C := by
     rintro ⟨U, hU⟩
     obtain ⟨m, hm⟩ := mem_iUnion.1 hU
@@ -166,9 +170,22 @@ theorem exists_cellStructure (hnot : ∀ i j, i ≠ j → ¬ (d i).γ ⊆ (d j).
     have := g_injOn d (mF f) (hΨsub f _) (hΨsub f _)
       ((hΦ f w hw).symm.trans (h.trans (hΦ f w' hw')))
     exact congrArg Subtype.val ((Ψ f).injective (Subtype.ext this))
-  -- every closed cell is compact
+  -- each closed cell lies in its disc, so the closed cells form a locally finite family
+  have hcellE : ∀ f : 𝒰, Φ f '' closedBall 0 1 ⊆ (d (mF f)).E := by
+    rintro f _ ⟨w, hw, rfl⟩
+    rw [hΦ f w hw]
+    exact ⟨_, cplx_symm_mem_closedBall d (mF f) (hΨsub f ⟨w, hw⟩), rfl⟩
+  have hlfF : LocallyFinite fun f : 𝒰 => Φ f '' closedBall 0 1 := by
+    intro x
+    obtain ⟨U, hU, hUf⟩ := hlf x
+    refine ⟨U, hU, ?_⟩
+    have hfin𝒰 : (⋃ m ∈ {i | ((d i).E ∩ U).Nonempty}, cellOpen d hfin m '' 𝒞 m).Finite :=
+      hUf.biUnion fun m _ => (h𝒞fin m).image _
+    refine (hfin𝒰.preimage Subtype.val_injective.injOn).subset ?_
+    rintro f ⟨y, hyf, hyU⟩
+    exact mem_iUnion₂.2 ⟨mF f, ⟨y, hcellE f hyf, hyU⟩, CF f, hCF f, (hfeq f).symm⟩
   have hK : IsClosed (⋃ f, Φ f '' closedBall 0 1) :=
-    isClosed_iUnion_of_finite fun f =>
+    hlfF.isClosed_iUnion fun f =>
       ((isCompact_closedBall _ _).image_of_continuousOn (hΦcont f)).isClosed
   have hcovΓ : (Γ d)ᶜ ⊆ ⋃ f, Φ f '' closedBall 0 1 := by
     intro x hx
@@ -213,7 +230,7 @@ theorem exists_cellStructure (hnot : ∀ i j, i ≠ j → ¬ (d i).γ ⊆ (d j).
     open_disj := fun f f' z w hz hw he => ?_
     open_seg := fun f z σ s hz hs he => ?_
     cover := fun x => ?_
-    locFin := locallyFinite_of_finite _ }, Finite.of_fintype 𝒰⟩
+    locFin := hlfF }, fun _ => (finite_iUnion fun m => (h𝒞fin m).image _).to_subtype⟩
   · rw [hΦ f _ (by rw [mem_closedBall_zero_iff, CellStructure.norm_cis]), ← g_orient d hfin _ _ hs]
     congr 1
     exact hΨ f i i.isLt s hs
@@ -226,7 +243,7 @@ theorem exists_cellStructure (hnot : ∀ i j, i ≠ j → ¬ (d i).γ ⊆ (d j).
   · have h1 := hΦin f z hz
     rw [he] at h1
     exact (hfΓ f).ne_of_mem h1 (mem_iUnion.2 ⟨σ.1, π_mem_γ d hfin σ s⟩) rfl
-  · have hx : x ∈ closure (Γ d)ᶜ := (dense_compl_Γ d hfin).closure_eq ▸ mem_univ x
+  · have hx : x ∈ closure (Γ d)ᶜ := (dense_compl_Γ d hfin hlf).closure_eq ▸ mem_univ x
     have := hK.closure_subset_iff.2 hcovΓ hx
     obtain ⟨f, hf⟩ := mem_iUnion.1 this
     obtain ⟨w, hw, rfl⟩ := hf
