@@ -262,6 +262,8 @@ export default chapter({
         "strands-are-planar-proof",
         "planar-bounds-sharp",
         "planar-bounds-sharp-proof",
+        "maps-between-strands-basis",
+        "maps-between-strands-basis-proof",
         "quantum-quotient-fusion",
         "quantum-quotient-fusion-proof",
         "first-step-causal-glide-and-spiroid-opening",

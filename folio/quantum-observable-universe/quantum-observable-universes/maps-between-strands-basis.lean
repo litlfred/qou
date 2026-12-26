@@ -1,3 +1,5 @@
+import HeckeTemperleyLieb.KaroubiTLEquivalence
+import HeckeTemperleyLieb.TLRectFibreStrands
 import MathlibExt.QuantumSL2.CrossingFromLoop
 import MathlibExt.QuantumSL2.StrandBasis
 import QOU.MassTheory.BridgeALoopValue
@@ -117,5 +119,33 @@ theorem maps_between_fundamental_strands {R : Type u} [CommRing R] (Q : QuantumO
     have := congrArg (fun t => (strandsIso Q.fibreFunctor Q.fundamentalObj n).hom ≫ t ≫
       (strandsIso Q.fibreFunctor Q.fundamentalObj m).inv) h0
     simpa [strandMap] using this
+
+open HeckeTemperleyLieb.TLRect HeckeTemperleyLieb.TLRectFibre in
+/-- **The hypotheses can be met.** Let `A` be a unit with `A⁴ - 1` not a zero divisor, and `δ = -(A² + A⁻²)`. The object with one
+strand of the Temperley–Lieb category, with the Kauffman crossing and the functor `strandFibre` to the modules, satisfies all
+hypotheses of `maps_between_strands_basis` on the category, the form and `δ² - 4`. -/
+theorem maps_between_strands_basis_example {K : Type u} [CommRing K] (A : Kˣ) (hA : (A : K) ^ 4 - 1 ∈ nonZeroDivisors K) {δ : K}
+    (hδ : δ = -((A : K) ^ 2 + ((A⁻¹ : Kˣ) : K) ^ 2)) :
+    letI := kaufBraided A hδ
+    Nonempty (Module.Basis (Fin 2) K ((strandFibre A hδ).obj (obj δ 1))) ∧
+      (η_ (obj δ 1) (obj δ 1)) ▷ obj δ 1 ≫ (α_ _ _ _).hom ≫ obj δ 1 ◁ (ε_ (obj δ 1) (obj δ 1)) =
+        (λ_ (obj δ 1)).hom ≫ (ρ_ (obj δ 1)).inv ∧
+      ε (strandFibre A hδ) ≫ (strandFibre A hδ).map ((η_ (obj δ 1) (obj δ 1)) ≫ (ε_ (obj δ 1) (obj δ 1))) ≫ η (strandFibre A hδ) =
+        δ • 𝟙 _ ∧
+      (strandFibre A hδ).map ((β_ (obj δ 1) (obj δ 1)).hom ≫ (ε_ (obj δ 1) (obj δ 1))) =
+        (-((A⁻¹ : Kˣ) : K) ^ 3) • (strandFibre A hδ).map (ε_ (obj δ 1) (obj δ 1)) ∧
+      δ ^ 2 - 4 ∈ nonZeroDivisors K ∧ (strandFibre A hδ).Additive ∧ (strandFibre A hδ).Linear K ∧ (strandFibre A hδ).Faithful := by
+  letI := kaufBraided A hδ
+  obtain ⟨h1, h2, h3⟩ := strandFibre_hypotheses A hδ
+  have hi : (A : K) * ((A⁻¹ : Kˣ) : K) = 1 := A.mul_inv
+  refine ⟨⟨strandBasis A hδ⟩, h1, ?_, ?_, ?_, inferInstance, inferInstance, inferInstance⟩
+  · rw [h2, Functor.map_smul, CategoryTheory.Functor.map_id, Linear.smul_comp, Category.id_comp, Linear.comp_smul,
+      Functor.Monoidal.ε_η]
+  · rw [h3, Functor.map_smul]
+  · rw [show δ ^ 2 - 4 = ((A⁻¹ : Kˣ) : K) ^ 4 * (((A : K) ^ 4 - 1) * ((A : K) ^ 4 - 1)) by
+      rw [hδ]
+      have e : (A : K) ^ 4 * ((A⁻¹ : Kˣ) : K) ^ 4 = 1 := by rw [← mul_pow, hi, one_pow]
+      linear_combination (2 * ((A : K) * ((A⁻¹ : Kˣ) : K)) + 2) * hi - ((A : K) ^ 4 - 2) * e]
+    exact mul_mem ((A⁻¹).isUnit.pow 4).mem_nonZeroDivisors (mul_mem hA hA)
 
 end QOU.QuantumObservableUniverses
