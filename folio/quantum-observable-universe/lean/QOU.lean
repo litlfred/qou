@@ -9607,6 +9607,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MiddlePoint
 import QOU.Transcendental.MathlibExt.KhesinClosed.OffPoint
 import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitNull
 import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitSplit
+import QOU.Transcendental.MathlibExt.KhesinClosed.PathsTheorem
 import QOU.Transcendental.MathlibExt.KhesinClosed.PerturbDisc
 import QOU.Transcendental.MathlibExt.KhesinClosed.Phase
 import QOU.Transcendental.MathlibExt.KhesinClosed.PiecewiseCurves
@@ -9620,7 +9621,9 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.SplitOne
 import QOU.Transcendental.MathlibExt.KhesinClosed.SplitTwo
 import QOU.Transcendental.MathlibExt.KhesinClosed.SurfaceNull
 import QOU.Transcendental.MathlibExt.KhesinClosed.Traces
+import QOU.Transcendental.MathlibExt.KhesinClosed.Translate
 import QOU.Transcendental.MathlibExt.KhesinClosed.TwoFamilies
+import QOU.Transcendental.MathlibExt.KhesinClosed.UnitLimit
 import QOU.Transcendental.MathlibExt.KhesinClosed.Wind
 import QOU.Transcendental.MathlibExt.KhesinClosed.Winding
 import QOU.Transcendental.MathlibExt.KhesinClosed.WindingBound
