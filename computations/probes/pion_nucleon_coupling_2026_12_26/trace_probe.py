@@ -111,6 +111,9 @@ checks["R6_spectral"] = simp(S * S - v1 * P1 - v0 * (sp.eye(4) - P1)) == sp.zero
 out["R6"] = {"channel gap": fac(v1 - v0), "at q=1": "0"}
 
 out["checks"] = checks
+# q0 anchor: exact rational functions of a formal q, read only at q=1; never reads q0.
+out["q0Anchor"] = "independent"
+out["q0AnchorReason"] = "exact rational functions of formal q (values at q=1 only); never evaluates at q0"
 text = json.dumps(out, indent=1, default=str)
 Path(__file__).with_suffix(".witness.json").write_text(text + "\n")
 print(text)
