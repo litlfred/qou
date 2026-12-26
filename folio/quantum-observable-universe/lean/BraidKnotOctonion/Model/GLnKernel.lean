@@ -92,7 +92,7 @@ theorem antisymm_ne_zero [Nontrivial R] (h : q * qi = 1) (m : ℕ) : antisymm q 
   intro h0
   have := coeff_eq_zero_of_action_tvec (n := m + 1) q qi h _ (strictAnti_decWord le_rfl)
     (fun w => (-qi) ^ ninv w) (by
-      change ((crossing (n := m + 1) q qi h).heckeAction m (antisymm q qi m)).hom _ = 0
+      change ((crossing (n := m + 1) q qi h).heckeAction m (antisymm q qi m)).asHom.hom _ = 0
       rw [h0, map_zero]; rfl) 1
   rw [ninv_one, pow_zero] at this
   exact one_ne_zero this
@@ -137,24 +137,29 @@ theorem gen_tvec_of_eq' (h : q * qi = 1) (m : ℕ) (i : Fin m) (a : Fin (m + 1) 
 /-! ## The antisymmetriser kills words with a repeated letter -/
 
 theorem action_mul (h : q * qi = 1) {m : ℕ} (x y : Hecke R q qi m) (v : P R n (m + 1)) :
-    ((crossing (n := n) q qi h).heckeAction m (x * y)).hom v =
-      ((crossing (n := n) q qi h).heckeAction m x).hom
-        (((crossing (n := n) q qi h).heckeAction m y).hom v) := by
+    ((crossing (n := n) q qi h).heckeAction m (x * y)).asHom.hom v =
+      ((crossing (n := n) q qi h).heckeAction m x).asHom.hom
+        (((crossing (n := n) q qi h).heckeAction m y).asHom.hom v) := by
   rw [map_mul, End.mul_def, ModuleCat.hom_comp, LinearMap.comp_apply]
 
 theorem action_smul (h : q * qi = 1) {m : ℕ} (r : R) (x : Hecke R q qi m) (v : P R n (m + 1)) :
-    ((crossing (n := n) q qi h).heckeAction m (r • x)).hom v =
-      r • ((crossing (n := n) q qi h).heckeAction m x).hom v := by
+    ((crossing (n := n) q qi h).heckeAction m (r • x)).asHom.hom v =
+      r • ((crossing (n := n) q qi h).heckeAction m x).asHom.hom v := by
   rw [map_smul]; rfl
 
 /-- Two equal neighbouring letters. -/
 theorem action_antisymm_of_adj (h : q * qi = 1) {m : ℕ} (i : Fin m) (a : Fin (m + 1) → Fin n)
     (ha : a i.succ = a i.castSucc) :
-    ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).hom (tvec (m + 1) a) = 0 := by
+    ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).asHom.hom (tvec (m + 1) a) = 0 := by
   obtain ⟨y, hy⟩ := exists_antisymm_eq_mul q qi i
-  have h1 : ((crossing (n := n) q qi h).heckeAction m (1 - qi • Hecke.σ R q qi m i)).hom
+  have hσ : (crossing (n := n) q qi h).gen m i =
+      ((crossing (n := n) q qi h).heckeAction m (Hecke.σ R q qi m i)).asHom := by
+    rw [HeckeCrossing.heckeAction_σ]
+  have h1 : ((crossing (n := n) q qi h).heckeAction m (1 - qi • Hecke.σ R q qi m i)).asHom.hom
       (tvec (m + 1) a) = 0 := by
-    rw [map_sub, ModuleCat.hom_sub, LinearMap.sub_apply, action_smul, HeckeCrossing.heckeAction_σ,
+    have hsub : ∀ A B : End (tpow (X R n) (m + 1)), (A - B).asHom = A.asHom - B.asHom :=
+      fun _ _ => rfl
+    rw [map_sub, hsub, ModuleCat.hom_sub, LinearMap.sub_apply, action_smul, ← hσ,
       gen_tvec_of_eq' q qi h m i a ha, smul_smul, mul_comm qi q, h, one_smul, map_one, End.one_def,
       ModuleCat.hom_id, LinearMap.id_apply, sub_self]
   rw [hy, action_mul, h1, map_zero]
@@ -163,15 +168,18 @@ theorem action_antisymm_of_adj (h : q * qi = 1) {m : ℕ} (i : Fin m) (a : Fin (
 exchanged. -/
 theorem action_antisymm_swap_of_lt (h : q * qi = 1) {m : ℕ} (i : Fin m) (a : Fin (m + 1) → Fin n)
     (ha : a i.succ < a i.castSucc) :
-    ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).hom (tvec (m + 1) (a ∘ adjT i)) =
-      (-qi) • ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).hom
+    ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).asHom.hom (tvec (m + 1) (a ∘ adjT i)) =
+      (-qi) • ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).asHom.hom
         (tvec (m + 1) a) := by
-  rw [← gen_tvec' q qi h m i a ha, ← HeckeCrossing.heckeAction_σ, ← action_mul,
+  have hσ : (crossing (n := n) q qi h).gen m i =
+      ((crossing (n := n) q qi h).heckeAction m (Hecke.σ R q qi m i)).asHom := by
+    rw [HeckeCrossing.heckeAction_σ]
+  rw [← gen_tvec' q qi h m i a ha, hσ, ← action_mul,
     antisymm_mul_σ q qi h, action_smul]
 
 theorem action_antisymm_swap (h : q * qi = 1) {m : ℕ} (i : Fin m) (a : Fin (m + 1) → Fin n) :
-    ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).hom (tvec (m + 1) (a ∘ adjT i)) = 0
-      ↔ ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).hom (tvec (m + 1) a) = 0 := by
+    ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).asHom.hom (tvec (m + 1) (a ∘ adjT i)) = 0
+      ↔ ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).asHom.hom (tvec (m + 1) a) = 0 := by
   have hu : IsUnit (-qi) := (Units.mkOfMulEqOne qi q (by rw [mul_comm, h])).isUnit.neg
   have hinv : (a ∘ adjT i) ∘ adjT i = a := by
     funext x
@@ -191,8 +199,8 @@ theorem action_antisymm_swap (h : q * qi = 1) {m : ℕ} (i : Fin m) (a : Fin (m 
 /-- Whether `Y` kills a word depends only on the letters, not on their order. -/
 theorem action_antisymm_perm (h : q * qi = 1) {m : ℕ} (a : Fin (m + 1) → Fin n)
     (w : Perm (Fin (m + 1))) :
-    ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).hom (tvec (m + 1) (a ∘ w)) = 0
-      ↔ ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).hom (tvec (m + 1) a) = 0 := by
+    ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).asHom.hom (tvec (m + 1) (a ∘ w)) = 0
+      ↔ ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).asHom.hom (tvec (m + 1) a) = 0 := by
   rw [← stdWord_prod_eq m w]
   induction stdWord m w using List.reverseRecOn with
   | nil => simp
@@ -203,7 +211,7 @@ theorem action_antisymm_perm (h : q * qi = 1) {m : ℕ} (a : Fin (m + 1) → Fin
 /-- **`Y` kills every word with a repeated letter.** -/
 theorem action_antisymm_of_not_injective (h : q * qi = 1) {m : ℕ} (a : Fin (m + 1) → Fin n)
     (ha : ¬ Function.Injective a) :
-    ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).hom (tvec (m + 1) a) = 0 := by
+    ((crossing (n := n) q qi h).heckeAction m (antisymm q qi m)).asHom.hom (tvec (m + 1) a) = 0 := by
   simp only [Function.Injective, not_forall] at ha
   obtain ⟨x, y, hxy, hne⟩ := ha
   cases m with
@@ -244,7 +252,7 @@ theorem linearMap_eq_zero_of_tvec {M : Type*} [AddCommGroup M] [Module R M] :
 /-- **For `m + 1 > n` the q-antisymmetriser acts as zero on `(R^n)^{⊗(m+1)}`.** -/
 theorem action_antisymm (h : q * qi = 1) {m : ℕ} (hm : n < m + 1) :
     (crossing (n := n) q qi h).heckeAction m (antisymm q qi m) = 0 := by
-  refine ModuleCat.hom_ext (linearMap_eq_zero_of_tvec (m + 1) _ fun a => ?_)
+  refine End.ext (ModuleCat.hom_ext (linearMap_eq_zero_of_tvec (m + 1) _ fun a => ?_))
   refine action_antisymm_of_not_injective q qi h a fun hinj => ?_
   have := Fintype.card_le_of_injective a hinj
   simp only [Fintype.card_fin] at this

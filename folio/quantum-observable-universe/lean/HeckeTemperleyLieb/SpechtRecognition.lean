@@ -53,7 +53,7 @@ variable {R V W : Type} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup
 /-- The action of `ℤ[S_n]` on a representation over any commutative ring. -/
 noncomputable def act (ρ : Representation R (Perm (Fin n)) V) :
     MonoidAlgebra ℤ (Perm (Fin n)) →ₐ[ℤ] Module.End R V :=
-  MonoidAlgebra.lift ℤ (Perm (Fin n)) (Module.End R V) ρ
+  MonoidAlgebra.lift ℤ (Module.End R V) (Perm (Fin n)) ρ
 
 lemma act_single (ρ : Representation R (Perm (Fin n)) V) (g : Perm (Fin n)) (a : ℤ) (v : V) :
     act ρ (MonoidAlgebra.single g a) v = a • ρ g v := by
