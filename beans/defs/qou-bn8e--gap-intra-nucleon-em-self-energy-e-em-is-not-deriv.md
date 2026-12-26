@@ -1064,3 +1064,7 @@ Net: the unit (α·m_π) and the c-free ratio form are settled. The open object 
 ## Re-measured 2026-12-22 on main (34df18fb90d): still open, related work landed
 
 New since August: `prop:cottingham-np-split` (`nuclear-interactions/cottingham-np-split.md`, Lean `QOU/EightfoldWay/DiquarkQuadrupoleIsobaricIdentity.lean`, Stage-T5 companion `QOU/Transcendental/EightfoldWay/CottinghamElasticBornReal.lean`, work item `qou-w4m3`) gives the algebraic Cottingham structure of the electromagnetic n–p split and its elastic Born evaluation. It takes form-factor parameters (`G_E`, `G_M`, `Λ_D`) as hypotheses, so it does not derive the magnitude of the intra-nucleon self-energy from the aether either. The gap as stated stands; route (ii) of the "next honest step" would now start from that proposition. Claim released.
+
+## Note 2026-12-26 (qou PR #19890)
+
+lem:jones-mobius-diagonal now has full Lean: jones_eq_mobius_contact (explicit hypotheses, composes jones_markov_trace_commRing).

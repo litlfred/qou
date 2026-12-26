@@ -2,7 +2,7 @@
 # qou-kfjr
 $schema: bean/1.0.0
 title: Collect complexified-cartan-modular-double-hitchin into one block theorem; derive Gysin inputs and theta counts
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
@@ -18,3 +18,7 @@ Owner ruling 2026-12-11 (Formalise now). Item 2 now proved from an abstract Gysi
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: structural carriers and constructions (card G2).
+
+## Fill-lean 2026-12-26 (qou PR #19890, W11)
+
+(a) complexified_cartan_statement compiles (validation leanok); (c) ThetaArfCount.lean: 2^{g-1}(2^g±1) Arf refinements, 136/120 at g=4, joined via spinCounts_eq_arf_counts. (b),(d) cited (atiyah1971, johnson1980). R14 pass.
