@@ -3,7 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels
 import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.IsCurveOfLinearEquiv
-import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.KleinLinInjective
+import QOU.MathlibExt.KleinLinInjective
 import QOU.MathlibExt.RiemannHurwitz.KleinQuartic
 
 set_option autoImplicit false
@@ -34,7 +34,7 @@ theorem isCurve_klein (hg : RiemannRoch.genus ℂ (Mero X.X) = 3) {u v : Mero X.
     IsCurve X {kleinQuartic} := by
   obtain ⟨t, x, y, a1, a2, a3, a4, a5, a6, -, -, w, hw, rfl⟩ := h.exists_quartic
   have h1 := ((isCurve_quartic_iff hg).2 ⟨x, y, a1, a2, a3, a4, a5, a6⟩).2
-  refine isCurve_of_linearEquiv h1 (LinearEquiv.ofInjectiveEndo _ (kleinLin_injective hw)) fun v => ?_
+  refine isCurve_of_linearEquiv h1 (LinearEquiv.ofInjectiveEndo _ (kleinLin_injective (by norm_num : (28 : ℂ) ≠ 0).isUnit hw)) fun v => ?_
   have hc : 16 * (6 * w ^ 5 + 10 * w ^ 4 + 5 * w ^ 3 + 5 * w ^ 2 + 10 * w + 6) ≠ 0 := fun h0 => by
     have h2 : (1 : ℂ) = 0 := by
       linear_combination (3/112 * w^5 + 3/112*w^4 + 5/112*w^2 - 1/56*w + 5/112) * h0 -

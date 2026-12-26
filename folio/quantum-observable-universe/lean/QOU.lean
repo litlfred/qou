@@ -3999,6 +3999,7 @@ import QOU.MathlibExt.Hyperelliptic.GenusTwo
 import QOU.MathlibExt.Hyperelliptic.Iterate
 import QOU.MathlibExt.Hyperelliptic.Mobius
 import QOU.MathlibExt.Hyperelliptic.Rebase
+import QOU.MathlibExt.KleinLinInjective
 import QOU.MathlibExt.OctonionDerivations
 import QOU.MathlibExt.PL
 import QOU.MathlibExt.Plucker.Adapted
@@ -9155,7 +9156,6 @@ import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.IsCurveBrin
 import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.IsCurveKlein
 import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.IsCurveOfLinearEquiv
 import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.KkQuarticHom
-import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.KleinLinInjective
 import QOU.Transcendental.MathlibExt.CompactSurface.Pullback
 import QOU.Transcendental.MathlibExt.CompactSurface.Pullback.PullFunNull
 import QOU.Transcendental.MathlibExt.CompactSurface.Pullback.PullMk
