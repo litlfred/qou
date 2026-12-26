@@ -170,14 +170,6 @@ theorem isUnit_algebraMap_sub_of_aeval_of_isUnit {K V : Type*} [CommRing K] [Rin
   · rw [← mul_assoc, ← Algebra.commutes, mul_assoc, key, hinv]
   · rw [mul_assoc, key', hinv]
 
-/-- **Resolvent from an annihilating polynomial.** In an algebra over a field, if `p(T) = 0` and
-`p(k) ≠ 0`, then `k − T` is a unit; the case of `isUnit_algebraMap_sub_of_aeval_of_isUnit` where
-every nonzero scalar is a unit. -/
-theorem isUnit_algebraMap_sub_of_aeval {K V : Type*} [Field K] [Ring V] [Algebra K V]
-    (T : V) (p : K[X]) (hp : aeval T p = 0) (k : K) (hk : p.eval k ≠ 0) :
-    IsUnit (algebraMap K V k - T) :=
-  isUnit_algebraMap_sub_of_aeval_of_isUnit T p hp k (isUnit_iff_ne_zero.2 hk)
-
 variable {K R : Type*} [CommRing K] [Ring R] [Algebra K R]
 
 /-- `ad_A` as a `K`-linear endomorphism of `R`. -/
@@ -200,13 +192,29 @@ theorem nonResonant_of_aeval_of_isUnit (A : R) (p : K[X]) (hp : aeval (adL (K :=
   rw [indicial_eq (K := K)]
   exact (Module.End.isUnit_iff _).1 (isUnit_algebraMap_sub_of_aeval_of_isUnit _ p hp _ (hk k hk0))
 
+end Resolvent
+
+/-! ### Field corollaries of the resolvent lemmas (over a field every nonzero scalar is a unit) -/
+
+section ResolventField
+
+variable {K : Type*} [Field K]
+
+/-- **Resolvent from an annihilating polynomial.** In an algebra over a field, if `p(T) = 0` and
+`p(k) ≠ 0`, then `k − T` is a unit; the case of `isUnit_algebraMap_sub_of_aeval_of_isUnit` where
+every nonzero scalar is a unit. -/
+theorem isUnit_algebraMap_sub_of_aeval {V : Type*} [Ring V] [Algebra K V]
+    (T : V) (p : K[X]) (hp : aeval T p = 0) (k : K) (hk : p.eval k ≠ 0) :
+    IsUnit (algebraMap K V k - T) :=
+  isUnit_algebraMap_sub_of_aeval_of_isUnit T p hp k (isUnit_iff_ne_zero.2 hk)
+
 /-- **Non-resonance from an annihilating polynomial of `ad_A`**, over a field: `p(k) ≠ 0`. -/
-theorem nonResonant_of_aeval {K R : Type*} [Field K] [Ring R] [Algebra K R] (A : R) (p : K[X])
+theorem nonResonant_of_aeval {R : Type*} [Ring R] [Algebra K R] (A : R) (p : K[X])
     (hp : aeval (adL (K := K) A) p = 0) (hk : ∀ k : ℕ, 0 < k → p.eval (k : K) ≠ 0) :
     NonResonant A :=
   nonResonant_of_aeval_of_isUnit A p hp fun k hk0 => isUnit_iff_ne_zero.2 (hk k hk0)
 
-end Resolvent
+end ResolventField
 
 section Involution
 
