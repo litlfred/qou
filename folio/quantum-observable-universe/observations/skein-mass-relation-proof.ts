@@ -4,7 +4,7 @@ export default proof({
   label: "prf:skein-mass-relation",
   of: "prop:no-skein-mass-relation",
   title: "Proof that the mass functional obeys no skein relation",
-  uses: ["prop:no-skein-mass-relation"],
+  uses: [],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"In Lean this step is `QOU.Experimental.no_skein_relation_volume`, over any field, with the three volumes as inputs.\"" },
     {
