@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:27Z
-updated_at: 2026-12-26T21:26:00Z
+updated_at: 2026-12-26T22:15:00Z
 parent: qou-qm2d
 ---
 
@@ -55,3 +55,8 @@ Branch claude/nuclear-kg-backfill-fcc-2026-12-26: 5 results in a new section of 
 
 ## 2026-12-26T21:26Z — three PRs opened on the owner's tap (21:10Z)
 Merged: 20025 (quark label), 20027 (bond network), 20072 (tetrahedron index). Open: 20144 (level filling), 20145 (FCC cells and shells), 20146 (isospin Casimir on n strands; merge last, ledger conflict).
+
+## 2026-12-26T22:15Z — braid traces and isospin drafted
+Merged: 20144 (level filling), 20145 (FCC cells and shells). Open: 20146 (isospin Casimir on n strands).
+- Branch claude/nuclear-kg-backfill-traces-2026-12-26: 3 results in a new section of nuclear-interactions (sec:traces-and-isospin-weights), from SpectralDualityTransfer, TwoRowNormalisation and PairMonodromySymmetry; 17 modules labelled. PR waits for the owner card.
+- Left for a later cluster: WeightSpaceMarkov, WeightSpaceNucleon, ContactWeightWenzlTrace, LinearSpectralMeasureReduction, QuantumSpectralMeasure, IsospinWeightMultiplicity, and the q-Bessel files (QHankelGreenIdentity, QCasoratian*, QLommelOrderRecurrence).
