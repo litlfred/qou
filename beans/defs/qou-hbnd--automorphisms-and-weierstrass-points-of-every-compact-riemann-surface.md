@@ -54,3 +54,15 @@ Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 
 ## After the second reading (2026-12-26)
 Commit cf143c100701583254e767ac31a4787ce5ac33d2: `RiemannSurfaceField.le_ncard_weierstrass`, at least `2 g + 2` Weierstrass points on every compact Riemann surface of genus `g >= 2`, as the reader asked. The step inside `transitive_weierstrass` is now the lemma `weierstrassSet_eq`. Compiles, standard axioms only.
+
+## Second reading of the last commit (2026-12-26, thread "Prove cited formal-group results in Lean")
+
+Read at cf143c100701583254e767ac31a4787ce5ac33d2 against Definition 3.2 of `library/s40879-023-00706-0`. Reading only: nothing was compiled by the reader. **Signed**:
+
+- `WeierstrassSetEq` e44089d2302750c2: both sides use condition 3 of the definition (a nonconstant function with its only pole at the point, of order at most g). The equation holds for every genus, with no lower bound needed.
+- `LeNcardWeierstrass` 2a482c237264a925: the bound for the points of the surface itself, which closes the gap that the other reader named. `ncard` of an infinite set is 0, so the bound `2 g + 2 > 0` also says that the set is finite. The hypothesis `g >= 2` cannot go: for g = 1 there are no Weierstrass points.
+- `TransitiveWeierstrass` fd3bf8be5a481668: the statement is the one signed before; only the step inside the proof moved to the lemma.
+
+One remark, not blocking: the bound 2g + 2 is not printed in this paper. It is the classical bound (Farkas and Kra, Riemann Surfaces, III.5), so the docstring or block should not credit it to the paper.
+
+Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
