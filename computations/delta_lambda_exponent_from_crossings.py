@@ -105,11 +105,11 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 def crossing_counts(Z, N):
     from mass_at_3A_proper import atom_braid_word_3A
-    from q_parameter import HA
-    h = float(HA)
+    from q_parameter import HA_MP as h
+    import mpmath as mp
     c = Counter()
     for (_, d, _) in atom_braid_word_3A(Z, N):
-        d = float(d)
+        d = mp.mpf(d)
         if abs(d) < 1e-9:
             c["sig"] += 1
         elif abs(d + h / 2) < 1e-3:
