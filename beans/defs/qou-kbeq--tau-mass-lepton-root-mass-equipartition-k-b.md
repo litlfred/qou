@@ -56,7 +56,6 @@ docs/audits/2026-12-26-operators-that-see-the-lepton-generation.md, Lean `QOU/Ma
 - [x] Owner decides on the PR and on the conjecture block.
 - [x] K-b is stated as a conjecture that the tau row links to (PR #18441).
 - [ ] K-b is derived or refuted.
-- [ ] K-b is derived or refuted.
 
 ### 2026-12-26: the volume rule route
 
