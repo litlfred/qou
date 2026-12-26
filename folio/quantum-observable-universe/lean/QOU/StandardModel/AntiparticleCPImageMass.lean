@@ -51,7 +51,7 @@ set_option maxHeartbeats 4000000
 
 namespace QOU.StandardModel.AntiparticleCPImageMass
 
-open Matrix QOU.StandardModel.AntiparticleDualWeightTrace
+open Finset QOU.StandardModel.AntiparticleDualWeightTrace
 
 variable {R : Type*} [CommRing R] (q qi : R)
 
@@ -59,34 +59,42 @@ variable {R : Type*} [CommRing R] (q qi : R)
 
 /-- Conjugation by `J`, the permutation matrix that reverses every weight line: on the index
 `4a + 2b + c` it is `7 − (4a + 2b + c)`, i.e. `(a, b, c) ↦ (1 − a, 1 − b, 1 − c)`. -/
-def cj (A : M8 (R := R)) : M8 (R := R) := A.submatrix Fin.revPerm Fin.revPerm
+def cj (A : M8 (R := R)) : M8 (R := R) := kop fun i j => ent A (Fin.rev i) (Fin.rev j)
+
+theorem cj_apply (A : M8 (R := R)) (i j : Fin 8) : ent (cj A) i j = ent A (Fin.rev i) (Fin.rev j) :=
+  ent_kop _ i j
 
 theorem cj_mul (A B : M8 (R := R)) : cj (A * B) = cj A * cj B := by
-  simp only [cj]; exact (Matrix.submatrix_mul_equiv A B _ _ _).symm
+  refine ext_ent fun i j => ?_
+  rw [ent_mul, cj_apply, ent_mul]
+  simp only [cj_apply]
+  exact (Equiv.sum_comp Fin.revPerm (fun k => ent A (Fin.rev i) k * ent B k (Fin.rev j))).symm.trans
+    (by simp)
 
-theorem cj_one : cj (1 : M8 (R := R)) = 1 := Matrix.submatrix_one_equiv _
+theorem cj_one : cj (1 : M8 (R := R)) = 1 := by
+  refine ext_ent fun i j => ?_
+  simp [cj_apply, ent_one, Fin.rev_inj]
 
 theorem trace_cj (A : M8 (R := R)) : trace (cj A) = trace A := by
-  simp only [cj, Matrix.trace, Matrix.diag, Matrix.submatrix_apply]
-  exact Equiv.sum_comp Fin.revPerm (fun i => A i i)
-
-theorem cj_apply (A : M8 (R := R)) (i j : Fin 8) : cj A i j = A (Fin.rev i) (Fin.rev j) := rfl
+  rw [trace_eq_sum_ent, trace_eq_sum_ent]
+  simp only [cj_apply]
+  exact Equiv.sum_comp Fin.revPerm (fun i => ent A i i)
 
 theorem cj_g0 : cj (g0 q qi) = g0inv qi q := by
-  ext i j; rw [cj_apply]; fin_cases i <;> fin_cases j <;> simp [g0, g0inv]
+  refine ext_ent fun i j => ?_; rw [cj_apply]; fin_cases i <;> fin_cases j <;> simp [g0, g0inv, ent_kop]
 theorem cj_g1 : cj (g1 q qi) = g1inv qi q := by
-  ext i j; rw [cj_apply]; fin_cases i <;> fin_cases j <;> simp [g1, g1inv]
+  refine ext_ent fun i j => ?_; rw [cj_apply]; fin_cases i <;> fin_cases j <;> simp [g1, g1inv, ent_kop]
 theorem cj_g0inv : cj (g0inv q qi) = g0 qi q := by
-  ext i j; rw [cj_apply]; fin_cases i <;> fin_cases j <;> simp [g0, g0inv]
+  refine ext_ent fun i j => ?_; rw [cj_apply]; fin_cases i <;> fin_cases j <;> simp [g0, g0inv, ent_kop]
 theorem cj_g1inv : cj (g1inv q qi) = g1 qi q := by
-  ext i j; rw [cj_apply]; fin_cases i <;> fin_cases j <;> simp [g1, g1inv]
+  refine ext_ent fun i j => ?_; rw [cj_apply]; fin_cases i <;> fin_cases j <;> simp [g1, g1inv, ent_kop]
 /-- `J K_q J = K_{q⁻¹}`; note `Kp qi q` is literally `Km q qi`. -/
 theorem cj_Kp : cj (Kp q qi) = Kp qi q := by
-  ext i j; rw [cj_apply]; fin_cases i <;> fin_cases j <;> simp [Kp]
+  refine ext_ent fun i j => ?_; rw [cj_apply]; fin_cases i <;> fin_cases j <;> simp [Kp, ent_kop]
 theorem Kp_swap : Kp qi q = Km q qi := rfl
 theorem cj_sec (k : Fin 4) : cj (sec (R := R) k) = sec (Fin.rev k) := by
-  ext i j; rw [cj_apply]
-  fin_cases k <;> fin_cases i <;> fin_cases j <;> simp [sec, sec0, sec1, sec2, sec3]
+  refine ext_ent fun i j => ?_; rw [cj_apply]
+  fin_cases k <;> fin_cases i <;> fin_cases j <;> simp [sec, sec0, sec1, sec2, sec3, ent_kop]
 
 /-! ### The mirror word -/
 
@@ -154,10 +162,10 @@ theorem nneg_mirror (w : Word) : nneg (mirrorW w) = npos w := by
 /-- The framing-corrected mass `q^{-2w} tr(K⊗K⊗K ρ(β))` of `def:mass-identity`, with
 `q^{-2w} = qi^{2 n₊} q^{2 n₋}`. On the `(2,1)` block this is
 `QOU.MassTheory.InvariantsBeyondMassTrace.mass3` (`mass3_spin_split`). -/
-def mass (w : Word) : R := qi ^ (2 * npos w) * q ^ (2 * nneg w) * trace (Kp q qi * rho q qi w)
+noncomputable def mass (w : Word) : R := qi ^ (2 * npos w) * q ^ (2 * nneg w) * trace (Kp q qi * rho q qi w)
 
 /-- The mass of the CP image: the mirror word, its own framing correction, the dual weights. -/
-def massCP (w : Word) : R :=
+noncomputable def massCP (w : Word) : R :=
   qi ^ (2 * npos (mirrorW w)) * q ^ (2 * nneg (mirrorW w)) * trace (Km q qi * rho q qi (mirrorW w))
 
 /-- The mirror alone: its mass is the bar image (no hypothesis on `q`). -/
@@ -186,13 +194,13 @@ def electron : Word := [(0, true), (1, true), (0, true)]
 def muon : Word := [(0, true), (0, true), (0, true), (0, true), (1, false)]
 
 theorem rho_electron (h : q * qi = 1) : rho q qi electron = g0g1L q qi * g0 q qi := by
-  simp only [electron, rho, gen, Matrix.mul_one]
-  rw [← Matrix.mul_assoc, g0g1_eq q qi h]
+  simp only [electron, rho, gen, mul_one]
+  rw [← mul_assoc, g0g1_eq q qi h]
 
 theorem trace_electron (h : q * qi = 1) :
     trace (Kp q qi * rho q qi electron) = q ^ 6 + q ^ 4 + q ^ 2 + 1 := by
   rw [rho_electron q qi h]
-  simp [Matrix.trace, Matrix.mul_apply, Fin.sum_univ_succ, Kp, g0g1L, g0]
+  simp [trace_eq_sum_ent, ent_mul, ent_kop, Fin.sum_univ_succ, Kp, g0g1L, g0]
   linear_combination (q ^ 4 - q ^ 3 * qi + q ^ 2 * qi ^ 2 + q ^ 2 + q * qi + 1) * h
 
 /-- **Electron.** The CP image of the electron has `q⁶` times the electron's mass. -/
@@ -221,20 +229,20 @@ theorem electron_cp_ne [IsDomain R] (h : q * qi = 1) (h6 : q ^ 6 ≠ 1)
 
 /-- The Hecke quadratic `σ₀² = (q − q⁻¹)σ₀ + 1`, entry by entry. -/
 theorem g0_sq (h : q * qi = 1) : g0 q qi * g0 q qi = (q - qi) • g0 q qi + 1 := by
-  ext i j; fin_cases i <;> fin_cases j
-  all_goals simp [g0, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply]
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j
+  all_goals simp [g0, ent_mul, ent_kop, ent_add, ent_smul, ent_one, Fin.sum_univ_succ]
   all_goals (first | ring1 | linear_combination h | linear_combination -h)
 
 theorem g0_g0_mul (h : q * qi = 1) (Y : M8 (R := R)) :
     g0 q qi * (g0 q qi * Y) = (q - qi) • (g0 q qi * Y) + Y := by
-  rw [← Matrix.mul_assoc, g0_sq q qi h, Matrix.add_mul, Matrix.smul_mul, Matrix.one_mul]
+  rw [← mul_assoc, g0_sq q qi h, add_mul, smul_mul_assoc, one_mul]
 
 theorem trace_muon (h : q * qi = 1) :
     q ^ 6 * trace (Kp q qi * rho q qi muon) = (q ^ 2 + 1) * (q ^ 8 + q ^ 4 - q ^ 2 + 1) := by
-  simp only [muon, rho, gen, Matrix.mul_one]
-  simp only [g0_g0_mul q qi h, Matrix.mul_add, Matrix.mul_smul, Matrix.trace_add,
-    Matrix.trace_smul, smul_eq_mul, smul_add]
-  simp [Matrix.trace, Matrix.mul_apply, Fin.sum_univ_succ, Kp, g0, g1inv]
+  simp only [muon, rho, gen, mul_one]
+  simp only [g0_g0_mul q qi h, mul_add, mul_smul_comm, trace_add,
+    trace_smul, smul_eq_mul, smul_add]
+  simp [trace_eq_sum_ent, ent_mul, ent_kop, Fin.sum_univ_succ, Kp, g0, g1inv]
   linear_combination
     (q ^ 11 * qi - 2 * q ^ 10 * qi ^ 2 + q ^ 10 + q ^ 9 * qi + 2 * q ^ 8 * qi ^ 4 + q ^ 8
       - q ^ 7 * qi ^ 5 - 2 * q ^ 7 * qi ^ 3 + q ^ 7 * qi - q ^ 6 * qi ^ 4 + q ^ 6
