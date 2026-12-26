@@ -2,10 +2,10 @@
 # qou-r6wy
 $schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.FluidDynamics (52 modules)
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-28T20:58:30Z
-updated_at: 2026-12-26T13:13:04Z
+updated_at: 2026-12-26T15:02:00Z
 parent: qou-qm2d
 ---
 
@@ -22,3 +22,6 @@ Thread "Write paper blocks for the physics clusters". The topic has grown to 97 
 
 ## 2026-12-26T13:13Z — PR 19914 open
 33 results; every module of the topic is covered or labelled as a helper. Complete when it merges. Follow-up: the Crow remark stretches cores at half the Townsend rate (branch claude/crow-core-stretch-rate-2026-12-26, own card).
+
+## 2026-12-26T15:02Z — completed
+PR 19914 merged 15:00Z. The one follow-up, part (d) of prop:pair-approach-riccati-law at the full rate, waits for PR 19962.
