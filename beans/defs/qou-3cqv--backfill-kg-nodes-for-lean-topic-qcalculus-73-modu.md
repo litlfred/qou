@@ -19,3 +19,6 @@ Triage: /mnt/project-files/kg-backfill-2026-12-25/qcalculus-triage.md (21 backed
 
 ## 2026-12-26 12:20Z
 16 blocks drafted, independently reviewed (4 reviewers vs Lean), fixes applied; committed locally on claude/qcalculus-kg-backfill-2026-12-26 (84a014563a, not pushed; no PR until the owner answers the card). KG/audit/completeness ratchet/preflight/deletion guard pass. Review outcomes needing owner attention later: (1) garoufalidis-wheeler-pochhammer-monodromy was a tautology of its definitions and is re-scoped to GW Thm 1.5 monodromy part, lean.ref QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy (QOU/Transcendental); (2) trefoil handedness: the trefoil block's tower is the q<->q^-1 mirror of thm:coloured-jones-twist-knots / double-twist K_(1,1), both called "left-handed"; house convention undecided; (3) def:habiro-ring writes \widehat{Z[q]}_q and "q-Habiro ring" vs "Habiro ring" in the new blocks; (4) faddeev-phib-uniqueness lists inversion/σ-unitarity as needed inputs it does not assume.
+
+## 2026-12-26 11:56Z
+Owner tapped "Write all 16 blocks" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMV1nRQQM7xNQoBbCWk9MYyo). PR litlfred/qou#19804 opened ready (all gates clean). Done when it merges.
