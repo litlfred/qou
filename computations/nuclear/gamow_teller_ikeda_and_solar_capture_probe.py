@@ -6,8 +6,16 @@ python-flint (`flint.arb`) ball-arithmetic evaluator (cross-checked in 95-dps `m
 backing pure constructive `[CommRing R]` Lean module
 `QOU.Nuclear.GamowTellerIkedaAndSolarCaptureBridge`.
 
-ZERO-FREE-PARAMETER CALIBRATION PROTOCOL ((Cal_e, Cal_q, Cal_pi), selected = "none")
------------------------------------------------------------------------------------
+CALIBRATION PROTOCOL ((Cal_e, Cal_q, Cal_pi), selected = "none")
+-----------------------------------------------------------------
+
+External inputs (tier-1 remedy #17, owner ruling 2026-12-25):
+- The published GTGR-IAS splitting (`arm_A_NGK_*`) is the external empirical law of
+  Nakayama, Galeao and Krmpotic (1982), 26 A^(-1/3) - 18.5 (N-Z)/A MeV, a literature fit; it
+  is not a QOU arm. The QOU RMF arms B and C depend on the reopened N43 (C_SO^RMF), so they
+  would be "Conditional on N43".
+- The 71Ga / 37Cl SNU values are GS98 / AGSS09 standard-solar-model rates rescaled by
+  (QOU/PDG)^2 and P_ee, with E_res taken at the measured NuFIT 6.0 Delta m^2_31 (F3/F10).
 - Working precision: `FLINT_DPS = 105` (`flint.arb`), cross-checked in `MP_DPS = 95`
   (`mpmath` via `with mp.workdps(MP_DPS):`), serialized at `OUT_DPS = 85`, zero raw
   `float64` in computations or JSON, zero `math`/`numpy`, zero fitted parameters
@@ -253,7 +261,7 @@ def run_probe() -> dict[str, Any]:
         unc = _arb(unc_s)
         l_a = _arb(l_val_f)
 
-        # Arm A: Canonical Nakayama-Galeao-Krmpotic (1982) SU(4) law: 26 A^(-1/3) - 18.5 (N-Z)/A
+        # Arm A: external empirical Nakayama-Galeao-Krmpotic (1982) SU(4) law: 26 A^(-1/3) - 18.5 (N-Z)/A (literature fit, not QOU)
         d_ngk = _track(c_so_ngk * u_a - c_sym_ngk * I_a)
         pull_ngk = (d_ngk - de_exp) / unc
         ngk_abs_errs_MeV.append(abs(d_ngk - de_exp))
@@ -500,6 +508,11 @@ def run_probe() -> dict[str, Any]:
         "anti_fit_protocol": {
             "fitted_parameters": 0,
             "selected": "none",
+            "external_inputs": [
+                "arm_A_NGK: Nakayama-Galeao-Krmpotic (1982) empirical law 26 A^(-1/3) - 18.5 (N-Z)/A MeV (literature fit, not a QOU arm)",
+                "solar SNU: GS98 / AGSS09 standard-solar-model rates x (QOU/PDG)^2 x P_ee",
+                "E_res: measured NuFIT 6.0 Delta m^2_31 (QOU_F3_markov_x_NuFIT60_dm31; F3/F10)",
+            ],
             "q0_anchor": "proton",
             "calibration_inputs": ["Cal_e (m_e)", "Cal_q (m_p/m_e -> q_0)", "Cal_pi (m_{pi^+-})"],
             "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/Nuclear/QOUSubstrateNuclearContinuumBridge.lean",
@@ -628,11 +641,13 @@ def main() -> int:
         output_dir=HERE,
     )
     wb.set_description(
-        "Nuclear Wave-10 zero-fit Gamow-Teller Giant Resonance (GTGR vs IAS) splittings across "
+        "Nuclear Wave-10 Gamow-Teller Giant Resonance (GTGR vs IAS) splittings across "
         "48Ca/90Zr/112,120,124Sn/208Pb, exact model-independent Ikeda Sum Rule S_GT- - S_GT+ = 3(N-Z) "
         "with Lorentz-Lorenz Delta(1232)-hole quenching vs RCNP 90Zr, and 3-flavor solar MSW capture "
         "on 37Cl (Homestake) and 71Ga (GALLEX/GNO/SAGE) (105-dps flint.arb working / 85-dps output, "
-        "95-dps mpmath cross-checked, 0 fitted parameters, selected = none)"
+        "95-dps mpmath cross-checked, selected = none). External inputs (tier-1 remedy #17): the published "
+        "GTGR-IAS splitting arm_A_NGK is the Nakayama-Galeao-Krmpotic 1982 empirical law, not a QOU arm; the "
+        "solar SNU use GS98/AGSS09 SSM rates and the measured NuFIT Delta m^2_31."
     )
 
     gt = data["gtgr_ias_splitting_6_nuclei"]

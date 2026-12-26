@@ -208,6 +208,40 @@
         "reviewed_sha": "c34e3637da0f380850feee5dfdf960ee3a38f4df",
         "evidence": "Fresh read of the merged text (main's wording of the bar-involution paragraph together with this branch's heading), its proof and the Lean. The three claims are the three conjuncts of QOU.Interactions.q_beta_cos_resummation_full: |Q cos a| <= |Q|; half the trace of an operator on a finite-dimensional complex space is cos a when its characteristic polynomial has exactly the roots e^{ia}, e^{-ia}; a(1/q) + a(q) = (q^2-1)^2/(2q^2), and a(1/q) != -a(q), for q > 0, q != 1. The text now restricts the last claim to q > 0, which is the Lean hypothesis; z(1/q) = 1/(q^3+q) and z(1/q) != z(q) are markovZD_inv and markovZD_bar_ne. The spectrum is assumed in both text and Lean. The aside that equality holds exactly when q^4 = 1 is derived in the narrative proof and is not part of the Lean statement.",
         "notes": "The reviewer also wrote this branch's change to the block; main's change to it came from another thread."
+      },
+      {
+        "field_hash": {
+          "md": "8d30672ab04b",
+          "ts": "db95268dd09c",
+          "lean": "fd2a8578aa19",
+          "lean_statement": "d2f70bb0296c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:06:03.451Z",
+        "reviewed_sha": "8cc4edf9e3daee858a5e2e4db79c166a798be2fc",
+        "evidence": "Only change: removed a sentence linking the retired cos-resummation comparison block; statement, proof and Lean ref unchanged. Reviewed 2026-12-22."
+      },
+      {
+        "field_hash": {
+          "md": "b02f8bb58a20",
+          "ts": "db95268dd09c",
+          "lean": "fd2a8578aa19",
+          "lean_statement": "d2f70bb0296c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:13:45.779Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "notes": "Commentary restricted to q > 0, as the proof already argues; Lean unchanged. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
       }
     ],
     "milnor-amalgamated-flow": [

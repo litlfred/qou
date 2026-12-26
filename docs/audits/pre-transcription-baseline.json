@@ -67,6 +67,9 @@
   "QOU/BraidsAndKnots/CupChangeOfGenerators.lean": {
    "stage": 4
   },
+  "QOU/BraidsAndKnots/CupCongruence.lean": {
+   "stage": 3
+  },
   "QOU/BraidsAndKnots/DeltaLambdaSignRule.lean": {
    "stage": 4
   },
@@ -2150,10 +2153,10 @@
    "stage": 4
   },
   "QOU/MassTheory/BridgeAHeckeIndependence.lean": {
-   "stage": 3
+   "stage": 2
   },
   "QOU/MassTheory/BridgeASimpleFibreNotHecke.lean": {
-   "stage": 3
+   "stage": 2
   },
   "QOU/MassTheory/BringS4LegendreFamily.lean": {
    "stage": 4

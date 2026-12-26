@@ -106,7 +106,6 @@ export default chapter({
         "topological-mass-categorical-proof",
         "drinfeld-kohno-theorem",
         "pentagon-pachner-moebius",
-        "tetrahedral-net-symmetry",
         "quantum-six-j-identities",
         "quantum-six-j-identities-proof",
         "quantum-six-j-root-of-unity",
@@ -127,6 +126,7 @@ export default chapter({
         "feynman-markov-identification-proof",
         "feynman-categorical-trace",
         "feynman-categorical-trace-proof",
+        "feynman-weight-and-mass-readings",
       ],
     }),
     section({
@@ -148,6 +148,8 @@ export default chapter({
         "markov-trace-gram-determinant-proof",
         "markov-trace-frobenius-selection",
         "markov-trace-frobenius-selection-proof",
+        "markov-block-measure",
+        "markov-block-measure-proof",
         "borromean-markov-trace-closed-form",
         "borromean-markov-trace-closed-form-proof",
         "h3-markov-wenzl-weights",
@@ -216,8 +218,6 @@ export default chapter({
       blocks: [
         "complex-volume-intro",
         "binding-qbeta-complex-volume",
-        "figure-eight-leading-complex-volume",
-        "figure-eight-quartic-complex-volume",
         "q-tetrahedron-algebra-leonard-hinge-bridge",
         "q-tetrahedron-algebra-leonard-hinge-bridge-proof",
         "whipple-rotation-intertwining",

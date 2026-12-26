@@ -68,7 +68,8 @@ theorem flavours_proportional_on_Pm (hq : q ≠ 0) (hs : IsLetter q s) :
     q • (s * Pm q s) = q⁻¹ • (flip q s * Pm q s) := by
   rw [eigen_minus hq hs, flip_eigen_minus hq hs, smul_smul, smul_smul]
   congr 1
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- `σ = q P₊ − q⁻¹ P₋`. -/
 theorem sigma_split (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :

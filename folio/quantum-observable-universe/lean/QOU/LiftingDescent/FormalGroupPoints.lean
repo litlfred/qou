@@ -177,6 +177,14 @@ def multiplicativePtEquiv (R : Type*) [CommRing R] (τ : Type*) :
     show 1 + subst2 a.val b.val (multiplicativeF ()) = (1 + a.val ()) * (1 + b.val ())
     rw [subst2_multiplicativeF a.noConst b.noConst]; ring
 
+/-- **`Ĝ_m(𝔪) ≃* 1 + 𝔪`, as a statement.** The points of the multiplicative formal group law with
+values in the maximal ideal of `R⟦τ⟧` form a monoid isomorphic to the series with constant term `1`,
+by `a ↦ 1 + a`. The isomorphism is `multiplicativePtEquiv`. -/
+theorem multiplicativePt_iso (R : Type*) [CommRing R] (τ : Type*) :
+    ∃ e : Pt (multiplicative (R := R)) τ ≃* onePlusMax R τ,
+      ∀ a, (e a : MvPowerSeries τ R) = 1 + a.val () :=
+  ⟨multiplicativePtEquiv R τ, fun _ => rfl⟩
+
 end
 
 end FormalGroups

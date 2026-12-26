@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:maximal-torus-kms-csco-and-sl3-modular",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46.csco_process_times_clock_complete_iff_rank_two",
+    ref: "qou:QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46.maximal_torus_kms_csco_and_sl3_modular",
     validation: "leanok",
   },
   title:

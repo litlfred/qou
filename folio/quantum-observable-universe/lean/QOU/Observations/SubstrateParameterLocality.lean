@@ -97,8 +97,11 @@ Between any two substrate pins `q_p, q_μ ≠ 1`, the relative shift in `c_q` is
 theorem cq_anchor_relative_shift (qp qmu : F) (hp : qp - 1 ≠ 0) (hmu : qmu - 1 ≠ 0) :
     (cq qp - cq qmu) / cq qp = (qmu - qp) / (qmu - 1) := by
   unfold cq
-  field_simp [hp, hmu]
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (qp*qmu*(qp - 1)⁻¹*(qmu - 1)⁻¹ - qp*(qp - 1)⁻¹*(qmu - 1)⁻¹ - qp*(qp - 1)⁻¹
+      - qmu*(qp - 1)⁻¹*(qmu - 1)⁻¹ + qmu*(qmu - 1)⁻¹ + (qp - 1)⁻¹*(qmu - 1)⁻¹
+      + (qp - 1)⁻¹ - (qmu - 1)⁻¹) * (mul_inv_cancel₀ hp)
+      + (-(qp - 1)⁻¹^2*(qp - 1)^2) * (mul_inv_cancel₀ hmu)
 
 /-- **Bean `qou-1u7x`: Mass-ratio sensitivity equals `−2 · c_q(q)`.** -/
 theorem kappaMu_eq_neg_two_cq (q : F) :
@@ -121,7 +124,9 @@ theorem covariation_ratio_alpha3 (q qi : F)
     kappaMu q / kappaAlpha3 q qi =
       (q ^ 2 + 1 + qi ^ 2) / ((q - 1) * (q ^ 2 - qi ^ 2)) := by
   unfold kappaMu kappaAlpha3
-  field_simp [h2, hq1, hdiff, hq3]
+  rw [div_div_div_eq, div_eq_div_iff (mul_ne_zero hq1 (mul_ne_zero (neg_ne_zero.mpr h2) hdiff))
+    (mul_ne_zero hq1 hdiff)]
+  ring
 
 /-- **Bean `qou-1u7x`: Closed-form co-variation slope `R_{μ/α}^{[2]}(q)`.** -/
 theorem covariation_ratio_alpha2 (q qi : F)
@@ -129,7 +134,8 @@ theorem covariation_ratio_alpha2 (q qi : F)
     kappaMu q / kappaAlpha2 q qi =
       2 * (q + qi) / ((q - 1) * (q - qi)) := by
   unfold kappaMu kappaAlpha2
-  field_simp [hq1, hdiff, hq2]
+  rw [div_div_div_eq, div_eq_div_iff (mul_ne_zero hq1 (neg_ne_zero.mpr hdiff)) (mul_ne_zero hq1 hdiff)]
+  ring
 
 /-- **Bean `i5p0`: Homogeneous `1 / ℏ_q` enhancement cancels in lepton mass ratios.**
 If a per-braid tower functional scales homogeneously as `F̃_q(K) = h⁻¹ · F_0(K)`

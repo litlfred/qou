@@ -154,6 +154,7 @@ export default chapter({
         "sm-params-theta-qcd",
         "nearest-neighbor-complex-cayley-su3",
         "nearest-neighbor-complex-cayley-su3-proof",
+        "per-generation-z5-charge",
         "strong-cp-nearest-neighbor-su3-coupling",
         "nearest-neighbor-complex-cayley-su3-comparison",
         "sm-params-neutrino",

@@ -121,7 +121,8 @@ def multiChannelRate (r : ℕ) (q : K) : K := multiChannelAmp r q ^ 2
 theorem singlePassageAmp_eq (q : K) (hq : q ≠ 0) :
     singlePassageAmp q = q ^ 2 - 1 := by
   unfold singlePassageAmp
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-1) * (mul_inv_cancel₀ hq)
 
 /-- **Exact `(q² - 1)` degree table across `r = 1, 2, 4` independent Sweedler channels:**
 - `r = 1` (single passage): amplitude `(q² - 1)`, squared rate `(q² - 1)²`;

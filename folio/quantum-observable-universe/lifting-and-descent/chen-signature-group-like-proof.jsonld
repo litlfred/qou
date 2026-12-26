@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-chen-signature-group-like",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:chen-signature-group-like",
+  "kind": "proof",
+  "title": "Proof that Chen signatures are shuffle group-like",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-chen-signature-group-like"
+  ],
+  "text": "chen-signature-group-like-proof.md",
+  "provenance": "authored"
+}

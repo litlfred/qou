@@ -43,7 +43,7 @@ in a commutative ring. This needs `m ≥ 1`, which holds in the source's one use
 two cited lemmas of Tran are hypotheses. No property of the knot or of `t` is assumed.
 
 -- Ref: [nguyen-tran-2021] Lemma 2.1, §2, p. 3
--- Ref: [tran2014] Lemmas 3.2, 3.3, §2, pp. 4–5
+-- Ref: [tran2014] Lemmas 3.2, 3.3, §2, pp. 4–5 (numbered Lemmas 2.2, 2.3 in arXiv:1404.0331v1)
 -/
 
 namespace QOU.BraidsAndKnots.NguyenTran
