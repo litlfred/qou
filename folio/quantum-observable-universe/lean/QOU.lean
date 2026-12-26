@@ -3743,6 +3743,7 @@ import QOU.MassTheory.MuonQedEwAndFigureEightFramingBridge
 import QOU.MassTheory.MuonQuantumVolume
 import QOU.MassTheory.MuonReadoutSchwarzian
 import QOU.MassTheory.MuonSeriesCollapse
+import QOU.MassTheory.MuonTransseriesNoRescue
 import QOU.MassTheory.NaStokesKeystone
 import QOU.MassTheory.NeutronProtonEMSign
 import QOU.MassTheory.NonAbelianLatticeStokes
