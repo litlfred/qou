@@ -71,16 +71,15 @@ lemma speed_bdry {k : OpenPartialHomeomorph M R3} {E : ℝ} {e : Fin 4 → ℝ �
   filter_upwards [h1] with t h2 ht
   exact (h2 ht).trans_eq (by ring)
 
-/-- **The linking number with the boundary of a cell in a chart.** -/
-theorem link_cell_le (hμ : IsVolumeForm μ) {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k)
-    {ρ E A R : ℝ} (hE0 : 0 ≤ E) (hR : ρ + 4 * E < R) {a : ℝ → M} (ha : IsLoop I a)
-    (hA : ∀ᵐ s : ℝ, s ∈ Icc (0 : ℝ) 1 → a s ∈ k.source → nrm (k (a s)) ≤ R →
-      nrm (deriv (fun t => k (a t)) s) ≤ A) {e : Fin 4 → ℝ → M}
+/-- The linking number with the boundary of a cell in a chart, by the absolute Gauss integrals. -/
+theorem link_cell_gauss (hμ : IsVolumeForm μ) {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k)
+    {ρ E R : ℝ} (hE0 : 0 ≤ E) (hR : ρ + 4 * E < R) {a : ℝ → M} (ha : IsLoop I a)
+    {e : Fin 4 → ℝ → M}
     (hc : CellEnds (e 0) (e 1) (e 2) (e 3)) (hs : ∀ i, PiecewiseC1 I (e i) 1)
     (hin : ∀ i, ∀ t ∈ Icc (0 : ℝ) 1, e i t ∈ k.source ∧ nrm (k (e i t)) ≤ ρ)
     (hE : ∀ i, ∀ᵐ t : ℝ, t ∈ Icc (0 : ℝ) 1 → nrm (deriv (fun t => k (e i t)) t) ≤ E)
     {n : ℤ} (hn : Link μ a (bdry (e 0) (e 1) (e 2) (e 3)) n) :
-    ENNReal.ofReal |(n : ℝ)| ≤ 4 * ∑ i, ENNReal.ofReal (6 * (A * E)) * dbl k R a (e i) := by
+    ENNReal.ofReal |(n : ℝ)| ≤ 4 * ∑ i, absGauss k R a (e i) := by
   obtain ⟨σ, hσ0, hσ⟩ := exists_chart_sign hk hμ
   have hb : IsLoop I (bdry (e 0) (e 1) (e 2) (e 3)) := isLoop_bdry hc (hs 0) (hs 1) (hs 2) (hs 3)
   have hbin : ∀ t ∈ Icc (0 : ℝ) 1, bdry (e 0) (e 1) (e 2) (e 3) t ∈ k.source ∧
@@ -97,13 +96,26 @@ theorem link_cell_le (hμ : IsVolumeForm μ) {k : OpenPartialHomeomorph M R3} (h
     rw [h1, abs_mul]
     exact mul_le_of_le_one_left (abs_nonneg _) hσ1
   have hac := continuousOn_of_piecewise ha.piecewise
-  have h4 : ∀ i, absGauss k R a (e i) ≤ ENNReal.ofReal (6 * (A * E)) * dbl k R a (e i) := fun i =>
-    absGauss_le_kap hac hA (fun t ht => ⟨(hin i t ht).1, (hin i t ht).2.trans (by linarith)⟩) (hE i)
-  refine (ENNReal.ofReal_le_ofReal h3).trans (h2.trans (mul_le_mul_left' ?_ _))
+  refine (ENNReal.ofReal_le_ofReal h3).trans (h2.trans (mul_le_mul_left' (le_of_eq ?_) _))
   rw [absGauss_bdry R hac fun c hc => ?_, Fin.sum_univ_four]
-  · exact add_le_add (add_le_add (add_le_add (h4 0) (h4 1)) (h4 2)) (h4 3)
-  · rcases hc with rfl | rfl | rfl | rfl
-    all_goals exact ⟨continuousOn_of_piecewise (hs _), fun t ht => (hin _ t ht).1⟩
+  rcases hc with rfl | rfl | rfl | rfl
+  all_goals exact ⟨continuousOn_of_piecewise (hs _), fun t ht => (hin _ t ht).1⟩
+
+/-- **The linking number with the boundary of a cell in a chart.** -/
+theorem link_cell_le (hμ : IsVolumeForm μ) {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k)
+    {ρ E A R : ℝ} (hE0 : 0 ≤ E) (hR : ρ + 4 * E < R) {a : ℝ → M} (ha : IsLoop I a)
+    (hA : ∀ᵐ s : ℝ, s ∈ Icc (0 : ℝ) 1 → a s ∈ k.source → nrm (k (a s)) ≤ R →
+      nrm (deriv (fun t => k (a t)) s) ≤ A) {e : Fin 4 → ℝ → M}
+    (hc : CellEnds (e 0) (e 1) (e 2) (e 3)) (hs : ∀ i, PiecewiseC1 I (e i) 1)
+    (hin : ∀ i, ∀ t ∈ Icc (0 : ℝ) 1, e i t ∈ k.source ∧ nrm (k (e i t)) ≤ ρ)
+    (hE : ∀ i, ∀ᵐ t : ℝ, t ∈ Icc (0 : ℝ) 1 → nrm (deriv (fun t => k (e i t)) t) ≤ E)
+    {n : ℤ} (hn : Link μ a (bdry (e 0) (e 1) (e 2) (e 3)) n) :
+    ENNReal.ofReal |(n : ℝ)| ≤ 4 * ∑ i, ENNReal.ofReal (6 * (A * E)) * dbl k R a (e i) := by
+  have hac := continuousOn_of_piecewise ha.piecewise
+  refine (link_cell_gauss hμ hk hE0 hR ha hc hs hin hE hn).trans
+    (mul_le_mul_left' (Finset.sum_le_sum fun i _ => ?_) _)
+  exact absGauss_le_kap hac hA (fun t ht => ⟨(hin i t ht).1, (hin i t ht).2.trans (by linarith)⟩)
+    (hE i)
 
 end
 

@@ -193,6 +193,27 @@ lemma measurable_dbl {k : OpenPartialHomeomorph M R3} {R : ℝ} {a e : M → ℝ
   simp_rw [dbl_prod ha he]
   exact (measurable_kap4 ha he k R).lintegral_prod_right'
 
+omit [CompactSpace M] [ChartedSpace H M] [IsManifold I ∞ M] in
+/-- The mean of the double integral, from the mean at fixed times. -/
+lemma mean_dbl_of [SFinite ν] {a e : M → ℝ → M}
+    (ha : Measurable fun z : M × ℝ => a z.1 (cut z.2))
+    (he : Measurable fun z : M × ℝ => e z.1 (cut z.2)) {k : OpenPartialHomeomorph M R3} {R : ℝ}
+    {C : ℝ≥0∞} (h : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
+      ∫⁻ x, ∫⁻ y, kap k R (a x s) (e y t) ∂ν ∂ν ≤ C) :
+    ∫⁻ z, dbl k R (a z.1) (e z.2) ∂(ν.prod ν) ≤ C := by
+  have hm := measurable_kap4 ha he k R
+  simp_rw [dbl_prod ha he]
+  rw [lintegral_lintegral_swap hm.aemeasurable]
+  have h2 : ∀ w : ℝ × ℝ, ∫⁻ z, kap k R (a z.1 (cut w.1)) (e z.2 (cut w.2)) ∂(ν.prod ν) ≤ C :=
+    fun w => by
+      have h3 : Measurable fun z : M × M => kap k R (a z.1 (cut w.1)) (e z.2 (cut w.2)) :=
+        hm.comp (measurable_id.prodMk measurable_const)
+      rw [lintegral_prod _ h3.aemeasurable]
+      exact h _ (cut_mem _) _ (cut_mem _)
+  refine (lintegral_mono h2).trans ?_
+  rw [lintegral_const, ← univ_prod_univ, Measure.prod_prod]
+  simp
+
 /-- **The mean of the double integral of the kernel over two families of curves.** -/
 theorem mean_dbl [IsFiniteMeasure ν] (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
     (hμ : IsVolumeForm μ) (hν : IsVolumeMeasure μ ν) {a : P → M → ℝ → M} (ha : Fam I ν m a)
@@ -202,19 +223,29 @@ theorem mean_dbl [IsFiniteMeasure ν] (hI : ∀ x : M, extChartAt I x x ∈ inte
     {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) (R : ℝ) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ p q, ∫⁻ z, dbl k R (a p z.1) (e q z.2) ∂(ν.prod ν) ≤ C := by
   obtain ⟨C, hC, h1⟩ := mean_kap hI hμ hν ha he hem hk R
-  refine ⟨C, hC, fun p q => ?_⟩
-  have hm := measurable_kap4 (ham p) (hec q) k R
-  simp_rw [dbl_prod (ham p) (hec q)]
+  exact ⟨C, hC, fun p q => mean_dbl_of (ham p) (hec q) (h1 p q)⟩
+
+/-- The mean of the double integral, if the first curves are spread out over all of the manifold. -/
+theorem mean_dbl_spread [IsFiniteMeasure ν] (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
+    (hμ : IsVolumeForm μ) (hν : IsVolumeMeasure μ ν) {k : OpenPartialHomeomorph M R3}
+    (hk : SmoothChart I k) (R : ℝ) {c : ℝ≥0∞} (hc : c ≠ ⊤) : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧
+      ∀ a e : M → ℝ → M, (∀ t ∈ Icc (0 : ℝ) 1, Measurable fun x => a x t) →
+        (Measurable fun z : M × ℝ => a z.1 (cut z.2)) →
+        (Measurable fun z : M × ℝ => e z.1 (cut z.2)) →
+        (∀ t ∈ Icc (0 : ℝ) 1, ∀ A, MeasurableSet A → ν {x | a x t ∈ A} ≤ c * ν A) →
+          ∫⁻ z, dbl k R (a z.1) (e z.2) ∂(ν.prod ν) ≤ C := by
+  obtain ⟨D, hD, h1⟩ := exists_kap_le hI hμ hν hk R
+  have hfin : ν univ ≠ ⊤ := measure_ne_top _ _
+  refine ⟨c * D * ν univ, by finiteness, fun a e ha ham hem hs => ?_⟩
+  refine mean_dbl_of ham hem fun s hs' t ht => ?_
+  have hm : Measurable fun z : M × M => kap k R (a z.1 s) (e z.2 t) := by
+    have h2 : Measurable fun y => e y (cut t) := hem.comp (measurable_id.prodMk measurable_const)
+    simp only [cut_eq ht] at h2
+    exact (measurable_kap k R).comp (((ha s hs').comp measurable_fst).prodMk
+      (h2.comp measurable_snd))
   rw [lintegral_lintegral_swap hm.aemeasurable]
-  have h2 : ∀ w : ℝ × ℝ, ∫⁻ z, kap k R (a p z.1 (cut w.1)) (e q z.2 (cut w.2)) ∂(ν.prod ν) ≤ C :=
-    fun w => by
-      have h3 : Measurable fun z : M × M => kap k R (a p z.1 (cut w.1)) (e q z.2 (cut w.2)) :=
-        hm.comp (measurable_id.prodMk measurable_const)
-      rw [lintegral_prod _ h3.aemeasurable]
-      exact h1 p q _ (cut_mem _) _ (cut_mem _)
-  refine (lintegral_mono h2).trans ?_
-  rw [lintegral_const, ← univ_prod_univ, Measure.prod_prod]
-  simp
+  exact (lintegral_mono fun y => lintegral_kap_comp_le h1 (ha s hs') (hs s hs') _).trans_eq
+    (lintegral_const _)
 
 end
 
