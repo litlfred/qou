@@ -215,8 +215,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1465 | 1447 | **1447 sorry-free (98.8%)** |
-| | Conjectures (open) | 345 | 302 | **227 class-axiomatised (65.8%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1472 | 1455 | **1455 sorry-free (98.8%)** |
+| | Conjectures (open) | 344 | 301 | **226 class-axiomatised (65.7%)** |
 | | Definitions | 359 | 352 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -718,6 +718,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.KummerLevels` | `KummerLevels.lean` |
 | `MathlibExt.KummerTower` | `KummerTower.lean` |
 | `MathlibExt.KunnethUnit` | `KunnethUnit.lean` |
+| `MathlibExt.LabelledCrossings` | `LabelledCrossings.lean` |
 | `MathlibExt.LadderCyclotomic` | `LadderCyclotomic.lean` |
 | `MathlibExt.LagrangeCoeffSum` | `LagrangeCoeffSum.lean` |
 | `MathlibExt.LagrangeCornerNodeSum` | `LagrangeCornerNodeSum.lean` |
