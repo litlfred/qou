@@ -23,6 +23,7 @@ Archimedean step: T3 `exists_tangent_of_two_eigenvalues`
 namespace QOU.InformationTheory
 
 open Filter Topology
+open scoped commutatorElement
 
 variable {𝓡 : Type*} [CStarAlgebra 𝓡] [Nontrivial 𝓡]
 

@@ -36,9 +36,10 @@ theorem centre_profile_decay {u : ℝ} (hu0 : 0 ≤ u) (hu : u ≤ 2 * π) :
     have h4 : HasDerivAt (fun w : ℝ => (w - π) ^ 2 / (4 * π)) ((w - π) / (2 * π)) w := by
       have := (((hasDerivAt_id w).sub_const π).pow 2).div_const (4 * π)
       convert this using 1
-      simp; field_simp; ring
+      all_goals first | (funext s; simp) | (simp only [id]; field_simp; ring)
     have hsum := ((h1.add (h2.const_mul 2)).sub (h3.const_mul 2)).add h4
     convert hsum using 1
+    all_goals try (funext s; simp only [hψ, Pi.add_apply, Pi.sub_apply, Function.comp_apply, id]; done)
     · -- the derivative value
       simp only [hψ']
       have hc : 0 < Real.cos (w / 4) := Real.cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩

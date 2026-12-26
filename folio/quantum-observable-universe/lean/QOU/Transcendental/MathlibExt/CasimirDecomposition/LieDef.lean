@@ -14,6 +14,8 @@ Archimedean step: T3 `CasimirDecomposition.lie_def`
 
 namespace MathlibExt.CasimirDecomposition
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open Set Function MeasureTheory Filter SmoothVectors EquivariantForms EquivariantDecomposition
   LieCohomology
 open scoped Topology InnerProductSpace TensorProduct
