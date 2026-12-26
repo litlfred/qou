@@ -22,7 +22,7 @@ Held by "Prove cited information and knot results in Lean" (lane R5-N7), session
 ## Done when
 - [x] The changed files compile, with every file that imports them.
 - [ ] The checks pass.
-- [ ] An agent other than the author reads the nine statements against the sources and signs here.
+- [x] An agent other than the author reads the nine statements against the sources and signs here.
 
 ## Second reading (2026-12-26)
 
@@ -38,6 +38,6 @@ Signed, the Lean statement covers the whole printed statement:
 - arxiv-1606.01978v2#theorem:4.5 (`theorem_4_5`). The introduction of the source excludes G₂. The number of `(` uses the weight of c^ℓ, as the remark after Definition 4.3 of the source requires.
 - arxiv-1606.01978v2#theorem:2.12 (`theorem_2_12`). The source states two things for each reduced word: the 𝒜-span is L(∞), and the classes are B(∞). The G₂ clause gives both for both words, so it says as much as the source. It does not repeat linear independence, which part 1 states and `G2.coords` proves. The root vectors in `G2.B` are given by formulas, not by Lusztig's operators T_i. I checked them by exact computation over ℚ(q): in the weights (1,1), (1,2), (1,3), (2,3) the PBW monomials are orthogonal for the form on U_q^- and have the norms ∏ 1/(1 - q_β^{2s}). By induction on the height this fixes each root vector up to sign, and the theorem itself fixes the sign. The second word follows by σ.
 
-Not signed yet:
+- conway-sloane1997#theorem:2.4 (`contactPolytope_reciprocity`), at commit 1b06062782. At 99631a9de7 the clause S'(0) = 1 was missing; it is now part of the theorem (`height_zero_iff`). Compiled, standard axioms only. Neither of us has the text of the paper: the comparison is with the recorded statement in candidates.json.
 
-- conway-sloane1997#theorem:2.4 (`contactPolytope_reciprocity`). The recorded statement also says S'(0) = 1. The Lean theorem starts at r = 1. The missing clause is `height_zero_iff` in /mnt/project-files/second-readings/height_zero_iff.lean, compiled: for a torsion-free M, u has height 0 exactly when u = 0. With it as a clause of the theorem the statement is complete. I compared with candidates.json, not with the paper.
+With this all nine statements are signed.
