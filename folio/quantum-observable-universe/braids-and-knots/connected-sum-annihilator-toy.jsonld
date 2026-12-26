@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-connected-sum-annihilator-toy",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:connected-sum-annihilator-toy",
+  "kind": "proposition",
+  "title": "First-order shift annihilators are not carried across pointwise products: a toy model",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-connected-sum-multiplicativity"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-connected-sum-annihilator-toy"
+  ],
+  "tags": [
+    "connected-sum",
+    "recurrence",
+    "annihilator",
+    "toy-model",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.Eightfold.ConnectedSumProbe.annihilator_not_monotone",
+  "text": "connected-sum-annihilator-toy.md",
+  "provenance": "authored"
+}

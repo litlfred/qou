@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-commutative-image-degeneration",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:commutative-image-degeneration",
+  "kind": "proposition",
+  "title": "In a commutative ring the braid relation identifies two Hecke generators",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-groebner-shirshov-basis"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-commutative-image-degeneration"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "operator-basis",
+    "commutative-image",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.Eightfold.braid_forces_eq",
+  "text": "commutative-image-degeneration.md",
+  "provenance": "authored"
+}

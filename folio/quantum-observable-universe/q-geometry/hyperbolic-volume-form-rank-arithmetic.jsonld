@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-hyperbolic-volume-form-rank-arithmetic",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hyperbolic-volume-form-rank-arithmetic",
+  "kind": "remark",
+  "title": "A degree-three form on a real three-manifold is not a complex rank-three object: the arithmetic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-contact-distribution-rank-arithmetic"
+  ],
+  "tags": [
+    "q-geometry",
+    "hyperbolic-volume",
+    "volume-form",
+    "no-go",
+    "arithmetic"
+  ],
+  "leanRef": "qou:QOU.Eightfold.HyperbolicVolumeFormType.degree_three_but_real_rank_three",
+  "text": "hyperbolic-volume-form-rank-arithmetic.md",
+  "provenance": "authored"
+}

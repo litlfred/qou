@@ -1,0 +1,9 @@
+*Let $R$ be a commutative ring and $q, \bar q \in R$. Call $s \in R$ a Hecke element if $s^2 = (q - \bar q)\,s + 1$. Then:*
+
+1. *Every Hecke element is a unit, with inverse $s - (q - \bar q)$ (`isUnit_of_heckeQuad`).*
+2. *If $s_0, s_1$ are Hecke elements and $s_0 s_1 s_0 = s_1 s_0 s_1$, then $s_0 = s_1$ (`braid_forces_eq`).*
+3. *If moreover $q\bar q = 1$, then $(s - q)(s + \bar q) = 0$ for every Hecke element $s$ (`heckeQuad_factor`); if $R$ is also a domain, then $s = q$ or $s = -\bar q$ (`eq_or_eq_of_heckeQuad`).*
+
+Read with $\bar q = q^{-1}$, item 2 says the following. Send the generators $\sigma_0, \sigma_1$ of $H_3(q)$ to elements $s_0, s_1$ of a commutative ring by a map that respects the quadratic relation and the braid relation. Then $s_0 = s_1$. So the images of the six normal-form words $1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0$ of [the Gröbner–Shirshov basis](#prop:hecke-groebner-shirshov-basis) are $1, s, s, s^2, s^2, s^3$ with $s = s_0$. In particular $\sigma_0$ and $\sigma_1$ have the same image, and so do $\sigma_0\sigma_1$ and $\sigma_1\sigma_0$ (`operator_basis_degenerates`). By the quadratic relation, $s^2 = (q - \bar q)s + 1$ and $s^3 = (q - \bar q)s^2 + s$.
+
+> **Scope.** Item 2 needs only the quadratic relation for $s_0$ and $s_1$ and the braid relation; it does not use $q\bar q = 1$ or any domain hypothesis. Item 3 needs $q\bar q = 1$, and its second half needs $R$ to be a domain. The Lean theorem `operator_basis_degenerates` also states that the six images lie in `Ideal.span {1, s₀}`. That ideal contains $1$, so it is all of $R$, and that clause carries no bound on the dimension of the image. Nothing in this module mentions a manifold, a skein module or the exceptional divisor. Applying item 2 to an action of $H_3(q)$ on a free module of rank $1$, whose endomorphism ring is commutative, is a reading. That any such module arises on the exceptional divisor is not proved.
