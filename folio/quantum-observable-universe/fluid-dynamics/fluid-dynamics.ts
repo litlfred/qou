@@ -59,6 +59,46 @@ export default chapter({
     }),
 
     section({
+      title: "Energy budgets and triads on $\\mathcal{O}_q(\\mathrm{SU}(2))$",
+      label: "sec:qsu2-energy-budgets",
+      blocks: [
+        "qsu2-energy-budgets-intro",
+        "twisted-transport-energy-budget",
+        "twisted-transport-energy-budget-proof",
+        "haar-energy-budget-q-laplacian",
+        "haar-energy-budget-q-laplacian-proof",
+        "weight-block-ladder-q-laplacian",
+        "weight-block-ladder-q-laplacian-proof",
+        "oq-su2-q-laplacian-eigenbasis",
+        "oq-su2-q-laplacian-eigenbasis-proof",
+        "triad-weight-selection-twisted-skew",
+        "triad-weight-selection-twisted-skew-proof",
+        "derivation-transport-triad-conservation",
+        "derivation-transport-triad-conservation-proof",
+        "skew-symmetrised-advection",
+        "skew-symmetrised-advection-proof",
+      ],
+    }),
+
+    section({
+      title: "Little $q$-Legendre modes: which triads couple, and how far",
+      label: "sec:q-legendre-triads",
+      blocks: [
+        "q-legendre-triads-intro",
+        "little-q-legendre-norm-recurrence",
+        "little-q-legendre-norm-recurrence-proof",
+        "triad-coupling-spectral-sign-law",
+        "triad-coupling-spectral-sign-law-proof",
+        "raising-coupling-range-near-one",
+        "raising-coupling-range-near-one-proof",
+        "one-link-transfer-dissipation-scales",
+        "one-link-transfer-dissipation-scales-proof",
+        "forward-chain-cut-flux",
+        "forward-chain-cut-flux-proof",
+      ],
+    }),
+
+    section({
       title: "Vortex spectrum and helicity",
       label: "sec:vortex-spectrum",
       blocks: [
