@@ -81,6 +81,29 @@ def weightTraceFunctional (q : R) :
     Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R :=
   fun Mp Mn => epsN q Mn - epsP q Mp
 
+/-- **The β-decay functional** (`def:decay-functional-weight-trace`), with the down quark on the line
+`K = q` (label of 2026-12-05): `K^{⊗3}` is `q` on the neutron weight space `udd` and `q⁻¹` on the
+proton weight space `uud`. `epsP` and `epsN` are named after the earlier label: `epsP` is the
+component of weight `q`, `epsN` that of weight `q⁻¹`. -/
+def decayFunctional (q : R) :
+    Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R :=
+  fun Mp Mn => q * Matrix.trace Mn * Ring.inverse (qd2 q ^ 3)
+    - Ring.inverse q * Matrix.trace Mp * Ring.inverse (qd2 q ^ 3)
+
+/-- Exchanging the two labels changes the sign and exchanges the two elements. -/
+theorem decayFunctional_eq_neg (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) :
+    decayFunctional q Mp Mn = -weightTraceFunctional q Mn Mp := by
+  unfold decayFunctional weightTraceFunctional epsN epsP
+  ring
+
+/-- On the γγ base `V³` the functional is `−(q² − 1)P(q)/(q⁴(q² + 1)³)`. The matrices `V3A` act on the
+`(2,1)` weight space, two strands on the line `K = q`, which is the neutron `udd` under this label;
+`V3B` act on the `(1,2)` weight space, the proton `uud`. -/
+theorem decayFunctional_V3 {F : Type*} [Field F] (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+    decayFunctional q (borromeanV3B q) (borromeanV3A q) = -fV3 q := by
+  rw [decayFunctional_eq_neg, ← epsFlavour_V3_eq q hq hq2]
+  rfl
+
 /-- **C1 is a definition.** The functional it names satisfies it. The class has content only once
 the β-decay functional is defined independently of the weight trace; the corpus has no such
 definition (`docs/audits/2026-11-15-one-sided-weak-vertex.md`: vertex placement open). -/
