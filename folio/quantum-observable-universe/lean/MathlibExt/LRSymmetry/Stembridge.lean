@@ -334,7 +334,6 @@ theorem firstFail_clause4 {T : Filling n nu la} (hT : IsSSYT T) {x : SkewCell nu
       refine ⟨hj.2, ?_⟩
       have h1 := Fin.le_iff_val_le_val.1 (hT.1 c ⟨(c.1.1, j), hf⟩ rfl hj.1)
       have h2 := Fin.le_iff_val_le_val.1 (hT.1 ⟨(c.1.1, j), hf⟩ y (by simp only; omega) hj.2)
-      simp only at h1 h2
       omega
     calc _ ≤ (univ.filter fun e : SkewCell nu la => ¬ readLE y.1 e.1 ∧ (T e : ℕ) = k).card +
           (univ.filter fun e : SkewCell nu la =>
@@ -483,7 +482,6 @@ theorem sum_nonlattice (eta : Fin n → ℕ) :
   · intro T hT hne heq
     apply hne
     have := key T hT
-    simp only at heq
     rw [heq] at this
     omega
   · intro T hT
