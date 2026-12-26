@@ -1030,6 +1030,7 @@ import MathlibExt.DiscreteWronskian
 import MathlibExt.DividedPowerBialgebra
 import MathlibExt.DividedPowerHurwitzRing
 import MathlibExt.DomainWallZeroMode
+import MathlibExt.SingleLinkHolonomy
 import MathlibExt.TraceNullBlock
 import MathlibExt.DualFamily
 import MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid
@@ -1628,6 +1629,7 @@ import MathlibExt.TwistedGroupAlgebra.QuasiMatrix
 import MathlibExt.TwistedGroupAlgebra.Simple
 import MathlibExt.UnitGtOneDichotomy
 import MathlibExt.UnitModulus
+import MathlibExt.UnitarySumNorm
 import MathlibExt.UnitsExtend
 import MathlibExt.UqRankTwoFibre
 import MathlibExt.UqSl2Classification
@@ -6735,6 +6737,8 @@ import QOU.Transcendental.Confinement.BondRuleGeneralN
 import QOU.Transcendental.Confinement.ColourWeightAreaLaw
 import QOU.Transcendental.Confinement.CompactGaugeHaarModel
 import QOU.Transcendental.Confinement.ConfinementPhases
+import QOU.Transcendental.Confinement.ExpQuadraticBounds
+import QOU.Transcendental.Confinement.ExponentialTilt
 import QOU.Transcendental.Confinement.FigureEightVolumeBridgeReal
 import QOU.Transcendental.Confinement.HeatBathVarianceLimit
 import QOU.Transcendental.Confinement.KKTMap
@@ -6742,7 +6746,10 @@ import QOU.Transcendental.Confinement.LinkKernelLimit
 import QOU.Transcendental.Confinement.MostowRigidityReal
 import QOU.Transcendental.Confinement.OperatorPositiveTrace
 import QOU.Transcendental.Confinement.PhaseBoundariesFinite
+import QOU.Transcendental.Confinement.SU3Coupling
 import QOU.Transcendental.Confinement.SU3FluxFieldCharge
+import QOU.Transcendental.Confinement.SU3OneLink
+import QOU.Transcendental.Confinement.SU3OneNeighbour
 import QOU.Transcendental.Confinement.SU3OverlapSusceptibility
 import QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal
 import QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal.CrossingEnergyEqOneIff
@@ -6771,6 +6778,7 @@ import QOU.Transcendental.Confinement.SU3Susceptibility
 import QOU.Transcendental.Confinement.SU3SusceptibilityExact
 import QOU.Transcendental.Confinement.SU3SusceptibilityUpper
 import QOU.Transcendental.Confinement.SU3TraceBound
+import QOU.Transcendental.Confinement.SU3TraceMoments
 import QOU.Transcendental.Confinement.SU3UnitaryDesign
 import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
 import QOU.Transcendental.Confinement.SU3WilsonAreaLawExplicit
