@@ -2138,6 +2138,7 @@ import QOU.BringsSurface.HoefsmitBarSelfDual
 import QOU.BringsSurface.HomogeneousThreeBraidGenus
 import QOU.BringsSurface.HqBiFiltration.BiFiltration
 import QOU.BringsSurface.HurwitzBoundAndTriangleGroups
+import QOU.BringsSurface.HurwitzTriangleStatements
 import QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5
 import QOU.BringsSurface.IcosahedralBranchedCoversG2
 import QOU.BringsSurface.IcosahedralExtensions
@@ -2187,6 +2188,13 @@ import QOU.Confinement.AtomicityRankOneToSingleObject
 import QOU.Confinement.AtomicitySelfDualChain
 import QOU.Confinement.AtomicitySelfDualToSymplectic
 import QOU.Confinement.AtomicityTangentForm
+import QOU.Confinement.LieRankEquiv
+import QOU.Confinement.LieRankSlEnd
+import QOU.Confinement.SkewAdjointRankEnd
+import QOU.Confinement.SkewAdjointRankHyperbolic
+import QOU.Confinement.RankGroupLieEnd
+import QOU.Confinement.SkewAdjointRankOdd
+import QOU.Confinement.CommutantDimension
 import QOU.Confinement.BetaEntangledSectorTrace
 import QOU.Confinement.CartanEnergyTransport
 import QOU.Confinement.ChainILPOptimum
@@ -2596,6 +2604,7 @@ import QOU.Core.HeckeBlockTLHecke32
 import QOU.Core.HeckeBlockTLHecke33
 import QOU.Core.HeckeBlockTLHecke41
 import QOU.Core.HeckeBlockTLHecke51
+import QOU.Core.HeckeBraidSurjection
 import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.HeckeDirectLimitAlgebra
 import QOU.Core.HeckeGoldmanIwahori
@@ -3267,7 +3276,7 @@ import QOU.GrobnerShirshov.FilteredSplayPBW
 import QOU.GrobnerShirshov.FlagPanelQuadratic
 import QOU.GrobnerShirshov.Flatness
 import QOU.GrobnerShirshov.HeckeCommRing
-import QOU.GrobnerShirshov.HomogeneousGrading
+import MathlibExt.GrobnerShirshov.HomogeneousGrading
 import QOU.GrobnerShirshov.LiePBW
 import QOU.GrobnerShirshov.LocalConfluenceRefutation
 import QOU.GrobnerShirshov.LocalConfluenceSupportRefutation
@@ -4943,9 +4952,11 @@ import QOU.StandardModel.CosmologyRelicNeutrinoAndRecombinationBridge
 import QOU.StandardModel.CoupledBeyondSmPredictiveSystem
 import QOU.StandardModel.CrossingDressing
 import QOU.StandardModel.CubeRootFrobeniusSwap
+import QOU.StandardModel.CubicalAreaLawVolumeUniform
 import QOU.StandardModel.CubicalClosedSurfaceAnyDim
 import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.StandardModel.CubicalMinimalSurface
+import QOU.StandardModel.CubicalPlaquetteWords
 import QOU.StandardModel.CupLineWordArtefacts
 import QOU.StandardModel.DISSumRulesAndCrewtherBridge
 import QOU.StandardModel.DebyePhononT3DulongPetitAndZPEBridge
@@ -6669,6 +6680,7 @@ import QOU.Transcendental.ConeJacksonLimit
 import QOU.Transcendental.ConeJacksonLimit.ContinuousBlochD
 import QOU.Transcendental.ConeJacksonLimit.FigureEightConeSum
 import QOU.Transcendental.Confinement.BondRuleGeneralN
+import QOU.Transcendental.Confinement.CompactGaugeHaarModel
 import QOU.Transcendental.Confinement.ConfinementPhases
 import QOU.Transcendental.Confinement.FigureEightVolumeBridgeReal
 import QOU.Transcendental.Confinement.KKTMap
@@ -6685,6 +6697,9 @@ import QOU.Transcendental.Confinement.StabilityIndexAnalytic
 import QOU.Transcendental.Confinement.StabilityIndexBlocks
 import QOU.Transcendental.Confinement.StabilityIndexPhase
 import QOU.Transcendental.Confinement.StrictlyFeasibleOpen
+import QOU.Transcendental.Confinement.SU3TraceBound
+import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
+import QOU.Transcendental.Confinement.SU3WilsonAreaLawExplicit
 import QOU.Transcendental.Confinement.WeakChiralityRootLabelReal
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge.CatalanDirichletSeriesLeibniz1213
@@ -11955,7 +11970,7 @@ import QOU.Transcendental.Realisation.AgreeRealisation
 import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Transcendental.Realisation.BernoulliFunRealisation
 import QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation
-import QOU.Transcendental.Realisation.BoseFromQSymmetric
+import MathlibExt.BoseFromQSymmetric
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
 import QOU.Transcendental.Realisation.ConjectureCutRealisation.CutsConvergeIff
 import QOU.Transcendental.Realisation.CutArithmeticRealisation
