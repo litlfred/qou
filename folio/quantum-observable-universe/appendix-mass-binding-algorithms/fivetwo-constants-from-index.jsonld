@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fivetwo-constants-from-index",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fivetwo-constants-from-index",
+  "kind": "proposition",
+  "title": "The $5_2$ Stokes constants 4 and 3 from the tetrahedron index",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tetrahedron-index-degree",
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-stokes-unimodular"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fivetwo-constants-from-index"
+  ],
+  "cites": [
+    "references/garoufalidis-gu-marino2023peacock",
+    "references/garoufalidis-hodgson-rubinstein-segerman2015"
+  ],
+  "tags": [
+    "tetrahedron-index",
+    "stokes",
+    "five-two"
+  ],
+  "leanRef": "qou:QOU.QBeta.FiveTwoIndex.stokes52_matches_S0px52",
+  "text": "fivetwo-constants-from-index.md",
+  "provenance": "authored"
+}

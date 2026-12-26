@@ -15,5 +15,10 @@
    "orders": "all p/n orders, A = 3..6"
   }
  },
- "pass": true
+ "pass": true,
+ "engine": "python",
+ "computedAt": "2026-12-26T15:38:21.825821+00:00",
+ "scriptFile": "chain_factorization_probe.py",
+ "scriptHash": "7c6a0f983f0f",
+ "commitSha": "aa868e52f9451c3741a7c513cae98a60d4115d19"
 }

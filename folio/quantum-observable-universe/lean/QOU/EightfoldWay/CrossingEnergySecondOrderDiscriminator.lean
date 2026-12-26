@@ -516,4 +516,112 @@ theorem qCheb_second_order_discriminators_nonzero
 
 end OrderedNonVanishing
 
+/-! ## Section 5 — The Bundled Proposition (`prop:crossing-energy-second-order-discriminators`) -/
+
+section Bundle
+
+/-- **`prop:crossing-energy-second-order-discriminators` (items 1–5).** Over a commutative ring `R`:
+1. first-order joint blindness of the meson GMO, baryon GMO and both decuplet second differences;
+2. the unit-step (`a = 1`) decuplet curvatures `4 κ (d - 2) [r+1]_q`, `4 κ (d - 2) [r+2]_q`, their
+   cross-multiplied ratio, and the octet lock `GMO(8) = 2 Δ²_low`;
+3. for `q * qi = 1`, the two-step (`a = 2`) curvatures `4 κ h² [r+2]_q`, `4 κ h² [r+4]_q`, their
+   ratio and the octet lock;
+4. for `q * qi = 1`, the `12×` meson GMO `-24 κ h² [r+2]_q`, the `r = 0, c = 0` identity and the
+   singlet shift `+3 δ_mix`;
+5. if moreover `R` carries a strict linear ring order, `1 < q` and `q * qi = 1`: `0 < h²`,
+   `0 < d - 2`, `[m]_q` non-negative and strictly increasing, and for `κ ≠ 0` both
+   discriminators `4 κ (d - 2) [r+1]_q` and `4 κ h² [r+2]_q` are nonzero. -/
+theorem crossing_energy_second_order_discriminators {R : Type*} [CommRing R] :
+    -- (1)
+    (∀ m0 b c : R,
+      mesonGmoAvgOp
+        (fourFirstOrderMass m0 b c 2 0)
+        (fourFirstOrderMass m0 b c 1 1)
+        (fourFirstOrderMass m0 b c 1 (-1))
+        (fourFirstOrderMass m0 b c 0 0) = 0 ∧
+      baryonGmoOp
+        (fourFirstOrderMass m0 b c 1 1)
+        (fourFirstOrderMass m0 b c 0 0)
+        (fourFirstOrderMass m0 b c 2 0)
+        (fourFirstOrderMass m0 b c 1 (-1)) = 0 ∧
+      decupletLowSecondDiff
+        (fourFirstOrderMass m0 b c 3 1)
+        (fourFirstOrderMass m0 b c 2 0)
+        (fourFirstOrderMass m0 b c 1 (-1)) = 0 ∧
+      decupletHighSecondDiff
+        (fourFirstOrderMass m0 b c 2 0)
+        (fourFirstOrderMass m0 b c 1 (-1))
+        (fourFirstOrderMass m0 b c 0 (-2)) = 0) ∧
+    -- (2)
+    (∀ (m0_10 b_10 c_10 m0_8 b_8 c_8 kappa q qi : R) (r : ℕ),
+      let dLow := decupletLowSecondDiff
+        (fourQChebBaryonMass m0_10 b_10 c_10 kappa q qi 1 r 0 3 1)
+        (fourQChebBaryonMass m0_10 b_10 c_10 kappa q qi 1 r 1 2 0)
+        (fourQChebBaryonMass m0_10 b_10 c_10 kappa q qi 1 r 2 1 (-1))
+      let dHigh := decupletHighSecondDiff
+        (fourQChebBaryonMass m0_10 b_10 c_10 kappa q qi 1 r 1 2 0)
+        (fourQChebBaryonMass m0_10 b_10 c_10 kappa q qi 1 r 2 1 (-1))
+        (fourQChebBaryonMass m0_10 b_10 c_10 kappa q qi 1 r 3 0 (-2))
+      let gmo8 := baryonGmoOp
+        (fourQChebBaryonMass m0_8 b_8 c_8 kappa q qi 1 r 0 1 1)
+        (fourQChebBaryonMass m0_8 b_8 c_8 kappa q qi 1 r 1 0 0)
+        (fourQChebBaryonMass m0_8 b_8 c_8 kappa q qi 1 r 1 2 0)
+        (fourQChebBaryonMass m0_8 b_8 c_8 kappa q qi 1 r 2 1 (-1))
+      dLow = 4 * kappa * (loopD q qi - 2) * qCheb q qi (r + 1) ∧
+      dHigh = 4 * kappa * (loopD q qi - 2) * qCheb q qi (r + 2) ∧
+      qCheb q qi (r + 1) * dHigh = qCheb q qi (r + 2) * dLow ∧
+      gmo8 = 8 * kappa * (loopD q qi - 2) * qCheb q qi (r + 1) ∧
+      gmo8 = 2 * dLow) ∧
+    -- (3)
+    (∀ (m0_10 b_10 c_10 m0_8 b_8 c_8 kappa q qi : R), q * qi = 1 → ∀ r : ℕ,
+      let dLow := decupletLowSecondDiff
+        (fourQChebBaryonMass m0_10 b_10 c_10 kappa q qi 2 r 0 3 1)
+        (fourQChebBaryonMass m0_10 b_10 c_10 kappa q qi 2 r 1 2 0)
+        (fourQChebBaryonMass m0_10 b_10 c_10 kappa q qi 2 r 2 1 (-1))
+      let dHigh := decupletHighSecondDiff
+        (fourQChebBaryonMass m0_10 b_10 c_10 kappa q qi 2 r 1 2 0)
+        (fourQChebBaryonMass m0_10 b_10 c_10 kappa q qi 2 r 2 1 (-1))
+        (fourQChebBaryonMass m0_10 b_10 c_10 kappa q qi 2 r 3 0 (-2))
+      let gmo8 := baryonGmoOp
+        (fourQChebBaryonMass m0_8 b_8 c_8 kappa q qi 2 r 0 1 1)
+        (fourQChebBaryonMass m0_8 b_8 c_8 kappa q qi 2 r 1 0 0)
+        (fourQChebBaryonMass m0_8 b_8 c_8 kappa q qi 2 r 1 2 0)
+        (fourQChebBaryonMass m0_8 b_8 c_8 kappa q qi 2 r 2 1 (-1))
+      dLow = 4 * kappa * crossingH q qi ^ 2 * qCheb q qi (r + 2) ∧
+      dHigh = 4 * kappa * crossingH q qi ^ 2 * qCheb q qi (r + 4) ∧
+      qCheb q qi (r + 2) * dHigh = qCheb q qi (r + 4) * dLow ∧
+      gmo8 = 8 * kappa * crossingH q qi ^ 2 * qCheb q qi (r + 2) ∧
+      gmo8 = 2 * dLow) ∧
+    -- (4)
+    (∀ (m0 b c kappa q qi deltaMix12 : R), q * qi = 1 → ∀ r : ℕ,
+      let mPi12 := 3 * fourFirstOrderMass m0 b c 2 0 + 12 * kappa * qCheb q qi r
+      let mKp12 := 3 * fourFirstOrderMass m0 b c 1 1 + 12 * kappa * qCheb q qi (r + 2)
+      let mKm12 := 3 * fourFirstOrderMass m0 b c 1 (-1) + 12 * kappa * qCheb q qi (r + 2)
+      let mEta8_12 := 3 * fourFirstOrderMass m0 b c 0 0 +
+        4 * kappa * (qCheb q qi r + 2 * qCheb q qi (r + 4))
+      mesonGmoAvgOp mPi12 mKp12 mKm12 mEta8_12 =
+        -24 * kappa * crossingH q qi ^ 2 * qCheb q qi (r + 2) ∧
+      (r = 0 → c = 0 →
+        2 * mesonGmoAvgOp mPi12 mKp12 mKm12 mEta8_12 =
+          -(crossingH q qi ^ 2) * (2 * (mKp12 + mKm12) - 4 * mPi12)) ∧
+      mesonGmoAvgOp mPi12 mKp12 mKm12 (mEta8_12 - deltaMix12) =
+        -24 * kappa * crossingH q qi ^ 2 * qCheb q qi (r + 2) + 3 * deltaMix12) ∧
+    -- (5)
+    (∀ [LinearOrder R] [IsStrictOrderedRing R] (q qi : R), 1 < q → q * qi = 1 →
+      0 < crossingH q qi ^ 2 ∧ 0 < loopD q qi - 2 ∧
+      (∀ m : ℕ, 0 ≤ qCheb q qi m ∧ qCheb q qi m < qCheb q qi (m + 1)) ∧
+      ∀ kappa : R, kappa ≠ 0 → ∀ r : ℕ,
+        4 * kappa * (loopD q qi - 2) * qCheb q qi (r + 1) ≠ 0 ∧
+        4 * kappa * crossingH q qi ^ 2 * qCheb q qi (r + 2) ≠ 0) :=
+  ⟨firstOrder_joint_blindness,
+   unit_step_baryon_decuplet_and_octet_discriminators,
+   two_step_baryon_decuplet_and_octet_h_sq_discriminators,
+   meson_qCheb_gmo_h_sq_and_singlet_mixing,
+   fun q qi hq1 hq =>
+    have hpos := crossingH_and_loopD_strict_pos q qi hq1 hq
+    ⟨hpos.2.2.2.1, hpos.2.2.2.2, qCheb_pos_and_strictMono_of_gt_two q qi hpos.2.2.2.2,
+     fun kappa hk r => qCheb_second_order_discriminators_nonzero q qi kappa hq1 hq hk r⟩⟩
+
+end Bundle
+
 end QOU.EightfoldWay.CrossingEnergySecondOrderDiscriminator
