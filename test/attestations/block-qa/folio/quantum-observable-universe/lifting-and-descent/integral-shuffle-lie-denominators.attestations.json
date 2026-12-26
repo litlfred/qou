@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-26T11:59:13.399435Z",
         "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
         "evidence": "New remark folio/quantum-observable-universe/lifting-and-descent/integral-shuffle-lie-denominators.md: claims nothing as proved here beyond the one-line step from part 3 of prop:integral-shuffle-character-trivial (all-integer group-like S is 1, so its log is 0); the input is named as Ree's theorem (exp of a Lie series is shuffle group-like; Ree, Ann. of Math. (2) 68 (1958) 210-220, verified on the web) and tracked by bean qou-7rq3. Math checked: correct over Q. Missing only the bibliography entry (no folio/references key yet) - reported to coordinator, not a fail of the remark."
+      },
+      {
+        "field_hash": {
+          "md": "b8fee08cd493",
+          "ts": "a50d3693b6e8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-w2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:09:48.681827Z",
+        "reviewed_sha": "e334a786f8499b98e041ecf1b038ce8b821118b9",
+        "evidence": "integral-shuffle-lie-denominators.md:1 now cites [@ree1958], cites[] has ree1958; reference verified (Ann. of Math. 68 (1958) 210-220, arXiv 0807.3519 bibliography). Math as in v1 pass. Nit: first authorNote still says Ree is not in the bibliography (superseded by the second note)."
       }
     ]
   }

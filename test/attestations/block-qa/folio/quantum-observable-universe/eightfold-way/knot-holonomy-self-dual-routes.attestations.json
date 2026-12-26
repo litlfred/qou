@@ -37,6 +37,21 @@
         "reviewed_at": "2026-12-26T11:56:10.518442Z",
         "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
         "evidence": "(1) md:8,19 + KnotHolonomySelfDualRoutes.lean:53 amphichiral route is wrong: mirror identification gives conj(rho_K) ~ rho_K o h_* (h orientation-reversing), not conj(rho_K) ~ rho_K; counterexample 4_1 (amphichiral, invariant trace field Q(sqrt-3), tr(ab)=2-omega non-real), and complex conjugate != dual for non-unitary reps, while Lean MirrorConjugate encodes dual(hol K)~hol(mirror K). Needed: drop the amphichiral route or rebuild it on a correct input (owner content decision). (2) lean:51 SelfDualSource = forall V:Rep self-dual, so sym V and hol K are self-dual by hsrc alone and (b),(e) are idle; scope it to a predicate src : Rep -> Prop (route (i) over src V). (3) lean:54 hread forall W is false in the intended model (lambda+lambda^-1 for a non-real character of the abelianisation), so the theorem is vacuous there; restrict hread to the candidates sym V (src V) and hol K, and md:1,4 stop calling (c) a 'standard fact': state it as a hypothesis on the candidate (holds when irreducible, e.g. Sym^2 of a Zariski-dense SL2 holonomy)."
+      },
+      {
+        "field_hash": {
+          "md": "afa1a911c89b",
+          "ts": "cc70bca2b928"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-w2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:09:48.436169Z",
+        "reviewed_sha": "e334a786f8499b98e041ecf1b038ce8b821118b9",
+        "evidence": "v2 fails resolved: KnotHolonomySelfDualRoutes.lean:51-58 hsrc scoped to src, hc (input b) used via symSquare_selfDual_of_selfDual, hread only on sym V for src V; amphichiral route (e) dropped; compiles, axioms propext/Quot.sound; non-vacuity witness (Unit model, quaternionic dim-2 passing candidate) compiles. Proof explanatory. NEW blocking error md:23-24 'and must not be conjugate into a real form' is unproved and false in general: complex FS type (rho not iso rho*) is compatible with image in SU(3) (rho* = conj rho) or SL(3,R) (real, not self-dual); the correct condition (preserves no nondegenerate symmetric form, i.e. not conjugate into SO(3,C) = image of PGL(2,C) under Sym^2) is already the first clause. Change needed: delete ', and must not be conjugate into a real form' (end the sentence after 'image of PGL(2,C)'). Nit: statement md:5-6 also concludes 'Sym^2 V is self-dual' but lean.ref concludes only dim != 3; add IsSelfDual dual iso (sym V) as a conjunct of the conclusion or say in the proof that this part is symSquare_selfDual_of_selfDual."
       }
     ]
   }
