@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:18:56.777012+00:00",
-  "commitSha": "883e8f608cc5e37019937902fb798a7422e49b40",
+  "computedAt": "2026-12-26T15:14:42.130967+00:00",
+  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
   "assertions": [
     {
       "name": "Stage-T2 JUNO mass-ordering discriminant exact algebraic residual",
@@ -42,7 +42,7 @@
   "computation": "neutrino-msw-and-majorana-bridge",
   "scriptFile": "neutrino_msw_and_majorana_bridge_probe.py",
   "scriptHash": "9b13a1a6a0ab",
-  "scriptCommitSha": "8c94d3f62805fded89ddc62caf716e759050ee87",
+  "scriptCommitSha": "e99ea4ddd3d3058fe11af740145e1aaf0b66f5b1",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -1241,7 +1241,7 @@
       "max_no_cancellation_residual_eV": "4.18574484112e-104",
       "max_jarlskog_angle_diff": "7.49352820683e-87"
     },
-    "elapsed_ms": 60
+    "elapsed_ms": 62
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
