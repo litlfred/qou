@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:45:12.866097+00:00",
-  "commitSha": "3419711261bbceacb4e3e9c78977a0a9cff046e1",
+  "computedAt": "2026-12-26T17:33:18.211297+00:00",
+  "commitSha": "50cd5c901ae5b0fbcd1afb123ec93606a53d43d0",
   "assertions": [
     {
       "name": "stage_t2_sympy_identities_exact",
@@ -165,7 +165,7 @@
     "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
     "x_t_qou": "4.1475578850219023225419296464401911",
     "X0_xt_qou": "1.4921850143469388485146097000739774",
-    "sin2_thetaW_MSbar_DGG": "0.23124971629823144099608648889195993",
+    "sin2_thetaW_MSbar_DGG": "0.23124971634790203989989422704692472",
     "R_GN_grossman_nir": "4.325755150624888390282000",
     "N_nu_SM": 3,
     "fitted_parameters": 0,

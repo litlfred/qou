@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.Algebra.Group.Subgroup.Pointwise
-import QOU.StandardModel.BurauTwoBlockEnd
+import HeckeTemperleyLieb.BurauTwoBlockEnd
 
 /-!
 # Basis-free kernel and trace bridge for the `[2, 1]` Burau block
@@ -26,9 +26,9 @@ This file supplies the `q = i` specialisation, kernel theorem, and trace computa
 
 set_option autoImplicit false
 
-namespace QOU.StandardModel.BurauTwoBlockKernelEnd
+namespace QOU.HeckeTemperleyLieb.BurauTwoBlockKernelEnd
 
-open QOU.MathlibExt.Braid QOU.StandardModel.BurauTwoBlockEnd
+open QOU.MathlibExt.Braid QOU.HeckeTemperleyLieb.BurauTwoBlockEnd
 
 /-! ## `B₃` half-twist `Δ` and braid relation -/
 
@@ -559,4 +559,4 @@ theorem trace_beta_mirror {R : Type*} [CommRing R] (q qi : R) (hq : q * qi = 1) 
     Matrix.cons_val_zero, Matrix.cons_val_one]
   linear_combination (-qi ^ 2 + qi * q - q ^ 2 - 1) * hq
 
-end QOU.StandardModel.BurauTwoBlockKernelEnd
+end QOU.HeckeTemperleyLieb.BurauTwoBlockKernelEnd

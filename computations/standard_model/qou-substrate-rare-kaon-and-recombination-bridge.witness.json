@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:45:11.004494+00:00",
-  "commitSha": "3419711261bbceacb4e3e9c78977a0a9cff046e1",
+  "computedAt": "2026-12-26T17:33:17.312634+00:00",
+  "commitSha": "50cd5c901ae5b0fbcd1afb123ec93606a53d43d0",
   "assertions": [
     {
       "name": "sympy_all_eight_stage_t2_wave18_substrate_defects_zero",
@@ -102,7 +102,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 9,
   "computation": "qou-substrate-rare-kaon-and-recombination-bridge",
   "scriptFile": "qou_substrate_rare_kaon_and_recombination_bridge_probe.py",
   "scriptHash": "fd7a424c7eb6",

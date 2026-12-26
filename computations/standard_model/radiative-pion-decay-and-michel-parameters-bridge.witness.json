@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:45:11.961393+00:00",
-  "commitSha": "3419711261bbceacb4e3e9c78977a0a9cff046e1",
+  "computedAt": "2026-12-26T17:33:19.430400+00:00",
+  "commitSha": "50cd5c901ae5b0fbcd1afb123ec93606a53d43d0",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_no_arm_selection",
@@ -141,7 +141,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 7,
   "computation": "radiative-pion-decay-and-michel-parameters-bridge",
   "scriptFile": "radiative_pion_decay_and_michel_parameters_bridge_probe.py",
   "scriptHash": "210c5194e93d",

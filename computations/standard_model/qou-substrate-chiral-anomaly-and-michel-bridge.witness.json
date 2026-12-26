@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:45:15.928677+00:00",
-  "commitSha": "3419711261bbceacb4e3e9c78977a0a9cff046e1",
+  "computedAt": "2026-12-26T17:33:16.430777+00:00",
+  "commitSha": "50cd5c901ae5b0fbcd1afb123ec93606a53d43d0",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_10_polynomial_defects_zero",
@@ -105,7 +105,7 @@
     "flint_dps": 115,
     "mpmath_dps": 110,
     "output_dps": 85,
-    "duration_ms": 118,
+    "duration_ms": 121,
     "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge"
   },
   "data": {
