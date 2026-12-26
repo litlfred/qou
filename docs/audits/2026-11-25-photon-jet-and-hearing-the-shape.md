@@ -471,14 +471,14 @@ are its value on T_e. All theorems below are sorry-free (lean-direct exit 0, no 
 | W ≠ W′ (mirror vertex σ₁σ₀⁻¹ ∉ W) | `mirror_not_mem_W` |
 | F₂ = H₃ (e⁻ = Vσ₀ + h²σ₀ + h; σ₁σ₀ is a product of two) | `electron_eq` (abstract) |
 | normaliser of F₁ = centre | `normaliser_F1_central` |
+| gr H₃ quadratic: seven relations mod F₁, gr₂ free on ba, bv, degree 3 = 0 (dim R = 7) | `QOU.PhotonQuadraticPresentation`: `rel_aa` … `rel_vv`, `ba_bv_independent_mod_F1`, `triple_eq_zero` (any ring; probe `computations/probes/photon_quadratic_presentation/`) |
 
 Correction to §10: the independence of 1, V, V² holds in the regular representation over any
 commutative ring, with no condition. The condition q⁴ + q² + 1 ≠ 0 in `independent_of_rep`
 came from using only the trivial and reflection blocks, without the sign block.
 
 Still measured, not Lean: the uniqueness of the Borromean factorisation over all six colour
-weights (generic-q Gröbner basis attempted, §11.1); the dimension 7 of the two-photon
-relation space and degree-3 vanishing; the continuous (ℓ, G) symmetry and its signature;
+weights (generic-q Gröbner basis attempted, §11.1); the continuous (ℓ, G) symmetry and its signature;
 the Gassmann counts.
 
 ### §11.1 Six-weight uniqueness: not closed (superseded by §11.2)
