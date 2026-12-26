@@ -2,13 +2,13 @@
 # qou-g0n2
 $schema: bean/1.0.0
 title: 'A1b (DPP kernel): Cov_Planch(N_v, ω₃) via BOO discrete-Bessel determinantal kernel'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T16:37:35Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-12-26T14:00:00Z
 parent: qou-m6dn
 ---
 
@@ -42,3 +42,6 @@ Verdict: APPLIES. BOO discrete-Bessel kernel for Cov(N_v, omega3); pure Plancher
 
 ## Progress Update (2026-11-28)
 - Landed `[CommRing R]` `P(X) = X(X-1)R(X)` covariance factorization in `HookSquareContentAndMayaPolynomial.lean` via PR #10221 (`3adf2e55d0ba3ac7492dff1b0604bebc08ad93da`).
+
+## 2026-12-26: claimed (N28 thread, session_0151ZZK1WzRoaA7eyeHZwXf3)
+Claimed as the derivation route to the constant left open by qou-ogrk (A(n) = -Cov(ln f, omega3) ~ 0.0706 n^{3/2} sqrt(ln n) on n <= 48, PRs #19927/#19929). Literature first: BOO is held (library/arxiv-math-9905032v2; sec 1.2 poissonization and correlation functions, 1.5 depoissonization). Plan: X(lambda) = {lambda_i - i + 1/2} is determinantal under poissonized Plancherel (discrete Bessel kernel); N_v = #{(x in X, y not in X): x - y = v} is a particle-hole pair count and omega3 is a linear statistic, so Cov_theta(N_v, omega3) is a 3-point determinantal sum. The kernel values are Bessel functions, so the compute cannot be exact; it needs a non-exact admission (owner card) before it is written. Depoissonization stays the known blocker (2026-11-21 note).
