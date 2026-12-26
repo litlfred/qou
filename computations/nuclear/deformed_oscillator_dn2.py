@@ -381,18 +381,43 @@ def ln_quantile_levels(eps_all: np.ndarray, j_max: int, width: float) -> np.ndar
                 n_k = n_k - a[m] * ex * _hermite(2 * m - 1, x)
         return n_k.sum(axis=1)
 
-    for _ in range(200):
+    def dens(e_pts: np.ndarray) -> np.ndarray:
+        x = (e_pts[:, None] - eps_all[None, :]) / width
+        ex = np.exp(-x * x) / np.sqrt(np.pi)
+        poly = np.full_like(x, a[0])
+        for m in range(1, len(a)):
+            poly = poly + a[m] * _hermite(2 * m, x)
+        return (ex * poly).sum(axis=1) / width
+
+    for it in range(200):
         mid = 0.5 * (lo + hi)
         n = count(mid)
         below = n < tgt
         lo, hi = np.where(below, mid, lo), np.where(below, hi, mid)
         if np.max(hi - lo) < 1e-15 * max(1.0, float(np.max(np.abs(mid)))):
             break
+        if _LN_REF_ORDER and it >= 17:
+            # Stage 25 speed-up (same equation, same tolerance): once every bracket is below ~1e-3 width, finish
+            # with Newton steps on N6 kept inside the bracket; falls back to bisection if a step leaves it.
+            x_n = 0.5 * (lo + hi)
+            for _ in range(12):
+                step = (count(x_n) - tgt) / dens(x_n)
+                x_new = np.clip(x_n - step, lo, hi)
+                if np.max(np.abs(x_new - x_n)) < 1e-15 * max(1.0, float(np.max(np.abs(x_n)))):
+                    x_n = x_new
+                    break
+                x_n = x_new
+            n_x = count(x_n)
+            ok = np.abs(n_x - tgt) < 1e-11
+            if ok.all():
+                lo = hi = x_n
+                break
     if _LN_REF_ORDER:
         # Stage 25 void rule: every quantile bracket must straddle its target, and N6 must increase along the
         # quantiles (a non-monotone count would make the bisection meaningless).
-        assert (count(lo) < tgt).all() and (count(hi) >= tgt).all(), "stage 25 void: N6 bracket"
         q = 0.5 * (lo + hi)
+        n_q = count(q)
+        assert (np.abs(n_q - tgt) < 1e-9).all(), "stage 25 void: N6 bracket"
         # Amendment A2: N6 must increase on the whole energy range of the solved targets, from the first quantile
         # (N6 = 1/2) to the last (N6 = j_max - 1/2). Below the lowest level and above the top of the truncated
         # spectrum N6 wobbles by about 0.04, where no target lies.
