@@ -40,3 +40,8 @@ Merged: 19958 (alpha), 19973 (neutron-proton split), 19980 (beta decay). Open, e
 ## 2026-12-26T16:30Z — tetrahedron-index and Stokes cluster drafted
 Branch claude/nuclear-kg-backfill-stokes-2026-12-26: 7 results in a new section of appendix-mass-binding-algorithms (sec:tetrahedron-index-stokes), 39 modules labelled as helpers or working notes. PR waits for the owner card. PR 20025: owner card 16:25Z approved the third text and two sign fixes.
 Next candidates: Wigner contact and range modules (Wigner*, Contact*), DirectURCA and NeutronStar bridges.
+
+## 2026-12-26T16:58Z — isospin Casimir on n strands drafted
+Merged: 20000 (spin-isospin), 20004 (vortex-pair rate). Open on an owner tap: 20025 (quark label), 20027 (bond network), 20072 (tetrahedron index and Stokes).
+- Branch claude/nuclear-kg-backfill-qsl2-2026-12-26: 5 results in a new section of nuclear-interactions (sec:casimir-on-n-strands), from JimboEveryN, JimboEveryNMinPoly, LoweringBijectiveEveryN and BraidKnotOctonion/FrobeniusCharacterRatio; 20 modules labelled. PR waits for the owner card.
+- Left for a later cluster: WeightSpaceNucleon, WeightSpaceMarkov, BlockSectorRestriction, BlockChargeSectorTrace, PairMonodromySymmetry, LinearSpectralMeasureReduction, LevelFillingAnySpectrum.
