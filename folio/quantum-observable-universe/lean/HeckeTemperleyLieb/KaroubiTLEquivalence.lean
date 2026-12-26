@@ -79,6 +79,10 @@ namespace QOU.HeckeTemperleyLieb.TLRectFibre
 open CategoryTheory CategoryTheory.Idempotents RTL RTL.Assoc QOU.HeckeTemperleyLieb.TLRect
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov Coproduct
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 /-! ## The category of tensor powers of `K²` as comodules -/
 
 section TPComod

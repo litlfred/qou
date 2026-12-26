@@ -42,6 +42,10 @@ open QOU.HeckeTemperleyLieb.TLSlideIso QOU.HeckeTemperleyLieb.TLCupCap
 open QOU.HeckeTemperleyLieb.TLGlued QOU.HeckeTemperleyLieb.TLGluedTensor
 open QOU.HeckeTemperleyLieb.TLNegligible QOU.HeckeTemperleyLieb.TLQuotientModular
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 section Balanced
 
 variable {K : Type*} [CommRing K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
@@ -116,10 +120,9 @@ include hA hδ hι in
 /-- **Naturality of the twist** on every glued morphism. -/
 theorem θG_nat {X Y : GObj T hε} (f : X ⟶ Y) : θG hε A ι X ≫ f = f ≫ θG hε A ι Y :=
   glued_induction (P := fun {X Y} (f : X ⟶ Y) => θG hε A ι X ≫ f = f ≫ θG hε A ι Y)
-    (fun X => by dsimp only; rw [Category.comp_id, Category.id_comp])
+    (fun X => by rw [Category.comp_id, Category.id_comp])
     (by intro X Y; rw [Limits.comp_zero, Limits.zero_comp])
     (fun {X Y Z} {f g} h1 h2 => by
-      dsimp only at h1 h2 ⊢
       rw [← Category.assoc, h1, Category.assoc, h2, Category.assoc])
     (fun M => θG_cup hA hδ hι M) (fun M => θG_cap hA hδ hι M)
     (fun N φ => θG_base hA hδ N φ) f
