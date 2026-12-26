@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T01:49:10.592374+00:00",
-  "commitSha": "d8189edb73e8e6912bb64b8ab4208b06c8886544",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T13:09:22.812250+00:00",
+  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
   "assertions": [
     {
       "name": "sympy_exact_eleven_frontier_identities",
@@ -38,9 +38,9 @@
     },
     {
       "name": "upstream_breakthrough_witnesses_all_passed_and_stamped",
-      "computed": "9",
+      "computed": "4",
       "expected": "9",
-      "passed": true,
+      "passed": false,
       "tolerance": "0",
       "source": "9 merged upstream witnesses (#18929..#18992) allPassed & SHA-stamped"
     },
@@ -61,12 +61,12 @@
       "source": "python-flint 110-dps rigorous arb ball radius"
     }
   ],
-  "allPassed": true,
-  "durationMs": 84,
+  "allPassed": false,
+  "durationMs": 15,
   "computation": "ftable-master-frontier-certificate",
   "scriptFile": "ftable_master_frontier_probe.py",
-  "scriptHash": "618cfea7d30c",
-  "scriptCommitSha": "d8189edb73e8e6912bb64b8ab4208b06c8886544",
+  "scriptHash": "ddbefb29d59a",
+  "scriptCommitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -76,7 +76,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -158,9 +158,9 @@
       "log10_MR_1110_gev": "10.665500",
       "log10_Lambda_inst_3L_gev": "10.672000",
       "abs_dex_MR_vs_Lambda_inst_3L": "0.0065000000",
-      "f2_k13_dex_gap_to_MR_1110": "0.45818437",
-      "f2_k14_dex_gap_to_MR_1110": "0.17622946",
-      "f2_k15_dex_gap_to_MR_1110": "0.81064330",
+      "f2_k13_dex_gap_to_MR_1110": "0.45880900",
+      "f2_k14_dex_gap_to_MR_1110": "0.17560483",
+      "f2_k15_dex_gap_to_MR_1110": "0.81001866",
       "f2_k14_unique_nearest_rung": true
     },
     "f20_nuclear_narrowing": {
@@ -171,7 +171,7 @@
     },
     "upstream_witness_audit": {
       "count": 9,
-      "allPassedAndShaStamped": true,
+      "allPassedAndShaStamped": false,
       "witnesses": [
         {
           "path": "computations/standard_model/electroweak-f1-f4-f5-custodial-bridge.witness.json",
@@ -184,21 +184,21 @@
           "path": "computations/standard_model/electroweak-f6-f7-running-bridge.witness.json",
           "exists": true,
           "allPassed": true,
-          "shaMatch": true,
+          "shaMatch": false,
           "assertionCount": 20
         },
         {
           "path": "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",
           "exists": true,
           "allPassed": true,
-          "shaMatch": true,
+          "shaMatch": false,
           "assertionCount": 18
         },
         {
           "path": "computations/standard_model/higgs-vacuum-stability-and-rge-bridge.witness.json",
           "exists": true,
           "allPassed": true,
-          "shaMatch": true,
+          "shaMatch": false,
           "assertionCount": 20
         },
         {
@@ -212,14 +212,14 @@
           "path": "computations/standard_model/neutrino-msw-and-majorana-bridge.witness.json",
           "exists": true,
           "allPassed": true,
-          "shaMatch": true,
+          "shaMatch": false,
           "assertionCount": 4
         },
         {
           "path": "computations/standard_model/long-baseline-neutrino-cp-bridge.witness.json",
           "exists": true,
           "allPassed": true,
-          "shaMatch": true,
+          "shaMatch": false,
           "assertionCount": 5
         },
         {
@@ -249,10 +249,10 @@
         "f2_sweedler_step_s_inv": "4.30937049810881",
         "f2_step_dex_per_rung": "0.634413834160",
         "f2_sweedler_rungs": {
-          "log10_MR_k12": "9.57290179542",
-          "log10_MR_k13": "10.2073156296",
-          "log10_MR_k14": "10.8417294637",
-          "log10_MR_k15": "11.4761432979"
+          "log10_MR_k12": "9.57227716239",
+          "log10_MR_k13": "10.2066909966",
+          "log10_MR_k14": "10.8411048307",
+          "log10_MR_k15": "11.4755186649"
         },
         "f3_r_inv": "0.172935248125785702",
         "f3_r0": "0.174824834130087958",
@@ -277,10 +277,10 @@
         "f2_sweedler_step_s_inv": "9.75609756097561",
         "f2_step_dex_per_rung": "0.989276134608",
         "f2_sweedler_rungs": {
-          "log10_MR_k12": "13.8312494008",
-          "log10_MR_k13": "14.8205255354",
-          "log10_MR_k14": "15.8098016700",
-          "log10_MR_k15": "16.7990778046"
+          "log10_MR_k12": "13.8306247678",
+          "log10_MR_k13": "14.8199009024",
+          "log10_MR_k14": "15.8091770370",
+          "log10_MR_k15": "16.7984531716"
         },
         "f3_r_inv": "0.0380273187035987111",
         "f3_r0": "0.0381179138321995465",
@@ -305,10 +305,10 @@
         "f2_sweedler_step_s_inv": "4.30848772081000",
         "f2_step_dex_per_rung": "0.634324859544",
         "f2_sweedler_rungs": {
-          "log10_MR_k12": "9.57183410003",
-          "log10_MR_k13": "10.2061589596",
-          "log10_MR_k14": "10.8404838191",
-          "log10_MR_k15": "11.4748086787"
+          "log10_MR_k12": "9.57120946701",
+          "log10_MR_k13": "10.2055343266",
+          "log10_MR_k14": "10.8398591861",
+          "log10_MR_k15": "11.4741840456"
         },
         "f3_r_inv": "0.172998751386518983",
         "f3_r0": "0.174889732976219463",
@@ -333,10 +333,10 @@
         "f2_sweedler_step_s_inv": "4.11141946757118",
         "f2_step_dex_per_rung": "0.613991787935",
         "f2_sweedler_rungs": {
-          "log10_MR_k12": "9.32783724073",
-          "log10_MR_k13": "9.94182902866",
-          "log10_MR_k14": "10.5558208166",
-          "log10_MR_k15": "11.1698126045"
+          "log10_MR_k12": "9.32721260770",
+          "log10_MR_k13": "9.94120439564",
+          "log10_MR_k14": "10.5551961836",
+          "log10_MR_k15": "11.1691879715"
         },
         "f3_r_inv": "0.188100839585334895",
         "f3_r0": "0.190338516760843773",

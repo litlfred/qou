@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:29:20.510698+00:00",
-  "commitSha": "21fff65192c39c39b4e27e93d3e02ebec72836f4",
+  "computedAt": "2026-12-26T15:14:42.635108+00:00",
+  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
   "assertions": [
     {
       "name": "gtgr_ias_su4_restoration_monotonic_and_sub_1sigma_median",
@@ -41,11 +41,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "gamow-teller-ikeda-and-solar-capture",
   "scriptFile": "gamow_teller_ikeda_and_solar_capture_probe.py",
   "scriptHash": "dc5860d9c368",
-  "scriptCommitSha": "e99ea4ddd3d3058fe11af740145e1aaf0b66f5b1",
+  "scriptCommitSha": "4485994fd3ec2f6b7fbc4bd8063d31fa51881860",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -381,7 +381,7 @@
       "mpmath_vs_flint_P_ee_8B_diff": "9.79616419721e-87",
       "mpmath_vs_flint_208Pb_NGK_diff_MeV": "5.24617243062e-89",
       "mpmath_vs_flint_Q_GT_90Zr_surf_diff": "8.05228469216e-87",
-      "elapsed_ms": 29
+      "elapsed_ms": 31
     },
     "ga71_collapse_factor_vs_bound": {
       "bound": "20",
