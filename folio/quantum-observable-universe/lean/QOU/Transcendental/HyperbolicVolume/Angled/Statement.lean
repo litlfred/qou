@@ -25,7 +25,8 @@ Together they give Theorem 1.2 of the source.
   homomorphism on the fundamental group of the torus, so it is trivial if it is on a basis, and
   the source's proof uses only this.
 
-These are statements, not proofs.
+These are statements, not proofs. The two results with the hyperbolic structure itself in place of the
+placement are `isCritical_iff_exists_cover` and `exists_atlas_complete_iff`, in `Angled/Metric`.
 
 -- Ref: [futer-gueritaud-angled] D. Futer, F. Guéritaud, From angled triangulations to hyperbolic
 --   structures, Definition 2.4, Proposition 2.5, Theorem 1.2.
@@ -63,7 +64,7 @@ def CompletenessEquations (G : Gluing n) (z : Fin n × Fin 3 → ℂ) : Prop :=
 
 /-- **Futer–Guéritaud, Theorem 1.2**, with the metric replaced by the gluing equations.
 Cited result: angled-survey#theorem:1.2 (part; missing: that the solutions of the gluing equations
-are the complete metrics, which is `GluingEquations`) -/
+are the complete metrics; the whole theorem is `isCritical_iff_exists_cover`) -/
 def VolumeMaximization : Prop :=
   ∀ (n : ℕ) (G : Gluing n), G.WellFormed → NoReversedEdge G →
     ∀ p : Fin n × Fin 3 → ℝ, IsAngled G Real.pi p →
@@ -71,7 +72,7 @@ def VolumeMaximization : Prop :=
 
 /-- **Futer–Guéritaud, Proposition 2.5**, the completeness criterion.
 Cited result: angled-survey#proposition:2.5 (part; missing: the metric that the edge equations
-alone give, which is `exists_hyperbolicAtlas`) -/
+alone give; the whole proposition is `exists_atlas_complete_iff`) -/
 def GluingEquations : Prop :=
   ∀ (n : ℕ) [NeZero n] (G : Gluing n), G.WellFormed →
     (∀ i j : Fin n, Relation.ReflTransGen (fun a b => ∃ k, (G.partner a k).1 = b) i j) →

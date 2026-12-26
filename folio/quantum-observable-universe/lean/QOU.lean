@@ -2634,6 +2634,7 @@ import QOU.Core.HeckeWordAction
 import QOU.Core.HermFormBoundary
 import QOU.Core.HermitianCone
 import QOU.Core.HermitianFrame
+import QOU.Core.HermitianRay
 import QOU.Core.HiggsVacuumResidual
 import QOU.Core.HomogeneousLawvereEudoxusSurreal
 import QOU.Core.HoneycombGaplessAlgebra
@@ -2937,6 +2938,7 @@ import QOU.Core.SimplexGluing
 import QOU.Core.SimplexGluingCone
 import QOU.Core.SimplexGluingFlip
 import QOU.Core.SimplexGluingHolonomy
+import QOU.Core.SimplexGluingInterior
 import QOU.Core.SimplexGluingRelabel
 import QOU.Core.SimplexGluingRestrict
 import QOU.Core.SimplexGluingSupport
@@ -7101,6 +7103,7 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Critical
 import QOU.Transcendental.HyperbolicVolume.Angled.CriticalComplete
 import QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic
 import QOU.Transcendental.HyperbolicVolume.Angled.CriticalQuotient
+import QOU.Transcendental.HyperbolicVolume.Angled.CuspWeightsSolve
 import QOU.Transcendental.HyperbolicVolume.Angled.Direction
 import QOU.Transcendental.HyperbolicVolume.Angled.EdgeAtlas
 import QOU.Transcendental.HyperbolicVolume.Angled.EdgeOfComplete
@@ -7113,6 +7116,27 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Holonomy
 import QOU.Transcendental.HyperbolicVolume.Angled.Horospheres
 import QOU.Transcendental.HyperbolicVolume.Angled.LinkOfGluing
 import QOU.Transcendental.HyperbolicVolume.Angled.LogShape
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.Action
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.AngleFrames
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteAtlas
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteAtlasSolves
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteOfCover
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompletenessCriterion
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CoverOfConditions
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CrossFace
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CuspUnit
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.DeckFace
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.DevelopedCover
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.FixOrReflect
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IdealTet
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IsometryEq
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IsometryLinear
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IsometrySurjective
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.LiftContractible
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.NoShrink
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.PlacedIsIdealTet
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.SimplexIsometry
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.VolumeMaximum
 import QOU.Transcendental.HyperbolicVolume.Angled.NoDevelopment
 import QOU.Transcendental.HyperbolicVolume.Angled.PairingOfEquations
 import QOU.Transcendental.HyperbolicVolume.Angled.QuotientVolume
@@ -8383,6 +8407,7 @@ import QOU.Transcendental.MassTheory.IdealGluingQuotient.GluedTets
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.GluedTetsIsHyperbolic
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.HypVolumeRegion
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.HypVolumeRegionLtTop
+import QOU.Transcendental.MassTheory.IdealGluingQuotient.IsHyperbolicCoverOfQuotient
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.IsHyperbolicOfQuotient
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.IsometryPoincareExt
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.PlacedFree
@@ -8448,6 +8473,7 @@ import QOU.Transcendental.MassTheory.IdealTetSimplex.GluedSimplicesIsHyperbolic
 import QOU.Transcendental.MassTheory.IdealTetSimplex.GluedTetsHomeomorph
 import QOU.Transcendental.MassTheory.IdealTetSimplex.GluedTetsHomeomorphOfEdge
 import QOU.Transcendental.MassTheory.IdealTetSimplex.GluedTetsHomeomorphOfMaps
+import QOU.Transcendental.MassTheory.IdealTetSimplex.IsHyperbolicCoverOfHomeomorph
 import QOU.Transcendental.MassTheory.IdealTetSimplex.IsHyperbolicOfHomeomorph
 import QOU.Transcendental.MassTheory.IdealTetSimplex.LiftToPt
 import QOU.Transcendental.MassTheory.IdealTetSimplex.ToPt
@@ -13064,3 +13090,7 @@ import QOU.MassTheory.Backing.KoideHecke
 import QOU.MassTheory.Backing.KoideRationalNoGo
 import QOU.MassTheory.ThirdLepton
 import QOU.Transcendental.MassTheory.LeptonEquipartitionIndependenceReal
+import QOU.Transcendental.MassTheory.PlacedTets.FaceConditions
+import QOU.Transcendental.MassTheory.PlacedTets.FaceForms
+import QOU.Transcendental.MassTheory.PlacedTets.FaceStep
+import QOU.Transcendental.MassTheory.PlacedTets.VertexData

@@ -24,8 +24,8 @@ the edge equations, then the ideal tetrahedra with these angles, placed in `ℍ�
 faces, have a hyperbolic structure in whose charts each tetrahedron is its ideal tetrahedron in `ℍ³`.
 The structure is complete, that is, its developing map is a bijection to `ℍ³`, exactly when the shapes
 solve the completeness equations.
-Cited result: angled-survey#proposition:2.5 (part; missing: that the glued ideal tetrahedra are the
-glued simplices without their vertices also when the structure is not complete) -/
+Cited result: angled-survey#proposition:2.5 (part; missing: when this structure is complete; the
+whole proposition is `exists_atlas_complete_iff`) -/
 theorem exists_hyperbolicAtlas {n : ℕ} [NeZero n] {G : Gluing n} (h : G.WellFormed)
     (hc : ∀ i j : Fin n, Relation.ReflTransGen (fun a b => ∃ k, (G.partner a k).1 = b) i j)
     (hr : NoReversedEdge G) {p : Fin n × Fin 3 → ℝ} (hp : IsAngled G Real.pi p)

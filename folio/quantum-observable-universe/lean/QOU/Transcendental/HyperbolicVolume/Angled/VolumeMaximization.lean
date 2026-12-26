@@ -35,7 +35,7 @@ open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing
 
 /-- **Futer–Guéritaud, Theorem 1.2**, with the metric replaced by the gluing equations.
 Cited result: angled-survey#theorem:1.2 (part; missing: that the solutions of the gluing equations
-are the complete metrics, which is `GluingEquations`) -/
+are the complete metrics; the whole theorem is `isCritical_iff_exists_cover`) -/
 theorem volumeMaximization : VolumeMaximization := by
   intro n G h _ p hp
   rw [isCritical_iff hp]
