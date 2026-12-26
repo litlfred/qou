@@ -12,6 +12,7 @@ from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 set_compute_dps()
 S = lambda x: mp.nstr(x, 6)
 Lc = {"s": 0, "p": 1, "d": 2, "f": 3, "g": 4, "h": 5, "i": 6, "k": 7}
+# reference-literal-intentional: framework Form-B value of 1/alpha (Conditional row, as preregistered), not a CODATA copy.
 ALPHA = 1 / mp.mpf("137.035999127")          # Form B, Conditional row (same as the H probe)
 M_P = mp.mpf(_codata_value("proton-electron mass ratio"))  # m_p/m_e, CODATA 2022
 M_A = mp.mpf("7294.29954171")                # m_alpha/m_e, CODATA 2022
