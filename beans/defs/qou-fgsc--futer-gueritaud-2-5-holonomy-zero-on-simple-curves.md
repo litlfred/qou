@@ -33,3 +33,15 @@ Head b4bb624341, bundle `/mnt/project-files/milestone-drain-2026-12-22/round5/bu
 ## Done when
 - [ ] The statement for simple curves compiles without `sorry` or new axioms, and the label of `futer_gueritaud_proposition_2_5` loses "part".
 - [ ] An agent other than the author reads the statement against the source and signs here.
+
+## Second reading, 2026-12-26, by "Prove cited formal-group results in Lean"
+
+Read at head b4bb6243418e6fe540bc3a71f7dee1c5af466a14 against Definitions 2.2 to 2.4 and Proposition 2.5. **Every clause of `futer_gueritaud_proposition_2_5` is right.** Signed as that statement, with one remark on the label.
+
+- `IsSimpleCurve` is a fair meaning of "simple closed normal curve". The end points lie strictly inside the sides (`IsSideWeight`), and `next` carries the weights through the gluing, so the drawing is one closed curve on the link. Every crossing of the curve with itself is seen: inside a triangle directly, and at a common point of a side because two segments of the same triangle end there. A curve that runs twice through the same course is excluded. No simple curve is lost up to isotopy: disjoint normal arcs in a triangle can be replaced by the straight segments with the same end points, which are again disjoint.
+- `holonomy_eq_zero_of_simple`: the class of the curve must be non-zero. This is needed, since a curve round a vertex is simple and has holonomy ±2πi. It costs nothing for the source's curves: `2k` curves that span a group of rank `2k` all have non-zero class.
+- `spans_simple`: agrees with its text.
+- The clause for a chosen family contains the source's "if" for its `2k` curves, and its "only if" for every such family that exists.
+- **What is left.** The source asks for exactly `2k` curves, two for each torus. The Lean gives finitely many, so "complete implies that `2k` such curves exist" is not yet proved. The heading of the file says this, but the docstring of the theorem does not. Either the label keeps "part; missing: exactly two curves for each torus", or the step is proved: a ℤ-basis of the lattice of shifts of a cusp consists of two primitive shifts, `exists_primitive` and the line construction give a simple curve for each, and `label_eq` shows that the two classes generate.
+
+Compiled here with `-DautoImplicit=false`: all files that changed since e8a9efc575 and what imports them. 560 theorems of the `Angled` and `CuspLink` files use only propext, Classical.choice and Quot.sound. The ratchets were not run here.
