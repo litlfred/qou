@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T17:32:27.344759+00:00",
-  "commitSha": "675caa3dcda9f03128f15ac166ab3bcd822a412c",
+  "computedAt": "2026-12-26T22:10:35.181011+00:00",
+  "commitSha": "fea15507fab3c525a9cf0020f4ff6cb8c2abad72",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "e40a49156389",
-  "scriptCommitSha": "675caa3dcda9f03128f15ac166ab3bcd822a412c",
+  "scriptHash": "516f01985ba9",
+  "scriptCommitSha": "fea15507fab3c525a9cf0020f4ff6cb8c2abad72",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -32,9 +32,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -183,7 +185,7 @@
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight.md",
-        "basis_excerpt": "canonical module trace",
+        "basis_excerpt": "the canonical trace is the module trace",
         "gloss": "conditional: koide_fibre_generation_weight takes the Koide balance hbal as a hypothesis (K-a in it is a term definition; K-b, sector equipartition, stays open) and UntwistedYukawaProjectorBridge has no instance; welded to the Conditional model muon [relabelled from Derived 2026-12-13, owner card; audit docs/audits/2026-12-13-derived-vs-conditional-audit.md]. Earlier reading: under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)",
         "conjectures": [
           {
@@ -496,7 +498,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean",
         "basis_excerpt": "class DeformedLevelPairingShell",
-        "gloss": "production core with its shell and pairing replaced by Strutinsky shell plus ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator levels (D_Thomas), minimised over a deformation grid containing the sphere; uses production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A), LN window and step counts); stated as conditional on conj:deformed-level-pairing-shell",
+        "gloss": "production core with its shell and pairing replaced by Strutinsky shell plus ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator levels (D_Thomas), minimised over a deformation grid containing the sphere; uses production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A) and the LN window; LN solved at its fixed point); stated as conditional on conj:deformed-level-pairing-shell",
         "name": "binding with pairing on deformed levels"
       },
       "q_alpha_deformed_level_pairing": {
