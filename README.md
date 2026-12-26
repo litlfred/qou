@@ -215,8 +215,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1449 | 1432 | **1432 sorry-free (98.8%)** |
-| | Conjectures (open) | 346 | 303 | **226 class-axiomatised (65.3%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1456 | 1439 | **1439 sorry-free (98.8%)** |
+| | Conjectures (open) | 347 | 304 | **227 class-axiomatised (65.4%)** |
 | | Definitions | 358 | 351 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -838,6 +838,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.NerveCoverChains` | `NerveCoverChains.lean` |
 | `MathlibExt.NerveProduct` | `NerveProduct.lean` |
 | `MathlibExt.NestedSums` | `NestedSums.lean` |
+| `MathlibExt.NewtonEquivariance` | `NewtonEquivariance.lean` |
 | `MathlibExt.NoetherianRetract` | `NoetherianRetract.lean` |
 | `MathlibExt.NonAbelianStokes` | `NonAbelianStokes.lean` |
 | `MathlibExt.NoncommMaximalProlongation` | `NoncommMaximalProlongation.lean` |
