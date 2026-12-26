@@ -1,0 +1,260 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T16:19:05.028969+00:00",
+  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge (SymPy exact checks)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_agreement_below_1e_minus_95",
+      "computed": "3.5057410167e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Independent python-flint arb vs mpmath (workdps=110) cross-check for zeta(3/2), zeta(5/2), C_V cusp, L_0"
+    },
+    {
+      "name": "bec_zeta_3_2_inside_2p612_to_2p613_and_zeta_5_2_inside_1p341_to_1p342",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact 110-dps Riemann zeta(3/2) and zeta(5/2) BEC threshold constants"
+    },
+    {
+      "name": "bec_heat_capacity_cusp_strictly_exceeds_classical_3_over_2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.bec_heat_capacity_cusp_exceeds_classical_three_halves"
+    },
+    {
+      "name": "bec_below_tc_entropy_energy_5U_equals_3TS_to_1e_minus_95",
+      "computed": "0e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.bec_below_tc_entropy_energy_ratio_five_thirds"
+    },
+    {
+      "name": "bec_ideal_Tc_hierarchy_Rb87_lt_Na23_lt_He4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.bec_critical_density_thermal_wavelength_lock"
+    },
+    {
+      "name": "fermi_gas_virial_3P0_equals_2u0_to_1e_minus_95",
+      "computed": "0e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.fermi_gas_zero_temp_pressure_energy_lock"
+    },
+    {
+      "name": "fermi_gas_bulk_modulus_strictly_exceeds_pressure_5_over_3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.fermi_gas_bulk_modulus_five_thirds_pressure"
+    },
+    {
+      "name": "fermi_gas_first_sound_speed_vF_over_sqrt3_exact_to_1e_minus_95",
+      "computed": "0e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.fermi_gas_sound_speed_vF_over_sqrt3"
+    },
+    {
+      "name": "fermi_gas_sound_speed_strictly_sub_fermi_velocity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.fermi_gas_sound_speed_vF_over_sqrt3"
+    },
+    {
+      "name": "pauli_exclusion_room_temp_Cu_heat_capacity_suppressed_below_2pct",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.fermi_gas_sommerfeld_linear_heat_capacity"
+    },
+    {
+      "name": "pauli_landau_3_to_minus_1_net_paramagnetism_exact_to_1e_minus_95",
+      "computed": "0e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.pauli_landau_three_to_minus_one_net_paramagnetism"
+    },
+    {
+      "name": "pauli_landau_free_electron_strictly_paramagnetic_and_below_chiP",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.pauli_landau_three_to_minus_one_net_paramagnetism"
+    },
+    {
+      "name": "pauli_landau_effective_mass_crossover_Bi_diamagnetic_vs_free_paramagnetic",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.pauli_landau_effective_mass_diamagnetic_crossover"
+    },
+    {
+      "name": "wiedemann_franz_lorenz_number_inside_2p443e_minus_8_window",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.wiedemann_franz_lorenz_number_exact"
+    },
+    {
+      "name": "wilson_ratio_free_fermi_gas_exact_unity_to_1e_minus_95",
+      "computed": "0e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.wilson_ratio_free_fermi_gas_exact_unity"
+    },
+    {
+      "name": "cross_sector_lorenz_pauli_sommerfeld_bridge_exact_to_1e_minus_95",
+      "computed": "0e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.wilson_ratio_lorenz_connection"
+    },
+    {
+      "name": "cross_sector_lorenz_von_klitzing_bridge_exact_to_1e_minus_80",
+      "computed": "8.4130131437377256261e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.lorenz_number_von_klitzing_bridge"
+    },
+    {
+      "name": "copper_fermi_energy_inside_6p9_to_7p1_eV_and_P0_inside_37_to_39_GPa",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Zero-fit free-electron Fermi energy & degeneracy pressure of Cu"
+    },
+    {
+      "name": "fermi_liquid_stoner_enhancement_ordering_F0a_neg_gt_1_gt_F0a_pos",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BECFermiGasPauliLandauAndLorenzBridge.wilson_ratio_fermi_liquid_enhancement"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 17,
+  "computation": "bec-fermi-gas-pauli-landau-and-lorenz-bridge",
+  "scriptFile": "bec_fermi_gas_pauli_landau_and_lorenz_probe.py",
+  "scriptHash": "e8fa9a800495",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/bec_fermi_gas_pauli_landau_and_lorenz_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/bec_fermi_gas_pauli_landau_and_lorenz_probe.py"
+  },
+  "description": "Wave-30 zero-fit Quantum Statistical Mechanics Universal Thresholds: BEC zeta(3/2) & C_V Cusp, Degenerate Fermi Gas EOS, Pauli-Landau 3:-1 Magnetism & Wiedemann-Franz / Wilson Ratio Bridge (110/85-dps)",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb + mpmath cross-check, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.BECFermiGasPauliLandauAndLorenzBridge",
+    "sympy_stage_t2_defects": {
+      "bec_cusp_excess_defect": 0,
+      "fermi_gas_eos_sound_defect": 0,
+      "pauli_landau_crossover_defect": 0,
+      "wilson_lorenz_cross_sector_defect": 0,
+      "lorenz_von_klitzing_bridge_defect": 0
+    },
+    "cross_engine_flint_vs_mpmath_max_rel_err": "3.5057410167e-100",
+    "upstream_qou_inputs_85dps": {
+      "R_K_ohm_from_19064": "25812.80745930450666004551670608744304245727322140342176832971607322896576857271653228",
+      "mu_0_formC_N_per_A2_from_19064": "1.256637061298526569429112885978259084864094776394306456443448840022713987391404538097e-6",
+      "mu_B_J_per_T_from_19064": "9.274010066165025541059845432015322733082321542550538661513976889217479496325240979993e-24",
+      "m_e_kg_from_18978": "9.109383713480622345000839656268107340694590128079431745902288950494861820072425018752e-31"
+    },
+    "pillar1_bec_universal_and_benchmarks_85dps": {
+      "zeta_3_over_2_85dps": "2.612375348685488343348567567924071630570800652400063407573328248814927767688272860996",
+      "zeta_5_over_2_85dps": "1.341487257250917179756769693348612136623037629505986511253796728340918923813185441582",
+      "cV_bec_cusp_Tc_minus_over_NkB": "1.925671675481954493404789603545449190734345342040691040456976025112166884582082966199",
+      "cV_bec_excess_over_classical_3_2": "0.4256716754819544934047896035454491907343453420406910404569760251121668845820829661988",
+      "entropy_per_particle_at_Tc_over_kB": "1.283781116987969662269859735696966127156230228027127360304650683408111256388055310799",
+      "energy_per_particle_at_Tc_over_kBTc": "0.7702686701927817973619158414181796762937381368162764161827904100448667538328331864795",
+      "Tc_4He_ideal_K": "3.13437620046172333347180737575",
+      "Tc_87Rb_JILA_nK": "34.0567950610097279849385602784",
+      "Tc_23Na_MIT_uK": "1.97319035965430499012702424520"
+    },
+    "pillar2_degenerate_fermi_gas_Cu_85dps": {
+      "E_F_Cu_eV": "7.03276129413157797866146485639",
+      "T_F_Cu_K": "81611.8058822859072723070786935",
+      "v_F_Cu_m_per_s": "1572854.81077144721678787273235",
+      "c_s_Cu_m_per_s": "908088.148395092944086207854638",
+      "P_0_Cu_GPa": "38.1750550712390463137576644079",
+      "B_0_Cu_GPa": "63.6250917853984105229294406799",
+      "Cel_over_classical_Cu_300K": "0.01209335376713136367324533"
+    },
+    "pillar3_pauli_landau_lorenz_wilson_85dps": {
+      "chi_Pauli_Cu_SI": "1.21866233502821186573909601108e-5",
+      "chi_Landau_Cu_SI": "-4.06220778342737288579698670361e-6",
+      "chi_total_Cu_SI": "8.12441556685474577159397340722e-6",
+      "mstar_over_me_crossover_1_over_sqrt3": "0.5773502691896257645091487805019574556476017512701268760186023264839776723029333456937",
+      "chiTot_over_chiP_Bi_at_mstar_0p05": "-132.3333333333333333333333",
+      "L_0_Lorenz_W_Ohm_per_K2": "2.443004509073666056725312769430352868394981721803904325835228463893908482032355214370e-8",
+      "R_W_free_Fermi_gas": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "lorenz_pauli_sommerfeld_rel_err": "0e-108",
+      "lorenz_von_klitzing_rel_err": "8.4130131437377256261e-86"
+    },
+    "comparison_boundary_experimental": {
+      "note": "External condensed-matter & ultracold-atom measurements strictly isolated from assertions.",
+      "He4_superfluid_lambda_point_K": "2.1768 K (interacting; vs 3.138 K ideal Bose gas)",
+      "JILA_1995_87Rb_BEC_nK": "~170 nK (Anderson et al. Science 269 198 1995)",
+      "MIT_1995_23Na_BEC_uK": "~2 uK (Davis et al. PRL 75 3969 1995)",
+      "Cu_Ag_Au_Lorenz_273K_W_Ohm_K2": "Cu: 2.23e-8, Ag: 2.31e-8, Au: 2.35e-8; at 373 K: 2.33-2.40e-8 (Kittel 2005; Ashcroft & Mermin 1976)",
+      "Bi_strong_diamagnetism": "m^*/m_e ~ 0.01 - 0.05 << 1/sqrt(3) -> huge Landau diamagnetism (chi ~ -1.66e-4)",
+      "He3_and_Pd_Fermi_liquid_Wilson_ratio": "3He: R_W ~ 3.3 (F_0^a ~ -0.70); Pd: R_W ~ 6-10 (Stoner-enhanced)"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): quantum-hall-josephson-and-impedance-bridge, quantum-metrology-and-alpha-recoil-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

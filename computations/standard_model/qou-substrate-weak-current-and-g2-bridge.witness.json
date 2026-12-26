@@ -1,0 +1,167 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:48:17.144746+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "assertions": [
+    {
+      "name": "sympy_all_seven_stage_t2_weak_current_g2_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateWeakCurrentAndG2Bridge (SymPy exact algebraic verification)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_below_1e_minus_84",
+      "computed": "1.949036275e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent python-flint arb vs mpmath (with mp.workdps(110)) across all pillars"
+    },
+    {
+      "name": "cvc_pion_beta_phase_space_pade_and_weak_magnetism_pos",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateWeakCurrentAndG2Bridge.pion_beta_full_phase_space_pos_all_unit & cvc_weak_magnetism_pos"
+    },
+    {
+      "name": "pcac_gp_spacelike_pos_suppression_and_mucap_singlet_dominance",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateWeakCurrentAndG2Bridge.pcac_spacelike_pole_suppression & mucap_singlet_dominates_triplet"
+    },
+    {
+      "name": "schwinger_1L_and_ew_mass_squared_boson_dominance_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateWeakCurrentAndG2Bridge.ew_g2_lepton_mass_sq_scaling & ew_weak_boson_dominates_higgs_g2"
+    },
+    {
+      "name": "parameter_economy_predictive_surplus_and_sm_gain_16",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateWeakCurrentAndG2Bridge.parameter_economy_predictive_surplus_pos & sm_advantage_16"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 17,
+  "computation": "qou-substrate-weak-current-and-g2-bridge",
+  "scriptFile": "qou_substrate_weak_current_and_g2_bridge_probe.py",
+  "scriptHash": "48bc3a4f7a2a",
+  "scriptCommitSha": "d97aab7ae4620a07d182f1bb22199e3df2a7a636",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_substrate_weak_current_and_g2_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_substrate_weak_current_and_g2_bridge_probe.py"
+  },
+  "description": "Strangler Drain F29 (Wave 14) — QOU chiral weak-current & Bloch-B3 QED substrate derivation of CVC pion-beta & weak magnetism, PCAC g_P & MuCap hyperfine dominance, Schwinger 1-loop g-2 & EW lepton mass-squared scaling, and 3-input parameter economy (110/85-dps)",
+  "data": {
+    "protocol": {
+      "strangler_gap_addressed": "F29",
+      "wave": "F29-Wave14-Weak-Current-MuCap-PionBeta-G2-ParameterEconomy",
+      "q0Anchor": "proton",
+      "work_dps": 110,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateWeakCurrentAndG2Bridge.lean"
+    },
+    "symbolic_verification": {
+      "pion_beta_phase_space_pade_defect": 0,
+      "cvc_ademollo_gatto_even_defect": 0,
+      "cvc_weak_magnetism_defect": 0,
+      "mucap_singlet_triplet_amp_diff_defect": 0,
+      "ew_g2_mass_sq_cross_defect": 0,
+      "ew_weak_boson_coeff_defect": 0,
+      "parameter_economy_sm_advantage_defect": 0
+    },
+    "upstream_qou_inputs_85dps": {
+      "alpha_inv_0_QOU": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "G_F_GeV_inv2_QOU": "0.00001166378768165449885628306539236065163919796382496677638006352223419393997024011372472",
+      "M_W_plancherel_QOU_GeV": "80.35516179928529520804264652706661494989799488901279461113340518068042827316878352553",
+      "M_Z_QOU_GeV": "91.18760000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_H_plancherel_QOU_GeV": "124.9033763139827671373810719773994824563037100132116264364521666682644273714562651926",
+      "m_e_MeV": "0.51099895069000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_mu_QOU_MeV": "105.65839781134181392617067886522515162957525354199770544828994175188610325793979",
+      "m_tau_QOU_Koide_MeV": "1776.969369663524569283273192578824567311985843453966453446270852314052194665676638764",
+      "m_pi_pm_MeV": "139.57039000000000000000000000000000000000000000000000000000000000000000000000000",
+      "g_A_borromean_QOU": "1.2656207792",
+      "mu_p_borromean_QOU": "2.81149387",
+      "mu_n_borromean_QOU": "-1.92798809"
+    },
+    "pillar1_cvc_pion_beta_and_weak_magnetism_85dps": {
+      "f_plus_cvc_exact": "1.414213562373095048801688724209698078569671875376948073176679737990732478462107038850",
+      "dm_pi_DGMLY_QOU_MeV": "5.903957956868237410121414967829821504156869800588388025903855044020247248400619198577",
+      "eps_pibeta_QOU": "0.007491236436729727775090625408145717631603280699324361161558858808905960471492585381883",
+      "phase_space_poly_pibeta_QOU": "0.9400734685398704992002262099755743256723371185258627606343680528596134342790630261534",
+      "phase_space_full_pibeta_QOU": "0.9433692174745641088416433035026198930539971040711550808192295172463435408969612687216",
+      "phase_space_pade_lb_pibeta_QOU": "0.9418295027528120730083650167220000985066087917110439241423184202591176976152722410664",
+      "phase_space_full_half_unit": "0.01694154167983592825169636437452970422650040308076576236204002848018086590908414681759",
+      "phase_space_pade_lb_half_unit": "0.01157407407407407407407407407407407407407407407407407407407407407407407407407407407407",
+      "g_M_CVC_weak_magnetism_QOU": "3.739481960000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "pillar2_pcac_gp_and_mucap_hyperfine_85dps": {
+      "E_nu_mucap_MeV": "99.14817899540756106490974824801971358554617524967092628969807145335616596735120228520",
+      "q2_mucap_spacelike_MeV2": "-9787.978449074032699518725352985867755139957354349191708775431506084568428513830232046",
+      "g_P_PCAC_pion_pole_q2_QOU": "8.579747079219788593559347815223615538638799774570828121239087999818433921713830133074",
+      "g_P_PCAC_pion_pole_0_QOU": "12.89077569796225185976719170371852144295112856267960600671617820123630760784377293886",
+      "hyperfine_ratio_LambdaS_over_LambdaT_QOU": "267.4406301979332267547619507076845938448795458684820937266254429606113219731718378917"
+    },
+    "pillar3_schwinger_g2_and_ew_scaling_85dps": {
+      "a_l_1L_Schwinger_QOU": "0.001161409732125674365074666443991145518887176002984259116986677396791482757185594114469",
+      "sin2_thetaW_on_shell_QOU": "0.2234740228021035725076629075742834203051296546071901197511884108562258899431902278798",
+      "a_e_EW_1L_QOU": "4.556175068152666173752749793254402575483189867573745392721982951498585180483092529581e-14",
+      "a_mu_EW_1L_QOU": "1.947907941532088783963549018002727807416650425057201181269002896573637201857090110268e-9",
+      "a_tau_EW_1L_QOU": "5.509602538473581262433189772766643492449348818821367264569367437886941816606066727179e-7",
+      "a_mu_over_a_e_EW_exact_mass_sq_ratio": "42753.14079012951571157959169348937628900419531551439488967266664163680571677796102373",
+      "weak_boson_over_higgs_ratio_muon": "2334349.212452441",
+      "weak_boson_over_higgs_ratio_tau": "8253.040645841300"
+    },
+    "pillar4_parameter_economy_and_overdetermination": {
+      "N_predicted_headlines": 292,
+      "N_qou_calibration_inputs": 3,
+      "N_sm_free_parameters": 19,
+      "qou_predictive_surplus": 289,
+      "sm_predictive_surplus": 273,
+      "qou_economy_advantage_over_sm": 16,
+      "qou_overdetermination_ratio": "97.3333333333"
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Observed experimental targets strictly for comparison; NEVER fed into predictions.",
+      "PDG2024_g_M_CVC_from_mu_p_mu_n": "3.705889 (rel err QOU: 0.906475%)",
+      "free_neutron_g_M_exp": "4.47 +/- 0.87 (QOU pull: -0.839676 sigma)",
+      "MuCap_2013_g_P_exp": "8.06 +/- 0.55 (QOU pure pion-pole pull: 0.944995 sigma)",
+      "PDG2024_a_mu_EW_1L_ref": "194.8e-11 (QOU rel diff: -0.00472579%)"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): electroweak-vev-custodial-closure, higgs-quartic-plancherel-rg, leptonic-tau-mu-universality-and-lifetime-bridge, np-two-sector-pathway-a, nucleon-two-body-pion-cloud-moments, qou-inner-radiative-correction-delta-rv",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

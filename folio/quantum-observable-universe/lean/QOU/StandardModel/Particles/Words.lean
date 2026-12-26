@@ -94,7 +94,7 @@ structure StrandWeight where
   t3 : ℚ
   /-- Baryon number `B`. -/
   baryon : ℚ
-  /-- Hypercharge `Y`. -/
+  /-- Weak hypercharge `Y`, normalised by `Q = T₃ + Y`. -/
   hypercharge : ℚ
   deriving DecidableEq
 
@@ -112,8 +112,8 @@ instance : Neg StrandWeight := ⟨fun w => ⟨-w.t3, -w.baryon, -w.hypercharge�
   show StrandWeight.mk (- -_) (- -_) (- -_) = _
   simp only [_root_.neg_neg]
 
-/-- The charge read from a weight, `Q = T₃ + Y/2`. -/
-def charge (w : StrandWeight) : ℚ := w.t3 + w.hypercharge / 2
+/-- The charge read from a weight, `Q = T₃ + Y`. -/
+def charge (w : StrandWeight) : ℚ := w.t3 + w.hypercharge
 
 /-- The dual weight has the opposite charge. -/
 theorem charge_neg (w : StrandWeight) : (-w).charge = - w.charge := by
@@ -122,14 +122,14 @@ theorem charge_neg (w : StrandWeight) : (-w).charge = - w.charge := by
 /-- Dualising `T₃` alone, keeping `B` and `Y`: the narrow reading Route A rules out. -/
 def flipT3Only (w : StrandWeight) : StrandWeight := ⟨-w.t3, w.baryon, w.hypercharge⟩
 
-/-- The up-quark weight, `T₃ = 1/2`, `B = Y = 1/3` (`up-quark-properties`). -/
-def upQuark : StrandWeight := ⟨1/2, 1/3, 1/3⟩
+/-- The up-quark weight, `T₃ = 1/2`, `B = 1/3`, `Y = 1/6` (`up-quark-properties`). -/
+def upQuark : StrandWeight := ⟨1/2, 1/3, 1/6⟩
 
-/-- The down-quark weight, `T₃ = -1/2`, `B = Y = 1/3`. -/
-def downQuark : StrandWeight := ⟨-1/2, 1/3, 1/3⟩
+/-- The down-quark weight, `T₃ = -1/2`, `B = 1/3`, `Y = 1/6`. -/
+def downQuark : StrandWeight := ⟨-1/2, 1/3, 1/6⟩
 
-/-- The electron weight, `T₃ = -1/2`, `B = 0`, `Y = -1` (`lepton-word-gauge-ledger`). -/
-def electron : StrandWeight := ⟨-1/2, 0, -1⟩
+/-- The electron weight, `T₃ = -1/2`, `B = 0`, `Y = -1/2` (`lepton-word-gauge-ledger`). -/
+def electron : StrandWeight := ⟨-1/2, 0, -1/2⟩
 
 theorem charge_upQuark : upQuark.charge = 2/3 := by norm_num [charge, upQuark]
 theorem charge_downQuark : downQuark.charge = -1/3 := by norm_num [charge, downQuark]
@@ -360,6 +360,24 @@ def Lepton.word : (l : Lepton) → BraidWord l.strands
   | .charged g => chargedLeptonWord g
   | .neutrino => torusWord2 1 true
 
+/-- The positron's word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`: the CP image of the electron, its mirror word with dual
+weights (owner rulings 2026-12-07). The same word as `electronTimeReversedWord`, under the name the
+blocks cite. -/
+def positronWord : BraidWord 3 := electronTimeReversedWord
+
+/-- The neutrino's word `σ₀ ∈ B₂` (the paper's `σ₁`, named choice N8): its closure is the unknot
+with framing `+1`. The same word as `Lepton.neutrino.word`. -/
+def neutrinoWord : BraidWord 2 := torusWord2 1 true
+
+/-- The antineutrino's word `σ₀⁻¹ ∈ B₂`: the mirror of the neutrino's, the unknot with framing
+`−1`. -/
+def antineutrinoWord : BraidWord 2 := crossingReversal neutrinoWord
+
+/-- The Higgs field's word `σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃`, whose closure is the figure-eight knot `4₁`
+(owner card 2026-12-14, "Add all, statuses as ruled"). Its identification with the Higgs field is
+open; this declaration fixes the word only. -/
+def higgsFieldWord : BraidWord 3 := [⟨0, true⟩, ⟨1, false⟩, ⟨0, true⟩, ⟨1, false⟩]
+
 /-! ## What the words are -/
 
 theorem pionTimeReversedWord_eq : pionTimeReversedWord = torusWord2 2 false := rfl
@@ -376,6 +394,13 @@ theorem writhe_electronWord : BraidWord.writhe electronWord = 3 := by decide
 theorem writhe_wBosonWord : BraidWord.writhe wBosonWord = 4 := by decide
 theorem writhe_zBosonWord : BraidWord.writhe zBosonWord = 6 := by decide
 theorem writhe_higgsBosonWord : BraidWord.writhe higgsBosonWord = 8 := by decide
+theorem writhe_positronWord : BraidWord.writhe positronWord = -3 := by decide
+theorem writhe_neutrinoWord : BraidWord.writhe neutrinoWord = 1 := by decide
+theorem writhe_antineutrinoWord : BraidWord.writhe antineutrinoWord = -1 := by decide
+/-- The Higgs field's word is balanced: writhe `0`, as for the amphichiral `4₁`. -/
+theorem writhe_higgsFieldWord : BraidWord.writhe higgsFieldWord = 0 := by decide
+theorem neutrinoWord_eq_lepton : neutrinoWord = Lepton.neutrino.word := rfl
+theorem antineutrinoWord_eq : antineutrinoWord = torusWord2 1 false := rfl
 theorem writhe_pionTimeReversedWord : BraidWord.writhe pionTimeReversedWord = -2 := by decide
 
 /-- **Linking number = generation.** Twice the linking number of the generation-`g` charged lepton

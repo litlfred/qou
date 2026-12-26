@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Even-twist two-strand torus links $T(2,2k)$, Hecke eigenvalues, and electroweak boson roles",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-electroweak-higgs-torus-link-triplet"
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
   "tags": [
     "extracted-table"

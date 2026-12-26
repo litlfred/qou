@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.15",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[CCS] A.H. Chamseddine, A. Connes, W.D. van Suijlekom, Grand uniﬁ-cation in the spectral Pati-Salam model, JHEP 1511 (2015) 011; arXiv:1507.08161 [hep-ph].",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  }
+}

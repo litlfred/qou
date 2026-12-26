@@ -30,6 +30,7 @@
     "located-cut",
     "divided-powers"
   ],
+  "leanRef": "qou:QOU.Transcendental.Zeta.ArchimedeanExpCut.dpCut_contains_of_hasSum",
   "text": "rh-adelic-split.md",
   "provenance": "authored"
 }

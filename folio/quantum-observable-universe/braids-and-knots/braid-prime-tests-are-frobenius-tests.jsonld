@@ -23,7 +23,7 @@
     "stern-brocot",
     "negative-result"
   ],
-  "leanRef": "qou:QOU.Arithmetic.BraidPrimeTests.frob_8321",
+  "leanRef": "qou:QOU.MassTheory.Backing.BraidPrimeFrobenius.braid_prime_tests_are_frobenius_tests",
   "text": "braid-prime-tests-are-frobenius-tests.md",
   "provenance": "authored"
 }

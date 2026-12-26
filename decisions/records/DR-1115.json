@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1115",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N53: Dropped, no longer a selected constant: the production arm puts no cap on the Lipkin–Nogami to uniform-ladder gap ratio. The former cap $\\tfrac{23}{20}$ was a fit.",
+  "decides": "Can named choice N53 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N53: Dropped, no longer a selected constant: the production arm puts no cap on the Lipkin–Nogami to uniform-ladder gap ratio. The former cap $\\tfrac{23}{20}$ was a fit.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L55",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L55"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 16"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 50,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N53]{#named-choice-n53}",
+    "statementCell": "Dropped, no longer a selected constant: the production arm puts no cap on the Lipkin–Nogami to uniform-ladder gap ratio. The former cap $\\tfrac{23}{20}$ was a fit.",
+    "restsOnCell": ":refterm[N52]{#named-choice-n52}",
+    "ids": [
+      "N53"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "relabelled",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N52.",
+  "workItem": "qou-nq53",
+  "summary": "N53: Dropped, no longer a selected constant: the production arm puts no cap on the Lipkin–Nogami to uniform-ladder gap ratio. The former cap $\\tfrac{23}{20}$ was a fit.",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L55",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq53"
+      }
+    ]
+  }
+}

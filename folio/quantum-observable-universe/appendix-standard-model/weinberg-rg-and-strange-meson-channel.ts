@@ -29,6 +29,8 @@ export default theorem({
     "quantum-sl3",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). The statement 'y_H^2 = 9 y_Q^2 = 9' is in the cleared units y = 6Y of the Lean (Y_H = 1/2, Y_Q = 1/6); the units are now stated in the prose. Lean unchanged." },
+    { kind: "note", date: "2026-12-11", body: "Owner card 2026-12-11, verbatim \"Extend the Dec 7 rule to all\": the cited Lean is restated symbolic in q (and in the masses); its q0-window, decimal-q0 and measured-mass enclosures are retired to fsh-guts (retired-lean/q0-windows-2026-12-11). The evaluation at q_0 stays in prose (Evaluation at q0), with no Lean." },
     {
       kind: "status",
       date: "2026-12-08",

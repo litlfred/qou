@@ -1,5 +1,6 @@
 Let $\mathfrak{g}$ be a Lie algebra over $R$, a commutative ring with unity,
-with Lie bracket $[\ ,\ ]_{\mathfrak{g}}$. Then:
+with Lie bracket $[\ ,\ ]_{\mathfrak{g}}$, that is free as an $R$-module, on a
+basis finite or infinite. Then:
 
 $$
 \mathfrak{U}\mathfrak{g} = T\mathfrak{g}/J \text{ where } J = \left( xy - yx - [x,y]_{\mathfrak{g}} \mid x, y \in \mathfrak{g} \hookrightarrow T\mathfrak{g} \right)

@@ -105,6 +105,75 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] S↔L: sibling `descent_surjective` is a `def … : Prop` over a caller-supplied map, never asserted (the file says so honestly); `lean.ref` `QOU.DescentLemma` names a namespace, not a declaration; QOU-preservation and G_q-intertwining unencoded. S↔P: Step 1 defines r_n by ε on the first factor of A⊗Ω¹(A), which lands in Ω¹(A), not A; \"unit section η⊗id : Ω¹(A)↪A⊗Ω¹(A)\" embeds Ω¹, not A; Step 3 \"since we recover A\" identifies A_{n-1} with A, conflating levels; the statement is about End_C(A_n)→End_C(A_{n-1}) but the proof proves a map of section algebras Γ(J¹S_n,…)"
+      },
+      {
+        "field_hash": {
+          "md": "f9edd25f29ec",
+          "ts": "e1f619cf2b34",
+          "lean": "0092f1900696",
+          "lean_statement": "71f914b8bd63"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-snrz-drain-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:06:42.103Z",
+        "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
+        "evidence": "Read statement, prf:descent and descent-lemma.lean (lean-verify: exit 0, sorry-free). descentHom_surjective is the block-diagonal surjective algebra hom (Step 3); descentCompression_not_multiplicative and not_surjective_matrix_algHom are the two negative clauses; hopf_r/l_equivariant, descentCompression_hopf_intertwines, rho_mem_blockEnd are Step 4; archDescent_star, archDescentHom_surjective the archimedean paragraph. The tower construction (Steps 1-2) and the section-algebra identification are named in the proof as not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "e3ec898ae5d5",
+          "ts": "28f3cba7733e",
+          "lean": "d0dd6ffe540a",
+          "lean_statement": "19432239384c"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:41:26.141Z",
+        "reviewed_sha": "3d75d71abfa2eb1d3d5c48d5e4715ec13c5e7754",
+        "severity": "minor",
+        "evidence": "descent-lemma.ts note of 2026-12-22: 'Still not formalised: the identification of the section algebras with the operator algebras' omitted the n = 1 clause (Step 2). Independent reviewers, three rounds: mathematics correct, tower_descentHom_surjective and tower_descent_intertwines (descent-lemma.lean) match the lemma.",
+        "notes": "The n = 1 clause was added to the note after this verdict, as the reviewer asked; not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "e3ec898ae5d5",
+          "ts": "49fcaaee9773",
+          "lean": "35fb30f93017",
+          "lean_statement": "19432239384c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:50:53.132Z",
+        "reviewed_sha": "36ff431104c7044a48e578ffad4ceab2e6616949",
+        "evidence": "Independent reviewers, six rounds; the last one, after every requested disclosure was added, found statement, proof and Lean in agreement on every core clause and no undisclosed clause. tower_descentHom_surjective, tower_descent_intertwines, adEnd_of_comm, descentCompression_hopf_intertwines, not_surjective_matrix_algHom, archDescentHom_surjective (descent-lemma.lean)."
+      },
+      {
+        "field_hash": {
+          "md": "3475186059bd",
+          "ts": "49fcaaee9773",
+          "lean": "35fb30f93017"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-statement-integrity": [

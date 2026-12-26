@@ -21,13 +21,43 @@ Also factors R_m(1) (the Stage-8 values 28,16,34,1232,1328,9024) to expose any p
 Cores read from the Stage-8/7 witness — no S(m) recompute. (a)/(b)-scoped; binding side (exact data);
 nothing wired; no fit.
 """
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.getcwd(), "tools", "qou-substrate", "python"))
+import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
+set_compute_dps()
 q, y = sp.symbols("q y")
 
 WIT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -80,6 +110,7 @@ for m in sorted(R):
     on_circle_roots = 2 * on_pairs
     off_circle_roots = poly_deg = sp.Poly(poly, q).degree()
     off_circle_roots = poly_deg - on_circle_roots
+    frac_on = mp.mpf(int(on_circle_roots)) / mp.mpf(int(poly_deg))
     dist[m] = {
         "deg": int(poly_deg),
         "y_degree_n": int(n),
@@ -87,13 +118,13 @@ for m in sorted(R):
         "on_circle_roots": int(on_circle_roots),
         "off_circle_roots": int(off_circle_roots),
         "all_on_circle": bool(off_circle_roots == 0),
-        "fraction_on_circle": float(sp.Rational(on_circle_roots, poly_deg)),
+        "fraction_on_circle": fmt(frac_on),
         "Q_at_y2_is_zero": bool(endpoint_y2),
         "Q_at_ym2_is_zero": bool(endpoint_ym2),
         "R_at_minus1": str(at_minus1),
     }
     print(f"    R({m}) deg {poly_deg}: on-circle {on_circle_roots}, off-circle {off_circle_roots} "
-          f"({100*dist[m]['fraction_on_circle']:.0f}% on)", flush=True)
+          f"({100*float(frac_on):.0f}% on)", flush=True)
 
 print("[3/3] Factoring R_m(1) values ...", flush=True)
 at1_fac = {}
@@ -141,5 +172,5 @@ _wb = WitnessBuilder.wrap_legacy(
 # Record the consumed upstream witness so witness_dependency_drift.py can
 # machine-check drift (emitted under data.upstream_witness_hashes).
 _wb.add_upstream(WIT)
-witness_path = _wb.save()
+witness_path = _save_silent_witness(_wb, extra={"q0Anchor": "independent", "q0AnchorReason": "analyzes roots of formal cyclotomic polynomials from independent upstream witness lever1-binding-correction-cyclotomic-structure; no physical q0 pin"})
 print("witness ->", os.path.relpath(witness_path, os.getcwd()), flush=True)

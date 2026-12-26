@@ -5,14 +5,13 @@ of generation $g$ to a torus link $T(2, 2g)$ of linking number $g$, the
 $W$, $Z$ and Higgs bosons to the torus links $T(2,4)$, $T(2,6)$, $T(2,8)$,
 quarks to unknot strands in the Borromean braid, and composite hadrons to
 products under $\bowtie_K$.  This chapter adds the *flavor layer*:
-each dictionary entry now carries the $A_2$ quantum numbers $(I_3, Y)$
+each dictionary entry now carries the $A_2$ quantum numbers $(I_3, Y_s)$
 from the hexagonal weight lattice.
 
 ```tex
-\begin{center}
 \begin{tabular}{l l c c l}
 \hline
-Particle & Braid & $I_3$ & $Y$ & Status \\
+Particle & Braid & $I_3$ & $Y_s$ & Status \\
 \hline
 \multicolumn{5}{c}{\textit{Quarks (unknot strands in Borromean braid)}} \\
 $u$ & $\sigma_i$ strand, weight $+\tfrac12$ & $+\tfrac{1}{2}$ & $+\tfrac{1}{3}$ & conditional on $N=3$ \\
@@ -35,26 +34,26 @@ $\Omega^-$    & symmetric $(sss)$ & $0$ & $-2$ & decuplet \\
 $r, g, b$ & $G_2$ stabilizer (\S\ref{sec:color-algebra}) & --- & --- & passes the Sym$^2$ gate (complex type, proved) \\
 \hline
 \end{tabular}
-\end{center}
 ```
 
 **Epistemic tiers.**
 The isospin $I_3$ column is *imported*: every matter quark strand
 carries positive crossings, and the up/down distinction is the strand
-weight, so no writhe difference produces it.  The hypercharge $Y$ column is *open*
+weight, so no writhe difference produces it.  The strong hypercharge $Y_s$ column is *open*
 (candidate: ribbon twist; battery: Gell-Mann--Nishijima consistency).
 The quark flavor assignments are *conditional on $N = 3$*
 (the central open problem of this chapter).  The color assignments
-follow from the octonionic $G_2$ route but remain at the
-discrete-skeleton level pending the continuous $G_2$ completion.
+follow from the octonionic $G_2$ route but only
+at the level of its discrete skeleton; the continuous $G_2$ completion is
+not constructed.
 
-**What the $(I_3, Y)$ columns are.**  They are
+**What the $(I_3, Y_s)$ columns are.**  They are
 the standard $\mathrm{SU}(3)_{\mathrm{f}}$ flavour assignments, imported from the
 eightfold-way classification and placed against the braid column to show
 that the dictionary is *consistent* with it.  They are not outputs
 of the braid construction.  This includes $I_3$ on the nucleon doublet:
 the proton and the neutron have the same writhe, and $\Delta I_3 = 1$
-comes from the strand weights.  Every $Y$ entry, and every quark
+comes from the strand weights.  Every $Y_s$ entry, and every quark
 row, is either open or conditional on $N = 3$.
 
 **Ordered :refterm[meson]{#categorical-meson} content and 3-strand clasp injectivity.**  While unordered

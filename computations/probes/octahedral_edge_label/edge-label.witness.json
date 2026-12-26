@@ -1,0 +1,24 @@
+{
+ "q0": "1.10997858275138080759166909561",
+ "E1_P0_idempotent": "1.5558e-61",
+ "E1_P1_idempotent": "1.5558e-61",
+ "E1_orthogonal": "1.5558e-61",
+ "E1_e_sq_minus_2e": "6.223e-61",
+ "E1_bond_channel_weights_j0_j1": [
+  "2.0108968667071222998",
+  "0.0"
+ ],
+ "E2_Z_oct_all_j0": "1.0",
+ "E3_Z_tet_all_j0": "1.0",
+ "E4_n_eff_all_j1": "2.264714863",
+ "E5_bonded_octahedron": "4371.973984201354304366116",
+ "E5_two_pow_12": "4371.973984201354304366116",
+ "E5_rel_diff": "1.5558e-61",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-25T13:23:53.638594+00:00",
+ "scriptFile": "edge_label_probe.py",
+ "scriptHash": "aa2c407ca648",
+ "commitSha": "2d5b986f2513eb95e6bbdc6ee3edc60698d60f23"
+}

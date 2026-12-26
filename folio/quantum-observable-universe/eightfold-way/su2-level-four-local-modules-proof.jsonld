@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-su2-level-four-local-modules",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:su2-level-four-local-modules",
+  "kind": "proof",
+  "title": "Proof: non-self-dual local modules of the level-four simple current algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-su2-level-four-local-modules"
+  ],
+  "text": "su2-level-four-local-modules-proof.md",
+  "provenance": "authored"
+}

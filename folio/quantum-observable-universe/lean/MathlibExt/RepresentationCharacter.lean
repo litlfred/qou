@@ -316,11 +316,11 @@ theorem card_le_card_conjClasses_of_orthogonal {ι : Type*} [Fintype ι]
     (hoff : ∀ i j, i ≠ j → charForm k G (χ i) (χ j) = 0)
     (hdiag : ∀ i, charForm k G (χ i) (χ i) ≠ 0) :
     Fintype.card ι ≤ Fintype.card (ConjClasses G) := by
-  classical
   haveI : Module.Finite k (G → k) := Module.Finite.pi
   -- the characters are independent in `G → k` …
   have hind : LinearIndependent k χ :=
-    GramNondegenerate.linearIndependent_of_gram_diagonal (charForm k G) χ hoff hdiag
+    GramNondegenerate.linearIndependent_of_gram_diagonal (charForm k G) χ hoff
+      fun i => mem_nonZeroDivisors_of_ne_zero (hdiag i)
   -- … hence independent inside the class functions …
   have hind' : LinearIndependent k (fun i => (⟨χ i, hcf i⟩ :
       GroupAlgebraCenter.classFunctions k G)) := by

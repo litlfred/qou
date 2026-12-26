@@ -13,7 +13,7 @@
   "label": "prose:sw-periods-descartes-elliptic-intro",
   "kind": "prose",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation"
+    "papers/quantum-observable-universe/blocks/conj-mi-sw-abelianisation"
   ],
   "text": "sw-periods-descartes-elliptic-intro.md",
   "provenance": "authored"

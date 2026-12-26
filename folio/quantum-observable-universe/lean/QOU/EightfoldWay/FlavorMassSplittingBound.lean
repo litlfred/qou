@@ -68,18 +68,30 @@ theorem substrate_to_bound_ratio {R : Type*} [Field R]
     apply hq4_sub
     have : q^4 - 1 = (q^2 - 1) * (q^2 + 1) := by ring
     rw [this, h, mul_zero]
-  -- Replace the negative integer power by `(q^4)⁻¹` so `field_simp`
-  -- can handle everything.
+  -- Replace the negative integer power by `(q^4)⁻¹` so that only
+  -- inverses of polynomials remain.
   have h_neg4 : (q : R)^(-4 : ℤ) = (q^4)⁻¹ := by
     rw [show (-4 : ℤ) = -((4 : ℕ) : ℤ) from rfl, zpow_neg, zpow_natCast]
   rw [h_neg4]
   -- (q - q⁻¹) = (q^2 - 1)/q  and  (q + q⁻¹) = (q^2 + 1)/q;  rewriting
   -- these makes the denominator a clean rational expression.
-  have h_qm : q - q⁻¹ = (q^2 - 1) / q := by field_simp
-  have h_qp : q + q⁻¹ = (q^2 + 1) / q := by field_simp
+  have h_qm : q - q⁻¹ = (q^2 - 1) / q := by
+    rw [eq_div_iff hq]; linear_combination (-1 : R) * mul_inv_cancel₀ hq
+  have h_qp : q + q⁻¹ = (q^2 + 1) / q := by
+    rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
   rw [h_qm, h_qp]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^4*q⁻¹^4*3⁻¹*(q^6*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - 2*q^5*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^4*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^2*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 2*q*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - (q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - 1)) * (mul_inv_cancel₀ h3) + (-3⁻¹*(q*q⁻¹ + 1)*(q^2*q⁻¹^2
+      + 1)*(q^6*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 2*q^5*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ + q^4*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hq4_pow))
+      + (3*q^4*q⁻¹^4*3⁻¹^2*(q*(q - 1)⁻¹ - (q - 1)⁻¹ + 1)) * (mul_inv_cancel₀ hqsub1)
+      + (3*q^4*q⁻¹^4*3⁻¹^2*(q - 1)⁻¹^2*(q - 1)^2) * (mul_inv_cancel₀ hq2_sub)
+      + (3*q^4*q⁻¹^4*3⁻¹^2*(q - 1)⁻¹^2*(q ^ 2 - 1)⁻¹*(q - 1)^3*(q + 1)) * (mul_inv_cancel₀ hq2_add)
 
 /-! ### Positivity and inequality helpers (at `q > 1`) -/
 
@@ -131,7 +143,7 @@ private lemma skeinD_factor_le_one {q : ℝ} (hq : 0 < q) :
 
     This form takes the splitting identity as a plain hypothesis
     `h_derive`; `flavor_mass_splitting_bound` below is the form
-    conditional on `conj:flavor-split-aether-mass`. -/
+    conditional on `ident:flavor-split-aether-mass`. -/
 -- Ref: [leitner2026] braids-and-knots/flavor-mass-splitting-bound
 theorem flavor_mass_splitting_bound_of_split
     (F : FlavorDressingFunctor) (M_N q : ℝ)
@@ -149,7 +161,8 @@ theorem flavor_mass_splitting_bound_of_split
   have hq_inv_pos : 0 < q⁻¹ := inv_pos.mpr hq0
   have h_qpqinv_pos : 0 < q + q⁻¹ := by linarith
   have h_qmqinv_pos : 0 < q - q⁻¹ := by
-    have : q - q⁻¹ = (q ^ 2 - 1) / q := by field_simp
+    have : q - q⁻¹ = (q ^ 2 - 1) / q := by
+      rw [eq_div_iff hq_ne]; linear_combination (-1 : ℝ) * mul_inv_cancel₀ hq_ne
     rw [this]
     apply div_pos _ hq0
     nlinarith
@@ -195,7 +208,7 @@ theorem flavor_mass_splitting_bound_of_split
     linarith
 
 /-- **Substrate bound on the dressed-quark splitting, conditional on
-    `conj:flavor-split-aether-mass`** (§3b-cond). With
+    `ident:flavor-split-aether-mass`** (§3b-cond). With
     `M_N = (m_p + m_n)/2`, the conjecture `[FlavorSplitSubstrateMass m_p m_n q]`
     and the nucleon form of the pair Skein mass formula give
 

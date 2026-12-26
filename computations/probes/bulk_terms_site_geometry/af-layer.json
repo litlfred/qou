@@ -1,0 +1,11 @@
+{
+ "d_fm": "2.120725397",
+ "AF_M_dirac_MeV_per_nucleon": "0.001669374755",
+ "AF_M_measured_moments_bound_MeV_per_nucleon": "0.009565291058",
+ "b_pair_MeV": "2.278280187",
+ "b_like_over_b_pair_production": "0.7880974389",
+ "w_S0_over_w_S1_spin_reading": "0.4357102469",
+ "bulk_edge_share": "0.4972905456",
+ "AF_S_MeV_per_nucleon": "-0.7984862583",
+ "target_MeV_per_nucleon_on_O1": "0.30"
+}

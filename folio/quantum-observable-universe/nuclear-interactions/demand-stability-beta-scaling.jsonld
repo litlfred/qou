@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-demand-stability-beta-scaling",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:demand-stability-beta-scaling",
+  "kind": "remark",
+  "title": "Beta decay, inductive scaling and the nuclide grid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-demand-stability",
+    "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-demand-stability",
+  "cites": [
+    "references/ame2020"
+  ],
+  "tags": [
+    "beta-decay",
+    "demand",
+    "transfer-matrix",
+    "multiprecision"
+  ],
+  "text": "demand-stability-beta-scaling.md",
+  "provenance": "authored"
+}

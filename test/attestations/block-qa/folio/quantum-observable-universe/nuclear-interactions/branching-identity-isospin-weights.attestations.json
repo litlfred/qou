@@ -7,6 +7,102 @@
     "path": "folio/quantum-observable-universe/nuclear-interactions/branching-identity-isospin-weights"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "08769af78e0c",
+          "ts": "9040187ab0c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:slot06-rc-batch1",
+          "version": "v1"
+        },
+        "reviewed_tree": "21782905082711ac0b35d0316e139ce3c6e54214",
+        "evidence": "1-to-1 statement and proof equivalence verified: branching-identity-isospin-weights.md and its inline Proof match QOU.QBeta.GramSignature.branching_identity_isospin_weights_package (QOU/Nuclear/GramSignature.lean:608-629, compiled exit 0 via lean-overlay-env.sh, 0 sorry), proving mu_+ = y_{(3)} + y_{(2,1)}, mu_- = y_{(2,1)} + y_{(1^3)}, and at z(q^2 + 1) = q^3 that y_{(1^3)} = 0 and mu_- = y_{(2,1)}."
+      },
+      {
+        "field_hash": {
+          "md": "21f8fd494d92",
+          "ts": "7e88159fc06e",
+          "lean": "309ae81bccf7",
+          "lean_statement": "49e5c2023b19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-backlog",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:50:14.148Z",
+        "reviewed_sha": "bac44736cb40de00ededaa1672cd7faef4bcc800",
+        "notes": "Proof block added with verified lean.ref (PR #13037)."
+      },
+      {
+        "field_hash": {
+          "md": "80a125f41796",
+          "ts": "9040187ab0c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:05:07.911Z",
+        "reviewed_sha": "14b428b4b00ed8003b14a3ac69a14d9eb53ca85e",
+        "evidence": "Statement unchanged; the inline proof moved to the prf block. branching_identity_isospin_weights_package proves μ₊ = y₃ + y₂₁ and μ₋ = y₂₁ + y₁₃ from the two normalisations (q + q⁻¹ ≠ 0), and, with the third character equation, z(q²+1) = q³ and the nonvanishing factors, y₁₃ = 0 and μ₋ = y₂₁ — the same elimination the narrative describes.",
+        "notes": "Re-review for PR #13037 (one proof per block), 2026-12-11."
+      },
+      {
+        "field_hash": {
+          "md": "0cbc64605c49",
+          "ts": "9040187ab0c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs4-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:43:22.504631Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Diff since the last pass (14b428b4b00): rename only, 'convention-D parameter' -> 'two-row Markov parameter z(q^2+1) = q^3' in .md and proof, headings -> bold, the proof's last paragraph names the steps instead of Lean identifiers. Re-read against branching_identity_isospin_weights_package (QOU/Nuclear/GramSignature.lean:609): mu_+ = y3+y21 and mu_- = y21+y13 from the two normalisations with q+q^-1 != 0, and y13 = 0, mu_- = y21 under q != 0, q^2-1 != 0, (q^2+1)(q^4+q^2+1) != 0, the e^- trace equation and z(q^2+1) = q^3 - the same hypotheses as the .md. Narrative proof explains each linear combination and the closed-form elimination. Compiled with lean-direct, rc=0; #print axioms = propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "ca3ba27862d6",
+          "ts": "9040187ab0c8",
+          "lean": "ce7303926421",
+          "lean_statement": "e818a4a9660c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:39:36.916Z",
+        "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
+        "notes": "Qualifier 'at the canonical z' added to the radical-invisibility remark. No change to the formal content. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      },
+      {
+        "field_hash": {
+          "md": "9779b72831c2",
+          "ts": "9040187ab0c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      }
+    ],
     "trap-negation-contrast": [
       {
         "field_hash": {
@@ -195,22 +291,6 @@
         "severity": "minor",
         "evidence": "Full-context read of prop:branching-identity-isospin-weights. Re-derived EVERY claim from first principles with sympy and confirmed all of them exactly: chi(1) = (1,2,1) and chi(sigma) = (q, q-1/q, -1/q) are the correct H_3 character values; the combination -tr(sigma) - q^-1 tr(1) does cancel y_(1^3) and yields z + q^-1 = (q+q^-1)(y_(3)+y_(2,1)); tr(sigma) - q tr(1) cancels y_(3) and yields q - z = (q+q^-1)(y_(2,1)+y_(1^3)); mu_+ + mu_- = 1 identically with z cancelling, exactly as the 'vacuous' corollary says. Solving the three Markov conditions (tr(1)=1, tr(sigma)=z, tr(sigma_1 sigma_2)=z^2 with chi^{(2,1)}(sigma_1 sigma_2) = -1) at convention D z = q^3/(q^2+1) gives y_(1^3) = 0 exactly, y_(2,1) = q^2/(q^2+1)^2 = 1/[2]_q^2 exactly, so mu_- = y_(2,1) as claimed and the three 'descriptions' are literally the same rational function. The 20-digit 0.24729788674803459841 back-solves to q0 = 1.10997858275138080751, i.e. the high-precision PROTON pin (the compute default) carried beyond its 17-digit float64 literal - not muon (which gives 0.24729788615) and not 1.1097 (0.24731078).",
         "notes": "No trap of this category."
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "field_hash": {
-          "md": "08769af78e0c",
-          "ts": "9040187ab0c8"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:slot06-rc-batch1",
-          "version": "v1"
-        },
-        "reviewed_tree": "21782905082711ac0b35d0316e139ce3c6e54214",
-        "evidence": "1-to-1 statement and proof equivalence verified: branching-identity-isospin-weights.md and its inline Proof match QOU.QBeta.GramSignature.branching_identity_isospin_weights_package (QOU/Nuclear/GramSignature.lean:608-629, compiled exit 0 via lean-overlay-env.sh, 0 sorry), proving mu_+ = y_{(3)} + y_{(2,1)}, mu_- = y_{(2,1)} + y_{(1^3)}, and at z(q^2 + 1) = q^3 that y_{(1^3)} = 0 and mu_- = y_{(2,1)}."
       }
     ]
   }

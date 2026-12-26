@@ -42,12 +42,13 @@ centralizer kinetic energy to 3D simplicial nuclear cell complexes:
 
 2. **Topology-Independent Glued Simplicial Hodge-2 Trace (`16 N_α - 3 F_int`), Kinetic Cube Ratio
    & `OneCellEdgeShareRule` Reconciliation (Theorem 1.2):**
-   - `simplicial_hodge_general_face_grading` & `simplicial_hodge2_glued_tetrahedral_trace`: proves
-     for any 3D simplicial complex with face-incidence partition `F = F₀ + F₁ + F₂` and
-     `4 N_α = F₁ + 2 F₂` (including the `Λ_FCC` tetrahedral-octahedral clique complex) that
-     `Tr(Δ₀) = 2 E`, `Tr(Δ₂^hollow) = 3 F`, and `Tr(Δ₂^filled) = 3 F + 4 N_α = 3 F₀ + 4 F₁ + 5 F₂`,
-     specialising on pure face-glued tetrahedral complexes (`F₀ = 0`, `F_ext = F₁`, `F_int = F₂`) to
-     `F = 4 N_α - F_int`, `F_ext = 4 N_α - 2 F_int`, and `Tr(Δ₂^filled) = 16 N_α - 3 F_int`.
+   - `simplicial_hodge_general_face_grading` & `simplicial_hodge2_glued_tetrahedral_trace`: prove,
+     under the face-incidence hypotheses `F = F₀ + F₁ + F₂` and `4 N_α = F₁ + 2 F₂` on ring
+     elements, the linear identity `3 F + 4 N_α = 3 F₀ + 4 F₁ + 5 F₂`, specialising
+     (`F₀ = 0`, `F_ext = F₁`, `F_int = F₂`) to `F = 4 N_α - F_int`, `F_ext = 4 N_α - 2 F_int`, and
+     `3 F + 4 N_α = 16 N_α - 3 F_int`. The reading of `3 F` and `3 F + 4 N_α` as the traces of the
+     hollow and filled combinatorial Hodge Laplacians `Δ₂` (Eckmann; Horak–Jost) is cited, not
+     formalised here.
    - `simplicial_surface_fraction_danielewicz_cleared`: clears the parameter-free exterior face
      fraction `φ_surf = F_ext / (4 N_α) = 1 - F_int / (2 N_α)` and Danielewicz surface-symmetry
      capacitor balance.
@@ -80,7 +81,7 @@ centralizer kinetic energy to 3D simplicial nuclear cell complexes:
    - Formalizes the open `A`-invariant tetrahedral confinement / surface-capacitor bridge with an
      explicit `ℚ` consistency witness.
 
--- Ref: [woronowicz1987]
+-- Ref: [woronowicz1987-twisted-su2]
 -- Ref: [woronowicz1989]
 -- Ref: [podles1987]
 -- Ref: [madelung1927]
@@ -107,7 +108,7 @@ Models the Podleś equatorial centralizer `A₀ = {a ∈ O_q(SU(2)) : K² ▷ a 
 with `[Ring A₀]`, `[AddCommGroup Ω₁]`, antimultiplicative involution `starA`, cyclic Haar trace `trA`,
 `σq`-twisted differential `dq`, right-`A₀`-invariant weight-balanced inner pairing `innerG`, and
 formal adjoint `dqAdj`.
--- Ref: [podles1987], [woronowicz1987], [woronowicz1989] -/
+-- Ref: [podles1987], [woronowicz1987-twisted-su2], [woronowicz1989] -/
 structure EquatorialPolarCalculus (R A₀ Ω₁ : Type u)
     [CommRing R] [Ring A₀] [AddCommGroup Ω₁] : Type u where
   /-- Antimultiplicative `∗`-involution on `A₀`. -/
@@ -273,32 +274,32 @@ end DiffusivityLockRing
 
 section SimplicialHodgeAndOneCellShare
 
-/-- **General 3D Simplicial Complex Face-Incidence Hodge-2 Trace Identity (`[CommRing R]`):**
-for any finite 3-dimensional simplicial complex `K` whose `F` 2-faces partition into `F₀` faces
-incident to `0` filled 3-simplices (e.g., octahedral void faces in the `Λ_FCC` tetrahedral-octahedral
-clique complex), `F₁` faces incident to `1` filled 3-simplex, and `F₂` faces incident to `2` filled
-3-simplices (`F = F₀ + F₁ + F₂`, `4 N_α = F₁ + 2 F₂`), the combinatorial Hodge traces satisfy:
-* `Tr(Δ₀) = 2 E`,
-* `Tr(Δ₂^hollow) = 3 F`,
-* `Tr(Δ₂^filled) = 3 F + 4 N_α = 3 F₀ + 4 F₁ + 5 F₂`.
--- Ref: [eckmann1944], [horak-jost2013] -/
+/-- **Face-incidence linear identity behind the simplicial Hodge-2 trace (`[CommRing R]`):**
+for ring elements `F, F₀, F₁, F₂, N_α` with `F = F₀ + F₁ + F₂` and `4 N_α = F₁ + 2 F₂` (the
+face counts of a finite 3-dimensional simplicial complex whose `F` 2-faces split into `F_c` faces
+incident to `c ∈ {0, 1, 2}` filled 3-simplices, and `N_α` filled 3-simplices),
+`3 F + 4 N_α = 3 F₀ + 4 F₁ + 5 F₂` and `3 F = 3 F₀ + 3 F₁ + 3 F₂`.
+Only these identities are proved here; the reading of `3 F` and `3 F + 4 N_α` as traces of the
+hollow and filled combinatorial Hodge Laplacians `Δ₂` is the standard diagonal-entry count of
+[eckmann1944], [horak-jost2013] and is not formalised in this file. -/
 theorem simplicial_hodge_general_face_grading {R : Type*} [CommRing R]
-    {E F N_α F₀ F₁ F₂ : R}
+    {F N_α F₀ F₁ F₂ : R}
     (hF : F = F₀ + F₁ + F₂)
     (hInc : 4 * N_α = F₁ + 2 * F₂) :
     3 * F + 4 * N_α = 3 * F₀ + 4 * F₁ + 5 * F₂ ∧
-      2 * E = 2 * E ∧
       3 * F = 3 * F₀ + 3 * F₁ + 3 * F₂ := by
-  refine ⟨?_, rfl, ?_⟩
+  refine ⟨?_, ?_⟩
   · linear_combination 3 * hF + hInc
   · linear_combination 3 * hF
 
-/-- **Theorem 1.2(1) — Pure Face-Glued Tetrahedral Hodge-2 Trace Identity (`16 N_α - 3 F_int`):**
+/-- **Theorem 1.2(1) — Pure face-glued tetrahedral face-count identity (`16 N_α - 3 F_int`):**
 when `N_α` filled tetrahedral `3`-simplices are glued along `F_int` interior shared `2`-faces with
 no un-filled `2`-faces (`F₀ = 0`, `F_ext = F₁`, `F_int = F₂`, `4 N_α = F_ext + 2 F_int`),
 `F = 4 N_α - F_int`, `F_ext = 4 N_α - 2 F_int`, and
-`Tr(Δ₂^filled(K)) = 3 F + 4 N_α = 4 F_ext + 5 F_int = 16 N_α - 3 F_int`.
-Proved both over `[CommRing R]` and in truncated natural arithmetic (`F_int ≤ 2 N_α`).
+`3 F + 4 N_α = 4 F_ext + 5 F_int = 16 N_α - 3 F_int`.
+Proved both over `[CommRing R]` and in truncated natural arithmetic (`F_int ≤ 2 N_α`). Only these
+linear identities are proved; the reading of `3 F + 4 N_α` as `Tr(Δ₂^filled(K))` is the cited
+diagonal-entry count of `rem:equatorial-polar-simplicial-hodge-trace-reading`, not formalised here.
 -- Ref: [eckmann1944], [horak-jost2013] -/
 theorem simplicial_hodge2_glued_tetrahedral_trace {R : Type*} [CommRing R]
     {F N_α F_ext F_int : R}
@@ -326,7 +327,7 @@ theorem simplicial_hodge2_glued_tetrahedral_trace_nat (N_α F_int : ℕ) (h : F_
 
 /-- **Cleared Simplicial Exterior-Face Fraction & Danielewicz Surface-Capacitor Identity:**
 when `4 N_α = F_ext + 2 F_int` over `[CommRing R]`, the cleared exterior surface fraction
-`4 N_α · φ_surf = F_ext` is equivalent (up to factor `2` in `[IsDomain R] [CharZero R]`) to
+`4 N_α · φ_surf = F_ext` is equivalent (when `2` is not a zero divisor) to
 `2 N_α · (1 - φ_surf) = F_int`, and clears Danielewicz's capacitor relation
 `c₂(K) = c₂^bulk / (1 + κ_SV φ_surf)` to `(4 N_α + κ_SV F_ext) · c₂(K) = 4 N_α · c₂^bulk`.
 -- Ref: [danielewicz-lee2009] -/
@@ -349,17 +350,18 @@ Cube-Ratio Reconciliation (`0` fitted `κ_SV`):**
 * Reconciling with `Level3ATwoRowIsobaricParabola.fccPauliKineticSym_cube_cleared`
   (`384 · (a_fcc · m_p)³ = pi_sq² · m_π⁶` at `Λ_FCC` grid spacing `a_grid = λ̄_π`) proves the
   universal cross-ratio `9 · (a_fcc · m_p)³ · m_π⁶ = 4 · pi_sq · (a_sphere · m_p)³ · m_π⁶`
-  (cancelling `m_p³ m_π⁶ ≠ 0` in any integral domain gives `9 · a_fcc³ = 4 · pi_sq · a_sphere³`,
+  (cancelling `m_p³ m_π⁶` when `2`, `m_p` and `m_π` are not zero divisors gives `9 · a_fcc³ = 4 · pi_sq · a_sphere³`,
   i.e. `(a_fcc / a_sphere)³ = (2π / 3)²`), while rescaling the cubic grid by Corpus-Coulomb
   holonomy `a_grid = q₀² λ̄_π` scales `a_fcc_q0sq · q₀⁴ = a_fcc`. -/
-theorem pionSphere_vs_fccPauli_kinetic_cube_ratio {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
+theorem pionSphere_vs_fccPauli_kinetic_cube_ratio {R : Type*} [CommRing R]
+    (h2 : (2 : R) ∈ nonZeroDivisors R) (h3 : (3 : R) ∈ nonZeroDivisors R)
     {u_s pi_val pi_sq m_p m_pi eps_s a_sphere a_fcc : R}
     (hpi : pi_val ^ 2 = pi_sq)
     (hus : 8 * u_s ^ 3 = 9 * pi_val)
     (heps_s : 2 * m_p * eps_s = (u_s * m_pi) ^ 2)
     (ha_s : 3 * a_sphere = eps_s)
     (hfcc : 384 * (a_fcc * m_p) ^ 3 = pi_sq ^ 2 * m_pi ^ 6)
-    (hmp : m_p ≠ 0) (hmpi : m_pi ≠ 0) :
+    (hmp : m_p ∈ nonZeroDivisors R) (hmpi : m_pi ∈ nonZeroDivisors R) :
     512 * (a_sphere * m_p) ^ 3 = 3 * pi_sq * m_pi ^ 6 ∧
       9 * a_fcc ^ 3 = 4 * pi_sq * a_sphere ^ 3 := by
   have hs1 : 6 * a_sphere * m_p = u_s ^ 2 * m_pi ^ 2 := by
@@ -373,16 +375,15 @@ theorem pionSphere_vs_fccPauli_kinetic_cube_ratio {R : Type*} [CommRing R] [IsDo
       _ = (8 * u_s ^ 3) ^ 2 * m_pi ^ 6 := by ring
       _ = (9 * pi_val) ^ 2 * m_pi ^ 6 := by rw [hus]
   have hs_clr : 512 * (a_sphere * m_p) ^ 3 = 3 * pi_sq * m_pi ^ 6 := by
-    apply mul_left_cancel₀ (by norm_num : (27 : R) ≠ 0)
+    apply (mul_cancel_left_mem_nonZeroDivisors (pow_mem h3 3)).1
     linear_combination hs_raw + 81 * m_pi ^ 6 * hpi
   refine ⟨hs_clr, ?_⟩
   have hcross :
-      (128 * m_p ^ 3 * m_pi ^ 6) * (9 * a_fcc ^ 3) =
-        (128 * m_p ^ 3 * m_pi ^ 6) * (4 * pi_sq * a_sphere ^ 3) := by
+      (2 ^ 7 * m_p ^ 3 * m_pi ^ 6) * (9 * a_fcc ^ 3) =
+        (2 ^ 7 * m_p ^ 3 * m_pi ^ 6) * (4 * pi_sq * a_sphere ^ 3) := by
     linear_combination 3 * m_pi ^ 6 * hfcc - pi_sq * m_pi ^ 6 * hs_clr
-  have hfac_ne : (128 : R) * m_p ^ 3 * m_pi ^ 6 ≠ 0 :=
-    mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 3 hmp)) (pow_ne_zero 6 hmpi)
-  exact mul_left_cancel₀ hfac_ne hcross
+  exact (mul_cancel_left_mem_nonZeroDivisors
+    (mul_mem (mul_mem (pow_mem h2 7) (pow_mem hmp 3)) (pow_mem hmpi 6))).1 hcross
 
 /-- **Exact `OneCellEdgeShareRule` Boundary-vs-Bulk Split & Cleared `q`-Excess (`[CommRing R]`):**
 partitioning a finite 1-skeleton edge set `E = E_le1 ∪ E_ge2` (`Disjoint E_le1 E_ge2`) into
@@ -544,9 +545,10 @@ end OpenKineticGraphRatioSpec
 
 /-- **Master Package (`thm:equatorial-polar-kinetic-and-simplicial-hodge`):**
 bundles (1) the logarithm-free equatorial polar unitary cancellation on `A₀` and cleared
-diffusivity excess + `(5/12) u²` jet, (2) the glued simplicial Hodge-2 trace identity
-`Tr(Δ₂^filled) = 3 F + 4 N_α = 16 N_α - 3 F_int` and `OneCellEdgeShareRule` cleared boundary
-`q`-excess, and (3) the Garland–Oppenheim link SOS localization and exact `K₄ = ∂Δ³` Hodge
+diffusivity excess + `(5/12) u²` jet, (2) the glued face-count identity
+`3 F + 4 N_α = 16 N_α - 3 F_int` (read as `Tr(Δ₂^filled)` only in
+`rem:equatorial-polar-simplicial-hodge-trace-reading`, not here) and `OneCellEdgeShareRule`
+cleared boundary `q`-excess, and (3) the Garland–Oppenheim link SOS localization and exact `K₄ = ∂Δ³` Hodge
 `1`-Laplacian gap `4`. -/
 theorem equatorial_polar_kinetic_and_simplicial_hodge_package
     {R A₀ Ω₁ : Type u} [CommRing R] [Ring A₀] [AddCommGroup Ω₁]

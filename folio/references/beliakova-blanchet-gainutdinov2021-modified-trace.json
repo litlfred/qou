@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "beliakova-blanchet-gainutdinov2021-modified-trace",
+  "type": "article",
+  "title": "Modified trace is a symmetrised integral",
+  "author": [
+    {
+      "family": "Beliakova",
+      "given": "Anna"
+    },
+    {
+      "family": "Blanchet",
+      "given": "Christian"
+    },
+    {
+      "family": "Gainutdinov",
+      "given": "Azat M."
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "number": "arXiv:1801.00321",
+  "URL": "https://arxiv.org/abs/1801.00321",
+  "note": "ACCESS: arXiv open page; licence of the arXiv copy not checked (arxiv.org blocked from this container, and the uploaded copy prints no licence). PDF read for this ingest 2026-12-12 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number are from the PDF itself). Depth: abstract and introduction read (47 pp, v2 of 30 Oct 2020); proofs not read. Verdict: for a finite-dimensional unimodular pivotal Hopf algebra the space of modified traces on projectives is one-dimensional and is the right integral shifted by the pivot (symmetrised integral); computed for simply laced restricted quantum groups at roots of unity. Relevant where a categorical trace is needed at a root of unity where the ordinary quantum dimension vanishes (non-semisimple case). Not used by QOU; nothing wired."
+}

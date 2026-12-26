@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morozov1994",
+  "library": {
+    "docId": "arxiv-hep-th-9303139v2",
+    "dir": "library/arxiv-hep-th-9303139v2",
+    "pdf": "library/arxiv-hep-th-9303139v2/9303139v2.pdf",
+    "stage": "candidates",
+    "pages": 149,
+    "sections": 37,
+    "arxiv": "hep-th/9303139v2"
+  },
+  "type": "article-journal",
+  "title": "Integrability and Matrix Models",
+  "author": [
+    {
+      "family": "Morozov",
+      "given": "A."
+    }
+  ],
+  "container-title": "Physics-Uspekhi",
+  "volume": "37",
+  "page": "1-55",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "number": "arXiv:hep-th/9303139",
+  "DOI": "10.1070/PU1994v037n01ABEH000001",
+  "URL": "https://arxiv.org/abs/hep-th/9303139",
+  "note": "PDF library/arxiv-hep-th-9303139v2/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal reference as given there."
+}

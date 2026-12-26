@@ -445,8 +445,8 @@ theorem qInt_b3_eq {q : F} (hq : q ≠ 0) :
   have h0 : qIntBal q 0 = 0 := rfl
   rw [pauliWigner_b3_eq h0]
   unfold qIntBal
-  field_simp [hq]
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (2 - q) * (mul_inv_cancel₀ hq)
 
 /-- Closed form in `ℚ(q)` for `b₄` of the `[j]_q` cell carrier:
 `(q - 1)² (q² - q + 1) / q²`. -/
@@ -457,8 +457,9 @@ theorem qInt_b4_eq {q : F} (hq : q ≠ 0) :
   have h0 : qIntBal q 0 = 0 := rfl
   rw [pauliWigner_b4_eq h0]
   unfold qIntBal
-  field_simp [hq]
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*q⁻¹ + 3*q^2*q⁻¹ - q^2 - 4*q*q⁻¹ + 3*q
+      + 3*q⁻¹ - 4) * (mul_inv_cancel₀ hq)
 
 /-- The quantum 2-simplex kernel `qBinom2` vanishes on `²H` (`b₂ = 0`), equals `1` on `b₃`,
 and equals `(q - 1)² (q + 1)² / q²` on `b₄`. -/
@@ -474,8 +475,8 @@ theorem qBinom2_cumulants_eq {q : F} (hq : q ≠ 0) :
     ring
   · rw [pauliWigner_b4_eq h0]
     unfold qBinom2
-    field_simp [hq]
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-(q^2 - 2)*(q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
 
 /-- Wenzl-normalised unsigned quantum simplex cell kernel
 `φ_qSimplex(j) = ∑_{d=1}^3 binom(j, d)_q / [d + 1]_q`. -/
@@ -519,15 +520,29 @@ theorem qSimplex_b2_and_b3_eq [LinearOrder F] [IsStrictOrderedRing F]
   have hq2ne : q ^ 2 + 1 ≠ 0 := ne_of_gt hq2pos
   have hq4ne : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt hq4pos
   have h0 : qSimplexKernel q 0 = 0 := by unfold qSimplexKernel qIntBal qBinom2 qBinom3; simp
+  have e0 := mul_inv_cancel₀ hqne
+  have hA : (q + q⁻¹)⁻¹ = q * (q ^ 2 + 1)⁻¹ := by
+    have eA := mul_inv_cancel₀ (show q + q⁻¹ ≠ 0 from (by positivity : 0 < q + q⁻¹).ne')
+    have eP := mul_inv_cancel₀ hq2ne
+    linear_combination (-(q + q⁻¹)⁻¹ * (q ^ 2 + 1)⁻¹) * e0 + ((q ^ 2 + 1)⁻¹ * q) * eA
+      + (-(q + q⁻¹)⁻¹) * eP
+  have hB : (q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ = q ^ 2 * (q ^ 4 + q ^ 2 + 1)⁻¹ := by
+    have eB := mul_inv_cancel₀ (show q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0 from
+      (by positivity : 0 < q ^ 2 + 1 + q⁻¹ ^ 2).ne')
+    have eQ := mul_inv_cancel₀ hq4ne
+    linear_combination (-(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ * (q ^ 4 + q ^ 2 + 1)⁻¹ * (q * q⁻¹ + 1)) * e0
+      + ((q ^ 4 + q ^ 2 + 1)⁻¹ * q ^ 2) * eB + (-(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹) * eQ
   refine ⟨?_, ?_⟩
   · rw [pauliWignerCellSum_deuteron h0]
     unfold qSimplexKernel qIntBal qBinom2 qBinom3
-    field_simp [hqne, hq2ne]
+    simp only [div_eq_mul_inv, mul_inv]
+    rw [hA]
     ring
   · rw [pauliWigner_b3_eq h0]
     unfold qSimplexKernel qIntBal qBinom2 qBinom3
-    field_simp [hqne, hq2ne, hq4ne]
-    ring
+    simp only [div_eq_mul_inv, ← inv_pow, mul_inv]
+    rw [hA, hB]
+    linear_combination (q ^ 2 + 1)⁻¹ * e0
 
 /-- **Strict positivity of `qSimplexKernel` `b₃` for all `q > 0`.** Unlike `[j]_q` alone (whose
 `b₃` vanishes at `q = 1`), the quantum 2-simplex term `q² / (q⁴ + q² + 1)` keeps `b₃ > 0`
@@ -568,10 +583,23 @@ theorem epQSimplex_b3_eq [LinearOrder F] [IsStrictOrderedRing F]
   have h4 : 0 ≤ q ^ 4 := by positivity
   have hq4ne : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt (by nlinarith)
   have h0 : epQSimplexKernel q 0 = 0 := by unfold epQSimplexKernel qIntBal qBinom2 qBinom3; simp
+  have e0 := mul_inv_cancel₀ hqne
+  have hA : (q + q⁻¹)⁻¹ = q * (q ^ 2 + 1)⁻¹ := by
+    have eA := mul_inv_cancel₀ (show q + q⁻¹ ≠ 0 from (by positivity : 0 < q + q⁻¹).ne')
+    have eP := mul_inv_cancel₀ hq2ne
+    linear_combination (-(q + q⁻¹)⁻¹ * (q ^ 2 + 1)⁻¹) * e0 + ((q ^ 2 + 1)⁻¹ * q) * eA
+      + (-(q + q⁻¹)⁻¹) * eP
+  have hB : (q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ = q ^ 2 * (q ^ 4 + q ^ 2 + 1)⁻¹ := by
+    have eB := mul_inv_cancel₀ (show q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0 from
+      (by positivity : 0 < q ^ 2 + 1 + q⁻¹ ^ 2).ne')
+    have eQ := mul_inv_cancel₀ hq4ne
+    linear_combination (-(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ * (q ^ 4 + q ^ 2 + 1)⁻¹ * (q * q⁻¹ + 1)) * e0
+      + ((q ^ 4 + q ^ 2 + 1)⁻¹ * q ^ 2) * eB + (-(q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹) * eQ
   rw [pauliWigner_b3_eq h0]
   unfold epQSimplexKernel qIntBal qBinom2 qBinom3
-  field_simp [hqne, hq2ne, hq4ne]
-  ring
+  simp only [div_eq_mul_inv, ← inv_pow, mul_inv]
+  rw [hA, hB]
+  linear_combination (q ^ 2 + 1)⁻¹ * e0
 
 /-- **Euler–Poincaré sign obstruction on `[2/3, 3/2]`.** Across the entire interval
 `2/3 ≤ q ≤ 3/2` (containing `q₀ ≈ 1.11`), the `(-1)^{d-1}` Euler–Poincaré sign flips the
@@ -588,16 +616,17 @@ theorem epQSimplex_b3_neg_of_mem_Icc [LinearOrder F] [IsStrictOrderedRing F]
     have hsq : 0 ≤ (q - 1) ^ 2 := sq_nonneg (q - 1)
     have hid : u - 2 = (q - 1) ^ 2 / q := by
       unfold u
-      field_simp [hqne]
-      ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (2 - q) * (mul_inv_cancel₀ hqne)
     linarith [div_nonneg hsq (le_of_lt hq0)]
   have hu_hi : u ≤ 13 / 6 := by
     have hquad : 0 ≤ (3 * q - 2) * (3 - 2 * q) :=
       mul_nonneg (by linarith) (by linarith)
     have hid : 13 / 6 - u = (3 * q - 2) * (3 - 2 * q) / (6 * q) := by
       unfold u
-      field_simp [hqne]
-      ring
+      simp only [div_eq_mul_inv, mul_inv]
+      linear_combination (6⁻¹ * (6 * q - 13)) * mul_inv_cancel₀ hqne
+        + (q + q⁻¹) * mul_inv_cancel₀ (by norm_num : (6 : F) ≠ 0)
     have hden : 0 ≤ 6 * q := by linarith
     linarith [div_nonneg hquad hden]
   have hpal : (u - 2) * (u ^ 2 - 1) - u < 0 := by
@@ -614,8 +643,26 @@ theorem epQSimplex_b3_neg_of_mem_Icc [LinearOrder F] [IsStrictOrderedRing F]
   have hfrac : (q - 1) ^ 2 / (q ^ 2 + 1) - q ^ 2 / (q ^ 4 + q ^ 2 + 1) =
       q ^ 3 * ((u - 2) * (u ^ 2 - 1) - u) / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
     unfold u
-    field_simp [hqne, hq2ne, hq4ne]
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q^8*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^7*q⁻¹^2*(q ^ 2
+        + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^7*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+        + q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^6*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+        + 1)⁻¹ + q^6*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^5*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q ^ 4
+        + q ^ 2 + 1)⁻¹ + q^5*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^5*(q ^ 2 + 1)⁻¹*(q ^ 4
+        + q ^ 2 + 1)⁻¹ + q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹
+        + q^4*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^4*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+        + 1)⁻¹ - 2*q^4*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^3*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q ^ 4
+        + q ^ 2 + 1)⁻¹ + 2*q^3*q⁻¹^2*(q ^ 2 + 1)⁻¹ - 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+        + 1)⁻¹ - q^3*q⁻¹*(q ^ 2 + 1)⁻¹ + q^3*q⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^3*(q ^ 2
+        + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹ + 2*q^2*q⁻¹*(q ^ 2
+        + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹ + q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q*q⁻¹*(q ^ 2 + 1)⁻¹ + 2*q*(q ^ 2
+        + 1)⁻¹ - (q ^ 2 + 1)⁻¹) * (mul_inv_cancel₀ hqne) + (q^3*q⁻¹^3*(q^6*(q ^ 2 + 1)⁻¹*(q ^ 4
+        + q ^ 2 + 1)⁻¹ - 2*q^5*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^4*(q ^ 2 + 1)⁻¹*(q ^ 4
+        + q ^ 2 + 1)⁻¹ - 2*q^3*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^2*(q ^ 2 + 1)⁻¹*(q ^ 4
+        + q ^ 2 + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹ + q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q*(q ^ 2 + 1)⁻¹*(q ^ 4
+        + q ^ 2 + 1)⁻¹ + 2*q*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - (q ^ 2
+        + 1)⁻¹)) * (mul_inv_cancel₀ hq2ne) + (-q^3*q⁻¹^3*(q ^ 2 + 1)⁻¹^2*(q - 1)^2*(q^2
+        + 1)) * (mul_inv_cancel₀ hq4ne)
   rw [hfrac]
   have hnum : q ^ 3 * ((u - 2) * (u ^ 2 - 1) - u) < 0 :=
     mul_neg_of_pos_of_neg (pow_pos hq0 3) hpal

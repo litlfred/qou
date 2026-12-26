@@ -1,20 +1,20 @@
 {
-  "audit": "P2.2a wiring \u2014 descended Markov trace via proper Schur-Weyl",
-  "generated": "2026-05-02T18:18:56.207077+00:00",
-  "q_0": "1.1099785955541805",
+  "audit": "P2.2a wiring — descended Markov trace via proper Schur-Weyl",
+  "generated": "2026-12-15T23:32:22.529292+00:00",
+  "q_0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "atoms": [
     {
       "atom": "D",
       "Z": 1,
       "N": 1,
       "A": 2,
-      "path_1_h3_std_only": "0.33682122894480510252096458388164945797389683124181",
-      "path_2_h3_three_channel": "0.015585759907318542591414534115301648853346705436707",
-      "path_3_schur_weyl_proper": "0.015585759907318543104918864290687798494706125015981",
+      "path_1_h3_std_only": "0.5124459460377000644550921935399630564977603343404199670576508810639807333840218175076",
+      "path_2_h3_three_channel": "0.2641656687760684564481075929661425116855742113489486460577445599094003553074692131901",
+      "path_3_schur_weyl_proper": "0.01558576013804728959636167605178445166377940893024729216886048149830845006475834519389",
       "phi_q_descended": {
-        "path_1": 28.489959384304132,
-        "path_2": 1.1528569568403604,
-        "path_3": 1.1528569568403604
+        "path_1": "220.6145086161185532047317403285786164517252809154116283464633561825021491670520758247",
+        "path_2": "13.09014142039821724344441304188639615011480383894283289004217775665626081104635704895",
+        "path_3": "1.152856978511986809740140369639834226574587924787347981150319857075243139162529193489"
       },
       "all_three_convergent_under_phi_q": true
     },
@@ -23,13 +23,13 @@
       "Z": 2,
       "N": 1,
       "A": 3,
-      "path_1_h3_std_only": "0.17916500034358749894497969449748365171497143103188",
-      "path_2_h3_three_channel": "0.00088286893298810743043597559776003436127211898565292",
-      "path_3_schur_weyl_proper": "0.00088286893298810744398132212123033136018211602445505",
+      "path_1_h3_std_only": "0.3597335987022162634919635916007281374007319380713665153574948494489137396975203792622",
+      "path_2_h3_three_channel": "0.1201174253417662775664672638454044952092139486214594191208581775485124198445716536036",
+      "path_3_schur_weyl_proper": "0.0008828689728154694971673286909313148443287103468471098154697674493441521750992906600166",
       "phi_q_descended": {
-        "path_1": 5.496049758499405,
-        "path_2": 1.008061644843408,
-        "path_3": 1.008061644843408
+        "path_1": "36.68590095440156788398380000332742133732792941481713431887576112847054081830612049459",
+        "path_2": "3.080086267916332112264925670585176968361149819280464747430052672080664626161440842946",
+        "path_3": "1.008061646157871864636401118756361475246719483295531814559729525476389424242134278952"
       },
       "all_three_convergent_under_phi_q": true
     },
@@ -38,21 +38,42 @@
       "Z": 2,
       "N": 2,
       "A": 4,
-      "path_1_h3_std_only": "0.041648468842339327074140208866343568507986043678426",
-      "path_2_h3_three_channel": "0.0000044251910122715481819073886360360603475783136673272",
-      "path_3_schur_weyl_proper": "0.0000044251910122715483525776306844557398699562049748615",
+      "path_1_h3_std_only": "0.1277780957152312007094569607790820769616832524664066577266316233220453630615880186385",
+      "path_2_h3_three_channel": "0.02147898231223368106090903921005860558920456387951050755561255706097796850427137145702",
+      "path_3_schur_weyl_proper": "0.000004425191494027068408722968183136158869339724816098340413126467702016095309253146088838",
       "phi_q_descended": {
-        "path_1": 1.4659458209037568,
-        "path_2": 1.0000402376903959,
-        "path_3": 1.0000402376903959
+        "path_1": "3.316987196471116982159630119920846940033259067387034243376888709207384422924887936372",
+        "path_2": "1.216897575382668200620507757904215161372704527314624778842170313439287303114564977107",
+        "path_3": "1.000040237699495599938419107454558401672963719671354603487770376060710536939269486448"
       },
       "all_three_convergent_under_phi_q": true
     },
     {
       "atom": "12C",
-      "error": "no luck"
+      "Z": 6,
+      "N": 6,
+      "A": 12,
+      "path_1_h3_std_only": "0.0004939577577411671732568457386049805193370460896014960896031443609657445871656057096847",
+      "path_2_h3_three_channel": "0.0000009387782072794661706467218690577726903810644357965965578758189564741279938888798200223",
+      "path_3_schur_weyl_proper": "3.362708525170456320897848994428785239045618149658201142055022900659039333040109559519e-33",
+      "phi_q_descended": {
+        "path_1": "1.004502029215949632704564845918551044995694623987524201481762694864017284194967422040",
+        "path_2": "1.000008536047649993582570869721717336163861042453996428931130666397856132234969337102",
+        "path_3": "1.000000000000000000000000000000030576030723838698544706105579149169333422461821928464"
+      },
+      "all_three_convergent_under_phi_q": true
     }
   ],
-  "interpretation": "Three descended-trace paths compared. Refinement of P2.1a finding: the \u03a6_q tower divergence reported there comes from the per-generator V\u0302_full at H_3 weights (path 2's tower-term contribution), not from path 2's descended part. All three descended paths produce convergent values (|\u00b7| < q_0). The proper Schur-Weyl path (3, NEW via markov_trace_schur_weyl_eval) gives values 10-10000x smaller than either H_3 path \u2014 a structural correctness improvement to the descended trace, independent of the tower-term divergence question.",
-  "next_steps": "P2.2a wiring proper: replace tower_mass_symbolic_eval's descended part with markov_trace_schur_weyl_eval. Tower terms (\u03a3 \u03a6_q(|V\u0302_i|), z\u00b2 \u03a3 \u03a6_q(|V\u0302_i V\u0302_j|)) need re-derivation in proper Schur-Weyl framing \u2014 they're intrinsically per-generator and don't have an immediate H_{3A}-weight reformulation. Tracked as P2.2a-deeper."
+  "interpretation": "Three descended-trace paths compared in 85-dps mpmath. Refinement of P2.1a finding: the Φ_q tower divergence reported there comes from the per-generator V̂_full at H_3 weights (path 2's tower-term contribution), not from path 2's descended part. All three descended paths produce convergent values (|·| < q_0). The proper Schur-Weyl path (3, via length-<=2 Schur-Weyl at H_{3A}) gives values orders of magnitude smaller than either H_3 path.",
+  "next_steps": "P2.2a wiring proper: replace H_3 per-generator descended part with H_{3A} Schur-Weyl evaluation. Tower terms (Σ Φ_q(|V̂_i|), z² Σ Φ_q(|V̂_i V̂_j|)) require per-sub-braid Schur-Weyl framing rather than H_3 per-generator weights.",
+  "scriptFile": "audit_2026_05_01_p2_2a_descended_wiring.py",
+  "durationMs": 0,
+  "scriptHash": "d87dfc948c15",
+  "scriptCommitSha": "83ff78b382a099b538b43e8fc3876f95422e2105",
+  "commitSha": "83ff78b382a099b538b43e8fc3876f95422e2105",
+  "engine": "mpmath",
+  "computedAt": "2026-12-15T23:32:22.557031+00:00",
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

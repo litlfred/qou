@@ -13,21 +13,19 @@ non-degeneracy.
 
 LaTeX: `\label{prop:categorical-hodge-star-unique}`
 
-## Honest statement (2026-06-09 axiom audit)
+## What is proved
 
-The previous version asserted
-`axiom : Subsingleton (CatHodgeInvolution X)`, which is **false**: the
-structure carries a free data field `star : X ⟶ X` constrained only by
-involutivity, and any object with two distinct involutions gives
-distinct instances.
+`CategoricalHodgeStar.unique_of_nondegenerate` (the `lean.ref` of the
+proposition) is the uniqueness statement itself: given a wedge pairing
+`ε : X →ₗ[R] Y →ₗ[R] W` that is non-degenerate in its second argument and
+a target form `g`, two linear maps `⋆` with `ε α (⋆ β) = g α β` for all
+`α, β` coincide. The pairing and volume data are explicit arguments, so
+`⋆` is pinned by them, as in the narrative.
 
-What *is* provable — with no axiom — is extensionality at the level the
-structure actually supports: the involution morphism determines the
-whole structure, since `star_sq` is propositional.  The narrative's
-stronger claim (⋆ pinned by the wedge pairing + volume form) needs the
-pairing data, which `CatHodgeInvolution` (imported here from the
-`QOU` library) does not yet carry; adding a `pairing`/`vol` field and
-deriving `star` from non-degeneracy is the open structure refactor.
+`CategoricalHodgeStar.unique` is the weaker structural fact kept from the
+2026-06-09 axiom audit (which removed a false
+`Subsingleton (CatHodgeInvolution X)` axiom): a `CatHodgeInvolution X` is
+determined by its involution morphism, since `star_sq` is propositional.
 
 ## References
 
@@ -58,13 +56,20 @@ theorem CategoricalHodgeStar.unique
   rfl
 
 /-- **Uniqueness of the Hodge star** ([`prop:categorical-hodge-star-unique`]):
-    if the wedge pairing is non-degenerate, two morphisms satisfying the
-    defining identity coincide. -/
+    if the wedge pairing is non-degenerate in its second argument, two
+    linear maps satisfying the defining identity coincide.
+
+    The pairing `ε : X →ₗ[R] Y →ₗ[R] W` takes values in an arbitrary
+    `R`-module `W`; in the proposition `X = Ω^k(A)`, `Y = Ω^{n-k}(A)`,
+    `W = Ω^n(A)`, `ε α γ = α ∧ γ` and `g α β = ∫_A(α^* · β) vol`, so the
+    hypothesis `hε` is exactly the statement's `Ω^n`-valued
+    non-degeneracy ("`α ∧ γ = 0` for every `α` forces `γ = 0`"). -/
 -- Ref: [leitner2026] quantum-universes/categorical-hodge-star-unique-proof.md
-theorem CategoricalHodgeStar.unique_of_nondegenerate {R X Y : Type*} [CommRing R]
+theorem CategoricalHodgeStar.unique_of_nondegenerate {R X Y W : Type*} [CommRing R]
     [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y]
-    (ε : X →ₗ[R] Y →ₗ[R] R) (hε : ∀ y : Y, (∀ α : X, ε α y = 0) → y = 0)
-    (g : X →ₗ[R] X →ₗ[R] R) (star₁ star₂ : X →ₗ[R] Y)
+    [AddCommGroup W] [Module R W]
+    (ε : X →ₗ[R] Y →ₗ[R] W) (hε : ∀ y : Y, (∀ α : X, ε α y = 0) → y = 0)
+    (g : X →ₗ[R] X →ₗ[R] W) (star₁ star₂ : X →ₗ[R] Y)
     (h₁ : ∀ α β, ε α (star₁ β) = g α β) (h₂ : ∀ α β, ε α (star₂ β) = g α β) :
     star₁ = star₂ := by
   ext β

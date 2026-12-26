@@ -29,7 +29,7 @@
   3. **The Markov-forced weight values.**  Any Markov trace `tr` on `H_3`
      with parameter `z` satisfies (M3) `tr(1) = 1`, (M2) `tr(σᵢ) = z` and
      `tr(σ₀σ₁) = z·tr(σ₀) = z²`; by the Wedderburn decomposition
-     (`QOU.Hecke.WedderburnDecomp`, Mathas §3.43) `tr = Σ_λ w_λ χ^λ`.
+     (`QOU.Hecke.WedderburnDecomp`, Mathas Cor. 3.40) `tr = Σ_λ w_λ χ^λ`.
      Those three values give a linear system for `(w₃, w₂₁, w₁₁₁)` whose
      determinant is nonzero for all `t = √q ≠ 0` over `ℚ`
      (`weight_system_det_ne_zero` below) — so the weights are pinned.
@@ -40,7 +40,7 @@
      than transcribed.
 
   Cited (not re-proved) inputs, per the honest-gap discipline: the
-  Wedderburn trace decomposition over the three irreps (Mathas §3.43 —
+  Wedderburn trace decomposition over the three irreps (Mathas Cor. 3.40 —
   the `QOU.Hecke.WedderburnDecomp` class axioms, §9.4 L-1/L-2 debt) and
   the M1–M3 uniqueness of the Markov trace at fixed `z` ([jones1987]; now the
   sorry-free `QOU.Hecke.markov_trace_unique`, which needs (M3) as a hypothesis —
@@ -83,7 +83,7 @@ structure M2 (K : Type*) where
 
 namespace M2
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Matrix product. -/
 def mul (X Y : M2 K) : M2 K :=
@@ -112,101 +112,123 @@ end M2
 /-! ## The rational seminormal (2,1) representation of `H_3(q)` -/
 
 section TwoDimRep
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
 
 /-- `σ₀` in the rational seminormal 2-dim representation. -/
-def sn21_sigma0 (q : K) : M2 K := ⟨q, 0, 1, -q⁻¹⟩
+noncomputable def sn21_sigma0 (q : K) : M2 K := ⟨q, 0, 1, -ri q⟩
 
 /-- `σ₁` in the rational seminormal 2-dim representation. -/
-def sn21_sigma1 (q : K) : M2 K := ⟨-q⁻¹, 1, 0, q⟩
+noncomputable def sn21_sigma1 (q : K) : M2 K := ⟨-ri q, 1, 0, q⟩
 
 /-- `σ₁⁻¹` in the 2-dim representation: `[−q, 1; 0, q⁻¹]`.  Equals the
 Hecke inverse `σ₁ − h·1` entrywise: `−q⁻¹ − h = −q` and `q − h = q⁻¹`. -/
-def sn21_sigma1_inv (q : K) : M2 K := ⟨-q, 1, 0, q⁻¹⟩
+noncomputable def sn21_sigma1_inv (q : K) : M2 K := ⟨-q, 1, 0, ri q⟩
 
-/-- `σ₁ · σ₁⁻¹ = 1` (for `q ≠ 0`). -/
-theorem sn21_sigma1_mul_inv (q : K) (hq : q ≠ 0) :
+/-- `σ₁ · σ₁⁻¹ = 1` (for `q` a unit). -/
+theorem sn21_sigma1_mul_inv (q : K) (hq : IsUnit q) :
     M2.mul (sn21_sigma1 q) (sn21_sigma1_inv q) = M2.one := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma1 sn21_sigma1_inv M2.mul M2.one
-  ext <;> (try field_simp) <;> (try ring)
+  ext
+  · linear_combination e
+  · ring
+  · ring
+  · linear_combination e
 
 /-- **Braid relation** `σ₀σ₁σ₀ = σ₁σ₀σ₁` — the pair is a `B_3`
 representation. -/
-theorem sn21_braid (q : K) (hq : q ≠ 0) :
+theorem sn21_braid (q : K) (hq : IsUnit q) :
     M2.mul (M2.mul (sn21_sigma0 q) (sn21_sigma1 q)) (sn21_sigma0 q)
       = M2.mul (M2.mul (sn21_sigma1 q) (sn21_sigma0 q)) (sn21_sigma1 q) := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma0 sn21_sigma1 M2.mul
-  ext <;> field_simp <;> ring
+  ext
+  · linear_combination (-ri q - q) * e
+  · linear_combination e
+  · linear_combination (-1 : K) * e
+  · linear_combination (ri q + q) * e
 
 /-- **Hecke quadratic for `σ₀`**: `σ₀² = h·σ₀ + 1` entrywise, i.e. the
 pair descends to `H_3(q)`.  Stated entrywise to avoid extra algebraic
 structure on `M2`. -/
-theorem sn21_hecke_sigma0 (q : K) (hq : q ≠ 0) :
+theorem sn21_hecke_sigma0 (q : K) (hq : IsUnit q) :
     M2.mul (sn21_sigma0 q) (sn21_sigma0 q)
-      = ⟨(q - q⁻¹) * q + 1, 0, (q - q⁻¹) * 1, (q - q⁻¹) * (-q⁻¹) + 1⟩ := by
+      = ⟨(q - ri q) * q + 1, 0, (q - ri q) * 1, (q - ri q) * (-ri q) + 1⟩ := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma0 M2.mul
-  ext <;> (try field_simp) <;> (try ring)
+  ext
+  · linear_combination e
+  · ring
+  · ring
+  · linear_combination e
 
 /-- **Hecke quadratic for `σ₁`**. -/
-theorem sn21_hecke_sigma1 (q : K) (hq : q ≠ 0) :
+theorem sn21_hecke_sigma1 (q : K) (hq : IsUnit q) :
     M2.mul (sn21_sigma1 q) (sn21_sigma1 q)
-      = ⟨(q - q⁻¹) * (-q⁻¹) + 1, (q - q⁻¹) * 1, 0, (q - q⁻¹) * q + 1⟩ := by
+      = ⟨(q - ri q) * (-ri q) + 1, (q - ri q) * 1, 0, (q - ri q) * q + 1⟩ := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma1 M2.mul
-  ext <;> (try field_simp) <;> (try ring)
+  ext
+  · linear_combination e
+  · ring
+  · ring
+  · linear_combination e
 
 /-- Character of a single generator: `tr(σ₀) = h = q − q⁻¹` (eigenvalue
 content `{q, −q⁻¹}`).  `σ₁` is conjugate to `σ₀` (braid relation), so it
 has the same character. -/
 theorem sn21_trace_sigma0 (q : K) :
-    M2.trace (sn21_sigma0 q) = q - q⁻¹ := by
+    M2.trace (sn21_sigma0 q) = q - ri q := by
   unfold sn21_sigma0 M2.trace
   ring
 
 /-- Character of `σ₀σ₁`: `tr(σ₀·σ₁) = −1`. -/
-theorem sn21_trace_sigma0_sigma1 (q : K) (hq : q ≠ 0) :
+theorem sn21_trace_sigma0_sigma1 (q : K) (hq : IsUnit q) :
     M2.trace (M2.mul (sn21_sigma0 q) (sn21_sigma1 q)) = -1 := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma0 sn21_sigma1 M2.mul M2.trace
-  field_simp
-  norm_num
+  linear_combination (-2 : K) * e
 
 /-- The Borromean word factor `P := σ₀·σ₁⁻¹`: trace `−1 − h²` (for
-`q ≠ 0`). -/
-theorem sn21_trace_borP (q : K) (hq : q ≠ 0) :
+`q` a unit). -/
+theorem sn21_trace_borP (q : K) (hq : IsUnit q) :
     M2.trace (M2.mul (sn21_sigma0 q) (sn21_sigma1_inv q))
-      = -1 - (q - q⁻¹)^2 := by
+      = -1 - (q - ri q)^2 := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma0 sn21_sigma1_inv M2.mul M2.trace
-  field_simp
-  ring
+  linear_combination (-2 : K) * e
 
 /-- The Borromean word factor `P := σ₀·σ₁⁻¹` has determinant `1`. -/
-theorem sn21_det_borP (q : K) (hq : q ≠ 0) :
+theorem sn21_det_borP (q : K) (hq : IsUnit q) :
     M2.det (M2.mul (sn21_sigma0 q) (sn21_sigma1_inv q)) = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma0 sn21_sigma1_inv M2.mul M2.det
-  field_simp
-  ring
+  linear_combination (ri q * q + 1) * e
 
 /-- **χ^(2,1)(β_Bor) = 2 − 3h⁴ − h⁶** — the 2-dim character of the
 Borromean braid `β_Bor = (σ₀σ₁⁻¹)³`, machine-checked: with
 `P = σ₀σ₁⁻¹`, `τ = tr P = −1 − h²` and `δ = det P = 1`
 (`sn21_trace_borP`, `sn21_det_borP`), the Cayley–Hamilton cube identity
 gives `tr(P³) = τ³ − 3τ = 2 − 3h⁴ − h⁶`. -/
-theorem sn21_chi_borromean (q : K) (hq : q ≠ 0) :
+theorem sn21_chi_borromean (q : K) (hq : IsUnit q) :
     M2.trace (M2.mul
         (M2.mul (M2.mul (sn21_sigma0 q) (sn21_sigma1_inv q))
                 (M2.mul (sn21_sigma0 q) (sn21_sigma1_inv q)))
         (M2.mul (sn21_sigma0 q) (sn21_sigma1_inv q)))
-      = 2 - 3 * (q - q⁻¹)^4 - (q - q⁻¹)^6 := by
+      = 2 - 3 * (q - ri q)^4 - (q - ri q)^6 := by
   rw [M2.trace_cube, sn21_trace_borP q hq, sn21_det_borP q hq]
   ring
 
 /-- The two 1-dim characters at `β_Bor` are both `1`: `σᵢ ↦ q` sends
 `(σ₀σ₁⁻¹)³ ↦ (q·q⁻¹)³ = 1`, and `σᵢ ↦ −q⁻¹` likewise. -/
-theorem oneDim_chi_borromean (q : K) (hq : q ≠ 0) :
-    (q * q⁻¹)^3 = 1 ∧ ((-q⁻¹) * (-q⁻¹)⁻¹)^3 = 1 := by
-  constructor
-  · field_simp
-  · have hq' : (-q⁻¹ : K) ≠ 0 := by simp [hq]
-    field_simp
+theorem oneDim_chi_borromean (q : K) (hq : IsUnit q) :
+    (q * ri q)^3 = 1 ∧ ((-ri q) * ri (-ri q))^3 = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hn : IsUnit (-ri q) := hq.ringInverse.neg
+  have e' := Ring.mul_inverse_cancel (-ri q) hn
+  exact ⟨by rw [e, one_pow], by rw [e', one_pow]⟩
 
 end TwoDimRep
 
@@ -308,7 +330,9 @@ theorem weights_normalised (t : ℚ) (_ht : t ≠ 0) :
     wq3 t + 2 * wq21 t + wq111 t = 1 := by
   have hD := wden_ne_zero t
   unfold wq3 wq21 wq111
-  field_simp
+  apply mul_right_cancel₀ hD
+  rw [add_mul, add_mul, mul_assoc 2, div_mul_cancel₀ _ hD, div_mul_cancel₀ _ hD,
+    div_mul_cancel₀ _ hD]
   unfold wnum3 wnum21 wnum111 wden
   ring
 
@@ -321,8 +345,24 @@ theorem weights_markov_sigma (t : ℚ) (ht : t ≠ 0) :
       = zMarkov t := by
   have hD := wden_ne_zero t
   have h1 : (t^2 + 1 : ℚ) ≠ 0 := ne_of_gt (weight_den_factors_pos t).1
+  have ht2 : (t^2 : ℚ) ≠ 0 := pow_ne_zero 2 ht
+  have hti : (t^2)⁻¹ * t^2 = 1 := inv_mul_cancel₀ ht2
   unfold wq3 wq21 wq111 zMarkov
-  field_simp
+  apply mul_right_cancel₀ (mul_ne_zero hD (mul_ne_zero h1 ht2))
+  have hA : (t^2 * (wnum3 t / wden t) + (t^2 - (t^2)⁻¹) * (wnum21 t / wden t) -
+      (t^2)⁻¹ * (wnum111 t / wden t)) * (wden t * ((t^2 + 1) * t^2))
+      = (t^2 * wnum3 t * t^2 + (t^4 - (t^2)⁻¹ * t^2) * wnum21 t - ((t^2)⁻¹ * t^2) * wnum111 t) * (t^2 + 1) := by
+    rw [sub_mul, add_mul]
+    simp only [← mul_assoc]
+    rw [mul_assoc (t^2) (wnum3 t / wden t) (wden t), div_mul_cancel₀ _ hD,
+      mul_assoc (t^2 - (t^2)⁻¹) (wnum21 t / wden t) (wden t), div_mul_cancel₀ _ hD,
+      mul_assoc ((t^2)⁻¹) (wnum111 t / wden t) (wden t), div_mul_cancel₀ _ hD]
+    ring
+  have hB : t / (t^2 + 1) * (wden t * ((t^2 + 1) * t^2)) = t * wden t * t^2 := by
+    calc t / (t^2 + 1) * (wden t * ((t^2 + 1) * t^2))
+        = (t / (t^2 + 1) * (t^2 + 1)) * wden t * t^2 := by ring
+      _ = t * wden t * t^2 := by rw [div_mul_cancel₀ _ h1]
+  rw [hA, hB, hti]
   unfold wnum3 wnum21 wnum111 wden
   ring
 
@@ -334,8 +374,25 @@ theorem weights_markov_sigma0_sigma1 (t : ℚ) (ht : t ≠ 0) :
       = (zMarkov t)^2 := by
   have hD := wden_ne_zero t
   have h1 : (t^2 + 1 : ℚ) ≠ 0 := ne_of_gt (weight_den_factors_pos t).1
+  have ht4 : (t^4 : ℚ) ≠ 0 := pow_ne_zero 4 ht
+  have hti : (t^4)⁻¹ * t^4 = 1 := inv_mul_cancel₀ ht4
   unfold wq3 wq21 wq111 zMarkov
-  field_simp
+  apply mul_right_cancel₀ (mul_ne_zero hD (mul_ne_zero (pow_ne_zero 2 h1) ht4))
+  have hA : (t^4 * (wnum3 t / wden t) + (-1) * (wnum21 t / wden t) +
+      (t^4)⁻¹ * (wnum111 t / wden t)) * (wden t * ((t^2 + 1)^2 * t^4))
+      = (t^4 * wnum3 t * t^4 + (-1) * wnum21 t * t^4 + ((t^4)⁻¹ * t^4) * wnum111 t) * (t^2 + 1)^2 := by
+    rw [add_mul, add_mul]
+    simp only [← mul_assoc]
+    rw [mul_assoc (t^4) (wnum3 t / wden t) (wden t), div_mul_cancel₀ _ hD,
+      mul_assoc (-1) (wnum21 t / wden t) (wden t), div_mul_cancel₀ _ hD,
+      mul_assoc ((t^4)⁻¹) (wnum111 t / wden t) (wden t), div_mul_cancel₀ _ hD]
+    ring
+  have hB : (t / (t^2 + 1))^2 * (wden t * ((t^2 + 1)^2 * t^4)) = t^2 * wden t * t^4 := by
+    rw [div_pow]
+    calc t^2 / (t^2 + 1)^2 * (wden t * ((t^2 + 1)^2 * t^4))
+        = (t^2 / (t^2 + 1)^2 * (t^2 + 1)^2) * wden t * t^4 := by ring
+      _ = t^2 * wden t * t^4 := by rw [div_mul_cancel₀ _ (pow_ne_zero 2 h1)]
+  rw [hA, hB, hti]
   unfold wnum3 wnum21 wnum111 wden
   ring
 
@@ -358,8 +415,32 @@ theorem trC_borromean_derived (t : ℚ) (ht : t ≠ 0) :
   have hD := wden_ne_zero t
   have hden : trC_borromean_den t ≠ 0 := by
     unfold trC_borromean_den; positivity
+  have ht2 : (t^2 : ℚ) ≠ 0 := pow_ne_zero 2 ht
+  have hti : (t^2)⁻¹ * t^2 = 1 := inv_mul_cancel₀ ht2
+  have hpoly : (2 - 3 * (t^2 - (t^2)⁻¹)^4 - (t^2 - (t^2)⁻¹)^6) * t^12
+      = 2 * t^12 - 3 * (t^4 - 1)^4 * t^4 - (t^4 - 1)^6 := by
+    calc (2 - 3 * (t^2 - (t^2)⁻¹)^4 - (t^2 - (t^2)⁻¹)^6) * t^12
+        = 2 * t^12 - 3 * ((t^2 - (t^2)⁻¹) * t^2)^4 * t^4 - ((t^2 - (t^2)⁻¹) * t^2)^6 := by ring
+      _ = 2 * t^12 - 3 * (t^4 - (t^2)⁻¹ * t^2)^4 * t^4 - (t^4 - (t^2)⁻¹ * t^2)^6 := by ring
+      _ = 2 * t^12 - 3 * (t^4 - 1)^4 * t^4 - (t^4 - 1)^6 := by rw [hti]
   unfold wq3 wq21 wq111 trC_borromean
-  field_simp
+  apply mul_right_cancel₀ (mul_ne_zero hD (mul_ne_zero hden (pow_ne_zero 12 ht)))
+  have hA : (wnum3 t / wden t + wnum21 t / wden t * (2 - 3 * (t^2 - (t^2)⁻¹)^4 - (t^2 - (t^2)⁻¹)^6) +
+      wnum111 t / wden t) * (wden t * (trC_borromean_den t * t^12))
+      = (wnum3 t * t^12 + wnum21 t * ((2 - 3 * (t^2 - (t^2)⁻¹)^4 - (t^2 - (t^2)⁻¹)^6) * t^12) +
+          wnum111 t * t^12) * trC_borromean_den t := by
+    rw [add_mul, add_mul]
+    simp only [← mul_assoc]
+    rw [div_mul_cancel₀ _ hD,
+      mul_right_comm (wnum21 t / wden t) (2 - 3 * (t^2 - (t^2)⁻¹)^4 - (t^2 - (t^2)⁻¹)^6) (wden t),
+      div_mul_cancel₀ _ hD, div_mul_cancel₀ _ hD]
+    ring
+  have hB : trC_borromean_num t / trC_borromean_den t * (wden t * (trC_borromean_den t * t^12))
+      = trC_borromean_num t * wden t * t^12 := by
+    calc trC_borromean_num t / trC_borromean_den t * (wden t * (trC_borromean_den t * t^12))
+        = (trC_borromean_num t / trC_borromean_den t * trC_borromean_den t) * wden t * t^12 := by ring
+      _ = trC_borromean_num t * wden t * t^12 := by rw [div_mul_cancel₀ _ hden]
+  rw [hA, hB, hpoly]
   unfold wnum3 wnum21 wnum111 wden trC_borromean_num trC_borromean_den
   ring
 

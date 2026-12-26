@@ -1,4 +1,5 @@
 /-
+-- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5). The statements here are about the number 0.297 and are left unchanged.
 # A=3 binding precision: the bounded-coefficient order lemma
 
 Writing the 3-body cluster as `c₃·(1 + a₁h² + a₂h⁴ + …)` with `h = q−q⁻¹`, a single higher-order
@@ -19,12 +20,12 @@ bin commit `e9772f65b`). The numeric comparison they made — bounded tail vs th
 `computations/deltalambda/a3_precision_order_decomposition_probe.py`, which asserts all three. The
 `|aₖ| ≤ 2` coefficient bound used there is an assumption of the probe, not a result.
 -/
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Order.Ring.Abs
 
 namespace QOU.MassTheory.A3PrecisionOrderSeparation
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **Bounded coefficient ⇒ bounded higher-order contribution.** A higher-order cluster term
 `a · c · h²` with a coefficient bounded by `|a| ≤ B` contributes at most `B · c · h²` in magnitude

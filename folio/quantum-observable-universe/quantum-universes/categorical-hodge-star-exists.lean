@@ -1,4 +1,5 @@
 import QOU.Core.Structures
+import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 import Mathlib.RingTheory.Kaehler.Basic
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.LinearAlgebra.Dual.Defs
@@ -54,4 +55,35 @@ theorem CategoricalHodgeStar.exists_of_duality {R X Y : Type*} [CommRing R]
     ∃ star : X →ₗ[R] Y, ∀ α β : X, e (star β) α = g α β :=
   ⟨e.symm.toLinearMap ∘ₗ g.flip, fun α β => by simp⟩
 
+/-- **Existence and uniqueness of the Hodge star from a duality**
+    (`prop:categorical-hodge-star-exists`), in a monoidal category.
+    `X = Ωᵏ(A)`, `Y = Ω^{n−k}(A)`.  Hypotheses 1–2 of the statement say that
+    the wedge pairing `ε : X ⊗ Y → 𝟙` (top forms identified with `𝟙` by `vol`)
+    is the evaluation of a duality with a coevaluation `η : 𝟙 → Y ⊗ X`
+    satisfying the snake identities: an `ExactPairing Y X`.  Then for every
+    pairing `g : X ⊗ X → 𝟙` (the right-hand side `∫_A(α* · β)` of the
+    defining identity) there is exactly one `⋆ : X → Y` with
+    `ε ∘ (id_X ⊗ ⋆) = g`.  The witness is the mate of `g`, transported by
+    Mathlib's `tensorLeftHomEquiv`, whose two inverse laws are the two snake
+    identities. -/
+-- Ref: [leitner2026] quantum-universes/categorical-hodge-star-exists
+theorem CategoricalHodgeStar.existsUnique_of_exactPairing
+    {C : Type u} [Category.{v} C] [MonoidalCategory C]
+    (X Y : C) [ExactPairing Y X] (g : X ⊗ X ⟶ 𝟙_ C) :
+    ∃! star : X ⟶ Y, X ◁ star ≫ ε_ Y X = g := by
+  let E := tensorLeftHomEquiv X Y X (𝟙_ C)
+  have hΦ : ∀ s : X ⟶ Y, X ◁ s ≫ ε_ Y X = E.symm (s ≫ (ρ_ Y).inv) := by
+    intro s
+    simp only [E, tensorLeftHomEquiv, Equiv.coe_fn_symm_mk, MonoidalCategory.whiskerLeft_comp,
+      Category.assoc]
+    monoidal
+  refine ⟨E g ≫ (ρ_ Y).hom, ?_, ?_⟩
+  · show X ◁ (E g ≫ (ρ_ Y).hom) ≫ ε_ Y X = g
+    rw [hΦ, Category.assoc, Iso.hom_inv_id, Category.comp_id, Equiv.symm_apply_apply]
+  · intro s hs
+    have h1 : E.symm (s ≫ (ρ_ Y).inv) = g := (hΦ s).symm.trans hs
+    have h2 : s ≫ (ρ_ Y).inv = E g := by rw [← h1, Equiv.apply_symm_apply]
+    rw [← h2, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+
 end QOU
+

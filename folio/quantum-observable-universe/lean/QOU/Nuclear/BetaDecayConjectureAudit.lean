@@ -18,7 +18,7 @@ false, so the paper must not call it a conjecture, and the real hypothesis lives
 | `DecayFunctionalIsWeightTrace` (C1) | inhabited for the functional it names: a definition |
 | `NucleonElementsAreGammaGammaBase` (C2) | inhabited for the elements it names: a choice |
 | `TritiumMirrorCoulombClosure` (replaced) | was inhabited for `dE := E(³He) − E(³H)`; the hypothesis is now `StrongChargeSymmetryK3` (`χpp = χnn`) |
-| `ElectroweakVevFixedPointClassP` | the fixed point is **unique** when `H < 3ℏ_q²·T` (derived) |
+| `ElectroweakVevFixedPointClassP` | the fixed point is **unique** when `H < 3h²·T` (derived) |
 | `WeakAxialAndCabibboCayleyClass` | classical limit `g_A⁽⁰⁾(1) = 5/4` (derived) |
 
 No measured value enters any statement below.
@@ -160,24 +160,55 @@ end CubicUnique
 
 section ElectroweakUnique
 
-/- `ElectroweakVevFixedPointClassP` and `ewFixedPoint_iff_cubicP` are stated over a field
-upstream (`QOU.StandardModel.ElectroweakBringSchwingerBridge`); this section follows them. -/
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/- `ElectroweakVevFixedPointClassP` and `ewFixedPoint_iff_cubicP` are stated over an ordered
+commutative ring upstream (`QOU.StandardModel.ElectroweakBringSchwingerBridge`), with `1 / α_v`
+read as `Ring.inverse α_v`; this section follows them. -/
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 open QOU.StandardModel in
-/-- **The electroweak fixed point is unique** when `ℏ_q² H > 0` and `H < 3ℏ_q²·T_EW`: two positive
-fixed points of the Bring–Schwinger equation coincide. So `ElectroweakVevFixedPointClassP`
-names one number, not a choice among roots. (At `q = 1`, `ℏ_q = 0` and the cubic drops to a
-quadratic, which can have two positive roots; the condition fails there.) -/
-theorem ew_fixed_point_unique [CharZero K] (p q α β : K)
-    (ha : 0 < (hbarQ q) ^ 2 * ewHabiroNormP p q)
-    (hdisc : ewHabiroNormP p q ^ 2 < 3 * ((hbarQ q) ^ 2 * ewHabiroNormP p q) * ewFixedPointConstP p q)
+/-- **The electroweak fixed point is unique in the window `[0, 2/T_EW]`.** Write `T = T_EW`,
+`H = ewHabiroNormP p q`, `c = h²`. When `12·c·H + 4·H·T < T³`, two nonnegative fixed points with
+`α·T ≤ 2` coincide, for either loop sign. With the promoted custodial sign `ewLoopSign = -1`
+(owner ruling 2026-12-24 22:35Z; `QOU.StandardModel.ElectroweakVevCustodialClosure`), global
+uniqueness (`ew_fixed_point_unique_global` via `cubic_root_unique`) also holds with no window
+restriction. Over an ordered commutative ring the fixed points are taken to be units, as `1 / α_v`
+asks. -/
+theorem ew_fixed_point_unique_in_window (p q α β : K)
+    (hT : 0 < ewFixedPointConstP p q) (hH : 0 ≤ ewHabiroNormP p q) (hc : 0 ≤ ewLoopContraction q)
+    (hHT : 12 * ewLoopContraction q * ewHabiroNormP p q +
+        4 * ewHabiroNormP p q * ewFixedPointConstP p q < ewFixedPointConstP p q ^ 3)
+    (hαT : α * ewFixedPointConstP p q ≤ 2) (hβT : β * ewFixedPointConstP p q ≤ 2)
+    (hαu : IsUnit α) (hβu : IsUnit β)
     [hα : ElectroweakVevFixedPointClassP p q α] [hβ : ElectroweakVevFixedPointClassP p q β] :
     α = β := by
-  have hpα := (ewFixedPoint_iff_cubicP p q α hα.alpha_v_pos.ne').mp hα.fixed_point
-  have hpβ := (ewFixedPoint_iff_cubicP p q β hβ.alpha_v_pos.ne').mp hβ.fixed_point
+  have hpα := (ewFixedPoint_iff_cubicP p q α hαu).mp hα.fixed_point
+  have hpβ := (ewFixedPoint_iff_cubicP p q β hβu).mp hβ.fixed_point
   unfold ewFixedPointCubicP at hpα hpβ
-  exact cubic_root_unique _ _ _ α β ha hdisc (by linear_combination hpα) (by linear_combination hpβ)
+  have hg := ewShape_factor_pos hT hH hc hHT hα.alpha_v_pos.le hβ.alpha_v_pos.le hαT hβT
+  have hprod : (α - β) * (ewLoopSign * (ewHabiroNormP p q * (α + β) -
+      ewLoopContraction q * ewHabiroNormP p q * (β ^ 2 + α * β + α ^ 2)) +
+        ewFixedPointConstP p q) = 0 := by
+    linear_combination hpα - hpβ
+  rcases mul_eq_zero.mp hprod with h | h
+  · exact sub_eq_zero.mp h
+  · exact absurd h hg.ne'
+
+open QOU.StandardModel in
+/-- **Global uniqueness of the custodial `σ = -1` electroweak fixed point.**
+At `ewLoopSign = -1` (owner ruling 2026-12-24 22:35Z), the characteristic cubic is
+`(c·H)·α³ − H·α² + T·α − 1`, which is strictly increasing on all of `K` whenever `0 < c·H` and
+`H² < 3·(c·H)·T`, so any two unit fixed points coincide globally (no window bound needed). -/
+theorem ew_fixed_point_unique_global (p q α β : K)
+    (ha : 0 < ewLoopContraction q * ewHabiroNormP p q)
+    (hdisc : ewHabiroNormP p q ^ 2 < 3 * (ewLoopContraction q * ewHabiroNormP p q) * ewFixedPointConstP p q)
+    (hαu : IsUnit α) (hβu : IsUnit β)
+    [hα : ElectroweakVevFixedPointClassP p q α] [hβ : ElectroweakVevFixedPointClassP p q β] :
+    α = β := by
+  have hpα := (ewFixedPoint_iff_cubicP p q α hαu).mp hα.fixed_point
+  have hpβ := (ewFixedPoint_iff_cubicP p q β hβu).mp hβ.fixed_point
+  unfold ewFixedPointCubicP ewLoopSign at hpα hpβ
+  exact cubic_root_unique (ewLoopContraction q * ewHabiroNormP p q) (ewHabiroNormP p q)
+    (ewFixedPointConstP p q) α β ha hdisc (by linear_combination hpα) (by linear_combination hpβ)
 
 end ElectroweakUnique
 
@@ -187,17 +218,42 @@ section AxialClassical
 
 open QOU.StandardModel
 
-/-- **Classical limit `g_A⁽⁰⁾(1) = 5/4`.** The reflection-block depletion `1 − [2]_q⁻²` is `3/4` at
-`q = 1`, so the SU(6) value `5/3` is depleted to `5/4`. -/
-theorem gAZero_one {F : Type*} [Field F] [CharZero F] : gAZero (1 : Fˣ) = 5 / 4 := by
-  unfold gAZero qTwoUnit
-  norm_num
+variable {R : Type*} [CommRing R]
 
-/-- At `q = 1` the Cabibbo weights are `|V_ud|² = 1`, `|V_us|² = 0`: no mixing classically. -/
-theorem cabibbo_one {F : Type*} [Field F] [CharZero F] :
-    vUdSq (1 : Fˣ) = 1 ∧ vUsSq (1 : Fˣ) = 0 := by
-  unfold vUdSq vUsSq qTwoUnit hSkeinUnit cabibboCayleyDen
-  norm_num
+/-- `[2]_q = 2` at `q = 1`. -/
+private theorem qTwoUnit_one : qTwoUnit (1 : Rˣ) = 2 := by
+  unfold qTwoUnit; norm_num
+
+/-- **Classical limit `g_A⁽⁰⁾(1) = 5/4`.** The reflection-block depletion `1 − [2]_q⁻²` is `3/4` at
+`q = 1`, so the SU(6) value `5/3` is depleted to `5/4`. Stated for units `2`, `3` (automatic over
+a field of characteristic zero), with `5/4` read as `5 · 4⁻¹`. -/
+theorem gAZero_one (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) :
+    gAZero (1 : Rˣ) = 5 * Ring.inverse 4 := by
+  unfold gAZero
+  rw [qTwoUnit_one]
+  have h4 : IsUnit (4 : R) := by
+    have e : (4 : R) = 2 * 2 := by norm_num
+    rw [e]; exact h2.mul h2
+  have e3 := Ring.mul_inverse_cancel _ h3
+  have e4 := Ring.mul_inverse_cancel _ h4
+  have hsq : (2 : R) ^ 2 = 4 := by norm_num
+  rw [hsq]
+  linear_combination 5 * Ring.inverse (4 : R) * e3 - 5 * Ring.inverse (3 : R) * e4
+
+/-- At `q = 1` the Cabibbo weights are `|V_ud|² = 1`, `|V_us|² = 0`: no mixing classically.
+Stated for a unit `2` (automatic over a field of characteristic zero). -/
+theorem cabibbo_one (h2 : IsUnit (2 : R)) :
+    vUdSq (1 : Rˣ) = 1 ∧ vUsSq (1 : Rˣ) = 0 := by
+  have hh : hSkeinUnit (1 : Rˣ) = 0 := by unfold hSkeinUnit; simp
+  have h4 : IsUnit (4 : R) := by
+    have e : (4 : R) = 2 * 2 := by norm_num
+    rw [e]; exact h2.mul h2
+  unfold vUdSq vUsSq cabibboCayleyDen
+  rw [qTwoUnit_one, hh]
+  have hsq : (2 : R) ^ 2 + 4 * 0 ^ 2 = 4 := by norm_num
+  have hsq' : (2 : R) ^ 2 = 4 := by norm_num
+  rw [hsq, hsq']
+  exact ⟨Ring.mul_inverse_cancel _ h4, by simp⟩
 
 end AxialClassical
 

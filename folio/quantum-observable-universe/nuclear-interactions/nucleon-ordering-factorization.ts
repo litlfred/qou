@@ -24,7 +24,7 @@ export default proposition({
     "groebner-shirshov",
     "optimization",
   ],
-  lean: { ref: "qou:QOU.Interactions.nucleon_ordering_factorization_of_wedderburn",
+  lean: { ref: "qou:QOU.Interactions.nucleon_ordering_factorization_statement",
     validation: "not_checked",
   },
   uses: [
@@ -33,6 +33,11 @@ export default proposition({
     "def:jet-stratified-reduction",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Standing rule 2: the channel expansion of the Markov trace, which the Lean takes as hypothesis hdecomp, is now stated as an assumption of the proposition; items (iii)-(iv) fold into (ii) and the new (iii) is ordering independence given equal standard-channel traces. New resolving theorem nucleon_ordering_factorization_statement. The weights, W_alt = 0 at z_D, the explicit crossing matrices and the 9x saving move to rem:nucleon-ordering-factorization-channels (rule 3). The 2026-11-29 caveat is superseded.",
+    },
     {
       kind: "caveat",
       date: "2026-11-29",

@@ -1,9 +1,11 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  label: "rem:observability-q-independent-sketch",
-  renamedFrom: ["prf:observability-q-independent"],
-  interprets: "conj:observability-q-independent",
-  title: "Argument sketch for the section-independence of observability",
-  uses: ["conj:observability-q-independent"],
+export default proof({
+  label: "prf:observability-q-independent",
+  sketch: false,
+  of: "prop:observability-q-independent",
+  renamedFrom: ["prf:observability-q-independent-sketch", "rem:observability-q-independent-sketch"],
+  lean: { ref: "qou:QOU.ObservabilitySection.observable_section_independent" },
+  title: "Section-independence of observability",
+  uses: ["prop:observability-q-independent", "def:aether-line-bundle", "def:quantum-observable-universe"],
 });

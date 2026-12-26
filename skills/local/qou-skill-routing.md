@@ -28,6 +28,7 @@ When a user request arrives, route to the right skill(s):
 
 | User request pattern | Primary skill(s) | Min role |
 |---------------------|------------------|----------|
+| "swarm / swarm manager / merge manager / merge steward / cold pickup / stall takeover / handover / 20 minute status / idle sweep / spawn workers" | `local/swarm-sibling-launch` + `local/epic-continuity-and-stall-handover` + `local/qou-merge-workflow` (Turn-0: check remote write scope, single-branch clone, `scripts/swarm-vm-bootstrap.sh`, pre-warm `strangler-ratchet-base`, arm 10/20-min heartbeat timer) | collaborator |
 | "figure / illustration / visualizer / simulator snapshot / mock-up" | core `visual-development` (`Process_VisualDevelopment`: need and `spec` with `mustShow` accepted first, two or more candidates, blind reviewer panel with a cold reader, findings routed back, two review rounds by default, then the owner chooses among the mock-ups on a decision card; a third round with a standing finding stalls to the owner); figure beans cite it + sci `mathematical-illustration`. No qou-local figure process (owner, 2026-12-07) | collaborator |
 | "retire / deprecate / delete / remove / clean up / excise / get rid of content" | `local/fsh-guts-recycle-bin` (move to the Recycle Bin; never delete without the owner's consent) | collaborator |
 | "fill in / prove / remove sorry" | `local/formalizer` + `local/category-theory` | collaborator |
@@ -47,7 +48,8 @@ When a user request arrives, route to the right skill(s):
 | "audit lean / completeness / coverage" | `local/lean-completeness-audit` | collaborator |
 | "meat / typed sub-claims / holds:Prop placeholder / bulk-split / docstring enrichment" | `local/lean-substantive-pass` | collaborator |
 | "simplify / streamline proofs" | `local/proof-simplifier` | collaborator |
-| "validate LaTeX" | `local/latex-validation` | reader |
+| "could this proof be pulled back / more general / simpler / audit proofs for generality" | `local/proof-pullback-audit` | collaborator |
+| "validate LaTeX" | `local/latex-validation` (qou overlay of sci `latex-validation`) | reader |
 | "validate content objects" | `local/content-validation` | reader |
 | "build content → LaTeX" | `local/content-validation` | reader |
 | "add / edit content block" | `local/content-validation` + relevant skill | collaborator |
@@ -81,7 +83,7 @@ When a user request arrives, route to the right skill(s):
 | "egress / 403 / blocked host / firewalled / can't download / data server unreachable / clone mirror" | `local/sandbox-egress` (route table: github clone, wheel-bundled data, env overrides) | reader |
 | "generate docs / build docs / schema docs" | `local/docs-generation` | reader |
 | "build paper / compile PDF / render HTML" | `local/docs-generation` | reader |
-| "latex build cache / slow latex build / faster pdf / install tex / get a TeX engine / quick feature build / changed-chapter preview / why isn't the preamble or diagram cached" | `local/latex-build-cache` (findings: caches that failed + what works — install-tex, feature-build) | collaborator |
+| "latex build cache / slow latex build / faster pdf / install tex / get a TeX engine / quick feature build / changed-chapter preview / why isn't the preamble or diagram cached" | `local/latex-build-cache` (qou overlay of sci `latex-build-cache`: caches that failed + what works — install-tex, feature-build) | collaborator |
 | "TypeDoc / type docs / dependency graph" | `local/docs-generation` | reader |
 | "diff / changes / what changed / undo" | `local/diff` | reader |
 | "watch / watch main / watch upstream / watch this PR / watch branch X / what's landing" | `local/watch` | reader |
@@ -101,11 +103,12 @@ When a user request arrives, route to the right skill(s):
 | "publication readiness / final check" | All tiers: local + `peer-review` + `skill_fetch("academic-pipeline/integrity-verification")` | collaborator |
 | "check claim / evidence quality" | `local/scientific-accuracy` → `sci-critical-thinking` → `skill_fetch("deep-research")` | reader |
 | "fact-check / source verification" | `skill_fetch("deep-research")` (fact-check mode) | reader |
-| "audit rendering / check rendering / rendering issues" | `local/rendering-auditor` | reader |
+| "audit rendering / check rendering / rendering issues" | `local/rendering-auditor` (qou overlay of sci `rendering-auditor`) | reader |
 | "rendering QC / visual check / overfull hbox" | `local/rendering-auditor` | reader |
 | "notation check / symbol audit / register compliance" | `local/rendering-auditor` (pass 2) + `local/ontologist` | reader |
-| "fix rendering / rendering fix / quick fix" | `local/rendering-fixes` | reader |
+| "fix rendering / rendering fix / quick fix" | `local/rendering-fixes` (qou overlay of sci `rendering-fixes`) | reader |
 | "check markdown render / GitHub view / proof markdown" | `local/markdown-render-check` | reader |
+| "section intro / chapter overview / thread of results / review intros" | `local/section-overview` | collaborator |
 | "one voice / status leak / TODO in prose / strip emoji / scholarly voice" | `local/one-voice-audit` (sweep) + `local/one-voice-style-guide` (author voice profile) | collaborator |
 | "watch one-voice / voice + AI slop + fit + framework + wall / QA reports per block / staleness map" | `local/one-voice-integration-watcher` | collaborator |
 | "/integration-watch one-voice / voice" | `local/integration-watch` (dispatcher → one-voice-integration-watcher child) | collaborator |
@@ -116,7 +119,7 @@ When a user request arrives, route to the right skill(s):
 | "devils advocate / why is this wrong / what will reviewers argue / adversarial review / red team / referee objection / counterexample / break this proof / poke holes" | `local/devils-advocate-watcher` (per-block + Lean adversarial review; 4 lenses + adjudicator; emits `da-*` sidecars) | reader |
 | "/integration-watch devils-advocate / da / adversarial" | `local/integration-watch` (dispatcher → devils-advocate-watcher child) | reader |
 | "bold defined terms / tighten definition / no rambling / no preamble in defn / one definition per block / each thing its own definition / tight theorem/prop/lemma statement / no interpretation in a theorem-prop-lemma-conjecture / statement should be pure / interpretation should be a follow-on remark / graduate-level formal math book style / informal register / contractions / hype / rhetorical header / why-question header / consequence header / academic header register / no Why…? or Consequence. section headers / definition in the wrong block / misplaced definition / definition clarity / setup clarity audit" | `local/definition-clarity-audit` (defn+statement clarity scanner; 8 criteria — `clarity-defterm-bold` / `clarity-defn-single` / `clarity-defn-tight` / `clarity-stmt-tight` / `clarity-stmt-pure` (a theorem/prop/lemma/conjecture must carry only its claim; interpretation moves to a follow-on `remark`) / `clarity-grad-style` (graduate-level formal-math register) / `clarity-rhetorical-header` (section headers must be noun-phrase academic, not "Why…?"/"Consequence." rhetorical/colloquial) + inverse `clarity-defn-misplaced` (a non-`definition` block secretly carrying a definition); emits `clarity-*` sidecars) | reader |
-| "QA report / .qa.json / multi-reviewer / hash staleness / per-block audit sidecar" | `folio-assistant/cat-harness-tools/pipeline/qa-sweep.ts` + `qa-staleness.ts` (CLI), `folio-assistant/cat-harness-tools/schemas/sdlc/block-qa.ts` (schema) | collaborator |
+| "QA report / .qa.json / multi-reviewer / hash staleness / per-block audit sidecar" | `cat-harness-tools/pipeline/qa-sweep.ts` + `qa-staleness.ts` (CLI), `cat-harness-tools/schemas/sdlc/block-qa.ts` (schema) | collaborator |
 | "result complete / narrative statement + narrative proof + Lean proof / consistent / missing proof / untracked conjecture / provedIn / result-completeness red" | `local/result-completeness` (`scripts/result-completeness-ratchet.py`; strict row in `lean-qa.py`) | collaborator |
 | "strangler / ratchet regrew / transcendental boundary / base ring / MathlibExt namespace red / keep it strangled / baseline grew" | `local/strangler-guard` (diff-scoped ratchets: `scripts/strangler-ratchet-diff.py`) | collaborator |
 | "session todos / work plan / what's left / track progress / beans" | `local/todo-manager` (session work-plan via the `beans` CLI) + `local/bean-coordination` | reader |

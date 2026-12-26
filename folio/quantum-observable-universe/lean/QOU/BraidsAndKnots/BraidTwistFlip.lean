@@ -1,4 +1,7 @@
 import Mathlib.Tactic
+import QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon
+
+set_option autoImplicit false
 
 /-!
 # QOU.BraidTwistFlip

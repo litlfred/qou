@@ -28,5 +28,5 @@ volumes is in
 2. **Magic numbers**: shell closures from linking number constraints
 3. **Binding energy**: $B/A$ gradient (topological mass formula)
 4. **Alpha clusters**: $k_\alpha$ sub-link count (Borromean decomposition)
-5. **:refterm[Transfer matrix]{#transfer-matrix-operator}**: Skein polynomial degree bound $A^2 - 1$
+5. **:refterm[Transfer matrix]{#transfer-matrix-operator}**: Skein polynomial numerator span bound $(A-1)(A+3)$, denominator dividing $(q^2+1)^{A-1}$
 6. **Shell eigenvalues**: $\lambda_+^n$ at outermost electron shell

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-05T11:26:50.961487+00:00",
-  "commitSha": "6949424f7a827fb6d8f76f8fd3f1d4a45e37cfa2",
+  "computedAt": "2026-12-23T04:37:28.291816+00:00",
+  "commitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
   "assertions": [
     {
       "name": "sw_period_is_extensive_channel",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 16,
   "computation": "binding-manybody-jet-filtration",
   "scriptFile": "binding_manybody_jet_filtration.py",
-  "scriptHash": "f6abde097aac",
-  "scriptCommitSha": "a13f0066fec64dfc824ffff5690bd3571bcdeb94",
+  "scriptHash": "78ac2b09a7f6",
+  "scriptCommitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,33 +26,40 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/binding_manybody_jet_filtration.py"
+    ],
+    "reproduce": "python3 -u computations/binding_manybody_jet_filtration.py"
   },
   "description": "EXPLORATORY: implements the jet-filtration binding consumer B(K)=Σ_{n=2}^A m_e·a_D^(n)·w_n(K), a_D^(n)=lw(n−1) (super-exp SW period / na-Stokes hyperbolic-volume channel). Tests unit-weight extensive growth vs D/T/³He/⁴He. Mechanism (extensive) present; residue weight w_n(K) (ρ·A q-difference rule) open. No fit.",
   "data": {
     "sw_periods_a_D": {
-      "1": 1.0,
-      "2": 1.0,
-      "3": 1.3369656222357074,
-      "4": 2.5327796563993914,
-      "5": 5.376137729679315,
-      "6": 13.559827125122846,
-      "7": 37.36780737974589,
-      "8": 115.82622419892859
+      "1": "1.0",
+      "2": "1.0",
+      "3": "1.33696562223570743325083065936",
+      "4": "2.53277965639939149205151450176",
+      "5": "5.37613772967931541168048746743",
+      "6": "13.559827125122846521842502585",
+      "7": "37.3678073797458910798338512022",
+      "8": "115.826224198928582464044060402"
     },
     "B_jet_unit_weight": {
-      "D": 0.51099895069,
-      "T": 1.1941869807610495,
-      "3He": 1.1941869807610495,
-      "4He": 2.4884347275101173
+      "D": "0.51099895069",
+      "T": "1.19418698076104943024100768251",
+      "3He": "1.19418698076104943024100768251",
+      "4He": "2.48843472751011722623384506833"
     },
     "growth_ratio_4He_over_D": {
-      "pred_lw": 4.869745278635099,
-      "exp": 12.719631539848084
+      "pred_lw": "4.86974527863509892530234516112",
+      "exp": "12.7196315398480836398575146921"
     }
   }
 }

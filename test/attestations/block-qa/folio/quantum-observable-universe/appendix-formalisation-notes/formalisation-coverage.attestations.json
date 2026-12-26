@@ -1,0 +1,1139 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage",
+    "path": "folio/quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage"
+  },
+  "criteria": {
+    "does_not_default_to_float": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Code-quality criterion; the block is prose with no code."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "compute_no_mpf_to_float_cast": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Code-quality criterion; the block is prose with no code."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "respects_archimedean_wall": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Code-quality criterion; the block is prose with no code."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "code_is_commented": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Code-quality criterion; the block is prose with no code."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "variables_typed": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Code-quality criterion; the block is prose with no code."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "has_references_to_paper": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Code-quality criterion; the block is prose with no code."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "connected_to_ci_pipeline": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Code-quality criterion; the block is prose with no code."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "deprecated": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Code-quality criterion; the block is prose with no code."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "uses_library_framework_appropriately": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Code-quality criterion; the block is prose with no code."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "assertions_are_falsifiable": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Code-quality criterion; the block is prose with no code."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Coverage figures belong in the formalisation-notes appendix, where the owner moved them (W14b, qou-d4kh)."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "uses-editorial-completeness": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. The block cites no other block and needs no uses edge; the figures come from the lean-coverage witness introduction/lean-coverage.json."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. One paragraph, figures with their denominators, and how open conjectures are carried."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Short."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. One parenthetical em-dash pair (the tally exclusion); not a pattern."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Ends with the repository URL."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. No superlatives."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "b775d5ebaab4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:40:12.000Z",
+        "reviewed_sha": "ba9d24042870fdc3e389bc0f2074ddec1cd78bb1",
+        "evidence": "Reviewed at ba9d2404287 (ba9d2404). New sidecar; the block's .md was refreshed by scripts/refresh-authors-note.ts (bun scripts/refresh-authors-note.ts --check reports current): 705 of 720 (97.9%) provable claims with full Lean proofs, 97 primary conjectures, 72 (74.2%) class-axiomatised. Prose block, no Lean, no code. Figures are speakable."
+      },
+      {
+        "field_hash": {
+          "md": "07e7955a9474",
+          "ts": "fcbaf8cae9c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:06:46.000Z",
+        "reviewed_sha": "d973e91a6788f6968303febe4e8dd3af6cbc6548",
+        "evidence": "Re-read at d973e91a678. Only the .ts changed (7ef229ee25a): JSDoc and authorNote now say the counts were re-measured 2026-11-21 with scripts/refresh-authors-note.ts (705/720, 97 primary conjectures, 72 class-axiomatised). Note: after 63e97e855c6 made confinement_categorical sorry-free, `bun scripts/refresh-authors-note.ts --check` at this head reports the note STALE: live is 706 of 720 (98.1%), the .md and authorNote say 705 of 720 (97.9%). Reported in the PR comment; not a verdict change for this criterion. No instance of this criterion at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "399697ded051",
+          "ts": "fd3d5fc1ff51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f8f7d9976add6c809325fd76ead0087eba3572c0",
+        "evidence": "Re-read at f8f7d9976ad (5b1eb73b63..f8f7d9976ad). Only the counts changed, 705 -> 706 of 720 (98.1 %), in the .md and the .ts authorNote; bun scripts/refresh-authors-note.ts --check reports the stats current. No instance at this head; the earlier verdict stands."
+      }
+    ]
+  }
+}

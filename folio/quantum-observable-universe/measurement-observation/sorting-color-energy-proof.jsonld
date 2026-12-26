@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-sorting-color-energy",
     "papers/quantum-observable-universe/blocks/def-sorting-color-energy-gap"
   ],
+  "cites": [
+    "references/bjorner-brenti2005"
+  ],
   "text": "sorting-color-energy-proof.md",
   "provenance": "authored"
 }

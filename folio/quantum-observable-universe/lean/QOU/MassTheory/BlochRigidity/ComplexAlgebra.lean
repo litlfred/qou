@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import QOU.MassTheory.BlochRigidity.Algebra
+import QOU.Core.BlochRigidityAlgebra
 
 
 /-!
@@ -106,7 +107,8 @@ theorem one_sub_odd {φ : ℂ → ℝ}
     rw [show (1 : ℂ) - 2 = -1 by norm_num, e1, e2]; simp
   by_cases h6 : z ^ 2 - z + 1 = 0
   · have : 1 - z = z⁻¹ := by
-      field_simp; linear_combination -h6
+      apply mul_right_cancel₀ hz0
+      rw [inv_mul_cancel₀ hz0]; linear_combination -h6
     rw [this, hinv z hz0 hz1]
   · have := two_term hinv h5 hz0 hz1 h2 h6
     rw [nsmul_eq_mul] at this
@@ -136,9 +138,13 @@ theorem mixed_eq_mul_im {β : ℂ → ℝ}
   have hx0 : x ≠ 0 := div_ne_zero h1b hab'
   have hy0 : y ≠ 0 := mul_ne_zero ha0 hx0
   have h1x : 1 - x = b * (1 - a) / (1 - a * b) := by
-    rw [hxdef, eq_div_iff hab']; field_simp; ring
+    rw [hxdef, eq_div_iff hab']
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (b - 1) * (mul_inv_cancel₀ hba)
   have h1y : 1 - y = (1 - a) / (1 - a * b) := by
-    rw [hydef, hxdef]; field_simp; ring
+    rw [hydef, hxdef]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-1) * (mul_inv_cancel₀ hba)
   have hx1 : x ≠ 1 := fun e => by
     have : 1 - x = 0 := by rw [e]; ring
     rw [h1x] at this; exact div_ne_zero (mul_ne_zero hb0 h1a) hab' this
@@ -150,8 +156,9 @@ theorem mixed_eq_mul_im {β : ℂ → ℝ}
     rcases mul_eq_zero.1 this with h | h
     · exact hx0 h
     · exact h1a h
-  have hya : y / x = a := by rw [hydef]; field_simp
-  have hyb : (1 - x) / (1 - y) = b := by rw [h1x, h1y]; field_simp
+  have hya : y / x = a := by rw [hydef, mul_div_cancel_right₀ _ hx0]
+  have hyb : (1 - x) / (1 - y) = b := by
+    rw [h1x, h1y, div_div_div_cancel_right₀ hab', mul_div_cancel_right₀ _ h1a]
   have Hc := h x y hx0 hx1 hy0 hy1 hxy
   rw [hya, hyb] at Hc
   have cj : ∀ z : ℂ, z ≠ 0 → (starRingEnd ℂ) z ≠ 0 := fun z hz => by
@@ -171,5 +178,36 @@ theorem mixed_eq_mul_im {β : ℂ → ℝ}
   rw [← mul_conj, ← mul_conj, ← mul_conj, ← mul_conj, ← mul_conj, ← mul_conj]
   simp only [map_mul, map_sub, map_one]
   linear_combination K
+
+
+/-- Antilinear part of a real-linear map `ℂ → ℂ`, evaluated through `c` and `I c`. -/
+theorem anti_eval (M : ℂ →ₗ[ℝ] ℂ) (c : ℂ) :
+    M c + I * M (I * c) = (M 1 + I * M I) * (starRingEnd ℂ) c := by
+  rw [rlinear_eq_add_conj M c, rlinear_eq_add_conj M (I * c)]
+  simp only [map_mul, conj_I]
+  have h3 : I ^ 3 = -I := by rw [pow_succ, I_sq]; ring
+  ring_nf
+  rw [h3]
+  ring_nf
+  rw [I_sq]
+  ring
+
+
+/-- The five arguments of the five-term relation stay in `{0,1}ᶜ`. -/
+theorem args_ne {x y : ℂ} (hx0 : x ≠ 0) (hx1 : x ≠ 1) (hy0 : y ≠ 0) (hy1 : y ≠ 1)
+    (hxy : x ≠ y) :
+    y / x ≠ 0 ∧ y / x ≠ 1 ∧ y / x * ((1 - x) / (1 - y)) ≠ 0 ∧
+      y / x * ((1 - x) / (1 - y)) ≠ 1 ∧ (1 - x) / (1 - y) ≠ 0 ∧ (1 - x) / (1 - y) ≠ 1 := by
+  simpa only [div_eq_mul_inv] using QOU.Core.BlochRigidityAlgebra.args_ne
+    (inv_mul_cancel₀ hx0) (inv_mul_cancel₀ (sub_ne_zero.2 (Ne.symm hy1))) hx1 hy0 hxy
+
+
+/-- The middle argument in the form used below. -/
+theorem flip_eq {x y : ℂ} (hx0 : x ≠ 0) (hy0 : y ≠ 0) (hy1 : y ≠ 1) :
+    (1 - x⁻¹) / (1 - y⁻¹) = y / x * ((1 - x) / (1 - y)) := by
+  have h1y' : 1 - y⁻¹ ≠ 0 := sub_ne_zero.2 (fun h => hy1 (inv_eq_one.1 h.symm))
+  simpa only [div_eq_mul_inv] using QOU.Core.BlochRigidityAlgebra.flip_eq
+    (inv_mul_cancel₀ hx0) (inv_mul_cancel₀ hy0) (inv_mul_cancel₀ (sub_ne_zero.2 (Ne.symm hy1)))
+    (inv_mul_cancel₀ h1y')
 
 end QOU.Archimedean.BlochRigidity

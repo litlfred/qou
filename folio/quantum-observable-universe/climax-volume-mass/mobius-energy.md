@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe ([Definition](#def:quantum-observable-universe)) with aether parameter $q$ ([Definition](#def:aether-parameter)), categorical action $\mathfrak{S}_q$ ([Definition](#def:categorical-action)), and $q$-Hodge star $\star_q$ ([Definition](#def:q-hodge-star)).
+Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe ([Definition](#def:quantum-observable-universe)) with aether deformation parameter $q$ ([Definition](#def:aether-parameter)), categorical action $\mathfrak{S}_q$ ([Definition](#def:categorical-action)), and $q$-Hodge star $\star_q$ ([Definition](#def:q-hodge-star)).
 
 Let $\varrho \colon S^1 \to \tau(A)$ be a smooth closed curve (a knot embedding) and let $\mathfrak{m}(\varrho)$ denote the categorical mass ([Definition](#def:mass-identity)).
 
@@ -20,12 +20,13 @@ $$
 
 where $\Delta$ is the Hopf comultiplication, $\int_A$ is the Frobenius form ([Remark](#rem:frobenius-simplification)), and the integration excludes the diagonal $\mathrm{diag} \subset S^1 \times S^1$.
 
-Assume the two kernel reductions of [the Frobenius--Hopf kernel lemma](#lem:mobius-energy-frobenius-kernel) (the Hodge-star reduction and the Killing-form reduction), and the following two hypotheses on the classical limit:
+Assume the two kernel reductions of [the Frobenius--Hopf kernel lemma](#lem:mobius-energy-frobenius-kernel) (the Hodge-star reduction and the Killing-form reduction), and the following three hypotheses on the classical limit:
 
 - **(R) Regularisation.** As $q \to 1$, the antipode self-pairing $\int_A\bigl(\varrho(s)^* \cdot S(\varrho(s))\bigr)$ contributes $-1/D(\varrho(s), \varrho(t))^2$ to the two-point integrand, up to terms whose integral over $S^1 \times S^1$ does not depend on $\varrho$; here $D$ is the arc-length distance defined below.
 - **(N) Normalisation.** At $q = 1$ the trace normalisation and the line-element factor $\lVert d\varrho/ds \wedge_q d\varrho/dt \rVert$ together contribute $\tfrac14 \lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert$. The wedge factor alone is not $\lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert$, so this is a separate hypothesis.
+- **(L) Limit under the integral.** As $q \to 1$, $E_{\mathrm{cat}}(\varrho)$ tends to the double integral over $S^1 \times S^1$ of the limiting two-point integrand, that is, the limit $q \to 1$ may be taken under the integral.
 
-Under these hypotheses, in the :refterm[classical limit]{#classical-limit-functor} $q \to 1$, the categorical Möbius energy recovers the classical Möbius energy up to a topological normalization:
+Under these hypotheses, in the :refterm[classical limit]{#classical-limit-functor} $q \to 1$, the categorical Möbius energy recovers the classical Möbius energy up to a factor and an additive constant:
 
 $$
   \lim_{q \to 1} E_{\mathrm{cat}}(\varrho)
@@ -61,5 +62,3 @@ $$
 $$
 
 where $D(\varrho(s), \varrho(t))$ denotes the intrinsic arc-length distance along $\varrho$.
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs—real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical/$q$-deformation identities it relies upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

@@ -1,7 +1,7 @@
 {
   "computation": "entanglement-orders",
   "description": "Entanglement energy tracked at all GB filtration orders (k = 0, 1, 2, ..., n_gens).  Each k-subset contribution weighted by z^(2\u00b7span) where span = max(i) - min(i) of the subset, reflecting the total number of crossings the k-entanglement spans.",
-  "timestamp": "2026-11-20T15:17:54.331589+00:00",
+  "timestamp": "2026-12-15T15:51:28.830447+00:00",
   "q_0": 1.1099785827513808,
   "z": 0.6126880371464652,
   "calibration_MeV_per_cat": "0.01222006591048228456671264069158442016066277914369908335793699372225606",
@@ -47,12 +47,12 @@
           "description": "\u03a3_{k=1-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "2": {
-          "contribution": 243772.91121613063,
+          "contribution": 243772.91121613065,
           "n_terms": 1,
           "description": "\u03a3_{k=2-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         }
       },
-      "total": 293489.45108228014
+      "total": 293489.4510822802
     },
     {
       "particle": "D",
@@ -71,27 +71,27 @@
           "description": "\u03a3_{k=1-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "2": {
-          "contribution": 244718.6385831646,
+          "contribution": 244718.63858316463,
           "n_terms": 6,
           "description": "\u03a3_{k=2-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "3": {
-          "contribution": 20747.217425601044,
+          "contribution": 20747.21742560106,
           "n_terms": 8,
           "description": "\u03a3_{k=3-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "4": {
-          "contribution": 117.48968391162934,
+          "contribution": 117.4896839116294,
           "n_terms": 4,
           "description": "\u03a3_{k=4-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "5": {
-          "contribution": 9.766780371400955,
+          "contribution": 9.766780371400962,
           "n_terms": 1,
           "description": "\u03a3_{k=5-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         }
       },
-      "total": 392298.71195918776
+      "total": 392298.7119591878
     },
     {
       "particle": "T",
@@ -110,42 +110,42 @@
           "description": "\u03a3_{k=1-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "2": {
-          "contribution": 593382.5918870494,
+          "contribution": 593382.5918870495,
           "n_terms": 20,
           "description": "\u03a3_{k=2-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "3": {
-          "contribution": 25992.103307628273,
+          "contribution": 25992.10330762829,
           "n_terms": 46,
           "description": "\u03a3_{k=3-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "4": {
-          "contribution": 9810.514165120983,
+          "contribution": 9810.51416512099,
           "n_terms": 59,
           "description": "\u03a3_{k=4-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "5": {
-          "contribution": 1503.1130745312223,
+          "contribution": 1503.113074531224,
           "n_terms": 53,
           "description": "\u03a3_{k=5-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "6": {
-          "contribution": 8.986047446147484,
+          "contribution": 8.986047446147493,
           "n_terms": 27,
           "description": "\u03a3_{k=6-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "7": {
-          "contribution": 0.673661827228506,
+          "contribution": 0.6736618272285068,
           "n_terms": 8,
           "description": "\u03a3_{k=7-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "8": {
-          "contribution": 0.009583044966904803,
+          "contribution": 0.009583044966904814,
           "n_terms": 1,
           "description": "\u03a3_{k=8-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         }
       },
-      "total": 807179.006366888
+      "total": 807179.0063668881
     },
     {
       "particle": "\u00b3He",
@@ -164,50 +164,50 @@
           "description": "\u03a3_{k=1-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "2": {
-          "contribution": 251291.1599189034,
+          "contribution": 251291.15991890346,
           "n_terms": 17,
           "description": "\u03a3_{k=2-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "3": {
-          "contribution": 29085.318033563726,
+          "contribution": 29085.318033563748,
           "n_terms": 43,
           "description": "\u03a3_{k=3-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "4": {
-          "contribution": 8307.117452140103,
+          "contribution": 8307.117452140108,
           "n_terms": 57,
           "description": "\u03a3_{k=4-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "5": {
-          "contribution": 1456.3107498709041,
+          "contribution": 1456.3107498709057,
           "n_terms": 48,
           "description": "\u03a3_{k=5-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "6": {
-          "contribution": 501.5590002566207,
+          "contribution": 501.55900025662123,
           "n_terms": 27,
           "description": "\u03a3_{k=6-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "7": {
-          "contribution": 15.484197069344228,
+          "contribution": 15.484197069344246,
           "n_terms": 8,
           "description": "\u03a3_{k=7-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         },
         "8": {
-          "contribution": 0.0633440088208992,
+          "contribution": 0.06334400882089929,
           "n_terms": 1,
           "description": "\u03a3_{k=8-subset} z^(2\u00b7span) \u00b7 \u03a6_q(\u03a0 V\u0302_i)"
         }
       },
-      "total": 494954.6505743818
+      "total": 494954.6505743819
     }
   ],
   "scriptFile": "entanglement_orders.py",
-  "scriptHash": "a2eb7eaff6a1",
-  "scriptCommitSha": "0218c9ba9ad273ba5984b06c405cefcf6d2da644",
-  "commitSha": "28ce5657194a9dafe0bbcd5e119705b92abc5dd1",
+  "scriptHash": "456e64ac31b8",
+  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "commitSha": "3e70e67889d89cbbc3826aea6f7b5fa68817477e",
   "engine": "python",
-  "computedAt": "2026-11-20T15:17:54.393546+00:00",
+  "computedAt": "2026-12-15T15:51:28.995273+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

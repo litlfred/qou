@@ -65,7 +65,11 @@ def main() -> int:
     palindromic = coeffs == coeffs[::-1]
 
     j1 = sp.nsimplify(j.subs(s, 1))
-    q0 = mp.mpf("1.1099785955573347")
+    # q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+    # QOU_Q0_ANCHOR=muon still selects the muon pin. It was the retired muon pin A
+    # typed as a literal (beans qou-1c4y, qou-9ugp).
+    from q_parameter import q_at  # noqa: E402
+    q0 = q_at(mp.mp.dps)
     s0 = sp.sqrt(sp.Float(str(q0), 25))
     jq0 = mp.mpf(str(sp.N(j.subs(s, s0), 30)))
     phi_inv = (sp.sqrt(5) - 1) / 2                        # 1/φ
@@ -95,7 +99,7 @@ def main() -> int:
 
     w.add_assertion("j_at_q1_eq_128", computed=int(j1), expected=128, tolerance=0,
                     source="descartes-elliptic-curve.md classical limit j(1)=128")
-    w.add_assertion("j_at_q0_eq_129_86", computed=fmt(mp.nstr(jq0, 6)), expected=129.86,
+    w.add_assertion("j_at_q0_eq_129_86", computed=fmt(mp.nstr(jq0, 6)), expected="129.86",
                     tolerance=0.05, source="descartes-elliptic-curve.md j(q₀)=129.9")
     # |j − 1728| against 0, at full precision. `mp.nstr(j, 8)` renders 1728.xxxx
     # to 8 significant digits, i.e. an absolute resolution of 1.728e-4 -- so the
@@ -107,7 +111,7 @@ def main() -> int:
     w.add_assertion("six_singular_fibres_in_q", computed=int(deg_s) // 2, expected=6, tolerance=0,
                     source="deg_s(Δ-core)=12 in s ⇒ 6 in q; matches color six-fibre count")
 
-    out = w.save()
+    out = w.save(extra={"q0Anchor": "proton", "q0AnchorReason": "evaluates j-invariant of Descartes q-family at proton-anchored q_at(dps)"})
     print("=== Lever-1 Step 2: descartes E_q q-family geometry ===")
     print(f"j(1)={j1} (doc 128)   j(q₀)={mp.nstr(jq0,8)} (doc 129.9)   j(1/φ cusp)={mp.nstr(j_cusp,8)} (=1728 CM)")
     print(f"Δ-core deg_s={deg_s} ⇒ {deg_s//2} singular fibres in q   (bar-sym is z-level, Step-1; s-core palindromic={palindromic})")

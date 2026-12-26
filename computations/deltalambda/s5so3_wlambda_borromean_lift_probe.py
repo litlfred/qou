@@ -40,6 +40,20 @@ stand.  Nothing wired.
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _sys
 from pathlib import Path as _Path
 _COMP = _Path(__file__).resolve().parent.parent
@@ -165,11 +179,11 @@ def main() -> int:
     print("=" * 86)
 
     MU3 = mp.mpf("0.4708")
-    V_Y_REF = mp.mpf("0.297")          # #4364 published y_λ cluster value
+    V_Y_REF = mp.mpf(c3_cluster_mev_str())          # c3 from its producer (borromean_h9_magnitude_lift_probe)
 
     # ── control: reproduce #4364 with production y_λ ──────────────────────────
     c3_y, per_y = _cluster(_Y9)
-    print("\n(control) production y_λ weight  (should reproduce #4364 v_y ≈ 0.297)")
+    print("\n(control) production y_λ weight  (should reproduce the producer c3 = " + mp.nstr(V_Y_REF, 6) + ")")
     print(f"  c₃(y_λ) T={mp.nstr(per_y['T'],6)}  ³He={mp.nstr(per_y['3He'],6)}  "
           f"mean = {mp.nstr(c3_y,6)} MeV")
 
@@ -187,7 +201,7 @@ def main() -> int:
     print("DERIVED re-weight ratio  r = c₃(W_λ) / c₃(y_λ)   (0 free params)")
     print(f"  r_derived  = {mp.nstr(r_derived,6)}")
     print(f"  r_needed   = μ₃ / c₃(y_λ)          = {mp.nstr(r_needed,6)}")
-    print(f"  r_needed   = μ₃ / v_y(#4364=0.297) = {mp.nstr(r_needed_ref,6)}")
+    print(f"  r_needed   = μ₃ / v_y(producer)    = {mp.nstr(r_needed_ref,6)}")
     print(f"  c₃(W_λ)                            = {mp.nstr(c3_W,6)} MeV")
     print(f"  c₃(W_λ) / μ₃                       = {mp.nstr(c3_W/MU3,6)}   "
           f"(~{mp.nstr(MU3/c3_W if c3_W!=0 else mp.inf,4)}× "
@@ -214,7 +228,7 @@ def main() -> int:
 
     witness = {
         "schema": "witness/v1",
-        "producer": "computations/deltalambda/s5so3_wlambda_borromean_lift_probe.py",
+        "scriptFile": "computations/deltalambda/s5so3_wlambda_borromean_lift_probe.py",
         "computation": "s5so3-wlambda-borromean-lift-route1",
         "description": (
             "Route-1 DERIVE-OR-WALL for the A=3 Δ_λ residual 1.6× left by #4364. "
@@ -292,7 +306,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2))
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nwitness -> {out.relative_to(_COMP.parent)}")
     return 0
 

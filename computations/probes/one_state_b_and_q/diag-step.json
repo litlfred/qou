@@ -1,0 +1,46 @@
+{
+ "G": {
+  "mean_step_MeV": {
+   "strong": "6.3968",
+   "coul_site": "-12.406",
+   "shell": "0.51637",
+   "ladder": "7.1627",
+   "rest_oct": "-1.1849e-8",
+   "AME": "4.7413"
+  },
+  "Qb_median_rel_pct_with_corpus_Coulomb": "35.662"
+ },
+ "E": {
+  "mean_step_MeV": {
+   "strong": "3.4964",
+   "coul_site": "-12.406",
+   "shell": "0.23185",
+   "ladder": "7.1627",
+   "rest_oct": "-1.1849e-8",
+   "AME": "4.7413"
+  },
+  "Qb_median_rel_pct_with_corpus_Coulomb": "60.351"
+ },
+ "H": {
+  "mean_step_MeV": {
+   "strong": "3.4964",
+   "coul_site": "-12.406",
+   "shell": "0.52305",
+   "ladder": "7.1627",
+   "rest_oct": "-1.1849e-8",
+   "AME": "4.7413"
+  },
+  "Qb_median_rel_pct_with_corpus_Coulomb": "57.073"
+ },
+ "T": {
+  "mean_step_MeV": {
+   "strong": "6.4177",
+   "coul_site": "-12.406",
+   "shell": "0.50515",
+   "ladder": "7.1627",
+   "rest_oct": "-1.1849e-8",
+   "AME": "4.7413"
+  },
+  "Qb_median_rel_pct_with_corpus_Coulomb": "41.641"
+ }
+}

@@ -1,4 +1,4 @@
-The [aether parameter](#def:aether-parameter) $q$ physicalizes wave propagation deformation. The slit material defines the :refterm[brane boundary]{#brane-boundary}.
+The [aether deformation parameter](#def:aether-parameter) $q$ physicalizes wave propagation deformation. The slit material defines the :refterm[brane boundary]{#brane-boundary}.
 
 Wave propagation obeys the categorical Dirac equation ([categorical Dirac operator](#def:categorical-dirac-operator)):
 
@@ -24,7 +24,7 @@ $$\mathcal{L}_q\big|_{\text{instanton}} = c_2(A) + \psi^* \otimes \mathcal{D}_\n
 
 An interactive simulation provides real-time parameter sweeps against the classical baseline.
 
-## Color content and polarisation-dependent interference
+**Color content and polarisation-dependent interference**
 
 The color content modifies interference via:
 

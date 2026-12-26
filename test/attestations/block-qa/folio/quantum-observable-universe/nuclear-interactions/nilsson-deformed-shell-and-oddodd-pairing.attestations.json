@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fc0f5016a851",
+          "ts": "2d07aa865eaf",
+          "lean": "87b83f401193",
+          "lean_statement": "d50f663531c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:wave7-w7a2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T13:06:00.000Z",
+        "reviewed_sha": "438997c4c352cf4631c15af1994d28d9ecefca4c",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-3 of thm:nilsson-deformed-shell-and-oddodd-pairing (and prf:nilsson-deformed-shell-and-oddodd-pairing) and the three conjuncts of QOU.Nuclear.NilssonDeformedShellAndOddOddPairing.nilsson_oddodd_and_translead_cliff_package over [CommRing R] / [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 classical, 0 R)."
+      },
+      {
+        "field_hash": {
+          "md": "647177cc4966",
+          "ts": "2d07aa865eaf",
+          "lean": "87b83f401193"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      }
+    ]
+  }
+}

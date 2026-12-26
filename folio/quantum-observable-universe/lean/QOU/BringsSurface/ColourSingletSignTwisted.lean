@@ -1,7 +1,7 @@
 /-
 # The colour `S₃` fixes nothing on `H¹(Σ₄)`, but sign-twisted classes survive
 
-Companion to `ColourSingletNullHomology` (PR #13467, bean `qou-x4qm`), thread S3 of the Standard
+Companion to `ColourSingletNullHomology` (PR #13467, merged; see also `TwistedColourFixedClasses`, which twists by the weak swap rather than the sign character, bean `qou-x4qm`), thread S3 of the Standard
 Model gap register. That file proves: a class of `H¹(Σ₄; R)` fixed by the colour `S₃`
 (permutations of the coordinates `{2,3,4}`) is zero.
 

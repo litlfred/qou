@@ -14,7 +14,8 @@ sites is Bernoulli with density `ρ_D = q²/(1+q²)`. The two nucleon weight spa
 `FlavourWeightSplit` are the one-particle and two-particle sectors: `K^{⊗3}` acts by `q⁻¹` on
 the neutron-type space and by `q` on the proton-type space.
 
-## What is proved (generic `[Field R]`, hypotheses `q ≠ 0`, `q² + 1 ≠ 0`)
+## What is proved (generic `[CommRing R]`, hypotheses `q` and `q² + 1` units; `q⁻¹` and `x / y`
+read as `Ring.inverse q` and `x * Ring.inverse y`, the field forms over a field)
 
 1. `bernoulli_neutron_weight`, `bernoulli_proton_weight`: the Bernoulli(`ρ_D`) probability of a
    single one-particle (resp. two-particle) configuration equals the `K`-twisted normalisation
@@ -68,38 +69,67 @@ open QOU.QBeta.FlavourWeightSplit
 
 section Generic
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+/-- `Ring.inverse a = b` from `a * b = 1`. -/
+private theorem inverse_eq_of_mul_eq_one {a b : R} (h : a * b = 1) : Ring.inverse a = b := by
+  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
+    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
 
 /-- The stationary density forced by the Markov property: `ρ_D = q²/(1+q²)`. -/
-def rhoD (q : R) : R := q ^ 2 / (1 + q ^ 2)
+noncomputable def rhoD (q : R) : R := q ^ 2 * Ring.inverse (1 + q ^ 2)
 
-theorem bernoulli_neutron_weight (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    rhoD q * (1 - rhoD q) ^ 2 = q⁻¹ / qd2 q ^ 3 := by
-  have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  unfold rhoD qd2
-  rw [Ring.inverse_eq_inv']
-  field_simp
-  ring
+/-- `[2]_q⁻³ = q³ (q²+1)⁻³`. -/
+private theorem inv_qd2_cube (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    Ring.inverse (qd2 q ^ 3) = q ^ 3 * Ring.inverse (1 + q ^ 2) ^ 3 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ (add_comm (q ^ 2) 1 ▸ hq2)
+  unfold qd2
+  apply inverse_eq_of_mul_eq_one
+  · linear_combination (-q^8*Ring.inverse q^2*Ring.inverse (1
+      + q ^ 2)^3 - q^7*Ring.inverse q*Ring.inverse (1
+      + q ^ 2)^3 - 3*q^6*Ring.inverse q^2*Ring.inverse (1 + q ^ 2)^3 - q^6*Ring.inverse (1
+      + q ^ 2)^3 - 3*q^5*Ring.inverse q*Ring.inverse (1
+      + q ^ 2)^3 - 3*q^4*Ring.inverse q^2*Ring.inverse (1 + q ^ 2)^3 + q^2*Ring.inverse q^2
+      + q*Ring.inverse q + 1) * e + (q^3*Ring.inverse q^3*(q^4*Ring.inverse (1 + q ^ 2)^2
+      + 2*q^2*Ring.inverse (1 + q ^ 2)^2 + q^2*Ring.inverse (1 + q ^ 2) + Ring.inverse (1
+      + q ^ 2)^2 + Ring.inverse (1 + q ^ 2) + 1)) * e2
 
-theorem bernoulli_proton_weight (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    rhoD q ^ 2 * (1 - rhoD q) = q / qd2 q ^ 3 := by
-  have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  unfold rhoD qd2
-  rw [Ring.inverse_eq_inv']
-  field_simp
-  ring
+private theorem bernoulli_neutron_weight_aux (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    rhoD q * (1 - rhoD q) ^ 2 = Ring.inverse q * (q ^ 3 * Ring.inverse (1 + q ^ 2) ^ 3) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ (add_comm (q ^ 2) 1 ▸ hq2)
+  unfold rhoD
+  · linear_combination (-q^2*Ring.inverse (1 + q ^ 2)*(q^2*Ring.inverse (1 + q ^ 2) - 1)^2) * e
+      + (q^3*Ring.inverse q*Ring.inverse (1 + q ^ 2)*(q^2*Ring.inverse (1
+      + q ^ 2) - Ring.inverse (1 + q ^ 2) - 1)) * e2
+
+theorem bernoulli_neutron_weight (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    rhoD q * (1 - rhoD q) ^ 2 = Ring.inverse q * Ring.inverse (qd2 q ^ 3) := by
+  rw [inv_qd2_cube q hq hq2, bernoulli_neutron_weight_aux q hq hq2]
+
+private theorem bernoulli_proton_weight_aux (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    rhoD q ^ 2 * (1 - rhoD q) = q * (q ^ 3 * Ring.inverse (1 + q ^ 2) ^ 3) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ (add_comm (q ^ 2) 1 ▸ hq2)
+  unfold rhoD
+  · linear_combination (-q^4*Ring.inverse (1 + q ^ 2)^2) * e2
+
+theorem bernoulli_proton_weight (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    rhoD q ^ 2 * (1 - rhoD q) = q * Ring.inverse (qd2 q ^ 3) := by
+  rw [inv_qd2_cube q hq hq2, bernoulli_proton_weight_aux q hq hq2]
 
 /-- The flavour functional is the `2T₃`-weighted Bernoulli(`ρ_D`) return amplitude. -/
-theorem epsN_sub_epsP_eq_bernoulli (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+theorem epsN_sub_epsP_eq_bernoulli (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
     (Mn Mp : Matrix (Fin 3) (Fin 3) R) :
     epsN q Mn - epsP q Mp =
       rhoD q * (1 - rhoD q) ^ 2 * trace Mn - rhoD q ^ 2 * (1 - rhoD q) * trace Mp := by
   rw [bernoulli_neutron_weight q hq hq2, bernoulli_proton_weight q hq hq2]
   unfold epsN epsP
-  simp only [Ring.inverse_eq_inv']
   ring
 
-theorem epsFlavourV3_eq_bernoulli (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem epsFlavourV3_eq_bernoulli (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     epsFlavourV3 q =
       rhoD q * (1 - rhoD q) ^ 2 * trace (QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3B q)
         - rhoD q ^ 2 * (1 - rhoD q) *
@@ -114,27 +144,37 @@ On three sites `Δ³[E,F] = (K^{⊗3} − K^{−⊗3})/(q − q⁻¹)` acts on t
 full-space functional `Tr(K^{⊗3}Δ³[E,F]·M)/[2]³` is `fullEF`. -/
 
 /-- Balanced q-integer `[m]_q = (q^m − q^{−m})/(q − q⁻¹)`, as a polynomial for `m = 1, 3`. -/
-def qint3 (q : R) : R := q ^ 2 + 1 + q⁻¹ ^ 2
+noncomputable def qint3 (q : R) : R := q ^ 2 + 1 + Ring.inverse q ^ 2
 
 /-- `Σ_N μ_{ρ_D}(N)[2N−3]_q t_N`, with `μ_{ρ_D}(N) = q^{2N−3}/[2]³` (sector weights). -/
 noncomputable def fullEF (q t₀ t₁ t₂ t₃ : R) : R :=
-  (q⁻¹ ^ 3 * (-qint3 q) * t₀ + q⁻¹ * (-1) * t₁ + q * 1 * t₂ + q ^ 3 * qint3 q * t₃) / qd2 q ^ 3
+  (Ring.inverse q ^ 3 * (-qint3 q) * t₀ + Ring.inverse q * (-1) * t₁ + q * 1 * t₂ +
+    q ^ 3 * qint3 q * t₃) * Ring.inverse (qd2 q ^ 3)
 
 /-- On the nucleon sectors (`2T₃ = ±1`) the symmetry `[E,F]` is the isospin sign, so the full
 `U_q` functional is `−ε` plus an extreme-weight (`|T₃| = 3/2`) term carried by `χ_(3)` alone. -/
 theorem fullEF_eq_neg_eps_add_extreme (q t₀ t₁ t₂ : R) :
     fullEF q t₀ t₁ t₂ t₀ =
-      -((q⁻¹ * t₁ - q * t₂) / qd2 q ^ 3) + (q ^ 3 - q⁻¹ ^ 3) * qint3 q * t₀ / qd2 q ^ 3 := by
+      -((Ring.inverse q * t₁ - q * t₂) * Ring.inverse (qd2 q ^ 3)) +
+        (q ^ 3 - Ring.inverse q ^ 3) * qint3 q * t₀ * Ring.inverse (qd2 q ^ 3) := by
   unfold fullEF
   ring
 
 /-- `qint3` is `[3]_q`. -/
-theorem qint3_eq (q : R) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) :
-    qint3 q = (q ^ 3 - q⁻¹ ^ 3) / (q - q⁻¹) := by
-  rw [eq_div_iff hq1]
+theorem qint3_eq (q : R) (hq : IsUnit q) (hq1 : IsUnit (q - Ring.inverse q)) :
+    qint3 q = (q ^ 3 - Ring.inverse q ^ 3) * Ring.inverse (q - Ring.inverse q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e1 := Ring.mul_inverse_cancel _ hq1
   unfold qint3
-  field_simp
-  ring
+  · linear_combination (q^5*Ring.inverse q^2*Ring.inverse (q - Ring.inverse q)
+      - q^4*Ring.inverse q^3*Ring.inverse (q - Ring.inverse q) - q^4*Ring.inverse q^2
+      + q^4*Ring.inverse q*Ring.inverse (q - Ring.inverse q)
+      + q^3*Ring.inverse q^4*Ring.inverse (q - Ring.inverse q) - q^3*Ring.inverse q
+      + q^3*Ring.inverse (q - Ring.inverse q) - q^2*Ring.inverse q^5*Ring.inverse (q
+      - Ring.inverse q) - q^2*Ring.inverse q^4 - q^2*Ring.inverse q^2 - q^2
+      - q*Ring.inverse q^4*Ring.inverse (q - Ring.inverse q) - q*Ring.inverse q^3
+      - q*Ring.inverse q - Ring.inverse q^3*Ring.inverse (q - Ring.inverse q) - Ring.inverse q^2
+      - 1) * e + (-q^3*Ring.inverse q^3*(q^2 + Ring.inverse q^2 + 1)) * e1
 
 
 /-! ### Round 3: the p-p crossing transfer matrix as a Markov chain
@@ -143,33 +183,80 @@ theorem qint3_eq (q : R) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) :
 vector is `(q, 1)` with eigenvalue `q`; the Doob transform `P = D⁻¹ T D / q`, `D = diag(q, 1)`,
 has entries `P₁₁ = 1 − q⁻²`, `P₁₂ = q⁻²`, `P₂₁ = 1`, `P₂₂ = 0`. -/
 
-theorem tpp_perron (q : R) (hq : q ≠ 0) :
-    (q - q⁻¹) * q + 1 * 1 = q * q ∧ 1 * q + 0 * 1 = q * 1 := by
+theorem tpp_perron (q : R) (hq : IsUnit q) :
+    (q - Ring.inverse q) * q + 1 * 1 = q * q ∧ 1 * q + 0 * 1 = q * 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   refine ⟨?_, by ring⟩
-  field_simp
-  ring
+  linear_combination (-1 : R) * e
+
+private theorem tpp_doob_stationary_two (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    rhoD q * (1 - Ring.inverse q ^ 2) + (1 - rhoD q) * 1 = rhoD q := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ (add_comm (q ^ 2) 1 ▸ hq2)
+  unfold rhoD
+  · linear_combination ((q*Ring.inverse q + 1)*(q^2*Ring.inverse (1 + q ^ 2) - 1)) * e
+      + (-q^2*Ring.inverse q^2) * e2
+
+private theorem tpp_doob_stationary_three (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    rhoD q * Ring.inverse q ^ 2 + (1 - rhoD q) * 0 = 1 - rhoD q := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ (add_comm (q ^ 2) 1 ▸ hq2)
+  unfold rhoD
+  · linear_combination (-(q*Ring.inverse q + 1)*(q^2*Ring.inverse (1 + q ^ 2) - 1)) * e
+      + (q^2*Ring.inverse q^2) * e2
 
 /-- The Doob-transformed p-p chain is stochastic and its stationary law is Bernoulli(`ρ_D`):
 `π P = π` for `π = (ρ_D, 1 − ρ_D)`. -/
-theorem tpp_doob_stationary (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    (1 - q⁻¹ ^ 2) + q⁻¹ ^ 2 = 1 ∧
-    rhoD q * (1 - q⁻¹ ^ 2) + (1 - rhoD q) * 1 = rhoD q ∧
-    rhoD q * q⁻¹ ^ 2 + (1 - rhoD q) * 0 = 1 - rhoD q := by
-  have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  refine ⟨by ring, ?_, ?_⟩ <;> · unfold rhoD; field_simp; ring
+theorem tpp_doob_stationary (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    (1 - Ring.inverse q ^ 2) + Ring.inverse q ^ 2 = 1 ∧
+    rhoD q * (1 - Ring.inverse q ^ 2) + (1 - rhoD q) * 1 = rhoD q ∧
+    rhoD q * Ring.inverse q ^ 2 + (1 - rhoD q) * 0 = 1 - rhoD q :=
+  ⟨by ring, tpp_doob_stationary_two q hq hq2, tpp_doob_stationary_three q hq hq2⟩
 
 /-- ASEP per-bond stationary current at density `ρ`, right rate `1`, left rate `q⁻²`. -/
-def perBondCurrent (q : R) : R := rhoD q * (1 - rhoD q) * (1 - q⁻¹ ^ 2)
+noncomputable def perBondCurrent (q : R) : R :=
+  rhoD q * (1 - rhoD q) * (1 - Ring.inverse q ^ 2)
 
-theorem perBondCurrent_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    perBondCurrent q = (q ^ 2 - 1) / (q ^ 2 + 1) ^ 2 := by
-  have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
+theorem perBondCurrent_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    perBondCurrent q = (q ^ 2 - 1) * Ring.inverse ((q ^ 2 + 1) ^ 2) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ (add_comm (q ^ 2) 1 ▸ hq2)
+  have e3 := Ring.mul_inverse_cancel _ hq2
   unfold perBondCurrent rhoD
-  field_simp
-  ring
+  rw [← Ring.inverse_pow]
+  · linear_combination (-(q*Ring.inverse q + 1)*(q^6*Ring.inverse q^2*Ring.inverse (1
+      + q ^ 2)^2*Ring.inverse (q ^ 2 + 1)^2 + 2*q^4*Ring.inverse q^2*Ring.inverse (1
+      + q ^ 2)^2*Ring.inverse (q ^ 2 + 1)^2 + q^4*Ring.inverse q^2*Ring.inverse (1
+      + q ^ 2)^2 - q^4*Ring.inverse (1 + q ^ 2)^2 + q^2*Ring.inverse q^2*Ring.inverse (1
+      + q ^ 2)^2*Ring.inverse (q ^ 2 + 1)^2 - q^2*Ring.inverse q^2*Ring.inverse (1 + q ^ 2)
+      + q^2*Ring.inverse (1 + q ^ 2) - q^2*Ring.inverse (q ^ 2 + 1)^2 + Ring.inverse (q ^ 2
+      + 1)^2)) * e + (q^2*Ring.inverse q^2*(q^10*Ring.inverse q^2*Ring.inverse (1
+      + q ^ 2)^3*Ring.inverse (q ^ 2 + 1)^2 - q^10*Ring.inverse (1 + q ^ 2)^3*Ring.inverse (q ^ 2
+      + 1)^2 + 3*q^8*Ring.inverse q^2*Ring.inverse (1 + q ^ 2)^3*Ring.inverse (q ^ 2
+      + 1)^2 - 3*q^8*Ring.inverse (1 + q ^ 2)^3*Ring.inverse (q ^ 2 + 1)^2
+      + 3*q^6*Ring.inverse q^2*Ring.inverse (1 + q ^ 2)^3*Ring.inverse (q ^ 2
+      + 1)^2 - q^6*Ring.inverse q^2*Ring.inverse (1
+      + q ^ 2)^3 - q^6*Ring.inverse q^2*Ring.inverse (1 + q ^ 2)^2*Ring.inverse (q ^ 2
+      + 1)^2 - 3*q^6*Ring.inverse (1 + q ^ 2)^3*Ring.inverse (q ^ 2 + 1)^2 + q^6*Ring.inverse (1
+      + q ^ 2)^3 + q^6*Ring.inverse (1 + q ^ 2)^2*Ring.inverse (q ^ 2 + 1)^2
+      + q^4*Ring.inverse q^2*Ring.inverse (1 + q ^ 2)^3*Ring.inverse (q ^ 2
+      + 1)^2 - q^4*Ring.inverse q^2*Ring.inverse (1
+      + q ^ 2)^3 - 2*q^4*Ring.inverse q^2*Ring.inverse (1 + q ^ 2)^2*Ring.inverse (q ^ 2
+      + 1)^2 - q^4*Ring.inverse (1 + q ^ 2)^3*Ring.inverse (q ^ 2 + 1)^2 + q^4*Ring.inverse (1
+      + q ^ 2)^3 + 2*q^4*Ring.inverse (1 + q ^ 2)^2*Ring.inverse (q ^ 2 + 1)^2
+      + q^4*Ring.inverse (1 + q ^ 2)*Ring.inverse (q ^ 2
+      + 1)^2 - q^2*Ring.inverse q^2*Ring.inverse (1 + q ^ 2)^2*Ring.inverse (q ^ 2 + 1)^2
+      + q^2*Ring.inverse q^2*Ring.inverse (1 + q ^ 2)^2 + q^2*Ring.inverse q^2*Ring.inverse (1
+      + q ^ 2) + q^2*Ring.inverse (1 + q ^ 2)^2*Ring.inverse (q ^ 2 + 1)^2 - q^2*Ring.inverse (1
+      + q ^ 2)^2 - q^2*Ring.inverse (1 + q ^ 2) + q^2*Ring.inverse (q ^ 2
+      + 1)^2 - Ring.inverse (1 + q ^ 2)*Ring.inverse (q ^ 2 + 1)^2 - Ring.inverse (q ^ 2
+      + 1)^2)) * e2 + (-q^4*Ring.inverse q^2*Ring.inverse (1 + q ^ 2)^3*(q^2
+      + 1)^2*(Ring.inverse q - 1)*(Ring.inverse q + 1)*(q^2*Ring.inverse (1
+      + q ^ 2) - 1)*(q^2*Ring.inverse (q ^ 2 + 1) + Ring.inverse (q ^ 2 + 1) + 1)) * e3
 
 /-- Closed form of the stationary displacement current of `σ₀σ₁σ₀` (sympy, probe check E1). -/
-def fluxElectron (q : R) : R := (q ^ 2 - 1) * (3 * q ^ 2 + 1) / (q ^ 2 * (q ^ 2 + 1) ^ 2)
+noncomputable def fluxElectron (q : R) : R :=
+  (q ^ 2 - 1) * (3 * q ^ 2 + 1) * Ring.inverse (q ^ 2 * (q ^ 2 + 1) ^ 2)
 
 end Generic
 
@@ -199,6 +286,7 @@ theorem fluxElectron_not_multiple :
   have h2 := hk 2 (by norm_num)
   have h3 := hk 3 (by norm_num)
   unfold fluxElectron at h2 h3
+  simp only [Ring.inverse_eq_inv'] at h2 h3
   norm_num at h2 h3
   linarith
 
@@ -208,69 +296,85 @@ Categorical reading (`rem:stationary-measure-is-pivotal-trace`). On `V^{⊗n}`, 
 two-dimensional object with basis hole/particle, the pivotal element `K` acts diagonally by
 `q⁻¹` on a hole and `q` on a particle, and `qdim V = [2] = q + q⁻¹`. The normalised pivotal
 trace `Tr(K^{⊗n} · M)/[2]^n` of any operator `M` is the expected diagonal entry of `M` under the
-Bernoulli(`ρ_D`) product measure. Generic `[Field R]`, every `n`. -/
+Bernoulli(`ρ_D`) product measure. Generic `[CommRing R]`, every `n`. -/
 
 section Pivotal
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Pivotal weight of one site: `q⁻¹` on a hole (`false`), `q` on a particle (`true`). -/
-def kWeight (q : R) : Bool → R
-  | false => q⁻¹
+noncomputable def kWeight (q : R) : Bool → R
+  | false => Ring.inverse q
   | true => q
 
 /-- Bernoulli(`ρ_D`) law of one site. -/
-def siteLaw (q : R) : Bool → R
+noncomputable def siteLaw (q : R) : Bool → R
   | false => 1 - rhoD q
   | true => rhoD q
 
+private theorem inv_qd2 (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    Ring.inverse (qd2 q) = q * Ring.inverse (1 + q ^ 2) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ (add_comm (q ^ 2) 1 ▸ hq2)
+  unfold qd2
+  apply inverse_eq_of_mul_eq_one
+  · linear_combination (-q^2*Ring.inverse (1 + q ^ 2) + 1) * e + (q*Ring.inverse q) * e2
+
+private theorem siteLaw_eq_aux (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (b : Bool) :
+    siteLaw q b = kWeight q b * (q * Ring.inverse (1 + q ^ 2)) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ (add_comm (q ^ 2) 1 ▸ hq2)
+  cases b <;> simp only [siteLaw, kWeight, rhoD]
+  · linear_combination (q^2*Ring.inverse (1 + q ^ 2) - 1) * e + (-q*Ring.inverse q) * e2
+  · ring
+
 /-- One site: the Bernoulli(`ρ_D`) law is the pivotal weight divided by `qdim V = [2]`. -/
-theorem siteLaw_eq_kWeight_div (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (b : Bool) :
-    siteLaw q b = kWeight q b / qd2 q := by
-  have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  cases b <;> simp only [siteLaw, kWeight, rhoD, qd2, Ring.inverse_eq_inv'] <;> field_simp <;> ring
+theorem siteLaw_eq_kWeight_div (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (b : Bool) :
+    siteLaw q b = kWeight q b * Ring.inverse (qd2 q) := by
+  rw [inv_qd2 q hq hq2, siteLaw_eq_aux q hq hq2 b]
 
 /-- `n` sites: the product measure of a configuration is its `K^{⊗n}` weight over `[2]^n`. -/
-theorem configLaw_eq_pivotal (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) {n : ℕ}
+theorem configLaw_eq_pivotal (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) {n : ℕ}
     (c : Fin n → Bool) :
-    ∏ i, siteLaw q (c i) = (∏ i, kWeight q (c i)) / qd2 q ^ n := by
-  have hpow : qd2 q ^ n = ∏ _i : Fin n, qd2 q := by
-    rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-  rw [hpow, ← Finset.prod_div_distrib]
+    ∏ i, siteLaw q (c i) = (∏ i, kWeight q (c i)) * Ring.inverse (qd2 q ^ n) := by
+  have hpow : Ring.inverse (qd2 q ^ n) = ∏ _i : Fin n, Ring.inverse (qd2 q) := by
+    rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, Ring.inverse_pow]
+  rw [hpow, ← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl (fun i _ => siteLaw_eq_kWeight_div q hq hq2 (c i))
 
 /-- The pivotal trace of the identity on `V^{⊗n}` is `qdim(V)^n = [2]^n`. -/
 theorem pivotalTrace_one (q : R) (n : ℕ) :
     ∑ c : Fin n → Bool, ∏ i, kWeight q (c i) = qd2 q ^ n := by
   rw [← Fintype.prod_sum (fun (_ : Fin n) (b : Bool) => kWeight q b)]
-  simp [kWeight, qd2]
+  simp [kWeight, qd2, add_comm]
 
 /-- The pivotal trace `Tr(K^{⊗n} · M)` on `V^{⊗n}` (`K^{⊗n}` is diagonal). -/
-def pivotalTrace (q : R) {n : ℕ} (M : Matrix (Fin n → Bool) (Fin n → Bool) R) : R :=
+noncomputable def pivotalTrace (q : R) {n : ℕ} (M : Matrix (Fin n → Bool) (Fin n → Bool) R) : R :=
   ∑ c, (∏ i, kWeight q (c i)) * M c c
 
 /-- **Stationary measure = normalised pivotal trace.** For every operator `M` on `V^{⊗n}`,
 `Tr(K^{⊗n} M)/[2]^n` is the Bernoulli(`ρ_D`) expectation of the diagonal entry of `M`. -/
-theorem pivotalTrace_div_eq_expectation (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) {n : ℕ}
-    (M : Matrix (Fin n → Bool) (Fin n → Bool) R) :
-    pivotalTrace q M / qd2 q ^ n = ∑ c, (∏ i, siteLaw q (c i)) * M c c := by
+theorem pivotalTrace_div_eq_expectation (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    {n : ℕ} (M : Matrix (Fin n → Bool) (Fin n → Bool) R) :
+    pivotalTrace q M * Ring.inverse (qd2 q ^ n) = ∑ c, (∏ i, siteLaw q (c i)) * M c c := by
   unfold pivotalTrace
-  rw [div_eq_mul_inv, Finset.sum_mul]
+  rw [Finset.sum_mul]
   refine Finset.sum_congr rfl (fun c _ => ?_)
   rw [configLaw_eq_pivotal q hq hq2 c]
   ring
 
 /-- The measure is a probability measure: total mass `1`. -/
-theorem configLaw_total (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (hd : qd2 q ≠ 0) (n : ℕ) :
+theorem configLaw_total (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (hd : IsUnit (qd2 q))
+    (n : ℕ) :
     ∑ c : Fin n → Bool, ∏ i, siteLaw q (c i) = 1 := by
-  simp_rw [configLaw_eq_pivotal q hq hq2, div_eq_mul_inv]
+  simp_rw [configLaw_eq_pivotal q hq hq2]
   rw [← Finset.sum_mul, pivotalTrace_one]
-  exact mul_inv_cancel₀ (pow_ne_zero n hd)
+  exact Ring.mul_inverse_cancel _ (hd.pow n)
 
 /-- The case asked for: `V^{⊗3}`. -/
-theorem pivotalTrace_div_eq_expectation_three (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+theorem pivotalTrace_div_eq_expectation_three (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
     (M : Matrix (Fin 3 → Bool) (Fin 3 → Bool) R) :
-    pivotalTrace q M / qd2 q ^ 3 = ∑ c, (∏ i, siteLaw q (c i)) * M c c :=
+    pivotalTrace q M * Ring.inverse (qd2 q ^ 3) = ∑ c, (∏ i, siteLaw q (c i)) * M c c :=
   pivotalTrace_div_eq_expectation q hq hq2 M
 
 end Pivotal

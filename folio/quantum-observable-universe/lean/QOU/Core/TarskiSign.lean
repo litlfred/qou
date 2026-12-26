@@ -77,7 +77,7 @@ open Finset QOU.AppendixSurreals
 
 section Certificates
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The Bernstein-basis polynomial on `[a, b]` of degree `n` with coefficients
 `c`: `∑_{i ≤ n} cᵢ (x - a)^i (b - x)^(n-i)`. Binomial factors are absorbed
@@ -322,7 +322,7 @@ theorem follow_halves (α : K) (n : ℕ) (hb : Bisecting (follow α n)) (k : ℕ
     refine ⟨hb', ?_⟩
     change (follow α (n + k + 1)).hi - (follow α (n + k + 1)).lo = _
     simp only [follow]
-    rw [hw, ih.2, pow_succ]; field_simp
+    rw [hw, ih.2, pow_succ, div_div]
 
 open QOU.Core.LawvereCut in
 /-- The cut of `α` by all of its Gonshor windows. Its `ev` (interval

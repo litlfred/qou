@@ -1,0 +1,47 @@
+{
+ "V1_signed_N6": {
+  "sign_changes": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "F_min": "-71.462392"
+ },
+ "V1_signed_N9": {
+  "sign_changes": [
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "F_min": "-68.462392"
+ },
+ "V1_signed_N12": {
+  "sign_changes": [
+   31,
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "F_min": "-65.462392"
+ },
+ "V3_steinberg_N6": {
+  "sign_changes": [],
+  "F_min": "4.31559453"
+ },
+ "V3_steinberg_N9": {
+  "sign_changes": [],
+  "F_min": "6.15365864"
+ },
+ "V3_steinberg_N12": {
+  "sign_changes": [],
+  "F_min": "7.99172275"
+ }
+}

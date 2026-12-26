@@ -6,7 +6,7 @@ $$
   \frac{1}{\alpha} \;=\; T + \alpha H \bigl(1 - h^2 \alpha\bigr),
 $$
 
-where the constant term $T = q\,[9]_q[10]_q + 2/(3\pi)$ is the tree inverse coupling of the [electromagnetic coupling projection](#prop:em-coupling-projection) plus the [photon zero-mode shift](#prop:photon-ir-zero-mode-bring) of Bring's surface, and $H\,(1 - h^2\alpha)$ with $H = [2]_q/(8\pi)$ is the self-energy normalization. That this normalization is exact at order $\alpha^2$, as the archimedean image of a class in $B_3(\mathbb{C})$, is an open hypothesis; the theorem assumes it and does not derive it.
+where the constant term $T = q\,[9]_q[10]_q + 2/(3\pi)$ is the tree inverse coupling of the [electromagnetic coupling projection](#prop:em-coupling-projection) plus the [photon zero-mode shift](#conj:photon-ir-zero-mode-bring) of Bring's surface, and $H\,(1 - h^2\alpha)$ with $H = [2]_q/(8\pi)$ is the self-energy normalization. That this normalization is exact at order $\alpha^2$, as the archimedean image of a class in $B_3(\mathbb{C})$, is an open hypothesis; the theorem assumes it and does not derive it.
 
 Because $\alpha > 0$, multiplying both sides by $\alpha$ is reversible. It gives $1 = T\alpha + H\alpha^2 - h^2 H \alpha^3$, and moving every term to one side,
 

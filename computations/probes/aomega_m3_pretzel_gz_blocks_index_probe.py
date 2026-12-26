@@ -38,6 +38,13 @@ Exact: bivariate truncated series in (eps, Q = q^{1/2}) over Fraction.  No q0, n
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -268,7 +275,24 @@ def numerics(H_series):
         return pref * s
 
     def E2n(q):
-        return 1 - 24 * mp.nsum(lambda n: n * q**n / (1 - q**n), [1, mp.inf])
+        # Eisenstein E_2(q) = 1 - 24 sum_{n>=1} n q^n / (1 - q^n) for |q| < 1.
+        # Proved remainder bound past N: |tail| <= 24 / (1 - |q|) * sum_{n>N} n |q|^n
+        #   = 24 |q|^{N+1} ((N + 1)(1 - |q|) + |q|) / (1 - |q|)^3 < tol.
+        aq = abs(q)
+        tol_e2 = mp.mpf(10) ** (-(mp.mp.dps + 5))
+        denom3 = (1 - aq) ** 3
+        total = mp.mpf(0)
+        qn = q
+        aqn = aq
+        n = 1
+        while True:
+            total += n * qn / (1 - qn)
+            n += 1
+            qn *= q
+            aqn *= aq
+            if 24 * aqn * (n * (1 - aq) + aq) / denom3 < tol_e2:
+                break
+        return 1 - 24 * total
 
     def Hnum(q, sq):
         """all twelve at nome q with sq = q^{1/2} chosen (the defining root)."""
@@ -372,9 +396,9 @@ def main():
                 d[e] = d.get(e, 0) + coef * c
         return {e: c for e, c in d.items() if c != 0}
 
-    quad = addq((Fraction(1, 2), mulq(Hq["0+"], Hq["2-"])), (-1, mulq(Hq["1+"], Hq["1-"])), (Fraction(1, 2), mulq(Hq["2+"], Hq["0-"])),
-                (-1, mulq(Hq["3+"], Hq["3-"])), (1, mulq(Hq["4+"], Hq["4-"])), (-1, mulq(Hq["5+"], Hq["5-"])))
-    quad_low = {str(e): str(c) for e, c in quad.items() if e <= Fraction(QMAX, 2) - 2}
+    quad_comb = addq((Fraction(1, 2), mulq(Hq["0+"], Hq["2-"])), (-1, mulq(Hq["1+"], Hq["1-"])), (Fraction(1, 2), mulq(Hq["2+"], Hq["0-"])),
+                     (-1, mulq(Hq["3+"], Hq["3-"])), (1, mulq(Hq["4+"], Hq["4-"])), (-1, mulq(Hq["5+"], Hq["5-"])))
+    quad_low = {str(e): str(c) for e, c in quad_comb.items() if e <= Fraction(QMAX, 2) - 2}
     check("G2-the quadratic relation 1/2 H0+H2- - H1+H1- + 1/2 H2+H0- - H3+H3- + H4+H4- - H5+H5- = 0 to q^6", not quad_low, residual=quad_low)
 
     ind = mulq(Hq["1+"], Hq["1-"])
@@ -439,9 +463,7 @@ def main():
          "verdict": verdict, "assertions": assertions}
     _WB.stamp_staleness_metadata(w, script_path=__file__, engine=None, q0_anchor=False)
     out = os.path.join(HERE, "aomega-m3-pretzel-gz-blocks-index.witness.json")
-    with open(out, "w") as fh:
-        json.dump(w, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
+    atomic_write_json(out, w, indent=2, ensure_ascii=False)
     nfail = sum(1 for a in assertions if not a["passed"])
     print(f"\n witness: {out}\n assertions: {len(assertions) - nfail}/{len(assertions)} passed  [{time.time()-t0:.0f}s]")
     return 1 if nfail else 0

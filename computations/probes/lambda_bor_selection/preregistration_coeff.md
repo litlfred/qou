@@ -1,0 +1,4 @@
+# Preregistration 2 (written before coeff.py runs): unit coefficient on Lambda_Bor
+Literature (read 2026-12-12): audits 2026-06-16-he4-magic-8G (8G = Vol(Borromean) exact, but coefficient/assembly "modelled"), 2026-04-29 G-7 (alpha=8G m_e once "calibrated by deuterium", derivation open), 2026-08-29 owner ruling A (deuteron binding is NOT a hyperbolic-volume term), 2026-12-05 (nucleon word gamma-gamma derived, Vol 8G).
+Test: Lambda = c * 8G m_e. Candidate c fixed now: 1, 1-hbar^2, 1/(1-hbar^2), q, 1/q, hbar_q, 1/hbar_q^2, 1/2, 2, [2]_q/2, 1/[2]_q. Hit if dk/dk_need within 0.5 % at proton q0 (same bar as before). Null: a random c in [0.1,10] log-uniform hits with prob 0.434 %; expected 0.05 of 11.
+Also check the order-of-vanishing claim: dk = O(h^5), route-3 audit (2026-11-29) required a lift vanishing through h^4.

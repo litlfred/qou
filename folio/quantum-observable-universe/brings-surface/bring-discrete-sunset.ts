@@ -3,11 +3,16 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-discrete-sunset",
   title: "The exact discrete sunset on the Bring map graph",
-  lean: { ref: "qou:QOU.Brings.DiscreteSunset.discrete_sunset" },
+  lean: { ref: "qou:QOU.Brings.DiscreteSunset.discrete_sunset_statement" },
   uses: ["prop:bring-spectral-sunset-selection", "prop:bring-reflection-parity"],
   tags: ["brings-surface", "harmonics", "representation-theory", "two-loop", "selection-rule", "graph-laplacian"],
   proofs: ["prf:bring-discrete-sunset"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain: every item is now in Lean. `QOU/BringsSurface/BringDiscreteSunsetOperators.lean` adds the one missing piece, the non-vanishing of the other allowed triples (`allowed_nonzero_except`; 26 unordered allowed triples, `allowed_unordered_count`), and the bundle `discrete_sunset_statement`, which lean.ref now names; (v) and (vi) come from `BringFosterSunsetOperator.lean`. The commutant-dimension sentence of (v) is an explanation and moved to the proof, which now also explains (iii), (v) and (vi).",
+    },
     {
       kind: "status",
       date: "2026-11-29",

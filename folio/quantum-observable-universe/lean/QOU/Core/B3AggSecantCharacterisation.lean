@@ -21,7 +21,7 @@ Write `s x = Φ x / x` for the slope of the secant from the origin. Then for
 
     b3Agg Φ g = 3 g · (s (3g) − s g)
 
-exactly, by `field_simp`. So for `g > 0` the **sign of `b₃` is precisely the sign
+exactly, by cancelling `g` and `3g`. So for `g > 0` the **sign of `b₃` is precisely the sign
 of the secant gap** — `b₃ ≥ 0` iff the origin-secant slope does not fall between
 `g` and `3g`. That is an `iff`, not an implication, and it mentions only two
 points.
@@ -73,7 +73,9 @@ noncomputable def originSecant (Φ : ℝ → ℝ) (x : ℝ) : ℝ := Φ x / x
 theorem b3Agg_eq_secant_gap (Φ : ℝ → ℝ) {g : ℝ} (hg : g ≠ 0) :
     b3Agg Φ g = 3 * g * (originSecant Φ (3 * g) - originSecant Φ g) := by
   unfold b3Agg originSecant
-  field_simp
+  have e1 := mul_inv_cancel₀ hg
+  have e3 := mul_inv_cancel₀ (mul_ne_zero (three_ne_zero (α := ℝ)) hg)
+  linear_combination -Φ (3 * g) * e3 + 3 * Φ g * e1
 
 /-- **The characterisation, non-strict.** For `g > 0`, `b₃ ≥ 0` exactly when the
 origin-secant slope does not fall from `g` to `3g`. An `iff` — this replaces the

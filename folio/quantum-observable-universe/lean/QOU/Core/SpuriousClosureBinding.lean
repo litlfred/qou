@@ -56,6 +56,7 @@ import HeckeTemperleyLieb.MarkovTraceMultiplicative
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Tactic
+import QOU.Core.ClosureNormalisationDefectAlgebra
 
 /-!
 # SpuriousClosureBinding
@@ -64,6 +65,16 @@ import Mathlib.Tactic
 `skills/local/qou-lean-rules.md` §7e). Every declaration keeps its old name and namespace.
 -/
 namespace QOU.Mass.SpuriousClosureBinding
+
+open QOU.Mass.ClosureNormalisationDefect in
+/-- **The substrate loop value exceeds one.** For `q > 1`, `δ = q + q⁻¹ > 1` over any ordered
+commutative ring. `loopValue_ne_one` gives only `≠ 1`; the strict inequality is what pins the SIGN
+of the closure artefact. -/
+theorem loopValue_gt_one {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 1 < q) : 1 < loopValue q := by
+  have h := inverse_nonneg_of_pos (lt_trans one_pos hq)
+  unfold loopValue
+  linarith
 
 variable {ι : Type*}
 

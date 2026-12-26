@@ -24,7 +24,6 @@ export default theorem({
   cites: [
     "madelung1927",
     "bohm1952",
-    "reshetikhin-turaev1990",
   ],
   computation: {
     engine: "mpmath",
@@ -44,6 +43,7 @@ export default theorem({
     "kron-reduction",
     "quantum-pressure",
     "tellegen-gyrator",
+    "key-result",
   ],
   authorNotes: [
     {

@@ -104,6 +104,7 @@ from pathlib import Path as _Path
 
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import json  # noqa: E402
 
@@ -112,11 +113,10 @@ import mpmath as mp  # noqa: E402
 from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
-TOL = mp.mpf(10) ** -45
+with mp.workdps(max(50, mp.mp.dps)):
+    TOL = mp.mpf(10) ** -45
 
-ISO = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-       ("6Li", 3, 3), ("7Li", 3, 4)]
+ISO = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li")]
 
 
 def fmt(x, n=9):
@@ -124,6 +124,11 @@ def fmt(x, n=9):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps if hasattr(mp, 'mp') else mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     from codata_constants import M_E_MEV as _me
     q = Q_MP
     h = q - 1 / q

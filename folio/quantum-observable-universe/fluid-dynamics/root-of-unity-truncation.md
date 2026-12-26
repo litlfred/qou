@@ -7,7 +7,7 @@
 and
 [Regularity breakdown at $q = 1$ and a discretely self-similar blow-up scenario](#conj:regularity-breakdown).**
 
-Let $(\mathbf{C}, A, \tau)$ be a QOU with aether parameter $q$ not a root of unity ([QOU axiom](#def:aether-parameter)). As $q \to 1$ through the roots of unity $q = e^{i\pi/\kappa}$, the representation category truncates to a finite modular tensor category; any singular behaviour in the model can arise only in the $\kappa \to \infty$ accumulation. Within this conditional anti-parallel vortex-pair model with core aspect ratio $\kappa(t)$:
+Let $(\mathbf{C}, A, \tau)$ be a QOU with aether deformation parameter $q$ not a root of unity ([QOU axiom](#def:aether-parameter)). As $q \to 1$ through the roots of unity $q = e^{i\pi/\kappa}$, the representation category truncates to a finite modular tensor category; any singular behaviour in the model can arise only in the $\kappa \to \infty$ accumulation. Within this conditional anti-parallel vortex-pair model with core aspect ratio $\kappa(t)$:
 
 $$
   \boxed{
@@ -28,14 +28,15 @@ The truncation mechanism — driven by the vanishing of the $q$-integer $[\kappa
 1. **Generic $q > 1$ (QOU regime).**
  Contains infinitely many simple objects $V_j$, $j = 0, 1/2, 1, \ldots$, with quantum dimensions $[2j+1]_q > 0$ and $q$-Laplacian tower values $[k]_q^2 \sim q^{2k}$ growing exponentially. Conditional [global regularity](#conj:q-ns-wellposedness) models smooth evolution in this regime.
 2. **Root of unity $q = e^{i\pi/\kappa}$, bounded $\kappa \in \mathbb{Z}_{\geq 2}$.**
- Contains **finitely many** simple objects, $j = 0, 1/2, \ldots, (\kappa-2)/2$, since $[2j+1]_q = 0$ at $j = (\kappa-1)/2$. The Verlinde formula governs fusion:
+ Contains **finitely many** simple objects, $j = 0, 1/2, \ldots, (\kappa-2)/2$, since $[2j+1]_q = 0$ at $j = (\kappa-1)/2$. They form a [modular category](#prop:observable-mtc-modular), in which the [Verlinde formula](#prop:observable-mtc-verlinde) gives the fusion multiplicities:
 
  $$
-     N_{ij}^k
-     = \int_0^1 \frac{S_{ik}S_{jk}}{S_{0k}}dk,
+     N_{ij}^m
+     = \frac{1}{D^2} \sum_l \frac{S_{li}S_{lj}S_{lm}}{S_{l0}},
+     \qquad D^2 = \sum_l S_{l0}^2 .
    $$
 
- where $S$ is the modular $S$-matrix, yielding a modular tensor category at level $\kappa$.
+ Here $S$ is the matrix of Hopf links, and the sums run over the simple objects.
 3. **$q = 1$ (:refterm[classical limit]{#classical-limit-functor}).**
  Contains infinitely many simple objects with $[k]_1 = k$ (polynomial scaling); both the root-of-unity truncation and the exponential $q > 1$ damping disappear.
 
@@ -43,7 +44,7 @@ The truncation mechanism — driven by the vanishing of the $q$-integer $[\kappa
 
 At a fixed root of unity $q = e^{i\pi/\kappa}$, a truncated $q$-NS Galerkin model retains at most $(\kappa-1)/2$ active vortex modes:
 
-- Within generic $q > 1$: modes above $[k]_q > \mathrm{Re}_q^{1/2}$ undergo exponential damping while remaining nonzero.
+- Within generic $q > 1$: modes above $[k]_q > \mathrm{Re}(N)^{1/2}$, for a flow spanning $N$ grains, undergo exponential damping while remaining nonzero.
 - At a root of unity: modes with $j > (\kappa-2)/2$ vanish in the quotient category, leaving a finite-dimensional ODE system that is globally smooth by Picard--Lindelöf.
 
 **The $q = 1$ accumulation.**
@@ -71,5 +72,3 @@ The conditional [vorticity lower bound](#conj:vorticity-lower-bound) requires un
 - If $\kappa(t) \sim \kappa^\beta$ with $0 < \beta < 1$: the ansatz predicts singular concentration only for $\beta < 1/2$.
 
 *Geometric scope of $\kappa(t)$.* The core aspect ratio $\kappa(t)$ measures the cross-sectional core shape only and cannot be identified with a Levi-form condition number $\lambda_{\max}/\lambda_{\min}$. On the three-dimensional flow domain the Levi datum of the vorticity plane field is the single scalar $\xi\cdot\mathrm{curl}\,\xi$ ([core Levi form](#prop:core-levi-form)), so there is no eigenvalue pair and no condition number, and any direct blow-up implication from non-degenerate Levi data is refuted by steady Beltrami solutions ([Levi degeneracy conjecture](#conj:levi-degeneracy)).
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic-to-archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-kirchhoff-tellegen-light-binding-signs",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:kirchhoff-tellegen-light-binding-signs",
+  "kind": "remark",
+  "title": "Conditional light-binding signs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
+    "papers/quantum-observable-universe/blocks/conj-kirchhoff-tellegen-port-reduction-hypothesis",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
+  "cites": [
+    "references/ame2020"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "dineutron",
+    "deuteron",
+    "triton",
+    "three-body-force"
+  ],
+  "text": "kirchhoff-tellegen-light-binding-signs.md",
+  "provenance": "authored"
+}

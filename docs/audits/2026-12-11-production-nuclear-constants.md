@@ -141,3 +141,48 @@ aref100	0.556158	1.12664	0.0057239	9.64972	597.005	18.452	1.02822	52/94
 aref200	0.556004	1.12639	0.0057187	9.6196	597.221	18.4048	0.994896	55/94
 c2	0.556064	1.1265	0.00572107	9.63095	597.146	18.4361	0.99057	54/94
 ```
+
+## 10. Can D_N = 11/500 be derived? (owner, 2026-12-11 14:24Z: "try derive fitted")
+
+Bean `qou-nk50`. Nothing is wired and no number changes. This section only checks the corpus and
+the literature (literature first). It runs no new probe.
+
+**Convention.** The producer's `twice_nilsson_centroid` reads, in units of ħω,
+e = N − 2C (l·s) − D (l(l+1) − N(N+3)/2). This is Nilsson's −κ(2 l·s) − κμ(l² − ⟨l²⟩_N) with
+**C = κ, D = κμ**. Production uses C = C_K(q₀) = 0.067107, so D_N = 11/500 means
+**μ = D/C = 0.3278**. The zero-false-positive chamber at C_K admits μ ∈ (0.3001, 0.3809).
+
+**Provenance.** 11/500 = 0.022 agrees to three decimals with the u_q(3) ⊃ so_q(3) deformation that
+Raychev, Roussev, Lo Iudice and Terziev fitted to the Nilsson MHO, τ = 0.021948 (J. Phys. G 24
+(1998) 1931, nucl-th/9709034; the value is recorded in
+`computations/probes/spin_orbit_from_twist/PREREGISTRATION.md`). It also sits near the MHO
+literature value κμ ≈ 0.024 (N ≥ 4). To first order in τ, that oscillator's orbit-orbit
+coefficient is D = τ (Test A, `docs/audits/2026-12-04-spin-orbit-strength-from-twist.md`). The
+shallow clone does not keep the commit that introduced 11/500, so this link is an inference from
+the numbers, not from a commit message. Read this way, N50 is a rounded literature fit: an
+empirical input, not a structural choice.
+
+**Earlier attempts in the corpus (all preregistered, all negative):**
+
+| route | gives | μ = D/C (production convention) | result |
+|---|---|---|---|
+| R-J: one ribbon twist on J = L + S (2026-12-04) | C = τ, D = τ | 1 | fails at every scale |
+| u_q(3) oscillator at q₀ + exact Dirac edge (2026-12-05, S2) | μ = 1 + τ + O(τ²) | 1.09 | 2/7 |
+| undeformed oscillator + Dirac edge, Reading R-D (2026-12-04 part 2) | D = τ², C = τ(1 + τ) | 0.0945 | 6/7 only at a second, non-corpus unit |
+| q-oscillator at q₀: D = τ = ln q₀ | D = 0.1043 | 1.55 at C_K | 4.35× the MHO D |
+
+**One more structural point, checked by deduction (no run).** In the Nilsson form, the
+pseudospin doublet (l, j = l + ½) and (l + 2, j = l + 3/2) of one N shell splits by
+E₂ − E₁ = κ(2l + 3)(1 − 2μ). Exact pseudospin symmetry is therefore **μ = ½**. Ginocchio
+(Phys. Rev. Lett. 78 (1997) 436) gives it a relativistic origin, V_S + V_V ≈ 0. At C_K this
+means D = C_K/2 = 0.03355, which is outside the chamber's upper end 0.02556. So exact pseudospin
+does not give D_N, and real nuclei sit below it (μ ≈ 0.33–0.42).
+
+**Status.** D_N stays a named choice, and on the reading above it is a literature fit. No
+structural route in the corpus lands in μ ∈ (0.300, 0.381). The open route the 2026-12-05
+audit names is a second source of l·s strength, separate from the oscillator deformation: a
+Clifford/Lichnerowicz action on the categorical Dirac operator. The q-Dirac Weitzenböck identity
+(d_q + δ)² = Laplacian + d_q² from the Dirac follow-ups (PR #13449, `prop:q-dirac-weitzenbock`)
+is the first corpus piece of it. Any μ that route yields must be fixed before it meets the
+chamber. Picking a point inside (0.300, 0.381), such as 1/3, would be selection against the
+target. None is proposed.

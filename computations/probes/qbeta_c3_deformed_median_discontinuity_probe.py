@@ -36,6 +36,7 @@ Run: python3 -u computations/probes/qbeta_c3_deformed_median_discontinuity_probe
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -50,14 +51,29 @@ from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
 
+
+def _parse_mpc_str(raw: str) -> mp.mpc:
+    inner = raw.strip().lstrip("(").rstrip(")").rstrip("j").strip()
+    for sep, sign in ((" + ", ""), (" - ", "-")):
+        idx = inner.find(sep, 1)
+        if idx != -1:
+            return mp.mpc(inner[:idx].strip(), sign + inner[idx + len(sep) :].strip())
+    raise ValueError(f"cannot parse mpc string: {raw!r}")
+
+
 # Committed deformed κ̃_n(u_substrate) at the proton meridian (conf digits re/im),
-# cited from computations/qbeta/qbeta-c3-borel-pade-deformed-meridian.witness.json
+# loaded directly from computations/qbeta/qbeta-c3-borel-pade-deformed-meridian.witness.json
 # (produced by docs/audits/scripts/qbeta_ohtsuki_deformed_kappa3_tall_ladder.py).
+_MERIDIAN_WITNESS = json.loads(
+    (
+        Path(__file__).resolve().parent.parent
+        / "qbeta"
+        / "qbeta-c3-borel-pade-deformed-meridian.witness.json"
+    ).read_text(encoding="utf-8")
+)
 KAPPA_TILDE = [
-    mp.mpc("0.58734338731121242885", "-0.019507249622872478038"),   # n=1
-    mp.mpc("0.91213672160598223175", "-0.060655923702509204149"),   # n=2
-    mp.mpc("3.9562908021323882106", "-0.39536049609981547201"),     # n=3
-    mp.mpc("24.780232535481186432", "-3.3103459615937492858"),      # n=4
+    _parse_mpc_str(str(_r["value"]))
+    for _r in _MERIDIAN_WITNESS["data"]["inputs"]["rungs"]
 ]
 IM_V_ONRAY_REF = mp.mpf("0.0585499951473")   # committed on-ray resummation
 
@@ -71,12 +87,22 @@ def main() -> int:
     c = [mp.mpc(0)] + b
     p, qq = mp.pade(c, 2, 2)
 
-    def B(xi):
-        return mp.polyval(p[::-1], xi) / mp.polyval(qq[::-1], xi)
+    # Exact partial-fraction decomposition of [2/2] Padé B(xi) = P(xi)/Q(xi):
+    #   B(xi) = C + r_1 / (xi - w_1) + r_2 / (xi - w_2)
+    # where w_1, w_2 are the exact roots of Q(xi) = qq[0] + qq[1]*xi + qq[2]*xi^2.
+    # For any ray xdir not passing through w_i, the exact infinite Laplace integral is:
+    #   int_0^inf e^{-s} B(xdir * s) ds = C + sum_i (r_i / xdir) * exp(-w_i / xdir) * E_1(-w_i / xdir).
+    _disc = mp.sqrt(qq[1] ** 2 - 4 * qq[2] * qq[0])
+    _w1 = (-qq[1] + _disc) / (2 * qq[2])
+    _w2 = (-qq[1] - _disc) / (2 * qq[2])
+    _c_inf = p[2] / qq[2]
+    _r1 = mp.polyval(p[::-1], _w1) / (qq[1] + 2 * qq[2] * _w1)
+    _r2 = mp.polyval(p[::-1], _w2) / (qq[1] + 2 * qq[2] * _w2)
 
     def laplace(xdir):
-        # ∫_0^∞ e^{-s} B(xdir · s) ds along the ray x = xdir
-        return mp.quad(lambda s: mp.e ** (-s) * B(xdir * s), [0, 5, 20, 60])
+        z1 = -_w1 / xdir
+        z2 = -_w2 / xdir
+        return _c_inf + (_r1 / xdir) * mp.exp(z1) * mp.e1(z1) + (_r2 / xdir) * mp.exp(z2) * mp.e1(z2)
 
     print("=" * 78)
     print(" Deformed median / lateral-Borel discontinuity — DIRECT test (try-1)")
@@ -102,14 +128,14 @@ def main() -> int:
     d1, d2, d3 = mp.mpf("0.30"), mp.mpf("0.15"), mp.mpf("0.075")
     D1, D2, D3 = disc_at(d1), disc_at(d2), disc_at(d3)
     # linear-scaling ratios (≈2 per halving ⇒ smooth, no jump)
-    r12 = float(D1 / D2) if D2 else 0.0
-    r23 = float(D2 / D3) if D3 else 0.0
+    r12 = D1 / D2 if D2 else mp.mpf(0)
+    r23 = D2 / D3 if D3 else mp.mpf(0)
     print(f"\n[2] lateral discontinuity vs straddle δ (SMOOTH ⇒ ∝δ ⇒ ratio≈2; "
           f"JUMP ⇒ constant ⇒ ratio≈1):")
     print(f"    |S_+−S_−|(δ=0.300) = {mp.nstr(D1,6)}")
-    print(f"    |S_+−S_−|(δ=0.150) = {mp.nstr(D2,6)}   ratio D1/D2 = {r12:.4f}")
-    print(f"    |S_+−S_−|(δ=0.075) = {mp.nstr(D3,6)}   ratio D2/D3 = {r23:.4f}")
-    smooth = abs(r12 - 2) < 0.25 and abs(r23 - 2) < 0.25
+    print(f"    |S_+−S_−|(δ=0.150) = {mp.nstr(D2,6)}   ratio D1/D2 = {mp.nstr(r12, 6)}")
+    print(f"    |S_+−S_−|(δ=0.075) = {mp.nstr(D3,6)}   ratio D2/D3 = {mp.nstr(r23, 6)}")
+    smooth = abs(r12 - 2) < mp.mpf("0.25") and abs(r23 - 2) < mp.mpf("0.25")
     print(f"    ⇒ physical resummation is {'SMOOTH (no Stokes jump: disc∝δ→0)' if smooth else 'JUMP-LIKE'} "
           f"on the substrate ray")
     single_valued = smooth
@@ -119,7 +145,7 @@ def main() -> int:
     # The Borel pole ξ₀ (root of the [2/2] denominator). The lateral discontinuity
     # of the Laplace across the ray THROUGH ξ₀ is 2πi·Res_{ξ₀}(B)·(1/x)e^{−ξ₀/x}.
     den = qq[::-1]
-    poles = mp.polyroots(den)
+    poles = [_w1, _w2]  # exact quadratic roots of Q(xi) = qq[0] + qq[1]*xi + qq[2]*xi^2
     xi0 = min(poles, key=lambda z: abs(z))     # nearest Borel singularity
     # residue of B = p/qq at simple root ξ₀:  p(ξ₀)/qq'(ξ₀)
     dq = [den[i] * (len(den) - 1 - i) for i in range(len(den) - 1)]  # derivative coeffs
@@ -194,7 +220,10 @@ def main() -> int:
                  "(BarOddLadderShape); geometric origin (Im 𝔙_q→N_odd) is the open "
                  "capstone — not a resummation, not a fixed knot's CS. No c_k; no fit."
                  if ok else "INCONCLUSIVE — an assertion failed; inspect output."))
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates C3 deformed median discontinuity at canonical proton anchor q_at(50)",
+    })
     print(f"\n  assertions passed: {ok}")
     print("  witness -> computations/probes/qbeta-c3-deformed-median-discontinuity.witness.json")
     return 0 if ok else 1

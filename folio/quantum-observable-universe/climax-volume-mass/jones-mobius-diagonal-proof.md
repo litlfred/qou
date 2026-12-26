@@ -1,4 +1,4 @@
-**Proof.** The lemma has one substantive input and one piece of algebra. The input is the
+The lemma has one substantive input and one piece of algebra. The input is the
 identification of the diagonal contact coefficient $C(\varrho)$ of the
 two-point kernel with the fundamental Markov trace of the braid presenting the
 knot; the algebra is that once $C$ is known, the renormalization identity can
@@ -27,18 +27,23 @@ $$
   C(\varrho) = \mathrm{tr}_M\bigl(\rho(\beta_K)\bigr).
 $$
 
-By the [Jones–Markov theorem](#thm:jones-markov-trace) the right-hand side is
-the Jones polynomial $J_K(q)$, so under the hypothesis $C(\varrho) = J_K(q)$.
+A raw Markov trace depends on the braid, not only on its closure. With the
+writhe $e$ and strand count $n$ of $\beta_K$, the normalisation of
+[the Markov pair](#prop:markov-pair-z2) and the
+[Jones–Markov theorem](#thm:jones-markov-trace) turn the right-hand side into
+the Jones polynomial, so under the hypothesis
+$q^{-2e}\,[2]_q^{\,n-1}\,C(\varrho) = J_K(q)$.
 
-*The rearrangement.* Substituting $C = J_K$ into
-$E_{\mathrm{cat}} = T_{\mathrm{reg}} - C$ and solving gives
-$J_K(q) = T_{\mathrm{reg}}(\varrho) - E_{\mathrm{cat}}(\varrho)$: the Jones
-polynomial is the self-energy the renormalization removes. One consequence is
+*The rearrangement.* Solving $E_{\mathrm{cat}} = T_{\mathrm{reg}} - C$ for
+$C$ and applying the normalisation gives
+$J_K(q) = q^{-2e}\,[2]_q^{\,n-1}\bigl(T_{\mathrm{reg}}(\varrho) - E_{\mathrm{cat}}(\varrho)\bigr)$:
+up to that normalisation, the Jones polynomial is the self-energy the
+renormalization removes. One consequence is
 worth stating, because it is a test of the hypothesis rather than a proof of
 it. The left-hand side is an isotopy invariant, while $T_{\mathrm{reg}}$ and
-$E_{\mathrm{cat}}$ each depend on the embedding $\varrho$. So the hypothesis
-forces the difference $T_{\mathrm{reg}} - E_{\mathrm{cat}}$ to be unchanged
-under isotopy, even though its two terms are not.
+$E_{\mathrm{cat}}$ each depend on the embedding $\varrho$. So, with $\beta_K$ and hence $e$ and $n$ fixed, the hypothesis forces
+$q^{-2e}\,[2]_q^{\,n-1}(T_{\mathrm{reg}} - E_{\mathrm{cat}})$ to be unchanged
+under isotopy, even though $T_{\mathrm{reg}}$ and $E_{\mathrm{cat}}$ are not.
 
 *Strictness.* The map from the two-point data to its diagonal coefficient
 keeps one number and forgets the off-diagonal part of the kernel. That part
@@ -52,4 +57,4 @@ converse map loses information.
 the coloured Markov traces $\mathrm{tr}_M^{(N)}(\rho(\beta_K))$; the lemma is the
 first of these and says nothing about their limit.
 
-Over any additive group, combining the conditional contact hypothesis $C = \mathrm{tr}_M(\rho(\beta_K))$ with the finite-part decomposition $E_{\mathrm{cat}} = T_{\mathrm{reg}} - C$ yields $\mathrm{tr}_M(\rho(\beta_K)) = T_{\mathrm{reg}} - E_{\mathrm{cat}}$, while the identification of the Markov trace with $J_K(q)$ is the [Jones–Markov theorem](#thm:jones-markov-trace). $\blacksquare$
+Over any additive group, combining the conditional contact hypothesis $C = \mathrm{tr}_M(\rho(\beta_K))$ with the finite-part decomposition $E_{\mathrm{cat}} = T_{\mathrm{reg}} - C$ yields $\mathrm{tr}_M(\rho(\beta_K)) = T_{\mathrm{reg}} - E_{\mathrm{cat}}$, while the identification of the normalised Markov trace $q^{-2e}[2]_q^{\,n-1}\,\mathrm{tr}_M(\rho(\beta_K))$ with $J_K(q)$ is [the Markov pair](#prop:markov-pair-z2) normalisation and the [Jones–Markov theorem](#thm:jones-markov-trace). $\blacksquare$

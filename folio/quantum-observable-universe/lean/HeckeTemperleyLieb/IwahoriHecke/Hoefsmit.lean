@@ -141,12 +141,12 @@ theorem hoefsmit_ew_cell_content_existence
 
 /-! ## Upgrade hook for `prop:hecke-branching-trace-decomposition`
 
-The branching trace decomposition's §3b-cond class
-`HeckeBranchingTraceDecomposition q` had `branchCoefficient : Unit`
-as a placeholder. With `HoefsmitSeminormalBasis` available, the
-field upgrades to operator-valued content. We provide the upgrade
-hook here; the concrete substitution lives in a follow-up PR that
-edits the `hecke-branching-trace-decomposition.lean` file directly. -/
+The branching trace decomposition is now proved over any commutative ring
+from the blockwise-action hypotheses `h₁`, `h₂`
+(`QOU.MassEndomorphism.hecke_branching_trace_decomposition`); its former
+§3b-cond class `HeckeBranchingTraceDecomposition` was retired to fsh-guts
+on 2026-12-11. The hook below is kept for the instantiation of `h₁`, `h₂`
+for the Hoefsmit module at generic `q` (bean `qou-ihyq`). -/
 
 /-- **Upgrade signature** for the branching trace decomposition.
 
@@ -233,5 +233,30 @@ theorem alphaCoefficient_zero_at_zero_diff (R : Type v) [Field R] (q : R) :
     alphaCoefficient R q 0 = 0 := by
   unfold alphaCoefficient
   simp
+
+/-! ### Ring form of the cell-content coefficient
+
+`alphaCoefficient` divides by the field `qBracket`.  Over any commutative ring the same
+coefficient is `[c]_q · [2]_q⁻¹` with the ring quantum integer `qIntBalZ` and `Ring.inverse`;
+it is the coefficient one actually solves for when `[2]_q` is a unit.  Over a field with
+`q ≠ ±1` the two agree, since `qBracket_eq_canonical` identifies `qBracket` with `qIntBalZ`. -/
+
+/-- **The cell-content coefficient over a commutative ring**: `0` at content difference `0`,
+otherwise `[c]_q · [2]_q⁻¹` (`Ring.inverse`). -/
+noncomputable def alphaCoefficientOf {R : Type v} [CommRing R] (q : R) (contentDiff : ℤ) : R :=
+  if contentDiff = 0 then 0
+  else QOU.QInteger.qIntBalZ q contentDiff * Ring.inverse (QOU.QInteger.qIntBalZ q 2)
+
+/-- The ring coefficient vanishes at content difference `0`. -/
+theorem alphaCoefficientOf_zero {R : Type v} [CommRing R] (q : R) :
+    alphaCoefficientOf q 0 = 0 := by
+  simp [alphaCoefficientOf]
+
+/-- **Defining property.** When `[2]_q` is a unit, the ring coefficient times `[2]_q` is
+`[c]_q` for every non-zero content difference `c`. -/
+theorem alphaCoefficientOf_mul_qIntBalZ_two {R : Type v} [CommRing R] (q : R) {c : ℤ}
+    (hu : IsUnit (QOU.QInteger.qIntBalZ q 2)) (hc : c ≠ 0) :
+    alphaCoefficientOf q c * QOU.QInteger.qIntBalZ q 2 = QOU.QInteger.qIntBalZ q c := by
+  rw [alphaCoefficientOf, if_neg hc, mul_assoc, Ring.inverse_mul_cancel _ hu, mul_one]
 
 end QOU.IwahoriHecke.Hoefsmit

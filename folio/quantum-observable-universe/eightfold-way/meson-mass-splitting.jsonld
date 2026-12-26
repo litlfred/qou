@@ -24,7 +24,7 @@
     "references/okubo1962",
     "references/kleinkreisler1996"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.GellMannOkuboIdentity.gmo_cannot_discriminate",
+  "leanRef": "qou:QOU.Eightfold.GellMannOkuboIdentity.gmo_cannot_discriminate",
   "text": "meson-mass-splitting.md",
   "provenance": "authored"
 }

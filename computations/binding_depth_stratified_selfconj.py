@@ -28,6 +28,7 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json
 import sys
 from pathlib import Path
@@ -37,7 +38,8 @@ sys.path.insert(0, str(HERE))
 
 import mpmath as mp
 
-from _precision import set_compute_dps, fmt
+from _precision import set_compute_dps, fmt, fmt_datum
+set_compute_dps(85)
 from witness_base import WitnessBuilder
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
@@ -45,9 +47,31 @@ from codata_constants import (
     AME_B_HE4_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
     M_E_MEV)
-from mass_at_3A_proper import dim_q, qfac
-from q_parameter import Q as Q0
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+from q_parameter import Q_MP
+
+
+def _qint(n: int, q: mp.mpf) -> mp.mpf:
+    if n == 0:
+        return mp.mpf(0)
+    return (q ** n - q ** (-n)) / (q - mp.mpf(1) / q)
+
+
+def _qfac(n: int, q: mp.mpf) -> mp.mpf:
+    acc = mp.mpf(1)
+    for k in range(1, n + 1):
+        acc *= _qint(k, q)
+    return acc
+
+
+def _dim_q(shape: tuple[int, ...], q: mp.mpf) -> mp.mpf:
+    n = sum(shape)
+    conj = conjugate_partition(shape)
+    denom = mp.mpf(1)
+    for i, r in enumerate(shape):
+        for j in range(r):
+            hook = (r - j - 1) + (conj[j] - i - 1) + 1
+            denom *= _qint(hook, q)
+    return _qfac(n, q) / denom
 
 
 B_AME = {
@@ -57,7 +81,7 @@ B_AME = {
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
 
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 
 
 def conjugate_partition(shape: tuple) -> tuple:
@@ -77,19 +101,19 @@ def is_self_conjugate(shape: tuple) -> bool:
 
 
 def alpha_k(k: int) -> mp.mpf:
-    z_mark = Q0**3 / (Q0**2 + 1)
+    z_mark = Q_MP**3 / (Q_MP**2 + 1)
     G = mp.catalan
     if k in (0, 1, 3):
         return mp.mpf(1)
     if k == 2:
         return z_mark ** 2
-    return mp.mpf(str(M_E_MEV)) * 8 * G
+    return mp.mpf(M_E_MEV) * 8 * G
 
 
 def phi_k_selfconj_restricted(by_partition, n_strands, k, restrict_low_k):
     """Φ_k with low-k restricted to self-conjugate partitions
     (renormalised to preserve total measure within the stratum)."""
-    qfact = qfac(n_strands, Q0_PROTON)
+    qfact = _qfac(n_strands, Q_MP)
     is_low_k = k <= 3 and restrict_low_k
 
     if is_low_k:
@@ -99,8 +123,8 @@ def phi_k_selfconj_restricted(by_partition, n_strands, k, restrict_low_k):
             shape = tuple(p["partition"])
             if len(shape) - 1 != k:
                 continue
-            dq = dim_q(shape, Q0_PROTON)
-            w = mp.mpf(str(dq * dq)) / qfact
+            dq = _dim_q(shape, Q_MP)
+            w = (dq * dq) / qfact
             Z_uniform += w
             if is_self_conjugate(shape):
                 Z_selfconj += w
@@ -117,13 +141,13 @@ def phi_k_selfconj_restricted(by_partition, n_strands, k, restrict_low_k):
         if len(shape) - 1 != k:
             continue
         chi = mp.mpf(str(p["chi_lambda"]))
-        dq = dim_q(shape, Q0_PROTON)
+        dq = _dim_q(shape, Q_MP)
         magnitude = mp.fabs(chi) * dq
         if magnitude < mp.mpf("1e-30"):
             continue
         if is_low_k and not is_self_conjugate(shape):
             continue
-        w = mp.mpf(str(dq * dq)) / qfact * renorm
+        w = (dq * dq) / qfact * renorm
         total += w * mp.log(magnitude)
     return total
 
@@ -160,7 +184,7 @@ def compute_atom_binding(atom: str, restrict_low_k: bool) -> dict:
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     builder = WitnessBuilder("binding-depth-stratified-selfconj")
     builder.set_description(
         "Self-conjugate-restricted low-k Wedderburn weight test. "
@@ -176,6 +200,7 @@ def main() -> int:
         print(f"\n=== {label} ===")
         print(f"{'atom':<6} {'A':>3} {'B_MeV':>10} {'B_AME':>10} {'ratio':>8}")
         results = {}
+        ratio_mpfs = []
         for atom in ("D", "T", "3He", "4He"):
             r = compute_atom_binding(atom, restrict)
             if r.get("deferred"):
@@ -183,24 +208,26 @@ def main() -> int:
             B_pred = mp.mpf(r["B_MeV"])
             B_emp = B_AME[atom]
             ratio = (B_pred / B_emp if B_emp > 0 else mp.mpf("nan"))
-            r["ratio_pred_over_AME"] = float(ratio)
+            r["ratio_pred_over_AME"] = fmt(ratio)
+            ratio_mpfs.append(abs(ratio))
             results[atom] = r
             print(f"  {atom:<6} {r['A']:>3} "
                   f"{float(B_pred):>10.4f} {float(B_emp):>10.4f} "
                   f"{float(ratio):>8.4f}")
-        ratios = [abs(r["ratio_pred_over_AME"]) for r in results.values()]
-        rmin, rmax = (min(ratios), max(ratios)) if ratios else (0, 0)
-        mom = rmax / rmin if rmin > 0 else float("inf")
+        rmin, rmax = (min(ratio_mpfs), max(ratio_mpfs)) if ratio_mpfs else (mp.mpf(0), mp.mpf(0))
+        mom = rmax / rmin if rmin > 0 else mp.mpf("inf")
         signs_correct = all(r["B_pred_sign"] == "+" for r in results.values())
-        print(f"  max/min = {mom:.4f}, signs +: {signs_correct}")
+        print(f"  max/min = {float(mom):.4f}, signs +: {signs_correct}")
         all_results[label] = {"per_atom": results,
-                                "max_over_min": float(mom),
+                                "max_over_min": fmt(mom) if mp.isfinite(mom) else "inf",
                                 "all_signs_correct": signs_correct}
 
     builder.add_data("results", all_results)
     builder.add_assertion(
-        "data_loaded", computed=B_AME["D"], expected=_NI.AME2020_B_H2_MEV,
-        tolerance=1e-10, unit="B(D) MeV", source="AME 2020",
+        "data_loaded",
+        computed=fmt_datum(B_AME["D"], 8),
+        expected=fmt_datum(mp.mpf(str(_NI.AME2020_B_H2_MEV)), 8),
+        tolerance="1e-10", unit="B(D) MeV", source="AME 2020",
     )
     builder.save()
     return 0

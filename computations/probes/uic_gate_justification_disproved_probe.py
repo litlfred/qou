@@ -7,7 +7,7 @@ holds, and connects two things the corpus has kept apart.
 
 WHAT THE CORPUS ALREADY PROVES
 
-`folio/quantum-observable-universe/mass-theory/operator-selection-lp.md`
+`folio/quantum-observable-universe/mass-habiro-plancherel/operator-selection-lp.md`
 (commit 6b7d2ec4a8, 2026-08-25) proves the operator-selection LP is DEGENERATE:
 
   * the NF basis begins with the empty word, so b_1 = 1 and G[1][j] = t_j -- the
@@ -61,6 +61,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "substrate"))
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 from mpmath import mp  # noqa: E402
 
@@ -72,7 +73,7 @@ from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 
-ATOMS = [(1, 1, "2H"), (1, 2, "3H"), (2, 2, "4He"), (3, 3, "6Li")]
+ATOMS = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "4He", "6Li")]
 CHECKS: list[tuple[str, bool]] = []
 
 

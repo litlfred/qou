@@ -60,8 +60,9 @@ input, and no substrate quantity.  It is pure hyperbolic geometry.
 """
 
 from mpmath import mp, mpf, cos, sin, log, quad, pi, clsin
+from qou_substrate.precision import set_compute_dps
 
-mp.dps = 50
+set_compute_dps(50)
 
 R = mpf(1)
 

@@ -1,4 +1,4 @@
-import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic
 
@@ -117,13 +117,13 @@ end Forcing
 
 section Obstruction
 
-variable {K : Type*} [CommRing K] {n : Type*} [Fintype n] [DecidableEq n]
+variable {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M]
 
-/-- **Obstruction.** With the trace pairing `⟨S, X⟩ = tr(S X)` on `Mₙ(K)`, a commutator generator pairs
-trivially with the identity: `⟨1, YZ − ZY⟩ = 0`. -/
-theorem commutator_pairs_trivially_with_one (Y Z : Matrix n n K) :
-    Matrix.trace (1 * (Y * Z - Z * Y)) = 0 := by
-  rw [one_mul, Matrix.trace_sub, Matrix.trace_mul_comm, sub_self]
+/-- **Obstruction.** With the trace pairing `⟨S, X⟩ = tr(S X)` on `Module.End K M`, a commutator
+generator pairs trivially with the identity: `⟨1, YZ − ZY⟩ = 0`. -/
+theorem commutator_pairs_trivially_with_one (Y Z : Module.End K M) :
+    LinearMap.trace K M (1 * (Y * Z - Z * Y)) = 0 := by
+  rw [one_mul, map_sub, LinearMap.trace_mul_comm, sub_self]
 
 end Obstruction
 

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:hasse-weil-bound",
+  "kind": "theorem",
+  "title": "Hasse--Weil bound for curves over a finite field",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-local-q-zeta-function"
+  ],
+  "cites": [
+    "references/weil1948"
+  ],
+  "tags": [
+    "hasse-weil",
+    "eigenvalue-bound",
+    "frobenius",
+    "bombieri",
+    "riemann-hypothesis-finite-field"
+  ],
+  "leanRef": "qou:RiemannRoch.hasse_weil_curve",
+  "text": "hasse-weil-bound.md",
+  "leanSource": "hasse-weil-bound.lean",
+  "provenance": "authored"
+}

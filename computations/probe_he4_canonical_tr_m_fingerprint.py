@@ -23,18 +23,19 @@ carries the fraction
 
     |Σ_{λ ∈ Λ²(12)} c_λ| / |tr_M(β_⁴He)|.
 
-Cited values (prop:he4-two-row-dominance):
-    tr_M(β_⁴He)(q_0) = 0.160974145442
-    top-5 binding-receptive blocks (all two-row):
-        (9,3) 29.0%, (8,4) 23.6%, (10,2) 13.5%, (7,5) 10.3%, (11,1) 10.2%
-        top-5 cumulative = 91.130%
-    trivial rep (12) = 5.962%; sign rep (1¹²) vanishes
-    formal claim: two-row stratum ratio ≥ 0.80.
+Cited values (prop:he4-two-row-dominance), canonical weights
+(convention D, z = q^3/(q^2+1)); see CITED_PCT below for every block:
+    tr_M(β_⁴He)(q_0) = 0.011237417660 (canonical braid word since the
+    2026-09-06 regeneration below)
+    signed shares of tr_M: (12) +85.398%, (9,3) +64.406%,
+    (11,1) -40.890%, (8,4) -31.659%, (10,2) +11.461%, (6,6) +8.652%,
+    (7,5) +2.633%; every partition with three or more rows contributes 0
+    formal claim: tr_M(β) = Σ_{λ∈Λ²(12)} y_λ χ^λ_q(β) for every β, so the
+    two-row stratum ratio is exactly 1 (Lean he4_trace_eq_two_row_sum).
 
-NOTE on "86.6%": the proposition headline figure 86.6% is the TOP-5
-cumulative (= 91.130% here); the FULL 7-member two-row stratum Λ²(12)
-ratio is ~92.7%. Both satisfy the ≥ 80% claim. This witness records
-both the full-stratum ratio and the top-5 cumulative explicitly.
+The figures 29.0% / 23.6% / 86.6% / ~92.7% and the "≥ 80%" bound that
+this docstring quoted until 2026-12-25 came from the convention-C
+weights (z_C = 1/(q^{1/2}+q^{-1/2})) and are superseded (bean qou-bm4i).
 
 Upstream: `chi-helium-4-h12-at-q0-50dps.witness.json` (must be
 complete — 77/77 partitions, partial=false).
@@ -51,11 +52,11 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps, str_at_true_precision  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 from partition_utils import hook_lengths  # noqa: E402
-from q_parameter import Q as Q_0_FLOAT  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
 import math  # noqa: E402
 
@@ -107,7 +108,7 @@ CITED_PCT = {
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Idempotent. Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
+set_compute_dps(85)
 
 # The two cumulatives are DIFFERENT QUANTITIES since 2026-09-05
 # (they coincided at 91.130 while every block was positive).
@@ -117,7 +118,7 @@ CITED_TR_M = mp.mpf("0.011237417659767421564199549374410607269662696081262")
 
 
 def main() -> int:
-    set_compute_dps(50)
+    set_compute_dps(85)
 
     w = WitnessBuilder(
         "he4-canonical-tr-m-block-fingerprint",
@@ -129,11 +130,10 @@ def main() -> int:
         "y_λ(q_0)·χ^λ_q(β_⁴He) over the full 77 partitions of 12 "
         "(canonical word atom_braid_word_3A(2,2), 50 dps Hoefsmit), "
         "and forms the two-row stratum ratio |Σ_{λ∈Λ²(12)} c_λ| / "
-        "|tr_M|. Reproduces tr_M = 0.160974145442, the top-5 binding-"
-        "receptive blocks (all two-row: (9,3) 29.0%, (8,4) 23.6%, "
-        "(10,2) 15.4%, (11,1) 14.2%, (7,5) 9.4%; top-5 cum 91.1%), "
-        "the trivial-rep 5.96% and vanishing sign rep, and verifies the "
-        "two-row stratum ≥ 80% claim of prop:he4-two-row-dominance."
+        "|tr_M|, which is exactly 1 under the canonical weights "
+        "(every partition with three or more rows contributes 0), as "
+        "prop:he4-two-row-dominance states. Also records the signed "
+        "share of each two-row block and the top-5 cumulative."
     )
     w.set_content_block("prop:he4-two-row-dominance")
 
@@ -154,7 +154,7 @@ def main() -> int:
     #                  in wedderburn_jones_markov.y_lambda_at)
     #   contribution = y_λ(q_0) · χ^λ_q(β_⁴He)   (Frobenius pairing)
     n_strands = 12
-    y_at_q0 = y_lambda_at(n_strands, Q_0_FLOAT)
+    y_at_q0 = y_lambda_at(n_strands, Q_MP)
     fact_n = math.factorial(n_strands)
 
     with mp.workdps(50):
@@ -208,7 +208,7 @@ def main() -> int:
                 "y_lambda": mp.nstr(v["y_lambda"], 8),
                 "chi_lambda": mp.nstr(v["chi_lambda"], 8),
                 "contribution": mp.nstr(v["contribution"], 12),
-                "pct_of_abs_tr_M": float(pct),
+                "pct_of_abs_tr_M": mp.nstr(pct, 12),
                 # SIGNED share. Identical to the line above until the
                 # 2026-09-05 intra-ordering ruling, because every block
                 # was positive; two are now negative, so the two figures
@@ -218,7 +218,7 @@ def main() -> int:
                 "is_two_row": part in set(TWO_ROW),
             })
 
-        # Top-5 cumulative (the headline "86.6%" figure).
+        # Top-5 cumulative (the superseded convention-C "86.6%" headline was this kind of figure).
         top5 = ranked[:5]
         top5_sum = mp.fsum(abs(v["contribution"]) for _, v in top5)
         top5_cum_pct = top5_sum / abs_tr_M * 100
@@ -280,21 +280,22 @@ def main() -> int:
         w.add_data("tr_M_at_q0", mp.nstr(tr_M, 30))
         w.add_data("abs_tr_M_at_q0", mp.nstr(abs_tr_M, 30))
         w.add_data("two_row_stratum_sum", mp.nstr(two_row_sum, 30))
-        w.add_data("two_row_stratum_ratio", float(two_row_ratio))
-        w.add_data("top5_cumulative_pct", float(top5_cum_pct))
+        w.add_data("two_row_stratum_ratio", fmt(two_row_ratio))
+        w.add_data("top5_cumulative_pct", mp.nstr(top5_cum_pct, 12))
         w.add_data("top5_signed_cumulative_pct",
                    mp.nstr(top5_signed_cum_pct, 12))
         w.add_data("top5_all_two_row", top5_all_two_row)
-        w.add_data("trivial_rep_pct", float(trivial_pct))
-        w.add_data("sign_rep_abs_contribution", float(sign_contrib))
+        w.add_data("trivial_rep_pct", mp.nstr(trivial_pct, 12))
+        w.add_data("sign_rep_abs_contribution", fmt(sign_contrib))
+        w.add_data("weight_family", "markov_y_lambda_convention_D")
         w.add_data("per_block_ranked", per_block)
 
         # ── Cross-check assertions vs cited values ────────────────
         w.add_assertion(
             name="tr_M_at_q0",
-            computed=abs_tr_M,
-            expected=CITED_TR_M,
-            tolerance=5e-7,
+            computed=fmt(abs_tr_M),
+            expected=str_at_true_precision(CITED_TR_M),
+            tolerance="5e-7",
             source=(
                 "prop:he4-two-row-dominance cites tr_M(β_⁴He)(q_0) = "
                 "0.160974145442 (canonical Markov trace, Σ_{λ⊢12} y_λ χ^λ)"
@@ -315,9 +316,9 @@ def main() -> int:
         )
         w.add_assertion(
             name="top5_cumulative_pct",
-            computed=top5_cum_pct,
-            expected=CITED_TOP5_ABS_PCT,
-            tolerance=0.2,
+            computed=fmt(top5_cum_pct),
+            expected=str_at_true_precision(CITED_TOP5_ABS_PCT),
+            tolerance="0.2",
             source=(
                 "prop:he4-two-row-dominance: the five blocks of largest "
                 "|c_lambda|, summed in MAGNITUDE. Not the figure the "
@@ -327,9 +328,9 @@ def main() -> int:
         )
         w.add_assertion(
             name="top5_signed_cumulative_pct",
-            computed=top5_signed_cum_pct,
-            expected=CITED_TOP5_SIGNED_PCT,
-            tolerance=0.2,
+            computed=fmt(top5_signed_cum_pct),
+            expected=str_at_true_precision(CITED_TOP5_SIGNED_PCT),
+            tolerance="0.2",
             source=(
                 "prop:he4-two-row-dominance: 'The five blocks of "
                 "largest magnitude sum to 88.715%.' This is the sum of "
@@ -346,9 +347,9 @@ def main() -> int:
         )
         w.add_assertion(
             name="trivial_rep_pct",
-            computed=trivial_pct,
-            expected=85.398,
-            tolerance=0.15,
+            computed=fmt(trivial_pct),
+            expected="85.398",
+            tolerance="0.15",
             source="prop:he4-two-row-dominance: trivial rep (12) ~ 2.9%",
         )
         w.add_assertion(
@@ -367,9 +368,9 @@ def main() -> int:
             pct = v["contribution"] / abs_tr_M * 100
             w.add_assertion(
                 name=f"pct_block_{'_'.join(map(str, part))}",
-                computed=pct,
-                expected=cited,
-                tolerance=0.15,
+                computed=fmt(pct),
+                expected=f"{cited:.3f}",
+                tolerance="0.15",
                 source=(
                     f"prop:he4-two-row-dominance table: λ={part} carries "
                     f"{cited}% of |tr_M| (signed)"

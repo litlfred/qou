@@ -3,7 +3,8 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:qou-p-neq-np",
   title: "Speculative obstruction-residue formulation of $\\mathrm{P} \\neq \\mathrm{NP}$ at non-torsion $q$",
-  lean: { ref: "qou:QOU.InformationTheory.QouPNeqNp", validation: "stub" },
+  tracking: ["qou-2yrn", "qcz20", "qou-0vqb"],
+  lean: { ref: "qou:QOU.InformationTheory.QouPNeqNp", validation: "not_checked" },
   tags: [
     "tier:famous",
     "P-vs-NP",
@@ -14,6 +15,9 @@ export default conjecture({
   ],
   uses: [
     "conj:p-vs-np-boundary",
+    "rem:pnp-hochschild-two-axis-split",
+    "rem:pnp-toda-valiant-counting-barriers",
+    "ident:pnp-cost-model-identification",
     "quantum-observable-universe:conj:wigner-axiom",
     "quantum-observable-universe:prop:jvw-tractable-orders",
     "quantum-observable-universe:conj:qou-obstruction-reduction",

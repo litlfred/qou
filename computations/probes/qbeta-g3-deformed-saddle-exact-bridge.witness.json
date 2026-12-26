@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-18T13:29:03.722448+00:00",
-  "commitSha": "20dfbade848ea9a991f017ec115d7d260dac4ac6",
+  "computedAt": "2026-12-24T16:24:57.983520+00:00",
+  "commitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "assertions": [
     {
       "name": "curve_and_u0_controls_exact",
@@ -22,24 +22,31 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 69,
   "computation": "qbeta-g3-deformed-saddle-exact-bridge",
   "scriptFile": "qbeta_g3_deformed_saddle_exact_bridge.py",
-  "scriptHash": "50681cd1c941",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "daa0a37751b7",
+  "scriptCommitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_g3_deformed_saddle_exact_bridge.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_g3_deformed_saddle_exact_bridge.py"
   },
   "description": "A_omega tranche B part 1: closed-form deformed Borel singularity iota~(u) = (V_sigma1 - V_sigma2)/(2 pi i) from the GGM sec-5.1 saddle data (curve re-derived from (115) with self-checks), compared against the corpus's measured deformed-meridian Borel-Pade pole and resummed Im V_b (#3819 witness, loaded).",
   "contentBlock": "conj:im-q-physical-role",
@@ -86,5 +93,8 @@
       }
     },
     "verdict": "Fixed-x deformed saddle data DERIVED exactly (curve xy^2+(x^2-x-1)y+1=0 re-derived from (115), self-certified: (38) at x=1, (119) discriminant identity, gamma(1)^2=-3; iota~(u=0) = Vol/pi exact; saddle residuals ~1e-61) — and the STRUCTURAL FINDING is scope-(a) NEGATIVE for the naive bridge: iota~(u_sub) = 0.4495 (real) does NOT reproduce the corpus's measured tower singularity 0.6310+0.0210i (0.288 rel; u-rescalings also fail). Cause identified: DIFFERENT double-scaling limits — GGM sec-5.1 fixes x = e^u as tau->0, the corpus tower fixes the meridian in J_N(e^(xi/N)) where x~ = e^(u/tau) ~ e^(uN) -> infinity; consistently the measured pole sits near the u=0 value Vol/pi (weak u-dependence, Murakami regime). REDIRECT for part 2: the exact side of the A_omega residual is the Kashaev-limit of the Theorem-14 block factorization, not fixed-x. Im V_b candidates all fail at fixed x (consistent). No identification claimed; no fit; no c_k wired."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates deformed saddle exact bridge at canonical proton anchor q_at(50)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

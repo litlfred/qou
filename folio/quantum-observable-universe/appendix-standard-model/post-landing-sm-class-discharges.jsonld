@@ -17,21 +17,20 @@
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
-    "papers/quantum-observable-universe/blocks/conj-borromean-diquark-quadrupole-split"
+    "papers/quantum-observable-universe/blocks/ident-borromean-diquark-quadrupole-split"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-post-landing-sm-class-discharges"
   ],
   "cites": [
+    "references/wenzl1988",
     "references/koide1983prd",
     "references/wigner1937",
     "references/kashiwara1990",
     "references/pusz-woronowicz1978",
     "references/bigelow2001",
     "references/deligne1990",
-    "references/jones1987",
-    "references/rozansky1995",
-    "references/kashaev1997"
+    "references/jones1987"
   ],
   "tags": [
     "appendix",

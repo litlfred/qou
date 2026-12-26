@@ -19,7 +19,17 @@ export default remark({
     "def:antiparticle-mass-readout",
   ],
   tags: ["appendix", "standard-model", "lepton", "generation", "linking-number"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/ntable_neutral_lepton_ew_probe.py",
+    witness:
+      "computations/standard_model/ntable-neutral-lepton-ew.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Fixed the typo 'Q = T_3 + Y/6' to 'Q = T_3 + Y'." },
     { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): Lean declaration for bar-image antiparticle mass: `QOU.StandardModel.AntiparticleCPImageMass.massCP_eq_bar`." },
     {
       kind: "status",

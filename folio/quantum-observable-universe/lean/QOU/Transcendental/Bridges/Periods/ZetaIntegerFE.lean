@@ -1,4 +1,5 @@
 import QOU.Transcendental.Zeta.IntegerFunctionalEquation
+import QOU.Transcendental.Zeta.IntegerFunctionalEquation.RiemannZetaTwoMulEqFormalZetaEven
 import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Transcendental.Bridges.Periods.Pi
 import QOU.Core.CutAtlas

@@ -1,4 +1,4 @@
-The CAL-2 carrier of record is
+The $\mathrm{Cal}_q$ carrier of record is
 $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$, with $\hbar_q = 1 - q^{-1}$
 ([calibration inputs](#rem:calibration-inputs)). This remark states how it
 relates to the quantum-dilogarithm (Stokes) form
@@ -7,7 +7,7 @@ either one.
 
 **Two variables for one step.** Write $t = \ln q$, so $q = e^{t}$. The
 step of the $q$-difference operator $d_q$ is
-$\hbar_q = 1 - e^{-t}$ ([aether parameter](#def:aether-parameter)). It is
+$\hbar_q = 1 - e^{-t}$ ([aether deformation parameter](#def:aether-parameter)). It is
 the discrete step, and $t$ is its continuum generator. The two are related
 by the Todd series
 

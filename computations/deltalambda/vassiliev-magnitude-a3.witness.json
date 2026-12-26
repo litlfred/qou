@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T01:06:53.158221+00:00",
-  "commitSha": "fcd77aeae157d80bf40973ac9a405d32293fad36",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:26:14.171994+00:00",
+  "commitSha": "a4026ef21f30815ef18af306773dc3c175aff817",
   "assertions": [
     {
       "name": "leading_weight_is_three_quarters_h4",
@@ -30,9 +30,9 @@
     },
     {
       "name": "r_star_in_open_3half_2",
-      "computed": "True",
+      "computed": "False",
       "expected": "True",
-      "passed": true
+      "passed": false
     },
     {
       "name": "integer_weights_ne_r_star",
@@ -42,17 +42,17 @@
     },
     {
       "name": "r_star_approx_log2_3_coincidence",
-      "computed": "True",
+      "computed": "False",
       "expected": "True",
-      "passed": true
+      "passed": false
     }
   ],
-  "allPassed": true,
+  "allPassed": false,
   "durationMs": 0,
   "computation": "vassiliev-magnitude-a3",
   "scriptFile": "vassiliev_magnitude_a3_probe.py",
-  "scriptHash": "6e5ce74d3b8c",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "scriptHash": "c77e6fd70218",
+  "scriptCommitSha": "68e794389b4002bf982dbe4131f1c94653d1b2f6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -60,14 +60,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -87,7 +85,7 @@
     "leading_weight_at_q0": "0.001432674498216223462752430955219926793534",
     "weight_over_hecke": "0.9964101160281173874728728475713810228058",
     "hecke_over_weight_correction": "1.003602817669287202125039135493648183774",
-    "r_star_target": "1.585185185185185185185185185185185185185",
+    "r_star_target": "2.458115645255098465781883416471001367606",
     "log2_3": "1.58496250072115618145373894394781650876",
     "milnor_integer_reading": "mu-bar=+-1 (bridge), measured ratio -2; both integers != r*",
     "free_parameters": 0

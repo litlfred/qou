@@ -11,6 +11,8 @@ See [Table 1](#tbl:knot-particle-dictionary-table1-data).
 
 See [Table 2](#tbl:knot-particle-dictionary-table2-data). The $W$ boson and $\mu^-$ share the $T(2,4)$ link class, and the $Z$ boson and the tau lepton share the $T(2,6)$ link class: in each pair the lepton word is the Markov stabilisation $\beta \mapsto \beta\,\sigma_1^{-1}$ of the boson word. The members of a pair differ by the module and strand data that carry the gauge numbers, not by the link.
 
+**One class, several particles.** The class of $\sigma_0^2$ in $B_2$, whose closure is the Hopf link $T(2,2)$ that the electron word also closes to, is the word of the [pion](#def:pion) $\pi^+$ and of the [kaon](#def:kaon) $K^+$. The class alone does not decide the particle. Each particle carries a label as data: lepton for the electron, meson for the pion, and meson with strangeness for the kaon, whose quark content is $u\bar s$.
+
 **Table 3: Derived knots and mass mechanism.**
 
 See [Table 3](#tbl:knot-particle-dictionary-table3-data).
@@ -21,6 +23,6 @@ Each quark is an **unknot** ($0_1$) within the Borromean braid $\mathcal{B}_3$. 
 
 See [Table 4](#tbl:knot-particle-dictionary-table4-data).
 
-**Precision data.** All torus knots and torus links have zero hyperbolic volume ($\mathrm{Vol} = 0$), including the tau closure $T(2,6)$. The figure-eight knot ($4_1$) is the amphichiral scalar knot of the Higgs field, with $\mathrm{Vol}(4_1) \approx 2.0299$; it is not a lepton word, and its volume enters the muon-to-electron ratio only through the calibration relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ of the second calibration. Jones polynomial values at the proton-pinned :refterm[aether parameter]{#aether-parameter} $q = q_0 \approx 1.1099785827513808$ (with the muon-ratio pin held in reserve) are listed for the building-block knots.
+**Precision data.** All torus knots and torus links have zero hyperbolic volume ($\mathrm{Vol} = 0$), including the tau closure $T(2,6)$. The figure-eight knot ($4_1$) is the amphichiral scalar knot of the Higgs field, with $\mathrm{Vol}(4_1) \approx 2.0299$; it is not a lepton word, and its volume enters the muon-to-electron ratio only through the calibration relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ of the second calibration. Jones polynomial values at the proton-pinned :refterm[aether deformation parameter]{#aether-parameter} $q = q_0 \approx 1.1099785827513808$ (with the muon-ratio pin held in reserve) are listed for the building-block knots.
 
 In a :refterm[bundle initial condition]{#bundle-initial-conditions} $\mathcal{S}_0$, each entry $(p_i, K_i)$ is one row of this dictionary placed at a specific point on $\mathbb{P}(V)$.

@@ -1,8 +1,9 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:archimedean-functor-uniqueness",
-  renamedFrom: ["prop:archimedean-functor-uniqueness"],
+export default proposition({
+  label: "prop:archimedean-functor-uniqueness",
+  proofs: ["prf:archimedean-functor-uniqueness"],
+  renamedFrom: ["prop:archimedean-functor-uniqueness", "conj:archimedean-functor-uniqueness"],
   title:
     "Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)",
   computation: {
@@ -25,12 +26,10 @@ export default conjecture({
     "pre-archimedean",
     "conditional-class",
   ],
-  foreshadows: ["conj:dilogarithm-archimedean-limit"],
   uses: [
     "def:quantum-dilogarithm-volume",
-    "conj:dilogarithm-archimedean-limit",
     "conj:mass-endomorphism",
-    "prop:cosimplicial-crossed-groupoid",
+    "conj:cosimplicial-crossed-groupoid",
   ],
   cites: [
     "suslin1991",
@@ -42,10 +41,12 @@ export default conjecture({
     "thurston1978",
   ],
   lean: {
-    ref: "qou:QOU.Archimedean.archimedean_functor_uniqueness",
+    ref: "qou:QOU.Archimedean.archimedean_functor_uniqueness_complex",
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Owner's card (2026-12-25 18:05Z): the five-term relation is corrected to Suslin's orientation (the printed form failed for D), and the block is a proposition conditional on (C1). (C2) is the proved Lean instance `QOU.Archimedean.blochSuslinRigidity_blochD`. The Lean ref is now the complex theorem `archimedean_functor_uniqueness_complex`, which takes the three parts of (C1) as hypotheses; the real-only `archimedean_functor_uniqueness` is no longer referenced." },
+    { kind: "status", date: "2026-12-22", body: "conj:dilogarithm-archimedean-limit is proved (thm:dilogarithm-archimedean-limit), so the reason given on 2026-12-01 for the demotion is gone. The block stays a conjecture: it still uses `conj:mass-endomorphism` and `conj:cosimplicial-crossed-groupoid` (C1), and the Lean uniqueness is over the reals only." },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:dilogarithm-archimedean-limit` (owner: propagation runs both ways). The statement is conditional on it, and the Lean declaration takes `BlochSuslinUniqueness` but not the `ArchimedeanLimit` class, so it is not a §3b-cond conditional. Flip back when `conj:dilogarithm-archimedean-limit` is proved." },
     {
       kind: "caveat",

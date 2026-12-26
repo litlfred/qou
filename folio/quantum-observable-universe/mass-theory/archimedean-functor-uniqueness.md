@@ -1,4 +1,4 @@
-**Conditional on [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$ under $\tau_{\mathrm{arch}}$](#conj:dilogarithm-archimedean-limit) and on the Bloch-Suslin pentagon-uniqueness theorem [`suslin1991`].**
+**Conditional on the pentagon coherence (C1).** The Bloch-Suslin pentagon-uniqueness (C2) [`suslin1991`] is a theorem, used here as proved.
 *Let $\tau_{\text{arch}} = \pi_\infty \circ \tau$ be the archimedean
 realization functor of the QOU :refterm[aether]{#aether}
 ([archimedean realization functor](#def:archimedean-realization-functor)),
@@ -20,11 +20,10 @@ $z \in \mathbb{C} \setminus \{0,1\}$, where:*
 
 - *(C1) The aether's mass-formula state sum is pentagon-coherent:
    $\tau_{\text{arch}}$ is a continuous, antisymmetric, real-valued
-   functional on $B(\mathbb{C})$ — the structural content provided by
+   functional on $B(\mathbb{C})$, so that $f(z)=\tau_{\text{arch}}([z])$ is continuous on $\mathbb{C}\setminus\{0,1\}$, satisfies $f(z^{-1})=-f(z)$ and $f(\bar z)=-f(z)$, and satisfies the five-term relation below — the structural content provided by
    the cosimplicial / :refterm[Yekutieli triple]{#yekutieli-triple} machinery
-   ([Cosimplicial crossed groupoid](#prop:cosimplicial-crossed-groupoid))
-   together with the archimedean limit assumed in the opening
-   banner.*
+   ([Cosimplicial crossed groupoid](#conj:cosimplicial-crossed-groupoid))
+   together with the [archimedean limit](#thm:dilogarithm-archimedean-limit).*
 - *(C2) Bloch-Suslin pentagon-uniqueness [`suslin1991`,
    `bloch2000`]: any continuous antisymmetric pentagon-coherent
    real-valued function on $\mathbb{C} \setminus \{0,1\}$ is a
@@ -38,14 +37,11 @@ identity*
 
 $$
   D(x) - D(y) + D\!\left(\tfrac{y}{x}\right)
-  - D\!\left(\tfrac{1-y^{-1}}{1-x^{-1}}\right)
-  + D\!\left(\tfrac{1-y}{1-x}\right) \;=\; 0.
+  - D\!\left(\tfrac{1-x^{-1}}{1-y^{-1}}\right)
+  + D\!\left(\tfrac{1-x}{1-y}\right) \;=\; 0
 $$
 
-> **Conjecture (conditional on [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$ under $\tau_{\mathrm{arch}}$](#conj:dilogarithm-archimedean-limit)).**
-> The upstream archimedean-limit conjecture is taken as a hypothesis, and
-> the Bloch-Suslin pentagon-uniqueness theorem [`suslin1991`,
-> `bloch2000`] is likewise taken as a hypothesis (cited, not re-proved).
-> The uniqueness statement is derived from these two hypotheses alone;
-> because the first is an open conjecture, the statement is recorded
-> as a conjecture.
+(Suslin's orientation \cite{suslin1991}. The order of the last two arguments matters: with them swapped the relation fails for $D$, for example at $x=0.3+0.7i$, $y=-0.4+0.2i$.)
+
+> **Proposition (conditional on (C1)).**
+> The archimedean limit is a theorem, and so is the Bloch-Suslin rigidity (C2): it is the Lean instance `QOU.Archimedean.blochSuslinRigidity_blochD` for the Bloch-Wigner function. Pentagon coherence (C1) is the one hypothesis. It rests on the open [cosimplicial crossed groupoid](#conj:cosimplicial-crossed-groupoid) conjecture, so the statement is a conditional proposition.

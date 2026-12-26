@@ -2,7 +2,7 @@
 
 See [Table 1](#tbl:atomic-braid-table1-data).
 
-*Each pair is one crossing. A $\mathfrak{p}\mathfrak{n}$ pair is one crossing $\sigma^{\pm 1}$, so the atomic braid is the image of a braid word and its closure is a knot or link. The $\mathfrak{p}\mathfrak{n}$ entry $\tfrac{1}{2}(\sigma + \sigma^{-1}) = \sigma - \tfrac{1}{2}(q - q^{-1})$ of Table 1 is the weight of that crossing: by linearity of the Markov trace, every trace-derived quantity computed with it is the mean of the values on the two closed braids with $\sigma$ and with $\sigma^{-1}$ at that crossing. The columns $c, d$ record the crossing, or for $\mathfrak{p}\mathfrak{n}$ twice its weight, as $c\,\sigma + d$.*
+*Each pair is one crossing. A $\mathfrak{p}\mathfrak{n}$ pair is one crossing whose sign is not fixed: Table 1 gives it the averaged weight $\tfrac{1}{2}(\sigma + \sigma^{-1}) = \sigma - \tfrac{1}{2}(q - q^{-1})$. Fixing a sign at every $\mathfrak{p}\mathfrak{n}$ crossing gives a braid word, whose closure is a :refterm[branch link]{#branch-link}; the atomic braid is the mean of these branches, not the image of a single braid. By linearity of the Markov trace, every trace-derived quantity computed with the averaged weight is the mean of the values on the two closed braids with $\sigma$ and with $\sigma^{-1}$ at that crossing. The columns $c, d$ record the crossing, or for $\mathfrak{p}\mathfrak{n}$ twice its weight, as $c\,\sigma + d$.*
 
 *The **ground-state ordering** is determined by:*
 
@@ -18,7 +18,7 @@ Table 1 — $\mathfrak{p}e$, $\mathfrak{n}e$, $ee$ — are part of the definitio
 not an optional dressing. It is therefore a different object from the
 electron-free nuclear core $\mathcal{B}_K \in H_{3A}(q)$, which places three
 quark strands on each nucleon and carries no electron content
-([notation register](../notation/notation-collisions.md)). The two are not two
+([notation register](#prose:notation-collisions)). The two are not two
 conventions for one braid: $H_{A+Z}(q)$ cannot contain a word on $3A$ strands
 at any $A$, since $A + Z < 3A$ whenever $Z \geq 1$. The symbol $\mathcal{A}$
 denotes the atom defined here; an element of $H_{3A}(q)$ is written

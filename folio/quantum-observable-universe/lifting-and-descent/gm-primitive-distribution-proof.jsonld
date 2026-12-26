@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gm-primitive-distribution",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gm-primitive-distribution",
+  "kind": "proof",
+  "title": "Proof that the primitive distribution acts as the invariant derivation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gm-primitive-distribution"
+  ],
+  "text": "gm-primitive-distribution-proof.md",
+  "provenance": "authored"
+}

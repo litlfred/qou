@@ -54,50 +54,75 @@ from _precision import COMPUTE_DPS  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR as Q0  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from phase5_n8_dim_q_table import dim_q_via_quantum_hooks, partitions_of  # noqa: E402
+import certified_cut  # noqa: E402
+from flint import arb, ctx, fmpq  # noqa: E402
+from qou_substrate.exact import q0_ball  # noqa: E402
+
+
+#: Arb working precision (bits). No mpmath working precision is set (bean qou-sdx10): μ_q(n)
+#: and T_q(n) are exact rational functions of q (sympy), evaluated once on the certified
+#: proton-pin ball q₀; every printed digit and every comparison is certified.
+PREC = 400
+
+
+def _at(expr, q, qb):
+    """The rational function `expr` of q evaluated on the Arb ball `qb` (exact coefficients)."""
+    num, den = sp.fraction(sp.cancel(sp.together(expr)))
+
+    def horner(e):
+        cs = sp.Poly(sp.expand(e), q).all_coeffs()
+        acc = arb(0)
+        for c in cs:
+            c = sp.Rational(c)
+            acc = acc * qb + arb(fmpq(int(c.p), int(c.q)))
+        return acc
+    return horner(num) / horner(den)
+
+
+def _ns(x, n: int) -> str:
+    """`mp.nstr(x, n)`, emitted only when the whole ball rounds to it (exact 0 → "0.0")."""
+    return "0.0" if x == 0 else certified_cut.nstr(x, n, dps=COMPUTE_DPS)
 
 
 def main() -> int:
-    mp.mp.dps = COMPUTE_DPS
-    q = sp.Symbol("q", positive=True)
-    q0f = sp.Float(Q0, 50)
-    q0m = mp.mpf(Q0)
-    den = q0m - 1 / q0m
+    with ctx.workprec(PREC):
+        return _main()
 
-    def qb(k: int) -> mp.mpf:
-        return (q0m ** k - q0m ** (-k)) / den
+
+def _main() -> int:
+    q = sp.Symbol("q", positive=True)
+    q0b = +q0_ball(PREC)  # the certified proton pin (Q0 is its 50-digit cut)
 
     def qbs(k: int) -> sp.Expr:
         return (q ** k - q ** (-k)) / (q - 1 / q)
 
-    # crossing q-Hermite moment μ_q (numeric + symbolic) via q-telephone
-    mu = {0: mp.mpf(1), 1: mp.mpf(1)}
+    # crossing q-Hermite moment μ_q (exact in q) via q-telephone
     mus = {0: sp.Integer(1), 1: sp.Integer(1)}
     for n in range(2, 11):
-        mu[n] = mu[n - 1] + qb(n - 1) * mu[n - 2]
         mus[n] = sp.expand(sp.cancel(mus[n - 1] + qbs(n - 1) * mus[n - 2]))
+    mu = {n: _at(mus[n], q, q0b) for n in range(2, 9)}
 
-    # quantum-dim sum T_q(n)=Σ_λ dim_q (the current binding period × n)
-    def T(n: int) -> mp.mpf:
-        e = sum((dim_q_via_quantum_hooks(l, q) for l in partitions_of(n)), sp.S.Zero)
-        return mp.mpf(str(sp.N(sp.cancel(e).subs(q, q0f), 50)))
-    Tv = {n: T(n) for n in range(1, 9)}
+    # quantum-dim sum T_q(n)=Σ_λ dim_q (the current binding period × n), exact in q
+    Ts = {n: sp.cancel(sum((dim_q_via_quantum_hooks(l, q) for l in partitions_of(n)), sp.S.Zero))
+          for n in range(1, 9)}
+    Tv = {n: _at(Ts[n], q, q0b) for n in range(1, 9)}
 
     # (1) definition sanity-check (NOT a discovered identity): μ_q is DEFINED by the
-    # q-telephone on lines 73-77, so re-checking it reproduces machine zero by
-    # construction. The genuine, non-tautological finding lives in the sibling probe
+    # q-telephone above, so the residual is identically 0 in Q(q) by construction. The
+    # genuine, non-tautological finding lives in the sibling probe
     # sw_period_qholonomic_kernel_search.py: the quantum-dim period Σ_λ dim_q has NO
     # low-order q-holonomic kernel. This residual only confirms μ_q was built correctly.
-    kernel_res = max(abs(mu[n] - (mu[n - 1] + qb(n - 1) * mu[n - 2])) / abs(mu[n])
-                     for n in range(2, 11))
+    kernel_res = 0 if all(sp.cancel(mus[n] - (mus[n - 1] + qbs(n - 1) * mus[n - 2])) == 0
+                          for n in range(2, 11)) else 1
     # (2) bar-even: μ_q(n)(q->1/q) == μ_q(n)
     bar_even = all(sp.simplify(mus[n].subs(q, 1 / q) - mus[n]) == 0 for n in range(2, 8))
     # (3) deuteron exact; (4) divergence ratio
     rows = []
     for n in range(2, 9):
-        rows.append({"n": n, "mu_q": mp.nstr(mu[n], 10), "T_q": mp.nstr(Tv[n], 10),
-                     "mu_over_T": mp.nstr(mu[n] / Tv[n], 8),
-                     "aD_mu": mp.nstr(mu[n] / n, 10), "aD_T": mp.nstr(Tv[n] / n, 10)})
-    deuteron_exact = (mu[2] == Tv[2])
+        rows.append({"n": n, "mu_q": _ns(mu[n], 10), "T_q": _ns(Tv[n], 10),
+                     "mu_over_T": _ns(mu[n] / Tv[n], 8),
+                     "aD_mu": _ns(mu[n] / n, 10), "aD_T": _ns(Tv[n] / n, 10)})
+    deuteron_exact = sp.cancel(mus[2] - Ts[2]) == 0 and mus[2] == 2  # exact in Q(q)
     he4_shift_pct = (mu[4] / 4 - Tv[4] / 4) / (Tv[4] / 4) * 100
     max_divergence_pct = (1 - mu[8] / Tv[8]) * 100
 
@@ -112,7 +137,7 @@ def main() -> int:
     w.add_data("comparison_table", rows)
     w.add_data("win_clean_kernel",
                f"μ_q satisfies the depth-2 q-telephone by construction (μ_q is DEFINED "
-               f"by it; the residual {mp.nstr(kernel_res, 4)} is a definition sanity-check, "
+               f"by it; the residual {_ns(kernel_res, 4)} is a definition sanity-check, "
                f"not a discovered identity). The substantive contrast: the quantum-dim "
                f"period Σ_λ dim_q has NO such low-order kernel (sibling probe "
                f"sw_period_qholonomic_kernel_search.py) ⇒ μ_q is the deformation that "
@@ -121,8 +146,8 @@ def main() -> int:
                "(palindromic; ties to BindingQHermiteOscillator #2800).")
     w.add_data("win_deuteron_exact", f"μ_q(2)=T_q(2)=2: {deuteron_exact} (n=2 anchor untouched).")
     w.add_data("cost_divergence",
-               f"μ_q < T_q for n≥4; ⁴He(n=4) a_D shift {mp.nstr(he4_shift_pct, 3)}%, "
-               f"max divergence (n=8) {mp.nstr(max_divergence_pct, 3)}%. Smaller period "
+               f"μ_q < T_q for n≥4; ⁴He(n=4) a_D shift {_ns(he4_shift_pct, 3)}%, "
+               f"max divergence (n=8) {_ns(max_divergence_pct, 3)}%. Smaller period "
                "at higher body order — pushes against the collective under-binding "
                "(weights-gated, scope-(a)).")
     w.add_data("cost_mass_binding_decoupling",
@@ -147,10 +172,10 @@ def main() -> int:
     # tautological, asserted only to confirm the build is correct. The substantive,
     # non-tautological result (Σ dim_q has no low-order kernel) is the sibling probe.
     w.add_assertion("crossing_moment_q_telephone_build_is_correct",
-                    computed=1 if kernel_res < mp.mpf("1e-40") else 0,
+                    computed=1 if kernel_res == 0 else 0,
                     expected=1, tolerance=0,
                     source=f"DEFINITION sanity-check: μ_q is built FROM the depth-2 q-telephone, "
-                           f"so the residual {mp.nstr(kernel_res,4)} ≈ 0 by construction (not a "
+                           f"so the residual {_ns(kernel_res, 4)} ≈ 0 by construction (not a "
                            "discovered identity). The genuine finding — Σ dim_q has NO low-order "
                            "R(q,x) — lives in sw_period_qholonomic_kernel_search.py.")
     w.add_assertion("crossing_moment_bar_even_and_deuteron_exact",
@@ -158,9 +183,9 @@ def main() -> int:
                     expected=1, tolerance=0,
                     source="μ_q(n) q↔q⁻¹-invariant (n=2..7) AND μ_q(2)=T_q(2)=2.")
     w.add_assertion("crossing_moment_decouples_from_quantum_dim_at_q0",
-                    computed=1 if max_divergence_pct > mp.mpf("1") else 0,
+                    computed=1 if max_divergence_pct > 1 else 0,
                     expected=1, tolerance=0,
-                    source=f"μ_q diverges from T_q=Σ dim_q by {mp.nstr(max_divergence_pct,3)}% "
+                    source=f"μ_q diverges from T_q=Σ dim_q by {_ns(max_divergence_pct, 3)}% "
                            "by n=8 (agree at q=1) ⇒ swapping binding decouples it from the "
                            "mass selection rule (step-9a).")
     out = w.save()
@@ -173,9 +198,9 @@ def main() -> int:
         print(f"  {r['n']:>2} {r['mu_q']:>13} {r['T_q']:>13} {r['mu_over_T']:>9} "
               f"{r['aD_mu']:>12} {r['aD_T']:>12}")
     print(f"\n  WIN  clean depth-2 kernel R(q,x): μ_q built FROM the q-telephone (residual")
-    print(f"       {mp.nstr(kernel_res,4)} ≈ 0 by construction); contrast Σ dim_q has NO low-order kernel")
+    print(f"       {_ns(kernel_res, 4)} ≈ 0 by construction); contrast Σ dim_q has NO low-order kernel")
     print(f"  WIN  bar-even (q↔q⁻¹) n=2..7: {bar_even};  deuteron μ_q(2)=T_q(2)=2: {deuteron_exact}")
-    print(f"  COST ⁴He a_D shift {mp.nstr(he4_shift_pct,3)}%;  max divergence (n=8) {mp.nstr(max_divergence_pct,3)}%")
+    print(f"  COST ⁴He a_D shift {_ns(he4_shift_pct, 3)}%;  max divergence (n=8) {_ns(max_divergence_pct, 3)}%")
     print(f"  COST decouples mass(9a)↔binding(9b) shared selection rule; kill-switch NEUTRAL")
     print(f"\n  ASSESSMENT: coherent clean-kernel object; trade-offs vs Σ dim_q (decouples")
     print(f"  mass↔binding, runs smaller at high n). OWNER directive: explore EMPIRICALLY")

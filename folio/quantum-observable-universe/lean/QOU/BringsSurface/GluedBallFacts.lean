@@ -133,7 +133,8 @@ theorem budget (d α r g : ℝ) (hd : 0 ≤ d) (hα : 0 ≤ α) (hr0 : 0 ≤ r) 
     rw [this, geom_sum_eq (ne_of_lt hr1), le_div_iff₀ h1]
     have : 0 ≤ r ^ n := pow_nonneg hr0 n
     have h2 : (r ^ n - 1) / (r - 1) * (1 - r) = 1 - r ^ n := by
-      field_simp [show r - 1 ≠ 0 by linarith]; ring
+      have e := mul_inv_cancel₀ (show r - 1 ≠ 0 by linarith)
+      linear_combination (1 - r ^ n) * e
     rw [mul_assoc, h2]; nlinarith
   have hc : 0 ≤ d / 4 * α := by positivity
   calc ∑ j ∈ Finset.range n, d / 4 * (α * r ^ (j + 1))
@@ -141,7 +142,8 @@ theorem budget (d α r g : ℝ) (hd : 0 ≤ d) (hα : 0 ≤ α) (hr0 : 0 ≤ r) 
         rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by ring
     _ ≤ d / 4 * α * (r / (1 - r)) := mul_le_mul_of_nonneg_left hgeom hc
     _ < g := by
-        rw [show d / 4 * α * (r / (1 - r)) = d * α * r / (4 * (1 - r)) by field_simp]
+        rw [show d / 4 * α * (r / (1 - r)) = d * α * r / (4 * (1 - r)) by
+          rw [mul_comm 4 (1 - r), ← div_div]; ring]
         rw [div_lt_iff₀ (by positivity)]; linarith
 
 /-! ## 6. Disphenoid metric window -/
@@ -172,7 +174,11 @@ theorem crossing_signs (q : ℝ) (hq : 0 < q) (n : ℕ) :
     (q ^ 2) ^ 2 * (q ^ 4) ^ 2 = q ^ 12 ∧
     (-(q⁻¹ ^ 2)) ^ (2 * n + 1) < 0 ∧ 0 < (-(q⁻¹ ^ 2)) ^ (2 * n) := by
   have hq0 : q ≠ 0 := hq.ne'
-  refine ⟨by field_simp, by field_simp, by ring, ?_, ?_⟩
+  have e := inv_mul_cancel₀ hq0
+  refine ⟨?_, ?_, by ring, ?_, ?_⟩
+  · rw [← mul_pow, ← mul_pow, e, one_pow, one_pow]
+  · linear_combination
+      (q ^ 4 * (q⁻¹ * q) ^ 3 + q ^ 4 * (q⁻¹ * q) ^ 2 + q ^ 4 * (q⁻¹ * q) + q ^ 4) * e
   · rw [pow_succ, pow_mul, neg_sq]
     exact mul_neg_of_pos_of_neg (by positivity) (by simp; positivity)
   · rw [pow_mul, neg_sq]; positivity

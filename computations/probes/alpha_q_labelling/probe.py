@@ -29,6 +29,7 @@ from codata_constants import M_E_MEV  # noqa: E402
 from nuclear_shell_term import ShellTerm  # noqa: E402
 from coulomb_energy import coulomb_energy_mev  # noqa: E402
 import diagnose as D  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 mpf = mp.mpf
 MT = json.loads((ROOT / "computations/mass-table-comprehensive.witness.json").read_text(), parse_float=str)
@@ -200,7 +201,7 @@ def compute_chunk(i: int, n_chunks: int) -> None:
         out[f"{Z},{N}"] = rec
         if n % 100 == 0:
             print("chunk", i, "progress", n, len(keys), flush=True)
-    (HERE / f"part-{i}-of-{n_chunks}.json").write_text(json.dumps(out) + "\n")
+    (HERE / f"part-{i}-of-{n_chunks}.json").write_text(json.dumps(out, default=_mpf_strict_json_default) + "\n")
 
 
 def main() -> int:
@@ -268,10 +269,10 @@ def main() -> int:
             return x
         return mp.nstr(x, 8)
     out = ser(res)
-    (HERE / "result.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "result.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=_mpf_strict_json_default) + "\n")
     (HERE / "binding-by-arm.json").write_text(json.dumps(
-        {f"{Z},{N}": {a: mp.nstr(arms[a][(Z, N)], 12) for a in arms} for (Z, N) in keys}, indent=0) + "\n")
-    print(json.dumps(out, indent=1, ensure_ascii=False))
+        {f"{Z},{N}": {a: mp.nstr(arms[a][(Z, N)], 12) for a in arms} for (Z, N) in keys}, indent=0, default=_mpf_strict_json_default) + "\n")
+    print(json.dumps(out, indent=1, ensure_ascii=False, default=_mpf_strict_json_default))
     return 0
 
 

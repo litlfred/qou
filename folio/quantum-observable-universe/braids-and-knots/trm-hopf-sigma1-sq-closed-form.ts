@@ -3,13 +3,14 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:trm-hopf-sigma1-sq-closed-form",
   lean: {
-    ref: "qou:BraidKnotOctonion.TrMHopfSigma1SqClosedForm",
+    ref: "qou:QOU.Braiding.trM_sigma1_sq_closed_form",
     validation: "not_checked",
   },
   title: "Closed form for the canonical Markov trace of $\\sigma_1^2$ (positive Hopf braid)",
   tags: ["hecke-algebra", "markov-trace", "closed-form", "hopf-braid", "binomial-series"],
   uses: ["thm:markov-trace-ring-level"],
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "Statement narrowed (owner standing rule 2026-12-11, rules 2 and 3): the hypotheses on tr_M (linearity, tr_M(1) = 1, tr_M(σ₁) = z with (q²+1)z = q³) are stated, and the closed form is given fraction-free. The value at q_0, the equivalent forms, the Q_β paragraph and the ε-coefficients moved to rem:trm-hopf-sigma1-sq-context. New Lean sibling trm-hopf-sigma1-sq-closed-form.lean derives tr(σ²) = (q − q⁻¹)z + 1 from the quadratic relation (trM_sigma_sq_of_quadratic) and the closed form (trM_sigma1_sq_closed_form); axioms propext, Quot.sound. The old class TrMHopfSigma1SqClosedForm, which assumed the value, is no longer the ref." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration TrMHopfSigma1SqClosedForm is a class whose field asserts the closed form; the identity $(q-q^{-1})z + 1 = (q^4+1)/(q^2+1)$ at $z = q^3/(q^2+1)$ is proved as `QOU.QBeta.JonesNormalisation.trace_sigma_sq_conventionD`, while the step $\\mathrm{tr}_M(\\sigma_1^2) = (q-q^{-1})z + 1$ from the quadratic relation and the Markov property, the alternative closed forms and the $\\varepsilon$-expansion are not formalised." },
     {
       kind: "note",

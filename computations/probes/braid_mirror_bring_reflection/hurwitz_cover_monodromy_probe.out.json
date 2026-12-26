@@ -1,0 +1,21 @@
+{
+ "dimH1": 8,
+ "n_schreier_generators": 721,
+ "R0_involution": true,
+ "P5_rho_commutes_with_deck": true,
+ "R0_vs_deck": {
+  "R0_commutes_with_all_deck": false
+ },
+ "P6_mirror_eq_R0_conj": {
+  "holds": true,
+  "n_fail": 0
+ },
+ "P7_mirror_eq_identity": {
+  "holds": true,
+  "n_fail": 0
+ },
+ "P8_image_size": 1,
+ "P8_distinct_generator_images": 1,
+ "rank_R0_plus_1": 4,
+ "answer_yes": false
+}

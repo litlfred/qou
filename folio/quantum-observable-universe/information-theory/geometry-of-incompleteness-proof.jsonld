@@ -12,7 +12,7 @@
   ],
   "label": "prf:geometry-of-incompleteness",
   "kind": "proof",
-  "title": "Proof that a Turing-complete QOU has a nonempty horizon",
+  "title": "Proof that inaccessible degree-0 data exist",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness",
     "papers/quantum-observable-universe/blocks/def-computational-boundary",

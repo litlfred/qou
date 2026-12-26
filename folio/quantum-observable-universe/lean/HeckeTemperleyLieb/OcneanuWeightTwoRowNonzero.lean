@@ -56,45 +56,12 @@ open YoungDiagram
 /-- **A cell's hook length is positive** — its own arm contains it. -/
 theorem hookLength_pos {mu : YoungDiagram} {c : ℕ × ℕ} (hc : c ∈ mu.cells) :
     0 < hookLength mu c := by
-  classical
   have hmem : c ∈ mu.cells.filter (fun d => d.1 = c.1 ∧ c.2 ≤ d.2) := by
     simp [Finset.mem_filter, hc]
   have h1 : 0 < (mu.cells.filter (fun d => d.1 = c.1 ∧ c.2 ≤ d.2)).card :=
     Finset.card_pos.mpr ⟨c, hmem⟩
   simp only [hookLength]
   omega
-
-/-- **The numerator factor at convention `D`, in closed form.**
-
-`q² − 1 − q·z = −1/(q²+1)` at `z = q³/(q²+1)`, which collapses the two terms into
-a single difference of powers. -/
-theorem ocneanuNumFactor_conventionD {R : Type*} [Field R] (q : R)
-    (hq21 : q ^ 2 + 1 ≠ 0) (i j : ℕ) :
-    q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 / (q ^ 2 + 1)))
-        + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1))
-      = (q ^ (2 * j + 4) - q ^ (2 * i)) / (q ^ 2 + 1) := by
-  field_simp
-  ring
-
-/-- **The numerator factor is nonzero off content `−2`**, given `hgen`.
-
-`i ≤ j + 1` is what an at-most-two-row shape supplies (`i ≤ 1 ≤ j + 1`); it makes
-the exponent gap `j + 2 - i` positive, and `hgen` does the rest. -/
-theorem ocneanuNumFactor_conventionD_ne_zero {R : Type*} [Field R] (q : R)
-    (hq0 : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ k : ℕ, 0 < k → (q ^ 2 : R) ^ k ≠ 1) (i j : ℕ) (hij : i ≤ j + 1) :
-    q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 / (q ^ 2 + 1)))
-        + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1)) ≠ 0 := by
-  rw [ocneanuNumFactor_conventionD q hq21 i j]
-  refine div_ne_zero ?_ hq21
-  have hsplit : q ^ (2 * j + 4) - q ^ (2 * i)
-      = q ^ (2 * i) * ((q ^ 2) ^ (j + 2 - i) - 1) := by
-    rw [mul_sub, mul_one, ← pow_mul, ← pow_add]
-    congr 2
-    omega
-  rw [hsplit]
-  exact mul_ne_zero (pow_ne_zero _ hq0)
-    (sub_ne_zero_of_ne (hgen _ (by omega)))
 
 /-- **At most two rows means every cell has `i ≤ 1`.** -/
 theorem row_le_one_of_rowLen_two_eq_zero {mu : YoungDiagram} (h : mu.rowLen 2 = 0)
@@ -104,24 +71,94 @@ theorem row_le_one_of_rowLen_two_eq_zero {mu : YoungDiagram} (h : mu.rowLen 2 = 
   rw [mem_iff_lt_rowLen, h] at h2
   omega
 
+/-! ### Ring form
+
+Over a commutative ring the per-cell numerator at `z = q³·(q²+1)⁻¹` is a unit times a power
+difference, so under unit hypotheses (the ring reading of `q ≠ 0`, `q² + 1 ≠ 0` and the
+genericity `hgen`) every factor, and hence the weight of an at-most-two-row shape, is a unit.
+The field statements below are corollaries. -/
+
+/-- **The numerator factor at convention `D`, ring form**: with `u = Ring.inverse (q²+1)`,
+`q^{2i}(q² − 1 − q·q³u) + q^{2j+1}·q³u = (q^{2j+4} − q^{2i})·u` when `q² + 1` is a unit. -/
+theorem ocneanuNumFactor_conventionD_eq_mul_inverse {S : Type*} [CommRing S] (q : S)
+    (hq21 : IsUnit (q ^ 2 + 1)) (i j : ℕ) :
+    q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
+        + q ^ (2 * j + 1) * (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+      = (q ^ (2 * j + 4) - q ^ (2 * i)) * Ring.inverse (q ^ 2 + 1) := by
+  have e : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq21
+  linear_combination (-(q ^ (2 * i) * (q ^ 2 - 1))) * e
+
+/-- **The numerator factor is a unit off content `−2`**, ring form. -/
+theorem ocneanuNumFactor_conventionD_isUnit {S : Type*} [CommRing S] (q : S)
+    (hq0 : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
+    (hgen : ∀ k : ℕ, 0 < k → IsUnit (1 - (q ^ 2 : S) ^ k)) (i j : ℕ) (hij : i ≤ j + 1) :
+    IsUnit (q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
+        + q ^ (2 * j + 1) * (q ^ 3 * Ring.inverse (q ^ 2 + 1))) := by
+  rw [ocneanuNumFactor_conventionD_eq_mul_inverse q hq21 i j]
+  have hsplit : q ^ (2 * j + 4) - q ^ (2 * i)
+      = -(q ^ (2 * i) * (1 - (q ^ 2) ^ (j + 2 - i))) := by
+    rw [mul_sub, mul_one, ← pow_mul, ← pow_add, show 2 * i + 2 * (j + 2 - i) = 2 * j + 4 by omega]
+    ring
+  rw [hsplit]
+  exact ((hq0.pow _).mul (hgen _ (by omega))).neg.mul hq21.ringInverse
+
+/-- **The Ocneanu weight is a unit on the at-most-two-row shapes** at convention `D`,
+ring form, under the unit reading of the genericity hypothesis. -/
+theorem ocneanuWeight_conventionD_isUnit_of_two_rows {S : Type*} [CommRing S] (q : S)
+    (hq0 : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
+    (hgen : ∀ k : ℕ, 0 < k → IsUnit (1 - (q ^ 2 : S) ^ k))
+    (mu : YoungDiagram) (h : mu.rowLen 2 = 0) :
+    IsUnit (ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) mu) := by
+  rw [ocneanuWeight]
+  refine (IsUnit.prod_iff.mpr ?_).mul (IsUnit.ringInverse (IsUnit.prod_iff.mpr ?_))
+  · intro c hc
+    exact ocneanuNumFactor_conventionD_isUnit q hq0 hq21 hgen c.1 c.2
+      (le_trans (row_le_one_of_rowLen_two_eq_zero h hc) (by omega))
+  · intro c hc
+    have : q ^ (2 * hookLength mu c) - 1 = -(1 - (q ^ 2) ^ hookLength mu c) := by
+      rw [pow_mul]; ring
+    rw [this]
+    exact (hgen _ (hookLength_pos hc)).neg
+
+variable {R : Type*} [Field R]
+
+/-- **The numerator factor at convention `D`, in closed form.**
+
+`q² − 1 − q·z = −1/(q²+1)` at `z = q³/(q²+1)`, which collapses the two terms into
+a single difference of powers. -/
+theorem ocneanuNumFactor_conventionD (q : R)
+    (hq21 : q ^ 2 + 1 ≠ 0) (i j : ℕ) :
+    q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 / (q ^ 2 + 1)))
+        + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1))
+      = (q ^ (2 * j + 4) - q ^ (2 * i)) / (q ^ 2 + 1) := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using
+    ocneanuNumFactor_conventionD_eq_mul_inverse q (Ne.isUnit hq21) i j
+
+/-- **The numerator factor is nonzero off content `−2`**, given `hgen`.
+
+`i ≤ j + 1` is what an at-most-two-row shape supplies (`i ≤ 1 ≤ j + 1`); it makes
+the exponent gap `j + 2 - i` positive, and `hgen` does the rest. -/
+theorem ocneanuNumFactor_conventionD_ne_zero (q : R)
+    (hq0 : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
+    (hgen : ∀ k : ℕ, 0 < k → (q ^ 2 : R) ^ k ≠ 1) (i j : ℕ) (hij : i ≤ j + 1) :
+    q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 / (q ^ 2 + 1)))
+        + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1)) ≠ 0 := by
+  have h := (ocneanuNumFactor_conventionD_isUnit q (Ne.isUnit hq0) (Ne.isUnit hq21)
+    (fun k hk => Ne.isUnit (sub_ne_zero.mpr (hgen k hk).symm)) i j hij).ne_zero
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
+
 /-- **The Ocneanu weight is nonzero on the at-most-two-row shapes** at convention
 `D`, under exactly the genericity `wtrace` already carries.
 
 Complementary to `ocneanuWeight_conventionD_eq_zero_of_three_rows`, and — see the
 module docstring — **not** conditional on Wenzl's theorem. -/
-theorem ocneanuWeight_conventionD_ne_zero_of_two_rows {R : Type*} [Field R] (q : R)
+theorem ocneanuWeight_conventionD_ne_zero_of_two_rows (q : R)
     (hq0 : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
     (hgen : ∀ k : ℕ, 0 < k → (q ^ 2 : R) ^ k ≠ 1)
     (mu : YoungDiagram) (h : mu.rowLen 2 = 0) :
     ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu ≠ 0 := by
-  rw [ocneanuWeight_eq_div]
-  refine div_ne_zero (Finset.prod_ne_zero_iff.mpr ?_) (Finset.prod_ne_zero_iff.mpr ?_)
-  · intro c hc
-    exact ocneanuNumFactor_conventionD_ne_zero q hq0 hq21 hgen c.1 c.2
-      (le_trans (row_le_one_of_rowLen_two_eq_zero h hc) (by omega))
-  · intro c hc
-    refine sub_ne_zero_of_ne ?_
-    rw [pow_mul]
-    exact hgen _ (hookLength_pos hc)
+  have h := (ocneanuWeight_conventionD_isUnit_of_two_rows q (Ne.isUnit hq0) (Ne.isUnit hq21)
+    (fun k hk => Ne.isUnit (sub_ne_zero.mpr (hgen k hk).symm)) mu h).ne_zero
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
 
 end QOU.SchurWeyl

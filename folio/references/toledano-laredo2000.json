@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "toledano-laredo2000",
+  "type": "article",
+  "title": "A Kohno-Drinfeld theorem for quantum Weyl groups",
+  "author": [
+    {
+      "family": "Toledano Laredo",
+      "given": "Valerio"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "number": "arXiv:math/0009181",
+  "URL": "https://arxiv.org/abs/math/0009181",
+  "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); licence not checked; light ingest, nothing placed in library/. Casimir-connection monodromy equals the quantum Weyl group action. Bridge A prior art."
+}

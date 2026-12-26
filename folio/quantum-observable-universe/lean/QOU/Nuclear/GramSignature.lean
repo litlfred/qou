@@ -146,7 +146,7 @@ namespace QOU.QBeta.GramSignature
 
 section Indefinite
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 omit [IsStrictOrderedRing R] in
 /-- **A form with a negative diagonal entry is not positive semidefinite.**
@@ -179,7 +179,7 @@ end Indefinite
 
 section TraceForm
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- **The trace form on `M₂` has signature `(3,1)`.**
@@ -225,7 +225,7 @@ end TraceForm
 
 section StarForm
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- **The star form is a sum of squares on each `M_d` block — hence positive.**
@@ -340,7 +340,7 @@ two competing "Planck lengths" as the Reeb *share* (`ℏ_q ≈ 0.0991`) and the
 normalising *total* (`ℓ_P ≡ 1`), rather than as contradictory values. -/
 theorem reeb_coefficient_eq_hbar_q (q : R) (hq : q ≠ 0) :
     1 - q⁻¹ = (q - 1) / q := by
-  field_simp
+  rw [eq_div_iff hq]; linear_combination (-1 : R) * mul_inv_cancel₀ hq
 
 /-- **…and the two Dirac coefficients are a convex combination.**
 

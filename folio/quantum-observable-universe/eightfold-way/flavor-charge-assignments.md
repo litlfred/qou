@@ -1,15 +1,16 @@
 The $A_2$ weight lattice of [the $A_2$
 proposition](#prop:a2-from-three-strands)
 assigns two quantum numbers to each state: the third component of
-isospin $I_3$ and the hypercharge $Y$, related to the fundamental
+isospin $I_3$ and the strong hypercharge $Y_s = B + S$, related to the fundamental
 weights by
 $$
   I_3 = \tfrac{1}{2}(\lambda_1 - \lambda_2),
   \qquad
-  Y   = \tfrac{1}{3}(\lambda_1 + \lambda_2).
+  Y_s = \tfrac{1}{3}(\lambda_1 + \lambda_2).
 $$
 The electric charge is then the Gell-Mann--Nishijima relation
-$Q = I_3 + Y/2$.
+$Q = I_3 + Y_s/2$. (The weak hypercharge $Y$ used elsewhere in the paper is
+normalised by $Q = T_3 + Y$.)
 
 **Derived quantity: isospin $I_3$.**
 The writhe-to-isospin map $w \mapsto I_3$ is derived in the framework
@@ -22,21 +23,21 @@ The nucleon braid word $(\sigma_i\sigma_{i+1}^{-1})^3$ is the same for
 both nucleons and has writhe $0$, so on the word itself the writhe does not
 separate them; there $I_3$ is the weight of the up and down strand labels.
 
-**Open quantity: hypercharge $Y$.**
-The proton and neutron share $Y = +1$ while their writhes differ. This
-falsifies every *injective* map from the writhe to $Y$, in particular the
-linear map $Y = c\,w$ that a framing phase $q^{w c}$ would give. It does not
+**Open quantity: hypercharge.**
+The proton and neutron share $Y_s = +1$ while their writhes differ. This
+falsifies every *injective* map from the writhe to $Y_s$, in particular the
+linear map $Y_s = c\,w$ that a framing phase $q^{w c}$ would give. It does not
 falsify every function of the writhe: a non-injective one such as
-$Y = w^2/4$ passes the proton–neutron test. What does force a second
+$Y_s = w^2/4$ passes the proton–neutron test. What does force a second
 invariant is the charge side. The quark charges are not a function of the
 writhe (the anti-up and down crossings share the writhe $-1$ but carry
 $-\tfrac{2}{3}$ and $-\tfrac{1}{3}$; see [the Coulomb-charge
 definition](#def:coulomb-charge)), and if both $Q$ and $I_3$ were
-functions of the writhe then so would be $Y = 2(Q - I_3)$. Since $I_3$ is
+functions of the writhe then so would be $Y_s = 2(Q - I_3)$. Since $I_3$ is
 read here as the writhe coordinate, a hypercharge independent of the
 writhe requires a charge $Q$ that is not the halved writhe. The framework
 therefore requires a second invariant, independent of the writhe, to
-instantiate $Y$.
+instantiate $Y_s$.
 
 The candidate direction, recorded without endorsement, is the
 *ribbon-framing twist*.  In the categorical braid representation,
@@ -61,13 +62,14 @@ derived right-hand side yet.
 Neither the candidate nor any alternative has been wired.  Any hypercharge
 proposal must pass two batteries before instantiating the class:
 
-1. **Gell-Mann--Nishijima consistency:** $Q = I_3 + Y/2$ must hold
+1. **Gell-Mann--Nishijima consistency:** $Q = I_3 + Y_s/2$ must hold
    against an independently derived $Q$ and $I_3$ on the nucleon doublet,
    without tuning a coupling. No derived $Q$ exists yet, so this battery
    cannot currently be run against anything but the Standard-Model table.
-2. **First-generation spectrum:** The $Y$ values of $u, d, e^-,
-   \nu_e$ must reproduce $\{+1/3, +1/3, -1, -1\}$ (left-handed) and
-   $\{+4/3, -2/3, -2, 0\}$ (right-handed), satisfying the $\mathbb{Z}_6$
+2. **First-generation spectrum:** Read in the weak normalisation
+   $Y = Q - T_3$, the values on $u, d, e^-,
+   \nu_e$ must reproduce $\{+1/6, +1/6, -1/2, -1/2\}$ (left-handed) and
+   $\{+2/3, -1/3, -1, 0\}$ (right-handed), satisfying the $\mathbb{Z}_6$
    compatibility relations of John C. Baez and John Huerta \cite{baez-huerta2010}.
 
 A candidate requiring a fitted scale to pass either battery is a fit,
@@ -81,8 +83,9 @@ collapses to a single linear equation per flavour, and the surviving count
 is multiset counting. The following are proved:
 
 1. **The spectrum battery is exactly $T = 3Q$.** Both the candidate
-   $Y_t = 2(Q_{\mathrm{twist}} - I_3)$ and the target $Y = 2(Q - I_3)$ carry
-   the same $-2I_3$, which cancels. What remains is
+   $Y_t = 2(Q_{\mathrm{twist}} - I_3)$ and the target $Y_s = 2(Q - I_3)$ carry
+   the same $-2I_3$, which cancels (in the weak normalisation both carry
+   the same $-T_3$). What remains is
    $Q_{\mathrm{twist}} = Q$ --- the defining equation of
    $Q_{\mathrm{twist}}$, not a test of it. The battery constrains nothing
    about isospin.
@@ -110,7 +113,7 @@ The open content is unchanged and is the whole question: whether the twist
 multisets are *forced* by the framework's braid words rather than
 only consistent with them.
 
-**A derived-twist repair, tested and refuted (scope-(a)).**
+**A derived-twist repair, tested and refuted.**
 The defect above is that $t$ is a free label. The natural repair is to
 replace it with the *canonical* twist of the ribbon category --- on a
 simple object the twist acts by a scalar whose exponent is the content sum
@@ -119,30 +122,30 @@ integer. Taking $Q = c(\lambda)/3$ is parameter-free. It does not work: at
 $n = 3$ the content sums are $\{3, 0, -3\}$, giving the *integer*
 charges $\{+1, 0, -1\}$ with no third-integer charge at all, and no
 $n \le 8$ yields both quark charges $\{+2/3, -1/3\}$
-. This is scope-(a) for
+. This is a route-specific negative for
 the plain content-sum reading, not an exclusion of the ribbon route: other
 normalisations remain untested.
 
 **What the hypercharge must supply for a Coulomb term.**
 On the nucleon doublet :refterm[lepton number]{#lepton-number-categorical} vanishes, so the Gell-Mann--Nishijima
-hypercharge equals the baryon number, $Y = B = 1$ for both proton and
+hypercharge equals the baryon number, $Y_s = B = 1$ for both proton and
 neutron. Per strand this is $B = \tfrac{1}{3}$, and the strand charge
 $Q = T_3 + B/2$ gives $u \mapsto \tfrac{2}{3}$, $d \mapsto -\tfrac{1}{3}$
 and a three-strand block with $a$ up strands the charge $a - 1$. So on the
-baryon sector the content of $Y$ is a derived reading of $B$; the
-non-strange identification $Y = B$ with the Milnor triple linking number of
+baryon sector the content of $Y_s$ is a derived reading of $B$; the
+non-strange identification $Y_s = B$ with the Milnor triple linking number of
 the three colour tubes is a conjecture with no instance, and the lepton
-sector further needs a lepton number for $Y = B - L$.
+sector further needs a lepton number for the weak hypercharge of the left-handed doublets, $2Y = B - L$.
 
 Hypercharge alone does not give a Coulomb pair term. The exchange of the
 unbroken neutral bosons between two particles has charge factor
-$g^2\,T_3T_3' + g'^2\,(Y/2)(Y'/2)$, with no $T_3 \otimes Y$ cross term. On two
-three-quark blocks ($Y = 1$, $T_3 = \pm\tfrac{1}{2}$) it takes the same value
+$g^2\,T_3T_3' + g'^2\,YY'$ (weak hypercharge, $Q = T_3 + Y$), with no $T_3 \otimes Y$ cross term. On two
+three-quark blocks ($Y = \tfrac{1}{2}$, $T_3 = \pm\tfrac{1}{2}$) it takes the same value
 on the proton pair and the neutron pair: it is an isospin coupling with no
 Coulomb part. It splits identically as
 
 $$
-  g^2\,T_3T_3' + g'^2\,\tfrac{Y}{2}\tfrac{Y'}{2}
+  g^2\,T_3T_3' + g'^2\,YY'
   = e^2\,QQ' + g_Z^2\,(T_3 - s^2 Q)(T_3' - s^2 Q'),
 $$
 
@@ -155,7 +158,7 @@ $g'^2 = 0$. Coulomb is therefore the unbroken $W^3 + B$ exchange minus the
 $Z$ exchange, and it needs, besides $Y$: the mixing $s^2 = \sin^2\theta_W$,
 and a $Z$ mass scale that removes the second term at nuclear distance.
 Neither is derived in this framework: the electroweak torus-link triplet
-of [the electroweak conjecture](#conj:electroweak-higgs-torus-link-triplet)
+of [the electroweak identification](#ident:electroweak-higgs-torus-link-triplet)
 orders $m_W < m_Z < m_H$ by crossing number but fixes no absolute scale.
 
 **Split-bundle framing $F = V_2 \oplus W_3^*$ and conditional hypercharge coupling.**
@@ -167,12 +170,12 @@ q^5/(q^4+q^2+1)$, separated from $z_2$ by the identity $z_2 - z_3 =
 q^3 / ((q^2+1)(q^4+q^2+1)) \neq 0$) inside $F = V_2 \oplus W_3^*$, then over
 any field of characteristic outside $\{2, 3\}$ the traceless centralizer
 $\mathrm{diag}(y_2, y_2, y_3, y_3, y_3)$ satisfies $2 y_2 + 3 y_3 = 0$ if and
-only if $y_3 = -\tfrac{2}{3} y_2$.  Fixing the doublet normalisation $y_2 = 1$
-pins $y_3 = -\tfrac{2}{3}$, gives the exterior-pair quark doublet in $V_2 \otimes
-W_3^*$ hypercharge $y_2 + y_3 = +\tfrac{1}{3}$, and yields the Killing traces
-$\mathrm{tr}(T_3^2) = \tfrac{1}{2}$ and $\mathrm{tr}((Y_F/2)^2) = \tfrac{5}{6}$,
+only if $y_3 = -\tfrac{2}{3} y_2$.  Fixing the doublet normalisation $y_2 = \tfrac12$ ($Q = T_3 + Y$)
+pins $y_3 = -\tfrac{1}{3}$, gives the exterior-pair quark doublet in $V_2 \otimes
+W_3^*$ hypercharge $y_2 + y_3 = +\tfrac{1}{6}$, and yields the Killing traces
+$\mathrm{tr}(T_3^2) = \tfrac{1}{2}$ and $\mathrm{tr}(Y_F^2) = \tfrac{5}{6}$,
 hence the unrenormalized Weinberg ratio
-$\mathrm{tr}(T_3^2)/(\mathrm{tr}(T_3^2) + \mathrm{tr}((Y_F/2)^2)) = \tfrac{3}{8}$.
+$\mathrm{tr}(T_3^2)/(\mathrm{tr}(T_3^2) + \mathrm{tr}(Y_F^2)) = \tfrac{3}{8}$.
 On single strands, combining the weak-crossing sign $s_2 \in \{\pm 1\}$ with the
 $W_3$ versus $W_3^*$ triality orientation $\tau_3 \in \{\pm 1\}$ via
 $Q = \tfrac{1}{2} s_2 + \tfrac{1}{6} \tau_3$ reproduces

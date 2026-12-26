@@ -42,6 +42,20 @@ one whose weighting hits 1.585 would be a FIT and is NOT made here.
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 import time
@@ -182,8 +196,11 @@ def main():
     q0 = Q_MP
 
     # ── target context (0 fit; reported, never inverted into any derivation) ──
-    MU3 = 0.4708      # AdditiveResidualSimplex #4320 (MeV)
-    C3_LIFTED = 0.297  # #4364 H₉ cabled-Borromean complete finite-type sum (MeV)
+    _simplex_w = json.loads(
+        (HERE / "deltalambda-kappa-interface-residual-simplex.witness.json").read_text(encoding="utf-8")
+    )
+    MU3 = float(_simplex_w["results"]["exact_simplex_decomposition"]["mu3_triangle_3body"])  # AdditiveResidualSimplex #4320 (MeV)
+    C3_LIFTED = float(c3_cluster_mev_str())  # #4364 H₉ cabled-Borromean complete finite-type sum (MeV)
     R_STAR = MU3 / C3_LIFTED
 
     _log("── (1) Borromean band word + strand-forgetting ──")
@@ -322,7 +339,7 @@ def main():
     wit.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         wit, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(wit, indent=2))
+    atomic_write_json(out, wit, indent=2, ensure_ascii=True)
     _log(f"witness → {out}")
     _log(f"VERDICT: {verdict}  closes={closes}  wall={wit['wall_seconds']}s")
 

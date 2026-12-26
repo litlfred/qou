@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sim-q-parallel-transport",
+  "@type": [
+    "folio-assistant-core:Simulator"
+  ],
+  "label": "sim:q-parallel-transport",
+  "kind": "simulator",
+  "title": "Parallel transport round the triangle of $V$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pion-half-figure-eight",
+    "papers/quantum-observable-universe/blocks/ex-q-connection"
+  ],
+  "tags": [
+    "parallel-transport",
+    "holonomy",
+    "gauss-bonnet",
+    "construction",
+    "illustrative-q",
+    "simulation"
+  ],
+  "text": "q-parallel-transport-sim.md",
+  "provenance": "authored"
+}

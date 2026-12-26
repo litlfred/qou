@@ -85,6 +85,7 @@ Anchor: the MUON pin, which is the only convention-free one — the proton pin i
 fixed *through* `F_Bor` and so presupposes what is under test.
 """
 
+import json
 import os
 import subprocess
 import sys
@@ -124,12 +125,22 @@ QB_ERR = mp.mpf(str(C.Q_BETA_MEV_ERR))
 # it is perturbed below. Reconstructing F rather than re-deriving it costs ~1.5e-8
 # absolute on z_decay -- 0.02 sigma against a 0.386 gap, and asserted as a
 # tolerance rather than assumed away.
-F_REQUIRED_TRM = mp.mpf("1.75923699054610623")
+_ADMISSIBLE_BASE_W = json.loads(
+    (HERE / "qbeta-d-frame-admissible-base-correction-search.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+_REQ_MARKOV_W = json.loads(
+    (HERE / "qbeta-d-frame-required-markov-parameter.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+F_REQUIRED_TRM = mp.mpf(str(_ADMISSIBLE_BASE_W["data"]["F_required_trM"]))
 
 # Committed values this probe must reproduce before its bars mean anything.
 COMMITTED_Z_CAP = mp.mpf("0.6126880506382724")
 COMMITTED_Z_MASS = mp.mpf("0.6128126508361218")
-COMMITTED_Z_DECAY = mp.mpf("0.998500302563013")
+COMMITTED_Z_DECAY = mp.mpf(str(_REQ_MARKOV_W["data"]["required"]["tr_M base"]["z_required"]))
 K_WALL_PCT = mp.mpf("6.31")          # Step 14: closest parameter-free K correction
 
 
@@ -175,7 +186,7 @@ def determinations(r_mu, r_p, me, qb) -> dict:
     # --- mass: the measured m_p read back through the symbolic trace ---
     b2, b3 = q0 + 1 / q0, q0 ** 2 + 1 + 1 / q0 ** 2
     trM_req = ((r_p / 2 + 6) / r_mu) / (b2 * b3 / q0 ** 3)
-    z_mass = mp.findroot(lambda zz: F_TR(q0, zz) - trM_req, z_cap)
+    z_mass = mp.findroot(lambda zz: F_TR(q0, zz) - trM_req, z_cap)  # measured-inverse: trM_req is read back from the measured m_p
 
     # --- decay: g is AFFINE in z, so the inversion is exact and unique ---
     g_cap = (q0 ** 4 + 1) / (q0 ** 2 + 1) ** 2    # = g(z_D), since y_(1^3) = 0
@@ -209,7 +220,7 @@ def determinations(r_mu, r_p, me, qb) -> dict:
         "c2_at_zC": c2_at(z_C), "c2_at_zD": c2_at(z_cap),
         "K_ratio": g_of(z_decay) / g_of(z_c2_lo),
         "sens_mass": D_TR(q0, z_cap) * z_cap / F_TR(q0, z_cap),
-        "q_muon_minus_q_proton": q0 - mp.mpf(str(q_at(50))),
+        "q_muon_minus_q_proton": q0 - q_at(mp.mp.dps),
     }
 
 

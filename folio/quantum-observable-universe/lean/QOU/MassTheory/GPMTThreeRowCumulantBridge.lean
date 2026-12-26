@@ -157,12 +157,13 @@ theorem dMod111_eq_neg_inv_qInt2_mul_qInt3 (q : R) (hq : q ≠ 0) :
   have hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt (pow_four_add_sq_add_one_pos q)
   unfold dMod111 qInt2 qInt3
   simp only [Ring.inverse_eq_inv']
+  have e := mul_inv_cancel₀ hq
   have hfac2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
-    field_simp
+    rw [div_eq_mul_inv]; linear_combination (-q) * e
   have hfac3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by
-    field_simp
-  rw [hfac2, hfac3]
-  field_simp
+    rw [div_eq_mul_inv]; linear_combination (-(q ^ 2 + 1) * (q * q⁻¹ + 1)) * e
+  rw [hfac2, hfac3, div_mul_div_comm, div_div_eq_mul_div, div_eq_mul_inv, mul_inv]
+  ring
 
 end GPMTModifiedDimensionSign
 
@@ -365,7 +366,7 @@ theorem pairChargeA3_helium3 :
 1. Any strong binding functional `F_strong` of the isospin-signed exchange determinant
    `(isospinExchange mag s).det` and the `A = 3` GPMT 3-body core `B3_core`, and
 2. The repulsive inter-nucleon pairwise electromagnetic interaction `-c_EM * pairChargeA3 qN`. -/
-def bindingTwoTermA3 (F_strong : R → R → R) (mag : Fin 3 → Fin 3 → R) (B3_core c_EM : R)
+noncomputable def bindingTwoTermA3 (F_strong : R → R → R) (mag : Fin 3 → Fin 3 → R) (B3_core c_EM : R)
     (s qN : Fin 3 → R) : R :=
   F_strong (isospinExchange mag s).det B3_core - c_EM * pairChargeA3 qN
 

@@ -13,6 +13,9 @@
   "label": "sec:introduction-classification",
   "kind": "prose",
   "title": "Classification",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
+  ],
   "text": "intro-classification.md",
   "meta": {
     "position": "opening"

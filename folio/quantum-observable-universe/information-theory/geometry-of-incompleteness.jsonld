@@ -12,7 +12,7 @@
   ],
   "label": "thm:geometry-of-incompleteness",
   "kind": "theorem",
-  "title": "The geometry of incompleteness: a Turing-complete QOU has a nonempty horizon",
+  "title": "The geometry of incompleteness: inaccessible degree-0 data exist",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-computational-boundary",
     "papers/quantum-observable-universe/blocks/def-information-bandwidth"

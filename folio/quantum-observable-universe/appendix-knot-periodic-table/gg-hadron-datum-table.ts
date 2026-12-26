@@ -10,6 +10,7 @@ export default remark({
     "prop:borromean-two-photon-factorisation",
     "rem:knot-particle-dictionary",
     "rem:particle-nf-table",
+    "prop:operator-selection-lp",
   ],
   interprets: "prop:borromean-two-photon-factorisation",
   cites: ["codata2022", "ame2020"],

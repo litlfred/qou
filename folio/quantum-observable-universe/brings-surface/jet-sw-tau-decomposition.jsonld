@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Jet decomposition of the realised multiplicative integral into Seiberg–Witten periods",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation",
+    "papers/quantum-observable-universe/blocks/conj-mi-sw-abelianisation",
     "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum"
   ],
   "proofs": [

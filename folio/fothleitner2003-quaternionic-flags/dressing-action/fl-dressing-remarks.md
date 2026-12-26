@@ -1,0 +1,5 @@
+Another possible proof of the above result can be obtained using the infinitesimal computations near the centers of each leaf \cite{luweinstein1990}, \cite{semenov-tian-shansky1985}. Once we know that the tetraplectic leaves go along the orbits of the dressing action infinitesimally, the analyticity of the manifolds in question will provide a global coincidence.
+
+We have established that the orbits of the dressing action of $\mathcal{R}\mathcal{U}$ on $\mathrm{Sp}(n)$ coincide with the tetraplectic leaves induced by the 4-vector field $\kappa$, and these are permuted by the action of $\Sigma$. Therefore we have obtained a geometric orbit picture for any tetraplectic leaf or a Bruhat cell in $F_n$.
+
+> **Status (this edition, 2026-12-25).** The coincidence stated above rests on [Theorem 7.2](#thm:fl-leaves-are-dressing-orbits), which is false for every $n\ge2$ (erratum E7.1): the dressing orbits cover $\mathrm{Sp}(n)$, and the leaves do not. The orbit picture of the Bruhat cells in $F_n$ survives through the [corrected Theorem 5.7](#thm:fl-leaves-are-cells-corrected), where the cells are the $\mathcal{U}$-orbits and the leaves of $\aleph^+$.

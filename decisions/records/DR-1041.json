@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1041",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "qou-h1e0: Turaev–Viro gives no additive octahedron weight (audit addendum)",
+  "decides": "Should PR #13458 land: qou-h1e0: Turaev–Viro gives no additive octahedron weight (audit addendum)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13458",
+      "url": "https://github.com/litlfred/qou/pull/13458"
+    }
+  ],
+  "raisedAt": "2026-12-11T14:48:58Z",
+  "history": [
+    {
+      "at": "2026-12-11T14:48:58Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "qou-h1e0: Turaev–Viro gives no additive octahedron weight (audit addendum)",
+  "createdAt": "2026-12-11T14:48:58Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13458",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13458",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

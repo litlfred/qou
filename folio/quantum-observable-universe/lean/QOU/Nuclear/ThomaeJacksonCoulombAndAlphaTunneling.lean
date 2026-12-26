@@ -67,7 +67,8 @@ theorem jackson_bwd_eq_q_inv_sq_mul_fwd (τ0 : K) {q : K} (hq : q ≠ 0) (j N : 
         q⁻¹ ^ 2 * ((q ^ 2 - 1) * (τ0 * (q ^ 2) ^ j)) ∧
       qIntegralBwd τ0 (q ^ 2) N f = q⁻¹ ^ 2 * qIntegralFwd τ0 (q ^ 2) N f := by
   refine ⟨?_, qIntegral_bwd_qSq_eq_q_inv_sq_mul_fwd τ0 hq N f⟩
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-τ0*(q*q⁻¹ + 1)*(q^2)^j) * (mul_inv_cancel₀ hq)
 
 end ProperTimeJackson
 

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.397Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -36,12 +36,37 @@ msgstr ""
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Semidefinite selection and dual stability"
+msgid "Semidefinite selection, shell closure, and level sufficiency"
 msgstr ""
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Isospin Selection, Wigner $SU(4)$ Supermultiplets, and the Interface Band"
+msgid "Phase stratification, physical cluster chambers, and LP duality"
+msgstr ""
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Algebraic primality and Convention-D bar parity"
+msgstr ""
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Two-Nucleon Isospin Selection and Cauchy Logarithmic Binding"
+msgstr ""
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "The Interface Band, Wigner $\\mathrm{SU}(4)$ Supermultiplets, and $A_3 \\cong D_3$ Crystal Geometry"
+msgstr ""
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Four-Row Jucys–Murphy Wigner Cusps, Monopole Drift, and Electroweak Running"
+msgstr ""
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding"
 msgstr ""
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
@@ -61,7 +86,22 @@ msgstr ""
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Transfer Matrices and Beta-Decay Transitions"
+msgid "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction"
+msgstr ""
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "The $\\mathfrak{Q}_\\beta$ Spectral Bridge, Silver-Ratio Degeneracy, and Deficit Observability"
+msgstr ""
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Gamow–Teller Selection, Type-B Boundary Poles, and Radiative Box Shifts"
+msgstr ""
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Cabibbo Exchange Moments, Behrens–Bühring Shape Factors, and Axial Meson-Exchange Currents"
 msgstr ""
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
@@ -76,7 +116,17 @@ msgstr ""
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Branching $Q$-Value Factorisation"
+msgid "Per-Nucleon Channel Decomposition, Spectator Normalisation, and Parity Dispatch"
+msgstr ""
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\\alpha$ Tunneling"
+msgstr ""
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Few-Body Halo Geometry, Simplicial Regime Boundaries, and Davies–Nix Droplet Slopes"
 msgstr ""
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
@@ -86,7 +136,12 @@ msgstr ""
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Beta-Stability Closure"
+msgid "The Canonical Binding Lagrangian, Tetrahedral Mirror Framing, and Two-Row Isobaric Parabolas"
+msgstr ""
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Extensive Color-Tube Channels, Exact $B^{**}$ Difference Laws, and Isobaric Rearrangement"
 msgstr ""
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts

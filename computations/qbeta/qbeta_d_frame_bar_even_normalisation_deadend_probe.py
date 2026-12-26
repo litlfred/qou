@@ -59,6 +59,13 @@ float64 in any claim.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib as _pl
 import sys as _sys
@@ -75,7 +82,6 @@ from mpmath import mp                                           # noqa: E402
 from q_parameter import q_at                                    # noqa: E402
 from witness_base import WitnessBuilder                         # noqa: E402
 
-mp.dps = 40
 RESULTS: list[dict] = []
 
 
@@ -144,32 +150,33 @@ record(
     "a - h^2/4, not a reparametrisation.",
 )
 
-q0 = q_at(40)
-num = {n: mpm.nstr(mpm.mpf(str(sp.N(e.subs(q, sp.Float(str(q0), 40)), 40))), 18)
-       for n, e in (("z_C", zC), ("z_D", zD), ("z_tilde_D", zt))}
+with mp.workdps(max(40, mp.dps)):
+    q0 = q_at(40)
+    num = {n: mpm.nstr(mpm.mpf(str(sp.N(e.subs(q, sp.Float(str(q0), 40)), 40))), 18)
+           for n, e in (("z_C", zC), ("z_D", zD), ("z_tilde_D", zt))}
 
-out = {
-    "probe": _HERE.stem,
-    "bean": "qou-cds1",
-    "question": "can the D-frame ladder be repaired by rescaling z_D to bar-evenness?",
-    "answer": "No. The rescaling exists and is forced (z_D/q^2 = 1/[2]_q), but a "
-              "bar-even parameter cannot satisfy the full-bar condition that "
-              "DEFINES convention D, so the route leaves D rather than re-deriving "
-              "within it. The live route remains the derived projection a - h^2/4.",
-    "scope": "(b) — exact symbolic identities. Closes one alternative; adjudicates "
-             "nothing about the live route.",
-    "numeric_at_proton_q0": num,
-    "note_on_the_0_4_percent": "z~_D is 0.4% from z_C while raw z_D is 23% away, "
-        "which is why the C-built ladder nearly works under z~_D. That closeness "
-        "is NOT evidence and was not used: the verdict is the full-bar "
-        "incompatibility, established independently of it.",
-    "q0": mpm.nstr(q0, 20),
-    "q0_pin": "proton (q_at)",
-    "assertions": RESULTS,
-    "allPassed": all(r["passed"] for r in RESULTS),
-}
-WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="python+sympy")
-wp = _HERE.parent / "qbeta-d-frame-bar-even-normalisation-deadend.witness.json"
-wp.write_text(json.dumps(out, indent=2) + "\n")
-print(f"witness -> {wp}\nallPassed: {out['allPassed']}")
-_sys.exit(0 if out["allPassed"] else 1)
+    out = {
+        "probe": _HERE.stem,
+        "bean": "qou-cds1",
+        "question": "can the D-frame ladder be repaired by rescaling z_D to bar-evenness?",
+        "answer": "No. The rescaling exists and is forced (z_D/q^2 = 1/[2]_q), but a "
+                  "bar-even parameter cannot satisfy the full-bar condition that "
+                  "DEFINES convention D, so the route leaves D rather than re-deriving "
+                  "within it. The live route remains the derived projection a - h^2/4.",
+        "scope": "(b) — exact symbolic identities. Closes one alternative; adjudicates "
+                 "nothing about the live route.",
+        "numeric_at_proton_q0": num,
+        "note_on_the_0_4_percent": "z~_D is 0.4% from z_C while raw z_D is 23% away, "
+            "which is why the C-built ladder nearly works under z~_D. That closeness "
+            "is NOT evidence and was not used: the verdict is the full-bar "
+            "incompatibility, established independently of it.",
+        "q0": mpm.nstr(q0, 20),
+        "q0_pin": "proton (q_at)",
+        "assertions": RESULTS,
+        "allPassed": all(r["passed"] for r in RESULTS),
+    }
+    WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="python+sympy")
+    wp = _HERE.parent / "qbeta-d-frame-bar-even-normalisation-deadend.witness.json"
+    atomic_write_json(wp, out, indent=2, ensure_ascii=True)
+    print(f"witness -> {wp}\nallPassed: {out['allPassed']}")
+    _sys.exit(0 if out["allPassed"] else 1)

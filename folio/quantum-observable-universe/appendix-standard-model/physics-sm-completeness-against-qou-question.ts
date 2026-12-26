@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:physics-sm-completeness-against-qou",
   title:
-    "Formal Question: Is the Physics Standard Model Complete With Respect to QOU's Exhausted Operator Algebra?",
+    "Completeness of the Standard Model against the exhausted operator algebra",
   conjectureKind: "formal",
   lean: {
     ref: "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion",
@@ -16,11 +16,14 @@ export default conjecture({
     "def:gauge-action-groupoid",
     "conj:gauge-hecke-realization",
     "conj:sm-gauge-truncation",
+    "prop:balanced-writhe-neutral-state-low-strands",
   ],
   cites: [
     "minkowski1977",
     "lohitsiri-tong2020-hypercharge-flt",
     "pdg2024",
+    "bharathram-birman-brendle2026-burau4",
+    "magnus-peluso1969",
   ],
   computation: {
     engine: "mpmath",
@@ -38,6 +41,7 @@ export default conjecture({
     "operator-completeness",
     "dark-sector",
     "hecke-kernel",
+    "key-result",
   ],
   authorNotes: [
     {

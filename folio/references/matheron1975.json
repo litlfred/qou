@@ -1,0 +1,11 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "matheron1975",
+  "type": "book",
+  "title": "Random Sets and Integral Geometry",
+  "author": [{ "family": "Matheron", "given": "G." }],
+  "publisher": "Wiley",
+  "publisher-place": "New York",
+  "issued": { "date-parts": [[1975]] },
+  "note": "Set covariogram g(t) = vol(K ∩ (K + t)); its derivative at 0 in direction u is minus the projection area of K on u⊥. Cited by QOU/Nuclear/FCCMissingBondStiffness.lean. Light ingest: citation only."
+}

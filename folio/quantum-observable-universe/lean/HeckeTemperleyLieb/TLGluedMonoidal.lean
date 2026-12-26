@@ -50,7 +50,7 @@ open QOU.HeckeTemperleyLieb.TLGlued QOU.HeckeTemperleyLieb.TLSlideIso
 open QOU.HeckeTemperleyLieb.TLZigzag QOU.HeckeTemperleyLieb.TLGluedTensor
 open QOU.HeckeTemperleyLieb.TLGluedAssoc
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ## Bilinearity of `tensHom` on `GObj` -/
 
@@ -198,17 +198,17 @@ section UnitWords
 
 variable {δ : K}
 
-theorem inv_mul_inv_mul_self (hδ : δ ≠ 0) : δ⁻¹ * δ⁻¹ * δ = δ⁻¹ := by
-  rw [mul_assoc, inv_mul_cancel₀ hδ, mul_one]
+theorem inv_mul_inv_mul_self (hδ : IsUnit δ) : Ring.inverse δ * Ring.inverse δ * δ = Ring.inverse δ := by
+  rw [mul_assoc, Ring.inverse_mul_cancel δ hδ, mul_one]
 
-theorem inv_sq_mul_self (hδ : δ ≠ 0) : (δ⁻¹ * δ⁻¹) * δ⁻¹ * δ = δ⁻¹ * δ⁻¹ := by
-  rw [mul_assoc, inv_mul_cancel₀ hδ, mul_one]
+theorem inv_sq_mul_self (hδ : IsUnit δ) : (Ring.inverse δ * Ring.inverse δ) * Ring.inverse δ * δ = Ring.inverse δ * Ring.inverse δ := by
+  rw [mul_assoc, Ring.inverse_mul_cancel δ hδ, mul_one]
 
 variable (δ) in
 /-- The zero-through-strand idempotent `δ⁻¹ e_0` inside `TL_2` (`N = 1`). -/
-noncomputable def vacTL : TLFin K δ 1 := δ⁻¹ • gen δ 1 0
+noncomputable def vacTL : TLFin K δ 1 := Ring.inverse δ • gen δ 1 0
 
-theorem vacTL_idem (hδ : δ ≠ 0) : vacTL δ * vacTL δ = vacTL δ := by
+theorem vacTL_idem (hδ : IsUnit δ) : vacTL δ * vacTL δ = vacTL δ := by
   unfold vacTL
   rw [smul_mul_smul_comm, gen_sq (by omega), smul_smul, inv_mul_inv_mul_self hδ]
 
@@ -226,26 +226,26 @@ theorem recast_gen {N N' : ℕ} (h : N = N') (i : ℕ) :
 
 theorem recast_tens_vacTL_left {m : ℕ} (y : TLFin K δ m) :
     recast δ (show 1 + m + 1 = m + 1 + 1 by omega) (tens δ (vacTL δ) y) =
-      δ⁻¹ • (gen δ (m + 1 + 1) 0 * pl δ 2 m (by omega) y) := by
+      Ring.inverse δ • (gen δ (m + 1 + 1) 0 * pl δ 2 m (by omega) y) := by
   rw [vacTL, tens_smul_left, TLQuotientBraiding.tens_eq_pl, pl_gen _ (by omega), Nat.zero_add,
     map_smul, map_mul, recast_gen, TLQuotientBraiding.recast_pl]
 
 theorem recast_tens_vacTL_left_one (b : ℕ) :
     recast δ (show 1 + b + 1 = b + 1 + 1 by omega) (tens δ (vacTL δ) (1 : TLFin K δ b)) =
-      δ⁻¹ • gen δ (b + 1 + 1) 0 := by
+      Ring.inverse δ • gen δ (b + 1 + 1) 0 := by
   rw [recast_tens_vacTL_left, map_one, mul_one]
 
 theorem p_four (a : ℕ) :
     P δ a (a + 1 + 1 + 1 + 1) =
-      (δ⁻¹ * δ⁻¹) • (gen δ (a + 1 + 1 + 1 + 1) (a + 1) * gen δ (a + 1 + 1 + 1 + 1) (a + 3)) := by
+      (Ring.inverse δ * Ring.inverse δ) • (gen δ (a + 1 + 1 + 1 + 1) (a + 1) * gen δ (a + 1 + 1 + 1 + 1) (a + 3)) := by
   rw [P_succ_succ δ (by omega), P_two, ← pl_zero_self (L := a + 1 + 1 + 1 + 1) (by omega)
     (capEmb δ _ _), pl_capEmb, map_smul, pl_gen _ (by omega), smul_mul_assoc, smul_smul,
     Nat.zero_add]
   congr 2
   exact congrArg (gen δ _) (by omega)
 
-theorem p_four_mul_zig (hδ : δ ≠ 0) (a : ℕ) :
-    P δ a (a + 1 + 1 + 1 + 1) * (δ⁻¹ • zig δ (a + 1 + 1 + 1 + 1) (a + 1) 3) =
+theorem p_four_mul_zig (hδ : IsUnit δ) (a : ℕ) :
+    P δ a (a + 1 + 1 + 1 + 1) * (Ring.inverse δ • zig δ (a + 1 + 1 + 1 + 1) (a + 1) 3) =
       P δ a (a + 1 + 1 + 1 + 1) := by
   set N := a + 1 + 1 + 1 + 1
   have hz : zig δ N (a + 1) 3 = gen δ N (a + 1) * gen δ N (a + 2) * gen δ N (a + 3) := by
@@ -268,8 +268,8 @@ theorem p_four_mul_zig (hδ : δ ≠ 0) (a : ℕ) :
             smul_mul_assoc]
   rw [key, smul_smul, inv_sq_mul_self hδ]
 
-theorem zag_mul_p_four (hδ : δ ≠ 0) (a : ℕ) :
-    (δ⁻¹ • zag δ (a + 1 + 1 + 1 + 1) (a + 1) 3) * P δ a (a + 1 + 1 + 1 + 1) =
+theorem zag_mul_p_four (hδ : IsUnit δ) (a : ℕ) :
+    (Ring.inverse δ • zag δ (a + 1 + 1 + 1 + 1) (a + 1) 3) * P δ a (a + 1 + 1 + 1 + 1) =
       P δ a (a + 1 + 1 + 1 + 1) := by
   set N := a + 1 + 1 + 1 + 1
   have hz : zag δ N (a + 1) 3 = gen δ N (a + 3) * (gen δ N (a + 2) * gen δ N (a + 1)) := by
@@ -294,28 +294,28 @@ theorem zag_mul_p_four (hδ : δ ≠ 0) (a : ℕ) :
 variable (δ) in
 /-- Source word for the left unitor on `[b]`: `δ⁻¹ zig 0 (b+2)` in `TL_{b+3}`. -/
 noncomputable def zU (b : ℕ) : TLFin K δ (b + 1 + 1) :=
-  δ⁻¹ • zig δ (b + 1 + 1) 0 (b + 2)
+  Ring.inverse δ • zig δ (b + 1 + 1) 0 (b + 2)
 
 variable (δ) in
 /-- Target word for the left unitor on `[b]`: `δ⁻¹ zag 0 (b+2)` in `TL_{b+3}`. -/
 noncomputable def zV (b : ℕ) : TLFin K δ (b + 1 + 1) :=
-  δ⁻¹ • zag δ (b + 1 + 1) 0 (b + 2)
+  Ring.inverse δ • zag δ (b + 1 + 1) 0 (b + 2)
 
-theorem p_mul_zV (hδ : δ ≠ 0) (b : ℕ) : P δ b (b + 1 + 1) * zV δ b = zV δ b := by
+theorem p_mul_zV (hδ : IsUnit δ) (b : ℕ) : P δ b (b + 1 + 1) * zV δ b = zV δ b := by
   rw [P_two, zV, smul_mul_smul_comm, show b + 1 = 0 + (b + 1) by omega,
     show b + 2 = (b + 1) + 1 from rfl, gen_mul_zag (by omega), smul_smul,
     inv_mul_inv_mul_self hδ]
 
-theorem zU_mul_p (hδ : δ ≠ 0) (b : ℕ) : zU δ b * P δ b (b + 1 + 1) = zU δ b := by
+theorem zU_mul_p (hδ : IsUnit δ) (b : ℕ) : zU δ b * P δ b (b + 1 + 1) = zU δ b := by
   rw [P_two, zU, smul_mul_smul_comm, show b + 1 = 0 + (b + 1) by omega,
     show b + 2 = (b + 1) + 1 from rfl, zig_mul_gen (by omega), smul_smul,
     inv_mul_inv_mul_self hδ]
 
-theorem zV_mul_zU (hδ : δ ≠ 0) (b : ℕ) : zV δ b * zU δ b = P δ b (b + 1 + 1) := by
+theorem zV_mul_zU (hδ : IsUnit δ) (b : ℕ) : zV δ b * zU δ b = P δ b (b + 1 + 1) := by
   rw [zV, zU, P_two, smul_mul_smul_comm, show b + 2 = (b + 1) + 1 from rfl,
     zag_mul_zig (b + 1) (by omega), Nat.zero_add, smul_smul, inv_mul_inv_mul_self hδ]
 
-theorem zU_mul_zV (hδ : δ ≠ 0) (b : ℕ) :
+theorem zU_mul_zV (hδ : IsUnit δ) (b : ℕ) :
     zU δ b * zV δ b =
       recast δ (show 1 + b + 1 = b + 1 + 1 by omega) (tens δ (vacTL δ) (1 : TLFin K δ b)) := by
   rw [zU, zV, recast_tens_vacTL_left_one, smul_mul_smul_comm, show b + 2 = (b + 1) + 1 from rfl,
@@ -335,21 +335,21 @@ theorem zV_mul_tens_base {b : ℕ} (y : TLFin K δ b) :
 
 theorem capEmb_zV (b : ℕ) :
     capEmb δ (b + 1 + 1) (zV δ b) =
-      (δ⁻¹ * δ⁻¹) • (zag δ (b + 1 + 1 + 1 + 1) 0 (b + 2) *
+      (Ring.inverse δ * Ring.inverse δ) • (zag δ (b + 1 + 1 + 1 + 1) 0 (b + 2) *
         gen δ (b + 1 + 1 + 1 + 1) (b + 3)) := by
   rw [← pl_zero_self (L := b + 1 + 1 + 1 + 1) (by omega) (capEmb δ _ _), pl_capEmb, zV, map_smul,
     pl_zag _ (b + 2) (by omega), smul_mul_assoc, smul_smul, Nat.zero_add]
   congr 2
   exact congrArg (gen δ _) (by omega)
 
-theorem zV_mul_tens_cup (hδ : δ ≠ 0) (b : ℕ) :
+theorem zV_mul_tens_cup (hδ : IsUnit δ) (b : ℕ) :
     zV δ (b + 1 + 1) *
       recast δ (show 1 + (b + 1 + 1) + 1 = b + 1 + 1 + 1 + 1 by omega)
         (tens δ (vacTL δ) (P δ b (b + 1 + 1))) =
       capEmb δ (b + 1 + 1) (zV δ b) := by
   set N := b + 1 + 1 + 1 + 1
   have hP : pl δ 2 (b + 1 + 1) (N := N) (by omega) (P δ b (b + 1 + 1)) =
-      δ⁻¹ • gen δ N (b + 3) := by
+      Ring.inverse δ • gen δ N (b + 3) := by
     rw [P_two, map_smul, pl_gen _ (by omega)]
     congr 2
     omega
@@ -377,14 +377,14 @@ theorem zV_mul_tens_cup (hδ : δ ≠ 0) (b : ℕ) :
   congr 1
   exact inv_sq_mul_self hδ
 
-theorem zV_mul_tens_cap (hδ : δ ≠ 0) (b : ℕ) :
+theorem zV_mul_tens_cap (hδ : IsUnit δ) (b : ℕ) :
     capEmb δ (b + 1 + 1) (zV δ b) *
       recast δ (show 1 + (b + 1 + 1) + 1 = b + 1 + 1 + 1 + 1 by omega)
         (tens δ (vacTL δ) (P δ b (b + 1 + 1))) =
       P δ b (b + 1 + 1 + 1 + 1) * zV δ (b + 1 + 1) := by
   set N := b + 1 + 1 + 1 + 1
   have hP : pl δ 2 (b + 1 + 1) (N := N) (by omega) (P δ b (b + 1 + 1)) =
-      δ⁻¹ • gen δ N (b + 3) := by
+      Ring.inverse δ • gen δ N (b + 3) := by
     rw [P_two, map_smul, pl_gen _ (by omega)]
     congr 2
     omega
@@ -396,7 +396,7 @@ theorem zV_mul_tens_cap (hδ : δ ≠ 0) (b : ℕ) :
     (commute_zag (b + 2) (Or.inr (by omega))).eq.symm
   have hLHS : capEmb δ (b + 1 + 1) (zV δ b) *
       recast δ (show 1 + (b + 1 + 1) + 1 = N by omega) (tens δ (vacTL δ) (P δ b (b + 1 + 1))) =
-      (δ⁻¹ * δ⁻¹) • (zag δ N 0 (b + 2) * gen δ N (b + 3)) := by
+      (Ring.inverse δ * Ring.inverse δ) • (zag δ N 0 (b + 2) * gen δ N (b + 3)) := by
     simp only [capEmb_zV, recast_tens_vacTL_left, hP, smul_mul_assoc, mul_smul_comm, smul_smul]
     have k1 : zag δ N 0 (b + 2) * gen δ N (b + 3) * (gen δ N 0 * gen δ N (b + 3)) =
         (δ * δ) • (zag δ N 0 (b + 2) * gen δ N (b + 3)) := by
@@ -409,11 +409,11 @@ theorem zV_mul_tens_cap (hδ : δ ≠ 0) (b : ℕ) :
             rw [zag_mul_gen (by omega), gen_sq (by omega), smul_mul_smul_comm]
     rw [k1, smul_smul]
     congr 1
-    calc δ⁻¹ * δ⁻¹ * (δ⁻¹ * δ⁻¹) * (δ * δ)
-        = (δ⁻¹ * δ⁻¹) * (δ⁻¹ * (δ⁻¹ * δ) * δ) := by ring
-      _ = δ⁻¹ * δ⁻¹ := by rw [inv_mul_cancel₀ hδ, mul_one, inv_mul_cancel₀ hδ, mul_one]
+    calc Ring.inverse δ * Ring.inverse δ * (Ring.inverse δ * Ring.inverse δ) * (δ * δ)
+        = (Ring.inverse δ * Ring.inverse δ) * (Ring.inverse δ * (Ring.inverse δ * δ) * δ) := by ring
+      _ = Ring.inverse δ * Ring.inverse δ := by rw [Ring.inverse_mul_cancel δ hδ, mul_one, Ring.inverse_mul_cancel δ hδ, mul_one]
   have hRHS : P δ b N * zV δ (b + 1 + 1) =
-      (δ⁻¹ * δ⁻¹) • (zag δ N 0 (b + 2) * gen δ N (b + 3)) := by
+      (Ring.inverse δ * Ring.inverse δ) • (zag δ N 0 (b + 2) * gen δ N (b + 3)) := by
     have hz : zag δ N 0 (b + 1 + 1 + 2) =
         gen δ N (b + 3) * (gen δ N (b + 2) * (gen δ N (b + 1) * zag δ N 0 (b + 1))) := by
       rw [zag_succ (k := b + 1 + 1 + 1), zag_succ (k := b + 1 + 1), zag_succ (k := b + 1)]
@@ -451,7 +451,7 @@ noncomputable def vacQ : Q T 1 := (vacTL δ : Q T 1)
 
 include hε in
 theorem vacQ_idem : vacQ (T := T) * vacQ (T := T) = vacQ (T := T) := by
-  rw [vacQ, ← RingCon.coe_mul, vacTL_idem (left_ne_zero_of_mul_eq_one hε)]
+  rw [vacQ, ← RingCon.coe_mul, vacTL_idem (isUnit_of_mul_eq_one δ ε hε)]
 
 /-- **The zero-strand idempotent in `GObj`**, living as `δ⁻¹ e_0` on `[1]` (two strands). -/
 noncomputable def vacIdem : (GObj.mk 1 : GObj T hε) ⟶ GObj.mk 1 :=
@@ -519,7 +519,7 @@ theorem uR_nat {X Y : GObj T hε} (f : X ⟶ Y) :
     unfold vR vacIdem uR
     rw [← gl_id a, tensHom_gl, tensHom_gl, gl_comp (a + 1 + 1 + 1 + 1), gl_lift (a + 1 + 1)]
     refine gl_congr (a + 1 + 1 + 1 + 1) _ _ _ _ _ _ ?_
-    have hδ : δ ≠ 0 := left_ne_zero_of_mul_eq_one hε
+    have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
     rw [tensLvl_base T (1 : Q T a) (mem_top 1 _), tensQ_vacQ_right (hε := hε), ← PQ_self T a,
       capQ_PQ T hε (by omega), capQ_PQ T hε (by omega)]
     unfold tensLvl sUQ sVQ
@@ -533,12 +533,12 @@ theorem uR_nat {X Y : GObj T hε} (f : X ⟶ Y) :
     rw [tensHom_gl, gl_lift (a + 1 + 1) (a := a + 1 + 1) (b := a), gl_comp (a + 1 + 1 + 1 + 1),
       gl_comp (a + 1 + 1 + 1 + 1)]
     refine gl_congr (a + 1 + 1 + 1 + 1) _ _ _ _ _ _ ?_
-    have hδ : δ ≠ 0 := left_ne_zero_of_mul_eq_one hε
+    have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
     rw [capQ_PQ T hε (by omega), PQ_mul_cap (hε := hε) a (a + 1 + 1) (by omega)]
     unfold tensLvl sUQ sVQ
     rw [P_self, slideU_base, tens_one, RingCon.coe_one, mul_one,
       slideV_one' hδ (show a + 1 + 1 = a + 2 by omega), tensQ_vacQ_right (hε := hε),
-      capQ_PQ T hε (by omega), PQ, ← RingCon.coe_mul _ (δ⁻¹ • _), zag_mul_p_four hδ a, ← PQ,
+      capQ_PQ T hε (by omega), PQ, ← RingCon.coe_mul _ (Ring.inverse δ • _), zag_mul_p_four hδ a, ← PQ,
       PQ_idem T hε]
   · -- base `[a] → [a]`
     unfold GoodR vacIdem uR
@@ -558,12 +558,12 @@ theorem vR_nat {X Y : GObj T hε} (f : X ⟶ Y) :
 include hε in
 theorem zVQ_mem (b : ℕ) : (zV δ b : Q T (b + 1 + 1)) ∈ HomSp T (b + 1 + 1) (b + 1 + 1) b := by
   rw [mem_Hom, PQ_self, mul_one, PQ, ← RingCon.coe_mul,
-    p_mul_zV (left_ne_zero_of_mul_eq_one hε)]
+    p_mul_zV (isUnit_of_mul_eq_one δ ε hε)]
 
 include hε in
 theorem zUQ_mem (b : ℕ) : (zU δ b : Q T (b + 1 + 1)) ∈ HomSp T (b + 1 + 1) b (b + 1 + 1) := by
   rw [mem_Hom, PQ_self, one_mul, PQ, ← RingCon.coe_mul,
-    zU_mul_p (left_ne_zero_of_mul_eq_one hε)]
+    zU_mul_p (isUnit_of_mul_eq_one δ ε hε)]
 
 /-- Auxiliary left-unitor forward map `[b+2] ⟶ [b]` at level `b + 2`. -/
 noncomputable def uL' (b : ℕ) : (GObj.mk (b + 1 + 1) : GObj T hε) ⟶ GObj.mk b :=
@@ -590,7 +590,7 @@ theorem vL_comp_uL (b : ℕ) : vL (T := T) (hε := hε) b ≫ uL b = 𝟙 (GObj.
   rw [Category.assoc, ← Category.assoc (eqToHom _), eqToHom_trans, eqToHom_refl, Category.id_comp,
     gl_comp (b + 1 + 1), ← gl_id b, gl_lift b]
   refine gl_congr (b + 1 + 1) _ _ _ _ _ _ ?_
-  rw [← RingCon.coe_mul, zV_mul_zU (left_ne_zero_of_mul_eq_one hε), ← PQ, ← PQ_self T b,
+  rw [← RingCon.coe_mul, zV_mul_zU (isUnit_of_mul_eq_one δ ε hε), ← PQ, ← PQ_self T b,
     capQ_PQ T hε (by omega)]
 
 theorem recastQ_mul {N N' : ℕ} (h : N = N') (φ ψ : Q T N) :
@@ -639,7 +639,7 @@ theorem uL_comp_vL (b : ℕ) :
     rw [gl_comp (b + 1 + 1)]
     refine gl_congr (b + 1 + 1) _ _ _ _ _ _ ?_
     rw [vacQ, ← RingCon.coe_one, tensQ_coe, recastQ_coe, ← RingCon.coe_mul,
-      zU_mul_zV (left_ne_zero_of_mul_eq_one hε)]
+      zU_mul_zV (isUnit_of_mul_eq_one δ ε hε)]
   have h2 := congrArg (· ≫ eqToHom (congrArg GObj.mk (by omega : b + 1 + 1 = 1 + b + 1))) heq
   simp only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id] at h2
   unfold uL vL
@@ -672,8 +672,8 @@ theorem uL_nat {X Y : GObj T hε} (g : X ⟶ Y) :
     rw [gl_comp (b + 1 + 1 + 1 + 1), gl_comp (b + 1 + 1), gl_lift (b + 1 + 1)]
     refine gl_congr (b + 1 + 1 + 1 + 1) _ _ _ _ _ _ ?_
     rw [vacQ, PQ, tensQ_coe, recastQ_coe, ← RingCon.coe_mul,
-      zV_mul_tens_cup (left_ne_zero_of_mul_eq_one hε) b, ← RingCon.coe_mul,
-      p_mul_zV (left_ne_zero_of_mul_eq_one hε) b, capQ_coe]
+      zV_mul_tens_cup (isUnit_of_mul_eq_one δ ε hε) b, ← RingCon.coe_mul,
+      p_mul_zV (isUnit_of_mul_eq_one δ ε hε) b, capQ_coe]
   · -- cap `[b+2] → [b]`
     unfold GoodL uL
     dsimp only
@@ -686,7 +686,7 @@ theorem uL_nat {X Y : GObj T hε} (g : X ⟶ Y) :
       gl_comp (b + 1 + 1 + 1 + 1), gl_comp (b + 1 + 1 + 1 + 1)]
     refine gl_congr (b + 1 + 1 + 1 + 1) _ _ _ _ _ _ ?_
     rw [vacQ, PQ, tensQ_coe, recastQ_coe, capQ_coe, ← RingCon.coe_mul,
-      zV_mul_tens_cap (left_ne_zero_of_mul_eq_one hε) b, ← PQ, capQ_PQ T hε (by omega), PQ,
+      zV_mul_tens_cap (isUnit_of_mul_eq_one δ ε hε) b, ← PQ, capQ_PQ T hε (by omega), PQ,
       RingCon.coe_mul]
   · -- base `[b] → [b]`
     obtain ⟨y, rfl⟩ := coe_surj T ψ

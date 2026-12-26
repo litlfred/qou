@@ -43,7 +43,9 @@ speculations remark `rh-braid-period-conjecture`):
   cancellation of the `y·w` terms.
 * `BraidPeriodData`: an associator relation set, with the one property we use as a field,
   `doubleShuffle ⊆ ⟨rel⟩` (Furusho 2011). The pentagon is a *defining relation* of the formal
-  algebra here; nothing about the degree ≥ 6 pentagon on the existing QOU tower is assumed.
+  algebra here; nothing about the QOU tower is assumed. (The tower itself holds in every degree,
+  `RationalAssociator/AllLevels.lean`, through the KZ associator over `ℂ`; an algebraic proof,
+  Bar-Natan's Conjecture 1, is still open.)
 * `MotivicMZVData rel`: a quotient of `PeriodAlg rel` in which the Hoffman elements are
   linearly independent and `ζ(2), ζ(3), ζ(5), …` are algebraically independent. This is
   Brown 2012 (Annals 175), cited, never assumed as an axiom: it is a structure argument.
@@ -177,7 +179,9 @@ end Generic
 These are the formal symbols `z(s₁, …, s_r)`; the empty word is the unit. -/
 def MZVWord : Type := {w : List ℕ // MZV.Admissible w ∧ w ≠ []}
 
-open Classical in
+instance instDecidableAdmissible (w : List ℕ) : Decidable (MZV.Admissible w) := by
+  unfold MZV.Admissible; infer_instance
+
 /-- The formal symbol of a word: `X w` for a non-empty admissible word, `1` for the empty word,
 and `0` for a divergent word (first letter `1`, or a letter `0`). Sending divergent words to `0`
 is the shuffle regularisation `ζ(1) = 0`. -/

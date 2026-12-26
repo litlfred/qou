@@ -4,21 +4,22 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "364c264b6608",
-          "ts": "e75b2136c6ac",
-          "lean": "d66eec4e02c1"
+          "md": "76da09e2c397",
+          "ts": "0fc58e498f10",
+          "lean": "472ecaebb560",
+          "lean_statement": "a0ddb3124284"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:slot06-w6s4",
+          "id": "agent:illustrations-thread-2026-12-22",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-09T08:12:00.000Z",
-        "reviewed_sha": "349705d66fe944ece93473d1817b66a1777a9e66",
-        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of prop:heavy-quark-pendleton-ross-georgi-jarlskog (and prf:heavy-quark-pendleton-ross-georgi-jarlskog) and the four conjuncts of QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch.heavy_quark_georgi_jarlskog_clebsch_package (plus ordered-ring contraction in pendleton_ross_uv_contraction_and_focusing) over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 [Field], 0 field_simp, 0 R/C, 0 Matrix, 0 ModuleCat, 0 classical)."
+        "reviewed_at": "2026-12-22T20:13:30.580Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "notes": "Commentary count only: the 5-bar is three down-quark lines plus the two-line lepton doublet; formulas and Lean unchanged. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
       }
     ]
   },
-  "updated_at": "2026-12-09T08:12:00.000Z"
+  "updated_at": "2026-12-22T20:13:30.580Z"
 }

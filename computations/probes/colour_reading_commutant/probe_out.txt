@@ -1,0 +1,3 @@
+q 1 dim H3 image on V^3 5 on W^3 6 boxtimes crossing algebra 6 product 30
+q 2 dim H3 image on V^3 5 on W^3 6 boxtimes crossing algebra 19 product 30
+q 3/2 dim H3 image on V^3 5 on W^3 6 boxtimes crossing algebra 19 product 30

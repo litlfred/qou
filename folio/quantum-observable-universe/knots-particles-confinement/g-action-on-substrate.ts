@@ -7,13 +7,13 @@ export default conjecture({
     "Categorical $G = \\mathrm{SU}(2)_L \\times \\mathrm{U}(1)_Y$ action on the Frobenius–Hopf aether",
   lean: { ref: "qou:QOU.Core.GActionOnSubstrate", validation: "stub" },
   uses: [
-    "def:lepton-meson-torus-knot-dictionary",
     "thm:ew-triplet-charge-spin-from-involution",
     "prop:weak-spectral-completeness",
     "def:frobenius-hopf-aether",
+    "prop:knot-eigenbasis-complete",
     "rem:hecke-algebra-from-braiding",
     "prop:higgs-vacuum-residual-idempotent",
-    "conj:electroweak-higgs-torus-link-triplet",
+    "ident:electroweak-higgs-torus-link-triplet",
     "thm:hoefsmit-ew-cell-content",
   ],
   tags: [
@@ -39,6 +39,7 @@ export default conjecture({
     status: "not_run",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "G-1 restated with the true SU(2)_L × U(1)_Y irreps (issue #14953, PR #14954). Owner card tap 17:42:34Z 2026-12-15, verbatim option \"Use true irreps\" on \"Fix the G-action on the aether, whose isotypic split is inconsistent?\". W⁺, W⁻, W³ are weight lines of the adjoint (1,0); B is (0,0); the Higgs is the doublet (1/2,1/2); γ and Z are mixtures of W³ and B, not G-isotypic. G-2…G-4 stay conjectural (audit P0 also flags the empirical v²/m_e² in G-3). Old wording in fsh-guts at retired-blocks/knots-particles-confinement/." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: INCONSISTENT + EMPIRICAL-IN-STATEMENT. (G-1) asks for G-isotypic components A^(γ), A^(W⁺), A^(W⁻), A^(Z), A^(H) for G = SU(2)_L × U(1)_Y. But W⁺, W⁻ (with W³) lie in one G-irrep, the adjoint (3)₀, and γ, Z are mixtures of W³ and B, so they are U(1)_em eigenstates, not G-isotypic pieces. (G-3) puts the measured v ≈ 246 GeV into the defining condition tr(ρ*ρ) = v²/m_e².", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "note",
@@ -52,7 +53,7 @@ export default conjecture({
     {
       kind: "caveat",
       date: "2026-11-20",
-      body: "**Two quantities are both called N_v (owner chose to record this, 2026-11-20).** `conj:electroweak-higgs-torus-link-triplet` and `ElectroweakBringSchwingerBridge.lean` define $N_v = v/m_p \\approx 262.418$ ($q\\,\\tfrac{[2]_q}{2}[4]_q[6]_q[8]_q + 1/\\pi$ minus the 1-loop term), with no $\\mathcal{N}_{\\rm sym}$ factor. `computations/n_sym_numerical_anchor.py` defines $N_v = v/(E_\\times \\mu_0) = 3v/m_e \\approx 1.4455 \\times 10^6$ and divides by $\\prod_{k=2,3,4} [2k]_q^2/[2]_q \\approx 6782.9$ to get the anchor $\\mathcal{N}_{\\rm sym}(q_0) \\approx 213.11$. Under the block's $N_v$ the same quotient is $\\approx 0.0387$. So 213.11 exists only under the script's definition; it is also back-solved from $G_F$, so it is a fit either way. No numbers are changed here.",
+      body: "**Two quantities are both called N_v (owner chose to record this, 2026-11-20).** `ident:electroweak-higgs-torus-link-triplet` and `ElectroweakBringSchwingerBridge.lean` define $N_v = v/m_p \\approx 262.418$ ($q\\,\\tfrac{[2]_q}{2}[4]_q[6]_q[8]_q + 1/\\pi$ minus the 1-loop term), with no $\\mathcal{N}_{\\rm sym}$ factor. `computations/n_sym_numerical_anchor.py` defines $N_v = v/(E_\\times \\mu_0) = 3v/m_e \\approx 1.4455 \\times 10^6$ and divides by $\\prod_{k=2,3,4} [2k]_q^2/[2]_q \\approx 6782.9$ to get the anchor $\\mathcal{N}_{\\rm sym}(q_0) \\approx 213.11$. Under the block's $N_v$ the same quotient is $\\approx 0.0387$. So 213.11 exists only under the script's definition; it is also back-solved from $G_F$, so it is a fit either way. No numbers are changed here.",
       see: "computations/n_sym_numerical_anchor.py",
     },
     {
@@ -67,7 +68,7 @@ export default conjecture({
     },
     {
       kind: "status",
-      body: "**Open at the closure level.** The four axioms are a\n**concrete framework extension** that takes the QOU substrate\nfrom \"$\\mathbf{Rep}(\\mathrm{SU}_q(2))$-equivariant\" to\n\"$G \\times \\mathbf{Rep}(\\mathrm{SU}_q(2))$-equivariant\". The closed form of\n$\\mathcal{N}_{\\rm sym}$ is an open identification (2026-11-20 QA): reading (a), a tensor\nproduct of hosts, gives $[4]_q^2[6]_q \\approx 107.89$ at $q_0$ ($-49.4\\%$ against the\nCODATA-derived anchor 213.11); reading (b), the direct sum that (G-1) states, gives\n$2[4]_q + [6]_q \\approx 14.607$ ($-93.1\\%$). Neither is selected, and no factor has been\nre-tuned to recover a match.\n\n**To promote to `proposition`:**\n1. Fix the composition rule for $\\mathrm{tr}_F(e_{\\rm sym}^{\\rm EW}\\cdot e_H)$ across the hosts (tensor vs direct sum), from structure, not from the anchor value\n2. Account for the gap to the anchor under that rule\n3. Provide the unique-existence argument for the four axioms\n4. Author the Lean formalization",
+      body: "**Open at the closure level.** The four axioms are a\n**concrete framework extension** that takes the QOU substrate\nfrom \"$\\mathrm{Rep}(\\mathrm{SU}_q(2))$-equivariant\" to\n\"$G \\times \\mathrm{Rep}(\\mathrm{SU}_q(2))$-equivariant\". The closed form of\n$\\mathcal{N}_{\\rm sym}$ is an open identification (2026-11-20 QA): reading (a), a tensor\nproduct of hosts, gives $[4]_q^2[6]_q \\approx 107.89$ at $q_0$ ($-49.4\\%$ against the\nCODATA-derived anchor 213.11); reading (b), the direct sum that (G-1) states, gives\n$2[4]_q + [6]_q \\approx 14.607$ ($-93.1\\%$). Neither is selected, and no factor has been\nre-tuned to recover a match.\n\n**To promote to `proposition`:**\n1. Fix the composition rule for $\\mathrm{tr}_F(e_{\\rm sym}^{\\rm EW}\\cdot e_H)$ across the hosts (tensor vs direct sum), from structure, not from the anchor value\n2. Account for the gap to the anchor under that rule\n3. Provide the unique-existence argument for the four axioms\n4. Author the Lean formalization",
     },
     {
       kind: "refined-framing",

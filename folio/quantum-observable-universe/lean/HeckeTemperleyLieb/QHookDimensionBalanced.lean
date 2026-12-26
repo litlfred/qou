@@ -13,7 +13,7 @@
   ## What is proved
 
   * `qIntBal q n = (q^n − (q⁻¹)^n)/(q − q⁻¹)` — the balanced quantum integer,
-    over a generic `Field` (algebraic inverse — §7c, NOT archimedean; no `ℝ`).
+    over a commutative ring through `Ring.inverse` (§7c, NOT archimedean; no `ℝ`).
   * `sub_inv_mul_qIntBal` — the clean defining identity
     `(q − q⁻¹) · [n]_bal = q^n − q^{−n}` (needs `q ≠ 0`, `q^2 ≠ 1`).
   * `qIntBal_eq_twist` — the exact monomial twist relation
@@ -53,8 +53,11 @@
   - [stanley1999] Enumerative Combinatorics 2 (q-hook / fake degrees)
   - [leitner2026] §mass-theory/binding-period-involution-statistic
 
-  Ground ring (§7c): every declaration is over a generic `Field` with explicit
-  `q ≠ 0` / `q^2 ≠ 1` hypotheses. No `ℝ`, no ordering, no archimedean construct.
+  Ground ring (§7c): every declaration is over a commutative ring, with `q⁻¹` and
+  the divisions read as `Ring.inverse` and the hypotheses `IsUnit q`,
+  `IsUnit (q^2 − 1)`. The field statements (`q ≠ 0`, `q^2 ≠ 1`, `q⁻¹`, `/`) are
+  kept as corollaries in the last section. No `ℝ`, no ordering, no archimedean
+  construct.
 -/
 
 import Mathlib.Algebra.Ring.GeomSum
@@ -62,6 +65,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 namespace QOU.Mass
 namespace QHookDimensionBalanced
@@ -97,9 +101,10 @@ def qFactPoly {R : Type*} [CommRing R] (q : R) (n : ℕ) : R :=
     qFactPoly q 0 = 1 := by simp [qFactPoly]
 
 /-- The q-hook dimension `dim_q(λ) = [n]_q! / ∏_{h ∈ hooks} [h]_q` (polynomial
-normalization). -/
-noncomputable def dimQ {R : Type*} [Field R] (q : R) (n : ℕ) (hooks : Multiset ℕ) : R :=
-  qFactPoly q n / (hooks.map (qIntPoly q)).prod
+normalization), over a commutative ring: the division is `Ring.inverse`, so the
+value is the quotient whenever the hook product is a unit. -/
+noncomputable def dimQ {R : Type*} [CommRing R] (q : R) (n : ℕ) (hooks : Multiset ℕ) : R :=
+  qFactPoly q n * Ring.inverse (hooks.map (qIntPoly q)).prod
 
 /-! ## The balanced quantum integer `[n]_bal = (q^n − q^{−n})/(q − q^{−1})` -/
 
@@ -107,97 +112,170 @@ noncomputable def dimQ {R : Type*} [Field R] (q : R) (n : ℕ) (hooks : Multiset
 commutative ring: `q⁻¹` and the division are `Ring.inverse` (owner card 2026-12-04,
 "Restate with unit hypotheses", which covers `qIntBalZ` and so its restriction `qIntBal`).
 Over a field it is the displayed quotient (`qIntBal_eq_div`). Singular only where
-`q − q⁻¹` is not a unit; the balanced identities below carry `q ≠ 0`, `q^2 ≠ 1`. -/
+`q − q⁻¹` is not a unit; the balanced identities below carry `IsUnit q`,
+`IsUnit (q^2 − 1)`. -/
 noncomputable def qIntBal {R : Type*} [CommRing R] (q : R) (n : ℕ) : R :=
   (q ^ n - Ring.inverse q ^ n) * Ring.inverse (q - Ring.inverse q)
 
+section Ring
+
+variable {R : Type*} [CommRing R]
+
+/-- `q − q⁻¹ = q⁻¹ · (q² − 1)` for a unit `q`. -/
+theorem sub_inverse_eq_mul {q : R} (hq : IsUnit q) :
+    q - Ring.inverse q = Ring.inverse q * (q ^ 2 - 1) := by
+  have e : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  linear_combination (-q) * e
+
+/-- `q − q⁻¹` is a unit when `q` and `q^2 − 1` are. The only place the
+singularity of the balanced form is excluded. -/
+theorem sub_inverse_isUnit {q : R} (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) :
+    IsUnit (q - Ring.inverse q) := by
+  rw [sub_inverse_eq_mul hq]
+  exact hq.ringInverse.mul hq2
+
+/-- **Balanced defining identity**: `(q − q⁻¹) · [n]_bal = q^n − q^{−n}`, given
+that `q − q⁻¹` is a unit. -/
+theorem sub_inverse_mul_qIntBal (q : R) (n : ℕ) (hu : IsUnit (q - Ring.inverse q)) :
+    (q - Ring.inverse q) * qIntBal q n = q ^ n - Ring.inverse q ^ n := by
+  have e := Ring.mul_inverse_cancel _ hu
+  rw [qIntBal]
+  linear_combination (q ^ n - Ring.inverse q ^ n) * e
+
+/-- **The exact monomial twist relation**, over a commutative ring:
+`[n]_bal = q^{−(n−1)} · qIntPoly(q^2) n`, given `IsUnit q`, `IsUnit (q^2 − 1)`. -/
+theorem qIntBal_eq_twist_of_isUnit (q : R) (n : ℕ) (hq : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 - 1)) :
+    qIntBal q n = Ring.inverse q ^ (n - 1) * qIntPoly (q ^ 2) n := by
+  have hu := sub_inverse_isUnit hq hq2
+  refine hu.mul_left_cancel ?_
+  rw [sub_inverse_mul_qIntBal q n hu]
+  set r := Ring.inverse q with hr
+  have e : q * r = 1 := Ring.mul_inverse_cancel q hq
+  cases n with
+  | zero => simp [qIntPoly]
+  | succ m =>
+      simp only [Nat.add_sub_cancel]
+      have hgeom : (q ^ 2 - 1) * qIntPoly (q ^ 2) (m + 1) = (q ^ 2) ^ (m + 1) - 1 :=
+        sub_one_mul_qIntPoly (q ^ 2) (m + 1)
+      have hp : (q * r) ^ (m + 1) = 1 := by rw [e, one_pow]
+      linear_combination -(r ^ (m + 1) * hgeom) - q ^ (m + 1) * hp
+        + q * r ^ m * qIntPoly (q ^ 2) (m + 1) * e
+
+/-! ## Factorial-level twist and the balanced q-hook dimension -/
+
+/-- The balanced q-factorial `[n]_bal! = ∏_{i<n} [i+1]_bal`. -/
+noncomputable def qFactPoly_bal (q : R) (n : ℕ) : R :=
+  ∏ i ∈ Finset.range n, qIntBal q (i + 1)
+
+/-- **Factorial-level twist**, over a commutative ring:
+`[n]_bal! = q^{−Σ_{i<n} i} · qFactPoly(q^2) n`. -/
+theorem qFactPoly_bal_eq_twist_of_isUnit (q : R) (n : ℕ) (hq : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 - 1)) :
+    qFactPoly_bal q n
+      = Ring.inverse q ^ (∑ i ∈ Finset.range n, i) * qFactPoly (q ^ 2) n := by
+  unfold qFactPoly_bal qFactPoly
+  rw [← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl (fun i _ => ?_)
+  rw [qIntBal_eq_twist_of_isUnit q (i + 1) hq hq2, Nat.add_sub_cancel]
+
+/-- The q-hook dimension in the balanced normalization:
+`dim_bal(λ) = [n]_bal! / ∏_{h ∈ hooks} [h]_bal`, the division through `Ring.inverse`. -/
+noncomputable def dimQ_bal (q : R) (n : ℕ) (hooks : Multiset ℕ) : R :=
+  qFactPoly_bal q n * Ring.inverse (hooks.map (qIntBal q)).prod
+
+/-- The hook-product twist split over a commutative ring:
+`∏_{h} [h]_bal = (∏_{h} q^{−(h−1)}) · ∏_{h} [h]_{q^2}`. -/
+theorem hookprod_bal_split_of_isUnit (q : R) (hooks : Multiset ℕ) (hq : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 - 1)) :
+    (hooks.map (qIntBal q)).prod
+      = (hooks.map (fun h => Ring.inverse q ^ (h - 1))).prod
+          * (hooks.map (qIntPoly (q ^ 2))).prod := by
+  rw [show hooks.map (qIntBal q)
+        = hooks.map (fun h => Ring.inverse q ^ (h - 1) * qIntPoly (q ^ 2) h) from
+      Multiset.map_congr rfl (fun h _ => qIntBal_eq_twist_of_isUnit q h hq hq2)]
+  rw [Multiset.prod_map_mul]
+
+/-- **Balanced ↔ Gaussian hook-dimension cancellation (exact condition)**, over a
+commutative ring. When the accumulated hook-denominator twist matches the
+numerator twist, `∏_{h ∈ hooks} q^{−(h−1)} = q^{−Σ_{i<n} i}`, the overall
+balanced twist cancels and `dim_bal(λ) = dim_{q^2}(λ)`. -/
+theorem dimQ_bal_eq_dimQ_of_twist_cancel_of_isUnit (q : R) (n : ℕ)
+    (hooks : Multiset ℕ) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1))
+    (htw : (hooks.map (fun h => Ring.inverse q ^ (h - 1))).prod
+      = Ring.inverse q ^ (∑ i ∈ Finset.range n, i)) :
+    dimQ_bal q n hooks = dimQ (q ^ 2) n hooks := by
+  unfold dimQ_bal dimQ
+  have hs : IsUnit (Ring.inverse q ^ (∑ i ∈ Finset.range n, i)) :=
+    hq.ringInverse.pow _
+  have es := Ring.mul_inverse_cancel _ hs
+  rw [qFactPoly_bal_eq_twist_of_isUnit q n hq hq2, hookprod_bal_split_of_isUnit q hooks hq hq2,
+    htw, Ring.mul_inverse_rev]
+  linear_combination (qFactPoly (q ^ 2) n * Ring.inverse (hooks.map (qIntPoly (q ^ 2))).prod) * es
+
+end Ring
+
+/-! ## Field forms
+
+Over a field `Ring.inverse` is `⁻¹`, `IsUnit q` is `q ≠ 0` and `IsUnit (q^2 − 1)` is
+`q^2 ≠ 1`; these are the ring statements above read there. -/
+
+section Field
+
+variable {R : Type*} [Field R]
+
 /-- Over a field `qIntBal` is the displayed quotient. -/
-theorem qIntBal_eq_div {R : Type*} [Field R] (q : R) (n : ℕ) :
+theorem qIntBal_eq_div (q : R) (n : ℕ) :
     qIntBal q n = (q ^ n - q⁻¹ ^ n) / (q - q⁻¹) := by
   rw [qIntBal, Ring.inverse_eq_inv', div_eq_mul_inv]
 
-/-- `q − q⁻¹ ≠ 0` when `q ≠ 0` and `q^2 ≠ 1`. The only place the singularity of
-the balanced form is excluded. -/
-theorem sub_inv_ne_zero {R : Type*} [Field R] {q : R} (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
-    q - q⁻¹ ≠ 0 := by
-  intro h
-  apply hq2
-  have hqeq : q = q⁻¹ := sub_eq_zero.mp h
-  have hmul : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  rw [← hqeq] at hmul
-  rw [sq]
-  exact hmul
+private theorem isUnit_sq_sub_one {q : R} (hq2 : q ^ 2 ≠ 1) : IsUnit (q ^ 2 - 1) :=
+  isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr hq2)
 
-/-- **Balanced defining identity**: `(q − q⁻¹) · [n]_bal = q^n − q^{−n}`. The
-clean multiplicative form of the balanced quantum integer (no `0/0`), given
+/-- `q − q⁻¹ ≠ 0` when `q ≠ 0` and `q^2 ≠ 1`. -/
+theorem sub_inv_ne_zero {q : R} (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
+    q - q⁻¹ ≠ 0 := by
+  have h := sub_inverse_isUnit hq.isUnit (isUnit_sq_sub_one hq2)
+  rw [Ring.inverse_eq_inv'] at h
+  exact h.ne_zero
+
+/-- **Balanced defining identity**: `(q − q⁻¹) · [n]_bal = q^n − q^{−n}`, given
 `q ≠ 0`, `q^2 ≠ 1`. -/
-theorem sub_inv_mul_qIntBal {R : Type*} [Field R] (q : R) (n : ℕ)
+theorem sub_inv_mul_qIntBal (q : R) (n : ℕ)
     (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     (q - q⁻¹) * qIntBal q n = q ^ n - q⁻¹ ^ n := by
-  rw [qIntBal_eq_div]
-  rw [← mul_div_assoc, mul_div_cancel_left₀ _ (sub_inv_ne_zero hq hq2)]
+  have h := sub_inverse_mul_qIntBal q n (sub_inverse_isUnit hq.isUnit (isUnit_sq_sub_one hq2))
+  rwa [Ring.inverse_eq_inv'] at h
 
 /-- **The exact monomial twist relation** (turns the sibling docstring's prose
 claim into a lemma): `[n]_bal = q^{−(n−1)} · qIntPoly(q^2) n`, written with
 `(q⁻¹)^(n−1)`. Given `q ≠ 0`, `q^2 ≠ 1`.
 
 Verified small cases: `n=1 ↦ 1 = 1`; `n=2 ↦ q + q⁻¹ = q⁻¹ · (1 + q^2)`. -/
-theorem qIntBal_eq_twist {R : Type*} [Field R] (q : R) (n : ℕ)
+theorem qIntBal_eq_twist (q : R) (n : ℕ)
     (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     qIntBal q n = q⁻¹ ^ (n - 1) * qIntPoly (q ^ 2) n := by
-  apply mul_left_cancel₀ (sub_inv_ne_zero hq hq2)
-  rw [sub_inv_mul_qIntBal q n hq hq2]
-  cases n with
-  | zero => simp [qIntPoly]
-  | succ m =>
-      simp only [Nat.add_sub_cancel]
-      have hfac : q - q⁻¹ = q⁻¹ * (q ^ 2 - 1) := by
-        have h1 : q⁻¹ * q ^ 2 = q := by
-          rw [sq, ← mul_assoc, inv_mul_cancel₀ hq, one_mul]
-        rw [mul_sub, h1, mul_one]
-      have hgeom : (q ^ 2 - 1) * qIntPoly (q ^ 2) (m + 1) = (q ^ 2) ^ (m + 1) - 1 :=
-        sub_one_mul_qIntPoly (q ^ 2) (m + 1)
-      rw [hfac]
-      rw [show q⁻¹ * (q ^ 2 - 1) * (q⁻¹ ^ m * qIntPoly (q ^ 2) (m + 1))
-            = q⁻¹ ^ (m + 1) * ((q ^ 2 - 1) * qIntPoly (q ^ 2) (m + 1)) by ring]
-      rw [hgeom, mul_sub, mul_one, ← mul_pow]
-      have hqq2 : q⁻¹ * q ^ 2 = q := by
-        rw [sq, ← mul_assoc, inv_mul_cancel₀ hq, one_mul]
-      rw [hqq2]
-
-/-! ## Factorial-level twist and the balanced q-hook dimension -/
-
-/-- The balanced q-factorial `[n]_bal! = ∏_{i<n} [i+1]_bal`. -/
-noncomputable def qFactPoly_bal {R : Type*} [CommRing R] (q : R) (n : ℕ) : R :=
-  ∏ i ∈ Finset.range n, qIntBal q (i + 1)
+  have h := qIntBal_eq_twist_of_isUnit q n hq.isUnit (isUnit_sq_sub_one hq2)
+  rwa [Ring.inverse_eq_inv'] at h
 
 /-- **Factorial-level twist**: `[n]_bal! = q^{−Σ_{i<n} i} · qFactPoly(q^2) n`
 (written `(q⁻¹)^(Σ_{i<n} i) · …`). The per-factor monomial twists accumulate to
 the triangular exponent `Σ_{i<n} i = n(n−1)/2`. Given `q ≠ 0`, `q^2 ≠ 1`. -/
-theorem qFactPoly_bal_eq_twist {R : Type*} [Field R] (q : R) (n : ℕ)
+theorem qFactPoly_bal_eq_twist (q : R) (n : ℕ)
     (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     qFactPoly_bal q n
       = q⁻¹ ^ (∑ i ∈ Finset.range n, i) * qFactPoly (q ^ 2) n := by
-  unfold qFactPoly_bal qFactPoly
-  rw [← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl (fun i _ => ?_)
-  rw [qIntBal_eq_twist q (i + 1) hq hq2, Nat.add_sub_cancel]
-
-/-- The q-hook dimension in the balanced normalization:
-`dim_bal(λ) = [n]_bal! / ∏_{h ∈ hooks} [h]_bal`. -/
-noncomputable def dimQ_bal {R : Type*} [Field R] (q : R) (n : ℕ) (hooks : Multiset ℕ) : R :=
-  qFactPoly_bal q n / (hooks.map (qIntBal q)).prod
+  have h := qFactPoly_bal_eq_twist_of_isUnit q n hq.isUnit (isUnit_sq_sub_one hq2)
+  rwa [Ring.inverse_eq_inv'] at h
 
 /-- The hook-product twist split: `∏_{h} [h]_bal = (∏_{h} q^{−(h−1)}) · ∏_{h} [h]_{q^2}`.
 Given `q ≠ 0`, `q^2 ≠ 1`. -/
-theorem hookprod_bal_split {R : Type*} [Field R] (q : R) (hooks : Multiset ℕ)
+theorem hookprod_bal_split (q : R) (hooks : Multiset ℕ)
     (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     (hooks.map (qIntBal q)).prod
       = (hooks.map (fun h => q⁻¹ ^ (h - 1))).prod * (hooks.map (qIntPoly (q ^ 2))).prod := by
-  rw [show hooks.map (qIntBal q)
-        = hooks.map (fun h => q⁻¹ ^ (h - 1) * qIntPoly (q ^ 2) h) from
-      Multiset.map_congr rfl (fun h _ => qIntBal_eq_twist q h hq hq2)]
-  rw [Multiset.prod_map_mul]
+  have h := hookprod_bal_split_of_isUnit q hooks hq.isUnit (isUnit_sq_sub_one hq2)
+  rwa [Ring.inverse_eq_inv'] at h
 
 /-- **Balanced ↔ Gaussian hook-dimension cancellation (exact condition).** When
 the accumulated hook-denominator twist matches the numerator (factorial) twist —
@@ -207,13 +285,14 @@ and `dim_bal(λ) = dim_{q^2}(λ)`. The hypothesis holds exactly when
 `hooks.card = n`, this is `Σ h = n(n+1)/2` — true for hook / row / column shapes,
 false in general, e.g. `λ = (2,1)`; see the module docstring). Given
 `q ≠ 0`, `q^2 ≠ 1`. -/
-theorem dimQ_bal_eq_dimQ_of_twist_cancel {R : Type*} [Field R] (q : R) (n : ℕ)
+theorem dimQ_bal_eq_dimQ_of_twist_cancel (q : R) (n : ℕ)
     (hooks : Multiset ℕ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
     (htw : (hooks.map (fun h => q⁻¹ ^ (h - 1))).prod = q⁻¹ ^ (∑ i ∈ Finset.range n, i)) :
-    dimQ_bal q n hooks = dimQ (q ^ 2) n hooks := by
-  unfold dimQ_bal dimQ
-  rw [qFactPoly_bal_eq_twist q n hq hq2, hookprod_bal_split q hooks hq hq2, htw,
-    mul_div_mul_left _ _ (pow_ne_zero _ (inv_ne_zero hq))]
+    dimQ_bal q n hooks = dimQ (q ^ 2) n hooks :=
+  dimQ_bal_eq_dimQ_of_twist_cancel_of_isUnit q n hooks hq.isUnit (isUnit_sq_sub_one hq2)
+    (by rw [Ring.inverse_eq_inv']; exact htw)
+
+end Field
 
 end QHookDimensionBalanced
 end QOU.Mass

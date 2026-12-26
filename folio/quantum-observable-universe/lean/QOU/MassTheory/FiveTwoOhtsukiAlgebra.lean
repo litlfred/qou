@@ -61,11 +61,12 @@ theorem IsOhtsukiShape.two_mul_add_one_ne_zero {y : ℂ} (h : IsOhtsukiShape y) 
 If `y ≠ 0` satisfies `y³ − 3y² + 2y − 1 = 0` then `w = 1/y` satisfies
 `w³ − 2w² + 3w − 1 = 0`. This is the algebraic half of the reconciliation
 between the two cubics; the conjugation half is `D(z̄) = −D(z)`. -/
-theorem inv_root_of_ohtsuki_cubic {K : Type*} [Field K] (y : K) (hy : y ≠ 0)
+theorem inv_root_of_ohtsuki_cubic {K : Type*} [CommRing K] (y : K) (hy : IsUnit y)
     (h : y ^ 3 - 3 * y ^ 2 + 2 * y - 1 = 0) :
-    (1 / y) ^ 3 - 2 * (1 / y) ^ 2 + 3 * (1 / y) - 1 = 0 := by
-  field_simp
-  linear_combination -h
+    (Ring.inverse y) ^ 3 - 2 * (Ring.inverse y) ^ 2 + 3 * (Ring.inverse y) - 1 = 0 := by
+  have e := Ring.mul_inverse_cancel _ hy
+  · linear_combination (-Ring.inverse y^3) * h + (y^2*Ring.inverse y^2 - 3*y*Ring.inverse y^2
+      + y*Ring.inverse y + 2*Ring.inverse y^2 - 3*Ring.inverse y + 1) * e
 
 /-- The auxiliary shape `x₀ = 1 − 1/y₀`. -/
 noncomputable def xOf (y : ℂ) : ℂ := 1 - 1 / y
@@ -137,7 +138,10 @@ theorem ohtsukiOmegaSq_eq_gaussPrefactor {y : ℂ} (h : IsOhtsukiShape y) :
     ohtsukiOmegaSq y = Complex.I * (-1 / (QOU.Core.FiveTwoFormalGaussian.hessDet
       (QOU.Core.FiveTwoFormalGaussian.saddleX y) y
       * (1 - QOU.Core.FiveTwoFormalGaussian.saddleX y) * (1 - y) ^ 2)) := by
-  rw [QOU.Core.FiveTwoFormalGaussian.gaussPrefactor_eq h.1, ohtsukiOmegaSq]
+  have g := QOU.Core.FiveTwoFormalGaussian.gaussPrefactor_eq (F := ℂ) h.1
+    (isUnit_iff_ne_zero.mpr (by norm_num))
+  rw [Ring.inverse_eq_inv'] at g
+  rw [neg_div, one_div, g, ohtsukiOmegaSq]
   ring
 
 /-- Ohtsuki's printed `κ₁` is the two-loop coefficient plus `9/8`. -/
@@ -145,8 +149,12 @@ theorem kappaOne_eq_twoLoop {y : ℂ} (h : IsOhtsukiShape y) :
     (1650 * y ^ 2 - 3498 * y + 2197) / 12696 + 1
       = QOU.Core.FiveTwoFormalGaussian.twoLoop
           (QOU.Core.FiveTwoFormalGaussian.saddleX y) y + 9 / 8 := by
-  rw [QOU.Core.FiveTwoFormalGaussian.twoLoop_add_eq_kappa1 h.1,
-    (QOU.Core.FiveTwoFormalGaussian.kappa1_eq_ohtsuki h.1).2]
+  have u6 : IsUnit (6 : ℂ) := isUnit_iff_ne_zero.mpr (by norm_num)
+  have u23 : IsUnit (23 : ℂ) := isUnit_iff_ne_zero.mpr (by norm_num)
+  have g := QOU.Core.FiveTwoFormalGaussian.twoLoop_add_eq_kappa1 h.1 u6 u23
+  rw [(QOU.Core.FiveTwoFormalGaussian.kappa1_eq_ohtsuki h.1 u6 u23).2] at g
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at g
+  exact g.symm
 
 /-! ## (B) — the identity that carries the volume
 
@@ -199,21 +207,21 @@ theorem eq_neg_one_sub_cube {y : ℂ} (h : y ^ 3 - 3 * y ^ 2 + 2 * y - 1 = 0) :
 Worth stating on its own: Ohtsuki writes `Li₂(x₀y₀)`, and the product is a
 *translate* of `y₀`, not a new transcendental. -/
 theorem xOf_mul_self (y : ℂ) (hy : y ≠ 0) : xOf y * y = y - 1 := by
-  unfold xOf; field_simp
+  unfold xOf; rw [sub_mul, one_div, inv_mul_cancel₀ hy, one_mul]
 
 /-- `x₀ = 1/w²`. This is the cubic doing real work: `x₀ = (y−1)/y` and `y =
 (y−1)³`, so the `(y−1)` cancels down to `(y−1)^{-2}`.
 
-The `linear_combination` certificate is `+h`, not `−h`: `field_simp` normalises
-the cleared equation with the *opposite* orientation to the one this file's
-other certificates use, and the typechecker rejects the sign immediately. Worth
-recording only because the same wrong guess costs a compile every time. -/
+The proof clears the denominator `(1 − y)²` and closes the cleared equation with a
+`linear_combination` certificate in the cubic and `y·y⁻¹ = 1`. -/
 theorem xOf_eq_one_div_sq {y : ℂ} (hy : y ≠ 0) (hy1 : y ≠ 1)
     (h : y ^ 3 - 3 * y ^ 2 + 2 * y - 1 = 0) : xOf y = 1 / (1 - y) ^ 2 := by
   have hw : (1 : ℂ) - y ≠ 0 := sub_ne_zero.mpr (Ne.symm hy1)
+  rw [eq_div_iff (pow_ne_zero 2 hw)]
   unfold xOf
-  field_simp
-  linear_combination h
+  have e := mul_inv_cancel₀ hy
+  simp only [one_div]
+  · linear_combination (y⁻¹) * h + (-y*(y - 2)) * e
 
 /-- `1 − 1/x₀ = 1/w`, and — a small surprise — **the cubic is not needed**.
 

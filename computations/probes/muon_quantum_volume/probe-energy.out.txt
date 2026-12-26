@@ -1,0 +1,6 @@
+predicted -c2 = 0.0248193671
+B1 k=2: (E-Vol)/hbar^2 = 0.02506527157
+B1 k=3: (E-Vol)/hbar^2 = 0.02484416358
+E(q0)/Vol-1 = 0.0001318942
+muon-only residual 0.00013210543 B2 fail (x625.5)
+two-pin  residual 1.7127598e-5 B2 fail (x81.09), q0' = 1.1099856013352247426

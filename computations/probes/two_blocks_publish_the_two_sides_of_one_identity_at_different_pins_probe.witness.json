@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-15T20:11:04.328072+00:00",
-  "commitSha": "6898a93de88af7d81d0c34b80d3a9160e6ba9680",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T02:08:36.070497+00:00",
+  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "assertions": [
     {
       "name": "h^2/(q*delta_9*delta_10) == 1/(q [9]_q [10]_q) identically — the two h cancel the h^2, so this holds at every pin",
@@ -42,27 +42,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 53,
+  "durationMs": 6,
   "computation": "two_blocks_publish_the_two_sides_of_one_identity_at_different_pins_probe",
   "scriptFile": "two_blocks_publish_the_two_sides_of_one_identity_at_different_pins_probe.py",
-  "scriptHash": "39b87df4ca9f",
-  "scriptCommitSha": "547b78208f6bb667ec8b3580f16390a74dbb9ce4",
+  "scriptHash": "d6036aee2288",
+  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "24ca776b0ad05497"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -116,7 +116,7 @@
       "sibling_alpha_x1e3_at_proton": "7.30870156006",
       "this_block_alpha_x1e3_published": "7.30870098",
       "relative_disagreement": "7.93651e-8",
-      "identity_residual_worst_over_pins": "3.132e-53"
+      "identity_residual_worst_over_pins": "6.284e-89"
     },
     "cited_witness": {
       "file": "delta-q-decoration.witness.json",

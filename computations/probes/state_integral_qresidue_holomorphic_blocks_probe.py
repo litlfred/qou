@@ -35,6 +35,13 @@ Discipline:
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -94,11 +101,14 @@ def vol41_binary_split_certified(dps: int) -> tuple[mp.mpf, int, int, int, mp.mp
         _p, q_tot, b_tot, t_tot = _bs_vol41_range(0, n_max + 1)
         val_hi = mp.mpf(2 * t_tot) / mp.mpf(b_tot * q_tot)
         ref_hi = 2 * mp.clsin(2, mp.pi / 3)
-        trunc_err = abs(ref_hi - val_hi)
+        cut_err = abs(ref_hi - val_hi)
         rem_num = 2
         rem_den = 3 * ((2 * n_max + 3) ** 2) * (1 << (2 * n_max))
+        assert cut_err <= mp.mpf(rem_num) / mp.mpf(rem_den), (
+            f"Vol(4_1) binary-splitting error {cut_err} exceeded certified rational bound {rem_num}/{rem_den}"
+        )
     with mp.workdps(dps):
-        return +val_hi, n_max, rem_num, rem_den, +trunc_err
+        return +val_hi, n_max, rem_num, rem_den, +cut_err
 
 
 def _e2pi(z: mp.mpc) -> mp.mpc:
@@ -547,7 +557,7 @@ def main() -> int:
         out_override = os.environ.get("QOU_WITNESS_OUT")
         if out_override:
             doc = wb.build()
-            Path(out_override).write_text(json.dumps(doc, indent=2) + "\n")
+            atomic_write_json(Path(out_override), doc, indent=2, ensure_ascii=True)
             out_path_str = out_override
         else:
             wb.save()

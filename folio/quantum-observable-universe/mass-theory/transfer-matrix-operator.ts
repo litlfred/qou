@@ -20,7 +20,7 @@ export default definition({
     "interaction",
   ],
   lean: { ref: "qou:QOU.MassTheory.TransferMatrixOperator",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [],
 });

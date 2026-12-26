@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/fl-intrinsic-derivative-setup",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "fl-intrinsic-derivative-setup",
+  "kind": "prose",
+  "title": "The intrinsic derivative and the 4-bracket (§6)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/def-fl-mult-act"
+  ],
+  "cites": [
+    "references/fothleitner2003",
+    "references/luweinstein1990"
+  ],
+  "text": "fl-intrinsic-derivative-setup.md",
+  "provenance": "authored"
+}

@@ -59,6 +59,13 @@ nothing.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import math
 import platform
@@ -366,7 +373,7 @@ def main() -> int:
         "platform": platform.platform(),
     }
     out_path = HERE.parent / f"{WITNESS_NAME}.witness.json"
-    out_path.write_text(json.dumps(payload, indent=2) + "\n")
+    atomic_write_json(out_path, payload, indent=2, ensure_ascii=True)
 
     print(f"assertions: {sum(a['passed'] for a in assertions)}/{len(assertions)} passed")
     for a in assertions:

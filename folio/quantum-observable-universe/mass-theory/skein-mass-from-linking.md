@@ -1,11 +1,13 @@
 *Let $H$ be a :refterm[hadron]{#hadron} with constituent knots
 $K_1, \dots, K_n$, and assume:*
 
-- *(T) the Skein resolution of $H$ terminates in terms each of which is
-  either a Hopf-linked pair or the disjoint union of the constituents
-  $K_1, \dots, K_n$;*
-- *(L) the mass functional $\mathfrak{m}$ is linear along that terminal
-  resolution, with the constituents $K_i$ left unresolved;*
+- *(T) the Skein resolution of $H$ terminates in Hopf-linked pairs, with total
+  coefficient $Q(q)$, and the disjoint union of the constituents
+  $K_1, \dots, K_n$, with coefficient $1$: for the real parameter $q$, in a real vector space $M$
+  containing all these terms, $H = Q(q)\,\mathcal{L}_{\mathrm{Hopf}} + \sum_i K_i$;*
+- *(L) the mass functional $\mathfrak{m}$ is linear on $M$ (for instance, $M$ the
+  span of the terminal pieces of the resolution, with the constituents $K_i$ left
+  unresolved);*
 - *(V) $\mathfrak{m}$ takes the value $\mathrm{Vol}(K_i)/\hbar_q^{2}$ on
   the constituent $K_i$.*
 
@@ -21,7 +23,6 @@ $$
   \frac{\mathrm{Vol}(K_i)}{\hbar_q^{2}},
 $$
 
-*where the first term is the binding energy from linking and the
-second is the constituent mass (zero for torus-knot constituents),
-$Q(q) \in \mathbb{Z}[q^{\pm 1}]$ is the Skein polynomial of the
-linking configuration, and $\hbar_q = 1 - q^{-1}$.*
+*where the first term is the binding energy from linking, the second is the
+constituent mass, and $\hbar_q = 1 - q^{-1}$. The coefficient $Q(q)$ is discussed in
+[the linking coefficient](#rem:skein-mass-linking-coefficient).*

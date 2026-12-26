@@ -27,6 +27,7 @@
 Archimedean step: T2 sum_kashaevProd_right_beyond_le (the tail beyond the √N-window).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevSaddleWindow
+import QOU.Transcendental.BraidKnotOctonion.KashaevSaddleWindow.AbsSumKashaevProdSaddleWindowLe
 import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound
 import QOU.Core.KashaevLevelProduct
 

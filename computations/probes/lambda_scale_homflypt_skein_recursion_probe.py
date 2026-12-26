@@ -90,7 +90,10 @@ import mpmath as mp  # noqa: E402
 from mpmath import mpf, pslq  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+set_compute_dps(85)
 
 # Reuse Strategy G's Borromean HOMFLYPT closed form.
 #
@@ -137,7 +140,7 @@ def homflypt_5_2(a: mpf, z: mpf) -> mpf:
 
 
 def main() -> int:
-    mp.mp.dps = 80
+    set_compute_dps(85)
 
     w = WitnessBuilder(
         "lambda-scale-homflypt-skein-recursion-probe",
@@ -153,7 +156,7 @@ def main() -> int:
         "negative per 8-search cumulative case (00083b94e)."
     )
     MAX_COEF_EXP = 5
-    w.add_parameter("compute_dps", "80")
+    w.add_parameter("compute_dps", "85")
     w.add_parameter("max_coef_exponent", str(MAX_COEF_EXP))
     w.add_parameter("homflypt_knots", "{3_1, 4_1, 5_2, B_3}")
     w.add_parameter(
@@ -161,10 +164,10 @@ def main() -> int:
         "α ∈ {q_0, q_0⁻¹, q_0^{1/2}}; z = q_0 − q_0⁻¹",
     )
 
-    Q0 = Q_MP
+    Q0 = q_at(85)
     HBAR_Q = (Q0 - 1) / Q0
     h = Q0 - 1 / Q0
-    G = mp.catalan
+    G = +mp.catalan
     z = h
 
     # Pre-Yekutieli + post-Yekutieli targets
@@ -174,10 +177,10 @@ def main() -> int:
     target_residual_coef = target_post_yekutieli_residual / h ** 2
 
     w.add_data("substrate", {
-        "q_0": mp.nstr(Q0, 32),
-        "hbar_q": mp.nstr(HBAR_Q, 32),
-        "h": mp.nstr(h, 32),
-        "G_catalan": mp.nstr(G, 32),
+        "q_0": fmt(Q0),
+        "hbar_q": fmt(HBAR_Q),
+        "h": fmt(h),
+        "G_catalan": fmt(G),
     })
     w.add_data("targets", {
         "T1_residual_coef_3_4": mp.nstr(target_residual_coef, 20),

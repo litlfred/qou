@@ -43,6 +43,13 @@ symbolic leg, mpmath mpf at 65 dps for the numeric leg.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -53,7 +60,9 @@ from mpmath import mp
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 
-mp.dps = 65
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(65)
 
 # ---------------------------------------------------------------- A. symbolic
 
@@ -149,9 +158,13 @@ def numeric_leg(q):
 
 
 def solve_level(z_target, q, guess=2.5):
-    """Solve z_r = z_target for real r."""
-    f = lambda r: z_tower_mp(r, q) - z_target
-    return mp.findroot(f, mp.mpf(guess))
+    """Solve z_r = z_target for real r.
+
+    Closed form (sdx8): with T = q^(2r), z_r = T*(q - 1/q)/(T - 1), so
+    T = z_target / (z_target - (q - 1/q)) and r = log(T) / (2 * log(q)).
+    """
+    h = q - mp.mpf(1) / q
+    return mp.log(z_target / (z_target - h)) / (2 * mp.log(q))
 
 
 def main():
@@ -225,7 +238,7 @@ def main():
         },
     }
     out = Path(__file__).with_name("wenzl-level-tower-verify.json")
-    out.write_text(json.dumps(payload, indent=2) + "\n")
+    atomic_write_json(out, payload, indent=2, ensure_ascii=True)
     print(f"\nwrote {out.relative_to(REPO)}")
 
 

@@ -31,39 +31,27 @@ PROVED here (sorry-free — no new hypothesis is introduced by this leg):
   Lean-proved moment confluence) is tight. Tightness is *nearly free*:
   no tail estimate on the kernels themselves is ever needed.
 
-CONDITIONAL composition (the named gap surface, STRICTLY SMALLER than
-assuming Fréchet–Shohat wholesale as `BalancedKernelConfluence` does):
+Composition, with no classical theorem assumed:
 
-* class `ProkhorovSelectionReal` (Mathlib gap, content-bearing, NO
-  instance) — Prokhorov/Helly selection: a tight sequence of probability
-  measures on `ℝ` has a weakly convergent subsequence. The pinned
-  Mathlib has the tightness *definitions* (`IsTightMeasureSet`,
-  `TightNormed`) and Lévy–Prokhorov *metrizability*, but not the
-  compactness theorem (survey re-confirmed on the pinned oleans;
-  `2026-07-25-kernel-convergence-mathlib-gap.md`).
-* class `MomentPassageStieltjes` (Mathlib gap, content-bearing, NO
-  instance) — moments pass to weak limits when every moment converges
-  (uniform integrability of `s^k` from the bounded `s^{2k}` moment;
-  Billingsley 3rd ed., Thm. 25.12 + proof of Thm. 30.2).
+* `hasStieltjesMoments_of_tendsto` — moments pass to weak limits when
+  every moment converges (Billingsley 3rd ed., Thm. 25.12 + proof of
+  Thm. 30.2).
+* `tendsto_of_hasStieltjesMoments` — the theorem of Fréchet and Shohat
+  on `[0,∞)`, from tightness and Prokhorov selection
+  (`ProbabilityMeasure.exists_subseq_tendsto_of_isTightMeasureSet`).
 * `subseq_limit_eq_schwinger` — EVERY subsequential weak limit of a
   family on `[0,∞)` whose moments converge to `{k!}` IS the unit
-  Schwinger measure: moment passage identifies the limit's moments,
-  and the merged determinacy pin
-  (`BalancedKernelConfluence.eq_schwingerMeasure_of_factorial_moments`,
-  conditional only on `[CarlemanDeterminacyStieltjes]` with its
-  divergence hypothesis Lean-PROVED) forces the limit. No fibre
-  uniqueness is used anywhere — the fibre problem is indeterminate at
-  `q ≠ 1` (Attack B §3.1); determinacy enters only at the archimedean
-  limit sequence `{k!}`.
-* `exists_subseq_tendsto_schwinger` — the composed conditional: under
-  the three classes, the balanced family (moments → `{k!}`) HAS a
-  subsequence converging weakly to the Schwinger measure, and (by
-  `subseq_limit_eq_schwinger`) every convergent subsequence has the
-  same limit. Tightness — the only analytic input — is the PROVED leg.
+  Schwinger measure: moment passage identifies the limit's moments, and
+  `BalancedKernelConfluence.eq_schwingerMeasure_of_factorial_moments`
+  forces the limit. No fibre uniqueness is used anywhere — the fibre
+  problem is indeterminate at `q ≠ 1` (Attack B §3.1); determinacy enters
+  only at the archimedean limit sequence `{k!}`.
+* `exists_subseq_tendsto_schwinger` — the balanced family (moments →
+  `{k!}`) HAS a subsequence converging weakly to the Schwinger measure.
+  The full sequence converges
+  (`BalancedKernelConfluence.balanced_kernel_tendsto_schwinger`).
 
 NOT proved here (the honest residual):
-* the three classical theorems themselves (the classes; no instance
-  exists or may be fabricated — §Axiomatization is NOT a Proof);
 * the (REP-1) identification of the substrate's OWN kernel with a
   member of the constructed family (a parallel tranche's target).
 
@@ -95,18 +83,11 @@ open MeasureTheory Filter Topology
 open QOU.MathlibExt.FrechetShohat
 open QOU.Archimedean.BalancedKernelConfluence
 
-/-- **The composed conditional theorem (REP attack 2, MAIN).** The
-balanced kernel family — probability measures on `[0,∞)` with all
-moments finite and moments converging to `{k!}` — is TIGHT (proved: the
-`k = 2` moment convergence alone suffices, via Markov), hence under
-Prokhorov selection a weakly convergent subsequence EXISTS, and under
-moment passage + classical Carleman its limit — and the limit of every
-other convergent subsequence (`subseq_limit_eq_schwinger`) — IS the unit
-Schwinger measure. Archimedean (REP) holds for the constructed family
-without any fibre-level uniqueness input. -/
+/-- **The composed theorem (REP attack 2, MAIN).** A sequence of probability measures on `[0,∞)` with all
+moments finite and moments converging to `{k!}` is tight (the `k = 2` moment convergence suffices, via
+Markov), so it has a weakly convergent subsequence (Prokhorov), whose limit is the unit Schwinger measure
+(`subseq_limit_eq_schwinger`). No fibre-level uniqueness is used. -/
 theorem exists_subseq_tendsto_schwinger
-    [ProkhorovSelectionReal] [MomentPassageStieltjes]
-    [CarlemanDeterminacyStieltjes]
     (μs : ℕ → ProbabilityMeasure ℝ)
     (hsupp : ∀ n, (μs n : Measure ℝ) (Set.Iio 0) = 0)
     (hint : ∀ n k, Integrable (fun s : ℝ => s ^ k) (μs n : Measure ℝ))
@@ -118,7 +99,7 @@ theorem exists_subseq_tendsto_schwinger
       IsTightMeasureSet (Set.range fun n => (μs n : Measure ℝ)) :=
     isTightMeasureSet_of_tendsto_integral_sq _ (fun n => hint n 2) (hmom 2)
   obtain ⟨φ, hφ, ν, hν⟩ :=
-    ProkhorovSelectionReal.exists_subseq_tendsto μs htight
+    ProbabilityMeasure.exists_subseq_tendsto_of_isTightMeasureSet μs htight
   have hid : ν = schwingerProbabilityMeasure :=
     subseq_limit_eq_schwinger hsupp hint hmom hφ hν
   exact ⟨φ, hφ, hid ▸ hν⟩

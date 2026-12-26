@@ -236,15 +236,13 @@ theorem pauliHiddenFraction_and_harvey_sum_rule {F : Type*} [Field F]
   · unfold pauliHiddenFraction; rw [hd1]; simp
   · unfold pauliHiddenFraction; rw [hd2]; norm_num
   · unfold pauliHiddenFraction; rw [hd3]
-    apply mul_right_cancel₀ h42
-    field_simp [h42]; norm_num
+    push_cast; rw [div_eq_div_iff h42 h42]; ring
   · unfold pauliHiddenFraction; rw [hd4]
-    apply mul_right_cancel₀ h462
-    field_simp [h462]; norm_num
-  · apply mul_right_cancel₀ h45
-    field_simp [h9, h45, h5]; norm_num
-  · apply mul_right_cancel₀ h45
-    field_simp [h9, h45, h5]; norm_num
+    push_cast; rw [div_eq_div_iff h462 h462]; ring
+  · rw [div_add_div _ _ h9 h45, div_eq_div_iff (mul_ne_zero h9 h45) h5]; norm_num
+  · rw [div_add_div _ _ h9 h45, div_add_div _ _ (mul_ne_zero h9 h45) h5,
+      div_eq_one_iff_eq (mul_ne_zero (mul_ne_zero h9 h45) h5)]
+    norm_num
 
 end ConjugatePairingAndShellClosure
 
@@ -374,23 +372,35 @@ theorem cmi_spectrum_and_pauli_norm {F : Type*} [Field F]
   have h81 : (81 : F) ≠ 0 := by
     have : (81 : F) = 9 * 9 := by norm_num
     rw [this]; exact mul_ne_zero h9 h9
-  refine ⟨fun n κ S_cas T_cas => ?_, ⟨?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-  · unfold cmiEigenvalue
-    apply mul_right_cancel₀ (mul_ne_zero h3 h4)
-    field_simp [h2, h3, h4]
-    ring
-  · unfold cmiEigenvalue; field_simp [h2, h3, h4]; ring
-  · unfold cmiEigenvalue; field_simp [h2, h3, h4]; ring
-  · unfold cmiEigenvalue; field_simp [h3]; ring
-  · unfold cmiEigenvalue; field_simp [h3]; ring
-  · unfold cmiEigenvalue; field_simp [h3]; ring
-  · unfold cmiEigenvalue; field_simp [h3]; ring
-  · unfold cmiEigenvalue; field_simp [h2, h3, h4]; ring
-  · unfold cmiEigenvalue; field_simp [h3]; ring
-  · apply mul_right_cancel₀ (mul_ne_zero h4 h81)
-    field_simp [h4, h9, h27, h81]; norm_num
-  · apply mul_right_cancel₀ (mul_ne_zero h20 h27)
-    field_simp [h3, h9, h20, h27]; norm_num
+  have e2 := mul_inv_cancel₀ h2
+  have e3 := mul_inv_cancel₀ h3
+  have e4 := mul_inv_cancel₀ h4
+  have e5 := mul_inv_cancel₀ h5
+  have e9 := mul_inv_cancel₀ h9
+  have e20 := mul_inv_cancel₀ h20
+  have e27 := mul_inv_cancel₀ h27
+  have e81 := mul_inv_cancel₀ h81
+  refine ⟨fun n κ S_cas T_cas => ?_, ⟨?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;>
+    simp only [cmiEigenvalue, div_eq_mul_inv]
+  · linear_combination (-n*(8*n*2⁻¹*3⁻¹*4⁻¹ - 2*n*2⁻¹*3⁻¹ + 4*n*3⁻¹*4⁻¹
+      + 4*n*4⁻¹ - n - 8*2⁻¹*3⁻¹*4⁻¹ + 2*2⁻¹*3⁻¹ - 16*3⁻¹*4⁻¹ - 16*4⁻¹ + 5)) * e2
+      + (-2*n*2⁻¹*(8*n*2⁻¹*3⁻¹*4⁻¹ - 2*n*2⁻¹*3⁻¹ + 4*n*4⁻¹ - n - 8*2⁻¹*3⁻¹*4⁻¹
+      + 2*2⁻¹*3⁻¹ - 16*4⁻¹ + 5)) * e3 + (6*n*2⁻¹*3⁻¹*(2*n*2⁻¹*3⁻¹ + n - 2*2⁻¹*3⁻¹ - 5)) * e4
+  · linear_combination (-4*(3*4⁻¹ - 1)) * e3 + (12*3⁻¹) * e4
+  · linear_combination (-20*(3*4⁻¹ - 1)) * e3 + (60*3⁻¹) * e4
+  · ring
+  · linear_combination (-16) * e3
+  · ring
+  · linear_combination (-8) * e3
+  · linear_combination (-4*(3*4⁻¹ - 1)) * e3 + (12*3⁻¹) * e4
+  · ring
+  · linear_combination (-2916*4⁻¹*9⁻¹*27⁻¹*81⁻¹ + 2*4⁻¹*9⁻¹ + 75*4⁻¹*81⁻¹ - 4⁻¹ - 27⁻¹) * e4
+      + (-4*4⁻¹*(4374*4⁻¹*9⁻¹*27⁻¹*81⁻¹ - 2*4⁻¹*9⁻¹ - 75*4⁻¹*81⁻¹ + 4⁻¹ + 27⁻¹)) * e9
+      + (36*4⁻¹*9⁻¹*(2*4⁻¹*9⁻¹ + 75*4⁻¹*81⁻¹ - 4⁻¹ + 81*27⁻¹*81⁻¹ - 27⁻¹)) * e27
+      + (972*4⁻¹*9⁻¹*27⁻¹*(2*4⁻¹*9⁻¹ - 4⁻¹ - 27⁻¹)) * e81
+  · linear_combination (162*3⁻¹*9⁻¹*20⁻¹*27⁻¹ - 18*3⁻¹*20⁻¹*27⁻¹ + 9⁻¹ - 2*20⁻¹) * e3
+      + (-3*3⁻¹*(18*3⁻¹*20⁻¹*27⁻¹ + 540*9⁻¹*20⁻¹*27⁻¹ - 9⁻¹ + 2*20⁻¹)) * e9 + (27*3⁻¹*9⁻¹*(9⁻¹
+      + 54*20⁻¹*27⁻¹ - 2*20⁻¹)) * e20 + (540*3⁻¹*9⁻¹*20⁻¹*(9⁻¹ - 2*20⁻¹)) * e27
 
 end ChromomagneticAndWignerCasimir
 
@@ -527,8 +537,8 @@ theorem pauli_interface_d3_identity {F : Type*} [Field F] (q : F)
     1 - (q2 * q4) / q3 ^ 2 = 1 / q3 ^ 2 := by
   dsimp only
   have hpoly : (q ^ 2 + 1 + q⁻¹ ^ 2) ^ 2 - (q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) = 1 := by
-    field_simp [hq]
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-(q - q⁻¹)^2) * (mul_inv_cancel₀ hq)
   refine ⟨hpoly, ?_⟩
   have hq3sq : (q ^ 2 + 1 + q⁻¹ ^ 2) ^ 2 ≠ 0 := pow_ne_zero 2 hq3
   apply mul_right_cancel₀ hq3sq
@@ -589,7 +599,9 @@ theorem pauli_collective_schur_superradiance
     unfold collectiveSchurShift
     have hd2_ne : Δ₀ - c2 ≠ 0 := ne_of_gt hden2
     have hd4_ne : Δ₀ - c4 ≠ 0 := ne_of_gt hden4
-    field_simp [hd2_ne, hd4_ne]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-6*v2Sq*(Δ₀ - c4)⁻¹^2*(Δ₀ - c4)) * (mul_inv_cancel₀ hd2_ne)
+        + (-6*v2Sq*(Δ₀ - c4)⁻¹*(c2*(Δ₀ - c2)⁻¹ - Δ₀*(Δ₀ - c2)⁻¹ + 1)) * (mul_inv_cancel₀ hd4_ne)
   refine ⟨hneg2, hgt_bh2, hneg4, hrat_eq, ?_⟩
   have hgt1 : 1 < (Δ₀ - c2) / (Δ₀ - c4) := (one_lt_div hden4).mpr (by linarith)
   have hb2_pos : 0 < -collectiveSchurShift v2Sq Δ₀ c2 := by linarith

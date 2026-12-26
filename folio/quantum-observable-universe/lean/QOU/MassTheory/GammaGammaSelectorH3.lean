@@ -326,10 +326,14 @@ theorem hoefsmitA_add_A' {q : ℝ} (hq : 0 < q) (hq1 : q ≠ 1) :
   have hq0 : q ≠ 0 := hq.ne'
   have h4m : q ^ 4 - 1 ≠ 0 := by intro h; apply h4; linarith
   unfold hoefsmitA hoefsmitA'
-  rw [show (1 : ℝ) - (q ^ 4)⁻¹ = (q ^ 4 - 1) / q ^ 4 by field_simp]
+  rw [show (1 : ℝ) - (q ^ 4)⁻¹ = (q ^ 4 - 1) / q ^ 4 by
+    rw [sub_div, div_self (pow_ne_zero 4 hq0), one_div]]
   rw [div_div_eq_mul_div]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((hOf q)*(q^4*(1 - q ^ 4)⁻¹*(q ^ 4 - 1)⁻¹ - q^4*(q ^ 4 - 1)⁻¹ - (1
+      - q ^ 4)⁻¹*(q ^ 4 - 1)⁻¹ - (1 - q ^ 4)⁻¹ + 1)) * (mul_inv_cancel₀ h4)
+      + ((hOf q)*(1 - q ^ 4)⁻¹*(q - 1)*(q + 1)*(q^2
+      + 1)*((1 - q ^ 4)⁻¹ - 1)) * (mul_inv_cancel₀ h4m)
 
 /-- `a·a' + 1 = [3]_q / [2]_q²` — so the Hoefsmit `b²` is a ratio of quantum
 integers, independent of the square root's sign convention. -/
@@ -340,10 +344,19 @@ theorem hoefsmitA_mul_A'_add_one {q : ℝ} (hq : 0 < q) (hq1 : q ≠ 1) :
   have h4m : q ^ 4 - 1 ≠ 0 := by intro h; apply h4; linarith
   have h2 : qTwo q ≠ 0 := by unfold qTwo; positivity
   unfold hoefsmitA hoefsmitA' hOf qThree qTwo
-  rw [show (1 : ℝ) - (q ^ 4)⁻¹ = (q ^ 4 - 1) / q ^ 4 by field_simp]
+  rw [show (1 : ℝ) - (q ^ 4)⁻¹ = (q ^ 4 - 1) / q ^ 4 by
+    rw [sub_div, div_self (pow_ne_zero 4 hq0), one_div]]
   rw [div_div_eq_mul_div]
-  field_simp
-  ring
+  simp only [QStep.stepTwo, div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv]
+  have e0 := mul_inv_cancel₀ hq0
+  have eA := mul_inv_cancel₀ h4
+  have eB := mul_inv_cancel₀ h4m
+  have eC := mul_inv_cancel₀ (show q + q⁻¹ ≠ 0 from (by positivity : 0 < q + q⁻¹).ne')
+  linear_combination (-(1 - q ^ 4)⁻¹*(q ^ 4 - 1)⁻¹*(q + q⁻¹)⁻¹^2*(2*q^8 + 2*q^5*q⁻¹ - 2*q^4 - q^3*q⁻¹^3 -
+    q^2*q⁻¹^2 - q*q⁻¹ + 1)) * e0 + (-(q ^ 4 - 1)⁻¹*(q + q⁻¹)⁻¹^2*(q - 1)*(q + 1)*(q^2 +
+    1)*(2*q*q⁻¹ - 1)) * eA + (-(q + q⁻¹)⁻¹^2*(2*q*q⁻¹ - 1)) * eB + (-((q + q⁻¹)⁻¹*q + (q +
+    q⁻¹)⁻¹*q⁻¹ + 1)*((1 - q ^ 4)⁻¹*(q ^ 4 - 1)⁻¹*q^6 - 2*(1 - q ^ 4)⁻¹*(q ^ 4 -
+    1)⁻¹*q^5*q⁻¹ + (1 - q ^ 4)⁻¹*(q ^ 4 - 1)⁻¹*q^4*q⁻¹^2 + 1)) * eC
 
 theorem qThree_div_qTwo_sq_pos {q : ℝ} (hq : 0 < q) : 0 < qThree q / qTwo q ^ 2 := by
   unfold qThree qTwo; positivity
@@ -389,8 +402,8 @@ theorem hoefsmit_std_sigma0_hecke {q : ℝ} (hq : 0 < q) :
   unfold hoefsmitSigma0 hOf
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, QStep.stepTwo] <;>
+    linear_combination mul_inv_cancel₀ hq0
 
 /-- **The concrete `H₃` vertex is not PSD-feasible for any `0 < q ≠ 1`.** The
 only hypothesis on `b` is that it is a Hoefsmit root. -/

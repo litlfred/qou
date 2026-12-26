@@ -117,6 +117,7 @@ import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _bridge
 
 import json  # noqa: E402
@@ -135,14 +136,13 @@ from y_lambda_su_n import (  # noqa: E402
 # NO-FLOAT64: `qou_substrate.constants.Q` is a Python `float`, so taking the
 # anchor from it truncates q0 at binary64 (measured deviation from the 50-digit
 # string: 2.725e-17 relative). This probe takes the DECIMAL STRING instead and
-# never touches the float. `fr_pullback_k3_test.py` does use the float — which
-# is exactly why the cross-validation in §B1 agrees at ~1e-16 rather than
-# exactly; that residual is the producer's anchor, not this harness, and it is
-# ~15 orders below the effect reported in §B.
+# never touches the float. `fr_pullback_k3_test.py` now also reads
+# Q_50_DIGIT_STR (since the Dec 2026 85-dps upgrade), so the cross-validation
+# in §B1 agrees to the 50-digit anchor (~1e-50), far below the effect in §B.
 from qou_substrate.constants import Q_50_DIGIT_STR as Q0_PROTON_STR  # noqa: E402
 from qou_substrate.constants import Q as Q0_PROTON_F64  # noqa: E402
 
-set_compute_dps(50)
+set_compute_dps(70)  # restores the 70-dps compute the committed witness recorded
 
 COMPUTATIONS = _Path(__file__).resolve().parent.parent
 q = sp.Symbol("q", positive=True)
@@ -275,7 +275,7 @@ B_AME = {
     "3He": AME_B_HE3_MEV_VALIDATION,
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 CANDIDATE_KNOTS_CONWAY = {
     "4_1": (1, -2, 1, -2),
     "5_2": (1, 1, 1, -2, 1, -2),
@@ -538,8 +538,11 @@ def main() -> int:
 
     # ── B1 · cross-validation: this harness reproduces the producer ────────
     print("\nB1 · cross-validation against the COMMITTED fr-pullback-k3-test witness")
+    # The producer reports two weight arms (qou-oots); the top-level rows are
+    # its primary Molien arm. The d_q^2/D^2 sweep here is its dimq2_selfnorm arm.
     prod = json.loads(
-        (COMPUTATIONS / "fr-pullback-k3-test.witness.json").read_text())["data"]
+        (COMPUTATIONS / "fr-pullback-k3-test.witness.json").read_text()
+    )["data"]["weight_family_arms"]["dimq2_selfnorm"]
     xval = {}
     ok_all = True
     pairs = [("no_FR", mp.mpf(prod["baseline_variance_no_fr"]))] + [
@@ -554,20 +557,17 @@ def main() -> int:
               f"{mp.nstr(mine, 12)}   rel {mp.nstr(rel, 4)}")
     xval["_anchor_note"] = {
         "this_probe_q0": str(Q0_PROTON_STR),
-        "producer_q0_source": ("qou_substrate.constants.Q, a Python float — "
-                               f"{Q0_PROTON_F64!r}"),
-        "rel_deviation": fmt(mp.fabs(mp.mpf(Q0_PROTON_F64)
-                                     - mp.mpf(Q0_PROTON_STR))
-                             / mp.mpf(Q0_PROTON_STR)),
-        "why_it_matters_here": ("it is the whole of the ~1e-16 residual below, "
-                                "and it is ~15 orders under the ranking "
-                                "effects reported in section B"),
+        "producer_q0_source": "q_parameter.Q_50_DIGIT_STR (same 50-digit string)",
+        "float64_anchor_rel_deviation_avoided": fmt(mp.fabs(mp.mpf(Q0_PROTON_F64)
+                                                    - mp.mpf(Q0_PROTON_STR))
+                                            / mp.mpf(Q0_PROTON_STR)),
+        "compared_arm": "weight_family_arms.dimq2_selfnorm (the producer's "
+                        "top-level rows are its primary Molien arm)",
     }
     data["cross_validation_vs_producer"] = xval
     chk("under d_q^2/D^2 this probe reproduces fr_pullback_k3_test to < 1e-13 "
-        "relative (so the harness, not the weighting, is controlled). The "
-        "residual ~1e-16 is the producer's float64-sourced anchor, measured "
-        "2.725e-17 from the 50-digit string this probe uses.", ok_all)
+        "relative (so the harness, not the weighting, is controlled), "
+        "against the producer's dimq2_selfnorm arm.", ok_all)
 
     # ── B2 · (1) vs (2) differ by the lambda-independent c_n, numerically ──
     print("\nB2 · (1) vs (2): per-atom ratios differ by exactly c_n "
@@ -718,9 +718,9 @@ def main() -> int:
             "symmetries - are decided symbolically in Q(q) and hold at every "
             "pin; only the reported numbers depend on this one. The anchor is "
             "taken from Q_50_DIGIT_STR, NOT from the float64 "
-            "qou_substrate.constants.Q that fr_pullback_k3_test uses (2.725e-17 "
-            "relative apart) - which is why the section-B1 cross-validation "
-            "against that producer agrees at ~1e-16 rather than exactly."),
+            "qou_substrate.constants.Q (2.725e-17 relative apart); "
+            "fr_pullback_k3_test reads the same 50-digit string, so the "
+            "section-B1 cross-validation agrees to ~1e-50."),
     })
     return 1 if fails else 0
 

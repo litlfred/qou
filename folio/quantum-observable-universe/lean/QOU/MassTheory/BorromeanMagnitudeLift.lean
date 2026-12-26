@@ -1,4 +1,5 @@
 /-
+-- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5). The statements here are about the number 0.297 and are left unchanged.
 # The Borromean 3-body MAGNITUDE lift is a coefficient rescale, not an order change
 # — and the A=3 Δ_λ magnitude closure is a conditional coefficient identity.
 
@@ -94,11 +95,10 @@ the shared `h⁴` factor cancels.  A level lift therefore rescales the *coeffici
 and **cannot change the leading `h`-order**.  (The measured `H₃→H₉` exponent stays
 `4.098`; the `~49×` lift lives entirely in `κ_{H₉}/κ_bare`.) -/
 theorem lift_is_coefficient_ratio {κ₁ κ₂ : ℝ → ℝ} {h : ℝ}
-    (hh : h ≠ 0) (hκ₂ : κ₂ h ≠ 0) :
+    (hh : h ≠ 0) (_hκ₂ : κ₂ h ≠ 0) :
     brunnianDeficit κ₁ h / brunnianDeficit κ₂ h = κ₁ h / κ₂ h := by
   unfold brunnianDeficit
-  have h4 : h ^ 4 ≠ 0 := pow_ne_zero 4 hh
-  field_simp
+  exact mul_div_mul_left (κ₁ h) (κ₂ h) (pow_ne_zero 4 hh)
 
 /-- The physical magnitude at a level is `c₃^L = E₀ · D_L(h) = E₀ · h⁴ · κ_L`
 (the `κ` evaluated at the physical `h`, treated as the level's coefficient). -/

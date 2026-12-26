@@ -23,7 +23,7 @@ import os
 import sys
 from pathlib import Path
 
-os.environ.setdefault("QOU_COMPUTE_DPS", "95")
+os.environ.setdefault("QOU_COMPUTE_DPS", "110")
 os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).resolve().parent
@@ -44,6 +44,7 @@ for _rel in (
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
 import mpmath as mp  # noqa: E402
+from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 from bcs_alpha_preformation_probe import solve_bcs_fermi_pair_amplitude  # noqa: E402
@@ -81,7 +82,19 @@ from unified_bstarstar_joint_probe import (  # noqa: E402
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
-WORK_DPS = 95
+WORK_DPS = 110
+
+COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, str] = {
+    "nuclear_masses_and_qvalues": "AME2020 (Wang et al., Chin. Phys. C 45 (2021) 030003)",
+    "alpha_half_lives": "NUBASE2020 (Kondev et al., Chin. Phys. C 45 (2021) 030001)",
+    "codata_reference": "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002)",
+    "note": (
+        "All AME2020 masses/Q-values and NUBASE2020 half-lives enter strictly at the post-hoc "
+        "experimental comparison boundary. Both Q_alpha_derived_MeV and the WKB reduced mass "
+        "mu_QOU = M_d^QOU M_alpha^QOU / (M_d^QOU + M_alpha^QOU) are computed exclusively from "
+        "QOU's certified nucleon masses (m_p^QOU, m_n^QOU) and arm QOU binding energies (F30 drained)."
+    ),
+}
 AME_JSON = COMP / "data" / "ame2020.json"
 MASS_TABLE_WITNESS = COMP / "mass-table-comprehensive.witness.json"
 MASTER_ATLAS_WITNESS = COMP / "master-atlas-80dps.witness.json"
@@ -214,7 +227,6 @@ def main() -> int:
 
     c_m_s = codata("speed of light in vacuum").value
     c_fm_s = c_m_s * (mp.mpf(10) ** 15)
-    u_mev = codata("atomic mass constant energy equivalent in mev").value
     m_e_codata = codata("electron mass energy equivalent in mev").value
     r_pe_codata = codata("proton-electron mass ratio").value
     dm_np_codata = codata("neutron-proton mass difference energy equivalent in mev").value
@@ -518,7 +530,6 @@ def main() -> int:
 
     ea_he4 = ame_by_zn[(2, 2)]
     b_alpha_ame = mp.mpf(str(ea_he4["binding_energy_total_keV"])) / thousand
-    m_alpha_nuc = four * u_mev + mp.mpf(str(ea_he4["mass_excess_keV"])) / thousand - two * m_e_codata
 
     nuclides_2542: list[tuple[int, int, int, mp.mpf]] = []
     beta_1009: list[tuple[int, int, int, mp.mpf]] = []
@@ -769,12 +780,12 @@ def main() -> int:
     p_levels_c1 = [(mp.mpf(0), 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
     n_levels_c1 = [(mp.mpf(0), 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
     canon6_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
-        ("210Po", 84, 126, mp.mpf("11955712.32")),
-        ("212Po", 84, 128, mp.mpf("2.944e-7")),
-        ("214Po", 84, 130, mp.mpf("0.0001636")),
-        ("222Rn", 86, 136, mp.mpf("330177.6")),
-        ("226Ra", 88, 138, mp.mpf("50492160000.0")),
-        ("238U", 92, 146, mp.mpf("1.409993568e17")),
+        ("210Po", 84, 126, _nubase_t_half(210, 84)),
+        ("212Po", 84, 128, _nubase_t_half(212, 84)),
+        ("214Po", 84, 130, _nubase_t_half(214, 84)),
+        ("222Rn", 86, 136, _nubase_t_half(222, 86)),
+        ("226Ra", 88, 138, _nubase_t_half(226, 88)),
+        ("238U", 92, 146, _nubase_t_half(238, 92)),
     ]
 
     # Arm specification tuple:
@@ -956,18 +967,16 @@ def main() -> int:
             zd, nd, ad = zp - 2, np_ - 2, ap - 4
             ep_ame = ame_by_zn[(zp, np_)]
             ed_ame = ame_by_zn[(zd, nd)]
-            q_ame = (
+            q_exp = (
                 mp.mpf(str(ep_ame["mass_excess_keV"]))
                 - mp.mpf(str(ed_ame["mass_excess_keV"]))
                 - mp.mpf(str(ea_he4["mass_excess_keV"]))
             ) / thousand
             q_der = bmap[(zd, nd)] + ba4 - bmap[(zp, np_)]
-            m_d_nuc = (
-                mp.mpf(ad) * u_mev
-                + mp.mpf(str(ed_ame["mass_excess_keV"])) / thousand
-                - mp.mpf(zd) * m_e_codata
-            )
-            mu_mev = (m_d_nuc * m_alpha_nuc) / (m_d_nuc + m_alpha_nuc)
+            with mp.workdps(WORK_DPS):
+                m_alpha_qou = two * m_p_pred + two * m_n_pred - ba4
+                m_d_qou = mp.mpf(zd) * m_p_pred + mp.mpf(nd) * m_n_pred - bmap[(zd, nd)]
+                mu_mev = (m_d_qou * m_alpha_qou) / (m_d_qou + m_alpha_qou)
             b2_dau = (
                 cluster_inertia_quadrupole_85dps(polar_by_core[208][:ad])["beta2_FCC"]
                 if ad > 208
@@ -992,9 +1001,10 @@ def main() -> int:
                 "Z": zp,
                 "N": np_,
                 "A": ap,
-                "Q_alpha_AME_MeV": fmt(q_ame),
+                "Q_alpha_exp_MeV": fmt(q_exp),
                 "Q_alpha_derived_MeV": fmt(q_der),
-                "Q_alpha_rel_err_pct": fmt((q_der - q_ame) / q_ame * hundred),
+                "Q_alpha_rel_err_pct": fmt((q_der - q_exp) / q_exp * hundred),
+                "mu_reduced_QOU_MeV": fmt(mu_mev),
                 "T_half_exp_s": fmt(t_exp_s),
                 "T_half_derived_prolate_BCS_s": fmt(t_bcs_s),
                 "dex_derived_prolate_BCS": fmt(dex_bcs),
@@ -1172,13 +1182,14 @@ def main() -> int:
         source="Pre-Archimedean shared-A Hellmann-Feynman Nilsson + OneDensity single-Yukawa + Cottingham Q_n(q_0) + 4T(T+2) linear kink + Lipkin-Nogami + TFS Delta B_e(Z) across 1,009 AME2020 transitions",
     )
 
+    wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
     out_path = wb.save()
 
     md_lines = [
         "# Shared-`A` Isobaric Perturbation, Unit-Exact Cottingham `Q_n(q₀)`, `4T(T+2)` Linear Symmetry Kink, Lipkin–Nogami Gap Smoothing, & Hartree–Thomas–Fermi–Scott Atomic Rearrangement (`qou-w7a5`)",
         "",
         "- **Backing Stage-`T2` Lean module:** `QOU.Nuclear.IsobaricPerturbationWignerAndAtomicRearrangement` (`0 sorry`, `0` custom axioms, `0 [Field]`, `0` division `/`, `0 ℝ/ℂ`, `0 Matrix`, `0 Float`, `0` decimal literals).",
-        "- **Precision & anti-fit protocol:** `95`-dps working / `85`-dps output (`0` float64), `0` fitted parameters (`selected = \"none\"`, pre-registered in `PREREGISTRATION_isobaric_qbeta_wigner_tfs.md`).",
+        "- **Precision & anti-fit protocol:** `110`-dps working / `85`-dps output (`0` float64), `0` fitted parameters (`selected = \"none\"`, pre-registered in `PREREGISTRATION_isobaric_qbeta_wigner_tfs.md`).",
         f"- **Free-neutron endpoint `Q_n(q₀)`:** `{_s(q_n_cott, 6)} MeV` vs CODATA `{_s(q_n_exp_mev, 6)} MeV` (`+{_s(q_n_cott_rel_pct, 4)}%`), replacing legacy `q_n_T3 = {_s(q_n_t3, 6)} MeV`.",
         f"- **Categorical Hartree–Thomas–Fermi–Scott `ΔB_e(Z)` (`E_h(q₀) = {_s(e_hartree_mev * (mp.mpf(10) ** 6), 6)} eV`):** `Z=1: +{_s(delta_b_elec_tfs_mev(1) * (mp.mpf(10) ** 6), 4)} eV`, `Z=50: +{_s(delta_b_elec_tfs_mev(50) * thousand, 4)} keV`, `Z=82: +{_s(delta_b_elec_tfs_mev(82) * thousand, 4)} keV`, `Z=92: +{_s(delta_b_elec_tfs_mev(92) * thousand, 4)} keV`.",
         "",

@@ -143,10 +143,14 @@ theorem qb_two_mul (q : ℝ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (m : ℕ) :
     qb q 2 * qb q (m + 1) = qb q (m + 2) + qb q m := by
   have h1 : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr hq2
   have hm : q ^ m ≠ 0 := pow_ne_zero _ hq
-  have hd : q - q⁻¹ = (q ^ 2 - 1) / q := by field_simp
-  simp only [qb, hd, pow_add, pow_one]
-  field_simp
-  ring
+  have hd : q - q⁻¹ = (q ^ 2 - 1) / q := by
+    rw [eq_div_iff hq]; linear_combination -(mul_inv_cancel₀ hq)
+  simp only [qb, Ring.inverse_eq_inv', ← div_eq_mul_inv, hd, pow_add, pow_one]
+  simp only [div_eq_mul_inv, mul_inv, inv_inv]
+  have e1 := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h1
+  have e3 : q ^ m * q⁻¹ ^ m = 1 := by rw [← mul_pow, e1, one_pow]
+  linear_combination (-(q⁻¹ ^ m)*q*(q ^ 2 - 1)⁻¹^2*((q ^ m)^2*q*q⁻¹ + (q ^ m)^2 + q^2 - q*q⁻¹ - q⁻¹^2 - 1)) * e1 + ((q⁻¹ ^ m)*q*(q ^ 2 - 1)⁻¹*((q ^ m)^2*q^2 + (q ^ m)^2 - q⁻¹^2 - 1)) * e2 + (-(q ^ m)*q*(q ^ 2 - 1)⁻¹*(q^4*(q ^ 2 - 1)⁻¹ - q^2*(q ^ 2 - 1)⁻¹*q⁻¹^2 - q^2 - 1)) * e3
 
 /-- **The floor is strictly decreasing for `n ≥ 1`.**
 
@@ -180,8 +184,10 @@ there — recorded so the `n ≠ 0` hypothesis is checkable rather than trusted.
 theorem traceFloor_zero (hq : 1 < q) : traceFloor q 0 = 1 := by
   have hq0 : q ≠ 0 := by positivity
   have h1 : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr (q_sq_ne_one hq)
-  have hd : q - q⁻¹ = (q ^ 2 - 1) / q := by field_simp
-  simp only [traceFloor, qb, hd, zero_add, pow_zero, div_one, pow_one]
-  field_simp
+  have hd : q - q⁻¹ = (q ^ 2 - 1) / q := by
+    rw [eq_div_iff hq0]; linear_combination -(mul_inv_cancel₀ hq0)
+  simp only [traceFloor, qb, Ring.inverse_eq_inv', ← div_eq_mul_inv, hd, zero_add, pow_zero, div_one, pow_one]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ hq0) + (q*q⁻¹) * (mul_inv_cancel₀ h1)
 
 end QOU.Archimedean.GammaGammaTraceFloor

@@ -1,0 +1,1568 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/models-of-qous/witt-lift-qou",
+    "path": "folio/quantum-observable-universe/models-of-qous/witt-lift-qou"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "35853174742a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "35853174742a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "detangler-no-forward-ref": [
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "3741d0f929af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:honesty-audits-pass2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T23:00:00.000Z",
+        "severity": "major",
+        "evidence": "Dropped the uses edge to ex:finite-field-realisation (manifest pos 50). The .md never links it; it mentions the F_p fibre algebra only in prose. Remaining in-chapter uses (prop:skew-poisson-integration, ex:p-adic-realisation, sec:enveloping-algebras-models) all precede pos 48. qa-sweep at the pinned platform did not emit this criterion, so this is a hand check."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies fit-section-chapter. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-false-claim. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-vacuous. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-circular. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-overclaim. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "minor",
+        "evidence": "Re-read at c8da524af60. Item 1: 'from a strongly multiplicative Poisson structure on a splay it builds a bialgebra U with a PBW basis' omits the strongly filtered hypothesis that Thm 1.9 needs for the PBW basis."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "RESOLVED from warn/minor: 'strongly filtered' is now stated. Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-hidden-dof. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-non-sequitur. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-lean-narrative-divergence. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-citation-misuse. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-definitional-ambiguity. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-empirical-fragility. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-physical-implausibility. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-reproducibility. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-referee-verdict. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies milnor-brevity. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:20Z",
+        "reviewed_sha": "bd9ef897067333e0cae4336d0bba55ba810f7889",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:23:41.000Z",
+        "reviewed_sha": "1ed3c86588723dc063ea978704a34807637f76e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "35853174742a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:29:47.389Z",
+        "reviewed_sha": "98c6c31acd57aa8deface6a66e71443f0fda8fe8",
+        "evidence": "Full read (remark, ~1.1kB). The four numbered items are the four transfer steps and each carries distinct content. Item 4's unit-root criterion matches ex:p-adic-realisation exactly. Nine categories clean; trap-superlative recorded separately."
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "minor",
+        "evidence": "Re-read at c8da524af60. The remark is built on negations: 'what it does and does not supply', 'It does not supply', 'It is not the Frobenius relation ... and the theorem does not prove that relation', 'No unit-root F-crystal criterion ... appears'. Accurate, but the remark now reads as a retraction note."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "severity": "minor",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion. Earlier verdict carried: Re-read at c8da524af60. The remark is built on negations: 'what it does and does not supply', 'It does not supply', 'It is not the Frobenius relation ... and the theorem does not prove that relation', 'No unit-root F-crystal criterion ... appears'. Accurate, but the remark now reads as a retraction note."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "35853174742a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:29:47.430Z",
+        "reviewed_sha": "98c6c31acd57aa8deface6a66e71443f0fda8fe8",
+        "evidence": "Full read (remark, ~1.1kB). The four numbered items are the four transfer steps and each carries distinct content. Item 4's unit-root criterion matches ex:p-adic-realisation exactly. Nine categories clean; trap-superlative recorded separately."
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "35853174742a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:29:47.471Z",
+        "reviewed_sha": "98c6c31acd57aa8deface6a66e71443f0fda8fe8",
+        "evidence": "Full read (remark, ~1.1kB). The four numbered items are the four transfer steps and each carries distinct content. Item 4's unit-root criterion matches ex:p-adic-realisation exactly. Nine categories clean; trap-superlative recorded separately."
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "35853174742a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:29:47.512Z",
+        "reviewed_sha": "98c6c31acd57aa8deface6a66e71443f0fda8fe8",
+        "evidence": "Full read (remark, ~1.1kB). The four numbered items are the four transfer steps and each carries distinct content. Item 4's unit-root criterion matches ex:p-adic-realisation exactly. Nine categories clean; trap-superlative recorded separately."
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "35853174742a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:29:47.552Z",
+        "reviewed_sha": "98c6c31acd57aa8deface6a66e71443f0fda8fe8",
+        "evidence": "Full read (remark, ~1.1kB). The four numbered items are the four transfer steps and each carries distinct content. Item 4's unit-root criterion matches ex:p-adic-realisation exactly. Nine categories clean; trap-superlative recorded separately."
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "35853174742a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:29:47.592Z",
+        "reviewed_sha": "98c6c31acd57aa8deface6a66e71443f0fda8fe8",
+        "evidence": "Full read (remark, ~1.1kB). The four numbered items are the four transfer steps and each carries distinct content. Item 4's unit-root criterion matches ex:p-adic-realisation exactly. Nine categories clean; trap-superlative recorded separately."
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "severity": "minor",
+        "evidence": "Re-read at c8da524af60. 'Its bearing on the p-adic realisation is limited, and this remark records what it does and does not supply' is commentary about the remark itself."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "severity": "minor",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion. Earlier verdict carried: Re-read at c8da524af60. 'Its bearing on the p-adic realisation is limited, and this remark records what it does and does not supply' is commentary about the remark itself."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "35853174742a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:29:47.631Z",
+        "reviewed_sha": "98c6c31acd57aa8deface6a66e71443f0fda8fe8",
+        "evidence": "Full read (remark, ~1.1kB). The four numbered items are the four transfer steps and each carries distinct content. Item 4's unit-root criterion matches ex:p-adic-realisation exactly. Nine categories clean; trap-superlative recorded separately."
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "35853174742a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:29:47.670Z",
+        "reviewed_sha": "98c6c31acd57aa8deface6a66e71443f0fda8fe8",
+        "evidence": "Full read (remark, ~1.1kB). The four numbered items are the four transfer steps and each carries distinct content. Item 4's unit-root criterion matches ex:p-adic-realisation exactly. Nine categories clean; trap-superlative recorded separately."
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "35853174742a",
+          "ts": "b81da15907eb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:29:47.756Z",
+        "reviewed_sha": "98c6c31acd57aa8deface6a66e71443f0fda8fe8",
+        "severity": "major",
+        "evidence": "Block-final: 'Without the formal-groups integration theorem, the p-adic lifting mechanism would remain a conjecture. The results of Fresse convert it into a PROVEN categorical lift.' Chased per the 'superlative is a defect detector' rule and the support is not there. grep -i fresse over folio/schema/references.ts returns nothing, and neither skew-poisson-integration.ts nor skew-poisson-integration-proof.ts declares a cites field - so the theorem that converts a conjecture into a proven lift has no bibliography entry anywhere in the corpus. The proof block itself is seven lines that attribute all three items to 'the Main Theorem of Fresse' and reference an item (3) the proposition does not have. Per AGENTS.md sec 'Axiomatization is NOT a Proof', an uncitable attribution does not make a lift proven.",
+        "notes": "PROPOSED (not applied - requires locating the actual reference): either add the Fresse entry to references.ts and cite it from both skew-poisson blocks, or downgrade to 'The results of Fresse are what would make it a theorem rather than a conjecture; the reference is not yet recorded in the bibliography.'"
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60. Resolved from fail/major: 'would remain a conjecture' / 'convert it into a proven categorical lift' are gone. No superlative left."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "35853174742a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:29:47.713Z",
+        "reviewed_sha": "98c6c31acd57aa8deface6a66e71443f0fda8fe8",
+        "evidence": "Full read (remark, ~1.1kB). The four numbered items are the four transfer steps and each carries distinct content. Item 4's unit-root criterion matches ex:p-adic-realisation exactly. Nine categories clean; trap-superlative recorded separately."
+      },
+      {
+        "field_hash": {
+          "md": "e7dde9977b63",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:30:00.000Z",
+        "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Remark rewritten: the integration theorem is over k of char p, supplies no Witt/Z_p lift, strong multiplicativity is not the Frobenius relation, no unit-root F-crystal criterion in the source. Matches the library text of arXiv:math/0602138. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "eb7e60d68a8a",
+          "ts": "b81da15907eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:00:00.000Z",
+        "reviewed_sha": "d44c45e60661dbc5a794a9151d9b47a300bb57b2",
+        "evidence": "Re-read at d44c45e6066 (f5d7342e18..d44c45e6066, d44c45e6066). Item 1 now carries both hypotheses (strongly filtered, strongly multiplicative) and the geometric-formal-group setting of Thm 3.7. Items 2-3 unchanged. No instance of this criterion."
+      }
+    ]
+  }
+}

@@ -1,27 +1,34 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-06-24T11:57:21.192622+00:00",
-  "commitSha": "1e4bfb1655362502884d2545cff5e1ce4bee56e0",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-23T03:44:22.877817+00:00",
+  "commitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
   "durationMs": 0,
   "computation": "reeb-phase-deficit-consistency",
   "scriptFile": "reeb_phase_deficit_consistency_probe.py",
-  "scriptHash": "438c0da847b5",
-  "scriptCommitSha": "2528274542dd6f8aa428b6fdd54747d82285f70e",
+  "scriptHash": "4144b0f10858",
+  "scriptCommitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/reeb_phase_deficit_consistency_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/reeb_phase_deficit_consistency_probe.py"
   },
   "description": "Consistency bridge (0 fit): the uniform A=3 pairwise binding deficit D co-varies with the q-Reeb rotation-phase magnitude Sigma|Dtheta| at ~0.206 MeV/rad (5.4% spread, T+3He), identifying the missing cooperative enhancement as the rotation/J_nu PHASE channel cancelled by the scalar |chi| trace (= #2612's |Dtheta_lambda|), NOT the growth/I_nu channel. N=2; scope-(a) consistency relation + falsifiable 4He target ~3.56 MeV, not a law.",
   "sources": [
@@ -29,30 +36,30 @@
     "computations/binding-reeb-phase-decomposition.witness.json"
   ],
   "inputs": {
-    "E0_MeV": 4.186,
+    "E0_MeV": "4.1860",
     "fit_params": 0
   },
   "data": {
     "rows": [
       {
-        "deficit_MeV": 1.6524,
-        "sum_abs_dtheta_rad": 8.2233,
+        "deficit_MeV": "1.6524",
+        "sum_abs_dtheta_rad": "8.2233",
         "n_bonds": 2,
         "atom": "T",
-        "ratio_MeV_per_rad": 0.200941
+        "ratio_MeV_per_rad": "0.200941227974170953266936631279"
       },
       {
-        "deficit_MeV": 1.8017,
-        "sum_abs_dtheta_rad": 8.4937,
+        "deficit_MeV": "1.8017",
+        "sum_abs_dtheta_rad": "8.4937",
         "n_bonds": 2,
         "atom": "3He",
-        "ratio_MeV_per_rad": 0.212122
+        "ratio_MeV_per_rad": "0.212121925662549889918410115733"
       }
     ],
-    "mean_ratio_MeV_per_rad": 0.206532,
-    "ratio_spread_pct": 5.4136,
-    "ratio_as_fraction_of_E0": 0.049339,
-    "falsification_4He_deficit_MeV": 3.5592,
-    "sum_abs_dtheta_4He_rad": 17.2334
+    "mean_ratio_MeV_per_rad": "0.206531576818360421592673373506",
+    "ratio_spread_pct": "5.41355363698796172681764563701",
+    "ratio_as_fraction_of_E0": "0.0493386471137984762524303328968",
+    "falsification_4He_deficit_MeV": "3.55924127594153248947517731498",
+    "sum_abs_dtheta_4He_rad": "17.2334"
   }
 }

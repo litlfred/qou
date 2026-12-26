@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-10T18:59:29.898417+00:00",
-  "commitSha": "a6321a8d99f6942d3503966505241fedabeb4757",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-13T16:02:49.870690+00:00",
+  "commitSha": "e1d6b2f1637b899cd62e6f85ea88fd0d018241f1",
   "assertions": [
     {
       "name": "max_identity_residual_within_tolerance",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18632,
+  "durationMs": 16696,
   "computation": "f3c-framed-colour-tower-probe",
-  "scriptFile": "f3c_framed_colour_tower_probe.py",
-  "scriptHash": "1e3991241a6c",
-  "scriptCommitSha": "2f0d97644cdcee8188b9412c0d94deb50459c404",
+  "scriptFile": "mtower_witness_emitter.py",
+  "scriptHash": "bf0b1b917b75",
+  "scriptCommitSha": "530978388ee07c9c0dd6acaf33af34278fcaf985",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -37,24 +37,26 @@
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
-    "mpmath": "1.4.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
-      "computations/probes/mtower/f3c_framed_colour_tower_probe.py",
+      "computations/probes/mtower/mtower_witness_emitter.py",
       "f3c_framed_colour_tower_probe"
     ],
-    "reproduce": "python3 -u computations/probes/mtower/f3c_framed_colour_tower_probe.py f3c_framed_colour_tower_probe"
+    "reproduce": "python3 -u computations/probes/mtower/mtower_witness_emitter.py f3c_framed_colour_tower_probe"
   },
   "description": "F3c framed colour tower in the path basis: braid relations, closed colour form J^fr_k for p, n (k = 1..5) against F6b's engine, bond lemma for 2H, and B/A at K = 1..5 for 2H, 3H, 3He, 4He, 12C (single-crossing and gamma-gamma bonds). Exploratory (ran before any committed preregistration); nothing selected, nothing fitted.",
   "contentBlock": "rem:colour-tower-ladder",
   "parameters": {
+    "probe_script": "f3c_framed_colour_tower_probe.py",
     "probe": "computations/probes/mtower/f3c_framed_colour_tower_probe.py",
     "residual_tolerance": "1e-60",
     "probe_argv": [
       "5",
-      "/home/claude/ws-acc/computations/probes/mtower"
+      "/home/user/qou/computations/probes/mtower"
     ],
     "status": "exploratory (no preregistration before the first run)"
   },
@@ -95,5 +97,7 @@
   "caveats": [
     "Exploratory probe output: ran before any committed preregistration; no value selected.",
     "Working precision is the probe's own (40-70 dps), below the 80-dps production floor."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -26,6 +26,266 @@ namespace QOU.MassTheory.ProtonQ3Schur
 
 open QOU.MassTheory.PoincareCentering
 
+section SchurRing
+
+/-! ### The ring forms
+
+Over a commutative ring, for a unit `q`, with `⁻¹` read as `Ring.inverse`. The field definitions
+are unchanged; `schurTrivR_eq`, `schurSignR_eq` and `schurReflR_eq` identify the two over a field. -/
+
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
+
+/-- Schur element of the trivial character, `P(q)`. -/
+def schurTrivR (q : R) : R := poincareS3R q
+
+/-- Schur element of the sign character, `P(q⁻¹)`. -/
+noncomputable def schurSignR (q : R) : R := poincareS3R (ri q)
+
+/-- Schur element of the reflection character, the balanced `[3]_q`. -/
+noncomputable def schurReflR (q : R) : R := q ^ 2 + 1 + ri q ^ 2
+
+/-- The three trace conditions on `τ = a·χ_triv + b·χ_sign + c·χ_refl`. -/
+structure IsSchurInverseR (q a b c : R) : Prop where
+  at_one : a + b + 2 * c = 1
+  at_s : q * a - ri q * b + (q - ri q) * c = 0
+  at_s1s2 : q ^ 2 * a + ri q ^ 2 * b - c = 0
+
+/-- **Uniqueness of the Schur elements**, over a commutative ring. -/
+theorem schur_inverse_uniqueR {q a b c : R} (hq : IsUnit q) (h : IsSchurInverseR q a b c) :
+    a * schurTrivR q = 1 ∧ b * schurSignR q = 1 ∧ c * schurReflR q = 1 := by
+  have hq' : q * ri q - 1 = 0 := by rw [Ring.mul_inverse_cancel _ hq]; ring
+  have E2 : q ^ 2 * a - b + (q ^ 2 - 1) * c = 0 := by
+    linear_combination q * h.at_s + (b + c) * hq'
+  have E3 : q ^ 4 * a + b - q ^ 2 * c = 0 := by
+    linear_combination q ^ 2 * h.at_s1s2 - b * (q * ri q + 1) * hq'
+  have E1 := h.at_one
+  have ha : a * (1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6) = 1 := by
+    linear_combination E1 + (q ^ 2 + 2) * E2 + (q ^ 2 + 1) * E3
+  have hb : b * (q ^ 6 + 2 * q ^ 4 + 2 * q ^ 2 + 1) = q ^ 6 := by
+    linear_combination q ^ 6 * E1 - q ^ 2 * (2 * q ^ 2 + 1) * E2 + (q ^ 2 + 1) * E3
+  have hc : c * (q ^ 4 + q ^ 2 + 1) = q ^ 2 := by
+    linear_combination q ^ 2 * E1 + (q ^ 2 - 1) * E2 - E3
+  refine ⟨?_, ?_, ?_⟩
+  · unfold schurTrivR poincareS3R; linear_combination ha
+  · unfold schurSignR poincareS3R
+    linear_combination (-(q*(ri q) + 1)*(q^4*b*(ri q)^4 - q^4*(ri q)^4 + 2*q^2*b*(ri q)^4
+        + q^2*b*(ri q)^2 - q^2*(ri q)^2 + 2*b*(ri q)^4 + 2*b*(ri q)^2 + b - 1)) * hq' + ((ri q)^6) * hb
+  · unfold schurReflR
+    linear_combination (-(q*(ri q) + 1)*(q^2*c + c - 1)) * hq' + ((ri q)^2) * hc
+
+/-- **The factor in `F_Bor` is the sign Schur element.** -/
+theorem fBor_normaliser_eq_schurSignR {q : R} (hq : IsUnit q) :
+    qFactThreeBalancedR q * ri (q ^ 3) = schurSignR q :=
+  code_form_eq_poincare_barR hq
+
+/-- The trivial Schur element is `q³·[3]_q!`. -/
+theorem schurTriv_eqR {q : R} (hq : IsUnit q) : schurTrivR q = q ^ 3 * qFactThreeBalancedR q := by
+  rw [balanced_is_already_centeredR hq, ← Ring.inverse_pow]
+  unfold schurTrivR
+  linear_combination (-(poincareS3R q)*(q^2*(ri q)^2 + q*(ri q) + 1)) * (Ring.mul_inverse_cancel _ hq)
+
+/-- The balanced `[3]_q!` is the geometric mean of the two linear Schur elements. -/
+theorem schurTriv_mul_schurSignR {q : R} (hq : IsUnit q) :
+    schurTrivR q * schurSignR q = qFactThreeBalancedR q ^ 2 := by
+  rw [schurTriv_eqR hq, ← fBor_normaliser_eq_schurSignR hq, ← Ring.inverse_pow]
+  linear_combination ((qFactThreeBalancedR q)^2*(q^2*(ri q)^2 + q*(ri q) + 1)) *
+    (Ring.mul_inverse_cancel _ hq)
+
+/-- **The mirror ratio is the generic degree of the sign character:** `c_triv · c_sign⁻¹ = q⁶`. -/
+theorem schurTriv_div_schurSignR {q : R} (hq : IsUnit q) (hs : IsUnit (schurSignR q)) :
+    schurTrivR q * ri (schurSignR q) = q ^ 6 := by
+  have h1 : schurTrivR q = q ^ 6 * schurSignR q := by
+    rw [schurTriv_eqR hq, ← fBor_normaliser_eq_schurSignR hq, ← Ring.inverse_pow]
+    linear_combination (-q^3*(qFactThreeBalancedR q)*(q^2*(ri q)^2 + q*(ri q) + 1)) *
+      (Ring.mul_inverse_cancel _ hq)
+  rw [h1, mul_assoc, Ring.mul_inverse_cancel _ hs, mul_one]
+
+/-- Classical limits at `q = 1`. -/
+theorem classical_limitsR :
+    schurTrivR (1 : R) = 6 ∧ schurSignR (1 : R) = 6 ∧
+      qFactThreeBalancedR (1 : R) = 6 ∧ schurReflR (1 : R) = 3 := by
+  unfold schurTrivR schurSignR qFactThreeBalancedR schurReflR poincareS3R
+  simp only [Ring.inverse_one]
+  norm_num
+
+end SchurRing
+
+section TensionRing
+
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
+
+private theorem ri_neg {q : R} (hq : IsUnit q) : ri (-q) = -ri q :=
+  Ring.inverse_unit ⟨-q, -ri q, by rw [neg_mul_neg, Ring.mul_inverse_cancel _ hq],
+    by rw [neg_mul_neg, Ring.inverse_mul_cancel _ hq]⟩
+
+/-- `tr_z(x₋)` from the six basis traces. -/
+noncomputable def trXMinusR (q z : R) : R :=
+  1 + 2 * ri (-q) * z + 2 * (ri (-q)) ^ 2 * z ^ 2 + (ri (-q)) ^ 3 * (z * (1 + (q - (ri q)) * z))
+
+/-- `tr_z(x₊)` from the six basis traces. -/
+noncomputable def trXPlusR (q z : R) : R :=
+  1 + 2 * q * z + 2 * q ^ 2 * z ^ 2 + q ^ 3 * (z * (1 + (q - (ri q)) * z))
+
+theorem trXMinus_factorR (q z : R) (hq : IsUnit q) :
+    trXMinusR q z = (z - q) * (z * (q ^ 2 + 1) - q ^ 3) * ri (q ^ 4) := by
+  unfold trXMinusR
+  rw [ri_neg hq]
+  try simp only [← Ring.inverse_pow]
+  · linear_combination (-q^3*(ri q)^3 + 2*q^2*z*(ri q)^3 - q^2*(ri q)^2 - q*z^2*(ri q)^3
+      + 2*q*z*(ri q)^2 - q*(ri q) - 2*z^2*(ri q)^2 + z*(ri q)^3 + 2*z*(ri q) - 1) * (Ring.mul_inverse_cancel _ hq)
+
+theorem trXPlus_factorR (q z : R) (hq : IsUnit q) :
+    trXPlusR q z = (q * z + 1) * (q ^ 3 * z + q * z + 1) := by
+  unfold trXPlusR
+  try simp only [div_eq_mul_inv, ← Ring.inverse_pow, Ring.mul_inverse_rev]
+  · linear_combination (-q^2*z^2) * (Ring.mul_inverse_cancel _ hq)
+
+end TensionRing
+
+section DerivativeRing
+
+/-! The formal polynomial derivative statements hold over **every** field `R` (`[Field R]`,
+`qou-dk7p`: zero normed-field or analytic calculus hypotheses; exact `Polynomial.derivative`
+evaluation in `R[X]`). The convention-D point is written out as `q³/(q² + 1)`. -/
+
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
+
+/-- Polynomial in `z` representing `tr_z(x₋) = (z - q)(z(q² + 1) - q³) / q⁴` over any commutative ring `R`. -/
+noncomputable def trXMinusPolyR (q : R) : Polynomial R :=
+  Polynomial.C (ri (q ^ 4)) *
+    ((Polynomial.X - Polynomial.C q) *
+      (Polynomial.X * Polynomial.C (q ^ 2 + 1) - Polynomial.C (q ^ 3)))
+
+/-- `trXMinusPolyR q` evaluates identically to `trXMinusR q z` for `q ≠ 0`. -/
+theorem trXMinusPoly_evalR {q : R} (h0 : IsUnit q) (z : R) :
+    (trXMinusPolyR q).eval z = trXMinusR q z := by
+  rw [trXMinus_factorR q z h0]
+  unfold trXMinusPolyR
+  simp only [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
+  ring
+
+/-- **`∂_z tr_z(x₋)` at `z_D` is `−q⁻³` (algebraic `Polynomial.derivative` over any commutative ring).**
+Only the formal polynomial derivative is proved here. Reading `−∂_z tr_z(x₋)|_{z_D}` as a
+modified (Geer–Patureau-Mirand) dimension of the killed block is an interpretation, not a theorem,
+and the value depends on using `z` as the coordinate (`trXMinus_idempotent_coord_slopeR`). -/
+theorem trXMinus_slope_zDR {q : R} (h0 : IsUnit q) (h1 : IsUnit (q ^ 2 + 1)) :
+    (Polynomial.derivative (trXMinusPolyR q)).eval (q ^ 3 * ri (q ^ 2 + 1)) = -ri (q ^ 3) := by
+  unfold trXMinusPolyR
+  simp only [Polynomial.derivative_mul, Polynomial.derivative_sub, Polynomial.derivative_X,
+    Polynomial.derivative_C, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub,
+    Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_zero,
+    zero_mul, mul_zero, zero_add, sub_zero, one_mul]
+  try simp only [← Ring.inverse_pow]
+  · linear_combination (-(ri q)^3*(2*q^8*(ri q)^4*ri (q ^ 2 + 1) + 2*q^7*(ri q)^3*ri (q ^ 2 + 1)
+      + 3*q^6*(ri q)^4*ri (q ^ 2 + 1) - 2*q^6*(ri q)^4 + 2*q^6*(ri q)^2*ri (q ^ 2 + 1) + 2*q^5*(ri q)^3*ri (q ^ 2
+      + 1) - 2*q^5*(ri q)^3 + 2*q^5*(ri q)*ri (q ^ 2 + 1) + q^4*(ri q)^4*ri (q ^ 2 + 1) - q^4*(ri q)^4
+      + 2*q^4*(ri q)^2*ri (q ^ 2 + 1) - 2*q^4*(ri q)^2 + 2*q^3*(ri q)*ri (q ^ 2 + 1) - 2*q^3*(ri q)
+      + 1)) * (Ring.mul_inverse_cancel _ h0) + (q^4*(ri q)^7*(2*q^3*(ri q) + q*(ri q) - 1)) * (Ring.mul_inverse_cancel _ h1)
+
+/-- The same function as the named trace, via `trXMinus_factorR`. -/
+theorem trXMinus_eq_funR {q : R} (h0 : IsUnit q) :
+    (fun z => trXMinusR q z) = (fun z => (z - q) * (z * (q ^ 2 + 1) - q ^ 3) * ri (q ^ 4)) := by
+  funext z
+  exact trXMinus_factorR q z h0
+
+/-- Polynomial in the idempotent coordinate `t = (q - z) / [2]_q` representing
+`tr_{q - (q + (ri q)) t}(x₋)` over any commutative ring `R`. -/
+noncomputable def trXMinusIdempPolyR (q : R) : Polynomial R :=
+  Polynomial.C (ri (q ^ 4)) *
+    ((Polynomial.C q - Polynomial.C (q + (ri q)) * Polynomial.X - Polynomial.C q) *
+      ((Polynomial.C q - Polynomial.C (q + (ri q)) * Polynomial.X) * Polynomial.C (q ^ 2 + 1) -
+        Polynomial.C (q ^ 3)))
+
+theorem trXMinusIdempPoly_evalR {q : R} (h0 : IsUnit q) (t : R) :
+    (trXMinusIdempPolyR q).eval t = trXMinusR q (q - (q + (ri q)) * t) := by
+  rw [trXMinus_factorR q _ h0]
+  unfold trXMinusIdempPolyR
+  simp only [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
+  ring
+
+/-- **The coordinate is not forced.** In the idempotent coordinate `t = τ(P₋) = (q − z)/[2]_q`,
+the formal polynomial derivative at the convention-D point is `(q + (ri q)) · q⁻³` over any commutative ring,
+so `−∂_t tr(x₋) = −[2]_q q⁻³`, not `q⁻³`. -/
+theorem trXMinus_idempotent_coord_slopeR {q : R} (h0 : IsUnit q) (h1 : IsUnit (q ^ 2 + 1)) :
+    (Polynomial.derivative (trXMinusIdempPolyR q)).eval
+      ((q - q ^ 3 * ri (q ^ 2 + 1)) * ri (q + (ri q))) = (q + (ri q)) * ri (q ^ 3) := by
+  have h2q : IsUnit (q + ri q) := by
+    have : q + ri q = (q ^ 2 + 1) * ri q := by linear_combination (-q) * Ring.mul_inverse_cancel _ h0
+    rw [this]; exact h1.mul h0.ringInverse
+  unfold trXMinusIdempPolyR
+  simp only [Polynomial.derivative_mul, Polynomial.derivative_sub, Polynomial.derivative_X,
+    Polynomial.derivative_C, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub,
+    Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_zero,
+    zero_mul, mul_zero, zero_add, sub_zero, mul_one]
+  try simp only [← Ring.inverse_pow]
+  · linear_combination ((ri q)^3*(q + (ri q))*(2*q^11*(ri q)^6*ri (q ^ 2 + 1)*ri (q + (ri q))
+      + 2*q^10*(ri q)^7*ri (q ^ 2 + 1)*ri (q + (ri q)) + 2*q^10*(ri q)^5*ri (q ^ 2 + 1)*ri (q + (ri q))
+      + 5*q^9*(ri q)^6*ri (q ^ 2 + 1)*ri (q + (ri q)) - 2*q^9*(ri q)^6*ri (q + (ri q)) + 2*q^9*(ri q)^4*ri (q ^ 2
+      + 1)*ri (q + (ri q)) + 3*q^8*(ri q)^7*ri (q ^ 2 + 1)*ri (q + (ri q)) - 2*q^8*(ri q)^7*ri (q + (ri q))
+      + 4*q^8*(ri q)^5*ri (q ^ 2 + 1)*ri (q + (ri q)) - 2*q^8*(ri q)^5*ri (q + (ri q)) + 2*q^8*(ri q)^3*ri (q ^ 2
+      + 1)*ri (q + (ri q)) + 3*q^7*(ri q)^6*ri (q ^ 2 + 1)*ri (q + (ri q)) - 4*q^7*(ri q)^6*ri (q + (ri q))
+      + 4*q^7*(ri q)^4*ri (q ^ 2 + 1)*ri (q + (ri q)) - 2*q^7*(ri q)^4*ri (q + (ri q)) + 2*q^7*(ri q)^2*ri (q ^ 2
+      + 1)*ri (q + (ri q)) + q^6*(ri q)^7*ri (q ^ 2 + 1)*ri (q + (ri q)) - 2*q^6*(ri q)^7*ri (q + (ri q))
+      + q^6*(ri q)^6 + 2*q^6*(ri q)^5*ri (q ^ 2 + 1)*ri (q + (ri q)) - 4*q^6*(ri q)^5*ri (q + (ri q))
+      + 4*q^6*(ri q)^3*ri (q ^ 2 + 1)*ri (q + (ri q)) - 2*q^6*(ri q)^3*ri (q + (ri q)) + 2*q^6*(ri q)*ri (q ^ 2
+      + 1)*ri (q + (ri q)) - 2*q^5*(ri q)^6*ri (q + (ri q)) + 2*q^5*(ri q)^5 + 2*q^5*(ri q)^4*ri (q ^ 2 + 1)*ri (q
+      + (ri q)) - 4*q^5*(ri q)^4*ri (q + (ri q)) + 4*q^5*(ri q)^2*ri (q ^ 2 + 1)*ri (q + (ri q)) - 2*q^5*(ri q)^2*ri (q
+      + (ri q)) - 2*q^4*(ri q)^5*ri (q + (ri q)) + 2*q^4*(ri q)^4 + 2*q^4*(ri q)^3*ri (q ^ 2 + 1)*ri (q
+      + (ri q)) - 4*q^4*(ri q)^3*ri (q + (ri q)) + 2*q^4*(ri q)*ri (q ^ 2 + 1)*ri (q + (ri q)) - 2*q^4*(ri q)*ri (q
+      + (ri q)) - 2*q^3*(ri q)^4*ri (q + (ri q)) + 2*q^3*(ri q)^3 + 2*q^3*(ri q)^2*ri (q ^ 2 + 1)*ri (q
+      + (ri q)) - 4*q^3*(ri q)^2*ri (q + (ri q)) - 2*q^2*(ri q)^3*ri (q + (ri q)) + 2*q^2*(ri q)^2 - 2*q^2*(ri q)*ri (q
+      + (ri q)) - 2*q*(ri q)^2*ri (q + (ri q)) + 2*q*(ri q) + 1)) * (Ring.mul_inverse_cancel _ h0) + (-q^6*(ri q)^9*(q
+      + (ri q))*(2*q^4*(ri q)*ri (q + (ri q)) + 2*q^3*(ri q)^2*ri (q + (ri q)) + 2*q^2*(ri q)*ri (q + (ri q))
+      + 2*q*(ri q)^2*ri (q + (ri q)) - q*(ri q) - 1)) * (Ring.mul_inverse_cancel _ h1) + (q^6*(ri q)^9*ri (q ^ 2 + 1)*(q
+      + (ri q))*(q^2 + 1)*(q*(ri q) + 1)) * (Ring.mul_inverse_cancel _ h2q)
+
+/-- Polynomial in `z` representing `tr_z(x₊) = (q z + 1)(q³ z + q z + 1)` over any commutative ring `R`. -/
+noncomputable def trXPlusPolyR (q : R) : Polynomial R :=
+  (Polynomial.C q * Polynomial.X + 1) *
+    (Polynomial.C (q ^ 3) * Polynomial.X + Polynomial.C q * Polynomial.X + 1)
+
+theorem trXPlusPoly_evalR {q : R} (h0 : IsUnit q) (z : R) :
+    (trXPlusPolyR q).eval z = trXPlusR q z := by
+  rw [trXPlus_factorR q z h0]
+  unfold trXPlusPolyR
+  simp only [Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C,
+    Polynomial.eval_one]
+
+/-- **The trivial block, by the same rule.** `tr_z(x₊)` vanishes at `z₊ = −1/(q³ + q)`
+(`trXPlus_zD_relabel`), and its formal polynomial derivative there is `q³` over any commutative ring. -/
+theorem trXPlus_slope_zeroR {q : R} (_h0 : IsUnit q) (h1 : IsUnit (q ^ 3 + q)) :
+    (Polynomial.derivative (trXPlusPolyR q)).eval (-ri (q ^ 3 + q)) = q ^ 3 := by
+  unfold trXPlusPolyR
+  simp only [Polynomial.derivative_mul, Polynomial.derivative_add, Polynomial.derivative_X,
+    Polynomial.derivative_C, Polynomial.derivative_one, Polynomial.eval_add, Polynomial.eval_mul,
+    Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_one,
+    zero_mul, zero_add, add_zero, mul_one]
+  try simp only [div_eq_mul_inv, ← Ring.inverse_pow, Ring.mul_inverse_rev]
+  · linear_combination (-2*q) * (Ring.mul_inverse_cancel _ h1)
+
+/-- The same function as the named trace, via `trXPlus_factorR`. -/
+theorem trXPlus_eq_funR {q : R} (h0 : IsUnit q) :
+    (fun z => trXPlusR q z) = (fun z => (q * z + 1) * (q ^ 3 * z + q * z + 1)) := by
+  funext z
+  exact trXPlus_factorR q z h0
+
+/-- **Both linear Schur elements from one rule.** With `d₊ = q³` the slope of `tr_z(x₊)` at its
+zero and `d₋ = −q⁻³` that of `tr_z(x₋)` at `z_D` (`trXPlus_slope_zeroR`, `trXMinus_slope_zDR`):
+`d₊·[3]_q! = c_triv` and `−d₋·[3]_q! = c_sign`. -/
+theorem linear_blocks_derivative_ruleR {q : R} (h0 : IsUnit q) :
+    q ^ 3 * qFactThreeBalancedR q = schurTrivR q ∧
+      -(-ri (q ^ 3)) * qFactThreeBalancedR q = schurSignR q := by
+  refine ⟨(schurTriv_eqR h0).symm, ?_⟩
+  rw [neg_neg, ← fBor_normaliser_eq_schurSignR h0, mul_comm]
+
+end DerivativeRing
+
 section Schur
 
 variable {K : Type*} [Field K]
@@ -39,6 +299,17 @@ def schurSign (q : K) : K := poincareS3 q⁻¹
 /-- Schur element of the 2-dimensional reflection character, the balanced `[3]_q`. -/
 def schurRefl (q : K) : K := q ^ 2 + 1 + q⁻¹ ^ 2
 
+/-- Over a field the ring trivial Schur element is the field one. -/
+theorem schurTrivR_eq (q : K) : schurTrivR q = schurTriv q := rfl
+
+/-- Over a field the ring sign Schur element is the field one. -/
+theorem schurSignR_eq (q : K) : schurSignR q = schurSign q := by
+  simp only [schurSignR, schurSign, Ring.inverse_eq_inv, poincareS3R_eq]
+
+/-- Over a field the ring reflection Schur element is the field one. -/
+theorem schurReflR_eq (q : K) : schurReflR q = schurRefl q := by
+  simp only [schurReflR, schurRefl, Ring.inverse_eq_inv]
+
 /-- `τ = a·χ_triv + b·χ_sign + c·χ_refl` satisfies `τ(1) = 1`, `τ(σ₁) = 0` and
 `τ(σ₁σ₂) = 0`. Here `a, b, c` are the inverse Schur elements. -/
 structure IsSchurInverse (q a b c : K) : Prop where
@@ -51,28 +322,10 @@ conditions satisfies `a·P(q) = 1`, `b·P(q⁻¹) = 1` and `c·[3]_q = 1`. -/
 theorem schur_inverse_unique {q a b c : K} (hq : q ≠ 0)
     (h : IsSchurInverse q a b c) :
     a * schurTriv q = 1 ∧ b * schurSign q = 1 ∧ c * schurRefl q = 1 := by
-  have hq' : q * q⁻¹ - 1 = 0 := by rw [mul_inv_cancel₀ hq]; ring
-  have E2 : q ^ 2 * a - b + (q ^ 2 - 1) * c = 0 := by
-    linear_combination q * h.at_s + (b + c) * hq'
-  have E3 : q ^ 4 * a + b - q ^ 2 * c = 0 := by
-    linear_combination q ^ 2 * h.at_s1s2 - b * (q * q⁻¹ + 1) * hq'
-  have E1 := h.at_one
-  have ha : a * (1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6) = 1 := by
-    linear_combination E1 + (q ^ 2 + 2) * E2 + (q ^ 2 + 1) * E3
-  have hb : b * (q ^ 6 + 2 * q ^ 4 + 2 * q ^ 2 + 1) = q ^ 6 := by
-    linear_combination q ^ 6 * E1 - q ^ 2 * (2 * q ^ 2 + 1) * E2 + (q ^ 2 + 1) * E3
-  have hc : c * (q ^ 4 + q ^ 2 + 1) = q ^ 2 := by
-    linear_combination q ^ 2 * E1 + (q ^ 2 - 1) * E2 - E3
-  refine ⟨?_, ?_, ?_⟩
-  · unfold schurTriv poincareS3; linear_combination ha
-  · unfold schurSign poincareS3
-    have hq6 : q ^ 6 ≠ 0 := pow_ne_zero 6 hq
-    field_simp
-    linear_combination hb
-  · unfold schurRefl
-    have hq2 : q ^ 2 ≠ 0 := pow_ne_zero 2 hq
-    field_simp
-    linear_combination hc
+  have h' : IsSchurInverseR q a b c :=
+    ⟨h.at_one, by simpa only [Ring.inverse_eq_inv] using h.at_s,
+      by simpa only [Ring.inverse_eq_inv] using h.at_s1s2⟩
+  simpa only [schurTrivR_eq, schurSignR_eq, schurReflR_eq] using schur_inverse_uniqueR hq.isUnit h'
 
 /-- **The factor in `F_Bor` is the sign Schur element.** -/
 theorem fBor_normaliser_eq_schurSign (q : K) (hq : q ≠ 0) :
@@ -82,23 +335,21 @@ theorem fBor_normaliser_eq_schurSign (q : K) (hq : q ≠ 0) :
 /-- The trivial Schur element is `q³·[3]_q!`. -/
 theorem schurTriv_eq (q : K) (hq : q ≠ 0) :
     schurTriv q = q ^ 3 * qFactThreeBalanced q := by
-  rw [balanced_is_already_centered q hq]
-  unfold schurTriv
-  field_simp
+  simpa only [schurTrivR_eq, qFactThreeBalancedR_eq] using schurTriv_eqR hq.isUnit
 
 /-- The balanced `[3]_q!` is the geometric mean of the two linear Schur elements. -/
 theorem schurTriv_mul_schurSign (q : K) (hq : q ≠ 0) :
     schurTriv q * schurSign q = qFactThreeBalanced q ^ 2 := by
-  rw [schurTriv_eq q hq, ← fBor_normaliser_eq_schurSign q hq]
-  field_simp
+  simpa only [schurTrivR_eq, schurSignR_eq, qFactThreeBalancedR_eq] using
+    schurTriv_mul_schurSignR hq.isUnit
 
 /-- **The mirror ratio is the generic degree of the sign character:**
 `c_triv / c_sign = q⁶`. -/
 theorem schurTriv_div_schurSign (q : K) (hq : q ≠ 0)
     (hs : schurSign q ≠ 0) :
     schurTriv q / schurSign q = q ^ 6 := by
-  rw [div_eq_iff hs, schurTriv_eq q hq, ← fBor_normaliser_eq_schurSign q hq]
-  field_simp
+  have h := schurTriv_div_schurSignR hq.isUnit (by rw [schurSignR_eq]; exact hs.isUnit)
+  simpa only [schurTrivR_eq, schurSignR_eq, Ring.inverse_eq_inv, div_eq_mul_inv] using h
 
 /-- Classical limits: the linear Schur elements and `[3]_q!` all equal `6 = |S₃|`
 at `q = 1`; the reflection one equals `3`. -/
@@ -107,6 +358,136 @@ theorem classical_limits :
       qFactThreeBalanced (1 : K) = 6 ∧ schurRefl (1 : K) = 3 := by
   unfold schurTriv schurSign qFactThreeBalanced schurRefl poincareS3
   norm_num
+
+
+/-! ### The tension: convention D kills the block whose Schur element is used -/
+
+/-- `tr_z(x₋)` from the six basis traces. -/
+def trXMinus (q z : K) : K :=
+  1 + 2 * (-q)⁻¹ * z + 2 * ((-q)⁻¹) ^ 2 * z ^ 2 + ((-q)⁻¹) ^ 3 * (z * (1 + (q - q⁻¹) * z))
+
+/-- `tr_z(x₊)` from the six basis traces. -/
+def trXPlus (q z : K) : K :=
+  1 + 2 * q * z + 2 * q ^ 2 * z ^ 2 + q ^ 3 * (z * (1 + (q - q⁻¹) * z))
+
+/-- Over a field the ring form of `tr_z(x₋)` is the field one. -/
+theorem trXMinusR_eq (q z : K) : trXMinusR q z = trXMinus q z := by
+  simp only [trXMinusR, trXMinus, Ring.inverse_eq_inv]
+
+/-- Over a field the ring form of `tr_z(x₊)` is the field one. -/
+theorem trXPlusR_eq (q z : K) : trXPlusR q z = trXPlus q z := by
+  simp only [trXPlusR, trXPlus, Ring.inverse_eq_inv]
+
+theorem trXMinus_factor (q z : K) (hq : q ≠ 0) :
+    trXMinus q z = (z - q) * (z * (q ^ 2 + 1) - q ^ 3) / q ^ 4 := by
+  have h := trXMinus_factorR q z hq.isUnit
+  simpa only [trXMinusR_eq, Ring.inverse_eq_inv, div_eq_mul_inv] using h
+
+theorem trXPlus_factor (q z : K) (hq : q ≠ 0) :
+    trXPlus q z = (q * z + 1) * (q ^ 3 * z + q * z + 1) := by
+  simpa only [trXPlusR_eq] using trXPlus_factorR q z hq.isUnit
+
+/-! The formal polynomial derivative statements hold over **every** field `K` (`[Field K]`,
+`qou-dk7p`: zero normed-field or analytic calculus hypotheses; exact `Polynomial.derivative`
+evaluation in `K[X]`). The convention-D point is written out as `q³/(q² + 1)`. -/
+
+/-- Polynomial in `z` representing `tr_z(x₋) = (z - q)(z(q² + 1) - q³) / q⁴` over any field `K`. -/
+noncomputable def trXMinusPoly (q : K) : Polynomial K :=
+  Polynomial.C ((q ^ 4)⁻¹) *
+    ((Polynomial.X - Polynomial.C q) *
+      (Polynomial.X * Polynomial.C (q ^ 2 + 1) - Polynomial.C (q ^ 3)))
+
+/-- Over a field the ring polynomial for `tr_z(x₋)` is the field one. -/
+theorem trXMinusPolyR_eq (q : K) : trXMinusPolyR q = trXMinusPoly q := by
+  simp only [trXMinusPolyR, trXMinusPoly, Ring.inverse_eq_inv]
+
+/-- `trXMinusPoly q` evaluates identically to `trXMinus q z` for `q ≠ 0`. -/
+theorem trXMinusPoly_eval {q : K} (h0 : q ≠ 0) (z : K) :
+    (trXMinusPoly q).eval z = trXMinus q z := by
+  rw [trXMinus_factor q z h0]
+  unfold trXMinusPoly
+  simp only [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
+  ring
+
+/-- **`∂_z tr_z(x₋)` at `z_D` is `−q⁻³` (algebraic `Polynomial.derivative` over any `[Field K]`).**
+Only the formal polynomial derivative is proved here. Reading `−∂_z tr_z(x₋)|_{z_D}` as a
+modified (Geer–Patureau-Mirand) dimension of the killed block is an interpretation, not a theorem,
+and the value depends on using `z` as the coordinate (`trXMinus_idempotent_coord_slope`). -/
+theorem trXMinus_slope_zD {q : K} (h0 : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
+    (Polynomial.derivative (trXMinusPoly q)).eval (q ^ 3 / (q ^ 2 + 1)) = -(q ^ 3)⁻¹ := by
+  simpa only [trXMinusPolyR_eq, Ring.inverse_eq_inv, div_eq_mul_inv] using
+    trXMinus_slope_zDR h0.isUnit h1.isUnit
+
+/-- The same function as the named trace, via `trXMinus_factor`. -/
+theorem trXMinus_eq_fun {q : K} (h0 : q ≠ 0) :
+    (fun z => trXMinus q z) = (fun z => (z - q) * (z * (q ^ 2 + 1) - q ^ 3) / q ^ 4) := by
+  funext z
+  exact trXMinus_factor q z h0
+
+/-- Polynomial in the idempotent coordinate `t = (q - z) / [2]_q` representing
+`tr_{q - (q + q⁻¹) t}(x₋)` over any field `K`. -/
+noncomputable def trXMinusIdempPoly (q : K) : Polynomial K :=
+  Polynomial.C ((q ^ 4)⁻¹) *
+    ((Polynomial.C q - Polynomial.C (q + q⁻¹) * Polynomial.X - Polynomial.C q) *
+      ((Polynomial.C q - Polynomial.C (q + q⁻¹) * Polynomial.X) * Polynomial.C (q ^ 2 + 1) -
+        Polynomial.C (q ^ 3)))
+
+/-- Over a field the ring polynomial in the idempotent coordinate is the field one. -/
+theorem trXMinusIdempPolyR_eq (q : K) : trXMinusIdempPolyR q = trXMinusIdempPoly q := by
+  simp only [trXMinusIdempPolyR, trXMinusIdempPoly, Ring.inverse_eq_inv]
+
+theorem trXMinusIdempPoly_eval {q : K} (h0 : q ≠ 0) (t : K) :
+    (trXMinusIdempPoly q).eval t = trXMinus q (q - (q + q⁻¹) * t) := by
+  rw [trXMinus_factor q _ h0]
+  unfold trXMinusIdempPoly
+  simp only [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
+  ring
+
+/-- **The coordinate is not forced.** In the idempotent coordinate `t = τ(P₋) = (q − z)/[2]_q`,
+the formal polynomial derivative at the convention-D point is `(q + q⁻¹) · q⁻³` over any `[Field K]`,
+so `−∂_t tr(x₋) = −[2]_q q⁻³`, not `q⁻³`. -/
+theorem trXMinus_idempotent_coord_slope {q : K} (h0 : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
+    (Polynomial.derivative (trXMinusIdempPoly q)).eval
+      ((q - q ^ 3 / (q ^ 2 + 1)) / (q + q⁻¹)) = (q + q⁻¹) * (q ^ 3)⁻¹ := by
+  simpa only [trXMinusIdempPolyR_eq, Ring.inverse_eq_inv, div_eq_mul_inv] using
+    trXMinus_idempotent_coord_slopeR h0.isUnit h1.isUnit
+
+/-- Polynomial in `z` representing `tr_z(x₊) = (q z + 1)(q³ z + q z + 1)` over any field `K`. -/
+noncomputable def trXPlusPoly (q : K) : Polynomial K :=
+  (Polynomial.C q * Polynomial.X + 1) *
+    (Polynomial.C (q ^ 3) * Polynomial.X + Polynomial.C q * Polynomial.X + 1)
+
+/-- Over a field the ring polynomial for `tr_z(x₊)` is the field one. -/
+theorem trXPlusPolyR_eq (q : K) : trXPlusPolyR q = trXPlusPoly q := rfl
+
+theorem trXPlusPoly_eval {q : K} (h0 : q ≠ 0) (z : K) :
+    (trXPlusPoly q).eval z = trXPlus q z := by
+  rw [trXPlus_factor q z h0]
+  unfold trXPlusPoly
+  simp only [Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C,
+    Polynomial.eval_one]
+
+/-- **The trivial block, by the same rule.** `tr_z(x₊)` vanishes at `z₊ = −1/(q³ + q)`
+(`trXPlus_zD_relabel`), and its formal polynomial derivative there is `q³` over any `[Field K]`. -/
+theorem trXPlus_slope_zero {q : K} (h0 : q ≠ 0) (h1 : q ^ 3 + q ≠ 0) :
+    (Polynomial.derivative (trXPlusPoly q)).eval (-1 / (q ^ 3 + q)) = q ^ 3 := by
+  simpa only [trXPlusPolyR_eq, Ring.inverse_eq_inv, div_eq_mul_inv, neg_mul, one_mul] using
+    trXPlus_slope_zeroR h0.isUnit h1.isUnit
+
+/-- The same function as the named trace, via `trXPlus_factor`. -/
+theorem trXPlus_eq_fun {q : K} (h0 : q ≠ 0) :
+    (fun z => trXPlus q z) = (fun z => (q * z + 1) * (q ^ 3 * z + q * z + 1)) := by
+  funext z
+  exact trXPlus_factor q z h0
+
+/-- **Both linear Schur elements from one rule.** With `d₊ = q³` the slope of `tr_z(x₊)` at its
+zero and `d₋ = −q⁻³` that of `tr_z(x₋)` at `z_D` (`trXPlus_slope_zero`, `trXMinus_slope_zD`):
+`d₊·[3]_q! = c_triv` and `−d₋·[3]_q! = c_sign`. -/
+theorem linear_blocks_derivative_rule {q : K} (h0 : q ≠ 0) :
+    q ^ 3 * qFactThreeBalanced q = schurTriv q ∧
+      -(-(q ^ 3)⁻¹) * qFactThreeBalanced q = schurSign q := by
+  refine ⟨(schurTriv_eq q h0).symm, ?_⟩
+  rw [neg_neg, ← fBor_normaliser_eq_schurSign q h0, div_eq_inv_mul]
 
 end Schur
 
@@ -124,10 +505,28 @@ theorem isSchurInverse_schur {q : K} (hq : 0 < q) :
   have hT : (1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6 : K) ≠ 0 := by positivity
   have hS : (1 + 2 * q⁻¹ ^ 2 + 2 * q⁻¹ ^ 4 + q⁻¹ ^ 6 : K) ≠ 0 := by positivity
   have hR : (q ^ 2 + 1 + q⁻¹ ^ 2 : K) ≠ 0 := by positivity
+  have eT := mul_inv_cancel₀ hT
+  have eS := mul_inv_cancel₀ hS
+  have eR := mul_inv_cancel₀ hR
+  have e0 := mul_inv_cancel₀ h0
+  unfold schurTriv schurSign schurRefl poincareS3
   refine ⟨?_, ?_, ?_⟩ <;>
-  · unfold schurTriv schurSign schurRefl poincareS3
-    field_simp
-    ring
+  · generalize (1 + 2 * q⁻¹ ^ 2 + 2 * q⁻¹ ^ 4 + q⁻¹ ^ 6)⁻¹ = B at *
+    generalize (q ^ 2 + 1 + q⁻¹ ^ 2)⁻¹ = C at *
+    generalize (1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6)⁻¹ = A at *
+    generalize q⁻¹ = w at *
+    first
+    | linear_combination (norm := ring1) (-A*B*C*(q*w + 1)*(q^6*w^4 + 2*q^6*w^2 + 2*q^6 + q^4*w^6 + 3*q^4*w^4
+        + 5*q^4*w^2 + 4*q^4 + 2*q^2*w^6 + 5*q^2*w^4 + 7*q^2*w^2 + 5*q^2 + 2*w^6 + 4*w^4 + 5*w^2
+        + 3)) * e0 + (B*C*(q^2*w^6 + 2*q^2*w^4 + 2*q^2*w^2 + w^8 + w^6 - 2*w^2 - 2)) * eT
+        + (-C*(A*q^2 + A*w^2 + A - q^2 - w^2 + 1)) * eS + (-A - B + 1) * eR
+    | linear_combination (norm := ring1) (-A*B*C*(q - w)*(q^6 - q^5*w^5 - 2*q^5*w^3 - q^5*w - q^4*w^4
+        + 2*q^4 - 2*q^3*w^5 - 3*q^3*w^3 - q^3*w + 2*q^2*w^2 + 3*q^2 - q*w^5 - q*w^3 + w^6 + 2*w^4
+        + 3*w^2 + 2)) * e0 + (B*C*(q^2*w - q*w^6 - 2*q*w^4 - 2*q*w^2 - q + w^7 + 2*w^5 + 3*w^3
+        + 2*w)) * eT + (-C*(A*q^3 + A*q*w^2 + A*q + q - w)) * eS + (-A*q + B*w) * eR
+    | linear_combination (norm := ring1) (A*B*C*(q*w + 1)*(q^6 - q^4*w^4 - q^4*w^2 + q^4 - q^2*w^4 - q^2*w^2 + q^2
+        + w^6 + w^4 + w^2 + 1)) * e0 + (-B*C*(q^2*w^2 - w^6 - w^4 - w^2 - 1)) * eT + (-C*(A*q^4
+        + A*q^2*w^2 + A*q^2 - 1)) * eS + (-A*q^2 - B*w^2) * eR
 
 /-- For `q > 1`: `c_sign < [3]_q!`. -/
 theorem schurSign_lt_balanced {q : K} (hq : 1 < q) :
@@ -186,15 +585,16 @@ theorem schurSign_eq_schurRefl_iff {q : K} (hq : 0 < q) :
   unfold schurSign schurRefl poincareS3
   constructor
   · intro h
-    field_simp at h
     have key : (q ^ 4 + q ^ 2 + 1) * (q ^ 4 - q ^ 2 - 1) = 0 := by
-      linear_combination -h
+      linear_combination -q ^ 6 * h + (q^5*q⁻¹^5 + 2*q^5*q⁻¹^3 + q^5*q⁻¹ + q^4*q⁻¹^4 + 2*q^4*q⁻¹^2 + q^4 + q^3*q⁻¹^3 +
+        2*q^3*q⁻¹ + q^2*q⁻¹^2 + 2*q^2 + q*q⁻¹ + 1) * mul_inv_cancel₀ h0
     rcases mul_eq_zero.mp key with h1 | h1
     · exact absurd h1 hR
     · linear_combination h1
   · intro h
-    field_simp
-    linear_combination -(q ^ 4 + q ^ 2 + 1) * h
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((q*q⁻¹ + 1)*(q^6*q⁻¹^4 + q^4*q⁻¹^2 - q^2*q⁻¹^4
+        + q^2 - 2*q⁻¹^4 - q⁻¹^2)) * (mul_inv_cancel₀ h0) + (-q⁻¹^6*(q^2 - q + 1)*(q^2 + q + 1)) * h
 
 end Ordered
 
@@ -215,8 +615,12 @@ theorem wD_eq {q : K} (hq : 0 < q) : wD q = 1 / (q ^ 3 + q) := by
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : q ^ 3 + q ≠ 0 := by positivity
   unfold wD zD
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^5*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3
+      + q)⁻¹ - q^3*(q ^ 2 + 1)⁻¹ + q*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + q - q⁻¹ + (q ^ 3
+      + q)⁻¹) * (mul_inv_cancel₀ h0) + (q*q⁻¹*(q^6*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + q^4*(q ^ 2
+      + 1)⁻¹*(q ^ 3 + q)⁻¹ - q^3*(q ^ 2 + 1)⁻¹ + q - q⁻¹ + (q ^ 3 + q)⁻¹)) * (mul_inv_cancel₀ h1)
+      + (-q*q⁻¹*(q ^ 2 + 1)⁻¹*(q^2 + 1)*(q^3*(q ^ 2 + 1)⁻¹ - q + q⁻¹)) * (mul_inv_cancel₀ h2)
 
 /-- `z_D · w_D = [2]_q⁻²`: the loop value of the Markov normalisation is the
 quantum dimension `[2]_q = q + q⁻¹`. -/
@@ -224,17 +628,28 @@ theorem zD_mul_wD {q : K} (hq : 0 < q) : zD q * wD q = ((q + q⁻¹) ^ 2)⁻¹ :
   have h0 : q ≠ 0 := hq.ne'
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : q + q⁻¹ ≠ 0 := by positivity
+  have h3 : q ^ 3 + q ≠ 0 := by positivity
   rw [wD_eq hq]
   unfold zD
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^2*(q ^ 3 + q)⁻¹*(2*q^2 + q*q⁻¹
+      + 1)) * (mul_inv_cancel₀ h0) + (q^5*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^2*(q ^ 3 + q)⁻¹
+      + 2*q^4*q⁻¹*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^2*(q ^ 3 + q)⁻¹ + q^3*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q
+      + q⁻¹)⁻¹^2*(q ^ 3 + q)⁻¹ - q^3*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + (q
+      + q⁻¹)⁻¹^2) * (mul_inv_cancel₀ h1) + (-(q ^ 2 + 1)⁻¹*(q^2 + 1)*(q*(q + q⁻¹)⁻¹ + q⁻¹*(q
+      + q⁻¹)⁻¹ + 1)*(q^3*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + q^3*(q + q⁻¹)⁻¹^2*(q ^ 3 + q)⁻¹ + q*(q
+      + q⁻¹)⁻¹^2*(q ^ 3 + q)⁻¹ - (q + q⁻¹)⁻¹^2)) * (mul_inv_cancel₀ h2) + ((q ^ 2 + 1)⁻¹*(q
+      + q⁻¹)⁻¹^4*(q + q⁻¹)^2*(q^2 + 1)) * (mul_inv_cancel₀ h3)
 
 /-- `z_D / w_D = q⁴`: the per-crossing writhe factor is `λ = q⁻²`. -/
 theorem zD_div_wD {q : K} (hq : 0 < q) : zD q / wD q = q ^ 4 := by
   have h0 : q ≠ 0 := hq.ne'
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have h2 : q ^ 3 + q ≠ 0 := by positivity
   rw [wD_eq hq]
   unfold zD
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^4) * (mul_inv_cancel₀ h1)
 
 /-- **The Markov route gives `[2]_q²`, not `q⁻³`.** For a writhe-0 closure of a
 3-strand braid the normaliser is `(z_D w_D)⁻¹ = [2]_q²`, which exceeds `1`
@@ -266,7 +681,10 @@ theorem twist_sq_eq_q_cube {q : K} (hq : 0 < q) :
   have h0 : q ≠ 0 := hq.ne'
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   unfold zD
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*(q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 + q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2
+      + 2*q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^2*q⁻¹^2 - q*q⁻¹ - 1)) * (mul_inv_cancel₀ h0)
+      + (q^6*q⁻¹^3*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ h1)
 
 /-- **No symmetric framing gives `θ^{±2}`.** Equal integer framings `f` on the
 three components of a `ℤ/3`-symmetric link total `3f`, never `±2`. -/
@@ -315,35 +733,6 @@ theorem length_not_invariant :
 
 end Word
 
-/-! ### The tension: convention D kills the block whose Schur element is used -/
-
-section Tension
-
-variable {K : Type*} [Field K]
-
-/-- `tr_z(x₋)` from the six basis traces. -/
-def trXMinus (q z : K) : K :=
-  1 + 2 * (-q)⁻¹ * z + 2 * ((-q)⁻¹) ^ 2 * z ^ 2 + ((-q)⁻¹) ^ 3 * (z * (1 + (q - q⁻¹) * z))
-
-/-- `tr_z(x₊)` from the six basis traces. -/
-def trXPlus (q z : K) : K :=
-  1 + 2 * q * z + 2 * q ^ 2 * z ^ 2 + q ^ 3 * (z * (1 + (q - q⁻¹) * z))
-
-theorem trXMinus_factor (q z : K) (hq : q ≠ 0) :
-    trXMinus q z = (z - q) * (z * (q ^ 2 + 1) - q ^ 3) / q ^ 4 := by
-  unfold trXMinus
-  rw [inv_neg]
-  field_simp
-  ring
-
-theorem trXPlus_factor (q z : K) (hq : q ≠ 0) :
-    trXPlus q z = (q * z + 1) * (q ^ 3 * z + q * z + 1) := by
-  unfold trXPlus
-  field_simp
-  ring
-
-end Tension
-
 section TensionOrdered
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -353,8 +742,8 @@ theorem trXMinus_zD {q : K} (hq : 0 < q) : trXMinus q (zD q) = 0 := by
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   rw [trXMinus_factor q _ hq.ne']
   unfold zD
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^4*q⁻¹^4*(q^2*(q ^ 2 + 1)⁻¹ - 1)) * (mul_inv_cancel₀ h1)
 
 /-- **The relabelled convention D kills the trivial block**:
 `tr_{z'}(x₊) = 0` at `z' = z_D(−q⁻¹) = −1/(q³ + q)`. -/
@@ -362,8 +751,8 @@ theorem trXPlus_zD_relabel {q : K} (hq : 0 < q) :
     trXPlus q (-1 / (q ^ 3 + q)) = 0 := by
   have h1 : q ^ 3 + q ≠ 0 := by positivity
   rw [trXPlus_factor q _ hq.ne']
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q*(q ^ 3 + q)⁻¹ - 1) * (mul_inv_cancel₀ h1)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The relabelling `q ↦ −q⁻¹` swaps the two linear Schur elements. -/
@@ -378,133 +767,19 @@ theorem zD_relabel {q : K} (hq : 0 < q) : zD (-q⁻¹) = -1 / (q ^ 3 + q) := by
   have h0 : q ≠ 0 := hq.ne'
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : q ^ 3 + q ≠ 0 := by positivity
+  have h3 : (-q⁻¹) ^ 2 + 1 ≠ 0 := by positivity
   unfold zD
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^5*q⁻¹^5*(q ^ 3 + q)⁻¹*((-q⁻¹) ^ 2 + 1)⁻¹ - q^4*q⁻¹^4*(q ^ 3
+      + q)⁻¹*((-q⁻¹) ^ 2 + 1)⁻¹ - q^3*q⁻¹^5*(q ^ 3 + q)⁻¹*((-q⁻¹) ^ 2 + 1)⁻¹ - q^3*q⁻¹^3*(q ^ 3
+      + q)⁻¹*((-q⁻¹) ^ 2 + 1)⁻¹ + q^2*q⁻¹^5*((-q⁻¹) ^ 2 + 1)⁻¹ - q^2*q⁻¹^2*(q ^ 3 + q)⁻¹
+      + q*q⁻¹^4*((-q⁻¹) ^ 2 + 1)⁻¹ - q*q⁻¹*(q ^ 3 + q)⁻¹ + q⁻¹^3*((-q⁻¹) ^ 2 + 1)⁻¹ - (q ^ 3
+      + q)⁻¹) * (mul_inv_cancel₀ h0) + (q^3*q⁻¹^3*(q⁻¹^3*((-q⁻¹) ^ 2 + 1)⁻¹ + q⁻¹^2*(q ^ 3
+      + q)⁻¹*((-q⁻¹) ^ 2 + 1)⁻¹ + (q ^ 3 + q)⁻¹*((-q⁻¹) ^ 2 + 1)⁻¹ - (q ^ 3
+      + q)⁻¹)) * (mul_inv_cancel₀ h2) + (-q^4*q⁻¹^3*(q ^ 3 + q)⁻¹^2*(q^2
+      + 1)) * (mul_inv_cancel₀ h3)
 
 end TensionOrdered
-
-section Derivative
-
-/-! The formal polynomial derivative statements hold over **every** field `K` (`[Field K]`,
-`qou-dk7p`: zero normed-field or analytic calculus hypotheses; exact `Polynomial.derivative`
-evaluation in `K[X]`). The convention-D point is written out as `q³/(q² + 1)`. -/
-
-variable {K : Type*} [Field K]
-
-/-- Polynomial in `z` representing `tr_z(x₋) = (z - q)(z(q² + 1) - q³) / q⁴` over any field `K`. -/
-noncomputable def trXMinusPoly (q : K) : Polynomial K :=
-  Polynomial.C ((q ^ 4)⁻¹) *
-    ((Polynomial.X - Polynomial.C q) *
-      (Polynomial.X * Polynomial.C (q ^ 2 + 1) - Polynomial.C (q ^ 3)))
-
-/-- `trXMinusPoly q` evaluates identically to `trXMinus q z` for `q ≠ 0`. -/
-theorem trXMinusPoly_eval {q : K} (h0 : q ≠ 0) (z : K) :
-    (trXMinusPoly q).eval z = trXMinus q z := by
-  rw [trXMinus_factor q z h0]
-  unfold trXMinusPoly
-  simp only [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
-  ring
-
-/-- **`∂_z tr_z(x₋)` at `z_D` is `−q⁻³` (algebraic `Polynomial.derivative` over any `[Field K]`).**
-Only the formal polynomial derivative is proved here. Reading `−∂_z tr_z(x₋)|_{z_D}` as a
-modified (Geer–Patureau-Mirand) dimension of the killed block is an interpretation, not a theorem,
-and the value depends on using `z` as the coordinate (`trXMinus_idempotent_coord_slope`). -/
-theorem trXMinus_slope_zD {q : K} (h0 : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
-    (Polynomial.derivative (trXMinusPoly q)).eval (q ^ 3 / (q ^ 2 + 1)) = -(q ^ 3)⁻¹ := by
-  unfold trXMinusPoly
-  simp only [Polynomial.derivative_mul, Polynomial.derivative_sub, Polynomial.derivative_X,
-    Polynomial.derivative_C, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub,
-    Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_zero,
-    zero_mul, mul_zero, zero_add, sub_zero, one_mul]
-  field_simp
-  ring
-
-/-- The same function as the named trace, via `trXMinus_factor`. -/
-theorem trXMinus_eq_fun {q : K} (h0 : q ≠ 0) :
-    (fun z => trXMinus q z) = (fun z => (z - q) * (z * (q ^ 2 + 1) - q ^ 3) / q ^ 4) := by
-  funext z
-  exact trXMinus_factor q z h0
-
-/-- Polynomial in the idempotent coordinate `t = (q - z) / [2]_q` representing
-`tr_{q - (q + q⁻¹) t}(x₋)` over any field `K`. -/
-noncomputable def trXMinusIdempPoly (q : K) : Polynomial K :=
-  Polynomial.C ((q ^ 4)⁻¹) *
-    ((Polynomial.C q - Polynomial.C (q + q⁻¹) * Polynomial.X - Polynomial.C q) *
-      ((Polynomial.C q - Polynomial.C (q + q⁻¹) * Polynomial.X) * Polynomial.C (q ^ 2 + 1) -
-        Polynomial.C (q ^ 3)))
-
-theorem trXMinusIdempPoly_eval {q : K} (h0 : q ≠ 0) (t : K) :
-    (trXMinusIdempPoly q).eval t = trXMinus q (q - (q + q⁻¹) * t) := by
-  rw [trXMinus_factor q _ h0]
-  unfold trXMinusIdempPoly
-  simp only [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
-  ring
-
-/-- **The coordinate is not forced.** In the idempotent coordinate `t = τ(P₋) = (q − z)/[2]_q`,
-the formal polynomial derivative at the convention-D point is `(q + q⁻¹) · q⁻³` over any `[Field K]`,
-so `−∂_t tr(x₋) = −[2]_q q⁻³`, not `q⁻³`. -/
-theorem trXMinus_idempotent_coord_slope {q : K} (h0 : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
-    (Polynomial.derivative (trXMinusIdempPoly q)).eval
-      ((q - q ^ 3 / (q ^ 2 + 1)) / (q + q⁻¹)) = (q + q⁻¹) * (q ^ 3)⁻¹ := by
-  have h2q : q + q⁻¹ ≠ 0 := by
-    intro h
-    apply h1
-    have hmul : q * (q + q⁻¹) = 0 := by rw [h, mul_zero]
-    have hexp : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-    rwa [← hexp]
-  unfold trXMinusIdempPoly
-  simp only [Polynomial.derivative_mul, Polynomial.derivative_sub, Polynomial.derivative_X,
-    Polynomial.derivative_C, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub,
-    Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_zero,
-    zero_mul, mul_zero, zero_add, sub_zero, mul_one]
-  field_simp
-  ring
-
-/-- Polynomial in `z` representing `tr_z(x₊) = (q z + 1)(q³ z + q z + 1)` over any field `K`. -/
-noncomputable def trXPlusPoly (q : K) : Polynomial K :=
-  (Polynomial.C q * Polynomial.X + 1) *
-    (Polynomial.C (q ^ 3) * Polynomial.X + Polynomial.C q * Polynomial.X + 1)
-
-theorem trXPlusPoly_eval {q : K} (h0 : q ≠ 0) (z : K) :
-    (trXPlusPoly q).eval z = trXPlus q z := by
-  rw [trXPlus_factor q z h0]
-  unfold trXPlusPoly
-  simp only [Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C,
-    Polynomial.eval_one]
-
-/-- **The trivial block, by the same rule.** `tr_z(x₊)` vanishes at `z₊ = −1/(q³ + q)`
-(`trXPlus_zD_relabel`), and its formal polynomial derivative there is `q³` over any `[Field K]`. -/
-theorem trXPlus_slope_zero {q : K} (h0 : q ≠ 0) (h1 : q ^ 3 + q ≠ 0) :
-    (Polynomial.derivative (trXPlusPoly q)).eval (-1 / (q ^ 3 + q)) = q ^ 3 := by
-  have h2 : q ^ 2 + 1 ≠ 0 := by
-    have e : q ^ 3 + q = q * (q ^ 2 + 1) := by ring
-    rw [e] at h1
-    exact right_ne_zero_of_mul h1
-  unfold trXPlusPoly
-  simp only [Polynomial.derivative_mul, Polynomial.derivative_add, Polynomial.derivative_X,
-    Polynomial.derivative_C, Polynomial.derivative_one, Polynomial.eval_add, Polynomial.eval_mul,
-    Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_one,
-    zero_mul, zero_add, add_zero, mul_one]
-  field_simp
-  ring
-
-/-- The same function as the named trace, via `trXPlus_factor`. -/
-theorem trXPlus_eq_fun {q : K} (h0 : q ≠ 0) :
-    (fun z => trXPlus q z) = (fun z => (q * z + 1) * (q ^ 3 * z + q * z + 1)) := by
-  funext z
-  exact trXPlus_factor q z h0
-
-/-- **Both linear Schur elements from one rule.** With `d₊ = q³` the slope of `tr_z(x₊)` at its
-zero and `d₋ = −q⁻³` that of `tr_z(x₋)` at `z_D` (`trXPlus_slope_zero`, `trXMinus_slope_zD`):
-`d₊·[3]_q! = c_triv` and `−d₋·[3]_q! = c_sign`. -/
-theorem linear_blocks_derivative_rule {q : K} (h0 : q ≠ 0) :
-    q ^ 3 * qFactThreeBalanced q = schurTriv q ∧
-      -(-(q ^ 3)⁻¹) * qFactThreeBalanced q = schurSign q := by
-  refine ⟨(schurTriv_eq q h0).symm, ?_⟩
-  rw [neg_neg, ← fBor_normaliser_eq_schurSign q h0, div_eq_inv_mul]
-
-end Derivative
 
 /-! ### A canonical-coordinate criterion: integral and bar-invariant
 

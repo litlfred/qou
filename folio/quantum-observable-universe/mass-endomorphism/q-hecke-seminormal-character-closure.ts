@@ -55,8 +55,6 @@ export default proposition({
     script: "computations/tr_m_q_hecke_seminormal.py",
     witness: [
       "computations/tr-m-q-hecke-seminormal.witness.json",
-      // Numerical-verification table reads this (proton pin, owner S2 2026-11-15).
-      "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
     ],
     status: "verified",
     requires: ["numpy", "sympy"],
@@ -72,6 +70,11 @@ export default proposition({
     "infrastructure",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-19",
+      body: "Per-atom numerical table removed from the Vol I statement (calibrated q0 is an empirical input; particle names belong to Vol II/III). The same per-atom check lives in Vol III at rem:recomputed-low-isotope-mass-table (table 1), which interprets this proposition and keeps both witnesses.",
+    },
     {
       kind: "status",
       date: "2026-12-07",

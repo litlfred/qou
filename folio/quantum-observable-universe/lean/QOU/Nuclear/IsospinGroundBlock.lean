@@ -42,7 +42,7 @@ block `T = |T_z|`.  Preregistration:
 * The thermal interpolation `p_T ∝ f^λ s_T^{−b}` between the two (probe only, `b*` reported).
 * Anything about energies in MeV.  No measured value appears.
 
-Refs: [fulton1997] §4.3 (hook length formula); [ram1997] Theorem 4.1 (via `IsospinCasimirTwist`).
+Refs: [fulton1997] §4.3 (hook length formula); [ram1997] (3.20), Theorem 3.22 (via `IsospinCasimirTwist`).
 -/
 
 namespace QOU.Nuclear.IsospinGroundBlock

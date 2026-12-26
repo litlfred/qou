@@ -71,6 +71,92 @@ balanced/unbalanced conversion" reading (that conversion is already inside
 
 namespace QOU.MassTheory.PoincareCentering
 
+/-! ### The ring forms
+
+Over a commutative ring, for a unit `q`, with `⁻¹` read as `Ring.inverse`. The field definitions
+below are unchanged; `poincareS3R_eq`, `qFactThreeBalancedR_eq`, `trMBorromeanR_eq` and `fBorR_eq`
+identify the two over a field. -/
+
+section RingForms
+
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
+
+private theorem ri_ri {q : R} (hq : IsUnit q) : ri (ri q) = q :=
+  Ring.inverse_unit ⟨ri q, q, Ring.inverse_mul_cancel _ hq, Ring.mul_inverse_cancel _ hq⟩
+
+/-- `P(q) = 1 + 2q² + 2q⁴ + q⁶` over a commutative ring. -/
+def poincareS3R (q : R) : R := 1 + 2 * q ^ 2 + 2 * q ^ 4 + q ^ 6
+
+/-- The balanced `[3]_q!` over a commutative ring. -/
+noncomputable def qFactThreeBalancedR (q : R) : R := (q + ri q) * (q ^ 2 + 1 + ri q ^ 2)
+
+/-- `[3]_q!^bal = P(q) · q⁻³`. -/
+theorem balanced_is_already_centeredR {q : R} (hq : IsUnit q) :
+    qFactThreeBalancedR q = poincareS3R q * ri (q ^ 3) := by
+  have e : q * ri q = 1 := Ring.mul_inverse_cancel _ hq
+  unfold qFactThreeBalancedR poincareS3R
+  rw [← Ring.inverse_pow]
+  linear_combination (-q^5*(ri q)^2 - q^4*(ri q) - 2*q^3*(ri q)^2 - q^3 - 2*q^2*(ri q)
+    - 2*q*(ri q)^2 - q - (ri q)) * e
+
+/-- `[3]_q!^bal · q⁻³ = P(q) · q⁻⁶`. -/
+theorem code_form_is_doubly_centeredR {q : R} (hq : IsUnit q) :
+    qFactThreeBalancedR q * ri (q ^ 3) = poincareS3R q * ri (q ^ 6) := by
+  rw [balanced_is_already_centeredR hq, ← Ring.inverse_pow, ← Ring.inverse_pow]; ring
+
+/-- `[3]_q!^bal` is invariant under `q ↦ q⁻¹`. -/
+theorem balanced_is_bar_symmetricR {q : R} (hq : IsUnit q) :
+    qFactThreeBalancedR q = qFactThreeBalancedR (ri q) := by
+  unfold qFactThreeBalancedR; rw [ri_ri hq]; ring
+
+/-- `[3]_q!^bal · q⁻³ = P(q⁻¹)`. -/
+theorem code_form_eq_poincare_barR {q : R} (hq : IsUnit q) :
+    qFactThreeBalancedR q * ri (q ^ 3) = poincareS3R (ri q) := by
+  have e : q * ri q = 1 := Ring.mul_inverse_cancel _ hq
+  unfold qFactThreeBalancedR poincareS3R
+  rw [← Ring.inverse_pow]
+  linear_combination (q^2*(ri q)^2 + q*(ri q)^3 + q*(ri q) + (ri q)^4 + 2*(ri q)^2 + 1) * e
+
+/-- The Borromean Markov trace over a commutative ring, via `h = q − q⁻¹`. -/
+noncomputable def trMBorromeanR (q : R) : R :=
+  let h := q - ri q
+  (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) * ri (h ^ 2 + 4)
+
+/-- `tr_M(β_Bor)` is bar-invariant. -/
+theorem trM_bar_invariantR {q : R} (hq : IsUnit q) : trMBorromeanR (ri q) = trMBorromeanR q := by
+  unfold trMBorromeanR
+  simp only [ri_ri hq]
+  have h2 : (ri q - q) ^ 2 = (q - ri q) ^ 2 := by ring
+  have h4 : (ri q - q) ^ 4 = (q - ri q) ^ 4 := by ring
+  have h6 : (ri q - q) ^ 6 = (q - ri q) ^ 6 := by ring
+  rw [h2, h4, h6]
+
+/-- `F_Bor` over a commutative ring. -/
+noncomputable def fBorR (q : R) : R := trMBorromeanR q * qFactThreeBalancedR q * ri (q ^ 3)
+
+/-- The mirror ratio `F_Bor(q⁻¹) = q⁶ · F_Bor(q)`. -/
+theorem fbor_mirror_ratioR {q : R} (hq : IsUnit q) : fBorR (ri q) = q ^ 6 * fBorR q := by
+  have e : q * ri q = 1 := Ring.mul_inverse_cancel _ hq
+  unfold fBorR
+  rw [trM_bar_invariantR hq, ← balanced_is_bar_symmetricR hq, ← Ring.inverse_pow, ri_ri hq,
+    ← Ring.inverse_pow]
+  linear_combination (-(q^3 * trMBorromeanR q * qFactThreeBalancedR q * (q^2*(ri q)^2 + q*(ri q)
+    + 1))) * e
+
+/-- `q⁻³` is bar-invariant only when `q⁶ = 1`. -/
+theorem inv_cube_bar_invariant_iffR {q : R} (hq : IsUnit q) :
+    ri q ^ 3 = q ^ 3 ↔ q ^ 6 = 1 := by
+  have e : q * ri q = 1 := Ring.mul_inverse_cancel _ hq
+  constructor
+  · intro h
+    linear_combination (-(q ^ 3)) * h + (q^2*(ri q)^2 + q*(ri q) + 1) * e
+  · intro h
+    linear_combination (-(ri q ^ 3)) * h + q ^ 3 * (q^2*(ri q)^2 + q*(ri q) + 1) * e
+
+end RingForms
+
 variable {K : Type*} [Field K]
 
 /-- The Poincaré polynomial of `S₃` in the variable `q²`:
@@ -87,8 +173,9 @@ def qFactThreeBalanced (q : K) : K := (q + q⁻¹) * (q ^ 2 + 1 + (q⁻¹) ^ 2)
 theorem balanced_is_already_centered (q : K) (hq : q ≠ 0) :
     qFactThreeBalanced q = poincareS3 q / q ^ 3 := by
   unfold qFactThreeBalanced poincareS3
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^5*q⁻¹^2 - q^4*q⁻¹ - 2*q^3*q⁻¹^2 - q^3 - 2*q^2*q⁻¹ - 2*q*q⁻¹^2 - q
+      - q⁻¹) * (mul_inv_cancel₀ hq)
 
 /-- **The code's object is centered twice.**
 
@@ -97,15 +184,16 @@ theorem balanced_is_already_centered (q : K) (hq : q ≠ 0) :
 theorem code_form_is_doubly_centered (q : K) (hq : q ≠ 0) :
     qFactThreeBalanced q / q ^ 3 = poincareS3 q / q ^ 6 := by
   rw [balanced_is_already_centered q hq]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- **The once-centered form is bar-symmetric**: `[3]_q!^bal` is invariant under
 `q ↦ q⁻¹`. This is the symmetry the second division destroys. -/
 theorem balanced_is_bar_symmetric (q : K) (hq : q ≠ 0) :
     qFactThreeBalanced q = qFactThreeBalanced q⁻¹ := by
   unfold qFactThreeBalanced
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- **`n = 3` is the degenerate strand count.**
 
@@ -142,8 +230,9 @@ theorem code_form_eq_poincare_bar (q : K) (hq : q ≠ 0) :
     qFactThreeBalanced q / q ^ 3 = poincareS3 q⁻¹ := by
   rw [code_form_is_doubly_centered q hq]
   unfold poincareS3
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q*q⁻¹ + 1)*(q^4*q⁻¹^4 + 2*q^2*q⁻¹^4 + q^2*q⁻¹^2 + 2*q⁻¹^4 + 2*q⁻¹^2
+      + 1)) * (mul_inv_cancel₀ hq)
 
 /-- A braid word as a list of signed generators; only the **sign** of each entry
 matters for the writhe (`+i` is `σᵢ`, `−i` is `σᵢ⁻¹`). -/
@@ -228,8 +317,8 @@ theorem trM_bar_invariant (q : K) (hq : q ≠ 0) :
     trMBorromean q⁻¹ = trMBorromean q := by
   unfold trMBorromean
   simp only [inv_inv]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- `F_Bor` as the code computes it. -/
 def fBor (q : K) : K := trMBorromean q * qFactThreeBalanced q / q ^ 3
@@ -242,7 +331,9 @@ theorem fbor_mirror_ratio (q : K) (hq : q ≠ 0) :
     fBor q⁻¹ = q ^ 6 * fBor q := by
   unfold fBor
   rw [trM_bar_invariant q hq, ← balanced_is_bar_symmetric q hq]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*(trMBorromean q)*(qFactThreeBalanced q)*(q^2*q⁻¹^2 + q*q⁻¹
+      + 1)) * (mul_inv_cancel₀ hq)
 
 /-- **`q⁻³` is bar-invariant only in the degenerate case.**  So no reading of it
 as a state-attached factor escapes the asymmetry except at `q⁶ = 1`. -/
@@ -260,5 +351,19 @@ theorem inv_cube_bar_invariant_iff (q : K) (hq : q ≠ 0) :
       calc q ^ 3 * q ^ 3 = q ^ 6 := by ring
         _ = 1 := h
     exact inv_eq_of_mul_eq_one_right hc
+
+/-! ### The ring forms over a field -/
+
+theorem poincareS3R_eq (q : K) : poincareS3R q = poincareS3 q := rfl
+
+theorem qFactThreeBalancedR_eq (q : K) : qFactThreeBalancedR q = qFactThreeBalanced q := by
+  simp only [qFactThreeBalancedR, qFactThreeBalanced, Ring.inverse_eq_inv]
+
+theorem trMBorromeanR_eq (q : K) : trMBorromeanR q = trMBorromean q := by
+  simp only [trMBorromeanR, trMBorromean, Ring.inverse_eq_inv, div_eq_mul_inv]
+
+theorem fBorR_eq (q : K) : fBorR q = fBor q := by
+  simp only [fBorR, fBor, trMBorromeanR_eq, qFactThreeBalancedR_eq, Ring.inverse_eq_inv,
+    div_eq_mul_inv]
 
 end QOU.MassTheory.PoincareCentering

@@ -1,4 +1,4 @@
-## Four distinct origins of denominators, and how each clears over any commutative ring
+**Four distinct origins of denominators, and how each clears over any commutative ring**
 
 Across the period, saddle, and invariant formulas of the preceding sections, rational denominators enter through four mathematically distinct mechanisms: factorial weights $1/n!$ in exponential and Borel generating series, odd-integer integration weights $1/(2n + 1)^w$ in the $X = 1/16$ Catalan resolvents of [the Huygens–Abel–Catalan period bridge](#thm:huygens-abel-catalan-period-bridge), root-of-unity evaluations in Kashaev sums, and rational functions of $q$ in normalized knot traces. Separating those four mechanisms places each construction over an arbitrary commutative ring $R$ without field division and isolates the exact minimal localization where inversion is unavoidable.
 
@@ -40,11 +40,11 @@ $$
 
 *and the untwisted spin-$1$ triple-tensor projector ranks $(4, 4)$ are all defined inside $R$ and commute functorially with every ring homomorphism $\varphi \colon R \to S$.*
 
-## Why replacing division by operators and localizations sharpens the arithmetic
+**Why replacing division by operators and localizations sharpens the arithmetic**
 
 Replacing $(2\vartheta_X + 1)^{-2} B(X)$ by the differential relation $(2\vartheta_X + 1)^2 P_2 = B(X)$ separates the universal differential identity — which holds mod $p$ for every prime $p$, including $p = 2$ where $2\vartheta_X + 1 \equiv 1$ — from the arithmetic obstruction to integrating term-by-term over $\mathbb{Z}$, namely the odd denominators $(2n + 1)^{-2}$ starting with $3 \nmid 2$ at $n = 1$. In the same way, Habiro's cyclotomic expansion \cite{habiro2008} shows that Kashaev's finite sum $\sum_{m=0}^M \prod_{j=1}^m (2 - q^j - q^{-j})$ needs no root of unity at all once rewritten in the bar-symmetric chord $u = q + q^{-1} - 2$, while factoring $h^2 + 4 = (q + q^{-1})^2 = q^{-2}(q^2 + 1)^2$ against $[3]_q! = q^{-3}(q^2 + 1)(q^4 + q^2 + 1)$ cancels one factor of $q^2 + 1$ identically, showing that every rational $q$-observable above already lives over the three-unit localization $\mathbb{Z}[q, q^{-1}, (q - 1)^{-1}, (q^2 + 1)^{-1}]$.
 
-## Scope
+**Scope**
 
 Divided-power rings in positive and mixed characteristic originate with Grothendieck's crystalline programme \cite{grothendieck1966}, cyclotomic knot expansions in $\mathbb{Z}[q, q^{-1}]$ with Habiro \cite{habiro2008}, and the modular and $p$-adic structure of $4_1$ perturbative series with Garoufalidis and Zagier \cite{zagier-dilogarithm,garoufalidis-zagier2023}. What is unified here is the explicit four-part commutative-ring dictionary: binomial Hurwitz series lifting the first four even $4_1$ cumulants to $\mathbb{Z}\langle\langle u\rangle\rangle$, the order-$3$ Picard–Fuchs annihilator and $\mathbb{Z}$-obstruction for the Catalan period tower, the explicit $u$-adic Habiro series $J(4_1; u) \in R[[u]]$ through $u^6$, and functorial base change on $\mathrm{Spec}\,\mathbb{Z}[q, q^{-1}, (q - 1)^{-1}, (q^2 + 1)^{-1}]$.
 

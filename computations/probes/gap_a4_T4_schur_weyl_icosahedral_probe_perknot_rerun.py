@@ -92,8 +92,7 @@ HERE = Path(__file__).resolve().parent
 COMPUTE_DIR = HERE.parent
 
 # Vol(𝓑₃) = 8·G (same 50-dps literal as the T2 probe / knot_volumes).
-VOL_BORROMEAN_8G = mp.mpf(
-    "7.32772475341775212043682811945907288619319499425")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 
 MATCH_TOL = mp.mpf("0.005")   # 0.5 % relative
 NEAR_TOL = mp.mpf("0.05")     # 5 % relative
@@ -296,7 +295,7 @@ def main() -> int:
     w.add_assertion(
         "original_lambda_A_form_reproduced",
         computed=a4_sum_dimq / 4,
-        expected=2.5328,
+        expected="2.5328",
         tolerance=5e-4,
         source="(1/4)·Σ_{λ⊢4} dim_q(V_λ) at q₀ — the original T4 target "
                "quantity (= linking_weight_family_a(q₀) ≈ 2.5328); "
@@ -313,7 +312,7 @@ def main() -> int:
     w.add_assertion(
         "rho_roundtrip_proton_near_2_46",
         computed=rho_rt_p,
-        expected=2.460,
+        expected="2.460",
         tolerance=2e-3,
         source="Round-trip density target m_p·ℏ_q²/(m_e·Vol(𝓑₃)) — the "
                "≈2.46 the audit doc cites as the value that round-trips "

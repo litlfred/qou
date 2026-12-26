@@ -25,7 +25,7 @@ The canonical carriers satisfy it exactly. The deuteron is a Hopf clasp, `n₊ =
 `μ_pair = 1`. The `A = 3` carrier is the Borromean `L6a4`, `n₊ = n₋ = 3`, so `μ_triple = 3`. And
 `3 = 3 · 1`. Hence `canonical_carriers_b3_eq_zero`: **the count channel predicts `b₃ = 0` on the
 framework's own carriers**, against the measured `b₃ = +1.4262225`
-(`QOU.MassTheory.AmeBindingNotPairwise.ame_b3_eq`).
+(`computations/ame_binding_not_pairwise_check.py`).
 
 `b3_over_b2_eq` shows **the scale cancels**: `b₃/b₂ = μ_triple/μ_pair − 3`, so this is a
 zero-parameter statement — no choice of `s` or `q` rescues it. `BrunnianBindingChannel`'s
@@ -52,13 +52,13 @@ ingredient: the count channel survives, `brunnian_binding_survives` is untouched
 Brunnian mechanism remains the only thing that lets binding exist at `lk = 0`. What is excluded is
 that *these two carriers with this channel* reproduce `b₃`.
 
-Ground ring: generic `{R : Type*} [Field R]` (§7c — algebra only; `h` and `s` are parameters).
+Ground ring: any commutative ring (§7c — algebra only; `h` and `s` are parameters).
 Beans `qou-brng`, `qou-w6vh`.
 -/
 
 namespace QOU.Mass.CountChannelCarrierLocus
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- A carrier's binding in the count channel: the MeV scale `s`, the count multiplicity
 `μ = ½(n₊+n₋)`, and the substrate factor `h = q − q⁻¹`. -/
@@ -70,25 +70,25 @@ def b3OfMult (s h μp μt : R) : R := countBinding s h μt - 3 * countBinding s 
 
 /-- **The cumulant vanishes exactly on the pair-local locus.** With a nonzero scale and a nonzero
 substrate factor, `b₃ = 0` iff the triple's count multiplicity is three times the pair's. -/
-theorem b3_eq_zero_iff {s h μp μt : R} (hs : s ≠ 0) (hh : h ≠ 0) :
+theorem b3_eq_zero_iff {s h μp μt : R} (hs : s ∈ nonZeroDivisors R) (hh : h ∈ nonZeroDivisors R) :
     b3OfMult s h μp μt = 0 ↔ μt = 3 * μp := by
   unfold b3OfMult countBinding
   constructor
   · intro hzero
-    have hfac : s * (μt - 3 * μp) * h = 0 := by linear_combination hzero
-    rcases mul_eq_zero.mp hfac with h1 | h1
-    · rcases mul_eq_zero.mp h1 with h2 | h2
-      · exact absurd h2 hs
-      · exact sub_eq_zero.mp h2
-    · exact absurd h1 hh
+    have hfac : s * (h * (μt - 3 * μp)) = 0 := by linear_combination hzero
+    exact sub_eq_zero.mp ((mul_left_mem_nonZeroDivisors_eq_zero_iff hh).mp
+      ((mul_left_mem_nonZeroDivisors_eq_zero_iff hs).mp hfac))
   · intro hmt; subst hmt; ring
 
 /-- **The scale cancels.** The cumulant ratio depends only on the multiplicities, so no choice of
 the MeV scale `s` or the substrate factor `h` can move it — this is a zero-parameter test. -/
-theorem b3_over_b2_eq {s h μp μt : R} (hs : s ≠ 0) (hh : h ≠ 0) (hμ : μp ≠ 0) :
-    b3OfMult s h μp μt / countBinding s h μp = μt / μp - 3 := by
+theorem b3_over_b2_eq {s h μp μt : R} (hs : IsUnit s) (hh : IsUnit h) (hμ : IsUnit μp) :
+    b3OfMult s h μp μt * Ring.inverse (countBinding s h μp) = μt * Ring.inverse μp - 3 := by
+  have hu : IsUnit (countBinding s h μp) := (hs.mul hμ).mul hh
+  apply hu.mul_right_cancel
+  rw [mul_assoc, Ring.inverse_mul_cancel _ hu, mul_one]
   unfold b3OfMult countBinding
-  field_simp
+  linear_combination (-(s * h * μt)) * Ring.inverse_mul_cancel _ hμ
 
 /-- The deuteron's Hopf clasp has `n₊ = 2`, `n₋ = 0`, hence count multiplicity `½(2+0) = 1`. -/
 def hopfMult : R := 1
@@ -107,14 +107,15 @@ theorem canonical_carriers_b3_eq_zero (s h : R) :
 /-- **And the miss is total, not partial**: the predicted cumulant ratio is `0`, so the model
 supplies none of the measured `b₃/b₂ = 0.6411239316`. -/
 theorem canonical_carriers_ratio_zero (s h : R) :
-    b3OfMult s h (hopfMult : R) (borromeanMult : R) / countBinding s h (hopfMult : R) = 0 := by
+    b3OfMult s h (hopfMult : R) (borromeanMult : R) * Ring.inverse (countBinding s h (hopfMult : R)) = 0 := by
   rw [canonical_carriers_b3_eq_zero]
   simp
 
 /-- **The criterion a replacement carrier must meet.** Any carrier pair reproducing a nonzero `b₃`
 in this channel must break the three-to-one multiplicity relation. Stated as the contrapositive of
 `b3_eq_zero_iff`, it is the one-line test to run against a proposed carrier before anything else. -/
-theorem carrier_must_break_three_to_one {s h μp μt : R} (hs : s ≠ 0) (hh : h ≠ 0)
+theorem carrier_must_break_three_to_one {s h μp μt : R}
+    (hs : s ∈ nonZeroDivisors R) (hh : h ∈ nonZeroDivisors R)
     (hne : b3OfMult s h μp μt ≠ 0) : μt ≠ 3 * μp :=
   fun hEq => hne ((b3_eq_zero_iff hs hh).mpr hEq)
 
@@ -126,7 +127,7 @@ possibility rather than a result. -/
 theorem offLocus_b3_ne_zero {s h : ℝ} (hs : s ≠ 0) (hh : h ≠ 0) :
     b3OfMult s h (7 : ℝ) (51 / 2 : ℝ) ≠ 0 := by
   intro hzero
-  have hEq := (b3_eq_zero_iff hs hh).mp hzero
+  have hEq := (b3_eq_zero_iff (mem_nonZeroDivisors_of_ne_zero hs) (mem_nonZeroDivisors_of_ne_zero hh)).mp hzero
   norm_num at hEq
 
 /-! ### The other reading fails too, and in the opposite direction

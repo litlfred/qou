@@ -48,11 +48,10 @@ each factor is), so it commutes with finite products and powers with no hypothes
 
 theorem inverse_prod {R ι : Type*} [CommMonoidWithZero R] (s : Finset ι) (f : ι → R) :
     Ring.inverse (∏ i ∈ s, f i) = ∏ i ∈ s, Ring.inverse (f i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert a s ha ih =>
-      rw [Finset.prod_insert ha, Finset.prod_insert ha, Ring.mul_inverse_rev, ih, mul_comm]
+  | cons a s ha ih =>
+      rw [Finset.prod_cons, Finset.prod_cons, Ring.mul_inverse_rev, ih, mul_comm]
 
 theorem inverse_pow {R : Type*} [CommMonoidWithZero R] (a : R) (n : ℕ) :
     Ring.inverse (a ^ n) = Ring.inverse a ^ n := by

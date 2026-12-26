@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions
+import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions.LexSortedOfMemRegion
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!

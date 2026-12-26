@@ -163,7 +163,6 @@ theorem card_above_add_card_below (cells : Finset α) (v : α → ℝ)
     (hnd : ∀ x ∈ cells, v x ≠ 1) :
     (cells.filter fun x => 1 < v x).card + (cells.filter fun x => v x < 1).card
       = cells.card := by
-  classical
   have heq : (cells.filter fun x => ¬ (1 < v x)) = cells.filter fun x => v x < 1 := by
     apply Finset.filter_congr
     intro x hx
@@ -193,7 +192,6 @@ theorem wenzl_sign {Q QR : ℝ} (hQ : 1 < Q) (nlam : ℕ)
     (hh : ∀ x ∈ cells, 1 ≤ hgt x) (hnd : ∀ x ∈ cells, QR * val x ≠ 1) :
     0 < (-1 : ℝ) ^ (cells.filter fun x => QR * val x < 1).card *
       (Q ^ nlam * (∏ x ∈ cells, (1 - QR * val x)) / ∏ x ∈ cells, (1 - Q ^ hgt x)) := by
-  classical
   set A := (cells.filter fun x => 1 < QR * val x).card with hA
   set B := (cells.filter fun x => QR * val x < 1).card with hB
   have hAB : A + B = cells.card := card_above_add_card_below cells (fun x => QR * val x) hnd
@@ -221,10 +219,17 @@ theorem wenzl_sign {Q QR : ℝ} (hQ : 1 < Q) (nlam : ℕ)
       (Q ^ nlam * (∏ x ∈ cells, (1 - QR * val x)) / ∏ x ∈ cells, (1 - Q ^ hgt x))
       = Q ^ nlam * ((-1 : ℝ) ^ A * ∏ x ∈ cells, (1 - QR * val x))
         / ((-1 : ℝ) ^ (A + B) * ∏ x ∈ cells, (1 - Q ^ hgt x)) := by
-    rw [pow_add]
-    field_simp
-    rw [← pow_mul, mul_comm B 2, pow_mul]
-    norm_num
+    set P := ∏ x ∈ cells, (1 - QR * val x)
+    set D := ∏ x ∈ cells, (1 - Q ^ hgt x)
+    have hA1 : (-1 : ℝ) ^ A ≠ 0 := pow_ne_zero A (by norm_num)
+    have hB1 : (-1 : ℝ) ^ B ≠ 0 := pow_ne_zero B (by norm_num)
+    have hBsq : (-1 : ℝ) ^ B * (-1 : ℝ) ^ B = 1 := by
+      rw [← mul_pow]; norm_num
+    rw [pow_add, eq_div_iff (mul_ne_zero (mul_ne_zero hA1 hB1) hdenne)]
+    calc (-1 : ℝ) ^ B * (Q ^ nlam * P / D) * ((-1 : ℝ) ^ A * (-1 : ℝ) ^ B * D)
+        = ((-1 : ℝ) ^ B * (-1 : ℝ) ^ B) * (-1 : ℝ) ^ A * ((Q ^ nlam * P / D) * D) := by ring
+      _ = 1 * (-1 : ℝ) ^ A * (Q ^ nlam * P) := by rw [hBsq, div_mul_cancel₀ _ hdenne]
+      _ = Q ^ nlam * ((-1 : ℝ) ^ A * P) := by ring
   rw [key, hAB]
   exact div_pos (mul_pos hQpos hnum) hden
 
@@ -242,7 +247,6 @@ theorem shallow_of_no_deep_cells {Q QR : ℝ} (hQ : 1 < Q) (nlam : ℕ)
     (hh : ∀ x ∈ cells, 1 ≤ hgt x) (hnd : ∀ x ∈ cells, QR * val x ≠ 1)
     (hshallow : ∀ x ∈ cells, 1 < QR * val x) :
     0 < Q ^ nlam * (∏ x ∈ cells, (1 - QR * val x)) / ∏ x ∈ cells, (1 - Q ^ hgt x) := by
-  classical
   have hemp : (cells.filter fun x => QR * val x < 1) = ∅ := by
     apply Finset.filter_false_of_mem
     intro x hx

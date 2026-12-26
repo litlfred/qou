@@ -1,7 +1,7 @@
 The normal-form basis of $H_3(q)$ admits two Gram matrices, and they do not have the
 same signature. Which one is meant has to be said.
 
-## The bilinear pairing
+**The bilinear pairing**
 
 Dropping the star and pairing $G_{ij} = \mathrm{tr}_M(b_i b_j)$ gives, block by block,
 the *bilinear* trace form $\mathrm{tr}(AB)$ on each matrix algebra. Parametrise
@@ -30,7 +30,7 @@ one such direction, so $G$ is indefinite for every $q$ and for every convention 
 $y_{(2,1)} > 0$. The indefiniteness is a property of the *pairing*, not of the
 aether.
 
-## The star pairing versus the bilinear trace form
+**The star pairing versus the bilinear trace form**
 
 An earlier reading took the single negative eigenvalue of $G$ as a physical
 signature: the trace pairing was said to be a spacetime form, and the framework's
@@ -48,7 +48,7 @@ explains both answers. It is the interpretation that was wrong, not the arithmet
 **Archimedean specialisation.** What follows sits on the archimedean side of the
 algebraic→archimedean wall: it invokes real- or complex-analytic constructs --- real-valued
 physical observables, real-analytic bounds, transcendental constants, or numerical
-evaluation at the aether parameter $q_0$. Any generic categorical or
+evaluation at the aether deformation parameter $q_0$. Any generic categorical or
 $q$-deformation identities it draws on remain valid over an abstract coefficient ring;
 only their archimedean realisation is specialised here. Under the bilinear pairing at
 $q_0$ for $z = q^3/(q^2+1)$, the eigenvalues are $-0.752702,\, 0,\, 0.752702^{\times 3},\, 4.230339$,

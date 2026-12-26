@@ -1,3 +1,4 @@
+import MathlibExt.BinaryIcosahedralSL
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.ZMod.Defs
 import Mathlib.LinearAlgebra.Matrix.Notation
@@ -27,7 +28,8 @@ Four facts behind the Bring / SU(2) / braid picture
    `SL(2, 𝔽₅)`, which has 120 elements (`generates`, `card_SL`). Since
    `SL(2, 𝔽₅) ≅ 2I` and `2I / ±1 ≅ A₅`, this is the chain
    `B₃ ↠ 2I ⊂ SU(2)`, `2I ↠ A₅ ⊂ S₅ = Aut(Bring)`. The isomorphism
-   `SL(2, 𝔽₅) ≅ 2I` is classical and is cited, not proved here.
+   `2I ≅ SL(2, 𝔽₅)` is `BinaryIcosahedral.twoIEquivSL`, for the group `2I` of unit
+   quaternions over any commutative ring with one half and a golden ratio.
 4. **The parameter Klein group.** On `ℂ`, conjugation `q ↦ q̄` and inversion
    in the unit circle `q ↦ q̄⁻¹` compose, in either order, to bar `q ↦ q⁻¹`
    (`inversion_comp_conj`, `conj_comp_inversion`); inversion fixes exactly
@@ -37,13 +39,14 @@ Four facts behind the Bring / SU(2) / braid picture
 namespace QOU.BringsSurface.BringBraidIcosahedral
 
 /-- A character of the Hecke relation takes the value `q` or the deformed
-sign `-q⁻¹`. -/
-theorem hecke_char_eigen {R : Type*} [Field R] (q x : R) (hq : q ≠ 0) :
-    x ^ 2 = (q - q⁻¹) * x + 1 ↔ x = q ∨ x = -q⁻¹ := by
-  have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+sign `-q⁻¹`. Over an integral domain with `q` a unit, `q⁻¹ = Ring.inverse q`
+(over a field: `q ≠ 0` and `q⁻¹`). -/
+theorem hecke_char_eigen {R : Type*} [CommRing R] [IsDomain R] (q x : R) (hq : IsUnit q) :
+    x ^ 2 = (q - Ring.inverse q) * x + 1 ↔ x = q ∨ x = -Ring.inverse q := by
+  have hqq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   constructor
   · intro h
-    have : (x - q) * (x + q⁻¹) = 0 := by linear_combination h - hqq
+    have : (x - q) * (x + Ring.inverse q) = 0 := by linear_combination h - hqq
     rcases mul_eq_zero.mp this with h1 | h1
     · exact Or.inl (sub_eq_zero.mp h1)
     · exact Or.inr (eq_neg_of_add_eq_zero_left h1)

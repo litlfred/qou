@@ -1,22 +1,16 @@
-Let $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$ be a composite of knots linked by $\mathcal{L}$, with braid word $\beta \in B_n$ representing the linking. The **:defterm[crossing energy]{#crossing-energy}** of $\mathfrak{H}$ is defined by
+Let $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$ be a composite of knots linked by $\mathcal{L}$, with braid $\beta \in B_n$ representing the linking, and write $q = e^{\lambda}$ for the aether deformation parameter ([aether deformation parameter](#def:aether-parameter)). The **:defterm[crossing energy]{#crossing-energy}** of $\mathfrak{H}$ is
 
 $$
   \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H})
-  = 
-  \sum_{\text{crossings in } \beta}
-  \begin{cases}
-    q   & \text{positive crossing } (L_+), \\
-    -q^{-1} & \text{negative crossing } (L_-),
-  \end{cases}
+  = w(\beta)\,\cosh\lambda + d(\beta)\,\sinh\lambda,
 $$
 
-where $q$ is the aether parameter ([aether parameter](#def:aether-parameter)). The sign convention follows the Skein relation
+where $w(\beta) = p - m$ is the writhe of any word for $\beta$, with $p$ positive and $m$ negative crossings, and
 
 $$
-  q\,L_+ - q^{-1} L_-
-  = (q^{1/2} - q^{-1/2})\,L_0.
+  d(\beta) = \max\deg_z P_{\hat\beta}(a, z) + n - 1
 $$
 
-The crossing energy is an un-traced, crossing-additive Skein writhe functional in dimensionless :refterm[aether]{#aether} units, distinct from the traced [categorical Hamiltonian](#def:categorical-hamiltonian) (on the trivial $n$-strand braid $\mathfrak{E}_{\mathrm{cross}} = 0$, whereas the traced rest Hamiltonian is nonzero). A positive $\mathfrak{E}_{\mathrm{cross}}$ indicates that positive-crossing repulsion dominates; a negative value indicates that negative-crossing pairing dominates.
+is the trace degree. Here $P_{\hat\beta}$ is the HOMFLY polynomial of the closure, the normalised Ocneanu trace on the Hecke algebra with $T_i^2 = z T_i + 1$, in which $z$ plays the part of $h = q - q^{-1} = 2\sinh\lambda$ (Jones 1987, \cite{jones1987}). Both $w$ and $d$ are class functions on $B_n$. They do not change under conjugation, and they do not change when a cancelling pair $\sigma_i\sigma_i^{-1}$ is inserted, so $\mathfrak{E}_{\mathrm{cross}}$ depends only on the braid, not on the word chosen to write it.
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs—real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. The generic categorical/$q$-deformation identities it relies upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+On a homogeneous word, one in which each generator $\sigma_i$ occurs with one sign only, $\mathfrak{E}_{\mathrm{cross}}$ is the sum over crossings of $q$ for each positive and $-q^{-1}$ for each negative crossing ([crossing sum and sign convention](#rem:crossing-energy-crossing-sum)).

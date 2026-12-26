@@ -58,21 +58,20 @@ same `−t`-on-log's-cut phenomenon that produced corrections 5 and 6 in the
 transport lane. Here it is harmless, and *because* the partner factor is real —
 not because the cut was avoided.
 
-## Scope — what this closes, and what it does NOT
+## Scope
 
 **Closed:** `qou-rstq` item 4. `extended_sum` is stated for the piecewise
 `extend`; the level-7 bridge computes with the analytic `Re L`. This is the
 identification that lets them talk to each other, and it now covers every
 argument either of them uses.
 
-**NOT closed, and unchanged by this file:**
+**Proved in other modules:**
 
-* the **5₂ sum rule** itself — item 4 was one input to the level-7 bridge, not
-  the sum rule;
-* **Gap A**, the globally differentiable root labelling (`qou-glbl`), still the
-  one open hypothesis in the transport;
-* **assembling** `S(π)` and wiring `corr_sum_eq_neg_pi_sq` to `extended_sum`
-  (`qou-asem`) — that composition is now unblocked but is not written.
+* the **5₂ sum rule** itself, `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`;
+* **Gap A**, the root labelling that carries `S(0)` to `S(π)` (`qou-glbl`), in
+  `FiveTwoRootLabelling` and `FiveTwoEnvelopeInstance`;
+* **assembling** `S(π)` from `corr_sum_eq_neg_pi_sq` and `extended_sum`
+  (`qou-asem`), in `FiveTwoLevelSevenAssembly`.
 
 An earlier draft of this file said the inversion regime "needs a genuine
 boundary value rather than a constant of integration". **That was wrong** —
@@ -95,5 +94,29 @@ theorem landenArg_mem_Ioo {x : ℝ} (hx : x < 0) : 0 < x / (x - 1) ∧ x / (x - 
 /-! ## The INVERSION regime, `x > 1` — the sixth and last argument -/
 
 /-! ## The identity regime `0 < x < 1`, and all three combined -/
+
+section LandenArg
+
+variable {R : Type*} [CommRing R]
+
+/-- `1 − x/(x−1) = 1/(1−x)`, over any commutative ring (`1/y` read as `Ring.inverse y`). -/
+theorem one_sub_landenArg (x : R) (h1 : IsUnit (x - 1)) (h2 : IsUnit (1 - x)) :
+    1 - x * Ring.inverse (x - 1) = Ring.inverse (1 - x) := by
+  have e1 := Ring.mul_inverse_cancel _ h1
+  have e2 := Ring.mul_inverse_cancel _ h2
+  · linear_combination (x^2*Ring.inverse (x - 1)*Ring.inverse (1 - x) - x*Ring.inverse (x
+      - 1)*Ring.inverse (1 - x) + x*Ring.inverse (x - 1) + Ring.inverse (1 - x) - 1) * e1
+      + (Ring.inverse (x - 1)*(x - 1)*(x*Ring.inverse (x - 1) - 1)) * e2
+
+/-- `x/(x−1) = (−x)/(1−x)`. -/
+theorem landenArg_eq (x : R) (h1 : IsUnit (x - 1)) (h2 : IsUnit (1 - x)) :
+    x * Ring.inverse (x - 1) = (-x) * Ring.inverse (1 - x) := by
+  have e1 := Ring.mul_inverse_cancel _ h1
+  have e2 := Ring.mul_inverse_cancel _ h2
+  · linear_combination (-x*(x*Ring.inverse (x - 1)*Ring.inverse (1 - x) - Ring.inverse (x
+      - 1)*Ring.inverse (1 - x) + Ring.inverse (x - 1) + Ring.inverse (1 - x))) * e1
+      + (-x*Ring.inverse (x - 1)^2*(x - 1)) * e2
+
+end LandenArg
 
 end QOU.QBeta.FiveTwoExtendIdentification

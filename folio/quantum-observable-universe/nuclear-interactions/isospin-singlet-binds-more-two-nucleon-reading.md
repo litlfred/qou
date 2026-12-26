@@ -1,6 +1,6 @@
 This remark records how the ordering $\mu_- < \mu_+$ of [the isospin interface scalars](#prop:isospin-singlet-binds-more) is read against the measured two-nucleon channels, and the values of the two scalars at $q_0$.
 
-### What it selects
+**What it selects**
 
 The interface scalars $\mu_\pm$ are elements of $\mathbb{Q}(q)$, and that is the model
 statement. Binding is their comparison reading $B = -\alpha\log\varphi(\mu)$, with
@@ -21,7 +21,7 @@ nucleon content of the pair, is not only unnecessary; it is unavailable --- see
 **Archimedean specialisation.** What follows sits on the archimedean side of the
 algebraic→archimedean wall: it invokes real- or complex-analytic constructs --- real-valued
 physical observables, real-analytic bounds, transcendental constants, or numerical
-evaluation at the aether parameter $q_0$. Any generic categorical or
+evaluation at the aether deformation parameter $q_0$. Any generic categorical or
 $q$-deformation identities it draws on remain valid over an abstract coefficient ring;
 only their archimedean realisation is specialised here. At
 $q_0 = 1.10997858275138080759$ the two scalars are

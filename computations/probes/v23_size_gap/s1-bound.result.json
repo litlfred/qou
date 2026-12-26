@@ -1,0 +1,12 @@
+{
+  "interval": "(1, 111/100]",
+  "q0_inside": true,
+  "claims": {
+    "rho > 1": true,
+    "rho increasing": true,
+    "(rho-1)/rho >= (16/9) h^3": true,
+    "rho - 1 <= 4 h^3": true
+  },
+  "conclusion": "(16/9) h^3 <= Delta w(q) <= 4 h^3 on (1, 111/100]",
+  "method": "exact Sturm root counts over QQ[q]; ln bounds (x-1)/x <= ln x <= x-1"
+}

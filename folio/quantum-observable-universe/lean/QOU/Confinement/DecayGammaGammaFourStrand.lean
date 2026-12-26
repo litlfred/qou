@@ -124,8 +124,9 @@ def triv (q a0 a1 a2 : K) : K := 1 + q * a0 + q * a1 + a2
 /-- At the derived colour weights both trivial characters multiply to `1`. -/
 theorem t_derived {q : K} (hq : q ≠ 0) :
     triv q 0 0 (q * hh q) * triv q 0 0 (-(q⁻¹ * hh q)) = 1 := by
-  unfold triv hh; field_simp; ring
-
+  unfold triv hh
+  (try simp only [QStep.stepTwo, div_eq_mul_inv, mul_inv, ← inv_pow])
+  linear_combination (-(-q⁻¹ + q)^2) * mul_inv_cancel₀ hq
 variable {q : K} (hq : q ≠ 0) (hn : q ^ 2 + 1 ≠ 0)
 include hq hn
 
@@ -168,8 +169,9 @@ theorem nf5_derived : nf5 q 0 0 (q * hh q) 0 0 (-(q⁻¹ * hh q)) = 0 := by
 /-- At the derived colour weights the flip coefficient is `q²h³`. -/
 theorem flipCoeff_derived :
     flipCoeff q 0 0 (q * hh q) 0 0 (-(q⁻¹ * hh q)) = q ^ 2 * hh q ^ 3 := by
-  unfold flipCoeff nf2 nf3 nf4 nf5 hh; field_simp; ring
-
+  unfold flipCoeff nf2 nf3 nf4 nf5 hh
+  (try simp only [QStep.stepTwo, div_eq_mul_inv, mul_inv, ← inv_pow])
+  linear_combination (q*(-q⁻¹ + q)^2*(-q⁻¹ + q - 1)*(-q⁻¹ + q + 1)) * mul_inv_cancel₀ hq
 /-- **The Borromean base flips flavour at order `h³`.** -/
 theorem flip_V3 : F.Lu * (V q * V q * V q) * F.Ld = (q ^ 2 * hh q ^ 3) • F.eS q := by
   rw [← pair_eq_V3 hq hn, flip_pair hq hn, flipCoeff_derived hq hn]
@@ -195,8 +197,9 @@ theorem roundTrip_V3 :
   rw [hc, flip_V3 hq hn, flip_V3_back hq hn, smul_mul_smul_comm, Matrix.trace_smul,
     F.eS_eq hq hn, F.fS_eq hq hn]
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three, hh]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^4*(QStep.stepTwo q q⁻¹)^6*(q ^ 2 + 1)⁻¹^2*(q^4
+      + 1)) * (mul_inv_cancel₀ hq)
 
 /-! ### The weak vertex on the left line -/
 
@@ -250,12 +253,14 @@ variable {K : Type*} [Field K]
 /-- The `T³ = −½` sector is `q⁻²` times the `T³ = +½` sector, for every element. -/
 theorem sector_ratio (q t D : K) (hq : q ≠ 0) :
     q⁻¹ * t / D = (q ^ 2)⁻¹ * (q * t / D) := by
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-t*q⁻¹*D⁻¹) * (mul_inv_cancel₀ hq)
 
 /-- Normalised by their own quantum dimensions (`3q`, `3q⁻¹`) the sectors agree. -/
 theorem sector_dimnorm_eq (q t : K) (hq : q ≠ 0) (h3 : (3 : K) ≠ 0) :
     q * t / (3 * q) = q⁻¹ * t / (3 * q⁻¹) := by
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- The full `K`-weighted trace is unchanged by `u ↔ d`. -/
 theorem full_flip_eq (q t D : K) :
@@ -294,23 +299,104 @@ All of the open content is in `y₃`. Form A is `y₃ = |q²−2q−1|/(q²+1)`.
 /-- The common prefactor: `(h[2]/2)/(q(q−1)) = (q+1)(q²+1)/(2q³)`. -/
 theorem prefactor_eq (q : K) (hq : q ≠ 0) (h1 : q - 1 ≠ 0) :
     (q - q⁻¹) * (q + q⁻¹) / 2 / (q * (q - 1)) = (q + 1) * (q ^ 2 + 1) / (2 * q ^ 3) := by
-  field_simp; ring
-
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q⁻¹*2⁻¹*(q^6*q⁻¹^4*(q - 1)⁻¹ - q^5*q⁻¹^4
+      + q^5*q⁻¹^3*(q - 1)⁻¹ - q^4*q⁻¹^4 - q^4*q⁻¹^3
+      + q^4*q⁻¹^2*(q - 1)⁻¹ - q^3*q⁻¹^4 - q^3*q⁻¹^3 - q^3*q⁻¹^2
+      + q^3*q⁻¹*(q - 1)⁻¹ - q^2*q⁻¹^4*(q - 1)⁻¹ - q^2*q⁻¹^4 - q^2*q⁻¹^3 - q^2*q⁻¹^2
+      + q^2*(q - 1)⁻¹ - q*q⁻¹^3*(q - 1)⁻¹ - q*q⁻¹^3 - q*q⁻¹^2 - q⁻¹^2*(q - 1)⁻¹
+      - q⁻¹^2)) * (mul_inv_cancel₀ hq) + (q^3*q⁻¹^6*2⁻¹*(q + 1)*(q^2 + 1)) * (mul_inv_cancel₀ h1)
 /-- Label B through the strand-4 vertex (`y₃ = cJ/2`): the closed form. -/
 theorem closedForm_B (q : K) (hq : q ≠ 0) (h1 : q - 1 ≠ 0) (hD : q ^ 4 + q ^ 2 + 1 ≠ 0) :
     (q - q⁻¹) * (q + q⁻¹) / 2 / (q * (q - 1)) *
         ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2) =
       (q + 1) * (q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) / (2 * q ^ 3 * (q ^ 4 + q ^ 2 + 1) ^ 2) := by
-  field_simp; ring
-
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹^2*2⁻¹*(q^2 + 1)^2*(q^4
+      + 1)*(q^6*q⁻¹^4*(q - 1)⁻¹ - q^5*q⁻¹^4 + q^5*q⁻¹^3*(q - 1)⁻¹ - q^4*q⁻¹^4 - q^4*q⁻¹^3
+      + q^4*q⁻¹^2*(q - 1)⁻¹ - q^3*q⁻¹^4 - q^3*q⁻¹^3 - q^3*q⁻¹^2
+      + q^3*q⁻¹*(q - 1)⁻¹ - q^2*q⁻¹^4*(q - 1)⁻¹ - q^2*q⁻¹^4 - q^2*q⁻¹^3 - q^2*q⁻¹^2
+      + q^2*(q - 1)⁻¹ - q*q⁻¹^3*(q - 1)⁻¹ - q*q⁻¹^3 - q*q⁻¹^2 - q⁻¹^2*(q - 1)⁻¹
+      - q⁻¹^2)) * (mul_inv_cancel₀ hq) + (q^3*q⁻¹^6*(q ^ 4 + q ^ 2 + 1)⁻¹^2*2⁻¹*(q + 1)*(q^2
+      + 1)^3*(q^4 + 1)) * (mul_inv_cancel₀ h1)
 /-- Label A through the γγ base `V³` (`y₃ = (q²h³)²·y_D`): the closed form. -/
 theorem closedForm_A_V3 (q : K) (hq : q ≠ 0) (h1 : q - 1 ≠ 0) (hn : q ^ 2 + 1 ≠ 0) :
     (q - q⁻¹) * (q + q⁻¹) / 2 / (q * (q - 1)) *
         ((q ^ 2 * (q - q⁻¹) ^ 3) ^ 2 * ((q ^ 4 + 1) / (q ^ 2 + 1) ^ 2)) =
       (q + 1) * (q ^ 2 - 1) ^ 6 * (q ^ 4 + 1) / (2 * q ^ 5 * (q ^ 2 + 1)) := by
-  field_simp; ring
-
-
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q⁻¹*(q ^ 2 + 1)⁻¹*2⁻¹*(q^4 + 1)*(q^24*q⁻¹^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^23*q⁻¹^11*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 6*q^22*q⁻¹^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^22*q⁻¹^10*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^21*q⁻¹^12 - 6*q^21*q⁻¹^11*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^21*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 14*q^20*q⁻¹^12*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^20*q⁻¹^12 - q^20*q⁻¹^11 - 6*q^20*q⁻¹^10*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^20*q⁻¹^8*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^19*q⁻¹^12 + 14*q^19*q⁻¹^11*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^19*q⁻¹^11 - q^19*q⁻¹^10 - 6*q^19*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^19*q⁻¹^7*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 14*q^18*q⁻¹^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 6*q^18*q⁻¹^12 + 6*q^18*q⁻¹^11 + 14*q^18*q⁻¹^10*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^18*q⁻¹^10 - q^18*q⁻¹^9 - 6*q^18*q⁻¹^8*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^18*q⁻¹^6*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^17*q⁻¹^12 - 14*q^17*q⁻¹^11*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ + 6*q^17*q⁻¹^11 + 6*q^17*q⁻¹^10 + 14*q^17*q⁻¹^9*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^17*q⁻¹^9 - q^17*q⁻¹^8 - 6*q^17*q⁻¹^7*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^17*q⁻¹^5*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - 15*q^16*q⁻¹^12 - 15*q^16*q⁻¹^11 - 14*q^16*q⁻¹^10*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 6*q^16*q⁻¹^10 + 6*q^16*q⁻¹^9 + 14*q^16*q⁻¹^8*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^16*q⁻¹^8 - q^16*q⁻¹^7 - 6*q^16*q⁻¹^6*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^16*q⁻¹^4*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 20*q^15*q⁻¹^12 - 15*q^15*q⁻¹^11 - 15*q^15*q⁻¹^10 - 14*q^15*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 6*q^15*q⁻¹^9 + 6*q^15*q⁻¹^8 + 14*q^15*q⁻¹^7*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^15*q⁻¹^7 - q^15*q⁻¹^6 - 6*q^15*q⁻¹^5*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^15*q⁻¹^3*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 14*q^14*q⁻¹^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 20*q^14*q⁻¹^12
+      + 20*q^14*q⁻¹^11 - 15*q^14*q⁻¹^10 - 15*q^14*q⁻¹^9 - 14*q^14*q⁻¹^8*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 6*q^14*q⁻¹^8 + 6*q^14*q⁻¹^7 + 14*q^14*q⁻¹^6*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^14*q⁻¹^6 - q^14*q⁻¹^5 - 6*q^14*q⁻¹^4*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^14*q⁻¹^2*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^13*q⁻¹^12 + 14*q^13*q⁻¹^11*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ + 20*q^13*q⁻¹^11
+      + 20*q^13*q⁻¹^10 - 15*q^13*q⁻¹^9 - 15*q^13*q⁻¹^8 - 14*q^13*q⁻¹^7*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 6*q^13*q⁻¹^7 + 6*q^13*q⁻¹^6 + 14*q^13*q⁻¹^5*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^13*q⁻¹^5 - q^13*q⁻¹^4 - 6*q^13*q⁻¹^3*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + q^13*q⁻¹*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 14*q^12*q⁻¹^12*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - 15*q^12*q⁻¹^12 - 15*q^12*q⁻¹^11 + 14*q^12*q⁻¹^10*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 20*q^12*q⁻¹^10
+      + 20*q^12*q⁻¹^9 - 15*q^12*q⁻¹^8 - 15*q^12*q⁻¹^7 - 14*q^12*q⁻¹^6*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 6*q^12*q⁻¹^6 + 6*q^12*q⁻¹^5 + 14*q^12*q⁻¹^4*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^12*q⁻¹^4 - 6*q^12*q⁻¹^2*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + q^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 6*q^11*q⁻¹^12 - 14*q^11*q⁻¹^11*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^11*q⁻¹^11 - 15*q^11*q⁻¹^10
+      + 14*q^11*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 20*q^11*q⁻¹^9
+      + 20*q^11*q⁻¹^8 - 15*q^11*q⁻¹^7 - 15*q^11*q⁻¹^6 - 14*q^11*q⁻¹^5*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 6*q^11*q⁻¹^5 + 6*q^11*q⁻¹^4 + 14*q^11*q⁻¹^3*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - 6*q^11*q⁻¹*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^10*q⁻¹^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 6*q^10*q⁻¹^12 + 6*q^10*q⁻¹^11 - 14*q^10*q⁻¹^10*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - 15*q^10*q⁻¹^10 - 15*q^10*q⁻¹^9 + 14*q^10*q⁻¹^8*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 20*q^10*q⁻¹^8
+      + 20*q^10*q⁻¹^7 - 15*q^10*q⁻¹^6 - 15*q^10*q⁻¹^5 - 14*q^10*q⁻¹^4*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹
+      + 6*q^10*q⁻¹^4 + 14*q^10*q⁻¹^2*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^9*q⁻¹^12
+      + 6*q^9*q⁻¹^11*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^9*q⁻¹^11
+      + 6*q^9*q⁻¹^10 - 14*q^9*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^9*q⁻¹^9 - 15*q^9*q⁻¹^8
+      + 14*q^9*q⁻¹^7*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 20*q^9*q⁻¹^7
+      + 20*q^9*q⁻¹^6 - 15*q^9*q⁻¹^5 - 15*q^9*q⁻¹^4 - 14*q^9*q⁻¹^3*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^8*q⁻¹^12*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^8*q⁻¹^12 - q^8*q⁻¹^11
+      + 6*q^8*q⁻¹^10*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^8*q⁻¹^10
+      + 6*q^8*q⁻¹^9 - 14*q^8*q⁻¹^8*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^8*q⁻¹^8 - 15*q^8*q⁻¹^7
+      + 14*q^8*q⁻¹^6*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 20*q^8*q⁻¹^6
+      + 20*q^8*q⁻¹^5 - 15*q^8*q⁻¹^4 - q^7*q⁻¹^11*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^7*q⁻¹^11 - q^7*q⁻¹^10 + 6*q^7*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^7*q⁻¹^9
+      + 6*q^7*q⁻¹^8 - 14*q^7*q⁻¹^7*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^7*q⁻¹^7 - 15*q^7*q⁻¹^6
+      + 14*q^7*q⁻¹^5*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 20*q^7*q⁻¹^5
+      + 20*q^7*q⁻¹^4 - q^6*q⁻¹^10*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^6*q⁻¹^10 - q^6*q⁻¹^9
+      + 6*q^6*q⁻¹^8*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^6*q⁻¹^8
+      + 6*q^6*q⁻¹^7 - 14*q^6*q⁻¹^6*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - 15*q^6*q⁻¹^6 - 15*q^6*q⁻¹^5
+      + 20*q^6*q⁻¹^4 - q^5*q⁻¹^9*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^5*q⁻¹^9 - q^5*q⁻¹^8
+      + 6*q^5*q⁻¹^7*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 6*q^5*q⁻¹^7
+      + 6*q^5*q⁻¹^6 - 15*q^5*q⁻¹^5 - 15*q^5*q⁻¹^4 - q^4*q⁻¹^8*(q - 1)⁻¹*(q ^ 2
+      + 1)⁻¹ - q^4*q⁻¹^8 - q^4*q⁻¹^7 + 6*q^4*q⁻¹^6
+      + 6*q^4*q⁻¹^5 - 15*q^4*q⁻¹^4 - q^3*q⁻¹^7 - q^3*q⁻¹^6 + 6*q^3*q⁻¹^5
+      + 6*q^3*q⁻¹^4 - q^2*q⁻¹^6 - q^2*q⁻¹^5
+      + 6*q^2*q⁻¹^4 - q*q⁻¹^5 - q*q⁻¹^4 - q⁻¹^4)) * (mul_inv_cancel₀ hq) + (q^9*q⁻¹^14*(q ^ 2
+      + 1)⁻¹*2⁻¹*(q - 1)^6*(q + 1)^7*(q^4 + 1)) * (mul_inv_cancel₀ h1)
+      + (q^9*q⁻¹^14*(q - 1)⁻¹*(q ^ 2 + 1)⁻¹*2⁻¹*(q - 1)^7*(q + 1)^7*(q^4
+      + 1)) * (mul_inv_cancel₀ hn)
 end ClosedForm
 
 end QOU.QuarkState.DecayGammaGammaFourStrand

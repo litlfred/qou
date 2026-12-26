@@ -227,11 +227,14 @@ def _inv_phi_2loop_lambertw(target_c: mp.mpf, nf: int) -> mp.mpf:
 
 def _cks_2loop_upward_match_u(u_lo: mp.mpf) -> mp.mpf:
     """Chetyrkin-Kniehl-Steinhauser 2-loop upward MS-bar threshold step at `mu = m_Q(m_Q)`
-    (1-loop jump vanishes identically; `alpha_s^(N_f) = alpha_s^(N_f-1) * (1 + (11/72) (alpha_s/pi)^2)`)."""
+    (1-loop jump vanishes identically). The decoupling relation is
+    `alpha_s^(N_f-1) = alpha_s^(N_f) * (1 + (11/72) (alpha_s/pi)^2 + O(alpha_s^3))` (RunDec,
+    hep-ph/0004189, eqs. 19-20), so the upward step is
+    `alpha_s^(N_f) = alpha_s^(N_f-1) * (1 - (11/72) (alpha_s/pi)^2)` at this order."""
     one = mp.mpf(1)
     as_lo = one / u_lo
     a_lo = as_lo / mp.pi
-    as_hi = as_lo * (one + (mp.mpf(11) / mp.mpf(72)) * (a_lo ** 2))
+    as_hi = as_lo * (one - (mp.mpf(11) / mp.mpf(72)) * (a_lo ** 2))
     return one / as_hi
 
 
@@ -333,12 +336,14 @@ def _qou_derived_scales_at_q(qv: mp.mpf, m_e_mev: mp.mpf) -> dict[str, mp.mpf]:
     # Closed-form Cardano + 1-step Sirlin M_Z(q)
     h_hab = q2 / (eight * pi)
     t_em = qv * _qbal(9, qv) * _qbal(10, qv) + two / (three * pi)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em = _solve_real_cubic_closed_form(
-        (hb ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
     t_ew = qv * (q2 / two) * _qbal(4, qv) * _qbal(6, qv) * _qbal(8, qv) + one / pi
+    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_v = _solve_real_cubic_closed_form(
-        (hb ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
+        (((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
     )
     nv = one / alpha_v
     r_zw = (_two_mul_plancherel(3, hv) * (q2 ** 2)) / (_two_mul_plancherel(2, hv) * four)
@@ -426,7 +431,7 @@ def _evaluate_upward_flow_arms(
     u_mz_nf5_1a = _inv_phi_2loop_lambertw(c_mz_1a, 5)
     res_mz_1a = mp.fabs(_phi_2loop(u_mz_nf5_1a, 5) - c_mz_1a)
 
-    # 1b: With CKS 2-loop +11/72 upward MS-bar threshold jump
+    # 1b: With the CKS 2-loop upward MS-bar threshold step (-11/72; the inverse of decoupling)
     u_mc_nf4_1b = _cks_2loop_upward_match_u(u_mc_nf3_1)
     u_tau_nf4_1b = _inv_phi_2loop_lambertw(
         _phi_2loop(u_mc_nf4_1b, 4) + two * _b0_pdg(4) * mp.log(mtau_mev / mc_mev), 4
@@ -465,7 +470,7 @@ def _evaluate_upward_flow_arms(
         - mp.mpf(2633) / mp.mpf(31104) * mp.mpf(3)
     )
     as4_mc_4l = as3_mc_4l * (
-        one + (mp.mpf(11) / mp.mpf(72)) * (a3_mc ** 2) + d3_up_nf3 * (a3_mc ** 3)
+        one - (mp.mpf(11) / mp.mpf(72)) * (a3_mc ** 2) - d3_up_nf3 * (a3_mc ** 3)
     )
     lam4_mev = mc_mev * mp.exp(-_rundec_closed_ln_mu2_over_lam2(as4_mc_4l, 4) / two)
     as3_tau_4l = _pdg_alpha_s_of_scale(mtau_mev, lam3_mev, 3, loops=4)
@@ -479,7 +484,7 @@ def _evaluate_upward_flow_arms(
         - mp.mpf(2633) / mp.mpf(31104) * mp.mpf(4)
     )
     as5_mb_4l = as4_mb_4l * (
-        one + (mp.mpf(11) / mp.mpf(72)) * (a4_mb ** 2) + d3_up_nf4 * (a4_mb ** 3)
+        one - (mp.mpf(11) / mp.mpf(72)) * (a4_mb ** 2) - d3_up_nf4 * (a4_mb ** 3)
     )
     lam5_mev = mb_mev * mp.exp(-_rundec_closed_ln_mu2_over_lam2(as5_mb_4l, 5) / two)
     as5_mz_4l = _pdg_alpha_s_of_scale(mz_mev, lam5_mev, 5, loops=4)
@@ -577,7 +582,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     )
 
     # Zero-quark-input pure-q0 threshold sensitivity cross-check:
-    # Step 3 -> 4 at m_tau(q0) and 4 -> 5 at [3]_{q0} * m_tau(q0) (~5.41 GeV), verifying 80x insensitivity
+    # Step 3 -> 4 at m_tau(q0) and 4 -> 5 at [3]_{q0} * m_tau(q0) (~5.41 GeV); the shift against the
+    # measured-threshold arm is reported in abs_shift_vs_cks_quark_thresholds (2-loop, ~2e-3)
     pure_q0_mu_34 = sc_p["m_tau_mev"]
     pure_q0_mu_45 = sc_p["q_dim_3"] * sc_p["m_tau_mev"]
     dressed_pure_q0_thresholds = _evaluate_upward_flow_arms(
@@ -694,18 +700,23 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "passed": mp.mpf(4) < chord_compression_2l < mp.mpf(6),
             "source": "Full 3-threshold Nf=3->4->5 2-loop IR->UV chord compression factor",
         },
-        {
-            "name": "type_b_dressed_alpha_s_MZ_within_1sigma_pdg",
-            "computed": fmt(as_mz_dres_2l, 20),
-            "expected": COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ"],
-            "tolerance": COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ_unc"],
-            "passed": mp.fabs(
-                as_mz_dres_2l - mp.mpf(COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ"])
-            )
-            < mp.mpf(COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ_unc"]),
-            "source": "PDG 2024 world average alpha_s(M_Z) = 0.1180 +- 0.0009",
-        },
     ]
+    # Comparison with the measured world average: REPORTED, not asserted. With the
+    # corrected (negative) upward threshold step the derived value lies about one
+    # standard deviation from PDG 2024; the derived route stands either way (owner card
+    # 2026-12-23, "Fix both, report the miss").
+    pdg_as_mz = mp.mpf(COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ"])
+    pdg_as_mz_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ_unc"])
+    pdg_pull_dres_2l = (as_mz_dres_2l - pdg_as_mz) / pdg_as_mz_unc
+    pdg_comparison = {
+        "quantity": "type-B dressed alpha_s(M_Z), 2-loop CKS",
+        "computed": fmt(as_mz_dres_2l, 20),
+        "pdg2024": COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ"],
+        "pdg2024_unc": COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ_unc"],
+        "pull_sigma": fmt(pdg_pull_dres_2l, 20),
+        "within_1sigma": bool(mp.fabs(pdg_pull_dres_2l) < 1),
+        "source": "PDG 2024 world average alpha_s(M_Z) = 0.1180 +- 0.0009",
+    }
 
     data: dict[str, Any] = {
         "anti_fit_declaration": {
@@ -759,6 +770,24 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                     "closed_form_4loop_cks_rundec_msbar"
                 ]["cks_3loop_matching_at_MZ"]["alpha_s_MZ"],
             },
+        },
+        "comparison_with_pdg_reported_not_asserted": pdg_comparison,
+        # Owner card 2026-12-25 17:27Z ("One structural arm each"): the published alpha_s(M_Z) and
+        # alpha_s(m_tau) come from ONE arm, fixed on structural grounds and not by its miss: the
+        # Type-B dressed anchor (the scale this module identifies as Lambda_MSbar^(3)(q_0), the
+        # boundary datum of the MS-bar flow) with the pure-q_0 flavour thresholds m_tau(q_0) and
+        # [3]_{q_0} m_tau(q_0), so no measured quark mass enters. The measured-threshold arms above
+        # stay as labelled comparison arms (other probes still read them).
+        "published_arm": {
+            "arm_id": "dressed_pure_q0_thresholds",
+            "ir_anchor": "arm_type_b_gluon_reflection_dressed (Lambda_MSbar^(3)(q_0))",
+            "thresholds": "pure q_0: N_f 3->4 at m_tau(q_0), 4->5 at [3]_{q_0} m_tau(q_0)",
+            "measured_inputs": "none (no PDG m_c, m_b)",
+            "structural_reason": (
+                "the only arm with no measured input; its anchor is the scale the module identifies "
+                "as Lambda_MSbar^(3)(q_0), the boundary datum of the MS-bar flow"
+            ),
+            "flow": dressed_pure_q0_thresholds,
         },
         "comparison_boundary": COMPARISON_BOUNDARY,
     }
@@ -856,6 +885,82 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        _pdg24_cit = (
+            "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+            "Phys. Rev. D 110, 030001 (2024), Sec. 9 (Quantum Chromodynamics), "
+            "DOI:10.1103/PhysRevD.110.030001"
+        )
+        _flag21_cit = (
+            "Y. Aoki et al. (Flavour Lattice Averaging Group - FLAG), FLAG Review 2021, "
+            "Eur. Phys. J. C 82, 869 (2022), arXiv:2111.09849, "
+            "DOI:10.1140/epjc/s10052-022-10536-1"
+        )
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": "Owner Ruling #23: PDG 2024 strong-coupling/threshold benchmarks and FLAG 2021 lattice Lambda_MSbar^(3) are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    "alpha_s_MZ": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_alpha_s_MZ_unc"],
+                        "units": "dimensionless",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "alpha_s_mtau": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_alpha_s_mtau"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_alpha_s_mtau_unc"],
+                        "units": "dimensionless",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "lambda_msbar_nf3_mev": {
+                        "value": COMPARISON_BOUNDARY["flag2021_lambda_msbar_nf3_mev"],
+                        "uncertainty": COMPARISON_BOUNDARY["flag2021_lambda_msbar_nf3_unc_mev"],
+                        "units": "MeV",
+                        "dataset": "FLAG 2021 (Nf=3 lattice QCD average)",
+                        "citation": _flag21_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_c_msbar_mev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mc_msbar_mev"],
+                        "uncertainty": "4.6",
+                        "units": "MeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_b_msbar_mev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mb_msbar_mev"],
+                        "uncertainty": "7",
+                        "units": "MeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "M_Z_mev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_MZ_mev"],
+                        "uncertainty": "2.1",
+                        "units": "MeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_tau_mev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mtau_mev"],
+                        "uncertainty": "0.12",
+                        "units": "MeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
         print(f"Wrote witness: {Path(out_path).relative_to(_ROOT)}")
     return 0

@@ -81,3 +81,41 @@ Date: 2026-12-05. Bean `qou-rat8` (child of `qou-3fdg`). Lean:
   primes), and degree 11 needs no odd part (one prime). Lean: `NaturalDenominatorsTen.lean`
   (`D_ten`, `natural_phiDeg10`).
 * So even and natural stay compatible through degree 10.
+
+## Addendum (2026-12-22): degrees 6 to 9 are Lean theorems
+
+* `Φ₉ = 1 + Φ₂ + Φ₄ + Φ₆ + Φ₈` is a group-like rational associator modulo words of length 10:
+  `assocU4_ten`, `GL_ten` (`RationalAssociator/KZLevelTen.lean`). So the "next step" above is done,
+  one degree further than it asked: degree 9 is free because `Φ₉` is even.
+* The checker works on tries of integer coefficients and applies Horner's rule by left
+  multiplication (`WordTrie.lean`, `TrieAssociator.lean`), instead of expanding and sorting words.
+  The degree-6 pentagon takes the kernel about 4 seconds; the earlier harness
+  `computations/rational_associator/even_natural/lean_probe/pentagon6_lie` took 43 minutes. The
+  degree-8 pentagon takes about 70 seconds and 5 GB.
+* Consequences: the lifting step of `GeneralStep.lean` holds for `3 ≤ d ≤ 9`
+  (`steps_expHalfTrunc_le_nine`); the KZ hypothesis holds at levels `N ≤ 10`
+  (`kzAssociatorExists_le_ten`); the APŠ statement has a level-10 instance
+  (`naturalAssociatorsAPS_ten`); the h-adic Drinfeld category over the tower base is
+  unconditional for `n ≤ 9` (`HAdicDrinfeld/TowerBase.lean`).
+* Still open: the step for `d ≥ 10`, so `RationalTower`, `KZAssociatorExists` and
+  `NaturalAssociatorsAPS` in all degrees.
+
+## Addendum (2026-12-25): the tower in every degree
+
+* The "still open" line above is closed. `RationalAssociator/AllLevels.lean` (#18138) proves Drinfeld's
+  theorem: `exists_formal_rational_associator`, `rationalTower`, `pentagonLiftVanishes_expHalfTrunc`,
+  `furushoGroupStep_expHalfTrunc` for every `d ≥ 3`. The proof descends the KZ associator over `ℂ`
+  (`KZAssociatorExists ℂ`, the one archimedean step, in `QOU/Transcendental/`).
+* `RationalAssociator/AllLevelsTower.lean` adds the tower and `KZAssociatorExists K` over every commutative
+  `ℚ`-algebra `K`, and the compatible-sequence and quasi-Yang–Baxter corollaries for `exp(t/2)`.
+* The explicit elements stop at `Φ₉` (`KZLevelTen.lean`). Degree 10 (`Φ₁₁ = Φ₉ + phiDeg10`) passes the
+  inversion, hexagon and group-like tests by the trie checker, each within about 4 GB. The degree-10 pentagon
+  test as one kernel check needs more than 15 GB, so it would need a split checker. It was not pursued, because
+  existence is now proved in every degree.
+* Degree-10 pentagon for the natural `Φ₁₁` (APŠ level 12), **computation only**: an exact-integer mirror of
+  `pentTest` gives defect 0. In Lean, level 12 stays open. A staged kernel check (pruned operations, stored
+  tries loaded through `addDecl`) passes the right-hand side. The left-hand side needs about 13 GB per piece even
+  split 40 ways, so it was stopped. The harness and data are saved for a resume on a larger machine.
+* What is still not proved: an algebraic proof of the degree step (Bar-Natan's Conjecture 1, audit
+  `2026-11-27-grt-action-pentagon-derivation.md` §17s), and the APŠ denominator bound
+  `NaturalAssociatorsAPS` beyond level 10.

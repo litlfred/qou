@@ -13,7 +13,7 @@ $$
   \boxed{\;\; [m+2]_q \;+\; [m]_q \;=\; [2]_q\,[m+1]_q. \;\;}
 $$
 
-## One identity, every level of the tower
+**One identity, every level of the tower**
 
 The Bratteli diagram of the tower $H_2(q) \subset H_3(q) \subset \cdots$ branches a
 two-row shape $\lambda = (n-k,k)$ into the two shapes obtained by adding a box to the
@@ -32,11 +32,11 @@ subtraction, no division, and no appeal to $SU(2)$.
 
 One hypothesis is genuinely needed rather than defensive: $[2]_q \ne 0$. Over an
 ordered field $q\,q^{-1} = 1$ and $q + q^{-1} = 0$ are incompatible, and at the
-aether parameter $[2]_q \ge 2$; over $\mathbb{C}$, however, $q^{2} = -1$ makes the
+aether deformation parameter $[2]_q \ge 2$; over $\mathbb{C}$, however, $q^{2} = -1$ makes the
 weights undefined. The recursion is therefore an identity of the *real* tower, and the
 qualification travels with it.
 
-## What it buys
+**What it buys**
 
 Three facts the framework uses separately are the same fact.
 

@@ -146,8 +146,8 @@ of `q` is the last, and it is one. -/
 whole basis, not merely on the short words. -/
 theorem eminus_weight_at_level_one {R : Type*} [Field R] (q : R) (hq : q ≠ 0) :
     q * ((q - q⁻¹) * q + 1) = q ^ 3 := by
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q) * (mul_inv_cancel₀ hq)
 
 /-! ### Multiplicativity forces order-blindness
 
@@ -199,8 +199,8 @@ the general statement it is an instance of. -/
 `h = q - q⁻¹`, `z² - hz - 1 = (z - q)(z + q⁻¹)`. -/
 theorem hecke_image_factor {R : Type*} [Field R] (q z : R) (hq : q ≠ 0) :
     z ^ 2 - (q - q⁻¹) * z - 1 = (z - q) * (z + q⁻¹) := by
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ hq)
 
 /-- **Only two Markov parameters can be multiplicative.** If a unital
 multiplicative functional sends the Hecke generator to `z`, then `z = q` or

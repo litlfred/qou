@@ -1,4 +1,4 @@
-The $\beta^-$ decay $(Z, N) \to (Z+1, N-1)$ Q-value is predicted strictly from the :refterm[aether parameter]{#aether-parameter} $q$, using zero fitting parameters. The calculation operates within the $2 \times 2$ standard irreducible representation of $H_3(q)$. While the regular representation is $6 \times 6$, the traced-volume computation strictly isolates the $2 \times 2$ standard block. 
+The $\beta^-$ decay $(Z, N) \to (Z+1, N-1)$ Q-value is predicted strictly from the :refterm[aether deformation parameter]{#aether-parameter} $q$, using zero fitting parameters. The calculation operates within the $2 \times 2$ standard irreducible representation of $H_3(q)$. While the regular representation is $6 \times 6$, the traced-volume computation strictly isolates the $2 \times 2$ standard block. 
 **MAE $\approx 4.4\%$ across six NNDC \cite{nndc2024} benchmarks, zero fitting.**
 
 The derivation chain is:
@@ -16,12 +16,12 @@ The model output of the chain is the ring element $\hat{V}_i^{\mathrm{dau}}/\hat
 **Step 1.** The traced volume $\hat{V}_i(q)$ for each generator $\sigma_i$ is exact in $\mathbb{Q}(q)$:
 
 $$
-  \hat{V}_i = z \cdot M_i[0,0] + M_i[1,0],
+  \hat{V}_i = z \cdot M_i[1,0] + M_i[1,1],
   \qquad
   M_i = \prod_{j > i} T(\mathfrak{w}^+(i,j), \mathfrak{w}^0(i,j))
 $$
 
-where $z = q^{3}/(q^{2}+1)$ is the Markov parameter and $T(c,d) = \begin{psmallmatrix} c(q-q^{-1})+d & c \\ c & d \end{psmallmatrix}$ is the :refterm[transfer matrix]{#transfer-matrix-operator}.
+where $z = q^{3}/(q^{2}+1)$ is the Markov parameter and $T(c,d) = \begin{psmallmatrix} c(q-q^{-1})+d & c \\ c & d \end{psmallmatrix}$ is the :refterm[transfer matrix]{#transfer-matrix-operator}; the readout is the second row of $M_i$ (zero-based indices), as in [the skein transfer matrix](#prop:skein-polynomial-transfer-matrix).
 
 **Step 2.** Classify each generator's log-ratio as unbinding ($u$), rebinding ($r$), or unchanged ($uc$), then $q$-weight:
 

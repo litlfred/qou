@@ -31,7 +31,7 @@ quotient is the open structure refactor.
 ## References
 
 - [leitner2026] §5-lifting-and-descent/quantum-characteristic-classes-unique
-- [yekutieli2010] https://doi.org/10.1016/j.aim.2010.07.008
+- [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002
 -/
 
 namespace QOU
@@ -45,7 +45,7 @@ namespace QOU
     `Subsingleton QuantumCharacteristicClass` axiom (`level` alone
     separates instances); the cohomology-quotient classification is
     the open refactor. -/
--- Ref: [yekutieli2010] https://doi.org/10.1016/j.aim.2010.07.008
+-- Ref: [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002
 theorem QuantumCharClasses.unique
     (q₁ q₂ : QuantumCharacteristicClass)
     (hlevel : q₁.level = q₂.level)

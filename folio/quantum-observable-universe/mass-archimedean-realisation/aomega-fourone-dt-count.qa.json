@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ae28b9934b11",
+          "ts": "072b89405b5f",
+          "lean": "f52766145099",
+          "lean_statement": "40abfef640a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:16:29.628Z",
+        "reviewed_sha": "8003e5ff210f04a1eb305b98b2ca6ba7da483324",
+        "evidence": "Diff vs origin/main: only link target conj:im-q-physical-role -> rem:im-q-physical-role (label exists, renamedFrom set). No mathematical change. Statement and two-step proof match QOU.MassTheory.Backing.AomegaFouroneDtCount.aomega_fourone_dt_count: hypothesis hGGM (-2*S(4_1) = sandwich 0 1, cited GGM eq. 59a), ggm_sandwich_qzero computes the A W B W^T C product to -2*S+(0), giving S=3, then stokes_eq_dt and dt_eq_bps transport to dtInvariant = bpsDim = 3. Conditional on StokesDTBPSBridge, as the prose says; the bridge carries no value.",
+        "notes": "Re-review after link relabel; prior pass 2026-12-07 (agent:lean-backing-mass-theory). Not compiled."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T18:16:29.628Z"
+}

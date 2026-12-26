@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kim-sarnak2003",
+  "type": "article-journal",
+  "title": "Functoriality for the exterior square of GL4 and the symmetric fourth of GL2",
+  "author": [
+    {
+      "family": "Kim",
+      "given": "Henry H."
+    }
+  ],
+  "container-title": "Journal of the American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "volume": "16",
+  "issue": "1",
+  "page": "139-183",
+  "DOI": "10.1090/S0894-0347-02-00410-1",
+  "note": "With Appendix 1 by Dinakar Ramakrishnan and Appendix 2 by Henry H. Kim and Peter Sarnak; the bound 975/4096 towards Selberg's eigenvalue conjecture is in Appendix 2."
+}

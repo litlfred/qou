@@ -6,7 +6,7 @@ Part 3 rests on the locality of an elementary crossing. Read the word through it
 
 The empty word crosses no pair, so induction on the length of $w$ gives $|P(w)| \le \ell$. If $P(w)$ is all of the $\binom{n}{2}$ pairs then $\binom{n}{2} \le \ell$.
 
-## Logical dependencies of the three parts
+**Logical dependencies of the three parts**
 
 The parts do not carry equal weight, and the difference matters to how the
 proposition should be read.

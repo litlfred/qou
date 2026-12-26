@@ -9,7 +9,7 @@ export default corollary({
     validation: "leanok",
   },
   uses: ["prop:interface-band-between-isospin-weights"],
-  tags: ["impossibility", "isospin", "interface", "convention-d"],
+  tags: ["impossibility", "isospin", "interface", "two-row-markov-trace"],
   authorNotes: [
     {
       kind: "note",

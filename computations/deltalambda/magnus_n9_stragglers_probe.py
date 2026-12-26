@@ -54,7 +54,8 @@ sys.path.insert(0, _HERE)
 sys.path.insert(0, os.path.dirname(_HERE))  # computations/
 
 import mpmath as mp  # noqa: E402
-mp.mp.dps = max(50, mp.mp.dps)
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(50, mp.mp.dps))
 
 import he4_magnus_omega2_sign_sparse_probe as base  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
@@ -123,7 +124,7 @@ def main():
     args = ap.parse_args()
     global _WANT_DPS
     _WANT_DPS = args.dps
-    mp.mp.dps = args.dps
+    set_compute_dps(max(args.dps, mp.mp.dps))
 
     q = base.Q0
     A = 3
@@ -131,7 +132,7 @@ def main():
     gens = [int(t[2]) for t in atom_braid_word_3A(Z, N)]
     ngen = max(gens) + 1
 
-    print(f"[strag] sparse seminormal kernel (mp.dps = {args.dps}); the seminormal generators are")
+    print(f"[strag] sparse seminormal kernel (dps={args.dps}); the seminormal generators are")
     print(f"[strag] ≤2-sparse per row, so the #6710 column-wise kernel applies DIRECTLY — the")
     print(f"[strag] dim ≤ 50 cap was a DENSE-PRODUCTS artifact, not a seminormal one.\n")
 

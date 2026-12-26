@@ -118,8 +118,12 @@ theorem ewCrossingMassLift_three_eq_weinbergSeesaw {me mp vew : K}
     (hmp : mp ≠ 0) (hvew : vew ≠ 0) (hme : me ≠ 0) :
     ewCrossingMassLift 3 me (mp / vew) =
       weinbergSeesawScale vew (vew ^ 5 / (me * mp ^ 3)) := by
+  have e1 := mul_inv_cancel₀ hmp
+  have e2 := mul_inv_cancel₀ hvew
+  have e3 := mul_inv_cancel₀ hme
   unfold ewCrossingMassLift weinbergSeesawScale
-  field_simp [hmp, hvew, hme]
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, mul_pow, ← inv_pow]
+  linear_combination (-mp^3*me*vew⁻¹^3*(vew*vew⁻¹ + 1)) * e2
 
 /-- **Exact Sweedler-over-Habiro amplification law.** Over any field `K` (`q ≠ 0`),
 `sweedlerMassLift k me q = habiroMassLift k me q * (q * (q + 1))^k`, isolating the exact factor
@@ -129,8 +133,7 @@ theorem sweedlerMassLift_eq_habiro_mul_factor (k : ℕ) (me q : K) (hq : q ≠ 0
   rw [(sweedlerMassLift_eq k me q hq).1]
   unfold habiroMassLift
   have hstep : q ^ 2 - 1 = (1 - q⁻¹) * (q * (q + 1)) := by
-    field_simp [hq]
-    ring
+    linear_combination (q + 1) * mul_inv_cancel₀ hq
   rw [hstep, mul_pow]
   ring
 
@@ -140,8 +143,12 @@ theorem meCubedDivVewSq_eq_ewCrossing_three_mul {me mp vew : K}
     (hmp : mp ≠ 0) (hvew : vew ≠ 0) :
     electronSeeSawRatio me vew =
       ewCrossingMassLift 3 me (mp / vew) * (vew * me ^ 2 / mp ^ 3) := by
+  have e1 := mul_inv_cancel₀ hmp
+  have e2 := mul_inv_cancel₀ hvew
   unfold electronSeeSawRatio ewCrossingMassLift
-  field_simp [hmp, hvew]
+  simp only [div_eq_mul_inv, mul_pow, ← inv_pow]
+  linear_combination (-me^3*vew⁻¹^2*(mp^2*mp⁻¹^2 + mp*mp⁻¹ + 1)) * e1
+      + (-mp^3*me^3*mp⁻¹^3*vew⁻¹^2) * e2
 
 end AlgebraicBridges
 
@@ -266,32 +273,46 @@ theorem stabMirror_involutive_and_writhe {R : Type*} [CommRing R] (s : UnknotSta
 /-- **Framed Markov chiral split (`σ₁` vs `σ₁⁻¹`) under `z_D = q³ / (q² + 1)`, `h = q - q⁻¹`.**
 Even though both `σ₁` and `σ₁⁻¹` close topologically to `0₁` with `Vol(0₁) = 0`, their unnormalised
 Markov traces in `H₂(q)` satisfy `τ_M(σ₁) - τ_M(σ₁⁻¹) = q - q⁻¹` and `τ_M(σ₁) = q⁴ τ_M(σ₁⁻¹)`. -/
-theorem stab_markov_diff_and_ratio {F : Type*} [Field F] {q : F}
-    (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    let h := q - q⁻¹
-    let zD := q ^ 3 / (q ^ 2 + 1)
-    stabMarkovTrace h zD stabPos = q ^ 3 / (q ^ 2 + 1) ∧
-    stabMarkovTrace h zD stabNeg = 1 / (q * (q ^ 2 + 1)) ∧
-    stabMarkovTrace h zD stabPos - stabMarkovTrace h zD stabNeg = q - q⁻¹ ∧
+theorem stab_markov_diff_and_ratio {F : Type*} [CommRing F] {q : F}
+    (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    let h := q - Ring.inverse q
+    let zD := q ^ 3 * Ring.inverse (q ^ 2 + 1)
+    stabMarkovTrace h zD stabPos = q ^ 3 * Ring.inverse (q ^ 2 + 1) ∧
+    stabMarkovTrace h zD stabNeg = Ring.inverse (q * (q ^ 2 + 1)) ∧
+    stabMarkovTrace h zD stabPos - stabMarkovTrace h zD stabNeg = q - Ring.inverse q ∧
     stabMarkovTrace h zD stabPos = q ^ 4 * stabMarkovTrace h zD stabNeg := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
   dsimp only
   unfold stabMarkovTrace stabToHecke2 stabPos stabNeg
+  dsimp only
+  rw [Ring.mul_inverse_rev]
   refine ⟨by ring, ?_, ?_, ?_⟩
-  · field_simp [hq, hq2]; ring
-  · field_simp [hq, hq2]; ring
-  · field_simp [hq, hq2]; ring
+  · linear_combination (-q^3*Ring.inverse (q ^ 2 + 1) + q^2*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1) + q + Ring.inverse q*Ring.inverse (q ^ 2 + 1) - Ring.inverse q) * e
+      + (q*Ring.inverse q*(q - Ring.inverse q)) * e2
+  · ring
+  · linear_combination (q^3*(q^4*Ring.inverse (q ^ 2
+      + 1) - q^3*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1) - q^2 - q*Ring.inverse q*Ring.inverse (q ^ 2 + 1)
+      + q*Ring.inverse q - Ring.inverse (q ^ 2 + 1))) * e
+      + (-q^5*Ring.inverse q*(q - Ring.inverse q)) * e2
 
 /-- **Jones writhe-normalised framing collapse (`J(0₁) = 1`).** Multiplying `τ_M(σ₁^{+1})` by `q⁻²`
 and `τ_M(σ₁^{-1})` by `q⁺²` erases the `q⁴` framing ratio and collapses both to `q / (q² + 1) = 1 / [2]_q`. -/
-theorem jones_writhe_normalised_eq {F : Type*} [Field F] {q : F}
-    (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    let h := q - q⁻¹
-    let zD := q ^ 3 / (q ^ 2 + 1)
-    q⁻¹ ^ 2 * stabMarkovTrace h zD stabPos = q / (q ^ 2 + 1) ∧
-    q ^ 2 * stabMarkovTrace h zD stabNeg = q / (q ^ 2 + 1) := by
+theorem jones_writhe_normalised_eq {F : Type*} [CommRing F] {q : F}
+    (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    let h := q - Ring.inverse q
+    let zD := q ^ 3 * Ring.inverse (q ^ 2 + 1)
+    Ring.inverse q ^ 2 * stabMarkovTrace h zD stabPos = q * Ring.inverse (q ^ 2 + 1) ∧
+    q ^ 2 * stabMarkovTrace h zD stabNeg = q * Ring.inverse (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
   dsimp only
-  rw [(stab_markov_diff_and_ratio hq hq2).1, (stab_markov_diff_and_ratio hq hq2).2.1]
-  refine ⟨?_, ?_⟩ <;> field_simp [hq, hq2]
+  rw [(stab_markov_diff_and_ratio hq hq2).1, (stab_markov_diff_and_ratio hq hq2).2.1,
+    Ring.mul_inverse_rev]
+  refine ⟨?_, ?_⟩
+  · linear_combination (q*Ring.inverse (q ^ 2 + 1)*(q*Ring.inverse q + 1)) * e
+  · linear_combination (q*Ring.inverse (q ^ 2 + 1)) * e
 
 /-- **Dirac vs Majorana `0₁` stabilization dichotomy (`0νββ` selection theorem).**
 1. **Dirac (`σ₁` vs `σ₁⁻¹` framed carrier):** `stabMirror stabPos ≠ stabPos`, so
@@ -361,7 +382,7 @@ theorem neutrino_radiative_lift_consequences (p q me αv mNu : ℝ)
     mNu < me := by
   have hα_ne : αv ≠ 0 := ne_of_gt inst.alpha_v_mem_Ioo.1
   have hcub : ewFixedPointCubicP p q αv = 0 :=
-    (ewFixedPoint_iff_cubicP p q αv hα_ne).mp inst.ew_fixed_point
+    (ewFixedPoint_iff_cubicP p q αv (isUnit_iff_ne_zero.mpr hα_ne)).mp inst.ew_fixed_point
   have hsw_pos : 0 < sweedlerMassLift 12 me q :=
     sweedlerMassLift_pos 12 inst.me_pos inst.q_gt_one
   have hm_pos : 0 < mNu := lt_of_lt_of_le hsw_pos inst.mass_in_radiative_band.1

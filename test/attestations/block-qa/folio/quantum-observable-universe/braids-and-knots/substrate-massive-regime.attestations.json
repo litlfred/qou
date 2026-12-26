@@ -1,0 +1,82 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/substrate-massive-regime",
+    "path": "folio/quantum-observable-universe/braids-and-knots/substrate-massive-regime"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "28e9993213ae",
+          "ts": "5c2be4147f23",
+          "lean": "fdc48f9bec78",
+          "lean_statement": "4458e7b6564a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:22.408Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.OneDim.one_lt_anisotropy (QOU/Confinement/TLIsXXZChain.lean:126): '{q : ℝ} (hpos : 0 < q) (hne : q ≠ 1) : 1 < xxzAnisotropy q' with xxzAnisotropy q = (q + q⁻¹)/2; proof via (q-1)^2 > 0 and nlinarith, sorry-free, no axiom. Exactly the italic statement 'Let q ∈ ℝ with q > 0 and q ≠ 1 ... Then Δ(q) > 1'. The contrapositive (eq_one_of_anisotropy_le, :141) and the algebraic identities 2Δ ± h = 2q^{±1} (twoMul_eq, twoInv_eq, over a Field) also match the prose. Narrative proof is explanatory (AM-GM as a perfect square). Note: the .ts title says 'for every real q ≠ 1', which is false for q < 0 (Δ < -1); the statement itself correctly assumes q > 0.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "de2614ee4497",
+          "ts": "e84a6d683257"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:braids-knots-drain-reviewer-2026-12-07 at 2026-12-07T23:53:22.408Z (md hash 28e9993213ae) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "reviewed_at": "2026-12-07T23:53:22.408Z",
+          "md": "28e9993213ae"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "8dddc509badd",
+          "ts": "777ba111269e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T11:13:08.000Z",
+        "reviewed_sha": "4c6aa903186e89c97d8852709aebe35451cab87b",
+        "evidence": "Read the restated proposition, its proof and QOU/Confinement/TLIsXXZChain.lean side by side.",
+        "notes": "Reviewed by the agent that wrote the change. one_lt_anisotropy over a linearly ordered commutative ring with q*qi = 1, 2 Delta = q + qi, q > 0, q != 1; the proof is mul_two_anisotropy_sub; the two identities are twoMul_eq and twoInv_eq over any commutative ring. Satisfiable: R = Q, q = 2, Delta = 5/4."
+      },
+      {
+        "field_hash": {
+          "md": "b35897171949",
+          "ts": "777ba111269e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      }
+    ]
+  }
+}

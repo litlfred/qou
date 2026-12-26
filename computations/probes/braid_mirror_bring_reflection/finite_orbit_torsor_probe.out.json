@@ -1,0 +1,33 @@
+{
+ "F1": {
+  "order_G_O": 1119744000000,
+  "order_Z_G_O": 1,
+  "order_C": 120,
+  "alpha_in_C": true,
+  "alpha_in_G_O": false,
+  "alpha_order": 2,
+  "M_in_G_O": false
+ },
+ "F2_mirror_inner": {
+  "holds": false,
+  "n_implementers_in_G_O": 0,
+  "size_T": 120
+ },
+ "F3_squares": {
+  "n_distinct_squares": 0,
+  "squares_are_identity": [],
+  "squares_orders": [],
+  "squares_central": []
+ },
+ "F4_alpha_is_a_square": false,
+ "answer_torsor": false,
+ "answer_linked_to_orientation": false,
+ "context": {
+  "S0_order": 40,
+  "S1_order": 40,
+  "S0S1_order": 3,
+  "G_O_is_transitive": true,
+  "C_group_order": 120,
+  "M_alpha_commute": true
+ }
+}

@@ -19,32 +19,32 @@ vanishes identically.  Two arbitrarily different
 breaking patterns therefore give the same answer
 .
 
-## Why the rule collapses
+**Why the rule collapses**
 
-The Gell-Mann--Okubo mass operator is *quadratic* in the hypercharge,
+The Gell-Mann--Okubo mass operator is *quadratic* in the strong hypercharge $Y_s = B + S$,
 
 $$
-  \mathfrak{m}(I, Y) = a + bY + c\left(I(I+1) - \tfrac{Y^2}{4}\right).
+  \mathfrak{m}(I, Y_s) = a + bY_s + c\left(I(I+1) - \tfrac{Y_s^2}{4}\right).
 $$
 
 On the decuplet, and only because of the decuplet's own weight structure, the
 isospin is an affine function of the hypercharge:
 
-| State | $Y$ | $I$ | $2I$ | $Y + 2$ |
+| State | $Y_s$ | $I$ | $2I$ | $Y_s + 2$ |
 |---|---|---|---|---|
 | $\Delta$ | $+1$ | $3/2$ | $3$ | $3$ |
 | $\Sigma^*$ | $0$ | $1$ | $2$ | $2$ |
 | $\Xi^*$ | $-1$ | $1/2$ | $1$ | $1$ |
 | $\Omega$ | $-2$ | $0$ | $0$ | $0$ |
 
-Substituting $2I = Y + 2$ collapses the quadratic term to a linear one,
+Substituting $2I = Y_s + 2$ collapses the quadratic term to a linear one,
 
 $$
-  I(I+1) - \tfrac{Y^2}{4} = \tfrac{3Y + 4}{2},
+  I(I+1) - \tfrac{Y_s^2}{4} = \tfrac{3Y_s + 4}{2},
 $$
 
-so $\mathfrak{m}$ is affine in $Y$.
-Consecutive decuplet states step by $\Delta Y = -1$, hence the mass steps are
+so $\mathfrak{m}$ is affine in $Y_s$.
+Consecutive decuplet states step by $\Delta Y_s = -1$, hence the mass steps are
 equal.  The $\Omega$ is not an independent output at all: identically in
 $a, b, c$,
 
@@ -57,13 +57,13 @@ which means the extrapolation reads off a value the ansatz has already fixed
 
 **The collapse is special to the decuplet, not generic.**  On the baryon octet
 the isospin is not even a *function* of the hypercharge --- $\Sigma$ and
-$\Lambda$ share $Y = 0$ with $I = 1$ and $I = 0$ --- so no such substitution
+$\Lambda$ share $Y_s = 0$ with $I = 1$ and $I = 0$ --- so no such substitution
 exists and the argument has nothing to act on
 (this is derived from the octet weight
 data rather than asserted).  Without that contrast the result above could be
 misread as a fact about every $\mathrm{SU}(3)_{\mathrm{f}}$ multiplet.
 
-## What this means for the framework
+**What this means for the framework**
 
 The same conclusion as [the meson mass-splitting
 remark](#rem:meson-mass-splitting) reaches for Gell-Mann--Okubo, and for the

@@ -1,4 +1,4 @@
-# Per-block character closed forms and antipode pairing
+**Per-block character closed forms and antipode pairing**
 
 For all $q > 0$, the per-block characters over $H_3(q)$ take the exact rational forms:
 
@@ -17,7 +17,7 @@ $$
   \;=\; -\frac{(q^2 - 1)(q^2 + 1)^2}{4q^5}.
 $$
 
-**Only $\chi_{(2,1)}$ depends on the order in which the two nucleon strands are braided, and it is the only two-dimensional block.** In $V_{(3)}$ and $V_{(1,1,1)}$ the generators act by scalars, so they commute and the intra-nucleon ordering cannot reach those characters: the two orderings give literally the same rational function there. In $V_{(2,1)}$ the generators do not commute, and the character moves. The forms above are those of the canonical borromean word $(\sigma_0\sigma_1^{-1})^3$; the grouped word — all $\sigma_0$ crossings, then all $\sigma_1$ — gives $(q^2-1)(-q^4-1)/(4q^3)$ instead, and the two are related by
+**Only $\chi_{(2,1)}$ depends on the order in which the two blocks are braided, and it is the only two-dimensional block.** In $V_{(3)}$ and $V_{(1,1,1)}$ the generators act by scalars, so they commute and the intra-block ordering cannot reach those characters: the two orderings give literally the same rational function there. In $V_{(2,1)}$ the generators do not commute, and the character moves. The forms above are those of the canonical borromean word $(\sigma_0\sigma_1^{-1})^3$; the grouped word — all $\sigma_0$ crossings, then all $\sigma_1$ — gives $(q^2-1)(-q^4-1)/(4q^3)$ instead, and the two are related by
 
 $$
   q^{6}\,\chi_{(2,1)}^{\mathrm{bor}}(q)

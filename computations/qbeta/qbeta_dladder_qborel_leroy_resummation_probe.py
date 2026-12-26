@@ -62,11 +62,15 @@ import qbeta_ck_sseries_exact_rational as core  # noqa: E402
 ORD = 43
 core.ORD = ORD
 import qbeta_dladder_generating_function_structure_probe as dlad  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 dlad.ORD = ORD
 
 set_compute_dps()
-VOL41_OVER_PI = mp.mpf("0.6461320971509606")
+VOL41_OVER_PI = 2 * mp.clsin(2, mp.pi / 3) / mp.pi  # Vol(4_1)/pi, Vol(4_1) = 2 Cl_2(pi/3) exactly
 EVEN_A_3683 = mp.mpf("0.657")
 
 
@@ -116,7 +120,7 @@ def _dlog_pade_radius(b, KMAX):
         L = min(M, KMAX - M)
         try:
             p, q = mp.pade(g[:L + M + 1], L, M)
-            roots = mp.polyroots(list(reversed(q)), maxsteps=250, extraprec=250)
+            roots = poly_roots(list(reversed(q)))
         except Exception:
             continue
         roots = [r for r in roots if abs(r) > 1e-6]
@@ -144,17 +148,18 @@ def main() -> int:
     print("  (slope > 0 ⇒ still divergent;  ≤ 0 ⇒ summable)")
     scan = []
     s_star = None
-    s = mp.mpf(0)
-    while s <= mp.mpf("0.30") + 1e-9:
+    slope_tol = mp.mpf("1e-3")
+    mono_tol = mp.mpf("1e-9")
+    for idx in range(16):
+        s = mp.mpf(idx) / 50
         b = borel_leroy(d, KMAX, s)
         slope, tail = root_test_slope(b, KMAX)
-        scan.append((float(s), float(slope), float(tail)))
-        flag = "divergent" if slope > 1e-3 else "SUMMABLE"
-        print(f"    s={float(s):.3f}:  root-test slope={float(slope):+.5f}  "
-              f"tail |b_k|^(1/k)={float(tail):.4f}  → {flag}")
-        if s_star is None and slope <= 1e-3:
+        scan.append((s, slope, tail))
+        flag = "divergent" if slope > slope_tol else "SUMMABLE"
+        print(f"    s={mp.nstr(s, 4)}:  root-test slope={mp.nstr(slope, 6)}  "
+              f"tail |b_k|^(1/k)={mp.nstr(tail, 5)}  → {flag}")
+        if s_star is None and slope <= slope_tol:
             s_star = s
-        s += mp.mpf("0.02")
 
     print()
     if s_star is None:
@@ -163,7 +168,7 @@ def main() -> int:
               "at accessible k)")
         rho = ph = None
     else:
-        print(f"  root-test slope crosses 0 at s* ≈ {float(s_star):.3f} (root-test "
+        print(f"  root-test slope crosses 0 at s* ≈ {mp.nstr(s_star, 4)} (root-test "
               f"estimator). NOTE: the audit's log-fit growth exponent is C≈0.06 —")
         print(f"  the two estimators DISAGREE (0.06 vs 0.20), which is the "
               f"**q-Gevrey non-fixed-order signature**, not a contradiction: for a "
@@ -171,9 +176,9 @@ def main() -> int:
         b = borel_leroy(d, KMAX, s_star)
         rho, ph = _dlog_pade_radius(b, KMAX)
         if rho is not None:
-            tail_radius = 1 / scan[-1][2] if scan[-1][2] else mp.mpf('nan')
+            tail_radius = mp.mpf(1) / scan[-1][2] if scan[-1][2] else mp.mpf("nan")
             print(f"  resummed singularity estimate at s*: dlog-Padé ρ≈{mp.nstr(rho, 6)} "
-                  f"vs root-test radius≈{mp.nstr(1/tail, 4)} — INCONSISTENT ⇒ the "
+                  f"vs root-test radius≈{mp.nstr(mp.mpf(1) / tail, 4)} — INCONSISTENT ⇒ the "
                   f"singularity is NOT cleanly resolved at k={KMAX} (finite-n "
                   f"shadow-limited). No instanton action claimed; a clean value "
                   f"needs the genuine q-Borel/acceleration (#3683) or more terms.")
@@ -191,7 +196,7 @@ def main() -> int:
     )
     wb.set_content_block("prop:phi-b-unitary-bar-odd")
     wb.add_data("KMAX", KMAX)
-    wb.add_data("borel_leroy_order_scan", scan)
+    wb.add_data("borel_leroy_order_scan", [[fmt(s), fmt(sl), fmt(tl)] for s, sl, tl in scan])
     wb.add_data("plain_borel_wrong_reason",
                 "÷k! is order-1 suppression; D-ladder growth is C≈0.06 ≪ 1 "
                 "(over-suppressed to near-entire)")
@@ -201,11 +206,11 @@ def main() -> int:
     # ratio and log-fit methods), and evidence the order is small (O(0.1)) but
     # estimator-dependent (q-Gevrey, no fixed index).
     slope0 = scan[0][1]
-    monotone = all(scan[i][1] >= scan[i + 1][1] - 1e-9 for i in range(len(scan) - 1))
-    wb.add_data("root_test_slope_at_s0", slope0)
+    monotone = all(scan[i][1] >= scan[i + 1][1] - mono_tol for i in range(len(scan) - 1))
+    wb.add_data("root_test_slope_at_s0", fmt(slope0))
     wb.add_data("slope_monotone_decreasing_in_s", bool(monotone))
     if s_star is not None:
-        wb.add_data("root_test_zero_crossing_s_star", float(s_star))
+        wb.add_data("root_test_zero_crossing_s_star", fmt(s_star))
         wb.add_data("audit_logfit_C", "~0.05-0.08")
         wb.add_data("order_estimator_spread_is_qgevrey_signature", True)
         if rho is not None:
@@ -214,10 +219,10 @@ def main() -> int:
             wb.add_data("instanton_action_claimed", False)
     wb.add_assertion(
         "mild_divergence_confirmed_positive_leroy_order_required",
-        computed=float(slope0 > 1e-3 and monotone), expected=1.0, tolerance=0.5,
-        source=f"root-test slope is +{slope0:.4f} at s=0 (divergent) and decreases "
+        computed=1.0 if (slope0 > slope_tol and monotone) else 0.0, expected=1.0, tolerance=0.5,
+        source=f"root-test slope is +{mp.nstr(slope0, 5)} at s=0 (divergent) and decreases "
                f"monotonically in the Borel–Leroy order s, crossing 0 near "
-               f"s*≈{float(s_star) if s_star else float('nan'):.2f}: a positive order "
+               f"s*≈{mp.nstr(s_star, 3) if s_star is not None else 'nan'}: a positive order "
                f"is required ⇒ mild q-Gevrey divergence (3rd independent method); "
                f"plain ÷k! (order 1) over-suppresses. The order is O(0.1) but "
                f"estimator-dependent (vs the log-fit C≈0.06) — the q-Gevrey "

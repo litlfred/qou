@@ -48,7 +48,7 @@ and `AGENTS.md §7c` base-ring generality:
 
 ## §3. Exact `9q` & `12q` Cyclic Colour-Reconnection Traces over `[CommRing R]` & `[Field K]`
 - Division-free over `[CommRing R]` (for any `q, qinv : R` with `q * qinv = 1`, bridged by `rfl` to
-  `QOU.Braiding.JimboGl3Singlet.eps` and `R` over `[Field K]`):
+  `QOU.Braiding.JimboGl3Singlet.eps` and `R` at `qinv = Ring.inverse q`):
   1. `nineQuark_R34_R67_and_cyclic_overlap_ring` & `nineQuark_R34_R67_overlap_field`: exact
      `3⁹ = 19,683`-term 9-quark 2-interface overlap `⟨ε_q^{⊗ 3} | Ř_{3,4} Ř_{6,7} | ε_q^{⊗ 3}⟩ /
      ‖ε_q‖⁶ = (q³ / [3]_q)²` and single-quark-per-cluster cyclic 3-cycle overlap;
@@ -461,9 +461,9 @@ def jRMat {R : Type*} [CommRing R] (q qinv : R) (c a c' a' : Fin 3) : R :=
   else (if c' = a ∧ a' = c then 1 else 0) +
        (if a < c ∧ c' = c ∧ a' = a then q - qinv else 0)
 
-/-- **Exact definitional bridges (`rfl`) to `QOU.Braiding.JimboGl3Singlet` over `[Field K]`.** -/
-theorem epsRing_and_jR_eq_jimbo {K : Type*} [Field K] (q : K) :
-    epsRing q⁻¹ = eps q ∧ jR q q⁻¹ = R q :=
+/-- **Exact definitional bridges (`rfl`) to `QOU.Braiding.JimboGl3Singlet`** at `qinv = Ring.inverse q`. -/
+theorem epsRing_and_jR_eq_jimbo {K : Type*} [CommRing K] (q : K) :
+    epsRing (Ring.inverse q) = eps q ∧ jR q (Ring.inverse q) = R q :=
   ⟨rfl, rfl⟩
 
 theorem jR_eq_sum_jRMat {R : Type*} [CommRing R] (q qinv : R)
@@ -1649,12 +1649,15 @@ theorem closedPlaquette_connected_cumulants_field {K : Type*} [Field K]
     ((q ^ 12 * q2 ^ 4 + 8) / (q2 ^ 4 * q3 ^ 4) - (q ^ 3 / q3) ^ 4 =
       8 / (q2 ^ 4 * q3 ^ 4)) := by
   have _ := hq
-  -- Prove over general `q2 ≠ 0, q3 ≠ 0` so `field_simp` never expands `q + q⁻¹` or `q² + 1 + q⁻²`!
+  -- Prove over general `q2 ≠ 0, q3 ≠ 0` so the certificate never expands `q + q⁻¹` or `q² + 1 + q⁻²`.
   have hgen : ∀ (a b : K), a ≠ 0 → b ≠ 0 →
       ((q ^ 9 * a ^ 3 - 8) / (a ^ 3 * b ^ 3) - (q ^ 3 / b) ^ 3 = -8 / (a ^ 3 * b ^ 3)) ∧
       ((q ^ 12 * a ^ 4 + 8) / (a ^ 4 * b ^ 4) - (q ^ 3 / b) ^ 4 = 8 / (a ^ 4 * b ^ 4)) := by
     intro a b ha hb
-    refine ⟨by field_simp [ha, hb]; ring, by field_simp [ha, hb]; ring⟩
+    refine ⟨?_, ?_⟩
+    · linear_combination (q ^ 9 * b⁻¹ ^ 3 * (a ^ 2 * a⁻¹ ^ 2 + a * a⁻¹ + 1)) * mul_inv_cancel₀ ha
+    · linear_combination (q ^ 12 * b⁻¹ ^ 4 * (a * a⁻¹ + 1) * (a ^ 2 * a⁻¹ ^ 2 + 1)) *
+        mul_inv_cancel₀ ha
   exact hgen (q + q⁻¹) (q ^ 2 + 1 + q⁻¹ ^ 2) hq2 hq3
 
 end MultiClusterColourReconnection

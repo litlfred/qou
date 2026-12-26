@@ -82,9 +82,9 @@ only, for every theorem below. Checked with lean-direct (`lean` 4.24.0, no `lake
 **Period**: `folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BringDegenerationVanishingPeriods.lean`
 (namespace `QOU.Archimedean.BringDegenerationVanishingPeriods`).
 
-- `graphPeriodSum Γ = Σ_{Fin b₁(Γ)} ∮ dq/q`; `graphPeriodSum_eq`: it is
+- `graphPeriodSum Γ = Σ_{Fin b₁(Γ)} ∮ dq/q`; by definition it is
   `vanishingPeriodSum b₁(Γ)`.
-- `graphPeriodSum_bring`: for a totally degenerate stable graph of Bring's genus it is
+- `graphCycleSum_bring (Core; formerly graphPeriodSum_bring)`: for a totally degenerate stable graph of Bring's genus it is
   `vanishingPeriodSum 4`. The `4` is `b₁` of the graph, which equals the tiling genus; it is no
   longer a literal.
 - `bettiMeasure_eq_inv_graphPeriod`: `μ₁ = 1/(π · b₁(surface))` equals `1/‖graphPeriodSum Γ‖`
@@ -137,7 +137,7 @@ degenerate: arithmetic genus `g(Bring)`, all components rational. Its vanishing 
 the `b₁(Γ) = 4` independent cycles of the dual graph `Γ`, and `graphPeriodSum Γ` is the period
 that Φ's `μ₁` inverts.*
 
-Given that hypothesis, `graphPeriodSum_bring` and `phi_equation_iff_arithGenus` give the Φ
+Given that hypothesis, `graphCycleSum_bring (Core; formerly graphPeriodSum_bring)` and `phi_equation_iff_arithGenus` give the Φ
 equation with `g = b₁(Γ)` from the graph. Without it, the Lean results say only what any
 totally degenerate stable model of Bring's genus would contribute. By finding 2, such a model
 can carry the `S₅` symmetry only if it is not trivalent.

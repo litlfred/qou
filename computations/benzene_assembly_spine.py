@@ -44,15 +44,21 @@ import _path_bridge  # noqa: F401  — substrate modules live in substrate/
 import sys
 from pathlib import Path
 
-from scipy.optimize import linprog
+from fractions import Fraction
+from mpmath import mp
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as q0, Q_INV as qi          # noqa: E402
+from _precision import set_compute_dps                # noqa: E402
+set_compute_dps()
+
+from q_parameter import Q_MP as q0, Q_INV_MP as qi    # noqa: E402
 from witness_base import WitnessBuilder               # noqa: E402
+from exact_lp import capacity_box_lp_max              # noqa: E402
 
 TWO_Q = q0 + qi
 N_DIM = 3          # max mutually-orthogonal directions in R^3 (prop:embeddable-knot-operator)
-TOL = 1e-9
+TOL = Fraction(1, 10**9)
+LP_RECORDS: list = []   # exact LP solutions + dual certificates, in call order
 
 # Octet bonding capacity (matches co_bond_order_active_set.bonding_capacity
 # and pyhecke.molecular.valence_Z): valence_e = Z − (largest noble core ≤ Z);
@@ -78,17 +84,24 @@ def orthogonal_bond_order(channel_pairs: int) -> int:
     """
     cap = min(N_DIM, channel_pairs)
     n_candidate = N_DIM + 1
-    b = [1.0 - 1e-6 * i for i in range(n_candidate)]
-    r = linprog([-x for x in b], A_ub=[[1.0] * n_candidate], b_ub=[float(cap)],
-                bounds=[(0.0, 1.0)] * n_candidate, method="highs")
-    if not r.success:
-        raise SystemExit(f"orthogonal-channel LP failed: {r.message}")
-    if any(TOL < v < 1.0 - TOL for v in r.x):
-        raise SystemExit(f"non-vertex LP solution {list(r.x)} — degeneracy unbroken")
-    return sum(1 for v in r.x if v > 0.5)
+    # EXACT (bean qou-ysqm): rational objective, closed-form optimum and a
+    # verified dual certificate (exact_lp.capacity_box_lp_max); no float LP.
+    b = [Fraction(1) - Fraction(i, 10 ** 6) for i in range(n_candidate)]
+    r = capacity_box_lp_max(b, cap)
+    if not (r["certified"] and r["unique_vertex"]):
+        raise SystemExit(f"orthogonal-channel LP certificate failed: {r['certificate']}")
+    LP_RECORDS.append({"channel_pairs": channel_pairs, "cap": cap,
+                       "objective_b": [str(x) for x in b],
+                       "x_star": [str(x) for x in r["x_star"]],
+                       "y0_star": str(r["y0_star"]), "y_star": [str(x) for x in r["y_star"]],
+                       "active_set": r["active_set"],
+                       "primal_obj": str(r["primal_obj"]), "dual_obj": str(r["dual_obj"]),
+                       "duality_gap": str(r["duality_gap"]),
+                       "certificate": r["certificate"], "backend": "exact-rational"})
+    return len(r["active_set"])
 
 
-def aromatic_bond_order(n_ring: int, pi_electrons: int) -> float:
+def aromatic_bond_order(n_ring: int, pi_electrons: int) -> Fraction:
     """C–C bond order in a fully-symmetric (D_n) aromatic ring.
 
     Each ring C–C carries 1 localised σ. The π electrons occupy the
@@ -98,8 +111,8 @@ def aromatic_bond_order(n_ring: int, pi_electrons: int) -> float:
     ⇒ ½·(pi_electrons/n_ring) π per bond. For benzene (n=6, 6 π e⁻):
     1 + ½·(6/6) = 3/2.
     """
-    sigma = 1.0
-    pi_per_bond = (pi_electrons / 2.0) / n_ring
+    sigma = Fraction(1)
+    pi_per_bond = Fraction(pi_electrons, 2 * n_ring)
     return sigma + pi_per_bond
 
 
@@ -107,10 +120,10 @@ def main():
     print("=" * 70)
     print("γγ→BENZENE ASSEMBLY SPINE — predictive-model validation (WS-D)")
     print("=" * 70)
-    print(f"q0 = {q0:.10f}   [2]_q = {TWO_Q:.10f}   N_DIM = {N_DIM}")
+    print(f"q0 = {mp.nstr(q0, 12)}   [2]_q = {mp.nstr(TWO_Q, 12)}   N_DIM = {N_DIM}")
     print()
 
-    w = WitnessBuilder("benzene-assembly-spine", engine="python")
+    w = WitnessBuilder("benzene-assembly-spine", engine="python+mpmath")
     w.set_description(
         "γγ→benzene assembly spine: consumes the light→atom chain "
         "(Breit–Wheeler → qq̄ → Borromean nucleon → ¹²C, sibling-owned) and "
@@ -140,7 +153,7 @@ def main():
     n_ring = 6
     pi_e_benzene = n_ring               # 1 π electron per ring carbon (the leftover after 1 H + 2 σ)
     bo_benzene = aromatic_bond_order(n_ring, pi_e_benzene)
-    obs_benzene = 1.5
+    obs_benzene = Fraction(3, 2)
     # bond equalisation: D₆ symmetry ⇒ every C–C identical ⇒ zero spread.
     per_bond = [bo_benzene] * n_ring
     bond_spread = max(per_bond) - min(per_bond)
@@ -170,8 +183,8 @@ def main():
           f"Δ(bond order) = {bo_benzene - bo_cyclohexane} per C–C (the ½ delocalised π)")
     print()
 
-    w.add_parameter("q", q0)
-    w.add_parameter("TWO_Q", TWO_Q)
+    w.add_parameter("q", mp.nstr(q0, 50))
+    w.add_parameter("TWO_Q", mp.nstr(TWO_Q, 50))
     w.add_parameter("N_DIM", N_DIM)
     w.add_data("spine_chain", [
         "obs:breit-wheeler-observation",
@@ -187,19 +200,30 @@ def main():
                              "predicted_bond_order": bo_acetylene,
                              "observed_bond_order": obs_acetylene})
     w.add_data("benzene", {"n_ring": n_ring, "pi_electrons": pi_e_benzene,
-                           "predicted_bond_order": bo_benzene,
-                           "observed_bond_order": obs_benzene,
-                           "bond_spread_over_ring": bond_spread,
+                           "predicted_bond_order": str(bo_benzene),
+                           "observed_bond_order": str(obs_benzene),
+                           "bond_spread_over_ring": str(bond_spread),
                            "projector_partition": [2, 2, 2]})
     w.add_data("cyclohexane", {"predicted_bond_order": bo_cyclohexane,
                                "observed_bond_order": obs_cyclohexane})
-    w.add_data("aromatic_stabilisation_delta_order", bo_benzene - bo_cyclohexane)
+    w.add_data("aromatic_stabilisation_delta_order", str(bo_benzene - bo_cyclohexane))
+    w.add_data("orthogonal_channel_lps", {
+        "form": "max sum b_i x_i s.t. sum x_i <= cap, 0 <= x_i <= 1; b_i = 1 - i/10^6 (exact tie-break)",
+        "method": "exact_lp.capacity_box_lp_max: closed-form vertex + exact rational dual certificate",
+        "solves": LP_RECORDS,
+    })
+    w.add_assertion(
+        "every orthogonal-channel LP carries an exact rational dual certificate (gap 0)",
+        computed=all(all(r["certificate"].values()) and r["duality_gap"] == "0" for r in LP_RECORDS),
+        expected=True,
+        source="exact_lp.capacity_box_lp_max (Fraction arithmetic)",
+    )
 
     w.add_assertion(
         "spine molecular layer reproduces observed bond orders "
         "(acetylene 3, benzene 3/2, cyclohexane 1)",
-        computed=[bo_acetylene, bo_benzene, bo_cyclohexane],
-        expected=[obs_acetylene, obs_benzene, obs_cyclohexane],
+        computed=[bo_acetylene, str(bo_benzene), bo_cyclohexane],
+        expected=[obs_acetylene, str(obs_benzene), obs_cyclohexane],
         source="orthogonal-channel LP (acetylene/cyclohexane) + D₆-symmetric "
                "assembly projector (benzene); bond order = structural fact",
     )

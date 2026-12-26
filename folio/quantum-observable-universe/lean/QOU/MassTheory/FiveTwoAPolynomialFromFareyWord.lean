@@ -50,13 +50,65 @@ theorem A_at_M_neg_one (L : K) : A L (-1) = (L + 1) ^ 3 := by
 theorem A_complete_point : A (-1 : K) 1 = 0 := by
   rw [A_at_M_one]; ring
 
-/-- The boundary-orientation involution: over a field, for `L, M ≠ 0`,
+/-- The boundary-orientation involution: over any commutative ring, for units `L, M : Kˣ`,
 `L³ M¹⁴ · A(L⁻¹, M⁻¹) = A(L, M)` — the symmetry every knot A-polynomial carries. -/
-theorem A_involution {F : Type*} [Field F] (L M : F) (hL : L ≠ 0) (hM : M ≠ 0) :
-    L ^ 3 * M ^ 14 * A L⁻¹ M⁻¹ = A L M := by
+theorem A_involution (L M : Kˣ) :
+    (L : K) ^ 3 * (M : K) ^ 14 * A (↑L⁻¹) (↑M⁻¹) = A (L : K) (M : K) := by
   unfold A
-  field_simp
-  ring
+  have hL : (L : K) * (↑L⁻¹ : K) = 1 := Units.mul_inv L
+  have hM : (M : K) * (↑M⁻¹ : K) = 1 := Units.mul_inv M
+  have hM14 : (M : K) ^ 14 * (↑M⁻¹ : K) ^ 14 = 1 := by rw [← mul_pow, hM, one_pow]
+  linear_combination
+    (((L : K) ^ 2 * (↑L⁻¹ : K) ^ 2 + (L : K) * (↑L⁻¹ : K) + 1) * (M : K) ^ 14
+      + ((L : K) * (↑L⁻¹ : K) + 1) * (L : K)
+          * (((↑M⁻¹ : K) ^ 10 - (↑M⁻¹ : K) ^ 8 + 2 * (↑M⁻¹ : K) ^ 4 + 2 * (↑M⁻¹ : K) ^ 2 - 1)
+              * (M : K) ^ 14)
+      + (L : K) ^ 2
+          * ((-(↑M⁻¹ : K) ^ 14 + 2 * (↑M⁻¹ : K) ^ 12 + 2 * (↑M⁻¹ : K) ^ 10 - (↑M⁻¹ : K) ^ 6
+              + (↑M⁻¹ : K) ^ 4) * (M : K) ^ 14)) * hL
+    + ((L : K) * (M : K) ^ 4 * ((M : K) ^ 9 * (↑M⁻¹ : K) ^ 9 + (M : K) ^ 8 * (↑M⁻¹ : K) ^ 8
+          + (M : K) ^ 7 * (↑M⁻¹ : K) ^ 7 + (M : K) ^ 6 * (↑M⁻¹ : K) ^ 6
+          + (M : K) ^ 5 * (↑M⁻¹ : K) ^ 5 + (M : K) ^ 4 * (↑M⁻¹ : K) ^ 4
+          + (M : K) ^ 3 * (↑M⁻¹ : K) ^ 3 + (M : K) ^ 2 * (↑M⁻¹ : K) ^ 2
+          + (M : K) * (↑M⁻¹ : K) + 1)
+      - (L : K) * (M : K) ^ 6 * ((M : K) ^ 7 * (↑M⁻¹ : K) ^ 7 + (M : K) ^ 6 * (↑M⁻¹ : K) ^ 6
+          + (M : K) ^ 5 * (↑M⁻¹ : K) ^ 5 + (M : K) ^ 4 * (↑M⁻¹ : K) ^ 4
+          + (M : K) ^ 3 * (↑M⁻¹ : K) ^ 3 + (M : K) ^ 2 * (↑M⁻¹ : K) ^ 2
+          + (M : K) * (↑M⁻¹ : K) + 1)
+      + 2 * (L : K) * (M : K) ^ 10 * ((M : K) ^ 3 * (↑M⁻¹ : K) ^ 3 + (M : K) ^ 2 * (↑M⁻¹ : K) ^ 2
+          + (M : K) * (↑M⁻¹ : K) + 1)
+      + 2 * (L : K) * (M : K) ^ 12 * ((M : K) * (↑M⁻¹ : K) + 1)
+      - (L : K) ^ 2 * ((M : K) ^ 13 * (↑M⁻¹ : K) ^ 13 + (M : K) ^ 12 * (↑M⁻¹ : K) ^ 12
+          + (M : K) ^ 11 * (↑M⁻¹ : K) ^ 11 + (M : K) ^ 10 * (↑M⁻¹ : K) ^ 10
+          + (M : K) ^ 9 * (↑M⁻¹ : K) ^ 9 + (M : K) ^ 8 * (↑M⁻¹ : K) ^ 8
+          + (M : K) ^ 7 * (↑M⁻¹ : K) ^ 7 + (M : K) ^ 6 * (↑M⁻¹ : K) ^ 6
+          + (M : K) ^ 5 * (↑M⁻¹ : K) ^ 5 + (M : K) ^ 4 * (↑M⁻¹ : K) ^ 4
+          + (M : K) ^ 3 * (↑M⁻¹ : K) ^ 3 + (M : K) ^ 2 * (↑M⁻¹ : K) ^ 2
+          + (M : K) * (↑M⁻¹ : K) + 1)
+      + 2 * (L : K) ^ 2 * (M : K) ^ 2 * ((M : K) ^ 11 * (↑M⁻¹ : K) ^ 11
+          + (M : K) ^ 10 * (↑M⁻¹ : K) ^ 10 + (M : K) ^ 9 * (↑M⁻¹ : K) ^ 9
+          + (M : K) ^ 8 * (↑M⁻¹ : K) ^ 8 + (M : K) ^ 7 * (↑M⁻¹ : K) ^ 7
+          + (M : K) ^ 6 * (↑M⁻¹ : K) ^ 6 + (M : K) ^ 5 * (↑M⁻¹ : K) ^ 5
+          + (M : K) ^ 4 * (↑M⁻¹ : K) ^ 4 + (M : K) ^ 3 * (↑M⁻¹ : K) ^ 3
+          + (M : K) ^ 2 * (↑M⁻¹ : K) ^ 2 + (M : K) * (↑M⁻¹ : K) + 1)
+      + 2 * (L : K) ^ 2 * (M : K) ^ 4 * ((M : K) ^ 9 * (↑M⁻¹ : K) ^ 9
+          + (M : K) ^ 8 * (↑M⁻¹ : K) ^ 8 + (M : K) ^ 7 * (↑M⁻¹ : K) ^ 7
+          + (M : K) ^ 6 * (↑M⁻¹ : K) ^ 6 + (M : K) ^ 5 * (↑M⁻¹ : K) ^ 5
+          + (M : K) ^ 4 * (↑M⁻¹ : K) ^ 4 + (M : K) ^ 3 * (↑M⁻¹ : K) ^ 3
+          + (M : K) ^ 2 * (↑M⁻¹ : K) ^ 2 + (M : K) * (↑M⁻¹ : K) + 1)
+      - (L : K) ^ 2 * (M : K) ^ 8 * ((M : K) ^ 5 * (↑M⁻¹ : K) ^ 5 + (M : K) ^ 4 * (↑M⁻¹ : K) ^ 4
+          + (M : K) ^ 3 * (↑M⁻¹ : K) ^ 3 + (M : K) ^ 2 * (↑M⁻¹ : K) ^ 2
+          + (M : K) * (↑M⁻¹ : K) + 1)
+      + (L : K) ^ 2 * (M : K) ^ 10 * ((M : K) ^ 3 * (↑M⁻¹ : K) ^ 3
+          + (M : K) ^ 2 * (↑M⁻¹ : K) ^ 2 + (M : K) * (↑M⁻¹ : K) + 1)
+      + (M : K) ^ 13 * (↑M⁻¹ : K) ^ 13 + (M : K) ^ 12 * (↑M⁻¹ : K) ^ 12
+      + (M : K) ^ 11 * (↑M⁻¹ : K) ^ 11 + (M : K) ^ 10 * (↑M⁻¹ : K) ^ 10
+      + (M : K) ^ 9 * (↑M⁻¹ : K) ^ 9 + (M : K) ^ 8 * (↑M⁻¹ : K) ^ 8
+      + (M : K) ^ 7 * (↑M⁻¹ : K) ^ 7 + (M : K) ^ 6 * (↑M⁻¹ : K) ^ 6
+      + (M : K) ^ 5 * (↑M⁻¹ : K) ^ 5 + (M : K) ^ 4 * (↑M⁻¹ : K) ^ 4
+      + (M : K) ^ 3 * (↑M⁻¹ : K) ^ 3 + (M : K) ^ 2 * (↑M⁻¹ : K) ^ 2
+      + (M : K) * (↑M⁻¹ : K) + 1) * hM
+    + ((L : K) ^ 3 - 1) * hM14
 
 /-! ## The chirality, pinned against a held table (added 2026-09-07, bean `qou-lrvc`)
 
@@ -75,12 +127,16 @@ def A_census (L M : K) : K :=
   1 + L * (M ^ 10 - M ^ 8 + 2 * M ^ 4 + 2 * M ^ 2 - 1)
     + L ^ 2 * (-M ^ 14 + 2 * M ^ 12 + 2 * M ^ 10 - M ^ 6 + M ^ 4) + L ^ 3 * M ^ 14
 
-/-- **The census `5_2` is the derived polynomial under `L ↦ L⁻¹`**: over a field, for `L ≠ 0`,
-`L³ · A(L⁻¹, M) = A_census(L, M)`. -/
-theorem A_census_eq_mirror {F : Type*} [Field F] (L M : F) (hL : L ≠ 0) :
-    L ^ 3 * A L⁻¹ M = A_census L M := by
+/-- **The census `5_2` is the derived polynomial under `L ↦ L⁻¹`**: over any commutative ring,
+for a unit `L : Kˣ`, `L³ · A(L⁻¹, M) = A_census(L, M)`. -/
+theorem A_census_eq_mirror (L : Kˣ) (M : K) :
+    (L : K) ^ 3 * A (↑L⁻¹) M = A_census (L : K) M := by
   unfold A A_census
-  field_simp
+  have hL : (L : K) * (↑L⁻¹ : K) = 1 := Units.mul_inv L
+  linear_combination
+    (((L : K) ^ 2 * (↑L⁻¹ : K) ^ 2 + (L : K) * (↑L⁻¹ : K) + 1)
+      + ((L : K) * (↑L⁻¹ : K) + 1) * (L : K) * (M ^ 10 - M ^ 8 + 2 * M ^ 4 + 2 * M ^ 2 - 1)
+      + (L : K) ^ 2 * (-M ^ 14 + 2 * M ^ 12 + 2 * M ^ 10 - M ^ 6 + M ^ 4)) * hL
 
 /-- And the derived polynomial is **not** the census one as it stands: at `(L, M) = (2, 0)` the
 derived `A` is `8` and the census polynomial is `1`. -/

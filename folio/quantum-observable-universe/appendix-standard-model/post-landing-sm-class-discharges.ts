@@ -13,9 +13,10 @@ export default theorem({
     "def:quantum-observable-universe",
     "def:aether-parameter",
     "def:hecke-normal-form",
-    "conj:borromean-diquark-quadrupole-split",
+    "ident:borromean-diquark-quadrupole-split",
   ],
   cites: [
+    "wenzl1988",
     "koide1983prd",
     "wigner1937",
     "kashiwara1990",
@@ -23,8 +24,6 @@ export default theorem({
     "bigelow2001",
     "deligne1990",
     "jones1987",
-    "rozansky1995",
-    "kashaev1997",
   ],
   tags: [
     "appendix",

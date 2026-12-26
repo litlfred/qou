@@ -68,6 +68,10 @@ from coulomb_shape_factor_qbessel_probe import (  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 WORK_DPS = 85
 SER_DPS = 60
@@ -1560,18 +1564,7 @@ def main() -> int:
     }
 
     # 5. Evaluate the 10 representative benchmarks (`2H .. 238U`) with unit-free ratios
-    benchmark_specs = [
-        ("2H", 1, 1),
-        ("3H", 1, 2),
-        ("4He", 2, 2),
-        ("12C", 6, 6),
-        ("16O", 8, 8),
-        ("40Ca", 20, 20),
-        ("56Fe", 26, 30),
-        ("120Sn", 50, 70),
-        ("208Pb", 82, 126),
-        ("238U", 92, 146),
-    ]
+    benchmark_specs = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "4He", "12C", "16O", "40Ca", "56Fe", "120Sn", "208Pb", "238U")]
     b2_exp_ref = mp.mpf(str(ame_by_zn[(1, 1)]["binding_energy_total_keV"])) / thousand
     b2_3d_ref = eval_nuclide_3d(
         comp_by_a[2],

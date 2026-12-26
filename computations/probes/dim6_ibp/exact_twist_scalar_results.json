@@ -1,0 +1,19 @@
+{
+ "bean": "qou-wlkl",
+ "claim": "Delta_n^2 acts on lambda by q^(2 c(lambda))",
+ "checks": [
+  {
+   "n": 2,
+   "charpoly_matches_prod_(x - q^(2c))^(dim^2)": true
+  },
+  {
+   "n": 3,
+   "charpoly_matches_prod_(x - q^(2c))^(dim^2)": true
+  },
+  {
+   "n": 4,
+   "charpoly_matches_prod_(x - q^(2c))^(dim^2)": true
+  }
+ ],
+ "pass": true
+}

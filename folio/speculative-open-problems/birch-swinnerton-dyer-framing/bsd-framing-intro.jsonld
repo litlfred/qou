@@ -12,10 +12,26 @@
   ],
   "label": "sec:bsd-framing-intro",
   "kind": "prose",
+  "uses": [
+    "papers/speculative-open-problems/blocks/conj-adelic-critical-line-persistence",
+    "papers/speculative-open-problems/blocks/rem-rh-cech-patching",
+    "papers/quantum-observable-universe/blocks/def-categorical-mordell-weil",
+    "papers/quantum-observable-universe/blocks/prop-bring-frobenius-traces",
+    "papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve"
+  ],
   "cites": [
     "references/tate1974",
     "references/leitner2026"
   ],
+  "tags": [
+    "birch-swinnerton-dyer",
+    "elliptic-curve",
+    "brings-surface",
+    "rung-2b"
+  ],
   "text": "bsd-framing-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

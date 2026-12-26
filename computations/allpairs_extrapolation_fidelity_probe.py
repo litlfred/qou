@@ -64,17 +64,16 @@ from pathlib import Path as _Path
 
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 
 from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
+_WORK_DPS = 50
 
-NUCLEI = [("D", 1, 1), ("T", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-          ("6Li", 3, 3), ("7Li", 3, 4), ("7Be", 4, 3), ("12C", 6, 6),
-          ("16O", 8, 8)]
+NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He", "6Li", "7Li", "7Be", "12C", "16O")]
 
 
 def constants():
@@ -105,6 +104,11 @@ def fmt(x, n=8):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0, h, d, E0, f, eps = constants()
     print("allpairs_extrapolation_fidelity_probe")
     print("=" * 78)

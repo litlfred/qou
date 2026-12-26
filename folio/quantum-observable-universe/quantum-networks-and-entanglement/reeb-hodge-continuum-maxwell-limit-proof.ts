@@ -4,7 +4,7 @@ export default proof({
   label: "prf:reeb-hodge-continuum-maxwell-limit",
   of: "thm:reeb-hodge-continuum-maxwell-limit",
   title: "Proof of the discrete exterior Maxwell and Reeb--Hodge continuum limit theorem",
-  uses: ["thm:reeb-hodge-continuum-maxwell-limit", "thm:qem-cartan-line-projection"],
+  uses: ["thm:reeb-hodge-continuum-maxwell-limit"],
   lean: { ref: "qou:MathlibExt.Electrical.reeb_hodge_anisotropy_and_continuum_wave_error" },
   authorNotes: [
     {

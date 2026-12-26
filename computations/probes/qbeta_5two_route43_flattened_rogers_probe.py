@@ -54,11 +54,21 @@ exists; it does not run that machinery. Specifically:
 **The 5_2 sum rule remains verified to 80 dps, unproved.**
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 from itertools import product
 
-from mpmath import fabs, im, log, mp, mpf, nint, nstr, pi, polylog, polyroots, re
+from mpmath import fabs, im, log, mp, mpf, nint, nstr, pi, polylog, re
+
+_qou_sys.path.insert(0, str(_qou_pl.Path(__file__).resolve().parent.parent))
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 EPS = [1, -1, 0]        # the cubic's branch data, measured in G1
 BRANCH_V = [-1, 1, 1]   # the corpus's V_j branch integers (real root carries +1)
@@ -78,7 +88,7 @@ def saddle_V(y, b):
 
 
 def roots():
-    rs = polyroots([1, -2, 3, -1], maxsteps=800, extraprec=3000)
+    rs = all_roots_mp([1, -2, 3, -1])
     up = [r for r in rs if im(r) > mpf(10) ** -45][0]
     dn = [r for r in rs if im(r) < -(mpf(10) ** -45)][0]
     real = [r for r in rs if fabs(im(r)) < mpf(10) ** -45][0].real
@@ -215,7 +225,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:72]}")
     print(f"\nwitness -> {dest}")

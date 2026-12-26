@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Core.CategoricalFoundations
+import MathlibExt.VacuumAlgebra
 import QOU.Core.FreeFinRigid
 import Mathlib.CategoryTheory.Monoidal.Linear
 import Mathlib.Tactic.Abel
@@ -63,11 +64,16 @@ open _root_.MathlibExt
 
 open QOU.FreeFin
 
-/-- Weight lattice `ℤ × ℤ` with signature `(1, 1)` Lorentzian Cartan pairing. -/
-abbrev Wt : Type := ℤ × ℤ
+/-- Weight lattice `(ℤ × ℤ) × (ℤ × ℤ)`: the signature `(1, 1)` Lorentzian Cartan plane, in which `V` and `A`
+live, and an orthogonal colour plane carrying the `A₂` Cartan form, in which the colour fundamental `W`
+lives (`QOU.FlavouredWitness`). -/
+abbrev Wt : Type := (ℤ × ℤ) × (ℤ × ℤ)
 
-/-- Lorentzian bi-additive pairing `B((a₁, a₂), (b₁, b₂)) = a₁ b₁ - a₂ b₂`. -/
-def lorentzForm (a b : Wt) : ℤ := a.1 * b.1 - a.2 * b.2
+/-- Bi-additive pairing: Lorentzian `a₁ b₁ - a₂ b₂` on the first plane plus the `A₂` Cartan form
+`2a₃b₃ - a₃b₄ - a₄b₃ + 2a₄b₄` on the colour plane. -/
+def lorentzForm (a b : Wt) : ℤ :=
+  a.1.1 * b.1.1 - a.1.2 * b.1.2 +
+    (2 * a.2.1 * b.2.1 - a.2.1 * b.2.2 - a.2.2 * b.2.1 + 2 * a.2.2 * b.2.2)
 
 /-- Associated quadratic twist exponent `Q(a) = B(a, a) = a₁² - a₂²`. -/
 def quadForm (a : Wt) : ℤ := lorentzForm a a
@@ -1534,7 +1540,7 @@ def mkHomUnitTo (u : Rˣ) (Y : CartanCat R u) (L : R →ₗ[R] Y.V.obj)
 abbrev F4 (R : Type w) := Fin 4 → R
 
 /-- Null-cone weights for `(E_{00}, E_{01}, E_{10}, E_{11})` from `U = R_{(1,1)} ⊕ R_{(-1,-1)}`. -/
-def wtA : Fin 4 → Wt := ![(0, 0), (2, 2), (-2, -2), (0, 0)]
+def wtA : Fin 4 → Wt := ![((0, 0), (0, 0)), ((2, 2), (0, 0)), ((-2, -2), (0, 0)), ((0, 0), (0, 0))]
 
 /-- All pairwise Lorentzian pairings among `wtA` vanish (`B(±(2,2), ±(2,2)) = 0`). -/
 lemma lorentzForm_wtA_zero (i j : Fin 4) : lorentzForm (wtA i) (wtA j) = 0 := by
@@ -2202,7 +2208,7 @@ noncomputable def kernelForkM2_isLimit (u : Rˣ) : Limits.IsLimit (kernelForkM2 
 /-! ### Reduced Root-Space Adjoint `Ad(A) = R E_{01} ⊕ R E_{10}` & Observability -/
 
 /-- Root-space weights `[(2, 2), (-2, -2)]` of `Ad(A)`. -/
-def wtAd : Fin 2 → Wt := ![(2, 2), (-2, -2)]
+def wtAd : Fin 2 → Wt := ![((2, 2), (0, 0)), ((-2, -2), (0, 0))]
 
 /-- Reduced adjoint object `Ad(A)` in `CartanCat R u`. -/
 abbrev adObj (u : Rˣ) : CartanCat R u := mkBasisObj (R := R) u wtAd
@@ -2264,7 +2270,7 @@ lemma unit_to_adObj_subsingleton (u : Rˣ) :
 /-! ### Spin-`1/2` Fundamental Doublet `Vf = R_{(1,0)} ⊕ R_{(-1,0)}` & `q`-Volume Constraint -/
 
 /-- Spin-`1/2` Cartan weights `[(1, 0), (-1, 0)]`. -/
-def wtV : Fin 2 → Wt := ![(1, 0), (-1, 0)]
+def wtV : Fin 2 → Wt := ![((1, 0), (0, 0)), ((-1, 0), (0, 0))]
 
 /-- Fundamental rank-2 object `Vf` in `CartanCat R u`. -/
 abbrev objVf (u : Rˣ) : CartanCat R u := mkBasisObj (R := R) u wtV
@@ -2343,6 +2349,83 @@ lemma detVC_antisym (u : Rˣ) :
   refine forall_fin2 ?_ ?_ <;> refine forall_fin2 ?_ ?_ <;>
     simp [wtV, lorentzForm, eb]
 
+/-! ### The coform and the vacuum algebra (condition 3(b)) -/
+
+/-- The coform `η = e₁ ⊗ e₀ − e₀ ⊗ e₁ : R → V ⊗ V`, adjoint to `detVL`. -/
+noncomputable def coformVL : R →ₗ[R] (Fin 2 → R) ⊗[R] (Fin 2 → R) :=
+  LinearMap.toSpanSingleton R _ (eb 1 ⊗ₜ[R] eb 0 - eb 0 ⊗ₜ[R] eb 1)
+
+@[simp] lemma coformVL_apply (r : R) :
+    coformVL r = r • ((eb 1 : Fin 2 → R) ⊗ₜ[R] eb 0 - eb 0 ⊗ₜ[R] eb 1) := rfl
+
+set_option synthInstance.maxHeartbeats 200000 in
+lemma coform_snake_left_V :
+    (TensorProduct.rid R (Fin 2 → R)).toLinearMap ∘ₗ (detVL (R := R)).lTensor (Fin 2 → R) ∘ₗ
+      (TensorProduct.assoc R (Fin 2 → R) (Fin 2 → R) (Fin 2 → R)).toLinearMap ∘ₗ
+      coformVL.rTensor (Fin 2 → R) ∘ₗ
+      (TensorProduct.lid R (Fin 2 → R)).symm.toLinearMap = LinearMap.id := by
+  apply LinearMap.ext; intro x
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul, coformVL_apply, TensorProduct.smul_tmul',
+    TensorProduct.sub_tmul, map_sub, map_smul, TensorProduct.assoc_tmul, LinearMap.lTensor_tmul,
+    TensorProduct.rid_tmul, detVL_tmul, LinearMap.id_apply, one_smul]
+  ext i; fin_cases i <;> simp [eb]
+
+set_option synthInstance.maxHeartbeats 200000 in
+lemma coform_snake_right_V :
+    (TensorProduct.lid R (Fin 2 → R)).toLinearMap ∘ₗ (detVL (R := R)).rTensor (Fin 2 → R) ∘ₗ
+      (TensorProduct.assoc R (Fin 2 → R) (Fin 2 → R) (Fin 2 → R)).symm.toLinearMap ∘ₗ
+      coformVL.lTensor (Fin 2 → R) ∘ₗ
+      (TensorProduct.rid R (Fin 2 → R)).symm.toLinearMap = LinearMap.id := by
+  apply LinearMap.ext; intro x
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    TensorProduct.rid_symm_apply, LinearMap.lTensor_tmul, coformVL_apply, TensorProduct.tmul_smul,
+    TensorProduct.tmul_sub, map_sub, map_smul, TensorProduct.assoc_symm_tmul,
+    LinearMap.rTensor_tmul, TensorProduct.lid_tmul, detVL_tmul, LinearMap.id_apply, one_smul]
+  ext i; fin_cases i <;> simp [eb]
+
+/-- The coform as a morphism `𝟙 ⟶ V ⊗ V`; it has weight `(−1,0) + (1,0) = 0`. -/
+noncomputable def coformVC (u : Rˣ) : 𝟙_ (CartanCat R u) ⟶ (objVf u ⊗ objVf u) :=
+  mkHomUnitTo u (objVf u ⊗ objVf u) coformVL (by
+    change (((mkBasisObj (R := R) u wtV ⊗ mkBasisObj u wtV).wtProj 0).hom) (coformVL (1 : R)) =
+      coformVL (1 : R)
+    rw [coformVL_apply, one_smul, LinearMap.map_sub, tensorProj_eb_tmul, tensorProj_eb_tmul]
+    simp [wtV])
+
+lemma coformVC_snake_left (u : Rˣ) :
+    (λ_ (objVf (R := R) u)).inv ≫ coformVC u ▷ objVf u ≫ (α_ _ _ _).hom ≫
+      objVf u ◁ (detVC u ≫ (Iso.refl (𝟙_ (CartanCat R u))).hom) ≫ (ρ_ (objVf (R := R) u)).hom
+      = 𝟙 (objVf u) := by
+  simp only [Iso.refl_hom, Category.comp_id]
+  apply CartanCat.Hom.ext
+  simp only [CartanCat.comp_hom, CartanCat.whiskerLeft_hom, CartanCat.whiskerRight_hom,
+    CartanCat.associator_hom_hom, CartanCat.leftUnitor_inv_hom, CartanCat.rightUnitor_hom_hom,
+    CartanCat.id_hom, coformVC, detVC, mkHomTensorTo, mkHomUnitTo,
+    assoc_hom_eq, leftUnitor_inv_eq, rightUnitor_hom_eq, FreeFin.id_eq, fh_comp, fh_whiskerLeft,
+    fh_whiskerRight]
+  exact fh_inj coform_snake_left_V
+
+lemma coformVC_snake_right (u : Rˣ) :
+    (ρ_ (objVf (R := R) u)).inv ≫ objVf u ◁ coformVC u ≫ (α_ _ _ _).inv ≫
+      (detVC u ≫ (Iso.refl (𝟙_ (CartanCat R u))).hom) ▷ objVf u ≫ (λ_ (objVf (R := R) u)).hom
+      = 𝟙 (objVf u) := by
+  simp only [Iso.refl_hom, Category.comp_id]
+  apply CartanCat.Hom.ext
+  simp only [CartanCat.comp_hom, CartanCat.whiskerLeft_hom, CartanCat.whiskerRight_hom,
+    CartanCat.associator_inv_hom, CartanCat.leftUnitor_hom_hom, CartanCat.rightUnitor_inv_hom,
+    CartanCat.id_hom, coformVC, detVC, mkHomTensorTo, mkHomUnitTo,
+    assoc_inv_eq, leftUnitor_hom_eq, rightUnitor_inv_eq, FreeFin.id_eq, fh_comp, fh_whiskerLeft,
+    fh_whiskerRight]
+  exact fh_inj coform_snake_right_V
+
+/-- The transcribed coform is the determinant coform of `R²`. -/
+lemma transcribedCoformC_eq (u : Rˣ) :
+    MathlibExt.VacuumAlgebra.transcribedCoform (CartanCat.fibreFunctorC R u) (coformVC (R := R) u) =
+      MathlibExt.VacuumAlgebra.detCoform R := by
+  change coformVL (R := R) (1 : R) = _
+  rw [coformVL_apply, one_smul]
+  rfl
+
 /-! ### Assembling `qFaithfulQOU` & Proving Strict Non-Symmetry and `V`–`Ad(A)` Monodromy -/
 
 /-- **The `q`-Faithful Non-Symmetric Quantum Observable Universe Witness (`0 sorry`):**
@@ -2351,7 +2434,7 @@ With finite Wedderburn semisimplicity factored into `SemisimpleBlockData` (`qou-
 (kept at the 4-hypothesis signature below for exact compatibility with `exists_instance`, while
 `qFaithfulSemisimpleBlockData` discharges `SemisimpleBlockData` from `IsUnit (q - qinv)` and
 `IsUnit (6 : R)`). -/
-noncomputable def qFaithfulQOU (R : Type w) [CommRing R] (q qinv : R)
+noncomputable def qFaithfulQOU (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (_hcasimir : IsUnit (q - qinv))
     (_hsix : IsUnit (6 : R))
@@ -2381,12 +2464,20 @@ noncomputable def qFaithfulQOU (R : Type w) [CommRing R] (q qinv : R)
     twistScalarInv := qinv
     twistScalar_mul_inv := hq
     twist_fundamental := twist_objVf u
-    exteriorSquare_antisym := detVC_antisym u }
+    exteriorSquare_antisym := detVC_antisym u
+    coform := coformVC u
+    coform_snake_left := coformVC_snake_left u
+    coform_snake_right := coformVC_snake_right u
+    vacuumNoetherian := by
+      change MathlibExt.VacuumAlgebra.IsNoetherianAlg (MathlibExt.VacuumAlgebra.Vac R
+        (MathlibExt.VacuumAlgebra.transcribedCoform (CartanCat.fibreFunctorC R u) (coformVC (R := R) u)))
+      rw [transcribedCoformC_eq]
+      exact MathlibExt.VacuumAlgebra.isNoetherianAlg_det R }
 
 /-- **Companion `SemisimpleBlockData` on `qFaithfulQOU` (`qou-ig2d`, `0 sorry`):**
 Discharges the single simple matrix block `A = End(U) ≅ M₂(R)` with Frobenius weight `4`
 (invertible from `IsUnit (6 : R)`) and quantum dimension `q - qinv` (`hcasimir`). -/
-noncomputable def qFaithfulSemisimpleBlockData (R : Type w) [CommRing R] (q qinv : R)
+noncomputable def qFaithfulSemisimpleBlockData (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (hcasimir : IsUnit (q - qinv))
     (hsix : IsUnit (6 : R))
@@ -2414,7 +2505,7 @@ noncomputable def qFaithfulSemisimpleBlockData (R : Type w) [CommRing R] (q qinv
 /-- **Main Existence Theorem (`nonempty_qFaithfulQOU`, `0 sorry`):**
 Inhabits `QOU.QuantumObservableUniverse.{w + 1, w, w} R` under the ring-genericity hypotheses of
 `prop:quantum-observable-universe-exists`. -/
-theorem nonempty_qFaithfulQOU (R : Type w) [CommRing R] (q qinv : R)
+theorem nonempty_qFaithfulQOU (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (hcasimir : IsUnit (q - qinv))
     (hsix : IsUnit (6 : R))
@@ -2494,6 +2585,60 @@ theorem fundamental_adjoint_monodromy_nontrivial {R : Type w} [CommRing R] (u : 
   rw [smul_eq_mul, hpow] at heval
   exact hq4 heval
 
+
+/-- The crossing of the fundamental object, as a linear map on `R² ⊗ R²`. -/
+noncomputable def crossVf (u : Rˣ) :
+    (Fin 2 → R) ⊗[R] (Fin 2 → R) →ₗ[R] (Fin 2 → R) ⊗[R] (Fin 2 → R) :=
+  (β_ (objVf (R := R) u) (objVf u)).hom.hom.hom
+
+theorem crossVf_eb (u : Rˣ) (i j : Fin 2) :
+    crossVf u (eb i ⊗ₜ[R] eb j) =
+      ((u ^ lorentzForm (wtV i) (wtV j) : Rˣ) : R) • (eb j ⊗ₜ[R] eb i) :=
+  braidRaw_eb_tmul u wtV wtV i j
+
+/-- The coordinate `x_i y_j` of `x ⊗ y`. -/
+noncomputable def coordVf (i j : Fin 2) : (Fin 2 → R) ⊗[R] (Fin 2 → R) →ₗ[R] R :=
+  LinearMap.mul' R R ∘ₗ TensorProduct.map (LinearMap.proj i) (LinearMap.proj j)
+
+@[simp] theorem coordVf_tmul (i j : Fin 2) (x y : Fin 2 → R) :
+    coordVf i j (x ⊗ₜ[R] y) = x i * y j := rfl
+
+/-- **The crossing of the fundamental object satisfies no quadratic relation** when `q⁴ ≠ 1`:
+it has the three eigenvalues `q, q⁻¹, -q⁻¹`. -/
+theorem braiding_objVf_sq_ne (u : Rˣ) (h4 : (u : R) ^ 4 ≠ 1) (a b : R) :
+    (β_ (objVf (R := R) u) (objVf u)).hom ≫ (β_ (objVf u) (objVf u)).hom ≠
+      a • (β_ (objVf u) (objVf u)).hom + b • 𝟙 (objVf u ⊗ objVf u) := by
+  intro h
+  have hL : ∀ t, crossVf u (crossVf u t) = a • crossVf u t + b • t := fun t =>
+    congrArg (fun φ : (objVf (R := R) u ⊗ objVf u) ⟶ (objVf u ⊗ objVf u) => φ.hom.hom t) h
+  have w00 : lorentzForm (wtV 0) (wtV 0) = 1 := rfl
+  have w01 : lorentzForm (wtV 0) (wtV 1) = -1 := rfl
+  have w10 : lorentzForm (wtV 1) (wtV 0) = -1 := rfl
+  have e00 := congrArg (coordVf 0 0) (hL (eb 0 ⊗ₜ[R] eb 0))
+  have e01 := congrArg (coordVf 0 1) (hL (eb 0 ⊗ₜ[R] eb 1))
+  have e10 := congrArg (coordVf 1 0) (hL (eb 0 ⊗ₜ[R] eb 1))
+  simp only [crossVf_eb, map_smul, map_add, w00, w01, w10, zpow_one, zpow_neg, coordVf_tmul,
+    smul_eq_mul] at e00 e01 e10
+  simp [eb] at e00 e01 e10
+  have hu : (u : R) * ↑u⁻¹ = 1 := u.mul_inv
+  apply h4
+  have ha : a = 0 := by linear_combination -(u : R) * e10 - a * hu
+  have hb : (u : R) * u = ↑u⁻¹ * ↑u⁻¹ := by
+    rw [e00, ha, e01]; ring
+  calc (u : R) ^ 4 = (u * u) * (u * u) := by ring
+    _ = (↑u⁻¹ * ↑u⁻¹) * (u * u) := by rw [← hb]
+    _ = (u * ↑u⁻¹) * (u * ↑u⁻¹) := by ring
+    _ = 1 := by rw [hu, one_mul]
+
+/-- The braiding of the object `A` is an involution. -/
+theorem braiding_objA_involutive (u : Rˣ) :
+    (β_ (objA (R := R) u) (objA u)).hom ≫ (β_ (objA u) (objA u)).hom = 𝟙 (objA u ⊗ objA u) := by
+  apply CartanCat.Hom.ext
+  rw [CartanCat.comp_hom, CartanCat.braiding_hom_hom, braidRaw_objA_eq_comm]
+  apply ModuleCat.hom_ext
+  refine LinearMap.ext fun t => ?_
+  exact (TensorProduct.comm R (F4 R) (F4 R)).symm_apply_apply t
+
 end ConcreteWitness
 
 end QOU.QFaithfulWitness
@@ -2503,7 +2648,7 @@ namespace QOU.Core
 /-- Compiled library entry point for `qou:QOU.Core.QuantumObservableUniverse.exists_instance`
 (`quantum-observable-universe-exists.ts`). -/
 theorem QuantumObservableUniverse.exists_instance
-    (R : Type w) [CommRing R] (q qinv : R)
+    (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
     (hq : q * qinv = 1)
     (hcasimir : IsUnit (q - qinv))
     (hsix : IsUnit (6 : R))
@@ -2512,3 +2657,229 @@ theorem QuantumObservableUniverse.exists_instance
   QOU.QFaithfulWitness.nonempty_qFaithfulQOU R q qinv hq hcasimir hsix hgeneric
 
 end QOU.Core
+
+/-! ## The colour fundamental `W` on the `A₂` colour plane
+
+Used by `QOU.FlavouredWitness.flavouredQOU` (`QOU/Core/FlavouredObservableUniverseWitness.lean`).
+`W` has weights `(1, 0)`, `(0, 1)`, `(-1, -1)` on the colour plane; `π₃ : (W ⊗ W) ⊗ W → 𝟙` is the
+cross product `W ⊗ W → W*` followed by evaluation; `θ_W = q²`; each crossing acts on `π₃` by
+`-q⁻¹`; `Hom(𝟙, W ⊗ W) = 0`. -/
+
+namespace QOU.FlavouredWitness
+
+open CategoryTheory MonoidalCategory
+open QOU.QFaithfulWitness QOU.QFaithfulWitness.CartanCat QOU.FreeFin
+open scoped TensorProduct
+
+section Colour
+
+variable {R : Type w} [CommRing R]
+
+/-- Colour weights `(1, 0)`, `(0, 1)`, `(-1, -1)` on the colour plane. -/
+def wtW : Fin 3 → Wt := ![((0, 0), (1, 0)), ((0, 0), (0, 1)), ((0, 0), (-1, -1))]
+
+/-- Weights of the dual triple. -/
+def wtWs : Fin 3 → Wt := fun i => -wtW i
+
+/-- The colour fundamental `W`. -/
+abbrev objW (u : Rˣ) : CartanCat R u := mkBasisObj (R := R) u wtW
+
+/-- Its dual `W*`. -/
+abbrev objWs (u : Rˣ) : CartanCat R u := mkBasisObj (R := R) u wtWs
+
+lemma forall_fin3 {P : Fin 3 → Prop} (h0 : P 0) (h1 : P 1) (h2 : P 2) : ∀ i : Fin 3, P i := by
+  intro i; fin_cases i <;> assumption
+
+/-- The cross product `x × y`. -/
+noncomputable def crossL : (Fin 3 → R) ⊗[R] (Fin 3 → R) →ₗ[R] (Fin 3 → R) :=
+  TensorProduct.lift
+    { toFun := fun x =>
+        { toFun := fun y => ![x 1 * y 2 - x 2 * y 1, x 2 * y 0 - x 0 * y 2, x 0 * y 1 - x 1 * y 0]
+          map_add' := fun y y' => by ext i; fin_cases i <;> simp <;> ring
+          map_smul' := fun r y => by ext i; fin_cases i <;> simp <;> ring }
+      map_add' := fun x x' => by ext y i; fin_cases i <;> simp <;> ring
+      map_smul' := fun r x => by ext y i; fin_cases i <;> simp <;> ring }
+
+@[simp] lemma crossL_tmul (x y : Fin 3 → R) :
+    crossL (x ⊗ₜ[R] y) = ![x 1 * y 2 - x 2 * y 1, x 2 * y 0 - x 0 * y 2, x 0 * y 1 - x 1 * y 0] :=
+  rfl
+
+/-- The evaluation pairing `ξ ⊗ x ↦ Σ ξᵢ xᵢ`. -/
+noncomputable def evL : (Fin 3 → R) ⊗[R] (Fin 3 → R) →ₗ[R] R :=
+  TensorProduct.lift
+    { toFun := fun x =>
+        { toFun := fun y => x 0 * y 0 + x 1 * y 1 + x 2 * y 2
+          map_add' := fun y y' => by simp; ring
+          map_smul' := fun r y => by simp; ring }
+      map_add' := fun x x' => by ext y; simp; ring
+      map_smul' := fun r x => by ext y; simp; ring }
+
+@[simp] lemma evL_tmul (x y : Fin 3 → R) :
+    evL (x ⊗ₜ[R] y) = x 0 * y 0 + x 1 * y 1 + x 2 * y 2 := rfl
+
+lemma basisProjL_apply {ι : Type} [DecidableEq ι] (wt : ι → Wt) (g : Wt) (f : ι → R) (i : ι) :
+    basisProjL (R := R) wt g f i = if wt i = g then f i else 0 := rfl
+
+/-- The cross product as a morphism `W ⊗ W ⟶ W*`. -/
+noncomputable def crossC (u : Rˣ) : (objW (R := R) u ⊗ objW u) ⟶ objWs u :=
+  mkHomTensorTo u wtW wtW (objWs u) crossL (by
+    intro i j
+    change basisProjL wtWs (wtW i + wtW j) (crossL (eb i ⊗ₜ[R] eb j)) = crossL (eb i ⊗ₜ[R] eb j)
+    ext k
+    rw [basisProjL_apply]
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [wtW, wtWs, eb])
+
+/-- The evaluation as a morphism `W* ⊗ W ⟶ 𝟙`. -/
+noncomputable def evC (u : Rˣ) : (objWs (R := R) u ⊗ objW u) ⟶ 𝟙_ (CartanCat R u) :=
+  mkHomTensorTo u wtWs wtW (𝟙_ (CartanCat R u)) evL (by
+    intro i j
+    fin_cases i <;> fin_cases j <;>
+      simp [wtW, wtWs, eb, CartanCat.tensorUnit_wtProj] <;> erw [evL_tmul] <;> simp)
+
+lemma eq_of_eb_tmul3 {M : Type*} [AddCommMonoid M] [Module R M]
+    (L₁ L₂ : (((Fin 3 → R) ⊗[R] (Fin 3 → R)) ⊗[R] (Fin 3 → R)) →ₗ[R] M)
+    (h : ∀ i j k : Fin 3,
+      L₁ ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) = L₂ ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k)) :
+    L₁ = L₂ := by
+  apply TensorProduct.ext_threefold; intro x y z
+  rw [pi_eq_sum_eb x, pi_eq_sum_eb y, pi_eq_sum_eb z]
+  simp only [TensorProduct.sum_tmul, TensorProduct.tmul_sum, map_sum, ← TensorProduct.smul_tmul',
+    TensorProduct.tmul_smul, map_smul, h]
+
+/-- `π₃ : (W ⊗ W) ⊗ W ⟶ 𝟙`, the cross product followed by evaluation. -/
+noncomputable def piC (u : Rˣ) : ((objW (R := R) u ⊗ objW u) ⊗ objW u) ⟶ 𝟙_ (CartanCat R u) :=
+  crossC u ▷ objW u ≫ evC u
+
+lemma piC_hom (u : Rˣ) :
+    (piC (R := R) u).hom = fh (X := ((objW (R := R) u ⊗ objW u) ⊗ objW u).V)
+      (Y := (𝟙_ (CartanCat R u)).V) (evL ∘ₗ crossL.rTensor (Fin 3 → R)) := by
+  simp only [piC, CartanCat.comp_hom, CartanCat.whiskerRight_hom, crossC, evC, mkHomTensorTo]
+  rw [fh_whiskerRight, fh_comp]
+
+lemma piC_apply (u : Rˣ) (x y z : Fin 3 → R) :
+    (piC (R := R) u).hom.hom ((x ⊗ₜ[R] y) ⊗ₜ[R] z) = evL (crossL (x ⊗ₜ[R] y) ⊗ₜ[R] z) := by
+  rw [piC_hom]; rfl
+
+lemma piC_epi (u : Rˣ) : Epi (piC (R := R) u) where
+  left_cancellation {Z} g h hgh := by
+    apply CartanCat.Hom.ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro r
+    have hr : (piC (R := R) u).hom.hom
+        (((((show R from r) • eb 0 : Fin 3 → R)) ⊗ₜ[R] eb 1) ⊗ₜ[R] eb 2) = r := by
+      rw [piC_apply]; simp [eb]
+    rw [← hr]
+    exact congrArg (fun φ : ((objW u ⊗ objW u) ⊗ objW u) ⟶ Z => φ.hom.hom _) hgh
+
+/-- `θ_W = q² • 𝟙_W`: every colour weight has self-pairing `2`. -/
+lemma twist_objW (u : Rˣ) :
+    MathlibExt.BalancedCategory.twist (objW (R := R) u) =
+      (((u ^ (2 : ℤ) : Rˣ) : R)) • 𝟙 (objW u) := by
+  have hi : ∀ i : Fin 3,
+      (MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wtW)).hom.hom (eb i) =
+        (((u ^ (2 : ℤ) : Rˣ) : R)) • eb i := by
+    refine forall_fin3 ?_ ?_ ?_ <;> (rw [twist_eb]; rfl)
+  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply LinearMap.ext; intro x
+  rw [pi_eq_sum_eb x]
+  simp only [map_sum, map_smul, CartanCat.smul_hom, CartanCat.id_hom, ff_hom_smul,
+    ff_hom_id, LinearMap.smul_apply, LinearMap.id_apply]
+  apply Finset.sum_congr rfl; intro i _
+  congr 1
+  exact hi i
+
+lemma braid_whiskerRight_apply (u : Rˣ) (i j k : Fin 3) :
+    ((β_ (objW (R := R) u) (objW u)).hom ▷ objW u).hom.hom ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) =
+      (((u ^ lorentzForm (wtW i) (wtW j) : Rˣ) : R)) • ((eb j ⊗ₜ[R] eb i) ⊗ₜ[R] eb k) := by
+  rw [CartanCat.whiskerRight_hom, CartanCat.braiding_hom_hom]
+  change ((braidRaw u (objW u) (objW u)).hom.rTensor (Fin 3 → R)) ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) = _
+  rw [LinearMap.rTensor_tmul, braidRaw_eb_tmul]
+  exact (TensorProduct.smul_tmul' _ _ _).symm
+
+/-- The determinant of three colour basis vectors. -/
+noncomputable def eps (i j k : Fin 3) : R := evL (crossL ((eb i : Fin 3 → R) ⊗ₜ[R] eb j) ⊗ₜ[R] eb k)
+
+lemma eps_swap (i j k : Fin 3) : eps (R := R) j i k = -eps i j k := by
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [eps, eb]
+
+lemma eps_rot (i j k : Fin 3) : eps (R := R) i j k = eps j k i := by
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [eps, eb]
+
+lemma eps_diag (i k : Fin 3) : eps (R := R) i i k = 0 := by
+  fin_cases i <;> fin_cases k <;> simp [eps, eb]
+
+lemma lf_wtW (i j : Fin 3) : lorentzForm (wtW i) (wtW j) = if i = j then 2 else -1 := by
+  fin_cases i <;> fin_cases j <;> rfl
+
+lemma piC_eb (u : Rˣ) (i j k : Fin 3) :
+    (piC (R := R) u).hom.hom ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) = (eps i j k : R) := piC_apply u _ _ _
+
+/-- The crossing scalar `c = -q⁻¹` on `Λ³W`, first crossing. -/
+lemma piC_antisym₁ (u : Rˣ) :
+    (β_ (objW (R := R) u) (objW u)).hom ▷ objW u ≫ piC u = (-(↑u⁻¹ : R)) • piC u := by
+  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply eq_of_eb_tmul3; intro i j k
+  simp only [CartanCat.comp_hom, CartanCat.smul_hom, ff_hom_comp, ff_hom_smul,
+    LinearMap.comp_apply, LinearMap.smul_apply]
+  erw [braid_whiskerRight_apply, map_smul, piC_eb, piC_eb]
+  change (((u ^ lorentzForm (wtW i) (wtW j) : Rˣ) : R)) * eps (R := R) j i k =
+    -(↑u⁻¹ : R) * eps (R := R) i j k
+  rw [lf_wtW]
+  split_ifs with h
+  · subst h; simp [eps_diag]
+  · rw [eps_swap, zpow_neg_one]; ring
+
+lemma eps_swap23 (i j k : Fin 3) : eps (R := R) i k j = -eps i j k := by
+  rw [eps_rot i k j, eps_swap, ← eps_rot]
+
+/-- The second crossing `W ◁ β`, conjugated by the associator, on basis triples. -/
+lemma braid2_apply (u : Rˣ) (i j k : Fin 3) :
+    ((α_ (objW (R := R) u) (objW u) (objW u)).hom ≫ objW u ◁ (β_ (objW u) (objW u)).hom ≫
+        (α_ (objW u) (objW u) (objW u)).inv).hom.hom ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) =
+      (((u ^ lorentzForm (wtW j) (wtW k) : Rˣ) : R)) • ((eb i ⊗ₜ[R] eb k) ⊗ₜ[R] eb j) := by
+  simp only [CartanCat.comp_hom, CartanCat.associator_hom_hom, CartanCat.associator_inv_hom,
+    CartanCat.whiskerLeft_hom, CartanCat.braiding_hom_hom, ff_hom_comp, LinearMap.comp_apply]
+  rw [assoc_hom_eq, assoc_inv_eq]
+  change (TensorProduct.assoc R (Fin 3 → R) (Fin 3 → R) (Fin 3 → R)).symm
+      (((braidRaw u (objW u) (objW u)).hom.lTensor (Fin 3 → R))
+        (eb i ⊗ₜ[R] (eb j ⊗ₜ[R] eb k))) = _
+  rw [LinearMap.lTensor_tmul, braidRaw_eb_tmul, TensorProduct.tmul_smul, LinearEquiv.map_smul]
+  rfl
+
+/-- The second crossing also acts by `c = -q⁻¹`. -/
+lemma piC_antisym₂ (u : Rˣ) :
+    (α_ (objW (R := R) u) (objW u) (objW u)).hom ≫ objW u ◁ (β_ (objW u) (objW u)).hom ≫
+      (α_ (objW u) (objW u) (objW u)).inv ≫ piC u = (-(↑u⁻¹ : R)) • piC u := by
+  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply eq_of_eb_tmul3; intro i j k
+  have h := braid2_apply (R := R) u i j k
+  simp only [← Category.assoc]
+  simp only [CartanCat.comp_hom, CartanCat.smul_hom, ff_hom_comp, ff_hom_smul,
+    LinearMap.comp_apply, LinearMap.smul_apply] at h ⊢
+  erw [h, map_smul, piC_eb, piC_eb]
+  change (((u ^ lorentzForm (wtW j) (wtW k) : Rˣ) : R)) * eps (R := R) i k j =
+    -(↑u⁻¹ : R) * eps (R := R) i j k
+  rw [lf_wtW]
+  split_ifs with hjk
+  · subst hjk; rw [eps_rot, eps_diag]; ring
+  · rw [eps_swap23, zpow_neg_one]; ring
+
+/-- No two colour weights sum to zero, so the weight-`0` part of `W ⊗ W` vanishes. -/
+lemma tensorWW_proj0 (u : Rˣ) :
+    ((objW (R := R) u ⊗ objW u).wtProj 0).hom = 0 := by
+  apply eq_of_eb_tmul; intro i j
+  erw [tensorProj_eb_tmul]
+
+/-- `Hom(𝟙, W ⊗ W) = 0`: `W` is not self-dual. -/
+lemma unit_to_WW_subsingleton (u : Rˣ) :
+    Subsingleton (𝟙_ (CartanCat R u) ⟶ (objW (R := R) u ⊗ objW u)) := by
+  have hz : ∀ f : 𝟙_ (CartanCat R u) ⟶ (objW (R := R) u ⊗ objW u), f.hom = 0 := by
+    intro f
+    have h := f.comm 0
+    rw [CartanCat.tensorUnit_wtProj, if_pos rfl, Category.id_comp] at h
+    apply ModuleCat.hom_ext
+    rw [h, ff_hom_comp, tensorWW_proj0, LinearMap.zero_comp]
+    rfl
+  exact ⟨fun f g => CartanCat.Hom.ext (by rw [hz f, hz g])⟩
+
+end Colour
+
+end QOU.FlavouredWitness

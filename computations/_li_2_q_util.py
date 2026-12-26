@@ -18,7 +18,7 @@ mass scale. (NOT the Faddeev *non-compact* Φ_b modular double; the legacy
 "Faddeev" naming there is corrected — see the terminology ruling in
 `docs/audits/2026-07-06-qbeta-faddeev-phi-b-modular-double-accuracy.md`.)
 
-Per `conj:mass-endomorphism-tower` ([mass-endomorphism-tower.md]),
+Per `ident:mass-endomorphism-tower` ([mass-endomorphism-tower.md]),
 the canonical mass-formula brane-tower contribution uses the
 **symmetric q-dilogarithm**
 
@@ -487,6 +487,42 @@ def _find_q_witness() -> Path:
 _Q_WITNESS_DEFAULT = _find_q_witness()
 
 
+def li_2_q_ball(z, q):
+    """Li_2^q(z) = Σ_{n≥1} zⁿ/(n·[n]_q) as a certified Arb ball (bean qou-sdx10).
+
+    For an Arb-ball z with |z| < 1 and q > 1 (both decided on the balls). Since
+    [n+1]_q ≥ [n]_q for q > 1, the term ratio is at most |z|, so after the last
+    summed term t_N the tail is bounded by |t_N|·|z|/(1 − |z|); that bound is added
+    as a radius. The sum stops once the bound is below 2^−(prec+10). No working
+    precision is involved beyond the Arb context's.
+    """
+    from flint import arb, ctx
+    one = arb(1)
+    if not (q > 1):
+        raise ValueError("li_2_q_ball needs q > 1 (certified)")
+    az = abs(z)
+    if not (az < 1):
+        raise ValueError("li_2_q_ball needs |z| < 1 (certified)")
+    eps = arb(2) ** (-(ctx.prec + 10))
+    qi = one / q
+    h = q - qi
+    total = arb(0)
+    zn = one
+    qn, qmn = one, one
+    n = 0
+    while True:
+        n += 1
+        zn = zn * z
+        qn, qmn = qn * q, qmn * qi
+        t = zn / (n * ((qn - qmn) / h))
+        total += t
+        bound = abs(t) * az / (one - az)
+        if bound < eps:
+            return total + arb(0, bound.upper())
+        if n > 100000:
+            raise ArithmeticError("li_2_q_ball did not converge")
+
+
 def li_2_q_negative_continuation(
     z_val: mpf,
     q: mpf,
@@ -653,7 +689,7 @@ def compute_t2_t3_from_vols(
     """Compute T2 = Σ_i Li_2^q(|V̂_i|) and T3 = z²·Σ_{i<j} Li_2^q(|V̂_i·V̂_j|).
 
     Canonical Li_2^q brane-tower contributions per
-    ``conj:mass-endomorphism-tower``, applied locally to a list of
+    ``ident:mass-endomorphism-tower``, applied locally to a list of
     per-generator Wedderburn full-volume scalars.
 
     Acceleration (`qou-ca2a`): groups identical Wedderburn volume entries by exact
@@ -762,9 +798,11 @@ def linking_weight_family_a(q: mpf, q_inv: mpf | None = None) -> mpf:
     expression in production scripts (Gemini PR #942 review, 2026-05-23
     — centralize to avoid drift).
     """
-    qi = mpf(1) / q if q_inv is None else q_inv
+    # An Arb ball q stays a ball (bean qou-sdx10); any other q takes the mpf path unchanged.
+    c = type(q) if type(q).__name__ == "arb" else mpf
+    qi = c(1) / q if q_inv is None else q_inv
     h = q - qi
-    return mpf(5) / 2 + mpf(3) * h ** 2 / 4
+    return c(5) / 2 + c(3) * h ** 2 / 4
 
 
 # NOTE: the legacy alias `lambda_scale_family_a = linking_weight_family_a`

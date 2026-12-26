@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-higman-norm-map",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:higman-norm-map",
+  "kind": "proof",
+  "title": "Proof: the Higman norm map is central and kills commutators",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-higman-norm-map"
+  ],
+  "text": "higman-norm-map-proof.md",
+  "provenance": "authored"
+}

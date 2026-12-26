@@ -1,0 +1,98 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2ca10ddc386e",
+          "ts": "c02fd78d4d89",
+          "lean": "6fd80e5d8b65",
+          "lean_statement": "6a2600d3eca9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:wave3-ac6s",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T01:08:19.103Z",
+        "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-3 of prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb (and prf:framing-spin-orbit-shell-and-yukawa-mirror-coulomb) and the three conjuncts of QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.framing_spin_orbit_shell_and_yukawa_mirror_coulomb_package over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 classical, 0 R)."
+      },
+      {
+        "field_hash": {
+          "md": "66f33f047b9a",
+          "ts": "6f6e837d5ba3",
+          "lean": "6fd80e5d8b65",
+          "lean_statement": "6a2600d3eca9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14456",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T23:09:58.610Z",
+        "reviewed_sha": "14df49cdec523a2e8c5cefb9805321ad56e52de7",
+        "evidence": "Statement: links removed from 'packed-site spacing' and 'charge-symmetric mirror-placed'; the hypothesis 2d = 3 lambda_pi and the inline definition of B_mir are unchanged.",
+        "notes": "Re-review after PR #14456 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "e47788a0be92",
+          "ts": "6f6e837d5ba3",
+          "lean": "6fd80e5d8b65",
+          "lean_statement": "6a2600d3eca9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:39:37.046Z",
+        "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
+        "notes": "30 corrected to 29 subshells (1s1/2 to 1j15/2, degeneracies sum to 184). The Lean evaluates cumSpinOrbitCleared4 at the closures [2,8,...,184] and does not count subshells; agreement unchanged. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      },
+      {
+        "field_hash": {
+          "md": "30102fea2fb9",
+          "ts": "6f6e837d5ba3",
+          "lean": "6fd80e5d8b65",
+          "lean_statement": "6a2600d3eca9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:09:29.567Z",
+        "reviewed_sha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
+        "notes": "Symbol renamed: the local hbar_q := q - q^{-1} is now h (owner card 2026-12-22). Formulas and the Lean are unchanged; agreement as before."
+      },
+      {
+        "field_hash": {
+          "md": "fafca51addec",
+          "ts": "6f6e837d5ba3",
+          "lean": "6fd80e5d8b65"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      }
+    ]
+  }
+}

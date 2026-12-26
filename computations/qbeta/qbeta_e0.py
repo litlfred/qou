@@ -78,10 +78,13 @@ def _inputs(q=None, m_e=None):
     # CODATA table string `M_E_MEV_STR`, not via the float64 `C.M_E_MEV`.
     # An mpf argument is taken as-is (no str round-trip at ambient dps);
     # anything else (str / int / legacy float) still goes through str().
+    # An exact Fraction or an Arb ball also passes through as-is (bean qou-sdx10).
+    def _keep(x):
+        return isinstance(x, Fraction) or type(x).__name__ == "arb"
     q = mpf(C.Q_50_DIGIT_STR) if q is None else (
-        +q if isinstance(q, mpf) else q if isinstance(q, Fraction) else mpf(str(q)))
+        +q if isinstance(q, mpf) else q if _keep(q) else mpf(str(q)))
     m_e = mpf(C.M_E_MEV_STR) if m_e is None else (
-        +m_e if isinstance(m_e, mpf) else m_e if isinstance(m_e, Fraction) else mpf(str(m_e)))
+        +m_e if isinstance(m_e, mpf) else m_e if _keep(m_e) else mpf(str(m_e)))
     return q, m_e
 
 
@@ -226,9 +229,9 @@ def electron_log_unit(q=None, m_e=None):
 
 if __name__ == "__main__":  # pragma: no cover
     from mpmath import mp, nstr
-    mp.dps = 50
-    print(f"order_zero   = {nstr(order_zero(), 14)} MeV")
-    print(f"tower_summed = {nstr(tower_summed(), 14)} MeV   (E_0 backup)")
-    print(f"canonical    = {nstr(canonical(), 14)} MeV   <- U-1 class unit (2026-12-04)")
-    print(f"ratio        = {nstr(tower_summed() / order_zero(), 12)}")
+    with mp.workdps(max(50, mp.dps)):
+        print(f"order_zero   = {nstr(order_zero(), 14)} MeV")
+        print(f"tower_summed = {nstr(tower_summed(), 14)} MeV   (E_0 backup)")
+        print(f"canonical    = {nstr(canonical(), 14)} MeV   <- U-1 class unit (2026-12-04)")
+        print(f"ratio        = {nstr(tower_summed() / order_zero(), 12)}")
     print(f"electron_log_unit = {nstr(electron_log_unit(), 14)} MeV per nat  <- log-of-trace energies")

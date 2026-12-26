@@ -55,11 +55,11 @@ import mpmath as mp
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP
 
-mp.mp.dps = max(50, mp.mp.dps)
-SIGMA_P_E_PPB = mp.mpf("0.017")      # CODATA 2022 sigma on m_p/m_e
-SIGMA_P_E_STALE = mp.mpf("0.06")     # the pre-2026-08-21 figure
-TARGET_PPB = mp.mpf("0.2177")        # m_mu 100x target
-ERR_TODAY_PPB = mp.mpf("211.2")
+with mp.workdps(max(50, mp.mp.dps)):
+    SIGMA_P_E_PPB = mp.mpf("0.017")      # CODATA 2022 sigma on m_p/m_e
+    SIGMA_P_E_STALE = mp.mpf("0.06")     # the pre-2026-08-21 figure
+    TARGET_PPB = mp.mpf("0.2177")        # m_mu 100x target
+    ERR_TODAY_PPB = mp.mpf("211.2")
 
 _results: list[tuple[str, bool, str]] = []
 
@@ -70,68 +70,68 @@ def check(name: str, ok: bool, detail: str) -> None:
 
 
 def main() -> int:
-    mp.mp.dps = 60
-    q = Q_MP
-    vol = 2 * mp.clsin(2, mp.pi / 3)
+    with mp.workdps(max(60, mp.mp.dps)):
+        q = Q_MP
+        vol = 2 * mp.clsin(2, mp.pi / 3)
 
-    def mp_over_me(x):
-        h = x - 1 / x
-        trM = abs((4 + h**2 - 3 * h**4 - h**6) / (h**2 + 4))
-        qf3 = (x**2 + 1 + x**-2) * (x + 1 / x)
-        return 2 * vol / (1 - 1 / x) ** 2 * (trM * qf3 / x**3) - 12
+        def mp_over_me(x):
+            h = x - 1 / x
+            trM = abs((4 + h**2 - 3 * h**4 - h**6) / (h**2 + 4))
+            qf3 = (x**2 + 1 + x**-2) * (x + 1 / x)
+            return 2 * vol / (1 - 1 / x) ** 2 * (trM * qf3 / x**3) - 12
 
-    mu_over_me = lambda x: vol / (1 - 1 / x) ** 2
+        mu_over_me = lambda x: vol / (1 - 1 / x) ** 2
 
-    eps = mp.mpf(10) ** -30
-    elas = lambda f: (f(q * (1 + eps)) - f(q)) / f(q) / eps
-    s_p, s_mu = elas(mp_over_me), elas(mu_over_me)
+        eps = mp.mpf(10) ** -30
+        elas = lambda f: (f(q * (1 + eps)) - f(q)) / f(q) / eps
+        s_p, s_mu = elas(mp_over_me), elas(mu_over_me)
 
-    print("=" * 72)
-    print("  m_mu — is its L2 target reachable from a proton-pinned q_0?")
-    print("=" * 72)
+        print("=" * 72)
+        print("  m_mu — is its L2 target reachable from a proton-pinned q_0?")
+        print("=" * 72)
 
-    print("\n-- the two elasticities, measured rather than assumed")
-    check("proton_elasticity_matches_the_hardcoded_literal",
-          abs(abs(s_p) - 21) < mp.mpf("0.01"),
-          f"S_proton = {mp.nstr(s_p, 12)} vs the hardcoded 21.0 — agrees to "
-          f"{mp.nstr(abs(abs(s_p)-21)/21*100, 3)} %")
-    check("muon_elasticity_measured",
-          abs(s_mu) > 1,
-          f"S_muon = {mp.nstr(s_mu, 12)}; |S_mu/S_p| = {mp.nstr(abs(s_mu/s_p), 8)}")
+        print("\n-- the two elasticities, measured rather than assumed")
+        check("proton_elasticity_matches_the_hardcoded_literal",
+              abs(abs(s_p) - 21) < mp.mpf("0.01"),
+              f"S_proton = {mp.nstr(s_p, 12)} vs the hardcoded 21.0 — agrees to "
+              f"{mp.nstr(abs(abs(s_p)-21)/21*100, 3)} %")
+        check("muon_elasticity_measured",
+              abs(s_mu) > 1,
+              f"S_muon = {mp.nstr(s_mu, 12)}; |S_mu/S_p| = {mp.nstr(abs(s_mu/s_p), 8)}")
 
-    sigma_q = SIGMA_P_E_PPB / abs(s_p)
-    floor = sigma_q * abs(s_mu)
+        sigma_q = SIGMA_P_E_PPB / abs(s_p)
+        floor = sigma_q * abs(s_mu)
 
-    print("\n-- the propagation floor")
-    print(f"     sigma(m_p/m_e) = {SIGMA_P_E_PPB} ppb  ->  sigma(q_0) = {mp.nstr(sigma_q, 6)} ppb")
-    print(f"     floor on m_mu  = {mp.nstr(floor, 6)} ppb   vs target {TARGET_PPB} ppb")
-    check("m_mu_target_is_REACHABLE",
-          floor < TARGET_PPB,
-          f"floor/target = {mp.nstr(floor/TARGET_PPB, 5)} — the floor sits "
-          f"{mp.nstr(TARGET_PPB/floor, 5)}x BELOW target")
-    check("todays_error_is_model_error_not_noise",
-          ERR_TODAY_PPB > floor * 1000,
-          f"{ERR_TODAY_PPB} ppb is {mp.nstr(ERR_TODAY_PPB/floor, 6)}x the floor — "
-          "genuine model error, so the attack is worth mounting")
+        print("\n-- the propagation floor")
+        print(f"     sigma(m_p/m_e) = {SIGMA_P_E_PPB} ppb  ->  sigma(q_0) = {mp.nstr(sigma_q, 6)} ppb")
+        print(f"     floor on m_mu  = {mp.nstr(floor, 6)} ppb   vs target {TARGET_PPB} ppb")
+        check("m_mu_target_is_REACHABLE",
+              floor < TARGET_PPB,
+              f"floor/target = {mp.nstr(floor/TARGET_PPB, 5)} — the floor sits "
+              f"{mp.nstr(TARGET_PPB/floor, 5)}x BELOW target")
+        check("todays_error_is_model_error_not_noise",
+              ERR_TODAY_PPB > floor * 1000,
+              f"{ERR_TODAY_PPB} ppb is {mp.nstr(ERR_TODAY_PPB/floor, 6)}x the floor — "
+              "genuine model error, so the attack is worth mounting")
 
-    print("\n-- the stale figure in qou_substrate/constants.py")
-    stale = SIGMA_P_E_STALE / abs(s_p)
-    check("comment_figure_reproduces_the_SUPERSEDED_input",
-          abs(stale - mp.mpf("0.0029")) < mp.mpf("0.0002"),
-          f"the comment's 0.0029 ppb = {mp.nstr(SIGMA_P_E_STALE, 3)}/21 = "
-          f"{mp.nstr(stale, 3)}; the live 0.017 gives {mp.nstr(sigma_q, 3)} — "
-          "stale by the 0.06 -> 0.017 correction AGENTS.md already records")
+        print("\n-- the stale figure in qou_substrate/constants.py")
+        stale = SIGMA_P_E_STALE / abs(s_p)
+        check("comment_figure_reproduces_the_SUPERSEDED_input",
+              abs(stale - mp.mpf("0.0029")) < mp.mpf("0.0002"),
+              f"the comment's 0.0029 ppb = {mp.nstr(SIGMA_P_E_STALE, 3)}/21 = "
+              f"{mp.nstr(stale, 3)}; the live 0.017 gives {mp.nstr(sigma_q, 3)} — "
+              "stale by the 0.06 -> 0.017 correction AGENTS.md already records")
 
-    n = sum(1 for _, ok, _ in _results if ok)
-    print("\n" + "=" * 72)
-    print(f"  {n}/{len(_results)} assertions passed")
-    print("  m_mu's L2 target is REACHABLE: the propagation floor is 14.8x below")
-    print("  it, and today's 211.2 ppb is 14344x the floor. The miss is model")
-    print("  error, not noise. NOT claimed: any correction to the muon relation,")
-    print("  or that m_mu will close — only that the anchor does not prevent it.")
-    print("  Scope (a).")
-    print("=" * 72)
-    return 0 if n == len(_results) else 1
+        n = sum(1 for _, ok, _ in _results if ok)
+        print("\n" + "=" * 72)
+        print(f"  {n}/{len(_results)} assertions passed")
+        print("  m_mu's L2 target is REACHABLE: the propagation floor is 14.8x below")
+        print("  it, and today's 211.2 ppb is 14344x the floor. The miss is model")
+        print("  error, not noise. NOT claimed: any correction to the muon relation,")
+        print("  or that m_mu will close — only that the anchor does not prevent it.")
+        print("  Scope (a).")
+        print("=" * 72)
+        return 0 if n == len(_results) else 1
 
 
 if __name__ == "__main__":

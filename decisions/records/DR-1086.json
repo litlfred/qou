@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1086",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "QA freshness pass: true verdict staleness, narrative↔Lean re-review, red ratchet fixes",
+  "decides": "Should PR #13512 land: QA freshness pass: true verdict staleness, narrative↔Lean re-review, red ratchet fixes?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13512",
+      "url": "https://github.com/litlfred/qou/pull/13512"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:56:04Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:56:04Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "QA freshness pass: true verdict staleness, narrative↔Lean re-review, red ratchet fixes",
+  "createdAt": "2026-12-11T15:56:04Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13512",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13512",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

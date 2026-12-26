@@ -1,5 +1,7 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Invertible.Defs
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import QOU.Core.QStep
 
@@ -15,7 +17,7 @@ With the bandwidth `h = q − q⁻¹`, the categorical scale `E₀ = 1/(q(q−1)
 `Q_β = m_e·|q²−2q−1|(q+1)/(2q³)` — whose numerator resolves to
 `2q − q² + 1` on the substrate branch `1 < q < 1+√2` — the following is an
 **algebraic identity in the fraction field** (sympy-proved in ℚ(q); here
-proved over a generic `[Field R]` per AGENTS.md §7c, no `ℝ`-specific
+proved over a generic `[CommRing R]` per AGENTS.md §7c, no `ℝ`-specific
 construct):
 
 ```
@@ -32,33 +34,42 @@ deuteron's single p–n interface.
 
 namespace QOU.Mass.QBetaProxyHReduction
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R] [Invertible (2 : R)]
 
-/-- The bandwidth `h = q − q⁻¹`. -/
-noncomputable def hOf (q : R) : R := QStep.stepTwo q q⁻¹
-/-- The categorical scale `E₀ = 1/(q(q−1))` (in `m_e` units). -/
-noncomputable def E0 (q : R) : R := (q * (q - 1))⁻¹
+/-- The bandwidth `h = q − q⁻¹` (`q : Rˣ`). -/
+def hOf (q : Rˣ) : R := QStep.stepTwo (q : R) (↑q⁻¹ : R)
 
-/-- The CAL-2 proxy `Q_β` closed form (numerator resolved on the substrate
-    branch `1 < q < 1+√2`, where `|q²−2q−1| = 2q − q² + 1`), in `m_e` units. -/
-noncomputable def QbetaProxy (q : R) : R := (2 * q - q ^ 2 + 1) * (q + 1) / (2 * q ^ 3)
+/-- The categorical scale `E₀ = 1/(q(q−1))` (in `m_e` units), for `q1 : Rˣ` witnessing `q − 1`. -/
+def E0 (q q1 : Rˣ) : R := (↑q⁻¹ : R) * (↑q1⁻¹ : R)
 
-/-- **Exact reduction.** The CAL-2 proxy `Q_β` equals the categorical scale
-    `E₀` times the smoothed bar-average `h·(2−h)/2` of the single interface
-    crossing — an algebraic identity in the fraction field. -/
-theorem qbeta_proxy_eq_E0_h_reduction (q : R)
-    (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : (2 : R) ≠ 0) :
-    QbetaProxy q = E0 q * hOf q * (2 - hOf q) / 2 := by
-  unfold QbetaProxy E0 hOf
-  field_simp
-  ring
+/-- The CAL-2 proxy `Q_β` closed form `(2q − q² + 1)(q + 1)/(2q³)`, in `m_e` units. -/
+def QbetaProxy (q : Rˣ) : R :=
+  (2 * (q : R) - (q : R) ^ 2 + 1) * ((q : R) + 1) * ⅟(2 : R) * (↑q⁻¹ : R) ^ 3
 
-/-- **Scale form.** Dividing by the bandwidth `h ≠ 0`: the `1/h`-scale is
-    `E₀·(2−h)/2 = E₀·(1 − h/2)`. -/
-theorem qbeta_proxy_over_h_eq_E0_reduction (q : R)
-    (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : (2 : R) ≠ 0) (hh : hOf q ≠ 0) :
-    QbetaProxy q / hOf q = E0 q * (2 - hOf q) / 2 := by
-  rw [qbeta_proxy_eq_E0_h_reduction q hq hq1 h2]
-  field_simp
+/-- **Exact reduction over `[CommRing R] [Invertible (2 : R)]`.** -/
+theorem qbeta_proxy_eq_E0_h_reduction (q q1 : Rˣ) (hq1 : (q1 : R) = (q : R) - 1) :
+    QbetaProxy q = E0 q q1 * hOf q * (2 - hOf q) * ⅟(2 : R) := by
+  unfold QbetaProxy E0 hOf QStep.stepTwo
+  have h1 : (q : R) - (↑q⁻¹ : R) = ((q : R) - 1) * ((q : R) + 1) * (↑q⁻¹ : R) := by
+    linear_combination -(q : R) * q.mul_inv
+  have h2 : 2 - ((q : R) - (↑q⁻¹ : R)) = (2 * (q : R) - (q : R) ^ 2 + 1) * (↑q⁻¹ : R) := by
+    linear_combination ((q : R) - 2) * q.mul_inv
+  rw [h2, h1, ← hq1]
+  calc (2 * (q : R) - (q : R) ^ 2 + 1) * ((q : R) + 1) * ⅟(2 : R) * (↑q⁻¹ : R) ^ 3
+      = ((↑q1⁻¹ : R) * (q1 : R)) *
+          ((2 * (q : R) - (q : R) ^ 2 + 1) * ((q : R) + 1) * ⅟(2 : R) * (↑q⁻¹ : R) ^ 3) := by
+        rw [q1.inv_mul, one_mul]
+    _ = (↑q⁻¹ : R) * (↑q1⁻¹ : R) * ((q1 : R) * ((q : R) + 1) * (↑q⁻¹ : R)) *
+          ((2 * (q : R) - (q : R) ^ 2 + 1) * (↑q⁻¹ : R)) * ⅟(2 : R) := by ring
+
+/-- **Scale form.** Multiplying by `h⁻¹` (`h : Rˣ` witnessing `hOf q`): the `1/h`-scale is
+    `E₀·(2−h)/2`. -/
+theorem qbeta_proxy_over_h_eq_E0_reduction (q q1 h : Rˣ)
+    (hq1 : (q1 : R) = (q : R) - 1) (hh : (h : R) = hOf q) :
+    QbetaProxy q * (↑h⁻¹ : R) = E0 q q1 * (2 - hOf q) * ⅟(2 : R) := by
+  rw [qbeta_proxy_eq_E0_h_reduction q q1 hq1, ← hh]
+  calc E0 q q1 * (h : R) * (2 - (h : R)) * ⅟(2 : R) * (↑h⁻¹ : R)
+      = E0 q q1 * (2 - (h : R)) * ⅟(2 : R) * ((h : R) * (↑h⁻¹ : R)) := by ring
+    _ = E0 q q1 * (2 - (h : R)) * ⅟(2 : R) := by rw [h.mul_inv, mul_one]
 
 end QOU.Mass.QBetaProxyHReduction
