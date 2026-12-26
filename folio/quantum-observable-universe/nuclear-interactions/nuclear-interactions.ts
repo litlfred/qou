@@ -553,6 +553,34 @@ export default chapter({
     }),
 
     section({
+      title: "Traces of Braid Operators and Isospin",
+      label: "sec:traces-and-isospin-weights",
+      blocks: [
+        "intro-traces-and-isospin-weights",
+        "jucys-murphy-power-sums-casimir",
+        "jucys-murphy-power-sums-casimir-proof",
+        "tower-trace-weights-quantum-dimensions",
+        "tower-trace-weights-quantum-dimensions-proof",
+        "two-block-full-twist-mirror",
+        "two-block-full-twist-mirror-proof",
+      ],
+    }),
+
+    section({
+      title: "The q-Hankel Transform on a Lattice",
+      label: "sec:q-hankel-lattice-transform",
+      blocks: [
+        "intro-q-hankel-lattice-transform",
+        "lattice-jacobi-window-identity",
+        "lattice-jacobi-window-identity-proof",
+        "q-hankel-kernel-orthogonality",
+        "q-hankel-kernel-orthogonality-proof",
+        "q-hankel-inversion-plancherel",
+        "q-hankel-inversion-plancherel-proof",
+      ],
+    }),
+
+    section({
       title: "Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\\alpha$ Tunneling",
       label: "sec:frobenius-positivity-seniority-qalpha",
       blocks: [

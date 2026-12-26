@@ -5,7 +5,7 @@ Verifies at `compute_dps = 90` (`output_dps = 80`, `0` float64 operations anywhe
 the Lean-proved `[CommRing R]` / `ℤ` identities of:
   - `QOU/LiftingDescent/GmFormalExp.lean` (`gmExpDP`, `gmExp_C_mul_X_eq_dpow_exp`)
   - `QOU/Nuclear/ToddDilogExpansion.lean` (`bernoulli'_isToddSeq`, `dyadicToddInt`,
-    `dyadicToddInt_eq_dyadicCayleyKummer_bernoulli'`, `bernoulli'_eq_dyadicToddInt_div`)
+    `dyadicToddInt_eq_dyadicCayleyKummer`, `bernoulli'_eq_dyadicToddInt_div`)
   - `tools/qou-substrate/python/qou_substrate/divided_powers.py`
 
 Emits `computations/probes/divided-power-todd-exact-recurrence-probe.witness.json`.
@@ -155,7 +155,7 @@ def main() -> int:
             expected=0,
             tolerance="0",
             unit="mismatch count",
-            source="ToddDilogExpansion.dyadicToddInt_eq_dyadicCayleyKummer_bernoulli' & bernoulli'_isToddSeq through n = 60",
+            source="ToddDilogExpansion.dyadicToddInt_eq_dyadicCayleyKummer & bernoulli'_isToddSeq through n = 60",
         )
         .add_assertion(
             name="todd_dp_at_proton_q0_sub_1e60_rel_err",

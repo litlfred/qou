@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-two-block-full-twist-mirror",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-block-full-twist-mirror",
+  "kind": "proposition",
+  "title": "Two protons and two neutrons joined by a full twist",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-weight-trace-charge-symmetric",
+    "papers/quantum-observable-universe/blocks/prop-uq-sl2-bialgebra"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-two-block-full-twist-mirror"
+  ],
+  "tags": [
+    "charge-symmetry",
+    "isospin",
+    "full-twist",
+    "two-nucleon"
+  ],
+  "leanRef": "qou:QOU.QBeta.PairMonodromySymmetry.fullTwist_pp_eq_nn",
+  "text": "two-block-full-twist-mirror.md",
+  "provenance": "authored"
+}

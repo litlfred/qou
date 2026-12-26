@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-hankel-inversion-plancherel",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-hankel-inversion-plancherel",
+  "kind": "proposition",
+  "title": "Inversion and Plancherel formula of the q-Hankel transform",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-hankel-kernel-orthogonality"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-hankel-inversion-plancherel"
+  ],
+  "tags": [
+    "q-bessel",
+    "q-hankel-transform",
+    "plancherel"
+  ],
+  "leanRef": "qou:QOU.Core.QHankelInversionCut.winSmall_inversion",
+  "text": "q-hankel-inversion-plancherel.md",
+  "provenance": "authored"
+}
