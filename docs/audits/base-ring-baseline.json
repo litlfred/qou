@@ -465,12 +465,6 @@
   "HeckeTemperleyLieb/HoefsmitV21CosSymmetrization.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/InstanceOnH3A.lean": {
-   "field-class": 1
-  },
-  "HeckeTemperleyLieb/InstanceOnH4A.lean": {
-   "field-class": 1
-  },
   "HeckeTemperleyLieb/IwahoriHecke/Hoefsmit.lean": {
    "field-class": 5
   },
@@ -778,21 +772,6 @@
   "QOU/BraidsAndKnots/JimboGLWeyl.lean": {
    "field-class": 1,
    "field-tactic": 1
-  },
-  "QOU/BraidsAndKnots/MarkovTraceClassNotUnique.lean": {
-   "field-class": 1
-  },
-  "QOU/BraidsAndKnots/MarkovTraceH2.lean": {
-   "field-class": 1
-  },
-  "QOU/BraidsAndKnots/MarkovTraceIsMarkov.lean": {
-   "field-class": 3
-  },
-  "QOU/BraidsAndKnots/MarkovTraceOnH3A.lean": {
-   "field-class": 1
-  },
-  "QOU/BraidsAndKnots/MarkovTraceOnH4A.lean": {
-   "field-class": 1
   },
   "QOU/BraidsAndKnots/MassGapKeystone.lean": {
    "field-tactic": 1

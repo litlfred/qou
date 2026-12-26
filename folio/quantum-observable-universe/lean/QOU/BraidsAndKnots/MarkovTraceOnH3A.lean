@@ -75,7 +75,7 @@ open QOU.Machinery.H3 QOU.Hecke.InstanceOnH3A
 
 universe u
 
-variable (K : Type u) [Field K] (q : K)
+variable (K : Type u) [CommRing K] [Inv K] (q : K)
 
 /-- The Markov trace on `H₃(q)` at parameter `z`, as an `K`-linear functional. -/
 def traceMap (z : K) : H3A K (q - q⁻¹) →ₗ[K] K where

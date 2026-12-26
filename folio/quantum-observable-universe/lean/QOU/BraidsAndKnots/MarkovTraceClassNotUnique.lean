@@ -12,7 +12,7 @@ environment inconsistent).
 ## The counterexample
 
 Carrier: the tree's own four-strand Hecke algebra `H4A K (q − q⁻¹)` with
-`instHeckeAlgebraH4A`, over any field `K`, any `q`. For every `w : K`,
+`instHeckeAlgebraH4A`, over any commutative ring `K` with an `Inv`, any `q`. For every `w : K`,
 `markovTraceH4A K q w` is the Ocneanu trace at parameter `w`. All of them are cyclic, so
 any `K`-linear combination is cyclic too. Take
 
@@ -40,7 +40,7 @@ open QOU.Hecke QOU.Hecke.MarkovTraceOnH4A QOU.Hecke.InstanceOnH4A QOU.Machinery.
 
 universe u
 
-variable (K : Type u) [Field K] (q : K)
+variable (K : Type u) [CommRing K] [Inv K] (q : K)
 
 /-- The signed mixture `4·tr_Z − 3·tr_{Z+1} − tr_{Z−1} + tr_{Z+2}` of Ocneanu traces. -/
 def mix (Z : K) : H4A K (q - q⁻¹) →ₗ[K] K :=
@@ -101,7 +101,7 @@ theorem mix_s0_s1_s2 (Z : K) : mix K q Z (s0 K q * s1 K q * s2 K q) = Z ^ 3 + 6 
   ring
 
 /-- **Two `MarkovTrace`s with the same `z_param` and different traces**, on `H₄(q)`, for
-every `q` and every `Z`, over any field in which `6 ≠ 0`. -/
+every `q` and every `Z`, over any commutative ring (with `Inv`) in which `6 ≠ 0`. -/
 theorem mixMarkov_trace_ne (h6 : (6 : K) ≠ 0) (Z : K) :
     (mixMarkov K q Z).z_param = (markovTraceH4A K q Z).z_param ∧
       (mixMarkov K q Z).trace ≠ (markovTraceH4A K q Z).trace := by

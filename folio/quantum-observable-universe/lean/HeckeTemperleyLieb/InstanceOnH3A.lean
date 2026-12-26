@@ -41,7 +41,7 @@ open QOU.Machinery.H3
 
 universe u
 
-variable (K : Type u) [Field K] (q : K)
+variable (K : Type u) [CommRing K] [Inv K] (q : K)
 
 /-- `σ₀ ∈ H₃(q)` — normal-form basis vector `e₁`. -/
 def s0 : H3A K (q - q⁻¹) := ⟨![0, 1, 0, 0, 0, 0]⟩

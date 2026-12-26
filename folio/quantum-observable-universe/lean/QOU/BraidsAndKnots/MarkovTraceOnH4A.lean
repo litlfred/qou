@@ -60,7 +60,7 @@ open QOU.Machinery.H4 QOU.Machinery.H4Bridge QOU.Hecke.InstanceOnH4A
 
 universe u
 
-variable (K : Type u) [Field K] (q : K)
+variable (K : Type u) [CommRing K] [Inv K] (q : K)
 
 /-! ## The trace on basis vectors
 

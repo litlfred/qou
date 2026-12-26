@@ -102,7 +102,7 @@ section H2
 
 open QOU.Hecke.InstanceH2 QOU.Hecke.MarkovTraceH2
 
-variable (R : Type u) [Field R] (q : R)
+variable (R : Type u) [CommRing R] [Inv R] [Nontrivial R] (q : R)
 
 /-- **The `H₂(q)` trace satisfies (M3)**, for every `z`. There is one generator, so the
 only condition is at `i = 0`, on `R · 1`. -/
@@ -133,7 +133,7 @@ section H3
 
 open QOU.Machinery.H3 QOU.Hecke.InstanceOnH3A QOU.Hecke.MarkovTraceOnH3A
 
-variable (K : Type u) [Field K] (q : K)
+variable (K : Type u) [CommRing K] [Inv K] (q : K)
 
 theorem mul_s0_v (x : H3A K (q - q⁻¹)) : (x * s0 K q).v = mulσ₀ (q - q⁻¹) x.v := by
   funext i; simp [mulNF, s0]
@@ -200,7 +200,7 @@ section H4
 
 open QOU.Machinery.H4 QOU.Hecke.InstanceOnH4A QOU.Hecke.MarkovTraceOnH4A
 
-variable (K : Type u) [Field K] (q : K)
+variable (K : Type u) [CommRing K] [Inv K] (q : K)
 
 theorem iota34_add (v w : Fin 6 → K) : iota34 (v + w) = iota34 v + iota34 w := by
   funext i; fin_cases i <;> simp [iota34]
@@ -317,7 +317,7 @@ theorem markovTraceH4A_unique (MT : MarkovTrace 4 q (H4A K (q - q⁻¹))) (hM : 
 `QOU.Hecke.MarkovTraceClassNotUnique` satisfies every field of the `MarkovTrace` class
 but is **not** a Markov trace in the sense of (M3): if it were, `markovTraceH4A_unique`
 would force it to equal `markovTraceH4A K q Z`, which it does not (they differ by `6` on
-`σ₀σ₁σ₂`). Over any field with `6 ≠ 0`. -/
+`σ₀σ₁σ₂`). Over any commutative ring (with `Inv`) where `6 ≠ 0`. -/
 theorem mixMarkov_not_isMarkov (h6 : (6 : K) ≠ 0) (Z : K) :
     ¬ (QOU.Hecke.MarkovTraceClassNotUnique.mixMarkov K q Z).IsMarkov := fun hM =>
   (QOU.Hecke.MarkovTraceClassNotUnique.mixMarkov_trace_ne K q h6 Z).2

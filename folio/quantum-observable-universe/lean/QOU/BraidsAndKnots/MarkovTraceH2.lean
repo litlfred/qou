@@ -51,7 +51,7 @@ open QOU.Hecke.InstanceH2 Polynomial Module
 
 universe u
 
-variable (R : Type u) [Field R] (q : R)
+variable (R : Type u) [CommRing R] [Inv R] [Nontrivial R] (q : R)
 
 /-! ## The power basis `{1, σ}` -/
 
