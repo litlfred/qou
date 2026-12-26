@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Polynomial.Laurent
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
-import QOU.StandardModel.BurauTwoBlockEnd
-import QOU.StandardModel.BurauTwoBlockKernelEnd
+import HeckeTemperleyLieb.BurauTwoBlockEnd
+import HeckeTemperleyLieb.BurauTwoBlockKernelEnd
 
 /-!
 # `B₃ → H₃(q)ˣ` is injective at generic `q`
@@ -39,10 +39,10 @@ No field, no matrix, and no numerical value of `q` is used: the coefficients are
 
 set_option autoImplicit false
 
-namespace QOU.StandardModel.GaugeHeckeBraidThree
+namespace QOU.HeckeTemperleyLieb.GaugeHeckeBraidThree
 
 open QOU.MathlibExt.Braid LaurentPolynomial
-open QOU.StandardModel.BurauTwoBlockEnd QOU.StandardModel.BurauTwoBlockKernelEnd
+open QOU.HeckeTemperleyLieb.BurauTwoBlockEnd QOU.HeckeTemperleyLieb.BurauTwoBlockKernelEnd
 
 /-- The coefficient ring `ℤ[q, q⁻¹]`. -/
 abbrev L : Type := LaurentPolynomial ℤ
@@ -299,4 +299,4 @@ theorem heckeK_not_injective (hK : qK * qiK = 1) (hu : IsUnit (qK + qiK)) (m : �
 
 end RootOfUnity
 
-end QOU.StandardModel.GaugeHeckeBraidThree
+end QOU.HeckeTemperleyLieb.GaugeHeckeBraidThree
