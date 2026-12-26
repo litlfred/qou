@@ -16,6 +16,7 @@ import Rado.Cover
 import Rado.Crosscut
 import Rado.Cutting
 import Rado.FaceCells
+import Rado.FanEdges
 import Rado.Fan
 import Rado.Generic
 import Rado.GlobalCells
