@@ -75,7 +75,6 @@ otherwise. No axiom, and no dimension identity: the target index type is the one
 the decomposition naturally lives on. -/
 noncomputable def blockDiagonal {n : ℕ} (x : WedderburnDecomposition n) :
     Matrix (RegIndex n) (RegIndex n) ℝ := by
-  classical
   exact fun p q =>
     if h : p.1 = q.1 then
       (if (h ▸ p.2).1 = q.2.1 then x q.1 (h ▸ p.2).2 q.2.2 else 0)
@@ -86,7 +85,6 @@ block's own entry. This is the read-off `blockDiagonal_injective` uses. -/
 theorem blockDiagonal_same {n : ℕ} (x : WedderburnDecomposition n)
     (lam : Nat.Partition n) (m i j : Fin (seminormalDim lam)) :
     blockDiagonal x ⟨lam, (m, i)⟩ ⟨lam, (m, j)⟩ = x lam i j := by
-  classical
   simp [blockDiagonal]
 
 /-- **The assembly is injective — it is an embedding.** Two decompositions with
@@ -139,7 +137,6 @@ come out `1` or `(f^λ)²` and the proof would not close. -/
 theorem blockDiagonal_trace {n : ℕ} (x : WedderburnDecomposition n) :
     (blockDiagonal x).trace
       = ∑ lam : Nat.Partition n, (seminormalDim lam : ℝ) * (x lam).trace := by
-  classical
   rw [Matrix.trace]
   rw [show (∑ p : RegIndex n, (blockDiagonal x).diag p)
         = ∑ lam : Nat.Partition n,
@@ -159,7 +156,6 @@ theorem blockDiagonal_trace {n : ℕ} (x : WedderburnDecomposition n) :
 `n!`, computed rather than assumed. -/
 theorem card_regIndex (n : ℕ) :
     Fintype.card (RegIndex n) = ∑ lam : Nat.Partition n, seminormalDim lam ^ 2 := by
-  classical
   simp [RegIndex, Fintype.card_sigma, sq]
 
 /-- **The one missing ingredient**, written down instead of assumed: the

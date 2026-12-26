@@ -118,7 +118,6 @@ noncomputable def TwDualBasis (hq : IsUnit q) :
 theorem repr_eq_tau_mul_TwDual (hq : IsUnit q) (y : QOU.Hecke.IwahoriHecke K q n)
     (w : Equiv.Perm (Fin (n + 1))) :
     (basisTwOfField K q n).repr y w = tau K q n (y * TwDual K q n w) := by
-  classical
   conv_rhs =>
     rw [← Module.Basis.sum_repr (basisTwOfField K q n) y]
   rw [Finset.sum_mul, map_sum]
@@ -143,7 +142,6 @@ theorem sum_tau_mul_TwDual_smul_Tw (hq : IsUnit q) (y : QOU.Hecke.IwahoriHecke K
 theorem TwDualBasis_repr (hq : IsUnit q) (y : QOU.Hecke.IwahoriHecke K q n)
     (w : Equiv.Perm (Fin (n + 1))) :
     (TwDualBasis K q n hq).repr y w = tau K q n (Tw K q n w * y) := by
-  classical
   conv_rhs => rw [← Module.Basis.sum_repr (TwDualBasis K q n hq) y]
   rw [Finset.mul_sum, map_sum, Finset.sum_eq_single w]
   · rw [coe_TwDualBasis, mul_smul_comm, map_smul, smul_eq_mul,
@@ -180,7 +178,6 @@ noncomputable def casimir : QOU.Hecke.IwahoriHecke K q n :=
     Without it the two double sums would be different objects. -/
 theorem mul_casimir_comm (hq : IsUnit q) (a : QOU.Hecke.IwahoriHecke K q n) :
     a * casimir K q n = casimir K q n * a := by
-  classical
   have hL : a * casimir K q n
       = ∑ w, ∑ v, tau K q n (a * Tw K q n w * TwDual K q n v) •
           (Tw K q n v * TwDual K q n w) := by

@@ -62,7 +62,6 @@ a column permutation `π ∈ C_t` satisfies `{π • t} = {t}` iff `π ∈ R_t`,
 by `C_t ∩ R_t = {1}`. -/
 theorem polytabloid_diag_one {R : Type} [CommRing R] (μ : YoungDiagram) (t : Tableau μ) :
     (polytabloid (k := R) t) (Tabloid.mk t) = 1 := by
-  classical
   rw [polytabloid, Finsupp.finset_sum_apply]
   have hterm : ∀ π : colStab t,
       ((Equiv.Perm.sign (π : Equiv.Perm (Fin (nOf μ))) : ℤ) •
@@ -157,7 +156,6 @@ theorem straightening_step_colMax_charFree (t : Tableau μ)
     ∃ (s : Finset (Tableau μ)) (c : Tableau μ → k),
       (∀ t' ∈ s, colWordNum t' < colWordNum t) ∧
       polytabloid (k := k) t = ∑ t' ∈ s, c t' • polytabloid (k := k) t' := by
-  classical
   obtain ⟨i, j, hij, hij1, hdesc⟩ := exists_row_descent_of_colWordMin t h hmax
   obtain ⟨T, π₀, hπ₀T, hπ₀H, hother, hcover, hclosed, hcard⟩ :=
     garnir_transversal_with_pivot (μ := μ) t i j
@@ -209,7 +207,6 @@ theorem straightening_step_charFree (t : Tableau μ)
     ∃ (s : Finset (Tableau μ)) (c : Tableau μ → k),
       (∀ t' ∈ s, colWordNum t' < colWordNum t) ∧
       polytabloid (k := k) t = ∑ t' ∈ s, c t' • polytabloid (k := k) t' := by
-  classical
   by_cases hraise : ∃ σ : colStab t,
       colWordNum ((σ : Equiv.Perm (Fin (nOf μ))) • t) < colWordNum t
   · obtain ⟨σ, hσ⟩ := hraise
@@ -343,7 +340,6 @@ theorem specht_form_rad_nontrivial_zmod2 :
     ∃ x ∈ SpechtSubmodule (k := ZMod 2) colTwo,
       x ≠ 0 ∧ ∀ y ∈ SpechtSubmodule (k := ZMod 2) colTwo,
         SpechtIrreducible.bilinM (k := ZMod 2) colTwo x y = 0 := by
-  classical
   haveI : Fact (Nat.Prime 2) := ⟨by decide⟩
   have hcard : Fintype.card colTwo.cells = nOf colTwo := by
     rw [Fintype.card_coe]

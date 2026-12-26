@@ -71,7 +71,6 @@ theorem weightedTrace_blockUnit_mul_blockUnitDual (c : ι → K) (hc : ∀ i, Is
     weightedTrace c (blockUnit (K := K) (J := J) i a b
         * blockUnitDual (K := K) (J := J) c i a' b')
       = if (a, b) = (a', b') then 1 else 0 := by
-  classical
   rw [blockUnitDual, weightedTrace]
   rw [Finset.sum_eq_single i]
   · rw [Pi.mul_apply, Pi.smul_apply, blockUnit_self, blockUnit_self,
@@ -164,7 +163,6 @@ theorem sum_weightedTrace_blockUnit_mul_smul_blockUnitDual (c : ι → K)
     (∑ p : (i : ι) × (J i × J i),
         weightedTrace c (blockUnit (K := K) (J := J) p.1 p.2.1 p.2.2 * x)
           • blockUnitDual (K := K) (J := J) c p.1 p.2.1 p.2.2) = x := by
-  classical
   have hmap : blockExpand (J := J) c = LinearMap.id := by
     refine Module.Basis.ext (blockUnitBasis (K := K) (J := J)) ?_
     rintro ⟨j, a, b⟩
@@ -213,7 +211,6 @@ theorem sum_blockUnit_mul_blockUnitDual_apply (c : ι → K) (j : ι) :
         blockUnit (K := K) (J := J) p.1 p.2.1 p.2.2
           * blockUnitDual (K := K) (J := J) c p.1 p.2.1 p.2.2) j
       = ((Fintype.card (J j) : K) * Ring.inverse (c j)) • (1 : Matrix (J j) (J j) K) := by
-  classical
   rw [Finset.sum_apply, ← Finset.univ_sigma_univ, Finset.sum_sigma,
     Finset.sum_eq_single j]
   · rw [← blockUnit_mul_blockUnitDual_sum_block (K := K) (J := J) c j,

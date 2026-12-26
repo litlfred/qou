@@ -61,7 +61,6 @@ theorem casimir_apply_block (hq : IsUnit q)
     E (casimir K q n) j
       = ((Fintype.card (J j) : K) * Ring.inverse (traceWeight E (tau K q n) a j))
           • (1 : Matrix (J j) (J j) K) := by
-  classical
   have hc : ∀ i, IsUnit (traceWeight E (tau K q n) a i) := fun i =>
     isUnit_traceWeight_tau hq E a i
   have hcas : (∑ p : (i : ι) × (J i × J i),
@@ -107,7 +106,6 @@ theorem sum_char_Tw_mul_TwDual (hq : IsUnit q)
     (a : ∀ i, J i) (j : ι) :
     (∑ w, Matrix.trace (E (Tw K q n w * TwDual K q n w) j))
       = (Fintype.card (J j) : K) ^ 2 * Ring.inverse (traceWeight E (tau K q n) a j) := by
-  classical
   have hsum : (∑ w, Matrix.trace (E (Tw K q n w * TwDual K q n w) j))
       = Matrix.trace (E (casimir K q n) j) := by
     rw [casimir, map_sum, Finset.sum_apply, Matrix.trace_sum]
