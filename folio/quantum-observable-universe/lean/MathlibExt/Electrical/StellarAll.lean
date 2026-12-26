@@ -192,7 +192,9 @@ theorem stellarAll_exact [Nonempty V] (hN : N.Connected) (hloop : ∀ x, N.c x x
     have hwt := (hw t.1 t.2).ne'
     simp only [M, stellar, stellarC]
     by_cases hx : InTri x t.1 <;> by_cases hy : InTri y t.1 <;> simp [hx, hy]
-    field_simp; ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    linear_combination (w ↑t * (w ↑t * (w ↑t)⁻¹)) * mul_inv_cancel₀ (show (9 : K) ≠ 0 by norm_num)
+      + w ↑t * mul_inv_cancel₀ hwt
   rw [sum_congr rfl fun t _ => e t]
   rw [sum_coe_sort T (fun t => if InTri x t ∧ InTri y t then w t else 0)]
   show (if x = y then 0 else N.c x y - share T w x y) + share T w x y = N.c x y
