@@ -61,6 +61,7 @@ sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(_HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 
@@ -76,11 +77,187 @@ _bl = _load("qbeta_g3_5two_exact_blocks")
 _bs = _load("qbeta_g3_5two_barodd_substrate")
 _cs = _load("qbeta_g3_5two_classical_strip")
 H, theta = _bl.H, _bl.theta
-Z52_avg = _bs.Z52_avg
 saddles, saddle_data, c1_printed = _cs.saddles, _cs.saddle_data, _cs.c1_printed
 
 WORKDPS = 60
-mp.mp.dps = WORKDPS
+set_compute_dps()
+
+
+_Z52_CACHE = {}
+
+
+def Z52_avg(u0, tau, K=12, r=mp.mpf("1e-4")):
+    """Exact Theorem-22 Z52 circle mean using flint.acb ball arithmetic."""
+    dps_cur = int(mp.mp.dps)
+    dps_s = dps_cur + 12
+    cache_key = (
+        mp.nstr(mp.re(u0), dps_s),
+        mp.nstr(mp.im(u0), dps_s),
+        mp.nstr(mp.re(tau), dps_s),
+        mp.nstr(mp.im(tau), dps_s),
+        int(K),
+        mp.nstr(r, 20),
+        dps_cur,
+    )
+    if cache_key in _Z52_CACHE:
+        return _Z52_CACHE[cache_key]
+    try:
+        import flint  # noqa: PLC0415
+    except ImportError:
+        val = _bs.Z52_avg(u0, tau, K=K, r=r)
+        _Z52_CACHE[cache_key] = val
+        return val
+    acb = flint.acb
+    arb = flint.arb
+    ctx = flint.ctx
+    prev_prec = ctx.prec
+    ctx.prec = max(256, dps_cur * 4 + 96)
+    try:
+        tiny = arb(10) ** (-(dps_cur + 12))
+        one = acb(1)
+        pi_a = arb.pi()
+        i_a = acb(0, 1)
+        euler_cache = {}
+
+        def _to_acb(z):
+            return acb(arb(mp.nstr(mp.re(z), dps_s)), arb(mp.nstr(mp.im(z), dps_s)))
+
+        def _euler_coeffs(q):
+            q_key = (q.real.str(30, radius=False), q.imag.str(30, radius=False))
+            cached = euler_cache.get(q_key)
+            if cached is not None:
+                return cached
+            coeffs = [one]
+            qn = one
+            qtri = one
+            pq = one
+            bound4 = arb(1)
+            for n in range(1, 2000):
+                if n > 1:
+                    qtri = qtri * qn
+                qn = qn * q
+                pq = pq * (one - qn)
+                c = qtri / pq
+                if n & 1:
+                    c = -c
+                coeffs.append(c)
+                bound4 = bound4 * 4
+                if c.abs_upper() * bound4 < tiny:
+                    break
+            euler_cache[q_key] = coeffs
+            return coeffs
+
+        def _qpoch(a, q):
+            if q.abs_lower() > arb("0.5") and a.abs_upper() <= arb(4):
+                coeffs = _euler_coeffs(q)
+                res = acb(0)
+                for c in reversed(coeffs):
+                    res = res * a + c
+                return res
+            prod = one
+            ak = a
+            for _ in range(4000):
+                prod = prod * (one - ak)
+                ak = ak * q
+                if ak.abs_upper() < tiny:
+                    break
+            return prod
+
+        def _theta(x, q):
+            if q.abs_lower() > 1:
+                return one / _theta(x, one / q)
+            rq = q.sqrt()
+            return _qpoch(-rq * x, q) * _qpoch(-rq / x, q)
+
+        def _H_plus(x, y, z, q):
+            s = acb(0)
+            num = one
+            pq = one
+            px = one
+            py = one
+            qn = one
+            q2n = one
+            q2 = q * q
+            for n in range(4000):
+                if n > 0:
+                    qn = qn * q
+                    q2n = q2n * q2
+                    num = num * q2n * z
+                    pq = pq * (one - qn)
+                    px = px * (one - x * qn)
+                    py = py * (one - y * qn)
+                t = num / (pq * px * py)
+                s = s + t
+                if n > 4 and t.abs_upper() < tiny * (1 + s.abs_upper()):
+                    break
+            return _qpoch(q * x, q) * _qpoch(q * y, q) * s
+
+        def _H_minus(x, y, z, q):
+            s = acb(0)
+            num = one
+            pq = one
+            pxi = one
+            pyi = one
+            qn = one
+            w = z / (x * y)
+            inv_x = one / x
+            inv_y = one / y
+            for n in range(4000):
+                if n > 0:
+                    qn = qn * q
+                    num = num * qn * w
+                    pq = pq * (one - qn)
+                    pxi = pxi * (one - qn * inv_x)
+                    pyi = pyi * (one - qn * inv_y)
+                t = num / (pq * pxi * pyi)
+                s = (s - t) if (n & 1) else (s + t)
+                if n > 4 and t.abs_upper() < tiny * (1 + s.abs_upper()):
+                    break
+            return s / (_qpoch(x, q) * _qpoch(y, q))
+
+        def _H(x, y, z, q):
+            if q.abs_upper() < 1:
+                return _H_plus(x, y, z, q)
+            return _H_minus(x, y, z, one / q)
+
+        def _blocks(x, q, qh):
+            inv_x = one / x
+            x2 = x * x
+            inv_x2 = inv_x * inv_x
+            A = _H(x, inv_x, one, q)
+            tB = _theta(-x * qh, q)
+            B = _H(x, x2, x2, q) / (tB * tB)
+            tC = _theta(-x / qh, q)
+            C = _H(inv_x, inv_x2, inv_x2, q) / (tC * tC)
+            return A, B, C
+
+        u0_a = _to_acb(u0)
+        tau_a = _to_acb(tau)
+        r_a = _to_acb(r)
+        ta = tau_a + one / tau_a
+        cA = (i_a * pi_a * (arb(3) / 4 + arb(5) / 12 * ta)).exp()
+        cBC = (i_a * pi_a * (-arb(1) / 4 + arb(1) / 12 * ta)).exp()
+        q_a = (2 * pi_a * i_a * tau_a).exp()
+        inv_qt = (2 * pi_a * i_a / tau_a).exp()
+        qh_a = (pi_a * i_a * tau_a).exp()
+        inv_qth = (pi_a * i_a / tau_a).exp()
+        acc = acb(0)
+        for j in range(K):
+            uj = u0_a + r_a * (2 * pi_a * i_a * j / K).exp()
+            x_a = uj.exp()
+            xt_a = (uj / tau_a).exp()
+            A1, B1, C1 = _blocks(x_a, q_a, qh_a)
+            A2, B2, C2 = _blocks(xt_a, inv_qt, inv_qth)
+            acc = acc + cA * (A1 * A2) + cBC * (B1 * B2 + C1 * C2)
+        res = acc / K
+        val = mp.mpc(
+            mp.mpf(res.real.str(dps_s, radius=False)),
+            mp.mpf(res.imag.str(dps_s, radius=False)),
+        )
+        _Z52_CACHE[cache_key] = val
+        return val
+    finally:
+        ctx.prec = prev_prec
 
 
 def cond_number(M):
@@ -96,6 +273,13 @@ def cond_number(M):
 
 
 def main() -> int:
+    with mp.workdps(WORKDPS):
+        wb, ok = _main_body()
+    wb.save()
+    return 0 if ok else 1
+
+
+def _main_body():
     print("=" * 78)
     print(" 5₂ analytic M-dictionary part 2c-2 — wall-crossing at the "
           "substrate bar-pair")
@@ -199,9 +383,7 @@ def main() -> int:
     # φ_odd ≈ −0.004 — the #3987 value) and a SPURIOUS null branch
     # (|a₂| ≈ 10⁻⁵³, φ_odd ≈ +0.9) non-monotonically in dps.
     def pair_phi_at_dps(dps, with_c1):
-        old = mp.mp.dps
-        mp.mp.dps = dps
-        try:
+        with mp.workdps(dps):
             tt = mp.log(q_at(50))
             us = 2 * tt
             rts = saddles(mp.e ** us)
@@ -226,8 +408,6 @@ def main() -> int:
             aq, ab = amps(1), amps(-1)
             phi = mp.arg(aq[1]) + mp.arg(ab[1])
             a2mag = abs(aq[1])
-        finally:
-            mp.mp.dps = old
         return phi, a2mag
 
     print(f"\n[S1] #3987 σ3-pair strip — precision-instability sweep "
@@ -409,8 +589,7 @@ def main() -> int:
                      source="2-loop reproduces -0.004145 while 1-loop "
                             "differs >3x: the preliminary is truncation-"
                             "dominated")
-    wb.save()
-    return 0 if ok else 1
+    return wb, ok
 
 
 if __name__ == "__main__":

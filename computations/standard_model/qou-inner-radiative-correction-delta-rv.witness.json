@@ -1,0 +1,163 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T16:39:03.661467+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_and_gls_antiderivative_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUInnerRadiativeDeltaRV (SymPy exact algebraic & antiderivative verification)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_below_1e_minus_84",
+      "computed": "1.8747278e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent python-flint arb vs mpmath (with mp.workdps(110)) cross-check for delta_rv^QOU"
+    },
+    {
+      "name": "elastic_born_closed_form_matches_flint_acb_ball_below_1e_minus_90",
+      "computed": "0e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "QOUInnerRadiativeDeltaRV.born_rational_kernel_even_odd_split vs flint.acb.integral"
+    },
+    {
+      "name": "strict_qou_inner_radiative_scale_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUInnerRadiativeDeltaRV.qou_inner_radiative_scale_hierarchy"
+    },
+    {
+      "name": "pqcd_gls_strictly_lowers_axial_box_below_free_parton",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUInnerRadiativeDeltaRV.pqcd_gls_strictly_lowers_axial_box"
+    },
+    {
+      "name": "qou_delta_rv_within_1sigma_of_seng2018_comparison_boundary",
+      "computed": "0.303990150733",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "Comparison-boundary check vs Seng, Gorchtein, Patel & Ramsey-Musolf (2018) PRL 121, 241804: 0.02467 +/- 0.00022"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "qou-inner-radiative-correction-delta-rv",
+  "scriptFile": "qou_inner_radiative_correction_delta_rv_probe.py",
+  "scriptHash": "0c36736c51bf",
+  "scriptCommitSha": "730d0b8e26d95d30f09a36dd5656dccb6b7e9346",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_inner_radiative_correction_delta_rv_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_inner_radiative_correction_delta_rv_probe.py"
+  },
+  "description": "Strangler Drain F25 (Part 1) — First-principles QOU universal EW log + QED RG resummation + Sakurai-VMD (rho, a1) non-perturbative + 3-loop running-QCD GLS gamma-W box inner weak radiative correction delta_rv without external dispersion inputs (110/85-dps); M_Z is the paper's two-stage value (M_Z_anchor of the qcd-running witness; owner tap 2026-12-26)",
+  "data": {
+    "protocol": {
+      "strangler_gap_addressed": "F25",
+      "q0Anchor": "proton",
+      "work_dps": 110,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "uses_external_dispersive_delta_rv": false,
+      "measured_inputs": "none for M_Z: two-stage on-shell M_Z (M_Z_anchor_GeV_85dps of the qcd-running witness, owner tap 2026-12-26)",
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUInnerRadiativeDeltaRV.lean"
+    },
+    "symbolic_verification": {
+      "sirlin_charge_averaging_defect": 0,
+      "weinberg_vmd_two_pole_defect": 0,
+      "finite_mw_propagator_pf_defect": 0,
+      "born_even_odd_split_defect": 0,
+      "gls_3loop_running_qcd_antiderivative_defect": 0
+    },
+    "upstream_qou_certified_scales_85dps": {
+      "alpha_inv_0_QOU": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "alpha_inv_MZ_QOU": "128.9521721051814950620829900778817004259735765076079151592278644288421056488502813277",
+      "M_W_plancherel_QOU_GeV": "80.23967239742224331597797875564438998434211255725862849998498094123724171854962756965",
+      "M_Z_QOU_GeV": "91.05654181847805930563912661745209272321689098626978484037884043350332618784375659974",
+      "M_Z_anchor_measured_GeV": "91.05654181847805930563912661745209272321689098626978484037884043350332618784375659974",
+      "M_Z_key_note": "Both keys hold the paper's two-stage on-shell M_Z (owner tap 2026-12-26 12:56Z); M_Z_anchor_measured_GeV keeps its old name only for existing consumers.",
+      "m_p_QOU_GeV": "0.9382720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "m_rho_ksrf_QOU_GeV": "0.8260706337852811059023903669278035558148559469251758336849144889244505666863284991016",
+      "m_a1_weinberg_QOU_GeV": "1.168240293777282799375280093534020205208660442961223738912034888956503529263802435543",
+      "sqrt_s0_SVZ_QOU_GeV": "1.387865828615457094671311751547581121849328165482032724815257149200401245100763328715",
+      "s0_SVZ_QOU_GeV2": "1.926171558238469324967736379196679906146881478992060855403770743763759602441681588163",
+      "alpha_s_MZ_QOU": "0.1179500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_s_at_sqrt_s0_nf4_QOU": "0.3068983359869270716058747395807967075237439942609797129388456917548364381655779499591",
+      "g_A_cloudy_bag_QOU": "1.265620779200000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mu_S_isoscalar_QOU": "0.8835057800000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inner_radiative_delta_rv_qou_85dps": {
+      "univ_ew_1L_3ln_MZ_mp": "0.01594103130901875515775423348459305177999252520327719614427323371152199303936046694444",
+      "univ_ew_1L_ln_MZ_MW": "0.0001468748843658137293743392102426059624616967748474262605866694359719992141025960567330",
+      "S_qed_RG_factor_mp_to_MZ": "1.022287973460333511582043294909287703188191712779717275305660215460266660694473932822",
+      "delta_HO_QED_RG_resummation": "0.001033265048308504705037650263163634148201679175347680446629237178237336641993310229686",
+      "delta_univ_ew_total": "0.01712117124169307359216622295799929189065590115347230285148914032573132889545637323086",
+      "I_born_vmd_closed_form": "0.7472963579789630082088124943966397333158614914238462313984576728871200314226953989539",
+      "I_born_closed_vs_flint_acb_err": "0e-100",
+      "two_box_VA_born_vmd": "0.002196908245203559697577152928108423054731875531732352364392584030257314896174252354186",
+      "two_box_VA_inelastic_vmd_rho_a1": "0.001046149846670713016840380175376361407589811709625197586319286068502795142041980609410",
+      "two_box_VA_pqcd_free_parton": "0.004712304347542318707039642697037008728449219377184849485758398974793166895581119022399",
+      "two_box_VA_pqcd_2L_GLS": "0.004383797386491816833377963505154419968206845968236797139529827858503609273133029923749",
+      "two_box_VA_pqcd_3L_GLS": "0.004372648499593996042067288644591678653108796256714317984895673530621810566133181892588",
+      "svz_vmd_vs_pqcd_continuity_rel_pct": "2.32040",
+      "box_VA_QOU_total_3L": "0.003807853295734134378242410874038231557715241749035933967803771814690960302174707428092",
+      "two_box_VA_QOU_total_3L": "0.007615706591468268756484821748076463115430483498071867935607543629381920604349414856184",
+      "delta_rv_QOU_2L_GLS": "0.02474802672005916313996171956663849632118443436306664994173083828299504820680563611820",
+      "delta_rv_QOU_total": "0.02473687783316134234865104470607575500608638465154417078709668395511324949980578808704"
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Observed/external dispersion & lattice benchmarks strictly for comparison; NEVER fed into predictions.",
+      "seng_gorchtein_patel_ramsey_musolf_2018": "0.02467 +/- 0.00022 (PRL 121, 241804, 2018)",
+      "qou_rel_pct_vs_seng2018": "0.271090",
+      "qou_pull_sigma_vs_seng2018": "0.303990",
+      "seng2018_box_VA_total": "0.00379 +/- 0.00010 (PRL 121, 241804, 2018)",
+      "qou_box_VA_pull_sigma_vs_seng2018": "0.178533",
+      "seng2018_box_VA_born": "0.00106 +/- 0.00006 (PRL 121, 241804, 2018)",
+      "qou_box_born_pull_sigma_vs_seng2018": "0.640902",
+      "ma_et_al_lattice_2024": "0.02439 +/- 0.00019 (PRL 132, 041901, 2024)",
+      "qou_pull_sigma_vs_ma2024": "1.82567",
+      "cirigliano_et_al_2023": "0.02426 +/- 0.00032 (PLB 838, 137748, 2023)",
+      "qou_pull_sigma_vs_cirigliano2023": "1.49024",
+      "marciano_and_sirlin_2006": "0.02361 +/- 0.00038 (PRL 96, 032002, 2006)",
+      "qou_pull_sigma_vs_ms2006": "2.96547"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): dis-sum-rules-and-crewther-bridge, nucleon-two-body-pion-cloud-moments, qcd-running-alpha-s-and-r-ratio-bridge, qou-hadronic-dispersion-and-analytical-sirlin-mw, quantum-metrology-and-alpha-recoil-bridge, sirlin-delta-r-veltman-top-screening-and-mw-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

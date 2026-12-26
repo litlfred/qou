@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-balanced-dualizing-rigid",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:balanced-dualizing-rigid",
+  "kind": "theorem",
+  "title": "A balanced dualizing complex is rigid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-graded-dualizing-complexes"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-balanced-dualizing-rigid"
+  ],
+  "cites": [
+    "references/yekutieli-zhang1999-auslander-dualizing"
+  ],
+  "tags": [
+    "dualizing-complex",
+    "graded-algebra"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.balanced_dualizing_rigid",
+  "text": "balanced-dualizing-rigid.md",
+  "leanSource": "balanced-dualizing-rigid.lean",
+  "provenance": "authored"
+}

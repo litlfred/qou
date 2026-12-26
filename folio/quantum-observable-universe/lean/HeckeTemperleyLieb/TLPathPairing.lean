@@ -135,8 +135,8 @@ def revInd (K : Type*) [CommRing K] (n : ℕ) (g : IPath A) : IPath A → K :=
   fun p => if ∀ t ≤ n, p.1 t = g.1 (n - t) then 1 else 0
 
 omit [Fintype V] [DecidableRel A] in
-theorem closed_revInd {v : V} {n : ℕ} {g : IPath A} (h0 : g.1 0 = v) (hn : g.1 n = v) :
-    Closed v n (revInd K n g) := by
+theorem closed_revInd {u v : V} {n : ℕ} {g : IPath A} (h0 : g.1 0 = u) (hn : g.1 n = v) :
+    Seg v u n (revInd K n g) := by
   refine ⟨fun p q h => ?_, fun p hp => ?_⟩
   · have : (∀ t ≤ n, p.1 t = g.1 (n - t)) ↔ ∀ t ≤ n, q.1 t = g.1 (n - t) :=
       forall₂_congr fun t ht => by rw [h t ht]
@@ -169,21 +169,22 @@ theorem gMap_vacIdem_eq {v : V} {l : IPath A → K} (hl : Closed v 2 l) (q : IPa
     exact h (h2.2 p h3).1
 
 include hμ in
-/-- **The pairing of closed functions is perfect**: against the reversed path `g` it is a unit times
-the value at `g`. -/
-theorem nest_pairing (v : V) (n : ℕ) : ∃ c : (GObj.mk 1 : GObj T hε) ⟶
-      tensObj (GObj.mk n) (GObj.mk n), ∀ g : IPath A, g.1 0 = v → g.1 (n + 1) = v →
-    ∃ W : Kˣ, ∀ l : IPath A → K, Closed v (n + 1) l →
+/-- **The pairing of functions on paths is perfect**: against the reversed path `g` it is
+a unit times the value at `g`. -/
+theorem nest_pairing_seg (T : MarkovTower δ ε) (H : GraphAction T A w) (n : ℕ) :
+    ∃ c : (GObj.mk 1 : GObj T hε) ⟶
+      tensObj (GObj.mk n) (GObj.mk n), ∀ (u v : V) (g : IPath A), g.1 0 = u → g.1 (n + 1) = v →
+    ∃ W : Kˣ, ∀ l : IPath A → K, Seg u v (n + 1) l →
       gMap H hε (vacIdem ≫ c) (prod (n + 1) l (revInd K (n + 1) g)) =
-        ((W : K) * l g) • eta K A v := by
+        ((W : K) * l g) • eta K A u := by
   obtain ⟨c, hc⟩ := exists_nest (T := T) H hε hμ n (n + n + 1) rfl
-  refine ⟨c, fun g h0 hn => ?_⟩
+  refine ⟨c, fun u v g h0 hn => ?_⟩
   obtain ⟨W, P, ⟨h1, h2⟩, h3⟩ := hc g g rfl
   have hε' : IsUnit ε := isUnit_of_mul_eq_one ε δ (by rw [mul_comm, hε])
   refine ⟨hε'.unit * W, fun l hl => ?_⟩
   have hcl := closed_prod hl (closed_revInd (K := K) h0 hn)
   rw [show n + 1 + (n + 1) = n + n + 1 + 1 by omega] at hcl
-  rw [gMap_comp, gMap_vacIdem_eq H hε (closed_gMap H hε v c hcl) g h0, h3]
+  rw [gMap_comp, gMap_vacIdem_eq H hε (closed_gMap H hε u c hcl) g h0, h3]
   · congr 1
     have e1 : revInd K (n + 1) g (shift (n + 1) P) = 1 := if_pos fun t ht => by
       show P.1 (t + (n + 1)) = _
@@ -200,5 +201,14 @@ theorem nest_pairing (v : V) (n : ℕ) : ∃ c : (GObj.mk 1 : GObj T hε) ⟶
       change p.1 (t + (n + 1)) = _ at this
       rwa [add_comm] at this
     · exact absurd rfl h4
+
+include hμ in
+/-- The case of closed paths. -/
+theorem nest_pairing (v : V) (n : ℕ) : ∃ c : (GObj.mk 1 : GObj T hε) ⟶
+      tensObj (GObj.mk n) (GObj.mk n), ∀ g : IPath A, g.1 0 = v → g.1 (n + 1) = v →
+    ∃ W : Kˣ, ∀ l : IPath A → K, Closed v (n + 1) l →
+      gMap H hε (vacIdem ≫ c) (prod (n + 1) l (revInd K (n + 1) g)) =
+        ((W : K) * l g) • eta K A v :=
+  (nest_pairing_seg hε hμ T H n).imp fun _ hc => hc v v
 
 end QOU.HeckeTemperleyLieb.TLPathPresheaf

@@ -12,7 +12,7 @@
   ],
   "label": "tbl:knot-volumes-verification-table2-data",
   "kind": "table",
-  "title": "Consistency check of $m_\\mu / m_e$, the aether parameter $q$, and $\\hbar_q$",
+  "title": "Consistency check of $m_\\mu / m_e$, the aether deformation parameter $q$, and $\\hbar_q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-knot-volumes-verification"
   ],

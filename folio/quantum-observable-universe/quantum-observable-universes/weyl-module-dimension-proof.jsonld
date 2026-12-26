@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-weyl-module-dimension",
     "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
-    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "leanRef": "qou:QOU.SchurWeyl.QuantumGL.weyl_module_dimension",
   "leanVerified": true,

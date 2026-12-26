@@ -27,7 +27,8 @@ element and need no embedding into $\mathbb{C}$. The same file fixes the exact v
 $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ used as the limit in
 [the volume conjecture for $4_1$](#thm:volume-conjecture-figure-eight-borromean).
 
-That $\langle 4_1 \rangle_N$ equals Kashaev's invariant, and the normalised coloured Jones
-:refterm[polynomial]{#polynomial} at $\zeta_N$, is Kashaev's formula \cite{kashaev1997} together with
-Murakami–Murakami \cite{murakami-murakami2001} and Habiro's cyclotomic expansion
-\cite{habiro2008}; that identification is cited.
+The normalised coloured Jones :refterm[polynomial]{#polynomial} of $4_1$ at $\zeta_N$ is $\langle 4_1 \rangle_N$: this is the case $p = -1$ of
+[the formula for twist knots](#thm:coloured-jones-twist-knots) at $q = e^{\pi i/N}$, where
+$\{N+j\}\{N-j\} = -\{j\}^2 = 2 - 2\cos(2\pi j/N)$. That Kashaev's invariant has the same value is
+Kashaev's formula \cite{kashaev1997} and the theorem of Murakami and Murakami
+\cite{murakami-murakami2001}.

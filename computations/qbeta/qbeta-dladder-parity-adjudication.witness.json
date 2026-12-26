@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T10:46:23.254617+00:00",
-  "commitSha": "e9cbb00acdf19321e854a6b081e1904f29aa11bc",
+  "computedAt": "2026-12-23T17:22:25.298635+00:00",
+  "commitSha": "c253e537f254bb122e7aadd7af7e1c78f26a0a2e",
   "assertions": [
     {
       "name": "reproduces_probeA_perparity_pass_and_40pct_split",
@@ -42,7 +42,7 @@
       "expected": 1.0,
       "passed": true,
       "tolerance": "0.5",
-      "source": "raw dlog-Padé at Method A's OWN per-parity s* FAILS both parities (odd gap 0.509501511736774954671064555818207880477090599102464306123114, even gap 0.479446379847055864549043687477483708954468448349626774708424) while the conformal estimator passes — the PASS/FAIL discrepancy is driven by the conformal map (Probe B's raw-Padé low bias)"
+      "source": "raw dlog-Padé at Method A's OWN per-parity s* FAILS both parities (odd gap 0.509501511736774954671064555818207880477090599102464306123101, even gap 0.479446379847055864549043687477483708954468448349626774708424) while the conformal estimator passes — the PASS/FAIL discrepancy is driven by the conformal map (Probe B's raw-Padé low bias)"
     },
     {
       "name": "exact_dk_over_determination_zero",
@@ -54,15 +54,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 99,
+  "durationMs": 210,
   "computation": "qbeta-dladder-parity-adjudication",
   "scriptFile": "qbeta_dladder_parity_adjudication_probe.py",
-  "scriptHash": "bb3a8adb19e7",
-  "scriptCommitSha": "e9cbb00acdf19321e854a6b081e1904f29aa11bc",
+  "scriptHash": "6c60b7822433",
+  "scriptCommitSha": "c253e537f254bb122e7aadd7af7e1c78f26a0a2e",
   "precisionMetadata": {
-    "compute_dps": 60,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 0,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -71,7 +71,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -400,10 +401,10 @@
       "C4b_raw_pade_at_perparity_sstar": {
         "odd": {
           "s_star": "0.0346305",
-          "raw_rho_pade_w": "0.0123868933387673065259596488865052347504923688697012735019299",
+          "raw_rho_pade_w": "0.0123868933387673065259596488865052347504923688697012735019302",
           "rho_root_w": "0.0252536830085394772334431297366518734822863692098586268163233",
-          "raw_gap": "0.509501511736774954671064555818207880477090599102464306123114",
-          "spread": "0.0533455285798812784743384707298753526249177629686245526546656",
+          "raw_gap": "0.509501511736774954671064555818207880477090599102464306123101",
+          "spread": "0.0533455285798812784743384707298753526249177629686245526547386",
           "raw_gate_pass": false
         },
         "even": {
@@ -411,7 +412,7 @@
           "raw_rho_pade_w": "0.0304358447707155651351713445223165299113665568874833020430081",
           "rho_root_w": "0.0584682222779916378787444990037506053494921923693225622788086",
           "raw_gap": "0.479446379847055864549043687477483708954468448349626774708424",
-          "spread": "0.0661070867451361936720804849179705539135989343808104344668984",
+          "spread": "0.0661070867451361936720804849179705539135989343808104344668972",
           "raw_gate_pass": false
         }
       },
@@ -420,7 +421,7 @@
           "n_gate_pass_on_shared_grid": 4,
           "best": [
             "0.100000000000000000000000000000000000000000000000000000000000",
-            "0.0329889306871212790366032821246100883473202834332830351132452",
+            "0.0329889306871212790366032821246100883473202834332830351131894",
             "0.16929038"
           ]
         },
@@ -428,7 +429,7 @@
           "n_gate_pass_on_shared_grid": 2,
           "best": [
             "0.400000000000000000000000000000000000000000000000000000000000",
-            "0.0491380428690193639861552509873632728425478828045296028594567",
+            "0.0491380428690193639861552509873632728425478828045296028599639",
             "0.23466899"
           ]
         }

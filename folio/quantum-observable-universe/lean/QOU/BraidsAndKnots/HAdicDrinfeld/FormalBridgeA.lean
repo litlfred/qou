@@ -153,11 +153,8 @@ by twists), together with the twist equivalence of `(U𝔤⟦h⟧, Δ, e^{ht/2},
 is in Drinfeld 1990, *Quasi-Hopf algebras* (not held), and Kohno 1987. Theorem A″ alone is
 rational existence only and mentions neither `U_h𝔤` nor Jimbo's R-matrix.
 
-The claim ids below are not numeric, so `cited-result-audit.py` (which matches
-`#theorem:<digits>`) does not register them; Theorem A″ has no claim id in the library's
-`candidates.json`.
-
-Cited result: drinfeld1991-quasitriangular#theorem:A, drinfeld1991-quasitriangular#theorem:B
+This comparison is not Theorem A itself. Theorem A is proved along a tower of nilpotent parameters in
+`TheoremA/Tower.lean` (`exists_compatible_isAssociator`, `compatible_isAssociator_unique`).
 
 **Now proved** in `DrinfeldKohnoThree.drinfeldKohnoCited`, for every `N`, by rigidity of the Hecke
 algebra `H₃(q)` (the Casimir of `H₃` is the intertwiner); the weight condition is part of what is

@@ -445,7 +445,10 @@ def main() -> int:
                "(−1±√5)/2 ×4. Universal for the one-nondividing-oval type, "
                "not Bring-specific; ≠ {±√5, ±1}. Recorded-not-interpreted.",
     )
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "algebraic A5 s-prime residue probe; no q0 parameter dependence",
+    })
     print("\nwitness saved; all assertions passed.")
     return 0
 

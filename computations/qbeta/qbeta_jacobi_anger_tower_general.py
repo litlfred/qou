@@ -294,7 +294,7 @@ def validate_markov_infra():
         return sum(y[lam] * chi(lam, word, q_str, dps) for lam in parts)
 
     parts = partitions(3)
-    q0 = mpf(str(q_at()))
+    q0 = q_at(mp.dps)
     ok = True
     for w, expected in zip(NF_BASIS, TR_M):
         got = tau_M_word(list(w), 3, q0, parts)

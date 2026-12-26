@@ -26,7 +26,9 @@ theorem kpoint_phase_prod {N : ℕ} (hN : 1 ≤ N) (n : ℕ) :
     conv_lhs => rw [I_eq_exp_half_pi]
   have hs : ∑ j ∈ Finset.range n, (-((((((j : ℤ) + 1 : ℤ) : ℝ) * (π / N) : ℝ) : ℂ)) * I)
       = -((((n : ℝ) * (n + 1) / 2 * (π / N) : ℝ) : ℂ)) * I := by
-    rw [← sum_range_succ_cast, Finset.sum_mul, Complex.ofReal_sum]
+    have h2 : (n : ℝ) * (n + 1) / 2 = ∑ j ∈ Finset.range n, (((j : ℤ) + 1 : ℤ) : ℝ) := by
+      linarith [QOU.Core.WhiteheadWindowAlgebra.two_mul_sum_succ (R := ℝ) n]
+    rw [h2, Finset.sum_mul, Complex.ofReal_sum]
     simp only [neg_mul, Finset.sum_neg_distrib, Finset.sum_mul]
   rw [hI, hs, ← Complex.exp_add, whiteheadLinkPhase]
   congr 1

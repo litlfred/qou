@@ -1,0 +1,81 @@
+{
+ "id": "alpha-needed-S-bond-edge",
+ "bean": "qou-o6v0",
+ "prereg": "PREREGISTRATION-bond-edge.md",
+ "site_spacing_fm": "2.1207254",
+ "ratio_212_210": "9.46636",
+ "rows": {
+  "212Po": {
+   "sharp": "0.118",
+   "needed_S": "0.0689339",
+   "dex_shift": "-0.23345",
+   "depth_MeV": "183.517",
+   "R_touch_fm": "8.80498",
+   "R_ball_fm": "6.94445",
+   "inner_turning_fm": "8.63486"
+  },
+  "214Po": {
+   "sharp": "0.172",
+   "needed_S": "0.111442",
+   "dex_shift": "-0.18848",
+   "depth_MeV": "184.432",
+   "R_touch_fm": "8.82716",
+   "R_ball_fm": "6.96663",
+   "inner_turning_fm": "8.6093"
+  },
+  "222Rn": {
+   "sharp": "0.235",
+   "needed_S": "0.202167",
+   "dex_shift": "-0.065357",
+   "depth_MeV": "185.688",
+   "R_touch_fm": "8.91453",
+   "R_ball_fm": "7.054",
+   "inner_turning_fm": "8.58205"
+  },
+  "210Po": {
+   "sharp": "0.0091",
+   "needed_S": "0.00728199",
+   "dex_shift": "-0.096791",
+   "depth_MeV": "190.961",
+   "R_touch_fm": "8.78265",
+   "R_ball_fm": "6.92212",
+   "inner_turning_fm": "8.47591"
+  },
+  "226Ra": {
+   "sharp": "0.217",
+   "needed_S": "0.213353",
+   "dex_shift": "-0.0073611",
+   "depth_MeV": "186.411",
+   "R_touch_fm": "8.95741",
+   "R_ball_fm": "7.09688",
+   "inner_turning_fm": "8.57515"
+  },
+  "238U": {
+   "sharp": "0.280",
+   "needed_S": "0.338505",
+   "dex_shift": "0.082406",
+   "depth_MeV": "184.538",
+   "R_touch_fm": "9.08305",
+   "R_ball_fm": "7.22252",
+   "inner_turning_fm": "8.63045"
+  }
+ },
+ "exploratory_210Po_10_nodes": {
+  "needed_S": "0.01129",
+  "depth_MeV": "169.068",
+  "ratio_212_210": "6.10573"
+ },
+ "checks": {
+  "K1_within_1.5": true,
+  "K2_spread_below_0.4": true,
+  "K3_ratio_11_to_18": false,
+  "K4_no_S_above_1": true
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-24T07:33:10.422884+00:00",
+ "scriptFile": "bond_edge_probe.py",
+ "scriptHash": "a89c6c050865",
+ "commitSha": "ffc58cc616ccc4d1b7fa649d7d2e9bb1ba2bdd9d"
+}

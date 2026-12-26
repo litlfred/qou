@@ -1,0 +1,283 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T10:16:02.284100+00:00",
+  "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+  "assertions": [
+    {
+      "name": "stage_t2_symbolic_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.NPTwoSectorPathwayA (all Stage-T2 [CommRing R] identities)"
+    },
+    {
+      "name": "universal_wl_sub_gl_electric_magnetic_equality_95dps",
+      "computed": "1.40450290641e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "I_E^{GL}(k) - I_E^{WL}(k) == I_M^{WL}(k) - I_M^{GL}(k) == Delta_sub(k)"
+    },
+    {
+      "name": "reeb_su6_q2_minus_5_once_subtracted_shift_law_exact",
+      "computed": "2.80900581282e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "dm_EM^{WL} - dm_EM^{GL} == (alpha_EM/(2 pi)) m_p * ((q_0^2 - 5)/q_0^2) * Delta_sub"
+    },
+    {
+      "name": "flint_arb_ball_enclosure_matches_mpmath_within_1e84",
+      "computed": "2.67979154543e-93",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "python-flint arb 95-dps certified ball enclosure for Pathway A1 Delta m_np"
+    },
+    {
+      "name": "typeB_dominates_borromean_and_clears_4me_cottingham_threshold",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "typeB_strictly_dominates_borromean (2.721 > 2.044 > 1.371 MeV) & pathwayB_cottingham_incompatibility (dm_Bor + dm_EM = -0.045 MeV < 0)"
+    },
+    {
+      "name": "sachs_dipole_radius_lock_eliminates_A2_and_closes_delta_m_np_within_40_eV",
+      "computed": "35.37331685",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "40",
+      "source": "Pathway A1: +35.373 eV (+0.002735% on Delta m_np, +0.03765 ppm on m_n), 3 q_0^2 = 3.696 < 4"
+    },
+    {
+      "name": "pathway_A1_improves_delta_m_np_and_mn_accuracy_by_over_450x_vs_R2",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "487.46x error reduction over single-scale R2 baseline (-1.333% / -18.35 ppm)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 176,
+  "computation": "np-two-sector-pathway-a",
+  "scriptFile": "np_two_sector_pathway_a_probe.py",
+  "scriptHash": "8cc2f28c0881",
+  "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 60,
+    "guard_digits": 35,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/np_two_sector_pathway_a_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/np_two_sector_pathway_a_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit certification of Gap #9 Two-Sector Pathway A (Type-B (3,1) strong isospin + Reeb-dipole Walker-Loud once-subtracted SU(6) Cottingham EM + radius-self-consistent Foldy-Darwin recoil 1 - 1/(96 q_0^2)), bypassing all five single-scale R2 T^3 obstructions (#18900), eliminating Pathways A2/A3/B1/B2 algebraically, and improving Delta m_np & m_n accuracy by 487.5x (+35.37 eV, +0.002735%, +0.03765 ppm).",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selection_status": "uniquely_selected_by_structural_laws_zero_fit",
+    "calibration_inputs": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "vol_4_1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "alpha_EM_inv_FormB_85dps": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+      "alpha_EM_FormB_85dps": "0.007297352566996606733739295319743013923484321819212778810739297977974365056056187066106",
+      "form_b_cubic_residual": "3.75304991375e-90",
+      "m_p_calibrated_MeV": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "m_e_MeV": "0.5109989506900000000000000"
+    },
+    "stage_t2_symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "typeB_dominates_borromean_all_u_coeffs_positive": true,
+      "typeB_dominates_borromean_u_coeffs_high_to_low": [
+        1,
+        11,
+        58,
+        191,
+        433,
+        706,
+        842,
+        731,
+        448,
+        180,
+        40,
+        2
+      ],
+      "wl_sub_gl_arccos_cancellation_exact": true,
+      "wl_sub_gl_universal_electric_magnetic_equality_exact": true,
+      "reeb_su6_q2_minus_5_shift_exact": true,
+      "reeb_cleared_rational_kernel_exact": true,
+      "sachs_dipole_radius_96q2_lock_exact": true,
+      "pathwayA2_mismatch_32_4_minus_3q2_exact": true
+    },
+    "flint_arb_ball_certification": {
+      "dm_np_A1_arb_mid_MeV": "1.293367883316851718414418818108837517487136605883281641150739731230604046979426567957",
+      "dm_np_A1_arb_rad_MeV": "2.655667119e-104",
+      "m_n_A1_arb_mid_MeV": "939.5654573106410990823544188181088375174871366058832816411507397312306040469794265680",
+      "m_n_A1_arb_rad_MeV": "1.418826621e-103",
+      "universal_sub_identity_arb_upper": "7.471552024e-105",
+      "mpmath_vs_arb_abs_diff_MeV": "2.67979154543e-93"
+    },
+    "r2_single_scale_baseline_closed_by_18900": {
+      "dm_np_R2_MeV": "1.276089435839249790793450339633060718126421813608166112240122810158706812558987588064",
+      "dm_np_R2_rel_pct": "-1.33322823229",
+      "m_n_R2_MeV": "939.5481788631634971547334503396330607181264218136081661122401228101587068125589875881",
+      "m_n_R2_rel_ppm": "-18.3521832901",
+      "q_beta_R2_MeV": "0.7650904851492497907934503396330607181264218136081661122401228101587068125589875880638",
+      "q_beta_R2_rel_pct": "-2.20405656328"
+    },
+    "pathway_A1_two_sector_components": {
+      "dm_strong_TypeB_31_MeV": "2.720654922507247926922073370523504273235937901322499233140705068391794738957761377871",
+      "dm_strong_TypeB_pull_vs_BMW2015_comb_sigma": "0.6822472042",
+      "dm_strong_Borromean_13268_MeV": "1.371092852664098584609741368713076004331632053523800035028397583856859204534606253406",
+      "typeB_over_borromean_ratio": "1.98429662675353",
+      "four_m_e_cottingham_threshold_MeV": "2.04399580276000",
+      "Lambda_D_Reeb_MeV": "845.3064806904329810215120246316701101633967985890776341288542189692222786751229845501",
+      "r_p_Reeb_fm": "0.8086542894543697938006789",
+      "kappa_Reeb": "0.4504591419778707460804114412405469680073708133052770903455590928614115323281165593852",
+      "I_E_WL": "0.7041677897211956575601126034713302689212914921912034113123913078188238512580257486202",
+      "I_M_WL": "0.1467344860404628551279607827259571521882902797472353308251861035228202852076233861411",
+      "I_E_GL": "0.8909255527763330010686720143974582389865636731159604223982550662874216520252108403639",
+      "I_M_GL": "-0.04002327701467448838059862820017081787698190117752168026067765494577751555956170560266",
+      "Delta_sub_universal": "0.1867577630551373435085594109261279700652721809247570110858637584685978007671850917437",
+      "universal_E_sub_resid": "1.40450290641e-96",
+      "universal_M_sub_resid": "0.0",
+      "dm_EM_GL_Reeb_SU6_MeV": "-0.7938601758812490549440130571882583676089721967107523080113882514721046665547111216799",
+      "dm_EM_WL_minus_GL_shift_MeV": "-0.6223985500788564934659753251433254987407638475203717717407892901687852971027227035513",
+      "su6_q2_minus_5_shift_law_resid_MeV": "2.80900581282e-96",
+      "dm_EM_WL_Reeb_SU6_MeV": "-1.416258725960105548409988382331583866349736044231124079752177541640889963657433825231",
+      "dm_static_two_sector_MeV": "1.304396196547142378512084988191920406886201857091375153388527526750904775300327552639",
+      "D_FD_Reeb_96q0sq": "118.2770356000093374019012",
+      "foldy_darwin_recoil_A1_keV": "-11.02831323029066009766617"
+    },
+    "pathway_A1_certified_observables": {
+      "dm_np_pred_MeV": "1.293367883316851718414418818108837517487136605883281641150739731230604046979426567957",
+      "dm_np_exp_MeV": "1.2933325100000000000",
+      "dm_np_err_eV": "35.3733168517184",
+      "dm_np_rel_pct": "0.00273505201316856",
+      "dm_np_pull_sigma": "93.08767593",
+      "m_n_pred_MeV": "939.5654573106410990823544188181088375174871366058832816411507397312306040469794265680",
+      "m_n_exp_MeV": "939.56542194000000000",
+      "m_n_rel_ppm": "0.0376457458662640",
+      "m_n_pull_sigma": "73.68883562",
+      "q_beta_pred_MeV": "0.7823689326268517184144188181088375174871366058832816411507397312306040469794265679569",
+      "q_beta_exp_MeV": "0.78233355931000000000",
+      "q_beta_rel_pct": "0.00452151341723304",
+      "q_beta_pull_sigma": "93.08766767",
+      "accuracy_improvement_factor_vs_R2": "487.4599188",
+      "formB_vs_codata_alpha_shift_eV": "0.000518928391730"
+    },
+    "eliminated_competing_pathways": {
+      "A2_4compton_radius_mismatch": {
+        "three_q0_sq": "3.69615736250029",
+        "denom_mismatch_128_minus_96q0sq": "9.72296439999066",
+        "dm_np_pred_MeV": "1.294205601261617828679959",
+        "dm_np_err_eV": "873.091261617829",
+        "obstruction": "Violates Sachs dipole radius lock Lambda_D^2 r_p^2 = 12 (3 q_0^2 = 3.696 < 4)"
+      },
+      "A3_dgg_em_quad_double_counting": {
+        "dm_np_pred_MeV": "1.286123787688537374851503",
+        "dm_np_err_eV": "-7208.72231146263",
+        "obstruction": "Double-counts magnetic Cottingham G_M^2 already integrated in Walker-Loud EM"
+      },
+      "B_borromean_cottingham_incompatibility": {
+        "dm_bor_plus_WL_cottingham_MeV": "-0.0451658732960070",
+        "dm_np_B1_quad_4compton_MeV": "1.291229140601128508298063",
+        "dm_np_B1_err_eV": "-2103.36939887149",
+        "obstruction": "Fails bare_qcd_isospin_lower_bound (> 4 m_e) and gives m_n < m_p under Cottingham EM"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: CODATA 2022 nucleon masses and lattice/dispersive QCD-QED benchmarks (BMW 2015, WLCM 2012, GLR 2020) are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "dm_np_MeV": {
+          "value": "1.29333251000",
+          "uncertainty": "3.80000e-7",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "m_n_MeV": {
+          "value": "939.565421940",
+          "uncertainty": "4.80000e-7",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "q_beta_MeV": {
+          "value": "0.782333559310",
+          "uncertainty": "3.80000e-7",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002 (Q_beta = m_n - m_p - m_e)",
+          "role": "experimental_comparison_target_only"
+        },
+        "alpha_EM_codata2022": {
+          "value": "0.007297352564300",
+          "uncertainty": "1.1e-12",
+          "units": "dimensionless",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "bmw2015_dm_qcd_MeV": {
+          "value": "2.52",
+          "uncertainty": "0.17 (stat) +/- 0.24 (syst)",
+          "units": "MeV",
+          "dataset": "BMW 2015 (lattice QCD+QED)",
+          "citation": "Sz. Borsanyi et al. (BMW Collaboration), Ab initio calculation of the neutron-proton mass difference, Science 347, 1452 (2015), arXiv:1406.4088, DOI:10.1126/science.1257050",
+          "role": "experimental_comparison_target_only"
+        },
+        "bmw2015_dm_qed_MeV": {
+          "value": "-1.00",
+          "uncertainty": "0.16",
+          "units": "MeV",
+          "dataset": "BMW 2015 (lattice QCD+QED)",
+          "citation": "Sz. Borsanyi et al. (BMW Collaboration), Ab initio calculation of the neutron-proton mass difference, Science 347, 1452 (2015), arXiv:1406.4088, DOI:10.1126/science.1257050",
+          "role": "experimental_comparison_target_only"
+        },
+        "wlcm2012_dm_em_MeV": {
+          "value": "-1.30",
+          "uncertainty": "0.47",
+          "units": "MeV",
+          "dataset": "Walker-Loud, Carlson & Miller 2012 (dispersive Cottingham)",
+          "citation": "A. Walker-Loud, C. E. Carlson, and G. A. Miller, The Electromagnetic Self-Energy Contribution to M_p - M_n and the Isovector Nucleon Magnetic Polarizability, Phys. Rev. Lett. 108, 232301 (2012), arXiv:1203.0254, DOI:10.1103/PhysRevLett.108.232301",
+          "role": "experimental_comparison_target_only"
+        },
+        "glr2020_dm_em_MeV": {
+          "value": "-0.58",
+          "uncertainty": "0.16",
+          "units": "MeV",
+          "dataset": "Gasser, Leutwyler & Rusetsky 2020 (dispersive Cottingham)",
+          "citation": "J. Gasser, H. Leutwyler, and A. Rusetsky, Sum rule for the Compton amplitude and implications for the proton-neutron mass difference, Eur. Phys. J. C 80, 1121 (2020), arXiv:2008.05806, DOI:10.1140/epjc/s10052-020-08615-2",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

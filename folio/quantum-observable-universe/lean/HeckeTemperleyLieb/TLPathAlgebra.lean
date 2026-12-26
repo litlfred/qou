@@ -34,31 +34,38 @@ variable {K : Type*} [CommRing K] {V : Type*} [Fintype V] [DecidableEq V] {A : V
   [DecidableRel A] {w : V → V → K} {δ ε : K} {T : MarkovTower δ ε} (H : GraphAction T A w)
   (hε : δ * ε = 1) (v : V)
 
-/-- The closed functions fixed by the idempotent of `X`. -/
-def elems (X : TLMonObj T hε) : Submodule K (IPath A → K) where
-  carrier := {l | Closed v (X.X.a + 1) l ∧ gMap H hε X.p l = l}
+/-- The functions on the paths from `u` to `v` that are fixed by the idempotent of `X`. -/
+def segs (u v : V) (X : TLMonObj T hε) : Submodule K (IPath A → K) where
+  carrier := {l | Seg u v (X.X.a + 1) l ∧ gMap H hε X.p l = l}
   add_mem' := fun ha hb => ⟨closed_add ha.1 hb.1, by rw [map_add, ha.2, hb.2]⟩
   zero_mem' := ⟨closed_zero, map_zero _⟩
   smul_mem' := fun c _ h => ⟨closed_smul c h.1, by rw [map_smul, h.2]⟩
 
-theorem gMap_mem {X Y : TLMonObj T hε} (f : X ⟶ Y) {l : IPath A → K}
-    (hl : l ∈ elems H hε v Y) : gMap H hε f.f l ∈ elems H hε v X :=
+theorem gMap_mem {u : V} {X Y : TLMonObj T hε} (f : X ⟶ Y) {l : IPath A → K}
+    (hl : l ∈ segs H hε u v Y) : gMap H hε f.f l ∈ segs H hε u v X :=
   ⟨closed_gMap H hε v f.f hl.1, by rw [← gMap_comp, f.comm_left]⟩
 
-/-- **The presheaf of closed functions**, `K`-linear on the Temperley–Lieb category. -/
-noncomputable def pathLin : LinPresheaf K (TLMonObj T hε) where
-  obj X := elems H hε v X
+/-- **The presheaf of functions on the paths from `u` to `v`**, `K`-linear on the
+Temperley–Lieb category. -/
+noncomputable def segLin (u v : V) : LinPresheaf K (TLMonObj T hε) where
+  obj X := segs H hε u v X
   res f := (gMap H hε f.f).restrict fun _ hl => gMap_mem H hε v f hl
   res_id x := Subtype.ext x.2.2
   res_comp f g z := Subtype.ext (gMap_comp H hε f.f g.f z.1)
   res_add f g y := Subtype.ext (LinearMap.congr_fun (gMap_add H hε f.f g.f) y.1)
   res_smul c f y := Subtype.ext (LinearMap.congr_fun (gMap_smul H hε c f.f) y.1)
 
+/-- The closed functions fixed by the idempotent of `X`. -/
+abbrev elems (X : TLMonObj T hε) : Submodule K (IPath A → K) := segs H hε v v X
+
+/-- The presheaf of closed functions. -/
+noncomputable abbrev pathLin : LinPresheaf K (TLMonObj T hε) := segLin H hε v v
+
 variable {μ : V → Kˣ} (hμ : ∀ a x, A a x → w a x = ((μ x * (μ a)⁻¹ : Kˣ) : K))
 
 include hμ in
-theorem prod_mem {X Y : TLMonObj T hε} {l m : IPath A → K} (hl : l ∈ elems H hε v X)
-    (hm : m ∈ elems H hε v Y) : prod (X.X.a + 1) l m ∈ elems H hε v (X ⊗ Y) := by
+theorem prod_mem {u : V} {X Y : TLMonObj T hε} {l m : IPath A → K} (hl : l ∈ segs H hε u v X)
+    (hm : m ∈ elems H hε v Y) : prod (X.X.a + 1) l m ∈ segs H hε u v (X ⊗ Y) := by
   refine ⟨?_, ?_⟩
   · have := closed_prod hl.1 hm.1
     rwa [show X.X.a + 1 + (Y.X.a + 1) = (X ⊗ Y).X.a + 1 from ?_] at this

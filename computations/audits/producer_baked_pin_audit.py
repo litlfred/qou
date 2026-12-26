@@ -81,7 +81,7 @@ ANCHORS = {
 #   muon-retired vs -codata2018 2.8e-12
 #
 # TOL resolves the vintage; FAMILY_TOL resolves proton-vs-muon but not the
-# vintage; TRUNC_TOL is wider than the proton/muon gap, so anything matching
+# vintage; COARSE_PIN_TOL is wider than the proton/muon gap, so anything matching
 # only at that width is genuinely unattributable and is reported as such.
 #
 # An earlier draft used a single 1e-6 window --- ~100x the proton/muon gap ---
@@ -90,7 +90,7 @@ ANCHORS = {
 # resolve does not blur the answer, it silently returns the first candidate.
 TOL = Fraction(1, 10**13)
 FAMILY_TOL = Fraction(1, 10**9)
-TRUNC_TOL = Fraction(1, 10**7)
+COARSE_PIN_TOL = Fraction(1, 10**7)
 
 
 def _within(v, tol):
@@ -138,7 +138,7 @@ def _anchor(v):
             return "proton"
         return "ambiguous:" + "|".join(sorted(fam))
 
-    loose = _within(v, TRUNC_TOL)
+    loose = _within(v, COARSE_PIN_TOL)
     if len(loose) > 1:
         return "ambiguous:truncated"
     if len(loose) == 1:

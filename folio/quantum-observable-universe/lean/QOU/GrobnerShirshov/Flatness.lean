@@ -138,9 +138,10 @@ verbatim (same hypotheses, same conclusion) and is removed with it
     (`RewritingSystem.rules` is a `Set`); a rule-by-rule match of two finite
     lists, the form this theorem had before, implies it.
 
-    Reference: Bergman 1978, §5 (filtered deformations preserve
-    the leading-term ideal). -/
--- Ref: [bergman1978] https://doi.org/10.1016/0001-8708(78)90010-5 §5 (filtered deformations preserve the leading-term ideal / normal forms)
+    Reference: Bergman 1978, §5.1 (a reduction system with the same
+    reducible monomials has the same irreducible monomials and the same
+    normal form). -/
+-- Ref: [bergman1978] https://doi.org/10.1016/0001-8708(78)90010-5 §5.1 (same reducible monomials give the same irreducible monomials and normal form)
 theorem normal_forms_preserved
     {G : Type u} {k : Type v} [Ring k] [DecidableEq G]
     (ord : AdmissibleOrder G)

@@ -5,9 +5,10 @@ import sys
 import pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools/qou-substrate/python"))
 import mpmath as mp
 from qou_substrate.constants import q_at
+from qou_substrate.precision import set_compute_dps
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from exact_algebraic import certified_real_root, schwinger_branch  # noqa: E402
-mp.mp.dps = 80
+set_compute_dps(80)
 q = mp.mpf(q_at(80))
 def qi(n): return (q**n - q**-n)/(q - 1/q)
 T0 = q*qi(9)*qi(10); z = mp.mpf(2)/(3*mp.pi); T = T0 + z

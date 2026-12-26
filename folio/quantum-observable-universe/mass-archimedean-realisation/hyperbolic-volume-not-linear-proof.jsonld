@@ -12,13 +12,10 @@
   ],
   "label": "prf:hyperbolic-volume-not-linear",
   "kind": "proof",
-  "title": "Proof that the hyperbolic volume of closures is not linear on the Hecke algebra",
+  "title": "Proof that the volume of closures is linear on the Hecke algebra only for at most two strands",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-hyperbolic-volume-not-linear"
-  ],
-  "cites": [
-    "references/martelli2016",
-    "references/thurston1978"
+    "papers/quantum-observable-universe/blocks/lem-hyperbolic-volume-not-linear",
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-simplicial-volume"
   ],
   "text": "hyperbolic-volume-not-linear-proof.md",
   "provenance": "authored"

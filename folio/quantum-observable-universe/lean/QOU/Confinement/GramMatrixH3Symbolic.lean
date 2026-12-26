@@ -482,7 +482,26 @@ theorem gram_scale_rel (u : ℝ) (hu : u ≠ 0) :
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Matrix.diagonal, gramMatrix,
       gramScaled, gramScaledEntry, gramEntry, Lval] <;>
-    field_simp <;> ring
+    (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first
+      | ring1
+      | linear_combination (u*(u^2 + 1)) * mul_inv_cancel₀ h1
+      | linear_combination (u^2*((u ^ 2 + 1)⁻¹*u^2 + (u ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ h1
+      | linear_combination ((u^2 + 1)*(u^2 + u - 1)) * mul_inv_cancel₀ h1
+      | linear_combination (u^3*(u^2 + 1)) * mul_inv_cancel₀ h1
+      | linear_combination (u*(u^2 + 1)^2*(u^2 + u - 1)) * mul_inv_cancel₀ hu
+      | linear_combination (u^4*((u ^ 2 + 1)⁻¹*u^2 + (u ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ h1
+      | linear_combination (u^2*(u^2 + 1)*(u^2 + u - 1)) * mul_inv_cancel₀ h1
+      | linear_combination ((u ^ 2 + 1)⁻¹^2*(u^2 + 1)^2*(u⁻¹*u + 1)*(u^4 + u - 1)*(u^4 + u^3 - 1)) * mul_inv_cancel₀ hu + ((u^4 + u - 1)*(u^4 + u^3 - 1)*((u ^ 2 + 1)⁻¹*u^2 + (u ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ h1
+      | linear_combination (u^6*((u ^ 2 + 1)⁻¹*u^2 + (u ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ h1
+      | linear_combination (u^4*(u^2 + 1)*(u^2 + u - 1)) * mul_inv_cancel₀ h1
+      | linear_combination ((u ^ 2 + 1)⁻¹^2*u^2*(u^2 + 1)^2*(u⁻¹*u + 1)*(u^4 + u - 1)*(u^4 + u^3 - 1)) * mul_inv_cancel₀ hu + (u^2*(u^4 + u - 1)*(u^4 + u^3 - 1)*((u ^ 2 + 1)⁻¹*u^2 + (u ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ h1
+      | linear_combination (u^2*(u^2 + 1)^2*(u⁻¹*u + 1)*(u^2 + u - 1)^2) * mul_inv_cancel₀ hu
+      | linear_combination ((u ^ 2 + 1)⁻¹*(u^2 + 1)^2*(u⁻¹*u + 1)*(u⁻¹^2*u^2 + 1)*(u^10 + u^9 - u^8 - u^5 + u^2 + u - 1)) * mul_inv_cancel₀ hu + ((u^2 + 1)*(u^10 + u^9 - u^8 - u^5 + u^2 + u - 1)) * mul_inv_cancel₀ h1
+      | linear_combination (u^6*(u^2 + 1)*(u^2 + u - 1)) * mul_inv_cancel₀ h1
+      | linear_combination ((u ^ 2 + 1)⁻¹^2*u^4*(u^2 + 1)^2*(u⁻¹*u + 1)*(u^4 + u - 1)*(u^4 + u^3 - 1)) * mul_inv_cancel₀ hu + (u^4*(u^4 + u - 1)*(u^4 + u^3 - 1)*((u ^ 2 + 1)⁻¹*u^2 + (u ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ h1
+      | linear_combination ((u ^ 2 + 1)⁻¹*u^2*(u^2 + 1)^2*(u⁻¹*u + 1)*(u⁻¹^2*u^2 + 1)*(u^10 + u^9 - u^8 - u^5 + u^2 + u - 1)) * mul_inv_cancel₀ hu + (u^2*(u^2 + 1)*(u^10 + u^9 - u^8 - u^5 + u^2 + u - 1)) * mul_inv_cancel₀ h1
+      | linear_combination ((u^2 + 1)^2*(u⁻¹*u + 1)*(u⁻¹^2*u^2 - u⁻¹*u + 1)*(u⁻¹^2*u^2 + u⁻¹*u + 1)*(u^12 + u^11 - 2*u^10 - u^9 + 2*u^8 + u^7 - u^6 - u^5 + 2*u^4 + u^3 - 2*u^2 - u + 1)) * mul_inv_cancel₀ hu
 
 set_option maxHeartbeats 40000000 in
 set_option maxRecDepth 8000 in
@@ -500,7 +519,7 @@ theorem gram_det_eq (u : ℝ) (hu : u ≠ 0) :
     rw [← hLd, ← Matrix.det_diagonal, ← Matrix.det_mul, gram_scale_rel u hu, gramScaled_det]
   rw [eq_div_iff (by positivity : (u^10*(u^2+1)^12 : ℝ) ≠ 0)]
   have hu10 : (u:ℝ)^10 ≠ 0 := pow_ne_zero 10 hu
-  field_simp at key ⊢
+  apply mul_left_cancel₀ (pow_ne_zero 8 hu)
   linear_combination key
 
 set_option maxHeartbeats 40000000 in
@@ -587,8 +606,8 @@ noncomputable def markovWeightD (q : ℝ) : ℝ := q^3 / (q^2 + 1)
 theorem markovWeightD_root (q : ℝ) : (q^2 + 1) * markovWeightD q - q^3 = 0 := by
   have hd : (q^2 + 1) ≠ 0 := by positivity
   simp only [markovWeightD]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^3) * (mul_inv_cancel₀ hd)
 
 /-- The 36 Gram entries on the H_3(q) NF basis in **convention D**, as
     rational functions of `q`. Every denominator is a power of `q² + 1`,
@@ -681,7 +700,11 @@ theorem gramMatrixD_mulVec_radical (q : ℝ) :
   ext i
   simp only [Matrix.mulVec, dotProduct, gramMatrixD, Matrix.of_apply,
     Fin.sum_univ_six, gramRadicalD, Pi.zero_apply]
-  fin_cases i <;> simp only [gramEntryD] <;> field_simp <;> ring
+  fin_cases i <;> simp only [gramEntryD] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first
+      | ring1
+      | linear_combination (-q^3*((q ^ 2 + 1)⁻¹*q^2 - (q ^ 2 + 1)⁻¹ - 1)) * mul_inv_cancel₀ hd
+      | linear_combination (-(q ^ 2 + 1)⁻¹*q^2) * mul_inv_cancel₀ hd
 
 /-- **THEOREM.** `det G_D(q) = 0` for every real `q`.
 
@@ -734,7 +757,15 @@ theorem gramMatrixD_eq_general (q : ℝ) (hq : q ≠ 0) :
   have hd : (q ^ 2 + 1) ≠ 0 := by positivity
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [gramMatrixD, gramEntryD, QOU.Machinery.H3.gramMatrix] <;> field_simp <;> ring
+    simp [gramMatrixD, gramEntryD, QOU.Machinery.H3.gramMatrix] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first
+      | ring1
+      | linear_combination ((q ^ 2 + 1)⁻¹*q⁻¹*q^4) * mul_inv_cancel₀ hd + (-(q ^ 2 + 1)⁻¹*q^3*((q ^ 2 + 1)⁻¹ - 1)) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹*q) * mul_inv_cancel₀ hd + (1 - (q ^ 2 + 1)⁻¹) * mul_inv_cancel₀ hq
+      | linear_combination ((q ^ 2 + 1)⁻¹*q⁻¹^2*q^4*(q - 1)*(q + 1)) * mul_inv_cancel₀ hd + (-(q ^ 2 + 1)⁻¹*q^2*((q ^ 2 + 1)⁻¹*q⁻¹*q^5 + (q ^ 2 + 1)⁻¹*q⁻¹*q^3 - (q ^ 2 + 1)⁻¹*q⁻¹*q - (q ^ 2 + 1)⁻¹*q^4 + (q ^ 2 + 1)⁻¹*q^2 - (q ^ 2 + 1)⁻¹ - q⁻¹*q^3 + q⁻¹*q - q^2)) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹^2*q^2*(2*(q ^ 2 + 1)⁻¹*q^4 - (q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ hd + (-2*(q ^ 2 + 1)⁻¹^2*q⁻¹*q^7 - 2*(q ^ 2 + 1)⁻¹^2*q⁻¹*q^5 - (q ^ 2 + 1)⁻¹^2*q⁻¹*q - 2*(q ^ 2 + 1)⁻¹^2*q^4 - (q ^ 2 + 1)⁻¹^2 + 2*(q ^ 2 + 1)⁻¹*q⁻¹*q^5 - 2*(q ^ 2 + 1)⁻¹*q⁻¹*q^3 + 2*(q ^ 2 + 1)⁻¹*q^4 + q⁻¹*q + 1) * mul_inv_cancel₀ hq
+      | linear_combination ((q ^ 2 + 1)⁻¹*q⁻¹^3*q^4*(q^4 - q^2 + 1)) * mul_inv_cancel₀ hd + (-(q ^ 2 + 1)⁻¹*q*((q ^ 2 + 1)⁻¹*q⁻¹^2*q^8 - (q ^ 2 + 1)⁻¹*q⁻¹^2*q^4 + (q ^ 2 + 1)⁻¹*q⁻¹^2*q^2 + (q ^ 2 + 1)⁻¹*q⁻¹*q^7 + 3*(q ^ 2 + 1)⁻¹*q⁻¹*q^5 - (q ^ 2 + 1)⁻¹*q⁻¹*q^3 + (q ^ 2 + 1)⁻¹*q⁻¹*q - 2*(q ^ 2 + 1)⁻¹*q^6 + (q ^ 2 + 1)⁻¹*q^4 - (q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ - q⁻¹^2*q^6 + q⁻¹^2*q^4 - q⁻¹^2*q^2 - q⁻¹*q^5 + q⁻¹*q^3 - q^4 - q^2)) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹^4*q^4*((q ^ 2 + 1)⁻¹*q^6 + (q ^ 2 + 1)⁻¹*q^2 + 1)) * mul_inv_cancel₀ hd + (-(q ^ 2 + 1)⁻¹^2*q⁻¹^3*q^11 - (q ^ 2 + 1)⁻¹^2*q⁻¹^3*q^9 - (q ^ 2 + 1)⁻¹^2*q⁻¹^3*q^7 - 2*(q ^ 2 + 1)⁻¹^2*q⁻¹^3*q^5 - (q ^ 2 + 1)⁻¹^2*q⁻¹^2*q^10 - (q ^ 2 + 1)⁻¹^2*q⁻¹^2*q^8 + 3*(q ^ 2 + 1)⁻¹^2*q⁻¹^2*q^6 - 2*(q ^ 2 + 1)⁻¹^2*q⁻¹^2*q^4 - (q ^ 2 + 1)⁻¹^2*q⁻¹*q^9 - 7*(q ^ 2 + 1)⁻¹^2*q⁻¹*q^7 - 2*(q ^ 2 + 1)⁻¹^2*q⁻¹*q^3 + 3*(q ^ 2 + 1)⁻¹^2*q^8 - (q ^ 2 + 1)⁻¹^2*q^6 - 2*(q ^ 2 + 1)⁻¹^2*q^2 + (q ^ 2 + 1)⁻¹*q⁻¹^3*q^9 - (q ^ 2 + 1)⁻¹*q⁻¹^3*q^3 + (q ^ 2 + 1)⁻¹*q⁻¹^2*q^8 + (q ^ 2 + 1)⁻¹*q⁻¹*q^7 - 3*(q ^ 2 + 1)⁻¹*q⁻¹*q^3 + (q ^ 2 + 1)⁻¹*q^6 + 3*(q ^ 2 + 1)⁻¹*q^4 + q⁻¹^3*q^3 + q⁻¹^2*q^2 + q⁻¹*q + 1) * mul_inv_cancel₀ hq
 
 set_option maxHeartbeats 1600000 in
 /-- **Convention C is the general Gram at `z = u/(u²+1)`**, with `u = √q`. -/
@@ -743,7 +774,15 @@ theorem gramMatrix_eq_general (u : ℝ) (hu : u ≠ 0) :
   have hd : (u ^ 2 + 1) ≠ 0 := by positivity
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [gramMatrix, gramEntry, QOU.Machinery.H3.gramMatrix] <;> field_simp <;> ring
+    simp [gramMatrix, gramEntry, QOU.Machinery.H3.gramMatrix] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first
+      | ring1
+      | linear_combination (-(u ^ 2 + 1)⁻¹*u⁻¹^2*u^2*(u - 1)*(u + 1)) * mul_inv_cancel₀ hd + ((u ^ 2 + 1)⁻¹*(u⁻¹*u + 1)*((u ^ 2 + 1)⁻¹*u^4 - u^2 + 1)) * mul_inv_cancel₀ hu
+      | linear_combination ((u ^ 2 + 1)⁻¹*(u⁻¹ + u^3 + u^2 + 1)) * mul_inv_cancel₀ hu + (-u⁻¹*u^2 - u⁻¹*u + u⁻¹ + 1) * mul_inv_cancel₀ hd
+      | linear_combination ((u ^ 2 + 1)⁻¹^2*(u⁻¹*u + 1)*(-u⁻¹^2 + u^6 + u^5 + u^3 + u^2)) * mul_inv_cancel₀ hu + ((u ^ 2 + 1)⁻¹*u*(-u⁻¹ + u)*(u⁻¹ + u)) * mul_inv_cancel₀ hd
+      | linear_combination ((u ^ 2 + 1)⁻¹^2*(u⁻¹*u + 1)*(-u⁻¹ + u^3 + u^2 + 1)*(u⁻¹ + u^3 + u^2 + 1)) * mul_inv_cancel₀ hu + (-u⁻¹^2*(u ^ 2 + 1)⁻¹*u^6 - 2*u⁻¹^2*(u ^ 2 + 1)⁻¹*u^5 - u⁻¹^2*(u ^ 2 + 1)⁻¹ - u⁻¹^2*u^4 - 2*u⁻¹^2*u^3 + u⁻¹^2*u^2 + 2*u⁻¹^2*u - u⁻¹^2 + 2*(u ^ 2 + 1)⁻¹*u^3 + (u ^ 2 + 1)⁻¹*u^2 + (u ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ hd
+      | linear_combination ((u ^ 2 + 1)⁻¹^2*(u⁻¹*u + 1)*(u⁻¹^4 + u⁻¹^2*u^10 + u⁻¹^2*u^9 + u⁻¹^2*u^7 - u⁻¹^2*u^6 - u⁻¹^2*u^5 - u⁻¹^2*u^3 - 2*u⁻¹^2*u^2 + u^8 + u^7 + u^5 + 2*u^4 + u^3 + u)) * mul_inv_cancel₀ hu + (-(u ^ 2 + 1)⁻¹*(u⁻¹^4*u^10 + u⁻¹^4*u^9 - u⁻¹^4*u^8 - u⁻¹^4*u^5 + u⁻¹^4*u^2 - u⁻¹^4 + 2*u⁻¹^2*u^3 - u^5 - u)) * mul_inv_cancel₀ hd
+      | linear_combination ((u ^ 2 + 1)⁻¹^2*(u⁻¹*u + 1)*(-u⁻¹^6 + u⁻¹^4*u^14 + u⁻¹^4*u^13 + u⁻¹^4*u^11 - u⁻¹^4*u^10 + u⁻¹^4*u^8 + 2*u⁻¹^4*u^6 + u⁻¹^4*u^4 + 3*u⁻¹^4*u^2 + u⁻¹^2*u^12 + u⁻¹^2*u^11 + u⁻¹^2*u^9 - u⁻¹^2*u^8 + u⁻¹^2*u^6 - 4*u⁻¹^2*u^4 - 3*u⁻¹^2*u^3 + u⁻¹^2*u^2 - 3*u⁻¹^2*u + u^10 + u^9 + u^7 + 3*u^6 + 3*u^5 + u^4 + 3*u^3 + 2*u^2 + 1)) * mul_inv_cancel₀ hu + (-u⁻¹^6*(u ^ 2 + 1)⁻¹*u^14 - u⁻¹^6*(u ^ 2 + 1)⁻¹*u^13 + u⁻¹^6*(u ^ 2 + 1)⁻¹*u^12 - u⁻¹^6*(u ^ 2 + 1)⁻¹*u^8 - u⁻¹^6*(u ^ 2 + 1)⁻¹*u^6 + u⁻¹^6*(u ^ 2 + 1)⁻¹*u^2 - u⁻¹^6*(u ^ 2 + 1)⁻¹ - u⁻¹^6*u^12 - u⁻¹^6*u^11 + 2*u⁻¹^6*u^10 + u⁻¹^6*u^9 - 2*u⁻¹^6*u^8 - u⁻¹^6*u^7 + u⁻¹^6*u^6 + u⁻¹^6*u^5 - 2*u⁻¹^6*u^4 - u⁻¹^6*u^3 + 2*u⁻¹^6*u^2 + u⁻¹^6*u - u⁻¹^6 + 3*u⁻¹^4*(u ^ 2 + 1)⁻¹*u^3 - 3*u⁻¹^2*(u ^ 2 + 1)⁻¹*u^5 - 3*u⁻¹^2*(u ^ 2 + 1)⁻¹*u + (u ^ 2 + 1)⁻¹*u^7 + 3*(u ^ 2 + 1)⁻¹*u^3 + (u ^ 2 + 1)⁻¹*u^2 + (u ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ hd
 
 /-- **The D-frame determinant, reached through the general form.**
 

@@ -12,6 +12,7 @@ export default remark({
   ],
   uses: [
     "def:phase-transition-boundary",
+    "rem:phase-transition-split-channels",
     "prop:knot-eigenbasis-complete",
   ],
   authorNotes: [

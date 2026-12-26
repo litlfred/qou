@@ -22,6 +22,36 @@
         "reviewed_tree": "3502d72862390793edd16b6bb7f732de1bf3cd9c",
         "evidence": "Read against typeD, typeD_obj, OrderTwo.*, braiding_eq_id, ptrR_braiding, kirillovOstrik_list_of_twist",
         "notes": "Statement and proof steps match the Lean; E6, E8 existence stays cited"
+      },
+      {
+        "field_hash": {
+          "md": "8dac06697280",
+          "ts": "d29ce865e9fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "28806de42ae03d2bf28fdf55b5cce8bd2784453a",
+        "evidence": "Steps compared with TLExceptionalSix, TLExceptionalEight, TLPathSign, TLPathCommutative, TLPathRepresent, TLVertexBraiding, LinPresheafAlgebra",
+        "notes": "Compared by the author of the text; not an independent review"
+      },
+      {
+        "field_hash": {
+          "md": "487c33b4022f",
+          "ts": "d29ce865e9fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "c175a5873576763f2d9c8ecf2ccb03e71fa42643",
+        "evidence": "Only the introduction changed: the local modules are proved in TLExceptionalModules.lean",
+        "notes": "Compared by the author of the text; not an independent review"
       }
     ]
   }

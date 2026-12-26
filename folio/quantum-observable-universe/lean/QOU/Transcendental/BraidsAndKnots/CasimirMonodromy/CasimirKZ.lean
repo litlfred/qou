@@ -11,13 +11,14 @@ Both groups act on the polynomials in a matrix with `n+1` rows and `m+1` columns
 
 **`casimir_kz`**: on the polynomials with row degrees `ν`, up to conjugation by one operator, the monodromy of `σ_j` for the Casimir
 connection of `𝔤𝔩_{m+1}` with coupling `κ/2` is the KZ monodromy of `σ_j` on `m+1` polynomials in `n+1` variables, with coupling `κ`, times
-`(−1)^{d_j} s^{d_j + d_{j+1}}`. Here `d_a` is the degree of the column `a`, and `s = e^{πiκ}`.
+`(−1)^{d_j} s^{d_j + d_{j+1}}`. Here `d_a` is the degree of the column `a`, and `s = e^{πiκ}`. The operator
+commutes with everything that commutes with the `x_aa`.
 
 *Proof.* The residues `x_ab x_ba + x_ba x_ab − x_aa − x_bb` are twice the Casimir tensors `Ω_ab` (`colL_casimirK`), so the coupling `κ/2`
 becomes `κ` (`genFundOf_smul`). The Tits lift is the exchange of two columns times `(−1)^{d_j}` (`tits_rows`). The weights
 `x_jj + x_{j+1,j+1}` give the power of `s` (`casimir_untwist`). ∎
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 3.5, Cor. 3.6.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 3.5, Cor. 3.6.
 
 Archimedean step: T3 `casimir_kz`
 -/
@@ -38,7 +39,8 @@ attribute [local instance 50] finNormedRing finNormedAlgebra finCompleteSpace
 variable {n k D m : ℕ}
 
 theorem casimir_kz (mon : Num n (k + 1) D) (κ : ℂ) (ν : Fin (n + 1) → ℕ) :
-    ∃ G : (Module.End ℂ (rows ℂ m ν))ˣ, ∀ j : Fin m,
+    ∃ G : (Module.End ℂ (rows ℂ m ν))ˣ, (∀ c : Module.End ℂ (rows ℂ m ν), (∀ a, Commute c (rE ℂ m ν a a)) → Commute c (G : Module.End ℂ (rows ℂ m ν))) ∧
+      ∀ j : Fin m,
       (colL ℂ m mon ∘ₗ (rows ℂ m ν).subtype) ∘ₗ
           ((↑G⁻¹ : Module.End ℂ (rows ℂ m ν)) * (casimirRep (rE_relations (R := ℂ) (m := m) ν) (κ / 2) (σ j) : Module.End ℂ (rows ℂ m ν)) *
             (G : Module.End ℂ (rows ℂ m ν))) =
@@ -46,8 +48,8 @@ theorem casimir_kz (mon : Num n (k + 1) D) (κ : ℂ) (ν : Fin (n + 1) → ℕ)
           (degS mon j.castSucc (fun d => sC κ ^ d) * degS mon j.succ fun d => sC κ ^ d))) ∘ₗ
           (colL ℂ m mon ∘ₗ (rows ℂ m ν).subtype) := by
   set L := colL ℂ m mon ∘ₗ (rows ℂ m ν).subtype with hL
-  obtain ⟨G, hG⟩ := casimir_untwist (rE_relations (R := ℂ) (m := m) ν) (κ / 2)
-  refine ⟨G, fun j => ?_⟩
+  obtain ⟨G, hGc, hG⟩ := casimir_untwist (rE_relations (R := ℂ) (m := m) ν) (κ / 2)
+  refine ⟨G, hGc, fun j => ?_⟩
   have key : ∀ {V W : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W] {L : V →ₗ[ℂ] W}
       {Ω : Fin (m + 1) → Fin (m + 1) → Module.End ℂ V} {Ω' : Fin (m + 1) → Fin (m + 1) → Module.End ℂ W} (hΩ : General.FourT Ω) (hΩ' : General.FourT Ω')
       (_ : ∀ a b, a ≠ b → L ∘ₗ Ω a b = Ω' a b ∘ₗ L) (κ : ℂ) (j : Fin m), L ∘ₗ halfTurnEnd hΩ κ j = halfTurnEnd hΩ' κ j ∘ₗ L :=

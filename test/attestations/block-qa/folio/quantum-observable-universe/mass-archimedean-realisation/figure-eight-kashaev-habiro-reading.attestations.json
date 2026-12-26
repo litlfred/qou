@@ -42,6 +42,22 @@
         "reviewed_at": "2026-12-14T21:12:19.716Z",
         "reviewed_sha": "141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7",
         "notes": "Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Only change: the closing remark 'that identification is cited, not formalised' became 'that identification is cited' (figure-eight-kashaev-habiro-reading.md:33), original kept in a .ts authorNote; it still marks the identification with Kashaev's invariant / coloured Jones as an outside input, not part of the proposition. Statement and proof unchanged and match kashaev_eq_sum (lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolume/KashaevEqSum.lean:25, kashaev N = real part of the Habiro element figureEight at zeta_N, equal to sum_{k<N} prod_{j=1}^k (2 - 2cos(2 pi j/N))), with nonnegativity and positivity in kashaevProd_nonneg, kashaev_pos and log_kashaev_nonneg of the same development."
+      },
+      {
+        "field_hash": {
+          "md": "7be808859650",
+          "ts": "9be0ec0c6924",
+          "lean": "a889f85ce4cd",
+          "lean_statement": "795a48e26fbf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6e4d91b702f6ab68d568ef8f07c9ed43969623c4",
+        "evidence": "Statement and proof unchanged and match the Lean reference; the closing scope paragraph now points to the proved coloured Jones formulas instead of citing them."
       }
     ]
   }

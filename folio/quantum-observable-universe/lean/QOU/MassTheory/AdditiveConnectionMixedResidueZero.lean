@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Additive Colour–Flavour Zero Mixed Residue & Bridge B Tensor-Square Stokes Discriminant (`qou-pdio`)
@@ -163,43 +164,43 @@ end AdditiveResidue
 
 section BridgeBTensorSquareStokes
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Discriminant `(q - q⁻¹)² + 4` of the rank-2 Hecke monodromy quadratic `X² - (q - q⁻¹)X - 1`. -/
-def heckeDiscriminant (q : K) : K := (q - q⁻¹) ^ 2 + 4
+local notation "ri" => Ring.inverse
+
+/-- Discriminant `(q - q⁻¹)² + 4` of the rank-2 Hecke monodromy quadratic `X² - (q - q⁻¹)X - 1`,
+over any commutative ring (`q⁻¹` is `Ring.inverse q`). -/
+noncomputable def heckeDiscriminant (q : K) : K := (q - ri q) ^ 2 + 4
 
 /-- Discriminant `(q² + q⁻²)² - 4` of the outer rank-2 block `X² - (q² + q⁻²)X + 1` of the
 rank-4 tensor-square monodromy. -/
-def tensorSquareOuterDiscriminant (q : K) : K := (q ^ 2 + q⁻¹ ^ 2) ^ 2 - 4
+noncomputable def tensorSquareOuterDiscriminant (q : K) : K := (q ^ 2 + ri q ^ 2) ^ 2 - 4
 
-/-- **Rank-2 Hecke discriminant equals `[2]_q² = (q + q⁻¹)²`.** -/
-theorem heckeDiscriminant_eq_qd2_sq (q : K) (hq : q ≠ 0) :
-    heckeDiscriminant q = (q + q⁻¹) ^ 2 := by
+/-- **Rank-2 Hecke discriminant equals `[2]_q² = (q + q⁻¹)²`**, for a unit `q`. -/
+theorem heckeDiscriminant_eq_qd2_sqR (q : K) (hq : IsUnit q) :
+    heckeDiscriminant q = (q + ri q) ^ 2 := by
   unfold heckeDiscriminant
-  field_simp
-  ring
+  linear_combination (-4 : K) * Ring.mul_inverse_cancel q hq
 
-/-- **Rank-4 tensor-square characteristic polynomial factorisation:**
+/-- **Rank-4 tensor-square characteristic polynomial factorisation** over any commutative ring:
 the four tensor-product eigenvalues `(q², -1, -1, q⁻²)` of `(q, -q⁻¹)^{⊗ 2}` factor as the
 degenerate inner `-1` block `(X + 1)²` times the outer Stokes quadratic `X² - (q² + q⁻²)X + 1`. -/
-theorem tensorSquare_charpoly_factors (q : K) (hq : q ≠ 0) (X : K) :
-    (X - q ^ 2) * (X + 1) * (X + 1) * (X - q⁻¹ ^ 2) =
-      (X + 1) ^ 2 * (X ^ 2 - (q ^ 2 + q⁻¹ ^ 2) * X + 1) := by
-  field_simp
-  ring
+theorem tensorSquare_charpoly_factorsR (q : K) (hq : IsUnit q) (X : K) :
+    (X - q ^ 2) * (X + 1) * (X + 1) * (X - ri q ^ 2) =
+      (X + 1) ^ 2 * (X ^ 2 - (q ^ 2 + ri q ^ 2) * X + 1) := by
+  linear_combination (X + 1) ^ 2 * (q * ri q + 1) * Ring.mul_inverse_cancel q hq
 
 /-- **Exact confluent factorisation of the outer tensor-square Stokes discriminant:**
-`Δ₂(q) = (q² - q⁻²)² = (q - q⁻¹)² (q + q⁻¹)²`. -/
-theorem tensorSquare_outer_discriminant (q : K) (hq : q ≠ 0) :
-    tensorSquareOuterDiscriminant q = (q - q⁻¹) ^ 2 * (q + q⁻¹) ^ 2 := by
+`Δ₂(q) = (q² - q⁻²)² = (q - q⁻¹)² (q + q⁻¹)²`, for a unit `q`. -/
+theorem tensorSquare_outer_discriminantR (q : K) (hq : IsUnit q) :
+    tensorSquareOuterDiscriminant q = (q - ri q) ^ 2 * (q + ri q) ^ 2 := by
   unfold tensorSquareOuterDiscriminant
-  field_simp
-  ring
+  linear_combination 4 * (q * ri q + 1) * Ring.mul_inverse_cancel q hq
 
 /-- **Bridge B Stokes discriminant identity:** `Δ₂(q) = (q - q⁻¹)² · Δ₁(q)`. -/
-theorem tensorSquare_discriminant_eq_h_sq_mul_hecke (q : K) (hq : q ≠ 0) :
-    tensorSquareOuterDiscriminant q = (q - q⁻¹) ^ 2 * heckeDiscriminant q := by
-  rw [tensorSquare_outer_discriminant q hq, heckeDiscriminant_eq_qd2_sq q hq]
+theorem tensorSquare_discriminant_eq_h_sq_mul_heckeR (q : K) (hq : IsUnit q) :
+    tensorSquareOuterDiscriminant q = (q - ri q) ^ 2 * heckeDiscriminant q := by
+  rw [tensorSquare_outer_discriminantR q hq, heckeDiscriminant_eq_qd2_sqR q hq]
 
 /-- **Classical `q = 1` dichotomy:** at `q = 1`, the rank-2 Hecke discriminant is `4` (non-confluent
 eigenvalues `±1`), whereas the tensor-square outer Stokes discriminant vanishes (`0`, confluent
@@ -207,8 +208,39 @@ coalescence of `q²` and `q⁻²` at `+1` alongside the inner `-1` double root).
 theorem hecke_vs_tensorSquare_discriminant_at_one :
     heckeDiscriminant (1 : K) = 4 ∧ tensorSquareOuterDiscriminant (1 : K) = 0 := by
   unfold heckeDiscriminant tensorSquareOuterDiscriminant
+  simp only [Ring.inverse_one]
   norm_num
 
 end BridgeBTensorSquareStokes
+
+/-! ### Field forms of Bridge B
+
+Over a field `Ring.inverse` is `⁻¹` and `IsUnit q` is `q ≠ 0`; these are the original statements. -/
+
+section BridgeBFieldForms
+
+variable {K : Type*} [Field K]
+
+theorem heckeDiscriminant_eq_qd2_sq (q : K) (hq : q ≠ 0) :
+    heckeDiscriminant q = (q + q⁻¹) ^ 2 := by
+  simpa only [Ring.inverse_eq_inv] using heckeDiscriminant_eq_qd2_sqR q (isUnit_iff_ne_zero.mpr hq)
+
+theorem tensorSquare_charpoly_factors (q : K) (hq : q ≠ 0) (X : K) :
+    (X - q ^ 2) * (X + 1) * (X + 1) * (X - q⁻¹ ^ 2) =
+      (X + 1) ^ 2 * (X ^ 2 - (q ^ 2 + q⁻¹ ^ 2) * X + 1) := by
+  simpa only [Ring.inverse_eq_inv] using
+    tensorSquare_charpoly_factorsR q (isUnit_iff_ne_zero.mpr hq) X
+
+theorem tensorSquare_outer_discriminant (q : K) (hq : q ≠ 0) :
+    tensorSquareOuterDiscriminant q = (q - q⁻¹) ^ 2 * (q + q⁻¹) ^ 2 := by
+  simpa only [Ring.inverse_eq_inv] using
+    tensorSquare_outer_discriminantR q (isUnit_iff_ne_zero.mpr hq)
+
+theorem tensorSquare_discriminant_eq_h_sq_mul_hecke (q : K) (hq : q ≠ 0) :
+    tensorSquareOuterDiscriminant q = (q - q⁻¹) ^ 2 * heckeDiscriminant q := by
+  simpa only [Ring.inverse_eq_inv] using
+    tensorSquare_discriminant_eq_h_sq_mul_heckeR q (isUnit_iff_ne_zero.mpr hq)
+
+end BridgeBFieldForms
 
 end QOU.Mass.AdditiveConnectionMixedResidueZero

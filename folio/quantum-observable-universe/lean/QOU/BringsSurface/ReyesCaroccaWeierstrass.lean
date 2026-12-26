@@ -39,7 +39,8 @@ The statement is relative to any instance of `WeierstrassTheory`.
 `MvPolynomial`s over `ℂ`.
 
 **Reading.** "Isomorphic" is biholomorphic (`cutOut` is invariant under biholomorphism, so
-`cutOut X …` already means "`X ≅` the curve"). Klein's quartic is `𝒞_{t₀}`, `t₀ = (3/2)(−1 ± 7i)`,
+`cutOut X …` already means "`X ≅` the curve"). Klein's quartic is `𝒞_{t₀}`, `t₀ = (3/2)(−1 ± √7 i)`
+(the source prints `7i`),
 and is *included* in (2) (it has 24 simple Weierstrass points, transitively permuted); the
 exclusions `t ≠ 0` (Fermat) and `t ≠ 3` are those of the source's Theorem 2 — there the
 Weierstrass points form one orbit of length 12 and have weight 2 (§4, after [18]).

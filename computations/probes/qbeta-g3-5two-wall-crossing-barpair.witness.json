@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-07-18T23:59:34.378613+00:00",
-  "commitSha": "5b5415069e35023585ecf1bec28f61c9eca12da7",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T13:07:03.298537+00:00",
+  "commitSha": "713d00bdcca82b47e99a7f0997c11039099f6c4a",
   "assertions": [
     {
       "name": "substrate_geometry_certified",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 101,
   "computation": "qbeta-g3-5two-wall-crossing-barpair",
   "scriptFile": "qbeta_g3_5two_wall_crossing_barpair.py",
-  "scriptHash": "652a3f043889",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "985720966b01",
+  "scriptCommitSha": "713d00bdcca82b47e99a7f0997c11039099f6c4a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,8 +42,19 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "mpmath": "1.4.1"
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_g3_5two_wall_crossing_barpair.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_g3_5two_wall_crossing_barpair.py"
   },
   "description": "Analytic 5_2 M-dictionary part 2c-2: wall-cross the certified (250) determinant identity onto the substrate bar-pair and attempt to sharpen the intrinsic bar-odd phase phi_odd beyond the #3987 preliminary -0.004145. Substrate geometry (real bar-pair, x=q^-2 on the pole lattice, (250) theta-triple vanishing) certified; the (250) tool certified in the substrate neighbourhood; the exact multi-loop ray extraction reports convergence/conditioning honestly.",
   "contentBlock": "conj:im-q-physical-role",
@@ -56,7 +67,7 @@
       "theta_triple_at_substrate": "(0.0 + 0.0j)",
       "theta_triple_vanishes": true
     },
-    "crossing_neighbourhood_dev": "4.376990019e-53",
+    "crossing_neighbourhood_dev": "5.194179338e-60",
     "phi_odd_precision_sweep": [
       {
         "dps": 45,
@@ -78,16 +89,16 @@
       },
       {
         "dps": 150,
-        "phi_odd": "-0.004144702346",
-        "abs_a2": "0.95783",
-        "branch": "physical"
+        "phi_odd": "5.098816346",
+        "abs_a2": "8.00559e-1778",
+        "branch": "spurious"
       }
     ],
     "phi_odd_loop_sensitivity": {
       "one_loop_dps60": "-0.000162546697305",
       "two_loop_dps60": "-0.00414470234574",
       "swing_factor": "25.498533",
-      "physical_branch_count": 3,
+      "physical_branch_count": 2,
       "physical_branch_value": "-0.0041447023",
       "reproduces_3987_preliminary": true
     },
@@ -119,9 +130,9 @@
       }
     ],
     "converged": false,
-    "verdict": "\u03c6_odd sharpening OBSTRUCTED (honest, localized). Substrate geometry certified (C1: real bar-pair q,q\u0304; x=q\u207b\u00b2 on the block pole lattice; the (250) \u03b8-triple = 0 \u2014 \u03c6_odd lives exactly at the 0/0 lattice node where the classical factor the (250) identity strips vanishes, so the wall-crossing tool cannot dissolve the degeneracy, only relocate it into the vanishing \u03b8-triple); (250) tool re-certified in the substrate neighbourhood (C2, 4.38e-53). Two obstructions: (S1) the #3987 \u03c33-pair strip is PRECISION-UNSTABLE \u2014 the classical prefactor on the ray is e^(\u2212V/t), |Re| \u2248 34.5 (~1e15), and the 2 %-spaced 2\u00d72 rows are near-parallel, so the ~1e-2 phase residual is cancellation-limited and the solve tips between the physical near-unit branch (|a\u2082|\u22480.96, \u03c6_odd\u2248\u22120.004) and a spurious null branch (|a\u2082|\u22481e-53, \u03c6_odd\u2248+0.9) NON-monotonically in dps (physical at 3/4 swept precisions); the physical-branch value \u2248 \u22120.004 carries ~4 % circle-average-scheme sensitivity (good to ~1 sig fig). (S2) the exact multi-loop ray extraction (adding c\u2082,c\u2083,\u2026 beyond the printed 2-loop) does not give a TRUSTWORTHY limit \u2014 at this precision \u03c6_odd spans [-0.004442, -0.001073] rad while cond explodes to 4.93e+17; the small-\u0394 tail sits at cond > 1e12 (untrustworthy) AND is a precision-branch artifact \u2014 the whole S2 sequence lands in a DIFFERENT range at the spurious-collapse precisions, so any apparent limit is not precision-robust (the n_phys=4 gate fails). At \u03c4 \u2248 0.01661 the \u03c4^k loop columns are numerically degenerate and the contour-absent \u03c33-real saddle leaks. The 1\u21922-loop swing is 25.5\u00d7 so even the stable value is loop-truncation-dominated. THE REMAINING STEP is precisely localized: a derived \u03c6_odd needs higher-loop (238)-type coefficients (c\u2082,c\u2083,\u2026 \u2014 printed-data-blocked in 2012.00062v3 \u00a76.2) or a \u03c33-transseries resummation, NOT deeper numerics; the (250) block identity is exact but does not isolate the saddle Stokes constants \u03c6_odd is built from. \u03c6_odd = \u22120.004145 stands as a 2-loop PRELIMINARY (dictionary datum for the anchor-smooth, permanent 5\u2082 \u03c33-pair carrier). No fit; no c_k wired; scope-(a) (constrains the METHOD, not the \u03c33-pair ingredient)."
+    "verdict": "φ_odd sharpening OBSTRUCTED (honest, localized). Substrate geometry certified (C1: real bar-pair q,q̄; x=q⁻² on the block pole lattice; the (250) θ-triple = 0 — φ_odd lives exactly at the 0/0 lattice node where the classical factor the (250) identity strips vanishes, so the wall-crossing tool cannot dissolve the degeneracy, only relocate it into the vanishing θ-triple); (250) tool re-certified in the substrate neighbourhood (C2, 5.19e-60). Two obstructions: (S1) the #3987 σ3-pair strip is PRECISION-UNSTABLE — the classical prefactor on the ray is e^(−V/t), |Re| ≈ 34.5 (~1e15), and the 2 %-spaced 2×2 rows are near-parallel, so the ~1e-2 phase residual is cancellation-limited and the solve tips between the physical near-unit branch (|a₂|≈0.96, φ_odd≈−0.004) and a spurious null branch (|a₂|≈1e-53, φ_odd≈+0.9) NON-monotonically in dps (physical at 2/4 swept precisions); the physical-branch value ≈ −0.004 carries ~4 % circle-average-scheme sensitivity (good to ~1 sig fig). (S2) the exact multi-loop ray extraction (adding c₂,c₃,… beyond the printed 2-loop) does not give a TRUSTWORTHY limit — at this precision φ_odd spans [-0.004442, -0.001073] rad while cond explodes to 4.93e+17; the small-Δ tail sits at cond > 1e12 (untrustworthy) AND is a precision-branch artifact — the whole S2 sequence lands in a DIFFERENT range at the spurious-collapse precisions, so any apparent limit is not precision-robust (the n_phys=4 gate fails). At τ ≈ 0.01661 the τ^k loop columns are numerically degenerate and the contour-absent σ3-real saddle leaks. The 1→2-loop swing is 25.5× so even the stable value is loop-truncation-dominated. THE REMAINING STEP is precisely localized: a derived φ_odd needs higher-loop (238)-type coefficients (c₂,c₃,… — printed-data-blocked in 2012.00062v3 §6.2) or a σ3-transseries resummation, NOT deeper numerics; the (250) block identity is exact but does not isolate the saddle Stokes constants φ_odd is built from. φ_odd = −0.004145 stands as a 2-loop PRELIMINARY (dictionary datum for the anchor-smooth, permanent 5₂ σ3-pair carrier). No fit; no c_k wired; scope-(a) (constrains the METHOD, not the σ3-pair ingredient)."
   },
   "q0Anchor": "proton",
-  "q0Value": "1.109978582751380807591669",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "recovered by transcription from this witness's own payload (key(s): data.substrate_geometry.q_bar). No producer was re-run and no number changed; the pin was always recorded, under a non-canonical key."
 }

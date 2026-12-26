@@ -66,10 +66,9 @@ theorem param_pow_prod (a b c : ℕ) :
   -- `field_simp` leaves `(1-z)⁻¹^b * (1-z)^b` uncancelled: it does not cancel an
   -- inverse against a power when the exponent is a variable.
   have e2 : S.param 2 = (S.z - 1) / S.z := by
-    simp only [param_two]; field_simp
+    simp only [param_two, eq_div_iff h0, sub_mul, one_mul, one_div_mul_cancel h0]
   have e1 : S.param 1 = 1 / (1 - S.z) := rfl
-  rw [param_zero, e1, e2, div_pow, div_pow, one_pow]
-  field_simp
+  rw [param_zero, e1, e2, div_pow, div_pow, one_pow, mul_one_div, div_mul_div_comm]
 
 /-- The denominator appearing in `param_pow_prod` is nonzero — needed to turn a quotient
 equation into an equation of numerators. -/

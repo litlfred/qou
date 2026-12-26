@@ -1,4 +1,4 @@
-The proof is a finite computation in the six-dimensional left regular module, with left multiplication $T_sT_w=T_{sw}$ if $\ell(sw)>\ell(w)$ and $T_sT_w=hT_w+T_{sw}$ otherwise.
+The proof is a finite computation in the left regular module, which is free of rank $6$. The only divisions are by $q$, $q^2+1$ and $q^4+q^2+1$, so it takes place over any commutative ring in which these are units. Left multiplication is $T_sT_w=T_{sw}$ if $\ell(sw)>\ell(w)$ and $T_sT_w=hT_w+T_{sw}$ otherwise.
 
 **Duality.** $\tau_0(T_vT_{w^{-1}})=\delta_{v,w}$ on all 36 pairs, so $T_w^\vee=T_{w^{-1}}$.
 
@@ -12,4 +12,4 @@ The proof is a finite computation in the six-dimensional left regular module, wi
 
 **Item 5.** $t(e_\lambda/(\dim_q(\lambda)t(e_\lambda)))=1/\dim_q\lambda$ for each $\lambda$.
 
-**The model.** Left multiplication by $T_s$ in the six-dimensional module commutes with the product, $(T_sx)y=T_s(xy)$, as one checks on coordinates. Hence $(T_wx)y=T_w(xy)$ for every $w$, and by linearity in the first factor the product is associative. With the quadratic and braid relations it is therefore a quotient of $H_3$, and it is $H_3$ itself because both have dimension $6$. The conditions on $\mathrm{tr}^z$ fix its value on every $T_w$, as in item 2, so it is unique. $\blacksquare$
+**The model.** Left multiplication by $T_s$ on this module is compatible with the product, $(T_sx)y=T_s(xy)$, as one checks on coordinates. Hence $(T_wx)y=T_w(xy)$ for every $w$, and by linearity in the first factor the product is associative. With the quadratic and braid relations it is therefore a quotient of $H_3$, and it is $H_3$ itself because both are free of rank $6$ and a surjection between free modules of the same finite rank over a commutative ring is an isomorphism. The conditions on $\mathrm{tr}^z$ fix its value on every $T_w$, as in item 2, so it is unique. $\blacksquare$

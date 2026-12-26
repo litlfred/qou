@@ -18,7 +18,7 @@ hypothesis on the representation beyond the seminormal construction already in t
   generators are extended by `0` past the last one (`heckeBraidFamily`).
 * `seminormalRep_gamma_pow`: on the seminormal module `V_λ` the full twist is the scalar
   `q^{2c(λ)}`, `c(λ) = Σ_{cells} content`.  Each `L_k` is diagonal with entry `q^{2·content}`
-  (Ram 1997, Thm 4.1, proved as `seminormalRep_qJM`) and the product sweeps every cell once.
+  (Ram 1997, Thm 3.22, proved as `seminormalRep_qJM`) and the product sweeps every cell once.
 * `valuation_trace_pow_le`: if `B^p = c·1` over a valued field then `v(tr B)^p ≤ v(c)`.  Over an
   algebraic closure each eigenvalue `μ` has `μ^p = c`; with `γ₀^p = c` each `μ/γ₀` is a root of
   unity, so `tr B/γ₀` is integral over the valuation integers and `(tr B)^p/c ∈ K` has
@@ -30,7 +30,7 @@ hypothesis on the representation beyond the seminormal construction already in t
 Everything is over an arbitrary field `K` with `q ≠ 0` not a root of unity, and an arbitrary
 valuation `v` on `K`: no Puiseux series and no measured input.
 
-Refs: [ram1997] Theorem 4.1; [wenzl1988].
+Refs: [ram1997] (3.20), Theorem 3.22; [wenzl1988].
 -/
 
 namespace QOU.BraidKnot.TorusFullTwist

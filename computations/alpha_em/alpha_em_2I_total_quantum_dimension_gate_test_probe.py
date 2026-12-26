@@ -151,7 +151,10 @@ def main() -> int:
                      computed=0.0 if not (match_8 or match_8pi) else 1.0, expected=0.0, tolerance=0.5,
                      source="D(q₀)=√(Σ_{λ⊢5} d_q²)=11.357 ∉ {8, 8π} (corpus-fixed n=5 data, no scan) => "
                             "the naive S₀₀=1/D shared-wall identification is falsified on the observable side")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates 2I total quantum dimension gate at canonical proton anchor q_at()",
+    })
     print("\n  RESULT: D(q₀)=11.357 ∉ {8,8π} ⇒ shared-wall FALSIFIED (observable side, scope-(a)).")
     print("          The gate did its job: falsifiable, non-tunable data, honest NO.")
     return 0

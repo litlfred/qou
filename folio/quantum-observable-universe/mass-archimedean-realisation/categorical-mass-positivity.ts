@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "def:mass-identity",
     "def:cemetery-group",
-    "conj:crystal-graph-realization",
+    "prop:hecke-simple-modules-restricted",
   ],
   cites: [
     "khovanovlauda2009",

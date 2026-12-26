@@ -31,6 +31,7 @@ export default remark({
     "conj:photon-threading-mass",
   ],
   cites: [
+    "reshetikhin-turaev1990",
     "yekutieli2015",
     "ram2006",
     "okounkov-vershik1996",

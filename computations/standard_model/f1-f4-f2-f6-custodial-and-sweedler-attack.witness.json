@@ -1,0 +1,325 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-26T16:10:30.737689+00:00",
+  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
+  "assertions": [
+    {
+      "name": "sympy_f4_q3_bar_even_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f4_q3_bar_even_defect"
+    },
+    {
+      "name": "sympy_f4_q3_sq_bar_even_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f4_q3_sq_bar_even_defect"
+    },
+    {
+      "name": "sympy_f1_sl2_doublet_invariance_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f1_sl2_doublet_invariance_defect"
+    },
+    {
+      "name": "sympy_f1_antisym_swap_parity_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f1_antisym_swap_parity_defect"
+    },
+    {
+      "name": "sympy_f1_sigma_pm_vev_split_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f1_sigma_pm_vev_split_defect"
+    },
+    {
+      "name": "sympy_f2_sweedler_7_14_geometric_mean_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f2_sweedler_7_14_geometric_mean_defect"
+    },
+    {
+      "name": "sympy_f6_ng_beta_diff_invariance_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f6_ng_beta_diff_invariance_defect"
+    },
+    {
+      "name": "sympy_f6_minimal_cell_determinants_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f6_minimal_cell_determinants_defect"
+    },
+    {
+      "name": "f4_plancherel_quartic_envelope_and_bar_even_85dps",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f4_seventy_two_classical_uniqueness_and_envelope"
+    },
+    {
+      "name": "f4_quartic_identities_and_flint_mpmath_85dps",
+      "computed": "0e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f4_plancherel_vs_classical_higgs_mass_shift"
+    },
+    {
+      "name": "f4_lam_pl_flint_vs_mpmath_85dps",
+      "computed": "1.6350565785631298764e-106",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f4_seventy_two_classical_uniqueness_and_envelope"
+    },
+    {
+      "name": "f1_sigma_pm_vev_bracketing_and_roots_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f1_antisymmetric_doublet_volume_form_and_sigma_separation"
+    },
+    {
+      "name": "f1_sigma_pm_cubic_and_split_residuals_85dps",
+      "computed": "0e-92",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f1_antisymmetric_doublet_volume_form_and_sigma_separation"
+    },
+    {
+      "name": "f1_custodial_sigma_neg1_collapse_exceeds_78x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f1_antisymmetric_doublet_volume_form_and_sigma_separation"
+    },
+    {
+      "name": "f2_geometric_mean_7_14_and_flint_mpmath_85dps",
+      "computed": "2.5919569329999920696e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f2_sweedler_geometric_mean_and_e871_quartic_jump"
+    },
+    {
+      "name": "f2_f6_double_window_unique_pair_7_14_and_coincidence",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f2_f6_unique_integer_rung_pair_7_14"
+    },
+    {
+      "name": "f6_three_scale_custodial_tuv_formula_residual_85dps",
+      "computed": "0e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f6_three_scale_unification_beta_determinant_invariance"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 12,
+  "computation": "f1-f4-f2-f6-custodial-and-sweedler-attack",
+  "scriptFile": "f1_f4_f2_f6_custodial_and_sweedler_attack_probe.py",
+  "scriptHash": "a5ed653d0a13",
+  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f1_f4_f2_f6_custodial_and_sweedler_attack_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f1_f4_f2_f6_custodial_and_sweedler_attack_probe.py"
+  },
+  "caveats": [
+    "Measured inputs: uses PDG M_Z (row F22 External input) for the M_k ladder; the witness numbers are not pure-QOU predictions."
+  ],
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.F1F4F2F6CustodialQuarticAndSweedlerLockAttack",
+  "precision": {
+    "work_dps": 105,
+    "output_dps": 85,
+    "flint_dps": 110,
+    "f4_flint_mp_diff": "1.63505657856312988e-106",
+    "f2_m14_flint_mp_rel": "2.59195693299999207e-105",
+    "q0_flint_radius": "4.64544875451293200e-112"
+  },
+  "f4_custodial_quartic_85dps": {
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "q3_val": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+    "lambda_Pl_q0": "0.1286687150536030588105896192871012466805647536518980108726275363790985567476270016914",
+    "lambda_Pl_classical_q1": "0.125",
+    "inside_envelope_one_eighth_to_one_quarter": true,
+    "mH_classical_v_over_2_GeV": "123.1098217996794938567902",
+    "mH_tree_Plancherel_GeV": "124.9033763143389650273012",
+    "mH_1L_Bring_Goldstone_GeV": "125.1929880714718048869777",
+    "mH_1L_pull_pdg2024_sigma": "-0.063744804801774"
+  },
+  "f1_custodial_sigma_vev_85dps": {
+    "T_EW": "262.4184737068507438494751758080279008313334429718145319089666361049401674286073404990",
+    "H_EW": "0.08001104409611067251844601903266572969791087465415831677002825843628939307164115139892",
+    "N_v_sigma_neg1": "262.4181688586061895574298308804507962939006186318392877808057344166506292676823873398",
+    "N_v_sigma_pos1": "262.4187785543871410180754838684246535865386016963440621924401093311227854740539361900",
+    "strict_bracket_Nneg_lt_TEW_lt_Npos": true,
+    "v_sigma_neg1_GeV": "246.219643599358987713580334401",
+    "v_sigma_pos1_GeV": "246.220215659893297696153741647",
+    "v_sigma_neg1_err_ppb": "-29.22097552786111",
+    "v_sigma_neg1_pull_sigma": "-0.11360907816306",
+    "v_sigma_pos1_err_ppb": "2294.153834179259",
+    "v_sigma_pos1_pull_sigma": "8.9195072223667",
+    "sigma_neg1_vs_pos1_collapse_factor": "78.510514886537",
+    "G_F_sigma_neg1_GeV_m2": "1.166378768165449885628307e-5",
+    "G_F_sigma_neg1_err_ppb": "58.44195361731855",
+    "G_F_sigma_neg1_pull_sigma": "0.11360908314271"
+  },
+  "f2_f6_sweedler_and_three_scale_lr_85dps": {
+    "s_sweedler_q0sq_minus_1": "0.23205245416676393126980451353563618",
+    "s_inv_per_rung_ratio": "4.3093704981088130808444656827765570",
+    "step_dex_per_rung": "0.63441383415963704293",
+    "quartic_e871_jump_s_inv_4": "344.86993615590536373",
+    "sweedler_rungs": {
+      "k5": {
+        "M_GeV": "135325.7127845267576281330",
+        "log10_M_GeV": "5.131380323275174"
+      },
+      "k6": {
+        "M_GeV": "583168.6343091862479398303",
+        "log10_M_GeV": "5.765794157434811"
+      },
+      "k7": {
+        "M_GeV": "2513089.708114414203010260",
+        "log10_M_GeV": "6.400207991594448"
+      },
+      "k8": {
+        "M_GeV": "10829834.64724914480858305",
+        "log10_M_GeV": "7.034621825754085"
+      },
+      "k12": {
+        "M_GeV": "3734884383.375824455977577",
+        "log10_M_GeV": "9.572277162392633"
+      },
+      "k13": {
+        "M_GeV": "16095000575.56710383336968",
+        "log10_M_GeV": "10.20669099655227"
+      },
+      "k14": {
+        "M_GeV": "69359320647.39324347764690",
+        "log10_M_GeV": "10.84110483071191"
+      },
+      "k15": {
+        "M_GeV": "298895010166.7459054120245",
+        "log10_M_GeV": "11.47551866487154"
+      },
+      "k16": {
+        "M_GeV": "1288049338844.508552350158",
+        "log10_M_GeV": "12.10993249903118"
+      }
+    },
+    "e871_KL_mue_discriminator": {
+      "k6_exclusion_factor_BR_at_1p5e6_GeV": "43.771195303269",
+      "k6_exclusion_factor_BR_at_2p35e6_GeV": "263.69070378846",
+      "k7_safety_factor_BR_at_1p5e6_GeV": "7.8789243420580",
+      "k7_safety_factor_BR_at_2p35e6_GeV": "1.3078577712492"
+    },
+    "custodial_lr_unification_cells": {
+      "bidoublet_1100": {
+        "cell": "(1,1,0,0)",
+        "det_int": 16500,
+        "t_IR_scaled60pi": "0.106601410064221879815100154083",
+        "t_UV_scaled60pi": "0.0737590982619003595274781715460",
+        "t_UV_formula_residual": "0e-110",
+        "alpha_U_inv": "46.3502830196721109399075500770",
+        "log10_MR_GeV": "10.685977743146309532",
+        "log10_MU_GeV": "16.724087916100332135",
+        "MR_GeV": "48526363058.897599225",
+        "MU_GeV": "52977067679469091.431"
+      },
+      "doublet_1110": {
+        "cell": "(1,1,1,0)",
+        "det_int": 17130,
+        "t_IR_scaled60pi": "0.106343059457350074702919845251",
+        "t_UV_scaled60pi": "0.0710464168897464058495849288096",
+        "t_UV_formula_residual": "0e-110",
+        "alpha_U_inv": "45.7263663040767015939921042477",
+        "log10_MR_GeV": "10.664828495605314707",
+        "log10_MU_GeV": "16.480871569378891645",
+        "MR_GeV": "46219846158.200047178",
+        "MU_GeV": "30260184342373096.032"
+      },
+      "triplet_1101": {
+        "cell": "(1,1,0,1)",
+        "det_int": 17640,
+        "t_IR_scaled60pi": "0.0995767340392789884315308044122",
+        "t_UV_scaled60pi": "0.0689923538164033975171989699835",
+        "t_UV_formula_residual": "0e-110",
+        "alpha_U_inv": "43.8740847208797417271993543180",
+        "log10_MR_GeV": "10.110919631436402617",
+        "log10_MU_GeV": "15.758811800015845528",
+        "MR_GeV": "12909803485.493090464",
+        "MU_GeV": "5738677247591001.9941"
+      }
+    },
+    "coincidence_and_k14_gaps_dex": {
+      "abs_log10_MR_1110_over_Lambda_inst_3L_dex": "0.00717150439469",
+      "k13_minus_MR_1110_dex": "-0.458137499053",
+      "k14_minus_MR_1110_dex": "0.176276335107",
+      "k15_minus_MR_1110_dex": "0.810690169266",
+      "k14_minus_Lambda_inst_3L_dex": "0.169104830712",
+      "unique_integer_pair_7_14_certified": true
+    }
+  },
+  "comparison_boundary_experimental": {
+    "pdg2024_m_p_GeV": "0.93827208943",
+    "pdg2024_G_F_GeV_m2": "1.1663787e-5",
+    "pdg2024_G_F_unc_GeV_m2": "6e-12",
+    "pdg2024_m_H_GeV": "125.20",
+    "pdg2024_m_H_unc_GeV": "0.11",
+    "pdg2024_M_Z_GeV": "91.1876",
+    "pdg2024_alpha_em_inv_MZ": "127.951",
+    "pdg2024_sin2_theta_W_MZ": "0.23122",
+    "pdg2024_alpha_s_MZ": "0.1180",
+    "bnl_e871_KL_mue_M4C_conservative_GeV": "1.5e6",
+    "valencia_willenbrock_e871_M4C_GeV": "2.35e6",
+    "wave10_log10_Lambda_inst_3L_GeV": "10.6720",
+    "note": "All experimental & literature benchmarks isolated strictly at comparison boundary; zero fitted parameters."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

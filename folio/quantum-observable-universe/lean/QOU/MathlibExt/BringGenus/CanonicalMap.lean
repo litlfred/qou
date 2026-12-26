@@ -15,7 +15,7 @@ open Polynomial IsDedekindDomain nonZeroDivisors
 namespace RiemannRoch
 
 /-- The four eigen-coordinates of the model. -/
-def eig {F : Type*} [Field F] (x t : F) : Fin 4 → F := ![1, t, x * t ^ 2, x * t ^ 3]
+def eig {F : Type*} [CommRing F] (x t : F) : Fin 4 → F := ![1, t, x * t ^ 2, x * t ^ 3]
 
 variable {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k F] [Algebra k[X] F]
   [Algebra (RatFunc k) F] [IsScalarTower k[X] (RatFunc k) F] [IsScalarTower k k[X] F]

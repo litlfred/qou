@@ -108,7 +108,13 @@ def main() -> int:
         "wired; no SDP tuned to S."
     )
     wb.set_content_block("prop:phi-b-unitary-bar-odd")
-    # Required LP/SDP dual fields (AGENTS.md §LP/SDP first-class infra)
+    _prov = provenance(r)
+    _y_strs = _prov.get("y_star_str")
+    if _y_strs and len(_y_strs) >= 6:
+        import mpmath as _mp
+        _bs_str = _mp.nstr(abs(sum(_mp.mpf(_y_strs[i]) for i in (3, 4, 5))), 50)
+    else:
+        _bs_str = repr(abs(binding_shadow))
     wb.add_data("operator_selection_lp", {
         "t": [float(x) for x in t], "n_target": n_target,
         "active_set": active, "active_channels": [NF_NAMES[i] for i in active],
@@ -118,7 +124,7 @@ def main() -> int:
         "duality_gap": float(d.get("duality_gap", 0.0)),
         "binding_channel_shadow_price": binding_shadow,
         # Solver, precision, and full-precision decimals behind the f64 above.
-        **provenance(r)})
+        **_prov})
     wb.add_data("why_lp_trivial", {
         "decay_ghost_tr_M": tr_decay, "tr_M_Lplus": float(t[3]), "tr_M_Lminus": float(t[4]),
         "note": "traceless decay mode invisible to linear trace-target LP"})
@@ -126,10 +132,10 @@ def main() -> int:
         "decay_gram_norm2": gnorm2,
         "conclusion": "binding = quadratic Gram/SDP negative-norm form; mass=linear tr_M; value needs z(q0)"})
     wb.add_assertion("lp_dual_trivial_binding_not_activated",
-                     computed=abs(binding_shadow), expected=0.0, tolerance=1e-6,
+                     computed=_bs_str, expected="0", tolerance="1e-6",
                      source="operator-selection LP dual: binding channels have zero shadow price")
-    wb.add_assertion("decay_ghost_traceless", computed=abs(tr_decay), expected=0.0,
-                     tolerance=1e-9, source="tr_M(½(L₊−L₋))=0 (tr_M L₊ = tr_M L₋)")
+    wb.add_assertion("decay_ghost_traceless", computed=repr(abs(tr_decay)), expected="0",
+                     tolerance="1e-9", source="tr_M(½(L₊−L₋))=0 (tr_M L₊ = tr_M L₋)")
     wb.add_assertion("binding_quadratic_negative_norm",
                      computed=1.0 if gnorm2 < 0 else 0.0, expected=1.0, tolerance=0.5,
                      source="decay ghost has negative Gram norm ⇒ binding is quadratic (SDP)")

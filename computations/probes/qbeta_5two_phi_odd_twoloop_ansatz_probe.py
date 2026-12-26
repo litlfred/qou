@@ -207,7 +207,10 @@ def main() -> int:
     wb.add_data("mag_ratio_at_substrate_t", mp.nstr(mag_at_sub, 12))
     wb.add_data("sibling_targets", "phi_odd=-0.004144702346, mag_odd_ratio-1=0.0864028")
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates 5_2 two-loop phi_odd ansatz probe at canonical proton anchor q_at()",
+    })
     return 0 if all_passed else 1
 
 

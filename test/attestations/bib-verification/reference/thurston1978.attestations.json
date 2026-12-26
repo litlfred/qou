@@ -19,10 +19,10 @@
         },
         "fixes_applied": 1,
         "fix_commit": "(this commit)",
-        "note": "1 bare-URL Ref upgraded with title+author+year form. \u2014 Source IS held: library/thurston. The ledger recorded it as unavailable, so corpus-grep path 5 reported the repo does not have it \u2014 which sends an agent to re-derive a result it could have cited. Re-pointed from the measurement in scripts/cited-source-availability-audit.py. Previous source record: {\"kind\": \"external\", \"url\": \"https://www.msri.org/publications/books/gt3m/\"}.",
+        "note": "1 bare-URL Ref upgraded with title+author+year form. \u2014 Source IS held: library/thurston. The ledger recorded it as unavailable, so corpus-grep path 5 reported the repo does not have it \u2014 which sends an agent to re-derive a result it could have cited. Re-pointed from the measurement in scripts/cited-source-availability-audit.py. Previous source record: {\"kind\": \"external\", \"url\": \"https://www.msri.org/publications/books/gt3m/\"}. | UPDATE 2026-12-24: library/thurston/Thurston.pdf is not on main. The file is at litlfred/qou-private@2ee7131ba6d0:library/thurston/Thurston.pdf (SHA-256 6010919ed83e); its title page matches this reference. The contents were not re-read.",
         "source": {
           "kind": "upload",
-          "file": "library/thurston/Thurston.pdf"
+          "file": "litlfred/qou-private@2ee7131ba6d0:library/thurston/Thurston.pdf"
         }
       }
     }

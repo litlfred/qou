@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/colour-triality-selection",
+    "path": "folio/quantum-observable-universe/eightfold-way/colour-triality-selection"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0a5692d35fa0",
+          "ts": "0398f1d99154"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r6-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:52:55.947013Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Compiled lean/QOU/EightfoldWay/TrialitySelectionRule.lean (rc=0); #print axioms neutral_iff_decomposition, identification_invisible_to_selection_rule = propext, Classical.choice, Quot.sound. triality a b = (a:ZMod 3)-(b:ZMod 3) (:108) and Neutral = triality = 0 (:115), as defined in the .md. Item 2 = lean.ref :277 (Neutral a b iff exists m n n', a=m+3n and b=m+3n'). Item 1 = neutral_iff_mod :123, triality_add :130, neutral_add :135. Item 3 = single_quark_not_neutral, diquark_not_neutral, four_quark_not_neutral, tetraquark_neutral, pentaquark_neutral (:153-166, decide). Item 4 = trialityWeighted_eq_zero_iff :201 and identification_invisible_to_selection_rule :212. The SU(3)-singlet equivalence is stated in the .md as cited (fulton-harris1991) and not formalised, so nothing is hidden. The proof gives the construction for the converse (m=a, n'=(b-a)/3) and the reason 2 is a unit mod 3."
+      }
+    ]
+  }
+}

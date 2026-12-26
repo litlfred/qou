@@ -29,4 +29,4 @@ $$
 
 with $[m]_q = (q^m - q^{-m})/(q - q^{-1})$: the deviation from $1$ is $h$ times the average of $q^{w\kappa}[w\kappa]_q$, which becomes $w\,\kappa$ at $q = 1$.
 
-The first-order Hecke deformation factor is therefore fixed by the topological writhe, weighted by the average content. The ribbon-framed factor is read as the :refterm[chirality factor]{#frobenius-self-pairing-chirality} in the Kauffman framing; its identification with the normalised Frobenius self-pairing is pending ([the Frobenius self-pairing chirality conjecture](#conj:chirality-from-frobenius-self-pairing)).
+The first-order Hecke deformation factor is therefore fixed by the topological writhe, weighted by the average content. The ribbon-framed factor is read as the :refterm[chirality factor]{#frobenius-self-pairing-chirality} in the Kauffman framing; it does not agree with the normalised Frobenius self-pairing in general, whose [values](#prop:chirality-self-pairing-values) on the trefoil have first-order term $0$, $0$ or $3zh$ under the three readings of $\beta^*$.

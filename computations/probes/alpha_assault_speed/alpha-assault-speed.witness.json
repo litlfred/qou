@@ -1,0 +1,88 @@
+{
+  "bean": "qou-pw9z",
+  "preregistration": "PREREGISTRATION.md",
+  "dps": 80,
+  "po210_with_S_one_twentieth_dex": "-0.741104738324",
+  "rows": [
+    {
+      "nuclide": "212Po",
+      "quanta": 22,
+      "nodes": 11,
+      "dex_before": "-0.425357709504",
+      "dex_flat": "-0.929767102698",
+      "dex_oscillator": "-0.883402443850",
+      "S_required_flat": "0.117552778135",
+      "speed_ratio": "3.19454781715",
+      "well_depth_MeV": "82.7173700322"
+    },
+    {
+      "nuclide": "214Po",
+      "quanta": 22,
+      "nodes": 11,
+      "dex_before": "-0.233169653341",
+      "dex_flat": "-0.765508481409",
+      "dex_oscillator": "-0.719911540096",
+      "S_required_flat": "0.171589819973",
+      "speed_ratio": "3.40673873146",
+      "well_depth_MeV": "83.4188508116"
+    },
+    {
+      "nuclide": "222Rn",
+      "quanta": 22,
+      "nodes": 11,
+      "dex_before": "-0.0269510030083",
+      "dex_flat": "-0.628069009019",
+      "dex_oscillator": "-0.585670995264",
+      "S_required_flat": "0.235467509832",
+      "speed_ratio": "3.99133339694",
+      "well_depth_MeV": "83.9596364021"
+    },
+    {
+      "nuclide": "210Po",
+      "quanta": 22,
+      "nodes": 11,
+      "dex_before": "-1.42717173978",
+      "dex_flat": "-2.04213473399",
+      "dex_oscillator": "-1.99445629618",
+      "S_required_flat": "0.00907538934823",
+      "speed_ratio": "4.12062406180",
+      "well_depth_MeV": "86.9181206094"
+    },
+    {
+      "nuclide": "226Ra",
+      "quanta": 22,
+      "nodes": 11,
+      "dex_before": "-0.0347853523558",
+      "dex_flat": "-0.663591744637",
+      "dex_oscillator": "-0.622764525608",
+      "S_required_flat": "0.216974279734",
+      "speed_ratio": "4.25408724392",
+      "well_depth_MeV": "83.8564696306"
+    },
+    {
+      "nuclide": "238U",
+      "quanta": 22,
+      "nodes": 11,
+      "dex_before": "0.0987165278781",
+      "dex_flat": "-0.552329988857",
+      "dex_oscillator": "-0.516286235799",
+      "S_required_flat": "0.280330280218",
+      "speed_ratio": "4.47761260753",
+      "well_depth_MeV": "82.0256651953"
+    }
+  ],
+  "checks": {
+    "A1_shorter_by_half_dex": true,
+    "A2_all_S_below_one": true,
+    "A3_arms_within_0.15_dex": true,
+    "A4_po210_rule_worse_by_0.4_dex": true
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-25T15:43:19.236989+00:00",
+  "scriptFile": "alpha_assault_speed_probe.py",
+  "scriptHash": "997e85094278",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "q0AnchorReason": "reads q_0 through qou_substrate.constants.q_at(), the proton pin"
+}

@@ -47,7 +47,8 @@ def main() -> int:
     same = all(v == target for v in summary.values())
     log("OUTCOME (i)" if same else "OUTCOME (ii)")
     wb = WitnessBuilder("h2-mirror-electron", engine="mpmath", output_dir=HERE)
-    wb.add_assertion("M0_runs", computed="1", expected="1", source="all cells evaluated")
+    wb.add_assertion("M0_runs", computed=str(len(results)), expected=str(2 * len(ELECTRONS)),
+                     source="all cells evaluated (2 nucleon powers x 4 electrons)")
     wb.save({"q0Anchor": "proton", "q0AnchorReason": "via h2_gg_atom (cf.Q, proton pin)",
              "description": "PROBE (bean qou-a1hh): H2 with nucleon V^m (m=3,6) and mirror/9-power gamma-gamma "
                             "electrons; reading 3 every level, convention D. Pre-registered. Nothing fitted or wired.",

@@ -40,6 +40,7 @@ from __future__ import annotations
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 import time
+from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -49,7 +50,6 @@ import mpmath as mp
 
 from witness_base import WitnessBuilder
 from hecke_characters import chi_lambda_braid_mpf, partitions_of, dim_q
-from q_parameter import Q as Q0_FLOAT
 from q_mpmath import set_q
 from _precision import set_compute_dps, fmt  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
@@ -96,22 +96,65 @@ KNOTS = {
 CHI_FAILURES: list[dict] = []
 
 
+@lru_cache(maxsize=None)
+def _skew_syt_count(lam: tuple[int, ...], mu: tuple[int, ...]) -> int:
+    """Exact integer count f^{λ/μ} of standard skew Young tableaux of shape λ/μ."""
+    if lam == mu:
+        return 1
+    if len(mu) > len(lam):
+        return 0
+    for i, m_i in enumerate(mu):
+        if m_i > lam[i]:
+            return 0
+    total = 0
+    k = len(lam)
+    for i in range(k):
+        mu_i = mu[i] if i < len(mu) else 0
+        if lam[i] > mu_i and (i + 1 == k or lam[i] > lam[i + 1]):
+            nxt = list(lam)
+            nxt[i] -= 1
+            if nxt[i] == 0:
+                nxt.pop()
+            total += _skew_syt_count(tuple(nxt), mu)
+    return total
+
+
+_SMALL_CHI_CACHE: dict[tuple[tuple[int, ...], tuple[int, ...], int], mp.mpf] = {}
+
+
+def _chi_small(mu: tuple[int, ...], word_key: tuple[int, ...]) -> mp.mpf:
+    key = (mu, word_key, mp.mp.dps)
+    val = _SMALL_CHI_CACHE.get(key)
+    if val is None:
+        val = chi_lambda_braid_mpf(mu, list(word_key), q_value=Q_50_DIGIT_STR)
+        _SMALL_CHI_CACHE[key] = val
+    return val
+
+
 def chi_lambda_K(K_word: list[int], n_strands: int, n_target: int, lam: tuple):
     """χ^λ(e_K) approximation: evaluate the knot's Markov character on
     partition λ at q_0. Lifts the knot's braid word from H_{n_strands}
     to H_{n_target} via the natural inclusion (extend by identity on
     extra strands). Returns an ``mpf`` chi value at q_0.
 
-    For λ not in the support of the projector e_K (i.e., partitions
-    that "don't see" the knot), this returns 0 or a small value.
+    Uses exact branching of the Hecke representation V^λ|_{H_m} ≅ ⊕_{μ⊢m, μ⊆λ}
+    f^{λ/μ} V^μ (where m = max(n_strands, max|g| + 1) ≤ 4) so that
+    χ^λ(K) = Σ_{μ⊢m, μ⊆λ} f^{λ/μ} χ^μ(K) with exact integer multiplicities
+    f^{λ/μ}.
     """
     if not K_word:
         # unknot — identity character = dim_q(λ)
         return dim_q(lam, q0_mp())
     try:
-        # `chi_lambda_braid_mpf` takes the FLAT SIGNED word directly and does
-        # the (sign, generator) marshalling itself, so the hand-rolled
-        # `word_marshalled` that stood here is now redundant.
+        m = max(n_strands, max(abs(g) for g in K_word) + 1)
+        if m < n_target:
+            word_key = tuple(K_word)
+            terms = []
+            for mu in partitions_of(m):
+                mult = _skew_syt_count(tuple(lam), tuple(mu))
+                if mult:
+                    terms.append(mult * _chi_small(tuple(mu), word_key))
+            return mp.fsum(terms)
         return chi_lambda_braid_mpf(lam, K_word, q_value=Q_50_DIGIT_STR)
     except Exception as exc:
         # A swallowed character evaluation is indistinguishable downstream from
@@ -169,7 +212,7 @@ def main() -> int:
     # We test the projector at H_n for n ∈ {6, 9, 12} (the atomic-braid
     # ambient algebras). For each n, compute χ^λ(e_K) on every depth-k
     # partition for k ∈ {1, 2, 3}.
-    print(f"  q_0 = {Q_50_DIGIT_STR}  (mp.dps = {mp.mp.dps})")
+    print(f"  q_0 = {Q_50_DIGIT_STR}  (mp.dps: {mp.mp.dps})")
     print()
 
     # The mpfr character kernel is ~8x the cost of the f64 one it replaced

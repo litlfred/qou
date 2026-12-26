@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Length-filtration spectral sequence of the Hochschild complex of $H_n(R, q)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers"
   ],
   "cites": [
     "references/geckpfeiffer2000",

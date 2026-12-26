@@ -185,19 +185,15 @@ theorem habiro_cubic_jet_remainder (q α : ℚ) :
 /-! ## 3. $q$-Borel Reflection Identity and Archimedean Divergence at $q_0 > 1$ -/
 
 /-- **Exact $q$-Borel Reflection Identity for Habiro Terms (`habiroTerm_reflection`):**
-For any non-zero $q$ in a field $K$ and coefficient sequence $a : \mathbb{N} \to K$, the $n$-th
+For any unit $q$ of a commutative ring $R$ and coefficient sequence $a : \mathbb{N} \to R$, the $n$-th
 Habiro term relates to the reflected bar-partner term $a_n (q^{-1}; q^{-1})_n$ via the RSZ
 $q$-Borel theta kernel $q^{\sum_{k < n}(k + 1)} = q^{n(n+1)/2}$:
 $$q^{\sum_{k < n}(k + 1)} \cdot \bigl(a_n\,(q^{-1}; q^{-1})_n\bigr) \;=\; (-1)^n \cdot \bigl(a_n\,(q;q)_n\bigr).$$ -/
-theorem habiroTerm_reflection {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (a : ℕ → K) (n : ℕ) :
-    q ^ (∑ k ∈ Finset.range n, (k + 1)) * (a n * qPoch q⁻¹ n) =
-      (-1 : K) ^ n * (a n * qPoch q n) := by
-  have h := qPoch_reflection q hq n
-  calc
-    q ^ (∑ k ∈ Finset.range n, (k + 1)) * (a n * qPoch q⁻¹ n)
-        = a n * (q ^ (∑ k ∈ Finset.range n, (k + 1)) * qPoch q⁻¹ n) := by ring
-    _ = a n * ((-1 : K) ^ n * qPoch q n) := by rw [h]
-    _ = (-1 : K) ^ n * (a n * qPoch q n) := by ring
+theorem habiroTerm_reflection {R : Type*} [CommRing R] (q qi : R) (hq : q * qi = 1) (a : ℕ → R)
+    (n : ℕ) :
+    q ^ (∑ k ∈ Finset.range n, (k + 1)) * (a n * qPoch qi n) =
+      (-1 : R) ^ n * (a n * qPoch q n) := by
+  linear_combination a n * qPoch_reflection q qi hq n
 
 /-- **Archimedean Term Lower Bound for $q > 1$ (`habiroTerm_abs_ge_of_one_lt`):**
 On the real archimedean locus $q > 1$ with turnaround threshold $N_0$ (`∀ n ≥ N₀, 2 ≤ q ^ (n + 1)`),

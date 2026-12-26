@@ -61,13 +61,6 @@ def DescentInvolution.fromJetProlongation
   rw [← CategoryTheory.Category.assoc jp.ascent jp.restriction,
       jp.retraction, CategoryTheory.Category.id_comp]
 
-/-- **Eigenspace decomposition** of the descent projection.
-    LaTeX: `\label{prop:descent-eigenspaces}` -/
-structure EigenspaceDecomposition (V : Type*) (di : DescentInvolution V) where
-  desc : Set V
-  trans : Set V
-  desc_eq_image : desc = Set.range di.tau
-  trans_eq_complement : trans = {v | di.tau v ≠ v}
 
 /-- Bosonic modes lie in the descended subalgebra. -/
 theorem bosonic_modes_in_desc {M : Type*} (b : Boson M) :

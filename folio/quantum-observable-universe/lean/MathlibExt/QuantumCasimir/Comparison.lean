@@ -1,10 +1,11 @@
 import MathlibExt.QuantumCasimir.AllTypes
 import MathlibExt.DirectSumCancellation
+import MathlibExt.QuantumCasimir.WeightFamily
 
 /-!
 # Comparing natural operators on the modules of `U_q(𝔤)` and `U_{q'}(𝔤)`
 
-An `OpSystem` gives, on every finite-dimensional module of `U_q(𝔤)`, a family of operators `t_j` that commutes with the maps of modules. The examples
+An `OpSystem` (`WeightFamily.lean`) gives, on every finite-dimensional module of `U_q(𝔤)`, a family of operators `t_j` that commutes with the maps of modules. The examples
 are the monodromy of the Casimir connection (`q = 1`) and Lusztig's operators.
 
 Let two systems be given, for `q` and for `q'`, each equal to `1` or not a root of unity. Modules `V` and `W` with the same weight multiplicities are *matched* if one
@@ -26,20 +27,6 @@ universe u
 namespace QuantumWeight.QWt
 
 variable {I J : Type} [DecidableEq I] [Fintype I] {K : Type u} [Field K] [CharZero K] {q q' : Kˣ} {a : I → I → ℤ} {d : I → ℕ}
-
-/-- A natural family of operators on the finite-dimensional modules. -/
-structure OpSystem (J : Type) (q : Kˣ) (a : I → I → ℤ) (d : I → ℕ) where
-  T : ∀ {V : Type u} [AddCommGroup V] [Module K V], QWt q a d (Module.End K V) → (J → Module.End K V) → Prop
-  nat : ∀ {V W : Type u} [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W] [FiniteDimensional K V] [FiniteDimensional K W]
-    {ρ : QWt q a d (Module.End K V)} {σ : QWt q a d (Module.End K W)} {t s}, T ρ t → T σ s → ∀ {f : V →ₗ[K] W}, Intertwines ρ σ f →
-      ∀ j x, f (t j x) = s j (f x)
-  summand : ∀ {V W : Type u} [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
-    {ρ : QWt q a d (Module.End K V)} {σ : QWt q a d (Module.End K W)} {t}, T ρ t → ∀ {i : W →ₗ[K] V} {p : V →ₗ[K] W}, Intertwines σ ρ i →
-      Intertwines ρ σ p → p ∘ₗ i = LinearMap.id → T σ fun j => p ∘ₗ t j ∘ₗ i
-
-/-- One isomorphism carries the family `t` to the family `s`. -/
-def Conj {V W : Type u} [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W] (t : J → Module.End K V) (s : J → Module.End K W) : Prop :=
-  ∃ U : V ≃ₗ[K] W, ∀ j x, U (t j x) = s j (U x)
 
 section Split
 

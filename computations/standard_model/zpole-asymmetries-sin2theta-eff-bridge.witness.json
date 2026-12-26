@@ -1,0 +1,304 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-26T16:48:55.239953+00:00",
+  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
+  "assertions": [
+    {
+      "name": "sympy_universal_asymmetry_square_deficit",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZPoleAsymmetriesAndSin2ThetaEffBridge.universal_asymmetry_square_deficit"
+    },
+    {
+      "name": "sympy_lepton_finite_difference_identity",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZPoleAsymmetriesAndSin2ThetaEffBridge.lepton_finite_difference_identity"
+    },
+    {
+      "name": "sympy_bottom_finite_difference_identity",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZPoleAsymmetriesAndSin2ThetaEffBridge.bottom_finite_difference_identity"
+    },
+    {
+      "name": "sympy_lepton_exact_slope_identity",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZPoleAsymmetriesAndSin2ThetaEffBridge.lepton_exact_slope_identity"
+    },
+    {
+      "name": "sympy_bottom_exact_slope_identity",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZPoleAsymmetriesAndSin2ThetaEffBridge.bottom_exact_slope_identity"
+    },
+    {
+      "name": "sympy_born_hadronic_flavor_sum_rule",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZPoleAsymmetriesAndSin2ThetaEffBridge.born_hadronic_flavor_sum_rule"
+    },
+    {
+      "name": "sympy_top_nondecoupling_Rb_shift_identity",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZPoleAsymmetriesAndSin2ThetaEffBridge.top_nondecoupling_Rb_shift_identity"
+    },
+    {
+      "name": "sympy_top_nondecoupling_Rc_shift_identity",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZPoleAsymmetriesAndSin2ThetaEffBridge.top_nondecoupling_Rc_shift_identity"
+    },
+    {
+      "name": "zpole_universal_bounds_sensitivity_and_top_Rb_suppression",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZPoleAsymmetriesAndSin2ThetaEffBridge.wave29_zpole_asymmetries_capstone_package"
+    },
+    {
+      "name": "zpole_lepton_antimono_SLD_QOU_LEPb_bracketing",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ZPoleAsymmetriesAndSin2ThetaEffBridge.zpole_lepton_weinberg_quarter_zero_and_monotonicity"
+    },
+    {
+      "name": "zpole_born_flavor_sum_rule_85dps",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ZPoleAsymmetriesAndSin2ThetaEffBridge.zpole_rb_rc_tree_sum_nc_cancellation_and_top_suppression"
+    },
+    {
+      "name": "zpole_flint_vs_mpmath_85dps",
+      "computed": "8.1752828928156493822e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ZPoleAsymmetriesAndSin2ThetaEffBridge.zpole_lepton_weinberg_quarter_zero_and_monotonicity"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 20,
+  "computation": "zpole-asymmetries-sin2theta-eff-bridge",
+  "scriptFile": "zpole_asymmetries_sin2theta_eff_probe.py",
+  "scriptHash": "9edfd1cacc4b",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/zpole_asymmetries_sin2theta_eff_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/zpole_asymmetries_sin2theta_eff_probe.py"
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.ZPoleAsymmetriesAndSin2ThetaEffBridge",
+  "precision": {
+    "work_dps": 105,
+    "output_dps": 85,
+    "flint_dps": 110,
+    "max_flint_mp_diff": "8.17528289281564938e-107",
+    "q0_flint_radius": "4.64544875451293200e-112"
+  },
+  "upstream_qou_zero_fit_inputs": {
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "v_weak_sigma_neg1_GeV": "246.219643599358987713580334401",
+    "m_H_1L_Bring_Goldstone_GeV": "125.1929880714718048869777",
+    "m_t_pole_2L_GeV": "172.513538918820",
+    "alpha_s_MZ_upward": "0.11795",
+    "s2hat_Z_MSbar_DGG": "0.23124971634790203989989422704692471617131462273082",
+    "drho_1L_Veltman": "0.009326152198024788221615717",
+    "tau_b_2L_Zbb_vertex": "-0.005727925324562047242820391",
+    "rho_b_over_rho_d": "0.9885441493508759055143592"
+  },
+  "zpole_arms_85dps": {
+    "Arm1_QOU_DGG_MSbar_Bare": {
+      "sin2_theta_eff_l": "0.23124971634790203989989422704692472",
+      "sin2_theta_eff_b": "0.23257429745446897805398442535389449",
+      "sin2_eff_l_pull_world_sigma": "-1.75177282561",
+      "A_l": "0.149163200825674327929931066091",
+      "A_l_pull_SLD_ALR_sigma": "-1.02629591404",
+      "A_l_pull_LEP_Ptau_sigma": "0.807030553235",
+      "A_l_pull_combined_sigma": "-0.409332874625",
+      "A_FB_0l": "0.0166872453604203378791204122483",
+      "A_FB_0l_pull_LEP_sigma": "-0.412754639580",
+      "A_c": "0.668824015902661208288946074865",
+      "A_c_pull_sigma": "-0.0435549665681",
+      "A_FB_0c": "0.0748229482508419906335547814649",
+      "A_FB_0c_pull_LEP_sigma": "1.17798521453",
+      "A_b": "0.934848360470849179072165117638",
+      "A_b_pull_SLD_sigma": "0.592418023542",
+      "A_FB_0b": "0.104583730300849246511957633558",
+      "A_FB_0b_pull_LEP_sigma": "3.36483143803",
+      "R_b_with_top_Zbb": "0.216736200798092302735547998923",
+      "R_b_with_top_Zbb_pull_LEP_sigma": "0.676061815291",
+      "R_b_naive_tau_b_zero": "0.219029116671321231742797250593",
+      "R_b_naive_pull_LEP_sigma": "4.15017677473",
+      "R_b_top_suppression_collapse_factor": "6.13875341109",
+      "R_c_with_top_Zbb": "0.171145464014148291632380688286",
+      "R_c_pull_LEP_sigma": "-0.318178661951",
+      "sensitivity_diagnostics": {
+        "raw_slope_dAl_over_dAb": "12.3609007787647",
+        "log_sens_S_l": "12.1951558367043",
+        "log_sens_S_b": "0.157276839084238",
+        "fractional_sens_ratio_Sl_over_Sb": "77.5394260700554",
+        "AFBb_Ae_share_percent": "98.7267541284"
+      }
+    },
+    "Arm2_QOU_DGG_GambinoSirlin": {
+      "sin2_theta_eff_l": "0.23153971634790203989989422704692472",
+      "sin2_theta_eff_b": "0.23286595855281310104768484326715769",
+      "sin2_eff_l_pull_world_sigma": "0.0607271743877",
+      "A_l": "0.146881396469536950690286977194",
+      "A_l_pull_SLD_ALR_sigma": "-2.08268681966",
+      "A_l_pull_LEP_Ptau_sigma": "0.115574687738",
+      "A_l_pull_combined_sigma": "-1.67700196137",
+      "A_FB_0l": "0.0161806084716309763518074833239",
+      "A_FB_0l_pull_LEP_sigma": "-0.919391528369",
+      "A_c": "0.667820835261345007707999753962",
+      "A_c_pull_sigma": "-0.0807098051354",
+      "A_FB_0c": "0.0735678426559792036243756332945",
+      "A_FB_0c_pull_LEP_sigma": "0.819383615994",
+      "A_b": "0.934661103506508892492205712442",
+      "A_b_pull_SLD_sigma": "0.583055175325",
+      "A_FB_0b": "0.102963246081595834263700479398",
+      "A_FB_0b_pull_LEP_sigma": "2.35202880100",
+      "R_b_with_top_Zbb": "0.216747184773561606028487441289",
+      "R_b_with_top_Zbb_pull_LEP_sigma": "0.692704202366",
+      "R_b_naive_tau_b_zero": "0.219040474693476425076033770321",
+      "R_b_naive_pull_LEP_sigma": "4.16738589921",
+      "R_b_top_suppression_collapse_factor": "6.01611176166",
+      "R_c_with_top_Zbb": "0.171128127970541247853782284976",
+      "R_c_pull_LEP_sigma": "-0.323957343153",
+      "sensitivity_diagnostics": {
+        "raw_slope_dAl_over_dAb": "12.3456917203813",
+        "log_sens_S_l": "12.4065516331674",
+        "log_sens_S_b": "0.157780757643425",
+        "fractional_sens_ratio_Sl_over_Sb": "78.6315886580130",
+        "AFBb_Ae_share_percent": "98.7442169410"
+      }
+    }
+  },
+  "N_nu_invisible_width_check": {
+    "QOU_N_nu_exact": "3",
+    "pull_vs_Janot_Jadach_2020_sigma": "0.500000000000",
+    "pull_vs_LEP_2006_sigma": "1.95121951220"
+  },
+  "sld_vs_lep_afbb_tension_diagnosis": {
+    "s2_SLD_ALR": "0.23098",
+    "s2_QOU_DGG_GS": "0.231539716348",
+    "s2_LEP_AFBb": "0.23221",
+    "antimono_bracket_certified": true
+  },
+  "comparison_boundary_experimental": {
+    "source": "LEP/SLD EWWG (Phys. Rept. 427 (2006) 257), PDG 2024 (PRD 110, 030001), Janot & Jadach (PLB 803 (2020) 135319)",
+    "M_Z_GeV": "91.1876",
+    "m_p_GeV": "0.93827208943",
+    "alpha_em_inv_MZ": "127.951",
+    "had5_vp_exp_PDG2024": "0.02768",
+    "m_b_MZ_GeV": "2.80",
+    "sin2_theta_eff_l_world": {
+      "val": "0.23153",
+      "unc": "0.00016"
+    },
+    "sin2_theta_eff_l_SLD_ALR": {
+      "val": "0.23098",
+      "unc": "0.00026"
+    },
+    "sin2_theta_eff_l_LEP_AFBb": {
+      "val": "0.23221",
+      "unc": "0.00029"
+    },
+    "A_l_SLD_ALR": {
+      "val": "0.15138",
+      "unc": "0.00216"
+    },
+    "A_l_LEP_Ptau": {
+      "val": "0.1465",
+      "unc": "0.0033"
+    },
+    "A_l_LEP_SLD_combined": {
+      "val": "0.1499",
+      "unc": "0.0018"
+    },
+    "A_FB_0l_LEP": {
+      "val": "0.0171",
+      "unc": "0.0010"
+    },
+    "A_c_LEP_SLD": {
+      "val": "0.670",
+      "unc": "0.027"
+    },
+    "A_FB_0c_LEP": {
+      "val": "0.0707",
+      "unc": "0.0035"
+    },
+    "A_b_SLD": {
+      "val": "0.923",
+      "unc": "0.020"
+    },
+    "A_FB_0b_LEP": {
+      "val": "0.0992",
+      "unc": "0.0016"
+    },
+    "R_b_LEP": {
+      "val": "0.21629",
+      "unc": "0.00066"
+    },
+    "R_c_LEP": {
+      "val": "0.1721",
+      "unc": "0.0030"
+    },
+    "N_nu_LEP_2006": {
+      "val": "2.9840",
+      "unc": "0.0082"
+    },
+    "N_nu_Janot_Jadach_2020": {
+      "val": "2.9963",
+      "unc": "0.0074"
+    },
+    "note": "All LEP/SLD/PDG values isolated strictly for post-hoc comparison; zero fitted parameters."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/graded-trace-residue-vanishing",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/graded-trace-residue-vanishing"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "92b6fc381569",
+          "ts": "2df78bd3355d",
+          "lean": "824ac969a168",
+          "lean_statement": "2f7290ca5d45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5-lane1",
+          "version": "v1"
+        },
+        "reviewed_tree": "73fe49f935968f04b1fe8ec84147c0570c0cd9bf",
+        "evidence": "lean/HeckeTemperleyLieb/BlockEnergyLevel.lean",
+        "notes": "res of the graded trace vanishes above the level for any additive res; matches map_gradedTrace_eq_zero with res an AddMonoidHom."
+      }
+    ]
+  }
+}

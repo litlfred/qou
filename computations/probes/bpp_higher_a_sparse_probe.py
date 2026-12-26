@@ -7,7 +7,7 @@ does that"*. Correct on both counts, and it changes the answer.
 
 ## What this supersedes
 
-The companion probe `bpp_a_dependence_bound_probe.py` (same PR) proved the
+The companion probe `bpp_a_dependence_bound_probe.py` (same PR; retired to fsh-guts 2026-12-24) proved the
 CHAIN bond `-alpha*ln z` is A-independent by construction, measured it against
 the `H_6` trace bond at `A = 2` (3.65 % apart), and — because `A = 2` is the
 only point at which both were then computable — stated a **disjunction**:

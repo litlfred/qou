@@ -103,8 +103,8 @@ theorem qInt_three_eq (q qi : R) (hq : q * qi = 1) :
     (q - qi) ^ 2 + 3 = q ^ 2 + 1 + qi ^ 2 := by
   linear_combination (-2 : R) * hq
 
-/-- Ordered-field slice: for `0 < h² < 1` the block of `V³` lies strictly inside `(-2, 2)`. -/
-theorem vertex_cube_elliptic {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/-- Ordered-ring slice: for `0 < h² < 1` the block of `V³` lies strictly inside `(-2, 2)`. -/
+theorem vertex_cube_elliptic {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {h : K} (B : HeckeBlock h) (hh : h ≠ 0) (hsmall : h ^ 2 < 1) :
     -2 < (vertex B ^ 3).trace ∧ (vertex B ^ 3).trace < 2 := by
   have key := two_sub_trace_vertex_cube B
@@ -236,9 +236,9 @@ theorem trace_pow_pell_identities {K : Type*} [CommRing K]
   linear_combination (-(M ^ n).trace - 2 * pellU M.trace (n + 1) + M.trace * pellU M.trace n) *
     (two n).2.2.1 + 4 * cas n
 
-/-- Over any strict linear ordered field, a 2×2 matrix of determinant one with `|tr M| ≤ 2`
+/-- Over any strict linear ordered commutative ring, a 2×2 matrix of determinant one with `|tr M| ≤ 2`
 has `|tr Mⁿ| ≤ 2` for every `n : ℕ`. -/
-theorem abs_trace_pow_le_two {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem abs_trace_pow_le_two {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (M : Matrix (Fin 2) (Fin 2) K) (hM : M.det = 1)
     (ht : |M.trace| ≤ 2) (n : ℕ) : |(M ^ n).trace| ≤ 2 := by
   obtain ⟨h1, h2⟩ := abs_le.mp ht

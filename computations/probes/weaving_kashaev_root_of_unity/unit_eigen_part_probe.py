@@ -11,7 +11,7 @@ embedding w -> z^u (u a unit mod 4N), solve the Vandermonde system for the power
 coordinates mod p, rationally reconstruct, and confirm against a second prime. The same
 is done for a_m = <W(3,m)>_N (m = 2, 4, 5) and for E_N(m) = a_m - U_N(m). Signs of the real
 values at each conjugate are then evaluated from the exact rational coordinates at
-mp.dps = 80 (an exact algebraic number evaluated numerically; margins recorded).
+80 dps (an exact algebraic number evaluated numerically; margins recorded).
 """
 from __future__ import annotations
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
@@ -29,7 +29,8 @@ import flint
 import mpmath as mp
 import jordan_structure_probe as J
 
-mp.mp.dps = 80
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(80, mp.mp.dps))
 HERE = Path(__file__).resolve().parent
 
 def ratrec(a, p):

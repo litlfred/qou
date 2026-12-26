@@ -4369,13 +4369,13 @@
     "folio/quantum-observable-universe/brings-surface/bring-isospectrality-question.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/brings-surface/brings-qou-4tuple.md": {
+    "folio/quantum-observable-universe/q-geometry/brings-qou-4tuple.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/brings-surface/brings-realisations.md": {
+    "folio/quantum-observable-universe/q-geometry/brings-realisations.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/brings-surface/brings-surface-qou-intro.md": {
+    "folio/quantum-observable-universe/q-geometry/brings-surface-qou-intro.md": {
       "overbundled_qou_axiom": 1
     },
     "folio/quantum-observable-universe/brings-surface/colour-ratio-mobius-matrix.md": {
@@ -4836,7 +4836,7 @@
     "folio/quantum-observable-universe/nuclear-interactions/tetrahedron-edge-q-weyl-bridge.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/nuclear-interactions/tetrahedron-mirror-invariance.md": {
+    "folio/quantum-observable-universe/q-geometry/tetrahedron-mirror-invariance.md": {
       "field_on_ring_algebra": 1
     },
     "folio/quantum-observable-universe/nuclear-interactions/type-b-higgs-pole-split.md": {
@@ -4863,7 +4863,7 @@
     "folio/quantum-observable-universe/quantum-networks-and-entanglement/electrical-network-bridge.md": {
       "field_on_ring_algebra": 1
     },
-    "folio/quantum-observable-universe/quantum-networks-and-entanglement/facet-stellar-area-split.md": {
+    "folio/quantum-observable-universe/q-geometry/facet-stellar-area-split.md": {
       "field_on_ring_algebra": 2
     },
     "folio/quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination.md": {
@@ -4884,7 +4884,7 @@
     "folio/quantum-observable-universe/nuclear-interactions/tetrahedral-simplicial-network-saturation.md": {
       "overbundled_qou_axiom": 1
     },
-    "folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedron-plaquette-hinge-spectral-bridge.md": {
+    "folio/quantum-observable-universe/q-geometry/tetrahedron-plaquette-hinge-spectral-bridge.md": {
       "field_on_ring_algebra": 1
     },
     "folio/quantum-observable-universe/quantum-observable-universes/aether-coend-growth-and-tl-trace.md": {

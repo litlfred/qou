@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.Specht
+import Mathlib.Algebra.Algebra.Rat
 
 /-!
 # Base change for `M^μ` — the Specht module is defined over `ℤ`
@@ -126,11 +127,11 @@ theorem mem_span_map {R S : Type} [CommRing R] [CommRing S] (φ : R →+* S)
   exact Finset.sum_congr rfl (fun i _ => (mapRing_smul φ (c i) (w i)).symm)
 
 /-- **The form the caller uses.** A sub-family of the polytabloids that spans
-`S^μ` over `ℚ` spans it over any characteristic-zero field.
+`S^μ` over `ℚ` spans it over any `ℚ`-algebra (in particular any characteristic-zero field).
 
 The `ℚ`-side hypothesis is stated as "every polytabloid is in the span of the
 sub-family", which is what generic basis extraction hands back. -/
-theorem spechtSubmodule_eq_span_of_rat {k : Type} [Field k] [CharZero k]
+theorem spechtSubmodule_eq_span_of_rat {k : Type} [CommRing k] [Algebra ℚ k]
     {ι : Type} [Fintype ι] (w : ι → Tableau μ)
     (hQ : ∀ t : Tableau μ, polytabloid (k := ℚ) t ∈
       Submodule.span ℚ (Set.range (fun i => polytabloid (k := ℚ) (w i)))) :
@@ -142,13 +143,13 @@ theorem spechtSubmodule_eq_span_of_rat {k : Type} [Field k] [CharZero k]
   · rw [SpechtSubmodule, Submodule.span_le]
     rintro _ ⟨t, rfl⟩
     -- push the `ℚ`-relation along `ℚ →+* k`; both sides are polytabloids again
-    have h := mem_span_map (Rat.castHom k) (fun i => polytabloid (k := ℚ) (w i))
+    have h := mem_span_map (algebraMap ℚ k) (fun i => polytabloid (k := ℚ) (w i))
       (polytabloid (k := ℚ) t) (hQ t)
     rw [mapRing_polytabloid] at h
     simpa only [mapRing_polytabloid] using h
 
-/-- Every element of `SpechtSubmodule μ` over a characteristic-zero field `k` lies in the `k`-span of a polytabloid subfamily that spans over `ℚ`. -/
-theorem mem_span_of_rat_spechtSubmodule {k : Type} [Field k] [CharZero k]
+/-- Every element of `SpechtSubmodule μ` over a `ℚ`-algebra `k` (e.g. a characteristic-zero field) lies in the `k`-span of a polytabloid subfamily that spans over `ℚ`. -/
+theorem mem_span_of_rat_spechtSubmodule {k : Type} [CommRing k] [Algebra ℚ k]
     {ι : Type} [Fintype ι] (w : ι → Tableau μ)
     (hQ : ∀ t : Tableau μ, polytabloid (k := ℚ) t ∈
       Submodule.span ℚ (Set.range (fun i => polytabloid (k := ℚ) (w i))))

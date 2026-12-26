@@ -66,7 +66,8 @@ import sys
 import sympy as sp
 from mpmath import mp
 
-mp.dps = 60
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(60, mp.dps))
 
 _q = sp.symbols("q", positive=True)
 

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-twisted-legendre-picard-fuchs",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:twisted-legendre-picard-fuchs",
+  "kind": "proof",
+  "title": "Proof: the twisted Legendre period satisfies Gauss's hypergeometric equation with parameters $(\\alpha, 3\\alpha - 1, 2\\alpha)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twisted-legendre-picard-fuchs"
+  ],
+  "text": "twisted-legendre-picard-fuchs-proof.md",
+  "provenance": "authored"
+}

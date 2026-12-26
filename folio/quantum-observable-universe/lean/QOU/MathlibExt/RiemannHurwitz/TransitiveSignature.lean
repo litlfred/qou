@@ -122,7 +122,8 @@ theorem ramificationIdx_cast_ne_zero [IsGalois K L] (P : HeightOneSpectrum B) :
 end chart
 
 /-- Over an algebraically closed field the algebraic elements are the constants. -/
-theorem mem_range_of_isAlgClosed {k M : Type*} [Field k] [IsAlgClosed k] [Field M] [Algebra k M]
+theorem mem_range_of_isAlgClosed {k M : Type*} [Field k] [IsAlgClosed k] [CommRing M] [IsDomain M]
+    [Algebra k M]
     (f : M) (hf : IsAlgebraic k f) : f ∈ Set.range (algebraMap k M) :=
   minpoly.mem_range_of_degree_eq_one k f
     (IsAlgClosed.degree_eq_one_of_irreducible k (minpoly.irreducible hf.isIntegral))

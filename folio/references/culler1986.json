@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "culler1986",
+  "type": "article-journal",
+  "title": "Lifting representations to covering groups",
+  "author": [
+    {
+      "family": "Culler",
+      "given": "Marc"
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "volume": "59",
+  "issue": "1",
+  "page": "64-70",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  }
+}

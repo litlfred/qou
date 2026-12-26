@@ -45,10 +45,9 @@ L-degree structure that brick B3 (skew-Euclidean division) divides on.
 
 ## Base ring (§7c)
 
-Generic `{A : Type*} [CommRing A]` for the coefficient ring and generic
-`{K : Type*} [Field K]` for the function model.  No `ℝ`, no ordering, no
-archimedean construct: the whole file is algebraic.  Inverses in the
-function model use `[Field K]` only through scalar powers `q^N`.
+A commutative ring throughout, `A` for the coefficients and `K` for the function
+model, which uses only the natural powers `q^N`.  No `ℝ`, no ordering, no
+archimedean construct: the whole file is algebraic.
 -/
 
 noncomputable section
@@ -253,7 +252,7 @@ theorem coeffAt_eq_zero_of_topDeg_lt (f : QuantumTorus A) {n : ℤ}
 /-! ### Evaluation to the function model `ℕ → K` (interoperates with
 `QOU.BraidKnot.AJFigureEight`) -/
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The forward shift on colour towers, `L`'s image in the function model:
     `(shiftFwd J)(N) = J (N+1)` — the corpus `QDifferenceOperator` uses this

@@ -91,7 +91,6 @@ from hecke_characters import chi_lambda_braid_mpf  # noqa: E402
 
 mp = _order.mp
 set_compute_dps(50)
-mp.mp.dps = 50
 
 Q0, H0, ZD = _order.Q0, _order.H0, _order.ZD
 

@@ -1,48 +1,30 @@
-The $\beta^-$ decay $(Z, N) \to (Z+1, N-1)$ Q-value is predicted strictly from the :refterm[aether parameter]{#aether-parameter} $q$, using zero fitting parameters. The calculation operates within the $2 \times 2$ standard irreducible representation of $H_3(q)$. While the regular representation is $6 \times 6$, the traced-volume computation strictly isolates the $2 \times 2$ standard block. 
-**MAE $\approx 4.4\%$ across six NNDC \cite{nndc2024} benchmarks, zero fitting.**
-
-The derivation chain is:
+The $\beta^-$ decay $(Z, N) \to (Z+1, N-1)$ $Q$-value is computed as a difference of binding energies, with no fitted parameter. The chain is:
 
 $$
-  q \xrightarrow{\text{Hecke}}
-  \hat{V}_i(q) \xrightarrow{\text{ratio}}
-  \log_q \frac{\hat{V}_i^{\mathrm{dau}}}{\hat{V}_i^{\mathrm{par}}}
-  \xrightarrow{\kappa_q}
-  \mathcal{Q}(q)
+  q \xrightarrow{\text{binding model}}
+  B(Z, N),\ B(Z+1, N-1)
+  \xrightarrow{\text{difference}}
+  B(Z+1, N-1) - B(Z, N)
+  \xrightarrow{+\,Q_n}
+  Q_{\beta^-}
 $$
 
-The model output of the chain is the ring element $\hat{V}_i^{\mathrm{dau}}/\hat{V}_i^{\mathrm{par}} \in \mathbb{Q}(q)$ for each generator. The logarithm $\log_q$, the absolute value and the scale $\kappa_q$ in Steps 2 and 3 are the comparison with measured Q-values, applied after evaluation ([mass identity](#def:mass-identity), comparison paragraph).
+**Step 1.** Evaluate the binding $B$ of parent and daughter with [the shared-core binding model](#thm:lipkin-nogami-shared-core-qbeta-qalpha) at $q_0$.
 
-**Step 1.** The traced volume $\hat{V}_i(q)$ for each generator $\sigma_i$ is exact in $\mathbb{Q}(q)$:
-
-$$
-  \hat{V}_i = z \cdot M_i[1,0] + M_i[1,1],
-  \qquad
-  M_i = \prod_{j > i} T(\mathfrak{w}^+(i,j), \mathfrak{w}^0(i,j))
-$$
-
-where $z = q^{3}/(q^{2}+1)$ is the Markov parameter and $T(c,d) = \begin{psmallmatrix} c(q-q^{-1})+d & c \\ c & d \end{psmallmatrix}$ is the :refterm[transfer matrix]{#transfer-matrix-operator}; the readout is the second row of $M_i$ (zero-based indices), as in [the skein transfer matrix](#prop:skein-polynomial-transfer-matrix).
-
-**Step 2.** Classify each generator's log-ratio as unbinding ($u$), rebinding ($r$), or unchanged ($uc$), then $q$-weight:
+**Step 2.** Form the binding difference and add the free-neutron $Q$-value $Q_n = m_n - m_p - m_e$:
 
 $$
-  \mathcal{Q}_{\mathrm{raw}}
-  = \bigl| q \cdot \Sigma_u + q^{-1} \cdot \Sigma_r + \Sigma_{uc} \bigr|
-    \times \kappa_q
+  Q_{\beta^-} = B(Z+1, N-1) - B(Z, N) + Q_n .
 $$
 
-where $\kappa_q = \ln(q) \times m_e / 3$.
+The decay is allowed when $Q_{\beta^-} > 0$. Over the $1009$ measured $\beta^-$ transitions of AME2020 \cite{ame2020} the median relative error is ${{ qou.computations.nuclear.lipkin-nogami-shared-core-qbeta-qalpha.data.ablation_arms.arm_4_combined_ln_shared_hf_pauli_y1.qbeta_1009_two_mass_subtraction_median_pct | precision: 3 }}\%$.
 
-The $q$-weighting of Step 2 makes this chain a separate model from the transfer-matrix Q-value $|\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})|\,\hbar_q\,m_e/3$ that the accuracy scorecard scores. Its channel weights $q$ and $q^{-1}$, and the split of a generator between them, are chosen rather than derived, and the model is not adopted. With unit weights it reduces to $|\ln(P_{\mathrm{dau}}/P_{\mathrm{par}})|\,m_e/3$, the deprecated normalisation. In every form the scale constant ($\kappa_q$ here) is chosen, not derived.
-
-**Step 3.** Apply shell and pairing corrections (all from $q$):
+**Step 3.** For the six benchmark decays the binding difference is split into its three-dimensional parts ([composite $\beta$ conjecture](#conj:composite-beta-fns-and-3d-benchmark-qbeta)):
 
 $$
-  \mathcal{Q}
-  = \mathcal{Q}_{\mathrm{raw}}
-    \times F_{\mathrm{shell}}(q)
-    \times F_{I_{10}}(Z, N; q)
+  Q_{\beta^-} = Q_n + \Delta B_{\mathrm{sym}} + \Delta B_{\mathrm{pair}} + \Delta B_{\mathrm{shell}} - \Delta E_C ,
 $$
 
-- $F_{\mathrm{shell}} \approx 0.5904$ for shell $\geq 5$: the Rosso–Jones weighted average over the two degree-$2$ torus knots $\tau(2,9)$ and $\tau(3,4)$, using the canonical inner product on $R(H_r(q))$ ([canonical inner product](#prop:rj-canonical-inner-product)). The weights are the quantum dimensions $d_\lambda(q)$, forced by Schur orthogonality — no fitting freedom.
-- $F_{I_{10}} = (1 - \delta_{\mathrm{pp}}/Z)(1 - \delta_{\mathrm{nn}}/N)$ for odd-odd $\to$ even-even at shell $\geq 5$.
+the symmetry step from the rank-two Fermi hop, the Wigner $\mathrm{SU}(4)$ pairing step, the shell step and the change in Watson–FCC Coulomb energy. The median error over the six against the AME2020 ground-to-ground $Q$-value is ${{ qou.computations.probes.composite-beta-halflives-and-benchmark-qbeta-probe.data.table34a_six_benchmark_qbeta_upgrade.summary.median_abs_rel_err_3D_sylvester_watson_vs_gs_pct | precision: 3 }}\%$; the rows are in [the observations chapter](#tbl:qvalue-observation-table-data).
+
+**Error amplification.** Because $Q$ is a small difference of two large binding energies, a $Q$ accurate to $1\%$ needs $B$ accurate to $1\% \cdot Q/B$. The transfer-matrix term of [the spectral decomposition](#cor:spectral-decomposition-qvalue) is not used here: it does not order the measured decays ([the $Q$-value comparison](#rem:qvalue-observation)).

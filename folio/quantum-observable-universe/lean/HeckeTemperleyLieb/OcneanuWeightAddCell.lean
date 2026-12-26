@@ -37,8 +37,7 @@ next brick and it has no two-row counterpart.
 
 ## Scope (§7c)
 
-The two products and their `addCell` rules hold over any commutative ring; only the quotient
-`ocneanuWeight_eq_numProd_div_denProd` is over a field. No ordering, no `ℝ`.
+Everything holds over any commutative ring. No ordering, no `ℝ`.
 
 LaTeX label: `thm:ocneanu-weight-add-cell`
 -/
@@ -57,16 +56,16 @@ noncomputable def ocneanuNumProd (q z : R) (mu : YoungDiagram) : R :=
 noncomputable def ocneanuDenProd (q : R) (mu : YoungDiagram) : R :=
   ∏ c ∈ mu.cells, (q ^ (2 * hookLength mu c) - 1)
 
-theorem ocneanuWeight_eq_numProd_div_denProd {K : Type*} [Field K] (q z : K) (mu : YoungDiagram) :
-    ocneanuWeight q z mu = ocneanuNumProd q z mu / ocneanuDenProd q mu :=
-  ocneanuWeight_eq_div q z mu
+/-- The weight is the numerator over the denominator. -/
+theorem ocneanuWeight_eq_numProd_div_denProd (q z : R) (mu : YoungDiagram) :
+    ocneanuWeight q z mu = ocneanuNumProd q z mu * Ring.inverse (ocneanuDenProd q mu) :=
+  rfl
 
 /-- **The numerator gains exactly one factor.**  Each factor depends only on its own cell, so
 adding a cell is `Finset.prod_insert` and nothing more. -/
 theorem ocneanuNumProd_addCell (q z : R) (ν : YoungDiagram) (s : ℕ × ℕ) (hs : IsAddableCell ν s) :
     ocneanuNumProd q z (addCell ν s hs)
       = (q ^ (2 * s.1) * (q ^ 2 - 1 - q * z) + q ^ (2 * s.2 + 1) * z) * ocneanuNumProd q z ν := by
-  classical
   have hsn : s ∉ ν.cells := fun h => hs.1 ((YoungDiagram.mem_cells s).mp h)
   show (∏ c ∈ insert s ν.cells, _) = _
   rw [Finset.prod_insert hsn]
@@ -79,7 +78,6 @@ theorem ocneanuDenProd_addCell (q : R) (ν : YoungDiagram) (s : ℕ × ℕ) (hs 
       = (q ^ 2 - 1)
         * ∏ c ∈ ν.cells,
             (q ^ (2 * (hookLength ν c + if c.1 = s.1 ∨ c.2 = s.2 then 1 else 0)) - 1) := by
-  classical
   have hsn : s ∉ ν.cells := fun h => hs.1 ((YoungDiagram.mem_cells s).mp h)
   show (∏ c ∈ insert s ν.cells, (q ^ (2 * hookLength (addCell ν s hs) c) - 1)) = _
   rw [Finset.prod_insert hsn, hookLength_addCell_self ν s hs]

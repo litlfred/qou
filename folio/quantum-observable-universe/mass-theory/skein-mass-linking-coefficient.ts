@@ -4,7 +4,7 @@ export default remark({
   label: "rem:skein-mass-linking-coefficient",
   title: "The linking coefficient $Q(q)$ and the scope of linearity in the skein-mass lemma",
   interprets: "lem:skein-mass-from-linking",
-  uses: ["lem:skein-mass-from-linking"],
+  uses: ["lem:skein-mass-from-linking", "prop:torus-link-simplicial-volume-zero"],
   tags: ["skein", "linking", "hadron-mass"],
   authorNotes: [
     {

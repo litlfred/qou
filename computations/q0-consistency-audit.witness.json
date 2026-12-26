@@ -18,5 +18,7 @@
       "classification": "stale-docstring",
       "text": "# was 1.10997859555418\u2026, \u221211.5 ppb away). See q_at()/q_muon_at() and"
     }
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "scans source files for stale q0 literals; the q0 digits are search patterns and quoted lines, not inputs"
 }

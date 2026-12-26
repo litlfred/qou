@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-markov-block-measure",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-block-measure",
+  "kind": "proof",
+  "title": "Proof: normalisation, expectation, and the position of the unit",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-markov-block-measure"
+  ],
+  "text": "markov-block-measure-proof.md",
+  "provenance": "authored"
+}

@@ -86,9 +86,11 @@ Cited result: arxiv-1208.1586v4#equation:2.42 -/
 theorem birR_involutive (x₁ x₂ x₃ : K) (hS : x₁ + x₃ ≠ 0) (h₂ : x₂ ≠ 0) :
     birR (birR (x₁, x₂, x₃)) = (x₁, x₂, x₃) := by
   have hsum : x₁ * x₂ / (x₁ + x₃) + x₂ * x₃ / (x₁ + x₃) = x₂ := by
-    field_simp
+    simp only [div_eq_mul_inv]
+    linear_combination x₂ * mul_inv_cancel₀ hS
   simp only [birR, hsum, Prod.mk.injEq]
-  refine ⟨?_, trivial, ?_⟩ <;> field_simp
+  refine ⟨?_, trivial, ?_⟩ <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (x₁) * (mul_inv_cancel₀ hS) + (x₁*(x₁ + x₃)⁻¹*(x₁ + x₃)) * (mul_inv_cancel₀ h₂)) | (linear_combination (norm := ring1) (x₃) * (mul_inv_cancel₀ hS) + (x₃*(x₁ + x₃)⁻¹*(x₁ + x₃)) * (mul_inv_cancel₀ h₂))
 
 /-- The unipotent generator `G₁(x) = 1 + x E₁₂` of `SL₃`. -/
 def G₁ (x : K) : Matrix (Fin 3) (Fin 3) K := !![1, x, 0; 0, 1, 0; 0, 0, 1]
@@ -105,7 +107,8 @@ theorem unipotent_braid_move (a b c : K) (hS : c + a ≠ 0) :
   simp only [birR, G₁, G₂]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp; ring
+    simp [Matrix.mul_apply, Fin.sum_univ_three] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-a*b) * (mul_inv_cancel₀ hS)) | (linear_combination (norm := ring1) (-b) * (mul_inv_cancel₀ hS))
 
 /-- **Uniqueness in (2.43).** If `G₁(a)G₂(b)G₁(c) = G₂(u)G₁(v)G₂(w)` then `(u,v,w)` is the
 birational R of `(c,b,a)`. Cited result: arxiv-1208.1586v4#equation:2.43 -/
@@ -183,7 +186,8 @@ def kksGen {S : Type*} [Add S] [Mul S] [Div S] (x : S × S × S) : S × S × S :
 
 /-- Over a field `kksGen` is the corpus electric map `Cited.kksR`. -/
 theorem kksGen_eq_kksR {K : Type*} [Field K] (x : K × K × K) :
-    kksGen x = MathlibExt.Electrical.Cited.kksR x := rfl
+    kksGen x = MathlibExt.Electrical.Cited.kksR x := by
+  simp only [kksGen, MathlibExt.Electrical.Cited.kksR, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- **Bridge: the tropical electric map is the combinatorial 3D R on non-negative data.**
 The cubic term `x₁x₂x₃` of the KKS denominator tropicalises to `i + j + k`, which never beats

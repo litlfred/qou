@@ -160,7 +160,7 @@ theorem tr_cHecke_quantumDim
   have h2 : q + q⁻¹ ≠ 0 := by
     intro h
     apply hq21
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
+    have : q * (q + q⁻¹) = q ^ 2 + 1 := by linear_combination mul_inv_cancel₀ hq0
     rw [h, mul_zero] at this
     exact this.symm
   refine tr_cHecke q hq0 hq2 n hq21 hgen T _ hd (fun lam hlam => ?_)

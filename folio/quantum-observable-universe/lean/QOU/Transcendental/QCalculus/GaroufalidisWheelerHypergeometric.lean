@@ -31,7 +31,7 @@ numerically for `r = 2` in `mpmath` at 60 digits, no floating point
 residual ≤ 3e-58, and the second column of `V⁻¹U` agrees with (18) to 2e-60. "Generic `a, b`" is read as: off a closed nowhere-dense set of parameters. The theorem's
 remark about specialisations (coefficients of expansions at singular parameters) is not modelled.
 
-**Named hypothesis.** `GWTheorem14`: the monodromy formula (18), the modular law (6) for every
+**The statement.** `GWTheorem14`: the monodromy formula (18), the modular law (6) for every
 `γ` with the stated weights, the equality `Ω_U = Ω_V`, and modularity (Def. 1.1, away from the
 resonant `τ`; see `IsModularOffResonant`).
 Cited result: modularqholonomicmodules#theorem:1.4
@@ -41,8 +41,9 @@ Cited result: modularqholonomicmodules#theorem:1.4
 argument (72), for every `r`. The modular law (6) for (18) is proved, for every `γ` and every
 parameter vector, in `GaroufalidisWheelerHypergeometricModular`. The connection formula (18) itself
 (the source cites it as [38, (4.5.2)]) is proved in `GaroufalidisWheelerHypergeometricConnection`, for
-every `r` and at every point of both loci. What remains is the analytic continuation in `τ` (the state
-integrals of §3.3), which needs Faddeev's `Φ_b` on complex arguments.
+every `r` and at every point of both loci. The analytic continuation in `τ` and with it the whole of
+`GWTheorem14`, for every `r` and with the empty exceptional set, is proved in
+`GaroufalidisWheelerTheoremOneFour` (`theorem_one_four`).
 
 §7c: the q-series are over `ℂ` with `|q| < 1` (`Im τ > 0`), as in the source.
 -/
@@ -182,7 +183,12 @@ resonant `τ`.
 (11) also has poles in `τ`: for `r = 2`, `γ = S` and `α₁ = −1 − τ₀` with `Im τ₀ > 0`, the factor
 `(a₁; q)_∞` of `B₁` vanishes at `τ₀` and its `S`-image does not, so `Ω_S` has a pole at `τ = τ₀` for
 every `z` (confirmed numerically). Every `p` with `Im α₁ < 0` has such a `τ₀`, so no choice of
-generic `p` avoids it. -/
+generic `p` avoids it.
+
+*Half planes.* The cocycle that is extended is the one of the series with `|q| < 1`, so `F` is compared
+with it on `Im τ > 0`. The source also evaluates its solutions for `|q| > 1`, by the convention
+`(x; q⁻¹)_∞ = 1/(qx; q)_∞` of §3.2; that comparison on `Im τ < 0` is not part of this
+statement. It is `modular_both`, in `GaroufalidisWheelerTheoremOneFourBothHalfPlanes.lean`. -/
 def IsModularOffResonant (Z : Set (Param n)) : Prop :=
   ∀ γ, ∀ p ∉ Z, ∃ S : Finset ℂ, ∃ F : ℂ → ℂ → Fin (n + 1) → Fin (n + 1) → ℂ,
     (∀ z τ, BothLoci γ z p τ → τ ∉ Resonant p → z ∉ latticeTranslates S τ →

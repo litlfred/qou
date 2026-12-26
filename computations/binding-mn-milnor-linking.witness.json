@@ -1,8 +1,8 @@
 {
   "engine": "python-magnus",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:54:00.509129+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T13:34:44.093854+00:00",
+  "commitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "assertions": [
     {
       "name": "milnor_bondcount_validated",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 1208,
   "computation": "binding-mn-milnor-linking",
   "scriptFile": "binding_mn_milnor_linking.py",
-  "scriptHash": "33d9bb199e7c",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "8c9cb6e20d79",
+  "scriptCommitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,15 +28,13 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -64,5 +62,7 @@
       ],
       "mu_bar_123": 0
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact integer Milnor linking invariants on Hopf, Borromean, and chain links; no q0 dependence"
 }

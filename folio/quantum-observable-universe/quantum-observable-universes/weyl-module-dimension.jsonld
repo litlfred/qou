@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Dimension of the irreducible $\\mathcal{U}_q(\\mathfrak{gl}_N)$-modules",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion",
     "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
   ],
   "proofs": [

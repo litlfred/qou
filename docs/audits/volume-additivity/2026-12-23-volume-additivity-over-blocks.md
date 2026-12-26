@@ -64,17 +64,17 @@ are disjoint and the group is discrete. The ingredients are exact arithmetic ove
 at most 24 cosets in `PSL₂(ℤ[i])` (`exists_borGroup_mul_rep`), its three cusps are distinct
 (`borromean_cusps`), and each point can be reduced to a fixed box (`exists_reduced`).
 
+## The exact value for the nucleon block
+
+`LinkVolume.borromean_linkVol`: `linkVol = 8 G / v₃`, with `G` Catalan's constant and `v₃ = Cl₂(π/3)`.
+The representation is injective and acts freely on `ℍ³`, because it is conjugate to the holonomy of the
+two ideal octahedra (`rho_injective`, `borromean_free`), for which Poincaré's theorem gives both
+(`borromeanHolonomyOver_injective_free`). So the horoballs above satisfy the hypotheses of the theorem
+of Gromov and Thurston for a quotient with cusps (`CuspSystem.isGLB_l1`), which gives the upper bound.
+No measured number and no predicted value enters.
+
 ## What stays cited
 
-* The upper bound `v₃ · linkVol ≤ Vol` for a block with cusps. The thread "Prove the smearing step for
-  simplicial volume" has proved it for a cusped quotient of `ℍ³` in files that are not on this
-  branch (`CuspSystem.isGLB_l1`). For the nucleon block two of its
-  hypotheses are open here: the representation is injective, and the action on `ℍ³` is free. Both are
-  proved on other branches (issue #18369 and pull request #18313), for the representation from the two
-  ideal octahedra; `injective_of_holonomy` carries the first over to the representation used here.
-  So the exact value `linkVol = 8 G / v₃` for the nucleon block is not proved on this branch; the bound
-  `8 G ≤ v₃ · linkVol` is. The step from those theorems to the exact value is checked outside the
-  repository, with the three theorems as hypotheses.
 * That the signed ideal volume of the crossings is the hyperbolic volume of the complement (Inoue and
   Kabaya, arXiv:1012.2923, Theorem 7.5). For the nucleon block both numbers are `8 G`, the second one
   cited.

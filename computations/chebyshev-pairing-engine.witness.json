@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-24T17:49:49.743439+00:00",
-  "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+  "computedAt": "2026-12-24T15:10:19.700671+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "identity_holds_all_q",
@@ -33,8 +33,8 @@
   "durationMs": 0,
   "computation": "chebyshev-pairing-engine",
   "scriptFile": "chebyshev_pairing_engine_witness.py",
-  "scriptHash": "93d20549ca19",
-  "scriptCommitSha": "4db77890a72ec5ffaddefafa437fc483b33bc5b8",
+  "scriptHash": "3170b7687b02",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -134,5 +133,7 @@
     "docs/audits/2026-06-07-chebyshev-pairing-engine-proved.md",
     "folio/quantum-observable-universe/molecular-construction/palindromicity-orbital-type.md",
     "folio/quantum-observable-universe/molecular-construction/shell-closure-nf-term-count.md"
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact algebraic Chebyshev pairing engine identities in H_2(q); no numeric q0 evaluation"
 }

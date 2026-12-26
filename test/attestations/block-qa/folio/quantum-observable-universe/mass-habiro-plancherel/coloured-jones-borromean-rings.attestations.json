@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/coloured-jones-borromean-rings",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/coloured-jones-borromean-rings"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2204f80a6340",
+          "ts": "6dbe4cebc94c",
+          "lean": "2cf1c64c5903",
+          "lean_statement": "9238ea402f84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6e4d91b702f6ab68d568ef8f07c9ed43969623c4",
+        "evidence": "colouredJones_borromean states the displayed sum for the closed braid (σ₁σ₂⁻¹)³ over any commutative ring and invertible parameter; the narrative proof follows the Lean route: cable bracket, matching of cables with tensor powers, Chebyshev decomposition, base change from Laurent polynomials."
+      },
+      {
+        "field_hash": {
+          "md": "0b3144d38305",
+          "ts": "6dbe4cebc94c",
+          "lean": "2cf1c64c5903",
+          "lean_statement": "9238ea402f84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7a76d911cb4d94229373bb2663a484ad43629a09",
+        "evidence": "colouredJones_borromean states the displayed sum for the closed braid (σ₁σ₂⁻¹)³ over any commutative ring; the narrative follows the Lean route: vanishing for unequal colours, the diagonal value from the ring factor and the two clasp entries (habiroProp71, closure_clasp, brLin_sq_entry), Chebyshev expansion, cables as tensor powers, base change from Laurent polynomials."
+      }
+    ]
+  }
+}

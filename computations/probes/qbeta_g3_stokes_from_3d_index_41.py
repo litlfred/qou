@@ -109,22 +109,142 @@ def mono(xd, sd, c=1):
 
 
 def mul(a, b, dmax):
-    o: dict = {}
+    if not a or not b:
+        return {}
+    by_sa: dict[int, list[tuple[int, int]]] = {}
     for (xa, sa), ca in a.items():
-        for (xb, sb), cb in b.items():
-            if sa + sb <= dmax:
-                k = (xa + xb, sa + sb)
-                o[k] = o.get(k, 0) + ca * cb
+        by_sa.setdefault(sa, []).append((xa, ca))
+    by_sb: dict[int, list[tuple[int, int]]] = {}
+    for (xb, sb), cb in b.items():
+        by_sb.setdefault(sb, []).append((xb, cb))
+    sb_sorted = sorted(by_sb.items())
+    o: dict = {}
+    for sa, row_a in by_sa.items():
+        lim = dmax - sa
+        for sb, row_b in sb_sorted:
+            if sb > lim:
+                break
+            sd = sa + sb
+            for xa, ca in row_a:
+                for xb, cb in row_b:
+                    k = (xa + xb, sd)
+                    o[k] = o.get(k, 0) + ca * cb
     return {k: c for k, c in o.items() if c}
 
 
-def trunc(p, dmax):
+def clip_deg(p, dmax):
     return {k: c for k, c in p.items() if k[1] <= dmax}
 
 
 def geom_u(dmax):
     """u = 1/(1 - q x²) = Σ_k x^{2k} s^{2k}."""
     return {(2 * k, 2 * k): 1 for k in range(dmax // 2 + 1)}
+
+
+from flint import fmpz_poly as _fmpz_poly
+
+# 1D cache: _QPOCH_COEFFS[k] holds exact integer coeffs of 1/(q;q)_k up to current cap _QPOCH_CAP.
+_QPOCH_CAP = 0
+_QPOCH_COEFFS: list[list[int]] = [[1]]
+
+
+def _ensure_qpoch(k: int, max_q: int) -> list[int]:
+    global _QPOCH_CAP, _QPOCH_COEFFS
+    if k <= 0:
+        return [1]
+    if max_q > _QPOCH_CAP:
+        # Grow cap geometrically so we almost never rebuild
+        _QPOCH_CAP = max(max_q + 64, _QPOCH_CAP * 2, 256)
+        _QPOCH_COEFFS = [[1] + [0] * _QPOCH_CAP]
+    while len(_QPOCH_COEFFS) <= k:
+        j = len(_QPOCH_COEFFS)
+        c = _QPOCH_COEFFS[-1].copy()
+        for d in range(j, _QPOCH_CAP + 1):
+            c[d] += c[d - j]
+        _QPOCH_COEFFS.append(c)
+    return _QPOCH_COEFFS[k]
+
+
+_TET_CACHE: dict[tuple[int, int], tuple[int, _fmpz_poly]] = {}
+
+
+def _tet_abs_poly(m: int, e: int, D: int) -> _fmpz_poly:
+    """Exact DGG tetrahedron index I_Δ(m,e) as fmpz_poly in x = q^{1/2} through degree D."""
+    hit = _TET_CACHE.get((m, e))
+    if hit is not None and hit[0] >= D:
+        if hit[0] == D or hit[1].degree() <= D:
+            return hit[1]
+        coeffs = hit[1].coeffs()
+        return _fmpz_poly([int(coeffs[i]) for i in range(min(len(coeffs), D + 1))])
+    lo = max(0, -e)
+    res: dict[int, int] = {}
+    vertex = (2 * m - 1) / 2
+    nn = lo
+    while True:
+        expo = nn * (nn + 1) - (2 * nn + e) * m
+        if expo <= D:
+            need = D - expo
+            max_q = need // 2
+            c1 = _ensure_qpoch(nn, max_q)[: max_q + 1]
+            c2 = _ensure_qpoch(nn + e, max_q)[: max_q + 1]
+            prod = _fmpz_poly(c1) * _fmpz_poly(c2)
+            coeffs = prod.coeffs()
+            sgn = -1 if nn & 1 else 1
+            for qd in range(min(len(coeffs), max_q + 1)):
+                cv = int(coeffs[qd])
+                if cv:
+                    xd = expo + 2 * qd
+                    if 0 <= xd <= D:
+                        res[xd] = res.get(xd, 0) + sgn * cv
+        elif nn > vertex:
+            break
+        nn += 1
+        if nn > lo + 4 * (D + abs(m) + abs(e)) + 80:
+            break
+    if not res:
+        poly = _fmpz_poly([])
+    else:
+        max_d = max(res)
+        arr = [0] * (max_d + 1)
+        for d, c in res.items():
+            arr[d] = c
+        poly = _fmpz_poly(arr)
+    _TET_CACHE[(m, e)] = (D, poly)
+    return poly
+
+
+_I41_CACHE: dict[tuple[int, int], tuple[int, dict[int, int]]] = {}
+
+
+def _i41_cached(m: int, e: int, need: int) -> dict[int, int]:
+    hit = _I41_CACHE.get((m, e))
+    if hit is not None and hit[0] >= need:
+        return hit[1]
+    out: dict[int, int] = {}
+    for step in (1, -1):
+        e2 = 0 if step > 0 else -1
+        empties = 0
+        while empties < 5:
+            p1 = _tet_abs_poly(m - e2, m + e - e2, need)
+            p2 = _tet_abs_poly(e - e2, -e2, need)
+            contributed = False
+            if p1 and p2:
+                prod = p1 * p2
+                coeffs = prod.coeffs()
+                lim = min(len(coeffs), need + 1)
+                for d in range(lim):
+                    cv = int(coeffs[d])
+                    if cv:
+                        out[d] = out.get(d, 0) + cv
+                        contributed = True
+            if contributed or abs(e2) <= abs(m) + abs(e) + 2:
+                empties = 0
+            else:
+                empties += 1
+            e2 += step
+    res = {d: c for d, c in out.items() if c}
+    _I41_CACHE[(m, e)] = (need, res)
+    return res
 
 
 def ind_rot(m, shift, dmax, emax=E_MAX):
@@ -134,7 +254,9 @@ def ind_rot(m, shift, dmax, emax=E_MAX):
         need = dmax - shift * e
         if need < 0:
             continue
-        for d, c in I41(m, e, need).items():
+        for d, c in _i41_cached(m, e, need).items():
+            if d > need:
+                continue
             sd = d + shift * e
             if sd <= dmax:
                 k = (e, sd)
@@ -151,9 +273,9 @@ def index_matrix(dmax, emax=E_MAX):
             base = ind_rot(m, i + j, dmax + 1, emax)
             pref = {(0, m): (-1) ** (m % 2)} if m >= 0 else None
             if m >= 0:
-                N[i][j] = trunc(mul(pref, base, dmax + 1), dmax)
+                N[i][j] = clip_deg(mul(pref, base, dmax + 1), dmax)
             else:  # (-s)^{-1} = -s^{-1}
-                N[i][j] = trunc({(k[0], k[1] - 1): -c for k, c in base.items()}, dmax)
+                N[i][j] = clip_deg({(k[0], k[1] - 1): -c for k, c in base.items()}, dmax)
     return N
 
 
@@ -176,7 +298,7 @@ def stokes_from_index(dmax=D_S, emax=E_MAX):
     N = index_matrix(dmax + PAD, emax)
     L, R = gauges(dmax + PAD)
     S = mat_mul(mat_mul(L, N, dmax + PAD), R, dmax + PAD)
-    return [[trunc(S[i][j], dmax) for j in range(2)] for i in range(2)], N
+    return [[clip_deg(S[i][j], dmax) for j in range(2)] for i in range(2)], N
 
 
 def coeff_in_q(p, qpow):
@@ -202,7 +324,7 @@ def series_div(num, den, dmax):
         if not term:
             break
         inv = add(inv, term)
-    return trunc(mul(num, inv, dmax), dmax)
+    return clip_deg(mul(num, inv, dmax), dmax)
 
 
 def lp(d):
@@ -268,7 +390,7 @@ def main() -> int:
             ok = got == want
             c23 &= ok
             print(f"[C2/3] 𝒮⁺_{name} q^{qp}: {lp(got)}  ok={ok}")
-    Ind0 = trunc(ind_rot(0, 0, D_S), D_S)
+    Ind0 = clip_deg(ind_rot(0, 0, D_S), D_S)
     c2 = Ind0 == S11
     print(f"[C2] S⁺₁₁ ≡ Ind^rot(0,x;q) through q^{D_S // 2}: {c2}")
     # the GGM (S11v) display, -(2x⁻²+x⁻¹+2+x+2x²), is NOT what the index gives:
@@ -354,7 +476,7 @@ def main() -> int:
 
     # ---- C7: stability in the e-cutoff and the s-order ----
     S_hi, _ = stokes_from_index(D_S + 2, E_MAX + 4)
-    c7 = all(trunc(S_hi[i][j], D_S) == S[i][j] for i in range(2) for j in range(2))
+    c7 = all(clip_deg(S_hi[i][j], D_S) == S[i][j] for i in range(2) for j in range(2))
     print(f"[C7] stable under (D_S, E_MAX) → (+2, +4): {c7}")
 
     ok = (not odd) and c1 and c1b and c2 and c23 and c4 and c5 and c6 and c7 and (c6b is not False)

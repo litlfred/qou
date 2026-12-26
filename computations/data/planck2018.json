@@ -1,0 +1,16 @@
+{
+  "_metadata": {
+    "source": "Planck Collaboration (N. Aghanim et al.), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. 641, A6 (2020), arXiv:1807.06209, Table 2, column TT,TE,EE+lowE+lensing (68% limits)",
+    "t_cmb_source": "D. J. Fixsen, The Temperature of the Cosmic Microwave Background, Astrophys. J. 707, 916 (2009), arXiv:0911.1955; the value Planck 2018 adopts",
+    "format": "key -> {quantity, value, uncertainty, unit, kind}; value and uncertainty are digit strings as published, in the style of library/pdg-2024/values.json",
+    "consumers": "scripts/measured-literal-audit.py reads this file to recognise Planck 2018 numbers typed as literals"
+  },
+  "values": {
+    "H0": {"quantity": "Hubble constant H0", "value": "67.36", "uncertainty": "0.54", "unit": "km s^-1 Mpc^-1", "kind": "measured"},
+    "omega_b_h2": {"quantity": "baryon density Omega_b h^2", "value": "0.02237", "uncertainty": "0.00015", "unit": "", "kind": "measured"},
+    "omega_c_h2": {"quantity": "cold dark matter density Omega_c h^2", "value": "0.1200", "uncertainty": "0.0012", "unit": "", "kind": "measured"},
+    "n_s": {"quantity": "scalar spectral index n_s", "value": "0.9649", "uncertainty": "0.0042", "unit": "", "kind": "measured"},
+    "age_gyr": {"quantity": "age of the Universe", "value": "13.797", "uncertainty": "0.023", "unit": "Gyr", "kind": "measured"},
+    "T_CMB": {"quantity": "CMB monopole temperature T_0 (Fixsen 2009)", "value": "2.72548", "uncertainty": "0.00057", "unit": "K", "kind": "measured"}
+  }
+}

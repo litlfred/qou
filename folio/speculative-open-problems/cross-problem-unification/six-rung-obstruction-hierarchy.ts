@@ -2,6 +2,12 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:six-rung-obstruction-hierarchy",
+  computation: {
+    engine: "mpmath",
+    script: "computations/q_pinning_50_digit.py",
+    witness: "computations/q-pinning-50-digit.witness.json",
+    status: "verified",
+  },
   title: "The six-rung relational obstruction hierarchy from Gödel consistency reflection to continuum degeneration",
   lean: {
     ref: "qou:QOU.InformationTheory.SkeinObservationBridge",

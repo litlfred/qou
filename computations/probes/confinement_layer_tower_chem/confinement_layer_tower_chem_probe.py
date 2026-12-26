@@ -6,7 +6,7 @@ Adiabatic Gap Stability, Layer-3 Shadow-Price Hardness & Layer-4 Toric / Gröbne
 Pre-registration: PREREGISTRATION.md (committed in e800e93bde6 prior to running).
 Lean companion: QOU/MathlibInfra/ConfinementLayerTower.lean (0 sorry, 0 custom axioms).
 
-Computes at mp.dps = 80 (zero float64, q0Anchor = "proton"):
+Computes at 80 dps (zero float64, q0Anchor = "proton"):
   1. Adiabatic confinement ratios eta_k = ||V_{k+1}|| / Delta_k across L_0 -> L_1 -> L_2 -> L_3 -> L_4,
      verifying eta_0 ~ 7.30e-3, eta_1 ~ 7.54e-3..8.19e-3 (~10^-2, EMC regime), eta_2 ~ 1.77e-6 (~10^-6,
      nuclear transmutation barrier in chemistry), and eta_3 ~ 1.03e-2 (~10^-2, core-shell & thermal
@@ -173,48 +173,87 @@ def is_edge_of_fiber_polytope(
     belongs to the Universal Gröbner Basis UGB(I_A) iff the segment [u_+, u_-] is an edge of
     conv(fiber_pts) (or more generally a circuit/edge face: no nontrivial convex combination of
     fiber_pts \\ {u_+, u_-} lies on the segment [u_+, u_-]).
-    Check exact rational LP feasibility: can (1 - t) u_+ + t u_- = sum_{w != u_+, u_-} lam_w w
-    with t in [0, 1], lam_w >= 0, sum lam_w = 1?
-    Because u_+ - u_- is already Graver-minimal (so no integer interior point exists on (u_+, u_-)),
-    [u_+, u_-] fails to be an edge iff some convex combination of OTHER fiber vertices equals a
-    point (1 - t) u_+ + t u_- on the segment!
+    Check exact rational LP feasibility via exact Fraction Phase-I simplex (Bland's rule):
+    can (1 - t) u_+ + t u_- = sum_{w != u_+, u_-} lam_w w with t >= 0, s >= 0, t + s = 1,
+    lam_w >= 0, sum lam_w = 1?
     """
     others = [w for w in fiber_pts if w != u_plus and w != u_minus]
     if not others:
         return True
-    # Exact rational feasibility: test basic solutions of M_eq * x = rhs with x >= 0, t <= 1
     k = len(others)
-    M_eq = sp.Matrix([[sp.Integer(1)] * k + [sp.Integer(0)]])
-    rhs = [sp.Integer(1)]
+    # Variables: lam_0..lam_{k-1}, t, s (all >= 0), total n_x = k + 2
+    n_x = k + 2
+    eq_rows: list[list[Fraction]] = []
+    # sum lam_i = 1
+    eq_rows.append([Fraction(1)] * k + [Fraction(0), Fraction(0), Fraction(1)])
+    # t + s = 1
+    eq_rows.append([Fraction(0)] * k + [Fraction(1), Fraction(1), Fraction(1)])
+    # Coordinate equations: sum lam_i w_i[j] + t*(u_+[j] - u_-[j]) = u_+[j]
     for j in range(len(u_plus)):
-        M_eq = M_eq.col_join(
-            sp.Matrix([[sp.Integer(others[i][j]) for i in range(k)] + [sp.Integer(u_plus[j] - u_minus[j])]])
-        )
-        rhs.append(sp.Integer(u_plus[j]))
-    # Reduce M_eq | rhs to row-echelon over Q once!
-    aug = M_eq.row_join(sp.Matrix(rhs))
-    rref_mat, pivots = aug.rref()
-    # Check consistency of zero rows
-    n_vars = k + 1
-    for r in range(rref_mat.rows):
-        if all(rref_mat[r, c] == 0 for c in range(n_vars)) and rref_mat[r, n_vars] != 0:
-            return True
-    rank_M = len(pivots)
-    M_red = rref_mat[:rank_M, :n_vars]
-    rhs_red = rref_mat[:rank_M, n_vars]
-    for cols in itertools.combinations(range(n_vars), rank_M):
-        sub = M_red[:, list(cols)]
-        if sub.det() == 0:
-            continue
-        sol = sub.LUsolve(rhs_red)
-        full = [sp.Rational(0)] * n_vars
-        for idx, val in zip(cols, sol):
-            full[idx] = sp.Rational(val)
-        lam_vals = full[:k]
-        t_val = full[k]
-        if all(lv >= 0 for lv in lam_vals) and sp.Rational(0) <= t_val <= sp.Rational(1):
-            return False
-    return True
+        row = [Fraction(others[i][j]) for i in range(k)] + [
+            Fraction(u_plus[j] - u_minus[j]),
+            Fraction(0),
+            Fraction(u_plus[j]),
+        ]
+        if row[-1] < 0:
+            row = [-v for v in row]
+        eq_rows.append(row)
+
+    m = len(eq_rows)
+    n_tot = n_x + m  # original vars 0..n_x-1, artificial vars n_x..n_x+m-1
+    # Build simplex tableau: m constraint rows + 1 objective row (minimize sum of artificial vars)
+    # Initial basis: artificial variables n_x + i for i = 0..m-1
+    tab: list[list[Fraction]] = []
+    for i, r in enumerate(eq_rows):
+        art = [Fraction(1) if j == i else Fraction(0) for j in range(m)]
+        tab.append(r[:-1] + art + [r[-1]])
+    # Phase-I reduced cost row: c_j - sum_i a_{i,j}; since c_orig=0, c_art=1, initial row is -sum_i row_i
+    obj = [Fraction(0)] * (n_tot + 1)
+    for j in range(n_x):
+        obj[j] = -sum(tab[i][j] for i in range(m))
+    obj[-1] = -sum(tab[i][-1] for i in range(m))
+    tab.append(obj)
+    basis = [n_x + i for i in range(m)]
+
+    while True:
+        # Bland's rule: smallest column index with negative reduced cost
+        enter = -1
+        for j in range(n_tot):
+            if tab[m][j] < 0:
+                enter = j
+                break
+        if enter == -1:
+            break
+        leave = -1
+        best_ratio: Fraction | None = None
+        for i in range(m):
+            a_ie = tab[i][enter]
+            if a_ie > 0:
+                ratio = tab[i][-1] / a_ie
+                if (
+                    best_ratio is None
+                    or ratio < best_ratio
+                    or (ratio == best_ratio and basis[i] < basis[leave])
+                ):
+                    best_ratio = ratio
+                    leave = i
+        if leave == -1:
+            break
+        piv = tab[leave][enter]
+        piv_row = [v / piv for v in tab[leave]]
+        tab[leave] = piv_row
+        for i in range(m + 1):
+            if i == leave:
+                continue
+            fac = tab[i][enter]
+            if fac != 0:
+                row_i = tab[i]
+                tab[i] = [row_i[j] - fac * piv_row[j] for j in range(n_tot + 1)]
+        basis[leave] = enter
+
+    # Optimal Phase-I objective is -tab[m][-1] = sum of artificial vars (0 iff feasible)
+    # Feasible => segment is NOT an edge (return False); infeasible => IS an edge (return True)
+    return tab[m][-1] != 0
 
 
 def main() -> int:

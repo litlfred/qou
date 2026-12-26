@@ -268,10 +268,10 @@ theorem uq_rMatrix_braiding_structure (hs : UnitGeneric s) (hsi : s * si = 1)
       ∀ x, comulHat (toHat1 hsi hc x) = toHat2 hsi hc (comul (sqUnit hsi) c x)) ∧
     (IsUnit (universalR hsi) ∧
       (∀ x, universalR hsi * comulHat x = flipHat (comulHat x) * universalR hsi) ∧
-      comulLeft (universalR hsi) = leg13 (universalR hsi) * leg23 (universalR hsi) ∧
-      comulRight (universalR hsi) = leg13 (universalR hsi) * leg12 (universalR hsi) ∧
-      leg12 (universalR hsi) * leg13 (universalR hsi) * leg23 (universalR hsi) =
-        leg23 (universalR hsi) * leg13 (universalR hsi) * leg12 (universalR hsi)) ∧
+      comulLeft (universalR hsi) = hatLeg13 (universalR hsi) * hatLeg23 (universalR hsi) ∧
+      comulRight (universalR hsi) = hatLeg13 (universalR hsi) * hatLeg12 (universalR hsi) ∧
+      hatLeg12 (universalR hsi) * hatLeg13 (universalR hsi) * hatLeg23 (universalR hsi) =
+        hatLeg23 (universalR hsi) * hatLeg13 (universalR hsi) * hatLeg12 (universalR hsi)) ∧
     ((∀ (M : Type u) [AddCommGroup M] [Module R M] (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End R M)),
         IsTypeOneRing hsi ρ →
         ∃ (ρ' : WtRep hsi (Module.End R M)) (k : ℕ), ρ'.toRepIn = ρ ∧

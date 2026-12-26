@@ -18,8 +18,8 @@ generators.  This file does the count that remains: if the primitive part of `H_
 basis indexed by the generators of degree `m`, for every `m ≥ 2`, then the rational K-groups of
 `O` have the ranks in Borel's formula.
 
-**The existence of such bases is a hypothesis here.**  It is Borel's theorem, which is cited and
-not proved.  Conversely the ranks give back such bases, so the two forms are equivalent.
+**The existence of such bases is a hypothesis here.**  For orders in number fields it is Borel's
+theorem, proved in `QOU.MathlibExt.BorelRankTheorem`.  Conversely the ranks give back such bases, so the two forms are equivalent.
 
 References:
 - Borel (1974), *Stable real cohomology of arithmetic groups*, Ann. Sci. ÉNS 7, 235-272.

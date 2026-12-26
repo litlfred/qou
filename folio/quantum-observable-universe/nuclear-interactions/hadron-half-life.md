@@ -1,6 +1,6 @@
-A nucleus displaced from the valley of stability ([integer stability](#prop:integer-stability)) undergoes beta decay. In the model below, the aether parameter $q$ ([aether parameter](#def:aether-parameter)) enters the half-life through the $q$-deformed transition amplitude.
+A nucleus displaced from the valley of stability ([integer stability](#prop:integer-stability)) undergoes beta decay. In the model below, the aether deformation parameter $q$ ([aether deformation parameter](#def:aether-parameter)) enters the half-life through the $q$-deformed transition amplitude.
 
-Let $(\mathbf{C}, A, \tau)$ be the Descartes universe with aether parameter $q$, and let $\mathcal{N}(Z, N)$ ([stable nucleus](#def:stable-nucleus)) be a nucleus with :refterm[proton]{#categorical-proton} displacement $\delta p = p - p_{\mathrm{stab}}(A)$ from the valley of stability. The **:defterm[beta-decay half-life]{#hadron-half-life}** is modelled by
+Let $(\mathbf{C}, A, \tau)$ be the Descartes universe with aether deformation parameter $q$, and let $\mathcal{N}(Z, N)$ ([stable nucleus](#def:stable-nucleus)) be a nucleus with :refterm[proton]{#categorical-proton} displacement $\delta p = p - p_{\mathrm{stab}}(A)$ from the valley of stability. The **:defterm[beta-decay half-life]{#hadron-half-life}** is modelled by
 
 $$
   t_{1/2}(p, A)

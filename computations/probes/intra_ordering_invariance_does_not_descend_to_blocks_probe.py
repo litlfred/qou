@@ -132,7 +132,8 @@ from mpmath import mp  # noqa: E402
 from y_lambda_su_n import y_lambda_su_n  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
-mp.dps = 60
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(60, mp.dps))
 
 ATOMS = (("D", "atom-chi-rust-d", 6), ("T", "atom-chi-rust-t", 9),
          ("3He", "atom-chi-rust-3he", 9))

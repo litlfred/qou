@@ -12,7 +12,7 @@
   ],
   "label": "thm:qem-cartan-line-projection",
   "kind": "theorem",
-  "title": "Electroweak Cartan projection onto the abelian $Q_{\\mathrm{EM}} = T_3 + Y/2$ line",
+  "title": "Electroweak Cartan projection onto the abelian $Q_{\\mathrm{EM}} = T_3 + Y$ line",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-electrical-network",
     "papers/quantum-observable-universe/blocks/prop-kron-reduction"

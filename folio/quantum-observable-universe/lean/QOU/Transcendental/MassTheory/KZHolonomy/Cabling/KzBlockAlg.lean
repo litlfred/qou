@@ -48,7 +48,15 @@ theorem kzBlock_conj_alg [NeZero d] (c κ : ℂ) (hκ : GenericParameter.NotRoot
       (flipAlg ℂ d k).map (conj ℂ V).toAlgHom = jimboAlg d k (qC κ) (qC κ)⁻¹ ∧
       ∀ (a : Fin (m + 1)), ∀ x ∈ flipAlg ℂ d k,
         (U : MatN d (len m k)) * onBlock d m k a x = onBlock d m k a (conj ℂ V x) * U := by
-  obtain ⟨U, hU1, hU2⟩ := kzBlock_conj_cabledJimbo (d := d) (m := m) (k := k) c κ hκ
+  obtain ⟨W, hW1, hW2⟩ := kzBlock_conj_cabledJimbo (d := d) (m := m) (k := k) c κ hκ
+  -- the comparison operator in coordinates
+  set T := QuantumGLRing.endOf ℂ d (len m k + 1)
+  set U : (MatN d (len m k))ˣ := Units.map (T.symm : _ →* MatN d (len m k)) W
+  have hU1 := fun j => map_smul_mul_eq T.symm (hW1 j)
+  have hU2 := fun a i => map_smul_mul_eq T.symm (hW2 a i)
+  have hTU : T.symm W = (U : MatN d (len m k)) := rfl
+  have hT : ∀ x, T.symm (QuantumGLRing.endOf ℂ d (len m k + 1) x) = x := T.symm_apply_apply
+  simp only [onTensor_val, QuantumGLRing.braidEnd, hT, hTU] at hU1 hU2
   obtain ⟨V, hV⟩ := kz_conj_jimboN_complex_σ (d := d) (m := k) c κ hκ
   refine ⟨U, V, hU1, ?_, fun a x hx => ?_⟩
   · rw [← kzAlg_eq κ c hκ]; exact map_adjoin_conj (isUnit_iff_ne_zero.2 (Complex.exp_ne_zero _)) hV

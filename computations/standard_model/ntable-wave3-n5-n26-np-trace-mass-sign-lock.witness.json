@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-17T10:08:16.689538+00:00",
-  "commitSha": "24ad93b12c2b5f209185988864169ee04d59f4a3",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T10:46:52.749856+00:00",
+  "commitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
   "assertions": [
     {
       "name": "laurent_sum_of_squares_identity_residual_lt_1e_85",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 967,
   "computation": "ntable-wave3-n5-n26-np-trace-mass-sign-lock",
   "scriptFile": "ntable_wave3_n5_n26_np_trace_mass_sign_lock_probe.py",
-  "scriptHash": "4742963c27e2",
-  "scriptCommitSha": "24ad93b12c2b5f209185988864169ee04d59f4a3",
+  "scriptHash": "8821d9a61ab0",
+  "scriptCommitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -66,15 +66,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -197,6 +194,53 @@
       "integer_margin_6uud_minus_7udd_at_11_10": "80596586206",
       "integer_margin_6uud_minus_7udd_at_111_100": "1057835645849050253606",
       "integer_mirror_uud_minus_udd_at_100_111": "-361654704010858375601"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: CODATA 2022 electron, proton, neutron masses and free-neutron Q_beta benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "m_e_mev": {
+          "value": "0.51099895069",
+          "uncertainty": "0.00000000016",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "m_p_mev": {
+          "value": "938.27208943",
+          "uncertainty": "0.00000029",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "m_n_mev": {
+          "value": "939.56542194",
+          "uncertainty": "0.00000048",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "dm_np_mev": {
+          "value": "1.2933325100",
+          "uncertainty": "0.00000046",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "q_beta_neutron_mev": {
+          "value": "0.7823335593",
+          "uncertainty": "0.00000046",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

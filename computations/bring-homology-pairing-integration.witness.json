@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T12:05:11.215733+00:00",
-  "commitSha": "c944d69dc12b2f13d03014bbd31e259a543aabfd",
+  "computedAt": "2026-12-24T15:10:00.987931+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "homology_pairing_matches_zero_mode",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 33,
+  "durationMs": 216,
   "computation": "bring-homology-pairing-integration",
   "scriptFile": "bring_homology_pairing_integration.py",
-  "scriptHash": "773a0c50cb55",
-  "scriptCommitSha": "c944d69dc12b2f13d03014bbd31e259a543aabfd",
+  "scriptHash": "8c49635522bd",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,7 +31,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -46,5 +47,7 @@
     "computed_total_area": "37.69911184307751886155172059935403461037",
     "pairing_ratio": "0.2122065907891937810251783511633524827126",
     "target_ratio": "0.2122065907891937810251783511633524827126"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Bring's curve homology pairing and period integration; no q0 dependence"
 }

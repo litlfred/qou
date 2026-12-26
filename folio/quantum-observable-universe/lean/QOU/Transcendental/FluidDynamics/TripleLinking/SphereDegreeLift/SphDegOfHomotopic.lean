@@ -27,6 +27,7 @@ theorem sphDeg_of_homotopic {G : E3 → ℍ[ℝ]} {p : Fin 3 → ℤ} (h : SphMa
     (H2 : ∀ q, H q * H q = -1) (h0 : ∀ x, w x * G x = H (0, x) * w x) (h1 : ∀ x, H (1, x) = G x) :
     ∃ a : Fin 3 → ℤ, sphDeg w = 2 * ∑ i, (a i : ℝ) * p i := by
   obtain ⟨W, cW, pW, W1, W0, WG⟩ := exists_lift_homotopy hw.continuous pw w1 hH pH H1 H2 h0
+  replace WG := WG 1 (right_mem_Icc.2 zero_le_one)
   simp only [h1] at WG
   let v : E3 → ℍ[ℝ] := fun x => W (1, x)
   have cv : Continuous v := cW.comp (continuous_const.prodMk continuous_id)

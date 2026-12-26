@@ -35,6 +35,7 @@ from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 # ── FROZEN #2635 DATASET — MUON-anchored and CONVENTION C. Labelled 2026-08-16
 # (bean qou-khac). Q0 and TRM below are a MATCHED PAIR from that one run;
@@ -109,32 +110,12 @@ _BY_ZN = {(r["Z"], r["N"]): r["tr_M_q0_canonical_50dps"] for r in _TBL["data"]["
 # CONVENTION D, proton pin — read from the committed table, not hardcoded.
 TRM = {lbl: mp.mpf(_BY_ZN[zn])
        for lbl, zn in (("D", (1, 1)), ("3He", (2, 1)), ("4He", (2, 2)))}
-# 🛑 THE NAME `Vol_hyp` IS WRONG, AND THE CORPUS SAID SO ON 2026-05-19.
-# 12.776 / 12.554 are NOT hyperbolic volumes. Per
-# `docs/audits/2026-05-19-delta-lambda-thread-closure.md`, verbatim: "Not
-# legitimate hyperbolic volumes (degenerate tetrahedra)", they are "SnapPy's
-# pseudo-volume sum across the degenerate triangulation", encoding "a
-# combinatorial-braid invariant of the simplification path, NOT a
-# Mostow-rigidity-protected hyperbolic invariant". They cluster by Z, not by knot
-# (Vol(3He) == Vol(4He) exactly), which `2026-06-05-gap-a4-L1-retrospective.md`
-# flags as "suggesting they are not the genuine Path B Vol(K)".
-#
-# WHY THE LABEL MATTERS, not just the number. The owner ruled on 2026-08-29 that
-# "the deuteron binding is NOT a hyperbolic-volume term", retiring
-# Vol(6_2) = 4.40083251612 and ruling the canonical closure flat (Vol = 0). An
-# agent reading that ruling beside a variable named `Vol_hyp` concludes the input
-# below is retired. IT IS NOT: 12.776 is neither 4.40083 nor 0, and
-# 12.776/4.40083 = 2.9031 is not an integer multiple, so the ruling does not reach
-# it. Same defect class as the Lambda-vs-Cl_2 trap AGENTS.md records -- right
-# number, wrong name, wrong inference invited.
-#
-# NOT RENAMED HERE. The identifier appears across 4+ producers and renaming is a
-# sweep, which needs asking (AGENTS.md 2026-09-07). The label is corrected in
-# place; the open question -- whether a Z-clustered pseudo-volume is the right
-# geometric input at all -- is a modelling call for the owner, NOT a convention
-# migration. Measured in
-# `computations/probes/a3_vol_is_pseudovolume_not_convention_probe.py` (7/7).
-VOL = {"D": mp.mpf("12.776"), "3He": mp.mpf("12.554"), "4He": mp.mpf("12.554")}
+# Volume of the atom word's closure, averaged over the signs of its averaged letters
+# (atom_closure_volume.py, bean qou-a3lh, owner card 2026-12-24). Until then this read
+# SnapPy's sum over a degenerate triangulation of the regrouped word (12.776 for
+# Z = 1, 12.554 for Z = 2), which is not a volume. A(K) was fitted to those numbers, so
+# its 2.5 % accuracy does not carry over.
+VOL = {"D": atom_volume(1, 1), "3He": atom_volume(2, 1), "4He": atom_volume(2, 2)}
 B_OVER_ME = {"D": mp.mpf("4.353"), "3He": mp.mpf("15.10"), "4He": mp.mpf("55.37")}
 ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "3He", "4He")}
 EPS = mp.mpf("0.025")   # ≤2.5% Phase-4 modeling accuracy

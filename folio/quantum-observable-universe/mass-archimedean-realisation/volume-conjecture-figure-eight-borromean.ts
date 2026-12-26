@@ -17,14 +17,16 @@ export default theorem({
   uses: [
     "conj:kashaev-volume-conjecture",
     "def:habiro-ring",
+    "thm:coloured-jones-twist-knots",
+    "thm:coloured-jones-borromean-rings",
   ],
   cites: [
     "kashaev1997",
     "murakami-murakami2001",
     "andersen-hansen2006",
-    "habiro2008",
     "garoufalidis-le-2011",
     "vanderveen2008",
+    "thurston1978",
   ],
   authorNotes: [
     { kind: "note", date: "2026-12-23", body: "2026-12-23: explicit bounds at every level replace `O(log N)`: `log_kashaev_three_halves_band` (N ≥ 36) and `abs_log_borromean_three_halves_le` (N ≥ 400), read off the sharp bands `log_kashaev_sub_vol_band` and `borromeanKashaev_band`, and now conjuncts of `volume_conjecture_figureEight_borromean`. The limit `−(1/4) log 3` is `tendsto_kashaev_constant`." },

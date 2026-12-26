@@ -42,7 +42,7 @@ namespace QOU.BraidKnot.Hecke
 
 open Finset
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
 
 /-! ## §1  `σ_j` commutes with `A_i` -/
 
@@ -209,14 +209,14 @@ theorem addJMB_comm (H : HeckeGeneratorsBelow R A q n) (d : R) (i k : ℕ)
 
 /-- **The two families coincide up to a shift**: `L_k = 1 + A_k` at `d = q − q⁻¹`. -/
 theorem jmRawB_eq_one_add_addJMB (H : HeckeGeneratorsBelow R A q n) (k : ℕ) (hkn : k < n) :
-    jmRawB H k = 1 + addJMB H (q - q⁻¹) k := by
+    jmRawB H k = 1 + addJMB H (q - Ring.inverse q) k := by
   induction k with
   | zero => simp
   | succ m ih =>
       rw [jmRawB_succ, ih (by omega), addJMB_succ]
-      calc H.σ m * (1 + addJMB H (q - q⁻¹) m) * H.σ m
-          = H.σ m * H.σ m + H.σ m * addJMB H (q - q⁻¹) m * H.σ m := by noncomm_ring
-        _ = ((q - q⁻¹) • H.σ m + 1) + H.σ m * addJMB H (q - q⁻¹) m * H.σ m := by
+      calc H.σ m * (1 + addJMB H (q - Ring.inverse q) m) * H.σ m
+          = H.σ m * H.σ m + H.σ m * addJMB H (q - Ring.inverse q) m * H.σ m := by noncomm_ring
+        _ = ((q - Ring.inverse q) • H.σ m + 1) + H.σ m * addJMB H (q - Ring.inverse q) m * H.σ m := by
               rw [heckeB_smul H m (by omega)]
         _ = _ := by abel
 
@@ -227,11 +227,11 @@ cross terms are `A_i + A_k` on each side and the quadratic term is `addJMB_comm`
 theorem jmRawB_comm (H : HeckeGeneratorsBelow R A q n) (i k : ℕ) (hin : i < n) (hkn : k < n) :
     jmRawB H i * jmRawB H k = jmRawB H k * jmRawB H i := by
   rw [jmRawB_eq_one_add_addJMB H i hin, jmRawB_eq_one_add_addJMB H k hkn]
-  calc (1 + addJMB H (q - q⁻¹) i) * (1 + addJMB H (q - q⁻¹) k)
-      = 1 + addJMB H (q - q⁻¹) i + addJMB H (q - q⁻¹) k
-          + addJMB H (q - q⁻¹) i * addJMB H (q - q⁻¹) k := by noncomm_ring
-    _ = 1 + addJMB H (q - q⁻¹) k + addJMB H (q - q⁻¹) i
-          + addJMB H (q - q⁻¹) k * addJMB H (q - q⁻¹) i := by
+  calc (1 + addJMB H (q - Ring.inverse q) i) * (1 + addJMB H (q - Ring.inverse q) k)
+      = 1 + addJMB H (q - Ring.inverse q) i + addJMB H (q - Ring.inverse q) k
+          + addJMB H (q - Ring.inverse q) i * addJMB H (q - Ring.inverse q) k := by noncomm_ring
+    _ = 1 + addJMB H (q - Ring.inverse q) k + addJMB H (q - Ring.inverse q) i
+          + addJMB H (q - Ring.inverse q) k * addJMB H (q - Ring.inverse q) i := by
         rw [addJMB_comm H _ i k hin hkn]; abel
     _ = _ := by noncomm_ring
 
@@ -250,13 +250,13 @@ theorem jmRaw_comm_of_below (H : HeckeGenerators R A q) (i k : ℕ) :
 
 section StdThree
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **`L₁` and `L₂` commute on the 2-dimensional `(2,1)` representation of `H₃(q)`.**
 
 Unreachable from `jmRaw_comm`: `stdTwo_no_stable_extension` proves the unbounded presentation
 cannot host this representation at all. -/
-theorem stdTwoBelow3_jmRaw_comm (q : K) (hq : q ≠ 0) (i k : ℕ) (hi : i < 3) (hk : k < 3) :
+theorem stdTwoBelow3_jmRaw_comm (q : K) (hq : IsUnit q) (i k : ℕ) (hi : i < 3) (hk : k < 3) :
     jmRawB (stdTwoBelow3 q hq) i * jmRawB (stdTwoBelow3 q hq) k
       = jmRawB (stdTwoBelow3 q hq) k * jmRawB (stdTwoBelow3 q hq) i :=
   jmRawB_comm (stdTwoBelow3 q hq) i k hi hk

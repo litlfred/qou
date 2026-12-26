@@ -1,0 +1,486 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T01:06:38.281880+00:00",
+  "commitSha": "c5a52f80e1dbe7684cee968e76ded11f2265cd24",
+  "assertions": [
+    {
+      "name": "stage_t2_symbolic_identities_exact_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "defects",
+      "source": "All 6 Stage-T2 SymPy identities matching Lean DoubleBetaPhaseSpaceBridge vanish identically"
+    },
+    {
+      "name": "all_five_1d_dirac_acb_integrals_certified_lt_1e_90",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "flint.acb.integral certifies all 5 flagship 1D Dirac-Coulomb integrals to max rad [1.983e-92 +/- 4.17e-96]"
+    },
+    {
+      "name": "all_five_2d_dirac_moment_integrals_converged_lt_1e_20",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Multi-panel 115-dps flint.arb 2D Dirac integrals converged (n=28 vs n=40) to max rel diff [4.671e-21 +/- 2.07e-25]"
+    },
+    {
+      "name": "all_five_primakoff_rosen_slopes_strictly_in_7_11",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Effective Q-scaling exponents d ln I_PR / d ln Q lie strictly in (7, 11) for all 5 isotopes"
+    },
+    {
+      "name": "primakoff_rosen_100Mo_over_76Ge_kinematic_gt_25",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Pure kinematic I_PR(100Mo)/I_PR(76Ge) = 31.2989 > 25"
+    },
+    {
+      "name": "dirac_100Mo_over_76Ge_full_span_matches_KI2012_within_6pct",
+      "computed": "72.327863",
+      "expected": "68.673448",
+      "passed": true,
+      "tolerance": "4.5",
+      "unit": "ratio",
+      "source": "G^{2nu}(100Mo)/G^{2nu}(76Ge) = 72.45 (Dirac) vs 68.67 (Kotila-Iachello 2012)"
+    },
+    {
+      "name": "all_five_point_charge_dirac_G2nu_match_DKT1985_within_1pct",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Zero-fit QOU custodial G_F + Stage 3A V_ud point-charge Dirac G^{2nu} reproduces Doi-Kotani-Takasugi (1985) within 1% for all 5 isotopes"
+    },
+    {
+      "name": "G_Dirac_76Ge_matches_DKT1985_53p2e_21_within_1pct",
+      "computed": "52.757738",
+      "expected": "53.2",
+      "passed": true,
+      "tolerance": "0.6",
+      "unit": "1e-21 yr^-1",
+      "source": "76Ge point-charge relativistic Dirac-Coulomb G^{2nu} vs DKT 1985 (53.2e-21 yr^-1)"
+    },
+    {
+      "name": "G_Dirac_100Mo_matches_DKT1985_3830e_21_within_0p5pct",
+      "computed": "3815.8544",
+      "expected": "3830",
+      "passed": true,
+      "tolerance": "20",
+      "unit": "1e-21 yr^-1",
+      "source": "100Mo point-charge relativistic Dirac-Coulomb G^{2nu} vs DKT 1985 (3830e-21 yr^-1)"
+    },
+    {
+      "name": "G_Dirac_136Xe_matches_DKT1985_1800e_21_within_0p5pct",
+      "computed": "1792.0460",
+      "expected": "1800",
+      "passed": true,
+      "tolerance": "10",
+      "unit": "1e-21 yr^-1",
+      "source": "136Xe point-charge relativistic Dirac-Coulomb G^{2nu} vs DKT 1985 (1800e-21 yr^-1)"
+    },
+    {
+      "name": "finite_size_screening_ratio_monotone_in_Zf",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Point-charge / finite-size+screening ratio G_Dirac/G_KI increases monotonically with Z_f (34 -> 56)"
+    },
+    {
+      "name": "octic_higgs_vev_law_4v8_G2nu_certified_arb_1e_80",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "115-dps flint.arb certifies 4 * v^8 * G^{2nu} = C_0 * |V_ud|^4 * I^{2nu} to < 1e-80"
+    },
+    {
+      "name": "isotope_ratio_weak_coupling_invariance_arb_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "115-dps flint.arb certifies G^{2nu}(100Mo)/G^{2nu}(76Ge) strictly invariant across (G_F, V_ud) arms to < 1e-100"
+    },
+    {
+      "name": "cloudy_bag_vs_pdg_gA4_quartic_shift_3p13pct",
+      "computed": "3.12673",
+      "expected": "3.128",
+      "passed": true,
+      "tolerance": "0.01",
+      "unit": "percent",
+      "source": "Exact quartic (g_A^PDG / g_A^CloudyBag)^4 - 1 = +3.128% rate sensitivity"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 53,
+  "computation": "double-beta-phase-space-bridge",
+  "scriptFile": "double_beta_phase_space_bridge_probe.py",
+  "scriptHash": "0c6699604809",
+  "scriptCommitSha": "c5a52f80e1dbe7684cee968e76ded11f2265cd24",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/double_beta_phase_space_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/double_beta_phase_space_bridge_probe.py"
+  },
+  "description": "Zero-fit two-neutrino double-beta decay (2nu beta-beta) phase-space factors G^{2nu} across the 5 flagship isotopes (76Ge, 82Se, 100Mo, 130Te, 136Xe), exact Primakoff-Rosen Q^7->Q^11 scaling, point-charge relativistic Dirac-Coulomb integrals certified via flint.acb.integral, and g_A^4 quenching extraction at 115/85-dps.",
+  "parameters": {
+    "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
+    "alpha_em_inv_form_c_bloch_b3": "137.03599917369576068487082888165490093696745523009713052906372861469357360018624",
+    "G_F_custodial_sigma_minus_1_GeV_inv2": "0.00001166378768165449885628306539236065163919796382496677638006352223419393997024011372472",
+    "V_ud_Stage3A_ribbon_framed": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
+    "g_A_cloudy_bag_borromean_m3": "1.2656207792",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "anti_fit_and_boundary_declaration": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "upstream_qou_witnesses": [
+        "computations/master-atlas-80dps.witness.json",
+        "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
+        "computations/standard_model/bring-curve-ckm-closure.witness.json",
+        "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json"
+      ],
+      "external_comparison_boundary": {
+        "Kotila_Iachello_2012_PRC85_034316_TableI_1e21_yr_inv": {
+          "76Ge": "48.17",
+          "82Se": "1596",
+          "100Mo": "3308",
+          "130Te": "1529",
+          "136Xe": "1433"
+        },
+        "Stoica_Mirea_2013_PRC88_037303_TableI_1e21_yr_inv": {
+          "76Ge": "46.47",
+          "82Se": "1573",
+          "100Mo": "3231",
+          "130Te": "1503",
+          "136Xe": "1397"
+        },
+        "Doi_Kotani_Takasugi_1985_point_charge_1e21_yr_inv": {
+          "76Ge": "53.2",
+          "82Se": "1780",
+          "100Mo": "3830",
+          "130Te": "1900",
+          "136Xe": "1800"
+        },
+        "Barabash_2020_Universe6_159_T_half_2nu_yr": {
+          "76Ge": "1.926(94)e21",
+          "82Se": "0.87(2)e20",
+          "100Mo": "7.06(15)e18",
+          "130Te": "7.91(21)e20",
+          "136Xe": "2.18(5)e21"
+        }
+      }
+    },
+    "stage_t2_symbolic_verification": {
+      "all_exact_zero": true,
+      "defects": {
+        "primakoff_rosen_polynomial_defect": "0",
+        "H_PR_inner_polynomial_defect": "0",
+        "octic_higgs_vev_law_defect": "0",
+        "isotope_ratio_weak_gA_cancellation_defect": "0",
+        "super_seventh_factorization_defect": "0",
+        "sub_eleventh_factorization_defect": "0"
+      }
+    },
+    "electroweak_prefactors_and_scaling": {
+      "C_0_times_GF_Vud_pow4_Stage3A_cust_yr_inv": "3.778013066197020451914874352406168229108363112963764508922202316153952109985466890342e-24",
+      "C_0_times_GF_Vud_pow4_Stage0_cust_yr_inv": "3.855028350108644589118725359554578930307049337531305992745172074791632963261056174640e-24",
+      "Stage0_over_Stage3A_Vud_pow4_ratio": "1.020385129",
+      "PDG_over_CloudyBag_gA_pow4_ratio": "1.031267341",
+      "PDG_over_quenched_1p0_gA_pow4_ratio": "2.645974477",
+      "span_I_PR_100Mo_over_76Ge": "31.29888825",
+      "span_G_PR_100Mo_over_76Ge": "43.48009574",
+      "span_G_Dirac_100Mo_over_76Ge": "72.32786332",
+      "span_G_KI2012_100Mo_over_76Ge": "68.67344820"
+    },
+    "flagship_five_isotopes": {
+      "76Ge": {
+        "daughter": "76Se",
+        "Z_f": 34,
+        "A": 76,
+        "Q_bb_MeV": "2.039061",
+        "T0_Q_over_me": "3.99034283191",
+        "primakoff_rosen": {
+          "I_PR_85dps": "2147.266229309837066209584861742877754593483095591593274725769377716231055492453984414",
+          "alpha_eff_dlnI_dlnQ": "8.458219821",
+          "C_PR_coulomb_factor": "1.97422471064",
+          "G_PR_yr_inv_85dps": "3.161859126627605655312592967599214944759069399308161454394422311455417532157439930977e-20",
+          "G_PR_1e21_yr_inv": "31.618591",
+          "ratio_G_PR_over_KI2012": "0.656396"
+        },
+        "dirac_coulomb_point_charge": {
+          "I_Dirac_50dps": "13964.413782646402232256056482326143249137755631525",
+          "I_Dirac_2d_convergence_rel": "[2.28628e-22 +/- 4.34e-28]",
+          "M0_acb_1d_integral_85dps": "106.8627344848755845472587824890836122678851943684772050604210055899899785753714370978",
+          "M0_acb_1d_rad": "[1.340542517254917567745227877951814368944057921059343986955611062927888435445301455755466611148296871037120884450483e-96 +/- 8.46e-212]",
+          "M0_panel_vs_acb_rel": "[1.36529e-41 +/- 4.63e-47]",
+          "lin_PR_Dirac_acb_1d_rad": "[4.867249922093837633403107128292532601821050988517891376110458758638828064778643093467546226461737502250621175557738e-96 +/- 1.36e-211]",
+          "G_Dirac_Stage3A_cust_yr_inv": "5.2757737732619866805538242205319059568260024930294e-20",
+          "G_Dirac_Stage3A_cust_1e21": "52.757738",
+          "G_Dirac_Stage3B_cust_1e21": "52.771428",
+          "G_Dirac_Stage0_legacy_1e21": "53.833211",
+          "rel_err_pct_vs_DKT1985": "-0.831320",
+          "ratio_G_Dirac_over_KI2012_finite_size_screening": "1.09524",
+          "ratio_G_Dirac_over_SM2013": "1.13531"
+        },
+        "external_benchmarks": {
+          "G_KI2012_1e21_yr_inv": "48.17",
+          "G_SM2013_1e21_yr_inv": "46.47",
+          "G_DKT1985_1e21_yr_inv": "53.2",
+          "T_half_exp_yr": "1.926e21",
+          "T_half_exp_unc_yr": "0.094e21",
+          "experiment": "GERDA / LEGEND (Barabash 2020 avg)"
+        },
+        "extracted_M2nu_and_gA_quenching": {
+          "M_eff_gA2_M2nu_using_G_Dirac": "0.099203907",
+          "M_2nu_CloudyBag_gA_1p2656_G_Dirac": "0.061932924",
+          "M_2nu_PDG_gA_1p2754_G_Dirac": "0.060986815",
+          "M_2nu_quenched_gA_1p00_G_Dirac": "0.099203907",
+          "M_eff_gA2_M2nu_using_G_KI2012": "0.10382060",
+          "M_2nu_CloudyBag_gA_1p2656_G_KI2012": "0.064815122",
+          "M_2nu_PDG_gA_1p2754_G_KI2012": "0.063824983",
+          "M_2nu_quenched_gA_1p00_G_KI2012": "0.10382060"
+        }
+      },
+      "82Se": {
+        "daughter": "82Kr",
+        "Z_f": 36,
+        "A": 82,
+        "Q_bb_MeV": "2.9979",
+        "T0_Q_over_me": "5.86674394527",
+        "primakoff_rosen": {
+          "I_PR_85dps": "60369.82006539727215323641678533817895425882529651552382604440493154282205059339724499",
+          "alpha_eff_dlnI_dlnQ": "8.859132141",
+          "C_PR_coulomb_factor": "2.04267348401",
+          "G_PR_yr_inv_85dps": "9.516587382683048509070065539537217384461023434559115261138688190171297880263013669636e-19",
+          "G_PR_1e21_yr_inv": "951.65874",
+          "ratio_G_PR_over_KI2012": "0.596277"
+        },
+        "dirac_coulomb_point_charge": {
+          "I_Dirac_50dps": "470196.14100345382901725094624476696439880600858205",
+          "I_Dirac_2d_convergence_rel": "[4.67079e-21 +/- 3.19e-27]",
+          "M0_acb_1d_integral_85dps": "295.6737598453219261566587113117680091357683206119828934283892437773733891054353892392",
+          "M0_acb_1d_rad": "[1.889789321664348783430065581167591905786172217849115492064290725249210776232623744977846838553255383034774690634227e-98 +/- 4.91e-213]",
+          "M0_panel_vs_acb_rel": "[6.06402e-42 +/- 2.89e-48]",
+          "lin_PR_Dirac_acb_1d_rad": "[9.494472483646907838297674744040185191717691897762326125972196208253130791439483695823193224225553561916232051919165e-95 +/- 2.77e-210]",
+          "G_Dirac_Stage3A_cust_yr_inv": "1.7764071643864651733440344702686630793422019773630e-18",
+          "G_Dirac_Stage3A_cust_1e21": "1776.4072",
+          "G_Dirac_Stage3B_cust_1e21": "1776.8681",
+          "G_Dirac_Stage0_legacy_1e21": "1812.6195",
+          "rel_err_pct_vs_DKT1985": "-0.201845",
+          "ratio_G_Dirac_over_KI2012_finite_size_screening": "1.11304",
+          "ratio_G_Dirac_over_SM2013": "1.12931"
+        },
+        "external_benchmarks": {
+          "G_KI2012_1e21_yr_inv": "1596",
+          "G_SM2013_1e21_yr_inv": "1573",
+          "G_DKT1985_1e21_yr_inv": "1780",
+          "T_half_exp_yr": "0.87e20",
+          "T_half_exp_unc_yr": "0.02e20",
+          "experiment": "CUPID-0 / NEMO-3 (Barabash 2020 avg)"
+        },
+        "extracted_M2nu_and_gA_quenching": {
+          "M_eff_gA2_M2nu_using_G_Dirac": "0.080439454",
+          "M_2nu_CloudyBag_gA_1p2656_G_Dirac": "0.050218290",
+          "M_2nu_PDG_gA_1p2754_G_Dirac": "0.049451138",
+          "M_2nu_quenched_gA_1p00_G_Dirac": "0.080439454",
+          "M_eff_gA2_M2nu_using_G_KI2012": "0.084864084",
+          "M_2nu_CloudyBag_gA_1p2656_G_KI2012": "0.052980584",
+          "M_2nu_PDG_gA_1p2754_G_KI2012": "0.052171233",
+          "M_2nu_quenched_gA_1p00_G_KI2012": "0.084864084"
+        }
+      },
+      "100Mo": {
+        "daughter": "100Ru",
+        "Z_f": 44,
+        "A": 100,
+        "Q_bb_MeV": "3.03440",
+        "T0_Q_over_me": "5.93817266337",
+        "primakoff_rosen": {
+          "I_PR_85dps": "67207.04575051370621069245248940452051835099002731003492940000068842012142397048237970",
+          "alpha_eff_dlnI_dlnQ": "8.872108053",
+          "C_PR_coulomb_factor": "2.32689814634",
+          "G_PR_yr_inv_85dps": "1.374779375516485333294355974699991608022968888985783214525760410325839216402412831093e-18",
+          "G_PR_1e21_yr_inv": "1374.7794",
+          "ratio_G_PR_over_KI2012": "0.415592"
+        },
+        "dirac_coulomb_point_charge": {
+          "I_Dirac_50dps": "1010016.2113484346125731153949510702146377654499431",
+          "I_Dirac_2d_convergence_rel": "[4.36909e-22 +/- 3.65e-28]",
+          "M0_acb_1d_integral_85dps": "402.3022395794380428285128761354511207538841294080701068547460851823549521488785815214",
+          "M0_acb_1d_rad": "[3.738819230243268140396693330930759301000977233756988141401236583594733408313309661147748344335749232497640516124919e-97 +/- 6.66e-213]",
+          "M0_panel_vs_acb_rel": "[4.08904e-43 +/- 4.58e-49]",
+          "lin_PR_Dirac_acb_1d_rad": "[6.075252165909446561702467209170184120057931145967620470829744467661048208395555613256807607252608182977095216980740e-93 +/- 6.54e-209]",
+          "G_Dirac_Stage3A_cust_yr_inv": "3.8158544435451972953490956752411898254995371924427e-18",
+          "G_Dirac_Stage3A_cust_1e21": "3815.8544",
+          "G_Dirac_Stage3B_cust_1e21": "3816.8447",
+          "G_Dirac_Stage0_legacy_1e21": "3893.6411",
+          "rel_err_pct_vs_DKT1985": "-0.369336",
+          "ratio_G_Dirac_over_KI2012_finite_size_screening": "1.15352",
+          "ratio_G_Dirac_over_SM2013": "1.18101"
+        },
+        "external_benchmarks": {
+          "G_KI2012_1e21_yr_inv": "3308",
+          "G_SM2013_1e21_yr_inv": "3231",
+          "G_DKT1985_1e21_yr_inv": "3830",
+          "T_half_exp_yr": "7.06e18",
+          "T_half_exp_unc_yr": "0.15e18",
+          "experiment": "CUPID-Mo / NEMO-3 (Barabash 2020 avg)"
+        },
+        "extracted_M2nu_and_gA_quenching": {
+          "M_eff_gA2_M2nu_using_G_Dirac": "0.19266452",
+          "M_2nu_CloudyBag_gA_1p2656_G_Dirac": "0.12028031",
+          "M_2nu_PDG_gA_1p2754_G_Dirac": "0.11844287",
+          "M_2nu_quenched_gA_1p00_G_Dirac": "0.19266452",
+          "M_eff_gA2_M2nu_using_G_KI2012": "0.20692592",
+          "M_2nu_CloudyBag_gA_1p2656_G_KI2012": "0.12918370",
+          "M_2nu_PDG_gA_1p2754_G_KI2012": "0.12721024",
+          "M_2nu_quenched_gA_1p00_G_KI2012": "0.20692592"
+        }
+      },
+      "130Te": {
+        "daughter": "130Xe",
+        "Z_f": 54,
+        "A": 130,
+        "Q_bb_MeV": "2.527518",
+        "T0_Q_over_me": "4.94622933489",
+        "primakoff_rosen": {
+          "I_PR_85dps": "13517.41591451019363938501103573641126096735265645255296149738606994088328274400571453",
+          "alpha_eff_dlnI_dlnQ": "8.677997074",
+          "C_PR_coulomb_factor": "2.70323333575",
+          "G_PR_yr_inv_85dps": "3.731850189193924249064846134289696422728121459853598763473716477033627641165211284271e-19",
+          "G_PR_1e21_yr_inv": "373.18502",
+          "ratio_G_PR_over_KI2012": "0.244071"
+        },
+        "dirac_coulomb_point_charge": {
+          "I_Dirac_50dps": "499610.41324538482299775591704204322494214930262777",
+          "I_Dirac_2d_convergence_rel": "[3.46143e-22 +/- 4.23e-28]",
+          "M0_acb_1d_integral_85dps": "373.6349342761349794043646648824389857993497935420066891509270806340309299234509594051",
+          "M0_acb_1d_rad": "[2.734538890180498734436958472775875364666625519693736055771981489365765625520596055643534593314846751887950816237726e-96 +/- 1.39e-211]",
+          "M0_panel_vs_acb_rel": "[5.52757e-44 +/- 3.88e-50]",
+          "lin_PR_Dirac_acb_1d_rad": "[1.983416950487181951787065309131802364056386163110193597899231133729344901823996870988022267653903062585172087951874e-92 +/- 3.43e-207]",
+          "G_Dirac_Stage3A_cust_yr_inv": "1.8875346692491567948826019880324739516544411792769e-18",
+          "G_Dirac_Stage3A_cust_1e21": "1887.5347",
+          "G_Dirac_Stage3B_cust_1e21": "1888.0245",
+          "G_Dirac_Stage0_legacy_1e21": "1926.0123",
+          "rel_err_pct_vs_DKT1985": "-0.656070",
+          "ratio_G_Dirac_over_KI2012_finite_size_screening": "1.23449",
+          "ratio_G_Dirac_over_SM2013": "1.25584"
+        },
+        "external_benchmarks": {
+          "G_KI2012_1e21_yr_inv": "1529",
+          "G_SM2013_1e21_yr_inv": "1503",
+          "G_DKT1985_1e21_yr_inv": "1900",
+          "T_half_exp_yr": "7.91e20",
+          "T_half_exp_unc_yr": "0.21e20",
+          "experiment": "CUORE / NEMO-3 (Barabash 2020 avg)"
+        },
+        "extracted_M2nu_and_gA_quenching": {
+          "M_eff_gA2_M2nu_using_G_Dirac": "0.025880001",
+          "M_2nu_CloudyBag_gA_1p2656_G_Dirac": "0.016156865",
+          "M_2nu_PDG_gA_1p2754_G_Dirac": "0.015910047",
+          "M_2nu_quenched_gA_1p00_G_Dirac": "0.025880001",
+          "M_eff_gA2_M2nu_using_G_KI2012": "0.028754645",
+          "M_2nu_CloudyBag_gA_1p2656_G_KI2012": "0.017951503",
+          "M_2nu_PDG_gA_1p2754_G_KI2012": "0.017677270",
+          "M_2nu_quenched_gA_1p00_G_KI2012": "0.028754645"
+        }
+      },
+      "136Xe": {
+        "daughter": "136Ba",
+        "Z_f": 56,
+        "A": 136,
+        "Q_bb_MeV": "2.45783",
+        "T0_Q_over_me": "4.80985332099",
+        "primakoff_rosen": {
+          "I_PR_85dps": "10609.60952655505997419230590628919526787431038916298170156055536896300038997184916733",
+          "alpha_eff_dlnI_dlnQ": "8.648773809",
+          "C_PR_coulomb_factor": "2.78098271028",
+          "G_PR_yr_inv_85dps": "3.099983867433263474455379918167497150335375017464798503256900746152326219693899695718e-19",
+          "G_PR_1e21_yr_inv": "309.99839",
+          "ratio_G_PR_over_KI2012": "0.216328"
+        },
+        "dirac_coulomb_point_charge": {
+          "I_Dirac_50dps": "474335.58691112388377149425532764130792088669317227",
+          "I_Dirac_2d_convergence_rel": "[1.72254e-22 +/- 3.77e-28]",
+          "M0_acb_1d_integral_85dps": "378.3427427213481381284637377680463315358068487470940859805798169530926897934630722108",
+          "M0_acb_1d_rad": "[6.151988225163629199968047270942681373544045621501419738028117301118764009731337249458289765434573790852346754043170e-97 +/- 8.88e-213]",
+          "M0_panel_vs_acb_rel": "[2.93404e-43 +/- 3.77e-49]",
+          "lin_PR_Dirac_acb_1d_rad": "[2.149646711668799516911346031805120718518537585750287584524267537165736831478173925254569108942755513850380200210301e-93 +/- 3.48e-208]",
+          "G_Dirac_Stage3A_cust_yr_inv": "1.7920460451124584253259074423678145415109366363360e-18",
+          "G_Dirac_Stage3A_cust_1e21": "1792.0460",
+          "G_Dirac_Stage3B_cust_1e21": "1792.5111",
+          "G_Dirac_Stage0_legacy_1e21": "1828.5771",
+          "rel_err_pct_vs_DKT1985": "-0.441886",
+          "ratio_G_Dirac_over_KI2012_finite_size_screening": "1.25056",
+          "ratio_G_Dirac_over_SM2013": "1.28278"
+        },
+        "external_benchmarks": {
+          "G_KI2012_1e21_yr_inv": "1433",
+          "G_SM2013_1e21_yr_inv": "1397",
+          "G_DKT1985_1e21_yr_inv": "1800",
+          "T_half_exp_yr": "2.18e21",
+          "T_half_exp_unc_yr": "0.05e21",
+          "experiment": "KamLAND-Zen / EXO-200 (Barabash 2020 avg)"
+        },
+        "extracted_M2nu_and_gA_quenching": {
+          "M_eff_gA2_M2nu_using_G_Dirac": "0.015999160",
+          "M_2nu_CloudyBag_gA_1p2656_G_Dirac": "0.0099882632",
+          "M_2nu_PDG_gA_1p2754_G_Dirac": "0.0098356790",
+          "M_2nu_quenched_gA_1p00_G_Dirac": "0.015999160",
+          "M_eff_gA2_M2nu_using_G_KI2012": "0.017891578",
+          "M_2nu_CloudyBag_gA_1p2656_G_KI2012": "0.011169699",
+          "M_2nu_PDG_gA_1p2754_G_KI2012": "0.010999067",
+          "M_2nu_quenched_gA_1p00_G_KI2012": "0.017891578"
+        }
+      }
+    },
+    "flint_arb_ball_certification": {
+      "arb_working_dps": 115,
+      "max_1d_acb_integral_ball_rad": "[1.983416950487181951787065309131802364056386163110193597899231133729344901823996870988022267653903062585172087951874e-92 +/- 3.43e-207]",
+      "max_2d_panel_convergence_rel": "[4.67079318024422922906629191846823650863296714505768412758373544664119297660606494828443444e-21 +/- 3.58e-111]",
+      "octic_higgs_vev_4v8_G2nu_rel_resid": "[1.0628303556100877154555170e-85 +/- 3.76e-111]",
+      "isotope_ratio_100Mo_over_76Ge_weak_invariance_diff": "[+/- 2.24e-109]"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483"
+}

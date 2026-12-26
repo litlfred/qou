@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sarnak1987",
+  "type": "article-journal",
+  "title": "Determinants of Laplacians",
+  "author": [
+    {
+      "family": "Sarnak",
+      "given": "Peter"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "volume": "110",
+  "issue": "1",
+  "page": "113-120",
+  "DOI": "10.1007/BF01209019",
+  "URL": "https://doi.org/10.1007/BF01209019"
+}

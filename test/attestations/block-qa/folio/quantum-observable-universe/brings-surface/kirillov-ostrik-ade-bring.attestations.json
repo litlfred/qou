@@ -88,6 +88,36 @@
         "reviewed_tree": "3502d72862390793edd16b6bb7f732de1bf3cd9c",
         "evidence": "Read against typeD, typeD_obj, OrderTwo.*, braiding_eq_id, ptrR_braiding, kirillovOstrik_list_of_twist",
         "notes": "Statement and proof steps match the Lean; E6, E8 existence stays cited"
+      },
+      {
+        "field_hash": {
+          "md": "8a0d1d591544",
+          "ts": "b0b3ad2bb406"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ba24f8a16e97e674e0f925d7e936195549f2308",
+        "evidence": "Statement and proof compared with comm_separable_six, comm_separable_eight, typeD, kirillovOstrik_list_of_twist, kirillovOstrik_icosahedral_level",
+        "notes": "Compared by the author of the text; not an independent review"
+      },
+      {
+        "field_hash": {
+          "md": "7147f6fe8396",
+          "ts": "7c85a1da2448"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "c175a5873576763f2d9c8ecf2ccb03e71fa42643",
+        "evidence": "Item 2 now links the list of local modules, proved in TLExceptionalModules.lean; the other items unchanged",
+        "notes": "Compared by the author of the text; not an independent review"
       }
     ]
   }

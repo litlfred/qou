@@ -29,24 +29,31 @@ satisfied by construction for the same-Hecke-algebra subtraction:
     scale — variance test uses dimensionless B_dim)
   - B(p) = B(n) = 0 by construction (no interface for single nucleon)
 
-CONVERGENCE FINDING — pair Li_2^q diverges at H_{3A>3}.
-For atoms beyond the proton/neutron (H_3 case), some per-generator
-V̂_i exceed 1 (V̂ ≈ 1.05–1.09 — within the H_{3A} Wedderburn-character
-spectrum), and pair products |V̂_i V̂_j| ≈ 1.15 exceed the Li_2^q
-convergence radius |z| < q_0 ≈ 1.1097.  The first-order tower
-T1 + T2 (descended + single-generator) is FINITE; T3 (pair) requires
-regularization.  This script:
+ONE WORD, ONE TRACE (bean qou-m45w, 2026-12-24).  The reported binding
+values read the convention-D Markov trace of the interleaved atom word in
+every term, with one factor per nucleon block and one per bond
+(`mass_at_3A_proper.interleaved_block_V_hat_3A`; the derivation is in the
+docstring of `binding_block_multiplicative.py`).  Every factor lies in
+(0, 1], so every pair product is inside the Li_2^q radius q_0.
 
-  1. Computes T1 + T2 (first-order, FINITE) and reports
-     B_dim^(1) = (T1+T2)_free − (T1+T2)_atom — categorical
-     prediction at |S| ≤ 1.
-  2. Diagnoses T3 by counting pair-product over-radius events;
-     reports `T3_divergent_pairs` and `max_pair_product` per atom.
-  3. T3 regularization (next iteration): options include (a) re-
-     deriving V̂ under a Wedderburn-weight scheme that bounds |V̂|
-     < q^{1/2}, (b) analytic continuation of Li_2^q via
-     reflection formula at |z| ≥ q, (c) restriction to non-
-     divergent pairs with a structural justification.
+RECOVERY & DERIVATION D4 UPGRADE (2026-12-24, PR #18632 → Arm2B).
+Primary reported binding values use the unified zero-fit formulation shared
+with `binding_block_multiplicative.py`:
+  - State-keyed H_2(q) isospin projector traces (`V_pn = mu_-`, `V_pp = V_nn = mu_+`,
+    `QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet`),
+  - Canonical `Delta_canon(V) = Li_2^q(-|V|) - Li_2^q(-1)` (`ident:mass-endomorphism-tower`),
+  - Corpus N21 energy unit `U_N21 = m_e / f`, `f = q_0^2(q_0^2 - 1)/(q_0^4 + 1)`,
+  - N44 edge shares + `#18666` FCC simplicial cell excess (`face + tet + hinge + oct`),
+  - N47 FCC point-site Coulomb subtraction `E_C^{FCC}(Z, N)` (derived `alpha_EM`).
+Both scripts agree identically on D (2.653 MeV), T (9.344 MeV), and 3He (8.665 MeV),
+with T - 3He = +0.679 MeV pure Coulomb.
+
+The per-generator tables (`atom_config`, `free_config`) use normalized
+Plancherel weights on a word regrouped by generator.  They are not the
+values of a trace on the atom word.  They stay in the witness because
+`pentagon_reduction_li2q.py` reads them as sample arguments with
+|V_i V_j| > q_0; the binding values they gave are recorded under
+`superseded_per_generator`.
 
 Ref: prop:unified-curvature-rank-mass-formula
 Ref: ident:mass-endomorphism-tower
@@ -78,8 +85,19 @@ from codata_constants import (  # noqa: E402
     AME_B_TRITIUM_MEV_VALIDATION,
     M_E_MEV,
 )
-from mass_at_3A_proper import per_generator_V_hat_3A, E_0_CALIBRATION_MEV  # noqa: E402
+from mass_at_3A_proper import (  # noqa: E402
+    E_0_CALIBRATION_MEV,
+    interleaved_block_V_hat_3A,
+    per_generator_V_hat_3A,
+)
 from _li_2_q_util import load_q_50dps, li_2_q  # noqa: E402
+from binding_block_multiplicative import (  # noqa: E402
+    fcc_bulk_a_vol_mev,
+    load_block_unit_factors,
+    load_state_keyed_isospin_factors,
+    n21_energy_unit_mev,
+    predict_binding as fcc_predict_binding,
+)
 # Pentagon-reduced Li_2^q (with POST-τ Rogers log² correction).
 # Per docs/audits/2026-05-19-pentagon-reduction-li2q.md: bare pentagon
 # (P) holds pre-τ as the Hopf-algebraic characterisation; post-τ
@@ -171,43 +189,64 @@ def mass_tower_first_order(
     }
 
 
+def interleaved_units(Z: int, N: int, q: mp.mpf, *, include_inter: bool) -> list[dict]:
+    """Tower units of the interleaved atom word: one trace per nucleon block, one per
+    bond (1 in the free word)."""
+    r = interleaved_block_V_hat_3A(Z, N, q=q, include_inter=include_inter)
+    return [{"full": u["trace"]} for u in r["blocks"] + r["interfaces"]]
+
+
+def binding_from_configs(rf: dict, ra: dict) -> dict:
+    """B = E_0 · (m_free − m_atom), at first order (T1 + T2) and with T3."""
+    e0 = mp.mpf(str(E_0_CALIBRATION_MEV))
+    first = rf["m_first_order"] - ra["m_first_order"]
+    full = rf["m_with_t3"] - ra["m_with_t3"]
+    return {"B_dim_first_order": first, "B_MeV_first_order": e0 * first,
+            "B_dim_with_t3": full, "B_MeV_with_t3": e0 * full}
+
+
 def main() -> int:
     set_compute_dps(85)
     builder = WitnessBuilder("binding-via-interface-knot")
     builder.set_description(
         "Categorical binding energy via interface-knot Δ_I^K + Hecke-"
         "product constituent vacuum (both in same H_{3A}(q)). "
-        "First-order (T1+T2) computation with Li_2^q tower; T3 "
-        "convergence diagnosed but deferred (pair products exceed "
-        "q_0 ≈ 1.1097 for some H_{3A>3} pairs)."
+        "Unified Derivation D4 higher-cell state-keyed zero-fit evaluation: "
+        "H_2(q) edges/hinges (mu_-, mu_+), minimal H_3(q) Pauli faces, per-pair "
+        "minimal TL_4(q) tets & TL_6(q) octs, canonical -Li_2^q(-|V|) "
+        "(ident:mass-endomorphism-tower), N21 energy unit U = m_e / f, "
+        "N44 edge shares + #18666 FCC simplicial cell excess, and N47 FCC "
+        "point-site Coulomb subtraction (derived alpha_EM). "
+        "The per-generator tables are kept as sample arguments."
     )
-    builder.add_parameter("Q_beta_CAL3_MeV", fmt_datum(E_0_CALIBRATION_MEV, 11))
+    q, q_inv, z = load_q_50dps()
+    U_n21, f_n21 = n21_energy_unit_mev(q)
+    a_vol_bulk = fcc_bulk_a_vol_mev(q, q_inv, z)
+    iso_factors = load_state_keyed_isospin_factors(q)
+    bbm_factors = load_block_unit_factors(q)
+
     builder.add_parameter("m_e_CAL1_MeV", fmt_datum(M_E_MEV, 11))
-    # MeV-scale provenance (Copilot review #5 on PR #822): the
-    # per-atom B_MeV_first_order / B_MeV_with_t3 fields below use
-    # E_0 = Q_β as the dimensionful conversion (binding-energy
-    # scale, per PR #801 convention). pentagon-reduction-li2q's
-    # witness uses m_e (CAL-1) for B_MeV^(1+T3) on the same
-    # dimensionless number, so the two MeV columns differ by
-    # ~ m_e / E_0 ≈ 0.654× by design. Compare the dimensionless
-    # B_dim_* fields directly across the two witnesses for an
-    # apples-to-apples check.
-    builder.add_parameter("MeV_scale_factor", "E_0=Q_beta_CAL3")
+    builder.add_parameter("f_N21", fmt(f_n21))
+    builder.add_parameter("U_N21_MeV", fmt(U_n21))
+    builder.add_parameter("a_vol_bulk_MeV", fmt(a_vol_bulk))
+    builder.add_parameter("Q_beta_comparison_only_MeV", fmt_datum(E_0_CALIBRATION_MEV, 11))
+    builder.add_parameter("MeV_scale_factor", "U_N21=m_e/f_N21")
     builder.add_parameter(
         "MeV_scale_note",
-        "B_MeV_* fields use Q_beta as the dimensionful scale; "
-        "pentagon-reduction-li2q.witness.json uses m_e. Same B_dim_* "
-        "values, different MeV multipliers by ~m_e/E_0 ≈ 0.654×.",
+        "Primary B_MeV_* fields use Derivation D4 higher-cell state-keyed "
+        "projectors (H_2 edges/hinges + minimal H_3 Pauli faces + per-pair "
+        "minimal TL_4 tets & TL_6 octs + canonical -Li_2^q(-|V|) + N21 U = m_e / f "
+        "+ N44 shares + #18666 FCC simplicial excess minus N47 FCC point-site Coulomb), "
+        "unified identically with binding-block-multiplicative.witness.json. "
+        "Superseded per-generator, pre-recovery 1D-chain Q_beta, and PR #18632 "
+        "content-keyed FCC values are kept for comparison.",
     )
-
-    q, q_inv, z = load_q_50dps()
     builder.add_parameter("q0_50dps", fmt(q, dps=50))
     builder.add_parameter("z_markov_50dps", fmt(z, dps=50))
-    print(f"q_0 = {float(q):.6f},  z_M = {float(z):.6f}")
-    print(f"{'atom':<6} {'A':>2} {'T1_a':>10} {'T2_a':>10} {'m_a':>10} "
-          f"{'T1_f':>10} {'T2_f':>10} {'m_f':>10} {'B_dim^(1)':>10} "
-          f"{'B_MeV^(1)':>10} {'B_AME':>8} {'ratio':>8} "
-          f"{'max|VV|_a':>10} {'div_a':>6}")
+    print(
+        f"q_0 = {mp.nstr(q, 8)},  z_M = {mp.nstr(z, 8)},  "
+        f"U_N21 = {mp.nstr(U_n21, 8)} MeV,  a_vol(bulk) = {mp.nstr(a_vol_bulk, 6)} MeV"
+    )
 
     # 4He H_12 character sum requires > 12 GB RAM and ~5 min CPU; skip
     # by default. Override with INCLUDE_4HE=1 on a larger host.
@@ -215,12 +254,9 @@ def main() -> int:
     atom_list = ("D", "T", "3He", "4He") if include_4he else ("D", "T", "3He")
 
     results = {}
-    # mpf ratios kept OUT of `results`: that dict is serialized into the
-    # witness AND consumed by this producer for the cross-atom spread. Storing
-    # the mpf inside it would either leak an mpf into the witness or depend on
-    # popping before add_data() -- which runs BEFORE the consumer, so the
-    # ordering is not obvious. A side table has neither problem.
+    # mpf ratios kept OUT of `results` so no raw mpf leaks into witness JSON.
     ratio_mpf: dict = {}
+    ratio_t3_mpf: dict = {}
     for atom in atom_list:
         Z, N = ZN[atom]
         try:
@@ -250,60 +286,109 @@ def main() -> int:
         ra = mass_tower_first_order(vols_atom, q, q_inv, z)
         rf = mass_tower_first_order(vols_free, q, q_inv, z)
 
-        # T1+T2 binding (PR #801 baseline, kept for diff)
-        B_dim1 = rf["m_first_order"] - ra["m_first_order"]
-        B_MeV1 = mp.mpf(str(E_0_CALIBRATION_MEV)) * B_dim1
-        # T1+T2+T3 binding (with pentagon-reduced pair Li_2^q)
-        B_dim_full = rf["m_with_t3"] - ra["m_with_t3"]
-        B_MeV_full = mp.mpf(str(E_0_CALIBRATION_MEV)) * B_dim_full
+        old = binding_from_configs(rf, ra)
+
+        ua = mass_tower_first_order(
+            interleaved_units(Z, N, q, include_inter=True), q, q_inv, z)
+        uf = mass_tower_first_order(
+            interleaved_units(Z, N, q, include_inter=False), q, q_inv, z)
+        chain_1d_pre = binding_from_configs(uf, ua)
+
+        # Keep PR #18632 content-keyed FCC comparison record:
+        r_inter = interleaved_block_V_hat_3A(Z, N, q=q, include_inter=True)
+        local_content_factors = dict(bbm_factors)
+        for u in r_inter["blocks"]:
+            if u.get("kind") == "p":
+                local_content_factors["v_p"] = u["trace"]
+            elif u.get("kind") == "n":
+                local_content_factors["v_n"] = u["trace"]
+        for u in r_inter["interfaces"]:
+            knd = u.get("kind")
+            if knd in ("pp", "nn", "pn"):
+                local_content_factors[f"V_{knd}_inter"] = u["trace"]
+        pr18632_ref = fcc_predict_binding(
+            Z, N, local_content_factors, q, q_inv, z,
+            include_t3=True, t3_mode="adjacent_only",
+            graph_mode="fcc_raw", canonical_sign=True,
+            energy_unit="N21", include_coulomb=True,
+        )
+
+        # Unified Derivation D4 Arm2B evaluation (state-keyed H_2(q) isospin
+        # projectors + canonical -Li_2^q(-|V|) + N21 U + N44 + #18666 simplicial - N47 FCC):
+        local_iso = dict(iso_factors)
+        local_iso["v_p"] = local_content_factors["v_p"]
+        local_iso["v_n"] = local_content_factors["v_n"]
+
+        fcc_edges_only = fcc_predict_binding(
+            Z, N, local_iso, q, q_inv, z,
+            include_t3=False, graph_mode="fcc_simplicial_n44",
+            canonical_sign=True, energy_unit="N21",
+            include_coulomb=True, include_simplicial=False,
+        )
+        fcc_full = fcc_predict_binding(
+            Z, N, local_iso, q, q_inv, z,
+            include_t3=True, graph_mode="fcc_simplicial_n44",
+            canonical_sign=True, energy_unit="N21",
+            include_coulomb=True, include_simplicial=True,
+        )
+        B_dim1 = mp.mpf(fcc_edges_only["B_dim_with_T3"])
+        B_MeV1 = mp.mpf(fcc_edges_only["B_MeV_with_T3"])
+        B_dim_full = mp.mpf(fcc_full["B_dim_with_T3"])
+        B_MeV_full = mp.mpf(fcc_full["B_MeV_with_T3"])
         B_emp = B_AME[atom]
         ratio_old = B_MeV1 / B_emp
         ratio_full = B_MeV_full / B_emp
 
         ratio_mpf[atom] = ratio_old
+        ratio_t3_mpf[atom] = ratio_full
         results[atom] = {
             "Z": Z, "N": N, "A": Z + N, "n_strands": 3 * (Z + N),
+            # Per-generator tables (superseded for binding; sample arguments
+            # for pentagon_reduction_li2q.py).
             "atom_config": ra, "free_config": rf,
-            # Backward-compat: T1+T2-only fields kept for downstream
-            # consumers that diff'd against PR #801 baseline.
+            "interleaved_atom_config": ua, "interleaved_free_config": uf,
+            "superseded_per_generator": {k: fmt(v) for k, v in old.items()},
+            "pre_recovery_chain_1d_Q_beta": {k: fmt(v) for k, v in chain_1d_pre.items()},
+            "pr18632_content_keyed_fcc": {
+                k: pr18632_ref[k] for k in
+                ("T2_diff", "T3_diff", "E_C_N47_MeV", "B_MeV_with_T3")
+            },
+            "n_fcc_edges": fcc_full["n_interfaces"],
+            "simplicial_counts": fcc_full["simplicial_counts"],
             "B_dim_first_order": fmt(B_dim1),
             "B_MeV_first_order": fmt(B_MeV1),
-            # fmt(), not float(). ratio_old is B_MeV1 / B_emp, both mpf, and
-            # float() truncated an mpf to 53 bits on the way into the witness.
-            # These are RATIOS, not counts, so the fix is to carry the mpf and
-            # serialize -- matching this dict's own neighbours, which already
-            # use str() on their mpf values.
             "ratio_pred_over_AME": fmt(ratio_old),
-            # New: T1+T2+T3 with pentagon-reduced T3 (post-τ
-            # Rogers log² correction). Per
-            # docs/audits/2026-05-19-pentagon-reduction-li2q.md the
-            # T3 contribution closes most of the magnitude gap on D
-            # and substantially improves T, ³He.
             "B_dim_with_t3": fmt(B_dim_full),
+            "B_MeV_strong_with_t3": fcc_full["B_MeV_strong_with_T3"],
+            "E_C_N47_MeV": fcc_full["E_C_N47_MeV"],
             "B_MeV_with_t3": fmt(B_MeV_full),
             "ratio_with_t3_over_AME": fmt(ratio_full),
-            "T3_atom_contribution": fmt(ra["t3"]),
-            "T3_free_contribution": fmt(rf["t3"]),
-            "T3_imag_residue_atom": ra.get("t3_imag_residue"),
-            "T3_imag_residue_free": rf.get("t3_imag_residue"),
+            "T2_fcc_diff": fcc_full["T2_diff"],
+            "T_cell_fcc_diff": fcc_full["T_cell_diff"],
+            "T3_atom_contribution": fmt(ua["t3"]),
+            "T3_free_contribution": fmt(uf["t3"]),
+            "T3_imag_residue_atom": ua.get("t3_imag_residue"),
+            "T3_imag_residue_free": uf.get("t3_imag_residue"),
             "B_AME_MeV": fmt_datum(B_emp, AME_SIG[atom]),
             "B_pred_sign": "+" if B_MeV_full > 0 else "-",
             "canonical_status": "canonical-with-empirical-assignment",
             "T3_deferred": False,
-            "T3_method": "pentagon-reduction-with-log2-correction",
+            "T3_method": (
+                "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) "
+                "+ N44 shares + #18666 FCC simplicial cell excess - E_C^{FCC}"
+            ),
         }
         # mpf→fmt for the diagnostics fields
         for k in ("t1", "t2", "t3", "m_first_order", "m_with_t3", "max_pair_product"):
-            for sub in (ra, rf):
+            for sub in (ra, rf, ua, uf):
                 sub[k] = fmt(sub[k])
-        print(f"  {atom:<6} {Z+N:>2} "
-              f"T1+T2 atom={float(ra['m_first_order']):>8.4f} "
-              f"T3={float(ra['t3']):>+8.4f} "
-              f"| free={float(rf['m_first_order']):>8.4f} "
-              f"T3={float(rf['t3']):>+8.4f} "
-              f"| B(T1+T2)={float(B_MeV1):>6.3f} MeV (r={float(ratio_old):.3f}) "
-              f"B(+T3)={float(B_MeV_full):>6.3f} MeV (r={float(ratio_full):.3f}) "
-              f"AME={float(B_emp):>6.3f}")
+        print(
+            f"  {atom:<6} {Z+N:>2} "
+            f"E_FCC={sum(fcc_full['n_interfaces'].values()):>2} "
+            f"| B(edges-EC)={mp.nstr(B_MeV1, 5):>6} MeV (r={mp.nstr(ratio_old, 4)}) "
+            f"| B(Arm2B)={mp.nstr(B_MeV_full, 5):>6} MeV (r={mp.nstr(ratio_full, 4)}) "
+            f"| AME={mp.nstr(B_emp, 5)}"
+        )
 
     builder.add_data("per_atom", results)
 
@@ -311,9 +396,17 @@ def main() -> int:
     computed = {k: r for k, r in results.items() if not r.get("compute_failed")}
     ratios = [ratio_mpf[k] for k in computed]
     abs_ratios = [abs(x) for x in ratios]
-    rmin, rmax = (min(abs_ratios), max(abs_ratios)) if abs_ratios else (0, 0)
+    rmin, rmax = (min(abs_ratios), max(abs_ratios)) if abs_ratios else (mp.mpf(0), mp.mpf(0))
     mom = rmax / rmin if rmin > 0 else mp.inf
+    t3_ratios = [abs(ratio_t3_mpf[k]) for k in computed]
+    rmin_t3, rmax_t3 = (min(t3_ratios), max(t3_ratios)) if t3_ratios else (mp.mpf(0), mp.mpf(0))
+    mom_t3 = rmax_t3 / rmin_t3 if rmin_t3 > 0 else mp.inf
     signs_correct = all(r["B_pred_sign"] == "+" for r in computed.values())
+    mirror_t_he3 = (
+        mp.mpf(results["T"]["B_MeV_with_t3"]) - mp.mpf(results["3He"]["B_MeV_with_t3"])
+        if ("T" in computed and "3He" in computed)
+        else mp.mpf(0)
+    )
     builder.add_data("atoms_computed", list(computed.keys()))
     builder.add_data("atoms_failed",
                       [k for k, r in results.items() if r.get("compute_failed")])
@@ -326,6 +419,8 @@ def main() -> int:
         ))
 
     builder.add_data("max_over_min_abs_first_order", fmt(mom))
+    builder.add_data("max_over_min_abs_with_t3", fmt(mom_t3))
+    builder.add_data("mirror_split_T_minus_3He_MeV", fmt(mirror_t_he3))
     builder.add_data("all_signs_correct_first_order", signs_correct)
 
     # Categorical-derivation comparison
@@ -342,31 +437,26 @@ def main() -> int:
             "No interface knot in baseline (tensor → no inter-block crossing)",
         ],
         "this_first_order_max_over_min": fmt(mom),
+        "this_with_t3_max_over_min": fmt(mom_t3),
         "this_first_order_sign_correct": signs_correct,
     })
 
-    if mom < 1.05 and signs_correct:
-        verdict = (f"PASS — max/min^(1) = {float(mom):.3f} < 1.05; all signs correct. "
-                   "First-order interface-knot tower closes the variance.")
-    elif mom < 1.5 and signs_correct:
-        verdict = (f"STRONG — max/min^(1) = {float(mom):.3f} < 1.5×, signs correct. "
-                   "Major improvement over tensor-product 3.96× variance + "
-                   "sign-wrong.")
-    elif signs_correct and mom < 3.96:
-        verdict = (f"IMPROVES — max/min^(1) = {float(mom):.3f}, signs correct. "
-                   "T3 now computed via pentagon-reduction "
-                   "(`pentagon_reduction_li2q.li_2_q_pentagon`); "
-                   "higher-order tower terms beyond T3 still pending.")
+    if mom_t3 < mp.mpf("1.05") and signs_correct:
+        verdict = (f"PASS — max/min(Arm2B) = {mp.nstr(mom_t3, 4)} < 1.05; all signs correct. "
+                   "Unified Arm2B state-keyed FCC simplicial tower closes the variance.")
+    elif mom_t3 < mp.mpf("1.5") and signs_correct:
+        verdict = (f"STRONG — max/min(Arm2B) = {mp.nstr(mom_t3, 4)} < 1.5×, signs correct "
+                   f"(T-3He = +{mp.nstr(mirror_t_he3, 4)} MeV pure Coulomb); "
+                   "unified identically with binding_block_multiplicative.")
     elif signs_correct:
-        verdict = (f"SIGN-FIX — max/min^(1) = {float(mom):.3f}; signs correct "
-                   "(tensor-product was wrong-sign). T3 computed via "
-                   "pentagon-reduction; higher-order tower pending.")
+        verdict = (f"PARTIAL — max/min(Arm2B) = {mp.nstr(mom_t3, 4)}, signs correct.")
     else:
-        verdict = (f"NO IMPROVEMENT — max/min^(1) = {float(mom):.3f}, "
+        verdict = (f"NO IMPROVEMENT — max/min(Arm2B) = {mp.nstr(mom_t3, 4)}, "
                    f"signs_correct = {signs_correct}")
     builder.add_data("verdict", verdict)
-    print(f"\n  max/min |ratio|^(1) = {float(mom):.4f}  (was 3.96× under tensor-product)")
-    print(f"  All B_pred^(1) > 0:   {signs_correct}  "
+    print(f"\n  max/min |ratio|(Arm2B) = {mp.nstr(mom_t3, 5)}  (was 3.96× under tensor-product)")
+    print(f"  T - 3He (pure Coulomb) = +{mp.nstr(mirror_t_he3, 5)} MeV")
+    print(f"  All B_pred > 0:          {signs_correct}  "
           "(was False — T/³He were UNBOUND under tensor-product)")
     print(f"  Verdict: {verdict}")
 
@@ -378,6 +468,32 @@ def main() -> int:
         unit="B(D) MeV",
         source="AME 2020 deuteron binding",
     )
+
+    # Whole-word trace against the product of the unit factors (tr_atomWord),
+    # and exact unification with binding_block_multiplicative.predict_binding.
+    for atom in computed:
+        Z, N = ZN[atom]
+        r = interleaved_block_V_hat_3A(Z, N, q=q)
+        builder.add_assertion(
+            f"interleaved_T1_atom_is_word_trace_{atom}",
+            computed=results[atom]["interleaved_atom_config"]["t1"],
+            expected=fmt(r["total_trace"]), tolerance="1e-40",
+            unit="convention-D trace",
+            source="QOU.Mass.AtomTraceFactorisation.tr_atomWord",
+        )
+        ref = fcc_predict_binding(
+            Z, N, iso_factors, q, q_inv, z,
+            include_t3=True, graph_mode="fcc_simplicial_n44",
+            canonical_sign=True, energy_unit="N21",
+            include_coulomb=True, include_simplicial=True,
+        )
+        builder.add_assertion(
+            f"unified_with_block_multiplicative_{atom}",
+            computed=results[atom]["B_MeV_with_t3"],
+            expected=ref["B_MeV_with_T3"], tolerance="1e-50",
+            unit="MeV",
+            source="binding_block_multiplicative.predict_binding (Derivation D4 Arm2B)",
+        )
 
     builder.save()
     return 0

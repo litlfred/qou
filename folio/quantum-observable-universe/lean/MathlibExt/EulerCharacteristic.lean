@@ -13,6 +13,7 @@ mean something. This file proves the one thing a spectral sequence gives you
 ## The asymmetry
 
 `Δ_λ = (−1)^{n(λ)} · dim V_λ` is settled, while the magnitude it is built from
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 — the `r* ≈ 1.585` scaling of `dim V_λ` itself — is open. That is not an
 accident of effort. It is the difference between an Euler characteristic and a
 graded piece, and this file is that difference stated as two theorems about the

@@ -15,7 +15,7 @@ carries the monodromy of the Casimir connection to the quantum Weyl group action
 weight ranks. So `casimir_monodromy` gives an isomorphism `eV ≅ eW` that carries the monodromy of `eV` to the quantum Weyl group action on `eW`. The matrix
 units extend these isomorphisms, one for each block, to `V ≅ W` (`exists_glue`). ∎
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
 
 Archimedean step: T3 `joint_monodromy`
 -/
@@ -57,7 +57,7 @@ theorem joint_monodromy (hx : GLRelations x) {h : ℂ} (hh : ∀ n : ℕ, 0 < n 
     LinearMap.congr_fun (casimirRep_intertwine (restrict_relations hx (hxL l)) hx (L := (LinearMap.range (p l)).subtype) (fun _ _ _ => rfl) (h / 2) j) v
   have key : ∀ l, ∃ u : LinearMap.range (p l) ≃ₗ[ℂ] LinearMap.range (r l), ∀ j v,
       (u ((casimirRep (restrict_relations hx (hxL l)) (h / 2) (σ j) : Module.End ℂ (LinearMap.range (p l))) v) : W) = ρ.lusztigT N j (u v) := fun l => by
-    obtain ⟨τ, hτ, u, hu⟩ := (casimir_monodromy (restrict_relations hx (hxL l)) hh).2 (LinearMap.range (r l)) (ρ.restrict (hS l)) N
+    obtain ⟨τ, hτ, u, -, hu⟩ := (casimir_monodromy (restrict_relations hx (hxL l)) hh).2 (LinearMap.range (r l)) (ρ.restrict (hS l)) N
       (finrank_restrict (hxL l) ρ (hS l) Θ (hmem l) hw) fun j => LinearMap.ext fun w => Subtype.ext (by
         have h1 : ∀ k : ℕ, ((((ρ.restrict (hS l)).E j ^ k) w : LinearMap.range (r l)) : W) = (ρ.E j ^ k) w := fun k => by
           induction k with

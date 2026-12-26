@@ -10,7 +10,7 @@ export default proposition({
   },
   uses: [
     "def:bar-involution",
-    "conj:crystal-graph-realization",
+    "prop:hecke-simple-modules-restricted",
   ],
   cites: [
     "kashiwara1991",
