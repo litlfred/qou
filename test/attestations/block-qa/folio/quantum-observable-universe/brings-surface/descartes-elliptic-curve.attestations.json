@@ -172,6 +172,23 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "ae61b3ea53f7",
+          "ts": "07ad20096085",
+          "lean": "eb670c5dcdad",
+          "lean_statement": "53a13f84ee9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "90a7c3a90473736404f23b862060f0b9fbac41b1",
+        "evidence": "Only change vs main: the name of z = x0/x1, 'spacetime ratio' -> 'weak ratio' (one word, no mathematical content); statement and Lean unchanged and previously agreeing.",
+        "notes": "Owner attestation: Carl's card tap 2026-12-26 14:16:58Z 'Attest the reworded statements' (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMMEF6WjUSeJ37ZZFp4dPKUH), PR #19872."
       }
     ],
     "milnor-amalgamated-flow": [
