@@ -25,7 +25,7 @@ $+\infty$ as posed, not a hard computation.
 Stating the conclusion as "no upper bound exists" rather than "$d = \infty$" keeps the
 statement inside an ordered field, with no top element adjoined.
 
-**Why the framework runs into it**
+**Occurrence in the framework**
 
 The natural candidate for a derived metric on the state space is the Gram form of the
 Markov trace: build a Lipschitz seminorm from it, take the Connes supremum, and read

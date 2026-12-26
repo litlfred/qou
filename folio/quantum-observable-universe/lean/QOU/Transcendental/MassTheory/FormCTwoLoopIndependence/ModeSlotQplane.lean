@@ -1,5 +1,5 @@
 import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
-import QOU.Transcendental.Realisation.BoseFromQSymmetric
+import MathlibExt.BoseFromQSymmetric
 import QOU.Transcendental.StandardModel.AlphaEmFormCDefectPositivity
 import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence.ModeSlotBose
 
@@ -17,7 +17,7 @@ namespace QOU.Archimedean.FormCTwoLoopIndependence
 
 open QOU.Archimedean.AlphaEmFormCConditionalContent
 open QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger
-open QOU.Transcendental.BoseFromQSymmetric
+open MathlibExt.BoseFromQSymmetric
 open QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive (deltaB3_pos)
 
 /-- **The quantum plane gives twice the defect**, for any weights that fit its graded ranks. -/
