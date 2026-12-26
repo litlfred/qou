@@ -145,7 +145,7 @@ theorem coaction_monoidal (m : ℕ)
   intro i
   apply (bas m).ext
   intro w
-  simp only [LinearMap.compr₂_apply, TensorProduct.mk_apply, LinearMap.coe_comp,
+  simp only [LinearMap.compr₂ₛₗ_apply, LinearMap.compr₂_apply, TensorProduct.mk_apply, LinearMap.coe_comp,
     Function.comp_apply]
   rw [← hb, coaction_basis, ← (Fin.consEquiv fun _ => n).sum_comp, Fintype.sum_prod_type]
   simp only [Fin.consEquiv, Equiv.coe_fn_mk, tpow_succ, Fin.cons_zero, Fin.tail_cons, hb]
