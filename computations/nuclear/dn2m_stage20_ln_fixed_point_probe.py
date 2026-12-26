@@ -487,10 +487,14 @@ def main() -> int:
         e_hi_q = max(eps_sph_all) + mp.mpf(40) * hw_ref_ln
         for j_q in range(len(eps_sph_all)):
             tgt_q = mp.mpf(j_q) + half
-            q_v = mp.findroot(
-                lambda e_: mp.fsum(half * (one + mp.erf((e_ - e_v) / hw_ref_ln)) for e_v in eps_sph_all) - tgt_q,
-                (e_lo_q, e_hi_q), solver="anderson", tol=mp.mpf(10) ** (-80),
-            )
+            lo_q, hi_q = e_lo_q, e_hi_q
+            for _ in range(330):  # bisection: the bracket shrinks below 10^-95 of its start
+                mid_q = half * (lo_q + hi_q)
+                if mp.fsum(half * (one + mp.erf((mid_q - e_v) / hw_ref_ln)) for e_v in eps_sph_all) < tgt_q:
+                    lo_q = mid_q
+                else:
+                    hi_q = mid_q
+            q_v = half * (lo_q + hi_q)
             q_lvls.append(q_v)
             e_lo_q = q_v
     for m_even in range(4, 192, 2):
