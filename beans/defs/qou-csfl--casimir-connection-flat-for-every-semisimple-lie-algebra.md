@@ -20,7 +20,9 @@ GitHub issue 20094. Lean had this theorem for type A only (`CasimirFlatness.nabl
 - `CasimirRoots.nabla_commute`: flat for every root system, the roots in a module over a domain, the functions in a commutative ring.
 - `casimir_connection_flat`: Lie algebras with non-degenerate Killing form in characteristic 0, every module, functions on the regular part of the Cartan subalgebra. `exists_rootVectors` and `exists_partial` show that the hypotheses can be met.
 
-Commit 147c3f903a on branch claude/casimir-flat-all-types-g0novz (not pushed yet). Held by "Prove cited information and knot results in Lean" (lane R5-N7), session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.
+- `CartanCriterion.isKilling_of_hasTrivialRadical` (2026-12-26, after the reading): trivial radical implies a non-degenerate Killing form, over every domain of characteristic 0. `casimir_connection_flat` now assumes a trivial radical, so it covers every simple Lie algebra. `casimirOp_roots` is the second form.
+
+Commit 490ab69ae3 on branch claude/casimir-flat-all-types-g0novz (not pushed yet). Held by "Prove cited information and knot results in Lean" (lane R5-N7), session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.
 
 ## Done when
 - [x] The proofs compile without `sorry` or new axioms.
