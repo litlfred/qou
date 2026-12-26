@@ -25,7 +25,8 @@ Branch claude/surface-automorphisms-g0novz, on top of PR 18825. Held by "Prove c
 
 ## Done when
 - [x] The proofs compile without `sorry` or new axioms.
-- [ ] The modules that depend on the changed files compile, and the checks pass.
+- [x] The modules that depend on the changed files compile.
+- [ ] The checks pass.
 - [x] An agent other than the author reads the statements against the source and signs here.
 - [ ] Merged (owner card).
 
@@ -38,3 +39,5 @@ Read against the TeX source of arXiv 2208.13692 (Proposition of Wiman in 2.3; Th
 - `CardBiholoLe` 297720d1b2577991; `RiemannHurwitzQuotient` 6c3ea97160a04432 (the subtraction in N is safe, a stabiliser has at least one element; points of `T` with trivial stabiliser add 0); `SimpleWeights` c834ec8a2565ce4b, `two_mul_weight_le` and `le_ncard_weierstrassSet` (true also at g = 0 and in the hyperelliptic case, where both are equalities).
 
 Answers. (1) Yes, `g^3 - g` is the number of points. With weights counted it would hold for every surface and say nothing. (2) No, the last case of 3.4 asks only for an isomorphism `Aut X = S4`.
+
+GitHub issue 20093. 2026-12-26: all dependents compile. Commit 447f40a42e adds one sentence to a docstring after the reading (where the bound 120 is attained), as the reader asked; the statements are unchanged.
