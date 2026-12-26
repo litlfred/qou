@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/magnetic-term-opposes-coulomb",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/magnetic-term-opposes-coulomb"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "622c34db493d",
+          "ts": "1f3d5c7bd808",
+          "lean": "06239976f9db",
+          "lean_statement": "4cc20bbf8286"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "be9fb70957c10bbe41ea2f16b6e3caf69323ba0f",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `NucleonEMMagneticSign.coulomb_change`, `magnetic_change`, `magnetic_opposes_coulomb`; the values at the quark charges are `sm_factors`. The two energy forms and the spin values are premises of the model, not derived."
+      }
+    ]
+  }
+}

@@ -191,9 +191,41 @@ theorem vdvTerm_closed (hq2 : σ ^ 2 - (σ ^ 2)⁻¹ ≠ 0) (k a n : ℕ)
   generalize hD : qfactOf (σ ^ 2) (σ ^ 2)⁻¹ n = D at hfn
   generalize qfactOf (σ ^ 2) (σ ^ 2)⁻¹ k = E at hfk
   generalize qfactOf (σ ^ 2) (σ ^ 2)⁻¹ a = F at hfa
+  have hX : X ≠ 0 := hq2
+  have fS2 : σ ^ (4 * ((k + a + n + 1) * (n + k))) * (σ ^ (4 * ((k + a + n + 1) * (n + k))))⁻¹ = 1 :=
+    mul_inv_cancel₀ (pow_ne_zero _ hσ)
+  have fS5 : σ ^ (2 * 0 + n * (n + 1)) * (σ ^ (2 * 0 + n * (n + 1)))⁻¹ = 1 :=
+    mul_inv_cancel₀ (pow_ne_zero _ hσ)
+  have fS7 : σ ^ (2 * (k * (n + k + 1)) + n * (n + 1))
+      * (σ ^ (2 * (k * (n + k + 1)) + n * (n + 1)))⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hσ)
+  have fY : X ^ n * (X ^ n)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hX)
+  have hexp : σ ^ (2 * ((k + a + n + 1) * (k + a + n))) * σ ^ (2 * (n * a) + n * (n + 1))
+      * σ ^ (2 * (n * k) + n * (n + 1)) * σ ^ (2 * (k * (n + k + 1)) + n * (n + 1))
+      = σ ^ (4 * ((k + a + n + 1) * (n + k))) * σ ^ (2 * 0 + n * (n + 1))
+        * σ ^ (2 * (a * (a + n + 1))) := by
+    simp only [← pow_add]; congr 1; ring
+  simp only [div_eq_mul_inv, mul_inv]
+  generalize (σ ^ (4 * ((k + a + n + 1) * (n + k))))⁻¹ = iS2 at fS2 ⊢
+  generalize (σ ^ (2 * 0 + n * (n + 1)))⁻¹ = iS5 at fS5 ⊢
+  generalize (σ ^ (2 * (k * (n + k + 1)) + n * (n + 1)))⁻¹ = iS7 at fS7 ⊢
+  generalize (X ^ n)⁻¹ = iY at fY ⊢
+  generalize σ ^ (4 * ((k + a + n + 1) * (n + k))) = S2 at fS2 hexp ⊢
+  generalize σ ^ (2 * 0 + n * (n + 1)) = S5 at fS5 hexp ⊢
+  generalize σ ^ (2 * (k * (n + k + 1)) + n * (n + 1)) = S7 at fS7 hexp ⊢
+  generalize σ ^ (2 * ((k + a + n + 1) * (k + a + n))) = S1 at hexp ⊢
+  generalize σ ^ (2 * (n * a) + n * (n + 1)) = S3 at hexp ⊢
+  generalize σ ^ (2 * (n * k) + n * (n + 1)) = S4 at hexp ⊢
+  generalize σ ^ (2 * (a * (a + n + 1))) = S6 at hexp ⊢
+  generalize X ^ n = Y at fY ⊢
+  generalize D⁻¹ = iD
+  generalize E⁻¹ = iE
+  generalize F⁻¹ = iF
   rcases Nat.even_or_odd k with hk | hk <;> rcases Nat.even_or_odd a with ha | ha <;>
     rcases Nat.even_or_odd n with hn | hn <;>
-    rw [hk.neg_one_pow, ha.neg_one_pow, hn.neg_one_pow] <;> field_simp <;> ring
+    rw [hk.neg_one_pow, ha.neg_one_pow, hn.neg_one_pow] <;>
+    first
+      | linear_combination (-A*B*S6*Y*iD*iE*iF*iS7) * fS2 + (-A*B*S2*S6*Y*iD*iE*iF*iS2*iS7) * fS5 + (A*B*S1*S3*S4*Y^2*iD*iE*iF*iS2*iS5*iY) * fS7 + (-A*B*S2*S5*S6*Y*iD*iE*iF*iS2*iS5*iS7) * fY + (-A*B*Y^2*iD*iE*iF*iS2*iS5*iS7*iY) * hexp
+      | linear_combination (A*B*S6*Y*iD*iE*iF*iS7) * fS2 + (A*B*S2*S6*Y*iD*iE*iF*iS2*iS7) * fS5 + (-A*B*S1*S3*S4*Y^2*iD*iE*iF*iS2*iS5*iY) * fS7 + (A*B*S2*S5*S6*Y*iD*iE*iF*iS2*iS5*iS7) * fY + (A*B*Y^2*iD*iE*iF*iS2*iS5*iS7*iY) * hexp
 
 include hσ in
 /-- **van der Veen's term is the ring clasp term** `vdvRing` at `s = σ`, `si = σ⁻¹`. -/
@@ -250,8 +282,9 @@ theorem vdvClasp_eq_sum_vdvTerm (m n : ℕ) (hn : n ≤ m) :
   simp only [← pow_mul]
   generalize ∏ x ∈ Finset.range n, (1 - σ ^ (2 * 2 * (m + 1 - (1 + x) - k)))
       * (1 - σ ^ (2 * 2 * (1 + x + k))) / (1 - σ ^ (2 * 2 * (1 + x))) = P
-  field_simp
-  linear_combination (-P * σ ^ (4 * ((m + 1) * (n + k)))) * hpm
+  rw [show 2 * (2 * ((m + 1) * (n + k))) = 4 * ((m + 1) * (n + k)) by ring, div_eq_mul_inv]
+  linear_combination (-((σ ^ 2) ^ ((m : ℤ) * ((m : ℤ) + 2)) * σ ^ (2 * ((m + 1) * m))
+    * (σ ^ (4 * ((m + 1) * (n + k))))⁻¹ * P)) * hpm
 
 end Clasp
 

@@ -316,6 +316,21 @@
         "reviewed_sha": "51b5a154bcb09c6f22a842877d3cb247ce1eca6e",
         "evidence": "Under the statement's hypotheses (q real, not a root of unity, q^2+1 != 0, any Markov trace T at z = q^3/(q^2+1)), abs_amplitude_eq_abs_markovTrace proves |Ocneanu-weighted sum of seminormal block traces| = |T.tr n x| via markov_identification_of_markovTrace (the unsigned identity), and markovTrace_eq_two_row_sum in the same file gives the restriction to two-row shapes, exactly the narrative's three steps; the two-row weight is ocneanuWeight at convention D (identified with the Schur principal specialisation by ocneanuWeight_conventionD_eq_schurPrincipal), and the inverse-generator rule is the one-line quadratic-relation consequence the proof derives.",
         "notes": "font-only change \\mathbf{Rep} -> \\mathrm{Rep}; re-reviewed"
+      },
+      {
+        "field_hash": {
+          "md": "cea0234c7613",
+          "ts": "efdf9b74c9c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T09:32:41.300466Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Text changed in b4b50b7ff01 (readings moved to rem:feynman-weight-and-mass-readings); statement now = Hecke-tower identity. FeynmanEigenbasisAmplitude.lean:111 eigenbasisAmplitude_conventionD: for real q, q!=0, NotRootOfUnity, q^2+1!=0, any MarkovTraceFamily at z=q^3/(q^2+1): amplitude = T.tr, two-row restriction, three-row weights vanish, sigma and sigma^-1 rules ((z-(q-q^-1))), and count (n+1)/2+1 with Diag n = n+1 boxes, matching floor(n/2)+1 for B_n. Proof's three steps (Markov uniqueness, three-row vanishing, quadratic relation) match. Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
       }
     ],
     "proof-rater-strategy-clarity": [

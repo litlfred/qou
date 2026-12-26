@@ -199,7 +199,8 @@ theorem nu_lam_window_bounds {δ ν : K} (n : ℕ) (hδ : 0 < δ) (hδ1 : δ ≤
   have hu0 : 0 ≤ u := le_trans (le_trans hδ.le hx) hlo
   have hup := nu_lamz_le hδ hδ1 hu0 hν1
   have hdn := nu_lamz_ge hδ hu0 hν2
-  have hsq : (n : K) ^ 2 * δ = ((n : K) * δ) ^ 2 / δ := by field_simp
+  have hsq : (n : K) ^ 2 * δ = ((n : K) * δ) ^ 2 / δ := by
+    rw [eq_div_iff hδ.ne']; ring
   generalize ν * lamz (1 + δ) (1 + u) = D at hup hdn ⊢
   rw [hsq]
   generalize hX : (n : K) * δ = x at hlo hhi hnδ hx ⊢
@@ -219,7 +220,8 @@ theorem nu_lam_window_bounds {δ ν : K} (n : ℕ) (hδ : 0 < δ) (hδ1 : δ ≤
       linarith [show x ^ 2 = x * x by ring]
     linarith [show x ^ 2 * (12 * δ * 2) = x ^ 2 * (δ * 24) by ring]
   · refine le_trans hup ?_
-    rw [div_le_iff₀ hδ, show 24 * (x ^ 2 / δ) * δ = 24 * x ^ 2 by field_simp]
+    rw [div_le_iff₀ hδ, show 24 * (x ^ 2 / δ) * δ = 24 * x ^ 2 by
+      rw [mul_assoc, div_mul_cancel₀ _ hδ.ne']]
     have h1 : u + δ ≤ 3 * x := by linarith
     have h2 : u * (u + δ) ≤ (2 * x) * (3 * x) :=
       mul_le_mul hhi h1 (by linarith) (by linarith)

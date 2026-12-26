@@ -160,7 +160,7 @@ theorem numSYTenum_mul_prodHooks (l : List ℕ) (hl : List.Sorted (· ≥ ·) l)
   have hph : 0 < prodHooks l := prodHooks_pos l hl hpos
   have hphQ : (prodHooks l : ℚ) ≠ 0 := by exact_mod_cast hph.ne'
   have hmul : (numSYTenum l : ℚ) * prodHooks l = ((sz l).factorial : ℚ) := by
-    rw [hQ]; field_simp
+    rw [hQ, div_mul_cancel₀ _ hphQ]
   exact_mod_cast hmul
 
 /-- **General Frame–Robinson–Thrall HLF `#SYT(λ) = dimHLF λ`** via the GNW route (sorry-free).
