@@ -16,7 +16,7 @@ Follow-up to qou-arko (issue 20122, PR 20192). Cited: `9511222v1#theorem:2.15`. 
 
 ## Done when
 - [x] The theorem compiles without `sorry` or new axioms.
-- [ ] The checks pass.
+- [x] The checks pass (head 4da69c5baf: ratchets, KG, deletion guard, paper preflight).
 - [x] An agent other than the author reads the statement against the source and signs here.
 
 Claimed by "Prove cited information and knot results in Lean", 2026-12-26.
