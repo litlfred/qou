@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "a6f6f4ad9dbc06b4358ffd1daf2fc49948a21461",
         "evidence": "Re-review of PR 20190 at head 7a94ba8d121, after the fail at 4308947fb50. The lean.ref is now ThreeStageWeinbergThresholdRGClass (TwoStageWeinbergThreeStageRG.lean). Its rg_a1..rg_a3 carry the three stages of item 1: LR on t_UV, SM(Ng_mid, NH_mid) on t_mid, SM(Ng_IR, NH_IR) on t_IR. threeStageWeinbergThresholdRG_consequences gives the GQW identity, the triangle -(13860+2640N_Phi+630N_chi+1140N_Delta)t_UV - 1320(NH_mid-1)t_mid - 1320(NH_IR-1)t_IR, the alpha_3 relation and the item-2 neutron-rate relation (rate fields as before). threeStageWeinbergThresholdRG_two_doublets_above_MH2 (NH_mid=2, NH_IR=1) gives exactly the item-1 shift -(...)t_UV - 1320 t_mid. threeStageWeinbergThresholdRG_consistent gives an integer instance with sin2Den>0, invA3>0 and triangle<0, so the class is not vacuous. The scale choices (M_H2 = M_Z(q^2-1)^-2 at the selected k_H=2, M_R, M_U) enter as the free log-steps, as for the two-stage class. The identification stays zero-instance with selected = none, as stated. Statement .md unchanged since my first review; numbers agree with the three-stage witness (allPassed). Lean read, not rebuilt here; the author reports axioms propext, Classical.choice and Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "faa20fad1a92",
+          "ts": "81ddb578e2dc",
+          "lean": "dbb3b81471b1",
+          "lean_statement": "11425abd01bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9a88b4ed885c8cd3912b5d7e486b797adeed9809",
+        "evidence": "Re-review of PR 20190 at head d6b6d61918c, after k_H was made a free integer (owner tap 22:48Z). In item 1, M_H2 = M_Z(q^2-1)^{-k_H} with M_H2 <= M_R. ThreeStageWeinbergThresholdRGClass takes t_mid and t_IR as free parameters, so every k_H is an instance of the same class. threeStageWeinbergThresholdRG_two_doublets_above_MH2 gives the shift -(13860+2640N_Phi+630N_chi+1140N_Delta)t_UV - 1320 t_mid for every k_H. At k_H = k_R, t_mid = 0 and the t_UV term alone keeps the triangle negative. The Lean is unchanged from my pass at e5abeb6a9ff. The scan numbers agree with the witness key kH_scan.pairs.triplet_seesaw_three_stage_kH_scan (14 rows, allPassed). One-loop sin2 runs from 0.230087 to 0.231067 and two-loop LL alpha_s from 0.110805 to 0.115791, and I checked that both fall strictly as k_H grows, as the text says. k_H = 2 is a display row, labelled not selected. The Pati-Salam period paragraph came from main (4c6d1c6f129) and is carried by ThresholdPeriodBound.lean, as cited in its authorNote; this PR does not change it."
       }
     ]
   }
