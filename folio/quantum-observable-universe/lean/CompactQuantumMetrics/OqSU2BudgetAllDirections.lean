@@ -20,15 +20,14 @@ two off-diagonal directions of Woronowicz's calculus, using the fields
 * `mul_eq_smul_square_of_star`: if `(Y a)* = c·T_{s⁻²,s²}(Y'(a*))`, then for
   self-adjoint `a` and `T_{s⁻¹,s}`-invariant `φ`,
   `φ(Y a · Y' a) = c · φ(w* w)` with `w = T_{s⁻¹,s}(Y' a)`.
-* `field_pair_eq_neg_square`: for `s² = q⁻¹`,
+* `field_pair_eq_neg_square`: at the parameter `q = s⁻²`,
   `φ(X_{s0,sp,sm} a · X_{s0,sm,sp} a) = -φ(w* w)`.
 * `fieldPlusMinus_eq_neg_square`: the case `X₊ · X₋`.
 
 ## Consequence, conditional
 
 With the Haar state `h` (PR #9599: torus-invariant for all scalings) and Haar
-positivity `h(w* w) ≥ 0` (open in that thread), `h(X₊ a · X₋ a) ≤ 0`, given a
-square root `s` of `q⁻¹` in `R`. Woronowicz's `χ₂` is `-q·X₋`, so the
+positivity `h(w* w) ≥ 0`, `h(X₊ a · X₋ a) ≤ 0` at every parameter of the form `q = s⁻²`. Woronowicz's `χ₂` is `-q·X₋`, so the
 Woronowicz-normalised pairing `h(χ₀ a · χ₂ a)` picks up the factor `-q`.
 
 ## Not established here
@@ -101,26 +100,36 @@ theorem mul_eq_smul_square_of_star (Y Y' : OqSU2 R q →ₗ[R] OqSU2 R q) (s : R
     rw [← hφ, map_mul, torusScale_inv_comp]
   rw [h1, smul_mul_assoc, map_smul, key, smul_eq_mul]
 
-/-- **Off-diagonal budget pairing.** For `s² = q⁻¹`, self-adjoint `a` and `T_{s⁻¹,s}`-invariant
-`φ`, `φ(X_{s0,sp,sm} a · X_{s0,sm,sp} a) = −φ(w* w)` with `w = T_{s⁻¹,s}(X_{s0,sm,sp} a)`. -/
-theorem field_pair_eq_neg_square (s0 sp sm : R) (s : Rˣ) (hs : s ^ 2 = q⁻¹)
-    (a : OqSU2 R q) (ha : compactStar q a = a) (φ : OqSU2 R q →ₗ[R] R)
-    (hφ : ∀ x, φ (torusScaleAlgHom q s⁻¹ s x) = φ x) :
-    φ (field q s0 sp sm a * field q s0 sm sp a) =
-      -φ (compactStar q (torusScaleAlgHom q s⁻¹ s (field q s0 sm sp a)) *
-        torusScaleAlgHom q s⁻¹ s (field q s0 sm sp a)) := by
-  have hY : ∀ b, compactStar q (field q s0 sp sm b) =
-      (-1 : R) • torusScaleAlgHom q (s ^ 2)⁻¹ (s ^ 2) (field q s0 sm sp (compactStar q b)) := by
-    intro b; rw [hs, inv_inv]; exact field_compactStar q s0 sp sm b
-  rw [mul_eq_smul_square_of_star q _ _ s (-1) hY a ha φ hφ, neg_one_mul]
+/-! ## The off-diagonal pairing at the parameter `q = s⁻²`
 
-/-- The raising/lowering pair: `φ(X₊a · X₋a) = −φ(w* w)`, `w = T_{s⁻¹,s}(X₋ a)`. -/
-theorem fieldPlusMinus_eq_neg_square (s : Rˣ) (hs : s ^ 2 = q⁻¹)
-    (a : OqSU2 R q) (ha : compactStar q a = a) (φ : OqSU2 R q →ₗ[R] R)
-    (hφ : ∀ x, φ (torusScaleAlgHom q s⁻¹ s x) = φ x) :
-    φ (fieldPlus q a * fieldMinus q a) =
-      -φ (compactStar q (torusScaleAlgHom q s⁻¹ s (fieldMinus q a)) *
-        torusScaleAlgHom q s⁻¹ s (fieldMinus q a)) :=
-  field_pair_eq_neg_square q 0 1 0 s hs a ha φ hφ
+The twist of the off-diagonal fields is `T_{q,q⁻¹}`, and the square identity needs half of it,
+`T_{s⁻¹,s}` with `s² = q⁻¹`. Rather than adjoin a square root of `q`, the deformation parameter is
+taken to be `s⁻²` for a unit `s`, as in the Hecke normalisation (bean `qou-ewqp`). -/
+
+/-- **Off-diagonal budget pairing.** At the parameter `q = s⁻²`, for self-adjoint `a` and
+`T_{s⁻¹,s}`-invariant `φ`, `φ(X_{s0,sp,sm} a · X_{s0,sm,sp} a) = −φ(w* w)` with
+`w = T_{s⁻¹,s}(X_{s0,sm,sp} a)`. -/
+theorem field_pair_eq_neg_square (s0 sp sm : R) (s : Rˣ)
+    (a : OqSU2 R (s ^ 2)⁻¹) (ha : compactStar (s ^ 2)⁻¹ a = a) (φ : OqSU2 R (s ^ 2)⁻¹ →ₗ[R] R)
+    (hφ : ∀ x, φ (torusScaleAlgHom (s ^ 2)⁻¹ s⁻¹ s x) = φ x) :
+    φ (field (s ^ 2)⁻¹ s0 sp sm a * field (s ^ 2)⁻¹ s0 sm sp a) =
+      -φ (compactStar (s ^ 2)⁻¹ (torusScaleAlgHom (s ^ 2)⁻¹ s⁻¹ s (field (s ^ 2)⁻¹ s0 sm sp a)) *
+        torusScaleAlgHom (s ^ 2)⁻¹ s⁻¹ s (field (s ^ 2)⁻¹ s0 sm sp a)) := by
+  have hY : ∀ b, compactStar (s ^ 2)⁻¹ (field (s ^ 2)⁻¹ s0 sp sm b) =
+      (-1 : R) • torusScaleAlgHom (s ^ 2)⁻¹ (s ^ 2)⁻¹ (s ^ 2)
+        (field (s ^ 2)⁻¹ s0 sm sp (compactStar (s ^ 2)⁻¹ b)) := by
+    intro b
+    have h := field_compactStar (s ^ 2)⁻¹ s0 sp sm b
+    rwa [inv_inv] at h
+  rw [mul_eq_smul_square_of_star (s ^ 2)⁻¹ _ _ s (-1) hY a ha φ hφ, neg_one_mul]
+
+/-- The raising/lowering pair at `q = s⁻²`: `φ(X₊a · X₋a) = −φ(w* w)`, `w = T_{s⁻¹,s}(X₋ a)`. -/
+theorem fieldPlusMinus_eq_neg_square (s : Rˣ)
+    (a : OqSU2 R (s ^ 2)⁻¹) (ha : compactStar (s ^ 2)⁻¹ a = a) (φ : OqSU2 R (s ^ 2)⁻¹ →ₗ[R] R)
+    (hφ : ∀ x, φ (torusScaleAlgHom (s ^ 2)⁻¹ s⁻¹ s x) = φ x) :
+    φ (fieldPlus (s ^ 2)⁻¹ a * fieldMinus (s ^ 2)⁻¹ a) =
+      -φ (compactStar (s ^ 2)⁻¹ (torusScaleAlgHom (s ^ 2)⁻¹ s⁻¹ s (fieldMinus (s ^ 2)⁻¹ a)) *
+        torusScaleAlgHom (s ^ 2)⁻¹ s⁻¹ s (fieldMinus (s ^ 2)⁻¹ a)) :=
+  field_pair_eq_neg_square 0 1 0 s a ha φ hφ
 
 end QOU.AlgebraicSubstrate.OqSU2

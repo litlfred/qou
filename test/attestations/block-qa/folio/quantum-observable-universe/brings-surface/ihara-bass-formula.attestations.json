@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/ihara-bass-formula",
+    "path": "folio/quantum-observable-universe/brings-surface/ihara-bass-formula"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "938a18d73561",
+          "ts": "2b4f28973361",
+          "lean": "361b70091435",
+          "lean_statement": "83f31c0286f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7d98a51d67eb1e8eb02604c78af09f9ac991e109",
+        "evidence": "Independent review agent (2026-12-26) checked statement and proof against IharaBass.Graph.ihara_bass_statement (MathlibExt/IharaBass/Basic.lean, sorry-free): conventions for A, D, J, B, hypotheses and both parts match; proof follows the Lean step for step. It found one imprecise sentence (Z defined as a walk generating function); fixed to the primitive-walk Euler product, marked as cited theorem; added R[u] base change and R[[u]] remark."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "938a18d73561",
+          "ts": "2b4f28973361",
+          "lean": "361b70091435",
+          "lean_statement": "83f31c0286f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7d98a51d67eb1e8eb02604c78af09f9ac991e109",
+        "evidence": "Independent review agent (2026-12-26) checked statement and proof against IharaBass.Graph.ihara_bass_statement (MathlibExt/IharaBass/Basic.lean, sorry-free): conventions for A, D, J, B, hypotheses and both parts match; proof follows the Lean step for step. It found one imprecise sentence (Z defined as a walk generating function); fixed to the primitive-walk Euler product, marked as cited theorem; added R[u] base change and R[[u]] remark."
+      }
+    ]
+  }
+}
