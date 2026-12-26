@@ -156,7 +156,7 @@ def nabla (σ : S →+* E) (d : ι → E) (u : ι → ι → S) (x : ι → ι �
 
 /-- **The Casimir connection is flat**, for every number of strands: `[∇_i, ∇_j] = 0`.
 
-Cited result: arxiv-math-0009181v3#theorem:2.2 (part; missing: the simple Lie algebras other than `𝔰𝔩_n`) -/
+The statement for every semisimple Lie algebra is `CasimirRoots.casimir_connection_flat`. -/
 theorem nabla_commute {σ : S →+* E} {d : ι → E} {D : ι → Derivation R S S} {z : ι → S}
     {u : ι → ι → S} {x : ι → ι → E} {h : E}
     (hx : GLRelations x) (hu : ∀ i j, i ≠ j → u i j * (z i - z j) = 1)
