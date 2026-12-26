@@ -90,7 +90,7 @@ theorem conv_pot (h : CDiff 1 V) (hs : HasCompactSupport V) (y : H3) : pot V y =
     simp only [flow_zero, F']
   · beta_reduce
     rw [hx]; fin_cases a <;> simp [rot]
-  · have t2 := tendsto_of_continuous (continuous_ch.mul (continuous_gch.inner hU) : Continuous fun x => ch x * (inner ℝ (gch x) (tr V y x) : ℝ))
+  · have t2 := tendsto_of_continuous (continuous_ch.fun_mul (continuous_gch.inner hU) : Continuous fun x => ch x * (inner ℝ (gch x) (tr V y x) : ℝ))
     rw [gch_one, inner_zero_left, mul_zero] at t2
     have T := t2.const_mul (4 * π)
     rw [mul_zero] at T
