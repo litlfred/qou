@@ -2716,9 +2716,9 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (6 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Nuclear/WeightSpaceMarkov.lean": {
-   "field-class": 2,
-   "pr": "#11896 (base-ring Nuclear batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (78 errors; first: failed to synthesize Inv R). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+   "field-class": 1,
+   "pr": "#11896 (base-ring Nuclear batch); ring forms Dec 26",
+   "reason": "Ring forms r21aR, r21bR, r21stepR, TpolyR, qtraceR, y3R, y21R (and T_posR over an ordered ring) carry the statements over any comm ring. The one Generic [Field] section keeps the field defs that importers unfold, each with a bridge, and the field theorems are proved from the ring lemmas, except T_eq_chi3_add_chi21 and qtrace_sigma, which use WeightSpaceNucleon's field-only sPlus matrices."
   },
   "QOU/Nuclear/WeylBalancedReleaseParity.lean": {
    "field-class": 2,
