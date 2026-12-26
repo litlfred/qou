@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-h2-writhe-index-character",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:h2-writhe-index-character",
+  "kind": "proposition",
+  "title": "Normal form of powers of the Hecke generator in $H_2(q)$, and the writhe character",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-groebner-shirshov-basis",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-h2-writhe-index-character"
+  ],
+  "cites": [
+    "references/bokut2001"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "groebner-shirshov",
+    "normal-form",
+    "writhe",
+    "character",
+    "torus-knot"
+  ],
+  "leanRef": "qou:QOU.Excitation.nf_pow",
+  "text": "h2-writhe-index-character.md",
+  "provenance": "authored"
+}

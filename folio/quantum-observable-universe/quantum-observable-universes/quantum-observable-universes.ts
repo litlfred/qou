@@ -101,6 +101,8 @@ export default chapter({
         "weight-decomposition-intro",
         "maximal-torus",
         "maximal-torus-su2",
+        "sp2-lie-subalgebra-rank-one",
+        "sp2-lie-subalgebra-rank-one-proof",
         "weight-decomposition",
         "weight-decomposition-exists",
         "weight-decomposition-exists-proof",

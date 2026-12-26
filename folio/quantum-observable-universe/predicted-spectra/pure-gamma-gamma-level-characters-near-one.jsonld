@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pure-gamma-gamma-level-characters-near-one",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pure-gamma-gamma-level-characters-near-one",
+  "kind": "proposition",
+  "title": "Level characters of pure $\\gamma\\gamma$ words on four strands are non-negative for $1 \\le q \\le 1 + 1/(12m)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/prop-gamma-gamma-generates-particles"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pure-gamma-gamma-level-characters-near-one"
+  ],
+  "cites": [
+    "references/hoefsmit1974",
+    "references/ram1997"
+  ],
+  "tags": [
+    "gamma-gamma",
+    "hecke-algebra",
+    "seminormal-form",
+    "level-character",
+    "positivity",
+    "perturbation-bound",
+    "convention-d"
+  ],
+  "leanRef": "qou:QOU.QuarkState.GammaGammaFourStrandPureBound.pure_gg_reading3",
+  "text": "pure-gamma-gamma-level-characters-near-one.md",
+  "provenance": "authored"
+}

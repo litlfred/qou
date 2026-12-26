@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-markov-cost-blind-to-lp-degeneracy",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-cost-blind-to-lp-degeneracy",
+  "kind": "proof",
+  "title": "Proof: a trace cost with an inserted element cannot move the dual variable off zero",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-cost-blind-to-lp-degeneracy"
+  ],
+  "text": "markov-cost-blind-to-lp-degeneracy-proof.md",
+  "provenance": "authored"
+}

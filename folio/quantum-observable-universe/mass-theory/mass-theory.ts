@@ -131,6 +131,8 @@ export default chapter({
         "borromean-two-photon-factorisation",
         "borromean-photon-factorisations",
         "photon-vertex-cube-commutator",
+        "photon-vertex-cubic-and-trace-signs",
+        "photon-vertex-cubic-and-trace-signs-proof",
         "photon-vertex-lie-invisible",
         "baxterised-hecke-ybe",
         "kz-flat-every-n",

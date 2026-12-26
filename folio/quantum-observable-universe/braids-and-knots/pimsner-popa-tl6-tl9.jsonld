@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pimsner-popa-tl6-tl9",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pimsner-popa-tl6-tl9",
+  "kind": "proposition",
+  "title": "The Pimsner–Popa constant of $\\mathrm{TL}_6 \\subset \\mathrm{TL}_9$ with the Jones trace is $[2]_q^{-6}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pimsner-popa-tl6-tl9"
+  ],
+  "cites": [
+    "references/pimsner-popa-1986",
+    "references/jones1983",
+    "references/goodman-delaharpe-jones1989"
+  ],
+  "tags": [
+    "pimsner-popa",
+    "temperley-lieb",
+    "conditional-expectation",
+    "jones-trace",
+    "bratteli-diagram"
+  ],
+  "leanRef": "qou:QOU.Confinement.PimsnerPopaTL.pimsnerPopaIneq_TL_iff",
+  "text": "pimsner-popa-tl6-tl9.md",
+  "provenance": "authored"
+}

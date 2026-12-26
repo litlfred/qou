@@ -20,6 +20,8 @@ export default chapter({
         "operator-selection-lp",
         "operator-selection-lp-proof",
         "operator-selection-lp-degeneracy",
+        "markov-cost-blind-to-lp-degeneracy",
+        "markov-cost-blind-to-lp-degeneracy-proof",
         "confinement-sdp",
         "confinement-sdp-proof",
         "eigenvalue-product-expansion",

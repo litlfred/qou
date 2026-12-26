@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-three-strand-ladder-character",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:three-strand-ladder-character",
+  "kind": "proposition",
+  "title": "The two-dimensional character of the three-strand ladder $\\sigma_0^{2k}\\sigma_1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-braid-group",
+    "papers/quantum-observable-universe/blocks/prop-h2-writhe-index-character",
+    "papers/quantum-observable-universe/blocks/prop-photon-vertex-cubic-and-trace-signs"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-three-strand-ladder-character"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/kassel2008"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "character",
+    "torus-link",
+    "three-strand",
+    "trace"
+  ],
+  "leanRef": "qou:QOU.Confinement.ThreeStrandLadderCharacter.ladder_character",
+  "text": "three-strand-ladder-character.md",
+  "provenance": "authored"
+}
