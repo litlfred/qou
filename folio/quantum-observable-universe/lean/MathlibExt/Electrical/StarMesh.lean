@@ -93,8 +93,9 @@ theorem kron_erase (hN : N.Connected) (u : V) (hS : (univ.erase u).Nonempty)
         · ring
       rw [sum_congr rfl this, sum_sub_distrib, ← sum_mul, sum_ite_eq']
       rw [if_pos (mem_erase.2 ⟨hbu, mem_univ _⟩)]
-      field_simp
-      ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      rw [show (∑ i ∈ univ.erase x, N.c x i) = d from rfl, mul_left_comm, mul_inv_cancel₀ hd.ne',
+        mul_one, sub_self]
   change N.kronC hL hS a b = _
   rw [kronC, if_neg hab, hext]
   have hψa : ψ a = 0 := by simp [hψ, hau, delta, hab']
