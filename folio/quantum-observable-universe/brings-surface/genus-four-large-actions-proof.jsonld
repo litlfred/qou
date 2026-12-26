@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-genus-four-large-actions",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:genus-four-large-actions",
+  "kind": "proof",
+  "title": "Proof of the genus-four classification of large branching data",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-genus-four-large-actions",
+    "papers/quantum-observable-universe/blocks/prop-triangle-signature-defect",
+    "papers/quantum-observable-universe/blocks/prop-hurwitz-bound-combinatorial-surface"
+  ],
+  "text": "genus-four-large-actions-proof.md",
+  "provenance": "authored"
+}

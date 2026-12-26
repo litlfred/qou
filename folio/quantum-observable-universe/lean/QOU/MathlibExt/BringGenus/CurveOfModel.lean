@@ -157,10 +157,15 @@ theorem IsBringModel.isBring {k : Type*} [Field k] [Algebra k F] (h : IsBringMod
         (mul_mem (hsn 3) (hm 2))) (mul_mem (hsn 2) (hm 3))) (mul_mem hs1 (hm 4))
     rw [u2] at m2; rw [u3] at m3; rw [u4] at m4
     have htS : t ∈ S := by
-      have : t = -((-5 * t / z j) / (5 / z j)) := by field_simp
+      have : t = -((-5 * t / z j) / (5 / z j)) := by
+        simp only [div_eq_mul_inv, mul_inv, inv_inv]
+        linear_combination (-t * (z j * (z j)⁻¹)) * mul_inv_cancel₀ h5F - t * mul_inv_cancel₀ hj
       rw [this]; exact neg_mem (div_mem m3 m4)
     have hxS : x ∈ S := by
-      have : x = (5 * (x * t ^ 2) / z j) / (5 / z j) / t ^ 2 := by field_simp
+      have : x = (5 * (x * t ^ 2) / z j) / (5 / z j) / t ^ 2 := by
+        simp only [div_eq_mul_inv, mul_inv, inv_inv]
+        linear_combination (-x * (z j * (z j)⁻¹) * (t ^ 2 * (t ^ 2)⁻¹)) * mul_inv_cancel₀ h5F
+          - x * (t ^ 2 * (t ^ 2)⁻¹) * mul_inv_cancel₀ hj - x * mul_inv_cancel₀ (pow_ne_zero 2 ht)
       rw [this]; exact div_mem (div_mem m2 m4) (pow_mem htS 2)
     rw [eq_top_iff, ← h.gen, IntermediateField.adjoin_le_iff]
     rintro y (rfl | rfl)
