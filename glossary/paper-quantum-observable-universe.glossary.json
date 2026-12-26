@@ -962,9 +962,9 @@
     {
       "id": "cluster-n-body-term",
       "prefLabel": "$n$-body term",
-      "definition": "Let $\\mathcal{B}$ be the atomic braid of a nucleus with nucleon set $N$, $|N| = A$, each nucleon a block of three strands. The **$n$-body term** of the nucleus is",
+      "definition": "Let $\\mathcal{B}_K$ be the nuclear core of a nucleus with nucleon set $N$, $|N| = A$, each nucleon a block of three strands. For $T \\subseteq N$, let $\\mathcal{B}_T$ be the braid on $3|T|$ strands obtained from $\\mathcal{B}_K$ by deleting the strands of the nucleons outside $T$ (deleting strands of a geometric braid gives a braid, well defined up to isotopy). Write $\\mathrm{tr}_M(\\mathcal{B}_T)$ for the normalised [Markov trace](#thm:jones-markov-trace) of the image of $\\mathcal{B}_T$ in $H_{3|T|}(q)$, with $\\mathrm{tr}_M(\\mathcal{B}_\\varnothing) = 1$. Take $q$ real and positive with $\\mathrm{tr}_M(\\mathcal{B}_T) > 0$ for every $T \\subseteq N$. The **$n$-body term** of the nucleus is the sum, over the clusters of $n$ nucleons, of the [cell terms](#def:cell-term) of $\\log \\mathrm{tr}_M$:",
       "notation": "cluster-n-body-term",
-      "scopeNote": "Defined at def:cluster-n-body-term (definition) in \"Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower\", section \"Jet-Order Binding Filtration and Hypertranscendental $q$-Difference Recurrence\"; Lean: qou:QOU.ClusterNBodyTerm.",
+      "scopeNote": "Defined at def:cluster-n-body-term (definition) in \"Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower\", section \"Jet-Order Binding Filtration and Hypertranscendental $q$-Difference Recurrence\"; Lean: qou:QOU.Core.CellExpansion.cellTerm.",
       "source": "folio/quantum-observable-universe/mass-habiro-plancherel/cluster-n-body-term.md#def:cluster-n-body-term",
       "status": "authored"
     },

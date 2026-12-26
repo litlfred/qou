@@ -45,13 +45,13 @@ Two consequences follow:
    determines every body term from its initial terms (fixing the
    $\rho\cdot A$ growth law), which would be a route to the per-term :refterm[mass identity]{#mass-identity}. That identity is one of the two inputs of
    [Binding closure, conditional on the body-order series and the per-term mass identity](#thm:binding-closure-conditional);
-   the other is [the body-order series](#conj:bond-order-eq-jet-degree), and with both derived the first formula of
+   the other is the body-order series of the binding, and with both derived the first formula of
    [Binding many-body series equals the jet-order filtration: $B(K)=\sum_n m_e\,a_D^{(n)}$](#conj:binding-manybody-eq-jet-filtration)
    would become unconditional.
 
 This conjecture is therefore not the only open input to the binding
-closure: the residue form and the recurrence machinery are proved, while the body-order = jet-degree coincidence is
-[a conjecture](#conj:bond-order-eq-jet-degree). It is stated here as a precise,
+closure: the residue form and the recurrence machinery are proved, while the body-order series of the binding is an
+open hypothesis. It is stated here as a precise,
 falsifiable structural claim — to be *derived* from the prolonged connection's
 local monodromy, not fitted numerically.
 
