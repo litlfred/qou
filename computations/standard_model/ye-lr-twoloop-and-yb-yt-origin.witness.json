@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T14:35:02.372114+00:00",
-  "commitSha": "241d6fb02902b972dfd25905ea5dd3f86f6c64a3",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:02:19.096021+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "sympy_mv_g3221_and_stage_t2_all_29_checks_zero_defects",
@@ -46,10 +46,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 127,
+  "durationMs": 16,
   "computation": "ye-lr-twoloop-and-yb-yt-origin",
   "scriptFile": "ye_lr_twoloop_and_yb_yt_origin_probe.py",
-  "scriptHash": "d20df445cff8",
+  "scriptHash": "667216f994f3",
   "scriptCommitSha": "241d6fb02902b972dfd25905ea5dd3f86f6c64a3",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -60,7 +60,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -102,7 +102,7 @@
       "rk4_steps": 200,
       "lr_2loop_rk4_step_halving_conv": "8.63679665676e-16",
       "max_flint_mpmath_diff": "2.37145285279e-112",
-      "duration_ms": 71540
+      "duration_ms": 12535
     },
     "sympy_mv_and_stage_t2_verification": {
       "total_checks": 29,
@@ -379,6 +379,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG reference couplings for M_4C6 and the RK4 run; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "comparison_boundary_experimental": {

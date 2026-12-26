@@ -654,6 +654,11 @@ def main() -> None:
         },
     )
 
+    # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+    wb.add_caveat("Measured inputs: uses PDG M_D0, M_K, M_pi, M_D* in the D -> pi/K semileptonic integrals (rows F23/F30 External input); the witness numbers are not pure-QOU predictions.")
+    if wb.description:
+        for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+            wb.description = wb.description.replace(_zf, "")
     out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_proton_str})
     print(f"Wrote {out_path}")
     print(f"max_flint_acb_rad = {max_arb_rad}")

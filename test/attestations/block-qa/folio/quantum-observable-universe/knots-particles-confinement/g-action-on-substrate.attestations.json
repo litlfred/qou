@@ -662,6 +662,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f302997b215e",
+          "ts": "5800facea023",
+          "lean": "09907eb7fe46",
+          "lean_statement": "1aad63217da8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ff978e2ddfed3fd5d58b498ed9c1348958c825ed",
+        "notes": "Conjecture (Lean stub, no Lean claim in body). The constraints (G-1)-(G-4) are stated as conjectural. Readings (a) and (b) are recorded and not selected, as the 2026-11-20 owner ruling requires. Every number checks at q0 (witness q-pinning-50-digit): [4][6]=26.253, [3]^2=9.2641, [4]^2[6]=107.89, 2[4]+[6]=14.607, [2][4]^2[6]=216.96, Markov parameter q^3/(q^2+1)=0.61269=z_markov, 3 m_p/m_e=5508.46, residual [2]^3/([4][6][8])^2 times v/m_p is about 0.03869, and the anchor 3v/m_e / 6782.9 = 213.11. N_v = v/(E_x mu_x) with mu_x = m_e/(3E_x), so N_v = 3v/m_e. This matches computations/n_sym_numerical_anchor.py, whose variable is still named mu_0 but is computed as m_e/(3E_x), and it is consistent with the 2026-12-22 ruling that separates mu_0 from mu_x. The strand-pair section states its hypotheses (H1) and (H4) and its dependence on the torus-link conjecture. The eigenvalues q and -q^{-1} and the projectors match the Hecke relation in thm:hoefsmit-ew-cell-content. The unreconciled e_H vs A_+ point is flagged in the text. No overclaim found."
       }
     ],
     "proof-statement-integrity": [

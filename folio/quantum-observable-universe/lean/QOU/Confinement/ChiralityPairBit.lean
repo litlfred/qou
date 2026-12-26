@@ -30,13 +30,13 @@ namespace QOU.QuarkState.Helicity
 variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
 
 /-- The γγ vertex `V = s · t⁻¹`. -/
-def vertex (q : K) (s t : A) : A := s * flip q t
+noncomputable def vertex (q : K) (s t : A) : A := s * flip q t
 
 /-- The mirror vertex `V̄ = s⁻¹ · t`. -/
-def mirrorVertex (q : K) (s t : A) : A := flip q s * t
+noncomputable def mirrorVertex (q : K) (s t : A) : A := flip q s * t
 
 /-- The chirality swap extended letterwise to a vertex: `ι(s) · ι(t)⁻¹`. -/
-def iotaVertex (q : K) (s t : A) : A := swap q s * flip q (swap q t)
+noncomputable def iotaVertex (q : K) (s t : A) : A := swap q s * flip q (swap q t)
 
 /-- **On a pair, the chirality swap is the orientation flip:** `ι(V) = V̄`. -/
 theorem iota_vertex (q : K) (s t : A) : iotaVertex q s t = mirrorVertex q s t := by

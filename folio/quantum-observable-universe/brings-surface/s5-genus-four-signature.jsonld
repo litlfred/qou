@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-s5-genus-four-signature",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:s5-genus-four-signature",
+  "kind": "proposition",
+  "title": "Genus four forces the signature (0; 2, 4, 5) and the Chevalley-Weil character",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-s5-free-hypermap-least-genus-four"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-s5-genus-four-signature"
+  ],
+  "cites": [
+    "references/broughton1991",
+    "references/chevalley-weil1934"
+  ],
+  "tags": [
+    "brings-surface",
+    "hypermap",
+    "riemann-hurwitz",
+    "symmetric-group",
+    "signature",
+    "chevalley-weil"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.S5GenusFourSignature.free_hypermap_genus_four_character",
+  "text": "s5-genus-four-signature.md",
+  "provenance": "authored"
+}

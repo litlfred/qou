@@ -4,6 +4,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.LinearCombination
 
 /-
 Copyright (c) 2026 QOU Contributors. All rights reserved.
@@ -31,7 +32,8 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- `x + x⁻¹ ≥ 2` for every positive `x` in any strict linear ordered field. -/
 theorem two_le_add_inv {x : K} (hx : 0 < x) : 2 ≤ x + x⁻¹ := by
-  have h : x + x⁻¹ - 2 = (x - 1) ^ 2 / x := by field_simp; ring
+  have h : x + x⁻¹ - 2 = (x - 1) ^ 2 / x := by
+    rw [div_eq_mul_inv]; linear_combination (2 - x) * mul_inv_cancel₀ hx.ne'
   have h3 : 0 ≤ x + x⁻¹ - 2 := by
     rw [h]; exact div_nonneg (sq_nonneg _) hx.le
   linarith
@@ -52,8 +54,10 @@ theorem correction_below_one_excludes_real_spectrum {κ u : K} (hκ : κ < 1) (h
 theorem kd_character_sub_one {q : K} (hq : 0 < q) :
     (q + q⁻¹) / 2 - 1 = (q - 1) ^ 2 / (2 * q) := by
   have hq0 : q ≠ 0 := ne_of_gt hq
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eqn2K : (2 : K) * 2⁻¹ = 1 := mul_inv_cancel₀ (by norm_num)
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-q*2⁻¹ + 1) * (mul_inv_cancel₀ hq0) + (q*q⁻¹) * eqn2K
 
 /-- **With `q > 0`, the holonomy character `(q + q⁻¹)/2 ≥ 1` cannot equal any `κ < 1`.** -/
 theorem kd_holonomy_cannot_realise_subunit_correction {q κ : K}

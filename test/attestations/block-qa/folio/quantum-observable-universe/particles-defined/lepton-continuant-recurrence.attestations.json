@@ -105,6 +105,23 @@
         "reviewed_sha": "0644b69d29baeb1c1a5686d98285b8bbd2f720ac",
         "evidence": "Statement and proof (recurrence a_{n+1}=b_n, b_{n+1}=h b_n + b_{n-1}; characters a_n + q b_n = q^n, a_n - q^{-1} b_n = (-q^{-1})^n) agree with LeptonContinuant.lepton_continuant_recurrence_statement and mv_character_symmetric/antisymmetric over a commutative ring with q*qi=1, h=q-qi.",
         "notes": "minor: the closing Markov-trace sentence tr_M = a_n + z b_n = y_(2) q^n + y_(1,1)(-q^{-1})^n is a linear combination of the two proved character identities and is not itself stated in the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "3db27bd4bb8e",
+          "ts": "f5bfcad6bfd7",
+          "lean": "732997b1514a",
+          "lean_statement": "7ffb0497940b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:13:45.870Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "notes": "Term only: Fibonacci-polynomial recurrence; Lean unchanged. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
       }
     ],
     "milnor-amalgamated-flow": [

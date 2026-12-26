@@ -8,7 +8,7 @@ import BraidKnotOctonion.QuantumGLCommutantEnd
 are adjoint to the lowering operators (`isAdj_mixed`), the braidings and `e = coev ∘ ev` are self-adjoint. So `gen` and the
 algebra of the operators that commute with `U_q(gl_d)` are stable under adjoints.
 
-`mul_e_mul_mem`: let `q` be not a root of unity and `[d] ≠ 0`. If every operator on `V^{⊗(m+1)} ⊗ W^{⊗n}` that commutes with
+`mul_e_mul_mem`: over a commutative ring, let `q` be a generic unit (`GenericUnits`) and `[d]` a unit. If every operator on `V^{⊗(m+1)} ⊗ W^{⊗n}` that commutes with
 `U_q(gl_d)` is in `gen`, then `T e T'` is in `gen` for all operators `T`, `T'` on `V^{⊗(m+1)} ⊗ W^{⊗(n+1)}` that commute
 with `U_q(gl_d)`.
 -/
@@ -20,7 +20,7 @@ namespace QOU.SchurWeyl.MixedTensor
 open Finset QOU.IwahoriHecke.TensorEmbedGL QOU.SchurWeyl.QuantumGLRing QOU.SchurWeyl.QuantumGL
 open HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
 
-variable {K : Type*} [Field K] {d : ℕ} {m n : ℕ} {q qi : K} {A B : Type*} [Fintype A] [Fintype B]
+variable {K : Type*} [CommRing K] {d : ℕ} {m n : ℕ} {q qi : K} {A B : Type*} [Fintype A] [Fintype B]
 
 /-- `f` and `g` are adjoint. -/
 def IsAdj (f : (A → K) →ₗ[K] (B → K)) (g : (B → K) →ₗ[K] (A → K)) : Prop := ∀ u v, f u ⬝ᵥ v = u ⬝ᵥ g v
@@ -164,7 +164,7 @@ theorem adj_mem_gen {b : Module.End K ((Fin m → Fin d) × (Fin n → Fin d) �
 
 section Ideal
 
-variable [NeZero d] (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfUnity q) (hqi : q * qi = 1)
+variable [NeZero d] (hq : IsUnit q) (hgen : GenericParameter.GenericUnits q) (hqi : q * qi = 1)
   (H : com (mixed (d := d) q qi (m + 1) n) ≤ gen d q qi (m + 1) n)
   {T T' : Module.End K ((Fin (m + 1) → Fin d) × (Fin (n + 1) → Fin d) → K)}
 
@@ -182,18 +182,18 @@ theorem e_mul_mem (hT : T ∈ com (mixed q qi (m + 1) (n + 1))) :
   obtain ⟨b, hb, h⟩ := adj_mem_gen (mul_e_mem hq hgen hqi H (adj_mem_com hS hT))
   rwa [((isAdj_con0 (d := d) (q := q) (m + 1) (n + 1)).mul hS).unique h.symm]
 
-theorem mul_e_mul_mem (hd : (∑ k ∈ range d, (q ^ 2) ^ k) ≠ 0) (hT : T ∈ com (mixed q qi (m + 1) (n + 1)))
+theorem mul_e_mul_mem (hd : IsUnit (∑ k ∈ range d, (q ^ 2) ^ k)) (hT : T ∈ com (mixed q qi (m + 1) (n + 1)))
     (hT' : T' ∈ com (mixed q qi (m + 1) (n + 1))) :
     T * con0 K d q (m + 1) (n + 1) * T' ∈ gen d q qi (m + 1) (n + 1) := by
   have h1 : con0 K d q (m + 1) (n + 1) * con0 K d q (m + 1) (n + 1) =
       (∑ k ∈ range d, (q ^ 2) ^ k) • con0 K d q (m + 1) (n + 1) := LinearMap.ext fun v => by
     change cup q m n (cap q m n (cup q m n (cap q m n v))) = _
     rw [cap_cup, map_smul]; rfl
-  have h2 : T * con0 K d q (m + 1) (n + 1) * T' = (∑ k ∈ range d, (q ^ 2) ^ k)⁻¹ •
+  have h2 : T * con0 K d q (m + 1) (n + 1) * T' = Ring.inverse (∑ k ∈ range d, (q ^ 2) ^ k) •
       ((T * con0 K d q (m + 1) (n + 1)) * (con0 K d q (m + 1) (n + 1) * T')) := by
     rw [show T * con0 K d q (m + 1) (n + 1) * (con0 K d q (m + 1) (n + 1) * T') =
       T * (con0 K d q (m + 1) (n + 1) * con0 K d q (m + 1) (n + 1)) * T' by simp only [mul_assoc], h1, mul_smul_comm,
-      smul_mul_assoc, smul_smul, inv_mul_cancel₀ hd, one_smul]
+      smul_mul_assoc, smul_smul, Ring.inverse_mul_cancel _ hd, one_smul]
   rw [h2]
   exact Subalgebra.smul_mem _ (mul_mem (mul_e_mem hq hgen hqi H hT) (e_mul_mem hq hgen hqi H hT')) _
 

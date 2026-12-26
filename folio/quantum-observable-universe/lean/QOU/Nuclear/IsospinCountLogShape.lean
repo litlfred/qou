@@ -106,11 +106,35 @@ theorem log_like_weight_bounds {K : Type*} [Field K] [LinearOrder K] [IsStrictOr
     obtain ⟨hsec_lo, hsec_hi⟩ := hL_sec r hrpos
     have hup : L r ≤ -((2 * (s : K) + 1) / (M + s + 1)) := by
       have e : r - 1 = -((2 * (s : K) + 1) / (M + s + 1)) := by
-        rw [hr]; field_simp; ring
+        rw [hr]
+        all_goals try simp only [QStep.stepTwo]
+        all_goals try have eq0 := mul_inv_cancel₀ hq
+        all_goals try have eq2 := mul_inv_cancel₀ hq2
+        all_goals try have eqs := mul_inv_cancel₀ hs
+        all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+        all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+        all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+        all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+        all_goals try have hS : S * (q ^ 2 + 1) = q := by linear_combination q * eqs - S * eq0
+        all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+        all_goals try subst hST
+        · linear_combination (1) * (mul_inv_cancel₀ hp.ne')
       linarith
     have hlo : -((2 * (s : K) + 1) / (M - s)) ≤ L r := by
       have e : 1 - r⁻¹ = -((2 * (s : K) + 1) / (M - s)) := by
-        rw [hr, inv_div]; field_simp; ring
+        rw [hr, inv_div]
+        all_goals try simp only [QStep.stepTwo]
+        all_goals try have eq0 := mul_inv_cancel₀ hq
+        all_goals try have eq2 := mul_inv_cancel₀ hq2
+        all_goals try have eqs := mul_inv_cancel₀ hs
+        all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+        all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+        all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+        all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+        all_goals try have hS : S * (q ^ 2 + 1) = q := by linear_combination q * eqs - S * eq0
+        all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+        all_goals try subst hST
+        · linear_combination (-1) * (mul_inv_cancel₀ hMs.ne')
       linarith
     push_cast
     constructor
@@ -118,13 +142,28 @@ theorem log_like_weight_bounds {K : Type*} [Field K] [LinearOrder K] [IsStrictOr
         div_le_div_of_nonneg_left (by positivity) hMs (by linarith)
       have e : ((s : K) + 1) ^ 2 / (M - (s + 1) + 1) =
           (s : K) ^ 2 / (M - s) + (2 * s + 1) / (M - s) := by
-        rw [show (M : K) - (s + 1) + 1 = M - s by ring]; field_simp; ring
+        rw [show (M : K) - (s + 1) + 1 = M - s by ring]
+        all_goals try simp only [QStep.stepTwo]
+        all_goals try have eq0 := mul_inv_cancel₀ hq
+        all_goals try have eq2 := mul_inv_cancel₀ hq2
+        all_goals try have eqs := mul_inv_cancel₀ hs
+        all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+        all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+        all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+        all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+        all_goals try have hS : S * (q ^ 2 + 1) = q := by linear_combination q * eqs - S * eq0
+        all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+        all_goals try subst hST
+        · ring
       rw [e]; linarith
     · have h1 : (s : K) ^ 2 / (M + s + 1) ≤ (s : K) ^ 2 / (M + s) :=
         div_le_div_of_nonneg_left (by positivity) hp0 (by linarith)
       have e : ((s : K) + 1) ^ 2 / (M + (s + 1)) =
           (s : K) ^ 2 / (M + s + 1) + (2 * s + 1) / (M + s + 1) := by
-        rw [show (M : K) + (s + 1) = M + s + 1 by ring]; field_simp; ring
+        rw [show (M : K) + (s + 1) = M + s + 1 by ring]
+        all_goals try simp only [QStep.stepTwo]
+        all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+        · ring
       rw [e]; linarith
 
 end QOU.Nuclear.IsospinCountLogShape

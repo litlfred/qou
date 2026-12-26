@@ -11,7 +11,7 @@ and the neutron-type `(1,2)` weight space (basis `e₁e₂e₂, e₂e₁e₂, e�
 
 On a single strand `V = C²` (`e₁ = u`, `e₂ = d`), the electric charge matrix
 `Q = diag(2/3, -1/3) = (1/6) I + T³` combines the Cartan-involution-odd isospin generator
-`T³ = diag(1/2, -1/2)` with the Cartan-involution-even hypercharge offset `(Y/2) I = (1/6) I`.
+`T³ = diag(1/2, -1/2)` with the Cartan-involution-even hypercharge offset `Y I = (1/6) I` (`Q = T³ + Y`).
 Consequently, on the three-strand weight spaces `(2,1)` and `(1,2)`:
 
 * The diagonal self-energy charge-squared sum `Q_self = Q₁² + Q₂² + Q₃²` acts as the scalar `1`

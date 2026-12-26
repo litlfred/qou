@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-torus-genus-index-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:torus-genus-index-reading",
+  "kind": "remark",
+  "title": "The indices 9 and 3 as 2-strand torus-knot labels of a genus: a reading",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-parabolic-pair-family",
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-genus-four-unique",
+    "papers/quantum-observable-universe/blocks/rem-em-coupling-chern-simons"
+  ],
+  "cites": [
+    "references/rolfsen"
+  ],
+  "tags": [
+    "standard-model",
+    "alpha-em",
+    "meson",
+    "torus-knots",
+    "reading",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.TorusGenusIndexReading.genusIndex_reading",
+  "text": "torus-genus-index-reading.md",
+  "provenance": "authored"
+}

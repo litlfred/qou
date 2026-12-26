@@ -1,4 +1,4 @@
-**Status: Selected.** The offset $12$ below is a fitted value, not a derived
+**Selected.** The offset $12$ below is a fitted value, not a derived
 one ([calibration inputs](#rem:calibration-inputs)).
 
 The core proton functional of the mass formula is
